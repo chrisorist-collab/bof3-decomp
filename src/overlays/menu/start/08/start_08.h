@@ -479,11 +479,6 @@ extern u8* g_NameEntryCommandLabels[];
 /* D_801ED1D4 */
 extern u8* g_NameEntryGridDot;
 
-/* Shared calls the start-screen units make. */
-/* Draws one sprite at (x, y); defined in the game overlay (emi/etc/game/00). */
-/* func_801AF494 */
-/* func_801B6470 */
-bool        func_801B6470(void);
 /* The start overlay's handler tables call these functions. */
 /* func_801D177C */
 void        Menu_StartInit(void);

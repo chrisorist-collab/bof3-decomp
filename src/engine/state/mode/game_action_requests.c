@@ -159,8 +159,8 @@ loop:
 end:;
 }
 
-/* The retail code never reads $a0 or $a1; the callers' arguments are leftover register values. */
-MATCH bool func_801B6470(void) {
+/* The world map supplies the cell code and the camp menu supplies the icon type. Neither affects the destination. */
+MATCH bool func_801B6470(s32 unused) {
     u16 world_id;
     s32 index;
     s32 i;

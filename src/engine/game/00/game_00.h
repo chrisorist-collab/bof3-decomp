@@ -525,8 +525,6 @@ void* Actor_FindExamineRecord(void);
 bool  Game_RequestInteract(void);
 /* func_801B6418 */
 void  Game_SetBattlefieldEntry(void);
-/* func_801B6470 */
-bool  func_801B6470(void);
 /* func_801B6674 */
 bool  Game_WorldMapRequest(void);
 /* func_801B9598 */

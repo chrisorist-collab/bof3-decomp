@@ -39,7 +39,7 @@ MATCH bool Game_WorldMapRequest(void) {
         return 0;
     }
     if (pressed & PADstart) {
-        if (!(func_801B6470() & BYTE_MASK)) {
+        if (!(func_801B6470(cell) & BYTE_MASK)) {
             return 0;
         }
         if (!(g_GameRequestFlags & AREA_LOAD_FLAG_NO_ACTOR_SCRIPT)) {

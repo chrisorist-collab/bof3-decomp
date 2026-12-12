@@ -356,7 +356,6 @@ extern Callback         g_BattlePartyCharacterStepHandlers[]; /* Local-state dis
 extern Callback         g_BattlePartyDragonFormCharacterHandlers[];
 /* D_801EB18C */
 extern u8               s_BattleCharacterSprites[];
-extern s32              D_801EB198;
 /* D_801EB1B4 */
 extern Callback         g_BattleTaskStepHandlers[];
 /* D_801EB1BC */

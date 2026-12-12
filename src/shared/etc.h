@@ -82,6 +82,7 @@ extern u8*         D_801F2948;
 /* Bate and Shisu read scenario_id from the resident scenario record. */
 struct ScenarioState;
 
+bool func_801B6470(s32 unused);
 void func_801D0C04(void);
 void func_801D0C10(void);
 void func_801D0C2C(void);

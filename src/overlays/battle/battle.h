@@ -265,8 +265,4 @@ void              Battle_SetTextActionName(u32 action_index, s8 queue_type);
     memcpy(&((u8*)&g_Game.members[0].chr.stats)[(index) * sizeof(PartyMember)],                                \
            &((u8*)&g_Game.members[0].chr.stats)[(index) * sizeof(PartyMember) + sizeof(Stats)], sizeof(Stats))
 
-static inline u8 Battle_MemberCharIndexAt(s32 offset) {
-    return ((u8*)&g_Game.members[0].character_index)[offset];
-}
-
 #endif
