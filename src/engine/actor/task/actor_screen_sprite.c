@@ -55,7 +55,7 @@ MATCH void Actor_ScreenSpriteStart(void) {
     }
 
     /* Retail leaves other in a1. Omitting it changes the scratchpad base register at +0x20. */
-    FAKE_CALL_EXTRA_ARG2(Script_Select, void, u8, s_ActorScreenSpriteScripts[SELF(Actor)->vars[3]], Actor*, other);
+    FAKE_CALL_WITH_EXTRA(Script_Select, other, s_ActorScreenSpriteScripts[SELF(Actor)->vars[3]]);
 
     SELF(Actor)->header.mode = 1;
 }

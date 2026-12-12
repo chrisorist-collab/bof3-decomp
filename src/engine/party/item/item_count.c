@@ -3,7 +3,8 @@
 
 /* Counts how many of one item_id the party holds. */
 /* func_8016628C */
-MATCH s32 Item_Count(u8 category, u8 item_id, u8 mode) {
+MATCH s32 Item_Count(u8 category, s32 item, u8 mode) {
+    u8         item_id = item;
     u8*        ids;
     u8*        qtys;
     Character* record;

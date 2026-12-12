@@ -111,26 +111,16 @@ MATCH void Battle_APPanelSlideOut(void) {
     panel->x.signed_value -= 0x20;
 }
 
-/* Battle-panel state cells owned by the main executable. Declared as
- * arrays so their decayed addresses stay in registers across calls. */
-
-/* Battle-selection cells. Read through plain byte views: each site reads
- * the cell exactly once, so the volatile qualification battle_15.h carries
- * is not needed and would block byte-load folding. */
-#define SEL_MODE     (*(u8*)&g_Battle.ui_step)
-#define SEL_SUBSTATE (*(s8*)&g_Battle.cursor.panel_entry)
-#define SEL_SLOT     (*(u8*)&D_801462E7)
-
 /* func_800B0498 */
 MATCH static void Battle_DrawAPPanel(void) {
     u8*  style;
     s32  sel_substate;
     s32  panel_count;
+    /* Removing the addressable slot shrinks the frame from 48 to 40 bytes at +0x8. */
     s32  panel_home;
     s32* panel_sink = &panel_home;
-    s32  entry_index;
-    /* FAKE: pin shared fourth argument in a3. */
-    FAKE_REG(s32, selection, "a3");
+    u8   selection;
+
     Battle_DrawPanelFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.gauge.w,
                           g_UIPanelCurrent->v.gauge.h);
 
@@ -145,7 +135,7 @@ MATCH static void Battle_DrawAPPanel(void) {
     UI_WindowDraw((u16)(g_UIPanelCurrent->pos.vx + 135u), (u16)(g_UIPanelCurrent->pos.vy + 10u), 48, 16,
                   UI_WINDOW_STYLE_PLAIN, *style);
 
-    panel_count = -(BATTLE_ACTIVE_MEMBER->chr.ap < D_801463B8[0]) & 0x7;
+    panel_count = -(g_BattleMessageSlot->chr.ap < D_801463B8[0]) & 0x7;
     UI_TextDrawASCII((u16)(g_UIPanelCurrent->pos.vx + 136u), (u16)(g_UIPanelCurrent->pos.vy + 12u), panel_count,
                      (u8*)(D_800B6D1C));
 
@@ -154,16 +144,14 @@ MATCH static void Battle_DrawAPPanel(void) {
     UI_TextDrawASCII((u16)(g_UIPanelCurrent->pos.vx + 160u), (u16)(g_UIPanelCurrent->pos.vy + 12u), panel_count,
                      (u8*)(g_UITextFormatBuffer));
 
-    if (SEL_MODE == 4) {
-        sel_substate = SEL_SUBSTATE;
+    if (g_Battle.ui_step == 4) {
+        sel_substate = (s8)g_Battle.cursor.panel_entry;
         selection    = sel_substate;
         if (sel_substate == -1) {
-            ((void (*)(u16, u16, s32, s32))UI_CursorDraw)((g_UIPanelCurrent->pos.vx + 14),
-                                                          (g_UIPanelCurrent->pos.vy + 12), 0, selection);
+            UI_CursorDraw(g_UIPanelCurrent->pos.vx + 14, g_UIPanelCurrent->pos.vy + 12, 0);
         } else {
-            ((void (*)(u16, u16, s32, s32))UI_CursorDraw)(
-                ((u16)(g_UIPanelCurrent->pos.vx + 14) + SEL_SLOT * 30),
-                ((u16)(g_UIPanelCurrent->pos.vy + 44) + ((entry_index = selection & BYTE_MASK) << 5)), 0, selection);
+            UI_CursorDraw(g_UIPanelCurrent->pos.vx + 14 + g_Battle.cursor.gene.column * 30,
+                          g_UIPanelCurrent->pos.vy + 44 + (selection << 5), 0);
         }
     }
 }
@@ -373,7 +361,7 @@ MATCH static void Battle_DrawGeneList(void) {
             sum += g_GeneAPCosts[slot_c];
         }
         clut = 0;
-        if (g_Game.members[BATTLE_ACTIVE_MEMBER->slot].chr.ap < (sum & BYTE_MASK)) {
+        if (g_Game.members[g_BattleMessageSlot->slot].chr.ap < (sum & BYTE_MASK)) {
             clut = 7;
         }
         TEXT_Format(g_UITextFormatBuffer, g_BattleFormatCount, entry + 1);
@@ -531,7 +519,7 @@ MATCH static void Battle_DrawCommandList(void) {
             }
             line_y = line << 5;
             clut   = 0;
-            if (g_Game.members[BATTLE_ACTIVE_MEMBER->slot].chr.ap < sum) {
+            if (g_Game.members[g_BattleMessageSlot->slot].chr.ap < sum) {
                 clut = 7;
             }
             Battle_DrawAbilityIcon((g_UIPanelCurrent->pos.vx + 0x10), (g_UIPanelCurrent->pos.vy + (line_y + 0x18)),

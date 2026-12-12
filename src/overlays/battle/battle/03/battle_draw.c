@@ -9,12 +9,13 @@ MATCH void Battle_DrawSmallNumber(s32 x, u32 y, s32 clut_index, s32 text_value) 
     u8    digit;
     SPRT* packet;
     u16   clut;
+    u16   value = text_value;
 
     index = 0;
-    if ((u16)text_value == 0xFFFFu) {
+    if (value == 0xFFFFu) {
         TEXT_FormatLiteral(g_UITextFormatBuffer, D_801D0C70);
     } else {
-        TEXT_Format(g_UITextFormatBuffer, D_801D0C74, (u16)text_value);
+        TEXT_Format(g_UITextFormatBuffer, D_801D0C74, value);
     }
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
 
@@ -106,36 +107,37 @@ MATCH void Battle_DrawFadeTile(s16 x, s16 y, u8 size_index) {
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     setXY0(tile, x, y);
-    LOHU(tile->w) = D_801EAE50[size_index * 2];
+    tile->w = D_801EAE50[size_index * 2];
     DECOMP_WS_EXPAND_TILE(tile);
-    LOHU(tile->h) = D_801EAE52[size_index * 2];
+    tile->h = D_801EAE52[size_index * 2];
     setRGB0(tile, g_ScratchPad.cells.bytes[0], g_ScratchPad.cells.bytes[1], g_ScratchPad.cells.bytes[2]);
     PSX_SET_SEMI_TRANSPARENT(tile);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
-/* The bevel at byte offset `offset` of the table. Retail adds the offset to the symbol at every access (lui, addu, lhu);
- * a typed pointer local forms the address once and uses immediate offsets. */
-#define BATTLE_BEVEL_AT(offset) ((BattleFrameBevel*)((u8*)g_BattleFrameBevels + (offset)))
+/* FAKE: three word indices grow both frames from 40 to 56 bytes. A single
+ * color load changes the bevel at +0x04 and the window tile at +0x6C. */
+#define BATTLE_SET_WINDOW_COLOR(packet, row)                                                            \
+    setRGB0(packet, PSX_COLOR_R(*FAKE_VOLATILE_PTR(u16, BATTLE_GLOBAL_BYTES_3A08 + ((row) << 5))) << 3, \
+            PSX_COLOR_G(BATTLE_WINDOW_COLORS[(row) * 16]) << 3,                                         \
+            PSX_COLOR_B(*(u16*)(BATTLE_GLOBAL_BYTES_3A08 + ((row) << 5))) << 3)
+
+/* Indexing the two-dimensional table changes the first register save at +0x04 from s1 to s2. */
+#define BATTLE_BEVEL_AT(offset) ((BattleFrameBevel*)((u8*)&g_BattleFrameBevels + (offset)))
 
 /* func_801D9AB4 */
 MATCH void Battle_DrawFrameBevel(s16 x, s16 y, s32 bevel_index, s32 shade) {
     POLY_F4* prim;
-    s8*      selector;
 
     prim = GFX_CURSOR(POLY_F4);
     SetPolyF4(prim);
-    bevel_index = (bevel_index & BYTE_MASK) * 0x10;
+    bevel_index = (bevel_index & BYTE_MASK) * sizeof(BattleFrameBevel);
     setXY4(prim, x + BATTLE_BEVEL_AT(bevel_index)->top_left.vx, y + BATTLE_BEVEL_AT(bevel_index)->top_left.vy,
            x + BATTLE_BEVEL_AT(bevel_index)->top_right.vx, y + BATTLE_BEVEL_AT(bevel_index)->top_right.vy,
            x + BATTLE_BEVEL_AT(bevel_index)->bottom_left.vx, y + BATTLE_BEVEL_AT(bevel_index)->bottom_left.vy,
            x + BATTLE_BEVEL_AT(bevel_index)->bottom_right.vx, y + BATTLE_BEVEL_AT(bevel_index)->bottom_right.vy);
     shade &= BYTE_MASK;
-    selector = &g_SaveData.window_style;
-    /* A halfword read: the palette entry's low five bits are one channel. */
-    setRGB0(prim, PSX_COLOR_R(*(volatile u16*)(BATTLE_GLOBAL_BYTES_3A08 + (((*selector * 2) + shade) << 5))) << 3,
-            PSX_COLOR_G(*(u16*)(BATTLE_GLOBAL_BYTES_3A08 + (((*selector * 2) + shade) << 5))) << 3,
-            PSX_COLOR_B(*(u16*)(BATTLE_GLOBAL_BYTES_3A08 + (((*selector * 2) + shade) << 5))) << 3);
+    BATTLE_SET_WINDOW_COLOR(prim, LOB(g_SaveData.window_style) * 2 + shade);
     SetSemiTrans(prim, shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_F4));
 }
@@ -143,16 +145,12 @@ MATCH void Battle_DrawFrameBevel(s16 x, s16 y, s32 bevel_index, s32 shade) {
 /* func_801D9C80 */
 MATCH void Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 shade) {
     TILE* tile;
-    s8*   selector;
 
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     setXY0(tile, x, y);
     setWH(tile, D_801EAE50[template_index * 2], D_801EAE52[template_index * 2]);
-    selector = &g_SaveData.window_style;
-    setRGB0(tile, PSX_COLOR_R(*(volatile u16*)(BATTLE_GLOBAL_BYTES_3A08 + ((*selector * 2 + shade) << 5))) << 3,
-            PSX_COLOR_G(*(u16*)(BATTLE_GLOBAL_BYTES_3A08 + ((*selector * 2 + shade) << 5))) << 3,
-            PSX_COLOR_B(*(u16*)(BATTLE_GLOBAL_BYTES_3A08 + ((*selector * 2 + shade) << 5))) << 3);
+    BATTLE_SET_WINDOW_COLOR(tile, LOB(g_SaveData.window_style) * 2 + shade);
     SetSemiTrans(tile, shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
@@ -210,9 +208,6 @@ MATCH void Battle_DrawGaugeBar(s32 x, s32 y, s32 width, s32 cap_width, u8 varian
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
 
-/* NOTE: measurement guard only. Landing needs
- * `void Battle_DrawStatLabel(s32 x, s32 y, s32 label);` in battle_03.h:312
- * and this guard removed. */
 /* func_801DA078 */
 MATCH void Battle_DrawStatLabel(s32 x, s32 y, s32 label) {
     SPRT* sprite;
@@ -250,11 +245,9 @@ MATCH static void Battle_DrawTileSprite(s32 origin_x, s32 origin_y, s32 tile_off
     palette_offset = tile_offset;
     palette_index  = clut_index;
     SetPolyFT4(prim);
-    /* FAKE: the volatile typed store keeps tpage ahead of the palette load. */
-    *(u16*)&prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
+    prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
     palette_index &= BYTE_MASK;
-    /* FAKE: retail reads g_WindowStyle as s8. */
-    setClut(prim, (((LOB(g_SaveData.window_style)) * 2) + palette_index) * 16, STAGE_PALETTE_Y + 1);
+    setClut(prim, ((s8)g_SaveData.window_style * 2 + palette_index) * 16, STAGE_PALETTE_Y + 1);
     start_x = x;
     PSX_SET_NEUTRAL_RGB(prim);
     start_y = y;
@@ -299,7 +292,7 @@ MATCH static void Battle_DrawGlyph(s16 x, s16 y, u8 u, u8 v, u8 clut_x) {
 MATCH void Battle_DrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b) {
     LINE_F2* prim;
 
-    prim = (LINE_F2*)BATTLE_GLOBAL_WORD_598C;
+    prim = GFX_CURSOR(LINE_F2);
     SetLineF2(prim);
     setRGB0(prim, r, g, b);
     setXY2(prim, x0, y0, x1, y1);
@@ -421,12 +414,12 @@ MATCH void Battle_BuildCommandOrder(void) {
         }
     }
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
-        D_801462F6[i] = 0xFF;
+        g_Battle.command_order[i] = GAME_NONE;
     }
     g_Battle.command_count = 0;
     for (i = 0; i < count; i++) {
         if (Battle_CanBattlerCommand((u8)entries[i].index)) {
-            D_801462F6[(s8)g_Battle.command_count] = entries[i].index;
+            g_Battle.command_order[(s8)g_Battle.command_count] = entries[i].index;
             g_Battle.command_count++;
         }
     }

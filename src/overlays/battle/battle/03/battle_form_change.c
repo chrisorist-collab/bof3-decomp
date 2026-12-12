@@ -87,7 +87,7 @@ MATCH static u8 Battle_IsDragonFormQueued(void) {
     u8 index;
 
     for (index = 0u; index < BATTLE_PARTY_CHARACTERS_COUNT; index++) {
-        if ((s_BattleBattlerTemplates[index].header.flags & 0x1u) == 0u) {
+        if ((s_BattleBattlerTemplates[index].header.flags & PARTY_MEMBER_FLAG_OCCUPIED) == 0u) {
             return false;
         }
         if ((s_BattleBattlerTemplates[index].u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED) != 0u) {
@@ -97,6 +97,22 @@ MATCH static u8 Battle_IsDragonFormQueued(void) {
     return false;
 }
 
+static inline void Battle_RefreshFormPanel(void) {
+    Battle_RescaleStats(SELF(PartyMember)->slot);
+    g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].u.battle.hp =
+        g_Game.members[SELF(PartyMember)->slot].chr.hp;
+    g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].u.battle.ap =
+        g_Game.members[SELF(PartyMember)->slot].chr.ap;
+    g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].v.gauge.hp_bar =
+        g_Game.members[SELF(PartyMember)->slot].chr.hp * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp;
+    g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar =
+        g_Game.members[SELF(PartyMember)->slot].chr.ap * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap;
+    Script_Select(SELF(PartyMember)->facing + 4);
+    GFX_PaletteLoad(BATTLE_ACTION_BLOCK_TABLE + (SELF(PartyMember)->slot << 6), 0);
+    Battle_StartStatusFade(g_Game.members[SELF(PartyMember)->slot].chr.status);
+    GFX_PaletteUploadRows();
+}
+
 /* Once the loader is ready, rebuilds the acting party battler from its template and refreshes its panel and palette. */
 /* func_801E7BA0 */
 MATCH void Battle_RebuildFormBattler(void) {
@@ -104,7 +120,6 @@ MATCH void Battle_RebuildFormBattler(void) {
     u8           slot;
     u8           facing;
     u8           i;
-    u8*          cells;
 
     if (!EMI_IsReady()) {
         return;
@@ -114,7 +129,7 @@ MATCH void Battle_RebuildFormBattler(void) {
         g_Battle.living_party_count = 0;
         g_Battle.party_count        = g_Battle.saved_party_count;
         for (i = 0; i < g_Battle.party_count; i++) {
-            if (!(s_BattleBattlerTemplates[i].chr.status & 0x4000)) {
+            if (!(s_BattleBattlerTemplates[i].chr.status & STATUS_KO)) {
                 g_Battle.living_party_count++;
             }
         }
@@ -134,9 +149,12 @@ MATCH void Battle_RebuildFormBattler(void) {
         D_801EB4CC = g_Game.members[SELF(PartyMember)->slot].chr.status;
         D_801EB4D0 = g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value;
         D_801EB4D4 = g_Game.members[SELF(PartyMember)->slot].u.turn.action_flags.value;
-        D_801EB4CC &= ~0x4000;
-        D_801EB4D0 &= 0xFFFE7FFF;
-        D_801EB4D4 &= 0xFFF884FD;
+        D_801EB4CC &= ~STATUS_KO;
+        D_801EB4D0 &= ~(BATTLER_DAMAGE_REPRISAL | BATTLER_DAMAGE_IMMUNE);
+        D_801EB4D4 &= ~(BATTLER_ACTION_DRAGON_FORM | BATTLER_ACTION_ALWAYS_HITS | BATTLER_ACTION_DAMAGE_HALVED |
+                        BATTLER_ACTION_HOLY_RESIST_ZERO | BATTLER_ACTION_SELECTION_BONUS |
+                        BATTLER_ACTION_FIRE_RESIST_ZERO | BATTLER_ACTION_CHARGING | BATTLER_ACTION_DRAGON_FORM_BERSERK |
+                        BATTLER_ACTION_DRAGON_FORM_CONTROLLED | BATTLER_ACTION_SELECTED);
     }
 
     slot                                                 = SELF(PartyMember)->slot;
@@ -164,23 +182,13 @@ MATCH void Battle_RebuildFormBattler(void) {
             g_SaveData.characters[g_Game.members[SELF(PartyMember)->slot].character_index].fatigue;
         g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value = D_801EB4D0;
         g_Game.members[SELF(PartyMember)->slot].u.turn.action_flags.value = D_801EB4D4;
-        for (i = 0; i < 8; i++) {
-            cells    = (u8*)&g_Game.members[SELF(PartyMember)->slot].status;
-            cells[i] = 0;
+        /* Inlining a shared restore loop changes the address load at +0x180 from s1 to s0. */
+        for (i = 0; i < ARRAY_COUNT(g_Game.members[0].status.stat_multipliers); i++) {
+            g_Game.members[SELF(PartyMember)->slot].status.stat_multipliers[i] = 0;
         }
         Battle_RebuildPartyStats();
     }
-    Battle_RescaleStats(SELF(PartyMember)->slot);
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.hp = g_Game.members[SELF(PartyMember)->slot].chr.hp;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.ap = g_Game.members[SELF(PartyMember)->slot].chr.ap;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].v.gauge.hp_bar =
-        g_Game.members[SELF(PartyMember)->slot].chr.hp * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].v.gauge.ap_bar =
-        g_Game.members[SELF(PartyMember)->slot].chr.ap * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap;
-    Script_Select(SELF(PartyMember)->facing + 4);
-    GFX_PaletteLoad(BATTLE_ACTION_BLOCK_TABLE + (SELF(PartyMember)->slot << 6), 0);
-    Battle_StartStatusFade(g_Game.members[SELF(PartyMember)->slot].chr.status);
-    GFX_PaletteUploadRows();
+    Battle_RefreshFormPanel();
     if (g_Battle.flags & BATTLE_STATE_RELOAD_PARTY) {
         g_SaveData.battle_ability_cursors[0][1] = g_Battle.saved_form_slot;
         g_SaveData.battle_ability_cursors[0][2] = g_Battle.saved_form_sub;
@@ -193,10 +201,6 @@ MATCH void Battle_RebuildFormBattler(void) {
     saved->header.mode++;
 }
 
-/* clears the work record's 0x40 flag and advances the step word by 0x2000 until it reaches 0x10000; on
- * completion it clears the 0x48 byte, drops the 0x2000 flag on the owner's damage row and the low suppress bits, then
- * runs the queued step.
- */
 /* func_801E8558 */
 MATCH void Battle_EndFormChange(void) {
     PartyMember* work;
@@ -228,7 +232,6 @@ MATCH void Battle_UpdateFormRestore(void) {
 /* func_801E8684 */
 MATCH static void Battle_StartFormRestore(void) {
     PartyMember* saved;
-    u8*          cells;
     u8           i;
 
     saved = SELF(PartyMember);
@@ -257,23 +260,12 @@ MATCH static void Battle_StartFormRestore(void) {
             g_SaveData.characters[g_Game.members[SELF(PartyMember)->slot].character_index].fatigue;
         g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value = D_801EB4D0;
         g_Game.members[SELF(PartyMember)->slot].u.turn.action_flags.value = D_801EB4D4;
-        for (i = 0; i < 8; i++) {
-            cells    = (u8*)&g_Game.members[SELF(PartyMember)->slot].status;
-            cells[i] = 0;
+        for (i = 0; i < ARRAY_COUNT(g_Game.members[0].status.stat_multipliers); i++) {
+            g_Game.members[SELF(PartyMember)->slot].status.stat_multipliers[i] = 0;
         }
         Battle_RebuildPartyStats();
     }
-    Battle_RescaleStats(SELF(PartyMember)->slot);
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.hp = g_Game.members[SELF(PartyMember)->slot].chr.hp;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].u.battle.ap = g_Game.members[SELF(PartyMember)->slot].chr.ap;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].v.gauge.hp_bar =
-        g_Game.members[SELF(PartyMember)->slot].chr.hp * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp;
-    g_UIPanelTasks[SELF(PartyMember)->slot + 13].v.gauge.ap_bar =
-        g_Game.members[SELF(PartyMember)->slot].chr.ap * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap;
-    Script_Select(SELF(PartyMember)->facing + 4);
-    GFX_PaletteLoad(BATTLE_ACTION_BLOCK_TABLE + (SELF(PartyMember)->slot << 6), 0);
-    Battle_StartStatusFade(g_Game.members[SELF(PartyMember)->slot].chr.status);
-    GFX_PaletteUploadRows();
+    Battle_RefreshFormPanel();
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     SELF_SET(saved);
     saved->header.mode++;
@@ -310,55 +302,52 @@ MATCH static void Battle_EndFormRestore(void) {
  */
 /* func_801E8DD8 */
 MATCH void Battle_PlaceAilmentActor(void) {
-    u8* slot = (u8*)g_BattleEffectBattler;
-    s8  offset_x;
-    u8  offset_y;
-    s32 battler_slot;
+    PartyMember* battler = g_BattleEffectBattler;
+    s8           offset_x;
+    u8           offset_y;
 
-    if (slot[5] < 3u) {
+    if (BATTLER_IS_PLAYER(battler->slot)) {
         PartyMember* dest;
+        /* Indexing with battler->slot directly loads v0 instead of v1 at +0x80. */
+        s32          battler_slot;
 
         dest                 = SELF(PartyMember);
-        offset_x             = g_BattlePanelOffsets[g_Game.members[slot[5]].chr.character_id][slot[8]].x;
-        dest->screen_x.value = *(u16*)((slot + 0x2Eu)) + offset_x;
-        if (slot[8] < 2u) {
-            battler_slot = slot[5];
+        offset_x             = g_BattlePanelOffsets[g_Game.members[battler->slot].chr.character_id][battler->facing].x;
+        dest->screen_x.value = battler->screen_x.value + offset_x;
+        if (battler->facing < 2u) {
+            battler_slot = battler->slot;
             offset_y     = s_BattlePanelYOffsets[g_Game.members[battler_slot].chr.character_id * 2u];
         } else {
-            battler_slot = slot[5];
-            offset_y     = D_801EB109[g_Game.members[battler_slot].chr.character_id * 2u];
+            battler_slot = battler->slot;
+            offset_y     = s_BattlePanelYOffsets[g_Game.members[battler_slot].chr.character_id * 2u + 1];
         }
-        dest->screen_y.value     = *(u16*)((slot + 0x30u)) - offset_y - 8u;
+        dest->screen_y.value     = battler->screen_y.value - offset_y - 8u;
         SELF(PartyMember)->depth = g_BattleEffectBattler->depth;
     } else {
-        battler_slot = slot[5];
-        battler_slot -= 3;
-        offset_x                          = g_BattleEnemyBattlers[battler_slot].panel_offset_x;
-        SELF(PartyMember)->screen_x.value = *(u16*)((slot + 0x2Eu)) + offset_x;
-        battler_slot                      = slot[5];
-        battler_slot -= 3;
-        offset_y                          = ENCOUNTER_ENEMIES[g_BattleEnemyBattlers[battler_slot].type].height;
-        SELF(PartyMember)->screen_y.value = *(u16*)((slot + 0x30u)) - offset_y - 8u;
-        SELF(PartyMember)->depth          = *(u16*)((slot + 0x32u));
+        offset_x                          = ENEMY_COMBATANT(battler->slot).panel_offset_x;
+        SELF(PartyMember)->screen_x.value = battler->screen_x.value + offset_x;
+        offset_y                          = ENCOUNTER_ENEMIES[ENEMY_COMBATANT(battler->slot).type].height;
+        SELF(PartyMember)->screen_y.value = battler->screen_y.value - offset_y - 8u;
+        SELF(PartyMember)->depth          = battler->depth;
     }
 }
 
 /* func_801E8FA8 */
 MATCH u8 Battle_NextAilment(void) {
-    u8* field;
+    u8  slot;
     u8  start_index;
     u16 mask;
     u8  index;
 
-    field = &g_BattleEffectBattler->slot;
-    if (*field < 3) {
-        mask = g_Game.members[*field].chr.status;
+    slot = g_BattleEffectBattler->slot;
+    if (BATTLER_IS_PLAYER(slot)) {
+        mask = g_Game.members[slot].chr.status;
     } else {
-        mask = ENEMY_COMBATANT(*field).status;
+        mask = ENEMY_COMBATANT(slot).status;
     }
 
     start_index = SELF(PartyMember)->param.timer;
-    mask &= 0x58u;
+    mask &= STATUS_BLIND | STATUS_SILENCED | STATUS_SLEEPING;
     index = (start_index + 1u) & 0xFu;
     while (index != start_index) {
         if (((mask >> index) & 0x1) != 0) {

@@ -181,7 +181,7 @@ def test_packed_counts_arrays_that_hold_four_retail_addresses() -> None:
 
 def test_workaround_ledger_counts_source_sites_and_groups_in_path_order() -> None:
     files = {
-        "src/engine/area/b.h": "extern int Shared;\n#define Read FAKE_CALL_AS(Read, s32, (s32))",
+        "src/engine/area/b.h": "extern int Shared;\n#define Read FAKE_CALL_WORD2(Read)",
         "src/engine/area/a.c": """
 extern int Shared;
 /* INCLUDE_ASM(Missing); FAKE_REG(x) */

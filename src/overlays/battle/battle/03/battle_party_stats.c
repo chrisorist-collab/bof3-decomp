@@ -43,12 +43,12 @@ MATCH static u8 Battle_IsExpRecipient(u8 battler_index) {
 }
 
 /* func_801DD760 */
-MATCH static u8* Battle_GetBattlerRecord(u8 battler_index) {
+MATCH static void* Battle_GetBattlerRecord(u8 battler_index) {
     if (BATTLER_IS_PLAYER(battler_index)) {
-        return (u8*)&g_Game.members[battler_index];
+        return &g_Game.members[battler_index];
     }
 
-    return (u8*)&ENEMY_COMBATANT(battler_index);
+    return &ENEMY_COMBATANT(battler_index);
 }
 
 /* func_801DD7AC */
@@ -80,14 +80,14 @@ MATCH void Battle_UpdateBlink(void) {
     u8* blink;
 
     u8 level;
-    /* FAKE: the -2 operand is a live copy in a1 in the retail tail. */
+    /* FAKE: without the copy, the blink address loads into a1 instead of a2 at +0x00. */
     FAKE_REG(u8, keep, "a1");
-    /* FAKE: v0 holds the step result so a0/a1 stay live at the latch compare. */
+    /* FAKE: unpinned next reverses bne to beq at +0x44. */
     FAKE_REG(u8, next, "v0");
 
     blink = &g_Battle.blink;
     level = *blink;
-    if (level > 0x1Eu) {
+    if (level > 30) {
         g_Battle.blink_down = 1;
     }
     keep = level;
@@ -104,18 +104,15 @@ MATCH void Battle_UpdateBlink(void) {
 
 /* func_801DD858 */
 MATCH void Battle_PlayEffectSE(u32 effect_index) {
-    uptr base;
-    uptr addr;
+    u16* base;
+    u16* sounds;
 
     effect_index &= BYTE_MASK;
-    base = (uptr)D_801EAFD0;
-    addr = base + effect_index * 6u;
-    SND_SEPlay(*(u16*)((g_Game.current->script_section.value * 2u + addr)));
-}
+    base   = D_801EAFD0;
+    sounds = base + effect_index * 3;
 
-/* Byte-displacement views over the per-battler local records (stride 0x140,
- * the PartyMember array) and the ability template records (stride 0xA4).
- * g_Game.members comes from battle_03.h; the rest are field bases. */
+    SND_SEPlay(sounds[g_Game.current->script_section.value]);
+}
 
 /* func_801DD8AC */
 MATCH void Battle_SaveMemberStats(u32 battler_index) {
@@ -123,19 +120,17 @@ MATCH void Battle_SaveMemberStats(u32 battler_index) {
     u16 flags;
 
     battler_index &= BYTE_MASK;
-    if ((g_Game.members[battler_index].header.flags & 0x1u) != 0u) {
+    if (ACTOR_IN_USE(g_Game.members[battler_index])) {
         character_index                                  = g_Game.members[battler_index].character_index;
         g_SaveData.characters[character_index].hp        = g_Game.members[battler_index].chr.hp;
         g_SaveData.characters[character_index].ap        = g_Game.members[battler_index].chr.ap;
         g_SaveData.characters[character_index].willpower = g_Game.members[battler_index].chr.willpower;
-        flags                                            = g_Game.members[battler_index].chr.status & 0x60A0u;
-        g_Game.members[battler_index].chr.status         = flags;
-        g_SaveData.characters[character_index].status    = flags;
+        flags =
+            g_Game.members[battler_index].chr.status & (STATUS_KO | STATUS_LOW_HP | STATUS_POISONED | STATUS_CONFUSED);
+        g_Game.members[battler_index].chr.status      = flags;
+        g_SaveData.characters[character_index].status = flags;
     }
 }
-
-/* Enemy action values, one u16 per 0x118-byte enemy row. */
-/* Enemy base halfwords, one u16 per 0x118-byte enemy row. */
 
 /* func_801DD978 */
 MATCH void Battle_PickTopLevelEnemy(void) {
@@ -148,7 +143,7 @@ MATCH void Battle_PickTopLevelEnemy(void) {
     u16 first;
 
     max = 0u;
-    for (slot = 3u; slot < 11u; slot += 1u) {
+    for (slot = BATTLE_PARTY_CHARACTERS_COUNT; slot < COMBATANT_COUNT; slot += 1u) {
         if (Battle_SlotIsBlocked(slot & BYTE_MASK) == 0u) {
             value = ENEMY_COMBATANT((slot & BYTE_MASK)).level;
             if (max < value) {
@@ -159,7 +154,7 @@ MATCH void Battle_PickTopLevelEnemy(void) {
 
     min    = 0xFFFFu;
     result = 0u;
-    for (slot = 3u; slot < 11u; slot += 1u) {
+    for (slot = BATTLE_PARTY_CHARACTERS_COUNT; slot < COMBATANT_COUNT; slot += 1u) {
         if (Battle_SlotIsBlocked(slot & BYTE_MASK) == 0u) {
             first = ENEMY_COMBATANT((slot & BYTE_MASK)).level;
             if (max == first) {

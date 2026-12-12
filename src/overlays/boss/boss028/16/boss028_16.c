@@ -145,13 +145,11 @@ MATCH static void Boss_InitDropEffect(void) {
 MATCH static void Boss_FallDropEffect(void) {
     COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
     SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
-    /* FAKE: the s16 return is read as s32; retail adds 0x200 to the raw register. */
+    /* At +0x44 retail adds 0x200 to the result instead of sign-extending it. */
     if (COORD_INT(SELF(PartyMember)->pos.z) <
-        ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) +
-            0x200) {
+        FAKE_CALL_WORD2(Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x200) {
         COORD_INT(SELF(PartyMember)->pos.z) =
-            ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) +
-            0x200;
+            FAKE_CALL_WORD2(Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x200;
         SELF(PartyMember)->vars[2] = 0;
         SELF(PartyMember)->vars[5] = 0x40;
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_ENEMY, 0));
@@ -168,13 +166,11 @@ MATCH static void Boss_FallDropEffect(void) {
 MATCH static void Boss_BounceDropEffect(void) {
     COORD_INT(SELF(PartyMember)->pos.z) += SELF(PartyMember)->vars[2];
     SELF(PartyMember)->vars[2] += SELF(PartyMember)->vars[5];
-    /* FAKE: the s16 return is read as s32; retail adds 0x400 to the raw register. */
+    /* At +0x44 retail adds 0x400 to the result instead of sign-extending it. */
     if (COORD_INT(SELF(PartyMember)->pos.z) >
-        ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) +
-            0x400) {
+        FAKE_CALL_WORD2(Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x400) {
         COORD_INT(SELF(PartyMember)->pos.z) =
-            ((s32 (*)(s32, s32))Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) +
-            0x400;
+            FAKE_CALL_WORD2(Area_HeightSample)(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed) + 0x400;
         SELF(PartyMember)->vars[2] = 0;
         SELF(PartyMember)->vars[5] = -0x40;
         SELF(PartyMember)->header.step--;
@@ -188,9 +184,8 @@ MATCH static void Boss_RiseDropEffect(void) {
     task = SELF(PartyMember);
     COORD_INT(task->pos.z) += task->vars[2];
     task->vars[2] += task->vars[5];
-    /* FAKE: the s16 return is read as s32; retail adds 0x1000 to the raw register. */
-    if (COORD_INT(task->pos.z) >
-        ((s32 (*)(s32, s32))Area_HeightSample)(task->pos.x.fixed, task->pos.y.fixed) + 0x1000) {
+    /* At +0x48 retail adds 0x1000 to the result instead of sign-extending it. */
+    if (COORD_INT(task->pos.z) > FAKE_CALL_WORD2(Area_HeightSample)(task->pos.x.fixed, task->pos.y.fixed) + 0x1000) {
         g_BattleEffectBattler->header.mode = BATTLE_ENEMY_MODE_STRIKE;
         g_BattleEffectBattler->header.step = 0;
         Effect_Reset();

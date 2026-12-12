@@ -59,15 +59,13 @@ MATCH void UI_MessageDrawPresetCursor(void) {
     index      = g_UIMessageWindow.panel_index;
     row_offset = D_8017F962[index].scale * g_UIMessageWindow.selection_index;
     panel      = g_UIPanelCurrent;
-    /* The retail call leaves both arguments unconverted; the shared u16 view of UI_CursorDraw masks each one, so the call goes through the 32-bit view. */
-    ((void (*)(s32, s32, s32))UI_CursorDraw)((panel->pos.vx >> 4) + 4,
-                                             (panel->pos.vy >> 4) + D_8017F962[index].row_offset + row_offset, 0);
+    /* Masking the coordinates replaces the nop at +0x30 with move a2,zero. */
+    FAKE_NO_PROTO(UI_CursorDraw)((panel->pos.vx >> 4) + 4,
+                                 (panel->pos.vy >> 4) + D_8017F962[index].row_offset + row_offset, 0);
 }
 
-/* The panel's x coordinate is signed (MENU_PANEL_FLOOR_X is negative), and the cursor opener's shared declaration types its first parameter u16; calling through that type would zero-extend the coordinate, which retail does not do. */
 /* func_8015A264 */
 MATCH void UI_MessageDrawChoiceCursor(void) {
-    /* FAKE: signed cursor-call prototype. */
-    ((void (*)(s16, u16, s32))UI_CursorDraw)((g_UIPanelCurrent->pos.vx >> 4) + 4,
-                                             D_801490CF[g_UIMessageWindow.selection_index], 0);
+    /* Zero-extending the signed x coordinate changes lui to addiu at +0x28. */
+    FAKE_NO_PROTO(UI_CursorDraw)((g_UIPanelCurrent->pos.vx >> 4) + 4, D_801490CF[g_UIMessageWindow.selection_index], 0);
 }

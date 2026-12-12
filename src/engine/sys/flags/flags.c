@@ -3,7 +3,7 @@
 
 /* Sets bit bit_index in the byte array at bits. */
 /* func_8015B580 */
-MATCH void SYS_SetFlag(void* bits, u8 bit_index) {
+MATCH void SYS_SetFlag(void* bits, u32 bit_index) {
     u8* p;
 
     p = (u8*)bits + ((bit_index & BYTE_MASK) >> 3);
@@ -12,7 +12,7 @@ MATCH void SYS_SetFlag(void* bits, u8 bit_index) {
 
 /* Clears bit bit_index in the byte array at bits. */
 /* func_8015B5A8 */
-MATCH void SYS_ClearFlag(void* bits, u8 bit_index) {
+MATCH void SYS_ClearFlag(void* bits, u32 bit_index) {
     u8* p;
 
     p = (u8*)bits + ((bit_index & BYTE_MASK) >> 3);

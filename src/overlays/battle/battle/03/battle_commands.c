@@ -25,31 +25,41 @@ MATCH void Battle_StartCommands(void) {
  * first one whose row is idle and queues its action step. */
 /* func_801D1D10 */
 MATCH void Battle_NextCommandMember(void) {
+    /* Direct member and step stores add a second base and move the branch at +0x18. */
+    enum {
+        COUNT           = DECOMP_OFFSETOF(BattleState, command_count),
+        SELECTION       = DECOMP_OFFSETOF(BattleState, selection),
+        MEMBER_DISTANCE = COUNT - DECOMP_OFFSETOF(BattleState, member_index),
+        STEP_DISTANCE   = COUNT - DECOMP_OFFSETOF(BattleState, phase.step),
+        MODE_DISTANCE   = SELECTION - DECOMP_OFFSETOF(BattleState, phase.mode),
+        PHASE_DISTANCE  = SELECTION - DECOMP_OFFSETOF(BattleState, phase.step)
+    };
+
+    u8* state;
     s8* cursor;
     s8* slot;
-    u8* state;
     u8  mode;
-    u8  id;
-    u32 index;
+    u8  index;
+
     if (EMI_IsReady() != 0) {
-        cursor = &g_Battle.command_count;
-        if (*cursor == 0)
+        cursor = (s8*)&g_Battle + COUNT;
+        if (*cursor == 0) {
             g_PadStates[0].held = 0;
-        if (*cursor < 3) {
+        }
+        if (*cursor < BATTLE_PARTY_CHARACTERS_COUNT) {
             slot = cursor;
-            for (; *slot < BATTLE_PARTY_CHARACTERS_COUNT; slot[0] += 1) {
-                id    = D_801462F6[*slot];
-                index = id & BYTE_MASK;
+            for (; *slot < BATTLE_PARTY_CHARACTERS_COUNT; (*slot)++) {
+                index = g_Battle.command_order[*slot];
                 if (index != GAME_NONE) {
-                    slot[-0x15] = id;
+                    slot[-MEMBER_DISTANCE] = index;
                     if (!HAS_STATUS(g_Game.members[index], STATUS_CONFUSED) &&
-                        !(g_Game.members[index].u.turn.action_flags.volatile_value &
+                        !(g_Game.members[index].u.turn.action_flags.value &
                           (BATTLER_ACTION_DRAGON_FORM_QUEUED | BATTLER_ACTION_CHARGING |
                            BATTLER_ACTION_DRAGON_FORM_BERSERK))) {
-                        g_BattleMessageSlot = (u8*)&g_Game.members[index];
+                        g_BattleMessageSlot = &g_Game.members[index];
                         g_BattleActorTurn   = &g_Game.members[index].u.turn;
-                        Battle_ShowMessage((u8*)&g_Game.members[index]);
-                        slot[-0x22] += 1;
+                        Battle_ShowMessage(&g_Game.members[index]);
+                        slot[-STEP_DISTANCE] += 1;
                         g_UIPanelTasks[4].state = 1;
                         g_UIPanelTasks[3].state = 1;
                         g_UIPanelTasks[2].state = 1;
@@ -58,18 +68,18 @@ MATCH void Battle_NextCommandMember(void) {
                 }
             }
         }
-        state = &g_Battle.selection;
+        state = (u8*)&g_Battle + SELECTION;
+        /* FAKE: folding this base adds two instructions and moves the branch at +0x18. */
         FAKE_OPAQUE(state);
-        state[0]                 = 0;
+        *state                   = 0;
         g_Battle.cursor.gene.row = 0;
-        mode                     = state[-5];
+        mode                     = state[-MODE_DISTANCE];
         g_Battle.step_counter    = 0xE;
-        state[-4]                = 0;
-        state[-5]                = mode + 1;
+        state[-PHASE_DISTANCE]   = 0;
+        state[-MODE_DISTANCE]    = mode + 1;
     }
 }
 
-/* func_801D1E8C */
 /* Reads the pad on the command menu: cancel steps back to the previous member's command,
  * confirm or a second press of the same entry opens it, select opens the party panels. */
 /* func_801D1E8C */
@@ -87,21 +97,20 @@ MATCH void Battle_ReadCommandMenu(void) {
         g_Battle.phase.step -= 1;
         count                  = g_Battle.command_count - 1;
         g_Battle.command_count = count;
-        member                 = &g_Game.members[D_801462F6[count]];
-        g_BattleMessageSlot    = &member->header.flags;
+        member                 = &g_Game.members[g_Battle.command_order[count]];
+        g_BattleMessageSlot    = member;
         member->header.mode    = 2;
         member->u.turn.action_flags.value &= ~BATTLER_ACTION_ABILITY_ALT_POSE;
-        if (((PartyMember*)g_BattleMessageSlot)->u.turn.command.type == BATTLE_COMMAND_ITEM) {
-            damage_flags = ((PartyMember*)g_BattleMessageSlot)->u.turn.damage_flags.value;
-            if (!(damage_flags & 0x4000)) {
-                Battle_RestoreItem(((PartyMember*)g_BattleMessageSlot)->u.turn.choice,
-                                   ((PartyMember*)g_BattleMessageSlot)->u.turn.command.id);
+        if (g_BattleMessageSlot->u.turn.command.type == BATTLE_COMMAND_ITEM) {
+            damage_flags = g_BattleMessageSlot->u.turn.damage_flags.value;
+            if (!(damage_flags & BATTLER_DAMAGE_UNK_14)) {
+                Battle_RestoreItem(g_BattleMessageSlot->u.turn.choice, g_BattleMessageSlot->u.turn.command.id);
             } else {
-                ((PartyMember*)g_BattleMessageSlot)->u.turn.damage_flags.value = damage_flags & ~0x4000;
+                g_BattleMessageSlot->u.turn.damage_flags.value = damage_flags & ~BATTLER_DAMAGE_UNK_14;
             }
         }
-        ((PartyMember*)g_BattleMessageSlot)->u.turn.damage_flags.value = 0;
-        ((PartyMember*)g_BattleMessageSlot)->u.turn.command.type       = BATTLE_COMMAND_EXAMINE;
+        g_BattleMessageSlot->u.turn.damage_flags.value = 0;
+        g_BattleMessageSlot->u.turn.command.type       = BATTLE_COMMAND_EXAMINE;
         return;
     }
     if (g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CONFIRM]) {
@@ -192,14 +201,10 @@ MATCH void Battle_DrawEntrances(void) {
     u8 panel_index;
 
     if ((g_PadStates[0].held & PADselect) == 0) {
-        /* FAKE: the address-held counter; `g_Battle.phase.sub_step += 1` scores 93.44%. */
-        u8* count;
-
-        count                   = &g_Battle.phase.sub_step;
         g_UIPanelTasks[2].state = 1;
         g_UIPanelTasks[1].state = 1;
         g_UIPanelTasks[3].state = 1;
-        (*count)++;
+        g_Battle.phase.sub_step++;
     }
     Battle_DrawPartyPanel(g_UIPanelTasks[1].pos.vx, g_UIPanelTasks[1].pos.vy);
     Battle_DrawDimOverlay();
@@ -232,20 +237,17 @@ MATCH void Battle_RunCommand(void) {
 
 /* func_801D251C */
 MATCH void Battle_StartDefend(void) {
-    u8* counter;
-    u8  count;
-    u8* other_record;
+    /* Direct increment changes lui a0 to lui v1 at +0x50. */
+    u8* count = &g_Battle.command_count;
+
     g_BattleActorTurn->command.type   = BATTLE_COMMAND_DEFEND;
-    g_BattleActorTurn->command.target = g_BattleMessageSlot[5];
-    other_record                      = g_BattleMessageSlot;
+    g_BattleActorTurn->command.target = g_BattleMessageSlot->slot;
     g_BattleActorTurn->damage_flags.value |= BATTLER_DAMAGE_DEFENDING;
-    *(s8*)(other_record + 1) = 2;
-    counter                  = (u8*)&g_Battle.command_count;
-    count                    = *counter;
-    g_Battle.phase.step      = 1;
-    g_Battle.phase.sub_step  = 0;
-    g_Battle.ui_step         = 0;
-    *counter                 = count + 1u;
+    g_BattleMessageSlot->header.mode = 2;
+    g_Battle.phase.step              = 1;
+    g_Battle.phase.sub_step          = 0;
+    g_Battle.ui_step                 = 0;
+    (*count)++;
 }
 
 /* counts every queued attacker's item action, marks each battler
@@ -262,7 +264,7 @@ MATCH void Battle_ArmCommands(void) {
     i                    = 0;
     if ((s8)g_Battle.command_count > 0) {
         do {
-            rank = D_801462F6[i & BYTE_MASK];
+            rank = g_Battle.command_order[i & BYTE_MASK];
             if ((rank != GAME_NONE) && ((Battle_SlotIsBlocked(rank) & BYTE_MASK) == 0)) {
                 if (g_Game.members[rank].u.turn.command.type == BATTLE_COMMAND_ITEM) {
                     Battle_RestoreItem(g_Game.members[rank].u.turn.choice, g_Game.members[rank].u.turn.command.id);

@@ -23,6 +23,7 @@ def test_native_call_types(tmp_path: Path) -> None:
         "src/engine/area/map/area_scroll_route.c",
         "src/engine/state/mode/game_action_requests.c",
         "src/engine/state/mode/game_world_map_request.c",
+        "src/engine/ui/message/ui_message_rows.c",
         "src/overlays/area/area052/13/area052_13.c",
         "src/overlays/area/area067/14/area067_14.c",
         "src/overlays/area/area086/13/area086_13.c",
@@ -33,7 +34,9 @@ def test_native_call_types(tmp_path: Path) -> None:
         "src/overlays/area/area172/13/area172_13.c",
         "src/overlays/area/area193/13/area193_13.c",
         "src/overlays/battle/battle/15/battle_range.c",
+        "src/overlays/boss/boss028/16/boss028_16.c",
         "src/overlays/menu/start/08/menu_start.c",
+        "src/overlays/scenario/scena08/00/scene_frame.c",
     ]
     result = subprocess.run(
         [*flags, "-Wcast-function-type", "-Werror", *sources],

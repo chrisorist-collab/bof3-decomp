@@ -9,7 +9,7 @@ MATCH void Battle_UpdateScreenFlash(void) {
     StepHandlers3 handlers;
 
     handlers = g_BattleScreenFlashStepHandlers;
-    handlers.steps[((u8*)(D_801EC2E0))[1]]();
+    handlers.steps[D_801EC2E0->header.mode]();
 }
 
 /* func_801E6420 */
@@ -130,7 +130,7 @@ MATCH void Battle_UpdateScreenFade(void) {
     StepHandlers3 handlers;
 
     handlers = g_BattleScreenFadeStepHandlers;
-    handlers.steps[((u8*)(D_801EC2E0))[1]]();
+    handlers.steps[D_801EC2E0->header.mode]();
 }
 
 /* func_801E6990 */
@@ -161,8 +161,8 @@ MATCH void Battle_RaiseScreenFade(void) {
 
 /* func_801E6A54 */
 MATCH void Battle_HoldScreenFade(void) {
-    volatile PartyMember* work;
-    u8                    shade;
+    PartyMember* work;
+    u8           shade;
 
     ScratchPad* sp;
 
@@ -211,17 +211,9 @@ MATCH void Battle_ScreenFlashWaitAnim(void) {
 
 /* func_801E6C20 */
 MATCH void Battle_ScreenFlashCountdown(void) {
-    volatile u16* gate;
-    u8            count;
-    u16           half;
-
     Script_AnimStepOnce();
-    count                        = SELF(PartyMember)->arg.count - 1;
-    SELF(PartyMember)->arg.count = count;
-    if (count == 0u) {
-        gate        = &g_Battle.flags;
-        half        = (*gate | 0x20u);
-        *(u16*)gate = half;
+    if (--SELF(PartyMember)->arg.count == 0) {
+        g_Battle.flags |= BATTLE_STATE_UNK_5;
         Effect_Reset();
     }
 }

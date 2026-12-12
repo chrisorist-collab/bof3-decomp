@@ -203,11 +203,13 @@ MATCH static void Area_ContestRingDrawCone(AreaRing* ring) {
     u8       shade;
     u8       i;
     u8       j;
+    s16      winding;
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
     for (i = 0; i < AREA_RING_POINTS; i++) {
-        j = (i + 1) & (AREA_RING_POINTS - 1);
-        if (MATH_TriangleWinding((Pos2*)&ring->screen_base, (Pos2*)&ring->screen[i], (Pos2*)&ring->screen[j]) > 0) {
+        j       = (i + 1) & (AREA_RING_POINTS - 1);
+        winding = MATH_TriangleWinding((Pos2*)&ring->screen_base, (Pos2*)&ring->screen[i], (Pos2*)&ring->screen[j]);
+        if (winding > 0) {
             poly = GFX_CURSOR(POLY_F3);
             SetPolyF3(poly);
             PSX_SET_SEMI_TRANSPARENT(poly);

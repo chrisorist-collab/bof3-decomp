@@ -33,6 +33,22 @@ def test_a_warning_becomes_a_site_of_its_function_and_class() -> None:
     }
 
 
+def test_inlined_warnings_belong_to_the_function_that_reads_the_values() -> None:
+    stderr = "src/a.c: In function 'previous':\n" + "".join(
+        "In function 'draw',\n"
+        "    inlined from 'update' at src/a.c:5:4:\n"
+        f"src/a.c:12:8: warning: '{name}' may be used uninitialized [-Wmaybe-uninitialized]\n"
+        "src/a.c: In function 'update':\n"
+        for name in ("x", "y")
+    )
+    assert parse(stderr) == {
+        ("src/a.c", "draw", "uninitialized"): [
+            "12: 'x' may be used uninitialized",
+            "12: 'y' may be used uninitialized",
+        ]
+    }
+
+
 def test_a_site_needs_a_row_with_a_reason() -> None:
     found = {SITE: ["5: control reaches end"]}
     hits, _ = judge(found, "")

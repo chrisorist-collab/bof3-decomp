@@ -762,7 +762,7 @@ u8 D_801EBF04 = 0;
 
 /* 0x801EBF08 */
 /* D_801EBF08 */
-u8* g_BattleMessageSlot = 0;
+PartyMember* g_BattleMessageSlot = 0;
 
 /* 0x801EBF0C */
 static u8 s_gap_801EBF0C[0x14] = {0};

@@ -53,7 +53,7 @@ bool        Area_SceneSelectRecord(s32 wanted_id);
 /* func_801A3E50 */
 void        Area_RunSetupStream(u8* cursor);
 /* func_801A4BC0 */
-void        Area_CellSetCode(s32 column, s32 row, u8 code);
+void        Area_CellSetCode(s32 column, s32 row, s32 code);
 /* Area_MoveActorRoute */
 /* func_801ABBA8 */
 void        Area_MoveActorRoute(ScriptState* sub, s32 route);

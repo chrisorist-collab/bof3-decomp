@@ -30,8 +30,7 @@ MATCH void func_801F2D28(void) {
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 16) {
         COORD_INT(SELF(Actor)->pos.y) = (COORD_INT(SELF(Actor)->pos.y) + 1) & 3;
-        /* FAKE: the u8 parameter changes the flag load from lhu to lbu. */
-        FAKE_CALL_AS(SYS_ClearFlag, void, (void*, u16))(g_SaveData.scene_event_flags, COORD_FRAC(SELF(Actor)->pos.x));
+        SYS_ClearFlag(g_SaveData.scene_event_flags, COORD_FRAC(SELF(Actor)->pos.x));
         SELF(Actor)->header.step--;
     }
     func_801F2DE8();

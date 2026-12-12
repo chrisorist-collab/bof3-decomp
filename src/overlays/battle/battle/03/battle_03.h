@@ -21,12 +21,8 @@
  * width g_Battle.panel_widths plus this margin, or this margin alone for an empty panel. */
 #define BATTLE_PANEL_SLOT_COUNT  5
 #define BATTLE_PANEL_SIZE        0x10
-/* Current enemy-work pointer cell (fixed RAM, not scratchpad). */
-#define BATTLE_CURRENT_ENEMY_PTR (*(volatile EnemyBattler**)&g_BattleCurrentEnemy)
 /* Additional fixed-base tables and dispatch helpers. */
 #define BATTLE_ENDING_BYTES      ((volatile u8*)&g_Battle.phase)
-/* Single fixed-address globals (inline; no symbol binding required). */
-#define BATTLE_GLOBAL_WORD_598C  (*(uptr_alias*)&g_GfxPrimCursor)
 /* D_80033A08 as a fixed address: retail indexes the window colour words as a literal (addu at,index,at). */
 #define BATTLE_GLOBAL_BYTES_3A08 ((u8*)&g_AreaPaletteArena[1][4])
 /* The same window color words read a halfword at a time: 32 per window style. */
@@ -189,12 +185,9 @@ extern BattleSelection g_BattleSelections[];
  * names. */
 /* FAKE: Battle_RoundEndStartRound and Battle_GetActionLock only match with the flags cell as its own volatile word. */
 /* D_80145FB8 and D_80148332 are declared in game/state.h and battle/records.h. */
-FAKE_ALIAS_DECL(u8 D_801462F6[]);
 /* The active record's 0x118 result cells. */
 FAKE_ALIAS_DECL(volatile u8 D_801463BA);
 FAKE_ALIAS_DECL(u32 D_801463D0);
-/* D_801463D8 */
-FAKE_ALIAS_DECL(s16 D_801463DA);
 /* The units that must reload the cell after every store read it volatile. */
 /* D_80148332 declared in battle/records.h. */
 /* UI state byte of the 0x8014837A bundle the entrance sequence writes; the
@@ -346,7 +339,6 @@ extern volatile u16     D_801EB09C[][10]; /* Event-script records (10 halfwords 
 extern s8               D_801EB0B1[];
 /* D_801EB108 */
 extern u8               s_BattlePanelYOffsets[];
-extern u8               D_801EB109[];
 /* D_801EB120 */
 extern Callback         g_BattlePartyModeHandlers[];
 extern Callback         g_BattlePartyMode3StepHandlers[];
@@ -449,7 +441,7 @@ extern u8  D_801EC303;
 void        Battle_RunEnemyEvents(void);
 /* func_8009D198 */
 void        Battle_ApplyQueuedHit(void);
-u16         func_800A2AE0(u8 battler_index);
+s16         func_800A2AE0(u8 battler_index, u16 element_mask);
 /* func_800A31E0 */
 void        Battle_AddStatus(u8 battler_index, u16 status_mask);
 /* func_800A36F0 */
@@ -726,8 +718,6 @@ void        Battle_AddMessage(u8 index, u8 record_type, u8* text);
 u8          Battle_HasPendingMessages(void);
 void        Battle_SetTextPartyName(u32 party_slot);
 void        Battle_SetTextEnemyName(u32 enemy_index);
-/* func_801DEA64 */
-void        Battle_ShowMessage(u8* message_slot);
 void        Battle_PlayVictorySE(void);
 /* func_801DEBC4 */
 void        Battle_QueueScriptMessage(u32 script_index, u32 event_index);

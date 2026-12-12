@@ -139,7 +139,7 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
     }
     if (status & (STATUS_PARALYZED | STATUS_CONFUSED | STATUS_SLEEPING)) {
         if (status & STATUS_SLEEPING) {
-            *(volatile s16*)&D_801463DA |= 0x40;
+            g_Battle.wake_cure_flags |= STATUS_SLEEPING;
             if (BATTLER_IS_PLAYER(target_slot)) {
                 Battle_CureStatus(g_Game.members[target_slot].slot, STATUS_SLEEPING);
                 g_Game.members[target_slot].u.turn.counter = 0;
@@ -152,7 +152,7 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
             }
         }
         if (status & STATUS_CONFUSED) {
-            *(volatile s16*)&D_801463DA |= 0x20;
+            g_Battle.wake_cure_flags |= STATUS_CONFUSED;
             if (BATTLER_IS_PLAYER(target_slot)) {
                 Battle_CureStatus(g_Game.members[target_slot].slot, STATUS_CONFUSED);
                 g_Game.members[target_slot].u.turn.counter = 0;
@@ -204,56 +204,41 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
     return damage;
 }
 
-/* Byte-displacement views over the local-work array (stride 0x140) and the
- * enemy-work array (stride 0x118). */
-
-/* conditionally zeroes one local status bit after a random gate,
- * otherwise passing through the signed damage value unchanged.
- */
 /* func_801DC73C */
 MATCH static u32 Battle_RollHitOnParty(s16 damage, u32 battler_index, u32 target_index) {
-    u16 flags;
+    u16 blind;
+    /* Using target_index directly saves a2 instead of a0 at +0x10. */
+    u32 index = target_index;
     s32 threshold;
-    u32 index;
-    /* FAKE: enemy-index temp in v0; clean C leaves the v0/v1 tie-break
-    * swapped (retail scales in v1, keeps the index in v0). */
-    FAKE_REG(u32, enemy_index, "v0");
 
-    index = target_index;
-    if ((g_Battle.flags & BATTLE_STATE_CRITICAL) != 0u) {
-        return (s32)damage;
+    if (g_Battle.flags & BATTLE_STATE_CRITICAL) {
+        return damage;
     }
 
     battler_index &= BYTE_MASK;
     if (BATTLER_IS_PLAYER(battler_index)) {
-        flags = g_Game.members[battler_index].chr.status;
+        blind = g_Game.members[battler_index].chr.status & STATUS_BLIND;
+    test_blind:
+        /* Retail jumps back here from the enemy load. Joining the tests changes beqz to bnez at +0x78. */
+        if (!blind) {
+            goto evasion;
+        }
+        if (!RANDOM_MASK(2)) {
+            goto evasion;
+        }
+        goto miss;
     } else {
-        goto enemy;
+        blind = ENEMY_COMBATANT(battler_index).status & STATUS_BLIND;
+        goto test_blind;
     }
 
-have_flags:
-    if ((flags & STATUS_BLIND) == 0u) {
-        goto after_enemy;
-    }
-    if (RANDOM_MASK(2u) == 0u) {
-        goto after_enemy;
-    }
-    goto clear;
-
-enemy:
-    enemy_index = battler_index - 3u;
-    flags       = g_BattleEnemyBattlers[enemy_index].status;
-    /* run the shared flag test */
-    goto have_flags;
-
-after_enemy:
+evasion:
     threshold = g_BattleCalcStats[0].evasion;
     if (threshold < RANDOM_PERCENT()) {
-        /* threshold passed: clear the status instead */
-        return (s32)damage;
+        return damage;
     }
 
-clear:
+miss:
     g_Game.members[index & BYTE_MASK].u.turn.target_flags &= ~BATTLE_HIT_HP_LANDED;
     return 0u;
 }
@@ -363,39 +348,31 @@ MATCH static u32 Battle_CalcPartyDefense(void) {
     return (sum + g_BattleCalcStats[0].defense) >> 1u;
 }
 
-/* Record views: the scale-index byte sits at record offset 0xA4 of the local
- * work array (stride 0x140) and at record offset 0xB4 of the enemy work array
- * (stride 0x118). */
-
 /* func_801DCD50 */
 MATCH static u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_value) {
     s32  value;
     s32  damage;
     u32  slot;
-    u16* scratch;
-    /* FAKE: pins the first flag read to a1. */
-    FAKE_REG(u16, flags, "a1");
-    /* FAKE: pins the masked flag value to v0. */
-    FAKE_REG(u16, mask, "v0");
-    s16 element;
+    s16* scratch;
+    u16  elements;
+    s16  element;
 
     damage = damage_value << 8;
     value  = (0x100 - ((damage / 0x3E800) << 17)) >> 8;
     CLAMP_MIN(value, 0xCD);
-    scratch = (u16*)g_ScratchPad.cells.bytes;
-    damage  = ((damage * value) >> 8) * D_801EAFA0[RANDOM_MASK(7u)] >> 8;
-    flags   = *scratch;
-    mask    = flags & 0x1Fu;
-    if (mask != 0u) {
-        element = func_800A2AE0(battler_index);
+    scratch  = g_ScratchPad.cells.halves;
+    damage   = ((damage * value) >> 8) * D_801EAFA0[RANDOM_MASK(7u)] >> 8;
+    elements = *scratch;
+    if (elements & (ELEM_FIRE | ELEM_FROST | ELEM_ELECTRIC | ELEM_EARTH | ELEM_WIND)) {
+        element = func_800A2AE0(battler_index, elements);
         damage  = (damage * element) / PERCENT_FULL;
     }
-    if ((*scratch & 0x20u) != 0u) {
+    if ((*scratch & ELEM_HOLY) != 0u) {
         if (BATTLER_IS_PLAYER(battler_index)) {
             damage = (damage * D_801EAFC0[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_HOLY]]) /
                      PERCENT_FULL;
         } else {
-            slot = battler_index - 3u;
+            slot = battler_index - BATTLE_PARTY_CHARACTERS_COUNT;
             damage =
                 (damage * D_801EAFC0[g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_HOLY]]) / PERCENT_FULL;
         }
@@ -427,47 +404,19 @@ MATCH void Battle_SetPoisonDamage(u32 battler_index) {
 
 /* func_801DCFD0 */
 MATCH static void Battle_CopyMembersToCharacters(void) {
-    u32        index;
-    s32        member_offset;
-    u8         party_slot;
-    Character* dest;
-    Character* src;
+    u8 index;
 
-    index = 0;
-    if (g_Game.party_size != 0) {
-        do {
-            party_slot    = index & BYTE_MASK;
-            member_offset = party_slot * sizeof(PartyMember);
-            dest          = &g_SaveData.characters[g_Game.members[party_slot].character_index];
-            src           = (Character*)(D_80145F04 + member_offset);
-            *dest         = *src;
-            index += 1;
-        } while (((index & BYTE_MASK)) < (g_PartySize));
+    /* Using g_Game.party_size hoists its address into v1 instead of v0 at +0x0. */
+    for (index = 0; index < g_PartySize; index++) {
+        g_SaveData.characters[g_Game.members[index].character_index] = g_Game.members[index].chr;
     }
 }
-
-/* Byte-displacement views over the active-count byte, the local-work array
- * (stride 0x140) and the ability template records (stride 0xA4). */
 
 /* func_801DD08C */
 MATCH void Battle_CopyCharactersToMembers(void) {
     u8 index;
 
-    index = 0u;
-    while (index < g_Battle.party_count) {
-        u32        work_offset;
-        u8         template_index;
-        Character* src;
-        Character* dest;
-
-        work_offset    = index * sizeof(PartyMember);
-        template_index = g_Game.members[index].character_index;
-        src            = &g_SaveData.characters[template_index];
-        dest           = (Character*)(g_Game.members[0].chr.name + work_offset);
-        *dest          = *src;
-        /* FAKE: FAKE_BARRIER holds the trailing-word copy before the increment;
-         * without it the load-delay nop slot is filled by the increment. */
-        FAKE_ORDER_FENCE(); /* FAKE: preserves the retail instruction order. */
-        index++;
+    for (index = 0; index < g_Battle.party_count; index++) {
+        g_Game.members[index].chr = g_SaveData.characters[g_Game.members[index].character_index];
     }
 }

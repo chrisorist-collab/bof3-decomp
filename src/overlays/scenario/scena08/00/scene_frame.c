@@ -1185,8 +1185,8 @@ MATCH void Scene_ModeEnterArea(void) {
                 Area_ScrollAdvance(
                     Area_HeightSample(g_AreaScrollTargetX = TO_COORD_HALF(10), g_AreaScrollTargetY = TO_COORD(20)));
                 Area_InitMapRenderer();
-                /* retail bug: an extra flags argument shifts 20 out, so flag 20 is never set here */
-                ((void (*)(void*, void*, u8))SYS_SetFlag)(g_SceneFlags, g_SceneFlags, 20);
+                /* Retail uses the low byte of the flags address as the index. Dropping 20 from a2 moves the branch at +0x478. */
+                FAKE_CALL_WITH_EXTRA(SYS_SetFlag, 20, g_SceneFlags, PSX_GUEST_ADDR(g_SceneFlags));
                 g_ScenarioState.step     = 10;
                 g_ScenarioState.sub_step = 10;
             }

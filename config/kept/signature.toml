@@ -12,7 +12,7 @@ reason = "CdSyncCallback expects CdlCB (u_char, u_char*) but CD_OnSync takes s32
 [[kept]]
 file = "src/engine/game/00/data.c"
 kind = "cast-function-type"
-reason = "g_SceneObjects holds SceneActorCallback (void(*)(void*, void*)) entries alongside overlay-shared addresses (func_801F2C04, func_801F3A6C) and func_801A8714 whose declarations return s32 (area_run_cell_hook reads the result; func_801A8714 emits move v0,zero)"
+reason = "g_SceneObjects ignores results, but Area_RunCellHook consumes the values returned by func_801F2C04 and func_801F3A6C at shared overlay addresses. Giving func_801A8714 the void SceneActorCallback signature replaces move v0,zero with nop at +0x10."
 
 [[kept]]
 file = "src/engine/sound/xa/xa.c"
@@ -21,109 +21,7 @@ kind = "cast-function-type"
 reason = "CdSyncCallback expects CdlCB (u_char, u_char*) but SND_XASetSyncResult takes s32 intr; narrowing it to u_char adds andi a0,a0,0xff at +0x0 and grows it from 0x58 to 0x5C"
 
 [[kept]]
-file = "src/engine/state/mode/game_scenario_dispatch.c"
-name = "func_801C2018"
-kind = "cast-function-type"
-reason = "SYS_SetFlag takes u8 bit_index; a plain call masks bit_index at +0x1F4 (andi a1,s0,0xff where retail has move a1,s0)"
-
-[[kept]]
-file = "src/engine/ui/message/ui_message_rows.c"
-name = "UI_MessageDrawPresetCursor"
-kind = "cast-function-type"
-reason = "UI_CursorDraw takes u16 x, y; a plain call adds masks and grows UI_MessageDrawPresetCursor from 0x8C to 0x90 (first diff at +0x30: nop becomes move a2,zero); widening UI_CursorDraw breaks battle/15"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_escape.c"
-name = "Battle_StartEscapeScroll"
-kind = "cast-function-type"
-reason = "Area_HeightSample returns s16 but the caller reads the whole register; a plain call adds the sign extension (image 15 moves)"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_gene_menu.c"
-name = "Battle_GeneEditConfirmPrompt"
-kind = "cast-function-type"
-reason = "UI_CursorDraw takes u16 x, y; retail passes the unmasked s32 cursor expression; a plain call adds andi 0xffff (Battle_GeneEditConfirmPrompt, first difference at +0x80)"
-
-[[kept]]
-file = "src/overlays/battle/battle/15/battle_menu_draw.c"
-name = "Battle_DrawAPPanel"
-kind = "cast-function-type"
-reason = "retail passes a fourth word to UI_CursorDraw (three parameters) and unmasked coordinates; a plain call drops the word and adds the masks"
-
-[[kept]]
 file = "src/overlays/bmagic/magic086/03/barrier.c"
-name = "BMagic_BarrierRingUpdate"
+name = "BMagic_BarrierRingDraw"
 kind = "uninitialized"
-reason = "BMagic_BarrierRingDraw (inlined into BMagic_BarrierRingUpdate) passes x and y set in the matching else arm across RotTransPers4; initializing them grows BMagic_BarrierRingDraw from 0x658 to 0x660 (first difference at +0x4: sw s8,104(sp) for sw ra,108(sp))"
-
-[[kept]]
-file = "src/overlays/bmagic/magic086/03/barrier.c"
-name = "BMagic_BarrierSparkDraw"
-kind = "uninitialized"
-reason = "x and y are set and read under the same test ((i & 7) == spark or next, step 0 negated); the compiler cannot see the two tests agree, and since the SDK long became s32 it reports the read"
-
-[[kept]]
-file = "src/overlays/bmagic/magic150/03/eye_beam.c"
-name = "BMagic_EyeBeamDrawRing"
-kind = "cast-function-type"
-reason = "MATH_TriangleWinding returns s16 but the caller tests the whole register; a plain call adds sll (BMagic_EyeBeamDrawRing, first difference at +0x1C4: sll v0,v0,0x10 for bgez v0)"
-
-[[kept]]
-file = "src/overlays/boss/boss028/16/boss028_16.c"
-name = "Boss_FallDropEffect"
-kind = "cast-function-type"
-reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)"
-
-[[kept]]
-file = "src/overlays/boss/boss028/16/boss028_16.c"
-name = "Boss_BounceDropEffect"
-kind = "cast-function-type"
-reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)"
-
-[[kept]]
-file = "src/overlays/boss/boss028/16/boss028_16.c"
-name = "Boss_RiseDropEffect"
-kind = "cast-function-type"
-reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x44: sll v0,v0,0x10 for addiu v0,v0,512)"
-
-[[kept]]
-file = "src/overlays/boss/boss054/16/boss054_16.c"
-name = "Boss_FallDropProjectile"
-kind = "cast-function-type"
-reason = "Area_HeightSample returns s16 but the caller adds to the whole register; a plain call adds sll (first difference +0x48: sll v0,v0,0x10 for addiu v0,v0,384)"
-
-[[kept]]
-file = "src/overlays/menu/shisu/00/shisu_screen.c"
-name = "func_801D2308"
-kind = "cast-function-type"
-reason = "MATH_TriangleWinding returns s16 and the caller tests the whole register (> 0); a plain call adds the sign extension (sll v0,v0,0x10 where retail has blez v0)"
-
-[[kept]]
-file = "src/overlays/menu/shop/00/menu_party_swap.c"
-name = "Menu_PartySwapOpenInit"
-kind = "cast-function-type"
-reason = "the caller copies the whole result of Party_CountOrder (u8); a plain call adds andi t1,v0,0xff where retail has move t1,v0"
-
-[[kept]]
-file = "src/overlays/scenario/scena08/00/scene_frame.c"
-name = "Scene_ModeEnterArea"
-kind = "cast-function-type"
-reason = "retail bug passes 3 arguments (g_SceneFlags, g_SceneFlags, 20) to 2-parameter SYS_SetFlag, shifting 20 into a2; a plain call drops the extra register setup"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.c"
-name = "Scene_FirstPartCount"
-kind = "cast-function-type"
-reason = "plain Item_Count call (u8 parameters) moves the mask after the add: first differing instruction andi a1,s0,0xff becomes addiu a1,s0,78"
-
-[[kept]]
-file = "src/overlays/scenario/scena10/00/scena10_00.c"
-name = "Scene_PickUpItem"
-kind = "cast-function-type"
-reason = "plain SYS_SetFlag call (u8 bit parameter) adds andi a1,a1,0xff after addiu a1,a1,32 in the jal delay slot"
-
-[[kept]]
-file = "src/overlays/scenario/scena17/00/scena17_00.c"
-name = "Scene_EnterSaveMenu"
-kind = "cast-function-type"
-reason = "plain SYS_ClearFlag call (u8 bit parameter) adds andi a1,s0,0xff in place of move a1,s0 in the jal delay slot"
+reason = "The same spark, next and step tests guard the x and y writes and reads across RotTransPers4. Initializing them grows the function from 0x658 to 0x660 and changes sw ra,108(sp) to sw s8,104(sp) at +0x4. Caching the condition grows the frame from 112 to 120 bytes at +0x0."

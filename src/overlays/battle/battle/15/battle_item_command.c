@@ -48,7 +48,7 @@ MATCH static void Battle_SelectItem(void) {
     if (g_BattleChoicePanel.items.state != 0u) {
         return;
     }
-    slot = g_BattleMessageSlot[5];
+    slot = g_BattleMessageSlot->slot;
     g_Game.members[slot].u.turn.damage_flags.volatile_value &= 0xBFFFu;
     if (g_BattleChoicePanel.items.state == 0u) {
         D_801485DC = 1u;
@@ -140,7 +140,7 @@ MATCH static void Battle_SelectItem(void) {
         D_801454FD                                             = g_UIPanelTasks[16].v.items.group;
         D_801454FE                                             = g_UIPanelTasks[16].v.items.first;
         D_801454FF                                             = g_UIPanelTasks[16].v.items.cursor;
-        g_BattleMessageSlot[0x119]                             = 0u;
+        g_BattleMessageSlot->u.turn.command.type               = BATTLE_COMMAND_EXAMINE;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_Battle.ui_step += 1u;
         return;
@@ -193,7 +193,7 @@ MATCH static void Battle_RouteItemTarget(void) {
             g_BattleActorTurn->command.target = BATTLE_TARGET_PARTY_SIDE;
         }
     } else {
-        g_BattleActorTurn->command.target = g_BattleMessageSlot[5];
+        g_BattleActorTurn->command.target = g_BattleMessageSlot->slot;
     }
     g_Battle.ui_step = 4u;
     g_Battle.ui_mode = 3u;
@@ -323,11 +323,11 @@ MATCH static void Battle_ConfirmItem(void) {
     u8* group;
 
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-    cursor                          = &g_UIPanelTasks[16].v.items.cursor;
-    group                           = cursor - 2;
-    g_Battle.selection_latch        = 0u;
-    g_BattleActorTurn->command.type = BATTLE_COMMAND_ITEM;
-    g_BattleMessageSlot[1]          = 2u;
+    cursor                           = &g_UIPanelTasks[16].v.items.cursor;
+    group                            = cursor - 2;
+    g_Battle.selection_latch         = 0u;
+    g_BattleActorTurn->command.type  = BATTLE_COMMAND_ITEM;
+    g_BattleMessageSlot->header.mode = 2u;
 
     g_Battle.command_count += 1u;
     g_BattleMessages[((D_801EC328 - 1) & 0xF)].record_type = 1u;
@@ -350,7 +350,7 @@ MATCH static void Battle_ConfirmItem(void) {
 /* func_80099114 */
 MATCH static void Battle_CancelItem(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-    Battle_ShowMessage((void*)BATTLE_ACTIVE_MESSAGE_SLOT_PTR);
+    Battle_ShowMessage(g_BattleMessageSlot);
     g_Battle.phase.step      = 4u;
     g_Battle.phase.sub_step  = 2u;
     g_Battle.selection_latch = 0u;

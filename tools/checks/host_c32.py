@@ -90,7 +90,7 @@ WARNING_CLASS = {
     "implicit-function-declaration": "implicit-declaration",
 }
 WARNING = re.compile(r"^(\S+?):(\d+):\d+: warning: (.*) \[-W([a-z-]+)\]$")
-IN_FUNCTION = re.compile(r"^\S+: In function '([^']+)':$")
+IN_FUNCTION = re.compile(r"^(?:\S+: )?In function '([^']+)'[:,]$")
 TOP = re.compile(r"^\S+: At top level:$")
 FAMILY = re.compile(r"^src/(?:overlays/)?([a-z0-9]+)(?:/|$)")
 CAST_TYPES = re.compile(
@@ -183,7 +183,7 @@ def scan_unit(
         pre_hash = hashlib.sha1(text).hexdigest()
         key = (
             cache
-            / hashlib.sha1(f"hostc32v4\0{compiler_id}\0{pre_hash}".encode()).hexdigest()
+            / hashlib.sha1(f"hostc32v5\0{compiler_id}\0{pre_hash}".encode()).hexdigest()
         )
         if key.is_file() and key.stat().st_size:
             stored = json.loads(key.read_text(encoding="utf-8"))

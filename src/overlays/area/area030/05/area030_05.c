@@ -523,7 +523,8 @@ MATCH static u8 Fishing_ShopTradeBlocked(s32 slot, s32 amount) {
         if (need_item == GAME_NONE) {
             return false;
         }
-        if ((Item_Count(ITEM_CATEGORY_ITEM, (need_item + ITEM_JELLYFISH), 0) & HALF_MASK) <
+        need_item += ITEM_JELLYFISH;
+        if ((Item_Count(ITEM_CATEGORY_ITEM, need_item, 0) & HALF_MASK) <
             g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot & BYTE_MASK]].need[FISHING_TRADE_NEED_COUNT][i] *
                 (amount & BYTE_MASK)) {
             return true;

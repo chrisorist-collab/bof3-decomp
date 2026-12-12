@@ -26,7 +26,7 @@ MATCH static void Menu_PartySwapOpenInit(void) {
     FAKE_STACK_PADS(u8, 24);
     s32 party_count;
     s32 search_limit;
-    s32 count;
+    u8  count;
     s32 flag_index;
     s32 standby_index;
     s32 record_offset;
@@ -44,9 +44,8 @@ MATCH static void Menu_PartySwapOpenInit(void) {
     u8  standby_value;
     s32 total;
 
-    /* The retail copies the whole $v0 (move t1,v0); shop_00.h declares Party_CountOrder as u8(u8), so the call is made through a word-typed pointer. */
-    count         = ((s32 (*)(u8))Party_CountOrder)(0);
-    search_limit  = count & BYTE_MASK;
+    count         = Party_CountOrder(PARTY_ORDER_FIELD);
+    search_limit  = count;
     record        = &g_SaveData.characters[0].character_id;
     record_offset = 0;
     D_801E6250    = 0;
@@ -72,7 +71,7 @@ MATCH static void Menu_PartySwapOpenInit(void) {
         record += PARTY_RECORD_STRIDE;
         record_offset += PARTY_RECORD_STRIDE;
     } while ((sptr)record < (sptr)&g_SaveData.characters[CHAR_INDEX_COUNT].character_id);
-    party_count = count & BYTE_MASK;
+    party_count = count;
     marked      = 0;
     if (party_count > 0) {
         flag_value = 1;

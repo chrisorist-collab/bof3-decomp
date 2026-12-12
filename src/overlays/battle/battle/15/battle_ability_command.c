@@ -36,7 +36,7 @@ MATCH static void Battle_SetCommandType(void) {
         }
     }
     stage            = g_BattleUIStep;
-    message_slot     = g_BattleMessageSlot[5];
+    message_slot     = g_BattleMessageSlot->slot;
     g_Battle.ui_mode = 0u;
     g_Battle.ui_step = (stage + 1u);
     D_80148656       = message_slot;
@@ -133,7 +133,7 @@ MATCH static void Battle_ChooseAbility(void) {
     if (cursor != sel->cursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
-    message = (u8*)&D_80148656;
+    message = &D_80148656;
     /* FAKE: materialize the message address before the group address. */
     FAKE_ORDER_FENCE();
     group = (BattleSelectionGroup*)&g_BattleChoicePanel.abilities.ability_type;
@@ -176,7 +176,7 @@ MATCH static void Battle_ChooseAbility(void) {
         g_UIPanelTasks[19].active           = 0u;
         if (turn->command.id == 0x97u) {
             g_BattleMessageState              = 2u;
-            g_BattleActorTurn->command.target = g_BattleMessageSlot[5];
+            g_BattleActorTurn->command.target = g_BattleMessageSlot->slot;
             g_Battle.phase.sub_step           = 7u;
             g_Battle.ui_step                  = 0u;
             return;
@@ -190,7 +190,7 @@ MATCH static void Battle_ChooseAbility(void) {
  */
 /* func_80097574 */
 MATCH static bool Battle_IsAbilityLocked(void) {
-    u8* slot = (u8*)&D_80148656;
+    u8* slot = &D_80148656;
     u8* entry;
 
     entry = Party_GetAbilities(*slot, g_UIPanelTasks[16].v.abilities.ability_type, 1);
@@ -226,7 +226,7 @@ MATCH static void Battle_RouteAbilityTarget(void) {
             g_BattleActorTurn->command.target = BATTLE_TARGET_PARTY_SIDE;
         }
     } else {
-        g_BattleActorTurn->command.target = g_BattleMessageSlot[5];
+        g_BattleActorTurn->command.target = g_BattleMessageSlot->slot;
     }
     g_Battle.ui_step = 4u;
     g_Battle.ui_mode = 3u;
@@ -273,9 +273,7 @@ MATCH static void Battle_SelectAbilityEnemyTarget(void) {
         g_Battle.ui_mode = 3u;
         return;
     }
-    /* FAKE: plain read of the message-slot selector: the volatile qualifier
-     * makes the scheduler fill the branch delay slot and shifts the call. */
-    message = (u8*)&D_80148656;
+    message = &D_80148656;
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
     entry   = Party_GetAbilities(message[0], g_UIPanelTasks[16].v.abilities.ability_type, 1);
     if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) !=
@@ -314,9 +312,7 @@ MATCH static void Battle_SelectAbilityPartyTarget(void) {
         g_Battle.ui_mode = 3u;
         return;
     }
-    /* FAKE: plain read of the message-slot selector: the volatile qualifier
-     * makes the scheduler fill the branch delay slot and shifts the call. */
-    message = (u8*)&D_80148656;
+    message = &D_80148656;
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
     entry   = Party_GetAbilities(message[0], g_UIPanelTasks[16].v.abilities.ability_type, 1);
     if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) !=
@@ -352,9 +348,9 @@ MATCH static void Battle_SelectAbilityPartyTarget(void) {
 /* func_80097C0C */
 MATCH static void Battle_ResetSelectionLatch(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-    g_Battle.selection_latch        = 0;
-    g_BattleActorTurn->command.type = BATTLE_COMMAND_ABILITY;
-    g_BattleMessageSlot[1]          = 2;
+    g_Battle.selection_latch         = 0;
+    g_BattleActorTurn->command.type  = BATTLE_COMMAND_ABILITY;
+    g_BattleMessageSlot->header.mode = 2;
 
     g_Battle.command_count += 1u;
     g_BattleMessages[((D_801EC328 - 1) & 0xF)].record_type = 1u;
@@ -368,7 +364,7 @@ MATCH static void Battle_ResetSelectionLatch(void) {
 /* func_80097CBC */
 MATCH static void Battle_SetPhaseStep(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-    Battle_ShowMessage((void*)BATTLE_ACTIVE_MESSAGE_SLOT_PTR);
+    Battle_ShowMessage(g_BattleMessageSlot);
     g_Battle.phase.step      = 4u;
     g_Battle.selection_latch = 0u;
 
@@ -409,9 +405,7 @@ MATCH static void Battle_ToggleAbilityTargetSide(void) {
     } else if ((held & g_InputMasks[BATTLE_INPUT_CONFIRM]) != 0u) {
         g_Battle.ui_mode = 2u;
     } else if ((INPUT_REPEATED(held, INPUT_DIRECTIONAL) & INPUT_DIRECTIONAL) != 0) {
-        /* FAKE: plain read of the message-slot selector: the volatile qualifier
-         * makes the scheduler fill the branch delay slot and shifts the call. */
-        message = (u8*)&D_80148656;
+        message = &D_80148656;
         entry   = Party_GetAbilities(message[0], g_UIPanelTasks[16].v.abilities.ability_type, 1);
         if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags &
              ABILITY_TARGET_FLAG_BOTH_SIDES) != 0u) {
@@ -440,7 +434,7 @@ MATCH static void Battle_InitAbilityPanel(void) {
     panel->panel        = 8;
     panel->mode         = 2;
     panel->state        = 2;
-    entry_index         = g_BattleMessageSlot[5];
+    entry_index         = g_BattleMessageSlot->slot;
     actor_turn          = g_BattleActorTurn;
     panel->member       = entry_index;
     panel->ability_type = g_SaveData.battle_ability_cursors[entry_index][0];
@@ -458,7 +452,7 @@ MATCH static void Battle_InitAbilityPanel(void) {
     }
     panel->pos.vx             = 0x140;
     panel->pos.vy             = 0x3F;
-    tail                      = g_BattleMessageSlot[5];
+    tail                      = g_BattleMessageSlot->slot;
     g_UIPanelTasks[19].active = 0;
     g_UIPanelTasks[19].panel  = 8;
     g_UIPanelTasks[19].mode   = 0;
@@ -469,7 +463,7 @@ MATCH static void Battle_InitAbilityPanel(void) {
 /* func_80097FE8 */
 MATCH void Battle_OpenChoicePanel(void) {
     BattleAbilityPanel* panel;
-    u8*                 message_slot;
+    PartyMember*        message_slot;
     BattleTurn*         actor_turn;
     u32                 flags;
     u8                  entry_index;
@@ -483,7 +477,7 @@ MATCH void Battle_OpenChoicePanel(void) {
     panel->state          = 2;
     message_slot          = g_BattleMessageSlot;
     panel->ability_type   = 2;
-    entry_index           = message_slot[5];
+    entry_index           = message_slot->slot;
     actor_turn            = g_BattleActorTurn;
     panel->drawn_cursor   = GAME_NONE;
     panel->type           = 2;
@@ -493,7 +487,7 @@ MATCH void Battle_OpenChoicePanel(void) {
     panel->pos.vx         = 0x140;
     panel->pos.vy         = 0x3F;
     panel->tab_switchable = flags & 2;
-    D_80148656            = message_slot[5];
+    D_80148656            = message_slot->slot;
     panel += 3;
     panel->active = 0;
     panel->panel  = eight;

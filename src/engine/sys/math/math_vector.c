@@ -16,12 +16,14 @@ MATCH void MATH_SetIdentity(MATRIX* matrix) {
 
 /* The cross product of (first - origin) and (second - first). */
 /* func_801AFF90 */
-MATCH s16 MATH_TriangleWinding(Pos2* origin, Pos2* first_point, Pos2* second_point) {
+MATCH s32 MATH_TriangleWinding(Pos2* origin, Pos2* first_point, Pos2* second_point) {
     s16 first_x;
     s16 first_y;
+    s16 winding;
 
     first_x = first_point->vx;
     first_y = first_point->vy;
-    return (((first_x - origin->vx) * (second_point->vy - first_y)) -
-            ((first_y - origin->vy) * (second_point->vx - first_x)));
+    winding = ((first_x - origin->vx) * (second_point->vy - first_y)) -
+              ((first_y - origin->vy) * (second_point->vx - first_x));
+    return winding;
 }

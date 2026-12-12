@@ -154,7 +154,7 @@ MATCH static void Battle_GeneChoiceClose(void) {
     u8* counter;
     u8  mode;
 
-    counter                  = (u8*)&g_Battle.ui_mode;
+    counter                  = &g_Battle.ui_mode;
     mode                     = *counter;
     g_UIPanelTasks[21].state = 2;
     *counter                 = mode + 1;
@@ -198,7 +198,7 @@ MATCH static void Battle_UpdateGeneLeftList(void) {
 /* Sets g_UIPanelTasks[21].state to 2, clears g_UIPanelTasks[21].v.selection.cursor and increments g_Battle.ui_mode. */
 /* func_800A4C44 */
 MATCH static void Battle_GeneLeftListBegin(void) {
-    u8* counter = (u8*)&g_Battle.ui_mode;
+    u8* counter = &g_Battle.ui_mode;
     u8  count   = *counter;
 
     g_UIPanelTasks[21].state              = 2;
@@ -253,7 +253,7 @@ MATCH static void Battle_GeneLeftListPick(void) {
     pad   = *padp;
     if (pad & g_InputMasks[BATTLE_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        state = (u8*)&g_Battle.ui_mode;
+        state = &g_Battle.ui_mode;
         *state += 1;
         return;
     }
@@ -344,7 +344,7 @@ MATCH static bool Battle_CanPayLeftGeneRow(void) {
     if (slot_02 != GAME_NONE) {
         sum += g_GeneAPCosts[slot_02];
     }
-    return g_Game.members[g_BattleMessageSlot[5]].chr.ap >= (sum & BYTE_MASK);
+    return g_Game.members[g_BattleMessageSlot->slot].chr.ap >= (sum & BYTE_MASK);
 }
 
 /* func_800A50B8 */
@@ -357,7 +357,7 @@ MATCH static void Battle_GeneLeftListOpenConfirm(void) {
     g_UIPanelTasks[21].mode   = 0;
     g_UIPanelTasks[21].state  = 0;
     g_UIPanelTasks[21].pos.vy = 0x3F;
-    counter                   = (u8*)&g_Battle.ui_mode;
+    counter                   = &g_Battle.ui_mode;
     count                     = *counter;
     g_BattlePanelMode         = 2;
     *counter                  = (count + 1);
@@ -400,8 +400,9 @@ MATCH static void Battle_GeneLeftListApply(void) {
 
     Battle_SetGeneCount();
     g_BattlePanelMode = 2;
-    BATTLE_ACTIVE_MEMBER->u.turn.action_flags.volatile_value |= BATTLER_ACTION_ABILITY_ALT_POSE;
-    counter  = (u8*)&g_Battle.ui_mode;
+    /* A plain read moves the panel mode store, replacing li v0,2 at +0xA0 with nop. */
+    g_BattleMessageSlot->u.turn.action_flags.volatile_value |= BATTLER_ACTION_ABILITY_ALT_POSE;
+    counter  = &g_Battle.ui_mode;
     *counter = *counter + 1;
 }
 
@@ -433,7 +434,7 @@ MATCH static void Battle_GeneGridBegin(void) {
     u8* counter;
     u8  mode;
 
-    counter                  = (u8*)&g_Battle.ui_mode;
+    counter                  = &g_Battle.ui_mode;
     g_UIPanelTasks[17].state = 2;
     mode                     = *counter;
     g_BattleMessageState     = 1;
@@ -516,7 +517,7 @@ MATCH static void Battle_GeneGridPick(void) {
             } else {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             }
-        } else if (g_Battle.gene_count != 0 && BATTLE_ACTIVE_MEMBER->chr.ap >= D_801463B8[0]) {
+        } else if (g_Battle.gene_count != 0 && g_BattleMessageSlot->chr.ap >= D_801463B8[0]) {
             g_Battle.ui_mode += 1;
             return;
         } else {
@@ -569,8 +570,8 @@ MATCH static void Battle_StartAbilityPose(void) {
 
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
     g_UIPanelTasks[21].state = 2;
-    BATTLE_ACTIVE_MEMBER->u.turn.action_flags.volatile_value |= BATTLER_ACTION_ABILITY_ALT_POSE;
-    counter  = (u8*)&g_Battle.ui_mode;
+    g_BattleMessageSlot->u.turn.action_flags.value |= BATTLER_ACTION_ABILITY_ALT_POSE;
+    counter  = &g_Battle.ui_mode;
     *counter = *counter + 1;
 }
 
@@ -599,7 +600,7 @@ MATCH static void Battle_GeneGridEnd(void) {
         g_GfxPalettePending                                    = 1;
         g_Battle.selection_latch                               = 0;
         g_BattleActorTurn->command.type                        = BATTLE_COMMAND_ABILITY;
-        g_BattleMessageSlot[1]                                 = 2;
+        g_BattleMessageSlot->header.mode                       = 2;
         g_Battle.command_count                                 = g_Battle.command_count + 1;
         g_BattleMessages[((D_801EC328 - 1) & 0xF)].record_type = 1;
         g_Battle.phase.step                                    = 1;
@@ -617,7 +618,7 @@ MATCH static void Battle_UpdateGeneRightList(void) {
 /* Sets g_UIPanelTasks[21].state to 2, g_UIPanelTasks[21].v.selection.cursor to 1 and increments g_Battle.ui_mode. */
 /* func_800A59E8 */
 MATCH static void Battle_GeneRightListBegin(void) {
-    u8* counter = (u8*)&g_Battle.ui_mode;
+    u8* counter = &g_Battle.ui_mode;
     u8  value;
 
     g_UIPanelTasks[21].state              = 2;
@@ -682,7 +683,7 @@ MATCH static void Battle_GeneRightListPick(void) {
 
     if (pad_bits & g_InputMasks[BATTLE_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        cue_counter  = (u8*)&g_Battle.ui_mode;
+        cue_counter  = &g_Battle.ui_mode;
         *cue_counter = *cue_counter + 1;
         return;
     }
@@ -766,7 +767,7 @@ MATCH static bool Battle_CanPayRightGeneRow(void) {
     if (slot_02 != GAME_NONE) {
         sum += g_GeneAPCosts[slot_02];
     }
-    return g_Game.members[g_BattleMessageSlot[5]].chr.ap >= (sum & BYTE_MASK);
+    return g_Game.members[g_BattleMessageSlot->slot].chr.ap >= (sum & BYTE_MASK);
 }
 
 /* func_800A5DE0 */
@@ -780,7 +781,7 @@ MATCH static void Battle_GeneRightListOpenConfirm(void) {
     g_UIPanelTasks[21].mode               = 0;
     g_UIPanelTasks[21].state              = 0;
     g_UIPanelTasks[21].v.selection.cursor = 1;
-    counter                               = (u8*)&g_Battle.ui_mode;
+    counter                               = &g_Battle.ui_mode;
     count                                 = *counter;
     g_UIPanelTasks[19].state              = 2;
     *counter                              = (count + 1);
@@ -822,8 +823,8 @@ MATCH static void Battle_GeneRightListApply(void) {
     Battle_SetGeneCount();
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
     g_UIPanelTasks[19].state = 2;
-    BATTLE_ACTIVE_MEMBER->u.turn.action_flags.volatile_value |= BATTLER_ACTION_ABILITY_ALT_POSE;
-    counter  = (u8*)&g_Battle.ui_mode;
+    g_BattleMessageSlot->u.turn.action_flags.value |= BATTLER_ACTION_ABILITY_ALT_POSE;
+    counter  = &g_Battle.ui_mode;
     *counter = *counter + 1;
 }
 
@@ -856,7 +857,7 @@ MATCH static void Battle_GeneEditOpen(void) {
     g_UIPanelTasks[19].mode              = 4;
     g_UIPanelTasks[19].state             = 0;
     g_UIPanelTasks[19].pos.vx            = 0x15B;
-    counter                              = (u8*)&g_Battle.ui_mode;
+    counter                              = &g_Battle.ui_mode;
     count                                = *counter;
     g_UIPanelTasks[19].pos.vy            = 0x3F;
     g_UIPanelTasks[19].u.battle.cursor   = 0;
@@ -976,7 +977,7 @@ MATCH static void Battle_GeneEditConfirmPrompt(void) {
     pad                                             = *pad_state;
     if ((pad & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        page_counter = (u8*)&g_Battle.ui_mode;
+        page_counter = &g_Battle.ui_mode;
         *page_counter -= 1;
         return;
     }
@@ -994,9 +995,8 @@ MATCH static void Battle_GeneEditConfirmPrompt(void) {
         effect_flag = &D_801463B4;
         *effect_flag ^= 1;
     }
-    /* Retail passes the unmasked 32-bit cursor expression; the shared u16
-     * prototype would add a truncation the original does not have. */
-    ((void (*)(s32, s32, s32))UI_CursorDraw)((D_801463B4 * 0x22) + 0xD5, 0x18, 0);
+    /* Truncating x moves the jump target at +0x80 by four bytes. */
+    FAKE_NO_PROTO(UI_CursorDraw)((D_801463B4 * 0x22) + 0xD5, 0x18, 0);
 }
 
 /* Four-byte battle slot rows: the gate byte at +0x03 skips the row, the three
@@ -1004,7 +1004,7 @@ MATCH static void Battle_GeneEditConfirmPrompt(void) {
 
 /* func_800A6488 */
 MATCH static void Battle_GeneEditCopyRow(void) {
-    u8* counter = (u8*)&g_Battle.ui_mode;
+    u8* counter = &g_Battle.ui_mode;
 
     D_80145518[LOH(D_801485EC) + D_801485EE].slot_00 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].slot_00;
     D_80145518[LOH(D_801485EC) + D_801485EE].slot_01 = g_BattleTargetRows[g_BattleTargetCursorCol + D_801485CA].slot_01;
@@ -1032,7 +1032,7 @@ MATCH static void Battle_GeneEditLeftListPick(void) {
     pad                                             = *pad_state;
     if (pad & g_InputMasks[BATTLE_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        state = (u8*)&g_Battle.ui_mode;
+        state = &g_Battle.ui_mode;
         *state += 1;
         return;
     }

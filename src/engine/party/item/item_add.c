@@ -2,9 +2,9 @@
 
 /* Adds value to the matching key slot, capping at 99; inserts a new slot and flags scratch on success. */
 /* func_801650B4 */
-MATCH bool Item_Add(s32 category, u8 item_id, u8 count, s32 unused) {
+MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
     u8  key;
-    u8  add;
+    u8  count = amount;
     u8  limit;
     u8* keys;
     u8* vals;
@@ -12,11 +12,10 @@ MATCH bool Item_Add(s32 category, u8 item_id, u8 count, s32 unused) {
     u8  current;
 
     key = (item_id & BYTE_MASK);
-    add = (count & BYTE_MASK);
     if (key == 0) {
         return false;
     }
-    if (add == 0) {
+    if (count == 0) {
         return false;
     }
     limit                       = 99;
@@ -27,7 +26,7 @@ MATCH bool Item_Add(s32 category, u8 item_id, u8 count, s32 unused) {
     do {
         if (*keys == key) {
             current = *vals;
-            if ((current + add) <= limit) {
+            if ((current + count) <= limit) {
                 *vals = (current + count);
                 return true;
             }

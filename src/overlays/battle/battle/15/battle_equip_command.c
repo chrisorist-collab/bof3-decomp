@@ -268,11 +268,11 @@ MATCH void Battle_SelectEquipItem(void) {
     if (pressed & g_InputMasks[BATTLE_INPUT_CONFIRM]) {
         if (g_BattleTargetCursorCol != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-            g_Game.members[BATTLE_ACTIVE_MEMBER->slot].u.turn.damage_flags.value |= BATTLER_DAMAGE_UNK_14;
-            g_Game.members[BATTLE_ACTIVE_MEMBER->slot].u.turn.command.id = g_BattleTargetCursorCol;
+            g_Game.members[g_BattleMessageSlot->slot].u.turn.damage_flags.value |= BATTLER_DAMAGE_UNK_14;
+            g_Game.members[g_BattleMessageSlot->slot].u.turn.command.id = g_BattleTargetCursorCol;
             /* g_BattleTargetCursorCol is this panel cell. */
-            choice                                                       = g_UIPanelTasks[18].u.battle.cursor;
-            g_BattleActorTurn->command.id                                = choice;
+            choice                                                      = g_UIPanelTasks[18].u.battle.cursor;
+            g_BattleActorTurn->command.id                               = choice;
             g_BattleMessages[((D_801EC328 - 1) & BATTLE_RING_SLOT_MASK)].text =
                 UI_MessageGetText(Item_GetDescription(choice >> 8, choice & BYTE_MASK) & HALF_MASK);
             g_UIPanelTasks[18].state  = 1;
@@ -306,7 +306,7 @@ MATCH void Battle_RouteEquipItem(void) {
     u16 packed;
     s32 flags;
 
-    packed = g_Game.members[g_BattleMessageSlot[5] & BYTE_MASK].u.turn.command.id;
+    packed = g_Game.members[g_BattleMessageSlot->slot].u.turn.command.id;
     flags  = Item_GetFlags(packed >> 8, packed & BYTE_MASK);
     if ((flags & ITEM_SHOW_ANIMATION) != 0) {
         if ((flags & ITEM_STORY_ITEM) != 0) {
@@ -327,7 +327,7 @@ MATCH void Battle_RouteEquipItem(void) {
             g_BattleActorTurn->command.target = BATTLE_TARGET_PARTY_SIDE;
         }
     } else {
-        g_BattleActorTurn->command.target = g_BattleMessageSlot[5];
+        g_BattleActorTurn->command.target = g_BattleMessageSlot->slot;
     }
     g_Battle.ui_step = 8;
     g_Battle.ui_mode = 3;
@@ -343,7 +343,7 @@ MATCH static void Battle_SetEquipTarget(void) {
     u16 packed;
     u32 flags;
 
-    packed = g_Game.members[g_BattleMessageSlot[5] & BYTE_MASK].u.turn.command.id;
+    packed = g_Game.members[g_BattleMessageSlot->slot].u.turn.command.id;
     flags  = Item_GetFlags(packed >> 8, packed & BYTE_MASK);
     if ((flags & ITEM_SHOW_NAME) != 0) {
         g_BattleActorTurn->command.target = Battle_TargetNext(3);
@@ -366,7 +366,7 @@ MATCH static void func_8009A0A4(void) {
     volatile u8* dest;
     u8           value;
 
-    type_index = g_Game.members[BATTLE_ACTIVE_MEMBER->slot].u.turn.command.id;
+    type_index = g_Game.members[g_BattleMessageSlot->slot].u.turn.command.id;
     if (g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CANCEL]) {
         g_Battle.ui_mode = 4;
         return;
@@ -407,7 +407,7 @@ MATCH static void func_8009A254(void) {
     s32 input;
 
     /* First word of the record of the slot that owns the message panel. */
-    slot_data = g_Game.members[BATTLE_ACTIVE_MEMBER->slot].u.turn.command.id;
+    slot_data = g_Game.members[g_BattleMessageSlot->slot].u.turn.command.id;
     if (g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CANCEL]) {
         g_Battle.ui_mode = 4;
         return;
@@ -457,7 +457,7 @@ MATCH static void Battle_ConfirmEquipItem(void) {
     g_Battle.selection_latch        = 0;
     g_BattleActorTurn->command.type = BATTLE_COMMAND_ITEM;
 
-    BATTLE_ACTIVE_MEMBER->header.mode = 2;
+    g_BattleMessageSlot->header.mode = 2;
     g_Battle.command_count += 1u;
     g_BattleMessages[((D_801EC328 - 1) & 0xF)].record_type = 1u;
     Battle_ClearMenuPanels();
@@ -472,7 +472,7 @@ MATCH static void Battle_CancelEquipItem(void) {
     u8 mode;
 
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-    Battle_ShowMessage((void*)BATTLE_ACTIVE_MESSAGE_SLOT_PTR);
+    Battle_ShowMessage(g_BattleMessageSlot);
     mode                      = 2;
     g_Battle.selection_latch  = 0;
     g_BattleChoicePhase       = mode;
@@ -494,7 +494,7 @@ MATCH static void Battle_SetItemCommandTarget(void) {
     u16 packed;
     u32 flags;
 
-    packed = g_Game.members[g_BattleMessageSlot[5] & BYTE_MASK].u.turn.command.id;
+    packed = g_Game.members[g_BattleMessageSlot->slot].u.turn.command.id;
     flags  = Item_GetFlags(packed >> 8, packed & BYTE_MASK);
     if ((flags & ITEM_SHOW_NAME) != 0) {
         g_BattleActorTurn->command.target = BATTLE_TARGET_ENEMY_SIDE;
@@ -509,7 +509,7 @@ MATCH static void Battle_SetItemCommandTarget(void) {
 MATCH static void func_8009A664(void) {
     u16 entry;
 
-    entry = g_Game.members[g_BattleMessageSlot[5]].u.turn.command.id;
+    entry = g_Game.members[g_BattleMessageSlot->slot].u.turn.command.id;
     if (g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CANCEL]) {
         g_Battle.ui_mode = 3;
         return;
@@ -752,19 +752,19 @@ MATCH void Battle_InitItemPanel(void) {
 /* func_8009B03C */
 MATCH static void Battle_InitEquipChangePanel(void) {
     MenuPanelTask* panel;
-    u8*            slot;
+    PartyMember*   member;
     u16            saved_x;
     u16            saved_y;
 
     panel                       = &g_UIPanelTasks[18];
     panel->active               = 1;
-    slot                        = g_BattleMessageSlot;
+    member                      = g_BattleMessageSlot;
     panel->panel                = 8;
     panel->mode                 = 3;
     panel->state                = 2;
     panel->v.selection.cursor   = 0;
     panel->v.selection.selected = GAME_NONE;
-    panel->v.selection.member   = slot[5];
+    panel->v.selection.member   = member->slot;
     D_801485D8                  = &s_BattleEquipment[0];
     panel->pos.vx               = -0xAA;
     panel->flags                = 1;
@@ -786,24 +786,24 @@ MATCH static void Battle_InitEquipChangePanel(void) {
     g_BattleChoicePanel.items.pos.vx = SCREEN_WIDTH;
     panel->pos.vx                    = saved_x;
     panel->pos.vy                    = saved_y;
-    D_80148656                       = slot[5];
+    D_80148656                       = member->slot;
 }
 
 /* func_8009B160 */
 MATCH static void Battle_InitEquipUsePanel(void) {
-    u8  one;
-    u8  eight;
-    u8* slot;
-    u8  three;
-    u8  entry_index;
-    u8  tail_index;
+    u8           one;
+    u8           eight;
+    PartyMember* member;
+    u8           three;
+    u8           entry_index;
+    u8           tail_index;
 
-    /* FAKE: the block steers regalloc */
+    /* FAKE: without this block, li v0,8 replaces li a0,1 at +0x00. */
     do {
-        one   = 1;
-        eight = 8;
-        slot  = g_BattleMessageSlot;
-        three = 3;
+        one    = 1;
+        eight  = 8;
+        member = g_BattleMessageSlot;
+        three  = 3;
     } while (0);
 
     g_UIPanelTasks[18].panel                = eight;
@@ -812,14 +812,14 @@ MATCH static void Battle_InitEquipUsePanel(void) {
     g_BattlePanelMode                       = three;
     g_BattleEquipSlot                       = 0;
     g_UIPanelTasks[18].v.selection.selected = GAME_NONE;
-    entry_index                             = slot[5];
+    entry_index                             = member->slot;
     D_801485D8                              = &s_BattleEquipment[0];
     g_UIPanelTasks[18].pos.vx               = -0xAA;
     g_UIPanelTasks[18].pos.vy               = 0x3F;
     g_UIPanelTasks[18].flags                = one;
     g_BattleChoicePhase                     = 4;
     g_UIPanelTasks[18].v.selection.member   = entry_index;
-    tail_index                              = slot[5];
+    tail_index                              = member->slot;
     g_UIPanelTasks[18].flags                = three;
     D_80148656                              = tail_index;
 }

@@ -70,7 +70,7 @@ MATCH static void func_8009B44C(void) {
 /* Seeds the battle work rows for the next phase: resets the scratch markers, folds the speed table into the
  * phase words, records the damage-delta shift, streams the three enemy slots and clears every active row's action
  * bytes. */
-/* FAKE: retail takes the s32 view of the return value. */
+/* Sign-extending the height moves the branch target at +0xBC by four bytes. */
 /* func_8009B488 */
 MATCH static void Battle_StartEscapeScroll(void) {
     s32          speed_offset;
@@ -90,8 +90,8 @@ MATCH static void Battle_StartEscapeScroll(void) {
     value = ((u8*)g_BattleScrollDeltas)[speed_offset + 1];
     LOHU(COORD_INT(g_AreaScrollTargetCoordY)) += (s8)value;
     if (g_Battle.ui_step == 2) {
-        g_AreaCameraHeightDelta = (TO_COORD((((s32 (*)(s32, s32))Area_HeightSample)(g_AreaScrollTargetCoordX.fixed,
-                                                                                    g_AreaScrollTargetCoordY.fixed) -
+        g_AreaCameraHeightDelta = (TO_COORD((FAKE_CALL_WORD2(Area_HeightSample)(g_AreaScrollTargetCoordX.fixed,
+                                                                                g_AreaScrollTargetCoordY.fixed) -
                                              g_AreaCameraHeight)) >>
                                    21);
     } else {

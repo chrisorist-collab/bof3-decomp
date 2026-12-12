@@ -536,12 +536,12 @@ MATCH static void func_801F4290(void) {
     slot->type         = 0x48;
     slot->pos.x.fixed  = TO_COORD(136);
     slot->pos.y.fixed  = TO_COORD(17);
-    /* kept: retail reads the sampled height as an int, with no halfword extension. */
+    /* A halfword extension moves the branch target at +0x18 by four bytes. */
     {
         Coord sample_x = {slot->pos.x.fixed};
         Coord sample_y = {TO_COORD(17)};
 
-        slot->pos.z.fixed = FAKE_CALL_AS(Area_HeightSample, s32, (s32, s32))(sample_x.fixed, sample_y.fixed) << 8;
+        slot->pos.z.fixed = FAKE_CALL_WORD2(Area_HeightSample)(sample_x.fixed, sample_y.fixed) * 256;
     }
     slot->link = 8;
 }
@@ -559,12 +559,12 @@ MATCH static void func_801F431C(void) {
     slot->pos.x.fixed  = TO_COORD(137);
     slot->type         = 0x48;
     slot->pos.y.fixed  = TO_COORD(17) + COORD_HALF;
-    /* kept: retail reads the sampled height as an int, with no halfword extension. */
+    /* A halfword extension moves the branch target at +0x18 by four bytes. */
     {
         Coord sample_x = {slot->pos.x.fixed};
         Coord sample_y = {TO_COORD(17) + COORD_HALF};
 
-        slot->pos.z.fixed = FAKE_CALL_AS(Area_HeightSample, s32, (s32, s32))(sample_x.fixed, sample_y.fixed) << 8;
+        slot->pos.z.fixed = FAKE_CALL_WORD2(Area_HeightSample)(sample_x.fixed, sample_y.fixed) * 256;
     }
     slot->link = 16;
 }

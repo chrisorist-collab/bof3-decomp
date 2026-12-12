@@ -102,13 +102,13 @@ MATCH static void Battle_ConfirmAttack(void) {
     g_Battle.selection_latch        = 0;
     g_BattleActorTurn->command.type = BATTLE_COMMAND_ATTACK;
 
-    BATTLE_ACTIVE_MEMBER->header.mode = 2;
-    counter                           = g_Battle.command_count;
-    g_Battle.phase.step               = 1;
-    g_Battle.phase.sub_step           = 0;
-    g_Battle.ui_step                  = 0;
-    g_Battle.ui_mode                  = 0;
-    g_Battle.command_count            = counter + 1;
+    g_BattleMessageSlot->header.mode = 2;
+    counter                          = g_Battle.command_count;
+    g_Battle.phase.step              = 1;
+    g_Battle.phase.sub_step          = 0;
+    g_Battle.ui_step                 = 0;
+    g_Battle.ui_mode                 = 0;
+    g_Battle.command_count           = counter + 1;
 }
 
 /* func_80096E90 */
@@ -116,7 +116,7 @@ MATCH static void Battle_CancelAttack(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     g_UIPanelTasks[3].state = 1u;
     g_UIPanelTasks[2].state = 1u;
-    Battle_ShowMessage((void*)BATTLE_ACTIVE_MESSAGE_SLOT_PTR);
+    Battle_ShowMessage(g_BattleMessageSlot);
     g_Battle.selection_latch = 0u;
 
     g_Battle.phase.step     = 2u;

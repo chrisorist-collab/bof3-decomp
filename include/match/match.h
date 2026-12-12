@@ -27,8 +27,8 @@
 /* GCC 2.7.2 byte-match seam: active ONLY when MATCHING=1; inert portable C when MATCHING=0. */
 #if MATCHING
 
-/* Use the caller's register widths only for matching. Host calls use the declared prototype. */
-#define FAKE_CALL_AS(fn, ret, params) ((ret(*) params)(fn))
+/* These callers read the full return register after passing two signed words. */
+#define FAKE_CALL_WORD2(fn)           ((s32 (*)(s32, s32))(fn))
 
 /* Call fn as retail did, without its prototype: arguments get only the default promotions. */
 #define FAKE_NO_PROTO(fn)             ((void (*)())(fn))
@@ -72,21 +72,21 @@ extern s8 D_801490BA_byte __asm__("D_801490BA");
 extern u8 D_801490BB_byte __asm__("D_801490BB");
 
 /* Parameter list omitted in matching builds so GCC 2.7.2 passes narrow arguments unnarrowed. */
-#define FAKE_OMIT_PROTO(params)                       ()
+#define FAKE_OMIT_PROTO(params)                     ()
 
 /* Block-scope view of a global whose retail callers redeclare it with conflicting signedness. */
-#define FAKE_EXTERN_VIEW_DECL(type, sym, view_tag)    typedef type view_tag
-#define FAKE_EXTERN_VIEW(type, sym, view_tag)         extern type sym
-#define FAKE_VIEW_REF(sym, view_tag)                  sym
+#define FAKE_EXTERN_VIEW_DECL(type, sym, view_tag)  typedef type view_tag
+#define FAKE_EXTERN_VIEW(type, sym, view_tag)       extern type sym
+#define FAKE_VIEW_REF(sym, view_tag)                sym
 
 /* Call a function with an extra argument in matching builds to pin a register before the call. */
-#define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg)   (((ret (*)(arg_type))(void*)(fn))(arg))
-#define FAKE_CALL_EXTRA_ARG2(fn, ret, t1, a1, t2, a2) (((ret (*)(t1, t2))(void*)(fn))((a1), (a2)))
+#define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg) (((ret (*)(arg_type))(void*)(fn))(arg))
+#define FAKE_CALL_WITH_EXTRA(fn, extra, args...)    FAKE_NO_PROTO(fn)(args, (extra))
 
 #else /* !MATCHING */
 
-#define FAKE_CALL_AS(fn, ret, params) (fn)
-#define FAKE_NO_PROTO(fn)             (fn)
+#define FAKE_CALL_WORD2(fn) (fn)
+#define FAKE_NO_PROTO(fn)   (fn)
 #define FAKE_BARRIER()
 #define FAKE_REG(type, name, reg)     type name
 #define FAKE_STACK_PADS(type, n)      struct decomp_stack_pad
@@ -107,11 +107,11 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define FAKE_EXTERN_VIEW_DECL(type, sym, view_tag) \
     extern type  sym;                              \
     typedef type view_tag
-#define FAKE_EXTERN_VIEW(type, sym, view_tag)         typedef type view_tag
-#define FAKE_VIEW_REF(sym, view_tag)                  (*(view_tag*)&(sym))
+#define FAKE_EXTERN_VIEW(type, sym, view_tag)       typedef type view_tag
+#define FAKE_VIEW_REF(sym, view_tag)                (*(view_tag*)&(sym))
 
-#define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg)   ((void)(arg), (fn)())
-#define FAKE_CALL_EXTRA_ARG2(fn, ret, t1, a1, t2, a2) ((void)(a2), (fn)(a1))
+#define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg) ((void)(arg), (fn)())
+#define FAKE_CALL_WITH_EXTRA(fn, extra, args...)    ((void)(extra), (fn)(args))
 
 #endif /* MATCHING */
 

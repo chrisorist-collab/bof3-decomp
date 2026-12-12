@@ -1,6 +1,8 @@
 /* The party and enemy panels the battle draws. */
 #include "battle_03.h"
 
+#define BATTLE_PANEL_FRAME_COLOR BATTLE_WINDOW_COLORS[((s8)g_SaveData.window_style * 32) | 16]
+
 /* Draw the battle panel frame, its two glyphs and the horizontal rails. */
 static inline void Battle_DrawBevelFrame(s32 x, s32 y, s32 type, s32 bevel, s32 width) {
     u16 color;
@@ -9,8 +11,7 @@ static inline void Battle_DrawBevelFrame(s32 x, s32 y, s32 type, s32 bevel, s32 
     u8  b;
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    /* FAKE: retail reads g_WindowStyle as s8. */
-    color = *(u16*)(BATTLE_GLOBAL_BYTES_3A08 + ((((s8)g_SaveData.window_style) << 6) | 0x20));
+    color = BATTLE_PANEL_FRAME_COLOR;
     r     = PSX_COLOR_R(color) << 3;
     g     = PSX_COLOR_G(color) << 3;
     b     = PSX_COLOR_B(color) << 3;
@@ -42,7 +43,7 @@ MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
     Battle_DrawFrameBevel(x, (s16)(y + 0x18),
                           ((g_Battle.party_count * 2) + BATTLE_BEVEL_PARTY_1_BOTTOM - 2) & BYTE_MASK, 1);
     Battle_DrawWindowTile(x, (s16)(y + 2), (g_Battle.party_count + 0xD) & BYTE_MASK, 1);
-    color = BATTLE_WINDOW_COLORS[((s8)g_SaveData.window_style << 5) | 0x10];
+    color = BATTLE_PANEL_FRAME_COLOR;
     r     = PSX_COLOR_R(color) << 3;
     g     = PSX_COLOR_G(color) << 3;
     b     = PSX_COLOR_B(color) << 3;
@@ -115,7 +116,7 @@ MATCH void Battle_DrawPanels(s16 x, s16 y) {
             /* Panels 2 and 3 use shade 0x40 instead of 0x80 while the battle
              * message slot's word at +0x128 has 0x2 set. */
             if ((panel_index == 0x2 || panel_index == 3) &&
-                (((PartyMember*)g_BattleMessageSlot)->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
+                (g_BattleMessageSlot->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
                 shade = 0x40;
             }
             panel_width = g_Battle.panel_widths[panel_index];
@@ -127,7 +128,7 @@ MATCH void Battle_DrawPanels(s16 x, s16 y) {
     if (g_Battle.panel_slot < BATTLE_PANEL_SLOT_COUNT) {
         shade = 0x80;
         if ((g_Battle.panel_slot == 0x2 || g_Battle.panel_slot == 3) &&
-            (((PartyMember*)g_BattleMessageSlot)->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
+            (g_BattleMessageSlot->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM)) {
             shade = 0x40;
         }
     }
@@ -206,13 +207,9 @@ MATCH void func_801D8450(u32 panel_index) {
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     index = panel_index;
-    /* FAKE: byte-offset read of the frame origin; the array-subscript
-     * form shifts the RTL insn numbering and the scheduler sinks the call
-     * constants past the frame loads. */
-    x     = *(s16*)((u8*)D_801EAEE8 + index * 8);
+    x     = D_801EAEE8[index].unk_00;
     y     = D_801EAEE8[index].unk_02;
-    /* FAKE: retail reads g_WindowStyle as s8. */
-    color = BATTLE_WINDOW_COLORS[(LOB(g_SaveData.window_style) << 5) | 0x10];
+    color = BATTLE_PANEL_FRAME_COLOR;
     r     = PSX_COLOR_R(color) << 3;
     g     = PSX_COLOR_G(color) << 3;
     b     = PSX_COLOR_B(color) << 3;
@@ -236,8 +233,8 @@ MATCH void Battle_DrawEnemyPanel(s16 x, s16 y, s32 slot) {
     u8  index;
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    index        = slot - 3;
-    packed_color = BATTLE_WINDOW_COLORS[(LOB(g_SaveData.window_style) << 5) | 0x10];
+    index        = slot - BATTLE_PARTY_CHARACTERS_COUNT;
+    packed_color = BATTLE_PANEL_FRAME_COLOR;
     color_r      = PSX_COLOR_R(packed_color) * 8;
     color_g      = (packed_color >> 2) & 0xF8;
     color_b      = (packed_color >> 7) & 0xF8;
@@ -274,21 +271,22 @@ MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
     u8  r;
     u8  g;
     u8  b;
-    /* FAKE: retail keeps panel_x in s2 and reuses one temp for the second value; no clean-C shape allocates it so. */
+    /* FAKE: without the pin the first save at +0x04 changes from s3 to s1. */
     FAKE_REG(s32, panel_x, "s2");
     s32 panel_y;
-    s32 saved_value;
+    /* Inlining the tile coordinates changes the y base at +0x170 from s1 to s7. */
+    s32 tile_y;
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    saved_value = (s16)(y + 2);
-    index       = slot - 3;
-    /* FAKE: retail reads g_WindowStyle as s8. */
-    color       = BATTLE_WINDOW_COLORS[(LOB(g_SaveData.window_style) << 5) | 0x10];
-    r           = PSX_COLOR_R(color) << 3;
-    g           = PSX_COLOR_G(color) << 3;
-    b           = PSX_COLOR_B(color) << 3;
-    Battle_DrawWindowTile(x, saved_value, 8, 1);
-    Battle_DrawTile((x + 6), ((saved_value = y) + 0xB), 9, 0, 0);
+    tile_y = (s16)(y + 2);
+    index  = slot - BATTLE_PARTY_CHARACTERS_COUNT;
+    color  = BATTLE_PANEL_FRAME_COLOR;
+    r      = PSX_COLOR_R(color) << 3;
+    g      = PSX_COLOR_G(color) << 3;
+    b      = PSX_COLOR_B(color) << 3;
+    Battle_DrawWindowTile(x, tile_y, 8, 1);
+    tile_y = y;
+    Battle_DrawTile(x + 6, tile_y + 0xB, 9, 0, 0);
     Battle_DrawFrameBevel(x, y, BATTLE_BEVEL_ENEMY_TOP, 1);
     Battle_DrawFrameBevel(x, (y + 0x13), BATTLE_BEVEL_ENEMY_BOTTOM, 1);
     panel_x = x;
@@ -305,8 +303,8 @@ MATCH void Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot) {
     }
     Battle_DrawPanelLine((panel_x + 2), (panel_y + 2), (panel_x + 0x49), (panel_y + 2), r, g, b);
     Battle_DrawPanelLine((panel_x + 2), (panel_y + 3), (panel_x + 2), (panel_y + 0x12), r, g, b);
-    saved_value = (panel_y + 2);
-    Battle_DrawBlendedLine((panel_x + 0x49), saved_value, (panel_x + 0x49), (panel_y + 0x12), r, g, b);
+    tile_y = panel_y + 2;
+    Battle_DrawBlendedLine((panel_x + 0x49), tile_y, (panel_x + 0x49), (panel_y + 0x12), r, g, b);
     Battle_DrawBlendedLine((panel_x + 2), (panel_y + 0x12), (panel_x + 0x49), (panel_y + 0x12), r, g, b);
 }
 
@@ -319,7 +317,7 @@ MATCH void func_801D8DF8(s16 x, s16 y, u8 index) {
     u8  mode;
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
-    color = BATTLE_WINDOW_COLORS[(LOB(g_SaveData.window_style) << 5) | 0x10];
+    color = BATTLE_PANEL_FRAME_COLOR;
     r     = (color & 0x1F) * 8;
     g     = (color >> 2) & 0xF8;
     b     = (color >> 7) & 0xF8;
@@ -399,8 +397,8 @@ MATCH void func_801D9428(u8 index) {
 /* func_801D9484 */
 MATCH void Battle_OpenPanel(void) {
     UI_PanelOpenTask(0u, 3u);
-    D_80148332[0].mode_00 = 6;
-    D_80148332[0].x_02    = 0x14;
-    D_80148332[0].state   = 0;
-    D_80148332[0].y_04    = -0x16;
+    g_UIPanelTasks[0].mode   = 6;
+    g_UIPanelTasks[0].pos.vx = 0x14;
+    g_UIPanelTasks[0].state  = 0;
+    g_UIPanelTasks[0].pos.vy = -0x16;
 }

@@ -1,8 +1,7 @@
 /* The battle panels: party, enemy, member, event and message panels. */
 #include "battle_03.h"
 
-static void Battle_DispatchPanelTaskStep(void* panel_arg0, void* panel_arg1, void* panel_arg2, void* panel_arg3,
-                                         void* panel_arg4, void* panel_arg5, void* panel_arg6, u8* selector);
+#define BATTLE_BAR_SCALE_MAX 55
 
 static u8   Battle_CountMessageChars(u8* message);
 static void Battle_DispatchPanelTaskStep(void* panel_arg0, void* panel_arg1, void* panel_arg2, void* panel_arg3,
@@ -25,7 +24,7 @@ MATCH void Battle_UpdatePartyPanel(void) {
     StepHandlers3 handlers;
 
     handlers = g_BattlePartyPanelStepHandlers;
-    handlers.steps[BATTLE_PANEL_TASK->state]();
+    handlers.steps[g_UIPanelCurrent->state]();
 }
 
 /* func_801E915C */
@@ -56,7 +55,7 @@ MATCH void Battle_UpdateMenuRowsPanel(void) {
     StepHandlers3 handlers;
 
     handlers = g_BattleMenuRowsPanelStepHandlers;
-    handlers.steps[BATTLE_PANEL_TASK->state]();
+    handlers.steps[g_UIPanelCurrent->state]();
 }
 
 /* func_801E925C */
@@ -131,7 +130,7 @@ MATCH void func_801E943C(void) {
     StepHandlers3 handlers;
 
     handlers = D_801D0FB8;
-    handlers.steps[BATTLE_PANEL_TASK->state]();
+    handlers.steps[g_UIPanelCurrent->state]();
 }
 
 MATCH void func_801E949C(void) {
@@ -144,7 +143,7 @@ MATCH void func_801E94D0(void) {
     StepHandlers3 handlers;
 
     handlers = D_801D0FC4;
-    handlers.steps[BATTLE_PANEL_TASK->state]();
+    handlers.steps[g_UIPanelCurrent->state]();
 }
 
 /* func_801E9530 */
@@ -156,77 +155,64 @@ MATCH void Battle_DrawEventPanelMessage(void) {
     u8 index;
     u8 count;
 
-    index = BATTLE_PANEL_TASK->selection.slot;
+    index = g_UIPanelCurrent->v.gauge.slot;
     count = Battle_CountMessageChars(g_BattleEventSlots[index].payload);
     Battle_DrawEventPanelFrame(g_UIPanelCurrent->pos.vx - 0x10, g_UIPanelCurrent->pos.vy);
-    index = BATTLE_PANEL_TASK->selection.slot;
+    index = g_UIPanelCurrent->v.gauge.slot;
     UI_TextDraw((g_UIPanelCurrent->pos.vx - count * 4 + 38), (g_UIPanelCurrent->pos.vy + 3),
                 g_BattleEventSlots[index].text_style, 18u, g_BattleEventSlots[index].payload);
 }
 
-/* Four state handlers; the binary keeps the table at this address and no
- * header declares it. */
-
-/* BATTLE_ENEMY_STRIDE-byte enemy work records; the records are anchors that the code addresses by
- * byte offset. The record's action points and cap are read through the
- * EnemyBattler record. */
-
-/* advances the battle menu panel: dispatches the state handler,
- * copies the selected enemy's figures and the panel fields into the panel
- * record, closes the panel when the slot becomes blocked, and toggles the
- * enemy record's 0x2000 flag from the record's shutter counters.
- */
 /* func_801E960C */
 MATCH void Battle_UpdateEnemyPanel(void) {
-    BattlePanelTask* task;
-    BattlePanelTask* panel;
-    u8*              cell;
-    u32              slot;
-    u32              offset;
-    u16              flags;
-    Callback         handlers[4];
+    enum {
+        ENEMY_HP     = DECOMP_OFFSETOF(EnemyBattler, hp) - DECOMP_OFFSETOF(EnemyBattler, name),
+        ENEMY_MAX_HP = DECOMP_OFFSETOF(EnemyBattler, stats.max_hp) - DECOMP_OFFSETOF(EnemyBattler, name)
+    };
+
+    MenuPanelTask* panel;
+    u32            slot;
+    u8*            record;
+    Callback       handlers[4];
 
     memcpy(handlers, g_BattleEnemyPanelStepHandlers, sizeof(handlers));
 
-    handlers[BATTLE_PANEL_TASK->state]();
+    handlers[g_UIPanelCurrent->state]();
 
-    task = BATTLE_PANEL_TASK;
-    cell = g_BattleEnemyBattlers[task->selection.slot - BATTLE_PARTY_CHARACTERS_COUNT].name;
-    Battle_DispatchPanelTaskStep(&task->hp_bar, (cell + 0x2C), &task->max_hp, &task->hp, (cell + 0x20), &task->cursor,
-                                 &task->pad_16[2], &task->w);
+    panel  = g_UIPanelCurrent;
+    /* The enemy record starts at name. Direct hp and max_hp addresses change
+     * the base adjustment at +0x8C from -724 to -840. */
+    record = (u8*)&ENEMY_COMBATANT(panel->v.gauge.slot) + DECOMP_OFFSETOF(EnemyBattler, name);
+    Battle_DispatchPanelTaskStep(&panel->v.gauge.hp_bar, record + ENEMY_MAX_HP, &panel->u.battle.max_hp,
+                                 &panel->u.battle.hp, record + ENEMY_HP, &panel->flags, &panel->u.battle.pad_08[0],
+                                 &panel->v.gauge.w);
 
-    if (Battle_SlotIsBlocked(BATTLE_PANEL_TASK->selection.slot) != 0) {
-        panel = BATTLE_PANEL_TASK;
-        if (panel->cursor == 0) {
-            panel->state = 3;
-        }
+    if (Battle_SlotIsBlocked(g_UIPanelCurrent->v.gauge.slot) != 0 && g_UIPanelCurrent->flags == 0) {
+        g_UIPanelCurrent->state = 3;
     }
 
-    slot   = BATTLE_PANEL_TASK->selection.slot - 3;
-    offset = slot * sizeof(EnemyBattler);
+    slot = g_UIPanelCurrent->v.gauge.slot - BATTLE_PARTY_CHARACTERS_COUNT;
     if (g_BattleEnemyBattlers[slot].hp < (g_BattleEnemyBattlers[slot].stats.max_hp >> 2)) {
-        /* Retail reads the status through its own address, not the EnemyBattler row. */
-        flags = *(u16*)((u8*)&g_BattleEnemyBattlers[0].status + offset) | 0x2000;
+        g_BattleEnemyBattlers[slot].status |= STATUS_LOW_HP;
     } else {
-        flags = *(u16*)((u8*)&g_BattleEnemyBattlers[0].status + offset) & 0xDFFF;
+        g_BattleEnemyBattlers[slot].status &= ~STATUS_LOW_HP;
     }
-    *(u16*)((u8*)&g_BattleEnemyBattlers[0].status + offset) = flags;
 }
 
 /* func_801E97A8 */
 MATCH void Battle_StartEnemyPanel(void) {
-    BattlePanelTask* task;
+    MenuPanelTask* task;
 
-    BATTLE_PANEL_TASK->hp_bar = (ENEMY_COMBATANT(BATTLE_PANEL_TASK->selection.slot).hp * 0x37 /
-                                 ENEMY_COMBATANT(BATTLE_PANEL_TASK->selection.slot).stats.max_hp);
-    if (ENEMY_COMBATANT(BATTLE_PANEL_TASK->selection.slot).hp != 0 && BATTLE_PANEL_TASK->hp_bar == 0) {
-        BATTLE_PANEL_TASK->hp_bar = 1;
+    g_UIPanelCurrent->v.gauge.hp_bar = (ENEMY_COMBATANT(g_UIPanelCurrent->v.gauge.slot).hp * BATTLE_BAR_SCALE_MAX /
+                                        ENEMY_COMBATANT(g_UIPanelCurrent->v.gauge.slot).stats.max_hp);
+    if (ENEMY_COMBATANT(g_UIPanelCurrent->v.gauge.slot).hp != 0 && g_UIPanelCurrent->v.gauge.hp_bar == 0) {
+        g_UIPanelCurrent->v.gauge.hp_bar = 1;
     }
-    task         = BATTLE_PANEL_TASK;
-    task->hp     = ENEMY_COMBATANT(task->selection.slot).hp;
-    task->max_hp = ENEMY_COMBATANT(task->selection.slot).stats.max_hp;
-    task->cursor = 0;
-    BATTLE_PANEL_TASK->state += 1;
+    task                  = g_UIPanelCurrent;
+    task->u.battle.hp     = ENEMY_COMBATANT(task->v.gauge.slot).hp;
+    task->u.battle.max_hp = ENEMY_COMBATANT(task->v.gauge.slot).stats.max_hp;
+    task->flags           = 0;
+    g_UIPanelCurrent->state += 1;
 }
 
 /* func_801E9910 */
@@ -236,7 +222,7 @@ MATCH void Battle_ShowEnemyPanel(void) {
     panel = g_UIPanelCurrent;
     Battle_DrawEnemyNamePanel(panel->pos.vx, panel->pos.vy, panel->v.gauge.slot);
     if (g_Battle.selection_latch != 0u) {
-        if (g_BattleActorTurn->command.target == BATTLE_PANEL_TASK->selection.slot) {
+        if (g_BattleActorTurn->command.target == g_UIPanelCurrent->v.gauge.slot) {
             Battle_LightPanel();
         }
         if ((g_BattleActorTurn->command.target & BATTLE_TARGET_ENEMY_SIDE) != 0u) {
@@ -251,68 +237,63 @@ MATCH void Battle_ShowEnemyPanel(void) {
  */
 /* func_801E99AC */
 MATCH void Battle_PlaceEnemyPanel(void) {
-    BattlePanelTask* panel;
-    u8               enemy_slot;
-    s32              base;
-    u8               type;
-    s32              adj;
-    u16              y;
-    u8               slot;
+    MenuPanelTask* panel;
+    u8             enemy_slot;
+    s32            base;
+    u8             type;
+    s32            adj;
+    u16            y;
+    u8             slot;
 
-    panel          = BATTLE_PANEL_TASK;
-    enemy_slot     = panel->selection.slot - 3;
-    base           = g_BattleEnemyBattlers[enemy_slot].screen_x + g_BattleEnemyBattlers[enemy_slot].panel_offset_x;
-    type           = g_BattleEnemyBattlers[enemy_slot].facing;
-    adj            = ((type == 0) || (type == 3)) ? D_801EAEA4[0] : D_801EAEA4[2];
-    panel->x.value = base + adj;
-    /* FAKE: retail keeps the second slot read after the x store. */
+    panel         = g_UIPanelCurrent;
+    enemy_slot    = panel->v.gauge.slot - BATTLE_PARTY_CHARACTERS_COUNT;
+    base          = g_BattleEnemyBattlers[enemy_slot].screen_x + g_BattleEnemyBattlers[enemy_slot].panel_offset_x;
+    type          = g_BattleEnemyBattlers[enemy_slot].facing;
+    adj           = ((type == 0) || (type == 3)) ? D_801EAEA4[0] : D_801EAEA4[2];
+    panel->pos.vx = base + adj;
+    /* FAKE: without the barrier the first address load uses a3 instead of a2. */
     FAKE_BARRIER();
     y = g_BattleEnemyBattlers[enemy_slot].screen_y + g_BattleEnemyBattlers[enemy_slot].panel_offset_y + 0xC;
-    BATTLE_PANEL_TASK->y.value = y;
-    Battle_DrawEnemyPanel((s16)BATTLE_PANEL_TASK->x.value, (s16)y, BATTLE_PANEL_TASK->selection.slot);
+    g_UIPanelCurrent->pos.vy = y;
+    Battle_DrawEnemyPanel(g_UIPanelCurrent->pos.vx, (s16)y, g_UIPanelCurrent->v.gauge.slot);
     if (g_Battle.selection_latch != 0) {
         slot = g_BattleActorTurn->command.target;
-        if ((slot & 0xC0) == 0) {
-            if (slot == BATTLE_PANEL_TASK->selection.slot) {
+        if ((slot & BATTLE_TARGET_BOTH_SIDES) == 0) {
+            if (slot == g_UIPanelCurrent->v.gauge.slot) {
                 return;
             }
-        } else if ((slot & 0x40) != 0) {
+        } else if ((slot & BATTLE_TARGET_ENEMY_SIDE) != 0) {
             return;
         }
     }
     Battle_DimPanel();
 }
 
-/* dispatches one of three panel-task handlers by battle state byte +0x03, draws the selected battler record's
- * two bars and sets or clears its 0x2000 bit from the gauge fraction.
- */
 /* func_801E9B18 */
 MATCH void Battle_UpdateMemberPanel(void) {
     StepHandlers3 handlers;
-    u16           flags;
-    u32           offset;
     u32           slot;
-    u8*           cell;
+    Character*    member;
 
     handlers = g_BattleMemberPanelStepHandlers;
-    handlers.steps[BATTLE_PANEL_TASK->state]();
-    cell = g_Game.members[0].chr.name + BATTLE_PANEL_TASK->selection.slot * sizeof(PartyMember);
-    Battle_DispatchPanelTaskStep((((u8*)g_UIPanelCurrent) + 0xB), (cell + 0x1C), (((u8*)g_UIPanelCurrent) + 0x1C),
-                                 (((u8*)g_UIPanelCurrent) + 0x14), (cell + 0x14), (((u8*)g_UIPanelCurrent) + 0xD),
-                                 (((u8*)g_UIPanelCurrent) + 0x18), ((u8*)g_UIPanelCurrent) + 0x8);
-    cell = g_Game.members[0].chr.name + BATTLE_PANEL_TASK->selection.slot * sizeof(PartyMember);
-    Battle_DispatchPanelTaskStep((((u8*)g_UIPanelCurrent) + 0xC), (cell + 0x1E), (((u8*)g_UIPanelCurrent) + 0x1E),
-                                 (((u8*)g_UIPanelCurrent) + 0x16), (cell + 0x16), (((u8*)g_UIPanelCurrent) + 0xE),
-                                 (((u8*)g_UIPanelCurrent) + 0x1A), ((u8*)g_UIPanelCurrent) + 0x9);
-    /* The chr.status view changes the schedule and size, so the flags keep the address view. */
-    slot   = BATTLE_PANEL_TASK->selection.slot;
-    offset = slot * sizeof(PartyMember);
+    handlers.steps[g_UIPanelCurrent->state]();
+    member = &g_Game.members[g_UIPanelCurrent->v.gauge.slot].chr;
+    Battle_DispatchPanelTaskStep(&g_UIPanelCurrent->v.gauge.hp_bar, &member->stats.max_hp,
+                                 &g_UIPanelCurrent->u.battle.max_hp, &g_UIPanelCurrent->u.battle.hp, &member->hp,
+                                 &g_UIPanelCurrent->flags, &g_UIPanelCurrent->u.battle.pad_08[0],
+                                 &g_UIPanelCurrent->v.gauge.w);
+    member = &g_Game.members[g_UIPanelCurrent->v.gauge.slot].chr;
+    Battle_DispatchPanelTaskStep(&g_UIPanelCurrent->v.gauge.ap_bar, &member->stats.max_ap,
+                                 &g_UIPanelCurrent->u.battle.max_ap, &g_UIPanelCurrent->u.battle.ap, &member->ap,
+                                 &g_UIPanelCurrent->ap_extra_bar, &g_UIPanelCurrent->u.battle.pad_08[1],
+                                 &g_UIPanelCurrent->v.gauge.h);
+
+    slot = g_UIPanelCurrent->v.gauge.slot;
     if (g_Game.members[slot].chr.hp < (g_Game.members[slot].chr.stats.max_hp >> 2)) {
-        flags = *(u16*)((u8*)&g_Game.members[0].chr.status + offset) | 0x2000;
+        g_Game.members[slot].chr.status |= STATUS_LOW_HP;
     } else {
-        flags = *(u16*)((u8*)&g_Game.members[0].chr.status + offset) & 0xDFFF;
+        g_Game.members[slot].chr.status &= ~STATUS_LOW_HP;
     }
-    *(u16*)((u8*)&g_Game.members[0].chr.status + offset) = flags;
 }
 
 /* loads the active menu panel's gauge fraction and caps for both
@@ -326,11 +307,11 @@ MATCH void Battle_SetPanelGauges(void) {
     MenuPanelTask* p4;
     u32            slot;
 
-    p1 = g_UIPanelCurrent;
-    p1->v.gauge.hp_bar =
-        (g_Game.members[p1->v.gauge.slot].chr.hp * 0x37) / g_Game.members[p1->v.gauge.slot].chr.stats.max_hp;
-    p2   = g_UIPanelCurrent;
-    slot = p2->v.gauge.slot;
+    p1                 = g_UIPanelCurrent;
+    p1->v.gauge.hp_bar = (g_Game.members[p1->v.gauge.slot].chr.hp * BATTLE_BAR_SCALE_MAX) /
+                         g_Game.members[p1->v.gauge.slot].chr.stats.max_hp;
+    p2                 = g_UIPanelCurrent;
+    slot               = p2->v.gauge.slot;
     if (g_Game.members[slot].chr.hp != 0) {
         if (p2->v.gauge.hp_bar == 0) {
             p2->v.gauge.hp_bar = 1;
@@ -344,9 +325,10 @@ MATCH void Battle_SetPanelGauges(void) {
     p3                  = g_UIPanelCurrent;
     slot                = p3->v.gauge.slot;
     if (g_Game.members[slot].chr.stats.max_ap != 0) {
-        p3->v.gauge.ap_bar = (g_Game.members[slot].chr.ap * 0x37) / g_Game.members[slot].chr.stats.max_ap;
-        p4                 = g_UIPanelCurrent;
-        slot               = p4->v.gauge.slot;
+        p3->v.gauge.ap_bar =
+            (g_Game.members[slot].chr.ap * BATTLE_BAR_SCALE_MAX) / g_Game.members[slot].chr.stats.max_ap;
+        p4   = g_UIPanelCurrent;
+        slot = p4->v.gauge.slot;
         if (g_Game.members[slot].chr.ap != 0) {
             if (p4->v.gauge.ap_bar == 0) {
                 p4->v.gauge.ap_bar = 1;
@@ -393,22 +375,21 @@ MATCH void Battle_MovePanel(void) {
     index         = panel->v.gauge.slot;
     facing        = g_Game.members[index].facing;
     character_id  = g_Game.members[index].chr.character_id;
-    panel->pos.vx = g_Game.members[index].screen_x.signed_value +
-                    LOB((&g_BattlePanelOffsets[0][0].x)[character_id * 8 + facing * 2]) +
+    panel->pos.vx = g_Game.members[index].screen_x.signed_value + g_BattlePanelOffsets[character_id][facing].x +
                     (facing == 0 || facing == 3 ? D_801EAEA4[0] : D_801EAEA4[2]);
 
-    LOH(g_UIPanelCurrent->pos.vy) = g_Game.members[g_UIPanelCurrent->v.gauge.slot].screen_y.value +
-                                    (&g_BattlePanelOffsets[0][0].x)[character_id * 8 + facing * 2 + 1] + 12;
+    g_UIPanelCurrent->pos.vy = g_Game.members[g_UIPanelCurrent->v.gauge.slot].screen_y.value +
+                               g_BattlePanelOffsets[character_id][facing].y + 12;
 
     if (g_Battle.selection_latch != 0) {
         flags = g_BattleActorTurn->command.target;
-        if ((flags & 0xC0) == 0) {
+        if ((flags & BATTLE_TARGET_BOTH_SIDES) == 0) {
             if (flags != g_UIPanelCurrent->v.gauge.slot) {
                 g_UIPanelCurrent->layer = 0;
                 g_UIPanelCurrent->state -= 1;
                 return;
             }
-        } else if ((flags & 0x80) == 0) {
+        } else if ((flags & BATTLE_TARGET_PARTY_SIDE) == 0) {
             g_UIPanelCurrent->layer = 0;
             g_UIPanelCurrent->state -= 1;
             return;
@@ -454,8 +435,6 @@ MATCH static void Battle_DispatchPanelTaskStep(void* panel_arg0, void* panel_arg
                            selector);
 }
 
-/* The bar's scale byte runs over this many steps of the 0x10-pixel bar. */
-#define BATTLE_BAR_SCALE_MAX  55
 /* The scale byte that marks a full bar. */
 #define BATTLE_BAR_SCALE_FULL 0x38
 /* Each step of the bar animation covers this many scale steps. */
@@ -540,7 +519,7 @@ MATCH void func_801EA59C(u8* counter, s16* budget_max, void* unused_a, void* unu
     s16 step_value;
     u8  counter_value;
 
-    limit         = (*share * 0x37) / *budget_max;
+    limit         = (*share * BATTLE_BAR_SCALE_MAX) / *budget_max;
     step_value    = *step;
     counter_value = *counter;
     if (counter_value < (limit - step_value)) {
@@ -562,7 +541,7 @@ MATCH void Battle_UpdateEventPanel(void) {
     handlers = g_BattleEventPanelStepHandlers;
     handlers.steps[g_UIPanelCurrent->state]();
     Battle_DrawMessagePanelFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy);
-    index = BATTLE_PANEL_TASK->selection.slot;
+    index = g_UIPanelCurrent->v.gauge.slot;
     UI_TextDraw((g_UIPanelCurrent->pos.vx + 4), (g_UIPanelCurrent->pos.vy + 3), g_BattleEventSlots[index].text_style,
                 TEXT_LENGTH_MAX, g_BattleEventSlots[index].payload);
 }
@@ -608,7 +587,7 @@ MATCH void Battle_UpdateMessagePanel(void) {
 /* func_801EA848 */
 MATCH void Battle_WaitMessage(void) {
     if (D_801EC328 != D_801EBF04) {
-        BATTLE_PANEL_TASK->state++;
+        g_UIPanelCurrent->state++;
         D_801EC2E4 = 1;
     }
 }

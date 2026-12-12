@@ -6,9 +6,6 @@
 
 #include "overlays/area/worlds/world03.h"
 
-/* FAKE: passing the count as u8 moves the 0xffff mask on the item count. */
-#define Item_Add FAKE_CALL_AS(Item_Add, bool, (s32, s32, s32, s32))
-
 /* The request value tables indexed by the selection byte. */
 extern u16 D_801F3804[];
 

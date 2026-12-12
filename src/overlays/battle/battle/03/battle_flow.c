@@ -84,7 +84,7 @@ MATCH static void Battle_Reset(void) {
             slot += 1;
         } while ((u32)(slot & BYTE_MASK) < (u8)g_Battle.party_count);
     }
-    g_BattleMessageSlot           = (u8*)g_Game.members;
+    g_BattleMessageSlot           = g_Game.members;
     g_Battle.panel_widths[0]      = 8;
     g_Battle.selection            = 0;
     g_Battle.cursor.panel_entry   = 0;

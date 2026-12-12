@@ -102,8 +102,7 @@ MATCH void func_801C2018(void) {
             record_type_11 = 0xB;
             counter_word   = gate_byte_ptr - 0x1B;
         scan_loop:
-            /* Retail passes the full s32 selector despite the helpers' u8 prototypes. */
-            if (((s32 (*)(void*, s32))SYS_TestFlag)(&g_SaveData.scene_event_flags, bit_index) == 0) {
+            if (SYS_TestFlag(&g_SaveData.scene_event_flags, bit_index) == 0) {
                 type_10_count         = 0;
                 selected_record_count = 0;
                 for (record_byte_offset = 0; record_byte_offset < FAIRY_JOB_COUNT * FAIRY_JOB_STRIDE;
@@ -129,7 +128,7 @@ MATCH void func_801C2018(void) {
                     }
                     CLAMP_MIN(counter_threshold, 5);
                     if (*(u32*)counter_word >= counter_threshold) {
-                        ((void (*)(void*, s32))SYS_SetFlag)(counter_word - 0x680, bit_index);
+                        SYS_SetFlag(counter_word - 0x680, bit_index);
                         *(u32*)counter_word = 0U;
                     }
                 }

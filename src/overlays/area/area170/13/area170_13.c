@@ -239,9 +239,7 @@ MATCH void Area_HeShellsSetMap(void) {
                     sum = 1;
                 }
             }
-            /* FAKE: retail passes the unmasked int product; plain Area_CellSetCode (u8) adds andi a2,v1,0xff and grows the function by 8 bytes. */
-            FAKE_CALL_AS(Area_CellSetCode, void, (s32, s32, s32))((u8)col + 0x16, (u8)row + 0x8E,
-                                                                  D_801F584C[(u8)row][(u8)col] * (u8)sum);
+            Area_CellSetCode((u8)col + 0x16, (u8)row + 0x8E, D_801F584C[(u8)row][(u8)col] * (u8)sum);
             cell  = &AREA_MAP_TILES[AREA_MAP_GRID_ROW((u8)row + 0x8E)[(u8)col + 0x16]];
             *cell = *cell & ~0xFF;
             *cell |= D_801F57CC[sum][(u8)row][(u8)col];

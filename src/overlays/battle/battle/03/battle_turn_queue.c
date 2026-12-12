@@ -3,51 +3,41 @@
 
 /* Rotate one signed work pair according to the mode byte. */
 static inline void Battle_RotateWorkPair(PartyMember* work, s32 index_a, s32 index_b) {
-    s32 new_a;
-    s32 new_b;
-    s32 mode;
+    enum {
+        ROTATE_NONE,
+        ROTATE_90,
+        ROTATE_180,
+        ROTATE_270
+    };
 
-    mode = work->facing;
-    if (mode == 1) {
-        goto mode_1; /* swap and negate: (a, b) -> (-b, a) */
+    s32 a;
+    s32 b;
+    s32 facing = work->facing;
+
+    switch (facing) {
+        case ROTATE_NONE:
+            return;
+        case ROTATE_90:
+            a = -work->vars[index_b];
+            b = work->vars[index_a];
+            break;
+        case ROTATE_180:
+            a = -work->vars[index_a];
+            b = -work->vars[index_b];
+            break;
+        case ROTATE_270:
+            /* Inlining the swap here adds a jump and changes the branch at +0x14. */
+            goto rotate_270;
+        default:
+            return;
     }
-    if (mode < 2) {
-        return;
-    }
-    if (mode == 2) {
-        goto mode_2; /* negate both: (a, b) -> (-a, -b) */
-    }
-    if (mode == 3) {
-        goto mode_3; /* swap and negate first: (a, b) -> (b, -a) */
-    }
+    work->vars[index_a] = a;
+    work->vars[index_b] = b;
     return;
-
-mode_1:
-    new_a = -work->vars[index_b];
-    new_b = work->vars[index_a];
-    goto done; /* shared store of the new pair */
-
-mode_2:
-    new_a = -work->vars[index_a];
-    new_b = -work->vars[index_b];
-    goto done; /* shared store of the new pair */
-
-done:
-    work->vars[index_a] = new_a;
-    work->vars[index_b] = new_b;
-    return;
-
-mode_3:
-    {
-        s32 old_a;
-        s32 old_b;
-
-        old_a               = work->vars[index_a];
-        old_b               = work->vars[index_b];
-        mode                = old_a;
-        work->vars[index_a] = old_b;
-        work->vars[index_b] = -mode;
-    }
+rotate_270:
+    b                   = work->vars[index_a];
+    work->vars[index_a] = work->vars[index_b];
+    work->vars[index_b] = -b;
 }
 
 /* clears the small local/enemy action scratch flags for one battler
@@ -64,11 +54,11 @@ MATCH void Battle_CancelTurn(u8 battler_index) {
     } else {
         u32 damage_flags                                       = ENEMY_COMBATANT(battler_index).turn.damage_flags.value;
         ENEMY_COMBATANT(battler_index).turn.command.type       = BATTLE_COMMAND_EXAMINE;
-        ENEMY_COMBATANT(battler_index).turn.damage_flags.value = damage_flags & ~2u;
+        ENEMY_COMBATANT(battler_index).turn.damage_flags.value = damage_flags & ~BATTLER_DAMAGE_DEFENDING;
     }
 
     index = 0u;
-    while (index < *(&g_Battle.turn_count)) {
+    while (index < g_Battle.turn_count) {
         if (battler_index == g_Battle.turn_order[index]) {
             g_Battle.turn_order[index] = GAME_NONE;
         }
@@ -78,30 +68,31 @@ MATCH void Battle_CancelTurn(u8 battler_index) {
 
 /* func_801DD26C */
 MATCH void Battle_InsertTurnFirst(s8 battler) {
-    volatile u8* cursor_cell                = &g_Battle.turn_cursor;
-    s32          cursor                     = cursor_cell[0] - 1;
-    cursor_cell[0]                          = cursor;
-    g_Battle.turn_order[cursor & BYTE_MASK] = battler;
+    g_Battle.turn_order[--g_Battle.turn_cursor] = battler;
 }
 
 /* func_801DD29C */
 MATCH void Battle_QueueAttackCommands(void) {
-    s8* p;
-    s8* r;
-    u8  v;
+    /* Direct member_index adds a second base and moves the branch target at +0x14. */
+    s8* cursor = (s8*)&g_Battle + DECOMP_OFFSETOF(BattleState, command_count);
 
-    p = &g_Battle.command_count;
-    if (*p < 3) {
-        r = p;
-        while (*r < 3) {
-            v = D_801462F6[*r];
-            if ((v & BYTE_MASK) == GAME_NONE) {
+    enum {
+        MEMBER_DISTANCE = DECOMP_OFFSETOF(BattleState, command_count) - DECOMP_OFFSETOF(BattleState, member_index)
+    };
+
+    if (*cursor < BATTLE_PARTY_CHARACTERS_COUNT) {
+        s8* count = cursor;
+
+        while (*count < BATTLE_PARTY_CHARACTERS_COUNT) {
+            u8 member = g_Battle.command_order[*count];
+            if (member == GAME_NONE) {
                 break;
             }
-            ((u8*)r)[-0x15]                                       = v;
-            g_Game.members[(v & BYTE_MASK)].u.turn.command.type   = BATTLE_COMMAND_ATTACK;
-            g_Game.members[((u8*)r)[-0x15]].u.turn.command.target = 3;
-            ((u8*)r)[0] += 1;
+            count[-MEMBER_DISTANCE]                      = member;
+            g_Game.members[member].u.turn.command.type   = BATTLE_COMMAND_ATTACK;
+            member                                       = count[-MEMBER_DISTANCE];
+            g_Game.members[member].u.turn.command.target = BATTLE_PARTY_CHARACTERS_COUNT;
+            (*count)++;
         }
     }
 }
@@ -115,24 +106,13 @@ MATCH void func_801DD3CC(PartyMember* work) {
     Battle_RotateWorkPair(work, 3, 4);
 }
 
-/* The battle-local work pointer cell lives in normal RAM, not scratchpad;
- * reads of the cell itself are ordinary loads in the original code.
- */
-
-/* reports whether the current local work is eligible for the queued
- * branch, optionally applying the reprisal-pending gate and one random threshold.
- */
 /* func_801DD448 */
 MATCH u8 Battle_CanPartyReprisal(void) {
-    PartyMember*  work;
-    volatile u16* gate;
-    u16           gate_flags;
-    u8            threshold;
+    PartyMember* work;
+    u8           threshold;
 
-    gate       = &g_Battle.flags;
-    gate_flags = *gate;
-    if ((gate_flags & BATTLE_STATE_REPRISAL_PENDING) != 0u) {
-        *gate = gate_flags & ~BATTLE_STATE_REPRISAL_PENDING;
+    if (g_Battle.flags & BATTLE_STATE_REPRISAL_PENDING) {
+        g_Battle.flags &= ~BATTLE_STATE_REPRISAL_PENDING;
         return 0u;
     }
 
@@ -143,10 +123,10 @@ MATCH u8 Battle_CanPartyReprisal(void) {
     if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
         return 0u;
     }
-    if (HAS_STATUS(*work, 0x4864u)) {
+    if (HAS_STATUS(*work, STATUS_PARALYZED | STATUS_CONFUSED | STATUS_SLEEPING | STATUS_UNK_11 | STATUS_KO)) {
         return 0u;
     }
-    if ((LOBU(g_Battle.action_type) == BATTLE_ACTION_ABILITY) && (g_Battle.action_id == ABILITY_TIMED_BLOW)) {
+    if ((g_Battle.action_type == BATTLE_ACTION_ABILITY) && (g_Battle.action_id == ABILITY_TIMED_BLOW)) {
         return 0u;
     }
 

@@ -5,7 +5,6 @@
 
 /* func_801BDB7C */
 u8          Party_CountOrder(u8 order);
-u8          Party_CountOrder(u8 order);
 /* The executable's character, item and party functions, in address order. */
 /* func_8015C100 */
 extern void Party_BattlersHide(void);
