@@ -39,9 +39,9 @@ private to its image like `g_AreaModeHandlers`; the entries of a list add their 
 
 ## Section formats
 
-**Exits.** 12 bytes: `cx, cy, u16 key, u16 x, u16 y, u8 mode, u8 span, u8 kind, pad`
-([wiki](https://raulcorreia7.github.io/bof3-wiki/systems/areas#doors)). The section ends exactly `12 * count` bytes before the
-next one in 160 of 171 tails; the other 11 have 12 to 84 extra bytes.
+**Exits.** 12 bytes: `cx, cy, u16 key, u16 x, u16 y, u8 mode, u8 span, u8 kind, pad`.
+The section ends exactly `12 * count` bytes before the next one in 160 of 171 tails. The other 11
+have 12 to 84 extra bytes.
 
 **Setup stream and setup chains.** Records are `type << 4 | arg`. Their lengths are `s_ScriptOpcodeLengths`
 (`area_run_setup_record.c`): 0x11, 0x10, 0x13, 0x12, 0x11, 0x12, 0x10, 0x11, 0x0C, 0x0D, 0x0E, 0x0E, 0x02, 0x04, 0x07 for

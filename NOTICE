@@ -14,3 +14,6 @@ are never committed.
 
 Each `third_party/` submodule keeps its own license and terms. See
 `third_party/README.md` for the tools, downloads and references.
+
+The pull request checker is derived from the BOF3 workspace and is licensed under MIT
+(see tools/checks/LICENSE.pr).

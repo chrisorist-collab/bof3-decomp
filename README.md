@@ -1,7 +1,6 @@
 # bof3-decomp
 
 [![ci](https://github.com/raulcorreia7/bof3-decomp/actions/workflows/ci.yml/badge.svg)](https://github.com/raulcorreia7/bof3-decomp/actions/workflows/ci.yml)
-[![C match](https://raulcorreia7.github.io/bof3-status/badge.svg)](https://raulcorreia7.github.io/bof3-status/)
 [![License: CC0 1.0](https://img.shields.io/badge/license-CC0--1.0-blue.svg)](LICENSE)
 
 A byte-matching decompilation of *Breath of Fire III* (US, PlayStation, `SLUS-00422`). Every game
@@ -13,8 +12,7 @@ period compiler (GCC 2.7.2 PSX with `maspsx`).
 - **428 / 428** code images reproduce the retail PlayStation binaries byte for byte.
 - **0** remaining code-overlay `bin` subsegments.
 - Every translation unit also compiles cleanly as portable 64-bit C (`-DTARGET_PSX=0`), powering the
-  native PC port in [bof3-decomp-port](https://github.com/raulcorreia7/bof3-decomp-port).
-- Live function-level progress and reports: [bof3-status](https://raulcorreia7.github.io/bof3-status/).
+  native PC port available from [bof3-downloads](https://github.com/raulcorreia7/bof3-downloads).
 
 Each function is addressed as `TARGET@0xADDRESS`, for example `exe/slus_004_22@0x8014AA04`. Two
 targets can share the same address for unrelated functions.

@@ -13,4 +13,15 @@ concurrency:
 
 jobs:
   check:
-    uses: raulcorreia7/bof3/.github/workflows/pr.yml@132d3e9b511c9c8fbf371f9edb2efac3d0f07f27 # main
+    if: github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the title and body against the commit rules
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: python3 tools/checks/pr.py

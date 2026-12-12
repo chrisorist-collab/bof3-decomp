@@ -1,16 +1,14 @@
-# Reproduce wiki facts
+# Inspect disc data
 
 The commands run from the repository root. `bof3` is the CLI that `tools/setup.sh` builds at
 `build/rust/release/bof3`, or the binary named by `BOF3_CLI`. The `bof3 assets` commands need the
 full build, which `tools/setup.sh` does not make:
 `(cd tools/bof3-tools && cargo build --locked --release --bin bof3 --features assets)`; run the binary at
 `tools/bof3-tools/target/release/bof3`. `rizin` is 0.9.1 (`tools/setup.sh --matching`). `$DISC` is the extracted disc folder
-(`build/disc`) and `$OUT` is a scratch folder. Each block reproduces the facts of one wiki page.
+(`build/disc`) and `$OUT` is a scratch folder.
 The tools are in [bof3-tools](https://github.com/raulcorreia7/bof3-tools/blob/main/docs/cli.md).
 
 ## Battle tables
-
-Facts: [battle](https://raulcorreia7.github.io/bof3-wiki/data/battle.html).
 
 ```sh
 bof3 emi list "$DISC/BIN/BATTLE/BATTLE.EMI"
@@ -25,8 +23,6 @@ rizin -q -a mips -b 32 -m 0x801D0C00 \
 
 ## Field area records
 
-Facts: [field](https://raulcorreia7.github.io/bof3-wiki/data/field.html).
-
 ```sh
 bof3 emi list "$DISC/BIN/WORLD00/AREA001.EMI"
 bof3 emi extract -e "$DISC/BIN/WORLD00/AREA001.EMI" -o $OUT/area
@@ -36,8 +32,6 @@ bof3 assets export message $OUT/area/11.bin -o $OUT/messages.json
 ```
 
 ## Record tables
-
-Facts: [records](https://raulcorreia7.github.io/bof3-wiki/data/records.html).
 
 ```sh
 bof3 emi list "$DISC/BIN/ETC/GAME.EMI"
@@ -54,8 +48,6 @@ bof3 assets extract --only data-table -i "Breath of Fire III (USA).cue" -o $OUT/
 
 ## Write-back pipeline
 
-Facts: [editor guide](https://raulcorreia7.github.io/bof3-wiki/guides/index.html).
-
 ```sh
 bof3 emi extract BIN/ETC/GAME.EMI -o work/game -J      # entries + emi.json manifest
 # edit or import one entry file, then:
@@ -65,16 +57,12 @@ bof3 assets import disc game.cue --file BIN/ETC/GAME.EMI=work/GAME.EMI -o $OUT/p
 
 ## Coverage
 
-Facts: [coverage](https://raulcorreia7.github.io/bof3-wiki/appendix/coverage.html), [EMI](https://raulcorreia7.github.io/bof3-wiki/formats/emi.html).
-
 ```sh
 bof3 assets coverage -i "<cue sheet>"   # round trips per kind
 bof3 emi coverage -i $DISC/BIN          # which formats rebuild their own bytes
 ```
 
 ## Palette export
-
-Facts: [graphics](https://raulcorreia7.github.io/bof3-wiki/formats/graphics.html).
 
 ```sh
 bof3 emi extract -e "$DISC/BIN/WORLD00/AREA001.EMI" -o $OUT/area
