@@ -54,7 +54,7 @@ def disc_set(media: Path) -> tuple[Path, list[Path]] | None:
     for cue in sorted(media.rglob("*.cue")):
         text = cue.read_text(encoding="utf-8", errors="ignore")
         bins = [
-            (cue.parent / name).resolve()
+            cue.parent / name
             for name in re.findall(r'^\s*FILE\s+"([^"]+)"', text, re.I | re.M)
         ]
         if bins and all(path.is_file() for path in bins):

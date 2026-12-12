@@ -44,7 +44,7 @@ faulthandler_timeout = 500
 target-version = "py312"
 # The tools run from tools/, so its modules are first-party.
 src = ["tools"]
-# The bof3-tools submodule has its own checks.
+# Existing checkouts can retain a separate bof3-tools worktree here.
 extend-exclude = ["tools/bof3-tools"]
 
 [tool.ruff.lint]

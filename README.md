@@ -49,7 +49,7 @@ See [docs/portability.md](docs/portability.md) for the memory, type, and `AVOID_
 
 - **OS:** Linux `x86_64` (use WSL2 on Windows).
 - **Host tools:** `git`, `curl`, `tar`, `unzip`, `7z`, Python 3.12+,
-  [`uv`](https://docs.astral.sh/uv/), Rust (`cargo`) with a C compiler, CMake 3.24+, and
+  [`uv`](https://docs.astral.sh/uv/), a C compiler, CMake 3.24+, and
   [`dprint`](https://dprint.dev/) for Markdown/TOML/JSON formatting. Run `make doctor` (or
   `tools/setup.sh --check`) to see what is missing.
 - **Game disc:** Your own dump of the US PlayStation release (`SLUS-00422`): a `.cue` sheet and two
@@ -79,9 +79,11 @@ can still edit code or docs and run the disc-free checks ([Contributing](CONTRIB
 | `make format`         | Format C, Python, TOML, and Markdown (`CHECK=1` to verify only)         |
 | `make gate`           | Run the full pre-push verification suite                                |
 
-`make archives` and `make disc` need the `bof3` CLI (`make -C tools/bof3-tools build`, or set
-`BOF3_CLI`). Re-run `cmake -G Ninja -B build/cmake -S .` after adding or removing headers or
-markers.
+`make setup`, `make archives`, and `make disc` use the included Python disc and EMI tools.
+They use the US disc manifest under `config/disc.toml`. The disc rebuild replaces files at their
+retail sizes and verifies every file, the CUE sheet, and both tracks. Set `BOF3_CLI` to use an
+external `bof3` executable. Re-run `cmake -G Ninja -B build/cmake -S .` after adding or removing
+headers or markers.
 
 The repository contains no disc image, game executable, media, or SDK objects. Everything generated
 lives under `build/`, `inputs/`, and `toolchains/`, which Git ignores. Never commit or share those

@@ -29,6 +29,3 @@
 [submodule "third_party/m2c"]
 	path = third_party/m2c
 	url = https://github.com/matt-kempster/m2c
-[submodule "tools/bof3-tools"]
-	path = tools/bof3-tools
-	url = https://github.com/raulcorreia7/bof3-tools.git

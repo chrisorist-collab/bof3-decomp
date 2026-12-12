@@ -19,13 +19,13 @@ CTEST := ctest
 COMPILE = $(CMAKE) --build $(BLD) -j $(JOBS)
 
 .PHONY: help setup doctor build check gate pre-push test format clean distclean \
-  archives disc verify-disc checksums report match native need-cmake need-payloads need-disc need-cli
+  archives disc verify-disc checksums report match native need-cmake need-payloads need-disc
 
 help: ## List the targets (default).
 	@echo "bof3-decomp: CMake + Ninja builds the images; make only names the steps."
 	@awk -F':.*## ' '/^[a-z%-]+:.*## /{gsub(/%/,"<image>",$$1); printf "  %-14s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 	@echo "Variables: JOBS=$(JOBS) (parallel jobs), SETUP_ARGS='$(SETUP_ARGS)' (tools/setup.sh options), CHECK=1 (format: verify only),"
-	@echo "  FUNC='<target>@0x<ADDR>' or '<target> <Name>' (match), BLD=$(BLD) (CMake build folder), BOF3_CLI=<path> (the bof3 command)."
+	@echo "  FUNC='<target>@0x<ADDR>' or '<target> <Name>' (match), BLD=$(BLD) (CMake build folder), BOF3_CLI=<path> (optional external bof3 command)."
 
 need-cmake:
 	@command -v $(CMAKE) >/dev/null 2>&1 || { echo "make: CMake is missing. Install cmake (3.24+) and ninja, then run: make setup" >&2; exit 1; }
@@ -35,10 +35,6 @@ need-payloads: need-cmake
 	@[ -d build/bin ] || [ -d build/disc ] || { echo "make: no extracted disc (build/disc). Put your disc in inputs/external, then run: make setup" >&2; exit 1; }
 need-disc: need-payloads
 	@[ -d build/disc ] || { echo "make: build/disc is missing. Put your disc in inputs/external, then run: make setup" >&2; exit 1; }
-need-cli:
-	@for c in "$${BOF3_CLI:-}" build/rust/release/bof3 tools/bof3-tools/bin/bof3; do [ -n "$$c" ] && command -v "$$c" >/dev/null 2>&1 && exit 0; done; \
-	  echo "make: no bof3 command. Run: make -C tools/bof3-tools build, or set BOF3_CLI=<path>" >&2; exit 1
-
 # CMake is configured by setup; configure it once when only the folder is missing.
 $(BLD)/build.ninja: | need-cmake
 	$(CMAKE) -G Ninja -B $(BLD) -S .
@@ -58,10 +54,10 @@ check: need-payloads $(BLD)/build.ninja ## Build every image and compare each wi
 check-%: need-payloads $(BLD)/build.ninja ## Check one image or one CMake check, for example check-exe+slus_004_22.
 	$(COMPILE) --target check-$*
 
-archives: need-disc need-cli $(BLD)/build.ninja ## Repack every EMI archive with the built images in place.
+archives: need-disc $(BLD)/build.ninja ## Repack every EMI archive with the built images in place.
 	$(COMPILE) --target archives
 
-disc: need-disc need-cli $(BLD)/build.ninja ## Rebuild the disc in build/disc-rebuild and compare every file and both tracks.
+disc: need-disc $(BLD)/build.ninja ## Rebuild the disc in build/disc-rebuild and compare every file and both tracks.
 	$(COMPILE) --target disc
 
 verify-disc: need-disc ## Check your disc dump and its extracted files against the manifest.

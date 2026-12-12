@@ -26,9 +26,10 @@ _TOOLS = str(Path(__file__).resolve().parents[1])
 if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
 
-from bof3.adapters.cli import run_main
-from bof3.core import disc
+from bof3.adapters.cli import bof3_cli_override, run_main
+from bof3.core import disc, disc_image
 from bof3.core.paths import ROOT
+from bof3.emi import archive
 
 SERIAL = re.compile(r"cdrom:\\?([A-Z]{4})_(\d{3})\.(\d{2})", re.I)
 REGIONS = {
@@ -66,17 +67,22 @@ def manifest(args: argparse.Namespace) -> int:
     """Hash the dump and the extracted files, then write the manifest."""
     cue, bins = _find_cue(args.cue)
     folder = ROOT / disc.EXTRACTED
-    project = next(iter(sorted(folder.glob("*.xml"))), None)
-    if project is None or not (folder / "SYSTEM.CNF").is_file():
+    project = folder / f"{cue.stem}.xml"
+    if not (folder / "SYSTEM.CNF").is_file():
         sys.exit(f"disc: {folder} is not an extracted disc; run tools/setup.sh first")
     serial = SERIAL.search((folder / "SYSTEM.CNF").read_text(errors="ignore"))
     if serial is None:
         sys.exit("disc: SYSTEM.CNF has no BOOT line")
     prefix = serial[1].upper()
+    client = bof3_cli_override() or shutil.which("bof3")
+    if client is None:
+        sys.exit(
+            "disc: regenerating the manifest requires an external bof3 CLI; set BOF3_CLI"
+        )
     with tempfile.TemporaryDirectory() as temp:
         table = Path(temp) / "lba.json"
         subprocess.run(
-            ["bof3", "disc", "lba-json", "-q", "-i", str(cue), "-o", str(table),
+            [client, "disc", "lba-json", "-q", "-i", str(cue), "-o", str(table),
              "-x", str(folder), "-p", str(project)],
             check=True,
         )  # fmt: skip
@@ -130,18 +136,6 @@ def verify(args: argparse.Namespace) -> int:
     return 0
 
 
-def _cli() -> str:
-    """Return the ``bof3`` command: ``BOF3_CLI``, the setup build, or the tools checkout."""
-    for found in (
-        os.environ.get("BOF3_CLI"),
-        ROOT / "build/rust/release/bof3",
-        ROOT / "tools/bof3-tools/bin/bof3",
-    ):
-        if found and shutil.which(found):
-            return str(found)
-    sys.exit("disc: no bof3 command; run tools/setup.sh or set BOF3_CLI")
-
-
 def archive_file(path: str, build_dir: Path | None = None) -> Path:
     """The packed archive of the disc file ``path``, as CMake names it."""
     base = (
@@ -156,6 +150,10 @@ def pack(args: argparse.Namespace) -> int:
     """Pack one archive: each entry is a built image where ``--built`` names it, else the retail one."""
     folder = ROOT / args.folder
     built = {int(index): Path(image) for index, image in args.built}
+    client = bof3_cli_override()
+    if client is None:
+        archive.pack(folder, Path(args.output), built)
+        return 0
     with tempfile.TemporaryDirectory() as temp:
         stage = Path(temp)
         for item in json.loads((folder / "emi.json").read_text())["entries"]:
@@ -163,7 +161,7 @@ def pack(args: argparse.Namespace) -> int:
             shutil.copyfile(source, stage / item["name"])
         shutil.copyfile(folder / "emi.json", stage / "emi.json")
         subprocess.run(
-            [_cli(), "emi", "pack", "-q", "-J", stage / "emi.json", "-o", Path(args.output).absolute(), stage],
+            [client, "emi", "pack", "-q", "-J", stage / "emi.json", "-o", Path(args.output).absolute(), stage],
             check=True,
         )  # fmt: skip
     return 0
@@ -177,9 +175,14 @@ def rebuild(args: argparse.Namespace) -> int:
     found = disc.disc_set(ROOT / disc.MEDIA)
     if found is None:
         sys.exit("disc: no cue/bin set; the rebuild patches a copy of your disc")
-    cli = _cli()
-    out = ROOT / args.output
-    shutil.rmtree(out, ignore_errors=True)
+    cue, tracks = found
+    problems = disc.verify_tracks(data, tracks)
+    if problems:
+        for line in problems:
+            print(f"disc: {line}", file=sys.stderr)
+        return 1
+    client = bof3_cli_override()
+    out = (ROOT / args.output).resolve()
     build_dir = Path(args.build_dir)
     if not build_dir.is_absolute():
         build_dir = ROOT / build_dir
@@ -189,7 +192,7 @@ def rebuild(args: argparse.Namespace) -> int:
             executables[manifest.disc_id] = build_dir / (
                 target.replace("/", "+") + ".bin"
             )
-    files = []
+    files = {}
     for entry in data["iso"]["files"]:
         path = entry["path"]
         image = (
@@ -202,26 +205,40 @@ def rebuild(args: argparse.Namespace) -> int:
         if not image.is_file():
             rel = image.relative_to(ROOT) if image.is_relative_to(ROOT) else image
             sys.exit(f"disc: {rel} is missing; run cmake --build {args.build_dir}")
-        files.append(f"{path}={image}")
+        files[path] = image
+    if any(
+        path.resolve().is_relative_to(out)
+        for path in (ROOT, cue, *tracks, *files.values())
+    ):
+        sys.exit(f"disc: rebuild output would overwrite an input: {out}")
+    shutil.rmtree(out, ignore_errors=True)
     patched = out / "disc"
-    subprocess.run(
-        [cli, "assets", "import", "disc", found[0], "-o", patched]
-        + [arg for file in files for arg in ("--file", file)],
-        check=True,
-    )  # fmt: skip
-    cue = data["disc"]["cue"]
-    bins = sorted(patched.glob("*.bin"))
-    problems = disc.verify_tracks(data, bins)
-    for want, path in zip(data["disc"]["tracks"], bins, strict=False):
+    extracted = out / "files"
+    if client:
+        subprocess.run(
+            [client, "assets", "import", "disc", cue, "-o", patched]
+            + [arg for path, image in files.items() for arg in ("--file", f"{path}={image}")],
+            check=True,
+        )  # fmt: skip
+    else:
+        patched.mkdir(parents=True)
+        for path in (cue, *tracks):
+            shutil.copyfile(path, patched / path.name)
+        disc_image.patch_files(data, patched / tracks[0].name, files)
+    rebuilt_tracks = [patched / track.name for track in tracks]
+    problems = disc.verify_tracks(data, rebuilt_tracks)
+    for want, path in zip(data["disc"]["tracks"], rebuilt_tracks, strict=True):
         got = disc.file_digest(path, "sha1")
         print(f"disc: track {want['number']} SHA-1 {got}, retail {want['sha1']}")
-    if disc.file_digest(patched / cue["name"], "sha1") != cue["sha1"]:
-        problems.append(f"{cue['name']}: SHA-1 differs")
-    extracted = out / "files"
-    subprocess.run(
-        [cli, "disc", "extract", "-i", patched / cue["name"], "-o", extracted],
-        check=True,
-    )  # fmt: skip
+    if disc.file_digest(patched / cue.name, "sha1") != data["disc"]["cue"]["sha1"]:
+        problems.append(f"{cue.name}: SHA-1 differs")
+    if client:
+        subprocess.run(
+            [client, "disc", "extract", "-i", patched / cue.name, "-o", extracted],
+            check=True,
+        )
+    else:
+        disc_image.extract_files(data, rebuilt_tracks[0], extracted)
     problems += disc.verify_files(data, extracted)
     for line in problems:
         print(f"disc: {line}")

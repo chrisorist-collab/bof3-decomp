@@ -54,10 +54,10 @@ want() {
 want git curl tar sha256sum unzip uv cmake
 if command -v uv >/dev/null 2>&1 && ! uv python find '>=3.12' >/dev/null 2>&1; then missing="$missing python3.12"; fi
 [ -z "$sdk" ] || want 7z
-[ -z "$payloads" ] || want cargo cc
+[ -z "$payloads" ] || want cc
 if [ -n "$missing" ]; then
 	echo "setup: missing host tools:$missing" >&2
-	echo "setup: install them with your package manager (uv: https://docs.astral.sh/uv/, cargo: https://rustup.rs/), then run tools/setup.sh again" >&2
+	echo "setup: install them with your package manager (uv: https://docs.astral.sh/uv/), then run tools/setup.sh again" >&2
 	exit 1
 fi
 if [ -n "$dev" ] && ! command -v dprint >/dev/null 2>&1; then
@@ -73,7 +73,6 @@ git config merge.symbols.driver 'python3 tools/build/merge_symbols.py %O %A %B'
 
 # Submodules: a clone made without --recursive has them empty.
 modules="third_party/maspsx"
-[ -n "$payloads" ] && modules="$modules tools/bof3-tools"
 [ -n "$matching" ] && modules="$modules third_party/decomp-permuter third_party/asm-differ third_party/m2c"
 need=
 for module in $modules; do
@@ -88,21 +87,8 @@ if [ -n "$need" ]; then
 	git submodule update --init -- $need || {
 		echo "setup: could not fetch:$need" >&2
 		echo "setup: check the network and your access to the repository above, then run tools/setup.sh again" >&2
-		echo "setup: without the disc extractor, run tools/setup.sh --no-payloads" >&2
 		exit 1
 	}
-fi
-
-# The disc extractor needs the Rust version its workspace declares; rustup's default can be older.
-if [ -n "$payloads" ] && [ -z "${BOF3_CLI:-}" ]; then
-	want=$(sed -n 's/^rust-version *= *"\([0-9.]*\)".*/\1/p' tools/bof3-tools/Cargo.toml)
-	have=$(rustc --version 2>/dev/null | sed -n 's/^rustc \([0-9.]*\).*/\1/p')
-	if [ -n "$want" ] && [ "$(printf '%s\n%s\n' "$want" "$have" | sort -V | head -n 1)" != "$want" ]; then
-		echo "setup: the disc extractor needs Rust $want or later, but rustc $have is active here" >&2
-		echo "setup: run: rustup default $want   then run tools/setup.sh again" >&2
-		echo "setup: or set BOF3_CLI to a built bof3, or use --no-payloads (no disc work)" >&2
-		exit 1
-	fi
 fi
 
 # Python environment, locked. --inexact keeps groups installed earlier.

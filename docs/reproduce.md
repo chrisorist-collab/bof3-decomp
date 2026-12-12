@@ -1,12 +1,8 @@
 # Inspect disc data
 
-The commands run from the repository root. `bof3` is the CLI that `tools/setup.sh` builds at
-`build/rust/release/bof3`, or the binary named by `BOF3_CLI`. The `bof3 assets` commands need the
-full build, which `tools/setup.sh` does not make:
-`(cd tools/bof3-tools && cargo build --locked --release --bin bof3 --features assets)`; run the binary at
-`tools/bof3-tools/target/release/bof3`. `rizin` is 0.9.1 (`tools/setup.sh --matching`). `$DISC` is the extracted disc folder
-(`build/disc`) and `$OUT` is a scratch folder.
-The tools are in [bof3-tools](https://github.com/raulcorreia7/bof3-tools/blob/main/docs/cli.md).
+The commands run from the repository root and use an external `bof3` executable with the
+`assets` feature on `PATH`. The disassembly examples use Rizin 0.9.1. `$DISC` is the extracted
+disc folder (`build/disc`) and `$OUT` is a scratch folder.
 
 ## Battle tables
 

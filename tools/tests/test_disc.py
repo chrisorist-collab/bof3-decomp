@@ -4,7 +4,7 @@ import hashlib
 import tomllib
 from pathlib import Path
 
-from bof3.core import disc
+from bof3.core import disc, disc_image
 
 
 def manifest_for(folder: Path, track: Path) -> dict:
@@ -39,3 +39,52 @@ def test_a_rendered_manifest_reads_back_and_names_each_mismatch(tmp_path: Path) 
     ]
     (tmp_path / "A/B.BIN").unlink()
     assert disc.verify_files(data, tmp_path) == ["A/B.BIN: missing"]
+
+
+def test_data_track_extracts_files_and_mixed_mode_str(tmp_path: Path) -> None:
+    sector = bytearray(disc_image.RAW_SIZE)
+    sector[15] = 2
+    sector[16:24] = b"sub head"
+    sector[24:31] = b"payload"
+    track = tmp_path / "track.bin"
+    track.write_bytes(sector * 2)
+    manifest = {
+        "iso": {
+            "files": [
+                {"path": "DATA.BIN", "lba": 0, "size": 7},
+                {"path": "VIDEO.STR", "lba": 1, "size": disc_image.XA_SIZE},
+            ]
+        },
+    }
+    folder = tmp_path / "files"
+    disc_image.extract_files(manifest, track, folder)
+    assert (folder / "DATA.BIN").read_bytes() == b"payload"
+    assert (folder / "VIDEO.STR").read_bytes() == sector[16:]
+
+
+def test_patch_reseals_the_changed_sector(tmp_path: Path) -> None:
+    sector = bytearray(disc_image.RAW_SIZE)
+    sector[1:11] = b"\xff" * 10
+    sector[12:16] = b"\x01\x02\x03\x02"
+    track = tmp_path / "track.bin"
+    track.write_bytes(sector * 2)
+    payload = tmp_path / "replacement.bin"
+    payload.write_bytes(b"patched!")
+    manifest = {"iso": {"files": [{"path": "DATA.BIN", "lba": 1, "size": 8}]}}
+    disc_image.patch_files(manifest, track, {"DATA.BIN": payload})
+    got = track.read_bytes()
+    assert got[: disc_image.RAW_SIZE] == sector
+    # Produced by the upstream psx-formats sector::seal using the same synthetic input.
+    assert hashlib.sha256(got[disc_image.RAW_SIZE :]).hexdigest() == (
+        "d8bace6199a91845759a0ef746b930a45b58656bd2ee372930cf28045249193d"
+    )
+
+
+def test_disc_set_keeps_the_cue_track_name_for_a_symlink(tmp_path: Path) -> None:
+    source = tmp_path / "stored.bin"
+    source.write_bytes(b"data")
+    track = tmp_path / "Track 1.bin"
+    track.symlink_to(source)
+    cue = tmp_path / "Game.cue"
+    cue.write_text('FILE "Track 1.bin" BINARY\n')
+    assert disc.disc_set(tmp_path) == (cue, [track])

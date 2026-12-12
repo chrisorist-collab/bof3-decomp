@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import shutil
 import sys
 from collections.abc import Callable
 
@@ -15,3 +17,14 @@ def run_main(main: Callable[[], int | None]) -> int:
     except Bof3Error as error:
         print(error, file=sys.stderr)
         return 1
+
+
+def bof3_cli_override() -> str | None:
+    """Resolve an explicitly selected external BOF3 command."""
+    override = os.environ.get("BOF3_CLI")
+    if not override:
+        return None
+    found = shutil.which(override)
+    if found is None:
+        raise Bof3Error(f"BOF3_CLI is not executable: {override}")
+    return found

@@ -17,3 +17,6 @@ Each `third_party/` submodule keeps its own license and terms. See
 
 The pull request checker is derived from the BOF3 workspace and is licensed under MIT
 (see tools/checks/LICENSE.pr).
+
+The disc and EMI tools include MIT-licensed code adapted from BOF3 Player and BOF3 Tools.
+See tools/bof3/LICENSE.MIT for the copyright and permission notice.
