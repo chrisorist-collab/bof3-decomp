@@ -613,6 +613,21 @@ int main(void) {
         assert(sprite.header.flags == !drawn);
     }
     assert(DECOMP_WS_RING_INSET(4) == 4);
+    /* Bridge clouds and both desert sky layers scroll in 256-pixel tiles. */
+    assert(DECOMP_WS_CLOUD_START() == 0);
+    for (x = 0; x <= 120; ++x) {
+        int phase;
+        left = -x;
+        right = SCREEN_WIDTH + x;
+        for (phase = 0; phase < 256; ++phase) {
+            assert(phase + (DECOMP_WS_CLOUD_START() - 1) * 256 <= left);
+            assert(phase + 2 * 256 >= right);
+        }
+        assert(DECOMP_WS_LEFT_IF(1, 0) == left);
+        assert(DECOMP_WS_RIGHT_IF(1, 320) == right);
+        assert(DECOMP_WS_LEFT_IF(0, 60) == 60);
+        assert(DECOMP_WS_RIGHT_IF(0, 260) == 260);
+    }
     left = -40;
     right = 361;
     left_calls = right_calls = 0;

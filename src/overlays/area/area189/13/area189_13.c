@@ -371,7 +371,7 @@ MATCH static void Area_DesertMapSkyDraw(void) {
     }
 
     for (j = 0; j < 2; j++) {
-        for (i = 0; i < 3; i++) {
+        for (i = DECOMP_WS_CLOUD_START(); i < 3; i++) {
             prim = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
@@ -398,8 +398,9 @@ MATCH static void Area_DesertMapSkyDraw(void) {
             quad = &first[i];
             SetPolyG4(quad);
             PSX_SET_SEMI_TRANSPARENT(quad);
-            setXY4(quad, D_801F6240[i], 0x5A, D_801F6240[i + 1], 0x5A, D_801F6240[i], D_801F624C[i], D_801F6240[i + 1],
-                   D_801F624C[i + 1]);
+            setXY4(quad, DECOMP_WS_LEFT_IF(i == 0, D_801F6240[i]), 0x5A, DECOMP_WS_RIGHT_IF(i == 3, D_801F6240[i + 1]),
+                   0x5A, DECOMP_WS_LEFT_IF(i == 0, D_801F6240[i]), D_801F624C[i],
+                   DECOMP_WS_RIGHT_IF(i == 3, D_801F6240[i + 1]), D_801F624C[i + 1]);
             setRGB0(quad, g_ScratchPadVectors[j].vx, g_ScratchPadVectors[j].vy, g_ScratchPadVectors[j].vz);
             setRGB1(quad, g_ScratchPadVectors[j].vx, g_ScratchPadVectors[j].vy, g_ScratchPadVectors[j].vz);
             setRGB2(quad, 0, 0, 0);
