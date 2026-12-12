@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "hooks/runtime.h"
 
 /* Steps the field camera toward its scroll goal, wraps the tile origin when it passes 0x200 either way (each wrap calls one of the four edge refills), then rebuilds the rotation, view translation and projection matrix. */
 /* func_801527E4 */
@@ -14,6 +15,7 @@ MATCH void Camera_Update(void) {
 
     refilled = 0;
     if (g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) {
+        DECOMP_RESET_FIELD_CAMERA();
         func_801F2C04();
         return;
     }
@@ -89,6 +91,8 @@ MATCH void Camera_Update(void) {
         g_AreaCameraRefreshCount  = 3;
         g_AreaPreviousCameraAngle = g_AreaCameraAngle;
     }
+    DECOMP_ON_FIELD_CAMERA(g_FrameCount, g_GameArea.area_id, g_AreaSceneMode, g_AreaCamera, g_AreaCameraOffsetX,
+                           g_AreaCameraOffsetY, g_AreaCameraOffsetZ);
     RotMatrix(&g_AreaCameraAngle, &g_CameraMatrix);
     setVector(&view, (u32)g_AreaCameraX >> 1, g_AreaCameraY >> 1, (u32)g_AreaCameraHeight >> 1);
     ApplyMatrix(&g_CameraMatrix, &view, &trans);

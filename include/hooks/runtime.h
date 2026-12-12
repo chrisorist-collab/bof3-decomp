@@ -3,8 +3,9 @@
 
 #include "platform/config.h"
 
-#if MATCHING && (defined(HOOK_RESUME_SITE) || defined(DECOMP_ON_FRAME_BOUNDARY) || defined(DECOMP_PLAY_LOGO_MOVIE) || \
-                 defined(DECOMP_SCRIPT_ROUTE_WAIT))
+#if MATCHING &&                                                                                                  \
+    (defined(HOOK_RESUME_SITE) || defined(DECOMP_ON_FRAME_BOUNDARY) || defined(DECOMP_PLAY_LOGO_MOVIE) ||        \
+     defined(DECOMP_SCRIPT_ROUTE_WAIT) || defined(DECOMP_ON_FIELD_CAMERA) || defined(DECOMP_RESET_FIELD_CAMERA))
 #error "Host runtime hooks are invalid in a matching build"
 #endif
 
@@ -23,6 +24,14 @@
 
 #ifndef DECOMP_ON_FRAME_BOUNDARY
 #define DECOMP_ON_FRAME_BOUNDARY() ((void)0)
+#endif
+
+/* Observers must copy the pose before projection and never write back into the camera. */
+#ifndef DECOMP_ON_FIELD_CAMERA
+#define DECOMP_ON_FIELD_CAMERA(frame, area, scene, camera, dx, dy, dz) ((void)0)
+#endif
+#ifndef DECOMP_RESET_FIELD_CAMERA
+#define DECOMP_RESET_FIELD_CAMERA() ((void)0)
 #endif
 
 #ifndef DECOMP_PLAY_LOGO_MOVIE

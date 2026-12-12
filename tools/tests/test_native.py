@@ -566,6 +566,8 @@ def test_matching_rejects_host_hooks() -> None:
 
     for header, override in (
         ("runtime", "HOOK_RESUME_SITE(site)=save(site)"),
+        ("runtime", "DECOMP_ON_FIELD_CAMERA(f,a,s,c,x,y,z)=observe(c)"),
+        ("runtime", "DECOMP_RESET_FIELD_CAMERA()=reset()"),
         ("overlay", "DECOMP_EMI_LOAD_ENTRY(arg,first,size)=1"),
         ("viewport", "DECOMP_FEATURE_WIDESCREEN=1"),
     ):
