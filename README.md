@@ -3,92 +3,62 @@
 [![ci](https://github.com/raulcorreia7/bof3-decomp/actions/workflows/ci.yml/badge.svg)](https://github.com/raulcorreia7/bof3-decomp/actions/workflows/ci.yml)
 [![License: CC0 1.0](https://img.shields.io/badge/license-CC0--1.0-blue.svg)](LICENSE)
 
-A byte-matching decompilation of *Breath of Fire III* (US, PlayStation, `SLUS-00422`). Every game
-function is written in readable C89 that compiles to the original retail machine code with the
-period compiler (GCC 2.7.2 PSX with `maspsx`).
+A byte-matching decompilation of *Breath of Fire III* (US, PlayStation, `SLUS-00422`): readable C89
+that compiles to the retail machine code. All **428 / 428** code images match byte for byte, and
+the same C builds as portable 64-bit code for the native PC port.
 
-## Current status
+Fan project, not affiliated with or endorsed by Capcom. *Breath of Fire* is Capcom's trademark. No
+game data is included; bring your own US disc.
 
-- **428 / 428** code images reproduce the retail PlayStation binaries byte for byte.
-- **0** remaining code-overlay `bin` subsegments.
-- Every translation unit also compiles cleanly as portable 64-bit C (`-DTARGET_PSX=0`), powering the
-  native PC port available from [bof3-downloads](https://github.com/raulcorreia7/bof3-downloads).
+## Gamers
 
-Each function is addressed as `TARGET@0xADDRESS`, for example `exe/slus_004_22@0x8014AA04`. Two
-targets can share the same address for unrelated functions.
+This repository is source code, not a game download. To play, pick an edition from
+[bof3-downloads](https://github.com/raulcorreia7/bof3-downloads). Every edition needs your own US disc.
 
-## Build and verification flow
+## Modders
 
-```mermaid
-flowchart LR
-    disc["Retail US Disc (SLUS-00422)"]
-    setup["make setup (extract, split, configure)"]
-    psx["CMake + Ninja (TARGET_PSX=1, GCC 2.7.2 + maspsx)"]
-    check["make check (428/428 SHA-1 match)"]
-    rebuild["make archives + make disc (887 files + 2 tracks)"]
-    native["Native 64-bit Port (TARGET_PSX=0, portable C)"]
+The source names every game function, record, and table, so you can read how a system works before
+you change it.
 
-    disc --> setup --> psx --> check --> rebuild
-    psx -. "same C source" .-> native
-```
-
-## Two build modes: `TARGET_PSX=1` vs `TARGET_PSX=0`
-
-`-DTARGET_PSX=1` builds the matching PS1 images with GCC 2.7.2 PSX; `-DTARGET_PSX=0` builds the same
-unmodified game source with a modern compiler for native hosts. The seams and their rules are in
-[docs/portability.md](docs/portability.md).
+- [Inspect disc data](docs/reproduce.md): export battle tables, area records and palettes, then
+  repack your edits into the disc.
+- [Subsystems](docs/subsystems.md): which `src/` folder owns battle, field, menus, and the rest.
 
 ## Requirements
 
-- **OS:** Linux `x86_64` (use WSL2 on Windows).
-- **Host tools:** `git`, `curl`, `tar`, `unzip`, `7z`, Python 3.12+,
-  [`uv`](https://docs.astral.sh/uv/), a C compiler, CMake 3.24+, and
-  [`dprint`](https://dprint.dev/) for Markdown/TOML/JSON formatting. Run `make doctor` (or
-  `tools/setup.sh --check`) to see what is missing.
-- **Game disc:** Your own dump of the US PlayStation release (`SLUS-00422`): a `.cue` sheet and two
-  `.bin` tracks placed in `inputs/external/` ([sizes and hashes](inputs/README.md)).
+Linux `x86_64` (or WSL2), Python 3.12+, `uv`, a C compiler, CMake 3.24+, and your own US disc.
+`make doctor` lists what is missing; [build and verify](docs/build.md#requirements) has the full
+list.
 
-`make setup` downloads GCC 2.7.2 PSX, `maspsx`, MIPS binutils, and PsyQ 3.7 (each verified by
-SHA-256) and installs pinned Ninja, `clang-format`, and `ruff` into `.venv`. Without a disc, you
-can still edit code or docs and run the disc-free checks ([Contributing](CONTRIBUTING.md#quickstart)).
+## Developers
 
-## Commands
+With your US disc (the `.cue` and both `.bin` tracks) in `inputs/external/`:
 
-`make help` lists every target. Each target is a thin wrapper over CMake + Ninja or a script in
-`tools/` (`cmake --build build/cmake --target <name>` works without `make`):
+```sh
+git clone https://github.com/raulcorreia7/bof3-decomp.git && cd bof3-decomp
+make doctor   # list missing host tools
+make setup    # install the toolchain, extract the disc, configure CMake + Ninja
+make check    # build all 428 images and compare each with retail
+make gate     # every check a push needs
+```
 
-| Command               | What it does                                                            |
-| --------------------- | ----------------------------------------------------------------------- |
-| `make doctor`         | Check required host tools and report anything missing                   |
-| `make setup`          | Install toolchains, extract the disc, and configure CMake + Ninja       |
-| `make sync`           | Align the initialized submodules with their recorded commits            |
-| `make check`          | Build all 428 code images and verify every SHA-1 against retail         |
-| `make check-<image>`  | Build and verify one image (for example `make check-exe+slus_004_22`)   |
-| `make match FUNC=...` | Compare one function against retail (`FUNC=exe/slus_004_22@0x8015C9CC`) |
-| `make archives`       | Repack every EMI archive with the built images in place                 |
-| `make disc`           | Rebuild the full disc image and verify all 887 files and both tracks    |
-| `make checksums`      | Verify every disc file and built image against `config/disc.toml`       |
-| `make test`           | Run Python tool tests via `ctest`                                       |
-| `make native`         | Optional: build the game C natively; print what blocks the link         |
-| `make format`         | Format C, Python, TOML, and Markdown (`CHECK=1` to verify only)         |
-| `make gate`           | Run the full pre-push verification suite                                |
+No disc? `tools/setup.sh --dev --no-payloads --no-sdk` then `make test` covers docs, tools, and
+portable-C work. Functions are addressed as `TARGET@0xADDRESS`, for example
+`exe/slus_004_22@0x8014AA04`.
 
-`make setup`, `make archives`, and `make disc` use the included Python disc and EMI tools.
-They use the US disc manifest under `config/disc.toml`. The disc rebuild replaces files at their
-retail sizes and verifies every file, the CUE sheet, and both tracks. Set `BOF3_CLI` to use an
-external `bof3` executable. Re-run `cmake -G Ninja -B build/cmake -S .` after adding or removing
-headers or markers.
+- [Build and verify](docs/build.md): requirements, every `make` target, and the two build modes.
+- [Contributing](CONTRIBUTING.md): workflow and pull requests.
+- [Matching](docs/matching.md): how to match and polish a function.
 
-The repository contains no disc image, game executable, media, or SDK objects. Everything generated
-lives under `build/`, `inputs/`, and `toolchains/`, which Git ignores. Never commit or share those
-files ([third-party tools](third_party/README.md)).
+## Docs
 
-## Next steps
+The [documentation index](docs/README.md) lists every page. The ones most readers need:
 
-- [Contributing](CONTRIBUTING.md#workflow): quickstart, workflow, and opening a pull request.
-- [Documentation index](docs/README.md): toolchain, matching, naming, layout, portability, and
-  subsystems.
-- [Tools reference](tools/README.md): routine commands and CMake targets.
+- [Build and verify](docs/build.md): what do I need, and which command does what?
+- [Tools reference](tools/README.md): which CMake target or script runs a task?
+- [Conventions](docs/conventions.md) and [naming](docs/naming.md): how do I write and name code?
+- [Portability](docs/portability.md): how does the same C build for PS1 and 64-bit hosts?
+- [Layout](docs/layout.md): where do source, headers, and symbols live?
 
 ## License
 
