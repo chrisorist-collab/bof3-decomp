@@ -26,6 +26,8 @@ MATCH void Battle_UpdateEnemies(void) {
                 if (enemy->header.mode != BATTLE_ENEMY_MODE_INIT) {
                     enemy->script_handler(BOSS_SCRIPT_TICK);
                 }
+                /* Native builds skip the empty scripted-enemy slot instead of calling through NULL. */
+                PORT(if (g_BattleCurrentEnemy->voice_bank_offset != 0))
                 D_801EB298[g_BattleCurrentEnemy->voice_bank_offset]();
             } else {
                 g_BattleUpdateEnemiesHandlers[enemy->voice_bank_offset]();

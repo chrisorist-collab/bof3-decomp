@@ -796,9 +796,23 @@ u8 g_FindZenny[4] = {0x00, 0x00, 0x01, 0x0A};
 u8* g_ItemCategoryIds[5] = {g_SaveData.inventory_ids[0], g_SaveData.inventory_ids[1], g_SaveData.inventory_ids[2],
                             g_SaveData.inventory_ids[3], g_SaveData.vital_item_ids};
 
+/* Retail defect: the vital category has no counts row, so g_ItemCategoryCounts[ITEM_CATEGORY_VITAL]
+ * is NULL and the PS1 item routines read/write RAM through that NULL base. Native builds point the
+ * row at inert storage instead. The slots start at 1 so Item_Add's empty-slot scan never mistakes a
+ * held vital item (granted through Item_VitalAdd, which never touches counts) for a free row. */
+PORT(u8 s_VitalItemCounts[INV_SLOTS_PER_CATEGORY] =
+         "\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001"
+         "\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001"
+         "\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001"
+         "\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001"
+         "\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001"
+         "\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001"
+         "\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001"
+         "\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001";);
+
 /* D_801C8950 */
 u8* g_ItemCategoryCounts[5] = {g_SaveData.inventory_counts[0], g_SaveData.inventory_counts[1],
-                               g_SaveData.inventory_counts[2], g_SaveData.inventory_counts[3], (u8*)0};
+                               g_SaveData.inventory_counts[2], g_SaveData.inventory_counts[3], PORT(s_VitalItemCounts)};
 
 /* D_801C8964 */
 Item g_Items[ITEM_COUNT] = {

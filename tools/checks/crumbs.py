@@ -81,7 +81,7 @@ def top_statements(file: str, text: str) -> list[Stmt]:
 
     out: list[Stmt] = []
     text = strip_comments(cl.drop_dead(text))
-    depth, line, start, buf = 0, 1, 0, []
+    depth, parens, line, start, buf = 0, 0, 1, 0, []
 
     def finish(end: str) -> None:
         nonlocal start, buf
@@ -94,6 +94,11 @@ def top_statements(file: str, text: str) -> list[Stmt]:
     for ch in text:
         if ch == "\n":
             line += 1
+        # A PORT(...) declaration carries its own terminator inside the parentheses.
+        if ch == "(":
+            parens += 1
+        elif ch == ")":
+            parens = max(0, parens - 1)
         if depth == 0 and not start and not ch.isspace():
             start = line
         if ch == "{":
@@ -115,10 +120,19 @@ def top_statements(file: str, text: str) -> list[Stmt]:
                 ):
                     finish("{")
         elif depth == 0:
-            if ch == ";":
+            if ch == ";" and parens == 0:
                 finish(";")
             else:
                 buf.append(ch)
+                # A PORT(<declaration>;) statement ends at its closing paren: the
+                # declaration terminator is inside the parentheses.
+                if (
+                    ch == ")"
+                    and parens == 0
+                    and ";" in buf
+                    and "".join(buf).lstrip().startswith("PORT(")
+                ):
+                    finish(";")
     return out
 
 

@@ -6,6 +6,8 @@
 /* func_801BBE48 */
 MATCH void Party_UpdateFollower(void) {
     func_801C3154();
+    /* Native builds skip the reserved follower modes instead of calling through NULL. */
+    PORT(if (g_PartyFollowerModeHandlers[SELF(Actor)->header.mode] == NULL) return;)
     g_PartyFollowerModeHandlers[SELF(Actor)->header.mode]();
 }
 

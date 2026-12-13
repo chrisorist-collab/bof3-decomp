@@ -373,9 +373,45 @@ def _file_mutable_globals(path: Path) -> tuple[MutableVar, ...]:
     return tuple(parse_mutable_globals(_raw_text(path)))
 
 
+def _unwrap_port_decls(txt: str) -> str:
+    """Unwrap ``PORT(<declaration>)`` so a native-only definition parses as the plain declaration.
+
+    ``PORT(const)`` and other small spellings keep their wrapper; only a group holding a
+    declaration (an ``=`` or a ``[...]`` dimension, and no statement terminator) is unwrapped.
+    """
+    out: list[str] = []
+    i = 0
+    while True:
+        j = txt.find("PORT(", i)
+        if j < 0:
+            out.append(txt[i:])
+            break
+        depth = 0
+        k = j + 4
+        while k < len(txt):
+            if txt[k] == "(":
+                depth += 1
+            elif txt[k] == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            k += 1
+        inner = txt[j + 5 : k] if k < len(txt) else ""
+        body = inner.rstrip()
+        if body.endswith(";"):
+            body = body[:-1]
+        if k < len(txt) and ";" not in body and ("=" in body or "[" in body):
+            out.append(txt[i:j])
+            out.append(inner)
+        else:
+            out.append(txt[i : k + 1])
+        i = k + 1
+    return "".join(out)
+
+
 def parse_mutable_globals(text: str) -> list[MutableVar]:
     """Return deduplicated file-scope non-``const`` variable definitions from C source ``text``."""
-    flat_txt = _strip_preprocessor(_strip_blocks_at_depth0(text))
+    flat_txt = _unwrap_port_decls(_strip_preprocessor(_strip_blocks_at_depth0(text)))
     by_name: dict[str, MutableVar] = {}
     const_names: set[str] = set()
     for stmt in re.split(r";|\{\}", flat_txt):

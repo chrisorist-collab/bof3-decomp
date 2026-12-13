@@ -108,6 +108,8 @@ MATCH static void Battle_UpdateLevelUpPanelMode(void) {
     Callback handlers[6] = {Battle_UpdateLevelUpRowsState, Battle_DrawResultDrops,     NULL, NULL,
                             Battle_UpdateResultPanelState, Battle_DispatchVictoryZenny};
 
+    /* Native builds skip the reserved panel modes instead of calling through NULL. */
+    PORT(if (handlers[g_UIPanelCurrent->mode] == NULL) return;)
     handlers[g_UIPanelCurrent->mode]();
 }
 
