@@ -605,8 +605,8 @@ MATCH static void Boss_BeydWaitPanel(void) {
 MATCH static void Boss_BeydDrawTurnCounter(void) {
     u8* buf;
 
-    func_801D8270(0x6B, 0x10);
-    buf = D_801490F8;
+    Battle_DrawEventPanelFrame(0x6B, 0x10);
+    buf = g_TextVariables[1];
     sprintf((char*)buf, (char*)g_BossBeydTurnCounterFormat, 0x15 - g_Battle.round);
     UI_TextDrawASCII(0x70, 0x12, 4, buf);
     UI_TextDraw(128, 18, UI_TEXT_NORMAL, 10, g_BossTurnsLeftText);

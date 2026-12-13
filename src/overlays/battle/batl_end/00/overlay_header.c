@@ -1,4 +1,5 @@
 #include "batl_end_00.h"
 
-const OverlayHeader g_EmiOverlayHeader = {0x142};
-const char          D_801EEC04[8]      = "%d";
+const OverlayHeader g_EmiOverlayHeader      = {0x142};
+/* D_801EEC04 */
+const char          g_BattleRewardFormat[8] = "%d";

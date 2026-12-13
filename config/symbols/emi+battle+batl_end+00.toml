@@ -1,11 +1,20 @@
 ["emi/battle/batl_end/00"]
+Battle_DrawEventPanelFrame = { addr = 0x801D8270, type = "func", source = "Calls the resident battle/03 implementation from the victory screen." }
+Battle_DrawFrameBevel = { addr = 0x801D9AB4, type = "func", source = "Calls the resident battle/03 implementation from the victory screen." }
 Battle_DrawBlendedLine = { addr = 0x801DA4B4, type = "func", source = "Defined in a sibling battle image; called from here." }
+Battle_DrawPanelLine = { addr = 0x801DA5A8, type = "func", source = "Calls the resident battle/03 implementation from the victory screen." }
 Battle_SlotIsBlocked = { addr = 0x801DB524, type = "func", alias = true, source = "The victory overlay calls the resident battle/03 slot predicate at 0x801EEDD4 and 0x801EF6EC." }
 Battle_GivePartyExp = { addr = 0x801DD59C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_GetCharacterSlot = { addr = 0x801DD7AC, type = "func", source = "Defined in a sibling battle image; called from here." }
+Battle_SetTextPartyName = { addr = 0x801DE9A8, type = "func", source = "Calls the resident battle/03 implementation from the victory screen." }
 g_BattleEventSlots = { addr = 0x801EB4F0, type = "BattleEventSlot", size = 0x60, source = "Twelve-byte slots of the queued battle events; Battle_UpdateEvents runs the slot of each active event." }
+g_BattleRewardFormat = { addr = 0x801EEC04, type = "char", size = 0x8, source = "The decimal format for experience, the displayed level and zenny in battle_victory.c." }
 jtbl_801EEC0C = { addr = 0x801EEC0C, type = "Callback", size = 0x1C, source = "The switch table of func_801EF928: 7 jump targets of its jr dispatch." }
-D_801EEC40 = { addr = 0x801EEC40, size = 0x4, source = "The decimal number format." }
+g_BattleGainFormat = { addr = 0x801EEC40, type = "char", size = 0x4, source = "Decimal format for the six stat gains shown on level-up." }
+g_BattleExpFormat = { addr = 0x801EEC44, type = "char", size = 0x4, source = "Retail %6d used with Char_GetExpToNextLevel." }
+g_BattleLevelFormat = { addr = 0x801EEC48, type = "char", size = 0x4, source = "Retail %2d for the level shown after gaining a level." }
+g_BattleZennyFormat = { addr = 0x801EEC4C, type = "char", size = 0x4, source = "Retail offset 0x4C holds %7d for the saved zenny total in Battle_DrawVictoryZenny." }
+g_BattleDropFormat = { addr = 0x801EEC50, type = "char", size = 0x8, source = "Retail *%2d for the item amount in Battle_DrawResultDropRow, followed by 0x1D after the terminator." }
 Battle_DispatchVictoryStep = { addr = 0x801EEC58, type = "func", source = "dispatches g_BattleVictoryStepHandlers" }
 func_801EEC60 = { addr = 0x801EEC60, type = "func", alias = true, source = "Battle_DispatchVictoryStep+0x8, after its g_Battle.ui_step load; the start the split used before the function was reunited" }
 Battle_DispatchVictoryExp = { addr = 0x801EEC94, type = "func", source = "battle routine; role read from the body and its callers" }
@@ -33,7 +42,9 @@ Battle_DrawResultDrops = { addr = 0x801F0650, type = "func", source = "draws the
 Battle_UpdateResultPanelState = { addr = 0x801F0768, type = "func", source = "runs the routine of the result panel state" }
 Battle_ResultPanelAdvance = { addr = 0x801F07C0, type = "func", source = "moves the result panel to its next state" }
 Battle_DrawResultText = { addr = 0x801F07E0, type = "func", source = "draws the result window with its text rows" }
-Battle_DrawVictoryZenny = { addr = 0x801F09F4, type = "func", source = "Draws the zenny reward of the battle victory screen: formats g_Zenny with TEXT_Format and draws the amount and its caption; the second entry of the table in func_801F097C." }
+Battle_DispatchVictoryZenny = { addr = 0x801F097C, type = "func", source = "Mode 5 in Battle_UpdateLevelUpPanelMode selects the zenny panel step by task state." }
+Battle_AdvanceVictoryZenny = { addr = 0x801F09D4, type = "func", source = "The first zenny panel step increments the state to select Battle_DrawVictoryZenny." }
+Battle_DrawVictoryZenny = { addr = 0x801F09F4, type = "func", source = "Draws the zenny reward of the battle victory screen: formats g_Zenny with TEXT_Format and draws the amount and its caption; the second entry of the table in Battle_DispatchVictoryZenny." }
 Battle_DrawResultDropRow = { addr = 0x801F0A74, type = "func", source = "draws one result drop row: item icon, item name and, for two or more, the amount" }
 Char_GetExpToNextLevel = { addr = 0x801F0BB0, type = "func", source = "Returns the experience a party member still needs for its next level; 0 once its exp already covers it." }
 g_BattleVictoryStepHandlers = { addr = 0x801F0C98, type = "Callback", size = 0xC, source = "dispatch table of the three victory steps; its slots 0 to 2 are Battle_DispatchVictoryExp, func_801EF018, func_801EF30C" }

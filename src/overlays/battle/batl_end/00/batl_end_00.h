@@ -5,22 +5,20 @@
 #include "menu/save_data.h"
 #include <stdio.h>
 
-FAKE_ALIAS_DECL(u16 D_801463B4);
-/* D_80148628 and D_8014862A declared in menu/panel.h. */
-FAKE_ALIAS_DECL(char D_80149118[]);
-extern const char D_801EEC04[];
-extern const char D_801EEC40[4];
-extern const char D_801EEC44[];
-extern const char D_801EEC48[];
-extern const char D_801EEC4C[];
-extern const char D_801EEC50[];
-/* Sets the reward list's first entry. */
-void              func_801DE9A8(u8 entry);
+/* D_801EEC04 */
+extern const char g_BattleRewardFormat[8];
+/* D_801EEC40 */
+extern const char g_BattleGainFormat[4];
+/* D_801EEC44 */
+extern const char g_BattleExpFormat[4];
+/* D_801EEC48 */
+extern const char g_BattleLevelFormat[4];
+/* D_801EEC4C */
+extern const char g_BattleZennyFormat[4];
+/* D_801EEC50 */
+extern const char g_BattleDropFormat[8];
 /* func_801EF928 */
 u16               Battle_GetLevelUpGain(s32 id, s32 flag);
-/* The battle panel helpers of BATTLE.EMI: a corner or edge shape and the two frame lines. */
-void              func_801D9AB4(s16 x, s16 y, s32 shape, s32 shade);
-void              func_801DA5A8(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 void              Battle_DrawBlendedLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 extern Callback   g_BattleVictoryStepHandlers[];
 extern Callback   g_BattleVictoryExpModeHandlers[];

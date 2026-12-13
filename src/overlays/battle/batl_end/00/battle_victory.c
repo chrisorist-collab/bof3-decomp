@@ -24,7 +24,7 @@ MATCH static void Battle_VictoryExpSplit(void) {
     } else {
         *pool = 0;
     }
-    TEXT_Format(g_TextVariables, D_801EEC04, g_Battle.outcome.reward_exp);
+    TEXT_Format(g_TextVariables, g_BattleRewardFormat, g_Battle.outcome.reward_exp);
     g_BattleEventSlots[0].payload = UI_MessageGetText(5);
     EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
     g_Battle.ui_mode += 1;
@@ -151,11 +151,11 @@ MATCH static void Battle_OpenLevelUpPanel(void) {
     if (g_PadStates[0].pressed == 0) {
         return;
     }
-    func_801DE9A8((g_Battle.selection - 1) & BYTE_MASK);
+    Battle_SetTextPartyName((g_Battle.selection - 1) & BYTE_MASK);
     g_Battle.level       = g_SaveData.characters[g_Battle.cursor.gene.column].level;
     g_Battle.level_shown = g_SaveData.characters[g_Battle.cursor.gene.column].level +
                            Battle_GetLevelUpGain(g_Battle.cursor.gene.column, 0);
-    sprintf((char*)D_801490F8, D_801EEC04, g_Battle.level_shown);
+    sprintf((char*)g_TextVariables[1], g_BattleRewardFormat, g_Battle.level_shown);
     g_BattleEventSlots[0].payload = UI_MessageGetText(7);
     for (i = 1; i < 7; i++) {
         if (Battle_GetLevelUpGain(g_Battle.cursor.gene.column, (u8)i) != 0) {
@@ -212,7 +212,7 @@ MATCH static void Battle_EndVictoryScreen(void) {
     UI_PanelOpenTask(1, 4);
     g_UIPanelTasks[1].mode  = 5;
     g_UIPanelTasks[1].state = 0;
-    TEXT_Format(g_TextVariables, D_801EEC04, g_Battle.outcome.reward_zenny);
+    TEXT_Format(g_TextVariables, g_BattleRewardFormat, g_Battle.outcome.reward_zenny);
     g_BattleEventSlots[0].payload = UI_MessageGetText(6);
     if ((u32)g_Battle.outcome.reward_zenny < 30) {
         g_Battle.step_counter = 1;

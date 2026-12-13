@@ -8,11 +8,13 @@ static void Battle_ResultPanelAdvance(void);
 static void Battle_DrawResultText(void);
 static u32  Char_GetExpToNextLevel(s32 slot);
 static void Battle_DrawVictoryZenny(void);
-static void func_801F09D4(void);
+/* func_801F09D4 */
+static void Battle_AdvanceVictoryZenny(void);
 static void Battle_UpdateLevelUpRowsState(void);
 static void Battle_DrawResultDrops(void);
 static void Battle_UpdateResultPanelState(void);
-static void func_801F097C(void);
+/* func_801F097C */
+static void Battle_DispatchVictoryZenny(void);
 
 /* The level-ups the party member gains: the stat rows the flag selects, or the level count
  * for flag 0; each gain adds its level-up modifier and a negative total reports no gain. */
@@ -103,8 +105,8 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
 
 /* func_801EFD98 */
 MATCH static void Battle_UpdateLevelUpPanelMode(void) {
-    Callback handlers[6] = {Battle_UpdateLevelUpRowsState, Battle_DrawResultDrops, NULL, NULL,
-                            Battle_UpdateResultPanelState, func_801F097C};
+    Callback handlers[6] = {Battle_UpdateLevelUpRowsState, Battle_DrawResultDrops,     NULL, NULL,
+                            Battle_UpdateResultPanelState, Battle_DispatchVictoryZenny};
 
     handlers[g_UIPanelCurrent->mode]();
 }
@@ -125,7 +127,8 @@ MATCH static void Battle_DrawLevelUpRows(void) {
     y = 0x2C;
     Battle_DrawResultWindow(0x14, 0x28, 0x118, g_UIPanelCurrent->v.result.height);
     if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 1) != 0) {
-        sprintf((char*)g_TextVariables[2], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 1));
+        sprintf((char*)g_TextVariables[2], g_BattleGainFormat,
+                Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 1));
         if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 1) == 1) {
             UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x7C));
         } else {
@@ -134,7 +137,8 @@ MATCH static void Battle_DrawLevelUpRows(void) {
         y += 0x10;
     }
     if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 2) != 0) {
-        sprintf((char*)g_TextVariables[3], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 2));
+        sprintf((char*)g_TextVariables[3], g_BattleGainFormat,
+                Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 2));
         if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 2) == 1) {
             UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x7D));
         } else {
@@ -143,7 +147,8 @@ MATCH static void Battle_DrawLevelUpRows(void) {
         y += 0x10;
     }
     if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 3) != 0) {
-        sprintf((char*)g_TextVariables[4], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 3));
+        sprintf((char*)g_TextVariables[4], g_BattleGainFormat,
+                Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 3));
         if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 3) == 1) {
             UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x78));
         } else {
@@ -152,7 +157,8 @@ MATCH static void Battle_DrawLevelUpRows(void) {
         y += 0x10;
     }
     if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 4) != 0) {
-        sprintf((char*)g_TextVariables[5], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 4));
+        sprintf((char*)g_TextVariables[5], g_BattleGainFormat,
+                Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 4));
         if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 4) == 1) {
             UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x79));
         } else {
@@ -161,7 +167,8 @@ MATCH static void Battle_DrawLevelUpRows(void) {
         y += 0x10;
     }
     if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 5) != 0) {
-        sprintf((char*)g_TextVariables[6], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 5));
+        sprintf((char*)g_TextVariables[6], g_BattleGainFormat,
+                Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 5));
         if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 5) == 1) {
             UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x7A));
         } else {
@@ -170,7 +177,8 @@ MATCH static void Battle_DrawLevelUpRows(void) {
         y += 0x10;
     }
     if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 6) != 0) {
-        sprintf((char*)g_TextVariables[7], D_801EEC40, Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 6));
+        sprintf((char*)g_TextVariables[7], g_BattleGainFormat,
+                Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 6));
         if (Battle_GetLevelUpGain(g_UIPanelCurrent->v.result.column, 6) == 1) {
             UI_TextDraw(0x1E, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x7B));
         } else {
@@ -224,11 +232,11 @@ MATCH static void Battle_DrawResultWindow(s16 x, s16 y, s16 width, s16 height) {
     r     = (color & 0x1F) << 3;
     g     = (color >> 2) & 0xF8;
     b     = (color >> 7) & 0xF8;
-    func_801D9AB4(x, y, 8, 1);
-    func_801D9AB4(x, y + height + 2, 9, 1);
-    func_801DA5A8(x + 2, y + 2, x + width - 3, y + 2, r, g, b);
+    Battle_DrawFrameBevel(x, y, BATTLE_BEVEL_MESSAGE_TOP, 1);
+    Battle_DrawFrameBevel(x, y + height + 2, BATTLE_BEVEL_MESSAGE_BOTTOM, 1);
+    Battle_DrawPanelLine(x + 2, y + 2, x + width - 3, y + 2, r, g, b);
     height++;
-    func_801DA5A8(x + 2, y + 3, x + 2, y + height, r, g, b);
+    Battle_DrawPanelLine(x + 2, y + 3, x + 2, y + height, r, g, b);
     Battle_DrawBlendedLine(x + width - 3, y + 2, x + width - 3, y + height, r, g, b);
     Battle_DrawBlendedLine(x + 2, y + height, x + width - 3, y + height, r, g, b);
 }
@@ -282,10 +290,10 @@ MATCH static void Battle_DrawResultText(void) {
             text = g_Game.members[i].chr.name;
             UI_TextDraw(0x19, y, UI_TEXT_NORMAL, 5, text);
             if (g_Game.members[i].chr.level != 0x63) {
-                sprintf((char*)buffer, D_801EEC44, Char_GetExpToNextLevel(i));
+                sprintf((char*)buffer, g_BattleExpFormat, Char_GetExpToNextLevel(i));
                 UI_TextDrawASCII(0x50, y, UI_TEXT_NORMAL, buffer);
                 UI_TextDraw(0x85, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x15));
-                sprintf((char*)buffer, D_801EEC48, g_Game.members[i].chr.level + 1);
+                sprintf((char*)buffer, g_BattleLevelFormat, g_Game.members[i].chr.level + 1);
                 UI_TextDrawASCII(0x118, y, UI_TEXT_NORMAL, buffer);
             } else {
                 UI_TextDraw(0x55, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x41));
@@ -296,21 +304,23 @@ MATCH static void Battle_DrawResultText(void) {
     }
 }
 
-MATCH static void func_801F097C(void) {
-    Callback table[2] = {func_801F09D4, Battle_DrawVictoryZenny};
+/* func_801F097C */
+MATCH static void Battle_DispatchVictoryZenny(void) {
+    Callback table[2] = {Battle_AdvanceVictoryZenny, Battle_DrawVictoryZenny};
 
     table[BATTLE_PANEL_TASK->state]();
 }
 
-MATCH static void func_801F09D4(void) {
+/* func_801F09D4 */
+MATCH static void Battle_AdvanceVictoryZenny(void) {
     g_UIPanelCurrent->state += 1;
 }
 
 /* func_801F09F4 */
 MATCH static void Battle_DrawVictoryZenny(void) {
-    func_801D8270(0x6E, 0x28);
-    TEXT_Format(D_80149118, D_801EEC4C, g_SaveData.zenny);
-    UI_TextDrawASCII(126, 42, UI_TEXT_NORMAL, D_80149118);
+    Battle_DrawEventPanelFrame(0x6E, 0x28);
+    TEXT_Format((char*)g_TextVariables[2], g_BattleZennyFormat, g_SaveData.zenny);
+    UI_TextDrawASCII(126, 42, UI_TEXT_NORMAL, (char*)g_TextVariables[2]);
     UI_TextDraw(182, 42, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_BattleZennyUnitText);
 }
 
@@ -330,7 +340,7 @@ MATCH static void Battle_DrawResultDropRow(s16 x, s16 y, u8 clut, u8 category, u
     if (amount < 2) {
         return;
     }
-    TEXT_Format(g_UITextFormatBuffer, D_801EEC50, amount);
+    TEXT_Format(g_UITextFormatBuffer, g_BattleDropFormat, amount);
     UI_TextDrawGlyphString(x + 109, y + 2, clut, g_UITextFormatBuffer);
 }
 

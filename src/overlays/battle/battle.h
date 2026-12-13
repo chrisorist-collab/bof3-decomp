@@ -7,6 +7,37 @@
 
 #define BATTLE_PANEL_BYTE_CELLS_SIZE 0x1E
 
+/* The two bevels of each window frame Battle_DrawFrameBevel draws, top then bottom. The frame's window tile is two
+ * pixels wider than its bevel (D_801EAE50). */
+typedef enum BattleBevel {
+    BATTLE_BEVEL_0_TOP = 0, /* no caller in the image; window tiles 0 and 2 are 105 wide */
+    BATTLE_BEVEL_0_BOTTOM,
+    BATTLE_BEVEL_ENEMY_TOP, /* the enemy panel and the enemy name panel, window tile 8 */
+    BATTLE_BEVEL_ENEMY_BOTTOM,
+    BATTLE_BEVEL_SMALL_TOP, /* Battle_DrawSmallPanelFrame, window tile 6 */
+    BATTLE_BEVEL_SMALL_BOTTOM,
+    BATTLE_BEVEL_EVENT_TOP, /* Battle_DrawEventPanelFrame, window tile 10 */
+    BATTLE_BEVEL_EVENT_BOTTOM,
+    BATTLE_BEVEL_MESSAGE_TOP, /* Battle_DrawMessagePanelFrame, window tile 3 */
+    BATTLE_BEVEL_MESSAGE_BOTTOM,
+    BATTLE_BEVEL_LABEL_TOP, /* the panels of D_801EAEE8, window tile 5 */
+    BATTLE_BEVEL_LABEL_BOTTOM,
+    BATTLE_BEVEL_PARTY_1_TOP, /* the party panel for one member, window tile 14; each member adds a frame */
+    BATTLE_BEVEL_PARTY_1_BOTTOM,
+    BATTLE_BEVEL_PARTY_2_TOP,
+    BATTLE_BEVEL_PARTY_2_BOTTOM,
+    BATTLE_BEVEL_PARTY_3_TOP,
+    BATTLE_BEVEL_PARTY_3_BOTTOM,
+    BATTLE_BEVEL_COUNT,
+} BattleBevel;
+
+/* func_801D9AB4 */
+void Battle_DrawFrameBevel(s16 x, s16 y, s32 bevel_index, s32 shade);
+/* func_801DA5A8 */
+void Battle_DrawPanelLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
+/* func_801DE9A8 */
+void Battle_SetTextPartyName(u32 party_slot);
+
 /* One entry of the panel-owner table at 0x801ED9B0: the owner index, a second byte, and the panel id. */
 typedef struct PanelOwner {
     u8  owner_index;

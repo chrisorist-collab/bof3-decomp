@@ -63,7 +63,8 @@ u8          Battle_SlotIsBlocked(u32 slot);
 /* func_800AFD9C */
 void        Battle_CenterCamera(void);
 u8          func_800AFF98(void);
-extern void func_801D8270(s32 x, s32 y);
+/* func_801D8270 */
+extern void Battle_DrawEventPanelFrame(s32 x, s32 y);
 /* func_801D9484 */
 void        Battle_OpenPanel(void);
 /* func_801D9DBC */

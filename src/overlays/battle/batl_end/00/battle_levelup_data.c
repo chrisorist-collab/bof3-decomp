@@ -1,6 +1,10 @@
-/* The "%d" format and the strings after it. */
-const char D_801EEC40[4]  = "%d";
-const char D_801EEC44[20] = {
-    0x25, 0x36, 0x64, 0x00, 0x25, 0x32, 0x64, 0x00, 0x25, 0x37,
-    0x64, 0x00, 0x2A, 0x25, 0x32, 0x64, 0x00, 0x1D, 0x00, 0x00,
-};
+/* D_801EEC40 */
+const char g_BattleGainFormat[4]  = "%d";
+/* D_801EEC44 */
+const char g_BattleExpFormat[4]   = "%6d";
+/* D_801EEC48 */
+const char g_BattleLevelFormat[4] = "%2d";
+/* D_801EEC4C */
+const char g_BattleZennyFormat[4] = "%7d";
+/* D_801EEC50 */
+const char g_BattleDropFormat[8]  = "*%2d\0\x1D";

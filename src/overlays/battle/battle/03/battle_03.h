@@ -92,30 +92,6 @@ typedef enum BattleRoundEndStep {
     BATTLE_ROUND_END_DONE           = 13, /* reset sub_step and advance battle phase step */
 } BattleRoundEndStep;
 
-/* The two bevels of each window frame Battle_DrawFrameBevel draws, top then bottom. The frame's window tile is two
- * pixels wider than its bevel (D_801EAE50). */
-typedef enum BattleBevel {
-    BATTLE_BEVEL_0_TOP = 0, /* no caller in the image; window tiles 0 and 2 are 105 wide */
-    BATTLE_BEVEL_0_BOTTOM,
-    BATTLE_BEVEL_ENEMY_TOP, /* the enemy panel and the enemy name panel, window tile 8 */
-    BATTLE_BEVEL_ENEMY_BOTTOM,
-    BATTLE_BEVEL_SMALL_TOP, /* Battle_DrawSmallPanelFrame, window tile 6 */
-    BATTLE_BEVEL_SMALL_BOTTOM,
-    BATTLE_BEVEL_EVENT_TOP, /* Battle_DrawEventPanelFrame, window tile 10 */
-    BATTLE_BEVEL_EVENT_BOTTOM,
-    BATTLE_BEVEL_MESSAGE_TOP, /* Battle_DrawMessagePanelFrame, window tile 3 */
-    BATTLE_BEVEL_MESSAGE_BOTTOM,
-    BATTLE_BEVEL_LABEL_TOP, /* the panels of D_801EAEE8, window tile 5 */
-    BATTLE_BEVEL_LABEL_BOTTOM,
-    BATTLE_BEVEL_PARTY_1_TOP, /* the party panel for one member, window tile 14; each member adds a frame */
-    BATTLE_BEVEL_PARTY_1_BOTTOM,
-    BATTLE_BEVEL_PARTY_2_TOP,
-    BATTLE_BEVEL_PARTY_2_BOTTOM,
-    BATTLE_BEVEL_PARTY_3_TOP,
-    BATTLE_BEVEL_PARTY_3_BOTTOM,
-    BATTLE_BEVEL_COUNT,
-} BattleBevel;
-
 /* One edge of a frame (Battle_DrawFrameBevel): the four vertices of its quad as offsets from the panel origin, in
  * the order setXY4 takes them. */
 typedef struct BattleFrameBevel {
@@ -637,7 +613,6 @@ void        Battle_DrawPartyPanel(s16 x, s16 y);
 void        Battle_DrawPanels(s16 x, s16 y);
 /* func_801D7EB0 */
 void        Battle_DrawMessagePanelFrame(s32 x, s32 y);
-void        Battle_DrawEventPanelFrame(s32 x, s32 y);
 void        func_801D8450(u32 panel_index);
 /* func_801D8690 */
 void        Battle_DrawEnemyPanel(s16 x, s16 y, s32 slot);
@@ -658,7 +633,6 @@ void        Battle_DrawDamageLabel(s32 x, s32 y, s32 palette, s32 label);
 void        Battle_DrawDimOverlay(void);
 /* func_801D99AC */
 void        Battle_DrawFadeTile(s16 x, s16 y, u8 size_index);
-void        Battle_DrawFrameBevel(s16 x, s16 y, s32 bevel_index, s32 shade);
 void        Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 shade);
 /* func_801D9E9C */
 void        Battle_DrawGaugeBar(s32 x, s32 y, s32 width, s32 cap_width, u8 variant);
@@ -668,7 +642,6 @@ void        Battle_DrawStatLabel(s32 x, s32 y, s32 label);
 void        Battle_DrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 /* func_801DA4B4 */
 void        Battle_DrawBlendedLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
-void        Battle_DrawPanelLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 u8          func_801DA69C(u32 enemy_index);
 void        Battle_BuildCommandOrder(void);
 u8          Battle_FlagPreemptiveTurns(void);
@@ -716,7 +689,6 @@ void        Battle_ClearEventSlots(void);
 void        Battle_AddMessage(u8 index, u8 record_type, u8* text);
 /* func_801DE92C */
 u8          Battle_HasPendingMessages(void);
-void        Battle_SetTextPartyName(u32 party_slot);
 void        Battle_SetTextEnemyName(u32 enemy_index);
 void        Battle_PlayVictorySE(void);
 /* func_801DEBC4 */
