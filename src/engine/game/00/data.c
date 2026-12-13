@@ -1,5 +1,6 @@
 #include "engine/game/00/game_00.h"
 #include "hooks/overlay.h"
+#include "match/scene.h"
 
 /* Game front-end data, 0x801C7AC0..0x801CD958, in retail order. */
 
@@ -689,30 +690,35 @@ Callback g_WorldMapGuides[11] = {func_801F2C38, func_801F2D18, func_801F2C38, fu
                                  func_801F2C6C, func_801F3798, func_801F2F0C, func_801F2C38,
                                  func_801F2E1C, func_801F2C38, func_801F2CA8};
 
+#define SCENE_HANDLERS(SCENE_HANDLER)                                                             \
+    SCENE_HANDLER(func_801F2D28), SCENE_HANDLER(func_801A8714), SCENE_HANDLER(func_801F1294),     \
+        SCENE_HANDLER(func_801F1318), SCENE_HANDLER(func_801F13B8), SCENE_HANDLER(func_801F1444), \
+        SCENE_HANDLER(func_801F1484), SCENE_HANDLER(func_801F14C4), SCENE_HANDLER(func_801F14F8), \
+        SCENE_HANDLER(func_801F1538), SCENE_HANDLER(func_801F12C8), SCENE_HANDLER(func_801F1578), \
+        SCENE_HANDLER(func_801F15F8), SCENE_HANDLER(func_801F3B9C), SCENE_HANDLER(func_801F2C90), \
+        SCENE_HANDLER(func_801F2F08), SCENE_HANDLER(func_801F3B20), SCENE_HANDLER(func_801F4168), \
+        SCENE_HANDLER(func_801F4674), SCENE_HANDLER(func_801F5698), SCENE_HANDLER(func_801F56E0), \
+        SCENE_HANDLER(func_801F2D38), SCENE_HANDLER(func_801F2DE0), SCENE_HANDLER(func_801F2D70), \
+        SCENE_HANDLER(func_801F2F34), SCENE_HANDLER(func_801F3F48), SCENE_HANDLER(func_801F2E68), \
+        SCENE_HANDLER(func_801F2D48), SCENE_HANDLER(func_801F2E94), SCENE_HANDLER(func_801F4250), \
+        SCENE_HANDLER(func_801F3BEC), SCENE_HANDLER(func_801F45E4), SCENE_HANDLER(func_801F2D50), \
+        SCENE_HANDLER(func_801F3F70), SCENE_HANDLER(func_801F599C), SCENE_HANDLER(func_801F58F4), \
+        SCENE_HANDLER(func_801F3140), SCENE_HANDLER(func_801F2C04), SCENE_HANDLER(func_801F2C04), \
+        SCENE_HANDLER(func_801F2C68), SCENE_HANDLER(func_801F439C), SCENE_HANDLER(func_801F3FF4), \
+        SCENE_HANDLER(func_801F2C04), SCENE_HANDLER(func_801F2DA0), SCENE_HANDLER(func_801F5EBC), \
+        SCENE_HANDLER(func_801F3A34), SCENE_HANDLER(func_801F3A6C), SCENE_HANDLER(func_801F3AA4), \
+        SCENE_HANDLER(func_801F3ADC), SCENE_HANDLER(func_801F35BC), SCENE_HANDLER(func_801F3E00), \
+        SCENE_HANDLER(func_801F2DC4), SCENE_HANDLER(func_801F346C), SCENE_HANDLER(func_801F2C04), \
+        SCENE_HANDLER(func_801F2DA8), SCENE_HANDLER(func_801F3F24), SCENE_HANDLER(func_801F5708), \
+        SCENE_HANDLER(func_801F4230), SCENE_HANDLER(func_801F3070), SCENE_HANDLER(func_801F4288), \
+        SCENE_HANDLER(func_801F4288), SCENE_HANDLER(func_801F3184), SCENE_HANDLER(func_801F15B8), \
+        SCENE_HANDLER(func_801F2CA8), SCENE_HANDLER(func_801F4594), SCENE_HANDLER(func_801F3C9C)
+
+DECLARE_SCENE_HANDLERS(SCENE_HANDLERS, func_801A8714);
+
 /* D_801C85F0 */
-SceneActorCallback g_SceneObjects[66] = {
-    (SceneActorCallback)func_801F2D28, (SceneActorCallback)func_801A8714, (SceneActorCallback)func_801F1294,
-    (SceneActorCallback)func_801F1318, (SceneActorCallback)func_801F13B8, (SceneActorCallback)func_801F1444,
-    (SceneActorCallback)func_801F1484, (SceneActorCallback)func_801F14C4, (SceneActorCallback)func_801F14F8,
-    (SceneActorCallback)func_801F1538, (SceneActorCallback)func_801F12C8, (SceneActorCallback)func_801F1578,
-    (SceneActorCallback)func_801F15F8, (SceneActorCallback)func_801F3B9C, (SceneActorCallback)func_801F2C90,
-    (SceneActorCallback)func_801F2F08, (SceneActorCallback)func_801F3B20, (SceneActorCallback)func_801F4168,
-    (SceneActorCallback)func_801F4674, (SceneActorCallback)func_801F5698, (SceneActorCallback)func_801F56E0,
-    (SceneActorCallback)func_801F2D38, (SceneActorCallback)func_801F2DE0, (SceneActorCallback)func_801F2D70,
-    (SceneActorCallback)func_801F2F34, (SceneActorCallback)func_801F3F48, (SceneActorCallback)func_801F2E68,
-    (SceneActorCallback)func_801F2D48, (SceneActorCallback)func_801F2E94, (SceneActorCallback)func_801F4250,
-    (SceneActorCallback)func_801F3BEC, (SceneActorCallback)func_801F45E4, (SceneActorCallback)func_801F2D50,
-    (SceneActorCallback)func_801F3F70, (SceneActorCallback)func_801F599C, (SceneActorCallback)func_801F58F4,
-    (SceneActorCallback)func_801F3140, (SceneActorCallback)func_801F2C04, (SceneActorCallback)func_801F2C04,
-    (SceneActorCallback)func_801F2C68, (SceneActorCallback)func_801F439C, (SceneActorCallback)func_801F3FF4,
-    (SceneActorCallback)func_801F2C04, (SceneActorCallback)func_801F2DA0, (SceneActorCallback)func_801F5EBC,
-    (SceneActorCallback)func_801F3A34, (SceneActorCallback)func_801F3A6C, (SceneActorCallback)func_801F3AA4,
-    (SceneActorCallback)func_801F3ADC, (SceneActorCallback)func_801F35BC, (SceneActorCallback)func_801F3E00,
-    (SceneActorCallback)func_801F2DC4, (SceneActorCallback)func_801F346C, (SceneActorCallback)func_801F2C04,
-    (SceneActorCallback)func_801F2DA8, (SceneActorCallback)func_801F3F24, (SceneActorCallback)func_801F5708,
-    (SceneActorCallback)func_801F4230, (SceneActorCallback)func_801F3070, (SceneActorCallback)func_801F4288,
-    (SceneActorCallback)func_801F4288, (SceneActorCallback)func_801F3184, (SceneActorCallback)func_801F15B8,
-    (SceneActorCallback)func_801F2CA8, (SceneActorCallback)func_801F4594, (SceneActorCallback)func_801F3C9C};
+SceneActorCallback g_SceneObjects[66] = {SCENE_HANDLERS(BIND_SCENE_HANDLER)};
+#undef SCENE_HANDLERS
 
 /* D_801C86F8 */
 AreaHooks g_AreaHooks = {

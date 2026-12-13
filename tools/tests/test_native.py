@@ -150,6 +150,20 @@ def test_a_call_by_address_dispatches_through_the_callers_own_declaration() -> N
     assert lines[2].endswith('"emi/battle/battle/03"))(a0, a1, a2);')
 
 
+def test_scene_table_stays_in_snapshots_and_preserves_the_shop_actor() -> None:
+    from build.native import _scene_addresses, _scene_arity, parse_mutable_globals
+
+    root = repo_layout().root
+    source = (root / "src/engine/game/00/data.c").read_text()
+    table = next(v for v in parse_mutable_globals(source) if v.name == "g_SceneObjects")
+    assert table.has_init and 0x801F12C8 in _scene_addresses(root)
+    shop = "src/overlays/commu/commu00/00/fairy_events.c"
+    assert _scene_arity(root, shop, "Fairy_StockShopFromJob") == 1
+    # Another overlay can occupy a scene address with an unrelated scalar call.
+    pillar = "src/overlays/area/area100/13/area_light_pillar.c"
+    assert _scene_arity(root, pillar, "Area_WyndiaBasementStepTrigger") is None
+
+
 def test_the_host_sdk_spells_the_ps1_long_as_32_bits_and_keeps_tag_cells() -> None:
     from build.native import host_sdk_text, records
 

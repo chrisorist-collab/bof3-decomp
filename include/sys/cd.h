@@ -11,6 +11,10 @@
  * The disc file list layout it reads (DiscLba, the slot ids and the family
  * bases) is the format header cd_format.h. */
 
+/* The status byte of a CdSyncCallback handler. Retail compares the full register;
+ * GCC 2.7.2 adds a mask for the SDK's byte parameter. */
+typedef FAKE(s32) PORT(u8) CDSyncStatus;
+
 /* retail addresses */
 
 /* Both callback initialization and cursor wrap use 24 slots (EMI_ArchiveLoad, EMI_UpdateStream). */

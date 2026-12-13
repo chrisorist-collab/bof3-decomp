@@ -1,7 +1,7 @@
 /* The XA stream. */
 #include "engine/slus/slus.h"
 
-static void SND_XASetSyncResult(s32 intr, u8* result);
+static void SND_XASetSyncResult(CDSyncStatus intr, u8* result);
 
 static void SND_XAResolveStream(s32 stream_id);
 
@@ -87,7 +87,7 @@ MATCH static void SND_XAResolveStream(s32 stream_id) {
 
 /* CD sync callback: keeps the drive result bytes and flags the command complete, else failed. */
 /* func_80163858 */
-MATCH static void SND_XASetSyncResult(s32 intr, u8* result) {
+MATCH static void SND_XASetSyncResult(CDSyncStatus intr, u8* result) {
     s32 i;
 
     if (intr == CdlComplete) {

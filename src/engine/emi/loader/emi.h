@@ -2,6 +2,7 @@
 #define OVERLAY_EMI_LOADER_H
 
 #include "types.h"
+#include "sys/cd.h"
 #include "sys/cd_format.h"
 
 /* func_80161F58 */
@@ -9,7 +10,7 @@ void EMI_Init(void);
 /* func_80161FDC */
 void EMI_ArchiveLoad(u32 emi_id);
 /* func_801621E8 */
-void CD_OnSync(s32 status, u8* result);
+void CD_OnSync(CDSyncStatus status, u8* result);
 /* func_80162230 */
 void CD_OnReady(u8 status, u8* result);
 /* func_80162CD8 */

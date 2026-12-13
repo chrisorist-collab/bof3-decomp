@@ -3,25 +3,4 @@
 # One site the gcc scan cannot see (no warning, so an entry would be stale): shop_00.h declares SAVE_AccessFile with an s32 port argument
 # where start/09 defines it as u8; the direct call only keeps the bytes with the caller's word-wide argument.
 
-[[kept]]
-file = "src/engine/emi/loader/emi.c"
-name = "EMI_ArchiveLoad"
-kind = "cast-function-type"
-reason = "CdSyncCallback expects CdlCB (u_char, u_char*) but CD_OnSync takes s32 status; narrowing CD_OnSync to u_char grows it from 0x48 to 0x4C (first diff at +0x0: li v1,7 becomes li a2,7)"
-
-[[kept]]
-file = "src/engine/game/00/data.c"
-kind = "cast-function-type"
-reason = "g_SceneObjects ignores results, but Area_RunCellHook consumes the values returned by func_801F2C04 and func_801F3A6C at shared overlay addresses. Giving func_801A8714 the void SceneActorCallback signature replaces move v0,zero with nop at +0x10."
-
-[[kept]]
-file = "src/engine/sound/xa/xa.c"
-name = "SND_XAStartStream"
-kind = "cast-function-type"
-reason = "CdSyncCallback expects CdlCB (u_char, u_char*) but SND_XASetSyncResult takes s32 intr; narrowing it to u_char adds andi a0,a0,0xff at +0x0 and grows it from 0x58 to 0x5C"
-
-[[kept]]
-file = "src/overlays/bmagic/magic086/03/barrier.c"
-name = "BMagic_BarrierRingDraw"
-kind = "uninitialized"
-reason = "The same spark, next and step tests guard the x and y writes and reads across RotTransPers4. Initializing them grows the function from 0x658 to 0x660 and changes sw ra,108(sp) to sw s8,104(sp) at +0x4. Caching the condition grows the frame from 112 to 120 bytes at +0x0."
+kept = []

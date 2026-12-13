@@ -63,6 +63,7 @@ from build.emit_images import (
     layout_rows,
 )
 from build.emit_units import rows as unit_rows
+from harness import cparse
 
 SEPARATOR = "__"
 ADDRESS_FUNC = re.compile(r"^(?:[A-Z][A-Z0-9]*_)*func_[0-9A-Fa-f]{8}$")
@@ -194,6 +195,7 @@ class SlotExport(NamedTuple):
     size: int
     name: str
     source: str | None = None
+    scene_arity: int | None = None
 
 
 class MutableVar(NamedTuple):
@@ -1269,6 +1271,7 @@ def _emit_inputs_digest(root: Path, images_dir: Path | None, *, host_sdk: bool) 
         (root / "config" / "exe", "*"),
         (root / "tools" / "build", "*.py"),
         (root / "tools" / "bof3", "*.py"),
+        (root / "tools" / "harness", "cparse.py"),
         (root / "src", "*.c"),
         (root / "src", "*.h"),
         (root / "include", "*.h"),
@@ -1368,6 +1371,10 @@ def emit(
             all_exports[target_image][("data", target_addr)] = SlotExport(
                 "data", target_addr, size, sym_name, sym_src
             )
+    scene_addresses = _scene_addresses(root)
+    scene_addresses.difference_update(
+        a for a, _ in w.functions.get("emi/etc/game/00", ())
+    )
     for image, source, _ in units:
         if image not in spelled:
             continue
@@ -1378,7 +1385,12 @@ def emit(
             if n in exported_fns:
                 addr = exported_fns[n]
                 all_exports[image][("func", addr)] = SlotExport(
-                    "func", addr, 0, n, source
+                    "func",
+                    addr,
+                    0,
+                    n,
+                    source,
+                    _scene_arity(root, source, n) if addr in scene_addresses else None,
                 )
     type_info = _load_type_info(root)
     state_chunks: dict[str, list[tuple[str, int]]] = defaultdict(list)
@@ -1501,7 +1513,13 @@ def emit(
     write_if_changed(out / "native_slots.h", slots_header_text())
     write_if_changed(
         out / "slots.c",
-        slots_text(w, slot_table, state_chunks=state_chunks, ptr_chunks=ptr_chunks),
+        slots_text(
+            w,
+            slot_table,
+            state_chunks=state_chunks,
+            ptr_chunks=ptr_chunks,
+            scene_addresses=scene_addresses,
+        ),
     )
     write_if_changed(out / "sources.tsv", "".join(listing))
     write_if_changed(stamp, digest + "\n")
@@ -1764,6 +1782,36 @@ def emit_host_psyq_headers(root: Path, out: Path) -> Path:
     return out
 
 
+def _scene_addresses(root: Path) -> set[int]:
+    """Return addresses used as scene object callbacks, including shared overlay slots."""
+    path = root / "src/engine/game/00/data.c"
+    if not path.is_file():
+        return set()
+    text = _text(path).replace("\\\n", "")
+    return {
+        int(addr, 16)
+        for addr in re.findall(r"\bSCENE_HANDLER\s*\(\s*func_([0-9A-F]{8})\s*\)", text)
+    }
+
+
+def _scene_arity(root: Path, source: str, name: str) -> int | None:
+    """Read the owning definition. Other overlays can use the same address for unrelated code."""
+    texts = {
+        str(path): path.read_text(errors="replace")
+        for path in included(root, [source])
+        if path.suffix == ".c"
+    }
+    definitions = [d for d in cparse.Tree(texts).decls.get(name, ()) if d.kind == "def"]
+    if len(definitions) != 1:
+        raise ValueError(f"{source}: expected one scene callback definition for {name}")
+    callback = definitions[0]
+    if callback.unspecified or len(callback.params) > 2:
+        return None
+    if any(not ty.endswith("*") for ty, _ in callback.params):
+        return None
+    return len(callback.params)
+
+
 def export_name(kind: str, addr: int, image: str) -> str:
     """Return the name of the object that holds an image's function or data export for the slots."""
     prefix = "native_export" if kind == "func" else "native_data_export"
@@ -1783,6 +1831,13 @@ def export_lines(
         sym = export_name(ex.kind, ex.addr, image)
         if ex.kind == "func":
             lines.append(f"const NativeFn {sym} = (NativeFn){ex.name};")
+            if ex.scene_arity is not None:
+                params = ("actor", "flags")
+                args = ", ".join(params[: ex.scene_arity])
+                lines.append(f"void {sym}_scene(void* actor, void* flags) {{")
+                lines.extend(f"    (void){p};" for p in params[ex.scene_arity :])
+                lines.append(f"    (void){ex.name}({args});")
+                lines.append("}")
         else:
             lines.append(f"const void* const {sym} = (const void*)&{ex.name};")
     return lines
@@ -2712,6 +2767,7 @@ def slots_header_text() -> str:
             "    unsigned long      size;",
             "    const NativeFn*    fn;",
             "    const void* const* data;",
+            "    void (*scene)(void* actor, void* flags);",
             "} NativeExport;",
             "",
             "typedef struct NativeStateRegion {",
@@ -2784,6 +2840,7 @@ def slots_text(
     exports_by_image: dict[str, list[SlotExport]],
     state_chunks: dict[str, list[tuple[str, int]]] | None = None,
     ptr_chunks: dict[str, list[tuple[str, int]]] | None = None,
+    scene_addresses: set[int] | None = None,
 ) -> str:
     """Return the slot runtime: per image its exports, mutable state/pointer metadata, slots, and lookup.
 
@@ -2828,6 +2885,8 @@ def slots_text(
             sym = export_name(ex.kind, ex.addr, image)
             if ex.kind == "func":
                 lines.append(f"extern const NativeFn {sym};")
+                if ex.scene_arity is not None:
+                    lines.append(f"extern void {sym}_scene(void*, void*);")
             else:
                 lines.append(f"extern const void* const {sym};")
         if items:
@@ -2835,10 +2894,11 @@ def slots_text(
             for ex in items:
                 sym = export_name(ex.kind, ex.addr, image)
                 if ex.kind == "func":
-                    lines.append(f"    {{0x{ex.addr:08X}u, 0u, &{sym}, 0}},")
+                    scene = f"{sym}_scene" if ex.scene_arity is not None else "0"
+                    lines.append(f"    {{0x{ex.addr:08X}u, 0u, &{sym}, 0, {scene}}},")
                 else:
                     lines.append(
-                        f"    {{0x{ex.addr:08X}u, 0x{ex.size:X}u, 0, &{sym}}},"
+                        f"    {{0x{ex.addr:08X}u, 0x{ex.size:X}u, 0, &{sym}, 0}},"
                     )
             lines.append("};")
         schunks = state_chunks.get(image, [])
@@ -3018,7 +3078,7 @@ def slots_text(
         "",
         "static void native_slot_trap(const char* verb, unsigned long addr, const char* name, const char* caller) {",
         "    int slot;",
-        '    fprintf(stderr, "native: %s (0x%08lX) %s by %s: no loaded image exports it; loaded:", name, addr, verb, caller);',
+        '    fprintf(stderr, "native: %s (0x%08lX) %s by %s: no compatible export; loaded:", name, addr, verb, caller);',
         "    for (slot = 0; slot < native_slot_count; slot++) {",
         "        if (native_slot_current[slot] >= 0) {",
         '            fprintf(stderr, " slot %d=%s", slot, native_images[native_slot_current[slot]].id);',
@@ -3072,6 +3132,24 @@ def slots_text(
         "}",
         "",
     ]
+    if scene_addresses:
+        lines += [
+            "static void native_slot_scene(unsigned long addr, const char* name, void* actor, void* flags) {",
+            '    const NativeExport* ex = native_slot_lookup(addr, 0, name, "g_SceneObjects");',
+            "    if (!ex->scene) {",
+            '        native_slot_trap("called as a scene callback", addr, name, "g_SceneObjects");',
+            "    }",
+            "    ex->scene(actor, flags);",
+            "}",
+            "",
+        ]
+        for addr in sorted(scene_addresses):
+            lines += [
+                f"void native_scene_func_{addr:08X}(void* actor, void* flags) {{",
+                f'    native_slot_scene(0x{addr:08X}u, "func_{addr:08X}", actor, flags);',
+                "}",
+                "",
+            ]
     return "\n".join(lines)
 
 

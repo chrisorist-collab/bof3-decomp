@@ -243,6 +243,9 @@ MATCH static void BMagic_BarrierRingDraw(void) {
     s32      y;
     s32      wave;
 
+    /* The ring uses these only on the same branch across RotTransPers4. */
+    PORT(x = y = 0);
+
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     if (SELF(PartyMember)->header.step != 0) {
