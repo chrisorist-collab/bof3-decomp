@@ -2,8 +2,8 @@
 g_SaveBuffer = { addr = 0x800C1A00, alias = true, source = "The resident save image, a SaveData at PSX_ARENA_SAVE_IMAGE that code reaches through SAVE_IMAGE." }
 g_InoculationState = { addr = 0x80148656, type = "u8", size = 0x6, alias = true, source = "The inoculation screens' bytes from D_80148656: the member row, then five bytes on to the yes/no toggle D_8014865B that Menu_InoculationDrawCursor reads at state + 5." }
 jtbl_801D0C04 = { addr = 0x801D0C04, type = "Callback", size = 0x38, source = "The switch table of Shop_Equip: the jump targets of its jr dispatch." }
-jtbl_801D0C3C = { addr = 0x801D0C3C, type = "Callback", size = 0x40, source = "The switch table of func_801D543C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801D0C7C = { addr = 0x801D0C7C, type = "Callback", size = 0x68, source = "The switch table of func_801D5E88: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801D0C3C = { addr = 0x801D0C3C, type = "Callback", size = 0x2C, source = "Menu_SaveReportResult checks 11 entries at 0x801D545C before the indexed jump." }
+jtbl_801D0C7C = { addr = 0x801D0C7C, type = "Callback", size = 0x18, source = "Menu_SaveWaitMessage checks 6 entries at 0x801D5E98 before the indexed jump." }
 g_MenuStatFormat = { addr = 0x801D0CE4, type = "char", size = 0x4, source = "Format string of the four stat values of the menu: Menu_DrawStatPanel prints power, defense, intelligence and agility through it, and Menu_DrawItemRow prints the HP and AP columns of a party row through it." }
 g_MenuCurrentValueFormat = { addr = 0x801D0CE8, type = "char", size = 0x8, source = "Format of the current value of an HP or AP pair: the character window prints hp or ap through it, then the maximum through g_MenuMaxValueFormat." }
 g_MenuMaxValueFormat = { addr = 0x801D0CF0, type = "char", size = 0x8, source = "Format of the maximum value of an HP or AP pair, printed after the current value (g_MenuCurrentValueFormat)." }
@@ -16,7 +16,7 @@ g_MenuFormationOrder = { addr = 0x801D0DDC, type = "FormationOrder", size = 0x3,
 g_MenuClockFormat = { addr = 0x801D0DE0, type = "char", size = 0xC, source = "Format string of the play time digits: Menu_DrawPlayTimeWindow prints g_PlayClock hours and minutes through it." }
 jtbl_801D0DEC = { addr = 0x801D0DEC, type = "Callback", size = 0x34, source = "The switch table of Menu_DrawEquipStatWindow: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 g_MenuInventoryCountFormat = { addr = 0x801D0E20, type = "char", size = 0x8, source = "the inventory panel's held count and capacity, two right-aligned numbers" }
-jtbl_801D0E2C = { addr = 0x801D0E2C, type = "Callback", size = 0x18, source = "The switch table of Menu_DrawEquipChoiceWindow: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801D0E2C = { addr = 0x801D0E2C, type = "Callback", size = 0x18, source = "Menu_DrawEquipChoiceWindow checks 6 entries at 0x801DD5A8 before the indexed jump." }
 g_SaveSlotLevelFormat = { addr = 0x801D0E44, type = "char", size = 0x4, source = "Format of the level on a save slot row." }
 g_SaveSlotTimeFormat = { addr = 0x801D0E48, type = "char", size = 0xC, source = "Format of the play time on a save slot row: hours and minutes." }
 g_SaveSlotTimeColon = { addr = 0x801D0E54, type = "char", size = 0x4, source = "The colon drawn between the hours and minutes of a save slot row." }

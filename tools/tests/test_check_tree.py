@@ -162,6 +162,12 @@ CASES = [
         },
         "removed offset macro",
     ),
+    (
+        "asm label in the matching header",
+        {"include/match/match.h": "#define MATCH\n"},
+        {"include/match/match.h": 'extern u8 x_byte __asm__("x");\n'},
+        "asm labels on declarations",
+    ),
 ]
 
 
@@ -186,7 +192,6 @@ def test_allowed_source_patterns_pass(tmp_path: Path) -> None:
             "    subsegments:\n      - [0x0, c, engine/sound/SND_Init]\n"
         ),
         "src/a/a.h": 'asm(".globl a\n");\n',
-        "include/match/match.h": 'extern u8 x_byte __asm__("x");\n',
         "src/overlays/test/arc/00/a.c": (
             "MATCH void f(void)\n{\n    u32 x = 0x10101010;\n"
             "    do { do { do { x = 1; } while (0); } while (0); } while (0);\n}\n"

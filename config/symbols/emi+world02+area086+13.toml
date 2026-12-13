@@ -7,4 +7,4 @@ D_801F3674 = { addr = 0x801F3674, type = "s8", alias = true, source = "The two c
 D_801F367C = { addr = 0x801F367C, type = "u8", alias = true, source = "The first and end part of each part range func_801F3070 draws; inside D_801F364C." }
 D_801F3684 = { addr = 0x801F3684, type = "s8", alias = true, source = "The corner offsets of each quad shape func_801F3070 reads; inside D_801F364C." }
 D_801F36C0 = { addr = 0x801F36C0, type = "AreaQuadPart", alias = true, source = "The part table func_801F3070 draws: cell word and tile word per quad; inside D_801F364C." }
-g_AreaLoad = { addr = 0x801F3CA8, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F3CA8, type = "AreaLoad", size = 0x44, source = "Area program header." }

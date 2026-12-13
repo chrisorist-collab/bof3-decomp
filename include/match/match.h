@@ -1,9 +1,7 @@
 #ifndef MATCH_MATCH_H
 #define MATCH_MATCH_H
 
-#include "platform/config.h"
 #include "platform/types.h"
-#include "platform/attributes.h"
 #include "match/bss_aliases.h"
 
 /* Status markers (`tools/checks/markers.py`): MATCH tags byte-matching C; hand asm uses `#if USE_ASM`. */
@@ -52,11 +50,7 @@
 #define FAKE_USE(x)                   __asm__ __volatile__("" : : "r"(x))
 
 /* Register-clobber barrier for MIPS delay-slot ordering. */
-#ifdef __GNUC__
-#define FAKE_CLOBBER(reg) __asm__ __volatile__("" : : : reg)
-#else
-#define FAKE_CLOBBER(reg)
-#endif
+#define FAKE_CLOBBER(reg)             __asm__ __volatile__("" : : : reg)
 
 /* An empty boundary: splits the schedule at this point without holding any statement. */
 #define FAKE_ORDER_FENCE() \
@@ -66,10 +60,6 @@
 /* Code-path seams: FAKE(x) expands only when MATCHING=1; PORT(x) expands only when MATCHING=0. */
 #define FAKE(x) x
 #define PORT(x)
-
-/* The menu cue bytes of UI_MessageChoiceBob as scalars (slus.h holds their array form). */
-extern s8 D_801490BA_byte __asm__("D_801490BA");
-extern u8 D_801490BB_byte __asm__("D_801490BB");
 
 /* Parameter list omitted in matching builds so GCC 2.7.2 passes narrow arguments unnarrowed. */
 #define FAKE_OMIT_PROTO(params)                     ()
@@ -89,7 +79,7 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define FAKE_NO_PROTO(fn)   (fn)
 #define FAKE_BARRIER()
 #define FAKE_REG(type, name, reg)     type name
-#define FAKE_STACK_PADS(type, n)      struct decomp_stack_pad
+#define FAKE_STACK_PADS(type, n)      struct StackPadding
 #define FAKE_VOLATILE_PTR(type, expr) (type*)(expr)
 #define FAKE_VOLATILE(type, x)        (*(type*)&(x))
 #define FAKE_OPAQUE(x)
@@ -98,9 +88,6 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 #define FAKE_ORDER_FENCE() ((void)0)
 #define FAKE(x)
 #define PORT(x)                 x
-
-#define D_801490BA_byte         (g_UIMessageState.dx)
-#define D_801490BB_byte         (*(u8*)&g_UIMessageState.dy)
 
 #define FAKE_OMIT_PROTO(params) params
 
@@ -119,15 +106,18 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
 
 #endif /* MATCHING */
 
-/* Linker and assembly directives for matching and nonmatching PS1 builds. */
+/* Interior names are linker symbols on PS1 and field expressions on hosts. */
 #if TARGET_PSX
+#define FAKE_ALIAS_DECL(decl) extern decl
+#else
+#define FAKE_ALIAS_DECL(decl) struct AliasDeclaration
+#endif
 
-/* Unmatched/hand-written assembly inclusion for C source. */
-#if !defined(M2CTX)
+#ifndef INCLUDE_ASM
+#if TARGET_PSX && !defined(M2CTX)
 #ifndef ASM_DIR
 #error "INCLUDE_ASM needs -DASM_DIR=\"build/asm/<target>\" from the build"
 #endif
-#ifndef INCLUDE_ASM
 #define INCLUDE_ASM(NAME)                                \
     __asm__(".section .text\n"                           \
             "    .set noat\n"                            \
@@ -135,24 +125,9 @@ extern u8 D_801490BB_byte __asm__("D_801490BB");
             "    .include \"" ASM_DIR "/" #NAME ".s\"\n" \
             "    .set reorder\n"                         \
             "    .set at\n")
-#endif
 #else
-#ifndef INCLUDE_ASM
 #define INCLUDE_ASM(NAME)
 #endif
 #endif
-
-/* Overlapping BSS alias declaration: linker binds the alias symbol to its retail address. */
-#define FAKE_ALIAS_DECL(decl) extern decl
-
-#else /* !TARGET_PSX */
-
-#ifndef INCLUDE_ASM
-#define INCLUDE_ASM(NAME)
-#endif
-
-#define FAKE_ALIAS_DECL(decl) struct decomp_alias_decl
-
-#endif /* TARGET_PSX */
 
 #endif /* MATCH_MATCH_H */

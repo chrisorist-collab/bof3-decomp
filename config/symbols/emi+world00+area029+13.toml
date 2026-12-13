@@ -4,6 +4,6 @@ Area_SpawnWeightedActor = { addr = 0x801F2C04, type = "func", source = "Weighted
 Area_SpawnWeightedActorOp = { addr = 0x801F2D2C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 g_AreaSetupStream = { addr = 0x801F2D4C, type = "u8", size = 0x6C, source = "Setup stream of the area program, run by Area_RunSetupStream when the area loads." }
 g_AreaScripts = { addr = 0x801F2DB8, size = 0x4, source = "Table of the area actor scripts, indexed by ScriptState.script_index." }
-g_AreaSpawnPositions = { addr = 0x801F2DBC, size = 0x10, source = "Positions for weighted actor spawns." }
+g_AreaSpawnPositions = { addr = 0x801F2DBC, type = "Cell2", size = 0x10, source = "Positions for weighted actor spawns." }
 g_AreaSpawnWeights = { addr = 0x801F2DCC, type = "u8", size = 0x8, source = "Weights for actor spawns." }
-g_AreaLoad = { addr = 0x801F2DD4, size = 0x44, source = "Area program header for Yraall Battlefield before Nue." }
+g_AreaLoad = { addr = 0x801F2DD4, type = "AreaLoad", size = 0x44, source = "Area program header for Yraall Battlefield before Nue." }

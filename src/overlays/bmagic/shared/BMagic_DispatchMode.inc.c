@@ -1,3 +1,5 @@
+#include "overlays/bmagic/shared/module.h"
+
 /* Copy the module head's three state callbacks and run the one the shared spad step byte selects. */
 /* func_801EEC10 (magic038), func_801EEC10 (magic048), func_801EEC10 (magic066), func_801EEC10 (magic075), func_801EEC10
    (magic100), func_801EEC10 (magic103), func_801EEC10 (magic120), func_801EEC10 (magic130), func_801EEC10 (magic145),

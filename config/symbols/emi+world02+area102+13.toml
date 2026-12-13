@@ -14,4 +14,4 @@ Area_LeaningPillarHurt = { addr = 0x801F3490, type = "func", source = "hurts the
 Area_LeaningPillarSink = { addr = 0x801F3630, type = "func", source = "draws the sinking leaning pillar and restarts when low" }
 Area_LeaningPillarDraw = { addr = 0x801F36B4, type = "func", source = "draws the leaning pillar column by step count" }
 g_AreaStepHandlers = { addr = 0x801F3930, type = "Callback", size = 0x14, source = "same reads as g_AreaStepHandlers in emi/world01/area042/13" }
-g_AreaLoad = { addr = 0x801F3A8C, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F3A8C, type = "AreaLoad", size = 0x44, source = "Area program header." }

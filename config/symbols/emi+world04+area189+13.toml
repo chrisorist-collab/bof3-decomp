@@ -29,5 +29,5 @@ Actor_ClearVelocity_801F5F20 = { addr = 0x801F5F20, type = "func", alias = true,
 Area_DesertMapReadDirection = { addr = 0x801F5F3C, type = "func", source = "Returns the held direction and sets the script record; port routine as evidence" }
 Char_AddFatigue = { addr = 0x801F6024, type = "func", source = "Adds 1 to the fatigue of each of the seven g_Characters while it is below 9 and rebuilds that character's stats with Char_RebuildStats." }
 g_AreaDesertMapSkyStepHandlers = { addr = 0x801F6238, type = "Callback", size = 0x8, source = "table Area_DesertMapSkyUpdate dispatches by its mode, step or sub-step index" }
-g_AreaLoad = { addr = 0x801F62AC, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F62AC, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaDesertMapLeaderStepHandlers = { addr = 0x801F62F4, type = "Callback", size = 0x14, source = "table Area_DesertMapLeaderUpdate dispatches by its mode, step or sub-step index" }

@@ -20,6 +20,6 @@ Area_SpawnOneAnimated = { addr = 0x801F4508, type = "func", source = "spawns one
 Area_SpawnPair = { addr = 0x801F4584, type = "func", source = "spawns two field actors from their records" }
 Area_SpawnOne = { addr = 0x801F4764, type = "func", source = "spawns one field actor from its record" }
 g_AreaRyuDreamTilesStepHandlers = { addr = 0x801F47E8, type = "Callback", size = 0xC, source = "table Area_RyuDreamTilesUpdate dispatches by its mode, step or sub-step index" }
-g_AreaLoad = { addr = 0x801F4D50, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F4D50, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaRyuDreamShadeDownHandlers = { addr = 0x801F4DC4, type = "Callback", size = 0x8, source = "table Area_RyuDreamUpdateShadeDown dispatches by its mode, step or sub-step index" }
 g_AreaRyuDreamShadeUpHandlers = { addr = 0x801F4DCC, type = "Callback", size = 0x8, source = "table Area_RyuDreamUpdateShadeUp dispatches by its mode, step or sub-step index" }

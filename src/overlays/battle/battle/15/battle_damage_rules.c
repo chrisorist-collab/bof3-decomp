@@ -400,13 +400,13 @@ MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
         status &= ~STATUS_CONFUSED;
         slot = battler_index;
         if (BATTLER_IS_PLAYER(battler_index)) {
-            g_Game.members[slot].pos.x.fixed = g_BattleTemplateStats[slot].defense[0];
-            g_Game.members[slot].pos.y.fixed = g_BattleTemplateStats[slot].defense[1];
-            g_Game.members[slot].pos.z.fixed = g_BattleTemplateStats[slot].defense[2];
+            g_Game.members[slot].pos.x.fixed = g_BattleEffects[slot].pos.x.fixed;
+            g_Game.members[slot].pos.y.fixed = g_BattleEffects[slot].pos.y.fixed;
+            g_Game.members[slot].pos.z.fixed = g_BattleEffects[slot].pos.z.fixed;
         } else {
-            ENEMY_COMBATANT(slot).pos.x.fixed = g_BattleTemplateStats[slot].defense[0];
-            ENEMY_COMBATANT(slot).pos.y.fixed = g_BattleTemplateStats[slot].defense[1];
-            ENEMY_COMBATANT(slot).pos.z.fixed = g_BattleTemplateStats[slot].defense[2];
+            ENEMY_COMBATANT(slot).pos.x.fixed = g_BattleEffects[slot].pos.x.fixed;
+            ENEMY_COMBATANT(slot).pos.y.fixed = g_BattleEffects[slot].pos.y.fixed;
+            ENEMY_COMBATANT(slot).pos.z.fixed = g_BattleEffects[slot].pos.z.fixed;
         }
     }
 

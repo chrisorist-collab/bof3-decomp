@@ -1,13 +1,14 @@
 #include "area033_13.h"
 
-Callback D_801F4F64[5]            = {func_801F2F94, func_801F3020, Area_WidenActor, Area_RequestRestartOnEntryChange,
-                                     Area_ActorZoomOut};
+Callback D_801F4F64[5] = {func_801F2F94, func_801F3020, Area_WidenActor, Area_RequestRestartOnEntryChange,
+                          Area_ActorZoomOut};
 /* D_801F4F78 */
-Callback g_AreaModeHandlers[2]    = {Area_ActorNextStep, Area_UpdateHUD};
+Callback g_AreaModeHandlers[WORLD_MAP_MODE_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
 /* D_801F4F80 */
-Callback g_AreaStepHandlers[4]    = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
+Callback g_AreaStepHandlers[4] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
 /* D_801F4F90 */
-Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_HUDBoxSlideIn, Area_HUDBoxHold, Area_HUDBoxSlideOut};
+Callback g_AreaSubStepHandlers[WORLD_MAP_HUD_STEP_COUNT] = {Area_SetScreenBottom, Area_HUDBoxSlideIn, Area_HUDBoxHold,
+                                                            Area_HUDBoxSlideOut};
 
 u8 D_801F4FA0[112] = {0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68,
                       0x80, 0x18, 0x00, 0x38, 0x08, 0x18, 0x00, 0x50, 0x08, 0x08, 0x40, 0x50, 0x08, 0x08, 0x48, 0x50,

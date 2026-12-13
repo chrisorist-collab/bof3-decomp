@@ -45,4 +45,4 @@ Area_BlackShipSpawnLaunch = { addr = 0x801F4B24, type = "func", source = "Claims
 g_AreaBlackShipPulseModeHandlers = { addr = 0x801F4DF4, type = "Callback", size = 0x8, source = "table Area_BlackShipPulseUpdate dispatches by its mode, step or sub-step index" }
 g_AreaBlackShipPulseReleaseModeHandlers = { addr = 0x801F4DFC, type = "Callback", size = 0x8, source = "table Area_BlackShipPulseReleaseUpdate dispatches by its mode, step or sub-step index" }
 g_AreaBlackShipLaunchHandlers = { addr = 0x801F4E04, type = "Callback", size = 0x24, source = "table Area_BlackShipLaunchUpdate dispatches by its mode, step or sub-step index" }
-g_AreaLoad = { addr = 0x801F6848, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F6848, type = "AreaLoad", size = 0x44, source = "Area program header." }

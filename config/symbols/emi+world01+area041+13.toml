@@ -38,5 +38,5 @@ Area_StartScrollRoute = { addr = 0x801F4230, type = "func", source = "Area_Scrol
 Area_StartMasterEvent = { addr = 0x801F4250, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
 Area_SetTriggerFlag = { addr = 0x801F4288, type = "func", source = "sets the scene flag of a trigger and plays the SE" }
 g_AreaStepHandlers = { addr = 0x801F42EC, type = "Callback", size = 0x1C, source = "same reads as g_AreaStepHandlers in emi/world01/area042/13" }
-g_AreaLoad = { addr = 0x801F5634, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F5634, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaSubStepHandlers = { addr = 0x801F567C, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }

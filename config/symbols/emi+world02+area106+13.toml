@@ -12,4 +12,4 @@ Area_PlaceByFlagPair = { addr = 0x801F3A60, type = "func", source = "picks the c
 Area_TidalCavesInnerStepHook = { addr = 0x801F3CD4, type = "func", source = "starts the event when stepping on one of the marked cells" }
 Area_TidalCavesInnerStartEvent = { addr = 0x801F3E54, type = "func", source = "starts event tail 36 with the given state" }
 g_AreaStepHandlers = { addr = 0x801F3EAC, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
-g_AreaLoad = { addr = 0x801F480C, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F480C, type = "AreaLoad", size = 0x44, source = "Area program header." }

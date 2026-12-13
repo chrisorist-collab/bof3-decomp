@@ -1,12 +1,12 @@
 ["emi/scenario/scena14/00"]
 g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x68, source = "The switch table of func_801F7BA0: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6C6C = { addr = 0x801F6C6C, type = "Callback", size = 0x98, source = "The switch table of func_801F7FB8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6D04 = { addr = 0x801F6D04, type = "Callback", size = 0x38, source = "The switch table of func_801F88DC: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6D3C = { addr = 0x801F6D3C, type = "Callback", size = 0x68, source = "The switch table of func_801F8CE4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6DA4 = { addr = 0x801F6DA4, type = "Callback", size = 0x88, source = "The switch table of func_801F9320: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6E2C = { addr = 0x801F6E2C, type = "Callback", size = 0x128, source = "The switch table of func_801F9834: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6F54 = { addr = 0x801F6F54, type = "Callback", size = 0x84, source = "The switch table of Scene_RunTeepoFight: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x68, source = "Scene_RunDesertGuide checks 26 entries at 0x801F7BAC before the indexed jump." }
+jtbl_801F6C6C = { addr = 0x801F6C6C, type = "Callback", size = 0x94, source = "Scene_RunManmoFight checks 37 entries at 0x801F7FC8 before the indexed jump." }
+jtbl_801F6D04 = { addr = 0x801F6D04, type = "Callback", size = 0x34, source = "Scene_OasisRun checks 13 entries at 0x801F88EC before the indexed jump." }
+jtbl_801F6D3C = { addr = 0x801F6D3C, type = "Callback", size = 0x64, source = "Scene_CaerXhanLiftRun checks 25 entries at 0x801F8CF4 before the indexed jump." }
+jtbl_801F6DA4 = { addr = 0x801F6DA4, type = "Callback", size = 0x88, source = "Scene_RunMyriaStation checks 34 entries at 0x801F9330 before the indexed jump." }
+jtbl_801F6E2C = { addr = 0x801F6E2C, type = "Callback", size = 0x128, source = "Scene_RunEdenFlashback checks 74 entries at 0x801F9840 before the indexed jump." }
+jtbl_801F6F54 = { addr = 0x801F6F54, type = "Callback", size = 0x84, source = "Scene_RunTeepoFight checks 33 entries at 0x801FA9D8 before the indexed jump." }
 Scene_RunFrame = { addr = 0x801F6FD8, type = "func", source = "Dispatches the active scena14 frame mode handler from g_SceneFrameHandlers." }
 func_801F6FE0 = { addr = 0x801F6FE0, type = "func", alias = true, source = "Scene_RunFrame+0x8, after its D_80146872 load; the start the split used before the function was reunited" }
 Scene_ModeStart = { addr = 0x801F7014, type = "func", source = "Advances the scene frame mode from 0 to 1 on area entry." }

@@ -18,4 +18,4 @@ Area_AnswerPickScript = { addr = 0x801F3CE4, type = "func", source = "armed sele
 Area_AnswerDropIn = { addr = 0x801F3D14, type = "func", source = "answer starts the drop-in party setup and the scenario step" }
 D_801F3E60 = { addr = 0x801F3E60, type = "u16", alias = true, source = "Sound effect ids func_801F34FC plays in turn; inside the D_801F3D80 table." }
 g_AreaDragnierPanesModeHandlers = { addr = 0x801F3E68, type = "Callback", size = 0x24, source = "table Area_DragnierPanesUpdate dispatches by its mode, step or sub-step index" }
-g_AreaLoad = { addr = 0x801F491C, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F491C, type = "AreaLoad", size = 0x44, source = "Area program header." }

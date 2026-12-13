@@ -72,7 +72,7 @@ g_AreaBlackShipMarkersModeHandlers = { addr = 0x801F6200, type = "Callback", siz
 g_AreaBlackShipPanelModeHandlers = { addr = 0x801F6218, type = "Callback", size = 0x18, source = "table Area_BlackShipPanelUpdate dispatches by its mode, step or sub-step index" }
 g_AreaBlackShipGateStepHandlers = { addr = 0x801F6258, type = "Callback", size = 0x14, source = "table Area_BlackShipGateUpdate dispatches by its mode, step or sub-step index" }
 D_801F69AF = { addr = 0x801F69AF, type = "u8", size = 0x1, source = "The flag byte the scene event sets during the selection animation." }
-g_AreaLoad = { addr = 0x801F6A68, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F6A68, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaBlackShipQueueHandlers = { addr = 0x801F6B34, type = "Callback", size = 0x8, source = "table Area_BlackShipQueueUpdate dispatches by its mode, step or sub-step index" }
 g_AreaBlackShipWalkHandlers = { addr = 0x801F6B40, type = "Callback", size = 0x8, source = "table Area_BlackShipWalkUpdate dispatches by its mode, step or sub-step index" }
 g_AreaBlackShipLiftHandlers = { addr = 0x801F6B48, type = "Callback", size = 0x24, source = "table Area_BlackShipLiftUpdate dispatches by its mode, step or sub-step index" }

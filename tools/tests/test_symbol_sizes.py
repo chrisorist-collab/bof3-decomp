@@ -1,5 +1,10 @@
 from __future__ import annotations
 
+import shutil
+from pathlib import Path
+
+import pytest
+
 from bof3.symbols import Entry
 from bof3.symbols.sizes import (
     View,
@@ -7,6 +12,7 @@ from bof3.symbols.sizes import (
     element,
     gap,
     overlaps_next,
+    probe,
     probe_text,
     read_probes,
 )
@@ -27,7 +33,7 @@ def test_element_names_the_row_type_splat_takes() -> None:
 
 def test_read_probes_maps_each_error_line_to_its_name() -> None:
     path = "/b/0.c"
-    text = probe_text(__import__("pathlib").Path("/src/u.c"), ["g_A", "g_B", "g_C"])
+    text = probe_text(Path("/src/u.c"), ["g_A", "g_B", "g_C"])
     assert text.splitlines()[2].startswith(
         "static ProbeSink_ probe_s0 = (char (*)[sizeof(g_A)])0;"
     )
@@ -68,3 +74,12 @@ def test_gap_stops_at_the_next_row_or_the_image_end() -> None:
     assert gap(rows, Entry("Z", 0x50), 0x40) is None
     assert overlaps_next(rows, rows[0], 0x14) == "C"
     assert overlaps_next(rows, rows[0], 0x10) is None
+
+
+@pytest.mark.skipif(not shutil.which("clang"), reason="clang not installed")
+def test_probe_never_borrows_a_similarly_named_arrays_size(tmp_path: Path) -> None:
+    (tmp_path / "data.c").write_text("unsigned char D_801CD1D8[76];\n")
+    rows = [("game", "D_801CD1B9"), ("game", "D_801CD1D8")]
+    views = probe(tmp_path, tmp_path / "out", "clang", [("game", "data.c", rows)])
+    assert rows[0] not in views
+    assert views[rows[1]][0].size == 76

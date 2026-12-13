@@ -6,15 +6,15 @@ g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "
 g_FormatString = { addr = 0x801F6C04, type = "char", size = 0x4, source = "Start of the scena10 string data: the %s format used to print an item name; the %02d and %2d formats follow." }
 g_SceneCountFormat = { addr = 0x801F6C08, type = "char", size = 0x8, source = "Two-digit decimal format string for item counts in the parts window." }
 g_ScenePartCountFormat = { addr = 0x801F6C10, type = "char", size = 0x8, source = "Prefix and two-digit format string for ship part counts on the parts board." }
-jtbl_801F6C18 = { addr = 0x801F6C18, type = "Callback", size = 0x38, source = "The switch table of func_801F86D8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6C50 = { addr = 0x801F6C50, type = "Callback", size = 0x68, source = "The switch table of func_801F8C00: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6CB8 = { addr = 0x801F6CB8, type = "Callback", size = 0x58, source = "The switch table of func_801F95B8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6D10 = { addr = 0x801F6D10, type = "Callback", size = 0x80, source = "The switch table of func_801FA010: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6D90 = { addr = 0x801F6D90, type = "Callback", size = 0x30, source = "The switch table of func_801FA6BC: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6DC0 = { addr = 0x801F6DC0, type = "Callback", size = 0xD0, source = "The switch table of func_801FA98C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6E90 = { addr = 0x801F6E90, type = "Callback", size = 0x58, source = "The switch table of func_801FC280: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6EE8 = { addr = 0x801F6EE8, type = "Callback", size = 0x18, source = "The switch table of func_801FC900: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6F00 = { addr = 0x801F6F00, type = "Callback", size = 0x68, source = "The switch table of func_801FCD80: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C18 = { addr = 0x801F6C18, type = "Callback", size = 0x34, source = "Scene_RunGarrFlashback checks 13 entries at 0x801F86E8 before the indexed jump." }
+jtbl_801F6C50 = { addr = 0x801F6C50, type = "Callback", size = 0x68, source = "Scene_RunDeisMeeting checks 26 entries at 0x801F8C10 before the indexed jump." }
+jtbl_801F6CB8 = { addr = 0x801F6CB8, type = "Callback", size = 0x58, source = "Scene_RunGuildDock checks 22 entries at 0x801F95C4 before the indexed jump." }
+jtbl_801F6D10 = { addr = 0x801F6D10, type = "Callback", size = 0x80, source = "Scene_RunShipParts checks 32 entries at 0x801FA020 before the indexed jump." }
+jtbl_801F6D90 = { addr = 0x801F6D90, type = "Callback", size = 0x2C, source = "Scene_RunAnglerFight checks 11 entries at 0x801FA6C8 before the indexed jump." }
+jtbl_801F6DC0 = { addr = 0x801F6DC0, type = "Callback", size = 0xCC, source = "Scene_RunSeaVoyage checks 51 entries at 0x801FA99C before the indexed jump." }
+jtbl_801F6E90 = { addr = 0x801F6E90, type = "Callback", size = 0x54, source = "Scene_RunZigVoyage checks 21 entries at 0x801FC290 before the indexed jump." }
+jtbl_801F6EE8 = { addr = 0x801F6EE8, type = "Callback", size = 0x18, source = "Scene_RunTidalCaves checks 6 entries at 0x801FC910 before the indexed jump." }
+jtbl_801F6F00 = { addr = 0x801F6F00, type = "Callback", size = 0x68, source = "Scene_RunGaistDuel checks 26 entries at 0x801FCD8C before the indexed jump." }
 Scene_DispatchEntity = { addr = 0x801F6F68, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6F70 = { addr = 0x801F6F70, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_PartsWindowsStart = { addr = 0x801F6FAC, type = "func", source = "selects animation bank 0x1EA, zero timer" }

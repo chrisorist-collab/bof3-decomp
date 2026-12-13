@@ -276,15 +276,6 @@ typedef struct BattleSelectionState {
 
 ASSERT_SIZE(BattleSelectionState, 0xa5);
 
-/* Shared battle-template stats, one row (stride 0x78) per battler slot. The
- * magic-defense path copies three defense values out of this table. */
-typedef struct BattleTemplateStats {
-    u32 defense[3]; /* 0x00 */
-    u8  pad_0C[0x6C];
-} BattleTemplateStats;
-
-ASSERT_SIZE(BattleTemplateStats, 0x78);
-
 /* The same cell read without the reload is g_BattleWorkCell: Battle_CureStatus's
  * save/restore keeps the plain word. A second name is the only form that keeps
  * the retail `lui`/`sw` pairs; the address is an `alias:true` row of the image's table in config/symbols/<image>.toml. */
@@ -556,8 +547,6 @@ extern volatile s16              D_801EC2EE;
 extern volatile u16              D_801EC2F2;
 extern volatile u16              D_801EC30C;
 extern volatile u16              D_801EC312;
-/* D_801EC364 */
-extern BattleTemplateStats       g_BattleTemplateStats[]; /* 0x801EC364 */
 
 /* The battle program's handler tables call these functions. */
 /* func_80097FE8 */

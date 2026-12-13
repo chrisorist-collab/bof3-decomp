@@ -401,6 +401,9 @@ FAKE_ALIAS_DECL(u8 g_UIMessageStateTimer[]);
 FAKE_ALIAS_DECL(u16 g_UIMessageRequest);
 /* D_801490AA */
 FAKE_ALIAS_DECL(u16 g_UIMessageChoiceTimer);
+/* D_801490BA and D_801490BB use scalar loads for the cursor animation. */
+FAKE_ALIAS_DECL(s8 g_UIChoiceBobOffset);
+FAKE_ALIAS_DECL(u8 g_UIChoiceBlinkOffset);
 FAKE_ALIAS_DECL(u8 D_801490CF[]);
 /* D_80181D98 */
 extern const u8 s_LoaderSceneBytes[24];

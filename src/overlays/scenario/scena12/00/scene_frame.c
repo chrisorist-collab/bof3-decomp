@@ -12,45 +12,57 @@ MATCH void Scene_RunActorStep(void) {
     SYS_DISPATCH_TASK(g_SceneActorStepHandlers, step, g_Self);
 }
 
+enum {
+    BOOST_RATE_SHIFT  = 15,
+    BOOST_FRAME_SHIFT = 8,
+    BOOST_FRAME_MASK  = 0x7F00,
+    BOOST_FAST_FRAMES = 30,
+    BOOST_SLOW_FRAMES = 40,
+    BOOST_LIMIT       = 200,
+    BOOST_TARGET      = 100,
+    BOOST_TOLERANCE   = 2,
+};
+
 /* func_801F71FC */
 MATCH void Scene_BoostCounterInit(void) {
     Actor* actor;
 
-    g_SceneBoostCounter.half = (RANDOM_MASK(1)) << 15;
-    actor                    = SELF(Actor);
-    actor->header.step       = actor->header.step + 1;
+    g_SceneBoostCounter = (RANDOM_MASK(1)) << BOOST_RATE_SHIFT;
+    actor               = SELF(Actor);
+    actor->header.step  = actor->header.step + 1;
 }
 
-#define SCENA12_STEP_COUNTER()                                                                      \
-    {                                                                                               \
-        s32    bits;                                                                                \
-        u16    value;                                                                               \
-        u32    high;                                                                                \
-        u32    count;                                                                               \
-        Actor* actor;                                                                               \
-                                                                                                    \
-        if (*g_ScriptVars == 1) {                                                                   \
-            Actor_Clear();                                                                          \
-            return;                                                                                 \
-        }                                                                                           \
-        high = (u16)g_SceneBoostCounter.half >> 0xF;                                                \
-        if ((u32)(g_SceneBoostCounter.half & BYTE_MASK) >= 0xC8U) {                                 \
-            actor = SELF(Actor);                                                                    \
-            actor->header.step += 1;                                                                \
-            return;                                                                                 \
-        }                                                                                           \
-        count = ((u32)(g_SceneBoostCounter.half & 0x7F00) >> 8) + 1;                                \
-        value = g_SceneBoostCounter.half;                                                           \
-        if (((high & BYTE_MASK) == 0 && count >= 30) || ((high & BYTE_MASK) != 0 && count >= 40)) { \
-            count = 0;                                                                              \
-            value += 1;                                                                             \
-            if (SYS_TestFlag(g_SceneFlags, 0x14) != 0) {                                            \
-                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));                                           \
-            }                                                                                       \
-        }                                                                                           \
-        bits = high << 15;                                                                          \
-        bits |= count << 8;                                                                         \
-        g_SceneBoostCounter.half = (value & BYTE_MASK) | bits;                                      \
+#define SCENA12_STEP_COUNTER()                                                            \
+    {                                                                                     \
+        s32    bits;                                                                      \
+        u16    value;                                                                     \
+        u32    high;                                                                      \
+        u32    count;                                                                     \
+        Actor* actor;                                                                     \
+                                                                                          \
+        if (*g_ScriptVars == 1) {                                                         \
+            Actor_Clear();                                                                \
+            return;                                                                       \
+        }                                                                                 \
+        high = g_SceneBoostCounter >> BOOST_RATE_SHIFT;                                   \
+        if ((u32)(g_SceneBoostCounter & BYTE_MASK) >= BOOST_LIMIT) {                      \
+            actor = SELF(Actor);                                                          \
+            actor->header.step += 1;                                                      \
+            return;                                                                       \
+        }                                                                                 \
+        count = ((u32)(g_SceneBoostCounter & BOOST_FRAME_MASK) >> BOOST_FRAME_SHIFT) + 1; \
+        value = g_SceneBoostCounter;                                                      \
+        if (((high & BYTE_MASK) == 0 && count >= BOOST_FAST_FRAMES) ||                    \
+            ((high & BYTE_MASK) != 0 && count >= BOOST_SLOW_FRAMES)) {                    \
+            count = 0;                                                                    \
+            value += 1;                                                                   \
+            if (SYS_TestFlag(g_SceneFlags, 0x14) != 0) {                                  \
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));                                 \
+            }                                                                             \
+        }                                                                                 \
+        bits = high << BOOST_RATE_SHIFT;                                                  \
+        bits |= count << BOOST_FRAME_SHIFT;                                               \
+        g_SceneBoostCounter = (value & BYTE_MASK) | bits;                                 \
     }
 
 /* func_801F7240 */
@@ -103,7 +115,7 @@ MATCH static void Scene_BoostCounterDraw(void) {
 
     buffer = (char*)g_UITextFormatBuffer;
     Menu_DrawHeaderBar(138, 30, 45, 20, 1u);
-    value = g_SceneBoostCounter.bytes[0];
+    value = g_SceneBoostCounter & BYTE_MASK;
     fmt   = g_SceneCounterFormat;
     TEXT_Format(buffer, fmt, value);
     UI_TextDrawASCII(0x95, 0x22, UI_TEXT_NORMAL, buffer);
@@ -910,7 +922,8 @@ MATCH void Scene_RunBoostGame(void) {
                 break;
             }
             g_ScriptVars[0] = 1;
-            if (g_SceneBoostCounter.bytes[0] >= 0x62 && g_SceneBoostCounter.bytes[0] < 0x67) {
+            if ((g_SceneBoostCounter & BYTE_MASK) >= BOOST_TARGET - BOOST_TOLERANCE &&
+                (g_SceneBoostCounter & BYTE_MASK) <= BOOST_TARGET + BOOST_TOLERANCE) {
                 Scene_SetupParty(9);
                 SYS_SetFlag(g_SceneFlags, 0x16);
                 g_ScenarioState.sub_step = 40;

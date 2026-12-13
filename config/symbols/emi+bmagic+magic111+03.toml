@@ -1,5 +1,5 @@
 ["emi/bmagic/magic111/03"]
-g_ScratchPadHalves = { addr = 0x1F800000, type = "s16", alias = true, field = "g_ScratchPad.cells.bytes", source = "ScratchPad.cells.halves at 0x1F800000 as signed halfwords; the magic effects read and set its first halfword as a vertical offset." }
+g_ScratchPadHalves = { addr = 0x1F800000, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.cells.bytes", source = "ScratchPad.cells.halves at 0x1F800000 as signed halfwords; the magic effects read and set its first halfword as a vertical offset." }
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
 Battle_SelectActiveBattlerScript = { addr = 0x800AEF98, type = "func", alias = true, source = "Selects the active battler's actor script for a step and payload; a party member's facing offsets the step." }
 Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true }
@@ -8,7 +8,7 @@ g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, 
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true }
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true }
 g_BMagicModule = { addr = 0x801EEC00, type = "MagicModule", size = 0x10, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-s_BMagicPrismActorStepHandlers = { addr = 0x801EEC10, size = 0xC, source = "Step handlers for the prism battler copy." }
+s_BMagicPrismActorStepHandlers = { addr = 0x801EEC10, type = "BMagicGridActorStepHandlers", size = 0xC, source = "Step handlers for the prism battler copy." }
 BMagic_DispatchMode = { addr = 0x801EEC1C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic111." }
 BMagic_PrismStart = { addr = 0x801EEC7C, type = "func", source = "Copies the active battler and spawns the prism wave and screen flash effects." }
 BMagic_PrismEnd = { addr = 0x801EEF44, type = "func", source = "Restores the active battler pose, marks targets damaged, and advances mode." }

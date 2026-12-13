@@ -4,7 +4,7 @@ Battle_FadePoisonedBattler = { addr = 0x800AF814, type = "func", alias = true, s
 Effect_Reset = { addr = 0x801E5988, type = "func", alias = true, source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BMagicModule = { addr = 0x801EEC00, type = "EMIModuleId", size = 0x4, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, type = "BMagicRingStepHandlers", size = 0x10, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
-g_BMagicRestTintStepHandlers = { addr = 0x801EEC14, size = 0x10, source = "table of BMagic_RestTintTask: the routine its step byte selects" }
+g_BMagicRestTintStepHandlers = { addr = 0x801EEC14, type = "BMagicRestFadeStepHandlers", size = 0x10, source = "table of BMagic_RestTintTask: the routine its step byte selects" }
 BMagic_UpdateRingSteps = { addr = 0x801EEC24, type = "func", source = "Dispatches the work task through the module head's ring table." }
 BMagic_RestTintSet = { addr = 0x801EEC90, type = "func", source = "Rest effect routine: tint set. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_BrightenPalette = { addr = 0x801EED2C, type = "func", source = "same body as emi/bmagic/magic010/00@0x801EED0C Effect_BrightenPalette" }

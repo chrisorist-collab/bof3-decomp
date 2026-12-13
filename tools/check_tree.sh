@@ -27,8 +27,8 @@ if [ -n "$relative" ]; then
 	echo "check-tree: include from the source root (\"overlays/area/X.h\") and import as bof3.<module>"
 	exit 1
 fi
-# One object has one C name: an asm label binds a second identifier to a symbol (`extern u8 x_byte __asm__("x");`). include/match/match.h holds the helpers.
-labelled=$(git grep -nE '(__asm__|\basm)[[:space:]]*\([[:space:]]*"[A-Za-z_]' -- src include ':!include/psyq' ':!include/match/match.h') || true
+# One object has one C name: an asm label binds a second identifier to a symbol (`extern u8 x_byte __asm__("x");`).
+labelled=$(git grep -nE '(__asm__|\basm)[[:space:]]*\([[:space:]]*"[A-Za-z_]' -- src include ':!include/psyq') || true
 if [ -n "$labelled" ]; then
 	echo "check-tree: asm labels on declarations:"
 	echo "$labelled"

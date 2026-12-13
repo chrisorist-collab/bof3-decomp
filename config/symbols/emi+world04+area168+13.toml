@@ -31,4 +31,4 @@ Area_StartEvent3BStepA = { addr = 0x801F4980, type = "func", source = "Clears th
 Area_AnswerNavigatorExplain = { addr = 0x801F49D4, type = "func", source = "Answer callback: picks MSG_AREA168_NAVIGATOR_EXPLAIN or MSG_AREA168_NAVIGATOR_ALREADY_HAVE by the choice." }
 D_801F4B2D = { addr = 0x801F4B2D, type = "u8", alias = true, source = "D_801F4B2C+0x1" }
 D_801F4B2E = { addr = 0x801F4B2E, type = "u8", alias = true, source = "D_801F4B2C+0x2" }
-g_AreaLoad = { addr = 0x801F4F50, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F4F50, type = "AreaLoad", size = 0x44, source = "Area program header." }

@@ -1,13 +1,13 @@
 ["emi/scenario/scena08/00"]
 g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x38, source = "The switch table of func_801FABA0: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6C3C = { addr = 0x801F6C3C, type = "Callback", size = 0x50, source = "The switch table of func_801FB270: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6C8C = { addr = 0x801F6C8C, type = "Callback", size = 0x30, source = "The switch table of func_801FB8A0: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6CBC = { addr = 0x801F6CBC, type = "Callback", size = 0x28, source = "The switch table of func_801FBCA4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6CE4 = { addr = 0x801F6CE4, type = "Callback", size = 0x40, source = "The switch table of func_801FC21C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6D24 = { addr = 0x801F6D24, type = "Callback", size = 0x70, source = "The switch table of func_801FC45C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6D94 = { addr = 0x801F6D94, type = "Callback", size = 0x20, source = "The switch table of func_801FD1A4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6DB4 = { addr = 0x801F6DB4, type = "Callback", size = 0x194, source = "The switch table of func_801FD704: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x34, source = "Scene_RunAdultAwakening checks 13 entries at 0x801FABB0 before the indexed jump." }
+jtbl_801F6C3C = { addr = 0x801F6C3C, type = "Callback", size = 0x4C, source = "Scene_RunMineDragon checks 19 entries at 0x801FB280 before the indexed jump." }
+jtbl_801F6C8C = { addr = 0x801F6C8C, type = "Callback", size = 0x2C, source = "Scene_RunMineWages checks 11 entries at 0x801FB8AC before the indexed jump." }
+jtbl_801F6CBC = { addr = 0x801F6CBC, type = "Callback", size = 0x24, source = "Scene_OgreRoadRun checks 9 entries at 0x801FBCB4 before the indexed jump." }
+jtbl_801F6CE4 = { addr = 0x801F6CE4, type = "Callback", size = 0x40, source = "Scene_RunMcNeilRest checks 16 entries at 0x801FC228 before the indexed jump." }
+jtbl_801F6D24 = { addr = 0x801F6D24, type = "Callback", size = 0x70, source = "Scene_RunHouseMemory checks 28 entries at 0x801FC468 before the indexed jump." }
+jtbl_801F6D94 = { addr = 0x801F6D94, type = "Callback", size = 0x20, source = "Scene_RunManorVisit checks 8 entries at 0x801FD1B0 before the indexed jump." }
+jtbl_801F6DB4 = { addr = 0x801F6DB4, type = "Callback", size = 0x194, source = "Scene_RunMikbaFight checks 101 entries at 0x801FD714 before the indexed jump." }
 Scene_DispatchEntity = { addr = 0x801F6F48, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6F50 = { addr = 0x801F6F50, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_BillboardEmitterInit = { addr = 0x801F6F8C, type = "func", source = "clears the billboards and starts the emitter" }

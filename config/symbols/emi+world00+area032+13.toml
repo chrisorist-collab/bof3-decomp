@@ -15,5 +15,5 @@ UI_MessageClear = { addr = 0x801F36A0, type = "func", source = "Clears the messa
 Area_RunSubStep = { addr = 0x801F36E4, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_RunSubStep_801F3800 = { addr = 0x801F3800, type = "func", source = "dispatch table indexed by the actor unk_04" }
 g_AreaModeHandlers = { addr = 0x801F3F80, type = "Callback", size = 0x93C, source = "table of Area_RunMode Size: the gap to the next row, an upper bound." }
-g_AreaLoad = { addr = 0x801F48BC, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F48BC, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaSubStepHandlers = { addr = 0x801F4900, type = "Callback", size = 0x8, source = "table Area_RunSubStep dispatches by unk_04" }

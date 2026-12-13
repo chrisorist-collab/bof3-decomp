@@ -19,7 +19,7 @@ Boss_ChooseBattleEnding = { addr = 0x800C1A1C, type = "func", source = "Chooses 
 Boss_EndBattle = { addr = 0x800C1A84, type = "func", source = "Ends the boss battle of boss030 (g_BattleEndHook): runs func_800AC934 for battle slots 0, 1 and 2." }
 g_BossEnemyScript = { addr = 0x800C1AB4, type = "u8", size = 0xC, source = "enemy script passed to Boss_StartEnemyScript" }
 g_BossScyllaCharybdisScripts = { addr = 0x800C1AC0, type = "u8", size = 0xC, source = "Animation script ids for the partner boss." }
-g_BossEnemyActions = { addr = 0x800C1ACC, size = 0x8, source = "enemy actions passed to Boss_StartEnemyScript" }
+g_BossEnemyActions = { addr = 0x800C1ACC, type = "u16", size = 0x8, source = "enemy actions passed to Boss_StartEnemyScript" }
 g_BossScyllaCharybdisSoundIds = { addr = 0x800C1AD4, type = "u16", size = 0x8, source = "Sound effect ids for the partner boss." }
 g_BossModeHandlers = { addr = 0x800C1ADC, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C1B0C, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptMode" }

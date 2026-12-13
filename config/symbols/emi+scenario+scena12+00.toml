@@ -1,23 +1,23 @@
 ["emi/scenario/scena12/00"]
 g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
 g_SceneCounterFormat = { addr = 0x801F6C04, type = "char", size = 0x8, source = "Three-digit decimal format string for the Black Ship boost counter." }
-jtbl_801F6C0C = { addr = 0x801F6C0C, type = "Callback", size = 0x30, source = "The switch table of func_801F7F78: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6C3C = { addr = 0x801F6C3C, type = "Callback", size = 0x30, source = "The switch table of func_801F7F78: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6C6C = { addr = 0x801F6C6C, type = "Callback", size = 0x30, source = "The switch table of func_801F7F78: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6C9C = { addr = 0x801F6C9C, type = "Callback", size = 0x28, source = "The switch table of func_801F7F78: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6CC4 = { addr = 0x801F6CC4, type = "Callback", size = 0xA0, source = "The switch table of func_801F8A04: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6D64 = { addr = 0x801F6D64, type = "Callback", size = 0x30, source = "The switch table of func_801F8A04: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6D94 = { addr = 0x801F6D94, type = "Callback", size = 0x30, source = "The switch table of func_801F8A04: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6DC4 = { addr = 0x801F6DC4, type = "Callback", size = 0xB8, source = "The switch table of func_801F9680: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6E7C = { addr = 0x801F6E7C, type = "Callback", size = 0x30, source = "The switch table of func_801F9680: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6EAC = { addr = 0x801F6EAC, type = "Callback", size = 0x60, source = "The switch table of func_801F9F0C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6F0C = { addr = 0x801F6F0C, type = "Callback", size = 0x80, source = "The switch table of func_801FA7DC: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6F8C = { addr = 0x801F6F8C, type = "Callback", size = 0x30, source = "The switch table of func_801FA7DC: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6FBC = { addr = 0x801F6FBC, type = "Callback", size = 0x88, source = "The switch table of func_801FAE04: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F7044 = { addr = 0x801F7044, type = "Callback", size = 0x20, source = "The switch table of func_801FAE04: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F7064 = { addr = 0x801F7064, type = "Callback", size = 0x20, source = "The switch table of func_801FAE04: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F7084 = { addr = 0x801F7084, type = "Callback", size = 0x30, source = "The switch table of func_801FAE04: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F70B4 = { addr = 0x801F70B4, type = "Callback", size = 0xC0, source = "The switch table of func_801FB864: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C0C = { addr = 0x801F6C0C, type = "Callback", size = 0x2C, source = "Scene_ModeEnterArea checks 11 entries at 0x801F8218 before the indexed jump." }
+jtbl_801F6C3C = { addr = 0x801F6C3C, type = "Callback", size = 0x30, source = "Scene_ModeEnterArea checks 12 entries at 0x801F8260 before the indexed jump." }
+jtbl_801F6C6C = { addr = 0x801F6C6C, type = "Callback", size = 0x2C, source = "Scene_ModeEnterArea checks 11 entries at 0x801F8438 before the indexed jump." }
+jtbl_801F6C9C = { addr = 0x801F6C9C, type = "Callback", size = 0x28, source = "Scene_ModeEnterArea checks 10 entries at 0x801F84F0 before the indexed jump." }
+jtbl_801F6CC4 = { addr = 0x801F6CC4, type = "Callback", size = 0xA0, source = "Scene_RunShipBoarding checks 40 entries at 0x801F8A14 before the indexed jump." }
+jtbl_801F6D64 = { addr = 0x801F6D64, type = "Callback", size = 0x30, source = "Scene_RunShipBoarding checks 12 entries at 0x801F8E90 before the indexed jump." }
+jtbl_801F6D94 = { addr = 0x801F6D94, type = "Callback", size = 0x30, source = "Scene_RunShipBoarding checks 12 entries at 0x801F8FA0 before the indexed jump." }
+jtbl_801F6DC4 = { addr = 0x801F6DC4, type = "Callback", size = 0xB8, source = "Scene_RunBoostGame checks 46 entries at 0x801F9690 before the indexed jump." }
+jtbl_801F6E7C = { addr = 0x801F6E7C, type = "Callback", size = 0x30, source = "Scene_RunBoostGame checks 12 entries at 0x801F9E18 before the indexed jump." }
+jtbl_801F6EAC = { addr = 0x801F6EAC, type = "Callback", size = 0x5C, source = "Scene_RunShipLaunch checks 23 entries at 0x801F9F1C before the indexed jump." }
+jtbl_801F6F0C = { addr = 0x801F6F0C, type = "Callback", size = 0x7C, source = "Scene_RunShipDeck checks 31 entries at 0x801FA7EC before the indexed jump." }
+jtbl_801F6F8C = { addr = 0x801F6F8C, type = "Callback", size = 0x30, source = "Scene_RunShipDeck checks 12 entries at 0x801FABD0 before the indexed jump." }
+jtbl_801F6FBC = { addr = 0x801F6FBC, type = "Callback", size = 0x84, source = "Scene_RunShipCabins checks 33 entries at 0x801FAE14 before the indexed jump." }
+jtbl_801F7044 = { addr = 0x801F7044, type = "Callback", size = 0x1C, source = "Scene_RunShipCabins checks 7 entries at 0x801FAE84 before the indexed jump." }
+jtbl_801F7064 = { addr = 0x801F7064, type = "Callback", size = 0x1C, source = "Scene_RunShipCabins checks 7 entries at 0x801FAEC0 before the indexed jump." }
+jtbl_801F7084 = { addr = 0x801F7084, type = "Callback", size = 0x30, source = "Scene_RunShipCabins checks 12 entries at 0x801FB0E0 before the indexed jump." }
+jtbl_801F70B4 = { addr = 0x801F70B4, type = "Callback", size = 0xC0, source = "Scene_RunAmmonite checks 48 entries at 0x801FB878 before the indexed jump." }
 Scene_DispatchEntity = { addr = 0x801F7174, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F717C = { addr = 0x801F717C, alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_RunActorStep = { addr = 0x801F71B8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
@@ -98,4 +98,4 @@ g_SceneTriggerCells = { addr = 0x801FD228, type = "u8", size = 0x14, source = "A
 g_SceneTriggerHandlers = { addr = 0x801FD23C, size = 0x10, source = "Cell trigger callbacks matched to the Scenario 12 cell table." }
 g_Scenario12RunHandlers = { addr = 0x801FD24C, type = "Callback", size = 0x28, source = "The 10-entry run callback table of scenario 12: D_801CD4C0[12] points at it." }
 g_Scenario12DispatchHandlers = { addr = 0x801FD274, type = "Callback", size = 0x14, source = "The 5-entry dispatch callback table of scenario 12: D_801CD510[12] points at it." }
-g_SceneBoostCounter = { addr = 0x801FD288, size = 0x4, source = "Black Ship boost counter state holding tick rate, sub-frames, and count." }
+g_SceneBoostCounter = { addr = 0x801FD288, type = "u16", size = 0x2, source = "Black Ship boost counter state holding tick rate, sub-frames, and count." }

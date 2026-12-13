@@ -10,4 +10,4 @@ Area_AnswerMasterFarewell_801F2D28 = { addr = 0x801F2D28, type = "func", source 
 Area_RunSubStep = { addr = 0x801F2D6C, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_StartMasterEvent = { addr = 0x801F35BC, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
 g_AreaSubStepHandlers = { addr = 0x801F3B44, type = "Callback", size = 0x1C, source = "table of Area_RunSubStep" }
-g_AreaLoad = { addr = 0x801F3B60, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F3B60, type = "AreaLoad", size = 0x44, source = "Area program header." }

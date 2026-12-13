@@ -2,7 +2,7 @@
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
 Battle_ProjectRange = { addr = 0x800AF764, type = "func", source = "Projects the battle range to the screen." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
-g_BMagicModule = { addr = 0x801EEC00, size = 0x4, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicModule = { addr = 0x801EEC00, type = "OverlayHeader", size = 0x4, source = "The module ID in overlay_header.c." }
 BMagic_RecallTask = { addr = 0x801EEC04, type = "func", source = "Recall effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RecallStart = { addr = 0x801EEC5C, type = "func", source = "Recall effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RecallRun = { addr = 0x801EECE4, type = "func", source = "Recall effect routine: run. Role read from the body, with the port's routine at the same address as evidence." }

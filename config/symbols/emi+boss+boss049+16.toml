@@ -21,7 +21,7 @@ Boss_RunManmoEvent = { addr = 0x800C1AC0, type = "func", source = "Handles the b
 Boss_ChooseManmoEnding = { addr = 0x800C1AC8, type = "func", source = "Chooses how the boss battle of boss049 (set 2) ends (g_BattleChooseEndingHook). On victory sets g_ScenarioState.step_05 to 10, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
 Boss_EndManmoBattle = { addr = 0x800C1B14, type = "func", source = "Ends the boss battle of boss049 (set 2) (g_BattleEndHook): does nothing." }
 g_BossEnemyScripts = { addr = 0x800C1B1C, type = "u8", size = 0xC, source = "Animation script ids for the bosses." }
-g_BossEnemySoundIds = { addr = 0x800C1B28, size = 0x8, source = "Sound effect ids for the bosses." }
+g_BossEnemySoundIds = { addr = 0x800C1B28, type = "u16", size = 0x8, source = "Sound effect ids for the bosses." }
 g_BossModeHandlers = { addr = 0x800C1B30, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C1B60, type = "Callback", size = 0xC, source = "Script mode handlers for the main boss." }
 g_BossManmoModeHandlers = { addr = 0x800C1B6C, type = "Callback", size = 0x30, source = "Battle mode handlers for the partner boss." }

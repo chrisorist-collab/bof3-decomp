@@ -14,7 +14,7 @@ Boss_RunBattleEvent = { addr = 0x800C1A00, type = "func", source = "Handles the 
 Boss_ChooseBattleEnding = { addr = 0x800C1A08, type = "func", source = "Chooses how the boss battle of boss032 ends: the ending hook (g_BattleChooseEndingHook) of this set." }
 Boss_EndBattle = { addr = 0x800C1BEC, type = "func", source = "Ends the boss battle of boss032: the battle-end hook (g_BattleEndHook) of this set, which runs Battle_ShowActorEntry(0) and func_800AC754(0)." }
 g_BossEnemyScript = { addr = 0x800C1C2C, type = "u8", size = 0xC, source = "enemy script passed to Boss_StartEnemyScriptAction" }
-g_BossEnemyActions = { addr = 0x800C1C38, size = 0x8, source = "enemy actions passed to Boss_StartEnemyScriptAction" }
+g_BossEnemyActions = { addr = 0x800C1C38, type = "u16", size = 0x8, source = "enemy actions passed to Boss_StartEnemyScriptAction" }
 g_BossModeHandlers = { addr = 0x800C1C40, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C1C70, type = "Callback", size = 0x18, source = "table of Boss_RunStep" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C1C88, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptMode" }

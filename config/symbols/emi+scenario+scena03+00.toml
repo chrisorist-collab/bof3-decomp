@@ -1,12 +1,12 @@
 ["emi/scenario/scena03/00"]
 g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x20, source = "The switch table of func_801F9338: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6C24 = { addr = 0x801F6C24, type = "Callback", size = 0xD0, source = "The switch table of func_801F9880: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6CF4 = { addr = 0x801F6CF4, type = "Callback", size = 0x30, source = "The switch table of func_801FA0A4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6D24 = { addr = 0x801F6D24, type = "Callback", size = 0x48, source = "The switch table of func_801FA34C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6D6C = { addr = 0x801F6D6C, type = "Callback", size = 0x78, source = "The switch table of func_801FABA8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6DE4 = { addr = 0x801F6DE4, type = "Callback", size = 0x38, source = "The switch table of func_801FB268: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6E1C = { addr = 0x801F6E1C, type = "Callback", size = 0x54, source = "The switch table of func_801FB8A4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x20, source = "Scene_RunMyrnegAwakening checks 8 entries at 0x801F9344 before the indexed jump." }
+jtbl_801F6C24 = { addr = 0x801F6C24, type = "Callback", size = 0xCC, source = "Scene_RunCastlePrison checks 51 entries at 0x801F988C before the indexed jump." }
+jtbl_801F6CF4 = { addr = 0x801F6CF4, type = "Callback", size = 0x2C, source = "Scene_WyndiaLowerRun checks 11 entries at 0x801FA0B0 before the indexed jump." }
+jtbl_801F6D24 = { addr = 0x801F6D24, type = "Callback", size = 0x48, source = "Scene_RunGenmelArrival checks 18 entries at 0x801FA358 before the indexed jump." }
+jtbl_801F6D6C = { addr = 0x801F6D6C, type = "Callback", size = 0x74, source = "Scene_RunBoumoreClimb checks 29 entries at 0x801FABB8 before the indexed jump." }
+jtbl_801F6DE4 = { addr = 0x801F6DE4, type = "Callback", size = 0x38, source = "Scene_RunBoumoreBurst checks 14 entries at 0x801FB278 before the indexed jump." }
+jtbl_801F6E1C = { addr = 0x801F6E1C, type = "Callback", size = 0x54, source = "Scene_RunBoumoreWarp checks 21 entries at 0x801FB8B4 before the indexed jump." }
 Scene_DispatchEntity = { addr = 0x801F6E70, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6E78 = { addr = 0x801F6E78, type = "func", alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_SpawnAfterimages = { addr = 0x801F6EB4, type = "func", source = "spawns red and blue semi-transparent afterimage clones around the actor" }

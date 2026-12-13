@@ -205,6 +205,7 @@ ASSERT_OFFSET(BattleEffect, active_flags, 0x24);
 ASSERT_OFFSET(BattleEffect, screen_x, 0x2E);
 ASSERT_OFFSET(BattleEffect, screen_y, 0x30);
 ASSERT_OFFSET(BattleEffect, depth, 0x32);
+ASSERT_OFFSET(BattleEffect, pos, 0x34);
 ASSERT_PSX_OFFSET(BattleEffect, script_pc, 0x58);
 ASSERT_PSX_SIZE(BattleEffect, 0x78);
 DECOMP_STATIC_ASSERT(BattleEffect_script_parity,

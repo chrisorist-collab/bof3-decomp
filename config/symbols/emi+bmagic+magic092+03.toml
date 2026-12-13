@@ -9,7 +9,7 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, alias = true, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-g_BMagicModule = { addr = 0x801EEC00, size = 0x4, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicModule = { addr = 0x801EEC00, type = "OverlayHeader", size = 0x4, source = "The module ID in overlay_header.c." }
 BMagic_FireblastUpdate = { addr = 0x801EEC04, type = "func", source = "The module entry: runs the init, then Effect_StartOnZeroTick, then every effect slot in use through BMagic_FireblastSlotUpdate." }
 BMagic_FireblastInit = { addr = 0x801EED04, type = "func", source = "Spawns an effect at each selectable battler, the enemies when the target selector holds the enemy side and the party otherwise, each starting 16 frames after the one before; sets STP on colours 1 to 15 of the battle overlay palette row and steps." }
 Effect_StartOnZeroTick = { addr = 0x801EEFB4, type = "func", source = "When the effect ticker (byte 0x0B) is zero raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic092 (Fireblast)." }

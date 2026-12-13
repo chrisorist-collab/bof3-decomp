@@ -39,7 +39,7 @@ g_AreaStepHandlers = { addr = 0x801F5024, type = "Callback", size = 0x10, source
 D_801F5034 = { addr = 0x801F5034, type = "u8", size = 0x288, alias = true, source = "Direction factors, 1 and -1, that scale the scroll offset of the three part quads func_801F37B8 draws; +0x70 of D_801F4FC4." }
 D_801F5038 = { addr = 0x801F5038, type = "u16", alias = true, source = "Vertex offsets of the three part quads func_801F37B8 draws: twelve rows of three unsigned halfwords; +0x74 of D_801F4FC4." }
 D_801F5080 = { addr = 0x801F5080, type = "u32", alias = true, source = "Texture words the three part quads of func_801F37B8 pass to Area_ApplyTileToQuad, three per mode; +0xBC of D_801F4FC4." }
-g_AreaLoad = { addr = 0x801F60F4, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F60F4, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_PartyMemberMessages = { addr = 0x801F6144, type = "PartyMemberMessages", size = 0x18, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }
 g_AreaLiftBeamModeHandlers = { addr = 0x801F6160, type = "Callback", size = 0xC, source = "table Area_LiftBeamUpdate dispatches by its mode, step or sub-step index" }
 g_PartyTrailStep = { addr = 0x801F616C, type = "s8", size = 0x14, source = "The trail step of each follower per walk phase, ten rows of two step indexes into g_PartyTrailOffset; func_801F4614 probes the cell of each follower of the walking leader." }

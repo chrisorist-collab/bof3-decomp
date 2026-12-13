@@ -30,7 +30,7 @@ Boss_InitDropShadow = { addr = 0x800C2024, type = "func", source = "Places the d
 Boss_LoopDropShadow = { addr = 0x800C20C8, type = "func", source = "Loops the drop shadow animation until the falling effect ends." }
 Boss_ResetEffect = { addr = 0x800C2120, type = "func", source = "calls Effect_Reset" }
 g_BossEnemyScript = { addr = 0x800C2140, type = "u8", size = 0xC, source = "enemy script passed to Boss_StartEnemyScript" }
-g_BossEnemyActions = { addr = 0x800C214C, size = 0x8, source = "enemy actions passed to Boss_StartEnemyScript" }
+g_BossEnemyActions = { addr = 0x800C214C, type = "u16", size = 0x8, source = "enemy actions passed to Boss_StartEnemyScript" }
 g_BossModeHandlers = { addr = 0x800C2154, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C2184, type = "Callback", size = 0xC, source = "table of Boss_RunStep" }
 g_BossDropHitStepHandlers = { addr = 0x800C2190, type = "Callback", size = 0x8, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }

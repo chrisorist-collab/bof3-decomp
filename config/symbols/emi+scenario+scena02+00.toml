@@ -1,29 +1,29 @@
 ["emi/scenario/scena02/00"]
 g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x20, source = "The switch table of func_801F71FC: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6C24 = { addr = 0x801F6C24, type = "Callback", size = 0x18, source = "The switch table of func_801F71FC: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6C3C = { addr = 0x801F6C3C, type = "Callback", size = 0x90, source = "The switch table of func_801F7C38: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6CCC = { addr = 0x801F6CCC, type = "Callback", size = 0x28, source = "The switch table of func_801F8070: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6CF4 = { addr = 0x801F6CF4, type = "Callback", size = 0x18, source = "The switch table of func_801F82F4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6D0C = { addr = 0x801F6D0C, type = "Callback", size = 0x18, source = "The switch table of func_801F8538: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6D24 = { addr = 0x801F6D24, type = "Callback", size = 0x30, source = "The switch table of func_801F8740: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6D54 = { addr = 0x801F6D54, type = "Callback", size = 0x20, source = "The switch table of func_801F8C78: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6D74 = { addr = 0x801F6D74, type = "Callback", size = 0x30, source = "The switch table of func_801F9134: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6DA4 = { addr = 0x801F6DA4, type = "Callback", size = 0x68, source = "The switch table of func_801F936C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x1C, source = "Scene_ModeEnterArea checks 7 entries at 0x801F736C before the indexed jump." }
+jtbl_801F6C24 = { addr = 0x801F6C24, type = "Callback", size = 0x14, source = "Scene_ModeEnterArea checks 5 entries at 0x801F7790 before the indexed jump." }
+jtbl_801F6C3C = { addr = 0x801F6C3C, type = "Callback", size = 0x90, source = "Scene_RunManorApproach checks 36 entries at 0x801F7C48 before the indexed jump." }
+jtbl_801F6CCC = { addr = 0x801F6CCC, type = "Callback", size = 0x24, source = "Scene_RunWallInfiltration checks 9 entries at 0x801F807C before the indexed jump." }
+jtbl_801F6CF4 = { addr = 0x801F6CF4, type = "Callback", size = 0x18, source = "Scene_RunCourtyardRetreat checks 6 entries at 0x801F8300 before the indexed jump." }
+jtbl_801F6D0C = { addr = 0x801F6D0C, type = "Callback", size = 0x14, source = "Scene_RunGuardCapture checks 5 entries at 0x801F8544 before the indexed jump." }
+jtbl_801F6D24 = { addr = 0x801F6D24, type = "Callback", size = 0x30, source = "Scene_RunCourtyardGate checks 12 entries at 0x801F8750 before the indexed jump." }
+jtbl_801F6D54 = { addr = 0x801F6D54, type = "Callback", size = 0x20, source = "Scene_RunManorEntry checks 8 entries at 0x801F8C84 before the indexed jump." }
+jtbl_801F6D74 = { addr = 0x801F6D74, type = "Callback", size = 0x2C, source = "Scene_RunHallAmbush checks 11 entries at 0x801F9140 before the indexed jump." }
+jtbl_801F6DA4 = { addr = 0x801F6DA4, type = "Callback", size = 0x64, source = "Scene_CedarWoodsHouseRun checks 25 entries at 0x801F937C before the indexed jump." }
 jtbl_801F6E0C = { addr = 0x801F6E0C, type = "Callback", size = 0x14, source = "The switch table of func_801F9678: 5 jump targets of its jr dispatch." }
-jtbl_801F6E24 = { addr = 0x801F6E24, type = "Callback", size = 0x20, source = "The switch table of func_801F9800: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6E44 = { addr = 0x801F6E44, type = "Callback", size = 0x30, source = "The switch table of func_801F9BD0: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6E74 = { addr = 0x801F6E74, type = "Callback", size = 0x38, source = "The switch table of func_801F9EA4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6EAC = { addr = 0x801F6EAC, type = "Callback", size = 0x60, source = "The switch table of func_801FA1F0: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6F0C = { addr = 0x801F6F0C, type = "Callback", size = 0x78, source = "The switch table of func_801FA548: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6F84 = { addr = 0x801F6F84, type = "Callback", size = 0x20, source = "The switch table of func_801FAA68: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6FA4 = { addr = 0x801F6FA4, type = "Callback", size = 0x30, source = "The switch table of func_801FAC54: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6FD4 = { addr = 0x801F6FD4, type = "Callback", size = 0x20, source = "The switch table of func_801FB0F0: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6FF4 = { addr = 0x801F6FF4, type = "Callback", size = 0x58, source = "The switch table of func_801FB36C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F704C = { addr = 0x801F704C, type = "Callback", size = 0x48, source = "The switch table of func_801FB6C4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F7094 = { addr = 0x801F7094, type = "Callback", size = 0x80, source = "The switch table of func_801FB868: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F7114 = { addr = 0x801F7114, type = "Callback", size = 0x20, source = "The switch table of func_801FB868: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F7134 = { addr = 0x801F7134, type = "Callback", size = 0x68, source = "The switch table of func_801FBC6C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6E24 = { addr = 0x801F6E24, type = "Callback", size = 0x1C, source = "Scene_RunGalleryFight checks 7 entries at 0x801F980C before the indexed jump." }
+jtbl_801F6E44 = { addr = 0x801F6E44, type = "Callback", size = 0x2C, source = "Scene_RunUpperFight checks 11 entries at 0x801F9BDC before the indexed jump." }
+jtbl_801F6E74 = { addr = 0x801F6E74, type = "Callback", size = 0x34, source = "Scene_ManorCutsceneRun checks 13 entries at 0x801F9EB4 before the indexed jump." }
+jtbl_801F6EAC = { addr = 0x801F6EAC, type = "Callback", size = 0x5C, source = "Scene_ManorRoofRun checks 23 entries at 0x801FA1FC before the indexed jump." }
+jtbl_801F6F0C = { addr = 0x801F6F0C, type = "Callback", size = 0x78, source = "Scene_RunMcneilHeist checks 30 entries at 0x801FA558 before the indexed jump." }
+jtbl_801F6F84 = { addr = 0x801F6F84, type = "Callback", size = 0x20, source = "Scene_RunFarmReturn checks 8 entries at 0x801FAA74 before the indexed jump." }
+jtbl_801F6FA4 = { addr = 0x801F6FA4, type = "Callback", size = 0x2C, source = "Scene_RunCabinAttack checks 11 entries at 0x801FAC68 before the indexed jump." }
+jtbl_801F6FD4 = { addr = 0x801F6FD4, type = "Callback", size = 0x20, source = "Scene_RunBunyanRecovery checks 8 entries at 0x801FB100 before the indexed jump." }
+jtbl_801F6FF4 = { addr = 0x801F6FF4, type = "Callback", size = 0x54, source = "Scene_RunGuardBribe checks 21 entries at 0x801FB380 before the indexed jump." }
+jtbl_801F704C = { addr = 0x801F704C, type = "Callback", size = 0x48, source = "Scene_RunWalletEvent checks 18 entries at 0x801FB6D0 before the indexed jump." }
+jtbl_801F7094 = { addr = 0x801F7094, type = "Callback", size = 0x7C, source = "Scene_RunManorAlarm checks 31 entries at 0x801FB878 before the indexed jump." }
+jtbl_801F7114 = { addr = 0x801F7114, type = "Callback", size = 0x20, source = "Scene_RunManorAlarm checks 8 entries at 0x801FBB6C before the indexed jump." }
+jtbl_801F7134 = { addr = 0x801F7134, type = "Callback", size = 0x68, source = "Scene_RunManorRest checks 26 entries at 0x801FBC78 before the indexed jump." }
 Scene_RunFrame = { addr = 0x801F719C, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
 func_801F71A4 = { addr = 0x801F71A4, type = "func", alias = true, source = "Scene_RunFrame+0x8, after its D_80146872 load; the start the split used before the function was reunited" }
 Scene_InitManorChapter = { addr = 0x801F71D8, type = "func", source = "clears McNeil Manor scenario flags and advances to area entry mode" }

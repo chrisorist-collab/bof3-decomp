@@ -1,6 +1,6 @@
 ["emi/world04/area175/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "The switch table of UI_MessageAnswerSet: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "UI_MessageAnswerSet checks 5 entries at 0x801F3E5C before the indexed jump." }
 Area_RunMode = { addr = 0x801F2C18, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_FairyVillageDolphinInitSpins = { addr = 0x801F2C5C, type = "func", source = "Initialises each spin effect row in area175 (FAIRY_VILLAGE_DOLPHIN, ident certain)." }
 Area_UpdateSpin = { addr = 0x801F2CD8, type = "func", source = "Draws the area spin effect's 32 records each frame, spinning and fading them, and ends the effect after 0x45 frames." }

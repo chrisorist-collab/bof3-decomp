@@ -10,7 +10,7 @@ g_MenuFormationOrder = { addr = 0x801D0CFC, type = "FormationOrder", size = 0x3,
 g_MenuClockFormat = { addr = 0x801D0D00, type = "char", size = 0xC, source = "Format string of the play time digits: Menu_DrawPlayTimeWindow prints g_PlayClock hours and minutes through it." }
 jtbl_801D0D0C = { addr = 0x801D0D0C, type = "Callback", size = 0x34, source = "The switch table of Menu_DrawEquipStatWindow: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
 g_MenuInventoryCountFormat = { addr = 0x801D0D40, type = "char", size = 0x8, source = "the inventory panel's held count and capacity, two right-aligned numbers" }
-jtbl_801D0D4C = { addr = 0x801D0D4C, type = "Callback", size = 0x18, source = "The switch table of Menu_DrawEquipChoiceWindow: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801D0D4C = { addr = 0x801D0D4C, type = "Callback", size = 0x18, source = "Menu_DrawEquipChoiceWindow checks 6 entries at 0x801D8AA8 before the indexed jump." }
 g_SaveSlotLevelFormat = { addr = 0x801D0D64, type = "char", size = 0x4, source = "Format of the level on a save slot row." }
 g_SaveSlotTimeFormat = { addr = 0x801D0D68, type = "char", size = 0xC, source = "Format of the play time on a save slot row." }
 g_SaveSlotTimeColon = { addr = 0x801D0D74, type = "u8", size = 0x4, source = "Colon glyphs between the hours and minutes of a save slot row." }

@@ -1,7 +1,7 @@
 ["emi/scenario/scena06/00"]
 g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x20, source = "The switch table of func_801F7300: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6C24 = { addr = 0x801F6C24, type = "Callback", size = 0x18, source = "The switch table of func_801F7300: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x1C, source = "Scene_ModeEnterArea checks 7 entries at 0x801F75A0 before the indexed jump." }
+jtbl_801F6C24 = { addr = 0x801F6C24, type = "Callback", size = 0x14, source = "Scene_ModeEnterArea checks 5 entries at 0x801F7810 before the indexed jump." }
 jtbl_801F6C3C = { addr = 0x801F6C3C, type = "Callback", size = 0x2C, source = "The switch table of func_801F7A44: 11 jump targets of its jr dispatch." }
 jtbl_801F6C6C = { addr = 0x801F6C6C, type = "Callback", size = 0x50, source = "The switch table of func_801F7C6C: 20 jump targets of its jr dispatch." }
 jtbl_801F6CBC = { addr = 0x801F6CBC, type = "Callback", size = 0x40, source = "The switch table of func_801F8188: 16 jump targets of its jr dispatch." }

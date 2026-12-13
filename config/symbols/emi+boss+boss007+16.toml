@@ -20,7 +20,7 @@ Boss_ChooseBattleEnding = { addr = 0x800C1CB4, type = "func", source = "Chooses 
 Boss_EndBattle = { addr = 0x800C1D50, type = "func", source = "Ends the boss battle of boss007: the battle-end hook (g_BattleEndHook) of this set, which runs Battle_ShowActorEntry(0) and Battle_ShowActorEntry(1)." }
 g_BossEnemyScript = { addr = 0x800C1D78, type = "u8", size = 0xC, source = "enemy script passed to Boss_StartEnemyScript" }
 g_BossOperatorScripts = { addr = 0x800C1D84, type = "u8", size = 0xC, source = "Animation script ids for the companion battler." }
-g_BossEnemyActions = { addr = 0x800C1D90, size = 0x8, source = "enemy actions passed to Boss_StartEnemyScript" }
+g_BossEnemyActions = { addr = 0x800C1D90, type = "u16", size = 0x8, source = "enemy actions passed to Boss_StartEnemyScript" }
 g_BossOperatorSoundIds = { addr = 0x800C1D98, type = "u16", size = 0x8, source = "Sound effect ids for the companion battler." }
 g_BossModeHandlers = { addr = 0x800C1DA0, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C1DD0, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptMode" }

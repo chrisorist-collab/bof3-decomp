@@ -13,4 +13,4 @@ Area_FlipStoredActorFacingX = { addr = 0x801F3580, type = "func", source = "Sets
 Area_UpdateCameraHeight = { addr = 0x801F35A8, type = "func", source = "Stores the ground height at the party position D_80145EC4/D_80145EC8 in g_AreaCameraHeight, 0x20 lower when the camera already sits at that height, and advances g_AreaCameraRefreshCount by 2 (func_801F3618 in area095/13, func_801F35A8 in area096/13)." }
 g_AreaStepHandlers = { addr = 0x801F3614, type = "Callback", size = 0x10, source = "routine table dispatched by Area_RunStep (Step byte)" }
 g_AreaFloorTileCells = { addr = 0x801F3624, type = "AreaQuadCell", size = 0x30, source = "the cell each of the fifteen floor tile quads is drawn at" }
-g_AreaLoad = { addr = 0x801F3DCC, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F3DCC, type = "AreaLoad", size = 0x44, source = "Area program header." }

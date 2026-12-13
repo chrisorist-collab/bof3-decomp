@@ -12,7 +12,7 @@ g_FishingTwoDigitFormat = { addr = 0x801D0C04, type = "char", size = 0x4, source
 g_FishingGuidePageFormat = { addr = 0x801D0C08, type = "char", size = 0x8, source = "Page counter format (%d/6) for the six-page fishing guide." }
 g_FishingSpeciesCountText = { addr = 0x801D0C10, type = "char", size = 0x4, source = "Total fish species count label (23) drawn on the catch records header." }
 g_FishingCountFormat = { addr = 0x801D0C14, type = "char", size = 0x4, source = "Quantity format (*%2d) for rod and lure inventory counts." }
-jtbl_801D0C1C = { addr = 0x801D0C1C, type = "Callback", size = 0x14, source = "The switch table of Fishing_FishChase: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801D0C1C = { addr = 0x801D0C1C, type = "Callback", size = 0x14, source = "Fishing_FishChase checks 5 entries at 0x801DEEC0 before the indexed jump." }
 g_FishingCatchAnchors = { addr = 0x801D0C30, type = "FishingAnchors", size = 0x6, source = "Anchor offsets for the three catch-row panel sprites." }
 g_FishingCatchRowFormat = { addr = 0x801D0C38, type = "char", size = 0x4, source = "The %3d format Fishing_DrawCatchRow prints the count and score with." }
 g_FishingRankIcons = { addr = 0x801D0C3C, type = "FishingIcons", size = 0x34, source = "13 rank rows (Novice through THE FISH) that Fishing_DrawRank indexes by rank: icon id, x offset and the two plus-mark flags" }

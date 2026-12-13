@@ -22,7 +22,7 @@ Boss_RunSample10Event = { addr = 0x800C1AE8, type = "func", source = "Handles th
 Boss_ChooseSample10Ending = { addr = 0x800C1AF0, type = "func", source = "Chooses how the boss battle of boss024 (set 2) ends (g_BattleChooseEndingHook). On victory sets g_ScenarioState.step_05 to 5, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
 Boss_EndSample10Battle = { addr = 0x800C1B3C, type = "func", source = "Ends the boss battle of boss024 (set 2): the battle-end hook (g_BattleEndHook) of this set, which does nothing." }
 g_BossEnemyScripts = { addr = 0x800C1B44, type = "u8", size = 0xC, source = "Animation script ids for the boss." }
-g_BossEnemySoundIds = { addr = 0x800C1B50, size = 0x8, source = "Sound effect ids for the boss." }
+g_BossEnemySoundIds = { addr = 0x800C1B50, type = "u16", size = 0x8, source = "Sound effect ids for the boss." }
 g_BossModeHandlers = { addr = 0x800C1B58, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C1B88, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptMode" }
 g_BossSample10ModeHandlers = { addr = 0x800C1B94, type = "Callback", size = 0x30, source = "Battle mode handlers for the partner boss." }

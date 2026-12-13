@@ -28,12 +28,12 @@ Area_InitMapMarker = { addr = 0x801F4610, type = "func", source = "Places a worl
 Area_StepStreamSetDrawMode = { addr = 0x801F4740, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_UpdateMapCloud = { addr = 0x801F4768, type = "func", source = "Drifts a world-map cloud and projects its sprite and ground shadow quads." }
 g_AreaMapPoints = { addr = 0x801F4DA0, type = "WorldMapPoint", size = 0xC, source = "World-map fishing spot coordinates and region points." }
-g_AreaLoad = { addr = 0x801F4F80, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F4F80, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaRegionMessages = { addr = 0x801F4FC4, type = "u16", size = 0x120, source = "World-map region description message ids indexed by area and scenario." }
 g_AreaFishingSpots = { addr = 0x801F50E4, type = "u8", size = 0x10, source = "Fishing spot fish species lists for Yraall world map." }
 g_AreaFishingSpotFish = { addr = 0x801F50E5, type = "u8", alias = true, source = "Species list offset view into g_AreaFishingSpots." }
 g_AreaManilloName = { addr = 0x801F50F4, type = "u8", size = 0xC, source = "Display name string for Manillo in the fishing spot summary." }
-g_AreaCellCodeStepHandlers = { addr = 0x801F5100, size = 0x14, source = "table Area_StepByCellCode dispatches by the cell code" }
+g_AreaCellCodeStepHandlers = { addr = 0x801F5100, type = "Callback", size = 0x14, source = "table Area_StepByCellCode dispatches by the cell code" }
 g_AreaScreenModeHandlers = { addr = 0x801F5114, type = "Callback", size = 0x8, source = "Mode handlers for the world-map HUD screen transition." }
 g_AreaStepHandlers = { addr = 0x801F511C, type = "Callback", size = 0x10, source = "table Area_RunStep dispatches by header.step" }
 g_AreaSubStepHandlers = { addr = 0x801F512C, type = "Callback", size = 0x10, source = "table Area_RunSubStep dispatches by unk_03" }

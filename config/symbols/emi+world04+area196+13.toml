@@ -10,5 +10,5 @@ UI_MessageShowParty = { addr = 0x801F3F90, type = "func", source = "Looks throug
 Area_ShowPartyMessage1 = { addr = 0x801F4054, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[1] lists." }
 Area_SetSceneMode1 = { addr = 0x801F4118, type = "func", source = "Sets g_AreaSceneMode to 1." }
 g_AreaStepHandlers = { addr = 0x801F4138, type = "Callback", size = 0x18, source = "table of Area_RunStep" }
-g_AreaLoad = { addr = 0x801F42B0, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F42B0, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_PartyMemberMessages = { addr = 0x801F42F4, type = "PartyMemberMessages", size = 0x18, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }

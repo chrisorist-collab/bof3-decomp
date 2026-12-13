@@ -35,8 +35,8 @@ Boss_EndDiveEffect = { addr = 0x800C24DC, type = "func", source = "Restores the 
 Boss_UpdateAfterimage = { addr = 0x800C256C, type = "func", source = "Dispatches the dive afterimage steps and queues its actor." }
 Boss_InitAfterimage = { addr = 0x800C25D4, type = "func", source = "Initializes the semi-transparent fading tint on a dive afterimage." }
 Effect_ShakeScreen = { addr = 0x800C26A4, type = "func", source = "Sets the three screen shake offsets (bytes 0x5D to 0x5F) to -16 times the effect ticker (byte 0x0B) and counts the effect timer (byte 0x09) down, clearing the effect at the wrap past zero in the boss033 battle." }
-g_BossEnemyScript = { addr = 0x800C2744, size = 0xC, source = "enemy script passed to Boss_StartEnemyScript" }
-g_BossEnemyActions = { addr = 0x800C2750, size = 0xC, source = "enemy actions passed to Boss_StartEnemyScript" }
+g_BossEnemyScript = { addr = 0x800C2744, type = "BossEnemyScriptByte", size = 0xC, source = "enemy script passed to Boss_StartEnemyScript" }
+g_BossEnemyActions = { addr = 0x800C2750, type = "u16", size = 0xC, source = "enemy actions passed to Boss_StartEnemyScript" }
 g_BossModeHandlers = { addr = 0x800C275C, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C278C, type = "Callback", size = 0xC, source = "table of Boss_RunStep" }
 g_BossRetreatStepHandlers = { addr = 0x800C2798, type = "Callback", size = 0x8, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }

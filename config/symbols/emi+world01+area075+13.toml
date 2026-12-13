@@ -28,6 +28,6 @@ Area_ContestDrawCounters = { addr = 0x801F4874, type = "func", source = "draws t
 UI_WindowDrawPanel = { addr = 0x801F4A50, type = "func", source = "Draws a window panel at (x, y) as four textured quads (the left edge, two halves of the middle, the right edge) between two texture-window draw modes, then its frame with UI_WindowDrawFrame; mode selects the bright shade, the additive page and the clut row." }
 Area_DoNothing_801F4FCC = { addr = 0x801F4FCC, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 g_AreaModeHandlers = { addr = 0x801F4FD4, type = "Callback", size = 0xC, source = "routine table dispatched by Area_RunMode (Mode byte)" }
-g_AreaLoad = { addr = 0x801F576C, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F576C, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaSubStepHandlers = { addr = 0x801F5808, type = "Callback", size = 0x8, source = "same reads as g_AreaSubStepHandlers in emi/world01/area041/13" }
 g_Area075OpponentGauge = { addr = 0x801F58CC, type = "u16", size = 0x2, alias = true, source = "D_801F58CC, the gauge func_801F45A8 lowers on its timing table (func_801F46D4 lowers D_801F58CA on the pad), as a one-element array: func_801F45A8 stores the lowered gauge through it so the store stays an in-record access ordered before the effect-counter step." }

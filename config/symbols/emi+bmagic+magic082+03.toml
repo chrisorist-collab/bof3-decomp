@@ -5,7 +5,7 @@ Battle_TryStatChange = { addr = 0x800AED5C, type = "func", source = "Changes the
 Battle_CellAddPrims = { addr = 0x800AF0F8, type = "func", source = "Depth-sorts and links a batch of primitives into the battle cell at (pos_x, pos_y) with layer bias seed, or rolls back g_GfxPrimCursor when out of bounds; battle/15 owns the body." }
 Battle_ProjectRange = { addr = 0x800AF764, type = "func", source = "Projects the battle range to the screen." }
 Battle_FadePoisonedBattler = { addr = 0x800AF814, type = "func", alias = true, source = "Starts the palette fade of the battler at battler_index when it is poisoned: party members 0 to 2 from g_Game.members, enemies from g_BattleEnemies; does nothing for a blocked slot." }
-g_BattleStatChangeStats = { addr = 0x800B6BF0, type = "u8", source = "Defined in battle/battle/15; read from here: the stat each mode of the stat change effect changes." }
+g_BattleStatChangeStats = { addr = 0x800B6BF0, type = "u8", size = 0x4, source = "Defined in battle/battle/15; read from here: the stat each mode of the stat change effect changes." }
 Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
@@ -42,4 +42,4 @@ g_BMagicSteroidsInnerColors = { addr = 0x801F0CCC, type = "u8", size = 0x30, sou
 g_BMagicSteroidsRingColors = { addr = 0x801F0CFC, type = "u8", size = 0xC, source = "RGB shade weights for the Steroids expanding ring." }
 g_BMagicSteroidsGlowColors = { addr = 0x801F0D08, type = "u8", size = 0xC, source = "RGB shade weights for the Steroids inner glow." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0D14, type = "Callback", size = 0x8, source = "Handlers of magic082 (Steroids, Magic Belt, Protect…), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
-s_BMagicSteroidsRingStepHandlers = { addr = 0x801F0D1C, size = 0xC, source = "Handlers that BMagic_SteroidsRingUpdate runs by the step byte (header.step) in magic082." }
+s_BMagicSteroidsRingStepHandlers = { addr = 0x801F0D1C, type = "Callback", size = 0xC, source = "Handlers that BMagic_SteroidsRingUpdate runs by the step byte (header.step) in magic082." }

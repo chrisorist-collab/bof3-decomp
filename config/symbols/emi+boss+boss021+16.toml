@@ -23,7 +23,7 @@ Boss_ChooseBattleEnding = { addr = 0x800C1C18, type = "func", source = "Chooses 
 Boss_EndBattle = { addr = 0x800C1C64, type = "func", source = "Ends the boss battle of boss021 (g_BattleEndHook): runs Battle_ShowActorEntry(0), clears work byte 0x2A of the actor func_800AC754(0) returns, selects its script 4 and runs func_800AC934 for slots 1 and 2." }
 g_BossEmitaiEnemyScript = { addr = 0x800C1CB0, type = "u8", size = 0xC, source = "enemy script passed to Boss_StartEnemyScript" }
 g_BossGolemScripts = { addr = 0x800C1CBC, type = "u8", size = 0xC, source = "Animation script ids for Emitai's companion." }
-g_BossEnemyActions = { addr = 0x800C1CC8, size = 0x8, source = "enemy actions passed to Boss_StartEnemyScript" }
+g_BossEnemyActions = { addr = 0x800C1CC8, type = "u16", size = 0x8, source = "enemy actions passed to Boss_StartEnemyScript" }
 g_BossGolemSoundIds = { addr = 0x800C1CD0, type = "u16", size = 0x8, source = "Sound effect ids for Emitai's companion." }
 g_BossModeHandlers = { addr = 0x800C1CD8, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C1D08, type = "Callback", size = 0x18, source = "table of Boss_RunStep" }

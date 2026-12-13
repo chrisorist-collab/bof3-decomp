@@ -32,5 +32,5 @@ Area_DrawActorLightPillar = { addr = 0x801F3F94, type = "func", source = "draws 
 Area_DrawLightPillar = { addr = 0x801F3FDC, type = "func", source = "Draws a pillar of light at pos: sixteen semi-transparent Gouraud quads from a ring of radius 32 at pos to the same ring 0x800 units higher, shaded 0x20 or 0x24 by the frame parity and stepped by 4 per segment." }
 g_AreaModeHandlers = { addr = 0x801F4308, type = "Callback", size = 0xC, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
 g_AreaStepHandlers = { addr = 0x801F4314, type = "Callback", size = 0xC, source = "table of Area_RunStep" }
-g_AreaLoad = { addr = 0x801F52B8, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F52B8, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_PartyMemberMessages = { addr = 0x801F52FC, type = "PartyMemberMessages", size = 0xC, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }

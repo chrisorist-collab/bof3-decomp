@@ -218,6 +218,8 @@
 #define g_UIWindowEffectBusy      (g_SysThreads[2].state)
 
 /* g_UIMessageState */
+#define g_UIChoiceBobOffset       (g_UIMessageState.dx)
+#define g_UIChoiceBlinkOffset     (*(u8*)&g_UIMessageState.dy)
 #define g_UIMessageChoice         (g_UIMessageState.window.selection_index)
 #define g_UIMessageChoiceMode     (g_UIMessageState.choice_mode)
 #define g_UIMessageChoiceStep     (g_UIMessageState.choice_step)

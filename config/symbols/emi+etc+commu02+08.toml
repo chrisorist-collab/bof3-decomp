@@ -177,5 +177,5 @@ g_NameEntryPosition = { addr = 0x801DB0D0, type = "u8", size = 0x1, source = "Th
 g_NameEntryColumn = { addr = 0x801DB0D4, type = "u8", size = 0x1, source = "The column of the cursor on the name entry letter grid." }
 g_NameEntryRow = { addr = 0x801DB0D8, type = "u8", size = 0x1, source = "The row of the cursor on the name entry letter grid." }
 g_NameEntryDone = { addr = 0x801DB0DC, type = "u8", size = 0x1, source = "Set by the name entry when the player confirmed the name." }
-g_Fairies = { addr = 0x801F2700, type = "u8", source = "the fairy roster: nine bytes a fairy, the five-byte name first" }
+g_Fairies = { addr = 0x801F2700, type = "u8", size = 0x21C, alias = true, source = "the fairy roster: nine bytes a fairy, the five-byte name first" }
 D_801F294F = { addr = 0x801F294F, type = "u8", size = 0x1, source = "the pending selection byte checked by the commu02 fairy list" }

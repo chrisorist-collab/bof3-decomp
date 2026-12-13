@@ -5,14 +5,6 @@ file = "include/battle/functions.h"
 name = "Battle_ReturnTrue_80097EB8"
 
 [[kept]]
-file = "include/match/match.h"
-name = "D_801490BA_byte"
-
-[[kept]]
-file = "include/match/match.h"
-name = "D_801490BB_byte"
-
-[[kept]]
 file = "src/engine/area/action/action.h"
 name = "AreaAction_None_801AD69C"
 
@@ -35,14 +27,6 @@ name = "UI_PanelSlideOutMenu_801997EC"
 [[kept]]
 file = "src/engine/ui/menu/ui_panel_slide.c"
 name = "UI_PanelSlideOutMenu_801997EC"
-
-[[kept]]
-file = "src/engine/ui/message/ui_message_choice_anim.c"
-name = "D_801490BA_byte"
-
-[[kept]]
-file = "src/engine/ui/message/ui_message_choice_anim.c"
-name = "D_801490BB_byte"
 
 [[kept]]
 file = "src/overlays/area/area003/13/area003_13.c"

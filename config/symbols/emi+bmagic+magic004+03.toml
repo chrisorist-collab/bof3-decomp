@@ -15,7 +15,7 @@ g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, type = "EMIModuleId", size = 0x4, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
 g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, type = "BMagicEffectStepHandlers", size = 0x14, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
-s_BMagicElementalStrikeCopyStepHandlers = { addr = 0x801EEC18, size = 0x10, source = "table of BMagic_ElementalStrikeCopyUpdate: the routine its step byte selects" }
+s_BMagicElementalStrikeCopyStepHandlers = { addr = 0x801EEC18, type = "BMagicElementalStrikeCopyStepHandlers", size = 0x10, source = "table of BMagic_ElementalStrikeCopyUpdate: the routine its step byte selects" }
 BMagic_UpdateEffectSteps = { addr = 0x801EEC28, type = "func", source = "Dispatches the work task through the module head's five-handler table." }
 BMagic_ElementalStrikeStart = { addr = 0x801EEC98, type = "func", source = "ThundrStrike effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ElementalStrikeTint = { addr = 0x801EEF8C, type = "func", source = "ThundrStrike effect routine: tint. Role read from the body, with the port's routine at the same address as evidence." }

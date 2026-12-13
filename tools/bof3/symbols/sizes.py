@@ -35,6 +35,8 @@ INFERRED = "Size: the gap to the next row, an upper bound."
 FLAGS = (
     "--target=mipsel-unknown-elf",
     "-fsyntax-only",
+    # Diagnostic recovery must never substitute a similarly named symbol.
+    "-fno-spell-checking",
     "-ferror-limit=0",
     "-w",
     "-std=gnu89",

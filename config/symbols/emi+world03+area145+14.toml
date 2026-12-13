@@ -31,7 +31,7 @@ Area_ColonySpawnTrail = { addr = 0x801F5190, type = "func", source = "Claims a s
 Area_DoNothing = { addr = 0x801F5324, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ColonyDrawGradient = { addr = 0x801F532C, type = "func", source = "Draws a full-screen gradient quad once the scene mode is set; port routine as evidence" }
 g_AreaModeHandlers = { addr = 0x801F5434, type = "Callback", size = 0x8, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
-g_AreaLoad = { addr = 0x801F5C50, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F5C50, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaSubStepHandlers = { addr = 0x801F5C94, type = "Callback", size = 0x8, source = "table of Area_RunSubStep" }
 g_PartyMemberMessages = { addr = 0x801F5C9C, type = "PartyMemberMessages", size = 0x24, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }
 g_Area145Triggers = { addr = 0x801F5CC0, type = "SceneTrigger", size = 0x1C, source = "Seven cell-and-facing scene triggers checked by Area_TestCellFacing." }

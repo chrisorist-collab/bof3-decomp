@@ -195,7 +195,7 @@ extern u8       D_801F294E;
  * exe/slus_004_22@0x801749E8) and VSyncCallback 0x14, called with (4,
  * callback); see IntrDispatch in sys/intr.h.
  *
- * _spu_RXX and D_80183AC4 point at SPU registers 0x1F801C00 and
+ * _spu_RXX and g_SpuDelayRegister point at 0x1F801C00 and
  * 0x1F801014 (u16 array read at exe/slus_004_22@0x801690F8, u32
  * read-modify-write at @0x80168E68). D_80184448 and D_8018444C are the sound
  * callbacks the engine installs (0x8016C548 sits in the image, the second is

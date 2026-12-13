@@ -1,7 +1,7 @@
 ["emi/scenario/scena04/00"]
 g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x80, source = "The switch table of func_801F8680: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6C84 = { addr = 0x801F6C84, type = "Callback", size = 0x7C, source = "The switch table of func_801F8F98: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x7C, source = "Scene_RunTowerVisit checks 31 entries at 0x801F8690 before the indexed jump." }
+jtbl_801F6C84 = { addr = 0x801F6C84, type = "Callback", size = 0x7C, source = "Scene_RunRocketLaunch checks 31 entries at 0x801F8FAC before the indexed jump." }
 Scene_DispatchEntity = { addr = 0x801F6D00, type = "func", source = "dispatches a scene entity by its callback index" }
 func_801F6D08 = { addr = 0x801F6D08, type = "func", alias = true, source = "Scene_DispatchEntity+0x8, after its g_Self load; the start the split used before the function was moved back to that load" }
 Scene_InitLaserBox = { addr = 0x801F6D44, type = "func", source = "initializes Momo's tower door laser box and seeds its five rays" }

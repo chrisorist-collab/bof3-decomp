@@ -50,4 +50,4 @@ Area_ShowEntryDenied = { addr = 0x801F56EC, type = "func", source = "Shows the h
 g_AreaAngelTowerRingModeHandlers = { addr = 0x801F5734, type = "Callback", size = 0x1C, source = "routine table dispatched by Area_AngelTowerRingUpdate (Mode byte)" }
 g_AreaAngelTowerSpinStepHandlers = { addr = 0x801F576C, type = "Callback", size = 0x1C, source = "table Area_AngelTowerSpinUpdate dispatches by its mode, step or sub-step index" }
 g_AreaAngelTowerSkyStepHandlers = { addr = 0x801F57D0, type = "Callback", size = 0x40, source = "table Area_AngelTowerSkyUpdate dispatches by its mode, step or sub-step index" }
-g_AreaLoad = { addr = 0x801F62A8, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F62A8, type = "AreaLoad", size = 0x44, source = "Area program header." }

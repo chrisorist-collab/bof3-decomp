@@ -10,6 +10,6 @@ Area_HopStart = { addr = 0x801F2E9C, type = "func", source = "Starts the hop arc
 Area_HopStep = { addr = 0x801F2FD4, type = "func", source = "Moves the actor along the hop arc under gravity, requests the landing script at the apex and returns to state 0 at the end." }
 Area_BoumoreToggleSceneFlag31 = { addr = 0x801F30A8, type = "func", source = "area099 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_SetCellCodeFromFlags = { addr = 0x801F30D0, type = "func", source = "sets the cell code at one cell to one of two values from two scene flags" }
-g_AreaLoad = { addr = 0x801F4944, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F4944, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaRiseHandlers = { addr = 0x801F4988, type = "Callback", size = 0x8, source = "table Area_RiseUpdate dispatches by its mode, step or sub-step index" }
 g_AreaHopHandlers = { addr = 0x801F49A0, type = "Callback", size = 0x8, source = "table Area_HopUpdate dispatches by its mode, step or sub-step index" }

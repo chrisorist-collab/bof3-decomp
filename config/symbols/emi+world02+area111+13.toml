@@ -26,4 +26,4 @@ Area_RelayPlatformArmEvent = { addr = 0x801F4510, type = "func", source = "arms 
 Area_RelayPlatformInit = { addr = 0x801F46A8, type = "func", source = "marks the grid cells on entry by cell type" }
 g_AreaModeHandlers = { addr = 0x801F4890, type = "Callback", size = 0xC, source = "routine table dispatched by Area_RunMode (Mode byte)" }
 g_AreaRelayPlatformSlideStepHandlers = { addr = 0x801F489C, type = "Callback", size = 0xC, source = "routine table dispatched by Area_RelayPlatformSlideUpdate (Step byte)" }
-g_AreaLoad = { addr = 0x801F5B84, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F5B84, type = "AreaLoad", size = 0x44, source = "Area program header." }

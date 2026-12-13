@@ -22,4 +22,4 @@ Area_GaistDrawPulse = { addr = 0x801F3F5C, type = "func", source = "Draws the pu
 Area_AnswerPickScript = { addr = 0x801F42F0, type = "func", source = "armed selection picks the script variable value" }
 Area_AnswerPickScript_801F4320 = { addr = 0x801F4320, type = "func", source = "armed selection picks the script variable value" }
 Area_AnswerTakeYourTime = { addr = 0x801F4350, type = "func", source = "Answer callback: accepting counts the choice and moves the scene on, else shows MSG_AREA120_DECLINE_TAKE_TIME." }
-g_AreaLoad = { addr = 0x801F4EF0, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F4EF0, type = "AreaLoad", size = 0x44, source = "Area program header." }

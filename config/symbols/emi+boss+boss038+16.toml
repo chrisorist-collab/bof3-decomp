@@ -24,7 +24,7 @@ Boss_RunSample6Event = { addr = 0x800C1BB4, type = "func", source = "Handles the
 Boss_ChooseSample6Ending = { addr = 0x800C1BBC, type = "func", source = "Chooses how the boss battle of boss038 ends (g_BattleChooseEndingHook). On victory sets g_ScenarioState.step_05 to 5, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
 Boss_EndSample6Battle = { addr = 0x800C1C08, type = "func", source = "Ends the boss battle of boss038: the battle-end hook (g_BattleEndHook) of this set, which does nothing." }
 g_BossEnemyScript = { addr = 0x800C1C10, type = "u8", size = 0xC, source = "boss038 enemy script data" }
-g_BossEnemyActions = { addr = 0x800C1C1C, size = 0x8, source = "boss038 enemy action table" }
+g_BossEnemyActions = { addr = 0x800C1C1C, type = "u16", size = 0x8, source = "boss038 enemy action table" }
 g_BossModeHandlers = { addr = 0x800C1C24, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
 g_BossAmmoniteScriptHandlers = { addr = 0x800C1C54, type = "Callback", size = 0xC, source = "Handlers that Boss_RunAmmoniteScript runs by index in boss038." }
 g_BossSample6ModeHandlers = { addr = 0x800C1C60, type = "Callback", size = 0x30, source = "Battle mode handlers for Sample 6 in boss038." }

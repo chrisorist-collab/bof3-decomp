@@ -4,4 +4,4 @@ Area_AnswerStartNow = { addr = 0x801F2FD8, type = "func", source = "Answer callb
 Area_SkipIfGarr = { addr = 0x801F307C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 D_801F3328 = { addr = 0x801F3328, type = "AreaGlowReach", alias = true, source = "The glow reach of each ring point func_801F2C04 draws; inside D_801F32E0." }
 D_801F334C = { addr = 0x801F334C, type = "u8", size = 0x6, alias = true, source = "The first ring point of each glow quad func_801F2C04 draws; inside D_801F32E0." }
-g_AreaLoad = { addr = 0x801F3DA8, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F3DA8, type = "AreaLoad", size = 0x44, source = "Area program header." }

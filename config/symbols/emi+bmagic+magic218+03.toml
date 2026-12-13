@@ -7,7 +7,7 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, alias = true, source = "Battle enemy battlers, one per enemy slot." }
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-g_BMagicModule = { addr = 0x801EEC00, size = 0x4, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicModule = { addr = 0x801EEC00, type = "OverlayHeader", size = 0x4, source = "The module ID in overlay_header.c." }
 BMagic_AuraBreathTask = { addr = 0x801EEC04, type = "func", source = "AuraBreath effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AuraBreathStart = { addr = 0x801EEC5C, type = "func", source = "Clears hit flags, spawns the Aura Breath dome, brightens palette, and plays sound." }
 Effect_MarkDamagedOnZeroTick = { addr = 0x801EEDB8, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the battlers of the target selector damaged, raises BATTLE_STATE_EFFECT_PLAYING and resets the effect in magic218 (Aura Breath)." }
@@ -20,6 +20,6 @@ Effect_SetActorMatrix = { addr = 0x801EF1A0, type = "func", source = "Sets the a
 BMagic_AuraBreathDomeDraw = { addr = 0x801EF250, type = "func", source = "AuraBreath effect routine: dome draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AuraBreathInRadius = { addr = 0x801EF70C, type = "func", source = "Checks whether an enemy battler lies within the expanding Aura Breath dome." }
 g_BMagicEffectModeHandlers = { addr = 0x801EF770, type = "Callback", size = 0x4, source = "Handlers of magic218 (Aura Breath), run by header.mode (byte 0x01)." }
-s_BMagicAuraBreathDomeStepHandlers = { addr = 0x801EF774, size = 0x8, source = "Step handlers for the Aura Breath expanding dome." }
+s_BMagicAuraBreathDomeStepHandlers = { addr = 0x801EF774, type = "Callback", size = 0x8, source = "Step handlers for the Aura Breath expanding dome." }
 g_BMagicAuraBreathRingStarts = { addr = 0x801EF780, type = "u8", size = 0x8, source = "Texture V start rows for each of the 8 Aura Breath dome rings." }
 g_BMagicAuraBreathRingHeights = { addr = 0x801EF788, type = "u8", size = 0x8, source = "Texture V heights for each Aura Breath dome ring." }

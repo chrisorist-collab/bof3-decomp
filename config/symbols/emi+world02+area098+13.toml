@@ -55,8 +55,8 @@ Area_StartEvent2D = { addr = 0x801F5B50, type = "func", source = "Clears the mes
 Area_DeisSpawnType37 = { addr = 0x801F5BA0, type = "func", source = "Claims a spawn slot and sets it to actor type 0x37; port routine as evidence" }
 Area_DeisInitCells = { addr = 0x801F5DD0, type = "func", source = "Sets the four cells of row 5 to code 0x50; port routine as evidence" }
 Area_ChangeAreaEvent = { addr = 0x801F5E1C, type = "func", source = "event tail that saves the return point and changes the area" }
-g_AreaDeisDissolveModeHandlers = { addr = 0x801F5F68, size = 0x14, source = "table Area_DeisDissolveUpdate dispatches by its mode, step or sub-step index" }
-g_AreaDeisRayModeHandlers = { addr = 0x801F5F7C, size = 0xC, source = "table Area_DeisRayUpdate dispatches by its mode, step or sub-step index" }
-g_AreaDeisBurstModeHandlers = { addr = 0x801F5F88, size = 0x24, source = "table Area_DeisBurstUpdate dispatches by its mode, step or sub-step index" }
-g_AreaDeisMoteModeHandlers = { addr = 0x801F5FAC, size = 0x10, source = "table Area_DeisMoteUpdate dispatches by its mode, step or sub-step index" }
-g_AreaLoad = { addr = 0x801F64CC, size = 0x44, source = "Area program header." }
+g_AreaDeisDissolveModeHandlers = { addr = 0x801F5F68, type = "Callback", size = 0x14, source = "table Area_DeisDissolveUpdate dispatches by its mode, step or sub-step index" }
+g_AreaDeisRayModeHandlers = { addr = 0x801F5F7C, type = "Callback", size = 0xC, source = "table Area_DeisRayUpdate dispatches by its mode, step or sub-step index" }
+g_AreaDeisBurstModeHandlers = { addr = 0x801F5F88, type = "Callback", size = 0x24, source = "table Area_DeisBurstUpdate dispatches by its mode, step or sub-step index" }
+g_AreaDeisMoteModeHandlers = { addr = 0x801F5FAC, type = "Callback", size = 0x10, source = "table Area_DeisMoteUpdate dispatches by its mode, step or sub-step index" }
+g_AreaLoad = { addr = 0x801F64CC, type = "AreaLoad", size = 0x44, source = "Area program header." }

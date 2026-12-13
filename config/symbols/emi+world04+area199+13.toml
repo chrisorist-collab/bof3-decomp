@@ -9,5 +9,5 @@ Area_DrawShadedRing = { addr = 0x801F3AB0, type = "func", source = "Draws a shad
 Area_EndSaveDiscDraw = { addr = 0x801F3EA0, type = "func", source = "64-triangle semi-transparent disc from centre, radius and shade" }
 Area_DrawLightPillar = { addr = 0x801F400C, type = "func", source = "Draws the two-panel light pillar, two full-texture quads per band." }
 Area_AnswerPickStep = { addr = 0x801F4478, type = "func", source = "idle selection picks the scenario step" }
-g_AreaLoad = { addr = 0x801F548C, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F548C, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_Area199TrailCells = { addr = 0x801F54D0, type = "Area199TrailCell", size = 0xC0, alias = true, source = "D_801F54D0 as records: 32 trail slots of the two members, each x, y and the tile flag, that func_801F3398 stages and draws." }

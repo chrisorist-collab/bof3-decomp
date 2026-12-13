@@ -88,4 +88,4 @@ Area_BlackShipAmmoniteSpawnSecondActorAtFocus = { addr = 0x801F557C, type = "fun
 Area_SpawnType93AtFocus = { addr = 0x801F560C, type = "func", source = "spawns actor type 0x93" }
 Area_SpawnType99AtFocus = { addr = 0x801F5698, type = "func", source = "spawns actor type 0x99" }
 g_AreaModeHandlers = { addr = 0x801F5744, type = "Callback", size = 0x60, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
-g_AreaLoad = { addr = 0x801F6374, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F6374, type = "AreaLoad", size = 0x44, source = "Area program header." }

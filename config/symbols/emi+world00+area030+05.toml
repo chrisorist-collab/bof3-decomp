@@ -34,4 +34,4 @@ Fishing_DrawWindowFrame = { addr = 0x801D9534, type = "func", source = "Draws a 
 Fishing_SetDrawMode = { addr = 0x801E0C80, type = "func", source = "Sets the draw mode of one fishing graphic." }
 Fishing_DrawSprite = { addr = 0x801E0DCC, type = "func", source = "Draws a fishing panel sprite at the given position." }
 g_FishingTrades = { addr = 0x801E2F7C, type = "FishingTrade", size = 0x1B8, source = "The 55 fishing shop trades of every pond, eight bytes each: the item given as id and category, then the fish asked for and their counts; the area image 04 owns them." }
-g_FishingShopStock = { addr = 0x801E3134, type = "u8", source = "The trade ids each pond offers: ten per g_GameEntryFacing, GAME_NONE after the last; the area image owns them." }
+g_FishingShopStock = { addr = 0x801E3134, type = "u8", size = 0xAA, source = "The trade ids each pond offers: ten per g_GameEntryFacing, GAME_NONE after the last; the area image owns them." }

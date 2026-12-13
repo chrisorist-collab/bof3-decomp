@@ -1,14 +1,14 @@
 ["emi/scenario/scena11/00"]
 g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
-jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x30, source = "The switch table of func_801F72E4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6C34 = { addr = 0x801F6C34, type = "Callback", size = 0x30, source = "The switch table of func_801F72E4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6C64 = { addr = 0x801F6C64, type = "Callback", size = 0xF8, source = "The switch table of func_801F778C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6D5C = { addr = 0x801F6D5C, type = "Callback", size = 0x48, source = "The switch table of func_801F7CC8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6DA4 = { addr = 0x801F6DA4, type = "Callback", size = 0xD0, source = "The switch table of func_801F7F08: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6E74 = { addr = 0x801F6E74, type = "Callback", size = 0xB0, source = "The switch table of func_801F83C8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6F24 = { addr = 0x801F6F24, type = "Callback", size = 0xC8, source = "The switch table of func_801F8B84: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F6FEC = { addr = 0x801F6FEC, type = "Callback", size = 0xA0, source = "The switch table of func_801F9184: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_801F708C = { addr = 0x801F708C, type = "Callback", size = 0x30, source = "The switch table of func_801FA3A4: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x30, source = "Scene_ModeEnterArea checks 12 entries at 0x801F73C4 before the indexed jump." }
+jtbl_801F6C34 = { addr = 0x801F6C34, type = "Callback", size = 0x2C, source = "Scene_ModeEnterArea checks 11 entries at 0x801F762C before the indexed jump." }
+jtbl_801F6C64 = { addr = 0x801F6C64, type = "Callback", size = 0xF4, source = "Scene_RunBoatVoyage checks 61 entries at 0x801F779C before the indexed jump." }
+jtbl_801F6D5C = { addr = 0x801F6D5C, type = "Callback", size = 0x44, source = "Scene_ShisuIngredientsRun checks 17 entries at 0x801F7CD8 before the indexed jump." }
+jtbl_801F6DA4 = { addr = 0x801F6DA4, type = "Callback", size = 0xCC, source = "Scene_IngredientHuntRun checks 51 entries at 0x801F7F1C before the indexed jump." }
+jtbl_801F6E74 = { addr = 0x801F6E74, type = "Callback", size = 0xAC, source = "Scene_CafeRun checks 43 entries at 0x801F83DC before the indexed jump." }
+jtbl_801F6F24 = { addr = 0x801F6F24, type = "Callback", size = 0xC4, source = "Scene_RunParchShisu checks 49 entries at 0x801F8B94 before the indexed jump." }
+jtbl_801F6FEC = { addr = 0x801F6FEC, type = "Callback", size = 0xA0, source = "Scene_RunMarinerVoyage checks 40 entries at 0x801F9198 before the indexed jump." }
+jtbl_801F708C = { addr = 0x801F708C, type = "Callback", size = 0x28, source = "Scene_RunVoyageEnd checks 10 entries at 0x801FA3B4 before the indexed jump." }
 Scene_BoatSwayUpdate = { addr = 0x801F70BC, type = "func", source = "Dispatches the boat camera sway entity and marks the camera for refresh." }
 Scene_BoatSwayInit = { addr = 0x801F7104, type = "func", source = "Captures the base camera angles and starts the boat sway cycle." }
 Scene_BoatSwayRight = { addr = 0x801F7178, type = "func", source = "Rolls the boat camera rightward until the peak angle, then plays a creak SE and reverses." }

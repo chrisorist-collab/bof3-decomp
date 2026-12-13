@@ -22,4 +22,4 @@ BMagic_PollenMoteDrawFan = { addr = 0x801EF1B0, type = "func", source = "Pollen 
 BMagic_PollenMoteDrawRing = { addr = 0x801EF4C4, type = "func", source = "Pollen effect routine: mote draw ring. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_PollenMoteDrawSparks = { addr = 0x801EF898, type = "func", source = "Pollen effect routine: mote draw sparks. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFA9C, type = "Callback", size = 0x4, source = "Handlers of magic050 (Pollen, Venom Breath), run by header.mode (byte 0x01)." }
-s_BMagicPollenMoteStepHandlers = { addr = 0x801EFAF0, size = 0xC, source = "table BMagic_PollenMoteUpdate dispatches by its mode, step or sub-step index" }
+s_BMagicPollenMoteStepHandlers = { addr = 0x801EFAF0, type = "Callback", size = 0xC, source = "table BMagic_PollenMoteUpdate dispatches by its mode, step or sub-step index" }

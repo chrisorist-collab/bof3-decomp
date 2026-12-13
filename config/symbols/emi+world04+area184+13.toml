@@ -1,7 +1,7 @@
 ["emi/world04/area184/13"]
 Fairy_InitVillage = { addr = 0x801EECA4, type = "func", alias = true, source = "Sets up the fairy village each time g_GameAreaId changes from g_GameLastAreaId: with no active fairy it adds BATTLE_PARTY_CHARACTERS_COUNT fairies and stamps g_BattleCount into the roster counters; otherwise it queues the new rooms and runs the roster upkeep. Always ends by building the village jobs." }
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "The switch table of UI_MessageAnswerSet: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "UI_MessageAnswerSet checks 5 entries at 0x801F3208 before the indexed jump." }
 Fairy_AnswerWaitForNightfall = { addr = 0x801F2C18, type = "func", source = "the answer to the beach question do you wait for nightfall (message 0x11): clears the request and sets the scene step_05 to 2 for the second choice, 3 for the first" }
 Fairy_AnswerReplayScene = { addr = 0x801F2C48, type = "func", source = "the answer to do you want to replay the scene (message 0x1F): clears the request, then for the first choice sets script variable 0 to 0x28 and step_05 to 0x15, for the second 0x32 and 0x19" }
 FairyMusician_AnswerPlaySongs = { addr = 0x801F2C94, type = "func", source = "the answer to the musician fairy asking to play songs (message 0x59): the second choice requests the farewell 0x5A and ends the callback, the first clears the request" }

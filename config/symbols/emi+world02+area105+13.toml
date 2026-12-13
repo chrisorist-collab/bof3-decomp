@@ -4,4 +4,4 @@ Area_RunStep = { addr = 0x801F2C04, type = "func", source = "dispatch table inde
 Area_StartGeneFoundEvent = { addr = 0x801F3140, type = "func", source = "Scene_StartEvent(44) is SCENE_EVENT_GENE_FOUND" }
 g_AreaStepHandlers = { addr = 0x801F3320, type = "Callback", size = 0x10, source = "routine table dispatched by Area_RunStep (Step byte)" }
 g_Area105CellRows = { addr = 0x801F3330, type = "Area105CellRow", size = 0xC, alias = true, source = "D_801F3320 + 0x10: the three cell rows func_801F2D9C draws, x, y, width and height in cells." }
-g_AreaLoad = { addr = 0x801F342C, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F342C, type = "AreaLoad", size = 0x44, source = "Area program header." }

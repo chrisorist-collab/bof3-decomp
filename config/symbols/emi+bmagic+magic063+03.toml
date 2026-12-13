@@ -43,6 +43,6 @@ g_BMagicSuddenDeathWedgeOuter = { addr = 0x801F0424, type = "s16", size = 0x8, s
 g_BMagicSuddenDeathWedgeStartAngles = { addr = 0x801F042C, type = "s16", size = 0x8, source = "Start angles for the four Sudden Death sparkle wedges." }
 g_BMagicSuddenDeathWedgeEndAngles = { addr = 0x801F0434, type = "s16", size = 0x8, source = "End angles for the four Sudden Death sparkle wedges." }
 g_BMagicSuddenDeathWedgePhases = { addr = 0x801F043C, type = "u8", size = 0x4, source = "Phase offsets for the four Sudden Death sparkle wedges." }
-s_BMagicSuddenDeathOrbitStepHandlers = { addr = 0x801F0440, size = 0x14, source = "table BMagic_SuddenDeathOrbitUpdate dispatches by its mode, step or sub-step index" }
+s_BMagicSuddenDeathOrbitStepHandlers = { addr = 0x801F0440, type = "Callback", size = 0x14, source = "table BMagic_SuddenDeathOrbitUpdate dispatches by its mode, step or sub-step index" }
 g_BMagicSuddenDeathOrbits = { addr = 0x801F0454, type = "u8", size = 0x4, source = "Orbit slot buffer allocated by Sudden Death." }
 g_BMagicOrbit = { addr = 0x801F1054, type = "BMagicOrbit*", size = 0x4, source = "Work record of the orbiting sub-effect of magic063 whose handlers run by header.step (byte 0x02)." }

@@ -11,7 +11,7 @@ Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer,
 g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, alias = true, source = "Battle enemy battlers, one per enemy slot." }
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true }
-g_BMagicModule = { addr = 0x801EEC00, size = 0x4, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
+g_BMagicModule = { addr = 0x801EEC00, type = "OverlayHeader", size = 0x4, source = "The module ID in overlay_header.c." }
 g_BMagicTemptationModeHandlers = { addr = 0x801EEC04, type = "BMagicTemptationModeHandlers", size = 0x10, source = "The four handlers of the task by header.mode: init, spawn the actors, spawn the target effects, mark the targets damaged." }
 BMagic_TemptationUpdate = { addr = 0x801EEC14, type = "func", source = "Runs the task's handler that header.mode selects, then every effect slot in use through BMagic_TemptationSlotUpdate." }
 BMagic_TemptationInit = { addr = 0x801EED28, type = "func", source = "Clears the 32 effect slots, centres the camera, loads the counter with 24, starts the flash effect and counts it as live, copies palette rows 2 and 26 of the arena to the work copy, flags the palette and plays the sound." }

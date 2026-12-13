@@ -453,7 +453,6 @@ extern BMagicOrbit* g_BMagicOrbit;
         }                                                                                             \
     }
 
-extern MagicModule g_BMagicModule;
 /* D_801EF3E8 (magic161), D_801EF414 (magic145), D_801EF420 (magic159), D_801EF510 (magic065), D_801EF658 (magic054),
    D_801EF6CC (magic154), D_801EF718 (magic166), D_801EF72C (magic138), D_801EF770 (magic218), D_801EF784 (magic158),
    D_801EF7A0 (magic075), D_801EF818 (magic048), D_801EF89C (magic009), D_801EF8A0 (magic213), D_801EF8BC (magic115),
@@ -474,7 +473,7 @@ extern MagicModule g_BMagicModule;
    D_801F0BB0 (magic060), D_801F0C10 (magic062), D_801F0C38 (magic121), D_801F0C40 (magic226), D_801F0CA8 (magic120),
    D_801F0D14 (magic082), D_801F0D54 (magic222), D_801F0EEC (magic083), D_801F121C (magic114), D_801F125C (magic126),
    D_801F1394 (magic064), D_801F1630 (magic015), D_801F1BC4 (magic131), D_801F1BEC (magic008), D_801F24A4 (magic151) */
-extern Callback    g_BMagicEffectModeHandlers[];
+extern Callback g_BMagicEffectModeHandlers[];
 
 /* The red and blue weight of one ring shade; the green follows the effect timer alone. */
 typedef struct BMagicTint {

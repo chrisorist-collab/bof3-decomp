@@ -29,7 +29,7 @@ Area_ActorFly = { addr = 0x801F4558, type = "func", source = "Flies the flock me
 Area_DispatchMode = { addr = 0x801F45FC, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_StepStreamSetDrawMode = { addr = 0x801F4770, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_WorldMapUpdateClouds = { addr = 0x801F4798, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
-g_AreaLoad = { addr = 0x801F5594, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F5594, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaModeHandlers = { addr = 0x801F5748, type = "Callback", size = 0x8, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
 g_AreaStepHandlers = { addr = 0x801F5750, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
 g_AreaSubStepHandlers = { addr = 0x801F5760, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }

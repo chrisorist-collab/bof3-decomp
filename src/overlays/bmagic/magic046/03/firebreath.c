@@ -1,5 +1,6 @@
 /* magic046: one source file; the bytes show no boundary inside this image. */
 #include "magic046_03.h"
+#include "overlays/bmagic/shared/module.h"
 
 typedef struct BMagicFirebreathMoteStepHandlers {
     Callback steps[3];

@@ -7,4 +7,4 @@ Area_ActorAdvanceOutsidePartyCell = { addr = 0x801F2FB0, type = "func", source =
 Area_AdvanceCountdown = { addr = 0x801F30AC, type = "func", source = "Subtracts 0x10 from the actor screen_y; at 0 or below sets header.step (byte 0x02) to 1 and plays SE 0x201 when g_GameRequest is GAME_REQUEST_IDLE; then runs Area_Update(0), or Area_Update(-1) when byte 0x32 is zero." }
 Area_Update = { addr = 0x801F313C, type = "func", source = "Sets header.step (byte 0x02) to 3 when D_801454F2 is 2, then draws the area HUD at the actor screen_x with Area_DrawHUD." }
 g_AreaStepHandlers = { addr = 0x801F358C, type = "Callback", size = 0x14, source = "routine table dispatched by Area_RunStep (Step byte)" }
-g_AreaLoad = { addr = 0x801F37AC, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F37AC, type = "AreaLoad", size = 0x44, source = "Area program header." }

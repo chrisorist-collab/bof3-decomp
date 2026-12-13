@@ -22,5 +22,5 @@ Area_JunkBoatDisableSceneMode = { addr = 0x801F3CA0, type = "func", source = "ar
 Area_ColonyDrawGradient = { addr = 0x801F3CB0, type = "func", source = "byte clone of the named gradient draw" }
 g_AreaModeHandlers = { addr = 0x801F3DD8, type = "Callback", size = 0xC, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
 g_AreaStepHandlers = { addr = 0x801F3DEC, type = "Callback", size = 0xC, source = "table Area_RunStep dispatches by its mode, step or sub-step index" }
-g_AreaLoad = { addr = 0x801F4A44, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F4A44, type = "AreaLoad", size = 0x44, source = "Area program header." }
 D_801F4A88 = { addr = 0x801F4A88, size = 0x4, source = "func_801F3800 and func_801F385C use this work-slot pointer" }

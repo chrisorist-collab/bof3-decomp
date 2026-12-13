@@ -32,7 +32,7 @@ Effect_HoldShadowStep = { addr = 0x801F0410, type = "func", source = "Counts the
 Effect_CountDownTimerCapped = { addr = 0x801F0460, type = "func", source = "Raises the effect timer (byte 0x09) up to 0x2E, counts the effect counter (byte 0x0A) down and at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic103 (Simoon)." }
 BMagic_SimoonDrawShadow = { addr = 0x801F04E0, type = "func", source = "Draws the shadow as a disc of sixteen subtractive triangles whose radius follows the counter and centre colour the timer." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0794, type = "Callback", size = 0xC, source = "Handlers of magic103 (Simoon), run by header.mode (byte 0x01)." }
-s_BMagicSimoonDomeStepHandlers = { addr = 0x801F07A0, size = 0xC, source = "The steps of the dome: place, expand, end." }
+s_BMagicSimoonDomeStepHandlers = { addr = 0x801F07A0, type = "Callback", size = 0xC, source = "The steps of the dome: place, expand, end." }
 g_BMagicSimoonGlowOffsets = { addr = 0x801F07AC, type = "Vec3S32", size = 0x18, source = "The offset of each of the two glows from the selected battler." }
 g_BMagicSimoonGlowStepHandlers = { addr = 0x801F07C4, type = "Callback", size = 0x10, source = "The steps of a glow: place, grow, rise, end." }
 g_BMagicSimoonShadowStepHandlers = { addr = 0x801F07D4, type = "Callback", size = 0x10, source = "The steps of the shadow: place, grow, count up, count down." }

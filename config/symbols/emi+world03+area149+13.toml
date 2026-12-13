@@ -12,5 +12,5 @@ Area_LiftDustSpawn = { addr = 0x801F3140, type = "func", source = "spawns dust e
 Area_SceneRunEvent = { addr = 0x801F3460, type = "func", source = "Runs the area's scene event: pans the camera between the Caer Xhan and station edges, then requests the Myria Station or Caer Xhan lift area change." }
 Area_LiftRideInit = { addr = 0x801F36CC, type = "func", source = "sets the focus and offsets on entry from the previous area" }
 g_AreaModeHandlers = { addr = 0x801F37D0, type = "Callback", size = 0xD6C, source = "routine table dispatched by Area_RunMode (Mode byte) Size: the gap to the next row, an upper bound." }
-g_AreaLoad = { addr = 0x801F453C, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F453C, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaSubStepHandlers = { addr = 0x801F4580, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }

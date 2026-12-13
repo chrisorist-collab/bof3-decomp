@@ -107,6 +107,7 @@ def _sizes(ctx: Context, args: argparse.Namespace) -> int:
                 outcome["size differs"].append(
                     f"{image} {e.name}: row 0x{e.size:X}, C 0x{d.size:X}"
                 )
+                continue
             change = {
                 "type": None if e.type else d.type,
                 "size": None if e.size else d.size,

@@ -56,8 +56,8 @@ g_MenuLabelAgility = { addr = 0x801D4044, type = "u8", size = 0x4, source = "Tex
 g_MenuLabelPoison = { addr = 0x801D4048, type = "char", size = 0x8, source = "Menu_DrawMasterPartyRow draws it for STATUS_POISONED; its text is Pois" }
 g_MenuLabelConfusion = { addr = 0x801D4050, type = "char", size = 0x8, source = "Menu_DrawMasterPartyRow draws it for STATUS_CONFUSED; its text is Conf" }
 g_MenuPortraitAtlas = { addr = 0x801D4058, type = "MenuPortraitSprite", size = 0x30, source = "4-byte portrait atlas records read by Menu_DrawPortrait by portrait index." }
-s_MenuMasterSkills = { addr = 0x801D4088, size = 0xCC, source = "Ability rows each master teaches: func_801D3A24 compares the level of each row of the current master and teaches the ability." }
-s_MenuMasterStats = { addr = 0x801D4154, size = 0x66, source = "Stat growth row of each master; func_801D2CA4 copies the row of the current master into the character level_up_modifiers." }
+s_MenuMasterSkills = { addr = 0x801D4088, type = "MasterSkill", size = 0xCC, source = "Ability rows each master teaches: func_801D3A24 compares the level of each row of the current master and teaches the ability." }
+s_MenuMasterStats = { addr = 0x801D4154, type = "MasterStats", size = 0x66, source = "Stat growth row of each master; func_801D2CA4 copies the row of the current master into the character level_up_modifiers." }
 s_MenuMasterMessageIds = { addr = 0x801D41BC, type = "s16", size = 0x24, source = "Message id of each master; func_801D2CA4 adds an offset to the entry of the current master and starts it with UI_MessageStartArea." }
 s_MasterOfferSubStepHandlers = { addr = 0x801D4204, type = "Callback", size = 0x18, source = "sub-handler table dispatched by func_801D278C, entry 2 of g_MasterMenuStepHandlers" }
 s_MasterEnrollSubStepHandlers = { addr = 0x801D421C, type = "Callback", size = 0x24, source = "sub-handler table dispatched by func_801D2BE8, entry 3 of g_MasterMenuStepHandlers" }

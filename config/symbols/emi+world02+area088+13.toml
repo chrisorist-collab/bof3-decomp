@@ -46,7 +46,7 @@ Area_DispatchMode = { addr = 0x801F512C, type = "func", source = "Area body shar
 Area_StepStreamSetDrawMode = { addr = 0x801F52A0, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_WorldMapUpdateClouds = { addr = 0x801F52C8, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
 g_AreaModeHandlers = { addr = 0x801F58DC, type = "Callback", size = 0x24, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
-g_AreaLoad = { addr = 0x801F604C, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F604C, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaStepHandlers = { addr = 0x801F61BC, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
 g_AreaSubStepHandlers = { addr = 0x801F61CC, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }
 g_FlockVelocity = { addr = 0x801F6258, type = "Vec2U16", size = 0x10, source = "Velocity per facing of the world map flock (x, y), read by Area_ActorStartFlying." }

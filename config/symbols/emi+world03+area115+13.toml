@@ -29,8 +29,8 @@ Area_ActorFly = { addr = 0x801F4528, type = "func", source = "Flies the flock me
 Area_UpdateMode_801F45CC = { addr = 0x801F45CC, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_StepStreamSetDrawMode = { addr = 0x801F4740, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_WorldMapUpdateClouds = { addr = 0x801F4768, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
-g_AreaLoad = { addr = 0x801F4E4C, size = 0x44, source = "Area program header." }
-g_AreaCellTypeStepHandlers = { addr = 0x801F4F48, size = 0x14, source = "table the AREA_RUN_CELL_TYPE_STEP body dispatches by the actor mode" }
+g_AreaLoad = { addr = 0x801F4E4C, type = "AreaLoad", size = 0x44, source = "Area program header." }
+g_AreaCellTypeStepHandlers = { addr = 0x801F4F48, type = "Callback", size = 0x14, source = "table the AREA_RUN_CELL_TYPE_STEP body dispatches by the actor mode" }
 g_AreaModeHandlers = { addr = 0x801F4F5C, type = "Callback", size = 0x8, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
 g_AreaStepHandlers = { addr = 0x801F4F64, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
 g_AreaSubStepHandlers = { addr = 0x801F4F74, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }

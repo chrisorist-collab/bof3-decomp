@@ -21,9 +21,9 @@ u8 g_AreaSetupStream[108] = {
     0x28, 0xFF, 0x1C, 0x00, 0x00, 0x01, 0x90, 0x00, 0x4F, 0x00, 0x00, 0x51, 0x00, 0x28, 0xFF, 0x14, 0x00, 0x00,
     0x01, 0x90, 0x00, 0x4F, 0x00, 0x00, 0x51, 0x00, 0x28, 0xFF, 0x21, 0x00, 0x00, 0x01, 0xFF, 0x00, 0x00, 0x00};
 /* D_801F2DC4 */
-u8*           g_AreaScripts[1]        = {(u8*)g_AreaScripts};
+u8*   g_AreaScripts[1]        = {(u8*)g_AreaScripts};
 /* D_801F2DC8 */
-AreaSpawnCell g_AreaSpawnPositions[8] = {
+Cell2 g_AreaSpawnPositions[8] = {
     {0x15, 0x10},
     {0x23, 0x13},
     {0x1F, 0x20},
@@ -38,7 +38,7 @@ u8       g_AreaSpawnWeights[8] = {0x10, 0x0C, 0x0C, 0x08, 0x08, 0x04, 0x02, 0x02
 /* g_AreaLoad */
 AreaLoad g_AreaLoad            = {g_AreaSetupStream,
                                   NULL,
-                                  (u8*)g_AreaSpawnPositions,
+                                  g_AreaSpawnPositions,
                                   NULL,
                                   (u8*)g_AreaScripts,
                                   NULL,

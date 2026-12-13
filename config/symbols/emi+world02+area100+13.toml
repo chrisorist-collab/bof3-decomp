@@ -33,4 +33,4 @@ Area_ActorSnapToGround = { addr = 0x801F3CDC, type = "func", source = "Stores th
 Area_DrawActorLightPillar = { addr = 0x801F3D28, type = "func", source = "draws a light pillar at the actor's position" }
 Area_DrawLightPillar = { addr = 0x801F3D70, type = "func", source = "Draws a pillar of light at pos: sixteen semi-transparent Gouraud quads from a ring of radius 32 at pos to the same ring 0x800 units higher, shaded 0x20 or 0x24 by the frame parity and stepped by 4 per segment." }
 g_AreaModeHandlers = { addr = 0x801F4084, type = "Callback", size = 0xC, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
-g_AreaLoad = { addr = 0x801F4F18, size = 0x44, source = "Area program header." }
+g_AreaLoad = { addr = 0x801F4F18, type = "AreaLoad", size = 0x44, source = "Area program header." }

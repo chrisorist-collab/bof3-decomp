@@ -1,11 +1,11 @@
 ["emi/battle/battle/15"]
 g_BattleWorkCell = { addr = 0x1F800044, size = 0x4, alias = true, field = "g_ScratchPad.self", source = "The task cell at 0x1F800044 as one u32: the plain word Battle_CureStatus saves and restores without reloading g_Self." }
-jtbl_80096804 = { addr = 0x80096804, type = "Callback", size = 0x98, source = "The switch table of Battle_TriggerEnemyEvents: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_8009689C = { addr = 0x8009689C, type = "Callback", size = 0x78, source = "The switch table of Battle_RunEnemyEvents: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80096914 = { addr = 0x80096914, type = "Callback", size = 0x20, source = "The switch table of Battle_ApplyEnemyEvent: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80096934 = { addr = 0x80096934, type = "Callback", size = 0x20, source = "The switch table of Battle_ScaleEnemyStat: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80096954 = { addr = 0x80096954, type = "Callback", size = 0x20, source = "The switch table of Battle_SetEnemyResistance: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80096974 = { addr = 0x80096974, type = "Callback", size = 0x20, source = "The switch table of func_800A805C: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_80096804 = { addr = 0x80096804, type = "Callback", size = 0x98, source = "Battle_TriggerEnemyEvents checks 38 entries at 0x8009BC38 before the indexed jump." }
+jtbl_8009689C = { addr = 0x8009689C, type = "Callback", size = 0x74, source = "Battle_RunEnemyEvents checks 29 entries at 0x8009C078 before the indexed jump." }
+jtbl_80096914 = { addr = 0x80096914, type = "Callback", size = 0x20, source = "Battle_ApplyEnemyEvent checks 8 entries at 0x8009C9B8 before the indexed jump." }
+jtbl_80096934 = { addr = 0x80096934, type = "Callback", size = 0x1C, source = "Battle_ScaleEnemyStat checks 7 entries at 0x8009CCC0 before the indexed jump." }
+jtbl_80096954 = { addr = 0x80096954, type = "Callback", size = 0x20, source = "Battle_SetEnemyResistance checks 8 entries at 0x8009CF84 before the indexed jump." }
+jtbl_80096974 = { addr = 0x80096974, type = "Callback", size = 0x20, source = "Battle_PickFormation checks 8 entries at 0x800A80F8 before the indexed jump." }
 g_BattleGeneIconStepHandlers = { addr = 0x80096994, type = "BattleEffectStepHandlers", size = 0xC, source = "steps of the gene icon effect: Battle_GeneIconStart, Battle_GeneIconRun, Battle_EndEffect" }
 g_BattleCommandGridIconStepHandlers = { addr = 0x800969B8, type = "BattleEffectStepHandlers", size = 0xC, source = "steps of the type 14 icon effect" }
 g_BattleChoicePanelModeHandlers = { addr = 0x800969E4, type = "BattleChoicePanelModeHandlers", size = 0x14, source = "modes of the choice panel: AP panel, choice boxes, gene list, command list, command grid" }
@@ -18,7 +18,7 @@ g_BattleCommandListStepHandlers = { addr = 0x80096A34, type = "BattleChoicePanel
 g_BattleCommandGridStepHandlers = { addr = 0x80096A40, type = "BattleChoicePanelStepHandlers", size = 0xC, source = "steps of the command grid" }
 g_MenuInventoryCountFormat = { addr = 0x80096A4C, type = "char", size = 0x8, source = "the inventory panel's held count and capacity, two right-aligned numbers" }
 g_BattleFormatValue = { addr = 0x80096A54, type = "char", size = 0x8, source = "Format string (%3d) for battle stat values." }
-jtbl_80096A5C = { addr = 0x80096A5C, type = "Callback", size = 0x18, source = "The switch table of Menu_DrawEquipChoiceWindow: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_80096A5C = { addr = 0x80096A5C, type = "Callback", size = 0x18, source = "Menu_DrawEquipChoiceWindow checks 6 entries at 0x800B3B18 before the indexed jump." }
 Battle_UpdateAttackCommand = { addr = 0x80096A74, type = "func", source = "Runs the Attack command: calls the step its ui_step selects. Entry 0 of the battle command sub-steps." }
 Battle_ShowAttackName = { addr = 0x80096AB0, type = "func", source = "Shows the Attack action name over the command and advances ui_step." }
 Battle_UpdateAttackCommandMode = { addr = 0x80096AE8, type = "func", source = "dispatches D_800B43D4 at ui_mode - 5" }
@@ -45,7 +45,7 @@ Battle_UpdateExamineCommandMode = { addr = 0x80097D1C, type = "func", source = "
 Battle_SetAbilityTargetSide = { addr = 0x80097D58, type = "func", source = "Sets the action target to the enemy or party side from the ability's opponent flag." }
 Battle_ToggleAbilityTargetSide = { addr = 0x80097DC0, type = "func", source = "Toggles the both-sides target bit on direction input when the ability allows it." }
 Battle_ReturnTrue_80097EB8 = { addr = 0x80097EB8, type = "func", source = "battle routine; role read from the body and its callers" }
-Battle_InitAbilityPanel = { addr = 0x80097EC0, type = "func", source = "Initializes the choice panel for an ability command from the message slot and the D_801454F4 entry." }
+Battle_InitAbilityPanel = { addr = 0x80097EC0, type = "func", source = "Initializes the choice panel for an ability command from the message slot and the saved ability cursors." }
 Battle_OpenChoicePanel = { addr = 0x80097FE8, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_UpdateExamineCommand = { addr = 0x800980A8, type = "func", source = "Runs the Examine command: calls the step its ui_step selects. Entry 3 of g_BattleRunCommandSubStepHandlers between Item and Defend; the confirm sets BATTLE_COMMAND_EXAMINE and the start shows action name 2, the retail Examine." }
 Battle_StartExamineTarget = { addr = 0x800980E4, type = "func", source = "Aims the Examine at the first enemy Battle_TargetNext gives, shows action name 2 (the retail Examine row of s_BattleActionNames), sets the selection latch and steps the party state." }
@@ -562,7 +562,7 @@ g_MenuEquipChoiceIds = { addr = 0x800B6F70, type = "u8", size = 0x80, source = "
 g_MenuEquipChoiceCounts = { addr = 0x800B6FF0, type = "u8", size = 0x80, source = "the held counts of the g_MenuEquipChoiceIds rows" }
 g_BattleBossModule = { addr = 0x800C19A8, alias = true, source = "start of the boss image an archive loads; selection rows now reference func_800C19A8/func_800C19C4 directly." }
 g_BattleEnemyEvents = { addr = 0x800E407C, type = "u8", alias = true, source = "The event packets of each enemy type record of the encounter block, one 0x88-byte record per type; Battle_TriggerEnemyEvents walks them." }
-D_801454F4 = { addr = 0x801454F4, source = "Group index of each battle selection row, 3 bytes per row, row number D_8014857A." }
+g_BattleAbilityCursors = { addr = 0x801454F4, type = "u8", size = 0x9, alias = true, field = "g_SaveData.battle_ability_cursors", source = "Saved group, first row and cursor for each of the three party slots." }
 D_80145F04 = { addr = 0x80145F04, type = "u8", alias = true, field = "g_Game.members[0].chr", source = "The battle panel records, stride 0x140, one per party slot: Battle_RescaleStats and the battle overlays read a member's stats, name and command state from a row." }
 D_80145F2A = { addr = 0x80145F2A, type = "u16", size = 0x2, source = "Halfword cell written by func_800A4458 and read by func_8009F010" }
 D_801461CA = { addr = 0x801461CA, alias = true, source = "The stat halfword at +0x46 of the third battle panel row (D_80145F04 + 0x2C6); Battle_ApplyFormationStats adds or subtracts growth on it and the two rows before it at -0x140 steps." }
@@ -593,5 +593,5 @@ D_801EB72C_rows = { addr = 0x801EB72C, alias = true, source = "enemy battler row
 g_BattleStatDisplayTemplate = { addr = 0x801EBEF0, type = "BattleStatDisplayTemplate", size = 0x18, source = "Stat display template immediately before g_BattleMessageSlot; Battle_ResetPartyStats reads it and the gene menu writes the dragon form stats." }
 s_BattleBattlerTemplates = { addr = 0x801EBF20, type = "PartyMember", size = 0x3C0, alias = true }
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true }
-g_BattleTemplateStats = { addr = 0x801EC364, type = "BattleTemplateStats", source = "Template stat rows of the battlers." }
+g_BattleEffectOrigin = { addr = 0x801EC364, type = "WorldPos", size = 0xC, alias = true, field = "g_BattleEffects[0].pos", source = "Battle_CureStatus restores the battler position from the effect in the same slot." }
 g_BattleEffectModule = { addr = 0x801EEC00, type = "PartyMember*", alias = true, source = "start of the effect module an archive loads; selection rows now reference func_801EE.../func_801EF... directly." }
