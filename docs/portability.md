@@ -13,6 +13,10 @@ token-identical to retail) and a portable form (`-DTARGET_PSX=0` or `-DNON_MATCH
   sources that call a hook include its header. `hooks/runtime.h` handles frame boundaries,
   suspension, playback and script timing. `hooks/overlay.h` handles loading and address
   resolution. `hooks/viewport.h` handles screen bounds and culling.
+- `hooks/gameplay.h` preserves the original battle behavior by default. When a host's
+  `DECOMP_FIX_BATTLE_ITEM_ROLLBACK()` returns nonzero, restoring a queued item leaves
+  any other gear in its old row intact. The game uses `Item_Add` to find an existing
+  stack or a free row. Matching builds reject this override.
 - Format headers use `platform/types.h` for fixed-width fields and layout assertions. They can
   be included without the GPU tag types exposed by the compatibility header `types.h`.
 - Game code uses `s32` and `u32`. The PS1 ABI uses `long` for these types. Host builds use exact-width

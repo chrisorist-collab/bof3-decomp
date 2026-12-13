@@ -1,5 +1,6 @@
 /* The end of a battle: victory, defeat and the return to the area. */
 #include "battle_03.h"
+#include "hooks/gameplay.h"
 
 /* func_801DDE7C */
 MATCH u8 Battle_RestoreItem(u32 counter_index, u32 packed_value) {
@@ -13,6 +14,11 @@ MATCH u8 Battle_RestoreItem(u32 counter_index, u32 packed_value) {
     counter_table = (char*)g_ItemCategoryCounts[table_index];
     counter_ptr   = counter_table + (counter_index & BYTE_MASK);
     counter       = *counter_ptr;
+    /* Unequipping gear can reuse a row vacated by a queued item. */
+    if (DECOMP_FIX_BATTLE_ITEM_ROLLBACK() && counter != 0 &&
+        g_ItemCategoryIds[table_index][counter_index & BYTE_MASK] != (packed_value & BYTE_MASK)) {
+        return DECOMP_RESTORE_DISPLACED_ITEM(table_index, packed_value & BYTE_MASK);
+    }
     if (counter == 'c') {
         return 1u;
     }
