@@ -1,5 +1,6 @@
 /* The area cell palette, tile to quad, quad find, add and tint. */
 #include "engine/slus/slus.h"
+#include "hooks/viewport.h"
 #include <inline_c.h>
 
 /* Probes the bundle cell grid. */
@@ -522,7 +523,7 @@ MATCH void Area_DrawPartQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
         p    = &parts[n];
         prim = GFX_CURSOR(POLY_FT4);
         gte_stsxy2(&prim->x0);
-        if ((u16)(prim->x0 + 0x63) < 0x207U && (u16)(prim->y0 + 0x95) < 0x1C1U) {
+        if (DECOMP_WS_PART_VISIBLE_X(prim->x0, 0x63, 0x207U) && (u16)(prim->y0 + 0x95) < 0x1C1U) {
             SetPolyFT4(prim);
             SetShadeTex(prim, 0);
             for (i = 1; i < 4; i++) {
@@ -574,7 +575,7 @@ MATCH void Area_DrawQuad(ScenePart* parts, s32 origin_x, s32 origin_y) {
             gte_rtps();
             prim = GFX_CURSOR(POLY_FT4);
             gte_stsxy(&prim->x0);
-            if (((u16)(prim->x0 + 0x3B) < 0x1B7) && ((u16)(prim->y0 + 0x95) < 0x1C1)) {
+            if (DECOMP_WS_PART_VISIBLE_X(prim->x0, 0x3B, 0x1B7) && ((u16)(prim->y0 + 0x95) < 0x1C1)) {
                 SetPolyFT4(prim);
                 SetShadeTex(prim, 0);
                 for (i = 1; i < 4; i++) {
@@ -663,7 +664,7 @@ MATCH void func_8015642C(u8* obj, s32 x, s32 y) {
     RotTransPers3(vector_2, vector_3, vector_0, (s32*)screen, (s32*)(screen + 2), (s32*)(screen + 4), &depth, &flag);
     /* FAKE: keeps the cell index in s4 and the primitive base in s5. */
     FAKE_USE(index);
-    if (((u16)(screen[0] + 0x50) < 0x1E1U) && (D_1F800034[3] >= -0x14) && (D_1F800034[1] < 0x105)) {
+    if (DECOMP_WS_PART_VISIBLE_X(screen[0], 0x50, 0x1E1U) && (D_1F800034[3] >= -0x14) && (D_1F800034[1] < 0x105)) {
         part = 0;
         if (part < g_SpriteCellPartCounts[index]) {
             scr = D_1F800034;

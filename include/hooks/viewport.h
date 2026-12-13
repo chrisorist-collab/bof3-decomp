@@ -16,11 +16,13 @@
 
 #undef DECOMP_VIEWPORT_LEFT
 #undef DECOMP_VIEWPORT_RIGHT
-#define DECOMP_VIEWPORT_LEFT()      (0)
-#define DECOMP_VIEWPORT_RIGHT()     (SCREEN_WIDTH)
-#define DECOMP_VIEWPORT_WIDTH()     (SCREEN_WIDTH)
-#define DECOMP_WS_RING_INSET(inset) (inset)
-#define DECOMP_WS_CELL_CULL_X(sx)   ((u16)((sx) + 0x32) >= 0x1A5U)
+#define DECOMP_VIEWPORT_LEFT()                   (0)
+#define DECOMP_VIEWPORT_RIGHT()                  (SCREEN_WIDTH)
+#define DECOMP_VIEWPORT_WIDTH()                  (SCREEN_WIDTH)
+#define DECOMP_WS_RING_INSET(inset)              (inset)
+#define DECOMP_WS_CELL_CULL_X(sx)                ((u16)((sx) + 0x32) >= 0x1A5U)
+#define DECOMP_WS_PART_VISIBLE_X(sx, pad, limit) ((u16)((sx) + (pad)) < (limit))
+#define DECOMP_WS_SCENE_CULL_X(sx)               (((u32)((sx) + 0x3C) & HALF_MASK) >= 0x1B9)
 #define DECOMP_WS_SPRITE_CULL(actor, sx, sy)                            \
     do {                                                                \
         if ((u16)((sx) + 0x40) > 0x1C0 || (u16)((sy) + 0x40) > 0x170) { \
@@ -77,6 +79,13 @@ static inline int DecompWs_OutsideX(s32 x, s32 pad_l, s32 pad_r, s32 left, s32 r
 }
 
 #define DECOMP_WS_CELL_CULL_X(sx) DecompWs_OutsideX((sx), 0x32, 0x32, DECOMP_VIEWPORT_LEFT(), DECOMP_VIEWPORT_RIGHT())
+
+/* Part anchors retain their retail padding; limit is the retail unsigned-test bound. */
+#define DECOMP_WS_PART_VISIBLE_X(sx, pad, limit)                                                   \
+    (!DecompWs_OutsideX((s16)(sx), (pad), (pad), DECOMP_VIEWPORT_LEFT(), DECOMP_VIEWPORT_RIGHT()))
+
+#define DECOMP_WS_SCENE_CULL_X(sx)                                                            \
+    DecompWs_OutsideX((s16)(sx), 0x3C, 0x3C, DECOMP_VIEWPORT_LEFT(), DECOMP_VIEWPORT_RIGHT())
 
 /* Keep the gameplay flag tied to retail bounds, even for actors drawn in the margins. */
 #define DECOMP_WS_CULL(actor, off_actor, sx, sy, pad_r, pad_l, pad_b, pad_t)                \
