@@ -73,21 +73,23 @@ MATCH void Area_CellDrawRing(void) {
     if (base_inset >= (s16)distance_steps) {
         distance_inset = base_inset - (s16)distance_steps;
     }
-    RING_INSET = DECOMP_WS_RING_INSET(distance_inset);
+    RING_INSET = distance_inset;
     if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         world_map_inset = 0;
         if (distance_inset >= 2) {
             world_map_inset = distance_inset - 2;
         }
-        RING_INSET = DECOMP_WS_RING_INSET(world_map_inset);
+        RING_INSET = world_map_inset;
     }
     draw_row = 0;
     if (g_AreaSceneMode == 0x23) {
         RING_INSET = 0;
     }
-    map_width_ptr     = &AREA_MAP_BUNDLE->width;
-    grid_row          = g_AreaGridRowCursor;
-    D_80149341        = RING_INSET;
+    map_width_ptr = &AREA_MAP_BUNDLE->width;
+    grid_row      = g_AreaGridRowCursor;
+    /* The record pass needs the original bounds to preserve the gameplay RNG sequence. */
+    D_80149341    = RING_INSET;
+    DECOMP_WS_EXPAND_RING(RING_INSET);
     min_corner_height = g_ScratchPad.cells.bytes;
     do {
         next_row = 0;

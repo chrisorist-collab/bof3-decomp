@@ -16,13 +16,16 @@
 
 #undef DECOMP_VIEWPORT_LEFT
 #undef DECOMP_VIEWPORT_RIGHT
-#define DECOMP_VIEWPORT_LEFT()                   (0)
-#define DECOMP_VIEWPORT_RIGHT()                  (SCREEN_WIDTH)
-#define DECOMP_VIEWPORT_WIDTH()                  (SCREEN_WIDTH)
-#define DECOMP_WS_RING_INSET(inset)              (inset)
-#define DECOMP_WS_CELL_CULL_X(sx)                ((u16)((sx) + 0x32) >= 0x1A5U)
-#define DECOMP_WS_PART_VISIBLE_X(sx, pad, limit) ((u16)((sx) + (pad)) < (limit))
-#define DECOMP_WS_SCENE_CULL_X(sx)               (((u32)((sx) + 0x3C) & HALF_MASK) >= 0x1B9)
+#define DECOMP_VIEWPORT_LEFT()                           (0)
+#define DECOMP_VIEWPORT_RIGHT()                          (SCREEN_WIDTH)
+#define DECOMP_VIEWPORT_WIDTH()                          (SCREEN_WIDTH)
+#define DECOMP_WS_RING_INSET(inset)                      (inset)
+#define DECOMP_WS_EXPAND_RING(inset)                     ((void)0)
+#define DECOMP_WS_DRAW_RECORD(data, x, y, index, offset) g_AreaCellDrawHandlers[(data)[3]]((data), (x), (y))
+#define DECOMP_WS_PLUME_JITTER(data, x, y, layer)        RANDOM_MASK(3)
+#define DECOMP_WS_CELL_CULL_X(sx)                        ((u16)((sx) + 0x32) >= 0x1A5U)
+#define DECOMP_WS_PART_VISIBLE_X(sx, pad, limit)         ((u16)((sx) + (pad)) < (limit))
+#define DECOMP_WS_SCENE_CULL_X(sx)                       (((u32)((sx) + 0x3C) & HALF_MASK) >= 0x1B9)
 #define DECOMP_WS_SPRITE_CULL(actor, sx, sy)                            \
     do {                                                                \
         if ((u16)((sx) + 0x40) > 0x1C0 || (u16)((sy) + 0x40) > 0x170) { \
@@ -73,6 +76,31 @@ static inline s32 DecompWs_RingInset(s32 inset, s32 margin) {
 
 #define DECOMP_WS_RING_INSET(inset) DecompWs_RingInset((inset), DECOMP_WS_MAX_MARGIN())
 #endif
+
+/* The world map skips two fewer record columns on either side of the terrain ring. */
+static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 retail, int world, s32 columns) {
+    s32 column = index + offset;
+    if (world) {
+        retail = retail < 2 ? 0 : retail - 2;
+    }
+    return column < retail || column >= columns - retail;
+}
+
+#define DECOMP_WS_EXPAND_RING(inset) ((inset) = DECOMP_WS_RING_INSET(inset))
+
+/* Plumes use no record payload. Pass a null payload only to that handler in the extra columns,
+ * so drawing them never consumes the eight rolls used by a retail plume. */
+#define DECOMP_WS_DRAW_RECORD(data, x, y, index, offset)                                                               \
+    do {                                                                                                               \
+        CellDrawCallback draw_ = g_AreaCellDrawHandlers[(data)[3]];                                                    \
+        int margin_ = draw_ == func_801569B8 &&                                                                        \
+                      DecompWs_MarginRecord((index), (offset), D_80149341,                                             \
+                                            g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP, AREA_CELL_GRID_COLS); \
+        draw_(margin_ ? NULL : (data), (x), (y));                                                                      \
+    } while (0)
+
+#define DECOMP_WS_PLUME_JITTER(data, x, y, layer)                                                             \
+    ((data) ? RANDOM_MASK(3) : (s32)((g_FrameCount / 2 + (layer) * 3 + (u32)(x) / 128 + (u32)(y) / 128) & 3))
 
 static inline int DecompWs_OutsideX(s32 x, s32 pad_l, s32 pad_r, s32 left, s32 right) {
     return x < left - pad_l || x > right + pad_r;

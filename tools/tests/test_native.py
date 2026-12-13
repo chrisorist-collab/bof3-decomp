@@ -712,6 +712,15 @@ int main(void) {
     assert(DECOMP_WS_RING_INSET(4) == 1);
     assert(left_calls == 1 && right_calls == 1);
     assert(DECOMP_WS_RING_INSET(1) == 0);
+    /* Both extra flanks skip the gameplay RNG. The original columns still consume it. */
+    for (x = 0; x < 26; ++x) {
+        assert(DecompWs_MarginRecord(x, 1, 4, 0, 28) == (x < 3 || x >= 23));
+        assert(!DecompWs_MarginRecord(x, 1, 1, 0, 28));
+    }
+    for (x = 0; x < 28; ++x) {
+        assert(DecompWs_MarginRecord(x, 0, 4, 1, 28) == (x < 2 || x >= 26));
+        assert(!DecompWs_MarginRecord(x, 0, 1, 1, 28));
+    }
     left_calls = right_calls = 0;
     assert(!DECOMP_WS_CELL_CULL_X(-137));
     assert(left_calls == 1 && right_calls == 1);

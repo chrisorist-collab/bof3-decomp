@@ -406,7 +406,7 @@ MATCH void Area_CellDrawLayer(s32 layer) {
     row  = g_AreaMap.grid_row + next;
     row  = (row >= AREA_CELL_GRID_ROWS) ? (row - AREA_CELL_GRID_ROWS) : row;
 
-    col_offset = D_80149341;
+    col_offset = DECOMP_WS_RING_INSET(D_80149341);
     if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         col_offset = (col_offset < 2) ? 0 : col_offset - 2;
     }
@@ -430,7 +430,7 @@ MATCH void Area_CellDrawLayer(s32 layer) {
                 cell_x = (header >> 8) & BYTE_MASK;
                 cell_y = header & BYTE_MASK;
                 while (record != end) {
-                    g_AreaCellDrawHandlers[record[3]](record, cell_x, cell_y);
+                    DECOMP_WS_DRAW_RECORD(record, cell_x, cell_y, index, col_offset);
                     record += record[2] * 4;
                 }
             }
@@ -804,7 +804,7 @@ MATCH void func_801569B8(u8* record, s32 cell_x, s32 cell_y) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        jitter = RANDOM_MASK(3);
+        jitter = DECOMP_WS_PLUME_JITTER(record, cell_x, cell_y, i);
         swing  = abs(16 - (s32)((g_FrameCount & 0x1FFF) >> 8));
         step   = i * 32;
         step += 32;
