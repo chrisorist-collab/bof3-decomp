@@ -22,7 +22,7 @@ A layout row must not keep an address name its symbol has left. A ``c`` row fail
 defines no C body under the row name and ``config/symbols/<image>.toml`` names its address; a ``bin``,
 ``.data`` or ``data`` row fails when its address has a named non-alias data symbol. ``--diff``
 checks the images whose layout or symbol table the change touches; without it, every image.
-``tools/symbol.py rename`` moves the row and the unit file.
+``tools/build/symbol.py rename`` moves the row and the unit file.
 
 A function takes the tag of the module it is linked in. ``config/naming_tags.toml`` lists each
 folder's allowed tags; a function defined in a folder under that config whose prefix is not one of
@@ -31,7 +31,7 @@ that folder's tags fails (``Camera_Update`` in ``field/camera`` passes, ``Party_
 
 A change that names a ``func_<ADDR>`` keeps ``/* func_<ADDR> */`` above the named definition and each
 declaration in the files it renames, and gives the address a row in its ``config/symbols/<image>.toml``;
-``tools/symbol.py rename`` does both.
+``tools/build/symbol.py rename`` does both.
 
 Usage: python3 tools/checks/names.py [--write]    (--write rewrites the baseline from the tree)
 """
@@ -687,7 +687,7 @@ def lost_breadcrumbs(ref: str) -> list[str]:
             )
         if definition and new not in rows:
             messages.append(
-                f"{path}: {new} has no row in config/symbols/<image>.toml; tools/symbol.py rename writes it"
+                f"{path}: {new} has no row in config/symbols/<image>.toml; tools/build/symbol.py rename writes it"
             )
     return messages
 
@@ -714,7 +714,7 @@ def check_diff(ref: str, *, run_tags: bool = True) -> int:
 def write_baseline(now: set[str]) -> int:
     """Rewrite the baseline file with the current entries."""
     lines = [
-        "# Identifiers that still carry an address (file, name). check_names.py only lets this shrink.\n"
+        "# Identifiers that still carry an address (file, name). tools/checks/names.py only lets this shrink.\n"
     ]
     for entry in sorted(now):
         path, name = entry.split("\t", 1)

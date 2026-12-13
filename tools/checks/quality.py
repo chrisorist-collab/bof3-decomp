@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Count readability debt in the C under ``src/`` and gate it on the files a change touches.
 
-    tools/quality.py                  one row per image directory, then the total
+    tools/checks/quality.py                  one row per image directory, then the total
     tools/checks/quality.py --ledger  workaround counts by subsystem (--queue for files)
-    tools/quality.py --queue [-n 30]  files worst first, with the score and the metrics
-    tools/quality.py --diff BASE      compare BASE with ``--to`` (default HEAD); exit 1 when a
+    tools/checks/quality.py --queue [-n 30]  files worst first, with the score and the metrics
+    tools/checks/quality.py --diff BASE      compare BASE with ``--to`` (default HEAD); exit 1 when a
                                       touched file got worse in a gated metric
-    tools/quality.py --markdown       write docs/subsystems.md with a fresh debt table to build/subsystems.md
-    tools/quality.py --markdown --update   rewrite the table of docs/subsystems.md itself (the scheduled action)
+    tools/checks/quality.py --markdown       write docs/subsystems.md with a fresh debt table to build/subsystems.md
+    tools/checks/quality.py --markdown --update   rewrite the table of docs/subsystems.md itself (the scheduled action)
 
 Metrics, counted inside ``MATCH`` function bodies unless noted:
 
@@ -116,7 +116,7 @@ SUBSYSTEMS = (
     ("Title", "src/overlays/title"),
 )
 SUBSYSTEMS_DOC = ROOT / "docs" / "subsystems.md"
-TABLE_BEGIN = "<!-- quality:begin (tools/quality.py --markdown) -->"
+TABLE_BEGIN = "<!-- quality:begin (tools/checks/quality.py --markdown) -->"
 TABLE_END = "<!-- quality:end -->"
 WEIGHT = {
     "addr": 1,

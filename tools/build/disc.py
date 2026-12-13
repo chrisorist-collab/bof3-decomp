@@ -7,7 +7,7 @@
   disc.py rebuild    patch a copy of the disc with the packed archives and the executables, check it
 
 The manifest lists the version, the CUE sheet, both tracks and every ISO 9660 file with its
-size and hashes. ``tools/setup.py`` runs the same checks and names each file that differs.
+size and hashes. ``tools/build/setup.py`` runs the same checks and names each file that differs.
 """
 
 from __future__ import annotations

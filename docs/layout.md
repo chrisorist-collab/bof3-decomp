@@ -70,7 +70,7 @@ reader identifies their format and role.
 ## Symbols and the link
 
 Each named symbol has one row in `config/symbols/<image>.toml` (address-ordered; keys: `addr`,
-optional `type`, `size`, `source`, `alias = true` for link-only aliases). `tools/link_symbols.py`
+optional `type`, `size`, `source`, `alias = true` for link-only aliases). `tools/build/link_symbols.py`
 emits `PROVIDE(NAME = 0xADDR);` for undefined symbols (visible from the image's own table, resident
 tables in `config/link.toml`, and `symbol_owners` in `splat.yaml`, except `exe/logo` which is
 isolated) and `ASSERT(NAME == 0xADDR, ...)` for every defined symbol to prove placement at link time.

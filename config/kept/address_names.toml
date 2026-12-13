@@ -1,4 +1,4 @@
-# Identifiers that still carry an address (file, name). check_names.py only lets this shrink.
+# Identifiers that still carry an address (file, name). tools/checks/names.py only lets this shrink.
 
 [[kept]]
 file = "include/battle/functions.h"

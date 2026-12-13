@@ -14,7 +14,7 @@ def put_symbols(root: Path, text: str) -> None:
 
 
 def main(root: Path, argv: list[str]) -> int:
-    """Run `tools/symbol.py` on the tree at `root`."""
+    """Run `tools/build/symbol.py` on the tree at `root`."""
     from build import symbol
 
     return symbol.main(argv, symbol.Context(root))

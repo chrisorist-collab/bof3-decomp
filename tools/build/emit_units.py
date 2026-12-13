@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the C sources of every image from the committed Splat layouts, with no disc.
 
-Usage: tools/emit_units.py [--output FILE]
+Usage: tools/build/emit_units.py [--output FILE]
 
 One tab-separated row per source, sorted: ``IMAGE SOURCE ASM_DIR``. A source is a row of its
 image's layout that has a ``.c`` file under ``src/``; ``ASM_DIR`` is what the build passes as

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Write the link script that gives one image's undefined names their addresses.
 
-Usage: tools/link_symbols.py --root ROOT --build-dir DIR --target ID --output FILE
-       tools/link_symbols.py ... --partial OBJECT
-       tools/link_symbols.py --root ROOT --build-dir DIR --all TARGET...
-       tools/link_symbols.py --root ROOT --target ID --explain MAP
+Usage: tools/build/link_symbols.py --root ROOT --build-dir DIR --target ID --output FILE
+       tools/build/link_symbols.py ... --partial OBJECT
+       tools/build/link_symbols.py --root ROOT --build-dir DIR --all TARGET...
+       tools/build/link_symbols.py --root ROOT --target ID --explain MAP
 
 ``--partial`` resolves one object for ``tools/match.sh``: a name with no address is left to the
 partial link, which reports it.

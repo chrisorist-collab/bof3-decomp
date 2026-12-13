@@ -6,7 +6,7 @@
  * listed once per archive, the same lines repeated.
  * The TAG is 2-4 words that describe the message; the text itself is never tracked (extract it
  * with `bof3 assets extract --only text`). One section per archive, one comment line each;
- * tools/message_ids.py checks this file and seeds untagged lines.
+ * tools/build/message_ids.py checks this file and seeds untagged lines.
  * The commu, shop, start and plchar modules and the Fairy_* answer headers read the faerie village
  * bank, listed as AREA175. A scena or boss module has no bank of its own: its SCENAnn or BOSSnnn
  * section numbers the ids of the bank of the area that hosts the scene or fight. */

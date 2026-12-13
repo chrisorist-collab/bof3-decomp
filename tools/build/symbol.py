@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Rename a symbol everywhere it lives, or fill the type and size of data rows.
 
-tools/symbol.py rename OLD NEW [--image IMAGE...] [--local | --scope PATH...] [--source TEXT]
+tools/build/symbol.py rename OLD NEW [--image IMAGE...] [--local | --scope PATH...] [--source TEXT]
                        [--type T] [--size N] [--dry-run]
-tools/symbol.py sizes [--write] [--clang CLANG] [--report FILE]
+tools/build/symbol.py sizes [--write] [--clang CLANG] [--report FILE]
 """
 
 from __future__ import annotations

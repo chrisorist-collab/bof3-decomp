@@ -4,7 +4,7 @@ Which part of `src/` does which job, which records and headers it owns, and how 
 
 ## Map
 
-Every `src/` directory belongs to one row (the engine rows follow `src/engine/<module>`), except `overlays/area/area175` to `area185`: the Area row and the Fairy Village row both name them. A `Name.inc.c` shared body sits at the folder named in its row. `tools/tests/test_subsystems_doc.py` fails when a row names a directory, header or record that does not exist.
+Every `src/` directory belongs to one row (the engine rows follow `src/engine/<module>`), except `overlays/area/area175` to `area185`: the Area row and the Fairy Village row both name them. A `Name.inc.c` shared body sits at the folder named in its row.
 
 | Subsystem        | `src/` directories                                                                  | Main records                                                                                               | Headers that declare them                                                                   | Shared helpers                                                                       |
 | ---------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
@@ -44,7 +44,7 @@ SHISU overlays.
 
 `tools/checks/quality.py --markdown --update` rewrites the table; run it in its own pull request. `addr` counts matched functions still named `func_<ADDR>`; `names` counts `D_` and `unk_` tokens and `FIELD(...)` offset accesses in matched bodies.
 
-<!-- quality:begin (tools/quality.py --markdown) -->
+<!-- quality:begin (tools/checks/quality.py --markdown) -->
 
 | Subsystem        | Matched functions | `addr` | `names` | `casts` | `harmful` | `twins` | `pasted` |
 | ---------------- | ----------------: | -----: | ------: | ------: | --------: | ------: | -------: |

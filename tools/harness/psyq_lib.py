@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Split a Psy-Q ``.LIB`` archive into its LNK object members.
 
-    tools/psyq_lib.py LIB OUTDIR
+    tools/harness/psyq_lib.py LIB OUTDIR
 
 Writes ``OUTDIR/<member>.obj`` (lower case). A name repeated in the archive gets
 ``_2``, ``_3`` ... in order. No other tool reads this archive format.

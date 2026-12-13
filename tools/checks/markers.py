@@ -17,7 +17,7 @@ confuse it. A definition is a top-level ``{`` that follows a parameter list. Bot
 ``#if`` count, since each defines the function for one build. A marker on anything that is not
 a definition (for example ``MATCH INCLUDE_ASM(f);``) fails as well.
 
-Usage: python3 tools/check_markers.py [FILE...]    (default: every tracked src/**/*.c and *.h)
+Usage: python3 tools/checks/markers.py [FILE...]    (default: every tracked src/**/*.c and *.h)
 """
 
 from __future__ import annotations
@@ -333,7 +333,7 @@ def main(argv: list[str]) -> int:
         return 0
     if argv and argv[0] == "--diff":
         if len(argv) != 2:
-            print("usage: python3 tools/check_markers.py --diff REF", file=sys.stderr)
+            print("usage: python3 tools/checks/markers.py --diff REF", file=sys.stderr)
             return 2
         bad = 1 if marker_problems(tracked_sources(), whole_tree=True) else 0
         for path, line, text in added_lines(argv[1]):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Describe every image from the committed configuration alone, with no disc and no compiler.
 
-Usage: tools/emit_images.py [--output-dir DIR]
+Usage: tools/build/emit_images.py [--output-dir DIR]
 
 Writes one C header per image, ``<DIR>/<image with + for />.image.h``, made of X-macro rows a
 consumer defines before it includes the file:
@@ -13,7 +13,7 @@ consumer defines before it includes the file:
 
 A function starts at a ``func_<ADDR>`` name its source spells, at a ``func`` row of
 ``config/symbols``, or at an ``asm`` row of the layout; it ends where the next function or layout
-row starts. The rows equal the symbols of the linked image (tools/tests/test_emit_images.py).
+row starts. The rows equal the symbols of the linked image.
 """
 
 from __future__ import annotations

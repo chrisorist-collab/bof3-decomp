@@ -1,5 +1,5 @@
 #!/bin/sh
-# Reject tracked retail media, files over 1 MiB (config/symbols/<image>.toml, the append-only tables: 4 MiB), relative includes or imports, relative splat rows, old-style (K&R) definitions, and what check_sources.py rejects: struct members of enum type, prototypes that differ from their definition, sources no image layout compiles. Needs no build inputs.
+# Reject tracked retail media, files over 1 MiB (config/symbols/<image>.toml, the append-only tables: 4 MiB), relative includes or imports, relative splat rows, old-style (K&R) definitions, and what tools/checks/sources.py rejects: struct members of enum type, prototypes that differ from their definition, sources no image layout compiles. Needs no build inputs.
 set -eu
 case "${1:-}" in
 -h | --help) sed -n '2,2p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;

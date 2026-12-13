@@ -33,5 +33,5 @@ An archive with another hash can still be right: the track hashes decide. Unpack
 `inputs/external/`.
 
 `tools/setup.sh` checks both track files before it extracts, then every extracted file and every
-code image, and names each one that differs. Check again at any time with `tools/disc.py verify`
+code image, and names each one that differs. Check again at any time with `tools/build/disc.py verify`
 ([disc manifest](../docs/toolchain.md#disc-manifest)).

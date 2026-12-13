@@ -13,9 +13,9 @@ The address of a name is its non-alias row in the image tables of `config/symbol
 the file. A breadcrumb is right when its addresses are exactly those rows. A definition whose rows
 cannot be found is listed as `norow` and not failed.
 
-Usage: tools/check_crumbs.py
-       tools/check_crumbs.py --tsv PATH   write every definition, its images, addresses and state
-       tools/check_crumbs.py --fix        write the missing and stale breadcrumbs
+Usage: tools/checks/crumbs.py
+       tools/checks/crumbs.py --tsv PATH   write every definition, its images, addresses and state
+       tools/checks/crumbs.py --fix        write the missing and stale breadcrumbs
 """
 
 from __future__ import annotations
@@ -489,7 +489,7 @@ def judge(items: list[Item]) -> list[str]:
         if i.state in ("missing", "stale"):
             problems.append(
                 f"{i.stmt.file}:{i.stmt.line}: {i.state} breadcrumb for {i.stmt.name} "
-                f"(row: {', '.join(f'{a:08X}' for a in sorted(i.want))}); run tools/check_crumbs.py --fix"
+                f"(row: {', '.join(f'{a:08X}' for a in sorted(i.want))}); run tools/checks/crumbs.py --fix"
             )
     return problems
 

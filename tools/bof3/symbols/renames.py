@@ -1,4 +1,4 @@
-"""`Renamed: <old> -> <new>` commit-message lines, which `check_kept.py` and `check_tree.sh` accept as a rename.
+"""`Renamed: <old> -> <new>` commit-message lines, which `tools/checks/kept.py` and `check_tree.sh` accept as a rename.
 
 python3 -m bof3.source.renames BASE < DIFF   (from tools/) the diff with each removed line's old names renamed
 """

@@ -12,7 +12,7 @@ REPO = TOOLS.parent
 STUB = "#!/bin/sh\nexit 0\n"
 SUBSYSTEMS = (
     "# Subsystems\n\n"
-    "<!-- quality:begin (tools/quality.py --markdown) -->\n"
+    "<!-- quality:begin (tools/checks/quality.py --markdown) -->\n"
     "<!-- quality:end -->\n"
 )
 TYPED = "typedef struct Unit { int x; } Unit;\nextern Unit *g_Thing;\n"

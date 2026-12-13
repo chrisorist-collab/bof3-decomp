@@ -7,7 +7,7 @@ whose `source` names the member that holds it now. The check compares (target, a
 so renames, retypes and moved rows pass; only a vanished address fails. REF is reduced to its
 merge base with HEAD, so rows that landed on REF after the branch point are not counted as lost.
 
-Usage: python3 tools/check_addrs.py REF [HEAD]
+Usage: python3 tools/checks/addrs.py REF [HEAD]
 """
 
 import sys
