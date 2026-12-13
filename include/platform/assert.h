@@ -24,7 +24,7 @@
 #define DECOMP_STATIC_ASSERT(name, condition) typedef char DECOMP_JOIN(static_assertion_, name)[(condition) ? 1 : -1]
 #endif
 
-#if DECOMP_PSX_ABI
+#if PSX_ABI
 #define ASSERT_SIZE(type, expected_size)     DECOMP_STATIC_ASSERT(type, sizeof(type) == (expected_size))
 #define ASSERT_PSX_SIZE(type, expected_size) DECOMP_STATIC_ASSERT(type, sizeof(type) == (expected_size))
 #define PSX_SIZEOF(type)                     sizeof(type)

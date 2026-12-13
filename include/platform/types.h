@@ -6,7 +6,7 @@
 #include "platform/attributes.h"
 #include "platform/assert.h"
 
-#if DECOMP_PSX_ABI
+#if PSX_ABI
 /* PsyQ has no boolean type; the game returns flags as an int. */
 #if !defined(__cplusplus) && !defined(__bool_true_false_are_defined) && !defined(bool)
 enum {

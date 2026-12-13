@@ -1,7 +1,7 @@
 #ifndef SYS_STR_H
 #define SYS_STR_H
 
-#include "types.h"
+#include "platform/types.h"
 
 /* STR streaming sector geometry: an XA subheader, the payload and its EDC,
  * plus the outer header of a raw 2352-byte CD sector. The logo player's STR

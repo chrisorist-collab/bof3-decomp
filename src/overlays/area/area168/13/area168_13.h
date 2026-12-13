@@ -5,7 +5,6 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world04.h"
-#include <memory.h>
 
 /* Message ids of the card-key door: its ID check result. */
 enum {

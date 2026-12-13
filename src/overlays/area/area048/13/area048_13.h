@@ -5,7 +5,6 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world01.h"
-#include <memory.h>
 
 /* The disc's colour rows: one byte table per channel, indexed by the work record's byte 6. */
 extern u8       D_801F4D5D[];

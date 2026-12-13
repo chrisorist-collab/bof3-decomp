@@ -6,7 +6,6 @@
  * file. */
 
 #include "overlays/area/worlds/world00.h"
-#include <stdio.h>
 
 /* The fishing shop messages: indexes into the message table the pond loads at
  * AREA_MESSAGE_TABLE (the AREA030, AREA089 and AREA129 payload). */

@@ -1,7 +1,7 @@
 #ifndef AUDIO_SEP_H
 #define AUDIO_SEP_H
 
-#include "types.h"
+#include "platform/types.h"
 
 /* A SEP sequence package (EMI entry type 10): a file header, then per sequence
  * a header and its event data. libsnd's SsSepOpen reads the package through

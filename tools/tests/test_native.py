@@ -160,9 +160,9 @@ def test_the_host_sdk_spells_the_ps1_long_as_32_bits_and_keeps_tag_cells() -> No
         '#define gte_ldv0( r0 ) __asm__ volatile ( \\\n\t"lwc2 $0, 0(%0)" : : "r"(r0))\n'
         '#define gte_rtps() __asm__ volatile ( "nop" )\n'
     )
-    assert "psx_long_t vx; psx_ulong_t mask;" in text
+    assert "int32_t vx; uint32_t mask;" in text
     assert "O_TAG tag;" in text
-    assert "extern psx_long_t RotTransPers(SVECTOR *v0, psx_long_t *sxy);" in text
+    assert "extern int32_t RotTransPers(SVECTOR *v0, int32_t *sxy);" in text
     assert "#define gte_ldv0( r0 ) ((void)(r0))" in text
     assert "#define gte_rtps() ((void)0)" in text
     assert "__asm__" not in text
@@ -439,14 +439,13 @@ def test_state_regions_reset_data_and_bss_and_expose_pointer_spans(tmp_path) -> 
 
 
 def test_no_host_sdk_excludes_engine_sdk_units() -> None:
-    from build.native import SDK_UNIT_PREFIX, native_unit_rows
+    from build.native import SDK_UNIT_PREFIX, native_unit_rows, stub_text, unit_rows
 
     root = repo_layout().root
     with_sdk = [src for _, src, _ in native_unit_rows(root, host_sdk=True)]
     without_sdk = [src for _, src, _ in native_unit_rows(root, host_sdk=False)]
     sdk_units = sorted(s for s in with_sdk if s.startswith(SDK_UNIT_PREFIX))
     assert sdk_units == [
-        "src/engine/sdk/SpuGetKeyStatus.c",
         "src/engine/sdk/SpuInit.c",
         "src/engine/sdk/SsSetAutoKeyOffMode.c",
         "src/engine/sdk/SsUtAutoPan.c",
@@ -454,6 +453,12 @@ def test_no_host_sdk_excludes_engine_sdk_units() -> None:
         "src/engine/sdk/SsUtReverbOff.c",
         "src/engine/sdk/stup2.c",
     ]
+    hardware = SDK_UNIT_PREFIX + "SpuGetKeyStatus.c"
+    assert hardware in {src for _, src, _ in unit_rows(root)}
+    assert hardware not in with_sdk
+    stub = stub_text(root, ["exe/slus_004_22"])
+    assert "int SpuGetKeyStatus(unsigned int voices)" in stub
+    assert "void SpuGetKeyStatus" not in stub
     assert not any(s.startswith(SDK_UNIT_PREFIX) for s in without_sdk)
     assert len(with_sdk) - len(without_sdk) == len(sdk_units)
 
@@ -686,7 +691,10 @@ def test_clang_searches_the_unit_directory_from_the_source_manifest(tmp_path) ->
     headers = tmp_path / "headers"
     headers.mkdir()
     (headers / "unit_private.h").write_text("int value;\n")
-    (native / "unit.c").write_text('#include "unit_private.h"\n')
+    (native / "clang.rsp").write_text("-DTARGET_PSX=0\n")
+    (native / "unit.c").write_text(
+        '#include "unit_private.h"\nint target = TARGET_PSX;\n'
+    )
     (native / "sources.tsv").write_text(f"unit.c\t{headers}\timage\n")
     assert main(["native_clang.py", str(tmp_path)]) == 0
 

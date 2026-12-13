@@ -18,7 +18,6 @@
 #include "scenario/effect.h"
 #include "scenario/runtime.h"
 #include "common/facing.h"
-#include <strings.h>
 
 FAKE_ALIAS_DECL(s8 D_801448EA[1]);
 /* The game state the overlay tests. */

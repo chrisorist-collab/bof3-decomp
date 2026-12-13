@@ -155,7 +155,7 @@ if(HAVE_COMPILER)
 
   # The flags `check-plain` compiles with: the C flags without TARGET_PSX=1 and without the
   # assembler ones, which carry the source root.
-  string(JOIN " " PLAIN_FLAGS_STR ${CPP_INCLUDES} ${CC_TARGET} ${CC_OPT})
+  string(JOIN " " PLAIN_FLAGS_STR -DPSX_ABI=1 ${CPP_INCLUDES} ${CC_TARGET} ${CC_OPT})
   file(WRITE "${BLD}/plain-flags.txt" "${PLAIN_FLAGS_STR}\n")
 
   # The project C flags for one-off compiles and decomp.me.

@@ -101,8 +101,13 @@ def write_exe(path: Path, text: str) -> None:
     path.chmod(0o755)
 
 
-def run(repo: Path) -> subprocess.CompletedProcess:
-    env = dict(os.environ, PATH=f"{repo / 'fakebin'}:{os.environ['PATH']}")
+def run(repo: Path, **options: str) -> subprocess.CompletedProcess:
+    env = dict(
+        os.environ,
+        **options,
+        BUILD_DIR="build/cmake",
+        PATH=f"{repo / 'fakebin'}:{os.environ['PATH']}",
+    )
     return subprocess.run(
         ["sh", "tools/match.sh", f"{TARGET}@0x{ADDRESS}"],
         cwd=repo,
@@ -168,25 +173,9 @@ def rodata_repo(tmp_path: Path) -> Path:
     return repo
 
 
-def run_with(repo: Path, reloc_target: str) -> subprocess.CompletedProcess:
-    env = dict(
-        os.environ,
-        PATH=f"{repo / 'fakebin'}:{os.environ['PATH']}",
-        RELOC_TARGET=reloc_target,
-    )
-    return subprocess.run(
-        ["sh", "tools/match.sh", f"{TARGET}@0x{ADDRESS}"],
-        cwd=repo,
-        env=env,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-
-
 def test_the_units_own_rodata_links_at_its_retail_address(tmp_path: Path) -> None:
     repo = rodata_repo(tmp_path)
-    result = run_with(repo, ".rodata")
+    result = run(repo, RELOC_TARGET=".rodata")
     assert result.returncode == 0, result.stderr
     assert (
         ".rodata 0x80000040 (NOLOAD) : SUBALIGN(4)"
@@ -196,7 +185,7 @@ def test_the_units_own_rodata_links_at_its_retail_address(tmp_path: Path) -> Non
 
 def test_the_units_own_data_links_at_its_row_or_is_not_covered(tmp_path: Path) -> None:
     repo = rodata_repo(tmp_path)
-    result = run_with(repo, ".data")
+    result = run(repo, RELOC_TARGET=".data")
     assert result.returncode == 2
     assert "not covered" in result.stderr
 
@@ -206,7 +195,7 @@ def test_the_units_own_data_links_at_its_row_or_is_not_covered(tmp_path: Path) -
     (repo / "build" / "ld" / LD_NAME).write_text(
         LINK_SCRIPT + "        src+overlays+test+test+00+C.c.o(.data);\n"
     )
-    result = run_with(repo, ".data")
+    result = run(repo, RELOC_TARGET=".data")
     assert result.returncode == 0, result.stderr
     assert (
         ".data 0x800000C0 (NOLOAD) : SUBALIGN(4)"
@@ -235,7 +224,7 @@ def test_a_qualified_row_matches_its_unit(tmp_path: Path) -> None:
     (repo / "config" / TARGET / "splat.yaml").write_text(
         SPLAT.replace(".rodata, C]", ".rodata, engine/area/map/C]")
     )
-    result = run_with(repo, ".rodata")
+    result = run(repo, RELOC_TARGET=".rodata")
     assert result.returncode == 0, result.stderr
     assert (
         ".rodata 0x80000040 (NOLOAD) : SUBALIGN(4)"
@@ -247,7 +236,7 @@ def test_a_bare_row_does_not_match_a_same_basename_in_another_folder(
     tmp_path: Path,
 ) -> None:
     repo = qualified_repo(tmp_path)
-    result = run_with(repo, ".rodata")
+    result = run(repo, RELOC_TARGET=".rodata")
     assert result.returncode == 0, result.stderr
     text = (repo / "linkscript.ld").read_text()
     assert ".rodata 0x10 (NOLOAD)" in text
@@ -260,6 +249,6 @@ def test_duplicate_qualified_rows_are_rejected(tmp_path: Path) -> None:
         SPLAT.replace(".rodata, C]", ".rodata, engine/area/map/C]")
         + "      - [0x80, .rodata, engine/area/map/C]\n"
     )
-    result = run_with(repo, ".rodata")
+    result = run(repo, RELOC_TARGET=".rodata")
     assert result.returncode == 2
     assert "several .rodata rows" in result.stderr

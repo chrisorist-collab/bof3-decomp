@@ -1,7 +1,7 @@
 #ifndef SYS_EMI_H
 #define SYS_EMI_H
 
-#include "types.h"
+#include "platform/types.h"
 
 /* The EMI container: a sector-aligned archive with a header, a 16-byte TOC row
  * per entry, and one payload per entry. A TOC row's type says what the payload

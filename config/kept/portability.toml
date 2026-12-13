@@ -7,12 +7,6 @@ count = 1
 reason = "Enable the retail defect guards by default outside matching builds while respecting an explicit AVOID_UB setting."
 
 [[kept]]
-file = "src/engine/sys/boot/boot.c"
-kind = "address"
-count = 2
-reason = "boot loader load address and thread stacks held in integers"
-
-[[kept]]
 file = "src/engine/party/party/party_field_walk.c"
 kind = "avoid-ub"
 count = 1

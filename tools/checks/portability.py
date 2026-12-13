@@ -23,13 +23,12 @@ if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
 
 import re
-import sys
 import tomllib
 from collections import Counter
 
 from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
-from harness.cparse import avoid_ub_guards
+from harness.cparse import avoid_ub_guards, mask
 
 KEPT = "config/kept/portability.toml"
 SEAM_PREFIXES = (
@@ -39,19 +38,18 @@ SEAM_PREFIXES = (
     "include/psx/",
 )
 SEAMS = {"include/types.h"}
-MEMORY_SEAM = ("include/psx/",)
-CONDITIONAL = re.compile(r"^\s*#\s*(?:if|ifdef|ifndef|elif)\b(.*)")
+CONDITIONAL = re.compile(r"^\s*#\s*(?:if|ifdef|ifndef|elif|elifdef|elifndef)\b(.*)")
 PLATFORM = re.compile(
-    r"\b(?:TARGET_PSX|MATCHING|NON_MATCHING|BOF3_PORT|M2CTX|PORT_\w+|__GNUC__|__clang__|_MSC_VER|__STDC__|"
+    r"\b(?:TARGET_PSX|PSX_ABI|DECOMP_\w+|MATCHING|NON_MATCHING|BOF3_PORT|M2CTX|PORT_\w+|__GNUC__|__clang__|_MSC_VER|__STDC__|"
     r"__STDC_VERSION__|__cplusplus|__linux__|_WIN32|__APPLE__|__mips__|__psx__|__x86_64__|__i386__)\b"
 )
 DIALECT = re.compile(
-    r"__attribute__|__asm__|\basm\s*\(|\bregister\b[^;]*\basm\b|\btypeof\b|__typeof__|\(\{"
+    r"\b\w+\s*\.\.\.|__attribute__|__asm__|__declspec\b|__builtin_\w+|\basm\s*\(|\bregister\b[^;]*\basm\b|\btypeof\b|__typeof__|\(\{"
 )
-ADDRESS = r"0[xX](?:80[01][0-9A-Fa-f]{5}|1F80[0-9A-Fa-f]{4}|BFC[0-9A-Fa-f]{5}|A0[01][0-9A-Fa-f]{5})[uUlL]*\b"
+ADDRESS = r"(?i:0x(?:(?:[8A]0[01]|BFC)[0-9A-F]{5}|1F80[0-9A-F]{4})[UL]*\b)"
 ADDRESS_MACRO = (
-    r"\b(?:SCRATCH_PAD|SP\s*\(|SCENE_TABLE_BASE|RESOURCE_TABLE_BASE|"
-    r"BATTLE_SCRIPT_TABLE|AREA_WORK|AREA_PALETTE_WORK|AREA_PALETTE_ARENA\w*|AREA_PALETTE_UPLOAD_ROW\s*\()"
+    r"\b(?:PSX_ARENA_\w+|SCRATCH_PAD|SP\s*\(|SCENE_TABLE_BASE|RESOURCE_TABLE_BASE|"
+    r"BATTLE_SCRIPT_TABLE|AREA_WORK\b|AREA_PALETTE_WORK|AREA_PALETTE_ARENA\w*|AREA_PALETTE_UPLOAD_ROW\s*\()"
 )
 POINTER_CAST = re.compile(
     r"\(\s*(?:(?:const|volatile|struct|unsigned)\s+)*[A-Za-z_]\w*\s*\*+\s*\)\s*\(?\s*(?:"
@@ -70,17 +68,15 @@ PTR_OFFSET_CAST = re.compile(
     r"(?:[A-Za-z_]\w*\s*\*{2,}|[A-Za-z_]*Callback\s*\*)\s*\)\s*\(\s*&[^;\n]*\+"
 )
 MACROS = re.compile(
-    r"\b(?:MEM_PTR|MEM|HW_REF|SP_PTR|SP_REF|AREA_WORK_AS|KERNEL_RAM|FIELD_PTR|FIELD)\("
+    r"\b(?:MEM_PTR|MEM|HW_REF|SP_PTR|SP_REF|AREA_WORK_AS|KERNEL_RAM|FIELD_PTR|FIELD)[ \t]*\("
 )
 PORT_HOOK = re.compile(r"\bPORT_\w+")
-COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
 
 
-def blank(text: str, pattern: re.Pattern[str]) -> str:
-    """Replace comments and string-free macro arguments with spaces, keeping line numbers."""
-    text = COMMENT.sub(lambda m: re.sub(r"[^\n]", " ", m.group()), text)
+def hide_memory_calls(text: str) -> str:
+    """Hide balanced arguments of memory helpers in already masked C."""
     out, i = [], 0
-    while (m := pattern.search(text, i)) is not None:
+    while (m := MACROS.search(text, i)) is not None:
         j, depth = m.end(), 1
         while j < len(text) and depth:
             depth += (text[j] == "(") - (text[j] == ")")
@@ -97,47 +93,33 @@ def is_seam(path: str) -> bool:
 def scan(path: str, text: str) -> Counter[str]:
     """Count violations per rule in one file."""
     found: Counter[str] = Counter()
-    plain = blank(text, re.compile(r"(?!)"))
-    stripped = blank(text, MACROS)
+    plain = mask(text.replace("\\\n", ""))
     seam = is_seam(path)
-    for line in plain.splitlines():
-        m = CONDITIONAL.match(line)
-        if (
-            m
-            and PLATFORM.search(m.group(1))
-            and (not seam or PORT_HOOK.search(m.group(1)))
-        ):
-            found["conditional"] += 1
     if guards := avoid_ub_guards(text):
         found["avoid-ub"] = guards
-    if not seam:
-        for line in plain.splitlines():
-            if DIALECT.search(re.sub(r'"(?:\\.|[^"\\])*"', '""', line)) or re.search(
-                r'\basm\s*\(\s*"', line
-            ):
-                found["dialect"] += 1
-    if not path.startswith(MEMORY_SEAM) and not seam:
-        for line in stripped.splitlines():
-            if re.match(r"\s*#\s*define\b", line):
-                continue
-            if POINTER_CAST.search(line):
-                found["address"] += 1
-            elif RAW.search(line):
-                found["address"] += 1
-    if not path.startswith(MEMORY_SEAM) and not seam:
-        for line in plain.splitlines():
-            if (
-                re.match(r"\s*#\s*define\b", line)
-                or "ASSERT_SIZE" in line
-                or "ASSERT_PSX_SIZE" in line
-            ):
-                continue
-            if STRIDE_MAGIC.search(line):
-                found["stride-magic"] += 1
-    if not path.startswith(MEMORY_SEAM) and not seam:
-        for line in plain.splitlines():
-            if PTR_OFFSET_CAST.search(line):
-                found["ptr-offset-cast"] += 1
+    visible = plain if seam else hide_memory_calls(plain)
+    for line, outside in zip(plain.splitlines(), visible.splitlines(), strict=True):
+        directive = CONDITIONAL.match(line)
+        if directive:
+            condition = directive.group(1)
+            if PORT_HOOK.search(condition) or (not seam and PLATFORM.search(condition)):
+                found["conditional"] += 1
+        if seam:
+            continue
+        if DIALECT.search(line):
+            found["dialect"] += 1
+        if PTR_OFFSET_CAST.search(line):
+            found["ptr-offset-cast"] += 1
+        if STRIDE_MAGIC.search(line) and not re.match(
+            r"\s*(?:#\s*define\b|ASSERT_(?:PSX_)?SIZE\b)", line
+        ):
+            found["stride-magic"] += 1
+
+        # A cast inside a memory helper still bypasses guest address translation.
+        if POINTER_CAST.search(line) or (
+            RAW.search(outside) and not re.match(r"\s*#\s*define\b", line)
+        ):
+            found["address"] += 1
     return found
 
 

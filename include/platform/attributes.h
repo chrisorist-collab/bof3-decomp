@@ -25,7 +25,7 @@
 
 /* Strict-aliasing exemption for LO/HI width views on modern GCC/Clang hosts;
  * GCC 2.7.2 predates __may_alias__ and uses plain integer types. */
-#if !DECOMP_PSX_ABI && (defined(__GNUC__) || defined(__clang__))
+#if !PSX_ABI && (defined(__GNUC__) || defined(__clang__))
 #define MAY_ALIAS __attribute__((__may_alias__))
 #else
 #define MAY_ALIAS

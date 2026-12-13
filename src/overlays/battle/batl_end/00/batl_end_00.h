@@ -3,7 +3,6 @@
 
 #include "overlays/battle/battle.h"
 #include "menu/save_data.h"
-#include <stdio.h>
 
 /* D_801EEC04 */
 extern const char g_BattleRewardFormat[8];

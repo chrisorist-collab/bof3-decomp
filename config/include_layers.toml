@@ -35,4 +35,4 @@ headers = [
   "include/audio/sep.h",
   "include/audio/vab.h",
 ]
-allowed_includes = ["types.h"]
+allowed_includes = ["platform/types.h"]

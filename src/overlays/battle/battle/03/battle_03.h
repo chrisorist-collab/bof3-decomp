@@ -6,8 +6,6 @@
 #define FAKE_DECL_BGM_TRACKS_NONCONST
 #include "overlays/battle/battle.h"
 #include "menu/save_data.h"
-#include <stdio.h>
-#include <strings.h>
 
 /* retail addresses */
 

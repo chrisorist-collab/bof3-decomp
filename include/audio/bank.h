@@ -1,7 +1,7 @@
 #ifndef AUDIO_BANK_H
 #define AUDIO_BANK_H
 
-#include "types.h"
+#include "platform/types.h"
 
 #define EMI_BANK_RECORD_SIZE 0x14
 

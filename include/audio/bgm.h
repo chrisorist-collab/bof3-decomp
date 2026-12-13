@@ -1,7 +1,7 @@
 #ifndef AUDIO_BGM_H
 #define AUDIO_BGM_H
 
-#include "types.h"
+#include "platform/types.h"
 
 #define BGM_TRACK_COUNT       165
 

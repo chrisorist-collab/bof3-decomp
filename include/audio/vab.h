@@ -12,7 +12,7 @@
  * SsVabOpenHeadWithMode (0x80173CB0) reads the bank, and the seven SE readers
  * index its tone table. */
 
-#include "types.h"
+#include "platform/types.h"
 
 /* The tone slot's fields, with the names the C record and the specs use
  * (@source: wiki:formats/audio#vagatr). The C record is the SDK's

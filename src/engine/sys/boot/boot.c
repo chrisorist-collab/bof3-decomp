@@ -2,6 +2,11 @@
 #include "engine/slus/slus.h"
 #include "hooks/runtime.h"
 
+/* Guest stack addresses stored in the executable header and scheduler. */
+#define SYS_LOGO_STACK        0x801FF000
+#define SYS_THREAD_STACK_BASE 0x801FF400
+#define SYS_THREAD_STACK_SIZE 0x200
+
 static void SYS_UpdateKeyState(void);
 
 static void SYS_ThreadRun(void);
@@ -160,13 +165,13 @@ MATCH static void SYS_ResetDisplayFrame(struct GfxFrame* frame) {
 /* func_8014AEE0 */
 MATCH static void SYS_StartLogo(void) {
     OT_TYPE* ordering_table;
-    u32*     text_addr;
+    u32*     stack_addr;
 
     if (DECOMP_PLAY_LOGO_MOVIE() == 0) {
         SYS_LoadExe(g_LogoExePath);
 
-        text_addr                = &g_LogoHeader.exec.s_addr;
-        *text_addr               = 0x801FF000;
+        stack_addr               = &g_LogoHeader.exec.s_addr;
+        *stack_addr              = SYS_LOGO_STACK;
         g_LogoHeader.exec.s_size = 0;
 
         StopCallback();
@@ -411,12 +416,12 @@ MATCH static void SYS_ThreadInit(void) {
     u8* kernel;
 
     kernel = KERNEL_RAM(0u);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < SYS_THREAD_COUNT; i++) {
         g_SysThreads[i].state                = SYS_THREAD_EMPTY;
         /* Product-then-bias keeps the multiply on the pre-increment counter, as retail does; a (i + 1) * 0xC0 spelling moves it onto the incremented counter. */
         block_offset                         = i * 0xC0 + 0xC0;
         g_SysThreads[i].work                 = MEM_PTR(u8, *(u32*)(kernel + 0x10) + block_offset);
-        g_SysThreads[i].stack                = 0x801FF400 + (i + 1) * 0x200;
+        g_SysThreads[i].stack                = SYS_THREAD_STACK_BASE + (i + 1) * SYS_THREAD_STACK_SIZE;
         *(s32*)(g_SysThreads[i].work + 0x94) = 0x40000404;
     }
 }

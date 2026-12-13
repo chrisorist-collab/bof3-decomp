@@ -22,9 +22,10 @@
 #define BYTE_VALUE_COUNT         256
 
 /* Bit arrays of u32 words, one bit per id: bit `i` is bit `i % 32` of word `i / 32`. */
-#define BIT_ARRAY_WORDS(bits)    ((bits) / 32)
-#define BIT_ARRAY_TEST(words, i) ((words)[(i) >> 5] & BIT((i) & 0x1F))
-#define BIT_ARRAY_SET(words, i)  ((words)[(i) >> 5] |= BIT((i) & 0x1F))
+#define BIT_ARRAY_WORDS(bits)    (((bits) + 31) / 32)
+#define BIT_ARRAY_MASK(i)        (1u << ((i) & 0x1F))
+#define BIT_ARRAY_TEST(words, i) ((words)[(i) >> 5] & BIT_ARRAY_MASK(i))
+#define BIT_ARRAY_SET(words, i)  ((words)[(i) >> 5] |= BIT_ARRAY_MASK(i))
 
 /* The element count of an array declared in scope. */
 #define ARRAY_COUNT(a)           (sizeof(a) / sizeof((a)[0]))

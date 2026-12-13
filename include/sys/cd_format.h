@@ -1,7 +1,7 @@
 #ifndef SYS_CD_FORMAT_H
 #define SYS_CD_FORMAT_H
 
-#include "types.h"
+#include "platform/types.h"
 
 /* The retail disc's file list: 887 u32 start LBAs in ISO record order plus
  * the start LBA of CD audio track 2, held at 0x80182444. A slot id is an

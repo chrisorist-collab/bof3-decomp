@@ -21,6 +21,11 @@
 #endif
 #endif
 
+/* Layout probes use the PS1 ABI without enabling matching assembly. */
+#ifndef PSX_ABI
+#define PSX_ABI TARGET_PSX
+#endif
+
 #ifndef DECOMP_FEATURE_WIDESCREEN
 #define DECOMP_FEATURE_WIDESCREEN 0
 #endif
@@ -31,13 +36,6 @@
 #else
 #define MATCHING TARGET_PSX
 #endif
-#endif
-
-/* 1 when compiling for the 32-bit MIPS PS1 ABI (including GCC 2.7.2 check-plain and mipsel probes). */
-#if TARGET_PSX || defined(__mips__)
-#define DECOMP_PSX_ABI 1
-#else
-#define DECOMP_PSX_ABI 0
 #endif
 
 /* 1 where hand-written MIPS assembly links directly; 0 where the C model builds. */

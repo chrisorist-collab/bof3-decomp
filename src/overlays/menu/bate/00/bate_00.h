@@ -4,7 +4,6 @@
 /* The etc/bate/00 overlay's local declarations. */
 
 #include "shared/etc.h"
-#include <stdio.h>
 
 FAKE_ALIAS_DECL(u8 D_8014835F);
 FAKE_ALIAS_DECL(u8 D_80148361);

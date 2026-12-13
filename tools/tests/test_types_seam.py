@@ -262,3 +262,51 @@ def test_scalar_parts_follow_byte_order_and_keep_storage_offsets(target: str) ->
         check=True,
     ).stdout
     assert "ret i32 1" in ir, ir
+
+
+@pytest.mark.skipif(not _has_tool("gcc"), reason="gcc not installed")
+def test_bit_array_uses_unsigned_masks_and_keeps_partial_words(tmp_path: Path) -> None:
+    code = """
+    #include "common/util.h"
+    _Static_assert(BIT_ARRAY_WORDS(32) == 1, "full word");
+    _Static_assert(BIT_ARRAY_WORDS(33) == 2, "partial word");
+    _Static_assert(BIT_ARRAY_MASK(31) == 0x80000000u, "high bit");
+    _Static_assert(BIT_ARRAY_MASK(32) == 1u, "next word");
+    """
+    proc = _compile(
+        "gcc", "c11", code, extra=["-Werror=shift-overflow=2"], tmp_path=tmp_path
+    )
+    assert proc.returncode == 0, proc.stderr
+
+
+@pytest.mark.skipif(not _has_tool("gcc"), reason="gcc not installed")
+def test_host_text_format_accepts_standard_c_variadic_calls(tmp_path: Path) -> None:
+    code = """
+    #include "platform/runtime.h"
+    void format(unsigned char *buffer, const unsigned char *fmt) {
+        TEXT_FormatLiteral(buffer, fmt);
+        TEXT_Format(buffer, fmt, 1);
+        TEXT_Format(buffer, fmt, 1, 2);
+    }
+    """
+    proc = _compile("gcc", "c11", code, extra=["-pedantic-errors"], tmp_path=tmp_path)
+    assert proc.returncode == 0, proc.stderr
+
+
+@pytest.mark.skipif(not _has_tool("clang"), reason="clang not installed")
+@pytest.mark.parametrize("target", ["mipsel-linux-gnu", "mips64el-linux-gnu"])
+def test_mips_hosts_use_native_widths(target: str, tmp_path: Path) -> None:
+    code = """
+    #include "platform/types.h"
+    _Static_assert(!PSX_ABI, "MIPS host must use the native ABI");
+    _Static_assert(sizeof(s32) == 4, "fixed-width word");
+    _Static_assert(sizeof(uptr) == sizeof(void *), "host pointer");
+    """
+    proc = _compile(
+        "clang",
+        "c11",
+        code,
+        extra=[f"--target={target}", "-ffreestanding", "-nostdlibinc"],
+        tmp_path=tmp_path,
+    )
+    assert proc.returncode == 0, proc.stderr

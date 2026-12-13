@@ -4,7 +4,6 @@
 /* The master and skill menu overlay's local declarations. */
 
 #include "shared/etc.h"
-#include <stdio.h>
 
 #define MASTER_MESSAGE_AT(slot)         ((u8*)AREA_MESSAGE_TABLE + *(u16*)(slot))
 

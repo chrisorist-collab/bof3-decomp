@@ -49,14 +49,33 @@ if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
     list(APPEND _native_sources "${_wrapper}")
     set_property(SOURCE "${_wrapper}" PROPERTY INCLUDE_DIRECTORIES "${_unit_dir}")
   endforeach()
-  set(_native_errors
-    $<$<NOT:$<C_COMPILER_ID:MSVC>>:-funsigned-char -fwrapv -Werror=int-conversion
-      -Werror=incompatible-pointer-types -Werror=return-type -Werror=implicit-function-declaration>
-    $<$<C_COMPILER_ID:GNU>:-Werror=discarded-qualifiers>
-    $<$<C_COMPILER_ID:Clang,AppleClang>:-Werror=incompatible-pointer-types-discards-qualifiers -Werror=return-mismatch>
-    $<$<C_COMPILER_ID:MSVC>:/J>)
+  # Share the game ABI and diagnostics with the standalone Clang check.
+  set(_game_defines TARGET_PSX=0 LANGUAGE_C _LANGUAGE_C)
+  set(_c_flags -funsigned-char -fwrapv -Werror=int-conversion -Werror=incompatible-pointer-types
+    -Werror=return-type -Werror=implicit-function-declaration)
+  set(_clang_flags -Werror=incompatible-pointer-types-discards-qualifiers -Werror=return-mismatch)
+  set(_clang_args ${_game_defines})
+  list(TRANSFORM _clang_args PREPEND "-D")
+  string(JOIN " " _clang_args -std=gnu90 ${_clang_args} ${_c_flags} ${_clang_flags})
+  file(CONFIGURE OUTPUT "${BLD}/native/clang.rsp" CONTENT "@_clang_args@\n" @ONLY)
+
+  function(bof3_decomp_native_object target)
+    add_library(${target} OBJECT EXCLUDE_FROM_ALL ${ARGN})
+    set_target_properties(${target} PROPERTIES C_STANDARD 90 C_EXTENSIONS ON)
+    if(CMAKE_C_COMPILER_ID STREQUAL "MSVC")
+      target_compile_options(${target} PRIVATE /J)
+    else()
+      target_compile_options(${target} PRIVATE ${_c_flags})
+    endif()
+    if(CMAKE_C_COMPILER_ID MATCHES "^(Clang|AppleClang)$")
+      target_compile_options(${target} PRIVATE ${_clang_flags})
+    elseif(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+      target_compile_options(${target} PRIVATE -Werror=discarded-qualifiers)
+    endif()
+  endfunction()
+
   function(bof3_decomp_add_native_game target)
-    add_library(${target} OBJECT EXCLUDE_FROM_ALL ${_native_sources})
+    bof3_decomp_native_object(${target} ${_native_sources})
     target_include_directories(${target} PUBLIC "${ROOT}/src" "${ROOT}/include")
     target_include_directories(${target} PRIVATE "${BLD}/native")
     if(_native_custom_psyq)
@@ -71,8 +90,7 @@ if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
       target_include_directories(${target} SYSTEM PUBLIC "${BLD}/native/psyq")
       target_compile_options(${target} PRIVATE $<$<NOT:$<C_COMPILER_ID:MSVC>>:-g>)
     endif()
-    target_compile_definitions(${target} PUBLIC TARGET_PSX=0 LANGUAGE_C _LANGUAGE_C)
-    target_compile_options(${target} PRIVATE ${_native_errors})
+    target_compile_definitions(${target} PUBLIC ${_game_defines})
     if(BOF3_DECOMP_NATIVE_PRELUDE)
       if(MSVC)
         target_compile_options(${target} PRIVATE "/FI${BOF3_DECOMP_NATIVE_PRELUDE}")
@@ -80,13 +98,8 @@ if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
         target_compile_options(${target} PRIVATE "SHELL:-include \"${BOF3_DECOMP_NATIVE_PRELUDE}\"")
       endif()
     endif()
-    if(BOF3_DECOMP_NATIVE_COMPILE_DEFS)
-      target_compile_definitions(${target} PRIVATE ${BOF3_DECOMP_NATIVE_COMPILE_DEFS})
-    endif()
-    if(BOF3_DECOMP_NATIVE_COMPILE_OPTIONS)
-      target_compile_options(${target} PRIVATE ${BOF3_DECOMP_NATIVE_COMPILE_OPTIONS})
-    endif()
-    set_target_properties(${target} PROPERTIES C_STANDARD 90 C_EXTENSIONS ON)
+    target_compile_definitions(${target} PRIVATE ${BOF3_DECOMP_NATIVE_COMPILE_DEFS})
+    target_compile_options(${target} PRIVATE ${BOF3_DECOMP_NATIVE_COMPILE_OPTIONS})
   endfunction()
   bof3_decomp_add_native_game(native_game)
   if(BOF3_DECOMP_NATIVE_WIDESCREEN)
@@ -94,37 +107,31 @@ if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
     target_compile_definitions(native_game_widescreen PRIVATE DECOMP_FEATURE_WIDESCREEN=1)
   endif()
   # The slot runtime includes only the host C library: the game's include folders shadow <stdio.h>.
-  add_library(native_slots OBJECT EXCLUDE_FROM_ALL "${BLD}/native/slots.c")
+  bof3_decomp_native_object(native_slots "${BLD}/native/slots.c")
   target_include_directories(native_slots PUBLIC "${BLD}/native")
-  target_compile_options(native_slots PRIVATE ${_native_errors})
-  set_target_properties(native_slots PROPERTIES C_STANDARD 90 C_EXTENSIONS ON)
-  add_library(native_stub OBJECT EXCLUDE_FROM_ALL "${BLD}/native/stub_platform.c")
+  bof3_decomp_native_object(native_stub "${BLD}/native/stub_platform.c")
   target_include_directories(native_stub PRIVATE "${BLD}/native")
-  target_compile_options(native_stub PRIVATE ${_native_errors}
-    $<$<NOT:$<C_COMPILER_ID:MSVC>>:-fno-builtin-csqrt>)
-  set_target_properties(native_stub PROPERTIES C_STANDARD 90 C_EXTENSIONS ON)
+  if(NOT CMAKE_C_COMPILER_ID STREQUAL "MSVC")
+    target_compile_options(native_stub PRIVATE -fno-builtin-csqrt)
+  endif()
   add_executable(native EXCLUDE_FROM_ALL)
   set_target_properties(native PROPERTIES OUTPUT_NAME "bof3-native")
   target_link_libraries(native PRIVATE native_game native_slots native_stub)
   file(GENERATE OUTPUT "${BLD}/native/objects.txt" CONTENT "$<JOIN:$<TARGET_OBJECTS:native_game>;$<TARGET_OBJECTS:native_slots>,\n>\n")
   file(GENERATE OUTPUT "${BLD}/native/stub-objects.txt" CONTENT "$<JOIN:$<TARGET_OBJECTS:native_stub>,\n>\n")
+  set(_native_checks "")
   if(NOT _native_custom_psyq AND NOT MSVC)
-    add_custom_target(native-smoke
-      COMMAND $<TARGET_FILE:native>
+    list(APPEND _native_checks
       COMMAND "${DECOMP_PYTHON}" "${TOOLS}/checks/native_pointers.py" $<TARGET_FILE:native>
-      COMMAND "${DECOMP_PYTHON}" "${TOOLS}/checks/native_clang.py" "${BLD}"
-      DEPENDS native
-      WORKING_DIRECTORY "${ROOT}"
-      VERBATIM
-    )
-  else()
-    add_custom_target(native-smoke
-      COMMAND $<TARGET_FILE:native>
-      DEPENDS native
-      WORKING_DIRECTORY "${ROOT}"
-      VERBATIM
-    )
+      COMMAND "${DECOMP_PYTHON}" "${TOOLS}/checks/native_clang.py" "${BLD}")
   endif()
+  add_custom_target(native-smoke
+    COMMAND $<TARGET_FILE:native>
+    ${_native_checks}
+    DEPENDS native
+    WORKING_DIRECTORY "${ROOT}"
+    VERBATIM
+  )
   add_custom_target(native-report
     COMMAND "${DECOMP_PYTHON}" "${TOOLS}/build/native.py" report --build-dir "${BLD}" --nm "${CMAKE_NM}" --cmake "${CMAKE_COMMAND}"
     DEPENDS native_stub

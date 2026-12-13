@@ -4,7 +4,6 @@
 /* The scenario/scena12/00 overlay's local declarations. */
 
 #include "overlays/scenario/scenario.h"
-#include <stdio.h>
 
 FAKE_ALIAS_DECL(u8 D_80146865);
 FAKE_ALIAS_DECL(u8 D_80146866);

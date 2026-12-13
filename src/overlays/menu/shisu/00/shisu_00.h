@@ -4,7 +4,6 @@
 /* The etc/shisu/00 overlay's local declarations. */
 
 #include "shared/etc.h"
-#include <stdio.h>
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 

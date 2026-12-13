@@ -4,7 +4,6 @@
 /* The scenario/scena11/00 overlay's local declarations. */
 
 #include "overlays/scenario/scenario.h"
-#include <strings.h>
 
 FAKE_ALIAS_DECL(s16 D_801492DA);
 /* D_801FAEC0 */

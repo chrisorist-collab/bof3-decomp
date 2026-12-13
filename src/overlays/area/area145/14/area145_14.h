@@ -5,7 +5,6 @@
  * and its data. Only this image includes the file. */
 #include "overlays/area/worlds/world03.h"
 #include "scenario/effect.h"
-#include <memory.h>
 FAKE_ALIAS_DECL(u8 D_80144EF0[]);
 
 /* The actor row table and the per-actor 16-byte turn records. */

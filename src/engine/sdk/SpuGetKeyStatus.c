@@ -1,9 +1,7 @@
 #include "engine/sdk/spu.h"
 #include "match/match.h"
-#include "psx/psyq.h"
+#include "psyq/libspu.h"
 
-/* Native builds supply the SDK entry point through the host platform. */
-#if DECOMP_PSX_ABI
 /* Report key and envelope state for the lowest selected voice, or -1 for no valid voice. */
 /* func_801682E0 */
 MATCH long SpuGetKeyStatus(unsigned long voice_bit) {
@@ -27,4 +25,3 @@ MATCH long SpuGetKeyStatus(unsigned long voice_bit) {
     }
     return envelope ? SPU_OFF_ENV_ON : SPU_OFF;
 }
-#endif

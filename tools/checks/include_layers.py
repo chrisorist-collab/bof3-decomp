@@ -7,7 +7,7 @@ Reads ``config/include_layers.toml`` and checks every header under ``include/``
 1. Every header's top-level unit (folder or top-level file) is assigned a layer
    in ``[layers]``, and every ``#include`` targeting ``include/`` stays within
    the same unit or points to a strictly lower layer.
-2. Every header listed in ``[format].headers`` includes only ``types.h`` (or
+2. Every header listed in ``[format].headers`` includes only the configured primitive headers (or
    another format header) and declares no ``extern`` variables or function
    prototypes.
 
@@ -83,7 +83,7 @@ def check_format_header(
         ):
             problems.append(
                 f"{header.as_posix()}: format header includes {raw!r}; "
-                "only types.h and format headers are allowed"
+                f"only {sorted(allowed_includes)} and format headers are allowed"
             )
     masked = mask(text)
     if EXTERN_RE.search(masked):

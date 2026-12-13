@@ -5,7 +5,6 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world01.h"
-#include <stdio.h>
 
 FAKE_ALIAS_DECL(s32 D_80144ED8);
 /* D_801F2C94 */

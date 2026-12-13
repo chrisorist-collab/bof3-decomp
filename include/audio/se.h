@@ -17,7 +17,7 @@
  * of 4 (904/904 entries). The VAB tone tables the readers index with the
  * record's program and tone live with the executable's data in slus/slus.h. */
 
-#include "types.h"
+#include "platform/types.h"
 
 #define EMI_SE_RECORD_SIZE  0x04
 
