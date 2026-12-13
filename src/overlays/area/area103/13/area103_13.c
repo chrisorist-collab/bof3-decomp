@@ -703,7 +703,7 @@ MATCH void Area_ZubloSceneCopyFrame(s32 frame) {
     index = frame * 2;
     setRECT(&rect, D_801F5A14[index] + 576, D_801F5A15[index] + 256, 32, 64);
     SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, SELF(Actor)->param.value * 48 + 576, 256);
-    GFX_AddPrim(GFX_LAYER_FIELD_SCENE, 24);
+    GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(DR_MOVE));
 }
 
 /* func_801F4F00 */

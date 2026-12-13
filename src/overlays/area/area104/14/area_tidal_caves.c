@@ -383,7 +383,7 @@ MATCH static void func_801F6774(void) {
         triangle->y1 = D_801F6B2C[i][4];
         triangle->y2 = D_801F6B2C[i][5];
         setRGB0(triangle, 0, 0, 0xB8);
-        GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, 0x14);
+        GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_F3));
     }
 
     if ((g_FrameCount & 7) == 0) {

@@ -571,7 +571,7 @@ MATCH static void Area_AngelTowerSpinDrawImage(void) {
             y = screen_y;
         }
         Area_ApplyTileToQuad(tile | ((u32)(y & -8) << 16), prim, 1);
-        GFX_AddPrim(GFX_LAYER_SCENE_BACK, 0x28);
+        GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(POLY_FT4));
         i++;
     } while (i < 4);
 
@@ -864,7 +864,7 @@ MATCH void Area_AngelTowerSkyWhiteOut(void) {
     SetPolyF4(poly);
     setXY4(poly, 0, 0, SCREEN_WIDTH, 0, 0, SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
     setRGB0(poly, 0xFF, 0xFF, 0xFF);
-    GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, 24);
+    GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_F4));
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
     D_8014933A = 1;
     Area_AngelTowerShadePalette(0x80);

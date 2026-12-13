@@ -260,7 +260,7 @@ MATCH static void Scene_Scenario15EllipseDraw(s16 half_width, s16 half_height, u
         setRGB0(prim, shade, shade >> 2, shade >> 2);
         setRGB1(prim, 0, 0, 0);
         setRGB2(prim, 0, 0, 0);
-        GFX_AddPrim(GFX_LAYER_BACKDROP, 0x1C);
+        GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_G3));
         i++;
     } while (i < 0x20);
 }

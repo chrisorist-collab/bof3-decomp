@@ -56,7 +56,7 @@ MATCH void Scene_Scenario15OrbDrawTrail(s32* from, s32* to, u8 intensity) {
         PSX_SET_SEMI_TRANSPARENT(segment);
         setXY0(segment, projected.vx, projected.vy);
         setRGB0(segment, intensity, intensity, 0);
-        GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, 12);
+        GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE_1));
         current.vx += SELF(Actor)->angle.x << 4;
         current.vy += SELF(Actor)->angle.y << 4;
         current.vz += SELF(Actor)->angle.z << 4;

@@ -258,7 +258,7 @@ MATCH void Area_LightColumnCopyFrame(s32 column) {
 
     setRECT(&rect, (column * 8) + 0x1C8, 352, 8, 0x78);
     SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, D_801F5358[COORD_INT(SELF(Actor)->pos.x)] + 0x1C0, 0x160);
-    GFX_AddPrim(GFX_LAYER_FIELD_SCENE, 0x18);
+    GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(DR_MOVE));
 }
 
 /* func_801F3D90 */

@@ -121,7 +121,7 @@ MATCH static void Scene_DrawLightPillar(u8 fade) {
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y),
                     NULL);
         if ((u8)(i - 11) >= 17) {
-            GFX_AddPrim(GFX_LAYER_UI, 12);
+            GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
         }
         prim = GFX_BeginPolyG4(1);
         setXY4(prim, last_inner.vx, last_inner.vy, last_outer.vx, last_outer.vy, inner.vx, inner.vy, outer.vx,
@@ -138,7 +138,7 @@ MATCH static void Scene_DrawLightPillar(u8 fade) {
         setRGB2(prim, color, color, color);
         setRGB3(prim, color, color, color);
         if ((u8)(i - 11) >= 17) {
-            GFX_AddPrim(GFX_LAYER_UI, 36);
+            GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
         }
     }
 }

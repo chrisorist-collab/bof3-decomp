@@ -27,7 +27,7 @@ MATCH static void Area_TorchGaugeDrawBar(s32 width, s32 palette) {
     PSX_SET_NEUTRAL_RGB(prim);
     prim->v2 = prim->v0 + 8;
     prim->v3 = prim->v2;
-    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, 0x28);
+    GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_FT4));
 }
 
 /* func_801F555C (area104/14), func_801F5AA0 (area121/14) */

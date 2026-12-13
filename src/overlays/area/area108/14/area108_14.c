@@ -476,7 +476,7 @@ MATCH static void Area_DrawExpandQuad(s32 step, s32 shade) {
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
                   (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, &flag);
     Area_ApplyTileToQuad(AREA108_QUAD_WORD + ((shade & 0xF8) << 16), prim, 1);
-    GFX_AddPrim(GFX_LAYER_SCENE_BACK, 0x28);
+    GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(POLY_FT4));
 }
 
 /* func_801F4298 */
