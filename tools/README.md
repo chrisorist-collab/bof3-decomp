@@ -71,6 +71,7 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 | `order`          | declarations or symbols in a changed file are out of their recorded order                | none     |
 | `include-layers` | a public header includes a higher/peer layer or a format header declares state/code      | none     |
 | `message-ids`    | `include/menu/message_ids.h` is stale or a message id is missing from `messages.def`     | none     |
+| `mod-hooks`      | an inventory or zenny write is missing from `docs/mod-hooks.md`, or a reward site loses its hook | none     |
 | `port-manifest` | `exports/port_manifest.json` is stale relative to the committed config and sources        | none     |
 | `alias-offsets`    | a host interior alias in `include/match/bss_aliases.h` lands at the wrong retail byte offset, or a host `extern` names a fixed-arena or save-image address no image defines | none     |
 | `layout-ownership` | a gated image has an unowned data/BSS gap, overlap, or missing symbol size                 | none     |

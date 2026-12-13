@@ -1,5 +1,6 @@
 /* magic065: one source file; the bytes show no boundary inside this image. */
 #include "magic065_00.h"
+#include "hooks/mods.h"
 
 static void BMagic_SetTextItemName(u8 item_id, u8 category);
 
@@ -71,7 +72,8 @@ MATCH void BMagic_PilferStart(void) {
     if (RANDOM_MASK(0xFF) < value) {
         item = D_801EB6C8[g_Battle.target_selector - 3].item;
         if (item != 0) {
-            if (Item_Add(item >> 8, item & BYTE_MASK, 1, 0)) {
+            if (Item_Add(item >> 8, item & BYTE_MASK,
+                         HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_STEAL, item >> 8, item & BYTE_MASK), 0)) {
                 SELF(PartyMember)->timer                      = 0x38;
                 SELF(PartyMember)->script_section.value       = item;
                 D_801EB6C8[g_Battle.target_selector - 3].rate = 0;

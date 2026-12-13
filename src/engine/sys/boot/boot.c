@@ -88,7 +88,7 @@ MATCH void SYS_Main(void) {
         DrawSync(0);
         SYS_LinkOT();
         g_FrameCount++;
-        DECOMP_ON_FRAME_BOUNDARY();
+        HOOK_FRAME_BOUNDARY();
     }
 }
 
@@ -167,7 +167,7 @@ MATCH static void SYS_StartLogo(void) {
     OT_TYPE* ordering_table;
     u32*     stack_addr;
 
-    if (DECOMP_PLAY_LOGO_MOVIE() == 0) {
+    if (HOOK_LOGO_MOVIE() == 0) {
         SYS_LoadExe(g_LogoExePath);
 
         stack_addr               = &g_LogoHeader.exec.s_addr;

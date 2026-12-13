@@ -1,5 +1,6 @@
 /* The actor movement update and its helpers. */
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
 
 /* Scratchpad map-coordinate staging. */
 
@@ -139,6 +140,7 @@ MATCH void func_801B146C(void) {
         if ((route_id == FACING_UP_RIGHT) || (route_id == FACING_DOWN_LEFT)) {
             g_EncounterSteps = counter + 2;
         }
+        (void)HOOK_EVENT(HOOK_FIELD_STEP, g_EncounterSteps);
         Actor_ClearVelocity();
         g_AreaCameraSpeed       = 0;
         g_AreaCameraHeightDelta = 0;

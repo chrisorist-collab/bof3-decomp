@@ -1,5 +1,6 @@
 /* area030: one source file; the bytes show no boundary inside this image. */
 #include "area030_05.h"
+#include "hooks/mods.h"
 #include "hooks/viewport.h"
 
 /* D_800F5000 */
@@ -67,6 +68,8 @@ u8        s_ShopMode        = 0;
 u8        g_FishingShopStep = 0;
 static u8 pad_800F724E = 0, pad_800F724F = 0;
 
+#define FISHING_SELECTED_TRADE g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]]
+
 /* func_800F500C */
 MATCH void Fishing_ShopUpdate(void) {
     s_ShopStepHandlers[s_ShopMode]();
@@ -129,16 +132,10 @@ MATCH static void Fishing_ShopChooseItem(void) {
     }
     if ((g_PadStates[0].pressed & g_InputMasks[FISHING_INPUT_CAST]) != 0) {
         if (Fishing_ShopTradeBlocked(s_ListCursor, 1) == 0) {
-            total = Item_Count(g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]]
-                                   .give[FISHING_TRADE_GIVE_CATEGORY],
-                               g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]]
-                                   .give[FISHING_TRADE_GIVE_ID],
-                               0) +
-                    Item_Count(g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]]
-                                   .give[FISHING_TRADE_GIVE_CATEGORY],
-                               g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]]
-                                   .give[FISHING_TRADE_GIVE_ID],
-                               1);
+            total = Item_Count(FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_CATEGORY],
+                               FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_ID], 0) +
+                    Item_Count(FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_CATEGORY],
+                               FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_ID], 1);
             if (total >= FISHING_SHOP_STACK_MAX) {
                 s_ListCursor |= FISHING_SHOP_CURSOR_LOCKED;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
@@ -163,13 +160,10 @@ MATCH static void Fishing_ShopChooseItem(void) {
 tail:
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     if (((s8)s_ListCursor & (FISHING_SHOP_CURSOR_CHOSEN | FISHING_SHOP_CURSOR_LOCKED)) == 0) {
-        WinDrawCueText(
-            0x18, 0x14,
-            Item_GetDescription(
-                g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]]
-                    .give[FISHING_TRADE_GIVE_CATEGORY],
-                g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]].give[FISHING_TRADE_GIVE_ID]) &
-                HALF_MASK);
+        WinDrawCueText(0x18, 0x14,
+                       Item_GetDescription(FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_CATEGORY],
+                                           FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_ID]) &
+                           HALF_MASK);
     }
     Fishing_ShopDrawTradeList(0);
 }
@@ -264,11 +258,12 @@ MATCH static void Fishing_ShopConfirm(void) {
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 5));
             s_ListCursor &= ~FISHING_SHOP_CURSOR_CHOSEN;
-            Item_Add(
-                g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]]
-                    .give[FISHING_TRADE_GIVE_CATEGORY],
-                g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]].give[FISHING_TRADE_GIVE_ID],
-                s_ListItemId, 0);
+            Item_Add(FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_CATEGORY],
+                     FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_ID],
+                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, s_ListItemId, SOURCE_FISHING,
+                                FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_CATEGORY],
+                                FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_ID]),
+                     0);
             Fishing_ShopTakeTradeItems();
             s_ListItemId      = 1;
             g_FishingShopStep = 0;

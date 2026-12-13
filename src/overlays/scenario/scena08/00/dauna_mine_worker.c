@@ -1,5 +1,6 @@
 /* scena08: dauna mine worker. */
 #include "scena08_00.h"
+#include "hooks/mods.h"
 
 /* func_801FB8A0 */
 MATCH void Scene_RunMineWages(void) {
@@ -38,7 +39,7 @@ MATCH void Scene_RunMineWages(void) {
             if (g_ScriptVars[0] == 0x0A) {
                 g_ScriptVars[0] = 0;
                 SYS_SetFlag(g_SceneFlags, 6);
-                Party_AddZenny(3000, 0);
+                Party_AddZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, 3000, SOURCE_MINIGAME), 0);
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;
                 Game_ClearScriptActive();

@@ -1,5 +1,6 @@
 /* area030: one source file; the bytes show no boundary inside this image. */
 #include "area030_04.h"
+#include "hooks/mods.h"
 
 static void Fishing_FishStepHeading(void);
 
@@ -4751,7 +4752,11 @@ MATCH void Fishing_CatchPage(void) {
         if ((u8)fish == 0x16) {
             SELF(FishingState)->timer       = 4;
             SELF(FishingState)->saved_index = 1;
-        } else if (!(Item_Add(ITEM_CATEGORY_ITEM, (fish + ITEM_JELLYFISH) & BYTE_MASK, 1, 0) & BYTE_MASK)) {
+        } else if (!(Item_Add(ITEM_CATEGORY_ITEM, (fish + ITEM_JELLYFISH) & BYTE_MASK,
+                              HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_FISHING, ITEM_CATEGORY_ITEM,
+                                         (fish + ITEM_JELLYFISH) & BYTE_MASK),
+                              0) &
+                     BYTE_MASK)) {
             SELF(FishingState)->timer       = 4;
             SELF(FishingState)->saved_index = 2;
         } else {

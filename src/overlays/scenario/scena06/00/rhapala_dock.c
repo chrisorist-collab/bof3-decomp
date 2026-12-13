@@ -1,5 +1,6 @@
 /* scena06: rhapala dock. */
 #include "scena06_00.h"
+#include "hooks/mods.h"
 
 /* func_801F7C6C */
 MATCH static void Scene_RunWyndiaCourt(void) {
@@ -562,7 +563,7 @@ MATCH static void Scene_RunShisuDock(void) {
             if (g_ScriptVars[0] != 7) {
                 break;
             }
-            Party_AddZenny(1000, 0);
+            Party_AddZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, 1000, SOURCE_EVENT), 0);
             g_ScriptVars[0]          = 8;
             g_ScenarioState.sub_step = 24;
             break;

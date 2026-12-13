@@ -1,5 +1,6 @@
 /* scena06: beyd training. */
 #include "scena06_00.h"
+#include "hooks/mods.h"
 
 /* Runs the scene script one step per frame, keyed on g_ScenarioState.step. */
 /* func_801F97C0 */
@@ -78,7 +79,7 @@ MATCH void Scene_BeydTrainingRun(void) {
             break;
         case 19:
             if (g_ScriptVars[0] == 2) {
-                Party_AddZenny(1000, 0);
+                Party_AddZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, 1000, SOURCE_EVENT), 0);
                 g_ScriptVars[0]          = 3;
                 g_ScenarioState.sub_step = 0x14;
             }

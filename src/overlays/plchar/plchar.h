@@ -2,6 +2,7 @@
 #define PLCHAR_FAMILY_H
 
 #include "game.h"
+#include "hooks/mods.h"
 
 /* The two route directions a character program turns between; an image that turns between other directions defines both before including this file. */
 #ifndef CHARACTER_FACING_AWAY
@@ -115,50 +116,52 @@ void PlChar_SpawnActor(u8 type, s32 x, s32 y);
 #define CHAR_CELL_CODE_BLOCKS_CHARACTER(cell)                                           \
     ((u8)((cell) + 0x10) < 2 || ((cell) & BYTE_MASK) == 0xF4 || (u8)((cell) + 0xA) < 2)
 
-#define CHAR_PROBE_CELL_CODE(CALLEE)                                            \
-    s32 cell;                                                                   \
-    s32 i;                                                                      \
-    u32 roll;                                                                   \
-    u8* record;                                                                 \
-                                                                                \
-    cell = Area_CellGetCode(x, y);                                              \
-    if ((u8)(cell + 0x10) < 2 || (cell & BYTE_MASK) == 0xF4) {                  \
-        CALLEE(0, x, y, cell & BYTE_MASK);                                      \
-        if ((RANDOM_MASK(7)) >= 6) {                                            \
-            CALLEE(4, x, y, cell & BYTE_MASK);                                  \
-        }                                                                       \
-        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 11));                             \
-        return 1;                                                               \
-    }                                                                           \
-    if ((u8)(cell + 0xA) < 2) {                                                 \
-        CALLEE(0, x, y, cell & BYTE_MASK);                                      \
-        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 11));                             \
-        roll = RANDOM_MASK(0xF);                                                \
-        if (roll < 7) {                                                         \
-            CALLEE(3, x, y, cell & BYTE_MASK);                                  \
-            record = Item_GetRecord(ITEM_CATEGORY_ITEM, ITEM_BERRIES);          \
-            for (i = 0; i < 12; i++) {                                          \
-                g_TextVariables[0][i] = record[i];                              \
-            }                                                                   \
-            D_801490E4[0] = 0;                                                  \
-            if (Item_Add(ITEM_CATEGORY_ITEM, ITEM_BERRIES, 1, 0) & BYTE_MASK) { \
-                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));                      \
-                UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM);                       \
-            } else {                                                            \
-                UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM_NO_ROOM);               \
-            }                                                                   \
-            SELF(Actor)->param.value = 2;                                       \
-        } else if (roll >= 12) {                                                \
-            CALLEE(2, x, y, cell & BYTE_MASK);                                  \
-            Party_FlashDamage(PARTY_DAMAGE_COLOR_RED);                          \
-            Char_HPLose(1, g_Game.current->chr.character_id);                   \
-            UI_MessageRequest(MSG_SYSTEM_STUNG_BY_CATERPILLAR);                 \
-            g_GameRequest            = GAME_REQUEST_MESSAGE;                    \
-            SELF(Actor)->param.value = 1;                                       \
-        }                                                                       \
-        g_GameRequest = GAME_REQUEST_MESSAGE;                                   \
-        return 1;                                                               \
-    }                                                                           \
+#define CHAR_PROBE_CELL_CODE(CALLEE)                                                                                  \
+    s32 cell;                                                                                                         \
+    s32 i;                                                                                                            \
+    u32 roll;                                                                                                         \
+    u8* record;                                                                                                       \
+                                                                                                                      \
+    cell = Area_CellGetCode(x, y);                                                                                    \
+    if ((u8)(cell + 0x10) < 2 || (cell & BYTE_MASK) == 0xF4) {                                                        \
+        CALLEE(0, x, y, cell & BYTE_MASK);                                                                            \
+        if ((RANDOM_MASK(7)) >= 6) {                                                                                  \
+            CALLEE(4, x, y, cell & BYTE_MASK);                                                                        \
+        }                                                                                                             \
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 11));                                                                   \
+        return 1;                                                                                                     \
+    }                                                                                                                 \
+    if ((u8)(cell + 0xA) < 2) {                                                                                       \
+        CALLEE(0, x, y, cell & BYTE_MASK);                                                                            \
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 11));                                                                   \
+        roll = RANDOM_MASK(0xF);                                                                                      \
+        if (roll < 7) {                                                                                               \
+            CALLEE(3, x, y, cell & BYTE_MASK);                                                                        \
+            record = Item_GetRecord(ITEM_CATEGORY_ITEM, ITEM_BERRIES);                                                \
+            for (i = 0; i < 12; i++) {                                                                                \
+                g_TextVariables[0][i] = record[i];                                                                    \
+            }                                                                                                         \
+            D_801490E4[0] = 0;                                                                                        \
+            if (Item_Add(ITEM_CATEGORY_ITEM, ITEM_BERRIES,                                                            \
+                         HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_FORAGE, ITEM_CATEGORY_ITEM, ITEM_BERRIES), 0) & \
+                BYTE_MASK) {                                                                                          \
+                SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));                                                            \
+                UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM);                                                             \
+            } else {                                                                                                  \
+                UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM_NO_ROOM);                                                     \
+            }                                                                                                         \
+            SELF(Actor)->param.value = 2;                                                                             \
+        } else if (roll >= 12) {                                                                                      \
+            CALLEE(2, x, y, cell & BYTE_MASK);                                                                        \
+            Party_FlashDamage(PARTY_DAMAGE_COLOR_RED);                                                                \
+            Char_HPLose(1, g_Game.current->chr.character_id);                                                         \
+            UI_MessageRequest(MSG_SYSTEM_STUNG_BY_CATERPILLAR);                                                       \
+            g_GameRequest            = GAME_REQUEST_MESSAGE;                                                          \
+            SELF(Actor)->param.value = 1;                                                                             \
+        }                                                                                                             \
+        g_GameRequest = GAME_REQUEST_MESSAGE;                                                                         \
+        return 1;                                                                                                     \
+    }                                                                                                                 \
     return 0;
 
 #define CHAR_LAUNCH_SCRIPT_PC 10

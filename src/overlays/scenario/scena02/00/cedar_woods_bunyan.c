@@ -1,5 +1,6 @@
 /* scena02: one object of the overlay link; its role is not known yet. */
 #include "scena02_00.h"
+#include "hooks/mods.h"
 #include "menu/save_data.h"
 
 /* func_801FB0F0 */
@@ -66,7 +67,7 @@ MATCH void Scene_GrantManorZenny(void) {
     u8* step = &g_ScenarioState.sub_step;
 
     if (*step == 0) {
-        Party_AddZenny(0x32, 0);
+        Party_AddZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, 0x32, SOURCE_EVENT), 0);
         SYS_SetFlag(g_SceneFlags, 0x23);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         Game_ClearScriptActive();

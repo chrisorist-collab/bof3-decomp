@@ -1,5 +1,6 @@
 /* area130: code that recurs in other area overlays. */
 #include "area130_13.h"
+#include "hooks/mods.h"
 
 #include "shared/Area_InitSpin.inc.c"
 
@@ -221,32 +222,46 @@ MATCH void Area_ParchGiveItemEvent(void) {
                 case 0:
                     record = Item_GetRecord(ITEM_CATEGORY_ITEM, ITEM_AMMONIA);
                     strncpy((char*)g_TextVariables[0], (char*)record, ITEM_NAME_LENGTH);
-                    Item_Add(ITEM_CATEGORY_ITEM, ITEM_AMMONIA, 1, 0);
+                    Item_Add(ITEM_CATEGORY_ITEM, ITEM_AMMONIA,
+                             HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_ITEM, ITEM_AMMONIA), 0);
                     break;
                 case 1:
                     record = Item_GetRecord(ITEM_CATEGORY_ITEM, ITEM_WISDOM_SEED);
                     strncpy((char*)g_TextVariables[0], (char*)record, ITEM_NAME_LENGTH);
-                    Item_Add(ITEM_CATEGORY_ITEM, ITEM_WISDOM_SEED, 1, 0);
+                    Item_Add(ITEM_CATEGORY_ITEM, ITEM_WISDOM_SEED,
+                             HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_ITEM, ITEM_WISDOM_SEED),
+                             0);
                     break;
                 case 2:
                     record = Item_GetRecord(ITEM_CATEGORY_ITEM, ITEM_WISDOM_FRUIT);
                     strncpy((char*)g_TextVariables[0], (char*)record, ITEM_NAME_LENGTH);
-                    Item_Add(ITEM_CATEGORY_ITEM, ITEM_WISDOM_FRUIT, 1, 0);
+                    Item_Add(ITEM_CATEGORY_ITEM, ITEM_WISDOM_FRUIT,
+                             HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_ITEM, ITEM_WISDOM_FRUIT),
+                             0);
                     break;
                 case 3:
                     record = Item_GetRecord(ITEM_CATEGORY_ARMOR, ARMOR_LACQUER_ARMOR);
                     strncpy((char*)g_TextVariables[0], (char*)record, ITEM_NAME_LENGTH);
-                    Item_Add(ITEM_CATEGORY_ARMOR, ARMOR_LACQUER_ARMOR, 1, 0);
+                    Item_Add(
+                        ITEM_CATEGORY_ARMOR, ARMOR_LACQUER_ARMOR,
+                        HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_ARMOR, ARMOR_LACQUER_ARMOR),
+                        0);
                     break;
                 case 4:
                     record = Item_GetRecord(ITEM_CATEGORY_WEAPON, WEAPON_BARBAROSSA);
                     strncpy((char*)g_TextVariables[0], (char*)record, ITEM_NAME_LENGTH);
-                    Item_Add(ITEM_CATEGORY_WEAPON, WEAPON_BARBAROSSA, 1, 0);
+                    Item_Add(
+                        ITEM_CATEGORY_WEAPON, WEAPON_BARBAROSSA,
+                        HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_WEAPON, WEAPON_BARBAROSSA),
+                        0);
                     break;
                 case 5:
                     record = Item_GetRecord(ITEM_CATEGORY_ACCESSORY, ACCESSORY_SHAMANS_RING);
                     strncpy((char*)g_TextVariables[0], (char*)record, ITEM_NAME_LENGTH);
-                    Item_Add(ITEM_CATEGORY_ACCESSORY, ACCESSORY_SHAMANS_RING, 1, 0);
+                    Item_Add(ITEM_CATEGORY_ACCESSORY, ACCESSORY_SHAMANS_RING,
+                             HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_ACCESSORY,
+                                        ACCESSORY_SHAMANS_RING),
+                             0);
                     break;
             }
             g_TextVariables[0][ITEM_NAME_LENGTH] = 0;

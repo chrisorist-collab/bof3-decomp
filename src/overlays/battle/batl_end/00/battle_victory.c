@@ -1,5 +1,6 @@
 /* The victory screen: the experience and zenny split, the item drops and the step to the level-up panel. */
 #include "batl_end_00.h"
+#include "hooks/mods.h"
 
 static u8  Battle_CountExpShareMembers(void);
 static s32 Battle_HasMidasStone(void);
@@ -20,7 +21,7 @@ MATCH static void Battle_VictoryExpSplit(void) {
     u8   count;
 
     if (*pool != 0 && (count = Battle_CountExpShareMembers()) != 0) {
-        *pool = (*pool + count - 1) / count;
+        *pool = HOOK_VALUE(HOOK_REWARD_EXP, (*pool + count - 1) / count, SOURCE_BATTLE);
     } else {
         *pool = 0;
     }
@@ -208,6 +209,7 @@ MATCH static void Battle_EndVictoryScreen(void) {
     if ((u8)Battle_HasMidasStone() != 0) {
         g_Battle.outcome.reward_zenny += (u32)g_Battle.outcome.reward_zenny >> 1;
     }
+    HOOK_UPDATE(HOOK_REWARD_ZENNY, g_Battle.outcome.reward_zenny, SOURCE_BATTLE);
     g_UIPanelTasks[1].active = 0;
     UI_PanelOpenTask(1, 4);
     g_UIPanelTasks[1].mode  = 5;
@@ -300,7 +302,10 @@ MATCH static void Battle_GrantQueuedItems(void) {
     if (EMI_IsReady() != 0) {
         for (slot = 0; slot < g_Battle.outcome.drop_count; slot++) {
             item = g_Battle.outcome.drops.items[slot];
-            Item_Add(item >> 8, item & BYTE_MASK, g_Battle.outcome.drops.item_counts[slot], 0);
+            Item_Add(item >> 8, item & BYTE_MASK,
+                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, g_Battle.outcome.drops.item_counts[slot], SOURCE_BATTLE,
+                                item >> 8, item & BYTE_MASK),
+                     0);
         }
 
         g_Battle.phase.step     = 4;

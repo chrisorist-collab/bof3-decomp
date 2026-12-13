@@ -646,14 +646,14 @@ def test_game_headers_leave_hook_defaults_to_callers(tmp_path) -> None:
         ],
         cwd=root,
         input="""#include "game.h"
-#if defined(HOOK_RESUME_SITE) || defined(DECOMP_EMI_LOAD_ENTRY) || defined(DECOMP_VIEWPORT_LEFT)
+#if defined(HOOK_RESUME_SITE) || defined(HOOK_EMI_LOAD_ENTRY) || defined(HOOK_VIEWPORT_LEFT)
 #error Game headers installed host defaults
 #endif
 #define HOOK_RESUME_SITE(site) ((site) + 10)
-#define DECOMP_EMI_LOAD_ENTRY(arg, first, size) (size)
+#define HOOK_EMI_LOAD_ENTRY(arg, first, size) (size)
 #include "hooks/hooks.h"
 typedef char resume_override[(HOOK_RESUME_SITE(HOOK_RESUME_MAIN_LOOP) == 11) ? 1 : -1];
-typedef char overlay_override[(DECOMP_EMI_LOAD_ENTRY(0, 0, 7) == 7) ? 1 : -1];
+typedef char overlay_override[(HOOK_EMI_LOAD_ENTRY(0, 0, 7) == 7) ? 1 : -1];
 """,
         text=True,
         check=True,
@@ -708,9 +708,9 @@ def test_matching_rejects_host_hooks() -> None:
 
     for header, override in (
         ("runtime", "HOOK_RESUME_SITE(site)=save(site)"),
-        ("runtime", "DECOMP_ON_FIELD_CAMERA(f,a,s,c,x,y,z)=observe(c)"),
-        ("runtime", "DECOMP_RESET_FIELD_CAMERA()=reset()"),
-        ("overlay", "DECOMP_EMI_LOAD_ENTRY(arg,first,size)=1"),
+        ("runtime", "HOOK_FIELD_CAMERA(f,a,s,c,x,y,z)=observe(c)"),
+        ("runtime", "HOOK_FIELD_CAMERA_RESET()=reset()"),
+        ("overlay", "HOOK_EMI_LOAD_ENTRY(arg,first,size)=1"),
         ("viewport", "DECOMP_FEATURE_WIDESCREEN=1"),
     ):
         result = subprocess.run(
@@ -733,8 +733,8 @@ def test_native_widescreen_bounds_and_hook_calls(tmp_path) -> None:
         """\
 #include <assert.h>
 #define DECOMP_FEATURE_WIDESCREEN 1
-#define DECOMP_VIEWPORT_LEFT() (++left_calls, left)
-#define DECOMP_VIEWPORT_RIGHT() (++right_calls, right)
+#define HOOK_VIEWPORT_LEFT() (++left_calls, left)
+#define HOOK_VIEWPORT_RIGHT() (++right_calls, right)
 #include "hooks/hooks.h"
 #define SCREEN_WIDTH 320
 #define SCREEN_HEIGHT 240

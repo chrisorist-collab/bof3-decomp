@@ -1,5 +1,6 @@
 /* area114: one source file; the bytes show no boundary inside this image. */
 #include "area114_13.h"
+#include "hooks/mods.h"
 
 static s32 func_801F2E48(void);
 
@@ -87,7 +88,9 @@ MATCH static s32 func_801F2E48(void) {
             if (SYS_TestFlag(flags, 0x96) != 0) {
                 goto set_msg5_result1;
             }
-            Item_Add(ITEM_CATEGORY_ACCESSORY, ACCESSORY_DING_FROG, 3, 0);
+            Item_Add(ITEM_CATEGORY_ACCESSORY, ACCESSORY_DING_FROG,
+                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 3, SOURCE_EVENT, ITEM_CATEGORY_ACCESSORY, ACCESSORY_DING_FROG),
+                     0);
             SYS_SetFlag(flags, 0x96);
             message = 2;
             result  = 5;
@@ -101,12 +104,17 @@ MATCH static s32 func_801F2E48(void) {
                 message = 5;
                 goto set_result_1;
             }
-            Item_Add(ITEM_CATEGORY_ACCESSORY, ACCESSORY_MASTERS_ROD, 1, 0);
+            Item_Add(
+                ITEM_CATEGORY_ACCESSORY, ACCESSORY_MASTERS_ROD,
+                HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_ACCESSORY, ACCESSORY_MASTERS_ROD), 0);
             SYS_SetFlag(flags, 0x97);
             message = 6;
             result  = 5;
             if (SYS_TestFlag(flags, 0x96) == 0) {
-                Item_Add(ITEM_CATEGORY_ACCESSORY, ACCESSORY_DING_FROG, 3, 0);
+                Item_Add(
+                    ITEM_CATEGORY_ACCESSORY, ACCESSORY_DING_FROG,
+                    HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 3, SOURCE_EVENT, ITEM_CATEGORY_ACCESSORY, ACCESSORY_DING_FROG),
+                    0);
                 SYS_SetFlag(flags, 0x96);
                 message = 3;
             }
@@ -124,11 +132,17 @@ MATCH static s32 func_801F2E48(void) {
                 u8* flags = g_SceneEventFlags;
 
                 if (SYS_TestFlag(flags, 0x97) == 0) {
-                    Item_Add(ITEM_CATEGORY_ACCESSORY, ACCESSORY_MASTERS_ROD, 1, 0);
+                    Item_Add(ITEM_CATEGORY_ACCESSORY, ACCESSORY_MASTERS_ROD,
+                             HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_ACCESSORY,
+                                        ACCESSORY_MASTERS_ROD),
+                             0);
                     SYS_SetFlag(flags, 0x97);
                     message = 7;
                     if (SYS_TestFlag(flags, 0x96) == 0) {
-                        Item_Add(ITEM_CATEGORY_ACCESSORY, ACCESSORY_DING_FROG, 3, 0);
+                        Item_Add(ITEM_CATEGORY_ACCESSORY, ACCESSORY_DING_FROG,
+                                 HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 3, SOURCE_EVENT, ITEM_CATEGORY_ACCESSORY,
+                                            ACCESSORY_DING_FROG),
+                                 0);
                         SYS_SetFlag(flags, 0x96);
                         message = 4;
                     }

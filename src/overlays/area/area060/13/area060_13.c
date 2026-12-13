@@ -47,8 +47,8 @@ MATCH void func_801F2C90(void) {
     poly = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(poly);
     SetShadeTex(poly, 1);
-    setXY4(poly, DECOMP_VIEWPORT_LEFT(), 0x38, DECOMP_VIEWPORT_RIGHT(), 0x38, DECOMP_VIEWPORT_LEFT(), 0x58,
-           DECOMP_VIEWPORT_RIGHT(), 0x58);
+    setXY4(poly, HOOK_VIEWPORT_LEFT(), 0x38, HOOK_VIEWPORT_RIGHT(), 0x38, HOOK_VIEWPORT_LEFT(), 0x58,
+           HOOK_VIEWPORT_RIGHT(), 0x58);
     setUV4(poly, 0, 0, 0xFF, 0, 0, 0x40, 0xFF, 0x40);
     poly->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
     poly->clut  = getClut(0, 484);

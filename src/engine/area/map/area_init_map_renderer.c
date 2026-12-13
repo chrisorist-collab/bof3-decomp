@@ -12,7 +12,7 @@ MATCH void Area_InitMapRenderer(void) {
     s32       target_x;
     s32       target_y;
 
-    DECOMP_RESET_FIELD_CAMERA();
+    HOOK_FIELD_CAMERA_RESET();
     SetGeomScreen(1000);
     SetGeomOffset(SCREEN_HALF_WIDTH, SCREEN_HALF_HEIGHT);
     SetBackColor(120, 120, 120);

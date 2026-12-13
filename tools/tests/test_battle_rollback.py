@@ -72,7 +72,7 @@ def test_battle_item_rollback(tmp_path: Path, enabled: bool) -> None:
         "-std=gnu90 -funsigned-char -DTARGET_PSX=0 -DLANGUAGE_C -D_LANGUAGE_C "
         "-ffunction-sections -fdata-sections -Wl,--gc-sections -Werror -Isrc -Iinclude"
     )
-    hook = ["-DDECOMP_FIX_BATTLE_ITEM_ROLLBACK()=1"] if enabled else []
+    hook = ["-DHOOK_FIX_BATTLE_ITEM_ROLLBACK()=1"] if enabled else []
     subprocess.run(
         [
             "gcc",

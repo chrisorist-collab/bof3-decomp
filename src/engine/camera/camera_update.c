@@ -15,7 +15,7 @@ MATCH void Camera_Update(void) {
 
     refilled = 0;
     if (g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) {
-        DECOMP_RESET_FIELD_CAMERA();
+        HOOK_FIELD_CAMERA_RESET();
         func_801F2C04();
         return;
     }
@@ -91,8 +91,8 @@ MATCH void Camera_Update(void) {
         g_AreaCameraRefreshCount  = 3;
         g_AreaPreviousCameraAngle = g_AreaCameraAngle;
     }
-    DECOMP_ON_FIELD_CAMERA(g_FrameCount, g_GameArea.area_id, g_AreaSceneMode, g_AreaCamera, g_AreaCameraOffsetX,
-                           g_AreaCameraOffsetY, g_AreaCameraOffsetZ);
+    HOOK_FIELD_CAMERA(g_FrameCount, g_GameArea.area_id, g_AreaSceneMode, g_AreaCamera, g_AreaCameraOffsetX,
+                      g_AreaCameraOffsetY, g_AreaCameraOffsetZ);
     RotMatrix(&g_AreaCameraAngle, &g_CameraMatrix);
     setVector(&view, (u32)g_AreaCameraX >> 1, g_AreaCameraY >> 1, (u32)g_AreaCameraHeight >> 1);
     ApplyMatrix(&g_CameraMatrix, &view, &trans);

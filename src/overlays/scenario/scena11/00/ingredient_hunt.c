@@ -1,5 +1,6 @@
 /* scena11: ingredient hunt. */
 #include "scena11_00.h"
+#include "hooks/mods.h"
 
 /* func_801F82D8 */
 static void Scene_SetupShalySeed(s32 slot);
@@ -60,7 +61,9 @@ MATCH void Scene_IngredientHuntRun(void) {
             g_ScenarioState.sub_step = 0x32;
             break;
         case 5:
-            if ((Item_Add(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED, 9, 0) & BYTE_MASK) == 0) {
+            if ((Item_Add(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED,
+                          HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 9, SOURCE_EVENT, ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED), 0) &
+                 BYTE_MASK) == 0) {
                 name = Item_GetRecord(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED);
                 strncpy((char*)g_TextVariables[0], (char*)name, 12);
                 D_801490E4[0] = 0;
@@ -94,7 +97,8 @@ MATCH void Scene_IngredientHuntRun(void) {
             if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            Item_Add(ITEM_CATEGORY_ITEM, ITEM_HORSERADISH, 1, 0);
+            Item_Add(ITEM_CATEGORY_ITEM, ITEM_HORSERADISH,
+                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_ITEM, ITEM_HORSERADISH), 0);
             g_ScenarioState.sub_step = 0x32;
             break;
         case 0x32:

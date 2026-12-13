@@ -3,13 +3,13 @@
 
 #include "platform/config.h"
 
-#if MATCHING && defined(DECOMP_FIX_BATTLE_ITEM_ROLLBACK)
+#if MATCHING && defined(HOOK_FIX_BATTLE_ITEM_ROLLBACK)
 #error "Host gameplay hooks are invalid in a matching build"
 #endif
 
 /* Preserve a different item placed in the queued item's row before cancellation. */
-#ifndef DECOMP_FIX_BATTLE_ITEM_ROLLBACK
-#define DECOMP_FIX_BATTLE_ITEM_ROLLBACK() (0)
+#ifndef HOOK_FIX_BATTLE_ITEM_ROLLBACK
+#define HOOK_FIX_BATTLE_ITEM_ROLLBACK() (0)
 #endif
 
 /* GCC 2.7.2 reserves stack space even for a call in an unreachable branch. */

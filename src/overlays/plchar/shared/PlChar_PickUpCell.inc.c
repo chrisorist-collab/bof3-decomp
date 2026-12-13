@@ -1,3 +1,5 @@
+#include "hooks/mods.h"
+
 /* The cell probe of the plchar programs that react to map cells 0xF2 and 0xF8 with the shared PlChar_SpawnActor. */
 /* func_801CED1C (plp012, plp015, plp016, plp025, plp026, plp034, plp056), func_801CEE6C (plp478), func_801CF24C (plp578), func_801CF448 (plp278, plp27a), func_801CF468 (plp457), func_801CF664 (plp247), func_801CFA44 (plp257), func_801CFCF8 (plp678), func_801CFF14 (plp467), func_801D02F4 (plp567), func_801D04F0 (plp267) */
 MATCH s32 PlChar_PickUpCell(s16 x, s16 y) {
@@ -20,7 +22,7 @@ MATCH s32 PlChar_PickUpCell(s16 x, s16 y) {
                 if ((g_GameArea.request_flags & 6) && !(RANDOM_MASK(3))) {
                     spawn_cue = (spawn_cue & BYTE_MASK) * CHAR_SPAWN_CUE_SCALE;
                 }
-                Game_RewardZenny(spawn_cue & BYTE_MASK);
+                Game_RewardZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, spawn_cue & BYTE_MASK, SOURCE_PICKUP));
                 PlChar_SpawnActor(1, x, y);
             }
             SELF(Actor)->param.value = 1;
@@ -35,7 +37,9 @@ MATCH s32 PlChar_PickUpCell(s16 x, s16 y) {
             g_TextVariables[0][i] = record[i];
         }
         D_801490E4[0] = 0;
-        if (Item_Add(ITEM_CATEGORY_ITEM, ITEM_HORSERADISH, 1, 0) & BYTE_MASK) {
+        if (Item_Add(ITEM_CATEGORY_ITEM, ITEM_HORSERADISH,
+                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_FORAGE, ITEM_CATEGORY_ITEM, ITEM_HORSERADISH), 0) &
+            BYTE_MASK) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM);
         } else {

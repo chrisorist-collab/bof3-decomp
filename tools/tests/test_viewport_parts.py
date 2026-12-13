@@ -16,8 +16,8 @@ PREFIX = r"""
 static int left, right=320, sx, sy=120, packets;
 static unsigned char scratch[2048];
 #define PSX_ADDR(addr) ((uptr)(scratch + ((addr)-0x1f800000u)))
-#define DECOMP_VIEWPORT_LEFT() (left)
-#define DECOMP_VIEWPORT_RIGHT() (right)
+#define HOOK_VIEWPORT_LEFT() (left)
+#define HOOK_VIEWPORT_RIGHT() (right)
 #include "engine/slus/slus.h"
 #include "hooks/viewport.h"
 #include <inline_c.h>

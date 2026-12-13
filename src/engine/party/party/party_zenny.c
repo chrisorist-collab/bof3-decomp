@@ -1,5 +1,6 @@
 /* The zenny spend and add. */
 #include "engine/slus/slus.h"
+#include "hooks/mods.h"
 
 /* Subtracts amount from the g_SaveData.zenny counter when it is large enough, reporting success. unused is unused; every caller passes 0. */
 /* func_8016663C */
@@ -32,8 +33,8 @@ MATCH s32 Party_AddZenny(s32 amount, s32 skip_earned) {
     if ((skip_earned & BYTE_MASK) == 0) {
         D_80145030 = D_80145030 + amount;
     }
-    if (0x98967Fu < sum) {
-        zenny[0] = 0x98967F;
+    if (HOOK_VALUE(HOOK_LIMIT_ZENNY, 0x98967FU) < sum) {
+        zenny[0] = HOOK_VALUE(HOOK_LIMIT_ZENNY, 0x98967F);
         return 0;
     }
     return 1;

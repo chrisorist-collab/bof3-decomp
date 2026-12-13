@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "hooks/mods.h"
 
 /* Adds value to the matching key slot, capping at 99; inserts a new slot and flags scratch on success. */
 /* func_801650B4 */
@@ -18,7 +19,7 @@ MATCH bool Item_Add(s32 category, u8 item_id, s32 amount, s32 unused) {
     if (count == 0) {
         return false;
     }
-    limit                       = 99;
+    limit                       = HOOK_VALUE(HOOK_LIMIT_ITEM, 99);
     g_ScratchPad.cells.bytes[0] = 0;
     keys                        = g_ItemCategoryIds[category & BYTE_MASK];
     vals                        = g_ItemCategoryCounts[category & BYTE_MASK];

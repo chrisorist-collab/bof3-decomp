@@ -31,7 +31,7 @@ MATCH u8 Script_Run(ScriptState* sub, ScriptStream target) {
             }
             break;
         case ACTOR_SCRIPT_GROUP_SET_ROUTE_WAIT:
-            sub->wait_timer = DECOMP_SCRIPT_ROUTE_WAIT(script & 0xF);
+            sub->wait_timer = HOOK_ROUTE_WAIT(script & 0xF);
             break;
         case ACTOR_SCRIPT_GROUP_FACE:
             sel = Script_OpsRunFace(sub, target, sel);

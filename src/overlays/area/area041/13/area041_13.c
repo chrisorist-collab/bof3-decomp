@@ -1,4 +1,5 @@
 #include "area041_13.h"
+#include "hooks/mods.h"
 
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(41);
@@ -375,7 +376,8 @@ MATCH void func_801F3B48(void) {
     if (choice == 0) {
         if (SYS_TestFlag(g_SceneFlags, 6) == 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-            Item_Add(ITEM_CATEGORY_ITEM, ITEM_CHEESE, 1, 0);
+            Item_Add(ITEM_CATEGORY_ITEM, ITEM_CHEESE,
+                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_ITEM, ITEM_CHEESE), 0);
             SYS_SetFlag(g_SceneFlags, 6);
         }
     }

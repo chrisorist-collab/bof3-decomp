@@ -1,5 +1,6 @@
 /* The master menu steps: the offer, the farewell and the skill lessons. */
 #include "sisyou_00.h"
+#include "hooks/mods.h"
 
 static MasterSkill s_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT];
 static MasterStats s_MenuMasterStats[MASTER_COUNT];
@@ -433,7 +434,11 @@ MATCH static void Master_LessonGrant(void) {
             case MASTER_LANG:
                 if (diff >= 3) {
                     if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x6C) == 0) {
-                        if (Item_Add(ITEM_CATEGORY_ACCESSORY, ACCESSORY_CUPIDS_LYRE, 1, 0) & BYTE_MASK) {
+                        if (Item_Add(ITEM_CATEGORY_ACCESSORY, ACCESSORY_CUPIDS_LYRE,
+                                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_MASTER, ITEM_CATEGORY_ACCESSORY,
+                                                ACCESSORY_CUPIDS_LYRE),
+                                     0) &
+                            BYTE_MASK) {
                             SYS_SetFlag(g_SaveData.scene_event_flags, 0x6C);
                             Master_SetNameVariable(g_Game.members[g_MenuMasterCursor].character_index);
                             done = 1;

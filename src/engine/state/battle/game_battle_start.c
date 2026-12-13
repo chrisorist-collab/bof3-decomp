@@ -1,5 +1,6 @@
 /* The battle start from the field: encounter turns, party scripts, placement and walk in. */
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
 
 static void Game_PlaceParty(s32 x, s32 y, u8 type);
 static void func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index);
@@ -499,6 +500,7 @@ MATCH void Game_BattleStartEncounter(s32 origin_x, s32 origin_y, s32 scroll_mode
     u8  key;
     u8* record;
 
+    (void)HOOK_EVENT(HOOK_BATTLE_BEFORE, scroll_mode & BYTE_MASK);
     mode                = s_BattleEncounters[scroll_mode & BYTE_MASK].scroll_dir;
     g_EncounterOriginX  = origin_x;
     g_EncounterOriginY  = origin_y;

@@ -1,5 +1,6 @@
 /* The effects of the usable items: healing, curing, reviving and stat boosts. */
 #include "start_08.h"
+#include "hooks/mods.h"
 
 static inline Character* Menu_PickPartyRecord(s32 character_index, s32 record_index) {
     if ((record_index & BYTE_MASK) == 0) {
@@ -332,5 +333,6 @@ MATCH s32 Menu_Item_Use(u8 save_slot, u8 item_id, u8 record_value) {
     if (g_Items[item_id].flags == 0) {
         return 2;
     }
+    (void)HOOK_EVENT(HOOK_ITEM_USE, HOOK_USER_FIELD, save_slot, ITEM_CATEGORY_ITEM, item_id);
     return g_MenuItemUseHandlers[g_SaveRecordTypeCommands[item_id]](save_slot, record_value) & BYTE_MASK;
 }

@@ -1,5 +1,6 @@
 /* The ability effects: rewards, reprisal, always hits, damage immunity and death. */
 #include "battle_15.h"
+#include "hooks/mods.h"
 
 /* func_800A0000 */
 MATCH void Battle_CastCharm(void) {
@@ -362,11 +363,11 @@ MATCH void func_800A0C68(void) {
             i++;
         } while (i < base[0x62]);
     }
-    if (total >= 10000) {
-        total = 9999;
+    if (total >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999) + 1) {
+        total = HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999);
     }
-    if (total < -9999) {
-        total = -9999;
+    if (total < -HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999)) {
+        total = -HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999);
     }
     g_Battle.target_record->hp_change = total;
 }

@@ -1,5 +1,6 @@
 /* The party member records of a battle: experience, slots, stats kept for the end. */
 #include "battle_03.h"
+#include "hooks/mods.h"
 
 static u8 Battle_IsExpRecipient(u8 battler_index);
 
@@ -14,12 +15,12 @@ MATCH s32 Battle_GivePartyExp(s32 exp_gain) {
             index = i & BYTE_MASK;
             if (Battle_IsExpRecipient(index) != 0u) {
                 if ((g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp +
-                     exp_gain) <= 0x98967Eu) {
+                     exp_gain) <= HOOK_VALUE(HOOK_LIMIT_EXP, 9999999U) - 1) {
                     g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp +=
                         exp_gain;
                 } else {
                     g_SaveData.characters[Battle_GetCharacterSlot(g_Game.members[index].chr.character_id)].exp =
-                        9999999;
+                        HOOK_VALUE(HOOK_LIMIT_EXP, 9999999);
                 }
             }
             i += 1u;

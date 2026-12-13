@@ -1,5 +1,6 @@
 /* scena10: one source file; the bytes show no boundary inside this image. */
 #include "scena10_00.h"
+#include "hooks/mods.h"
 #include "menu/save_data.h"
 
 /* D_801F6C00 */
@@ -2379,7 +2380,10 @@ MATCH void Scene_PickUpItem(Actor* actor) {
             SELF(Actor)->param.value = g_ScenePartPickups[i].script + ITEM_PART_A;
             strncpy(g_TextVariables[0], Item_GetRecord(ITEM_CATEGORY_ITEM, SELF(Actor)->param.value), 12);
             g_TextVariables[0][12] = 0;
-            if (Item_Add(ITEM_CATEGORY_ITEM, SELF(Actor)->param.value, 1, 0)) {
+            if (Item_Add(
+                    ITEM_CATEGORY_ITEM, SELF(Actor)->param.value,
+                    HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_PICKUP, ITEM_CATEGORY_ITEM, SELF(Actor)->param.value),
+                    0)) {
                 SYS_SetFlag(g_SceneFlags, SCENE_TRIGGER_FLAG_BASE + g_ScenePartPickups[i].flag);
                 UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM);
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));

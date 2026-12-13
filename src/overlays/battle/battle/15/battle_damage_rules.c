@@ -1,5 +1,6 @@
 /* The damage rules: action damage, resistances, heals, and the status add and cure. */
 #include "battle_15.h"
+#include "hooks/mods.h"
 
 static s16  Battle_GetElementDamage(u8 battler_index, u16 element_mask);
 static s16  Battle_SumElementDamage(u8 battler_index, u16 element_mask);
@@ -244,6 +245,7 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
     u32  merged;
     u16* acc;
 
+    status_mask = HOOK_VALUE(HOOK_STATUS, status_mask, battler_index);
     if (battler_index < 3) {
         status = g_Game.members[battler_index].chr.status;
     } else {

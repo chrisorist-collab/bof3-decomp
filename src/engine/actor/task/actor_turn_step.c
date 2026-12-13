@@ -1,5 +1,6 @@
 /* The actor turn step and the area scripts that follow it. */
 #include "engine/game/00/game_00.h"
+#include "hooks/mods.h"
 
 /* func_801B2D00 */
 MATCH s32 Actor_GetTurnStep(s32 target_facing) {
@@ -125,7 +126,7 @@ MATCH void Actor_LeaderExamineChest(void) {
                     SYS_SetFlag(marks, sel->key.parts.index);
                 }
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-                Game_RewardZenny((sel->key.raw >> 8) * 0x28);
+                Game_RewardZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, (sel->key.raw >> 8) * 0x28, SOURCE_CHEST));
                 goto state;
             }
             item = Item_GetRecord(sel->category, sel->key.raw >> 8);
@@ -133,7 +134,9 @@ MATCH void Actor_LeaderExamineChest(void) {
                 g_TextVariables[0][i] = item[i];
             }
             D_801490E4[0] = 0;
-            if (Item_Add(sel->category, sel->key.raw >> 8, 1, 0) & BYTE_MASK) {
+            if (Item_Add(sel->category, sel->key.raw >> 8,
+                         HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_CHEST, sel->category, sel->key.raw >> 8), 0) &
+                BYTE_MASK) {
                 if (sel->key.parts.index != GAME_NONE) {
                     SYS_SetFlag(D_80145004, sel->key.parts.index);
                     D_80145034 += 1;

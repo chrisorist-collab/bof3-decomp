@@ -1,5 +1,6 @@
 /* The battle loop: the mode and step dispatch, the reset, the opening panels and the intro. */
 #include "battle_03.h"
+#include "hooks/mods.h"
 
 static void Battle_DispatchMode(void);
 
@@ -291,6 +292,7 @@ MATCH void Battle_EnterIntro(void) {
         }
         func_801D93E4(mode);
         func_801D9428(2);
+        (void)HOOK_EVENT(HOOK_BATTLE_START);
         /* Retail keeps the mode byte's address in a register for the increment;
          * a direct `+= 1` repeats lui. */
         counter                 = &g_Battle.phase.mode;

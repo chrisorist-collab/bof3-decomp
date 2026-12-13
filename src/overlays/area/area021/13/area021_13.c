@@ -1,5 +1,6 @@
 /* area021: one source file; the bytes show no boundary inside this image. */
 #include "area021_13.h"
+#include "hooks/mods.h"
 
 /* func_801F2C08 */
 MATCH void Area_DoNothing(void) {
@@ -36,7 +37,8 @@ MATCH void Area_AnswerSellHerb(void) {
 
     if (g_UIMessageChoice == 0) {
         if (Item_Count(ITEM_CATEGORY_ITEM, ITEM_HEALING_HERB, 0) != 0) {
-            amount = (g_ScriptVars[3] != 0) ? (g_ScriptVars[3] * 10 + 10) : 10;
+            amount = HOOK_VALUE(HOOK_PRICE_SELL, (g_ScriptVars[3] != 0) ? (g_ScriptVars[3] * 10 + 10) : 10,
+                                ITEM_CATEGORY_ITEM, ITEM_HEALING_HERB);
             TEXT_Format(g_TextVariables[1], g_AreaPriceFormat, amount);
             g_UIMessageState.request = MSG_AREA021_SOLD_HERB_THANKS;
             Party_AddZenny(amount, 0);

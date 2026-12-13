@@ -1,5 +1,6 @@
 /* The shop screen steps: buying, selling, price percent and equipping a bought item. */
 #include "shop_00.h"
+#include "hooks/mods.h"
 
 static void func_801D3710(void);
 static void Shop_PickPricePercent(u16* result_code);
@@ -281,7 +282,9 @@ MATCH void Shop_BuyChooseItem(void) {
         g_ShopItemCategory = pick[1];
         g_ShopItemId       = pick[2];
         g_ShopItemCount    = 1;
-        g_ShopItemPrice    = Shop_ApplyPercent(Item_GetPrice(g_ShopItemCategory, g_ShopItemId), g_ShopPricePercent);
+        g_ShopItemPrice    = HOOK_VALUE(
+            HOOK_PRICE_BUY, Shop_ApplyPercent(Item_GetPrice(g_ShopItemCategory, g_ShopItemId), g_ShopPricePercent),
+            g_ShopItemCategory, g_ShopItemId);
         g_ShopItemCountMax = g_SaveData.zenny / (u32)g_ShopItemPrice;
         held = Item_Count(g_ShopItemCategory, g_ShopItemId, 0) + Item_Count(g_ShopItemCategory, g_ShopItemId, 1);
         if ((u8)held >= 100) {
@@ -863,8 +866,8 @@ MATCH void Shop_SellConfirm(void) {
             wallet  = &g_SaveData.zenny;
             price   = *wallet + g_ShopItemCount * g_ShopItemPrice;
             *wallet = price;
-            if (price > 9999999) {
-                *wallet = 9999999;
+            if (price > HOOK_VALUE(HOOK_LIMIT_ZENNY, 9999999)) {
+                *wallet = HOOK_VALUE(HOOK_LIMIT_ZENNY, 9999999);
             }
             stock = g_ItemCategoryCounts[g_ShopItemCategory] + g_ShopStockIndex;
             *stock -= g_ShopItemCount;
@@ -1040,9 +1043,9 @@ MATCH u32 Shop_GetSellPrice(ItemCategory category, s32 item_id, s32 antique_shop
     value         = Item_GetPrice(category_byte, item_id & BYTE_MASK) & HALF_MASK;
     if ((antique_shop & BYTE_MASK) && category_byte == ITEM_CATEGORY_ITEM &&
         ((item_id - SHOP_ANTIQUE_FIRST) & BYTE_MASK) < SHOP_ANTIQUE_COUNT) {
-        return value * SHOP_ANTIQUE_PRICE_MULTIPLIER;
+        return HOOK_VALUE(HOOK_PRICE_SELL, value * SHOP_ANTIQUE_PRICE_MULTIPLIER, category_byte, item_id);
     }
-    return value >> 1;
+    return HOOK_VALUE(HOOK_PRICE_SELL, value >> 1, category_byte, item_id);
 }
 
 /* File-local declarations: shop panel configuration bytes and halfwords. */

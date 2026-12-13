@@ -1,5 +1,6 @@
 /* The damage rules: hit rolls, base damage, defense, scaling and poison damage. */
 #include "battle_03.h"
+#include "hooks/mods.h"
 
 static u32 Battle_RollBaseDamage(u8 attacker_slot, u8 target_slot, u8 skip_reduction);
 static u32 Battle_RollHitOnParty(s16 damage, u32 battler_index, u32 target_index);
@@ -197,10 +198,11 @@ MATCH s16 Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id) {
     } else if (ENEMY_COMBATANT(target_slot).turn.damage_flags.value & BATTLER_DAMAGE_IMMUNE) {
         damage = 0;
     }
-    if (damage >= 10000) {
-        damage = 9999;
+    damage = HOOK_VALUE(HOOK_DAMAGE, damage, attacker_slot, target_slot, element_id);
+    if (damage >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999) + 1) {
+        damage = HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999);
     }
-    CLAMP_MIN(damage, -9999);
+    CLAMP_MIN(damage, -HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999));
     return damage;
 }
 

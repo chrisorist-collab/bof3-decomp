@@ -631,8 +631,8 @@ MATCH void Area_DrawGouraudQuad(u32* record) {
             tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
             GFX_AddDitheredDrawMode(GFX_LAYER_BACKDROP, tpage);
             prim = GFX_BeginPolyG4(0);
-            setXY4(prim, DECOMP_VIEWPORT_LEFT(), 0, DECOMP_VIEWPORT_RIGHT(), 0, DECOMP_VIEWPORT_LEFT(), SCREEN_HEIGHT,
-                   DECOMP_VIEWPORT_RIGHT(), SCREEN_HEIGHT);
+            setXY4(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT(), 0, HOOK_VIEWPORT_LEFT(), SCREEN_HEIGHT,
+                   HOOK_VIEWPORT_RIGHT(), SCREEN_HEIGHT);
             if (D_8014933C != 0) {
                 src += 8;
             } else {

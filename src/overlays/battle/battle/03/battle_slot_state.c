@@ -1,5 +1,6 @@
 /* The turn cursor, the stat and rate scaling and the pending state of the battle slots. */
 #include "battle_03.h"
+#include "hooks/mods.h"
 
 /* func_801DDFEC */
 MATCH void Battle_RestoreQueuedItem(u32 battler_index) {
@@ -42,8 +43,8 @@ MATCH s16 Battle_ScaleStat(s32 stat, s32 percent) {
     s32 scaled;
 
     scaled = (stat * percent) / PERCENT_FULL;
-    if (scaled >= 1000) {
-        scaled = 999;
+    if (scaled >= HOOK_VALUE(HOOK_LIMIT_STAT, 999) + 1) {
+        scaled = HOOK_VALUE(HOOK_LIMIT_STAT, 999);
     }
     CLAMP_MIN(scaled, 0);
     return scaled;
@@ -54,8 +55,8 @@ MATCH s16 Battle_ScaleByPercent(s32 base, s32 percent) {
     s32 scaled;
 
     scaled = (base * percent) / PERCENT_FULL;
-    if (scaled >= 10000) {
-        scaled = 9999;
+    if (scaled >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999) + 1) {
+        scaled = HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999);
     }
     CLAMP_MIN(scaled, 0);
     return scaled;
