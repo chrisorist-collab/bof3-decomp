@@ -2,6 +2,7 @@
 #define OVERLAY_ETC_START_08_H
 
 #include "shared/etc.h"
+#include "platform/platform.h"
 
 typedef s32 (*MenuAbilityCallback)(s32 caster_index, s32 target_index, s32 use_battle_record);
 typedef s32 (*MenuItemCallback)(s32 save_slot, s32 record_value);

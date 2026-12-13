@@ -10,6 +10,11 @@ SRC = "src/a.c"
 @pytest.mark.parametrize(
     ("path", "text", "rule", "count"),
     [
+        (SRC, "#include<libcd.h>", "direct-sdk", 1),
+        ("src/game/local.h", '#include "platform/psx/psyq/libgte.h"', "direct-sdk", 1),
+        ("include/sys/cd.h", '#include "platform/sdk.h"', "direct-sdk", 1),
+        (SRC, '#include "platform/platform.h"', "direct-sdk", 0),
+        ("include/platform/sdk.h", "#include <libcd.h>", "direct-sdk", 0),
         (SRC, "GFX_AddPrim(layer, 0x10);", "packet-size", 1),
         (SRC, "Area_CellAddPrim(X(a, b), y, 0, sizeof(POLY_FT4));", "packet-size", 0),
         (SRC, "Battle_CellAddPrims(x, y, d, p, 8, 28, 2);", "packet-size", 1),
@@ -40,7 +45,12 @@ SRC = "src/a.c"
         ("include/hooks/hooks.h", "#if TARGET_PSX\n#endif\n", "conditional", 0),
         ("include/hooks/hooks.h", "#ifndef PORT_X_HOOK\n#endif\n", "conditional", 1),
         ("include/match/bss_aliases.h", "#if !TARGET_PSX\n#endif\n", "conditional", 0),
-        ("include/psx/gpu_types.h", "#if TARGET_PSX\n#endif\n", "conditional", 0),
+        (
+            "include/platform/psx/gpu_types.h",
+            "#if TARGET_PSX\n#endif\n",
+            "conditional",
+            0,
+        ),
         (SRC, "u8 x __attribute__((aligned(4)));\n", "dialect", 1),
         (SRC, "u8 x ALIGNED(4);\n", "dialect", 0),
         (SRC, 'asm(".globl x");\n', "dialect", 1),
@@ -71,7 +81,7 @@ SRC = "src/a.c"
         (SRC, "/* 0x800E4000 */\n", "address", 0),
         (SRC, "x = 0x7FFFFFFF;\n", "address", 0),
         (
-            "include/psx/mem.h",
+            "include/platform/mem.h",
             "#define K 0x1F800000u\n#define Z (u8*)0x80000000u\n",
             "address",
             0,

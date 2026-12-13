@@ -6,6 +6,7 @@
 #include "battle/bmagic.h"
 #include "overlays/battle/battle.h"
 #include "menu/save_data.h"
+#include "platform/platform.h"
 
 /* BattleAbilityPanel and BattleChoicePanel live in include/menu/panel.h. */
 

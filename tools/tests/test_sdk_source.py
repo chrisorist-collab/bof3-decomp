@@ -28,7 +28,7 @@ def compile_leaf(source: Path, output: Path, monkeypatch: pytest.MonkeyPatch) ->
         "-Isrc",
         "-Iinclude",
         "-isystem",
-        "include/psyq",
+        "include/platform/psx/psyq",
         "-G0",
         "-funsigned-char",
         "-msoft-float",

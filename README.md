@@ -94,5 +94,5 @@ files ([third-party tools](third_party/README.md)).
 
 [CC0 1.0](LICENSE) for contributor-written code, to the extent contributors own the rights. *Breath
 of Fire III* belongs to Capcom; this project claims no rights over Capcom's code, data, or marks.
-The PsyQ headers in `include/psyq/` are Sony's, included unmodified for interoperability. See
+The PsyQ headers in `include/platform/psx/psyq/` are Sony's, included unmodified for interoperability. See
 [NOTICE](NOTICE).

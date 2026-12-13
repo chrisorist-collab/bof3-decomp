@@ -2,7 +2,7 @@
 #define OVERLAY_AREA_MAP_H
 
 #include "types.h"
-#include "psx/psyq.h"
+#include "platform/platform.h"
 #include "area/part.h"
 #include "area/area.h"
 #include "sys/actor.h"

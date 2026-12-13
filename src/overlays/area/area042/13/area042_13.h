@@ -5,6 +5,7 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world01.h"
+#include "platform/platform.h"
 
 extern u8       D_801F2C04[];
 /* One-byte views of the colour triplets in the payload table: the retail code names the second and

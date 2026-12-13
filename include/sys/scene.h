@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "match/match.h"
-#include "psx/psyq.h"
+#include "platform/platform.h"
 
 /* The per-frame camera turn step, in the 4096-unit scene rotation. */
 #define AREA_CAMERA_STEP 22

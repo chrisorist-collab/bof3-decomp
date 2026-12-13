@@ -2,7 +2,7 @@
 #define MENU_SAVE_H
 
 #include "types.h"
-#include "psx/mem.h"
+#include "platform/mem.h"
 #include "menu/save_data.h"
 
 /*

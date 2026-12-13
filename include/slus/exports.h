@@ -13,8 +13,7 @@
 #include "common/callback.h"
 #include "sys/scene.h"
 #include "sys/sched.h"
-#include <libsnd.h>
-#include <rand.h>
+#include "platform/platform.h"
 
 /* The menu, shop and start overlays dispatch on the step, then the sub-step and the state within it. */
 typedef struct MenuPhase {

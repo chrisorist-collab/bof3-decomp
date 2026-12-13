@@ -4,6 +4,7 @@
 /* The scenario/sce15ef0/00 overlay's local declarations. */
 
 #include "overlays/scenario/scenario.h"
+#include "platform/platform.h"
 
 /* D_801D1F88 */
 

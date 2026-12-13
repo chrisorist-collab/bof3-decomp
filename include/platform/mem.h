@@ -1,5 +1,5 @@
-#ifndef PSX_MEM_H
-#define PSX_MEM_H
+#ifndef PLATFORM_MEM_H
+#define PLATFORM_MEM_H
 
 #include "platform/config.h"
 #include "platform/types.h"
@@ -30,21 +30,10 @@
 #define PSX_ARENA_MAP_BUNDLE     0x80104000u /* loaded area map bundle */
 #define PSX_ARENA_SND_HEAP       0x8011A000u /* sound VAB header & sequence buffer heap */
 
-/* The one seam for PS1 absolute addresses. PSX_ADDR(address) is the host pointer
- * value for a PS1 address (RAM, scratchpad, kernel RAM, hardware registers). The
- * default is the address itself: PS1 memory sits at its PS1 addresses. A port
- * that maps PS1 memory elsewhere defines PSX_ADDR before including this header.
- * Only MEM_PTR (and so MEM, KERNEL_RAM, SP_PTR, SP_REF, HW_REF) calls it. */
-#ifndef PSX_ADDR
-#define PSX_ADDR(address) ((uptr)(address))
-#endif
-
-/* Inverse of PSX_ADDR: maps a host pointer back to its 32-bit PS1 guest address.
- * Under TARGET_PSX == 1 this is a zero-cost cast; a 64-bit host port overrides
- * PSX_GUEST_ADDR before including this header so guest-address cells never
- * truncate or leak host pointers. */
-#ifndef PSX_GUEST_ADDR
-#define PSX_GUEST_ADDR(ptr) ((u32)(uptr)(ptr))
+#if TARGET_PSX
+#include "platform/psx/mem.h"
+#else
+#include "platform/native/mem.h"
 #endif
 
 /* Records whose only addresses are PsxAddress cells keep their PS1 layout
@@ -101,30 +90,10 @@ typedef u8* PsxAddress;
 #define SP_PTR(type, byte_offset) MEM_PTR(type, SP(byte_offset))
 #define SP_REF(type, byte_offset) MEM(type, SP(byte_offset))
 
-/* retail addresses */
-/* The scratchpad cell at 0x1F800044: the record whose handler is running. The dispatcher sets it before each
- * handler (Actor_DispatchAll, Party_RunFrame, Battle_UpdateEffects); code that runs another record's handler
- * saves it first and restores it after. Its type follows the mode (Actor on the field, PartyMember for a
- * battler, the effect's own record in a spell effect, FishingState while fishing), so `struct Self` is
- * incomplete. Read SELF(Type)->member; set SELF_SET(record); save through a typed local or SELF(void). A
- * unit that must re-read the cell after every store defines FAKE_DECL_SELF_VOLATILE before its first
- * include. */
-#if TARGET_PSX
-#ifdef FAKE_DECL_SELF_VOLATILE
-/* D_1F800044 */
-extern struct Self* volatile g_Self;
-#else
-/* D_1F800044 */
-extern struct Self* g_Self;
-#endif
-#else
-#define g_Self (g_ScratchPad.self)
-#endif
-
 /* The running record viewed as a Type record. */
-#define SELF(type)       ((type*)g_Self)
+#define SELF(type)                ((type*)g_Self)
 
 /* Point the cell at a record of any type: the cell holds the record as an untyped pointer. */
-#define SELF_SET(record) (g_Self = (void*)(record))
+#define SELF_SET(record)          (g_Self = (void*)(record))
 
 #endif

@@ -225,7 +225,12 @@ def include_graph(texts: dict[str, str]) -> dict[str, list[str]]:
     for name, text in texts.items():
         found = []
         for m in INCLUDE.finditer(text):
-            for base in (os.path.dirname(name), "src", "include", "include/psyq"):
+            for base in (
+                os.path.dirname(name),
+                "src",
+                "include",
+                "include/platform/psx/psyq",
+            ):
                 cand = os.path.normpath(os.path.join(base, m[1]))
                 if cand in known:
                     found.append(cand)
@@ -415,7 +420,7 @@ def load(root: Path):
     texts = {
         n: ctext.read(root, n)
         for n in ctext.tracked_c(root)
-        if not n.startswith("include/psyq")
+        if not n.startswith("include/platform/psx/psyq")
     }
     return texts, tables(root), layout_units(root)
 

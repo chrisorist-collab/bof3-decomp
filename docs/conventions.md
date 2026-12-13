@@ -83,8 +83,8 @@ Keep a `U` suffix on `#define` constants compared against unsigned retail operan
 PsyQ is linked into every image: never shadow SDK/libc names or define `CHAR_BIT`, `CHAR_MAX`, or
 `CHAR_MIN`. Call PsyQ functions and macros directly (`CdControl`, `setXY0`, `setRGB0`, `getClut`,
 `gte_*`) rather than open-coding or wrapping them 1-to-1; keep open-coded forms only where the SDK
-macro changes bytes (`kept: <reason>`). Keep `include/psyq/` unmodified; game-only SDK additions live
-in `include/psx/psyq.h`.
+macro changes bytes (`kept: <reason>`). Keep `include/platform/psx/psyq/` unmodified; game-only SDK additions live
+in `include/platform/sdk.h`.
 
 ## Comments
 

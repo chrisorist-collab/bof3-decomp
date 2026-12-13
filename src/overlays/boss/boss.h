@@ -3,6 +3,7 @@
 
 #include "game.h"
 #include "battle/functions.h"
+#include "platform/platform.h"
 
 void Battle_CancelTurn(u8 battler_index);
 

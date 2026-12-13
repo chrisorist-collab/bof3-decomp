@@ -1,6 +1,6 @@
 #include "engine/sdk/spu.h"
 #include "match/match.h"
-#include "psyq/libspu.h"
+#include "platform/psx/psyq/libspu.h"
 
 /* Report key and envelope state for the lowest selected voice, or -1 for no valid voice. */
 /* func_801682E0 */

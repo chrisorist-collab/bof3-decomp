@@ -8,7 +8,7 @@
 #include "match/match.h"
 #include "common/geometry.h"
 #include "game/character.h"
-#include "psx/mem.h"
+#include "platform/mem.h"
 #include "sys/actor.h"
 #include "sys/task.h"
 #include "types.h"

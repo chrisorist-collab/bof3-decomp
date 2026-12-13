@@ -2,7 +2,7 @@
 
 Game source reads like 1997 C: no conditional compilation, no platform or compiler knowledge. Every
 difference between the 1997 PS1 compiler and modern targets lives in the seam header folders
-(`include/platform/`, `include/psx/`, `include/hooks/`, `include/match/`, plus the thin
+(`include/platform/`, `include/hooks/`, `include/match/`, plus the thin
 `include/types.h` facade). Each seam macro has a matching form (`-DTARGET_PSX=1`, `MATCHING=1`,
 token-identical to retail) and a portable form (`-DTARGET_PSX=0` or `-DNON_MATCHING=1`,
 `AVOID_UB=1`).
@@ -41,10 +41,10 @@ game.h
         string.h     strcat, strcpy, strlen, strncmp, strncpy
                      memcpy, memmove, memset
   common.h
-    psx/psyq.h       graphics, geometry, CD, kernel, sound
+    platform/platform.h  graphics, geometry, CD, kernel, sound
 ```
 
-The retail compiler searches `include/psyq`. PsyQ 3.7's `string.h` includes
+The retail compiler searches `include/platform/psx/psyq`. PsyQ 3.7's `string.h` includes
 `strings.h`, which imports `memory.h`. The retail image supplies the functions
 at the addresses in its symbol table. The standalone native build searches
 `native/psyq` for generated declarations. A port can supply its own headers and

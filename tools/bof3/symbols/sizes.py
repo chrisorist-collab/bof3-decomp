@@ -48,7 +48,7 @@ FLAGS = (
     "-Isrc",
     "-Iinclude",
     "-isystem",
-    "include/psyq",
+    "include/platform/psx/psyq",
 )
 
 

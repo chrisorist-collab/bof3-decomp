@@ -9,6 +9,7 @@
 #include "shared/etc.h"
 #include "sys/loader_tail.h"
 
+#include "platform/platform.h"
 #include "engine/actor/ops/ops.h"
 #include "engine/actor/task/task.h"
 #include "engine/area/action/action.h"

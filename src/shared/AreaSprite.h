@@ -2,7 +2,7 @@
 #define OVERLAY_AREA_SPRITE_H
 
 #include "common/geometry.h"
-#include "psx/psyq.h"
+#include "platform/platform.h"
 
 typedef struct AreaSprite {
     u8      flags;

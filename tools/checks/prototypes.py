@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """`check-prototypes`: every prototype names its parameters as its definition does (no disc, no compiler needed).
 
-Sites, one per (file, function, class); the SDK headers in include/psyq/ are the library's own and are skipped:
+Sites, one per (file, function, class); the SDK headers in include/platform/psx/psyq/ are the library's own and are skipped:
 
 - unnamed: a prototype or definition with a parameter that has no name.
 - name-differs: a prototype whose parameter names are not those of the definition it declares (the definition's names
@@ -41,7 +41,7 @@ PLACEHOLDER = re.compile(r"^(?:arg\d+|a\d+|param_\d+)$")
 NAMED_POINTER = re.compile(r"\(\s*\*\s*\w+\s*\)")
 UNUSED = re.compile(r"^unused\w*$")
 FAMILY = re.compile(r"^src/(?:overlays/)?([a-z0-9]+)(?:/|$)")
-SKIP = ("include/psyq/",)
+SKIP = ("include/platform/psx/psyq/",)
 
 Site = tuple[str, str, str]
 

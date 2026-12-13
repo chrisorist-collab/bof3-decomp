@@ -83,3 +83,9 @@ file = "src/overlays/scenario/scena00/00/scene_frame.c"
 kind = "avoid-ub"
 count = 1
 reason = "Scene_DriftSteamLeft indexes g_SceneSteamDriftY[16] on the final Actor_Clear() tick (counter_09 == 64), 1 byte past the 16-byte table"
+
+[[kept]]
+file = "src/engine/sdk/SpuGetKeyStatus.c"
+kind = "direct-sdk"
+count = 1
+reason = "The SDK reimplementation keeps the verbatim PsyQ long/unsigned long prototype; the generated host SDK declares int32_t/uint32_t, which conflicts with the definition on 64-bit hosts."

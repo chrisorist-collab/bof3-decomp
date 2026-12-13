@@ -1,6 +1,7 @@
 #ifndef OVERLAY_WORLD00_AREA008_13_H
 #define OVERLAY_WORLD00_AREA008_13_H
 #include "overlays/area/worlds/world00.h"
+#include "platform/platform.h"
 
 #define WORLD00_AREA008_SCRATCH_PTR SELF(volatile Actor)
 

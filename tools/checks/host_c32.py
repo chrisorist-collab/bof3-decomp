@@ -44,7 +44,7 @@ FLAGS = [
     "-Isrc",
     "-Iinclude",
     "-isystem",
-    "include/psyq",
+    "include/platform/psx/psyq",
     "-O2",
     "-Wreturn-type",
     "-Wcast-function-type",
@@ -157,7 +157,7 @@ def parse(stderr: str) -> dict[Site, list[str]]:
         elif TOP.match(line):
             function = "-"
         elif (m := WARNING.match(line)) and m[4] in WARNING_CLASS:
-            if m[1].startswith("include/psyq/"):
+            if m[1].startswith("include/platform/psx/psyq/"):
                 continue
             cls = WARNING_CLASS[m[4]]
             if cls == "argument-type" and not m[3].startswith("passing argument"):

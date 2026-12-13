@@ -34,7 +34,7 @@ Three macros select a declaration variant when headers are first included, so th
 appear **before the unit's first `#include`**. Each pair shares one name with a different qualifier
 or visibility; never merge them or move the `#define` into a header:
 
-- `FAKE_DECL_SELF_VOLATILE` (`include/psx/mem.h`): `volatile` view of `g_Self`.
+- `FAKE_DECL_SELF_VOLATILE` (`include/platform/mem.h`): `volatile` view of `g_Self`.
 - `FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE` (`include/slus/data.h`): `volatile u8 g_GfxPalettePending`.
 - `ENGINE_LOCAL_DECLS` (engine module headers): prototypes visible only to `slus` and `game/00`
   (hiding them from overlays is required because overlays without a prototype compile calls

@@ -3,9 +3,7 @@
 # A header in include/ may include only its own folder/unit and strictly lower layers.
 
 [layers]
-"psyq" = 0
 "platform" = 1
-"psx" = 2
 "hooks" = 2
 "types.h" = 3
 "common" = 4

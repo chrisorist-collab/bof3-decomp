@@ -8,10 +8,9 @@ from checks import include_layers
 
 SAMPLE_CONFIG = """\
 [layers]
-"psyq" = 0
 "types.h" = 1
 "common" = 2
-"psx" = 2
+"platform" = 2
 "sys" = 3
 "game" = 5
 
@@ -56,15 +55,15 @@ def test_upward_and_same_layer_cross_folder_includes_fail(tmp_path: Path) -> Non
     inc, cfg = _setup(
         tmp_path,
         {
-            "common/util.h": '#include "psx/mem.h"\n',
-            "psx/mem.h": '#include "types.h"\n',
+            "common/util.h": '#include "platform/mem.h"\n',
+            "platform/mem.h": '#include "types.h"\n',
             "sys/cd.h": '#include "game/state.h"\n',
             "game/state.h": '#include "types.h"\n',
         },
     )
     problems = include_layers.check_tree(inc, cfg)
     assert len(problems) == 2
-    assert any("common/util.h" in p and "psx/mem.h" in p for p in problems)
+    assert any("common/util.h" in p and "platform/mem.h" in p for p in problems)
     assert any("sys/cd.h" in p and "game/state.h" in p for p in problems)
 
 

@@ -5,6 +5,7 @@
  * includes the file. */
 
 #include "overlays/scenario/scenario.h"
+#include "platform/platform.h"
 
 void func_801F3C3C(s32 value);
 /* D_800E4C1E declared in area/area.h. */

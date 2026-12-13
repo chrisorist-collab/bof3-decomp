@@ -7,7 +7,7 @@
 
 #include "game.h"
 #include "sys/intr.h"
-#include <libpress.h>
+#include "platform/platform.h"
 
 /* retail addresses */
 #define LOGO_WORK_BASE 0x8003B800 /* the work area Logo_Init carves at +0x2D00/+0xA500/+0x10480 */

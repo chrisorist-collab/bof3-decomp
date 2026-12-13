@@ -48,7 +48,7 @@ if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
 
 from bof3.adapters.config import SPLIT, read_symbols
-from bof3.adapters.git import changed_files, git, ls_files, ok
+from bof3.adapters.git import cat_files, changed_files, git, ls_files, ok
 from bof3.diff import added_lines as added_diff_lines
 from bof3.diff import removed_lines, renames
 from bof3.resolve.layout import target_of
@@ -428,7 +428,7 @@ def renamed_from(ref: str) -> dict[str, str]:
 
 
 def base_text(ref: str, path: str) -> str:
-    return git("show", f"{ref}:{path}", check=False)
+    return cat_files(ref, [path])[path]
 
 
 def added_lines(ref: str):
@@ -488,7 +488,7 @@ def worktree_text(path: str) -> str:
         path = moved[path]
     if Path(path).is_file():
         return Path(path).read_text(encoding="utf-8", errors="replace")
-    return git("show", f"HEAD:{path}", check=False)
+    return base_text("HEAD", path)
 
 
 def fold_moves(new: set[str], gone: set[str]) -> tuple[set[str], set[str]]:
@@ -534,7 +534,7 @@ def _report_new_names(ref: str) -> bool:
                 file=sys.stderr,
             )
             bad = True
-        if not path.startswith("include/psyq"):
+        if not path.startswith("include/platform/psx/psyq"):
             if has_line_comment(text):
                 print(
                     f"{path}:{line}: '//' comment is not C89; use /* ... */",
@@ -550,7 +550,13 @@ def _report_new_names(ref: str) -> bool:
                     file=sys.stderr,
                 )
                 bad = True
-        if path.startswith(("include/psyq", "include/psx")):
+        if path.startswith(
+            (
+                "include/platform/psx/",
+                "include/platform/mem.h",
+                "include/platform/sdk.h",
+            )
+        ):
             continue
         if path == "include/common/util.h":
             continue  # the generic helpers may name arrays and bits directly

@@ -26,7 +26,7 @@ def _compile(
         "-DTARGET_PSX=0",
         f"-I{INCLUDE}",
         "-isystem",
-        str(INCLUDE / "psyq"),
+        str(INCLUDE / "platform/psx/psyq"),
         *(extra or []),
         "-x",
         "c++" if compiler.endswith("++") else "c",
@@ -45,6 +45,24 @@ def _compile(
 
 def _has_tool(name: str) -> bool:
     return shutil.which(name) is not None
+
+
+@pytest.mark.skipif(not _has_tool("gcc"), reason="gcc not installed")
+def test_only_native_builds_can_select_an_sdk_header(tmp_path: Path) -> None:
+    (tmp_path / "selected.h").write_text(
+        '#include "platform/native/sdk.h"\nextern u8 selected_status;\n'
+    )
+    flags = [f"-I{tmp_path}", '-DPLATFORM_SDK_HEADER="selected.h"']
+    code = (
+        '#include "platform/platform.h"\nu8 status(void) { return selected_status; }\n'
+    )
+    native = _compile("gcc", "c11", code, extra=flags, tmp_path=tmp_path)
+    assert native.returncode == 0, native.stderr
+    exact = _compile(
+        "gcc", "c11", code, extra=[*flags, "-DMATCHING=1"], tmp_path=tmp_path
+    )
+    assert exact.returncode != 0
+    assert "cannot replace the PS1 SDK" in exact.stderr
 
 
 @pytest.mark.skipif(not _has_tool("gcc"), reason="gcc not installed")
@@ -247,7 +265,7 @@ def test_scalar_parts_follow_byte_order_and_keep_storage_offsets(target: str) ->
             "-ffreestanding",
             f"-I{INCLUDE}",
             "-isystem",
-            str(INCLUDE / "psyq"),
+            str(INCLUDE / "platform/psx/psyq"),
             "-O2",
             "-S",
             "-emit-llvm",

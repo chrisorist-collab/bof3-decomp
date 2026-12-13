@@ -1,7 +1,7 @@
 #ifndef SCENARIO_EFFECT_H
 #define SCENARIO_EFFECT_H
 
-#include "psx/mem.h"
+#include "platform/mem.h"
 #include "types.h"
 #include "scenario/party.h"
 

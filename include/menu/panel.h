@@ -4,7 +4,7 @@
 #include "common/geometry.h"
 #include "gfx/prim.h"
 #include "match/match.h"
-#include "psx/psyq.h"
+#include "platform/platform.h"
 #include "types.h"
 
 /* The menu system: a screen is a set of panel task records animated into place,

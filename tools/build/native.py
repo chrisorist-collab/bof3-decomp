@@ -116,7 +116,7 @@ HOSTED = frozenset(
 DEFINED_TYPES = frozenset("ABCDGRSTVW")
 #: PsyQ SDK .data/.rodata span in exe/slus_004_22 (_spu_RXX..g_GpuGp1); supplied by the PsyQ provider.
 SLUS_SDK_DATA_RANGE = (0x80183AB0, 0x8018B2B4)
-#: PS1 scratchpad and fixed low-RAM DMA arenas (include/psx/mem.h): must alias via PSX_ADDR, never standalone globals.
+#: PS1 scratchpad and fixed low-RAM DMA arenas (include/platform/mem.h): must alias via PSX_ADDR, never standalone globals.
 FIXED_ARENA_RANGES = (
     (0x1F800000, 0x1F800400),  # SCRATCH_PAD
     (0x80010000, 0x80096800),  # text, gfx prim, area height, palettes, party sprites
@@ -1497,12 +1497,12 @@ def emit(
         )
     if host_sdk:
         emit_host_sdk(root, out / "psyq", shutil.which("clang"))
+        write_if_changed(out / "stub_platform.c", stub_text(root, images))
     write_if_changed(out / "native_slots.h", slots_header_text())
     write_if_changed(
         out / "slots.c",
         slots_text(w, slot_table, state_chunks=state_chunks, ptr_chunks=ptr_chunks),
     )
-    write_if_changed(out / "stub_platform.c", stub_text(root, images))
     write_if_changed(out / "sources.tsv", "".join(listing))
     write_if_changed(stamp, digest + "\n")
     return 0
@@ -1521,7 +1521,7 @@ MIPS_ASM_MACRO = re.compile(
 )
 RECORD = re.compile(r"typedef\s+(?:struct|union)\s*\w*\s*\{")
 #: The barrel the size probe compiles: every SDK record the game can see.
-PROBE_INCLUDE = "psx/psyq.h"
+PROBE_INCLUDE = "platform/sdk.h"
 
 
 def _strip_mips_asm(text: str) -> str:
@@ -1542,7 +1542,7 @@ def host_sdk_text(text: str) -> str:
 
     The PS1 ``long`` is 32 bits; a host's may be 64. Every ``long`` and ``unsigned long`` becomes
     ``int32_t``/``uint32_t`` (32-bit), except a primitive's ``tag`` cell, which links the
-    ordering table and keeps the ``O_TAG`` seam (``include/psx/gpu_types.h``). MIPS inline-asm macros
+    ordering table and keeps the ``O_TAG`` seam (``include/platform/psx/gpu_types.h``). MIPS inline-asm macros
     (``inline_c.h``) become no-op expressions that still evaluate their arguments.
     PsyQ's K&R-era string/format prototypes (``printf``, ``sprintf``, ``strncmp``) take ``const char *``
     on a host so ``-Werror=incompatible-pointer-types-discards-qualifiers`` passes under Clang.
@@ -1708,7 +1708,7 @@ def ps1_sizes(
 
 def emit_host_sdk(root: Path, out: Path, clang: str | None) -> None:
     """Write the host SDK headers with PS1 size checks for pointer-free records."""
-    sdk = root / "include" / "psyq"
+    sdk = root / "include/platform/psx/psyq"
     # Leave <stddef.h> to the compiler, including in an existing build tree.
     (out / "stddef.h").unlink(missing_ok=True)
     headers = sorted(p for p in sdk.rglob("*.h") if p.name != "stddef.h")

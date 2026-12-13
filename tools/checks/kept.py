@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail when a change loses or degrades a named thing that the merge base has.
 
-The check reads every C source and header under `src/` and `include/` (not `include/psyq`)
+The check reads every C source and header under `src/` and `include/` (not `include/platform/psx/psyq`)
 that changed between `git merge-base REF HEAD` and HEAD, at both revisions, and compares:
 
 - `static inline` helpers, function names and globals (`g_`, `s_` and every other non-default name);
@@ -82,6 +82,8 @@ from bof3.symbols import renames as renaming
 from harness.cparse import mask
 
 CLANG = os.environ.get("CHECK_KEPT_CLANG", "clang")
+# A comparison can straddle the move of the vendor headers.
+SDK_DIRS = ("include/platform/psx/psyq/", "include/psyq/")
 CLANG_FLAGS = [
     "--target=mipsel-unknown-elf",
     "-DPSX_ABI=1",
@@ -93,8 +95,7 @@ CLANG_FLAGS = [
     "-DLANGUAGE_C",
     "-Isrc",
     "-Iinclude",
-    "-isystem",
-    "include/psyq",
+    *(arg for sdk in SDK_DIRS for arg in ("-isystem", sdk)),
 ]
 DEFAULT_NAME = re.compile(
     r"^(?:(?:func|D|jtbl|jpt|s_gap|L)_[0-9A-Fa-f]{8}\w*|unk\w*|pad\w*|field_\w*|_+\w*)$"
@@ -361,7 +362,7 @@ def extract(rev: str, into: Path) -> None:
 def tracked(path: str) -> bool:
     return (
         path.startswith(("src/", "include/"))
-        and not path.startswith("include/psyq/")
+        and not path.startswith(SDK_DIRS)
         and path.endswith((".c", ".h"))
     )
 
@@ -817,7 +818,7 @@ def owner_files(tree: Path, names: set[str], changed: set[str]) -> set[str]:
     for top in ("src/engine", "include"):
         for path in (tree / top).glob("**/*.h"):
             rel = path.relative_to(tree).as_posix()
-            if rel in changed or rel.startswith("include/psyq") or not tracked(rel):
+            if rel in changed or not tracked(rel):
                 continue
             if pattern.search(path.read_text(encoding="utf-8", errors="replace")):
                 found.add(rel)

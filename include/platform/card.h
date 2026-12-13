@@ -1,5 +1,5 @@
-#ifndef PSX_CARD_H
-#define PSX_CARD_H
+#ifndef PLATFORM_CARD_H
+#define PLATFORM_CARD_H
 
 #include "platform/config.h"
 

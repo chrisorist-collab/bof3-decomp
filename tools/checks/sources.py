@@ -202,7 +202,11 @@ def main() -> int:
     if lines:
         lines.append("name the source in its image's layout, or delete it")
     members = find_members(
-        {f: t for f, t in texts.items() if not f.startswith("include/psyq/")}
+        {
+            f: t
+            for f, t in texts.items()
+            if not f.startswith("include/platform/psx/psyq/")
+        }
     )
     lines += [f"{f}:{line}: struct member has an enum type" for f, line in members]
     if members:

@@ -7,8 +7,8 @@
 #include "common/geometry.h"
 #include "match/match.h"
 #include "common/color.h"
-#include "psx/mem.h"
-#include "psx/psyq.h"
+#include "platform/mem.h"
+#include "platform/platform.h"
 #include "types.h"
 
 /* The sparkle ray: the screen point it leaves, the sweep angle of its rays and the shade they fade to. */
@@ -62,7 +62,7 @@ ASSERT_PSX_OFFSET(ScratchPad, unk_48, 0x048);
 ASSERT_PSX_SIZE(ScratchPad, SCRATCH_PAD_SIZE);
 
 /* The scratchpad as a typed object at a byte offset: SPAD(0u)->cells.bytes[0]. The existing
- * SCRATCH_PAD/SP/SP_PTR/SP_REF helpers in psx/mem.h keep working. */
+ * SCRATCH_PAD/SP/SP_PTR/SP_REF helpers in platform/mem.h keep working. */
 #define SPAD(byte_offset) SP_PTR(ScratchPad, byte_offset)
 
 /* ScratchPad.vectors as the symbol the area, bmagic and scenario code names directly. */

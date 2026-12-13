@@ -1203,9 +1203,9 @@ def _image_units(root: Path, document: dict) -> list[dict[str, object]]:
 
 
 def _sdk_names(root: Path) -> list[str]:
-    """Return sorted SDK symbol names from sdk_units.jsonl, include/psyq, and symbols/*.toml."""
+    """Return sorted SDK symbol names from sdk_units.jsonl, include/platform/psx/psyq, and symbols/*.toml."""
     names: set[str] = set()
-    psyq_dir = root / "include" / "psyq"
+    psyq_dir = root / "include/platform/psx/psyq"
     if psyq_dir.is_dir():
         for h in psyq_dir.rglob("*.h"):
             names |= set(SDK_PROTO.findall(h.read_text(errors="replace")))

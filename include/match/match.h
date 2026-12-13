@@ -11,7 +11,7 @@
 
 /*
  * Pre-include declaration switches (define before the first #include when a TU needs a different qualifier):
- *   FAKE_DECL_SELF_VOLATILE                     psx/mem.h
+ *   FAKE_DECL_SELF_VOLATILE                     platform/mem.h
  *   FAKE_DECL_GAME_AREA_ID_VOLATILE             slus/data.h
  *   FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE slus/data.h
  *   FAKE_DECL_AREA_SCROLL_TARGET_VOLATILE       slus/data.h

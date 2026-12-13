@@ -2,7 +2,7 @@
 #define PSX_HW_H
 
 #include "platform/types.h"
-#include "psx/mem.h"
+#include "platform/mem.h"
 
 /* The hardware seam: HW_REF reaches the PS1 MMIO window. The BIOS vector and
  * kernel addresses name the low-memory region the kernel owns. */

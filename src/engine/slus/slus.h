@@ -5,6 +5,7 @@
 /* The main executable's local declarations. */
 #include "game.h"
 
+#include "platform/platform.h"
 #include "sys/cd.h"
 #include "sys/exe.h"
 #include "sys/loader_tail.h"

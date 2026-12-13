@@ -1,6 +1,6 @@
 /* area037: one source file; the bytes show no boundary inside this image. */
 #include "area037_13.h"
-#include <inline_c.h>
+#include "platform/platform.h"
 
 static void func_801F2D44(void);
 

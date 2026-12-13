@@ -115,7 +115,7 @@ def test_an_argument_pointer_mismatch_and_an_implicit_call_are_sites_an_assignme
         "src/a.c:3:3: warning: passing argument 1 of 'g' from incompatible pointer type [-Wincompatible-pointer-types]\n"
         "src/a.c:4:3: warning: assignment to 'int *' from incompatible pointer type 'char *' [-Wincompatible-pointer-types]\n"
         "src/a.c:5:3: warning: implicit declaration of function 'h' [-Wimplicit-function-declaration]\n"
-        "include/psyq/x.h:1:1: warning: implicit declaration of function 'k' [-Wimplicit-function-declaration]\n"
+        "include/platform/psx/psyq/x.h:1:1: warning: implicit declaration of function 'k' [-Wimplicit-function-declaration]\n"
     )
     assert set(parse(err)) == {
         ("src/a.c", "f", "argument-type"),

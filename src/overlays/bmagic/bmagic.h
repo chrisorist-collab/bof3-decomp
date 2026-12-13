@@ -3,6 +3,7 @@
 
 #include "game.h"
 #include "overlays/battle/battle.h"
+#include "platform/platform.h"
 
 #define BMAGIC_PHASE_ANGLE(phase)    ((phase) << 6)
 #define BMAGIC_PHASE_MASK            0x3F

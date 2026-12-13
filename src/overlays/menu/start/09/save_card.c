@@ -1,6 +1,6 @@
 /* The memory card access routines of the save overlay. */
 #include "start_09.h"
-#include "psx/card.h"
+#include "platform/card.h"
 
 static void SAVE_PollCard(void);
 static void SAVE_PollSoftwareEvents(void);

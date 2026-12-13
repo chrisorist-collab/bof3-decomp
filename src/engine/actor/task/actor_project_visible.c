@@ -1,7 +1,7 @@
 #define FAKE_DECL_SELF_VOLATILE
 #include "engine/slus/slus.h"
 #include "hooks/viewport.h"
-#include <inline_c.h>
+#include "platform/platform.h"
 
 /* Projects the area position through the GTE and registers visible actors. */
 /* func_8015A9A4 */

@@ -19,7 +19,7 @@ if [ -n "$bad" ]; then
 fi
 
 # Includes start at a root (src/ or include/), as in "overlays/area/X.h"; Python imports name the package.
-relative=$(git grep -nE '#[[:space:]]*include[[:space:]]+"\.\.?/' -- src include ':!include/psyq'
+relative=$(git grep -nE '#[[:space:]]*include[[:space:]]+"\.\.?/' -- src include ':!include/platform/psx/psyq'
 	git grep -nE '^[[:space:]]*from \.+[A-Za-z_]* import' -- '*.py') || true
 if [ -n "$relative" ]; then
 	echo "check-tree: relative includes or imports:"
@@ -28,7 +28,7 @@ if [ -n "$relative" ]; then
 	exit 1
 fi
 # One object has one C name: an asm label binds a second identifier to a symbol (`extern u8 x_byte __asm__("x");`).
-labelled=$(git grep -nE '(__asm__|\basm)[[:space:]]*\([[:space:]]*"[A-Za-z_]' -- src include ':!include/psyq') || true
+labelled=$(git grep -nE '(__asm__|\basm)[[:space:]]*\([[:space:]]*"[A-Za-z_]' -- src include ':!include/platform/psx/psyq') || true
 if [ -n "$labelled" ]; then
 	echo "check-tree: asm labels on declarations:"
 	echo "$labelled"
@@ -44,7 +44,7 @@ if [ -n "$dotted" ]; then
 	exit 1
 fi
 # A definition takes its parameter types in the parentheses: an old-style one names only identifiers there (`f(void)` is ANSI) and declares them before its brace.
-oldstyle=$(git grep -lzE '^[A-Za-z_].*[A-Za-z_][A-Za-z0-9_]*\([[:space:]]*[A-Za-z_][A-Za-z0-9_]*([[:space:]]*,[[:space:]]*[A-Za-z_][A-Za-z0-9_]*)*[[:space:]]*\)' -- src include ':!include/psyq' | xargs -0 -r awk '
+oldstyle=$(git grep -lzE '^[A-Za-z_].*[A-Za-z_][A-Za-z0-9_]*\([[:space:]]*[A-Za-z_][A-Za-z0-9_]*([[:space:]]*,[[:space:]]*[A-Za-z_][A-Za-z0-9_]*)*[[:space:]]*\)' -- src include ':!include/platform/psx/psyq' | xargs -0 -r awk '
 	FNR == 1 { head = "" }
 	head != "" {
 		if ($0 ~ /^[[:space:]]*\{/) { if (decls) print head; head = ""; next }

@@ -142,23 +142,23 @@ CASES = [
     ),
     (
         "redefine SELF_BYTES",
-        {"include/psx/mem.h": "#define A 1\n"},
-        {"include/psx/mem.h": "#define A 1\n#define SELF_BYTES ((u8*)g_Self)\n"},
+        {"include/platform/mem.h": "#define A 1\n"},
+        {"include/platform/mem.h": "#define A 1\n#define SELF_BYTES ((u8*)g_Self)\n"},
         "task read by offset",
     ),
     (
         "redefine FIELD",
-        {"include/psx/mem.h": "#define A 1\n"},
+        {"include/platform/mem.h": "#define A 1\n"},
         {
-            "include/psx/mem.h": "#define A 1\n#define FIELD(type, base, off) (*(type*)((u8*)(base) + (u32)(off)))\n"
+            "include/platform/mem.h": "#define A 1\n#define FIELD(type, base, off) (*(type*)((u8*)(base) + (u32)(off)))\n"
         },
         "removed offset macro",
     ),
     (
         "redefine FIELD_PTR",
-        {"include/psx/mem.h": "#define A 1\n"},
+        {"include/platform/mem.h": "#define A 1\n"},
         {
-            "include/psx/mem.h": "#define A 1\n#define FIELD_PTR(type, base, off) ((type*)((u8*)(base) + (u32)(off)))\n"
+            "include/platform/mem.h": "#define A 1\n#define FIELD_PTR(type, base, off) ((type*)((u8*)(base) + (u32)(off)))\n"
         },
         "removed offset macro",
     ),

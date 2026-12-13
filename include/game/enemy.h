@@ -10,7 +10,7 @@
 
 #include "types.h"
 #include "game/records.h"
-#include "psx/mem.h"
+#include "platform/mem.h"
 
 /* One byte per resistance slot. */
 #define RES_INDEX_COUNT     9

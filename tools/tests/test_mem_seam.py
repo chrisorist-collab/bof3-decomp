@@ -1,4 +1,4 @@
-"""The memory seam (include/psx/mem.h): PSX_ADDR is the only place a PS1 absolute address becomes a pointer."""
+"""The memory seam (include/platform/mem.h): PSX_ADDR is the only place a PS1 absolute address becomes a pointer."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ FLAGS = [
     "-Isrc",
     "-Iinclude",
     "-isystem",
-    "include/psyq",
+    "include/platform/psx/psyq",
 ]
 TRANSLATE = "-DPSX_ADDR(a)=(test_translate(a))"
 LITERAL_CAST = re.compile(r"\(\s*[A-Za-z_][\w\s]*\*+\s*\)\s*\(?\s*0[xX]8[0-9A-Fa-f]{7}")
@@ -31,7 +31,7 @@ pytestmark = pytest.mark.skipif(shutil.which("gcc") is None, reason="no host gcc
 def test_each_absolute_macro_goes_through_the_hook(tmp_path: Path) -> None:
     unit = tmp_path / "seam.c"
     unit.write_text(
-        '#include "psx/mem.h"\n#include "psx/hw.h"\n'
+        '#include "platform/mem.h"\n#include "platform/psx/hw.h"\n'
         "u32 mem(void) { return MEM(u32, 0x800E4000u); }\n"
         "u8* ptr(void) { return MEM_PTR(u8, 0x800E4000u); }\n"
         "u8* kernel(void) { return KERNEL_RAM(0u); }\n"

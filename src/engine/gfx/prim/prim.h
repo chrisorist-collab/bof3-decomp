@@ -2,7 +2,7 @@
 #define OVERLAY_GFX_PRIM_H
 
 #include "types.h"
-#include "psx/psyq.h"
+#include "platform/platform.h"
 
 /* func_8014E564 */
 void GFX_ClearRect(s16 x, s16 y, s16 width, s16 height);

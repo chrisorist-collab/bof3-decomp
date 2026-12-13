@@ -5,6 +5,7 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world02.h"
+#include "platform/platform.h"
 
 /* The arrow cell of each torch gauge state. */
 extern TorchGaugeCells D_801F2C04;

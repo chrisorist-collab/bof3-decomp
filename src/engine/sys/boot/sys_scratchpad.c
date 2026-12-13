@@ -1,6 +1,6 @@
 /* The scratchpad init. */
 #include "engine/slus/slus.h"
-#include <inline_c.h>
+#include "platform/platform.h"
 
 /* Arms the scratch task for a panel record. */
 /* func_8015AC8C */

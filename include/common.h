@@ -8,8 +8,8 @@
 #include "common/fixed.h"
 #include "common/geometry.h"
 
-#include "psx/psyq.h"
-#include "psx/mem.h"
+#include "platform/platform.h"
+#include "platform/mem.h"
 
 #include "match/match.h"
 

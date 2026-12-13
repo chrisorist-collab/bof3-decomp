@@ -21,7 +21,7 @@
 
 #include "common/callback.h"
 #include "match/match.h"
-#include "psx/mem.h"
+#include "platform/mem.h"
 #include "common/geometry.h"
 #include "common/color.h"
 #include "types.h"

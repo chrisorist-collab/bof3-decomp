@@ -6,6 +6,7 @@
 
 #include "overlays/area/worlds/world03.h"
 #include "scenario/effect.h"
+#include "platform/platform.h"
 
 /* The fixed work record the dispatch compares the work pointer against. */
 /* The area flag byte the request step sets. */

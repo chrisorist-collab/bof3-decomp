@@ -5,7 +5,7 @@
 
 #include "common/geometry.h"
 #include "area/area.h"
-#include "psx/psyq.h"
+#include "platform/platform.h"
 
 /* One of the 128 falling sparks at AREA_WORK: the walkers fall it by its speed each frame and clear it below the actor's ground height. */
 typedef struct AreaSpark {

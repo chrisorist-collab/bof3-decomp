@@ -1,7 +1,7 @@
 # Third-party tools
 
 This table lists every third-party tool and source the build, the matching tools and the references
-use. The repository redistributes none of them except the PsyQ headers in `include/psyq/`; everything
+use. The repository redistributes none of them except the PsyQ headers in `include/platform/psx/psyq/`; everything
 else is a git submodule pin, a locked package or a download checked against a sha256. Licenses come
 from each project's repository; read the upstream terms before you redistribute anything.
 
@@ -11,7 +11,7 @@ from each project's repository; read the upstream terms before you redistribute 
 | GNU binutils (PSn00bSDK `gcc-mipsel-none-elf` 12.3.0) | GPL | `tools/setup.sh` downloads the release zip | no |
 | `psyq-obj-parser` | see [maspsx](https://github.com/mkst/maspsx) | `tools/setup.sh` downloads the release binary | no |
 | PsyQ 3.7 SDK (objects and libraries) | Sony, proprietary | `tools/psyq.sh` fetches the archive from archive.org at your own responsibility | no |
-| PsyQ 3.7 headers | Sony, proprietary | tracked in `include/psyq/`, unmodified, for interoperability | yes |
+| PsyQ 3.7 headers | Sony, proprietary | tracked in `include/platform/psx/psyq/`, unmodified, for interoperability | yes |
 | `maspsx` | MIT | submodule | pin only |
 | `decomp-permuter` | MIT | submodule | pin only |
 | `asm-differ` | Unlicense | submodule | pin only |

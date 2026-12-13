@@ -480,7 +480,9 @@ def check_data_file(path: str, lines: list[str]) -> list[Finding]:
 def tracked() -> tuple[list[str], list[str], list[str]]:
     paths = ls_files("include", "src", root=ROOT)
     headers = [
-        f for f in paths if f.endswith(".h") and not f.startswith("include/psyq/")
+        f
+        for f in paths
+        if f.endswith(".h") and not f.startswith("include/platform/psx/psyq/")
     ]
     data = [f for f in paths if f.endswith(".c")]
     symbols = [
@@ -501,7 +503,11 @@ def changed(ref: str) -> tuple[list[str], list[str], list[str]]:
         root=ROOT,
     )
     return (
-        [f for f in paths if f.endswith(".h") and not f.startswith("include/psyq/")],
+        [
+            f
+            for f in paths
+            if f.endswith(".h") and not f.startswith("include/platform/psx/psyq/")
+        ],
         [f for f in paths if f.endswith(".c")],
         [f for f in paths if f.startswith(f"{SPLIT}/") and f.endswith(".toml")],
     )

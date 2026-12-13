@@ -5,7 +5,7 @@
 
 /* ABS comes from PsyQ <abs.h>. Not abs(): ABS(a - b) recomputes the difference on the
  * negative path, abs() negates the computed value. */
-#include <abs.h>
+#include "platform/platform.h"
 
 /* The byte value that means no slot, index or result in a byte field. It is
  * compared, never used as a mask. */

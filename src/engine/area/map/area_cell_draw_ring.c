@@ -1,6 +1,6 @@
 #include "engine/slus/slus.h"
 #include "hooks/viewport.h"
-#include <inline_c.h>
+#include "platform/platform.h"
 
 #define RING_INSET (*(s32*)(g_ScratchPad.cells.bytes + 0xC))
 

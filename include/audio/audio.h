@@ -7,7 +7,7 @@
 #include "audio/se.h"
 #include "audio/sep.h"
 #include "audio/vab.h"
-#include "psx/psyq.h"
+#include "platform/platform.h"
 
 /* The sound system: the sequence formats, the SE programs and the sound engine's resident state. */
 

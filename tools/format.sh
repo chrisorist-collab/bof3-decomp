@@ -36,7 +36,7 @@ for entry in "clang-format:$clang_format" "ruff:$ruff" "dprint:$dprint"; do
 done
 
 # Data tables (D_*.c, data*.c, *_Data.c) keep the layout their generator writes.
-find src include -name '*.[ch]' ! -path 'include/psyq/*' ! -name 'D_*.c' ! -name 'data*.c' ! -name '*_Data.c' -print0 |
+find src include -name '*.[ch]' ! -path 'include/platform/psx/psyq/*' ! -name 'D_*.c' ! -name 'data*.c' ! -name '*_Data.c' -print0 |
 	xargs -0 -P "$(nproc)" -n 200 "$clang_format" $mode
 "$ruff" format -q ${check:+--check} tools
 if [ -n "$check" ]; then

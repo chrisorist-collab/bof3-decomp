@@ -1,8 +1,8 @@
 #ifndef GFX_PRIM_H
 #define GFX_PRIM_H
 
-#include "psx/mem.h"
-#include "psx/psyq.h"
+#include "platform/mem.h"
+#include "platform/platform.h"
 #include "types.h"
 #include "engine/gfx/fade/fade.h"
 #include "engine/gfx/prim/prim.h"

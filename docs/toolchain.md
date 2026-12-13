@@ -90,8 +90,8 @@ Retail linked PsyQ 3.7 for every runtime library (both executables carry SCE 3.7
 `DA 94 37 00`). `exe/slus_004_22` and `exe/logo` link all SDK code; overlays link none and call the
 main executable.
 
-- `include/psyq/` holds the unmodified PsyQ 3.7 `INCLUDE/` tree (included via `-isystem include/psyq`).
-  Never edit SDK headers; put game-only additions in `include/psx/psyq.h`.
+- `include/platform/psx/psyq/` holds the unmodified PsyQ 3.7 `INCLUDE/` tree (included via `-isystem include/platform/psx/psyq`).
+  Never edit SDK headers; put game-only additions in `include/platform/sdk.h`.
 - `config/sdk_units.jsonl` tracks all SDK units (JSON Lines: one object per line, UTF-8, fixed key
   order). Reproducible SDK members are `o` rows in `splat.yaml` (`toolchains/psyq/3.7/<lib>/<member>`);
   BIOS thunks and bss-owning members stay `asm` rows. No SDK function has a `.c` file in `src/`.

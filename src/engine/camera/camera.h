@@ -2,7 +2,7 @@
 #define OVERLAY_CAMERA_H
 
 #include "types.h"
-#include "psx/psyq.h"
+#include "platform/platform.h"
 /* func_801527E4 */
 extern void Camera_Update(void);
 /* func_8015B4B0 */

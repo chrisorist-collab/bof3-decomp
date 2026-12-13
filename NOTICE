@@ -8,7 +8,7 @@ hand-written assembly. It holds no disc image, executable, audio, graphics or
 other media, and no object file. Users supply their own disc and build the
 images from it.
 
-The PsyQ 3.7 headers in `include/psyq/` belong to Sony Computer Entertainment.
+The PsyQ 3.7 headers in `include/platform/psx/psyq/` belong to Sony Computer Entertainment.
 They are included unmodified for interoperability. SDK objects and libraries
 are never committed.
 

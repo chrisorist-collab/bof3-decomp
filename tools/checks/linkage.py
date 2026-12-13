@@ -378,7 +378,10 @@ def analyze(
             and name not in named_in_rows
         ):
             for p, m in header_protos:
-                if not p.file.startswith("include/psyq/") and "static" not in m:
+                if (
+                    not p.file.startswith("include/platform/psx/psyq/")
+                    and "static" not in m
+                ):
                     found[RULES[2]].append(
                         f"{where(p)}: {name}: no definition, no asm, no symbol row"
                     )

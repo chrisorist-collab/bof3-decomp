@@ -219,7 +219,7 @@ def test_host_sdk_gpu_tags_keep_links_lengths_and_commands_separate(tmp_path) ->
             "-xc",
             "-",
         ],
-        input="""#include "psx/psyq.h"
+        input="""#include "platform/platform.h"
 
 s32 GetGraphType(void) { return 0; }
 
@@ -635,6 +635,49 @@ typedef char overlay_override[(DECOMP_EMI_LOAD_ENTRY(0, 0, 7) == 7) ? 1 : -1];
         text=True,
         check=True,
     )
+
+
+def test_native_consumer_selects_one_provider_without_smoke_stubs(tmp_path) -> None:
+    import subprocess
+
+    # Give the target graph a single pre-generated unit instead of emitting every image.
+    (tmp_path / "CMakeLists.txt").write_text(
+        """cmake_minimum_required(VERSION 3.24)
+project(consumer C)
+set(BLD "${CMAKE_BINARY_DIR}")
+set(BOF3_DECOMP_NATIVE_PRELUDE "${BLD}/prelude.h")
+find_program(DECOMP_PYTHON true REQUIRED)
+file(WRITE "${BLD}/native/sources.tsv" "unit.c\\t${BLD}\\n")
+file(WRITE "${BLD}/native/unit.c" "")
+file(WRITE "${BLD}/native/slots.c" "")
+add_library(compat INTERFACE)
+add_library(other INTERFACE)
+include("${ROOT}/cmake/native.cmake")
+get_target_property(provider native_game LINK_LIBRARIES)
+if(NOT provider STREQUAL "compat" OR TARGET native_stub OR TARGET native-smoke)
+  message(FATAL_ERROR "Unexpected native platform: ${provider}")
+endif()
+"""
+    )
+    configure = ["cmake", "-S", ".", "-B", "out", f"-DROOT={repo_layout().root}"]
+    for target, error in (
+        ("", "A native prelude requires"),
+        ("missing", "must name one existing target"),
+        ("compat;other", "must name one existing target"),
+        ("compat", ""),
+    ):
+        result = subprocess.run(
+            [*configure, f"-DBOF3_DECOMP_NATIVE_PSYQ_TARGET={target}"],
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if error:
+            assert result.returncode != 0
+            assert error in result.stderr
+        else:
+            assert result.returncode == 0, result.stderr
 
 
 def test_matching_rejects_host_hooks() -> None:

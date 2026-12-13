@@ -5,6 +5,7 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world04.h"
+#include "platform/platform.h"
 
 /* The cell code tables the map update copies: two 6-byte runs in the
  * D_801F2C04 data block. */

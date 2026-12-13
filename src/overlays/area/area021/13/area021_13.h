@@ -5,6 +5,7 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world00.h"
+#include "platform/platform.h"
 
 /* D_801F2C04 */
 extern char g_AreaPriceFormat[];

@@ -275,7 +275,12 @@ class Tree:
         for name, text in self.texts.items():
             found = []
             for m in _INCLUDE.finditer(text):
-                for base in (os.path.dirname(name), "src", "include", "include/psyq"):
+                for base in (
+                    os.path.dirname(name),
+                    "src",
+                    "include",
+                    "include/platform/psx/psyq",
+                ):
                     candidate = os.path.normpath(os.path.join(base, m.group(1)))
                     if candidate in known:
                         found.append(candidate)

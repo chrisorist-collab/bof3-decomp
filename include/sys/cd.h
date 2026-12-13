@@ -1,7 +1,7 @@
 #ifndef SYS_CD_H
 #define SYS_CD_H
 
-#include "psx/psyq.h"
+#include "platform/platform.h"
 #include "match/match.h"
 #include "sys/emi.h"
 #include "types.h"

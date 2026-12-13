@@ -6,6 +6,7 @@
    (a `#define` that names an address is the one other place).
 3. No `__attribute__`, `asm`, `typeof` or statement expression outside the seam headers.
 4. Each conditional testing AVOID_UB needs a reason in the same list, rule `avoid-ub`.
+5. Game code includes the SDK through platform/platform.h only.
 
 A violation must be counted in config/kept/portability.toml (`kind` is the rule, then `file`, `count`, `reason`). A count that differs from the
 file's real count fails both ways, so the list only shrinks.
@@ -28,6 +29,7 @@ from collections import Counter
 
 from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
+from checks.include_layers import INCLUDE_RE, resolve_include
 from checks.quality import literal_args
 from harness.cparse import avoid_ub_guards, mask
 
@@ -43,7 +45,6 @@ SEAM_PREFIXES = (
     "include/platform/",
     "include/hooks/",
     "include/match/",
-    "include/psx/",
 )
 SEAMS = {"include/types.h"}
 CONDITIONAL = re.compile(r"^\s*#\s*(?:if|ifdef|ifndef|elif|elifdef|elifndef)\b(.*)")
@@ -103,6 +104,14 @@ def scan(path: str, text: str) -> Counter[str]:
     found: Counter[str] = Counter()
     plain = mask(text.replace("\\\n", ""))
     seam = is_seam(path)
+    if not path.startswith("include/platform/"):
+        for include in INCLUDE_RE.finditer(text):
+            target = resolve_include(ROOT / path, include[1], ROOT / "include")
+            if target and (
+                target == "platform/sdk.h"
+                or target.startswith(("platform/psx/", "platform/native/"))
+            ):
+                found["direct-sdk"] += 1
     if not seam and ("AddPrim" in plain or "Area_ReservePrimBytes" in plain):
         if count := literal_args(plain, PACKET_SIZE_ARGS):
             found["packet-size"] = count
@@ -162,7 +171,7 @@ def units() -> list[str]:
         f
         for f in ls_files("src", "include")
         if f.endswith((".c", ".h"))
-        and not f.startswith("include/psyq/")
+        and not f.startswith("include/platform/psx/psyq/")
         and (ROOT / f).is_file()
     ]
 
