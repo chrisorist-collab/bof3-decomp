@@ -74,6 +74,7 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 | `mod-hooks`      | an inventory or zenny write is missing from `docs/mod-hooks.md`, or a reward site loses its hook | none     |
 | `port-manifest` | `exports/port_manifest.json` is stale relative to the committed config and sources        | none     |
 | `alias-offsets`    | a host interior alias in `include/match/bss_aliases.h` lands at the wrong retail byte offset, or a host `extern` names a fixed-arena or save-image address no image defines | none     |
+| `array-sizes`      | a game array has a new empty or literal bound, or a converted dimension remains in `tools/build/array_sizes_exempt.txt` | none |
 | `layout-ownership` | a gated image has an unowned data/BSS gap, overlap, or missing symbol size                 | none     |
 
 ## Layout

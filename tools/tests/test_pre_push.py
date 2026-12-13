@@ -65,6 +65,7 @@ def make_repo(tmp_path: Path, base: str) -> Path:
     (repo / "docs/subsystems.md").write_text(SUBSYSTEMS)
     (repo / "docs/mod-hooks.md").write_text("")
     (repo / "include/thing.h").write_text(base)
+    (repo / "tools/build/array_sizes_exempt.txt").write_text("")
     (repo / ".gitignore").write_text("__pycache__/\nbuild/\n")
     stubs = tmp_path / "stubs"
     stubs.mkdir()
