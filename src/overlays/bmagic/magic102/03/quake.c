@@ -1,5 +1,6 @@
 /* magic102: one source file; the bytes show no boundary inside this image. */
 #include "magic102_03.h"
+#include "hooks/viewport.h"
 #include <inline_c.h>
 
 #include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
@@ -507,7 +508,7 @@ MATCH static void BMagic_QuakeDrawGroundSprite(u8* record, s32 origin_x, s32 ori
                                  (g_ScratchPadVectors->vy + AREA_CELL_ORIGIN) << 9) /
                   2);
     z = RotTransPers(g_ScratchPadVectors, (s32*)SPAD_SCREEN_U16, &depth, &flag);
-    if (((u32)(SPAD_SCREEN_U16[0] + 0x3C) & HALF_MASK) >= 0x1B9) {
+    if (DECOMP_WS_SCENE_CULL_X(SPAD_SCREEN_U16[0])) {
         return;
     }
     if (((u32)(SPAD_SCREEN_U16[1] + 0x96) & HALF_MASK) >= 0x1C3) {

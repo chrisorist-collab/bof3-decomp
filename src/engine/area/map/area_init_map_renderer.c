@@ -16,7 +16,7 @@ MATCH void Area_InitMapRenderer(void) {
     SetGeomScreen(1000);
     SetGeomOffset(SCREEN_HALF_WIDTH, SCREEN_HALF_HEIGHT);
     SetBackColor(120, 120, 120);
-    for (row = 0; row < 1024; row++) {
+    for (row = 0; row < DECOMP_WS_CELL_CAPACITY; row++) {
         for (i = 0; i < 2; i++) {
             SetPolyFT4(&g_AreaCellPrims[row][i]);
             SetShadeTex(&g_AreaCellPrims[row][i], 0);
@@ -67,7 +67,7 @@ MATCH void Area_InitMapRenderer(void) {
             Area_CellGet(row, i, cell);
         }
     }
-    for (row = 0x3FF; row >= 0; row--) {
+    for (row = DECOMP_WS_CELL_CAPACITY - 1; row >= 0; row--) {
         g_AreaCellPrimFreeSlots[row] = row;
     }
     g_AreaCellPrimFreeIndex = 1;

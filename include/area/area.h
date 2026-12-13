@@ -297,11 +297,11 @@ extern AreaCell g_AreaCells[AREA_CELL_GRID_ROWS][AREA_CELL_GRID_COLS];
  * (g_GfxBufferIndex). In a slot's second record, pad1 and pad2 hold the slots of the two linked
  * cells (0 = none); in its first, pad1 holds the pending upload request. */
 /* D_8012D880 */
-extern POLY_FT4 g_AreaCellPrims[][2];
+extern POLY_FT4 g_AreaCellPrims[DECOMP_CELL_STORAGE][2];
 /* D_80141880 */
 extern u16      g_AreaCellGrid[AREA_CELL_GRID_ROWS][AREA_CELL_GRID_COLS];
 /* D_801424C0 */
-extern u16      g_AreaCellPrimFreeSlots[0x400];
+extern u16      g_AreaCellPrimFreeSlots[DECOMP_CELL_STORAGE];
 /* D_80149324 */
 FAKE_ALIAS_DECL(s16 g_AreaGridColCursor);
 /* D_80149326 */

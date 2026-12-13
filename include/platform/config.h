@@ -30,6 +30,22 @@
 #define DECOMP_FEATURE_WIDESCREEN 0
 #endif
 
+/* Host GPU links use offsets into the resident data table. Keep that layout
+ * identical in both builds so a link following these arrays has one address. */
+#if PSX_ABI
+#define DECOMP_CELL_STORAGE 0x400
+#else
+#define DECOMP_CELL_STORAGE 0x800
+#endif
+
+#if DECOMP_FEATURE_WIDESCREEN
+/* A visible cell can also need two walls. Keep slot zero reserved, use a power
+ * of two for the free ring and leave the top four bits of prim_slot for flags. */
+#define DECOMP_WS_CELL_CAPACITY DECOMP_CELL_STORAGE
+#else
+#define DECOMP_WS_CELL_CAPACITY 0x400
+#endif
+
 #ifndef MATCHING
 #if defined(NON_MATCHING)
 #define MATCHING 0

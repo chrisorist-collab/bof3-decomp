@@ -174,7 +174,7 @@ MATCH s32 Area_CellAllocPrimSlot(void) {
         return 0;
     }
     prim_slot               = g_AreaCellPrimFreeSlots[index];
-    g_AreaCellPrimFreeIndex = (index + 1) & 0x3FF;
+    g_AreaCellPrimFreeIndex = (index + 1) & (DECOMP_WS_CELL_CAPACITY - 1);
     return prim_slot;
 }
 
@@ -206,7 +206,7 @@ MATCH void Area_CellReleasePrims(AreaCell* entry) {
 MATCH void Area_CellFreePrimSlot(u16 prim_slot) {
     u16 index;
 
-    index                          = (g_AreaCellPrimFreeIndex - 1) & 0x3FF;
+    index                          = (g_AreaCellPrimFreeIndex - 1) & (DECOMP_WS_CELL_CAPACITY - 1);
     g_AreaCellPrimFreeIndex        = index;
     g_AreaCellPrimFreeSlots[index] = prim_slot;
 }

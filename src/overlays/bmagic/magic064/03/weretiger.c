@@ -706,7 +706,7 @@ MATCH static void BMagic_WeretigerRebuildMap(void) {
     s32       row;
     s32       col;
 
-    for (row = 0; row < 0x400; row++) {
+    for (row = 0; row < DECOMP_WS_CELL_CAPACITY; row++) {
         for (col = 0; col < 2; col++) {
             g_AreaCellPrims[row][col].pad1 = 0;
             g_AreaCellPrims[row][col].pad2 = 0;
@@ -742,8 +742,8 @@ MATCH static void BMagic_WeretigerRebuildMap(void) {
             BMagic_ProjectCell(row, col, cell);
         }
     }
-    row   = 0x3FF;
-    order = &g_AreaCellPrimFreeSlots[0x3FF];
+    row   = DECOMP_WS_CELL_CAPACITY - 1;
+    order = &g_AreaCellPrimFreeSlots[DECOMP_WS_CELL_CAPACITY - 1];
     for (; row >= 0; row--) {
         *order = row;
         order--;

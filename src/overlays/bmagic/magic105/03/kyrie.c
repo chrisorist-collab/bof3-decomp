@@ -1,5 +1,6 @@
 /* magic105: one source file; the bytes show no boundary inside this image. */
 #include "magic105_03.h"
+#include "hooks/viewport.h"
 
 static void     BMagic_KyrieOrbSetMatrix(void);
 static Callback s_BMagicKyrieMoteStepHandlers[];
@@ -298,7 +299,7 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
     if (SELF(PartyMember)->header.flags & 0x40) {
         return;
     }
-    if ((u16)(SELF(PartyMember)->screen_x.value + 0x40) >= 0x1C1) {
+    if (!DECOMP_WS_PART_VISIBLE_X(SELF(PartyMember)->screen_x.value, 0x40, 0x1C1)) {
         return;
     }
     if ((u16)(SELF(PartyMember)->screen_y.value + 0x40) >= 0x171) {

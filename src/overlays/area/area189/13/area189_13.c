@@ -129,7 +129,7 @@ MATCH void func_801F2DE0(void) {
 
     for (row = 0; row < g_ScratchPad.cells.words[1]; row++) {
         for (col = 0; col < g_ScratchPad.cells.words[2]; col++) {
-            if (g_AreaCellPrimFreeIndex >= 0x400) {
+            if (g_AreaCellPrimFreeIndex >= DECOMP_WS_CELL_CAPACITY) {
                 continue;
             }
             index = orientation * 6;
@@ -148,11 +148,11 @@ MATCH void func_801F2DE0(void) {
             gte_rtps();
             gte_stsxy(&D_1F800034[0]);
             if (D_1F800034[1] >= 0x79) {
-                if ((u16)(D_1F800034[0] + 0xC7) < 0x2CF) {
+                if (DECOMP_WS_PART_VISIBLE_X(D_1F800034[0], 0xC7, 0x2CF)) {
                     goto draw;
                 }
                 continue;
-            } else if ((u16)(D_1F800034[0] + 0x31) >= 0x1A3) {
+            } else if (!DECOMP_WS_PART_VISIBLE_X(D_1F800034[0], 0x31, 0x1A3)) {
                 continue;
             }
         draw:
