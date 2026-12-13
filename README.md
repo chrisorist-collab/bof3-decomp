@@ -34,16 +34,9 @@ flowchart LR
 
 ## Two build modes: `TARGET_PSX=1` vs `TARGET_PSX=0`
 
-Game source files stay plain C89 without `#ifdef` clutter. All compiler and platform seams live in
-three headers (`include/psx/mem.h`, `include/types.h`, and `include/match/match.h`):
-
-- **`-DTARGET_PSX=1` (matching PS1 build):** Compiles with GCC 2.7.2 PSX (`USE_ASM=1`, matching
-  helpers active) to reproduce all 428 retail PS1 binaries byte for byte.
-- **`-DTARGET_PSX=0` (portable 64-bit build):** Compiles with modern GCC or Clang (`USE_ASM=0`,
-  `AVOID_UB=1` enabled automatically, matching helpers inert) for native 64-bit hosts without
-  modifying game source files.
-
-See [docs/portability.md](docs/portability.md) for the memory, type, and `AVOID_UB` rules.
+`-DTARGET_PSX=1` builds the matching PS1 images with GCC 2.7.2 PSX; `-DTARGET_PSX=0` builds the same
+unmodified game source with a modern compiler for native hosts. The seams and their rules are in
+[docs/portability.md](docs/portability.md).
 
 ## Requirements
 

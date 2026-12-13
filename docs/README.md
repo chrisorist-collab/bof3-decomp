@@ -15,5 +15,5 @@ Each page owns one part of the project.
 | [area-program](area-program.md) | The area image tail: the `AreaLoad` record and the sections it points to        |
 | [reproduce](reproduce.md)       | `bof3` commands to inspect, export, and repack disc data                        |
 
-The root files: [README](../README.md), [CONTRIBUTING](../CONTRIBUTING.md), and
-[AGENTS](../AGENTS.md) for coding agents.
+The root files: [README](../README.md), [CONTRIBUTING](../CONTRIBUTING.md),
+[AGENTS](../AGENTS.md) for coding agents, and the [tools reference](../tools/README.md).
