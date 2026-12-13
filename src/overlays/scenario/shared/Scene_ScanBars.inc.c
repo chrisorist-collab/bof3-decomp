@@ -1,3 +1,5 @@
+#include "hooks/viewport.h"
+
 /* Draws one scan bar as two semi-transparent gradient quads across the screen above and below its line. */
 /* Scene_DrawScanBar (sce15ef2, sce15ef3) */
 /* func_801D1414 (sce15ef2), func_801D2424 (sce15ef3) */
@@ -11,8 +13,8 @@ MATCH static void Scene_DrawScanBar(ScanBar* bar) {
     poly   = (POLY_G4*)g_GfxPrimCursor;
     SetPolyG4(poly);
     SetSemiTrans(poly, 0);
-    setXY4(poly, 0, bar->y - bar->half_height - parity, 320, bar->y - bar->half_height - parity, 0, bar->y, 320,
-           bar->y);
+    setXY4(poly, HOOK_VIEWPORT_LEFT(), bar->y - bar->half_height - parity, HOOK_VIEWPORT_RIGHT(),
+           bar->y - bar->half_height - parity, HOOK_VIEWPORT_LEFT(), bar->y, HOOK_VIEWPORT_RIGHT(), bar->y);
     setRGB0(poly, 0, 0, 0);
     setRGB1(poly, 0, 0, 0);
     setRGB2(poly, 128, 0, 0);
@@ -22,8 +24,8 @@ MATCH static void Scene_DrawScanBar(ScanBar* bar) {
     poly = (POLY_G4*)g_GfxPrimCursor;
     SetPolyG4(poly);
     SetSemiTrans(poly, 0);
-    setXY4(poly, 0, bar->y, 320, bar->y, 0, bar->y + (bar->half_height + parity), 320,
-           bar->y + (bar->half_height + parity));
+    setXY4(poly, HOOK_VIEWPORT_LEFT(), bar->y, HOOK_VIEWPORT_RIGHT(), bar->y, HOOK_VIEWPORT_LEFT(),
+           bar->y + (bar->half_height + parity), HOOK_VIEWPORT_RIGHT(), bar->y + (bar->half_height + parity));
     setRGB0(poly, 128, 0, 0);
     setRGB1(poly, 128, 0, 0);
     setRGB2(poly, 0, 0, 0);

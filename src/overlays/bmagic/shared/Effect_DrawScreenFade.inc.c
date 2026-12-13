@@ -1,3 +1,5 @@
+#include "hooks/viewport.h"
+
 /* func_801EF348 (magic021), func_801EF6E0 (magic004), func_801F0BBC (magic008) */
 MATCH static void Effect_DrawScreenFade(void) {
     s8       shade;
@@ -8,7 +10,8 @@ MATCH static void Effect_DrawScreenFade(void) {
     shade = SELF(PartyMember)->arg.count * 0x10;
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, 0, 0, 0x13F, 0, 0, 0x78, 0x13F, 0x78);
+    setXY4(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT() - 1, 0, HOOK_VIEWPORT_LEFT(), 0x78,
+           HOOK_VIEWPORT_RIGHT() - 1, 0x78);
     PSX_SET_NEUTRAL_RGB(prim);
     setRGB1(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);
     setRGB2(prim, shade, shade, shade);
@@ -17,7 +20,8 @@ MATCH static void Effect_DrawScreenFade(void) {
     prim = (POLY_G4*)g_GfxPrimCursor;
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, 0, 0x78, 0x13F, 0x78, 0, 0x167, 0x13F, 0x167);
+    setXY4(prim, HOOK_VIEWPORT_LEFT(), 0x78, HOOK_VIEWPORT_RIGHT() - 1, 0x78, HOOK_VIEWPORT_LEFT(), 0x167,
+           HOOK_VIEWPORT_RIGHT() - 1, 0x167);
     setRGB0(prim, shade, shade, shade);
     setRGB1(prim, shade, shade, shade);
     setRGB2(prim, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL, GFX_COLOR_NEUTRAL);

@@ -1,3 +1,4 @@
+#include "hooks/viewport.h"
 #include "overlays/bmagic/bmagic.h"
 
 typedef struct BMagicChillStepHandlers {
@@ -317,9 +318,10 @@ MATCH static void BMagic_ChillFlashDraw(void) {
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     if (g_BattleEffectBattler->facing & 1) {
-        setXYWH(prim, 0, 0, 319, 239);
+        setXYWH(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_WIDTH() - 1, 239);
     } else {
-        setXY4(prim, 319, 0, 0, 0, 319, 239, 0, 239);
+        setXY4(prim, HOOK_VIEWPORT_RIGHT() - 1, 0, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT() - 1, 239,
+               HOOK_VIEWPORT_LEFT(), 239);
     }
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count;
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->arg.count * 8;

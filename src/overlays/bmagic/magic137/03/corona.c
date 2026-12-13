@@ -1,4 +1,5 @@
 /* magic137: one source file; the bytes show no boundary inside this image. */
+#include "hooks/viewport.h"
 #include "magic137_03.h"
 
 static Callback s_BMagicCoronaRayStepHandlers[];
@@ -256,9 +257,10 @@ MATCH static void BMagic_CoronaFlashDraw(void) {
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     if (g_BattleEffectBattler->facing & 1) {
-        setXYWH(prim, 0, 0, 319, 239);
+        setXYWH(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_WIDTH() - 1, 239);
     } else {
-        setXY4(prim, 0x13F, 0, 0, 0, 0x13F, 0xEF, 0, 0xEF);
+        setXY4(prim, HOOK_VIEWPORT_RIGHT() - 1, 0, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT() - 1, 0xEF,
+               HOOK_VIEWPORT_LEFT(), 0xEF);
     }
     prim->r0 = prim->r3 = prim->g0 = prim->g3 = prim->b0 = prim->b3 = SELF(PartyMember)->arg.count;
     prim->r1 = prim->r2 = SELF(PartyMember)->arg.count * 12;

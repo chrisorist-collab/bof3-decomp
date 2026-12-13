@@ -1,4 +1,5 @@
 /* area082: one source file; the bytes show no boundary inside this image. */
+#include "hooks/viewport.h"
 #include "area082_13.h"
 
 static void Area_AngelTowerRingDraw(void);
@@ -862,7 +863,8 @@ MATCH void Area_AngelTowerSkyWhiteOut(void) {
     POLY_F4* poly = GFX_CURSOR(POLY_F4);
 
     SetPolyF4(poly);
-    setXY4(poly, 0, 0, SCREEN_WIDTH, 0, 0, SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
+    setXY4(poly, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT(), 0, HOOK_VIEWPORT_LEFT(), SCREEN_HEIGHT,
+           HOOK_VIEWPORT_RIGHT(), SCREEN_HEIGHT);
     setRGB0(poly, 0xFF, 0xFF, 0xFF);
     GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_F4));
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
@@ -918,7 +920,8 @@ MATCH static void Area_DrawGradient(s32 colors) {
     bottom_red   = (packed_colors >> 13) & 0xF8;
     bottom_green = (packed_colors >> 18) & 0xF8;
     bottom_blue  = (packed_colors >> 23) & 0xF8;
-    setXY4(polygon, 0, 0, SCREEN_WIDTH, 0, 0, SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
+    setXY4(polygon, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT(), 0, HOOK_VIEWPORT_LEFT(), SCREEN_HEIGHT,
+           HOOK_VIEWPORT_RIGHT(), SCREEN_HEIGHT);
     setRGB0(polygon, polygon->r1 = top_red, polygon->g1 = top_green, polygon->b1 = top_blue);
     setRGB2(polygon, polygon->r3 = bottom_red, polygon->g3 = bottom_green, polygon->b3 = bottom_blue);
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(POLY_G4));

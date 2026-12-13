@@ -1,3 +1,5 @@
+#include "hooks/viewport.h"
+
 /* func_801D19A8 (sce15ef2), func_801D1BAC (sce15ef3) */
 MATCH void Scene_DrawRedGradient(s32 red) {
     POLY_G4* prim;
@@ -6,7 +8,8 @@ MATCH void Scene_DrawRedGradient(s32 red) {
     prim = (POLY_G4*)g_GfxPrimCursor;
     SetPolyG4(prim);
     SetSemiTrans(prim, 0);
-    setXY4(prim, 0, 0, 0x140, 0, 0, 0x78, 0x140, 0x78);
+    setXY4(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT(), 0, HOOK_VIEWPORT_LEFT(), 0x78, HOOK_VIEWPORT_RIGHT(),
+           0x78);
     setRGB0(prim, 0, 0, 0);
     setRGB1(prim, 0, 0, 0);
     setRGB2(prim, red, 0, 0);
@@ -15,7 +18,8 @@ MATCH void Scene_DrawRedGradient(s32 red) {
     prim = (POLY_G4*)g_GfxPrimCursor;
     SetPolyG4(prim);
     SetSemiTrans(prim, 0);
-    setXY4(prim, 0, 0x78, 0x140, 0x78, 0, 0xF0, 0x140, 0xF0);
+    setXY4(prim, HOOK_VIEWPORT_LEFT(), 0x78, HOOK_VIEWPORT_RIGHT(), 0x78, HOOK_VIEWPORT_LEFT(), 0xF0,
+           HOOK_VIEWPORT_RIGHT(), 0xF0);
     setRGB0(prim, red, 0, 0);
     setRGB1(prim, red, 0, 0);
     setRGB2(prim, 0, 0, 0);

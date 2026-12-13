@@ -1,4 +1,5 @@
 /* area172: one source file; the bytes show no boundary inside this image. */
+#include "hooks/viewport.h"
 #include "area172_13.h"
 
 /* D_801F2C00 */
@@ -467,8 +468,8 @@ MATCH static void Area_TeepoDrawFlash(s16 level) {
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
-    tile->w = SCREEN_WIDTH;
-    setXY0(tile, 0, 0);
+    tile->w = HOOK_VIEWPORT_WIDTH();
+    setXY0(tile, HOOK_VIEWPORT_LEFT(), 0);
     tile->h = SCREEN_HEIGHT;
     setRGB0(tile, shade, shade, shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
@@ -811,7 +812,7 @@ MATCH static void Area_TeepoDrawShade(s32 x, s32 y) {
     SetPolyG4(poly);
     poly->x0 = x - 64;
     poly->y2 = poly->y3 = y + 48;
-    poly->x1 = poly->x3 = SCREEN_WIDTH;
+    poly->x1 = poly->x3 = HOOK_VIEWPORT_RIGHT();
     poly->x2            = x;
     poly->y0 = poly->y1 = y;
     setRGB0(poly, 0, 0, 0);

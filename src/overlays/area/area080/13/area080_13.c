@@ -1,4 +1,5 @@
 /* area080: one source file; the bytes show no boundary inside this image. */
+#include "hooks/viewport.h"
 #include "area080_13.h"
 
 /* D_801F2C00 */
@@ -160,11 +161,11 @@ MATCH static void Area_ContestRingDraw(AreaRing* ring) {
         poly->x2            = ring->screen[j].vx;
         poly->y2 = poly->y3 = ring->screen[j].vy;
         if (ring->screen_center.vx < (ring->screen[i].vx + ring->screen[j].vx) >> 1) {
-            poly->x3 = 0x140;
-            poly->x1 = 0x140;
+            poly->x3 = HOOK_VIEWPORT_RIGHT();
+            poly->x1 = HOOK_VIEWPORT_RIGHT();
         } else {
-            poly->x3 = 0;
-            poly->x1 = 0;
+            poly->x3 = HOOK_VIEWPORT_LEFT();
+            poly->x1 = HOOK_VIEWPORT_LEFT();
         }
         shade    = ring->unk_23;
         poly->b0 = shade;
@@ -177,8 +178,8 @@ MATCH static void Area_ContestRingDraw(AreaRing* ring) {
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
-    setXY0(tile, 0, 0);
-    setWH(tile, 0x140, bottom);
+    setXY0(tile, HOOK_VIEWPORT_LEFT(), 0);
+    setWH(tile, HOOK_VIEWPORT_WIDTH(), bottom);
     shade    = ring->unk_23;
     tile->b0 = shade;
     tile->g0 = shade;
@@ -188,8 +189,8 @@ MATCH static void Area_ContestRingDraw(AreaRing* ring) {
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
-    setXY0(tile, 0, top);
-    setWH(tile, 0x140, 0xF0 - top);
+    setXY0(tile, HOOK_VIEWPORT_LEFT(), top);
+    setWH(tile, HOOK_VIEWPORT_WIDTH(), 0xF0 - top);
     shade    = ring->unk_23;
     tile->b0 = shade;
     tile->g0 = shade;

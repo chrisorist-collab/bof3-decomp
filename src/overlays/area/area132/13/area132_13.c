@@ -1,4 +1,5 @@
 /* area132: one source file; the bytes show no boundary inside this image. */
+#include "hooks/viewport.h"
 #include "area132_13.h"
 
 static void func_801F37A4(u8* effect);
@@ -379,7 +380,8 @@ MATCH static void Area_ColonyDrawGradient(void) {
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     SetSemiTrans(prim, 0);
-    setXY4(prim, 0, 0, SCREEN_WIDTH, 0, 0, 200, SCREEN_WIDTH, 200);
+    setXY4(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT(), 0, HOOK_VIEWPORT_LEFT(), 200, HOOK_VIEWPORT_RIGHT(),
+           200);
     setRGB0(prim, prim->r1 = 0, prim->g1 = 200, prim->b1 = 255);
     setRGB2(prim, prim->r3 = 0, prim->g3 = 0, prim->b3 = 32);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_G4));

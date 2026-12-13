@@ -1,4 +1,5 @@
 /* The camp title screen: the random icons, the card scan, the backdrop and the save slot clear. */
+#include "hooks/viewport.h"
 #include "start_08.h"
 
 /* func_801E715C */
@@ -137,8 +138,8 @@ MATCH void func_801E7720(s16 tile_x, u8 tile_type) {
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
-    setXY0(tile, 0, tile_x);
-    setWH(tile, SCREEN_WIDTH, 13);
+    setXY0(tile, HOOK_VIEWPORT_LEFT(), tile_x);
+    setWH(tile, HOOK_VIEWPORT_WIDTH(), 13);
     tile->b0 = tile_type;
     tile->g0 = tile_type;
     tile->r0 = tile_type;

@@ -1,4 +1,5 @@
 /* area145: one source file; the bytes show no boundary inside this image. */
+#include "hooks/viewport.h"
 #include "area145_14.h"
 
 void Area_BeamBarrierDrawEnd(s16 x, s16 y, s16 radius, u16 angle);
@@ -801,7 +802,8 @@ MATCH static void Area_ColonyDrawGradient(void) {
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     SetSemiTrans(prim, 0);
-    setXY4(prim, 0, 0, SCREEN_WIDTH, 0, 0, SCREEN_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
+    setXY4(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT(), 0, HOOK_VIEWPORT_LEFT(), SCREEN_HEIGHT,
+           HOOK_VIEWPORT_RIGHT(), SCREEN_HEIGHT);
     setRGB0(prim, prim->r1 = 0, prim->g1 = 0xC8, prim->b1 = 0xFF);
     setRGB2(prim, prim->r3 = 0, prim->g3 = 0, prim->b3 = 0x20);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_G4));

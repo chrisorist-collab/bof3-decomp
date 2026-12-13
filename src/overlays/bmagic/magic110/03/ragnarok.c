@@ -1,4 +1,5 @@
 /* magic110: one source file; the bytes show no boundary inside this image. */
+#include "hooks/viewport.h"
 #include "magic110_03.h"
 
 static Callback s_BMagicRagnarokSpriteChildStepHandlers[];
@@ -137,13 +138,13 @@ MATCH static void BMagic_RagnarokDrawScreenTint(void) {
     *shade = SELF(PartyMember)->timer * 15;
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXYWH(prim, 0, 0, 319, 120);
+    setXYWH(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_WIDTH() - 1, 120);
     GFX_SET_RGB_ALL(prim, *shade, *shade, *shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXYWH(prim, 0, 0x78, 319, 239);
+    setXYWH(prim, HOOK_VIEWPORT_LEFT(), 0x78, HOOK_VIEWPORT_WIDTH() - 1, 239);
     GFX_SET_RGB_ALL(prim, *shade, *shade, *shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256));

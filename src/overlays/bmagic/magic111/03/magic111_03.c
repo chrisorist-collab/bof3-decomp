@@ -1,4 +1,5 @@
 /* magic111: one source file; the bytes show no boundary inside this image. */
+#include "hooks/viewport.h"
 #include "magic111_03.h"
 
 static void Effect_End(void);
@@ -149,7 +150,7 @@ MATCH void BMagic_PrismDrawWave(void) {
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXYWH(prim, 0, 0, 319, 239);
+    setXYWH(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_WIDTH() - 1, 239);
     g_ScratchPad.cells.halves[0] = (SELF(PartyMember)->vars[0] & 0x3F) << 6;
     D_1F800002                   = (SELF(PartyMember)->vars[1] & 0x3F) << 6;
     r = SELF(PartyMember)->arg.count * (FIXED_MUL(rsin(g_ScratchPad.cells.halves[0]), 6) + 8);

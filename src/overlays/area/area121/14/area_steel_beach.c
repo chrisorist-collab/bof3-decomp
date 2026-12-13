@@ -1,4 +1,5 @@
 /* area121: code that recurs in other area overlays. */
+#include "hooks/viewport.h"
 #include "area121_14.h"
 #include "overlays/area/shared/Area_UpdateTorchGauge.h"
 
@@ -156,7 +157,8 @@ MATCH void func_801F6390(void) {
     poly = GFX_CURSOR(POLY_G4);
     SetPolyG4(poly);
     SetSemiTrans(poly, 0);
-    setXY4(poly, 0, 0, SCREEN_WIDTH, 0, 0, D_801F68B8[g_AreaSceneMode], SCREEN_WIDTH, D_801F68B8[g_AreaSceneMode]);
+    setXY4(poly, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT(), 0, HOOK_VIEWPORT_LEFT(), D_801F68B8[g_AreaSceneMode],
+           HOOK_VIEWPORT_RIGHT(), D_801F68B8[g_AreaSceneMode]);
     poly->r1 = 0x48;
     poly->r0 = 0x48;
     poly->g1 = 0x38;

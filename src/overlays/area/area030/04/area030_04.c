@@ -1,4 +1,5 @@
 /* area030: one source file; the bytes show no boundary inside this image. */
+#include "hooks/viewport.h"
 #include "area030_04.h"
 #include "hooks/mods.h"
 
@@ -7287,8 +7288,8 @@ MATCH static void Fishing_DrawDimScreen(void) {
     prim->b0 = 32;
     prim->g0 = 32;
     prim->r0 = 32;
-    setXY0(prim, 0, 0);
-    setWH(prim, SCREEN_WIDTH, SCREEN_HEIGHT);
+    setXY0(prim, HOOK_VIEWPORT_LEFT(), 0);
+    setWH(prim, HOOK_VIEWPORT_WIDTH(), SCREEN_HEIGHT);
     PSX_SET_SEMI_TRANSPARENT(prim);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE));
 }

@@ -1,4 +1,5 @@
 /* sce15ef3: one source file; the bytes show no boundary inside this image. */
+#include "hooks/viewport.h"
 #include "sce15ef3_00.h"
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
@@ -459,8 +460,8 @@ MATCH static void Scene_DrawRedFade(u8 red) {
     prim = GFX_CURSOR(TILE);
     SetTile(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    prim->w = SCREEN_WIDTH;
-    setXY0(prim, 0, 0);
+    prim->w = HOOK_VIEWPORT_WIDTH();
+    setXY0(prim, HOOK_VIEWPORT_LEFT(), 0);
     prim->h = SCREEN_HEIGHT;
     setRGB0(prim, red, 0, 0);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));

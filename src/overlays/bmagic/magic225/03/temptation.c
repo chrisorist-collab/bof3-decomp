@@ -1,4 +1,5 @@
 /* magic225: one source file; the bytes show no boundary inside this image. */
+#include "hooks/viewport.h"
 #include "magic225_03.h"
 
 static void BMagic_TemptationSlotUpdate(void);
@@ -288,7 +289,7 @@ MATCH static void BMagic_TemptationDrawFlash(void) {
     SetSemiTrans(prim, SELF(PartyMember)->param.timer);
     shade  = &g_ScratchPad.cells.words[3];
     *shade = SELF(PartyMember)->timer * 15 + 15;
-    setXYWH(prim, 0, 0, 319, 239);
+    setXYWH(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_WIDTH() - 1, 239);
     setRGB0(prim, *shade, *shade, *shade);
     GFX_AddPrim((u8)SELF(PartyMember)->draw_layer, sizeof(POLY_F4));
 }

@@ -1,4 +1,5 @@
 /* area118: the overlay's own code, ahead of the first recurring or proven edge. */
+#include "hooks/viewport.h"
 #include "area118_13.h"
 
 /* func_801F2C04 */
@@ -95,7 +96,8 @@ MATCH static void Area_FactoryPulsePulse(void) {
     SetPolyG4(prim);
     setRGB0(prim, prim->r1 = D_801F59EC, prim->g1 = 0, prim->b1 = D_801F59EC);
     setRGB2(prim, prim->r3 = D_801F59EC, prim->g3 = 0, prim->b3 = D_801F59EC);
-    setXY4(prim, 0, 0, SCREEN_WIDTH, 0, 0, 320, SCREEN_WIDTH, 320);
+    setXY4(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT(), 0, HOOK_VIEWPORT_LEFT(), 320, HOOK_VIEWPORT_RIGHT(),
+           320);
     PSX_SET_SEMI_TRANSPARENT(GFX_CURSOR(POLY_G4));
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_G4));
 }

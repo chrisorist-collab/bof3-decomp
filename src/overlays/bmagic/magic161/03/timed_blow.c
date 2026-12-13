@@ -1,4 +1,5 @@
 /* magic161: one source file; the bytes show no boundary inside this image. */
+#include "hooks/viewport.h"
 #include "magic161_03.h"
 
 typedef struct BMagicTimedBlowCopyStepHandlers {
@@ -126,7 +127,7 @@ MATCH static void BMagic_TimedBlowDrawFlash(void) {
     shade = SELF(PartyMember)->arg.count * 6;
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXYWH(prim, 0, 0, 319, 120);
+    setXYWH(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_WIDTH() - 1, 120);
     setRGB0(prim, 0xC0, 0x60, 0x60);
     setRGB1(prim, 0xC0, 0x60, 0x60);
     setRGB2(prim, red, shade, shade);
@@ -135,7 +136,7 @@ MATCH static void BMagic_TimedBlowDrawFlash(void) {
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXYWH(prim, 0, 0x78, 319, 239);
+    setXYWH(prim, HOOK_VIEWPORT_LEFT(), 0x78, HOOK_VIEWPORT_WIDTH() - 1, 239);
     setRGB0(prim, red, shade, shade);
     setRGB1(prim, red, shade, shade);
     setRGB2(prim, 0xC0, 0x60, 0x60);

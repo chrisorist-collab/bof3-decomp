@@ -1,4 +1,5 @@
 /* scena01: scene modes. */
+#include "hooks/viewport.h"
 #include "scena01_00.h"
 
 #include "shared/Area_DrawDimQuad.inc.c"
@@ -25,7 +26,8 @@ MATCH void Scene_DrawSkyShade(void) {
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXY4(prim, 0, 0, SCREEN_WIDTH, 0, 0, 100, SCREEN_WIDTH, 100);
+    setXY4(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT(), 0, HOOK_VIEWPORT_LEFT(), 100, HOOK_VIEWPORT_RIGHT(),
+           100);
     prim->r1 = 0xC8;
     prim->r0 = 0xC8;
     prim->g1 = 0xC8;
@@ -223,7 +225,8 @@ MATCH static void Scene_DrawSunsetSky(s32 red, s32 green, s32 blue) {
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BACKDROP, tpage);
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    setXY4(prim, 0, 0, SCREEN_WIDTH - 1, 0, 0, SCREEN_HEIGHT - 1, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1);
+    setXY4(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT() - 1, 0, HOOK_VIEWPORT_LEFT(), SCREEN_HEIGHT - 1,
+           HOOK_VIEWPORT_RIGHT() - 1, SCREEN_HEIGHT - 1);
     setRGB0(prim, prim->r1 = red, prim->g1 = green, prim->b1 = blue);
     setRGB2(prim, prim->r3 = 0, prim->g3 = 0, prim->b3 = 0);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_G4));
@@ -239,7 +242,7 @@ MATCH static void Scene_DrawSunsetGlow(void) {
     prim = GFX_CURSOR(POLY_F4);
     SetPolyF4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    setXYWH(prim, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+    setXYWH(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_WIDTH(), SCREEN_HEIGHT);
     setRGB0(prim, (s16)SELF(Actor)->screen_x / 8, 0, 0);
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_F4));
 }

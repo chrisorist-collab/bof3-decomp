@@ -3,6 +3,7 @@
 
 /* The shop overlay's local declarations. */
 
+#include "hooks/viewport.h"
 #include "shared/etc.h"
 #include "platform/platform.h"
 
@@ -807,8 +808,8 @@ static inline void Menu_ClearScreenTile(void) {
 
     SetTile(prim);
     SetSemiTrans(prim, 0);
-    prim->w = 320;
-    setXY0(prim, 0, 0);
+    prim->w = HOOK_VIEWPORT_WIDTH();
+    setXY0(prim, HOOK_VIEWPORT_LEFT(), 0);
     prim->h = 240;
     setRGB0(prim, 0, 0, 0);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));

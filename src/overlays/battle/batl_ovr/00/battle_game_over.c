@@ -1,4 +1,5 @@
 /* The game over screen: the party falls, the screen fades to black and the title returns. */
+#include "hooks/viewport.h"
 #include "batl_ovr_00.h"
 
 static void func_801EF47C(s32 x);
@@ -209,8 +210,8 @@ MATCH static void Battle_DrawBlackScreen(void) {
                             GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
-    setXY0(tile, 0, 0);
-    setWH(tile, SCREEN_WIDTH, SCREEN_HEIGHT);
+    setXY0(tile, HOOK_VIEWPORT_LEFT(), 0);
+    setWH(tile, HOOK_VIEWPORT_WIDTH(), SCREEN_HEIGHT);
     setRGB0(tile, 0, 0, 0);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE));
 }

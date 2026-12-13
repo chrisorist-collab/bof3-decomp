@@ -1,4 +1,5 @@
 /* scena07: scene modes. */
+#include "hooks/viewport.h"
 #include "scena07_00.h"
 #include "menu/save_data.h"
 
@@ -598,8 +599,8 @@ MATCH static void Scene_DrawScreenDarken(u8 shade) {
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
-    setXY0(tile, 0, 0);
-    setWH(tile, SCREEN_WIDTH, SCREEN_HEIGHT);
+    setXY0(tile, HOOK_VIEWPORT_LEFT(), 0);
+    setWH(tile, HOOK_VIEWPORT_WIDTH(), SCREEN_HEIGHT);
     setRGB0(tile, shade, shade, shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
