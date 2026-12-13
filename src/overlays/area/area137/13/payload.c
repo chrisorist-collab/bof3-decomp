@@ -1,7 +1,10 @@
 #include "area/map.h"
+#include "sys/emi.h"
 
-u8 D_801F2C00[4] = {189, 0, 0, 0};
+/* D_801F2C00 */
+EMIModuleId g_AreaModuleId = AREA_MODULE_ID(137);
 
+/* D_801F2C04 */
 u8 g_AreaExits[164] = {
     43,  45, 188, 0,  0,   32,  128, 21, 1, 2, 3,   0, 11,  45, 137, 0,   0, 31,  128, 28, 1, 2, 7,  0,
     32,  28, 137, 0,  0,   12,  128, 45, 1, 2, 3,   0, 32,  4,  137, 0,   0, 65,  128, 45, 1, 2, 3,  0,
@@ -11,15 +14,20 @@ u8 g_AreaExits[164] = {
     100, 46, 137, 0,  0,   122, 128, 17, 1, 2, 3,   0, 97,  46, 255, 255, 0, 0,   0,   0,  1, 2, 7,  0,
     126, 0,  0,   45, 128, 33,  12,  63, 7, 0, 134, 0, 0,   45, 128, 41,  0, 0,   7,   0};
 
+/* D_801F2CA8 */
 u8 g_AreaExitCounts[4] = {1, 0, 0, 0};
 
+/* D_801F2CAC */
 u8* g_AreaExitLists[1] = {g_AreaExits + 0x90};
 
+/* D_801F2CB0 */
 u8 g_AreaSetupStream[28] = {144, 0,  75, 0, 5,  74, 5,  45,  154, 33, 0, 0, 0,   144,
                             0,   75, 0,  5, 82, 5,  24, 155, 24,  3,  0, 0, 255, 0};
 
+/* D_801F2CCC */
 void* g_AreaScripts[1] = {g_AreaScripts};
 
+/* D_801F2CD0 */
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        &g_AreaLoad,

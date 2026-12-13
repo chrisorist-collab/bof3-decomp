@@ -1,17 +1,23 @@
 #include "area/map.h"
+#include "sys/emi.h"
 
-u8 D_801F2C00[4] = {135, 0, 0, 0};
+/* D_801F2C00 */
+EMIModuleId g_AreaModuleId = AREA_MODULE_ID(83);
 
+/* D_801F2C04 */
 u8 g_AreaExits[72] = {12, 18, 83, 0, 128, 23, 0,   67, 0, 2, 5, 0, 23, 66, 83, 0, 128, 12, 0,   17, 0, 2, 1, 0,
                       1,  11, 83, 0, 0,   76, 128, 9,  1, 2, 7, 0, 77, 9,  83, 0, 0,   2,  128, 11, 1, 2, 3, 0,
                       48, 10, 84, 0, 0,   13, 128, 60, 1, 2, 3, 0, 56, 52, 85, 0, 128, 37, 0,   29, 0, 2, 5, 0};
 
+/* D_801F2C4C */
 u8 g_AreaSetupStream[64] = {224, 48, 1, 48,  1,  52, 0,  224, 48, 1, 45, 1,   61,  0, 224, 48, 1,   55, 1, 61, 0,  144,
                             0,   75, 0, 0,   27, 0,  71, 65,  23, 0, 16, 0,   144, 0, 75,  0,  0,   60, 0, 87, 66, 88,
                             0,   16, 0, 144, 0,  75, 0,  0,   74, 0, 21, 147, 24,  3, 0,   0,  255, 0,  0, 0};
 
+/* D_801F2C8C */
 void* g_AreaScripts[1] = {g_AreaScripts};
 
+/* D_801F2C90 */
 PanelPiece g_AreaDefTarget0[24] = {
     {5,
      {{128, -128, -256}, {128, 0, -256}, {0, -128, -256}, {0, 0, -256}},
@@ -93,10 +99,12 @@ PanelPiece g_AreaDefTarget0[24] = {
      {0xA80F, 0xB80F, 0xA800, 0xB800}                                                                                         },
 };
 
+/* D_801F3050 */
 AreaDefRow g_AreaDefRows[1] = {
     {{24, 0, 1, 128}, g_AreaDefTarget0}
 };
 
+/* D_801F3058 */
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        g_AreaDefRows,

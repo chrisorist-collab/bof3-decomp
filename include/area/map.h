@@ -7,6 +7,10 @@
 #include "gfx/prim.h"
 #include "types.h"
 
+/* The first payload word of a world area overlay, at its load address: the module id the
+ * loader checks against the archive TOC (@source: wiki:formats/emi#code-overlays). */
+#define AREA_MODULE_ID(area) (52 + (area))
+
 typedef enum AreaId {
     AREA_ID_MCNEIL                               = 0,
     AREA_ID_DAUNA_MINE_ADULT                     = 1,

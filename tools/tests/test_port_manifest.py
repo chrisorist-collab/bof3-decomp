@@ -86,3 +86,23 @@ def test_c_field_paths_catches_removed_struct_member() -> None:
     }
     errors = _check_c_field_paths(ROOT, bad_layout, {})
     assert errors and any("pad_3DC" in line for line in errors)
+
+
+def test_data_only_area_layouts_cover_entire_payload() -> None:
+    manifest = json.loads((ROOT / "exports/port_manifest.json").read_text())
+    areas = [
+        image
+        for image in manifest["images"]
+        if image["id"].startswith("emi/world") and image["units"] and not image["funcs"]
+    ]
+    assert areas
+    for image in areas:
+        start, end = image["code"]
+        rows = image["data"]
+        assert rows[0] == [start, "g_AreaModuleId", 4], image["id"]
+        assert rows[-1] == [end - 0x44, "g_AreaLoad", 0x44], image["id"]
+        cursor = start
+        for address, name, size in rows:
+            assert address == cursor and size > 0, (image["id"], name)
+            cursor += size
+        assert cursor == end, image["id"]

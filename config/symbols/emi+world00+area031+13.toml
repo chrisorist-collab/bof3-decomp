@@ -1,0 +1,19 @@
+["emi/world00/area031/13"]
+g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "First word of the payload matches the EMI module id." }
+g_AreaExits = { addr = 0x801F2C04, type = "u8", size = 0x18, source = "AreaLoad pointer at offset 0x20 in the retail payload." }
+g_AreaSetupStream = { addr = 0x801F2C1C, type = "u8", size = 0x74, source = "AreaLoad pointer at offset 0x00 in the retail payload." }
+g_AreaScript0 = { addr = 0x801F2C90, type = "u8", size = 0x14, source = "Retail word at payload offset 0xC8 points to this u8 array." }
+g_AreaScript1 = { addr = 0x801F2CA4, type = "u8", size = 0x4, source = "Retail word at payload offset 0xCC points to this u8 array." }
+g_AreaScript2 = { addr = 0x801F2CA8, type = "u8", size = 0x14, source = "Retail word at payload offset 0xD0 points to this u8 array." }
+g_AreaScript4 = { addr = 0x801F2CBC, type = "u8", size = 0xC, source = "Retail word at payload offset 0xD8 points to this u8 array." }
+g_AreaScripts = { addr = 0x801F2CC8, type = "u8*", size = 0x14, source = "AreaLoad pointer at offset 0x10 in the retail payload." }
+g_AreaCameraScript0 = { addr = 0x801F2CDC, type = "u8", size = 0x8, source = "Retail word at payload offset 0xE4 points to this u8 array." }
+g_AreaCameraScripts = { addr = 0x801F2CE4, type = "u8*", size = 0x4, source = "AreaLoad pointer at offset 0x1C in the retail payload." }
+g_AreaScript14_0 = { addr = 0x801F2CE8, type = "u8", size = 0x4, source = "Retail word at payload offset 0xF8 points to this u8 array." }
+g_AreaScript14_1 = { addr = 0x801F2CEC, type = "u8", size = 0xC, source = "Retail word at payload offset 0xFC points to this u8 array." }
+g_AreaScripts14 = { addr = 0x801F2CF8, type = "u8*", size = 0x8, source = "AreaLoad pointer at offset 0x14 in the retail payload." }
+g_AreaDefTarget0 = { addr = 0x801F2D00, type = "PanelPiece", size = 0x460, source = "Retail word at payload offset 0x604 points to this PanelPiece array." }
+g_AreaDefTarget1 = { addr = 0x801F3160, type = "PanelPiece", size = 0xA0, source = "Retail word at payload offset 0x60C points to this PanelPiece array." }
+g_AreaDefRows = { addr = 0x801F3200, type = "AreaDefRow", size = 0x10, source = "AreaLoad pointer at offset 0x08 in the retail payload." }
+g_AreaRoutePoints = { addr = 0x801F3210, type = "u8", size = 0x14, source = "AreaLoad pointer at offset 0x0C in the retail payload." }
+g_AreaLoad = { addr = 0x801F3224, type = "AreaLoad", size = 0x44, source = "AreaLoad record at the end of the area program." }

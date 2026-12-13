@@ -53,10 +53,6 @@ ASSERT_SIZE(PartyMemberMessages, PARTY_MEMBER_MESSAGE_SIZE);
  * `index` the byte offset of the row. */
 #define AREA_PAYLOAD_FIELD(payload, type, offset, index) (*(type*)&(payload)[(offset) + (index)])
 
-/* The first payload word of a world area overlay, at its load address: the module id the
- * loader checks against the archive TOC (@source: wiki:formats/emi#code-overlays). */
-#define AREA_MODULE_ID(area)                             (52 + (area))
-
 /* One cell of a payload's quad table: the map cell the quad sits on, as x and y, and the signed
  * depth of its base. Every area's floor payload carries such a table. */
 typedef struct AreaQuadCell {

@@ -1,9 +1,13 @@
 #include "area/map.h"
+#include "sys/emi.h"
 
-u8 D_801F2C00[4] = {83, 0, 0, 0};
+/* D_801F2C00 */
+EMIModuleId g_AreaModuleId = AREA_MODULE_ID(31);
 
+/* D_801F2C04 */
 u8 g_AreaExits[24] = {15, 57, 13, 0, 128, 28, 0, 3, 0, 2, 5, 0, 44, 57, 13, 0, 128, 57, 0, 3, 0, 2, 5, 0};
 
+/* D_801F2C1C */
 u8 g_AreaSetupStream[116] = {
     244, 0, 246, 0,  246, 16, 181, 0,   4,   0,  40, 4,   2,   0,   0, 1,   4,   1,   255, 255, 240, 2, 4, 181,
     0,   4, 0,   45, 4,   2,  0,   128, 0,   3,  0,  255, 255, 35,  0, 11,  0,   3,   3,   0,   59,  0, 5, 7,
@@ -11,26 +15,37 @@ u8 g_AreaSetupStream[116] = {
     1,   1, 0,   1,  35,  0,  9,   0,   3,   3,  0,  59,  0,   5,   7, 2,   0,   0,   0,   1,   1,   0, 0, 181,
     0,   4, 0,   24, 4,   3,  0,   128, 0,   0,  0,  255, 255, 192, 0, 254, 248, 245, 255, 0};
 
+/* D_801F2C90 */
 u8 g_AreaScript0[20] = {214, 212, 12, 0, 0, 0, 14, 0, 0, 169, 48, 242, 5, 100, 1, 255, 253, 11, 0, 0};
 
+/* D_801F2CA4 */
 u8 g_AreaScript1[4] = {255, 0, 0, 0};
 
+/* D_801F2CA8 */
 u8 g_AreaScript2[20] = {214, 212, 12, 0, 0, 0, 14, 0, 0, 242, 1, 16, 168, 113, 242, 1, 20, 255, 0, 0};
 
+/* D_801F2CBC */
 u8 g_AreaScript4[12] = {214, 212, 12, 0, 0, 0, 0, 0, 0, 255, 0, 0};
 
+/* D_801F2CC8 */
 u8* g_AreaScripts[5] = {g_AreaScript0, g_AreaScript1, g_AreaScript2, g_AreaScript2, g_AreaScript4};
 
+/* D_801F2CDC */
 u8 g_AreaCameraScript0[8] = {169, 48, 242, 5, 100, 1, 255, 253};
 
+/* D_801F2CE4 */
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
+/* D_801F2CE8 */
 u8 g_AreaScript14_0[4] = {1, 10, 0, 0};
 
+/* D_801F2CEC */
 u8 g_AreaScript14_1[12] = {248, 7, 0, 0, 1, 14, 28, 0, 0, 161, 255, 239};
 
+/* D_801F2CF8 */
 u8* g_AreaScripts14[2] = {g_AreaScript14_0, g_AreaScript14_1};
 
+/* D_801F2D00 */
 PanelPiece g_AreaDefTarget0[28] = {
     {10,
      {{-112, 64, -448}, {112, 64, -448}, {-112, 192, -448}, {112, 192, -448}},
@@ -140,6 +155,7 @@ PanelPiece g_AreaDefTarget0[28] = {
      {0xB7FF, 0x7FFF, 0xB7D9, 0x7FD9}                                                                                              },
 };
 
+/* D_801F3160 */
 PanelPiece g_AreaDefTarget1[4] = {
     {15,
      {{-512, -128, -128}, {0, 256, -128}, {-512, -128, 0}, {0, 256, 0}},
@@ -159,13 +175,16 @@ PanelPiece g_AreaDefTarget1[4] = {
      {0xC7D6, 0xB9CC, 0xC788, 0xB988}},
 };
 
+/* D_801F3200 */
 AreaDefRow g_AreaDefRows[2] = {
     {{28, 5, 6, 144}, g_AreaDefTarget0},
     {{4, 14, 0, 144}, g_AreaDefTarget1}
 };
 
+/* D_801F3210 */
 u8 g_AreaRoutePoints[20] = {192, 255, 64, 0, 0, 0, 64, 0, 64, 0, 232, 255, 0, 0, 0, 0, 0, 254, 0, 0};
 
+/* D_801F3224 */
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        g_AreaDefRows,

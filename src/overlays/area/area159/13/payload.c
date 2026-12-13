@@ -1,7 +1,9 @@
 #include "area/map.h"
+#include "sys/emi.h"
 
 /* Payload data: no stack prologue and no `jr $ra` in the block. */
-u8  D_801F2C00[4]   = {0xD3, 0x00, 0x00, 0x00};
+/* D_801F2C00 */
+EMIModuleId g_AreaModuleId = AREA_MODULE_ID(159);
 /* D_801F2C04 */
 u8  g_AreaExits[48] = {0x04, 0x1B, 0x9D, 0x00, 0x80, 0x22, 0x00, 0x33, 0x00, 0x02, 0x05, 0x00, 0x0C, 0x11, 0x9D, 0x00,
                        0x00, 0x27, 0x80, 0x2C, 0x01, 0x02, 0x07, 0x00, 0x27, 0x04, 0x9D, 0x00, 0x00, 0x21, 0x80, 0x34,
@@ -28,7 +30,7 @@ u8  g_AreaActorIndexScript1[16] = {0xC6, 0x80, 0x80, 0x80, 0x83, 0xA1, 0x02, 0x8
 u8* g_AreaScripts14[1]          = {g_AreaScripts14Entry0};
 /* D_801F2C9C */
 u8* g_AreaActorIndices[2]       = {g_AreaActorIndexScript0, g_AreaActorIndexScript1};
-/* g_AreaLoad */
+/* D_801F2CA4 */
 AreaLoad g_AreaLoad             = {g_AreaSetupStream,
                                    NULL,
                                    (u8*)&g_AreaLoad,
