@@ -10,7 +10,7 @@ g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BMagicModule = { addr = 0x801EEC00, type = "OverlayHeader", size = 0x4, source = "The module ID in overlay_header.c." }
 g_BMagicIdentifyStepHandlers = { addr = 0x801EEC04, type = "BMagicIdentifyStepHandlers", size = 0x14, source = "table of BMagic_IdentifyTask: the routine its step byte selects" }
-jtbl_801EEC1C = { addr = 0x801EEC1C, type = "Callback", size = 0x18, source = "The switch table of func_801EFCE8: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801EEC1C = { addr = 0x801EEC1C, type = "Callback", size = 0x18, source = "The six cases of BMagic_IdentifyDrawResistances use the indexed load at 0x801EFDAC." }
 BMagic_IdentifyTask = { addr = 0x801EEC34, type = "func", source = "Identify effect routine: task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_IdentifyStart = { addr = 0x801EECA4, type = "func", source = "Identify effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_IdentifyWaitOpen = { addr = 0x801EED68, type = "func", source = "Identify effect routine: wait open. Role read from the body, with the port's routine at the same address as evidence." }

@@ -543,11 +543,11 @@ segments:
     align: 4
     section_order: [.text, .data, .rodata, .bss]
     subsegments:
-      - [0xE8114, asm, func_8017E114]
+      - [0xE8114, asm, CardPatch_InterruptStub]
       - [0xE816C, asm, _patch_card]
-      - [0xE81F4, asm, func_8017E1F4]
+      - [0xE81F4, asm, CardPatch_DelayStub]
       - [0xE8224, asm, _patch_card2]
-      - [0xE8290, asm, func_8017E290]
+      - [0xE8290, asm, CardPatch_DelayLoop]
       - [0xE82B4, asm, _ExitCard]
       - [0xE831C, bin, logo_copy]
   # Placement: .text resumes after another section in the retail bytes; one segment would group both .text runs.

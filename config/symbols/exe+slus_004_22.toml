@@ -471,9 +471,9 @@ D_80149341 = { addr = 0x80149341, type = "u8", size = 0x1, source = "Area height
 g_LogoExePath = { addr = 0x80149800, type = "char", size = 0x14, source = "SYS_StartLogo passes this LOGO executable path to SYS_LoadExe" }
 D_80149814 = { addr = 0x80149814, type = "char", size = 0x17C, source = "The 51 name cells of the executable's export strings, starting at 0x80149814; g_ExceptionNames holds their pointers." }
 g_ExceptionHexFormat = { addr = 0x80149990, type = "char", size = 0x8, source = "The %08X format SYS_ShowException passes to TEXT_Format for the saved registers and the faulting PC." }
-jtbl_80149998 = { addr = 0x80149998, type = "Callback", size = 0x68, source = "The switch table of Area_BuildClut: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_80149998 = { addr = 0x80149998, type = "Callback", size = 0x14, source = "Area_BuildClut checks 5 entries at 0x8014CEA4 before the indexed jump." }
 g_UIModeLocals = { addr = 0x801499AC, type = "UIModeLocalHandlers", size = 0x54, alias = true, source = "Local UI mode handlers." }
-jtbl_80149A00 = { addr = 0x80149A00, type = "Callback", size = 0x130, source = "The switch table of UI_MessageDrawScript: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_80149A00 = { addr = 0x80149A00, type = "Callback", size = 0x5C, source = "UI_MessageDrawScript checks 23 entries at 0x80150518 before the indexed jump." }
 g_UIMessageStateStepHandlers = { addr = 0x80149A5C, type = "StepHandlers8", size = 0x20, alias = true, source = "Message state handlers." }
 g_UIMessageChoiceModeHandlers = { addr = 0x80149AB4, type = "ModeHandlers6", size = 0x18, alias = true, source = "Message choice handlers." }
 g_UIMessageStepHandlers = { addr = 0x80149ACC, type = "StepHandlers16", size = 0x40, alias = true, source = "Message answer step handlers." }
@@ -481,28 +481,28 @@ g_UIMessagePanelModeHandlers = { addr = 0x80149B30, type = "ModeHandlers3", size
 g_UIMessageWindowStepHandlers = { addr = 0x80149B3C, type = "StepHandlers5", size = 0x14, source = "Steps of the plain message panel: open, grow, draw, shrink, close." }
 g_UIMessageChoiceStepHandlers = { addr = 0x80149B50, type = "StepHandlers5", size = 0x14, source = "Steps of the answer list panel: open, grow, draw, shrink, release." }
 g_UIMessagePresetStepHandlers = { addr = 0x80149B64, type = "StepHandlers5", size = 0x14, source = "Steps of the preset answer list panel: open, grow, draw, shrink, release." }
-jtbl_80149B78 = { addr = 0x80149B78, type = "Callback", size = 0x88, source = "The switch table of UI_TextDrawAt: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_80149B78 = { addr = 0x80149B78, type = "Callback", size = 0x28, source = "UI_TextDrawAt checks 10 entries at 0x8015A394 before the indexed jump." }
 jtbl_80149C00 = { addr = 0x80149C00, type = "Callback", size = 0x3C, source = "Script_ReadValue indexes 15 targets before g_CDStateHandlers at 0x80149C3C." }
 g_CDStateHandlers = { addr = 0x80149C3C, type = "Callback", size = 0x24, alias = true, source = "The nine CD loader state handlers, in CDState order: CD_Idle, CD_SetSpeed, CD_Seek, CD_OnSeek, CD_Read, CD_OnRead, CD_Pause, CD_OnPause and CD_Idle again." }
 g_EmiRingSteps = { addr = 0x80149C60, type = "EmiRingSteps", size = 0x18, alias = true, source = "EMI_UpdateStream copies it" }
 g_UIIconClutColumns = { addr = 0x80149C78, type = "u8", size = 0x18, source = "UI_IconDrawCell copies 21 entries and selects the low six CLUT bits by icon index." }
-jtbl_80149C90 = { addr = 0x80149C90, type = "Callback", size = 0x38, source = "The switch table of Char_ApplyMaster: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80149CC8 = { addr = 0x80149CC8, type = "Callback", size = 0x18, source = "The switch table of Char_PreviewEquip: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80149CE0 = { addr = 0x80149CE0, type = "Callback", size = 0x108, source = "The switch table of Char_ApplyWeapon: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80149DE8 = { addr = 0x80149DE8, type = "Callback", size = 0xE0, source = "The switch table of Char_ApplyArmor: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80149EC8 = { addr = 0x80149EC8, type = "Callback", size = 0x60, source = "The switch table of Char_ApplyAccessories: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80149F28 = { addr = 0x80149F28, type = "Callback", size = 0x18, source = "The switch table of Item_GetRecord: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80149F40 = { addr = 0x80149F40, type = "Callback", size = 0x18, source = "The switch table of Item_GetEquipability: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80149F58 = { addr = 0x80149F58, type = "Callback", size = 0x18, source = "The switch table of Item_GetFlags: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80149F70 = { addr = 0x80149F70, type = "Callback", size = 0x18, source = "The switch table of Item_GetDescription: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_80149F88 = { addr = 0x80149F88, type = "Callback", size = 0x80, source = "The switch table of Item_CanEquip: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_8014A008 = { addr = 0x8014A008, type = "Callback", size = 0x20, source = "The switch table of _SpuSetVoiceAttr: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_8014A028 = { addr = 0x8014A028, type = "Callback", size = 0x5C, source = "The switch table of _SpuSetVoiceAttr: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_8014A084 = { addr = 0x8014A084, type = "Callback", size = 0x20, source = "The switch table of SpuSetCommonAttr: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_8014A0A4 = { addr = 0x8014A0A4, type = "Callback", size = 0x20, source = "The switch table of SpuSetCommonAttr: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_8014A0C4 = { addr = 0x8014A0C4, type = "Callback", size = 0x290, source = "The switch table of SsSetTickMode: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_8014A354 = { addr = 0x8014A354, type = "Callback", size = 0x5FC, source = "The switch table of getintr: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_8014A950 = { addr = 0x8014A950, type = "Callback", size = 0xB4, source = "The switch table of sprintf: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_80149C90 = { addr = 0x80149C90, type = "Callback", size = 0x38, source = "Char_ApplyMaster checks 14 entries at 0x801648F8 before the indexed jump." }
+jtbl_80149CC8 = { addr = 0x80149CC8, type = "Callback", size = 0x18, source = "Char_PreviewEquip checks 6 entries at 0x80164DF4 before the indexed jump." }
+jtbl_80149CE0 = { addr = 0x80149CE0, type = "Callback", size = 0x104, source = "Char_ApplyWeapon checks 65 entries at 0x801657BC before the indexed jump." }
+jtbl_80149DE8 = { addr = 0x80149DE8, type = "Callback", size = 0xDC, source = "Char_ApplyArmor checks 55 entries at 0x80165984 before the indexed jump." }
+jtbl_80149EC8 = { addr = 0x80149EC8, type = "Callback", size = 0x5C, source = "Char_ApplyAccessories checks 23 entries at 0x80165BA4 before the indexed jump." }
+jtbl_80149F28 = { addr = 0x80149F28, type = "Callback", size = 0x14, source = "Item_GetRecord checks 5 entries at 0x80165D4C before the indexed jump." }
+jtbl_80149F40 = { addr = 0x80149F40, type = "Callback", size = 0x14, source = "Item_GetEquipability checks 5 entries at 0x80165EC4 before the indexed jump." }
+jtbl_80149F58 = { addr = 0x80149F58, type = "Callback", size = 0x14, source = "Item_GetFlags checks 5 entries at 0x80165F6C before the indexed jump." }
+jtbl_80149F70 = { addr = 0x80149F70, type = "Callback", size = 0x14, source = "Item_GetDescription checks 5 entries at 0x801666CC before the indexed jump." }
+jtbl_80149F88 = { addr = 0x80149F88, type = "Callback", size = 0x14, source = "Item_CanEquip checks 5 entries at 0x80166944 before the indexed jump." }
+jtbl_8014A008 = { addr = 0x8014A008, type = "Callback", size = 0x20, source = "_SpuSetVoiceAttr checks 8 entries at 0x801693B4 before the indexed jump." }
+jtbl_8014A028 = { addr = 0x8014A028, type = "Callback", size = 0x20, source = "_SpuSetVoiceAttr checks 8 entries at 0x80169484 before the indexed jump." }
+jtbl_8014A084 = { addr = 0x8014A084, type = "Callback", size = 0x20, source = "SpuSetCommonAttr checks 8 entries at 0x8016BD64 before the indexed jump." }
+jtbl_8014A0A4 = { addr = 0x8014A0A4, type = "Callback", size = 0x20, source = "SpuSetCommonAttr checks 8 entries at 0x8016BE2C before the indexed jump." }
+jtbl_8014A0C4 = { addr = 0x8014A0C4, type = "Callback", size = 0x18, source = "SsSetTickMode checks 6 entries at 0x8016DA30 before the indexed jump." }
+jtbl_8014A354 = { addr = 0x8014A354, type = "Callback", size = 0x14, source = "getintr checks 5 entries at 0x80175EA8 before the indexed jump." }
+jtbl_8014A950 = { addr = 0x8014A950, type = "Callback", size = 0xB4, source = "sprintf checks 45 entries at 0x8017E698 before the indexed jump." }
 __main = { addr = 0x8014AA04, type = "func", source = "Entry point of the executable." }
 stup2 = { addr = 0x8014AA0C, type = "func", source = "Clears the BSS and starts the runtime." }
 stup1 = { addr = 0x8014AA30, type = "func", source = "Sets up the stack and heap and starts the game." }
@@ -1405,8 +1405,11 @@ StopCARD = { addr = 0x8017E0B4, type = "func", source = "LIBCARD.LIB 188 bytes" 
 InitCARD2 = { addr = 0x8017E0E4, type = "func", source = "LIBCARD.LIB 16 bytes" }
 StartCARD2 = { addr = 0x8017E0F4, type = "func", source = "LIBCARD.LIB 16 bytes" }
 StopCARD2 = { addr = 0x8017E104, type = "func", source = "LIBCARD.LIB 16 bytes" }
+CardPatch_InterruptStub = { addr = 0x8017E114, type = "func", source = "LIBCARD patch.o+0x00. _patch_card copies the first five words. The handler waits for the serial transfer and resumes the patched code." }
 _patch_card = { addr = 0x8017E16C, type = "func", source = "LIBCARD.LIB 416 bytes" }
+CardPatch_DelayStub = { addr = 0x8017E1F4, type = "func", source = "LIBCARD patch.o+0xE0. _patch_card2 copies the first five words of this delay stub." }
 _patch_card2 = { addr = 0x8017E224, type = "func", source = "LIBCARD.LIB 416 bytes" }
+CardPatch_DelayLoop = { addr = 0x8017E290, type = "func", source = "LIBCARD patch.o+0x17C. Counts down from 0x31FFFF in t6 before returning." }
 _ExitCard = { addr = 0x8017E2B4, type = "func", source = "LIBCARD.LIB 128 bytes" }
 puts = { addr = 0x8017E33C, type = "func", source = "LIBC.LIB 32 bytes" }
 setjmp = { addr = 0x8017E354, type = "func", source = "LIBC.LIB 16 bytes" }
@@ -1581,20 +1584,25 @@ CD_comstr = { addr = 0x801857A4, alias = true, source = "PsyQ 3.7 LIBCD data sym
 CD_intstr = { addr = 0x80185824, alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
 g_CDIndex = { addr = 0x80185A44, size = 0x80, source = "Pointer to the CD index register. Size: the gap to the next row, an upper bound." }
 rsin_tbl = { addr = 0x80185AC4, size = 0x804, source = "LIBGTE sincos.o rsin_tbl, 2050 bytes equal retail Size: the gap to the next row, an upper bound." }
-jtbl_801862C8 = { addr = 0x801862C8, type = "Callback", size = 0x10, source = "The switch table of InitGeom: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+g_GteInitReturn = { addr = 0x801862C8, type = "u32", size = 0x4, source = "InitGeom saves ra at 0x80178664 and reloads it at 0x80178674." }
 SQRT = { addr = 0x801862D8, size = 0x630, source = "LIBGTE sqrtbl.o SQRT, 384 bytes equal retail Size: the gap to the next row, an upper bound." }
 rcossin_tbl = { addr = 0x80186908, size = 0x4000, source = "LIBGTE cstbl.o rcossin_tbl, 16384 bytes equal retail Size: the gap to the next row, an upper bound." }
 ratan_tbl = { addr = 0x8018A908, size = 0x928, source = "LIBGTE ratan.o ratan_tbl, 2050 bytes equal retail Size: the gap to the next row, an upper bound." }
 GPU_printf = { addr = 0x8018B158, size = 0x4, alias = true, source = "The libgpu debug printf hook GPU_printf (libgpu.h), a function pointer the GPU library calls." }
 g_GpuGp1 = { addr = 0x8018B230, size = 0x88, source = "Pointer to the GPU GP1 register. Size: the gap to the next row, an upper bound." }
 g_SysStartupReturn = { addr = 0x8018B2B8, type = "u32", size = 0x4, source = "Return address saved by the startup code." }
-jtbl_8018B2BC = { addr = 0x8018B2BC, type = "Callback", size = 0x10, source = "The switch table of _patch_gte: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_8018B2CC = { addr = 0x8018B2CC, type = "Callback", size = 0x4, source = "The switch table of _patch_card: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_8018B2D0 = { addr = 0x8018B2D0, type = "Callback", size = 0xC, source = "The switch table of func_8017E114: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_8018B2DC = { addr = 0x8018B2DC, type = "Callback", size = 0x10, source = "The switch table of _ExitCard: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_8018B2EC = { addr = 0x8018B2EC, type = "Callback", size = 0x8, source = "The switch table of _patch_pad: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_8018B2F4 = { addr = 0x8018B2F4, type = "Callback", size = 0x4, source = "The switch table of EnablePAD: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
-jtbl_8018B2F8 = { addr = 0x8018B2F8, type = "Callback", size = 0x8, source = "The switch table of DesablePAD: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+g_GtePatchReturn = { addr = 0x8018B2BC, type = "u32", size = 0x4, source = "_patch_gte saves ra at 0x8017A2BC and reloads it at 0x8017A310." }
+s_gap_8018B2C0 = { addr = 0x8018B2C0, type = "u8", size = 0xC, source = "LIBGTE patchgte.o .sbss+0x04..0x0F has no relocations." }
+g_CardPatchReturn = { addr = 0x8018B2CC, type = "u32", size = 0x4, source = "_patch_card and _patch_card2 save ra here at 0x8017E170 and 0x8017E228." }
+g_CardPatchResumeAddress = { addr = 0x8018B2D0, type = "u32", size = 0x4, source = "_patch_card stores the address after its copied code at 0x8017E1DC. The card handler jumps there at 0x8017E15C." }
+s_gap_8018B2D4 = { addr = 0x8018B2D4, type = "u8", size = 0x8, source = "LIBCARD patch.o .sbss+0x08..0x0F has no relocations." }
+g_CardExitReturn = { addr = 0x8018B2DC, type = "u32", size = 0x4, source = "_ExitCard saves ra at 0x8017E2B8 and reloads it at 0x8017E30C." }
+s_gap_8018B2E0 = { addr = 0x8018B2E0, type = "u8", size = 0xC, source = "LIBCARD end.o .sbss+0x04..0x0F has no relocations." }
+g_PadPatchReturn = { addr = 0x8018B2EC, type = "u32", size = 0x4, source = "_patch_pad saves ra at 0x8017F3E8 and reloads it at 0x8017F43C." }
+s_gap_8018B2F0 = { addr = 0x8018B2F0, type = "u8", size = 0x4, source = "LIBAPI patch.o .sbss+0x04 has no relocation between ra and the two pad entry points." }
+g_PadEnableAddress = { addr = 0x8018B2F4, type = "u32", size = 0x4, source = "_patch_pad stores the entry address at 0x8017F40C. EnablePAD loads it into t1 and jumps to it." }
+g_PadDisableAddress = { addr = 0x8018B2F8, type = "u32", size = 0x4, source = "_patch_pad stores the entry address at 0x8017F41C. DesablePAD loads it into t1 and jumps to it." }
+s_gap_8018B2FC = { addr = 0x8018B2FC, type = "u8", size = 0x4, source = "Unreferenced word after the 16-byte LIBAPI patch.o .sbss and before the hardware flag." }
 g_SysHardwareInitialized = { addr = 0x8018B300, type = "u8", size = 0x1, source = "SYS_Main clears it and SYS_InitHardware sets it after initialization" }
 s_gap_8018B301 = { addr = 0x8018B301, type = "u8", size = 0x7, source = "Unreferenced retail COMMON padding between g_SysHardwareInitialized and g_SndSELayer0Program." }
 g_SndSELayer0Program = { addr = 0x8018B308, type = "s16", size = 0x2, source = "The VAB program SND_SEPlay passes to SsUtKeyOnV as `prog` for the first layer of the SE." }

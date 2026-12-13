@@ -1,5 +1,5 @@
 ["exe/logo"]
-jtbl_801CE278 = { addr = 0x801CE278, type = "Callback", size = 0x4AC, source = "The switch table of getintr: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801CE278 = { addr = 0x801CE278, type = "Callback", size = 0x14, source = "LIBCD getintr checks five entries at 0x801D06EC before the indexed jump." }
 __SN_ENTRY_POINT = { addr = 0x801CE724, type = "func", size = 0x34, source = "PsyQ startup routine." }
 __main = { addr = 0x801CE758, type = "func", size = 0x8, source = "PsyQ startup routine." }
 Logo_Init = { addr = 0x801CE760, type = "func", source = "Sets the logo work buffers from work_base (+0x2D00, +0xA500, +0x10480), waits for CdReadSync, inits the pad, then runs Logo_InitDisplay, Logo_StartStream(disc_lba) and Logo_FadeInAudio." }

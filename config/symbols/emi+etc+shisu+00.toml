@@ -8,7 +8,7 @@ g_MenuNextExpBlank = { addr = 0x801D0C2C, type = "char", size = 0x8, source = "D
 g_MenuFormations = { addr = 0x801D0C34, type = "FormationLayout", size = 0xC8, source = "The ten formation layouts of the party formation menu: a name, its length and the screen offset of each of the three members." }
 g_MenuFormationOrder = { addr = 0x801D0CFC, type = "FormationOrder", size = 0x3, source = "Starting member order of the formation preview: Menu_DrawFormationPreview copies it and sorts it with the member icons back to front." }
 g_MenuClockFormat = { addr = 0x801D0D00, type = "char", size = 0xC, source = "Format string of the play time digits: Menu_DrawPlayTimeWindow prints g_PlayClock hours and minutes through it." }
-jtbl_801D0D0C = { addr = 0x801D0D0C, type = "Callback", size = 0x34, source = "The switch table of Menu_DrawEquipStatWindow: the jump targets of its jr dispatch. Size: the gap to the next row, an upper bound." }
+jtbl_801D0D0C = { addr = 0x801D0D0C, type = "Callback", size = 0x34, source = "Menu_DrawEquipStatWindow checks 13 entries at 0x801D6F4C before the indexed jump." }
 g_MenuInventoryCountFormat = { addr = 0x801D0D40, type = "char", size = 0x8, source = "the inventory panel's held count and capacity, two right-aligned numbers" }
 jtbl_801D0D4C = { addr = 0x801D0D4C, type = "Callback", size = 0x18, source = "Menu_DrawEquipChoiceWindow checks 6 entries at 0x801D8AA8 before the indexed jump." }
 g_SaveSlotLevelFormat = { addr = 0x801D0D64, type = "char", size = 0x4, source = "Format of the level on a save slot row." }
