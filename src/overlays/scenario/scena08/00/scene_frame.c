@@ -1304,16 +1304,17 @@ MATCH void Scene_RunAdultAwakening(void) {
             g_AreaDrawFlags       = 0;
             g_ScenarioState.timer = 0x40;
             /* FAKE: a writable table read keeps the slot load below the two stores, as retail has it. */
-            SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4],
-                                 g_SelectionSequences[g_SaveData.snd_bgm_id * 4], BGM_CUE_LEVEL_DEFAULT, 0x40);
+            SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                                 g_SelectionSequences[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE], BGM_CUE_LEVEL_DEFAULT,
+                                 0x40);
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
             if (--g_ScenarioState.timer != 0) {
                 break;
             }
-            SND_SeqStop(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4],
-                        g_SelectionSequences[g_SaveData.snd_bgm_id * 4]);
+            SND_SeqStop(g_SelectionSepSlots[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                        g_SelectionSequences[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE]);
             character                                              = &D_80181B17;
             g_SaveData.characters[*character].character_id         = CHAR_ID_RYU_ADULT;
             g_SaveData.characters[*character].base.surprise_chance = 0x37;

@@ -169,7 +169,7 @@ Menu_DrawInventoryWindow = { addr = 0x801DFBF4, type = "func", source = "Draws t
 Menu_DrawAbilitiesPanel = { addr = 0x801E0354, type = "func", source = "Draws the ability list window with cost and element." }
 Menu_DrawPanelFrame = { addr = 0x801E0848, type = "func", source = "Draws the 8-pixel frame of a menu panel of width x height cells at x, y: border sprites 0x29 to 0x2E along the edges and corner sprites 0x28, 0x2A, 0x2D and 0x2F." }
 Menu_DrawEquipChoiceWindow = { addr = 0x801E0A70, type = "func", source = "Draws the equip list: gathers the inventory rows of the equipment slot's category (unk_09) that the party member can equip, armor only of the slot's type, into g_MenuEquipChoiceIds and g_MenuEquipChoiceCounts, then draws them with the category title, the choice count and the scroll bar." }
-SAVE_DrawSlot = { addr = 0x801E11A8, type = "func", source = "Draws one row of the save file list: its window, icons, name and the values formatted through g_MenuZennyFormat." }
+SAVE_DrawSlot = { addr = 0x801E11A8, type = "func", source = "Draws the save slot window, party icons, name, level, time and experience." }
 Menu_DrawCardPanel = { addr = 0x801E14A8, type = "func", source = "draws the memory card panel with its port rows and cursor" }
 Menu_RunConfigStep = { addr = 0x801E1680, type = "func", source = "dispatches g_MenuConfigStepHandlers by g_MenuStep.state" }
 Menu_ConfigOpen = { addr = 0x801E16BC, type = "func", source = "Step 0 of g_MenuConfigStepHandlers, referenced nowhere else; its role is the index" }

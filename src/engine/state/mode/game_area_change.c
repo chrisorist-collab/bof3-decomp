@@ -10,7 +10,7 @@ MATCH void Game_RequestAreaChange(u16 area_id, u32 entry_x, u32 entry_y, u8 entr
     g_GameEntryPosY   = entry_y;
     g_GameEntryFacing = entry_facing;
     Area_PickEntryRequestType();
-    func_801A0380(entry_x >> 0x10, entry_y >> 0x10, g_GameEntryAreaId);
+    Area_SelectEntryMusic(FIX_INT(entry_x), FIX_INT(entry_y), g_GameEntryAreaId);
     g_GameRequest = GAME_REQUEST_AREA_CHANGE;
 }
 
@@ -35,7 +35,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     g_GameLastX        = g_AreaScrollTargetX;
     g_GameLastY        = g_AreaScrollTargetY;
     seed               = g_GamePrevSelection;
-    if (seed != 0xFFu)
+    if (seed != BGM_NONE)
         SND_BGMStart(seed, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
     else
         g_SaveData.snd_bgm_id = BGM_NONE;
@@ -52,7 +52,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     }
 
     Game_SpawnParty(entry_x, entry_y, (u32)entry_facing);
-    g_GameCellType = func_801A0348(COORD_INT(g_AreaScrollTargetCoordX), COORD_INT(g_AreaScrollTargetCoordY));
+    g_GameCellType = Area_GetZoneType(COORD_INT(g_AreaScrollTargetCoordX), COORD_INT(g_AreaScrollTargetCoordY));
     Area_InitMapRenderer();
 
     entry = (AreaLoad*)g_AreaLoads[g_GameAreaId];

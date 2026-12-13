@@ -73,12 +73,6 @@ count = 1
 reason = "SAVE_DrawSlot reads slot->bytes.event_flag before the NULL test of slot"
 
 [[kept]]
-file = "src/overlays/menu/shared/SAVE_DrawSlotRow.inc.c"
-kind = "avoid-ub"
-count = 1
-reason = "SAVE_DrawSlotRow reads slot->bytes.event_flag before the NULL test of slot"
-
-[[kept]]
 file = "src/engine/party/character/char_ability_get_cost.c"
 kind = "avoid-ub"
 count = 1

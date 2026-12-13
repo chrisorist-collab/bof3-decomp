@@ -427,8 +427,10 @@ extern sptr   g_AreaGridActors[];
 extern u8     g_SndBankSE[SND_BANK_COUNT][124];
 extern u16    D_80148A04;
 extern u16    D_80148A06;
-extern u16    D_80148A0C;
-extern u16    D_80148A0E;
+/* D_80148A0C */
+extern u16    g_SndReservedVolumeLeft;
+/* D_80148A0E */
+extern u16    g_SndReservedVolumeRight;
 /* D_80148A18 */
 extern s32    g_SndBankHeaders[SND_BANK_COUNT];
 /* D_80148A34 */

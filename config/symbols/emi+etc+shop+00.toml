@@ -156,7 +156,7 @@ Menu_DrawInventoryWindow = { addr = 0x801DC6FC, type = "func", source = "Draws t
 Menu_DrawAbilityList = { addr = 0x801DCE5C, type = "func", source = "Draws the ten visible rows of the ability list with cost and level, the cursor tabs and the window frame." }
 Menu_DrawPanelFrame = { addr = 0x801DD350, type = "func", source = "Draws the 8-pixel frame of a menu panel of width x height cells at x, y: border sprites 0x29 to 0x2E along the edges and corner sprites 0x28, 0x2A, 0x2D and 0x2F." }
 Menu_DrawEquipChoiceWindow = { addr = 0x801DD578, type = "func", source = "Draws the equip list: gathers the inventory rows of the equipment slot's category (unk_09) that the party member can equip, armor only of the slot's type, into g_MenuEquipChoiceIds and g_MenuEquipChoiceCounts, then draws them with the category title, the choice count and the scroll bar." }
-SAVE_DrawSlot = { addr = 0x801DDCB0, type = "func", source = "Draws one row of the stock list: its window, icons, name and the values formatted through g_MenuZennyFormat." }
+SAVE_DrawSlot = { addr = 0x801DDCB0, type = "func", source = "Draws the save slot window, party icons, name, level, time and experience." }
 SAVE_DrawPortTabs = { addr = 0x801DDFB0, type = "func", source = "Draws the memory card port panel: the title, the two port tabs and the cursor at the selected port." }
 Menu_UpdatePartySwap = { addr = 0x801DE188, type = "func", source = "Party swap screen: runs g_PartySwapSubStepHandlers by sub step." }
 Menu_UpdatePartySwapOpen = { addr = 0x801DE1C4, type = "func", source = "step 0 of g_PartySwapSubStepHandlers: runs the g_PartySwapOpenStepHandlers step the sub-step byte selects" }

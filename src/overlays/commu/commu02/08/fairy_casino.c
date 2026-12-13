@@ -773,8 +773,8 @@ MATCH void FairyCasino_StartBGM_801D35E0(void) {
     u8* sequences;
 
     g_Commu02SavedBGM = g_SaveData.snd_bgm_id;
-    cues              = (u8*)g_SelectionSepSlots + g_SaveData.snd_bgm_id * 4;
-    sequences         = (u8*)g_SelectionSequences + g_SaveData.snd_bgm_id * 4;
+    cues              = (u8*)g_SelectionSepSlots + g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
+    sequences         = (u8*)g_SelectionSequences + g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
     SND_SeqStop(*cues, *sequences);
     SND_BGMRequest(BGM_COMMU02);
     D_801F294D += 1;

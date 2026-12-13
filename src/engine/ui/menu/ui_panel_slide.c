@@ -87,7 +87,8 @@ MATCH void UI_PanelSlideInTaskLow(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 40);
 }
 
-MATCH void func_801999F8(MenuPanelTask* task) {
+/* func_801999F8 */
+MATCH void UI_DrawItemListPanel(MenuPanelTask* task) {
     u8   row;
     u8   count;
     u8   byte;
@@ -158,8 +159,8 @@ MATCH void func_801999F8(MenuPanelTask* task) {
     offset = (value * 4) - 0x4E;
     UI_TextDraw((task->pos.vx - offset), (task->pos.vy + 0x7), -(task->v.items.dimmed != 0) & 7, MENU_LABEL_LENGTH,
                 *slotp);
-    TEXT_Format(g_UITextFormatBuffer, D_80195858, Item_CountHeld(task->v.items.group) & BYTE_MASK,
-                (task->v.items.group != ITEM_CATEGORY_VITAL) ? 0x80 : 0x20);
+    TEXT_Format(g_UITextFormatBuffer, g_ItemCapacityFormat, Item_CountHeld(task->v.items.group) & BYTE_MASK,
+                (task->v.items.group != ITEM_CATEGORY_VITAL) ? INV_SLOTS_PER_CATEGORY : INV_VITAL_ITEM_SLOTS);
     UI_TextDrawGlyphString((task->pos.vx + 85), (task->pos.vy + 146), -(task->v.items.dimmed != 0) & 0x7,
                            g_UITextFormatBuffer);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, (task->u.list.tabs & 0x2) != 0 ? s_MenuLine1FlagRun : s_MenuLine1Run,
@@ -195,6 +196,7 @@ MATCH void func_801999F8(MenuPanelTask* task) {
                       UI_SPRITE_ALT_PAGE);
     }
     UI_SpriteDraw((task->pos.vx + 136), (task->pos.vy + 144), UI_SPRITE_LIST_COUNT_RIGHT, UI_SPRITE_ALT_PAGE);
-    UI_ListDrawScrollbar(g_ItemCategoryIds[task->v.items.group], task->v.items.first, (task->pos.vx + 0x90),
-                         (task->pos.vy + 0x18), 9, (task->v.items.group != ITEM_CATEGORY_VITAL) ? 0x80 : 0x20, 0x74);
+    UI_ListDrawScrollbar(
+        g_ItemCategoryIds[task->v.items.group], task->v.items.first, (task->pos.vx + 0x90), (task->pos.vy + 0x18), 9,
+        (task->v.items.group != ITEM_CATEGORY_VITAL) ? INV_SLOTS_PER_CATEGORY : INV_VITAL_ITEM_SLOTS, 0x74);
 }

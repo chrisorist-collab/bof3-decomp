@@ -50,7 +50,7 @@ MATCH bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y) {
             g_ScratchPad.cells.bytes[1] = (g_GameEntryFacing >> 4) & 7;
             g_GameEntryFacing &= 0x8F;
             Area_PickEntryRequestType();
-            func_801A0380(D_80143F16, D_80143F1A, g_GameEntryAreaId);
+            Area_SelectEntryMusic(D_80143F16, D_80143F1A, g_GameEntryAreaId);
             return false;
         }
     }
@@ -74,37 +74,39 @@ MATCH void Area_PickEntryRequestType(void) {
     }
 }
 
-MATCH u8 func_801A0348(s16 map_x, s16 map_y) {
-    return Area_EncounterFindZoneOf(map_x, map_y, g_GameAreaId)[5];
+/* func_801A0348 */
+MATCH u8 Area_GetZoneType(s16 map_x, s16 map_y) {
+    return ((const EncounterZone*)Area_EncounterFindZoneOf(map_x, map_y, g_GameAreaId))->type;
 }
 
-MATCH void func_801A0380(s16 x, s16 y, u16 type) {
-    u8* cursor;
-    u8* entry;
-    s32 done;
-    u8* record;
-    u8  result;
-    s32 count;
-    s32 limit;
-    u8* table;
-    s32 index;
+/* func_801A0380 */
+MATCH void Area_SelectEntryMusic(s16 x, s16 y, u16 type) {
+    u8*                  cursor;
+    u8*                  entry;
+    s32                  done;
+    const EncounterZone* record;
+    u8                   result;
+    s32                  count;
+    s32                  limit;
+    u8*                  table;
+    s32                  index;
     /* FAKE: unused frame, 8 bytes. */
     FAKE_STACK_PADS(u8, 8);
 
     if (g_Game.flags & 0x80) {
         result = g_SaveData.snd_bgm_id;
     } else {
-        record = Area_EncounterFindZoneOf(x, y, type);
-        if (record[7] == 0) {
-            result = record[6];
+        record = (const EncounterZone*)Area_EncounterFindZoneOf(x, y, type);
+        if (record->pick == 0) {
+            result = record->seed;
         } else {
-            index = record[6];
-            count = (u8)D_80181E40[index].count;
+            index = record->seed;
+            count = (u8)g_AreaMusicChoices[index].count;
             /* FAKE: statement boundary keeps the retail register order and schedule. */
             do {
                 done = 0;
             } while (0);
-            entry = (u8*)D_80181E40[index].list;
+            entry = (u8*)g_AreaMusicChoices[index].list;
             if (count > 0) {
                 table  = (u8*)g_SaveData.scene_flag_rows; /* the row offset is added first: retail's addu order */
                 limit  = count;

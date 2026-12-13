@@ -347,7 +347,7 @@ MATCH void Area_AddGridActor(void) {
         g_AreaGridActors[(u8)g_AreaGridActorCount] = (sptr)g_Self;
         g_AreaGridActorCount++;
         if (SELF(Actor)->header.flags & ACTOR_FLAG_SELECTION_EFFECT) {
-            func_80161454((uptr)g_Self);
+            SND_UpdateSelectionVolume((uptr)g_Self);
         }
     }
 }
@@ -365,7 +365,7 @@ MATCH void Area_AddActor(void) {
         g_AreaDrawActorCount    = byte + 1;
         g_AreaDrawActors[index] = work;
         if (work->header.flags & ACTOR_FLAG_SELECTION_EFFECT) {
-            func_80161454(index);
+            SND_UpdateSelectionVolume(index);
         }
     }
 }

@@ -179,7 +179,7 @@ MATCH void Scene_RunRadioTuning(void) {
         case 5:
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
-            SND_BGMPlay(g_SaveData.snd_bgm_id, 0x6E, 0x20);
+            SND_BGMPlay(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_BOOST, 0x20);
             g_ScenarioState.timer    = 0x30;
             g_ScenarioState.sub_step = 6;
             break;
@@ -250,7 +250,7 @@ MATCH void Scene_RunRadioTuning(void) {
             if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            SND_BGMPlay(g_SaveData.snd_bgm_id, 0x6E, 0x20);
+            SND_BGMPlay(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_BOOST, 0x20);
             progress                 = &g_ScriptVars[0];
             g_ScenarioState.sub_step = 0x10;
             *progress                = *progress + 1;

@@ -22,7 +22,7 @@ MATCH void UI_PanelStepIdle(void) {
 /* func_801995A4 */
 MATCH void UI_PanelUpdateMenu(void) {
     g_UIPanelStepHandlers[g_UIPanelCurrent->state]();
-    func_801999F8(g_UIPanelCurrent);
+    UI_DrawItemListPanel(g_UIPanelCurrent);
 }
 
 /* func_801995F8 */

@@ -178,7 +178,8 @@ extern PORT(const) u8 g_CharSlot[12];
 extern const u8         g_AreaClimbRiseSteps[12];
 /* D_80181BD4 */
 extern const u8         g_RouteSpeedScale[]; /* 0x80181BD4 */
-extern const ScriptList D_80181E40[15];      /* 0x80181E40 */
+/* D_80181E40 */
+extern const ScriptList g_AreaMusicChoices[15]; /* 0x80181E40 */
 
 /* D_80143F22 */
 extern s16      g_EncounterSteps;

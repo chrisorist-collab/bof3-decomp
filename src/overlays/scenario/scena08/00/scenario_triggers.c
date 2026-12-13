@@ -177,8 +177,9 @@ MATCH void Scene_RunHouseMemory(void) {
                     g_SpawnedActors[g_SceneActiveCamSlot].layer          = 0x20;
                     g_ScenarioState.sub_step                             = 12;
                     g_ScenarioState.timer                                = 0x20;
-                    SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4],
-                                         g_SelectionSequences[g_SaveData.snd_bgm_id * 4], BGM_CUE_LEVEL_DEFAULT, 0x20);
+                    SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                                         g_SelectionSequences[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                                         BGM_CUE_LEVEL_DEFAULT, 0x20);
                 }
             }
             break;

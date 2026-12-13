@@ -24,8 +24,8 @@ scan_loop:
     }
     if (*cursor < y) {
     advance:
-        cursor += 8;
-        entry += 8;
+        cursor += MAP_ZONE_SIZE;
+        entry += MAP_ZONE_SIZE;
         goto scan_loop;
     }
     return entry;

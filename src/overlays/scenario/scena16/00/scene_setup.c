@@ -177,7 +177,7 @@ MATCH static void Scene_ExitTitleIntro(void) {
         selection = *sel_ptr;
 
         if (selection != 0xFFu) {
-            selection_offset = selection << 2;
+            selection_offset = selection * BGM_TRACK_SIZE;
             /* The const byte view: dropping the cast moves this call's loads. */
             SND_SeqStop(((const u8*)(g_SelectionSepSlots))[selection_offset],
                         ((const u8*)(g_SelectionSepSlots))[selection_offset + 1u]);

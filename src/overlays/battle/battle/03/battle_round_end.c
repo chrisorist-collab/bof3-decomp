@@ -915,7 +915,7 @@ MATCH static u8 Battle_GetActionLock(u8 battler_index) {
     return Battle_SlotIsBlocked(battler_index) != 0u;
 }
 
-/* waits until the sixteen hand-off markers g_SndVoiceStatus[16..23] are clear, then either performs the
+/* waits until the eight reserved voice statuses are clear, then either performs the
  * configured reset or reinitialises the panel rows, stream slot and first three battler slots and clears the battle
  * bits.
  */
@@ -923,7 +923,7 @@ MATCH static u8 Battle_GetActionLock(u8 battler_index) {
 MATCH void Battle_WaitVoiceSlots(void) {
     u8 i;
 
-    for (i = 16; i < 24; i++) {
+    for (i = SND_RESERVED_VOICE_FIRST; i < SND_VOICE_COUNT; i++) {
         if (g_SndVoiceStatus[i] != 0) {
             return;
         }

@@ -51,8 +51,9 @@ MATCH void Scene_RunMineDragon(void) {
             }
             g_ScenarioState.timer    = 0x20;
             g_ScenarioState.sub_step = 4;
-            SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4],
-                                 ((u8*)g_SelectionSequences)[g_SaveData.snd_bgm_id * 4], BGM_CUE_LEVEL_DEFAULT, 0x20);
+            SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                                 ((u8*)g_SelectionSequences)[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                                 BGM_CUE_LEVEL_DEFAULT, 0x20);
             break;
         case 4:
             if (g_ScenarioState.timer-- != 0) {
@@ -60,8 +61,8 @@ MATCH void Scene_RunMineDragon(void) {
             }
             g_ScriptVars[0]++;
             Game_BattleStartEncounter(0x1C8000, 0x418000, 0x20);
-            SND_SeqStop(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4],
-                        g_SelectionSequences[g_SaveData.snd_bgm_id * 4]);
+            SND_SeqStop(g_SelectionSepSlots[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                        g_SelectionSequences[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE]);
             g_ScenarioState.sub_step = 5;
             break;
         case 5:

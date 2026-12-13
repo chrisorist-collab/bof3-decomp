@@ -68,7 +68,7 @@ g_GameEntryFacing = { addr = 0x80143F1C, type = "u8", size = 0x1, alias = true, 
 g_GameRequestType = { addr = 0x80143F1D, type = "u8", size = 0x1, alias = true, field = "g_GameArea.request_type", source = "Type of the game request." }
 g_GameEntryMode = { addr = 0x80143F1E, type = "u8", size = 0x1, alias = true, field = "g_GameArea.entry_mode", source = "Entry mode of the field: Game_UpdateAreaLoad sets it to 10, 20 or 0 and Game_UpdateField tests it against GAME_NONE." }
 g_GamePrevSelection = { addr = 0x80143F1F, type = "u8", size = 0x1, alias = true, field = "g_GameArea.prev_selection", source = "The previous game selection." }
-D_80143F20 = { addr = 0x80143F20, type = "u16", size = 0x2, source = "Encounter region state halfword (slus.h)." }
+g_SndBGMCueLevel = { addr = 0x80143F20, type = "u16", size = 0x2, source = "SND_BGMPlay stores the cue level here. The title screen passes it to SND_BGMFadeOut." }
 g_EncounterSteps = { addr = 0x80143F22, type = "s16", size = 0x2, source = "Steps walked since the last encounter: Area_WalkStep and func_801B146C add 1 per step (2 when direction is 2 or 6), func_80197F48 and func_801984E8 reset it, and Area_EncounterCanStart starts a fight once it reaches the threshold Area_EncounterRollThreshold stores in D_80145FB8." }
 g_EncounterOriginX = { addr = 0x80143F24, type = "s32", size = 0x4, alias = true, source = "The formation origin x; a unit that keeps its own absolute address per access reads this view of g_AreaEncounterPlacement.origin.x." }
 g_AreaEncounterPlacement = { addr = 0x80143F24, type = "AreaEncounterPlacement", size = 0x20, source = "The field-battle formation origin and one start position per party order slot; Area_EncounterBuild and Game_BattleStartEncounter fill it and the placement, camera and battle start code read it." }
@@ -385,10 +385,10 @@ D_8014869D = { addr = 0x8014869D, type = "u8", size = 0x1, source = "Menu scratc
 g_SndBankSE = { addr = 0x801486A0, type = "u8", size = 0x364, source = "The SE tables of the seven sound banks, 124 bytes each; the SE readers of SND_SEReadBank0 to SND_SEReadBank6 read them." }
 D_80148A04 = { addr = 0x80148A04, type = "u16", size = 0x2, source = "Sound BGM volume A (slus.h)." }
 D_80148A06 = { addr = 0x80148A06, type = "u16", size = 0x2, source = "Sound BGM volume B (slus.h)." }
-s_gap_80148A08 = { addr = 0x80148A08, type = "u8", size = 0x4, source = "Unreferenced retail BSS padding between D_80148A06 and D_80148A0C." }
-D_80148A0C = { addr = 0x80148A0C, type = "u16", size = 0x2, source = "Sound reserved left volume (slus.h)." }
-D_80148A0E = { addr = 0x80148A0E, type = "u16", size = 0x2, source = "Sound reserved right volume (slus.h)." }
-s_gap_80148A10 = { addr = 0x80148A10, type = "u8", size = 0x8, source = "Unreferenced retail BSS padding between D_80148A0E and g_SndBankHeaders." }
+s_gap_80148A08 = { addr = 0x80148A08, type = "u8", size = 0x4, source = "Unreferenced retail BSS padding between D_80148A06 and g_SndReservedVolumeLeft." }
+g_SndReservedVolumeLeft = { addr = 0x80148A0C, type = "u16", size = 0x2, source = "Sound reserved left volume (slus.h)." }
+g_SndReservedVolumeRight = { addr = 0x80148A0E, type = "u16", size = 0x2, source = "Sound reserved right volume (slus.h)." }
+s_gap_80148A10 = { addr = 0x80148A10, type = "u8", size = 0x8, source = "Unreferenced retail BSS padding between g_SndReservedVolumeRight and g_SndBankHeaders." }
 g_SndBankHeaders = { addr = 0x80148A18, type = "s32", size = 0x1C, source = "The address of each sound bank's VAB header; SND_SetBankLayout lays the banks end to end and the SE readers resolve tones through it." }
 g_SndBank0Header = { addr = 0x80148A18, type = "s32", size = 0x4, alias = true, source = "The VAB header address of sound bank 0, element 0 of g_SndBankHeaders." }
 g_SndBank1Header = { addr = 0x80148A1C, type = "s32", size = 0x4, alias = true, source = "The VAB header address of sound bank 1, element 1 of g_SndBankHeaders." }
@@ -837,6 +837,7 @@ SND_SEReadBank3 = { addr = 0x8015FBE4, type = "func", source = "Reads a SE of so
 SND_SEReadBank4 = { addr = 0x80160200, type = "func", source = "Reads a SE of sound bank 4 into voice slots (entry 4 of g_SndSEReaders)." }
 SND_SEReadBank5 = { addr = 0x8016081C, type = "func", source = "Reads a SE of sound bank 5 into voice slots (entry 5 of g_SndSEReaders)." }
 SND_SEReadBank6 = { addr = 0x80160E38, type = "func", source = "Reads a SE of sound bank 6 into voice slots (entry 6 of g_SndSEReaders)." }
+SND_UpdateSelectionVolume = { addr = 0x80161454, type = "func", source = "Area actor submission updates the left and right SPU volumes of live selection effect voices." }
 SND_SetBankLayout = { addr = 0x80161808, type = "func", source = "Lays the seven sound banks of the given layout row (header size, sequence size and SPU address each) end to end from the sound heap base: stores each bank's header and sequence addresses in g_SndBankHeaders and g_SndBankSequences and its SPU address, header, sequence buffer and number in g_EmiBanks." }
 SND_BGMStart = { addr = 0x80161B24, type = "func", source = "Waits for the loader then starts the requested BGM's cue." }
 SND_BGMRequest = { addr = 0x80161BBC, type = "func", source = "Starts the background music if it changed." }
@@ -1510,6 +1511,7 @@ g_FacingStepOffsets = { addr = 0x80181B94, type = "Offset2", size = 0x40, source
 g_FacingStepY = { addr = 0x80181B98, type = "s32", size = 0x3C, alias = true, field = "g_FacingStepOffsets[0].y", source = "Y steps of the facing directions. Size: the gap to the next row, an upper bound." }
 g_RouteSpeedScale = { addr = 0x80181BD4, type = "u8", size = 0x8, source = "8 speed scales the route walkers multiply a step by" }
 s_LoaderSceneBytes = { addr = 0x80181D98, type = "u8", size = 0x18, source = "Record list bytes of the loader." }
+g_AreaMusicChoices = { addr = 0x80181E40, type = "ScriptList", size = 0x78, source = "Fifteen lists of conditional BGM choices indexed by EncounterZone.seed." }
 g_BGMTracks = { addr = 0x80181EB8, type = "BGMTrack", size = 0x294, source = "Music tracks: the BGM archive slot, SEP package and sequence of each track id." }
 g_SelectionSepSlots = { addr = 0x80181EBA, type = "u8", size = 0x1, alias = true, source = "SEP slot of each BGM track (byte 0x02 of a g_BGMTracks row). Size: the gap to the next row, an upper bound." }
 g_SelectionSequences = { addr = 0x80181EBB, type = "u8", size = 0x2B1, alias = true, source = "Sequence byte of each g_BGMTracks row (+0x03, read with a 4-byte row stride), the partner of g_SelectionSepSlots; consumers keep these byte views because a typed g_BGMTracks access moves the generated bytes. Size: the gap to the next row, an upper bound." }

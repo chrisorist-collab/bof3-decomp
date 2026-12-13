@@ -75,12 +75,12 @@ MATCH void Title_WaitInput(void) { /* func_801D0F00 */
 
     if (EMI_IsReady() && WINDOW_EFFECT_IDLE() && (g_PadStates[0].pressed & INPUT_ACTION_BUTTONS) != 0u) {
         u8  sel;
-        u16 bank;
+        u16 cue_level;
         g_ScenarioState.step = 1u;
         UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
-        sel  = g_SaveData.snd_bgm_id;
-        bank = D_80143F20;
-        SND_BGMFadeOut(sel, bank, BGM_CUE_SHAPE_DEFAULT);
+        sel       = g_SaveData.snd_bgm_id;
+        cue_level = g_SndBGMCueLevel;
+        SND_BGMFadeOut(sel, cue_level, BGM_CUE_SHAPE_DEFAULT);
         g_UITitleState = g_UITitleState + 1u;
     }
     Title_DrawChoicePrompt();

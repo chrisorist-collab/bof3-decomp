@@ -49,7 +49,8 @@ void        SND_SEReadBank4(void);
 void        SND_SEReadBank5(void);
 /* func_80160E38 */
 void        SND_SEReadBank6(void);
-extern void func_80161454(uptr index);
+/* func_80161454 */
+extern void SND_UpdateSelectionVolume(uptr unused);
 /* func_80161808 */
 void        SND_SetBankLayout(u32 layout);
 /* func_80161B24 */

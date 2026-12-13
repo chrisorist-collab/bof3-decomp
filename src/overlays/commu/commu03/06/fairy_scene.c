@@ -86,7 +86,7 @@ MATCH void Fairy_SelectMusicTrack(void) {
         held = *pad;
         if ((held & PADRdown) != 0) {
             if (g_SaveData.snd_bgm_id != BGM_NONE) {
-                bgm_offset = g_SaveData.snd_bgm_id * 4;
+                bgm_offset = g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
                 SND_SeqStop(*(g_SelectionSepSlots + bgm_offset), *(g_SelectionSequences + bgm_offset));
             }
             cue = D_801D1918[D_801D1940];
@@ -126,7 +126,7 @@ MATCH void Fairy_RestoreMusicRoomBGM(void) {
 
     if (g_SaveData.snd_bgm_id != BGM_NONE) {
         if (g_SaveData.snd_bgm_id != D_801D1944) {
-            bgm_offset = g_SaveData.snd_bgm_id * 4;
+            bgm_offset = g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
             SND_SeqStop(*(g_SelectionSepSlots + bgm_offset), *(g_SelectionSequences + bgm_offset));
         }
     }
@@ -198,7 +198,7 @@ MATCH static void Fairy_DrawMusicRoom(s16 x, s16 y) {
 
     sums[0] = 0;
     sums[1] = 0;
-    for (i = 0; i < 24; i++) {
+    for (i = 0; i < SND_VOICE_COUNT; i++) {
         if (SpuGetKeyStatus(SPU_KEYCH(i)) != SPU_OFF) {
             SpuGetVoiceVolume(i, &vol_l, &vol_r);
             sums[0] += (s16)(vol_l / 300);

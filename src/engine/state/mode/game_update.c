@@ -267,7 +267,7 @@ MATCH void Game_MenuLoad(void) {
         UI_ModeSet(UI_MODE_FAST_FADE_IN);
     } while (0);
     UI_WindowWaitEffect(1u);
-    if ((D_80143F20 == 0x6Eu) && !(SND_VoiceTestEffectsBusy(&sep_index, &seq_index) & BYTE_MASK)) {
+    if ((g_SndBGMCueLevel == BGM_CUE_LEVEL_BOOST) && !(SND_VoiceTestEffectsBusy(&sep_index, &seq_index) & BYTE_MASK)) {
         SND_StartDecrescendo(sep_index, seq_index, 0x14, 0x10);
     }
     {
@@ -310,7 +310,7 @@ MATCH void Game_MenuReturn(void) {
     }
     UI_ModeSet(UI_MODE_FAST_FADE_IN);
     Area_WaitWindowEffect(1u);
-    if ((D_80143F20 == 0x6Eu) && !(SND_VoiceTestEffectsBusy(&sep_index, &seq_index) & BYTE_MASK)) {
+    if ((g_SndBGMCueLevel == BGM_CUE_LEVEL_BOOST) && !(SND_VoiceTestEffectsBusy(&sep_index, &seq_index) & BYTE_MASK)) {
         SND_SeqFadeIn(sep_index, seq_index, 0x14, 0x10);
     }
     request = &D_8014869C;

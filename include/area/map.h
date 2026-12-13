@@ -287,8 +287,8 @@ ASSERT_PSX_SIZE(AreaLoad, GAME_TABLE_ENTRY_SIZE);
 
 /* A tile rectangle of a map and what the field code reads once the party stands in it.
  * Area_EncounterFindZoneOf and Area_EncounterFindZone compare the four corners as unsigned bytes against (x, y);
- * `rate` indexes the D_801CD1B8 pair table (Area_EncounterRollThreshold), `type` is returned by func_801A0348, and
- * func_801A0380 uses `seed` directly when `pick` is 0, else `seed` indexes the D_80181E40 picker. */
+ * `rate` indexes the s_EncounterStepThresholds (Area_EncounterRollThreshold), `type` is returned by Area_GetZoneType, and
+ * Area_SelectEntryMusic uses `seed` directly when `pick` is 0, else `seed` indexes the g_AreaMusicChoices picker. */
 typedef struct {
     Cell2 min;
     Cell2 max;
@@ -300,6 +300,10 @@ typedef struct {
 
 ASSERT_OFFSET(EncounterZone, min, 0x00);
 ASSERT_OFFSET(EncounterZone, max, 0x02);
+ASSERT_OFFSET(EncounterZone, rate, 0x04);
+ASSERT_OFFSET(EncounterZone, type, 0x05);
+ASSERT_OFFSET(EncounterZone, seed, 0x06);
+ASSERT_OFFSET(EncounterZone, pick, 0x07);
 ASSERT_SIZE(EncounterZone, MAP_ZONE_SIZE);
 
 /* One party member's start position in a field battle, 16.16. */

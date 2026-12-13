@@ -625,7 +625,8 @@ MATCH static void Fairy_RunFarewellStream(void) {
     switch (*variant) {
         case 0:
             D_801F2945 = g_SndBGMId;
-            SND_SeqStop(g_SelectionSepSlots[D_801F2945 * 4], g_SelectionSequences[D_801F2945 * 4]);
+            SND_SeqStop(g_SelectionSepSlots[D_801F2945 * BGM_TRACK_SIZE],
+                        g_SelectionSequences[D_801F2945 * BGM_TRACK_SIZE]);
             SND_XAStartStream(D_801F2944 == 0 ? 8 : 10, 1);
             /* FAKE: the original spells this increment off the neighboring mode
              * byte, so the switch's cached g_SceneEventState.step address is not reused; both

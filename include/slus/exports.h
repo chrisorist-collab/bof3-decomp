@@ -120,8 +120,8 @@ FAKE_ALIAS_DECL(u16 g_GameEntryAreaId);
 FAKE_ALIAS_DECL(u8 g_GameEntryFacing);
 /* D_80143F1D */
 FAKE_ALIAS_DECL(u8 g_GameRequestType);
-/* 0x80144xxx: party and menu state. */
-extern u16 D_80143F20;
+/* D_80143F20 */
+extern u16 g_SndBGMCueLevel;
 
 /* D_80143F44 */
 extern u8 g_SysResetHoldFrames;

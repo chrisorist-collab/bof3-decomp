@@ -6,7 +6,6 @@ static u8 Area_TestCellCodeAheadWide(u8 wanted_code);
 static s32 Area_FindInteractTargetAt(s32 x, s32 y, s32 dir);
 static u8  Area_TestCellCodeAheadSingle(u8 wanted_code);
 
-/* func_801B3C3C */
 /* Returns the encounter zone entry of the current area that contains the cell. */
 /* func_801B3C3C */
 MATCH static u8* Area_EncounterFindZone(s32 bounds_x, s32 bounds_y) {
@@ -34,31 +33,32 @@ scan_loop: /* scan each 8-byte bounds entry until one contains (x, y) */
     }
     return entry;
 next_step:
-    cursor += 8;
-    entry += 8;
+    cursor += MAP_ZONE_SIZE;
+    entry += MAP_ZONE_SIZE;
     goto scan_loop;
 }
 
 /* func_801B3CCC */
 MATCH void Area_EncounterRollThreshold(u32 keep_armed) {
-    u8* entry;
-    u32 total;
-    u8  avail;
-    s32 match;
-    s32 off;
-    u8  cap;
-    u32 roll;
-    u8  dummy[16];
-    s16 limit;
-    s32 bound_a;
-    s32 bound_b;
+    const EncounterZone* entry;
+    u32                  total;
+    u8                   avail;
+    s32                  match;
+    s32                  off;
+    u8                   cap;
+    u32                  roll;
+    u8                   dummy[16];
+    s16                  limit;
+    s32                  bound_a;
+    s32                  bound_b;
 
     if (g_Game.flags & 0x20) {
         D_80145FB8 = 0;
         return;
     }
-    entry = Area_EncounterFindZone(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
-    total = s_EncounterStepThresholds[entry[4] * 2];
+    entry = (const EncounterZone*)Area_EncounterFindZone(COORD_INT(g_Game.members[0].pos.x),
+                                                         COORD_INT(g_Game.members[0].pos.y));
+    total = s_EncounterStepThresholds[entry->rate * 2];
     if (total == 0) {
         D_80145FB8 = 0;
         return;
@@ -70,7 +70,7 @@ MATCH void Area_EncounterRollThreshold(u32 keep_armed) {
             goto check;
     }
     roll = rand();
-    cap  = s_EncounterStepThresholds[entry[4] * 2 + 1];
+    cap  = s_EncounterStepThresholds[entry->rate * 2 + 1];
     roll &= 0x1F;
     if (cap < roll)
         roll = cap;

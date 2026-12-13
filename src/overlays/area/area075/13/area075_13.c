@@ -412,16 +412,17 @@ MATCH void Area_PressesEvent(void) {
         case 31:
             if (g_ScriptVars[0] == 0x1A) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
-                SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4],
-                                     g_SelectionSequences[g_SaveData.snd_bgm_id * 4], BGM_CUE_LEVEL_DEFAULT, 0x20);
+                SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                                     g_SelectionSequences[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                                     BGM_CUE_LEVEL_DEFAULT, 0x20);
                 g_SaveData.scene_event.step = 0x20;
             }
             break;
         case 32:
             if (!g_SysThreads[2].state) {
                 g_AreaDrawFlags = 0;
-                SND_SeqStop(g_SelectionSepSlots[g_SaveData.snd_bgm_id * 4],
-                            g_SelectionSequences[g_SaveData.snd_bgm_id * 4]);
+                SND_SeqStop(g_SelectionSepSlots[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
+                            g_SelectionSequences[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE]);
                 SND_XAStartStream(6, 1);
                 UI_MessageStartArea(0x1B);
                 g_GameRequest               = GAME_REQUEST_MESSAGE;

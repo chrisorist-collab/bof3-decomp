@@ -24,7 +24,8 @@ typedef struct ScriptEntry {
 
 ASSERT_SIZE(ScriptEntry, 0x04);
 
-/* Entry of D_80181E40: a record list inside s_LoaderSceneBytes and a count. */
+/* Each of the first count triples holds a BGM id, scene flag row and flag index.
+ * The next byte supplies the fallback BGM if no flag matches. */
 typedef struct ScriptList {
     const u8* list;
     u32       count;

@@ -121,9 +121,11 @@ Callback g_MenuActionStepHandlers[3] = {UI_PanelStepIdle, UI_PanelSlideOutMenu_8
 Callback g_UIPanelTaskStepHandlers[4] = {UI_PanelStepIdle, UI_PanelSlideOutTask, UI_PanelSlideInTaskTop,
                                          UI_PanelSlideInTaskLow};
 
+/* D_801C7C34 */
 static char g_ItemCategoryLabels[5][8] = {"ITEM" T_END T_END T_END T_END, "WEAPON" T_END T_END, "ARMOR" T_END3,
                                           "OPTION" T_END T_END, "VITAL" T_END3};
 
+/* D_801C7C5C */
 u8* g_ItemCategoryLabelPointers[5] = {(u8*)g_ItemCategoryLabels[0], (u8*)g_ItemCategoryLabels[1],
                                       (u8*)g_ItemCategoryLabels[2], (u8*)g_ItemCategoryLabels[3],
                                       (u8*)g_ItemCategoryLabels[4]};

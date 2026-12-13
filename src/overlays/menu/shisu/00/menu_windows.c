@@ -165,6 +165,7 @@ MATCH static void func_801D835C(MenuChoicePanel* panel) {
 /* func_801D8A78 */
 #include "overlays/menu/shared/Menu_DrawEquipChoiceWindow.inc.c"
 
-#include "overlays/menu/shared/SAVE_DrawSlotRow.inc.c"
+static void SAVE_DrawSlot(u8 index, s32 left, s32 top, SaveSlotRow* slot);
+#include "overlays/menu/shared/SAVE_DrawSlot.inc.c"
 
 #include "overlays/menu/shared/SAVE_DrawPortTabs.inc.c"

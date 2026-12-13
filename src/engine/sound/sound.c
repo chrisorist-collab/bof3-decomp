@@ -12,7 +12,7 @@ MATCH void SND_Init(void) {
     SsUtSetReverbType(SS_REV_TYPE_ROOM);
     SsUtReverbOn();
     SsSetAutoKeyOffMode(0);
-    SsSetReservedVoice(0x10);
+    SsSetReservedVoice(SND_RESERVED_VOICE_FIRST);
     g_SndVABIds[1]             = 1;
     g_SndVABIds[2]             = 2;
     g_SndVABIds[3]             = 3;
@@ -37,10 +37,10 @@ MATCH void SND_Init(void) {
     voice      = &g_SndReservedVoiceAttr.voice;
     *voice     = (SPU_16CH | SPU_17CH | SPU_18CH | SPU_19CH | SPU_20CH | SPU_21CH | SPU_22CH | SPU_23CH);
     g_SndReservedVoiceAttr.mask         = SPU_VOICE_VOLL | SPU_VOICE_VOLR;
-    D_80148A0C                          = 0x3FFF;
-    D_80148A0E                          = 0x3FFF;
-    g_SndReservedVoiceAttr.volume.left  = 0x3FFF;
-    g_SndReservedVoiceAttr.volume.right = 0x3FFF;
+    g_SndReservedVolumeLeft             = SND_VOLUME_MAX;
+    g_SndReservedVolumeRight            = SND_VOLUME_MAX;
+    g_SndReservedVoiceAttr.volume.left  = SND_VOLUME_MAX;
+    g_SndReservedVoiceAttr.volume.right = SND_VOLUME_MAX;
     SpuSetVoiceAttr(&g_SndReservedVoiceAttr);
 }
 
@@ -97,7 +97,7 @@ MATCH void SND_Exit(void) {
 MATCH void SND_VoiceUpdateStatus(void) {
     u8 i;
 
-    for (i = 0; i < 24; i++) {
+    for (i = 0; i < SND_VOICE_COUNT; i++) {
         g_SndVoiceStatus[i] = SpuGetKeyStatus(SPU_KEYCH(i));
     }
 }
@@ -295,6 +295,15 @@ MATCH bool SND_VoiceTestEffectsBusy(u8* out_index, u8* out_seq) {
     return 1;
 }
 
+/* Four five-bit voice numbers occupy bits 8 through 27 of ActorVoiceFlags. */
+enum {
+    SE_VOICE_START      = 8,
+    SE_VOICE_WIDTH      = 5,
+    SE_VOICE_FREE       = (1 << SE_VOICE_WIDTH) - 1,
+    SE_VOICE_LAST_SHIFT = SE_VOICE_START + 3 * SE_VOICE_WIDTH,
+    SE_VOICES_MASK      = ((1 << (4 * SE_VOICE_WIDTH)) - 1) << SE_VOICE_START
+};
+
 /* Marks the keyed voice of each of the four SE layers free (-1), queues SE se_id through SND_SEPlay (which keys the voices on), then packs the voice numbers' low five bits into the work record's state word at +0x70 (bits 8, 13, 18, 23) and sets ACTOR_FLAG_SELECTION_EFFECT in its flag byte. */
 /* FAKE: retail accesses the word at +0x70 whole; the member is the byte the entity rows use. */
 /* func_8015D71C */
@@ -307,10 +316,10 @@ MATCH void SND_SEQueueSelection(s32 se_id) {
     g_SndSELayer2KeyedVoice = -1;
     g_SndSELayer3KeyedVoice = -1;
     SND_SEPlay(se_id);
-    packed = ((u8)g_SndSELayer0KeyedVoice & 0x1F) << 8;
-    packed |= ((u8)g_SndSELayer1KeyedVoice & 0x1F) << 13;
-    packed |= ((u8)g_SndSELayer2KeyedVoice & 0x1F) << 18;
-    packed |= ((u8)g_SndSELayer3KeyedVoice & 0x1F) << 23;
+    packed = ((u8)g_SndSELayer0KeyedVoice & SE_VOICE_FREE) << SE_VOICE_START;
+    packed |= ((u8)g_SndSELayer1KeyedVoice & SE_VOICE_FREE) << (SE_VOICE_START + SE_VOICE_WIDTH);
+    packed |= ((u8)g_SndSELayer2KeyedVoice & SE_VOICE_FREE) << (SE_VOICE_START + 2 * SE_VOICE_WIDTH);
+    packed |= ((u8)g_SndSELayer3KeyedVoice & SE_VOICE_FREE) << SE_VOICE_LAST_SHIFT;
     work                  = SELF(Actor);
     work->voice_flags.raw = work->voice_flags.raw | packed;
     work->header.flags    = (work->header.flags | ACTOR_FLAG_SELECTION_EFFECT);
@@ -622,107 +631,115 @@ MATCH void SND_SEReadBank6(void) {
     SLUS_READ_BANK_SE(6, g_SndBankSE[6], g_SndBankHeaders[6]);
 }
 
-MATCH void func_80161454(uptr index) {
+enum {
+    SE_TRANSITION_Y_MARGIN = 64,
+    SE_TRANSITION_Y_SCALE  = 44,
+    SE_TRANSITION_X_MARGIN = 40,
+    SE_PAN_DISTANCE        = 480,
+    SE_DISTANCE_VOLUME     = 0x37FF
+};
+
+/* Actor submission passes a pointer or a list index. Both paths use the current actor. */
+/* func_80161454 */
+MATCH void SND_UpdateSelectionVolume(uptr unused) {
     SpuVoiceAttr voice;
     VECTOR       unused_vector; /* Separate 16-byte slot after the voice attributes. */
 
-    s16 temp0;
-    s16 temp1;
-    s16 val0;
-    s16 val1;
-    s32 a1;
-    s32 val3;
+    s16 screen_y;
+    s16 screen_x;
+    s16 left;
+    s16 right;
+    s32 pan_offset;
+    s32 active_voices;
     s32 q;
-    s32 temp2;
-    s32 temp3;
-    u8  temp4;
+    s32 dx;
+    s32 dy;
+    u8  voice_id;
     /* FAKE: The counter pin keeps retail's s1 assignment. */
-    FAKE_REG(u8, val4, "s1");
-    s32    val5;
-    s32    val6;
-    u32    temp5;
+    FAKE_REG(u8, shift, "s1");
+    u32    attenuation;
     u8     pan;
-    u32    val8;
+    u32    voice_bit;
     Actor* work;
 
-    val3 = 0;
+    active_voices = 0;
     if (g_Game.walk_flags & AREA_WALK_TRANSITION) {
-        work  = SELF(Actor);
-        temp0 = work->screen_y;
-        val0  = (temp0 + 0x40) * 0x2C;
-        if (temp0 < -0x40) {
-            val0 = 0;
+        work     = SELF(Actor);
+        screen_y = work->screen_y;
+        left     = (screen_y + SE_TRANSITION_Y_MARGIN) * SE_TRANSITION_Y_SCALE;
+        if (screen_y < -SE_TRANSITION_Y_MARGIN) {
+            left = 0;
         }
-        if (temp0 >= 0x131) {
-            val0 = 0x3FFF;
+        if (screen_y > SCREEN_HEIGHT + SE_TRANSITION_Y_MARGIN) {
+            left = SND_VOLUME_MAX;
         }
-        val1 = val0;
+        right = left;
         if (g_SndMono == 0) {
-            temp1 = (s16)work->screen_x;
-            pan   = (temp1 + 40) / 4;
-            if (temp1 < -40) {
+            screen_x = (s16)work->screen_x;
+            pan      = (screen_x + SE_TRANSITION_X_MARGIN) / 4;
+            if (screen_x < -SE_TRANSITION_X_MARGIN) {
                 pan = 0;
             }
-            if (temp1 >= 361) {
-                pan = 100;
+            if (screen_x > SCREEN_WIDTH + SE_TRANSITION_X_MARGIN) {
+                pan = PERCENT_FULL;
             }
-            val1 = (val1 * pan) / PERCENT_FULL;
-            val0 = (val0 * (PERCENT_FULL - pan)) / PERCENT_FULL;
+            right = (right * pan) / PERCENT_FULL;
+            left  = (left * (PERCENT_FULL - pan)) / PERCENT_FULL;
         }
     } else {
-        temp2 = (s32)(SELF(Actor)->pos.x.fixed - g_AreaCamera.scroll_x.fixed) >> 0xC;
-        temp3 = (s32)(SELF(Actor)->pos.y.fixed - g_AreaCamera.scroll_y.fixed) >> 0xC;
-        temp5 = ((u32)csqrt((temp2 * temp2) + (temp3 * temp3)) >> 4) * 0xA;
-        if (temp5 >= 0x37FFU) {
-            val1 = 0;
-            val0 = 0;
+        dx          = (s32)(SELF(Actor)->pos.x.fixed - g_AreaCamera.scroll_x.fixed) >> 0xC;
+        dy          = (s32)(SELF(Actor)->pos.y.fixed - g_AreaCamera.scroll_y.fixed) >> 0xC;
+        attenuation = ((u32)csqrt((dx * dx) + (dy * dy)) >> 4) * 0xA;
+        if (attenuation >= SE_DISTANCE_VOLUME) {
+            right = 0;
+            left  = 0;
         } else {
-            val1 = 0x37FF - temp5;
-            val0 = val1;
+            right = SE_DISTANCE_VOLUME - attenuation;
+            left  = right;
         }
         if (g_SndMono == 0) {
-            a1 = (s16)SELF(Actor)->screen_x - 0xA0;
-            if (a1 < 0) {
-                q = (a1 * (s16)val1) / 480;
+            pan_offset = (s16)SELF(Actor)->screen_x - SCREEN_HALF_WIDTH;
+            if (pan_offset < 0) {
+                q = (pan_offset * (s16)right) / SE_PAN_DISTANCE;
                 q = ABS(q);
-                if (q < (s16)val1) {
-                    val1 = val1 - (ABS(a1) * (s16)val1) / 480;
+                if (q < (s16)right) {
+                    right = right - (ABS(pan_offset) * (s16)right) / SE_PAN_DISTANCE;
                 } else {
-                    val1 = 0;
+                    right = 0;
                 }
             } else {
-                q = (a1 * (s16)val0) / 480;
-                if (q < (s16)val0) {
-                    val0 = val0 - q;
+                q = (pan_offset * (s16)left) / SE_PAN_DISTANCE;
+                if (q < (s16)left) {
+                    left = left - q;
                 } else {
-                    val0 = 0;
+                    left = 0;
                 }
             }
         }
     }
-    val4 = 8;
-    if (((s32)SELF(Actor)->voice_flags.raw & 0x0FFFFF00) == 0x0FFFFF00) {
+    shift = SE_VOICE_START;
+    if (((s32)SELF(Actor)->voice_flags.raw & SE_VOICES_MASK) == SE_VOICES_MASK) {
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_SELECTION_EFFECT;
-        SELF(Actor)->voice_flags.raw &= 0xF00000FF;
+        SELF(Actor)->voice_flags.raw &= ~SE_VOICES_MASK;
         return;
     }
     do {
-        q     = ((s32)SELF(Actor)->voice_flags.raw >> val4) & 0x1F;
-        temp4 = q;
-        if (q != 0x1F) {
-            val8 = SPU_KEYCH(temp4);
-            if (SpuGetKeyStatus(val8) == SPU_OFF) {
-                SELF(Actor)->voice_flags.raw |= 0x1F << val4;
+        q        = ((s32)SELF(Actor)->voice_flags.raw >> shift) & SE_VOICE_FREE;
+        voice_id = q;
+        if (q != SE_VOICE_FREE) {
+            voice_bit = SPU_KEYCH(voice_id);
+            if (SpuGetKeyStatus(voice_bit) == SPU_OFF) {
+                SELF(Actor)->voice_flags.raw |= SE_VOICE_FREE << shift;
             } else {
-                val3 |= val8;
+                active_voices |= voice_bit;
             }
         }
-        val4 += 5;
-    } while (val4 < 0x18U);
-    voice.voice        = val3;
+        shift += SE_VOICE_WIDTH;
+    } while (shift <= SE_VOICE_LAST_SHIFT);
+    voice.voice        = active_voices;
     voice.mask         = SPU_VOICE_VOLL | SPU_VOICE_VOLR;
-    voice.volume.left  = val0;
-    voice.volume.right = val1;
+    voice.volume.left  = left;
+    voice.volume.right = right;
     SpuSetVoiceAttr(&voice);
 }
 
@@ -839,10 +856,10 @@ MATCH bool SND_BGMRequest(s32 bgm_id) {
     u8  current;
     u16 track_id;
 
-    /* Byte-offset form: a plain array index spills the address pseudo and leaves an unused 8-byte frame slot that retail does not have. */
+    /* Keep the shift. A product or plain array index spills the address pseudo and leaves an unused 8-byte frame slot that retail does not have. */
     current  = g_SaveData.snd_bgm_id;
-    track_id = *(u16*)((u8*)g_BGMTracks + ((bgm_id & BYTE_MASK) << 2));
-    if ((PORT(current != GAME_NONE&&) track_id != *(u16*)((u8*)g_BGMTracks + (current << 2))) ||
+    track_id = *(u16*)((u8*)g_BGMTracks + ((bgm_id & BYTE_MASK) << BGM_TRACK_SHIFT));
+    if ((PORT(current != GAME_NONE&&) track_id != *(u16*)((u8*)g_BGMTracks + (current << BGM_TRACK_SHIFT))) ||
         (current == GAME_NONE)) {
         EMI_ArchiveLoad(track_id);
         return 1;
@@ -856,10 +873,10 @@ MATCH void SND_BGMPlay(s32 selection_id, s32 cue_level, s32 cue_shape) {
     u32 index;
 
     if ((selection_id & BYTE_MASK) != GAME_NONE) {
-        index = (selection_id & BYTE_MASK) * 4;
+        index = (selection_id & BYTE_MASK) * BGM_TRACK_SIZE;
         SND_SeqPlay(g_SelectionSepSlots[index], ((u8*)g_SelectionSequences)[index], 0, 0);
         SND_SeqFadeIn(g_SelectionSepSlots[index], ((u8*)g_SelectionSequences)[index], (u8)cue_level, (u8)cue_shape);
-        D_80143F20            = cue_level & BYTE_MASK;
+        g_SndBGMCueLevel      = cue_level & BYTE_MASK;
         g_SaveData.snd_bgm_id = selection_id;
     }
 }
