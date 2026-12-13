@@ -1076,8 +1076,6 @@
     [2149513888,"D_801EFAA0"],
     [2149514300,"D_801EFC3C"],
     [2149514356,"D_801EFC74"],
-    [2149514392,"D_801EFC98"],
-    [2149514396,"D_801EFC9C"],
     [2149514404,"D_801EFCA4"],
     [2149514444,"D_801EFCCC"],
     [2149514532,"D_801EFD24"],
@@ -1085,7 +1083,6 @@
     [2149514588,"D_801EFD5C"],
     [2149514604,"D_801EFD6C"],
     [2149514612,"D_801EFD74"],
-    [2149514768,"D_801EFE10"],
     [2149514772,"D_801EFE14"],
     [2149514856,"D_801EFE68"],
     [2149514900,"D_801EFE94"],
@@ -1127,9 +1124,7 @@
     [2149516912,"D_801F0670"],
     [2149518084,"D_801F0B04"],
     [2149518300,"D_801F0BDC"],
-    [2149518482,"D_801F0C92"],
     [2149518485,"D_801F0C95"],
-    [2149518488,"D_801F0C98"],
     [2149518492,"D_801F0C9C"],
     [2149518524,"D_801F0CBC"],
     [2149518528,"D_801F0CC0"],
@@ -1137,8 +1132,6 @@
     [2149518536,"D_801F0CC8"],
     [2149518540,"D_801F0CCC"],
     [2149518560,"D_801F0CE0"],
-    [2149518572,"D_801F0CEC"],
-    [2149518596,"D_801F0D04"],
     [2149518632,"D_801F0D28"],
     [2149518796,"D_801F0DCC"],
     [2149519052,"D_801F0ECC"],
@@ -1311,7 +1304,6 @@
     [2149529556,"D_801F37D4"],
     [2149529568,"D_801F37E0"],
     [2149529584,"D_801F37F0"],
-    [2149529596,"D_801F37FC"],
     [2149529604,"D_801F3804"],
     [2149529612,"D_801F380C"],
     [2149529613,"D_801F380D"],
@@ -1349,9 +1341,7 @@
     [2149530048,"D_801F39C0"],
     [2149530052,"D_801F39C4"],
     [2149530064,"D_801F39D0"],
-    [2149530108,"D_801F39FC"],
     [2149530120,"D_801F3A08"],
-    [2149530128,"D_801F3A10"],
     [2149530136,"D_801F3A18"],
     [2149530137,"D_801F3A19"],
     [2149530180,"D_801F3A44"],
@@ -1553,7 +1543,6 @@
     [2149532648,"D_801F43E8"],
     [2149532652,"D_801F43EC"],
     [2149532660,"D_801F43F4"],
-    [2149532664,"D_801F43F8"],
     [2149532668,"D_801F43FC"],
     [2149532672,"D_801F4400"],
     [2149532676,"D_801F4404"],
@@ -1570,7 +1559,6 @@
     [2149532752,"D_801F4450"],
     [2149532756,"D_801F4454"],
     [2149532764,"D_801F445C"],
-    [2149532820,"D_801F4494"],
     [2149532824,"D_801F4498"],
     [2149532828,"D_801F449C"],
     [2149532832,"D_801F44A0"],
@@ -1715,7 +1703,6 @@
     [2149535068,"D_801F4D5C"],
     [2149535069,"D_801F4D5D"],
     [2149535070,"D_801F4D5E"],
-    [2149535076,"D_801F4D64"],
     [2149535080,"D_801F4D68"],
     [2149535084,"D_801F4D6C"],
     [2149535092,"D_801F4D74"],
@@ -1877,7 +1864,6 @@
     [2149536556,"D_801F532C"],
     [2149536564,"D_801F5334"],
     [2149536568,"D_801F5338"],
-    [2149536572,"D_801F533C"],
     [2149536576,"D_801F5340"],
     [2149536584,"D_801F5348"],
     [2149536588,"D_801F534C"],
@@ -1949,10 +1935,7 @@
     [2149537428,"D_801F5694"],
     [2149537444,"D_801F56A4"],
     [2149537456,"D_801F56B0"],
-    [2149537476,"D_801F56C4"],
-    [2149537488,"D_801F56D0"],
     [2149537524,"D_801F56F4"],
-    [2149537528,"D_801F56F8"],
     [2149537560,"D_801F5718"],
     [2149537561,"D_801F5719"],
     [2149537572,"D_801F5724"],
@@ -5400,8 +5383,9 @@
         [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicOverlayModeHandlers",20],
         [2149510168,"s_BMagicElementalStrikeCopyStepHandlers",16],
+        [2149514768,"g_BMagicElementalStrikeTints",36],
         [2149514769,"g_BMagicElementalStrikeTintG",1],
-        [2149514770,"g_BMagicElementalStrikeTintB",34],
+        [2149514770,"g_BMagicElementalStrikeTintB",1],
         [2149514804,"g_BMagicElementalStrikePlaceStepHandlers",12],
         [2149514816,"g_BMagicElementalStrikeHitCues",24],
         [2149514840,"g_BMagicEffectModeHandlers",8],
@@ -7470,7 +7454,8 @@
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicOverlayModeHandlers",20],
-        [2149514399,"g_BMagicForetellCountBias",41],
+        [2149514392,"g_BMagicForetellBiases",12],
+        [2149514399,"g_BMagicForetellCountBias",1],
         [2149514440,"g_BMagicEffectModeHandlers",4]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC068.EMI#3",
@@ -17889,31 +17874,31 @@
         [2149424936,"g_MenuEquipChoiceIds",128],
         [2149425064,"g_MenuEquipChoiceCounts",128],
         [2149425192,"g_ShisuIngredients",12],
-        [2149425276,"D_801DA07C",4],
-        [2149425280,"D_801DA080",8],
+        [2149425276,"g_ShisuBaseX",4],
+        [2149425280,"g_ShisuBaseY",4],
         [2149425288,"g_ShisuBaseScale",4],
-        [2149425296,"D_801DA090",8],
+        [2149425296,"g_ShisuBaseScaleFlag",1],
         [2149425304,"D_801DA098",4],
         [2149425308,"D_801DA09C",4],
         [2149425317,"g_ShisuBase",3],
         [2149425317,"g_ShisuBaseR",1],
         [2149425318,"g_ShisuBaseG",1],
         [2149425319,"g_ShisuBaseB",1],
-        [2149425324,"D_801DA0AC",4],
-        [2149425328,"D_801DA0B0",4],
+        [2149425324,"g_ShisuBaseAngleX",4],
+        [2149425328,"g_ShisuBaseAngleY",4],
         [2149425332,"g_ShisuBaseAngle",4],
-        [2149425396,"D_801DA0F4",4],
-        [2149425400,"D_801DA0F8",8],
+        [2149425396,"g_ShisuToppingX",4],
+        [2149425400,"g_ShisuToppingY",4],
         [2149425408,"g_ShisuToppingScale",4],
-        [2149425416,"D_801DA108",8],
+        [2149425416,"g_ShisuToppingScaleFlag",1],
         [2149425424,"D_801DA110",4],
         [2149425428,"D_801DA114",4],
         [2149425437,"g_ShisuTopping",3],
         [2149425437,"g_ShisuToppingR",1],
         [2149425438,"g_ShisuToppingG",1],
         [2149425439,"g_ShisuToppingB",1],
-        [2149425444,"D_801DA124",4],
-        [2149425448,"D_801DA128",4],
+        [2149425444,"g_ShisuToppingAngleX",4],
+        [2149425448,"g_ShisuToppingAngleY",4],
         [2149425452,"g_ShisuToppingAngle",4],
         [2149535772,"D_801F501C",4]
       ],
@@ -25855,8 +25840,8 @@
         [2149536464,"g_AreaModeHandlers",16],
         [2149536488,"g_AreaStepHandlers",12],
         [2149537476,"g_AreaAnswerMessages",12],
-        [2149537488,"D_801F56D0",39],
-        [2149537528,"D_801F56F8",1]
+        [2149537488,"g_SearchSpotRecords",39],
+        [2149537528,"g_SearchSpotPhase",1]
       ],
       "disc_id":"BIN/WORLD01/AREA042.EMI#13",
       "funcs":[
@@ -26228,7 +26213,7 @@
       "code":[2149526528,2149539072],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149539032,"g_AreaAnswerMessages",40]
+        [2149539032,"g_AreaAnswerMessages",4]
       ],
       "disc_id":"BIN/WORLD01/AREA049.EMI#14",
       "funcs":[
@@ -26519,7 +26504,7 @@
       "code":[2149526528,2149534487],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149534460,"g_AreaAnswerMessages",27]
+        [2149534460,"g_AreaAnswerMessages",12]
       ],
       "disc_id":"BIN/WORLD01/AREA057.EMI#13",
       "funcs":[
@@ -26933,7 +26918,7 @@
         [2149401222,"g_MenuMasterSubStep",1],
         [2149526528,"g_AreaModuleId",4],
         [2149531652,"g_AreaModeHandlers",92],
-        [2149535076,"g_AreaAnswerScriptMessages",152],
+        [2149535076,"g_AreaAnswerScriptMessages",8],
         [2149535228,"g_WellLowerTimer",1],
         [2149535232,"g_WellRaiseTimer",1],
         [2149535236,"g_WellPressCount",2],
@@ -27280,7 +27265,7 @@
       "code":[2149526528,2149542776],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149542684,"g_AreaAnswerMessages",92]
+        [2149542684,"g_AreaAnswerMessages",12]
       ],
       "disc_id":"BIN/WORLD02/AREA077.EMI#14",
       "funcs":[
@@ -27450,7 +27435,7 @@
       "code":[2149526528,2149532844],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149532820,"g_AreaAnswerScriptMessages",24]
+        [2149532820,"g_AreaAnswerScriptMessages",4]
       ],
       "disc_id":"BIN/WORLD02/AREA080.EMI#13",
       "funcs":[
@@ -28078,7 +28063,7 @@
       "code":[2149526528,2149536629],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149536572,"g_AreaAnswerMessages",57]
+        [2149536572,"g_AreaAnswerMessages",12]
       ],
       "disc_id":"BIN/WORLD02/AREA094.EMI#13",
       "funcs":[
@@ -30267,7 +30252,7 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",56],
-        [2149532664,"g_AreaAnswerScriptMessages",10]
+        [2149532664,"g_AreaAnswerScriptMessages",4]
       ],
       "disc_id":"BIN/WORLD03/AREA136.EMI#13",
       "funcs":[
@@ -30992,11 +30977,12 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",52],
+        [2149529604,"g_WaterJugMessages",4],
         [2149529608,"g_AreaAnswerMessages",6]
       ],
       "disc_id":"BIN/WORLD03/AREA150.EMI#13",
       "funcs":[
-        [2149526584,120,"func_801F2C38"],
+        [2149526584,120,"Area_RefillWaterJugs"],
         [2149526704,44,"UI_MessageAnswerSetFromAnswerMessages"],
         [2149526748,48,"Area_AnswerPickStep"],
         [2149526796,588,"func_801F2D0C"],
@@ -33228,20 +33214,23 @@
       "code":[2149526528,2149530148],
       "data":[
         [2149526528,"g_AreaModuleId",4],
+        [2149526532,"g_DesertRoutes",12],
         [2149526548,"jtbl_801F2C14",92],
-        [2149530108,"g_AreaAnswerMessages",40]
+        [2149530108,"g_AreaAnswerMessages",12],
+        [2149530120,"g_CampScriptMessages",8],
+        [2149530128,"g_WaterJugMessages",8]
       ],
       "disc_id":"BIN/WORLD04/AREA193.EMI#13",
       "funcs":[
         [2149526640,44,"UI_MessageAnswerSetFromAnswerMessages"],
-        [2149526684,96,"func_801F2C9C"],
+        [2149526684,96,"Area_StartCampScript"],
         [2149526780,116,"Area_RefillWaterJugs"],
         [2149526896,88,"Area_AnswerPickRecordPair_801F2D70"],
-        [2149526984,112,"func_801F2DC8"],
-        [2149527096,104,"func_801F2E38"],
-        [2149527200,700,"func_801F2EA0"],
-        [2149527900,100,"func_801F315C"],
-        [2149528000,96,"func_801F31C0"]
+        [2149526984,112,"Area_SelectDesertRoute"],
+        [2149527096,104,"Area_CheckAdultRyu"],
+        [2149527200,700,"Area_RunDesertCampEvent"],
+        [2149527900,100,"Area_CheckDesertCampBoundary"],
+        [2149528000,96,"Area_EnterDesertCamp"]
       ],
       "id":"emi/world04/area193/13",
       "imports":[],
@@ -34075,7 +34064,7 @@
         [2149064256,"g_AreaMusicChoices",120],
         [2149064376,"g_BGMTracks",660],
         [2149064378,"g_SelectionSepSlots",1],
-        [2149064379,"g_SelectionSequences",689],
+        [2149064379,"g_SelectionSequences",1],
         [2149065068,"s_ScriptCopyBlock",16],
         [2149065084,"g_AreaScriptTests",68],
         [2149065152,"g_ScriptFlowOperandHandlers",16],
@@ -34116,7 +34105,7 @@
         [2149071656,"_spu_rev_offsetaddr",0],
         [2149071660,"_spu_rev_attr",0],
         [2149071684,"_spu_RQmask",0],
-        [2149071688,"_spu_voice_centerNote",1092],
+        [2149071688,"_spu_voice_centerNote",48],
         [2149071736,"_spu_zerobuf",0],
         [2149072760,"_spu_env",0],
         [2149072764,"_spu_isCalled",0],
@@ -34125,7 +34114,7 @@
         [2149072776,"_spu_memList",0],
         [2149072780,"_spu_rev_startaddr",40],
         [2149072820,"_spu_rev_workareasize",40],
-        [2149072860,"_spu_rev_param",5864],
+        [2149072860,"_spu_rev_param",680],
         [2149073984,"_snd_seq_tick_env",0],
         [2149074008,"_svm_sreg",0],
         [2149078724,"Vcount",4],
@@ -34138,14 +34127,14 @@
         [2149078945,"CD_com",0],
         [2149078948,"CD_comstr",0],
         [2149079076,"CD_intstr",0],
-        [2149079620,"g_CDIndex",128],
-        [2149079748,"rsin_tbl",2052],
+        [2149079620,"g_CDIndex",4],
+        [2149079748,"rsin_tbl",2050],
         [2149081800,"g_GteInitReturn",4],
-        [2149081816,"SQRT",1584],
+        [2149081816,"SQRT",384],
         [2149083400,"rcossin_tbl",16384],
-        [2149099784,"ratan_tbl",2344],
+        [2149099784,"ratan_tbl",2050],
         [2149101912,"GPU_printf",4],
-        [2149102128,"g_GpuGp1",136],
+        [2149102128,"g_GpuGp1",4],
         [2149102264,"g_SysStartupReturn",4],
         [2149102268,"g_GtePatchReturn",4],
         [2149102272,"s_gap_8018B2C0",12],

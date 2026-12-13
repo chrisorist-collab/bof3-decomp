@@ -2,12 +2,11 @@
 
 /* func_801D2C7C */
 MATCH void Menu_StartCardsHighlight(void) {
-    EXTERN_PARTY_CURSOR_S8;
     u8 i;
 
     i = 0;
     while (i < (Party_CountOrder(PARTY_ORDER_FIELD))) {
-        if (i == D_80148656) {
+        if (i == g_PartyCursor) {
             g_UIPanelTasks[i + 4].state                     = 6;
             g_UIPanelTasks[i + MENU_PANEL_CARD_FIRST].state = 4;
         } else {

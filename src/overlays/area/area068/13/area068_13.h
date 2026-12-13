@@ -47,8 +47,7 @@ extern Callback D_801F3FF4[];
 extern Callback g_AreaModeHandlers[];
 extern u8       D_801F4060[];
 extern u8       D_801F406C[];
-/* D_801F4D64 */
-extern u16      g_AreaAnswerScriptMessages[];
+extern u16      g_AreaAnswerScriptMessages[4];
 extern u16      D_801F4D68[];
 extern Callback D_801F4DCC[];
 extern s8       D_801F4DD4[];

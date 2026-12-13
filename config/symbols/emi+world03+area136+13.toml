@@ -16,4 +16,4 @@ Area_SpawnLeaderEffect1 = { addr = 0x801F30C8, type = "func", source = "spawns e
 Area_SubCameraOffsetY2 = { addr = 0x801F3148, type = "func", source = "Subtracts 2 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_AddCameraOffsetY2 = { addr = 0x801F3170, type = "func", source = "Adds 2 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_BoostCounterEvent = { addr = 0x801F3198, type = "func", source = "event tail with the boost counter steps" }
-g_AreaAnswerScriptMessages = { addr = 0x801F43F8, type = "u16", size = 0xA, source = "message id chosen by the answer in Area_AnswerPickMessageScript Size: the gap to the next row, an upper bound." }
+g_AreaAnswerScriptMessages = { addr = 0x801F43F8, type = "u16", size = 0x4, source = "2 message IDs indexed by the choice before the next answer pair." }

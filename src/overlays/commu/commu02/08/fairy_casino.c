@@ -703,7 +703,7 @@ MATCH void FairyCasino_DrawZennyWindow(s32 x, s32 y) {
     UI_WindowDraw(x + 1, y + 1, 0x6A, 0x28, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
     FairyCasino_DrawFrame(x, y);
     UI_TextDraw(x + 0x24, y + 7, UI_TEXT_NORMAL, 4, D_801DACA8);
-    sprintf(g_UITextFormatBuffer, D_801D0C04, g_SaveData.zenny);
+    TEXT_Format(g_UITextFormatBuffer, D_801D0C04, g_SaveData.zenny);
     y = (s16)(y + 0x18);
     UI_TextDrawASCII(x + 0x16, y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     UI_TextDraw(x + 0x4E, y, UI_TEXT_NORMAL, 1, D_801DACAC);
@@ -723,33 +723,33 @@ MATCH void FairyCasino_DrawValueWindow(s32 x, s32 y, u8 mode) {
     switch (mode) {
         case 2:
             if (g_CasinoStake < 10) {
-                sprintf(g_UITextFormatBuffer, D_801D0C08, g_CasinoStake);
+                TEXT_Format(g_UITextFormatBuffer, D_801D0C08, g_CasinoStake);
                 UI_TextDrawASCII(x + 0x3E, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             } else {
-                sprintf(g_UITextFormatBuffer, D_801D0C04, g_CasinoStake);
+                TEXT_Format(g_UITextFormatBuffer, D_801D0C04, g_CasinoStake);
                 UI_TextDrawASCII(x + 0x16, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             }
             break;
         case 3:
             if (g_CasinoStake < 100) {
-                sprintf(g_UITextFormatBuffer, D_801D0C10, g_CasinoStake);
+                TEXT_Format(g_UITextFormatBuffer, D_801D0C10, g_CasinoStake);
                 UI_TextDrawASCII(x + 0x36, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             } else {
-                sprintf(g_UITextFormatBuffer, D_801D0C04, g_CasinoStake);
+                TEXT_Format(g_UITextFormatBuffer, D_801D0C04, g_CasinoStake);
                 UI_TextDrawASCII(x + 0x16, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             }
             break;
         case 4:
             if (g_CasinoStake < 1000) {
-                sprintf(g_UITextFormatBuffer, D_801D0C18, g_CasinoStake);
+                TEXT_Format(g_UITextFormatBuffer, D_801D0C18, g_CasinoStake);
                 UI_TextDrawASCII(x + 0x2E, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             } else {
-                sprintf(g_UITextFormatBuffer, D_801D0C04, g_CasinoStake);
+                TEXT_Format(g_UITextFormatBuffer, D_801D0C04, g_CasinoStake);
                 UI_TextDrawASCII(x + 0x16, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             }
             break;
         default:
-            sprintf(g_UITextFormatBuffer, D_801D0C04, g_CasinoStake);
+            TEXT_Format(g_UITextFormatBuffer, D_801D0C04, g_CasinoStake);
             UI_TextDrawASCII(x2 + 0x16, y2 + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             break;
     }
@@ -988,12 +988,12 @@ MATCH void FairyCasino_NumbersScoreGuess(void) {
     g_Commu02Scratch.bytes[(s8)g_Commu02Selection * 5 + 6] = hits;
     g_Commu02Scratch.bytes[(s8)g_Commu02Selection * 5 + 7] = blows;
     if (hits != 3) {
-        sprintf((char*)g_TextVariables[0], D_801D0C20, hits);
-        sprintf((char*)&g_TextVariables[0][0x20], D_801D0C20, blows);
+        TEXT_Format(g_TextVariables[0], D_801D0C20, hits);
+        TEXT_Format(&g_TextVariables[0][0x20], D_801D0C20, blows);
         UI_MessageStartArea(MSG_AREA175_SHOW_HITS_BLOWS);
         D_801F294D++;
     } else {
-        sprintf((char*)g_TextVariables[0], D_801D0C20, (s8)g_Commu02Selection + 1);
+        TEXT_Format(g_TextVariables[0], D_801D0C20, (s8)g_Commu02Selection + 1);
         if ((g_Commu02ChoiceCursor = RANDOM_MASK(3)) >= 3) {
             g_Commu02ChoiceCursor -= RANDOM_MASK(3);
             g_Commu02ChoiceCursor =
@@ -1230,38 +1230,38 @@ MATCH static void FairyCasino_DrawGuessRecord(s16 x, s16 y, u8 flag) {
         sel = g_Commu02Selection;
         if (i == sel) {
             if (flag == 0) {
-                sprintf(g_UITextFormatBuffer, D_801DAD60);
+                TEXT_FormatLiteral(g_UITextFormatBuffer, D_801DAD60);
                 ry = (s16)(y + dy);
                 UI_TextDrawASCII(x + 6, ry, UI_TEXT_NORMAL, g_UITextFormatBuffer);
-                sprintf(g_UITextFormatBuffer, D_801DAD64);
+                TEXT_FormatLiteral(g_UITextFormatBuffer, D_801DAD64);
                 UI_TextDrawASCII(x + 0x2F, ry, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
                 UI_TextDrawASCII(x + 0x43, ry, 1, g_UITextFormatBuffer);
             } else {
-                sprintf(g_UITextFormatBuffer, D_801D0C24, g_Commu02Scratch.bytes[k], g_Commu02Scratch.bytes[k + 1],
-                        g_Commu02Scratch.bytes[k + 2]);
+                TEXT_Format(g_UITextFormatBuffer, D_801D0C24, g_Commu02Scratch.bytes[k], g_Commu02Scratch.bytes[k + 1],
+                            g_Commu02Scratch.bytes[k + 2]);
                 ry = (s16)(y + dy);
                 UI_TextDrawASCII(x + 6, ry, UI_TEXT_NORMAL, g_UITextFormatBuffer);
-                sprintf(g_UITextFormatBuffer, D_801D0C20, g_Commu02Scratch.bytes[k + 3]);
+                TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_Commu02Scratch.bytes[k + 3]);
                 UI_TextDrawASCII(x + 0x2F, ry, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
-                sprintf(g_UITextFormatBuffer, D_801D0C20, g_Commu02Scratch.bytes[k + 4]);
+                TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_Commu02Scratch.bytes[k + 4]);
                 UI_TextDrawASCII(x + 0x43, ry, 1, g_UITextFormatBuffer);
             }
             UI_TextDrawGlyphString(x + 0x39, y + gy, UI_TEXT_NORMAL, D_801D0C2C);
         } else if (i < sel) {
-            sprintf(g_UITextFormatBuffer, D_801D0C24, g_Commu02Scratch.bytes[k], g_Commu02Scratch.bytes[k + 1],
-                    g_Commu02Scratch.bytes[k + 2]);
+            TEXT_Format(g_UITextFormatBuffer, D_801D0C24, g_Commu02Scratch.bytes[k], g_Commu02Scratch.bytes[k + 1],
+                        g_Commu02Scratch.bytes[k + 2]);
             ry = (s16)(y + dy);
             UI_TextDrawASCII(x + 6, ry, UI_TEXT_NORMAL, g_UITextFormatBuffer);
-            sprintf(g_UITextFormatBuffer, D_801D0C20, g_Commu02Scratch.bytes[k + 3]);
+            TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_Commu02Scratch.bytes[k + 3]);
             UI_TextDrawASCII(x + 0x2F, ry, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
-            sprintf(g_UITextFormatBuffer, D_801D0C20, g_Commu02Scratch.bytes[k + 4]);
+            TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_Commu02Scratch.bytes[k + 4]);
             UI_TextDrawASCII(x + 0x43, ry, 1, g_UITextFormatBuffer);
             UI_TextDrawGlyphString(x + 0x39, y + gy, UI_TEXT_NORMAL, D_801D0C2C);
         } else {
-            sprintf(g_UITextFormatBuffer, D_801DAD60);
+            TEXT_FormatLiteral(g_UITextFormatBuffer, D_801DAD60);
             ry = (s16)(y + dy);
             UI_TextDrawASCII(x + 6, ry, UI_TEXT_DIM, g_UITextFormatBuffer);
-            sprintf(g_UITextFormatBuffer, D_801DAD64);
+            TEXT_FormatLiteral(g_UITextFormatBuffer, D_801DAD64);
             UI_TextDrawASCII(x + 0x2F, ry, UI_TEXT_DIM, g_UITextFormatBuffer);
             UI_TextDrawASCII(x + 0x43, ry, UI_TEXT_DIM, g_UITextFormatBuffer);
             UI_TextDrawGlyphString(x + 0x39, y + gy, UI_TEXT_DIM, D_801D0C2C);

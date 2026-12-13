@@ -13,6 +13,7 @@
 #include "game/records.h"
 
 #define SHOP_ITEM_REF_SIZE 0x02
+#define WATER_JUG_CAPACITY 16
 
 /* Item flags: which lists offer a row, how the battle selector aims it, and whether it can be sold. */
 typedef enum ItemFlags {

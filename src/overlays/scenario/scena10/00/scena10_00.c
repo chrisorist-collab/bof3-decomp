@@ -99,11 +99,11 @@ MATCH void Scene_PartsWindowsShow(void) {
         Area_AddActor();
     }
     if (((SELF(Actor)->option_flags >> 1) & 1) == 0) {
-        sprintf((char*)g_UITextFormatBuffer, g_FormatString, Item_GetRecord(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3]));
+        TEXT_Format(g_UITextFormatBuffer, g_FormatString, Item_GetRecord(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3]));
         UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 4),
                     (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), UI_TEXT_NORMAL, 8, g_UITextFormatBuffer);
-        sprintf((char*)g_UITextFormatBuffer, g_SceneCountFormat,
-                (u16)Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3], 0));
+        TEXT_Format(g_UITextFormatBuffer, g_SceneCountFormat,
+                    (u16)Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3], 0));
         UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 0x48),
                     (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), UI_TEXT_NORMAL, 2, g_UITextFormatBuffer);
     }
@@ -286,7 +286,7 @@ MATCH static void Scene_PartsBoardDrawCounts(void) {
         count  = (u8)Item_Count(ITEM_CATEGORY_ITEM, (u8)(i + ITEM_PART_A), 0);
         color  = -(count == 0) & 7;
         UI_TextDraw(x, y, color, (u8)Game_ReadCommand(record), record);
-        sprintf((char*)g_UITextFormatBuffer, g_ScenePartCountFormat, count);
+        TEXT_Format(g_UITextFormatBuffer, g_ScenePartCountFormat, count);
         UI_TextDrawGlyphString(x + 0x5A, y + 3, color, g_UITextFormatBuffer);
         i++;
         y += 0xF;
@@ -319,7 +319,7 @@ MATCH static void Scene_PartsBoardDrawLegend(void) {
 MATCH static void Scene_PartsBoardDrawWindow(void) {
     UI_WindowDraw(g_ItemWindowBoxes[3].box.x, g_ItemWindowBoxes[3].box.y, g_ItemWindowBoxes[3].box.w,
                   g_ItemWindowBoxes[3].box.h, UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
-    sprintf(g_UITextFormatBuffer, g_FormatString, g_ScenePartsTitle);
+    TEXT_Format(g_UITextFormatBuffer, g_FormatString, g_ScenePartsTitle);
     UI_TextDraw((u16)g_ItemWindowBoxes[3].box.x + 8, g_ItemWindowBoxes[3].box.y + 2, UI_TEXT_NORMAL, ITEM_NAME_LENGTH,
                 g_UITextFormatBuffer);
     Scene_PartsBoardDrawCounts();

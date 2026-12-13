@@ -1,7 +1,16 @@
 ["emi/world04/area193/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
-jtbl_801F2C14 = { addr = 0x801F2C14, type = "Callback", size = 0x5C, source = "The switch table of func_801F2EA0: 23 jump targets of its jr dispatch." }
-UI_MessageAnswerSetFromAnswerMessages = { addr = 0x801F2C70, type = "func", source = "Stores the message id the answer table D_801F39FC holds for the menu choice g_UIMessageChoice in g_UIMessageRequest." }
+g_DesertRoutes = { addr = 0x801F2C04, type = "DesertRoutes", size = 0xC, source = "Three pairs of message ID and desert camp event step." }
+jtbl_801F2C14 = { addr = 0x801F2C14, type = "Callback", size = 0x5C, source = "The switch table of Area_RunDesertCampEvent: 23 jump targets of its jr dispatch." }
+UI_MessageAnswerSetFromAnswerMessages = { addr = 0x801F2C70, type = "func", source = "Stores the message id the answer table g_AreaAnswerMessages holds for the menu choice g_UIMessageChoice in g_UIMessageRequest." }
+Area_StartCampScript = { addr = 0x801F2C9C, type = "func", source = "Choice one activates the script and resets the scenario to step one." }
 Area_RefillWaterJugs = { addr = 0x801F2CFC, type = "func", source = "Refills the water jug to 16 on menu choice 1 and plays the item SE (area193 message choice handler)." }
 Area_AnswerPickRecordPair_801F2D70 = { addr = 0x801F2D70, type = "func", source = "choice selects two record bytes" }
-g_AreaAnswerMessages = { addr = 0x801F39FC, type = "u16", size = 0x28, source = "message id chosen by the answer in UI_MessageAnswerSetFromAnswerMessages Size: the gap to the next row, an upper bound." }
+Area_SelectDesertRoute = { addr = 0x801F2DC8, type = "func", source = "Copies the selected message ID and destination step to the scene." }
+Area_CheckAdultRyu = { addr = 0x801F2E38, type = "func", source = "Clears pending interaction and advances the actor script for adult Ryu." }
+Area_RunDesertCampEvent = { addr = 0x801F2EA0, type = "func", source = "Handles the leave prompt, exits and return sequence at the desert entrance." }
+Area_CheckDesertCampBoundary = { addr = 0x801F315C, type = "func", source = "Starts the leave prompt at either edge of the camp." }
+Area_EnterDesertCamp = { addr = 0x801F31C0, type = "func", source = "Resumes the camp event when the return flag is set, otherwise fades in." }
+g_AreaAnswerMessages = { addr = 0x801F39FC, type = "u16", size = 0xC, source = "6 message IDs indexed by the choice before the follow-up answers." }
+g_CampScriptMessages = { addr = 0x801F3A08, type = "u16", size = 0x8, source = "Message IDs selected before starting a camp script." }
+g_WaterJugMessages = { addr = 0x801F3A10, type = "u16", size = 0x8, source = "Water jug message IDs and trailing zero before the selector pairs." }

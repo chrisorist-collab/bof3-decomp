@@ -267,9 +267,9 @@ CD_com = { addr = 0x801D9D85, alias = true, source = "PsyQ 3.7 LIBCD data symbol
 CD_comstr = { addr = 0x801D9D88, type = "func", alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
 CD_intstr = { addr = 0x801D9E08, type = "func", alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
 GPU_printf = { addr = 0x801DA1BC, size = 0x4, alias = true, source = "The libgpu debug printf hook GPU_printf (libgpu.h), a function pointer the GPU library calls." }
-DCL_DVLC = { addr = 0x801DA424, size = 0x400, source = "LIBPRESS table.o DCL_DVLC, 1024 bytes equal retail Size: the gap to the next row, an upper bound." }
-DCC_DVLC = { addr = 0x801DA824, size = 0x400, source = "LIBPRESS table.o DCC_DVLC, 1024 bytes equal retail Size: the gap to the next row, an upper bound." }
-CF_DVLC = { addr = 0x801DAC24, size = 0x1080C, source = "LIBPRESS table.o CF_DVLC, 65536 bytes equal retail Size: the gap to the next row, an upper bound." }
+DCL_DVLC = { addr = 0x801DA424, size = 0x400, source = "PsyQ 3.7 LIBPRESS table.o DCL_DVLC, 1024 bytes equal retail." }
+DCC_DVLC = { addr = 0x801DA824, size = 0x400, source = "PsyQ 3.7 LIBPRESS table.o DCC_DVLC, 1024 bytes equal retail." }
+CF_DVLC = { addr = 0x801DAC24, size = 0x10000, source = "PsyQ 3.7 LIBPRESS table.o CF_DVLC, 65536 bytes equal retail." }
 jtbl_801EB430 = { addr = 0x801EB430, type = "Callback", size = 0x4, source = "The switch table of _patch_pad: the jump targets of its jr dispatch." }
 jtbl_801EB438 = { addr = 0x801EB438, type = "Callback", size = 0x4, source = "The switch table of EnablePAD: 1 jump targets of its jr dispatch." }
 jtbl_801EB43C = { addr = 0x801EB43C, type = "Callback", size = 0x4, source = "The switch table of DesablePAD: 1 jump targets of its jr dispatch." }

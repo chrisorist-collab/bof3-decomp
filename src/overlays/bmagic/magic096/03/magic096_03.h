@@ -15,9 +15,14 @@
 extern Offset2 g_BMagicBlizzardShardOffsets[];
 /* D_801F0488 */
 extern u8      g_BMagicBlizzardShardGrowLimits[];
+
 /* One byte per spawned effect. */
+enum {
+    BLIZZARD_SHARD_COUNT = 16
+};
+
 /* D_801F0498 */
-extern u8      g_BMagicBlizzardShardDelays[];
+extern u8 g_BMagicBlizzardShardDelays[BLIZZARD_SHARD_COUNT];
 
 void Effect_WaitThenEnd(void);
 void Effect_CountDownTickerAndStep(void);

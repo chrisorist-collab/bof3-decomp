@@ -522,7 +522,7 @@ g_BattlePanelOffsets = { addr = 0x801EB0B0, type = "Offset2S8", size = 0x58, sou
 D_801EB0B1 = { addr = 0x801EB0B1, type = "s8", alias = true, source = "Position offsets by party character (8 bytes each) and facing (2 bytes each) that func_801D3624 adds to the target position." }
 s_BattlePanelYOffsets = { addr = 0x801EB108, type = "u8", size = 0x14, source = "Battle panel vertical positions." }
 g_BattlePartyModeHandlers = { addr = 0x801EB120, type = "Callback", size = 0x34, source = "party mode handlers, indexed by the party actor's mode and run by Battle_DispatchPartyMode" }
-g_BattlePartyMode3StepHandlers = { addr = 0x801EB154, type = "Callback", size = 0x8, source = "step table indexed by header.step in mode 3 of g_BattlePartyModeHandlers Size: the gap to the next row, an upper bound." }
+g_BattlePartyMode3StepHandlers = { addr = 0x801EB154, type = "Callback", size = 0x8, source = "2 callbacks from Battle_PartyStartTargetFlash through Battle_PartyRunTargetFlash." }
 g_BattlePartyCharacterStepHandlers = { addr = 0x801EB15C, type = "Callback", size = 0x2C, source = "handler per character id, read by Battle_PartyRunCharacterStep" }
 g_BattlePartyDragonFormCharacterHandlers = { addr = 0x801EB188, type = "Callback", size = 0x4, source = "handler Battle_PartyRunCharacterStep picks instead of the character one when a dragon form is queued" }
 s_BattleCharacterSprites = { addr = 0x801EB18C, type = "u8", size = 0x28, source = "Battle sprite step ids per party character." }

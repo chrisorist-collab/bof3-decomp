@@ -8,7 +8,7 @@
 extern BattleEffect* D_801EC2E0;
 
 /* D_801EEC04 */
-extern Callback g_BMagicOverlayModeHandlers[];
+extern Callback g_BMagicOverlayModeHandlers[7];
 
 /* One sparkle the eye beam draws. */
 typedef struct Magic150Spark {

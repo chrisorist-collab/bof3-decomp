@@ -417,11 +417,17 @@ FAKE_ALIAS_DECL(s32 g_CameraAngleStepValue);
 extern s32 g_CameraAngleStepFrames;
 /* D_80148200 */
 FAKE_ALIAS_DECL(s32 g_CameraAngleStepDelta);
-/* The work-record table: Area_AddActor appends g_Self, Area_DrawActors sorts it by the s16 at +0x3E. */
+
+enum {
+    AREA_DRAW_ACTOR_CAPACITY = 30,
+    AREA_GRID_ACTOR_CAPACITY = 40
+};
+
+/* Area_AddActor appends g_Self. Area_DrawActors sorts the queue by depth. */
 /* D_80148214 */
-extern Actor* g_AreaDrawActors[];
+extern Actor* g_AreaDrawActors[AREA_DRAW_ACTOR_CAPACITY];
 /* D_8014828C */
-extern sptr   g_AreaGridActors[];
+extern sptr   g_AreaGridActors[AREA_GRID_ACTOR_CAPACITY];
 /* D_80148332 declared in battle/records.h. */
 /* D_801486A0 */
 extern u8     g_SndBankSE[SND_BANK_COUNT][124];

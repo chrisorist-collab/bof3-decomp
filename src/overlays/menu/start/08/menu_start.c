@@ -500,22 +500,20 @@ MATCH void Menu_RunStats(void) {
 
 /* func_801D244C */
 MATCH void Menu_StatsOpen(void) {
-    EXTERN_PARTY_CURSOR_U8;
     Menu_DrawClutStrip(g_SaveData.window_clut);
     Menu_StartOpenStatsPanels();
-    D_80148656 = 0;
-    D_80148654 = 8;
+    g_PartyCursor = 0;
+    D_80148654    = 8;
     g_MenuPhaseSubStep += 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
 }
 
 /* func_801D24AC */
 MATCH void Menu_StatsOpenWait(void) {
-    EXTERN_PARTY_CURSOR_S8;
     u8 count;
 
     UI_MessageSetVariable(
-        0, 5, g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148656]]].name);
+        0, 5, g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_PartyCursor]]].name);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x12;
     Menu_DrawClutStrip(g_SaveData.window_clut);
     count      = D_80148654;
@@ -527,7 +525,6 @@ MATCH void Menu_StatsOpenWait(void) {
 
 /* func_801D2564 */
 MATCH void Menu_StatsChooseMember(void) {
-    EXTERN_PARTY_CURSOR_S8;
     s32  selection_index;
     u8*  panel_data;
     s8*  selection;
@@ -541,7 +538,7 @@ MATCH void Menu_StatsChooseMember(void) {
     panel_data = &g_SaveData.window_clut;
     Menu_DrawClutStrip(*panel_data);
     panel_data += 0x15;
-    selection                 = &D_80148656;
+    selection                 = &g_PartyCursor;
     selection_index           = *selection;
     g_UIPanelTasks[19].active = 1;
     g_UIPanelTasks[19].pos.vx = g_UIPanelTasks[selection_index + 4].pos.vx;
@@ -566,7 +563,7 @@ MATCH void Menu_StatsChooseMember(void) {
             *selection = 0;
         }
     }
-    if (old_selection != D_80148656) {
+    if (old_selection != g_PartyCursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
     pad_state   = &g_PadStates[0].pressed;
@@ -601,14 +598,13 @@ MATCH void Menu_StatsChooseMember(void) {
 
 /* func_801D27CC */
 MATCH void Menu_StatsShowMember(void) {
-    EXTERN_PARTY_CURSOR_S8;
     u8* records;
     u8* panel_data;
     panel_data = &g_SaveData.window_clut;
     Menu_DrawClutStrip(*panel_data);
     records = panel_data + 0x15;
     UI_MessageSetVariable(
-        0, 5, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148656]] * PARTY_RECORD_STRIDE + records);
+        0, 5, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_PartyCursor]] * PARTY_RECORD_STRIDE + records);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x12;
     if (D_80148654 == 0) {
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
@@ -693,12 +689,11 @@ MATCH static void Menu_StartOpenStatsPanels(void) {
 
 /* func_801D2AC8 */
 MATCH static void Menu_StartOpenEquipmentPanel(void) {
-    EXTERN_PARTY_CURSOR_S8;
     u8             i;
     MenuPanelTask* panel;
 
     for (i = 0; i < (Party_CountOrder(PARTY_ORDER_FIELD)); i++) {
-        if (i == D_80148656) {
+        if (i == g_PartyCursor) {
             g_UIPanelTasks[i + 4].state                     = 5;
             g_UIPanelTasks[i + MENU_PANEL_CARD_FIRST].state = 3;
         } else {
@@ -717,18 +712,18 @@ MATCH static void Menu_StartOpenEquipmentPanel(void) {
     g_UIPanelTasks[16].mode           = 7;
     g_UIPanelTasks[16].panel          = 6;
     g_BattleChoicePhase               = 2;
-    g_UIPanelTasks[15].v.member.order = D_80148656;
+    g_UIPanelTasks[15].v.member.order = g_PartyCursor;
     panel->active                     = 1;
     /* D_80148574 stays an address symbol: a g_UIPanelTasks[16] view changes the code. */
     D_80148574                        = -100;
     g_UIPanelTasks[16].pos.vy         = 120;
     g_UIPanelTasks[17].mode           = 8;
-    g_UIPanelTasks[16].v.member.order = D_80148656;
+    g_UIPanelTasks[16].v.member.order = g_PartyCursor;
     g_UIPanelTasks[17].panel          = 6;
     D_80148597                        = 2;
     panel++;
     panel->active                     = 1;
     D_80148598                        = -100;
     g_UIPanelTasks[17].pos.vy         = 168;
-    g_UIPanelTasks[17].v.member.order = D_80148656;
+    g_UIPanelTasks[17].v.member.order = g_PartyCursor;
 }

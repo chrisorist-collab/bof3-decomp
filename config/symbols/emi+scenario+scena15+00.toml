@@ -101,8 +101,8 @@ g_SampleEncounters = { addr = 0x801FE608, type = "u8", size = 0x64, source = "Te
 g_SceneFrameHandlers = { addr = 0x801FE66C, type = "Callback", size = 0xC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FE678, type = "Callback", size = 0x1C, source = "table of Scene_ModeRun" }
 g_MyriaActorSpawns = { addr = 0x801FE694, type = "u8", size = 0x34, source = "Spawn records for Nina, Momo, and Peco field actors in Myria's Room, followed by party spawns and shake offsets." }
-g_MyriaPartySpawns = { addr = 0x801FE6C8, type = "u8", size = 0x20, source = "Spawn records for Rei and Garr party actors inside g_MyriaActorSpawns. Size: the gap to the next row, an upper bound." }
-g_SceneShakeOffsets = { addr = 0x801FE6E8, type = "s8", size = 0x4, source = "Four-step vertical camera shake offset pattern inside g_MyriaActorSpawns. Size: the gap to the next row, an upper bound." }
+g_MyriaPartySpawns = { addr = 0x801FE6C8, type = "u8", size = 0x20, source = "The two 16-byte spawn records for Rei and Garr in scene_frame_handlers.c." }
+g_SceneShakeOffsets = { addr = 0x801FE6E8, type = "s8", size = 0x4, source = "The four signed camera shake offsets in scene_frame_handlers.c." }
 g_SceneActorDispatch = { addr = 0x801FE6EC, type = "SceneActorCallback", size = 0x30, source = "scenario actor dispatch table" }
 g_CampCharacterIds = { addr = 0x801FE71C, type = "u8", size = 0x8, source = "Character IDs indexed by actor callback_index for desert camp companion dialogue." }
 g_Scenario15RunHandlers = { addr = 0x801FE724, type = "Callback", size = 0x10, source = "The 4-entry run callback table of scenario 15: D_801CD4C0[15] points at it." }

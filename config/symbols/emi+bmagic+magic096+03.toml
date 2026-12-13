@@ -30,5 +30,5 @@ BMagic_DrawGlowRing = { addr = 0x801EFDF4, type = "func", source = "draws 8 addi
 BMagic_BlizzardTargetCenter = { addr = 0x801F0164, type = "func", source = "Sums the cell positions of the unblocked targets on the targeted side for the effect centre in magic096 (Blizzard)." }
 g_BMagicBlizzardShardOffsets = { addr = 0x801F0408, type = "Offset2", size = 0x80, source = "Landing XZ offsets for the 16 Blizzard ice shards." }
 g_BMagicBlizzardShardGrowLimits = { addr = 0x801F0488, type = "u8", size = 0x10, source = "count at which BMagic_BlizzardShardGrow stops growing the shard, indexed by the effect variant" }
-g_BMagicBlizzardShardDelays = { addr = 0x801F0498, type = "u8", size = 0x10, source = "Per-index byte of the magic096 effect: the start count its queued handler takes. Size: the gap to the next row, an upper bound." }
+g_BMagicBlizzardShardDelays = { addr = 0x801F0498, type = "u8", size = 0x10, source = "One delay for each of the 16 shards spawned in blizzard.c." }
 g_BMagicEffectModeHandlers = { addr = 0x801F04A8, type = "Callback", size = 0x4, source = "Handlers of magic096 (Blizzard), run by header.mode (byte 0x01)." }

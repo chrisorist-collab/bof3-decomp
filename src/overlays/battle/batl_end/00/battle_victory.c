@@ -155,7 +155,7 @@ MATCH static void Battle_OpenLevelUpPanel(void) {
     g_Battle.level       = g_SaveData.characters[g_Battle.cursor.gene.column].level;
     g_Battle.level_shown = g_SaveData.characters[g_Battle.cursor.gene.column].level +
                            Battle_GetLevelUpGain(g_Battle.cursor.gene.column, 0);
-    sprintf((char*)g_TextVariables[1], g_BattleRewardFormat, g_Battle.level_shown);
+    TEXT_Format(g_TextVariables[1], g_BattleRewardFormat, g_Battle.level_shown);
     g_BattleEventSlots[0].payload = UI_MessageGetText(7);
     for (i = 1; i < 7; i++) {
         if (Battle_GetLevelUpGain(g_Battle.cursor.gene.column, (u8)i) != 0) {

@@ -4,7 +4,6 @@
 
 /* func_801D7240 */
 MATCH void Menu_StartCursorReset(void) {
-    EXTERN_PARTY_CURSOR_U8;
     u8 state;
     u8 pending;
 
@@ -16,6 +15,6 @@ MATCH void Menu_StartCursorReset(void) {
     state              = g_MenuPhaseSubStep;
     pending            = D_80148665;
     D_801ED648         = 0;
-    D_80148656         = pending;
+    g_PartyCursor      = pending;
     g_MenuPhaseSubStep = state + 1;
 }

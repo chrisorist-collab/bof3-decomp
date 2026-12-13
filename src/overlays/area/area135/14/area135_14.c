@@ -490,7 +490,7 @@ MATCH void Area_StartEvent12(void) {
 MATCH void Area_ShowPlatformActivated(void) {
     g_UIMessageState.request         = MSG_AREA135_PLATFORM_ACTIVATED;
     g_SaveData.scene_event.selection = g_UIMessageChoice + 1;
-    sprintf((char*)g_TextVariables[0], D_801F2C04, g_SaveData.scene_event.selection & BYTE_MASK);
+    TEXT_Format(g_TextVariables[0], D_801F2C04, g_SaveData.scene_event.selection & BYTE_MASK);
     g_PartyActors[3].script_index = g_UIMessageChoice + 4;
 }
 
@@ -1006,7 +1006,7 @@ MATCH void func_801F529C(void) {
             break;
         case 10:
             if (SYS_TestFlag(g_SaveData.scene_event_flags, 12)) {
-                sprintf((char*)g_TextVariables[0], D_801F2C04, g_SaveData.scene_event.selection);
+                TEXT_Format(g_TextVariables[0], D_801F2C04, g_SaveData.scene_event.selection);
                 UI_MessageStartArea(MSG_AREA135_PLATFORM_ACTIVATED);
             } else {
                 UI_MessageStartArea(MSG_AREA135_PLATFORM_PROGRAM_NOTICE);

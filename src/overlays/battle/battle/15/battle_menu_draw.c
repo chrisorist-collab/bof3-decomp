@@ -883,8 +883,8 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
     title_x = length * 4 - 78;
     UI_TextDraw(task->pos.vx - title_x, task->pos.vy + 7, -(task->v.items.dimmed != 0) & UI_TEXT_DIM, MENU_LABEL_LENGTH,
                 *title);
-    sprintf(g_UITextFormatBuffer, g_MenuInventoryCountFormat, Item_CountHeld(task->v.items.group) & BYTE_MASK,
-            task->v.items.group != ITEM_CATEGORY_VITAL ? INV_SLOTS_PER_CATEGORY : INV_VITAL_ITEM_SLOTS);
+    TEXT_Format(g_UITextFormatBuffer, g_MenuInventoryCountFormat, Item_CountHeld(task->v.items.group) & BYTE_MASK,
+                task->v.items.group != ITEM_CATEGORY_VITAL ? INV_SLOTS_PER_CATEGORY : INV_VITAL_ITEM_SLOTS);
     UI_TextDrawGlyphString(task->pos.vx + 85, task->pos.vy + 122, -(task->v.items.dimmed != 0) & UI_TEXT_DIM,
                            g_UITextFormatBuffer);
 
@@ -1087,13 +1087,13 @@ MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, sptr pat
     }
 
     Char_RebuildStats(chr);
-    sprintf(g_UITextFormatBuffer, g_BattleFormatValue, stats->power);
+    TEXT_Format(g_UITextFormatBuffer, g_BattleFormatValue, stats->power);
     UI_TextDrawGlyphString((s16)(left + 0x31), (s16)(top + 0x1C), UI_TEXT_NORMAL, g_UITextFormatBuffer);
-    sprintf(g_UITextFormatBuffer, g_BattleFormatValue, stats->defense);
+    TEXT_Format(g_UITextFormatBuffer, g_BattleFormatValue, stats->defense);
     UI_TextDrawGlyphString((s16)(left + 0x31), (s16)(top + 0x29), UI_TEXT_NORMAL, g_UITextFormatBuffer);
-    sprintf(g_UITextFormatBuffer, g_BattleFormatValue, stats->intelligence);
+    TEXT_Format(g_UITextFormatBuffer, g_BattleFormatValue, stats->intelligence);
     UI_TextDrawGlyphString((s16)(left + 0x31), (s16)(top + 0x36), UI_TEXT_NORMAL, g_UITextFormatBuffer);
-    sprintf(g_UITextFormatBuffer, g_BattleFormatValue, stats->agility);
+    TEXT_Format(g_UITextFormatBuffer, g_BattleFormatValue, stats->agility);
     UI_TextDrawGlyphString((s16)(left + 0x31), (s16)(top + 0x43), UI_TEXT_NORMAL, g_UITextFormatBuffer);
 
     if ((hide_changes & 1) == 0) {
@@ -1109,7 +1109,7 @@ MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, sptr pat
             GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
             Menu_DrawPanelIcon((u16)(left + 0x51), (u16)(top + (i * 13 + 0x1A) + 2), icon, 0x1C,
                                GetClut(0, STAGE_PALETTE_Y), GFX_COLOR_NEUTRAL);
-            sprintf(g_UITextFormatBuffer, g_BattleFormatValue, compare.values[i]);
+            TEXT_Format(g_UITextFormatBuffer, g_BattleFormatValue, compare.values[i]);
             UI_TextDrawGlyphString((s16)(left + 0x59), (s16)(top + (i * 13 + 0x1A) + 2), compare.flags[i],
                                    g_UITextFormatBuffer);
         }
@@ -1258,7 +1258,7 @@ MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
     length  = Game_ReadCommand(*title);
     title_x = length * 4 - 78;
     UI_TextDraw(task->pos.vx - title_x, task->pos.vy + 7, UI_TEXT_NORMAL, MENU_LABEL_LENGTH, *title);
-    sprintf(g_UITextFormatBuffer, g_MenuInventoryCountFormat, choices, INV_SLOTS_PER_CATEGORY);
+    TEXT_Format(g_UITextFormatBuffer, g_MenuInventoryCountFormat, choices, INV_SLOTS_PER_CATEGORY);
     UI_TextDrawGlyphString(task->pos.vx + 85, task->pos.vy + 122, UI_TEXT_NORMAL, g_UITextFormatBuffer);
 
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, s_BattleAbilityLine1Run, UI_SPRITE_ALT_PAGE);

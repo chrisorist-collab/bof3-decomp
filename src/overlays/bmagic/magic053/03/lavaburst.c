@@ -208,7 +208,7 @@ MATCH void BMagic_LavaburstChildQuake(void) {
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
-        g_AreaCameraAngle.vx = -0x2AAU;
+        g_AreaCameraAngle.vx = -0x2AA;
         SELF(PartyMember)->header.step += 1;
     }
 }

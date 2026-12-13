@@ -18,4 +18,4 @@ Area_ClaimSlotType4AtMember2 = { addr = 0x801F3330, type = "func", source = "cla
 Area_RhapalaGiveGuildBadge = { addr = 0x801F33B0, type = "func", source = "area094 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_ClaimPartySlot0Type4 = { addr = 0x801F33E0, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_InitFromLastArea = { addr = 0x801F3460, type = "func", source = "entry init that patches the map when coming from area 0x79" }
-g_AreaAnswerMessages = { addr = 0x801F533C, type = "u16", size = 0x39, source = "message id chosen by the answer in Area_AnswerPickMessage Size: the gap to the next row, an upper bound." }
+g_AreaAnswerMessages = { addr = 0x801F533C, type = "u16", size = 0xC, source = "6 message IDs indexed by the choice before the Rhapala message table." }

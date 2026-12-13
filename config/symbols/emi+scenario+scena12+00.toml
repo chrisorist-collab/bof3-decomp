@@ -88,7 +88,7 @@ Scene_RemoveMomo = { addr = 0x801FD128, type = "func", source = "Removes charact
 Scene_RemoveAdultNina = { addr = 0x801FD150, type = "func", source = "Removes character 8 (CHAR_ID_NINA_ADULT) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 g_SceneEntityDispatch = { addr = 0x801FD178, type = "Callback", size = 0xC, source = "scenario entity dispatch table" }
 g_SceneActorStepHandlers = { addr = 0x801FD184, type = "Callback", size = 0xC, source = "table Scene_RunActorStep dispatches by its mode, step or sub-step index" }
-g_SceneCounterStepHandlers = { addr = 0x801FD190, type = "Callback", size = 0x8, source = "Secondary boost counter step handler table. Size: the gap to the next row, an upper bound." }
+g_SceneCounterStepHandlers = { addr = 0x801FD190, type = "Callback", size = 0x8, source = "2 callbacks from Scene_StepCounter_801F7410 through Scene_StartScript_801F7518." }
 g_SceneActorModeHandlers = { addr = 0x801FD198, type = "Callback", size = 0xC, source = "table of Scene_UpdateActorMode" }
 g_Scenario12Handlers = { addr = 0x801FD1A4, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 12: g_ScenarioHandlers[12] points at it." }
 g_SceneFrameHandlers = { addr = 0x801FD1B8, type = "Callback", size = 0xC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }

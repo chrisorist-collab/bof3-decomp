@@ -343,7 +343,7 @@ MATCH void Area_AddGridActor(void) {
     SELF(Actor)->screen_depth = rot;
     SELF(Actor)->screen_x     = (u16)sxy.vx;
     SELF(Actor)->screen_y     = (u16)sxy.vy;
-    if ((u8)g_AreaGridActorCount < 0x28) {
+    if ((u8)g_AreaGridActorCount < AREA_GRID_ACTOR_CAPACITY) {
         g_AreaGridActors[(u8)g_AreaGridActorCount] = (sptr)g_Self;
         g_AreaGridActorCount++;
         if (SELF(Actor)->header.flags & ACTOR_FLAG_SELECTION_EFFECT) {
@@ -360,7 +360,7 @@ MATCH void Area_AddActor(void) {
 
     byte  = g_AreaDrawActorCount;
     index = byte;
-    if (index < 30) {
+    if (index < AREA_DRAW_ACTOR_CAPACITY) {
         work                    = SELF(Actor);
         g_AreaDrawActorCount    = byte + 1;
         g_AreaDrawActors[index] = work;

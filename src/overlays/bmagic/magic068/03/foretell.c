@@ -161,7 +161,7 @@ MATCH void BMagic_ForetellRead(void) {
             adjust = 5;
         }
         score += adjust;
-        score += g_BMagicForetellCountBias[party_count - enemy_count];
+        score += g_BMagicForetellBiases[FORETELL_EVEN_INDEX + (party_count - enemy_count)];
         CLAMP_MIN(score, 0);
         if (score > 100) {
             score = 100;

@@ -46,4 +46,4 @@ s_BMagicMeteorStrikeSlotModeHandlers = { addr = 0x801F0C60, type = "Callback", s
 s_BMagicMeteorStrikeFragmentRiseSpeeds = { addr = 0x801F0C68, type = "s32", size = 0x10, source = "The four rise speeds (z velocity) a fragment's arc picks by its ticker." }
 s_BMagicMeteorStrikeFragmentStepHandlers = { addr = 0x801F0C78, type = "Callback", size = 0xC, source = "The steps of a fragment: launch, rise, fall." }
 s_BMagicMeteorStrikeRingStepHandlers = { addr = 0x801F0C84, type = "Callback", size = 0xC, source = "The steps of the ring: place, rise, fade." }
-g_BMagicMeteorEffects = { addr = 0x801F0C90, type = "BattleEffect", size = 0x1680, source = "Effect slot table of the magic226 effect, scanned by BMagic_AllocEffect. Size: the gap to the next row, an upper bound." }
+g_BMagicMeteorEffects = { addr = 0x801F0C90, type = "BattleEffect", size = 0x1680, source = "The meteor pool holds BATTLE_EFFECT_COUNT (48) BattleEffect records of 0x78 bytes each." }

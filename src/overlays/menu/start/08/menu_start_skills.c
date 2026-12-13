@@ -459,7 +459,6 @@ MATCH void Menu_UpdateSkillsSubStep(void) {
 }
 
 MATCH void func_801D8390(void) {
-    EXTERN_PARTY_CURSOR_U8;
     u16*           message;
     MenuPanelTask* list;
     MenuPanelTask* frame;
@@ -509,7 +508,7 @@ MATCH void func_801D8390(void) {
             list->v.abilities.ability_type = 0;
         }
     }
-    D_80148656 = list->v.abilities.member;
+    g_PartyCursor = list->v.abilities.member;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         frame         = &g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME];
@@ -533,7 +532,6 @@ MATCH void func_801D8390(void) {
 
 /* Handles the start menu command list. */
 MATCH void func_801D8680(void) {
-    EXTERN_PARTY_CURSOR_S8;
     s16*           panel;
     MenuPanelTask* task;
     u8*            rows;
@@ -582,7 +580,7 @@ MATCH void func_801D8680(void) {
             return;
         }
         next_count               = g_MenuPhaseState + 1;
-        entry                    = s_SkillOrderCursors[D_80148656][g_UIPanelTasks[16].v.abilities.ability_type];
+        entry                    = s_SkillOrderCursors[g_PartyCursor][g_UIPanelTasks[16].v.abilities.ability_type];
         g_UIPanelTasks[16].flags = 0xFF;
         g_MenuPhaseState         = next_count;
         g_UIPanelTasks[16].v.abilities.cursor = entry;
@@ -597,7 +595,6 @@ MATCH void func_801D8680(void) {
 
 /* func_801D8908 */
 MATCH void Menu_ReorderSkills(void) {
-    EXTERN_PARTY_CURSOR_S8;
     SkillOrder* rec;
     u8*         table;
     u8*         entry;
@@ -633,7 +630,7 @@ MATCH void Menu_ReorderSkills(void) {
         next                                  = value + 1;
         g_UIPanelTasks[16].v.abilities.cursor = next;
     }
-    table  = s_SkillOrderCursors[D_80148656];
+    table  = s_SkillOrderCursors[g_PartyCursor];
     entry  = table + g_UIPanelTasks[16].v.abilities.ability_type;
     *entry = g_UIPanelTasks[16].v.abilities.cursor;
     if (value != rec->cursor) {
@@ -664,7 +661,6 @@ MATCH void Menu_ReorderSkills(void) {
 }
 
 MATCH void func_801D8BA0(void) {
-    EXTERN_PARTY_CURSOR_U8;
     s32 i;
     s32 off;
     s32 cell_value;
@@ -691,7 +687,7 @@ MATCH void func_801D8BA0(void) {
         D_80148654               = 0;
         g_MenuStep.step          = MENU_START_STEP_MAIN;
         g_MenuStep.sub_step      = 0;
-        D_80148665               = D_80148656;
+        D_80148665               = g_PartyCursor;
     }
 }
 

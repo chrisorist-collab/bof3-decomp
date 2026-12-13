@@ -4,7 +4,12 @@
 /* D_801F2C00 */
 u32 g_AreaModuleId = 245;
 
-/* Header strings and their alignment bytes. */
-u8 D_801F2C04[16] = {
-    0x1D, 0x00, 0x0C, 0x00, 0x1E, 0x00, 0x0E, 0x00, 0xFF, 0xFF, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00,
+/* D_801F2C04 */
+DesertRoutes g_DesertRoutes = {
+    {
+     {29, CAMP_ENTER_DESERT},
+     {30, CAMP_RETURN_TO_MAP},
+     {0xFFFF, CAMP_STAY},
+     }
 };
+static u8 s_gap_801F2C10[4] = {0};

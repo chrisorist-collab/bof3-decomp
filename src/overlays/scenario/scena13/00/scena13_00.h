@@ -22,7 +22,7 @@ extern ScenarioHandlers   g_Scenario13Handlers;
 /* D_801FBF78 */
 extern u8                 g_SceneCampIntroSpawns[];
 /* D_801FBF98 */
-extern u8                 g_SceneCampNightSpawns[];
+extern u8                 g_SceneCampNightSpawns[32];
 /* D_801FBFB8 */
 extern SceneActorCallback g_SceneActorDispatch[];
 /* Active spawned actor slot used across Scenario 13 cutscenes. */

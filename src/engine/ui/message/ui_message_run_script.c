@@ -35,6 +35,7 @@ MATCH void UI_MessageRunScript(void) {
     u8*  next4;
     s32  idx;
     u16  timer_flags;
+    s32  opcode;
 
     loop = 1;
     chan = (u8*)&g_UIMessageState.flags;
@@ -50,7 +51,8 @@ MATCH void UI_MessageRunScript(void) {
                 CHAN_CURSOR(chan) = CHAN_RETURN(chan) + 1;
             }
         }
-        switch (*g_UIMessageState.cursor) {
+        opcode = *g_UIMessageState.cursor;
+        switch (opcode) {
             case STRING_NEWLINE:
             case STRING_NOCOLOR:
             case STRING_NOP:

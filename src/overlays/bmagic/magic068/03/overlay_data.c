@@ -1,8 +1,8 @@
 #include "magic068_03.h"
 
-u8  D_801EFC98[4] ALIGNED(4)    = {0x08, 0x04, 0x00, 0xFE};
-u8  D_801EFC9C[8] ALIGNED(4)    = {0xFC, 0xFA, 0xF8, 0xF8, 0xF6, 0xF4, 0x00, 0x00};
-u16 D_801EFCA4[6][3] ALIGNED(4) = {
+/* D_801EFC98 */
+s8  g_BMagicForetellBiases[FORETELL_BIAS_COUNT] ALIGNED(4) = {8, 4, 0, -2, -4, -6, -8, -8, -10, -12, 0, 0};
+u16 D_801EFCA4[6][3] ALIGNED(4)                            = {
     {0x00C0, 0x0040, 0x0040},
     {0x0040, 0x0040, 0x00C0},
     {0x00C0, 0x00C0, 0x0040},

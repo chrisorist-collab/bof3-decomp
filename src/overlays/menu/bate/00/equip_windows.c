@@ -171,21 +171,21 @@ MATCH static void Menu_BateDrawEquipPreview(s32 panel_x, s32 panel_y, u8 categor
         row     = i * 13 + 0x13;
         value_y = top + row;
         UI_TextDraw((s16)(panel_x + 5), value_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, D_801D8744[i]);
-        sprintf(g_UITextFormatBuffer, g_BateEquipStatFormat, current[i]);
+        TEXT_Format(g_UITextFormatBuffer, g_BateEquipStatFormat, current[i]);
         row     = i * 13 + 0x15;
         trial_y = top + row;
         UI_TextDrawGlyphString((s16)(left + 0x29), trial_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
         if ((u8)Item_CanEquip(0, (category == 1) ? EQUIP_SLOT_WEAPON : EQUIP_SLOT_ARMOR, category, item_id)) {
-            sprintf(g_UITextFormatBuffer, g_BateEquipStatFormat, g_BateEquipPreviewStats[i]);
+            TEXT_Format(g_UITextFormatBuffer, g_BateEquipStatFormat, g_BateEquipPreviewStats[i]);
             UI_TextDrawGlyphString((s16)(panel_x + 0x59), trial_y, change[i], g_UITextFormatBuffer);
         } else {
-            sprintf(g_UITextFormatBuffer, g_BateEquipUnavailable);
+            TEXT_FormatLiteral(g_UITextFormatBuffer, g_BateEquipUnavailable);
             UI_TextDrawGlyphString((s16)(panel_x + 0x59), trial_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
         }
     }
     UI_WindowDrawOutline((s16)(left + BATE_EQUIP_OUTLINE_INSET_X), (s16)(top + 0x49), 0x88, 0x52,
                          UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
-    sprintf(g_UITextFormatBuffer, g_BateUnequipped);
+    TEXT_FormatLiteral(g_UITextFormatBuffer, g_BateUnequipped);
     for (i = 0, icon_y = top + 0x51; i < EQUIP_SLOT_COUNT; i++) {
         UI_IconDraw((u16)(left + 6), (u16)(icon_y + i * 13), D_801D8754[i], 0);
         if (i != EQUIP_SLOT_WEAPON && i != EQUIP_SLOT_ARMOR) {
@@ -448,11 +448,11 @@ MATCH static void func_801D2304(s32 x, s32 y) {
                     UI_MessageGetText(MSG_SYSTEM_SUCCESSFUL_BLOCKS + row_id));
         UI_TextDraw((s16)(left + BATE_RESULTS_GAIN_X), (s16)(top + label_y), UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                     UI_MessageGetText(MSG_SYSTEM_DEFENSE + row_id));
-        sprintf(g_UITextFormatBuffer, g_BateTrainingTallyFormat, g_BateTrainingShown[i]);
+        TEXT_Format(g_UITextFormatBuffer, g_BateTrainingTallyFormat, g_BateTrainingShown[i]);
         value_offset = line + BATE_RESULTS_NUMBER_Y;
         value_y      = top + value_offset;
         UI_TextDrawASCII((s16)(left + BATE_RESULTS_NUMBER_X), value_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
-        sprintf(g_UITextFormatBuffer, g_BateTrainingGainFormat, g_BateTrainingShown[i + BATE_RESULTS_ROW_COUNT]);
+        TEXT_Format(g_UITextFormatBuffer, g_BateTrainingGainFormat, g_BateTrainingShown[i + BATE_RESULTS_ROW_COUNT]);
         UI_TextDrawASCII((s16)(left + BATE_RESULTS_GAIN_X), value_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
         Menu_BateDrawTick((s16)(left + BATE_RESULTS_GAIN_X), value_y);
         i += 1;

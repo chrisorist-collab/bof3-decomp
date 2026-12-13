@@ -67,9 +67,9 @@ MATCH void BMagic_ElementalStrikeTint(void) {
 
     if (SELF(PartyMember)->param.timer < 2) {
         BMAGIC_SELECT_TARGET_BATTLER();
-        SELF(PartyMember)->tint.rgb.r = D_801EFE10[SELF(PartyMember)->pick.variant * 3];
-        SELF(PartyMember)->tint.rgb.g = g_BMagicElementalStrikeTintG[SELF(PartyMember)->pick.variant * 3];
-        SELF(PartyMember)->tint.rgb.b = g_BMagicElementalStrikeTintB[SELF(PartyMember)->pick.variant * 3];
+        SELF(PartyMember)->tint.rgb.r = g_BMagicElementalStrikeTints[SELF(PartyMember)->pick.variant].r;
+        SELF(PartyMember)->tint.rgb.g = g_BMagicElementalStrikeTints[SELF(PartyMember)->pick.variant].g;
+        SELF(PartyMember)->tint.rgb.b = g_BMagicElementalStrikeTints[SELF(PartyMember)->pick.variant].b;
         GFX_PaletteFreeFadeTarget(battler);
         SELF(PartyMember)->timer =
             GFX_PaletteAllocFade(battler, (s8)SELF(PartyMember)->tint.rgb.r, (s8)SELF(PartyMember)->tint.rgb.g,

@@ -12,7 +12,7 @@ FAKE_ALIAS_DECL(u8 D_80146867);
 
 /* D_801FD178 */
 /* D_801FD190 */
-extern Callback g_SceneCounterStepHandlers[];
+extern Callback g_SceneCounterStepHandlers[2];
 /* D_801FD1EC */
 
 /* D_801F6C04 */

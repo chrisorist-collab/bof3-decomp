@@ -103,6 +103,8 @@ FAKE_ALIAS_DECL(volatile u8 D_80148627);
 extern u8 g_ConfigSelect[2];
 /* D_80148656 */
 extern u8 g_InoculationState[8];
+/* The signed party selection shares the first inoculation byte. */
+FAKE_ALIAS_DECL(s8 g_PartyCursor);
 FAKE_ALIAS_DECL(s8 D_80148658);
 FAKE_ALIAS_DECL(s8 D_8014865B);
 extern u8         D_80148698;
@@ -172,6 +174,7 @@ extern u8              D_8014933C;
 extern u8              g_AreaHeightOffsetEnabled;
 extern AreaLoad* const g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
 extern const u8        g_UIIconClutColumns[0x18];
+/* Constant storage. A const-qualified import lets GCC 2.7.2 merge retail slot loads. */
 /* D_80181B10 */
 extern PORT(const) u8 g_CharSlot[12];
 /* D_80181B88 */

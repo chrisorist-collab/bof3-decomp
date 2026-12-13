@@ -7,10 +7,11 @@
 #include "overlays/area/worlds/world03.h"
 
 /* The request value tables indexed by the selection byte. */
-extern u16 D_801F3804[];
+extern u16 g_WaterJugMessages[2];
 
 void Area_AnswerPickStep(void);
 void UI_MessageAnswerSetFromAnswerMessages(void);
-void func_801F2C38(void);
+/* func_801F2C38 */
+void Area_RefillWaterJugs(void);
 
 #endif

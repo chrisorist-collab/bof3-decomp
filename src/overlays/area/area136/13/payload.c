@@ -407,7 +407,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[4],
                        func_801F33BC};
 
-u8 D_801F43F8[4] = {255, 255, 11, 0};
+/* D_801F43F8 */
+u16 g_AreaAnswerScriptMessages[2] = {0xFFFF, 11};
 
 u16 D_801F43FC[2] = {65535, 11};
 

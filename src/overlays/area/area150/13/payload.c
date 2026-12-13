@@ -154,7 +154,7 @@ u8* g_AreaScripts14[25] = {
     g_AreaScript14_15, g_AreaScript14_16, g_AreaScript14_17, g_AreaScript14_18, g_AreaScript14_19,
     g_AreaScript14_20, g_AreaScript14_21, g_AreaScript14_22, g_AreaScript14_23, g_AreaScript14_24};
 
-Callback g_AreaSteps[3] = {func_801F2C38, UI_MessageAnswerSetFromAnswerMessages, Area_AnswerPickStep};
+Callback g_AreaSteps[3] = {Area_RefillWaterJugs, UI_MessageAnswerSetFromAnswerMessages, Area_AnswerPickStep};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
@@ -177,4 +177,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        NULL};
 
-u16 D_801F3804[5] = {39, 40, 42, 43, 44};
+/* D_801F3804 */
+u16 g_WaterJugMessages[2] = {39, 40};
+
+/* D_801F3808 */
+u16 g_AreaAnswerMessages[3] = {42, 43, 44};

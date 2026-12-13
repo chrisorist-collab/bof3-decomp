@@ -45,8 +45,7 @@ ASSERT_SIZE(AreaSparkSlot, 0x60);
 /* D_80146954 declared in sys/actor.h. */
 extern Callback       D_801F3DAC[];
 extern CVECTOR        D_801F3DC4[];
-/* D_801F4494 */
-extern u16            g_AreaAnswerScriptMessages[];
+extern u16            g_AreaAnswerScriptMessages[2];
 extern u16            D_801F4498[];
 extern u16            D_801F449C[];
 extern AreaRing*      D_801F44A0;

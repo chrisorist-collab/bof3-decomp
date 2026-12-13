@@ -6,4 +6,4 @@ Area_SpawnEffectAtActor = { addr = 0x801F2C94, type = "func", source = "Spawns e
 Area_ContestSubCameraOffsetY15 = { addr = 0x801F2D14, type = "func", source = "area081 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_ContestAddCameraOffsetY15 = { addr = 0x801F2D3C, type = "func", source = "area081 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_ResetCameraOffsetY = { addr = 0x801F2D64, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
-g_AreaAnswerScriptMessages = { addr = 0x801F37FC, type = "u16", size = 0x4, source = "message id chosen by the answer in Area_AnswerPickMessageScript Size: the gap to the next row, an upper bound." }
+g_AreaAnswerScriptMessages = { addr = 0x801F37FC, type = "u16", size = 0x4, source = "2 message IDs indexed by the choice before the end of the image." }

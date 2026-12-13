@@ -845,7 +845,8 @@ Callback g_AreaAreaScripts[9] = {Area_ClaimPartySlot1Type4,   Area_ClaimPartySlo
                                  Area_UpdateSubStep_801F3C2C, Area_ClaimPartySlot1Type1, Area_ClaimPartySlot2Type1,
                                  Area_DoNothing_801F3E40,     Area_ClaimPartySlot1Type3, Area_ClaimPartySlot2Type3};
 
-u8 D_801F4D64[8] = {39, 0, 255, 255, 255, 255, 49, 0};
+/* D_801F4D64 */
+u16 g_AreaAnswerScriptMessages[4] = {39, 0xFFFF, 0xFFFF, 49};
 
 Callback g_AreaSteps[7] = {Area_AnswerPickMessageScript,      Area_AnswerPickMessageScript_801F386C,
                            Area_AnswerMasterApprentice,       Area_AnswerMasterSubStep3,

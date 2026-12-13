@@ -7,7 +7,6 @@
 /* Draws the ten-row ability list panel. */
 /* func_801E0354 */
 MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
-    EXTERN_PARTY_CURSOR_U8;
     u8* text;
     u8* entry;
     s32 disabled;
@@ -24,7 +23,7 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
     y    = task->pos.vy;
     for (n = 0; n < 10; n++, y += 13, text++) {
         if (*text != 0) {
-            disabled = (u8)Char_CanUseAbility(task->v.abilities.type, D_80148656, *text) == 0;
+            disabled = (u8)Char_CanUseAbility(task->v.abilities.type, (u8)g_PartyCursor, *text) == 0;
             color    = -disabled & 0x7;
             if (n == task->flags) {
                 color = 2;
@@ -32,7 +31,7 @@ MATCH void Menu_DrawAbilitiesPanel(MenuPanelTask* task) {
             level = Char_AbilityGetElement(*text);
             entry = (u8*)&g_Abilities[*text];
             ability =
-                Char_AbilityGetCost(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_80148656]], *text, 0);
+                Char_AbilityGetCost(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_PartyCursor]], *text, 0);
             if (n == task->flags || n == task->v.abilities.cursor) {
                 if ((u8)color != 7) {
                     UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, entry, ability,

@@ -57,9 +57,9 @@ extern u8       g_SampleEncounters[];
 extern u8       g_MyriaActorSpawns[];
 
 /* D_801FE6C8 */
-extern u8      g_MyriaPartySpawns[];
+extern u8      g_MyriaPartySpawns[32];
 /* D_801FE6E8 */
-extern s8      g_SceneShakeOffsets[];
+extern s8      g_SceneShakeOffsets[4];
 /* D_801FE71C */
 extern u8      g_CampCharacterIds[];
 /* The scene band's velocity. */

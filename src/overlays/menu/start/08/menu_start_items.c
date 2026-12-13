@@ -139,7 +139,6 @@ MATCH void Menu_ItemsChooseCommand(void) {
 
 /* func_801D3174 */
 MATCH void Menu_ItemsChooseItem(void) {
-    EXTERN_PARTY_CURSOR_U8;
     u8* base;
     u8  mode;
     u8* step;
@@ -271,7 +270,7 @@ MATCH void Menu_ItemsChooseItem(void) {
                         }
                     } else {
                         saved                                          = base[0xC];
-                        D_80148656                                     = 0;
+                        g_PartyCursor                                  = 0;
                         g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 0;
                         counter                                        = g_MenuStep.sub_step + 4;
                         goto commit;
@@ -589,7 +588,6 @@ MATCH void Menu_ItemsConfirmDiscard(void) {
 
 /* func_801D42F0 */
 MATCH void Menu_ItemsChooseTarget(void) {
-    EXTERN_PARTY_CURSOR_S8;
     u8* items;
     u8* counts;
     s8* sel;
@@ -606,7 +604,7 @@ MATCH void Menu_ItemsChooseTarget(void) {
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x19;
     g_UIPanelTasks[19].active                                 = 1;
     g_UIPanelTasks[19].pos.vx                                 = 0xB6;
-    sel                                                       = &D_80148656;
+    sel                                                       = &g_PartyCursor;
     g_UIPanelTasks[19].pos.vy                                 = *sel * 0x36 + 0x3E;
     count                                                     = Party_CountOrder(PARTY_ORDER_FIELD);
     input = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown));
@@ -622,7 +620,7 @@ MATCH void Menu_ItemsChooseTarget(void) {
             *sel = 0;
         }
     }
-    current = &D_80148656;
+    current = &g_PartyCursor;
     if ((s8)old != *current) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
@@ -1005,7 +1003,6 @@ MATCH void Menu_ItemSortAccessoriesByIcon(void) {
 /* Bubble-sorts the panel group's entries so items usable by the acting party member come first. */
 /* func_801D5114 */
 MATCH void Menu_ItemSortEquippableFirst(void) {
-    EXTERN_PARTY_CURSOR_S8;
     u8  type;
     u8  mask;
     u8  i;
@@ -1015,7 +1012,7 @@ MATCH void Menu_ItemSortEquippableFirst(void) {
 
     Menu_ItemSortPack();
     type = D_80148504.group;
-    mask = 1 << g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148656]];
+    mask = 1 << g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_PartyCursor]];
     for (i = 0; i < INV_SLOTS_PER_CATEGORY - 1; i++) {
         left  = g_ItemCategoryIds[type];
         right = g_ItemCategoryCounts[type];
@@ -1436,7 +1433,6 @@ MATCH void func_801D5E90(void) {
 }
 
 MATCH void func_801D62AC(void) {
-    EXTERN_PARTY_CURSOR_U8;
     s32 i;
     s32 off;
     s32 cell_value;
@@ -1463,7 +1459,7 @@ MATCH void func_801D62AC(void) {
         D_80148654               = 0;
         g_MenuStep.step          = MENU_START_STEP_MAIN;
         g_MenuStep.sub_step      = 0;
-        D_80148663               = D_80148656;
+        D_80148663               = g_PartyCursor;
     }
 }
 

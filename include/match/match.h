@@ -64,11 +64,6 @@
 /* Parameter list omitted in matching builds so GCC 2.7.2 passes narrow arguments unnarrowed. */
 #define FAKE_OMIT_PROTO(params)                     ()
 
-/* Block-scope view of a global whose retail callers redeclare it with conflicting signedness. */
-#define FAKE_EXTERN_VIEW_DECL(type, sym, view_tag)  typedef type view_tag
-#define FAKE_EXTERN_VIEW(type, sym, view_tag)       extern type sym
-#define FAKE_VIEW_REF(sym, view_tag)                sym
-
 /* Call a function with an extra argument in matching builds to pin a register before the call. */
 #define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg) (((ret (*)(arg_type))(void*)(fn))(arg))
 #define FAKE_CALL_WITH_EXTRA(fn, extra, args...)    FAKE_NO_PROTO(fn)(args, (extra))
@@ -87,15 +82,9 @@
 #define FAKE_CLOBBER(reg)
 #define FAKE_ORDER_FENCE() ((void)0)
 #define FAKE(x)
-#define PORT(x)                 x
+#define PORT(x)                                     x
 
-#define FAKE_OMIT_PROTO(params) params
-
-#define FAKE_EXTERN_VIEW_DECL(type, sym, view_tag) \
-    extern type  sym;                              \
-    typedef type view_tag
-#define FAKE_EXTERN_VIEW(type, sym, view_tag)       typedef type view_tag
-#define FAKE_VIEW_REF(sym, view_tag)                (*(view_tag*)&(sym))
+#define FAKE_OMIT_PROTO(params)                     params
 
 #define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg) ((void)(arg), (fn)())
 #if PSX_ABI

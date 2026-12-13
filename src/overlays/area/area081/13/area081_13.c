@@ -320,4 +320,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u8 D_801F37FC[4] = {50, 0, 33, 0};
+/* D_801F37FC */
+u16 g_AreaAnswerScriptMessages[2] = {50, 33};

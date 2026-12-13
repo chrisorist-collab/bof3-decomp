@@ -78,7 +78,7 @@ extern BMagicSkillStrikeTwoBlowsStepHandlers   g_BMagicSkillStrikeTwoBlowsStepHa
 /* D_801EECC8 */
 extern BMagicSkillStrikeThreeBlowsStepHandlers g_BMagicSkillStrikeComboStepHandlers;
 /* D_801F1C04 */
-extern Offset2                                 g_BMagicSkillStrikeDashOffsets[];
+extern Offset2                                 g_BMagicSkillStrikeDashOffsets[3];
 /* func_800AED5C */
 u8                                             Battle_TryStatChange(s32 stat_index, u32 battler_index);
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */

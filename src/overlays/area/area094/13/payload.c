@@ -602,7 +602,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        Area_InitFromLastArea};
 
-u8 D_801F533C[12] = {35, 0, 36, 0, 37, 0, 38, 0, 39, 0, 40, 0};
+/* D_801F533C */
+u16 g_AreaAnswerMessages[6] = {35, 36, 37, 38, 39, 40};
 
 u16 D_801F5348[6] = {44, 45, 46, 47, 48, 49};
 

@@ -335,7 +335,7 @@ extern Callback                      g_BattleEscapeScrollModeHandlers[3];
 /* D_800B44F0 */
 extern u8                            g_BattleEscapeThresholds[];
 /* D_800B44F8 */
-extern u8                            g_BattleAbilityEffectIds[];
+extern u8                            g_BattleAbilityEffectIds[232];
 /* D_800B46E4 */
 /* D_800B470C */
 extern u8*                           g_BattleCategoryEffectIds[4];

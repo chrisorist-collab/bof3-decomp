@@ -6,7 +6,6 @@
 
 #include "overlays/area/worlds/world02.h"
 
-/* D_801F37FC */
-extern u16 g_AreaAnswerScriptMessages[];
+extern u16 g_AreaAnswerScriptMessages[2];
 
 #endif

@@ -7,7 +7,7 @@
 #include "overlays/battle/battle/15/battle_15.h"
 
 /* D_801EEC04 */
-extern Callback g_BMagicOverlayModeHandlers[];
+extern Callback g_BMagicOverlayModeHandlers[7];
 
 /* The red, green and blue weight of each of the six bands, one table per effect index (byte 0x04). */
 /* D_801EFFE0 */

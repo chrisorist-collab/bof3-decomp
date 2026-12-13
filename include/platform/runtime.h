@@ -14,6 +14,9 @@
 #else
 #define TEXT_Format(dest, fmt, ...) sprintf((char*)(dest), (char*)(fmt), __VA_ARGS__)
 #endif
-#define TEXT_FormatLiteral(dest, fmt) sprintf((char*)(dest), (char*)(fmt))
+#define TEXT_FormatLiteral(dest, fmt)     sprintf((char*)(dest), (char*)(fmt))
+
+/* PsyQ declares both read-only arguments as char pointers. */
+#define TEXT_CompareN(left, right, count) strncmp((char*)(left), (char*)(right), (count))
 
 #endif

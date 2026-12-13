@@ -48,7 +48,7 @@ Area_LighthouseGlowWait = { addr = 0x801F56C4, type = "func", source = "Waits fo
 Area_LighthouseGlowBrighten = { addr = 0x801F5710, type = "func", source = "Brightens the glow palette rows with the timer; port routine as evidence" }
 Area_LighthouseGlowCycle = { addr = 0x801F57BC, type = "func", source = "Cycles the glow palette rows every fourth frame; port routine as evidence" }
 Area_StartGeneFoundEvent = { addr = 0x801F599C, type = "func", source = "Scene_StartEvent(44) is SCENE_EVENT_GENE_FOUND" }
-UI_MessageAnswerSetFromAnswerMessages = { addr = 0x801F59DC, type = "func", source = "Stores the message id the answer table D_801F6B1C holds for the menu choice g_UIMessageChoice in g_UIMessageRequest." }
+UI_MessageAnswerSetFromAnswerMessages = { addr = 0x801F59DC, type = "func", source = "Stores the message id the answer table g_AreaAnswerMessages holds for the menu choice g_UIMessageChoice in g_UIMessageRequest." }
 Area_AnswerPickScript = { addr = 0x801F5A08, type = "func", source = "choice selects the script variable value" }
 Area_LighthouseEnableSceneMode = { addr = 0x801F5A58, type = "func", source = "area077 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_LighthouseDisableSceneMode = { addr = 0x801F5A84, type = "func", source = "area077 routine; role read from the body, the PC port routine at the same address agrees" }
@@ -71,4 +71,4 @@ Area_LighthouseInitActor4A = { addr = 0x801F6084, type = "func", source = "area0
 Area_LighthouseInitActor4C = { addr = 0x801F60A4, type = "func", source = "area077 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_SetSceneMode2 = { addr = 0x801F61DC, type = "func", source = "Sets g_AreaSceneMode to 2." }
 Area_ActorInitSlot = { addr = 0x801F61F0, type = "func", source = "finds a free actor slot and sets its flags and type (called by func_801F6084 and func_801F60A4)" }
-g_AreaAnswerMessages = { addr = 0x801F6B1C, type = "u16", size = 0x5C, source = "message id chosen by the answer in UI_MessageAnswerSetFromAnswerMessages Size: the gap to the next row, an upper bound." }
+g_AreaAnswerMessages = { addr = 0x801F6B1C, type = "u16", size = 0xC, source = "6 message IDs indexed by the choice before party actor records." }

@@ -69,7 +69,7 @@ MATCH s32 Menu_ScanSaveCards(void) {
             total   = 0;
             /* Each 0x18-byte save row holds a name and its packed count word at 0x14. */
             for (i = 0; i < count; i++) {
-                if (strncmp((char*)(g_SaveCardDirectory + i * 0x18), g_SaveFileNameFormat, 0x10) == 0) {
+                if (TEXT_CompareN(g_SaveCardDirectory + i * 0x18, g_SaveFileNameFormat, 0x10) == 0) {
                     matched += 1;
                 }
                 count_word = (u32*)((u8*)&D_8018E9A4 + i * 0x18);

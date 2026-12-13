@@ -1,14 +1,7 @@
 /* The inventory panel of the camp, battle-camp, master and shop menus. */
-/* needs: type: D_80148656 is read signed here and unsigned by its other readers. */
-#ifndef EXTERN_PARTY_CURSOR_U8
-extern u8 D_80148656;
-#endif
 
 /* func_801D6C54 (bate), func_801D7BFC (shisu), func_801DC6FC (shop), func_801DFBF4 (start/08) */
 MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
-#ifdef EXTERN_PARTY_CURSOR_U8
-    EXTERN_PARTY_CURSOR_U8;
-#endif
     u8   scroll_y;
     u8   scroll_rows;
     u8   item;
@@ -41,7 +34,7 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
             unusable = false;
             if (task->v.items.dimmed != 0 ||
                 (Item_PassesTest(task->v.items.type,
-                                 g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_80148656]],
+                                 g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_PartyCursor]],
                                  task->v.items.group, item) &
                  BYTE_MASK) == 0) {
                 unusable = true;
@@ -86,8 +79,8 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
     title_x = length * 4 - 78;
     UI_TextDraw(task->pos.vx - title_x, task->pos.vy + 7, -(task->v.items.dimmed != 0) & UI_TEXT_DIM, MENU_LABEL_LENGTH,
                 *title);
-    sprintf(g_UITextFormatBuffer, g_MenuInventoryCountFormat, Item_CountHeld(task->v.items.group) & BYTE_MASK,
-            task->v.items.group != ITEM_CATEGORY_VITAL ? INV_SLOTS_PER_CATEGORY : INV_VITAL_ITEM_SLOTS);
+    TEXT_Format(g_UITextFormatBuffer, g_MenuInventoryCountFormat, Item_CountHeld(task->v.items.group) & BYTE_MASK,
+                task->v.items.group != ITEM_CATEGORY_VITAL ? INV_SLOTS_PER_CATEGORY : INV_VITAL_ITEM_SLOTS);
     UI_TextDrawGlyphString(task->pos.vx + 85, task->pos.vy + 146, -(task->v.items.dimmed != 0) & UI_TEXT_DIM,
                            g_UITextFormatBuffer);
 

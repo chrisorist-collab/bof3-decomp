@@ -27,7 +27,7 @@ BMagic_SiroccoBurst = { addr = 0x801F020C, type = "func", source = "Sirocco effe
 BMagic_SiroccoBurstDelay = { addr = 0x801F02F4, type = "func", source = "Sirocco effect routine: burst delay. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SiroccoBurstDrop = { addr = 0x801F034C, type = "func", source = "Draws and drops a Sirocco flame sphere until its timer expires." }
 BMagic_SiroccoDrawSphere = { addr = 0x801F03C4, type = "func", source = "Sirocco effect routine: draw sphere. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicSiroccoTargetOffsets = { addr = 0x801F08A8, type = "Offset2", size = 0x40, source = "Spread XZ offsets for Sirocco wind funnels. Size: the gap to the next row, an upper bound." }
+g_BMagicSiroccoTargetOffsets = { addr = 0x801F08A8, type = "Offset2", size = 0x40, source = "Eight Offset2 pairs used by both Sirocco target loops." }
 g_BMagicEffectModeHandlers = { addr = 0x801F08E8, type = "Callback", size = 0x8, source = "Handlers of magic104 (Sirocco), run by header.mode (byte 0x01)." }
 s_BMagicSiroccoWhirlStepHandlers = { addr = 0x801F08F0, type = "Callback", size = 0x10, source = "table BMagic_SiroccoWhirl dispatches by its mode, step or sub-step index" }
 s_BMagicSiroccoBurstStepHandlers = { addr = 0x801F0900, type = "Callback", size = 0x8, source = "table BMagic_SiroccoBurst dispatches by its mode, step or sub-step index" }

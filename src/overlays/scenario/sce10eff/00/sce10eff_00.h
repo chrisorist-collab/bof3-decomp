@@ -66,11 +66,11 @@ ASSERT_SIZE(SceneBandEffect, 0x40);
 /* D_801D2708 */
 extern Callback         g_SceneBandEffectStates[SCN_EFFECT_STATE_STEP_COUNT];
 /* D_801D2714 */
-extern Callback         g_SceneBandPart0Steps[];
+extern Callback         g_SceneBandPart0Steps[4];
 /* D_801D2724 */
-extern Callback         g_SceneBandPart1Steps[];
+extern Callback         g_SceneBandPart1Steps[4];
 /* D_801D2734 */
-extern Callback         g_SceneBandPart2Steps[];
+extern Callback         g_SceneBandPart2Steps[4];
 /* D_801D2744 */
 extern SceneBandEffect* g_SceneBandParent;
 

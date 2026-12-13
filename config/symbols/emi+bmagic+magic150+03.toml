@@ -2,7 +2,7 @@
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
 Effect_Reset = { addr = 0x801E5988, type = "func", alias = true, source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BMagicModule = { addr = 0x801EEC00, type = "EMIModuleId", size = 0x4, source = "the module header every battle magic image starts with (steps, read by BMagic_DispatchMode)" }
-g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, type = "Callback", size = 0x1C, source = "Overlay top-level mode handler table immediately following g_BMagicModule. Size: the gap to the next row, an upper bound." }
+g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, type = "Callback", size = 0x1C, source = "7 callbacks from BMagic_EyeBeamStart through Effect_StartPlaying." }
 BMagic_UpdateBattlerMode = { addr = 0x801EEC20, type = "func", source = "Runs the handler that the battler's mode byte selects from the module head's seven-handler table." }
 BMagic_EyeBeamStart = { addr = 0x801EECA4, type = "func", source = "EyeBeam effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_EyeBeamCharge = { addr = 0x801EED60, type = "func", source = "EyeBeam effect routine: charge. Role read from the body, with the port's routine at the same address as evidence." }

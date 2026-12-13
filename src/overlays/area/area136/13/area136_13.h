@@ -11,8 +11,7 @@
 /* The request value blob the selection handlers index. */
 extern u8  D_801F3424[];
 /* The request value tables indexed by the selection byte. */
-/* D_801F43F8 */
-extern u16 g_AreaAnswerScriptMessages[];
+extern u16 g_AreaAnswerScriptMessages[2];
 
 extern u16 D_801F43FC[];
 extern u8  D_801F4400[];

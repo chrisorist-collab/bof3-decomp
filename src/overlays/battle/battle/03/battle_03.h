@@ -315,7 +315,7 @@ extern s8               D_801EB0B1[];
 extern u8               s_BattlePanelYOffsets[];
 /* D_801EB120 */
 extern Callback         g_BattlePartyModeHandlers[];
-extern Callback         g_BattlePartyMode3StepHandlers[];
+extern Callback         g_BattlePartyMode3StepHandlers[2];
 /* D_801EB15C */
 extern Callback         g_BattlePartyCharacterStepHandlers[]; /* Local-state dispatch tables in high RAM. */
 /* D_801EB188 */

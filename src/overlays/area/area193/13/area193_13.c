@@ -4,8 +4,9 @@
 /* func_801F2C70 */
 #include "overlays/area/shared/UI_MessageAnswerSetFromAnswerMessages.inc.c"
 
-MATCH void func_801F2C9C(void) {
-    g_UIMessageState.request = D_801F3A08[g_UIMessageChoice];
+/* func_801F2C9C */
+MATCH void Area_StartCampScript(void) {
+    g_UIMessageState.request = g_CampScriptMessages[g_UIMessageChoice];
     if (g_UIMessageChoice == 1) {
         Game_SetScriptActive();
         g_ScenarioState.step     = 1;
@@ -15,9 +16,10 @@ MATCH void func_801F2C9C(void) {
 
 /* func_801F2CFC */
 MATCH static void Area_RefillWaterJugs(void) {
-    g_UIMessageState.request = D_801F3A10[g_UIMessageChoice];
+    g_UIMessageState.request = g_WaterJugMessages[g_UIMessageChoice];
     if (g_UIMessageChoice == 1) {
-        Item_Add(ITEM_CATEGORY_ITEM, ITEM_WATER_JUG, 16 - (u16)Item_Count(ITEM_CATEGORY_ITEM, ITEM_WATER_JUG, 0), 0);
+        Item_Add(ITEM_CATEGORY_ITEM, ITEM_WATER_JUG,
+                 WATER_JUG_CAPACITY - (u16)Item_Count(ITEM_CATEGORY_ITEM, ITEM_WATER_JUG, 0), 0);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     }
 }
@@ -27,20 +29,20 @@ MATCH static void Area_AnswerPickRecordPair_801F2D70(void) {
     AREA_ANSWER_PICK_RECORD_PAIR(D_801F3A18, D_801F3A19);
 }
 
-MATCH static void func_801F2DC8(void) {
-    struct MessageSelections {
-        Vec2U16 pair[3];
-    } table;
+/* func_801F2DC8 */
+MATCH static void Area_SelectDesertRoute(void) {
+    DesertRoutes table;
 
     s32 selection;
 
     selection                   = g_UIMessageChoice;
-    table                       = *(struct MessageSelections*)D_801F2C04;
+    table                       = g_DesertRoutes;
     g_UIMessageState.request    = table.pair[selection].x;
     g_SaveData.scene_event.step = table.pair[selection].y;
 }
 
-MATCH static void func_801F2E38(void) {
+/* func_801F2E38 */
+MATCH static void Area_CheckAdultRyu(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if (g_Game.members[0].chr.character_id == CHAR_ID_RYU_ADULT) {
         Game_SetScriptActive();
@@ -48,15 +50,16 @@ MATCH static void func_801F2E38(void) {
     }
 }
 
-MATCH void func_801F2EA0(void) {
+/* func_801F2EA0 */
+MATCH void Area_RunDesertCampEvent(void) {
     switch (g_SaveData.scene_event.step) {
-        case 0:
+        case CAMP_IDLE:
             break;
-        case 10:
+        case CAMP_ASK_LEAVE:
             MESSAGE_START_WAIT(MSG_AREA193_ASK_LEAVE_DESERT);
-            g_SaveData.scene_event.step = 0xB;
+            g_SaveData.scene_event.step = CAMP_WAIT_CHOICE;
             break;
-        case 12:
+        case CAMP_ENTER_DESERT:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 u8* flag;
 
@@ -72,70 +75,74 @@ MATCH void func_801F2EA0(void) {
                 D_80146880                  = 0;
                 D_80146881                  = 0;
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
-                g_SaveData.scene_event.step = 0;
+                g_SaveData.scene_event.step = CAMP_IDLE;
                 flag                        = &g_ScenarioState.flags_01;
                 *flag |= 1;
             }
             break;
-        case 14:
+        case CAMP_RETURN_TO_MAP:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 0x77);
                 Game_ClearScriptActive();
                 Game_RequestAreaChange(AREA_ID_KOMBINAT_WORLD_MAP, TO_COORD(0x16), TO_COORD(0x15), FACING_RIGHT);
                 g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
-                g_SaveData.scene_event.step = 0;
+                g_SaveData.scene_event.step = CAMP_IDLE;
             }
             break;
-        case 16:
+        case CAMP_STAY:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
-                g_SaveData.scene_event.step = 0;
+                g_SaveData.scene_event.step = CAMP_IDLE;
             }
             break;
-        case 20:
+        case CAMP_RETURN_MESSAGE:
             if (g_GameRequest == GAME_REQUEST_IDLE) {
                 MESSAGE_START_WAIT(SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 3) ? 0x25 : 0x20);
-                g_SaveData.scene_event.step = 0x15;
+                g_SaveData.scene_event.step = CAMP_REBUILD_PARTY;
             }
             break;
-        case 21:
+        case CAMP_REBUILD_PARTY:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Char_RebuildPartyStats();
                 SND_XAStartStream(0, 1);
-                g_SaveData.scene_event.step = 0x16;
+                g_SaveData.scene_event.step = CAMP_WAIT_AUDIO;
             }
             break;
-        case 22:
+        case CAMP_WAIT_AUDIO:
             if ((SND_XAIsIdle() & BYTE_MASK) != 0) {
                 g_ScriptVars[0] = 1;
                 SND_BGMStart(0x95, BGM_CUE_LEVEL_DEFAULT, 0x10);
                 UI_ModeSet(UI_MODE_FADE_IN);
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 SYS_ClearFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 3);
-                SYS_ClearFlag(g_SaveData.scene_event_flags, 0x8A);
+                SYS_ClearFlag(g_SaveData.scene_event_flags, DESERT_CAMP_RETURN_FLAG);
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
-                g_SaveData.scene_event.step = 0;
+                g_SaveData.scene_event.step = CAMP_IDLE;
             }
             break;
     }
 }
 
-MATCH bool func_801F315C(s32 entry_x, s32 entry_y) {
-    if ((entry_x == TO_COORD(1) + COORD_HALF) || (entry_y == TO_COORD(1) + COORD_HALF) ||
-        (entry_x == TO_COORD(51) + COORD_HALF) || (entry_y == TO_COORD(51) + COORD_HALF)) {
-        Scene_StartEvent(0x39, 0xA);
+/* func_801F315C */
+MATCH bool Area_CheckDesertCampBoundary(s32 entry_x, s32 entry_y) {
+    if ((entry_x == TO_COORD(DESERT_CAMP_MIN_CELL) + COORD_HALF) ||
+        (entry_y == TO_COORD(DESERT_CAMP_MIN_CELL) + COORD_HALF) ||
+        (entry_x == TO_COORD(DESERT_CAMP_MAX_CELL) + COORD_HALF) ||
+        (entry_y == TO_COORD(DESERT_CAMP_MAX_CELL) + COORD_HALF)) {
+        Scene_StartEvent(DESERT_CAMP_EVENT, CAMP_ASK_LEAVE);
         return 1;
     }
     return 0;
 }
 
-MATCH static void func_801F31C0(void) {
-    if (SYS_TestFlag(g_SaveData.scene_event_flags, 138)) {
-        g_SaveData.scene_event.mode = 0x39;
+/* func_801F31C0 */
+MATCH static void Area_EnterDesertCamp(void) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, DESERT_CAMP_RETURN_FLAG)) {
+        g_SaveData.scene_event.mode = DESERT_CAMP_EVENT;
         g_AreaDrawFlags             = 0;
-        g_SaveData.scene_event.step = 0x14;
+        g_SaveData.scene_event.step = CAMP_RETURN_MESSAGE;
     } else {
         g_GameRequestType = UI_MODE_FADE_IN;
     }
@@ -341,8 +348,8 @@ AreaDefRow g_AreaDefRows[2] = {
     {{7, 1, 1, 0},    g_AreaDefTarget1}
 };
 
-Callback g_AreaSteps[6] = {UI_MessageAnswerSetFromAnswerMessages, func_801F2C9C, Area_RefillWaterJugs,
-                           Area_AnswerPickRecordPair_801F2D70,    func_801F2DC8, func_801F2E38};
+Callback g_AreaSteps[6] = {UI_MessageAnswerSetFromAnswerMessages, Area_StartCampScript,   Area_RefillWaterJugs,
+                           Area_AnswerPickRecordPair_801F2D70,    Area_SelectDesertRoute, Area_CheckAdultRyu};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
@@ -363,7 +370,15 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        &g_AreaSteps[5],
-                       func_801F31C0};
+                       Area_EnterDesertCamp};
 
-u8 D_801F39FC[40] = {9,  0, 10, 0, 11,  0,   12, 0, 13, 0, 14, 0, 15, 0, 16, 0, 17, 0, 14, 0,
-                     24, 0, 35, 0, 255, 255, 0,  0, 8,  0, 1,  0, 4,  0, 5,  0, 7,  0, 9,  0};
+/* D_801F39FC */
+u16 g_AreaAnswerMessages[6] = {9, 10, 11, 12, 13, 14};
+
+/* D_801F3A08 */
+u16 g_CampScriptMessages[4] = {15, 16, 17, 14};
+
+/* D_801F3A10 */
+u16 g_WaterJugMessages[4] = {24, 35, 0xFFFF, 0};
+
+u8 D_801F3A18[12] = {8, 0, 1, 0, 4, 0, 5, 0, 7, 0, 9, 0};

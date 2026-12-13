@@ -71,7 +71,7 @@ g_Scenario13Handlers = { addr = 0x801FBF34, type = "ScenarioHandlers", size = 0x
 g_SceneFrameHandlers = { addr = 0x801FBF48, type = "Callback", size = 0xC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FBF54, type = "Callback", size = 0x24, source = "table of Scene_ModeRun" }
 g_SceneCampIntroSpawns = { addr = 0x801FBF78, type = "u8", size = 0x20, source = "Spawn templates for the two Kombinat camp party NPC pairs." }
-g_SceneCampNightSpawns = { addr = 0x801FBF98, type = "u8", size = 0x20, source = "Spawn templates for the second Kombinat camp party NPC pair. Size: the gap to the next row, an upper bound." }
+g_SceneCampNightSpawns = { addr = 0x801FBF98, type = "u8", size = 0x20, source = "Two 16-byte night spawn records in scene_frame.c." }
 g_SceneActorDispatch = { addr = 0x801FBFB8, type = "SceneActorCallback", size = 0x10, source = "scenario actor dispatch table" }
 g_Scenario13RunHandlers = { addr = 0x801FBFC8, type = "Callback", size = 0x20, source = "The 8-entry run callback table of scenario 13: D_801CD4C0[13] points at it." }
 g_Scenario13DispatchHandlers = { addr = 0x801FBFE8, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 13: D_801CD510[13] points at it." }

@@ -243,7 +243,7 @@ MATCH void func_801F60C0(void) {
     }
     digit += (u8)(SELF(Actor)->counter % 3) * 3;
     digit = digit < 0 ? 0 : digit < 10 ? digit : 9;
-    sprintf(g_UITextFormatBuffer, D_801F2C08, SELF(Actor)->timer, (u8)(SELF(Actor)->counter / 3), digit);
+    TEXT_Format(g_UITextFormatBuffer, D_801F2C08, SELF(Actor)->timer, (u8)(SELF(Actor)->counter / 3), digit);
     g_UITextFormatBuffer[2] = 0x8F;
     if (SELF(Actor)->timer < 10 && (g_FrameCount & 4)) {
         UI_TextDrawASCII(0x8E, 0x30, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);

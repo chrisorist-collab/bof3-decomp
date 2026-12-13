@@ -1552,6 +1552,11 @@ def host_sdk_text(text: str) -> str:
     text = SDK_SIZE_T.sub("#include <stddef.h>", text)
     for pattern, spelled in SDK_TYPES:
         text = pattern.sub(spelled, text)
+    # PsyQ leaves memcpy unprototyped. Host calls must pass the full size_t.
+    text = text.replace(
+        "extern void *memcpy (/*  unsigned char *, unsigned char *, int  */);",
+        "extern void *memcpy(void *, const void *, size_t);",
+    )
     text = text.replace(
         "extern int printf(char *fmt, ...);",
         "extern int printf(const char *fmt, ...);",

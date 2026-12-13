@@ -72,7 +72,8 @@ MATCH s32 Actor_ClaimSlot(s32 raw_id, s32 raw_vx, s32 raw_selection, s32 raw_x, 
 
 /* Claims the record slot returned by Actor_FindFreeSpawned and fills it: flag and type bytes, the caller's byte argument, two sign-extended byte fields and three coordinate fields; a slot index of 0xFF is left untouched. */
 /* func_8015CC00 */
-MATCH s32 Actor_SpawnAt(u8 id, s32 vx, s32 selection, s32 x, s32 y, s32 z) {
+MATCH s32 Actor_SpawnAt(s32 raw_id, s32 vx, s32 selection, s32 x, s32 y, s32 z) {
+    u8  id = raw_id;
     s32 actor_slot;
     u32 offset;
 

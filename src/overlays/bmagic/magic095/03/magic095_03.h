@@ -6,7 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EEC04 */
-extern Callback g_BMagicIceblastModeHandlers[];
+extern Callback g_BMagicIceblastModeHandlers[5];
 extern s8       g_BMagicIceblastVertexJitter[];
 
 /* func_801F0018 */

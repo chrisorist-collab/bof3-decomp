@@ -126,8 +126,6 @@ FAKE_ALIAS_DECL(u8 g_PartyFieldOrder);
 FAKE_ALIAS_DECL(u8 D_80144F5B);
 FAKE_ALIAS_DECL(u8 D_80144F5C);
 FAKE_ALIAS_DECL(u8 D_80144F5F);
-/* kept: the four script-variable bytes as one word; the byte view makes a store reload the area id, and the g_ScriptVarsWord global of game/script.h shifts the image. */
-#define g_ScriptVarsWord (*(s32*)&g_ScriptVars)
 
 /* The spawned-actor row fields Scene_MomoTowerHandOver stamps: the flag byte, the type byte, the camera angle and the layer, one record each 0x74 bytes apart. */
 FAKE_ALIAS_DECL(u8 D_80143FC8[]);
@@ -142,7 +140,7 @@ FAKE_ALIAS_DECL(s16 D_801492DC);
 /* D_801FA1A4 */
 extern s32              g_ScenePlumeOffsetsX[];
 /* D_801FA1C4 */
-extern s32              g_ScenePlumeOffsetsY[];
+extern s32              g_ScenePlumeOffsetsY[8];
 /* D_801FA1E4 */
 extern Callback         g_SceneSmokeHandlers[];
 extern ScenarioHandlers g_Scenario04Handlers;
@@ -150,7 +148,7 @@ extern ScenarioHandlers g_Scenario04Handlers;
 /* D_801FA21C */
 extern s8       g_SceneBlastTremors[];
 /* D_801FA220 */
-extern s8       g_SceneRocketTremors[];
+extern s8       g_SceneRocketTremors[4];
 /* D_801FA224 */
 /* D_801FA228 */
 extern u8       g_ScenePositions[];

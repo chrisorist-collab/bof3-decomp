@@ -8,16 +8,15 @@
 /* D_801EEC04 */
 extern BMagicEffectStepHandlers g_BMagicOverlayModeHandlers;
 
-/* D_801EEC18 */
-extern u8  D_801EFE10[];
-/* D_801EFE11 */
-extern u8  g_BMagicElementalStrikeTintG[];
-/* D_801EFE12 */
-extern u8  g_BMagicElementalStrikeTintB[];
+enum {
+    ELEMENTAL_STRIKE_TINT_COUNT = 12
+};
+
+extern RGBU8 g_BMagicElementalStrikeTints[ELEMENTAL_STRIKE_TINT_COUNT];
 /* D_801EFE34 */
-extern u8  g_BMagicElementalStrikePlaceStepHandlers[];
+extern u8    g_BMagicElementalStrikePlaceStepHandlers[];
 /* D_801EFE40 */
-extern u16 g_BMagicElementalStrikeHitCues[];
+extern u16   g_BMagicElementalStrikeHitCues[];
 
 /* D_801EFE60 */
 extern Callback BMagic_StepHandlers[];

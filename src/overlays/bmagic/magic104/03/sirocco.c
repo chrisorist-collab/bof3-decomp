@@ -27,7 +27,7 @@ MATCH void BMagic_SiroccoStart(void) {
     Battle_CenterCamera();
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < SIROCCO_TARGET_COUNT; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 11);
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].header.mode  = 1;
@@ -63,7 +63,7 @@ MATCH void BMagic_SiroccoSecondRing(void) {
     if (timer == 0) {
         SELF(PartyMember)->param.timer = 0;
         SELF(PartyMember)->header.mode += 1;
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < SIROCCO_TARGET_COUNT; i++) {
             slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 11);
             g_BattleEffects[slot].target.party = SELF(PartyMember);
             g_BattleEffects[slot].header.mode  = 0;

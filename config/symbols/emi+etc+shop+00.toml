@@ -393,8 +393,8 @@ g_SaveSlotCount = { addr = 0x801E6078, type = "u8", size = 0x1, source = "Number
 g_SaveSlots = { addr = 0x801E6098, type = "SaveSlotRow", size = 0x54, source = "The three visible rows of the shop stock list." }
 g_MenuFormationArrowTurned = { addr = 0x801E6114, type = "s32", size = 0x18, source = "The ground arrow corners turned by the preview angle, x at twice the scale of y." }
 g_MenuFormationSpots = { addr = 0x801E612C, type = "s32", size = 0x18, source = "Each party member's formation offset turned by the preview angle; Menu_DrawFormationPreview sorts them back to front with the member order." }
-g_MenuEquipChoiceIds = { addr = 0x801E6144, type = "u8", size = 0x80, source = "the item ids of the equip list: the inventory rows the party member can equip in the chosen slot, then zeros Size: the gap to the next row, an upper bound." }
-g_MenuEquipChoiceCounts = { addr = 0x801E61C4, type = "u8", size = 0x80, source = "the held counts of the g_MenuEquipChoiceIds rows Size: the gap to the next row, an upper bound." }
+g_MenuEquipChoiceIds = { addr = 0x801E6144, type = "u8", size = 0x80, source = "One item ID per inventory slot in Menu_DrawEquipChoiceWindow." }
+g_MenuEquipChoiceCounts = { addr = 0x801E61C4, type = "u8", size = 0x80, source = "One held count per inventory slot in Menu_DrawEquipChoiceWindow." }
 g_PartyStandby = { addr = 0x801E6244, type = "u8", size = 0x28, source = "The standby party list of the party swap menu: the character ids waiting off the field order (was PARTY_STANDBY); 40 bytes, entries swapped against the order rows by Menu_SwapBytes." }
 SAVE_AccessFile = { addr = 0x801EEC30, type = "func", source = "Reads or writes the save file on the memory card: waits out the card status, loads the directory, opens the save file and transfers it through SAVE_TransferFile (body in start/09)." }
 SAVE_ScanDirectory = { addr = 0x801EFCA8, type = "func", alias = true, source = "Copies the firstfile and nextfile entries that match prefix into the 15-slot g_SaveCardDirectory table." }

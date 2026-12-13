@@ -283,7 +283,7 @@ extern const char        D_80149814[];
 /* D_8017F504 */
 extern const void* const g_ExceptionTitle; /* 0x8017F504 */
 /* D_8017F508 */
-extern const void* const g_ExceptionCauseNames[]; /* 0x8017F508 */
+extern const void* const g_ExceptionCauseNames[13]; /* 0x8017F508 */
 /* D_8017F53C */
 extern const u8          g_SpriteSizes[16][2];
 /* D_8017F55C */

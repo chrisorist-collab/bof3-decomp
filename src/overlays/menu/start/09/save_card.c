@@ -424,7 +424,7 @@ MATCH s32 SAVE_ScanDirectory(const char* prefix, u8 length) { /* func_801EFCA8 *
     }
     if (firstfile(pattern, &dir) == &dir) {
         do {
-            if (strncmp(prefix, s_CardNames.wildcard, 1) == 0 || strncmp(dir.name, prefix, length) == 0) {
+            if (TEXT_CompareN(prefix, s_CardNames.wildcard, 1) == 0 || TEXT_CompareN(dir.name, prefix, length) == 0) {
                 strcpy(g_SaveCardDirectory[i].name, dir.name);
                 g_SaveCardDirectory[i].size = dir.size;
                 i++;

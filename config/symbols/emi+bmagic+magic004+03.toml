@@ -34,8 +34,9 @@ BMagic_UpdateStep = { addr = 0x801EFAF4, type = "func", source = "Runs the battl
 Effect_StepWhileTickUnderTwo = { addr = 0x801EFBA8, type = "func", source = "Advances header.step (byte 0x02) while the ticker (byte 0x0B) of g_BattleEffectBattler is under 2 in magic004 (ThundrStrike)." }
 BMagic_ElementalStrikePlaceAtActor = { addr = 0x801EFBEC, type = "func", source = "ThundrStrike effect routine: fx start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ElementalStrikeBurst = { addr = 0x801EFD84, type = "func", source = "Plays the elemental strike burst animation and queues its hit sound." }
-g_BMagicElementalStrikeTintG = { addr = 0x801EFE11, type = "u8", size = 0x1, source = "Green channel bytes of the elemental strike tint triples. Size: the gap to the next row, an upper bound." }
-g_BMagicElementalStrikeTintB = { addr = 0x801EFE12, type = "u8", size = 0x22, source = "Blue channel bytes of the elemental strike tint triples. Size: the gap to the next row, an upper bound." }
+g_BMagicElementalStrikeTints = { addr = 0x801EFE10, type = "RGBU8", size = 0x24, source = "Twelve RGB triples selected by the elemental strike variant." }
+g_BMagicElementalStrikeTintG = { addr = 0x801EFE11, type = "u8", size = 0x1, alias = true, field = "g_BMagicElementalStrikeTints[0].g", source = "The g channel in each three-byte strike tint." }
+g_BMagicElementalStrikeTintB = { addr = 0x801EFE12, type = "u8", size = 0x1, alias = true, field = "g_BMagicElementalStrikeTints[0].b", source = "The b channel in each three-byte strike tint." }
 g_BMagicElementalStrikePlaceStepHandlers = { addr = 0x801EFE34, type = "u8", size = 0xC, source = "routine table dispatched by BMagic_ElementalStrikePlaceAtActor (Step byte)" }
 g_BMagicElementalStrikeHitCues = { addr = 0x801EFE40, type = "u16", size = 0x18, source = "sound id BMagic_ElementalStrikeHit queues, indexed by the effect variant" }
 g_BMagicEffectModeHandlers = { addr = 0x801EFE58, type = "Callback", size = 0x8, source = "Handlers of magic004 (ThundrStrike), run by header.mode (byte 0x01)." }

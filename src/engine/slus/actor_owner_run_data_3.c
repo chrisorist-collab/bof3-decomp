@@ -1,4 +1,7 @@
-#include "engine/slus/slus.h"
+#include "audio/bgm.h"
+#include "common/geometry.h"
+#include "sys/cd_format.h"
+#include "sys/loader_tail.h"
 
 /* Route, step and lookup tables of the resident executable. */
 

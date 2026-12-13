@@ -177,6 +177,9 @@ def test_host_sdk_leaves_stddef_to_the_compiler(tmp_path) -> None:
     # Reuse an output directory from a previous generation.
     (tmp_path / "stddef.h").write_text("#error stale SDK header\n")
     emit_host_psyq_headers(repo_layout().root, tmp_path)
+    assert "memcpy(void *, const void *, size_t)" in (tmp_path / "memory.h").read_text(
+        encoding="latin-1"
+    )
     subprocess.run(
         ["cc", "-std=gnu90", "-isystem", str(tmp_path), "-fsyntax-only", "-xc", "-"],
         input="""#include <memory.h>

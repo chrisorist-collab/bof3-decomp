@@ -177,7 +177,7 @@ MATCH void func_801D6F00(void) {
                 count = masked + shift;
             }
             record = (ShopFilter*)g_SaveCardDirectory + i;
-            if (strncmp((char*)record, (char*)D_801D0C20, 0x10) == 0) {
+            if (TEXT_CompareN(record, D_801D0C20, 0x10) == 0) {
                 ((ShopFilter*)g_SaveCardDirectory)[D_801E610C] = *record;
                 D_801E610C += 1;
             }

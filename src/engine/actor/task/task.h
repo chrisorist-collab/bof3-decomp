@@ -23,7 +23,7 @@ u16 Actor_ReadState(void);
 /* func_8015CB18 */
 s32 Actor_ClaimSlot(s32 raw_id, s32 raw_vx, s32 raw_selection, s32 raw_x, s32 raw_y);
 /* func_8015CC00 */
-s32 Actor_SpawnAt(u8 id, s32 vx, s32 selection, s32 x, s32 y, s32 z);
+s32 Actor_SpawnAt(s32 raw_id, s32 vx, s32 selection, s32 x, s32 y, s32 z);
 
 /* func_8019601C */
 u8   Actor_FindFreeSpawned(void);

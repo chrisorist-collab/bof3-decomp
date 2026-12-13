@@ -820,10 +820,10 @@ MATCH static void Fairy_DrawOverview(void) {
 
     Fairy_DrawPiece(0x30, 0x4C, 2);
     buffer = g_UITextFormatBuffer;
-    sprintf((char*)buffer, D_801D0C10, D_801455C2);
+    TEXT_Format(buffer, D_801D0C10, D_801455C2);
     UI_TextDrawASCII(0x50, 0x4C, UI_TEXT_NORMAL, buffer);
     UI_TextDraw(0x78, 0x4C, UI_TEXT_NORMAL, 7, D_801D4C30);
-    sprintf((char*)buffer, D_801D0C14, D_801455C4);
+    TEXT_Format(buffer, D_801D0C14, D_801455C4);
     UI_TextDrawASCII(0xB8, 0x4C, UI_TEXT_NORMAL, buffer);
 }
 

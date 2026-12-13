@@ -608,7 +608,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[3],
                        NULL};
 
-u8 D_801F4494[4] = {104, 0, 33, 0};
+/* D_801F4494 */
+u16 g_AreaAnswerScriptMessages[2] = {104, 33};
 
 u16 D_801F4498[2] = {104, 33};
 

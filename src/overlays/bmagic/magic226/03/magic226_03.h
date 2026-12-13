@@ -24,8 +24,7 @@ typedef enum BMagicMeteorStrikeSlotMode {
 } BMagicMeteorStrikeSlotMode;
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-/* D_801F0C90 */
-extern BattleEffect g_BMagicMeteorEffects[];
+extern BattleEffect g_BMagicMeteorEffects[BATTLE_EFFECT_COUNT];
 #define BMAGIC_EFFECT_SLOTS     g_BMagicMeteorEffects
 #define BMAGIC_EFFECT_COUNT     BATTLE_EFFECT_COUNT
 #define BMAGIC_EFFECT_SLOT_STEP BMagic_MeteorStrikeSlotUpdate

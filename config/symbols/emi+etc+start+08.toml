@@ -39,7 +39,7 @@ g_ConfigLabelPad = { addr = 0x801D0E14, type = "char", size = 0xC, source = "Con
 g_ConfigButtonRows = { addr = 0x801D0E20, type = "u8", size = 0x8, source = "Button configuration row mapping table." }
 g_ConfigCaptionRows = { addr = 0x801D0E28, type = "char", size = 0x7E, source = "Six length-prefixed button caption rows in the config window." }
 g_ConfigRowFlags = { addr = 0x801D0EA8, type = "u8", size = 0x8, source = "Row attribute flags for the button configuration panel." }
-s_RowCaptionTags = { addr = 0x801D0EB0, size = 0x18, source = "Eight three-byte caption tags; func_801E30FC copies them and hands one to the text draws. Size: the gap to the next row, an upper bound." }
+s_RowCaptionTags = { addr = 0x801D0EB0, type = "char", size = 0x18, source = "Menu_DrawButtonCaption copies eight three-byte caption tags." }
 g_SaveFileNameFormat = { addr = 0x801D0EC8, type = "char", size = 0x18, source = "Format of the card file name of a save slot: SAVE_RunLoadVerify formats the slot into it, func_801E54A4 filters the card directory with it and func_801E7348 compares directory names against it." }
 jtbl_801D0EE0 = { addr = 0x801D0EE0, type = "Callback", size = 0x20, source = "Menu_LoadGameReportStatus checks 8 entries at 0x801E5CBC before the indexed jump." }
 g_NameEntryFormats = { addr = 0x801D0F14, type = "char", size = 0x18, source = "Format strings used by the name entry and camp screens." }

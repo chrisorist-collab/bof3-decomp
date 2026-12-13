@@ -26,7 +26,7 @@ MATCH void BMagic_BlizzardStart(void) {
     SELF(PartyMember)->arg.count   = 8;
     SELF(PartyMember)->timer       = 0;
     SELF(PartyMember)->header.mode += 1;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < BLIZZARD_SHARD_COUNT; i++) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 76) & BYTE_MASK;
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].arg.count    = g_BMagicBlizzardShardDelays[i] + 1;

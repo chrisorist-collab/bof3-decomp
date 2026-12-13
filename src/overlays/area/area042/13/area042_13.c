@@ -322,15 +322,15 @@ MATCH static s32 Area_EventBegin(void) {
         g_SaveData.scene_event.selection = 0x3C;
         phase                            = g_SaveData.scene_event_timer / 30;
         if (phase >= 6) {
-            D_801F56F8 = 2;
+            g_SearchSpotPhase = 2;
         } else if (phase == 5) {
-            D_801F56F8 = 1;
+            g_SearchSpotPhase = 1;
         } else {
-            D_801F56F8 = 0;
+            g_SearchSpotPhase = 0;
         }
         for (i = 0; i < ACTOR_COUNT; i++) {
             if ((g_Actors[i].header.flags & ACTOR_FLAG_IN_USE) && g_Actors[i].vars[3] == 9 &&
-                (u8)(g_Actors[i].vars[2] - 0x5C) < 3 && SYS_TestFlag(D_80144FC4, D_801F56F8 + 0x5C)) {
+                (u8)(g_Actors[i].vars[2] - 0x5C) < 3 && SYS_TestFlag(D_80144FC4, g_SearchSpotPhase + 0x5C)) {
                 SELF_SET(&g_Actors[i]);
                 Script_Select(1);
                 SELF_SET(g_CurrentActor);
@@ -491,18 +491,18 @@ MATCH static void func_801F5088(void) {
         if (!SYS_TestFlag(g_SaveData.scene_event_flags, 0x11)) {
             for (i = 0; i < 3; i++) {
                 if (!SYS_TestFlag(D_80144FC4, i + 0x5C)) {
-                    D_801F56F8 = i;
+                    g_SearchSpotPhase = i;
                     break;
                 }
             }
             if (i == 3) {
-                D_801F56F8 = 2;
+                g_SearchSpotPhase = 2;
             }
         }
         field                        = Actor_FindFreeField();
         g_ScratchPad.cells.halves[0] = field;
         if (field != GAME_NONE) {
-            Actor_SpawnSearchSpot(&D_801F56D0[D_801F56F8 * 13]);
+            Actor_SpawnSearchSpot(&g_SearchSpotRecords[g_SearchSpotPhase * SEARCH_SPOT_RECORD_SIZE]);
         }
     }
     if (g_GameArea.cell_type == 1) {
@@ -645,6 +645,15 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        func_801F5088};
 
-u8 D_801F56C4[56] = {11,  0,  12, 0, 13, 0,  14,  0,  15, 0,  16, 0,  144, 0,  75, 0, 1, 21, 0,
-                     25,  92, 5,  0, 0,  0,  144, 0,  75, 0,  1,  21, 0,   25, 93, 8, 0, 0,  0,
-                     144, 0,  75, 0, 1,  21, 0,   25, 94, 10, 3,  0,  0,   0,  0,  0, 0, 0};
+/* D_801F56C4 */
+u16 g_AreaAnswerMessages[6] = {11, 12, 13, 14, 15, 16};
+
+/* D_801F56D0 */
+u8 g_SearchSpotRecords[SEARCH_SPOT_PHASES * SEARCH_SPOT_RECORD_SIZE] = {144, 0, 75, 0, 1, 21, 0, 25, 92, 5,  0, 0, 0,
+                                                                        144, 0, 75, 0, 1, 21, 0, 25, 93, 8,  0, 0, 0,
+                                                                        144, 0, 75, 0, 1, 21, 0, 25, 94, 10, 3, 0, 0};
+
+/* D_801F56F8 */
+u8 g_SearchSpotPhase ALIGNED(4)     = 0;
+static u8            s_gap_801F56F9 = 0;
+static u16           s_gap_801F56FA = 0;

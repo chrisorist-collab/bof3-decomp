@@ -676,7 +676,7 @@ MATCH static void Area_ContestDrawCounters(void) {
         ones = D_801F58CA % 100;
         UI_WindowDrawPanel(0x18, 0x20, 0x54, 0x11, 0);
         buffer = g_UITextFormatBuffer;
-        sprintf((char*)buffer, (char*)g_AreaContestDistanceFormat, (u8)tens, (u8)ones);
+        TEXT_Format(buffer, g_AreaContestDistanceFormat, (u8)tens, (u8)ones);
         separator  = &g_UITextFormatBuffer[2];
         *separator = 0x3E;
         if (shown) {
@@ -685,7 +685,7 @@ MATCH static void Area_ContestDrawCounters(void) {
         tens = D_801F58CC / 100;
         ones = D_801F58CC % 100;
         UI_WindowDrawPanel(0x90, 0x20, 0x54, 0x11, 0);
-        sprintf((char*)buffer, (char*)g_AreaContestDistanceFormat, (u8)tens, (u8)ones);
+        TEXT_Format(buffer, g_AreaContestDistanceFormat, (u8)tens, (u8)ones);
         separator  = &g_UITextFormatBuffer[2];
         *separator = 0x3E;
         if (shown) {

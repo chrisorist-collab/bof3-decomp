@@ -93,7 +93,7 @@ MATCH static void BMagic_ThunderClapBoltFade(void) {
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
-        selector = &g_BattleTargetSelector;
+        selector = &g_Battle.target_selector;
         Battle_MarkDamaged(*selector);
         GFX_PaletteFreeFadeTarget(g_BattleSelectedActor);
         Battle_FadePoisonedBattler(*selector);

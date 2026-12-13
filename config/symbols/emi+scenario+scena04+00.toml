@@ -50,13 +50,13 @@ Scene_ModeIdle_801FA178 = { addr = 0x801FA178, type = "func", source = "An empty
 g_SceneEntityDispatch = { addr = 0x801FA180, type = "Callback", size = 0x18, source = "scenario entity dispatch table" }
 g_SceneActorModeHandlers = { addr = 0x801FA198, type = "Callback", size = 0xC, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
 g_ScenePlumeOffsetsX = { addr = 0x801FA1A4, type = "s32", size = 0x20, source = "horizontal offsets for the eight radial rocket plume target points" }
-g_ScenePlumeOffsetsY = { addr = 0x801FA1C4, type = "s32", size = 0x20, source = "vertical offsets for the eight radial rocket plume target points Size: the gap to the next row, an upper bound." }
+g_ScenePlumeOffsetsY = { addr = 0x801FA1C4, type = "s32", size = 0x20, source = "Eight signed vertical offsets for the radial plumes in scene_frame.c." }
 g_SceneSmokeHandlers = { addr = 0x801FA1E4, type = "Callback", size = 0xC, source = "mode handler table for rocket exhaust smoke and tower entry hooks" }
 g_Scenario04Handlers = { addr = 0x801FA1F0, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 04: g_ScenarioHandlers[4] points at it." }
 g_SceneFrameHandlers = { addr = 0x801FA204, type = "Callback", size = 0xC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801FA210, type = "Callback", size = 0xC, source = "table of Scene_ModeRun" }
 g_SceneBlastTremors = { addr = 0x801FA21C, type = "s8", size = 0x4, source = "four-step camera tremor offsets for the tower door blast" }
-g_SceneRocketTremors = { addr = 0x801FA220, type = "s8", size = 0x4, source = "four-step camera tremor offsets for the rocket liftoff Size: the gap to the next row, an upper bound." }
+g_SceneRocketTremors = { addr = 0x801FA220, type = "s8", size = 0x4, source = "Four signed tremor offsets in scene_frame.c." }
 g_SceneActorDispatch = { addr = 0x801FA224, type = "SceneActorCallback", size = 0x4, source = "scenario actor dispatch table" }
 g_ScenePositions = { addr = 0x801FA228, type = "u8", size = 0x8, source = "scene position lookup table" }
 g_ScenePositionDispatch = { addr = 0x801FA230, type = "Callback", size = 0x4, source = "scene position dispatch handlers" }

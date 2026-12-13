@@ -40,10 +40,15 @@ extern u8       D_801F5354[];
 extern u8       D_801F5358[];
 
 /* The spawn records the event queues, 13 bytes each, one per phase. */
-extern u8 D_801F56D0[];
+enum {
+    SEARCH_SPOT_PHASES      = 3,
+    SEARCH_SPOT_RECORD_SIZE = 13
+};
+
+extern u8 g_SearchSpotRecords[SEARCH_SPOT_PHASES * SEARCH_SPOT_RECORD_SIZE];
 
 /* The event phase the countdown picks, added to 0x5C to index the spawn-gate flags. */
-extern u8 D_801F56F8;
+extern u8 g_SearchSpotPhase;
 
 /* func_801F30C0 */
 void      Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle);
