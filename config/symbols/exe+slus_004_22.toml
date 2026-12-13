@@ -93,17 +93,17 @@ g_SaveAreaId = { addr = 0x801448FC, type = "u16", size = 0x2, alias = true, fiel
 g_SaveEntryFacing = { addr = 0x801448FF, type = "u8", size = 0x1, alias = true, field = "g_SaveData.entry_facing", source = "Facing of the party leader where the game was saved, restored by Game_NewGame." }
 g_SaveEntryX = { addr = 0x80144900, type = "u32", size = 0x4, alias = true, field = "g_SaveData.entry_x", source = "X position of the party where the game was saved, restored by Game_NewGame." }
 g_SaveEntryY = { addr = 0x80144904, type = "u32", size = 0x4, alias = true, field = "g_SaveData.entry_y", source = "Y position of the party where the game was saved, restored by Game_NewGame." }
-g_MessageSpeed = { addr = 0x80144950, size = 0x1, alias = true, field = "g_SaveData.message_speed", source = "The message speed setting: UI_MessageRunScript indexes STEP_TABLE by it, and the settings screen cycles it through three speeds. Size: the gap to the next row, an upper bound." }
+g_MessageSpeed = { addr = 0x80144950, type = "s8", size = 0x1, alias = true, field = "g_SaveData.message_speed", source = "The message speed setting: UI_MessageRunScript indexes STEP_TABLE by it, and the settings screen cycles it through three speeds." }
 g_SndMono = { addr = 0x80144951, type = "u8", size = 0x1, alias = true, field = "g_SaveData.snd_mono", source = "SAVE_RunLoadVerify selects SsSetStereo for 0 and SsSetMono otherwise; SND_SetCDVolume halves the CD mix for nonzero" }
 g_WindowStyle = { addr = 0x80144952, type = "u8", size = 0x1, alias = true, field = "g_SaveData.window_style", source = "The last argument of UI_WindowDraw and Menu_DrawHeaderBar in the menu and battle overlays; SYS_StartFrontend zeroes it at boot; the head of the CharacterRoster view." }
-g_WindowClut = { addr = 0x80144953, size = 0x3, alias = true, field = "g_SaveData.window_clut", source = "The window colour setting: the menu screens pass it to Menu_DrawClutStrip, and the settings screen cycles it through four strips. Size: the gap to the next row, an upper bound." }
-g_AutoRun = { addr = 0x80144956, size = 0x12, alias = true, field = "g_SaveData.auto_run", source = "Auto Run option: 1 walks by default and runs while the run button is held, 0 the reverse (func_801B0C88, func_80167428; the option panel of func_801E26A8 lists it) Size: the gap to the next row, an upper bound." }
+g_WindowClut = { addr = 0x80144953, type = "u8", size = 0x1, alias = true, field = "g_SaveData.window_clut", source = "The window colour setting: the menu screens pass it to Menu_DrawClutStrip, and the settings screen cycles it through four strips." }
+g_AutoRun = { addr = 0x80144956, type = "u8", size = 0x1, alias = true, field = "g_SaveData.auto_run", source = "Auto Run option: 1 walks by default and runs while the run button is held, 0 the reverse (func_801B0C88, func_80167428; the option panel of func_801E26A8 lists it)" }
 g_Characters = { addr = 0x80144968, type = "Character", size = 0x520, alias = true, field = "g_SaveData.characters", source = "The characters." }
 g_SceneFlagRows = { addr = 0x80144E88, type = "u8", size = 0xA0, alias = true, field = "g_SaveData.scene_flag_rows", source = "The scene flag rows of the save block (g_SaveData.scene_flag_rows): eight bytes of flag bits per scenario." }
-g_Scenario2Flags = { addr = 0x80144E98, type = "u8", size = 0x90, alias = true, field = "g_SaveData.scene_flag_rows[2]", source = "Scene flag words of scenario 2. Size: the gap to the next row, an upper bound." }
-g_SceneEventFlags = { addr = 0x80144F28, type = "u8", size = 0x28, alias = true, field = "g_SaveData.scene_event_flags", source = "Scene event flags. Size: the gap to the next row, an upper bound." }
+g_Scenario2Flags = { addr = 0x80144E98, type = "u8", size = 0x8, alias = true, field = "g_SaveData.scene_flag_rows[2]", source = "Scene flag words of scenario 2." }
+g_SceneEventFlags = { addr = 0x80144F28, type = "u8", size = 0x28, alias = true, field = "g_SaveData.scene_event_flags", source = "Scene event flags." }
 g_Zenny = { addr = 0x80144F50, size = 0x4, alias = true, field = "g_SaveData.zenny", source = "Party_SpendZenny subtracts from it when the balance covers the price, Party_AddZenny adds to it and clamps it at 9999999, and every shop panel prints it as the money held" }
-g_PartyFormation = { addr = 0x80144F58, size = 0x1, alias = true, field = "g_SaveData.party.formation", source = "Party formation. Size: the gap to the next row, an upper bound." }
+g_PartyFormation = { addr = 0x80144F58, type = "u8", size = 0x1, alias = true, field = "g_SaveData.party.formation", source = "Party formation." }
 g_PartyMenuFlags = { addr = 0x80144F59, size = 0x1, alias = true, field = "g_SaveData.party.menu_flags", source = "Menu flags of the party: the master menu (emi/etc/sisyou/00 func_801D3A24) sets bit 3, 4 or 5 (1 << the character index of Teepo, Rei, Momo) with the first reward of the special master; the shop tests the same bits to enable the item classes 11, 13 and 14." }
 g_PartyFieldOrder = { addr = 0x80144F5A, type = "u8", size = 0x3, alias = true, field = "g_SaveData.party.order[0]", source = "Party order in the field." }
 g_PartyOrders = { addr = 0x80144F5A, type = "u8", size = 0x6, alias = true, field = "g_SaveData.party.order", source = "The field and battle party order rows, indexed by PartyOrder; each row holds character ids or FORMATION_SLOT_EMPTY." }
@@ -117,7 +117,7 @@ g_FishingEquipment = { addr = 0x80145026, type = "FishingEquipment", size = 0x3,
 g_FishingLureQty = { addr = 0x80145027, alias = true, field = "g_SaveData.fishing_equipment.lure_count", source = "g_FishingEquipment.lure_count: the lures held." }
 g_FishingRod = { addr = 0x80145028, alias = true, field = "g_SaveData.fishing_equipment.rod_id", source = "g_FishingEquipment.rod_id: the equipped rod's accessory id." }
 g_SndBGMId = { addr = 0x80145029, type = "u8", size = 0x1, alias = true, field = "g_SaveData.snd_bgm_id", source = "Id of the background music being played." }
-g_BattleCount = { addr = 0x8014502C, size = 0x20, alias = true, field = "g_SaveData.battle_count", source = "Number of battles fought. Size: the gap to the next row, an upper bound." }
+g_BattleCount = { addr = 0x8014502C, type = "u32", size = 0x4, alias = true, field = "g_SaveData.battle_count", source = "Number of battles fought." }
 g_InventoryIds = { addr = 0x8014504C, size = 0x200, alias = true, field = "g_SaveData.inventory_ids", source = "Item ids of each inventory category." }
 g_InventoryCounts = { addr = 0x8014524C, size = 0x200, alias = true, field = "g_SaveData.inventory_counts", source = "Item counts of each inventory category." }
 g_VitalItemIds = { addr = 0x8014544C, size = 0x20, alias = true, field = "g_SaveData.vital_item_ids", source = "Item_VitalHas scans it for an id, Item_VitalAdd stores an id in a free entry and returns 0 when the table is full (32 entries)" }
@@ -126,7 +126,7 @@ g_BattleTargetRows = { addr = 0x80145500, type = "u8", size = 0x18, alias = true
 g_GameCelerityTimer = { addr = 0x80145554, size = 0x4, alias = true, field = "g_SaveData.celerity_timer", source = "Time during which celerity can not be used again." }
 g_GameBonebreakTimer = { addr = 0x80145558, size = 0x4, alias = true, field = "g_SaveData.bonebreak_timer", source = "Time during which bonebreak can not be used again." }
 g_FairyJobs = { addr = 0x801455C8, type = "FairyJob", size = 0x1E0, alias = true, field = "g_SaveData.fairy_jobs", source = "Fairy village jobs." }
-g_FairyRooms = { addr = 0x801457A8, type = "u8", size = 0x1E0, alias = true, field = "g_SaveData.fairy_rooms", source = "Fairy village rooms. Size: the gap to the next row, an upper bound." }
+g_FairyRooms = { addr = 0x801457A8, type = "u8", size = 0x40, alias = true, field = "g_SaveData.fairy_rooms", source = "Fairy village rooms." }
 D_801457A9 = { addr = 0x801457A9, type = "u8", alias = true, source = "Subtype of each fairy village room." }
 g_GfxPalettePending = { addr = 0x80145988, type = "u8", size = 0x1, source = "Palette upload pending flag." }
 g_GfxPrimCursor = { addr = 0x8014598C, type = "u8*", size = 0x4, source = "Label primitive context." }
@@ -356,9 +356,9 @@ g_BattleTargetCursorCol = { addr = 0x801485C8, type = "s16", size = 0x2, alias =
 g_UIPanelCurrent = { addr = 0x80148648, type = "MenuPanelTask*", size = 0x4, source = "The current menu panel." }
 g_UIPanelMode = { addr = 0x8014864C, type = "u8", size = 0x1, source = "Mode of the menu panel tasks." }
 g_MenuStep = { addr = 0x80148650, type = "MenuPhase", size = 0x3, source = "The menu step record: step, sub-step and state bytes that the menu, shop and start overlays dispatch on." }
-D_80148650 = { addr = 0x80148650, type = "u8", size = 0x1, alias = true, source = "Byte of g_MenuStep read as a symbol of its own." }
-D_80148651 = { addr = 0x80148651, type = "u8", size = 0x1, alias = true, source = "Byte of g_MenuStep read as a symbol of its own." }
-D_80148652 = { addr = 0x80148652, type = "u8", size = 0x1, alias = true, source = "Byte of g_MenuStep read as a symbol of its own." }
+g_MenuPhaseStep = { addr = 0x80148650, type = "u8", size = 0x1, alias = true, field = "g_MenuStep.step", source = "Separate retail byte access to MenuPhase.step." }
+g_MenuPhaseSubStep = { addr = 0x80148651, type = "u8", size = 0x1, alias = true, field = "g_MenuStep.sub_step", source = "Separate retail byte access to MenuPhase.sub_step." }
+g_MenuPhaseState = { addr = 0x80148652, type = "u8", size = 0x1, alias = true, field = "g_MenuStep.state", source = "Separate retail byte access to MenuPhase.state." }
 D_80148653 = { addr = 0x80148653, type = "u8", size = 0x1, source = "Menu phase auxiliary byte (slus.h)." }
 g_ConfigSelect = { addr = 0x80148654, type = "u8", size = 0x2, source = "The config screen's selection: byte 0 the selected value, byte 1 the selected row plus two." }
 g_InoculationState = { addr = 0x80148656, type = "u8", size = 0x8, source = "The inoculation screens' bytes from D_80148656 and shared menu cursor slot (includes D_8014865C and D_8014865D; menu_start_party indexes D_80148658[0..5])." }
@@ -412,9 +412,9 @@ g_SelectionEffectVoices = { addr = 0x80148FC0, type = "s8", size = 0x7, source =
 g_SndVoiceVolume = { addr = 0x80148FC8, type = "s8", size = 0x18, source = "SND_StartVolumeSweep passes [voice] to SsUtAutoVol as the start level and stores the target back" }
 D_80148FE0 = { addr = 0x80148FE0, type = "u8", size = 0x18, source = "Per-voice sound fade counters (24 bytes, slus.h)." }
 g_SndVoiceTargetVolume = { addr = 0x80148FF8, type = "u8", size = 0x18, source = "SND_StartVolumeSweep passes [voice] as the end level; SND_VoiceDecreaseTargetVolume lowers it clamped at zero" }
-g_SndVoicePan = { addr = 0x80149010, type = "u16", size = 0x30, source = "The pan each voice currently has; a pan sweep starts from it. Size: the gap to the next row, an upper bound." }
-g_SndVoiceTargetPan = { addr = 0x80149040, type = "u16", size = 0x30, source = "The pan each voice sweeps to, derived from its pan position. Size: the gap to the next row, an upper bound." }
-g_SndVoicePanPosition = { addr = 0x80149070, type = "u16", size = 0x30, source = "The value SND_VoicePanRaise and SND_VoicePanLower move for each voice; its target pan follows from it. Size: the gap to the next row, an upper bound." }
+g_SndVoicePan = { addr = 0x80149010, type = "u16", size = 0x30, source = "The pan each voice currently has; a pan sweep starts from it." }
+g_SndVoiceTargetPan = { addr = 0x80149040, type = "u16", size = 0x30, source = "The pan each voice sweeps to, derived from its pan position." }
+g_SndVoicePanPosition = { addr = 0x80149070, type = "u16", size = 0x30, source = "The value SND_VoicePanRaise and SND_VoicePanLower move for each voice; its target pan follows from it." }
 g_UIMessageState = { addr = 0x801490A0, type = "MessageState", size = 0x38, source = "State of the message window." }
 g_UIMessageStep = { addr = 0x801490A1, type = "u8", size = 0x1, alias = true, field = "g_UIMessageState.step", source = "Step of the window script." }
 g_UIMessageChoiceMode = { addr = 0x801490A2, type = "u8", size = 0x1, alias = true, field = "g_UIMessageState.choice_mode", source = "Mode of the message choice." }
@@ -1679,7 +1679,7 @@ _svm_voice = { addr = 0x8018DBF0, alias = true, source = "PsyQ 3.7 LIBSND data s
 _svm_rattr = { addr = 0x8018E0D0, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _svm_sreg_dirty = { addr = 0x8018E0E8, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _svm_vab_pg = { addr = 0x8018E100, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
-g_SndVoiceStatus = { addr = 0x8018E140, type = "s32", size = 0xE8, source = "Status of the sound voices. Size: the gap to the next row, an upper bound." }
+g_SndVoiceStatus = { addr = 0x8018E140, type = "s32", size = 0x60, source = "Status of the sound voices." }
 _svm_vab_vh = { addr = 0x8018E1A0, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _svm_damper = { addr = 0x8018E1E0, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _svm_vab_tn = { addr = 0x8018E1E8, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }

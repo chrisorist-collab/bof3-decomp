@@ -238,7 +238,7 @@ u16      g_BossEnemyActions[4]  = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
 Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
                                    Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_RunDropHitStep,
                                    Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  func_801E5288};
+                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  Battle_EnemyReact};
 
 /* D_800C2184 */
 Callback g_BossStepHandlers[3]            = {Boss_StartDropAttack, Boss_SpawnDropEffect, Boss_DoNothing_800C1A08};

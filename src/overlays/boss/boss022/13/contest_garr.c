@@ -94,7 +94,7 @@ Callback g_BossModeHandlers[12]    = {Boss_GarrInitEnemyScript,
                                       Battle_EnemyUpdateAction,
                                       Battle_EnemyRunEscapeStep,
                                       Battle_EnemyDoNothing,
-                                      func_801E5288};
+                                      Battle_EnemyReact};
 /* D_800C1B5C */
 Callback g_BossStepHandlers[6]     = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
                                       Battle_EnemyUpdateRecoil, Boss_EndDefeat,           Battle_EnemyRunHPChange};

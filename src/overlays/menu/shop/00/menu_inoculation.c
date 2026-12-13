@@ -75,18 +75,18 @@ MATCH void Menu_InoculationChooseMember(void) {
             D_8014865B = 1;
             D_8014865F = 2;
             D_80148654 = 0x3C;
-            D_80148651 += 6;
+            g_MenuPhaseSubStep += 6;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             D_8014865D = 0;
-            D_80148651 += 1;
+            g_MenuPhaseSubStep += 1;
         }
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        D_8014865B = 0xF;
-        D_80148651 = 6;
-        D_80148654 = 0x3C;
+        D_8014865B         = 0xF;
+        g_MenuPhaseSubStep = 6;
+        D_80148654         = 0x3C;
     }
 }
 
@@ -123,16 +123,16 @@ MATCH void Menu_InoculationChooseType(void) {
             D_8014865B = 0xB;
             D_8014865F = 0xC;
             D_80148654 = 0x3C;
-            D_80148651 += 5;
+            g_MenuPhaseSubStep += 5;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             D_8014865B = 0;
-            D_80148651 += 1;
+            g_MenuPhaseSubStep += 1;
         }
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        (LOB(D_80148651))--;
+        (LOB(g_MenuPhaseSubStep))--;
     }
 }
 
@@ -154,12 +154,12 @@ MATCH void Menu_InoculationConfirm(void) {
             turns      = g_SaveData.characters[g_Game.members[(s8)state[0]].character_index].level;
             D_8014865B = 0xC;
             D_80148654 = 0x3C;
-            D_80148651 += 2;
+            g_MenuPhaseSubStep += 2;
             *turns_left -= turns * 0xA;
             return;
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        D_80148651 -= 2;
+        g_MenuPhaseSubStep -= 2;
     }
 }
 
@@ -190,7 +190,7 @@ MATCH void Menu_InoculationDoneMessage(void) {
     if (Menu_InoculationDrawCursor(state + 5, 15) & BYTE_MASK) {
         g_SaveData.characters[g_Game.members[(s8)state[0]].character_index].inoculations = 1 << (s8)D_8014865D;
         Char_RebuildStats(&g_SaveData.characters[g_Game.members[(s8)state[0]].character_index]);
-        D_80148651 -= 4;
+        g_MenuPhaseSubStep -= 4;
     }
 }
 
@@ -203,9 +203,9 @@ MATCH void Menu_InoculationQuitMessage(void) {
     Menu_DrawInoculationWindow(*slot, 152, 63, 0, 0xFF);
     Menu_InoculationDrawPanel(0);
     if ((Menu_InoculationDrawCursor((u8*)(slot + 5), 16) & BYTE_MASK) != 0) {
-        count      = D_80148651;
-        D_80148654 = 0;
-        D_80148651 = count - 2;
+        count              = g_MenuPhaseSubStep;
+        D_80148654         = 0;
+        g_MenuPhaseSubStep = count - 2;
     }
 }
 
@@ -218,7 +218,7 @@ MATCH void Menu_InoculationRefuseMessage(void) {
     Menu_InoculationDrawPanel(0);
     Menu_DrawCursorFrame(17, (((s8)*slot * 0x36) + 0x3E) & 0xFFFE, 128, 52, 1, 6);
     if (Menu_InoculationDrawCursor(slot + 5, D_8014865F) & BYTE_MASK) {
-        D_80148651 -= 6;
+        g_MenuPhaseSubStep -= 6;
     }
 }
 

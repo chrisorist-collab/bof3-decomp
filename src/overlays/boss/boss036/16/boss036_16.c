@@ -221,7 +221,7 @@ u16 g_BossLungeSoundIds[4] = {0x0600, 0x0601, 0xFFFF, 0xFFFF};
 Callback g_BossModeHandlers[12] = {Boss_InitAnglerScript,     Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
                                    Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_RunLungeRetreatStep,
                                    Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  func_801E5288};
+                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  Battle_EnemyReact};
 
 /* D_800C2064 */
 Callback g_BossStepHandlers[2]             = {Boss_StartLungeAttack, Boss_StepLungeAttack};
@@ -234,7 +234,7 @@ Callback g_BossEnemyScriptModeHandlers[3]  = {Boss_DoNothing, Boss_DoNothing_800
 Callback g_BossSample5ModeHandlers[12] = {Boss_InitSample5Script,    Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
                                           Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_RunLungeRetreatStep,
                                           Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
-                                          Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  func_801E5288};
+                                          Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  Battle_EnemyReact};
 
 /* D_800C20B0 */
 Callback g_BossSample5ScriptHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1B64, Boss_SpawnCastOverlay};

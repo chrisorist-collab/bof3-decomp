@@ -389,6 +389,7 @@ Battle_EnemyResetWhenEffectPlaying = { addr = 0x801E4F34, type = "func", source 
 Battle_EnemyRunEscapeStep = { addr = 0x801E4F64, type = "func", source = "dispatches the mode 9 table by header.step" }
 Battle_EnemyStartEscape = { addr = 0x801E4FA8, type = "func", source = "turns the facing around and starts moving off" }
 Battle_EnemyEndEscape = { addr = 0x801E51DC, type = "func", source = "cancels the turn, one enemy fewer, victory at zero" }
+Battle_EnemyReact = { addr = 0x801E5288, type = "func", source = "Mode BATTLE_ENEMY_MODE_REACT requests the reaction script and checks the damage flags for a block." }
 Battle_EnemyDoNothing = { addr = 0x801E52E8, type = "func", source = "empty; slot 10 of the enemy mode table" }
 Battle_PlayEnemySE = { addr = 0x801E52F0, type = "func", source = "Plays the SE id through SND_SEPlay unless it is the 0xFFFF none value; the callers pass the enemy SE words EnemyBattler.unk_E8 in scripted battles, where other battles play SE 0x600 + type * 2 instead." }
 Battle_RollEnemyDrops = { addr = 0x801E531C, type = "func", source = "Rolls and collects item drops from a defeated enemy." }

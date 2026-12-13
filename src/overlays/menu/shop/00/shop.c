@@ -109,7 +109,7 @@ MATCH void Shop_OpenSlideIn(void) {
     func_801D3710();
     D_80148654 = 6;
     D_801E6058 = 0;
-    D_80148652 += 1;
+    g_MenuPhaseState += 1;
     for (index = 0; index < D_8018E7CC[0]; index++) {
         offset = index * 2;
         result = Item_GetIcon(*(D_8018E7CC + offset + 1), *(D_8018E7CC + offset + 2)) - ITEM_TYPE_FISHING_LURE;
@@ -164,11 +164,11 @@ MATCH void func_801D12FC(void) {
         D_80148654 = 5;
         /* signed byte load is required here: retail uses lb, not lbu */
         if (*mode == 0) {
-            D_80148651 += 1;
+            g_MenuPhaseSubStep += 1;
         } else {
-            D_80148651 += 2;
+            g_MenuPhaseSubStep += 2;
         }
-        D_80148652 = 0;
+        g_MenuPhaseState = 0;
     } else if (*pad & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_UIPanelTasks[0].state = 1;
@@ -177,7 +177,7 @@ MATCH void func_801D12FC(void) {
         D_80148624              = 0;
         D_80148600              = 0;
         D_80148654              = 5;
-        D_80148651 += 3;
+        g_MenuPhaseSubStep += 3;
     }
 }
 
@@ -298,7 +298,7 @@ MATCH void Shop_BuyChooseItem(void) {
         if (g_SaveData.zenny >= (u32)g_ShopItemPrice) {
             D_8014865B = 1;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-            D_80148652 += 1;
+            g_MenuPhaseState += 1;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
         }
@@ -308,8 +308,8 @@ MATCH void Shop_BuyChooseItem(void) {
             g_UIPanelTasks[i + 3].state = 1;
         }
         g_UIPanelTasks[8].state = 1;
-        D_80148651              = 1;
-        D_80148652              = 0;
+        g_MenuPhaseSubStep      = 1;
+        g_MenuPhaseState        = 0;
     }
 }
 
@@ -377,7 +377,7 @@ MATCH void Shop_BuyChooseCount(void) {
         if (g_ShopItemCount != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             D_8014865B = 1;
-            D_80148652 += 1;
+            g_MenuPhaseState += 1;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
         }
@@ -414,23 +414,23 @@ MATCH void Shop_BuyConfirm(void) {
             Item_Add(g_ShopItemCategory, g_ShopItemId, g_ShopItemCount, 0);
             stock = Item_GetIcon(g_ShopItemCategory, g_ShopItemId);
             if (D_801E6058 != 0 && g_ShopItemCategory != 0 && ((u32)((stock - 0xA) & BYTE_MASK) >= 2)) {
-                *toggle    = 1;
-                D_80148652 = D_80148652 + 1;
+                *toggle          = 1;
+                g_MenuPhaseState = g_MenuPhaseState + 1;
             } else {
                 u8* mode;
 
-                mode  = &D_80148652;
+                mode  = &g_MenuPhaseState;
                 *mode = *mode - 2;
             }
             return;
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        D_80148652 -= 2;
+        g_MenuPhaseState -= 2;
         return;
     }
     if (*pad & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        D_80148652 -= 2;
+        g_MenuPhaseState -= 2;
     }
 }
 
@@ -529,14 +529,14 @@ MATCH void Shop_BuyChooseMember(void) {
             g_UIPanelTasks[20].active = 0;
             D_801E6054                = 0;
             D_80148654                = 5;
-            D_80148652 += 1;
+            g_MenuPhaseState += 1;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
         }
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_UIPanelTasks[20].active = 0;
-        D_80148652 -= 4;
+        g_MenuPhaseState -= 4;
     }
 }
 
@@ -574,7 +574,7 @@ MATCH void Shop_BuyEquip(void) {
         Shop_Equip(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*cursor]],
                    (selection + (D_801E6054 + 0xFF)) & BYTE_MASK, g_ShopItemId);
         Char_RebuildStats(&g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*cursor]]]);
-        D_80148652 += 1;
+        g_MenuPhaseState += 1;
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         for (index = 0; index < Party_CountOrder(PARTY_ORDER_FIELD); index++) {
@@ -585,7 +585,7 @@ MATCH void Shop_BuyEquip(void) {
             }
         }
         g_UIPanelTasks[6].state = 1;
-        step                    = &D_80148652;
+        step                    = &g_MenuPhaseState;
         (*step)--;
     }
 }
@@ -762,7 +762,7 @@ MATCH void Shop_SellChooseItem(void) {
                 g_ShopItemCountMax = g_ItemCategoryCounts[g_ShopItemCategory][(s8)selected_cursor];
                 g_ShopItemCount    = 1;
                 g_ShopItemPrice    = Shop_GetSellPrice(g_ShopItemCategory, g_ShopItemId, D_801E606C);
-                counter            = &D_80148652;
+                counter            = &g_MenuPhaseState;
                 *counter           = *counter + 1;
                 return;
             }
@@ -773,7 +773,7 @@ MATCH void Shop_SellChooseItem(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             g_UIPanelTasks[7].state = 1;
             D_80148654              = 7;
-            D_80148652 += 3;
+            g_MenuPhaseState += 3;
         }
     }
 }
@@ -828,12 +828,12 @@ MATCH void Shop_SellChooseCount(void) {
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         D_8014865B = 1;
-        D_80148652 += 1;
+        g_MenuPhaseState += 1;
         return;
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        (LOB(D_80148652))--;
+        (LOB(g_MenuPhaseState))--;
     }
 }
 
@@ -875,13 +875,13 @@ MATCH void Shop_SellConfirm(void) {
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         }
-        counter = &D_80148652;
+        counter = &g_MenuPhaseState;
         *counter -= 2;
         return;
     }
     if (*pad & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        D_80148652 -= 2;
+        g_MenuPhaseState -= 2;
     }
 }
 

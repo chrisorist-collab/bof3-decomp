@@ -6,15 +6,15 @@
 #include "overlays/bmagic/bmagic.h"
 
 extern void (*D_801EF9C0[])(void);
-extern void (*g_BMagicDeathSparkStepHandlers[])(void);
+extern Callback g_BMagicDeathSparkStepHandlers[4];
 /* Per blade of the four-blade fan: the two corner radii, the two corner angles and the phase of the height wave. */
-extern s16 g_BMagicDeathWedgeInner[];
-extern s16 g_BMagicDeathWedgeOuter[];
-extern s16 g_BMagicDeathWedgeStartAngles[];
-extern s16 g_BMagicDeathWedgeEndAngles[];
-extern u8  g_BMagicDeathWedgePhases[];
+extern s16      g_BMagicDeathWedgeInner[];
+extern s16      g_BMagicDeathWedgeOuter[];
+extern s16      g_BMagicDeathWedgeStartAngles[];
+extern s16      g_BMagicDeathWedgeEndAngles[];
+extern u8       g_BMagicDeathWedgePhases[];
 /* The effect work rows the module runner walks (stride 0x20). */
-extern u8  g_BMagicDeathOrbits[];
+extern u8       g_BMagicDeathOrbits[];
 
 /* func_801EF52C */
 void Effect_SetOrbitModelMatrix(void);

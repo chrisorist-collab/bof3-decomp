@@ -5,12 +5,13 @@ Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table inde
 Area_LiftCameraStart = { addr = 0x801F2C48, type = "func", source = "sets the camera distance and refresh count and marks the party records" }
 Area_DrawScreenTintOp = { addr = 0x801F2CB4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_LiftCameraPull = { addr = 0x801F2CD4, type = "func", source = "counts down and pulls the camera distance back each frame" }
+Area_AdvanceLiftCamera = { addr = 0x801F2DAC, type = "func", source = "Advances the scenario sub-step and clears the camera actor." }
 Area_DrawScreenTint = { addr = 0x801F2DE0, type = "func", source = "Draws a semi-transparent tile over the whole screen in the colour of the task tint." }
 Area_ActorPlaceAtFocus = { addr = 0x801F2EC4, type = "func", source = "Copies D_80147A8C, g_AreaFocusY and D_80147A94 into the actor position at bytes 0x34, 0x38 and 0x3C." }
 Area_RunSubStep = { addr = 0x801F2EFC, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_LiftDustSpawn = { addr = 0x801F3140, type = "func", source = "spawns dust effects every fourth frame across a span" }
 Area_SceneRunEvent = { addr = 0x801F3460, type = "func", source = "Runs the area's scene event: pans the camera between the Caer Xhan and station edges, then requests the Myria Station or Caer Xhan lift area change." }
 Area_LiftRideInit = { addr = 0x801F36CC, type = "func", source = "sets the focus and offsets on entry from the previous area" }
-g_AreaModeHandlers = { addr = 0x801F37D0, type = "Callback", size = 0xD6C, source = "routine table dispatched by Area_RunMode (Mode byte) Size: the gap to the next row, an upper bound." }
+g_AreaModeHandlers = { addr = 0x801F37D0, type = "Callback", size = 0x10, source = "Four lift camera callbacks before the script bytes at 0x801F37E0." }
 g_AreaLoad = { addr = 0x801F453C, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaSubStepHandlers = { addr = 0x801F4580, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }

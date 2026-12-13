@@ -13,16 +13,19 @@ ASSERT_PSX_SIZE(BMagicKyrieOrbStepHandlers, 0x10);
 
 /* D_801EEC04 */
 extern BMagicKyrieOrbStepHandlers g_BMagicKyrieModeHandlers;
-/* The x/y speed pairs the step indexes by the work counter. */
-extern s16                        D_801F004C[];
-/* D_801F004E */
-extern s16                        g_BMagicKyrieWaveOffsets[];
+
+/* Each orb reads two adjacent edges from the eight-entry table. */
+enum {
+    KYRIE_ORB_COUNT = 7
+};
+
+extern s16          g_BMagicKyrieWaveEdges[KYRIE_ORB_COUNT + 1];
 /* The ray colours the work counter picks: red, green and blue per row. */
-extern u8                         D_801F005C[][3];
+extern u8           D_801F005C[][3];
 /* The step handlers the bank-swap runner dispatches. */
 /* D_801F0078 */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect               D_801F00A0[];
+extern BattleEffect D_801F00A0[];
 #define BMAGIC_EFFECT_SLOTS D_801F00A0
 #define BMAGIC_EFFECT_COUNT 64
 

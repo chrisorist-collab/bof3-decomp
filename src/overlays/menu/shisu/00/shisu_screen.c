@@ -363,7 +363,7 @@ MATCH void Shisu_StartColorFade(void) {
         D_801D9EF4[0]          = g_ShisuBase[0];
         D_801D9EF4[1]          = g_ShisuBase[1];
         D_801D9EF4[2]          = g_ShisuBase[2];
-        D_80148652++;
+        g_MenuPhaseState++;
     }
 }
 
@@ -406,7 +406,7 @@ MATCH void func_801D1A20(void) {
     *fade = *fade + 8;
     if (*fade == 0) {
         *fade = 0xF8;
-        D_80148652 += 1;
+        g_MenuPhaseState += 1;
     }
 }
 
@@ -428,7 +428,7 @@ MATCH void Shisu_StepColorFade(void) {
     if (*fade == 0) {
         D_801DA0C0.header.mode = 5;
         D_801DA048.header.mode = 1;
-        D_80148652             = 0;
+        g_MenuPhaseState       = 0;
         g_ShisuTopping[0]      = D_801D9EF0[0];
         g_ShisuTopping[1]      = D_801D9EF0[1];
         g_ShisuTopping[2]      = D_801D9EF0[2];
@@ -436,7 +436,7 @@ MATCH void Shisu_StepColorFade(void) {
         g_ShisuBase[1]         = D_801D9EF4[1];
         g_ShisuBase[2]         = D_801D9EF4[2];
         g_ShisuIngredients.rounds++;
-        D_80148651 -= 2;
+        g_MenuPhaseSubStep -= 2;
     }
 }
 

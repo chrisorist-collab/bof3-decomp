@@ -42,12 +42,12 @@ MATCH void Menu_SaveWaitAnswer(void) {
     MENU_DRAW_HEADER();
     if (g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM) {
         if (D_8014865B == 0) {
-            count      = D_80148651;
-            D_80148654 = 0;
-            D_80148651 = count + 1;
+            count              = g_MenuPhaseSubStep;
+            D_80148654         = 0;
+            g_MenuPhaseSubStep = count + 1;
         } else {
-            D_80148651 = 3;
-            D_80148652 = 0;
+            g_MenuPhaseSubStep = 3;
+            g_MenuPhaseState   = 0;
         }
     }
 }
@@ -180,14 +180,14 @@ MATCH void Shop_CampRestPlayJingle(void) {
 
     Shop_ClearScreenTile();
     SND_XAStartStream(0, 1);
-    count      = D_80148651;
-    D_80148654 = 0x96;
-    D_80148651 = count + 1;
+    count              = g_MenuPhaseSubStep;
+    D_80148654         = 0x96;
+    g_MenuPhaseSubStep = count + 1;
 }
 
 /* func_801D65EC */
 MATCH void Shop_CampRestWaitJingle(void) {
-    ETC_ADVANCE_CUE_AFTER_COUNTDOWN(D_80148651);
+    ETC_ADVANCE_CUE_AFTER_COUNTDOWN(g_MenuPhaseSubStep);
 }
 
 /* func_801D6668 */

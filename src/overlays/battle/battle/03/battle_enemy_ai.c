@@ -1232,7 +1232,8 @@ MATCH void Battle_EnemyEndEscape(void) {
     func_800ACFF4();
 }
 
-MATCH void func_801E5288(void) {
+/* func_801E5288 */
+MATCH void Battle_EnemyReact(void) {
     EnemyBattler* enemy;
 
     Battle_RequestEnemyScript(4);

@@ -340,7 +340,7 @@ Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,
                                    Battle_EnemyUpdateAction,
                                    Battle_EnemyRunEscapeStep,
                                    Battle_EnemyDoNothing,
-                                   func_801E5288};
+                                   Battle_EnemyReact};
 
 /* D_800C26FC */
 Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
@@ -357,7 +357,7 @@ Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing_800C1D98, Boss_DoNot
 Callback g_BossSample3ModeHandlers[12] = {
     Boss_InitSample3Script,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C276C */
 Callback g_BossSample3ScriptHandlers[3] = {Boss_DoNothing_800C1E90, Boss_DoNothing_800C1E98, Boss_DoNothing_800C1EA0};

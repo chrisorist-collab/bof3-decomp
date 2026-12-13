@@ -37,7 +37,7 @@ MATCH void Menu_ItemsOpen(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     D_801ED618 = 0;
     D_80148654 = 5;
-    D_80148651 += 1;
+    g_MenuPhaseSubStep += 1;
 }
 
 /* func_801D2E48 */
@@ -48,9 +48,9 @@ MATCH void Menu_ItemsOpenWait(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     timer = &D_80148654;
     if (TIMER_EXPIRED(*timer)) {
-        count      = D_80148651;
-        *timer     = 0;
-        D_80148651 = count + 1;
+        count              = g_MenuPhaseSubStep;
+        *timer             = 0;
+        g_MenuPhaseSubStep = count + 1;
     }
 }
 
@@ -90,14 +90,14 @@ MATCH void Menu_ItemsChooseCommand(void) {
         g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.selected = D_801ED618;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         if (D_801ED618 == 1) {
-            u8* step = &D_80148651;
+            u8* step = &g_MenuPhaseSubStep;
 
-            D_80148652 = 0;
+            g_MenuPhaseState = 0;
             *step += 3;
             return;
         }
         if (D_801ED618 == 3) {
-            u8* step = &D_80148651;
+            u8* step = &g_MenuPhaseSubStep;
 
             D_80148504.group        = 4;
             D_80148504.group_first  = s_ChoiceMenuValues[4];
@@ -106,7 +106,7 @@ MATCH void Menu_ItemsChooseCommand(void) {
             return;
         }
         {
-            u8* step  = &D_80148651;
+            u8* step  = &g_MenuPhaseSubStep;
             s32 group = D_80148504.group;
             s32 group_cursor;
             u8  next;
@@ -133,7 +133,7 @@ MATCH void Menu_ItemsChooseCommand(void) {
 
             *value += 5;
         }
-        D_80148651 += 2;
+        g_MenuPhaseSubStep += 2;
     }
 }
 
@@ -575,7 +575,7 @@ MATCH void Menu_ItemsConfirmDiscard(void) {
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         }
-        step = &D_80148651;
+        step = &g_MenuPhaseSubStep;
         *step -= 3;
         slot->flags = 0xFF;
         return;
@@ -583,7 +583,7 @@ MATCH void Menu_ItemsConfirmDiscard(void) {
     if (pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         D_80148504.drawn_cursor = GAME_NONE;
-        D_80148651 -= 3;
+        g_MenuPhaseSubStep -= 3;
     }
 }
 
@@ -647,7 +647,7 @@ MATCH void Menu_ItemsChooseTarget(void) {
     }
     g_UIPanelTasks[19].active      = 0;
     LOBU(g_UIPanelTasks[13].flags) = 0xFF;
-    D_80148651 -= 4;
+    g_MenuPhaseSubStep -= 4;
 }
 
 /* func_801D455C */
@@ -722,7 +722,7 @@ MATCH void Menu_ItemsBrowseVital(void) {
     if (panel->confirm_timer == 0) {
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-            state_counter       = &D_80148651;
+            state_counter       = &g_MenuPhaseSubStep;
             panel->group        = 0;
             panel->group_cursor = 0xFF;
             panel->drawn_cursor = GAME_NONE;
@@ -1050,7 +1050,7 @@ MATCH void Menu_EquipOpen(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     D_801ED620 = 0;
     D_80148654 = 5;
-    D_80148651 += 1;
+    g_MenuPhaseSubStep += 1;
 }
 
 /* func_801D5348 */
@@ -1192,7 +1192,7 @@ MATCH void Menu_StartChooseMember(void) {
             g_UIPanelTasks[14].u.addr.unk_10    = 0;
             g_PartyCursor                       = g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor;
             D_80148654                          = 5;
-            D_80148651++;
+            g_MenuPhaseSubStep++;
         } else if (LOB(D_801ED620) == 3) {
             g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 0;
             g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group        = ITEM_CATEGORY_WEAPON;
@@ -1206,7 +1206,7 @@ MATCH void Menu_StartChooseMember(void) {
         g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].active = 0;
         D_80148654                                           = 0;
         D_80148663                                           = g_PartyCursor;
-        D_80148651 -= 1;
+        g_MenuPhaseSubStep -= 1;
     }
 }
 
@@ -1303,7 +1303,7 @@ MATCH void func_801D5A28(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         g_UIPanelTasks[14].v.equip.cursor =
             s_SkillOrderTypes[g_UIPanelTasks[13].v.items.cursor][g_UIPanelTasks[13].v.items.group];
-        step                             = &D_80148651;
+        step                             = &g_MenuPhaseSubStep;
         g_UIPanelTasks[13].v.items.first = g_UIPanelTasks[13].v.items.group;
         (*step)++;
         return;
@@ -1335,7 +1335,7 @@ MATCH void func_801D5A28(void) {
         }
         g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 0;
         D_80148654                                     = 0;
-        D_80148651 -= 2;
+        g_MenuPhaseSubStep -= 2;
     }
 }
 
@@ -1552,7 +1552,7 @@ MATCH void func_801D639C(void) {
         g_UIPanelTasks[MENU_START_PANEL_CURSOR].active              = 0;
         g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.group        = ITEM_CATEGORY_EMPTY;
         D_80148654                                                  = 0;
-        D_80148651 -= 5;
+        g_MenuPhaseSubStep -= 5;
     }
 }
 

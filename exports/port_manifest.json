@@ -442,9 +442,6 @@
     [2148828718,"D_8014862E"],
     [2148828719,"D_8014862F"],
     [2148828740,"D_80148644"],
-    [2148828752,"D_80148650"],
-    [2148828753,"D_80148651"],
-    [2148828754,"D_80148652"],
     [2148828755,"D_80148653"],
     [2148828756,"D_80148654"],
     [2148828757,"D_80148655"],
@@ -1097,7 +1094,6 @@
     [2149515092,"D_801EFF54"],
     [2149515264,"D_801F0000"],
     [2149515284,"D_801F0014"],
-    [2149515340,"D_801F004C"],
     [2149515356,"D_801F005C"],
     [2149515380,"D_801F0074"],
     [2149515392,"D_801F0080"],
@@ -2886,7 +2882,6 @@
     [2149455488,"func_801E1680"],
     [2149459900,"func_801E27BC"],
     [2149465736,"func_801E3E88"],
-    [2149470856,"func_801E5288"],
     [2149472524,"func_801E590C"],
     [2149485844,"func_801E8D14"],
     [2149486708,"func_801E9074"],
@@ -4083,7 +4078,7 @@
         [2149470120,280,"Battle_EnemyStartEscape"],
         [2149470400,284,"func_801E50C0"],
         [2149470684,172,"Battle_EnemyEndEscape"],
-        [2149470856,96,"func_801E5288"],
+        [2149470856,96,"Battle_EnemyReact"],
         [2149470952,8,"Battle_EnemyDoNothing"],
         [2149470960,44,"Battle_PlayEnemySE"],
         [2149471004,464,"Battle_RollEnemyDrops"],
@@ -9179,7 +9174,8 @@
         [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicKyrieModeHandlers",16],
         [2149515336,"g_BMagicEffectModeHandlers",4],
-        [2149515342,"g_BMagicKyrieWaveOffsets",42],
+        [2149515340,"g_BMagicKyrieWaveEdges",16],
+        [2149515342,"g_BMagicKyrieWaveOffsets",14],
         [2149515384,"s_BMagicKyrieMoteStepHandlers",8],
         [2149515392,"g_BMagicKyrieSpriteSizes",32]
       ],
@@ -9583,7 +9579,7 @@
         [2149496032,"g_BattleEffectBattler",4],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",4],
-        [2149510148,"g_BMagicFireWhipModeHandlers",32],
+        [2149510148,"g_BMagicFireWhipModeHandlers",28],
         [2149510180,"jtbl_801EEC24",32],
         [2149519860,"g_BMagicFireWhipDirs",40],
         [2149519900,"g_BMagicEffectModeHandlers",20],
@@ -11998,8 +11994,7 @@
       ],
       "id":"emi/boss/boss002/16",
       "imports":[
-        [2148192244,"func_800ACFF4",["emi/battle/battle/15"]],
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
+        [2148192244,"func_800ACFF4",["emi/battle/battle/15"]]
       ],
       "load":2148276224,
       "module_id":287,
@@ -12114,8 +12109,7 @@
       ],
       "id":"emi/boss/boss007/16",
       "imports":[
-        [2149442912,"func_801DE560",["emi/battle/battle/03"]],
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
+        [2149442912,"func_801DE560",["emi/battle/battle/03"]]
       ],
       "load":2148276224,
       "module_id":289,
@@ -12203,9 +12197,7 @@
         [2148279148,724,"Boss_DrawGlowRing"]
       ],
       "id":"emi/boss/boss008/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":290,
       "ptr_aliases":[],
@@ -12253,9 +12245,7 @@
         [2148277464,316,"Boss_AmalgamDeathDrawFade"]
       ],
       "id":"emi/boss/boss012/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":291,
       "ptr_aliases":[],
@@ -12325,8 +12315,7 @@
       "id":"emi/boss/boss013/16",
       "imports":[
         [2148190036,"func_800AC754",["emi/battle/battle/15"]],
-        [2149442912,"func_801DE560",["emi/battle/battle/03"]],
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
+        [2149442912,"func_801DE560",["emi/battle/battle/03"]]
       ],
       "load":2148276224,
       "module_id":292,
@@ -12377,9 +12366,7 @@
         [2148277024,8,"Boss_EndSample8Battle"]
       ],
       "id":"emi/boss/boss014/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":293,
       "ptr_aliases":[],
@@ -12416,9 +12403,7 @@
         [2148276604,32,"Boss_EndBattle"]
       ],
       "id":"emi/boss/boss015/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":294,
       "ptr_aliases":[],
@@ -12458,9 +12443,7 @@
         [2148276816,32,"Boss_EndBattle"]
       ],
       "id":"emi/boss/boss017/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":295,
       "ptr_aliases":[],
@@ -12556,9 +12539,7 @@
         [2148280996,404,"Boss_SyncDodaiTiles"]
       ],
       "id":"emi/boss/boss018/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":296,
       "ptr_aliases":[],
@@ -12611,8 +12592,7 @@
       ],
       "id":"emi/boss/boss021/16",
       "imports":[
-        [2148190036,"func_800AC754",["emi/battle/battle/15"]],
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
+        [2148190036,"func_800AC754",["emi/battle/battle/15"]]
       ],
       "load":2148276224,
       "module_id":297,
@@ -12656,8 +12636,7 @@
       ],
       "id":"emi/boss/boss022/13",
       "imports":[
-        [2148190036,"func_800AC754",["emi/battle/battle/15"]],
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
+        [2148190036,"func_800AC754",["emi/battle/battle/15"]]
       ],
       "load":2148276224,
       "module_id":298,
@@ -12692,9 +12671,7 @@
         [2148276752,48,"Boss_EndBattle"]
       ],
       "id":"emi/boss/boss023/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":299,
       "ptr_aliases":[],
@@ -12743,9 +12720,7 @@
         [2148277052,8,"Boss_EndSample10Battle"]
       ],
       "id":"emi/boss/boss024/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":300,
       "ptr_aliases":[],
@@ -12831,9 +12806,7 @@
         [2148282504,236,"Boss_BeydDrawTurnCounter"]
       ],
       "id":"emi/boss/boss025/13",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":301,
       "ptr_aliases":[],
@@ -12894,9 +12867,7 @@
         [2148278560,32,"Boss_ResetEffect"]
       ],
       "id":"emi/boss/boss028/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":302,
       "ptr_aliases":[],
@@ -12933,9 +12904,7 @@
         [2148276616,32,"Boss_EndBattle"]
       ],
       "id":"emi/boss/boss029/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":303,
       "ptr_aliases":[],
@@ -12982,9 +12951,7 @@
         [2148276868,48,"Boss_EndBattle"]
       ],
       "id":"emi/boss/boss030/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":304,
       "ptr_aliases":[],
@@ -13025,8 +12992,7 @@
       ],
       "id":"emi/boss/boss031/13",
       "imports":[
-        [2148190036,"func_800AC754",["emi/battle/battle/15"]],
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
+        [2148190036,"func_800AC754",["emi/battle/battle/15"]]
       ],
       "load":2148276224,
       "module_id":305,
@@ -13068,8 +13034,7 @@
       ],
       "id":"emi/boss/boss032/16",
       "imports":[
-        [2148190036,"func_800AC754",["emi/battle/battle/15"]],
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
+        [2148190036,"func_800AC754",["emi/battle/battle/15"]]
       ],
       "load":2148276224,
       "module_id":306,
@@ -13136,8 +13101,7 @@
       "id":"emi/boss/boss033/16",
       "imports":[
         [2148192244,"func_800ACFF4",["emi/battle/battle/15"]],
-        [2148201140,"func_800AF2B4",["emi/battle/battle/15"]],
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
+        [2148201140,"func_800AF2B4",["emi/battle/battle/15"]]
       ],
       "load":2148276224,
       "module_id":307,
@@ -13201,8 +13165,7 @@
       ],
       "id":"emi/boss/boss034/16",
       "imports":[
-        [2148190036,"func_800AC754",["emi/battle/battle/15"]],
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
+        [2148190036,"func_800AC754",["emi/battle/battle/15"]]
       ],
       "load":2148276224,
       "module_id":308,
@@ -13264,9 +13227,7 @@
         [2148277500,8,"Boss_EndSample9Battle"]
       ],
       "id":"emi/boss/boss035/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":309,
       "ptr_aliases":[],
@@ -13327,9 +13288,7 @@
         [2148278272,32,"Boss_ResetEffect"]
       ],
       "id":"emi/boss/boss036/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":310,
       "ptr_aliases":[],
@@ -13364,9 +13323,7 @@
         [2148276616,8,"Boss_EndBattle"]
       ],
       "id":"emi/boss/boss037/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":311,
       "ptr_aliases":[],
@@ -13415,9 +13372,7 @@
         [2148277256,8,"Boss_EndSample6Battle"]
       ],
       "id":"emi/boss/boss038/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":312,
       "ptr_aliases":[],
@@ -13466,9 +13421,7 @@
         [2148277012,8,"Boss_EndHugeSlugBattle"]
       ],
       "id":"emi/boss/boss040/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":313,
       "ptr_aliases":[],
@@ -13503,9 +13456,7 @@
         [2148276616,8,"Boss_EndBattle"]
       ],
       "id":"emi/boss/boss042/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":314,
       "ptr_aliases":[],
@@ -13554,9 +13505,7 @@
         [2148277012,8,"Boss_EndManmoBattle"]
       ],
       "id":"emi/boss/boss049/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":315,
       "ptr_aliases":[],
@@ -13597,9 +13546,7 @@
         [2148276972,72,"Effect_PlayOnce"]
       ],
       "id":"emi/boss/boss050/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":316,
       "ptr_aliases":[],
@@ -13647,9 +13594,7 @@
         [2148277628,52,"Effect_StartPlaying"]
       ],
       "id":"emi/boss/boss051/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":317,
       "ptr_aliases":[],
@@ -13696,8 +13641,7 @@
       ],
       "id":"emi/boss/boss052/16",
       "imports":[
-        [2148190036,"func_800AC754",["emi/battle/battle/15"]],
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
+        [2148190036,"func_800AC754",["emi/battle/battle/15"]]
       ],
       "load":2148276224,
       "module_id":318,
@@ -13749,9 +13693,7 @@
         [2148278320,72,"Boss_HitDropProjectile"]
       ],
       "id":"emi/boss/boss054/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":319,
       "ptr_aliases":[],
@@ -13847,9 +13789,7 @@
         [2148283012,592,"Boss_CopyEffectTransform"]
       ],
       "id":"emi/boss/boss055/16",
-      "imports":[
-        [2149470856,"func_801E5288",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":320,
       "ptr_aliases":[],
@@ -14069,7 +14009,7 @@
         [2148813042,"g_CasinoPayoutSet",1],
         [2149510144,"g_FairyVillageOverlayHeader",12],
         [2149510156,"jtbl_801EEC0C",56],
-        [2149510216,"g_FairyGifts",92],
+        [2149510216,"g_FairyGifts",80],
         [2149524972,"g_FairyCommu01StepHandlers",24],
         [2149524996,"g_FairyGiftStepHandlers",12],
         [2149525008,"g_FairyExploreRewardStepHandlers",4],
@@ -24817,7 +24757,8 @@
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",24],
         [2149526556,"jtbl_801F2C1C",20],
-        [2149530300,"g_AreaStepHandlers",4776]
+        [2149530292,"s_WallTrailModeHandlers",24],
+        [2149530300,"g_AreaStepHandlers",16]
       ],
       "disc_id":"BIN/WORLD00/AREA027.EMI#13",
       "funcs":[
@@ -24847,7 +24788,9 @@
       "imports":[],
       "load":2149526528,
       "module_id":79,
-      "ptr_aliases":[],
+      "ptr_aliases":[
+        [2149530300,"g_AreaStepHandlers","s_WallTrailModeHandlers",2]
+      ],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
         [2149526532,2149526556,".rodata","wall_trail"],
@@ -25455,7 +25398,8 @@
     {
       "code":[2149526528,2149533968],
       "data":[
-        [2149531520,"g_AreaModeHandlers",2364],
+        [2149531500,"s_MarkerModeHandlers",32],
+        [2149531520,"g_AreaModeHandlers",12],
         [2149533884,"g_AreaLoad",68],
         [2149533952,"g_AreaSubStepHandlers",8]
       ],
@@ -25489,7 +25433,9 @@
       "imports":[],
       "load":2149526528,
       "module_id":84,
-      "ptr_aliases":[],
+      "ptr_aliases":[
+        [2149531520,"g_AreaModeHandlers","s_MarkerModeHandlers",5]
+      ],
       "subsegments":[
         [2149526528,2149526532,".data","area032_13"],
         [2149526532,2149529012,"c","area032_13"],
@@ -31001,7 +30947,7 @@
       "data":[
         [2148813038,"g_SceneEventTimer",2],
         [2149526528,"g_AreaModuleId",4],
-        [2149529552,"g_AreaModeHandlers",3436],
+        [2149529552,"g_AreaModeHandlers",16],
         [2149532988,"g_AreaLoad",68],
         [2149533056,"g_AreaSubStepHandlers",16]
       ],
@@ -31011,7 +30957,7 @@
         [2149526600,108,"Area_LiftCameraStart"],
         [2149526708,32,"Area_DrawScreenTintOp"],
         [2149526740,216,"Area_LiftCameraPull"],
-        [2149526956,52,"func_801F2DAC"],
+        [2149526956,52,"Area_AdvanceLiftCamera"],
         [2149527008,228,"Area_DrawScreenTint"],
         [2149527236,56,"Area_ActorPlaceAtFocus"],
         [2149527292,68,"Area_RunSubStep"],
@@ -31848,7 +31794,7 @@
       "code":[2149526528,2149530534],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149530288,"g_AreaPlantPulseShades",246]
+        [2149530288,"g_AreaPlantPulseShades",4]
       ],
       "disc_id":"BIN/WORLD04/AREA169.EMI#13",
       "funcs":[
@@ -31959,7 +31905,7 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",88],
-        [2149531528,"g_AreaPlantPulseShades",522]
+        [2149531528,"g_AreaPlantPulseShades",4]
       ],
       "disc_id":"BIN/WORLD04/AREA171.EMI#13",
       "funcs":[
@@ -33685,11 +33631,11 @@
         [2148813136,"g_MessageSpeed",1],
         [2148813137,"g_SndMono",1],
         [2148813138,"g_WindowStyle",1],
-        [2148813139,"g_WindowClut",3],
-        [2148813142,"g_AutoRun",18],
+        [2148813139,"g_WindowClut",1],
+        [2148813142,"g_AutoRun",1],
         [2148813160,"g_Characters",1312],
         [2148814472,"g_SceneFlagRows",160],
-        [2148814488,"g_Scenario2Flags",144],
+        [2148814488,"g_Scenario2Flags",8],
         [2148814632,"g_SceneEventFlags",40],
         [2148814672,"g_Zenny",4],
         [2148814680,"g_PartyFormation",1],
@@ -33706,7 +33652,7 @@
         [2148814887,"g_FishingLureQty",0],
         [2148814888,"g_FishingRod",0],
         [2148814889,"g_SndBGMId",1],
-        [2148814892,"g_BattleCount",32],
+        [2148814892,"g_BattleCount",4],
         [2148814924,"g_InventoryIds",512],
         [2148815436,"g_InventoryCounts",512],
         [2148815948,"g_VitalItemIds",32],
@@ -33715,7 +33661,7 @@
         [2148816212,"g_GameCelerityTimer",4],
         [2148816216,"g_GameBonebreakTimer",4],
         [2148816328,"g_FairyJobs",480],
-        [2148816808,"g_FairyRooms",480],
+        [2148816808,"g_FairyRooms",64],
         [2148816809,"D_801457A9",0],
         [2148817288,"g_GfxPalettePending",1],
         [2148817292,"g_GfxPrimCursor",4],
@@ -33944,10 +33890,10 @@
         [2148828616,"g_BattleTargetCursorCol",2],
         [2148828744,"g_UIPanelCurrent",4],
         [2148828748,"g_UIPanelMode",1],
-        [2148828752,"D_80148650",1],
+        [2148828752,"g_MenuPhaseStep",1],
         [2148828752,"g_MenuStep",3],
-        [2148828753,"D_80148651",1],
-        [2148828754,"D_80148652",1],
+        [2148828753,"g_MenuPhaseSubStep",1],
+        [2148828754,"g_MenuPhaseState",1],
         [2148828755,"D_80148653",1],
         [2148828756,"g_ConfigSelect",2],
         [2148828758,"g_InoculationState",8],
@@ -34289,7 +34235,7 @@
         [2149114064,"_svm_rattr",0],
         [2149114088,"_svm_sreg_dirty",0],
         [2149114112,"_svm_vab_pg",0],
-        [2149114176,"g_SndVoiceStatus",232],
+        [2149114176,"g_SndVoiceStatus",96],
         [2149114272,"_svm_vab_vh",0],
         [2149114336,"_svm_damper",0],
         [2149114344,"_svm_vab_tn",0],

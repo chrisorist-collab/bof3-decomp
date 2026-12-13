@@ -19,9 +19,9 @@ MATCH void Shop_Step9Sub0Step0(void) {
     u8 count;
 
     func_801E2650();
-    count      = D_80148652;
-    D_80148654 = 6;
-    D_80148652 = count + 1;
+    count            = g_MenuPhaseState;
+    D_80148654       = 6;
+    g_MenuPhaseState = count + 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
 }
 
@@ -35,9 +35,9 @@ MATCH void Shop_Step9Sub0Step1(void) {
     temp   = *timer - 1;
     *timer = temp;
     if (temp == 0) {
-        count      = D_80148651;
-        D_80148652 = 0;
-        D_80148651 = count + 1;
+        count              = g_MenuPhaseSubStep;
+        g_MenuPhaseState   = 0;
+        g_MenuPhaseSubStep = count + 1;
     }
 }
 
@@ -107,7 +107,7 @@ MATCH void Shop_Step9Sub1Step0(void) {
                 g_UIPanelTasks[1].state   = 3;
                 g_UIPanelTasks[21].active = 0;
                 D_80148654                = 8;
-                D_80148652 += 1;
+                g_MenuPhaseState += 1;
             } else {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
             }
@@ -118,8 +118,8 @@ MATCH void Shop_Step9Sub1Step0(void) {
             g_UIPanelTasks[1].state   = 1;
             g_UIPanelTasks[21].active = 0;
             D_80148654                = 0xA;
-            D_80148652                = 0;
-            D_80148651 += 1;
+            g_MenuPhaseState          = 0;
+            g_MenuPhaseSubStep += 1;
         }
     }
 }
@@ -146,7 +146,7 @@ MATCH void Shop_Step9Sub1Step1(void) {
         g_UIPanelTasks[3].state       = 1;
         g_UIPanelTasks[1].v.rows.mark = 0x7F;
         *counter                      = 8;
-        D_80148652++;
+        g_MenuPhaseState++;
     }
 }
 
@@ -159,7 +159,7 @@ MATCH void Shop_Step9Sub1Step2(void) {
     temp   = *timer - 1;
     *timer = temp;
     if (temp == 0) {
-        D_80148652 -= 2;
+        g_MenuPhaseState -= 2;
     }
 }
 

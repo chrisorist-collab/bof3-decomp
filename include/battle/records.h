@@ -682,8 +682,8 @@ typedef enum BattleEnemyMode {
     BATTLE_ENEMY_MODE_ACTION       = 8,  /* Battle_EnemyUpdateAction */
     BATTLE_ENEMY_MODE_ESCAPE       = 9,  /* Battle_EnemyRunEscapeStep */
     BATTLE_ENEMY_MODE_UNK_10       = 10, /* Battle_EnemyDoNothing */
-    BATTLE_ENEMY_MODE_REACT        = 11, /* damage/flinch reaction (func_801E5288; boss001 overrides with collapse) */
-    BATTLE_ENEMY_MODE_COUNT        = 12,
+    BATTLE_ENEMY_MODE_REACT = 11, /* damage/flinch reaction (Battle_EnemyReact; boss001 overrides with collapse) */
+    BATTLE_ENEMY_MODE_COUNT = 12,
 } BattleEnemyMode;
 
 /* How the battle went at 0x80146324. */

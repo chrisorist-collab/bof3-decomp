@@ -85,10 +85,10 @@ MATCH void Menu_ChoosePartyCommand(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 0;
-        D_80148652                                     = 0;
+        g_MenuPhaseState                               = 0;
         D_80148654                                     = 5;
         g_UIPanelTasks[18].v.commands.selected         = g_MenuPartyCommand;
-        slot                                           = &D_80148651;
+        slot                                           = &g_MenuPhaseSubStep;
         prev                                           = *slot;
         *slot                                          = g_MenuPartyCommand + (prev + 1);
         return;
@@ -101,9 +101,9 @@ MATCH void Menu_ChoosePartyCommand(void) {
         g_UIPanelTasks[MENU_START_PANEL_CURSOR].active     = 0;
         g_UIPanelTasks[19].active                          = 0;
         g_UIPanelTasks[20].active                          = 0;
-        D_80148652                                         = 0;
+        g_MenuPhaseState                                   = 0;
         D_80148654                                         = 5;
-        cursor                                             = &D_80148651;
+        cursor                                             = &g_MenuPhaseSubStep;
         *cursor += 3;
     }
 }
@@ -234,12 +234,12 @@ MATCH void Menu_UpdateFormation(void) {
                 }
             }
             D_80148654 = 5;
-            D_80148652 += 1;
+            g_MenuPhaseState += 1;
         } else {
-            D_80148651 = 6;
-            D_80148652 = 0;
-            *entry     = 0;
-            substate   = &g_GameEntrySubstate;
+            g_MenuPhaseSubStep = 6;
+            g_MenuPhaseState   = 0;
+            *entry             = 0;
+            substate           = &g_GameEntrySubstate;
             *substate += 1;
         }
     }
@@ -450,7 +450,7 @@ MATCH void Menu_UpdatePartyChange(void) {
         g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].active = 0;
         g_UIPanelTasks[20].active                            = 0;
         g_UIPanelTasks[12].state                             = 1;
-        D_80148652 += 1;
+        g_MenuPhaseState += 1;
     }
 }
 
@@ -803,14 +803,14 @@ MATCH void func_801DB5E8(void) {
     u8 pending;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    state      = D_80148651;
-    pending    = D_80148655;
-    D_80148654 = 5;
-    D_80148652 = 0;
-    D_80148653 = 2;
-    D_80148655 = 0;
-    D_80148651 = state + 1;
-    D_801ED6A0 = pending;
+    state              = g_MenuPhaseSubStep;
+    pending            = D_80148655;
+    D_80148654         = 5;
+    g_MenuPhaseState   = 0;
+    D_80148653         = 2;
+    D_80148655         = 0;
+    g_MenuPhaseSubStep = state + 1;
+    D_801ED6A0         = pending;
 }
 
 MATCH void func_801DB65C(void) {

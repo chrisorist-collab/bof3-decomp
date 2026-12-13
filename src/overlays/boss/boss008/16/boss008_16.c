@@ -403,7 +403,7 @@ Callback g_BossModeHandlers[12] = {Boss_InitTorastScript,
                                    Battle_EnemyUpdateAction,
                                    Battle_EnemyRunEscapeStep,
                                    Battle_EnemyDoNothing,
-                                   func_801E5288};
+                                   Battle_EnemyReact};
 
 /* D_800C2690 */
 Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
@@ -429,7 +429,7 @@ Callback g_BossKassenModeHandlers[12] = {Boss_InitKassenScript,
                                          Battle_EnemyUpdateAction,
                                          Battle_EnemyRunEscapeStep,
                                          Battle_EnemyDoNothing,
-                                         func_801E5288};
+                                         Battle_EnemyReact};
 
 /* D_800C26FC */
 Callback g_BossKassenScriptHandlers[3] = {Boss_DoNothing_800C1DAC, Boss_DoNothing_800C1DB4, Boss_DoNothing_800C1DBC};
@@ -446,7 +446,7 @@ Callback g_BossGaltelModeHandlers[12] = {Boss_InitGaltelScript,
                                          Battle_EnemyUpdateAction,
                                          Battle_EnemyRunEscapeStep,
                                          Battle_EnemyDoNothing,
-                                         func_801E5288};
+                                         Battle_EnemyReact};
 
 /* D_800C2738 */
 Callback g_BossGaltelScriptHandlers[3] = {Boss_DoNothing_800C1E98, Boss_DoNothing_800C1EA0, Boss_DoNothing_800C1EA8};
@@ -463,7 +463,7 @@ Callback g_BossDoksenModeHandlers[12] = {Boss_InitDoksenScript,
                                          Battle_EnemyUpdateAction,
                                          Battle_EnemyRunEscapeStep,
                                          Battle_EnemyDoNothing,
-                                         func_801E5288};
+                                         Battle_EnemyReact};
 
 /* D_800C2774 */
 Callback g_BossDoksenScriptHandlers[3] = {Boss_DoNothing_800C1F84, Boss_DoNothing_800C1F8C, Boss_DoNothing_800C1F94};

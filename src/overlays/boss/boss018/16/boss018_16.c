@@ -572,7 +572,7 @@ u16 g_BossDodaiSoundIds[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 Callback g_BossModeHandlers[12] = {
     Boss_InitClawScript,         Boss_EndEntrance,          Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2CDC */
 Callback g_BossClawScriptHandlers[3] = {Boss_RedirectClawTarget, Boss_DoNothing, Boss_DoNothing_800C19E0};
@@ -581,7 +581,7 @@ Callback g_BossClawScriptHandlers[3] = {Boss_RedirectClawTarget, Boss_DoNothing,
 Callback g_BossCawerModeHandlers[12] = {
     Boss_InitCawerScript,        Boss_EndCawerEntrance,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2D18 */
 Callback g_BossCawerScriptHandlers[3] = {Boss_RedirectCawerTarget, Boss_DoNothing_800C1B74, Boss_DoNothing_800C1B7C};
@@ -590,7 +590,7 @@ Callback g_BossCawerScriptHandlers[3] = {Boss_RedirectCawerTarget, Boss_DoNothin
 Callback g_BossPatrioModeHandlers[12] = {
     Boss_InitPatrioScript,       Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2D54 */
 Callback g_BossPatrioScriptHandlers[3] = {Boss_RedirectPatrioTarget, Boss_DoNothing_800C1CC8, Boss_DoNothing_800C1CD0};
@@ -599,7 +599,7 @@ Callback g_BossPatrioScriptHandlers[3] = {Boss_RedirectPatrioTarget, Boss_DoNoth
 Callback g_BossDodaiModeHandlers[13] = {
     Boss_InitDodaiScript,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunDodaiHitStep,      Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288,
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact,
     Boss_RunDodaiShakeStep};
 
 /* D_800C2D94 */

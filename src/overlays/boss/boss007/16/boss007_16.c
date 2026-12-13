@@ -173,7 +173,7 @@ u16 g_BossOperatorSoundIds[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 Callback g_BossModeHandlers[12] = {Boss_InitWorkerScript,     Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
                                    Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                                    Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
 
 /* D_800C1DD0 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C18FC, Boss_DoNothing_800C1904};
@@ -182,7 +182,7 @@ Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C
 Callback g_BossOperatorModeHandlers[12] = {
     Boss_InitOperatorScript,     Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1E0C */
 Callback g_BossOperatorScriptHandlers[3] = {Boss_DoNothing_800C19EC, Boss_ClearHitDamage, Boss_DoNothing_800C1A04};

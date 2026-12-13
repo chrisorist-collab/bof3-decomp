@@ -137,7 +137,7 @@ u16 g_BossEnemyActions[4] = {0x0600, 0x0602, 0x0601, 0xFFFF};
 Callback g_BossModeHandlers[12] = {Boss_InitAmmoniteScript,   Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
                                    Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                                    Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
 
 /* D_800C1C54 */
 Callback g_BossAmmoniteScriptHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C192C, Boss_DoNothing_800C1934};
@@ -146,7 +146,7 @@ Callback g_BossAmmoniteScriptHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1
 Callback g_BossSample6ModeHandlers[12] = {
     Boss_InitSample6Script,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1C90 */
 Callback g_BossSample6ScriptHandlers[3] = {Boss_DoNothing_800C1A1C, Boss_DoNothing_800C1A24, Boss_DoNothing_800C1A2C};

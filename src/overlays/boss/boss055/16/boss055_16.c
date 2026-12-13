@@ -645,7 +645,7 @@ u8* D_800C352C[16] = {(u8*)&D_800C34FC[4],  (u8*)&D_800C34FC[4],  (u8*)&D_800C34
 Callback g_BossModeHandlers[12]         = {Boss_InitEnemyScript,      Battle_EnemyDoNothing, Boss_RunStep,
                                            Battle_EnemyUpdateIdle,    Boss_RunStrikeSubStep, Boss_RunStrikeStep,
                                            Boss_RunHitStep,           Boss_RunCastStep,      Boss_RunMagicAction,
-                                           Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, func_801E5288};
+                                           Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, Battle_EnemyReact};
 /* D_800C359C */
 Callback g_BossStepHandlers[2]          = {Boss_StartStance, Boss_EnterIdleMode};
 /* D_800C35A4 */

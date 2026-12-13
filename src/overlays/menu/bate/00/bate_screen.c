@@ -50,7 +50,7 @@ MATCH void func_801D0EE4(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     func_801D1C90();
     D_80148654 = 4;
-    D_80148652++;
+    g_MenuPhaseState++;
     strncpy((char*)g_SaveData.characters[CHAR_INDEX_WHELP].name, (char*)D_801D86F8, 5);
 }
 

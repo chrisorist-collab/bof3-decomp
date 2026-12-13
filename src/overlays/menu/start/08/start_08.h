@@ -45,7 +45,7 @@ typedef enum MenuStartMode {
     count  = *timer - 1;                        \
     *timer = count;                             \
     if (count == 0) {                           \
-        D_80148651 += 1;                        \
+        g_MenuPhaseSubStep += 1;                \
     }
 
 /* Kept: as an inline the limit is an argument used after the branch and the store moves (tested; bytes differ in the member). */

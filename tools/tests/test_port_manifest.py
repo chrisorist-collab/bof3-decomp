@@ -5,10 +5,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from bof3.core.io import repo_layout
 from build.port_manifest import (
     _check_c_field_paths,
     _external_func_imports,
+    _image_ptr_aliases,
     format_manifest,
 )
 
@@ -106,3 +109,18 @@ def test_data_only_area_layouts_cover_entire_payload() -> None:
             assert address == cursor and size > 0, (image["id"], name)
             cursor += size
         assert cursor == end, image["id"]
+
+
+def test_pointer_alias_bounds(tmp_path: Path) -> None:
+    (tmp_path / "area.c").write_text("static Callback handlers[4] = {a, b, c, d};")
+    units: list[dict[str, object]] = [{"file": "area.c"}]
+    data: list[list[int | str]] = [[0x1000, "handlers", 16], [0x1008, "tail", 8]]
+    assert _image_ptr_aliases(tmp_path, units, data, []) == [
+        [0x1008, "tail", "handlers", 2]
+    ]
+    data[1][2] = 12
+    with pytest.raises(ValueError, match="tail extends past"):
+        _image_ptr_aliases(tmp_path, units, data, [])
+    data[0][2] = 20
+    with pytest.raises(ValueError, match="handlers exceeds"):
+        _image_ptr_aliases(tmp_path, units, data, [])

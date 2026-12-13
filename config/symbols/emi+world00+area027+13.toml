@@ -23,4 +23,5 @@ Area_SpawnWallTrail = { addr = 0x801F3710, type = "func", source = "Spawns the w
 Area_ClearCellCodes = { addr = 0x801F376C, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_RunEastDropIn = { addr = 0x801F37E4, type = "func", source = "Runs the east room drop-in transition into McNeil Manor." }
 Area_RunWestDropIn = { addr = 0x801F394C, type = "func", source = "Runs the west room drop-in transition into McNeil Manor." }
-g_AreaStepHandlers = { addr = 0x801F3ABC, type = "Callback", size = 0x12A8, source = "table of Area_RunStep Size: the gap to the next row, an upper bound." }
+s_WallTrailModeHandlers = { addr = 0x801F3AB4, type = "Callback", size = 0x18, source = "The 6 mode callbacks indexed by the actor mode." }
+g_AreaStepHandlers = { addr = 0x801F3ABC, type = "Callback", size = 0x10, alias = true, source = "The last 4 entries of s_WallTrailModeHandlers, beginning at index 2." }

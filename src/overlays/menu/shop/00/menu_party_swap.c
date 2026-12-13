@@ -105,7 +105,7 @@ MATCH static void Menu_PartySwapOpenInit(void) {
     D_80148658 = 0;
     D_80148659 = 0;
     D_80148654 = 3;
-    D_80148652 += 1;
+    g_MenuPhaseState += 1;
     UI_ModeSet(UI_MODE_FAST_FADE_OUT);
 }
 
@@ -147,9 +147,9 @@ MATCH static void Menu_PartySwapSlideIn(void) {
     Menu_PartySwapSlideRows();
     timer = &D_80148654;
     if (TIMER_EXPIRED(*timer)) {
-        count      = D_80148651;
-        *timer     = 3;
-        D_80148651 = count + 1;
+        count              = g_MenuPhaseSubStep;
+        *timer             = 3;
+        g_MenuPhaseSubStep = count + 1;
     }
 }
 
@@ -263,9 +263,9 @@ MATCH static void Menu_PartySwapReplaceOpen(void) {
 
     if (WINDOW_EFFECT_IDLE()) {
         Menu_PartySwapClearScreen();
-        count      = D_80148652;
-        D_80148654 = 2;
-        D_80148652 = count + 1;
+        count            = g_MenuPhaseState;
+        D_80148654       = 2;
+        g_MenuPhaseState = count + 1;
     } else {
         Menu_PartySwapDrawRows();
     }
@@ -281,7 +281,7 @@ MATCH static void Menu_PartySwapReplaceWait(void) {
     count  = *timer - 1;
     *timer = count;
     if (count == 0) {
-        D_80148652 += 1;
+        g_MenuPhaseState += 1;
     }
 }
 

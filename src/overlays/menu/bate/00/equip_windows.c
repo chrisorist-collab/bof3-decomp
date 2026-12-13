@@ -102,7 +102,7 @@ MATCH void Menu_BateEquipChooseItem(void) {
 
 /* func_801D153C */
 MATCH void Menu_RunBateStep2Sub2(void) {
-    SYS_DISPATCH_BYTE(g_MenuBateStep2Sub2StepHandlers, D_80148652);
+    SYS_DISPATCH_BYTE(g_MenuBateStep2Sub2StepHandlers, g_MenuPhaseState);
 }
 
 /* func_801D1578 */
@@ -115,17 +115,17 @@ MATCH void Menu_BateFadeOutCountdown(void) {
     *timer = count;
     if (count == 0) {
         UI_ModeSet(UI_MODE_FAST_FADE_OUT);
-        D_80148652 += 1;
+        g_MenuPhaseState += 1;
     }
 }
 
 /* func_801D15E4 */
 MATCH void Menu_BateFadeOutEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
-        D_80148654 = 0;
-        D_80148650 = 1;
-        D_80148651 = 0;
-        D_80148652 = 0;
+        D_80148654         = 0;
+        g_MenuPhaseStep    = 1;
+        g_MenuPhaseSubStep = 0;
+        g_MenuPhaseState   = 0;
         strncpy(D_80144DE4, D_801D86F0, 5);
         return;
     }
@@ -355,12 +355,12 @@ MATCH static void Menu_BateSetEquipability(void) {
 
 /* func_801D2070 */
 MATCH void Menu_RunBateStep3(void) {
-    SYS_DISPATCH_BYTE(g_MenuBateStep3StepHandlers, D_80148651);
+    SYS_DISPATCH_BYTE(g_MenuBateStep3StepHandlers, g_MenuPhaseSubStep);
 }
 
 /* func_801D20AC */
 MATCH void Menu_RunBateStep3Sub0(void) {
-    SYS_DISPATCH_BYTE(g_MenuBateStep3Sub0StepHandlers, D_80148652);
+    SYS_DISPATCH_BYTE(g_MenuBateStep3Sub0StepHandlers, g_MenuPhaseState);
 }
 
 /* func_801D20E8 */
@@ -368,7 +368,7 @@ MATCH void Menu_StartFadeIn_801D20E8(void) {
     u8* count;
 
     UI_ModeSet(UI_MODE_FAST_FADE_IN);
-    count = &D_80148652;
+    count = &g_MenuPhaseState;
     *count += 1;
 }
 
@@ -378,9 +378,9 @@ MATCH void Menu_BateStatsOpen(void) {
     func_801D2304(0x37, 0x37);
     if (WINDOW_EFFECT_IDLE()) {
         Menu_BateStatsInit();
-        D_80148658 = 0;
-        D_80148652 = 0;
-        D_80148651 += 1;
+        D_80148658       = 0;
+        g_MenuPhaseState = 0;
+        g_MenuPhaseSubStep += 1;
     }
 }
 
@@ -405,17 +405,17 @@ MATCH void Menu_BateStatsCount(void) {
         (*stat)++;
     } else if (LOBU(g_PadStates[0].pressed) != 0) {
         UI_ModeSet(UI_MODE_FAST_FADE_OUT);
-        D_80148651++;
+        g_MenuPhaseSubStep++;
     }
 }
 
 /* func_801D2298 */
 MATCH void Menu_BateStatsEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
-        D_80148654 = 0;
-        D_80148650 = 1;
-        D_80148651 = 0;
-        D_80148652 = 0;
+        D_80148654         = 0;
+        g_MenuPhaseStep    = 1;
+        g_MenuPhaseSubStep = 0;
+        g_MenuPhaseState   = 0;
         return;
     }
     Menu_DrawClutStrip(g_SaveData.window_clut);

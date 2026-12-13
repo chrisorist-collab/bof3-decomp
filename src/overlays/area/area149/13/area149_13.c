@@ -1,6 +1,15 @@
 /* area149: one source file; the bytes show no boundary inside this image. */
 #include "area149_13.h"
 
+enum {
+    LIFT_CAMERA_START_Z        = 0x1C80,
+    LIFT_CAMERA_END_Z          = 0x400,
+    LIFT_CAMERA_PULL_STEP      = 0x2A,
+    LIFT_CAMERA_PULL_FRAMES    = 150,
+    LIFT_CAMERA_REFRESH_FRAMES = 2,
+    LIFT_INITIAL_TINT          = 0x7F,
+};
+
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.inc.c"
@@ -10,16 +19,16 @@
 MATCH void Area_LiftCameraStart(void) {
     Actor* work;
 
-    g_AreaCameraOffsetZ          = 0x1C80;
-    g_AreaCameraRefreshCount     = 2;
+    g_AreaCameraOffsetZ          = LIFT_CAMERA_START_Z;
+    g_AreaCameraRefreshCount     = LIFT_CAMERA_REFRESH_FRAMES;
     g_Game.members[0].scale_flag = 1;
     g_Game.members[1].scale_flag = 1;
     g_Game.members[2].scale_flag = 1;
     work                         = SELF(Actor);
-    work->tint.rgb.b             = 0x7F;
-    work->tint.rgb.g             = 0x7F;
-    work->tint.rgb.r             = 0x7F;
-    SELF(Actor)->timer           = 150;
+    work->tint.rgb.b             = LIFT_INITIAL_TINT;
+    work->tint.rgb.g             = LIFT_INITIAL_TINT;
+    work->tint.rgb.r             = LIFT_INITIAL_TINT;
+    SELF(Actor)->timer           = LIFT_CAMERA_PULL_FRAMES;
     SELF(Actor)->header.mode     = 1;
 }
 
@@ -36,7 +45,7 @@ MATCH void Area_LiftCameraPull(void) {
 
     ACTOR_COUNT_DOWN(SELF(Actor), value2, timer);
     if (value2 & BYTE_MASK) {
-        g_AreaCameraOffsetZ = g_AreaCameraOffsetZ - 0x2A;
+        g_AreaCameraOffsetZ = g_AreaCameraOffsetZ - LIFT_CAMERA_PULL_STEP;
         value               = SELF(Actor)->tint.rgb.r;
         if (value != 0) {
             SELF(Actor)->tint.rgb.r = value - 1;
@@ -44,14 +53,15 @@ MATCH void Area_LiftCameraPull(void) {
             SELF(Actor)->tint.rgb.b -= 1;
         }
     } else {
-        g_AreaCameraOffsetZ      = 0x400;
+        g_AreaCameraOffsetZ      = LIFT_CAMERA_END_Z;
         SELF(Actor)->header.mode = 3;
     }
-    g_AreaCameraRefreshCount = 2;
+    g_AreaCameraRefreshCount = LIFT_CAMERA_REFRESH_FRAMES;
     Area_DrawScreenTint();
 }
 
-MATCH void func_801F2DAC(void) {
+/* func_801F2DAC */
+MATCH void Area_AdvanceLiftCamera(void) {
     u8* state;
 
     state  = &g_ScenarioState.sub_step;

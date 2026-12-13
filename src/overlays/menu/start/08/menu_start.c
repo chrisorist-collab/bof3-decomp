@@ -295,7 +295,7 @@ MATCH void Menu_StartChooseCampIcon(void) {
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         func_801D21F4();
-        step     = &D_80148651;
+        step     = &g_MenuPhaseSubStep;
         counter  = &g_GameEntrySubstate;
         total    = *counter + 1;
         value    = *step + 2;
@@ -311,7 +311,7 @@ MATCH void Menu_StartChooseCampIcon(void) {
                 D_8014869C = 1;
                 /* FAKE: retail takes the step counter's address before the increment. */
                 (*(CampMenuStepCounter*)&g_GameEntrySubstate).value++;
-                D_80148651++;
+                g_MenuPhaseSubStep++;
                 return;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
@@ -337,7 +337,7 @@ MATCH void Menu_StartChooseCampIcon(void) {
             }
         }
         {
-            u8* last = &D_80148651;
+            u8* last = &g_MenuPhaseSubStep;
             *last    = *last + 1;
         }
     }
@@ -505,7 +505,7 @@ MATCH void Menu_StatsOpen(void) {
     Menu_StartOpenStatsPanels();
     D_80148656 = 0;
     D_80148654 = 8;
-    D_80148651 += 1;
+    g_MenuPhaseSubStep += 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
 }
 
@@ -521,7 +521,7 @@ MATCH void Menu_StatsOpenWait(void) {
     count      = D_80148654;
     D_80148654 = count + 0xFF;
     if (count == 0) {
-        D_80148651 += 1;
+        g_MenuPhaseSubStep += 1;
     }
 }
 
@@ -577,7 +577,7 @@ MATCH void Menu_StatsChooseMember(void) {
         Menu_StartOpenEquipmentPanel();
         g_UIPanelTasks[19].active = 0;
         D_80148654                = 8;
-        D_80148651 += 1;
+        g_MenuPhaseSubStep += 1;
         /* FAKE: keep pad reload after state updates. */
         FAKE_ORDER_FENCE();
         pad_buttons = *pad_state;
@@ -595,7 +595,7 @@ MATCH void Menu_StatsChooseMember(void) {
         g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].state = 1;
         g_UIPanelTasks[19].active                          = 0;
         D_80148654                                         = 8;
-        D_80148651 += 2;
+        g_MenuPhaseSubStep += 2;
     }
 }
 
@@ -616,7 +616,7 @@ MATCH void Menu_StatsShowMember(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
             Menu_StartCardsHighlight();
             D_80148654 = 8;
-            D_80148651 -= 2;
+            g_MenuPhaseSubStep -= 2;
         }
     } else {
         D_80148654 -= 1;

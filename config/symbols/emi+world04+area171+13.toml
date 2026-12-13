@@ -12,4 +12,4 @@ Area_AnswerStartInn = { addr = 0x801F34F8, type = "func", source = "Scene_StartE
 Area_ClearCellEventFlag = { addr = 0x801F3764, type = "func", source = "clears the trigger flag when the cell type differs" }
 Area_PlantHealPartyEvent = { addr = 0x801F3B4C, type = "func", source = "white-out event tail that heals the party" }
 Area_TestCellEventTrigger = { addr = 0x801F3EBC, type = "func", source = "cell type and flag test that starts a scene event" }
-g_AreaPlantPulseShades = { addr = 0x801F3F88, type = "u8", size = 0x20A, source = "the pulse shade per step read by Area_PlantPulseDraw Size: the gap to the next row, an upper bound." }
+g_AreaPlantPulseShades = { addr = 0x801F3F88, type = "u8", size = 0x4, source = "Four intensity steps of Area_PlantPulseDraw before the exit records." }

@@ -16,7 +16,7 @@ extern u8       D_801F3F70[];
 extern u8         D_801F3F84[];
 /* The quad's blue level by step, in units of 8. */
 /* D_801F3F88 */
-extern u8         g_AreaPlantPulseShades[];
+extern u8         g_AreaPlantPulseShades[4];
 extern TriggerBox D_801F4188[2];
 /* The resident field-step helpers the party sync calls. */
 void              Area_StartEntryCell(void);

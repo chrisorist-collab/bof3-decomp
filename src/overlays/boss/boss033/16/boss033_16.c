@@ -365,7 +365,7 @@ u16                 g_BossEnemyActions[6] = {0x0602, 0x0605, 0x0600, 0x0601, 0x0
 Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
                                    Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_DoNothing,
                                    Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  func_801E5288};
+                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  Battle_EnemyReact};
 
 /* Shared code, placed here for link order. */
 #include "shared/Effect_ShakeScreen.inc.c"

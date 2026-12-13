@@ -819,7 +819,7 @@ static inline void Menu_ClearScreenTile(void) {
     val = *p - 1;                      \
     *p  = val;                         \
     if (val == 0) {                    \
-        D_80148652 += 1;               \
+        g_MenuPhaseState += 1;         \
     }
 
 #endif

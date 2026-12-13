@@ -3,7 +3,9 @@
 Callback D_801F3A90[5] = {func_801F2C48, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
                           Area_ActorAdvanceWhenPartyAway, Area_SlideScreenDown16};
 
-u8 D_801F3AA4[16] = {128, 255, 128, 255, 5, 28, 1, 31, 1, 255, 0, 0, 0, 1, 2, 1};
+u8 D_801F3AA4[12]            = {128, 255, 128, 255, 5, 28, 1, 31, 1, 255, 0, 0};
+/* D_801F3AB0 */
+u8 g_AreaPlantPulseShades[4] = {0, 1, 2, 1};
 
 u8 g_AreaExits[96] = {31, 8,  168, 0, 0,   15, 128, 3,  1, 2, 3, 0, 3, 12, 169, 0, 128, 5,  0,   29, 0, 2, 5,  0,
                       5,  28, 169, 0, 128, 3,  0,   11, 0, 2, 1, 0, 1, 31, 169, 0, 0,   18, 128, 56, 1, 2, 7,  0,

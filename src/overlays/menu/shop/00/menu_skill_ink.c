@@ -61,7 +61,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
             }
             has_item = Item_VitalHas(VITAL_ITEM_FOUNTAIN_PEN);
             if (has_item == 0) {
-                D_80148651++;
+                g_MenuPhaseSubStep++;
                 D_8014865B = 1;
             } else {
                 /* FAKE: hold the confirm sound argument in a0 during panel setup. */
@@ -91,7 +91,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
                 g_UIPanelTasks[3].v.skills.member = panel_value;
                 g_UIPanelTasks[3].pos.vx          = 320;
                 g_UIPanelTasks[3].pos.vy          = 62;
-                D_80148652                        = 1;
+                g_MenuPhaseState                  = 1;
                 g_MenuStep.sub_step++;
                 SND_SEPlay(confirm_sound);
                 g_UIPanelTasks[1].v.selection.selected = D_801E6260;
@@ -115,8 +115,8 @@ MATCH void Menu_SkillInkChooseCommand(void) {
         }
         g_UIPanelTasks[1].v.selection.selected = D_801E6260;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-        D_80148654 = 5;
-        D_80148652 = 0;
+        D_80148654       = 5;
+        g_MenuPhaseState = 0;
     } else if (*pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_UIPanelTasks[0].state   = 1;
@@ -126,8 +126,8 @@ MATCH void Menu_SkillInkChooseCommand(void) {
         if (has_item == 0) {
             g_UIPanelTasks[6].state = 1;
         }
-        D_80148654 = 5;
-        D_80148651 = 4;
+        D_80148654         = 5;
+        g_MenuPhaseSubStep = 4;
     }
 }
 
@@ -174,7 +174,7 @@ MATCH void Menu_SkillInkSub2Step0(void) {
             D_8014839F  = two;
             /* FAKE: the block steers regalloc */
             do {
-                count      = D_80148652;
+                count      = g_MenuPhaseState;
                 D_8014837C = -0x96;
             } while (0);
             /* FAKE: the block steers regalloc */
@@ -190,23 +190,23 @@ MATCH void Menu_SkillInkSub2Step0(void) {
             /* FAKE: the block steers the tail block's scheduling. */
             do {
                 count++;
-                D_801483A8 = ff;
-                D_801483A0 = SCREEN_WIDTH;
-                D_801483A7 = 0;
-                D_801483A9 = 0;
-                D_801483A2 = 0x3E;
-                D_80148652 = count;
-                D_801483A6 = tbl2;
+                D_801483A8       = ff;
+                D_801483A0       = SCREEN_WIDTH;
+                D_801483A7       = 0;
+                D_801483A9       = 0;
+                D_801483A2       = 0x3E;
+                g_MenuPhaseState = count;
+                D_801483A6       = tbl2;
             } while (0);
             return;
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        D_80148651 -= 1;
+        g_MenuPhaseSubStep -= 1;
         return;
     }
     if (*pad & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        D_80148651 -= 1;
+        g_MenuPhaseSubStep -= 1;
     }
 }
 
@@ -331,7 +331,7 @@ MATCH void Menu_SkillInkSub2Step3(void) {
 
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         g_UIPanelTasks[3].v.skills.mark = *index;
-        step                            = &D_80148652;
+        step                            = &g_MenuPhaseState;
         (*step)++;
         return;
     }
@@ -354,7 +354,7 @@ MATCH void Menu_SkillInkSub2Step3(void) {
         g_UIPanelTasks[3].state         = 4;
         g_UIPanelTasks[3].v.skills.mark = GAME_NONE;
         g_BattleMessageState            = 1;
-        step                            = &D_80148652;
+        step                            = &g_MenuPhaseState;
         (*step)--;
     }
 }
@@ -470,8 +470,8 @@ MATCH void Menu_SkillInkSub3Step0(void) {
         g_UIPanelTasks[5].pos.vx               = 0xC8;
         g_UIPanelTasks[5].v.selection.cursor   = 0;
         g_UIPanelTasks[5].pos.vy               = 0x3F;
-        count                                  = D_80148652;
-        D_80148652                             = count + 1;
+        count                                  = g_MenuPhaseState;
+        g_MenuPhaseState                       = count + 1;
     }
 }
 

@@ -18,6 +18,15 @@ enum {
     SND_VOLUME_MAX           = 0x3FFF
 };
 
+/* D_80149010 */
+extern u16 g_SndVoicePan[SND_VOICE_COUNT];
+/* D_80149040 */
+extern u16 g_SndVoiceTargetPan[SND_VOICE_COUNT];
+/* D_80149070 */
+extern u16 g_SndVoicePanPosition[SND_VOICE_COUNT];
+/* D_8018E140 */
+extern s32 g_SndVoiceStatus[SND_VOICE_COUNT];
+
 /* The XA streaming state block (flush before g_EmiStreamMode). */
 typedef struct SndXAState {
     s32    start_sector;      /* 0x00 - g_SndXAStartSector */

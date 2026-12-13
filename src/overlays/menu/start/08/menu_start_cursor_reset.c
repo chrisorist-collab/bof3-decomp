@@ -12,10 +12,10 @@ MATCH void Menu_StartCursorReset(void) {
     func_801D9110();
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     /* Volatile on the timer and the latched byte keeps the retail store order: plain loads are hoisted above the timer store. */
-    D_80148654 = 5;
-    state      = D_80148651;
-    pending    = D_80148665;
-    D_801ED648 = 0;
-    D_80148656 = pending;
-    D_80148651 = state + 1;
+    D_80148654         = 5;
+    state              = g_MenuPhaseSubStep;
+    pending            = D_80148665;
+    D_801ED648         = 0;
+    D_80148656         = pending;
+    g_MenuPhaseSubStep = state + 1;
 }

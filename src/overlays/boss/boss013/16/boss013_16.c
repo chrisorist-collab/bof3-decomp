@@ -403,7 +403,7 @@ u16 g_BossNinaSoundIds[4] = {0x0601, 0x0601, 0x0400, 0xFFFF};
 Callback g_BossModeHandlers[12] = {Boss_InitBalioScript,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
                                    Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                                    Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       func_801E5288};
+                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
 
 /* D_800C2650 */
 Callback g_BossBalioScriptHandlers[3] = {Boss_SpeakBalioLines, Boss_KeepBalioAlive, Boss_DoNothing};
@@ -412,7 +412,7 @@ Callback g_BossBalioScriptHandlers[3] = {Boss_SpeakBalioLines, Boss_KeepBalioAli
 Callback g_BossSunderModeHandlers[12] = {
     Boss_InitSunderScript,       Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288};
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C268C */
 Callback g_BossSunderScriptHandlers[3] = {Boss_SpeakSunderLines, Boss_ClampSunderHP, Boss_DoNothing_800C1CBC};
@@ -421,7 +421,7 @@ Callback g_BossSunderScriptHandlers[3] = {Boss_SpeakSunderLines, Boss_ClampSunde
 Callback g_BossNinaModeHandlers[12] = {Boss_InitNinaScript,    Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
                                        Battle_EnemyUpdateIdle, Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                                        Battle_EnemyUpdateHit,  Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                       Boss_RunNinaFleeStep,   Battle_EnemyDoNothing,       func_801E5288};
+                                       Boss_RunNinaFleeStep,   Battle_EnemyDoNothing,       Battle_EnemyReact};
 
 /* D_800C26C8 */
 Callback g_BossNinaFleeStepHandlers[3] = {Boss_StartNinaFlee, Boss_MoveNinaFlee, Battle_EnemyEndEscape};

@@ -898,7 +898,8 @@ def _image_ptr_aliases(
     imports: list[list[int | str]],
 ) -> list[list[int | str]]:
     """Return ``[[addr, name, parent, index], ...]`` for pointer-array interior aliases in one image."""
-    local_arrs: dict[str, int] = {}
+    sizes = {str(name): int(size) for _, name, size in data}
+    local_arrs: dict[str, tuple[int, bool]] = {}
     for u in units:
         p = root / str(u["file"])
         if not p.is_file():
@@ -907,6 +908,10 @@ def _image_ptr_aliases(
         for m in _PTR_ARRAY_DEF.finditer(text):
             if m.group(2):
                 cnt = int(m.group(2))
+                if sizes.get(m[1], 0) > cnt * 4:
+                    raise ValueError(
+                        f"{u['file']}: {m[1]} exceeds its {cnt} PS1 pointers"
+                    )
             else:
                 brace = text.find("{", m.end())
                 end = text.find("};", brace)
@@ -916,19 +921,21 @@ def _image_ptr_aliases(
                     else 0
                 )
             if cnt >= 2:
-                local_arrs[m.group(1)] = cnt
+                local_arrs[m.group(1)] = cnt, bool(m.group(2))
     data_map = {str(name): int(addr) for addr, name, _ in data}
     all_syms = sorted(
         {(int(a), str(n)) for a, n, _ in data} | {(int(a), str(n)) for a, n in imports}
     )
     out: list[list[int | str]] = []
-    for name, cnt in sorted(local_arrs.items()):
+    for name, (cnt, explicit) in sorted(local_arrs.items()):
         start = data_map.get(name)
         if start is None:
             continue
         end = start + cnt * 4
         for oaddr, oname in all_syms:
             if start < oaddr < end and (oaddr - start) % 4 == 0:
+                if explicit and oaddr + sizes.get(oname, 0) > end:
+                    raise ValueError(f"{oname} extends past the end of {name}")
                 out.append([oaddr, oname, name, (oaddr - start) // 4])
     return sorted(out, key=lambda r: (int(r[0]), str(r[1])))
 

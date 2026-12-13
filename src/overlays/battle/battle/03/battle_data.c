@@ -598,7 +598,7 @@ u8 s_BattleFullPartyTargetWeights[6][3] = {
 Callback g_BattleEnemyModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Battle_EnemyModeInit,        Battle_EnemyRunEntrance,   Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
-    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     func_801E5288,
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact,
 };
 
 /* 0x801EB3E0 */

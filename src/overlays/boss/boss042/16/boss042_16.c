@@ -57,7 +57,7 @@ Callback g_BossModeHandlers[12] = {Boss_InitEnemy,
                                    Battle_EnemyUpdateAction,
                                    Battle_EnemyRunEscapeStep,
                                    Battle_EnemyDoNothing,
-                                   func_801E5288};
+                                   Battle_EnemyReact};
 
 /* D_800C19D4 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C18EC, Boss_DoNothing_800C18F4};

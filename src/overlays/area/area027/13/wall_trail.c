@@ -13,6 +13,7 @@ static void      Area_WallTrailDraw(const void* trail);
 static POLY_FT4* Area_DrawDoorPanel(const Vec3S16* point, s32 angle, u32 texture);
 
 /* Dispatch handlers, indexed by work byte +0x01. */
+/* D_801F3AB4 */
 static Callback s_WallTrailModeHandlers[6] = {
     Area_WallTrailStart, Area_WallTrailSpin,  Area_WallTrailArm,
     Area_WallTrailShut,  Area_WallTrailSwing, Area_WallTrailOpen,

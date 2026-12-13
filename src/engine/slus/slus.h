@@ -435,12 +435,6 @@ extern u16    g_SndReservedVolumeRight;
 extern s32    g_SndBankHeaders[SND_BANK_COUNT];
 /* D_80148A34 */
 extern s32    g_SndBankSequences[SND_BANK_COUNT];
-/* D_80149010 */
-extern u16    g_SndVoicePan[];
-/* D_80149040 */
-extern u16    g_SndVoiceTargetPan[];
-/* D_80149070 */
-extern u16    g_SndVoicePanPosition[];
 /* D_801490A3 */
 FAKE_ALIAS_DECL(u8 g_UIMessageChoiceStep);
 /* D_801490AC */

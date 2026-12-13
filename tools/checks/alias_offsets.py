@@ -210,6 +210,23 @@ def check_aliases(
         "extern u8 g_SaveCardDirectory[0x168];",
         *extra_defines,
     ]
+    # Some save fields have no host alias macro. Check the actual member extent
+    # even when the symbol row already supplied both a type and a size.
+    tables = load(root)
+    save = next(e for e in tables["exe/slus_004_22"] if e.name == "g_SaveData")
+    for rows in tables.values():
+        for entry in rows:
+            if not entry.field or not entry.field.startswith("g_SaveData."):
+                continue
+            member = entry.field.removeprefix("g_SaveData.")
+            lines.append(
+                f"_Static_assert(__builtin_offsetof(SaveData, {member}) == "
+                f'{entry.addr - save.addr}, "{entry.name} offset");'
+            )
+            if entry.size:
+                lines.append(
+                    f'_Static_assert(sizeof({entry.field}) == {entry.size}, "{entry.name} size");'
+                )
     for i, spec in enumerate(aliases):
         rhs = (
             f"(const char*)({spec.name})"

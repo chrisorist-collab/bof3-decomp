@@ -13,6 +13,7 @@ void        Area_DiscGrow(void);
 u32 D_801F2C00 = 84;
 
 /* Work-state handlers; Area_RunMode enters the same table at its sixth entry (g_AreaModeHandlers). */
+/* D_801F3F6C */
 static const Callback s_MarkerModeHandlers[8] = {
     Actor_TrackFocus,         Area_DiscGrow, Area_DiscGlow,          Area_ShrinkDisc, Area_ClearActor,
     Area_StartRecordFadePair, Actor_Reveal,  Actor_FreePaletteFades,

@@ -27,7 +27,7 @@ MATCH void Menu_ConfigShow(void) {
     if (WINDOW_EFFECT_IDLE()) {
         D_80148654 = 0;
         D_80148653 = 0;
-        D_80148652 += 1;
+        g_MenuPhaseState += 1;
     }
 }
 
@@ -49,7 +49,7 @@ MATCH void Menu_ConfigSlideIn(void) {
     if (next == 0) {
         D_80148654 = 0;
         D_80148653 = 0;
-        D_80148652 += 1;
+        g_MenuPhaseState += 1;
     }
 }
 
@@ -77,13 +77,13 @@ MATCH void Menu_ConfigChooseHeader(void) {
     if (pressed & PADLup) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         D_80148655 = 7;
-        D_80148652 += 1;
+        g_MenuPhaseState += 1;
         return;
     }
     if (pressed & PADLdown) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         D_80148655 = 2;
-        D_80148652 += 1;
+        g_MenuPhaseState += 1;
         return;
     }
     if (g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_CONFIRM]) {
@@ -96,7 +96,7 @@ MATCH void Menu_ConfigChooseHeader(void) {
             }
             D_80148653 = 0;
             D_80148654 = 0;
-            D_80148652 += 3;
+            g_MenuPhaseState += 3;
             return;
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
@@ -132,7 +132,7 @@ advance:
     }
     D_80148654 = 0;
     D_80148653 = 0;
-    D_80148652 += 3;
+    g_MenuPhaseState += 3;
 }
 
 typedef enum MenuConfigRow {
@@ -244,7 +244,7 @@ MATCH void Menu_ConfigChooseOption(void) {
             if (g_PadStates[0].pressed & (g_InputMasks[MENU_INPUT_CONFIRM] | PADLright | PADLleft)) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
                 D_80148655 = 8;
-                D_80148652++;
+                g_MenuPhaseState++;
                 return;
             }
             break;
@@ -257,7 +257,7 @@ MATCH void Menu_ConfigChooseOption(void) {
         D_80148655--;
         if ((s8)D_80148655 < 2) {
             D_80148655 = 0;
-            D_80148652--;
+            g_MenuPhaseState--;
         }
     } else if (input & PADLdown) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -265,11 +265,11 @@ MATCH void Menu_ConfigChooseOption(void) {
         D_80148655++;
         if ((s8)D_80148655 >= 8) {
             D_80148655 = 0;
-            D_80148652--;
+            g_MenuPhaseState--;
         }
     } else if (*pad & (g_InputMasks[MENU_INPUT_CANCEL] | PADstart)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        step       = &D_80148652;
+        step       = &g_MenuPhaseState;
         D_80148655 = 0;
         (*step)--;
     }
@@ -353,11 +353,11 @@ MATCH void Menu_ConfigChooseButtons(void) {
         }
     } else if (g_PadStates[0].pressed & (PADLright | PADLleft)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-        D_80148655 = 7;
-        D_80148652 = D_80148652 - 1;
+        D_80148655       = 7;
+        g_MenuPhaseState = g_MenuPhaseState - 1;
     } else if (g_PadStates[0].pressed & PADstart) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        step       = &D_80148652;
+        step       = &g_MenuPhaseState;
         D_80148655 = 0;
         *step      = *step - 2;
     }
@@ -391,6 +391,6 @@ MATCH void Menu_ConfigSlideOut(void) {
     value  = *level + 1;
     *level = value;
     if (value == 5) {
-        D_80148651 += 1;
+        g_MenuPhaseSubStep += 1;
     }
 }
