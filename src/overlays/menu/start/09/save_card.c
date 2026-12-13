@@ -1,5 +1,6 @@
 /* The memory card access routines of the save overlay. */
 #include "start_09.h"
+#include "psx/card.h"
 
 static void SAVE_PollCard(void);
 static void SAVE_PollSoftwareEvents(void);
@@ -264,7 +265,7 @@ MATCH static void SAVE_BuildFileHeader(s8 block_entry, s8 type, char* title) { /
     for (i = 0; i < SAVE_RESERVE_SIZE; i++) {
         g_SaveHeader.reserve[i] = 0;
     }
-    strcpy(g_SaveHeader.title, title);
+    Psx_CopyCardTitle(g_SaveHeader.title, title, SAVE_TITLE_SIZE);
     g_SaveHeader.clut = *(SaveIconClut*)D_801EFE68;
     switch (type & BYTE_MASK) {
         case 17:
