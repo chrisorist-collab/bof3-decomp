@@ -68,7 +68,7 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
             case STRING_GOTO:
                 flags |= 1;
                 saved = p;
-                p     = (u8*)&g_Game + 0x73;
+                p     = (u8*)&g_Game + DECOMP_OFFSETOF(GameState, members[0].chr.name) - 1;
                 count = 5;
                 break;
             case STRING_INSERT:

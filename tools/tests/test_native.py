@@ -192,6 +192,74 @@ typedef char offset[(offsetof(struct pair, b) == sizeof(int)) ? 1 : -1];
     )
 
 
+def test_host_sdk_gpu_tags_keep_links_lengths_and_commands_separate(tmp_path) -> None:
+    import subprocess
+
+    from build.native import emit_host_psyq_headers
+
+    root = repo_layout().root
+    headers = emit_host_psyq_headers(root, tmp_path / "psyq")
+    probe = tmp_path / "gpu-tag"
+    subprocess.run(
+        [
+            "cc",
+            "-std=gnu90",
+            "-O2",
+            "-DTARGET_PSX=0",
+            "-D_LANGUAGE_C",
+            "-I",
+            str(root / "include"),
+            "-isystem",
+            str(headers),
+            "-o",
+            str(probe),
+            "-xc",
+            "-",
+        ],
+        input="""#include "psx/psyq.h"
+
+s32 GetGraphType(void) { return 0; }
+
+int main(void) {
+    struct { OT_TYPE link; uintptr_t marker; } ot = {0, 0x12345678};
+    SPRT sprite = {0};
+    POLY_FT4 quad = {0};
+    DR_TPAGE page = {0};
+
+    setSprt(&sprite);
+    if (sprite.code != 0x64 || getcode(&sprite) != 0x64 || getlen(&sprite) != 4)
+        return 1;
+    setPolyFT4(&quad);
+    setSemiTrans(&quad, 1);
+    if (quad.code != 0x2e || getlen(&quad) != 9)
+        return 2;
+
+    termPrim(&ot.link);
+    addPrim(&ot.link, &quad);
+    addPrim(&ot.link, &sprite);
+    if (ot.marker != 0x12345678 || nextPrim(&ot.link) != &sprite ||
+        getaddr(&sprite) != (uintptr_t)&quad || nextPrim(&sprite) != &quad)
+        return 3;
+    if (!isendprim(&quad) || getlen(&quad) != 9 || quad.code != 0x2e)
+        return 4;
+    setlen(&sprite, 255);
+    if (getaddr(&sprite) != (uintptr_t)&quad || getlen(&sprite) != 255 ||
+        sprite.code != 0x64)
+        return 5;
+
+    setaddr(&page, &sprite);
+    setDrawTPage(&page, 1, 1, 7);
+    if (nextPrim(&page) != &sprite || page.code[0] != 0xe1000607u || getlen(&page) != 1)
+        return 6;
+    return 0;
+}
+""",
+        text=True,
+        check=True,
+    )
+    subprocess.run([probe], check=True)
+
+
 def test_data_by_address_routes_through_the_slot_runtime_except_static_inits() -> None:
     from build.native import (
         SlotExport,

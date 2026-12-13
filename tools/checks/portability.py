@@ -28,8 +28,16 @@ from collections import Counter
 
 from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
+from checks.quality import literal_args
 from harness.cparse import avoid_ub_guards, mask
 
+# The native ordering-table tag can be wider than one PlayStation word.
+PACKET_SIZE_ARGS = {
+    "GFX_AddPrim": (1,),
+    "Area_CellAddPrim": (3,),
+    "Battle_CellAddPrims": (5,),
+    "Area_ReservePrimBytes": (0,),
+}
 KEPT = "config/kept/portability.toml"
 SEAM_PREFIXES = (
     "include/platform/",
@@ -95,6 +103,9 @@ def scan(path: str, text: str) -> Counter[str]:
     found: Counter[str] = Counter()
     plain = mask(text.replace("\\\n", ""))
     seam = is_seam(path)
+    if not seam and ("AddPrim" in plain or "Area_ReservePrimBytes" in plain):
+        if count := literal_args(plain, PACKET_SIZE_ARGS):
+            found["packet-size"] = count
     if guards := avoid_ub_guards(text):
         found["avoid-ub"] = guards
     visible = plain if seam else hide_memory_calls(plain)

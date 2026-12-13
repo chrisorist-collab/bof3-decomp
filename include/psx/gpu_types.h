@@ -13,4 +13,12 @@
 #define O_TAG psx_uptr
 #endif
 
+/* Some effects reserve extra space on the console. Native packet headers and
+ * alignment vary, so advance by the actual type on host builds. */
+#if PSX_ABI
+#define GFX_PADDED_SIZE(type, bytes) (bytes)
+#else
+#define GFX_PADDED_SIZE(type, bytes) sizeof(type)
+#endif
+
 #endif

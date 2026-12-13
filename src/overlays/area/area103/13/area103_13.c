@@ -641,7 +641,8 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
         GFX_SET_DRAW_MODE(getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
         cell_y = i >> 2;
         cell_x = i & 3;
-        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)(cell_y + cell_x - 1), 0xC);
+        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)(cell_y + cell_x - 1),
+                         sizeof(DR_MODE));
 
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
@@ -689,7 +690,8 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
         tile = quad->tile[phase];
         page = D_801F5994[i].page;
         Area_ApplyTileToQuad(((page | (phase ? 0x2580 : 0x2180)) << 16) | tile, prim, 1);
-        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)((i >> 2) + (i & 3) - 1), 0x28);
+        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)((i >> 2) + (i & 3) - 1),
+                         sizeof(POLY_FT4));
     }
 }
 

@@ -188,13 +188,13 @@ MATCH static void Area_WallTrailShut(void) {
     point[1] = 0xE3C0u;
     point[2] = 0;
     Area_DrawDoorPanel((const Vec3S16*)point, 0, 0x13500126u);
-    Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(71) + COORD_HALF, 0, 0x28);
+    Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(71) + COORD_HALF, 0, sizeof(POLY_FT4));
 
     point[0] = 0xE340u;
     point[1] = 0xE4C0u;
     point[2] = 0;
     Area_DrawDoorPanel((const Vec3S16*)point, ONE / 2, 0x13510125u);
-    Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(73) + COORD_HALF, -1, 0x28);
+    Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(73) + COORD_HALF, -1, sizeof(POLY_FT4));
 }
 
 /* FAKE: retail passes the low halfword of the angle word (lh). */
@@ -211,13 +211,13 @@ MATCH static void Area_WallTrailSwing(void) {
     point[1] = 0xE3C0u;
     point[2] = 0;
     Area_DrawDoorPanel((const Vec3S16*)point, LOH(SELF(Actor)->vel.x), 0x13500126u);
-    Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(71) + COORD_HALF, -1, 0x28);
+    Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(71) + COORD_HALF, -1, sizeof(POLY_FT4));
 
     point[0] = 0xE340u;
     point[1] = 0xE4C0u;
     point[2] = 0;
     Area_DrawDoorPanel((const Vec3S16*)point, (s16)(ONE / 2 - SELF(Actor)->vel.x), 0x13510125u);
-    Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(73) + COORD_HALF, -1, 0x28);
+    Area_CellAddPrim(TO_COORD(70) + COORD_HALF, TO_COORD(73) + COORD_HALF, -1, sizeof(POLY_FT4));
 }
 
 /* func_801F33A8 */
@@ -234,7 +234,7 @@ MATCH static void Area_WallTrailOpen(void) {
     point[1] = ((v >> 9) - AREA_CELL_ORIGIN);
     point[2] = 0;
     Area_DrawDoorPanel((const Vec3S16*)point, ONE / 4, 0x13500126u);
-    Area_CellAddPrim(u, v, -1, 0x28);
+    Area_CellAddPrim(u, v, -1, sizeof(POLY_FT4));
 }
 
 /* func_801F3480 */

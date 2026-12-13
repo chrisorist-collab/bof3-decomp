@@ -53,7 +53,7 @@ MATCH static void Area_HeShellsDrawGate(s32 sample_height) {
     g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx = SELF(Actor)->screen_y - 0x3AC0;
     for (; i < 2; i++) {
         SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), NULL);
-        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, 0xC);
+        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(DR_MODE));
         prim = (POLY_FT4*)g_GfxPrimCursor;
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
@@ -76,7 +76,7 @@ MATCH static void Area_HeShellsDrawGate(s32 sample_height) {
                       &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(D_801F58C8[i], prim, 1);
-        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, 0x28);
+        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(POLY_FT4));
     }
 }
 

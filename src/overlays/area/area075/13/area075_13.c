@@ -57,7 +57,7 @@ MATCH static void func_801F2E64(s32 phase, s32 semi_trans) {
     rect[2]         = 0x10;
     rect[3]         = 0x10;
     SetTexWindow((DR_TWIN*)next, (RECT*)rect);
-    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, 0xC);
+    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_TWIN));
 
     origin = (u16)phase << 15;
     height = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed - origin, SELF(Actor)->pos.y.fixed));
@@ -102,7 +102,7 @@ MATCH static void func_801F2E64(s32 phase, s32 semi_trans) {
     rect[2]         = 0x100;
     rect[3]         = 0x100;
     SetTexWindow((DR_TWIN*)next, (RECT*)rect);
-    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, 0xC);
+    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_TWIN));
 }
 
 MATCH void func_801F317C(void) {

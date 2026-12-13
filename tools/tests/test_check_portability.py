@@ -10,6 +10,9 @@ SRC = "src/a.c"
 @pytest.mark.parametrize(
     ("path", "text", "rule", "count"),
     [
+        (SRC, "GFX_AddPrim(layer, 0x10);", "packet-size", 1),
+        (SRC, "Area_CellAddPrim(X(a, b), y, 0, sizeof(POLY_FT4));", "packet-size", 0),
+        (SRC, "Battle_CellAddPrims(x, y, d, p, 8, 28, 2);", "packet-size", 1),
         (SRC, "#if TARGET_PSX\nint x;\n#endif\n", "conditional", 1),
         (SRC, "#if !TARGET_PSX\nint x;\n#endif\n", "conditional", 1),
         (SRC, "#ifdef MATCHING\nint x;\n#endif\n", "conditional", 1),

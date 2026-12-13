@@ -1542,7 +1542,7 @@ def host_sdk_text(text: str) -> str:
 
     The PS1 ``long`` is 32 bits; a host's may be 64. Every ``long`` and ``unsigned long`` becomes
     ``int32_t``/``uint32_t`` (32-bit), except a primitive's ``tag`` cell, which links the
-    ordering table and keeps the ``O_TAG`` seam (``include/types.h``). MIPS inline-asm macros
+    ordering table and keeps the ``O_TAG`` seam (``include/psx/gpu_types.h``). MIPS inline-asm macros
     (``inline_c.h``) become no-op expressions that still evaluate their arguments.
     PsyQ's K&R-era string/format prototypes (``printf``, ``sprintf``, ``strncmp``) take ``const char *``
     on a host so ``-Werror=incompatible-pointer-types-discards-qualifiers`` passes under Clang.
@@ -1566,6 +1566,83 @@ def host_sdk_text(text: str) -> str:
     )
     return (
         "#include <stdint.h>\n#ifndef O_TAG\n#define O_TAG uintptr_t\n#endif\n" + text
+    )
+
+
+def host_gpu_text(text: str) -> str:
+    """Keep full native link addresses and place the command after the native tag."""
+    guard = "#define _LIBGPU_H_\n"
+    text = text.replace(
+        guard,
+        guard
+        + """
+#include <stddef.h>
+#include <string.h>
+
+/* Ordering-table entries contain only the link. A primitive also has a length. */
+typedef struct {
+    uintptr_t addr;
+    uint8_t len;
+} PsyqHostTag;
+
+#undef O_TAG
+#define O_TAG PsyqHostTag
+
+#ifndef OT_TYPE
+#define OT_TYPE uintptr_t
+#endif
+""",
+        1,
+    )
+    end = text.index("} P_TAG;")
+    start = text.rindex("typedef struct {", 0, end)
+    text = (
+        text[:start]
+        + """typedef struct {
+    O_TAG tag;
+    u_char r0, g0, b0, code;
+"""
+        + text[end:]
+    )
+
+    start = text.index("#define setlen(")
+    end = text.index("#define setSemiTrans(", start)
+    text = (
+        text[:start]
+        + """/* Link updates also accept a bare ordering-table entry. */
+static inline void psyq_host_setaddr(void *entry, uintptr_t addr) {
+    memcpy(entry, &addr, sizeof(addr));
+}
+
+static inline uintptr_t psyq_host_getaddr(const void *entry) {
+    uintptr_t addr;
+    memcpy(&addr, entry, sizeof(addr));
+    return addr;
+}
+
+#define setlen(p, value) (((u_char *)(p))[offsetof(O_TAG, len)] = (u_char)(value))
+#define setaddr(p, addr) psyq_host_setaddr((p), (uintptr_t)(addr))
+#define setcode(p, value) (((u_char *)(p))[offsetof(P_TAG, code)] = (u_char)(value))
+#define getlen(p) (((const u_char *)(p))[offsetof(O_TAG, len)])
+#define getaddr(p) psyq_host_getaddr(p)
+#define getcode(p) (((const u_char *)(p))[offsetof(P_TAG, code)])
+
+#define nextPrim(p) ((void *)getaddr(p))
+#define isendprim(p) (getaddr(p) == UINTPTR_MAX)
+#define addPrim(ot, p) setaddr(p, getaddr(ot)), setaddr(ot, p)
+#define addPrims(ot, p0, p1) setaddr(p1, getaddr(ot)), setaddr(ot, p0)
+#define catPrim(p0, p1) setaddr(p0, p1)
+#define termPrim(p) setaddr(p, UINTPTR_MAX)
+
+"""
+        + text[end:]
+    )
+    start = text.index("#define setDrawTPage(")
+    end = text.index("\n\n", start)
+    return (
+        text[:start] + "#define setDrawTPage(p, dfe, dtd, tpage) "
+        "setlen(p, 1), ((DR_TPAGE *)(p))->code[0] = _get_mode(dfe, dtd, tpage)"
+        + text[end:]
     )
 
 
@@ -1625,15 +1702,14 @@ def ps1_sizes(
 
 
 def emit_host_sdk(root: Path, out: Path, clang: str | None) -> None:
-    """Write the host SDK headers: each verbatim header through ``host_sdk_text``, with size checks.
-
-    Each record without pointers is asserted to keep its PS1 size on the host.
-    """
+    """Write the host SDK headers with PS1 size checks for pointer-free records."""
     sdk = root / "include" / "psyq"
     # Leave <stddef.h> to the compiler, including in an existing build tree.
     (out / "stddef.h").unlink(missing_ok=True)
     headers = sorted(p for p in sdk.rglob("*.h") if p.name != "stddef.h")
     texts = {p: host_sdk_text(p.read_text(encoding="latin-1")) for p in headers}
+    gpu = sdk / "libgpu.h"
+    texts[gpu] = host_gpu_text(texts[gpu])
     flat_records = {p: records(t) for p, t in texts.items()}
     bodies = {n: b for t in texts.values() for n, b in record_bodies(t).items()}
     held = {n for found in flat_records.values() for n, ptr in found.items() if ptr}

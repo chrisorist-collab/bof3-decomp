@@ -26,7 +26,7 @@ MATCH static void Area_RunMode(void) {
 
 MATCH void func_801F2CD0(void) {
     Actor* actor;
-    s32    value;
+    uptr   value;
 
     actor                    = SELF(Actor);
     value                    = g_PartyActors[actor->args[0]].range_54.raw;
@@ -128,7 +128,7 @@ MATCH static void func_801F3004(s32 x, s32 y, s32 width, s32 height) {
     rect[3]         = height;
     SetTexWindow((DR_TWIN*)next, (RECT*)rect);
     work = SELF(Actor);
-    Area_CellAddPrim(work->pos.x.fixed, work->pos.y.fixed, 0, 0xC);
+    Area_CellAddPrim(work->pos.x.fixed, work->pos.y.fixed, 0, sizeof(DR_TWIN));
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */

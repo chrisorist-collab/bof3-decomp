@@ -1,6 +1,8 @@
 /* The effect steps that follow the effect dispatch. */
 #include "battle_15.h"
 
+#define BATTLE_DAMAGE_DELAY_TICKS 60
+
 static void Battle_DamageDelayStart(void);
 static void Battle_DamageDelayWait(void);
 
@@ -56,17 +58,11 @@ MATCH void Battle_UpdateDamageDelay(void) {
     handlers[SELF(Actor)->header.mode]();
 }
 
-/* Stores 60 in byte 9 and increments byte 1 of the scratchpad buffer at slots[0x11]. */
+/* Start the countdown on the same actor that runs Battle_DamageDelayWait. */
 /* func_800AE06C */
 MATCH static void Battle_DamageDelayStart(void) {
-    void** slots;
-    void*  sp_ptr;
-
-    slots            = SP_PTR(void*, 0u);
-    sp_ptr           = slots[0x11];
-    ((u8*)sp_ptr)[9] = 0x3C;
-    sp_ptr           = slots[0x11];
-    ((u8*)sp_ptr)[1]++;
+    SELF(Actor)->timer = BATTLE_DAMAGE_DELAY_TICKS;
+    SELF(Actor)->header.mode++;
 }
 
 /* Main-executable battle-selection cell consumed by the countdown arm. */

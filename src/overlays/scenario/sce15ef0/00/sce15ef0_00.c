@@ -150,7 +150,7 @@ MATCH static void Scene_Scenario15FanDrawPanels(s32 value) {
             Coord cell_x = {front[0]};
             Coord cell_y = {front[1]};
 
-            Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, 0xC);
+            Area_CellAddPrim(cell_x.fixed, cell_y.fixed, 0, sizeof(DR_MODE));
         }
         i++;
         saved_value = GFX_CURSOR(POLY_F4);

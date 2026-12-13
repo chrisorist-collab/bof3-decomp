@@ -17,7 +17,7 @@ MATCH static void Area_ZubloRingDrawSegment(s32* center, s32 radius, u16 angle, 
     i = 0;
     do {
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 896, 256) & HALF_MASK, NULL);
-        Area_CellAddPrim(center[0] + offset_x, center[1] + offset_y, 0, 0x18);
+        Area_CellAddPrim(center[0] + offset_x, center[1] + offset_y, 0, GFX_PADDED_SIZE(DR_MODE, 0x18));
         packet = GFX_CURSOR(POLY_F3);
         SetPolyF3(packet);
         PSX_SET_SEMI_TRANSPARENT(packet);
@@ -30,6 +30,6 @@ MATCH static void Area_ZubloRingDrawSegment(s32* center, s32 radius, u16 angle, 
         packet->x2 = (u16)screen1.vx;
         packet->y2 = (u16)screen1.vy;
         PSX_SET_NEUTRAL_RGB(packet);
-        Area_CellAddPrim(center[0] + offset_x, center[1] + offset_y, 0, 0x18);
+        Area_CellAddPrim(center[0] + offset_x, center[1] + offset_y, 0, GFX_PADDED_SIZE(POLY_F3, 0x18));
     } while (((i & BYTE_MASK)) < 4u);
 }

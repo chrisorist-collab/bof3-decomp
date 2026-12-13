@@ -163,7 +163,7 @@ MATCH static void Scene_DrawHoistCable(void) {
     ((RECT*)prim)->y = 240;
     setWH(((RECT*)prim), 16, 16);
     SetTexWindow((DR_TWIN*)(prim + 8), (RECT*)prim);
-    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0x11, 0x0C);
+    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0x11, sizeof(DR_TWIN));
 
     poly = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(poly);
@@ -207,7 +207,7 @@ MATCH static void Scene_DrawHoistCable(void) {
     setWH(((RECT*)prim), 256, 256);
     SetTexWindow((DR_TWIN*)(prim + 8), (RECT*)prim);
 
-    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0x11, 0x0C);
+    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0x11, sizeof(DR_TWIN));
 }
 
 /* func_801F70F0 */
@@ -996,7 +996,7 @@ MATCH static void Scene_DrawTetherCable(void) {
     ((RECT*)prim)->y = 240;
     setWH(((RECT*)prim), 16, 16);
     SetTexWindow((DR_TWIN*)(prim + 8), (RECT*)prim);
-    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0x11, 0x0C);
+    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0x11, sizeof(DR_TWIN));
 
     poly = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(poly);
@@ -1048,7 +1048,7 @@ MATCH static void Scene_DrawTetherCable(void) {
     setWH(((RECT*)prim), 256, 256);
     SetTexWindow((DR_TWIN*)(prim + 8), (RECT*)prim);
 
-    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0x11, 0x0C);
+    Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0x11, sizeof(DR_TWIN));
 }
 
 /* func_801F913C */

@@ -418,7 +418,7 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
         shade = &g_ScratchPad.cells.words[1];
         setRGB0(prim, *shade, *shade, *shade);
         /* Retail advances the cell by 0x24 bytes here, more than the tile takes. */
-        Area_CellAddPrim(x, y, 0, 0x24);
+        Area_CellAddPrim(x, y, 0, GFX_PADDED_SIZE(TILE_1, 0x24));
     }
 }
 

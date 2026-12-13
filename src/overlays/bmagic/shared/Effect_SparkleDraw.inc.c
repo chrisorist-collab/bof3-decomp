@@ -26,7 +26,8 @@ MATCH static void Effect_SparkleDrawRays(u16 angle, u16 radius) {
         prim->y1 = g_ScratchPad.cells.ray.y + FIXED_MUL(rsin(g_ScratchPad.cells.ray.angle), radius);
         setRGB0(prim, g_ScratchPad.cells.ray.shade.r, g_ScratchPad.cells.ray.shade.g, g_ScratchPad.cells.ray.shade.b);
         setRGB1(prim, 1, 1, 1);
-        Area_CellAddPrim(EFFECT_SPARKLE_TASK->pos.x.fixed, EFFECT_SPARKLE_TASK->pos.y.fixed, 2, BMAGIC_RAY_CELL_SIZE);
+        Area_CellAddPrim(EFFECT_SPARKLE_TASK->pos.x.fixed, EFFECT_SPARKLE_TASK->pos.y.fixed, 2,
+                         GFX_PADDED_SIZE(LINE_G2, BMAGIC_RAY_CELL_SIZE));
     }
 }
 
@@ -61,7 +62,8 @@ MATCH static void Effect_SparkleDrawWedges(u16 angle, u16 radius) {
         setRGB0(prim, 1, 1, 1);
         setRGB1(prim, g_ScratchPad.cells.ray.shade.r, g_ScratchPad.cells.ray.shade.g, g_ScratchPad.cells.ray.shade.b);
         setRGB2(prim, 1, 1, 1);
-        Area_CellAddPrim(EFFECT_SPARKLE_TASK->pos.x.fixed, EFFECT_SPARKLE_TASK->pos.y.fixed, 2, BMAGIC_RAY_CELL_SIZE);
+        Area_CellAddPrim(EFFECT_SPARKLE_TASK->pos.x.fixed, EFFECT_SPARKLE_TASK->pos.y.fixed, 2,
+                         GFX_PADDED_SIZE(LINE_G3, BMAGIC_RAY_CELL_SIZE));
     }
 }
 

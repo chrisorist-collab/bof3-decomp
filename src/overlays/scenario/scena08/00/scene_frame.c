@@ -1015,7 +1015,7 @@ MATCH static void Scene_DrawShadowDisc(WorldPos* pos, s32 unused, s16 jitter, s3
         Coord cell_x = {pos->x.fixed};
         Coord cell_y = {pos->y.fixed};
 
-        Area_CellAddPrim(cell_x.fixed, cell_y.fixed, (s8)layer, 12);
+        Area_CellAddPrim(cell_x.fixed, cell_y.fixed, (s8)layer, sizeof(DR_MODE));
     }
     Camera_SetMatrix(&camera);
     Camera_ProjectPoint(&pos->x.fixed, &screen);

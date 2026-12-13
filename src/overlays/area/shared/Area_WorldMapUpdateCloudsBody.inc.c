@@ -87,6 +87,6 @@
                    cloud_steps[width] + (u8)(cloud_v[width] + row * cloud_steps[width] -                        \
                                              cloud_steps[width] * COORD_FRAC(SELF(Actor)->pos.y) / 0x10000));   \
             Area_CellAddPrim((COORD_INT(SELF(Actor)->pos.x) - (2 - width) + col) << 16,                         \
-                             (COORD_INT(SELF(Actor)->pos.y) - (2 - width) + row) << 16, 1, 0x28);               \
+                             (COORD_INT(SELF(Actor)->pos.y) - (2 - width) + row) << 16, 1, sizeof(POLY_FT4));   \
         }                                                                                                       \
     }

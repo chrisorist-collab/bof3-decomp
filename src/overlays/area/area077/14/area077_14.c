@@ -910,7 +910,7 @@ MATCH static void Area_LighthouseSlideDraw(void) {
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
                   (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, &flag);
     Area_ApplyTileToQuad(AREA_SPIN_QUAD_WORD, prim, 1);
-    Area_CellAddPrim(0x5D0000, 0x340000, 0, 0x28);
+    Area_CellAddPrim(0x5D0000, 0x340000, 0, sizeof(POLY_FT4));
 }
 
 /* func_801F5608 */

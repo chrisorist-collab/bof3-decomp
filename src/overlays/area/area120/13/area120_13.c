@@ -222,7 +222,7 @@ MATCH static void Area_GaistDrawSpark(AreaEffect* effect) {
     u8      blue;
 
     GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
-    Area_CellAddPrim(effect->x, effect->z, 0, 0xC);
+    Area_CellAddPrim(effect->x, effect->z, 0, sizeof(DR_MODE));
     Camera_ProjectPoint(&effect->x, (DVECTOR*)&screen[0]);
 
     dot = GFX_CURSOR(TILE_1);
@@ -233,7 +233,7 @@ MATCH static void Area_GaistDrawSpark(AreaEffect* effect) {
     dot->r0 = 0x80;
     blue    = RANDOM_MASK(1) << 7;
     dot->b0 = blue;
-    Area_CellAddPrim(effect->x, effect->z, 0, 0xC);
+    Area_CellAddPrim(effect->x, effect->z, 0, sizeof(TILE_1));
 
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
@@ -244,7 +244,7 @@ MATCH static void Area_GaistDrawSpark(AreaEffect* effect) {
     tile->r0 = 0x20;
     blue     = RANDOM_MASK(1) << 5;
     tile->b0 = blue;
-    Area_CellAddPrim(effect->x, effect->z, 0, 0x10);
+    Area_CellAddPrim(effect->x, effect->z, 0, sizeof(TILE));
 }
 
 /* func_801F35B8 */
@@ -507,7 +507,7 @@ MATCH static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 of
     for (i = 0; i < 2; i++) {
         tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
         GFX_SET_DRAW_MODE(tpage);
-        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, 0xC);
+        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
@@ -527,7 +527,7 @@ MATCH static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 of
                       &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(part_words[i], prim, 1);
-        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, 0x28);
+        Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_FT4));
     }
 }
 
