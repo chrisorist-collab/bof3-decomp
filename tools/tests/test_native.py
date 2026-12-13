@@ -403,6 +403,15 @@ def test_slots_isolate_resident_images_and_support_lifecycle(tmp_path) -> None:
     subprocess.run([str(exe)], check=True)
 
 
+def test_encounter_rates_are_native_state_but_the_zone_index_is_fixed() -> None:
+    from build.native import parse_mutable_globals
+
+    source = repo_layout().root / "src/engine/slus/actor_owner_run_data_2.c"
+    names = {v.name for v in parse_mutable_globals(source.read_text(encoding="utf-8"))}
+    assert "g_AreaEncounterZones" in names
+    assert "g_EncounterZones" not in names
+
+
 def test_state_regions_reset_data_and_bss_and_expose_pointer_spans(tmp_path) -> None:
     import subprocess
 

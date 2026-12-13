@@ -347,7 +347,7 @@ AreaLoad* const g_AreaLoads[AREA_COUNT] = {
 
 /* Per-map rectangle lists. */
 /* D_8017FC94 */
-const EncounterZone g_AreaEncounterZones[MAP_ZONE_COUNT] = {
+StoredEncounterZone g_AreaEncounterZones[MAP_ZONE_COUNT] = {
     /* list 0 */
     {2,   2,   39,  38,  2, 0,  1,   1},
     {1,   68,  12,  77,  0, 1,  1,   1},
@@ -1218,7 +1218,7 @@ const EncounterZone g_AreaEncounterZones[MAP_ZONE_COUNT] = {
 
 /* Per-index start of a record list in g_AreaEncounterZones (MAP_ZONE_LIST_COUNT entries), indexed in the emi/etc/game/00 consumers. */
 /* D_80181164 */
-const EncounterZone* const g_EncounterZones[MAP_ZONE_LIST_COUNT] = {
+StoredEncounterZone* const g_EncounterZones[MAP_ZONE_LIST_COUNT] = {
     &g_AreaEncounterZones[0],   &g_AreaEncounterZones[8],   &g_AreaEncounterZones[12],  &g_AreaEncounterZones[13],
     &g_AreaEncounterZones[16],  &g_AreaEncounterZones[19],  &g_AreaEncounterZones[24],  &g_AreaEncounterZones[25],
     &g_AreaEncounterZones[33],  &g_AreaEncounterZones[36],  &g_AreaEncounterZones[37],  &g_AreaEncounterZones[44],

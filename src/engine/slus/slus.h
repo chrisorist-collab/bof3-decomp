@@ -524,9 +524,9 @@ extern const WindowTextRow         D_8017F960[3];
 extern PanelRowWindow              D_8017F962[];
 extern s16                         D_8017F964;
 extern const u16                   D_8017F972;
-extern const EncounterZone         g_AreaEncounterZones[MAP_ZONE_COUNT];
+extern StoredEncounterZone         g_AreaEncounterZones[MAP_ZONE_COUNT];
 /* D_80181164 */
-extern const EncounterZone* const  g_EncounterZones[MAP_ZONE_LIST_COUNT];
+extern StoredEncounterZone* const  g_EncounterZones[MAP_ZONE_LIST_COUNT];
 /* D_80181484 */
 extern const SceneFlagPair         g_SceneFlagPairs[SCENE_FLAG_COUNT];
 extern const ScriptEntry* const    D_80181C7C[11];

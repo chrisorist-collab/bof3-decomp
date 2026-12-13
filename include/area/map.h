@@ -298,6 +298,10 @@ typedef struct {
     u8    pick;
 } EncounterZone;
 
+/* The retail linker puts the table in .rodata, but PS1 RAM permits rate updates
+ * on area entry. Native builds need writable storage for the same records. */
+typedef FAKE(const) EncounterZone StoredEncounterZone;
+
 ASSERT_OFFSET(EncounterZone, min, 0x00);
 ASSERT_OFFSET(EncounterZone, max, 0x02);
 ASSERT_OFFSET(EncounterZone, rate, 0x04);

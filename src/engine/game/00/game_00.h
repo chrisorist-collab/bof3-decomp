@@ -283,7 +283,7 @@ extern u8 D_801468C2[];          /* 0x801468C2 */
 FAKE_ALIAS_DECL(s8 D_80148654); /* 0x80148654 */
 extern s8 D_80148656;           /* 0x80148656 */
 FAKE_ALIAS_DECL(s8 D_801490E0); /* 0x801490E0 */
-extern const EncounterZone* const g_EncounterZones[];
+extern StoredEncounterZone* const g_EncounterZones[];
 extern Offset2                    g_FacingOffsets[]; /* 0x80181AC0 */
 extern s8                         D_80181B00[][2];   /* the x and y cell step of each facing */
 extern s8                         D_80181B01[]; /* the y column of D_80181B00, read flat by Actor_FindExamineRecord */
