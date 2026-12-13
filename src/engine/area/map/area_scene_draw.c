@@ -1,5 +1,6 @@
 /* The area scene draw: the actor and grid actor swap and draw. */
 #include "engine/slus/slus.h"
+#include "hooks/runtime.h"
 
 /* Switches the stack to the top of the scratchpad, runs the three front-end frame steps, clears the gameui bytes g_AreaDrawActorCount and g_AreaGridActorCount, then restores the interrupted stack pointer. */
 /* func_8014BA54 */
@@ -89,7 +90,9 @@ MATCH void Area_DrawActors(void) {
             do {
                 SELF_SET(g_AreaDrawActors[i & BYTE_MASK]);
                 i++;
+                DECOMP_BEGIN_FIELD_SPRITE(SELF(Actor));
                 Area_DrawObjectSprite();
+                DECOMP_END_FIELD_DRAW();
             } while ((u8)i < g_AreaDrawActorCount);
         }
     }
@@ -242,7 +245,9 @@ MATCH void Area_DrawGridActors(void) {
                 }
                 SELF_SET(obj);
                 if (obj[0x24] & 0x40) {
+                    DECOMP_BEGIN_FIELD_MODEL(obj);
                     rows += func_8015AD00(&D_80147D08[rows]);
+                    DECOMP_END_FIELD_DRAW();
                 } else {
                     panel = rows;
                     rows++;
@@ -271,7 +276,9 @@ MATCH void Area_DrawGridActors(void) {
                     if (PanelSort_GetDepth(row) < 0) {
                         if (g_AreaDrawFlags & AREA_DRAW_NEGATIVE_DEPTH) {
                             SELF_SET(D_80147D08[row].primitive);
+                            DECOMP_BEGIN_FIELD_SPRITE(SELF(Actor));
                             Area_DrawObjectSprite();
+                            DECOMP_END_FIELD_DRAW();
                         }
                     } else if (g_AreaDrawFlags & AREA_DRAW_APPEND_ACTOR_PRIMITIVES) {
                         SELF_SET(D_80147D08[row].work);

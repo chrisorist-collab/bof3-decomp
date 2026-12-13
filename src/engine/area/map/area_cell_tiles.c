@@ -1,6 +1,7 @@
 /* The area cell palette, tile to quad, quad find, add and tint. */
 #include "engine/slus/slus.h"
 #include "platform/platform.h"
+#include "hooks/runtime.h"
 #include "hooks/viewport.h"
 
 /* Probes the bundle cell grid. */
@@ -430,7 +431,9 @@ MATCH void Area_CellDrawLayer(s32 layer) {
                 cell_x = (header >> 8) & BYTE_MASK;
                 cell_y = header & BYTE_MASK;
                 while (record != end) {
+                    DECOMP_BEGIN_FIELD_MODEL(record);
                     DECOMP_WS_DRAW_RECORD(record, cell_x, cell_y, index, col_offset);
+                    DECOMP_END_FIELD_DRAW();
                     record += record[2] * 4;
                 }
             }
