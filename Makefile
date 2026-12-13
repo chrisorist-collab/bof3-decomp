@@ -18,7 +18,7 @@ CMAKE := cmake
 CTEST := ctest
 COMPILE = $(CMAKE) --build $(BLD) -j $(JOBS)
 
-.PHONY: help setup doctor build check gate pre-push test format clean distclean \
+.PHONY: help setup sync doctor build check gate test format clean distclean \
   archives disc verify-disc checksums report match native need-cmake need-payloads need-disc
 
 help: ## List the targets (default).
@@ -41,6 +41,10 @@ $(BLD)/build.ninja: | need-cmake
 
 setup: ## Install the toolchain, extract the disc, configure CMake (SETUP_ARGS).
 	tools/setup.sh $(SETUP_ARGS)
+
+sync: ## Align the initialized submodules with their recorded commits.
+	git submodule sync --recursive
+	git submodule update --checkout --recursive
 
 doctor: ## List the host tools setup needs and which are missing.
 	tools/setup.sh --dev --check
@@ -84,8 +88,6 @@ format: ## Format C, Python, TOML and Markdown; CHECK=1 only verifies.
 
 gate: need-cmake $(BLD)/build.ninja ## The full gate: every check a push needs (commit first).
 	$(COMPILE) --target pre-push
-
-pre-push: gate ## Same as gate.
 
 clean: ## Remove built objects, images, the report and scratch; keep the disc, venv and CMake setup.
 	if [ -f $(BLD)/build.ninja ]; then $(CMAKE) --build $(BLD) --target clean >/dev/null; fi

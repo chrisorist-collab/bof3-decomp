@@ -68,6 +68,7 @@ can still edit code or docs and run the disc-free checks ([Contributing](CONTRIB
 | --------------------- | ----------------------------------------------------------------------- |
 | `make doctor`         | Check required host tools and report anything missing                   |
 | `make setup`          | Install toolchains, extract the disc, and configure CMake + Ninja       |
+| `make sync`           | Align the initialized submodules with their recorded commits            |
 | `make check`          | Build all 428 code images and verify every SHA-1 against retail         |
 | `make check-<image>`  | Build and verify one image (for example `make check-exe+slus_004_22`)   |
 | `make match FUNC=...` | Compare one function against retail (`FUNC=exe/slus_004_22@0x8015C9CC`) |
