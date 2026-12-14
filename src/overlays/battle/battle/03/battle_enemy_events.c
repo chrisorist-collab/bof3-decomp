@@ -18,6 +18,9 @@ MATCH static void Battle_RollEnemyDrops(void) {
     u8          i;
     u8          j;
 
+    PORT(if (g_Battle.outcome.drop_count > BATTLE_DROP_COUNT_MAX) {
+        g_Battle.outcome.drop_count = BATTLE_DROP_COUNT_MAX;
+    })
     for (i = 0; i < ARRAY_COUNT(g_BattleCurrentEnemy->drops); i++) {
         if (!g_BattleCurrentEnemy->drops[i].item || !g_BattleCurrentEnemy->drops[i].rate) {
             continue;
@@ -26,6 +29,9 @@ MATCH static void Battle_RollEnemyDrops(void) {
                        g_BattleCurrentEnemy->type, i) < RANDOM_MASK(BYTE_MASK)) {
             continue;
         }
+        PORT(if (g_Battle.outcome.drop_count > BATTLE_DROP_COUNT_MAX) {
+            g_Battle.outcome.drop_count = BATTLE_DROP_COUNT_MAX;
+        })
         for (j = 0; j < g_Battle.outcome.drop_count; j++) {
             if (g_Battle.outcome.drops.items[j] == g_BattleCurrentEnemy->drops[i].item) {
                 g_Battle.outcome.drops.item_counts[j]++;
