@@ -33,6 +33,7 @@ MATCH void* Actor_FindExamineRecord(void) {
     entry = (AreaLoad*)g_AreaLoads[g_GameArea.area_id];
     index = entry->last_run;
     run   = (TileRun*)entry->tile_runs;
+    PORT(if (run == NULL) { return NULL; })
     if (index < 0)
         return NULL;
     work    = SELF(Actor);

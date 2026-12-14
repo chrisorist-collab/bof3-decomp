@@ -72,6 +72,12 @@ MATCH void Actor_LeaderExamineStart(void) {
         work = SELF(Actor);
         Script_Request(((work->direction >> 1) + 0x10));
     }
+    PORT(if (sel == NULL) {
+        UI_MessageRequest(MSG_SYSTEM_000);
+        g_GameRequest = GAME_REQUEST_MESSAGE;
+        SELF(Actor)->header.step++;
+        return;
+    })
     value = sel->key.signed_raw;
     if (((value & 0x8000) != 0) && ((type = sel->category) != GAME_NONE)) {
         switch (type) {
@@ -115,7 +121,13 @@ MATCH void Actor_LeaderExamineChest(void) {
     s32            i;
 
     if (g_GameRequest == GAME_REQUEST_IDLE) {
-        sel      = Actor_FindExamineRecord();
+        sel = Actor_FindExamineRecord();
+        PORT(if (sel == NULL) {
+            UI_MessageRequest(1);
+            g_GameRequest            = GAME_REQUEST_MESSAGE;
+            SELF(Actor)->header.step = 2;
+            return;
+        })
         marks    = (u8*)&D_80145004;
         marked   = SYS_TestFlag(marks, sel->key.parts.index);
         resource = 1;

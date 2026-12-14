@@ -129,6 +129,10 @@ MATCH bool Game_RequestInteract(void) {
           (Area_TestCellCodeAhead(0x55) & BYTE_MASK) || (Area_TestCellCodeAhead(0x52) & BYTE_MASK))) {
         return 0;
     }
+    PORT(if (Actor_FindExamineRecord() == NULL) {
+        SELF(Actor)->direction = saved;
+        return 0;
+    })
     sel  = ((TileRun*)Actor_FindExamineRecord())->flags & 0xF;
     work = SELF(Actor);
     if ((work->direction == sel) || (sel == 8)) {
