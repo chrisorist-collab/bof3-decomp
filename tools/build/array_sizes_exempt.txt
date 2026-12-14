@@ -964,16 +964,6 @@ src/engine/ui/message/ui_message_run_box_end.c:table
 src/engine/ui/message/ui_message_update_choice.c:table
 src/engine/ui/text/ui_text_draw_glyph.c:pad_01
 src/engine/ui/text/ui_window_draw.c:corner
-src/logo/init.c:scratch
-src/logo/logo.h:D_801D7544
-src/logo/logo.h:D_801EB480
-src/logo/logo.h:g_LogoStreamOffsets
-src/logo/logo.h:s_LogoCDVolume
-src/logo/playback.c:scratch
-src/logo/video_state.c:g_LogoStreamOffsets
-src/logo/video_state.c:s_gap_801D8BB4
-src/logo/vlc_constants.c:D_801D78B8
-src/logo/vlc_size_constants.c:D_801D7544
 src/overlays/area/area.h:D_801F4F64
 src/overlays/area/area.h:D_801F5804
 src/overlays/area/area.h:bytes

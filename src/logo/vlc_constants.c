@@ -4,6 +4,10 @@
 
 #include "logo.h"
 
-u32 D_801D78B8[11] = {
+enum {
+    VLC_CONSTANT_WORDS = 11
+};
+
+u32 D_801D78B8[VLC_CONSTANT_WORDS] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0x0c017350, 0x3796da,
 };

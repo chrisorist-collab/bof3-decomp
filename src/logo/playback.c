@@ -112,7 +112,12 @@ MATCH static void Logo_FadeOutAudio(void) { /* func_801CEDA4 */
 
 /* func_801CEDFC */
 MATCH void Logo_Main(void) { /* func_801CEDFC */
-    volatile u8 scratch[24];
+
+    enum {
+        SCRATCH_BYTES = 24
+    };
+
+    volatile u8 scratch[SCRATCH_BYTES];
     u32         pad_state;
     s32         stream_finished;
 

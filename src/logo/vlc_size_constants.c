@@ -7,7 +7,7 @@
 
 #include "logo.h"
 
-u16 D_801D7544[2] = {
+u16 D_801D7544[LOGO_VLC_SIZE_HALFWORDS] = {
     0xffff,
     0x00ff,
 };
