@@ -30,9 +30,13 @@ def test_disc_free_always_validates_docs_and_defaults_to_full_checks() -> None:
     path = repo_layout().root / ".github/workflows/ci.yml"
     doc = yaml.safe_load(path.read_text(encoding="utf-8"))
     triggers = doc.get("on", doc.get(True))
-    assert "paths-ignore" not in triggers["push"]
+    assert "paths-ignore" not in triggers["pull_request"]
+    assert triggers["pull_request"]["types"] == ["labeled"]
+    assert "workflow_dispatch" in triggers and "workflow_call" in triggers
     job = doc["jobs"]["disc-free"]
-    assert "if" not in job and "needs" not in job
+    assert "needs" not in job
+    assert "github.event_name != 'pull_request'" in job["if"]
+    assert "contains(github.event.pull_request.labels.*.name, 'ci')" in job["if"]
     steps = job["steps"]
     changes = next(s for s in steps if s.get("id") == "changes")
     assert "ci_changes.py" in changes["run"]
