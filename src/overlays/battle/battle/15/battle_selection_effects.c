@@ -87,7 +87,7 @@ MATCH static void func_800AE474(void) {
 }
 
 MATCH void func_800AE4D0(void) {
-    BattleRunHandlerQuad(3);
+    BattleRunHandlerQuad(&g_BattleSelectionEffectModeHandlers[0]);
 }
 
 MATCH void func_800AE574(void) {
@@ -197,7 +197,7 @@ MATCH void func_800AE728(void) {
 }
 
 MATCH void func_800AE788(void) {
-    BattleRunHandlerQuad(7);
+    BattleRunHandlerQuad(&g_BattleSelectionEffectModeHandlers[1]);
 }
 
 MATCH void func_800AE82C(void) {

@@ -8,6 +8,7 @@ jtbl_80096954 = { addr = 0x80096954, type = "Callback", size = 0x20, source = "B
 jtbl_80096974 = { addr = 0x80096974, type = "Callback", size = 0x20, source = "Battle_PickFormation checks 8 entries at 0x800A80F8 before the indexed jump." }
 g_BattleGeneIconStepHandlers = { addr = 0x80096994, type = "BattleEffectStepHandlers", size = 0xC, source = "steps of the gene icon effect: Battle_GeneIconStart, Battle_GeneIconRun, Battle_EndEffect" }
 g_BattleCommandGridIconStepHandlers = { addr = 0x800969B8, type = "BattleEffectStepHandlers", size = 0xC, source = "steps of the type 14 icon effect" }
+g_BattleSelectionEffectModeHandlers = { addr = 0x800969C4, type = "BattleSelectionEffectModeHandlers", size = 0x20, source = "Two groups of four modes for magic effects 72 and 2, starting at func_800AE574 and func_800AE82C." }
 g_BattleChoicePanelModeHandlers = { addr = 0x800969E4, type = "BattleChoicePanelModeHandlers", size = 0x14, source = "modes of the choice panel: AP panel, choice boxes, gene list, command list, command grid" }
 g_BattleAPPanelStepHandlers = { addr = 0x800969F8, type = "BattleChoicePanelStepHandlers", size = 0xC, source = "steps of the AP panel: open, slide in, slide out" }
 g_BattleChoiceBoxesStepHandlers = { addr = 0x80096A08, type = "BattleChoicePanelStepHandlers", size = 0xC, source = "steps of the choice boxes" }

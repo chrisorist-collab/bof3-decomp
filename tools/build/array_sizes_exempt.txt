@@ -8943,7 +8943,6 @@ src/overlays/battle/battle/15/battle_damage_rules.c:g_BattleElementDamageRates
 src/overlays/battle/battle/15/battle_damage_rules.c:g_BattleElementHitRates
 src/overlays/battle/battle/15/battle_damage_rules.c:g_BattleHealRates
 src/overlays/battle/battle/15/battle_damage_rules.c:g_BattleHolyHitRates
-src/overlays/battle/battle/15/battle_effect_dispatch.c:D_800969C4
 src/overlays/battle/battle/15/battle_effect_dispatch.c:D_80096A04
 src/overlays/battle/battle/15/battle_effect_dispatch.c:funcs
 src/overlays/battle/battle/15/battle_effect_dispatch.c:funcs

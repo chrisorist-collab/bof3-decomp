@@ -283,11 +283,16 @@ ASSERT_SIZE(BattleSelectionState, 0xa5);
 FAKE_ALIAS_DECL(uptr g_BattleWorkCell);
 
 /* D_80096994 */
-extern BattleEffectStepHandlers      g_BattleGeneIconStepHandlers;
-extern BattleEffectStepHandlers      D_800969A0;
-extern BattleEffectStepHandlers      D_800969AC;
+extern BattleEffectStepHandlers g_BattleGeneIconStepHandlers;
+extern BattleEffectStepHandlers D_800969A0;
+extern BattleEffectStepHandlers D_800969AC;
 /* D_800969B8 */
-extern BattleEffectStepHandlers      g_BattleCommandGridIconStepHandlers;
+extern BattleEffectStepHandlers g_BattleCommandGridIconStepHandlers;
+
+#define BATTLE_SELECTION_EFFECT_GROUP_COUNT 2
+/* D_800969C4 */
+extern BattleSelectionEffectModeHandlers g_BattleSelectionEffectModeHandlers[BATTLE_SELECTION_EFFECT_GROUP_COUNT];
+
 /* D_800969E4 */
 extern BattleChoicePanelModeHandlers g_BattleChoicePanelModeHandlers;
 /* D_800969F8 */
@@ -1125,12 +1130,11 @@ static inline void Battle_SetSelectionFlag(u32 flag) {
     Battle_MarkDamageApplied();
 }
 
-/* Run the handler quad at offset with the spad step. */
-static inline void BattleRunHandlerQuad(s32 offset) {
+static inline void BattleRunHandlerQuad(const BattleSelectionEffectModeHandlers* table) {
     BattleSelectionEffectModeHandlers handlers;
     PartyMember*                      work;
 
-    handlers = *(BattleSelectionEffectModeHandlers*)((Callback*)&g_BattleCommandGridIconStepHandlers + offset);
+    handlers = *table;
     handlers.modes[SELF(PartyMember)->header.mode]();
     work = SELF(PartyMember);
     if ((work->header.flags != 0u) && (work->header.mode != 0u)) {
