@@ -6,8 +6,8 @@ typedef struct BMagicSacrificeCloneStepHandlers {
 } BMagicSacrificeCloneStepHandlers;
 
 static const BMagicSacrificeCloneStepHandlers s_BMagicSacrificeCloneStepHandlers;
-static Callback                               s_BMagicSacrificeDomeStepHandlers[];
-static Callback                               s_BMagicSacrificeShadowStepHandlers[];
+static Callback                               s_BMagicSacrificeDomeStepHandlers[3];
+static Callback                               s_BMagicSacrificeShadowStepHandlers[4];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 

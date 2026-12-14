@@ -1,7 +1,7 @@
 /* magic159: one source file; the bytes show no boundary inside this image. */
 #include "magic159_03.h"
 
-static Callback s_BMagicGloomFlareStepHandlers[];
+static Callback s_BMagicGloomFlareStepHandlers[4];
 
 static void BMagic_GloomInit(void);
 

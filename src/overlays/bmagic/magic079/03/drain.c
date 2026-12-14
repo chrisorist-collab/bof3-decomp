@@ -1,13 +1,13 @@
 /* magic079: one source file; the bytes show no boundary inside this image. */
 #include "magic079_03.h"
 
-static Callback s_BMagicDrainOrbAStepHandlers[];
-static Callback s_BMagicDrainOrbBStepHandlers[];
-static s32      s_BMagicDrainOrbBrightPulse[];
-static s32      s_BMagicDrainOrbDimPulse[];
-static Callback s_BMagicDrainOrbCStepHandlers[];
-static Callback s_BMagicDrainOrbDiscStepHandlers[];
-static s32      s_BMagicDrainDiscShades[];
+static Callback s_BMagicDrainOrbAStepHandlers[5];
+static Callback s_BMagicDrainOrbBStepHandlers[5];
+static s32      s_BMagicDrainOrbBrightPulse[16];
+static s32      s_BMagicDrainOrbDimPulse[16];
+static Callback s_BMagicDrainOrbCStepHandlers[4];
+static Callback s_BMagicDrainOrbDiscStepHandlers[4];
+static s32      s_BMagicDrainDiscShades[16];
 
 static void BMagic_DrainStart(void);
 

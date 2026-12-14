@@ -1,7 +1,7 @@
 /* magic066: one source file; the bytes show no boundary inside this image. */
 #include "magic066_03.h"
 
-static Callback s_BMagicTsunamiWaveStepHandlers[];
+static Callback s_BMagicTsunamiWaveStepHandlers[5];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 

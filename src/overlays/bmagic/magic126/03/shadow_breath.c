@@ -1,12 +1,12 @@
 /* magic126: one source file; the bytes show no boundary inside this image. */
 #include "magic126_03.h"
 
-static Callback   s_BMagicShadowBreathGlowStepHandlers[];
-static Callback   s_BMagicShadowBreathPillarStepHandlers[];
-static Callback   s_BMagicShadowBreathOrbStepHandlers[];
-static BMagicTint s_BMagicShadowBreathOrbTints[];
-static Callback   s_BMagicShadowBreathMoteModeHandlers[];
-static Callback   s_BMagicShadowBreathMoteStepHandlers[];
+static Callback   s_BMagicShadowBreathGlowStepHandlers[4];
+static Callback   s_BMagicShadowBreathPillarStepHandlers[4];
+static Callback   s_BMagicShadowBreathOrbStepHandlers[4];
+static BMagicTint s_BMagicShadowBreathOrbTints[8];
+static Callback   s_BMagicShadowBreathMoteModeHandlers[1];
+static Callback   s_BMagicShadowBreathMoteStepHandlers[4];
 
 static void BMagic_ShadowBreathInit(void);
 static void BMagic_ShadowBreathMoteDispatch(void);

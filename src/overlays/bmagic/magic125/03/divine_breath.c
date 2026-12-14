@@ -1,7 +1,7 @@
 /* magic125: one source file; the bytes show no boundary inside this image. */
 #include "magic125_03.h"
 
-static Callback s_BMagicDivineBreathBeamStepHandlers[];
+static Callback s_BMagicDivineBreathBeamStepHandlers[6];
 
 static void BMagic_DivineBreathSlotUpdate(void);
 static void BMagic_DivineBreathBeamDrawWall(void);

@@ -1,9 +1,9 @@
 /* magic092: code that recurs in other battle magic overlays. */
 #include "magic092_03.h"
 
-static Callback s_BMagicFireblastSlotModeHandlers[];
-static Callback s_BMagicFireblastFlameStepHandlers[];
-static Callback s_BMagicFireblastGlowStepHandlers[];
+static Callback s_BMagicFireblastSlotModeHandlers[2];
+static Callback s_BMagicFireblastFlameStepHandlers[4];
+static Callback s_BMagicFireblastGlowStepHandlers[4];
 
 static void Effect_DrawFlameColumn(void);
 static void BMagic_FireblastDrawGlow(void);

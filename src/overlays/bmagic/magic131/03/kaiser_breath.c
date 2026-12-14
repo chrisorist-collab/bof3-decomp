@@ -2,10 +2,10 @@
 #include "magic131_03.h"
 #include "menu/save_data.h"
 
-static const Callback s_BMagicKaiserBreathModeHandlers[];
-static Callback       s_BMagicKaiserBreathDragonStepHandlers[];
-static Callback       s_BMagicKaiserBreathFlashStepHandlers[];
-static Callback       s_BMagicKaiserBreathRingsStepHandlers[];
+static const Callback s_BMagicKaiserBreathModeHandlers[8];
+static Callback       s_BMagicKaiserBreathDragonStepHandlers[8];
+static Callback       s_BMagicKaiserBreathFlashStepHandlers[5];
+static Callback       s_BMagicKaiserBreathRingsStepHandlers[2];
 
 static void BMagic_KaiserBreathUpdateParticle(void);
 static u8   BMagic_KaiserBreathAllocParticle(void);

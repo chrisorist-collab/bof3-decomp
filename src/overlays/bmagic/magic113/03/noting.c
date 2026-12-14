@@ -9,12 +9,12 @@ typedef struct BMagicNotingStepHandlers {
 } BMagicNotingStepHandlers;
 
 static const BMagicNotingStepHandlers s_BMagicNotingStepHandlers;
-static s32                            s_BMagicNotingRingRadii[];
-static Callback                       s_BMagicNotingRingStepHandlers[];
-static s8                             s_BMagicNotingStarCorners[];
-static Callback                       s_BMagicNotingStarStepHandlers[];
-static Callback                       s_BMagicNotingWallStepHandlers[];
-static Callback                       s_BMagicNotingActorStepHandlers[];
+static s32                            s_BMagicNotingRingRadii[2];
+static Callback                       s_BMagicNotingRingStepHandlers[3];
+static s8                             s_BMagicNotingStarCorners[8];
+static Callback                       s_BMagicNotingStarStepHandlers[3];
+static Callback                       s_BMagicNotingWallStepHandlers[3];
+static Callback                       s_BMagicNotingActorStepHandlers[3];
 
 /* func_801EEC24 */
 MATCH static void BMagic_NotingUpdate(void) {

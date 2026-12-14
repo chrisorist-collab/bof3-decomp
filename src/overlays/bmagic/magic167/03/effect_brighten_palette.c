@@ -1,7 +1,7 @@
 /* magic167: code that recurs in other battle magic overlays. */
 #include "magic167_03.h"
 
-static Callback s_BMagicLastResortRingStepHandlers[];
+static Callback s_BMagicLastResortRingStepHandlers[3];
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 

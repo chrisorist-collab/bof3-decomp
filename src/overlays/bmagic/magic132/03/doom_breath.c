@@ -1,7 +1,7 @@
 /* magic132: one source file; the bytes show no boundary inside this image. */
 #include "magic132_03.h"
 
-static Callback s_BMagicDoomBreathOrbStepHandlers[];
+static Callback s_BMagicDoomBreathOrbStepHandlers[5];
 
 #include "overlays/bmagic/shared/BMagic_UpdateTaskSteps.inc.c"
 

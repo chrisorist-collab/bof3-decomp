@@ -3,7 +3,7 @@
 #include "hooks/viewport.h"
 
 static void     BMagic_KyrieOrbSetMatrix(void);
-static Callback s_BMagicKyrieMoteStepHandlers[];
+static Callback s_BMagicKyrieMoteStepHandlers[2];
 
 static void BMagic_KyrieSlotUpdate(void);
 static void BMagic_KyrieMoteDraw(void);

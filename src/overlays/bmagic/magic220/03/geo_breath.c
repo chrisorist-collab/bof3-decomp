@@ -1,9 +1,9 @@
 /* magic220: one source file; the bytes show no boundary inside this image. */
 #include "magic220_03.h"
 
-static Callback s_BMagicGeoBreathChildStepHandlers[];
-static Callback s_BMagicGeoBreathRecordModeHandlers[];
-static Callback s_BMagicGeoBreathSpiralStepHandlers[];
+static Callback s_BMagicGeoBreathChildStepHandlers[8];
+static Callback s_BMagicGeoBreathRecordModeHandlers[1];
+static Callback s_BMagicGeoBreathSpiralStepHandlers[3];
 
 #include "overlays/bmagic/shared/Effect_RunSlots.inc.c"
 

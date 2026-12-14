@@ -1,7 +1,7 @@
 /* magic082: code that recurs in other battle magic overlays. */
 #include "magic082_03.h"
 
-static Callback s_BMagicSteroidsRingStepHandlers[];
+static Callback s_BMagicSteroidsRingStepHandlers[3];
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 

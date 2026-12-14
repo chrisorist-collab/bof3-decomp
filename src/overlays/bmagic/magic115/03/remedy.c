@@ -1,8 +1,8 @@
 /* magic115: one source file; the bytes show no boundary inside this image. */
 #include "magic115_03.h"
 
-static Callback s_BMagicRemedyOrbitHandlers[];
-static Callback s_BMagicRemedyMoteHandlers[];
+static Callback s_BMagicRemedyOrbitHandlers[4];
+static Callback s_BMagicRemedyMoteHandlers[5];
 
 #include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 

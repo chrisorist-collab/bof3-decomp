@@ -2,7 +2,7 @@
 #include "hooks/viewport.h"
 #include "magic137_03.h"
 
-static Callback s_BMagicCoronaRayStepHandlers[];
+static Callback s_BMagicCoronaRayStepHandlers[8];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 

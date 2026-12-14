@@ -1,7 +1,7 @@
 /* magic108: one source file; the bytes show no boundary inside this image. */
 #include "magic108_03.h"
 
-static Callback s_BMagicHypnotizeChildModeHandlers[];
+static Callback s_BMagicHypnotizeChildModeHandlers[6];
 
 /* func_801EEC5C */
 static void BMagic_HypnotizeStart(void);

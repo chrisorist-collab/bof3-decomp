@@ -1,8 +1,8 @@
 #include "magic060_00.h"
 #include "hooks/viewport.h"
 
-static Callback s_BMagicIdentifyDimStepHandlers[];
-static Callback s_BMagicIdentifySquareStepHandlers[];
+static Callback s_BMagicIdentifyDimStepHandlers[4];
+static Callback s_BMagicIdentifySquareStepHandlers[4];
 
 /* func_801EFF44 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"

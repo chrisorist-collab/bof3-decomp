@@ -1,8 +1,8 @@
 /* magic172: one source file; the bytes show no boundary inside this image. */
 #include "magic172_03.h"
 
-static Callback s_BMagicMagicBallCoreStepHandlers[];
-static Callback s_BMagicMagicBallTrailStepHandlers[];
+static Callback s_BMagicMagicBallCoreStepHandlers[5];
+static Callback s_BMagicMagicBallTrailStepHandlers[3];
 
 static void BMagic_MagicBallInit(void);
 static void BMagic_MagicBallDrawBoltWide(s32 angle, s32 spread);

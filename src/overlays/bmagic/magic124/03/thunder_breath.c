@@ -6,7 +6,7 @@ typedef struct BMagicThunderBreathStepHandlers {
 } BMagicThunderBreathStepHandlers;
 
 static const BMagicThunderBreathStepHandlers s_BMagicThunderBreathStepHandlers;
-static Callback                              s_BMagicThunderBreathSparkStepHandlers[];
+static Callback                              s_BMagicThunderBreathSparkStepHandlers[3];
 
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_ThunderBreathDrawOrb(void);

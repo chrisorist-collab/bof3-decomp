@@ -1,7 +1,7 @@
 /* magic095: one source file; the bytes show no boundary inside this image. */
 #include "magic095_03.h"
 
-static Callback s_BMagicIceblastShardModeHandlers[];
+static Callback s_BMagicIceblastShardModeHandlers[2];
 
 static void BMagic_IceblastDrawDisc(void);
 static void BMagic_IceblastDrawSpires(void);

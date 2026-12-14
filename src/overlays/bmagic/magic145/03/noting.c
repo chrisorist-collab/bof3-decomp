@@ -1,7 +1,7 @@
 /* magic145: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic145_03.h"
 
-static Callback g_BMagicNotingQuadStepHandlers[];
+static Callback g_BMagicNotingQuadStepHandlers[3];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 

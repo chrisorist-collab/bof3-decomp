@@ -1,7 +1,7 @@
 /* magic103: one source file; the bytes show no boundary inside this image. */
 #include "magic103_03.h"
 
-static Callback s_BMagicSimoonDomeStepHandlers[];
+static Callback s_BMagicSimoonDomeStepHandlers[3];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 

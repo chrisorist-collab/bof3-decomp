@@ -1,7 +1,7 @@
 /* magic122: one source file; the bytes show no boundary inside this image. */
 #include "magic122_03.h"
 
-static Callback s_BMagicFlameBreathBeamStepHandlers[];
+static Callback s_BMagicFlameBreathBeamStepHandlers[5];
 
 static void BMagic_FlameBreathBeamDrawTextured(void);
 static void BMagic_FlameBreathStart(void);

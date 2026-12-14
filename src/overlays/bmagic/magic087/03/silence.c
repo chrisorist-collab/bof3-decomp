@@ -1,8 +1,8 @@
 /* magic087: one source file; the bytes show no boundary inside this image. */
 #include "magic087_03.h"
 
-static Callback s_BMagicSilenceOrbitStepHandlers[];
-static Callback s_BMagicSilenceRiseStepHandlers[];
+static Callback s_BMagicSilenceOrbitStepHandlers[4];
+static Callback s_BMagicSilenceRiseStepHandlers[2];
 
 static void BMagic_SilenceDrawColumn(s32 phase);
 /* func_801EFF50 */

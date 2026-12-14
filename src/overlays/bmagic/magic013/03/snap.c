@@ -6,7 +6,7 @@ typedef struct BMagicSnapStepHandlers {
 } BMagicSnapStepHandlers;
 
 static const BMagicSnapStepHandlers s_BMagicSnapStepHandlers;
-static Callback                     s_BMagicSnapWaveStepHandlers[];
+static Callback                     s_BMagicSnapWaveStepHandlers[5];
 
 static void BMagic_SnapSlotUpdate(void);
 /* func_801EF4F0 */
@@ -280,7 +280,7 @@ MATCH static void BMagic_SnapWaveDrawRingB(void) {
     MAGIC013_DRAW_WAVE_BAND(80);
 }
 
-static Callback s_BMagicSnapSlotModeHandlers[];
+static Callback s_BMagicSnapSlotModeHandlers[1];
 
 /* func_801EFDB4 */
 MATCH static void BMagic_SnapSlotUpdate(void) {

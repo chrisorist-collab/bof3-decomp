@@ -1,9 +1,9 @@
 /* magic222: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic222_03.h"
 
-static Callback s_BMagicCombustionActorStepHandlers[];
-static Callback s_BMagicCombustionShadowStepHandlers[];
-static Callback s_BMagicCombustionSparkStepHandlers[];
+static Callback s_BMagicCombustionActorStepHandlers[6];
+static Callback s_BMagicCombustionShadowStepHandlers[4];
+static Callback s_BMagicCombustionSparkStepHandlers[3];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 

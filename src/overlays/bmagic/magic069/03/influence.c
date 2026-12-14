@@ -1,9 +1,9 @@
 /* magic069: one source file; the bytes show no boundary inside this image. */
 #include "magic069_03.h"
 
-static Callback s_BMagicInfluenceRightRingStepHandlers[];
-static Callback s_BMagicInfluenceLeftRingStepHandlers[];
-static Callback s_BMagicInfluenceMarkStepHandlers[];
+static Callback s_BMagicInfluenceRightRingStepHandlers[5];
+static Callback s_BMagicInfluenceLeftRingStepHandlers[2];
+static Callback s_BMagicInfluenceMarkStepHandlers[5];
 
 static void BMagic_InfluenceInit(void);
 static void BMagic_InfluenceDrawRing(void);

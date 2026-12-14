@@ -1,7 +1,7 @@
 /* magic114: a second object, set off by its own .rodata. */
 #include "magic114_03.h"
 
-static Callback s_BMagicFireWhipBeamStepHandlers[];
+static Callback s_BMagicFireWhipBeamStepHandlers[5];
 
 /* One segment of the fan. */
 /* func_801EF280 */

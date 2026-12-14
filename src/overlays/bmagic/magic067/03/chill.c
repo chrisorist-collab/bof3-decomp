@@ -11,8 +11,8 @@ typedef struct BMagicChillEnemyStepHandlers {
 
 static const BMagicChillStepHandlers      s_BMagicChillStepHandlers;
 static const BMagicChillEnemyStepHandlers s_BMagicChillEnemyStepHandlers;
-static Callback                           s_BMagicChillRayStepHandlers[];
-static Callback                           s_BMagicChillFlashStepHandlers[];
+static Callback                           s_BMagicChillRayStepHandlers[4];
+static Callback                           s_BMagicChillFlashStepHandlers[6];
 
 /* func_801EEC24 */
 MATCH static void BMagic_ChillTask(void) {

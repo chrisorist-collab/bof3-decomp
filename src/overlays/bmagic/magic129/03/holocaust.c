@@ -6,7 +6,7 @@ typedef struct BMagicHolocaustStepHandlers {
 } BMagicHolocaustStepHandlers;
 
 static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers;
-static Callback                          s_BMagicHolocaustBeamStepHandlers[];
+static Callback                          s_BMagicHolocaustBeamStepHandlers[8];
 
 static void BMagic_HolocaustSlotUpdate(void);
 static void BMagic_HolocaustSparkDraw(void);

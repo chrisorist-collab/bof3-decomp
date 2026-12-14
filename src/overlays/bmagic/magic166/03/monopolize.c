@@ -1,7 +1,7 @@
 /* magic166: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic166_03.h"
 
-static Callback s_BMagicMonopolizeStarStepHandlers[];
+static Callback s_BMagicMonopolizeStarStepHandlers[2];
 
 /* func_801EED04 */
 static void BMagic_SpawnHiddenEffects(void);

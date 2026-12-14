@@ -6,8 +6,8 @@ typedef struct BMagicWardOfLightStepHandlers {
 } BMagicWardOfLightStepHandlers;
 
 static const BMagicWardOfLightStepHandlers s_BMagicWardOfLightStepHandlers;
-static Callback                            s_BMagicWardOfLightMoteStepHandlers[];
-static u16                                 s_BMagicWardOfLightAngles[];
+static Callback                            s_BMagicWardOfLightMoteStepHandlers[4];
+static u16                                 s_BMagicWardOfLightAngles[4];
 
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_WardOfLightMoteDraw(void);

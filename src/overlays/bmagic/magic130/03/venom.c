@@ -1,8 +1,8 @@
 /* magic130: one source file; the bytes show no boundary inside this image. */
 #include "magic130_03.h"
 
-static Callback s_BMagicVenomSpriteStepHandlers[];
-static Callback s_BMagicVenomRingStepHandlers[];
+static Callback s_BMagicVenomSpriteStepHandlers[4];
+static Callback s_BMagicVenomRingStepHandlers[4];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 

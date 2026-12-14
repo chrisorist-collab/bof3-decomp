@@ -6,7 +6,7 @@ static void BMagic_FrostRingDraw(void);
 /* func_801EF710 */
 static void BMagic_FrostDrawStarburst(void);
 
-static Callback s_BMagicFrostRingTaskModeHandlers[];
+static Callback s_BMagicFrostRingTaskModeHandlers[4];
 
 static void BMagic_FrostWait(void);
 static void BMagic_FrostStart(void);

@@ -1,7 +1,7 @@
 /* magic063: code that recurs in other battle magic overlays. */
 #include "magic063_03.h"
 
-static Callback s_BMagicSuddenDeathOrbitStepHandlers[];
+static Callback s_BMagicSuddenDeathOrbitStepHandlers[5];
 
 /* func_801EFD7C */
 MATCH void BMagic_SuddenDeathOrbitUpdate(void) {

@@ -1,8 +1,8 @@
 /* magic173: one source file; the bytes show no boundary inside this image. */
 #include "magic173_03.h"
 
-static Callback s_BMagicIntimidateStreakStepHandlers[];
-static Callback s_BMagicIntimidateImpactStepHandlers[];
+static Callback s_BMagicIntimidateStreakStepHandlers[4];
+static Callback s_BMagicIntimidateImpactStepHandlers[4];
 
 static void BMagic_IntimidateInit(void);
 static void BMagic_IntimidateDrawStreakNarrow(void);

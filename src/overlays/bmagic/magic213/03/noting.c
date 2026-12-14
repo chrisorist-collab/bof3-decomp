@@ -1,8 +1,8 @@
 /* magic213: one source file; the bytes show no boundary inside this image. */
 #include "magic213_03.h"
 
-static Callback g_BMagicNotingTargetStepHandlers[];
-static Callback s_BMagicNotingSparkleStepHandlers[];
+static Callback g_BMagicNotingTargetStepHandlers[4];
+static Callback s_BMagicNotingSparkleStepHandlers[3];
 
 static void BMagic_NotingStart(void);
 static void BMagic_NotingSparkleUpdate(void);

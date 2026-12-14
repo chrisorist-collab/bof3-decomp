@@ -1,7 +1,7 @@
 /* magic048: one source file; the bytes show no boundary inside this image. */
 #include "magic048_03.h"
 
-static Callback s_BMagicDreamBreathMoteStepHandlers[];
+static Callback s_BMagicDreamBreathMoteStepHandlers[3];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 

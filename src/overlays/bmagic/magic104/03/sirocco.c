@@ -1,8 +1,8 @@
 /* magic104: one source file; the bytes show no boundary inside this image. */
 #include "magic104_03.h"
 
-static Callback s_BMagicSiroccoWhirlStepHandlers[];
-static Callback s_BMagicSiroccoBurstStepHandlers[];
+static Callback s_BMagicSiroccoWhirlStepHandlers[4];
+static Callback s_BMagicSiroccoBurstStepHandlers[2];
 
 #include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 

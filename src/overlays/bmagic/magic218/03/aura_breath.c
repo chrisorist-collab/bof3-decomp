@@ -1,7 +1,7 @@
 /* magic218: one source file; the bytes show no boundary inside this image. */
 #include "magic218_03.h"
 
-static Callback s_BMagicAuraBreathDomeStepHandlers[];
+static Callback s_BMagicAuraBreathDomeStepHandlers[2];
 
 /* func_801EEC5C */
 static void BMagic_AuraBreathStart(void);

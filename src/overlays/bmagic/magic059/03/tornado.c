@@ -2,7 +2,7 @@
 #include "magic059_03.h"
 
 static void     BMagic_TornadoStart(void);
-static Callback s_BMagicTornadoMoteTaskStepHandlers[];
+static Callback s_BMagicTornadoMoteTaskStepHandlers[4];
 
 /* func_801EF118 */
 static void BMagic_TornadoOrbitWait(void);

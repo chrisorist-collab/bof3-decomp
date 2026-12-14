@@ -1,10 +1,10 @@
 /* magic226: code that recurs in other battle magic overlays. */
 #include "magic226_03.h"
 
-static Callback s_BMagicMeteorStrikeSlotModeHandlers[];
-static s32      s_BMagicMeteorStrikeFragmentRiseSpeeds[];
-static Callback s_BMagicMeteorStrikeFragmentStepHandlers[];
-static Callback s_BMagicMeteorStrikeRingStepHandlers[];
+static Callback s_BMagicMeteorStrikeSlotModeHandlers[2];
+static s32      s_BMagicMeteorStrikeFragmentRiseSpeeds[4];
+static Callback s_BMagicMeteorStrikeFragmentStepHandlers[3];
+static Callback s_BMagicMeteorStrikeRingStepHandlers[3];
 
 /* func_801EF814 */
 #include "overlays/bmagic/shared/BMagic_DrawDiscs.inc.c"

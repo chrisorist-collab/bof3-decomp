@@ -1,7 +1,7 @@
 /* magic120: one source file; the bytes show no boundary inside this image. */
 #include "magic120_03.h"
 
-static Callback s_BMagicWhelpBreathStreamStepHandlers[];
+static Callback s_BMagicWhelpBreathStreamStepHandlers[5];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 

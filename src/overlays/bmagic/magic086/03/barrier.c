@@ -1,9 +1,9 @@
 /* magic086: one source file; the bytes show no boundary inside this image. */
 #include "magic086_03.h"
 
-static Callback s_BMagicBarrierDiscStepHandlers[];
-static Callback s_BMagicBarrierRingStepHandlers[];
-static Callback s_BMagicBarrierSparkStepHandlers[];
+static Callback s_BMagicBarrierDiscStepHandlers[3];
+static Callback s_BMagicBarrierRingStepHandlers[6];
+static Callback s_BMagicBarrierSparkStepHandlers[3];
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 

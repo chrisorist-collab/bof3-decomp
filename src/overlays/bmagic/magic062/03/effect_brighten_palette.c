@@ -2,7 +2,7 @@
 #include "magic062_03.h"
 
 static void     BMagic_CelerityAddStat(s32 stat);
-static Callback s_BMagicCelerityAuraStepHandlers[];
+static Callback s_BMagicCelerityAuraStepHandlers[9];
 
 /* func_801EEF68 */
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"

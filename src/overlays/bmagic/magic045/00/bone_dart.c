@@ -1,8 +1,8 @@
 /* magic045: one source file; the bytes show no boundary inside this image. */
 #include "magic045_00.h"
 
-static Callback s_BMagicBoneDartShaftHandlers[];
-static Callback s_BMagicBoneDartShadowHandlers[];
+static Callback s_BMagicBoneDartShaftHandlers[4];
+static Callback s_BMagicBoneDartShadowHandlers[5];
 
 static void BMagic_BoneDartStart(void);
 

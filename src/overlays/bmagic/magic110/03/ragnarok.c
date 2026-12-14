@@ -2,8 +2,8 @@
 #include "hooks/viewport.h"
 #include "magic110_03.h"
 
-static Callback s_BMagicRagnarokSpriteChildStepHandlers[];
-static Callback s_BMagicRagnarokSparkStepHandlers[];
+static Callback s_BMagicRagnarokSpriteChildStepHandlers[5];
+static Callback s_BMagicRagnarokSparkStepHandlers[2];
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 

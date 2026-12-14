@@ -6,9 +6,9 @@ typedef struct BMagicTyphoonStepHandlers {
 } BMagicTyphoonStepHandlers;
 
 static const BMagicTyphoonStepHandlers s_BMagicTyphoonStepHandlers;
-static u16                             s_BMagicTyphoonRingSeeds[];
-static u16                             s_BMagicTyphoonFacingPhases[];
-static Callback                        s_BMagicTyphoonSpiralStepHandlers[];
+static u16                             s_BMagicTyphoonRingSeeds[16];
+static u16                             s_BMagicTyphoonFacingPhases[4];
+static Callback                        s_BMagicTyphoonSpiralStepHandlers[5];
 
 static void BMagic_TyphoonDrawFan(void);
 static void BMagic_TyphoonSpiralDraw(void);

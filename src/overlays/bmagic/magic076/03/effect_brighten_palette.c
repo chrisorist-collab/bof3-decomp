@@ -1,8 +1,8 @@
 /* magic076: code that recurs in other battle magic overlays. */
 #include "magic076_03.h"
 
-static u8       s_BMagicReviveSparkCounts[];
-static Callback s_BMagicReviveSlotModeHandlers[];
+static u8       s_BMagicReviveSparkCounts[4];
+static Callback s_BMagicReviveSlotModeHandlers[1];
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 

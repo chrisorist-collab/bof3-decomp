@@ -1,9 +1,9 @@
 /* magic144: code that recurs in other battle magic overlays. */
 #include "magic144_03.h"
 
-static Callback s_BMagicWallOfFireSlotModeHandlers[];
-static Callback s_BMagicWallOfFireFlameStepHandlers[];
-static Callback s_BMagicWallOfFireGlowStepHandlers[];
+static Callback s_BMagicWallOfFireSlotModeHandlers[2];
+static Callback s_BMagicWallOfFireFlameStepHandlers[4];
+static Callback s_BMagicWallOfFireGlowStepHandlers[4];
 
 static void Effect_DrawFlameColumn(void);
 static void BMagic_WallOfFireDrawGlow(void);

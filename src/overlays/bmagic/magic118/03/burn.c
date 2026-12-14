@@ -6,7 +6,7 @@ typedef struct BMagicBurnStepHandlers {
 } BMagicBurnStepHandlers;
 
 static const BMagicBurnStepHandlers s_BMagicBurnStepHandlers;
-static Callback                     s_BMagicUpdateBurnSpritesModeHandlers[];
+static Callback                     s_BMagicUpdateBurnSpritesModeHandlers[3];
 
 static void BMagic_DrawBurnFlameQuads(void);
 static void BMagic_DrawBurnFlameTris(void);

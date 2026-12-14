@@ -6,8 +6,8 @@ typedef struct BMagicMagmaBreathStepHandlers {
 } BMagicMagmaBreathStepHandlers;
 
 static const BMagicMagmaBreathStepHandlers s_BMagicMagmaBreathStepHandlers;
-static u8                                  s_BMagicMagmaBreathDelays[];
-static Callback                            s_BMagicMagmaBreathRecordStepHandlers[];
+static u8                                  s_BMagicMagmaBreathDelays[24];
+static Callback                            s_BMagicMagmaBreathRecordStepHandlers[4];
 
 static void BMagic_DispatchEffectMode(void);
 static void Effect_SetActiveActorMatrix(void);

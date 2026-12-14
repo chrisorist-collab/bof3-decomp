@@ -2,7 +2,7 @@
 #include "magic158_03.h"
 
 static void     BMagic_CharmMoteSetMatrix(void);
-static Callback s_BMagicCharmMoteStepHandlers[];
+static Callback s_BMagicCharmMoteStepHandlers[3];
 
 /* func_801EED04 */
 static void BMagic_SpawnHiddenEffects(void);

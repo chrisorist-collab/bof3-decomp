@@ -1,7 +1,7 @@
 /* magic044: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic044_03.h"
 
-static Callback s_BMagicEvilEyeBeamStepHandlers[];
+static Callback s_BMagicEvilEyeBeamStepHandlers[4];
 
 static void BMagic_EvilEyeStart(void);
 static void Effect_RecordTrail(void);

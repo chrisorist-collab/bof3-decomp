@@ -1,7 +1,7 @@
 /* magic107: one source file; the bytes show no boundary inside this image. */
 #include "magic107_03.h"
 
-static Callback s_BMagicSleepChildModeHandlers[];
+static Callback s_BMagicSleepChildModeHandlers[4];
 
 static void BMagic_SleepStart(void);
 

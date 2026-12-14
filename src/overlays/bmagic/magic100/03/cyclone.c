@@ -1,7 +1,7 @@
 /* magic100: one source file; the bytes show no boundary inside this image. */
 #include "magic100_03.h"
 
-static Callback s_BMagicCycloneFunnelTaskStepHandlers[];
+static Callback s_BMagicCycloneFunnelTaskStepHandlers[4];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
