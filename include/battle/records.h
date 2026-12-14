@@ -996,7 +996,6 @@ FAKE_ALIAS_DECL(volatile u8 D_801462E7);
  * (func_801E2170) and battle/battle/15 reads its cells (Battle_TriggerEnemyEvents). */
 /* D_801EB4E8 */
 extern EnemyBattler* g_BattleCurrentEnemy;
-extern u8            D_801EB6B2[];
 /* Enemy battler work record (stride 0x118, indexed by slot - 3). */
 extern EnemyBattler  g_BattleEnemyBattlers[];
 /* The last battle's stat gains, which the bate stat screen adds to its character. */

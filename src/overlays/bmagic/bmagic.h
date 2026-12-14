@@ -20,13 +20,6 @@
 /* The bytes a sparkle ray reserves in its cell packet. */
 #define BMAGIC_RAY_CELL_SIZE         32
 
-typedef struct BattleEffectTargetColumn {
-    BattleEffectTarget target;
-    u8                 pad[sizeof(BattleEffect) - sizeof(BattleEffectTarget)];
-} BattleEffectTargetColumn;
-
-ASSERT_SIZE(BattleEffectTargetColumn, sizeof(BattleEffect));
-
 /* The statements of Effect_SetActorMatrix after its rotation is set; each member declares pos, rot, matrix and flags. */
 #define BMAGIC_PROJECT_ACTOR_MATRIX(SPAN_WORK)                         \
     pos.vx = (SELF(PartyMember)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN; \

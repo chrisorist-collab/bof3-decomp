@@ -1,6 +1,7 @@
 ["emi/world02/area103/13"]
 g_ScratchPadScreen = { addr = 0x1F800034, type = "u16", size = 0x4, alias = true, field = "g_ScratchPad.screen[0]", source = "The projected screen coordinates at 0x1F800034 read as unsigned halfwords x and y, the output RotTransPers writes." }
 g_GameEntryStateWord = { addr = 0x80143B90, alias = true, field = "g_SysThreads[0].tail.game_entry.state", source = "The game entry state word; func_801F3B28 tests it against 0x50005." }
+g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true }
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_ZubloSpiralUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the spiral effect's mode routines; port routine as evidence" }
 Area_ZubloSpiralRise = { addr = 0x801F2CB0, type = "func", source = "Draws the glow and the three spirals while they rise; port routine as evidence" }

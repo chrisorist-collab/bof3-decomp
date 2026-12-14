@@ -40,8 +40,8 @@ MATCH void BMagic_PilferStart(void) {
     SELF(PartyMember)->param.timer++;
     g_BattleEffectBattler->header.flags |= ACTOR_FLAG_HIDDEN;
 
-    value =
-        g_Game.members[g_Battle.active_battler].chr.stats.agility - D_801EB6C8[g_Battle.target_selector - 3].agility;
+    value = g_Game.members[g_Battle.active_battler].chr.stats.agility -
+            g_BattleEnemyBattlers[g_Battle.target_selector - 3].stats.agility;
     scale = 12;
     if (value < 49) {
         scale = 11;
@@ -67,24 +67,24 @@ MATCH void BMagic_PilferStart(void) {
     if (value < -50) {
         scale = 4;
     }
-    value = D_801EB6C8[g_Battle.target_selector - 3].rate;
+    value = g_BattleEnemyBattlers[g_Battle.target_selector - 3].drops[0].rate;
     value = g_BMagicPilferOddsScale[value] * scale;
     if (RANDOM_MASK(0xFF) < value) {
-        item = D_801EB6C8[g_Battle.target_selector - 3].item;
+        item = g_BattleEnemyBattlers[g_Battle.target_selector - 3].drops[0].item;
         if (item != 0) {
             if (Item_Add(item >> 8, item & BYTE_MASK,
                          HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_STEAL, item >> 8, item & BYTE_MASK), 0)) {
-                SELF(PartyMember)->timer                      = 0x38;
-                SELF(PartyMember)->script_section.value       = item;
-                D_801EB6C8[g_Battle.target_selector - 3].rate = 0;
-                D_801EB6C8[g_Battle.target_selector - 3].item = 0;
+                SELF(PartyMember)->timer                                          = 0x38;
+                SELF(PartyMember)->script_section.value                           = item;
+                g_BattleEnemyBattlers[g_Battle.target_selector - 3].drops[0].rate = 0;
+                g_BattleEnemyBattlers[g_Battle.target_selector - 3].drops[0].item = 0;
             } else {
                 SELF(PartyMember)->timer = 0x39;
             }
         } else {
             SELF(PartyMember)->timer = 0x3A;
         }
-    } else if (D_801EB6C8[g_Battle.target_selector - 3].rate != 0) {
+    } else if (g_BattleEnemyBattlers[g_Battle.target_selector - 3].drops[0].rate != 0) {
         SELF(PartyMember)->timer = 0x39;
     } else {
         SELF(PartyMember)->timer = 0x3A;

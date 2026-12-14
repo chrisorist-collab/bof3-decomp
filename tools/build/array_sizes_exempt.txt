@@ -52,7 +52,6 @@ include/battle/records.h:D_80145518
 include/battle/records.h:D_80145A04
 include/battle/records.h:D_80148332
 include/battle/records.h:D_8014833A
-include/battle/records.h:D_801EB6B2
 include/battle/records.h:args
 include/battle/records.h:command_order
 include/battle/records.h:drops
@@ -9111,7 +9110,6 @@ src/overlays/bmagic/magic002/00/magic002_00.c:ring_mirror
 src/overlays/bmagic/magic002/00/magic002_00.c:ring_x
 src/overlays/bmagic/magic002/00/magic002_00.c:ring_z
 src/overlays/bmagic/magic003/03/bmagic_super_combo_mode_handlers.c:g_BMagicSuperComboModeHandlers
-src/overlays/bmagic/magic003/03/magic003_03.h:D_801EC3A4
 src/overlays/bmagic/magic003/03/magic003_03.h:D_801F0B04
 src/overlays/bmagic/magic003/03/magic003_03.h:g_BMagicSuperComboAfterimageTints
 src/overlays/bmagic/magic003/03/magic003_03.h:g_BMagicSuperComboBoxes
@@ -9151,7 +9149,6 @@ src/overlays/bmagic/magic006/03/mind_sword.c:g_BMagicMindSwordWidths
 src/overlays/bmagic/magic006/03/mind_sword.c:steps
 src/overlays/bmagic/magic006/03/mind_sword.c:steps
 src/overlays/bmagic/magic006/03/mind_sword.c:steps
-src/overlays/bmagic/magic008/00/magic008_00.h:D_801EC3A4
 src/overlays/bmagic/magic008/00/magic008_00.h:g_BMagicSkillStrikeDashOffsets
 src/overlays/bmagic/magic008/00/magic008_00.h:g_BattleStatChangeStats
 src/overlays/bmagic/magic008/00/magic008_00.h:steps
@@ -9414,9 +9411,7 @@ src/overlays/bmagic/magic064/03/weretiger.c:steps
 src/overlays/bmagic/magic064/03/weretiger.c:steps
 src/overlays/bmagic/magic064/03/weretiger.c:table
 src/overlays/bmagic/magic064/03/weretiger.c:table
-src/overlays/bmagic/magic065/00/magic065_00.h:D_801EB6C8
 src/overlays/bmagic/magic065/00/magic065_00.h:g_BMagicPilferOddsScale
-src/overlays/bmagic/magic065/00/magic065_00.h:pad_04
 src/overlays/bmagic/magic065/00/pilfer.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic065/00/pilfer.c:g_BMagicPilferOddsScale
 src/overlays/bmagic/magic065/00/pilfer.c:steps

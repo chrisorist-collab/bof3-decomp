@@ -289,14 +289,6 @@ file = "src/overlays/area/area030/05/area030_05.c"
 name = "pad_800F724B"
 
 [[kept]]
-file = "src/overlays/area/area030/05/area030_05.c"
-name = "pad_800F724E"
-
-[[kept]]
-file = "src/overlays/area/area030/05/area030_05.c"
-name = "pad_800F724F"
-
-[[kept]]
 file = "src/overlays/area/area032/13/area_palette_fades.c"
 name = "Area_RunSubStep_801F3800"
 

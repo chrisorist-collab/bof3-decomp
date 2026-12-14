@@ -66,7 +66,8 @@ static u8 pad_800F7249 = 0, pad_800F724A = 0, pad_800F724B = 0;
 u8        s_ShopMode        = 0;
 /* D_800F724D */
 u8        g_FishingShopStep = 0;
-static u8 pad_800F724E = 0, pad_800F724F = 0;
+u8        D_800F724E        = 0;
+u8        D_800F724F        = 0;
 
 #define FISHING_SELECTED_TRADE g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]]
 

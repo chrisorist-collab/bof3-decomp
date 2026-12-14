@@ -22,25 +22,23 @@ typedef enum BMagicSuperComboMode {
 /* The most prompts the combo gives. */
 #define BMAGIC_SUPER_COMBO_HIT_MAX 32
 
-/* The target column of g_BattleEffects: each store forms its own slot base. */
-extern BattleEffectTargetColumn D_801EC3A4[];
 /* A palette fade colour per row: the signed red, green and blue steps. */
 /* D_801F0A78 */
-extern RGBS8                    g_BMagicSuperComboAfterimageTints[];
+extern RGBS8    g_BMagicSuperComboAfterimageTints[];
 /* D_801F0A84 */
-extern u8                       g_BMagicSuperComboPressTimes[];
+extern u8       g_BMagicSuperComboPressTimes[];
 /* D_801F0A98 */
-extern u8                       g_BMagicSuperComboButtonMasks[];
+extern u8       g_BMagicSuperComboButtonMasks[];
 /* The letter count of each label, which centres it, and its glyph codes, 0 at the end and 0xFF for a space. */
 /* D_801F0A9C */
-extern u8                       g_BMagicSuperComboLabelLengths[];
+extern u8       g_BMagicSuperComboLabelLengths[];
 /* D_801F0AA0 */
-extern u8                       g_BMagicSuperComboLabels[][13];
+extern u8       g_BMagicSuperComboLabels[][13];
 /* D_801F0AD4 */
-extern u8                       g_BMagicSuperComboButtonCluts[];
+extern u8       g_BMagicSuperComboButtonCluts[];
 /* D_801F0AD8 */
-extern Callback                 g_BMagicSuperComboModeHandlers[];
-extern u8                       D_801F0B04[];
+extern Callback g_BMagicSuperComboModeHandlers[];
+extern u8       D_801F0B04[];
 
 /* The boxes by index: the four label backdrops, then the button glyph's; each the corner and the size. */
 /* D_801F0B10 */

@@ -127,8 +127,6 @@ void                                           Battle_ClearCellPaletteEntry(Part
         SELF(PartyMember)->header.step     = (ABORT_STEP);                                                          \
     }
 
-/* The columns of g_BattleEffects: the retail code forms one slot base per store. */
-extern BattleEffectTargetColumn D_801EC3A4[];
 /* Defined later in this image; the result lands in the effect work +0x04. */
 
 /* Advance the effect animation, count the timer down and at zero play the given hit SE, mark the target damaged and step. */

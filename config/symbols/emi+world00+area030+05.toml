@@ -29,6 +29,8 @@ s_ShopItemCount = { addr = 0x800F7240, type = "u8", size = 0x1, source = "Number
 s_ShopDeclined = { addr = 0x800F7248, type = "u8", size = 0x1, source = "The confirm prompt's answer: 0 yes, 1 no." }
 s_ShopMode = { addr = 0x800F724C, type = "u8", size = 0x1, source = "Index of the shop state." }
 g_FishingShopStep = { addr = 0x800F724D, type = "u8", size = 0x1, source = "Sub-step index within the current fishing shop mode." }
+D_800F724E = { addr = 0x800F724E, type = "u8", size = 0x1, source = "Shop work byte cleared by Fishing_ExitToEntry." }
+D_800F724F = { addr = 0x800F724F, type = "u8", size = 0x1, source = "Shop work byte cleared by Fishing_ExitToEntry." }
 Fishing_DrawWindowFill = { addr = 0x801D799C, type = "func", source = "Fills a fishing window with its interior texture." }
 Fishing_DrawWindowFrame = { addr = 0x801D9534, type = "func", source = "Draws a fishing window frame and its inset shadow." }
 Fishing_SetDrawMode = { addr = 0x801E0C80, type = "func", source = "Sets the draw mode of one fishing graphic." }

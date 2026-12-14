@@ -313,21 +313,21 @@ MATCH static u8 Boss_RunTraining1Event(u32 mode) {
                 g_Battle.boss_flags |= 0x20;
             }
             if (!(g_Battle.boss_flags & 0x10) && LOHU(g_Battle.phase) == 3) {
-                g_Game.members[0].u.turn.command.type       = BATTLE_COMMAND_ATTACK;
-                g_Game.members[0].chr.stats.accuracy        = 100;
-                g_Game.members[0].chr.stats.critical_chance = 0;
-                g_Game.members[0].u.turn.command.target     = 3;
-                D_801EB724                                  = 0;
-                D_801EB725                                  = 2;
-                g_Battle.turn_order[0]                      = 0;
-                g_Battle.turn_order[1]                      = 3;
-                g_Battle.turn_order[2]                      = 0;
-                g_Battle.turn_order[3]                      = 3;
-                g_Battle.turn_order[4]                      = 0;
-                g_Battle.turn_order[5]                      = 3;
-                g_Battle.turn_order[6]                      = 0;
-                g_Battle.turn_count                         = 7;
-                D_801EB730 |= 2;
+                g_Game.members[0].u.turn.command.type        = BATTLE_COMMAND_ATTACK;
+                g_Game.members[0].chr.stats.accuracy         = 100;
+                g_Game.members[0].chr.stats.critical_chance  = 0;
+                g_Game.members[0].u.turn.command.target      = 3;
+                g_BattleEnemyBattlers[0].turn.command.target = 0;
+                g_BattleEnemyBattlers[0].turn.command.type   = 2;
+                g_Battle.turn_order[0]                       = 0;
+                g_Battle.turn_order[1]                       = 3;
+                g_Battle.turn_order[2]                       = 0;
+                g_Battle.turn_order[3]                       = 3;
+                g_Battle.turn_order[4]                       = 0;
+                g_Battle.turn_order[5]                       = 3;
+                g_Battle.turn_order[6]                       = 0;
+                g_Battle.turn_count                          = 7;
+                g_BattleEnemyBattlers[0].turn.damage_flags.value |= 2;
                 g_Battle.boss_flags |= 0x10;
             }
             if (!(g_Battle.boss_flags & 1)) {
@@ -384,7 +384,7 @@ MATCH static u8 Boss_RunTraining1Event(u32 mode) {
                 UI_MessageStartArea(MSG_BOSS025_031);
                 g_Game.members[0].u.turn.command.type       = BATTLE_COMMAND_ATTACK;
                 g_Game.members[0].chr.stats.critical_chance = 100;
-                D_801EB6C4                                  = 1;
+                g_BattleEnemyBattlers[0].hp                 = 1;
             }
             break;
         case BOSS_EVENT_ACTION_START:

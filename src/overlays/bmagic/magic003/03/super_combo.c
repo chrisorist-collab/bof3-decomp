@@ -458,13 +458,13 @@ MATCH static void BMagic_SuperComboStrikeSpawn(void) {
 
     slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SUPER_COMBO);
     Effect_CopyActiveBattlerToSlot(slot);
-    D_801EC3A4[slot & BYTE_MASK].target.party = SELF(PartyMember);
-    strike                                    = &g_BattleEffects[slot & BYTE_MASK];
-    strike->slot_mode                         = 1;
-    strike->effect_type                       = BMAGIC_EFFECT_SUPER_COMBO;
-    strike->header.mode                       = 0;
-    strike->header.step                       = 0;
-    strike->arg.count                         = 1;
+    g_BattleEffects[slot & BYTE_MASK].target.party = SELF(PartyMember);
+    strike                                         = &g_BattleEffects[slot & BYTE_MASK];
+    strike->slot_mode                              = 1;
+    strike->effect_type                            = BMAGIC_EFFECT_SUPER_COMBO;
+    strike->header.mode                            = 0;
+    strike->header.step                            = 0;
+    strike->arg.count                              = 1;
     SELF(PartyMember)->param.timer += 1;
 }
 
@@ -477,14 +477,14 @@ MATCH static void BMagic_SuperComboAfterimageSpawn(void) {
     for (i = 0; i < 4; i++) {
         slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_SUPER_COMBO);
         Effect_CopyActiveBattlerToSlot(slot);
-        D_801EC3A4[slot & BYTE_MASK].target.party = SELF(PartyMember);
-        image                                     = &g_BattleEffects[slot & BYTE_MASK];
-        image->slot_mode                          = 1;
-        image->effect_type                        = BMAGIC_EFFECT_SUPER_COMBO;
-        image->header.mode                        = 1;
-        image->header.step                        = 0;
-        image->param.timer                        = i;
-        image->arg.count                          = (i + 1) * 4 + 1;
+        g_BattleEffects[slot & BYTE_MASK].target.party = SELF(PartyMember);
+        image                                          = &g_BattleEffects[slot & BYTE_MASK];
+        image->slot_mode                               = 1;
+        image->effect_type                             = BMAGIC_EFFECT_SUPER_COMBO;
+        image->header.mode                             = 1;
+        image->header.step                             = 0;
+        image->param.timer                             = i;
+        image->arg.count                               = (i + 1) * 4 + 1;
         SELF(PartyMember)->param.timer += 1;
     }
 }

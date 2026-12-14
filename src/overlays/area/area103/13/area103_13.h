@@ -40,7 +40,6 @@ void Area_ZubloSceneCopyFrame(s32 frame);
 
 /* The bit-flag word the area step reads: bit 0x4000 lets it advance the task's
  * step. */
-extern u16 D_801EB7CA;
 
 extern Callback D_801F5934[];
 extern u8       D_801F5944[];

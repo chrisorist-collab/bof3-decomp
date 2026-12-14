@@ -307,25 +307,28 @@ alt_branch:
     g_ScenarioState.sub_step = next_step;
     Battle_EndToArea();
 fallback_step:
-    D_801FD702 = D_801EB7DC;
-    D_801FD6FC = D_801EB8F4;
-    D_801FD700 = D_801EB6C4;
-    D_801FD6FE = D_801EB6C6;
+    D_801FD702 = g_BattleEnemyBattlers[1].hp;
+    D_801FD6FC = g_BattleEnemyBattlers[2].hp;
+    D_801FD700 = g_BattleEnemyBattlers[0].hp;
+    D_801FD6FE = g_BattleEnemyBattlers[0].ap;
     return;
 }
 
 /* func_800C2378 */
 MATCH static void Boss_EndClawBattle(void) {
-    u8* row;
+    u16* row;
 
-    row = D_801EB6B2;
-    if ((*(u16*)row & 0x4000) == 0) {
-        Battle_CopyActorEntry(0, (PartyMember*)(row - 0x82), 1);
+    row = &g_BattleEnemyBattlers[0].status;
+    if ((*row & 0x4000) == 0) {
+        Battle_CopyActorEntry(0, (PartyMember*)(row - (DECOMP_OFFSETOF(EnemyBattler, status) / sizeof(*row))), 1);
         Battle_ShowActorEntry(0);
     }
-    Battle_CopyActorEntry(3, (PartyMember*)(row + 0x96), 0);
+    Battle_CopyActorEntry(
+        3, (PartyMember*)(row + ((sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))), 0);
     Battle_ShowActorEntry(3);
-    Battle_CopyActorEntry(4, (PartyMember*)(row + 0x1AE), 0);
+    Battle_CopyActorEntry(
+        4, (PartyMember*)(row + ((2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))),
+        0);
     Battle_ShowActorEntry(4);
 }
 
@@ -377,25 +380,28 @@ alt_branch:
     g_ScenarioState.sub_step = next_step;
     Battle_EndToArea();
 fallback_step:
-    D_801FD702 = D_801EB7DC;
-    D_801FD6FC = D_801EB8F4;
-    D_801FD700 = D_801EB6C4;
-    D_801FD6FE = D_801EB6C6;
+    D_801FD702 = g_BattleEnemyBattlers[1].hp;
+    D_801FD6FC = g_BattleEnemyBattlers[2].hp;
+    D_801FD700 = g_BattleEnemyBattlers[0].hp;
+    D_801FD6FE = g_BattleEnemyBattlers[0].ap;
     return;
 }
 
 /* func_800C265C */
 MATCH static void Boss_EndCawerBattle(void) {
-    u8* row;
+    u16* row;
 
-    row = D_801EB6B2;
-    if ((*(u16*)row & 0x4000) == 0) {
-        Battle_CopyActorEntry(1, (PartyMember*)(row - 0x82), 1);
+    row = &g_BattleEnemyBattlers[0].status;
+    if ((*row & 0x4000) == 0) {
+        Battle_CopyActorEntry(1, (PartyMember*)(row - (DECOMP_OFFSETOF(EnemyBattler, status) / sizeof(*row))), 1);
         Battle_ShowActorEntry(1);
     }
-    Battle_CopyActorEntry(3, (PartyMember*)(row + 0x96), 0);
+    Battle_CopyActorEntry(
+        3, (PartyMember*)(row + ((sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))), 0);
     Battle_ShowActorEntry(3);
-    Battle_CopyActorEntry(4, (PartyMember*)(row + 0x1AE), 0);
+    Battle_CopyActorEntry(
+        4, (PartyMember*)(row + ((2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))),
+        0);
     Battle_ShowActorEntry(4);
 }
 
@@ -446,24 +452,27 @@ alt_branch:
     Boss_SetCharacterId();
     Battle_EndToArea();
 fallback_step:
-    D_801FD702 = D_801EB7DC;
-    D_801FD6FC = D_801EB8F4;
-    D_801FD700 = D_801EB6C4;
-    D_801FD6FE = D_801EB6C6;
+    D_801FD702 = g_BattleEnemyBattlers[1].hp;
+    D_801FD6FC = g_BattleEnemyBattlers[2].hp;
+    D_801FD700 = g_BattleEnemyBattlers[0].hp;
+    D_801FD6FE = g_BattleEnemyBattlers[0].ap;
 }
 
 /* func_800C292C */
 MATCH static void Boss_EndPatrioBattle(void) {
-    u8* row;
+    u16* row;
 
-    row = D_801EB6B2;
-    if ((*(u16*)row & 0x4000) == 0) {
-        Battle_CopyActorEntry(2, (PartyMember*)(row - 0x82), 1);
+    row = &g_BattleEnemyBattlers[0].status;
+    if ((*row & 0x4000) == 0) {
+        Battle_CopyActorEntry(2, (PartyMember*)(row - (DECOMP_OFFSETOF(EnemyBattler, status) / sizeof(*row))), 1);
         Battle_ShowActorEntry(2);
     }
-    Battle_CopyActorEntry(3, (PartyMember*)(row + 0x96), 0);
+    Battle_CopyActorEntry(
+        3, (PartyMember*)(row + ((sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))), 0);
     Battle_ShowActorEntry(3);
-    Battle_CopyActorEntry(4, (PartyMember*)(row + 0x1AE), 0);
+    Battle_CopyActorEntry(
+        4, (PartyMember*)(row + ((2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))),
+        0);
     Battle_ShowActorEntry(4);
 }
 

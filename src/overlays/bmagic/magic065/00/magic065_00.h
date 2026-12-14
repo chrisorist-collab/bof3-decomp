@@ -5,19 +5,6 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* The enemy row's steal cells: the first drop's item and rate and the live agility, one 0x118-byte row per enemy. */
-typedef struct EnemyStealRow {
-    u16 item;
-    u8  rate;
-    u8  pad_03;
-    u8  pad_04[0x0C];
-    u16 agility;
-    u8  pad_12[sizeof(EnemyBattler) - 0x12];
-} EnemyStealRow;
-
-ASSERT_PSX_SIZE(EnemyStealRow, 0x118);
-
-extern EnemyStealRow          D_801EB6C8[];
 extern u8                     D_801EC2E4;
 /* D_801EEC04 */
 extern BMagicRingStepHandlers g_BMagicOverlayModeHandlers;

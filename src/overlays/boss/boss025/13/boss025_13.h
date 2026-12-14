@@ -41,12 +41,8 @@ FAKE_ALIAS_DECL(u32 D_801462EC);
 FAKE_ALIAS_DECL(volatile u8 D_80146322);
 FAKE_ALIAS_DECL(u32 D_801463D0);
 
-extern u16 D_801EB6C4;
-extern u8  D_801EB724;
-extern u8  D_801EB725;
-extern u32 D_801EB730;
-extern u8  D_801FE4E4;
-extern u8  D_801FE4EC[];
+extern u8 D_801FE4E4;
+extern u8 D_801FE4EC[];
 
 void Boss_DoNothing(void);
 
