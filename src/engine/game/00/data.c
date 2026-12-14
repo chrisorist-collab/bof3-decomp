@@ -3473,7 +3473,7 @@ static u8 s_gap_801CD8C9 = 0x00;
 static u8 s_gap_801CD8CA = 0x00;
 static u8 s_gap_801CD8CB = 0x00;
 
-s32 D_801CD8CC = 0;
+PsxAddress D_801CD8CC = 0;
 
 /* The ActorBase work block Area_EncounterBuild points g_Self at. */
 ActorBase D_801CD8D0 = {{0}};

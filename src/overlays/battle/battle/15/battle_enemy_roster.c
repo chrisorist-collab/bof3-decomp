@@ -14,7 +14,7 @@ MATCH void Battle_LoadEncounterEnemies(void) {
     s32 count;
 
     g_Battle.enemy_count = 0;
-    entries              = MEM_PTR(u8, PSX_ARENA_ENCOUNTER) + s_BattleEncounters[g_Battle.encounter].enemy_group * 9u;
+    entries              = ENCOUNTER_FORMATIONS[s_BattleEncounters[g_Battle.encounter].enemy_group].enemies;
     slot                 = 0;
     count                = 0;
 

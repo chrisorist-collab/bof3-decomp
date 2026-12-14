@@ -36,11 +36,13 @@ ShisuIngredients g_ShisuIngredients ALIGNED(4) = {
     {0, 0, 0, 0},
     0, 0, 0, 0
 };
-s32                     D_801DA034               = 0;
-s32                     D_801DA038               = 0;
-s32                     D_801DA03C               = 0;
-s32                     D_801DA040               = 0;
-s32                     D_801DA044               = 0;
+s32 D_801DA034       = 0;
+s32 D_801DA038       = 0;
+s32 D_801DA03C       = 0;
+s32 D_801DA040       = 0;
+/* D_801DA044 */
+s32 g_ShisuDishScore = 0;
+
 u8                      g_ShisuBaseActorHead[52] = {0};
 u8                      shisu_00_data_2[4]       = {0x00, 0x00, 0x00, 0x00};
 u8                      shisu_00_data_3[8]       = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};

@@ -5,7 +5,7 @@
  * and their resistance and AI blocks. battle/battle/03, battle/battle/15 and etc/game/00 read
  * them; game/records.h owns the counts and strides.
  *
- * Layout: @source: wiki:data/records#area-data (`Encounter` is eight enemy
+ * Layout: @source: wiki:data/records#area-data (`EncounterFormation` is eight enemy
  * indexes and an appearance rate, 9 bytes). */
 
 #include "types.h"
@@ -325,11 +325,15 @@ ASSERT_SIZE(Enemy, ENEMY_STRIDE);
 /* The record at a byte offset (index * ENEMY_STRIDE) from the first, for callers that keep the offset in a register. */
 #define ENCOUNTER_ENEMY_AT(offset) ((Enemy*)((u8*)ENCOUNTER_ENEMIES + (offset)))
 
-typedef struct Encounter {
-    u8 enemy_indexes[ENCOUNTER_ENEMY_COUNT];
-    u8 appearance_rate;
-} Encounter;
+/* One encounter formation: the enemy index per slot (GAME_NONE for an empty slot) and the pick weight. */
+typedef struct EncounterFormation {
+    u8 enemies[ENCOUNTER_ENEMY_COUNT];
+    u8 weight;
+} EncounterFormation;
 
-ASSERT_SIZE(Encounter, ENCOUNTER_STRIDE);
+ASSERT_SIZE(EncounterFormation, ENCOUNTER_STRIDE);
+
+/* The eight formations at the start of the encounter block, before the enemy records. */
+#define ENCOUNTER_FORMATIONS MEM_PTR(EncounterFormation, PSX_ARENA_ENCOUNTER)
 
 #endif

@@ -1142,13 +1142,14 @@ MATCH void func_801F529C(void) {
 MATCH void Area_BlackShipInit(void) {
     if (g_GameCellType == 4) {
         if (g_GameLastCellType == 1) {
-            Actor_SpawnPartyFromDefRow(D_801F6BB0);
+            Actor_SpawnPartyFromDefRow(g_AreaBlackShipMarkerSpawn);
             SYS_ClearFlag(g_SaveData.scene_event_flags, 0xC);
             g_SaveData.scene_event.selection = 0;
         }
         g_ActorTurnRamps[3].flags |= 1;
     }
     if (g_GameCellType == 4 || (u8)(g_GameCellType - 6) < 2) {
+        PORT(if (g_PartyActors[3].range_54.table == NULL) Actor_SpawnPartyFromDefRow(g_AreaBlackShipMarkerSpawn);)
         g_PartyActors[3].header.flags = ACTOR_FLAG_IN_USE;
     }
     if (g_GameCellType == 0) {

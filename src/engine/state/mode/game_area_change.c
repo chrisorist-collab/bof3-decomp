@@ -5,6 +5,7 @@ static void Game_SetAreaEntry(s32 entry_mode, s32 entry_index, s32 entry_flags);
 
 /* func_8019FA28 */
 MATCH void Game_RequestAreaChange(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing) {
+    PORT(if (area_id >= AREA_COUNT) return;)
     g_GameEntryAreaId = area_id;
     g_GameEntryPosX   = entry_x;
     g_GameEntryPosY   = entry_y;

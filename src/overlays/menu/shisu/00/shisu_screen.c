@@ -103,17 +103,17 @@ MATCH void Shisu_End(void) {
         Item_Remove(ITEM_CATEGORY_ITEM, ITEM_HORSERADISH, g_ShisuIngredients.used[3], 0);
         g_ScenarioState.sub_step = 0x14;
         Shisu_ScoreDish();
-        if (D_801DA044 >= 0x33) {
+        if (g_ShisuDishScore >= 0x33) {
             g_ScriptVars[3] = 2;
-            if (D_801DA044 < 0x5A) {
+            if (g_ShisuDishScore < 0x5A) {
                 D_80144E5E = 0;
-            } else if (D_801DA044 < 0x78) {
+            } else if (g_ShisuDishScore < 0x78) {
                 D_80144E5E = 1;
-            } else if (D_801DA044 < 0x96) {
+            } else if (g_ShisuDishScore < 0x96) {
                 D_80144E5E = 2;
-            } else if (D_801DA044 < 0xAA) {
+            } else if (g_ShisuDishScore < 0xAA) {
                 D_80144E5E = 3;
-            } else if (D_801DA044 < 0xB4) {
+            } else if (g_ShisuDishScore < 0xB4) {
                 D_80144E5E = 4;
             } else {
                 D_80144E5E = 5;
@@ -517,7 +517,7 @@ MATCH static s32 Shisu_GetToppingSize(void) {
     return 16;
 }
 
-/* Scores the mix: four ratios clamped at 0, then their weighted total in D_801DA044. */
+/* Scores the mix: four ratios clamped at 0, then their weighted total in g_ShisuDishScore. */
 /* func_801D1EE8 */
 MATCH static u8 Shisu_ScoreDish(void) {
     s32  denominator;
@@ -584,11 +584,11 @@ MATCH static u8 Shisu_ScoreDish(void) {
         *score = 0;
     }
 
-    D_801DA044 = 0;
-    D_801DA044 = g_ShisuIngredients.topping_size * 10 * D_801DA034;
-    D_801DA044 += g_ShisuIngredients.used[1] * (D_801DA038 * D_801DA03C / PERCENT_FULL);
-    D_801DA044 = (D_801DA044 + *score * 16) / 100;
-    return D_801DA044;
+    g_ShisuDishScore = 0;
+    g_ShisuDishScore = g_ShisuIngredients.topping_size * 10 * D_801DA034;
+    g_ShisuDishScore += g_ShisuIngredients.used[1] * (D_801DA038 * D_801DA03C / PERCENT_FULL);
+    g_ShisuDishScore = (g_ShisuDishScore + *score * 16) / 100;
+    return g_ShisuDishScore;
 }
 
 MATCH void func_801D2308(void* record) {

@@ -6572,9 +6572,9 @@ src/overlays/area/area135/14/area135_14.h:D_801F6B3C
 src/overlays/area/area135/14/area135_14.h:D_801F6B74
 src/overlays/area/area135/14/area135_14.h:D_801F6B74
 src/overlays/area/area135/14/area135_14.h:D_801F6BA8
-src/overlays/area/area135/14/area135_14.h:D_801F6BB0
 src/overlays/area/area135/14/area135_14.h:g_AreaBlackShipGateStepHandlers
 src/overlays/area/area135/14/area135_14.h:g_AreaBlackShipLiftHandlers
+src/overlays/area/area135/14/area135_14.h:g_AreaBlackShipMarkerSpawn
 src/overlays/area/area135/14/area135_14.h:g_AreaBlackShipMarkersModeHandlers
 src/overlays/area/area135/14/area135_14.h:g_AreaBlackShipPanelModeHandlers
 src/overlays/area/area135/14/area135_14.h:g_AreaBlackShipQueueHandlers

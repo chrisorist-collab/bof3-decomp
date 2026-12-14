@@ -163,7 +163,7 @@ extern s32              D_801DA034;
 extern s32              D_801DA038;
 extern s32              D_801DA03C;
 extern s32              D_801DA040;
-extern s32              D_801DA044;
+extern s32              g_ShisuDishScore;
 extern Actor            D_801DA048;
 extern u8               D_801DA04E;
 extern s32              D_801DA084;

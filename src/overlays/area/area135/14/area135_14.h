@@ -113,7 +113,8 @@ void UI_WindowDrawBoxOutline FAKE_OMIT_PROTO((s32 x, s32 y, u8 width, u8 height)
 
 extern SceneTrigger D_801F6BA8[];
 /* The party spawn record Actor_SpawnPartyFromDefRow places when the area request returns. */
-extern u8           D_801F6BB0[];
+/* D_801F6BB0 */
+extern u8           g_AreaBlackShipMarkerSpawn[];
 
 void Area_BlackShipMarkersDraw(void);
 void Area_BlackShipMarkersPlaceFirst(void);

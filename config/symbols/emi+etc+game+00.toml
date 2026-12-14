@@ -820,7 +820,7 @@ g_BossArchiveSlots = { addr = 0x801CD86C, type = "u16", size = 0x54, source = "T
 D_801CD8C0 = { addr = 0x801CD8C0, type = "u8", size = 0x4, source = "The number of enemies Area_EncounterBuild rolled for the current battle; Area_EncounterPlaceEnemies spaces that many." }
 D_801CD8C4 = { addr = 0x801CD8C4, type = "u8", size = 0x4, source = "The index of the next enemy slot Area_EncounterPlaceEnemies fills." }
 D_801CD8C8 = { addr = 0x801CD8C8, type = "u8", size = 0x4, source = "The scroll direction of the current battle, which Area_EncounterBuild stores in g_Battle.scroll_dir." }
-D_801CD8CC = { addr = 0x801CD8CC, type = "s32", size = 0x4, source = "The encounter table row Area_EncounterBuild rolled: ENCOUNTER_TABLE_BASE plus the pick times nine." }
+D_801CD8CC = { addr = 0x801CD8CC, type = "PsxAddress", size = 0x4, source = "The encounter formation Area_EncounterBuild rolled." }
 D_801CD8D0 = { addr = 0x801CD8D0, type = "ActorBase", size = 0x74, source = "The ActorBase task block Area_EncounterBuild passes to SELF_SET." }
 D_801CD944 = { addr = 0x801CD944, type = "PartySlot", size = 0xC, source = "The three party slot records (key and active) Area_EncounterPlaceParty sorts and Area_EncounterPlaceEnemies fills." }
 s_PartySlotOrder = { addr = 0x801CD950, type = "u8", size = 0x4, source = "Order Area_EncounterPlaceParty uses to shuffle the three party slots." }

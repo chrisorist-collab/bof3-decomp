@@ -1,7 +1,7 @@
 /* The encounter build, pick, roll and placement of party and enemies. */
 #include "engine/game/00/game_00.h"
 
-static s32 Area_EncounterRollEnemies(s32 candidate_id);
+static s32 Area_EncounterRollEnemies(EncounterFormation* formation);
 
 static bool Area_EncounterPlaceEnemies(void);
 
@@ -40,8 +40,8 @@ MATCH s32 Area_EncounterBuild(u8 work_mode, s32 work_index) {
         g_AreaEncounterPlacement.origin.x.fixed = g_AreaCamera.scroll_x.fixed & 0xFFFF8000;
         g_AreaEncounterPlacement.origin.y.fixed = g_AreaCamera.scroll_y.fixed & 0xFFFF8000;
     }
-    D_801CD8CC = ((Area_EncounterPick() & BYTE_MASK) * 9) + ENCOUNTER_TABLE_BASE;
-    D_801CD8C0 = Area_EncounterRollEnemies(D_801CD8CC);
+    D_801CD8CC = PSX_PACK_ADDR(&ENCOUNTER_FORMATIONS[Area_EncounterPick() & BYTE_MASK]);
+    D_801CD8C0 = Area_EncounterRollEnemies(PSX_UNPACK_ADDR(EncounterFormation, D_801CD8CC));
     if (!(D_801CD8C0 & BYTE_MASK)) {
         return 0;
     }
@@ -306,22 +306,22 @@ MATCH static s32 func_801C69C8(s32 record_index) {
 
 /* func_801C6A7C */
 MATCH static s32 Area_EncounterPick(void) {
-    s32 sum;
-    u8* base;
-    s32 index;
-    u8  limit;
-    s32 masked;
+    s32                 sum;
+    EncounterFormation* formation;
+    s32                 index;
+    u8                  limit;
+    s32                 masked;
 
-    limit  = (RANDOM_MASK(0xF)) + 1;
-    sum    = 0;
-    base   = MEM_PTR(u8, ENCOUNTER_TABLE_BASE);
-    index  = 0;
-    masked = limit & BYTE_MASK;
+    limit     = (RANDOM_MASK(0xF)) + 1;
+    sum       = 0;
+    formation = ENCOUNTER_FORMATIONS;
+    index     = 0;
+    masked    = limit & BYTE_MASK;
 loop:
-    sum += base[8];
+    sum += formation->weight;
     if ((sum & BYTE_MASK) < (u32)masked) {
         index += 1;
-        base += 9;
+        formation++;
         if ((index & BYTE_MASK) < 8U) {
             goto loop;
         }
@@ -331,21 +331,19 @@ loop:
 }
 
 /* func_801C6AEC */
-MATCH static s32 Area_EncounterRollEnemies(s32 candidate_id) {
+MATCH static s32 Area_EncounterRollEnemies(EncounterFormation* formation) {
     s32             slot;
     s32             index;
     s32             kept;
-    s32             id_table;
     EncounterEnemy* entry;
     u8              id;
 
-    id_table = candidate_id;
-    kept     = 0;
-    entry    = D_801463DC;
-    index    = 0;
+    kept  = 0;
+    entry = D_801463DC;
+    index = 0;
     do {
         slot      = index & BYTE_MASK;
-        id        = *MEM_PTR(u8, id_table + slot);
+        id        = formation->enemies[slot];
         entry->id = id;
         if (id != GAME_NONE) {
             if ((RANDOM_MASK(0xF) + 1) <= s_EncounterSpawnChances[slot]) {
