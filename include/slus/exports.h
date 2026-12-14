@@ -340,8 +340,8 @@ extern u8* D_8018E7CC;
 /* Start scene event `event` at `step` with the script marked active. */
 static inline void Scene_StartEvent(s32 event, s32 step) {
     Game_SetScriptActive();
-    g_SceneEventMode = event;
-    g_SceneEventStep = step;
+    g_SceneEventMode = (s8)event;
+    g_SceneEventStep = (s8)step;
 }
 
 #endif

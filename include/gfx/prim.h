@@ -208,7 +208,7 @@ static inline SPRT* GFX_BeginSprite(s32 x, s32 y, u32 clut) {
     PSX_SET_SEMI_TRANSPARENT(sprt);
     PSX_SET_NEUTRAL_RGB(sprt);
     setXY0(sprt, x, y);
-    sprt->clut = clut;
+    sprt->clut = (u16)clut;
     return sprt;
 }
 
