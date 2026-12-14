@@ -29,7 +29,8 @@
 "src/engine/ui/message_answers" = ["UI"]
 "src/engine/ui/panel" = ["UI"]
 "src/engine/ui/sprite" = ["UI"]
-"src/engine/ui/text" = ["UI"]
+# HOOK identifies the native draw adapters in include/hooks/text.h.
+"src/engine/ui/text" = ["HOOK", "UI"]
 "src/engine/ui/window" = ["UI"]
 "src/engine/worldmap" = ["WorldMap"]
 "src/logo" = ["Logo"]

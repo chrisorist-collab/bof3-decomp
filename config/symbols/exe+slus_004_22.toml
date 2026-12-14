@@ -144,10 +144,10 @@ g_InputPressed = { addr = 0x80145AA8, type = "u16", alias = true, source = "g_Pa
 g_InputMasks = { addr = 0x80145AB4, type = "u16", size = 0x12, source = "Button masks of the controller." }
 g_InputRepeatDelay = { addr = 0x80145AC6, type = "u16", size = 0x2, source = "INPUT_GetRepeatedButtons reloads and decrements the repeat countdown" }
 g_InputRepeatButtons = { addr = 0x80145AC8, type = "u16", size = 0x2, source = "INPUT_GetRepeatedButtons snapshots held buttons and tests them on repeat" }
-D_80145ACA = { addr = 0x80145ACA, type = "u16", size = 0x2, source = "Input repeat state halfword (slus.h)." }
-D_80145ACC = { addr = 0x80145ACC, type = "u16", size = 0x2, source = "Input repeat state halfword (slus.h)." }
-D_80145ACE = { addr = 0x80145ACE, type = "u16", size = 0x2, source = "Input repeat state halfword (slus.h)." }
-D_80145AD0 = { addr = 0x80145AD0, type = "u8", size = 0x1, source = "Input repeat state byte (slus.h)." }
+g_UITextCursorX = { addr = 0x80145ACA, type = "u16", size = 0x2, source = "Horizontal glyph position seeded by UI_TextDraw and advanced by UI_TextDrawGlyphs." }
+g_UITextCursorY = { addr = 0x80145ACC, type = "u16", size = 0x2, source = "Vertical glyph position seeded one pixel below the draw origin and advanced on newline." }
+g_UITextLineStartX = { addr = 0x80145ACE, type = "u16", size = 0x2, source = "Horizontal origin restored by UI_TextDrawGlyphs on STRING_NEWLINE." }
+g_UITextCursorStyle = { addr = 0x80145AD0, type = "u8", size = 0x1, source = "UITextCursorState style byte cleared by UI_TextDraw." }
 g_UITextFormatBuffer = { addr = 0x80145AD4, type = "u8", size = 0x100, source = "Buffer for formatted UI text. Size: the gap to the next row, an upper bound." }
 g_PaletteFades = { addr = 0x80145BD4, type = "PaletteFade", size = 0x180, source = "Palette fade table: one PaletteFade row per fading target, claimed by GFX_PaletteAllocFade and released by GFX_PaletteFreeFade." }
 g_PaletteCells = { addr = 0x80145D54, type = "u8", size = 0x40, source = "The palette cell map read by GFX_PaletteFindCell and GFX_PaletteMarkCells (wiki formats/graphics.md)." }

@@ -301,10 +301,6 @@ extern OT_TYPE* g_GfxOTHeads[GFX_LAYER_COUNT];
 extern void*    g_SysSectorBuffer;
 /* D_801459FC */
 extern u8*      g_GfxUploadCursor;
-/* Pad repeat decoder state words; shop also reads them (func_801D5D98). */
-/* Text cursor cells: the draw-text entry seeds them and the line printer computes with them. */
-extern u16      D_80145ACA;
-extern u16      D_80145ACC;
 /* D_80145E9B declared in game/state.h. */
 /* D_8014626C */
 FAKE_ALIAS_DECL(ActorBase D_8014626C);

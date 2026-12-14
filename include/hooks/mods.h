@@ -17,6 +17,13 @@
 #error "Host mod hooks are invalid in a matching build"
 #endif
 
+/* Only hosts with a provider need draw-local context across calls. */
+#if defined(HOOK_VALUE) || defined(HOOK_EVENT)
+#define HOOK_PROVIDER_ENABLED 1
+#else
+#define HOOK_PROVIDER_ENABLED 0
+#endif
+
 enum HookId {
     /* rewards; context: enum HookSource, then the item's category and id for items */
     HOOK_REWARD_EXP        = 0,
@@ -56,7 +63,35 @@ enum HookId {
     HOOK_BATTLE_END        = 29, /* context: 1 victory, 2 defeat, 3 escape or scripted exit */
     /* field events */
     HOOK_FIELD_STEP        = 30, /* context: the step counter */
-    HOOK_ITEM_USE          = 31  /* context: user (HOOK_USER_FIELD outside battle), target, category, id */
+    HOOK_ITEM_USE          = 31, /* context: user (HOOK_USER_FIELD outside battle), target, category, id */
+    HOOK_TEXT_GET          = 32, /* event: source, family, group, slot, area */
+    HOOK_TEXT_ADVANCE      = 33, /* pixels: glyph, style, source */
+    HOOK_TEXT_WRAP         = 34, /* break before glyph: x, y, left, style, source */
+    HOOK_TEXT_DRAW         = 35  /* event: x, y, glyph, style, palette, source, layer */
+};
+
+enum HookTextFamily {
+    HOOK_TEXT_DIALOGUE = 0,
+    HOOK_TEXT_SHARED   = 1,
+    HOOK_TEXT_LINK     = 2,
+    HOOK_TEXT_FIXED    = 3
+};
+
+enum HookTextGroup {
+    /* Fixed groups 0 through 4 are item categories. */
+    HOOK_TEXT_PARTY    = 5,
+    HOOK_TEXT_LEADER   = 6,
+    HOOK_TEXT_VARIABLE = 7
+};
+
+enum HookTextStyle {
+    HOOK_TEXT_NORMAL    = 0,
+    HOOK_TEXT_NUMBER    = 1,
+    HOOK_TEXT_SMALL     = 2,
+    HOOK_TEXT_SMALL_ALT = 3,
+    HOOK_TEXT_ASCII     = 4,
+    HOOK_TEXT_GLYPH     = 5,
+    HOOK_TEXT_ANIMATED  = 6
 };
 
 /* Where a reward comes from. */

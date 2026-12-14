@@ -113,10 +113,10 @@ ASSERT_SIZE(UITitleState, 0x24);
 
 /* The text cursor state block (flush before g_UITextFormatBuffer). */
 typedef struct UITextCursorState {
-    u16 x;     /* 0x00 - D_80145ACA */
-    u16 y;     /* 0x02 - D_80145ACC */
-    u16 width; /* 0x04 - D_80145ACE */
-    u8  style; /* 0x06 - D_80145AD0 */
+    u16 x;            /* 0x00 - D_80145ACA */
+    u16 y;            /* 0x02 - D_80145ACC */
+    u16 line_start_x; /* 0x04 - D_80145ACE */
+    u8  style;        /* 0x06 - D_80145AD0 */
     u8  pad_07[3];
 } UITextCursorState;
 
@@ -348,8 +348,14 @@ FAKE_ALIAS_DECL(u8 D_80145025);
 extern u16 D_80145A54[40];
 FAKE_ALIAS_DECL(u16 D_80145A7C);
 
-extern u16 D_80145ACE;
-extern u8  D_80145AD0;
+/* D_80145ACA */
+extern u16 g_UITextCursorX;
+/* D_80145ACC */
+extern u16 g_UITextCursorY;
+/* D_80145ACE */
+extern u16 g_UITextLineStartX;
+/* D_80145AD0 */
+extern u8  g_UITextCursorStyle;
 FAKE_ALIAS_DECL(u8 D_80145AE5);
 FAKE_ALIAS_DECL(u16 D_801481DA);
 /* D_80148210 */

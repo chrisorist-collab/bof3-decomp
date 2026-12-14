@@ -54,8 +54,34 @@ Sources (`enum HookSource`): `SOURCE_BATTLE`, `SOURCE_CHEST`, `SOURCE_PICKUP`, `
 `SOURCE_MASTER`, `SOURCE_FORAGE`, `SOURCE_STEAL`. Stats (`enum HookStat`): `STAT_HP`, `STAT_AP`,
 `STAT_POWER`, `STAT_DEFENSE`, `STAT_AGILITY`, `STAT_INTELLIGENCE`.
 
-No event site cancels yet: each casts the result to `void`. A host blocks random battles with
+A host blocks random battles with
 `HOOK_ENCOUNTER` (a threshold of `0xFFFFFFFF`).
+
+## Text
+
+| Id                  | Kind  | Default  | Context in call order                      |
+| ------------------- | ----- | -------- | ------------------------------------------ |
+| `HOOK_TEXT_GET`     | event | ignored  | source, family, group, slot, area          |
+| `HOOK_TEXT_ADVANCE` | value | 8 pixels | glyph, style, source                       |
+| `HOOK_TEXT_WRAP`    | value | 0        | x, y, left, style, source                  |
+| `HOOK_TEXT_DRAW`    | event | 0        | x, y, glyph, style, palette, source, layer |
+
+Each source is a borrowed `const u8*` valid during the call. Other arguments are promoted
+to `int`. The host supplies archive and entry provenance from the loader and derives the clip
+from the current draw state. Keep the original slot even when several offsets coincide.
+
+- `HOOK_TEXT_DIALOGUE` observes area and request starts in group zero.
+- `HOOK_TEXT_SHARED` observes the two group bits and 14-bit slot in `UI_MessageGetText`.
+- `HOOK_TEXT_LINK` observes group zero at the first displayed byte of a linked string.
+- `HOOK_TEXT_FIXED` identifies item rows by category and item id, party names by party slot,
+  the live leader by slot zero and text variables by row. Raw strings have no implicit table id.
+
+Wrap and advance are pure measurements. A nonzero wrap starts a line before this token.
+Advances affect only this draw, including nested inserts and fallback sprites. Spaces also reach draw so the host can place a glyph there. A space emits no
+fallback primitive. The three calls use the same token address, including the prefix of a two-byte
+number or alternate glyph. The glyph argument carries its payload. The style selects the
+sheet or animated path. A nonzero draw result replaces just the glyph primitive on the UI
+layer. Script consumption, explicit breaks, cue updates and the stored cursor stay unchanged.
 
 ## Value and event placements
 
