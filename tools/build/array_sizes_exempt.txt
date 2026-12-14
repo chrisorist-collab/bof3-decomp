@@ -12206,19 +12206,8 @@ src/overlays/scenario/scena04/00/overlay_data.c:g_Scenario04DispatchHandlers
 src/overlays/scenario/scena04/00/overlay_data.c:g_Scenario04RunHandlers
 src/overlays/scenario/scena04/00/overlay_data.c:g_SceneActorDispatch
 src/overlays/scenario/scena04/00/overlay_data.c:g_SceneLaserCorners
-src/overlays/scenario/scena04/00/overlay_data.c:g_SceneLaserRays
 src/overlays/scenario/scena04/00/overlay_data.c:g_ScenePositionDispatch
 src/overlays/scenario/scena04/00/overlay_data.c:g_ScenePositions
-src/overlays/scenario/scena04/00/overlay_data.c:s_gap_801FA2CC
-src/overlays/scenario/scena04/00/overlay_data.c:s_gap_801FA2DC
-src/overlays/scenario/scena04/00/overlay_data.c:s_gap_801FA2EC
-src/overlays/scenario/scena04/00/overlay_data.c:s_gap_801FA2FC
-src/overlays/scenario/scena04/00/overlay_data.c:s_gap_801FA30C
-src/overlays/scenario/scena04/00/overlay_data.c:s_gap_801FA31C
-src/overlays/scenario/scena04/00/overlay_data.c:s_gap_801FA32C
-src/overlays/scenario/scena04/00/overlay_data.c:s_gap_801FA33C
-src/overlays/scenario/scena04/00/overlay_data.c:s_gap_801FA34C
-src/overlays/scenario/scena04/00/overlay_data.c:s_gap_801FA35C
 src/overlays/scenario/scena04/00/scena04_00.h:D_80143FC8
 src/overlays/scenario/scena04/00/scena04_00.h:D_80143FCD
 src/overlays/scenario/scena04/00/scena04_00.h:D_80143FD1
@@ -12226,7 +12215,6 @@ src/overlays/scenario/scena04/00/scena04_00.h:g_Scenario04DispatchHandlers
 src/overlays/scenario/scena04/00/scena04_00.h:g_Scenario04RunHandlers
 src/overlays/scenario/scena04/00/scena04_00.h:g_SceneBlastTremors
 src/overlays/scenario/scena04/00/scena04_00.h:g_SceneLaserCorners
-src/overlays/scenario/scena04/00/scena04_00.h:g_SceneLaserRays
 src/overlays/scenario/scena04/00/scena04_00.h:g_ScenePlumeOffsetsX
 src/overlays/scenario/scena04/00/scena04_00.h:g_ScenePlumeOffsetsY
 src/overlays/scenario/scena04/00/scena04_00.h:g_ScenePositionDispatch

@@ -21647,7 +21647,7 @@
         [2149556788,"g_Scenario04RunHandlers",8],
         [2149556796,"g_Scenario04DispatchHandlers",4],
         [2149556800,"g_SceneLaserCorners",128],
-        [2149556928,"g_SceneLaserRays",4],
+        [2149556928,"g_SceneLaserRays",160],
         [2149556932,"g_SceneRayFirstStartY",4],
         [2149556936,"g_SceneRayFirstStartZ",4],
         [2149556944,"g_SceneRayFirstEndX",4],

@@ -63,29 +63,29 @@ g_ScenePositionDispatch = { addr = 0x801FA230, type = "Callback", size = 0x4, so
 g_Scenario04RunHandlers = { addr = 0x801FA234, type = "Callback", size = 0x8, source = "The 2-entry run callback table of scenario 04: D_801CD4C0[4] points at it." }
 g_Scenario04DispatchHandlers = { addr = 0x801FA23C, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 04: D_801CD510[4] points at it." }
 g_SceneLaserCorners = { addr = 0x801FA240, type = "ScenePathPoint", size = 0x80, source = "eight projected corner points of the tower laser beam box" }
-g_SceneLaserRays = { addr = 0x801FA2C0, type = "s32", size = 0x4, source = "five start-and-end 3D segment keys for the tower laser rays" }
-g_SceneRayFirstStartY = { addr = 0x801FA2C4, type = "s32", size = 0x4, source = "first tower laser ray start Y coordinate" }
-g_SceneRayFirstStartZ = { addr = 0x801FA2C8, type = "s32", size = 0x4, source = "first tower laser ray start Z coordinate" }
-g_SceneRayFirstEndX = { addr = 0x801FA2D0, type = "s32", size = 0x4, source = "first tower laser ray end X coordinate" }
-g_SceneRayFirstEndY = { addr = 0x801FA2D4, type = "s32", size = 0x4, source = "first tower laser ray end Y coordinate" }
-g_SceneRayFirstEndZ = { addr = 0x801FA2D8, type = "s32", size = 0x4, source = "first tower laser ray end Z coordinate" }
-g_SceneRaySecondStartY = { addr = 0x801FA2E4, type = "s32", size = 0x4, source = "second tower laser ray start Y coordinate" }
-g_SceneRaySecondStartZ = { addr = 0x801FA2E8, type = "s32", size = 0x4, source = "second tower laser ray start Z coordinate" }
-g_SceneRaySecondEndX = { addr = 0x801FA2F0, type = "s32", size = 0x4, source = "second tower laser ray end X coordinate" }
-g_SceneRaySecondEndY = { addr = 0x801FA2F4, type = "s32", size = 0x4, source = "second tower laser ray end Y coordinate" }
-g_SceneRaySecondEndZ = { addr = 0x801FA2F8, type = "s32", size = 0x4, source = "second tower laser ray end Z coordinate" }
-g_SceneRayThirdStartY = { addr = 0x801FA304, type = "s32", size = 0x4, source = "third tower laser ray start Y coordinate" }
-g_SceneRayThirdStartZ = { addr = 0x801FA308, type = "s32", size = 0x4, source = "third tower laser ray start Z coordinate" }
-g_SceneRayThirdEndX = { addr = 0x801FA310, type = "s32", size = 0x4, source = "third tower laser ray end X coordinate" }
-g_SceneRayThirdEndY = { addr = 0x801FA314, type = "s32", size = 0x4, source = "third tower laser ray end Y coordinate" }
-g_SceneRayThirdEndZ = { addr = 0x801FA318, type = "s32", size = 0x4, source = "third tower laser ray end Z coordinate" }
-g_SceneRayFourthStartY = { addr = 0x801FA324, type = "s32", size = 0x4, source = "fourth tower laser ray start Y coordinate" }
-g_SceneRayFourthStartZ = { addr = 0x801FA328, type = "s32", size = 0x4, source = "fourth tower laser ray start Z coordinate" }
-g_SceneRayFourthEndX = { addr = 0x801FA330, type = "s32", size = 0x4, source = "fourth tower laser ray end X coordinate" }
-g_SceneRayFourthEndY = { addr = 0x801FA334, type = "s32", size = 0x4, source = "fourth tower laser ray end Y coordinate" }
-g_SceneRayFourthEndZ = { addr = 0x801FA338, type = "s32", size = 0x4, source = "fourth tower laser ray end Z coordinate" }
-g_SceneRayFifthStartY = { addr = 0x801FA344, type = "s32", size = 0x4, source = "fifth tower laser ray start Y coordinate" }
-g_SceneRayFifthStartZ = { addr = 0x801FA348, type = "s32", size = 0x4, source = "fifth tower laser ray start Z coordinate" }
-g_SceneRayFifthEndX = { addr = 0x801FA350, type = "s32", size = 0x4, source = "fifth tower laser ray end X coordinate" }
-g_SceneRayFifthEndY = { addr = 0x801FA354, type = "s32", size = 0x4, source = "fifth tower laser ray end Y coordinate" }
-g_SceneRayFifthEndZ = { addr = 0x801FA358, type = "s32", size = 0x4, source = "fifth tower laser ray end Z coordinate" }
+g_SceneLaserRays = { addr = 0x801FA2C0, type = "SceneLaserRay", size = 0xA0, source = "five start-and-end 3D segment keys for the tower laser rays" }
+g_SceneRayFirstStartY = { addr = 0x801FA2C4, type = "s32", size = 0x4, alias = true, source = "first tower laser ray start y member of g_SceneLaserRays[0]" }
+g_SceneRayFirstStartZ = { addr = 0x801FA2C8, type = "s32", size = 0x4, alias = true, source = "first tower laser ray start z member of g_SceneLaserRays[0]" }
+g_SceneRayFirstEndX = { addr = 0x801FA2D0, type = "s32", size = 0x4, alias = true, source = "first tower laser ray end x member of g_SceneLaserRays[0]" }
+g_SceneRayFirstEndY = { addr = 0x801FA2D4, type = "s32", size = 0x4, alias = true, source = "first tower laser ray end y member of g_SceneLaserRays[0]" }
+g_SceneRayFirstEndZ = { addr = 0x801FA2D8, type = "s32", size = 0x4, alias = true, source = "first tower laser ray end z member of g_SceneLaserRays[0]" }
+g_SceneRaySecondStartY = { addr = 0x801FA2E4, type = "s32", size = 0x4, alias = true, source = "second tower laser ray start y member of g_SceneLaserRays[1]" }
+g_SceneRaySecondStartZ = { addr = 0x801FA2E8, type = "s32", size = 0x4, alias = true, source = "second tower laser ray start z member of g_SceneLaserRays[1]" }
+g_SceneRaySecondEndX = { addr = 0x801FA2F0, type = "s32", size = 0x4, alias = true, source = "second tower laser ray end x member of g_SceneLaserRays[1]" }
+g_SceneRaySecondEndY = { addr = 0x801FA2F4, type = "s32", size = 0x4, alias = true, source = "second tower laser ray end y member of g_SceneLaserRays[1]" }
+g_SceneRaySecondEndZ = { addr = 0x801FA2F8, type = "s32", size = 0x4, alias = true, source = "second tower laser ray end z member of g_SceneLaserRays[1]" }
+g_SceneRayThirdStartY = { addr = 0x801FA304, type = "s32", size = 0x4, alias = true, source = "third tower laser ray start y member of g_SceneLaserRays[2]" }
+g_SceneRayThirdStartZ = { addr = 0x801FA308, type = "s32", size = 0x4, alias = true, source = "third tower laser ray start z member of g_SceneLaserRays[2]" }
+g_SceneRayThirdEndX = { addr = 0x801FA310, type = "s32", size = 0x4, alias = true, source = "third tower laser ray end x member of g_SceneLaserRays[2]" }
+g_SceneRayThirdEndY = { addr = 0x801FA314, type = "s32", size = 0x4, alias = true, source = "third tower laser ray end y member of g_SceneLaserRays[2]" }
+g_SceneRayThirdEndZ = { addr = 0x801FA318, type = "s32", size = 0x4, alias = true, source = "third tower laser ray end z member of g_SceneLaserRays[2]" }
+g_SceneRayFourthStartY = { addr = 0x801FA324, type = "s32", size = 0x4, alias = true, source = "fourth tower laser ray start y member of g_SceneLaserRays[3]" }
+g_SceneRayFourthStartZ = { addr = 0x801FA328, type = "s32", size = 0x4, alias = true, source = "fourth tower laser ray start z member of g_SceneLaserRays[3]" }
+g_SceneRayFourthEndX = { addr = 0x801FA330, type = "s32", size = 0x4, alias = true, source = "fourth tower laser ray end x member of g_SceneLaserRays[3]" }
+g_SceneRayFourthEndY = { addr = 0x801FA334, type = "s32", size = 0x4, alias = true, source = "fourth tower laser ray end y member of g_SceneLaserRays[3]" }
+g_SceneRayFourthEndZ = { addr = 0x801FA338, type = "s32", size = 0x4, alias = true, source = "fourth tower laser ray end z member of g_SceneLaserRays[3]" }
+g_SceneRayFifthStartY = { addr = 0x801FA344, type = "s32", size = 0x4, alias = true, source = "fifth tower laser ray start y member of g_SceneLaserRays[4]" }
+g_SceneRayFifthStartZ = { addr = 0x801FA348, type = "s32", size = 0x4, alias = true, source = "fifth tower laser ray start z member of g_SceneLaserRays[4]" }
+g_SceneRayFifthEndX = { addr = 0x801FA350, type = "s32", size = 0x4, alias = true, source = "fifth tower laser ray end x member of g_SceneLaserRays[4]" }
+g_SceneRayFifthEndY = { addr = 0x801FA354, type = "s32", size = 0x4, alias = true, source = "fifth tower laser ray end y member of g_SceneLaserRays[4]" }
+g_SceneRayFifthEndZ = { addr = 0x801FA358, type = "s32", size = 0x4, alias = true, source = "fifth tower laser ray end z member of g_SceneLaserRays[4]" }

@@ -69,59 +69,74 @@ ASSERT_SIZE(SceneParticlePathWork, 0x1490);
 /* The eight 16-byte path points the scene's quad draws from: Scene_BoxFillVertices stamps the box's eight corners into D_801FA240 and Scene_BoxDrawQuad draws them. */
 extern ScenePathPoint g_SceneLaserCorners[];
 
-/* The five 0x20-byte segment keys Scene_BoxDrawLines draws: a start and an end 16.16 point with a spare word after each. func_801F747C seeds the start x through the D_801FA2C0 pointer and every other word through its own absolute name; retail does the same, so a record view would not reproduce the bytes (needs: scena04 owner). */
-extern s32 g_SceneLaserRays[];
-/* D_801FA2C4 */
-extern s32 g_SceneRayFirstStartY;
-/* D_801FA2C8 */
-extern s32 g_SceneRayFirstStartZ;
-/* D_801FA2D0 */
-extern s32 g_SceneRayFirstEndX;
-/* D_801FA2D4 */
-extern s32 g_SceneRayFirstEndY;
-/* D_801FA2D8 */
-extern s32 g_SceneRayFirstEndZ;
-/* D_801FA2E4 */
-extern s32 g_SceneRaySecondStartY;
-/* D_801FA2E8 */
-extern s32 g_SceneRaySecondStartZ;
-/* D_801FA2F0 */
-extern s32 g_SceneRaySecondEndX;
-/* D_801FA2F4 */
-extern s32 g_SceneRaySecondEndY;
-/* D_801FA2F8 */
-extern s32 g_SceneRaySecondEndZ;
-/* D_801FA304 */
-extern s32 g_SceneRayThirdStartY;
-/* D_801FA308 */
-extern s32 g_SceneRayThirdStartZ;
-/* D_801FA310 */
-extern s32 g_SceneRayThirdEndX;
-/* D_801FA314 */
-extern s32 g_SceneRayThirdEndY;
-/* D_801FA318 */
-extern s32 g_SceneRayThirdEndZ;
-/* D_801FA324 */
-extern s32 g_SceneRayFourthStartY;
-/* D_801FA328 */
-extern s32 g_SceneRayFourthStartZ;
-/* D_801FA330 */
-extern s32 g_SceneRayFourthEndX;
-/* D_801FA334 */
-extern s32 g_SceneRayFourthEndY;
-/* D_801FA338 */
-extern s32 g_SceneRayFourthEndZ;
-/* D_801FA344 */
-extern s32 g_SceneRayFifthStartY;
-/* D_801FA348 */
-extern s32 g_SceneRayFifthStartZ;
-/* D_801FA350 */
-extern s32 g_SceneRayFifthEndX;
-/* D_801FA354 */
-extern s32 g_SceneRayFifthEndY;
+#define SCENE_LASER_RAY_COUNT 5
 
+/* One segment key of Scene_BoxDrawLines: a 16.16 start and end point with a spare word after each. */
+typedef struct SceneLaserRay {
+    /* 0x00 */ s32 start_x;
+    /* 0x04 */ s32 start_y;
+    /* 0x08 */ s32 start_z;
+    /* 0x0C */ s32 start_pad;
+    /* 0x10 */ s32 end_x;
+    /* 0x14 */ s32 end_y;
+    /* 0x18 */ s32 end_z;
+    /* 0x1C */ s32 end_pad;
+} SceneLaserRay;
+
+ASSERT_SIZE(SceneLaserRay, 0x20);
+
+/* The five 0x20-byte segment keys Scene_BoxDrawLines draws; Scene_SeedLaserRays seeds each non-start_x word through its interior alias. */
+extern SceneLaserRay g_SceneLaserRays[SCENE_LASER_RAY_COUNT];
+/* D_801FA2C4 */
+extern s32           g_SceneRayFirstStartY;
+/* D_801FA2C8 */
+extern s32           g_SceneRayFirstStartZ;
+/* D_801FA2D0 */
+extern s32           g_SceneRayFirstEndX;
+/* D_801FA2D4 */
+extern s32           g_SceneRayFirstEndY;
+/* D_801FA2D8 */
+extern s32           g_SceneRayFirstEndZ;
+/* D_801FA2E4 */
+extern s32           g_SceneRaySecondStartY;
+/* D_801FA2E8 */
+extern s32           g_SceneRaySecondStartZ;
+/* D_801FA2F0 */
+extern s32           g_SceneRaySecondEndX;
+/* D_801FA2F4 */
+extern s32           g_SceneRaySecondEndY;
+/* D_801FA2F8 */
+extern s32           g_SceneRaySecondEndZ;
+/* D_801FA304 */
+extern s32           g_SceneRayThirdStartY;
+/* D_801FA308 */
+extern s32           g_SceneRayThirdStartZ;
+/* D_801FA310 */
+extern s32           g_SceneRayThirdEndX;
+/* D_801FA314 */
+extern s32           g_SceneRayThirdEndY;
+/* D_801FA318 */
+extern s32           g_SceneRayThirdEndZ;
+/* D_801FA324 */
+extern s32           g_SceneRayFourthStartY;
+/* D_801FA328 */
+extern s32           g_SceneRayFourthStartZ;
+/* D_801FA330 */
+extern s32           g_SceneRayFourthEndX;
+/* D_801FA334 */
+extern s32           g_SceneRayFourthEndY;
+/* D_801FA338 */
+extern s32           g_SceneRayFourthEndZ;
+/* D_801FA344 */
+extern s32           g_SceneRayFifthStartY;
+/* D_801FA348 */
+extern s32           g_SceneRayFifthStartZ;
+/* D_801FA350 */
+extern s32           g_SceneRayFifthEndX;
+/* D_801FA354 */
+extern s32           g_SceneRayFifthEndY;
 /* D_801FA358 */
-extern s32 g_SceneRayFifthEndZ;
+extern s32           g_SceneRayFifthEndZ;
 FAKE_ALIAS_DECL(u8 g_PartyFieldOrder);
 FAKE_ALIAS_DECL(u8 D_80144F5B);
 FAKE_ALIAS_DECL(u8 D_80144F5C);

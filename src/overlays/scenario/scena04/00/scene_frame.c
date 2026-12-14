@@ -175,7 +175,7 @@ MATCH static void Scene_BoxDrawQuad(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 
 MATCH static void Scene_SeedLaserRays(void) {
     s32* key;
 
-    key                   = g_SceneLaserRays;
+    key                   = &g_SceneLaserRays[0].start_x;
     *key                  = 0x568000;
     g_SceneRayFirstStartY = 0x118000;
     g_SceneRayFirstStartZ = TO_COORD(768);
