@@ -10,22 +10,25 @@
 /* func_801CFAB8 */
 
 /* D_801CFAFC */
-Callback g_PlCharGarrRouteStepHandlers[3] = {PlChar_StartTurnGarr, PlChar_RunStepScriptGarr, Actor_EndRoute};
+Callback g_PlCharGarrRouteStepHandlers[PLCHAR_ROUTE_STEPS] = {PlChar_StartTurnGarr, PlChar_RunStepScriptGarr,
+                                                              Actor_EndRoute};
 
 /* D_801CFB08 */
-Callback g_PlCharGarrFieldTaskStepHandlers[2] = {PlChar_RunGarrFieldTask, PlChar_TickPauseTimer};
+Callback g_PlCharGarrFieldTaskStepHandlers[PLCHAR_GARR_FIELD_STEPS] = {PlChar_RunGarrFieldTask, PlChar_TickPauseTimer};
 
 /* D_801CFB10 */
-Callback g_PlCharReiRouteStepHandlers[3] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
+Callback g_PlCharReiRouteStepHandlers[PLCHAR_ROUTE_STEPS] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
 
 /* D_801CFB1C */
-Callback g_PlCharRyuAdultRouteStepHandlers[3] = {PlChar_StartFacingTurn, PlChar_RunStepScriptRyuAdult, Actor_EndRoute};
+Callback g_PlCharRyuAdultRouteStepHandlers[PLCHAR_ROUTE_STEPS] = {PlChar_StartFacingTurn, PlChar_RunStepScriptRyuAdult,
+                                                                  Actor_EndRoute};
 
 /* D_801CFB28 */
-Callback g_PlCharWalkInteractStepHandlers[3] = {PlChar_WalkStep, PlChar_RunFacingInteract, PlChar_AdvanceScript};
+Callback g_PlCharWalkInteractStepHandlers[PLCHAR_WALK_INTERACT_STEPS] = {PlChar_WalkStep, PlChar_RunFacingInteract,
+                                                                         PlChar_AdvanceScript};
 /* D_801CFB34 */
-Callback g_PlCharRouteModeHandlers[3]        = {PlChar_UpdateGarrRouteMode, PlChar_UpdateReiRouteMode,
-                                                PlChar_UpdateRyuAdultRouteMode};
+Callback g_PlCharRouteModeHandlers[PLCHAR_ROUTE_MODES]         = {PlChar_UpdateGarrRouteMode, PlChar_UpdateReiRouteMode,
+                                                                  PlChar_UpdateRyuAdultRouteMode};
 /* D_801CFB40 */
-Callback g_PlCharCharacterModeHandlers[3]    = {PlChar_UpdateGarrFieldTaskMode, PlChar_ClearFieldMode,
-                                                PlChar_RunWalkInteractMode};
+Callback g_PlCharCharacterModeHandlers[PLCHAR_CHARACTER_MODES] = {PlChar_UpdateGarrFieldTaskMode, PlChar_ClearFieldMode,
+                                                                  PlChar_RunWalkInteractMode};
