@@ -16,4 +16,4 @@ s16 g_BMagicDeathWedgeEndAngles[4] = {1024, 1792, 3072, 2304};
 u8 g_BMagicDeathWedgePhases[4] = {0x00, 0xFF, 0x00, 0xFF};
 
 /* D_801EF9F8 */
-u8 g_BMagicDeathOrbits[4] = {0x00, 0x00, 0x00, 0x00};
+BMagicOrbitRow g_BMagicDeathOrbits[BMAGIC_ORBIT_ROW_COUNT] = {{{{0}}}};

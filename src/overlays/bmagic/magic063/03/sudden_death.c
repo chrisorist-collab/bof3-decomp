@@ -13,16 +13,16 @@ MATCH static void BMagic_SuddenDeathTask(void) {
     BMagic_DispatchTaskPair(BMagic_SuddenDeathSpawn, Effect_StartOnZeroTick);
     count = 0;
     do {
-        if (g_BMagicSuddenDeathOrbits[(u8)count << 5] & 0x1) {
+        if (g_BMagicSuddenDeathOrbits[(u8)count].orbit.header.flags & 0x1) {
             saved                 = g_BattleEffectBattler;
-            swap                  = BMagic_ClaimTask((u8)count * 8 * sizeof(PartyMember*));
-            g_BMagicOrbit         = (BMagicOrbit*)(g_BMagicSuddenDeathOrbits + ((u8)count << 5));
+            swap                  = g_BMagicSuddenDeathOrbits[(u8)count].owner;
+            g_BMagicOrbit         = &g_BMagicSuddenDeathOrbits[(u8)count].orbit;
             g_BattleEffectBattler = swap;
             BMagic_SuddenDeathSlotUpdate();
             g_BattleEffectBattler = saved;
         }
         count += 1;
-    } while ((u8)count < 96);
+    } while ((u8)count < BMAGIC_ORBIT_ROW_COUNT);
 }
 
 /* func_801EECF8 */
@@ -31,10 +31,10 @@ MATCH static void BMagic_SuddenDeathSpawn(void) {
     u8 i;
     u8 battler;
 
-    for (i = 0; i < 0x60; i++) {
-        g_BMagicSuddenDeathOrbits[i << 5]       = 0;
-        g_BMagicSuddenDeathOrbits[(i << 5) + 1] = 0;
-        g_BMagicSuddenDeathOrbits[(i << 5) + 2] = 0;
+    for (i = 0; i < BMAGIC_ORBIT_ROW_COUNT; i++) {
+        g_BMagicSuddenDeathOrbits[i].orbit.header.flags = 0;
+        g_BMagicSuddenDeathOrbits[i].orbit.header.mode  = 0;
+        g_BMagicSuddenDeathOrbits[i].orbit.header.step  = 0;
     }
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0;
@@ -84,7 +84,6 @@ MATCH void BMagic_SuddenDeathTargetStart(void) {
     PartyMember* count;
     u8           index;
     u8           claimed;
-    s32          offset;
     u32          random;
 
     index = SELF(PartyMember)->pick.vars;
@@ -103,11 +102,10 @@ MATCH void BMagic_SuddenDeathTargetStart(void) {
     SELF(PartyMember)->header.step += 1;
     claimed = BMagic_SuddenDeathMoteAlloc();
     if (claimed != GAME_NONE) {
-        offset                                = claimed << 5;
-        claims                                = SELF(PartyMember);
-        g_BMagicSuddenDeathOrbits[offset + 1] = 1;
-        count                                 = SELF(PartyMember);
-        D_801F0470[claimed << 3]              = claims;
+        claims                                               = SELF(PartyMember);
+        g_BMagicSuddenDeathOrbits[claimed].orbit.header.mode = 1;
+        count                                                = SELF(PartyMember);
+        g_BMagicSuddenDeathOrbits[claimed].owner             = claims;
         count->param.timer++;
     }
 }
@@ -140,7 +138,6 @@ MATCH void BMagic_SuddenDeathBurstSpawn(void) {
     u8           i;
     u8           slot;
     u8           val;
-    s32          off;
     PartyMember* task;
 
     if (SELF(PartyMember)->param.timer != 0) {
@@ -150,14 +147,13 @@ MATCH void BMagic_SuddenDeathBurstSpawn(void) {
     do {
         slot = BMagic_SuddenDeathMoteAlloc();
         if (slot != GAME_NONE) {
-            off                                 = slot << 5;
-            task                                = SELF(PartyMember);
-            g_BMagicSuddenDeathOrbits[off + 1]  = 0;
-            g_BMagicSuddenDeathOrbits[off + 4]  = i;
-            D_801F0470[slot << 3]               = task;
-            val                                 = ((i >> 1) & 0x70) + (RANDOM_MASK(0xF)) + 1;
-            g_BMagicSuddenDeathOrbits[off + 10] = val;
-            g_BMagicSuddenDeathOrbits[off + 8]  = 0x40 - val;
+            task                                              = SELF(PartyMember);
+            g_BMagicSuddenDeathOrbits[slot].orbit.header.mode = 0;
+            g_BMagicSuddenDeathOrbits[slot].orbit.orbit_index = i;
+            g_BMagicSuddenDeathOrbits[slot].owner             = task;
+            val                                               = ((i >> 1) & 0x70) + (RANDOM_MASK(0xF)) + 1;
+            g_BMagicSuddenDeathOrbits[slot].orbit.unk_0A      = val;
+            g_BMagicSuddenDeathOrbits[slot].orbit.frames_left = 0x40 - val;
             SELF(PartyMember)->param.timer++;
         }
         i++;

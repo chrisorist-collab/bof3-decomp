@@ -15,14 +15,7 @@ ASSERT_PSX_SIZE(BMagicSuddenDeathStepHandlers, 0x14);
 extern BMagicSuddenDeathStepHandlers g_BMagicSuddenDeathStepHandlers;
 extern Callback                      g_BMagicSuddenDeathBurstStepHandlers[];
 
-/* D_801F0440 */
-extern u8           g_BMagicSuddenDeathOrbits[];
-extern PartyMember* D_801F0470[];
-
-/* The task that claimed the claim-table row at `offset`. */
-static inline PartyMember* BMagic_ClaimTask(u32 offset) {
-    return *(PartyMember**)((u8*)D_801F0470 + offset);
-}
+extern BMagicOrbitRow g_BMagicSuddenDeathOrbits[BMAGIC_ORBIT_ROW_COUNT];
 
 /* The four sparkle wedges of BMagic_SuddenDeathMoteDraw: the radius and angle of their two outer corners. */
 extern s16 g_BMagicSuddenDeathWedgeInner[];

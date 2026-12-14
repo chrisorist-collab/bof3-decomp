@@ -14,30 +14,29 @@ MATCH static void BMagic_DeathTask(void) {
     BMagic_DispatchTaskPair(BMagic_DeathStart, Effect_MarkDamagedOnZeroTick);
     count = 0;
     do {
-        if (g_BMagicDeathOrbits[(u8)count << 5] & 0x1) {
+        if (g_BMagicDeathOrbits[(u8)count].orbit.header.flags & 0x1) {
             saved                 = g_BattleEffectBattler;
-            swap                  = D_801EFA14[(u8)count].owner;
-            g_BMagicOrbit         = (BMagicOrbit*)(g_BMagicDeathOrbits + ((u8)count << 5));
+            swap                  = g_BMagicDeathOrbits[(u8)count].owner;
+            g_BMagicOrbit         = &g_BMagicDeathOrbits[(u8)count].orbit;
             g_BattleEffectBattler = swap;
             BMagic_DeathUpdateMode();
             g_BattleEffectBattler = saved;
         }
         count += 1;
-    } while ((u8)count < 96);
+    } while ((u8)count < BMAGIC_ORBIT_ROW_COUNT);
 }
 
 /* func_801EECE4 */
 MATCH static void BMagic_DeathStart(void) {
     PartyMember* work;
     u8           i;
-    u32          row;
     u8           growth;
     u8           slot;
 
-    for (i = 0; i < 96; i++) {
-        g_BMagicDeathOrbits[i << 5]       = 0;
-        g_BMagicDeathOrbits[(i << 5) + 1] = 0;
-        g_BMagicDeathOrbits[(i << 5) + 2] = 0;
+    for (i = 0; i < BMAGIC_ORBIT_ROW_COUNT; i++) {
+        g_BMagicDeathOrbits[i].orbit.header.flags = 0;
+        g_BMagicDeathOrbits[i].orbit.header.mode  = 0;
+        g_BMagicDeathOrbits[i].orbit.header.step  = 0;
     }
     work                         = SELF(PartyMember);
     work->pos.x.fixed            = g_Battle.selected_actor->pos.x.fixed;
@@ -46,15 +45,14 @@ MATCH static void BMagic_DeathStart(void) {
     work->param.timer            = 0;
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.mode += 1;
-    for (i = 0; i < 96; i++) {
-        slot                          = BMagic_DeathSparkAlloc();
-        row                           = slot << 5;
-        D_801EFA14[slot].owner        = SELF(PartyMember);
-        g_BMagicDeathOrbits[row + 1]  = 0;
-        g_BMagicDeathOrbits[row + 4]  = i;
-        growth                        = ((i >> 1) & 0x70) + RANDOM_MASK(0xF) + 1;
-        g_BMagicDeathOrbits[row + 10] = growth;
-        g_BMagicDeathOrbits[row + 8]  = 0x40 - growth;
+    for (i = 0; i < BMAGIC_ORBIT_ROW_COUNT; i++) {
+        slot                                        = BMagic_DeathSparkAlloc();
+        g_BMagicDeathOrbits[slot].owner             = SELF(PartyMember);
+        g_BMagicDeathOrbits[slot].orbit.header.mode = 0;
+        g_BMagicDeathOrbits[slot].orbit.orbit_index = i;
+        growth                                      = ((i >> 1) & 0x70) + RANDOM_MASK(0xF) + 1;
+        g_BMagicDeathOrbits[slot].orbit.unk_0A      = growth;
+        g_BMagicDeathOrbits[slot].orbit.frames_left = 0x40 - growth;
         SELF(PartyMember)->param.timer += 1;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));

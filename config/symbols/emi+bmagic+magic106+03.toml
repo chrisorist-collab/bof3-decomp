@@ -23,5 +23,5 @@ g_BMagicDeathWedgeOuter = { addr = 0x801EF9DC, type = "s16", size = 0x8, source 
 g_BMagicDeathWedgeStartAngles = { addr = 0x801EF9E4, type = "s16", size = 0x8, source = "Start angles for the four Death sparkle wedges." }
 g_BMagicDeathWedgeEndAngles = { addr = 0x801EF9EC, type = "s16", size = 0x8, source = "End angles for the four Death sparkle wedges." }
 g_BMagicDeathWedgePhases = { addr = 0x801EF9F4, type = "u8", size = 0x4, source = "Phase offsets for the four Death sparkle wedges." }
-g_BMagicDeathOrbits = { addr = 0x801EF9F8, type = "u8", size = 0x4, source = "Orbit slot buffer allocated by Death." }
+g_BMagicDeathOrbits = { addr = 0x801EF9F8, type = "BMagicOrbitRow", size = 0xC00, source = "The 96 orbit rows of Death: each orbit and its owner task." }
 g_BMagicOrbit = { addr = 0x801F05F8, type = "BMagicOrbit*", size = 0x4, source = "Work record of the orbiting sub-effect of magic106 whose handlers run by header.step (byte 0x02)." }

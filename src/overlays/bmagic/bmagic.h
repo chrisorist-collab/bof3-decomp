@@ -416,7 +416,7 @@ typedef enum BMagicSparkleType {
 typedef struct BMagicOrbit {
     /* 0x00 */ TaskHeader header;
     /* 0x03 */ u8         unk_03;
-    /* 0x04 */ u8         unk_04;
+    /* 0x04 */ u8         orbit_index;
     /* 0x05 */ u8         timer_05;
     /* 0x06 */ u8         timer_06;
     /* 0x07 */ u8         timer_07;
@@ -434,6 +434,16 @@ ASSERT_OFFSET(BMagicOrbit, radius, 0x0C);
 ASSERT_OFFSET(BMagicOrbit, angle, 0x0E);
 ASSERT_OFFSET(BMagicOrbit, pos, 0x10);
 ASSERT_SIZE(BMagicOrbit, 0x1C);
+
+#define BMAGIC_ORBIT_ROW_COUNT 96
+
+/* One row of an orbit buffer: the orbit and the task that launched it. */
+typedef struct BMagicOrbitRow {
+    /* 0x00 */ BMagicOrbit  orbit;
+    /* 0x1C */ PartyMember* owner;
+} BMagicOrbitRow;
+
+ASSERT_PSX_SIZE(BMagicOrbitRow, 0x20);
 
 /* D_801F05F8 (magic106), D_801F1054 (magic063) */
 extern BMagicOrbit* g_BMagicOrbit;
@@ -553,6 +563,15 @@ void Effect_SparkleClear(void);
         (rec)->header.step  = 0;       \
         (rec)->unk_03       = 0;       \
         (rec)->unk_04       = 0;       \
+    } while (0)
+
+#define BMAGIC_CLEAR_ORBIT(rec)  \
+    do {                         \
+        (rec)->header.flags = 0; \
+        (rec)->header.mode  = 0; \
+        (rec)->header.step  = 0; \
+        (rec)->unk_03       = 0; \
+        (rec)->orbit_index  = 0; \
     } while (0)
 
 #endif

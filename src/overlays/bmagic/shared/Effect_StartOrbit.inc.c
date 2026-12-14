@@ -4,8 +4,8 @@ MATCH static void Effect_StartOrbit(void) {
     u8 phase;
 
     if (--g_BMagicOrbit->unk_0A == 0) {
-        g_ScratchPad.cells.halves[0] = (g_BMagicOrbit->unk_04 >> 5) * 16 + 0x60;
-        phase                        = g_BMagicOrbit->unk_04 & 0x1F;
+        g_ScratchPad.cells.halves[0] = (g_BMagicOrbit->orbit_index >> 5) * 16 + 0x60;
+        phase                        = g_BMagicOrbit->orbit_index & 0x1F;
         g_ScratchPad.cells.halves[2] = phase << 7;
         g_BMagicOrbit->pos.x.fixed =
             g_BattleEffectBattler->pos.x.fixed + rsin(phase << 7) * g_ScratchPad.cells.halves[0];

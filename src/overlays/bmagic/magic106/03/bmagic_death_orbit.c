@@ -17,10 +17,10 @@ MATCH static void BMagic_DeathSparkConverge(void) {
     if (g_BMagicOrbit->unk_09 < 16) {
         g_BMagicOrbit->unk_09 += 2;
     }
-    threshold = ((g_BMagicOrbit->unk_04 >> 5) * 8) + 0x20;
+    threshold = ((g_BMagicOrbit->orbit_index >> 5) * 8) + 0x20;
     if (g_BMagicOrbit->radius <= threshold) {
         g_BMagicOrbit->header.step++;
-        if (g_BMagicOrbit->unk_04 == 0) {
+        if (g_BMagicOrbit->orbit_index == 0) {
             Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
         }
     }
@@ -86,9 +86,9 @@ MATCH void BMagic_DeathDrawSpark(void) {
 MATCH u32 BMagic_DeathSparkAlloc(void) {
     u8 index;
 
-    for (index = 0u; index < 96; index++) {
-        if ((g_BMagicDeathOrbits[index << 5] & 0x1) == 0) {
-            g_BMagicDeathOrbits[index << 5] |= 1;
+    for (index = 0u; index < BMAGIC_ORBIT_ROW_COUNT; index++) {
+        if ((g_BMagicDeathOrbits[index].orbit.header.flags & 0x1) == 0) {
+            g_BMagicDeathOrbits[index].orbit.header.flags |= 1;
             return index;
         }
     }
@@ -97,7 +97,7 @@ MATCH u32 BMagic_DeathSparkAlloc(void) {
 
 /* func_801EF970 */
 MATCH static void BMagic_DeathSparkClear(void) {
-    BMAGIC_CLEAR_ORBIT_HEADER(g_BMagicOrbit);
+    BMAGIC_CLEAR_ORBIT(g_BMagicOrbit);
 }
 
 /* D_801EF9C4 */

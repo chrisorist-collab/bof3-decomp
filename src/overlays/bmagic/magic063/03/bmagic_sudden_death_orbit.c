@@ -94,9 +94,9 @@ MATCH static void BMagic_SuddenDeathOrbitFade(void) {
 MATCH u32 BMagic_SuddenDeathMoteAlloc(void) {
     u8 index;
 
-    for (index = 0u; index < 96; index++) {
-        if ((g_BMagicSuddenDeathOrbits[index << 5] & 0x1) == 0) {
-            g_BMagicSuddenDeathOrbits[index << 5] |= 1;
+    for (index = 0u; index < BMAGIC_ORBIT_ROW_COUNT; index++) {
+        if ((g_BMagicSuddenDeathOrbits[index].orbit.header.flags & 0x1) == 0) {
+            g_BMagicSuddenDeathOrbits[index].orbit.header.flags |= 1;
             return index;
         }
     }
@@ -105,7 +105,7 @@ MATCH u32 BMagic_SuddenDeathMoteAlloc(void) {
 
 /* func_801F03B0 */
 MATCH void BMagic_SuddenDeathOrbitClear(void) {
-    BMAGIC_CLEAR_ORBIT_HEADER(g_BMagicOrbit);
+    BMAGIC_CLEAR_ORBIT(g_BMagicOrbit);
 }
 
 /* D_801F0440 */
@@ -114,4 +114,4 @@ static Callback s_BMagicSuddenDeathOrbitStepHandlers[5] = {
     BMagic_SuddenDeathOrbitSpin, BMagic_SuddenDeathOrbitFade};
 
 /* D_801F0454 */
-u8 g_BMagicSuddenDeathOrbits[4] = {0x00, 0x00, 0x00, 0x00};
+BMagicOrbitRow g_BMagicSuddenDeathOrbits[BMAGIC_ORBIT_ROW_COUNT] = {{{{0}}}};
