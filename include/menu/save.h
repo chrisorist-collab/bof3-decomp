@@ -49,10 +49,12 @@ DECOMP_STATIC_ASSERT(save_frame_checksum,
 DECOMP_STATIC_ASSERT(save_frame_zenny, DECOMP_OFFSETOF(SaveData, zenny) + SAVE_CHECKSUM_FIRST == SAVE_ZENNY);
 DECOMP_STATIC_ASSERT(save_frame_party_formation,
                      DECOMP_OFFSETOF(SaveData, party.formation) + SAVE_CHECKSUM_FIRST == SAVE_FORMATION);
+#define SAVE_ORDER_OFFSET(row) (DECOMP_OFFSETOF(SaveData, party.order) + (row) * sizeof(g_SaveData.party.order[0]))
 DECOMP_STATIC_ASSERT(save_frame_field_order,
-                     DECOMP_OFFSETOF(SaveData, party.order[0][0]) + SAVE_CHECKSUM_FIRST == SAVE_FIELD_ORDER);
+                     SAVE_ORDER_OFFSET(PARTY_ORDER_FIELD) + SAVE_CHECKSUM_FIRST == SAVE_FIELD_ORDER);
 DECOMP_STATIC_ASSERT(save_frame_battle_order,
-                     DECOMP_OFFSETOF(SaveData, party.order[1][0]) + SAVE_CHECKSUM_FIRST == SAVE_BATTLE_ORDER);
+                     SAVE_ORDER_OFFSET(PARTY_ORDER_BATTLE) + SAVE_CHECKSUM_FIRST == SAVE_BATTLE_ORDER);
+#undef SAVE_ORDER_OFFSET
 DECOMP_STATIC_ASSERT(save_frame_play_clock, DECOMP_OFFSETOF(SaveData, play_clock) + SAVE_CHECKSUM_FIRST == SAVE_CLOCK);
 DECOMP_STATIC_ASSERT(save_frame_fish_best_catch,
                      DECOMP_OFFSETOF(SaveData, fish_best_catch) + SAVE_CHECKSUM_FIRST == SAVE_FISHING_RECORD);

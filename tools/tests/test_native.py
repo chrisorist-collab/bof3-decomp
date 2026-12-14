@@ -467,6 +467,7 @@ def test_state_regions_reset_data_and_bss_and_expose_pointer_spans(tmp_path) -> 
 
     sample = (
         "typedef struct { int a; void* p; } Pair;\n"
+        "typedef struct { int pad; Pair entries[2]; } Block;\n"
         "const int g_ReadOnly = 7;\n"
         "PORT(const) int g_HostReadOnly = 9;\n"
         "const char* g_MutPtrToConst = 0;\n"
@@ -474,6 +475,7 @@ def test_state_regions_reset_data_and_bss_and_expose_pointer_spans(tmp_path) -> 
         "static int s_Data = 42;\n"
         "static int s_Bss;\n"
         "static Pair s_Pairs[3] = {{1, 0}, {2, 0}, {3, 0}};\n"
+        "static Block s_Block;\n"
     )
     vars_ = parse_mutable_globals(sample)
     assert [(v.name, v.has_init) for v in vars_] == [
@@ -481,12 +483,16 @@ def test_state_regions_reset_data_and_bss_and_expose_pointer_spans(tmp_path) -> 
         ("s_Data", True),
         ("s_Bss", False),
         ("s_Pairs", True),
+        ("s_Block", False),
     ]
-    structs = {"Pair": ("struct", "int a; void* p;")}
+    structs = {
+        "Pair": ("struct", "int a; void* p;"),
+        "Block": ("struct", "int pad; Pair entries[2];"),
+    }
     image = "emi/battle/battle/15"
     lines, sc, pc = state_and_pointer_lines(image, "u0", vars_, structs)
-    assert sc == 4
-    assert pc == 2
+    assert sc == 5
+    assert pc == 3
     root = repo_layout().root
     w = world(root, ["exe/slus_004_22", image])
     (tmp_path / "native_slots.h").write_text(slots_header_text(), encoding="utf-8")
@@ -519,11 +525,14 @@ def test_state_regions_reset_data_and_bss_and_expose_pointer_spans(tmp_path) -> 
         "    }\n"
         "    assert(b15 >= 0);\n"
         "    assert(native_images[b15].state_chunk_count == 1);\n"
-        "    assert(native_images[b15].state_chunks[0].count == 4);\n"
+        "    assert(native_images[b15].state_chunks[0].count == 5);\n"
         "    assert(native_images[b15].pointer_chunk_count == 1);\n"
-        "    assert(native_images[b15].pointer_chunks[0].count == 2);\n"
+        "    assert(native_images[b15].pointer_chunks[0].count == 3);\n"
         "    assert(native_images[b15].pointer_chunks[0].spans[1].count == 3ul);\n"
         "    assert(native_images[b15].pointer_chunks[0].spans[1].field_offset > 0ul);\n"
+        "    assert(native_images[b15].pointer_chunks[0].spans[2].count == 2ul);\n"
+        "    assert(native_images[b15].pointer_chunks[0].spans[2].field_offset ==\n"
+        "           native_images[b15].pointer_chunks[0].spans[1].field_offset);\n"
         "    native_state_capture_init();\n"
         "    assert(check_unit_initial());\n"
         "    mutate_unit();\n"

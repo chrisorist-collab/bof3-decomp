@@ -562,7 +562,7 @@ queue_standard0:
 queue_update:
     g_SndSELastVoice     = g_SndSELayer0SPUVoice;
     g_SndSELastRetrigger = g_SndSERetrigger;
-queue_done:
+queue_done:;
 }
 
 /* Bank 0's SE reader: loads SE g_SndSERecord of the bank into layer 0. */
