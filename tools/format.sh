@@ -35,16 +35,25 @@ for entry in "clang-format:$clang_format" "ruff:$ruff" "dprint:$dprint"; do
 	}
 done
 
+jobs=2
+for limit in "${JOBS:-2}" "${HEAVY_JOBS:-2}"; do
+	[ "$limit" -ge 2 ] 2>/dev/null || jobs=1
+done
+
 # Data tables (D_*.c, data*.c, *_Data.c) keep the layout their generator writes.
 find src include -name '*.[ch]' ! -path 'include/platform/psx/psyq/*' ! -name 'D_*.c' ! -name 'data*.c' ! -name '*_Data.c' -print0 |
-	xargs -0 -P "$(nproc)" -n 200 "$clang_format" $mode
+	xargs -0 -P "$jobs" -n 200 "$clang_format" $mode
 "$ruff" format -q ${check:+--check} tools
 if [ -n "$check" ]; then
 	"$ruff" check -q tools
 	pyright=${PYRIGHT:-.venv/bin/pyright}
 	[ -x "$pyright" ] || pyright=$(command -v "${PYRIGHT:-pyright}" || true)
 	[ -n "$pyright" ] || { echo "format: no pyright; Pyright comes with tools/setup.sh --dev" >&2; exit 1; }
-	"$pyright" -p pyproject.toml >/dev/null || { "$pyright" -p pyproject.toml; exit 1; }
+	report=$("$pyright" -p pyproject.toml) || {
+		status=$?
+		printf '%s\n' "$report"
+		exit "$status"
+	}
 	sh_files=$(git ls-files 'tools/*.sh' 'bin/*')
 	if [ -n "$sh_files" ]; then
 		for f in $sh_files; do sh -n "$f" || exit 1; done

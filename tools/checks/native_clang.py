@@ -77,7 +77,15 @@ def main(argv: list[str]) -> int:
             return wrapper, proc.stderr.strip()
         return None
 
-    with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as pool:
+    workers = 2
+    for name in ("HEAVY_JOBS", "JOBS"):
+        try:
+            limit = int(os.environ.get(name) or 2)
+        except ValueError:
+            limit = 1
+        workers = min(workers, max(1, limit))
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         failures = [res for res in pool.map(check_one, units) if res]
 
     if failures:
