@@ -118,8 +118,7 @@ u16 D_801EC440[12] = {0x0022, 0x0023, 0x0029, 0x002a, 0x0024, 0x0025, 0x002b, 0x
 u8 s_EquipSlotCategories[8] = {0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x46, 0x5F};
 /* D_801EC460 */
 Callback g_MenuSkillsStepHandlers[10] = {Menu_StartCursorReset, Menu_SkillsOpenWait, Menu_SkillsChooseCommand, Menu_SkillOrderPickMember, func_801D78FC, func_801D7E4C, func_801D8188, Menu_UpdateSkillsSubStep, func_801D8BA0, Menu_UpdateStartSkillsListStep};
-s32        D_801EC488         = 44;
-static s32 s_gap_801EC48C[3]  = {45, 46, 38};
+s32        D_801EC488[SKILLS_COMMAND_COUNT] = {44, 45, 46, 38};
 /* D_801EC498 */
 Callback g_MenuSkillsSubStepHandlers[3] = {func_801D8390, func_801D8680, Menu_ReorderSkills};
 u8 D_801EC4A4[12] = {

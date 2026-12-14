@@ -4,6 +4,8 @@
 /* The scenario/scena03/00 overlay's local declarations. */
 #include "overlays/scenario/scenario.h"
 
+#define SCENE_GLYPH_BLIT_COUNT 4
+
 /* The line record Scene_RayDrawLine draws at +0x0C of the task row. */
 typedef struct Scena03Line {
     s16   radius;      /* +0x00 */
@@ -47,9 +49,7 @@ FAKE_ALIAS_DECL(s16 D_801492DA);
 /* D_801FCF30 */
 extern u8               g_SceneAfterimageSetup[];
 /* D_801FCF40 */
-extern s16              g_SceneGlyphBlitX;
-/* D_801FCF42 */
-extern s16              g_SceneGlyphBlitY;
+extern DVECTOR          g_SceneGlyphBlits[SCENE_GLYPH_BLIT_COUNT];
 /* D_801FCF5C */
 extern u8               g_SceneFadePairSetup[];
 /* D_801FCF70 */

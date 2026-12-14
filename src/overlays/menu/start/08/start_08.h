@@ -4,6 +4,9 @@
 #include "shared/etc.h"
 #include "platform/platform.h"
 
+/* The commands of the skills screen. */
+#define SKILLS_COMMAND_COUNT 4
+
 typedef s32 (*MenuAbilityCallback)(s32 caster_index, s32 target_index, s32 use_battle_record);
 typedef s32 (*MenuItemCallback)(s32 save_slot, s32 record_value);
 
@@ -874,7 +877,7 @@ void        Menu_GenePanelSlideOut(void);
 /* func_801EAF58 */
 void        Menu_GenePanelSlideLeft(void);
 extern u8   D_801EC3E0[]; /* 6-byte rows: entry count, then up to five entries */
-extern s32  D_801EC488;
+extern s32  D_801EC488[SKILLS_COMMAND_COUNT];
 extern u8   D_801EC4A4[];               /* 6-byte rows: entry count, then up to five entries */
 extern PartyChangeCell D_801EC548[][2]; /* by row, then side */
 extern SpriteRunPart   g_MenuCharacterFrameSprites[47];

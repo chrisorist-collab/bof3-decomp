@@ -91,8 +91,8 @@ Party_JoinNinaYoung = { addr = 0x801FCEDC, type = "func", source = "Adds Nina Yo
 Scene_RemoveNina = { addr = 0x801FCEFC, type = "func", source = "Removes character 1 (CHAR_ID_NINA_YOUNG) from the party through Party_MemberRemove, which clears the id from the walking and battle orders and shrinks g_Game.party_size, then restages every party palette through Party_LoadPalettes." }
 g_SceneEntityDispatch = { addr = 0x801FCF24, type = "Callback", size = 0xC, source = "scenario entity dispatch table" }
 g_SceneAfterimageSetup = { addr = 0x801FCF30, type = "u8", size = 0x10, source = "actor template bytes for spawning Wyndia afterimage clones" }
-g_SceneGlyphBlitX = { addr = 0x801FCF40, type = "s16", size = 0x2, source = "VRAM X coordinates for the four-step glyph blit" }
-g_SceneGlyphBlitY = { addr = 0x801FCF42, type = "s16", size = 0x2, source = "VRAM Y coordinates for the four-step glyph blit" }
+g_SceneGlyphBlits = { addr = 0x801FCF40, type = "DVECTOR", size = 0x10, source = "VRAM source points for the four-step glyph blit" }
+g_SceneGlyphBlitY = { addr = 0x801FCF42, type = "s16", size = 0x2, alias = true, field = "g_SceneGlyphBlits[0].vy", source = "VRAM Y coordinate of g_SceneGlyphBlits[0]." }
 g_SceneActorModeHandlers = { addr = 0x801FCF50, type = "Callback", size = 0xC, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
 g_SceneFadePairSetup = { addr = 0x801FCF5C, type = "u8", size = 0x14, source = "actor template bytes for the paired palette fade effect" }
 g_SceneBurstArmHandlers = { addr = 0x801FCF70, type = "Callback", size = 0x18, source = "mode handler table for one starburst arm quad" }

@@ -49,7 +49,7 @@ g_FairyOptionMessages = { addr = 0x801D4C10, type = "u16", size = 0x8, source = 
 g_FairyOptionLines = { addr = 0x801D4C18, type = "u8", size = 0x8, source = "By option list: the number of lines and the option list of the next choice, 0xFF for none." }
 g_FairyBlinkChannels = { addr = 0x801D4C20, type = "u8", size = 0x14, source = "The channel bar of the fairy box that blinks, by the type of the cell the job moves to." }
 g_FairyRoomIcons = { addr = 0x801D4C34, type = "u8", size = 0x10, source = "The icon each room type draws in the overview." }
-g_FairyCellFrames = { addr = 0x801D4C44, type = "CommuCellFrame", size = 0x6C, source = "The outline points of the cells of the overview." }
+g_FairyCellFrames = { addr = 0x801D4C44, type = "CommuCellFrame", size = 0x90, source = "The outline points of the twelve cells of the overview." }
 g_FairyIconCluts = { addr = 0x801D4CD4, type = "u8", size = 0xC, source = "The palette row each room icon draws with, by icon." }
 g_FairyPieces = { addr = 0x801D4CE0, type = "u8", size = 0x54, source = "The pieces the fairy screens draw: texture position, size and palette, six bytes each." }
 g_FairyMenuText = { addr = 0x801D4D34, type = "u8", size = 0xA0, source = "The eight-byte captions of the room type list, then of the option lists." }

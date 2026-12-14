@@ -7090,9 +7090,8 @@ MATCH void Fishing_RunSceneFrame(void) {
 MATCH void Fishing_SetDrawMode(s32 graphic, s32 layer) {
     s32 tpage;
 
-    tpage =
-        getTPage(g_FishingDrawModeDepth[(graphic & BYTE_MASK) << 2], g_FishingDrawModeBlend[(graphic & BYTE_MASK) << 2],
-                 g_FishingDrawModeX[(graphic & BYTE_MASK) << 2], g_FishingDrawModeY[(graphic & BYTE_MASK) << 2]);
+    tpage = getTPage(g_FishingDrawModes[graphic & BYTE_MASK].depth, g_FishingDrawModes[graphic & BYTE_MASK].blend,
+                     g_FishingDrawModes[graphic & BYTE_MASK].x, g_FishingDrawModes[graphic & BYTE_MASK].y);
 
     GFX_ADD_LAYER_DRAW_MODE((u8)layer, tpage);
 }

@@ -40,7 +40,7 @@ MATCH void Menu_SkillsChooseCommand(void) {
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
     g_UIPanelTasks[16].v.abilities.type                       = 0;
-    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = (&D_801EC488)[(s8)D_801ED648];
+    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = D_801EC488[(s8)D_801ED648];
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active            = 1;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx =
         g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vx + (s8)D_801ED648 * 0x30;

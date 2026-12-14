@@ -21,6 +21,7 @@ enum {
 
 /* The cell frames the cell outline draws. */
 #define COMMU_CELL_FRAME_COUNT 9
+#define COMMU_CELL_FRAME_TOTAL 12
 
 /* A cell frame's three screen points, each x then y. */
 typedef struct CommuCellFrame {
@@ -84,7 +85,7 @@ extern u8             D_801D4C30[];
 /* D_801D4C34 */
 extern u8             g_FairyRoomIcons[];
 /* D_801D4C44 */
-extern CommuCellFrame g_FairyCellFrames[COMMU_CELL_FRAME_COUNT];
+extern CommuCellFrame g_FairyCellFrames[COMMU_CELL_FRAME_TOTAL];
 /* D_801D4CD4 */
 extern u8             g_FairyIconCluts[];
 /* D_801D4CE0 */

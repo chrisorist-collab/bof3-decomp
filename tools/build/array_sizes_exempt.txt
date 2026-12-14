@@ -2521,10 +2521,6 @@ src/overlays/area/area030/04/area030_04.h:g_FishingCells
 src/overlays/area/area030/04/area030_04.h:g_FishingCountFormat
 src/overlays/area/area030/04/area030_04.h:g_FishingCueEndFlags
 src/overlays/area/area030/04/area030_04.h:g_FishingCueStepHandlers
-src/overlays/area/area030/04/area030_04.h:g_FishingDrawModeBlend
-src/overlays/area/area030/04/area030_04.h:g_FishingDrawModeDepth
-src/overlays/area/area030/04/area030_04.h:g_FishingDrawModeX
-src/overlays/area/area030/04/area030_04.h:g_FishingDrawModeY
 src/overlays/area/area030/04/area030_04.h:g_FishingEntryStepHandlers
 src/overlays/area/area030/04/area030_04.h:g_FishingEscapedHandlers
 src/overlays/area/area030/04/area030_04.h:g_FishingExitStepHandlers
@@ -2620,10 +2616,6 @@ src/overlays/area/area030/04/data.c:g_FishingCells
 src/overlays/area/area030/04/data.c:g_FishingCells
 src/overlays/area/area030/04/data.c:g_FishingCueEndFlags
 src/overlays/area/area030/04/data.c:g_FishingCueStepHandlers
-src/overlays/area/area030/04/data.c:g_FishingDrawModeBlend
-src/overlays/area/area030/04/data.c:g_FishingDrawModeDepth
-src/overlays/area/area030/04/data.c:g_FishingDrawModeX
-src/overlays/area/area030/04/data.c:g_FishingDrawModeY
 src/overlays/area/area030/04/data.c:g_FishingEntryStepHandlers
 src/overlays/area/area030/04/data.c:g_FishingEscapedHandlers
 src/overlays/area/area030/04/data.c:g_FishingExitStepHandlers
@@ -10751,7 +10743,6 @@ src/overlays/commu/commu01/07/overlay_data_1.c:D_801D0C10
 src/overlays/commu/commu01/07/overlay_data_1.c:g_FairyChannelColors
 src/overlays/commu/commu01/07/overlay_data_2.c:g_FairyListMessages
 src/overlays/commu/commu01/07/overlay_data_3.c:g_FairyBlinkChannels
-src/overlays/commu/commu01/07/overlay_data_3.c:g_FairyCellFrames
 src/overlays/commu/commu01/07/overlay_data_3.c:g_FairyIconCluts
 src/overlays/commu/commu01/07/overlay_data_3.c:g_FairyJobMessageIds
 src/overlays/commu/commu01/07/overlay_data_3.c:g_FairyJobSlots
@@ -10764,7 +10755,6 @@ src/overlays/commu/commu01/07/overlay_data_3.c:g_FairyOptionMessages
 src/overlays/commu/commu01/07/overlay_data_3.c:g_FairyOptionRows
 src/overlays/commu/commu01/07/overlay_data_3.c:g_FairyPieces
 src/overlays/commu/commu01/07/overlay_data_3.c:g_FairyRoomIcons
-src/overlays/commu/commu01/07/overlay_data_3.c:s_gap_801D4CB0
 src/overlays/commu/commu02/08/commu02_08.h:D_801D0C04
 src/overlays/commu/commu02/08/commu02_08.h:D_801D0C08
 src/overlays/commu/commu02/08/commu02_08.h:D_801D0C10
@@ -11837,7 +11827,6 @@ src/overlays/menu/start/08/new_game_characters.c:s_SortNormalItem
 src/overlays/menu/start/08/new_game_characters.c:s_SortPower
 src/overlays/menu/start/08/new_game_characters.c:s_SortTitle
 src/overlays/menu/start/08/new_game_characters.c:s_SortType
-src/overlays/menu/start/08/new_game_characters.c:s_gap_801EC48C
 src/overlays/menu/start/08/new_game_characters.c:s_gap_801EC588
 src/overlays/menu/start/08/new_game_characters.c:s_gap_801ECD04
 src/overlays/menu/start/08/new_game_characters.c:s_gap_801ED624
@@ -12188,7 +12177,6 @@ src/overlays/scenario/scena03/00/overlay_data_1.c:g_SceneEmitterHandlers
 src/overlays/scenario/scena03/00/overlay_data_1.c:g_SceneEntityDispatch
 src/overlays/scenario/scena03/00/overlay_data_1.c:g_SceneFadePairSetup
 src/overlays/scenario/scena03/00/overlay_data_1.c:g_SceneRayHandlers
-src/overlays/scenario/scena03/00/overlay_data_1.c:s_gap_801FCF44
 src/overlays/scenario/scena03/00/overlay_data_2.c:g_SceneActorDispatch
 src/overlays/scenario/scena03/00/overlay_data_2.c:g_SceneFastTremorSteps
 src/overlays/scenario/scena03/00/overlay_data_2.c:g_SceneSlowTremorSteps
