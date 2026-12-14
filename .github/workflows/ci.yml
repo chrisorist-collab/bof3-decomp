@@ -3,12 +3,10 @@ name: ci
 # Disc-free checks: `tools/pre_push.sh` without `check` (format, headers, tree, addresses, type loss, quality and tool tests). The byte-exact `check` runs locally.
 
 on:
-  push:
-    branches: [main]
   pull_request:
-  schedule:
-    - cron: "17 4 * * *"
+    types: [labeled]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -19,6 +17,7 @@ concurrency:
 
 jobs:
   disc-free:
+    if: ${{ github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci') || contains(github.event.pull_request.labels.*.name, 'full-ci') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

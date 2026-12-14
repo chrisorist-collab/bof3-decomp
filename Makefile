@@ -81,7 +81,7 @@ native: need-cmake $(BLD)/build.ninja ## Build the optional native (host C) prog
 	$(COMPILE) --target native-report
 
 test: need-cmake $(BLD)/build.ninja ## Run the tool tests (pytest, from setup --dev).
-	$(CTEST) --test-dir $(BLD) --output-on-failure
+	$(CTEST) --test-dir $(BLD) --output-on-failure -j $(JOBS)
 
 format: ## Format C, Python, TOML and Markdown; CHECK=1 only verifies.
 	tools/format.sh $(if $(filter 1,$(CHECK)),--check)

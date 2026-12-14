@@ -2,7 +2,8 @@ name: Pull request
 
 on:
   pull_request:
-    types: [opened, edited, reopened, synchronize]
+    types: [labeled]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -13,7 +14,7 @@ concurrency:
 
 jobs:
   check:
-    if: github.event.pull_request.user.type != 'Bot'
+    if: ${{ github.event_name != 'pull_request' || (github.event.pull_request.user.type != 'Bot' && (contains(github.event.pull_request.labels.*.name, 'ci') || contains(github.event.pull_request.labels.*.name, 'full-ci'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

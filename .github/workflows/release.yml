@@ -76,8 +76,11 @@ jobs:
           if-no-files-found: error
           retention-days: ${{ steps.meta.outputs.stage_draft == 'true' && 30 || 7 }}
 
+  ci:
+    uses: ./.github/workflows/ci.yml
+
   draft-release:
-    needs: verify-and-package
+    needs: [verify-and-package, ci]
     if: needs.verify-and-package.outputs.stage_draft == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
