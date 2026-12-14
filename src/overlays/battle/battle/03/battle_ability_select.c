@@ -106,6 +106,22 @@ MATCH void Battle_TurnAbilityLoad(void) {
         type                     = Battle_PickTarget();
         type_index               = type;
         g_Battle.target_selector = type;
+        PORT(if (type_index == GAME_NONE) {
+            Battle_ClearSlotPending(g_Battle.active_battler);
+            Battle_CancelTurn(g_Battle.active_battler);
+            g_BattleActiveActor->header.mode = BATTLER_IS_PLAYER(g_Battle.active_battler) ? 2 : 1;
+            g_BattleActiveActor->header.step = 0;
+            g_Battle.phase.mode              = BATTLE_MODE_TURNS;
+            g_Battle.phase.step              = 0;
+            g_Battle.phase.sub_step          = 0;
+            g_Battle.ui_step                 = 0;
+            return;
+        })
+        PORT(if (type_index >= 11) {
+            Battle_LoadSelectionEffect((LOBU(g_Battle.action_id)));
+            g_Battle.ui_step += 1;
+            return;
+        })
         if (type_index < 3) {
             work                    = &g_Game.members[type_index];
             g_Battle.selected_actor = work;
