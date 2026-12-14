@@ -123,8 +123,7 @@ MATCH void Menu_FormationOpen(void) {
     if (TIMER_EXPIRED(*timer)) {
         i = 0;
         while (i < Party_CountOrder(PARTY_ORDER_FIELD)) {
-            /* FAKE: retail indexes g_UIPanelTasks by byte stride instead of array subscript. */
-            ((MenuPanelTask*)((u8*)g_UIPanelTasks + (((i + 4) * (sizeof(MenuPanelTask) >> 2)) << 2)))->v.member.row = 1;
+            g_UIPanelTasks[i + 4].v.member.row = 1;
             i++;
         }
         timer = &g_MenuStep.state;
@@ -295,8 +294,7 @@ MATCH void Menu_FormationClose(void) {
     if (TIMER_EXPIRED(*timer)) {
         i = 0;
         while (i < Party_CountOrder(PARTY_ORDER_FIELD)) {
-            /* FAKE: retail indexes g_UIPanelTasks by byte stride instead of array subscript. */
-            ((MenuPanelTask*)((u8*)g_UIPanelTasks + (((i + 4) * (sizeof(MenuPanelTask) >> 2)) << 2)))->v.member.row = 0;
+            g_UIPanelTasks[i + 4].v.member.row = 0;
             i++;
         }
         timer = &g_MenuStep.sub_step;

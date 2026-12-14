@@ -4363,8 +4363,6 @@ src/overlays/area/area075/13/area075_13.h:D_801F5890
 src/overlays/area/area075/13/area075_13.h:D_801F5890
 src/overlays/area/area075/13/area075_13.h:D_801F58A0
 src/overlays/area/area075/13/area075_13.h:D_801F58A0
-src/overlays/area/area075/13/area075_13.h:D_801F58CE
-src/overlays/area/area075/13/area075_13.h:g_Area075OpponentGauge
 src/overlays/area/area075/13/area075_13.h:g_AreaContestDistanceFormat
 src/overlays/area/area075/13/area075_13.h:g_AreaModeHandlers
 src/overlays/area/area075/13/area075_13.h:g_AreaSubStepHandlers

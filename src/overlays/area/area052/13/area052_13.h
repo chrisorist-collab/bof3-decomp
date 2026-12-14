@@ -8,12 +8,16 @@
 #include "platform/platform.h"
 
 /* The work-window byte offset and row stride this overlay scans. */
-#define SCRATCH_ROW_OFFSET 0x15
-#define SCRATCH_ROW_STRIDE 0x18
+#define SCRATCH_ROW_OFFSET      0x15
+#define SCRATCH_ROW_STRIDE      0x18
+
+#define AREA052_DEF_ROW_COUNT   2
+/* Retail writes -1 as a signed byte to setup[1] (addiu -1 + sb). */
+#define AREA052_SETUP_FLAG(row) (((s8*)(row).setup)[1])
 
 /* D_801F44B8 */
 extern Callback   g_AreaModeHandlers[];
-extern AreaDefRow g_AreaDefRows[2];
+extern AreaDefRow g_AreaDefRows[AREA052_DEF_ROW_COUNT];
 
 /* One of the sixteen effect rows at the area work window: a rising, fading
  * textured quad. */

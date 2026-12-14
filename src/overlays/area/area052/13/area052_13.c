@@ -421,7 +421,7 @@ MATCH void func_801F3F34(void) {
         case 2:
             if (--g_SaveData.scene_event_timer == 0) {
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 0x24);
-                ((s8*)g_AreaDefRows[0].setup)[1] = -1;
+                AREA052_SETUP_FLAG(g_AreaDefRows[0]) = -1;
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;
@@ -458,7 +458,7 @@ MATCH void func_801F3F34(void) {
         case 22:
             if (--g_SaveData.scene_event_timer == 0) {
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 0x26);
-                ((s8*)g_AreaDefRows[0].setup)[1] = -1;
+                AREA052_SETUP_FLAG(g_AreaDefRows[0]) = -1;
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;
@@ -482,7 +482,7 @@ MATCH void func_801F3F34(void) {
         case 42:
             if (--g_SaveData.scene_event_timer == 0) {
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 0x25);
-                ((s8*)g_AreaDefRows[0].setup)[1] = -1;
+                AREA052_SETUP_FLAG(g_AreaDefRows[0]) = -1;
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;
