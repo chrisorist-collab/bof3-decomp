@@ -6,7 +6,7 @@
 
 /* func_801EFD50 */
 MATCH void BMagic_LavaburstSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), mode, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicLavaburstSlotModeHandlers, mode, g_Self);
 }
 
 /* BMagic_LavaburstRecordRun */

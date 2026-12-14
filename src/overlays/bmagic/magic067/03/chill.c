@@ -335,7 +335,7 @@ MATCH static void BMagic_ChillFlashDraw(void) {
 
 /* func_801F02A0 */
 MATCH static void BMagic_ChillShardUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 12, step, g_Self);
+    SYS_DISPATCH_TASK(s_BMagicChillFlashStepHandlers + 4, step, g_Self);
 }
 
 /* Shared code, placed here for link order. */

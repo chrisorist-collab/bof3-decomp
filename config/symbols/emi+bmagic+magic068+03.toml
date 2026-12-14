@@ -17,7 +17,7 @@ BMagic_ForetellShow = { addr = 0x801EF4A8, type = "func", source = "Foretell eff
 BMagic_ForetellEnd = { addr = 0x801EF4EC, type = "func", source = "When no tile is left raises the effect-playing state and clears the effect in magic068 (Foretell)." }
 BMagic_ForetellDrawTiles = { addr = 0x801EF55C, type = "func", source = "Foretell effect routine: draw tiles. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DispatchEffectMode = { addr = 0x801EF73C, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the effect handlers of magic068." }
-BMagic_ForetellOrbUpdate = { addr = 0x801EF780, type = "func", source = "dispatches g_BMagicEffectModeHandlers+1 by header.step" }
+BMagic_ForetellOrbUpdate = { addr = 0x801EF780, type = "func", source = "dispatches g_BMagicForetellOrbStepHandlers by header.step" }
 BMagic_ForetellOrbStart = { addr = 0x801EF7C4, type = "func", source = "Foretell effect routine: orb start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_ForetellOrbGrow = { addr = 0x801EF884, type = "func", source = "Draws the orb in the actor matrix and advances when the counter ends in magic068 (Foretell)." }
 BMagic_ForetellOrbCount = { addr = 0x801EF908, type = "func", source = "Foretell effect routine: orb count. Role read from the body, with the port's routine at the same address as evidence." }
@@ -27,3 +27,4 @@ Effect_SetActorMatrix = { addr = 0x801EFBE8, type = "func", source = "Sets the a
 g_BMagicForetellBiases = { addr = 0x801EFC98, type = "s8", size = 0xC, source = "Foretell score adjustments and two trailing zero bytes before the coordinate table." }
 g_BMagicForetellCountBias = { addr = 0x801EFC9F, type = "s8", size = 0x1, alias = true, field = "g_BMagicForetellBiases[7]", source = "Equal numbers of standing party members and enemies select index 7." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFCC8, type = "Callback", size = 0x4, source = "Handlers of magic068 (Foretell), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+g_BMagicForetellOrbStepHandlers = { addr = 0x801EFCCC, type = "Callback", size = 0x10, source = "Callback table selected by BMagic_ForetellOrbUpdate." }

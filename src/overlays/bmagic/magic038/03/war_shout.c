@@ -103,7 +103,7 @@ MATCH static void BMagic_WarShoutRally(void) {
 
 /* func_801EF114 */
 MATCH void BMagic_WarShoutMoteUpdate(void) {
-    BMAGIC_DISPATCH_SCRIPT_GRID(g_BMagicWarShoutMoteHandlers + 1);
+    BMAGIC_DISPATCH_SCRIPT_GRID(g_BMagicWarShoutMoteStepHandlers);
 }
 
 /* func_801EF1AC */
@@ -233,7 +233,7 @@ MATCH void BMagic_WarShoutMoteFade(void) {
 
 /* func_801EF8B8 */
 MATCH void BMagic_WarShoutSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 11), step, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicWarShoutSlotStepHandlers, step, g_Self);
 }
 
 #include "overlays/bmagic/shared/Effect_QueueEntry.inc.c"

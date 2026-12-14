@@ -20,7 +20,7 @@ BMagic_SuddenDeathTargetWait = { addr = 0x801EF110, type = "func", source = "Cou
 BMagic_SuddenDeathTargetEnd = { addr = 0x801EF190, type = "func", source = "Resets the Sudden Death target effect once all its motes finish." }
 BMagic_SuddenDeathBurstSpawn = { addr = 0x801EF1C8, type = "func", source = "Spawns 92 orbiting burst motes around the Sudden Death target and plays sounds." }
 Effect_EndOnZeroTick = { addr = 0x801EF2E4, type = "func", source = "When the effect ticker (byte 0x0B) is zero marks the targets of the side mask in byte 0x04, lowers the active battler's ticker and clears the effect in magic063 (SuddenDeath)." }
-BMagic_SuddenDeathSlotUpdate = { addr = 0x801EF340, type = "func", source = "Runs the handler that byte 0x01 of g_BMagicOrbit selects from g_BMagicEffectModeHandlers, starting at entry 1." }
+BMagic_SuddenDeathSlotUpdate = { addr = 0x801EF340, type = "func", source = "Runs the handler that byte 0x01 of g_BMagicOrbit selects from g_BMagicSuddenDeathSlotModeHandlers." }
 BMagic_SuddenDeathBurstUpdate = { addr = 0x801EF384, type = "func", source = "Dispatches Sudden Death burst steps and draws the orbiting mote." }
 Effect_StartOrbit = { addr = 0x801EF40C, type = "func", source = "Starts the next cycle of the orbiting effect of magic063: picks its angle, radius and random timers." }
 BMagic_SuddenDeathBurstClose = { addr = 0x801EF5CC, type = "func", source = "SuddenDeath effect routine: burst close. Role read from the body, with the port's routine at the same address as evidence." }
@@ -37,6 +37,7 @@ BMagic_SuddenDeathOrbitFade = { addr = 0x801F0220, type = "func", source = "Sudd
 BMagic_SuddenDeathMoteAlloc = { addr = 0x801F0354, type = "func", source = "SuddenDeath effect routine: mote alloc. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SuddenDeathOrbitClear = { addr = 0x801F03B0, type = "func", source = "Clears the active Sudden Death orbit slot header and scratch bytes." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0400, type = "Callback", size = 0x4, source = "Handlers of magic063 (SuddenDeath), run by header.mode (byte 0x01)." }
+g_BMagicSuddenDeathSlotModeHandlers = { addr = 0x801F0404, type = "Callback", size = 0x8, source = "Callback table selected by BMagic_SuddenDeathSlotUpdate." }
 g_BMagicSuddenDeathBurstStepHandlers = { addr = 0x801F040C, type = "Callback", size = 0x10, source = "Step handlers for Sudden Death burst motes." }
 g_BMagicSuddenDeathWedgeInner = { addr = 0x801F041C, type = "s16", size = 0x8, source = "Inner radii for the four Sudden Death sparkle wedges." }
 g_BMagicSuddenDeathWedgeOuter = { addr = 0x801F0424, type = "s16", size = 0x8, source = "Outer radii for the four Sudden Death sparkle wedges." }

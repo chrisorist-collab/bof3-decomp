@@ -20,8 +20,10 @@ BMagic_WarShoutMoteRise = { addr = 0x801EF3BC, type = "func", source = "WarShout
 BMagic_WarShoutMoteCircle = { addr = 0x801EF590, type = "func", source = "WarShout effect routine: mote circle. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WarShoutMoteFade = { addr = 0x801EF710, type = "func", source = "WarShout effect routine: mote fade. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_TickDownAndClear = { addr = 0x801EF884, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and clears the effect in magic038 (War Shout)." }
-BMagic_WarShoutSlotUpdate = { addr = 0x801EF8B8, type = "func", source = "dispatches g_BMagicEffectModeHandlers+11 by header.step" }
+BMagic_WarShoutSlotUpdate = { addr = 0x801EF8B8, type = "func", source = "dispatches g_BMagicWarShoutSlotStepHandlers by header.step" }
 Effect_QueueEntry = { addr = 0x801EF8FC, type = "func", source = "Writes a battle queue entry from bytes 0x04 and 0x03 (func_800AEEC8), sets the effect ticker (byte 0x0B) to 1 and advances header.step (byte 0x02) in magic038 (War Shout)." }
 Effect_TickOnZeroTick = { addr = 0x801EF954, type = "func", source = "When the effect ticker (byte 0x0B) is zero lowers the ticker of g_BattleEffectBattler and clears the effect in magic038 (War Shout)." }
 g_BMagicEffectModeHandlers = { addr = 0x801EF9A4, type = "Callback", size = 0x4, source = "Handlers of magic038 (War Shout), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
 g_BMagicWarShoutMoteHandlers = { addr = 0x801EF9A8, type = "Callback", size = 0x4, source = "table BMagic_WarShoutMoteUpdate dispatches by its mode, step or sub-step index" }
+g_BMagicWarShoutMoteStepHandlers = { addr = 0x801EF9AC, type = "Callback", size = 0x14, source = "Callback table selected by BMagic_WarShoutMoteUpdate." }
+g_BMagicWarShoutSlotStepHandlers = { addr = 0x801EF9D0, type = "Callback", size = 0x8, source = "Callback table selected by BMagic_WarShoutSlotUpdate." }

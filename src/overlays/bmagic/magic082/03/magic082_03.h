@@ -49,4 +49,8 @@ void BMagic_SteroidsSpikeBounce(void);
 void BMagic_BuffSpikeSpin(void);
 void BMagic_BuffSpikeOrbit(void);
 
+#define BMAGIC_STEROIDS_SPIKE_STEP_COUNT 6
+/* D_801F0D28 */
+extern Callback g_BMagicSteroidsSpikeStepHandlers[BMAGIC_STEROIDS_SPIKE_STEP_COUNT];
+
 #endif

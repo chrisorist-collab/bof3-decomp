@@ -20,4 +20,8 @@ void BMagic_FrostBreathMoteFly(void);
 void BMagic_FrostBreathMoteFade(void);
 void Effect_ClearEffect(void);
 
+#define BMAGIC_FROST_BREATH_SLOT_STEP_COUNT 4
+/* D_801EFD5C */
+extern Callback g_BMagicFrostBreathSlotStepHandlers[BMAGIC_FROST_BREATH_SLOT_STEP_COUNT];
+
 #endif

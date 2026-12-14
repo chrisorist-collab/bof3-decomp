@@ -53,4 +53,8 @@ void BMagic_VitalizeEffectClear(void);
 void BMagic_VitalizeRunStep(void);
 void BMagic_VitalizeSparkleUpdate(void);
 
+#define BMAGIC_VITALIZE_SLOT_MODE_COUNT 1
+/* D_801F066C */
+extern Callback g_BMagicVitalizeSlotModeHandlers[BMAGIC_VITALIZE_SLOT_MODE_COUNT];
+
 #endif

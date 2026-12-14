@@ -50,4 +50,8 @@ void Effect_EndOnZeroTick(void);
 void BMagic_SuddenDeathBurstUpdate(void);
 void BMagic_SuddenDeathOrbitUpdate(void);
 
+#define BMAGIC_SUDDEN_DEATH_SLOT_MODE_COUNT 2
+/* D_801F0404 */
+extern Callback g_BMagicSuddenDeathSlotModeHandlers[BMAGIC_SUDDEN_DEATH_SLOT_MODE_COUNT];
+
 #endif

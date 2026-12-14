@@ -21,7 +21,7 @@ BMagic_TsunamiWaveShrink = { addr = 0x801EF0A4, type = "func", source = "Tsunami
 BMagic_TsunamiWaveEnd = { addr = 0x801EF108, type = "func", source = "Tsunami effect routine: wave end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TsunamiWaveDraw = { addr = 0x801EF158, type = "func", source = "Tsunami effect routine: wave draw. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_SetActorMatrix = { addr = 0x801EF784, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic066 (Tsunami)." }
-BMagic_TsunamiRingsUpdate = { addr = 0x801EF834, type = "func", source = "dispatches g_BMagicEffectModeHandlers+7 by header.step" }
+BMagic_TsunamiRingsUpdate = { addr = 0x801EF834, type = "func", source = "dispatches g_BMagicTsunamiRingsStepHandlers by header.step" }
 BMagic_TsunamiRingsStart = { addr = 0x801EF878, type = "func", source = "Clears the four ring stages and advances the step in magic066 (Tsunami)." }
 BMagic_TsunamiRingsGrow = { addr = 0x801EF8C8, type = "func", source = "Tsunami effect routine: rings grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TsunamiRingsEnd = { addr = 0x801EF930, type = "func", source = "Tsunami effect routine: rings end. Role read from the body, with the port's routine at the same address as evidence." }
@@ -30,3 +30,4 @@ BMagic_TsunamiRingDrawQuads = { addr = 0x801EFCC8, type = "func", source = "Tsun
 BMagic_TsunamiRingSetMatrix = { addr = 0x801EFFB0, type = "func", source = "Pushes the ring's rotation and position as the GTE matrix in magic066 (Tsunami)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0064, type = "Callback", size = 0x8, source = "Handlers of magic066 (Tsunami), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
 s_BMagicTsunamiWaveStepHandlers = { addr = 0x801F006C, type = "Callback", size = 0x14, source = "table BMagic_TsunamiWaveUpdate dispatches by its mode, step or sub-step index" }
+g_BMagicTsunamiRingsStepHandlers = { addr = 0x801F0080, type = "Callback", size = 0xC, source = "Callback table selected by BMagic_TsunamiRingsUpdate." }

@@ -42,4 +42,8 @@ void BMagic_IdentifyFadeStart(void);
 void BMagic_IdentifyFadeUp(void);
 void BMagic_IdentifyFadeDown(void);
 
+#define BMAGIC_IDENTIFY_FADE_STEP_COUNT 3
+/* D_801F0BDC */
+extern Callback g_BMagicIdentifyFadeStepHandlers[BMAGIC_IDENTIFY_FADE_STEP_COUNT];
+
 #endif

@@ -217,7 +217,7 @@ MATCH static void BMagic_KyrieDrawOrb(void) {
 
 /* func_801EF880 */
 MATCH static void BMagic_KyrieSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 11), mode, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicKyrieSlotModeHandlers, mode, g_Self);
 }
 
 /* func_801EF8C4 */

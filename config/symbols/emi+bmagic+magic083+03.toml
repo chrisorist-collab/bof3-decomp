@@ -43,4 +43,6 @@ g_BMagicShieldDiscTints = { addr = 0x801F0ED4, type = "RGBU8", size = 0xC, sourc
 g_BMagicShieldRingTints = { addr = 0x801F0EE0, type = "RGBU8", size = 0xC, source = "One RGB row per variant, scaled by the battler effect timer, for the ring." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0EEC, type = "Callback", size = 0x4, source = "Handlers of magic083 (Shield), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
 s_BMagicShieldBattlerStepHandlers = { addr = 0x801F0EF0, type = "Callback", size = 0x14, source = "The steps of a battler effect, run by header.step from BMagic_ShieldBattlerUpdate." }
+g_BMagicShieldGemModeHandlers = { addr = 0x801F0F04, type = "Callback", size = 0x4, source = "Callback table selected by BMagic_ShieldGemDispatch." }
+g_BMagicShieldGemStepHandlers = { addr = 0x801F0F08, type = "Callback", size = 0x14, source = "Callback table selected by BMagic_ShieldGemUpdate." }
 g_BMagicShieldGems = { addr = 0x801F0F1C, type = "BattleEffect", size = 0xB40, source = "The pool of 24 gems BMagic_AllocEffect claims." }

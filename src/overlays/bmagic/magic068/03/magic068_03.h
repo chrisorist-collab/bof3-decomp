@@ -31,4 +31,8 @@ void BMagic_ForetellOrbGrow(void);
 void BMagic_ForetellOrbCount(void);
 void BMagic_ForetellOrbEnd(void);
 
+#define BMAGIC_FORETELL_ORB_STEP_COUNT 4
+/* D_801EFCCC */
+extern Callback g_BMagicForetellOrbStepHandlers[BMAGIC_FORETELL_ORB_STEP_COUNT];
+
 #endif

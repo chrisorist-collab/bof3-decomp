@@ -1060,7 +1060,6 @@
     [2149513104,"D_801EF790"],
     [2149513108,"D_801EF794"],
     [2149513392,"D_801EF8B0"],
-    [2149513644,"D_801EF9AC"],
     [2149513664,"D_801EF9C0"],
     [2149513680,"D_801EF9D0"],
     [2149513716,"D_801EF9F4"],
@@ -1075,7 +1074,6 @@
     [2149514444,"D_801EFCCC"],
     [2149514532,"D_801EFD24"],
     [2149514556,"D_801EFD3C"],
-    [2149514588,"D_801EFD5C"],
     [2149514604,"D_801EFD6C"],
     [2149514612,"D_801EFD74"],
     [2149514772,"D_801EFE14"],
@@ -1087,27 +1085,20 @@
     [2149515264,"D_801F0000"],
     [2149515284,"D_801F0014"],
     [2149515356,"D_801F005C"],
-    [2149515380,"D_801F0074"],
-    [2149515392,"D_801F0080"],
     [2149515404,"D_801F008C"],
     [2149515424,"D_801F00A0"],
     [2149515440,"D_801F00B0"],
-    [2149516292,"D_801F0404"],
     [2149516316,"D_801F041C"],
     [2149516324,"D_801F0424"],
     [2149516376,"D_801F0458"],
     [2149516380,"D_801F045C"],
     [2149516400,"D_801F0470"],
     [2149516432,"D_801F0490"],
-    [2149516556,"D_801F050C"],
-    [2149516576,"D_801F0520"],
     [2149516592,"D_801F0530"],
     [2149516616,"D_801F0548"],
     [2149516620,"D_801F054C"],
     [2149516624,"D_801F0550"],
-    [2149516632,"D_801F0558"],
     [2149516636,"D_801F055C"],
-    [2149516648,"D_801F0568"],
     [2149516664,"D_801F0578"],
     [2149516708,"D_801F05A4"],
     [2149516844,"D_801F062C"],
@@ -1115,10 +1106,8 @@
     [2149516892,"D_801F065C"],
     [2149516896,"D_801F0660"],
     [2149516900,"D_801F0664"],
-    [2149516908,"D_801F066C"],
     [2149516912,"D_801F0670"],
     [2149518084,"D_801F0B04"],
-    [2149518300,"D_801F0BDC"],
     [2149518485,"D_801F0C95"],
     [2149518492,"D_801F0C9C"],
     [2149518524,"D_801F0CBC"],
@@ -1127,12 +1116,9 @@
     [2149518536,"D_801F0CC8"],
     [2149518540,"D_801F0CCC"],
     [2149518560,"D_801F0CE0"],
-    [2149518632,"D_801F0D28"],
     [2149518796,"D_801F0DCC"],
     [2149519052,"D_801F0ECC"],
     [2149519060,"D_801F0ED4"],
-    [2149519108,"D_801F0F04"],
-    [2149519112,"D_801F0F08"],
     [2149519120,"D_801F0F10"],
     [2149519128,"D_801F0F18"],
     [2149519168,"D_801F0F40"],
@@ -6029,7 +6015,9 @@
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
         [2149513636,"g_BMagicEffectModeHandlers",4],
-        [2149513640,"g_BMagicWarShoutMoteHandlers",4]
+        [2149513640,"g_BMagicWarShoutMoteHandlers",4],
+        [2149513644,"g_BMagicWarShoutMoteStepHandlers",20],
+        [2149513680,"g_BMagicWarShoutSlotStepHandlers",8]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC038.EMI#3",
       "funcs":[
@@ -6591,6 +6579,7 @@
         [2149516616,"g_BMagicLavaburstSlotDelays",8],
         [2149516624,"g_BMagicEffectModeHandlers",4],
         [2149516628,"g_BMagicLavaburstChildStepHandlers",20],
+        [2149516648,"g_BMagicLavaburstSlotModeHandlers",4],
         [2149516652,"g_BMagicLavaburstSparkStepHandlers",12]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC053.EMI#3",
@@ -6995,7 +6984,8 @@
         [2149518232,"g_BMagicIdentifyResistanceCells",24],
         [2149518256,"g_BMagicEffectModeHandlers",12],
         [2149518268,"s_BMagicIdentifyDimStepHandlers",16],
-        [2149518284,"s_BMagicIdentifySquareStepHandlers",16]
+        [2149518284,"s_BMagicIdentifySquareStepHandlers",16],
+        [2149518300,"g_BMagicIdentifyFadeStepHandlers",12]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC060.EMI#0",
       "funcs":[
@@ -7140,6 +7130,7 @@
         [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicSuddenDeathStepHandlers",20],
         [2149516288,"g_BMagicEffectModeHandlers",4],
+        [2149516292,"g_BMagicSuddenDeathSlotModeHandlers",8],
         [2149516300,"g_BMagicSuddenDeathBurstStepHandlers",16],
         [2149516316,"g_BMagicSuddenDeathWedgeInner",8],
         [2149516324,"g_BMagicSuddenDeathWedgeOuter",8],
@@ -7341,7 +7332,8 @@
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
         [2149515364,"g_BMagicEffectModeHandlers",8],
-        [2149515372,"s_BMagicTsunamiWaveStepHandlers",20]
+        [2149515372,"s_BMagicTsunamiWaveStepHandlers",20],
+        [2149515392,"g_BMagicTsunamiRingsStepHandlers",12]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC066.EMI#3",
       "funcs":[
@@ -7452,7 +7444,8 @@
         [2149510148,"g_BMagicOverlayModeHandlers",20],
         [2149514392,"g_BMagicForetellBiases",12],
         [2149514399,"g_BMagicForetellCountBias",1],
-        [2149514440,"g_BMagicEffectModeHandlers",4]
+        [2149514440,"g_BMagicEffectModeHandlers",4],
+        [2149514444,"g_BMagicForetellOrbStepHandlers",16]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC068.EMI#3",
       "funcs":[
@@ -7739,6 +7732,7 @@
         [2149510148,"g_BMagicVitalizeRunStepHandlers",24],
         [2149510172,"s_BMagicVitalizeSparkleStepHandlers",12],
         [2149516904,"g_BMagicEffectModeHandlers",4],
+        [2149516908,"g_BMagicVitalizeSlotModeHandlers",4],
         [2149523952,"D_801F21F0",4]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC073.EMI#3",
@@ -7798,6 +7792,7 @@
         [2149510148,"g_BMagicVigorRunStepHandlers",24],
         [2149510172,"s_BMagicVigorSparkleStepHandlers",12],
         [2149516628,"g_BMagicEffectModeHandlers",4],
+        [2149516632,"g_BMagicVigorSlotModeHandlers",4],
         [2149523676,"D_801F20DC",4]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC074.EMI#3",
@@ -8160,7 +8155,8 @@
         [2149518588,"g_BMagicSteroidsRingColors",12],
         [2149518600,"g_BMagicSteroidsGlowColors",12],
         [2149518612,"g_BMagicEffectModeHandlers",8],
-        [2149518620,"s_BMagicSteroidsRingStepHandlers",12]
+        [2149518620,"s_BMagicSteroidsRingStepHandlers",12],
+        [2149518632,"g_BMagicSteroidsSpikeStepHandlers",24]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC082.EMI#3",
       "funcs":[
@@ -8232,6 +8228,8 @@
         [2149519072,"g_BMagicShieldRingTints",12],
         [2149519084,"g_BMagicEffectModeHandlers",4],
         [2149519088,"s_BMagicShieldBattlerStepHandlers",20],
+        [2149519108,"g_BMagicShieldGemModeHandlers",4],
+        [2149519112,"g_BMagicShieldGemStepHandlers",20],
         [2149519132,"g_BMagicShieldGems",2880]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC083.EMI#3",
@@ -8352,6 +8350,8 @@
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",4],
         [2149516552,"g_BMagicEffectModeHandlers",4],
+        [2149516556,"g_BMagicSilenceChildStepHandlers",20],
+        [2149516576,"g_BMagicSilenceSlotModeHandlers",16],
         [2149516592,"s_BMagicSilenceOrbitStepHandlers",16],
         [2149516608,"s_BMagicSilenceRiseStepHandlers",8],
         [2149516616,"g_BMagicSilenceRadiusScales",4]
@@ -9157,6 +9157,7 @@
         [2149515336,"g_BMagicEffectModeHandlers",4],
         [2149515340,"g_BMagicKyrieWaveEdges",16],
         [2149515342,"g_BMagicKyrieWaveOffsets",14],
+        [2149515380,"g_BMagicKyrieSlotModeHandlers",4],
         [2149515384,"s_BMagicKyrieMoteStepHandlers",8],
         [2149515392,"g_BMagicKyrieSpriteSizes",32]
       ],
@@ -9932,7 +9933,8 @@
       "data":[
         [2149496032,"g_BattleEffectBattler",4],
         [2149510144,"g_BMagicModule",4],
-        [2149514580,"g_BMagicEffectModeHandlers",8]
+        [2149514580,"g_BMagicEffectModeHandlers",8],
+        [2149514588,"g_BMagicFrostBreathSlotStepHandlers",16]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC123.EMI#3",
       "funcs":[

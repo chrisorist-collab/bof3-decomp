@@ -231,7 +231,7 @@ MATCH static void BMagic_CoronaRayDraw(void) {
 
 /* func_801EFC58 */
 MATCH static void BMagic_CoronaFlashUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), step, g_Self);
+    SYS_DISPATCH_TASK((s_BMagicCoronaRayStepHandlers + 4), step, g_Self);
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_CoronaFlashDraw();
     }

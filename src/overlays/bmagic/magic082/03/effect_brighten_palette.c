@@ -218,7 +218,7 @@ MATCH static void BMagic_SteroidsRingDrawBand(void) {
 
 /* func_801EFD30 */
 MATCH static void BMagic_SteroidsSpikeUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), step, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicSteroidsSpikeStepHandlers, step, g_Self);
 }
 
 /* Shared code, placed here for link order. */

@@ -182,7 +182,7 @@ MATCH static void BMagic_CelerityAuraDrawRing(void) {
 
 /* func_801EFBBC */
 MATCH static void BMagic_CeleritySpikeUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), step, g_Self);
+    SYS_DISPATCH_TASK((s_BMagicCelerityAuraStepHandlers + 3), step, g_Self);
 }
 
 /* Shared code, placed here for link order. */

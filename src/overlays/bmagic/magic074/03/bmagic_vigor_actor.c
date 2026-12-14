@@ -38,7 +38,7 @@ static void Effect_SparkleDrawWedges(u16 angle, u16 radius);
 
 /* func_801EF710 */
 MATCH void BMagic_VigorSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), mode, D_801F20DC);
+    SYS_DISPATCH_TASK(g_BMagicVigorSlotModeHandlers, mode, D_801F20DC);
 }
 
 /* func_801EF754 */

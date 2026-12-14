@@ -44,4 +44,12 @@ void BMagic_ShieldGemFall(void);
 void BMagic_ShieldGemSpinUp(void);
 void BMagic_ShieldGemOrbit(void);
 
+#define BMAGIC_SHIELD_GEM_MODE_COUNT 1
+/* D_801F0F04 */
+extern Callback g_BMagicShieldGemModeHandlers[BMAGIC_SHIELD_GEM_MODE_COUNT];
+
+#define BMAGIC_SHIELD_GEM_STEP_COUNT 5
+/* D_801F0F08 */
+extern Callback g_BMagicShieldGemStepHandlers[BMAGIC_SHIELD_GEM_STEP_COUNT];
+
 #endif

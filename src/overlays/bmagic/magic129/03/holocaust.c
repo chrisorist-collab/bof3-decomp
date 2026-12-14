@@ -308,14 +308,14 @@ MATCH static void BMagic_HolocaustBeamDraw(void) {
 
 /* func_801EFF40 */
 MATCH static void BMagic_HolocaustSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 5), mode, g_Self);
+    SYS_DISPATCH_TASK((s_BMagicHolocaustBeamStepHandlers + 4), mode, g_Self);
 }
 
 /* func_801EFF84 */
 MATCH static void BMagic_HolocaustSparkUpdate(void) {
     s32 tpage;
 
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 6), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE((s_BMagicHolocaustBeamStepHandlers + 5), SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);

@@ -28,4 +28,12 @@ void BMagic_SilenceTriangleRun(void);
 void BMagic_SilenceSlotUpdate(void);
 void BMagic_SilenceStart(void);
 
+#define BMAGIC_SILENCE_CHILD_STEP_COUNT 5
+/* D_801F050C */
+extern Callback g_BMagicSilenceChildStepHandlers[BMAGIC_SILENCE_CHILD_STEP_COUNT];
+
+#define BMAGIC_SILENCE_SLOT_MODE_COUNT 4
+/* D_801F0520 */
+extern Callback g_BMagicSilenceSlotModeHandlers[BMAGIC_SILENCE_SLOT_MODE_COUNT];
+
 #endif

@@ -23,7 +23,7 @@ Effect_FadePaletteIn = { addr = 0x801EF3D4, type = "func", source = "Raises the 
 Effect_NextStepUnderTickLimit = { addr = 0x801EF4E4, type = "func", source = "While the effect ticker (byte 0x0B) is under 5, reloads the effect timer (byte 0x09) with 8 and advances header.step (byte 0x02) in magic073 (Vitalize)." }
 Effect_FadePoisonedBattlerPalette = { addr = 0x801EF52C, type = "func", source = "Counts the palette fade offsets of the poisoned battler down and, when byte 0x09 reaches zero, updates the battler and advances the step." }
 Effect_EndRecovery = { addr = 0x801EF6B8, type = "func", source = "Finishes the Vitalize effect on selected battlers once its ticker reaches zero." }
-BMagic_VitalizeSlotUpdate = { addr = 0x801EF724, type = "func", source = "Runs the handler that byte 0x01 of D_801F21F0 selects from g_BMagicEffectModeHandlers, starting at entry 1." }
+BMagic_VitalizeSlotUpdate = { addr = 0x801EF724, type = "func", source = "Runs the handler that byte 0x01 of D_801F21F0 selects from g_BMagicVitalizeSlotModeHandlers." }
 BMagic_VitalizeSparkleUpdate = { addr = 0x801EF768, type = "func", source = "Runs the sparkle's step handler, then draws its disc and rays in magic073 (Vitalize)." }
 Effect_SparkleLaunch = { addr = 0x801EF864, type = "func", source = "Counts the launch delay (byte 0x05) down; at zero places the sparkle at the battler's screen point plus a random launch offset, picks its drift (byte 0x08), sway phase (+0x0C), rise (byte 0x07), resets the delay to 16 and advances header.step (byte 0x02)." }
 BMagic_VitalizeSparkleSway = { addr = 0x801EFA64, type = "func", source = "Advances the sparkle's sway phase and moves it by the sway wave in magic073 (Vitalize)." }
@@ -35,4 +35,5 @@ BMagic_AllocEffect = { addr = 0x801F03E8, type = "func", source = "Claims the fi
 BMagic_VitalizeEffectClear = { addr = 0x801F0454, type = "func", source = "Zeroes the flags, mode, step and both state bytes of the sparkle effect in magic073 (Vitalize)." }
 BMagic_VitalizeCountBusy = { addr = 0x801F04A4, type = "func", source = "Counts active party and enemy battlers currently in reaction mode 6." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0668, type = "Callback", size = 0x4, source = "Handlers of magic073 (Vitalize), run by header.mode (byte 0x01)." }
+g_BMagicVitalizeSlotModeHandlers = { addr = 0x801F066C, type = "Callback", size = 0x4, source = "Callback table selected by BMagic_VitalizeSlotUpdate." }
 D_801F21F0 = { addr = 0x801F21F0, type = "BMagicEffect*", size = 0x4, source = "Work record of the magic073 sway effect, which its handlers advance by header.mode (byte 0x01) and clear at the end." }

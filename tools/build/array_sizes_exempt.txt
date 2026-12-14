@@ -9223,9 +9223,7 @@ src/overlays/bmagic/magic021/03/overlay_data.c:g_BMagicBonebreakMoteHandlers
 src/overlays/bmagic/magic021/03/overlay_data.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic038/03/magic038_03.h:D_801EF9C0
 src/overlays/bmagic/magic038/03/magic038_03.h:g_BMagicWarShoutMoteHandlers
-src/overlays/bmagic/magic038/03/overlay_data.c:D_801EF9AC
 src/overlays/bmagic/magic038/03/overlay_data.c:D_801EF9C0
-src/overlays/bmagic/magic038/03/overlay_data.c:D_801EF9D0
 src/overlays/bmagic/magic038/03/overlay_data.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic038/03/overlay_data.c:g_BMagicWarShoutMoteHandlers
 src/overlays/bmagic/magic039/03/focus.c:steps
@@ -9322,7 +9320,6 @@ src/overlays/bmagic/magic053/03/magic053_03.h:D_801F0578
 src/overlays/bmagic/magic053/03/magic053_03.h:g_BMagicLavaburstChildStepHandlers
 src/overlays/bmagic/magic053/03/magic053_03.h:g_BMagicLavaburstSlotDelays
 src/overlays/bmagic/magic053/03/magic053_03.h:g_BMagicLavaburstSparkStepHandlers
-src/overlays/bmagic/magic053/03/overlay_data.c:D_801F0568
 src/overlays/bmagic/magic053/03/overlay_data_2.c:D_801F0578
 src/overlays/bmagic/magic054/03/magic054_03.h:steps
 src/overlays/bmagic/magic054/03/magic054_03.h:steps
@@ -9376,7 +9373,6 @@ src/overlays/bmagic/magic060/00/magic060_00.h:g_BMagicIdentifyResistanceCells
 src/overlays/bmagic/magic060/00/magic060_00.h:g_BMagicIdentifyWeakText
 src/overlays/bmagic/magic060/00/magic060_00.h:g_BMagicIdentifyZennyText
 src/overlays/bmagic/magic060/00/magic060_00.h:steps
-src/overlays/bmagic/magic060/00/overlay_data.c:D_801F0BDC
 src/overlays/bmagic/magic060/00/overlay_header_data.c:D_801EEC18
 src/overlays/bmagic/magic062/03/bmagic_buff_spike_draw.c:depths
 src/overlays/bmagic/magic062/03/bmagic_buff_spike_draw.c:g_BMagicCelerityGlowColors
@@ -9416,7 +9412,6 @@ src/overlays/bmagic/magic063/03/magic063_03.h:g_BMagicSuddenDeathWedgeOuter
 src/overlays/bmagic/magic063/03/magic063_03.h:g_BMagicSuddenDeathWedgePhases
 src/overlays/bmagic/magic063/03/magic063_03.h:g_BMagicSuddenDeathWedgeStartAngles
 src/overlays/bmagic/magic063/03/magic063_03.h:steps
-src/overlays/bmagic/magic063/03/overlay_data.c:D_801F0404
 src/overlays/bmagic/magic063/03/overlay_data.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic063/03/overlay_data_2.c:D_801F0458
 src/overlays/bmagic/magic063/03/overlay_data_2.c:D_801F045C
@@ -9443,7 +9438,6 @@ src/overlays/bmagic/magic065/00/pilfer.c:g_BMagicPilferOddsScale
 src/overlays/bmagic/magic065/00/pilfer.c:steps
 src/overlays/bmagic/magic066/03/magic066_03.h:D_801F008C
 src/overlays/bmagic/magic066/03/magic066_03.h:D_801F00B0
-src/overlays/bmagic/magic066/03/overlay_data.c:D_801F0080
 src/overlays/bmagic/magic066/03/overlay_data.c:D_801F008C
 src/overlays/bmagic/magic066/03/overlay_data.c:D_801F00B0
 src/overlays/bmagic/magic066/03/tsunami.c:g_BMagicEffectModeHandlers
@@ -9460,7 +9454,6 @@ src/overlays/bmagic/magic068/03/magic068_03.h:D_801EFCA4
 src/overlays/bmagic/magic068/03/magic068_03.h:D_801EFCA4
 src/overlays/bmagic/magic068/03/overlay_data.c:D_801EFCA4
 src/overlays/bmagic/magic068/03/overlay_data.c:D_801EFCA4
-src/overlays/bmagic/magic068/03/overlay_data.c:D_801EFCCC
 src/overlays/bmagic/magic068/03/overlay_data.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic069/03/influence.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic069/03/influence.c:g_BMagicInfluenceFanPhases
@@ -9520,7 +9513,6 @@ src/overlays/bmagic/magic073/03/overlay_data.c:D_801F0644
 src/overlays/bmagic/magic073/03/overlay_data.c:D_801F065C
 src/overlays/bmagic/magic073/03/overlay_data.c:D_801F0660
 src/overlays/bmagic/magic073/03/overlay_data.c:D_801F0664
-src/overlays/bmagic/magic073/03/overlay_data.c:D_801F066C
 src/overlays/bmagic/magic073/03/overlay_data.c:D_801F0670
 src/overlays/bmagic/magic073/03/overlay_data.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic074/03/bmagic_vigor_actor.c:steps
@@ -9539,7 +9531,6 @@ src/overlays/bmagic/magic074/03/overlay_data.c:D_801F0530
 src/overlays/bmagic/magic074/03/overlay_data.c:D_801F0548
 src/overlays/bmagic/magic074/03/overlay_data.c:D_801F054C
 src/overlays/bmagic/magic074/03/overlay_data.c:D_801F0550
-src/overlays/bmagic/magic074/03/overlay_data.c:D_801F0558
 src/overlays/bmagic/magic074/03/overlay_data.c:D_801F055C
 src/overlays/bmagic/magic074/03/overlay_data.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic075/03/purify.c:g_BMagicEffectModeHandlers
@@ -9611,7 +9602,6 @@ src/overlays/bmagic/magic082/03/magic082_03.h:g_BMagicSteroidsOuterColors
 src/overlays/bmagic/magic082/03/magic082_03.h:g_BMagicSteroidsRingColors
 src/overlays/bmagic/magic082/03/magic082_03.h:g_BMagicSteroidsRingColors
 src/overlays/bmagic/magic082/03/magic082_03.h:g_BattleStatChangeStats
-src/overlays/bmagic/magic082/03/overlay_data.c:D_801F0D28
 src/overlays/bmagic/magic083/03/bmagic_shield.c:depths
 src/overlays/bmagic/magic083/03/magic083_03.h:g_BMagicShieldDiscTints
 src/overlays/bmagic/magic083/03/magic083_03.h:g_BMagicShieldGemLowerShades
@@ -9631,8 +9621,6 @@ src/overlays/bmagic/magic083/03/overlay_data.c:g_BMagicShieldGemUpperShades
 src/overlays/bmagic/magic083/03/overlay_data.c:g_BMagicShieldGemUpperShades
 src/overlays/bmagic/magic083/03/overlay_data.c:g_BMagicShieldGemUpperShades
 src/overlays/bmagic/magic083/03/overlay_data.c:g_BMagicShieldRingTints
-src/overlays/bmagic/magic083/03/overlay_data_2.c:D_801F0F04
-src/overlays/bmagic/magic083/03/overlay_data_2.c:D_801F0F08
 src/overlays/bmagic/magic083/03/overlay_data_2.c:g_BMagicShieldGems
 src/overlays/bmagic/magic083/03/shield.c:s_BMagicShieldBattlerStepHandlers
 src/overlays/bmagic/magic083/03/shield.c:s_BMagicShieldBattlerStepHandlers
@@ -9645,8 +9633,6 @@ src/overlays/bmagic/magic086/03/barrier.c:s_BMagicBarrierSparkStepHandlers
 src/overlays/bmagic/magic086/03/barrier.c:s_BMagicBarrierSparkStepHandlers
 src/overlays/bmagic/magic087/03/magic087_03.h:D_801F054C
 src/overlays/bmagic/magic087/03/magic087_03.h:g_BMagicSilenceRadiusScales
-src/overlays/bmagic/magic087/03/overlay_data.c:D_801F050C
-src/overlays/bmagic/magic087/03/overlay_data.c:D_801F0520
 src/overlays/bmagic/magic087/03/overlay_data.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic087/03/overlay_data_2.c:D_801F054C
 src/overlays/bmagic/magic087/03/silence.c:g_BMagicSilenceRadiusScales
@@ -9783,7 +9769,6 @@ src/overlays/bmagic/magic105/03/magic105_03.h:g_BMagicKyrieSpriteSizes
 src/overlays/bmagic/magic105/03/magic105_03.h:steps
 src/overlays/bmagic/magic105/03/overlay_data.c:D_801F005C
 src/overlays/bmagic/magic105/03/overlay_data.c:D_801F005C
-src/overlays/bmagic/magic105/03/overlay_data.c:D_801F0074
 src/overlays/bmagic/magic105/03/overlay_data.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic105/03/overlay_data_2.c:D_801F00A0
 src/overlays/bmagic/magic106/03/bmagic_death_orbit.c:g_BMagicDeathSparkStepHandlers
@@ -9897,7 +9882,6 @@ src/overlays/bmagic/magic122/03/flame_breath.c:s_BMagicFlameBreathBeamStepHandle
 src/overlays/bmagic/magic123/03/frost_breath.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic123/03/magic123_03.h:D_801EFD6C
 src/overlays/bmagic/magic123/03/magic123_03.h:D_801EFD74
-src/overlays/bmagic/magic123/03/overlay_data.c:D_801EFD5C
 src/overlays/bmagic/magic123/03/overlay_data.c:D_801EFD6C
 src/overlays/bmagic/magic123/03/overlay_data.c:D_801EFD74
 src/overlays/bmagic/magic124/03/magic124_03.h:g_BMagicThunderBreathEffects

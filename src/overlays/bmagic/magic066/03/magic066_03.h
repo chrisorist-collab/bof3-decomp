@@ -16,4 +16,8 @@ void BMagic_TsunamiRingsStart(void);
 void BMagic_TsunamiRingsGrow(void);
 void BMagic_TsunamiRingsEnd(void);
 
+#define BMAGIC_TSUNAMI_RINGS_STEP_COUNT 3
+/* D_801F0080 */
+extern Callback g_BMagicTsunamiRingsStepHandlers[BMAGIC_TSUNAMI_RINGS_STEP_COUNT];
+
 #endif

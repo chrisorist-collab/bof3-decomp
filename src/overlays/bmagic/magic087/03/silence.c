@@ -65,7 +65,7 @@ MATCH void BMagic_SilenceStart(void) {
 
 /* func_801EF0EC */
 MATCH void BMagic_SilenceChildPhase(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), step, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicSilenceChildStepHandlers, step, g_Self);
 }
 
 /* func_801EF130 */
@@ -230,7 +230,7 @@ MATCH static void BMagic_SilenceDrawColumn(s32 phase) {
 
 /* func_801EF958 */
 MATCH void BMagic_SilenceSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), mode, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicSilenceSlotModeHandlers, mode, g_Self);
 }
 
 /* func_801EF99C */

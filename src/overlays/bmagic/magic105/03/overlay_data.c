@@ -14,4 +14,5 @@ u8       D_801F005C[8][3] ALIGNED(4)                            = {
     {0x40, 0x01, 0x80},
     {0x01, 0x01, 0x01}
 };
-Callback D_801F0074[1] ALIGNED(4) = {(Callback)BMagic_KyrieMoteUpdate};
+/* D_801F0074 */
+Callback g_BMagicKyrieSlotModeHandlers[BMAGIC_KYRIE_SLOT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_KyrieMoteUpdate};

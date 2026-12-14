@@ -21,7 +21,7 @@ Effect_CountUpTimerByTwoAndStep = { addr = 0x801EF38C, type = "func", source = "
 BMagic_HolocaustBeamSpawnSparks = { addr = 0x801EF3DC, type = "func", source = "Every fourth frame once the counter reaches 17 spawns a spark effect around the beam's battler in magic129 (Holocaust)." }
 BMagic_HolocaustBeamEnd = { addr = 0x801EF4F0, type = "func", source = "Counts down, then lowers the effect battler's ticker and clears the effect in magic129 (Holocaust)." }
 BMagic_HolocaustBeamDraw = { addr = 0x801EF54C, type = "func", source = "Draws the beam as additive Gouraud quads in magic129 (Holocaust)." }
-BMagic_HolocaustSlotUpdate = { addr = 0x801EFF40, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 5." }
+BMagic_HolocaustSlotUpdate = { addr = 0x801EFF40, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from s_BMagicHolocaustBeamStepHandlers + 4." }
 BMagic_HolocaustSparkUpdate = { addr = 0x801EFF84, type = "func", source = "Runs the spark's step handler and draws it between two draw modes in magic129 (Holocaust)." }
 BMagic_HolocaustSparkPlace = { addr = 0x801F00D4, type = "func", source = "After its delay puts the spark at a random radius around the battler and sets its speeds in magic129 (Holocaust)." }
 BMagic_HolocaustSparkRise = { addr = 0x801F023C, type = "func", source = "Adds the speed to the spark's height until the counter ends in magic129 (Holocaust)." }

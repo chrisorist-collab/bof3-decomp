@@ -39,4 +39,8 @@ void Effect_TickOnZeroTick(void);
 void BMagic_KyrieOrbUpdate(void);
 void BMagic_KyrieMoteUpdate(void);
 
+#define BMAGIC_KYRIE_SLOT_MODE_COUNT 1
+/* D_801F0074 */
+extern Callback g_BMagicKyrieSlotModeHandlers[BMAGIC_KYRIE_SLOT_MODE_COUNT];
+
 #endif

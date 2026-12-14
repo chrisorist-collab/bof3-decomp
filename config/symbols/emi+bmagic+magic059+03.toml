@@ -22,7 +22,7 @@ BMagic_TornadoHold_801EF570 = { addr = 0x801EF570, type = "func", source = "same
 Effect_CountDownTimer = { addr = 0x801EF5C0, type = "func", source = "Raises the effect timer (byte 0x09) by 1, counts the effect counter (byte 0x0A) down and at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic059 (Tornado)." }
 BMagic_TornadoFunnelMatrix = { addr = 0x801EF638, type = "func", source = "Sets the GTE model matrix for the Tornado funnel from the active battler." }
 BMagic_TornadoFunnelDrawBand = { addr = 0x801EF70C, type = "func", source = "Tornado effect routine: funnel draw band. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_TornadoSlotUpdate = { addr = 0x801EFE48, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 5." }
+BMagic_TornadoSlotUpdate = { addr = 0x801EFE48, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicTornadoFunnelStepHandlers + 4." }
 BMagic_TornadoMoteTask = { addr = 0x801EFE8C, type = "func", source = "Tornado effect routine: mote task. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_TornadoMoteStart = { addr = 0x801F0018, type = "func", source = "Places a Tornado debris mote at the battler plus its height offset." }
 BMagic_TornadoMoteRise = { addr = 0x801F0070, type = "func", source = "Tornado effect routine: mote rise. Role read from the body, with the port's routine at the same address as evidence." }

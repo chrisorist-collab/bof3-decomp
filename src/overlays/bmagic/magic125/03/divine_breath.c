@@ -266,14 +266,14 @@ MATCH static void BMagic_DivineBreathBurstFade(void) {
 
 /* func_801EFB48 */
 MATCH static void BMagic_DivineBreathSlotUpdate(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 8), mode, g_Self);
+    SYS_DISPATCH_TASK((s_BMagicDivineBreathBeamStepHandlers + 3), mode, g_Self);
 }
 
 /* func_801EFB8C */
 MATCH static void BMagic_DivineBreathMoteUpdate(void) {
     s32 tpage;
 
-    SYS_DISPATCH_BYTE((g_BMagicEffectModeHandlers + 9), SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE((s_BMagicDivineBreathBeamStepHandlers + 4), SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);

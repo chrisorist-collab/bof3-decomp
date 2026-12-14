@@ -1,4 +1,5 @@
 #include "magic060_00.h"
 
-Callback D_801F0BDC[3] ALIGNED(4) = {(Callback)BMagic_IdentifyFadeStart, (Callback)BMagic_IdentifyFadeUp,
-                                     (Callback)BMagic_IdentifyFadeDown};
+/* D_801F0BDC */
+Callback g_BMagicIdentifyFadeStepHandlers[BMAGIC_IDENTIFY_FADE_STEP_COUNT] ALIGNED(4) = {
+    (Callback)BMagic_IdentifyFadeStart, (Callback)BMagic_IdentifyFadeUp, (Callback)BMagic_IdentifyFadeDown};

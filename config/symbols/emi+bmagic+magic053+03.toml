@@ -24,7 +24,7 @@ BMagic_LavaburstChildEnd = { addr = 0x801EF6D8, type = "func", source = "When it
 Effect_SetActiveActorMatrix = { addr = 0x801EF728, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half the vertical span of the active battler, times the camera in magic053 (Lavaburst)." }
 Effect_DrawShadedDisc = { addr = 0x801EF7E0, type = "func", source = "Draws a disc of 64 shaded triangles around the effect cell, its shade the timer times 4, in magic053 (Lavaburst)." }
 BMagic_DrawDarkRing = { addr = 0x801EFA30, type = "func", source = "draws 64 subtractive POLY_G4 quads in a flat ring; the inner edge subtracts four times the shade byte, the outer edge nothing" }
-BMagic_LavaburstSlotUpdate = { addr = 0x801EFD50, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 6." }
+BMagic_LavaburstSlotUpdate = { addr = 0x801EFD50, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicLavaburstSlotModeHandlers." }
 BMagic_LavaburstRecordRun = { addr = 0x801EFD94, type = "func", source = "dispatches the step table then draws with BMagic_LavaburstRecordDraw" }
 BMagic_FireSparkPlace = { addr = 0x801EFE1C, type = "func", source = "same body as emi/bmagic/magic222/03@0x801EFE74 BMagic_FireSparkPlace" }
 BMagic_LavaburstSparkExpand = { addr = 0x801EFF24, type = "func", source = "Expands a Lavaburst spark outward from the target until its timer expires." }
@@ -36,4 +36,5 @@ Actor_Clear = { addr = 0x801F04F8, type = "func", source = "Clears the effect wo
 g_BMagicLavaburstSlotDelays = { addr = 0x801F0548, type = "u8", size = 0x8, source = "Stagger delays and phases for Lavaburst bursts." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0550, type = "Callback", size = 0x4, source = "Handlers of magic053 (Lavaburst), run by header.mode (byte 0x01)." }
 g_BMagicLavaburstChildStepHandlers = { addr = 0x801F0554, type = "Callback", size = 0x14, source = "table BMagic_LavaburstChildUpdate dispatches by its mode, step or sub-step index" }
+g_BMagicLavaburstSlotModeHandlers = { addr = 0x801F0568, type = "Callback", size = 0x4, source = "Callback table selected by BMagic_LavaburstSlotUpdate." }
 g_BMagicLavaburstSparkStepHandlers = { addr = 0x801F056C, type = "Callback", size = 0xC, source = "Step handlers for Lavaburst sparks." }

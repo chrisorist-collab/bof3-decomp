@@ -172,7 +172,7 @@ MATCH void BMagic_SuddenDeathBurstSpawn(void) {
 
 /* func_801EF340 */
 MATCH static void BMagic_SuddenDeathSlotUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, mode, g_BMagicOrbit);
+    SYS_DISPATCH_TASK(g_BMagicSuddenDeathSlotModeHandlers, mode, g_BMagicOrbit);
 }
 
 /* func_801EF384 */

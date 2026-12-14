@@ -132,7 +132,7 @@ MATCH static void BMagic_IdentifySquareDraw(void) {
 
 /* func_801F07E8 */
 MATCH static void BMagic_IdentifyFadeUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 11, step, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicIdentifyFadeStepHandlers, step, g_Self);
 }
 
 /* func_801F082C */

@@ -33,7 +33,7 @@ Effect_CountUpAndStep = { addr = 0x801EFFCC, type = "func", source = "Counts the
 Effect_CountDownAndStep = { addr = 0x801F001C, type = "func", source = "Counts the effect counter (byte 0x0A) down and advances header.step (byte 0x02) at zero in magic067 (Chill)." }
 Effect_TickOnTimerZero = { addr = 0x801F0068, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic067 (Chill)." }
 BMagic_ChillFlashDraw = { addr = 0x801F00C4, type = "func", source = "Chill effect routine: flash draw. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_ChillShardUpdate = { addr = 0x801F02A0, type = "func", source = "dispatches g_BMagicEffectModeHandlers+12 by header.step" }
+BMagic_ChillShardUpdate = { addr = 0x801F02A0, type = "func", source = "dispatches s_BMagicChillFlashStepHandlers + 4 by header.step" }
 Effect_QueueEntry = { addr = 0x801F02E4, type = "func", source = "Writes a battle queue entry from bytes 0x04 and 0x03 (func_800AEEC8), sets the effect ticker (byte 0x0B) to 1 and advances header.step (byte 0x02) in magic067 (Chill)." }
 Effect_TickOnZeroTick = { addr = 0x801F033C, type = "func", source = "When the effect ticker (byte 0x0B) is zero lowers the ticker of g_BattleEffectBattler and clears the effect in magic067 (Chill)." }
 BMagic_ChillEnemyRun = { addr = 0x801F038C, type = "func", source = "Runs the enemy-side effect's step handler from a stack copy of the three handlers in magic067 (Chill)." }

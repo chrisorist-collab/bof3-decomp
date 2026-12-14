@@ -50,4 +50,8 @@ void Effect_ReplaceSlotPaletteFade(void);
 void BMagic_VigorRunStep(void);
 void BMagic_VigorSparkleUpdate(void);
 
+#define BMAGIC_VIGOR_SLOT_MODE_COUNT 1
+/* D_801F0558 */
+extern Callback g_BMagicVigorSlotModeHandlers[BMAGIC_VIGOR_SLOT_MODE_COUNT];
+
 #endif

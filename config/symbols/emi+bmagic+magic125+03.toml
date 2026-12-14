@@ -22,7 +22,7 @@ BMagic_DivineBreathBeamWallRun = { addr = 0x801EF808, type = "func", source = "d
 BMagic_DivineBreathBurstWait = { addr = 0x801EF890, type = "func", source = "DivineBreath effect routine: burst wait. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DivineBreathBurstShrink = { addr = 0x801EF960, type = "func", source = "DivineBreath effect routine: burst shrink. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DivineBreathBurstFade = { addr = 0x801EFAB0, type = "func", source = "Lowers Divine Breath burst intensity and fades out on alternate frames." }
-BMagic_DivineBreathSlotUpdate = { addr = 0x801EFB48, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 8." }
+BMagic_DivineBreathSlotUpdate = { addr = 0x801EFB48, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from s_BMagicDivineBreathBeamStepHandlers + 3." }
 BMagic_DivineBreathMoteUpdate = { addr = 0x801EFB8C, type = "func", source = "DivineBreath effect routine: mote run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DivineBreathMoteLaunch = { addr = 0x801EFCE4, type = "func", source = "DivineBreath effect routine: mote launch. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DivineBreathMoteOrbit = { addr = 0x801EFE8C, type = "func", source = "Orbits the mote around its battler with a shrinking radius and releases the battler at the end in magic125 (Divine Breath)." }

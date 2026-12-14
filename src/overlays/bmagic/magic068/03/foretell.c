@@ -284,7 +284,7 @@ static void BMagic_ForetellOrbDraw(void);
 
 /* func_801EF780 */
 MATCH void BMagic_ForetellOrbUpdate(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, step, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicForetellOrbStepHandlers, step, g_Self);
 }
 
 /* func_801EF7C4 */

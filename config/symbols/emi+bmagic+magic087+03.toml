@@ -19,7 +19,7 @@ BMagic_SilenceChildRing = { addr = 0x801EF324, type = "func", source = "Silence 
 BMagic_SilenceChildGrow = { addr = 0x801EF4A0, type = "func", source = "Silence effect routine: child grow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SilenceChildEnd = { addr = 0x801EF530, type = "func", source = "Silence effect routine: child end. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SilenceDrawColumn = { addr = 0x801EF580, type = "func", source = "Silence effect routine: draw column. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_SilenceSlotUpdate = { addr = 0x801EF958, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicEffectModeHandlers, starting at entry 6." }
+BMagic_SilenceSlotUpdate = { addr = 0x801EF958, type = "func", source = "Runs the handler that byte 0x01 of g_Self selects from g_BMagicSilenceSlotModeHandlers." }
 BMagic_SilenceOrbitUpdate = { addr = 0x801EF99C, type = "func", source = "Silence effect routine: orbit run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SilenceOrbitStart = { addr = 0x801EFA2C, type = "func", source = "Silence effect routine: orbit start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_SilenceOrbitSpin = { addr = 0x801EFAD4, type = "func", source = "Silence effect routine: orbit spin. Role read from the body, with the port's routine at the same address as evidence." }
@@ -32,6 +32,8 @@ BMagic_SilenceTriangleMatrix = { addr = 0x801EFF50, type = "func", source = "Set
 BMagic_SilenceDrawTriangle = { addr = 0x801F0014, type = "func", source = "Silence effect routine: draw triangle. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801F04A4, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 80 slots are in use in magic087 (Silence)." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0508, type = "Callback", size = 0x4, source = "Handlers of magic087 (Silence), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
+g_BMagicSilenceChildStepHandlers = { addr = 0x801F050C, type = "Callback", size = 0x14, source = "Callback table selected by BMagic_SilenceChildPhase." }
+g_BMagicSilenceSlotModeHandlers = { addr = 0x801F0520, type = "Callback", size = 0x10, source = "Callback table selected by BMagic_SilenceSlotUpdate." }
 s_BMagicSilenceOrbitStepHandlers = { addr = 0x801F0530, type = "Callback", size = 0x10, source = "table BMagic_SilenceOrbitUpdate dispatches by its mode, step or sub-step index" }
 s_BMagicSilenceRiseStepHandlers = { addr = 0x801F0540, type = "Callback", size = 0x8, source = "Step handlers for rising Silence triangles." }
 g_BMagicSilenceRadiusScales = { addr = 0x801F0548, type = "u8", size = 0x4, source = "Radius expansion scales for the four Silence triangle layers." }

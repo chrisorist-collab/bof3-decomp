@@ -21,4 +21,12 @@ void Effect_TickDownAndClear(void);
 void Effect_QueueEntry(void);
 void Effect_TickOnZeroTick(void);
 
+#define BMAGIC_WAR_SHOUT_MOTE_STEP_COUNT 5
+/* D_801EF9AC */
+extern Callback g_BMagicWarShoutMoteStepHandlers[BMAGIC_WAR_SHOUT_MOTE_STEP_COUNT];
+
+#define BMAGIC_WAR_SHOUT_SLOT_STEP_COUNT 2
+/* D_801EF9D0 */
+extern Callback g_BMagicWarShoutSlotStepHandlers[BMAGIC_WAR_SHOUT_SLOT_STEP_COUNT];
+
 #endif

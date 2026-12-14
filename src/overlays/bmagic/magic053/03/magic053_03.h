@@ -36,4 +36,8 @@ void BMagic_LavaburstChildUpdate(void);
 
 void BMagic_LavaburstRecordRun(void);
 
+#define BMAGIC_LAVABURST_SLOT_MODE_COUNT 1
+/* D_801F0568 */
+extern Callback g_BMagicLavaburstSlotModeHandlers[BMAGIC_LAVABURST_SLOT_MODE_COUNT];
+
 #endif

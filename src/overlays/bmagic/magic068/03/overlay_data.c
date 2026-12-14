@@ -12,5 +12,7 @@ u16 D_801EFCA4[6][3] ALIGNED(4)                            = {
 };
 /* D_801EFCC8 */
 Callback g_BMagicEffectModeHandlers[1] ALIGNED(4) = {(Callback)BMagic_ForetellOrbUpdate};
-Callback D_801EFCCC[4] ALIGNED(4) = {(Callback)BMagic_ForetellOrbStart, (Callback)BMagic_ForetellOrbGrow,
-                                     (Callback)BMagic_ForetellOrbCount, (Callback)BMagic_ForetellOrbEnd};
+/* D_801EFCCC */
+Callback g_BMagicForetellOrbStepHandlers[BMAGIC_FORETELL_ORB_STEP_COUNT] ALIGNED(4) = {
+    (Callback)BMagic_ForetellOrbStart, (Callback)BMagic_ForetellOrbGrow, (Callback)BMagic_ForetellOrbCount,
+    (Callback)BMagic_ForetellOrbEnd};

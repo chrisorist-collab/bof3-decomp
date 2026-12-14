@@ -46,11 +46,12 @@ u8 D_801F0530[2][4][3] ALIGNED(4) = {
     {{0x08, 0x0E, 0x06}, {0x06, 0x0E, 0x08}, {0x03, 0x0E, 0x03}, {0x07, 0x0E, 0x07}},
     {{0x0E, 0x0E, 0x07}, {0x0A, 0x0E, 0x07}, {0x07, 0x0E, 0x07}, {0x0C, 0x0E, 0x07}}
 };
-u8                       D_801F0548[4] ALIGNED(4)                 = {0x14, 0x14, 0x00, 0x00};
-u8                       D_801F054C[4] ALIGNED(4)                 = {0x05, 0x04, 0x00, 0x00};
-u8                       D_801F0550[4] ALIGNED(4)                 = {0x06, 0x0C, 0x00, 0x00};
+u8       D_801F0548[4] ALIGNED(4)                                               = {0x14, 0x14, 0x00, 0x00};
+u8       D_801F054C[4] ALIGNED(4)                                               = {0x05, 0x04, 0x00, 0x00};
+u8       D_801F0550[4] ALIGNED(4)                                               = {0x06, 0x0C, 0x00, 0x00};
 /* D_801F0554 */
-Callback                 g_BMagicEffectModeHandlers[1] ALIGNED(4) = {(Callback)BMagic_VigorRunStep};
-Callback                 D_801F0558[1] ALIGNED(4)                 = {(Callback)BMagic_VigorSparkleUpdate};
-BMagicEffect             D_801F055C[160] ALIGNED(4)               = {{0}};
-BMagicEffect* D_801F20DC ALIGNED(4)                               = NULL;
+Callback g_BMagicEffectModeHandlers[1] ALIGNED(4)                               = {(Callback)BMagic_VigorRunStep};
+/* D_801F0558 */
+Callback g_BMagicVigorSlotModeHandlers[BMAGIC_VIGOR_SLOT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_VigorSparkleUpdate};
+BMagicEffect             D_801F055C[160] ALIGNED(4)                             = {{0}};
+BMagicEffect* D_801F20DC ALIGNED(4)                                             = NULL;
