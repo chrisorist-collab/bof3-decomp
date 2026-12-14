@@ -23,6 +23,8 @@ BMagic_BoneDartShadowStart = { addr = 0x801EF4A4, type = "func", source = "BoneD
 BMagic_BoneDartShadowFollow = { addr = 0x801EF608, type = "func", source = "BoneDart effect routine: shadow follow. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_BoneDartShadowFade = { addr = 0x801EF724, type = "func", source = "BoneDart effect routine: shadow fade. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_TickDownAndClear_801EF8A4 = { addr = 0x801EF8A4, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and clears the effect in magic045 (Bone Dart)." }
-g_BMagicEffectModeHandlers = { addr = 0x801EF8D8, type = "Callback", size = 0x4, source = "Handlers of magic045 (Bone Dart), run by header.mode (byte 0x01)." }
-s_BMagicBoneDartShaftHandlers = { addr = 0x801EF8DC, type = "Callback", size = 0x10, source = "table BMagic_BoneDartShaftUpdate dispatches by its mode, step or sub-step index" }
-s_BMagicBoneDartShadowHandlers = { addr = 0x801EF8EC, type = "Callback", size = 0x14, source = "table BMagic_BoneDartShadowUpdate dispatches by its mode, step or sub-step index" }
+g_BMagicEffectModeHandlers = { addr = 0x801EF8D8, type = "Callback", size = 0x8, source = "Handlers of magic045 (Bone Dart), run by header.mode (byte 0x01)." }
+s_BMagicBoneDartShadowModeAlias = { addr = 0x801EF8DC, type = "Callback", size = 0x4, alias = true, field = "g_BMagicEffectModeHandlers[1]", source = "Prior split start of s_BMagicBoneDartShaftHandlers; folded into g_BMagicEffectModeHandlers[1]." }
+s_BMagicBoneDartShaftHandlers = { addr = 0x801EF8E0, type = "Callback", size = 0x10, source = "table BMagic_BoneDartShaftUpdate dispatches by its mode, step or sub-step index" }
+s_BMagicBoneDartShaftEndAlias = { addr = 0x801EF8EC, type = "Callback", size = 0x4, alias = true, field = "s_BMagicBoneDartShaftHandlers[3]", source = "Prior split start of s_BMagicBoneDartShadowHandlers; folded into s_BMagicBoneDartShaftHandlers[3]." }
+s_BMagicBoneDartShadowHandlers = { addr = 0x801EF8F0, type = "Callback", size = 0x10, source = "table BMagic_BoneDartShadowUpdate dispatches by its mode, step or sub-step index" }

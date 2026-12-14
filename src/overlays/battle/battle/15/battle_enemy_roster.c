@@ -1425,7 +1425,7 @@ BattleVoiceLine s_BattleVoiceLines[983] = {
     {0xFFFF, 0xFFFF},
 };
 /* D_800B6178 */
-BattleVoiceLine* g_BattleVoiceLists[217] = {
+BattleVoiceLine* g_BattleVoiceLists[BATTLE_VOICE_LIST_COUNT] = {
     0,
     0,
     0,
@@ -1644,4 +1644,3 @@ BattleVoiceLine* g_BattleVoiceLists[217] = {
     &s_BattleVoiceLines[805],
     &s_BattleVoiceLines[976],
 };
-static u8 s_gap_800B64DC[52] = {0};

@@ -170,8 +170,9 @@ typedef struct BattleVoiceLine {
 
 ASSERT_SIZE(BattleVoiceLine, 0x4);
 
+#define BATTLE_VOICE_LIST_COUNT 230
 extern BattleVoiceLine  s_BattleVoiceLines[983];
-extern BattleVoiceLine* g_BattleVoiceLists[217];
+extern BattleVoiceLine* g_BattleVoiceLists[BATTLE_VOICE_LIST_COUNT];
 /* One-field views of the same records: the party records (stride 0x140) and the
  * enemy records (stride 0x118), each anchored at the field the retail symbol
  * names. */

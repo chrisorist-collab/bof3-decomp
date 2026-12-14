@@ -518,7 +518,7 @@ g_BattleLoadScriptedEncounterHandlers = { addr = 0x800B5108, type = "Callback", 
 g_BattleEnemyPanelOrigins = { addr = 0x800B51E8, type = "u16", size = 0x10, source = "x and y of the enemy panels per scroll direction in Battle_PlaceEnemyPanels" }
 g_BattleAIActionSlots = { addr = 0x800B51F8, type = "u8", size = 0x24, source = "per enemy choice_ai, four 2-bit action types packed in a byte; the enemy AI picks one with a random 2-bit shift." }
 s_BattleVoiceLines = { addr = 0x800B521C, type = "BattleVoiceLine", size = 0xF5C, source = "the voice line lists back to back, each a run of stream and id pairs ended by 0xFFFF 0xFFFF; Battle_PlayVoiceLine scans one." }
-g_BattleVoiceLists = { addr = 0x800B6178, type = "BattleVoiceLine*", size = 0x364, source = "the voice line list of each table index, null where none; Battle_PlayVoiceLine picks the list by table index." }
+g_BattleVoiceLists = { addr = 0x800B6178, type = "BattleVoiceLine*", size = 0x398, source = "the voice line list of each table index, null where none; Battle_PlayVoiceLine picks the list by table index." }
 g_BattleActionSelection = { addr = 0x800B6510, type = "u8", size = 0xE8, source = "Battle action row selector: the action id (the ability index, low byte of g_BattleActionId) picks a row of g_BattleSelections." }
 g_BattleSelections = { addr = 0x800B65F8, type = "BattleSelection", size = 0x4B8, source = "Battle selection rows." }
 g_BattleItemSelectionRows = { addr = 0x800B6AB0, size = 0x10, source = "the selection index of an item action: four rows by category, each indexed by the action id." }

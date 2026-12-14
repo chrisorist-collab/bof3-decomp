@@ -65,7 +65,7 @@ BMagic_KaiserBreathProjectParticle = { addr = 0x801F1B14, type = "func", source 
 g_BMagicEffectModeHandlers = { addr = 0x801F1BC4, type = "Callback", size = 0x10, source = "Handlers of magic131 (KaiserBreath), run by header.mode (byte 0x01)." }
 s_BMagicKaiserBreathDragonStepHandlers = { addr = 0x801F1BD4, type = "Callback", size = 0x20, source = "The step routines of the dragon." }
 s_BMagicKaiserBreathFlashStepHandlers = { addr = 0x801F1BF4, type = "Callback", size = 0x14, source = "The step routines of the flash." }
-s_BMagicKaiserBreathRingsStepHandlers = { addr = 0x801F1C08, type = "Callback", size = 0x8, source = "The step routines of the rings." }
+s_BMagicKaiserBreathRingsStepHandlers = { addr = 0x801F1C08, type = "Callback", size = 0xC, source = "The step routines of the rings." }
 g_BMagicRingUvRows = { addr = 0x801F1C14, type = "u8", size = 0x10, source = "The u and v row bytes BMagic_KaiserBreathDrawRings reads for each ring." }
 g_BMagicKaiserBreathBeamStepHandlers = { addr = 0x801F1C24, type = "Callback", size = 0xC, source = "The step routines of the beam." }
 g_BMagicKaiserBreathParticleModeHandlers = { addr = 0x801F1C30, type = "Callback", size = 0x8, source = "The handlers of the particle modes, orb and spark." }

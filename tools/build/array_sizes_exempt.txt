@@ -4979,7 +4979,6 @@ src/overlays/area/area082/13/area082_13.c:D_801F5764
 src/overlays/area/area082/13/area082_13.c:camera
 src/overlays/area/area082/13/area082_13.c:from
 src/overlays/area/area082/13/area082_13.c:g_AreaAngelTowerRingModeHandlers
-src/overlays/area/area082/13/area082_13.c:g_AreaAngelTowerSpinStepHandlers
 src/overlays/area/area082/13/area082_13.c:point
 src/overlays/area/area082/13/area082_13.c:pos
 src/overlays/area/area082/13/area082_13.c:to
@@ -4987,8 +4986,6 @@ src/overlays/area/area082/13/area082_13.h:D_801F5764
 src/overlays/area/area082/13/area082_13.h:D_801F578C
 src/overlays/area/area082/13/area082_13.h:g_AreaAngelTowerRingModeHandlers
 src/overlays/area/area082/13/area082_13.h:g_AreaAngelTowerSkyStepHandlers
-src/overlays/area/area082/13/area082_13.h:g_AreaAngelTowerSpinStepHandlers
-src/overlays/area/area082/13/overlay_data.c:D_801F5788
 src/overlays/area/area082/13/overlay_data.c:D_801F578C
 src/overlays/area/area082/13/overlay_data.c:D_801F5810
 src/overlays/area/area082/13/overlay_data.c:D_801F5C34
@@ -8516,7 +8513,6 @@ src/overlays/battle/battle.h:g_BattleItemSelectionRows
 src/overlays/battle/battle.h:g_BattleMessages
 src/overlays/battle/battle.h:g_BattlePanelOffsets
 src/overlays/battle/battle.h:g_BattleScrollDeltas
-src/overlays/battle/battle.h:g_BattleVoiceLists
 src/overlays/battle/battle.h:pad_00
 src/overlays/battle/battle.h:pad_02
 src/overlays/battle/battle.h:pad_0E
@@ -8934,10 +8930,8 @@ src/overlays/battle/battle/15/battle_enemy_records.c:s_gap_80096950
 src/overlays/battle/battle/15/battle_enemy_roster.c:g_BattleAIActionSlots
 src/overlays/battle/battle/15/battle_enemy_roster.c:g_BattleEnemyPanelOrigins
 src/overlays/battle/battle/15/battle_enemy_roster.c:g_BattleEnemyPanelOrigins
-src/overlays/battle/battle/15/battle_enemy_roster.c:g_BattleVoiceLists
 src/overlays/battle/battle/15/battle_enemy_roster.c:groups
 src/overlays/battle/battle/15/battle_enemy_roster.c:s_BattleVoiceLines
-src/overlays/battle/battle/15/battle_enemy_roster.c:s_gap_800B64DC
 src/overlays/battle/battle/15/battle_enemy_setup.c:g_BattleLoadScriptedEncounterHandlers
 src/overlays/battle/battle/15/battle_equip_command.c:D_800B44B0
 src/overlays/battle/battle/15/battle_equip_command.c:g_BattleEquipCommandModeHandlers
@@ -9207,10 +9201,7 @@ src/overlays/bmagic/magic021/03/overlay_data.c:D_801EFE14
 src/overlays/bmagic/magic021/03/overlay_data.c:g_BMagicBonebreakMoteHandlers
 src/overlays/bmagic/magic021/03/overlay_data.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic038/03/magic038_03.h:D_801EF9C0
-src/overlays/bmagic/magic038/03/magic038_03.h:g_BMagicWarShoutMoteHandlers
 src/overlays/bmagic/magic038/03/overlay_data.c:D_801EF9C0
-src/overlays/bmagic/magic038/03/overlay_data.c:g_BMagicEffectModeHandlers
-src/overlays/bmagic/magic038/03/overlay_data.c:g_BMagicWarShoutMoteHandlers
 src/overlays/bmagic/magic039/03/focus.c:steps
 src/overlays/bmagic/magic039/03/focus.c:steps
 src/overlays/bmagic/magic039/03/magic039_03.h:D_801F041C
@@ -9275,11 +9266,6 @@ src/overlays/bmagic/magic044/03/magic044_03.h:BMagic_Trail
 src/overlays/bmagic/magic044/03/magic044_03.h:g_BMagicEvilEyeSparkStepHandlers
 src/overlays/bmagic/magic044/03/overlay_data.c:evil_eye_data_3
 src/overlays/bmagic/magic044/03/overlay_data.c:g_BMagicEffectModeHandlers
-src/overlays/bmagic/magic045/00/bone_dart.c:g_BMagicEffectModeHandlers
-src/overlays/bmagic/magic045/00/bone_dart.c:s_BMagicBoneDartShadowHandlers
-src/overlays/bmagic/magic045/00/bone_dart.c:s_BMagicBoneDartShadowHandlers
-src/overlays/bmagic/magic045/00/bone_dart.c:s_BMagicBoneDartShaftHandlers
-src/overlays/bmagic/magic045/00/bone_dart.c:s_BMagicBoneDartShaftHandlers
 src/overlays/bmagic/magic046/03/firebreath.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic046/03/firebreath.c:g_BMagicFirebreathEffects
 src/overlays/bmagic/magic046/03/firebreath.c:steps
@@ -9818,11 +9804,6 @@ src/overlays/bmagic/magic114/03/magic114_03.h:g_BMagicFireWhipDirs
 src/overlays/bmagic/magic114/03/magic114_03.h:g_BMagicFireWhipModeHandlers
 src/overlays/bmagic/magic114/03/overlay_header.c:D_801EEC20
 src/overlays/bmagic/magic114/03/overlay_header.c:g_BMagicFireWhipModeHandlers
-src/overlays/bmagic/magic115/03/remedy.c:g_BMagicEffectModeHandlers
-src/overlays/bmagic/magic115/03/remedy.c:s_BMagicRemedyMoteHandlers
-src/overlays/bmagic/magic115/03/remedy.c:s_BMagicRemedyMoteHandlers
-src/overlays/bmagic/magic115/03/remedy.c:s_BMagicRemedyOrbitHandlers
-src/overlays/bmagic/magic115/03/remedy.c:s_BMagicRemedyOrbitHandlers
 src/overlays/bmagic/magic116/03/magic116_03.h:D_801EF2A8
 src/overlays/bmagic/magic116/03/overlay_data.c:D_801EF2A8
 src/overlays/bmagic/magic116/03/utmost_attack.c:point
@@ -9910,8 +9891,6 @@ src/overlays/bmagic/magic131/03/kaiser_breath.c:s_BMagicKaiserBreathFlashStepHan
 src/overlays/bmagic/magic131/03/kaiser_breath.c:s_BMagicKaiserBreathFlashStepHandlers
 src/overlays/bmagic/magic131/03/kaiser_breath.c:s_BMagicKaiserBreathModeHandlers
 src/overlays/bmagic/magic131/03/kaiser_breath.c:s_BMagicKaiserBreathModeHandlers
-src/overlays/bmagic/magic131/03/kaiser_breath.c:s_BMagicKaiserBreathRingsStepHandlers
-src/overlays/bmagic/magic131/03/kaiser_breath.c:s_BMagicKaiserBreathRingsStepHandlers
 src/overlays/bmagic/magic131/03/kaiser_breath.c:vec
 src/overlays/bmagic/magic131/03/magic131_03.h:g_BMagicKaiserBreathBeamStepHandlers
 src/overlays/bmagic/magic131/03/magic131_03.h:g_BMagicKaiserBreathOrbPhases
@@ -9923,7 +9902,6 @@ src/overlays/bmagic/magic131/03/magic131_03.h:g_BMagicKaiserBreathSparkStepHandl
 src/overlays/bmagic/magic131/03/magic131_03.h:g_BMagicRingUvRows
 src/overlays/bmagic/magic131/03/magic131_03.h:g_BattleDragonArchives
 src/overlays/bmagic/magic131/03/magic131_03.h:g_BattleDragonArchives
-src/overlays/bmagic/magic131/03/overlay_data.c:D_801F1C10
 src/overlays/bmagic/magic131/03/overlay_data.c:g_BMagicRingUvRows
 src/overlays/bmagic/magic131/03/overlay_data_2.c:g_BMagicKaiserBreathParticles
 src/overlays/bmagic/magic132/03/doom_breath.c:g_BMagicEffectModeHandlers
@@ -10073,12 +10051,9 @@ src/overlays/bmagic/magic216/00/magic216_00.h:D_801EF078
 src/overlays/bmagic/magic216/00/overlay_data.c:func_801EF078
 src/overlays/bmagic/magic218/03/aura_breath.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic218/03/aura_breath.c:handlers
-src/overlays/bmagic/magic218/03/aura_breath.c:s_BMagicAuraBreathDomeStepHandlers
-src/overlays/bmagic/magic218/03/aura_breath.c:s_BMagicAuraBreathDomeStepHandlers
 src/overlays/bmagic/magic218/03/magic218_03.h:D_801EF790
 src/overlays/bmagic/magic218/03/magic218_03.h:g_BMagicAuraBreathRingHeights
 src/overlays/bmagic/magic218/03/magic218_03.h:g_BMagicAuraBreathRingStarts
-src/overlays/bmagic/magic218/03/overlay_data.c:D_801EF77C
 src/overlays/bmagic/magic218/03/overlay_data.c:D_801EF790
 src/overlays/bmagic/magic218/03/overlay_data.c:g_BMagicAuraBreathRingHeights
 src/overlays/bmagic/magic218/03/overlay_data.c:g_BMagicAuraBreathRingStarts

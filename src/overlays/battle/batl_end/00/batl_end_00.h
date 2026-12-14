@@ -19,6 +19,8 @@ extern const char g_BattleZennyFormat[4];
 extern const char g_BattleDropFormat[8];
 /* func_801EF928 */
 u16               Battle_GetLevelUpGain(s32 id, s32 flag);
+void              Battle_AdvanceUIModeOnPress(void);
+void              Battle_NextLevelUpMember(void);
 void              Battle_DrawBlendedLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 extern Callback   g_BattleVictoryStepHandlers[];
 extern Callback   g_BattleVictoryExpModeHandlers[];

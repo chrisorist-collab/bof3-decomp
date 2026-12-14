@@ -602,7 +602,7 @@ MATCH static void BMagic_ShadowBreathMoteFree(void) {
 /* func_801F11AC */
 MATCH static void BMagic_ShadowBreathMoteProject(void) {
     PartyMember* work;
-    s16          vec[3];
+    s16          vec[4];
     TILE_1*      prim;
 
     work   = g_BMagicShadowBreathMote;

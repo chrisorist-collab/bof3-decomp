@@ -164,7 +164,7 @@ MATCH void Scene_DrawBandGlow(void) {
 
 /* func_801D2658 */
 MATCH void Scene_BandProjectOrigin(void) {
-    s16     vec[3];
+    s16     vec[4];
     TILE_1* prim;
 
     vec[0] = (SELF(SceneBandEffect)->proj.x >> 9) - AREA_CELL_ORIGIN;

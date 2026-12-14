@@ -7,6 +7,9 @@
 
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_REMEDY_MODE_COUNT 2
+#define BMAGIC_REMEDY_STEP_COUNT 4
+
 /* D_801EEC04 */
 extern BMagicCastStepHandlers g_BMagicOverlayModeHandlers;
 

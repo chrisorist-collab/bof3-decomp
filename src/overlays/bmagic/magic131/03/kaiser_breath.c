@@ -5,7 +5,7 @@
 static const Callback s_BMagicKaiserBreathModeHandlers[8];
 static Callback       s_BMagicKaiserBreathDragonStepHandlers[8];
 static Callback       s_BMagicKaiserBreathFlashStepHandlers[5];
-static Callback       s_BMagicKaiserBreathRingsStepHandlers[2];
+static Callback       s_BMagicKaiserBreathRingsStepHandlers[BMAGIC_KAISER_BREATH_RINGS_STEP_COUNT];
 
 static void BMagic_KaiserBreathUpdateParticle(void);
 static u8   BMagic_KaiserBreathAllocParticle(void);
@@ -920,7 +920,7 @@ MATCH static void BMagic_KaiserBreathFreeParticle(void) {
 /* func_801F1B14 */
 MATCH static void BMagic_KaiserBreathProjectParticle(void) {
     BMagicEffect* work;
-    s16           vec[3];
+    s16           vec[4];
     TILE_1*       prim;
 
     work   = g_BMagicKaiserBreathParticle;
@@ -957,5 +957,5 @@ static Callback s_BMagicKaiserBreathFlashStepHandlers[5] = {Effect_ClearTimerNex
                                                             Effect_TickOnTimerZero};
 
 /* D_801F1C08 */
-static Callback s_BMagicKaiserBreathRingsStepHandlers[2] = {BMagic_KaiserBreathRingsStart,
-                                                            BMagic_KaiserBreathRingsGrow};
+static Callback s_BMagicKaiserBreathRingsStepHandlers[BMAGIC_KAISER_BREATH_RINGS_STEP_COUNT] = {
+    BMagic_KaiserBreathRingsStart, BMagic_KaiserBreathRingsGrow, BMagic_KaiserBreathRingsEnd};

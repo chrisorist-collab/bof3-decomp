@@ -498,7 +498,7 @@ typedef struct BattleRange {
     u16 screen_x;
     u16 screen_y;
     u16 depth;
-    u32 range_x;
+    s32 range_x;
     s32 range_y;
     u8  pad_3C[2]; /* 0x3C */
     u16 z_span;    /* 0x3E vertical span; Battle_ProjectRange projects it negated */

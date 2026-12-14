@@ -16,5 +16,4 @@ segments:
     subsegments:
       - [0x4, c, bone_dart]
       - [0xCD8, .data, bone_dart]
-      - [0xCDC, .data, bone_dart]
   - [0xD00]

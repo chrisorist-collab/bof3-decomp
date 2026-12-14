@@ -17,7 +17,7 @@ segments:
       - [0x4, .rodata, kaiser_breath]
       - [0x24, c, kaiser_breath]
       - [0x2FC4, .data, kaiser_breath]
-      - [0x3010, .data, overlay_data]
+      - [0x3014, .data, overlay_data]
       - [0x3024, .data, bmagic_kaiser_breath_beam_step_handlers]
       - [0x30A0, .data, overlay_data_2]
   - [0x38E4]

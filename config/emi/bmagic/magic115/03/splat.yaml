@@ -16,5 +16,4 @@ segments:
     subsegments:
       - [0x14, c, remedy]
       - [0xCBC, .data, remedy]
-      - [0xCC0, .data, remedy]
   - [0xCE4]

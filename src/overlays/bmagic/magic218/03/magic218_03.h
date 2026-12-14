@@ -5,6 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_AURA_BREATH_DOME_STEP_COUNT 3
+
 /* Per ring of BMagic_AuraBreathDomeDraw, indexed ring - 1: the texture row its band starts at, and the band height. */
 /* D_801EF780 */
 extern u8 g_BMagicAuraBreathRingStarts[];

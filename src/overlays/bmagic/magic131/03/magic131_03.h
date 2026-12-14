@@ -20,10 +20,11 @@ typedef enum BMagicKaiserBreathParticleMode {
 } BMagicKaiserBreathParticleMode;
 
 /* The orbs and the sparks the breath spawns. */
-#define BMAGIC_KAISER_BREATH_ORB_COUNT      8
-#define BMAGIC_KAISER_BREATH_SPARK_COUNT    28
+#define BMAGIC_KAISER_BREATH_ORB_COUNT        8
+#define BMAGIC_KAISER_BREATH_SPARK_COUNT      28
 
-#define BMAGIC_KAISER_BREATH_PARTICLE_COUNT 48
+#define BMAGIC_KAISER_BREATH_PARTICLE_COUNT   48
+#define BMAGIC_KAISER_BREATH_RINGS_STEP_COUNT 3
 
 /* Pointers to character-indexed archive ids, one row of two per g_Battle.dragon_form. */
 extern u16* g_BattleDragonArchives[26][2];

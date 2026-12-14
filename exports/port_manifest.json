@@ -1036,7 +1036,6 @@
     [2149512960,"D_801EF700"],
     [2149512996,"D_801EF724"],
     [2149513068,"D_801EF76C"],
-    [2149513084,"D_801EF77C"],
     [2149513104,"D_801EF790"],
     [2149513108,"D_801EF794"],
     [2149513392,"D_801EF8B0"],
@@ -1099,7 +1098,6 @@
     [2149519168,"D_801F0F40"],
     [2149519184,"D_801F0F50"],
     [2149520960,"D_801F1640"],
-    [2149522448,"D_801F1C10"],
     [2149523676,"D_801F20DC"],
     [2149523952,"D_801F21F0"],
     [2149524568,"D_801F2458"],
@@ -1904,7 +1902,6 @@
     [2149537636,"D_801F5764"],
     [2149537644,"D_801F576C"],
     [2149537648,"D_801F5770"],
-    [2149537672,"D_801F5788"],
     [2149537676,"D_801F578C"],
     [2149537700,"D_801F57A4"],
     [2149537712,"D_801F57B0"],
@@ -2859,6 +2856,7 @@
     [2149510856,"func_801EEEC8"],
     [2149510864,"func_801EEED0"],
     [2149510868,"func_801EEED4"],
+    [2149510880,"func_801EEEE0"],
     [2149510884,"func_801EEEE4"],
     [2149510920,"func_801EEF08"],
     [2149510960,"func_801EEF30"],
@@ -2888,6 +2886,7 @@
     [2149511188,"func_801EF014"],
     [2149511212,"func_801EF02C"],
     [2149511244,"func_801EF04C"],
+    [2149511252,"func_801EF054"],
     [2149511256,"func_801EF058"],
     [2149511268,"func_801EF064"],
     [2149511288,"func_801EF078"],
@@ -3552,7 +3551,7 @@
       "data":[
         [2148223388,"g_BattleDragonArchives",208],
         [2148225528,"g_BattleAIActionSlots",36],
-        [2148229496,"g_BattleVoiceLists",868],
+        [2148229496,"g_BattleVoiceLists",920],
         [2148230416,"g_BattleActionSelection",232],
         [2148230648,"g_BattleSelections",0],
         [2148231856,"g_BattleItemSelectionRows",16],
@@ -4190,6 +4189,7 @@
         [2149510856,"func_801EEEC8",["emi/bmagic/magic103/03","emi/bmagic/magic120/03","emi/bmagic/magic159/03","emi/etc/start/09"]],
         [2149510864,"func_801EEED0",["emi/bmagic/magic126/03"]],
         [2149510868,"func_801EEED4",["emi/bmagic/magic069/03","emi/bmagic/magic101/03","emi/bmagic/magic130/03"]],
+        [2149510880,"func_801EEEE0",["emi/battle/batl_end/00","emi/bmagic/magic052/03","emi/bmagic/magic086/03","emi/bmagic/magic106/03","emi/bmagic/magic144/03","emi/bmagic/magic222/03"]],
         [2149510884,"func_801EEEE4",["emi/bmagic/magic063/03","emi/bmagic/magic078/03","emi/bmagic/magic079/03","emi/bmagic/magic096/03","emi/bmagic/magic114/03","emi/bmagic/magic218/03"]],
         [2149510920,"func_801EEF08",["emi/bmagic/magic009/03","emi/bmagic/magic042/03","emi/bmagic/magic050/03","emi/bmagic/magic161/03"]],
         [2149510960,"func_801EEF30",["emi/bmagic/magic058/03","emi/bmagic/magic063/03","emi/bmagic/magic109/03"]],
@@ -4219,6 +4219,7 @@
         [2149511188,"func_801EF014",["emi/bmagic/magic013/03","emi/bmagic/magic017/03","emi/bmagic/magic046/03","emi/bmagic/magic081/03","emi/bmagic/magic159/03"]],
         [2149511212,"func_801EF02C",["emi/bmagic/magic057/03","emi/bmagic/magic093/03"]],
         [2149511244,"func_801EF04C",["emi/bmagic/magic003/03","emi/bmagic/magic006/03","emi/bmagic/magic066/03","emi/bmagic/magic070/03","emi/bmagic/magic071/03","emi/bmagic/magic072/03","emi/bmagic/magic138/03","emi/bmagic/magic146/03"]],
+        [2149511252,"func_801EF054",["emi/battle/batl_end/00","emi/bmagic/magic115/03","emi/bmagic/magic120/03","emi/bmagic/magic143/03"]],
         [2149511268,"func_801EF064",["emi/bmagic/magic053/03","emi/bmagic/magic123/03"]],
         [2149511296,"func_801EF080",["emi/bmagic/magic012/00","emi/bmagic/magic058/03","emi/bmagic/magic083/03","emi/bmagic/magic093/03","emi/bmagic/magic167/03"]],
         [2149511324,"func_801EF09C",["emi/bmagic/magic009/03","emi/bmagic/magic055/03","emi/bmagic/magic091/03","emi/bmagic/magic104/03"]],
@@ -4408,7 +4409,7 @@
         [2148225512,"g_BattleEnemyPanelOrigins",16],
         [2148225528,"g_BattleAIActionSlots",36],
         [2148225564,"s_BattleVoiceLines",3932],
-        [2148229496,"g_BattleVoiceLists",868],
+        [2148229496,"g_BattleVoiceLists",920],
         [2148230416,"g_BattleActionSelection",232],
         [2148230648,"g_BattleSelections",1208],
         [2148231856,"g_BattleItemSelectionRows",16],
@@ -5975,7 +5976,7 @@
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",16],
-        [2149513636,"g_BMagicEffectModeHandlers",4],
+        [2149513636,"g_BMagicEffectModeHandlers",8],
         [2149513640,"g_BMagicWarShoutMoteHandlers",4],
         [2149513644,"g_BMagicWarShoutMoteStepHandlers",20],
         [2149513680,"g_BMagicWarShoutSlotStepHandlers",8]
@@ -6322,9 +6323,11 @@
         [2149496368,"g_BattleEnemyBattlers",0],
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",4],
-        [2149513432,"g_BMagicEffectModeHandlers",4],
-        [2149513436,"s_BMagicBoneDartShaftHandlers",16],
-        [2149513452,"s_BMagicBoneDartShadowHandlers",20]
+        [2149513432,"g_BMagicEffectModeHandlers",8],
+        [2149513436,"s_BMagicBoneDartShadowModeAlias",4],
+        [2149513440,"s_BMagicBoneDartShaftHandlers",16],
+        [2149513452,"s_BMagicBoneDartShaftEndAlias",4],
+        [2149513456,"s_BMagicBoneDartShadowHandlers",16]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC045.EMI#0",
       "funcs":[
@@ -6351,8 +6354,7 @@
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
         [2149510148,2149513432,"c","bone_dart"],
-        [2149513432,2149513436,".data","bone_dart"],
-        [2149513436,2149513472,".data","bone_dart"]
+        [2149513432,2149513472,".data","bone_dart"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic045/00/bone_dart.c","includes":["src","include","src/overlays/bmagic/magic045/00"],"key":"src/overlays/bmagic/magic045/00/bone_dart.c"},
@@ -9586,9 +9588,11 @@
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",4],
         [2149510148,"g_BMagicOverlayModeHandlers",16],
-        [2149513404,"g_BMagicEffectModeHandlers",4],
-        [2149513408,"s_BMagicRemedyOrbitHandlers",16],
-        [2149513424,"s_BMagicRemedyMoteHandlers",20]
+        [2149513404,"g_BMagicEffectModeHandlers",8],
+        [2149513408,"s_BMagicRemedyMoteModeAlias",4],
+        [2149513412,"s_BMagicRemedyOrbitHandlers",16],
+        [2149513424,"s_BMagicRemedyOrbitEndAlias",4],
+        [2149513428,"s_BMagicRemedyMoteHandlers",16]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC115.EMI#3",
       "funcs":[
@@ -9617,8 +9621,7 @@
       "subsegments":[
         [2149510144,2149510164,".data","overlay_header"],
         [2149510164,2149513404,"c","remedy"],
-        [2149513404,2149513408,".data","remedy"],
-        [2149513408,2149513444,".data","remedy"]
+        [2149513404,2149513444,".data","remedy"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic115/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic115/03"],"key":"src/overlays/bmagic/magic115/03/overlay_header.c"},
@@ -10220,7 +10223,7 @@
         [2149522372,"g_BMagicEffectModeHandlers",16],
         [2149522388,"s_BMagicKaiserBreathDragonStepHandlers",32],
         [2149522420,"s_BMagicKaiserBreathFlashStepHandlers",20],
-        [2149522440,"s_BMagicKaiserBreathRingsStepHandlers",8],
+        [2149522440,"s_BMagicKaiserBreathRingsStepHandlers",12],
         [2149522452,"g_BMagicRingUvRows",16],
         [2149522468,"g_BMagicKaiserBreathBeamStepHandlers",12],
         [2149522480,"g_BMagicKaiserBreathParticleModeHandlers",8],
@@ -10296,8 +10299,8 @@
         [2149510144,2149510148,".data","overlay_header"],
         [2149510148,2149510180,".rodata","kaiser_breath"],
         [2149510180,2149522372,"c","kaiser_breath"],
-        [2149522372,2149522448,".data","kaiser_breath"],
-        [2149522448,2149522468,".data","overlay_data"],
+        [2149522372,2149522452,".data","kaiser_breath"],
+        [2149522452,2149522468,".data","overlay_data"],
         [2149522468,2149522592,".data","bmagic_kaiser_breath_beam_step_handlers"],
         [2149522592,2149524708,".data","overlay_data_2"]
       ],
@@ -11429,7 +11432,7 @@
         [2149499696,"g_BattleEffects",0],
         [2149510144,"g_BMagicModule",4],
         [2149513072,"g_BMagicEffectModeHandlers",4],
-        [2149513076,"s_BMagicAuraBreathDomeStepHandlers",8],
+        [2149513076,"s_BMagicAuraBreathDomeStepHandlers",12],
         [2149513088,"g_BMagicAuraBreathRingStarts",8],
         [2149513096,"g_BMagicAuraBreathRingHeights",8]
       ],
@@ -11456,8 +11459,8 @@
         [2149510144,2149510148,".data","overlay_header"],
         [2149510148,2149513072,"c","aura_breath"],
         [2149513072,2149513076,".data","aura_breath"],
-        [2149513076,2149513084,".data","aura_breath"],
-        [2149513084,2149513112,".data","overlay_data"]
+        [2149513076,2149513088,".data","aura_breath"],
+        [2149513088,2149513112,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic218/03/aura_breath.c","includes":["src","include","src/overlays/bmagic/magic218/03"],"key":"src/overlays/bmagic/magic218/03/aura_breath.c"},
@@ -27475,7 +27478,7 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149537588,"g_AreaAngelTowerRingModeHandlers",28],
-        [2149537644,"g_AreaAngelTowerSpinStepHandlers",28],
+        [2149537644,"g_AreaAngelTowerSpinStepHandlers",32],
         [2149537744,"g_AreaAngelTowerSkyStepHandlers",64],
         [2149540520,"g_AreaLoad",68]
       ],
@@ -27545,8 +27548,8 @@
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
         [2149526532,2149537588,"c","area082_13"],
-        [2149537588,2149537672,".data","area082_13"],
-        [2149537672,2149540588,".data","overlay_data"]
+        [2149537588,2149537676,".data","area082_13"],
+        [2149537676,2149540588,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/area/area082/13/area082_13.c","includes":["src","include","src/overlays/area/area082/13"],"key":"src/overlays/area/area082/13/area082_13.c"},

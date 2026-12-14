@@ -1,8 +1,8 @@
 /* magic045: one source file; the bytes show no boundary inside this image. */
 #include "magic045_00.h"
 
-static Callback s_BMagicBoneDartShaftHandlers[4];
-static Callback s_BMagicBoneDartShadowHandlers[5];
+static Callback s_BMagicBoneDartShaftHandlers[BMAGIC_BONE_DART_STEP_COUNT];
+static Callback s_BMagicBoneDartShadowHandlers[BMAGIC_BONE_DART_STEP_COUNT];
 
 static void BMagic_BoneDartStart(void);
 
@@ -57,7 +57,7 @@ MATCH static void BMagic_BoneDartStart(void) {
 
 /* func_801EEEE8 */
 MATCH static void BMagic_BoneDartShaftUpdate(void) {
-    BMAGIC_DISPATCH_SCRIPT_GRID(s_BMagicBoneDartShaftHandlers + 1);
+    BMAGIC_DISPATCH_SCRIPT_GRID(s_BMagicBoneDartShaftHandlers);
 }
 
 /* func_801EEF80 */
@@ -155,7 +155,7 @@ MATCH static void BMagic_BoneDartShaftBounce(void) {
 
 /* func_801EF40C */
 MATCH static void BMagic_BoneDartShadowUpdate(void) {
-    BMAGIC_DISPATCH_SCRIPT_GRID(s_BMagicBoneDartShadowHandlers + 1);
+    BMAGIC_DISPATCH_SCRIPT_GRID(s_BMagicBoneDartShadowHandlers);
 }
 
 /* func_801EF4A4 */
@@ -231,12 +231,13 @@ MATCH static void Effect_TickDownAndClear_801EF8A4(void) {
 }
 
 /* D_801EF8D8 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_BoneDartShaftUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_BONE_DART_MODE_COUNT] = {BMagic_BoneDartShaftUpdate,
+                                                                    BMagic_BoneDartShadowUpdate};
 
-/* D_801EF8DC */
-static Callback s_BMagicBoneDartShaftHandlers[4]  = {BMagic_BoneDartShadowUpdate, BMagic_BoneDartShaftStart,
-                                                     BMagic_BoneDartShaftFly, BMagic_BoneDartShaftBounce};
-/* D_801EF8EC */
-static Callback s_BMagicBoneDartShadowHandlers[5] = {Effect_TickDownAndClear, BMagic_BoneDartShadowStart,
-                                                     BMagic_BoneDartShadowFollow, BMagic_BoneDartShadowFade,
-                                                     Effect_TickDownAndClear_801EF8A4};
+/* D_801EF8E0 */
+static Callback s_BMagicBoneDartShaftHandlers[BMAGIC_BONE_DART_STEP_COUNT] = {
+    BMagic_BoneDartShaftStart, BMagic_BoneDartShaftFly, BMagic_BoneDartShaftBounce, Effect_TickDownAndClear};
+/* D_801EF8F0 */
+static Callback s_BMagicBoneDartShadowHandlers[BMAGIC_BONE_DART_STEP_COUNT] = {
+    BMagic_BoneDartShadowStart, BMagic_BoneDartShadowFollow, BMagic_BoneDartShadowFade,
+    Effect_TickDownAndClear_801EF8A4};

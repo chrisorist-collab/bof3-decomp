@@ -195,12 +195,12 @@ MATCH void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 c
 MATCH void Battle_MoveRangeToward(BattleRange* target, s32 step) {
     BattleRange* work;
     BattleRange* store;
-    s16          out[3];
+    s16          out[4];
     s32          vec[8];
     s32          amount;
 
     work   = SELF(BattleRange);
-    vec[0] = (s32)(target->range_x - work->range_x) >> 9;
+    vec[0] = (target->range_x - work->range_x) >> 9;
     vec[1] = (target->range_y - work->range_y) >> 9;
     vec[2] = ((s16)target->z_span - (s16)work->z_span) >> 1;
     VectorNormalS((VECTOR*)vec, (SVECTOR*)out);
@@ -219,7 +219,7 @@ MATCH void Battle_StepRangeToward(VECTOR pos, s16 step) {
     s32          vec[3];
 
     work   = SELF(BattleRange);
-    vec[0] = ((s32)work->range_x >> 9) - AREA_CELL_ORIGIN;
+    vec[0] = (work->range_x >> 9) - AREA_CELL_ORIGIN;
     vec[1] = (work->range_y >> 9) - AREA_CELL_ORIGIN;
     vec[2] = ((s16)work->z_span) >> 1;
     pos.vx -= vec[0];
@@ -339,7 +339,7 @@ MATCH void Battle_ProjectRange(void) {
     BattleRange* store;
 
     work   = SELF(BattleRange);
-    vec.vx = ((s32)work->range_x >> 9) - AREA_CELL_ORIGIN;
+    vec.vx = (work->range_x >> 9) - AREA_CELL_ORIGIN;
     prim   = GFX_CURSOR(TILE_1);
     vec.vy = (work->range_y >> 9) - AREA_CELL_ORIGIN;
     vec.vz = -((s16)work->z_span / 2);

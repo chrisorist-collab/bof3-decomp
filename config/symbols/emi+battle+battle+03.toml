@@ -45,7 +45,7 @@ Battle_AllocActionEffect = { addr = 0x800AE260, type = "func", alias = true, sou
 Battle_UpdateEffectMode = { addr = 0x800AE34C, type = "func", source = "runs the effect routine of the actor mode" }
 g_BattleDragonArchives = { addr = 0x800B499C, size = 0xD0, alias = true, source = "Defined in battle/battle/15; per dragon form archive id rows." }
 g_BattleAIActionSlots = { addr = 0x800B51F8, type = "u8", size = 0x24, alias = true, source = "per enemy choice_ai, four 2-bit action types packed in a byte; the enemy AI picks one with a random 2-bit shift." }
-g_BattleVoiceLists = { addr = 0x800B6178, type = "BattleVoiceLine*", size = 0x364, alias = true, source = "the voice line list of each table index, null where none; Battle_PlayVoiceLine picks the list by table index." }
+g_BattleVoiceLists = { addr = 0x800B6178, type = "BattleVoiceLine*", size = 0x398, alias = true, source = "the voice line list of each table index, null where none; Battle_PlayVoiceLine picks the list by table index." }
 g_BattleActionSelection = { addr = 0x800B6510, type = "u8", size = 0xE8, alias = true, source = "Battle action row selector: the action id (the ability index, low byte of g_BattleActionId) picks a row of g_BattleSelections." }
 g_BattleSelections = { addr = 0x800B65F8, type = "BattleSelection", alias = true, source = "Battle selection rows." }
 g_BattleItemSelectionRows = { addr = 0x800B6AB0, size = 0x10, alias = true, source = "the selection index of an item action: four rows by category, each indexed by the action id." }
@@ -572,6 +572,6 @@ s_BattleBattlerTemplates = { addr = 0x801EBF20, type = "PartyMember", size = 0x3
 s_BattleBattlerTemplateTails = { addr = 0x801EC048, type = "PartyMember", size = 0x3C0, alias = true, source = "row 0 turn.action_flags of s_BattleBattlerTemplates (+0x128); the tail global folded into the PartyMember rows in #503" }
 g_BattleCalcStats = { addr = 0x801EC2E8, type = "Stats", size = 0x40, source = "Stats of the two battlers a damage calculation reads: Battle_CalcDamage and its roll helpers read both records." }
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", size = 0x1680, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
-Battle_AdvanceUIModeOnPress = { addr = 0x801EEEE0, type = "func", source = "Defined in a sibling battle image; called from here." }
+Battle_AdvanceUIModeOnPress = { addr = 0x801EEEE0, type = "func", alias = true, source = "Defined in batl_end/00; battle_drop_chances.c dispatches 0x801EEEE0 via the loaded magic overlay slot (magic222 BMagic_DispatchEffectMode)." }
 Effect_StartPlaying = { addr = 0x801EF00C, type = "func", alias = true, source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic150 (Eye Beam)." }
-Battle_NextLevelUpMember = { addr = 0x801EF054, type = "func", source = "Defined in a sibling battle image; called from here." }
+Battle_NextLevelUpMember = { addr = 0x801EF054, type = "func", alias = true, source = "Defined in batl_end/00; battle_drop_chances.c dispatches 0x801EF054 via the loaded magic overlay slot (magic115 BMagic_DispatchEffectMode)." }

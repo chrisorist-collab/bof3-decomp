@@ -1,8 +1,8 @@
 /* magic115: one source file; the bytes show no boundary inside this image. */
 #include "magic115_03.h"
 
-static Callback s_BMagicRemedyOrbitHandlers[4];
-static Callback s_BMagicRemedyMoteHandlers[5];
+static Callback s_BMagicRemedyOrbitHandlers[BMAGIC_REMEDY_STEP_COUNT];
+static Callback s_BMagicRemedyMoteHandlers[BMAGIC_REMEDY_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 
@@ -68,7 +68,7 @@ MATCH void BMagic_RemedyFadeOut(void) {
 
 /* func_801EF098 */
 MATCH static void BMagic_RemedyOrbitUpdate(void) {
-    BMAGIC_DISPATCH_SCRIPT_GRID(s_BMagicRemedyOrbitHandlers + 1);
+    BMAGIC_DISPATCH_SCRIPT_GRID(s_BMagicRemedyOrbitHandlers);
 }
 
 /* func_801EF130 */
@@ -162,7 +162,7 @@ MATCH static void BMagic_RemedyOrbitFade(void) {
 
 /* func_801EF5F8 */
 MATCH static void BMagic_RemedyMoteUpdate(void) {
-    BMAGIC_DISPATCH_SCRIPT_GRID(s_BMagicRemedyMoteHandlers + 1);
+    BMAGIC_DISPATCH_SCRIPT_GRID(s_BMagicRemedyMoteHandlers);
 }
 
 /* func_801EF690 */
@@ -212,11 +212,11 @@ MATCH static void Effect_TickDownAndClear_801EF888(void) {
 }
 
 /* D_801EF8BC */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_RemedyOrbitUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_REMEDY_MODE_COUNT] = {BMagic_RemedyOrbitUpdate, BMagic_RemedyMoteUpdate};
 
-/* D_801EF8C0 */
-static Callback s_BMagicRemedyOrbitHandlers[4] = {BMagic_RemedyMoteUpdate, BMagic_RemedyOrbitStart, BMagic_RemedyOrbit,
-                                                  BMagic_RemedyOrbitFade};
-/* D_801EF8D0 */
-static Callback s_BMagicRemedyMoteHandlers[5] = {Effect_TickDownAndClear, BMagic_RemedyMoteStart, BMagic_RemedyMoteTick,
-                                                 BMagic_RemedyMoteDim, Effect_TickDownAndClear_801EF888};
+/* D_801EF8C4 */
+static Callback s_BMagicRemedyOrbitHandlers[BMAGIC_REMEDY_STEP_COUNT] = {
+    BMagic_RemedyOrbitStart, BMagic_RemedyOrbit, BMagic_RemedyOrbitFade, Effect_TickDownAndClear};
+/* D_801EF8D4 */
+static Callback s_BMagicRemedyMoteHandlers[BMAGIC_REMEDY_STEP_COUNT] = {
+    BMagic_RemedyMoteStart, BMagic_RemedyMoteTick, BMagic_RemedyMoteDim, Effect_TickDownAndClear_801EF888};

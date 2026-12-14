@@ -983,6 +983,11 @@ Vec2S8 D_801F5764[4] = {
 };
 
 /* D_801F576C */
-Callback g_AreaAngelTowerSpinStepHandlers[7] = {
-    Area_AngelTowerSpinStart,     func_801F3C7C,          func_801F3D04, func_801F3D8C, Area_AngelTowerSpinTrailsIn,
-    Area_AngelTowerSpinTrailsOut, Area_AngelTowerSpinTurn};
+Callback g_AreaAngelTowerSpinStepHandlers[AREA_ANGEL_TOWER_SPIN_STEP_COUNT] = {Area_AngelTowerSpinStart,
+                                                                               func_801F3C7C,
+                                                                               func_801F3D04,
+                                                                               func_801F3D8C,
+                                                                               Area_AngelTowerSpinTrailsIn,
+                                                                               Area_AngelTowerSpinTrailsOut,
+                                                                               Area_AngelTowerSpinTurn,
+                                                                               Area_AngelTowerSpinFade};

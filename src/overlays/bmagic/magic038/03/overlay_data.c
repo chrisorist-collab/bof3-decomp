@@ -1,9 +1,8 @@
 #include "magic038_03.h"
 
 /* D_801EF9A4 */
-Callback g_BMagicEffectModeHandlers[1] ALIGNED(4)   = {(Callback)BMagic_WarShoutMoteUpdate};
-/* D_801EF9A8 */
-Callback g_BMagicWarShoutMoteHandlers[1] ALIGNED(4) = {(Callback)BMagic_WarShoutSlotUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_WAR_SHOUT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_WarShoutMoteUpdate,
+                                                                               (Callback)BMagic_WarShoutSlotUpdate};
 /* D_801EF9AC */
 Callback g_BMagicWarShoutMoteStepHandlers[BMAGIC_WAR_SHOUT_MOTE_STEP_COUNT] ALIGNED(4) = {
     (Callback)BMagic_WarShoutMoteAppear, (Callback)BMagic_WarShoutMoteRise, (Callback)BMagic_WarShoutMoteCircle,

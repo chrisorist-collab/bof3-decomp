@@ -5,8 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-/* D_801EF9A8 */
-extern Callback g_BMagicWarShoutMoteHandlers[];
+#define BMAGIC_WAR_SHOUT_MODE_COUNT 2
 
 /* The script each piece of the effect runs, indexed by its ticker (param 0x0B). */
 extern u8 D_801EF9C0[];

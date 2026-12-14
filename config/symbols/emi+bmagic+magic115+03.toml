@@ -22,6 +22,8 @@ BMagic_RemedyMoteStart = { addr = 0x801EF690, type = "func", source = "Remedy ef
 BMagic_RemedyMoteTick = { addr = 0x801EF7A4, type = "func", source = "Remedy effect routine: mote tick. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RemedyMoteDim = { addr = 0x801EF7F4, type = "func", source = "Dims a Remedy mote and steps its animation before ending." }
 Effect_TickDownAndClear_801EF888 = { addr = 0x801EF888, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and clears the effect in magic115 (Remedy)." }
-g_BMagicEffectModeHandlers = { addr = 0x801EF8BC, type = "Callback", size = 0x4, source = "Handlers of magic115 (Remedy), run by header.mode (byte 0x01)." }
-s_BMagicRemedyOrbitHandlers = { addr = 0x801EF8C0, type = "Callback", size = 0x10, source = "table BMagic_RemedyOrbitUpdate dispatches by its mode, step or sub-step index" }
-s_BMagicRemedyMoteHandlers = { addr = 0x801EF8D0, type = "Callback", size = 0x14, source = "table BMagic_RemedyMoteUpdate dispatches by its mode, step or sub-step index" }
+g_BMagicEffectModeHandlers = { addr = 0x801EF8BC, type = "Callback", size = 0x8, source = "Handlers of magic115 (Remedy), run by header.mode (byte 0x01)." }
+s_BMagicRemedyMoteModeAlias = { addr = 0x801EF8C0, type = "Callback", size = 0x4, alias = true, field = "g_BMagicEffectModeHandlers[1]", source = "Prior split start of s_BMagicRemedyOrbitHandlers; folded into g_BMagicEffectModeHandlers[1]." }
+s_BMagicRemedyOrbitHandlers = { addr = 0x801EF8C4, type = "Callback", size = 0x10, source = "table BMagic_RemedyOrbitUpdate dispatches by its mode, step or sub-step index" }
+s_BMagicRemedyOrbitEndAlias = { addr = 0x801EF8D0, type = "Callback", size = 0x4, alias = true, field = "s_BMagicRemedyOrbitHandlers[3]", source = "Prior split start of s_BMagicRemedyMoteHandlers; folded into s_BMagicRemedyOrbitHandlers[3]." }
+s_BMagicRemedyMoteHandlers = { addr = 0x801EF8D4, type = "Callback", size = 0x10, source = "table BMagic_RemedyMoteUpdate dispatches by its mode, step or sub-step index" }
