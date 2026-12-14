@@ -161,6 +161,7 @@ MATCH u8 Battle_PickRandomLivingSlot(void) {
         }
     }
 
+    PORT(if (count == 0u) { return g_Battle.active_battler; })
     random_value = rand();
 
     return choices[random_value % count];
@@ -181,6 +182,7 @@ MATCH u8 Battle_PickRandomEnemySlot(void) {
         }
     }
 
+    PORT(if (count == 0u) { return g_Battle.active_battler; })
     random_value = rand();
 
     return choices[random_value % count];

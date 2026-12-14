@@ -16,6 +16,7 @@ MATCH static u8 Battle_PickRandomTarget(u8 excluded_slot) {
         slot += 1u;
     } while (slot < 11u);
 
+    PORT(if (count == 0u) { return GAME_NONE; })
     random_value = rand();
 
     return choices[random_value % count];
