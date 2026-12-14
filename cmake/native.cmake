@@ -79,7 +79,7 @@ if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
     if(CMAKE_C_COMPILER_ID MATCHES "^(Clang|AppleClang)$")
       target_compile_options(${target} PRIVATE ${_clang_flags})
     elseif(CMAKE_C_COMPILER_ID STREQUAL "GNU")
-      target_compile_options(${target} PRIVATE -Werror=discarded-qualifiers)
+      target_compile_options(${target} PRIVATE -Werror=discarded-qualifiers -Werror=stringop-overflow)
     endif()
   endfunction()
 

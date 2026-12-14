@@ -189,22 +189,7 @@ u8 D_801F58A0[2][15] = {
     {0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
     {0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00},
 };
-static u8 s_gap_801F58BE        = 0;
-static u8 s_gap_801F58BF        = 0;
-u8        D_801F58C0            = 0;
-static u8 s_gap_801F58C1        = 0;
-static u8 s_gap_801F58C2        = 0;
-u8        D_801F58C3            = 0;
-u16       D_801F58C4            = 0;
-u8        D_801F58C6            = 0;
-u8        D_801F58C7            = 0;
-u8        D_801F58C8            = 0;
-u8        D_801F58C9            = 0;
-u16       D_801F58CA            = 0;
-u16       D_801F58CC            = 0;
-u8        g_Area075ContestSlotA = 0;
-u8        g_Area075ContestSlotB = 0;
-u8        D_801F58D0            = 0;
-u8        D_801F58D1            = 0;
-u8        D_801F58D2            = 0;
-u8        D_801F58D3            = 0;
+static u8           s_gap_801F58BE   = 0;
+static u8           s_gap_801F58BF   = 0;
+/* D_801F58C0 */
+Area075ContestState g_Area075Contest = {{0}};

@@ -1406,7 +1406,7 @@ MATCH static s8 Battle_GetAffinityBonus(s8 index) {
 MATCH static void func_800A7694(s8 affinity_0, s8 affinity_1, s8 affinity_2, s8 affinity_3, s8 affinity_4) {
     u8* rec;
 
-    rec = g_Game.members[0].chr.name + g_Battle.active_battler * sizeof(PartyMember);
+    rec = (u8*)&g_Game.members[0].chr + g_Battle.active_battler * sizeof(PartyMember);
 
     {
         s8 index = affinity_0 + 2;

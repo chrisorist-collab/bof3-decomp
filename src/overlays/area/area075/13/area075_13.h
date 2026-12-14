@@ -33,23 +33,42 @@ extern u8                  D_801F5870[16];
 extern u8                  D_801F5880[16];
 extern u8                  D_801F5890[4][4];
 extern u8                  D_801F58A0[][15];
-extern u8                  D_801F58C0;
-extern u8                  D_801F58C3;
-extern u16                 D_801F58C4;
-extern u8                  D_801F58C6;
-extern u8                  D_801F58C7;
-extern u8                  D_801F58C8;
-extern u8                  D_801F58C9;
-extern u16                 D_801F58CA;
-extern u16                 D_801F58CC;
-extern u16 g_Area075OpponentGauge[1]; /* D_801F58CC, the gauge Area_ContestPartnerPress lowers on its timing table */
-extern u8  D_801F58CE[2];
-extern u8  D_801F58D0;
-extern u8  D_801F58D1;
 
-extern u8 D_801F58D2;
+/* Rope-pull contest state at 0x801F58C0..0x801F58D3. */
+typedef union Area075ContestState {
+    struct {
+        u8  phase;            /* 0x00: D_801F58C0 */
+        u8  pad_01[2];        /* 0x01 */
+        u8  pose;             /* 0x03: D_801F58C3 */
+        u16 timer;            /* 0x04: D_801F58C4 */
+        u8  flags;            /* 0x06: D_801F58C6 */
+        u8  miss_count;       /* 0x07: D_801F58C7 */
+        u8  idle_frames;      /* 0x08: D_801F58C8 */
+        u8  pattern_row;      /* 0x09: D_801F58C9 */
+        u16 player_dist;      /* 0x0A: D_801F58CA */
+        u16 opponent_dist[1]; /* 0x0C: D_801F58CC */
+        u8  slots[2];         /* 0x0E: D_801F58CE */
+        u8  partner_actor;    /* 0x10: D_801F58D0 */
+        u8  foreman_actor;    /* 0x11: D_801F58D1 */
+        u8  seq;              /* 0x12: D_801F58D2 */
+        u8  step_index;       /* 0x13: D_801F58D3 */
+    } f;
 
-extern u8 D_801F58D3;
+    u8 raw[0x14];
+} Area075ContestState;
+
+ASSERT_SIZE(Area075ContestState, 0x14);
+DECOMP_STATIC_ASSERT(Area075ContestState_pose, DECOMP_OFFSETOF(Area075ContestState, f.pose) == 0x03);
+DECOMP_STATIC_ASSERT(Area075ContestState_timer, DECOMP_OFFSETOF(Area075ContestState, f.timer) == 0x04);
+DECOMP_STATIC_ASSERT(Area075ContestState_player_dist, DECOMP_OFFSETOF(Area075ContestState, f.player_dist) == 0x0A);
+DECOMP_STATIC_ASSERT(Area075ContestState_opponent_dist, DECOMP_OFFSETOF(Area075ContestState, f.opponent_dist) == 0x0C);
+DECOMP_STATIC_ASSERT(Area075ContestState_slots, DECOMP_OFFSETOF(Area075ContestState, f.slots) == 0x0E);
+DECOMP_STATIC_ASSERT(Area075ContestState_step_index, DECOMP_OFFSETOF(Area075ContestState, f.step_index) == 0x13);
+
+/* D_801F58C0 */
+extern Area075ContestState g_Area075Contest;
+/* D_801F58CA */
+extern u16                 g_Area075PlayerGauge;
 
 void Area_AnswerForemanStartTest(void);
 void Area_AnswerForemanReady(void);

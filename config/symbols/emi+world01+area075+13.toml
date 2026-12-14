@@ -30,4 +30,5 @@ Area_DoNothing_801F4FCC = { addr = 0x801F4FCC, type = "func", source = "Area bod
 g_AreaModeHandlers = { addr = 0x801F4FD4, type = "Callback", size = 0xC, source = "routine table dispatched by Area_RunMode (Mode byte)" }
 g_AreaLoad = { addr = 0x801F576C, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaSubStepHandlers = { addr = 0x801F5808, type = "Callback", size = 0x8, source = "same reads as g_AreaSubStepHandlers in emi/world01/area041/13" }
-g_Area075OpponentGauge = { addr = 0x801F58CC, type = "u16", size = 0x2, alias = true, source = "D_801F58CC, the gauge func_801F45A8 lowers on its timing table (func_801F46D4 lowers D_801F58CA on the pad), as a one-element array: func_801F45A8 stores the lowered gauge through it so the store stays an in-record access ordered before the effect-counter step." }
+g_Area075Contest = { addr = 0x801F58C0, type = "Area075ContestState", size = 0x14, source = "Rope-pull contest state block (0x801F58C0..0x801F58D3) indexed from pose (+0x03) in Area_DealPhase and from slots (+0x0E) in Area_ContestPartnerPress." }
+g_Area075PlayerGauge = { addr = 0x801F58CA, type = "u16", size = 0x2, alias = true, source = "Alias of g_Area075Contest.f.player_dist (+0x0A) so Area_DealPhase hoists its load ahead of the stack frame without folding it onto the +0x03 base register." }

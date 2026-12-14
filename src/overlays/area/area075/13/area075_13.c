@@ -11,11 +11,11 @@ static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mode);
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
 MATCH void func_801F2CE4(void) {
-    D_801F58CE[SELF(Actor)->param.value] = SELF(SpawnedActor) - g_SpawnedActors;
-    SELF(Actor)->counter                 = 0x80;
-    SELF(Actor)->vel.x                   = 0;
-    SELF(Actor)->vars[3]                 = 0x1E;
-    SELF(Actor)->tint.delta.r            = -0x80;
+    g_Area075Contest.f.slots[SELF(Actor)->param.value] = SELF(SpawnedActor) - g_SpawnedActors;
+    SELF(Actor)->counter                               = 0x80;
+    SELF(Actor)->vel.x                                 = 0;
+    SELF(Actor)->vars[3]                               = 0x1E;
+    SELF(Actor)->tint.delta.r                          = -0x80;
     SELF(Actor)->header.mode += 1;
 }
 
@@ -116,18 +116,18 @@ MATCH void Area_StartEvent30(void) {
 
 /* func_801F31D0 */
 MATCH void Area_MarkActorSlot(void) {
-    D_801F58D1 = g_CurrentActor - g_Actors;
+    g_Area075Contest.f.foreman_actor = g_CurrentActor - g_Actors;
 }
 
 /* func_801F321C */
 MATCH void Area_MarkActorSlot_801F321C(void) {
-    D_801F58D0 = g_CurrentActor - g_Actors;
+    g_Area075Contest.f.partner_actor = g_CurrentActor - g_Actors;
 }
 
 /* func_801F3268 */
 MATCH void Area_ShowSlotEffects(void) {
-    g_SpawnedActors[D_801F58CE[0]].header.mode = 2;
-    g_SpawnedActors[D_801F58CE[1]].header.mode = 2;
+    g_SpawnedActors[g_Area075Contest.f.slots[0]].header.mode = 2;
+    g_SpawnedActors[g_Area075Contest.f.slots[1]].header.mode = 2;
 }
 
 MATCH void func_801F32C8(void) {
@@ -197,8 +197,8 @@ MATCH void func_801F346C(void) {
 MATCH void func_801F3530(void) {
     s32 step = !(g_FrameCount & 0x3);
 
-    g_SpawnedActors[D_801F58CE[0]].vx -= step;
-    g_SpawnedActors[D_801F58CE[1]].vx -= step;
+    g_SpawnedActors[g_Area075Contest.f.slots[0]].vx -= step;
+    g_SpawnedActors[g_Area075Contest.f.slots[1]].vx -= step;
     if (g_ScriptVars[0] < 0x20) {
         g_ScriptState->cursor -= 2;
     }
@@ -304,43 +304,43 @@ MATCH void Area_PressesEvent(void) {
             break;
         case 5:
             if (g_ScriptVars[0] == 3) {
-                u8* flags = &D_801F58C6;
+                u8* flags = &g_Area075Contest.f.flags;
 
                 Area_ContestReset();
-                D_801F58C0 = 2;
-                D_801F58C3 = 0;
-                D_801F58C9 = 0;
+                g_Area075Contest.f.phase       = 2;
+                g_Area075Contest.f.pose        = 0;
+                g_Area075Contest.f.pattern_row = 0;
                 *flags |= 8;
-                SELF_SET(&g_Actors[D_801F58D0]);
+                SELF_SET(&g_Actors[g_Area075Contest.f.partner_actor]);
                 Script_Request(2);
                 SELF(Actor)->mirror         = 1;
                 g_SaveData.scene_event.step = 6;
             }
             break;
         case 6:
-            if (D_801F58CC < 0x579) {
-                D_801F58C0                  = 0;
+            if (g_Area075Contest.f.opponent_dist[0] < 0x579) {
+                g_Area075Contest.f.phase    = 0;
                 g_SaveData.scene_event.step = 7;
                 g_ScriptVars[0]++;
             }
             break;
         case 7:
             if (g_ScriptVars[0] == 6) {
-                D_801F58C0                  = 2;
-                D_801F58C3                  = 1;
+                g_Area075Contest.f.phase    = 2;
+                g_Area075Contest.f.pose     = 1;
                 g_SaveData.scene_event.step = 8;
             }
             break;
         case 8:
-            if (D_801F58CA < 0x579) {
-                D_801F58C0                  = 0;
+            if (g_Area075Contest.f.player_dist < 0x579) {
+                g_Area075Contest.f.phase    = 0;
                 g_SaveData.scene_event.step = 9;
                 g_ScriptVars[0]++;
             }
             break;
         case 9:
             if (g_ScriptVars[0] == 9) {
-                u8* flags = &D_801F58C6;
+                u8* flags = &g_Area075Contest.f.flags;
 
                 UI_MessageStartArea(0x17);
                 g_GameRequest = GAME_REQUEST_MESSAGE;
@@ -350,24 +350,24 @@ MATCH void Area_PressesEvent(void) {
             break;
         case 10:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-                D_801F58C0 = 2;
-                D_801F58C3 = 0;
-                D_801F58C9 = 0;
-                SELF_SET(&g_Actors[D_801F58D0]);
+                g_Area075Contest.f.phase       = 2;
+                g_Area075Contest.f.pose        = 0;
+                g_Area075Contest.f.pattern_row = 0;
+                SELF_SET(&g_Actors[g_Area075Contest.f.partner_actor]);
                 Script_Request(2);
                 SELF(Actor)->mirror         = 1;
                 g_SaveData.scene_event.step = 0xB;
             }
             break;
         case 11:
-            if (abs(D_801F58CA - D_801F58CC) >= 0x97) {
+            if (abs(g_Area075Contest.f.player_dist - g_Area075Contest.f.opponent_dist[0]) >= 0x97) {
                 g_SaveData.scene_event.step = 0xC;
                 g_ScriptVars[0]++;
             }
             break;
         case 12:
-            if (D_801F58CC < 0x47F) {
-                D_801F58C0                  = 0;
+            if (g_Area075Contest.f.opponent_dist[0] < 0x47F) {
+                g_Area075Contest.f.phase    = 0;
                 g_SaveData.scene_event.step = 0xD;
                 g_ScriptVars[0]++;
             }
@@ -388,13 +388,13 @@ MATCH void Area_PressesEvent(void) {
         case 20:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 Area_ContestReset();
-                D_801F58C0 = 2;
-                D_801F58C3 = 0;
-                D_801F58C4 = 0x78;
-                SELF_SET(&g_Actors[D_801F58D0]);
+                g_Area075Contest.f.phase = 2;
+                g_Area075Contest.f.pose  = 0;
+                g_Area075Contest.f.timer = 0x78;
+                SELF_SET(&g_Actors[g_Area075Contest.f.partner_actor]);
                 Script_Request(2);
                 SELF(Actor)->mirror = 1;
-                SELF_SET(&g_Actors[D_801F58D1]);
+                SELF_SET(&g_Actors[g_Area075Contest.f.foreman_actor]);
                 Script_Request(2);
                 SELF(Actor)->mirror = 0;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
@@ -405,7 +405,7 @@ MATCH void Area_PressesEvent(void) {
             Area_ContestRunPhase();
             break;
         case 30:
-            g_Actors[D_801F58D0].script_cursor += 1;
+            g_Actors[g_Area075Contest.f.partner_actor].script_cursor += 1;
             g_Game.members[0].u.field.slide_counter += 1;
             g_SaveData.scene_event.step = 0x1F;
             break;
@@ -475,19 +475,19 @@ MATCH static void Area_StartGeneFoundEvent(void) {
 
 /* func_801F4034 */
 MATCH static void Area_ContestReset(void) {
-    D_801F58C0 = 0;
-    D_801F58C6 = 0;
-    D_801F58C7 = 0;
-    D_801F58C8 = 0;
-    D_801F58D2 = 0;
-    D_801F58D3 = 0;
-    D_801F58CC = 0x5DC;
-    D_801F58CA = 0x5DC;
+    g_Area075Contest.f.phase            = 0;
+    g_Area075Contest.f.flags            = 0;
+    g_Area075Contest.f.miss_count       = 0;
+    g_Area075Contest.f.idle_frames      = 0;
+    g_Area075Contest.f.seq              = 0;
+    g_Area075Contest.f.step_index       = 0;
+    g_Area075Contest.f.opponent_dist[0] = 0x5DC;
+    g_Area075Contest.f.player_dist      = 0x5DC;
 }
 
 /* func_801F4080 */
 MATCH static void Area_ContestRunPhase(void) {
-    D_801F5820[D_801F58C0]();
+    D_801F5820[g_Area075Contest.f.phase]();
     Area_ContestDrawCounters();
 }
 
@@ -504,48 +504,48 @@ MATCH void Area_DealPhase(void) {
     u8  count;
     s32 result;
 
-    state = &D_801F58C3;
+    state = &g_Area075Contest.raw[3];
     index = state[0];
-    if (D_801F58CA < 0x1F5) {
+    if (g_Area075PlayerGauge < 0x1F5) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
         if (D_801F5890[index][2] != 0) {
-            SELF_SET(&g_Actors[D_801F58D1]);
+            SELF_SET(&g_Actors[g_Area075Contest.f.foreman_actor]);
             Script_Request(D_801F5890[index][2]);
             SELF(Actor)->mirror = 0;
         }
         result = 4;
     } else {
-        D_801F58C7 = 0;
-        D_801F58C8 = 0;
-        D_801F58C9 = D_801F5870[RANDOM_MASK(0xF)];
-        /* FAKE: cse folds the constant base into absolute symbol loads. */
+        /* FAKE: cse folds miss_count onto state and folds state into absolute symbol loads. */
         FAKE_OPAQUE(state);
+        g_Area075Contest.f.miss_count  = 0;
+        g_Area075Contest.f.idle_frames = 0;
+        g_Area075Contest.f.pattern_row = D_801F5870[RANDOM_MASK(0xF)];
         state[0x10] += 1;
         if (state[0x10] >= D_801F5858[state[0xF]].count) {
             state[0xF]  = D_801F5880[RANDOM_MASK(0xF)];
             state[0x10] = 0;
         }
-        seq        = state[0xF];
-        count      = state[0x10];
-        step       = D_801F5858[seq].steps[count * 2] - 1;
-        state[0]   = step;
-        D_801F58C4 = D_801F5858[seq].steps[count * 2 + 1];
+        seq                      = state[0xF];
+        count                    = state[0x10];
+        step                     = D_801F5858[seq].steps[count * 2] - 1;
+        state[0]                 = step;
+        g_Area075Contest.f.timer = D_801F5858[seq].steps[count * 2 + 1];
         if (D_801F5890[index][step] != 0) {
-            SELF_SET(&g_Actors[D_801F58D1]);
+            SELF_SET(&g_Actors[g_Area075Contest.f.foreman_actor]);
             Script_Request(D_801F5890[index][step]);
             SELF(Actor)->mirror = 0;
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
         result = 2;
     }
-    D_801F58C0 = result;
+    g_Area075Contest.f.phase = result;
 }
 
 /* func_801F42F0 */
 MATCH void Area_ContestPhasePlay(void) {
     u16* timer;
 
-    switch (D_801F58C3) {
+    switch (g_Area075Contest.f.pose) {
         case 2:
             Area_ContestPartnerPress();
         case 1:
@@ -559,19 +559,20 @@ MATCH void Area_ContestPhasePlay(void) {
             break;
     }
 
-    timer = &D_801F58C4;
+    timer = &g_Area075Contest.f.timer;
     *timer -= 1;
     if (*timer == 0) {
-        if (!(D_801F58C6 & 0x8)) {
-            D_801F58C0 = 1;
+        if (!(g_Area075Contest.f.flags & 0x8)) {
+            g_Area075Contest.f.phase = 1;
         } else {
             *timer = 10000;
         }
     }
 
-    if (!(D_801F58C6 & 0x8)) {
-        if (D_801F58C7 >= 4 || D_801F58C8 >= 0x1F || abs(D_801F58CA - D_801F58CC) >= 0xC9) {
-            D_801F58C0 = 3;
+    if (!(g_Area075Contest.f.flags & 0x8)) {
+        if (g_Area075Contest.f.miss_count >= 4 || g_Area075Contest.f.idle_frames >= 0x1F ||
+            abs(g_Area075Contest.f.player_dist - g_Area075Contest.f.opponent_dist[0]) >= 0xC9) {
+            g_Area075Contest.f.phase = 3;
         }
     }
 }
@@ -590,16 +591,16 @@ MATCH void Area_ContestPhaseReached(void) {
     SYS_ClearFlag(g_SaveData.scene_event_flags, 0x41);
     if (g_ScenarioState.scenario_id == SCENARIO_JUNK_TOWN) {
         SYS_SetFlag(g_SaveData.scene_event_flags - 0x50, 0);
-        actor_id                          = &D_801F58D1;
+        actor_id                          = &g_Area075Contest.f.foreman_actor;
         g_Actors[*actor_id].script_index  = 4;
         g_Actors[*actor_id].script_cursor = 0;
         FAKE_BARRIER(); /* FAKE: keeps the second actor's id load below the first actor's halfword store. */
-        g_Actors[D_801F58D0].script_index  = 5;
-        g_Actors[D_801F58D0].script_cursor = 0;
-        g_SaveData.scene_event.mode        = 0;
-        g_SaveData.scene_event.step        = 0;
-        g_ScenarioState.step               = 5;
-        g_ScenarioState.sub_step           = 0;
+        g_Actors[g_Area075Contest.f.partner_actor].script_index  = 5;
+        g_Actors[g_Area075Contest.f.partner_actor].script_cursor = 0;
+        g_SaveData.scene_event.mode                              = 0;
+        g_SaveData.scene_event.step                              = 0;
+        g_ScenarioState.step                                     = 5;
+        g_ScenarioState.sub_step                                 = 0;
         Scene_SetupParty(5);
         g_ScriptVars[0] = 30;
     }
@@ -610,11 +611,11 @@ MATCH void Area_ContestPhaseReached(void) {
 MATCH static void Area_ContestPartnerPress(void) {
     Actor* actor;
 
-    if (D_801F58A0[D_801F58C9][D_801F58C4 % 15] != 0) {
+    if (D_801F58A0[g_Area075Contest.f.pattern_row][g_Area075Contest.f.timer % 15] != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
-        g_Area075OpponentGauge[0] = D_801F58CC - (RANDOM_MOD(2) + 4);
-        g_SpawnedActors[D_801F58CE[0]].vx -= 1;
-        actor = &g_Actors[D_801F58CE[2]];
+        g_Area075Contest.f.opponent_dist[0] = g_Area075Contest.f.opponent_dist[0] - (RANDOM_MOD(2) + 4);
+        g_SpawnedActors[g_Area075Contest.f.slots[0]].vx -= 1;
+        actor = &g_Actors[g_Area075Contest.f.partner_actor];
         SELF_SET(actor);
         actor->anim_delay = 1;
         Script_AnimStepLoop();
@@ -628,34 +629,34 @@ MATCH static void Area_ContestPlayerPress(void) {
 
     if (g_PadStates[0].pressed & PADRdown) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
-        timer = &D_801F58CA;
+        timer = &g_Area075Contest.f.player_dist;
         *timer -= RANDOM_MOD(2) + 4;
-        g_SpawnedActors[D_801F58CE[1]].vx -= 1;
+        g_SpawnedActors[g_Area075Contest.f.slots[1]].vx -= 1;
         SELF_SET(&g_Game);
         g_Game.members[0].anim_delay = 1;
         Script_AnimStepLoop();
-        D_801F58C8 = 0;
+        g_Area075Contest.f.idle_frames = 0;
     } else {
-        counter = &D_801F58C8;
+        counter = &g_Area075Contest.f.idle_frames;
         *counter += 1;
     }
 }
 
 MATCH static void func_801F47BC(void) {
-    if ((D_801F58C6 & 0x8) != 0) {
+    if ((g_Area075Contest.f.flags & 0x8) != 0) {
         return;
     }
     if ((g_PadStates[0].pressed & PADRdown) == 0) {
         return;
     }
-    g_SpawnedActors[D_801F58CE[1]].vx -= 1;
+    g_SpawnedActors[g_Area075Contest.f.slots[1]].vx -= 1;
     SELF_SET(&g_Game);
     g_Game.members[0].anim_delay = 1;
     Script_AnimStepLoop();
-    D_801F58C7 += 1;
+    g_Area075Contest.f.miss_count += 1;
 }
 
-/* Draws the two counter panels, D_801F58CA and D_801F58CC as two-digit pairs, blinking while bit 2 of D_801F58C6 is set and skipped while bit 0 is. */
+/* Draws the two counter panels, player_dist and opponent_dist as two-digit pairs, blinking while bit 2 of flags is set and skipped while bit 0 is. */
 /* func_801F4874 */
 MATCH static void Area_ContestDrawCounters(void) {
     u8  shown;
@@ -665,15 +666,15 @@ MATCH static void Area_ContestDrawCounters(void) {
     u8  tens;
     u8  ones;
 
-    if (D_801F58C6 & 4) {
+    if (g_Area075Contest.f.flags & 4) {
         shown = (g_FrameCount & 0xC) != 0;
     } else {
         shown = 1;
     }
-    blink = (abs(D_801F58CA - D_801F58CC) >= 0x97) << 1;
-    if ((D_801F58C6 & 1) == 0) {
-        tens = D_801F58CA / 100;
-        ones = D_801F58CA % 100;
+    blink = (abs(g_Area075Contest.f.player_dist - g_Area075Contest.f.opponent_dist[0]) >= 0x97) << 1;
+    if ((g_Area075Contest.f.flags & 1) == 0) {
+        tens = g_Area075Contest.f.player_dist / 100;
+        ones = g_Area075Contest.f.player_dist % 100;
         UI_WindowDrawPanel(0x18, 0x20, 0x54, 0x11, 0);
         buffer = g_UITextFormatBuffer;
         TEXT_Format(buffer, g_AreaContestDistanceFormat, (u8)tens, (u8)ones);
@@ -682,8 +683,8 @@ MATCH static void Area_ContestDrawCounters(void) {
         if (shown) {
             UI_TextDraw(0x2A, 0x22, blink, 6, buffer);
         }
-        tens = D_801F58CC / 100;
-        ones = D_801F58CC % 100;
+        tens = g_Area075Contest.f.opponent_dist[0] / 100;
+        ones = g_Area075Contest.f.opponent_dist[0] % 100;
         UI_WindowDrawPanel(0x90, 0x20, 0x54, 0x11, 0);
         TEXT_Format(buffer, g_AreaContestDistanceFormat, (u8)tens, (u8)ones);
         separator  = &g_UITextFormatBuffer[2];

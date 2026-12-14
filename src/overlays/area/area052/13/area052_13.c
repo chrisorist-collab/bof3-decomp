@@ -408,7 +408,7 @@ MATCH void func_801F3F34(void) {
             g_ScriptVars[3]              = 1;
             g_SaveData.scene_event_timer = 16;
             g_SaveData.scene_event.step  = 1;
-            D_801F5071                   = 0;
+            g_AreaDefRows[0].setup[1]    = 0;
             break;
 
         case 1:
@@ -421,7 +421,7 @@ MATCH void func_801F3F34(void) {
         case 2:
             if (--g_SaveData.scene_event_timer == 0) {
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 0x24);
-                D_801F5071 = -1;
+                ((s8*)g_AreaDefRows[0].setup)[1] = -1;
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;
@@ -444,7 +444,7 @@ MATCH void func_801F3F34(void) {
         case 20:
             g_ScriptVars[3]              = 10;
             g_SaveData.scene_event_timer = 16;
-            D_801F5071                   = 0;
+            g_AreaDefRows[0].setup[1]    = 0;
             g_SaveData.scene_event.step  = 21;
             break;
 
@@ -458,7 +458,7 @@ MATCH void func_801F3F34(void) {
         case 22:
             if (--g_SaveData.scene_event_timer == 0) {
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 0x26);
-                D_801F5071 = -1;
+                ((s8*)g_AreaDefRows[0].setup)[1] = -1;
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;
@@ -468,7 +468,7 @@ MATCH void func_801F3F34(void) {
         case 40:
             g_ScriptVars[3]              = 20;
             g_SaveData.scene_event_timer = 16;
-            D_801F5071                   = 0;
+            g_AreaDefRows[0].setup[1]    = 0;
             g_SaveData.scene_event.step  = 41;
             break;
 
@@ -482,7 +482,7 @@ MATCH void func_801F3F34(void) {
         case 42:
             if (--g_SaveData.scene_event_timer == 0) {
                 SYS_ClearFlag(g_SaveData.scene_event_flags, 0x25);
-                D_801F5071 = -1;
+                ((s8*)g_AreaDefRows[0].setup)[1] = -1;
                 Game_ClearScriptActive();
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = 0;
