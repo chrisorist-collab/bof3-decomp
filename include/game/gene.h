@@ -79,6 +79,7 @@ typedef enum GeneAffinity {
     GENE_AFFINITY_WARRIOR      = 11,
     GENE_AFFINITY_COUNTER      = 12,
     GENE_AFFINITY_BEHEMOTH     = 13,
+    GENE_AFFINITY_COUNT        = 14
 } GeneAffinity;
 
 typedef struct Gene {

@@ -8786,7 +8786,6 @@ src/overlays/battle/battle/15/battle_15.h:D_800B6C90
 src/overlays/battle/battle/15/battle_15.h:D_800B6D00
 src/overlays/battle/battle/15/battle_15.h:D_800B6D1C
 src/overlays/battle/battle/15/battle_15.h:D_800B6EC4
-src/overlays/battle/battle/15/battle_15.h:D_800B6F60
 src/overlays/battle/battle/15/battle_15.h:D_800B7070
 src/overlays/battle/battle/15/battle_15.h:D_800B7070
 src/overlays/battle/battle/15/battle_15.h:D_800B7088
@@ -8908,7 +8907,6 @@ src/overlays/battle/battle/15/battle_actor_effects.c:g_BattleLearnOdds
 src/overlays/battle/battle/15/battle_actor_effects.c:g_BattleUpdateAfterimageModeHandlers
 src/overlays/battle/battle/15/battle_actor_effects.c:handlers
 src/overlays/battle/battle/15/battle_attack_command.c:g_BattleAttackCommandStepHandlers
-src/overlays/battle/battle/15/battle_command_text.c:D_800B6F60
 src/overlays/battle/battle/15/battle_command_text.c:D_800B7070
 src/overlays/battle/battle/15/battle_command_text.c:D_800B7070
 src/overlays/battle/battle/15/battle_command_text.c:D_800B7088

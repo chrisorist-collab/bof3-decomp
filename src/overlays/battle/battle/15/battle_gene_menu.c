@@ -1265,46 +1265,46 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     character = &g_SaveData.characters[g_Game.members[g_Battle.active_battler].character_index];
 
     for (i = 0; i < 14; i++) {
-        D_800B6F60[i] = 0;
+        g_BattleGeneAffinity[i] = 0;
     }
     for (i = 0; i < g_Battle.gene_count; i++) {
         if (g_Battle.genes[i] == 10 || g_Battle.genes[i] == 11 || g_Battle.genes[i] == 12) {
             continue;
         }
         for (j = 0; j < 14; j++) {
-            D_800B6F60[j] += D_800B4D7C[g_Battle.genes[i]][j];
+            g_BattleGeneAffinity[j] += D_800B4D7C[g_Battle.genes[i]][j];
         }
     }
     for (i = 0; i < g_Battle.gene_count; i++) {
         if (g_Battle.genes[i] == 11) {
             for (j = 0; j < 10; j++) {
-                D_800B6F60[j] *= -1;
+                g_BattleGeneAffinity[j] *= -1;
             }
         }
     }
     for (i = 0; i < g_Battle.gene_count; i++) {
         if (g_Battle.genes[i] == 10) {
             for (j = 0; j < 14; j++) {
-                D_800B6F60[j] *= 2;
+                g_BattleGeneAffinity[j] *= 2;
             }
         }
     }
     for (i = 0; i < g_Battle.gene_count; i++) {
         if (g_Battle.genes[i] == 12) {
             for (j = 0; j < 14; j++) {
-                if (D_800B6F60[j] == 0) {
+                if (g_BattleGeneAffinity[j] == 0) {
                     if (RANDOM_MOD(10) == 0) {
                         if RANDOM_MASK (1) {
-                            D_800B6F60[j]++;
+                            g_BattleGeneAffinity[j]++;
                         } else {
-                            D_800B6F60[j]--;
+                            g_BattleGeneAffinity[j]--;
                         }
                     }
                 } else if RANDOM_MASK (1) {
                     if RANDOM_MASK (1) {
-                        D_800B6F60[j]++;
+                        g_BattleGeneAffinity[j]++;
                     } else {
-                        D_800B6F60[j]--;
+                        g_BattleGeneAffinity[j]--;
                     }
                 }
             }
@@ -1312,15 +1312,15 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     }
 
     D_800B6F58 = 0;
-    if (D_800B6F60[13] > 0) {
+    if (g_BattleGeneAffinity[13] > 0) {
         D_800B6F58 = 3;
-    } else if (D_800B6F60[11] > 0) {
+    } else if (g_BattleGeneAffinity[11] > 0) {
         D_800B6F58 = 2;
-    } else if (D_800B6F60[10] >= 2) {
+    } else if (g_BattleGeneAffinity[10] >= 2) {
         D_800B6F58 = 1;
     }
 
-    percent = D_800B4E78[D_800B6F58][0] + Battle_GetAffinityBonus(D_800B6F60[5]);
+    percent = D_800B4E78[D_800B6F58][0] + Battle_GetAffinityBonus(g_BattleGeneAffinity[5]);
     if (percent > 0) {
         g_BattleStatDisplayTemplate.max_hp = Battle_ScaleByPercent(character->base.max_hp, percent * 10);
     } else {
@@ -1332,7 +1332,7 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     chr->hp           = stat;
 
     g_BattleStatDisplayTemplate.power = chr->base.power;
-    percent                           = D_800B4E78[D_800B6F58][1] + Battle_GetAffinityBonus(D_800B6F60[6]);
+    percent                           = D_800B4E78[D_800B6F58][1] + Battle_GetAffinityBonus(g_BattleGeneAffinity[6]);
     if (percent > 0) {
         stat = Battle_ScaleStat(chr->base.power, percent * 10);
     } else {
@@ -1343,7 +1343,7 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     chr->stats.power                  = stat;
 
     g_BattleStatDisplayTemplate.defense = chr->base.defense;
-    percent                             = D_800B4E78[D_800B6F58][2] + Battle_GetAffinityBonus(D_800B6F60[7]);
+    percent                             = D_800B4E78[D_800B6F58][2] + Battle_GetAffinityBonus(g_BattleGeneAffinity[7]);
     if (percent > 0) {
         stat = Battle_ScaleStat(chr->base.defense, percent * 10);
     } else {
@@ -1354,7 +1354,7 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     chr->stats.defense                  = stat;
 
     g_BattleStatDisplayTemplate.agility = chr->base.agility;
-    percent                             = D_800B4E78[D_800B6F58][3] + Battle_GetAffinityBonus(D_800B6F60[8]);
+    percent                             = D_800B4E78[D_800B6F58][3] + Battle_GetAffinityBonus(g_BattleGeneAffinity[8]);
     if (percent > 0) {
         stat = Battle_ScaleStat(chr->base.agility, percent * 10);
     } else {
@@ -1365,7 +1365,7 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     chr->stats.agility                  = stat;
 
     g_BattleStatDisplayTemplate.intelligence = chr->base.intelligence;
-    percent                                  = D_800B4E78[D_800B6F58][4] + Battle_GetAffinityBonus(D_800B6F60[9]);
+    percent = D_800B4E78[D_800B6F58][4] + Battle_GetAffinityBonus(g_BattleGeneAffinity[9]);
     if (percent > 0) {
         stat = Battle_ScaleStat(chr->base.intelligence, percent * 10);
     } else {
@@ -1378,7 +1378,7 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     j          = 0;
     D_800B6F5C = 0;
     for (i = 0; i < 5; i++) {
-        if (D_800B6F60[i] > 0) {
+        if (g_BattleGeneAffinity[i] > 0) {
             D_800B6F5C = i + 1;
             j++;
         }
@@ -1386,7 +1386,8 @@ MATCH static void Battle_RebuildFormAffinities(u8 value) {
     if (j >= 2) {
         D_800B6F5C = 6;
     }
-    func_800A7694(D_800B6F60[0], D_800B6F60[1], D_800B6F60[2], D_800B6F60[3], D_800B6F60[4]);
+    func_800A7694(g_BattleGeneAffinity[0], g_BattleGeneAffinity[1], g_BattleGeneAffinity[2], g_BattleGeneAffinity[3],
+                  g_BattleGeneAffinity[4]);
     Battle_BuildGeneActionList();
 }
 
@@ -1535,46 +1536,46 @@ MATCH static void Battle_BuildGeneActionList(void) {
         dest->abilities.attack[count] = value;
         count++;
     }
-    if (D_800B6F60[0] > 0) {
+    if (g_BattleGeneAffinity[0] > 0) {
         count = Battle_AppendComboIds(0, count);
-        if (D_800B6F69 > 0) {
+        if (g_BattleGeneAffinity[9] > 0) {
             count = Battle_AppendComboIds(5, count);
         }
-        if (D_800B6F63 > 0) {
+        if (g_BattleGeneAffinity[3] > 0) {
             count = Battle_AppendComboIds(0xE, count);
         }
     }
-    if (D_800B6F61 > 0) {
+    if (g_BattleGeneAffinity[1] > 0) {
         count = Battle_AppendComboIds(1, count);
-        if (D_800B6F69 > 0) {
+        if (g_BattleGeneAffinity[9] > 0) {
             count = Battle_AppendComboIds(6, count);
         }
     }
-    if (D_800B6F62 > 0) {
+    if (g_BattleGeneAffinity[2] > 0) {
         count = Battle_AppendComboIds(2, count);
-        if (D_800B6F69 > 0) {
+        if (g_BattleGeneAffinity[9] > 0) {
             count = Battle_AppendComboIds(7, count);
         }
     }
-    if (D_800B6F63 > 0) {
+    if (g_BattleGeneAffinity[3] > 0) {
         count = Battle_AppendComboIds(3, count);
-        if (D_800B6F69 > 0) {
+        if (g_BattleGeneAffinity[9] > 0) {
             count = Battle_AppendComboIds(8, count);
         }
     }
-    if (D_800B6F64 > 0) {
+    if (g_BattleGeneAffinity[4] > 0) {
         count = Battle_AppendComboIds(4, count);
-        if (D_800B6F69 > 0) {
+        if (g_BattleGeneAffinity[9] > 0) {
             count = Battle_AppendComboIds(9, count);
         }
     }
-    if (D_800B6F6C > 0) {
+    if (g_BattleGeneAffinity[12] > 0) {
         count = Battle_AppendComboIds(0xC, count);
     }
-    if (D_800B6F6B > 0) {
+    if (g_BattleGeneAffinity[11] > 0) {
         count = Battle_AppendComboIds(0xB, count);
     }
-    if (D_800B6F69 > 0) {
+    if (g_BattleGeneAffinity[9] > 0) {
         count = Battle_AppendComboIds(0xD, count);
     }
     dest->abilities.attack[count] = 0xD9;

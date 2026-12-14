@@ -484,14 +484,8 @@ extern char                   s_BattlePanelEquipLabel[5];
 extern u8                     s_BattleEquipment[6];
 extern u8                     D_800B6F58;
 extern u8                     D_800B6F5C;
-extern s8                     D_800B6F60[];
-extern s8                     D_800B6F61;
-extern s8                     D_800B6F62;
-extern s8                     D_800B6F63;
-extern s8                     D_800B6F64;
-extern s8                     D_800B6F69;
-extern s8                     D_800B6F6B;
-extern s8                     D_800B6F6C;
+/* D_800B6F60 */
+extern s8                     g_BattleGeneAffinity[GENE_AFFINITY_COUNT];
 extern u8                     D_800B7070[][6]; /* Flag bytes read back by the panel: one u8 per table entry. */
 extern u8                     D_800B7088[][2]; /* Flag bytes cleared at a two-byte stride. */
 extern u8                     D_800B70B8[];
