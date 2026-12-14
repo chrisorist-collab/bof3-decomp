@@ -1334,6 +1334,27 @@ def _emit_inputs_digest(root: Path, images_dir: Path | None, *, host_sdk: bool) 
     return h.hexdigest()
 
 
+def _sdk_headers(sdk: Path) -> list[Path]:
+    return sorted(p for p in sdk.rglob("*.h") if p.name != "stddef.h")
+
+
+def _emit_outputs_present(root: Path, out: Path, *, host_sdk: bool) -> bool:
+    """A matching input digest cannot detect a partially cleaned output tree."""
+    manifest = out / "sources.tsv"
+    if not manifest.is_file():
+        return False
+    rows = manifest.read_text(encoding="utf-8").splitlines()
+    required = {out / "slots.c", out / "native_slots.h"}
+    for row in rows:
+        wrapper = out / row.partition("\t")[0]
+        required.update((wrapper, wrapper.parent / "prefix.h"))
+    if host_sdk:
+        sdk = root / "include/platform/psx/psyq"
+        required.add(out / "stub_platform.c")
+        required.update(out / "psyq" / p.relative_to(sdk) for p in _sdk_headers(sdk))
+    return bool(rows) and all(path.is_file() for path in required)
+
+
 def emit(
     root: Path, out: Path, images_dir: Path | None, *, host_sdk: bool = True
 ) -> int:
@@ -1342,9 +1363,8 @@ def emit(
     stamp = out / ".inputs"
     if (
         stamp.is_file()
-        and (out / "sources.tsv").is_file()
-        and (out / "slots.c").is_file()
         and stamp.read_text(encoding="utf-8").strip() == digest
+        and _emit_outputs_present(root, out, host_sdk=host_sdk)
     ):
         return 0
     units = native_unit_rows(root, host_sdk=host_sdk)
@@ -1765,7 +1785,7 @@ def emit_host_sdk(root: Path, out: Path, clang: str | None) -> None:
     sdk = root / "include/platform/psx/psyq"
     # Leave <stddef.h> to the compiler, including in an existing build tree.
     (out / "stddef.h").unlink(missing_ok=True)
-    headers = sorted(p for p in sdk.rglob("*.h") if p.name != "stddef.h")
+    headers = _sdk_headers(sdk)
     texts = {p: host_sdk_text(p.read_text(encoding="latin-1")) for p in headers}
     gpu = sdk / "libgpu.h"
     texts[gpu] = host_gpu_text(texts[gpu])

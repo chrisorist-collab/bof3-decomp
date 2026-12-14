@@ -5,6 +5,34 @@ commands see [`tools/README.md`](../tools/README.md).
 
 ## Configure Decomp from a host build
 
+In a CMake 3.24 project with C enabled, prepare the sources once per output directory.
+Use the same CMake directory for preparation and target creation so each wrapper keeps
+its source file's include directory. Supply a PsyQ provider target and, optionally, a
+header to include before each image's prefix.
+
+```cmake
+include("${decomp}/cmake/native.cmake")
+decomp_prepare(game PYTHON "${Python3_EXECUTABLE}" OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/decomp")
+add_library(game_objects OBJECT)
+decomp_target_game(game_objects game PROVIDER compat PRELUDE "${CMAKE_CURRENT_SOURCE_DIR}/port.h")
+add_library(slots OBJECT)
+decomp_target_slots(slots game)
+```
+
+The game target uses C90 extensions, unsigned `char`, `TARGET_PSX=0`, `LANGUAGE_C` and
+`_LANGUAGE_C`. GCC and Clang use `-fwrapv` for signed arithmetic. MSVC uses `/J` for
+unsigned `char`. The caller controls diagnostics, optimization, architecture and linkage.
+Keep the slots target separate from game headers and link it once. To build a second
+variant, call `decomp_target_game` on a second target and set its private definitions.
+
+The prefix above gives `game_MODULES` (image IDs), `game_SOURCES`, `game_INCLUDE_DIRS`,
+`game_HEADERS`, `game_SLOTS_SOURCE` and `game_SLOTS_INCLUDE_DIR`. Use
+`decomp_module_sources(units game <image-id>)` for one image's ordered sources and
+`decomp_source(unit game <image-id> <path-relative-to-src>)` for one wrapper.
+`MODULES <image-id> ...` limits compilation. Other images may still be needed to link.
+
+### Legacy subdirectory builds
+
 Set `BOF3_DECOMP_GENERATOR_PYTHON` to the interpreter or launcher for the generators before
 calling `add_subdirectory`. A parent that wraps Python must keep the interpreter and launcher in
 separate variables. `BOF3_DECOMP_BUILD_PSX` defaults to on for a standalone build and off for a

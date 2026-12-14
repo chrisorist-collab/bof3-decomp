@@ -133,6 +133,12 @@ endif()
 
 # The optional native build of the game C (cmake/native.cmake); the PS1 build below ignores it.
 include("${ROOT}/cmake/native.cmake")
+include(CheckLanguage)
+check_language(C)
+if(CMAKE_C_COMPILER AND DECOMP_PYTHON)
+  enable_language(C)
+endif()
+_decomp_native_targets()
 
 # Compiler flags and header probes (available whenever the compiler is installed, even disc-free).
 set(HEADERS_LIST "")

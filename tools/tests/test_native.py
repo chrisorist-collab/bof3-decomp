@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from bof3.core.io import repo_layout
 from build.native import (
     failed_units,
@@ -557,6 +559,19 @@ def test_state_regions_reset_data_and_bss_and_expose_pointer_spans(tmp_path) -> 
     subprocess.run([str(exe)], check=True)
 
 
+@pytest.mark.slow
+def test_native_emit_restores_missing_slot_header(tmp_path) -> None:
+    from build.native import emit
+
+    root = repo_layout().root
+    header = tmp_path / "native_slots.h"
+    emit(root, tmp_path, None, host_sdk=False)
+    expected = header.read_bytes()
+    header.unlink()
+    emit(root, tmp_path, None, host_sdk=False)
+    assert header.read_bytes() == expected
+
+
 def test_no_host_sdk_excludes_engine_sdk_units() -> None:
     from build.native import SDK_UNIT_PREFIX, native_unit_rows, stub_text, unit_rows
 
@@ -692,15 +707,15 @@ def test_native_consumer_selects_one_provider_without_smoke_stubs(tmp_path) -> N
     (tmp_path / "CMakeLists.txt").write_text(
         """cmake_minimum_required(VERSION 3.24)
 project(consumer C)
-set(BLD "${CMAKE_BINARY_DIR}")
+set(BLD "${CMAKE_BINARY_DIR}/decomp")
 set(BOF3_DECOMP_NATIVE_PRELUDE "${BLD}/prelude.h")
-find_program(DECOMP_PYTHON true REQUIRED)
-file(WRITE "${BLD}/native/sources.tsv" "unit.c\\t${BLD}\\n")
+find_program(BOF3_DECOMP_GENERATOR_PYTHON true REQUIRED)
+file(WRITE "${BLD}/native/sources.tsv" "unit.c\\t${BLD}\\texe/main\\n")
 file(WRITE "${BLD}/native/unit.c" "")
 file(WRITE "${BLD}/native/slots.c" "")
 add_library(compat INTERFACE)
 add_library(other INTERFACE)
-include("${ROOT}/cmake/native.cmake")
+add_subdirectory("${ROOT}" "${BLD}")
 get_target_property(provider native_game LINK_LIBRARIES)
 if(NOT provider STREQUAL "compat" OR TARGET native_stub OR TARGET native-smoke)
   message(FATAL_ERROR "Unexpected native platform: ${provider}")
@@ -726,6 +741,74 @@ endif()
             assert error in result.stderr
         else:
             assert result.returncode == 0, result.stderr
+
+
+def test_native_consumer_owns_its_targets(tmp_path) -> None:
+    import subprocess
+
+    # Stand in for the two generators with a complete, two-image manifest.
+    (tmp_path / "CMakeLists.txt").write_text(
+        r"""cmake_minimum_required(VERSION 3.24)
+project(consumer C)
+include("${ROOT}/cmake/native.cmake")
+find_program(python true REQUIRED)
+set(out "${CMAKE_BINARY_DIR}/generated files")
+set(dir "${out}/native")
+file(WRITE "${dir}/sources.tsv"
+  "exe+main/main.c\t${out}/local\texe/main\n"
+  "emi+area/area.c\t${out}/local\temi/area\n")
+file(WRITE "${out}/local/local.h" "#define LOCAL 1\n")
+file(WRITE "${out}/prelude.h" "#define PRELUDE 1\n")
+file(WRITE "${dir}/native_slots.h" "")
+file(WRITE "${dir}/slots.c" "#ifdef PROVIDER\n#error provider leaked\n#endif\nint slot;\n")
+foreach(image IN ITEMS exe+main emi+area)
+  file(WRITE "${dir}/${image}/prefix.h" "")
+  file(WRITE "${out}/images/${image}.image.h" "")
+endforeach()
+file(WRITE "${dir}/exe+main/main.c" "
+#include <local.h>
+#if TARGET_PSX || !defined(TARGET_PSX) || !defined(LANGUAGE_C) || !defined(_LANGUAGE_C)
+#error missing game definitions
+#endif
+typedef char check[(char)-1 > 0 && PROVIDER && PRELUDE && LOCAL && CALLER ? 1 : -1];
+int value(void) { return CALLER; }
+")
+file(WRITE "${dir}/emi+area/area.c" "int area;\n")
+decomp_prepare(game PYTHON "${python}" OUTPUT_DIR "${out}")
+decomp_module_sources(units game exe/main)
+decomp_source(unit game exe/main main.c)
+if(NOT units STREQUAL unit OR NOT game_MODULES STREQUAL "exe/main;emi/area"
+   OR NOT "${dir}/native_slots.h" IN_LIST game_HEADERS OR TARGET native_game OR TARGET native_stub)
+  message(FATAL_ERROR "Unexpected game manifest or targets")
+endif()
+add_library(compat INTERFACE)
+target_compile_definitions(compat INTERFACE PROVIDER=1)
+foreach(kind IN ITEMS STATIC SHARED)
+  add_library(${kind}_game ${kind})
+  target_compile_definitions(${kind}_game PRIVATE CALLER=1)
+  decomp_target_game(${kind}_game game PROVIDER "${provider}" PRELUDE "${out}/prelude.h" MODULES exe/main)
+  get_target_property(selected ${kind}_game SOURCES)
+  if(NOT selected STREQUAL unit)
+    message(FATAL_ERROR "Unexpected sources: ${selected}")
+  endif()
+endforeach()
+add_library(slots OBJECT)
+decomp_target_slots(slots game)
+"""
+    )
+    configure = ["cmake", "-S", ".", "-B", "out", f"-DROOT={repo_layout().root}"]
+    for provider in ("", "missing", "compat;slots"):
+        result = subprocess.run(
+            [*configure, f"-Dprovider={provider}"],
+            check=False,
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode != 0
+        assert "PROVIDER must name one existing target" in result.stderr
+    subprocess.run([*configure, "-Dprovider=compat"], cwd=tmp_path, check=True)
+    subprocess.run(["cmake", "--build", "out"], cwd=tmp_path, check=True)
 
 
 def test_matching_rejects_host_hooks() -> None:
