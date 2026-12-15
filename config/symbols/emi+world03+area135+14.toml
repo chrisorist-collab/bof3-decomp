@@ -5,6 +5,9 @@ UI_WindowDrawBoxOutline = { addr = 0x80159FA0, type = "func", source = "Draws th
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C0C = { addr = 0x801F2C0C, type = "Callback", size = 0x80, source = "The switch table of func_801F529C: 32 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2C8C, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_BlackShipBeamStart = { addr = 0x801F2CD0, type = "func", source = "Copies g_PartyActors[args[0]].range_54, clears timer, and sets mode 1." }
+Area_BlackShipBeamDraw = { addr = 0x801F2D20, type = "func", source = "Follows party actor args[0] and draws a vertical scrolling textured beam POLY_FT4 from y=0 to the projected position." }
+Area_BlackShipSetTexWindow = { addr = 0x801F3004, type = "func", source = "Queues a DR_TWIN texture window packet for the actor's cell." }
 Area_BlackShipMarkersUpdate = { addr = 0x801F3064, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipMarkersPlaceFirst = { addr = 0x801F30A8, type = "func", source = "Places the markers at index 0, clears the timer and steps the mode in area135." }
 Area_BlackShipMarkersWait = { addr = 0x801F30E4, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
@@ -51,15 +54,21 @@ Area_BlackShipQueueUpdate = { addr = 0x801F49A8, type = "func", source = "black 
 Area_BlackShipQueueMoveY = { addr = 0x801F49EC, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipQueueMoveX = { addr = 0x801F4B0C, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipWalkUpdate = { addr = 0x801F4BD4, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipWalkToCenterX = { addr = 0x801F4C18, type = "func", source = "Routes the actor horizontally toward x = 28.5, zeroes vel.z, and advances vars[1]." }
+Area_BlackShipWalkToY20 = { addr = 0x801F4D0C, type = "func", source = "Routes the actor down toward y = 20.5, zeroes vel.z, and resets vars[1] to 0." }
 Area_BlackShipLiftUpdate = { addr = 0x801F4D88, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipLiftRise = { addr = 0x801F4DCC, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipCameraLowerStep = { addr = 0x801F4E24, type = "func", source = "Lowers the camera height by 4 and rewinds the script cursor in area135." }
+Area_BlackShipLiftCheckOrigin = { addr = 0x801F4E7C, type = "func", source = "Advances script cursor by 1 if the actor is at (22.5, 18.5) and resets vars[1] to 0." }
 Area_BlackShipSpawnUpdate = { addr = 0x801F4ED4, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipSpawnSearchSpot = { addr = 0x801F4F18, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipShatterStep = { addr = 0x801F5020, type = "func", source = "Counts down counter calling Actor_ShatterRun each frame and clears the actor when it reaches zero." }
 Area_BlackShipSpawnAtLeader = { addr = 0x801F50B0, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipCellTrigger = { addr = 0x801F5130, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipStepTrigger = { addr = 0x801F5208, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipRunSceneEvent = { addr = 0x801F529C, type = "func", source = "Runs scene event 0x12 state machine for ID card pickup, catwalk toggle/warning, and platform selection." }
 Area_BlackShipInit = { addr = 0x801F5A44, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BlackShipSetVerticalSpeed = { addr = 0x801F5BCC, type = "func", source = "Computes timer and vel.z to move the actor smoothly to the target height." }
 Area_BlackShipFindActorAtCell = { addr = 0x801F5C60, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipFindFreeRow = { addr = 0x801F5D1C, type = "func", source = "scans four rows for one with no actor" }
 Area_BlackShipBlockCells = { addr = 0x801F5D98, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }

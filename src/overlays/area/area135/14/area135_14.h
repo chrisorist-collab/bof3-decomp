@@ -120,8 +120,10 @@ void Area_BlackShipMarkersDraw(void);
 void Area_BlackShipMarkersPlaceFirst(void);
 void Area_BlackShipMarkersStart(void);
 void Area_BlackShipMarkersWait(void);
-void func_801F2CD0(void);
-void func_801F2D20(void);
+/* func_801F2CD0 */
+void Area_BlackShipBeamStart(void);
+/* func_801F2D20 */
+void Area_BlackShipBeamDraw(void);
 void Area_BlackShipPanelClose(void);
 void Area_BlackShipPanelDraw(void);
 void Area_BlackShipPanelOpen(void);
@@ -138,10 +140,16 @@ void Area_BlackShipQueueMoveY(void);
 void Area_BlackShipCameraLowerStep(void);
 void Area_BlackShipLiftRise(void);
 void Area_BlackShipSpawnSearchSpot(void);
-void func_801F4C18(void);
-void func_801F4D0C(void);
-void func_801F4E7C(void);
-void func_801F5020(void);
+/* func_801F4C18 */
+void Area_BlackShipWalkToCenterX(void);
+/* func_801F4D0C */
+void Area_BlackShipWalkToY20(void);
+/* func_801F4E7C */
+void Area_BlackShipLiftCheckOrigin(void);
+/* func_801F5020 */
+void Area_BlackShipShatterStep(void);
+/* func_801F529C */
+void Area_BlackShipRunSceneEvent(void);
 
 void Area_StartEvent12(void);
 void Area_ShowPlatformActivated(void);

@@ -5,14 +5,16 @@
 static void Area_BlackShipSetCameraTarget(s32 value);
 static void Area_BlackShipOpenMessage(s32 message);
 
-static void func_801F3004(s32 x, s32 y, s32 width, s32 height);
+/* func_801F3004 */
+static void Area_BlackShipSetTexWindow(s32 x, s32 y, s32 width, s32 height);
 static void Area_BlackShipMarkersPlace(s32 value);
 static void Area_BlackShipMarkersDrawCross(s32 x, s32 y, s32 z, s32 semitrans);
 static void Area_BlackShipPanelMessage(void);
 static void Area_BlackShipPanelDrawPiece(s32 texture, s32 cell);
 static void Area_BlackShipGateDraw(void);
 static u8   Area_BlackShipFindActorAtCell(s32 x, s32 y);
-static s32  func_801F5BCC(s16 height);
+/* func_801F5BCC */
+static s32  Area_BlackShipSetVerticalSpeed(s16 height);
 static void Area_BlackShipBlockCells(void);
 static void Area_BlackShipFreeCells(void);
 static u8   Area_BlackShipFindFreeRow(void);
@@ -25,7 +27,8 @@ MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F61F8, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2CD0(void) {
+/* func_801F2CD0 */
+MATCH void Area_BlackShipBeamStart(void) {
     Actor* actor;
     uptr   value;
 
@@ -36,7 +39,8 @@ MATCH void func_801F2CD0(void) {
     SELF(Actor)->header.mode = 1;
 }
 
-MATCH void func_801F2D20(void) {
+/* func_801F2D20 */
+MATCH void Area_BlackShipBeamDraw(void) {
     Actor*    work;
     Actor*    adopted;
     POLY_FT4* poly;
@@ -63,7 +67,7 @@ MATCH void func_801F2D20(void) {
             work->timer++;
         }
     }
-    func_801F3004(0, 240, 16, 16);
+    Area_BlackShipSetTexWindow(0, 240, 16, 16);
 
     poly = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(poly);
@@ -112,10 +116,11 @@ MATCH void func_801F2D20(void) {
         PSX_SET_SEMI_TRANSPARENT(poly);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));
     }
-    func_801F3004(0, 0, 256, 256);
+    Area_BlackShipSetTexWindow(0, 0, 256, 256);
 }
 
-MATCH static void func_801F3004(s32 x, s32 y, s32 width, s32 height) {
+/* func_801F3004 */
+MATCH static void Area_BlackShipSetTexWindow(s32 x, s32 y, s32 width, s32 height) {
     s16*   rect;
     s16*   next;
     Actor* work;
@@ -695,15 +700,15 @@ MATCH void Area_BlackShipFallToFloor(void) {
     selection = Area_BlackShipFindActorAtCell(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     g_SaveData.scene_event.selection = selection;
     if (selection != 0xFF) {
-        func_801F5BCC(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) + 0x280);
+        Area_BlackShipSetVerticalSpeed(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) + 0x280);
     } else {
-        func_801F5BCC(highest + 0x180);
+        Area_BlackShipSetVerticalSpeed(highest + 0x180);
     }
 }
 
 /* func_801F4828 */
 MATCH void Area_BlackShipFallDeep(void) {
-    func_801F5BCC(0x780);
+    Area_BlackShipSetVerticalSpeed(0x780);
 }
 
 /* func_801F4848 */
@@ -802,7 +807,8 @@ MATCH void Area_BlackShipWalkUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaBlackShipWalkHandlers, SELF(Actor)->vars[1]);
 }
 
-MATCH void func_801F4C18(void) {
+/* func_801F4C18 */
+MATCH void Area_BlackShipWalkToCenterX(void) {
     Actor* actor;
 
     SELF(Actor)->direction = FACING_LEFT;
@@ -818,7 +824,8 @@ MATCH void func_801F4C18(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F4D0C(void) {
+/* func_801F4D0C */
+MATCH void Area_BlackShipWalkToY20(void) {
     SELF(Actor)->direction = FACING_DOWN;
     g_ScriptState->steps   = (TO_COORD(20) + COORD_HALF - SELF(Actor)->pos.y.fixed) >> 0xF;
     Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
@@ -848,7 +855,8 @@ MATCH void Area_BlackShipCameraLowerStep(void) {
     g_ScriptState->cursor = (g_ScriptState->cursor - 2);
 }
 
-MATCH void func_801F4E7C(void) {
+/* func_801F4E7C */
+MATCH void Area_BlackShipLiftCheckOrigin(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -890,7 +898,8 @@ MATCH void Area_BlackShipSpawnSearchSpot(void) {
     SELF(Actor)->vars[1]++;
 }
 
-MATCH void func_801F5020(void) {
+/* func_801F5020 */
+MATCH void Area_BlackShipShatterStep(void) {
     Actor* work;
     u8     count;
 
@@ -952,7 +961,8 @@ MATCH static s32 Area_BlackShipStepTrigger(s32 x, s32 y) {
     return 1;
 }
 
-MATCH void func_801F529C(void) {
+/* func_801F529C */
+MATCH void Area_BlackShipRunSceneEvent(void) {
     u8*  game_state;
     u8*  selection;
     u8   xa_idle;
@@ -1167,7 +1177,8 @@ MATCH void Area_BlackShipInit(void) {
 
 /* Sets the work record's vertical speed for a move to height and returns it;
  * the step count scales with the distance. */
-MATCH static s32 func_801F5BCC(s16 height) {
+/* func_801F5BCC */
+MATCH static s32 Area_BlackShipSetVerticalSpeed(s16 height) {
     s16 dy;
     s32 step;
 

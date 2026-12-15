@@ -9,6 +9,8 @@ Area_MyriaStationTilesStart = { addr = 0x801F2C8C, type = "func", source = "Clea
 Area_MyriaStationTilesWait = { addr = 0x801F2CF0, type = "func", source = "Waits for scene mode 2; port routine as evidence" }
 Area_MyriaStationTilesStep = { addr = 0x801F2D28, type = "func", source = "Sets the tile codes every eighth frame for 208 frames" }
 Area_MyriaStationTilesSet = { addr = 0x801F2DAC, type = "func", source = "Sets story flag 0x80, the tile codes and the screen copy; port routine as evidence" }
+Area_MyriaStationTilesCycleOff = { addr = 0x801F2EF0, type = "func", source = "AREA_CYCLE_FRAME(0, 0xC0) wrapper cycling the inactive station tile frames." }
+Area_MyriaStationTilesCycleOn = { addr = 0x801F2FA8, type = "func", source = "AREA_CYCLE_FRAME(4, 0) wrapper cycling the active station tile frames." }
 Area_MyriaStationSetTileCodes = { addr = 0x801F3060, type = "func", source = "Writes a row of tile codes into the map; port routine as evidence" }
 Area_MyriaStationCopyRect = { addr = 0x801F3324, type = "func", source = "Copies a screen rectangle with a draw move; port routine as evidence" }
 Area_MyriaStationDoorUpdate = { addr = 0x801F3380, type = "func", source = "Dispatches the door effect's steps; port routine as evidence" }
@@ -25,17 +27,23 @@ Area_MyriaStationPanelUpdate = { addr = 0x801F3B94, type = "func", source = "Dis
 Area_MyriaStationPanelPlace = { addr = 0x801F3BD8, type = "func", source = "Places the panel at the cell its variant selects; port routine as evidence" }
 Area_MyriaStationPanelWaitNear = { addr = 0x801F3C9C, type = "func", source = "Waits for the scene trigger or the leader near the panel; port routine as evidence" }
 Area_MyriaStationPanelOpen = { addr = 0x801F3DC0, type = "func", source = "Raises the panel until it is open; port routine as evidence" }
+Area_MyriaStationPanelWaitAway = { addr = 0x801F3E4C, type = "func", source = "Advances the panel step when g_AreaSceneMode is 1 or the party leader moves out of range." }
 Area_MyriaStationPanelClose = { addr = 0x801F3F08, type = "func", source = "Lowers the panel, then sets a story flag and plays a sound; port routine as evidence" }
 Area_MyriaStationPanelDraw = { addr = 0x801F3FBC, type = "func", source = "Draws the panel's two sides as textured quads; port routine as evidence" }
 Area_MyriaStationGateUpdate = { addr = 0x801F4254, type = "func", source = "Dispatches the gate effect's steps; port routine as evidence" }
+Area_MyriaStationGateStart = { addr = 0x801F4298, type = "func", source = "Initializes the gate at Z=-128, snapping open if the party leader already stands in the entry zone." }
 Area_MyriaStationGateWaitNear = { addr = 0x801F4374, type = "func", source = "Waits for the leader near the gate and plays a sound; port routine as evidence" }
 Area_SlideScreenX = { addr = 0x801F4458, type = "func", source = "Adds ACTOR_SCREEN_X_STEP to the screen origin of the work record and, once it reaches ACTOR_SCREEN_X_THRESHOLD, adds 1 to the step (byte 0x02); runs Area_Update." }
+Area_MyriaStationGateWaitAway = { addr = 0x801F44B4, type = "func", source = "Advances the gate step once the party leader moves more than 2 cells away, then calls Area_Update." }
 Area_SlideScreenDown16 = { addr = 0x801F4570, type = "func", source = "Subtracts 0x10 from the actor screen_y; at 0 or below sets header.step (byte 0x02) to 1 and plays SE EMI_SE_ID(2, 1) when g_GameRequest is GAME_REQUEST_IDLE; then runs Area_Update." }
 Area_Update = { addr = 0x801F45E0, type = "func", source = "Sets header.step (byte 0x02) to 3 when D_801454F2 is 2, then draws the area HUD at the actor screen_x with Area_DrawHUD." }
 Area_SetSceneMode1 = { addr = 0x801F48B0, type = "func", source = "Sets g_AreaSceneMode to 1." }
 UI_MessageShowParty = { addr = 0x801F48C4, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameRequest to GAME_REQUEST_MESSAGE." }
 Area_MyriaStationShowPartyMessage = { addr = 0x801F4988, type = "func", source = "Shows the first party message of the leader's party; port routine as evidence" }
+Area_MyriaStationPlaceSampleActor = { addr = 0x801F4A4C, type = "func", source = "Places the actor at (22.5, 122.5 or 122, 1280) facing up, offset half a cell in Y for Garr." }
 Area_SkipIfGarr = { addr = 0x801F4A9C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_MyriaStationSpawnEffect9DSlot0 = { addr = 0x801F4ADC, type = "func", source = "Spawns a type 0x9D effect actor with area_slot 0 linked to the current actor." }
+Area_MyriaStationSpawnEffect9DSlot1 = { addr = 0x801F4BB0, type = "func", source = "Spawns a type 0x9D effect actor with area_slot 1 linked to the current actor." }
 Area_AfterSamplesEvent = { addr = 0x801F4C84, type = "func", source = "event tail that sets the party up and runs the scene by script var" }
 Area_MyriaStationArriveHook = { addr = 0x801F4DF8, type = "func", source = "starts the event when arriving on one of the two entry rows" }
 Area_MyriaStationInit = { addr = 0x801F4E90, type = "func", source = "resumes the event at step 10 when flag 88 is set" }

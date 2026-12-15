@@ -9,11 +9,19 @@ Area_AdvanceMode = { addr = 0x801F2D70, type = "func", source = "Area body share
 Area_AdvanceMode_801F2D90 = { addr = 0x801F2D90, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AdvanceMode_801F2DB0 = { addr = 0x801F2DB0, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AdvanceMode_801F2DD0 = { addr = 0x801F2DD0, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DragnierEndPanes = { addr = 0x801F2DF0, type = "func", source = "Clears the pane effect actor and resets g_ScenarioState.timer to 0." }
+Area_DragnierInitPanes = { addr = 0x801F2E18, type = "func", source = "Seeds the six g_LightRows, assigns their five projected points, and computes the six star midpoints." }
 Area_DragnierFadePanes = { addr = 0x801F30CC, type = "func", source = "Sets the six live panes to the fading case; port routine as evidence" }
 Area_DragnierDrawPane = { addr = 0x801F3124, type = "func", source = "Draws one pane as four gradient triangles; port routine as evidence" }
 Area_DragnierStepPanes = { addr = 0x801F34FC, type = "func", source = "Projects the pane rows and draws each live pane; port routine as evidence" }
 Area_DragnierMidpoint = { addr = 0x801F376C, type = "func", source = "Stores the midpoint of two projected rows; port routine as evidence" }
 Area_PickSceneScript = { addr = 0x801F3818, type = "func", source = "picks the scene script from flags 23 and 24 and the leader" }
+Area_DragnierWalkToY29Half = { addr = 0x801F3A20, type = "func", source = "Moves the actor up or down along a route to TO_COORD(29) + COORD_HALF." }
+Area_DragnierSkipIfThirdIsRei = { addr = 0x801F3AB4, type = "func", source = "Advances script cursor by 3 when party slot 2 is Rei." }
+Area_DragnierSkipIfThirdIsGarr = { addr = 0x801F3AEC, type = "func", source = "Advances script cursor by 3 when party slot 2 is Garr." }
+Area_DragnierWalkToY28LockScroll = { addr = 0x801F3B24, type = "func", source = "Moves the actor up to TO_COORD(28) and sets GAME_FLAG_SCROLL_LOCK." }
+Area_DragnierSpawnEffect85 = { addr = 0x801F3BAC, type = "func", source = "Spawns a type 0x85 effect actor for the current actor index, retrying if no slot is free." }
+Area_DragnierSnapPartyAndScroll = { addr = 0x801F3C78, type = "func", source = "Copies actor position to g_PartyPos, configures g_ScrollActor, and calls Area_SetFacingOffsetX(3)." }
 Area_AnswerPickScript = { addr = 0x801F3CE4, type = "func", source = "armed selection picks the script variable value" }
 Area_AnswerDropIn = { addr = 0x801F3D14, type = "func", source = "answer starts the drop-in party setup and the scenario step" }
 D_801F3E60 = { addr = 0x801F3E60, type = "u16", alias = true, source = "Sound effect ids func_801F34FC plays in turn; inside the D_801F3D80 table." }

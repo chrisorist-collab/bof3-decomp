@@ -6,7 +6,8 @@ const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(144);
 
 static void Area_DragnierMidpoint(u8 from, u8 to, u8 dest);
 
-static void func_801F2E18(void);
+/* func_801F2E18 */
+static void Area_DragnierInitPanes(void);
 static u8   Area_DragnierStepPanes(void);
 static void Area_DragnierFadePanes(void);
 
@@ -24,7 +25,7 @@ MATCH void Area_DragnierStart(void) {
     actor->vars[3] = g_AreaDrawFlags;
     g_AreaDrawFlags =
         AREA_DRAW_SORTED_RECORDS | 0x2 | AREA_DRAW_APPEND_ACTOR_PRIMITIVES | AREA_DRAW_APPEND_AREA_PRIMITIVES;
-    func_801F2E18();
+    Area_DragnierInitPanes();
     D_801F4960 = 0;
     SELF(Actor)->header.mode++;
 }
@@ -74,13 +75,15 @@ MATCH void Area_AdvanceMode_801F2DD0(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-MATCH void func_801F2DF0(void) {
+/* func_801F2DF0 */
+MATCH void Area_DragnierEndPanes(void) {
     Actor_Clear();
     g_ScenarioState.timer = 0;
 }
 
 /* Seeds the six light rows, points each at its five projected points and averages the corners of the eight-point star into its six midpoints. */
-MATCH static void func_801F2E18(void) {
+/* func_801F2E18 */
+MATCH static void Area_DragnierInitPanes(void) {
     /* 16 bytes of frame the function never uses. */
     VECTOR unused;
     s32    i;
@@ -375,7 +378,8 @@ MATCH void Area_PickSceneScript(void) {
     g_ScriptState->cursor = 0xFFFE;
 }
 
-MATCH void func_801F3A20(void) {
+/* func_801F3A20 */
+MATCH void Area_DragnierWalkToY29Half(void) {
     s32 diff;
 
     diff = (TO_COORD(29) + COORD_HALF - SELF(Actor)->pos.y.fixed) >> 15;
@@ -390,19 +394,22 @@ MATCH void func_801F3A20(void) {
     }
 }
 
-MATCH void func_801F3AB4(void) {
+/* func_801F3AB4 */
+MATCH void Area_DragnierSkipIfThirdIsRei(void) {
     if (g_Game.members[2].chr.character_id == CHAR_ID_REI) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 3);
     }
 }
 
-MATCH void func_801F3AEC(void) {
+/* func_801F3AEC */
+MATCH void Area_DragnierSkipIfThirdIsGarr(void) {
     if (g_Game.members[2].chr.character_id == CHAR_ID_GARR) {
         g_ScriptState->cursor = (g_ScriptState->cursor + 3);
     }
 }
 
-MATCH void func_801F3B24(void) {
+/* func_801F3B24 */
+MATCH void Area_DragnierWalkToY28LockScroll(void) {
     s32 diff;
 
     diff = (TO_COORD(28) - SELF(Actor)->pos.y.fixed) >> 15;
@@ -414,7 +421,8 @@ MATCH void func_801F3B24(void) {
     g_GameFlags |= GAME_FLAG_SCROLL_LOCK;
 }
 
-MATCH void func_801F3BAC(void) {
+/* func_801F3BAC */
+MATCH void Area_DragnierSpawnEffect85(void) {
     u8 slot;
 
     slot = Actor_FindFreeSpawned();
@@ -427,7 +435,8 @@ MATCH void func_801F3BAC(void) {
     }
 }
 
-MATCH void func_801F3C78(void) {
+/* func_801F3C78 */
+MATCH void Area_DragnierSnapPartyAndScroll(void) {
     Actor* work;
     u8     mode;
 

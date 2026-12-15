@@ -102,8 +102,10 @@ void Area_MyriaStationTilesStart(void);
 void Area_MyriaStationTilesWait(void);
 void Area_MyriaStationTilesStep(void);
 void Area_MyriaStationTilesSet(void);
-void func_801F2EF0(void);
-void func_801F2FA8(void);
+/* func_801F2EF0 */
+void Area_MyriaStationTilesCycleOff(void);
+/* func_801F2FA8 */
+void Area_MyriaStationTilesCycleOn(void);
 void Area_MyriaStationDoorStart(void);
 void Area_MyriaStationDoorWait(void);
 void Area_MyriaStationDoorSlideOut(void);
@@ -115,21 +117,27 @@ void Area_MyriaStationDoorClose(void);
 void Area_MyriaStationPanelPlace(void);
 void Area_MyriaStationPanelWaitNear(void);
 void Area_MyriaStationPanelOpen(void);
-void func_801F3E4C(void);
+/* func_801F3E4C */
+void Area_MyriaStationPanelWaitAway(void);
 void Area_MyriaStationPanelClose(void);
-void func_801F4298(void);
+/* func_801F4298 */
+void Area_MyriaStationGateStart(void);
 void Area_MyriaStationGateWaitNear(void);
 void Area_SlideScreenX(void);
-void func_801F44B4(void);
+/* func_801F44B4 */
+void Area_MyriaStationGateWaitAway(void);
 void Area_SlideScreenDown16(void);
 void Area_MyriaStationInit(void);
 void Area_MyriaStationShowPartyMessage(void);
 void Area_SetSceneMode1(void);
 void Area_SkipIfGarr(void);
 void UI_MessageShowParty(void);
-void func_801F4A4C(void);
-void func_801F4ADC(void);
-void func_801F4BB0(void);
+/* func_801F4A4C */
+void Area_MyriaStationPlaceSampleActor(void);
+/* func_801F4ADC */
+void Area_MyriaStationSpawnEffect9DSlot0(void);
+/* func_801F4BB0 */
+void Area_MyriaStationSpawnEffect9DSlot1(void);
 
 s32 Area_MyriaStationArriveHook(s32 entry_x, s32 entry_y);
 

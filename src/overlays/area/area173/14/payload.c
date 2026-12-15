@@ -1,11 +1,7 @@
 #include "area173_14.h"
 
-Callback D_801F4ED4[6] = {Area_MyriaStationTilesStart,
-                          Area_MyriaStationTilesWait,
-                          Area_MyriaStationTilesStep,
-                          Area_MyriaStationTilesSet,
-                          func_801F2EF0,
-                          func_801F2FA8};
+Callback D_801F4ED4[6] = {Area_MyriaStationTilesStart, Area_MyriaStationTilesWait,     Area_MyriaStationTilesStep,
+                          Area_MyriaStationTilesSet,   Area_MyriaStationTilesCycleOff, Area_MyriaStationTilesCycleOn};
 
 u8 D_801F4EEC[8] = {0, 144, 96, 144, 192, 144, 96, 144};
 
@@ -73,7 +69,7 @@ u8 D_801F52E8[4][2] = {
 };
 
 Callback D_801F52F0[5] = {Area_MyriaStationPanelPlace, Area_MyriaStationPanelWaitNear, Area_MyriaStationPanelOpen,
-                          func_801F3E4C, Area_MyriaStationPanelClose};
+                          Area_MyriaStationPanelWaitAway, Area_MyriaStationPanelClose};
 
 Cell2 D_801F5304[2] = {
     {48, 96},
@@ -102,8 +98,8 @@ u32 D_801F5358[2][2][3] = {
      },
 };
 
-Callback D_801F5388[5] = {func_801F4298, Area_MyriaStationGateWaitNear, Area_SlideScreenX, func_801F44B4,
-                          Area_SlideScreenDown16};
+Callback D_801F5388[5] = {Area_MyriaStationGateStart, Area_MyriaStationGateWaitNear, Area_SlideScreenX,
+                          Area_MyriaStationGateWaitAway, Area_SlideScreenDown16};
 
 u8 D_801F539C[4] = {1, 255, 0, 0};
 
@@ -251,9 +247,13 @@ AreaDefRow D_801F5894[1] = {
 u8 g_AreaRoutePoints[24] = {0,  0, 192, 255, 224, 255, 176, 255, 96, 0, 224, 255,
                             80, 0, 96,  0,   224, 255, 0,   0,   96, 0, 224, 255};
 
-Callback g_AreaAreaScripts[7] = {Area_SetSceneMode1, UI_MessageShowParty, Area_MyriaStationShowPartyMessage,
-                                 func_801F4A4C,      Area_SkipIfGarr,     func_801F4ADC,
-                                 func_801F4BB0};
+Callback g_AreaAreaScripts[7] = {Area_SetSceneMode1,
+                                 UI_MessageShowParty,
+                                 Area_MyriaStationShowPartyMessage,
+                                 Area_MyriaStationPlaceSampleActor,
+                                 Area_SkipIfGarr,
+                                 Area_MyriaStationSpawnEffect9DSlot0,
+                                 Area_MyriaStationSpawnEffect9DSlot1};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

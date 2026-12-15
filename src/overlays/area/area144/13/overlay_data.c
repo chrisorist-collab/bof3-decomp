@@ -15,16 +15,13 @@ u8 area144_13_payload[232] ALIGNED(4) = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x02, 0x04, 0x02, 0x05, 0x02, 0x00, 0x00};
 /* D_801F3E68 */
-Callback g_AreaDragnierPanesModeHandlers[9] ALIGNED(4) = {(Callback)Area_DragnierStart,
-                                                          (Callback)Area_DragnierFadeWhenSettled,
-                                                          (Callback)Area_DragnierWaitPanes,
-                                                          (Callback)Area_DragnierRestoreDrawFlags,
-                                                          (Callback)Area_AdvanceMode,
-                                                          (Callback)Area_AdvanceMode_801F2D90,
-                                                          (Callback)Area_AdvanceMode_801F2DB0,
-                                                          (Callback)Area_AdvanceMode_801F2DD0,
-                                                          (Callback)func_801F2DF0};
-u8       D_801F3E8C[1096] ALIGNED(4)                   = {
+Callback g_AreaDragnierPanesModeHandlers[9] ALIGNED(4) = {
+    (Callback)Area_DragnierStart,        (Callback)Area_DragnierFadeWhenSettled,
+    (Callback)Area_DragnierWaitPanes,    (Callback)Area_DragnierRestoreDrawFlags,
+    (Callback)Area_AdvanceMode,          (Callback)Area_AdvanceMode_801F2D90,
+    (Callback)Area_AdvanceMode_801F2DB0, (Callback)Area_AdvanceMode_801F2DD0,
+    (Callback)Area_DragnierEndPanes};
+u8 D_801F3E8C[1096] ALIGNED(4) = {
     0x18, 0x38, 0x8F, 0x00, 0x80, 0x2A, 0x00, 0x1E, 0x00, 0x02, 0x01, 0x00, 0x0A, 0x41, 0x90, 0x00, 0x00, 0x05, 0x80,
     0x26, 0x01, 0x02, 0x07, 0x00, 0x06, 0x26, 0x90, 0x00, 0x00, 0x0B, 0x80, 0x41, 0x01, 0x02, 0x03, 0x00, 0x03, 0x01,
     0x90, 0x00, 0x80, 0x24, 0x00, 0x05, 0x00, 0x02, 0x01, 0x00, 0x24, 0x06, 0x90, 0x00, 0x80, 0x03, 0x00, 0x02, 0x00,
@@ -177,12 +174,17 @@ u8       D_801F48D4[32] ALIGNED(4) = {0xF1, 0x0B, 0x07, 0xF1, 0x0B, 0x00, 0xD0, 
                                       0xD0, 0x00, 0x00, 0x48, 0xD0, 0x08, 0x80, 0x03, 0xFE, 0xFD, 0xD0,
                                       0x00, 0x00, 0x48, 0xD0, 0x08, 0x80, 0x03, 0xFE, 0xFF, 0x00};
 u8*      D_801F48F4[1]             = {(u8*)D_801F48D4};
-Callback D_801F48F8[9] ALIGNED(4)  = {
-    (Callback)Area_PickSceneScript, (Callback)func_801F3A20,         (Callback)func_801F3AB4,
-    (Callback)func_801F3AEC,        (Callback)func_801F3B24,         (Callback)func_801F3BAC,
-    (Callback)func_801F3C78,        (Callback)Area_AnswerPickScript, (Callback)Area_AnswerDropIn};
+Callback D_801F48F8[9] ALIGNED(4)  = {(Callback)Area_PickSceneScript,
+                                      (Callback)Area_DragnierWalkToY29Half,
+                                      (Callback)Area_DragnierSkipIfThirdIsRei,
+                                      (Callback)Area_DragnierSkipIfThirdIsGarr,
+                                      (Callback)Area_DragnierWalkToY28LockScroll,
+                                      (Callback)Area_DragnierSpawnEffect85,
+                                      (Callback)Area_DragnierSnapPartyAndScroll,
+                                      (Callback)Area_AnswerPickScript,
+                                      (Callback)Area_AnswerDropIn};
 /* D_801F491C */
-AreaLoad g_AreaLoad = {
+AreaLoad g_AreaLoad                = {
     D_801F3E8C + 0x94,
     D_801F48F4,
     D_801F48F8,

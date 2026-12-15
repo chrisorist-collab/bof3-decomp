@@ -54,14 +54,21 @@ void Area_AdvanceMode(void);
 void Area_AdvanceMode_801F2D90(void);
 void Area_AdvanceMode_801F2DB0(void);
 void Area_AdvanceMode_801F2DD0(void);
-void func_801F2DF0(void);
+/* func_801F2DF0 */
+void Area_DragnierEndPanes(void);
 void Area_PickSceneScript(void);
-void func_801F3A20(void);
-void func_801F3AB4(void);
-void func_801F3AEC(void);
-void func_801F3B24(void);
-void func_801F3BAC(void);
-void func_801F3C78(void);
+/* func_801F3A20 */
+void Area_DragnierWalkToY29Half(void);
+/* func_801F3AB4 */
+void Area_DragnierSkipIfThirdIsRei(void);
+/* func_801F3AEC */
+void Area_DragnierSkipIfThirdIsGarr(void);
+/* func_801F3B24 */
+void Area_DragnierWalkToY28LockScroll(void);
+/* func_801F3BAC */
+void Area_DragnierSpawnEffect85(void);
+/* func_801F3C78 */
+void Area_DragnierSnapPartyAndScroll(void);
 void Area_AnswerPickScript(void);
 void Area_AnswerDropIn(void);
 

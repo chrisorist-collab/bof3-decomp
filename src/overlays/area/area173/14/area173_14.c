@@ -63,9 +63,11 @@ MATCH void Area_MyriaStationTilesSet(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH void func_801F2EF0(void){AREA_CYCLE_FRAME(0, 0xC0)}
+/* func_801F2EF0 */
+MATCH void Area_MyriaStationTilesCycleOff(void){AREA_CYCLE_FRAME(0, 0xC0)}
 
-MATCH void func_801F2FA8(void){AREA_CYCLE_FRAME(4, 0)}
+/* func_801F2FA8 */
+MATCH void Area_MyriaStationTilesCycleOn(void){AREA_CYCLE_FRAME(4, 0)}
 
 /* func_801F3060 */
 MATCH static void Area_MyriaStationSetTileCodes(s32 index, s32 flag) {
@@ -328,7 +330,8 @@ MATCH void Area_MyriaStationPanelOpen(void) {
     Area_MyriaStationPanelDraw(1, 1);
 }
 
-MATCH void func_801F3E4C(void) {
+/* func_801F3E4C */
+MATCH void Area_MyriaStationPanelWaitAway(void) {
     Actor* work;
 
     if (g_AreaSceneMode == 1) {
@@ -410,7 +413,8 @@ MATCH static void Area_MyriaStationGateUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F5388, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F4298(void) {
+/* func_801F4298 */
+MATCH void Area_MyriaStationGateStart(void) {
     Actor* work;
 
     COORD_INT(SELF(Actor)->pos.z) = -128;
@@ -448,7 +452,8 @@ MATCH void Area_MyriaStationGateWaitNear(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_SlideScreenX.inc.c"
 
-MATCH void func_801F44B4(void) {
+/* func_801F44B4 */
+MATCH void Area_MyriaStationGateWaitAway(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -528,7 +533,8 @@ MATCH void Area_MyriaStationShowPartyMessage(void) {
     WORLD_SHOW_PARTY_MESSAGE(1, i, j);
 }
 
-MATCH void func_801F4A4C(void) {
+/* func_801F4A4C */
+MATCH void Area_MyriaStationPlaceSampleActor(void) {
     Actor*       work;
     PartyMember* current;
 
@@ -551,7 +557,8 @@ MATCH void Area_SkipIfGarr(void) {
     }
 }
 
-MATCH void func_801F4ADC(void) {
+/* func_801F4ADC */
+MATCH void Area_MyriaStationSpawnEffect9DSlot0(void) {
     s32 actor_index;
 
     actor_index = Actor_FindFreeSpawned() & BYTE_MASK;
@@ -565,7 +572,8 @@ MATCH void func_801F4ADC(void) {
     }
 }
 
-MATCH void func_801F4BB0(void) {
+/* func_801F4BB0 */
+MATCH void Area_MyriaStationSpawnEffect9DSlot1(void) {
     s32 actor_index;
 
     actor_index = Actor_FindFreeSpawned() & BYTE_MASK;
