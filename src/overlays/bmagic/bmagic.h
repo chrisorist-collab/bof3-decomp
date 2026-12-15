@@ -485,17 +485,9 @@ extern u8   D_801F0548[];
 
 /* Per-image effect entry points whose name is a different symbol in another overlay; battle/battle/03 keeps its own view. */
 void func_800AFC54(void);
-void func_801EECE4(void);
-void func_801EED1C(void);
 void Effect_MarkDamagedOnZeroTick(void);
 void Effect_StartOnZeroTick(void);
 void Effect_PlayOnIdleTick(void);
-void func_801EEEC8(void);
-void func_801EEF38(void);
-void func_801EF240(void);
-void func_801EFA48(void);
-
-void func_801F006C(void);
 
 /* Defined in BMagic_AllocEffect.h, which a member includes after its first call. */
 u32  BMagic_AllocEffect(void);
@@ -528,8 +520,6 @@ void Effect_DrawTexturedQuad(void);
 
 /* Prototypes the images of this group share. */
 u32  func_800AF6B8(u32 axis_34_bound, u32 axis_38_bound, s32 packed_span, u32 extent);
-void func_801EED38(void);
-void func_801F07A8(void);
 void Effect_SetActorMatrixRolled(void);
 void Effect_SetActorMatrixQuarterRoll(void);
 void BMagic_DrawDarkRing(void);

@@ -17,4 +17,17 @@ Effect_DrawShadedQuads = { addr = 0x801F016C, type = "func", source = "Draws the
 BMagic_QuakeMapCellDrawSpinQuads = { addr = 0x801F0488, type = "func", source = "Quake effect routine: map cell draw spin quads. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_QuakeDrawGroundSprite = { addr = 0x801F0778, type = "func", source = "Draws one sprite of a scene record as an FT4 primitive like Area_SceneDrawSprite, with its depth from Area_HeightSample under its origin, so the sprite stands on the ground." }
 BMagic_QuakeSampleWave = { addr = 0x801F0ADC, type = "func", source = "Samples the bilinearly interpolated Quake ripple height at a map coordinate." }
-g_BMagicQuakeOriginOffsets = { addr = 0x801F0C94, type = "s8", size = 0x8, source = "Eight bytes." }
+g_BMagicQuakeOriginOffsets = { addr = 0x801F0C94, type = "s8", size = 0x8, source = "Signed (x, y) cell origin offsets for each of the four Quake facings." }
+g_BMagicQuakeRiseDivisors = { addr = 0x801F0C9C, type = "u8", size = 0x1E, source = "Per facing-pair (facing >> 1) rise divisors across the 15-column Quake wave." }
+g_BMagicQuakeFacing = { addr = 0x801F0CBC, type = "u8", size = 0x1, source = "Effective Quake wave facing direction chosen in BMagic_QuakeStart." }
+g_BMagicQuakeClampEnemyFloor = { addr = 0x801F0CC0, type = "u8", size = 0x1, source = "Flag set for Gazer/Gaist/Sample 9/Dragon Lord so floating bosses stay at or above their base Z." }
+g_BMagicQuakeOriginX = { addr = 0x801F0CC4, type = "s16", size = 0x2, source = "Quake wave grid origin cell X coordinate." }
+g_BMagicQuakeOriginY = { addr = 0x801F0CC8, type = "s16", size = 0x2, source = "Quake wave grid origin cell Y coordinate." }
+g_BMagicQuakeWaveHeight = { addr = 0x801F0CCC, type = "s8", size = 0xFF, source = "Current 17x15 Quake terrain wave height offset grid." }
+g_BMagicQuakePrevWaveHeight = { addr = 0x801F0DCC, type = "s8", size = 0xF0, source = "Previous-frame 16x15 Quake terrain wave height offset grid." }
+g_BMagicQuakePartyHeightOffsets = { addr = 0x801F0ECC, type = "s16", size = 0x6, source = "Saved height above ground for each party member during Quake." }
+g_BMagicQuakeActorHeightOffsets = { addr = 0x801F0ED4, type = "s16", size = 0x3C, source = "Saved height above ground for each field actor during Quake." }
+g_BMagicQuakePartyActorHeightOffsets = { addr = 0x801F0F10, type = "s16", size = 0x8, source = "Saved height above ground for each party actor during Quake." }
+g_BMagicQuakeSpawnedHeightOffsets = { addr = 0x801F0F18, type = "s16", size = 0x28, source = "Saved height above ground for each spawned actor slot during Quake." }
+g_BMagicQuakeEnemyHeightOffsets = { addr = 0x801F0F40, type = "s16", size = 0x10, source = "Saved height above ground for each enemy battler during Quake." }
+g_BMagicQuakeEnemyFloorZ = { addr = 0x801F0F50, type = "s16", size = 0x10, source = "Saved initial Z floor coordinate for each enemy battler during Quake." }

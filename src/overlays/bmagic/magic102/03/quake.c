@@ -21,51 +21,55 @@ MATCH void BMagic_QuakeStart(void) {
 
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
         if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
-            D_801F0CBC = g_BattleActiveActor->facing ^ 2;
+            g_BMagicQuakeFacing = g_BattleActiveActor->facing ^ 2;
         } else {
-            D_801F0CBC = g_BattleActiveActor->facing;
+            g_BMagicQuakeFacing = g_BattleActiveActor->facing;
         }
     } else {
         if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
-            D_801F0CBC = g_BattleActiveActor->facing;
+            g_BMagicQuakeFacing = g_BattleActiveActor->facing;
         } else {
-            D_801F0CBC = g_BattleActiveActor->facing ^ 2;
+            g_BMagicQuakeFacing = g_BattleActiveActor->facing ^ 2;
         }
     }
-    offset                         = D_801F0CBC * 2;
-    D_801F0CC4                     = COORD_INT(g_AreaScrollTargetCoordX) + g_BMagicQuakeOriginOffsets[offset];
-    D_801F0CC8                     = COORD_INT(g_AreaScrollTargetCoordY) + g_BMagicQuakeOriginOffsets[offset + 1];
+    offset                         = g_BMagicQuakeFacing * 2;
+    g_BMagicQuakeOriginX           = COORD_INT(g_AreaScrollTargetCoordX) + g_BMagicQuakeOriginOffsets[offset];
+    g_BMagicQuakeOriginY           = COORD_INT(g_AreaScrollTargetCoordY) + g_BMagicQuakeOriginOffsets[offset + 1];
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0;
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         if (g_Game.members[i].header.flags) {
-            D_801F0ECC[i] = COORD_INT(g_Game.members[i].pos.z) -
-                            Area_HeightSample(g_BattleEffects[i].pos.x.fixed, g_BattleEffects[i].pos.y.fixed);
+            g_BMagicQuakePartyHeightOffsets[i] =
+                COORD_INT(g_Game.members[i].pos.z) -
+                Area_HeightSample(g_BattleEffects[i].pos.x.fixed, g_BattleEffects[i].pos.y.fixed);
         }
     }
     for (i = 0; i < 8; i++) {
         if (!(Battle_SlotIsBlocked((u8)(i + 3)) & BYTE_MASK)) {
-            D_801F0F40[i] = COORD_INT(g_BattleEnemyBattlers[i].pos.z) -
-                            Area_HeightSample(g_BattleEffects[i + 3].pos.x.fixed, g_BattleEffects[i + 3].pos.y.fixed);
-            D_801F0F50[i] = COORD_INT(g_BattleEnemyBattlers[i].pos.z);
+            g_BMagicQuakeEnemyHeightOffsets[i] =
+                COORD_INT(g_BattleEnemyBattlers[i].pos.z) -
+                Area_HeightSample(g_BattleEffects[i + 3].pos.x.fixed, g_BattleEffects[i + 3].pos.y.fixed);
+            g_BMagicQuakeEnemyFloorZ[i] = COORD_INT(g_BattleEnemyBattlers[i].pos.z);
         }
     }
     for (i = 0; i < ACTOR_COUNT; i++) {
         if (g_Actors[i].header.flags) {
-            D_801F0ED4[i] =
+            g_BMagicQuakeActorHeightOffsets[i] =
                 COORD_INT(g_Actors[i].pos.z) - Area_HeightSample(g_Actors[i].pos.x.fixed, g_Actors[i].pos.y.fixed);
         }
     }
     for (i = 0; i < PARTY_ACTOR_COUNT; i++) {
         if (g_PartyActors[i].header.flags) {
-            D_801F0F10[i] = COORD_INT(g_PartyActors[i].pos.z) -
-                            Area_HeightSample(g_PartyActors[i].pos.x.fixed, g_PartyActors[i].pos.y.fixed);
+            g_BMagicQuakePartyActorHeightOffsets[i] =
+                COORD_INT(g_PartyActors[i].pos.z) -
+                Area_HeightSample(g_PartyActors[i].pos.x.fixed, g_PartyActors[i].pos.y.fixed);
         }
     }
     for (i = 0; i < ACTOR_SLOT_COUNT; i++) {
         if (g_SpawnedActors[i].header.flags && g_SpawnedActors[i].type == 0x17) {
-            D_801F0F18[i] = COORD_INT(g_SpawnedActors[i].pos.z) -
-                            Area_HeightSample(g_SpawnedActors[i].pos.x.fixed, g_SpawnedActors[i].pos.y.fixed);
+            g_BMagicQuakeSpawnedHeightOffsets[i] =
+                COORD_INT(g_SpawnedActors[i].pos.z) -
+                Area_HeightSample(g_SpawnedActors[i].pos.x.fixed, g_SpawnedActors[i].pos.y.fixed);
         }
     }
     for (i = 0; i < AREA_CELL_GRID_ROWS; i++) {
@@ -96,7 +100,7 @@ MATCH void BMagic_QuakeStart(void) {
     }
     for (i = 0; i < 17; i++) {
         for (j = 14; j >= 0; j--) {
-            D_801F0CCC[i][j] = 0;
+            g_BMagicQuakeWaveHeight[i][j] = 0;
         }
     }
     switch (g_Battle.encounter) {
@@ -104,10 +108,10 @@ MATCH void BMagic_QuakeStart(void) {
         case BATTLE_ENC_GAIST:
         case BATTLE_ENC_SAMPLE_9:
         case BATTLE_ENC_DRAGON_LORD:
-            D_801F0CC0 = 1;
+            g_BMagicQuakeClampEnemyFloor = 1;
             break;
         default:
-            D_801F0CC0 = 0;
+            g_BMagicQuakeClampEnemyFloor = 0;
             break;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -151,45 +155,55 @@ MATCH void BMagic_QuakeHeave(void) {
             fall = 0;
         }
         for (j = 0; j < 14; j++) {
-            if (D_801F0CBC & 1) {
-                if (D_801F0CC8 + j < 0 || D_801F0CC8 + j >= g_AreaMapBundle.height || D_801F0CC4 + i < 0 ||
-                    D_801F0CC4 + i >= MAP_BUNDLE_WIDTH) {
+            if (g_BMagicQuakeFacing & 1) {
+                if (g_BMagicQuakeOriginY + j < 0 || g_BMagicQuakeOriginY + j >= g_AreaMapBundle.height ||
+                    g_BMagicQuakeOriginX + i < 0 || g_BMagicQuakeOriginX + i >= MAP_BUNDLE_WIDTH) {
                     continue;
                 }
-                MAP_CELL_CORNER(D_801F0CC8 + j, D_801F0CC4 + i, 0) += rise / D_801F0C9C[D_801F0CBC >> 1][j];
-                MAP_CELL_CORNER(D_801F0CC8 + j, D_801F0CC4 + i, 2) += rise / D_801F0C9C[D_801F0CBC >> 1][j + 1];
-                MAP_CELL_CORNER(D_801F0CC8 + j, D_801F0CC4 + i, 1) += fall / D_801F0C9C[D_801F0CBC >> 1][j];
-                MAP_CELL_CORNER(D_801F0CC8 + j, D_801F0CC4 + i, 3) += fall / D_801F0C9C[D_801F0CBC >> 1][j + 1];
+                MAP_CELL_CORNER(g_BMagicQuakeOriginY + j, g_BMagicQuakeOriginX + i, 0) +=
+                    rise / g_BMagicQuakeRiseDivisors[g_BMagicQuakeFacing >> 1][j];
+                MAP_CELL_CORNER(g_BMagicQuakeOriginY + j, g_BMagicQuakeOriginX + i, 2) +=
+                    rise / g_BMagicQuakeRiseDivisors[g_BMagicQuakeFacing >> 1][j + 1];
+                MAP_CELL_CORNER(g_BMagicQuakeOriginY + j, g_BMagicQuakeOriginX + i, 1) +=
+                    fall / g_BMagicQuakeRiseDivisors[g_BMagicQuakeFacing >> 1][j];
+                MAP_CELL_CORNER(g_BMagicQuakeOriginY + j, g_BMagicQuakeOriginX + i, 3) +=
+                    fall / g_BMagicQuakeRiseDivisors[g_BMagicQuakeFacing >> 1][j + 1];
             } else {
-                if (D_801F0CC8 + i < 0 || D_801F0CC8 + i >= g_AreaMapBundle.height || D_801F0CC4 + j < 0 ||
-                    D_801F0CC4 + j >= MAP_BUNDLE_WIDTH) {
+                if (g_BMagicQuakeOriginY + i < 0 || g_BMagicQuakeOriginY + i >= g_AreaMapBundle.height ||
+                    g_BMagicQuakeOriginX + j < 0 || g_BMagicQuakeOriginX + j >= MAP_BUNDLE_WIDTH) {
                     continue;
                 }
-                MAP_CELL_CORNER(D_801F0CC8 + i, D_801F0CC4 + j, 0) += rise / D_801F0C9C[D_801F0CBC >> 1][j];
-                MAP_CELL_CORNER(D_801F0CC8 + i, D_801F0CC4 + j, 1) += rise / D_801F0C9C[D_801F0CBC >> 1][j + 1];
-                MAP_CELL_CORNER(D_801F0CC8 + i, D_801F0CC4 + j, 2) += fall / D_801F0C9C[D_801F0CBC >> 1][j];
-                MAP_CELL_CORNER(D_801F0CC8 + i, D_801F0CC4 + j, 3) += fall / D_801F0C9C[D_801F0CBC >> 1][j + 1];
+                MAP_CELL_CORNER(g_BMagicQuakeOriginY + i, g_BMagicQuakeOriginX + j, 0) +=
+                    rise / g_BMagicQuakeRiseDivisors[g_BMagicQuakeFacing >> 1][j];
+                MAP_CELL_CORNER(g_BMagicQuakeOriginY + i, g_BMagicQuakeOriginX + j, 1) +=
+                    rise / g_BMagicQuakeRiseDivisors[g_BMagicQuakeFacing >> 1][j + 1];
+                MAP_CELL_CORNER(g_BMagicQuakeOriginY + i, g_BMagicQuakeOriginX + j, 2) +=
+                    fall / g_BMagicQuakeRiseDivisors[g_BMagicQuakeFacing >> 1][j];
+                MAP_CELL_CORNER(g_BMagicQuakeOriginY + i, g_BMagicQuakeOriginX + j, 3) +=
+                    fall / g_BMagicQuakeRiseDivisors[g_BMagicQuakeFacing >> 1][j + 1];
             }
-            D_801F0DCC[i][j] = D_801F0CCC[i][j];
-            D_801F0CCC[i][j] += rise / D_801F0C9C[D_801F0CBC >> 1][j];
+            g_BMagicQuakePrevWaveHeight[i][j] = g_BMagicQuakeWaveHeight[i][j];
+            g_BMagicQuakeWaveHeight[i][j] += rise / g_BMagicQuakeRiseDivisors[g_BMagicQuakeFacing >> 1][j];
         }
     }
     if (g_Battle.target_selector & BATTLE_TARGET_PARTY_SIDE) {
         for (i = 0; i < PARTY_SLOT_COUNT; i++) {
             if (g_Game.members[i].header.flags) {
                 COORD_INT(g_Game.members[i].pos.z) =
-                    D_801F0ECC[i] + Area_HeightSample(g_BattleEffects[i].pos.x.fixed, g_BattleEffects[i].pos.y.fixed);
+                    g_BMagicQuakePartyHeightOffsets[i] +
+                    Area_HeightSample(g_BattleEffects[i].pos.x.fixed, g_BattleEffects[i].pos.y.fixed);
             }
         }
     } else {
         for (i = 0; i < 8; i++) {
             if (!(Battle_SlotIsBlocked((u8)(i + 3)) & BYTE_MASK)) {
-                if (D_801F0CC0 && D_801F0F50[i] > Area_HeightSample(g_BattleEffects[i + 3].pos.x.fixed,
-                                                                    g_BattleEffects[i + 3].pos.y.fixed)) {
-                    COORD_INT(g_BattleEnemyBattlers[i].pos.z) = D_801F0F50[i];
+                if (g_BMagicQuakeClampEnemyFloor &&
+                    g_BMagicQuakeEnemyFloorZ[i] >
+                        Area_HeightSample(g_BattleEffects[i + 3].pos.x.fixed, g_BattleEffects[i + 3].pos.y.fixed)) {
+                    COORD_INT(g_BattleEnemyBattlers[i].pos.z) = g_BMagicQuakeEnemyFloorZ[i];
                 } else {
                     COORD_INT(g_BattleEnemyBattlers[i].pos.z) =
-                        D_801F0F40[i] +
+                        g_BMagicQuakeEnemyHeightOffsets[i] +
                         Area_HeightSample(g_BattleEffects[i + 3].pos.x.fixed, g_BattleEffects[i + 3].pos.y.fixed);
                 }
             }
@@ -197,20 +211,22 @@ MATCH void BMagic_QuakeHeave(void) {
     }
     for (i = 0; i < ACTOR_COUNT; i++) {
         if (g_Actors[i].header.flags) {
-            COORD_INT(g_Actors[i].pos.z) =
-                D_801F0ED4[i] + Area_HeightSample(g_Actors[i].pos.x.fixed, g_Actors[i].pos.y.fixed);
+            COORD_INT(g_Actors[i].pos.z) = g_BMagicQuakeActorHeightOffsets[i] +
+                                           Area_HeightSample(g_Actors[i].pos.x.fixed, g_Actors[i].pos.y.fixed);
         }
     }
     for (i = 0; i < PARTY_ACTOR_COUNT; i++) {
         if (g_PartyActors[i].header.flags) {
             COORD_INT(g_PartyActors[i].pos.z) =
-                D_801F0F10[i] + Area_HeightSample(g_PartyActors[i].pos.x.fixed, g_PartyActors[i].pos.y.fixed);
+                g_BMagicQuakePartyActorHeightOffsets[i] +
+                Area_HeightSample(g_PartyActors[i].pos.x.fixed, g_PartyActors[i].pos.y.fixed);
         }
     }
     for (i = 0; i < ACTOR_SLOT_COUNT; i++) {
         if (g_SpawnedActors[i].header.flags && g_SpawnedActors[i].type == 0x17) {
             COORD_INT(g_SpawnedActors[i].pos.z) =
-                D_801F0F18[i] + Area_HeightSample(g_SpawnedActors[i].pos.x.fixed, g_SpawnedActors[i].pos.y.fixed);
+                g_BMagicQuakeSpawnedHeightOffsets[i] +
+                Area_HeightSample(g_SpawnedActors[i].pos.x.fixed, g_SpawnedActors[i].pos.y.fixed);
         }
     }
     g_AreaCameraRefreshCount = 2;
@@ -218,7 +234,7 @@ MATCH void BMagic_QuakeHeave(void) {
     SELF(PartyMember)->arg.count++;
     for (i = 0; i < 16; i++) {
         for (j = 0; j < 14; j++) {
-            if (D_801F0CCC[i][j] != 0) {
+            if (g_BMagicQuakeWaveHeight[i][j] != 0) {
                 return;
             }
         }
@@ -543,7 +559,7 @@ MATCH static void BMagic_QuakeDrawGroundSprite(u8* record, s32 origin_x, s32 ori
     GFX_AddPrim(g_AreaDrawMode, sizeof(POLY_FT4));
 }
 
-/* The ground height under world point (x, y), read from the D_801F0DCC height grid. */
+/* The ground height under world point (x, y), read from the g_BMagicQuakePrevWaveHeight height grid. */
 /* func_801F0ADC */
 MATCH static s32 BMagic_QuakeSampleWave(s32 x, s32 y) {
     s32 col;
@@ -551,23 +567,32 @@ MATCH static s32 BMagic_QuakeSampleWave(s32 x, s32 y) {
     /* FAKE: retail reserves 8 unused frame bytes. */
     FAKE_STACK_PADS(u8, 8);
 
-    if (D_801F0CBC & 1) {
-        col = ((y + 0x4000) >> 6) - D_801F0CC8 * 2;
-        row = ((x + 0x4000) >> 6) - D_801F0CC4 * 2;
+    if (g_BMagicQuakeFacing & 1) {
+        col = ((y + 0x4000) >> 6) - g_BMagicQuakeOriginY * 2;
+        row = ((x + 0x4000) >> 6) - g_BMagicQuakeOriginX * 2;
     } else {
-        col = ((x + 0x4000) >> 6) - D_801F0CC4 * 2;
-        row = ((y + 0x4000) >> 6) - D_801F0CC8 * 2;
+        col = ((x + 0x4000) >> 6) - g_BMagicQuakeOriginX * 2;
+        row = ((y + 0x4000) >> 6) - g_BMagicQuakeOriginY * 2;
     }
     if (((u32)col >= 0x1C) | ((u32)row >= 0x20)) {
         return 0;
     }
     if (((col | row) & 1) == 0) {
-        return -((D_801F0DCC[(row >> 1) + 1][col >> 1] + D_801F0DCC[row >> 1][(col >> 1) + 1]) << 19) >> 16;
+        return -((g_BMagicQuakePrevWaveHeight[(row >> 1) + 1][col >> 1] +
+                  g_BMagicQuakePrevWaveHeight[row >> 1][(col >> 1) + 1])
+                 << 19) >>
+               16;
     } else if ((col & 1) && !(row & 1)) {
-        return -((D_801F0DCC[(row >> 1) + 1][(col >> 1) + 1] + D_801F0DCC[row >> 1][(col >> 1) + 1]) << 19) >> 16;
+        return -((g_BMagicQuakePrevWaveHeight[(row >> 1) + 1][(col >> 1) + 1] +
+                  g_BMagicQuakePrevWaveHeight[row >> 1][(col >> 1) + 1])
+                 << 19) >>
+               16;
     } else if (!(col & 1) && (row & 1)) {
-        return -((D_801F0DCC[(row >> 1) + 1][(col >> 1) + 1] + D_801F0DCC[(row >> 1) + 1][col >> 1]) << 19) >> 16;
+        return -((g_BMagicQuakePrevWaveHeight[(row >> 1) + 1][(col >> 1) + 1] +
+                  g_BMagicQuakePrevWaveHeight[(row >> 1) + 1][col >> 1])
+                 << 19) >>
+               16;
     } else {
-        return -(D_801F0DCC[(row >> 1) + 1][(col >> 1) + 1] << 20) >> 16;
+        return -(g_BMagicQuakePrevWaveHeight[(row >> 1) + 1][(col >> 1) + 1] << 20) >> 16;
     }
 }
