@@ -3,11 +3,7 @@
 
 /* The plchar/plp457/00 overlay's local declarations. */
 
-/* Rei and Momo each dispatch one half of the same table. */
-#define PLCHAR_REI_ROUTE_STEPS (2 * PLCHAR_ROUTE_STEPS)
 #include "overlays/plchar/plchar.h"
-
-extern Callback D_801CF90C[PLCHAR_ROUTE_STEPS];
 
 /* The SE id multiplier of this image's rare spawn cue. */
 #define CHAR_SPAWN_CUE_SCALE 20

@@ -21,9 +21,11 @@ PlChar_PickUpCell = { addr = 0x801CF448, type = "func", source = "Probes a map c
 PlChar_SpawnActor = { addr = 0x801CF640, type = "func", source = "Claims a free g_SpawnedActors entry for a character proximity actor: header.flags 1, type 0x34, header.mode from the type argument, position from the x and y arguments (16.16) and z one 0x100 above the ground height." }
 PlChar_CheckFacingCell = { addr = 0x801CF724, type = "func", source = "Returns 1 when the cell two facing steps ahead of the character holds a record (Actor_FindInRange) or has map cell code 0xF2, also testing the next cell when the x or y fraction is nonzero." }
 PlChar_ClearFieldMode = { addr = 0x801CF858, type = "func", source = "Clears the field mode value of the current character." }
+PlChar_ClearCharacterMode = { addr = 0x801CF868, type = "func", source = "Character mode slot 2 handler: clears the active field mode." }
 PlChar_UpdateCharacterRouteMode = { addr = 0x801CF878, type = "func", source = "indexed by the actor unk_2C over: PlChar_UpdateGarrRouteMode, PlChar_UpdateRyuAdultRouteMode, func_801CF858" }
 PlChar_UpdateCharacterMode = { addr = 0x801CF8BC, type = "func", source = "indexed by the actor unk_2C over: PlChar_UpdateGarrFieldTaskMode, PlChar_RunWalkInteractMode, func_801CF868" }
 g_PlCharGarrRouteStepHandlers = { addr = 0x801CF900, type = "Callback", size = 0xC, source = "table PlChar_UpdateGarrRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharGarrFieldTaskStepHandlers = { addr = 0x801CF90C, type = "Callback", size = 0x8, source = "Garr field task step handlers (RunGarrFieldTask, TickPauseTimer)." }
 g_PlCharRyuAdultRouteStepHandlers = { addr = 0x801CF914, type = "Callback", size = 0xC, source = "table PlChar_UpdateRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharWalkInteractStepHandlers = { addr = 0x801CF920, type = "Callback", size = 0xC, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }
 g_PlCharRouteModeHandlers = { addr = 0x801CF92C, type = "Callback", size = 0xC, source = "table of PlChar_UpdateCharacterRouteMode" }

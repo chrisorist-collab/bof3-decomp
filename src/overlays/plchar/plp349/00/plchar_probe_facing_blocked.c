@@ -2,7 +2,8 @@
 #include "plp349_00.h"
 
 #include "overlays/plchar/shared/PlChar_CheckFacingBlocked.inc.c"
-PLCHAR_DEFINE_CHECK_FACING_BLOCKED(func_801CF184);
+/* func_801CF184 */
+PLCHAR_DEFINE_CHECK_FACING_BLOCKED(PlChar_CheckFacingBlocked);
 
 /* func_801CF328 */
 MATCH void PlChar_UpdateReiRouteMode(void) {

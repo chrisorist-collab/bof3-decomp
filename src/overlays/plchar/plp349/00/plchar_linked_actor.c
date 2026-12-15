@@ -19,7 +19,8 @@ MATCH void PlChar_RunFacingTurnSubMode(void) {
     SYS_DISPATCH_TASK(g_PlCharFacingTurnSubStepHandlers, sub_step, g_Self);
 }
 
-MATCH void func_801CEF54(void) {
+/* func_801CEF54 */
+MATCH void PlChar_StartFacingTurn(void) {
     SND_PlaySectionSE(SELF(Actor)->script_section);
     Script_Request(((SELF(Actor)->direction - 1) / 2) + 0x42);
     SELF(Actor)->counter = 8;

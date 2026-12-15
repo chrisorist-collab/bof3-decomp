@@ -81,8 +81,8 @@ enum {
     STREAM_GAP_WORDS = 4
 };
 
-/* 0x801D8BB0 */
-u32        D_801D8BB0                       = 0x0002d78c;
+/* D_801D8BB0 */
+u32        g_LogoMovieLba                   = 0x0002d78c;
 static u32 s_gap_801D8BB4[STREAM_GAP_WORDS] = {
     0x0002dc0f,
     0x0002dc4b,

@@ -18,8 +18,6 @@ extern Callback g_PlCharTeepoRouteStepHandlers[PLCHAR_ROUTE_STEPS];
 /* func_801CF940 */
 s32 PlChar_SpawnLinkedFromCell(s16 x, s16 y);
 
-void func_801CFB4C(s32 type, s32 x, s32 y, s32 code);
-
 void PlChar_AdvanceScript(void);
 void PlChar_RunFacingInteract(void);
 /* func_801CE770 */
@@ -32,9 +30,10 @@ void PlChar_RunPersonalAction(void);
 void PlChar_RunPersonalActionSubMode(void);
 void PlChar_StartFacingScript(void);
 void PlChar_UpdateLinkedFacing(void);
-void func_801CF3C0(void);
-void func_801CFC7C(void);
-s32  func_801CFEAC(void);
+/* func_801CF3C0 */
+void PlChar_FaceFreeDirection(void);
+/* func_801CFC7C */
+void PlChar_StartFacingTurn(void);
 void PlChar_ClearFieldMode(void);
 void PlChar_RunPersonalActionMode(void);
 void PlChar_UpdateReiRouteMode(void);

@@ -12,7 +12,6 @@
 /* The SE id multiplier of this image's rare spawn cue. */
 #define CHAR_SPAWN_CUE_SCALE         20
 
-extern s32  func_801CF3C0(void);
 /* func_801CF564 */
 extern void PlChar_CheckFacingClearance(void);
 
@@ -31,7 +30,8 @@ void PlChar_RunPersonalActionSubMode(void);
 void PlChar_RunStepScriptPeco(void);
 void PlChar_StartFacingScript(void);
 void PlChar_StartTurnPeco(void);
-void func_801CF180(void);
+/* func_801CF180 */
+void PlChar_StartLinkedFacingTurn(void);
 void PlChar_AdvanceScript(void);
 void PlChar_ClearFieldMode(void);
 void PlChar_RunFacingInteract(void);

@@ -6,23 +6,23 @@ MATCH s32 Logo_StartStream(u32 disc_lba) {
     u32* frame;
     s32  failures;
     s32  mode;
-    D_801EB458 = 0;
-    D_801EB46C = 0;
-    D_801EB464 = 0;
+    g_LogoVlcBufferIndex = 0;
+    g_LogoSlicePending   = 0;
+    g_LogoCurrentFrame   = 0;
     DecDCTReset(0);
     DecDCToutCallback(Logo_DecodeSlice);
     mode = CdlModeStream | CdlModeSpeed | CdlModeRT | CdlModeSF;
-    StSetRing(MEM_PTR(u32, D_801EB448), 15);
+    StSetRing(MEM_PTR(u32, g_LogoRingBuffer), 15);
     StSetStream(1, 1, 0x0FFFFFFF, 0, 0);
-    D_801EB474 = 1;
-    D_801EB475 = 1;
-    CdIntToPos(disc_lba, (CdlLOC*)&D_801EB4AC);
+    g_LogoCDFilterFile    = 1;
+    g_LogoCDFilterChannel = 1;
+    CdIntToPos(disc_lba, (CdlLOC*)&g_LogoStreamLoc);
     failures = 0;
     do {
-        if (CdControl(CdlSetfilter, &D_801EB474, 0) == 0) {
+        if (CdControl(CdlSetfilter, &g_LogoCDFilterFile, 0) == 0) {
             failures++;
         }
-        if (CdControl(CdlSetloc, &D_801EB4AC, 0) == 0) {
+        if (CdControl(CdlSetloc, &g_LogoStreamLoc, 0) == 0) {
             failures++;
         }
         if (CdRead2(mode) == 0) {
@@ -31,8 +31,8 @@ MATCH s32 Logo_StartStream(u32 disc_lba) {
     } while (failures != 0);
     do {
     } while (StGetNext(&vlc_data, &frame) != 0);
-    D_801EB468 = frame[2];
-    DecDCTvlc(vlc_data, ((u32**)&D_801EB44C)[D_801EB458]);
+    g_LogoNextFrame = frame[2];
+    DecDCTvlc(vlc_data, ((u32**)&g_LogoVlcBufferA)[g_LogoVlcBufferIndex]);
     StFreeRing(vlc_data);
     return 0;
 }

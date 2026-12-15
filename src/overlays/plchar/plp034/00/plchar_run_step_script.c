@@ -34,11 +34,11 @@ Callback g_PlCharPersonalActionStepHandlers[PLCHAR_PERSONAL_ACTION_STEPS]       
                                                                                    PlChar_RunFacingTurnSubMode};
 /* D_801D0320 */
 Callback g_PlCharPersonalActionSubStepHandlers[PLCHAR_PERSONAL_ACTION_SUBSTEPS] = {
-    func_801CF3C0, PlChar_RunPersonalAction, PlChar_AdvancePaletteScript, PlChar_StartFacingScript,
+    PlChar_FaceFreeDirection, PlChar_RunPersonalAction, PlChar_AdvancePaletteScript, PlChar_StartFacingScript,
     PlChar_ClearSlotRefIfUnused};
 /* D_801D0334 */
-Callback g_PlCharFacingTurnSubStepHandlers[PLCHAR_FACING_TURN_SUBSTEPS] = {func_801CFC7C, PlChar_UpdateLinkedFacing,
-                                                                           PlChar_ClearPanelModeIfUnused};
+Callback g_PlCharFacingTurnSubStepHandlers[PLCHAR_FACING_TURN_SUBSTEPS] = {
+    PlChar_StartFacingTurn, PlChar_UpdateLinkedFacing, PlChar_ClearPanelModeIfUnused};
 
 /* D_801D0340 */
 Callback g_PlCharReiRouteStepHandlers[PLCHAR_ROUTE_STEPS] = {PlChar_StartTurnRei, PlChar_RunStepScript, Actor_EndRoute};

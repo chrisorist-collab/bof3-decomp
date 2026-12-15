@@ -2,4 +2,5 @@
 #include "plp267_00.h"
 
 #include "overlays/plchar/shared/PlChar_CheckFacingBlocked.inc.c"
-PLCHAR_DEFINE_CHECK_FACING_BLOCKED(func_801CF99C);
+/* func_801CF99C */
+PLCHAR_DEFINE_CHECK_FACING_BLOCKED(PlChar_CheckFacingBlocked);

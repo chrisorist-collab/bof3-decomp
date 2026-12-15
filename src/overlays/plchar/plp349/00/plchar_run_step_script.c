@@ -8,11 +8,13 @@ MATCH void PlChar_ClearFieldMode(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
-MATCH static void func_801CF544(void) {
+/* func_801CF544 */
+MATCH static void PlChar_ClearRouteMode(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
-MATCH static void func_801CF554(void) {
+/* func_801CF554 */
+MATCH static void PlChar_ClearCharacterMode(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
@@ -32,18 +34,18 @@ Callback g_PlCharPersonalActionStepHandlers[PLCHAR_PERSONAL_ACTION_STEPS]       
                                                                                    PlChar_RunFacingTurnSubMode};
 /* D_801CF600 */
 Callback g_PlCharPersonalActionSubStepHandlers[PLCHAR_PERSONAL_ACTION_SUBSTEPS] = {
-    func_801CE698, PlChar_RunPersonalAction, PlChar_AdvancePaletteScript, PlChar_StartFacingScript,
+    PlChar_FaceFreeDirection, PlChar_RunPersonalAction, PlChar_AdvancePaletteScript, PlChar_StartFacingScript,
     PlChar_ClearSlotRefIfUnused};
 /* D_801CF614 */
-Callback g_PlCharFacingTurnSubStepHandlers[PLCHAR_FACING_TURN_SUBSTEPS] = {func_801CEF54, PlChar_UpdateLinkedFacing,
-                                                                           PlChar_ClearPanelModeIfUnused};
+Callback g_PlCharFacingTurnSubStepHandlers[PLCHAR_FACING_TURN_SUBSTEPS] = {
+    PlChar_StartFacingTurn, PlChar_UpdateLinkedFacing, PlChar_ClearPanelModeIfUnused};
 
 /* D_801CF620 */
 Callback g_PlCharReiRouteStepHandlers[PLCHAR_ROUTE_STEPS] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
 
 /* D_801CF62C */
 Callback g_PlCharRouteModeHandlers[PLCHAR_ROUTE_MODES] = {PlChar_UpdateTeepoRouteMode, PlChar_UpdateReiRouteMode,
-                                                          func_801CF544};
+                                                          PlChar_ClearRouteMode};
 /* D_801CF638 */
 Callback g_PlCharCharacterModeHandlers[PLCHAR_CHARACTER_MODES] = {PlChar_RunPersonalActionMode, PlChar_ClearFieldMode,
-                                                                  func_801CF554};
+                                                                  PlChar_ClearCharacterMode};

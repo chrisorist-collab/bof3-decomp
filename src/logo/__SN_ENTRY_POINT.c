@@ -13,7 +13,7 @@ static void __SN_ENTRY_POINT(void) {
     word = &jtbl_801EB430;
     do {
         *word++ = 0;
-    } while (word < &D_801ECEC0);
+    } while (word < &g_LogoBssEnd);
     Logo_Main();
 }
 #endif

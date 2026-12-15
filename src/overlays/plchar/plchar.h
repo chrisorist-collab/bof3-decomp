@@ -179,16 +179,12 @@ enum {
     PLCHAR_FACING_TURN_SUBSTEPS     = 3,
 };
 
-#ifndef PLCHAR_REI_ROUTE_STEPS
-#define PLCHAR_REI_ROUTE_STEPS PLCHAR_ROUTE_STEPS
-#endif
-
-extern Callback D_801CF900[PLCHAR_ROUTE_STEPS];
-
 /* func_801CF148 (plp478), func_801CF528 (plp578), func_801CF724 (plp278), func_801CF724 (plp27a), func_801CF744
    (plp457), func_801CF940 (plp247), func_801CFD20 (plp257), func_801CFFD4 (plp678), func_801D01F0 (plp467),
    func_801D05D0 (plp567), func_801D07CC (plp267) */
 s32 PlChar_CheckFacingCell(void);
+/* func_801CF184 (plp349), func_801CF1A4 (plp678), func_801CF3C0 (plp467), func_801CF7A0 (plp567), func_801CF99C (plp267), func_801CFEAC (plp034), func_801D02A0 (plp016), func_801D04C8 (plp056), func_801D06C4 (plp026) */
+s32 PlChar_CheckFacingBlocked(void);
 s32 PlChar_PickUpCell(s16 x, s16 y);
 
 /* Probes the cell one facing step (doubled) from the indexed route record for a party member. */
@@ -220,7 +216,7 @@ extern Callback g_PlCharPecoRouteStepHandlers[PLCHAR_ROUTE_STEPS];
 extern Callback g_PlCharPersonalActionStepHandlers[PLCHAR_PERSONAL_ACTION_STEPS];
 extern Callback g_PlCharPersonalActionSubStepHandlers[PLCHAR_PERSONAL_ACTION_SUBSTEPS];
 extern Callback g_PlCharFacingTurnSubStepHandlers[PLCHAR_FACING_TURN_SUBSTEPS];
-extern Callback g_PlCharReiRouteStepHandlers[PLCHAR_REI_ROUTE_STEPS];
+extern Callback g_PlCharReiRouteStepHandlers[PLCHAR_ROUTE_STEPS];
 extern Callback g_PlCharRyuAdultRouteStepHandlers[PLCHAR_ROUTE_STEPS];
 extern Callback g_PlCharNinaAdultRouteStepHandlers[PLCHAR_ROUTE_STEPS];
 

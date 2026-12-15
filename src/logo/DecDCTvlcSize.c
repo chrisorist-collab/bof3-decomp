@@ -11,7 +11,7 @@ int DecDCTvlcSize(int size) {
     u32* word;
     u32  old;
 
-    word = (u32*)D_801D7544;
+    word = (u32*)g_LogoVlcSizeLimit;
     old  = *word;
     if (size > 1) {
         *word = size * 2;

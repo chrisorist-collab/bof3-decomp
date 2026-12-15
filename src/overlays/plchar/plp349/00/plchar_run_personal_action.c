@@ -13,8 +13,9 @@ MATCH void PlChar_RunPersonalActionSubMode(void) {
     SYS_DISPATCH_TASK(g_PlCharPersonalActionSubStepHandlers, sub_step, g_Self);
 }
 
-MATCH void func_801CE698(void) {
-    PLCHAR_START_PERSONAL_SWING(func_801CF184);
+/* func_801CE698 */
+MATCH void PlChar_FaceFreeDirection(void) {
+    PLCHAR_START_PERSONAL_SWING(PlChar_CheckFacingBlocked);
 }
 
 #include "overlays/plchar/shared/PlChar_RunPersonalAction.inc.c"

@@ -12,11 +12,11 @@ MATCH void Logo_Init(s32 work_base, u32 disc_lba) { /* func_801CE760 */
     volatile u8 scratch[SCRATCH_BYTES];
 
     (void)scratch;
-    D_801EB448 = work_base + 0x2D00;
-    D_801EB444 = MEM_PTR(u32, work_base);
-    D_801EB454 = 0;
-    D_801EB44C = work_base + 0xA500;
-    D_801EB450 = work_base + 0x10480;
+    g_LogoRingBuffer  = work_base + 0x2D00;
+    g_LogoSliceBuffer = MEM_PTR(u32, work_base);
+    D_801EB454        = 0;
+    g_LogoVlcBufferA  = work_base + 0xA500;
+    g_LogoVlcBufferB  = work_base + 0x10480;
     CdReadSync(0, 0);
     PadInit(0);
     Logo_InitDisplay();
@@ -34,17 +34,17 @@ MATCH static void Logo_InitDisplay(void) { /* func_801CE7F4 */
     SetDispMask(0);
     SetVideoMode(MODE_NTSC);
     height = SCREEN_HEIGHT;
-    disp   = D_801EB480;
+    disp   = g_LogoDispEnvs;
     SetDefDispEnv(disp, 0, 0, SCREEN_WIDTH, height);
     disp++;
     SetDefDispEnv(disp, 0, SCREEN_HEIGHT, SCREEN_WIDTH, height);
-    D_801EB4A5 = 1;
-    D_801EB491 = 1;
-    clip.w     = 960;
-    D_801EB4A8 = 0;
-    clip.x     = 0;
-    clip.y     = 0;
-    clip.h     = 480;
+    g_LogoDispEnvs[1].isrgb24 = 1;
+    g_LogoDispEnvs[0].isrgb24 = 1;
+    clip.w                    = 960;
+    g_LogoDisplayBuffer       = 0;
+    clip.x                    = 0;
+    clip.y                    = 0;
+    clip.h                    = 480;
     ClearImage(&clip, 0, 0, 0);
     DrawSync(0);
     VSync(0);
@@ -54,6 +54,6 @@ MATCH static void Logo_InitDisplay(void) { /* func_801CE7F4 */
 
 /* func_801CE8DC */
 MATCH void Logo_FlipDisplay(void) { /* func_801CE8DC */
-    PutDispEnv(&D_801EB480[D_801EB4A8]);
-    D_801EB4A8 ^= 1;
+    PutDispEnv(&g_LogoDispEnvs[g_LogoDisplayBuffer]);
+    g_LogoDisplayBuffer ^= 1;
 }

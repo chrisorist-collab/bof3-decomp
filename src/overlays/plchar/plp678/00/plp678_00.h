@@ -29,10 +29,10 @@ void PlChar_ClearSlotRefIfUnused(void);
 /* func_801CEC28 */
 s32  PlChar_SpawnLinkedFromCell(s16 x, s16 y);
 void PlChar_RunFacingTurnSubMode(void);
-void func_801CEF64(void);
+/* func_801CEF64 */
+void PlChar_StartLinkedFacingTurn(void);
 void PlChar_ReleaseSpawnedActor(void);
 void PlChar_ClearModeIfUnused(void);
-s32  func_801CF1A4(void);
 /* func_801CF348 */
 void PlChar_CheckFacingClearance(void);
 void PlChar_UpdateRyuAdultRouteMode(void);

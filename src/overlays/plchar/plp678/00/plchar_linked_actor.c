@@ -19,7 +19,8 @@ MATCH void PlChar_RunFacingTurnSubMode(void) {
     SYS_DISPATCH_TASK(g_PlCharFacingTurnSubStepHandlers, sub_step, g_Self);
 }
 
-MATCH void func_801CEF64(void) {
+/* func_801CEF64 */
+MATCH void PlChar_StartLinkedFacingTurn(void) {
     CHAR_START_FACING_TURN(PlChar_CheckFacingClearance);
 }
 

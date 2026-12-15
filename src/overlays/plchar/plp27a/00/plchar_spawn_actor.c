@@ -12,7 +12,8 @@ MATCH void PlChar_ClearFieldMode(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
-MATCH static void func_801CF868(void) {
+/* func_801CF868 */
+MATCH static void PlChar_ClearCharacterMode(void) {
     g_Game.current->u.field.mode.value = 0;
 }
 
@@ -27,7 +28,8 @@ MATCH static void func_801CF868(void) {
 Callback g_PlCharGarrRouteStepHandlers[PLCHAR_ROUTE_STEPS] = {PlChar_StartTurn, PlChar_RunStepScriptGarr,
                                                               Actor_EndRoute};
 
-Callback D_801CF90C[PLCHAR_GARR_FIELD_STEPS] = {PlChar_RunGarrFieldTask, PlChar_TickPauseTimer};
+/* D_801CF90C */
+Callback g_PlCharGarrFieldTaskStepHandlers[PLCHAR_GARR_FIELD_STEPS] = {PlChar_RunGarrFieldTask, PlChar_TickPauseTimer};
 
 /* D_801CF914 */
 Callback g_PlCharRyuAdultRouteStepHandlers[PLCHAR_ROUTE_STEPS] = {PlChar_StartFacingTurn, PlChar_RunStepScript,
@@ -40,5 +42,5 @@ Callback g_PlCharWalkInteractStepHandlers[PLCHAR_WALK_INTERACT_STEPS] = {PlChar_
 Callback g_PlCharRouteModeHandlers[PLCHAR_ROUTE_MODES] = {PlChar_UpdateGarrRouteMode, PlChar_UpdateRyuAdultRouteMode,
                                                           PlChar_ClearFieldMode};
 /* D_801CF938 */
-Callback g_PlCharCharacterModeHandlers[PLCHAR_CHARACTER_MODES] = {PlChar_UpdateGarrFieldTaskMode,
-                                                                  PlChar_RunWalkInteractMode, func_801CF868};
+Callback g_PlCharCharacterModeHandlers[PLCHAR_CHARACTER_MODES] = {
+    PlChar_UpdateGarrFieldTaskMode, PlChar_RunWalkInteractMode, PlChar_ClearCharacterMode};

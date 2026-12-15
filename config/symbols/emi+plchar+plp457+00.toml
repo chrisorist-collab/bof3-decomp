@@ -24,7 +24,8 @@ PlChar_SpawnActor = { addr = 0x801CF660, type = "func", source = "Claims a free 
 PlChar_CheckFacingCell = { addr = 0x801CF744, type = "func", source = "Returns 1 when the cell two facing steps ahead of the character holds a record (Actor_FindInRange) or has map cell code 0xF2, also testing the next cell when the x or y fraction is nonzero." }
 PlChar_UpdateCharacterRouteMode = { addr = 0x801CF878, type = "func", source = "indexed by the actor unk_2C over: PlChar_UpdateReiRouteMode, PlChar_UpdateMomoRouteMode, PlChar_UpdateRyuAdultRouteMode" }
 PlChar_UpdateCharacterMode = { addr = 0x801CF8BC, type = "func", source = "indexed by the actor unk_2C over: func_801CE610, PlChar_UpdateLinkSlotMode, PlChar_RunWalkInteractMode" }
-g_PlCharReiRouteStepHandlers = { addr = 0x801CF900, type = "Callback", size = 0x18, source = "table PlChar_UpdateReiRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharReiRouteStepHandlers = { addr = 0x801CF900, type = "Callback", size = 0xC, source = "table PlChar_UpdateReiRouteMode dispatches by its mode, step or sub-step index" }
+g_PlCharMomoRouteStepHandlers = { addr = 0x801CF90C, type = "Callback", size = 0xC, source = "table PlChar_UpdateMomoRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharLinkSlotStepHandlers = { addr = 0x801CF918, type = "Callback", size = 0xC, source = "table PlChar_UpdateLinkSlotMode dispatches by its mode, step or sub-step index" }
 g_PlCharRyuAdultRouteStepHandlers = { addr = 0x801CF924, type = "Callback", size = 0xC, source = "table PlChar_UpdateRyuAdultRouteMode dispatches by its mode, step or sub-step index" }
 g_PlCharWalkInteractStepHandlers = { addr = 0x801CF930, type = "Callback", size = 0xC, source = "table PlChar_RunWalkInteractMode dispatches by its mode, step or sub-step index" }

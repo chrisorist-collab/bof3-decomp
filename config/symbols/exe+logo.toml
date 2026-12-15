@@ -218,10 +218,12 @@ MDEC_out = { addr = 0x801D723C, type = "func", size = 0x90, source = "PsyQ LIBPR
 MDEC_in_sync = { addr = 0x801D72CC, type = "func", size = 0x98, source = "PsyQ LIBPRESS library routine." }
 MDEC_out_sync = { addr = 0x801D7364, type = "func", size = 0x98, source = "PsyQ LIBPRESS library routine." }
 MDEC_status = { addr = 0x801D73FC, type = "func", size = 0x18, source = "PsyQ LIBPRESS library routine." }
-timeout = { addr = 0x801D7414, type = "func", size = 0x134, source = "PsyQ LIBPRESS library routine." }
+timeout = { addr = 0x801D7414, type = "func", size = 0x130, source = "PsyQ LIBPRESS library routine." }
+g_LogoVlcSizeLimit = { addr = 0x801D7544, type = "u16", size = 0x4, source = "Word (0x00FFFFFF) swapped by DecDCTvlcSize and read by DecDCTvlc." }
 DecDCTvlcSize = { addr = 0x801D7548, type = "func", source = "LIBPRESS vlc.o DecDCTvlcSize, words equal retail" }
 func_801D7568 = { addr = 0x801D7568, type = "func", source = "LIBPRESS.LIB 920 bytes" }
 DecDCTvlc = { addr = 0x801D7578, type = "func", source = "LIBPRESS.LIB 920 bytes" }
+g_LogoVlcConstants = { addr = 0x801D78B8, type = "u32", size = 0x2C, source = "Constant words read by LIBPRESS DecDCTvlc." }
 puts = { addr = 0x801D78E4, type = "func", source = "LIBC.LIB 32 bytes" }
 setjmp = { addr = 0x801D78FC, type = "func", source = "LIBC.LIB 16 bytes" }
 memcpy = { addr = 0x801D790C, type = "func", source = "LIBC.LIB 16 bytes" }
@@ -257,6 +259,7 @@ EnablePAD = { addr = 0x801D7D44, type = "func", size = 0x14, source = "PsyQ LIBA
 DesablePAD = { addr = 0x801D7D58, type = "func", size = 0x14, source = "PsyQ LIBAPI library routine." }
 _patch_pad = { addr = 0x801D7D6C, type = "func", size = 0x68, source = "PsyQ LIBAPI library routine." }
 FlushCache = { addr = 0x801D7DD4, type = "func", source = "LIBAPI.LIB 16 bytes" }
+g_LogoMovieLba = { addr = 0x801D8BB0, type = "u32", size = 0x4, source = "CAPCOM30.STR base LBA passed from Logo_Main to Logo_Init." }
 CD_cbsync = { addr = 0x801D9D64, type = "func", alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
 CD_cbready = { addr = 0x801D9D68, type = "func", alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
 CD_debug = { addr = 0x801D9D70, alias = true, source = "PsyQ 3.7 LIBCD data symbol kept so the split accounts for the library data the game never names." }
@@ -273,4 +276,21 @@ CF_DVLC = { addr = 0x801DAC24, size = 0x10000, source = "PsyQ 3.7 LIBPRESS table
 jtbl_801EB430 = { addr = 0x801EB430, type = "Callback", size = 0x4, source = "The switch table of _patch_pad: the jump targets of its jr dispatch." }
 jtbl_801EB438 = { addr = 0x801EB438, type = "Callback", size = 0x4, source = "The switch table of EnablePAD: 1 jump targets of its jr dispatch." }
 jtbl_801EB43C = { addr = 0x801EB43C, type = "Callback", size = 0x4, source = "The switch table of DesablePAD: 1 jump targets of its jr dispatch." }
+g_LogoCDStopMode = { addr = 0x801EB440, type = "u8", size = 0x1, source = "CdlSetmode argument byte (0x80) written in Logo_StopStream." }
+g_LogoSliceBuffer = { addr = 0x801EB444, type = "u32*", size = 0x4, source = "MDEC decoded RGB24 slice buffer pointer (work_base + 0), passed to DecDCTout and LoadImage." }
+g_LogoRingBuffer = { addr = 0x801EB448, type = "s32", size = 0x4, source = "15-sector StSetRing buffer address (work_base + 0x2D00) set in Logo_Init." }
+g_LogoVlcBufferA = { addr = 0x801EB44C, type = "s32", size = 0x4, source = "First ping-pong VLC decode buffer address (work_base + 0xA500), indexed by g_LogoVlcBufferIndex." }
+g_LogoVlcBufferB = { addr = 0x801EB450, type = "s32", size = 0x4, source = "Second ping-pong VLC decode buffer address (work_base + 0x10480), paired after g_LogoVlcBufferA." }
+g_LogoVlcBufferIndex = { addr = 0x801EB458, type = "s32", size = 0x4, source = "Ping-pong VLC buffer selector (0 or 1) toggled in Logo_DrawFrame." }
+g_LogoSliceRect = { addr = 0x801EB45C, type = "RECT", size = 0x8, source = "MDEC output slice destination rectangle (w=24, h=240, x stepped by 24 to 480) passed to LoadImage." }
+g_LogoCurrentFrame = { addr = 0x801EB464, type = "s32", size = 0x4, source = "Current movie frame index compared against end frame 0xDC in Logo_DrawFrame." }
+g_LogoNextFrame = { addr = 0x801EB468, type = "s32", size = 0x4, source = "Next stream frame index copied from StGetNext frame header word 2." }
+g_LogoSlicePending = { addr = 0x801EB46C, type = "s32", size = 0x4, source = "Volatile MDEC slice transfer flag set/cleared by Logo_DecodeSlice and polled by Logo_WaitFrame." }
 s_LogoCDVolume = { addr = 0x801EB470, type = "u8", size = 0x4, source = "CdMix attenuator bytes of the movie audio: left volume at 0, right volume at 2, cross-channel 0 at 1 and 3." }
+g_LogoCDFilterFile = { addr = 0x801EB474, type = "s8", size = 0x1, source = "CdlFILTER file byte (1) passed to CdControl(CdlSetfilter) in Logo_StartStream." }
+g_LogoCDFilterChannel = { addr = 0x801EB475, type = "s8", size = 0x1, source = "CdlFILTER channel byte (1) paired after g_LogoCDFilterFile." }
+g_LogoDispEnvs = { addr = 0x801EB480, type = "DISPENV", size = 0x28, source = "Double-buffered 320x240 RGB24 display environments initialized in Logo_InitDisplay and flipped in Logo_FlipDisplay." }
+g_LogoDisplayBuffer = { addr = 0x801EB4A8, type = "s32", size = 0x4, source = "Active display buffer index (0 or 1) flipped in Logo_FlipDisplay." }
+g_LogoStreamLoc = { addr = 0x801EB4AC, type = "s8", size = 0x4, source = "CdlLOC filled by CdIntToPos and passed to CdControl(CdlSetloc) in Logo_StartStream." }
+g_LogoStreamCDIntrFlag = { addr = 0x801EB678, type = "s32", size = 0x4, source = "PsyQ LIBCD StCdIntrFlag polled in Logo_DecodeSlice to service StCdInterrupt." }
+g_LogoBssEnd = { addr = 0x801ECEC0, type = "u32", size = 0x4, source = "End address of the BSS region cleared by __SN_ENTRY_POINT." }
