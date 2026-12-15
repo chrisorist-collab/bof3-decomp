@@ -12,7 +12,9 @@
 #define SHOP_ANTIQUE_COUNT            (ITEM_DRAGON_TEAR - ITEM_CLAY_VASE + 1U)
 #define SHOP_ANTIQUE_PRICE_MULTIPLIER 50
 
-#define g_AreaLoads                   ((s32**)g_AreaLoads)
+#ifndef g_AreaLoads
+  #define g_AreaLoads ((s32**)g_AreaLoads)
+#endif
 
 /* Kept: as an inline the frame grows 4 bytes (0xBC, retail 0xB8) and the do/while form moves bytes. */
 #define ETC_DRAW_CURSOR(row_y, icon, frame)                        \

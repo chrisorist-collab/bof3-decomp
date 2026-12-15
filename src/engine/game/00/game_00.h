@@ -33,9 +33,11 @@
 
 /* FAKE: the game images call Area_CellGetCode as s32(s16, s16) and truncate at the call; the area images pass s32 coordinates untruncated, so one prototype cannot serve both (an s16 prototype changes 11 area images). */
 #define AREA_CELL_CODE_S16(x, y) Area_CellGetCode((s16)(x), (s16)(y))
-/* Removed TileRuns alias: use g_AreaLoads[index] (AreaLoad*) directly. */
-#define g_AreaLoads              ((void**)g_AreaLoads)
-#define g_RouteSpeedScale        ((u8*)g_RouteSpeedScale)
+/* Non-const view preserves GCC 2.7.2 codegen under MATCHING=1 without shadowing HOOK_TABLE_BASE. */
+#ifndef g_AreaLoads
+  #define g_AreaLoads ((void**)g_AreaLoads)
+#endif
+#define g_RouteSpeedScale ((u8*)g_RouteSpeedScale)
 
 /* Kept: tested as an inline, the slot argument and the member's locals change the frame and register use; the do/while form moves bytes. */
 #define GAME_START_STREAM_AND_STAGE_PALETTE(slot) \
