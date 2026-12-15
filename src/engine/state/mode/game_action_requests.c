@@ -1,5 +1,6 @@
 /* The zenny reward and the personal action requests: rock kick and push. */
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
 
 /* func_801B5E58 */
 MATCH void Game_RewardZenny(s32 zenny) {
@@ -129,10 +130,7 @@ MATCH bool Game_RequestInteract(void) {
           (Area_TestCellCodeAhead(0x55) & BYTE_MASK) || (Area_TestCellCodeAhead(0x52) & BYTE_MASK))) {
         return 0;
     }
-    PORT(if (Actor_FindExamineRecord() == NULL) {
-        SELF(Actor)->direction = saved;
-        return 0;
-    })
+    Psx_ReturnZeroIfNullExamine(Actor_FindExamineRecord(), &SELF(Actor)->direction, saved);
     sel  = ((TileRun*)Actor_FindExamineRecord())->flags & 0xF;
     work = SELF(Actor);
     if ((work->direction == sel) || (sel == 8)) {

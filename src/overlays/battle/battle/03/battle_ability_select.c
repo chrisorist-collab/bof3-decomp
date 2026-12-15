@@ -1,5 +1,6 @@
 /* The ability and target selection of the command phase. */
 #include "battle_03.h"
+#include "platform/seams.h"
 
 static u8 Battle_PickTarget(void);
 
@@ -108,22 +109,13 @@ MATCH void Battle_TurnAbilityLoad(void) {
         type                     = Battle_PickTarget();
         type_index               = type;
         g_Battle.target_selector = type;
-        PORT(if (type_index == GAME_NONE) {
-            Battle_ClearSlotPending(g_Battle.active_battler);
-            Battle_CancelTurn(g_Battle.active_battler);
-            g_BattleActiveActor->header.mode = BATTLER_IS_PLAYER(g_Battle.active_battler) ? 2 : 1;
-            g_BattleActiveActor->header.step = 0;
-            g_Battle.phase.mode              = BATTLE_MODE_TURNS;
-            g_Battle.phase.step              = 0;
-            g_Battle.phase.sub_step          = 0;
-            g_Battle.ui_step                 = 0;
-            return;
-        })
-        PORT(if (type_index >= 11) {
-            Battle_LoadSelectionEffect((LOBU(g_Battle.action_id)));
-            g_Battle.ui_step += 1;
-            return;
-        })
+        Psx_BattleGuardNoTargetOrContinue(type_index, GAME_NONE, g_Battle.active_battler, Battle_ClearSlotPending,
+                                          Battle_CancelTurn, &g_BattleActiveActor->header.mode,
+                                          BATTLER_IS_PLAYER(g_Battle.active_battler), &g_BattleActiveActor->header.step,
+                                          &g_Battle.phase.mode, BATTLE_MODE_TURNS, &g_Battle.phase.step,
+                                          &g_Battle.phase.sub_step, &g_Battle.ui_step);
+        Psx_BattleGuardEffectTargetOrContinue(type_index, COMBATANT_COUNT, LOBU(g_Battle.action_id),
+                                              Battle_LoadSelectionEffect, &g_Battle.ui_step);
         if (type_index < 3) {
             work                    = &g_Game.members[type_index];
             g_Battle.selected_actor = work;

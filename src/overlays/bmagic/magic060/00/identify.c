@@ -1,4 +1,5 @@
 #include "magic060_00.h"
+#include "platform/seams.h"
 
 static void BMagic_IdentifyRoll(void);
 static void BMagic_IdentifyDrawPartyName(void);
@@ -100,10 +101,8 @@ MATCH static void BMagic_IdentifyRoll(void) {
     s32 threshold;
     u8  identified;
 
-    PORT(if (g_Battle.target_selector < BATTLE_PARTY_CHARACTERS_COUNT || g_Battle.target_selector >= COMBATANT_COUNT) {
-        SELF(PartyMember)->pick.vars = 0;
-        return;
-    })
+    Psx_IdentifyGuardTargetOrContinue(g_Battle.target_selector, BATTLE_PARTY_CHARACTERS_COUNT, COMBATANT_COUNT,
+                                      &SELF(PartyMember)->pick.vars);
 
     value     = g_Game.members[g_Battle.active_battler].chr.level - ENEMY_COMBATANT(g_Battle.target_selector).level;
     threshold = 16;

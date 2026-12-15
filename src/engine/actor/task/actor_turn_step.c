@@ -1,6 +1,7 @@
 /* The actor turn step and the area scripts that follow it. */
 #include "engine/game/00/game_00.h"
 #include "hooks/mods.h"
+#include "platform/seams.h"
 
 /* func_801B2D00 */
 MATCH s32 Actor_GetTurnStep(s32 target_facing) {
@@ -72,12 +73,8 @@ MATCH void Actor_LeaderExamineStart(void) {
         work = SELF(Actor);
         Script_Request(((work->direction >> 1) + 0x10));
     }
-    PORT(if (sel == NULL) {
-        UI_MessageRequest(MSG_SYSTEM_000);
-        g_GameRequest = GAME_REQUEST_MESSAGE;
-        SELF(Actor)->header.step++;
-        return;
-    })
+    Psx_ActorExamineNullOrContinue(sel, MSG_SYSTEM_000, &g_GameRequest, GAME_REQUEST_MESSAGE, &SELF(Actor)->header.step,
+                                   -1, UI_MessageRequest);
     value = sel->key.signed_raw;
     if (((value & 0x8000) != 0) && ((type = sel->category) != GAME_NONE)) {
         switch (type) {
@@ -122,12 +119,8 @@ MATCH void Actor_LeaderExamineChest(void) {
 
     if (g_GameRequest == GAME_REQUEST_IDLE) {
         sel = Actor_FindExamineRecord();
-        PORT(if (sel == NULL) {
-            UI_MessageRequest(1);
-            g_GameRequest            = GAME_REQUEST_MESSAGE;
-            SELF(Actor)->header.step = 2;
-            return;
-        })
+        Psx_ActorExamineNullOrContinue(sel, 1, &g_GameRequest, GAME_REQUEST_MESSAGE, &SELF(Actor)->header.step, 2,
+                                       UI_MessageRequest);
         marks    = (u8*)&D_80145004;
         marked   = SYS_TestFlag(marks, sel->key.parts.index);
         resource = 1;

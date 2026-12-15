@@ -1,5 +1,6 @@
 /* The escape command: the chance, the scroll out and back, success and failure. */
 #include "battle_15.h"
+#include "platform/seams.h"
 
 static u8 Battle_CalcEscapeChance(s32 diff);
 
@@ -36,8 +37,8 @@ MATCH static void Battle_TryEscape(void) {
     } else {
         for (slot = 3; slot < COMBATANT_COUNT; slot++) {
             if (Battle_SlotIsBlocked((u8)slot) == 0) {
-                PORT(enemy_sum += g_BattleEnemyBattlers[slot - 3].stats.agility; continue;)
-                enemy_sum += g_BattleEnemyBattlers[slot].stats.agility;
+                enemy_sum +=
+                    g_BattleEnemyBattlers[Psx_EnemyBattlerIndex(slot, BATTLE_PARTY_CHARACTERS_COUNT)].stats.agility;
             }
         }
         divisor = g_Battle.living_enemy_count;

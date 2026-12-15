@@ -1,18 +1,16 @@
 /* The white and black fade dispatch and start. */
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
 
 /* func_801A3594 */
 MATCH void Game_FadeDispatchWhite(void) {
-    PORT(if (SELF(Actor)->vars[1] >= ARRAY_COUNT(g_GameFadeWhiteStepHandlers)) {
-        u8 slot = g_CurrentActor->fade_slot;
-        if (slot < ARRAY_COUNT(g_PaletteFades) && g_PaletteFades[slot].target == PALETTE_OWNER(SELF(Actor))) {
-            GFX_PaletteFreeFade(slot);
-        }
-        g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_FADE_WHITE;
-        SELF(Actor)->header.mode = SELF(Actor)->vars[0];
-        SELF(Actor)->vars[1]     = GAME_FADE_WHITE_STEP_START;
-        return;
-    })
+    Psx_GameFadeGuardStepOrContinue(SELF(Actor)->vars[1], ARRAY_COUNT(g_GameFadeWhiteStepHandlers),
+                                    g_CurrentActor->fade_slot, ARRAY_COUNT(g_PaletteFades),
+                                    g_CurrentActor->fade_slot < ARRAY_COUNT(g_PaletteFades) &&
+                                        g_PaletteFades[g_CurrentActor->fade_slot].target == PALETTE_OWNER(SELF(Actor)),
+                                    GFX_PaletteFreeFade, &g_CurrentActor->interaction_flags,
+                                    ACTOR_INTERACTION_FADE_WHITE, &SELF(Actor)->header.mode, SELF(Actor)->vars[0],
+                                    &SELF(Actor)->vars[1], GAME_FADE_WHITE_STEP_START);
     g_GameFadeWhiteStepHandlers[SELF(Actor)->vars[1]]();
 }
 
@@ -51,16 +49,13 @@ MATCH void Game_FadeWhiteUpdate(void) {
 
 /* func_801A37D4 */
 MATCH void Game_FadeDispatchBlack(void) {
-    PORT(if (SELF(Actor)->vars[1] >= ARRAY_COUNT(g_GameFadeBlackStepHandlers)) {
-        u8 slot = g_CurrentActor->fade_slot;
-        if (slot < ARRAY_COUNT(g_PaletteFades) && g_PaletteFades[slot].target == PALETTE_OWNER(SELF(Actor))) {
-            GFX_PaletteFreeFade(slot);
-        }
-        g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_FADE_BLACK;
-        SELF(Actor)->header.mode = SELF(Actor)->vars[0];
-        SELF(Actor)->vars[1]     = GAME_FADE_BLACK_STEP_START;
-        return;
-    })
+    Psx_GameFadeGuardStepOrContinue(SELF(Actor)->vars[1], ARRAY_COUNT(g_GameFadeBlackStepHandlers),
+                                    g_CurrentActor->fade_slot, ARRAY_COUNT(g_PaletteFades),
+                                    g_CurrentActor->fade_slot < ARRAY_COUNT(g_PaletteFades) &&
+                                        g_PaletteFades[g_CurrentActor->fade_slot].target == PALETTE_OWNER(SELF(Actor)),
+                                    GFX_PaletteFreeFade, &g_CurrentActor->interaction_flags,
+                                    ACTOR_INTERACTION_FADE_BLACK, &SELF(Actor)->header.mode, SELF(Actor)->vars[0],
+                                    &SELF(Actor)->vars[1], GAME_FADE_BLACK_STEP_START);
     g_GameFadeBlackStepHandlers[SELF(Actor)->vars[1]]();
 }
 

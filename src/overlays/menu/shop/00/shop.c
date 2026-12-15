@@ -1,6 +1,7 @@
 /* The shop screen steps: buying, selling, price percent and equipping a bought item. */
 #include "shop_00.h"
 #include "hooks/mods.h"
+#include "platform/seams.h"
 
 static void func_801D3710(void);
 static void Shop_PickPricePercent(u16* result_code);
@@ -285,8 +286,7 @@ MATCH void Shop_BuyChooseItem(void) {
         g_ShopItemPrice    = HOOK_VALUE(
             HOOK_PRICE_BUY, Shop_ApplyPercent(Item_GetPrice(g_ShopItemCategory, g_ShopItemId), g_ShopPricePercent),
             g_ShopItemCategory, g_ShopItemId);
-        PORT(if (g_ShopItemPrice <= 0) { g_ShopItemCountMax = 99; } else)
-        g_ShopItemCountMax = g_SaveData.zenny / (u32)g_ShopItemPrice;
+        g_ShopItemCountMax = Psx_SafeShopCountMax(g_SaveData.zenny, g_ShopItemPrice, ITEM_STACK_MAX);
         held = Item_Count(g_ShopItemCategory, g_ShopItemId, 0) + Item_Count(g_ShopItemCategory, g_ShopItemId, 1);
         if ((u8)held >= 100) {
             g_ShopItemCount    = 0;

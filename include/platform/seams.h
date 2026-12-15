@@ -1,0 +1,285 @@
+#ifndef PLATFORM_SEAMS_H
+#define PLATFORM_SEAMS_H
+
+#include "platform/config.h"
+#include "platform/types.h"
+
+/*
+ * Native-portability safety seams for retail defects and out-of-bounds guards.
+ *
+ * Under MATCHING=1 every seam expands to nothing (or the exact retail
+ * expression) so GCC 2.7.2 emits byte-identical PS1 machine code. Under
+ * !MATCHING each seam delegates cleanly to a typed static inline helper so
+ * retail function bodies remain single readable statements with no inline
+ * multi-statement PORT(...)/FIX(...) blocks.
+ */
+#if MATCHING
+
+#define Psx_ClampU8(value, max_value)                             ((void)0)
+#define Psx_EnemyBattlerIndex(slot, party_count)                  (slot)
+#define Psx_SafeShopCountMax(zenny, price, stack_max)             ((zenny) / (u32)(price))
+#define Psx_ReturnZeroProjectionIfZeroDepth(vz, out_xy)           ((void)0)
+#define Psx_ReturnZeroIfZeroTimer(timer, vel_z)                   ((void)0)
+#define Psx_ReturnZeroIfNullExamine(record, direction, saved_dir) ((void)0)
+#define Psx_ActorExamineNullOrContinue(record, msg_id, request, req_val, step, set_step, request_message) ((void)0)
+#define Psx_GameFadeGuardStepOrContinue(step, limit, fade_slot, fade_count, matches_owner, free_fade, flags, mask, \
+                                        mode, saved_mode, step_out, reset_step)                                    \
+    ((void)0)
+#define Psx_IdentifyGuardTargetOrContinue(selector, party_count, combatant_count, pick_vars) ((void)0)
+#define Psx_BattleGuardNoTargetOrContinue(type_index, none_val, active_battler, clear_pending, cancel_turn,      \
+                                          actor_mode, is_player, actor_step, phase_mode, turns_mode, phase_step, \
+                                          phase_sub, ui_step)                                                    \
+    ((void)0)
+#define Psx_BattleGuardEffectTargetOrContinue(type_index, combatant_count, action_id, load_effect, ui_step) ((void)0)
+#define Psx_BattleFallbackFormationTargetOrContinue(party_count, two_count, three_count, formation, partial_limit, \
+                                                    full_limit, is_blocked, next_random, none_val)                 \
+    ((void)0)
+#define Psx_PartyRemoveGuardOrContinue(party_size, slot_count, field_order, char_id) ((void)0)
+
+#else
+
+static inline void Psx_ClampU8Value(u8* value, u8 max_value) {
+    if (*value > max_value) {
+        *value = max_value;
+    }
+}
+
+static inline u32 Psx_SafeShopCountMaxValue(u32 zenny, s32 price, u32 stack_max) {
+    if (price <= 0) {
+        return stack_max;
+    }
+    return zenny / (u32)price;
+}
+
+static inline int Psx_CheckZeroProjectionDepth(s32 vz, s16* out_xy) {
+    if (vz != 0) {
+        return 0;
+    }
+    out_xy[0] = 0;
+    out_xy[1] = 0;
+    return 1;
+}
+
+static inline int Psx_CheckZeroMoveTimer(u8 timer, s32* vel_z) {
+    if (timer != 0) {
+        return 0;
+    }
+    *vel_z = 0;
+    return 1;
+}
+
+static inline int Psx_CheckNullExamineRecord(const void* record, u8* direction, u8 saved_dir) {
+    if (record != NULL) {
+        return 0;
+    }
+    *direction = saved_dir;
+    return 1;
+}
+
+static inline int Psx_CheckNullExamineAction(const void* record, s32 msg_id, u8* request, u8 req_val, u8* step,
+                                             s32 set_step, void (*request_message)(s32)) {
+    if (record != NULL) {
+        return 0;
+    }
+    request_message(msg_id);
+    *request = req_val;
+    if (set_step >= 0) {
+        *step = (u8)set_step;
+    } else {
+        *step += 1;
+    }
+    return 1;
+}
+
+static inline int Psx_ResetInvalidFadeStep(u32 step, u32 limit, u8 fade_slot, u32 fade_count, int matches_owner,
+                                           void (*free_fade)(u8), u8* flags, u8 clear_mask, u8* mode, u8 saved_mode,
+                                           u8* step_out, u8 reset_step) {
+    if (step < limit) {
+        return 0;
+    }
+    if (fade_slot < fade_count && matches_owner) {
+        free_fade(fade_slot);
+    }
+    *flags &= (u8)~clear_mask;
+    *mode     = saved_mode;
+    *step_out = reset_step;
+    return 1;
+}
+
+static inline int Psx_CheckInvalidIdentifyTarget(u8 selector, u8 party_count, u8 combatant_count, u8* pick_vars) {
+    if (selector >= party_count && selector < combatant_count) {
+        return 0;
+    }
+    *pick_vars = 0;
+    return 1;
+}
+
+static inline int Psx_CancelMissingBattleTarget(u8 type_index, u8 none_val, u8                           active_battler,
+                                                void (*clear_pending)(u32), void (*cancel_turn)(u8), u8* actor_mode,
+                                                int is_player, u8* actor_step, u8* phase_mode, u8 turns_mode,
+                                                u8* phase_step, u8* phase_sub, u8* ui_step) {
+    if (type_index != none_val) {
+        return 0;
+    }
+    clear_pending(active_battler);
+    cancel_turn(active_battler);
+    *actor_mode = is_player ? 2 : 1;
+    *actor_step = 0;
+    *phase_mode = turns_mode;
+    *phase_step = 0;
+    *phase_sub  = 0;
+    *ui_step    = 0;
+    return 1;
+}
+
+static inline int Psx_RunBattleEffectTarget(u8 type_index, u8 combatant_count, s32 action_id, void (*load_effect)(s32),
+                                            u8* ui_step) {
+    if (type_index < combatant_count) {
+        return 0;
+    }
+    load_effect(action_id);
+    *ui_step += 1;
+    return 1;
+}
+
+static inline s32 Psx_TryFallbackFormationTarget(u8 party_count, u8 two_count, u8 three_count, u8 formation,
+                                                 u8 partial_limit, u8         full_limit, u8 (*is_blocked)(u32),
+                                                 int (*next_random)(void), u8 none_val) {
+    u8 formation_limit;
+    u8 total;
+    u8 running;
+    u8 index;
+    u8 pick;
+
+    if (party_count != two_count && party_count != three_count) {
+        return -1;
+    }
+    formation_limit = (party_count == two_count) ? partial_limit : full_limit;
+    if (formation < formation_limit) {
+        return -1;
+    }
+    total = 0;
+    for (index = 0; index < party_count; index++) {
+        if (!is_blocked(index)) {
+            total++;
+        }
+    }
+    if (total == 0) {
+        return none_val;
+    }
+    pick    = (u8)(next_random() % total);
+    running = 0;
+    for (index = 0; index < party_count; index++) {
+        if (is_blocked(index)) {
+            continue;
+        }
+        running++;
+        if (pick < running) {
+            return index;
+        }
+    }
+    return none_val;
+}
+
+static inline int Psx_IsPartyMemberMissing(s32 party_size, s32 slot_count, const u8* field_order, u32 char_id) {
+    s32 slot;
+
+    if (party_size <= 0 || party_size > slot_count) {
+        return 1;
+    }
+    for (slot = 0; slot < party_size; slot++) {
+        if (field_order[slot] == char_id) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+#define Psx_ClampU8(value, max_value)                 Psx_ClampU8Value((value), (max_value))
+#define Psx_EnemyBattlerIndex(slot, party_count)      ((slot) - (party_count))
+#define Psx_SafeShopCountMax(zenny, price, stack_max) Psx_SafeShopCountMaxValue((zenny), (price), (stack_max))
+
+#define Psx_ReturnZeroProjectionIfZeroDepth(vz, out_xy)     \
+    do {                                                    \
+        if (Psx_CheckZeroProjectionDepth((vz), (out_xy))) { \
+            return;                                         \
+        }                                                   \
+    } while (0)
+
+#define Psx_ReturnZeroIfZeroTimer(timer, vel_z)         \
+    do {                                                \
+        if (Psx_CheckZeroMoveTimer((timer), (vel_z))) { \
+            return 0;                                   \
+        }                                               \
+    } while (0)
+
+#define Psx_ReturnZeroIfNullExamine(record, direction, saved_dir)             \
+    do {                                                                      \
+        if (Psx_CheckNullExamineRecord((record), (direction), (saved_dir))) { \
+            return 0;                                                         \
+        }                                                                     \
+    } while (0)
+
+#define Psx_ActorExamineNullOrContinue(record, msg_id, request, req_val, step, set_step, request_message) \
+    do {                                                                                                  \
+        if (Psx_CheckNullExamineAction((record), (msg_id), (request), (req_val), (step), (set_step),      \
+                                       (request_message))) {                                              \
+            return;                                                                                       \
+        }                                                                                                 \
+    } while (0)
+
+#define Psx_GameFadeGuardStepOrContinue(step, limit, fade_slot, fade_count, matches_owner, free_fade, flags, mask, \
+                                        mode, saved_mode, step_out, reset_step)                                    \
+    do {                                                                                                           \
+        if (Psx_ResetInvalidFadeStep((step), (limit), (fade_slot), (fade_count), (matches_owner), (free_fade),     \
+                                     (flags), (mask), (mode), (saved_mode), (step_out), (reset_step))) {           \
+            return;                                                                                                \
+        }                                                                                                          \
+    } while (0)
+
+#define Psx_IdentifyGuardTargetOrContinue(selector, party_count, combatant_count, pick_vars)             \
+    do {                                                                                                 \
+        if (Psx_CheckInvalidIdentifyTarget((selector), (party_count), (combatant_count), (pick_vars))) { \
+            return;                                                                                      \
+        }                                                                                                \
+    } while (0)
+
+#define Psx_BattleGuardNoTargetOrContinue(type_index, none_val, active_battler, clear_pending, cancel_turn,           \
+                                          actor_mode, is_player, actor_step, phase_mode, turns_mode, phase_step,      \
+                                          phase_sub, ui_step)                                                         \
+    do {                                                                                                              \
+        if (Psx_CancelMissingBattleTarget((type_index), (none_val), (active_battler), (clear_pending), (cancel_turn), \
+                                          (actor_mode), (is_player), (actor_step), (phase_mode), (turns_mode),        \
+                                          (phase_step), (phase_sub), (ui_step))) {                                    \
+            return;                                                                                                   \
+        }                                                                                                             \
+    } while (0)
+
+#define Psx_BattleGuardEffectTargetOrContinue(type_index, combatant_count, action_id, load_effect, ui_step)      \
+    do {                                                                                                         \
+        if (Psx_RunBattleEffectTarget((type_index), (combatant_count), (action_id), (load_effect), (ui_step))) { \
+            return;                                                                                              \
+        }                                                                                                        \
+    } while (0)
+
+#define Psx_BattleFallbackFormationTargetOrContinue(party_count, two_count, three_count, formation, partial_limit,  \
+                                                    full_limit, is_blocked, next_random, none_val)                  \
+    do {                                                                                                            \
+        s32 fallback_target_ =                                                                                      \
+            Psx_TryFallbackFormationTarget((party_count), (two_count), (three_count), (formation), (partial_limit), \
+                                           (full_limit), (is_blocked), (next_random), (none_val));                  \
+        if (fallback_target_ >= 0) {                                                                                \
+            return (u8)fallback_target_;                                                                            \
+        }                                                                                                           \
+    } while (0)
+
+#define Psx_PartyRemoveGuardOrContinue(party_size, slot_count, field_order, char_id)          \
+    do {                                                                                      \
+        if (Psx_IsPartyMemberMissing((party_size), (slot_count), (field_order), (char_id))) { \
+            return;                                                                           \
+        }                                                                                     \
+    } while (0)
+
+#endif
+
+#endif

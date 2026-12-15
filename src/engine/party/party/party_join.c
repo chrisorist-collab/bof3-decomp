@@ -1,5 +1,6 @@
 /* The member join and removal. */
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
 
 /* func_801C187C */
 MATCH s32 Party_MemberJoin(s32 char_id) {
@@ -40,16 +41,13 @@ MATCH void Party_MemberRemove(s32 character_id) {
     s32 slot;
 
     Char_ClearBattleAbilityCursors();
-    PORT(if (g_PartySize <= 0 || g_PartySize > PARTY_SLOT_COUNT) { return; })
-    PORT(for (slot = 0;
-              slot < g_PartySize && g_SaveData.party.order[PARTY_ORDER_FIELD][slot] != (character_id & BYTE_MASK);
-              slot++){})
-    PORT(if (slot >= g_PartySize) { return; })
+    Psx_PartyRemoveGuardOrContinue(g_PartySize, PARTY_SLOT_COUNT, g_SaveData.party.order[PARTY_ORDER_FIELD],
+                                   character_id & BYTE_MASK);
     slot = 0;
     while (slot < g_PartySize && g_SaveData.party.order[PARTY_ORDER_BATTLE][slot] != (u8)character_id) {
         slot++;
     }
-    PORT(if (slot >= g_PartySize) { return; })
+    PORT(if (slot >= g_PartySize || slot >= PARTY_SLOT_COUNT) return;)
     g_SaveData.party.order[PARTY_ORDER_BATTLE][slot] = GAME_NONE;
     for (; slot < g_PartySize - 1; slot++) {
         if (g_SaveData.party.order[PARTY_ORDER_BATTLE][slot] == GAME_NONE) {
@@ -61,6 +59,7 @@ MATCH void Party_MemberRemove(s32 character_id) {
     while (slot < g_PartySize && g_SaveData.party.order[PARTY_ORDER_FIELD][slot] != (u8)character_id) {
         slot++;
     }
+    PORT(if (slot >= g_PartySize || slot >= PARTY_SLOT_COUNT) return;)
     g_SaveData.party.order[PARTY_ORDER_FIELD][slot] = GAME_NONE;
     for (slot = 0; slot < g_PartySize - 1; slot++) {
         if (g_SaveData.party.order[PARTY_ORDER_FIELD][slot] == GAME_NONE) {
