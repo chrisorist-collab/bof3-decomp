@@ -1,13 +1,9 @@
 #include "hooks/viewport.h"
 #include "overlays/bmagic/bmagic.h"
 
-typedef struct BMagicChillStepHandlers {
-    Callback steps[5];
-} BMagicChillStepHandlers;
+typedef StepHandlers5 BMagicChillStepHandlers;
 
-typedef struct BMagicChillEnemyStepHandlers {
-    Callback steps[3];
-} BMagicChillEnemyStepHandlers;
+typedef StepHandlers3 BMagicChillEnemyStepHandlers;
 
 static const BMagicChillStepHandlers      s_BMagicChillStepHandlers;
 static const BMagicChillEnemyStepHandlers s_BMagicChillEnemyStepHandlers;
@@ -172,10 +168,10 @@ MATCH static void BMagic_ChillRayStart(void) {
     SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetCoordY.fixed + SELF(PartyMember)->vars[1];
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     member                       = SELF(PartyMember);
-    member->param.timer          = 0x34;
+    member->param.timer          = 52;
     member->vars[2]              = 0x2FFF;
     SELF(PartyMember)->arg.count = 0;
-    SELF(PartyMember)->timer     = 0x10;
+    SELF(PartyMember)->timer     = 16;
     SELF(PartyMember)->header.step += 1;
 }
 

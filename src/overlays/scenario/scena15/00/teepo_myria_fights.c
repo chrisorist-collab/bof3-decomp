@@ -61,7 +61,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
                     TO_COORD(Area_HeightSample(g_SpawnedActors[slot].pos.x.fixed, 0x278000));
             }
             SND_BGMPlay(0x82, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.timer    = 60;
             g_ScenarioState.sub_step = 0xC;
             break;
         case 12:
@@ -75,7 +75,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             if (g_ScriptVars[0] != 0x1F) {
                 break;
             }
-            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.timer    = 60;
             g_ScenarioState.sub_step = 0xE;
             break;
         case 14:
@@ -106,7 +106,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             if (g_ScriptVars[0] != 3) {
                 break;
             }
-            if (g_ScenarioState.timer < 0x20) {
+            if (g_ScenarioState.timer < 32) {
                 Scene_FadeToGrayscale(0);
                 g_ScenarioState.timer++;
                 break;
@@ -128,7 +128,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.timer    = 60;
             g_AreaDrawFlags          = 0;
             g_ScenarioState.sub_step = 0x14;
             break;
@@ -142,7 +142,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
             if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.timer    = 60;
             g_ScenarioState.sub_step = 0x16;
             break;
         case 22:

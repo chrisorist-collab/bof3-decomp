@@ -23,8 +23,8 @@ MATCH void Battle_CommandGridIconUpdate(void) {
         return;
     }
     work                 = SELF(PartyMember);
-    work->screen_x.value = g_UIPanelTasks[19].pos.vx + (work->timer * 0x16 + 0x44);
-    work->screen_y.value = g_UIPanelTasks[19].pos.vy + (work->arg.count * 0x20 + 0x22);
+    work->screen_x.value = g_UIPanelTasks[19].pos.vx + (work->timer * 22 + 0x44);
+    work->screen_y.value = g_UIPanelTasks[19].pos.vy + (work->arg.count * 32 + 0x22);
     entries              = D_80145518;
     entry                = &entries[g_UIPanelTasks[19].u.battle.row_base + work->arg.count];
     slot                 = (&entry->slot_00)[work->timer];

@@ -53,7 +53,7 @@ MATCH void Scene_ExpandLaserBox(void) {
     Scene_BoxDrawLines(fraction, 0xFF);
     Scene_BoxFillVertices(box);
     if (--SELF(Actor)->timer == 0) {
-        SELF(Actor)->timer = 0x40;
+        SELF(Actor)->timer = 64;
         SELF(Actor)->header.mode++;
     }
 }
@@ -225,6 +225,7 @@ MATCH static void Scene_BoxDrawLines(u8 weight, u8 shade) {
     s16      tint;
 
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
+    /* Passing NULL to the unused parameter changes retail's unprototyped call bytes. */
     FAKE_NO_PROTO(Camera_SetMatrix)(PORT(NULL));
     for (i = 0; i < 5; i++) {
         line = GFX_CURSOR(LINE_G2);
@@ -713,7 +714,7 @@ MATCH void Scene_RunTowerVisit(void) {
             if ((g_SpawnedActors[(s8)g_ScenarioState.staged_actor_slot].header.flags & ACTOR_FLAG_IN_USE) != 0) {
                 break;
             }
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 5;
             break;
         case 5: {
@@ -725,7 +726,7 @@ MATCH void Scene_RunTowerVisit(void) {
                 break;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
-            *timer                   = 0x3C;
+            *timer                   = 60;
             g_ScenarioState.sub_step = 6;
             g_ScriptVars[0]++;
             break;
@@ -754,7 +755,7 @@ MATCH void Scene_RunTowerVisit(void) {
             u16* timer;
 
             timer = &g_ScenarioState.timer;
-            if (*timer != 0x80) {
+            if (*timer != 128) {
                 g_AreaCameraOffsetZ      = *timer * 9;
                 g_AreaCameraRefreshCount = 2;
                 (*timer)++;
@@ -785,7 +786,7 @@ MATCH void Scene_RunTowerVisit(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.timer    = 60;
             g_AreaDrawFlags          = 0;
             g_ScenarioState.sub_step = 0xC;
             break;
@@ -846,7 +847,7 @@ MATCH void Scene_RunTowerVisit(void) {
             if (g_ScriptVars[0] != 0x2B) {
                 break;
             }
-            g_ScenarioState.timer    = 0xA;
+            g_ScenarioState.timer    = 10;
             g_AreaDrawFlags          = 0;
             g_ScenarioState.sub_step = 0x12;
             break;
@@ -869,7 +870,7 @@ MATCH void Scene_RunTowerVisit(void) {
             if (g_ScriptVars[0] != 1) {
                 break;
             }
-            g_ScenarioState.timer    = 0xA;
+            g_ScenarioState.timer    = 10;
             g_AreaDrawFlags          = 0;
             g_ScenarioState.sub_step = 0x14;
             g_GameFlags |= 0x80;

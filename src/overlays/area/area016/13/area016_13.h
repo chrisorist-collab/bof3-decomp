@@ -50,12 +50,6 @@ extern Callback g_AreaFlockModeHandlers[3];
 /* D_801F51C8 */
 /* D_801F51D0 */
 extern Callback g_AreaMode2ModeHandlers[2];
-/* D_801F51D8 */
-extern u8       g_AreaCloudShadowU[4];
-/* D_801F51DC */
-extern u8       g_AreaCloudShadowV[4];
-/* D_801F51E0 */
-extern u8       g_AreaCloudShadowSteps[2];
 
 void UI_MessageClearOnCancel(void);
 void func_801F30EC(void);

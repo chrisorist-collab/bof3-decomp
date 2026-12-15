@@ -105,7 +105,7 @@ MATCH void Scene_PartsWindowsShow(void) {
                     (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), UI_TEXT_NORMAL, 8, g_UITextFormatBuffer);
         TEXT_Format(g_UITextFormatBuffer, g_SceneCountFormat,
                     (u16)Item_Count(ITEM_CATEGORY_ITEM, SELF(Actor)->vars[3], 0));
-        UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 0x48),
+        UI_TextDraw((s16)((u16)g_ItemWindowBoxes[1].signed_box.x + 72),
                     (s16)((u16)g_ItemWindowBoxes[1].signed_box.y + 2), UI_TEXT_NORMAL, 2, g_UITextFormatBuffer);
     }
     Scene_PartsBoardDrawFrame((u16)g_ItemWindowBoxes[2].signed_box.x + 1, (u16)g_ItemWindowBoxes[2].signed_box.y + 1,
@@ -288,7 +288,7 @@ MATCH static void Scene_PartsBoardDrawCounts(void) {
         color  = -(count == 0) & 7;
         UI_TextDraw(x, y, color, (u8)Game_ReadCommand(record), record);
         TEXT_Format(g_UITextFormatBuffer, g_ScenePartCountFormat, count);
-        UI_TextDrawGlyphString(x + 0x5A, y + 3, color, g_UITextFormatBuffer);
+        UI_TextDrawGlyphString(x + 90, y + 3, color, g_UITextFormatBuffer);
         i++;
         y += 0xF;
     } while (i < 8);
@@ -301,7 +301,8 @@ MATCH static void Scene_PartsBoardDrawLegend(void) {
     RectU16*  rect;
 
     rect = &g_ItemWindowBoxes[6];
-    UI_WindowDraw((u16)rect->box.x, (u16)rect->box.y, rect->box.w, rect->box.h, 0, g_SaveData.window_style);
+    UI_WindowDraw((u16)rect->box.x, (u16)rect->box.y, rect->box.w, rect->box.h, UI_WINDOW_STYLE_PLAIN,
+                  g_SaveData.window_style);
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
@@ -637,7 +638,7 @@ MATCH void Scene_RunDeisMeeting(void) {
         case 0:
             Scene_SetupParty(0);
             EMI_ArchiveLoad(0x290);
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
@@ -669,7 +670,7 @@ MATCH void Scene_RunDeisMeeting(void) {
                     actor->pos.y.fixed  = TO_COORD_HALF(5);
                     actor->pos.z.fixed  = TO_COORD(0x200);
                 }
-                g_ScenarioState.timer    = 0x5A;
+                g_ScenarioState.timer    = 90;
                 g_ScenarioState.sub_step = 4;
             }
             break;
@@ -683,7 +684,7 @@ MATCH void Scene_RunDeisMeeting(void) {
             if (g_ScriptVars[0] == 8) {
                 Game_RequestAreaChange(AREA_ID_DEIS_ROOM, TO_COORD(56), TO_COORD(36), FACING_UP);
                 g_GamePrevSelection      = GAME_NONE;
-                g_ScenarioState.timer    = 0x55;
+                g_ScenarioState.timer    = 85;
                 g_ScenarioState.sub_step = 6;
             }
             break;
@@ -701,7 +702,7 @@ MATCH void Scene_RunDeisMeeting(void) {
                     actor->area_slot    = 0;
                     actor->owner_slot   = 0;
                 }
-                g_ScenarioState.timer    = 0x55;
+                g_ScenarioState.timer    = 85;
                 g_ScenarioState.sub_step = 7;
             }
             break;
@@ -726,7 +727,7 @@ MATCH void Scene_RunDeisMeeting(void) {
                     actor->area_slot    = 0;
                     actor->owner_slot   = 1;
                 }
-                g_ScenarioState.timer    = 0x55;
+                g_ScenarioState.timer    = 85;
                 g_ScenarioState.sub_step = 9;
             }
             break;
@@ -751,7 +752,7 @@ MATCH void Scene_RunDeisMeeting(void) {
                     actor->pos.y.fixed  = TO_COORD(38);
                     actor->pos.z.fixed  = TO_COORD(0x280);
                 }
-                g_ScenarioState.timer    = 0xC8;
+                g_ScenarioState.timer    = 200;
                 g_ScenarioState.sub_step = 11;
                 SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
                                      g_SelectionSequences[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
@@ -780,7 +781,7 @@ MATCH void Scene_RunDeisMeeting(void) {
                     actor->pos.y.fixed  = g_Game.members[0].pos.y.fixed;
                     actor->pos.z.fixed  = TO_COORD(Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed));
                 }
-                g_ScenarioState.timer    = 0x1E;
+                g_ScenarioState.timer    = 30;
                 g_ScenarioState.sub_step = 13;
             }
             break;
@@ -792,7 +793,7 @@ MATCH void Scene_RunDeisMeeting(void) {
             break;
         case 14:
             if (WINDOW_EFFECT_IDLE()) {
-                g_ScenarioState.timer    = 0x3C;
+                g_ScenarioState.timer    = 60;
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.sub_step = 15;
             }
@@ -854,7 +855,7 @@ MATCH void Scene_RunDeisMeeting(void) {
                     actor->area_slot    = 1;
                     actor->owner_slot   = 0;
                 }
-                g_ScenarioState.timer    = 0x1E;
+                g_ScenarioState.timer    = 30;
                 g_ScenarioState.sub_step = 21;
             }
             break;
@@ -878,7 +879,7 @@ MATCH void Scene_RunDeisMeeting(void) {
                     actor->area_slot    = 1;
                     actor->owner_slot   = 1;
                 }
-                g_ScenarioState.timer    = 0x1E;
+                g_ScenarioState.timer    = 30;
                 g_ScenarioState.sub_step = 23;
             }
             break;
@@ -932,7 +933,7 @@ MATCH void Scene_RunGuildDock(void) {
                 if ((u16)message != 0xFFFF) {
                     SCENARIO_MESSAGE_WAIT(message, 2);
                 } else {
-                    g_ScenarioState.timer    = 0xF;
+                    g_ScenarioState.timer    = 15;
                     g_ScenarioState.sub_step = 3;
                 }
             }
@@ -977,7 +978,7 @@ MATCH void Scene_RunGuildDock(void) {
             break;
         case 11:
             if (g_ScriptVars[0] == 0xE) {
-                g_ScenarioState.timer    = 0x1E;
+                g_ScenarioState.timer    = 30;
                 g_ScenarioState.sub_step = 12;
             }
             break;
@@ -1398,7 +1399,7 @@ MATCH void Scene_RunSeaVoyage(void) {
             SND_BGMFadeOut(0x88, BGM_CUE_LEVEL_DEFAULT, 4);
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             g_SceneCameraShaking     = 1;
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 5;
             break;
         case 5:
@@ -1804,7 +1805,7 @@ MATCH void Scene_RunSeaVoyage(void) {
             g_SpawnedActors[g_SceneCameraActorSlot].camera_angle.z = 0x2B0;
             g_SpawnedActors[g_SceneCameraActorSlot].vx             = 0x100;
             g_SpawnedActors[g_SceneCameraActorSlot].layer          = 0xFF;
-            g_ScenarioState.timer                                  = 0x50;
+            g_ScenarioState.timer                                  = 80;
             g_ScenarioState.sub_step                               = 0x28;
             break;
         case 40:
@@ -2131,7 +2132,7 @@ MATCH void Scene_RunTidalCaves(void) {
         case 1:
             if (g_GameRequest != GAME_REQUEST_MESSAGE && g_PadStates[0].held != 0) {
                 Scene_SetupParty(0);
-                g_ScenarioState.timer    = 0x1E;
+                g_ScenarioState.timer    = 30;
                 g_ScenarioState.sub_step = 2;
                 g_SceneCameraShaking     = 1;
             }
@@ -2154,7 +2155,7 @@ MATCH void Scene_RunTidalCaves(void) {
         case 3:
             if (g_AreaCameraMoving == 0) {
                 g_AreaSceneMode          = 2;
-                g_ScenarioState.timer    = 0x1E;
+                g_ScenarioState.timer    = 30;
                 g_ScenarioState.sub_step = 4;
             }
             break;

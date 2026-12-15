@@ -15,7 +15,7 @@ MATCH void func_801F2C48(void) {
     Actor* work;
 
     work              = (Actor*)SELF(volatile Actor);
-    work->timer       = 0xB4;
+    work->timer       = 180;
     work              = SELF(Actor);
     work->header.mode = 1;
 }

@@ -413,7 +413,7 @@ MATCH static void Menu_PartySwapSlideRows(void) {
         counter = &g_MenuSelectValue;
         row_y   = slot * 0x36;
         id      = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][slot]];
-        Menu_DrawCharacterWindow((0x11 - (*counter * 0x28)) & HALF_MASK, (row_y + 0x3E) & 0xFFFE, id,
+        Menu_DrawCharacterWindow((0x11 - (*counter * 40)) & HALF_MASK, (row_y + 0x3E) & 0xFFFE, id,
                                  g_SaveData.characters[id].party_flags & 0x2, 0);
         TEXT_Format(g_UITextFormatBuffer, D_801D0E60, slot + 1);
         row_y += 0x43;
@@ -421,7 +421,7 @@ MATCH static void Menu_PartySwapSlideRows(void) {
     }
     /* FAKE: second pointer local for the post-loop use, pure-C best 85.85%. */
     counter_end = &g_MenuSelectValue;
-    func_801DF00C(((*counter_end * 0x2D) + 0x96) & HALF_MASK, 0x3B);
+    func_801DF00C(((*counter_end * 45) + 0x96) & HALF_MASK, 0x3B);
     Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - (*counter_end * 8)) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT,
                        g_SaveData.window_style);
 }
@@ -457,24 +457,24 @@ MATCH static void func_801DF00C(s32 x, s32 y) {
         UI_TextDraw(base_x + 20, base_y + 1, index, CHARACTER_NAME_LENGTH, record->name);
         Menu_DrawIcon(base_x + 2, base_y + 0x15, 3, D_801D0E78[0]);
         TEXT_Format(g_UITextFormatBuffer, D_801D0E64, record->level);
-        UI_TextDrawGlyphString(x + 0x1F, base_y + 0x15, index, g_UITextFormatBuffer);
+        UI_TextDrawGlyphString(x + 31, base_y + 21, index, g_UITextFormatBuffer);
         if ((LOWU(record->status) & (STATUS_CONFUSED | STATUS_POISONED)) == (STATUS_CONFUSED | STATUS_POISONED)) {
             if (g_FrameCount & 0x20) {
                 label_clut = 1;
-                UI_TextDrawString(label_x = base_x + 0x30, base_y + 0x15, label_clut = index != 0 ? index : label_clut,
+                UI_TextDrawString(label_x = base_x + 48, base_y + 21, label_clut = index != 0 ? index : label_clut,
                                   MENU_LABEL_LENGTH, D_801E5C68);
             } else {
                 label_clut = 1;
-                UI_TextDrawString(label_x = base_x + 0x30, base_y + 0x15, label_clut = index != 0 ? index : label_clut,
+                UI_TextDrawString(label_x = base_x + 48, base_y + 21, label_clut = index != 0 ? index : label_clut,
                                   MENU_LABEL_LENGTH, D_801E5C70);
             }
         } else if (record->status & STATUS_POISONED) {
             label_clut = 1;
-            UI_TextDrawString(label_x = base_x + 0x30, base_y + 0x15, label_clut = index != 0 ? index : label_clut,
+            UI_TextDrawString(label_x = base_x + 48, base_y + 21, label_clut = index != 0 ? index : label_clut,
                               MENU_LABEL_LENGTH, D_801E5C68);
         } else if (record->status & STATUS_CONFUSED) {
             label_clut = 1;
-            UI_TextDrawString(label_x = base_x + 0x30, base_y + 0x15, label_clut = index != 0 ? index : label_clut,
+            UI_TextDrawString(label_x = base_x + 48, base_y + 21, label_clut = index != 0 ? index : label_clut,
                               MENU_LABEL_LENGTH, D_801E5C70);
         }
         Menu_DrawIcon(base_x + 2, base_y + 0x1D, 0, 0);
@@ -487,7 +487,7 @@ MATCH static void func_801DF00C(s32 x, s32 y) {
             clut = 7;
         }
         TEXT_Format(g_UITextFormatBuffer, D_801D0E68, record->hp);
-        UI_TextDrawGlyphString(x + 0x1F, base_y + 0x1D, clut, g_UITextFormatBuffer);
+        UI_TextDrawGlyphString(x + 31, base_y + 29, clut, g_UITextFormatBuffer);
         if (!shaded) {
             clut = (record->fatigue != 0) * 4;
         } else {
@@ -496,7 +496,7 @@ MATCH static void func_801DF00C(s32 x, s32 y) {
             clut = 7;
         }
         TEXT_Format(g_UITextFormatBuffer, D_801D0E70, record->stats.max_hp);
-        UI_TextDrawGlyphString(x + 0x1F, base_y + 0x1D, clut, g_UITextFormatBuffer);
+        UI_TextDrawGlyphString(x + 31, base_y + 29, clut, g_UITextFormatBuffer);
         Menu_DrawIcon(base_x + 2, base_y + 0x25, 1, 0);
         if (!shaded) {
             clut = 0;
@@ -512,9 +512,9 @@ MATCH static void func_801DF00C(s32 x, s32 y) {
             clut = 7;
         }
         TEXT_Format(g_UITextFormatBuffer, D_801D0E68, record->ap);
-        UI_TextDrawGlyphString(x + 0x1F, base_y + 0x25, clut, g_UITextFormatBuffer);
+        UI_TextDrawGlyphString(x + 31, base_y + 37, clut, g_UITextFormatBuffer);
         TEXT_Format(g_UITextFormatBuffer, D_801D0E70, record->stats.max_ap);
-        UI_TextDrawGlyphString(x + 0x1F, base_y + 0x25, 0, g_UITextFormatBuffer);
+        UI_TextDrawGlyphString(x + 31, base_y + 37, UI_TEXT_NORMAL, g_UITextFormatBuffer);
         base_y += 0x34;
     }
 }

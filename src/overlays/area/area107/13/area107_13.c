@@ -32,7 +32,7 @@ MATCH static void Area_WaitInputToggleTide(void) {
     if (g_PadStates[0].held != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
         SYS_ToggleFlag(g_SaveData.scene_event_flags, 79);
-        SELF(Actor)->timer       = 0x3C;
+        SELF(Actor)->timer       = 60;
         SELF(Actor)->header.mode = 3;
     }
 }

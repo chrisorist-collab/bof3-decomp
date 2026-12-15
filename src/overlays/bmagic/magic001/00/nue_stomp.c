@@ -18,9 +18,7 @@ typedef struct BMagicNueStompChildStepHandlers {
     Callback steps[11];
 } BMagicNueStompChildStepHandlers;
 
-typedef struct BMagicNueStompJumpStepHandlers {
-    Callback steps[3];
-} BMagicNueStompJumpStepHandlers;
+typedef StepHandlers3 BMagicNueStompJumpStepHandlers;
 
 /* D_801EEC10 */
 static const BMagicNueStompChildStepHandlers s_BMagicNueStompChildStepHandlers = {

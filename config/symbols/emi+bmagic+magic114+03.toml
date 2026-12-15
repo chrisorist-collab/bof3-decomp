@@ -43,6 +43,6 @@ BMagic_FireWhipInitActor = { addr = 0x801F0D6C, type = "func", source = "Fills t
 BMagic_FireWhipAnimStep = { addr = 0x801F0E4C, type = "func", source = "steps the script animation, resets the effect at its end" }
 BMagic_FireWhipSetRaysMatrix = { addr = 0x801F0E90, type = "func", source = "Pushes the rays' rotation and position as the GTE matrix in magic114 (Fire Whip)." }
 BMagic_FireWhipDrawRays = { addr = 0x801F0FBC, type = "func", source = "FireWhip effect routine: draw rays. Role read from the body, with the port's routine at the same address as evidence." }
-g_BMagicFireWhipDirs = { addr = 0x801F11F4, type = "s32", size = 0x28, source = "Cardinal direction vectors for Fire Whip sweep segments." }
+g_BMagicFireWhipDirs = { addr = 0x801F11F4, type = "Offset2", size = 0x28, source = "Cardinal direction vectors for Fire Whip sweep segments." }
 g_BMagicEffectModeHandlers = { addr = 0x801F121C, type = "Callback", size = 0x14, source = "Handlers of magic114 (Fire Whip), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
 s_BMagicFireWhipBeamStepHandlers = { addr = 0x801F1230, type = "Callback", size = 0x14, source = "Step handlers of the bmagic/magic114/03 effect, run by header.step from func_801EFDD8." }

@@ -66,7 +66,7 @@ BMagic_DrawGlowRingInner = { addr = 0x801F1E70, type = "func", source = "draws 6
 BMagic_DrawGlowRingOuter = { addr = 0x801F2188, type = "func", source = "draws 64 additive POLY_G4 quads from 64 to 128 past the effect radius (word 0x14), shaded fifteen times byte 0x09 at the inner edge, in magic151 (Accession)" }
 g_BMagicEffectModeHandlers = { addr = 0x801F24A4, type = "Callback", size = 0x14, source = "Handlers of magic151 (Accession), run by header.mode (byte 0x01)." }
 g_BMagicAccessionDomeStepHandlers = { addr = 0x801F24B8, type = "Callback", size = 0x18, source = "The steps of the dome effect." }
-g_BMagicAccessionRayAngles = { addr = 0x801F24D0, type = "u8", size = 0x20, source = "The azimuth and polar angle of each ray, by ray index." }
+g_BMagicAccessionRayAngles = { addr = 0x801F24D0, type = "AccessionRayAngles", size = 0x20, source = "The azimuth and polar angle of each ray, by ray index." }
 g_BMagicAccessionRayStepHandlers = { addr = 0x801F24F0, type = "Callback", size = 0xC, source = "The steps of the ray effect." }
 g_BMagicAccessionBandStepHandlers = { addr = 0x801F24FC, type = "Callback", size = 0x10, source = "The steps of the band effect." }
 g_BMagicAccessionGlowStepHandlers = { addr = 0x801F250C, type = "Callback", size = 0xC, source = "The steps of the glow effect." }

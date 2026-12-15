@@ -297,7 +297,7 @@ MATCH u8 Area_RelayCellHook(u8 x, u8 y) {
     }
     SYS_SetFlag(g_SaveData.scene_event_flags, D_801F4908[i].flag_id);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
-    Scene_StartToggleLock(0xF);
+    Scene_StartToggleLock(15);
     return 1;
 }
 

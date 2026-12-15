@@ -3199,7 +3199,7 @@ Step2 s_CameraScrollDeltas[CAMERA_DIR_COUNT] = {
 };
 
 /* D_801CD460 */
-u8 s_BattleStartOffsets[12][2] = {
+Cell2 s_BattleStartOffsets[BATTLE_START_OFFSET_COUNT] = {
     {0x00, 0x1E},
     {0x00, 0x1E},
     {0x00, 0x32},

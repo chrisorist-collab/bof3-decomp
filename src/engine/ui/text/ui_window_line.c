@@ -36,7 +36,7 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
     u8* p;
     s32 left;
     s32 row;
-    HOOK_TEXT_PEN(x, 13);
+    HOOK_TEXT_PEN(x, TEXT_CHOICE_LINE_HEIGHT);
 
     p      = text;
     left   = x;
@@ -44,44 +44,44 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
     flags  = 0;
     saved  = NULL;
     count  = 0;
-    color  = 0;
+    color  = UI_TEXT_NORMAL;
     column = left;
     for (;;) {
         switch (*p) {
             case STRING_END:
-                if (flags & 0x1) {
-                    flags &= 0xFE;
+                if (flags & TEXT_STREAM_IN_SUB) {
+                    flags &= ~TEXT_STREAM_IN_SUB;
                     p = saved++;
                     break;
                 }
-                flags &= 0xFE;
+                flags &= ~TEXT_STREAM_IN_SUB;
                 return p + 1;
             case STRING_NEWLINE:
                 HOOK_TextNewline(pen);
                 column = left;
-                row += 13;
+                row += TEXT_CHOICE_LINE_HEIGHT;
                 break;
             case STRING_VAR:
-                flags |= 1;
+                flags |= TEXT_STREAM_IN_SUB;
                 p++;
                 saved = p;
-                count = 32;
-                p     = ((u8*)&g_TextVariables[0][0] - 1) + (*p << 5);
+                count = TEXT_VARIABLE_LENGTH;
+                p     = ((u8*)&g_TextVariables[0][0] - 1) + (*p << TEXT_VARIABLE_SHIFT);
                 HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_VARIABLE, *saved);
                 break;
             case STRING_GOTO:
-                flags |= 1;
+                flags |= TEXT_STREAM_IN_SUB;
                 saved = p;
                 p     = (u8*)&g_Game + DECOMP_OFFSETOF(GameState, members[0].chr.name) - 1;
-                count = 5;
+                count = CHARACTER_NAME_LENGTH;
                 HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_LEADER, 0);
                 break;
             case STRING_INSERT:
-                flags |= 1;
+                flags |= TEXT_STREAM_IN_SUB;
                 x = left;
                 p++;
                 saved = p;
-                count = 5;
+                count = CHARACTER_NAME_LENGTH;
                 p     = (u8*)&D_80144967 + *p * PARTY_RECORD_STRIDE;
                 HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY, *saved);
                 break;
@@ -90,13 +90,13 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                 color = *p;
                 break;
             case STRING_NOCOLOR:
-                color = 0;
+                color = UI_TEXT_NORMAL;
                 break;
             case STRING_LINK:
-                flags |= 1;
+                flags |= TEXT_STREAM_IN_SUB;
                 p++;
                 saved = p;
-                count = 16;
+                count = TEXT_LINK_MAX_LENGTH;
                 {
                     u8   index;
                     u16* offsets;
@@ -116,13 +116,13 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                 if ((code == STRING_SKIP) || (code == STRING_SKIP_ALT) || (code == STRING_NUM)) {
                     p++;
                 }
-                if (flags & 0x1) {
+                if (flags & TEXT_STREAM_IN_SUB) {
                     if (--count == 0) {
                         p = saved;
-                        flags &= 0xFE;
+                        flags &= ~TEXT_STREAM_IN_SUB;
                     }
                 }
-                column += 8;
+                column += TEXT_GLYPH_WIDTH;
                 break;
         }
         p++;

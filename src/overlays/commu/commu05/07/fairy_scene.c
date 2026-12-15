@@ -72,7 +72,7 @@ MATCH void Fairy_BrowseReport(void) {
         }
     }
     TEXT_Format(g_UITextFormatBuffer, g_FairyReportPageFormat, g_FairyReportPageIndex + 1, remaining);
-    UI_TextDrawGlyphString(0xEE, 0x2C, UI_TEXT_NORMAL, g_UITextFormatBuffer);
+    UI_TextDrawGlyphString(238, 44, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     if (g_PadStates[0].pressed & (g_InputMasks[INPUT_SLOT_CANCEL] | g_InputMasks[INPUT_SLOT_CONFIRM])) {
         g_CommuStep += 1;
     }
@@ -106,32 +106,32 @@ MATCH static void Fairy_DrawDeathPage(s16 x, s16 y, u8 group) {
     s16 row_y;
     u8* buffer;
 
-    UI_TextDraw(x + 0x28, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+    UI_TextDraw(x + 40, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                 MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_POPULATION_CHANGE));
     row_y = y + 0x14;
     Fairy_DrawReportIcon(x + 8, row_y, 1);
-    UI_TextDraw(x + 0x18, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+    UI_TextDraw(x + 24, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                 MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_DEATH));
     buffer = g_UITextFormatBuffer;
     TEXT_Format(buffer, g_FairyReportCountFormat, g_FairyDeathCount);
     UI_TextDrawASCII(x + FAIRY_POPULATION_COUNT_X, row_y, UI_TEXT_NORMAL, buffer);
     if (g_FairyDeathCount == 1) {
-        UI_TextDraw(x + 0x84, row_y, UI_TEXT_NORMAL, 7, g_FairyDeathSingularLabel);
+        UI_TextDraw(x + 132, row_y, UI_TEXT_NORMAL, 7, g_FairyDeathSingularLabel);
     } else {
-        UI_TextDraw(x + 0x84, row_y, UI_TEXT_NORMAL, 7, g_FairyDeathPluralLabel);
+        UI_TextDraw(x + 132, row_y, UI_TEXT_NORMAL, 7, g_FairyDeathPluralLabel);
     }
     for (i = 0; i < 7; i++) {
         if (i + group * 7 >= g_FairyDeathCount) {
             break;
         }
         row_y = y + 0x2C + (i * 0x10);
-        UI_TextDraw(x + 0x14, row_y, UI_TEXT_NORMAL, 5, g_FairySavedNames[g_FairyDeathList[i + group * 7] & 0x7F]);
+        UI_TextDraw(x + 20, row_y, UI_TEXT_NORMAL, 5, g_FairySavedNames[g_FairyDeathList[i + group * 7] & 0x7F]);
         /* kept: the shared message macro hoists the table base out of the loop. */
         if (g_FairyDeathList[i + group * 7] & 0x80) {
-            UI_TextDraw(x + 0x48, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+            UI_TextDraw(x + 72, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                         FAIRY_DEATH_CAUSE_TEXT(MSG_AREA175_CAUSE_EXPEDITION_FAIL));
         } else {
-            UI_TextDraw(x + 0x48, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+            UI_TextDraw(x + 72, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                         FAIRY_DEATH_CAUSE_TEXT(MSG_AREA175_CAUSE_FOOD_SHORTAGE));
         }
     }

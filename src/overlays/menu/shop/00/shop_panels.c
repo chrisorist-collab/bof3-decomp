@@ -717,7 +717,7 @@ MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
         task->flags = 0xFF;
     }
 
-    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, 0x71, 0x9A,
+    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, 113, 154,
                   UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
 
     start = UI_ScrollList(&task->v.rows.first, &row_offset, &count, &task->v.rows.scroll);
@@ -726,7 +726,7 @@ MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
         if (entries[i] != 0) {
             enabled = Shop_IsTypeEnabled((entries[i] - 1) & BYTE_MASK);
             if (first == i) {
-                UI_TextDraw(((u16)task->pos.vx + 0x13), (s16)row_y, UI_TEXT_DIM, TEXT_LENGTH_MAX,
+                UI_TextDraw(((u16)task->pos.vx + 19), (s16)row_y, UI_TEXT_DIM, TEXT_LENGTH_MAX,
                             UI_MessageGetText(entries[i] + 0x110));
                 if ((enabled & BYTE_MASK) == 0) {
                     UI_IconDraw(((u16)task->pos.vx + 8) & HALF_MASK, ((u16)row_y + 2) & HALF_MASK, 6, 1);
@@ -735,7 +735,7 @@ MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
                 }
                 row_y -= 2;
             }
-            UI_TextDraw(((u16)task->pos.vx + 0x13), (s16)row_y, shade = (current == i) * 2, TEXT_LENGTH_MAX,
+            UI_TextDraw(((u16)task->pos.vx + 19), (s16)row_y, shade = (current == i) * 2, TEXT_LENGTH_MAX,
                         UI_MessageGetText(entries[i] + 0x110));
             if ((enabled & BYTE_MASK) == 0) {
                 UI_IconDraw(((u16)task->pos.vx + 8) & HALF_MASK, ((u16)row_y + 2) & HALF_MASK, 6, 0);
@@ -749,9 +749,9 @@ MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
         row_y += 0xD;
     }
 
-    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, 0x71, 0x14,
+    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, 113, 20,
                   UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
-    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 0x92) & HALF_MASK, 0x71, 8,
+    UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 0x92) & HALF_MASK, 113, 8,
                   UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
 
     title_x = (Game_ReadCommand((u8*)D_801E5F60) & BYTE_MASK) * 4 - 0x3A;
@@ -768,21 +768,21 @@ MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
         UI_SpriteDraw((u16)task->pos.vx, ((u16)task->pos.vy + (i + 3) * 8), UI_SPRITE_FRAME_LEFT_EDGE,
                       UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(((u16)task->pos.vx + 0x68), ((u16)task->pos.vy + 0x18), UI_SPRITE_LIST_RIGHT_TOP, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(((u16)task->pos.vx + 104), ((u16)task->pos.vy + 24), UI_SPRITE_LIST_RIGHT_TOP, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 12; i++) {
-        UI_SpriteDraw(((u16)task->pos.vx + 0x68), ((u16)task->pos.vy + (i + 5) * 8), UI_SPRITE_LIST_RIGHT_EDGE,
+        UI_SpriteDraw(((u16)task->pos.vx + 104), ((u16)task->pos.vy + (i + 5) * 8), UI_SPRITE_LIST_RIGHT_EDGE,
                       UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(((u16)task->pos.vx + 0x68), ((u16)task->pos.vy + 0x88), UI_SPRITE_LIST_BOTTOM_RIGHT,
+    UI_SpriteDraw(((u16)task->pos.vx + 104), ((u16)task->pos.vy + 136), UI_SPRITE_LIST_BOTTOM_RIGHT,
                   UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw((u16)task->pos.vx, ((u16)task->pos.vy + 0x90), UI_SPRITE_LIST_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw((u16)task->pos.vx, ((u16)task->pos.vy + 144), UI_SPRITE_LIST_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 12; i++) {
-        UI_SpriteDraw(((u16)task->pos.vx + (i + 1) * 8), ((u16)task->pos.vy + 0x90), UI_SPRITE_LIST_BOTTOM_EDGE,
+        UI_SpriteDraw(((u16)task->pos.vx + (i + 1) * 8), ((u16)task->pos.vy + 144), UI_SPRITE_LIST_BOTTOM_EDGE,
                       UI_SPRITE_ALT_PAGE);
     }
     UI_SpriteDraw(((u16)task->pos.vx + 8), (u16)task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw(((u16)task->pos.vx + 0x68), (u16)task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
-    UI_ListDrawScrollbar(entries, task->v.rows.first, ((u16)task->pos.vx + 0x68), ((u16)task->pos.vy + 0x18), 9, 0x11,
+    UI_SpriteDraw(((u16)task->pos.vx + 104), (u16)task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
+    UI_ListDrawScrollbar(entries, task->v.rows.first, ((u16)task->pos.vx + 104), ((u16)task->pos.vy + 24), 9, 0x11,
                          0x74);
 }
 

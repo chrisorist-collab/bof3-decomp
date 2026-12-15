@@ -22,7 +22,7 @@ MATCH void Effect_CountDownTimerCapped(void) {
 
     first = SELF(PartyMember);
     timer = first->arg.count;
-    if (timer != 0x2E) {
+    if (timer != 46) {
         first->arg.count = timer + 1;
     }
     work        = SELF(PartyMember);

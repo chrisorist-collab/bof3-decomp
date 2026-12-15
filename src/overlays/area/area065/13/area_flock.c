@@ -30,14 +30,14 @@ MATCH static void func_801F4648(void){
 #include "overlays/area/shared/g_AreaFlockModeHandlers.inc.c"
 
 /* D_801F532C */
-Vec2U16 g_FlockVelocity[4] = {
+Vec2U16 g_FlockVelocity[FLOCK_FACING_COUNT] = {
     {0x0000, 0xE000},
     {0xE000, 0x0000},
     {0x0000, 0x2000},
     {0x2000, 0x0000},
 };
 /* D_801F533C */
-u8 g_FlockScript[4][2] = {
+FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] = {
     {0x00, 0x00},
     {0x00, 0x01},
     {0x01, 0x00},

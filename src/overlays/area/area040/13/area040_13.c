@@ -357,9 +357,9 @@ MATCH static void func_801F372C(s32 pos0, s32 pos1) {
     cell1 = FIX_INT(pos1);
     pos1  = FIX_FRAC(pos1);
     off   = g_Game.members[0].facing & 7;
-    cell0 -= g_FacingCellSteps[off][0];
+    cell0 -= g_FacingCellSteps[off].x;
     pos0 = pos0 | (cell0 << 16);
-    cell1 -= g_FacingCellSteps[off][1];
+    cell1 -= g_FacingCellSteps[off].y;
     pos1 = pos1 | (cell1 << 16);
     x    = FIX_INT(pos0);
     if ((u32)(x - 0x94) < 4) {

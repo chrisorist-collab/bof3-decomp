@@ -251,7 +251,7 @@ MATCH static void func_801F36B4(void) {
         SELF(Actor)->vel.z            = 8;
         SELF(Actor)->vel.y            = 0;
         SELF(Actor)->vel.x            = 0;
-        SELF(Actor)->timer            = 0x10;
+        SELF(Actor)->timer            = 16;
         COORD_INT(SELF(Actor)->pos.z) = (RANDOM_MOD(30) - 6) << 5;
         SELF(Actor)->rotation         = 1;
         do {

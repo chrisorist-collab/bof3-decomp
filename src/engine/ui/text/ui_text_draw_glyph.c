@@ -14,9 +14,9 @@ ASSERT_SIZE(MessageWindowBlock, 0x14);
 #define GLYPH       ((POLY_FT4*)g_GfxPrimCursor)
 
 /* The glyph's cell in the font sheet: 31 glyphs of 8 by 12 texels per row, from '0', below the first 72 rows. */
-#define GLYPH_INDEX (*text - '0')
-#define GLYPH_U     ((GLYPH_INDEX % 31) * 8)
-#define GLYPH_V     (((GLYPH_INDEX / 31) * 12) + 72)
+#define GLYPH_INDEX (*text - TEXT_FONT_FIRST_CHAR)
+#define GLYPH_U     ((GLYPH_INDEX % TEXT_FONT_COLS) * TEXT_GLYPH_WIDTH)
+#define GLYPH_V     (((GLYPH_INDEX / TEXT_FONT_COLS) * TEXT_GLYPH_HEIGHT) + TEXT_FONT_V_OFFSET)
 
 #define GLYPH_X     HOOK_TEXT_X(pen, WINDOW->window.text.x)
 #define GLYPH_Y     HOOK_TEXT_Y(pen, WINDOW->window.text.y)
@@ -32,7 +32,7 @@ ASSERT_SIZE(MessageWindowBlock, 0x14);
 #if HOOK_PROVIDER_ENABLED
 /* func_80151E24 */
 MATCH void UI_TextDrawGlyph(s32 color, u8* text) {
-    HOOK_TEXT_PEN(WINDOW->window.text.x, 14);
+    HOOK_TEXT_PEN(WINDOW->window.text.x, TEXT_DIALOGUE_LINE_HEIGHT);
     HOOK_TextDrawAnimated(pen, color, text);
 }
 #endif
@@ -44,7 +44,7 @@ MATCH void HOOK_TextDrawAnimated(HOOK_TextPen* pen, s32 color, u8* text) {
 
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, 1) & HALF_MASK);
     if (!HOOK_TextPlace(pen, WINDOW->window.text.x, WINDOW->window.text.y, *text, HOOK_TEXT_ANIMATED, color, text)) {
-        index       = color & 0xF;
+        index       = color & TEXT_PALETTE_COLOR_MASK;
         GLYPH->clut = GetClut(index * 16, STAGE_PALETTE_Y);
         width       = 8;
         if (WINDOW->window.cue_counter < 9) {

@@ -1,9 +1,7 @@
 /* magic154: one source file; the bytes show no boundary inside this image. */
 #include "magic154_03.h"
 
-typedef struct BMagicMightyChopCopyStepHandlers {
-    Callback steps[4];
-} BMagicMightyChopCopyStepHandlers;
+typedef StepHandlers4 BMagicMightyChopCopyStepHandlers;
 
 static const BMagicMightyChopCopyStepHandlers s_BMagicMightyChopCopyStepHandlers;
 

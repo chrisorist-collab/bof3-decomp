@@ -92,11 +92,11 @@ Callback g_SceneStateHandlers[12] = {
     Scene_BeginMineBreakout, Scene_EnterCageDock,     Scene_RattleTrainCage, Scene_RunCageEscape,
 };
 /* D_801FCA4C */
-u8 g_SceneQuakeOffsets[16]    = {0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00,
-                                 0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00};
+u8              g_SceneQuakeOffsets[16]                   = {0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00,
+                                                             0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00};
 /* D_801FCA5C */
-u8 g_SceneWhelpRoomSteps[8]   = {0x0A, 0x32, 0x14, 0x32, 0x1E, 0x00, 0x00, 0x00};
-u8 g_SceneCagePadPairs[16][2] = {
+u8              g_SceneWhelpRoomSteps[8]                  = {0x0A, 0x32, 0x14, 0x32, 0x1E, 0x00, 0x00, 0x00};
+SceneCagePadDir g_SceneCagePadPairs[SCENE_CAGE_PAD_COUNT] = {
     {0x00, 0x00},
     {0x01, 0x00},
     {0x01, 0x02},
@@ -250,7 +250,7 @@ MATCH static void Scene_ChapterFadeStart(void) {
     first->tint.rgb.r = 0;
 
     second        = SELF(Actor);
-    second->timer = 0xF0;
+    second->timer = 240;
 
     third              = SELF(Actor);
     third->header.mode = 1;
@@ -1557,7 +1557,7 @@ MATCH static void Scene_RunMineBlast(void) {
 
             counter = &g_ScenarioState.timer;
             if (*counter != 0) {
-                g_AreaCameraOffsetZ = ((*counter * 0xDu) >> 2);
+                g_AreaCameraOffsetZ = ((*counter * 13u) >> 2);
                 (*counter)--;
                 break;
             }

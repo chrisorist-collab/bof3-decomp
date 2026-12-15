@@ -255,7 +255,7 @@ MATCH void Area_AnswerForemanReady(void) {
     if (sel == 0) {
         MESSAGE_REQUEST_CLEAR();
         g_SaveData.scene_event.step  = 0xF;
-        g_SaveData.scene_event_timer = 0x1E;
+        g_SaveData.scene_event_timer = 30;
         g_ScriptVars[0]              = 0x14;
     } else {
         g_UIMessageState.request = MSG_AREA075_FOREMAN_ASK_READY;
@@ -390,7 +390,7 @@ MATCH void Area_PressesEvent(void) {
                 Area_ContestReset();
                 g_Area075Contest.f.phase = 2;
                 g_Area075Contest.f.pose  = 0;
-                g_Area075Contest.f.timer = 0x78;
+                g_Area075Contest.f.timer = 120;
                 SELF_SET(&g_Actors[g_Area075Contest.f.partner_actor]);
                 Script_Request(2);
                 SELF(Actor)->mirror = 1;
@@ -570,7 +570,7 @@ MATCH void Area_ContestPhasePlay(void) {
     }
 
     if (!(g_Area075Contest.f.flags & 0x8)) {
-        if (g_Area075Contest.f.miss_count >= 4 || g_Area075Contest.f.idle_frames >= 0x1F ||
+        if (g_Area075Contest.f.miss_count >= 4 || g_Area075Contest.f.idle_frames >= 31 ||
             abs(g_Area075Contest.f.player_dist - g_Area075Contest.f.opponent_dist[0]) >= 0xC9) {
             g_Area075Contest.f.phase = 3;
         }
@@ -675,22 +675,22 @@ MATCH static void Area_ContestDrawCounters(void) {
     if ((g_Area075Contest.f.flags & 1) == 0) {
         tens = g_Area075Contest.f.player_dist / 100;
         ones = g_Area075Contest.f.player_dist % 100;
-        UI_WindowDrawPanel(0x18, 0x20, 0x54, 0x11, 0);
+        UI_WindowDrawPanel(24, 32, 84, 17, 0);
         buffer = g_UITextFormatBuffer;
         TEXT_Format(buffer, g_AreaContestDistanceFormat, (u8)tens, (u8)ones);
         separator  = &g_UITextFormatBuffer[2];
         *separator = 0x3E;
         if (shown) {
-            UI_TextDraw(0x2A, 0x22, blink, 6, buffer);
+            UI_TextDraw(42, 34, blink, 6, buffer);
         }
         tens = g_Area075Contest.f.opponent_dist[0] / 100;
         ones = g_Area075Contest.f.opponent_dist[0] % 100;
-        UI_WindowDrawPanel(0x90, 0x20, 0x54, 0x11, 0);
+        UI_WindowDrawPanel(144, 32, 84, 17, 0);
         TEXT_Format(buffer, g_AreaContestDistanceFormat, (u8)tens, (u8)ones);
         separator  = &g_UITextFormatBuffer[2];
         *separator = 0x3E;
         if (shown) {
-            UI_TextDraw(0xA2, 0x22, blink, 6, buffer);
+            UI_TextDraw(162, 34, blink, 6, buffer);
         }
     }
 }

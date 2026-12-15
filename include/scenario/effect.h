@@ -5,7 +5,8 @@
 #include "types.h"
 #include "scenario/party.h"
 
-#define PARTY_STATE_BASE 0x80140000u
+#define PARTY_STATE_BASE           0x80140000u
+#define SCENE_SAMPLE_SET_UNK_COUNT 2
 
 /* Game RAM at 0x80140000 that scenario overlays and battle also write; the
  * party state is the only part modelled here.
@@ -45,5 +46,17 @@ typedef struct SceneSample {
 ASSERT_OFFSET(SceneSample, sample, 0x02);
 ASSERT_OFFSET(SceneSample, weight, 0x1A);
 ASSERT_SIZE(SceneSample, 0x28);
+
+/* The sample rows an area/stage event fades: the row count, the event flag byte and the rows. */
+typedef struct SceneSampleSet {
+    s8           count;                              /* 0x00 */
+    u8           unk_01[SCENE_SAMPLE_SET_UNK_COUNT]; /* 0x01 */
+    u8           flags;                              /* 0x03 */
+    SceneSample* tracks;                             /* 0x04 */
+} SceneSampleSet;
+
+ASSERT_OFFSET(SceneSampleSet, flags, 0x03);
+ASSERT_PSX_OFFSET(SceneSampleSet, tracks, 0x04);
+ASSERT_PSX_SIZE(SceneSampleSet, 0x08);
 
 #endif

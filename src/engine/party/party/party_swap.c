@@ -103,8 +103,8 @@ MATCH void Party_RollPreemptiveBattle(void) {
                     g_SpawnedActors[id].area_slot    = one;
                     g_SpawnedActors[id].screen_x     = *(u16*)(((u8*)&g_Game.members[0].screen_x) + offset);
                     g_SpawnedActors[id].screen_y     = *(u16*)(((u8*)&g_Game.members[0].screen_x) + offset + 2);
-                    g_SpawnedActors[id].vx           = s_BattleStartOffsets[cell[0]][0];
-                    g_SpawnedActors[id].selection    = s_BattleStartOffsets[cell[0]][1];
+                    g_SpawnedActors[id].vx           = s_BattleStartOffsets[cell[0]].x;
+                    g_SpawnedActors[id].selection    = s_BattleStartOffsets[cell[0]].y;
                     /* FAKE: keeps the selection store ahead of the work record's id store (retail order). */
                     FAKE_ORDER_FENCE();
                     g_Game.members[0].param.vars = id;

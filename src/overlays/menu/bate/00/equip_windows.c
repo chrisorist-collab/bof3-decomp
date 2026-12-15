@@ -152,9 +152,9 @@ MATCH static void Menu_BateDrawEquipPreview(s32 panel_x, s32 panel_y, u8 categor
     character = &g_SaveData.characters[MENU_BATE_CHARACTER_RECORD];
     left      = panel_x;
     top       = panel_y;
-    UI_WindowDraw(left, top, 0x8B, 0x9F, UI_WINDOW_OPEN_ALL, g_SaveData.window_style);
+    UI_WindowDraw(left, top, 139, 159, UI_WINDOW_OPEN_ALL, g_SaveData.window_style);
     UI_TextDraw((s16)(panel_x + 5), (s16)(panel_y + 2), UI_TEXT_NORMAL, CHARACTER_NAME_LENGTH, character->name);
-    UI_WindowDrawOutline((s16)(panel_x + BATE_EQUIP_OUTLINE_INSET_X), (s16)(panel_y + 0x11), 0x88, 0x37,
+    UI_WindowDrawOutline((s16)(panel_x + BATE_EQUIP_OUTLINE_INSET_X), (s16)(panel_y + 17), 136, 55,
                          UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
     base[EQUIP_PREVIEW_POWER]           = character->base.power;
     base[EQUIP_PREVIEW_DEFENSE]         = character->base.defense;
@@ -174,29 +174,29 @@ MATCH static void Menu_BateDrawEquipPreview(s32 panel_x, s32 panel_y, u8 categor
         TEXT_Format(g_UITextFormatBuffer, g_BateEquipStatFormat, current[i]);
         row     = i * 13 + 0x15;
         trial_y = top + row;
-        UI_TextDrawGlyphString((s16)(left + 0x29), trial_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
+        UI_TextDrawGlyphString((s16)(left + 41), trial_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
         if ((u8)Item_CanEquip(0, (category == 1) ? EQUIP_SLOT_WEAPON : EQUIP_SLOT_ARMOR, category, item_id)) {
             TEXT_Format(g_UITextFormatBuffer, g_BateEquipStatFormat, g_BateEquipPreviewStats[i]);
-            UI_TextDrawGlyphString((s16)(panel_x + 0x59), trial_y, change[i], g_UITextFormatBuffer);
+            UI_TextDrawGlyphString((s16)(panel_x + 89), trial_y, change[i], g_UITextFormatBuffer);
         } else {
             TEXT_FormatLiteral(g_UITextFormatBuffer, g_BateEquipUnavailable);
-            UI_TextDrawGlyphString((s16)(panel_x + 0x59), trial_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
+            UI_TextDrawGlyphString((s16)(panel_x + 89), trial_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
         }
     }
-    UI_WindowDrawOutline((s16)(left + BATE_EQUIP_OUTLINE_INSET_X), (s16)(top + 0x49), 0x88, 0x52,
+    UI_WindowDrawOutline((s16)(left + BATE_EQUIP_OUTLINE_INSET_X), (s16)(top + 73), 136, 82,
                          UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
     TEXT_FormatLiteral(g_UITextFormatBuffer, g_BateUnequipped);
     for (i = 0, icon_y = top + 0x51; i < EQUIP_SLOT_COUNT; i++) {
         UI_IconDraw((u16)(left + 6), (u16)(icon_y + i * 13), D_801D8754[i], 0);
         if (i != EQUIP_SLOT_WEAPON && i != EQUIP_SLOT_ARMOR) {
             row = i * 13 + 0x4F;
-            UI_TextDrawASCII((s16)(left + 0x11), (s16)(top + row), UI_TEXT_NORMAL, g_UITextFormatBuffer);
+            UI_TextDrawASCII((s16)(left + 17), (s16)(top + row), UI_TEXT_NORMAL, g_UITextFormatBuffer);
         }
     }
     name = (u8*)&g_Weapons[character->equip.weapon];
-    UI_TextDraw((s16)(left + 0x11), (s16)(top + 0x4F), UI_TEXT_NORMAL, Game_ReadCommand(name) & BYTE_MASK, name);
+    UI_TextDraw((s16)(left + 17), (s16)(top + 79), UI_TEXT_NORMAL, Game_ReadCommand(name) & BYTE_MASK, name);
     name = (u8*)&g_Armors[character->equip.armor];
-    UI_TextDraw((s16)(left + 0x11), (s16)(top + 0x76), UI_TEXT_NORMAL, Game_ReadCommand(name) & BYTE_MASK, name);
+    UI_TextDraw((s16)(left + 17), (s16)(top + 118), UI_TEXT_NORMAL, Game_ReadCommand(name) & BYTE_MASK, name);
 }
 
 /* Totals the equipment menu's current and trial stat rows and marks each stat up (2), down (1) or equal (0). */
@@ -435,7 +435,7 @@ MATCH static void func_801D2304(s32 x, s32 y) {
 
     left = x;
     top  = y;
-    UI_WindowDraw((u16)(x - 4), (u16)(y - 8), 0xDC, 0x8C, UI_WINDOW_OPEN_ALL, g_SaveData.window_style);
+    UI_WindowDraw((u16)(x - 4), (u16)(y - 8), 220, 140, UI_WINDOW_OPEN_ALL, g_SaveData.window_style);
     Menu_DrawPanelFrame((s16)(x - 4), (s16)(y - 8), 26, 16);
     UI_TextDraw((s16)(x + BATE_RESULTS_TITLE_X), (s16)(y + BATE_RESULTS_TITLE_Y), UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                 UI_MessageGetText(MSG_SYSTEM_TRAINING_RESULTS));

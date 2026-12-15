@@ -475,7 +475,7 @@ MATCH static void Area_LighthouseScatterSpread(void) {
     work        = SELF(Actor);
     frame       = work->vel.x + 1;
     work->vel.x = frame;
-    if (frame >= 0xB9) {
+    if (frame >= 185) {
         Actor_Clear();
     }
 }
@@ -802,7 +802,7 @@ MATCH static void Area_LighthousePaletteFadeOut(void) {
         }
     }
     SELF(Actor)->counter++;
-    if (SELF(Actor)->timer >= 0x1F) {
+    if (SELF(Actor)->timer >= 31) {
         SELF(Actor)->timer       = 0;
         SELF(Actor)->counter     = 0;
         SELF(Actor)->header.step = 1;
@@ -982,7 +982,7 @@ MATCH s32 func_801F5880(s32 x, s32 y) {
     }
     SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F6B17[i * 4]);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
-    Scene_StartToggleLock(0xF);
+    Scene_StartToggleLock(15);
     return 1;
 }
 

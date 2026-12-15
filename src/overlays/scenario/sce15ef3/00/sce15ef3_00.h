@@ -13,7 +13,7 @@
                 SPARK_EMITTER_COUNT * sizeof(SparkEmitter)))
 
 /* D_801D27B0 */
-extern s8       g_SceneSparkEmitterOffsets[][2];
+extern Step2    g_SceneSparkEmitterOffsets[SPARK_EMITTER_COUNT];
 /* D_801D27C0 */
 /* D_801D27CC */
 extern Callback g_SceneScenario15RedGradientModeHandlers[];

@@ -76,41 +76,6 @@ ASSERT_PSX_OFFSET(MessageState, panel_placement, 0x2E);
 ASSERT_PSX_OFFSET(MessageState, choice_row_y, 0x2F);
 ASSERT_PSX_SIZE(MessageState, 0x38);
 
-typedef struct AreaDrawState {
-    u8 actor_count;
-    u8 grid_actor_count;
-    u8 flags;
-    u8 unk_03;
-} AreaDrawState;
-
-ASSERT_OFFSET(AreaDrawState, actor_count, 0x00);
-ASSERT_OFFSET(AreaDrawState, flags, 0x02);
-ASSERT_SIZE(AreaDrawState, 4);
-
-/* The title screen state block. */
-typedef struct UITitleState {
-    u16 state;           /* 0x00 - g_UITitleState */
-    u16 substate;        /* 0x02 - g_UITitleSubstate */
-    u8  pad_04[0x0C];    /* 0x04 */
-    u16 timer;           /* 0x10 - g_UITitleTimer */
-    u16 banner_scroll;   /* 0x12 - g_UITitleBannerScroll */
-    u16 banner_alpha;    /* 0x14 - g_UITitleBannerAlpha */
-    u16 primary_alpha;   /* 0x16 - g_UITitlePrimaryAlpha */
-    u16 secondary_alpha; /* 0x18 - g_UITitleSecondaryAlpha */
-    u8  pad_1A[0x06];    /* 0x1A */
-    u8  popup_request;   /* 0x20 - g_UIPopupRequest */
-    u8  fade_phase;      /* 0x21 - g_UITitleFadePhase */
-    u8  choice_phase;    /* 0x22 - g_UITitleChoicePhase */
-    u8  input_gate;      /* 0x23 - g_UITitleInputGate */
-} UITitleState;
-
-ASSERT_OFFSET(UITitleState, substate, 0x02);
-ASSERT_OFFSET(UITitleState, timer, 0x10);
-ASSERT_OFFSET(UITitleState, banner_scroll, 0x12);
-ASSERT_OFFSET(UITitleState, popup_request, 0x20);
-ASSERT_OFFSET(UITitleState, input_gate, 0x23);
-ASSERT_SIZE(UITitleState, 0x24);
-
 /* The text cursor state block (flush before g_UITextFormatBuffer). */
 typedef struct UITextCursorState {
     u16 x;            /* 0x00 - D_80145ACA */

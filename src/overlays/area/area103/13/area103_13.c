@@ -732,7 +732,7 @@ MATCH static void Area_ColumnHold(void) {
 
     Area_ColumnDraw(7, 0x80);
     frame = SELF(Actor)->timer;
-    if (frame < 0x10U) {
+    if (frame < 16U) {
         Area_ColumnDrawRing(frame);
     }
     SELF(Actor)->timer += 1;
@@ -769,7 +769,7 @@ MATCH static void Area_ColumnWaitEnd(void) {
     Actor* work = SELF(Actor);
 
     work->timer++;
-    if (SELF(Actor)->timer >= 0x1D) {
+    if (SELF(Actor)->timer >= 29) {
         Actor_Clear();
     }
 }

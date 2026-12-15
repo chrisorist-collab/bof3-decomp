@@ -247,7 +247,7 @@ MATCH void Area_ToppleCrash(void) {
     }
 
     SELF(Actor)->timer += 1;
-    if (SELF(Actor)->timer >= 0xE) {
+    if (SELF(Actor)->timer >= 14) {
         SELF(Actor)->header.step += 1;
     }
 }

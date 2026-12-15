@@ -45,7 +45,7 @@ MATCH void UI_MessageDrawTextRows(void) {
 
     cursor = g_UIMessageState.cursor;
     for (i = 0; i <= g_UIMessageWindow.last_row; i++) {
-        cursor = UI_TextDrawAt(0x3A, D_801490CF[i], cursor);
+        cursor = UI_TextDrawAt(58, D_801490CF[i], cursor);
     }
 }
 

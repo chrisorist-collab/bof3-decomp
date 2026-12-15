@@ -276,7 +276,7 @@ MATCH void func_801F4B58(void) {
             break;
         case 42:
             if (!g_AreaCameraMoving) {
-                g_SaveData.scene_event_timer = 0x1E;
+                g_SaveData.scene_event_timer = 30;
                 g_SaveData.scene_event.step  = 0x2B;
             }
             break;

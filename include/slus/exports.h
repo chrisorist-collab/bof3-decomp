@@ -6,12 +6,14 @@
 #include "types.h"
 #include "match/match.h"
 #include "common/geometry.h"
+#include "gfx/prim.h"
 #include "menu/gameui.h"
 #include "menu/panel.h"
 #include "slus/functions.h"
 #include "battle/records.h"
 #include "common/callback.h"
 #include "game/fairy.h"
+#include "game/text.h"
 #include "sys/scene.h"
 #include "sys/sched.h"
 #include "platform/platform.h"
@@ -268,7 +270,7 @@ extern s8 g_SelectionEffectVoices[SND_SLOT_COUNT];
 /* D_801490A1 */
 FAKE_ALIAS_DECL(u8 g_UIMessageStep);
 /* D_801490D8 */
-extern u8 g_TextVariables[16][0x20];
+extern u8 g_TextVariables[TEXT_VARIABLE_SLOTS][TEXT_VARIABLE_LENGTH];
 FAKE_ALIAS_DECL(u8 D_801490E4[]);
 FAKE_ALIAS_DECL(u8 D_801490F8[]);
 FAKE_ALIAS_DECL(u8 D_80149104);
@@ -294,15 +296,15 @@ extern const void* const g_ExceptionTitle; /* 0x8017F504 */
 /* D_8017F508 */
 extern const void* const g_ExceptionCauseNames[13]; /* 0x8017F508 */
 /* D_8017F53C */
-extern const u8          g_SpriteSizes[16][2];
+extern const Size2U8     g_SpriteSizes[GFX_SPRITE_SIZE_COUNT];
 /* D_8017F55C */
 extern const s8          g_SpriteCellRotations[16];
 /* D_8017F580 */
-extern const u8          g_NumberRowShades[32];
+extern const u8          g_NumberRowShades[TEXT_NUMBER_SHADE_BYTES];
 /* D_8017F5A0 */
-extern const u8          g_TextRowShades[20];
+extern const u8          g_TextRowShades[TEXT_SMALL_SHADE_BYTES];
 /* D_8017F620 */
-extern const u8          g_TextRowOffsets[8];
+extern const u8          g_TextRowOffsets[TEXT_ROW_OFFSET_COUNT];
 /* D_8017F79C */
 extern const u8          g_SpriteCellPartCounts[12];
 /* D_8017F894 */

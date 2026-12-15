@@ -287,7 +287,7 @@ MATCH void Area_LiftRideInit(void) {
         if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 0x11) != 0) {
             g_SaveData.scene_event.mode  = 0x21;
             g_SaveData.scene_event.step  = 0;
-            g_SaveData.scene_event_timer = 0x5A;
+            g_SaveData.scene_event_timer = 90;
         }
     }
     if (g_GameArea.last_area_id == AREA_ID_MYRIA_STATION_WORKERS) {
@@ -296,7 +296,7 @@ MATCH void Area_LiftRideInit(void) {
         g_SaveData.scene_event.mode    = 0x21;
         g_SaveData.scene_event.step    = 0xA;
         g_PartyActors[0].script_cursor = 0;
-        g_SaveData.scene_event_timer   = 0x5A;
+        g_SaveData.scene_event_timer   = 90;
     }
 }
 

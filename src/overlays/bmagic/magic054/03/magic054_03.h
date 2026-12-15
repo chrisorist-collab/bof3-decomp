@@ -5,15 +5,11 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-typedef struct BMagicHowlingStepHandlers {
-    Callback steps[4];
-} BMagicHowlingStepHandlers;
+typedef StepHandlers4 BMagicHowlingStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicHowlingStepHandlers, 0x10);
 
-typedef struct BMagicHowlingChildStepHandlers {
-    Callback steps[6];
-} BMagicHowlingChildStepHandlers;
+typedef StepHandlers6 BMagicHowlingChildStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicHowlingChildStepHandlers, 0x18);
 

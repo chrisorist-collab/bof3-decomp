@@ -41,8 +41,9 @@ g_AreaHUDSpriteCells = { addr = 0x801F513C, type = "u8", size = 0x58, source = "
 g_AreaHUDMarkers = { addr = 0x801F5194, type = "WorldMapMarker", size = 0x18, source = "Controller button markers for the world-map HUD prompt." }
 g_AreaFlockModeHandlers = { addr = 0x801F51AC, type = "Callback", size = 0xC, source = "table Area_RunMode dispatches by header.mode" }
 g_FlockVelocity = { addr = 0x801F51B8, type = "Vec2U16", size = 0x10, source = "Velocity per facing of the world map flock (x, y), read by Area_ActorStartFlying." }
-g_FlockScript = { addr = 0x801F51C8, type = "u8", size = 0x8, source = "Script and script slot per facing of the world map flock, two bytes each; read by Area_ActorStartFlying." }
+g_FlockScript = { addr = 0x801F51C8, type = "FlockFacingScript", size = 0x8, source = "Script and script slot per facing of the world map flock, two bytes each; read by Area_ActorStartFlying." }
 g_AreaMode2ModeHandlers = { addr = 0x801F51D0, type = "Callback", size = 0x8, source = "table Area_UpdateMode2 dispatches by header.mode" }
-g_AreaCloudShadowU = { addr = 0x801F51D8, type = "u8", size = 0x4, source = "Base U texture coordinates for world-map cloud shadows by layer." }
-g_AreaCloudShadowV = { addr = 0x801F51DC, type = "u8", size = 0x4, source = "Base V texture coordinates for world-map cloud shadows by layer." }
-g_AreaCloudShadowSteps = { addr = 0x801F51E0, type = "u8", size = 0x2, source = "Per-cell UV step sizes for world-map cloud shadows by layer." }
+g_WorldMapCloudTexture = { addr = 0x801F51D8, type = "WorldCloudTexture", size = 0xA, source = "Texture window of the cloud layer per layer width: u origins, v origins, then cell sizes; read by Area_UpdateMapCloud." }
+g_AreaCloudShadowU = { addr = 0x801F51D8, type = "u8", size = 0x4, alias = true, field = "g_WorldMapCloudTexture.u_origin", source = "Base U texture coordinates for world-map cloud shadows by layer." }
+g_AreaCloudShadowV = { addr = 0x801F51DC, type = "u8", size = 0x4, alias = true, field = "g_WorldMapCloudTexture.v_origin", source = "Base V texture coordinates for world-map cloud shadows by layer." }
+g_AreaCloudShadowSteps = { addr = 0x801F51E0, type = "u8", size = 0x2, alias = true, field = "g_WorldMapCloudTexture.cell_size", source = "Per-cell UV step sizes for world-map cloud shadows by layer." }

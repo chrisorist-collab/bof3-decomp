@@ -161,7 +161,7 @@ WorldMapMarker D_801F53CC[6] = {
 Callback g_AreaModeHandlers[3] = {Area_ActorSpawnFlock, Area_ActorStartFlying, Area_ActorFly};
 
 /* D_801F53F0 */
-Vec2U16 g_FlockVelocity[4] = {
+Vec2U16 g_FlockVelocity[FLOCK_FACING_COUNT] = {
     {0,     -8192},
     {-8192, 0    },
     {0,     8192 },
@@ -169,7 +169,7 @@ Vec2U16 g_FlockVelocity[4] = {
 };
 
 /* D_801F5400 */
-u8 g_FlockScript[4][2] = {
+FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] = {
     {0x00, 0x00},
     {0x00, 0x01},
     {0x01, 0x00},

@@ -25,7 +25,7 @@ MATCH void Scene_Scenario15SparksStart(void) {
     Scene_Scenario15SparksClear();
     Scene_Scenario15SparksSeed();
     work        = SELF(Actor);
-    work->timer = 0x78;
+    work->timer = 120;
     work        = SELF(Actor);
     work->header.mode++;
 }
@@ -90,7 +90,7 @@ MATCH static void Scene_Scenario15PillarStart(void) {
     SELF(Actor)->vel.z        = SELF(Actor)->pos.z.fixed;
     SELF(Actor)->tint.delta.r = 0;
     SELF(Actor)->tint.delta.g = -0x80;
-    SELF(Actor)->timer        = 0x20;
+    SELF(Actor)->timer        = 32;
     SELF(Actor)->header.mode++;
 }
 

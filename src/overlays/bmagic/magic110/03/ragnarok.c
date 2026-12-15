@@ -324,7 +324,7 @@ MATCH static void BMagic_RagnarokSparkInit(void) {
     work->pos.y.fixed        = channel[1] + g_BMagicRagnarokSparkOffsets[work->param.timer].y;
     work->pos.z.fixed        = g_BattleEffectBattler->pos.z.fixed;
     work->arg.count          = 0x60;
-    SELF(PartyMember)->timer = 0x40;
+    SELF(PartyMember)->timer = 64;
     SELF(PartyMember)->header.step += 1;
 }
 

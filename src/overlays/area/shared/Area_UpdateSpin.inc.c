@@ -25,7 +25,7 @@ MATCH void Area_UpdateSpin(void) {
 
     timer              = SELF(Actor)->timer + 1;
     SELF(Actor)->timer = timer;
-    if (timer >= 0x45) {
+    if (timer >= 69) {
         SELF(Actor)->header.mode += 1;
     }
 }

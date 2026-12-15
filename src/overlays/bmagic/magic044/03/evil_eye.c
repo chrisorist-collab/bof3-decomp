@@ -169,7 +169,7 @@ MATCH static void BMagic_EvilEyeBeamTrail(void) {
     u32          slot;
     u8           count;
 
-    if (SELF(PartyMember)->timer < 0x10) {
+    if (SELF(PartyMember)->timer < 16) {
         SELF(PartyMember)->param.timer += 1;
         SELF(PartyMember)->timer += 1;
         Battle_ProjectRange();

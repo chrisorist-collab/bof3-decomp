@@ -739,8 +739,8 @@ MATCH void Area_DesertMapLeaderProject(void) {
         g_SpawnedActors[0].header.flags |= ACTOR_FLAG_HIDDEN;
         SELF(Actor)->header.step = 3;
         SELF(Actor)->vel.y       = -0x2000;
-        SELF(Actor)->timer       = 0x78;
-        g_ScenarioState.timer    = 0x3C;
+        SELF(Actor)->timer       = 120;
+        g_ScenarioState.timer    = 60;
     } else {
         SELF(Actor)->header.step = 2;
     }

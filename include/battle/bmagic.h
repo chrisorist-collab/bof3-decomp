@@ -9,9 +9,7 @@
  * loader compares with the archive TOC; the three state callbacks follow and
  * the module entry copies them and indexes them with the shared spad step
  * byte. The rest of the head is per-module data measured from its own bytes. */
-typedef struct MagicModuleStepHandlers {
-    Callback steps[3];
-} MagicModuleStepHandlers;
+typedef StepHandlers3 MagicModuleStepHandlers;
 
 ASSERT_PSX_SIZE(MagicModuleStepHandlers, 0x0C);
 

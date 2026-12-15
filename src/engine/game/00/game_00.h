@@ -18,33 +18,15 @@
 #include "engine/state/progress/progress.h"
 #include "engine/game/00/data.h"
 
-#define TILE_RUN_SIZE          0x8
+#define TILE_RUN_SIZE            0x8
 
 /* Fixed retail addresses the units dereference. */
-#define AREA_MESSAGE_REQUEST   0xD8 /* the message UI_MessageRunArea starts */
+#define AREA_MESSAGE_REQUEST     0xD8 /* the message UI_MessageRunArea starts */
 
-#define GAME_ENTITY_COUNTER    g_ScratchPad.cells.halves[0]
-#define GAME_ENTITY_ENTRY_DATA SP_REF(u16, 0x2u)
-#define ENTITY_MAX             30
-#define GAME_WORK_AREA_PTR     (*(volatile Actor**)&g_CurrentActor)
-
-/* The encounter staging scratch block in emi/etc/game/00. */
-typedef struct AreaEncounterScratch {
-    s32        enemy_count;         /* 0x00 - D_801CD8C0 */
-    s32        next_slot;           /* 0x04 - D_801CD8C4 */
-    s32        scroll_dir;          /* 0x08 - D_801CD8C8 */
-    PsxAddress formation_row;       /* 0x0C - D_801CD8CC */
-    ActorBase  task_block;          /* 0x10 - D_801CD8D0 */
-    s32        party_slots[3];      /* 0x84 - D_801CD944 */
-    u8         party_slot_order[4]; /* 0x90 - s_PartySlotOrder */
-    s32        average_height;      /* 0x94 - D_801CD954 */
-} AreaEncounterScratch;
-
-ASSERT_GUEST_OFFSET(AreaEncounterScratch, task_block, 0x10);
-ASSERT_PSX_OFFSET(AreaEncounterScratch, party_slots, 0x84);
-ASSERT_PSX_OFFSET(AreaEncounterScratch, party_slot_order, 0x90);
-ASSERT_PSX_OFFSET(AreaEncounterScratch, average_height, 0x94);
-ASSERT_PSX_SIZE(AreaEncounterScratch, 0x98);
+#define GAME_ENTITY_COUNTER      g_ScratchPad.cells.halves[0]
+#define GAME_ENTITY_ENTRY_DATA   SP_REF(u16, 0x2u)
+#define ENTITY_MAX               30
+#define GAME_WORK_AREA_PTR       (*(volatile Actor**)&g_CurrentActor)
 
 /* NOTE: retail reads the window style byte at 0x80144952 signed (`lb`) in UI_PanelUpdateTask and UI_WindowDrawFrame and unsigned (`lbu`) in UI_DrawItemListPanel and UI_WindowDrawOutline, so exports.h keeps u8 and only the signed readers view it as s8. */
 #define GAME_WINDOW_STYLE        ((s8)g_SaveData.window_style)

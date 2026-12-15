@@ -27,7 +27,7 @@ MATCH void UI_MessageDrawScript(void) {
     u8               count;
     u8               color;
     u8               drawn;
-    HOOK_TEXT_PEN(g_UIMessageWindow.origin.x, 14);
+    HOOK_TEXT_PEN(g_UIMessageWindow.origin.x, TEXT_DIALOGUE_LINE_HEIGHT);
 
     flags                    = 0;
     saved                    = NULL;
@@ -37,15 +37,15 @@ MATCH void UI_MessageDrawScript(void) {
     p                        = *(u8**)base;
     g_UIMessageWindow.text.x = g_UIMessageWindow.origin.x;
     g_UIMessageWindow.text.y = g_UIMessageWindow.origin.y;
-    color                    = 0;
+    color                    = UI_TEXT_NORMAL;
     if (g_UIMessageState.index != 0) {
         cursor = (u16*)(base + MS_DELTA(entry, window.text.x));
         state  = (GameUITextState*)(base + MS_DELTA(entry, flags));
         do {
-            if (flags & 0x1) {
+            if (flags & TEXT_STREAM_IN_SUB) {
                 if (--count == 0) {
                     p = saved + 1;
-                    flags &= 0xFE;
+                    flags &= ~TEXT_STREAM_IN_SUB;
                 }
             }
             switch (*p) {
@@ -56,37 +56,37 @@ MATCH void UI_MessageDrawScript(void) {
                     p++;
                     break;
                 case STRING_END:
-                    if (flags & 0x1) {
+                    if (flags & TEXT_STREAM_IN_SUB) {
                         p = saved++;
-                        flags &= 0xFE;
+                        flags &= ~TEXT_STREAM_IN_SUB;
                     }
                     break;
                 case STRING_NEWLINE:
                     HOOK_TextNewline(pen);
                     cursor[0] = cursor[2];
-                    cursor[1] += 0xE;
+                    cursor[1] += TEXT_DIALOGUE_LINE_HEIGHT;
                     break;
                 case STRING_VAR:
-                    flags |= 1;
+                    flags |= TEXT_STREAM_IN_SUB;
                     p++;
                     saved = p;
-                    count = 33;
-                    p     = ((u8*)&g_TextVariables[0][0] - 1) + (*p << 5);
+                    count = TEXT_VARIABLE_LENGTH + 1;
+                    p     = ((u8*)&g_TextVariables[0][0] - 1) + (*p << TEXT_VARIABLE_SHIFT);
                     HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_VARIABLE, *saved);
                     break;
                 case STRING_GOTO:
-                    flags |= 1;
+                    flags |= TEXT_STREAM_IN_SUB;
                     saved = p;
-                    count = 6;
+                    count = CHARACTER_NAME_LENGTH + 1;
                     p     = (u8*)&D_80144967 + g_CharSlot[g_Game.members[0].chr.character_id] * PARTY_RECORD_STRIDE;
                     HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY,
                                      g_CharSlot[g_Game.members[0].chr.character_id]);
                     break;
                 case STRING_INSERT:
-                    flags |= 1;
+                    flags |= TEXT_STREAM_IN_SUB;
                     p++;
                     saved = p;
-                    count = 6;
+                    count = CHARACTER_NAME_LENGTH + 1;
                     p     = (u8*)&D_80144967 + *p * PARTY_RECORD_STRIDE;
                     HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY, *saved);
                     break;
@@ -95,13 +95,13 @@ MATCH void UI_MessageDrawScript(void) {
                     color = *p;
                     break;
                 case STRING_NOCOLOR:
-                    color = 0;
+                    color = UI_TEXT_NORMAL;
                     break;
                 case STRING_LINK:
-                    flags |= 1;
+                    flags |= TEXT_STREAM_IN_SUB;
                     p++;
                     saved = p;
-                    count = 17;
+                    count = TEXT_LINK_MAX_LENGTH + 1;
                     {
                         u8 index;
 
@@ -119,17 +119,17 @@ MATCH void UI_MessageDrawScript(void) {
                 case STRING_BOXEND:
                     break;
                 case STRING_OFFSET:
-                    flags |= 0x20;
+                    flags |= TEXT_STREAM_ANIMATED;
                     break;
                 case STRING_CURSOR:
-                    flags &= 0xDF;
+                    flags &= ~TEXT_STREAM_ANIMATED;
                     break;
                 default:
                     if (*p == STRING_BACKSPACE && cursor[0] == cursor[2]) {
-                        cursor[0] -= 8;
+                        cursor[0] -= TEXT_GLYPH_WIDTH;
                     }
                     /* The flagged path offsets the state cursor by its deltas; the other reads the cursor signed and its palette from the byte before it. */
-                    if (flags & 0x20) {
+                    if (flags & TEXT_STREAM_ANIMATED) {
                         if (state->flags & FRONTEND_FLAG_REQUEST_PENDING) {
                             HOOK_TextDrawAnimated(pen, color, p);
                         } else {
@@ -145,7 +145,7 @@ MATCH void UI_MessageDrawScript(void) {
                         p++;
                     }
                     drawn++;
-                    cursor[0] += 8;
+                    cursor[0] += TEXT_GLYPH_WIDTH;
                     break;
             }
             p++;

@@ -52,9 +52,9 @@ MATCH static void Fairy_PickCopyItem(void) {
     if (g_FairyCopyHeaderSlide != 0) {
         g_FairyCopyHeaderSlide--;
     }
-    UI_WindowDraw(0x14, (0x12 - (g_FairyCopyHeaderSlide * 12)) & 0xFFFE, 0x118, 0x13,
+    UI_WindowDraw(20, (0x12 - (g_FairyCopyHeaderSlide * 12)) & 0xFFFE, 280, 19,
                   UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
-    UI_WindowDrawOutline(0x16, 0x14 - (g_FairyCopyHeaderSlide * 12), 0x113, 0xF, 0);
+    UI_WindowDrawOutline(22, 20 - (g_FairyCopyHeaderSlide * 12), 275, 15, UI_WINDOW_OUTLINE_PLAIN);
     if (g_UIPanelTasks[0].state != 0) {
         return;
     }
@@ -91,7 +91,7 @@ MATCH static void Fairy_PickCopyItem(void) {
             g_Commu04ItemPanel.group_cursor = (g_Commu04ItemPanel.group_cursor + 1);
         }
         if (g_Commu04ItemPanel.group_cursor >= g_Commu04ItemPanel.group_first + 9) {
-            g_Commu04ItemPanel.confirm_timer = 0x10;
+            g_Commu04ItemPanel.confirm_timer = 16;
         }
     } else if (buttons & PADL1) {
         row_limit = g_Commu04ItemPanel.group_first & BYTE_MASK;
@@ -142,7 +142,7 @@ MATCH static void Fairy_PickCopyItem(void) {
         }
         item_entry = g_ItemCategoryIds[g_Commu04ItemPanel.group][g_Commu04ItemPanel.group_cursor];
         if (item_entry != 0) {
-            UI_TextDraw(0x1D, 0x15, UI_TEXT_NORMAL, 0xFF,
+            UI_TextDraw(29, 21, UI_TEXT_NORMAL, 0xFF,
                         UI_MessageGetText(Item_GetDescription(g_Commu04ItemPanel.group, item_entry) & HALF_MASK));
         }
     }
@@ -153,9 +153,9 @@ MATCH static void Fairy_CloseCopyItemPanel(void) {
     if (g_FairyCopyHeaderSlide < 4U) {
         g_FairyCopyHeaderSlide += 1;
     }
-    UI_WindowDraw(0x14, (0x12 - (g_FairyCopyHeaderSlide * 12)) & 0xFFFE, 0x118, 0x13,
+    UI_WindowDraw(20, (0x12 - (g_FairyCopyHeaderSlide * 12)) & 0xFFFE, 280, 19,
                   UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
-    UI_WindowDrawOutline(0x16, 0x14 - (g_FairyCopyHeaderSlide * 12), 0x113, 0xF, 0);
+    UI_WindowDrawOutline(22, 20 - (g_FairyCopyHeaderSlide * 12), 275, 15, UI_WINDOW_OUTLINE_PLAIN);
     if (g_UIPanelTasks[0].state == 0) {
         UI_PanelResetTasks();
         MESSAGE_START_WAIT(MSG_AREA175_SEE_YOU_LATER);
@@ -172,9 +172,9 @@ MATCH static void Fairy_ConfirmCopyItem(void) {
     if (g_FairyCopyHeaderSlide < 4U) {
         g_FairyCopyHeaderSlide += 1;
     }
-    UI_WindowDraw(0x14, (0x12 - (g_FairyCopyHeaderSlide * 12)) & 0xFFFE, 0x118, 0x13,
+    UI_WindowDraw(20, (0x12 - (g_FairyCopyHeaderSlide * 12)) & 0xFFFE, 280, 19,
                   UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
-    UI_WindowDrawOutline(0x16, 0x14 - (g_FairyCopyHeaderSlide * 12), 0x113, 0xF, 0);
+    UI_WindowDrawOutline(22, 20 - (g_FairyCopyHeaderSlide * 12), 275, 15, UI_WINDOW_OUTLINE_PLAIN);
     if (g_UIPanelTasks[0].state != 0) {
         return;
     }

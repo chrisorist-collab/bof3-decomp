@@ -136,13 +136,13 @@ MATCH static void BMagic_FireWhipDrawRing(void) {
     i    = 0;
     do {
         row                        = i & 3;
-        SELF(PartyMember)->vars[0] = g_BMagicFireWhipDirs[row][0] * SELF(PartyMember)->timer;
-        SELF(PartyMember)->vars[1] = g_BMagicFireWhipDirs[row][1] * SELF(PartyMember)->timer;
+        SELF(PartyMember)->vars[0] = g_BMagicFireWhipDirs[row].x * SELF(PartyMember)->timer;
+        SELF(PartyMember)->vars[1] = g_BMagicFireWhipDirs[row].y * SELF(PartyMember)->timer;
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->pos.x.fixed = SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.y.fixed = SELF(PartyMember)->vars[1];
-        SELF(PartyMember)->vars[0]     = g_BMagicFireWhipDirs[row + 1][0] * SELF(PartyMember)->timer;
-        SELF(PartyMember)->vars[1]     = g_BMagicFireWhipDirs[row + 1][1] * SELF(PartyMember)->timer;
+        SELF(PartyMember)->vars[0]     = g_BMagicFireWhipDirs[row + 1].x * SELF(PartyMember)->timer;
+        SELF(PartyMember)->vars[1]     = g_BMagicFireWhipDirs[row + 1].y * SELF(PartyMember)->timer;
         Effect_RotatePosition(SELF(PartyMember));
         SELF(PartyMember)->param.timer = i;
         BMagic_FireWhipDrawTriangle(values);

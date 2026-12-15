@@ -2,13 +2,9 @@
 #include "magic151_03.h"
 #include "menu/save_data.h"
 
-typedef struct BMagicAccessionCastStepHandlers {
-    Callback steps[5];
-} BMagicAccessionCastStepHandlers;
+typedef StepHandlers5 BMagicAccessionCastStepHandlers;
 
-typedef struct BMagicAccessionSequenceStepHandlers {
-    Callback steps[6];
-} BMagicAccessionSequenceStepHandlers;
+typedef StepHandlers6 BMagicAccessionSequenceStepHandlers;
 
 static const BMagicAccessionCastStepHandlers     s_BMagicAccessionSoloStepHandlers;
 static const BMagicAccessionCastStepHandlers     s_BMagicAccessionMergeStepHandlers;
@@ -589,9 +585,9 @@ MATCH void BMagic_AccessionRayUpdate(void) {
         member = SELF(PartyMember);
         member->arg.count += 2;
         member->vars[0] += 1;
-        BMagic_AccessionDrawRay(g_BMagicAccessionRayAngles[SELF(PartyMember)->pick.variant][0] +
+        BMagic_AccessionDrawRay(g_BMagicAccessionRayAngles[SELF(PartyMember)->pick.variant].azimuth +
                                     SELF(PartyMember)->arg.count,
-                                g_BMagicAccessionRayAngles[SELF(PartyMember)->pick.variant][1]);
+                                g_BMagicAccessionRayAngles[SELF(PartyMember)->pick.variant].polar);
         PopMatrix();
     }
 }

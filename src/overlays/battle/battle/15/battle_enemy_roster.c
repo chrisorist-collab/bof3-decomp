@@ -263,8 +263,8 @@ MATCH void Battle_PlaceEnemyPanels(void) {
             }
         }
     }
-    x      = g_BattleEnemyPanelOrigins[g_Battle.scroll_dir][0];
-    y      = g_BattleEnemyPanelOrigins[g_Battle.scroll_dir][1];
+    x      = g_BattleEnemyPanelOrigins[g_Battle.scroll_dir].x;
+    y      = g_BattleEnemyPanelOrigins[g_Battle.scroll_dir].y;
     panels = 0;
     /* The enemy panels take the slots from 0xC down, one per enemy the side shows. */
     if (g_Battle.scroll_dir >= 2) {
@@ -427,11 +427,11 @@ MATCH void Battle_SetEnemyPanelOffset(s32 enemy_slot, s32 enemy_id) {
 }
 
 /* D_800B51E8 */
-u16 g_BattleEnemyPanelOrigins[4][2] = {
-    {0x00EC, 0x0028},
-    {0x0008, 0x0028},
-    {0x0008, 0x00C6},
-    {0x00EC, 0x00C6}
+ScreenOrigin g_BattleEnemyPanelOrigins[BATTLE_SCROLL_DIR_COUNT] = {
+    {236, 40 },
+    {8,   40 },
+    {8,   198},
+    {236, 198},
 };
 /* D_800B51F8 */
 u8 g_BattleAIActionSlots[36] = {

@@ -52,7 +52,7 @@ MATCH static void BMagic_DeathStart(void) {
         g_BMagicDeathOrbits[slot].orbit.orbit_index = i;
         growth                                      = ((i >> 1) & 0x70) + RANDOM_MASK(0xF) + 1;
         g_BMagicDeathOrbits[slot].orbit.unk_0A      = growth;
-        g_BMagicDeathOrbits[slot].orbit.frames_left = 0x40 - growth;
+        g_BMagicDeathOrbits[slot].orbit.frames_left = 64 - growth;
         SELF(PartyMember)->param.timer += 1;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));

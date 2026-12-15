@@ -61,16 +61,6 @@ enum MasterMessage {
 #define MASTER_MENU_TEXT_X              27
 #define MASTER_MENU_TEXT_Y              19
 
-/* The payload prologue. */
-typedef struct MasterMenuOverlayHeader {
-    OverlayHeader overlay;                        /* 0x00; module id 0x1F */
-    char          fmt_a[MASTER_MENU_FMT_A_SIZE];  /* 0x04 "%3d" */
-    char          fmt_b[MASTER_MENU_FMT_BC_SIZE]; /* 0x08 "%3d/   " */
-    char          fmt_c[MASTER_MENU_FMT_BC_SIZE]; /* 0x10 "   /%3d" */
-} MasterMenuOverlayHeader;
-
-ASSERT_SIZE(MasterMenuOverlayHeader, MASTER_MENU_OVERLAY_HEADER_SIZE);
-
 /* Master skill record: one level and the ability it teaches. */
 typedef struct MasterSkill {
     u8 level;

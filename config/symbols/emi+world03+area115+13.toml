@@ -36,6 +36,6 @@ g_AreaStepHandlers = { addr = 0x801F4F64, type = "Callback", size = 0x10, source
 g_AreaSubStepHandlers = { addr = 0x801F4F74, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }
 g_AreaFlockModeHandlers = { addr = 0x801F4FF4, type = "Callback", size = 0xC, source = "table Area_UpdateMode_801F4178 dispatches by the header mode" }
 g_FlockVelocity = { addr = 0x801F5000, type = "Vec2U16", size = 0x10, source = "Velocity per facing of the world map flock (x, y), read by Area_ActorStartFlying." }
-g_FlockScript = { addr = 0x801F5010, type = "u8", size = 0x8, source = "Script and script slot per facing of the world map flock, two bytes each; read by Area_ActorStartFlying." }
+g_FlockScript = { addr = 0x801F5010, type = "FlockFacingScript", size = 0x8, source = "Script and script slot per facing of the world map flock, two bytes each; read by Area_ActorStartFlying." }
 g_AreaMode2ModeHandlers = { addr = 0x801F5018, type = "Callback", size = 0x8, source = "table Area_UpdateMode_801F45CC dispatches by the header mode" }
 g_WorldMapCloudTexture = { addr = 0x801F5020, type = "WorldCloudTexture", size = 0xA, source = "Texture window of the cloud layer per layer width: u origins, v origins, then cell sizes, 4 bytes each; read by Area_WorldMapUpdateClouds." }

@@ -408,7 +408,7 @@ MATCH static void Fairy_Commu01PickRoomLine(void) {
         g_FairyOptionMenu = 0xFF;
         g_CommuSubStep--;
     } else if (pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        if (g_FairyOptionLines[g_FairyOptionMenu][1] == 0xFF) {
+        if (g_FairyOptionLines[g_FairyOptionMenu].next_menu == 0xFF) {
             Fairy_AskConfirm();
         } else {
             srow         = g_FairySelectedIndex;
@@ -418,7 +418,7 @@ MATCH static void Fairy_Commu01PickRoomLine(void) {
             } else {
                 g_FairySelectedStyle = 0;
             }
-            g_FairySubOptionMenu = g_FairyOptionLines[g_FairyOptionMenu][1];
+            g_FairySubOptionMenu = g_FairyOptionLines[g_FairyOptionMenu].next_menu;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             g_FairyMessage = 0x46;
             g_CommuSubStep++;
@@ -430,12 +430,12 @@ MATCH static void Fairy_Commu01PickRoomLine(void) {
             next                   = g_FairySelectedSubtype - 1;
             g_FairySelectedSubtype = next;
             if ((s8)next < 0) {
-                g_FairySelectedSubtype = g_FairyOptionLines[g_FairyOptionMenu][0] - 1;
+                g_FairySelectedSubtype = g_FairyOptionLines[g_FairyOptionMenu].count - 1;
             }
         } else if (direction & PADLdown) {
             next                   = g_FairySelectedSubtype + 1;
             g_FairySelectedSubtype = next;
-            if ((s8)next >= g_FairyOptionLines[g_FairyOptionMenu][0]) {
+            if ((s8)next >= g_FairyOptionLines[g_FairyOptionMenu].count) {
                 g_FairySelectedSubtype = 0;
             }
         }
@@ -618,12 +618,12 @@ MATCH static void Fairy_DrawChannelBox(s16 x, s16 y, u8 slot, s32 selected) {
 
     /* The window style leads the shared block; the five-byte name rows sit 0xE96 above it. */
     block = &g_SaveData.window_style;
-    UI_WindowDraw((u16)(x + 4), (u16)(y + 4), 0x48, 0x28, 0x81, block[0]);
-    UI_WindowDraw((u16)x, (u16)y, 0x48, 0x26, 0x80, block[0]);
+    UI_WindowDraw((u16)(x + 4), (u16)(y + 4), 72, 40, UI_WINDOW_OPEN_TOP_LEFT | UI_WINDOW_STYLE_DARK, block[0]);
+    UI_WindowDraw((u16)x, (u16)y, 72, 38, UI_WINDOW_OPEN_TOP_LEFT, block[0]);
     Fairy_DrawChannelGrid(x, y);
     offset = slot * 5;
     names  = block + 0xE96;
-    UI_TextDraw((s16)(x + 6), (s16)(y + 4), 0, 5, &names[offset]);
+    UI_TextDraw((s16)(x + 6), (s16)(y + 4), UI_TEXT_NORMAL, 5, &names[offset]);
     prim = GFX_CURSOR(TILE);
     SetTile(prim);
     setXY0(prim, x + 6, y + 0x12);
@@ -757,10 +757,10 @@ MATCH static void Fairy_DrawOverview(void) {
     u8    i;
     u8    job;
 
-    UI_WindowDraw(0x14, 0x12, 0x118, 0x13, 0xF2, g_SaveData.window_style);
-    UI_WindowDrawOutline(0x16, 0x14, 0x113, 0x0F, 0);
+    UI_WindowDraw(20, 18, 280, 19, UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, g_SaveData.window_style);
+    UI_WindowDrawOutline(22, 20, 275, 15, UI_WINDOW_OUTLINE_PLAIN);
     if (g_FairyMessage != MESSAGE_NONE) {
-        UI_TextDraw(0x1D, 0x15, UI_TEXT_NORMAL, 0xFF, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMessage));
+        UI_TextDraw(29, 21, UI_TEXT_NORMAL, 0xFF, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMessage));
 
         if (g_FairyMessage == 0x3D) {
             GFX_ADD_DRAW_MODE(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0, 0));
@@ -776,9 +776,9 @@ MATCH static void Fairy_DrawOverview(void) {
         }
     }
 
-    UI_WindowDraw(0x15, 0x2E, 0x114, 0xAA, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
+    UI_WindowDraw(21, 46, 276, 170, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
     Fairy_DrawOverviewGrid(0x14, 0x2D);
-    UI_WindowDrawOutline(0x20, 0x38, 0xA8, 0x10, 1);
+    UI_WindowDrawOutline(32, 56, 168, 16, UI_WINDOW_OUTLINE_BLEND);
 
     count = Fairy_CountActiveJobs(FAIRY_JOB_IDLE);
     for (i = 0; i < count; i++) {
@@ -787,7 +787,7 @@ MATCH static void Fairy_DrawOverview(void) {
 
     for (i = 0; i < FAIRY_OVERVIEW_JOB_TYPE_COUNT; i++) {
         y = i * FAIRY_OVERVIEW_JOB_ROW_STEP;
-        UI_WindowDrawOutline(0xF2, (s16)(y + 0x36), 0x30, 0x30, 1);
+        UI_WindowDrawOutline(242, (s16)(y + 54), 48, 48, UI_WINDOW_OUTLINE_BLEND);
         Fairy_DrawPiece(0xEF, y + 0x33, i + 3);
         active = Fairy_CountActiveJobs(FAIRY_JOB_HUNT + i);
         for (job = 0; job < active; job++) {
@@ -798,11 +798,11 @@ MATCH static void Fairy_DrawOverview(void) {
     }
 
     for (i = 0; i < FAIRY_OVERVIEW_ROOM_COUNT; i++) {
-        UI_WindowDrawOutline((s16)(FAIRY_OVERVIEW_ROOM_X(i) + 0x20), (s16)(FAIRY_OVERVIEW_ROOM_Y(i) + 0x6B), 0x28, 0x28,
-                             1);
+        UI_WindowDrawOutline((s16)(FAIRY_OVERVIEW_ROOM_X(i) + 32), (s16)(FAIRY_OVERVIEW_ROOM_Y(i) + 107), 40, 40,
+                             UI_WINDOW_OUTLINE_BLEND);
         if (i >= g_FairyAreaRoomLimits[g_GameArea.area_id - AREA_ID_FAIRY_VILLAGE_DOLPHIN]) {
-            UI_WindowDraw(FAIRY_OVERVIEW_ROOM_X(i) + 0x20, FAIRY_OVERVIEW_ROOM_Y(i) + 0x6B, 0x28, 0x28,
-                          UI_WINDOW_STYLE_DARK, g_SaveData.window_style);
+            UI_WindowDraw(FAIRY_OVERVIEW_ROOM_X(i) + 32, FAIRY_OVERVIEW_ROOM_Y(i) + 107, 40, 40, UI_WINDOW_STYLE_DARK,
+                          g_SaveData.window_style);
         } else {
             Fairy_DrawPiece(FAIRY_OVERVIEW_ROOM_X(i) + 0x1A, FAIRY_OVERVIEW_ROOM_Y(i) + 0x5B, 0);
             room_type = g_FairyRooms[i * 8];
@@ -826,10 +826,10 @@ MATCH static void Fairy_DrawOverview(void) {
     Fairy_DrawPiece(0x30, 0x4C, 2);
     buffer = g_UITextFormatBuffer;
     TEXT_Format(buffer, g_FairyFoodCountFormat, g_SaveData.fairy_count);
-    UI_TextDrawASCII(0x50, 0x4C, UI_TEXT_NORMAL, buffer);
-    UI_TextDraw(0x78, 0x4C, UI_TEXT_NORMAL, 7, g_FairyCultureLabel);
+    UI_TextDrawASCII(80, 76, UI_TEXT_NORMAL, buffer);
+    UI_TextDraw(120, 76, UI_TEXT_NORMAL, 7, g_FairyCultureLabel);
     TEXT_Format(buffer, g_FairyCultureFormat, g_SaveData.fairy_culture);
-    UI_TextDrawASCII(0xB8, 0x4C, UI_TEXT_NORMAL, buffer);
+    UI_TextDrawASCII(184, 76, UI_TEXT_NORMAL, buffer);
 }
 
 /* Draws the grid over the body of the overview window. */
@@ -865,15 +865,15 @@ MATCH static void Fairy_DrawCellFrame(s32 cell, s32 selected) {
     SetLineF3(prim);
     if (cell_index != 0 && cell_index < COMMU_CELL_FRAME_COUNT &&
         g_FairyAreaRoomLimits[g_GameArea.area_id - AREA_ID_FAIRY_VILLAGE_DOLPHIN] < cell_index) {
-        prim->x0 = g_FairyCellFrames[cell_index].points[1][0];
+        prim->x0 = g_FairyCellFrames[cell_index].points[1].x;
     } else {
-        prim->x0 = g_FairyCellFrames[cell_index].points[0][0];
+        prim->x0 = g_FairyCellFrames[cell_index].points[0].x;
     }
-    prim->y0 = g_FairyCellFrames[cell_index].points[0][1];
-    prim->x1 = g_FairyCellFrames[cell_index].points[2][0];
-    prim->y1 = g_FairyCellFrames[cell_index].points[0][1];
-    prim->x2 = g_FairyCellFrames[cell_index].points[2][0];
-    prim->y2 = g_FairyCellFrames[cell_index].points[2][1];
+    prim->y0 = g_FairyCellFrames[cell_index].points[0].y;
+    prim->x1 = g_FairyCellFrames[cell_index].points[2].x;
+    prim->y1 = g_FairyCellFrames[cell_index].points[0].y;
+    prim->x2 = g_FairyCellFrames[cell_index].points[2].x;
+    prim->y2 = g_FairyCellFrames[cell_index].points[2].y;
     setRGB0(prim, shade, shade, 0);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F3));
 
@@ -881,15 +881,15 @@ MATCH static void Fairy_DrawCellFrame(s32 cell, s32 selected) {
     SetLineF3(prim);
     if (cell_index != 0 && cell_index < COMMU_CELL_FRAME_COUNT &&
         g_FairyAreaRoomLimits[g_GameArea.area_id - AREA_ID_FAIRY_VILLAGE_DOLPHIN] < cell_index) {
-        prim->y0 = g_FairyCellFrames[cell_index].points[0][1];
+        prim->y0 = g_FairyCellFrames[cell_index].points[0].y;
     } else {
-        prim->y0 = g_FairyCellFrames[cell_index].points[1][1];
+        prim->y0 = g_FairyCellFrames[cell_index].points[1].y;
     }
-    prim->x0 = g_FairyCellFrames[cell_index].points[1][0];
-    prim->x1 = g_FairyCellFrames[cell_index].points[1][0];
-    prim->y1 = g_FairyCellFrames[cell_index].points[2][1];
-    prim->x2 = g_FairyCellFrames[cell_index].points[2][0];
-    prim->y2 = g_FairyCellFrames[cell_index].points[2][1];
+    prim->x0 = g_FairyCellFrames[cell_index].points[1].x;
+    prim->x1 = g_FairyCellFrames[cell_index].points[1].x;
+    prim->y1 = g_FairyCellFrames[cell_index].points[2].y;
+    prim->x2 = g_FairyCellFrames[cell_index].points[2].x;
+    prim->y2 = g_FairyCellFrames[cell_index].points[2].y;
     setRGB0(prim, shade, shade, 0);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F3));
 }
@@ -1100,10 +1100,10 @@ MATCH static void Fairy_DrawTypeMenu(s16 x, s16 y, u8 mode) {
     height = *count << 4;
     span   = height;
     if (mode == 0) {
-        UI_WindowDraw((u16)(x + 4), (u16)(y + 5), 0x30, span, UI_WINDOW_OPEN_TOP_LEFT | UI_WINDOW_STYLE_DARK,
+        UI_WindowDraw((u16)(x + 4), (u16)(y + 5), 48, span, UI_WINDOW_OPEN_TOP_LEFT | UI_WINDOW_STYLE_DARK,
                       g_SaveData.window_style);
     }
-    UI_WindowDraw((u16)x, (u16)y, 0x50, height | 1, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
+    UI_WindowDraw((u16)x, (u16)y, 80, height | 1, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
     Fairy_DrawMenuFrame((s16)x, (s16)(y - 1), span & 0xF0);
     i = 0;
     if (i < *count) {
@@ -1180,10 +1180,10 @@ MATCH static s16 Fairy_DrawOptionMenu(s16 x, s16 y, u8 type, u8 mode) {
         y = 0xD4 - height;
     }
     if (mode == 0) {
-        UI_WindowDraw((u16)(x + 4), (u16)(y + 6), 0x30, span, UI_WINDOW_OPEN_TOP_LEFT | UI_WINDOW_STYLE_DARK,
+        UI_WindowDraw((u16)(x + 4), (u16)(y + 6), 48, span, UI_WINDOW_OPEN_TOP_LEFT | UI_WINDOW_STYLE_DARK,
                       g_SaveData.window_style);
     }
-    UI_WindowDraw((u16)x, (u16)y, 0x50, height | 1, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
+    UI_WindowDraw((u16)x, (u16)y, 80, height | 1, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
     Fairy_DrawMenuFrame((s16)x, (s16)(y - 1), span & 0xF0);
     i = 0;
     if (i < g_FairyOptionRows[type].count) {

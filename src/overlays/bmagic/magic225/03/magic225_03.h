@@ -6,9 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 #include "overlays/battle/battle/15/battle_15.h"
 
-typedef struct BMagicTemptationModeHandlers {
-    Callback modes[4];
-} BMagicTemptationModeHandlers;
+typedef ModeHandlers4 BMagicTemptationModeHandlers;
 
 ASSERT_PSX_SIZE(BMagicTemptationModeHandlers, 0x10);
 

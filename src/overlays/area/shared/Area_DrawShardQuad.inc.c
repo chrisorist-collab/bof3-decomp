@@ -37,7 +37,7 @@ static inline void Area_InitShardSprite(AreaSprite* work, volatile Actor* scratc
     setVector(&work->normal, RANDOM_MASK(0xFF) - 0x80, RANDOM_MASK(0xFF) - 0x80, RANDOM_MASK(0x7F));
     VectorNormal(&work->normal, &work->normal);
     work->flags     = 1u;
-    work->timer     = 0x40u;
+    work->timer     = 64u;
     work->stage     = 0u;
     work->half_size = 0u;
     work->count     = 4u;

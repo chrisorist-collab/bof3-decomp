@@ -129,8 +129,8 @@ MATCH static void BMagic_FireWhipTrailStart(void) {
 
     Battle_CenterCamera();
     SELF(PartyMember)->vars[2] = COORD_INT(SELF(PartyMember)->pos.z);
-    SELF(PartyMember)->vars[0] = g_BMagicFireWhipDirs[2][0] * 32;
-    SELF(PartyMember)->vars[1] = g_BMagicFireWhipDirs[2][1] * 32;
+    SELF(PartyMember)->vars[0] = g_BMagicFireWhipDirs[2].x * 32;
+    SELF(PartyMember)->vars[1] = g_BMagicFireWhipDirs[2].y * 32;
     Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + SELF(PartyMember)->vars[0];
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + SELF(PartyMember)->vars[1];
@@ -651,7 +651,7 @@ MATCH void BMagic_FireWhipDrawRays(void) {
 }
 
 /* D_801F11F4 */
-s32 g_BMagicFireWhipDirs[5][2] = {
+Offset2 g_BMagicFireWhipDirs[BMAGIC_FIRE_WHIP_DIR_COUNT] = {
     {-1536, 0    },
     {0,     1536 },
     {1536,  0    },

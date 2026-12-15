@@ -125,7 +125,7 @@ MATCH void Scene_RunBoumoreBurst(void) {
             }
             break;
         case 9:
-            g_ScenarioState.timer    = 0xA;
+            g_ScenarioState.timer    = 10;
             g_ScenarioState.sub_step = 0xA;
             g_ScriptVars[0]++;
             break;
@@ -207,7 +207,7 @@ MATCH void Scene_RunBoumoreWarp(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x192;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x10;
             }
-            g_ScenarioState.timer    = 0x10;
+            g_ScenarioState.timer    = 16;
             g_ScenarioState.sub_step = 5;
             break;
         case 5:
@@ -231,7 +231,7 @@ MATCH void Scene_RunBoumoreWarp(void) {
             }
             break;
         case 7:
-            if (g_ScenarioState.timer == 0x20) {
+            if (g_ScenarioState.timer == 32) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                 g_ScenarioState.sub_step = 8;
                 break;
@@ -244,7 +244,7 @@ MATCH void Scene_RunBoumoreWarp(void) {
             g_ScenarioState.timer++;
             break;
         case 8:
-            if (g_ScenarioState.timer == 0x30) {
+            if (g_ScenarioState.timer == 48) {
                 g_ScenarioState.sub_step = 9;
                 break;
             }
@@ -256,7 +256,7 @@ MATCH void Scene_RunBoumoreWarp(void) {
             g_ScenarioState.timer++;
             break;
         case 9:
-            if (g_ScenarioState.timer == 0x50) {
+            if (g_ScenarioState.timer == 80) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                 g_ScenarioState.sub_step = 10;
                 break;
@@ -269,7 +269,7 @@ MATCH void Scene_RunBoumoreWarp(void) {
             g_ScenarioState.timer++;
             break;
         case 10:
-            if (g_ScenarioState.timer == 0x90) {
+            if (g_ScenarioState.timer == 144) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
                 g_ScenarioState.sub_step    = 11;
                 slot                        = Actor_FindFreeSpawned();
@@ -288,7 +288,7 @@ MATCH void Scene_RunBoumoreWarp(void) {
             g_ScenarioState.timer++;
             break;
         case 11:
-            if (g_ScenarioState.timer == 0xA0) {
+            if (g_ScenarioState.timer == 160) {
                 g_ScenarioState.sub_step = 12;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
@@ -302,7 +302,7 @@ MATCH void Scene_RunBoumoreWarp(void) {
             g_ScenarioState.timer++;
             break;
         case 12:
-            if (g_ScenarioState.timer == 0x110) {
+            if (g_ScenarioState.timer == 272) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
                 g_ScenarioState.sub_step = 13;
@@ -316,7 +316,7 @@ MATCH void Scene_RunBoumoreWarp(void) {
             g_ScenarioState.timer++;
             break;
         case 13:
-            if (g_ScenarioState.timer == 0x130) {
+            if (g_ScenarioState.timer == 304) {
                 g_ScenarioState.sub_step = 14;
                 break;
             }

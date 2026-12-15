@@ -86,7 +86,7 @@ u8 g_MenuPortraitAtlas[48] = {
 u8 g_MenuStatLabels[24] = "Pwr" T_END3 "Def" T_END3 "Int" T_END3 "Agl";
 
 /* D_801E5898 */
-s32 g_MenuFormationArrow[3][2] = {
+Offset2 g_MenuFormationArrow[FORMATION_ARROW_VERTEX_COUNT] = {
     {0,  -12},
     {-4, 12 },
     {4,  12 },

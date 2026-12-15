@@ -2,13 +2,9 @@
 #include "magic020_03.h"
 #include "hooks/viewport.h"
 
-typedef struct BMagicDisembowelLeadStepHandlers {
-    Callback steps[8];
-} BMagicDisembowelLeadStepHandlers;
+typedef StepHandlers8 BMagicDisembowelLeadStepHandlers;
 
-typedef struct BMagicDisembowelShadowStepHandlers {
-    Callback steps[3];
-} BMagicDisembowelShadowStepHandlers;
+typedef StepHandlers3 BMagicDisembowelShadowStepHandlers;
 
 static const BMagicDisembowelLeadStepHandlers   s_BMagicDisembowelLeadStepHandlers;
 static const BMagicDisembowelShadowStepHandlers s_BMagicDisembowelShadowStepHandlers;

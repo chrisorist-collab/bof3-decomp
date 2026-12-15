@@ -394,7 +394,7 @@ MATCH void func_801F4494(void) {
         case 5:
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             g_SaveData.scene_event.step  = 6;
-            g_SaveData.scene_event_timer = 0xA;
+            g_SaveData.scene_event_timer = 10;
             break;
         case 6:
             if (--LOHU(g_SaveData.scene_event_timer) == 0) {
@@ -477,7 +477,7 @@ MATCH void func_801F4494(void) {
         case 31:
             if (!WINDOW_EFFECT_BUSY()) {
                 g_AreaSceneMode              = 0x20;
-                g_SaveData.scene_event_timer = 0x1E;
+                g_SaveData.scene_event_timer = 30;
                 g_SaveData.scene_event.step  = 0x20;
             }
             break;

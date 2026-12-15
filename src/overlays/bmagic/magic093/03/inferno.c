@@ -358,9 +358,9 @@ MATCH static void BMagic_InfernoFlameSparkStart(void) {
             }
             SND_SEQueueSelection(id);
         }
-        SELF(PartyMember)->param.timer = 0x10;
+        SELF(PartyMember)->param.timer = 16;
         SELF(PartyMember)->arg.count   = 0;
-        SELF(PartyMember)->timer       = 0x40;
+        SELF(PartyMember)->timer       = 64;
         SELF(PartyMember)->header.step += 1;
     }
 }

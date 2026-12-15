@@ -72,7 +72,7 @@ MATCH static void Battle_JumpAttackTakeOff(void) {
     member          = SELF(PartyMember);
     member->vars[5] = member->pos.z.fixed + 0x04000000;
     Script_Select((member->facing + 0x38) & BYTE_MASK);
-    SELF(PartyMember)->param.timer = 0x10;
+    SELF(PartyMember)->param.timer = 16;
     SELF(PartyMember)->header.mode++;
 }
 

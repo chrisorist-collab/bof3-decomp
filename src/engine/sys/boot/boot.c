@@ -396,9 +396,9 @@ MATCH static void SYS_ShowException(void) {
                                *(void* const*)((u8*)g_ExceptionCauseNames + (exception_code & CAUSE_EXCMASK)));
 
         TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, exception_pc);
-        UI_TextDrawGlyphString(70, 36, 3, (void*)g_UITextFormatBuffer);
+        UI_TextDrawGlyphString(70, 36, UI_TEXT_ACCENT, (void*)g_UITextFormatBuffer);
         TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, exception_pc[0]);
-        UI_TextDrawGlyphString(142, 36, 4, (void*)g_UITextFormatBuffer);
+        UI_TextDrawGlyphString(142, 36, UI_TEXT_CAUTION, (void*)g_UITextFormatBuffer);
 
         DrawSync(0);
         SYS_LinkOT();

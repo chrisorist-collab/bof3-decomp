@@ -4,9 +4,7 @@
 
 static void BMagic_SetTextItemName(u8 item_id, u8 category);
 
-typedef struct BMagicPilferCloneStepHandlers {
-    Callback steps[4];
-} BMagicPilferCloneStepHandlers;
+typedef StepHandlers4 BMagicPilferCloneStepHandlers;
 
 static const BMagicPilferCloneStepHandlers s_BMagicPilferCloneStepHandlers;
 
@@ -74,20 +72,20 @@ MATCH void BMagic_PilferStart(void) {
         if (item != 0) {
             if (Item_Add(item >> 8, item & BYTE_MASK,
                          HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_STEAL, item >> 8, item & BYTE_MASK), 0)) {
-                SELF(PartyMember)->timer                                          = 0x38;
+                SELF(PartyMember)->timer                                          = 56;
                 SELF(PartyMember)->script_section.value                           = item;
                 g_BattleEnemyBattlers[g_Battle.target_selector - 3].drops[0].rate = 0;
                 g_BattleEnemyBattlers[g_Battle.target_selector - 3].drops[0].item = 0;
             } else {
-                SELF(PartyMember)->timer = 0x39;
+                SELF(PartyMember)->timer = 57;
             }
         } else {
-            SELF(PartyMember)->timer = 0x3A;
+            SELF(PartyMember)->timer = 58;
         }
     } else if (g_BattleEnemyBattlers[g_Battle.target_selector - 3].drops[0].rate != 0) {
-        SELF(PartyMember)->timer = 0x39;
+        SELF(PartyMember)->timer = 57;
     } else {
-        SELF(PartyMember)->timer = 0x3A;
+        SELF(PartyMember)->timer = 58;
     }
 }
 

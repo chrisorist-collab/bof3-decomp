@@ -11,6 +11,16 @@ FAKE_ALIAS_DECL(u8 D_80144EF0[]);
 
 /* The battle record rows whose first byte is the slot tag. */
 
+/* The scene flag id of each cell the step handles, by cell column. */
+extern u8  D_801F420C[];
+/* The ground height of each cell, by cell column. */
+extern u16 D_801F4210[4];
+
+/* The gate span of each cell column: first and end cell, the ends exclusive. */
+extern AreaCellSpan D_801F4218[4];
+/* The gate shade bytes, eleven a flag row, one a span cell. */
+extern u8           D_801F4228[2][11];
+
 /* The two cell depths of each depth row: [1] while the task step is 2, else [0]. */
 extern s8                  D_801F4240[][2];
 /* The first and end part of each part range func_801F3274 draws. */
@@ -22,24 +32,6 @@ extern AreaQuadPart        D_801F4294[89];
 extern PartyMemberMessages g_PartyMemberMessages[1];
 /* D_801F493C */
 extern Callback            g_AreaModeHandlers[];
-
-/* The map bundle as the bytes its 4-byte-unit offsets count in. */
-typedef union AreaMapBundleBytes {
-    AreaMapBundle header;
-    u8            bytes[AREA_MAP_BUNDLE_SIZE];
-} AreaMapBundleBytes;
-
-ASSERT_SIZE(AreaMapBundleBytes, 0x30);
-
-/* The scene flag id of each cell the step handles, by cell column. */
-extern u8  D_801F420C[];
-/* The ground height of each cell, by cell column. */
-extern u16 D_801F4210[4];
-
-/* The gate span of each cell column: first and end cell, the ends exclusive. */
-extern AreaCellSpan D_801F4218[4];
-/* The gate shade bytes, eleven a flag row, one a span cell. */
-extern u8           D_801F4228[2][11];
 
 /* An answer cell: the cell x and y, the flag mask and the flag the answer toggles. */
 typedef struct AnswerCell {

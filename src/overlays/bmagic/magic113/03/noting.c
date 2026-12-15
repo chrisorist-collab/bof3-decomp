@@ -4,9 +4,7 @@
 static void BMagic_NotingDrawShadow(void);
 static void BMagic_NotingDrawRing(void);
 
-typedef struct BMagicNotingStepHandlers {
-    Callback steps[8];
-} BMagicNotingStepHandlers;
+typedef StepHandlers8 BMagicNotingStepHandlers;
 
 static const BMagicNotingStepHandlers s_BMagicNotingStepHandlers;
 static s32                            s_BMagicNotingRingRadii[2];

@@ -176,7 +176,7 @@ MATCH void Scene_RunHouseMemory(void) {
                     g_SpawnedActors[g_SceneActiveCamSlot].camera_angle.z = 0x2B0;
                     g_SpawnedActors[g_SceneActiveCamSlot].layer          = 0x20;
                     g_ScenarioState.sub_step                             = 12;
-                    g_ScenarioState.timer                                = 0x20;
+                    g_ScenarioState.timer                                = 32;
                     SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
                                          g_SelectionSequences[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
                                          BGM_CUE_LEVEL_DEFAULT, 0x20);
@@ -273,7 +273,7 @@ MATCH void Scene_RunHouseMemory(void) {
                 Game_ClearScriptActive();
                 SND_BGMFadeOut(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 SYS_SetFlag(g_SceneFlags, 0xD);
-                g_ScenarioState.timer    = 0x3C;
+                g_ScenarioState.timer    = 60;
                 g_ScenarioState.sub_step = 25;
             }
             break;
@@ -364,7 +364,7 @@ MATCH void Scene_RunManorVisit(void) {
                 break;
             }
             *progress                = progress_value + 1;
-            g_ScenarioState.timer    = 0x78;
+            g_ScenarioState.timer    = 120;
             g_ScenarioState.sub_step = 2;
             break;
         case 2:
@@ -403,7 +403,7 @@ MATCH void Scene_RunManorVisit(void) {
                 record->type         = 0x5F;
                 record->header.mode  = 6;
             }
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 7;
             break;
         case 7:
@@ -515,7 +515,7 @@ MATCH void Scene_RunMikbaFight(void) {
                 actor->type         = 0x5F;
                 actor->header.mode  = 8;
             }
-            g_ScenarioState.timer    = 0x10;
+            g_ScenarioState.timer    = 16;
             g_ScenarioState.sub_step = 100;
             break;
         case 100:
@@ -552,7 +552,7 @@ MATCH void Scene_RunMikbaFight(void) {
                 actor->header.mode  = 0;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
-            g_ScenarioState.timer    = 0xC;
+            g_ScenarioState.timer    = 12;
             g_ScenarioState.sub_step = 5;
             break;
         case 5:
@@ -636,7 +636,7 @@ MATCH void Scene_RunMikbaFight(void) {
             Game_RequestAreaChange(AREA_ID_MIKBA_CHECKPOINT, TO_COORD(17), TO_COORD(23),
                                    AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             g_GamePrevSelection      = GAME_NONE;
-            g_ScenarioState.timer    = 0x78;
+            g_ScenarioState.timer    = 120;
             g_ScenarioState.sub_step = 15;
             break;
         case 15:

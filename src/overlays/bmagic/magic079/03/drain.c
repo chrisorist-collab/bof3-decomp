@@ -55,7 +55,7 @@ MATCH static void BMagic_DrainOrbAPlace(void) {
     SELF(PartyMember)->pos.x.fixed = g_BattleSelectedActor->pos.x.fixed - 0x4000;
     SELF(PartyMember)->pos.y.fixed = g_BattleSelectedActor->pos.y.fixed - 0x4000;
     SELF(PartyMember)->pos.z.fixed = g_BattleSelectedActor->pos.z.fixed + 0x04000000;
-    SELF(PartyMember)->param.timer = 0x10;
+    SELF(PartyMember)->param.timer = 16;
     SELF(PartyMember)->arg.count   = 0x10;
     SELF(PartyMember)->timer       = 176;
     SELF(PartyMember)->header.step++;
@@ -137,7 +137,7 @@ MATCH static void BMagic_DrainOrbBPlace(void) {
         SELF(PartyMember)->pos.x.fixed = g_BattleActiveActor->pos.x.fixed - 0x4000;
         SELF(PartyMember)->pos.y.fixed = g_BattleActiveActor->pos.y.fixed - 0x4000;
         SELF(PartyMember)->pos.z.fixed = g_BattleActiveActor->pos.z.fixed + 0x04000000;
-        SELF(PartyMember)->param.timer = 0x10;
+        SELF(PartyMember)->param.timer = 16;
         SELF(PartyMember)->arg.count   = 0x10;
         SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->header.step += 1;

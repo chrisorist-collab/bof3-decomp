@@ -180,7 +180,7 @@ MATCH void Scene_RunRadioTuning(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
             SND_BGMPlay(g_SaveData.snd_bgm_id, BGM_CUE_LEVEL_BOOST, 0x20);
-            g_ScenarioState.timer    = 0x30;
+            g_ScenarioState.timer    = 48;
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
@@ -197,7 +197,7 @@ MATCH void Scene_RunRadioTuning(void) {
         case 10:
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 9));
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 0xB;
             break;
         case 11:
@@ -222,7 +222,7 @@ MATCH void Scene_RunRadioTuning(void) {
                 g_SpawnedActors[index].pos.y.fixed  = 0x68000;
                 g_SpawnedActors[index].pos.z.fixed  = TO_COORD(3840);
             }
-            g_ScenarioState.timer    = 0x28;
+            g_ScenarioState.timer    = 40;
             g_ScenarioState.sub_step = 0xD;
             break;
         case 13:

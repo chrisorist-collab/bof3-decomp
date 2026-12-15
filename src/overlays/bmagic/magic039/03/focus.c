@@ -1,13 +1,9 @@
 /* magic039: one source file; the bytes show no boundary inside this image. */
 #include "magic039_03.h"
 
-typedef struct BMagicFocusAuraStepHandlers {
-    Callback steps[6];
-} BMagicFocusAuraStepHandlers;
+typedef StepHandlers6 BMagicFocusAuraStepHandlers;
 
-typedef struct BMagicFocusMoteStepHandlers {
-    Callback steps[3];
-} BMagicFocusMoteStepHandlers;
+typedef StepHandlers3 BMagicFocusMoteStepHandlers;
 
 static const BMagicFocusAuraStepHandlers s_BMagicFocusAuraStepHandlers;
 static const BMagicFocusMoteStepHandlers s_BMagicFocusMoteStepHandlers;

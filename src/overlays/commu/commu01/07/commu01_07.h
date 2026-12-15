@@ -24,16 +24,27 @@ enum {
 };
 
 /* The cell frames the cell outline draws. */
-#define COMMU_CELL_FRAME_COUNT 9
-#define COMMU_CELL_FRAME_TOTAL 12
+#define COMMU_CELL_FRAME_COUNT       9
+#define COMMU_CELL_FRAME_TOTAL       12
+#define COMMU_CELL_FRAME_POINT_COUNT 3
+#define FAIRY_OPTION_MENU_COUNT      4
 
 /* A cell frame's three screen points, each x then y. */
 typedef struct CommuCellFrame {
-    u16 points[3][2];
+    ScreenOrigin points[COMMU_CELL_FRAME_POINT_COUNT];
 } CommuCellFrame;
 
 ASSERT_OFFSET(CommuCellFrame, points, 0x00);
 ASSERT_SIZE(CommuCellFrame, 0xC);
+
+/* One option list's line count and chained sub-option menu id (0xFF for none). */
+typedef struct FairyOptionLine {
+    u8 count;
+    u8 next_menu;
+} FairyOptionLine;
+
+ASSERT_OFFSET(FairyOptionLine, next_menu, 0x01);
+ASSERT_SIZE(FairyOptionLine, 0x02);
 
 /* A piece of the fairy screens: the texture position and size, then the palette column and row. */
 typedef struct FairyPiece {
@@ -59,81 +70,81 @@ ASSERT_OFFSET(CommuTypeRows, count, 0x1);
 ASSERT_SIZE(CommuTypeRows, 0x2);
 
 /* D_801D0C04 */
-extern u8             g_FairyChannelColors[12];
+extern u8              g_FairyChannelColors[12];
 /* D_801D0C10 */
-extern char           g_FairyFoodCountFormat[FAIRY_FORMAT_LENGTH];
+extern char            g_FairyFoodCountFormat[FAIRY_FORMAT_LENGTH];
 /* D_801D0C14 */
-extern char           g_FairyCultureFormat[FAIRY_FORMAT_LENGTH];
+extern char            g_FairyCultureFormat[FAIRY_FORMAT_LENGTH];
 /* D_801D0C18 */
-extern u16            g_FairyRoomTypeMessages[FAIRY_ROOM_TYPE_MSG_COUNT];
+extern u16             g_FairyRoomTypeMessages[FAIRY_ROOM_TYPE_MSG_COUNT];
 /* D_801D4BB8 */
-extern u16            g_FairyListMessages[10];
+extern u16             g_FairyListMessages[10];
 /* D_801D4BCC */
-extern Callback       g_Commu01StepHandlers[COMMU01_STEP_COUNT];
+extern Callback        g_Commu01StepHandlers[COMMU01_STEP_COUNT];
 /* D_801D4BD8 */
-extern Callback       g_Commu01Step2StepHandlers[COMMU01_STEP2_COUNT];
+extern Callback        g_Commu01Step2StepHandlers[COMMU01_STEP2_COUNT];
 /* D_801D4BE4 */
-extern Callback       g_Commu01MoveStepHandlers[];
+extern Callback        g_Commu01MoveStepHandlers[];
 /* D_801D4BEC */
-extern Callback       g_Commu01Step2Sub1StepHandlers[COMMU01_STEP2_SUB1_COUNT];
+extern Callback        g_Commu01Step2Sub1StepHandlers[COMMU01_STEP2_SUB1_COUNT];
 /* D_801D4C04 */
-extern u8             g_FairyListOptionTypes[12];
+extern u8              g_FairyListOptionTypes[12];
 /* D_801D4C10 */
-extern u16            g_FairyOptionMessages[4];
+extern u16             g_FairyOptionMessages[FAIRY_OPTION_MENU_COUNT];
 /* D_801D4C18 */
-extern u8             g_FairyOptionLines[][2];
+extern FairyOptionLine g_FairyOptionLines[FAIRY_OPTION_MENU_COUNT];
 /* D_801D4C20 */
-extern u8             g_FairyBlinkChannels[16];
+extern u8              g_FairyBlinkChannels[16];
 /* D_801D4C30 */
-extern u8             g_FairyCultureLabel[FAIRY_CULTURE_LABEL_LENGTH];
+extern u8              g_FairyCultureLabel[FAIRY_CULTURE_LABEL_LENGTH];
 /* D_801D4C38 */
-extern u8             g_FairyRoomIconIds[FAIRY_ROOM_ICON_COUNT];
+extern u8              g_FairyRoomIconIds[FAIRY_ROOM_ICON_COUNT];
 /* D_801D4C44 */
-extern CommuCellFrame g_FairyCellFrames[COMMU_CELL_FRAME_TOTAL];
+extern CommuCellFrame  g_FairyCellFrames[COMMU_CELL_FRAME_TOTAL];
 /* D_801D4CD4 */
-extern u8             g_FairyIconCluts[];
+extern u8              g_FairyIconCluts[];
 /* D_801D4CE0 */
-extern FairyPiece     g_FairyPieces[];
+extern FairyPiece      g_FairyPieces[];
 /* D_801D4D34 */
-extern u8             g_FairyMenuText[][8];
+extern u8              g_FairyMenuText[][8];
 /* D_801D4DD4 */
-extern CommuTypeRows  g_FairyOptionRows[];
+extern CommuTypeRows   g_FairyOptionRows[];
 /* D_801D4DDC */
-extern Vec2U16        g_FairyJobSlots[];
+extern Vec2U16         g_FairyJobSlots[];
 /* D_801D4DEC */
-extern u16            g_FairyJobMessageIds[4];
+extern u16             g_FairyJobMessageIds[4];
 /* D_801D4DF4 */
-extern u8             g_FairyCursorColumn;
+extern u8              g_FairyCursorColumn;
 /* D_801D4DF8 */
-extern u8             g_FairyCursorGridRow;
+extern u8              g_FairyCursorGridRow;
 /* D_801D4DFC */
-extern u8             g_FairyCursorZone;
+extern u8              g_FairyCursorZone;
 /* D_801D4E00 */
-extern u8             g_FairySavedCursorColumn;
+extern u8              g_FairySavedCursorColumn;
 /* D_801D4E04 */
-extern u8             g_FairySavedCursorGridRow;
+extern u8              g_FairySavedCursorGridRow;
 /* D_801D4E08 */
-extern u8             g_FairySavedCursorZone;
+extern u8              g_FairySavedCursorZone;
 /* D_801D4E0C */
-extern u16            g_FairyMessage;
+extern u16             g_FairyMessage;
 /* D_801D4E10 */
-extern u8             g_FairyReturnStep;
+extern u8              g_FairyReturnStep;
 /* D_801D4E14 */
-extern u16            g_FairyReturnMessage;
+extern u16             g_FairyReturnMessage;
 /* D_801D4E18 */
-extern u8             g_FairyConfirmChoice;
+extern u8              g_FairyConfirmChoice;
 /* D_801D4E1C */
-extern u8             g_FairyOptionMenu;
+extern u8              g_FairyOptionMenu;
 /* D_801D4E20 */
-extern u8             g_FairySubOptionMenu;
+extern u8              g_FairySubOptionMenu;
 /* D_801D4E24 */
-extern u8             g_FairyJobOrdinal;
+extern u8              g_FairyJobOrdinal;
 /* D_801D4E28 */
-extern u8             g_FairySelectedIndex;
+extern u8              g_FairySelectedIndex;
 /* D_801D4E2C */
-extern u8             g_FairySelectedSubtype;
+extern u8              g_FairySelectedSubtype;
 /* D_801D4E30 */
-extern u8             g_FairySelectedStyle;
+extern u8              g_FairySelectedStyle;
 
 /* The battle counter that follows the scene event's selection byte; retail loads
  * it off the selection pointer the commu request walks. */

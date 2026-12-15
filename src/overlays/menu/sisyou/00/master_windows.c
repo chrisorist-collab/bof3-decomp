@@ -82,14 +82,14 @@ MATCH void Menu_DrawMasterPartyRow(u16 x, u16 y, u8 entry, u8 icon) {
     /* Retail reads the status halfword and the next one as a word. */
     if ((LOWU(record->status) & (STATUS_CONFUSED | STATUS_POISONED)) == (STATUS_CONFUSED | STATUS_POISONED)) {
         if (g_FrameCount & 0x20) {
-            UI_TextDrawString((x + 46), (y + 23), 1, MENU_LABEL_LENGTH, g_MenuLabelPoison);
+            UI_TextDrawString((x + 46), (y + 23), UI_TEXT_STATUS, MENU_LABEL_LENGTH, g_MenuLabelPoison);
         } else {
-            UI_TextDrawString((x + 46), (y + 23), 1, MENU_LABEL_LENGTH, g_MenuLabelConfusion);
+            UI_TextDrawString((x + 46), (y + 23), UI_TEXT_STATUS, MENU_LABEL_LENGTH, g_MenuLabelConfusion);
         }
     } else if (record->status & STATUS_POISONED) {
-        UI_TextDrawString((x + 46), (y + 23), 1, MENU_LABEL_LENGTH, g_MenuLabelPoison);
+        UI_TextDrawString((x + 46), (y + 23), UI_TEXT_STATUS, MENU_LABEL_LENGTH, g_MenuLabelPoison);
     } else if (record->status & STATUS_CONFUSED) {
-        UI_TextDrawString((x + 46), (y + 23), 1, MENU_LABEL_LENGTH, g_MenuLabelConfusion);
+        UI_TextDrawString((x + 46), (y + 23), UI_TEXT_STATUS, MENU_LABEL_LENGTH, g_MenuLabelConfusion);
     }
 
     value = record->hp;

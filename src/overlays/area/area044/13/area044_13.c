@@ -149,7 +149,7 @@ MATCH void func_801F318C(u8 facing, u8 actor_index) {
     g_PartyActors[actor_index].vel.x = ((Offset2*)g_FacingStepOffsets)[facing].x >> 2;
     step_y                           = g_FacingStepY[facing * 2];
     g_PartyActors[actor_index].vel.z = 0;
-    g_PartyActors[actor_index].timer = 0x20;
+    g_PartyActors[actor_index].timer = 32;
     g_PartyActors[actor_index].vel.y = step_y >> 2;
     for (i = 1; i < g_Game.party_size; i++) {
         SELF_SET(&g_Game.members[i]);
@@ -166,7 +166,7 @@ MATCH void func_801F318C(u8 facing, u8 actor_index) {
         SELF(Actor)->vel.x       = g_PartyActors[actor_index].vel.x;
         SELF(Actor)->vel.y       = g_PartyActors[actor_index].vel.y;
         SELF(Actor)->vel.z       = g_PartyActors[actor_index].vel.z;
-        SELF(Actor)->timer       = 0x20;
+        SELF(Actor)->timer       = 32;
         SELF(Actor)->header.mode = 1;
         SELF(Actor)->header.step = 1;
     }

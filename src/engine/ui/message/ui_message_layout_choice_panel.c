@@ -44,7 +44,7 @@ MATCH void UI_MessageLayoutChoicePanel(void) {
     }
 
     g_UIPanelCurrent->v.box.w         = 220;
-    height                            = count * 13;
+    height                            = count * TEXT_CHOICE_LINE_HEIGHT;
     g_UIPanelCurrent->v.box.h         = (s32)height + 8 + g_UIMessageWindow.last_row * 2;
     x                                 = g_UIPanelCurrent->v.box.w;
     g_UIPanelCurrent->u.addr.cells[4] = 48;
@@ -59,6 +59,6 @@ MATCH void UI_MessageLayoutChoicePanel(void) {
     g_UIPanelCurrent->u.addr.cells[3] = (g_UIPanelCurrent->v.box.h * 16) / 5;
     count                             = 124 - ((s32)height + g_UIMessageWindow.last_row) / 2;
     for (i = 0; g_UIMessageWindow.last_row >= i; i++) {
-        D_801490CF[i] = count + D_801490CF[i] * 13 + i * 2;
+        D_801490CF[i] = count + D_801490CF[i] * TEXT_CHOICE_LINE_HEIGHT + i * 2;
     }
 }

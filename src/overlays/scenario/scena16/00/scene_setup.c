@@ -278,7 +278,7 @@ MATCH static void Scene_RunMineIntro(void) {
             UI_TextDraw(80, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                         MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[17]));
             if (WINDOW_EFFECT_IDLE()) {
-                g_ScenarioState.timer    = 0x7Fu;
+                g_ScenarioState.timer    = 127u;
                 g_ScenarioState.sub_step = (g_ScenarioState.sub_step + 1u);
             }
             break;
@@ -379,7 +379,7 @@ MATCH static void Scene_RunTitleIntro(void) {
             UI_TextDraw(80, 80, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                         MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[2]));
             if (WINDOW_EFFECT_IDLE()) {
-                g_ScenarioState.timer    = 0x7Fu;
+                g_ScenarioState.timer    = 127u;
                 g_ScenarioState.sub_step = (g_ScenarioState.sub_step + 1u);
             }
             break;
@@ -436,7 +436,7 @@ MATCH static void Scene_RunTitleIntro(void) {
             timer = &g_ScenarioState.timer;
             if (++*timer == 32u) {
                 Scene_RestorePalette();
-                *timer                   = 0x7Fu;
+                *timer                   = 127u;
                 g_ScenarioState.sub_step = (g_ScenarioState.sub_step + 1u);
                 break;
             }
@@ -451,7 +451,7 @@ MATCH static void Scene_RunTitleIntro(void) {
             timer = &g_ScenarioState.timer;
             if (--*timer == 0u) {
                 g_ScenarioState.sub_step = (g_ScenarioState.sub_step + 1u);
-                *timer                   = 0x20u;
+                *timer                   = 32u;
             }
             break;
         }
@@ -466,7 +466,7 @@ MATCH static void Scene_RunTitleIntro(void) {
                 break;
             }
             Scene_RestorePalette();
-            *timer                   = 0x1Eu;
+            *timer                   = 30u;
             g_ScenarioState.sub_step = (g_ScenarioState.sub_step + 1u);
             break;
         }
@@ -555,7 +555,7 @@ MATCH static void Scene_RunMineDiscovery(void) {
 
         case 3:
             if (g_GameRequest != GAME_REQUEST_MESSAGE && g_ScriptVars[0] == 4u) {
-                g_ScenarioState.timer    = 0x130u;
+                g_ScenarioState.timer    = 304u;
                 g_ScenarioState.sub_step = (g_ScenarioState.sub_step + 1u);
             }
             break;
@@ -626,7 +626,7 @@ MATCH static void Scene_RunMineDiscovery(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = g_AreaCameraAngle.vz;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x20u;
             }
-            g_ScenarioState.timer    = 0x200u;
+            g_ScenarioState.timer    = 512u;
             g_ScenarioState.sub_step = (g_ScenarioState.sub_step + 1u);
             break;
 
@@ -639,7 +639,7 @@ MATCH static void Scene_RunMineDiscovery(void) {
                 break;
             }
 
-            g_AreaCameraOffsetZ = ((*timer * 0xDu) >> 2);
+            g_AreaCameraOffsetZ = ((*timer * 13u) >> 2);
             (*timer)--;
             return;
         }
@@ -667,7 +667,7 @@ MATCH static void Scene_RunMineDiscovery(void) {
             UI_TextDraw(70, 100, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                         MEM_PTR(u8, SCENA16_VRAM_BASE + g_TextArenaOffsets[4]));
             if (WINDOW_EFFECT_IDLE()) {
-                g_ScenarioState.timer    = 0x7Fu;
+                g_ScenarioState.timer    = 127u;
                 g_ScenarioState.sub_step = (g_ScenarioState.sub_step + 1u);
             }
             break;

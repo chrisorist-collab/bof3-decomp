@@ -3,9 +3,9 @@
 /* D_801D4C04 */
 u8  g_FairyListOptionTypes[12] ALIGNED(4) = {0x00, 0x02, 0xFF, 0xFF, 0xFF, 0x01, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00};
 /* D_801D4C10 */
-u16 g_FairyOptionMessages[4] ALIGNED(4)   = {0x0049, 0x004D, 0x0045, 0x0000};
+u16 g_FairyOptionMessages[FAIRY_OPTION_MENU_COUNT] ALIGNED(4)          = {0x0049, 0x004D, 0x0045, 0x0000};
 /* D_801D4C18 */
-u8  g_FairyOptionLines[4][2] ALIGNED(4)   = {
+FairyOptionLine g_FairyOptionLines[FAIRY_OPTION_MENU_COUNT] ALIGNED(4) = {
     {0x02, 0xFF},
     {0x03, 0xFF},
     {0x03, 0x03},

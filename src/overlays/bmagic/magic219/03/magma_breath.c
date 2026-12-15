@@ -1,9 +1,7 @@
 /* magic219: one source file; the bytes show no boundary inside this image. */
 #include "magic219_03.h"
 
-typedef struct BMagicMagmaBreathStepHandlers {
-    Callback steps[4];
-} BMagicMagmaBreathStepHandlers;
+typedef StepHandlers4 BMagicMagmaBreathStepHandlers;
 
 static const BMagicMagmaBreathStepHandlers s_BMagicMagmaBreathStepHandlers;
 static u8                                  s_BMagicMagmaBreathDelays[24];

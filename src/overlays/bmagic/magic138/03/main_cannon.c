@@ -1,9 +1,7 @@
 /* magic138: one source file; the bytes show no boundary inside this image. */
 #include "magic138_03.h"
 
-typedef struct BMagicMainCannonStepHandlers {
-    Callback steps[3];
-} BMagicMainCannonStepHandlers;
+typedef StepHandlers3 BMagicMainCannonStepHandlers;
 
 static const BMagicMainCannonStepHandlers s_BMagicMainCannonShellStepHandlers;
 static const BMagicMainCannonStepHandlers s_BMagicMainCannonBlastStepHandlers;

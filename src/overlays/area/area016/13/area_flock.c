@@ -40,5 +40,6 @@ MATCH void Area_InitMapMarker(void){AREA_START_MAP_POINT_ACTOR(g_AreaMapPoints)}
 
 /* func_801F4768 */
 MATCH static void Area_UpdateMapCloud(void) {
-    AREA_WORLDMAP_UPDATE_CLOUDS_BODY(g_AreaCloudShadowU, g_AreaCloudShadowV, g_AreaCloudShadowSteps)
+    AREA_WORLDMAP_UPDATE_CLOUDS_BODY(g_WorldMapCloudTexture.u_origin, g_WorldMapCloudTexture.v_origin,
+                                     g_WorldMapCloudTexture.cell_size)
 }

@@ -263,7 +263,7 @@ MATCH void Area_BlackShipPanelOpen(void) {
     SELF(Actor)->timer++;
     if (SELF(Actor)->vars[3] != 0) {
         step     = SELF(Actor)->timer;
-        sample_w = step * 0x19;
+        sample_w = step * 25;
         x        = D_801F6210 + ((0xC8 - sample_w) / 2);
         sample_h = step * 6;
         y        = D_801F6212 + ((0x30 - sample_h) >> 1);
@@ -318,7 +318,7 @@ MATCH void Area_BlackShipPanelClose(void) {
 
     if (SELF(Actor)->vars[3] != 0) {
         step     = SELF(Actor)->timer;
-        sample_w = step * 0x19;
+        sample_w = step * 25;
         x        = D_801F6210 + ((0xC8 - sample_w) / 2);
         sample_h = step * 6;
         y        = D_801F6212 + ((0x30 - sample_h) >> 1);

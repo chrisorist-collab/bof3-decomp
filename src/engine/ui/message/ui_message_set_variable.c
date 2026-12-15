@@ -7,11 +7,11 @@
 MATCH void UI_MessageSetVariable(u8 slot, u8 length, const u8* text) {
     u8 i;
 
-    if (length >= 0x20) {
-        length = 0x1F;
+    if (length >= TEXT_VARIABLE_LENGTH) {
+        length = TEXT_VARIABLE_MAX_LENGTH;
     }
     for (i = 0; i < length; i++) {
         g_TextVariables[slot][i] = text[i];
     }
-    g_TextVariables[slot][i] = 0;
+    g_TextVariables[slot][i] = STRING_END;
 }

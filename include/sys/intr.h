@@ -4,16 +4,6 @@
 #include "types.h"
 #include "common/callback.h"
 
-/* The interrupt-callback pair SetPatchPad enqueues (SLUS_004.22 and LOGO.EXE): two callback slots and the trailing word it clears. */
-typedef Callback InterruptCallbacks[2];
-
-typedef struct InterruptHooks {
-    InterruptCallbacks callbacks;
-    s32                pad; /* cleared when SetPatchPad queues the pair, never read by game code */
-} InterruptHooks;
-
-ASSERT_PSX_SIZE(InterruptHooks, 0x0C);
-
 /* The libetc interrupt dispatch table behind D_80185690. */
 typedef struct IntrDispatch {
     u32 reserved_00;

@@ -305,7 +305,7 @@ MATCH void Menu_ConfigChooseButtons(void) {
         WinDrawCueText(28, 19, (g_SaveData.auto_run == 0) ? 0xC5 : 0xCA);
     }
     Menu_DrawButtonConfigWindow(0xA8, 0x62);
-    UI_CursorDraw(0xB0, (((s8)g_MenuSelectRow - 8) * 0x12 + 0x6A) & 0xFFFE, 0);
+    UI_CursorDraw(176, (((s8)g_MenuSelectRow - 8) * 0x12 + 0x6A) & 0xFFFE, 0);
     buttons = g_PadStates[0].pressed & (PADRup | PADRdown | PADRleft | PADRright | PADL1 | PADR1);
     pressed = (u16)buttons;
     if (pressed != 0) {

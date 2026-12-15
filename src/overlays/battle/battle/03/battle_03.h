@@ -19,6 +19,7 @@
 /* The queued battle panel slots, and the size a drawn panel gets: its panel
  * width g_Battle.panel_widths plus this margin, or this margin alone for an empty panel. */
 #define BATTLE_PANEL_SLOT_COUNT         5
+#define BATTLE_PANEL_OFFSET_COUNT       14
 #define BATTLE_PANEL_SIZE               0x10
 #define BATTLE_COMMAND_BUTTON_COUNT     6
 #define BATTLE_COMMAND_LABEL_COUNT      7
@@ -171,7 +172,7 @@ ASSERT_PSX_SIZE(BattlePanelTaskStepHandlers, 0x0C);
 
 /* Overlay data and routines the sources use; names are the retail addresses. */
 /* D_800B499C (defined in emi/battle/battle/15) */
-extern u16*            g_BattleDragonArchives[26][2];
+extern u16*            g_BattleDragonArchives[DRAGON_ARCHIVE_FORM_COUNT][DRAGON_ARCHIVE_FACING_COUNT];
 /* D_800B65F8 */
 extern BattleSelection g_BattleSelections[];
 /* D_80143F00 */
@@ -310,7 +311,7 @@ extern u16                             g_BattleWindowSizes[BATTLE_WINDOW_SIZE_WO
 /* D_801EAE52 */
 extern u16                             g_BattleWindowHeights[BATTLE_WINDOW_SIZE_WORDS - 1];
 /* D_801EAE94 */
-extern u8                              s_BattlePanelOffsets[][2];
+extern Vec2U8                          s_BattlePanelOffsets[BATTLE_PANEL_OFFSET_COUNT];
 extern s8                              D_801EAEA4[]; /* panel x offsets: [0] for types 0 and 3, [2] otherwise */
 /* D_801EAEB0 */
 extern volatile u32                    g_BattleCommandLabels[BATTLE_COMMAND_LABEL_COUNT * 2]; /* command captions */

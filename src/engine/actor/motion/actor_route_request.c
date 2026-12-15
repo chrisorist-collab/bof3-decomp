@@ -52,13 +52,13 @@ MATCH void* Actor_FindExamineRecord(void) {
                 if (COORD_FRAC(work->pos.x) == 0)
                     limit = (COORD_FRAC(work->pos.y) != 0);
             } else {
-                delta  = g_FacingCellSteps[work->direction][0];
+                delta  = g_FacingCellSteps[work->direction].x;
                 origin = COORD_INT(work->pos.x);
                 if (delta == 1)
                     x = origin + 2;
                 else
                     x = origin + delta;
-                delta  = g_FacingCellSteps[work->direction][1];
+                delta  = g_FacingCellSteps[work->direction].y;
                 origin = COORD_INT(work->pos.y);
                 if (delta == 1)
                     y = origin + 2;

@@ -2,9 +2,7 @@
 #include "hooks/viewport.h"
 #include "magic161_03.h"
 
-typedef struct BMagicTimedBlowCopyStepHandlers {
-    Callback steps[5];
-} BMagicTimedBlowCopyStepHandlers;
+typedef StepHandlers5 BMagicTimedBlowCopyStepHandlers;
 
 static const BMagicTimedBlowCopyStepHandlers s_BMagicTimedBlowCopyStepHandlers;
 

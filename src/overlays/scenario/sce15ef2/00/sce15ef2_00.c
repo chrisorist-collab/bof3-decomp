@@ -24,7 +24,7 @@ MATCH void Scene_Scenario15GlowStart(void) {
     Actor* step;
 
     work        = SELF(Actor);
-    work->timer = 0x10;
+    work->timer = 16;
     step        = SELF(Actor);
     work->vel.x = 0;
     step->header.mode++;
@@ -166,7 +166,7 @@ MATCH void Scene_Scenario15RedGradientStart(void) {
     Actor* work;
 
     work        = SELF(Actor);
-    work->timer = 0x10;
+    work->timer = 16;
     work        = SELF(Actor);
     work->header.mode++;
 }

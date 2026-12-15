@@ -468,9 +468,9 @@ MATCH void BMagic_ChargeImageStrike(void) {
         task->scale.x = 0x8000;
         task->scale.y = 0x18000;
         if (task->param.timer != 0) {
-            task->tint.rgb.r              = -((task->param.timer * 0x10) + 0x30);
-            SELF(PartyMember)->tint.rgb.g = -((SELF(PartyMember)->param.timer * 0x10) + 0x40);
-            SELF(PartyMember)->tint.rgb.b = -((SELF(PartyMember)->param.timer * 0x10) + 0x40);
+            task->tint.rgb.r              = -((task->param.timer * 16) + 0x30);
+            SELF(PartyMember)->tint.rgb.g = -((SELF(PartyMember)->param.timer * 16) + 0x40);
+            SELF(PartyMember)->tint.rgb.b = -((SELF(PartyMember)->param.timer * 16) + 0x40);
         } else {
             SELF(PartyMember)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
             SELF(PartyMember)->tint.rgb.flags = 1;

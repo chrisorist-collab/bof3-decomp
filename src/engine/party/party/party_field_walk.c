@@ -140,8 +140,8 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
     if (COORD_FRAC(SELF(Actor)->pos.x) != 0 && COORD_FRAC(SELF(Actor)->pos.y) != 0) {
         return 1;
     }
-    x     = COORD_INT(SELF(Actor)->pos.x) + (s8)g_FacingCellSteps[WDIR][0];
-    y_arg = y = COORD_INT(SELF(Actor)->pos.y) + (s8)g_FacingCellSteps[WDIR][1];
+    x     = COORD_INT(SELF(Actor)->pos.x) + (s8)g_FacingCellSteps[WDIR].x;
+    y_arg = y = COORD_INT(SELF(Actor)->pos.y) + (s8)g_FacingCellSteps[WDIR].y;
     Area_CheckWalkCells(x, y_arg);
 
     if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
@@ -584,32 +584,32 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
     if (COORD_FRAC(SELF(Actor)->pos.x) == 0 && COORD_FRAC(SELF(Actor)->pos.y) == 0) {
         return 1;
     }
-    switch (g_FacingCellSteps[SELF(Actor)->direction][0]) {
+    switch (g_FacingCellSteps[SELF(Actor)->direction].x) {
         case 1:
             dx = 2;
             break;
         default:
-            dx = g_FacingCellSteps[SELF(Actor)->direction][0];
+            dx = g_FacingCellSteps[SELF(Actor)->direction].x;
             break;
     }
-    switch (g_FacingCellSteps[SELF(Actor)->direction][1]) {
+    switch (g_FacingCellSteps[SELF(Actor)->direction].y) {
         case 1:
             dy = 2;
             break;
         default:
-            dy = g_FacingCellSteps[SELF(Actor)->direction][1];
+            dy = g_FacingCellSteps[SELF(Actor)->direction].y;
             break;
     }
     ahead_x = (u16)COORD_INT(SELF(Actor)->pos.x) + dx;
     ahead_y = (u16)COORD_INT(SELF(Actor)->pos.y) + dy;
     cell_x  = COORD_INT(SELF(Actor)->pos.x);
-    if (g_FacingCellSteps[SELF(Actor)->direction][0] != 1) {
+    if (g_FacingCellSteps[SELF(Actor)->direction].x != 1) {
         near_x = cell_x;
     } else {
         near_x = cell_x + 1;
     }
     cell_y = COORD_INT(SELF(Actor)->pos.y);
-    if (g_FacingCellSteps[SELF(Actor)->direction][1] != 1) {
+    if (g_FacingCellSteps[SELF(Actor)->direction].y != 1) {
         near_y = cell_y;
     } else {
         near_y = cell_y + 1;

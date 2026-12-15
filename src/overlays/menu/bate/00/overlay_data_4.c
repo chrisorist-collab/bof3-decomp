@@ -1,13 +1,13 @@
 #include "bate_00.h"
 
 /* D_801D8F18 */
-s32 g_MenuFormationArrowTurned[3][2] ALIGNED(4) = {
+Offset2 g_MenuFormationArrowTurned[FORMATION_ARROW_VERTEX_COUNT] ALIGNED(4) = {
     {0, 0},
     {0, 0},
     {0, 0}
 };
 /* D_801D8F30 */
-s32 g_MenuFormationSpots[3][2] ALIGNED(4) = {
+Offset2 g_MenuFormationSpots[PARTY_SLOT_COUNT] ALIGNED(4) = {
     {0, 0},
     {0, 0},
     {0, 0}

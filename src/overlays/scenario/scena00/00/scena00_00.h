@@ -19,6 +19,16 @@ FAKE_ALIAS_DECL(u8 D_80146866);
 #define SCENE_EFFECT_SLOT_COUNT   30
 #define SCENE_EFFECT_CELL_COUNT   12
 #define SCENE_EFFECT_WEIGHT_COUNT 3
+#define SCENE_CAGE_PAD_COUNT      16
+
+/* Active flag and resulting actor facing for one d-pad bitmask during the cage scene. */
+typedef struct SceneCagePadDir {
+    u8 active;
+    u8 direction;
+} SceneCagePadDir;
+
+ASSERT_OFFSET(SceneCagePadDir, direction, 0x01);
+ASSERT_SIZE(SceneCagePadDir, 0x02);
 
 /* Field-space endpoints passed by value to Scene_DrawLine. */
 typedef struct SceneLinePoint {
@@ -81,19 +91,6 @@ DECOMP_STATIC_ASSERT(SceneEffect_color_parity,
                      DECOMP_OFFSETOF(SceneEffect, color) == DECOMP_OFFSETOF(Actor, tint.rgb.r));
 DECOMP_STATIC_ASSERT(SceneEffect_angle_parity, DECOMP_OFFSETOF(SceneEffect, angle) == DECOMP_OFFSETOF(Actor, angle));
 
-/* The payload prologue at 0x801F6C00: the type-0 EMI loader compares the
- * first word with the archive TOC's cached first word
- * (@source: wiki:formats/emi); the second word holds the line colour:
- * Scene_TraceLinesDraw reads its first three bytes (D_801F6C04..D_801F6C06). */
-typedef struct Scene00OverlayHeader {
-    OverlayHeader overlay;
-    u32           unk_04; /* 0x04; the first three bytes are the line colour (D_801F6C04) */
-} Scene00OverlayHeader;
-
-ASSERT_OFFSET(Scene00OverlayHeader, overlay, 0x00);
-ASSERT_OFFSET(Scene00OverlayHeader, unk_04, 0x04);
-ASSERT_SIZE(Scene00OverlayHeader, 8);
-
 /* The scenario line colour, copied from D_801F6C04 and passed to Scene_DrawLine by value. */
 
 /* The twelve s32 cells of one effect slot. */
@@ -144,7 +141,7 @@ extern u8                g_SceneQuakeOffsets[];
 /* D_801FCA5C */
 extern u8                g_SceneWhelpRoomSteps[];
 /* D_801FCA64 */
-extern u8                g_SceneCagePadPairs[16][2];
+extern SceneCagePadDir   g_SceneCagePadPairs[SCENE_CAGE_PAD_COUNT];
 /* D_801FCA90 */
 extern SceneSampleEffect g_SceneEffect;
 

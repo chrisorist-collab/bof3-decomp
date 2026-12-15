@@ -351,8 +351,8 @@ MATCH static void Battle_GeneListIconRun(void) {
         return;
     }
     work                 = SELF(PartyMember);
-    work->screen_x.value = g_UIPanelTasks[18].pos.vx + (work->timer * 0x16 + 0x44);
-    work->screen_y.value = g_UIPanelTasks[18].pos.vy + (work->arg.count * 0x20 + 0x22);
+    work->screen_x.value = g_UIPanelTasks[18].pos.vx + (work->timer * 22 + 0x44);
+    work->screen_y.value = g_UIPanelTasks[18].pos.vy + (work->arg.count * 32 + 0x22);
     entries              = g_BattleTargetRows;
     entry                = &entries[g_UIPanelTasks[18].u.battle.row_base + work->arg.count];
     slot                 = (&entry->slot_00)[work->timer];

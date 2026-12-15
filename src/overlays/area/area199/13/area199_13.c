@@ -240,13 +240,13 @@ MATCH static void Area_DrawRisingGlow(void) {
         SELF(Actor)->timer++;
     }
 
-    if (SELF(Actor)->timer < 0x15) {
+    if (SELF(Actor)->timer < 21) {
         radius = 0x20;
     } else {
         radius = (SELF(Actor)->timer - 0x14) * 20 + 0x20;
     }
     radius = MIN(0x1F4, radius);
-    if (SELF(Actor)->timer >= 0x15) {
+    if (SELF(Actor)->timer >= 21) {
         size = (SELF(Actor)->timer - 0x14) * 12 + 0x80;
     } else {
         size = 0x80;

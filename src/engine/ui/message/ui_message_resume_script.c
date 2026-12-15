@@ -4,6 +4,6 @@
 /* func_80151820 */
 MATCH void UI_MessageResumeScript(void) {
     if (g_UIPanelTasks[0].state == 2) {
-        g_UIMessageState.state = 0;
+        g_UIMessageState.state = MESSAGE_STATE_RUN_SCRIPT;
     }
 }

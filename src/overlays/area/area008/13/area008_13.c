@@ -431,7 +431,7 @@ MATCH static void Area_TimerDrawTime(void) {
     buf     = (char*)g_UITextFormatBuffer;
     TEXT_Format(buf, WORLD00_AREA008_D_801F2C04, scratch->tint.delta.g, (scratch->tint.delta.r * 100) / 30);
 
-    UI_TextDrawASCII(0x86, 0x3B, UI_TEXT_NORMAL, buf);
+    UI_TextDrawASCII(134, 59, UI_TEXT_NORMAL, buf);
 
     buf[0] = STRING_PERIOD;
     buf[1] = STRING_END;
@@ -451,7 +451,7 @@ MATCH static void Area_TimerDrawCount(void) {
     count = g_ScriptVars[3];
     fmt   = WORLD00_AREA008_D_801F2C10;
     TEXT_Format(buffer, fmt, count);
-    UI_TextDrawASCII(0xD1, 0xA3, UI_TEXT_NORMAL, buffer);
+    UI_TextDrawASCII(209, 163, UI_TEXT_NORMAL, buffer);
 }
 
 /* Shared code, placed here for link order. */

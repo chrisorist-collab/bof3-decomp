@@ -426,7 +426,7 @@ MATCH static void Area_AngelTowerSpinTrailsOut(void) {
 
     Area_AngelTowerSpinDrawImage();
     SELF(Actor)->timer++;
-    if (SELF(Actor)->timer >= 0x10) {
+    if (SELF(Actor)->timer >= 16) {
         g_ScriptVars[0]++;
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;
@@ -705,7 +705,7 @@ MATCH void Area_AngelTowerSkyWarm(void) {
     inc_cell = SELF(Actor);
     inc_cell->timer++;
     gate_cell = SELF(Actor);
-    if (gate_cell->timer >= 0x5B) {
+    if (gate_cell->timer >= 91) {
         gate_cell->timer = 0;
         reset_cell       = SELF(Actor);
         reset_cell->header.step++;
@@ -731,7 +731,7 @@ MATCH void func_801F4C90(void) {
     D_8014933A = 0;
     Area_DrawGradient((s32)color);
     SELF(Actor)->timer++;
-    if (SELF(Actor)->timer >= 0x79) {
+    if (SELF(Actor)->timer >= 121) {
         D_8014933A = 1;
         SELF(Actor)->header.step++;
     }
@@ -776,7 +776,7 @@ MATCH void Area_AngelTowerSkyDim(void) {
     inc_cell                     = SELF(Actor);
     inc_cell->timer++;
     gate_cell = SELF(Actor);
-    if (gate_cell->timer >= 0x5B) {
+    if (gate_cell->timer >= 91) {
         gate_cell->timer = 0;
         reset_cell       = SELF(Actor);
         reset_cell->header.step++;

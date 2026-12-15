@@ -10,15 +10,11 @@
 
 /* BattleAbilityPanel and BattleChoicePanel live in include/menu/panel.h. */
 
-typedef struct BattleEffectStepHandlers {
-    Callback steps[3];
-} BattleEffectStepHandlers;
+typedef StepHandlers3 BattleEffectStepHandlers;
 
 ASSERT_PSX_SIZE(BattleEffectStepHandlers, 0x0C);
 
-typedef struct BattleSelectionEffectModeHandlers {
-    Callback modes[4];
-} BattleSelectionEffectModeHandlers;
+typedef ModeHandlers4 BattleSelectionEffectModeHandlers;
 
 ASSERT_PSX_SIZE(BattleSelectionEffectModeHandlers, 0x10);
 
@@ -28,15 +24,11 @@ typedef struct BattleChoicePanelModeHandlers {
 
 ASSERT_PSX_SIZE(BattleChoicePanelModeHandlers, 0x14);
 
-typedef struct BattleChoicePanelStepHandlers {
-    Callback steps[3];
-} BattleChoicePanelStepHandlers;
+typedef StepHandlers3 BattleChoicePanelStepHandlers;
 
 ASSERT_PSX_SIZE(BattleChoicePanelStepHandlers, 0x0C);
 
-typedef struct BattleGeneListStepHandlers {
-    Callback steps[5];
-} BattleGeneListStepHandlers;
+typedef StepHandlers5 BattleGeneListStepHandlers;
 
 ASSERT_PSX_SIZE(BattleGeneListStepHandlers, 0x14);
 
@@ -113,14 +105,6 @@ typedef enum BattleSelectionFlags {
     BATTLE_SELECTION_ACTIVE = 1 << 7,
 } BattleSelectionFlags;
 
-/* Record behind the g_Battle.action cell; +0x02 is the action id. */
-typedef struct BattleSelectionAction {
-    Callback handler;
-    u32      unk_04;
-} BattleSelectionAction;
-
-ASSERT_PSX_SIZE(BattleSelectionAction, 0x8);
-
 /* Player flag record of the selection table: stride 0x140, flag word at the
  * record's +0x128 (the table's base symbol D_80145FB8). */
 typedef volatile struct BattleSelectionPlayer {
@@ -149,11 +133,52 @@ ASSERT_SIZE(BattleStatDisplayTemplate, 0x18);
  * (u32); 0x9F..0xA3 is the element-slot byte run Battle_SumElementDamage reads. */
 /* BattlePlayerDamageStatus lives in include/game/state.h. */
 
+/* Corners where enemy status panels anchor, indexed by g_Battle.scroll_dir. */
+typedef enum BattleScrollCorner {
+    BATTLE_SCROLL_TOP_RIGHT    = 0,
+    BATTLE_SCROLL_TOP_LEFT     = 1,
+    BATTLE_SCROLL_BOTTOM_LEFT  = 2,
+    BATTLE_SCROLL_BOTTOM_RIGHT = 3,
+    BATTLE_SCROLL_DIR_COUNT    = 4,
+} BattleScrollCorner;
+
+/* Steps of the Dragon Gene menu state machine (g_BattleGeneStepHandlers). */
+typedef enum BattleGeneStep {
+    BATTLE_GENE_STEP_LOAD       = 0,
+    BATTLE_GENE_STEP_OPEN_MENU  = 1,
+    BATTLE_GENE_STEP_CHOICE     = 2,
+    BATTLE_GENE_STEP_LEFT_LIST  = 3,
+    BATTLE_GENE_STEP_GRID       = 4,
+    BATTLE_GENE_STEP_RIGHT_LIST = 5,
+    BATTLE_GENE_STEP_EDIT       = 6,
+    BATTLE_GENE_STEP_COUNT      = 7,
+} BattleGeneStep;
+
+/* Sub-modes of each Dragon Gene menu step. */
+enum {
+    BATTLE_GENE_LOAD_MODE_COUNT       = 2,
+    BATTLE_GENE_CHOICE_MODE_COUNT     = 5,
+    BATTLE_GENE_LEFT_LIST_MODE_COUNT  = 7,
+    BATTLE_GENE_GRID_MODE_COUNT       = 5,
+    BATTLE_GENE_RIGHT_LIST_MODE_COUNT = 7,
+    BATTLE_GENE_EDIT_MODE_COUNT       = 7,
+};
+
+#define BATTLE_DRAGON_BREATH_GROUP_COUNT 7
+#define BATTLE_GENE_LIST_SCROLL_COUNT    12
+
 typedef struct BattleLocalOffsets {
-    s16 values[4][2];
+    Pos2 values[BATTLE_SCROLL_DIR_COUNT];
 } BattleLocalOffsets;
 
 ASSERT_SIZE(BattleLocalOffsets, 0x10);
+
+typedef struct BattleGeneSlotState {
+    u8 state;  /* 0x00 */
+    u8 pad_01; /* 0x01 */
+} BattleGeneSlotState;
+
+ASSERT_SIZE(BattleGeneSlotState, 0x02);
 
 /* Declarations and record types this target owns; the units below carried
  * the same text in their own file-local copies.
@@ -377,27 +402,27 @@ extern s16                           g_BattleHolyHitRates[8];
 /* D_800B497C */
 extern s16                           g_BattleHealRates[8];
 extern s16                           g_BattleDamageVariance[8];
-extern u16*                          g_BattleDragonArchives[26][2];
-extern u16                           g_BattleDragonArchiveRowsA[6][20];
-extern u16                           g_BattleDragonArchiveSoloA[2];
-extern u16                           g_BattleDragonArchiveRowB[20];
-extern u16                           g_BattleDragonArchiveSoloB[2];
-extern u16                           g_BattleDragonArchiveRowsC[6][20];
+extern u16*                          g_BattleDragonArchives[DRAGON_ARCHIVE_FORM_COUNT][DRAGON_ARCHIVE_FACING_COUNT];
+extern u16                           g_BattleDragonArchiveRowsA[DRAGON_ARCHIVE_GROUP_COUNT][DRAGON_ARCHIVE_SLOT_COUNT];
+extern u16                           g_BattleDragonArchiveSoloA[DRAGON_ARCHIVE_SOLO_COUNT];
+extern u16                           g_BattleDragonArchiveRowB[DRAGON_ARCHIVE_SLOT_COUNT];
+extern u16                           g_BattleDragonArchiveSoloB[DRAGON_ARCHIVE_SOLO_COUNT];
+extern u16                           g_BattleDragonArchiveRowsC[DRAGON_ARCHIVE_GROUP_COUNT][DRAGON_ARCHIVE_SLOT_COUNT];
 extern u8                            g_DragonFormMessageIds[DRAGON_FORM_MESSAGE_COUNT];
 /* D_800B4CAC */
-extern Callback                      g_BattleGeneStepHandlers[7];
+extern Callback                      g_BattleGeneStepHandlers[BATTLE_GENE_STEP_COUNT];
 /* D_800B4CC8 */
-extern Callback                      g_BattleGeneLoadModeHandlers[2];
+extern Callback                      g_BattleGeneLoadModeHandlers[BATTLE_GENE_LOAD_MODE_COUNT];
 /* D_800B4CD0 */
-extern Callback                      g_BattleGeneChoiceModeHandlers[5];
+extern Callback                      g_BattleGeneChoiceModeHandlers[BATTLE_GENE_CHOICE_MODE_COUNT];
 /* D_800B4CE4 */
-extern Callback                      g_BattleGeneLeftListModeHandlers[7];
+extern Callback                      g_BattleGeneLeftListModeHandlers[BATTLE_GENE_LEFT_LIST_MODE_COUNT];
 /* D_800B4D00 */
-extern Callback                      g_BattleGeneGridModeHandlers[5];
+extern Callback                      g_BattleGeneGridModeHandlers[BATTLE_GENE_GRID_MODE_COUNT];
 /* D_800B4D14 */
-extern Callback                      g_BattleGeneRightListModeHandlers[7];
+extern Callback                      g_BattleGeneRightListModeHandlers[BATTLE_GENE_RIGHT_LIST_MODE_COUNT];
 /* D_800B4D30 */
-extern Callback                      g_BattleGeneStep6ModeHandlers[7];
+extern Callback                      g_BattleGeneStep6ModeHandlers[BATTLE_GENE_EDIT_MODE_COUNT];
 /* D_800B4D7C */
 extern u8                            g_GeneAffinityRows[GENE_ID_COUNT][GENE_AFFINITY_COUNT];
 /* D_800B4E78 */
@@ -408,10 +433,10 @@ extern DragonFormStats               g_DragonFormStats[DRAGON_FORM_STATS_COUNT];
 /* D_800B5008 */
 extern u8                            g_BattleFormAbilityIds[DRAGON_FORM_STATS_COUNT][DRAGON_FORM_ABILITY_SLOTS];
 /* D_800B51E8 */
-extern u16                           g_BattleEnemyPanelOrigins[4][2];
+extern ScreenOrigin                  g_BattleEnemyPanelOrigins[BATTLE_SCROLL_DIR_COUNT];
 
 /* D_800B70AC */
-extern u8          g_BattleGeneListScrollItems[12];
+extern u8          g_BattleGeneListScrollItems[BATTLE_GENE_LIST_SCROLL_COUNT];
 extern PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
 /* D_800B50B0 */
 extern Callback    g_BattleJumpAttackModeHandlers[7];
@@ -450,7 +475,7 @@ extern u8                 g_BattlePlayerAltStepRules[12];
 /* D_800B6C74 */
 extern u8                 g_BattleDragonAltStepRules[28];
 /* D_800B6C90 */
-extern BattleLocalOffsets g_BattleDragonBreathOffsets[7];
+extern BattleLocalOffsets g_BattleDragonBreathOffsets[BATTLE_DRAGON_BREATH_GROUP_COUNT];
 /* D_800B6D00 */
 extern u8                 g_BattleDragonBreathGroups[28];
 /* D_800B6D1C */
@@ -522,7 +547,7 @@ extern s8                     g_BattleGeneAffinity[GENE_AFFINITY_COUNT];
 /* D_800B7070 */
 extern u8                     g_BattleGeneGrid[][6]; /* Flag bytes read back by the panel: one u8 per table entry. */
 /* D_800B7088 */
-extern u8                     g_BattleGeneSlotStates[18][2]; /* Flag bytes cleared at a two-byte stride. */
+extern BattleGeneSlotState    g_BattleGeneSlotStates[GENE_ID_COUNT]; /* Flag bytes cleared at a two-byte stride. */
 /* D_800B70B8 */
 extern u8                     g_BattleCommandGridScrollItems[12];
 /* Playable-character records are byte-addressed; each typed record is 0xA4 bytes. */

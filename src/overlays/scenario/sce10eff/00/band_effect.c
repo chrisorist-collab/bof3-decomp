@@ -21,9 +21,7 @@ static void Scene_EffectEnd(void);
 static void Scene_UpdateEffectState(void);
 static void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask);
 
-typedef struct SceneBandEffectStepHandlers {
-    Callback steps[3];
-} SceneBandEffectStepHandlers;
+typedef StepHandlers3 SceneBandEffectStepHandlers;
 
 /* The overlay's three entry points. @source: read:Scene_UpdateEffect@0x801D0C10 */
 static SceneBandEffectStepHandlers D_801D0C04 = {

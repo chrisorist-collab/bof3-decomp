@@ -274,7 +274,7 @@ MATCH static void Area_StartTimer(void) {
         SYS_SetFlag(g_SaveData.scene_event_flags, 11U);
         g_SaveData.scene_event.mode  = 7;
         g_SaveData.scene_event.step  = 0xA;
-        g_SaveData.scene_event_timer = 0x384;
+        g_SaveData.scene_event_timer = 900;
         g_Game.flags |= 0x20;
     }
 }

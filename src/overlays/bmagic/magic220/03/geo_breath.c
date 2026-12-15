@@ -99,7 +99,7 @@ MATCH static void BMagic_GeoBreathChildSwirl(void) {
     u8 count;
 
     Script_AnimStepOnce();
-    SELF(PartyMember)->param.timer += 0xC;
+    SELF(PartyMember)->param.timer += 12;
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {

@@ -1,9 +1,7 @@
 /* magic009: one source file; the bytes show no boundary inside this image. */
 #include "magic009_03.h"
 
-typedef struct BMagicChlorineCopyStepHandlers {
-    Callback steps[4];
-} BMagicChlorineCopyStepHandlers;
+typedef StepHandlers4 BMagicChlorineCopyStepHandlers;
 
 static const BMagicChlorineCopyStepHandlers s_BMagicChlorineCopyStepHandlers;
 static Callback                             s_BMagicChlorineCloudStepHandlers[3];

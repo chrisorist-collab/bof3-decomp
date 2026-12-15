@@ -76,7 +76,7 @@ MATCH void Scene_SparkleWait(void) {
     Scene_StepRippleOrb();
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);
     if (g_ScriptVars[0] == 0xB) {
-        SELF(Actor)->frame_cells = 0x20;
+        SELF(Actor)->frame_cells = 32;
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -96,7 +96,7 @@ MATCH void Scene_SparkleShrink(void) {
     timer                    = SELF(Actor)->frame_cells - 1;
     SELF(Actor)->frame_cells = timer;
     if (timer == 0) {
-        SELF(Actor)->frame_cells = 0x40;
+        SELF(Actor)->frame_cells = 64;
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -146,7 +146,7 @@ MATCH void Scene_SmallSparkleWait(void) {
     Scene_StepRippleOrb();
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);
     if (g_ScriptVars[0] == 0xB) {
-        SELF(Actor)->frame_cells = 0x20;
+        SELF(Actor)->frame_cells = 32;
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -188,7 +188,7 @@ MATCH void Scene_StartRippleDisc(void) {
     work->screen_y = screen.vy;
     work->sort_key = 0x140;
     work->header.mode += 1;
-    work->frame_cells = 0x14;
+    work->frame_cells = 20;
     Scene_CaptureRippleVRAM((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y);
     Scene_DrawRippleDisc((s16)SELF(Actor)->screen_x, SELF(Actor)->screen_y, (s16)SELF(Actor)->sort_key);
 }
@@ -242,7 +242,7 @@ MATCH void Scene_SparkEmitterInit(void) {
 
     Scene_SparkPoolClear();
     work              = SELF(Actor);
-    work->frame_cells = 0x40;
+    work->frame_cells = 64;
     work->header.step = work->header.step + 1;
 }
 
@@ -1246,7 +1246,7 @@ MATCH void Scene_RunAdultAwakening(void) {
                 break;
             }
             SND_BGMStart(0x2B, BGM_CUE_LEVEL_DEFAULT, 0x40);
-            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.timer    = 60;
             g_ScenarioState.sub_step = 1;
             /* fallthrough */
         case 1:
@@ -1273,7 +1273,7 @@ MATCH void Scene_RunAdultAwakening(void) {
                 actor->pos.y.fixed  = TO_COORD(0x55);
                 actor->pos.z.fixed  = TO_COORD(Area_HeightSample(actor->pos.x.fixed, TO_COORD(0x55)));
             }
-            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.timer    = 60;
             g_ScenarioState.sub_step = 3;
             break;
         case 3:
@@ -1302,7 +1302,7 @@ MATCH void Scene_RunAdultAwakening(void) {
                 break;
             }
             g_AreaDrawFlags       = 0;
-            g_ScenarioState.timer = 0x40;
+            g_ScenarioState.timer = 64;
             /* FAKE: a writable table read keeps the slot load below the two stores, as retail has it. */
             SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
                                  g_SelectionSequences[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE], BGM_CUE_LEVEL_DEFAULT,
@@ -1340,7 +1340,7 @@ MATCH void Scene_RunAdultAwakening(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 9;
             break;
         case 9:
@@ -1393,7 +1393,7 @@ MATCH void Scene_EnterDaunaMine(void) {
             break;
         case 1:
             if (g_ScriptVars[3] == 0x12) {
-                g_ScenarioState.timer = 0x10;
+                g_ScenarioState.timer = 16;
                 *step                 = 2;
             }
             break;

@@ -67,7 +67,7 @@ MATCH void Scene_RunGenmelArrival(void) {
             }
             UI_ModeSet(UI_MODE_FADE_IN);
             g_AreaDrawFlags          = AREA_DRAW_ALL_FLAGS;
-            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.timer    = 60;
             g_ScenarioState.sub_step = 7;
             break;
         case 7:
@@ -92,7 +92,7 @@ MATCH void Scene_RunGenmelArrival(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x376;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x80;
             }
-            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.timer    = 60;
             g_ScenarioState.sub_step = 9;
             break;
         case 9:

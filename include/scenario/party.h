@@ -7,13 +7,14 @@
 #include "types.h"
 #include "match/match.h"
 
-#define PARTY_FLAGS             0x80144F59u
+#define PARTY_FLAGS                  0x80144F59u
 
-#define PARTY_FIELD_ORDER_BASE  0x80144F5Au
-#define PARTY_BATTLE_ORDER_BASE 0x80144F5Du
+#define PARTY_FIELD_ORDER_BASE       0x80144F5Au
+#define PARTY_BATTLE_ORDER_BASE      0x80144F5Du
 
-#define PARTY_SLOT_COUNT        3
-#define FORMATION_COUNT         10
+#define PARTY_SLOT_COUNT             3
+#define FORMATION_COUNT              10
+#define FORMATION_ARROW_VERTEX_COUNT 3
 
 /*
  * Party ordering, formation, standby, and zenny.
@@ -76,11 +77,11 @@ FAKE_ALIAS_DECL(u8 g_PartyOrders[PARTY_ORDER_COUNT][PARTY_SLOT_COUNT]);
 extern FormationLayout g_MenuFormations[FORMATION_COUNT];
 extern FormationOrder  g_MenuFormationOrder;
 /* D_801D8B9C (bate), D_801D9BC0 (shisu), D_801E5898 (shop), D_801EC9B4 (start/08) */
-extern s32             g_MenuFormationArrow[3][2];
+extern Offset2         g_MenuFormationArrow[FORMATION_ARROW_VERTEX_COUNT];
 /* D_801D8F18 (bate), D_801D9EF8 (shisu), D_801E6114 (shop), D_801ED6A8 (start/08) */
-extern s32             g_MenuFormationArrowTurned[3][2];
+extern Offset2         g_MenuFormationArrowTurned[FORMATION_ARROW_VERTEX_COUNT];
 /* D_801D8F30 (bate), D_801D9F10 (shisu), D_801E612C (shop), D_801ED6C0 (start/08) */
-extern s32             g_MenuFormationSpots[PARTY_SLOT_COUNT][2];
+extern Offset2         g_MenuFormationSpots[PARTY_SLOT_COUNT];
 extern SpriteRunPart   g_MenuFormationFrameLeft[11];
 extern SpriteRunPart   g_MenuFormationFrameMiddle[3];
 extern SpriteRunPart   g_MenuFormationFrameRight[7];

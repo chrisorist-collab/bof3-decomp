@@ -210,8 +210,8 @@ MATCH void Battle_DrawEntrances(void) {
     Battle_DrawDimOverlay();
     for (panel_index = 0; panel_index < 7; panel_index++) {
         Battle_DrawCommandLabel(panel_index);
-        UI_IconDrawCell(panel_index, s_BattlePanelOffsets[panel_index][0] + 0x88,
-                        s_BattlePanelOffsets[panel_index][1] + 0x58, BATTLE_PANEL_SIZE, BATTLE_PANEL_SIZE,
+        UI_IconDrawCell(panel_index, s_BattlePanelOffsets[panel_index].x + 136,
+                        s_BattlePanelOffsets[panel_index].y + 88, BATTLE_PANEL_SIZE, BATTLE_PANEL_SIZE,
                         GFX_COLOR_NEUTRAL);
     }
 }

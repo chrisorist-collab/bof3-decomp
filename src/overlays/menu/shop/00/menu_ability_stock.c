@@ -73,8 +73,8 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
         UI_SpriteDraw(task->pos.vx + (i + 11) * 8, task->pos.vy + 144, UI_SPRITE_LIST_COUNT_EDGE, UI_SPRITE_ALT_PAGE);
     }
     UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 144, UI_SPRITE_LIST_COUNT_RIGHT, UI_SPRITE_ALT_PAGE);
-    UI_ListDrawScrollbar(g_SaveData.ability_stock, task->v.rows.first, task->pos.vx + 0x90, task->pos.vy + 0x18, 9,
-                         0x80, 0x74);
+    UI_ListDrawScrollbar(g_SaveData.ability_stock, task->v.rows.first, task->pos.vx + 144, task->pos.vy + 24, 9, 0x80,
+                         0x74);
 }
 
 /* Draws the skill-ability list panel of one character. */

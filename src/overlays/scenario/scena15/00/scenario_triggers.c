@@ -47,7 +47,7 @@ MATCH void Scene_RunMyriaBattle(void) {
             if (g_ScriptVars[0] != 9) {
                 break;
             }
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 4;
             break;
         case 4:
@@ -73,7 +73,7 @@ MATCH void Scene_RunMyriaBattle(void) {
             if (g_SpawnedActors[g_SceneActorSlot].header.flags & 1) {
                 break;
             }
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 7;
             break;
         case 7:
@@ -156,7 +156,7 @@ MATCH void Scene_RunMyriaBattle(void) {
                 g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type         = 0xAB;
             }
-            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.timer    = 60;
             g_ScenarioState.sub_step = 0x11;
             break;
         case 17:
@@ -166,7 +166,7 @@ MATCH void Scene_RunMyriaBattle(void) {
             g_ScenePulseTimer = 0;
             Scene_TickCollapsePulse();
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
-            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.timer    = 60;
             g_ScenarioState.sub_step = 0x12;
             break;
         case 18:
@@ -178,7 +178,7 @@ MATCH void Scene_RunMyriaBattle(void) {
             break;
         case 19:
             if (g_ScriptVars[0] == 0) {
-                g_ScenarioState.timer    = 0x3C;
+                g_ScenarioState.timer    = 60;
                 g_ScenarioState.sub_step = 0x14;
             }
             Scene_TickCollapsePulse();
@@ -196,7 +196,7 @@ MATCH void Scene_RunMyriaBattle(void) {
             }
             g_AreaDrawFlags = 0;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
-            g_ScenarioState.timer    = 0x78;
+            g_ScenarioState.timer    = 120;
             g_ScenarioState.sub_step = 0x16;
             break;
         case 22:
@@ -266,7 +266,7 @@ MATCH void Scene_RunMyriaBattle(void) {
                 g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type         = 0xAE;
             }
-            g_ScenarioState.timer    = 0xC;
+            g_ScenarioState.timer    = 12;
             g_ScenarioState.sub_step = 0x1D;
             break;
         case 29:
@@ -458,7 +458,7 @@ MATCH void Scene_RunMyriaBattle(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            g_ScenarioState.timer    = 0x96;
+            g_ScenarioState.timer    = 150;
             g_ScenarioState.sub_step = 0x36;
             break;
         case 54:

@@ -3,9 +3,7 @@
 
 static void Effect_SetActiveActorMatrix(void);
 
-typedef struct BMagicLavaburstStepHandlers {
-    Callback steps[3];
-} BMagicLavaburstStepHandlers;
+typedef StepHandlers3 BMagicLavaburstStepHandlers;
 
 static const BMagicLavaburstStepHandlers s_BMagicLavaburstStepHandlers;
 

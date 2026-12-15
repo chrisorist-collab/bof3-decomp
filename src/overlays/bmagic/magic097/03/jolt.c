@@ -57,7 +57,7 @@ MATCH static void BMagic_JoltBoltRise(void) {
 
     SELF(PartyMember)->param.timer += 1;
     SELF(PartyMember)->timer += 4;
-    if (SELF(PartyMember)->timer == 0x10) {
+    if (SELF(PartyMember)->timer == 16) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
             battler = &g_BattleEnemyBattlers[SELF(PartyMember)->sub.battler];
             GFX_PaletteFreeFadeTarget(battler);

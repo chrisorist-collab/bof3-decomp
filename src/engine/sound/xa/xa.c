@@ -118,7 +118,7 @@ MATCH void SND_XAUpdate(void) {
         *mode               = SND_XA_STATE_WAIT_SYNC;
     }
 
-    if (g_SndXA.wait_frames >= 0xB5 &&
+    if (g_SndXA.wait_frames >= 181 &&
         ((g_SndXA.emi_service_state = SND_XA_STATE_SEEK, temp = (s16)g_SndXA.retry_count++ < 6, temp == 0) ||
          SND_XAIsShellOpen() != 0) &&
         g_SndXA.emi_service_state < SND_XA_STATE_PAUSE) {

@@ -526,7 +526,7 @@ MATCH void Menu_SaveSlotsIn(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
     MENU_DRAW_HEADER();
-    SAVE_DrawSlots((SAVE_SLOTS_X - *counter * 0x50), SAVE_SLOTS_Y, 1);
+    SAVE_DrawSlots((SAVE_SLOTS_X - *counter * 80), SAVE_SLOTS_Y, 1);
     count = *counter;
     count--;
     *counter = count;

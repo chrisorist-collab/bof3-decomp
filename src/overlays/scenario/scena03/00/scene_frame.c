@@ -24,7 +24,7 @@ MATCH void Scene_InitBurstArm(void) {
     Actor* work;
 
     work        = SELF(Actor);
-    work->timer = 0xF;
+    work->timer = 15;
     work        = SELF(Actor);
     work->header.mode++;
 }
@@ -642,7 +642,7 @@ MATCH void Scene_RunMyrnegAwakening(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x360;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0xF0;
             }
-            g_ScenarioState.timer    = 0x20;
+            g_ScenarioState.timer    = 32;
             g_ScenarioState.sub_step = 6;
             break;
         }
@@ -714,7 +714,7 @@ MATCH void Scene_RunCastlePrison(void) {
             }
             g_AreaDrawFlags = 0;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
-            g_ScenarioState.timer    = 0x2D;
+            g_ScenarioState.timer    = 45;
             g_ScenarioState.sub_step = 3;
             break;
         case 3:
@@ -860,7 +860,7 @@ MATCH void Scene_RunCastlePrison(void) {
             g_AreaScrollTargetX      = TO_COORD(94);
             g_AreaScrollTargetY      = TO_COORD(8);
             g_AreaCameraSpeed        = 0x20;
-            g_ScenarioState.timer    = 0x78;
+            g_ScenarioState.timer    = 120;
             g_AreaDrawFlags          = 0;
             g_ScenarioState.sub_step = 21;
             break;

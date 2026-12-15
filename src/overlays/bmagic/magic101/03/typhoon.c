@@ -1,9 +1,7 @@
 /* magic101: one source file; the bytes show no boundary inside this image. */
 #include "magic101_03.h"
 
-typedef struct BMagicTyphoonStepHandlers {
-    Callback steps[5];
-} BMagicTyphoonStepHandlers;
+typedef StepHandlers5 BMagicTyphoonStepHandlers;
 
 static const BMagicTyphoonStepHandlers s_BMagicTyphoonStepHandlers;
 static u16                             s_BMagicTyphoonRingSeeds[16];

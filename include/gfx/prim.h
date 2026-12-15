@@ -118,6 +118,7 @@ ASSERT_SIZE(RectU16, 0x08);
 
 /* The low nibble of a sprite cell's size byte indexes g_SpriteSizes. */
 #define GFX_SPRITE_SIZE_MASK        0x0F
+#define GFX_SPRITE_SIZE_COUNT       16
 
 /* The texture page the 4-bit font sheets load into (@source: wiki:systems/rendering). */
 #define FONT_TPAGE_X                960

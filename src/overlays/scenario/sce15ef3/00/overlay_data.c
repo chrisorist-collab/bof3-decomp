@@ -1,7 +1,7 @@
 #include "sce15ef3_00.h"
 
 /* D_801D27B0 */
-s8 g_SceneSparkEmitterOffsets[8][2] ALIGNED(4) = {
+Step2 g_SceneSparkEmitterOffsets[SPARK_EMITTER_COUNT] ALIGNED(4) = {
     {23, 18},
     {25, 19},
     {25, 17},

@@ -330,7 +330,7 @@ u8 g_MenuPortraitAtlas[48] = {0x78, 0x00, 0xB0, 0x02, 0x28, 0x30, 0xF0, 0x02, 0x
 /* D_801EC99C */
 u8 g_MenuStatLabels[24] = "Pwr" T_END3 "Def" T_END3 "Int" T_END3 "Agl";
 /* D_801EC9B4 */
-s32 g_MenuFormationArrow[3][2] = {
+Offset2 g_MenuFormationArrow[FORMATION_ARROW_VERTEX_COUNT] = {
     {0,  -12},
     {-4, 12 },
     {4,  12 },
@@ -934,12 +934,8 @@ static u8 s_SortCombatItem[12]    = "CombatItem";
 static u8 s_SortPower[8]          = "Power";
 static u8 s_SortDefense[8]        = "Defence";
 static u8 s_SortType[8]           = "Kind";
-static u8 s_SortHighAP[8]         = "High"
-                                    "\xFF"
-                                    "AP";
-static u8 s_SortLowAP[8]          = "Low"
-                                    "\xFF"
-                                    "AP";
+static u8 s_SortHighAP[8]         = "High" T_SP "AP";
+static u8 s_SortLowAP[8]          = "Low" T_SP "AP";
 static u8 s_SortNormalAbility[12] = "NormalAbil";
 static u8 s_SortCombatAbility[12] = "CombatAbil";
 /* D_801ED534 */
@@ -1000,174 +996,174 @@ u8 s_PartyCharacterIds[2][3] = {
     {0x00, 0x00, 0x00},
     {0x00, 0x00, 0x00}
 };
-static u8   s_gap_801ED616                            = 0x00;
-static u8   s_gap_801ED617                            = 0x00;
-s8          D_801ED618                                = 0x00;
-static u8   s_gap_801ED619                            = 0x00;
-static u8   s_gap_801ED61A                            = 0x00;
-static u8   s_gap_801ED61B                            = 0x00;
-static u8   s_gap_801ED61C                            = 0x00;
-static u8   s_gap_801ED61D                            = 0x00;
-static u8   s_gap_801ED61E                            = 0x02;
-static u8   s_gap_801ED61F                            = 0x64;
-u8          D_801ED620                                = 0x00;
-static u8   s_gap_801ED621                            = 0x00;
-static u8   s_gap_801ED622                            = 0x00;
-static u8   s_gap_801ED623                            = 0x00;
-static u8   s_gap_801ED624[24]                        = {0};
+static u8   s_gap_801ED616                                           = 0x00;
+static u8   s_gap_801ED617                                           = 0x00;
+s8          D_801ED618                                               = 0x00;
+static u8   s_gap_801ED619                                           = 0x00;
+static u8   s_gap_801ED61A                                           = 0x00;
+static u8   s_gap_801ED61B                                           = 0x00;
+static u8   s_gap_801ED61C                                           = 0x00;
+static u8   s_gap_801ED61D                                           = 0x00;
+static u8   s_gap_801ED61E                                           = 0x02;
+static u8   s_gap_801ED61F                                           = 0x64;
+u8          D_801ED620                                               = 0x00;
+static u8   s_gap_801ED621                                           = 0x00;
+static u8   s_gap_801ED622                                           = 0x00;
+static u8   s_gap_801ED623                                           = 0x00;
+static u8   s_gap_801ED624[24]                                       = {0};
 /* D_801ED63C */
-u8          g_EquipPreview[EQUIP_SLOT_COUNT]          = {0};
-static u8   s_gap_801ED642                            = 0x00;
-static u8   s_gap_801ED643                            = 0x00;
-static u8   s_gap_801ED644                            = 0x00;
-static u8   s_gap_801ED645                            = 0x08;
-static u8   s_gap_801ED646                            = 0x00;
-static u8   s_gap_801ED647                            = 0x08;
-s8          D_801ED648                                = 0x00;
-static u8   s_gap_801ED649                            = 0x00;
-static u8   s_gap_801ED64A                            = 0x00;
-static u8   s_gap_801ED64B                            = 0x00;
-static u8   s_gap_801ED64C[8]                         = {0};
-s8          D_801ED654                                = 0x00;
-static u8   s_gap_801ED655                            = 0x00;
-static u8   s_gap_801ED656                            = 0x00;
-static u8   s_gap_801ED657                            = 0x00;
-static u32  s_gap_801ED658                            = 0;
-static char s_gap_801ED65C[4]                         = "TBL";
-u8          D_801ED660                                = 0x00;
-static u8   s_gap_801ED661                            = 0x00;
-static u8   s_gap_801ED662                            = 0x00;
-static u8   s_gap_801ED663                            = 0x00;
-u8          D_801ED664                                = 0x00;
-static u8   s_gap_801ED665                            = 0x00;
-static u8   s_gap_801ED666                            = 0x00;
-static u8   s_gap_801ED667                            = 0x00;
+u8          g_EquipPreview[EQUIP_SLOT_COUNT]                         = {0};
+static u8   s_gap_801ED642                                           = 0x00;
+static u8   s_gap_801ED643                                           = 0x00;
+static u8   s_gap_801ED644                                           = 0x00;
+static u8   s_gap_801ED645                                           = 0x08;
+static u8   s_gap_801ED646                                           = 0x00;
+static u8   s_gap_801ED647                                           = 0x08;
+s8          D_801ED648                                               = 0x00;
+static u8   s_gap_801ED649                                           = 0x00;
+static u8   s_gap_801ED64A                                           = 0x00;
+static u8   s_gap_801ED64B                                           = 0x00;
+static u8   s_gap_801ED64C[8]                                        = {0};
+s8          D_801ED654                                               = 0x00;
+static u8   s_gap_801ED655                                           = 0x00;
+static u8   s_gap_801ED656                                           = 0x00;
+static u8   s_gap_801ED657                                           = 0x00;
+static u32  s_gap_801ED658                                           = 0;
+static char s_gap_801ED65C[4]                                        = "TBL";
+u8          D_801ED660                                               = 0x00;
+static u8   s_gap_801ED661                                           = 0x00;
+static u8   s_gap_801ED662                                           = 0x00;
+static u8   s_gap_801ED663                                           = 0x00;
+u8          D_801ED664                                               = 0x00;
+static u8   s_gap_801ED665                                           = 0x00;
+static u8   s_gap_801ED666                                           = 0x00;
+static u8   s_gap_801ED667                                           = 0x00;
 /* D_801ED668 */
-s8          g_FormationCursorColumn                   = 0x00;
-static u8   s_gap_801ED669                            = 0x00;
-static u8   s_gap_801ED66A                            = 0x00;
-static u8   s_gap_801ED66B                            = 0x00;
+s8          g_FormationCursorColumn                                  = 0x00;
+static u8   s_gap_801ED669                                           = 0x00;
+static u8   s_gap_801ED66A                                           = 0x00;
+static u8   s_gap_801ED66B                                           = 0x00;
 /* D_801ED66C */
-s8          g_FormationCursorRow                      = 0x00;
-static u8   s_gap_801ED66D                            = 0x00;
-static u8   s_gap_801ED66E                            = 0x00;
-static u8   s_gap_801ED66F                            = 0x00;
+s8          g_FormationCursorRow                                     = 0x00;
+static u8   s_gap_801ED66D                                           = 0x00;
+static u8   s_gap_801ED66E                                           = 0x00;
+static u8   s_gap_801ED66F                                           = 0x00;
 /* D_801ED670 */
-s8          g_FormationColumn                         = 0x00;
-static u8   s_gap_801ED671                            = 0x00;
-static u8   s_gap_801ED672                            = 0x00;
-static u8   s_gap_801ED673                            = 0x00;
+s8          g_FormationColumn                                        = 0x00;
+static u8   s_gap_801ED671                                           = 0x00;
+static u8   s_gap_801ED672                                           = 0x00;
+static u8   s_gap_801ED673                                           = 0x00;
 /* D_801ED674 */
-s8          g_FormationRow                            = 0x00;
-static u8   s_gap_801ED675                            = 0x00;
-static u8   s_gap_801ED676                            = 0x00;
-static u8   s_gap_801ED677                            = 0x00;
+s8          g_FormationRow                                           = 0x00;
+static u8   s_gap_801ED675                                           = 0x00;
+static u8   s_gap_801ED676                                           = 0x00;
+static u8   s_gap_801ED677                                           = 0x00;
 /* D_801ED678 */
-s8          g_FormationPickColumn                     = 0x00;
-static u8   s_gap_801ED679                            = 0x00;
-static u8   s_gap_801ED67A                            = 0x00;
-static u8   s_gap_801ED67B                            = 0x00;
+s8          g_FormationPickColumn                                    = 0x00;
+static u8   s_gap_801ED679                                           = 0x00;
+static u8   s_gap_801ED67A                                           = 0x00;
+static u8   s_gap_801ED67B                                           = 0x00;
 /* D_801ED67C */
-s8          g_FormationPickRow                        = 0x00;
+s8          g_FormationPickRow                                       = 0x00;
 /* D_801ED680 */
-u8          g_FormationCells[3][3]                    = {{0}};
-static u8   s_gap_801ED689                            = 0x00;
-static u8   s_gap_801ED68A                            = 0x00;
-static u8   s_gap_801ED68B                            = 0x00;
+u8          g_FormationCells[3][3]                                   = {{0}};
+static u8   s_gap_801ED689                                           = 0x00;
+static u8   s_gap_801ED68A                                           = 0x00;
+static u8   s_gap_801ED68B                                           = 0x00;
 /* D_801ED68C */
-u8          g_MenuPartyCommand                        = 0x00;
-u8          D_801ED690[4]                             = {0};
-u8          D_801ED694[4][2]                          = {{0}};
-u8          D_801ED69C                                = 0x00;
-static u8   s_gap_801ED69D                            = 0x00;
-static u8   s_gap_801ED69E                            = 0x00;
-static u8   s_gap_801ED69F                            = 0x00;
-u8          D_801ED6A0                                = 0x00;
-static u32  s_gap_801ED6A4                            = 0x067A;
+u8          g_MenuPartyCommand                                       = 0x00;
+u8          D_801ED690[4]                                            = {0};
+u8          D_801ED694[4][2]                                         = {{0}};
+u8          D_801ED69C                                               = 0x00;
+static u8   s_gap_801ED69D                                           = 0x00;
+static u8   s_gap_801ED69E                                           = 0x00;
+static u8   s_gap_801ED69F                                           = 0x00;
+u8          D_801ED6A0                                               = 0x00;
+static u32  s_gap_801ED6A4                                           = 0x067A;
 /* D_801ED6A8 */
-s32         g_MenuFormationArrowTurned[3][2]          = {{0}};
+Offset2     g_MenuFormationArrowTurned[FORMATION_ARROW_VERTEX_COUNT] = {{0}};
 /* D_801ED6C0 */
-s32         g_MenuFormationSpots[PARTY_SLOT_COUNT][2] = {{0}};
+Offset2     g_MenuFormationSpots[PARTY_SLOT_COUNT]                   = {{0}};
 /* D_801ED6D8 */
-u8          g_MenuEquipChoiceIds[0x80]                = {0};
+u8          g_MenuEquipChoiceIds[0x80]                               = {0};
 /* D_801ED758 */
-u8          g_MenuEquipChoiceCounts[0x80]             = {0};
-u8*         D_801ED7D8                                = NULL;
-u8          D_801ED7DC                                = 0x00;
-static u8   s_gap_801ED7DD                            = 0x00;
-static u8   s_gap_801ED7DE                            = 0x00;
-static u8   s_gap_801ED7DF                            = 0x00;
-s8          D_801ED7E0                                = 0x00;
-static u8   s_gap_801ED7E1                            = 0x00;
-static u8   s_gap_801ED7E2                            = 0x00;
-static u8   s_gap_801ED7E3                            = 0x00;
-s8          D_801ED7E4                                = 0x00;
-static u8   s_gap_801ED7E5                            = 0x00;
-static u8   s_gap_801ED7E6                            = 0x00;
-static u8   s_gap_801ED7E7                            = 0x00;
-u8          D_801ED7E8                                = 0x00;
-static u8   s_gap_801ED7E9                            = 0x00;
-static u8   s_gap_801ED7EA                            = 0x00;
-static u8   s_gap_801ED7EB                            = 0x00;
-u8          D_801ED7EC                                = 0x00;
-static u8   s_gap_801ED7ED                            = 0x00;
-static u8   s_gap_801ED7EE                            = 0x00;
-static u8   s_gap_801ED7EF                            = 0x00;
+u8          g_MenuEquipChoiceCounts[0x80]                            = {0};
+u8*         D_801ED7D8                                               = NULL;
+u8          D_801ED7DC                                               = 0x00;
+static u8   s_gap_801ED7DD                                           = 0x00;
+static u8   s_gap_801ED7DE                                           = 0x00;
+static u8   s_gap_801ED7DF                                           = 0x00;
+s8          D_801ED7E0                                               = 0x00;
+static u8   s_gap_801ED7E1                                           = 0x00;
+static u8   s_gap_801ED7E2                                           = 0x00;
+static u8   s_gap_801ED7E3                                           = 0x00;
+s8          D_801ED7E4                                               = 0x00;
+static u8   s_gap_801ED7E5                                           = 0x00;
+static u8   s_gap_801ED7E6                                           = 0x00;
+static u8   s_gap_801ED7E7                                           = 0x00;
+u8          D_801ED7E8                                               = 0x00;
+static u8   s_gap_801ED7E9                                           = 0x00;
+static u8   s_gap_801ED7EA                                           = 0x00;
+static u8   s_gap_801ED7EB                                           = 0x00;
+u8          D_801ED7EC                                               = 0x00;
+static u8   s_gap_801ED7ED                                           = 0x00;
+static u8   s_gap_801ED7EE                                           = 0x00;
+static u8   s_gap_801ED7EF                                           = 0x00;
 /* D_801ED7F0 */
-s8          g_MenuStartTimer                          = 0x00;
-static u8   s_gap_801ED7F1                            = 0x00;
-static u8   s_gap_801ED7F2                            = 0x00;
-static u8   s_gap_801ED7F3                            = 0x00;
-u8          D_801ED7F4                                = 0x00;
-static u8   s_gap_801ED7F5                            = 0x00;
-static u8   s_gap_801ED7F6                            = 0x00;
-static u8   s_gap_801ED7F7                            = 0x00;
-u8          D_801ED7F8                                = 0x00;
-static u8   s_gap_801ED7F9                            = 0x00;
-static u8   s_gap_801ED7FA                            = 0x00;
-static u8   s_gap_801ED7FB                            = 0x00;
-u8          D_801ED7FC                                = 0x00;
-static u8   s_gap_801ED7FD                            = 0x00;
-static u8   s_gap_801ED7FE                            = 0x00;
-static u8   s_gap_801ED7FF                            = 0x00;
+s8          g_MenuStartTimer                                         = 0x00;
+static u8   s_gap_801ED7F1                                           = 0x00;
+static u8   s_gap_801ED7F2                                           = 0x00;
+static u8   s_gap_801ED7F3                                           = 0x00;
+u8          D_801ED7F4                                               = 0x00;
+static u8   s_gap_801ED7F5                                           = 0x00;
+static u8   s_gap_801ED7F6                                           = 0x00;
+static u8   s_gap_801ED7F7                                           = 0x00;
+u8          D_801ED7F8                                               = 0x00;
+static u8   s_gap_801ED7F9                                           = 0x00;
+static u8   s_gap_801ED7FA                                           = 0x00;
+static u8   s_gap_801ED7FB                                           = 0x00;
+u8          D_801ED7FC                                               = 0x00;
+static u8   s_gap_801ED7FD                                           = 0x00;
+static u8   s_gap_801ED7FE                                           = 0x00;
+static u8   s_gap_801ED7FF                                           = 0x00;
 /* D_801ED800 */
-u8          g_MenuStartReturnStep                     = 0x00;
-static u8   s_gap_801ED801                            = 0x00;
-static u8   s_gap_801ED802                            = 0x00;
-static u8   s_gap_801ED803                            = 0x00;
+u8          g_MenuStartReturnStep                                    = 0x00;
+static u8   s_gap_801ED801                                           = 0x00;
+static u8   s_gap_801ED802                                           = 0x00;
+static u8   s_gap_801ED803                                           = 0x00;
 /* D_801ED804 */
-u8          g_SaveSlotFirst                           = 0x00;
-static u8   s_gap_801ED805                            = 0x00;
-static u8   s_gap_801ED806                            = 0x00;
-static u8   s_gap_801ED807                            = 0x00;
+u8          g_SaveSlotFirst                                          = 0x00;
+static u8   s_gap_801ED805                                           = 0x00;
+static u8   s_gap_801ED806                                           = 0x00;
+static u8   s_gap_801ED807                                           = 0x00;
 /* D_801ED808 */
-u8          g_SaveSlotCount                           = 0x00;
+u8          g_SaveSlotCount                                          = 0x00;
 /* D_801ED80C */
-SaveSlotRow g_SaveSlots[3]                            = {{0}};
+SaveSlotRow g_SaveSlots[3]                                           = {{0}};
 /* D_801ED860 */
-u8          g_MenuCampStep                            = 0x00;
-static u8   s_gap_801ED861                            = 0x00;
-static u8   s_gap_801ED862                            = 0x00;
-static u8   s_gap_801ED863                            = 0x00;
-u8          D_801ED864                                = 0x00;
-static u8   s_gap_801ED865                            = 0x00;
-static u8   s_gap_801ED866                            = 0x00;
-static u8   s_gap_801ED867                            = 0x00;
-u8          D_801ED868                                = 0x00;
-static u8   s_gap_801ED869                            = 0x00;
-static u8   s_gap_801ED86A                            = 0x00;
-static u8   s_gap_801ED86B                            = 0x00;
-u8          D_801ED86C                                = 0x00;
-static u8   s_gap_801ED86D                            = 0x00;
-static u8   s_gap_801ED86E                            = 0x00;
-static u8   s_gap_801ED86F                            = 0x00;
-u8          D_801ED870                                = 0x00;
-static u32  s_gap_801ED874                            = 0;
-u8          D_801ED878[24]                            = {0};
-u8          D_801ED890                                = 0x00;
-u8          D_801ED891                                = 0x00;
+u8          g_MenuCampStep                                           = 0x00;
+static u8   s_gap_801ED861                                           = 0x00;
+static u8   s_gap_801ED862                                           = 0x00;
+static u8   s_gap_801ED863                                           = 0x00;
+u8          D_801ED864                                               = 0x00;
+static u8   s_gap_801ED865                                           = 0x00;
+static u8   s_gap_801ED866                                           = 0x00;
+static u8   s_gap_801ED867                                           = 0x00;
+u8          D_801ED868                                               = 0x00;
+static u8   s_gap_801ED869                                           = 0x00;
+static u8   s_gap_801ED86A                                           = 0x00;
+static u8   s_gap_801ED86B                                           = 0x00;
+u8          D_801ED86C                                               = 0x00;
+static u8   s_gap_801ED86D                                           = 0x00;
+static u8   s_gap_801ED86E                                           = 0x00;
+static u8   s_gap_801ED86F                                           = 0x00;
+u8          D_801ED870                                               = 0x00;
+static u32  s_gap_801ED874                                           = 0;
+u8          D_801ED878[24]                                           = {0};
+u8          D_801ED890                                               = 0x00;
+u8          D_801ED891                                               = 0x00;
 /* D_801ED894 */
-u8          s_ChoiceMenuValues[8]                     = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+u8          s_ChoiceMenuValues[8]                                    = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_801ED89C */
 u8          s_ChoiceMenuCursors[12]   = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_801ED8A8 */

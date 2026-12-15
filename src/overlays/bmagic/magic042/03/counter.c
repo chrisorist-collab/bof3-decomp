@@ -1,9 +1,7 @@
 /* magic042: one source file; the bytes show no boundary inside this image. */
 #include "magic042_03.h"
 
-typedef struct BMagicCounterFlareStepHandlers {
-    Callback steps[5];
-} BMagicCounterFlareStepHandlers;
+typedef StepHandlers5 BMagicCounterFlareStepHandlers;
 
 static const BMagicCounterFlareStepHandlers s_BMagicCounterFlareStepHandlers;
 

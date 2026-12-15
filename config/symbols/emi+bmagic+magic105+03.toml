@@ -31,4 +31,4 @@ g_BMagicKyrieWaveEdges = { addr = 0x801F004C, type = "s16", size = 0x10, source 
 g_BMagicKyrieWaveOffsets = { addr = 0x801F004E, type = "s16", size = 0xE, alias = true, field = "g_BMagicKyrieWaveEdges[1]", source = "The second through eighth entries of the wave edge table." }
 g_BMagicKyrieSlotModeHandlers = { addr = 0x801F0074, type = "Callback", size = 0x4, source = "Callback table selected by BMagic_KyrieSlotUpdate." }
 s_BMagicKyrieMoteStepHandlers = { addr = 0x801F0078, type = "Callback", size = 0x8, source = "table BMagic_KyrieMoteUpdate dispatches by its mode, step or sub-step index" }
-g_BMagicKyrieSpriteSizes = { addr = 0x801F0080, type = "u8", size = 0x20, source = "Width and height pairs for Kyrie light sprites." }
+g_BMagicKyrieSpriteSizes = { addr = 0x801F0080, type = "Size2U8", size = 0x20, source = "Width and height pairs for Kyrie light sprites." }

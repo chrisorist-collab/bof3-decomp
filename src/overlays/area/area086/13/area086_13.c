@@ -145,7 +145,7 @@ MATCH s32 func_801F3350(s32 x, s32 y) {
     }
     SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F3CEF[i * 4]);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
-    Scene_StartToggleLock(0xF);
+    Scene_StartToggleLock(15);
     return 1;
 }
 

@@ -186,7 +186,7 @@ MATCH void Area_GaistTilesFall(void) {
                         tile->timer = timer;
                         if (timer == 0) {
                             tile->flags += 0x10;
-                            tile->timer = 0x10;
+                            tile->timer = 16;
                         }
                         break;
                     case 0x10:
@@ -296,7 +296,7 @@ MATCH static u8 Area_GaistRunSparks(void) {
         if (effect->active != 0) {
             switch (effect->state) {
                 case 0:
-                    effect->timer = 0x20;
+                    effect->timer = 32;
                     effect->x     = SELF(Actor)->pos.x.fixed;
                     effect->z = SELF(Actor)->pos.y.fixed + (effect->side != 0 ? TO_COORD_HALF(2) : -TO_COORD_HALF(2));
                     effect->y = SELF(Actor)->pos.z.fixed + TO_COORD(384);
@@ -310,7 +310,7 @@ MATCH static u8 Area_GaistRunSparks(void) {
                     if (--effect->timer == 0) {
                         effect->angle = RANDOM_MASK(0x1F) | (effect->side != 0 ? ANGLE_90 : -ANGLE_90);
                         effect->state += SELF(Actor)->vars[3] + 1;
-                        effect->timer = 0x20;
+                        effect->timer = 32;
                     }
                     break;
                 case 2:
@@ -448,7 +448,7 @@ MATCH void Area_GaistPulseStep(void) {
         v = -v;
     }
     a = a - v;
-    if (timer >= 0x10) {
+    if (timer >= 16) {
         t->timer                 = 0;
         SELF(Actor)->header.step = 2;
     }

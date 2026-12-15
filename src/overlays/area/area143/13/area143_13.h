@@ -14,7 +14,9 @@
 
 /* The variant byte the cancel path stores in the game-overlay state. */
 #define AREA_RESET_SELECTION 0xFF
-extern s8 D_801F42E8[][2];
+/* The emitters seeded at fixed cells, resting at the ground height. */
+#define SPARK_EMITTER_COUNT  16
+extern Step2 D_801F42E8[SPARK_EMITTER_COUNT];
 
 /* The character work record the span step reads. */
 
@@ -43,9 +45,6 @@ s32 Area_StepSparkEmitters(void);
 
 /* The number of sprite sparks the spark step updated this frame. */
 extern u16 D_801F5310;
-
-/* The emitters seeded at fixed cells, resting at the ground height. */
-#define SPARK_EMITTER_COUNT 16
 
 void Area_SparksEnd(void);
 void Area_SparksPour(void);

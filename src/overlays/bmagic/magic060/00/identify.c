@@ -80,7 +80,7 @@ MATCH void BMagic_IdentifyShowUntilInput(void) {
         BMagic_IdentifyDrawEnemyStats();
     }
     if (g_PadStates[0].pressed != 0) {
-        SELF(PartyMember)->param.timer = 0x83;
+        SELF(PartyMember)->param.timer = 131;
         SELF(PartyMember)->header.mode++;
     }
 }
@@ -89,7 +89,7 @@ MATCH void BMagic_IdentifyShowUntilInput(void) {
 MATCH void BMagic_IdentifyEnd(void) {
     u16* flags;
 
-    if (SELF(PartyMember)->param.timer == 0x80) {
+    if (SELF(PartyMember)->param.timer == 128) {
         BATTLE_RAISE_STATE(BATTLE_STATE_EFFECT_PLAYING);
         Effect_Reset();
     }

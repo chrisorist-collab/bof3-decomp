@@ -213,8 +213,8 @@ MATCH static void Area_LeaningPillarHurt(void) {
     }
     Area_LeaningPillarDraw(7);
     SELF(Actor)->timer++;
-    if (SELF(Actor)->timer >= 0x1F) {
-        SELF(Actor)->timer = 0x1F;
+    if (SELF(Actor)->timer >= 31) {
+        SELF(Actor)->timer = 31;
         SELF(Actor)->header.step++;
     }
 }

@@ -608,7 +608,7 @@ MATCH static void Boss_BeydDrawTurnCounter(void) {
     Battle_DrawEventPanelFrame(0x6B, 0x10);
     buf = g_TextVariables[1];
     TEXT_Format(buf, g_BossBeydTurnCounterFormat, 0x15 - g_Battle.round);
-    UI_TextDrawASCII(0x70, 0x12, 4, buf);
+    UI_TextDrawASCII(112, 18, UI_TEXT_CAUTION, buf);
     UI_TextDraw(128, 18, UI_TEXT_NORMAL, 10, g_BossTurnsLeftText);
 
     if (g_UIPanelTasks[20].state != 0 || (g_Battle.outcome.event_flags & 0x2) != 0) {

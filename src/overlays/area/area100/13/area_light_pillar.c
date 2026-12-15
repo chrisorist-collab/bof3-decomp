@@ -21,7 +21,7 @@ MATCH void Area_WyndiaBasementPillarSequence(void) {
                     slot->pos.x.fixed  = 0x460000;
                     slot->pos.y.fixed  = 0x340000;
                 }
-                g_SaveData.scene_event_timer = 0x1E;
+                g_SaveData.scene_event_timer = 30;
                 g_SaveData.scene_event.step  = 2;
             }
             break;

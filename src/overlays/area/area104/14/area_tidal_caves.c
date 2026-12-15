@@ -233,8 +233,10 @@ MATCH void func_801F60C0(void) {
             SELF(Actor)->counter--;
         }
     }
-    FAKE_NO_PROTO(UI_WindowDraw)(0x7E, 0x2E, 0x48, 0x11, 0xF2, (s8)g_SaveData.window_style);
-    UI_WindowDrawFrame(0x80, 0x30, 0x44, 0xD, 2);
+    /* Retail called UI_WindowDraw unprototyped; prototyping turns (s8) lb into lbu. */
+    FAKE_NO_PROTO(UI_WindowDraw)
+    (126, 46, 72, 17, UI_WINDOW_OPEN_ALL | UI_WINDOW_STYLE_TRANSLUCENT, (s8)g_SaveData.window_style);
+    UI_WindowDrawFrame(128, 48, 68, 13, UI_WINDOW_STYLE_TRANSLUCENT);
     if (g_GameRequest == GAME_REQUEST_IDLE) {
         digit = RANDOM_MASK(3);
         digit = digit < 0 ? 0 : digit < 3 ? digit : 2;
@@ -246,9 +248,9 @@ MATCH void func_801F60C0(void) {
     TEXT_Format(g_UITextFormatBuffer, D_801F2C08, SELF(Actor)->timer, (u8)(SELF(Actor)->counter / 3), digit);
     g_UITextFormatBuffer[2] = 0x8F;
     if (SELF(Actor)->timer < 10 && (g_FrameCount & 4)) {
-        UI_TextDrawASCII(0x8E, 0x30, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
+        UI_TextDrawASCII(142, 48, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
     } else {
-        UI_TextDrawASCII(0x8E, 0x30, UI_TEXT_NORMAL, g_UITextFormatBuffer);
+        UI_TextDrawASCII(142, 48, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     }
     func_801F6774();
     func_801F6368();

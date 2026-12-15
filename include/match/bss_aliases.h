@@ -178,7 +178,7 @@
 /* g_BundleOpcodes / g_FacingStepOffsets / g_BGMTracks / g_CharSlot */
 #define g_BundleRecordOpcodes     (g_BundleOpcodes + 3)
 #define g_FacingStepY             (&g_FacingStepOffsets[0].y)
-#define g_FacingCellStepsY        (&g_FacingCellSteps[0][1])
+#define g_FacingCellStepsY        (&g_FacingCellSteps[0].y)
 #define g_AbilityTraits           ((volatile BattleSelectionType*)&g_Abilities[0].element)
 #define g_SelectionSepSlots       (&g_BGMTracks[0].sep_slot)
 #define g_SelectionSequences      (&g_BGMTracks[0].sequence)

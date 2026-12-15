@@ -93,9 +93,9 @@ MATCH void Area_ActorStartFlying(void) {
     COORD_INT(actor->pos.y) = y;
     SELF(Actor)->header.mode++;
 
-    Script_Select(g_FlockScript[SELF(Actor)->direction][0]);
+    Script_Select(g_FlockScript[SELF(Actor)->direction].script);
 
-    SELF(Actor)->mirror = g_FlockScript[SELF(Actor)->direction][1];
+    SELF(Actor)->mirror = g_FlockScript[SELF(Actor)->direction].mirror;
     Area_AddGridActor();
 }
 

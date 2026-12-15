@@ -76,6 +76,8 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 | `alias-offsets`    | a host interior alias in `include/match/bss_aliases.h` lands at the wrong retail byte offset, or a host `extern` names a fixed-arena or save-image address no image defines | none     |
 | `array-sizes`      | a game array has a new empty or literal bound, or a converted dimension remains in `tools/build/array_sizes_exempt.txt` | none |
 | `layout-ownership` | a gated image has an unowned data/BSS gap, overlap, or missing symbol size                 | none     |
+| `magic-values`     | a non-data C source gains a hex UI coord/frame/step literal, raw UI style/color, raw message offset, or `FAKE_NO_PROTO`, or keeps a stale `config/kept/magic_values.txt` row | none |
+| `struct-audit`     | a change adds an unused/duplicate/single-use wrapper type, contiguous loose scalar run, flat `[N][2]` array, or LP64 layout hazard, or keeps a stale `config/kept/struct_audit.txt` row | none |
 
 ## Layout
 

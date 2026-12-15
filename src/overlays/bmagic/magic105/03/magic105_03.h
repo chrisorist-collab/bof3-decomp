@@ -5,9 +5,9 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-typedef struct BMagicKyrieOrbStepHandlers {
-    Callback steps[4];
-} BMagicKyrieOrbStepHandlers;
+#define BMAGIC_KYRIE_SPRITE_SIZE_COUNT 16
+
+typedef StepHandlers4 BMagicKyrieOrbStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicKyrieOrbStepHandlers, 0x10);
 
@@ -30,7 +30,7 @@ extern BattleEffect D_801F00A0[];
 #define BMAGIC_EFFECT_COUNT 64
 
 /* The sprite cell sizes the cell record picks with its low nibble: width and height. */
-extern u8 g_BMagicKyrieSpriteSizes[][2];
+extern Size2U8 g_BMagicKyrieSpriteSizes[BMAGIC_KYRIE_SPRITE_SIZE_COUNT];
 
 void BMagic_KyrieOrbPlace(void);
 void BMagic_KyrieOrbEmit(void);

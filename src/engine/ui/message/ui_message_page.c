@@ -16,8 +16,8 @@ MATCH void UI_MessageWaitInput(void) {
         g_UIMessageState.step++;
     }
     /* FAKE: retail reads D_8014833A as u8. */
-    UI_MessageDrawWaitMarker((g_UIMessageWindow.origin.x + ((*(u8*)D_8014833A) >> 1) - 0xE),
-                             (g_UIMessageWindow.cue_counter + (g_UIMessageWindow.text.y + 0xC)));
+    UI_MessageDrawWaitMarker((g_UIMessageWindow.origin.x + ((*(u8*)D_8014833A) >> 1) - TEXT_DIALOGUE_LINE_HEIGHT),
+                             (g_UIMessageWindow.cue_counter + (g_UIMessageWindow.text.y + TEXT_GLYPH_HEIGHT)));
 }
 
 /* At phase 7 it calls UI_MessageStartRequest for state 4 or 5, otherwise resets the cursor, state and count fields and masks the +0x04 flags with 0xFFF3. */
@@ -39,7 +39,8 @@ MATCH void UI_MessagePhaseEnd(void) {
     phase                  = g_UIMessageState.phase + 1;
     g_UIMessageState.phase = phase;
     if ((phase & BYTE_MASK) == 7) {
-        if ((g_UIMessageState.state == 4) || (g_UIMessageState.state == 5)) {
+        if ((g_UIMessageState.state == MESSAGE_STATE_CHOICE) ||
+            (g_UIMessageState.state == MESSAGE_STATE_SCROLL_CHOICE)) {
             UI_MessageStartRequest();
         } else {
             g_UIMessageState.step               = 0;
@@ -50,7 +51,7 @@ MATCH void UI_MessagePhaseEnd(void) {
             g_UIMessageState.index              = 0;
             g_UIMessageState.phase              = 0;
             g_UIMessageState.entry              = cursor;
-            g_UIMessageState.flags &= 0xFFF3;
+            g_UIMessageState.flags &= ~(FRONTEND_FLAG_SELECTION | FRONTEND_FLAG_REQUEST_PENDING);
         }
     }
 }

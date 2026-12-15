@@ -16,6 +16,7 @@
 #include "game/text.h"
 #include "gfx/vram.h"
 #include "common/callback.h"
+#include "common/geometry.h"
 #include "sys/actor.h"
 #include "types.h"
 
@@ -403,37 +404,38 @@ typedef enum PartyLadderTransit {
 } PartyLadderTransit;
 
 /* D_801CD2B0 */
-extern Callback   g_PartyMoveStepHandlers[PARTY_MOVE_STEP_COUNT];
+extern Callback g_PartyMoveStepHandlers[PARTY_MOVE_STEP_COUNT];
 /* D_801CD2D4 */
-extern Callback   g_PartyScriptWalkStepHandlers[6];
+extern Callback g_PartyScriptWalkStepHandlers[6];
 /* D_801CD2EC */
-extern Callback   g_PartyFadeInStepHandlers[2];
+extern Callback g_PartyFadeInStepHandlers[2];
 /* D_801CD2F4 */
-extern Callback   g_PartyJumpStepHandlers[PARTY_JUMP_STEP_COUNT];
+extern Callback g_PartyJumpStepHandlers[PARTY_JUMP_STEP_COUNT];
 /* D_801CD308 */
-extern Callback   g_PartyLadderTransits[PARTY_LADDER_TRANSIT_COUNT];
+extern Callback g_PartyLadderTransits[PARTY_LADDER_TRANSIT_COUNT];
 /* D_801CD310 */
-extern Callback   g_PartyLadderUpStepHandlers[8];
+extern Callback g_PartyLadderUpStepHandlers[8];
 /* D_801CD330 */
-extern Callback   g_PartyLadderDownStepHandlers[10];
+extern Callback g_PartyLadderDownStepHandlers[10];
 /* D_801CD358 */
-extern Callback   g_PartyWalkTransitStepHandlers[5];
+extern Callback g_PartyWalkTransitStepHandlers[5];
 /* D_801CD36C */
-extern Callback   g_PartyCellWalkStepHandlers[2];
+extern Callback g_PartyCellWalkStepHandlers[2];
 /* D_801CD374 */
-extern Callback   g_PartyFallThroughStepHandlers[2];
+extern Callback g_PartyFallThroughStepHandlers[2];
 /* D_801CD37C */
-extern Callback   g_PartyFloorDamageStepHandlers[2];
-extern u8         D_801CD384[128];
+extern Callback g_PartyFloorDamageStepHandlers[2];
+extern u8       D_801CD384[128];
 /* D_801CD404 */
-extern Callback   g_PartyFollowerModeHandlers[15];
+extern Callback g_PartyFollowerModeHandlers[15];
 /* D_801CD440 */
-extern Callback   g_PartyFollowerStepHandlers[2];
+extern Callback g_PartyFollowerStepHandlers[2];
 /* D_801CD448 */
-extern Callback   g_AreaClimbFollowerStepHandlers[4];
+extern Callback g_AreaClimbFollowerStepHandlers[4];
 /* D_801CD458 */
 /* D_801CD460 */
-extern u8         s_BattleStartOffsets[12][2];
+#define BATTLE_START_OFFSET_COUNT 12
+extern Cell2      s_BattleStartOffsets[BATTLE_START_OFFSET_COUNT];
 /* D_801CD478 */
 extern u8         s_BattleScrollFacings[4];
 extern Vec2S32    D_801CD47C[4];

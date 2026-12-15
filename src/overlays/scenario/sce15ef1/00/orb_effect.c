@@ -168,7 +168,7 @@ MATCH void Scene_Scenario15OrbFly(void) {
         Scene_SwapWords(&SELF(Actor)->pos.x.fixed, &SELF(Actor)->args[0]);
         Scene_SwapWords(&SELF(Actor)->pos.y.fixed, &SELF(Actor)->args[1]);
         Scene_SwapWords(&SELF(Actor)->pos.z.fixed, &SELF(Actor)->gravity);
-        SELF(Actor)->timer = 0x80;
+        SELF(Actor)->timer = 128;
         SELF(Actor)->header.mode++;
     }
 }

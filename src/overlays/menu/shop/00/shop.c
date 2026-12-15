@@ -721,7 +721,7 @@ MATCH void Shop_SellChooseItem(void) {
             panel->group_cursor = (panel->group_cursor + 1);
         }
         if ((panel->group_cursor) >= (panel->group_first + 9)) {
-            panel->confirm_timer = 0x10;
+            panel->confirm_timer = 16;
         }
     } else if (buttons & PADL1) {
         row_limit = panel->group_first & BYTE_MASK;

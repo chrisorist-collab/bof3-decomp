@@ -26,7 +26,7 @@ MATCH void Scene_RunElderFight(void) {
             }
             g_AreaDrawFlags = 0;
             SND_BGMPlay(0x6F, BGM_CUE_LEVEL_DEFAULT, 0x10);
-            g_ScenarioState.timer    = 0x96;
+            g_ScenarioState.timer    = 150;
             g_ScenarioState.sub_step = 2;
             break;
         case 2:
@@ -57,7 +57,7 @@ MATCH void Scene_RunElderFight(void) {
                 g_SpawnedActors[g_SceneActorSlot].vx             = 0;
                 g_SpawnedActors[g_SceneActorSlot].layer          = 0x3C;
             }
-            g_ScenarioState.timer    = 0x96;
+            g_ScenarioState.timer    = 150;
             g_ScenarioState.sub_step = 4;
             break;
         case 4:
@@ -66,7 +66,7 @@ MATCH void Scene_RunElderFight(void) {
                 g_ScenarioState.timer--;
                 break;
             }
-            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.timer    = 60;
             g_ScenarioState.sub_step = 5;
             g_ScriptVars[0]++;
             break;
@@ -75,7 +75,7 @@ MATCH void Scene_RunElderFight(void) {
                 g_ScenarioState.timer--;
                 break;
             }
-            g_ScenarioState.timer    = 0x12C;
+            g_ScenarioState.timer    = 300;
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
@@ -90,7 +90,7 @@ MATCH void Scene_RunElderFight(void) {
             if (g_ScriptVars[0] != 0xE) {
                 break;
             }
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 8;
             break;
         case 8:
@@ -98,7 +98,7 @@ MATCH void Scene_RunElderFight(void) {
                 g_ScenarioState.timer--;
                 break;
             }
-            g_ScenarioState.timer    = 0x96;
+            g_ScenarioState.timer    = 150;
             g_ScenarioState.sub_step = 9;
             UI_ModeSet(UI_MODE_LAYER_FADE_OUT);
             break;
@@ -131,7 +131,7 @@ MATCH void Scene_RunElderFight(void) {
                 break;
             }
             SND_StartDecrescendo(0, 0, BGM_CUE_LEVEL_DEFAULT, 0x10);
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 0x15;
             break;
         case 21:
@@ -145,7 +145,7 @@ MATCH void Scene_RunElderFight(void) {
                 g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[slot].type         = 0x87;
             }
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 0x16;
             break;
         case 22:
@@ -159,7 +159,7 @@ MATCH void Scene_RunElderFight(void) {
             if (g_ScriptVars[0] != 0xB) {
                 break;
             }
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 0x18;
             break;
         case 24:
@@ -219,14 +219,14 @@ MATCH static void Scene_ShowCaption(s32 message, u8 frames) {
     u16* cell;
 
     cell                         = (u16*)g_ScratchPad.cells.bytes + 1;
-    total                        = frames * 0x1E - 1;
+    total                        = frames * 30 - 1;
     *cell                        = total;
     g_UIMessageState.request     = message;
     g_ScratchPad.cells.halves[0] = total - g_ScenarioState.timer;
     elapsed                      = total - g_ScenarioState.timer;
     limit                        = total;
     if (elapsed < limit) {
-        UI_TextDraw(0x50, 0x3C, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+        UI_TextDraw(80, 60, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                     (MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, (u16)message) + 2));
         limit   = g_ScratchPad.cells.halves[0];
         elapsed = limit;

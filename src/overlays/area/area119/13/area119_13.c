@@ -254,13 +254,13 @@ MATCH static void Area_HugeSlugRaysStep(void) {
     u8  frame = SELF(Actor)->timer;
     s32 level = 0x80;
 
-    if (frame < 0x20) {
+    if (frame < 32) {
         level = frame * 4;
     }
-    if (frame >= 0x59) {
+    if (frame >= 89) {
         level = 0x80 - (frame - 0x58) * 4;
     }
-    if (frame >= 0x78) {
+    if (frame >= 120) {
         Actor_Clear();
     }
     Area_HugeSlugDrawRays(level);

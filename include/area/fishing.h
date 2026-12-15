@@ -74,19 +74,6 @@ ASSERT_OFFSET(FishingRod, snap_left_tension, 0x08);
 ASSERT_OFFSET(FishingRod, snap_right_tension, 0x09);
 ASSERT_SIZE(FishingRod, FISHING_ROD_STRIDE);
 
-typedef struct FishingLure {
-    u8 unk_00;
-    u8 idle_float[3];
-    u8 reeling_float[4];
-    u8 sideways_float[4];
-    u8 unk_0C[8];
-} FishingLure;
-
-ASSERT_OFFSET(FishingLure, idle_float, FISHING_LURE_IDLE_FLOAT_OFFSET);
-ASSERT_SIZE(FishingLure, FISHING_LURE_STRIDE);
-ASSERT_OFFSET(FishingLure, reeling_float, FISHING_LURE_REELING_FLOAT_OFFSET);
-ASSERT_OFFSET(FishingLure, sideways_float, FISHING_LURE_SIDEWAYS_FLOAT_OFFSET);
-
 /* The trades the fishing shop offers: the item the player gets for the fish it asks for. */
 #define FISHING_TRADE_FISH_COUNT 3
 

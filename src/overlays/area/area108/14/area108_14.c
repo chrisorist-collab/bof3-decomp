@@ -270,7 +270,7 @@ MATCH static void Area_ZombieDragonDiscGrow(void) {
     task->tint.rgb.flags += 2;
     task->args[0] += 5;
     if (SELF(Actor)->args[0] >= 0x191) {
-        SELF(Actor)->timer = 0xF;
+        SELF(Actor)->timer = 15;
         SELF(Actor)->header.mode += 1;
     }
 }
@@ -658,7 +658,7 @@ MATCH void Area_ZombieDragonPlaceScene(void) {
     Game_SetScriptActive();
     g_SaveData.scene_event.mode  = 0xC;
     g_SaveData.scene_event.step  = 0;
-    g_SaveData.scene_event_timer = 0xF;
+    g_SaveData.scene_event_timer = 15;
 }
 
 /* Area_PlaceActor */
@@ -900,7 +900,7 @@ MATCH void Area_ZombieDragonPlaceEvent(void) {
                     slot->pos.y.fixed  = 0x2F8000;
                     slot->pos.z.fixed  = Area_HeightSample(slot->pos.x.fixed, slot->pos.y.fixed);
                 }
-                g_SaveData.scene_event_timer = 0x1E;
+                g_SaveData.scene_event_timer = 30;
                 g_SaveData.scene_event.step  = 5;
                 D_801F6298[0].flags          = (D_801F6298[0].flags & 0xF0) | 0x41;
             }
@@ -937,7 +937,7 @@ MATCH void Area_ZombieDragonPlaceEvent(void) {
                 SYS_SetFlag(g_SaveData.scene_event_flags, 0x1D);
                 Area_CellSetPalette(0x20, 0x2F);
                 g_PartyActors[0].header.flags = 0;
-                *timer                        = 0x1E;
+                *timer                        = 30;
                 g_SaveData.scene_event.step   = 9;
             }
         } break;

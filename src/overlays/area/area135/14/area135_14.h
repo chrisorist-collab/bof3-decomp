@@ -169,16 +169,4 @@ void Area_BlackShipSpawnUpdate(void);
 void Area_BlackShipSpawnAtLeader(void);
 void Area_BlackShipInit(void);
 
-/* The sample rows the event fades: the row count, the event flag byte and the rows. */
-typedef struct SceneSampleSet {
-    s8           count;
-    u8           unk_01[2];
-    u8           flags;
-    SceneSample* tracks;
-} SceneSampleSet;
-
-ASSERT_OFFSET(SceneSampleSet, flags, 0x03);
-ASSERT_PSX_OFFSET(SceneSampleSet, tracks, 0x04);
-ASSERT_PSX_SIZE(SceneSampleSet, 0x8);
-
 #endif

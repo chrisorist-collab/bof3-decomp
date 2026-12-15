@@ -51,7 +51,7 @@ MATCH void Area_TidalCavesInnerRingHold(void) {
         func_801F2F38(1, D_801F3E90[SELF(Actor)->timer] << 4);
         SELF(Actor)->timer += 1;
     }
-    if (SELF(Actor)->timer == 0x17) {
+    if (SELF(Actor)->timer == 23) {
         SYS_SetFlag(g_SaveData.scene_event_flags, 0x50);
         Area_CellSetPalette(0x13, 0x25);
         SELF(Actor)->timer = 0;

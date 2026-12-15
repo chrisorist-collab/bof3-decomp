@@ -49,7 +49,7 @@ g_Commu01MoveStepHandlers = { addr = 0x801D4BE4, type = "Callback", size = 0x8, 
 g_Commu01Step2Sub1StepHandlers = { addr = 0x801D4BEC, type = "Callback", size = 0x18, source = "6 handlers of sub-step 1 of step 2 of the commu01 scene, called by func_801D1328 (the sub-step 1 handler of step 2) and indexed by the commu sub-step byte g_CommuSubStep" }
 g_FairyListOptionTypes = { addr = 0x801D4C04, type = "u8", size = 0xC, source = "The option list each row of the room type list opens; 0xFF for a row with none." }
 g_FairyOptionMessages = { addr = 0x801D4C10, type = "u16", size = 0x8, source = "The message each option list shows on top, by option list." }
-g_FairyOptionLines = { addr = 0x801D4C18, type = "u8", size = 0x8, source = "By option list: the number of lines and the option list of the next choice, 0xFF for none." }
+g_FairyOptionLines = { addr = 0x801D4C18, type = "FairyOptionLine", size = 0x8, source = "By option list: the number of lines and the option list of the next choice, 0xFF for none." }
 g_FairyBlinkChannels = { addr = 0x801D4C20, type = "u8", size = 0x10, source = "The channel bar of the fairy box that blinks, by the type of the cell the job moves to." }
 g_FairyCultureLabel = { addr = 0x801D4C30, type = "u8", size = 0x8, source = "Label text Culture drawn on the Fairy Village overview header." }
 g_FairyRoomIcons = { addr = 0x801D4C34, type = "u8", alias = true, source = "Pre-biased (-4) alias of g_FairyRoomIconIds at g_FairyCultureLabel + 4." }

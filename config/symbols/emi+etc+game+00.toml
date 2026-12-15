@@ -868,7 +868,7 @@ g_PartyFollowerStepHandlers = { addr = 0x801CD440, type = "Callback", size = 0x8
 g_AreaClimbFollowerStepHandlers = { addr = 0x801CD448, type = "Callback", size = 0x10, source = "The four ladder step handlers of a follower (grab, mount, follow the ladder, dismount): Area_ClimbFollower runs the one header.step selects." }
 s_CameraScrollDeltas = { addr = 0x801CD458, type = "Step2", size = 0x8, source = "x, y pair per g_BattleScrollDir added to the camera work record by func_801BF11C and func_801BF5A8." }
 D_801CD459 = { addr = 0x801CD459, alias = true, source = "s_CameraScrollDeltas +0x1, the y half of the first GameDelta pair (#379)" }
-s_BattleStartOffsets = { addr = 0x801CD460, type = "u8", size = 0x18, source = "x, y pair per battle record row id, stored by Party_RollPreemptiveBattle." }
+s_BattleStartOffsets = { addr = 0x801CD460, type = "Cell2", size = 0x18, source = "x, y pair per battle record row id, stored by Party_RollPreemptiveBattle." }
 D_801CD461 = { addr = 0x801CD461, size = 0x1, alias = true, source = "View of a record member; the row names the address the link reads, not a second object." }
 s_BattleScrollFacings = { addr = 0x801CD478, type = "u8", size = 0x4, source = "Battler route step per g_BattleScrollDir, read by func_801BFE34." }
 D_801CD47C = { addr = 0x801CD47C, type = "Vec2S32", size = 0x20, source = "The eight x offsets Game_PlaceParty and Game_PlaceLeaderAtAnchor add to the party position, one per walk anchor; two are -0x8000." }

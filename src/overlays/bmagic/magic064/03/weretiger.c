@@ -5,17 +5,11 @@ typedef struct BMagicWeretigerStepHandlers {
     Callback steps[12];
 } BMagicWeretigerStepHandlers;
 
-typedef struct BMagicWeretigerChildStepHandlers {
-    Callback steps[4];
-} BMagicWeretigerChildStepHandlers;
+typedef StepHandlers4 BMagicWeretigerChildStepHandlers;
 
-typedef struct BMagicWeretigerCopyStepHandlers {
-    Callback steps[3];
-} BMagicWeretigerCopyStepHandlers;
+typedef StepHandlers3 BMagicWeretigerCopyStepHandlers;
 
-typedef struct BMagicWeretigerBurstStepHandlers {
-    Callback steps[5];
-} BMagicWeretigerBurstStepHandlers;
+typedef StepHandlers5 BMagicWeretigerBurstStepHandlers;
 
 static const BMagicWeretigerStepHandlers      s_BMagicWeretigerStepHandlers;
 static const BMagicWeretigerChildStepHandlers s_BMagicWeretigerChildStepHandlers;
@@ -467,7 +461,7 @@ MATCH static void BMagic_WeretigerBurstGrow(void) {
     BMagic_WeretigerStreakAlloc();
     if (!(g_FrameCount & 0x1)) {
         ticks = SELF(PartyMember)->param.timer;
-        if (ticks >= 0x18U) {
+        if (ticks >= 24U) {
             g_BattleEffectBattler->header.step += 1;
             SELF(PartyMember)->header.step += 1;
             return;
@@ -534,9 +528,9 @@ MATCH static void BMagic_WeretigerStreakStart(void) {
     g_BMagicWeretigerActiveRing->inner_speed = 0x32000;
     g_BMagicWeretigerActiveRing->outer_speed = 0x19800;
     g_BMagicWeretigerActiveRing->x =
-        BATTLE_ACTIVE_PARTY.screen_x.signed_value + g_BMagicWeretigerCenterOffsets[BATTLE_ACTIVE_PARTY.facing][0];
+        BATTLE_ACTIVE_PARTY.screen_x.signed_value + g_BMagicWeretigerCenterOffsets[BATTLE_ACTIVE_PARTY.facing].x;
     g_BMagicWeretigerActiveRing->y =
-        BATTLE_ACTIVE_PARTY.screen_y.signed_value + g_BMagicWeretigerCenterOffsets[BATTLE_ACTIVE_PARTY.facing][1];
+        BATTLE_ACTIVE_PARTY.screen_y.signed_value + g_BMagicWeretigerCenterOffsets[BATTLE_ACTIVE_PARTY.facing].y;
     g_BMagicWeretigerActiveRing->mode += 1;
 }
 
@@ -815,7 +809,7 @@ static const BMagicWeretigerCopyStepHandlers s_BMagicWeretigerImageStepHandlers 
 };
 
 /* D_801F138C */
-s8 g_BMagicWeretigerCenterOffsets[4][2] = {
+Offset2S8 g_BMagicWeretigerCenterOffsets[BMAGIC_WERETIGER_FACING_COUNT] = {
     {0,  -24},
     {0,  -24},
     {4,  -20},

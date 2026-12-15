@@ -1,9 +1,7 @@
 /* magic129: one source file; the bytes show no boundary inside this image. */
 #include "magic129_03.h"
 
-typedef struct BMagicHolocaustStepHandlers {
-    Callback steps[3];
-} BMagicHolocaustStepHandlers;
+typedef StepHandlers3 BMagicHolocaustStepHandlers;
 
 static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers;
 static Callback                          s_BMagicHolocaustBeamStepHandlers[8];

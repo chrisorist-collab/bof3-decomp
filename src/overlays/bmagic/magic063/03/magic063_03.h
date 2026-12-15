@@ -5,9 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-typedef struct BMagicSuddenDeathStepHandlers {
-    Callback steps[5];
-} BMagicSuddenDeathStepHandlers;
+typedef StepHandlers5 BMagicSuddenDeathStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicSuddenDeathStepHandlers, 0x14);
 

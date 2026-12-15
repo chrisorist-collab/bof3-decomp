@@ -1,9 +1,7 @@
 /* magic074: code that recurs in other battle magic overlays. */
 #include "magic074_03.h"
 
-typedef struct BMagicVigorSparkleStepHandlers {
-    Callback steps[3];
-} BMagicVigorSparkleStepHandlers;
+typedef StepHandlers3 BMagicVigorSparkleStepHandlers;
 
 static const BMagicVigorSparkleStepHandlers s_BMagicVigorSparkleStepHandlers;
 

@@ -70,14 +70,14 @@ MATCH void Menu_DrawPlayTimeWindow(u16 panel_x, u16 panel_y) {
     TEXT_Format(g_UITextFormatBuffer, g_MenuClockFormat, g_SaveData.play_clock.minutes);
     UI_TextDrawASCII(x + 60, text_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     if (g_SaveData.play_clock.thirtieths < 0xF) {
-        UI_TextDrawString(x + 52, window_y, 0, TEXT_LENGTH_MAX, g_MenuClockColon);
-        UI_TextDrawString(x + 52, y + 7, 0, TEXT_LENGTH_MAX, g_MenuClockColon);
+        UI_TextDrawString(x + 52, window_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_MenuClockColon);
+        UI_TextDrawString(x + 52, y + 7, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_MenuClockColon);
     }
     UI_SpriteDrawRun(x, y, g_MenuClockCaption, 0);
     for (i = 0, caption_x = x + 24; i < 6; i++) {
         UI_SpriteDrawRun(caption_x + i * 8, y, g_MenuCaptionMiddle, 0);
     }
-    UI_SpriteDrawRun(x - 0x10, y, g_MenuCaptionRight, 0);
+    UI_SpriteDrawRun(x - 16, y, g_MenuCaptionRight, 0);
 }
 
 /* Draws the yes/no prompt: left or right flips the choice, Cancel picks No; returns true once Confirm or Cancel is pressed. */
@@ -89,7 +89,7 @@ MATCH u8 Menu_ChooseYesNo(void) {
 
     WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xF);
     flag = &g_MenuYesNoCursor;
-    UI_CursorDraw((u16)(((0x1F - (*flag * 4)) * 8) + 0x1B), 0x18, 0);
+    UI_CursorDraw((u16)(((31 - (*flag * 4)) * 8) + 27), 24, 0);
     pad = g_PadStates[0].pressed;
     if (pad & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));

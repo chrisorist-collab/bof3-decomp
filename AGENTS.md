@@ -14,6 +14,10 @@ all 428 code images compile to the retail bytes (`TARGET_PSX=1`) and build as po
 - Land matching, portability, UB, header, build, and shared-doc fixes on `main` first.
 - Keep `enhanced` limited to hook, widescreen, and enhanced-only seams; integrate `main` into
   `enhanced` with `git merge`, never rebase.
+- **Continuous dogfooding:** `main` is continuously dogfooded by `bof3-classic`, and `enhanced`
+  (forward-merged from `main` with minimal mod/port unblock seams) is continuously dogfooded by
+  `bof3-enhanced`. Every change must verify **both** `MATCHING=1` (428/428 PS1 retail SHA-1
+  byte-match) and `!MATCHING` (native 64-bit build and smoke tests) before landing.
 
 ## Git and pull requests
 

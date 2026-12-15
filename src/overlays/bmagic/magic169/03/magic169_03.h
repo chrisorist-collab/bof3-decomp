@@ -5,15 +5,11 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-typedef struct BMagicBenedictionStepHandlers {
-    Callback steps[4];
-} BMagicBenedictionStepHandlers;
+typedef StepHandlers4 BMagicBenedictionStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicBenedictionStepHandlers, 0x10);
 
-typedef struct BMagicBenedictionSequenceStepHandlers {
-    Callback steps[6];
-} BMagicBenedictionSequenceStepHandlers;
+typedef StepHandlers6 BMagicBenedictionSequenceStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicBenedictionSequenceStepHandlers, 0x18);
 

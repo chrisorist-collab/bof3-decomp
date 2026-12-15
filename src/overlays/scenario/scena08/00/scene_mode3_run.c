@@ -49,7 +49,7 @@ MATCH void Scene_RunMineDragon(void) {
             if (g_ScriptVars[0] != 6) {
                 break;
             }
-            g_ScenarioState.timer    = 0x20;
+            g_ScenarioState.timer    = 32;
             g_ScenarioState.sub_step = 4;
             SND_StartDecrescendo(g_SelectionSepSlots[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
                                  ((u8*)g_SelectionSequences)[g_SaveData.snd_bgm_id * BGM_TRACK_SIZE],
@@ -69,12 +69,12 @@ MATCH void Scene_RunMineDragon(void) {
             if (g_ScriptVars[0] != 0xB) {
                 break;
             }
-            g_ScenarioState.timer    = 0x61;
+            g_ScenarioState.timer    = 97;
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
             if (g_ScenarioState.timer-- == 0) {
-                g_ScenarioState.timer = 0x20;
+                g_ScenarioState.timer = 32;
                 g_ScriptVars[0]++;
                 g_ScenarioState.sub_step = 7;
             }
@@ -146,7 +146,7 @@ MATCH void Scene_RunMineDragon(void) {
                 record->header.flags = ACTOR_FLAG_IN_USE;
                 record->type         = 0x63;
             }
-            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.timer    = 60;
             g_ScenarioState.sub_step = 16;
             break;
         }
@@ -155,7 +155,7 @@ MATCH void Scene_RunMineDragon(void) {
                 break;
             }
             SND_BGMPlay(0x6D, BGM_CUE_LEVEL_DEFAULT, 0x10);
-            g_ScenarioState.timer = 0xA;
+            g_ScenarioState.timer = 10;
             g_ScriptVars[0]++;
             g_ScenarioState.sub_step = 17;
             break;

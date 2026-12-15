@@ -100,7 +100,7 @@ MATCH void Scene_ModeEnterArea(void) {
             Scene_RunScenario(2);
             Scene_SetupParty(2);
             g_AreaDrawFlags       = 0;
-            g_ScenarioState.timer = 0x3C;
+            g_ScenarioState.timer = 60;
         }
     }
     if (g_GameAreaId == AREA_ID_EDEN_TEEPO_FIGHT && g_GameCellType == 0) {
@@ -264,7 +264,7 @@ MATCH static void Scene_RunDesertGuide(void) {
                 Scene_SpawnActor(0x13, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, -ANGLE_45, 0x20, 0);
                 g_ScenarioState.sub_step = 4;
             } else {
-                UI_CursorDraw(0x98, 0x28, 0);
+                UI_CursorDraw(152, 40, 0);
             }
             break;
         case 4:
@@ -277,7 +277,7 @@ MATCH static void Scene_RunDesertGuide(void) {
                 Scene_SpawnActor(0x13, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, ANGLE_90, 0x20, 0);
                 g_ScenarioState.sub_step = 6;
             } else {
-                UI_CursorDraw(0x98, 0x38, 0);
+                UI_CursorDraw(152, 56, 0);
             }
             break;
         case 6:
@@ -298,7 +298,7 @@ MATCH static void Scene_RunDesertGuide(void) {
                 g_ScenarioState.sub_step = 0;
                 *flags &= ~1;
             } else {
-                UI_CursorDraw(0x98, 0x10, 0);
+                UI_CursorDraw(152, 16, 0);
             }
             break;
         case 20:
@@ -360,7 +360,7 @@ MATCH static void Scene_RunManmoFight(void) {
             g_Game.members[2].scale_flag = 1;
             g_Game.members[1].scale_flag = 1;
             g_Game.members[0].scale_flag = 1;
-            g_ScenarioState.timer        = 0xF0;
+            g_ScenarioState.timer        = 240;
             g_ScenarioState.sub_step     = 1;
             break;
         case 1:
@@ -382,7 +382,7 @@ MATCH static void Scene_RunManmoFight(void) {
             }
             g_AreaSceneMode = 1;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 3;
             break;
         case 3:
@@ -399,7 +399,7 @@ MATCH static void Scene_RunManmoFight(void) {
                 break;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
-            g_ScenarioState.timer    = 0x3C;
+            g_ScenarioState.timer    = 60;
             g_ScenarioState.sub_step = 5;
             break;
         case 5:
@@ -418,15 +418,15 @@ MATCH static void Scene_RunManmoFight(void) {
             }
             g_AreaSceneMode = 3;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
-            g_ScenarioState.timer    = 0xD2;
+            g_ScenarioState.timer    = 210;
             g_ScenarioState.sub_step = 7;
             break;
         case 7:
             if (g_ScenarioState.timer != 0) {
                 g_ScenarioState.timer--;
                 Scene_ShakeCameraY(4);
-                if (g_ScenarioState.timer != 0xB4 && g_ScenarioState.timer < 0xB4) {
-                    g_AreaCameraOffsetZ = g_ScenarioState.timer * 0x76C / 0xB4;
+                if (g_ScenarioState.timer != 180 && g_ScenarioState.timer < 180) {
+                    g_AreaCameraOffsetZ = g_ScenarioState.timer * 1900 / 0xB4;
                 }
             } else {
                 g_AreaCameraOffsetZ      = 0;

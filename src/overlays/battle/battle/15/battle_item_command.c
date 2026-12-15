@@ -86,7 +86,7 @@ MATCH static void Battle_SelectItem(void) {
             panel->group_cursor = (old_cursor + 1);
         }
         if (panel->group_first + 7 <= panel->group_cursor) {
-            panel->confirm_timer = 0x10;
+            panel->confirm_timer = 16;
         }
     } else if ((trigger & PADL1) != 0) {
         if (panel->group_first == 0u) {

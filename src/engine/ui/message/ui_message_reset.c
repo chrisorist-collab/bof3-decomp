@@ -13,7 +13,7 @@ MATCH void UI_MessageReset(void) {
     /* FAKE: opaque base anchored at +0x04 keeps one register for the -4..0x2A MessageState accesses (match.h operand fake-match helper). */
     FAKE_OPAQUE(base);
     msg                           = (MessageState*)(base - DECOMP_OFFSETOF(MessageState, flags));
-    msg->state                    = 0;
+    msg->state                    = MESSAGE_STATE_RUN_SCRIPT;
     g_UIMessageState.step         = 0;
     g_UIMessageState.choice_mode  = 0;
     g_UIMessageState.choice_step  = 0;
@@ -21,8 +21,8 @@ MATCH void UI_MessageReset(void) {
     *D_801490BB                   = 0;
     g_UIMessageState.choice_timer = 0;
     stream                        = g_UIMessageState.cursor;
-    msg->flags &= 0x40;
-    if (*stream == 0xC) {
+    msg->flags &= FRONTEND_FLAG_ADVANCE_REQUEST;
+    if (*stream == STRING_BOX) {
         cursor               = msg->cursor;
         msg->cursor          = cursor + 1;
         value                = cursor[1];

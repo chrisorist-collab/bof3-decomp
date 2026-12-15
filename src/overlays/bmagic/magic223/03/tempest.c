@@ -162,7 +162,7 @@ MATCH void BMagic_TempestGustLaunch(void) {
         if (g_Battle.action_id == ABILITY_TEMPEST) {
             SELF(PartyMember)->param.timer = 0;
         } else {
-            SELF(PartyMember)->param.timer = 0x10;
+            SELF(PartyMember)->param.timer = 16;
         }
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->timer     = 0;

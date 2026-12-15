@@ -79,7 +79,7 @@ MATCH static void BMagic_SimoonDomeGrow(void) {
     if (SELF(PartyMember)->arg.count == 4) {
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10U);
     }
-    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 0x1C;
+    g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count * 28;
     counter                      = SELF(PartyMember)->arg.count + 1;
     SELF(PartyMember)->arg.count = counter;
     if ((counter & BYTE_MASK) == 0x8) {

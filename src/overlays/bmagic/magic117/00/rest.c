@@ -1,9 +1,7 @@
 /* magic117: one source file; the bytes show no boundary inside this image. */
 #include "magic117_00.h"
 
-typedef struct BMagicRestFadeStepHandlers {
-    Callback steps[4];
-} BMagicRestFadeStepHandlers;
+typedef StepHandlers4 BMagicRestFadeStepHandlers;
 
 static const BMagicRestFadeStepHandlers g_BMagicRestTintStepHandlers;
 

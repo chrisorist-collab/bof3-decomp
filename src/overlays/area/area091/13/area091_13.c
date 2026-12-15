@@ -143,7 +143,7 @@ MATCH void func_801F312C(void) {
         g_AreaCameraSpeed = 0x20;
         actor->vars[1] += 1;
     }
-    func_801F2ED4(SELF(Actor)->counter * 0xA, 0xFF);
+    func_801F2ED4(SELF(Actor)->counter * 10, 0xFF);
 }
 
 MATCH void func_801F3228(void) {
@@ -250,7 +250,7 @@ MATCH void func_801F3504(void) {
         g_CurrentActor->script_cursor += 1;
         Game_ClearScriptActive();
     }
-    func_801F2ED4(SELF(Actor)->counter * 0xA, 0xFF);
+    func_801F2ED4(SELF(Actor)->counter * 10, 0xFF);
 }
 
 /* func_801F35BC */

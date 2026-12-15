@@ -27,7 +27,7 @@ MATCH void Scene_RunMineEntry(void) {
             break;
         case SCENE_MINE_ENTRY_WAIT_SCRIPT:
             if (g_ScriptVars[3] == 0x20) {
-                g_SaveData.scene_event_timer = 0x10;
+                g_SaveData.scene_event_timer = 16;
                 g_SaveData.scene_event.step  = SCENE_MINE_ENTRY_DELAY_WARP;
             }
             break;

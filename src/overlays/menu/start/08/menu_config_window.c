@@ -100,8 +100,8 @@ MATCH static void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index,
             UI_CursorDraw((x + 4) & HALF_MASK, y & HALF_MASK, 0);
         }
     } else {
-        UI_TextDrawString((s16)(x + 58) - (strlen(work.fields.chosen.text[option_index]) * 4), (s16)(y + 2), 0,
-                          TEXT_LENGTH_MAX, work.fields.chosen.text[option_index]);
+        UI_TextDrawString((s16)(x + 58) - (strlen(work.fields.chosen.text[option_index]) * 4), (s16)(y + 2),
+                          UI_TEXT_NORMAL, TEXT_LENGTH_MAX, work.fields.chosen.text[option_index]);
     }
     line = GFX_CURSOR(LINE_F2);
     SetLineF2(line);
@@ -175,11 +175,11 @@ MATCH static void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     /* FAKE: a second name for the row pointer reorders the allocator's pseudo numbers. */
     row   = (entry = table.rows[index]);
     /* The window style and auto run read as bytes 2 and 6 of the option block the message speed heads. */
-    UI_WindowDraw(x, y, 84, 16, 0, ((u8*)&g_SaveData.message_speed)[2]);
+    UI_WindowDraw(x, y, 84, 16, UI_WINDOW_STYLE_PLAIN, ((u8*)&g_SaveData.message_speed)[2]);
     icon = *row;
     row++;
     text_left = x + 32;
-    UI_TextDraw(text_left - icon * 4, y + 1, 0, 6, row);
+    UI_TextDraw(text_left - icon * 4, y + 1, UI_TEXT_NORMAL, 6, row);
     /* FAKE: block boundary keeps the auto-run read relative to the window-style base. */
     FAKE_ORDER_FENCE();
     if (index != 1) {
@@ -201,7 +201,7 @@ MATCH static void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
 
 /* func_801E30FC */
 MATCH static void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags) {
-    char captions[8][3] = {"\x80", "\x81", "\x82", "\x83", "L", "R", "1", "2"};
+    char captions[8][3] = {T_BTN_CIRCLE, T_BTN_CROSS, T_BTN_TRIANGLE, T_BTN_SQUARE, "L", "R", "1", "2"};
     /* FAKE: retail keeps the row y in s0. */
     FAKE_REG(u16, y, "s0");
 
@@ -209,17 +209,17 @@ MATCH static void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags
     if (flags & 0x20) {
         UI_TextDraw(caption_x + 6, y + 1, UI_TEXT_HIGHLIGHT, 3, captions[0]);
     } else if (flags & 0x40) {
-        UI_TextDraw(caption_x + 6, y + 1, 1, 3, captions[1]);
+        UI_TextDraw(caption_x + 6, y + 1, UI_TEXT_STATUS, 3, captions[1]);
     } else if (flags & 0x10) {
-        UI_TextDraw(caption_x + 6, y + 1, 6, 3, captions[2]);
+        UI_TextDraw(caption_x + 6, y + 1, UI_TEXT_TRIANGLE, 3, captions[2]);
     } else if (flags & 0x80) {
-        UI_TextDraw(caption_x + 6, y + 1, 5, 3, captions[3]);
+        UI_TextDraw(caption_x + 6, y + 1, UI_TEXT_SQUARE, 3, captions[3]);
     } else if (flags & 0x4) {
         UI_TextDraw(caption_x + 4, y + 1, UI_TEXT_NORMAL, 3, captions[4]);
-        UI_TextDrawString(caption_x + 12, y + 5, 0, 1, captions[6]);
+        UI_TextDrawString(caption_x + 12, y + 5, UI_TEXT_NORMAL, 1, captions[6]);
     } else if (flags & 0x8) {
         UI_TextDraw(caption_x + 4, y + 1, UI_TEXT_NORMAL, 3, captions[5]);
-        UI_TextDrawString(caption_x + 12, y + 5, 0, 1, captions[6]);
+        UI_TextDrawString(caption_x + 12, y + 5, UI_TEXT_NORMAL, 1, captions[6]);
     } else if (flags & 0x100) {
         GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
         y = (y + 3) & HALF_MASK;

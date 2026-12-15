@@ -5,9 +5,11 @@
 
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_FIRE_WHIP_DIR_COUNT 5
+
 /* D_801EEC04 */
 extern Callback g_BMagicFireWhipModeHandlers[];
-extern s32      g_BMagicFireWhipDirs[][2];
+extern Offset2  g_BMagicFireWhipDirs[BMAGIC_FIRE_WHIP_DIR_COUNT];
 
 /* func_800AF0F8 */
 void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, u8 size, u8 seed);

@@ -32,7 +32,7 @@ MATCH void func_801F2C48(void) {
     first->tint.rgb.r = 0;
 
     second        = SELF(Actor);
-    second->timer = 0x5A;
+    second->timer = 90;
 
     third              = SELF(Actor);
     third->header.mode = 1;

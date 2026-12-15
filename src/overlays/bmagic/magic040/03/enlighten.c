@@ -1,9 +1,7 @@
 /* magic040: one source file; the bytes show no boundary inside this image. */
 #include "magic040_03.h"
 
-typedef struct BMagicEnlightenRaysStepHandlers {
-    Callback steps[4];
-} BMagicEnlightenRaysStepHandlers;
+typedef StepHandlers4 BMagicEnlightenRaysStepHandlers;
 
 static const BMagicEnlightenRaysStepHandlers s_BMagicEnlightenRayStepHandlers;
 
@@ -146,7 +144,7 @@ MATCH static void BMagic_EnlightenRingStart(void) {
     SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     BMagic_EnlightenAnchorToActor(g_Self);
-    SELF(PartyMember)->param.timer = 0xB;
+    SELF(PartyMember)->param.timer = 11;
     SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->timer       = 128;
     SELF(PartyMember)->header.step += 1;

@@ -1,9 +1,7 @@
 /* magic124: one source file; the bytes show no boundary inside this image. */
 #include "magic124_03.h"
 
-typedef struct BMagicThunderBreathStepHandlers {
-    Callback steps[4];
-} BMagicThunderBreathStepHandlers;
+typedef StepHandlers4 BMagicThunderBreathStepHandlers;
 
 static const BMagicThunderBreathStepHandlers s_BMagicThunderBreathStepHandlers;
 static Callback                              s_BMagicThunderBreathSparkStepHandlers[3];

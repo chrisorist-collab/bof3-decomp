@@ -37,7 +37,7 @@ MATCH void Scene_RunAngelTower(void) {
                 g_SpawnedActors[g_SceneCameraActorSlot].pos.z.fixed =
                     TO_COORD(Area_HeightSample(g_SpawnedActors[g_SceneCameraActorSlot].pos.x.fixed, TO_COORD_HALF(31)));
             }
-            g_ScenarioState.timer    = 0x5F;
+            g_ScenarioState.timer    = 95;
             g_ScenarioState.sub_step = 3;
             break;
         case 3:
@@ -66,7 +66,7 @@ MATCH void Scene_RunAngelTower(void) {
             if (g_ScriptVars[0] != 0x29) {
                 break;
             }
-            g_ScenarioState.timer    = 0x78;
+            g_ScenarioState.timer    = 120;
             g_ScenarioState.sub_step = 6;
             break;
         case 6:
@@ -104,7 +104,7 @@ MATCH void Scene_RunAngelTower(void) {
             if (g_ScriptVars[0] != 0x32) {
                 break;
             }
-            g_ScenarioState.timer    = 0x5A;
+            g_ScenarioState.timer    = 90;
             g_ScenarioState.sub_step = 9;
             break;
         case 9:
@@ -118,7 +118,7 @@ MATCH void Scene_RunAngelTower(void) {
             if (g_ScriptVars[0] != 0x35) {
                 break;
             }
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 11;
             break;
         case 11:

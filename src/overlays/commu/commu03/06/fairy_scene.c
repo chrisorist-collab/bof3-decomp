@@ -31,7 +31,7 @@ MATCH void Fairy_InitMusicRoom(void) {
         }
         g_TextVariables[i][5] = 0;
     }
-    g_FairyMusicSlideTimer = 4;
+    g_FairyMusicSlideTimer = FAIRY_MUSIC_SLIDE_FRAMES;
     g_FairyMusicTrackIndex = 0;
     g_FairyMusicSavedBGM   = g_SaveData.snd_bgm_id;
     g_CommuSubStep++;
@@ -43,7 +43,8 @@ MATCH void Fairy_SlideInMusicRoom(void) {
 
     tick                   = g_FairyMusicSlideTimer - 1;
     g_FairyMusicSlideTimer = tick;
-    Fairy_DrawMusicRoom(0x32, (s16)(0x28 - ((tick & BYTE_MASK) * 0x32)));
+    Fairy_DrawMusicRoom(FAIRY_MUSIC_WINDOW_X,
+                        (s16)(FAIRY_MUSIC_WINDOW_Y - ((tick & BYTE_MASK) * FAIRY_MUSIC_SLIDE_STEP_Y)));
     if (g_FairyMusicSlideTimer == 0) {
         g_CommuSubStep = 0;
         g_CommuStep += 1;
@@ -81,7 +82,7 @@ MATCH void Fairy_SelectMusicTrack(void) {
                 g_FairyMusicTrackIndex = count;
             }
         }
-        Fairy_DrawMusicRoom(0x32, 0x28);
+        Fairy_DrawMusicRoom(FAIRY_MUSIC_WINDOW_X, FAIRY_MUSIC_WINDOW_Y);
     } else {
         held = *pad;
         if ((held & PADRdown) != 0) {
@@ -100,7 +101,7 @@ MATCH void Fairy_SelectMusicTrack(void) {
             g_CommuSubStep = 0;
             g_CommuStep += 1;
         }
-        Fairy_DrawMusicRoom(0x32, 0x28);
+        Fairy_DrawMusicRoom(FAIRY_MUSIC_WINDOW_X, FAIRY_MUSIC_WINDOW_Y);
     }
 }
 
@@ -112,7 +113,7 @@ MATCH void Fairy_PlayMusicTrack(void) {
         SND_BGMPlay(cue, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         g_CommuSubStep = 0;
     }
-    Fairy_DrawMusicRoom(0x32, 0x28);
+    Fairy_DrawMusicRoom(FAIRY_MUSIC_WINDOW_X, FAIRY_MUSIC_WINDOW_Y);
 }
 
 /* func_801D1058 */
@@ -131,7 +132,7 @@ MATCH void Fairy_RestoreMusicRoomBGM(void) {
         }
     }
     SND_BGMRequest(g_FairyMusicSavedBGM);
-    Fairy_DrawMusicRoom(0x32, 0x28);
+    Fairy_DrawMusicRoom(FAIRY_MUSIC_WINDOW_X, FAIRY_MUSIC_WINDOW_Y);
     g_CommuSubStep += 1;
 }
 
@@ -142,7 +143,7 @@ MATCH void Fairy_PlayRestoredBGM(void) {
         g_FairyMusicSlideTimer = 0;
         g_CommuSubStep += 1;
     }
-    Fairy_DrawMusicRoom(0x32, 0x28);
+    Fairy_DrawMusicRoom(FAIRY_MUSIC_WINDOW_X, FAIRY_MUSIC_WINDOW_Y);
 }
 
 /* func_801D1184 */
@@ -151,8 +152,8 @@ MATCH void Fairy_SlideOutMusicRoom(void) {
 
     count                  = g_FairyMusicSlideTimer + 1;
     g_FairyMusicSlideTimer = count;
-    Fairy_DrawMusicRoom(0x32, (s16)(0x28 - count * 0x32));
-    if (g_FairyMusicSlideTimer == 4) {
+    Fairy_DrawMusicRoom(FAIRY_MUSIC_WINDOW_X, (s16)(FAIRY_MUSIC_WINDOW_Y - count * FAIRY_MUSIC_SLIDE_STEP_Y));
+    if (g_FairyMusicSlideTimer == FAIRY_MUSIC_SLIDE_FRAMES) {
         MESSAGE_START_WAIT(MSG_AREA175_THANKS_COME_BACK);
         g_CommuSubStep += 1;
     }
@@ -171,32 +172,35 @@ MATCH static void Fairy_DrawMusicRoom(s16 x, s16 y) {
     s32       sums[2];
     POLY_FT4* prim;
 
-    FAKE_NO_PROTO(UI_WindowDraw)(x, y, 0xDC, 0x6E, 0xF0, (s8)g_SaveData.window_style);
-    UI_WindowDrawOutline(x + 4, y + 4, 0xD2, 0x66, 0);
-    UI_WindowDrawOutline(x + 8, y + 8, 0xCA, 0x5E, 0);
-    UI_WindowDrawOutline(x + 0x10, y + 0x12, 0xBC, 0x22, 1);
+    /* Retail called UI_WindowDraw unprototyped; prototyping turns (s8) lb into lbu. */
+    FAKE_NO_PROTO(UI_WindowDraw)
+    (x, y, FAIRY_MUSIC_WINDOW_WIDTH, FAIRY_MUSIC_WINDOW_HEIGHT, UI_WINDOW_OPEN_ALL, (s8)g_SaveData.window_style);
+    UI_WindowDrawOutline(x + 4, y + 4, 210, 102, UI_WINDOW_OUTLINE_PLAIN);
+    UI_WindowDrawOutline(x + 8, y + 8, 202, 94, UI_WINDOW_OUTLINE_PLAIN);
+    UI_WindowDrawOutline(x + 16, y + 18, 188, 34, UI_WINDOW_OUTLINE_BLEND);
 
     if (g_SaveData.snd_bgm_id == g_FairyMusicTrackIds[g_FairyMusicTrackIndex]) {
-        UI_TextDraw(x + 0x14, y + 0x17, 2, TEXT_LENGTH_MAX,
-                    MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMusicTrackIndex + 0x271));
+        UI_TextDraw(x + 20, y + 23, UI_TEXT_HIGHLIGHT, TEXT_LENGTH_MAX,
+                    MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMusicTrackIndex + FAIRY_MUSIC_TRACK_MESSAGE_BASE));
     } else {
-        UI_TextDraw(x + 0x14, y + 0x17, 0, TEXT_LENGTH_MAX,
-                    MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMusicTrackIndex + 0x271));
+        UI_TextDraw(x + 20, y + 23, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                    MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMusicTrackIndex + FAIRY_MUSIC_TRACK_MESSAGE_BASE));
     }
 
-    FAKE_NO_PROTO(UI_WindowDraw)(x + 0x48, y + 0x3C, 0x7C, 0xE, 1, (s8)g_SaveData.window_style);
-    UI_WindowDrawOutline(x + 0x48, y + 0x3C, 0x7C, 0xE, 1);
+    /* Retail called UI_WindowDraw unprototyped; prototyping turns (s8) lb into lbu. */
+    FAKE_NO_PROTO(UI_WindowDraw)(x + 72, y + 60, 124, 14, UI_WINDOW_STYLE_DARK, (s8)g_SaveData.window_style);
+    UI_WindowDrawOutline(x + 72, y + 60, 124, 14, UI_WINDOW_OUTLINE_BLEND);
 
     if (g_SndMono == 0) {
-        Fairy_DrawFontText(x + 0x10, y + 0x40, 0, g_FairyMusicStereoLabel);
+        Fairy_DrawFontText(x + 16, y + 64, UI_TEXT_NORMAL, g_FairyMusicStereoLabel);
     } else {
-        Fairy_DrawFontText(x + 0x10, y + 0x40, 0, g_FairyMusicMonoLabel);
+        Fairy_DrawFontText(x + 16, y + 64, UI_TEXT_NORMAL, g_FairyMusicMonoLabel);
     }
-    Fairy_DrawFontText(x + 0x20, y + 0x54, 0, g_FairyMusicControlsLabel);
-    UI_TextDrawString(x + 0x44, y + 0x54, 0, 3, g_FairyMusicArrowLabel);
-    UI_TextDrawString(x + 0x5C, y + 0x54, 3, 1, g_FairyMusicPlayGlyph);
-    UI_TextDrawString(x + 0x94, y + 0x54, 0, 3, g_FairyMusicArrowLabel);
-    UI_TextDrawString(x + 0xAC, y + 0x54, 3, 1, g_FairyMusicExitGlyph);
+    Fairy_DrawFontText(x + 32, y + 84, UI_TEXT_NORMAL, g_FairyMusicControlsLabel);
+    UI_TextDrawString(x + 68, y + 84, UI_TEXT_NORMAL, 3, g_FairyMusicArrowLabel);
+    UI_TextDrawString(x + 92, y + 84, UI_TEXT_ACCENT, 1, g_FairyMusicPlayGlyph);
+    UI_TextDrawString(x + 148, y + 84, UI_TEXT_NORMAL, 3, g_FairyMusicArrowLabel);
+    UI_TextDrawString(x + 172, y + 84, UI_TEXT_ACCENT, 1, g_FairyMusicExitGlyph);
 
     sums[0] = 0;
     sums[1] = 0;
@@ -241,7 +245,7 @@ MATCH static void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text) {
     u8        c;
     u8        u;
 
-    color = (clut & 0x3F) | STAGE_PALETTE_CLUT;
+    color = (clut & TEXT_PALETTE_CLUT_MASK) | STAGE_PALETTE_CLUT;
     c     = *text;
     while (c != 0) {
         if (c != ' ') {
@@ -289,20 +293,21 @@ static const char s_gap_801D0C3C[8]  = "TITLE";
 void Fairy_EndCommuScene(void);
 
 /* D_801D18C8 */
-Callback   g_Commu03StepHandlers[3]      = {Fairy_RunMusicRoomOpen, Fairy_RunMusicRoomSelect, Fairy_RunMusicRoomClose};
+Callback   g_Commu03StepHandlers[COMMU03_STEP_COUNT]        = {Fairy_RunMusicRoomOpen, Fairy_RunMusicRoomSelect,
+                                                               Fairy_RunMusicRoomClose};
 /* D_801D18D4 */
-Callback   g_Commu03Step0StepHandlers[2] = {Fairy_InitMusicRoom, Fairy_SlideInMusicRoom};
+Callback   g_Commu03Step0StepHandlers[COMMU03_STEP0_COUNT]  = {Fairy_InitMusicRoom, Fairy_SlideInMusicRoom};
 /* D_801D18DC */
-Callback   g_Commu03Step1StepHandlers[2] = {Fairy_SelectMusicTrack, Fairy_PlayMusicTrack};
+Callback   g_Commu03Step1StepHandlers[COMMU03_STEP1_COUNT]  = {Fairy_SelectMusicTrack, Fairy_PlayMusicTrack};
 /* D_801D18E4 */
-Callback   g_Commu03Step2StepHandlers[4] = {Fairy_RestoreMusicRoomBGM, Fairy_PlayRestoredBGM, Fairy_SlideOutMusicRoom,
-                                            Fairy_EndCommuScene};
+Callback   g_Commu03Step2StepHandlers[COMMU03_STEP2_COUNT]  = {Fairy_RestoreMusicRoomBGM, Fairy_PlayRestoredBGM,
+                                                               Fairy_SlideOutMusicRoom, Fairy_EndCommuScene};
 /* D_801D18F4 */
 u8         g_FairyMusicArrowLabel[FAIRY_MUSIC_GLYPH_LENGTH] = ">>>";
 /* D_801D18F8 */
-u8         g_FairyMusicPlayGlyph[FAIRY_MUSIC_GLYPH_LENGTH]  = {0x81, 0x00, 0x00, 0x00};
+u8         g_FairyMusicPlayGlyph[FAIRY_MUSIC_GLYPH_LENGTH]  = {STRING_BTN_CROSS, STRING_END, STRING_END, STRING_END};
 /* D_801D18FC */
-u8         g_FairyMusicExitGlyph[FAIRY_MUSIC_GLYPH_LENGTH]  = {0x82, 0x00, 0x00, 0x00};
+u8         g_FairyMusicExitGlyph[FAIRY_MUSIC_GLYPH_LENGTH]  = {STRING_BTN_TRIANGLE, STRING_END, STRING_END, STRING_END};
 static u8* s_gap_801D1900                                   = (u8*)s_gap_801D0C3C;
 /* D_801D1904 */
 u8*        g_FairyMusicStereoLabel                          = (u8*)s_gap_801D0C34;

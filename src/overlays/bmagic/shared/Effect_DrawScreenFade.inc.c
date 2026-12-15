@@ -7,7 +7,7 @@ MATCH static void Effect_DrawScreenFade(void) {
 
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
     prim  = (POLY_G4*)g_GfxPrimCursor;
-    shade = SELF(PartyMember)->arg.count * 0x10;
+    shade = SELF(PartyMember)->arg.count * 16;
     SetPolyG4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT() - 1, 0, HOOK_VIEWPORT_LEFT(), 0x78,

@@ -1227,7 +1227,7 @@ MATCH void Scene_RunDolphinBattle(void) {
             break;
         case 4:
             if (WINDOW_EFFECT_IDLE()) {
-                g_ScenarioState.timer    = 0x1E;
+                g_ScenarioState.timer    = 30;
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.sub_step = 5;
             }
@@ -1252,7 +1252,7 @@ MATCH void Scene_RunDolphinBattle(void) {
             break;
         case 7:
             if (WINDOW_EFFECT_IDLE()) {
-                g_ScenarioState.timer    = 0x1E;
+                g_ScenarioState.timer    = 30;
                 g_ScenarioState.sub_step = 8;
             }
             break;
@@ -1313,7 +1313,7 @@ MATCH void Scene_RunDolphinBattle(void) {
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngle.vy;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x48;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x30;
-                    g_ScenarioState.timer                                       = 0x30;
+                    g_ScenarioState.timer                                       = 48;
                     g_ScenarioState.sub_step                                    = 0xE;
                 }
             }

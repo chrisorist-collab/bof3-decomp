@@ -60,12 +60,12 @@ MATCH void UI_MessageRunScript(void) {
             case STRING_OFFSET:
             case STRING_CURSOR:
                 break;
-            case 0x100: /* retail switch sentinel (unreachable for u8) */
-                CHAN_FLAGS(chan) |= 0x100;
+            case STRING_SENTINEL:
+                CHAN_FLAGS(chan) |= FRONTEND_FLAG_FORCE_STEP;
                 break;
             case STRING_SE:
                 *s5 += 1;
-                SND_SEPlay(*g_UIMessageState.cursor | 0x200);
+                SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, *g_UIMessageState.cursor));
                 break;
             case STRING_END:
                 if (CHAN_FLAGS(chan) & FRONTEND_FLAG_TIMER_ACTIVE) {
@@ -73,7 +73,7 @@ MATCH void UI_MessageRunScript(void) {
                     CHAN_CURSOR(chan) = CHAN_RETURN(chan);
                 } else {
                     loop             = 0;
-                    CHAN_STATE(chan) = 2;
+                    CHAN_STATE(chan) = MESSAGE_STATE_END;
                 }
                 break;
             case STRING_BOXEND:
@@ -81,15 +81,15 @@ MATCH void UI_MessageRunScript(void) {
                 loop                       = 0;
                 MS_CURSOR_AT(s4, count)    = step_cursor + 1;
                 s4[0]                      = step_cursor[1];
-                s4[MS_DELTA(count, state)] = 7;
+                s4[MS_DELTA(count, state)] = MESSAGE_STATE_BOX_END;
                 break;
             case STRING_GAP:
                 loop                       = 0;
-                s4[MS_DELTA(count, state)] = 1;
+                s4[MS_DELTA(count, state)] = MESSAGE_STATE_WAIT_TIMER;
                 s4[0] += 8;
                 break;
             case STRING_PAGE:
-                g_UIMessageState.state = 3;
+                g_UIMessageState.state = MESSAGE_STATE_PAGE;
                 loop                   = 0;
                 break;
             case STRING_CHOICE:
@@ -104,9 +104,9 @@ MATCH void UI_MessageRunScript(void) {
                 hi                               = *p >> 4;
                 s2[1]                            = hi;
                 if (hi == 0) {
-                    s2[MS_DELTA(window.step_id, state)] = 5;
+                    s2[MS_DELTA(window.step_id, state)] = MESSAGE_STATE_SCROLL_CHOICE;
                 } else {
-                    s2[MS_DELTA(window.step_id, state)] = 4;
+                    s2[MS_DELTA(window.step_id, state)] = MESSAGE_STATE_CHOICE;
                 }
                 break;
             case STRING_VAR:
@@ -116,15 +116,15 @@ MATCH void UI_MessageRunScript(void) {
                 CHAN_FLAGS(chan) |= FRONTEND_FLAG_TIMER_ACTIVE;
                 CHAN_RETURN(chan)                   = next7;
                 block                               = *g_UIMessageState.cursor;
-                chan[MS_DELTA(flags, return_count)] = 0x21;
-                CHAN_CURSOR(chan)                   = ((u8*)&g_TextVariables[0][0] - 1) + (block << 5);
+                chan[MS_DELTA(flags, return_count)] = TEXT_VARIABLE_LENGTH + 1;
+                CHAN_CURSOR(chan) = ((u8*)&g_TextVariables[0][0] - 1) + (block << TEXT_VARIABLE_SHIFT);
                 break;
             case STRING_GOTO:
                 CHAN_FLAGS(chan) |= FRONTEND_FLAG_TIMER_ACTIVE;
                 CHAN_RETURN(chan)                   = CHAN_CURSOR(chan);
                 idx                                 = g_CharSlot[g_Game.members[0].chr.character_id];
                 loop                                = 0;
-                chan[MS_DELTA(flags, return_count)] = 6;
+                chan[MS_DELTA(flags, return_count)] = CHARACTER_NAME_LENGTH + 1;
                 CHAN_CURSOR(chan)                   = (u8*)&D_80144967 + idx * PARTY_RECORD_STRIDE;
                 break;
             case STRING_INSERT:
@@ -134,7 +134,7 @@ MATCH void UI_MessageRunScript(void) {
                 CHAN_FLAGS(chan) |= FRONTEND_FLAG_TIMER_ACTIVE;
                 CHAN_RETURN(chan)                   = next4;
                 idx                                 = *g_UIMessageState.cursor;
-                chan[MS_DELTA(flags, return_count)] = 6;
+                chan[MS_DELTA(flags, return_count)] = CHARACTER_NAME_LENGTH + 1;
                 CHAN_CURSOR(chan)                   = (u8*)&D_80144967 + idx * PARTY_RECORD_STRIDE;
                 break;
             case STRING_STYLE:
@@ -167,7 +167,7 @@ MATCH void UI_MessageRunScript(void) {
                 CHAN_CURSOR(chan) = base8;
                 CHAN_CURSOR(chan) = base8 + HALF_AT(g_UIMessageState.cursor, v * 2);
                 HOOK_TextObserve(g_UIMessageState.cursor + 1, HOOK_TEXT_LINK, 0, v);
-                chan[MS_DELTA(flags, return_count)] = 0x11;
+                chan[MS_DELTA(flags, return_count)] = TEXT_LINK_MAX_LENGTH + 1;
                 break;
             case STRING_STYLE_ALT:
             case STRING_WAIT:
@@ -189,9 +189,9 @@ MATCH void UI_MessageRunScript(void) {
                         chan[MS_DELTA(flags, count)] = 3;
                     }
                     if (chan[MS_DELTA(flags, count)] == 0) {
-                        CHAN_STATE(chan) = 0;
+                        CHAN_STATE(chan) = MESSAGE_STATE_RUN_SCRIPT;
                     } else {
-                        CHAN_STATE(chan) = 1;
+                        CHAN_STATE(chan) = MESSAGE_STATE_WAIT_TIMER;
                     }
                     loop = 0;
                 }

@@ -74,7 +74,7 @@ MATCH s32 Area_SwitchHook(s32 cell_x, s32 cell_y) {
         flag_id += 1;
         roll >>= 1;
     } while ((sptr)flag_id < (sptr)(D_801F2E90 + 3));
-    Scene_StartToggleLock(0xF);
+    Scene_StartToggleLock(15);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x06));
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
     return 1;

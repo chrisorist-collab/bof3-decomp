@@ -1,4 +1,5 @@
 #include "audio/bgm.h"
+#include "common/facing.h"
 #include "common/geometry.h"
 #include "sys/cd_format.h"
 #include "sys/loader_tail.h"
@@ -6,7 +7,7 @@
 /* Route, step and lookup tables of the resident executable. */
 
 /* D_80181AC0 */
-const Offset2 g_FacingOffsets[8] = {
+const Offset2 g_FacingOffsets[FACING_COUNT] = {
     {-2048, -2048},
     {0,     -2048},
     {1024,  -1024},
@@ -19,7 +20,7 @@ const Offset2 g_FacingOffsets[8] = {
 
 /* The x and y cell step of each of the eight facings. */
 /* D_80181B00 */
-const s8 g_FacingCellSteps[8][2] = {
+const Step2 g_FacingCellSteps[FACING_COUNT] = {
     {-1, -1},
     {0,  -1},
     {1,  -1},
@@ -77,7 +78,7 @@ const u8 g_AreaClimbRiseSteps[12] = {
 };
 
 /* D_80181B94 */
-const Offset2 g_FacingStepOffsets[8] = {
+const Offset2 g_FacingStepOffsets[FACING_COUNT] = {
     {-32768, -32768},
     {0,      -32768},
     {32768,  -32768},

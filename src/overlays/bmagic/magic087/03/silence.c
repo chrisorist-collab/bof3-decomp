@@ -135,7 +135,7 @@ MATCH void BMagic_SilenceChildRing(void) {
         timer                                  = SELF(PartyMember)->timer - 1;
         SELF(PartyMember)->timer               = timer;
         if (timer == 0) {
-            SELF(PartyMember)->param.timer = 0x82;
+            SELF(PartyMember)->param.timer = 130;
             SELF(PartyMember)->arg.count   = 0;
             SELF(PartyMember)->header.step += 1;
         }
@@ -166,7 +166,7 @@ MATCH void BMagic_SilenceChildGrow(void) {
 MATCH void BMagic_SilenceChildEnd(void) {
     PartyMember* work;
 
-    if (SELF(PartyMember)->param.timer == 0x80) {
+    if (SELF(PartyMember)->param.timer == 128) {
         work              = (PartyMember*)g_BattleEffectBattler;
         work->param.timer = work->param.timer - 1;
         Effect_Reset();

@@ -102,7 +102,7 @@ MATCH static void Area_SparkScatter(void) {
         D_801181DC->flags     = 1;
         D_801181DC->stage     = 0;
         D_801181DC->half_size = 0;
-        D_801181DC->timer     = 0x40;
+        D_801181DC->timer     = 64;
         D_801181DC->unk_26    = 7;
         D_801181DC->count     = 4;
         i++;
@@ -197,7 +197,7 @@ MATCH static void Area_ShardsEmit(void) {
     SELF(Actor)->timer = timer;
     if (timer == 0) {
         task        = SELF(Actor);
-        task->timer = 0x40;
+        task->timer = 64;
         task->vel.x = TO_COORD(32);
         SELF(Actor)->header.mode += 1;
     }

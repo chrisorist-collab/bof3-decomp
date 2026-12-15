@@ -415,7 +415,7 @@ g_MenuLabelExp = { addr = 0x801EC960, type = "u8", size = 0x4, source = "The EXP
 g_MenuLabelNext = { addr = 0x801EC964, type = "u8", size = 0x8, source = "The NEXT caption of the experience window." }
 g_MenuPortraitAtlas = { addr = 0x801EC96C, type = "u8", size = 0x30, source = "4-byte portrait atlas records read by Menu_DrawPortrait by atlas index; Menu_DrawItemRow also draws its HP and AP label texts from offsets 0x30, 0x36, 0x3C and 0x42." }
 g_MenuStatLabels = { addr = 0x801EC99C, type = "u8", size = 0x18, source = "The stat labels Pwr, Def, Int and Agl, 6 bytes each, that the equipment rows draw." }
-g_MenuFormationArrow = { addr = 0x801EC9B4, type = "s32", size = 0x18, source = "The three corners of the formation preview's ground arrow, x and y." }
+g_MenuFormationArrow = { addr = 0x801EC9B4, type = "Offset2", size = 0x18, source = "The three corners of the formation preview's ground arrow, x and y." }
 g_MenuCaptionIcon = { addr = 0x801EC9CC, type = "u8", size = 0x4, source = "Icon and label record drawn at the right of the zenny caption by Menu_DrawZennyWindow." }
 g_MenuClockColon = { addr = 0x801EC9D0, type = "u8", size = 0x4, source = "Colon text Menu_DrawPlayTimeWindow draws twice between hours and minutes while g_PlayClock.thirtieths is below 15." }
 g_MenuCommandLabels = { addr = 0x801ECA80, size = 0x5C, source = "Button text by label id; Menu_DrawCommandRow draws the entry named by g_MenuCommandRows on each button." }
@@ -486,8 +486,8 @@ g_FormationPickColumn = { addr = 0x801ED678, type = "s8", size = 0x1, source = "
 g_FormationPickRow = { addr = 0x801ED67C, type = "s8", size = 0x1, source = "row of the first picked cell, 0x7F until picked (Menu_UpdateFormation)" }
 g_FormationCells = { addr = 0x801ED680, type = "u8", size = 0x9, source = "3x3 formation grid cell flags: column 0 member present, 1..2 cell usable (Menu_OpenFormation)" }
 g_MenuPartyCommand = { addr = 0x801ED68C, type = "u8", size = 0x1, source = "selected party screen command: 0 formation, 1 party change (Menu_ChoosePartyCommand)" }
-g_MenuFormationArrowTurned = { addr = 0x801ED6A8, type = "s32", size = 0x18, source = "The ground arrow corners turned by the preview angle, x at twice the scale of y." }
-g_MenuFormationSpots = { addr = 0x801ED6C0, type = "s32", size = 0x18, source = "Each party member's formation offset turned by the preview angle; Menu_DrawFormationPreview sorts them back to front with the member order." }
+g_MenuFormationArrowTurned = { addr = 0x801ED6A8, type = "Offset2", size = 0x18, source = "The ground arrow corners turned by the preview angle, x at twice the scale of y." }
+g_MenuFormationSpots = { addr = 0x801ED6C0, type = "Offset2", size = 0x18, source = "Each party member's formation offset turned by the preview angle; Menu_DrawFormationPreview sorts them back to front with the member order." }
 g_MenuEquipChoiceIds = { addr = 0x801ED6D8, type = "u8", size = 0x80, source = "the item ids of the equip list: the inventory rows the party member can equip in the chosen slot, then zeros" }
 g_MenuEquipChoiceCounts = { addr = 0x801ED758, type = "u8", size = 0x80, source = "the held counts of the g_MenuEquipChoiceIds rows" }
 g_MenuStartTimer = { addr = 0x801ED7F0, type = "s8", size = 0x1, source = "Slide timer of the start menu: func_801E5BCC counts it up to 4 as the slide offset of SAVE_DrawSlots, func_801E5E30 counts it down to 0 and then restores the step." }

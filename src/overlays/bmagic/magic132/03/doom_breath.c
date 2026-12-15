@@ -115,7 +115,7 @@ MATCH static void BMagic_DoomBreathOrbLaunch(void) {
         SELF(PartyMember)->vars[1]     = 0;
         SELF(PartyMember)->pos.z.fixed = z;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->param.timer = 0x1A;
+        SELF(PartyMember)->param.timer = 26;
         SELF(PartyMember)->arg.count   = 0x2C;
         SELF(PartyMember)->timer       = 0;
         SELF(PartyMember)->vars[4]     = 0;

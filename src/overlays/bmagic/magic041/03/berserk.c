@@ -1,13 +1,9 @@
 /* magic041: one source file; the bytes show no boundary inside this image. */
 #include "magic041_03.h"
 
-typedef struct BMagicBerserkRingStepHandlers {
-    Callback steps[3];
-} BMagicBerserkRingStepHandlers;
+typedef StepHandlers3 BMagicBerserkRingStepHandlers;
 
-typedef struct BMagicBerserkGlowStepHandlers {
-    Callback steps[4];
-} BMagicBerserkGlowStepHandlers;
+typedef StepHandlers4 BMagicBerserkGlowStepHandlers;
 
 static const BMagicBerserkRingStepHandlers s_BMagicBerserkRingStepHandlers;
 static const BMagicBerserkGlowStepHandlers s_BMagicBerserkGlowStepHandlers;

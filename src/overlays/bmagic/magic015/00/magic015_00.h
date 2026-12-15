@@ -14,21 +14,15 @@ typedef enum BMagicChargeEffectMode {
 /* The effect Flying Kick starts; modes 1 and 2 belong to the other entries. */
 #define BMAGIC_FLYING_KICK_EFFECT_IMAGE 3
 
-typedef struct BMagicFlyingKickModeHandlers {
-    Callback steps[4];
-} BMagicFlyingKickModeHandlers;
+typedef StepHandlers4 BMagicFlyingKickModeHandlers;
 
 ASSERT_PSX_SIZE(BMagicFlyingKickModeHandlers, 0x10);
 
-typedef struct BMagicChargeLeadStepHandlers {
-    Callback steps[8];
-} BMagicChargeLeadStepHandlers;
+typedef StepHandlers8 BMagicChargeLeadStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicChargeLeadStepHandlers, 0x20);
 
-typedef struct BMagicChargeTrailStepHandlers {
-    Callback steps[5];
-} BMagicChargeTrailStepHandlers;
+typedef StepHandlers5 BMagicChargeTrailStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicChargeTrailStepHandlers, 0x14);
 

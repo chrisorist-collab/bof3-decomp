@@ -6,9 +6,7 @@ static void Effect_End(void);
 /* func_801EF0F0 */
 static void BMagic_PrismActorWait(void);
 
-typedef struct BMagicGridActorStepHandlers {
-    Callback steps[3];
-} BMagicGridActorStepHandlers;
+typedef StepHandlers3 BMagicGridActorStepHandlers;
 
 /* D_801EEC10 */
 static const BMagicGridActorStepHandlers s_BMagicPrismActorStepHandlers = {

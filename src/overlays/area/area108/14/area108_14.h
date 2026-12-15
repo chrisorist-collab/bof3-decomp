@@ -87,18 +87,6 @@ extern AreaPosEntry D_801F637C[];
 
 extern AreaPosEntry D_801F63A0[];
 
-/* The sample rows the event fades: the row count, the event flag byte and the rows. */
-typedef struct SceneSampleSet {
-    s8           count;
-    u8           unk_01[2];
-    u8           flags;
-    SceneSample* tracks;
-} SceneSampleSet;
-
-ASSERT_OFFSET(SceneSampleSet, flags, 0x03);
-ASSERT_PSX_OFFSET(SceneSampleSet, tracks, 0x04);
-ASSERT_PSX_SIZE(SceneSampleSet, 0x8);
-
 enum {
     AREA_ZOMBIE_DRAGON_ROW_COUNT = 3
 };

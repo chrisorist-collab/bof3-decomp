@@ -57,7 +57,7 @@ MATCH static void Area_RippleSpin(void) {
     u8              count;
 
     quad = (AreaRippleQuad*)&SELF(Actor)->vel.x;
-    if (SELF(Actor)->timer >= 0x1A) {
+    if (SELF(Actor)->timer >= 26) {
         quad->radius += 2;
     } else {
         quad->radius -= 2;

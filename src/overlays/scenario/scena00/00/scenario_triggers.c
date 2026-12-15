@@ -94,9 +94,9 @@ MATCH void Scene_RunCageEscape(void) {
                 g_ScriptVars[1]++;
                 Scene_RockTrainCage();
                 index = *counter >> 12;
-                if (g_SceneCagePadPairs[index][0] != 0) {
+                if (g_SceneCagePadPairs[index].active != 0) {
                     SELF_SET((u8*)g_Actors);
-                    g_Actors[0].direction = g_SceneCagePadPairs[index][1];
+                    g_Actors[0].direction = g_SceneCagePadPairs[index].direction;
                     Script_Request(g_Actors[0].direction);
                 }
             } else {

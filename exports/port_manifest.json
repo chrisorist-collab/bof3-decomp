@@ -24142,6 +24142,7 @@
         [2149536200,"g_FlockScript",8],
         [2149536208,"g_AreaMode2ModeHandlers",8],
         [2149536216,"g_AreaCloudShadowU",4],
+        [2149536216,"g_WorldMapCloudTexture",10],
         [2149536220,"g_AreaCloudShadowV",4],
         [2149536224,"g_AreaCloudShadowSteps",2]
       ],

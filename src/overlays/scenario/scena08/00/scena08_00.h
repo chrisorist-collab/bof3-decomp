@@ -54,7 +54,7 @@ extern u8       g_SceneReunionRecords[];
 extern u16      g_SceneRippleWaves[];
 /* D_801FEA6C */
 extern u8       g_SceneActiveCamSlot;
-/* D_801FEA70 */
+/* D_801FEA70: kept as separate globals; folding hoists a shared base under GCC 2.7.2. */
 extern u8       g_SceneSavedFacing;
 /* D_801FEA74 */
 extern s32      g_SceneSavedPosX;

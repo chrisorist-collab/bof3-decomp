@@ -5,9 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-typedef struct BMagicIdentifyStepHandlers {
-    Callback steps[5];
-} BMagicIdentifyStepHandlers;
+typedef StepHandlers5 BMagicIdentifyStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicIdentifyStepHandlers, 0x14);
 

@@ -6,6 +6,7 @@
 
 #include "shared/etc.h"
 
+#define FAIRY_UPDATE_HEADER_MESSAGE    0xEC
 #define FAIRY_DEATH_CAUSE_TEXT(msg_id) ((u8*)AREA_MESSAGE_TABLE + MEM(u16, PSX_ARENA_TEXT + (msg_id) * 2))
 
 /* The overlay's step table: the handlers the entry stub dispatches, selected

@@ -12,7 +12,7 @@ MATCH void Scene_OgreRoadRun(void) {
         case 0:
             SND_StartDecrescendo(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot,
                                  g_BGMTracks[g_SaveData.snd_bgm_id].sequence, BGM_CUE_LEVEL_DEFAULT, 0x20);
-            g_ScenarioState.timer    = 0x20;
+            g_ScenarioState.timer    = 32;
             g_ScenarioState.sub_step = 1;
             break;
         case 1:

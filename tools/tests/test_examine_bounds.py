@@ -34,7 +34,7 @@ Actor* g_CurrentActor = &actor;
 PadState g_PadStates[2];
 u16 g_InputMasks[INPUT_SLOT_COUNT];
 u8 s_RouteStepScratch[32];
-const s8 g_FacingCellSteps[8][2] = {{0, -1}, {1, -1}, {1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}};
+const Step2 g_FacingCellSteps[FACING_COUNT] = {{0, -1}, {1, -1}, {1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}};
 u8 g_TextVariables[16][0x20];
 Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
 u8 s_RouteSlotAlternates[12];

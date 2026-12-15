@@ -288,7 +288,7 @@ MATCH void func_801F3CE4(void) {
 
     index                              = &g_ScratchPad.cells.bytes[1];
     *index                             = g_CurrentActor - g_PartyActors;
-    g_ActorTurnRamps[*index].frames_z  = 0x10;
+    g_ActorTurnRamps[*index].frames_z  = 16;
     g_ActorTurnRamps[*index].frames_xy = 0;
     offset                             = *index;
     delta                              = ANGLE_45 / g_ActorTurnRamps[offset].frames_z;
@@ -532,7 +532,7 @@ MATCH void Area_RunOpeningScene(void) {
         case 25:
             g_Game.members[0].header.mode  = 2;
             g_Game.members[0].header.step  = 3;
-            g_SaveData.scene_event_timer   = 0x17;
+            g_SaveData.scene_event_timer   = 23;
             g_Game.members[0].sub.sub_step = 0;
             g_SaveData.scene_event.step    = 0x1A;
             break;
@@ -574,7 +574,7 @@ MATCH void Area_RunOpeningScene(void) {
             if (g_AreaCameraMoving != 0) {
                 break;
             }
-            g_SaveData.scene_event_timer = 0x1E;
+            g_SaveData.scene_event_timer = 30;
             g_SaveData.scene_event.step  = 0x21;
             break;
         case 33:
@@ -594,7 +594,7 @@ MATCH void Area_RunOpeningScene(void) {
             if (g_UIWindowEffectBusy != 0) {
                 break;
             }
-            g_SaveData.scene_event_timer = 0x5A;
+            g_SaveData.scene_event_timer = 90;
             g_SaveData.scene_event.step  = 0x24;
             break;
         case 36:
@@ -624,7 +624,7 @@ MATCH static u8 func_801F4CF0(u16 frame) {
     }
     if (frame >= 5) {
         result = func_801F4DA4(frame);
-        if (frame >= 0x38) {
+        if (frame >= 56) {
             return 2;
         }
     }
@@ -647,13 +647,13 @@ MATCH static u8 func_801F4DA4(u32 frame) {
     t       = elapsed;
     off     = ((s32)g_PartyActors[0].angle.z >> 7) & 0xC;
     limit   = D_801F5CDD[off];
-    dx      = g_FacingCellSteps[D_801F5CDC[off]][0] << 16;
+    dx      = g_FacingCellSteps[D_801F5CDC[off]].x << 16;
     mx      = elapsed;
     if (limit < t) {
         mx = limit;
     }
     x  = g_PartyActors[0].pos.x.fixed + dx * (u16)mx;
-    dy = TO_COORD(g_FacingCellSteps[D_801F5CDC[off]][1]);
+    dy = TO_COORD(g_FacingCellSteps[D_801F5CDC[off]].y);
     my = elapsed;
     if (limit < t) {
         my = limit;
@@ -696,12 +696,12 @@ MATCH static u8 func_801F4EDC(s32 t, u32 stage) {
     actor    = &g_PartyActors[(u8)stage]; /* Unused: retail forms the actor index here. */
     elapsed  = t;
     duration = step->duration;
-    dx       = g_FacingCellSteps[step->heading][0] << 16;
+    dx       = g_FacingCellSteps[step->heading].x << 16;
     if (duration < elapsed) {
         moved_x = duration;
     }
     x       = g_PartyActors[(u8)stage].pos.x.fixed + dx * (u16)moved_x;
-    dy      = g_FacingCellSteps[step->heading][1] << 16;
+    dy      = g_FacingCellSteps[step->heading].y << 16;
     moved_y = t;
     if (duration < elapsed) {
         moved_y = duration;
@@ -746,12 +746,12 @@ MATCH static u8 func_801F504C(s32 t, u32 stage) {
     actor    = &g_PartyActors[(u8)stage]; /* Unused: retail forms the actor index here. */
     elapsed  = t;
     duration = step->duration;
-    dx       = g_FacingCellSteps[step->heading][0] << 16;
+    dx       = g_FacingCellSteps[step->heading].x << 16;
     if (duration < elapsed) {
         moved_x = duration;
     }
     x       = g_PartyActors[(u8)stage].pos.x.fixed + dx * (u16)moved_x;
-    dy      = g_FacingCellSteps[step->heading][1] << 16;
+    dy      = g_FacingCellSteps[step->heading].y << 16;
     moved_y = t;
     if (duration < elapsed) {
         moved_y = duration;

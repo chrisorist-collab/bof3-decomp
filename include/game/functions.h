@@ -39,7 +39,12 @@
 #define UI_WINDOW_OUTLINE_OPEN_BOTTOM_LEFT  0x40
 #define UI_WINDOW_OUTLINE_OPEN_BOTTOM_RIGHT 0x80
 #define UI_WINDOW_OUTLINE_OPEN_ALL          0xF0
+#define UI_WINDOW_OUTLINE_PLAIN             0x00
 #define UI_WINDOW_OUTLINE_BLEND             0x01
+
+/* UI_WindowDrawFrame mode_pair_flag: bit 0 swaps the border line blend modes. */
+#define UI_WINDOW_FRAME_PLAIN               0
+#define UI_WINDOW_FRAME_INSET               1
 
 /* UI_SpriteDraw and UI_SpriteDrawRun flags: bit 0 picks the second sprite page, bit 1 the second CLUT row. */
 #define UI_SPRITE_ALT_PAGE                  0x01

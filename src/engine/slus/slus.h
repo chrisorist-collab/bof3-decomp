@@ -194,22 +194,6 @@ typedef struct PanelSortDepth {
 
 ASSERT_PSX_SIZE(PanelSortDepth, 0xC);
 
-/* The SPU voice record the sound units index: _SsReadDeltaValue walks the byte stream through cursor at +0x04 and accumulates at +0x80, _SsVmSetSeqVol sets the rate byte at +0x12 and the volume/pan pair at +0x74/+0x76. */
-typedef struct SoundVoice {
-    u8  pad_00[4];    /* +0x00 */
-    u8* cursor;       /* +0x04 byte stream cursor */
-    u8  pad_08[0x0A]; /* +0x08 */
-    u8  rate;         /* +0x12 */
-    u8  pad_13[0x61]; /* +0x13 */
-    u16 vol;          /* +0x74 */
-    u16 pan;          /* +0x76 */
-    u8  pad_78[8];    /* +0x78 */
-    s32 accum;        /* +0x80 */
-    u8  pad_84[0x28]; /* +0x84 */
-} SoundVoice;
-
-ASSERT_PSX_SIZE(SoundVoice, 0xac);
-
 typedef struct EmiRingSteps {
     uptr steps[6];
 } EmiRingSteps;

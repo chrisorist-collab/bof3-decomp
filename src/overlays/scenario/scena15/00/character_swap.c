@@ -32,7 +32,7 @@ MATCH void Scene_CharacterSwapRun(void) {
                     actor->selection    = 0x220000;
                     actor->vz           = TO_COORD(0x600);
                 }
-                g_ScenarioState.timer    = 0x20;
+                g_ScenarioState.timer    = 32;
                 g_ScenarioState.sub_step = 2;
             }
             break;
@@ -72,7 +72,7 @@ MATCH void Scene_CharacterSwapRun(void) {
             break;
         case 6:
             if (g_ScriptVars[0] == 0x12) {
-                g_ScenarioState.timer    = 0x1E;
+                g_ScenarioState.timer    = 30;
                 g_ScenarioState.sub_step = 7;
             }
             break;
@@ -107,7 +107,7 @@ MATCH void Scene_CharacterSwapRun(void) {
                 } else {
                     g_ScenePulseTimer = 0xFF;
                 }
-                g_ScenarioState.timer    = 0x3C;
+                g_ScenarioState.timer    = 60;
                 g_ScenarioState.sub_step = 11;
             }
             break;
@@ -198,7 +198,7 @@ MATCH void Scene_CharacterSwapRun(void) {
         case 19:
             if (g_ScriptVars[0] == 0x14) {
                 g_ScriptVars[0]++;
-                g_ScenarioState.timer    = 0x5A;
+                g_ScenarioState.timer    = 90;
                 g_ScenarioState.sub_step = 20;
             }
             break;

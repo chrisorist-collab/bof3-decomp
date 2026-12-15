@@ -1239,7 +1239,7 @@ MATCH void Scene_RunDesertGuide(void) {
                 Scene_SpawnActor(0x13, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, -ANGLE_45, 0x20, 0);
                 g_ScenarioState.sub_step = 4;
             } else {
-                UI_CursorDraw(0x98, 0x28, 0);
+                UI_CursorDraw(152, 40, 0);
             }
             break;
         case 4:
@@ -1252,7 +1252,7 @@ MATCH void Scene_RunDesertGuide(void) {
                 Scene_SpawnActor(0x13, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, ANGLE_90, 0x20, 0);
                 g_ScenarioState.sub_step = 6;
             } else {
-                UI_CursorDraw(0x98, 0x38, 0);
+                UI_CursorDraw(152, 56, 0);
             }
             break;
         case 6:
@@ -1273,7 +1273,7 @@ MATCH void Scene_RunDesertGuide(void) {
                 g_ScenarioState.sub_step = 0;
                 *flags &= ~1;
             } else {
-                UI_CursorDraw(0x98, 0x10, 0);
+                UI_CursorDraw(152, 16, 0);
             }
             break;
         case 20:
@@ -1338,7 +1338,7 @@ MATCH void Scene_RunSampleFight(void) {
             break;
         case 3:
             Game_BattleStartScripted(g_SampleEncounters[g_SpawnedActors[g_SceneActorSlot].link * 10 + 9]);
-            g_ScenarioState.timer    = 0x78;
+            g_ScenarioState.timer    = 120;
             g_ScenarioState.sub_step = 4;
             break;
         case 4:
@@ -1379,7 +1379,7 @@ MATCH void Scene_RunStationVisions(void) {
                     if (g_SceneActorSlot != GAME_NONE) {
                         g_SpawnedActors[g_SceneActorSlot].header.flags = ACTOR_FLAG_IN_USE;
                         g_SpawnedActors[g_SceneActorSlot].type         = 0x9C;
-                        g_ScenarioState.timer                          = 0xF0;
+                        g_ScenarioState.timer                          = 240;
                         g_ScenarioState.sub_step                       = 3;
                     }
                 }
@@ -1414,7 +1414,7 @@ MATCH void Scene_RunStationVisions(void) {
         case 6:
             if (g_ScriptVars[0] == 0xE) {
                 Scene_BandSpawn(0x2E8000, 0x6D0000, 0, 0x13, 0);
-                g_ScenarioState.timer    = 0xA;
+                g_ScenarioState.timer    = 10;
                 g_ScenarioState.sub_step = 7;
             }
             break;
@@ -1426,7 +1426,7 @@ MATCH void Scene_RunStationVisions(void) {
             break;
         case 8:
             if (g_ScriptVars[0] == 0x13) {
-                g_ScenarioState.timer    = 0xA;
+                g_ScenarioState.timer    = 10;
                 g_ScenarioState.sub_step = 9;
             }
             break;

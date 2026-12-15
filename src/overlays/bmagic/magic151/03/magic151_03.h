@@ -17,6 +17,17 @@ typedef enum BMagicAccessionEffectMode {
     BMAGIC_ACCESSION_EFFECT_SEQUENCE
 } BMagicAccessionEffectMode;
 
+#define BMAGIC_ACCESSION_RAY_COUNT 16
+
+/* Azimuth and polar angle pair of one Ascension ray, indexed by ray variant. */
+typedef struct AccessionRayAngles {
+    u8 azimuth;
+    u8 polar;
+} AccessionRayAngles;
+
+ASSERT_OFFSET(AccessionRayAngles, polar, 0x01);
+ASSERT_SIZE(AccessionRayAngles, 0x02);
+
 /* The steps of a stage of the transformation. */
 
 /* The palette row the battle load copies. */
@@ -43,16 +54,16 @@ void func_801DE1B0(u8 slot);
 void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask);
 
 /* D_801F24B8 */
-extern Callback g_BMagicAccessionDomeStepHandlers[];
+extern Callback           g_BMagicAccessionDomeStepHandlers[];
 /* The azimuth and polar angle of each ray by ray index. */
 /* D_801F24D0 */
-extern u8       g_BMagicAccessionRayAngles[][2];
+extern AccessionRayAngles g_BMagicAccessionRayAngles[BMAGIC_ACCESSION_RAY_COUNT];
 /* D_801F24F0 */
-extern Callback g_BMagicAccessionRayStepHandlers[];
+extern Callback           g_BMagicAccessionRayStepHandlers[];
 /* D_801F24FC */
-extern Callback g_BMagicAccessionBandStepHandlers[];
+extern Callback           g_BMagicAccessionBandStepHandlers[];
 /* D_801F250C */
-extern Callback g_BMagicAccessionGlowStepHandlers[];
+extern Callback           g_BMagicAccessionGlowStepHandlers[];
 
 void BMagic_AccessionDomeDim(void);
 void BMagic_AccessionDomeEnd(void);

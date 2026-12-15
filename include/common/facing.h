@@ -3,6 +3,8 @@
 
 #include "common/geometry.h"
 
+#define FACING_COUNT 8
+
 /* The eight-way facing code: a row of g_FacingStepOffsets, the x/y step the facing walks. */
 typedef enum Facing {
     FACING_UP_LEFT    = 0,
@@ -19,6 +21,6 @@ typedef enum Facing {
  * direction, read as a whole word pair by both the game overlay
  * (src/engine/game/00) and the world overlay (src/overlays/area/area030/04). */
 /* D_80181B94 */
-extern const Offset2 g_FacingStepOffsets[8];
+extern const Offset2 g_FacingStepOffsets[FACING_COUNT];
 
 #endif

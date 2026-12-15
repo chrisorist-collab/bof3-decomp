@@ -118,7 +118,7 @@ MATCH static void Scene_BoostCounterDraw(void) {
     value = g_SceneBoostCounter & BYTE_MASK;
     fmt   = g_SceneCounterFormat;
     TEXT_Format(buffer, fmt, value);
-    UI_TextDrawASCII(0x95, 0x22, UI_TEXT_NORMAL, buffer);
+    UI_TextDrawASCII(149, 34, UI_TEXT_NORMAL, buffer);
 }
 
 /* Shared code, placed here for link order. */

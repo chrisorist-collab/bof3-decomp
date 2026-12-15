@@ -715,21 +715,19 @@ MATCH static void Menu_DrawPartyListPanel(MenuPanelTask* task) {
         UI_TextDraw((s16)(x + 20), (s16)(y + 1), text_color, CHARACTER_NAME_LENGTH, (u8*)character);
         Menu_DrawIcon((x + 2) & HALF_MASK, (y + 0x15) & HALF_MASK, 3, shaded);
         TEXT_Format(g_UITextFormatBuffer, D_801D0F18, character->level);
-        UI_TextDrawGlyphString(stat_x, (s16)(y + 0x15), text_color, g_UITextFormatBuffer);
+        UI_TextDrawGlyphString(stat_x, (s16)(y + 21), text_color, g_UITextFormatBuffer);
         if ((LOWU(character->status) & (STATUS_CONFUSED | STATUS_POISONED)) == (STATUS_CONFUSED | STATUS_POISONED)) {
             if (g_FrameCount & 0x20) {
-                UI_TextDrawString(label_x, (s16)(y + 0x15), text_color != 0 ? text_color : 1, MENU_LABEL_LENGTH,
+                UI_TextDrawString(label_x, (s16)(y + 21), text_color != 0 ? text_color : 1, MENU_LABEL_LENGTH,
                                   D_801ED5D4);
             } else {
-                UI_TextDrawString(label_x, (s16)(y + 0x15), text_color != 0 ? text_color : 1, MENU_LABEL_LENGTH,
+                UI_TextDrawString(label_x, (s16)(y + 21), text_color != 0 ? text_color : 1, MENU_LABEL_LENGTH,
                                   D_801ED5DC);
             }
         } else if (character->status & STATUS_POISONED) {
-            UI_TextDrawString(label_x, (s16)(y + 0x15), text_color != 0 ? text_color : 1, MENU_LABEL_LENGTH,
-                              D_801ED5D4);
+            UI_TextDrawString(label_x, (s16)(y + 21), text_color != 0 ? text_color : 1, MENU_LABEL_LENGTH, D_801ED5D4);
         } else if (character->status & STATUS_CONFUSED) {
-            UI_TextDrawString(label_x, (s16)(y + 0x15), text_color != 0 ? text_color : 1, MENU_LABEL_LENGTH,
-                              D_801ED5DC);
+            UI_TextDrawString(label_x, (s16)(y + 21), text_color != 0 ? text_color : 1, MENU_LABEL_LENGTH, D_801ED5DC);
         }
         Menu_DrawIcon((x + 2) & HALF_MASK, (y + 0x1D) & HALF_MASK, 0, shaded);
         if (shaded == 0) {
@@ -743,14 +741,14 @@ MATCH static void Menu_DrawPartyListPanel(MenuPanelTask* task) {
             color = UI_TEXT_DIM;
         }
         TEXT_Format(g_UITextFormatBuffer, D_801D0F1C, character->hp);
-        UI_TextDrawGlyphString(stat_x, (s16)(y + 0x1D), color, g_UITextFormatBuffer);
+        UI_TextDrawGlyphString(stat_x, (s16)(y + 29), color, g_UITextFormatBuffer);
         if (shaded == 0) {
             color = (character->fatigue != 0) * 4;
         } else {
             color = UI_TEXT_DIM;
         }
         TEXT_Format(g_UITextFormatBuffer, D_801D0F24, character->stats.max_hp);
-        UI_TextDrawGlyphString(stat_x, (s16)(y + 0x1D), color, g_UITextFormatBuffer);
+        UI_TextDrawGlyphString(stat_x, (s16)(y + 29), color, g_UITextFormatBuffer);
         Menu_DrawIcon((x + 2) & HALF_MASK, (y + 0x25) & HALF_MASK, 1, shaded);
         color = shaded ? UI_TEXT_DIM : 0;
         if (shaded == 0) {
@@ -766,10 +764,10 @@ MATCH static void Menu_DrawPartyListPanel(MenuPanelTask* task) {
         item++;
         TEXT_Format(g_UITextFormatBuffer, D_801D0F1C, character->ap);
         count++;
-        UI_TextDrawGlyphString(stat_x, (s16)(y + 0x25), color, g_UITextFormatBuffer);
+        UI_TextDrawGlyphString(stat_x, (s16)(y + 37), color, g_UITextFormatBuffer);
         color = shaded ? UI_TEXT_DIM : 0;
         TEXT_Format(g_UITextFormatBuffer, D_801D0F24, character->stats.max_ap);
-        UI_TextDrawGlyphString(stat_x, (s16)(y + 0x25), color, g_UITextFormatBuffer);
+        UI_TextDrawGlyphString(stat_x, (s16)(y + 37), color, g_UITextFormatBuffer);
         y += 0x34;
     } while (count < task->v.vars[2]);
 }
@@ -877,6 +875,6 @@ MATCH static void Menu_DrawGenePanel(MenuPanelTask* task) {
     }
     UI_SpriteDraw(((u16)task->pos.vx + 8), (u16)task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
     UI_SpriteDraw(((u16)task->pos.vx + 144), (u16)task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
-    UI_ListDrawScrollbar(D_801ED878, task->v.rows.first, ((u16)task->pos.vx + 0x90), ((u16)task->pos.vy + 0x18), 9,
-                         0x12, 0x74);
+    UI_ListDrawScrollbar(D_801ED878, task->v.rows.first, ((u16)task->pos.vx + 144), ((u16)task->pos.vy + 24), 9, 0x12,
+                         0x74);
 }

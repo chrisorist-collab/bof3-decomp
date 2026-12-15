@@ -1,9 +1,7 @@
 /* magic043: one source file; the bytes show no boundary inside this image. */
 #include "magic043_03.h"
 
-typedef struct BMagicWardOfLightStepHandlers {
-    Callback steps[5];
-} BMagicWardOfLightStepHandlers;
+typedef StepHandlers5 BMagicWardOfLightStepHandlers;
 
 static const BMagicWardOfLightStepHandlers s_BMagicWardOfLightStepHandlers;
 static Callback                            s_BMagicWardOfLightMoteStepHandlers[4];

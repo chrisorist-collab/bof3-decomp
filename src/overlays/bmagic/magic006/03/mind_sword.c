@@ -1,17 +1,11 @@
 /* magic006: one source file; the bytes show no boundary inside this image. */
 #include "magic006_03.h"
 
-typedef struct BMagicMindSwordBladeStepHandlers {
-    Callback steps[6];
-} BMagicMindSwordBladeStepHandlers;
+typedef StepHandlers6 BMagicMindSwordBladeStepHandlers;
 
-typedef struct BMagicMindSwordSparkStepHandlers {
-    Callback steps[3];
-} BMagicMindSwordSparkStepHandlers;
+typedef StepHandlers3 BMagicMindSwordSparkStepHandlers;
 
-typedef struct BMagicMindSwordFlashStepHandlers {
-    Callback steps[4];
-} BMagicMindSwordFlashStepHandlers;
+typedef StepHandlers4 BMagicMindSwordFlashStepHandlers;
 
 static const BMagicMindSwordBladeStepHandlers s_BMagicMindSwordBladeStepHandlers;
 static const BMagicMindSwordSparkStepHandlers s_BMagicMindSwordSparkStepHandlers;

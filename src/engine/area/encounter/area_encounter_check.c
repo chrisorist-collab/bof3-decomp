@@ -272,8 +272,8 @@ MATCH static u8 Area_TestCellCodeAheadSingle(u8 wanted_code) {
     if (COORD_FRAC(SELF(Actor)->pos.x) != 0 && COORD_FRAC(SELF(Actor)->pos.y) != 0)
         return false;
     dir = SELF(Actor)->direction;
-    x   = COORD_INT(SELF(Actor)->pos.x) + g_FacingCellSteps[dir][0];
-    y   = COORD_INT(SELF(Actor)->pos.y) + g_FacingCellSteps[dir][1];
+    x   = COORD_INT(SELF(Actor)->pos.x) + g_FacingCellSteps[dir].x;
+    y   = COORD_INT(SELF(Actor)->pos.y) + g_FacingCellSteps[dir].y;
     if (COORD_FRAC(SELF(Actor)->pos.x) == 0 && COORD_FRAC(SELF(Actor)->pos.y) == 0) {
         g_ScratchPad.cells.halves[0] = COORD_INT(SELF(Actor)->pos.x);
         g_ScratchPad.cells.halves[1] = y;
@@ -302,13 +302,13 @@ MATCH static u8 Area_TestCellCodeAheadSingle(u8 wanted_code) {
             }
         } else if (SELF(Actor)->direction & 1) {
             i                            = (SELF(Actor)->direction + 2) & 7;
-            g_ScratchPad.cells.halves[0] = COORD_INT(SELF(Actor)->pos.x) + g_FacingCellSteps[i][0];
-            g_ScratchPad.cells.halves[1] = COORD_INT(SELF(Actor)->pos.y) + g_FacingCellSteps[i][1];
+            g_ScratchPad.cells.halves[0] = COORD_INT(SELF(Actor)->pos.x) + g_FacingCellSteps[i].x;
+            g_ScratchPad.cells.halves[1] = COORD_INT(SELF(Actor)->pos.y) + g_FacingCellSteps[i].y;
             if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) !=
                 wanted_code) {
                 i                            = (SELF(Actor)->direction - 2) & 7;
-                g_ScratchPad.cells.halves[0] = COORD_INT(SELF(Actor)->pos.x) + g_FacingCellSteps[i][0];
-                g_ScratchPad.cells.halves[1] = COORD_INT(SELF(Actor)->pos.y) + g_FacingCellSteps[i][1];
+                g_ScratchPad.cells.halves[0] = COORD_INT(SELF(Actor)->pos.x) + g_FacingCellSteps[i].x;
+                g_ScratchPad.cells.halves[1] = COORD_INT(SELF(Actor)->pos.y) + g_FacingCellSteps[i].y;
                 if ((Area_CellGetCode(g_ScratchPad.cells.halves[0], g_ScratchPad.cells.halves[1]) & BYTE_MASK) !=
                     wanted_code)
                     return false;
@@ -415,11 +415,11 @@ MATCH static u8 Area_CheckAdjacentCellCode(u8 mode, u8 code) {
     s32  want;
     s8   delta;
 
-    delta                         = g_FacingCellSteps[mode][0];
+    delta                         = g_FacingCellSteps[mode].x;
     /* FAKE: the scratchpad cell is stored through a volatile halfword view, as retail. */
     *(volatile s16*)&g_ScratchPad = (COORD_INT(SELF(Actor)->pos.x) + ((delta == 1) ? 2 : delta));
 
-    delta              = g_FacingCellSteps[mode][1];
+    delta              = g_FacingCellSteps[mode].y;
     g_ScratchEntryWord = (COORD_INT(SELF(Actor)->pos.y) + ((delta == 1) ? 2 : delta));
 
     index = mode;
@@ -472,9 +472,9 @@ MATCH static u8 Area_TestCellCodeAheadWide(u8 wanted_code) {
     if ((COORD_FRAC(SELF(Actor)->pos.x) == 0) && (COORD_FRAC(SELF(Actor)->pos.y) == 0)) {
         return 0;
     }
-    delta = g_FacingCellSteps[SELF(Actor)->direction][0];
+    delta = g_FacingCellSteps[SELF(Actor)->direction].x;
     x     = COORD_INT(SELF(Actor)->pos.x) + ((delta == 1) ? 2 : delta);
-    delta = g_FacingCellSteps[SELF(Actor)->direction][1];
+    delta = g_FacingCellSteps[SELF(Actor)->direction].y;
     y     = COORD_INT(SELF(Actor)->pos.y) + ((delta == 1) ? 2 : delta);
 
     i = 0;

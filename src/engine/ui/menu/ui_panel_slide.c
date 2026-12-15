@@ -136,13 +136,11 @@ MATCH void UI_DrawItemListPanel(MenuPanelTask* task) {
             }
             if (slot == task->flags || slot == task->v.items.cursor) {
                 if (flip8 != 7) {
-                    UI_ListDrawItemRow((task->pos.vx + 7), (s16)(y + 0x1A), 7, task->v.items.group, *src, shade, 1);
+                    UI_ListDrawItemRow((task->pos.vx + 7), (s16)(y + 26), 7, task->v.items.group, *src, shade, 1);
                 }
-                UI_ListDrawItemRow((task->pos.vx + 7), (s16)(y + 0x18), flip8, task->v.items.group, *src, shade,
-                                   visible);
+                UI_ListDrawItemRow((task->pos.vx + 7), (s16)(y + 24), flip8, task->v.items.group, *src, shade, visible);
             } else {
-                UI_ListDrawItemRow((task->pos.vx + 7), (s16)(y + 0x1A), flip8, task->v.items.group, *src, shade,
-                                   visible);
+                UI_ListDrawItemRow((task->pos.vx + 7), (s16)(y + 26), flip8, task->v.items.group, *src, shade, visible);
             }
         }
         src++;
@@ -157,7 +155,7 @@ MATCH void UI_DrawItemListPanel(MenuPanelTask* task) {
     slotp  = &g_ItemCategoryLabelPointers[task->v.items.group];
     value  = Game_ReadCommand(*slotp) & BYTE_MASK;
     offset = (value * 4) - 0x4E;
-    UI_TextDraw((task->pos.vx - offset), (task->pos.vy + 0x7), -(task->v.items.dimmed != 0) & 7, MENU_LABEL_LENGTH,
+    UI_TextDraw((task->pos.vx - offset), (task->pos.vy + 7), -(task->v.items.dimmed != 0) & 7, MENU_LABEL_LENGTH,
                 *slotp);
     TEXT_Format(g_UITextFormatBuffer, g_ItemCapacityFormat, Item_CountHeld(task->v.items.group) & BYTE_MASK,
                 (task->v.items.group != ITEM_CATEGORY_VITAL) ? INV_SLOTS_PER_CATEGORY : INV_VITAL_ITEM_SLOTS);
@@ -197,6 +195,6 @@ MATCH void UI_DrawItemListPanel(MenuPanelTask* task) {
     }
     UI_SpriteDraw((task->pos.vx + 136), (task->pos.vy + 144), UI_SPRITE_LIST_COUNT_RIGHT, UI_SPRITE_ALT_PAGE);
     UI_ListDrawScrollbar(
-        g_ItemCategoryIds[task->v.items.group], task->v.items.first, (task->pos.vx + 0x90), (task->pos.vy + 0x18), 9,
+        g_ItemCategoryIds[task->v.items.group], task->v.items.first, (task->pos.vx + 144), (task->pos.vy + 24), 9,
         (task->v.items.group != ITEM_CATEGORY_VITAL) ? INV_SLOTS_PER_CATEGORY : INV_VITAL_ITEM_SLOTS, 0x74);
 }

@@ -19,15 +19,11 @@
 /* The colour rows of each type. */
 #define EFFECT_SPARKLE_COLORS   g_BMagicSparkleColors
 
-typedef struct BMagicSparkleModeHandlers {
-    Callback steps[6];
-} BMagicSparkleModeHandlers;
+typedef StepHandlers6 BMagicSparkleModeHandlers;
 
 ASSERT_PSX_SIZE(BMagicSparkleModeHandlers, 0x18);
 
-typedef struct BMagicSparkleStepHandlers {
-    Callback steps[3];
-} BMagicSparkleStepHandlers;
+typedef StepHandlers3 BMagicSparkleStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicSparkleStepHandlers, 0x0C);
 

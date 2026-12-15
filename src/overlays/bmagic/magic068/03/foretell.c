@@ -323,7 +323,7 @@ MATCH void BMagic_ForetellOrbCount(void) {
             SELF(PartyMember)->header.step -= 1;
         } else {
             SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
-            SELF(PartyMember)->param.timer = 0xC;
+            SELF(PartyMember)->param.timer = 12;
             SELF(PartyMember)->header.step += 1;
         }
     }

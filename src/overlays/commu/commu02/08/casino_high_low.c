@@ -60,7 +60,7 @@ MATCH void FairyCasino_HighLowOpenBetWindows(void) {
     }
     count         = g_Commu02Tick - 1;
     g_Commu02Tick = count;
-    FairyCasino_DrawZennyWindow(0x6E - ((count & BYTE_MASK) * 0x28), 0x48);
+    FairyCasino_DrawZennyWindow(0x6E - ((count & BYTE_MASK) * 40), 0x48);
     FairyCasino_DrawValueWindow(0x6E - ((u8)g_Commu02Tick * 0x28), 0x74, 1);
     check = g_Commu02Tick;
     if (check == 0) {

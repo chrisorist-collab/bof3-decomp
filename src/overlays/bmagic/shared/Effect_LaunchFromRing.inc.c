@@ -21,7 +21,7 @@ MATCH void Effect_LaunchFromRing(void) {
         member->vars[2]                = 0x40;
         member->vars[5]                = -4;
         member->arg.count              = 0;
-        SELF(PartyMember)->timer       = 0xC;
+        SELF(PartyMember)->timer       = 12;
         SELF(PartyMember)->vars[0]     = 1;
         SELF(PartyMember)->vars[1]     = 0;
         SELF(PartyMember)->header.step += 1;

@@ -1,9 +1,7 @@
 /* magic118: one source file; the bytes show no boundary inside this image. */
 #include "magic118_03.h"
 
-typedef struct BMagicBurnStepHandlers {
-    Callback steps[5];
-} BMagicBurnStepHandlers;
+typedef StepHandlers5 BMagicBurnStepHandlers;
 
 static const BMagicBurnStepHandlers s_BMagicBurnStepHandlers;
 static Callback                     s_BMagicUpdateBurnSpritesModeHandlers[3];
@@ -106,7 +104,7 @@ MATCH static void BMagic_BurnFlameStart(void) {
         dest->timer                    = 2;
         dest->pos.z.fixed              = z;
         dest->vars[2]                  = 0;
-        SELF(PartyMember)->param.timer = 0x10;
+        SELF(PartyMember)->param.timer = 16;
         SELF(PartyMember)->arg.count   = 0x20;
         SELF(PartyMember)->header.mode++;
     }

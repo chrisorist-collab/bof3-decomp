@@ -1,0 +1,13 @@
+fake-no-proto:src/engine/ui/message/ui_message_rows.c:UI_CursorDraw
+fake-no-proto:src/engine/ui/message/ui_message_rows.c:UI_CursorDraw
+fake-no-proto:src/overlays/area/area104/14/area_tidal_caves.c:UI_WindowDraw
+fake-no-proto:src/overlays/area/area148/13/area_lift_beam.c:Camera_SetMatrix
+fake-no-proto:src/overlays/battle/battle/15/battle_gene_menu.c:UI_CursorDraw
+fake-no-proto:src/overlays/commu/commu03/06/fairy_scene.c:UI_WindowDraw
+fake-no-proto:src/overlays/commu/commu03/06/fairy_scene.c:UI_WindowDraw
+fake-no-proto:src/overlays/scenario/scena04/00/scene_frame.c:Camera_SetMatrix
+frame-hex:src/overlays/area/area030/04/area030_04.c:timer_75=0xFD
+frame-hex:src/overlays/area/area030/04/area030_04.c:timer_75=0xFE
+frame-hex:src/overlays/battle/battle/15/battle_item_command.c:confirm_timer=0xF0
+frame-hex:src/overlays/commu/commu04/06/fairy_scene.c:confirm_timer=0xF0
+frame-hex:src/overlays/menu/shop/00/shop.c:confirm_timer=0xF0

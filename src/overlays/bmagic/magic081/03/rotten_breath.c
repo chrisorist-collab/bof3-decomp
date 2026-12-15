@@ -3,13 +3,9 @@
 
 static void BMagic_RottenBreathMoteUpdate(void);
 
-typedef struct BMagicRottenBreathStepHandlers {
-    Callback steps[4];
-} BMagicRottenBreathStepHandlers;
+typedef StepHandlers4 BMagicRottenBreathStepHandlers;
 
-typedef struct BMagicRottenBreathCloudStepHandlers {
-    Callback steps[3];
-} BMagicRottenBreathCloudStepHandlers;
+typedef StepHandlers3 BMagicRottenBreathCloudStepHandlers;
 
 static const BMagicRottenBreathStepHandlers      s_BMagicRottenBreathStepHandlers;
 static const BMagicRottenBreathCloudStepHandlers s_BMagicRottenBreathCloudStepHandlers;

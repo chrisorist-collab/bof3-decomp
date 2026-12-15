@@ -1,4 +1,5 @@
 #include "area016_13.h"
+#include "overlays/area/shared/world_cloud.h"
 
 WorldMapKey D_801F4D7C[9] = {
     {0x0017, 0x08, 0x00},
@@ -158,7 +159,7 @@ WorldMapMarker g_AreaHUDMarkers[6] = {
 
 /* Spawn offsets selected by the work byte at +0x08. */
 /* D_801F51B8 */
-Vec2U16 g_FlockVelocity[4] = {
+Vec2U16 g_FlockVelocity[FLOCK_FACING_COUNT] = {
     {0,                    SPAWN_OFFSET_BACK   },
     {SPAWN_OFFSET_BACK,    0                   },
     {0,                    SPAWN_OFFSET_FORWARD},
@@ -166,7 +167,7 @@ Vec2U16 g_FlockVelocity[4] = {
 };
 
 /* D_801F51C8 */
-u8 g_FlockScript[4][2] = {
+FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] = {
     {0x00, 0x00},
     {0x00, 0x01},
     {0x01, 0x00},
@@ -180,20 +181,8 @@ Callback g_AreaMode2ModeHandlers[2] = {
 };
 
 /* D_801F51D8 */
-u8 g_AreaCloudShadowU[4] = {
-    0x00,
-    0x50,
-    0x00,
-    0x00,
+WorldCloudTexture g_WorldMapCloudTexture = {
+    {0, 80, 0, 0},
+    {160, 192, 0, 0},
+    {10, 12},
 };
-
-/* D_801F51DC */
-u8 g_AreaCloudShadowV[4] = {
-    0xA0,
-    0xC0,
-    0x00,
-    0x00,
-};
-
-/* D_801F51E0 */
-u8 g_AreaCloudShadowSteps[2] = {0x0A, 0x0C};

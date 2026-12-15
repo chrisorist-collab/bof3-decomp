@@ -1,13 +1,9 @@
 /* magic057: one source file; the bytes show no boundary inside this image. */
 #include "magic057_03.h"
 
-typedef struct BMagicBoneDanceTaskStepHandlers {
-    Callback steps[4];
-} BMagicBoneDanceTaskStepHandlers;
+typedef StepHandlers4 BMagicBoneDanceTaskStepHandlers;
 
-typedef struct BMagicBoneDanceStepHandlers {
-    Callback steps[3];
-} BMagicBoneDanceStepHandlers;
+typedef StepHandlers3 BMagicBoneDanceStepHandlers;
 
 static const BMagicBoneDanceTaskStepHandlers s_BMagicBoneDanceTaskStepHandlers;
 static const BMagicBoneDanceStepHandlers     s_BMagicBoneDanceEffectModeHandlers;

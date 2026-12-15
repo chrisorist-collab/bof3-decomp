@@ -122,19 +122,6 @@ typedef struct FairyRewardRoll {
 ASSERT_OFFSET(FairyRewardRoll, weights, 0x01);
 ASSERT_SIZE(FairyRewardRoll, FAIRY_REWARD_ROLL_SIZE);
 
-/* The 96-byte header-data block: the "%d" format, the 20 gift rows
- * Fairy_GrantGift copies, and the 3 exploration reward rows Fairy_RollExploreReward
- * copies. */
-typedef struct FairyVillageRewards {
-    char            fmt[FAIRY_VILLAGE_FMT_SIZE];     /* 0x00 D_801EEC44 "%d" */
-    FairyGift       gifts[FAIRY_GIFT_COUNT];         /* 0x04 D_801EEC48 */
-    FairyRewardRoll rolls[FAIRY_EXPLORE_TRIP_COUNT]; /* 0x54 D_801EEC98 */
-} FairyVillageRewards;
-
-ASSERT_OFFSET(FairyVillageRewards, gifts, 0x04);
-ASSERT_OFFSET(FairyVillageRewards, rolls, 0x54);
-ASSERT_SIZE(FairyVillageRewards, FAIRY_VILLAGE_REWARDS_SIZE);
-
 /* The overlay's shared prefix block, read through the symbol views beside each member. */
 typedef struct FairyVillage {
     u16 resource_ids[FAIRY_VILLAGE_RESOURCE_ID_COUNT]; /* 0x000 D_801F24FC; source_index % 6 */

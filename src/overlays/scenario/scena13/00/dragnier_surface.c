@@ -51,7 +51,7 @@ MATCH void Scene_DragnierSurfaceRun(void) {
         case 5:
             if (WINDOW_EFFECT_IDLE()) {
                 SYS_ClearFlag(g_SceneFlags, 0x20);
-                g_ScenarioState.timer    = 0x3C;
+                g_ScenarioState.timer    = 60;
                 g_ScenarioState.sub_step = 6;
             }
             break;
@@ -98,7 +98,7 @@ MATCH void Scene_DragnierSurfaceRun(void) {
             break;
         case 10:
             if (WINDOW_EFFECT_IDLE()) {
-                g_ScenarioState.timer    = 0x3C;
+                g_ScenarioState.timer    = 60;
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.sub_step = 11;
             }

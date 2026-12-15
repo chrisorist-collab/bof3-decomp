@@ -39,19 +39,6 @@ typedef enum InputSlot {
     INPUT_SLOT_COUNT
 } InputSlot;
 
-/* The resident input block: two pad records, action masks and repeat state. */
-typedef struct InputState {
-    PadState pads[2];                 /* 0x00 - g_PadStates */
-    u16      masks[INPUT_SLOT_COUNT]; /* 0x10 - g_InputMasks */
-    u16      repeat_delay;            /* 0x22 - g_InputRepeatDelay */
-    u16      repeat_buttons;          /* 0x24 - g_InputRepeatButtons */
-} InputState;
-
-ASSERT_OFFSET(InputState, masks, 0x10);
-ASSERT_OFFSET(InputState, repeat_delay, 0x22);
-ASSERT_OFFSET(InputState, repeat_buttons, 0x24);
-ASSERT_SIZE(InputState, 0x26);
-
 /* Field: X talks to people, examines objects and opens chests. */
 #define FIELD_INPUT_INTERACT        INPUT_SLOT_SPEAK
 #define FIELD_INPUT_RUN             INPUT_SLOT_MOVE

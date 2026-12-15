@@ -57,7 +57,7 @@ BMagic_WeretigerDimUp = { addr = 0x801F0E90, type = "func", source = "Counts the
 BMagic_WeretigerDrawSprite = { addr = 0x801F0EEC, type = "func", source = "Weretiger effect routine: draw sprite. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerRebuildMap = { addr = 0x801F103C, type = "func", source = "Rebuilds the field map view around the scroll target: clears the cell links, places the camera, streams the cell rows in magic064 (Weretiger)." }
 BMagic_ProjectCell = { addr = 0x801F12B8, type = "func", source = "Projects the map cell a projected point lands on." }
-g_BMagicWeretigerCenterOffsets = { addr = 0x801F138C, type = "s8", size = 0x8, source = "Facing-indexed screen offsets for the Weretiger burst origin." }
+g_BMagicWeretigerCenterOffsets = { addr = 0x801F138C, type = "Offset2S8", size = 0x8, source = "Facing-indexed screen offsets for the Weretiger burst origin." }
 g_BMagicEffectModeHandlers = { addr = 0x801F1394, type = "Callback", size = 0x10, source = "Handlers of magic064 (Weretiger), run by header.step (byte 0x02)." }
 g_BMagicWeretigerSpriteUVs = { addr = 0x801F13A4, type = "Vec2U16", size = 0x10, source = "Texture UV origins for the four Weretiger transformation frames." }
 g_BMagicWeretigerRings = { addr = 0x801F13B4, type = "Magic064Ring", size = 0x1500, source = "Expanding line-streak ring pool for Weretiger." }

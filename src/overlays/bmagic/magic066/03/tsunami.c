@@ -85,7 +85,7 @@ MATCH static void BMagic_TsunamiWaveStart(void) {
     SELF(PartyMember)->pos.x.fixed = g_AreaScrollTargetX + 0xFFEE0000;
     SELF(PartyMember)->pos.y.fixed = g_AreaScrollTargetY + 0x880000;
     SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->param.timer = 0x1A;
+    SELF(PartyMember)->param.timer = 26;
     SELF(PartyMember)->arg.count   = 0x10;
     SELF(PartyMember)->vars[1]     = 0;
     SELF(PartyMember)->vars[2]     = 0xF0;

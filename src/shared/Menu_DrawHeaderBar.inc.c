@@ -111,5 +111,5 @@ MATCH void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_sty
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y),
                 window);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
-    UI_WindowDrawFrame(x + 2, y + 2, width - 4, height - 4, 0);
+    UI_WindowDrawFrame(x + 2, y + 2, width - 4, height - 4, UI_WINDOW_FRAME_PLAIN);
 }

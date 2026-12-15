@@ -6,26 +6,26 @@ MATCH void Fairy_DrawBirthPage(s16 x, s16 y, u8 group) {
     s16 row_y;
     u8* buffer;
 
-    UI_TextDraw(x + 0x28, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+    UI_TextDraw(x + 40, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                 MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_POPULATION_CHANGE));
     row_y = y + 0x14;
     Fairy_DrawReportIcon(x + 8, row_y, 0);
-    UI_TextDraw(x + 0x18, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+    UI_TextDraw(x + 24, row_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                 MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, MSG_AREA175_BIRTH));
     buffer = g_UITextFormatBuffer;
     /* The row-count format and its two captions sit in the unit's data. */
     TEXT_Format(buffer, g_FairyReportCountFormat, g_FairyVillagePendingQueueCount);
     UI_TextDrawASCII(x + FAIRY_POPULATION_COUNT_X, row_y, UI_TEXT_NORMAL, buffer);
     if (g_FairyVillagePendingQueueCount == 1) {
-        UI_TextDraw(x + 0x84, row_y, UI_TEXT_NORMAL, 7, g_FairyBirthSingularLabel);
+        UI_TextDraw(x + 132, row_y, UI_TEXT_NORMAL, 7, g_FairyBirthSingularLabel);
     } else {
-        UI_TextDraw(x + 0x84, row_y, UI_TEXT_NORMAL, 7, g_FairyBirthPluralLabel);
+        UI_TextDraw(x + 132, row_y, UI_TEXT_NORMAL, 7, g_FairyBirthPluralLabel);
     }
     for (i = 0; i < 20; i++) {
         if (i + group * 20 >= g_FairyVillagePendingQueueCount) {
             break;
         }
-        UI_TextDraw(x + 0x12 + (i % 3) * 0x48, y + 0x2C + (i / 3) * 0x10, UI_TEXT_NORMAL, 5,
+        UI_TextDraw(x + 18 + (i % 3) * 72, y + 44 + (i / 3) * 16, UI_TEXT_NORMAL, 5,
                     g_FairySavedNames[g_FairyJoinedList[group * 15 + i]]);
     }
 }
@@ -37,7 +37,8 @@ MATCH void Fairy_DrawUpdatePage(s16 x, s16 y, u8 group) {
     s32 k;
     u8(*names)[5];
 
-    UI_TextDraw((s16)(x + 0x52), (s16)y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, 0xEC));
+    UI_TextDraw((s16)(x + 82), (s16)y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FAIRY_UPDATE_HEADER_MESSAGE));
     i     = (group & BYTE_MASK) * 8;
     j     = 0;
     names = g_FairySavedNames;
@@ -52,7 +53,7 @@ next:
             }
             g_TextVariables[0][5] = 0;
         }
-        UI_TextDraw((s16)(x + 0x14), (s16)(y + 0x1C + j * 16), UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+        UI_TextDraw((s16)(x + 20), (s16)(y + 28 + j * 16), UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                     MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyUpdateMessages[g_FairyVillageUpdates[i].type][0]));
         i++;
         j++;

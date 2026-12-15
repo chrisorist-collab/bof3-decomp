@@ -43,7 +43,7 @@ Scene_DrawScanBar = { addr = 0x801D2424, type = "func", source = "Draws one scan
 Scene_ClearScanBars = { addr = 0x801D25C0, type = "func", source = "Clears the in-use byte of each of the 16 scan bars." }
 Scene_ClaimScanBar = { addr = 0x801D25EC, type = "func", source = "Marks the first free of the 16 scan bars in use and resets its state byte." }
 Scene_UpdateScanBars = { addr = 0x801D2634, type = "func", source = "Steps and draws the 16 scan bars: state 0 sets half height 4 and y to the argument, state 1 waits, state 2 lowers y by 8 per call and frees the bar once y is negative; returns 1 when a bar is live." }
-g_SceneSparkEmitterOffsets = { addr = 0x801D27B0, type = "s8", size = 0x10, source = "Start of the sce15ef3 data blob: the signed byte pairs that place the spark emitters; the entity dispatch table follows." }
+g_SceneSparkEmitterOffsets = { addr = 0x801D27B0, type = "Step2", size = 0x10, source = "Start of the sce15ef3 data blob: the signed byte pairs that place the spark emitters; the entity dispatch table follows." }
 g_SceneEntityDispatch = { addr = 0x801D27C0, type = "Callback", size = 0xC, source = "scenario entity dispatch table" }
 g_SceneScenario15RedGradientModeHandlers = { addr = 0x801D27CC, type = "Callback", size = 0xC, source = "table Scene_Scenario15RedGradientUpdate dispatches by its mode, step or sub-step index" }
 g_SceneScenario15PillarModeHandlers = { addr = 0x801D27D8, type = "Callback", size = 0x14, source = "table Scene_Scenario15PillarUpdate dispatches by its mode, step or sub-step index" }

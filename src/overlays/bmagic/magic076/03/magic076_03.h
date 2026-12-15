@@ -5,9 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-typedef struct BMagicReviveStepHandlers {
-    Callback steps[6];
-} BMagicReviveStepHandlers;
+typedef StepHandlers6 BMagicReviveStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicReviveStepHandlers, 0x18);
 

@@ -127,7 +127,7 @@ MATCH void BMagic_KyrieOrbEmit(void) {
     if (g_FrameCount & 0x1) {
         tick                         = SELF(PartyMember)->arg.count + 1;
         SELF(PartyMember)->arg.count = tick;
-        if (tick == 0x20) {
+        if (tick == 32) {
             SELF(PartyMember)->header.step += 1;
         }
     }
@@ -318,7 +318,7 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
         GFX_ADD_LAYER_DRAW_MODE((u8)SELF(PartyMember)->draw_layer, tpage);
         prim = GFX_CURSOR(SPRT);
         SetSprt(prim);
-        setWH(prim, g_BMagicKyrieSpriteSizes[cell[0] & 0xF][0], g_BMagicKyrieSpriteSizes[cell[0] & 0xF][1]);
+        setWH(prim, g_BMagicKyrieSpriteSizes[cell[0] & 0xF].x, g_BMagicKyrieSpriteSizes[cell[0] & 0xF].y);
         setUV0(prim, cell[3], SELF(PartyMember)->sheet_row + cell[4]);
         prim->clut = clut;
         shade      = SELF(PartyMember)->tint.rgb.r - 0x80;
@@ -343,7 +343,7 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
 static Callback s_BMagicKyrieMoteStepHandlers[2] = {BMagic_KyrieMoteStart, BMagic_KyrieMoteDrift};
 
 /* D_801F0080 */
-u8 g_BMagicKyrieSpriteSizes[16][2] = {
+Size2U8 g_BMagicKyrieSpriteSizes[BMAGIC_KYRIE_SPRITE_SIZE_COUNT] = {
     {8,  8 },
     {16, 8 },
     {24, 8 },

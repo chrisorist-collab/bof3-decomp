@@ -82,13 +82,6 @@
 #define AREA_PALETTE_COLORS              256    /* colour words of one upload row */
 #define AREA_PALETTE_ROWS                32u    /* rows of one palette bank */
 
-/* One 0x200-byte palette upload row: sixteen 16-color 4-bit CLUTs (8 words each). */
-typedef struct AreaPaletteRow {
-    s32 cluts[16][8];
-} AreaPaletteRow;
-
-ASSERT_SIZE(AreaPaletteRow, AREA_PALETTE_ROW);
-
 /* The palette bank rows the BMAGIC and BATTLE families own: 26 is the BATL_OVR bank, 2 the BMAGIC/BATTLE slice at AREA_PALETTE_ARENA_33C00. */
 #define AREA_PALETTE_BATL_OVR_ROW        26
 #define AREA_PALETTE_BMAGIC_ROW          2
@@ -107,42 +100,63 @@ typedef PaletteRow PaletteBank[AREA_PALETTE_ROWS];
 ASSERT_SIZE(PaletteRow, AREA_PALETTE_ROW);
 ASSERT_SIZE(PaletteBank, AREA_PALETTE_ROWS* AREA_PALETTE_ROW);
 
-#define g_AreaPaletteArena         (*MEM_PTR(PaletteBank, AREA_PALETTE_ARENA))
-#define g_AreaPaletteCopy          (*MEM_PTR(PaletteBank, AREA_PALETTE_WORK))
+#define g_AreaPaletteArena           (*MEM_PTR(PaletteBank, AREA_PALETTE_ARENA))
+#define g_AreaPaletteCopy            (*MEM_PTR(PaletteBank, AREA_PALETTE_WORK))
 
 /* The area view space: a cell is 0x80 units wide and cell 128 sits on the origin;
  * a cell's centre is half a cell past its corner. */
-#define AREA_CELL_ORIGIN           0x4000
-#define AREA_CELL_HALF             0x40
-#define AREA_COUNT                 200
-#define AREA_CELL_GRID_ROWS        56                   /* rows of the cell grids: g_AreaCellGrid and g_AreaCells */
-#define AREA_CELL_GRID_COLS        28                   /* columns of the cell grids */
-#define MAP_BUNDLE_BASE            PSX_ARENA_MAP_BUNDLE /* the map bundle */
+#define AREA_CELL_ORIGIN             0x4000
+#define AREA_CELL_HALF               0x40
+#define AREA_COUNT                   200
+#define AREA_CELL_GRID_ROWS          56                   /* rows of the cell grids: g_AreaCellGrid and g_AreaCells */
+#define AREA_CELL_GRID_COLS          28                   /* columns of the cell grids */
+#define MAP_BUNDLE_BASE              PSX_ARENA_MAP_BUNDLE /* the map bundle */
 
 /* The area program's work memory (AreaRuntimePointers.work). */
-#define AREA_WORK                  PSX_ARENA_AREA_WORK
+#define AREA_WORK                    PSX_ARENA_AREA_WORK
 
 /* The work memory read as one layout: each task names the table it lays there for its effect. */
-#define AREA_WORK_AS(Type)         MEM_PTR(Type, AREA_WORK)
+#define AREA_WORK_AS(Type)           MEM_PTR(Type, AREA_WORK)
 
-#define WORLD_VERTEX_RECORD_SIZE   0x28
+#define WORLD_VERTEX_RECORD_SIZE     0x28
 
 /* The trail row: 0x98 bytes. The AREA027 program keeps three of them at
  * `0x800E4800` (`@0x801F2D5C` walks them with that stride) and stages each
  * one through `@0x801F2E3C` and `@0x801F304C`. */
-#define WORLD_TRAIL_SIZE           0x98
-#define WORLD_TRAIL_MAX            32
+#define WORLD_TRAIL_SIZE             0x98
+#define WORLD_TRAIL_MAX              32
 
-#define WORLD_SLOT_WORK_SIZE       0x10
-#define WORLD_WORK_SLOT_COUNT      32u
-#define WORLD_WORK_SLOT_STRIDE     0x10u
+#define WORLD_SLOT_WORK_SIZE         0x10
+#define WORLD_WORK_SLOT_COUNT        32u
+#define WORLD_WORK_SLOT_STRIDE       0x10u
 
 /* One area slot's message record: WORLD_ShowAreaSlotMessage shows messages[i]
  * through func_80150224 for the first tag that equals byte 0 of a battle
  * record row. Each area program holds its records back to back (1-7 per
  * image, for example world04/area197/13 at 0x801F4A2C). */
-#define PARTY_MEMBER_MESSAGE_COUNT 4
-#define PARTY_MEMBER_MESSAGE_SIZE  0x0C
+#define PARTY_MEMBER_MESSAGE_COUNT   4
+#define PARTY_MEMBER_MESSAGE_SIZE    0x0C
+
+#define AREA_MAP_TILE_SELECTOR_COUNT 4
+#define FLOCK_FACING_COUNT           4
+
+/* Word offsets of the 4-byte rectangular UV and 8-byte explicit quad UV entries for one selector slot in AreaMapBundle. */
+typedef struct AreaMapTileOffsets {
+    u16 rect_uvs; /* 0x00 */
+    u16 quad_uvs; /* 0x02 */
+} AreaMapTileOffsets;
+
+ASSERT_OFFSET(AreaMapTileOffsets, quad_uvs, 0x02);
+ASSERT_SIZE(AreaMapTileOffsets, 0x04);
+
+/* Script id and horizontal mirror flag chosen per facing for a world-map flock bird. */
+typedef struct FlockFacingScript {
+    u8 script; /* 0x00 */
+    u8 mirror; /* 0x01 */
+} FlockFacingScript;
+
+ASSERT_OFFSET(FlockFacingScript, mirror, 0x01);
+ASSERT_SIZE(FlockFacingScript, 0x02);
 
 /* `0x80104000` - the map bundle: a fixed 0x30-byte header of `u16` section
  * offsets in 4-byte units, then the per-cell tables. Readers: the area init
@@ -152,29 +166,29 @@ ASSERT_SIZE(PaletteBank, AREA_PALETTE_ROWS* AREA_PALETTE_ROW);
  * `@0x80158B24`, `@0x8015507C`, `@0x80155B40`; the grid readers live in
  * emi/etc/game/00 (`@0x8019C4F0`, `@0x8019C794`, `@0x8019EC20`). */
 typedef struct AreaMapBundle {
-    u8  width;              /* 0x00 - grid width in cells */
-    u8  height;             /* 0x01 */
-    u16 grid_offset;        /* 0x02 - cell grid, 4-byte units:
-                                *        (0x30 + width*height*4 + align4(width*height)) / 4 */
-    u16 tile_offsets[4][2]; /* 0x04-0x13 - [selector][table], A then B */
-    u16 byte_code_offset;   /* 0x14 - per-cell byte-code table (`g_AreaCellCodes`):
+    u8                 width;                                      /* 0x00 - grid width in cells */
+    u8                 height;                                     /* 0x01 */
+    u16                grid_offset;                                /* 0x02 - cell grid, 4-byte units:
+                                     *        (0x30 + width*height*4 + align4(width*height)) / 4 */
+    AreaMapTileOffsets tile_offsets[AREA_MAP_TILE_SELECTOR_COUNT]; /* 0x04-0x13 - per selector, A then B */
+    u16                byte_code_offset;   /* 0x14 - per-cell byte-code table (`g_AreaCellCodes`):
                                 *        (0x30 + width*height*4) / 4; equals
                                 *        width*height + 12 in 200/200 payloads */
-    u16 reserved_16;        /* 0x16 - zero in 200/200, no reader */
-    u16 reserved_18;        /* 0x18 - zero in 200/200, no reader */
-    u16 color[2];           /* 0x1A-0x1D - runtime color words, written by the engine
+    u16                reserved_16;        /* 0x16 - zero in 200/200, no reader */
+    u16                reserved_18;        /* 0x18 - zero in 200/200, no reader */
+    u16                color[2];           /* 0x1A-0x1D - runtime color words, written by the engine
                                 *            (`@0x801583BC` is the only header store) and
                                 *            read at `0x8010401A + (mask >> 3) * 2` */
-    u16 scroll;             /* 0x1E - shipped 0xF300-0xFA90 in 76/200, meaning open */
-    u16 opcode_list_offset; /* 0x20 - record list, opcode byte & 0x3f */
-    u16 record_list_offset; /* 0x22 - record list, opcode byte & 0x7f */
-    u16 cell_record_offset; /* 0x24 - indexed by the 4-byte-unit ids in g_AreaCellGrid */
-    u16 reserved_26;        /* 0x26 - zero in 200/200, no reader */
-    u16 object_list_28;     /* 0x28 - tag + body size, walked by the map interpreter */
-    u16 height_offset;      /* 0x2A - height-byte table; u16[+0x2A]*4 == size in 187
+    u16                scroll;             /* 0x1E - shipped 0xF300-0xFA90 in 76/200, meaning open */
+    u16                opcode_list_offset; /* 0x20 - record list, opcode byte & 0x3f */
+    u16                record_list_offset; /* 0x22 - record list, opcode byte & 0x7f */
+    u16                cell_record_offset; /* 0x24 - indexed by the 4-byte-unit ids in g_AreaCellGrid */
+    u16                reserved_26;        /* 0x26 - zero in 200/200, no reader */
+    u16                object_list_28;     /* 0x28 - tag + body size, walked by the map interpreter */
+    u16                height_offset;      /* 0x2A - height-byte table; u16[+0x2A]*4 == size in 187
                                 *        payloads, == size - width*height in the rest */
-    u16 reserved_2C;        /* 0x2C - zero in 200/200, no reader */
-    u16 reserved_2E;        /* 0x2E - zero in 200/200, no reader */
+    u16                reserved_2C;        /* 0x2C - zero in 200/200, no reader */
+    u16                reserved_2E;        /* 0x2E - zero in 200/200, no reader */
 } AreaMapBundle;
 
 ASSERT_SIZE(AreaMapBundle, AREA_MAP_BUNDLE_SIZE);
@@ -619,8 +633,8 @@ void Actor_TrackFocus(void);
 void GFX_DrawShadedDisc(s16 x, s16 y, s16 radius, u8 center_shade, u8 rim_shade);
 
 /* The flock tables the area flocks share: four velocities and their script rows. */
-extern Vec2U16 g_FlockVelocity[4];
-extern u8      g_FlockScript[4][2];
+extern Vec2U16           g_FlockVelocity[FLOCK_FACING_COUNT];
+extern FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT];
 
 #define AREA_SPRITE_SPARKS_CLEAR()         \
     s32 index;                             \

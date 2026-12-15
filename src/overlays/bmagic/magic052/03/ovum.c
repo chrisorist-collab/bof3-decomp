@@ -1,9 +1,7 @@
 /* magic052: one source file; the bytes show no boundary inside this image. */
 #include "magic052_03.h"
 
-typedef struct BMagicOvumChildStepHandlers {
-    Callback steps[3];
-} BMagicOvumChildStepHandlers;
+typedef StepHandlers3 BMagicOvumChildStepHandlers;
 
 static const BMagicOvumChildStepHandlers s_BMagicOvumChildStepHandlers;
 
@@ -47,7 +45,7 @@ MATCH void BMagic_OvumSpawn(void) {
     if (SELF(PartyMember)->arg.count-- != 0) {
         SELF(PartyMember)->timer = 8;
     } else {
-        SELF(PartyMember)->timer = 0x2D;
+        SELF(PartyMember)->timer = 45;
         SELF(PartyMember)->header.mode++;
     }
 }

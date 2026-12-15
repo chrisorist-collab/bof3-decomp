@@ -603,7 +603,7 @@ MATCH void Area_AfterSamplesEvent(void) {
         case 10:
             if (g_ScriptVars[3] == 0x20) {
                 g_AreaSceneMode              = 1;
-                g_SaveData.scene_event_timer = 0x1E;
+                g_SaveData.scene_event_timer = 30;
                 g_SaveData.scene_event.step  = 0xB;
             }
             break;

@@ -12,5 +12,5 @@ MATCH void UI_TextClearFormatBuffer(void) {
         *p = 0;
         index++;
         p++;
-    } while (index < 8);
+    } while (index < TEXT_FORMAT_BUFFER_WORDS);
 }

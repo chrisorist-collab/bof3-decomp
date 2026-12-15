@@ -354,8 +354,8 @@ MATCH static void Area_LiftBeamTurnMembers(void) {
     SELF(Actor)->pos.z.fixed = SELF(Actor)->gravity;
     i                        = 0;
     do {
-        code = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed + TO_COORD(g_PartyTrailOffset[group + trail[i]][0]),
-                                      SELF(Actor)->pos.y.fixed + TO_COORD(g_PartyTrailOffset[group + trail[i]][1]), 0);
+        code = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed + TO_COORD(g_PartyTrailOffset[group + trail[i]].x),
+                                      SELF(Actor)->pos.y.fixed + TO_COORD(g_PartyTrailOffset[group + trail[i]].y), 0);
         if (code != GAME_NONE && !(g_Game.walk_flags & (AREA_WALK_LEADER_SWITCH_ACTIVE | AREA_WALK_TRANSITION)) &&
             g_GameRequest == GAME_REQUEST_IDLE) {
             facing = g_Game.members[code].facing;

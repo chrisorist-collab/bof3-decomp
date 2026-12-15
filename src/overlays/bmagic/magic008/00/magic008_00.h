@@ -15,27 +15,19 @@
 /* D_800B6BF0 */
 extern u8 g_BattleStatChangeStats[];
 
-typedef struct BMagicSkillStrikeStepHandlers {
-    Callback steps[4];
-} BMagicSkillStrikeStepHandlers;
+typedef StepHandlers4 BMagicSkillStrikeStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicSkillStrikeStepHandlers, 0x10);
 
-typedef struct BMagicSkillStrikeModeHandlers {
-    Callback steps[3];
-} BMagicSkillStrikeModeHandlers;
+typedef StepHandlers3 BMagicSkillStrikeModeHandlers;
 
 ASSERT_PSX_SIZE(BMagicSkillStrikeModeHandlers, 0x0C);
 
-typedef struct BMagicSkillStrikeGlowStepHandlers {
-    Callback steps[5];
-} BMagicSkillStrikeGlowStepHandlers;
+typedef StepHandlers5 BMagicSkillStrikeGlowStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicSkillStrikeGlowStepHandlers, 0x14);
 
-typedef struct BMagicSkillStrikeSequenceStepHandlers {
-    Callback steps[6];
-} BMagicSkillStrikeSequenceStepHandlers;
+typedef StepHandlers6 BMagicSkillStrikeSequenceStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicSkillStrikeSequenceStepHandlers, 0x18);
 

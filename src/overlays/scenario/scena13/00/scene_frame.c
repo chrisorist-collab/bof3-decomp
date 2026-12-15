@@ -24,7 +24,7 @@ MATCH static void Scene_DarkenInit(void) {
     first->tint.rgb.r = 0;
 
     second        = SELF(Actor);
-    second->timer = 0x0F;
+    second->timer = 15;
 
     third              = SELF(Actor);
     third->header.mode = 1;
@@ -604,7 +604,7 @@ MATCH void Scene_RunColonyPortal(void) {
                     g_SpawnedActors[g_SceneActorSlot].camera_angle.z = 0x299;
                     g_SpawnedActors[g_SceneActorSlot].layer          = 0xFF;
                     g_AreaTileRemainderY -= 0x800;
-                    g_ScenarioState.timer    = 0x80;
+                    g_ScenarioState.timer    = 128;
                     g_ScenarioState.sub_step = 1;
                 }
             }
@@ -626,7 +626,7 @@ MATCH void Scene_RunColonyPortal(void) {
                     g_SpawnedActors[g_SceneActorSlot].camera_angle.y = g_AreaCameraAngle.vy;
                     g_SpawnedActors[g_SceneActorSlot].camera_angle.z = ANGLE_45;
                     g_SpawnedActors[g_SceneActorSlot].layer          = 0x40;
-                    g_ScenarioState.timer                            = 0x20;
+                    g_ScenarioState.timer                            = 32;
                     g_ScenarioState.sub_step                         = 3;
                 }
             }
@@ -712,7 +712,7 @@ MATCH void Scene_RunColonyPortal(void) {
             break;
         case 21:
             if (g_UIWindowEffectBusy == 0) {
-                g_ScenarioState.timer    = 0x3C;
+                g_ScenarioState.timer    = 60;
                 g_ScenarioState.sub_step = 22;
             }
             break;
@@ -725,7 +725,7 @@ MATCH void Scene_RunColonyPortal(void) {
                     g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
                     g_SpawnedActors[slot].type         = 0x80;
                 }
-                g_ScenarioState.timer    = 0x46;
+                g_ScenarioState.timer    = 70;
                 g_ScenarioState.sub_step = 23;
             }
             break;

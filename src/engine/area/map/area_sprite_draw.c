@@ -76,8 +76,8 @@ MATCH void Area_DrawObjectSprite(void) {
                 }
             }
             prim   = GFX_CURSOR(POLY_FT4);
-            width  = g_SpriteSizes[cell->size & GFX_SPRITE_SIZE_MASK][0];
-            height = g_SpriteSizes[cell->size & GFX_SPRITE_SIZE_MASK][1];
+            width  = g_SpriteSizes[cell->size & GFX_SPRITE_SIZE_MASK].x;
+            height = g_SpriteSizes[cell->size & GFX_SPRITE_SIZE_MASK].y;
             SetPolyFT4(prim);
             if (mode == 1) {
                 x        = SELF(Actor)->screen_x + (s8)cell->x;
@@ -218,8 +218,8 @@ MATCH void Area_DrawSpriteCell(s32 mirror, SpriteCell* cell, u16 clut) {
     GFX_ADD_LAYER_DRAW_MODE(SPAD_CURSOR->draw_layer, tpage);
     sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
-    setWH(sprite, g_SpriteSizes[sprite_cell->size & GFX_SPRITE_SIZE_MASK][0],
-          g_SpriteSizes[sprite_cell->size & GFX_SPRITE_SIZE_MASK][1]);
+    setWH(sprite, g_SpriteSizes[sprite_cell->size & GFX_SPRITE_SIZE_MASK].x,
+          g_SpriteSizes[sprite_cell->size & GFX_SPRITE_SIZE_MASK].y);
     sprite->y0 = SPAD_CURSOR->screen_y + (s8)sprite_cell->y;
     setUV0(sprite, sprite_cell->u, SPAD_CURSOR->sheet_row + sprite_cell->v);
     delta        = SPAD_CURSOR->tint.rgb.r - 0x80;

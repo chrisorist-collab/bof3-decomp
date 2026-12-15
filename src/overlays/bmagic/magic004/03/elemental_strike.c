@@ -1,9 +1,7 @@
 /* magic004: one source file; the bytes show no boundary inside this image. */
 #include "magic004_03.h"
 
-typedef struct BMagicElementalStrikeCopyStepHandlers {
-    Callback steps[4];
-} BMagicElementalStrikeCopyStepHandlers;
+typedef StepHandlers4 BMagicElementalStrikeCopyStepHandlers;
 
 static const BMagicElementalStrikeCopyStepHandlers s_BMagicElementalStrikeCopyStepHandlers;
 

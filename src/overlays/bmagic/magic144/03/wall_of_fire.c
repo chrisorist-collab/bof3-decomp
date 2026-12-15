@@ -107,7 +107,7 @@ MATCH void BMagic_WallOfFireTargetEnd(void) {
     if (count != 0) {
         SELF(PartyMember)->arg.count = count - 1;
     }
-    if (SELF(PartyMember)->param.timer == 0x80) {
+    if (SELF(PartyMember)->param.timer == 128) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
         g_BattleEffectBattler->param.timer -= 1;

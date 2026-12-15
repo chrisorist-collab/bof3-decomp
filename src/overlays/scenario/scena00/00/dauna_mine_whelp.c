@@ -25,7 +25,7 @@ MATCH void Scene_RunWhelpAwakening(void) {
             SYS_SetFlag(g_SceneFlags, 1u);
             SYS_SetFlag(g_SceneFlags, 2u);
             SYS_SetFlag(g_SceneFlags, 3u);
-            g_ScenarioState.timer    = 0x90u;
+            g_ScenarioState.timer    = 144u;
             g_ScenarioState.sub_step = 1u;
             return;
 
@@ -47,7 +47,7 @@ MATCH void Scene_RunWhelpAwakening(void) {
 
         case 3:
             if (g_ScriptVarsReq.byte == 0xCu) {
-                g_ScenarioState.timer    = 0x3Cu;
+                g_ScenarioState.timer    = 60u;
                 g_ScenarioState.sub_step = 4u;
                 D_80146866               = 0u;
             }
@@ -85,7 +85,7 @@ MATCH void Scene_RunWhelpAwakening(void) {
             s32 index_raw;
 
             if (g_ScriptVarsReq.byte == 0x11u) {
-                g_ScenarioState.timer    = 0x3Cu;
+                g_ScenarioState.timer    = 60u;
                 g_ScenarioState.sub_step = 6u;
             }
             if (D_80146866 == 0u) {
@@ -178,7 +178,7 @@ MATCH void Scene_RunWhelpAwakening(void) {
         case 9:
             if (g_ScriptVarsReq.byte == 0x14u) {
                 SND_XAStreamNoop(0u, 1u);
-                g_ScenarioState.timer    = 0x25Cu;
+                g_ScenarioState.timer    = 604u;
                 g_ScenarioState.sub_step = 0xAu;
                 return;
             }
@@ -218,7 +218,7 @@ MATCH void Scene_RunWhelpAwakening(void) {
 
         case 13:
             if (g_ScriptVarsReq.byte == 5u) {
-                g_ScenarioState.timer    = 0x20u;
+                g_ScenarioState.timer    = 32u;
                 g_ScenarioState.sub_step = 0xEu;
                 return;
             }

@@ -17,7 +17,7 @@ MATCH static void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y) {
                   g_SaveData.window_style);
     Menu_DrawPortrait((base_x + 6) & HALF_MASK, (base_y + 2) & HALF_MASK, 0U, 0U);
     UI_TextDraw((base_x + 59), (base_y + 25), (D_801ED105 != 0) * 2, CHARACTER_NAME_LENGTH, s_CampMenuState);
-    UI_CursorDrawName((s16)(base_x + ((u32)D_801ED7DC * 8 + 0x3B)), (s16)(base_y + 0x25), 8, 0);
+    UI_CursorDrawName((s16)(base_x + ((u32)D_801ED7DC * 8 + 59)), (s16)(base_y + 37), 8, 0);
     base_x <<= 0x10;
     base_y <<= 0x10;
     UI_SpriteDrawRun(base_x >> 0x10, base_y >> 0x10, g_MenuCampMemberFrame, 0);
@@ -48,10 +48,10 @@ MATCH static void Menu_DrawNameEntryGrid(u8 page, s16 grid_x, s32 grid_y) {
             if (col == 10 && row >= 3) {
                 switch (*cell) {
                     case NAME_ENTRY_NEXT:
-                        UI_TextDraw(x, y, 4, 5, labels.next);
+                        UI_TextDraw(x, y, UI_TEXT_CAUTION, 5, labels.next);
                         break;
                     case NAME_ENTRY_BACK:
-                        UI_TextDraw(x, y, 4, 5, labels.back);
+                        UI_TextDraw(x, y, UI_TEXT_CAUTION, 5, labels.back);
                         break;
                     case NAME_ENTRY_QUIT:
                         UI_TextDraw(x, y, UI_TEXT_HIGHLIGHT, 5, labels.quit);
@@ -168,7 +168,7 @@ MATCH static void Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 
     for (row = 0; row < NAME_ENTRY_COMMAND_COUNT; row++) {
-        UI_TextDrawString(x + CONTROLS_LABEL_X, top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, 0,
+        UI_TextDrawString(x + CONTROLS_LABEL_X, top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, UI_TEXT_NORMAL,
                           CONTROLS_LABEL_LENGTH, g_NameEntryCommandLabels[row]);
     }
 
@@ -187,7 +187,7 @@ MATCH static void Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
     for (row = 0; row < CONTROLS_DOT_ROWS; row++) {
         for (column = 0; column < CONTROLS_DOT_COLUMNS; column++) {
             UI_TextDrawString(left + column * CONTROLS_DOT_STEP + CONTROLS_DOT_X,
-                              top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, 0, 1, g_NameEntryGridDot);
+                              top + row * CONTROLS_ROW_HEIGHT + CONTROLS_ROW_Y, UI_TEXT_NORMAL, 1, g_NameEntryGridDot);
         }
     }
 

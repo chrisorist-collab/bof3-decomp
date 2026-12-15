@@ -1,9 +1,7 @@
 /* magic096: one source file; the bytes show no boundary inside this image. */
 #include "magic096_03.h"
 
-typedef struct BMagicBlizzardShardStepHandlers {
-    Callback steps[5];
-} BMagicBlizzardShardStepHandlers;
+typedef StepHandlers5 BMagicBlizzardShardStepHandlers;
 
 static const BMagicBlizzardShardStepHandlers s_BMagicBlizzardShardStepHandlers;
 

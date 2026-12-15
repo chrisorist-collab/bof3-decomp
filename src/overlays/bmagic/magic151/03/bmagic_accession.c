@@ -268,7 +268,7 @@ Callback g_BMagicAccessionDomeStepHandlers[6] = {BMagic_AccessionDomeStart,     
                                                  BMagic_AccessionDomeDim,       BMagic_AccessionDomeEnd};
 
 /* D_801F24D0 */
-u8 g_BMagicAccessionRayAngles[16][2] = {
+AccessionRayAngles g_BMagicAccessionRayAngles[BMAGIC_ACCESSION_RAY_COUNT] = {
     {208, 80 },
     {64,  104},
     {224, 112},

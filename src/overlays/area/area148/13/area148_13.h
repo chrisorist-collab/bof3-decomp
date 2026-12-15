@@ -46,12 +46,15 @@ extern PartyMemberMessages g_PartyMemberMessages[2];
 extern SceneTrigger        D_801F615C[];
 /* D_801F6160 */
 extern Callback            g_AreaLiftBeamModeHandlers[];
+#define PARTY_TRAIL_PHASE_COUNT  10
+#define PARTY_TRAIL_OFFSET_COUNT 32
+
 /* The trail step of each follower per walk phase, and the cell offset of a
  * trail step by facing block: one winding around the walking leader. */
 /* D_801F616C */
-extern s8                  g_PartyTrailStep[10][2];
+extern s8    g_PartyTrailStep[PARTY_TRAIL_PHASE_COUNT][2];
 /* D_801F6180 */
-extern s8                  g_PartyTrailOffset[32][2];
+extern Step2 g_PartyTrailOffset[PARTY_TRAIL_OFFSET_COUNT];
 
 /* The setup step the selector enters. */
 /* Area_LiftBeamDraw */

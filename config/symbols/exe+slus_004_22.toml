@@ -1520,7 +1520,7 @@ _patch_pad = { addr = 0x8017F3E4, type = "func", size = 0x90, source = "PsyQ LIB
 g_ExceptionNames = { addr = 0x8017F470, size = 0x94, alias = true, source = "The 37 register name pointers of the executable's exception strings, read by SYS_ShowException." }
 g_ExceptionTitle = { addr = 0x8017F504, size = 0x4, source = "The EXCEPTION text pointer SYS_ShowException draws as its header." }
 g_ExceptionCauseNames = { addr = 0x8017F508, size = 0x34, source = "The 13 exception cause string pointers in actor_owner_run_data.c." }
-g_SpriteSizes = { addr = 0x8017F53C, type = "u8", size = 0x20, source = "Sprite cell sizes by shape." }
+g_SpriteSizes = { addr = 0x8017F53C, type = "Size2U8", size = 0x20, source = "Sprite cell sizes by shape." }
 g_SpriteCellRotations = { addr = 0x8017F55C, type = "s8", size = 0x10, source = "Sprite cell rotations by shape." }
 s_DefaultInputMasks = { addr = 0x8017F56C, type = "u16", size = 0x14, source = "The ten default button masks SYS_StartFrontend copies into the first nine g_InputMasks slots on entry to the frontend." }
 g_NumberRowShades = { addr = 0x8017F580, type = "u8", size = 0x20, source = "Shades of the number font rows." }
@@ -1543,8 +1543,8 @@ g_AreaEncounterZones = { addr = 0x8017FC94, type = "EncounterZone", size = 0x14D
 g_EncounterZones = { addr = 0x80181164, type = "EncounterZone*", size = 0x320, source = "Encounter zone lists, one per map." }
 g_SceneFlagPairs = { addr = 0x80181484, type = "SceneFlagPair", size = 0x63C, source = "Two flag bytes per scene id; Area_SceneSelectRecord copies the pair of the matched scene id into the task." }
 g_FacingOffsets = { addr = 0x80181AC0, type = "Offset2", size = 0x40, source = "8 facing offsets of two words each, added to a position by the plchar route walkers" }
-g_FacingCellSteps = { addr = 0x80181B00, type = "s8", size = 0x10, source = "8-direction (dx, dy) grid cell step table." }
-g_FacingCellStepsY = { addr = 0x80181B01, type = "s8", size = 0xF, alias = true, field = "g_FacingCellSteps[0][1]", source = "Y-column alias of g_FacingCellSteps, read flat by Actor_FindExamineRecord." }
+g_FacingCellSteps = { addr = 0x80181B00, type = "Step2", size = 0x10, source = "8-direction (dx, dy) grid cell step table." }
+g_FacingCellStepsY = { addr = 0x80181B01, type = "s8", size = 0xF, alias = true, field = "g_FacingCellSteps[0].y", source = "Y-column alias of g_FacingCellSteps, read flat by Actor_FindExamineRecord." }
 g_CharSlot = { addr = 0x80181B10, type = "u8", size = 0xC, source = "Character slot map." }
 g_AreaClimbHeightOffsets = { addr = 0x80181B70, type = "s16", size = 0x18, source = "Per character id: how far the climbing actor's z sits from the ground height at the ladder; Area_ClimbMountLower holds that z and Area_ClimbUp ends the climb there." }
 g_AreaClimbRiseSteps = { addr = 0x80181B88, type = "u8", size = 0xC, source = "Per character id: the z step per frame of the ladder mount and dismount rise." }

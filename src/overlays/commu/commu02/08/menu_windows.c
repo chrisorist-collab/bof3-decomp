@@ -23,7 +23,7 @@ MATCH void Fairy_DrawMemberWindow(s32 x, s32 y, s32 character, s32 frame_mode) {
     } else {
         text = g_Commu02Scratch.bytes;
     }
-    UI_TextDraw((s16)(x + 0x3B), (s16)(y + 0x19), UI_TEXT_NORMAL, 5, text);
+    UI_TextDraw((s16)(x + 59), (s16)(y + 25), UI_TEXT_NORMAL, 5, text);
     func_801AF390((s16)frame_x, (s16)frame_y, g_MenuPortraitAtlas + 0x24, 0);
 }
 
@@ -137,7 +137,7 @@ MATCH void Fairy_DrawNameGrid(s32 raw_page, s32 raw_left, s32 raw_top, s32 raw_c
     u16 col;
 
     memcpy(tags, g_NameEntryTagLabels, sizeof(tags));
-    UI_WindowDraw(left, top, 0x110, 123, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw(left, top, 272, 123, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     cell = g_NameEntryGrid[page][0];
     y    = top + 6;
     for (row = 0; row < 8; row++) {
@@ -146,10 +146,10 @@ MATCH void Fairy_DrawNameGrid(s32 raw_page, s32 raw_left, s32 raw_top, s32 raw_c
             if (col == 10 && row >= 3) {
                 switch (*cell) {
                     case 1:
-                        UI_TextDraw(x, y, 4, 5, tags);
+                        UI_TextDraw(x, y, UI_TEXT_CAUTION, 5, tags);
                         break;
                     case 2:
-                        UI_TextDraw(x, y, 4, 5, tags + 5);
+                        UI_TextDraw(x, y, UI_TEXT_CAUTION, 5, tags + 5);
                         break;
                     case 3:
                         UI_TextDraw(x, y, UI_TEXT_HIGHLIGHT, 5, tags + 10);
@@ -198,15 +198,15 @@ MATCH void Fairy_DrawStatLegend(s32 unused, s32 x, s32 y) {
 
     left = x;
     top  = y;
-    UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 0x4D, 0x2F, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 77, 47, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     for (row = 0; row < 5; row++) {
-        UI_TextDrawString((s16)(x + 0x2A), (s16)(top + (row * 8) + 6), 0, MENU_LABEL_LENGTH,
+        UI_TextDrawString((s16)(x + 42), (s16)(top + (row * 8) + 6), UI_TEXT_NORMAL, MENU_LABEL_LENGTH,
                           g_NameEntryLegendLabels[row]);
     }
     for (row = 0; row < 5; row++) {
         for (column = 0; column < 3; column++) {
             dots = g_NameEntryDotLeader;
-            UI_TextDrawString((s16)(left + (column * 4) + 0x1A), (s16)(top + (row * 8) + 6), 0, 1, dots);
+            UI_TextDrawString((s16)(left + (column * 4) + 26), (s16)(top + (row * 8) + 6), UI_TEXT_NORMAL, 1, dots);
         }
     }
 

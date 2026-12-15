@@ -40,7 +40,7 @@ MATCH void Scene_RunMyriaStation(void) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 0xE);
-            g_ScenarioState.timer    = 0x78;
+            g_ScenarioState.timer    = 120;
             g_ScenarioState.sub_step = 7;
             break;
         case 7:
@@ -65,7 +65,7 @@ MATCH void Scene_RunMyriaStation(void) {
             g_Game.members[2].scale_flag = 1;
             g_Game.members[1].scale_flag = 1;
             g_Game.members[0].scale_flag = 1;
-            g_ScenarioState.timer        = 0x10;
+            g_ScenarioState.timer        = 16;
             g_ScenarioState.sub_step     = 0xC;
             break;
         case 12:
@@ -81,7 +81,7 @@ MATCH void Scene_RunMyriaStation(void) {
                     actor->header.flags = ACTOR_FLAG_IN_USE;
                     actor->type         = 0x8E;
                 }
-                *timer                   = 0x64;
+                *timer                   = 100;
                 g_ScenarioState.sub_step = 0xD;
             }
             Scene_ShakeCameraY(4);
@@ -89,7 +89,7 @@ MATCH void Scene_RunMyriaStation(void) {
         case 13:
             g_ScenarioState.timer--;
             if (g_ScenarioState.timer == 0) {
-                g_ScenarioState.timer    = 0x10;
+                g_ScenarioState.timer    = 16;
                 g_ScenarioState.sub_step = 0xE;
                 g_ScriptVars[0]++;
             }
@@ -273,7 +273,7 @@ MATCH void Scene_RunEdenFlashback(void) {
                 break;
             }
             SCENE_SPAWN_SLOT_ACTOR();
-            g_ScenarioState.timer    = 0x5A;
+            g_ScenarioState.timer    = 90;
             g_ScenarioState.sub_step = 0xD;
             break;
         case 13:
@@ -362,7 +362,7 @@ MATCH void Scene_RunEdenFlashback(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            g_ScenarioState.timer = 0x3C;
+            g_ScenarioState.timer = 60;
             g_ScenarioState.sub_step++;
             break;
         case 24:
@@ -440,7 +440,7 @@ MATCH void Scene_RunEdenFlashback(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            g_ScenarioState.timer    = 0x32;
+            g_ScenarioState.timer    = 50;
             g_ScenarioState.sub_step = 0x30;
             break;
         case 49:
@@ -458,7 +458,7 @@ MATCH void Scene_RunEdenFlashback(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            g_ScenarioState.timer    = 0x28;
+            g_ScenarioState.timer    = 40;
             g_ScenarioState.sub_step = 0x36;
             break;
         case 55:
@@ -476,7 +476,7 @@ MATCH void Scene_RunEdenFlashback(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 0x3C;
             break;
         case 61:
@@ -552,7 +552,7 @@ MATCH void Scene_RunEdenFlashback(void) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 0x14);
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 0x47;
             break;
         case 71:
@@ -742,7 +742,7 @@ MATCH void Scene_RunTeepoFight(void) {
             if (g_ScriptVars[0] != 10) {
                 break;
             }
-            g_ScenarioState.timer    = 0x78;
+            g_ScenarioState.timer    = 120;
             g_ScenarioState.sub_step = 19;
             break;
         case 20:
@@ -802,7 +802,7 @@ MATCH void Scene_RunTeepoFight(void) {
             }
             g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             UI_ModeSet(UI_MODE_FADE_IN);
-            g_ScenarioState.timer    = 0x40;
+            g_ScenarioState.timer    = 64;
             g_ScenarioState.sub_step = 24;
             SCENE_SPAWN_ON_GROUND(0x98);
             break;

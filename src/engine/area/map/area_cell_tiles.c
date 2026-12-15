@@ -211,7 +211,7 @@ MATCH void Area_ApplyTileToQuad(u32 part_word, POLY_FT4* prim, s32 mode) {
     if (part_word & 0xF00) {
         if (part_word & 0x800) {
             bundle     = AREA_MAP_BUNDLE;
-            rect       = (s32*)(bundle->tile_offsets[sel][1] * 4 + ((part_word & 0x7FF) * 8 + (uptr)bundle));
+            rect       = (s32*)(bundle->tile_offsets[sel].quad_uvs * 4 + ((part_word & 0x7FF) * 8 + (uptr)bundle));
             uv[1].at.u = *rect >> 24;
             uv[1].at.v = (*rect >> 16) & BYTE_MASK;
             uv[2].at.u = (*rect >> 8) & BYTE_MASK;
@@ -223,7 +223,7 @@ MATCH void Area_ApplyTileToQuad(u32 part_word, POLY_FT4* prim, s32 mode) {
             uv[4].at.v = *rect & BYTE_MASK;
         } else {
             bundle     = AREA_MAP_BUNDLE;
-            rect       = (s32*)(bundle->tile_offsets[sel][0] * 4 + ((part_word & BYTE_MASK) * 4 + (uptr)bundle));
+            rect       = (s32*)(bundle->tile_offsets[sel].rect_uvs * 4 + ((part_word & BYTE_MASK) * 4 + (uptr)bundle));
             uv[1].at.u = uv[3].at.u = *rect >> 24;
             uv[1].at.v = uv[2].at.v = (*rect >> 16) & BYTE_MASK;
             uv[2].at.u = uv[4].at.u = uv[1].at.u + ((*rect >> 8) & BYTE_MASK);

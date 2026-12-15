@@ -59,7 +59,7 @@ MATCH void Scene_RunGisshanBattle(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.x.fixed = g_Actors[0].pos.x.fixed;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.y.fixed = g_Actors[0].pos.y.fixed;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.z.fixed = g_Actors[0].pos.z.fixed + TO_COORD(256);
-                g_ScenarioState.timer                                    = 0x8C;
+                g_ScenarioState.timer                                    = 140;
                 g_ScenarioState.sub_step                                 = 5;
             }
             break;

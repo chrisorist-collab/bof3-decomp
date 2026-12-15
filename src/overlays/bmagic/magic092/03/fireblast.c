@@ -139,7 +139,7 @@ MATCH void BMagic_FireblastTargetEnd(void) {
     if (count != 0) {
         SELF(PartyMember)->arg.count = count - 1;
     }
-    if (SELF(PartyMember)->param.timer == 0x80) {
+    if (SELF(PartyMember)->param.timer == 128) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
             GFX_PaletteFreeFadeTarget(&g_BattleEnemyBattlers[SELF(PartyMember)->sub.battler]);
             Battle_FadePoisonedBattler((SELF(PartyMember)->sub.battler + BATTLE_PARTY_CHARACTERS_COUNT) & BYTE_MASK);

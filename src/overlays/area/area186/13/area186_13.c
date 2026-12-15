@@ -26,7 +26,7 @@ MATCH void func_801F2C04(void) {
             g_SaveData.scene_event_timer = count;
             if (count == 0) {
                 g_ScriptVars[3]              = 0x1C;
-                g_SaveData.scene_event_timer = 0xF;
+                g_SaveData.scene_event_timer = 15;
                 *step                        = 1;
             }
             break;
@@ -59,7 +59,7 @@ MATCH void func_801F2C04(void) {
             g_SaveData.scene_event_timer = count;
             if (count == 0) {
                 g_ScriptVars[3]              = 0x1C;
-                g_SaveData.scene_event_timer = 0xF;
+                g_SaveData.scene_event_timer = 15;
                 *step                        = 11;
             }
             break;
@@ -96,7 +96,7 @@ MATCH static void func_801F2E58(s32 state) {
         g_PartyActors[0].script_index = 2;
     }
     Area_ScrollStartRoute(mode);
-    g_SaveData.scene_event_timer = 0x96;
+    g_SaveData.scene_event_timer = 150;
     g_SaveData.scene_event.mode  = 0x27;
     g_SaveData.scene_event.step  = state;
 }

@@ -16,9 +16,7 @@
 #define BMAGIC_RING_BAND_RADIUS       0x40
 #define BMAGIC_RING_BAND_SHRINK_LIMIT 0x10
 
-typedef struct BMagicRingModeHandlers {
-    Callback steps[3];
-} BMagicRingModeHandlers;
+typedef StepHandlers3 BMagicRingModeHandlers;
 
 ASSERT_PSX_SIZE(BMagicRingModeHandlers, 0x0C);
 

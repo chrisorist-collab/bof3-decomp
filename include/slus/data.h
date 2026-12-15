@@ -5,6 +5,7 @@
 #include "types.h"
 #include "match/match.h"
 #include "common/util.h"
+#include "common/facing.h"
 #include "common/geometry.h"
 #include "area/area.h"
 #include "area/map.h"
@@ -178,7 +179,7 @@ extern AreaLoad* const g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
 extern const u8        g_UIIconClutColumns[0x18];
 /* Constant storage. A const-qualified import lets GCC 2.7.2 merge retail slot loads. */
 /* D_80181B00 */
-extern PORT(const) s8 g_FacingCellSteps[8][2];
+extern PORT(const) Step2 g_FacingCellSteps[FACING_COUNT];
 /* D_80181B01 */
 FAKE_ALIAS_DECL(s8 g_FacingCellStepsY[]);
 /* D_80181B10 */

@@ -104,10 +104,10 @@ MATCH static void BMagic_CoronaRayStart(void) {
         Area_HeightSample(g_AreaScrollTargetCoordX.fixed, g_AreaScrollTargetCoordY.fixed) + 0x200;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     member                       = SELF(PartyMember);
-    member->param.timer          = 0x34;
+    member->param.timer          = 52;
     member->vars[2]              = 0x2FFF;
     SELF(PartyMember)->arg.count = 0;
-    SELF(PartyMember)->timer     = 0x10;
+    SELF(PartyMember)->timer     = 16;
     SELF(PartyMember)->header.step += 1;
 }
 

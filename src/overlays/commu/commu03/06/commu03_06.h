@@ -7,13 +7,33 @@
 #include "shared/etc.h"
 
 /* g_EmiOverlayHeader */
-/* Entries of the handler tables. */
-#define COMMU03_STEP_COUNT       3
-#define COMMU03_STEP0_COUNT      2
-#define COMMU03_STEP1_COUNT      2
-#define COMMU03_STEP2_COUNT      4
-#define FAIRY_MUSIC_GLYPH_LENGTH 4
-#define FAIRY_MUSIC_TRACK_COUNT  40
+/* Steps of the music room overlay and its open/select/close phases. */
+typedef enum FairyMusicStep {
+    FAIRY_MUSIC_STEP_OPEN   = 0,
+    FAIRY_MUSIC_STEP_SELECT = 1,
+    FAIRY_MUSIC_STEP_CLOSE  = 2,
+    COMMU03_STEP_COUNT      = 3,
+} FairyMusicStep;
+
+enum {
+    COMMU03_STEP0_COUNT = 2,
+    COMMU03_STEP1_COUNT = 2,
+    COMMU03_STEP2_COUNT = 4,
+};
+
+#define FAIRY_MUSIC_GLYPH_LENGTH       4
+#define FAIRY_MUSIC_TRACK_COUNT        40
+#define FAIRY_MUSIC_WINDOW_X           50
+#define FAIRY_MUSIC_WINDOW_Y           40
+#define FAIRY_MUSIC_WINDOW_WIDTH       220
+#define FAIRY_MUSIC_WINDOW_HEIGHT      110
+#define FAIRY_MUSIC_SLIDE_FRAMES       4
+#define FAIRY_MUSIC_SLIDE_STEP_Y       50
+#define FAIRY_MUSIC_TRACK_MESSAGE_BASE 0x271
+
+/* g_FairyMusicTrackIndex, g_FairyMusicSavedBGM, and g_FairyMusicSlideTimer stay separate globals:
+ * retail loads each via its own lui, while folding them into one struct hoists a shared base and
+ * shifts GCC 2.7.2 function sizes across Fairy_InitMusicRoom and Fairy_SelectMusicTrack. */
 /* g_FairyRooms + 3: the selected room's cue count. */
 
 /* D_801D18C8 */

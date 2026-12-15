@@ -35,15 +35,6 @@ typedef enum CDState {
 
 #define CD_STATE_COUNT 9
 
-/* The load in flight: the disc sector it reads from, then its TOC row with `size` counting down. */
-typedef struct EMIActiveLoad {
-    u32         active_lba;
-    EMITocEntry entry;
-} EMIActiveLoad;
-
-ASSERT_OFFSET(EMIActiveLoad, entry, 0x04);
-ASSERT_SIZE(EMIActiveLoad, 0x14);
-
 /* The 16-byte CD-ROM Mode 2 sector header slot CD_OnReady reads via CdGetSector(..., 3):
  * 4-byte CdlLOC, 8-byte XA subheader, and 4 bytes of trailing COMMON alignment padding. */
 typedef struct EmiSectorHeader {
@@ -131,27 +122,9 @@ ASSERT_SIZE(EMIStream, 0x32C);
 /* D_80146450 */
 extern EMIStream g_EmiStream;
 
-/* The EMI loader control block, immediately after g_SndXA. */
-typedef struct EMILoaderControl {
-    u8           stream_mode;        /* 0x00 - g_EmiStreamMode */
-    u8           pad_01[3];          /* 0x01 */
-    void*        slot_cursor;        /* 0x04 - D_80146844 */
-    u32*         header_entry_count; /* 0x08 - g_EmiHeaderEntryCount */
-    RECT         upload_rect;        /* 0x0C - g_EmiUploadRect */
-    u8           stream_flags;       /* 0x14 - g_EmiStreamFlags */
-    volatile u8  busy_15;            /* 0x15 - D_80146855 */
-    volatile u8  busy_16;            /* 0x16 - D_80146856 */
-    u8           pad_17;             /* 0x17 */
-    volatile u32 sector_18;          /* 0x18 - D_80146858 */
-    volatile u32 sector_1C;          /* 0x1C - D_8014685C */
-} EMILoaderControl;
-
-ASSERT_PSX_OFFSET(EMILoaderControl, header_entry_count, 0x08);
-ASSERT_PSX_OFFSET(EMILoaderControl, upload_rect, 0x0C);
-ASSERT_PSX_OFFSET(EMILoaderControl, stream_flags, 0x14);
-ASSERT_PSX_SIZE(EMILoaderControl, 0x20);
-
-/* The EMI VRAM transfer state. */
+/* The EMI VRAM transfer state layout. The four byte globals and D_8018B4B0 stay separate
+ * symbols in slus.h: folding them into one struct hoists a shared base in EMI_LoadToVRAM and
+ * shifts GCC 2.7.2 code size by 8 bytes. */
 typedef struct EMIVRAMLoader {
     u32 vram_type;        /* 0x00 - g_EmiVRAMType */
     u32 vram_row;         /* 0x04 - g_EmiVRAMRow */

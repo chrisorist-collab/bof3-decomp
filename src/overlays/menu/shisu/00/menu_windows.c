@@ -23,11 +23,11 @@ MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag) {
     /* FAKE: retail reserves 24 frame bytes between the outgoing arguments and the saved registers that no statement in the body uses. */
     FAKE_STACK_PADS(u8, 24);
 
-    UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 0x65, 0x25, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
+    UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 101, 37, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     character = &g_SaveData.characters[index];
     text_x    = x;
     label_x   = text_x + 0x26;
-    UI_TextDraw((flag == 0) ? text_x + 0x2C : label_x, (s16)(y + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+    UI_TextDraw((flag == 0) ? text_x + 44 : label_x, (s16)(y + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                 (flag == 0) ? g_MenuLabelExp : g_MenuLabelNext);
     if (flag == 0) {
         exp_value = character->exp;
@@ -39,7 +39,7 @@ MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag) {
     } else {
         TEXT_FormatLiteral(g_UITextFormatBuffer, g_MenuExperienceBlank);
     }
-    UI_TextDrawASCII((s16)(x + 0x15), (s16)(y + 0x1A), UI_TEXT_NORMAL, g_UITextFormatBuffer);
+    UI_TextDrawASCII((s16)(x + 21), (s16)(y + 26), UI_TEXT_NORMAL, g_UITextFormatBuffer);
     UI_SpriteDrawRun(x, y, g_MenuExperienceSprites, UI_SPRITE_ALT_PAGE);
 }
 

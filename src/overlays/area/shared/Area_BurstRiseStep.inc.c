@@ -10,7 +10,7 @@ static inline void Area_BurstRiseStep(s32 se_id) {
     GFX_DrawColorFan(&SELF(Actor)->angle.x, (s16)SELF(Actor)->screen_x, 6);
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
     if ((timer & BYTE_MASK) == 0) {
-        SELF(Actor)->timer   = 0x20;
+        SELF(Actor)->timer   = 32;
         SELF(Actor)->vars[3] = 0;
         SELF(Actor)->header.mode += 1;
         Area_ClearWorkColumn();

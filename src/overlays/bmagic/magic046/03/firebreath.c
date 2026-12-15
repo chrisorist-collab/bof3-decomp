@@ -2,9 +2,7 @@
 #include "magic046_03.h"
 #include "overlays/bmagic/shared/module.h"
 
-typedef struct BMagicFirebreathMoteStepHandlers {
-    Callback steps[3];
-} BMagicFirebreathMoteStepHandlers;
+typedef StepHandlers3 BMagicFirebreathMoteStepHandlers;
 
 static const BMagicFirebreathMoteStepHandlers s_BMagicFirebreathMoteStepHandlers;
 

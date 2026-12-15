@@ -43,7 +43,7 @@ MATCH void Scene_RunRocketLaunch(void) {
                 break;
             }
             g_AreaSceneMode          = 1;
-            g_ScenarioState.timer    = 0x60;
+            g_ScenarioState.timer    = 96;
             g_ScenarioState.sub_step = 3;
             break;
         case 3:
@@ -105,7 +105,7 @@ MATCH void Scene_RunRocketLaunch(void) {
             SND_BGMStart(0x41, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
             Scene_SetupParty(5);
             SCENE_SPAWN_AT(g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, 0x192, 0x3C);
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 9;
             break;
         case 9:
@@ -115,7 +115,7 @@ MATCH void Scene_RunRocketLaunch(void) {
                 break;
             }
             g_AreaCameraOffsetZ   = 0;
-            g_ScenarioState.timer = 0x1E;
+            g_ScenarioState.timer = 30;
             g_ScriptVars[0]++;
             g_ScenarioState.sub_step = 10;
             break;
@@ -124,7 +124,7 @@ MATCH void Scene_RunRocketLaunch(void) {
                 break;
             }
             SCENE_SPAWN_AT(-0x2D6, g_AreaCameraAngle.vy, 0x2B0, 0x3C);
-            g_ScenarioState.timer    = 0xF;
+            g_ScenarioState.timer    = 15;
             g_ScenarioState.sub_step = 11;
             break;
         case 11:
@@ -132,7 +132,7 @@ MATCH void Scene_RunRocketLaunch(void) {
                 g_ScenarioState.timer--;
                 break;
             }
-            g_ScenarioState.timer = 0xF;
+            g_ScenarioState.timer = 15;
             g_ScriptVars[0]++;
             g_ScenarioState.sub_step = 12;
             break;
@@ -141,7 +141,7 @@ MATCH void Scene_RunRocketLaunch(void) {
                 g_ScenarioState.timer--;
                 break;
             }
-            g_ScenarioState.timer = 0x1E;
+            g_ScenarioState.timer = 30;
             g_ScriptVars[0]++;
             g_ScenarioState.sub_step = 13;
             break;
@@ -170,7 +170,7 @@ MATCH void Scene_RunRocketLaunch(void) {
                 break;
             }
             SCENE_SPAWN_AT(-0x3B2, g_AreaCameraAngle.vy, g_AreaCameraAngle.vz, 0x1E);
-            g_ScenarioState.timer    = 0xA0;
+            g_ScenarioState.timer    = 160;
             g_ScenarioState.sub_step = 16;
             break;
         case 16:
@@ -193,11 +193,11 @@ MATCH void Scene_RunRocketLaunch(void) {
                 break;
             }
             SND_StartDecrescendo(0, 1, 0x6E, 0x10);
-            g_ScenarioState.timer    = 0x1F;
+            g_ScenarioState.timer    = 31;
             g_ScenarioState.sub_step = 18;
             break;
         case 18:
-            if (--g_ScenarioState.timer != 0xC) {
+            if (--g_ScenarioState.timer != 12) {
                 break;
             }
             SCENE_SPAWN_AT(-0x58, g_AreaCameraAngle.vy, g_AreaCameraAngle.vz, 0xA);
@@ -214,11 +214,11 @@ MATCH void Scene_RunRocketLaunch(void) {
             if (g_ScriptVars[0] != 3) {
                 break;
             }
-            g_ScenarioState.timer    = 0x1E;
+            g_ScenarioState.timer    = 30;
             g_ScenarioState.sub_step = 21;
             break;
         case 21:
-            if (--g_ScenarioState.timer >= 0x13) {
+            if (--g_ScenarioState.timer >= 19) {
                 Scene_ShakeRocketCamera();
             }
             if (g_ScenarioState.timer != 0) {
@@ -328,7 +328,7 @@ MATCH static s8 Scene_CheckTowerFloor(s32 x, s32 y) {
 /* func_801FA074 */
 MATCH void Scene_BeginRocketLaunch(void) {
     Game_SetScriptActive();
-    g_ScenarioState.timer    = 0xA;
+    g_ScenarioState.timer    = 10;
     g_ScenarioState.step     = 2;
     g_ScenarioState.sub_step = 0;
 }

@@ -27,7 +27,7 @@ typedef enum BMagicKaiserBreathParticleMode {
 #define BMAGIC_KAISER_BREATH_RINGS_STEP_COUNT 3
 
 /* Pointers to character-indexed archive ids, one row of two per g_Battle.dragon_form. */
-extern u16* g_BattleDragonArchives[26][2];
+extern u16* g_BattleDragonArchives[DRAGON_ARCHIVE_FORM_COUNT][DRAGON_ARCHIVE_FACING_COUNT];
 
 /* D_801F1BF4 */
 /* The ring UV rows held in the table's first words, read by the ring draw. */

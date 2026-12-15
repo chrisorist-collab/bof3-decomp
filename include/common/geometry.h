@@ -45,6 +45,12 @@ typedef struct Vec3S32 {
 /* A screen or map position: the SDK's 2-D short vector. */
 typedef DVECTOR Pos2;
 
+/* An unsigned pixel origin (x, y) on screen, e.g. panel and window anchor tables. */
+typedef Vec2U16 ScreenOrigin;
+
+/* An unsigned byte-wide (width, height) pair stored as x/y, e.g. sprite cell sizes. */
+typedef Vec2U8 Size2U8;
+
 /* A map cell's column and row. */
 typedef Vec2U8 Cell2;
 

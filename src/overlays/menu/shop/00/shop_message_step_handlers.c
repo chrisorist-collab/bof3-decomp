@@ -322,6 +322,6 @@ u8  D_801E6108 ALIGNED(4) = 0;
 u8  D_801E610C ALIGNED(4) = 0;
 u8  D_801E6110 ALIGNED(4) = 0;
 /* D_801E6114 */
-s32 g_MenuFormationArrowTurned[3][2] = {0};
+Offset2 g_MenuFormationArrowTurned[FORMATION_ARROW_VERTEX_COUNT] = {0};
 /* D_801E612C */
-s32 g_MenuFormationSpots[3][2]       = {0};
+Offset2 g_MenuFormationSpots[PARTY_SLOT_COUNT]       = {0};

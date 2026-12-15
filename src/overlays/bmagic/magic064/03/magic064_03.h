@@ -15,8 +15,10 @@ static inline Battler* BMagic_MemberImage(PartyMember* member) {
 /* D_801EEC50 */
 /* The five step handlers of BMagic_WeretigerBurstUpdate, copied to the stack and run by header.step. */
 
+#define BMAGIC_WERETIGER_FACING_COUNT 4
+
 /* The screen offset of the ring centre from a battler, by facing. */
-extern s8 g_BMagicWeretigerCenterOffsets[][2];
+extern Offset2S8 g_BMagicWeretigerCenterOffsets[BMAGIC_WERETIGER_FACING_COUNT];
 
 /* One sprite cell's texture coordinates: u and v of the cell in the effect's texture page. */
 extern Vec2U16 g_BMagicWeretigerSpriteUVs[];

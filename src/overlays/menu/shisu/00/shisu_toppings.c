@@ -271,7 +271,7 @@ MATCH void Shisu_Task3PanelSetPosX(void) {
 MATCH static void func_801D3320(MenuPanelTask* task) {
     u8 i;
 
-    UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 3), 0x95, 0xA0, UI_WINDOW_STYLE_PLAIN,
+    UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 3), 149, 160, UI_WINDOW_STYLE_PLAIN,
                   g_SaveData.window_style);
     i = 0;
     do {
@@ -286,20 +286,20 @@ MATCH static void func_801D3320(MenuPanelTask* task) {
             flag  = 1;
         }
         if (i != task->v.vars[2]) {
-            UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)((u32)task->pos.vy + (i * 13 + 0x1A)), shade, 0,
+            UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)((u32)task->pos.vy + (i * 13 + 26)), shade, 0,
                                D_801D9798[i], task->item_table[i], flag);
         } else {
             if (task->item_table[i] != 0) {
-                UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)((u32)task->pos.vy + (i * 13 + 0x1A)), 7, 0,
+                UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)((u32)task->pos.vy + (i * 13 + 26)), 7, 0,
                                    D_801D9798[i], task->item_table[i], 1);
             }
-            UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)(task->pos.vy + i * 13 + 0x18), shade, 0, D_801D9798[i],
+            UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)(task->pos.vy + i * 13 + 24), shade, 0, D_801D9798[i],
                                task->item_table[i], flag);
         }
         i++;
     } while (i < 4);
-    UI_TextDraw((s16)((u16)task->pos.vx + 0x4E - strlen((char*)D_801D979C) * 4), (s16)(task->pos.vy + 7),
-                UI_TEXT_NORMAL, MENU_LABEL_LENGTH, D_801D979C);
+    UI_TextDraw((s16)((u16)task->pos.vx + 78 - strlen((char*)D_801D979C) * 4), (s16)(task->pos.vy + 7), UI_TEXT_NORMAL,
+                MENU_LABEL_LENGTH, D_801D979C);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_ShisuLine1Run, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_ShisuLine2Run, UI_SPRITE_ALT_PAGE);
     i = 0;
@@ -312,22 +312,21 @@ MATCH static void func_801D3320(MenuPanelTask* task) {
         UI_SpriteDraw(task->pos.vx, (s16)(task->pos.vy + (i + 3) * 8), UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
         i++;
     } while (i < 0x11);
-    UI_SpriteDraw((s16)(task->pos.vx + 0x90), (s16)(task->pos.vy + 0x18), UI_SPRITE_FRAME_RIGHT_TOP,
-                  UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw((s16)(task->pos.vx + 144), (s16)(task->pos.vy + 24), UI_SPRITE_FRAME_RIGHT_TOP, UI_SPRITE_ALT_PAGE);
     i = 0;
     do {
-        UI_SpriteDraw((s16)(task->pos.vx + 0x90), (s16)(task->pos.vy + (i + 4) * 8), UI_SPRITE_FRAME_RIGHT_EDGE,
+        UI_SpriteDraw((s16)(task->pos.vx + 144), (s16)(task->pos.vy + (i + 4) * 8), UI_SPRITE_FRAME_RIGHT_EDGE,
                       UI_SPRITE_ALT_PAGE);
         i++;
     } while (i < 0xF);
-    UI_SpriteDraw(task->pos.vx, (s16)(task->pos.vy + 0xA0), UI_SPRITE_FRAME_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw((s16)(task->pos.vx + 0x90), (s16)(task->pos.vy + 0x98), UI_SPRITE_FRAME_BOTTOM_RIGHT,
+    UI_SpriteDraw(task->pos.vx, (s16)(task->pos.vy + 160), UI_SPRITE_FRAME_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw((s16)(task->pos.vx + 144), (s16)(task->pos.vy + 152), UI_SPRITE_FRAME_BOTTOM_RIGHT,
                   UI_SPRITE_ALT_PAGE);
     UI_SpriteDraw((s16)(task->pos.vx + 8), task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw((s16)(task->pos.vx + 0x90), task->pos.vy, UI_SPRITE_MARK_RIGHT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw((s16)(task->pos.vx + 144), task->pos.vy, UI_SPRITE_MARK_RIGHT, UI_SPRITE_ALT_PAGE);
     i = 0;
     do {
-        UI_SpriteDraw((s16)(task->pos.vx + (i + 1) * 8), (s16)(task->pos.vy + 0xA0), UI_SPRITE_FRAME_BOTTOM_EDGE,
+        UI_SpriteDraw((s16)(task->pos.vx + (i + 1) * 8), (s16)(task->pos.vy + 160), UI_SPRITE_FRAME_BOTTOM_EDGE,
                       UI_SPRITE_ALT_PAGE);
         i++;
     } while (i < 0x11);
