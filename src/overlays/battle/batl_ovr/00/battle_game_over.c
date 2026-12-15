@@ -2,16 +2,13 @@
 #include "hooks/viewport.h"
 #include "batl_ovr_00.h"
 
-static void func_801EF47C(s32 x);
+static void Battle_DrawGameOverWipe(s32 x);
 
-static void func_801EF180(s32 shade);
+static void Battle_DrawGameOverArt(s32 shade);
 
-static void func_801EF3B4(s32 shade);
-
-static void func_801EF3B4(s32 shade);
+static void Battle_DrawGameOverBanner(s32 shade);
 
 static void Battle_DrawBlackScreen(void);
-static void func_801EF3B4(s32 shade);
 
 /* func_801EEC04 */
 MATCH void Battle_DispatchGameOverStep(void) {
@@ -76,12 +73,13 @@ MATCH static void Battle_PlaceGameOverParty(void) {
     *step += 1;
 }
 
-MATCH static void func_801EEEB8(void) {
+/* func_801EEEB8 */
+MATCH static void Battle_WaitGameOverFade(void) {
     Battle_DrawBlackScreen();
-    func_801EF180(0x80);
+    Battle_DrawGameOverArt(128);
 
     if (WINDOW_EFFECT_IDLE()) {
-        g_Battle.step_counter = 0x2C;
+        g_Battle.step_counter = 44;
         g_BattleUIStep += 1;
     }
 }
@@ -95,14 +93,14 @@ MATCH static void Battle_RunDefeatFade(void) {
     u16  i;
 
     Battle_DrawBlackScreen();
-    func_801EF180(128);
-    func_801EF3B4(128);
+    Battle_DrawGameOverArt(128);
+    Battle_DrawGameOverBanner(128);
 
     fade = &g_Battle.step_counter;
     if (*fade < 244) {
         *fade += 4;
     }
-    func_801EF47C(*fade);
+    Battle_DrawGameOverWipe(*fade);
 
     if (g_PadStates[0].held != 0) {
         for (i = 0; i < AREA_PALETTE_COLORS; i++) {
@@ -135,8 +133,8 @@ MATCH static void Battle_RunDefeatFade(void) {
 /* func_801EF0A8 */
 MATCH static void Battle_UpdateGameOver(void) {
     Battle_DrawBlackScreen();
-    func_801EF180(0x80);
-    func_801EF3B4(0x80);
+    Battle_DrawGameOverArt(128);
+    Battle_DrawGameOverBanner(128);
 
     if (WINDOW_EFFECT_IDLE()) {
         PartyMember* members = g_Game.members;
@@ -160,7 +158,8 @@ MATCH static void Battle_UpdateGameOver(void) {
     }
 }
 
-MATCH static void func_801EF180(s32 shade) {
+/* func_801EF180 */
+MATCH static void Battle_DrawGameOverArt(s32 shade) {
     SPRT* sprt;
     s16   y;
     /* FAKE: keeps the last two sprites' x coordinate in retail register s1. */
@@ -216,23 +215,25 @@ MATCH static void Battle_DrawBlackScreen(void) {
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(TILE));
 }
 
-MATCH static void func_801EF3B4(s32 shade) {
+/* func_801EF3B4 */
+MATCH static void Battle_DrawGameOverBanner(s32 shade) {
     SPRT* sprt;
 
-    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 0x340, 0x100));
+    GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT, GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 832, 256));
 
     sprt       = GFX_CURSOR(SPRT);
     sprt->clut = GetClut(0, 0x1FA);
-    setXY0(sprt, 0x4C, 0x30);
-    sprt->w = 0xA8;
+    setXY0(sprt, 76, 48);
+    sprt->w = 168;
     setRGB0(sprt, shade, shade, shade);
     setUV0(sprt, 0, 0);
-    sprt->h = 0x18;
+    sprt->h = 24;
     SetSprt(sprt);
     GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(SPRT));
 }
 
-MATCH static void func_801EF47C(s32 x) {
+/* func_801EF47C */
+MATCH static void Battle_DrawGameOverWipe(s32 x) {
     TILE*    tile;
     POLY_G4* poly;
 
@@ -259,12 +260,15 @@ MATCH static void func_801EF47C(s32 x) {
 }
 
 /* D_801EF5F8 */
-Callback g_BattleGameOverStepHandlers[5] = {Battle_StartGameOver, Battle_PlaceGameOverParty, func_801EEEB8,
-                                            Battle_RunDefeatFade, Battle_UpdateGameOver};
+Callback g_BattleGameOverStepHandlers[BATTLE_GAME_OVER_STEP_COUNT] = {
+    Battle_StartGameOver, Battle_PlaceGameOverParty, Battle_WaitGameOverFade,
+    Battle_RunDefeatFade, Battle_UpdateGameOver,
+};
 
 /* D_801EF60C */
-s32 g_BattleGameOverPartyPositions[3][3][2] = {
-    {{160, 132}, {0, 0},     {0, 0}    },
-    {{128, 152}, {192, 112}, {0, 0}    },
-    {{160, 122}, {112, 156}, {208, 148}}
+s32 g_BattleGameOverPartyPositions[BATTLE_PARTY_CHARACTERS_COUNT][BATTLE_PARTY_CHARACTERS_COUNT]
+                                  [BATTLE_GAME_OVER_COORD_COUNT] = {
+                                      {{160, 132}, {0, 0},     {0, 0}    },
+                                      {{128, 152}, {192, 112}, {0, 0}    },
+                                      {{160, 122}, {112, 156}, {208, 148}}
 };

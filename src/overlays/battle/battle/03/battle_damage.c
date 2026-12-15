@@ -363,7 +363,7 @@ MATCH static u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_val
     value  = (0x100 - ((damage / 0x3E800) << 17)) >> 8;
     CLAMP_MIN(value, 0xCD);
     scratch  = g_ScratchPad.cells.halves;
-    damage   = ((damage * value) >> 8) * D_801EAFA0[RANDOM_MASK(7u)] >> 8;
+    damage   = ((damage * value) >> 8) * g_BattleDamageMultipliers[RANDOM_MASK(7u)] >> 8;
     elements = *scratch;
     if (elements & (ELEM_FIRE | ELEM_FROST | ELEM_ELECTRIC | ELEM_EARTH | ELEM_WIND)) {
         element = func_800A2AE0(battler_index, elements);
@@ -371,12 +371,13 @@ MATCH static u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_val
     }
     if ((*scratch & ELEM_HOLY) != 0u) {
         if (BATTLER_IS_PLAYER(battler_index)) {
-            damage = (damage * D_801EAFC0[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_HOLY]]) /
+            damage = (damage *
+                      g_BattleResistanceRates[g_Game.members[battler_index].chr.stats.resistances[RES_INDEX_HOLY]]) /
                      PERCENT_FULL;
         } else {
-            slot = battler_index - BATTLE_PARTY_CHARACTERS_COUNT;
-            damage =
-                (damage * D_801EAFC0[g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_HOLY]]) / PERCENT_FULL;
+            slot   = battler_index - BATTLE_PARTY_CHARACTERS_COUNT;
+            damage = (damage * g_BattleResistanceRates[g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_HOLY]]) /
+                     PERCENT_FULL;
         }
     }
 

@@ -186,7 +186,8 @@ MATCH void Battle_DispatchScreenEffectMode(void) {
     }
 }
 
-MATCH void func_801E6B28(void) {
+/* func_801E6B28 */
+MATCH void Battle_StartScreenEffect(void) {
     u32 type;
 
     Area_SceneSelectRecord(0x18);

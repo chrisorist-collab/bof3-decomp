@@ -41,27 +41,27 @@ MATCH void Battle_MergeEnemyPanels(void) {
 
     count = 0;
     found = 0;
-    for (i = 0; i < D_801EB5A8; i++) {
+    for (i = 0; i < g_BattleEnemyMessageCount; i++) {
         for (j = 0; j < count; j++) {
-            if (g_BattleEnemyBattlers[D_801ED9B0[i].owner_index].enemy_id.byte.type !=
+            if (g_BattleEnemyBattlers[g_BattleEnemyMessages[i].owner_index].enemy_id.byte.type !=
                 g_BattleEnemyBattlers[entries[j].owner_index].enemy_id.byte.type) {
                 continue;
             }
-            if (D_801ED9B0[i].panel_id != entries[j].panel_id) {
+            if (g_BattleEnemyMessages[i].panel_id != entries[j].panel_id) {
                 continue;
             }
             found = 1;
             break;
         }
         if (!found) {
-            entries[count] = D_801ED9B0[i];
+            entries[count] = g_BattleEnemyMessages[i];
             count++;
         }
         found = 0;
     }
-    D_801EB5A8 = count;
-    for (i = 0; i < D_801EB5A8; i++) {
-        D_801ED9B0[i] = entries[i];
+    g_BattleEnemyMessageCount = count;
+    for (i = 0; i < g_BattleEnemyMessageCount; i++) {
+        g_BattleEnemyMessages[i] = entries[i];
     }
 }
 

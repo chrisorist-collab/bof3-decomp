@@ -219,11 +219,15 @@ FAKE_ALIAS_DECL(volatile u8 g_BattleUIState);
 FAKE_ALIAS_DECL(u8 g_BattleActionType_nv);
 FAKE_ALIAS_DECL(u8 D_801463B8[]);
 /* D_801EB0B0 */
-extern Offset2S8       g_BattlePanelOffsets[COMBATANT_COUNT][4];
-extern BattleTurn*     g_BattleActorTurn;
+extern Offset2S8   g_BattlePanelOffsets[COMBATANT_COUNT][4];
+extern BattleTurn* g_BattleActorTurn;
+#define BATTLE_EVENT_SLOT_COUNT  8
+#define BATTLE_ENEMY_MESSAGE_MAX 8
+
 /* D_801EB4F0 */
-extern BattleEventSlot g_BattleEventSlots[8];
-extern u8              D_801EB5A8;
+extern BattleEventSlot g_BattleEventSlots[BATTLE_EVENT_SLOT_COUNT];
+/* D_801EB5A8 */
+extern u8              g_BattleEnemyMessageCount;
 /* D_801EBF08 */
 extern PartyMember*    g_BattleMessageSlot;
 /* D_801EC328 */
@@ -235,7 +239,8 @@ void Battle_ShowMessage(PartyMember* member);
 /* Queued-slot records at g_BattleEffects (stride 0x78). */
 #define BATTLE_EFFECT_COUNT 48
 
-extern PanelOwner D_801ED9B0[];
+/* D_801ED9B0 */
+extern PanelOwner g_BattleEnemyMessages[BATTLE_ENEMY_MESSAGE_MAX];
 /* Prototypes the images of this group share. */
 /* func_80096A74 */
 void              Battle_UpdateAttackCommand(void);

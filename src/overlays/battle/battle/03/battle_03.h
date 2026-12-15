@@ -18,17 +18,37 @@
 /* The damage chain. */
 /* The queued battle panel slots, and the size a drawn panel gets: its panel
  * width g_Battle.panel_widths plus this margin, or this margin alone for an empty panel. */
-#define BATTLE_PANEL_SLOT_COUNT  5
-#define BATTLE_PANEL_SIZE        0x10
+#define BATTLE_PANEL_SLOT_COUNT         5
+#define BATTLE_PANEL_SIZE               0x10
+#define BATTLE_COMMAND_BUTTON_COUNT     6
+#define BATTLE_COMMAND_LABEL_COUNT      7
+#define BATTLE_RANDOM_ABILITY_COUNT     32
+#define BATTLE_DAMAGE_MULTIPLIER_COUNT  8
+#define BATTLE_RESISTANCE_RATE_COUNT    8
+#define BATTLE_AGILITY_TIER_COUNT       4
+#define BATTLE_AGILITY_ROLL_COUNT       16
+#define BATTLE_MESSAGE_QUEUE_COUNT      16
+#define BATTLE_ENEMY_SLOT_COUNT         8
+#define BATTLE_TURN_RANK_MAX            22
+#define BATTLE_ENEMY_AI_HANDLER_COUNT   63
+#define BATTLE_CORNER_TILE_UV_BYTES     16
+#define BATTLE_WINDOW_SIZE_WORDS        34
+#define BATTLE_EFFECT_SE_COUNT          18
+#define BATTLE_EVENT_SCRIPT_COUNT       1
+#define BATTLE_EVENT_MESSAGE_ID_COUNT   10
+#define BATTLE_TURN_PRIORITY_TIER_COUNT 6
+#define BATTLE_CALC_STATS_SLOTS         2
+#define BATTLE_FORMAT_STR_SIZE          4
+#define BATTLE_COLON_STR_SIZE           2
 /* Additional fixed-base tables and dispatch helpers. */
-#define BATTLE_ENDING_BYTES      ((volatile u8*)&g_Battle.phase)
+#define BATTLE_ENDING_BYTES             ((volatile u8*)&g_Battle.phase)
 /* D_80033A08 as a fixed address: retail indexes the window colour words as a literal (addu at,index,at). */
-#define BATTLE_GLOBAL_BYTES_3A08 ((u8*)&g_AreaPaletteArena[1][4])
+#define BATTLE_GLOBAL_BYTES_3A08        ((u8*)&g_AreaPaletteArena[1][4])
 /* The same window color words read a halfword at a time: 32 per window style. */
-#define BATTLE_WINDOW_COLORS     ((u16*)BATTLE_GLOBAL_BYTES_3A08)
+#define BATTLE_WINDOW_COLORS            ((u16*)BATTLE_GLOBAL_BYTES_3A08)
 /* Party slot the entrance pass is on, and the entrance sub-step byte 0x801462E2. */
-#define BATTLE_PARTY_CURSOR      (g_Battle.selection)
-#define BATTLE_ENTRANCE_STEP     (g_Battle.phase.sub_step)
+#define BATTLE_PARTY_CURSOR             (g_Battle.selection)
+#define BATTLE_ENTRANCE_STEP            (g_Battle.phase.sub_step)
 
 /* The fixed panel-task argument table preserves the caller's whole argument
  * block for the selected entry; no lifted caller names those seven words yet,
@@ -115,8 +135,8 @@ ASSERT_SIZE(BattleIconPalette, 0x7);
 
 /* 8-byte panel frame record: origin of the frame drawn for one panel id. */
 typedef struct BattlePanelFrame {
-    s16 unk_00;
-    u16 unk_02;
+    s16 x;
+    u16 y;
     u8  pad_04[4];
 } BattlePanelFrame;
 
@@ -177,10 +197,14 @@ extern StepHandlers4     g_BattleEntrances;
 /* g_BattleIconPalette */
 extern BattleIconPalette g_BattleIconPalette;
 /* The overlay head keeps these in .data, so their definitions are non-const. */
-extern char              D_801D0C6C[];
-extern char              D_801D0C70[];
-extern char              D_801D0C74[];
-extern s8                D_801D0C78[];
+/* D_801D0C6C */
+extern char              g_BattleSlashFormat[BATTLE_FORMAT_STR_SIZE];
+/* D_801D0C70 */
+extern char              g_BattleColonFormat[BATTLE_COLON_STR_SIZE];
+/* D_801D0C74 */
+extern char              g_BattleFormat4d[BATTLE_FORMAT_STR_SIZE];
+/* D_801D0C78 */
+extern s8                g_BattleFormat3d[BATTLE_FORMAT_STR_SIZE];
 /* g_BattleDamageSpread */
 extern DamageSpread      g_BattleDamageSpread;
 
@@ -218,8 +242,10 @@ extern ModeHandlers8                   g_BattlePanelModeHandlers;
 extern StepHandlers3                   g_BattlePartyPanelStepHandlers;
 /* D_801D0FAC */
 extern StepHandlers3                   g_BattleMenuRowsPanelStepHandlers;
-extern StepHandlers3                   D_801D0FB8;
-extern StepHandlers3                   D_801D0FC4;
+/* D_801D0FB8 */
+extern StepHandlers3                   g_BattleCommandLabelStepHandlers;
+/* D_801D0FC4 */
+extern StepHandlers3                   g_BattleEventMessageStepHandlers;
 /* The panel's four state handlers; Battle_UpdateEnemyPanel copies them to the stack
  * before the indexed call. */
 /* D_801D0FD0 */
@@ -234,7 +260,8 @@ extern StepHandlers3                   g_BattleEventPanelStepHandlers;
 extern StepHandlers4                   g_BattleMessagePanelStepHandlers;
 /* D_801EABB8 */
 extern Callback                        g_BattleCommandStepHandlers[];
-extern u16                             D_801EABCC[];
+/* D_801EABCC */
+extern u16                             g_BattleCommandButtons[BATTLE_COMMAND_BUTTON_COUNT];
 /* D_801EABD8 */
 extern Callback                        g_BattleCommandPanelSubStepHandlers[];
 /* D_801EABE4 */
@@ -252,9 +279,9 @@ extern Callback                        g_BattleTurnEscapeStepHandlers[];
 /* D_801EAC4C */
 extern Callback                        g_BattleTurnAbilityStepHandlers[];
 /* D_801EAC58 */
-extern volatile u8                     g_BattleRecallAbilities[];
+extern volatile u8                     g_BattleRecallAbilities[BATTLE_RANDOM_ABILITY_COUNT];
 /* D_801EAC78 */
-extern volatile u8                     g_BattleMagicShuffleAbilities[];
+extern volatile u8                     g_BattleMagicShuffleAbilities[BATTLE_RANDOM_ABILITY_COUNT];
 /* D_801EAC98 */
 extern Callback                        g_BattleTurnItemStepHandlers[];
 /* D_801EACA4 */
@@ -278,38 +305,56 @@ extern Callback                        g_BattleResultReloadSubStepHandlers[];
 /* D_801EAD20 */
 extern Callback                        g_BattleResultWriteBackSubStepHandlers[];
 extern BattleFrameBevel                g_BattleFrameBevels[BATTLE_BEVEL_COUNT / 2][2];
-extern u16                             D_801EAE50[];
-extern u16                             D_801EAE52[];
+/* D_801EAE50 */
+extern u16                             g_BattleWindowSizes[BATTLE_WINDOW_SIZE_WORDS];
+/* D_801EAE52 */
+extern u16                             g_BattleWindowHeights[BATTLE_WINDOW_SIZE_WORDS - 1];
 /* D_801EAE94 */
 extern u8                              s_BattlePanelOffsets[][2];
 extern s8                              D_801EAEA4[]; /* panel x offsets: [0] for types 0 and 3, [2] otherwise */
-extern volatile u32                    D_801EAEB0[]; /* panel icon blit table */
-extern BattlePanelFrame                D_801EAEE8[];
+/* D_801EAEB0 */
+extern volatile u32                    g_BattleCommandLabels[BATTLE_COMMAND_LABEL_COUNT * 2]; /* command captions */
+/* D_801EAEE8 */
+extern BattlePanelFrame                g_BattleCommandFrames[BATTLE_COMMAND_LABEL_COUNT];
 extern u8                              D_801EAF27[];
-extern volatile u8                     D_801EAF2C[];
-extern volatile u8                     D_801EAF2D[];
-extern volatile u8                     D_801EAF2E[];
-extern volatile u8                     D_801EAF2F[];
-extern volatile s8                     D_801EAF48[4][16]; /* the enemy turn-order agility roll per level rank */
+/* D_801EAF2C */
+extern volatile u8                     g_BattleCornerTileUVs[BATTLE_CORNER_TILE_UV_BYTES];
+/* D_801EAF2D */
+extern volatile u8                     g_BattleCornerTileVs[BATTLE_CORNER_TILE_UV_BYTES - 1];
+/* D_801EAF2E */
+extern volatile u8                     g_BattleCornerTileDUs[BATTLE_CORNER_TILE_UV_BYTES - 2];
+/* D_801EAF2F */
+extern volatile u8                     g_BattleCornerTileDVs[BATTLE_CORNER_TILE_UV_BYTES - 3];
+/* D_801EAF48 */
+extern volatile s8
+           g_BattleEnemyAgilityRolls[BATTLE_AGILITY_TIER_COUNT]
+                                    [BATTLE_AGILITY_ROLL_COUNT]; /* the enemy turn-order agility roll per level rank */
 /* D_801EAF94 */
-extern u8               s_BattleDamageBandDivisors[12]; /* nine damage divisor bytes, then three pad bytes */
-extern s32              D_801EAFA0[8];                  /* melee damage multipliers */
-extern s16              D_801EAFC0[8];                  /* offensive-holy multipliers */
-extern u16              D_801EAFD0[]; /* Effect id triplets indexed by the local work's pending-effect halfword. */
+extern u8  s_BattleDamageBandDivisors[12]; /* nine damage divisor bytes, then three pad bytes */
+/* D_801EAFA0 */
+extern s32 g_BattleDamageMultipliers[BATTLE_DAMAGE_MULTIPLIER_COUNT]; /* melee damage multipliers */
+/* D_801EAFC0 */
+extern s16 g_BattleResistanceRates[BATTLE_RESISTANCE_RATE_COUNT]; /* elemental resistance multipliers */
+/* D_801EAFD0 */
+extern u16
+    g_BattleEffectSEIds[BATTLE_EFFECT_SE_COUNT]; /* sound effect id triplets per battle effect and script section */
 /* D_801EAFF4 */
-extern u8               s_BattleStatusRecoveryPenalties[];
+extern u8  s_BattleStatusRecoveryPenalties[];
 /* D_801EAFFC */
-extern u8               s_BattleStatusRecoveryChances[];
+extern u8  s_BattleStatusRecoveryChances[];
 /* D_801EB000 */
-extern u8               s_BattleActionNames[12][13];
-extern u8               D_801EB00D[];
-extern s32              D_801EB04E;
-extern u8               D_801EB05B[];
-extern u8               D_801EB068[];
-extern u8               D_801EB075[];
-extern u8               D_801EB082[];
-extern s32              D_801EB08F;
-extern volatile u16     D_801EB09C[][10]; /* Event-script records (10 halfwords each) in high RAM. */
+extern u8  s_BattleActionNames[12][13];
+extern u8  D_801EB00D[];
+extern s32 D_801EB04E;
+extern u8  D_801EB05B[];
+extern u8  D_801EB068[];
+extern u8  D_801EB075[];
+extern u8  D_801EB082[];
+extern s32 D_801EB08F;
+/* D_801EB09C */
+extern volatile u16
+    g_BattleEventMessageIds[BATTLE_EVENT_SCRIPT_COUNT]
+                           [BATTLE_EVENT_MESSAGE_ID_COUNT]; /* Event-script records (10 halfwords each) in high RAM. */
 /* g_BattlePanelOffsets + 1: Battle_TurnAbilityLoad only, the sum changes its bytes */
 extern s8               D_801EB0B1[];
 /* D_801EB108 */
@@ -354,7 +399,8 @@ extern Callback         g_BattlePartyDragonFormStepHandlers[];
 extern u8               g_BattleDesertScript[];
 /* D_801EB294 */
 extern Callback         g_BattleUpdateEnemiesHandlers[];
-extern Callback         D_801EB298[];
+/* D_801EB298 */
+extern Callback         g_BattleEnemyAIHandlers[BATTLE_ENEMY_AI_HANDLER_COUNT];
 extern u8               D_801EB35C[];
 /* Party formation weights: one byte per slot in the formation, two slots per
  * formation in the first table and three in the second (Battle_PickFormationTarget). */
@@ -400,11 +446,14 @@ extern u16              D_801EB4C8;
 extern u16              D_801EB4CC;
 extern s32              D_801EB4D0;
 extern u32              D_801EB4D4;
-extern BattleEventSlot* D_801EB4DC;
-extern BattleRank       D_801EB550[];
+/* D_801EB4DC */
+extern BattleEventSlot* g_BattleCurrentEvent;
+/* D_801EB550 */
+extern BattleRank       g_BattleTurnRanks[BATTLE_TURN_RANK_MAX];
 /* D_801EBF20 */
 extern PartyMember      s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT]; /* Alternate local work entries. */
-extern u8               D_801EBF04;
+/* D_801EBF04 */
+extern u8               g_BattleMessageReadIndex;
 /* D_801EC2E0 */
 extern BattleEffect* volatile g_BattleActiveEffect;
 extern u8  D_801EC2E4;
@@ -613,16 +662,21 @@ void        Battle_DrawPartyPanel(s16 x, s16 y);
 void        Battle_DrawPanels(s16 x, s16 y);
 /* func_801D7EB0 */
 void        Battle_DrawMessagePanelFrame(s32 x, s32 y);
-void        func_801D8450(u32 panel_index);
+/* func_801D8450 */
+void        Battle_DrawCommandLabel(u32 panel_index);
 /* func_801D8690 */
 void        Battle_DrawEnemyPanel(s16 x, s16 y, s32 slot);
 void        Battle_DrawEnemyNamePanel(s32 x, s32 y, s32 slot);
-void        func_801D8DF8(s16 x, s16 y, u8 index);
+/* func_801D8DF8 */
+void        Battle_DrawMemberPanel(s16 x, s16 y, u8 index);
 /* func_801D9304 */
 void        Battle_OpenPartyPanel(u8 index);
-void        func_801D9388(u8 index);
-void        func_801D93E4(u8 mode);
-void        func_801D9428(u8 index);
+/* func_801D9388 */
+void        Battle_OpenMenuPanel(u8 index);
+/* func_801D93E4 */
+void        Battle_OpenCommandLabelPanel(u8 mode);
+/* func_801D9428 */
+void        Battle_OpenEventMessagePanel(u8 index);
 /* func_801D94D4 */
 void        Battle_DrawSmallNumber(s32 x, u32 y, s32 clut_index, s32 text_value);
 /* func_801D9684 */
@@ -642,7 +696,8 @@ void        Battle_DrawStatLabel(s32 x, s32 y, s32 label);
 void        Battle_DrawLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
 /* func_801DA4B4 */
 void        Battle_DrawBlendedLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
-u8          func_801DA69C(u32 enemy_index);
+/* func_801DA69C */
+u8          Battle_IsFirstEnemyName(u32 enemy_index);
 void        Battle_BuildCommandOrder(void);
 u8          Battle_FlagPreemptiveTurns(void);
 /* func_801DB494 */
@@ -659,7 +714,8 @@ void        Battle_CopyCharactersToMembers(void);
 void        Battle_CancelTurn(u8 battler_index);
 /* func_801DD29C */
 void        Battle_QueueAttackCommands(void);
-void        func_801DD3CC(PartyMember* work);
+/* func_801DD3CC */
+void        Battle_RotateEscapeVelocity(PartyMember* work);
 u8          Battle_CanPartyReprisal(void);
 /* func_801DD800 */
 void        Battle_UpdateBlink(void);
@@ -679,8 +735,10 @@ void        Battle_QueueEvent(u8 event_type, u8 event_value, u8 group, u8 timer,
 void        Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 /* func_801DE690 */
 void        Battle_DoNothing_801DE690(void);
-extern void func_801DE698(void);
-extern void func_801DE754(void);
+/* func_801DE698 */
+extern void Battle_RunMessageEvent(void);
+/* func_801DE754 */
+extern void Battle_RunBannerEvent(void);
 /* func_801DE7FC */
 void        Battle_DoNothing_801DE7FC(void);
 /* func_801DE804 */
@@ -701,7 +759,8 @@ void        Battle_UpdatePartyActors(void);
 void        Battle_PartyModeInit(void);
 /* func_801DEFDC */
 extern void Battle_PartyDoNothing(void);
-extern void func_801DF3B8(void);
+/* func_801DF3B8 */
+extern void Battle_PartyStartStance(void);
 extern void Battle_PartyRunIdle(void);
 /* func_801DF768 */
 extern void Battle_PartyStartTargetFlash(void);
@@ -718,7 +777,8 @@ extern void Battle_PartyPlayStrikeSEAfterAnim(void);
 extern void Battle_PartyEndStrike(void);
 /* func_801DFBDC */
 extern void Battle_PartyRunHit(void);
-void        func_801DFC20(void);
+/* func_801DFC20 */
+void        Battle_PartyEnterHitStep(void);
 /* func_801DFC70 */
 extern void Battle_PartyRunDamage(void);
 extern void Battle_PartyDamageStart(void);
@@ -773,10 +833,12 @@ extern void Battle_PartySetBlocked(void);
 extern void Battle_PartyDoNothing_801E1B5C(void);
 /* func_801E1B64 */
 void        Battle_PartyRunMode10(void);
-extern void func_801E1BA8(void);
+/* func_801E1BA8 */
+extern void Battle_PartySpawnBattlerEffect(void);
 /* func_801E1C58 */
 extern void Battle_PartyEnterMode2(void);
-extern void func_801E1C78(void);
+/* func_801E1C78 */
+extern void Battle_PartyReact(void);
 /* func_801E1CD8 */
 void        Battle_PartyRunItem(void);
 extern void Battle_PartyStartItemAnim(void);
@@ -857,10 +919,12 @@ extern void Battle_EnemyAdvanceMode(void);
 extern void Battle_EnemyWaitAnimNextStep(void);
 /* func_801E4E10 */
 extern void Battle_EnemyPayCommandAP(void);
-extern void func_801E4ECC(void);
+/* func_801E4ECC */
+extern void Battle_EnemyWaitAction(void);
 /* func_801E4FA8 */
 extern void Battle_EnemyStartEscape(void);
-extern void func_801E50C0(void);
+/* func_801E50C0 */
+extern void Battle_EnemyRunEscape(void);
 /* func_801E51DC */
 extern void Battle_EnemyEndEscape(void);
 /* func_801E5768 */
@@ -909,7 +973,8 @@ extern void Battle_RaiseScreenFade(void);
 extern void Battle_HoldScreenFade(void);
 /* func_801E6AA0 */
 extern void Battle_DispatchScreenEffectMode(void);
-extern void func_801E6B28(void);
+/* func_801E6B28 */
+extern void Battle_StartScreenEffect(void);
 extern void Battle_ScreenFlashWaitAnim(void);
 extern void Battle_ScreenFlashCountdown(void);
 /* func_801E6C84 */
@@ -963,9 +1028,12 @@ extern void Battle_UpdateMenuRowsPanel(void);
 extern void Battle_DrawMenuPanels(void);
 /* func_801E9390 */
 extern void Battle_AnimatePanels(void);
-extern void func_801E943C(void);
-void        func_801E949C(void);
-extern void func_801E94D0(void);
+/* func_801E943C */
+extern void Battle_UpdateCommandLabelPanel(void);
+/* func_801E949C */
+void        Battle_DrawCommandLabelPanel(void);
+/* func_801E94D0 */
+extern void Battle_UpdateEventMessagePanel(void);
 /* func_801E9530 */
 extern void Battle_DoNothing_801E9530(void);
 /* func_801E9538 */
@@ -988,10 +1056,12 @@ extern void Battle_ShowMemberPanel(void);
 extern void Battle_MovePanel(void);
 void Battle_StepGaugeScale(u8* scale, s16* max_value, s16* last_max, s16* value, s16* target, u8* delta, s16* steps,
                            s8* direction);
-void func_801EA530(u8* active_flag, void* unused_a, void* unused_b, void* unused_c, s16* share, u8* budget,
-                   s16* counter, u8* clear_flag);
-void func_801EA59C(u8* counter, s16* budget_max, void* unused_a, void* unused_b, s16* share, u8* budget, s16* step,
-                   u8* clear_flag);
+/* func_801EA530 */
+void Battle_DrainGaugeBar(u8* active_flag, void* unused_a, void* unused_b, void* unused_c, s16* share, u8* budget,
+                          s16* counter, u8* clear_flag);
+/* func_801EA59C */
+void Battle_FillGaugeBar(u8* counter, s16* budget_max, void* unused_a, void* unused_b, s16* share, u8* budget,
+                         s16* step, u8* clear_flag);
 /* func_801EA650 */
 void Battle_UpdateEventPanel(void);
 /* func_801EA728 */
@@ -1013,19 +1083,19 @@ extern void        Battle_SlideOutMessagePanel(void);
 /* func_801EAB64 */
 extern void        Battle_DoNothing(void);
 extern volatile u8 D_801F0000[];
-/* Under TARGET_PSX, g_BattleMessageWriteIndex and D_801EBF04 share the D_801F0000 lui base
+/* Under TARGET_PSX, g_BattleMessageWriteIndex and g_BattleMessageReadIndex share the D_801F0000 lui base
  * in Battle_HasPendingMessages and Battle_AdvanceMessage; on host, read the
  * symbols directly without OOB negative indexing. */
 #define BATTLE_HAS_PENDING_MESSAGES_BODY()                                                               \
     FAKE(s16 target_offset = 0xC328u; s16 index_offset = 0xBF04u; u8 target = D_801F0000[target_offset]; \
          u8 index = D_801F0000[index_offset]; return index != target)                                    \
-    PORT(return D_801EBF04 != g_BattleMessageWriteIndex)
+    PORT(return g_BattleMessageReadIndex != g_BattleMessageWriteIndex)
 #define BATTLE_ADVANCE_MESSAGE_BODY()                                                                                  \
     FAKE(u8* const base = ((u8*)&D_801F0000); s16 target_offset = 0xC328u; s16 index_offset = 0xBF04u;                 \
          u8 index = base[index_offset]; u8 target = base[target_offset]; index = (index + 1u) & 0xFu;                  \
          base[index_offset]                                                    = index; return (target ^ index) == 0u) \
-    PORT(u8 index = (D_801EBF04 + 1u) & 0xFu; u8 target = g_BattleMessageWriteIndex; D_801EBF04 = index;               \
-         return (target ^ index) == 0u)
+    PORT(u8 index = (g_BattleMessageReadIndex + 1u) & 0xFu; u8 target = g_BattleMessageWriteIndex;                     \
+         g_BattleMessageReadIndex                                     = index; return (target ^ index) == 0u)
 /* The effect entry points this overlay calls by their fixed address. */
 void func_801EEEC8(void);
 

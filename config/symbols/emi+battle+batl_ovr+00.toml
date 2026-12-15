@@ -6,8 +6,12 @@ Battle_DispatchGameOverStep = { addr = 0x801EEC04, type = "func", source = "disp
 func_801EEC0C = { addr = 0x801EEC0C, type = "func", alias = true, source = "Battle_DispatchGameOverStep+0x8, after its g_Battle.ui_step load; the start the split used before the function was reunited" }
 Battle_StartGameOver = { addr = 0x801EEC40, type = "func", source = "Step 0 of the BATL_OVR (battle defeat) step table that ends in Battle_UpdateGameOver: sets UI mode 0x13, copies palette 0x1A and advances ui_step." }
 Battle_PlaceGameOverParty = { addr = 0x801EEC7C, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_WaitGameOverFade = { addr = 0x801EEEB8, type = "func", source = "Waits for the Game Over fade-in to finish and initializes the banner wipe position." }
 Battle_RunDefeatFade = { addr = 0x801EEF10, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_UpdateGameOver = { addr = 0x801EF0A8, type = "func", source = "Runs the game over screen." }
+Battle_DrawGameOverArt = { addr = 0x801EF180, type = "func", source = "Draws the three-part Game Over illustration backdrop." }
 Battle_DrawBlackScreen = { addr = 0x801EF318, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_DrawGameOverBanner = { addr = 0x801EF3B4, type = "func", source = "Draws the Game Over title banner sprite." }
+Battle_DrawGameOverWipe = { addr = 0x801EF47C, type = "func", source = "Draws the black mask and gradient curtain revealing the Game Over banner." }
 g_BattleGameOverStepHandlers = { addr = 0x801EF5F8, type = "Callback", size = 0x14, source = "dispatched by index in func_801EEC0C, the game over step" }
 g_BattleGameOverPartyPositions = { addr = 0x801EF60C, type = "s32", size = 0x48, source = "[3][3][2] screen x,y per party size and member, read by Battle_PlaceGameOverParty" }

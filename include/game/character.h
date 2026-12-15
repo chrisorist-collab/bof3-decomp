@@ -149,7 +149,7 @@ typedef enum StatusFlags {
     STATUS_SLEEPING  = 1 << 6,
     STATUS_POISONED  = 1 << 7,
     STATUS_PETRIFIED = 1 << 8,
-    STATUS_UNK_11    = 1 << 11,
+    STATUS_EGG       = 1 << 11,
     STATUS_LOW_HP    = 1 << 13,
     STATUS_KO        = 1 << 14,
 } StatusFlags;

@@ -195,7 +195,7 @@ MATCH void Battle_OpenPanels(void) {
     s16 panel_x;
     s16 panel_y;
 
-    D_801EBF04                = 0;
+    g_BattleMessageReadIndex  = 0;
     g_BattleMessageWriteIndex = 0;
     slot                      = UI_PanelOpenTask(0x14, 3) & BYTE_MASK;
     D_80148332[slot].mode_00  = 7;
@@ -253,7 +253,7 @@ MATCH void Battle_InitPanels(void) {
     s32 index;
     u8* counter;
 
-    func_801D9388(0);
+    Battle_OpenMenuPanel(0);
     i = 0;
     if (g_Battle.outcome.surprise >= 2u) {
         g_UIPanelTasks[2].state = 2u;
@@ -290,8 +290,8 @@ MATCH void Battle_EnterIntro(void) {
         if (*value < 2) {
             mode = 1;
         }
-        func_801D93E4(mode);
-        func_801D9428(2);
+        Battle_OpenCommandLabelPanel(mode);
+        Battle_OpenEventMessagePanel(2);
         (void)HOOK_EVENT(HOOK_BATTLE_START);
         /* Retail keeps the mode byte's address in a register for the increment;
          * a direct `+= 1` repeats lui. */

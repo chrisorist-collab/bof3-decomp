@@ -166,7 +166,7 @@ MATCH static void Battle_PartyPickAnimScript(void) {
         Script_Request(SELF(PartyMember)->facing + 0x1C);
         return;
     }
-    if (flags & STATUS_UNK_11) {
+    if (flags & STATUS_EGG) {
         Script_Request(SELF(PartyMember)->facing + 0x30);
         return;
     }
@@ -224,7 +224,7 @@ MATCH static void Battle_PartyPickAnimScript(void) {
 MATCH static void Battle_PartyRequestFacingAnim(void) {
     PartyMember* work = g_Game.current;
 
-    if (HAS_STATUS(*work, STATUS_UNK_11)) {
+    if (HAS_STATUS(*work, STATUS_EGG)) {
         Script_Request(SELF(PartyMember)->facing + 0x34u);
         return;
     }
@@ -234,7 +234,8 @@ MATCH static void Battle_PartyRequestFacingAnim(void) {
 /* advances the local battle state byte after refreshing the local and
  * global battle substates.
  */
-MATCH void func_801DF3B8(void) {
+/* func_801DF3B8 */
+MATCH void Battle_PartyStartStance(void) {
     PartyMember* work;
 
     Battle_PartyPickAnimScript();
@@ -447,7 +448,8 @@ MATCH void Battle_PartyRunHit(void) {
     g_BattlePartyHitStepHandlers[SELF(PartyMember)->header.step]();
 }
 
-MATCH void func_801DFC20(void) {
+/* func_801DFC20 */
+MATCH void Battle_PartyEnterHitStep(void) {
     PartyMember* work;
     PartyMember* scratch_work;
 
@@ -487,7 +489,7 @@ MATCH void Battle_PartyDamageStart(void) {
     g_Battle.target_record->target_flags = 0;
     g_BattleCalcStats[0]                 = g_Game.current->chr.stats;
     stats_work                           = g_Game.current;
-    if (HAS_STATUS(*stats_work, STATUS_UNK_11)) {
+    if (HAS_STATUS(*stats_work, STATUS_EGG)) {
         D_801EC2EE = 1;
     }
     if (stats_work->u.turn.damage_flags.value & BATTLER_DAMAGE_EXAMINING) {
@@ -1252,7 +1254,8 @@ MATCH void Battle_PartyRunMode10(void) {
     (*g_BattlePartyMode10StepHandlers[SELF(PartyMember)->header.step])();
 }
 
-MATCH void func_801E1BA8(void) {
+/* func_801E1BA8 */
+MATCH void Battle_PartySpawnBattlerEffect(void) {
     BattleEffect* slot;
     PartyMember*  work;
     PartyMember*  current;
@@ -1271,7 +1274,8 @@ MATCH void Battle_PartyEnterMode2(void) {
     SELF(PartyMember)->header.step = 0u;
 }
 
-MATCH void func_801E1C78(void) {
+/* func_801E1C78 */
+MATCH void Battle_PartyReact(void) {
     PartyMember* work;
     u32          flags;
 

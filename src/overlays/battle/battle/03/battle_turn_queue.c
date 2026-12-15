@@ -102,7 +102,8 @@ MATCH void Effect_RotatePosition(PartyMember* work) {
     Battle_RotateWorkPair(work, 0, 1);
 }
 
-MATCH void func_801DD3CC(PartyMember* work) {
+/* func_801DD3CC */
+MATCH void Battle_RotateEscapeVelocity(PartyMember* work) {
     Battle_RotateWorkPair(work, 3, 4);
 }
 
@@ -123,7 +124,7 @@ MATCH u8 Battle_CanPartyReprisal(void) {
     if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
         return 0u;
     }
-    if (HAS_STATUS(*work, STATUS_PARALYZED | STATUS_CONFUSED | STATUS_SLEEPING | STATUS_UNK_11 | STATUS_KO)) {
+    if (HAS_STATUS(*work, STATUS_PARALYZED | STATUS_CONFUSED | STATUS_SLEEPING | STATUS_EGG | STATUS_KO)) {
         return 0u;
     }
     if ((g_Battle.action_type == BATTLE_ACTION_ABILITY) && (g_Battle.action_id == ABILITY_TIMED_BLOW)) {

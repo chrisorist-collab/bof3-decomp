@@ -216,7 +216,7 @@ MATCH static void BMagic_KaiserBreathShowParty(void) {
                 if (g_Game.members[slot].chr.status & (STATUS_LOW_HP | STATUS_POISONED)) {
                     Script_Select((SELF(PartyMember)->facing + 0x18) & BYTE_MASK);
                 }
-                if (g_Game.members[slot].chr.status & STATUS_UNK_11) {
+                if (g_Game.members[slot].chr.status & STATUS_EGG) {
                     Script_Select((SELF(PartyMember)->facing + 0x30) & BYTE_MASK);
                 }
                 if (Battle_SlotIsBlocked(slot) & BYTE_MASK) {

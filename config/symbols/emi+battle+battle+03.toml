@@ -60,10 +60,15 @@ g_BattleTurnCursor = { addr = 0x80146322, type = "u8", size = 0x1, alias = true,
 g_BattleTurnCount = { addr = 0x80146323, type = "u8", size = 0x1, alias = true, field = "g_Battle.turn_count", source = "Number of battlers ranked in g_BattleTurnOrder, set by Battle_BuildTurnOrder; the turn_count member of g_Battle." }
 g_BattleActionType_nv = { addr = 0x80146375, type = "u8", size = 0x1, alias = true, field = "g_Battle.action_type", source = "The g_Battle.action_type byte (0x80146375) under a symbol of its own; battle/03's Battle_PartyDamageStart and Battle_EnemyDamageStart read it and need the separate %hi/%lo load." }
 g_BGMTracks = { addr = 0x80181EB8, type = "BGMTrack", size = 0x294, alias = true, source = "Music tracks: the BGM archive slot, SEP package and sequence of each track id (owned by exe/slus_004_22)." }
+g_BattleOverlayHeader = { addr = 0x801D0C00, type = "u32", size = 0x4, source = "Battle overlay prologue word." }
 g_BattleModeHandlers = { addr = 0x801D0C04, type = "ModeHandlers6", size = 0x18, source = "Battle mode handlers, one per battle mode." }
 g_BattleEntrances = { addr = 0x801D0C1C, type = "StepHandlers4", size = 0x10, source = "Battle entrance handlers." }
 jtbl_801D0C2C = { addr = 0x801D0C2C, type = "Callback", size = 0x38, source = "Battle_RoundEndStatuses checks 14 entries at 0x801D5034 before the indexed jump." }
 g_BattleIconPalette = { addr = 0x801D0C64, type = "BattleIconPalette", size = 0x7, source = "The palette entries of the battle icon CLUT row." }
+g_BattleSlashFormat = { addr = 0x801D0C6C, type = "char", size = 0x4, source = "Slash separator string between current and maximum HP." }
+g_BattleColonFormat = { addr = 0x801D0C70, type = "char", size = 0x2, source = "Colon string drawn for unidentified battle stats." }
+g_BattleFormat4d = { addr = 0x801D0C74, type = "char", size = 0x4, source = "Four-digit decimal format string for battle panels." }
+g_BattleFormat3d = { addr = 0x801D0C78, type = "s8", size = 0x4, source = "Three-digit decimal format string for battle panels." }
 g_BattleDamageSpread = { addr = 0x801D0C7C, type = "DamageSpread", size = 0x8, source = "The eight random damage percentages Battle_CalcDamage picks from." }
 g_BattleEvents = { addr = 0x801D0C84, type = "StepHandlers5", size = 0x14, source = "Battle event handlers." }
 s_BattleSEIds = { addr = 0x801D0C98, type = "u8", size = 0x8, source = "Picks a random battle SE id for the battle mode." }
@@ -84,6 +89,8 @@ g_BattleFormChangeStepHandlers = { addr = 0x801D0F6C, type = "StepHandlers5", si
 g_BattlePanelModeHandlers = { addr = 0x801D0F80, type = "ModeHandlers8", size = 0x20, source = "Battle panel update handlers." }
 g_BattlePartyPanelStepHandlers = { addr = 0x801D0FA0, type = "StepHandlers3", size = 0xC, source = "The party panel's three state steps." }
 g_BattleMenuRowsPanelStepHandlers = { addr = 0x801D0FAC, type = "StepHandlers3", size = 0xC, source = "The menu rows panel's three state steps." }
+g_BattleCommandLabelStepHandlers = { addr = 0x801D0FB8, type = "StepHandlers3", size = 0xC, source = "Step handlers for the battle command label panel." }
+g_BattleEventMessageStepHandlers = { addr = 0x801D0FC4, type = "StepHandlers3", size = 0xC, source = "Step handlers for the battle event message panel." }
 g_BattleEnemyPanelStepHandlers = { addr = 0x801D0FD0, type = "Callback", size = 0x10, source = "The enemy panel's four state steps." }
 g_BattleMemberPanelStepHandlers = { addr = 0x801D0FE0, type = "StepHandlers3", size = 0xC, source = "The party member panel's three state steps." }
 g_BattlePanelTaskForwarders = { addr = 0x801D0FEC, type = "BattlePanelTaskStepHandlers", size = 0xC, source = "Forwarders that hand a battle panel task its arguments." }
@@ -149,6 +156,7 @@ Battle_TickCountdowns = { addr = 0x801D4D44, type = "func", source = "Ticks the 
 Battle_RoundEndAdvance = { addr = 0x801D5008, type = "func", source = "slot 1 of the round-end step 0 sub-step table; state + 1" }
 Battle_RoundEndStatuses = { addr = 0x801D5024, type = "func", source = "slot 1 of Battle_UpdateRoundEnd" }
 Battle_EndRound = { addr = 0x801D527C, type = "func", source = "Ends the round for the charging battlers." }
+Battle_HatchEggMembers = { addr = 0x801D54F8, type = "func", source = "Hatches party members whose five-turn Ovum egg timer expired, restoring HP, AP, and willpower." }
 Battle_RecoverPartySleep = { addr = 0x801D5658, type = "func", source = "party rows with STATUS_SLEEPING that pass Battle_RollStatusRecovery" }
 Battle_RecoverEnemySleep = { addr = 0x801D57AC, type = "func", source = "enemy rows with STATUS_SLEEPING that pass Battle_RollStatusRecovery" }
 Battle_RecoverPartyConfusion = { addr = 0x801D590C, type = "func", source = "party rows with STATUS_CONFUSED that pass Battle_RollStatusRecovery" }
@@ -180,9 +188,14 @@ Battle_DrawIcon = { addr = 0x801D7D10, type = "func", source = "battle routine; 
 Battle_DrawMessagePanelFrame = { addr = 0x801D7EB0, type = "func", source = "Battle_DrawBevelFrame of the message panel size; called by Battle_DrawMessagePanel, Battle_SlideOutMessagePanel and Battle_UpdateEventPanel" }
 Battle_DrawSmallPanelFrame = { addr = 0x801D8090, type = "func", source = "draws a 6 by 4 panel frame at the position" }
 Battle_DrawEventPanelFrame = { addr = 0x801D8270, type = "func", source = "Battle_DrawBevelFrame of the event panel size; called by the event panel text draw" }
+Battle_DrawCommandLabel = { addr = 0x801D8450, type = "func", source = "Draws one radial battle command label box and caption." }
 Battle_DrawEnemyPanel = { addr = 0x801D8690, type = "func", source = "battle/03: draws the enemy selection panel placed by Battle_PlaceEnemyPanel (frame via Battle_DrawWindowTile and Battle_DrawFrameBevel, name via UI_TextDrawString, border via Battle_DrawPanelLine and Battle_DrawLine)" }
 Battle_DrawEnemyNamePanel = { addr = 0x801D8AE4, type = "func", source = "Draws the 0x4B-pixel name panel of enemy slot minus 3 at (x, y) in the window style colour, with the enemy name text when func_801DA69C allows it and an icon in place when its unk_7F is 1." }
+Battle_DrawMemberPanel = { addr = 0x801D8DF8, type = "func", source = "Draws a party member battle status panel with name and HP." }
 Battle_OpenPartyPanel = { addr = 0x801D9304, type = "func", source = "Opens panel task 1 for the party list: sizes it from the party count through D_801EAF27 and places it at x 0xF0. Called by Battle_OpenPanels." }
+Battle_OpenMenuPanel = { addr = 0x801D9388, type = "func", source = "Opens battle menu rows panel task slot 2." }
+Battle_OpenCommandLabelPanel = { addr = 0x801D93E4, type = "func", source = "Opens battle command label panel task slot 3." }
+Battle_OpenEventMessagePanel = { addr = 0x801D9428, type = "func", source = "Opens battle event message panel task slot 4." }
 Battle_OpenPanel = { addr = 0x801D9484, type = "func", source = "writes g_UIPanelTasks through UI_PanelOpenTask from every battle end and ability path" }
 Battle_DrawSmallNumber = { addr = 0x801D94D4, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DrawNumber = { addr = 0x801D9684, type = "func", source = "Draws a number with digit sprites." }
@@ -199,6 +212,7 @@ Battle_DrawGlyph = { addr = 0x801DA328, type = "func", source = "draws one 8x8 s
 Battle_DrawLine = { addr = 0x801DA408, type = "func", source = "Queues one flat-coloured LINE_F2 from (x0, y0) to (x1, y1) in the given r, g, b; draws the panel edges in func_801D8690 and func_801D8DF8 (UI_WindowDrawLine is the grey-level resident variant)." }
 Battle_DrawBlendedLine = { addr = 0x801DA4B4, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DrawPanelLine = { addr = 0x801DA5A8, type = "func", source = "draws one semi-transparent coloured line of a battle panel frame with the font texture page" }
+Battle_IsFirstEnemyName = { addr = 0x801DA69C, type = "func", source = "Returns whether an enemy panel is the topmost active panel for its species." }
 Battle_BuildCommandOrder = { addr = 0x801DA7D4, type = "func", source = "Orders the live party by agility and fills the command row list." }
 Battle_BuildTurnOrder = { addr = 0x801DAAE4, type = "func", source = "Builds the turn order: ranks every active battler by agility, command and a random value, sorts the BattleRank rows high to low and writes the battler indexes into g_BattleTurnOrder." }
 Battle_FlagPreemptiveTurns = { addr = 0x801DB058, type = "func", source = "Marks battlers whose agility passes the other side's average and max, returns which sides got it." }
@@ -227,6 +241,7 @@ Battle_CancelTurn = { addr = 0x801DD14C, type = "func", source = "Cancels a batt
 Battle_InsertTurnFirst = { addr = 0x801DD26C, type = "func", source = "Puts battler arg0 at the head of the turn order: steps g_BattleTurnCursor back one and stores the battler there." }
 Battle_QueueAttackCommands = { addr = 0x801DD29C, type = "func", source = "gives each listed member an attack command at target 3 until three commands are queued" }
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", source = "the symbols source says it integrates the effect velocity pairs that func_801F0E54 reads by the ticker; body moves the work record" }
+Battle_RotateEscapeVelocity = { addr = 0x801DD3CC, type = "func", source = "Rotates an escaping enemy's velocity vector in vars[3..4] to match the camera angle." }
 Battle_CanPartyReprisal = { addr = 0x801DD448, type = "func", source = "The party member answers an enemy attack." }
 Battle_GivePartyExp = { addr = 0x801DD59C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_IsExpRecipient = { addr = 0x801DD704, type = "func", source = "not blocked and not BATTLER_ACTION_SELECT_EXCLUDED; caller Battle_GivePartyExp" }
@@ -257,6 +272,8 @@ Battle_UpdateEvents = { addr = 0x801DE43C, type = "func", source = "Clears g_Bat
 Battle_QueueEvent = { addr = 0x801DE560, type = "func", source = "takes the event type, value, group, timer and payload and appends them to g_BattleEventSlots" }
 Battle_SetSlotEvent = { addr = 0x801DE60C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DoNothing_801DE690 = { addr = 0x801DE690, type = "func", source = "empty" }
+Battle_RunMessageEvent = { addr = 0x801DE698, type = "func", source = "Ticks an active battle event-panel message timer and clears state on expiry." }
+Battle_RunBannerEvent = { addr = 0x801DE754, type = "func", source = "Ticks an active battle top-banner message timer and dismisses the banner on expiry." }
 Battle_DoNothing_801DE7FC = { addr = 0x801DE7FC, type = "func", source = "empty" }
 Battle_ClearEventSlots = { addr = 0x801DE804, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_IsEventIdle = { addr = 0x801DE858, type = "func", source = "battle routine; role read from the body and its callers" }
@@ -278,6 +295,7 @@ Battle_PartyModeInit = { addr = 0x801DEF0C, type = "func", source = "slot 0 of g
 Battle_PartyDoNothing = { addr = 0x801DEFDC, type = "func", source = "empty; slot 1 of g_BattlePartyModeHandlers" }
 Battle_PartyPickAnimScript = { addr = 0x801DEFE4, type = "func", source = "picks the pose script from the facing and the victory or KO state" }
 Battle_PartyRequestFacingAnim = { addr = 0x801DF34C, type = "func", source = "Script_Request of the facing animation (status 0x800 picks another)" }
+Battle_PartyStartStance = { addr = 0x801DF3B8, type = "func", source = "Selects a party member's battle stance animation and advances to idle mode." }
 Battle_PartyRunIdle = { addr = 0x801DF3F8, type = "func", source = "Party mode 3 steps." }
 Battle_PartyStartTargetFlash = { addr = 0x801DF768, type = "func", source = "selection latch on the party member: GFX_PaletteAllocFade, step 1" }
 Battle_PartyRunTargetFlash = { addr = 0x801DF7EC, type = "func", source = "pulses the palette fade while the member is targeted, frees it after" }
@@ -287,6 +305,7 @@ Battle_PartyRunTaskStep = { addr = 0x801DFA1C, type = "func", source = "SYS_DISP
 Battle_PartyPlayStrikeSEAfterAnim = { addr = 0x801DFA60, type = "func", source = "waits for the animation, counts down, rolls death touch and critical, plays strike SE" }
 Battle_PartyEndStrike = { addr = 0x801DFB64, type = "func", source = "after the animation marks the target damaged and triggers the critical" }
 Battle_PartyRunHit = { addr = 0x801DFBDC, type = "func", source = "dispatches the mode 6 table by header.step" }
+Battle_PartyEnterHitStep = { addr = 0x801DFC20, type = "func", source = "Saves a party member's animation script before entering the hit reaction step." }
 Battle_PartyRunDamage = { addr = 0x801DFC70, type = "func", source = "dispatches by unk_03 the table of mode 6 step 1" }
 Battle_PartyDamageStart = { addr = 0x801DFCB4, type = "func", source = "Hit reaction start." }
 Battle_PartyWaitHitAnim = { addr = 0x801E019C, type = "func", source = "Waits for the hit animation then advances." }
@@ -322,7 +341,9 @@ Battle_PartySetBlocked = { addr = 0x801E1B04, type = "func", source = "stores wh
 Battle_PartyResetWhenEffectPlaying = { addr = 0x801E1B2C, type = "func", source = "effect-playing flag set: resets to mode 2" }
 Battle_PartyDoNothing_801E1B5C = { addr = 0x801E1B5C, type = "func", source = "empty; slot 9 of g_BattlePartyModeHandlers" }
 Battle_PartyRunMode10 = { addr = 0x801E1B64, type = "func", source = "dispatches the mode 10 table by header.step" }
+Battle_PartySpawnBattlerEffect = { addr = 0x801E1BA8, type = "func", source = "Spawns a battler mode-5 effect at the party member's character offset." }
 Battle_PartyEnterMode2 = { addr = 0x801E1C58, type = "func", source = "sets mode 2 step 0" }
+Battle_PartyReact = { addr = 0x801E1C78, type = "func", source = "Updates a party member's facing animation during reaction mode." }
 Battle_PartyRunItem = { addr = 0x801E1CD8, type = "func", source = "dispatches the mode 12 table by header.step" }
 Battle_PartyStartItemAnim = { addr = 0x801E1D1C, type = "func", source = "Requests the item animation once the archive is ready." }
 Battle_PartyEnterAction = { addr = 0x801E1D88, type = "func", source = "after the animation sets mode 8 step 0" }
@@ -391,9 +412,11 @@ Battle_EnemyAdvanceMode = { addr = 0x801E4D34, type = "func", source = "after th
 Battle_EnemyUpdateAction = { addr = 0x801E4D8C, type = "func", source = "dispatches the mode 8 table by header.step, then resets on effect" }
 Battle_EnemyWaitAnimNextStep = { addr = 0x801E4DD8, type = "func", source = "anim wait then step + 1" }
 Battle_EnemyPayCommandAP = { addr = 0x801E4E10, type = "func", source = "an ability command spends unk_E8 AP and the command is cleared" }
+Battle_EnemyWaitAction = { addr = 0x801E4ECC, type = "func", source = "Waits out an enemy action animation while counting frames." }
 Battle_EnemyResetWhenEffectPlaying = { addr = 0x801E4F34, type = "func", source = "effect-playing flag set: Battle_ResetEnemyTurn" }
 Battle_EnemyRunEscapeStep = { addr = 0x801E4F64, type = "func", source = "dispatches the mode 9 table by header.step" }
 Battle_EnemyStartEscape = { addr = 0x801E4FA8, type = "func", source = "turns the facing around and starts moving off" }
+Battle_EnemyRunEscape = { addr = 0x801E50C0, type = "func", source = "Fades and slides an escaping enemy off the battlefield." }
 Battle_EnemyEndEscape = { addr = 0x801E51DC, type = "func", source = "cancels the turn, one enemy fewer, victory at zero" }
 Battle_EnemyReact = { addr = 0x801E5288, type = "func", source = "Mode BATTLE_ENEMY_MODE_REACT requests the reaction script and checks the damage flags for a block." }
 Battle_EnemyDoNothing = { addr = 0x801E52E8, type = "func", source = "empty; slot 10 of the enemy mode table" }
@@ -431,6 +454,7 @@ Battle_StartScreenFade = { addr = 0x801E6990, type = "func", source = "Screen fa
 Battle_RaiseScreenFade = { addr = 0x801E69C0, type = "func", source = "Screen fade step 1: fills the screen with the fade level and raises it to 0xFF." }
 Battle_HoldScreenFade = { addr = 0x801E6A54, type = "func", source = "Screen fade step 2: fills the screen with the held fade level." }
 Battle_DispatchScreenEffectMode = { addr = 0x801E6AA0, type = "func", source = "dispatches a local routine table by header.mode, then Area_AddActor" }
+Battle_StartScreenEffect = { addr = 0x801E6B28, type = "func", source = "Starts the battle ability screen-effect actor and chooses its script." }
 Battle_ScreenFlashWaitAnim = { addr = 0x801E6BC8, type = "func", source = "waits for the animation loop then loads the countdown" }
 Battle_ScreenFlashCountdown = { addr = 0x801E6C20, type = "func", source = "plays the animation until the countdown ends then sets the flag" }
 Battle_UpdateAilmentActor = { addr = 0x801E6C84, type = "func", source = "Runs the ailment actor step while blind, silenced or asleep; not during the result." }
@@ -467,6 +491,9 @@ Battle_UpdateMenuRowsPanel = { addr = 0x801E91FC, type = "func", source = "Menu 
 Battle_PanelAdvanceState = { addr = 0x801E925C, type = "func", source = "increments the current panel task state" }
 Battle_DrawMenuPanels = { addr = 0x801E927C, type = "func", source = "Draws the five battle menu panels at the panel position and ages their widths." }
 Battle_AnimatePanels = { addr = 0x801E9390, type = "func", source = "Menu panel state 1: grows the selected panel width, shrinks the others, draws the panels." }
+Battle_UpdateCommandLabelPanel = { addr = 0x801E943C, type = "func", source = "Dispatches the active step of the battle command label panel." }
+Battle_DrawCommandLabelPanel = { addr = 0x801E949C, type = "func", source = "Draws the selected battle command label while the command menu is visible." }
+Battle_UpdateEventMessagePanel = { addr = 0x801E94D0, type = "func", source = "Dispatches the active step of the battle event message panel." }
 Battle_DoNothing_801E9530 = { addr = 0x801E9530, type = "func", source = "empty" }
 Battle_DrawEventPanelMessage = { addr = 0x801E9538, type = "func", source = "draws the event slot payload text over its panel frame using the character count" }
 Battle_UpdateEnemyPanel = { addr = 0x801E960C, type = "func", source = "Updates the battle menu panel." }
@@ -481,6 +508,8 @@ Battle_LightPanel = { addr = 0x801EA174, type = "func", source = "Sets the curre
 Battle_DimPanel = { addr = 0x801EA1A4, type = "func", source = "Clears the current panel's lit flag, restores its position and returns to its previous state." }
 Battle_DispatchPanelTaskStep = { addr = 0x801EA1E0, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_StepGaugeScale = { addr = 0x801EA254, type = "func", source = "moves the gauge value toward its target and rescales the bar" }
+Battle_DrainGaugeBar = { addr = 0x801EA530, type = "func", source = "Decrements a battle gauge bar toward zero each frame." }
+Battle_FillGaugeBar = { addr = 0x801EA59C, type = "func", source = "Increments a battle gauge bar toward its scaled target width each frame." }
 Battle_UpdateEventPanel = { addr = 0x801EA650, type = "func", source = "Event panel mode: runs the state step and draws the queued event's text." }
 Battle_SlideInEventPanel = { addr = 0x801EA728, type = "func", source = "Event panel state 0: slides the panel down to y 0x12." }
 Battle_DoNothing_801EA76C = { addr = 0x801EA76C, type = "func", source = "empty" }
@@ -495,6 +524,7 @@ Battle_AdvanceMessage = { addr = 0x801EAB38, type = "func", source = "Steps to t
 Battle_DoNothing = { addr = 0x801EAB64, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_CountMessageChars = { addr = 0x801EAB6C, type = "func", source = "Counts a message's characters, a code that takes an argument as one." }
 g_BattleCommandStepHandlers = { addr = 0x801EABB8, type = "Callback", size = 0x14, source = "The command mode's five steps." }
+g_BattleCommandButtons = { addr = 0x801EABCC, type = "u16", size = 0xC, source = "Controller button masks for the six radial battle commands." }
 g_BattleCommandPanelSubStepHandlers = { addr = 0x801EABD8, type = "Callback", size = 0xC, source = "The command panel's three steps." }
 g_BattleRunCommandSubStepHandlers = { addr = 0x801EABE4, type = "Callback", size = 0x20, source = "The command handlers, eight per sub-step." }
 g_BattleTurnSetupStepHandlers = { addr = 0x801EAC04, type = "Callback", size = 0xC, source = "table Battle_UpdateTurnSetup dispatches by g_Battle.phase.step" }
@@ -517,13 +547,26 @@ g_BattleResultDefeatSubStepHandlers = { addr = 0x801EAD00, type = "Callback", si
 g_BattleResultReloadSubStepHandlers = { addr = 0x801EAD0C, type = "Callback", size = 0x14, source = "table Battle_RunResultReload dispatches by g_Battle.phase.sub_step" }
 g_BattleResultWriteBackSubStepHandlers = { addr = 0x801EAD20, type = "Callback", size = 0x10, source = "table Battle_RunResultWriteBack dispatches by g_Battle.phase.sub_step" }
 g_BattleFrameBevels = { addr = 0x801EAD30, type = "BattleFrameBevel", size = 0x120, source = "the top and bottom bevel of each window frame, as quad offsets; Battle_DrawFrameBevel reads bevel * 0x10 bytes" }
+g_BattleWindowSizes = { addr = 0x801EAE50, type = "u16", size = 0x44, source = "Width and height pairs for battle window tiles." }
+g_BattleWindowHeights = { addr = 0x801EAE52, type = "u16", alias = true, source = "Interior alias of g_BattleWindowSizes for tile height words." }
 s_BattlePanelOffsets = { addr = 0x801EAE94, type = "u8", size = 0x1C, source = "Battle panel positions." }
+g_BattleCommandLabels = { addr = 0x801EAEB0, type = "u32", size = 0x38, source = "Three-letter captions for the seven radial battle command buttons." }
+g_BattleCommandFrames = { addr = 0x801EAEE8, type = "BattlePanelFrame", size = 0x38, source = "Screen origins and frame geometry for the seven battle command buttons." }
+g_BattleCornerTileUVs = { addr = 0x801EAF2C, type = "u8", size = 0x10, source = "UV origin and extent bytes for the four battle window corner tiles." }
+g_BattleCornerTileVs = { addr = 0x801EAF2D, type = "u8", alias = true, source = "Interior alias of g_BattleCornerTileUVs for tile V coordinates." }
+g_BattleCornerTileDUs = { addr = 0x801EAF2E, type = "u8", alias = true, source = "Interior alias of g_BattleCornerTileUVs for tile U deltas." }
+g_BattleCornerTileDVs = { addr = 0x801EAF2F, type = "u8", alias = true, source = "Interior alias of g_BattleCornerTileUVs for tile V deltas." }
 g_BattleTurnPriorityMultipliers = { addr = 0x801EAF3C, type = "u16", size = 0xC, source = "Turn priority multipliers." }
+g_BattleEnemyAgilityRolls = { addr = 0x801EAF48, type = "s8", size = 0x40, source = "Signed agility variance rolls per enemy level tier." }
 g_BattleLevelThresholds = { addr = 0x801EAF88, type = "u8", size = 0xC, source = "Battler level thresholds." }
 s_BattleDamageBandDivisors = { addr = 0x801EAF94, type = "u8", size = 0xC, source = "Damage divisors for each damage band." }
+g_BattleDamageMultipliers = { addr = 0x801EAFA0, type = "s32", size = 0x20, source = "Fixed-point damage variance multipliers from 85% to 120%." }
+g_BattleResistanceRates = { addr = 0x801EAFC0, type = "s16", size = 0x10, source = "Percentage damage multipliers indexed by elemental resistance tier." }
+g_BattleEffectSEIds = { addr = 0x801EAFD0, type = "u16", size = 0x24, source = "Sound effect id triplets indexed by battle effect and script section." }
 s_BattleStatusRecoveryPenalties = { addr = 0x801EAFF4, type = "u8", size = 0x8, source = "Chance penalties for recovering from a status, per status." }
 s_BattleStatusRecoveryChances = { addr = 0x801EAFFC, type = "u8", size = 0x4, source = "Chances to recover from a status, per status." }
 s_BattleActionNames = { addr = 0x801EB000, type = "u8", size = 0x9C, source = "The 12 action names of 13 characters that Battle_SetTextActionName copies into the battle message by action index." }
+g_BattleEventMessageIds = { addr = 0x801EB09C, type = "u16", size = 0x14, source = "Battle event message ids dispatched by event script index." }
 g_BattlePanelOffsets = { addr = 0x801EB0B0, type = "Offset2S8", size = 0x58, source = "Battle panel positions." }
 D_801EB0B1 = { addr = 0x801EB0B1, type = "s8", alias = true, source = "Position offsets by party character (8 bytes each) and facing (2 bytes each) that func_801D3624 adds to the target position." }
 s_BattlePanelYOffsets = { addr = 0x801EB108, type = "u8", size = 0x14, source = "Battle panel vertical positions." }
@@ -546,6 +589,7 @@ g_BattlePartyMode10StepHandlers = { addr = 0x801EB26C, type = "Callback", size =
 g_BattlePartyItemStepHandlers = { addr = 0x801EB274, type = "Callback", size = 0x8, source = "step table indexed by header.step in Battle_PartyRunItem" }
 g_BattlePartyDragonFormStepHandlers = { addr = 0x801EB27C, type = "Callback", size = 0xC, source = "step table indexed by header.step in Battle_PartyRunDragonFormStep" }
 g_BattleUpdateEnemiesHandlers = { addr = 0x801EB294, type = "Callback", size = 0x4, source = "table Battle_UpdateEnemies dispatches by its mode, step or sub-step index" }
+g_BattleEnemyAIHandlers = { addr = 0x801EB298, type = "Callback", size = 0xFC, source = "Boss and enemy AI handlers indexed by voice bank offset." }
 g_BattleEnemies = { addr = 0x801EB2E8, type = "u8", alias = true, source = "The enemy battlers." }
 s_BattlePartialPartyTargetWeights = { addr = 0x801EB394, type = "u8", size = 0x6, source = "Target weights for a party with two active members." }
 s_BattleFullPartyTargetWeights = { addr = 0x801EB39C, type = "u8", size = 0x12, source = "Target weights for a party with three active members." }
@@ -565,14 +609,18 @@ g_BattleEnemyActionStepHandlers = { addr = 0x801EB46C, type = "Callback", size =
 g_BattleEnemyEscapeStepHandlers = { addr = 0x801EB478, type = "Callback", size = 0xC, source = "step table indexed by header.step in Battle_EnemyRunEscapeStep" }
 s_BattleBattlerStepIds = { addr = 0x801EB494, type = "u8", size = 0x30, source = "Step ids of the battlers." }
 g_BattleActorTurn = { addr = 0x801EB4D8, type = "BattleTurn*", size = 0x4, source = "the acting party battler's BattleTurn, set with g_BattleMessageSlot in Battle_NextCommandMember (emi/battle/battle/03 owns the cell); the target pickers write command.target, command.type and command.id, Battle_StartDefend sets the defending damage flag" }
+g_BattleCurrentEvent = { addr = 0x801EB4DC, type = "ptr", size = 0x4, source = "Pointer to the currently executing battle event slot." }
 g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleCurrentEnemy = { addr = 0x801EB4E8, type = "EnemyBattler*", size = 0x4, source = "Enemy whose battle script is running." }
 g_BattleEventSlots = { addr = 0x801EB4F0, type = "BattleEventSlot", size = 0x60, source = "Twelve-byte slots of the queued battle events; Battle_UpdateEvents runs the slot of each active event." }
 D_801EB4F1 = { addr = 0x801EB4F1, alias = true, source = "BattleEventSlot.event_type of the first slot of g_BattleEventSlots." }
 D_801EB4F4 = { addr = 0x801EB4F4, alias = true, source = "BattleEventSlot.payload of the first slot of g_BattleEventSlots." }
 D_801EB4FA = { addr = 0x801EB4FA, alias = true, source = "BattleEventSlot.text_style of the first slot of g_BattleEventSlots." }
+g_BattleTurnRanks = { addr = 0x801EB550, type = "BattleRank", size = 0x58, source = "Scratch rank array sorted by agility to build battle turn order." }
+g_BattleEnemyMessageCount = { addr = 0x801EB5A8, type = "u8", size = 0x1, source = "Count of queued enemy battle event messages." }
 g_BattleMessages = { addr = 0x801EB5B0, type = "BattleMessageSlot", size = 0x80, source = "The 16-row message ring: Battle_AddMessage fills the row at g_BattleMessageWriteIndex and the message panels read the row at D_801EBF04." }
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", size = 0x8C0, source = "The enemy battlers of the battle, indexed by slot minus BATTLE_PARTY_CHARACTERS_COUNT; Battle_DrawEnemyNamePanel draws the name of each one whose unk_7F is 1." }
+g_BattleMessageReadIndex = { addr = 0x801EBF04, type = "u8", size = 0x1, source = "Read cursor into the battle message ring buffer." }
 g_BattleMessageSlot = { addr = 0x801EBF08, type = "PartyMember*", size = 0x4, source = "Pointer to the battler row that the battle messages name; Battle_NextCommandMember sets it to the acting party battler." }
 s_BattleBattlerTemplates = { addr = 0x801EBF20, type = "PartyMember", size = 0x3C0, source = "Work row templates of the party battlers: Battle_StartFormRestore copies row n into g_Game.members[n], and bit 0 of a row's first byte marks it active for func_801E7B34." }
 s_BattleBattlerTemplateTails = { addr = 0x801EC048, type = "PartyMember", size = 0x3C0, alias = true, source = "row 0 turn.action_flags of s_BattleBattlerTemplates (+0x128); the tail global folded into the PartyMember rows in #503" }
@@ -580,6 +628,7 @@ g_BattleActiveEffect = { addr = 0x801EC2E0, type = "BattleEffect*", size = 0x4, 
 g_BattleCalcStats = { addr = 0x801EC2E8, type = "Stats", size = 0x40, source = "Stats of the two battlers a damage calculation reads: Battle_CalcDamage and its roll helpers read both records." }
 g_BattleMessageWriteIndex = { addr = 0x801EC328, type = "u8", size = 0x1, source = "Write cursor into the 16-row g_BattleMessages ring." }
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", size = 0x1680, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
+g_BattleEnemyMessages = { addr = 0x801ED9B0, type = "PanelOwner", size = 0x20, source = "Queued enemy battle event messages awaiting display." }
 Battle_AdvanceUIModeOnPress = { addr = 0x801EEEE0, type = "func", alias = true, source = "Defined in batl_end/00; battle_drop_chances.c dispatches 0x801EEEE0 via the loaded magic overlay slot (magic222 BMagic_DispatchEffectMode)." }
 Effect_StartPlaying = { addr = 0x801EF00C, type = "func", alias = true, source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic150 (Eye Beam)." }
 Battle_NextLevelUpMember = { addr = 0x801EF054, type = "func", alias = true, source = "Defined in batl_end/00; battle_drop_chances.c dispatches 0x801EF054 via the loaded magic overlay slot (magic115 BMagic_DispatchEffectMode)." }

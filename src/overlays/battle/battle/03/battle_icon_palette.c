@@ -10,13 +10,17 @@ BattleIconPalette g_BattleIconPalette = {
     0x08, 0x09, 0x08, 0x09, 0x08, 0x08, 0x08,
 };
 
-char D_801D0C6C[4] = "/";
+/* D_801D0C6C */
+char g_BattleSlashFormat[BATTLE_FORMAT_STR_SIZE] = "/";
 
-char D_801D0C70[] = ":";
+/* D_801D0C70 */
+char g_BattleColonFormat[BATTLE_COLON_STR_SIZE] = ":";
 
-char D_801D0C74[] = "%4d";
+/* D_801D0C74 */
+char g_BattleFormat4d[BATTLE_FORMAT_STR_SIZE] = "%4d";
 
-s8 D_801D0C78[] = "%3d";
+/* D_801D0C78 */
+s8 g_BattleFormat3d[BATTLE_FORMAT_STR_SIZE] = "%3d";
 
 /* D_801D0C7C */
 DamageSpread g_BattleDamageSpread = {
@@ -26,7 +30,8 @@ DamageSpread g_BattleDamageSpread = {
 /* 0x801D0C84 */
 /* D_801D0C84 */
 StepHandlers5 g_BattleEvents = {
-    Battle_DoNothing_801DE690, func_801DE698, func_801DE754, Battle_DoNothing_801DE690, Battle_DoNothing_801DE7FC,
+    Battle_DoNothing_801DE690, Battle_RunMessageEvent,    Battle_RunBannerEvent,
+    Battle_DoNothing_801DE690, Battle_DoNothing_801DE7FC,
 };
 
 /* D_801D0C98 */

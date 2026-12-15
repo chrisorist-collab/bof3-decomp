@@ -87,7 +87,7 @@ MATCH void Battle_LoadEndOverlay(void) {
                 PartyMember* work = &g_Game.members[i];
 
                 SELF_SET(work);
-                if (HAS_STATUS(g_Game.members[i], 0x800u)) {
+                if (HAS_STATUS(g_Game.members[i], STATUS_EGG)) {
                     g_Game.members[i].chr.hp        = g_Game.members[i].chr.stats.max_hp;
                     g_Game.members[i].chr.ap        = g_Game.members[i].chr.stats.max_ap;
                     g_Game.members[i].chr.willpower = g_Game.members[i].chr.stats.willpower;

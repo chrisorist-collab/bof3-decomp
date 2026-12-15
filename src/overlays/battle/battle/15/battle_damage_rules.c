@@ -265,7 +265,7 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
     }
     if (status_mask & STATUS_SLEEPING) {
         if (Battle_LacksAccessory(battler_index, 6) & BYTE_MASK) {
-            if (!(status & (STATUS_UNK_11 | STATUS_SLEEPING))) {
+            if (!(status & (STATUS_EGG | STATUS_SLEEPING))) {
                 Battle_CureStatus(battler_index, 0x38);
                 acc = &g_Battle.pending_status;
                 *acc |= STATUS_SLEEPING;
@@ -275,7 +275,7 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
         }
     }
     if ((status_mask & STATUS_CONFUSED) && (Battle_LacksAccessory(battler_index, 8) & BYTE_MASK) &&
-        !(status & (STATUS_UNK_11 | STATUS_SLEEPING | STATUS_CONFUSED | STATUS_PARALYZED))) {
+        !(status & (STATUS_EGG | STATUS_SLEEPING | STATUS_CONFUSED | STATUS_PARALYZED))) {
         acc = &g_Battle.pending_status;
         *acc |= STATUS_CONFUSED;
         func_801DDFEC(battler_index);
@@ -291,25 +291,25 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
     }
     if ((status_mask & STATUS_BLIND) && (Battle_LacksAccessory(battler_index, 9) & BYTE_MASK) &&
         (Battle_LacksHelmet(battler_index, 0x2B) & BYTE_MASK) &&
-        !(status & (STATUS_UNK_11 | STATUS_BLIND | STATUS_PARALYZED))) {
+        !(status & (STATUS_EGG | STATUS_BLIND | STATUS_PARALYZED))) {
         acc = &g_Battle.pending_status;
         *acc |= STATUS_BLIND;
     }
-    if ((status_mask & STATUS_SILENCED) && !(status & (STATUS_UNK_11 | STATUS_SILENCED | STATUS_PARALYZED))) {
+    if ((status_mask & STATUS_SILENCED) && !(status & (STATUS_EGG | STATUS_SILENCED | STATUS_PARALYZED))) {
         acc = &g_Battle.pending_status;
         *acc |= STATUS_SILENCED;
     }
-    if ((status_mask & STATUS_PARALYZED) && !(status & (STATUS_UNK_11 | STATUS_PARALYZED))) {
+    if ((status_mask & STATUS_PARALYZED) && !(status & (STATUS_EGG | STATUS_PARALYZED))) {
         Battle_CureStatus(battler_index, 0x38);
         acc = &g_Battle.pending_status;
         *acc |= STATUS_PARALYZED;
         func_801DDFEC(battler_index);
         func_801DD14C(battler_index);
     }
-    if ((status_mask & STATUS_UNK_11) && !(status & STATUS_UNK_11)) {
+    if ((status_mask & STATUS_EGG) && !(status & STATUS_EGG)) {
         Battle_CureStatus(battler_index, 0x7E);
         acc = &g_Battle.pending_status;
-        *acc |= STATUS_UNK_11;
+        *acc |= STATUS_EGG;
         func_801DDFEC(battler_index);
         func_801DD14C(battler_index);
     }
@@ -395,7 +395,7 @@ MATCH u16 Battle_CureStatus(u8 battler_index, u16 status_mask) {
     if (status_mask & STATUS_SILENCED) {
         status &= ~STATUS_SILENCED;
     }
-    if (status_mask & 0x800u) {
+    if (status_mask & STATUS_EGG) {
         status &= 0xF7FFu;
     }
 

@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: MIT
-# Source: https://github.com/raulcorreia7/bof3/blob/132d3e9b511c9c8fbf371f9edb2efac3d0f07f27/tools/check_pr.py
 # See LICENSE.pr for the MIT copyright and permission notice.
 """Fail when a pull request's title or body would land a commit that breaks the commit rules.
 

@@ -22,7 +22,7 @@ StepHandlers3 g_BattleScreenFadeStepHandlers = {
 /* 0x801D0F38 */
 /* D_801D0F38 */
 StepHandlers3 g_BattleScreenEffectModeStepHandlers = {
-    func_801E6B28,
+    Battle_StartScreenEffect,
     Battle_ScreenFlashWaitAnim,
     Battle_ScreenFlashCountdown,
 };
@@ -50,8 +50,8 @@ StepHandlers5 g_BattleFormChangeStepHandlers = {
 /* 0x801D0F80 */
 /* D_801D0F80 */
 ModeHandlers8 g_BattlePanelModeHandlers = {
-    Battle_UpdatePartyPanel, Battle_UpdateMenuRowsPanel, func_801E943C,           func_801E94D0,
-    Battle_UpdateEnemyPanel, Battle_UpdateMemberPanel,   Battle_UpdateEventPanel, Battle_UpdateMessagePanel,
+    Battle_UpdatePartyPanel, Battle_UpdateMenuRowsPanel, Battle_UpdateCommandLabelPanel, Battle_UpdateEventMessagePanel,
+    Battle_UpdateEnemyPanel, Battle_UpdateMemberPanel,   Battle_UpdateEventPanel,        Battle_UpdateMessagePanel,
 };
 
 /* 0x801D0FA0 */
@@ -71,14 +71,16 @@ StepHandlers3 g_BattleMenuRowsPanelStepHandlers = {
 };
 
 /* 0x801D0FB8 */
-StepHandlers3 D_801D0FB8 = {
+/* D_801D0FB8 */
+StepHandlers3 g_BattleCommandLabelStepHandlers = {
     Battle_DoNothing,
-    func_801E949C,
+    Battle_DrawCommandLabelPanel,
     Battle_DoNothing,
 };
 
 /* 0x801D0FC4 */
-StepHandlers3 D_801D0FC4 = {
+/* D_801D0FC4 */
+StepHandlers3 g_BattleEventMessageStepHandlers = {
     Battle_DoNothing_801E9530,
     Battle_DrawEventPanelMessage,
     Battle_DoNothing,
@@ -105,8 +107,8 @@ StepHandlers3 g_BattleMemberPanelStepHandlers = {
 /* D_801D0FEC */
 BattlePanelTaskStepHandlers g_BattlePanelTaskForwarders = {
     (BattlePanelTaskCallback)Battle_StepGaugeScale,
-    (BattlePanelTaskCallback)func_801EA530,
-    (BattlePanelTaskCallback)func_801EA59C,
+    (BattlePanelTaskCallback)Battle_DrainGaugeBar,
+    (BattlePanelTaskCallback)Battle_FillGaugeBar,
 };
 
 /* 0x801D0FF8 */

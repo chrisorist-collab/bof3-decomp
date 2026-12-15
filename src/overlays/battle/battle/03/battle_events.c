@@ -14,8 +14,8 @@ MATCH void Battle_UpdateEvents(void) {
     g_Battle.outcome.event_flags = 0u;
     for (group = 0u; group < 2u; group++) {
         for (event_slot = 0; event_slot < (s32)ARRAY_COUNT(g_BattleEventSlots); event_slot++) {
-            slot       = &g_BattleEventSlots[event_slot];
-            D_801EB4DC = slot;
+            slot                 = &g_BattleEventSlots[event_slot];
+            g_BattleCurrentEvent = slot;
             if ((slot->active != 0u) && (slot->group == group) &&
                 ((slot->event_type & g_Battle.outcome.event_flags) == 0u)) {
                 g_ScratchPad.cells.bytes[0] = event_slot;
@@ -66,12 +66,13 @@ MATCH void Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group
 MATCH void Battle_DoNothing_801DE690(void) {
 }
 
-MATCH void func_801DE698(void) {
+/* func_801DE698 */
+MATCH void Battle_RunMessageEvent(void) {
     BattleEventSlot* work;
     u8*              mask;
     u16              count;
 
-    work = D_801EB4DC;
+    work = g_BattleCurrentEvent;
     if (work->timer != GAME_NONE) {
         mask = &g_Battle.outcome.event_flags;
         *mask |= work->event_type;
@@ -79,7 +80,7 @@ MATCH void func_801DE698(void) {
         work->timer = count;
         if (count == 0) {
             work->active = 0;
-            *mask &= ~D_801EB4DC->event_type;
+            *mask &= ~g_BattleCurrentEvent->event_type;
             if ((Battle_IsEventIdle(1) & BYTE_MASK) != 0) {
                 g_BattleMessageState = 0;
             }
@@ -89,17 +90,18 @@ MATCH void func_801DE698(void) {
     g_UIPanelTasks[4].v.vars[2] = g_ScratchPad.cells.bytes[0];
 }
 
-MATCH void func_801DE754(void) {
+/* func_801DE754 */
+MATCH void Battle_RunBannerEvent(void) {
     BattleEventSlot* event;
     BattleEventSlot* current;
 
-    event = D_801EB4DC;
+    event = g_BattleCurrentEvent;
     g_Battle.outcome.event_flags |= event->event_type;
     if (event->timer != GAME_NONE) {
         event->timer--;
     }
     /* Reusing event changes the timer reload base from v1 to a1 at +0x44. */
-    current = D_801EB4DC;
+    current = g_BattleCurrentEvent;
     if (current->timer == 0u) {
         current->active = 0;
         if (Battle_IsEventIdle(4) != 0u) {
@@ -215,7 +217,7 @@ MATCH void Battle_PlayVictorySE(void) {
 MATCH void Battle_QueueScriptMessage(u32 script_index, u32 event_index) {
     u16 event_id;
 
-    event_id = D_801EB09C[script_index & BYTE_MASK][event_index & BYTE_MASK];
+    event_id = g_BattleEventMessageIds[script_index & BYTE_MASK][event_index & BYTE_MASK];
     Battle_QueueEvent(2u, 0u, 0u, 45u, UI_MessageGetText(event_id));
 }
 

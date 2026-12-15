@@ -56,15 +56,16 @@ MATCH void Battle_TurnSetupEnemyMessages(void) {
     u8 i;
 
     if (D_801EC2E4 == 0) {
-        if (D_801EB5A8 != 0) {
+        if (g_BattleEnemyMessageCount != 0) {
             for (i = 0; i < 32; i++) {
                 g_TextVariables[0][i] = 0;
             }
             for (i = 0; i < ENEMY_NAME_LENGTH; i++) {
-                g_TextVariables[0][i] = g_BattleEnemyBattlers[D_801ED9B0[D_801EB5A8 - 1].owner_index].name[i];
+                g_TextVariables[0][i] =
+                    g_BattleEnemyBattlers[g_BattleEnemyMessages[g_BattleEnemyMessageCount - 1].owner_index].name[i];
             }
-            Battle_AddMessage(1, 0, UI_MessageGetText(D_801ED9B0[D_801EB5A8 - 1].panel_id));
-            D_801EB5A8 -= 1;
+            Battle_AddMessage(1, 0, UI_MessageGetText(g_BattleEnemyMessages[g_BattleEnemyMessageCount - 1].panel_id));
+            g_BattleEnemyMessageCount -= 1;
         } else {
             u8* step;
 

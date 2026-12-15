@@ -38,28 +38,28 @@ MATCH void Battle_BuildTurnOrder(void) {
         if (g_Battle.preemptive_turn_active == 0 ||
             (g_Game.members[index].u.turn.action_flags.volatile_value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
             if (Battle_CanBattlerAct(index)) {
-                D_801EB550[count].index = index;
-                D_801EB550[count].value = 0;
+                g_BattleTurnRanks[count].index = index;
+                g_BattleTurnRanks[count].value = 0;
                 if (g_Game.members[index].u.turn.command.type == BATTLE_COMMAND_ABILITY) {
                     ability_mode = (u8*)&g_Abilities[g_Game.members[index].u.turn.command.id].type;
                     mode         = *ability_mode;
                     switch (mode) {
                         case 0:
-                            D_801EB550[count].value = 4;
+                            g_BattleTurnRanks[count].value = 4;
                             break;
                         case 1:
                         case 3:
-                            D_801EB550[count].value = 2;
+                            g_BattleTurnRanks[count].value = 2;
                             break;
                     }
                 }
                 if (g_Game.members[index].u.turn.command.type == BATTLE_COMMAND_ITEM) {
-                    D_801EB550[count].value = 1;
+                    g_BattleTurnRanks[count].value = 1;
                 }
                 rank = Battle_FindLevelThreshold(g_Game.members[index].chr.level, 1);
-                D_801EB550[count].value =
-                    (s16)(D_801EB550[count].value * g_BattleTurnPriorityMultipliers[rank]) / PERCENT_FULL;
-                D_801EB550[count].value += g_Game.members[index].chr.stats.agility;
+                g_BattleTurnRanks[count].value =
+                    (s16)(g_BattleTurnRanks[count].value * g_BattleTurnPriorityMultipliers[rank]) / PERCENT_FULL;
+                g_BattleTurnRanks[count].value += g_Game.members[index].chr.stats.agility;
                 count++;
             }
         }
@@ -69,10 +69,10 @@ MATCH void Battle_BuildTurnOrder(void) {
         if (g_Battle.preemptive_turn_active == 0 ||
             (g_BattleEnemyBattlers[index - 3].turn.action_flags.value & BATTLER_ACTION_PREEMPTIVE_TURN)) {
             if (Battle_CanBattlerAct(index)) {
-                enemy_rank = Battle_FindLevelThreshold(g_BattleEnemyBattlers[index - 3].level, 0);
-                D_801EB550[count].value =
-                    g_BattleEnemyBattlers[index - 3].stats.agility + D_801EAF48[enemy_rank][RANDOM_MASK(0xF)];
-                D_801EB550[count].index = index;
+                enemy_rank                     = Battle_FindLevelThreshold(g_BattleEnemyBattlers[index - 3].level, 0);
+                g_BattleTurnRanks[count].value = g_BattleEnemyBattlers[index - 3].stats.agility +
+                                                 g_BattleEnemyAgilityRolls[enemy_rank][RANDOM_MASK(0xF)];
+                g_BattleTurnRanks[count].index = index;
                 count++;
             }
         }
@@ -82,10 +82,10 @@ MATCH void Battle_BuildTurnOrder(void) {
     if (count >= 2) {
         for (index = 0; index < g_Battle.turn_count - 1; index++) {
             for (count = index + 1; count < g_Battle.turn_count; count++) {
-                if (D_801EB550[index].value < D_801EB550[count].value) {
-                    held              = D_801EB550[index];
-                    D_801EB550[index] = D_801EB550[count];
-                    D_801EB550[count] = held;
+                if (g_BattleTurnRanks[index].value < g_BattleTurnRanks[count].value) {
+                    held                     = g_BattleTurnRanks[index];
+                    g_BattleTurnRanks[index] = g_BattleTurnRanks[count];
+                    g_BattleTurnRanks[count] = held;
                 }
             }
         }
@@ -95,7 +95,7 @@ MATCH void Battle_BuildTurnOrder(void) {
         g_Battle.turn_order[count] = GAME_NONE;
     }
     for (count = 0; count < g_Battle.turn_count; count++) {
-        g_Battle.turn_order[count] = D_801EB550[count].index;
+        g_Battle.turn_order[count] = g_BattleTurnRanks[count].index;
     }
     g_Battle.turn_cursor = 0;
 }

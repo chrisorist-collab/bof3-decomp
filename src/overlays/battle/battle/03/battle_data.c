@@ -18,8 +18,9 @@ Callback g_BattleCommandStepHandlers[5] = {
 };
 
 /* 0x801EABCC */
-u16 D_801EABCC[6] = {
-    0x1000, 0x4000, 0x8000, 0x2000, 0x0004, 0x0008,
+/* D_801EABCC */
+u16 g_BattleCommandButtons[BATTLE_COMMAND_BUTTON_COUNT] = {
+    PADLup, PADLdown, PADLleft, PADLright, PADL1, PADR1,
 };
 
 /* 0x801EABD8 */
@@ -85,9 +86,13 @@ Callback g_BattleTurnAbilityStepHandlers[3] = {
  * ability the action's ability. 32 slots, one ability ID each; the repeated
  * Burn entry weights the pick. */
 /* D_801EAC58 */
-volatile u8 g_BattleRecallAbilities[32] = {
-    0x76, 0x76, 0x76, 0x76, 0x76, 0x76, 0x76, 0x76, 0x76, 0x76, 0x76, 0x76, 0x76, 0x76, 0x76, 0x76,
-    0x5B, 0x5B, 0x5E, 0x5E, 0x64, 0x61, 0x67, 0x5C, 0x5F, 0x65, 0x62, 0x46, 0x4B, 0x52, 0x54, 0x55,
+volatile u8 g_BattleRecallAbilities[BATTLE_RANDOM_ABILITY_COUNT] = {
+    ABILITY_BURN,     ABILITY_BURN,    ABILITY_BURN,      ABILITY_BURN, ABILITY_BURN,   ABILITY_BURN,
+    ABILITY_BURN,     ABILITY_BURN,    ABILITY_BURN,      ABILITY_BURN, ABILITY_BURN,   ABILITY_BURN,
+    ABILITY_BURN,     ABILITY_BURN,    ABILITY_BURN,      ABILITY_BURN, ABILITY_FLARE,  ABILITY_FLARE,
+    ABILITY_FROST,    ABILITY_FROST,   ABILITY_CYCLONE,   ABILITY_JOLT, ABILITY_SIMOON, ABILITY_FIREBLAST,
+    ABILITY_ICEBLAST, ABILITY_TYPHOON, ABILITY_LIGHTNING, ABILITY_HEAL, ABILITY_PURIFY, ABILITY_PROTECT,
+    ABILITY_SPEED,    ABILITY_MIGHT,
 };
 
 /* 0x801EAC78: the abilities `MagicShuffle` (37) and `Trump` (140) cast at
@@ -95,9 +100,13 @@ volatile u8 g_BattleRecallAbilities[32] = {
  * makes that ability the action's ability. 32 slots, one ability ID each; the
  * repeated Burn entry weights the pick. */
 /* D_801EAC78 */
-volatile u8 g_BattleMagicShuffleAbilities[32] = {
-    0x76, 0x76, 0x76, 0x76, 0x76, 0x76, 0x76, 0x76, 0x5B, 0x5B, 0x5E, 0x5E, 0x64, 0x61, 0x67, 0x5C,
-    0x5F, 0x65, 0x62, 0x66, 0x6A, 0x5D, 0x60, 0x46, 0x47, 0x4B, 0x52, 0x54, 0x55, 0x6B, 0x6C, 0x37,
+volatile u8 g_BattleMagicShuffleAbilities[BATTLE_RANDOM_ABILITY_COUNT] = {
+    ABILITY_BURN,       ABILITY_BURN,     ABILITY_BURN,    ABILITY_BURN,      ABILITY_BURN,     ABILITY_BURN,
+    ABILITY_BURN,       ABILITY_BURN,     ABILITY_FLARE,   ABILITY_FLARE,     ABILITY_FROST,    ABILITY_FROST,
+    ABILITY_CYCLONE,    ABILITY_JOLT,     ABILITY_SIMOON,  ABILITY_FIREBLAST, ABILITY_ICEBLAST, ABILITY_TYPHOON,
+    ABILITY_LIGHTNING,  ABILITY_QUAKE,    ABILITY_DEATH,   ABILITY_INFERNO,   ABILITY_BLIZZARD, ABILITY_HEAL,
+    ABILITY_REJUVENATE, ABILITY_PURIFY,   ABILITY_PROTECT, ABILITY_SPEED,     ABILITY_MIGHT,    ABILITY_SLEEP,
+    ABILITY_CONFUSE,    ABILITY_EBONFIRE,
 };
 
 /* 0x801EAC98 */
@@ -204,7 +213,8 @@ BattleFrameBevel g_BattleFrameBevels[BATTLE_BEVEL_COUNT / 2][2] = {
 /* clang-format on */
 
 /* 0x801EAE50 */
-u16 D_801EAE50[34] = {
+/* D_801EAE50 */
+u16 g_BattleWindowSizes[BATTLE_WINDOW_SIZE_WORDS] = {
     0x0069, 0x000C, 0x0014, 0x0006, 0x0069, 0x000E, 0x0118, 0x000F, 0x0118, 0x00B4, 0x0028, 0x000F,
     0x0048, 0x000F, 0x0000, 0x0000, 0x004C, 0x0011, 0x0038, 0x0006, 0x0068, 0x000F, 0x0141, 0x00F1,
     0x0069, 0x0003, 0x0015, 0x0006, 0x0060, 0x0016, 0x00BE, 0x0016, 0x011C, 0x0016,
@@ -230,13 +240,15 @@ u8 s_BattlePanelOffsets[14][2] = {
 };
 
 /* 0x801EAEB0 */
-volatile u32 D_801EAEB0[14] = {
+/* D_801EAEB0 */
+volatile u32 g_BattleCommandLabels[BATTLE_COMMAND_LABEL_COUNT * 2] = {
     0x006B7441, 0x00000000, 0x006C6241, 0x00000000, 0x00657355, 0x00000000, 0x00617845,
     0x00000000, 0x00666544, 0x00000000, 0x00676843, 0x00000000, 0x00637345, 0x00000000,
 };
 
 /* 0x801EAEE8 */
-BattlePanelFrame D_801EAEE8[7] = {
+/* D_801EAEE8 */
+BattlePanelFrame g_BattleCommandFrames[BATTLE_COMMAND_LABEL_COUNT] = {
     {108, 122, {0x97, 0x00, 0x76, 0x00}},
     {140, 62,  {0x9F, 0x00, 0x54, 0x00}},
     {140, 142, {0x9F, 0x00, 0x8B, 0x00}},
@@ -252,18 +264,20 @@ static u8 s_gap_801EAF20[12] = {
 };
 
 /* 0x801EAF2C */
-volatile u8 D_801EAF2C[16] = {
+/* D_801EAF2C */
+volatile u8 g_BattleCornerTileUVs[BATTLE_CORNER_TILE_UV_BYTES] = {
     0x34, 0xF4, 0x04, 0x04, 0x37, 0xF4, 0xFC, 0x04, 0x34, 0xF7, 0x04, 0xFC, 0x37, 0xF7, 0xFC, 0xFC,
 };
 
 /* 0x801EAF3C */
 /* D_801EAF3C */
-u16 g_BattleTurnPriorityMultipliers[6] = {
+u16 g_BattleTurnPriorityMultipliers[BATTLE_TURN_PRIORITY_TIER_COUNT] = {
     0x0064, 0x007D, 0x0096, 0x00C8, 0x00FA, 0x0000,
 };
 
 /* 0x801EAF48 */
-volatile s8 D_801EAF48[4][16] = {
+/* D_801EAF48 */
+volatile s8 g_BattleEnemyAgilityRolls[BATTLE_AGILITY_TIER_COUNT][BATTLE_AGILITY_ROLL_COUNT] = {
     {4,  2, 2, 2, 0, 0, 0, 0, 0, 0, -1, -1, -1, -2, -2, -4 },
     {6,  3, 3, 3, 0, 0, 0, 0, 0, 0, -2, -2, -2, -3, -3, -6 },
     {8,  4, 4, 4, 0, 0, 0, 0, 0, 0, -3, -3, -3, -4, -4, -8 },
@@ -283,17 +297,20 @@ u8 s_BattleDamageBandDivisors[12] = {
 };
 
 /* 0x801EAFA0 */
-s32 D_801EAFA0[8] = {
+/* D_801EAFA0 */
+s32 g_BattleDamageMultipliers[BATTLE_DAMAGE_MULTIPLIER_COUNT] = {
     218, 230, 243, 256, 269, 282, 294, 307,
 };
 
 /* 0x801EAFC0 */
-s16 D_801EAFC0[8] = {
+/* D_801EAFC0 */
+s16 g_BattleResistanceRates[BATTLE_RESISTANCE_RATE_COUNT] = {
     300, 200, 200, 150, 125, 100, 50, 0,
 };
 
 /* 0x801EAFD0 */
-u16 D_801EAFD0[18] = {
+/* D_801EAFD0 */
+u16 g_BattleEffectSEIds[BATTLE_EFFECT_SE_COUNT] = {
     0x0300, 0x0400, 0x0500, 0x0301, 0x0401, 0x0501, 0x0302, 0x0402, 0x0502,
     0x0303, 0x0403, 0x0503, 0x0304, 0x0404, 0x0504, 0x0305, 0x0405, 0x0505,
 };
@@ -331,7 +348,8 @@ u8 s_BattleActionNames[12][13] = {
 };
 
 /* 0x801EB09C */
-volatile u16 D_801EB09C[1][10] = {
+/* D_801EB09C */
+volatile u16 g_BattleEventMessageIds[BATTLE_EVENT_SCRIPT_COUNT][BATTLE_EVENT_MESSAGE_ID_COUNT] = {
     {0x0019, 0x001A, 0x001B, 0x001C, 0x001D, 0x001E, 0x001F, 0x0020, 0x0021, 0x0022},
 };
 
@@ -364,9 +382,9 @@ static u8 s_gap_801EB11C[4] = {0};
 /* 0x801EB120 */
 /* D_801EB120 */
 Callback g_BattlePartyModeHandlers[13] = {
-    Battle_PartyModeInit,         Battle_PartyDoNothing,          func_801DF3B8,         Battle_PartyRunIdle,
-    Battle_PartyRunCharacterStep, Battle_PartyRunTaskStep,        Battle_PartyRunHit,    Battle_PartyRunCast,
-    Battle_PartyRunAction,        Battle_PartyDoNothing_801E1B5C, Battle_PartyRunMode10, func_801E1C78,
+    Battle_PartyModeInit,         Battle_PartyDoNothing,          Battle_PartyStartStance, Battle_PartyRunIdle,
+    Battle_PartyRunCharacterStep, Battle_PartyRunTaskStep,        Battle_PartyRunHit,      Battle_PartyRunCast,
+    Battle_PartyRunAction,        Battle_PartyDoNothing_801E1B5C, Battle_PartyRunMode10,   Battle_PartyReact,
     Battle_PartyRunItem,
 };
 
@@ -409,8 +427,8 @@ Callback g_BattleTaskStepHandlers[2] = {
 /* 0x801EB1BC */
 /* D_801EB1BC */
 Callback g_BattlePartyHitStepHandlers[6] = {
-    func_801DFC20,         Battle_PartyRunDamage,   func_801DFC20,
-    Battle_PartyRunRecoil, Battle_PartyRunKnockout, Battle_PartyRunHPChange,
+    Battle_PartyEnterHitStep, Battle_PartyRunDamage,   Battle_PartyEnterHitStep,
+    Battle_PartyRunRecoil,    Battle_PartyRunKnockout, Battle_PartyRunHPChange,
 };
 
 /* 0x801EB1D4 */
@@ -477,7 +495,7 @@ Callback g_BattlePartyActionStepHandlers[5] = {
 /* 0x801EB26C */
 /* D_801EB26C */
 Callback g_BattlePartyMode10StepHandlers[2] = {
-    func_801E1BA8,
+    Battle_PartySpawnBattlerEffect,
     Battle_PartyEnterMode2,
 };
 
@@ -508,7 +526,8 @@ Callback g_BattleUpdateEnemiesHandlers[1] = {
 };
 
 /* 0x801EB298 */
-Callback D_801EB298[63] = {
+/* D_801EB298 */
+Callback g_BattleEnemyAIHandlers[BATTLE_ENEMY_AI_HANDLER_COUNT] = {
     0,
     func_800C1804,
     func_800C1AA8,
@@ -691,14 +710,14 @@ Callback g_BattleEnemyCastStepHandlers[3] = {
 Callback g_BattleEnemyActionStepHandlers[3] = {
     Battle_EnemyWaitAnimNextStep,
     Battle_EnemyPayCommandAP,
-    func_801E4ECC,
+    Battle_EnemyWaitAction,
 };
 
 /* 0x801EB478 */
 /* D_801EB478 */
 Callback g_BattleEnemyEscapeStepHandlers[3] = {
     Battle_EnemyStartEscape,
-    func_801E50C0,
+    Battle_EnemyRunEscape,
     Battle_EnemyEndEscape,
 };
 
@@ -723,7 +742,8 @@ static u8 s_gap_801EB4C4[0x14] = {0};
 BattleTurn* g_BattleActorTurn = 0;
 
 /* 0x801EB4DC */
-BattleEventSlot* D_801EB4DC = 0;
+/* D_801EB4DC */
+BattleEventSlot* g_BattleCurrentEvent = 0;
 
 /* 0x801EB4E0 */
 /* D_801EB4E0 */
@@ -736,29 +756,32 @@ EnemyBattler* g_BattleCurrentEnemy = 0;
 static u8     s_gap_801EB4EC[4]    = {0};
 
 /* D_801EB4F0 */
-BattleEventSlot g_BattleEventSlots[8] = {0};
+BattleEventSlot g_BattleEventSlots[BATTLE_EVENT_SLOT_COUNT] = {0};
 
 /* 0x801EB550 */
-BattleRank D_801EB550[22] = {0};
+/* D_801EB550 */
+BattleRank g_BattleTurnRanks[BATTLE_TURN_RANK_MAX] = {0};
 
 /* 0x801EB5A8 */
-u8 D_801EB5A8 = 0;
+/* D_801EB5A8 */
+u8 g_BattleEnemyMessageCount = 0;
 
 /* 0x801EB5AC */
 static u8 s_gap_801EB5AC[4] = {0};
 
 /* D_801EB5B0 */
-BattleMessageSlot g_BattleMessages[16] = {0};
+BattleMessageSlot g_BattleMessages[BATTLE_MESSAGE_QUEUE_COUNT] = {0};
 
 /* 0x801EB630 */
 /* D_801EB630 */
-EnemyBattler g_BattleEnemyBattlers[8] = {0};
+EnemyBattler g_BattleEnemyBattlers[BATTLE_ENEMY_SLOT_COUNT] = {0};
 
 /* 0x801EBEF0 */
 static u8 s_gap_801EBEF0[0x14] = {0};
 
 /* 0x801EBF04 */
-u8 D_801EBF04 = 0;
+/* D_801EBF04 */
+u8 g_BattleMessageReadIndex = 0;
 
 /* 0x801EBF08 */
 /* D_801EBF08 */
@@ -776,17 +799,18 @@ PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT] = {0};
 
 /* 0x801EC2E0 */
 /* D_801EC2E0 */
-BattleEffect* volatile g_BattleActiveEffect = NULL;
-u8        D_801EC2E4                        = 0;
+BattleEffect* volatile g_BattleActiveEffect          = NULL;
+u8        D_801EC2E4                                 = 0;
 /* D_801EC2E8 */
-Stats     g_BattleCalcStats[2]              = {0};
+Stats     g_BattleCalcStats[BATTLE_CALC_STATS_SLOTS] = {0};
 /* D_801EC328 */
-u8        g_BattleMessageWriteIndex         = 0;
-static u8 s_gap_801EC32C[4]                 = {0};
+u8        g_BattleMessageWriteIndex                  = 0;
+static u8 s_gap_801EC32C[4]                          = {0};
 
 /* 0x801EC330 */
 /* D_801EC330 */
-BattleEffect g_BattleEffects[48] = {0};
+BattleEffect g_BattleEffects[BATTLE_EFFECT_COUNT] = {0};
 
 /* 0x801ED9B0 */
-PanelOwner D_801ED9B0[8] = {0};
+/* D_801ED9B0 */
+PanelOwner g_BattleEnemyMessages[BATTLE_ENEMY_MESSAGE_MAX] = {0};

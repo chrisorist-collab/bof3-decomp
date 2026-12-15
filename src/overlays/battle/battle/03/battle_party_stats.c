@@ -109,7 +109,7 @@ MATCH void Battle_PlayEffectSE(u32 effect_index) {
     u16* sounds;
 
     effect_index &= BYTE_MASK;
-    base   = D_801EAFD0;
+    base   = g_BattleEffectSEIds;
     sounds = base + effect_index * 3;
 
     SND_SEPlay(sounds[g_Game.current->script_section.value]);

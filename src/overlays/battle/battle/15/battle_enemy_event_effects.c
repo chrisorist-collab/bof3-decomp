@@ -77,10 +77,10 @@ MATCH void Battle_ApplyEnemyEvent(EnemyBattler* work_arg, BattleEventPacket* eve
         work->skills[i] = event->unk_08[i];
     }
     Battle_RescaleStats(work->slot);
-    if (work->hp != 0 && event->panel_id != 0 && D_801EB5A8 < 8) {
-        D_801ED9B0[D_801EB5A8].owner_index = work->slot - 3;
-        D_801ED9B0[D_801EB5A8].panel_id    = event->panel_id;
-        D_801EB5A8++;
+    if (work->hp != 0 && event->panel_id != 0 && g_BattleEnemyMessageCount < 8) {
+        g_BattleEnemyMessages[g_BattleEnemyMessageCount].owner_index = work->slot - 3;
+        g_BattleEnemyMessages[g_BattleEnemyMessageCount].panel_id    = event->panel_id;
+        g_BattleEnemyMessageCount++;
     }
 }
 

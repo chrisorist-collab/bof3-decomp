@@ -13,9 +13,9 @@ MATCH void Battle_DrawSmallNumber(s32 x, u32 y, s32 clut_index, s32 text_value) 
 
     index = 0;
     if (value == 0xFFFFu) {
-        TEXT_FormatLiteral(g_UITextFormatBuffer, D_801D0C70);
+        TEXT_FormatLiteral(g_UITextFormatBuffer, g_BattleColonFormat);
     } else {
-        TEXT_Format(g_UITextFormatBuffer, D_801D0C74, value);
+        TEXT_Format(g_UITextFormatBuffer, g_BattleFormat4d, value);
     }
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
 
@@ -49,7 +49,7 @@ MATCH void Battle_DrawNumber(s16 x, s16 y, u8 palette, u16 value) {
     SPRT* prim;
 
     i = 0;
-    TEXT_Format(g_UITextFormatBuffer, D_801D0C78, value);
+    TEXT_Format(g_UITextFormatBuffer, g_BattleFormat3d, value);
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK);
     do {
         if (g_UITextFormatBuffer[i] != ' ') {
@@ -107,9 +107,9 @@ MATCH void Battle_DrawFadeTile(s16 x, s16 y, u8 size_index) {
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     setXY0(tile, x, y);
-    tile->w = D_801EAE50[size_index * 2];
+    tile->w = g_BattleWindowSizes[size_index * 2];
     DECOMP_WS_EXPAND_TILE(tile);
-    tile->h = D_801EAE52[size_index * 2];
+    tile->h = g_BattleWindowHeights[size_index * 2];
     setRGB0(tile, g_ScratchPad.cells.bytes[0], g_ScratchPad.cells.bytes[1], g_ScratchPad.cells.bytes[2]);
     PSX_SET_SEMI_TRANSPARENT(tile);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
@@ -149,7 +149,7 @@ MATCH void Battle_DrawWindowTile(s16 x, s16 y, u8 template_index, u8 shade) {
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     setXY0(tile, x, y);
-    setWH(tile, D_801EAE50[template_index * 2], D_801EAE52[template_index * 2]);
+    setWH(tile, g_BattleWindowSizes[template_index * 2], g_BattleWindowHeights[template_index * 2]);
     BATTLE_SET_WINDOW_COLOR(tile, LOB(g_SaveData.window_style) * 2 + shade);
     SetSemiTrans(tile, shade);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
@@ -164,10 +164,10 @@ MATCH void Battle_DrawTile(s16 x, s16 y, u8 template_index, u16 packed_color, u8
     tile = GFX_CURSOR(TILE);
     SetTile(tile);
     setXY0(tile, x, y);
-    tile->w = D_801EAE50[template_index * 2];
+    tile->w = g_BattleWindowSizes[template_index * 2];
     DECOMP_WS_EXPAND_TILE(tile);
     color  = packed_color;
-    height = D_801EAE52[template_index * 2];
+    height = g_BattleWindowHeights[template_index * 2];
     setRGB0(tile, (color >> 7) & 0xF8, (color >> 2) & 0xF8, PSX_COLOR_R(packed_color) * 8);
     tile->h = height;
     SetSemiTrans(tile, semi_trans);
@@ -257,13 +257,13 @@ MATCH static void Battle_DrawTileSprite(s32 origin_x, s32 origin_y, s32 tile_off
     palette_offset *= 4;
     setXY4(prim, start_x, start_y, x, start_y, start_x, y, x, y);
     v_delta = palette_index * 8;
-    setUV0(prim, D_801EAF2C[palette_offset], (D_801EAF2D[palette_offset] - v_delta));
-    prim->u1 = (D_801EAF2C[palette_offset] + D_801EAF2E[palette_offset]);
-    prim->v1 = (D_801EAF2D[palette_offset] - v_delta);
-    prim->u2 = D_801EAF2C[palette_offset];
-    prim->v2 = (D_801EAF2F[palette_offset] + (D_801EAF2D[palette_offset] - v_delta));
-    prim->u3 = (D_801EAF2C[palette_offset] + D_801EAF2E[palette_offset]);
-    prim->v3 = (D_801EAF2F[palette_offset] + (D_801EAF2D[palette_offset] - v_delta));
+    setUV0(prim, g_BattleCornerTileUVs[palette_offset], (g_BattleCornerTileVs[palette_offset] - v_delta));
+    prim->u1 = (g_BattleCornerTileUVs[palette_offset] + g_BattleCornerTileDUs[palette_offset]);
+    prim->v1 = (g_BattleCornerTileVs[palette_offset] - v_delta);
+    prim->u2 = g_BattleCornerTileUVs[palette_offset];
+    prim->v2 = (g_BattleCornerTileDVs[palette_offset] + (g_BattleCornerTileVs[palette_offset] - v_delta));
+    prim->u3 = (g_BattleCornerTileUVs[palette_offset] + g_BattleCornerTileDUs[palette_offset]);
+    prim->v3 = (g_BattleCornerTileDVs[palette_offset] + (g_BattleCornerTileVs[palette_offset] - v_delta));
     SetSemiTrans(prim, palette_index);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
 }
@@ -329,7 +329,8 @@ MATCH void Battle_DrawPanelLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 
-MATCH u8 func_801DA69C(u32 enemy_index) {
+/* func_801DA69C */
+MATCH u8 Battle_IsFirstEnemyName(u32 enemy_index) {
     s8 owner_index;
     s8 scan_index;
     u8 slot_type;

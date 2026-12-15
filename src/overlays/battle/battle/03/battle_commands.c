@@ -132,15 +132,15 @@ MATCH void Battle_ReadCommandMenu(void) {
         g_UIPanelTasks[1].state = 2;
         g_UIPanelTasks[3].state = 2;
         Battle_DrawPanels(g_UIPanelTasks[2].pos.vx, g_UIPanelTasks[2].pos.vy);
-        func_801D8450((u32)g_Battle.panel_slot);
+        Battle_DrawCommandLabel((u32)g_Battle.panel_slot);
         Battle_DrawPartyPanel((s32)g_UIPanelTasks[1].pos.vx, (s32)g_UIPanelTasks[1].pos.vy);
         g_Battle.phase.step += 1;
         return;
     }
     if (g_PadStates[0].held & (INPUT_DIRECTIONAL | PADL1 | PADR1)) {
         for (i = 5; i >= 0; i--) {
-            if (g_PadStates[0].held & D_801EABCC[i]) {
-                if (g_PadStates[0].pressed & D_801EABCC[i]) {
+            if (g_PadStates[0].held & g_BattleCommandButtons[i]) {
+                if (g_PadStates[0].pressed & g_BattleCommandButtons[i]) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
                     if (g_Battle.cursor.panel_entry == i + 1) {
                         if (g_Battle.selection != 0) {
@@ -186,7 +186,7 @@ MATCH void Battle_ShrinkCommandPanel(void) {
     } else {
         g_Battle.phase.sub_step += 1;
     }
-    func_801D8450(g_Battle.panel_slot);
+    Battle_DrawCommandLabel(g_Battle.panel_slot);
     Battle_DrawPartyPanel(g_UIPanelTasks[1].pos.vx, g_UIPanelTasks[1].pos.vy);
     Battle_DrawPanels(g_UIPanelTasks[2].pos.vx, g_UIPanelTasks[2].pos.vy);
 }
@@ -209,7 +209,7 @@ MATCH void Battle_DrawEntrances(void) {
     Battle_DrawPartyPanel(g_UIPanelTasks[1].pos.vx, g_UIPanelTasks[1].pos.vy);
     Battle_DrawDimOverlay();
     for (panel_index = 0; panel_index < 7; panel_index++) {
-        func_801D8450(panel_index);
+        Battle_DrawCommandLabel(panel_index);
         UI_IconDrawCell(panel_index, s_BattlePanelOffsets[panel_index][0] + 0x88,
                         s_BattlePanelOffsets[panel_index][1] + 0x58, BATTLE_PANEL_SIZE, BATTLE_PANEL_SIZE,
                         GFX_COLOR_NEUTRAL);

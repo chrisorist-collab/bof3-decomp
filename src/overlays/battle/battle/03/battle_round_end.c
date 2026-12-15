@@ -5,7 +5,7 @@
 static void Battle_TickCountdowns(void);
 static u8   Battle_GetActionLock(u8 battler_index);
 static u8   Battle_EndRound(void);
-static u8   func_801D54F8(void);
+static u8   Battle_HatchEggMembers(void);
 static u8   Battle_RecoverPartySleep(void);
 static u8   Battle_RecoverEnemySleep(void);
 static u8   Battle_RecoverPartyConfusion(void);
@@ -19,7 +19,8 @@ static void Battle_UpdateRoundEnd(void);
 /* Overlay head .data, 0x801D0C00..0x801D0C2C: the mode-handler table and
  * the entrance table the battle state machine copies to its stack. */
 
-u32 D_801D0C00 = 16;
+/* D_801D0C00 */
+u32 g_BattleOverlayHeader = 16;
 
 /* 0x801D0C04 */
 /* D_801D0C04 */
@@ -134,15 +135,16 @@ MATCH void Battle_TurnEnemyMessages(void) {
     u8 i;
 
     if (D_801EC2E4 == 0) {
-        if (D_801EB5A8 != 0) {
+        if (g_BattleEnemyMessageCount != 0) {
             for (i = 0; i < 32; i++) {
                 g_TextVariables[0][i] = 0;
             }
             for (i = 0; i < ENEMY_NAME_LENGTH; i++) {
-                g_TextVariables[0][i] = g_BattleEnemyBattlers[D_801ED9B0[D_801EB5A8 - 1].owner_index].name[i];
+                g_TextVariables[0][i] =
+                    g_BattleEnemyBattlers[g_BattleEnemyMessages[g_BattleEnemyMessageCount - 1].owner_index].name[i];
             }
-            Battle_AddMessage(1, 0, UI_MessageGetText(D_801ED9B0[D_801EB5A8 - 1].panel_id));
-            D_801EB5A8 -= 1;
+            Battle_AddMessage(1, 0, UI_MessageGetText(g_BattleEnemyMessages[g_BattleEnemyMessageCount - 1].panel_id));
+            g_BattleEnemyMessageCount -= 1;
         } else {
             g_Battle.phase.step     = 4;
             g_Battle.phase.sub_step = 0;
@@ -359,7 +361,7 @@ MATCH static void Battle_TickCountdowns(void) {
                     local_table[index].charge_counter = count;
                 }
             }
-            if (HAS_STATUS(g_Game.members[index], 0x800u)) {
+            if (HAS_STATUS(g_Game.members[index], STATUS_EGG)) {
                 u8 loaded = g_Game.members[index].status_counter;
                 u8 count  = loaded;
                 if (count < 6u) {
@@ -450,7 +452,7 @@ MATCH void Battle_RoundEndStatuses(void) {
             u8* counter = &g_Battle.phase.sub_step;
 
             *counter += 1;
-            if (func_801D54F8() != 0) {
+            if (Battle_HatchEggMembers() != 0) {
                 return;
             }
         }
@@ -604,7 +606,8 @@ MATCH static u8 Battle_EndRound(void) {
     return false;
 }
 
-MATCH static u8 func_801D54F8(void) {
+/* func_801D54F8 */
+MATCH static u8 Battle_HatchEggMembers(void) {
     u8 index;
     u8 count;
     u8 last_index;
@@ -612,7 +615,7 @@ MATCH static u8 func_801D54F8(void) {
     count      = 0u;
     last_index = 0u;
     for (index = 0u; index < BATTLE_PARTY_CHARACTERS_COUNT; index++) {
-        if ((Battle_GetActionLock(index) == 0u) && (HAS_STATUS(g_Game.members[index], 0x800u)) &&
+        if ((Battle_GetActionLock(index) == 0u) && (HAS_STATUS(g_Game.members[index], STATUS_EGG)) &&
             (g_Game.members[index].status_counter == 5u)) {
             last_index = index;
             count += 1u;
