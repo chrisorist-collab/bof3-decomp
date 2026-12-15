@@ -3,7 +3,8 @@
 
 /* area078's code in link order: one translation unit for the whole .text run. */
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_AnswerContestBracket(void) {
     s32 bit;
 
     MESSAGE_REQUEST_CLEAR();
@@ -35,7 +36,7 @@ MATCH static void Area_AnswerSetChoiceResult(void) {
 }
 
 /* func_801F2CB8 */
-MATCH static void func_801F2CB8(void) {
+MATCH static void Area_AnswerContestChoiceAlt(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(0x2B, 0x2C);
 }
 
@@ -49,7 +50,8 @@ MATCH static void Area_AnswerSetChoiceResult_801F2D38(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(0xA, 2);
 }
 
-MATCH void func_801F2D78(void) {
+/* func_801F2D78 */
+MATCH void Area_AnswerContestEnter(void) {
     s8 choice;
 
     choice                   = g_UIMessageChoice;
@@ -466,14 +468,14 @@ u8* g_AreaSetupLists[19] = {g_AreaSetupChain0,  g_AreaSetupChain1,  g_AreaSetupC
                             g_AreaSetupChain12, g_AreaSetupChain13, g_AreaSetupChain14, g_AreaSetupChain15,
                             g_AreaSetupChain16, g_AreaSetupChain17, g_AreaSetupChain18};
 
-Callback g_AreaSteps[9] = {func_801F2C04,
+Callback g_AreaSteps[9] = {Area_AnswerContestBracket,
                            Area_DoNothing,
                            Area_DoNothing_801F2C70,
                            Area_AnswerSetChoiceResult,
-                           func_801F2CB8,
+                           Area_AnswerContestChoiceAlt,
                            Area_AnswerSetChoiceResult_801F2CF8,
                            Area_AnswerSetChoiceResult_801F2D38,
-                           func_801F2D78,
+                           Area_AnswerContestEnter,
                            Area_ActorSpawn};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,

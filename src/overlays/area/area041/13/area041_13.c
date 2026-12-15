@@ -368,7 +368,8 @@ MATCH void Area_AnswerSetupParty_801F3AA0(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/UI_MessageClearRequest.inc.c"
 
-MATCH void func_801F3B48(void) {
+/* func_801F3B48 */
+MATCH void Area_AnswerGiveCheese(void) {
     s32 choice;
 
     choice                   = g_UIMessageChoice;
@@ -465,7 +466,8 @@ MATCH void Area_TintRise(void) {
     g_Game.current->u.field.slide_counter -= 2;
 }
 
-MATCH void func_801F3F68(void) {
+/* func_801F3F68 */
+MATCH void Area_TintSlide(void) {
     Actor* actor;
     s32    speed;
 

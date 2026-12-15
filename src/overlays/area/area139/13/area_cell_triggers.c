@@ -50,8 +50,8 @@ u8 D_801F4440[4] = {10, 11, 12, 13};
 u8 D_801F4444[4] = {62, 63, 64, 65};
 
 /* D_801F4448 */
-Callback g_AreaStepHandlers[5] = {func_801F3AD0, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenOffBottom,
-                                  Area_ActorAdvanceWhenPartyAway, Area_SlideScreenUp};
+Callback g_AreaStepHandlers[5] = {Area_FactoryOutsideDoorStart, Area_ActorAdvanceWhenPartyNear,
+                                  Area_SlideScreenOffBottom, Area_ActorAdvanceWhenPartyAway, Area_SlideScreenUp};
 
 u8 D_801F445C[12] = {128, 255, 128, 255, 50, 1, 50, 1, 88, 11, 63, 64};
 

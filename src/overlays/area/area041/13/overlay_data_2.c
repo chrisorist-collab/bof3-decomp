@@ -273,7 +273,7 @@ u8* D_801F5594[25] = {
 Callback D_801F55F8[15] ALIGNED(4) = {(Callback)Area_AnswerSetupParty,
                                       (Callback)Area_AnswerSetupParty_801F3AA0,
                                       (Callback)UI_MessageClearRequest,
-                                      (Callback)func_801F3B48,
+                                      (Callback)Area_AnswerGiveCheese,
                                       (Callback)Area_AnswerTradeItems,
                                       (Callback)Area_AnswerMasterSubStep3,
                                       (Callback)Area_AnswerMasterSubStep5,

@@ -11,7 +11,7 @@
 
 /* The overlay payload: one three-byte colour row per actor row (red at
  * D_801F442C, green at D_801F442D, blue at D_801F442E), and behind it the
- * entry-cell payload func_801F3AD0 steps by, with the cell bytes at 0x38 and
+ * entry-cell payload Area_FactoryOutsideDoorStart steps by, with the cell bytes at 0x38 and
  * 0x39 and the z and screen-x words at 0x30 and 0x34. */
 extern u8       D_801F442C[];
 extern u8       D_801F442D[];
@@ -35,7 +35,8 @@ void Area_LineEffectStart(void);
 void Area_LineEffectAlongZ(void);
 void Area_LineEffectAlongX(void);
 void Area_LineEffectWatch(void);
-void func_801F3AD0(void);
+/* func_801F3AD0 */
+void Area_FactoryOutsideDoorStart(void);
 void Area_ActorAdvanceWhenPartyNear(void);
 void Area_SlideScreenOffBottom(void);
 void Area_ActorAdvanceWhenPartyAway(void);

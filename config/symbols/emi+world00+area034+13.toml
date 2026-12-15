@@ -1,4 +1,6 @@
 ["emi/world00/area034/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_AnswerMineCartChoice = { addr = 0x801F2C04, type = "func", source = "Selects Dauna Mine Bais event choice 5 or 4, sets flag 30, and triggers SCENARIO_ADULT_DAUNA step 2 if flag 3 is clear." }
 Area_SkipScriptUnlessRyu = { addr = 0x801F2CDC, type = "func", source = "skips script bytes unless CHAR_ID_RYU_ADULT leads" }
+Area_MineSpawnEffectActor = { addr = 0x801F2D1C, type = "func", source = "Spawns a type 0x51 mode 6 effect actor at (54, 66) in Dauna Mine Bais." }
 Area_PressSwitch = { addr = 0x801F2DC4, type = "func", source = "sets a switch flag; sets the completion flag when the four are set" }

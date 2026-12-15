@@ -428,7 +428,8 @@ MATCH static void Area_LightColumnDrawGlow(s32 mode) {
     Area_CellAddPrim(cell_x, cell_y, 1, sizeof(DR_MODE));
 }
 
-MATCH void func_801F4790(void) {
+/* func_801F4790 */
+MATCH void Area_TowerAnswerConsole(void) {
     MESSAGE_REQUEST_CLEAR();
     if (!(g_UIMessageChoice & 0x1)) {
         g_ScriptVars[0] = 0xB;
@@ -503,7 +504,8 @@ MATCH void Area_LightCountReset(void) {
     *flags     = current | 0x1;
 }
 
-MATCH void func_801F4B60(void) {
+/* func_801F4B60 */
+MATCH void Area_TowerRunLightEvent(void) {
     u8* selector;
     u32 cue;
 

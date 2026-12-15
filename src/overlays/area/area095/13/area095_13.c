@@ -52,14 +52,16 @@ MATCH void Area_SweepDepthStep(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_FloorTiles.inc.c"
 
-MATCH void func_801F30E8(void) {
+/* func_801F30E8 */
+MATCH void Area_RewindCursorForSpawnedActor(void) {
     AREA_REWIND_CURSOR_FOR_SPAWNED_ACTOR_BODY();
 }
 
 /* Spawns the area's object on the first free spawned-actor row and sets the
  * event flag for the region it stands in. */
-MATCH void func_801F31F8(void) {
-    /* kept: area096 func_801F3188 has the same body over the same engine globals; the spawn step is per area. */
+/* func_801F31F8 */
+MATCH void Area_MountGlausSpawnBoulder(void) {
+    /* kept: area096 Area_MountGlausSpawnBoulder has the same body over the same engine globals; the spawn step is per area. */
     u8 index;
 
     index = Actor_FindFreeSpawned();
@@ -90,7 +92,8 @@ MATCH void func_801F31F8(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_StepToGround.inc.c"
 
-MATCH void func_801F336C(void) {
+/* func_801F336C */
+MATCH void Area_StepToGround(void) {
     Actor* work;
     s32    steps;
     s32    x;

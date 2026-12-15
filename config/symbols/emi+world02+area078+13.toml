@@ -1,8 +1,11 @@
 ["emi/world02/area078/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_AnswerContestBracket = { addr = 0x801F2C04, type = "func", source = "Sets Contest Outer scene flag 0x16 or 0x17 and g_ScriptVars[0] = 0x1E from the message choice." }
 Area_DoNothing = { addr = 0x801F2C68, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_DoNothing_801F2C70 = { addr = 0x801F2C70, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerSetChoiceResult = { addr = 0x801F2C78, type = "func", source = "AREA_SET_MESSAGE_CHOICE_RESULT macro" }
+Area_AnswerContestChoiceAlt = { addr = 0x801F2CB8, type = "func", source = "AREA_SET_MESSAGE_CHOICE_RESULT macro" }
 Area_AnswerSetChoiceResult_801F2CF8 = { addr = 0x801F2CF8, type = "func", source = "AREA_SET_MESSAGE_CHOICE_RESULT macro" }
 Area_AnswerSetChoiceResult_801F2D38 = { addr = 0x801F2D38, type = "func", source = "AREA_SET_MESSAGE_CHOICE_RESULT macro" }
+Area_AnswerContestEnter = { addr = 0x801F2D78, type = "func", source = "Selects Contest Outer entry message from D_801F4184 and starts scenario step 14 on choice 0." }
 Area_ActorSpawn = { addr = 0x801F2E1C, type = "func", source = "Claims a free g_SpawnedActors entry, sets header.flags to 1 and type to 0x44; does nothing when no slot is free." }

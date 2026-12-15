@@ -98,11 +98,13 @@ void Area_MainHallCondLiftPlace(void);
 void Area_MainHallCondLiftWait(void);
 void Area_Update(void);
 void Area_AnswerTestKeyCard(void);
-void func_801F4764(void);
+/* func_801F4764 */
+void Area_MainHallAnswerInnOrPick(void);
 void UI_MessageClearRequest(void);
 void Area_AnswerTestKeyCard_801F4848(void);
 void Area_AnswerTestKeyCard_801F48B4(void);
-void func_801F4920(void);
+/* func_801F4920 */
+void Area_MainHallAnswerStartEvent3B(void);
 void Area_StartEvent3BStepA(void);
 void Area_AnswerNavigatorExplain(void);
 

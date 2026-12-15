@@ -75,7 +75,8 @@ void Area_LightColumnLightUp(void);
 void Area_LightColumnLit(void);
 void Area_LightColumnDimOut(void);
 void Area_LightColumnFlicker(void);
-void func_801F4790(void);
+/* func_801F4790 */
+void Area_TowerAnswerConsole(void);
 void Area_ToggleLightFlag(void);
 void Area_LightCountBump(void);
 void Area_StartMoveDown(void);

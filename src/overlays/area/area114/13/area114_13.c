@@ -2,7 +2,7 @@
 #include "area114_13.h"
 #include "hooks/mods.h"
 
-static s32 func_801F2E48(void);
+static s32 Area_GrantFishermanRankReward(void);
 
 /* func_801F2C68 */
 MATCH static s32 Area_StartGeneFoundEvent(void) {
@@ -13,7 +13,8 @@ MATCH static s32 Area_StartGeneFoundEvent(void) {
     return 0;
 }
 
-MATCH s32 func_801F2CA8(Actor* work) {
+/* func_801F2CA8 */
+MATCH s32 Area_StartFishermanRankEvent(Actor* work) {
     Game_SetScriptActive();
     g_SceneEventState.mode = 62;
     g_SceneEventState.step = 0;
@@ -22,10 +23,11 @@ MATCH s32 func_801F2CA8(Actor* work) {
 }
 
 /* FAKE: the scene event reads stay on the symbol cells; as record members they moved the schedule. */
-MATCH void func_801F2CF0(void) {
+/* func_801F2CF0 */
+MATCH void Area_RunFishermanRankEvent(void) {
     switch (g_SceneEventStep) {
         case 0:
-            g_SceneEventStep = func_801F2E48();
+            g_SceneEventStep = Area_GrantFishermanRankReward();
             break;
         case 1:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
@@ -63,7 +65,8 @@ MATCH void func_801F2CF0(void) {
     }
 }
 
-MATCH static s32 func_801F2E48(void) {
+/* func_801F2E48 */
+MATCH static s32 Area_GrantFishermanRankReward(void) {
     s32 message;
     s32 result;
 

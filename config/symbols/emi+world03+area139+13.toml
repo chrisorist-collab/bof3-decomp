@@ -7,8 +7,11 @@ Area_LineEffectAlongX = { addr = 0x801F2E68, type = "func", source = "sets up th
 Area_LineEffectWatch = { addr = 0x801F2FF0, type = "func", source = "plays the sound and resets the mode by cell type and flags 92 and 93" }
 Area_LineEffectPushParty = { addr = 0x801F308C, type = "func", source = "moves the party cells along the line selected by the mode" }
 Area_LineEffectDrawSegment = { addr = 0x801F3288, type = "func", source = "draws a line segment between two points" }
+Area_LineEffectDrawEndFan = { addr = 0x801F3504, type = "func", source = "Draws an 8-slice semi-transparent POLY_G3 glow fan in the task color row." }
 Area_LineEffectDrawRibbon = { addr = 0x801F36DC, type = "func", source = "draws a semi-transparent ribbon between two fans" }
+Area_LineEffectNoOp = { addr = 0x801F3A7C, type = "func", source = "Empty stub called between line effect segment setup passes." }
 Area_RunStep = { addr = 0x801F3A8C, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_FactoryOutsideDoorStart = { addr = 0x801F3AD0, type = "func", source = "Places the Factory Outside sliding door actor from the entry cell payload and advances step." }
 Area_ActorAdvanceWhenPartyNear = { addr = 0x801F3C68, type = "func", source = "Runs Area_Update after Area_WorldMapAdvanceWhenPartyNear, which adds 1 to header.step (byte 0x02) and plays SE EMI_SE_ID(2, 0) when g_GameRequest is 0, once the party is within half a cell of the work cell along one axis and within a cell of it along the other (axes by direction)." }
 Area_SlideScreenOffBottom = { addr = 0x801F3DA8, type = "func", source = "Subtracts 0x20 from the actor screen_y and adds 1 to header.step (byte 0x02) once it is below -0xFF; then runs Area_Update." }
 Area_ActorAdvanceWhenPartyAway = { addr = 0x801F3E04, type = "func", source = "Adds 1 to header.step (byte 0x02) when the party position (D_80145EC4, D_80145EC8) is more than two cells from the work cell along one axis, or from both of its halves along the other (axes by direction); then runs Area_Update." }

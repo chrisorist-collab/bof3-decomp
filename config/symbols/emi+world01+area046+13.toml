@@ -1,4 +1,6 @@
 ["emi/world01/area046/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_RunCheckpointEvent = { addr = 0x801F2C04, type = "func", source = "Rhapala Checkpoint guard scene event 0xB waiting on g_ScriptVars[1] before releasing control." }
+Area_CheckpointCheckPassport = { addr = 0x801F2CE4, type = "func", source = "Triggers checkpoint guard event 0xB when crossing the gate without VITAL_ITEM_PASSPORT." }
 Area_StartScrollRoute0 = { addr = 0x801F2D88, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_PressSwitch = { addr = 0x801F2DA8, type = "func", source = "sets a switch flag; sets the completion flag when the four are set" }

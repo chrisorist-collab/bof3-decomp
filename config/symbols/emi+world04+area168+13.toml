@@ -1,6 +1,6 @@
 ["emi/world04/area168/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
-jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x34, source = "The switch table of func_801F4A0C: 13 jump targets of its jr dispatch." }
+jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x34, source = "The switch table of Area_MainHallRunEvent3B: 13 jump targets of its jr dispatch." }
 Area_MainHallBeamBlock = { addr = 0x801F2C7C, type = "func", source = "Sets the six beam cells to the blocking code; port routine at the same address as evidence" }
 Area_MainHallBeamDraw = { addr = 0x801F2CE0, type = "func", source = "Draws the three beam lines each frame; port routine as evidence" }
 Area_MainHallBeamUnblock = { addr = 0x801F2DB4, type = "func", source = "Clears the six beam cells and ends the effect; port routine as evidence" }
@@ -24,11 +24,14 @@ Area_MainHallCondLiftUpdate = { addr = 0x801F44B0, type = "func", source = "Disp
 Area_MainHallCondLiftPlace = { addr = 0x801F44F4, type = "func", source = "Places the lift like Area_MainHallCellLiftPlace; port routine as evidence" }
 Area_MainHallCondLiftWait = { addr = 0x801F4634, type = "func", source = "Waits for a scene mode bit, then changes the cells; port routine as evidence" }
 Area_AnswerTestKeyCard = { addr = 0x801F46F8, type = "func", source = "AREA168_TEST_KEY_CARD" }
+Area_MainHallAnswerInnOrPick = { addr = 0x801F4764, type = "func", source = "Handles Main Hall inn or choice pair dispatch via D_801F4F94/D_801F4F95." }
 UI_MessageClearRequest = { addr = 0x801F4808, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_SELECTION." }
 Area_AnswerTestKeyCard_801F4848 = { addr = 0x801F4848, type = "func", source = "AREA168_TEST_KEY_CARD" }
 Area_AnswerTestKeyCard_801F48B4 = { addr = 0x801F48B4, type = "func", source = "VITAL_ITEM_CARD_KEY_B check" }
+Area_MainHallAnswerStartEvent3B = { addr = 0x801F4920, type = "func", source = "Sets flag 143 and starts scene event 0x3B step 0 on choice 0." }
 Area_StartEvent3BStepA = { addr = 0x801F4980, type = "func", source = "Clears the message request, then starts scene event 0x3B at step 0xA once the menu selection is idle." }
 Area_AnswerNavigatorExplain = { addr = 0x801F49D4, type = "func", source = "Answer callback: picks MSG_AREA168_NAVIGATOR_EXPLAIN or MSG_AREA168_NAVIGATOR_ALREADY_HAVE by the choice." }
+Area_MainHallRunEvent3B = { addr = 0x801F4A0C, type = "func", source = "Main Hall scene event 0x3B: warps to AREA_ID_MYRIA_STATION_WORKERS or scrolls route 0 and sets flag 145." }
 D_801F4B2D = { addr = 0x801F4B2D, type = "u8", alias = true, source = "D_801F4B2C+0x1" }
 D_801F4B2E = { addr = 0x801F4B2E, type = "u8", alias = true, source = "D_801F4B2C+0x2" }
 g_AreaLoad = { addr = 0x801F4F50, type = "AreaLoad", size = 0x44, source = "Area program header." }

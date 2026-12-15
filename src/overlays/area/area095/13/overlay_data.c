@@ -148,9 +148,9 @@ AreaDefRow g_AreaDefRows[1] = {
 };
 
 Callback g_AreaAreaScripts[8] = {
-    func_801F30E8,
-    func_801F31F8,
-    func_801F336C,
+    Area_RewindCursorForSpawnedActor,
+    Area_MountGlausSpawnBoulder,
+    Area_StepToGround,
     (Callback)Area_StartDirectionalScript,
     Area_TurnAtCell,
     Area_ToggleCellCode,

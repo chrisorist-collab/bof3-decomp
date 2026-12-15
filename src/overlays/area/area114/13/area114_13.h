@@ -6,6 +6,7 @@
 
 #include "overlays/area/worlds/world03.h"
 
-s32 func_801F2CA8(Actor* work);
+/* func_801F2CA8 */
+s32 Area_StartFishermanRankEvent(Actor* work);
 
 #endif

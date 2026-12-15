@@ -6,6 +6,9 @@ Area_FloorTilesWait = { addr = 0x801F2D04, type = "func", source = "waits for fl
 Area_FloorTilesCountdown = { addr = 0x801F2D84, type = "func", source = "draws the tiles and counts the timer down" }
 Area_SweepDepthStep = { addr = 0x801F2E50, type = "func", source = "AREA_DEPTH_SWEEP_STEP macro" }
 Area_FloorTilesDraw = { addr = 0x801F2ECC, type = "func", source = "draws the floor tiles at a depth and height" }
+Area_RewindCursorForSpawnedActor = { addr = 0x801F3078, type = "func", source = "Rewinds the actor script cursor while waiting for a free spawned-actor slot." }
+Area_MountGlausSpawnBoulder = { addr = 0x801F3188, type = "func", source = "Spawns the Mount Glaus boulder actor (type 0x37) and sets the matching scene event flag 0x20..0x22." }
+Area_StepToGround = { addr = 0x801F32FC, type = "func", source = "Steps the actor down to the sampled ground height over its movement frames." }
 Area_StartDirectionalScript = { addr = 0x801F33E0, type = "func", source = "Starts the directional script of the actor: selects script direction | 8 from direction & 7, sets ACTOR_OPT_ROUTE_LOCKED, then turns the actor to direction 3 when it faced 7, otherwise to 7." }
 Area_TurnAtCell = { addr = 0x801F34AC, type = "func", source = "turns the actor at the marked cell" }
 Area_ToggleCellCode = { addr = 0x801F3534, type = "func", source = "flips one cell code between 0 and 0x10" }

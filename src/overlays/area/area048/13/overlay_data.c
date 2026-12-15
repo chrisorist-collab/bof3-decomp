@@ -332,9 +332,9 @@ AreaDefRow g_AreaDefRows[3] = {
 u8       D_801F6374[36] ALIGNED(4) = {0x00, 0x00, 0x40, 0x00, 0xBF, 0xFF, 0xC0, 0xFF, 0xE0, 0xFF, 0xBF, 0xFF,
                                       0x40, 0x00, 0xE0, 0xFF, 0xBF, 0xFF, 0x50, 0x00, 0x20, 0x00, 0x50, 0xFF,
                                       0xB0, 0xFF, 0x20, 0x00, 0x50, 0xFF, 0x00, 0x00, 0x50, 0x00, 0x50, 0xFF};
-Callback D_801F6398[7] ALIGNED(4)  = {(Callback)func_801F4790,       (Callback)Area_ToggleLightFlag,
-                                      (Callback)Area_LightCountBump, (Callback)Area_StartMoveDown,
-                                      (Callback)Area_StartMoveUp,    (Callback)Area_PoseByLightCount,
+Callback D_801F6398[7] ALIGNED(4)  = {(Callback)Area_TowerAnswerConsole, (Callback)Area_ToggleLightFlag,
+                                      (Callback)Area_LightCountBump,     (Callback)Area_StartMoveDown,
+                                      (Callback)Area_StartMoveUp,        (Callback)Area_PoseByLightCount,
                                       (Callback)Area_LightCountReset};
 /* D_801F63B4 */
 AreaLoad g_AreaLoad                = {

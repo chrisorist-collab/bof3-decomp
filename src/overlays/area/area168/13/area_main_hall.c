@@ -207,7 +207,8 @@ MATCH void Area_AnswerTestKeyCard(void) {
     AREA168_TEST_KEY_CARD();
 }
 
-MATCH void func_801F4764(void) {
+/* func_801F4764 */
+MATCH void Area_MainHallAnswerInnOrPick(void) {
     AREA_ANSWER_INN_OR_PICK_PAIR(D_801F4F94, D_801F4F95);
 }
 
@@ -239,7 +240,8 @@ MATCH void Area_AnswerTestKeyCard_801F48B4(void) {
 }
 
 /* Draft matches; adjacent scene globals need a shared type. */
-MATCH void func_801F4920(void) {
+/* func_801F4920 */
+MATCH void Area_MainHallAnswerStartEvent3B(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
         SYS_SetFlag(g_SaveData.scene_event_flags, 143U);
@@ -266,7 +268,8 @@ MATCH void Area_AnswerNavigatorExplain(void) {
     }
 }
 
-MATCH void func_801F4A0C(void) {
+/* func_801F4A0C */
+MATCH void Area_MainHallRunEvent3B(void) {
     switch (g_SaveData.scene_event.step) {
         case 0:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {

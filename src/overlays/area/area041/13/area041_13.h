@@ -51,12 +51,14 @@ void Area_ToppleWaitPush(void);
 void Area_TintDown(void);
 void Area_TintRise(void);
 void Area_TintStart(void);
-void func_801F3F68(void);
+/* func_801F3F68 */
+void Area_TintSlide(void);
 
 void Area_AnswerSetupParty(void);
 void Area_AnswerSetupParty_801F3AA0(void);
 void UI_MessageClearRequest(void);
-void func_801F3B48(void);
+/* func_801F3B48 */
+void Area_AnswerGiveCheese(void);
 void Area_AnswerTradeItems(void);
 void Area_AnswerMasterSubStep3(void);
 void Area_AnswerMasterSubStep5(void);

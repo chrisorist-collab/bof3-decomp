@@ -1,7 +1,8 @@
 /* area034: one source file; the bytes show no boundary inside this image. */
 #include "area034_13.h"
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_AnswerMineCartChoice(void) {
     u8* step;
 
     MESSAGE_REQUEST_CLEAR();
@@ -36,7 +37,8 @@ MATCH static void Area_SkipScriptUnlessRyu(void) {
     }
 }
 
-MATCH static void func_801F2D1C(void) {
+/* func_801F2D1C */
+MATCH static void Area_MineSpawnEffectActor(void) {
     SpawnedActor* slot;
     u8            index;
 
@@ -327,7 +329,7 @@ AreaDefRow g_AreaDefRows[2] = {
 u8 g_AreaRoutePoints[36] = {192, 255, 64,  0, 0, 0, 64, 0, 64, 0, 0, 0, 0,   0,   0, 0, 192, 253,
                             0,   0,   128, 0, 0, 0, 96, 0, 0,  0, 0, 0, 160, 255, 0, 0, 0,   0};
 
-Callback g_AreaSteps[3] = {func_801F2C04, Area_SkipScriptUnlessRyu, func_801F2D1C};
+Callback g_AreaSteps[3] = {Area_AnswerMineCartChoice, Area_SkipScriptUnlessRyu, Area_MineSpawnEffectActor};
 
 u8 g_AreaSetupChain0[12] = {208, 0, 0, 7, 208, 8, 128, 51, 255, 0, 0, 0};
 

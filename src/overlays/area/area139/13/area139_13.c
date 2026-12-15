@@ -10,7 +10,7 @@ static void Area_LineEffectDrawRibbon(s16 x1, s16 y1, s16 radius1, u16 angle1, s
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
 static void Area_LineEffectPushParty(s32 mode);
-static void func_801F3A7C(s32* first, s32* second);
+static void Area_LineEffectNoOp(s32* first, s32* second);
 
 /* func_801F2C48 */
 MATCH void Area_LineEffectStart(void) {
@@ -54,7 +54,7 @@ MATCH void Area_LineEffectAlongZ(void) {
         SELF(Actor)->gravity = TO_COORD(COORD_INT(SELF(Actor)->pos.z) + 512);
         SELF(Actor)->vel.z   = SELF(Actor)->gravity;
         Area_LineEffectDrawSegment(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
-        func_801F3A7C(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
+        Area_LineEffectNoOp(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
 
         SELF(Actor)->vel.y = SELF(Actor)->args[1];
         SELF(Actor)->args[1] += TO_COORD(2);
@@ -90,7 +90,7 @@ MATCH void Area_LineEffectAlongX(void) {
         SELF(Actor)->gravity = TO_COORD(COORD_INT(SELF(Actor)->pos.z) + 512);
         SELF(Actor)->vel.z   = SELF(Actor)->gravity;
         Area_LineEffectDrawSegment(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
-        func_801F3A7C(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
+        Area_LineEffectNoOp(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
 
         SELF(Actor)->vel.x = SELF(Actor)->args[0];
         SELF(Actor)->args[0] += TO_COORD(2);
@@ -196,7 +196,8 @@ MATCH static void Area_LineEffectDrawSegment(s32* first, s32* second) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 }
 
-MATCH static void func_801F3504(s32 x, s32 y, s16 radius, u16 angle) {
+/* func_801F3504 */
+MATCH static void Area_LineEffectDrawEndFan(s32 x, s32 y, s16 radius, u16 angle) {
     POLY_G3* prim;
     u8       i;
 
@@ -244,7 +245,8 @@ MATCH static void Area_LineEffectDrawRibbon(s16 x1, s16 y1, s16 radius1, u16 ang
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(POLY_G4));
 }
 
-MATCH static void func_801F3A7C(s32* first, s32* second) {
+/* func_801F3A7C */
+MATCH static void Area_LineEffectNoOp(s32* first, s32* second) {
     /* FAKE: retail reserves 0x10 unused frame bytes. */
     FAKE_STACK_PADS(u8, 0x10);
 }
@@ -256,7 +258,8 @@ MATCH static void func_801F3A7C(s32* first, s32* second) {
 
 #include "overlays/area/shared/func_801F2C48.inc.c"
 
-MATCH void func_801F3AD0(void) {
+/* func_801F3AD0 */
+MATCH void Area_FactoryOutsideDoorStart(void) {
     Actor* work;
     Actor* cell;
     Actor* actor;

@@ -1,7 +1,8 @@
 /* area046: one source file; the bytes show no boundary inside this image. */
 #include "area046_13.h"
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_RunCheckpointEvent(void) {
     s8* step = &g_SaveData.scene_event.step;
     u8* script_var;
 
@@ -36,7 +37,8 @@ MATCH void func_801F2C04(void) {
     }
 }
 
-MATCH s32 func_801F2CE4(s32 entry_x, s32 entry_y) {
+/* func_801F2CE4 */
+MATCH s32 Area_CheckpointCheckPassport(s32 entry_x, s32 entry_y) {
     if (entry_y <= TO_COORD(33) + COORD_HALF) {
         if ((((entry_x >> 0x10) - 14) < 3U) && (Item_VitalHas(VITAL_ITEM_PASSPORT) == 0)) {
             Game_SetScriptActive();

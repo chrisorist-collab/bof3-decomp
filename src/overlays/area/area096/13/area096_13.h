@@ -21,9 +21,12 @@ void Area_FloorTilesStart(void);
 void Area_FloorTilesWait(void);
 void Area_SweepDepthStep(void);
 
-void func_801F3078(void);
-void func_801F3188(void);
-void func_801F32FC(void);
+/* func_801F3078 */
+void Area_RewindCursorForSpawnedActor(void);
+/* func_801F3188 */
+void Area_MountGlausSpawnBoulder(void);
+/* func_801F32FC */
+void Area_StepToGround(void);
 void Area_StartDirectionalScript(Actor* actor);
 void Area_TurnAtCell(void);
 void Area_ToggleCellCode(void);

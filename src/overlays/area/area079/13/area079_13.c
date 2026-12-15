@@ -35,7 +35,8 @@ MATCH static void Area_AnswerPickScript(void) {
     }
 }
 
-MATCH static void func_801F2D20(void) {
+/* func_801F2D20 */
+MATCH static void Area_AnswerContestPickRow(void) {
     s8 choice = g_UIMessageChoice;
 
     g_UIMessageState.request = D_801F4C70[choice];
@@ -92,11 +93,13 @@ MATCH static void Area_AnswerPickScript_801F2DE4(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
-MATCH void func_801F2E68(void) {
+/* func_801F2E68 */
+MATCH void Area_ContestStartShake(void) {
     AREA_SLIDE_BACK_STEP();
 }
 
-MATCH static void func_801F2EA8(void) {
+/* func_801F2EA8 */
+MATCH static void Area_ContestStepShake(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -796,7 +799,7 @@ u8 g_AreaCameraScript2[24] = {232, 2, 244, 5,  0,   120, 178, 10, 227, 69, 95, 9
 u8* g_AreaCameraScripts[3] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2};
 
 Callback g_AreaSteps[6] = {Area_AnswerSetChoiceResult,     Area_AnswerSetChoiceResult_801F2C74,
-                           Area_AnswerPickScript,          func_801F2D20,
+                           Area_AnswerPickScript,          Area_AnswerContestPickRow,
                            Area_AnswerPickScript_801F2DA4, Area_AnswerPickScript_801F2DE4};
 
 u8 g_AreaSetupChain0[12] = {208, 0, 0, 35, 208, 8, 128, 5, 255, 0, 0, 0};
@@ -829,6 +832,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
 u16 D_801F4C70[6] = {65535, 65535, 65535, 65535, 65535, 65535};
 
 /* D_801F4C7C */
-Callback g_AreaSubStepHandlers[2] = {func_801F2E68, func_801F2EA8};
+Callback g_AreaSubStepHandlers[2] = {Area_ContestStartShake, Area_ContestStepShake};
 
 s8 D_801F4C84[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
