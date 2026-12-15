@@ -52,7 +52,8 @@ MATCH void Area_GaistSparksWait(void) {
     }
 }
 
-MATCH void func_801F2DB0(void) {
+/* func_801F2DB0 */
+MATCH void Area_GaistSparksClear(void) {
     if (!(Area_GaistRunSparks() & BYTE_MASK)) {
         Actor_Clear();
     }
@@ -92,7 +93,8 @@ MATCH void Area_GaistTilesCapture(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-MATCH void func_801F2F84(void) {
+/* func_801F2F84 */
+MATCH void Area_GaistTilesReadImage(void) {
     Actor* actor = SELF(Actor);
     RECT   rect;
 
@@ -148,7 +150,8 @@ MATCH void Area_GaistTilesScatter(void) {
     SELF(Actor)->header.mode++;
 }
 
-MATCH void func_801F3224(void) {
+/* func_801F3224 */
+MATCH void Area_GaistTilesActivate(void) {
     u8* row;
     u16 i;
 
@@ -386,7 +389,8 @@ static inline u32 Area_GaistStateWord(Actor* actor) {
     return *(u32*)&g_BattleEnemyBattlers[actor->vel.x + 1];
 }
 
-MATCH void func_801F3B84(void) {
+/* func_801F3B84 */
+MATCH void Area_GaistPulseTrackBattle(void) {
     s32 arg;
 
     if (g_GameMode == GAME_MODE_BATTLE && g_GameEntrySubstate != g_GameMode) {
@@ -414,7 +418,8 @@ MATCH void func_801F3B84(void) {
     Area_GaistDrawPulse(arg, 0x40, 1, 0);
 }
 
-MATCH void func_801F3D14(void) {
+/* func_801F3D14 */
+MATCH void Area_GaistPulseFadeOut(void) {
     u8 step;
 
     SELF(Actor)->timer += 2;
@@ -425,7 +430,8 @@ MATCH void func_801F3D14(void) {
     }
 }
 
-MATCH void func_801F3D94(void) {
+/* func_801F3D94 */
+MATCH void Area_GaistPulseFlare(void) {
     if ((Area_GaistStateWord(SELF(Actor)) & 0xFFFF00) != 0x20800) {
         SELF(Actor)->header.step = 2;
     }
@@ -455,7 +461,8 @@ MATCH void Area_GaistPulseStep(void) {
     Area_GaistDrawPulse(0x80, 0x40, 1, -a << 4);
 }
 
-MATCH void func_801F3E7C(void) {
+/* func_801F3E7C */
+MATCH void Area_GaistPulseRecoil(void) {
     s32 x;
     s32 y;
 

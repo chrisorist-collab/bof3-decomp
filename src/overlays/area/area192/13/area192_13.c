@@ -22,7 +22,8 @@ MATCH static void Area_RunSelectEventStep(void) {
     Area_WorldMapSelectEventStep();
 }
 
-MATCH static void func_801F2DBC(void) {
+/* func_801F2DBC */
+MATCH static void Area_AnswerBreakCamp(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 1) {
         Scene_StartEvent(0x36, 0x1E);
@@ -36,11 +37,12 @@ MATCH static void func_801F2DBC(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_CloseTalk.inc.c"
 
-static void func_801F3548(void);
+static void Area_DesertCampHealAndSyncParty(void);
 static u16  Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s32 mode);
-static void func_801F3444(void);
+static void Area_DesertCampSpawnParty(void);
 
-MATCH void func_801F2E98(void) {
+/* func_801F2E98 */
+MATCH void Area_BreakCampEvent(void) {
     switch (g_SaveData.scene_event.step) {
         case 0:
             MESSAGE_START_WAIT(MSG_AREA192_ASK_BREAK_CAMP);
@@ -56,7 +58,7 @@ MATCH void func_801F2E98(void) {
             if (!WINDOW_EFFECT_BUSY()) {
                 g_AreaDrawFlags = 0;
                 SND_BGMPause(g_SaveData.snd_bgm_id);
-                func_801F3548();
+                Area_DesertCampHealAndSyncParty();
                 SND_XAStartStream(0, 1);
                 g_SaveData.scene_event.step = 4;
             }
@@ -139,7 +141,8 @@ MATCH static u8 Area_DesertCampSecondStartEntryEvent36(s32 x, s32 y) {
 
 #include "overlays/area/shared/Area_CampTalkMessageBody.inc.c"
 
-MATCH u16 func_801F326C(u8 character_id) {
+/* func_801F326C */
+MATCH u16 Area_CampTalkMessage(u8 character_id) {
     AREA_CAMP_TALK_MESSAGE_BODY(D_801F3878, D_801F3880, D_801F3848, D_801F3818);
 }
 
@@ -151,17 +154,20 @@ MATCH static u16 Area_SelectIndexedEntry(s32 base, s32 character_id, s32 row, s3
     AREA_INDEXED_ENTRY(D_801F38C0, D_801F3890);
 }
 
-MATCH static void func_801F3424(void) {
-    func_801F3444();
+/* func_801F3424 */
+MATCH static void Area_CampInit(void) {
+    Area_DesertCampSpawnParty();
 }
 
 #include "overlays/area/shared/Area_DesertCamp.inc.c"
 
-MATCH static void func_801F3444(void) {
+/* func_801F3444 */
+MATCH static void Area_DesertCampSpawnParty(void) {
     AREA_DESERT_CAMP_SPAWN_BODY(D_801F3A08);
 }
 
-MATCH static void func_801F3548(void) {
+/* func_801F3548 */
+MATCH static void Area_DesertCampHealAndSyncParty(void) {
     Character* record;
     s32        count;
     s32        dest_off;
@@ -201,7 +207,8 @@ MATCH static void func_801F3548(void) {
     }
 }
 
-MATCH void func_801F3678(void) {
+/* func_801F3678 */
+MATCH void Area_DesertCampResetClockOnFlag(void) {
     u8* flag;
 
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 119)) {
@@ -249,7 +256,7 @@ Callback g_AreaSteps[7] = {Area_AnswerSelectMessage,
                            Area_AnswerPickRecordPair_801F2CFC,
                            Area_AnswerSelectMessage_801F2D54,
                            Area_RunSelectEventStep,
-                           func_801F2DBC,
+                           Area_AnswerBreakCamp,
                            Area_CloseTalk};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
@@ -271,7 +278,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        &g_AreaSteps[6],
-                       func_801F3424};
+                       Area_CampInit};
 
 u8 D_801F380C[508] = {
     8,   0,   1,   0,   4,   0,   5,   0,   7,   0,   9,   0,   2,   2,   15,  15,  28,  33,  38,  42,  47,  3,   11,

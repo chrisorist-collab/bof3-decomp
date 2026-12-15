@@ -76,7 +76,8 @@ MATCH void Area_PlantDoorOpen(void) {
     Area_DrawEntryCellQuads(0);
 }
 
-MATCH void func_801F2F5C(void) {
+/* func_801F2F5C */
+MATCH void Area_PlantDoorWaitAway(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -191,7 +192,8 @@ MATCH void Area_AnswerStartInn(void) {
     }
 }
 
-MATCH void func_801F3558(void) {
+/* func_801F3558 */
+MATCH void Area_PlantRoomCheckMomoOrRyu(void) {
     u8* state;
 
     g_CurrentActor->interaction_flags &= 0xFE;
@@ -214,7 +216,8 @@ MATCH void func_801F3558(void) {
     }
 }
 
-MATCH void func_801F3650(void) {
+/* func_801F3650 */
+MATCH void Area_PlantRoomSpawnBarrier(void) {
     s32 index;
 
     index = Actor_FindFreeSpawned() & BYTE_MASK;
@@ -239,14 +242,16 @@ MATCH void Area_ClearCellEventFlag(void) {
     }
 }
 
-MATCH static u8 func_801F379C(u8 member) {
+/* func_801F379C */
+MATCH static u8 Area_FindTriggerBox(u8 member) {
     AREA_FIND_TRIGGER_BOX_FOR(member, D_801F4188, 2);
 }
 
 #include "overlays/area/shared/Area_TriggerWalkSync.inc.c"
 
-MATCH void func_801F3868(void) {
-    AREA_TRIGGER_WALK_SYNC_DIRECT(func_801F379C, D_801F4188);
+/* func_801F3868 */
+MATCH void Area_TriggerWalkSync(void) {
+    AREA_TRIGGER_WALK_SYNC_DIRECT(Area_FindTriggerBox, D_801F4188);
 }
 
 /* func_801F3B4C */
@@ -306,7 +311,8 @@ MATCH void Area_PlantHealPartyEvent(void) {
     }
 }
 
-MATCH u8 func_801F3CF0(s32 x, s32 y) {
+/* func_801F3CF0 */
+MATCH u8 Area_PlantRoomCheckBlockedCells(s32 x, s32 y) {
     s32 cx;
     s32 cy;
 
@@ -352,7 +358,8 @@ MATCH static s32 Area_TestCellEventTrigger(void) {
     return 0;
 }
 
-MATCH void func_801F3F24(void) {
+/* func_801F3F24 */
+MATCH void Area_PlantRoomActivateConsole(void) {
     g_AreaSceneMode = 1;
     Area_CellSetPalette(28, 74);
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 9));

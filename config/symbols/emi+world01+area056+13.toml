@@ -3,7 +3,9 @@ g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source =
 Area_ChoiceSetFlag8 = { addr = 0x801F2C04, type = "func", source = "answer 1 sets scene flag 8, plays the sound unless answer 2" }
 Area_ChoiceSetFlag9 = { addr = 0x801F2CAC, type = "func", source = "answer 1 sets scene flag 9, plays the sound unless answer 2" }
 Area_ChoiceSetFlag10 = { addr = 0x801F2D54, type = "func", source = "answer 1 sets scene flag 10, plays the sound unless answer 2" }
+Area_ChoiceSetFlag11 = { addr = 0x801F2DFC, type = "func", source = "answer 0 sets scene flag 11, answer 1 applies cell palette, plays the sound unless answer 2" }
 Area_ChoiceSetFlag12 = { addr = 0x801F2EA8, type = "func", source = "answer 1 sets scene flag 12, plays the sound unless answer 2" }
+Area_ChoiceSetFlag13 = { addr = 0x801F2F50, type = "func", source = "answer 0 sets scene flag 13, answer 1 applies cell palette, plays the sound unless answer 2" }
 Area_ChoiceSetFlag14 = { addr = 0x801F2FFC, type = "func", source = "answer 1 sets scene flag 14, plays the sound unless answer 2" }
 Area_AnswerSelectMessage = { addr = 0x801F30A4, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
 Area_AnswerSelectMessage_801F30CC = { addr = 0x801F30CC, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
@@ -11,7 +13,12 @@ Area_AnswerSelectMessage_801F30F4 = { addr = 0x801F30F4, type = "func", source =
 Area_AnswerSelectMessage_801F311C = { addr = 0x801F311C, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
 Area_AnswerSelectMessage_801F3144 = { addr = 0x801F3144, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
 Area_AnswerSelectMessage_801F316C = { addr = 0x801F316C, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
+Area_AnswerSetCellPalette = { addr = 0x801F3194, type = "func", source = "Clears the message request and applies the cell palette on choice 1." }
+Area_AnswerConfirmAllFlags = { addr = 0x801F3200, type = "func", source = "On choice 0 plays area sound 8 and applies the cell palette once all seven puzzle flags (0x7F) are set." }
 Area_RunSubStep = { addr = 0x801F3284, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_CatacombsDropStart = { addr = 0x801F32C8, type = "func", source = "Unhides the actor at +0x7D0 above ground with downward gravity and advances to the fall sub-step." }
+Area_CatacombsDropFall = { addr = 0x801F3354, type = "func", source = "Integrates downward fall until landing on ground height, advances scroll, and moves to the land sub-step." }
+Area_CatacombsDropLand = { addr = 0x801F3440, type = "func", source = "Clears the drop walk flag bit and resets the actor sub-step to 0." }
 Area_DoNothing = { addr = 0x801F3464, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_PressSwitch = { addr = 0x801F346C, type = "func", source = "sets a switch flag; sets the completion flag when the four are set" }
 g_AreaSubStepHandlers = { addr = 0x801F3898, type = "Callback", size = 0xC, source = "table of Area_RunSubStep" }

@@ -34,7 +34,8 @@ MATCH static void Area_ChoiceSetFlag10(void) {
 
 /* The Area_ChoiceSetFlag8 request entry with the palette and flag guards
  * swapped (scene flag 11). */
-MATCH static void func_801F2DFC(void) {
+/* func_801F2DFC */
+MATCH static void Area_ChoiceSetFlag11(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 1) {
         D_80145E91[0]           = 2;
@@ -57,7 +58,8 @@ MATCH static void Area_ChoiceSetFlag12(void) {
 
 /* The Area_ChoiceSetFlag8 request entry with the palette and flag guards
  * swapped (scene flag 13). */
-MATCH static void func_801F2F50(void) {
+/* func_801F2F50 */
+MATCH static void Area_ChoiceSetFlag13(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 1) {
         D_80145E91[0]           = 2;
@@ -122,7 +124,8 @@ MATCH static void Area_AnswerSelectMessage_801F316C(void) {
     WORLD_SELECT_ANSWER_MESSAGE_ON_VALUE(1, 0xE);
 }
 
-MATCH void func_801F3194(void) {
+/* func_801F3194 */
+MATCH void Area_AnswerSetCellPalette(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 1) {
         *D_80145E91           = 2;
@@ -134,7 +137,8 @@ MATCH void func_801F3194(void) {
 
 /* The cell's palette step: clears the pending message, plays the change sound, and applies the
  * cell palette once the counter byte has run to 0x7F. */
-MATCH static void func_801F3200(void) {
+/* func_801F3200 */
+MATCH static void Area_AnswerConfirmAllFlags(void) {
     u8* type;
 
     MESSAGE_REQUEST_CLEAR();
@@ -158,7 +162,8 @@ MATCH static void func_801F3200(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
-MATCH static void func_801F32C8(void) {
+/* func_801F32C8 */
+MATCH static void Area_CatacombsDropStart(void) {
     Actor* actor;
     s16    height;
 
@@ -174,7 +179,8 @@ MATCH static void func_801F32C8(void) {
     g_GameState->u.field.slide_counter -= 2;
 }
 
-MATCH static void func_801F3354(void) {
+/* func_801F3354 */
+MATCH static void Area_CatacombsDropFall(void) {
     s16 height;
     s16 landing_height;
 
@@ -196,7 +202,8 @@ MATCH static void func_801F3354(void) {
     g_Game.current->u.field.slide_counter -= 2;
 }
 
-MATCH void func_801F3440(void) {
+/* func_801F3440 */
+MATCH void Area_CatacombsDropLand(void) {
     g_AreaWalkFlags &= 0xFDFF;
     SELF(Actor)->vars[1] = 0;
 }
@@ -270,9 +277,9 @@ u8* g_AreaScripts14[3] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2};
 Callback g_AreaSteps[16] = {Area_ChoiceSetFlag8,
                             Area_ChoiceSetFlag9,
                             Area_ChoiceSetFlag10,
-                            func_801F2DFC,
+                            Area_ChoiceSetFlag11,
                             Area_ChoiceSetFlag12,
-                            func_801F2F50,
+                            Area_ChoiceSetFlag13,
                             Area_ChoiceSetFlag14,
                             Area_AnswerSelectMessage,
                             Area_AnswerSelectMessage_801F30CC,
@@ -280,8 +287,8 @@ Callback g_AreaSteps[16] = {Area_ChoiceSetFlag8,
                             Area_AnswerSelectMessage_801F311C,
                             Area_AnswerSelectMessage_801F3144,
                             Area_AnswerSelectMessage_801F316C,
-                            func_801F3194,
-                            func_801F3200,
+                            Area_AnswerSetCellPalette,
+                            Area_AnswerConfirmAllFlags,
                             Area_RunSubStep};
 
 u8 g_AreaSetupChain0[12] = {208, 0, 0, 22, 208, 8, 128, 52, 255, 0, 0, 0};
@@ -310,4 +317,4 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        Area_DoNothing};
 
 /* D_801F3898 */
-Callback g_AreaSubStepHandlers[3] = {func_801F32C8, func_801F3354, func_801F3440};
+Callback g_AreaSubStepHandlers[3] = {Area_CatacombsDropStart, Area_CatacombsDropFall, Area_CatacombsDropLand};

@@ -86,19 +86,26 @@ extern u8 D_801F4405[];
 void Area_GaistSparksStart(void);
 void Area_GaistSparksGather(void);
 void Area_GaistSparksWait(void);
-void func_801F2DB0(void);
+/* func_801F2DB0 */
+void Area_GaistSparksClear(void);
 void Area_GaistTilesCapture(void);
-void func_801F2F84(void);
+/* func_801F2F84 */
+void Area_GaistTilesReadImage(void);
 void Area_GaistTilesScatter(void);
-void func_801F3224(void);
+/* func_801F3224 */
+void Area_GaistTilesActivate(void);
 void Area_GaistTilesFall(void);
 void Area_GaistPulsePlace(void);
 void Area_GaistPulseWaitBattle(void);
-void func_801F3B84(void);
-void func_801F3D14(void);
-void func_801F3D94(void);
+/* func_801F3B84 */
+void Area_GaistPulseTrackBattle(void);
+/* func_801F3D14 */
+void Area_GaistPulseFadeOut(void);
+/* func_801F3D94 */
+void Area_GaistPulseFlare(void);
 void Area_GaistPulseStep(void);
-void func_801F3E7C(void);
+/* func_801F3E7C */
+void Area_GaistPulseRecoil(void);
 void Area_AnswerPickScript(void);
 void Area_AnswerPickScript_801F4320(void);
 void Area_AnswerTakeYourTime(void);

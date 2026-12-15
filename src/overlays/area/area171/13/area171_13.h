@@ -22,13 +22,20 @@ extern TriggerBox D_801F4188[2];
 void              Area_StartEntryCell(void);
 void              Area_PlantDoorWait(void);
 void              Area_PlantDoorOpen(void);
-void              func_801F2F5C(void);
+/* func_801F2F5C */
+void              Area_PlantDoorWaitAway(void);
 void              Area_PlantDoorClose(void);
-void              func_801F3868(void);
-
-void Area_AnswerStartInn(void);
-void Area_ClearCellEventFlag(void);
-void func_801F3558(void);
-void func_801F3650(void);
+void              Area_AnswerStartInn(void);
+/* func_801F3558 */
+void              Area_PlantRoomCheckMomoOrRyu(void);
+/* func_801F3650 */
+void              Area_PlantRoomSpawnBarrier(void);
+void              Area_ClearCellEventFlag(void);
+/* func_801F3868 */
+void              Area_TriggerWalkSync(void);
+/* func_801F3CF0 */
+u8                Area_PlantRoomCheckBlockedCells(s32 x, s32 y);
+/* func_801F3F24 */
+void              Area_PlantRoomActivateConsole(void);
 
 #endif

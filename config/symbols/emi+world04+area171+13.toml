@@ -1,15 +1,22 @@
 ["emi/world04/area171/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
-jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x58, source = "The switch table of func_801F3B4C: 22 jump targets of its jr dispatch." }
+jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x58, source = "The switch table of Area_PlantHealPartyEvent: 22 jump targets of its jr dispatch." }
 Area_RunStep = { addr = 0x801F2C5C, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_StartEntryCell = { addr = 0x801F2CA0, type = "func", source = "Starts the work at the entry cell the payload's coordinate tables name: sets its cell and terrain height, queues the away check at the entry cell and runs the area update." }
 Area_PlantDoorWait = { addr = 0x801F2E1C, type = "func", source = "waits for the leader at the cell front, plays the open sound and advances the step" }
 Area_PlantDoorOpen = { addr = 0x801F2F00, type = "func", source = "raises the door's screen offset by 0x10 per frame to 0xC0 and draws it" }
+Area_PlantDoorWaitAway = { addr = 0x801F2F5C, type = "func", source = "Waits while the party leader stays within two cells of the open door, then advances to close it." }
 Area_PlantDoorClose = { addr = 0x801F3000, type = "func", source = "lowers the door's screen offset to 0, plays the close sound and returns to waiting" }
 Area_DrawEntryCellQuads = { addr = 0x801F3070, type = "func", source = "Draws the entry cell's two quads along the floor." }
 Area_PlantPulseDraw = { addr = 0x801F33D8, type = "func", source = "full-screen semi-transparent blue quad shaded by the step" }
 Area_AnswerStartInn = { addr = 0x801F34F8, type = "func", source = "Scene_StartEvent(SCENE_EVENT_INN)" }
+Area_PlantRoomCheckMomoOrRyu = { addr = 0x801F3558, type = "func", source = "Unblocks cells (2..3, 33..34) and sets flag 115 if Momo leads with weapon 0x4B; starts event 0x30 step 0xA for Adult Ryu." }
+Area_PlantRoomSpawnBarrier = { addr = 0x801F3650, type = "func", source = "Spawns actor type 0x92 linked to the current actor and blocks cells (2..3, 33..34) with code 0x89." }
 Area_ClearCellEventFlag = { addr = 0x801F3764, type = "func", source = "clears the trigger flag when the cell type differs" }
+Area_FindTriggerBox = { addr = 0x801F379C, type = "func", source = "Finds the trigger box containing the given party member via AREA_FIND_TRIGGER_BOX_FOR." }
+Area_TriggerWalkSync = { addr = 0x801F3868, type = "func", source = "Runs party walk sync over D_801F4188 via AREA_TRIGGER_WALK_SYNC_DIRECT." }
 Area_PlantHealPartyEvent = { addr = 0x801F3B4C, type = "func", source = "white-out event tail that heals the party" }
+Area_PlantRoomCheckBlockedCells = { addr = 0x801F3CF0, type = "func", source = "Checks for blocked code 0x89 cells on cell_type 2 while flag 115 is clear and starts event 0x30 step 0x14." }
 Area_TestCellEventTrigger = { addr = 0x801F3EBC, type = "func", source = "cell type and flag test that starts a scene event" }
+Area_PlantRoomActivateConsole = { addr = 0x801F3F24, type = "func", source = "Sets scene mode 1, updates cell palette at (28, 74), and plays common sound 9." }
 g_AreaPlantPulseShades = { addr = 0x801F3F88, type = "u8", size = 0x4, source = "Four intensity steps of Area_PlantPulseDraw before the exit records." }

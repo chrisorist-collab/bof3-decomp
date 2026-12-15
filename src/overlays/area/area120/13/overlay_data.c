@@ -2,17 +2,17 @@
 
 u8       area120_13_payload[8] ALIGNED(4) = {0x30, 0x00, 0x36, 0x00, 0x50, 0x00, 0x48, 0x00};
 Callback D_801F43C0[9] ALIGNED(4)         = {
-    (Callback)Area_GaistSparksStart,  (Callback)Area_GaistSparksGather, (Callback)Area_GaistSparksWait,
-    (Callback)func_801F2DB0,          (Callback)Area_GaistTilesCapture, (Callback)func_801F2F84,
-    (Callback)Area_GaistTilesScatter, (Callback)func_801F3224,          (Callback)Area_GaistTilesFall};
+    (Callback)Area_GaistSparksStart,  (Callback)Area_GaistSparksGather,  (Callback)Area_GaistSparksWait,
+    (Callback)Area_GaistSparksClear,  (Callback)Area_GaistTilesCapture,  (Callback)Area_GaistTilesReadImage,
+    (Callback)Area_GaistTilesScatter, (Callback)Area_GaistTilesActivate, (Callback)Area_GaistTilesFall};
 u8 D_801F43E4 ALIGNED(4)                  = 0x00;
 static u8     s_gap_801F43E5              = 0x2E;
 static u8     s_gap_801F43E6              = 0x65;
 static u8     s_gap_801F43E7              = 0x6F;
-Callback      D_801F43E8[7] ALIGNED(4)    = {(Callback)Area_GaistPulsePlace, (Callback)Area_GaistPulseWaitBattle,
-                                             (Callback)func_801F3B84,        (Callback)func_801F3D14,
-                                             (Callback)func_801F3D94,        (Callback)Area_GaistPulseStep,
-                                             (Callback)func_801F3E7C};
+Callback      D_801F43E8[7] ALIGNED(4)    = {(Callback)Area_GaistPulsePlace,       (Callback)Area_GaistPulseWaitBattle,
+                                             (Callback)Area_GaistPulseTrackBattle, (Callback)Area_GaistPulseFadeOut,
+                                             (Callback)Area_GaistPulseFlare,       (Callback)Area_GaistPulseStep,
+                                             (Callback)Area_GaistPulseRecoil};
 u8            D_801F4404[1092] ALIGNED(4) = {
     0x25, 0x72, 0x25, 0x77, 0x05, 0x11, 0x78, 0x00, 0x00, 0x2F, 0x80, 0x74, 0x01, 0x02, 0x07, 0x00, 0x30, 0x74, 0x78,
     0x00, 0x00, 0x06, 0x80, 0x11, 0x01, 0x02, 0x03, 0x00, 0x22, 0x0C, 0x78, 0x00, 0x80, 0x0C, 0x00, 0x59, 0x00, 0x02,

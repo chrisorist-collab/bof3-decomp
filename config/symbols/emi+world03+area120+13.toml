@@ -1,14 +1,17 @@
 ["emi/world03/area120/13"]
-g_GameEntryStateWord = { addr = 0x80143B90, type = "u32", size = 0x4, alias = true, field = "g_SysThreads[0].tail.game_entry.state", source = "The game entry state word (0x80143B90); func_801F3B28 tests it against 0x50005." }
+g_GameEntryStateWord = { addr = 0x80143B90, type = "u32", size = 0x4, alias = true, field = "g_SysThreads[0].tail.game_entry.state", source = "The game entry state word (0x80143B90); Area_GaistPulseWaitBattle tests it against 0x50005." }
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
-jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "The switch table of func_801F36B0: 5 jump targets of its jr dispatch." }
+jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "The switch table of Area_GaistRunSparks: 5 jump targets of its jr dispatch." }
 Area_GaistSparksUpdate = { addr = 0x801F2C18, type = "func", source = "Dispatches the spark effect's mode routines; port routine at the same address as evidence" }
 Area_GaistSparksStart = { addr = 0x801F2C5C, type = "func", source = "Places the effect and clears the spark records; port routine as evidence" }
 Area_GaistSparksGather = { addr = 0x801F2CB4, type = "func", source = "Adds four sparks per frame while the effect gathers; port routine as evidence" }
 Area_GaistSparksWait = { addr = 0x801F2D40, type = "func", source = "Runs the sparks until its script cue; port routine as evidence" }
+Area_GaistSparksClear = { addr = 0x801F2DB0, type = "func", source = "Runs remaining Gaist sparks and clears the actor once none remain active." }
 Area_GaistTilesUpdate = { addr = 0x801F2DE4, type = "func", source = "Dispatches the rising-tiles effect's mode routines; port routine as evidence" }
 Area_GaistTilesCapture = { addr = 0x801F2E28, type = "func", source = "Captures the screen pixels into tile records; port routine as evidence" }
+Area_GaistTilesReadImage = { addr = 0x801F2F84, type = "func", source = "Waits out the 2-frame capture timer and copies the VRAM capture rect into AREA_CAPTURE_IMAGE." }
 Area_GaistTilesScatter = { addr = 0x801F3010, type = "func", source = "Clears the tile heights and scatters the tiles; port routine as evidence" }
+Area_GaistTilesActivate = { addr = 0x801F3224, type = "func", source = "Arms all captured rising tiles, plays area sound 0, and advances to the fall step." }
 Area_GaistTilesFall = { addr = 0x801F3298, type = "func", source = "Lets the tiles fall back; port routine as evidence" }
 Area_GaistDrawSpark = { addr = 0x801F3468, type = "func", source = "Draws one spark as a projected quad; port routine as evidence" }
 Area_GaistInitSparks = { addr = 0x801F35B8, type = "func", source = "Sets the effect's point and clears its records" }
@@ -17,7 +20,11 @@ Area_GaistRunSparks = { addr = 0x801F36B0, type = "func", source = "Steps and dr
 Area_GaistPulseUpdate = { addr = 0x801F3A38, type = "func", source = "Dispatches the pulse effect's steps; port routine as evidence" }
 Area_GaistPulsePlace = { addr = 0x801F3A7C, type = "func", source = "Places the pulse at the cell its variant names; port routine as evidence" }
 Area_GaistPulseWaitBattle = { addr = 0x801F3B28, type = "func", source = "Waits for the battle state; port routine as evidence" }
+Area_GaistPulseTrackBattle = { addr = 0x801F3B84, type = "func", source = "Tracks enemy battler state to switch Gaist pulse steps and blink intensity during battle." }
+Area_GaistPulseFadeOut = { addr = 0x801F3D14, type = "func", source = "Fades the Gaist pulse brightness and span to zero over 32 frames, then clears the actor." }
+Area_GaistPulseFlare = { addr = 0x801F3D94, type = "func", source = "Draws an enlarged fast-cycling Gaist pulse while the enemy battler state is 0x20800." }
 Area_GaistPulseStep = { addr = 0x801F3DF0, type = "func", source = "Steps the pulse level up and down; port routine as evidence" }
+Area_GaistPulseRecoil = { addr = 0x801F3E7C, type = "func", source = "Contracts and re-expands the Gaist pulse over 16 ticks, or switches to step 5 on state 0x30600." }
 Area_GaistDrawPulse = { addr = 0x801F3F5C, type = "func", source = "Draws the pulse's frames; port routine as evidence" }
 Area_AnswerPickScript = { addr = 0x801F42F0, type = "func", source = "armed selection picks the script variable value" }
 Area_AnswerPickScript_801F4320 = { addr = 0x801F4320, type = "func", source = "armed selection picks the script variable value" }

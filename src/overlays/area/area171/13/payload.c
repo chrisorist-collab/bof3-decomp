@@ -1,6 +1,6 @@
 #include "area171_13.h"
 
-Callback D_801F3F5C[5] = {Area_StartEntryCell, Area_PlantDoorWait, Area_PlantDoorOpen, func_801F2F5C,
+Callback D_801F3F5C[5] = {Area_StartEntryCell, Area_PlantDoorWait, Area_PlantDoorOpen, Area_PlantDoorWaitAway,
                           Area_PlantDoorClose};
 
 u8 D_801F3F70[20] = {0, 251, 128, 255, 128, 255, 0, 0, 1, 1, 3, 0, 1, 11, 1, 33, 24, 37, 0, 0};
@@ -47,7 +47,7 @@ u8 g_AreaSetupChain0[20] = {241, 11, 4, 208, 0, 0, 5, 253, 208, 0, 255, 255, 208
 
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
-Callback g_AreaSteps[3] = {Area_AnswerStartInn, func_801F3558, func_801F3650};
+Callback g_AreaSteps[3] = {Area_AnswerStartInn, Area_PlantRoomCheckMomoOrRyu, Area_PlantRoomSpawnBarrier};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
