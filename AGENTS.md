@@ -19,6 +19,21 @@ all 428 code images compile to the retail bytes (`TARGET_PSX=1`) and build as po
   `bof3-enhanced`. Every change must verify **both** `MATCHING=1` (428/428 PS1 retail SHA-1
   byte-match) and `!MATCHING` (native 64-bit build and smoke tests) before landing.
 
+## Code style and seam hygiene
+
+- **No multi-statement inline `PORT(...)`/`FIX(...)` blocks:** Encapsulate every non-matching
+  portability or bugfix seam behind a semantic named helper or seam macro (in `include/platform/`
+  or the owning header) so retail function bodies stay clean single readable statements
+  (`tools/checks/port_seams.py`).
+- **Explicit retail vs non-retail provenance:** Original PS1 retail definitions carry `MATCH`
+  (`tools/checks/markers.py`). Every non-retail helper definition (in `include/platform/`,
+  `include/hooks/`, or non-retail `#if` branches) must prefix its signature with a zero-cost
+  provenance qualifier: `PORT_HELPER`, `FIX_HELPER`, `SEAM_HELPER`, or `MOD_HELPER`
+  (`include/platform/attributes.h`, enforced by `tools/checks/port_seams.py`).
+- **Domain-focused comments:** Comments and docstrings explain **what** a function, symbol, or
+  invariant means in game-domain terms (and **why** when non-obvious); never restate **how** the
+  code executes line by line.
+
 ## Git and pull requests
 
 - Public repository: land all changes through pull requests. Never push directly to `main`, and

@@ -33,3 +33,4 @@ array-sizes|none|par||python3 tools/build/array_sizes.py
 layout-ownership|none|par||python3 tools/checks/layout_ownership.py
 magic-values|none|par||python3 tools/checks/magic_values.py
 struct-audit|none|par||python3 tools/checks/struct_audit.py
+port-seams|none|par||python3 tools/checks/port_seams.py
