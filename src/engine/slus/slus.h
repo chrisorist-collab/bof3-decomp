@@ -447,9 +447,7 @@ extern u8         D_80149341;
 extern const char g_ExceptionHexFormat[];
 
 /* The local UI modes (screen fades and wipes) UI_ModeDispatchLocal copies and runs, by local mode. */
-typedef struct UIModeLocalHandlers {
-    Callback handlers[21];
-} UIModeLocalHandlers;
+typedef CallbackHandlers21 UIModeLocalHandlers;
 
 extern const UIModeLocalHandlers   g_UIModeLocals;
 /* D_80149A5C */

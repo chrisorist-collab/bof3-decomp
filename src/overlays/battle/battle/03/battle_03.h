@@ -68,9 +68,7 @@ typedef void (*BattlePanelTaskCallback)(void* panel_arg0, void* panel_arg1, void
 /* The queued slot's effect_type (+0x05) selects one of these 110 handlers in slot
  * mode 1 (`g_BattleEffectModeHandlers` row 1); Battle_RunMagicEffect copies the
  * table and dispatches. */
-typedef struct {
-    Callback steps[110];
-} BattleMagicEffectStepHandlers;
+typedef StepHandlers110 BattleMagicEffectStepHandlers;
 
 ASSERT_PSX_SIZE(BattleMagicEffectStepHandlers, 0x1B8);
 
@@ -154,9 +152,7 @@ ASSERT_SIZE(BattleRank, 0x4);
 /* The queued slot's effect_type (+0x05) selects one of these 19 handlers in slot mode
  * 0 (`g_BattleEffectModeHandlers` row 0); Battle_RunBattlerEffect copies the table
  * and dispatches. */
-typedef struct {
-    Callback steps[19];
-} BattleBattlerEffectStepHandlers;
+typedef StepHandlers19 BattleBattlerEffectStepHandlers;
 
 ASSERT_PSX_SIZE(BattleBattlerEffectStepHandlers, 0x4C);
 

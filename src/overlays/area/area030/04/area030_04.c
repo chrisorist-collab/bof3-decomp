@@ -6472,11 +6472,11 @@ MATCH void Fishing_FishFight(void) {
                 if (g_SpawnedActors[5].selection < 0) {
                     gap = (s8)SELF(FishingState)->step_index - g_SpawnedActors[5].screen_y;
                     if (gap < -0x30) {
-                        FISHING_ROW->timer_75 = 0xFD;
+                        FISHING_ROW->timer_75 = FISHING_PULL_STEP_FAST;
                     } else if (gap < -0x18) {
-                        FISHING_ROW->timer_75 = 0xFE;
+                        FISHING_ROW->timer_75 = FISHING_PULL_STEP_MEDIUM;
                     } else {
-                        FISHING_ROW->timer_75 = 0xFF;
+                        FISHING_ROW->timer_75 = FISHING_PULL_STEP_SLOW;
                     }
                 }
             } else {

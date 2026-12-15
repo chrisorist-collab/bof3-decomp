@@ -89,11 +89,20 @@ include/battle/records.h:unk_D6
 include/battle/records.h:unk_DB
 include/battle/records.h:vars
 include/common/callback.h:handlers
+include/common/callback.h:handlers
 include/common/callback.h:modes
 include/common/callback.h:modes
 include/common/callback.h:modes
 include/common/callback.h:modes
 include/common/callback.h:modes
+include/common/callback.h:modes
+include/common/callback.h:steps
+include/common/callback.h:steps
+include/common/callback.h:steps
+include/common/callback.h:steps
+include/common/callback.h:steps
+include/common/callback.h:steps
+include/common/callback.h:steps
 include/common/callback.h:steps
 include/common/callback.h:steps
 include/common/callback.h:steps
@@ -842,7 +851,6 @@ src/engine/slus/slus.h:g_SndBankSE
 src/engine/slus/slus.h:g_SndVolumeLevels
 src/engine/slus/slus.h:g_VABProgramOffsets
 src/engine/slus/slus.h:g_VABToneOffsets
-src/engine/slus/slus.h:handlers
 src/engine/slus/slus.h:s_DefaultInputMasks
 src/engine/slus/slus.h:spill
 src/engine/slus/slus.h:steps
@@ -8400,8 +8408,6 @@ src/overlays/battle/battle/03/battle_03.h:s_BattleSEIds
 src/overlays/battle/battle/03/battle_03.h:s_BattleStatusRecoveryChances
 src/overlays/battle/battle/03/battle_03.h:s_BattleStatusRecoveryPenalties
 src/overlays/battle/battle/03/battle_03.h:steps
-src/overlays/battle/battle/03/battle_03.h:steps
-src/overlays/battle/battle/03/battle_03.h:steps
 src/overlays/battle/battle/03/battle_ailments.c:handlers
 src/overlays/battle/battle/03/battle_damage_numbers.c:pad_00
 src/overlays/battle/battle/03/battle_damage_numbers.c:pad_0b
@@ -8558,7 +8564,6 @@ src/overlays/battle/battle/15/battle_15.h:g_BattleUpdateAfterimageModeHandlers
 src/overlays/battle/battle/15/battle_15.h:g_ItemCategoryCounts
 src/overlays/battle/battle/15/battle_15.h:g_ItemCategoryIds
 src/overlays/battle/battle/15/battle_15.h:g_MenuInventoryCountFormat
-src/overlays/battle/battle/15/battle_15.h:modes
 src/overlays/battle/battle/15/battle_15.h:pad_13
 src/overlays/battle/battle/15/battle_15.h:pad_26
 src/overlays/battle/battle/15/battle_15.h:resistances
@@ -8738,7 +8743,6 @@ src/overlays/bmagic/bmagic.h:pad_24
 src/overlays/bmagic/magic001/00/nue_stomp.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic001/00/nue_stomp.c:handlers
 src/overlays/bmagic/magic001/00/nue_stomp.c:s_BMagicNueStompJumpChildStepHandlers
-src/overlays/bmagic/magic001/00/nue_stomp.c:steps
 src/overlays/bmagic/magic002/00/magic002_00.c:points
 src/overlays/bmagic/magic002/00/magic002_00.c:prev_light
 src/overlays/bmagic/magic002/00/magic002_00.c:prev_mirror
@@ -8786,8 +8790,6 @@ src/overlays/bmagic/magic006/03/mind_sword.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic006/03/mind_sword.c:g_BMagicMindSwordWidths
 src/overlays/bmagic/magic008/00/magic008_00.h:g_BMagicSkillStrikeDashOffsets
 src/overlays/bmagic/magic008/00/magic008_00.h:g_BattleStatChangeStats
-src/overlays/bmagic/magic008/00/magic008_00.h:steps
-src/overlays/bmagic/magic008/00/magic008_00.h:steps
 src/overlays/bmagic/magic008/00/overlay_data.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic008/00/overlay_data.c:g_BMagicSkillStrikeDashOffsets
 src/overlays/bmagic/magic009/03/chlorine.c:g_BMagicEffectModeHandlers
@@ -8820,7 +8822,6 @@ src/overlays/bmagic/magic015/00/overlay_data.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic015/00/overlay_header_data.c:g_BMagicChargeImageStepHandlers
 src/overlays/bmagic/magic015/00/overlay_header_data.c:g_BMagicFlyingKickImageStepHandlers
 src/overlays/bmagic/magic017/03/astral_warp.c:g_BMagicEffectModeHandlers
-src/overlays/bmagic/magic017/03/astral_warp.c:steps
 src/overlays/bmagic/magic020/03/disembowel.c:g_BMagicDisembowelSlashSheets
 src/overlays/bmagic/magic020/03/disembowel.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic020/03/magic020_03.h:g_BMagicDisembowelSlashSheets
@@ -8919,7 +8920,6 @@ src/overlays/bmagic/magic056/03/sacrifice.c:s_BMagicSacrificeDomeStepHandlers
 src/overlays/bmagic/magic056/03/sacrifice.c:s_BMagicSacrificeDomeStepHandlers
 src/overlays/bmagic/magic056/03/sacrifice.c:s_BMagicSacrificeShadowStepHandlers
 src/overlays/bmagic/magic056/03/sacrifice.c:s_BMagicSacrificeShadowStepHandlers
-src/overlays/bmagic/magic056/03/sacrifice.c:steps
 src/overlays/bmagic/magic057/03/bone_dance.c:handlers
 src/overlays/bmagic/magic057/03/magic057_03.h:g_BMagicBoneDanceShakeFrames
 src/overlays/bmagic/magic057/03/overlay_data.c:g_BMagicBoneDanceShakeFrames
@@ -8998,7 +8998,6 @@ src/overlays/bmagic/magic064/03/bmagic_effect_mode_handlers.c:g_BMagicEffectMode
 src/overlays/bmagic/magic064/03/bmagic_effect_mode_handlers.c:g_BMagicWeretigerRings
 src/overlays/bmagic/magic064/03/bmagic_effect_mode_handlers.c:g_BMagicWeretigerSpriteUVs
 src/overlays/bmagic/magic064/03/magic064_03.h:g_BMagicWeretigerSpriteUVs
-src/overlays/bmagic/magic064/03/weretiger.c:steps
 src/overlays/bmagic/magic064/03/weretiger.c:table
 src/overlays/bmagic/magic064/03/weretiger.c:table
 src/overlays/bmagic/magic065/00/magic065_00.h:g_BMagicPilferOddsScale

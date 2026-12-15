@@ -31,15 +31,11 @@ typedef StepHandlers6 BMagicSkillStrikeSequenceStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicSkillStrikeSequenceStepHandlers, 0x18);
 
-typedef struct BMagicSkillStrikeTwoBlowsStepHandlers {
-    Callback steps[7];
-} BMagicSkillStrikeTwoBlowsStepHandlers;
+typedef StepHandlers7 BMagicSkillStrikeTwoBlowsStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicSkillStrikeTwoBlowsStepHandlers, 0x1C);
 
-typedef struct BMagicSkillStrikeThreeBlowsStepHandlers {
-    Callback steps[10];
-} BMagicSkillStrikeThreeBlowsStepHandlers;
+typedef StepHandlers10 BMagicSkillStrikeThreeBlowsStepHandlers;
 
 ASSERT_PSX_SIZE(BMagicSkillStrikeThreeBlowsStepHandlers, 0x28);
 

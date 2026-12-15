@@ -14,9 +14,7 @@ static void BMagic_NueStompChildStomp(void);
 /* func_801EF408 */
 static void BMagic_NueStompFall(void);
 
-typedef struct BMagicNueStompChildStepHandlers {
-    Callback steps[11];
-} BMagicNueStompChildStepHandlers;
+typedef StepHandlers11 BMagicNueStompChildStepHandlers;
 
 typedef StepHandlers3 BMagicNueStompJumpStepHandlers;
 

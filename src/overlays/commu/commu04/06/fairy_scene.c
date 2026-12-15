@@ -84,14 +84,14 @@ MATCH static void Fairy_PickCopyItem(void) {
             g_Commu04ItemPanel.group_cursor = (g_Commu04ItemPanel.group_cursor - 1);
         }
         if (g_Commu04ItemPanel.group_cursor < g_Commu04ItemPanel.group_first) {
-            g_Commu04ItemPanel.confirm_timer = 0xF0;
+            g_Commu04ItemPanel.confirm_timer = MENU_LIST_SCROLL_UP_STEP;
         }
     } else if (buttons & PADLdown) {
         if (old_cursor < 0x7FU) {
             g_Commu04ItemPanel.group_cursor = (g_Commu04ItemPanel.group_cursor + 1);
         }
         if (g_Commu04ItemPanel.group_cursor >= g_Commu04ItemPanel.group_first + 9) {
-            g_Commu04ItemPanel.confirm_timer = 16;
+            g_Commu04ItemPanel.confirm_timer = MENU_LIST_SCROLL_DOWN_STEP;
         }
     } else if (buttons & PADL1) {
         row_limit = g_Commu04ItemPanel.group_first & BYTE_MASK;

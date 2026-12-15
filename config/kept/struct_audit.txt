@@ -22,16 +22,6 @@ contiguous-globals:exe/slus_004_22:g_EmiVRAMType:4
 contiguous-globals:exe/slus_004_22:g_SndSELayer0Program:40
 contiguous-globals:exe/slus_004_22:g_SndSEVolumeL:8
 contiguous-globals:exe/slus_004_22:g_SysCardSoftwareIoEvent:7
-duplicate-wrapper:src/engine/slus/slus.h:UIModeLocalHandlers[21]
-duplicate-wrapper:src/overlays/battle/battle/03/battle_03.h:BattleBattlerEffectStepHandlers[19]
-duplicate-wrapper:src/overlays/battle/battle/03/battle_03.h:BattleMagicEffectStepHandlers[110]
-duplicate-wrapper:src/overlays/battle/battle/15/battle_15.h:BattleChoicePanelModeHandlers[5]
-duplicate-wrapper:src/overlays/bmagic/magic001/00/nue_stomp.c:BMagicNueStompChildStepHandlers[11]
-duplicate-wrapper:src/overlays/bmagic/magic008/00/magic008_00.h:BMagicSkillStrikeThreeBlowsStepHandlers[10]
-duplicate-wrapper:src/overlays/bmagic/magic008/00/magic008_00.h:BMagicSkillStrikeTwoBlowsStepHandlers[7]
-duplicate-wrapper:src/overlays/bmagic/magic017/03/astral_warp.c:BMagicAstralWarpImageStepHandlers[10]
-duplicate-wrapper:src/overlays/bmagic/magic056/03/sacrifice.c:BMagicSacrificeCloneStepHandlers[9]
-duplicate-wrapper:src/overlays/bmagic/magic064/03/weretiger.c:BMagicWeretigerStepHandlers[12]
 flat-2d-array:include/game/character.h:skill_levels
 flat-2d-array:src/engine/game/00/game_00.h:D_80181CA8
 flat-2d-array:src/engine/slus/actor_owner_run_data_2.c:D_8017F944

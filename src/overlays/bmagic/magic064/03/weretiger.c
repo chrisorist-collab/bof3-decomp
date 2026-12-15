@@ -1,9 +1,7 @@
 /* magic064: one source file; the bytes show no boundary inside this image. */
 #include "magic064_03.h"
 
-typedef struct BMagicWeretigerStepHandlers {
-    Callback steps[12];
-} BMagicWeretigerStepHandlers;
+typedef StepHandlers12 BMagicWeretigerStepHandlers;
 
 typedef StepHandlers4 BMagicWeretigerChildStepHandlers;
 

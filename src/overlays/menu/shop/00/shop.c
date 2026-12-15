@@ -714,14 +714,14 @@ MATCH void Shop_SellChooseItem(void) {
             panel->group_cursor = (panel->group_cursor - 1);
         }
         if ((panel->group_cursor) < (panel->group_first)) {
-            panel->confirm_timer = 0xF0;
+            panel->confirm_timer = MENU_LIST_SCROLL_UP_STEP;
         }
     } else if (buttons & PADLdown) {
         if (old_cursor < 0x7FU) {
             panel->group_cursor = (panel->group_cursor + 1);
         }
         if ((panel->group_cursor) >= (panel->group_first + 9)) {
-            panel->confirm_timer = 16;
+            panel->confirm_timer = MENU_LIST_SCROLL_DOWN_STEP;
         }
     } else if (buttons & PADL1) {
         row_limit = panel->group_first & BYTE_MASK;

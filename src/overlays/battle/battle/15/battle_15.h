@@ -18,9 +18,7 @@ typedef ModeHandlers4 BattleSelectionEffectModeHandlers;
 
 ASSERT_PSX_SIZE(BattleSelectionEffectModeHandlers, 0x10);
 
-typedef struct BattleChoicePanelModeHandlers {
-    Callback modes[5];
-} BattleChoicePanelModeHandlers;
+typedef ModeHandlers5 BattleChoicePanelModeHandlers;
 
 ASSERT_PSX_SIZE(BattleChoicePanelModeHandlers, 0x14);
 

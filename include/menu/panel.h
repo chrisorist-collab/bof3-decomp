@@ -106,6 +106,12 @@ ASSERT_OFFSET(MenuChoicePanel, drawn_cursor, 0x0D);
 ASSERT_OFFSET(MenuChoicePanel, confirm_timer, 0x12);
 ASSERT_SIZE(MenuChoicePanel, 0x24);
 
+/* List panel row scroll offsets written to MenuChoicePanel.confirm_timer. */
+enum {
+    MENU_LIST_SCROLL_UP_STEP   = 0xF0,
+    MENU_LIST_SCROLL_DOWN_STEP = 16
+};
+
 /* What a list panel lists: the shop's item list reads a price discount (and
  * dims the whole list when it is set), the ability lists read whose abilities
  * and which type (Party_GetAbilities' arguments). */

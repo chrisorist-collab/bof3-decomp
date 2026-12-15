@@ -1113,4 +1113,11 @@ void Fishing_RunSceneFrame(void);
 /* func_801E0C20 */
 void Fishing_RunShopStep(void);
 
+/* Signed-byte pull depth step rates written to FishingState.timer_75. */
+enum {
+    FISHING_PULL_STEP_FAST   = 0xFD,
+    FISHING_PULL_STEP_MEDIUM = 0xFE,
+    FISHING_PULL_STEP_SLOW   = 0xFF
+};
+
 #endif

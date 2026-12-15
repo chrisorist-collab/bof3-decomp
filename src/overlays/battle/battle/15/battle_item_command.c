@@ -79,14 +79,14 @@ MATCH static void Battle_SelectItem(void) {
             panel->group_cursor = (old_cursor - 1);
         }
         if (panel->group_cursor < panel->group_first) {
-            panel->confirm_timer = 0xF0;
+            panel->confirm_timer = MENU_LIST_SCROLL_UP_STEP;
         }
     } else if ((trigger & PADLdown) != 0) {
         if (old_cursor < 0x7Fu) {
             panel->group_cursor = (old_cursor + 1);
         }
         if (panel->group_first + 7 <= panel->group_cursor) {
-            panel->confirm_timer = 16;
+            panel->confirm_timer = MENU_LIST_SCROLL_DOWN_STEP;
         }
     } else if ((trigger & PADL1) != 0) {
         if (panel->group_first == 0u) {

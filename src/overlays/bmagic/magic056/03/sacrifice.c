@@ -1,9 +1,7 @@
 /* magic056: one source file; the bytes show no boundary inside this image. */
 #include "magic056_03.h"
 
-typedef struct BMagicSacrificeCloneStepHandlers {
-    Callback steps[9];
-} BMagicSacrificeCloneStepHandlers;
+typedef StepHandlers9 BMagicSacrificeCloneStepHandlers;
 
 static const BMagicSacrificeCloneStepHandlers s_BMagicSacrificeCloneStepHandlers;
 static Callback                               s_BMagicSacrificeDomeStepHandlers[3];
