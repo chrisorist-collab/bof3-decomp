@@ -32,7 +32,8 @@ MATCH void Area_RyuDreamTilesPlace(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH void func_801F2F14(void) {
+/* func_801F2F14 */
+MATCH void Area_RyuDreamTilesWaitFlag(void) {
     switch (COORD_INT(SELF(Actor)->pos.x)) {
         case 0:
             if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 20)) {
@@ -91,7 +92,8 @@ MATCH void Area_RyuDreamTilesFade(void) {
     }
 }
 
-MATCH void func_801F3234(void) {
+/* func_801F3234 */
+MATCH void Area_RyuDreamDrawSparkRing(void) {
     TILE_1* tile;
     s32     depth;
     s32     flag;
@@ -171,7 +173,8 @@ MATCH void Area_RyuDreamUpdateShadeDown(void) {
     SYS_DISPATCH_BYTE(g_AreaRyuDreamShadeDownHandlers, SELF(Actor)->vars[1]);
 }
 
-MATCH void func_801F36CC(void) {
+/* func_801F36CC */
+MATCH void Area_RyuDreamShadeDownStart(void) {
     Actor* task;
 
     task = SELF(Actor);
@@ -182,11 +185,12 @@ MATCH void func_801F36CC(void) {
     task->tint.delta.g          = -60;
     task->tint.delta.r          = -60;
     SELF(Actor)->tint.rgb.flags = 1;
-    func_801F3740();
+    Area_RyuDreamShadeDownStep();
     SELF(Actor)->vars[1] = 1;
 }
 
-MATCH void func_801F3740(void) {
+/* func_801F3740 */
+MATCH void Area_RyuDreamShadeDownStep(void) {
     s8     tune_a;
     s8     tune_b;
     s8     tune_c;
@@ -235,18 +239,20 @@ MATCH void Area_RyuDreamShadeUpStart(void) {
     work->tint.delta.b          = -0x80;
     work->tint.delta.g          = -0x80;
     work->tint.delta.r          = -0x80;
-    func_801F390C();
+    Area_RyuDreamShadeUpStep();
     SELF(Actor)->vars[1] = 1;
 }
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_FadeActorTint.inc.c"
 
-MATCH void func_801F390C(void) {
+/* func_801F390C */
+MATCH void Area_RyuDreamShadeUpStep(void) {
     AREA_FADE_ACTOR_TINT_BODY(4);
 }
 
-MATCH void func_801F3A38(void) {
+/* func_801F3A38 */
+MATCH void Area_RyuDreamAnswerRoute(void) {
     SYS_SetFlag(g_SaveData.scene_event_flags, 125);
     if (g_UIMessageChoice == 0) {
         Game_SetScriptActive();

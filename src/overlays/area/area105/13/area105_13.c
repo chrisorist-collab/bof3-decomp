@@ -1,45 +1,51 @@
 /* area105: one source file; the bytes show no boundary inside this image. */
 #include "area105_13.h"
 
-static void func_801F2D9C(s32 phase);
+/* func_801F2D9C */
+static void Area_TideDrawQuads(s32 phase);
 
 /* func_801F2C04 */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_TideWaitScenarioProgress(void) {
     if (SCENARIO_PROGRESS == 0x20C) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
         SELF(Actor)->header.step++;
     }
 }
 
-MATCH void func_801F2C94(void) {
+/* func_801F2C94 */
+MATCH void Area_TideWaitSceneMode1(void) {
     if (g_AreaSceneMode == 1) {
         SELF(Actor)->header.step += 1;
-        func_801F2D9C(0);
+        Area_TideDrawQuads(0);
     }
 }
 
-MATCH void func_801F2CDC(void) {
+/* func_801F2CDC */
+MATCH void Area_TideWaitSceneMode2(void) {
     if (g_AreaSceneMode == 2) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
         SELF(Actor)->header.step++;
     }
-    func_801F2D9C(0);
+    Area_TideDrawQuads(0);
 }
 
-MATCH void func_801F2D38(void) {
+/* func_801F2D38 */
+MATCH void Area_TideAnimateAndClear(void) {
     SELF(Actor)->timer++;
     if (g_AreaSceneMode == 0) {
         Actor_Clear();
     }
-    func_801F2D9C(SELF(Actor)->timer);
+    Area_TideDrawQuads(SELF(Actor)->timer);
 }
 
 /* Draws the three cell-row quads: the texture window, a semi-transparent quad a row, and the
  * final 0x100-wide window. */
-MATCH static void func_801F2D9C(s32 phase) {
+/* func_801F2D9C */
+MATCH static void Area_TideDrawQuads(s32 phase) {
     POLY_FT4* prim;
     RECT*     tw;
     s32       depth;
@@ -101,7 +107,8 @@ MATCH static void Area_StartGeneFoundEvent(void) {
     g_SaveData.scene_event.selection = 9;
 }
 
-MATCH void func_801F3180(void) {
+/* func_801F3180 */
+MATCH void Area_TideRunBlockEvent(void) {
     s8* state;
 
     state = &g_SaveData.scene_event.step;
@@ -120,7 +127,8 @@ MATCH void func_801F3180(void) {
     }
 }
 
-MATCH s32 func_801F3210(s32 x, s32 y) {
+/* func_801F3210 */
+MATCH s32 Area_TideCheckBlockedStep(s32 x, s32 y) {
     u32 facing;
 
     if (g_ScenarioState.scenario_id < SCENARIO_JUNK_TOWN) {
@@ -143,7 +151,8 @@ MATCH s32 func_801F3210(s32 x, s32 y) {
     return 0;
 }
 
-MATCH void func_801F32B0(void) {
+/* func_801F32B0 */
+MATCH void Area_TideInitEntryFlag(void) {
     if (g_GameLastAreaId == AREA_ID_RHAPALA_WORLD_MAP) {
         if (g_GameCellType == 0) {
             SYS_SetFlag(g_SaveData.scene_event_flags, 79);
@@ -155,4 +164,5 @@ MATCH void func_801F32B0(void) {
 }
 
 /* D_801F3320 */
-Callback g_AreaStepHandlers[4] = {func_801F2C48, func_801F2C94, func_801F2CDC, func_801F2D38};
+Callback g_AreaStepHandlers[4] = {Area_TideWaitScenarioProgress, Area_TideWaitSceneMode1, Area_TideWaitSceneMode2,
+                                  Area_TideAnimateAndClear};

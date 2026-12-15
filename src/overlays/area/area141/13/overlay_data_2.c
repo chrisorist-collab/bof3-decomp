@@ -80,12 +80,9 @@ u8       D_801F4CEC[60] ALIGNED(4) = {0xD0, 0x00, 0x00, 0x00, 0xD0, 0x08, 0x80, 
                                       0xD0, 0x00, 0x00, 0x04, 0xFE, 0xFF, 0x00, 0x00, 0xF1, 0x0C, 0x7D, 0xD0,
                                       0x00, 0x00, 0x02, 0xFD, 0xD0, 0x00, 0x00, 0x07, 0xFE, 0xFF, 0x00, 0x00};
 u8*      D_801F4D28[4] = {(u8*)D_801F4CEC, (u8*)D_801F4CEC + 0xC, (u8*)D_801F4CEC + 0x18, (u8*)D_801F4CEC + 0x2C};
-Callback D_801F4D38[6] ALIGNED(4) = {(Callback)func_801F3A38,
-                                     (Callback)UI_MessageClear,
-                                     (Callback)Area_RyuDreamShadeOff,
-                                     (Callback)Area_WalkToColumn69,
-                                     (Callback)Area_RyuDreamUpdateShadeDown,
-                                     (Callback)Area_RyuDreamUpdateShadeUp};
+Callback D_801F4D38[6] ALIGNED(4) = {(Callback)Area_RyuDreamAnswerRoute,     (Callback)UI_MessageClear,
+                                     (Callback)Area_RyuDreamShadeOff,        (Callback)Area_WalkToColumn69,
+                                     (Callback)Area_RyuDreamUpdateShadeDown, (Callback)Area_RyuDreamUpdateShadeUp};
 /* D_801F4D50 */
 AreaLoad g_AreaLoad               = {
     D_801F47F4 + 0xC4,

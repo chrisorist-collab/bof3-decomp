@@ -4,20 +4,28 @@ jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "T
 jtbl_801F2C18 = { addr = 0x801F2C18, type = "Callback", size = 0xD0, source = "The switch table of func_801F3D28: 52 jump targets of its jr dispatch." }
 Area_RyuDreamTilesUpdate = { addr = 0x801F2CE8, type = "func", source = "Dispatches the tile effect's steps; port routine at the same address as evidence" }
 Area_RyuDreamTilesPlace = { addr = 0x801F2D2C, type = "func", source = "Sets the tile rectangle its variant names; port routine as evidence" }
+Area_RyuDreamTilesWaitFlag = { addr = 0x801F2F14, type = "func", source = "Waits for the story flag or scene mode matching pos.x (0..4) before advancing tile step." }
 Area_RyuDreamTilesFade = { addr = 0x801F2FE4, type = "func", source = "Fades the tile rectangle's palette; port routine as evidence" }
+Area_RyuDreamDrawSparkRing = { addr = 0x801F3234, type = "func", source = "Draws a 16x16 rotating spiral of semi-transparent TILE_1 sparkles when within 21 cells of the camera." }
 Area_RyuDreamShadeOff = { addr = 0x801F3588, type = "func", source = "area141 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_WalkToColumn69 = { addr = 0x801F35E4, type = "func", source = "walks the script object to column 69" }
 Area_RyuDreamUpdateShadeDown = { addr = 0x801F3688, type = "func", source = "area141 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_RyuDreamShadeDownStart = { addr = 0x801F36CC, type = "func", source = "Marks actor semi-transparent at tint -60, runs one shade-down step, and sets vars[1] to 1." }
+Area_RyuDreamShadeDownStep = { addr = 0x801F3740, type = "func", source = "Advances actor by vel while darkening tint -2/frame to -0x80, hiding the actor when done." }
 Area_RyuDreamUpdateShadeUp = { addr = 0x801F3838, type = "func", source = "area141 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_RyuDreamShadeUpStart = { addr = 0x801F387C, type = "func", source = "area141 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_RyuDreamShadeUpStep = { addr = 0x801F390C, type = "func", source = "AREA_FADE_ACTOR_TINT_BODY(4) wrapper ramping tint back up." }
+Area_RyuDreamAnswerRoute = { addr = 0x801F3A38, type = "func", source = "Sets flag 125; on choice 0 starts scroll route 3, clears D_801F4DBC, starts scene event 0x34 step 0x32, and queues message 5, else message 6." }
 UI_MessageClear = { addr = 0x801F3AC0, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 5 and g_SceneEventSelection to 0xFF." }
 Area_RyuDreamInitCells = { addr = 0x801F3B04, type = "func", source = "sets the cell runs on from the story flags on entry" }
 Area_RyuDreamEvent = { addr = 0x801F3D28, type = "func", source = "event tail with the dream steps" }
 Area_StartSceneTrigger = { addr = 0x801F4158, type = "func", source = "AREA_START_SCENE_TRIGGER macro" }
+Area_RyuDreamDispatchTrigger = { addr = 0x801F4230, type = "func", source = "Dispatches actor message_id 0xC000..0xC002 to clear cell runs or start scene event 0x34 step 0/10." }
 Area_CellSetRun = { addr = 0x801F4300, type = "func", source = "Writes a horizontal or vertical run of map cells from a cell-run table." }
 Area_SpawnPairAnimated = { addr = 0x801F4400, type = "func", source = "spawns two field actors and starts their script" }
 Area_SpawnOneAnimated = { addr = 0x801F4508, type = "func", source = "spawns one field actor from a record and starts its script" }
 Area_SpawnPair = { addr = 0x801F4584, type = "func", source = "spawns two field actors from their records" }
+Area_SpawnPairFromRecord = { addr = 0x801F4674, type = "func", source = "Spawns two field actors from D_801F4E2C and D_801F4E2C + 0x11 via Actor_SpawnFromRecord." }
 Area_SpawnOne = { addr = 0x801F4764, type = "func", source = "spawns one field actor from its record" }
 g_AreaRyuDreamTilesStepHandlers = { addr = 0x801F47E8, type = "Callback", size = 0xC, source = "table Area_RyuDreamTilesUpdate dispatches by its mode, step or sub-step index" }
 g_AreaLoad = { addr = 0x801F4D50, type = "AreaLoad", size = 0x44, source = "Area program header." }

@@ -1,7 +1,15 @@
 ["emi/world02/area105/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunStep = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_TideWaitScenarioProgress = { addr = 0x801F2C48, type = "func", source = "Waits for SCENARIO_PROGRESS == 0x20C, plays area SE 2, and advances step." }
+Area_TideWaitSceneMode1 = { addr = 0x801F2C94, type = "func", source = "Waits for g_AreaSceneMode == 1, advances step, and draws tide quads at phase 0." }
+Area_TideWaitSceneMode2 = { addr = 0x801F2CDC, type = "func", source = "Waits for g_AreaSceneMode == 2, plays area SE 6 and 3, advances step, and draws tide quads at phase 0." }
+Area_TideAnimateAndClear = { addr = 0x801F2D38, type = "func", source = "Increments timer, clears actor when g_AreaSceneMode == 0, and draws tide quads at timer phase." }
+Area_TideDrawQuads = { addr = 0x801F2D9C, type = "func", source = "Draws three semi-transparent POLY_FT4 tide quads from g_Area105CellRows shifted by phase." }
 Area_StartGeneFoundEvent = { addr = 0x801F3140, type = "func", source = "Scene_StartEvent(44) is SCENE_EVENT_GENE_FOUND" }
+Area_TideRunBlockEvent = { addr = 0x801F3180, type = "func", source = "Shows MSG_AREA105_TIDE_BLOCKS_PATH and clears script and scene event once dismissed." }
+Area_TideCheckBlockedStep = { addr = 0x801F3210, type = "func", source = "Before SCENARIO_JUNK_TOWN on cell type 0, triggers scene event 0x3D if the party leader steps to y >= 30." }
+Area_TideInitEntryFlag = { addr = 0x801F32B0, type = "func", source = "When entering from AREA_ID_RHAPALA_WORLD_MAP, sets flag 79 on cell type 0 or clears it on cell type 1." }
 g_AreaStepHandlers = { addr = 0x801F3320, type = "Callback", size = 0x10, source = "routine table dispatched by Area_RunStep (Step byte)" }
 g_Area105CellRows = { addr = 0x801F3330, type = "Area105CellRow", size = 0xC, alias = true, source = "D_801F3320 + 0x10: the three cell rows func_801F2D9C draws, x, y, width and height in cells." }
 g_AreaLoad = { addr = 0x801F342C, type = "AreaLoad", size = 0x44, source = "Area program header." }

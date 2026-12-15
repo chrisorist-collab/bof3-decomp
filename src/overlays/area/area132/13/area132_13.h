@@ -14,7 +14,8 @@ extern Callback D_801F3E00[];
 extern u8*      D_801F4A88;
 
 /* The spawn slot's draw and step; the update passes the slot it advances. */
-void func_801F3560(AreaSpawnSlot* slot);
+/* func_801F3560 */
+void Area_DrawEffectSlot(AreaSpawnSlot* slot);
 
 /* func_801F3800 */
 u8* Area_FindFreeEffectRow(void);
@@ -22,8 +23,10 @@ u8* Area_FindFreeEffectRow(void);
 void Area_DoNothing(void);
 void Area_RunStep(void);
 void Area_SpawnPeriodicEffect(void);
-void func_801F2E88(void);
-void func_801F2F20(void);
+/* func_801F2E88 */
+void Area_EffectStreamStep(void);
+/* func_801F2F20 */
+void Area_EffectStreamDrain(void);
 
 void Area_ZubloRingStart(void);
 void Area_ZubloRingGrow(void);

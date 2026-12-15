@@ -138,7 +138,8 @@ MATCH static u8 Area_StartSceneTrigger(u8 x, u8 y) {
     AREA_START_SCENE_TRIGGER(D_801F4DD4, 2, 0x34);
 }
 
-MATCH void func_801F4230(Actor* actor) {
+/* func_801F4230 */
+MATCH void Area_RyuDreamDispatchTrigger(Actor* actor) {
     switch (actor->message_id) {
         case 0xC000:
             Area_CellSetRun(D_801F4D94, 0);
@@ -240,7 +241,8 @@ MATCH void Area_SpawnPair(void) {
     }
 }
 
-MATCH void func_801F4674(void) {
+/* func_801F4674 */
+MATCH void Area_SpawnPairFromRecord(void) {
     s32 first;
     s32 second;
     s32 first_index;

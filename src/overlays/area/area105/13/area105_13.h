@@ -6,13 +6,22 @@
 
 #include "overlays/area/worlds/world02.h"
 
-/* A cell row func_801F2D9C draws: its first cell and its size, in cells. */
+/* A cell row Area_TideDrawQuads draws: its first cell and its size, in cells. */
 extern AreaCellRect g_Area105CellRows[3]; /* g_AreaStepHandlers + 0x10 */
 
-void func_801F2C94(void);
-void func_801F2CDC(void);
-void func_801F2D38(void);
-
-void func_801F32B0(void);
+/* func_801F2C48 */
+void Area_TideWaitScenarioProgress(void);
+/* func_801F2C94 */
+void Area_TideWaitSceneMode1(void);
+/* func_801F2CDC */
+void Area_TideWaitSceneMode2(void);
+/* func_801F2D38 */
+void Area_TideAnimateAndClear(void);
+/* func_801F3180 */
+void Area_TideRunBlockEvent(void);
+/* func_801F3210 */
+s32  Area_TideCheckBlockedStep(s32 x, s32 y);
+/* func_801F32B0 */
+void Area_TideInitEntryFlag(void);
 
 #endif

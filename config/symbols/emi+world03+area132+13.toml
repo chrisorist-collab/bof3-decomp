@@ -6,14 +6,22 @@ Area_SpawnPeriodicEffect = { addr = 0x801F2C6C, type = "func", source = "byte cl
 Area_DoNothing = { addr = 0x801F2DA8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_UpdateMode_801F2DB0 = { addr = 0x801F2DB0, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_RunStep = { addr = 0x801F2DF4, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_EffectStreamStart = { addr = 0x801F2E38, type = "func", source = "Clears effect rows, sets timer to 64, plays area SE 12, and advances step." }
+Area_EffectStreamStep = { addr = 0x801F2E88, type = "func", source = "Spawns an effect slot every 4 frames while ticking active slots and counting down timer." }
+Area_EffectStreamDrain = { addr = 0x801F2F20, type = "func", source = "Steps active effect slots and clears the actor once none remain." }
 Area_UpdateStep_801F2F54 = { addr = 0x801F2F54, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_EffectBurstStart = { addr = 0x801F2F98, type = "func", source = "Spawns 16 radial effect slots with radius 0x80, plays area SE 6, and advances step." }
+Area_EffectBurstDrain = { addr = 0x801F3048, type = "func", source = "Steps radial burst effect slots and clears the actor once none remain." }
 Area_UpdateMode_801F307C = { addr = 0x801F307C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ZubloRingStart = { addr = 0x801F30C0, type = "func", source = "ring effect start" }
 Area_ZubloRingGrow = { addr = 0x801F312C, type = "func", source = "ring radius grows" }
 Area_ZubloRingFade = { addr = 0x801F31EC, type = "func", source = "counts down, then clears or draws the ring" }
 Area_ZubloRingDrawColumn = { addr = 0x801F3268, type = "func", source = "ring column of radius 128" }
+Area_DrawEffectSlot = { addr = 0x801F3560, type = "func", source = "Projects and draws an AreaSpawnSlot glow POLY_FT4 tinted by core_shade and shade." }
+Area_InitEffectSlot = { addr = 0x801F37A4, type = "func", source = "Initializes an AreaSpawnSlot at the actor's position with radius 128, shade 64, and life 32." }
 Area_FindFreeEffectRow = { addr = 0x801F3800, type = "func", source = "first work row whose in-use byte is zero" }
 Area_ClearEffectRows = { addr = 0x801F385C, type = "func", source = "clears the in-use byte of each of the 32 work rows" }
+Area_UpdateEffectSlots = { addr = 0x801F38B0, type = "func", source = "Steps and draws all active effect slots in AREA_WORK, returning 1 while any remain." }
 Area_PickAnimByDirection = { addr = 0x801F3A24, type = "func", source = "animation 0x40 or 0x41 by the direction bit" }
 Area_SpawnType73 = { addr = 0x801F3A64, type = "func", source = "spawns actor type 73" }
 Area_SpawnType73Pair = { addr = 0x801F3AEC, type = "func", source = "spawns two actors of type 73" }

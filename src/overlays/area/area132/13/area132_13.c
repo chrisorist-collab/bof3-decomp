@@ -2,8 +2,10 @@
 #include "hooks/viewport.h"
 #include "area132_13.h"
 
-static void func_801F37A4(u8* effect);
-static u8   func_801F38B0(void);
+/* func_801F37A4 */
+static void Area_InitEffectSlot(u8* effect);
+/* func_801F38B0 */
+static u8   Area_UpdateEffectSlots(void);
 static void Area_ZubloRingDrawColumn(void);
 
 /* func_801F2C04 */
@@ -47,32 +49,35 @@ MATCH void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 
-MATCH static void func_801F2E38(void) {
+/* func_801F2E38 */
+MATCH static void Area_EffectStreamStart(void) {
     Area_ClearEffectRows();
     SELF(Actor)->timer = 64;
     SELF(Actor)->header.step += 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
 }
 
-MATCH void func_801F2E88(void) {
+/* func_801F2E88 */
+MATCH void Area_EffectStreamStep(void) {
     u8* result;
     u8  count;
 
     if (!(SELF(Actor)->timer & 0x3)) {
         result = Area_FindFreeEffectRow();
         if (result != 0) {
-            func_801F37A4(result);
+            Area_InitEffectSlot(result);
         }
     }
-    func_801F38B0();
+    Area_UpdateEffectSlots();
     ACTOR_COUNT_DOWN(SELF(Actor), count, timer);
     if (count == 0) {
         SELF(Actor)->header.step += 1;
     }
 }
 
-MATCH void func_801F2F20(void) {
-    if (!(func_801F38B0() & BYTE_MASK)) {
+/* func_801F2F20 */
+MATCH void Area_EffectStreamDrain(void) {
+    if (!(Area_UpdateEffectSlots() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
@@ -82,7 +87,8 @@ MATCH static void Area_UpdateStep_801F2F54(void) {
     SYS_DISPATCH_BYTE(D_801F3DF8, SELF(Actor)->header.step);
 }
 
-MATCH static void func_801F2F98(void) {
+/* func_801F2F98 */
+MATCH static void Area_EffectBurstStart(void) {
     u8             i;
     AreaSpawnSlot* effect;
 
@@ -93,7 +99,7 @@ MATCH static void func_801F2F98(void) {
     do {
         effect = (AreaSpawnSlot*)Area_FindFreeEffectRow();
         if (effect != NULL) {
-            func_801F37A4((u8*)effect);
+            Area_InitEffectSlot((u8*)effect);
             effect->radius    = 0x80;
             effect->rim_shade = i;
         }
@@ -103,8 +109,9 @@ MATCH static void func_801F2F98(void) {
     SELF(Actor)->header.step++;
 }
 
-MATCH static void func_801F3048(void) {
-    if (!(func_801F38B0() & BYTE_MASK)) {
+/* func_801F3048 */
+MATCH static void Area_EffectBurstDrain(void) {
+    if (!(Area_UpdateEffectSlots() & BYTE_MASK)) {
         Actor_Clear();
     }
 }
@@ -154,7 +161,7 @@ MATCH static void Area_ZubloRingDrawColumn(void) {
 
 /* Draws the spawn slot's glow as a textured quad; its corner shades come from the slot's colour and shade flags. */
 /* func_801F3560 */
-MATCH void func_801F3560(AreaSpawnSlot* slot) {
+MATCH void Area_DrawEffectSlot(AreaSpawnSlot* slot) {
     DVECTOR   screen;
     u16       size[2];
     s32*      object;
@@ -208,7 +215,8 @@ MATCH void func_801F3560(AreaSpawnSlot* slot) {
     }
 }
 
-MATCH static void func_801F37A4(u8* effect) {
+/* func_801F37A4 */
+MATCH static void Area_InitEffectSlot(u8* effect) {
     Actor*         work = SELF(Actor);
     AreaSpawnSlot* slot = (AreaSpawnSlot*)effect;
 
@@ -253,7 +261,8 @@ MATCH static void Area_ClearEffectRows(void) {
     } while (i < 32u);
 }
 
-MATCH static u8 func_801F38B0(void) {
+/* func_801F38B0 */
+MATCH static u8 Area_UpdateEffectSlots(void) {
     u8 scratch[32];
     u8 result;
     u8 index;
@@ -277,7 +286,7 @@ MATCH static u8 func_801F38B0(void) {
             if (--D_801F4A88[2] == 0) {
                 D_801F4A88[0] = 0;
             }
-            func_801F3560((AreaSpawnSlot*)D_801F4A88);
+            Area_DrawEffectSlot((AreaSpawnSlot*)D_801F4A88);
             result = 1;
         }
         index += 1;
@@ -391,5 +400,5 @@ MATCH static void Area_ColonyDrawGradient(void) {
 Callback g_AreaModeHandlers[3] = {Area_EffectStart, Area_SpawnPeriodicEffect, Area_DoNothing};
 Callback D_801F3DE4[2]         = {Area_RunStep, Area_UpdateStep_801F2F54};
 /* D_801F3DEC */
-Callback g_AreaStepHandlers[3] = {func_801F2E38, func_801F2E88, func_801F2F20};
-Callback D_801F3DF8[2]         = {func_801F2F98, func_801F3048};
+Callback g_AreaStepHandlers[3] = {Area_EffectStreamStart, Area_EffectStreamStep, Area_EffectStreamDrain};
+Callback D_801F3DF8[2]         = {Area_EffectBurstStart, Area_EffectBurstDrain};
