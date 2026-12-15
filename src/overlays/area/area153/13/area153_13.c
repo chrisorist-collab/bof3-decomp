@@ -2,7 +2,7 @@
 #include "area153_13.h"
 
 /* area153's code in link order: one translation unit for the whole .text run. */
-#include "overlays/area/shared/func_801F2C04.inc.c"
+#include "overlays/area/shared/Area_SetChoiceScriptArgs.inc.c"
 
 /* func_801F2C5C */
 MATCH static void Area_DoNothing(void) {
@@ -185,7 +185,7 @@ u8 g_AreaScript0[4] = {255, 0, 0, 0};
 
 u8* g_AreaScripts[1] = {g_AreaScript0};
 
-Callback g_AreaSteps[1] = {func_801F2C04};
+Callback g_AreaSteps[1] = {Area_SetChoiceScriptArgs};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

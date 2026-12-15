@@ -1,2 +1,3 @@
 ["emi/world01/area054/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_StartScriptSelectionEvent = { addr = 0x801F2C04, type = "func", source = "Starts scene event 0x2C and writes the area's AREA_SCRIPT_SELECTION into g_SaveData.scene_event.selection." }

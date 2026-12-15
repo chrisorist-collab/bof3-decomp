@@ -48,16 +48,24 @@ void Area_DrawHUDValue(s16 x, s16 y);
 void Area_Update(void);
 
 void UI_MessageClearOnCancel(void);
-void func_801F3060(void);
-void func_801F30EC(void);
+/* func_801F3060 */
+void Area_InitSceneSpriteActor(void);
+/* func_801F30EC */
+void Area_SelectWorldMapKeyScript(void);
 void Area_WidenActor(void);
 void Area_RequestRestartOnEntryChange(void);
 void Area_SlideScreenLeft(void);
 void Area_SlideScreenX(void);
 void Area_SlideHUDBannerLeft(void);
 void Area_SetScreenBottom(void);
-void func_801F3828(void);
-void func_801F3928(void);
+/* func_801F34A0 */
+void Area_RunStepAndSubStep(void);
+/* func_801F3750 */
+void Area_RaiseHUDBanner(void);
+/* func_801F3828 */
+void Area_HoldHUDBanner(void);
+/* func_801F3928 */
+void Area_LowerHUDBanner(void);
 void Area_ActorSpawnFlock(void);
 void Area_ActorStartFlying(void);
 void func_801F4610(void);

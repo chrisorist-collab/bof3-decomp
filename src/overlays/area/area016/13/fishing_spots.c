@@ -112,13 +112,14 @@ u8 g_AreaManilloName[12] = "Manillo";
 /* Step handlers. */
 /* D_801F5100 */
 Callback g_AreaCellCodeStepHandlers[5] = {
-    func_801F3060, func_801F30EC, Area_WidenActor, Area_RequestRestartOnEntryChange, Area_ActorZoomOut,
+    Area_InitSceneSpriteActor, Area_SelectWorldMapKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
+    Area_ActorZoomOut,
 };
 
 /* D_801F5114 */
 Callback g_AreaScreenModeHandlers[2] = {
     Area_ActorNextStep,
-    func_801F34A0,
+    Area_RunStepAndSubStep,
 };
 
 /* Shared code, placed here for link order. */
@@ -127,9 +128,9 @@ Callback g_AreaScreenModeHandlers[2] = {
 /* D_801F512C */
 Callback g_AreaSubStepHandlers[4] = {
     Area_SetScreenBottom,
-    func_801F3750,
-    func_801F3828,
-    func_801F3928,
+    Area_RaiseHUDBanner,
+    Area_HoldHUDBanner,
+    Area_LowerHUDBanner,
 };
 
 /* Sprite cells: w, h, u0, v0 per sprite id. */

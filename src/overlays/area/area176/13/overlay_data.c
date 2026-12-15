@@ -89,5 +89,5 @@ AreaLoad g_AreaLoad                = {
     D_801F36F0,
     NULL,
     &D_801F36F0[29],
-    func_801F32D8,
+    Area_FairyVillageResetReturn,
 };

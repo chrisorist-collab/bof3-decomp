@@ -2,7 +2,7 @@
 #include "area187_13.h"
 
 /* area187's code in link order: one translation unit for the whole .text run. */
-#include "overlays/area/shared/func_801F2C04.inc.c"
+#include "overlays/area/shared/Area_SetChoiceScriptArgs.inc.c"
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
@@ -147,7 +147,7 @@ u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
 u8 D_801F35CC[12] = {8, 0, 1, 0, 4, 0, 5, 0, 7, 0, 9, 0};
 
-Callback g_AreaSteps[2] = {func_801F2C04, UI_MessageClearOnCancel};
+Callback g_AreaSteps[2] = {Area_SetChoiceScriptArgs, UI_MessageClearOnCancel};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

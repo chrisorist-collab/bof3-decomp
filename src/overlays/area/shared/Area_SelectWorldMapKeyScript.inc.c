@@ -1,6 +1,7 @@
 #include "overlays/area/shared/WorldMap_SelectKeyScript.inc.c"
 
-MATCH void func_801F30EC(void) {
+/* func_801F30EC */
+MATCH void Area_SelectWorldMapKeyScript(void) {
     Actor* scratch;
     s32    i;
     u32    key;

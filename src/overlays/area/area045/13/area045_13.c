@@ -13,9 +13,9 @@ MATCH void Fishing_ShowLocation(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_StepByCellCode.inc.c"
 
-#include "overlays/area/shared/func_801F3060.inc.c"
+#include "overlays/area/shared/Area_InitSceneSpriteActor.inc.c"
 
-#include "overlays/area/shared/func_801F30EC.inc.c"
+#include "overlays/area/shared/Area_SelectWorldMapKeyScript.inc.c"
 
 static void Area_SetScreenOrigin(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
@@ -37,7 +37,7 @@ MATCH static void Area_UpdateMode_801F341C(void) {
 
 static void Area_RunStep(void);
 static void Area_UpdateSubStepByWork0(void);
-#include "overlays/area/shared/func_801F34A0.inc.c"
+#include "overlays/area/shared/Area_RunStepAndSubStep.inc.c"
 
 /* func_801F34C8 */
 MATCH static void Area_RunStep(void) {

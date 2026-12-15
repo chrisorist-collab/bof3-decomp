@@ -52,7 +52,8 @@ extern Callback g_AreaFlockModeHandlers[3];
 extern Callback g_AreaMode2ModeHandlers[2];
 
 void UI_MessageClearOnCancel(void);
-void func_801F30EC(void);
+/* func_801F30EC */
+void Area_SelectWorldMapKeyScript(void);
 /* func_801F32A0 */
 void Area_RequestRestartOnEntryChange(void);
 /* func_801F3460 */
@@ -66,8 +67,14 @@ void Area_Update(void);
 void Area_SlideHUDBannerLeft(void);
 /* func_801F36D0 */
 void Area_SetScreenBottom(void);
-void func_801F3828(void);
-void func_801F3928(void);
+/* func_801F34A0 */
+void Area_RunStepAndSubStep(void);
+/* func_801F3750 */
+void Area_RaiseHUDBanner(void);
+/* func_801F3828 */
+void Area_HoldHUDBanner(void);
+/* func_801F3928 */
+void Area_LowerHUDBanner(void);
 /* func_801F3B00 */
 /* func_801F40C4 */
 void Area_DrawHUDValue(s16 x, s16 y);

@@ -5,7 +5,8 @@ MATCH void Area_PinActorToScrollX(void) {
     }
 }
 
-MATCH s32 func_801F3378(u16 handler_x, u16 handler_y) {
+/* func_801F3378 */
+MATCH s32 Area_FairyVillageCheckEventCell(u16 handler_x, u16 handler_y) {
     if (handler_x == 0x3F && handler_y == 0xE && g_Game.members[0].facing == FACING_UP) {
         if (g_ScenarioState.scenario_id >= SCENARIO_ADULT_DAUNA) {
             g_SaveData.scene_event.mode = 0x1A;
@@ -17,7 +18,8 @@ MATCH s32 func_801F3378(u16 handler_x, u16 handler_y) {
     return 0;
 }
 
-MATCH u16 func_801F33E4(s32 entry_x, s32 entry_y) {
+/* func_801F33E4 */
+MATCH u16 Area_FairyVillageDolphinReturnFromCell(s32 entry_x, s32 entry_y) {
     u8* flag;
 
     if ((u32)(FIX_INT(entry_x) - 65) < 4 && (u32)(FIX_INT(entry_y) - 20) < 4) {

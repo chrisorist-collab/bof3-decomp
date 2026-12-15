@@ -1,7 +1,7 @@
 /* The screen slide, zoom and HUD banner routines shared by the area overlays. */
 #include "area016_13.h"
 
-#include "overlays/area/shared/func_801F30EC.inc.c"
+#include "overlays/area/shared/Area_SelectWorldMapKeyScript.inc.c"
 
 static void Area_SetScreenOrigin(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
@@ -21,7 +21,7 @@ MATCH static void Area_UpdateMode_801F341C(void) {
 
 #include "overlays/area/shared/Area_ActorNextStep.inc.c"
 
-#include "overlays/area/shared/func_801F34A0.inc.c"
+#include "overlays/area/shared/Area_RunStepAndSubStep.inc.c"
 
 /* func_801F34C8 */
 #include "overlays/area/shared/Area_RunStep.inc.c"

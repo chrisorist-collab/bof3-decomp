@@ -2,12 +2,15 @@
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 UI_MessageClearOnCancel = { addr = 0x801F2C04, type = "func", source = "Sets g_SceneEventStep to 2 when the menu selection is idle, and clears the message request." }
 Area_StepByCellCode = { addr = 0x801F2EEC, type = "func", source = "AREA_STEP_BY_CELL_CODE macro" }
+Area_InitSceneSpriteActor = { addr = 0x801F3060, type = "func", source = "Initializes the world-map scene sprite actor flags, draw layer, tint, and mode." }
+Area_SelectWorldMapKeyScript = { addr = 0x801F30EC, type = "func", source = "Dispatches the world-map key script selection table for the active region." }
 Area_WidenActor = { addr = 0x801F3224, type = "func", source = "same body as emi/world03/area115/13@0x801F3228 Area_WidenActor" }
 Area_RequestRestartOnEntryChange = { addr = 0x801F32A0, type = "func", source = "same body as emi/world00/area033/13@0x801F31D4 Area_RequestRestartOnEntryChange" }
 Area_ActorZoomOut = { addr = 0x801F3360, type = "func", source = "Centres the actor on the screen and shrinks the scale at +0x40 by 0x2000 each frame; when the timer at byte 0x09 reaches 0 it frees the actor if g_GameRequest is GAME_REQUEST_AREA_CHANGE, otherwise it ends the shrink and resets its scratch state." }
 Area_SetScreenOrigin = { addr = 0x801F3400, type = "func", source = "Sets the actor screen_x to 0xA0 and screen_y to 0x50." }
 Area_UpdateMode_801F341C = { addr = 0x801F341C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ActorNextStep = { addr = 0x801F3460, type = "func", source = "Zeroes the work bytes 0x09 and 0x0B and adds 1 to header.mode (byte 0x01)." }
+Area_RunStepAndSubStep = { addr = 0x801F34A0, type = "func", source = "Runs Area_RunStep followed by Area_UpdateSubStepByWork0." }
 Area_RunStep = { addr = 0x801F34C8, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_SlideScreenLeft = { addr = 0x801F350C, type = "func", source = "Sets the actor screen_x to -0x30 and adds 1 to header.step (byte 0x02), when D_801454F2 is not 2 and no script is active." }
 Area_SlideScreenX = { addr = 0x801F355C, type = "func", source = "Adds ACTOR_SCREEN_X_STEP to the screen origin of the work record and, once it reaches ACTOR_SCREEN_X_THRESHOLD, adds 1 to the step (byte 0x02); runs Area_Update." }
@@ -15,6 +18,9 @@ Area_Update = { addr = 0x801F35B8, type = "func", source = "Area frame update th
 Area_SlideHUDBannerLeft = { addr = 0x801F3608, type = "func", source = "same body as emi/world00/area033/13@0x801F353C Area_SlideHUDBannerLeft" }
 Area_UpdateSubStepByWork0 = { addr = 0x801F368C, type = "func", source = "dispatch table indexed by the actor unk_03" }
 Area_SetScreenBottom = { addr = 0x801F36D0, type = "func", source = "Sets the actor screen_y to 0xF0 and adds 1 to byte 0x03, when D_801454F2 is 0 or byte 0x0B is 0, no message is requested and no script is active." }
+Area_RaiseHUDBanner = { addr = 0x801F3750, type = "func", source = "Slides the world-map HUD value banner upward into view." }
+Area_HoldHUDBanner = { addr = 0x801F3828, type = "func", source = "Holds the world-map HUD value banner visible while counting its display timer." }
+Area_LowerHUDBanner = { addr = 0x801F3928, type = "func", source = "Slides the world-map HUD value banner downward off-screen." }
 Area_DrawHUDSprite = { addr = 0x801F39D8, type = "func", source = "Draws one sprite at (x, y) from the four-byte (w, h, u0, v0) cell selected by sprite_id, clut WORLD_SPRITE_CLUT; Area_DrawHUD calls it with ids 0 to 3 and the WorldMapMarker step." }
 Area_DrawHUD = { addr = 0x801F3B00, type = "func", source = "Draws the area HUD at (x, y) when a g_AreaDrawFlags draw bit is set: sprite 0, then the button sprite of the WorldMapMarker matching g_InputMasks[FIELD_INPUT_INTERACT] at y + 8 and the one matching g_InputMasks[FIELD_INPUT_PERSONAL_ACTION] at y + 0x10, sprite 3 when the target cell or walk flags block, and Area_DrawGradientDiamond at (x + 0x18, y + 0x18)." }
 Area_DrawGradientDiamond = { addr = 0x801F3ECC, type = "func", source = "Builds the diamond (-10,0), (0,-4), (0,4), (10,0), turns it by g_AreaCameraAngle, projects it and queues one POLY_G4 at (x - 0x9E, y - 0x76); Area_DrawHUD calls it with its x and y plus 0x18." }

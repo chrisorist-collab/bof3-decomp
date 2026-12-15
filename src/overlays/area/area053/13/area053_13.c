@@ -1,7 +1,7 @@
 /* area053: one source file; the bytes show no boundary inside this image. */
 #include "area053_13.h"
 
-#include "overlays/area/shared/func_801F2C04.inc.c"
+#include "overlays/area/shared/Area_SetChoiceScriptArgs.inc.c"
 
 /* func_801F2C5C */
 MATCH static void Area_DoNothing(void) {
@@ -192,7 +192,7 @@ u8 g_AreaCameraScript3[12] = {161, 6, 244, 9, 0, 140, 162, 244, 12, 128, 60, 239
 
 u8* g_AreaCameraScripts[4] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2, g_AreaCameraScript3};
 
-Callback g_AreaSteps[2] = {func_801F2C04, Area_DoNothing_801F2C64};
+Callback g_AreaSteps[2] = {Area_SetChoiceScriptArgs, Area_DoNothing_801F2C64};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

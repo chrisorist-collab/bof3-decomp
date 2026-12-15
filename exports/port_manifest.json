@@ -24139,15 +24139,15 @@
         [2149526532,52,"UI_MessageClearOnCancel"],
         [2149526584,692,"Fishing_ShowLocation"],
         [2149527276,372,"Area_StepByCellCode"],
-        [2149527648,140,"func_801F3060"],
-        [2149527788,312,"func_801F30EC"],
+        [2149527648,140,"Area_InitSceneSpriteActor"],
+        [2149527788,312,"Area_SelectWorldMapKeyScript"],
         [2149528100,124,"Area_WidenActor"],
         [2149528224,192,"Area_RequestRestartOnEntryChange"],
         [2149528416,160,"Area_ActorZoomOut"],
         [2149528576,28,"Area_SetScreenOrigin"],
         [2149528604,68,"Area_UpdateMode_801F341C"],
         [2149528672,64,"Area_ActorNextStep"],
-        [2149528736,40,"func_801F34A0"],
+        [2149528736,40,"Area_RunStepAndSubStep"],
         [2149528776,68,"Area_RunStep"],
         [2149528844,80,"Area_SlideScreenLeft"],
         [2149528924,92,"Area_SlideScreenX"],
@@ -24155,9 +24155,9 @@
         [2149529096,132,"Area_SlideHUDBannerLeft"],
         [2149529228,68,"Area_UpdateSubStepByWork0"],
         [2149529296,128,"Area_SetScreenBottom"],
-        [2149529424,216,"func_801F3750"],
-        [2149529640,256,"func_801F3828"],
-        [2149529896,176,"func_801F3928"],
+        [2149529424,216,"Area_RaiseHUDBanner"],
+        [2149529640,256,"Area_HoldHUDBanner"],
+        [2149529896,176,"Area_LowerHUDBanner"],
         [2149530072,296,"Area_DrawHUDSprite"],
         [2149530368,972,"Area_DrawHUD"],
         [2149531340,504,"Area_DrawGradientDiamond"],
@@ -25871,15 +25871,15 @@
         [2149526532,52,"UI_MessageClearOnCancel"],
         [2149526584,692,"Fishing_ShowLocation"],
         [2149527276,372,"Area_StepByCellCode"],
-        [2149527648,140,"func_801F3060"],
-        [2149527788,312,"func_801F30EC"],
+        [2149527648,140,"Area_InitSceneSpriteActor"],
+        [2149527788,312,"Area_SelectWorldMapKeyScript"],
         [2149528100,124,"Area_WidenActor"],
         [2149528224,192,"Area_RequestRestartOnEntryChange"],
         [2149528416,160,"Area_ActorZoomOut"],
         [2149528576,28,"Area_SetScreenOrigin"],
         [2149528604,68,"Area_UpdateMode_801F341C"],
         [2149528672,64,"Area_ActorNextStep"],
-        [2149528736,40,"func_801F34A0"],
+        [2149528736,40,"Area_RunStepAndSubStep"],
         [2149528776,68,"Area_RunStep"],
         [2149528844,80,"Area_SlideScreenLeft"],
         [2149528924,92,"Area_SlideScreenX"],
@@ -25887,9 +25887,9 @@
         [2149529096,132,"Area_SlideHUDBannerLeft"],
         [2149529228,68,"Area_UpdateSubStepByWork0"],
         [2149529296,128,"Area_SetScreenBottom"],
-        [2149529424,216,"func_801F3750"],
-        [2149529640,256,"func_801F3828"],
-        [2149529896,176,"func_801F3928"],
+        [2149529424,216,"Area_RaiseHUDBanner"],
+        [2149529640,256,"Area_HoldHUDBanner"],
+        [2149529896,176,"Area_LowerHUDBanner"],
         [2149530072,296,"Area_DrawHUDSprite"],
         [2149530368,972,"Area_DrawHUD"],
         [2149531340,504,"Area_DrawGradientDiamond"],
@@ -26275,7 +26275,7 @@
       ],
       "disc_id":"BIN/WORLD01/AREA053.EMI#13",
       "funcs":[
-        [2149526532,88,"func_801F2C04"],
+        [2149526532,88,"Area_SetChoiceScriptArgs"],
         [2149526620,8,"Area_DoNothing"],
         [2149526628,8,"Area_DoNothing_801F2C64"]
       ],
@@ -26301,7 +26301,7 @@
       ],
       "disc_id":"BIN/WORLD01/AREA054.EMI#13",
       "funcs":[
-        [2149526532,64,"func_801F2C04"]
+        [2149526532,64,"Area_StartScriptSelectionEvent"]
       ],
       "id":"emi/world01/area054/13",
       "imports":[],
@@ -27822,7 +27822,7 @@
       ],
       "disc_id":"BIN/WORLD02/AREA090.EMI#13",
       "funcs":[
-        [2149526532,88,"func_801F2C04"],
+        [2149526532,88,"Area_SetChoiceScriptArgs"],
         [2149526620,8,"Area_DoNothing"]
       ],
       "id":"emi/world02/area090/13",
@@ -27935,7 +27935,7 @@
       ],
       "disc_id":"BIN/WORLD02/AREA093.EMI#13",
       "funcs":[
-        [2149526532,64,"func_801F2C04"]
+        [2149526532,64,"Area_StartScriptSelectionEvent"]
       ],
       "id":"emi/world02/area093/13",
       "imports":[],
@@ -29483,7 +29483,7 @@
       ],
       "disc_id":"BIN/WORLD03/AREA123.EMI#13",
       "funcs":[
-        [2149526532,64,"func_801F2C04"]
+        [2149526532,64,"Area_StartScriptSelectionEvent"]
       ],
       "id":"emi/world03/area123/13",
       "imports":[],
@@ -31055,7 +31055,7 @@
       ],
       "disc_id":"BIN/WORLD04/AREA153.EMI#13",
       "funcs":[
-        [2149526532,88,"func_801F2C04"],
+        [2149526532,88,"Area_SetChoiceScriptArgs"],
         [2149526620,8,"Area_DoNothing"]
       ],
       "id":"emi/world04/area153/13",
@@ -31082,7 +31082,7 @@
       ],
       "disc_id":"BIN/WORLD04/AREA154.EMI#13",
       "funcs":[
-        [2149526532,88,"func_801F2C04"],
+        [2149526532,88,"Area_SetChoiceScriptArgs"],
         [2149526620,8,"Area_DoNothing"]
       ],
       "id":"emi/world04/area154/13",
@@ -32184,18 +32184,14 @@
         [2149528020,40,"Fairy_AnswerKnowsWhatToDo"],
         [2149528060,100,"UI_MessageAnswerSet"],
         [2149528160,120,"FairySinger_AnswerHearSong"],
-        [2149528280,80,"func_801F32D8"],
+        [2149528280,80,"Area_FairyVillageResetReturn"],
         [2149528360,32,"Area_QueueSelectEffect"],
         [2149528392,48,"Area_PinActorToScrollX"],
-        [2149528440,108,"func_801F3378"],
-        [2149528548,144,"func_801F33E4"]
+        [2149528440,108,"Area_FairyVillageCheckEventCell"],
+        [2149528548,144,"Area_FairyVillageDolphinReturnFromCell"]
       ],
       "id":"emi/world04/area176/13",
-      "imports":[
-        [2149528280,"Area_FairyVillageDisarmReturn"],
-        [2149528440,"Area_FairyVillageCheckEventCell"],
-        [2149528548,"Area_FairyVillageDolphinReturnFromCell"]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":228,
       "ptr_aliases":[],
@@ -32254,18 +32250,14 @@
         [2149528020,40,"Fairy_AnswerKnowsWhatToDo"],
         [2149528060,100,"UI_MessageAnswerSet"],
         [2149528160,120,"FairySinger_AnswerHearSong"],
-        [2149528280,80,"func_801F32D8"],
+        [2149528280,80,"Area_FairyVillageResetReturn"],
         [2149528360,32,"Area_QueueSelectEffect"],
         [2149528392,48,"Area_PinActorToScrollX"],
-        [2149528440,108,"func_801F3378"],
-        [2149528548,144,"func_801F33E4"]
+        [2149528440,108,"Area_FairyVillageCheckEventCell"],
+        [2149528548,144,"Area_FairyVillageDolphinReturnFromCell"]
       ],
       "id":"emi/world04/area177/13",
-      "imports":[
-        [2149528280,"Area_FairyVillageDisarmReturn"],
-        [2149528440,"Area_FairyVillageCheckEventCell"],
-        [2149528548,"Area_FairyVillageDolphinReturnFromCell"]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":229,
       "ptr_aliases":[],
@@ -32323,18 +32315,14 @@
         [2149528020,40,"Fairy_AnswerKnowsWhatToDo"],
         [2149528060,100,"UI_MessageAnswerSet"],
         [2149528160,120,"FairySinger_AnswerHearSong"],
-        [2149528280,80,"func_801F32D8"],
+        [2149528280,80,"Area_FairyVillageResetReturn"],
         [2149528360,32,"Area_QueueSelectEffect"],
         [2149528392,48,"Area_PinActorToScrollX"],
-        [2149528440,108,"func_801F3378"],
-        [2149528548,144,"func_801F33E4"]
+        [2149528440,108,"Area_FairyVillageCheckEventCell"],
+        [2149528548,144,"Area_FairyVillageDolphinReturnFromCell"]
       ],
       "id":"emi/world04/area178/13",
-      "imports":[
-        [2149528280,"Area_FairyVillageDisarmReturn"],
-        [2149528440,"Area_FairyVillageCheckEventCell"],
-        [2149528548,"Area_FairyVillageDolphinReturnFromCell"]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":230,
       "ptr_aliases":[],
@@ -32392,18 +32380,14 @@
         [2149528020,40,"Fairy_AnswerKnowsWhatToDo"],
         [2149528060,100,"UI_MessageAnswerSet"],
         [2149528160,120,"FairySinger_AnswerHearSong"],
-        [2149528280,80,"func_801F32D8"],
+        [2149528280,80,"Area_FairyVillageResetReturn"],
         [2149528360,32,"Area_QueueSelectEffect"],
         [2149528392,48,"Area_PinActorToScrollX"],
-        [2149528440,108,"func_801F3378"],
-        [2149528548,144,"func_801F33E4"]
+        [2149528440,108,"Area_FairyVillageCheckEventCell"],
+        [2149528548,144,"Area_FairyVillageDolphinReturnFromCell"]
       ],
       "id":"emi/world04/area179/13",
-      "imports":[
-        [2149528280,"Area_FairyVillageDisarmReturn"],
-        [2149528440,"Area_FairyVillageCheckEventCell"],
-        [2149528548,"Area_FairyVillageDolphinReturnFromCell"]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":231,
       "ptr_aliases":[],
@@ -32461,18 +32445,14 @@
         [2149528020,40,"Fairy_AnswerKnowsWhatToDo"],
         [2149528060,100,"UI_MessageAnswerSet"],
         [2149528160,120,"FairySinger_AnswerHearSong"],
-        [2149528280,80,"func_801F32D8"],
+        [2149528280,80,"Area_FairyVillageResetReturn"],
         [2149528360,32,"Area_QueueSelectEffect"],
         [2149528392,48,"Area_PinActorToScrollX"],
-        [2149528440,108,"func_801F3378"],
-        [2149528548,144,"func_801F33E4"]
+        [2149528440,108,"Area_FairyVillageCheckEventCell"],
+        [2149528548,144,"Area_FairyVillageDolphinReturnFromCell"]
       ],
       "id":"emi/world04/area180/13",
-      "imports":[
-        [2149528280,"Area_FairyVillageDisarmReturn"],
-        [2149528440,"Area_FairyVillageCheckEventCell"],
-        [2149528548,"Area_FairyVillageDolphinReturnFromCell"]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":232,
       "ptr_aliases":[],
@@ -32530,18 +32510,14 @@
         [2149528020,40,"Fairy_AnswerKnowsWhatToDo"],
         [2149528060,100,"UI_MessageAnswerSet"],
         [2149528160,120,"FairySinger_AnswerHearSong"],
-        [2149528280,80,"func_801F32D8"],
+        [2149528280,80,"Area_FairyVillageResetReturn"],
         [2149528360,32,"Area_QueueSelectEffect"],
         [2149528392,48,"Area_PinActorToScrollX"],
-        [2149528440,108,"func_801F3378"],
-        [2149528548,144,"func_801F33E4"]
+        [2149528440,108,"Area_FairyVillageCheckEventCell"],
+        [2149528548,144,"Area_FairyVillageDolphinReturnFromCell"]
       ],
       "id":"emi/world04/area181/13",
-      "imports":[
-        [2149528280,"Area_FairyVillageDisarmReturn"],
-        [2149528440,"Area_FairyVillageCheckEventCell"],
-        [2149528548,"Area_FairyVillageDolphinReturnFromCell"]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":233,
       "ptr_aliases":[],
@@ -32599,18 +32575,14 @@
         [2149528020,40,"Fairy_AnswerKnowsWhatToDo"],
         [2149528060,100,"UI_MessageAnswerSet"],
         [2149528160,120,"FairySinger_AnswerHearSong"],
-        [2149528280,80,"func_801F32D8"],
+        [2149528280,80,"Area_FairyVillageResetReturn"],
         [2149528360,32,"Area_QueueSelectEffect"],
         [2149528392,48,"Area_PinActorToScrollX"],
-        [2149528440,108,"func_801F3378"],
-        [2149528548,144,"func_801F33E4"]
+        [2149528440,108,"Area_FairyVillageCheckEventCell"],
+        [2149528548,144,"Area_FairyVillageDolphinReturnFromCell"]
       ],
       "id":"emi/world04/area182/13",
-      "imports":[
-        [2149528280,"Area_FairyVillageDisarmReturn"],
-        [2149528440,"Area_FairyVillageCheckEventCell"],
-        [2149528548,"Area_FairyVillageDolphinReturnFromCell"]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":234,
       "ptr_aliases":[],
@@ -32668,18 +32640,14 @@
         [2149528020,40,"Fairy_AnswerKnowsWhatToDo"],
         [2149528060,100,"UI_MessageAnswerSet"],
         [2149528160,120,"FairySinger_AnswerHearSong"],
-        [2149528280,80,"func_801F32D8"],
+        [2149528280,80,"Area_FairyVillageResetReturn"],
         [2149528360,32,"Area_QueueSelectEffect"],
         [2149528392,48,"Area_PinActorToScrollX"],
-        [2149528440,108,"func_801F3378"],
-        [2149528548,144,"func_801F33E4"]
+        [2149528440,108,"Area_FairyVillageCheckEventCell"],
+        [2149528548,144,"Area_FairyVillageDolphinReturnFromCell"]
       ],
       "id":"emi/world04/area183/13",
-      "imports":[
-        [2149528280,"Area_FairyVillageDisarmReturn"],
-        [2149528440,"Area_FairyVillageCheckEventCell"],
-        [2149528548,"Area_FairyVillageDolphinReturnFromCell"]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":235,
       "ptr_aliases":[],
@@ -32737,18 +32705,14 @@
         [2149528020,40,"Fairy_AnswerKnowsWhatToDo"],
         [2149528060,100,"UI_MessageAnswerSet"],
         [2149528160,120,"FairySinger_AnswerHearSong"],
-        [2149528280,80,"func_801F32D8"],
+        [2149528280,80,"Area_FairyVillageResetReturn"],
         [2149528360,32,"Area_QueueSelectEffect"],
         [2149528392,48,"Area_PinActorToScrollX"],
-        [2149528440,108,"func_801F3378"],
-        [2149528548,144,"func_801F33E4"]
+        [2149528440,108,"Area_FairyVillageCheckEventCell"],
+        [2149528548,144,"Area_FairyVillageDolphinReturnFromCell"]
       ],
       "id":"emi/world04/area184/13",
-      "imports":[
-        [2149528280,"Area_FairyVillageDisarmReturn"],
-        [2149528440,"Area_FairyVillageCheckEventCell"],
-        [2149528548,"Area_FairyVillageDolphinReturnFromCell"]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":236,
       "ptr_aliases":[],
@@ -32806,19 +32770,15 @@
         [2149528020,40,"Fairy_AnswerKnowsWhatToDo"],
         [2149528060,100,"UI_MessageAnswerSet"],
         [2149528160,120,"FairySinger_AnswerHearSong"],
-        [2149528280,80,"func_801F32D8"],
+        [2149528280,80,"Area_FairyVillageResetReturn"],
         [2149528360,32,"Area_QueueSelectEffect"],
         [2149528392,48,"Area_PinActorToScrollX"],
-        [2149528440,108,"func_801F3378"],
-        [2149528548,144,"func_801F33E4"],
+        [2149528440,108,"Area_FairyVillageCheckEventCell"],
+        [2149528548,144,"Area_FairyVillageDolphinReturnFromCell"],
         [2149528692,672,"func_801F3474"]
       ],
       "id":"emi/world04/area185/13",
-      "imports":[
-        [2149528280,"Area_FairyVillageDisarmReturn"],
-        [2149528440,"Area_FairyVillageCheckEventCell"],
-        [2149528548,"Area_FairyVillageDolphinReturnFromCell"]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":237,
       "ptr_aliases":[],
@@ -32866,7 +32826,7 @@
       ],
       "disc_id":"BIN/WORLD04/AREA187.EMI#13",
       "funcs":[
-        [2149526532,88,"func_801F2C04"],
+        [2149526532,88,"Area_SetChoiceScriptArgs"],
         [2149526620,52,"UI_MessageClearOnCancel"],
         [2149526672,20,"Area_AdultCampStartEvent1D"],
         [2149526692,56,"Scene_ClearEventState"],

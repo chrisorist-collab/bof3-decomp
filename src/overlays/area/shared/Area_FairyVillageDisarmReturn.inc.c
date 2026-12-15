@@ -1,4 +1,5 @@
-MATCH void func_801F32D8(void) {
+/* func_801F32D8 */
+MATCH void Area_FairyVillageResetReturn(void) {
     if (g_ScenarioState.scenario_id >= SCENARIO_ADULT_DAUNA) {
         Fairy_InitVillage();
     }

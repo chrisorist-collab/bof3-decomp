@@ -131,14 +131,14 @@ u8 D_801F531C[16] = {
 u8 D_801F532C[12] = "Manillo";
 
 /* D_801F5338 */
-Callback g_AreaCellCodeStepHandlers[5] = {func_801F3060, func_801F30EC, Area_WidenActor,
+Callback g_AreaCellCodeStepHandlers[5] = {Area_InitSceneSpriteActor, Area_SelectWorldMapKeyScript, Area_WidenActor,
                                           Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
 
-Callback D_801F534C[2] = {Area_ActorNextStep, func_801F34A0};
+Callback D_801F534C[2] = {Area_ActorNextStep, Area_RunStepAndSubStep};
 
 Callback D_801F5354[4] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
 
-Callback D_801F5364[4] = {Area_SetScreenBottom, func_801F3750, func_801F3828, func_801F3928};
+Callback D_801F5364[4] = {Area_SetScreenBottom, Area_RaiseHUDBanner, Area_HoldHUDBanner, Area_LowerHUDBanner};
 
 u8 D_801F5374[88] = {
     0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68, 0x80, 0x18,

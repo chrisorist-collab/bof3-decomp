@@ -50,8 +50,10 @@ void UI_MessageAnswerSet(void);
 void FairySinger_AnswerHearSong(void);
 void Area_QueueSelectEffect(void);
 void Area_PinActorToScrollX(void);
-void func_801F32D8(void);
+/* func_801F32D8 */
+void Area_FairyVillageResetReturn(void);
 
-s32 func_801F3378(u16 handler_x, u16 handler_y);
+/* func_801F3378 */
+s32 Area_FairyVillageCheckEventCell(u16 handler_x, u16 handler_y);
 
 #endif

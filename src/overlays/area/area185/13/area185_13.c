@@ -159,4 +159,4 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        &g_AreaSteps[29],
-                       func_801F32D8};
+                       Area_FairyVillageResetReturn};

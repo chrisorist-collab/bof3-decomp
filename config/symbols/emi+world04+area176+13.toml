@@ -37,7 +37,7 @@ FairyNickname_AnswerKeepMakingNicknames = { addr = 0x801F3188, type = "func", so
 Fairy_AnswerKnowsWhatToDo = { addr = 0x801F31D4, type = "func", source = "the answer to the village fairy asking whether the party already knows what to do (messages 0xCF and 0x29C to 0x29F): requests 0xF9 for the first choice, the topic menu 0xF8 otherwise" }
 UI_MessageAnswerSet = { addr = 0x801F31FC, type = "func", source = "Stores the message id the menu choice g_UIMessageChoice selects in g_UIMessageRequest: 0xFA to 0xFD for choices 0 to 3, 0xF9 for 4." }
 FairySinger_AnswerHearSong = { addr = 0x801F3260, type = "func", source = "the answer to the singing fairy asking to hear Pure Again (message 0x2A0): the first choice clears the request and the answer byte 0x801F2944, the second sets it to 1, otherwise requests the farewell 0x2A1 and ends the callback" }
-Area_FairyVillageDisarmReturn = { addr = 0x801F32D8, type = "func", source = "Same body as the copies of Area_FairyVillageDisarmReturn in 11 images: Clears the return flag and plays area sound 12 on a cell." }
+Area_FairyVillageResetReturn = { addr = 0x801F32D8, type = "func", source = "Same body as the copies of Area_FairyVillageResetReturn in 11 images: Clears the return flag and plays area sound 12 on a cell." }
 Area_QueueSelectEffect = { addr = 0x801F3328, type = "func", source = "queues the selection sound effect (0x201)" }
 Area_PinActorToScrollX = { addr = 0x801F3348, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_FairyVillageCheckEventCell = { addr = 0x801F3378, type = "func", source = "Same body as the copies of Area_FairyVillageCheckEventCell in 10 images: True at cell (0x3F,0xE) facing up and starts the scene event." }
