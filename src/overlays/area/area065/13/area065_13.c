@@ -6,21 +6,24 @@
 
 #include "overlays/area/shared/Area_ShowWorldMapSpot.inc.c"
 
-MATCH void func_801F2C6C(void) {
+/* func_801F2C6C */
+MATCH void Area_WorldMapShowSpot(void) {
     AREA_SHOW_WORLDMAP_SPOT_RECORDS(D_801F50FC, 11, D_801F4DE0, D_801F525C, 2, 6, D_801F5268);
 }
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunCellTypeStep.inc.c"
 
-MATCH void func_801F2F24(void) {
+/* func_801F2F24 */
+MATCH void Area_WorldMapUpdateCellType(void) {
     AREA_RUN_CELL_TYPE_STEP(g_AreaCellTypeStepHandlers);
 }
 
 /* Each access reloads the work cell: the stores go through its pointer, which
  * the compiler must assume may alias the cell. */
 
-MATCH static void func_801F3098(void) {
+/* func_801F3098 */
+MATCH static void Area_WorldMapMarkerInit(void) {
     SELF(Actor)->active_flags = 0x80;
     Area_SceneSelectRecord(0x53);
     SELF(Actor)->draw_layer = 5;
@@ -35,7 +38,8 @@ MATCH static void func_801F3098(void) {
 static void Area_SetScreenOrigin(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
 
-MATCH static void func_801F3124(void) {
+/* func_801F3124 */
+MATCH static void Area_WorldMapSelectKeyScript(void) {
     Actor* scratch;
     s32    i;
     u32    key;
@@ -239,7 +243,7 @@ u8 D_801F5268[12] = {
 };
 
 /* D_801F5274 */
-Callback g_AreaCellTypeStepHandlers[5] = {func_801F3098, func_801F3124, Area_WidenActor,
+Callback g_AreaCellTypeStepHandlers[5] = {Area_WorldMapMarkerInit, Area_WorldMapSelectKeyScript, Area_WidenActor,
                                           Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
 
 /* D_801F5288 */

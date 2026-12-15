@@ -9,7 +9,12 @@ Area_AdvanceLiftCamera = { addr = 0x801F2DAC, type = "func", source = "Advances 
 Area_DrawScreenTint = { addr = 0x801F2DE0, type = "func", source = "Draws a semi-transparent tile over the whole screen in the colour of the task tint." }
 Area_ActorPlaceAtFocus = { addr = 0x801F2EC4, type = "func", source = "Copies D_80147A8C, g_AreaFocusY and D_80147A94 into the actor position at bytes 0x34, 0x38 and 0x3C." }
 Area_RunSubStep = { addr = 0x801F2EFC, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_LiftRidePhase0 = { addr = 0x801F2F40, type = "func", source = "Lift ride sub-step 0: spawns dust at span -4 and advances once g_AreaCameraOffsetZ drops below 0x880." }
+Area_LiftRidePhase1 = { addr = 0x801F2FC4, type = "func", source = "Lift ride sub-step 1: spawns dust at span -3 and advances once g_AreaCameraOffsetZ drops below 0x680." }
+Area_LiftRidePhase2 = { addr = 0x801F3068, type = "func", source = "Lift ride sub-step 2: spawns dust at span -2 and advances once g_AreaCameraOffsetZ reaches 0." }
+Area_LiftRidePhase3 = { addr = 0x801F3108, type = "func", source = "Lift ride sub-step 3: spawns dust at span -1 while holding the script cursor." }
 Area_LiftDustSpawn = { addr = 0x801F3140, type = "func", source = "spawns dust effects every fourth frame across a span" }
+Area_LiftRideWrapScroll = { addr = 0x801F32D4, type = "func", source = "Wraps camera, scroll target, party, focus, and dust actors back 20 cells when g_AreaCameraX reaches 0x63FF." }
 Area_SceneRunEvent = { addr = 0x801F3460, type = "func", source = "Runs the area's scene event: pans the camera between the Caer Xhan and station edges, then requests the Myria Station or Caer Xhan lift area change." }
 Area_LiftRideInit = { addr = 0x801F36CC, type = "func", source = "sets the focus and offsets on entry from the previous area" }
 g_AreaModeHandlers = { addr = 0x801F37D0, type = "Callback", size = 0x10, source = "Four lift camera callbacks before the script bytes at 0x801F37E0." }

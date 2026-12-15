@@ -18,7 +18,8 @@ MATCH static void Area_UpdateMode_801F41B0(void) {
  * the compiler must assume may alias the cell. */
 #include "overlays/area/shared/Area_StartCellActor.inc.c"
 
-MATCH static void func_801F4648(void){
+/* func_801F4648 */
+MATCH static void Area_WorldMapStartPointActor(void){
     AREA_START_MAP_POINT_ACTOR(D_801F4DE0)
 }
 
@@ -45,7 +46,7 @@ FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] = {
 };
 
 /* D_801F5344 */
-Callback g_AreaMode2ModeHandlers[2] = {func_801F4648, Area_StepStreamSetDrawMode};
+Callback g_AreaMode2ModeHandlers[2] = {Area_WorldMapStartPointActor, Area_StepStreamSetDrawMode};
 
 /* D_801F534C */
 WorldCloudTexture g_WorldMapCloudTexture = {

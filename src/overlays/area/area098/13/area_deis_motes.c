@@ -64,7 +64,8 @@ MATCH s32 Area_DeisStepMotes(void) {
     return live;
 }
 
-MATCH void func_801F4F60(Actor* actor) {
+/* func_801F4F60 */
+MATCH void Area_DeisMoteFadeIn(Actor* actor) {
     u8 state;
 
     actor->vars[0] += 0x10;
@@ -81,7 +82,8 @@ MATCH void func_801F4F60(Actor* actor) {
 
 /* Step a countdown byte: decrement it, and when it reaches zero reload it and
  * advance the step byte. */
-MATCH void func_801F4FB8(u8* p) {
+/* func_801F4FB8 */
+MATCH void Area_DeisMoteHold(u8* p) {
     p[2]--;
     if (p[2] == 0) {
         p[2] = 0x10;

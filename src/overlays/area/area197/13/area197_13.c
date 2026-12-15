@@ -15,7 +15,8 @@ MATCH static void Area_ChimeraShardsUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaChimeraShardsModeHandlers, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_ChimeraShardsStart(void) {
     Vec3S32 from;
     Vec3S32 to;
 
@@ -371,7 +372,8 @@ MATCH static void Area_ShowPartyMessage4(void) {
     WORLD_SHOW_PARTY_MESSAGE(4, i, j);
 }
 
-MATCH static void func_801F3DB4(void) {
+/* func_801F3DB4 */
+MATCH static void Area_ShowPartyMessage5(void) {
     u8 i;
     u8 j;
 
@@ -390,13 +392,15 @@ MATCH static void Area_ShowPartyMessage6(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
-MATCH void func_801F3F80(void) {
+/* func_801F3F80 */
+MATCH void Area_ChimeraShakeStart(void) {
     SELF(Actor)->counter = 4;
     SELF(Actor)->vars[1] = 1;
     g_CurrentActor->script_cursor -= 2;
 }
 
-MATCH static void func_801F3FC0(void) {
+/* func_801F3FC0 */
+MATCH static void Area_ChimeraShakeStep(void) {
     if (SELF(Actor)->counter != 0) {
         SELF(Actor)->pos.x.fixed += D_801F4A88[SELF(Actor)->counter & 0xF] << 11;
         SELF(Actor)->pos.y.fixed -= D_801F4A88[SELF(Actor)->counter & 0xF] << 11;
@@ -407,7 +411,8 @@ MATCH static void func_801F3FC0(void) {
     }
 }
 
-MATCH static void func_801F4050(void) {
+/* func_801F4050 */
+MATCH static void Area_ChimeraSpawnEffect92(void) {
     s32 actor_index;
 
     actor_index = Actor_FindFreeSpawned() & BYTE_MASK;
@@ -469,7 +474,7 @@ MATCH s32 Area_MyriaChimeraStepHook(s32 entry_x, s32 entry_y) {
 }
 
 /* D_801F431C */
-Callback g_AreaChimeraShardsModeHandlers[3] = {func_801F2C48, Area_ChimeraShardsFall, Area_ClearActor};
+Callback g_AreaChimeraShardsModeHandlers[3] = {Area_ChimeraShardsStart, Area_ChimeraShardsFall, Area_ClearActor};
 
 TriangleOffset D_801F4328[8] = {
     {0xFFFD, 0x0004, 0x0003, 0x0006},
@@ -612,10 +617,9 @@ u8 g_AreaRoutePoints[20] = {
 };
 
 Callback g_AreaAreaScripts[10] = {
-    UI_MessageShowParty,       Area_ShowPartyMessage1, Area_ShowPartyMessage2,
-    Area_ShowPartyMessage3,    Area_ShowPartyMessage4, func_801F3DB4,
-    Area_ShowPartyMessage6,    Area_RunSubStep,        func_801F4050,
-    Area_SkipScriptIfAdultRyu,
+    UI_MessageShowParty,       Area_ShowPartyMessage1,    Area_ShowPartyMessage2, Area_ShowPartyMessage3,
+    Area_ShowPartyMessage4,    Area_ShowPartyMessage5,    Area_ShowPartyMessage6, Area_RunSubStep,
+    Area_ChimeraSpawnEffect92, Area_SkipScriptIfAdultRyu,
 };
 
 /* D_801F49E8 */
@@ -654,6 +658,6 @@ PartyMemberMessages g_PartyMemberMessages[7] = {
 };
 
 /* D_801F4A80 */
-Callback g_AreaSubStepHandlers[2] = {func_801F3F80, func_801F3FC0};
+Callback g_AreaSubStepHandlers[2] = {Area_ChimeraShakeStart, Area_ChimeraShakeStep};
 
 s8 D_801F4A88[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

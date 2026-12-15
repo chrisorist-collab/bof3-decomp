@@ -1,6 +1,10 @@
 ["emi/world01/area065/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 UI_MessageClearOnCancel = { addr = 0x801F2C04, type = "func", source = "Sets g_SceneEventStep to 2 when the menu selection is idle, and clears the message request." }
+Area_WorldMapShowSpot = { addr = 0x801F2C6C, type = "func", source = "World map spot banner handler using AREA_SHOW_WORLDMAP_SPOT_RECORDS." }
+Area_WorldMapUpdateCellType = { addr = 0x801F2F24, type = "func", source = "Dispatches world map marker mode handlers via AREA_RUN_CELL_TYPE_STEP." }
+Area_WorldMapMarkerInit = { addr = 0x801F3098, type = "func", source = "Initializes the world map marker actor on record 0x53, layer 5, clears tint, and enters mode 1." }
+Area_WorldMapSelectKeyScript = { addr = 0x801F3124, type = "func", source = "Selects the world map script from directional key input using WORLD_MAP_SELECT_KEY_SCRIPT." }
 Area_WidenActor = { addr = 0x801F325C, type = "func", source = "Centres the actor, grows the scale at offset 0x40 by 0x2000 each frame and counts the timer at byte 0x09 down; when it reaches 0 it clears byte 0x48 and sets header.mode (byte 0x01) to 3." }
 Area_RequestRestartOnEntryChange = { addr = 0x801F32D8, type = "func", source = "same body as emi/world00/area033/13@0x801F31D4 Area_RequestRestartOnEntryChange" }
 Area_ActorZoomOut = { addr = 0x801F3398, type = "func", source = "Centres the actor on the screen and shrinks the scale at +0x40 by 0x2000 each frame; when the timer at byte 0x09 reaches 0 it frees the actor if g_GameRequest is GAME_REQUEST_AREA_CHANGE, otherwise it clears byte 0x48 and sets header.mode (byte 0x01) to 1." }
@@ -27,6 +31,7 @@ Area_ActorSpawnFlock = { addr = 0x801F41F4, type = "func", source = "Every 1024 
 Area_ActorStartFlying = { addr = 0x801F4330, type = "func", source = "Gives each flock member a velocity from its facing and backs it off along it so the flock enters from out of view, members 1 and 2 two cells to either side; selects the script for that facing. Step after Area_ActorSpawnFlock; Area_ActorFly follows." }
 Area_ActorFly = { addr = 0x801F4560, type = "func", source = "Flies the flock member by its velocity each frame and runs the area projection; frees it once header.flags bit 0x80 is set after it was seen clear (it has left the screen)." }
 Area_UpdateMode2 = { addr = 0x801F4604, type = "func", source = "body runs the table the task mode or step selects" }
+Area_WorldMapStartPointActor = { addr = 0x801F4648, type = "func", source = "Initializes a world map point actor from D_801F4DE0 using AREA_START_MAP_POINT_ACTOR." }
 Area_StepStreamSetDrawMode = { addr = 0x801F4778, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_WorldMapUpdateClouds = { addr = 0x801F47A0, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
 g_AreaLoad = { addr = 0x801F50B8, type = "AreaLoad", size = 0x44, source = "Area program header." }

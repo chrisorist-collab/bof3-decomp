@@ -1,6 +1,7 @@
 ["emi/world04/area197/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_ChimeraShardsUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the shard effect's mode routines; port routine at the same address as evidence" }
+Area_ChimeraShardsStart = { addr = 0x801F2C48, type = "func", source = "Seeds 128 chips and 128 dots across three bands along row 119, plays area SE 7, and advances mode." }
 Area_ChimeraShardsFall = { addr = 0x801F2DA4, type = "func", source = "Moves the chips and dots while the effect falls; port routine as evidence" }
 Area_ClearActor = { addr = 0x801F2E54, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_ChimeraDrawChip = { addr = 0x801F2E74, type = "func", source = "Draws one chip as a gradient triangle; port routine as evidence" }
@@ -21,8 +22,12 @@ Area_ShowPartyMessage1 = { addr = 0x801F3AA4, type = "func", source = "Shows the
 Area_ShowPartyMessage2 = { addr = 0x801F3B68, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[2] lists." }
 Area_ShowPartyMessage3 = { addr = 0x801F3C2C, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[3] lists." }
 Area_ShowPartyMessage4 = { addr = 0x801F3CF0, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[4] lists." }
+Area_ShowPartyMessage5 = { addr = 0x801F3DB4, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[5] lists." }
 Area_ShowPartyMessage6 = { addr = 0x801F3E78, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[6] lists." }
 Area_RunSubStep = { addr = 0x801F3F3C, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_ChimeraShakeStart = { addr = 0x801F3F80, type = "func", source = "Initializes a 4-frame diagonal shake on the Chimera actor and holds the script cursor." }
+Area_ChimeraShakeStep = { addr = 0x801F3FC0, type = "func", source = "Steps the Chimera actor's diagonal shake offset until counter reaches 0." }
+Area_ChimeraSpawnEffect92 = { addr = 0x801F4050, type = "func", source = "Spawns a type 0x92 effect actor linked to g_CurrentActor at draw_layer 6 and screen_y -30." }
 Area_SkipScriptIfAdultRyu = { addr = 0x801F4124, type = "func", source = "Entry slot 9 of the 19-pointer area script-call table; adds 3 to the script cursor when g_Game.current chr.character_id is CHAR_ID_RYU_ADULT." }
 Area_ChimeraEvent = { addr = 0x801F4164, type = "func", source = "event tail with the Chimera steps" }
 Area_MyriaChimeraStepHook = { addr = 0x801F41F4, type = "func", source = "starts the event when stepping on the marked cells of cell type 4" }

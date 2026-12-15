@@ -12,7 +12,8 @@ MATCH static void Area_DeisDissolveUpdate(void) {
 }
 
 /* Spawns the capture probe actor from the party member the task points at. */
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_DeisDissolveStart(void) {
     u8            slot;
     u8            option_flags;
     SpawnedActor* spawned_actor;
@@ -197,7 +198,8 @@ MATCH static void Area_DeisRayStart(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
 }
 
-MATCH static void func_801F35B0(void) {
+/* func_801F35B0 */
+MATCH static void Area_DeisRayCharge(void) {
     Actor* task;
     s32    count;
 
@@ -607,10 +609,11 @@ MATCH static void Area_DeisDrawRing(WorldPos* pos, s32 orange_radius, s32 black_
 }
 
 /* D_801F5F68 */
-Callback g_AreaDeisDissolveModeHandlers[5] = {func_801F2C48, Area_DeisDissolveCopyImage, Area_DeisDissolveScatter,
-                                              Area_DeisDissolveShuffle, Area_DeisDissolveTwinkle};
+Callback g_AreaDeisDissolveModeHandlers[5] = {Area_DeisDissolveStart, Area_DeisDissolveCopyImage,
+                                              Area_DeisDissolveScatter, Area_DeisDissolveShuffle,
+                                              Area_DeisDissolveTwinkle};
 /* D_801F5F7C */
-Callback g_AreaDeisRayModeHandlers[3]      = {Area_DeisRayStart, func_801F35B0, Area_DeisRayBlast};
+Callback g_AreaDeisRayModeHandlers[3]      = {Area_DeisRayStart, Area_DeisRayCharge, Area_DeisRayBlast};
 /* D_801F5F88 */
 Callback g_AreaDeisBurstModeHandlers[9]    = {Area_DeisBurstStart, Area_DeisBurstGrow,    Area_DeisGlowHold,
                                               Area_DeisBurstRise,  Area_UpdateSpawn,      Area_DeisBurstLaunch,

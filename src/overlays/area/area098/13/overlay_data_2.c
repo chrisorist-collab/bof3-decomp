@@ -1,7 +1,8 @@
 #include "area098_13.h"
 
-void (*D_801F5FBC[3])(void* slot) ALIGNED(4) = {
-    (void (*)(void* slot))func_801F4F60, (void (*)(void* slot))func_801F4FB8, (void (*)(void* slot))Area_DeisMoteFall};
+void (*D_801F5FBC[3])(void* slot)
+    ALIGNED(4)                   = {(void (*)(void* slot))Area_DeisMoteFadeIn, (void (*)(void* slot))Area_DeisMoteHold,
+                                    (void (*)(void* slot))Area_DeisMoteFall};
 u8    D_801F5FC8[36] ALIGNED(4)  = {0x04, 0x15, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x3B, 0x00, 0x04, 0x05, 0x00,
                                     0xC3, 0x00, 0x80, 0x23, 0x00, 0x3B, 0x08, 0x00, 0x05, 0x00, 0x61, 0x00,
                                     0x80, 0x23, 0x00, 0x3B, 0x00, 0x00, 0x05, 0x00, 0x01, 0x00, 0x00, 0x00};

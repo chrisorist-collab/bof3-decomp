@@ -2,6 +2,8 @@
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_DoNothing = { addr = 0x801F2C04, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 UI_MessageClearOnCancel = { addr = 0x801F2C0C, type = "func", source = "Clears the message request." }
+Area_AnswerBoatDestination = { addr = 0x801F2C40, type = "func", source = "Answer callback: on confirm starts scenario step 7 sub_step 10 and displays MSG_AREA131_ASK_DESTINATION." }
+Area_AnswerBoatDepart = { addr = 0x801F2CE0, type = "func", source = "Answer callback: on confirm starts scenario step 7 sub_step 0 to depart on the Zig boat." }
 Area_SubCameraOffsetY10 = { addr = 0x801F2D78, type = "func", source = "Shifts the area camera up." }
 Area_AddCameraOffsetY10 = { addr = 0x801F2DA0, type = "func", source = "Adds 0xA to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_SubCameraOffsetY20 = { addr = 0x801F2DC8, type = "func", source = "Shifts the area camera up." }
@@ -11,5 +13,8 @@ Area_ZigBoatAddCameraOffsetY30 = { addr = 0x801F2E40, type = "func", source = "a
 Area_SubCameraOffsetY2 = { addr = 0x801F2E68, type = "func", source = "Subtracts 2 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_AddCameraOffsetY2 = { addr = 0x801F2E90, type = "func", source = "Adds 2 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_SaveLeaderFacing = { addr = 0x801F2EB8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_ZigBoatShiftActorLeft = { addr = 0x801F2ED0, type = "func", source = "Subtracts 0x800 from g_Actors[0].pos.x.fixed." }
+Area_ZigBoatShiftActorRight = { addr = 0x801F2EEC, type = "func", source = "Adds 0x800 to g_Actors[0].pos.x.fixed." }
 Area_ZigBoatStartEvent22 = { addr = 0x801F2F08, type = "func", source = "area131 routine; role read from the body, the PC port routine at the same address agrees" }
 Scene_ClearEventState = { addr = 0x801F2F1C, type = "func", source = "Clears the scene event state." }
+Area_ZigBoatDepartEvent = { addr = 0x801F2F54, type = "func", source = "Scene event 0x22 handler asking MSG_AREA131_ASK_READY_TO_GO and warping to AREA_ID_STEEL_BEACH_MAP." }

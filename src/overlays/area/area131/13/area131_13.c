@@ -10,7 +10,8 @@ MATCH static void Area_DoNothing(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
-MATCH void func_801F2C40(void) {
+/* func_801F2C40 */
+MATCH void Area_AnswerBoatDestination(void) {
     if (g_UIMessageChoice == 0) {
         Game_SetScriptActive();
         g_ScenarioState.step         = 7;
@@ -26,7 +27,8 @@ MATCH void func_801F2C40(void) {
     }
 }
 
-MATCH static void func_801F2CE0(void) {
+/* func_801F2CE0 */
+MATCH static void Area_AnswerBoatDepart(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
         Game_SetScriptActive();
@@ -67,14 +69,16 @@ MATCH static void Area_ZigBoatAddCameraOffsetY30(void) {
 /* func_801F2EB8 */
 #include "overlays/area/shared/Area_SaveLeaderFacing.inc.c"
 
-MATCH static void func_801F2ED0(void) {
+/* func_801F2ED0 */
+MATCH static void Area_ZigBoatShiftActorLeft(void) {
     s32* counter;
 
     counter = (s32*)&g_Actors[0].pos.x.fixed;
     *counter -= 0x800;
 }
 
-MATCH void func_801F2EEC(void) {
+/* func_801F2EEC */
+MATCH void Area_ZigBoatShiftActorRight(void) {
     s32* counter;
 
     counter = (s32*)&g_Actors[0].pos.x.fixed;
@@ -89,7 +93,8 @@ MATCH static void Area_ZigBoatStartEvent22(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Scene_ClearEventState.inc.c"
 
-MATCH void func_801F2F54(void) {
+/* func_801F2F54 */
+MATCH void Area_ZigBoatDepartEvent(void) {
     s8* state;
 
     state = &g_SaveData.scene_event.step;
@@ -366,7 +371,7 @@ u8* g_AreaSetupLists[9] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChai
                            g_AreaSetupChain3, g_AreaSetupChain4, g_AreaSetupChain5,
                            g_AreaSetupChain6, g_AreaSetupChain7, g_AreaSetupChain8};
 
-Callback g_AreaSteps[4] = {Area_DoNothing, UI_MessageClearOnCancel, func_801F2C40, func_801F2CE0};
+Callback g_AreaSteps[4] = {Area_DoNothing, UI_MessageClearOnCancel, Area_AnswerBoatDestination, Area_AnswerBoatDepart};
 
 u8 g_AreaCameraScript0[20] = {232, 2, 161, 1, 250, 3, 20, 4, 152, 162, 250, 3, 22, 4, 152, 162, 239, 0, 0, 0};
 
@@ -376,17 +381,10 @@ u8 g_AreaCameraScript2[12] = {161, 13, 13, 7, 0, 95, 0, 131, 162, 239, 0, 0};
 
 u8* g_AreaCameraScripts[3] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2};
 
-Callback g_AreaAreaScripts[11] = {Area_SubCameraOffsetY10,
-                                  Area_AddCameraOffsetY10,
-                                  Area_SubCameraOffsetY20,
-                                  Area_AddCameraOffsetY20,
-                                  Area_ZigBoatSubCameraOffsetY30,
-                                  Area_ZigBoatAddCameraOffsetY30,
-                                  Area_SubCameraOffsetY2,
-                                  Area_AddCameraOffsetY2,
-                                  Area_SaveLeaderFacing,
-                                  func_801F2ED0,
-                                  func_801F2EEC};
+Callback g_AreaAreaScripts[11] = {
+    Area_SubCameraOffsetY10,        Area_AddCameraOffsetY10,        Area_SubCameraOffsetY20,    Area_AddCameraOffsetY20,
+    Area_ZigBoatSubCameraOffsetY30, Area_ZigBoatAddCameraOffsetY30, Area_SubCameraOffsetY2,     Area_AddCameraOffsetY2,
+    Area_SaveLeaderFacing,          Area_ZigBoatShiftActorLeft,     Area_ZigBoatShiftActorRight};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

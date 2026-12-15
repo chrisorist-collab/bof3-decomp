@@ -88,7 +88,8 @@ static void Area_LiftDustSpawn(s8 span);
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
-MATCH static void func_801F2F40(void) {
+/* func_801F2F40 */
+MATCH static void Area_LiftRidePhase0(void) {
     if (g_AreaCameraOffsetZ < 0x880) {
         g_PartyActors[0].move_mode = 1;
         g_ScriptVars[0]            = 10;
@@ -99,7 +100,8 @@ MATCH static void func_801F2F40(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH static void func_801F2FC4(void) {
+/* func_801F2FC4 */
+MATCH static void Area_LiftRidePhase1(void) {
     if (g_AreaCameraOffsetZ < 0x680) {
         *g_ScriptVars = 0xF;
         SND_SEPlay(0U);
@@ -112,7 +114,8 @@ MATCH static void func_801F2FC4(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH static void func_801F3068(void) {
+/* func_801F3068 */
+MATCH static void Area_LiftRidePhase2(void) {
     if (g_AreaCameraOffsetZ == 0) {
         *g_ScriptVars = 0x14;
         SND_SEPlay(1);
@@ -125,7 +128,8 @@ MATCH static void func_801F3068(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH static void func_801F3108(void) {
+/* func_801F3108 */
+MATCH static void Area_LiftRidePhase3(void) {
     Area_LiftDustSpawn(-1);
     g_ScriptState->cursor = (g_ScriptState->cursor - 2);
 }
@@ -162,7 +166,8 @@ MATCH static void Area_LiftDustSpawn(s8 span) {
     }
 }
 
-MATCH void func_801F32D4(void) {
+/* func_801F32D4 */
+MATCH void Area_LiftRideWrapScroll(void) {
     s16  height;
     u8   i;
     s32* scroll_target;
@@ -301,4 +306,5 @@ MATCH void Area_LiftRideInit(void) {
 }
 
 /* D_801F4580 */
-Callback g_AreaSubStepHandlers[4] = {func_801F2F40, func_801F2FC4, func_801F3068, func_801F3108};
+Callback g_AreaSubStepHandlers[4] = {Area_LiftRidePhase0, Area_LiftRidePhase1, Area_LiftRidePhase2,
+                                     Area_LiftRidePhase3};

@@ -4,7 +4,7 @@
 static void Area_BeamBarrierDrawLine(s32* first, s32* second);
 static void Area_BeamBarrierHurtParty(void);
 static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2);
-static void func_801F37A8(s32 depth, s32 color);
+static void Area_TowerDrawBridgeQuads(s32 depth, s32 color);
 static s32  Area_EventBegin(void);
 static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mode);
 
@@ -115,7 +115,8 @@ MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 ang
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
-MATCH static void func_801F3640(void) {
+/* func_801F3640 */
+MATCH static void Area_TowerBridgeWaitFlag(void) {
     Actor* actor;
 
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 17)) {
@@ -125,14 +126,15 @@ MATCH static void func_801F3640(void) {
         actor->pos.z.fixed = -0x180;
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
-        func_801F37A8(-0x180, 0x800000);
+        Area_TowerDrawBridgeQuads(-0x180, 0x800000);
     }
 }
 
-MATCH static void func_801F36BC(void) {
+/* func_801F36BC */
+MATCH static void Area_TowerBridgeRise(void) {
     Actor* work;
 
-    func_801F37A8(SELF(Actor)->pos.z.fixed, 0x800000);
+    Area_TowerDrawBridgeQuads(SELF(Actor)->pos.z.fixed, 0x800000);
     work = SELF(Actor);
     work->pos.z.fixed += 4;
     if (work->pos.z.fixed >= -0xFF) {
@@ -140,10 +142,11 @@ MATCH static void func_801F36BC(void) {
     }
 }
 
-MATCH static void func_801F3720(void) {
+/* func_801F3720 */
+MATCH static void Area_TowerBridgeFadeOut(void) {
     Actor* work;
 
-    func_801F37A8(SELF(Actor)->pos.z.fixed, (SELF(Actor)->param.value & 0xF8) << 0x10);
+    Area_TowerDrawBridgeQuads(SELF(Actor)->pos.z.fixed, (SELF(Actor)->param.value & 0xF8) << 0x10);
     work = SELF(Actor);
     work->param.value -= 4;
     work->pos.z.fixed += 4;
@@ -153,7 +156,8 @@ MATCH static void func_801F3720(void) {
     }
 }
 
-MATCH static void func_801F37A8(s32 depth, s32 color) {
+/* func_801F37A8 */
+MATCH static void Area_TowerDrawBridgeQuads(s32 depth, s32 color) {
     SVECTOR*  vectors;
     POLY_FT4* prim;
     s32       p;
@@ -482,7 +486,8 @@ MATCH static s32 Area_TestArriveResetFlags(s32 entry_x, s32 entry_y) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/UI_WindowDrawPanel.inc.c"
 
-MATCH static void func_801F5088(void) {
+/* func_801F5088 */
+MATCH static void Area_TowerInit(void) {
     u8  i;
     u8  slot;
     s16 field;
@@ -529,7 +534,7 @@ Callback g_AreaModeHandlers[4] = {Area_BeamBarrierStart, Area_BeamBarrierWaitFla
 u8 D_801F52E0[8] = {66, 67, 68, 69, 74, 75, 76, 77};
 
 /* D_801F52E8 */
-Callback g_AreaStepHandlers[3] = {func_801F3640, func_801F36BC, func_801F3720};
+Callback g_AreaStepHandlers[3] = {Area_TowerBridgeWaitFlag, Area_TowerBridgeRise, Area_TowerBridgeFadeOut};
 
 AreaQuadCell D_801F52F4[18] = {
     {21, 18, 0},
@@ -643,7 +648,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        g_AreaAreaScripts,
-                       func_801F5088};
+                       Area_TowerInit};
 
 /* D_801F56C4 */
 u16 g_AreaAnswerMessages[6] = {11, 12, 13, 14, 15, 16};
