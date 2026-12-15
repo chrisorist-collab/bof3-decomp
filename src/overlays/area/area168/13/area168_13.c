@@ -136,11 +136,11 @@ MATCH void Area_MainHallCellLiftPlace(void) {
     pair                          = entry * 2;
     work->direction               = COORD_INT(work->pos.y) == 0;
     cell                          = SELF(Actor);
-    COORD_INT(cell->pos.x)        = AREA168_ENTRY_TABLE(u8, 0x50, pair);
-    COORD_INT(cell->pos.y)        = AREA168_ENTRY_TABLE(u8, 0x51, pair);
+    COORD_INT(cell->pos.x)        = g_MainHallLiftCoords[pair];
+    COORD_INT(cell->pos.y)        = g_MainHallLiftCoords[pair + 1];
     height                        = Area_HeightSample(cell->pos.x.fixed, cell->pos.y.fixed);
-    COORD_INT(SELF(Actor)->pos.z) = -height / 2 - AREA168_ENTRY_TABLE(u16, 0x30, pair);
-    SELF(Actor)->gravity          = AREA168_ENTRY_TABLE(s32, 0x3C, entry * 4);
+    COORD_INT(SELF(Actor)->pos.z) = -height / 2 - g_MainHallLiftHeights[entry];
+    SELF(Actor)->gravity          = g_MainHallLiftGravities[entry];
     SELF(Actor)->screen_y         = 0;
     SELF(Actor)->header.step += 1;
     AREA_ENTRY_CELL_AWAY_STEP(0x80, 1)

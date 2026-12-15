@@ -1578,7 +1578,6 @@ src/overlays/area/area013/13/area013_13.c:g_AreaSetupLists
 src/overlays/area/area013/13/area013_13.c:g_AreaSetupStream
 src/overlays/area/area013/13/area013_13.c:g_AreaSteps
 src/overlays/area/area013/13/area013_13.c:g_AreaUnk2C
-src/overlays/area/area013/13/area013_13.h:D_801F2E3C
 src/overlays/area/area014/13/area014_13.c:g_AreaAreaScripts
 src/overlays/area/area014/13/area014_13.c:g_AreaCameraScript0
 src/overlays/area/area014/13/area014_13.c:g_AreaCameraScripts
@@ -5669,7 +5668,6 @@ src/overlays/area/area104/14/area_load.c:D_801F6AA0
 src/overlays/area/area104/14/area_load.c:D_801F6AF8
 src/overlays/area/area104/14/area_load.c:D_801F6B10
 src/overlays/area/area104/14/area_load.c:D_801F6B18
-src/overlays/area/area104/14/area_load.c:D_801F6B28
 src/overlays/area/area104/14/area_load.c:D_801F6B2C
 src/overlays/area/area104/14/area_load.c:D_801F6B2C
 src/overlays/area/area104/14/area_load.c:g_AreaExits
@@ -5746,7 +5744,6 @@ src/overlays/area/area108/14/overlay_data.c:D_801F6244
 src/overlays/area/area108/14/overlay_data.c:D_801F62DC
 src/overlays/area/area108/14/overlay_data.c:D_801F636C
 src/overlays/area/area108/14/overlay_data.c:g_AreaStepHandlers
-src/overlays/area/area108/14/overlay_data.c:s_gap_801F62A0
 src/overlays/area/area108/14/overlay_data.c:s_gap_801F62B0
 src/overlays/area/area109/13/area109_13.h:D_801F2E90
 src/overlays/area/area109/13/payload.c:D_801F2E90
@@ -6058,7 +6055,6 @@ src/overlays/area/area119/13/area119_13.c:D_801F4604
 src/overlays/area/area119/13/area119_13.c:D_801F460C
 src/overlays/area/area119/13/area119_13.c:D_801F4614
 src/overlays/area/area119/13/area119_13.c:D_801F4634
-src/overlays/area/area119/13/area119_13.c:D_801F4644
 src/overlays/area/area119/13/area119_13.c:g_AreaCameraScript0
 src/overlays/area/area119/13/area119_13.c:g_AreaCameraScript1
 src/overlays/area/area119/13/area119_13.c:g_AreaCameraScripts
@@ -6194,7 +6190,6 @@ src/overlays/area/area121/14/area_load.c:D_801F6870
 src/overlays/area/area121/14/area_load.c:D_801F687C
 src/overlays/area/area121/14/area_load.c:D_801F6894
 src/overlays/area/area121/14/area_load.c:D_801F68A4
-src/overlays/area/area121/14/area_load.c:D_801F68B4
 src/overlays/area/area121/14/area_load.c:D_801F68B8
 src/overlays/area/area121/14/area_load.c:g_AreaAreaScripts
 src/overlays/area/area121/14/area_load.c:g_AreaCameraScript0
@@ -7354,7 +7349,6 @@ src/overlays/area/area168/13/overlay_data.c:D_801F4B9C
 src/overlays/area/area168/13/overlay_data.c:D_801F4BA0
 src/overlays/area/area168/13/overlay_data.c:D_801F4BB4
 src/overlays/area/area168/13/overlay_data.c:D_801F4BB8
-src/overlays/area/area168/13/overlay_data.c:D_801F4BC8
 src/overlays/area/area168/13/overlay_data.c:D_801F4EEC
 src/overlays/area/area168/13/overlay_data.c:D_801F4EF4
 src/overlays/area/area168/13/overlay_data.c:D_801F4F04
@@ -7363,7 +7357,6 @@ src/overlays/area/area168/13/overlay_data.c:D_801F4F28
 src/overlays/area/area168/13/overlay_data.c:D_801F4F30
 src/overlays/area/area168/13/overlay_data.c:D_801F4F94
 src/overlays/area/area168/13/overlay_data.c:area168_13_payload
-src/overlays/area/area168/13/overlay_data.c:s_gap_801F4B84
 src/overlays/area/area168/13/overlay_data_tail.c:D_801F4F9C
 src/overlays/area/area169/13/area169_13.h:D_801F3A90
 src/overlays/area/area169/13/area169_13.h:D_801F3AA4
@@ -8420,11 +8413,8 @@ src/overlays/area/area198/13/area198_13.h:D_801F43AC
 src/overlays/area/area198/13/area198_13.h:D_801F43B0
 src/overlays/area/area198/13/area198_13.h:D_801F43C0
 src/overlays/area/area198/13/area198_13.h:D_801F43D4
-src/overlays/area/area198/13/area198_13.h:D_801F43D8
 src/overlays/area/area198/13/area198_13.h:g_AreaModeHandlers
 src/overlays/area/area198/13/area198_13.h:g_AreaMyriaFightFadeStepHandlers
-src/overlays/area/area198/13/area198_13.h:unk_04
-src/overlays/area/area198/13/area198_13.h:unk_04
 src/overlays/area/area199/13/area199_13.c:D_801F44B8
 src/overlays/area/area199/13/area199_13.c:shade
 src/overlays/area/area199/13/area199_13.c:size
@@ -10658,7 +10648,6 @@ src/overlays/boss/boss055/16/boss055_16.h:id
 src/overlays/boss/boss055/16/overlay_header.c:D_800C184C
 src/overlays/boss/shared/Boss_UpdateSubStep.inc.c:steps
 src/overlays/commu/commu00/00/commu00_00.h:D_801EEC08
-src/overlays/commu/commu00/00/commu00_00.h:D_801F2458
 src/overlays/commu/commu00/00/commu00_00.h:D_801F24FC
 src/overlays/commu/commu00/00/commu00_00.h:D_801F2514
 src/overlays/commu/commu00/00/commu00_00.h:D_801F2523
@@ -10669,7 +10658,6 @@ src/overlays/commu/commu00/00/commu00_00.h:D_801F2706
 src/overlays/commu/commu00/00/commu00_00.h:D_801F2708
 src/overlays/commu/commu00/00/commu00_00.h:pad_004
 src/overlays/commu/commu00/00/commu00_00.h:pad_599
-src/overlays/commu/commu00/00/commu00_00.h:unk_00C
 src/overlays/commu/commu00/00/fairy_events.c:buf
 src/overlays/commu/commu00/00/fairy_events.c:buf
 src/overlays/commu/commu00/00/fairy_jobs.c:caps

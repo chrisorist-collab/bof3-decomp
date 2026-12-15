@@ -3,17 +3,14 @@
 u8       area168_13_payload[12] ALIGNED(4) = {0x80, 0x00, 0x00, 0x00, 0x18, 0x17, 0x15, 0x14, 0x12, 0x11, 0x00, 0x00};
 Callback D_801F4B38[3] ALIGNED(4)          = {(Callback)Area_MainHallBeamBlock, (Callback)Area_MainHallBeamDraw,
                                               (Callback)Area_MainHallBeamUnblock};
-LineEndpoints D_801F4B44[8] ALIGNED(4)     = {
-    {1081344,   1212416  },
-    {1277952,   1409024  },
-    {1474560,   1605632  },
-    {-25100672, 0        },
-    {0,         22020360 },
-    {22020360,  22020389 },
-    {374341896, 374341896},
-    {621150990, 346039568}
+LineEndpoints D_801F4B44[3] ALIGNED(4)     = {
+    {1081344, 1212416},
+    {1277952, 1409024},
+    {1474560, 1605632}
 };
-static u8   s_gap_801F4B84[4] ALIGNED(4) = {0xA0, 0x22, 0x00, 0x00};
+u16         g_MainHallLiftHeights[AREA_LIFT_COUNT + 1]    = {0xFE80, 0xFE80, 0, 0, 0, 0};
+s32         g_MainHallLiftGravities[AREA_LIFT_COUNT]      = {22020360, 22020360, 22020389, 374341896, 374341896};
+u8          g_MainHallLiftCoords[AREA_LIFT_COUNT * 2 + 2] = {14, 3, 6, 37, 16, 37, 160, 20, 160, 34, 0, 0};
 Callback    D_801F4B88[5] ALIGNED(4) = {(Callback)Area_MainHallCellLiftPlace, (Callback)Area_ActorAdvanceWhenPartyNear,
                                         (Callback)Area_SlideScreenX, (Callback)Area_ActorAdvanceWhenPartyAway,
                                         (Callback)Area_SlideScreenDown16};
@@ -24,7 +21,7 @@ Callback    D_801F4BA0[5] ALIGNED(4) = {(Callback)Area_MainHallPanelStart, (Call
 volatile u8 D_801F4BB4[4] ALIGNED(4) = {0x01, 0xFF, 0x00, 0x00};
 Callback    D_801F4BB8[4] ALIGNED(4) = {(Callback)Area_MainHallCondLiftPlace, (Callback)Area_MainHallCondLiftWait,
                                         (Callback)Area_SlideScreenX, (Callback)Area_Update};
-u8          D_801F4BC8[804] ALIGNED(4) = {
+u8          g_MainHallCondLifts[AREA_COND_LIFT_BYTES] ALIGNED(4) = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00,
     0x00, 0x10, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x52, 0x00, 0x00, 0x00, 0x50, 0x00, 0x00, 0x00, 0x50, 0x00,
     0x00, 0x00, 0x33, 0x10, 0xA7, 0x00, 0x00, 0x0B, 0x80, 0x69, 0x01, 0x02, 0x03, 0x00, 0x4F, 0x22, 0xA7, 0x00, 0x00,
@@ -68,22 +65,22 @@ u8          D_801F4BC8[804] ALIGNED(4) = {
     0x00, 0x01, 0x4A, 0xFE, 0x90, 0x00, 0x4B, 0x00, 0x00, 0x7F, 0x00, 0x08, 0x7D, 0x13, 0x01, 0x00, 0x00, 0x90, 0x00,
     0x4B, 0x00, 0x00, 0x7E, 0x00, 0x04, 0x94, 0x10, 0x03, 0x00, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xF4, 0x00,
     0x00, 0x00, 0xFF, 0x00, 0x00, 0x00};
-void*    D_801F4EEC[2] ALIGNED(4)  = {(void*)((u8*)D_801F4BC8 + 0x318), (void*)((u8*)D_801F4BC8 + 0x31C)};
-u8       D_801F4EF4[16] ALIGNED(4) = {0xA0, 0x00, 0xE8, 0x04, 0xF2, 0x05, 0x1C, 0xA2,
-                                      0x5F, 0x5F, 0xF2, 0x01, 0x1C, 0xA2, 0xD8, 0x00};
-u8*      D_801F4F04[1]             = {(u8*)D_801F4EF4};
-u8       D_801F4F08[32] ALIGNED(4) = {0xF1, 0x0C, 0x8F, 0xD0, 0x00, 0x00, 0x0E, 0xFD, 0xD0, 0x00, 0x00,
-                                      0x03, 0xFE, 0xFF, 0x00, 0x00, 0xF1, 0x0C, 0x91, 0xD0, 0x00, 0x00,
-                                      0x0F, 0xFD, 0xD0, 0x00, 0x00, 0x02, 0xFE, 0xFF, 0x00, 0x00};
-u8*      D_801F4F28[2]             = {(u8*)D_801F4F08, (u8*)D_801F4F08 + 0x10};
-Callback D_801F4F30[8] ALIGNED(4)  = {
+void* D_801F4EEC[2] ALIGNED(4) = {(void*)((u8*)g_MainHallCondLifts + 0x318), (void*)((u8*)g_MainHallCondLifts + 0x31C)};
+u8    D_801F4EF4[16] ALIGNED(4)   = {0xA0, 0x00, 0xE8, 0x04, 0xF2, 0x05, 0x1C, 0xA2,
+                                     0x5F, 0x5F, 0xF2, 0x01, 0x1C, 0xA2, 0xD8, 0x00};
+u8*   D_801F4F04[1]               = {(u8*)D_801F4EF4};
+u8    D_801F4F08[32] ALIGNED(4)   = {0xF1, 0x0C, 0x8F, 0xD0, 0x00, 0x00, 0x0E, 0xFD, 0xD0, 0x00, 0x00,
+                                     0x03, 0xFE, 0xFF, 0x00, 0x00, 0xF1, 0x0C, 0x91, 0xD0, 0x00, 0x00,
+                                     0x0F, 0xFD, 0xD0, 0x00, 0x00, 0x02, 0xFE, 0xFF, 0x00, 0x00};
+u8*   D_801F4F28[2]               = {(u8*)D_801F4F08, (u8*)D_801F4F08 + 0x10};
+Callback D_801F4F30[8] ALIGNED(4) = {
     (Callback)Area_AnswerTestKeyCard,          (Callback)func_801F4764,
     (Callback)UI_MessageClearRequest,          (Callback)Area_AnswerTestKeyCard_801F4848,
     (Callback)Area_AnswerTestKeyCard_801F48B4, (Callback)func_801F4920,
     (Callback)Area_StartEvent3BStepA,          (Callback)Area_AnswerNavigatorExplain};
 /* D_801F4F50 */
 AreaLoad g_AreaLoad = {
-    D_801F4BC8 + 0x1B4,
+    g_MainHallCondLifts + 0x1B4,
     D_801F4F28,
     D_801F4F30,
     NULL,
@@ -91,10 +88,10 @@ AreaLoad g_AreaLoad = {
     NULL,
     NULL,
     D_801F4F04,
-    D_801F4BC8 + 0x28,
+    g_MainHallCondLifts + 0x28,
     NULL,
     NULL,
-    D_801F4BC8 + 0x10C,
+    g_MainHallCondLifts + 0x10C,
     18,
     20,
     0,

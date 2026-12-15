@@ -1,7 +1,5 @@
 #include "area173_14.h"
 
-void func_80117004(void);
-
 Callback D_801F4ED4[6] = {Area_MyriaStationTilesStart,
                           Area_MyriaStationTilesWait,
                           Area_MyriaStationTilesStep,
@@ -247,7 +245,7 @@ u8 g_AreaCameraScript2[24] = {232, 3,   173, 0, 242, 5,  36, 162, 232, 2, 242, 6
 u8* g_AreaCameraScripts[3] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2};
 
 AreaDefRow D_801F5894[1] = {
-    {{70, 0, 1, 0}, (PanelPiece*)func_80117004},
+    {{70, 0, 1, 0}, (PanelPiece*)AREA_PANEL_BASE},
 };
 
 u8 g_AreaRoutePoints[24] = {0,  0, 192, 255, 224, 255, 176, 255, 96, 0, 224, 255,

@@ -902,7 +902,7 @@ MATCH void Area_ZombieDragonPlaceEvent(void) {
                 }
                 g_SaveData.scene_event_timer = 0x1E;
                 g_SaveData.scene_event.step  = 5;
-                D_801F6298.flags             = (D_801F6298.flags & 0xF0) | 0x41;
+                D_801F6298[0].flags          = (D_801F6298[0].flags & 0xF0) | 0x41;
             }
             break;
         case 5: {
@@ -911,8 +911,8 @@ MATCH void Area_ZombieDragonPlaceEvent(void) {
             timer = &g_SaveData.scene_event_timer;
             if (--*timer != 0) {
                 i     = 0;
-                track = D_801F6298.tracks;
-                if (D_801F6298.count > 0) {
+                track = MEM_PTR(SceneSample, (uptr)D_801F6298[0].tracks);
+                if (D_801F6298[0].count > 0) {
                     do {
                         track->sample[0] += track->weight[0] >> 8;
                         track->sample[1] += track->weight[1] >> 8;
@@ -928,7 +928,7 @@ MATCH void Area_ZombieDragonPlaceEvent(void) {
                         track->sample[11] += track->weight[2] >> 8;
                         i++;
                         track++;
-                    } while (i < D_801F6298.count);
+                    } while (i < D_801F6298[0].count);
                 }
                 g_PartyActors[0].tint.rgb.r -= 4;
                 g_PartyActors[0].tint.rgb.b -= 4;

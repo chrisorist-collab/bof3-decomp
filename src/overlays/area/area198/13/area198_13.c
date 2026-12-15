@@ -295,11 +295,11 @@ MATCH static void func_801F3A68(void) {
     SELF(Actor)->pos.x.fixed = g_Actors[SELF(Actor)->option_flags].pos.x.fixed;
     SELF(Actor)->pos.y.fixed = g_Actors[SELF(Actor)->option_flags].pos.y.fixed;
     SELF(Actor)->pos.z.fixed = g_Actors[SELF(Actor)->option_flags].pos.z.fixed;
-    Area_SceneSelectRecord(D_801F43D8[SELF(Actor)->vars[3]].scene_id);
+    Area_SceneSelectRecord(D_801F43D4[SELF(Actor)->vars[3]].seed.scene_id);
     SELF(Actor)->scale_flag   = 1;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
-    Script_Select(D_801F43D8[SELF(Actor)->vars[3]].script);
+    Script_Select(D_801F43D4[SELF(Actor)->vars[3]].seed.script);
     SELF(Actor)->header.mode = 1;
     func_801F3B98();
 }
@@ -493,9 +493,9 @@ s8 D_801F43B0[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 u8 D_801F43C0[20] = {0, 2, 192, 0, 3, 3, 0, 34, 0, 62, 4, 2, 0, 8, 255, 255, 14, 0, 0, 0};
 
 SpriteOffset D_801F43D4[3] = {
-    {-60, -73, {12, 3, 1, 0}},
-    {-47, 41,  {13, 3, 0, 0}},
-    {0,   0,   {12, 3, 0, 0}},
+    {-60, -73, {0x030C, 1, 0}},
+    {-47, 41,  {0x030D, 0, 0}},
+    {0,   0,   {0x030C, 0, 0}},
 };
 
 /* D_801F43EC */

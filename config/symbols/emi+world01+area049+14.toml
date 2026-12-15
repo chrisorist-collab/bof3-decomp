@@ -24,4 +24,5 @@ Area_ClaimPartySlot2Type3 = { addr = 0x801F376C, type = "func", source = "Area_C
 Area_ClearCellCodeBlock = { addr = 0x801F37EC, type = "func", source = "clears the cell codes of a 2x4 block" }
 Area_ConfirmInteract = { addr = 0x801F3884, type = "func", source = "AREA_INTERACT_CONFIRM macro" }
 Area_ConfirmInteract_801F3908 = { addr = 0x801F3908, type = "func", source = "AREA_INTERACT_CONFIRM macro" }
+g_AreaRoutePoints = { addr = 0x801F5C00, type = "u8", size = 0x34, source = "AreaLoad route data with seven six-byte trigger boxes at offset 8, including facing and event flag." }
 g_AreaAnswerMessages = { addr = 0x801F5CD8, type = "u16", size = 0x4, source = "2 message IDs indexed by the choice before trigger records." }

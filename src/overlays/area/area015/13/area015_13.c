@@ -70,8 +70,8 @@ MATCH static void Area_PatrolLookStart(void) {
     index                = (g_FrameCount & 0x2) >> 1;
     SELF(Actor)->counter = RANDOM_MASK(7);
     index                = index * 2;
-    Script_Request(g_AreaGuardLookAnims[index + 12]);
-    SELF(Actor)->mirror  = g_AreaGuardLookMirrors[index + 12];
+    Script_Request(g_AreaPatrolLookAnims[index]);
+    SELF(Actor)->mirror  = g_AreaPatrolLookAnims[index + 1];
     SELF(Actor)->vars[1] = 1;
     g_ScriptState->cursor -= 2;
 }

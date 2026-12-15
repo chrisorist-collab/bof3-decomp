@@ -485,7 +485,7 @@ MATCH static void Area_HugeSlugDrawColumn(s32 steps) {
 /* Area_ClaimPartySlot0Type1 */
 /* func_801F4138 */
 MATCH static void Area_ClaimPartySlot0Type1(void) {
-    Area_ClaimPartyActor(0, (D_801F45C4 + 0x80u), 1);
+    Area_ClaimPartyActor(0, D_801F4644, 1);
 }
 
 /* Shared code, placed here for link order. */
@@ -499,42 +499,42 @@ MATCH static void Area_ClaimPartySlot0Type1(void) {
 /* Area_ClaimPartySlot0Type4 */
 /* func_801F4224 */
 MATCH static void Area_ClaimPartySlot0Type4(void) {
-    Area_ClaimPartyActor(0, (D_801F45C4 + 0x80u), 4);
+    Area_ClaimPartyActor(0, D_801F4644, 4);
 }
 
 /* Area_ClaimPartySlot0Type1_801F42A4 */
 /* Area_ClaimPartySlot0Type1_801F42A4 */
 /* func_801F42A4 */
 MATCH static void Area_ClaimPartySlot0Type1_801F42A4(void) {
-    Area_ClaimPartyActor(0, (D_801F45C4 + 0x8Cu), 1);
+    Area_ClaimPartyActor(0, D_801F4644 + 12, 1);
 }
 
 /* Area_ClaimPartySlot1Type1 */
 /* Area_ClaimPartySlot1Type1 */
 /* func_801F4324 */
 MATCH static void Area_ClaimPartySlot1Type1(void) {
-    Area_ClaimPartyActor(1, (D_801F45C4 + 0x8Cu), 1);
+    Area_ClaimPartyActor(1, D_801F4644 + 12, 1);
 }
 
 /* Area_ClaimPartySlot2Type1 */
 /* Area_ClaimPartySlot2Type1 */
 /* func_801F43A4 */
 MATCH static void Area_ClaimPartySlot2Type1(void) {
-    Area_ClaimPartyActor(2, (D_801F45C4 + 0x8Cu), 1);
+    Area_ClaimPartyActor(2, D_801F4644 + 12, 1);
 }
 
 /* Area_ClaimPartySlot2Type3 */
 /* Area_ClaimPartySlot2Type3 */
 /* func_801F4424 */
 MATCH static void Area_ClaimPartySlot2Type3(void) {
-    Area_ClaimPartyActor(2, (D_801F45C4 + 0x8Cu), 3);
+    Area_ClaimPartyActor(2, D_801F4644 + 12, 3);
 }
 
 /* Area_ClaimPartySlot2Type4 */
 /* Area_ClaimPartySlot2Type4 */
 /* func_801F44A4 */
 MATCH static void Area_ClaimPartySlot2Type4(void) {
-    Area_ClaimPartyActor(2, (D_801F45C4 + 0x80u), 4);
+    Area_ClaimPartyActor(2, D_801F4644, 4);
 }
 
 /* func_801F4524 */
@@ -589,7 +589,8 @@ Vec2U16 D_801F4614[8] = {
 Callback D_801F4634[4] = {Area_HugeSlugColumnStart, Area_DrawTimedStep, Area_HugeSlugColumnHold,
                           Area_HugeSlugColumnFade};
 
-u8 D_801F4644[24] = {0, 0, 44, 0, 42, 34, 18, 30, 30, 0, 0, 0, 0, 0, 40, 0, 38, 40, 18, 38, 38, 0, 0, 0};
+u8 D_801F4644[AREA_SLUG_SELECTION_BYTES] = {0, 0, 44, 0, 42, 34, 18, 30, 30, 0, 0, 0,
+                                            0, 0, 40, 0, 38, 40, 18, 38, 38, 0, 0, 0};
 
 u8 g_AreaExits[96] = {91, 74, 118, 0, 0, 4,  128, 12, 1, 2, 3, 0, 89, 69, 118, 0, 0,   7,  128, 7,  1, 2, 3, 0,
                       89, 65, 118, 0, 0, 7,  128, 3,  1, 2, 3, 0, 81, 77, 118, 0, 128, 71, 0,   4,  0, 2, 5, 0,

@@ -448,7 +448,7 @@ Callback D_801F48A0[6] = {Area_RelayChangeArea,        Area_ActorRunAreaStep,  U
 
 /* D_801F48B8 */
 AreaLoad g_AreaLoad = {
-    (u8*)D_801F4294 + 0x3D0,
+    D_801F420C + 0x458,
     g_AreaScripts,
     D_801F48A0,
     NULL,
@@ -456,10 +456,10 @@ AreaLoad g_AreaLoad = {
     D_801F485C,
     &D_801F485C[3],
     NULL,
-    (u8*)D_801F4294 + 0x2C8,
+    D_801F420C + 0x350,
     NULL,
     NULL,
-    (u8*)D_801F4294 + 0x3A0,
+    D_801F420C + 0x428,
     17,
     5,
     0,

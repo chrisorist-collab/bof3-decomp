@@ -16,12 +16,14 @@ MATCH void SYS_InitScratchpad(u8* panel) {
     work->scale.x             = ONE;
     work->scale.y             = ONE;
     value                     = (sptr)((AreaDefRow*)panel)->quads;
-    index                     = work->direction;
-    work->range_54.table      = panel;
-    work->angle.y             = 0;
-    work->angle.x             = 0;
-    work->script              = (u8*)value;
-    work->angle.z             = g_ActorFacingAngles[index];
+    /* Embedded models already hold native pointers. Separate panel blocks live in PS1 RAM. */
+    PORT(if ((uptr)value >= AREA_PANEL_BASE && (uptr)value < PSX_ARENA_SND_HEAP) value = (sptr)PSX_ADDR(value);)
+    index                = work->direction;
+    work->range_54.table = panel;
+    work->angle.y        = 0;
+    work->angle.x        = 0;
+    work->script         = (u8*)value;
+    work->angle.z        = g_ActorFacingAngles[index];
 }
 
 /* Projects the panel's textured-quad table through the GTE into the primitive list, fills one sort-list row per quad and returns the quad count. */

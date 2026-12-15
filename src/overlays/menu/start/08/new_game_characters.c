@@ -726,6 +726,7 @@ SpriteRunPart g_NameEntryControlsFrame[54] = {
 };
 /* D_801ED100 */
 u8       s_CampMenuState[8]              = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00};
+/* D_801ED108 */
 Callback g_MenuCampStepHandlers[5]       = {Menu_CampInit, Menu_UpdateCampChoice, Menu_UpdateCamp, Menu_UpdateLoadGame,
                                             Menu_ExitCamp};
 /* D_801ED11C */

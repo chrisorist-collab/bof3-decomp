@@ -5,6 +5,5 @@
  * and its data. Only this image includes the file. */
 
 #include "overlays/area/worlds/world00.h"
-extern u8 D_801F2E3C[];
 
 #endif

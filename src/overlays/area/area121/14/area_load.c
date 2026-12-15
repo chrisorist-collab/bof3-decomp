@@ -1,7 +1,5 @@
 #include "area121_14.h"
 
-void func_80117004(void);
-
 u8 D_801F64E8[4] = {32, 43, 30, 0};
 
 u8 g_AreaExits[108] = {40, 24, 128, 0,  128, 31, 0,   57, 1,   1,  1,   0,  44, 24, 128, 0,  128, 31, 0,   57, 1,   2,
@@ -70,8 +68,8 @@ u8 g_AreaCameraScript1[12] = {244, 2, 136, 0, 161, 2, 244, 0, 0, 60, 239, 0};
 u8* g_AreaCameraScripts[2] = {g_AreaCameraScript0, g_AreaCameraScript1};
 
 AreaDefRow D_801F6750[2] = {
-    {{45, 2, 2, 0}, (PanelPiece*)func_80117004               },
-    {{36, 0, 0, 0}, (PanelPiece*)((u8*)func_80117004 + 0x708)},
+    {{45, 2, 2, 0}, (PanelPiece*)AREA_PANEL_BASE          },
+    {{36, 0, 0, 0}, (PanelPiece*)(AREA_PANEL_BASE + 0x708)},
 };
 
 Callback g_AreaAreaScripts[3] = {Area_SteelBeachUpdateCamera, func_801F2D30, Area_SteelBeachSpawnEffectBA};
@@ -139,8 +137,7 @@ Callback D_801F6894[2] = {func_801F4624, Area_StepStreamSetDrawMode};
 /* D_801F689C */
 Callback g_AreaStepGaugeStepHandlers[2] = {(Callback)Area_SteelBeachWalkLeaderByPad, func_801F5324};
 
-Callback D_801F68A4[4] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, func_801F6068};
-
-void (*D_801F68B4[1])(void*) = {Area_DrawRisingGroundQuad};
+Callback D_801F68A4[5] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, func_801F6068,
+                          Area_DrawRisingGroundQuad};
 
 u8 D_801F68B8[3] = {0, 120, 200};

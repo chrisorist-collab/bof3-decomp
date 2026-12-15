@@ -136,7 +136,7 @@ MATCH void func_801F5B24(void) {
         work->pos.x.fixed = g_Game.members[0].pos.x.fixed;
         work->pos.y.fixed = g_Game.members[0].pos.y.fixed;
         work->pos.z.fixed = g_Game.members[0].pos.z.fixed + TO_COORD(128);
-        Area_DrawRisingGroundQuad(work);
+        Area_DrawRisingGroundQuad();
         SELF(Actor)->header.mode += 1;
         return;
     }
@@ -147,7 +147,7 @@ MATCH void func_801F5B24(void) {
 #include "overlays/area/shared/Area_DrawRisingGroundQuad.inc.c"
 
 /* func_801F5BB0 */
-MATCH void Area_DrawRisingGroundQuad(void* actor) {
+MATCH void Area_DrawRisingGroundQuad(void) {
     AREA_DRAW_RISING_GROUND_QUAD();
 }
 

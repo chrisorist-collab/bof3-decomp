@@ -20,6 +20,12 @@ extern Callback D_801F460C[];
 extern Vec2U16  D_801F4614[8];
 extern Callback D_801F4634[];
 
+enum {
+    AREA_SLUG_SELECTION_BYTES = 24
+};
+
+extern u8 D_801F4644[AREA_SLUG_SELECTION_BYTES];
+
 /* The distance from a camera word to the point the overlay watches, given as the
  * point's offset from zero. */
 static inline s32 Area_DistanceTo(s32 value, s32 point) {

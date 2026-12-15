@@ -296,6 +296,7 @@ u8                Battle_TargetPrev(u8 slot);
 void              Battle_SetTextActionName(u32 action_index, s8 queue_type);
 
 #define BATTLE_COPY_MEMBER_BASE_STATS(index)                                                                   \
+    PORT(if (BATTLER_IS_PLAYER(index)))                                                                        \
     memcpy(&((u8*)&g_Game.members[0].chr.stats)[(index) * sizeof(PartyMember)],                                \
            &((u8*)&g_Game.members[0].chr.stats)[(index) * sizeof(PartyMember) + sizeof(Stats)], sizeof(Stats))
 

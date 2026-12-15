@@ -563,18 +563,9 @@ MATCH static void Battle_ApplyEquipment(void) {
         i = 0;
         if (*count != 0) {
             do {
-                party_slot = (u8)i;
-                if (sizeof(PartyMember) == BATTLE_PARTY_STRIDE) {
-                    member_offset = party_slot << 2;
-                    member_offset += party_slot;
-                    member_offset <<= 6;
-                } else {
-                    member_offset = party_slot * sizeof(PartyMember);
-                }
-                record = (u8*)g_Game.members[0].chr.name + member_offset;
-                character_index =
-                    g_Game.members[0].chr.name[member_offset + (DECOMP_OFFSETOF(PartyMember, character_index) -
-                                                                DECOMP_OFFSETOF(PartyMember, chr.name))];
+                party_slot                                 = (u8)i;
+                record                                     = (u8*)&g_Game.members[party_slot].chr;
+                character_index                            = g_Game.members[party_slot].character_index;
                 cell                                       = (u8*)&g_SaveData.characters[character_index];
                 ((Character*)record)->equip.weapon         = ((Character*)cell)->equip.weapon;
                 ((Character*)record)->equip.shield         = ((Character*)cell)->equip.shield;
@@ -670,18 +661,9 @@ MATCH static bool Battle_Unequip(void) {
         i = 0;
         if (*count != 0) {
             do {
-                party_slot = (u8)i;
-                if (sizeof(PartyMember) == BATTLE_PARTY_STRIDE) {
-                    member_offset = party_slot << 2;
-                    member_offset += party_slot;
-                    member_offset <<= 6;
-                } else {
-                    member_offset = party_slot * sizeof(PartyMember);
-                }
-                record = (u8*)g_Game.members[0].chr.name + member_offset;
-                character_index =
-                    g_Game.members[0].chr.name[member_offset + (DECOMP_OFFSETOF(PartyMember, character_index) -
-                                                                DECOMP_OFFSETOF(PartyMember, chr.name))];
+                party_slot                                 = (u8)i;
+                record                                     = (u8*)&g_Game.members[party_slot].chr;
+                character_index                            = g_Game.members[party_slot].character_index;
                 cell                                       = (u8*)&g_SaveData.characters[character_index];
                 ((Character*)record)->equip.weapon         = ((Character*)cell)->equip.weapon;
                 ((Character*)record)->equip.shield         = ((Character*)cell)->equip.shield;

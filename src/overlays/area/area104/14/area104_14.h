@@ -55,12 +55,6 @@ s32 Area_TestStepHooks(s32 handler_x, s32 handler_y);
 /* The area overlay code base (AreaHandlerRecord.code_base). */
 #define AREA_CODE_BASE PSX_ARENA_AREA_CODE
 
-/* func_801F5BB0 */
-void Area_DrawRisingGroundQuad(void* actor);
-
-/* func_801F656C */
-void Area_BuildMinimap(void);
-
 void Area_EndTurn(void);
 void Area_SceneInitActor(void);
 void Area_SpawnSpinEffect(void);
@@ -80,5 +74,11 @@ void Area_TidalCavesWalkLeaderByPad(s32 input);
 void func_801F31B0(void);
 void func_801F4DE0(void);
 void func_801F5B24(void);
+
+/* func_801F5BB0 */
+void Area_DrawRisingGroundQuad(void);
+
+/* func_801F656C */
+void Area_BuildMinimap(void);
 
 #endif

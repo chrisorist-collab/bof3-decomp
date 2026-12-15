@@ -258,7 +258,10 @@ MATCH static void BMagic_BoneDanceShakeRun(void) {
         work            = SELF(PartyMember);
         stage           = work->arg.count + 1;
         work->arg.count = stage;
-        work->timer     = g_BMagicBoneDanceShakeFrames[stage];
+        /* The third shake ends the task. There is no fourth duration to load. */
+        PORT(if (stage < BMAGIC_BONE_DANCE_SHAKE_COUNT)) {
+            work->timer = g_BMagicBoneDanceShakeFrames[stage];
+        }
         SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
         if (SELF(PartyMember)->arg.count == BMAGIC_BONE_DANCE_SHAKE_COUNT) {
             g_BattleEffectBattler->header.step++;
@@ -276,7 +279,7 @@ MATCH static void BMagic_BoneDanceShakeRun(void) {
     }
     ramp                     = SELF(PartyMember)->vars[1];
     g_AreaCameraRefreshCount = 2;
-    g_AreaCameraOffsetY      = ramp << 1;
+    g_AreaCameraOffsetY      = ramp * 2;
 }
 
 /* func_801EF7A0 */

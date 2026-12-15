@@ -19,25 +19,22 @@ extern Callback g_AreaMyriaFightFadeStepHandlers[];
 extern u8       D_801F43AC[];
 extern s8       D_801F43B0[];
 
-/* A scene seed: the scene record the actor selects, the script it starts and
- * four bytes the entry does not read. */
 typedef struct AreaSceneSeed {
-    u16 scene_id;  /* 0x00 */
-    u8  script;    /* 0x02 */
-    u8  pad_03;    /* 0x03 */
-    u8  unk_04[4]; /* 0x04 */
+    u16 scene_id;
+    u8  script;
+    u8  pad;
 } AreaSceneSeed;
 
-ASSERT_SIZE(AreaSceneSeed, 8);
+ASSERT_SIZE(AreaSceneSeed, 4);
 
-/* The sprite offset an actor type starts at: the x and y deltas the draw adds to the
- * screen position. */
+/* One row per actor type supplies the draw offset and the initial scene and script. */
 typedef struct SpriteOffset {
-    s16 x;         /* 0x00 */
-    s16 y;         /* 0x02 */
-    u8  unk_04[4]; /* 0x04 */
+    s16           x;
+    s16           y;
+    AreaSceneSeed seed;
 } SpriteOffset;
 
+ASSERT_OFFSET(SpriteOffset, seed, 4);
 ASSERT_SIZE(SpriteOffset, 8);
 
 /* The setup callback table. */
@@ -49,10 +46,8 @@ extern u8           D_801F43C0[];
 /* One sprite offset per actor type, indexed by SELF(Actor)->vars[3]. */
 extern SpriteOffset D_801F43D4[];
 
-/* The scene seeds, one per scene index. */
-extern AreaSceneSeed D_801F43D8[];
 /* D_801F43EC */
-extern Callback      g_AreaModeHandlers[];
+extern Callback g_AreaModeHandlers[];
 
 /* The state update's fallback handler. */
 

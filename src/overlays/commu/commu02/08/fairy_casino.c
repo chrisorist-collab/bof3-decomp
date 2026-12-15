@@ -1019,26 +1019,26 @@ MATCH void FairyCasino_NumbersScoreGuess(void) {
 
 /* func_801D4158 */
 MATCH void FairyCasino_NumbersNextGuess(void) {
-    u8* state;
-    u8* src_base;
-    u8* dest_base;
-    u8* src_item;
-    u8* dest_item;
-    u8  value;
-    s32 i;
-    s32 offset;
+    u8*  state;
+    sptr src_base;
+    u8*  dest_base;
+    u8*  src_item;
+    u8*  dest_item;
+    u8   value;
+    s32  i;
+    s32  offset;
 
     state = &g_GameRequest;
     if (*state != 2) {
         g_Commu02Selection += 1;
         if ((s8)g_Commu02Selection < 8) {
             dest_base = &g_Commu02Scratch.bytes[3];
-            src_base  = dest_base - 5;
+            src_base  = (sptr)dest_base - 5;
             i         = 0;
             do {
                 offset    = (s8)g_Commu02Selection * 5;
                 dest_item = (u8*)(offset + (sptr)dest_base + i);
-                src_item  = (u8*)(offset + (sptr)src_base + i);
+                src_item  = (u8*)(offset + src_base + i);
                 value     = *src_item;
                 i++;
                 *dest_item = value;

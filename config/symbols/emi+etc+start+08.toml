@@ -438,6 +438,7 @@ g_NameEntryGrid = { addr = 0x801ECDBC, type = "u8", size = 0x120, source = "the 
 g_MenuCampMemberFrame = { addr = 0x801ECFB8, type = "SpriteRunPart", size = 0xA2, source = "Sprite run drawn at the origin of the name entry window of Menu_DrawCampMember." }
 g_NameEntryControlsFrame = { addr = 0x801ED05C, type = "SpriteRunPart", size = 0xA2, source = "the sprite layout of the name entry control window's frame, drawn by func_801AF390" }
 s_CampMenuState = { addr = 0x801ED100, type = "u8", size = 0x8, source = "State bytes of the start menu overlay, kept by func_801E4670, func_801E4744 and func_801E6388." }
+g_MenuCampStepHandlers = { addr = 0x801ED108, type = "Callback", size = 0x14, source = "Five camp steps dispatched by Menu_UpdateCampStep after the eight bytes of s_CampMenuState." }
 g_MenuCampChoiceStepHandlers = { addr = 0x801ED11C, type = "Callback", size = 0x1C, source = "table Menu_UpdateCampChoice dispatches by g_MenuCampStep" }
 g_MenuLoadGameStepHandlers = { addr = 0x801ED148, type = "Callback", size = 0x44, source = "table Menu_UpdateLoadGame dispatches by its mode, step or sub-step index" }
 g_NameEntryCommandLabels = { addr = 0x801ED1B8, size = 0x1C, source = "the name entry screen's four command labels, OK, Del, Next and Back, that its control window draws" }

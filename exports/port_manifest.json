@@ -1100,7 +1100,6 @@
     [2149520960,"D_801F1640"],
     [2149523676,"D_801F20DC"],
     [2149523952,"D_801F21F0"],
-    [2149524568,"D_801F2458"],
     [2149524732,"D_801F24FC"],
     [2149524756,"D_801F2514"],
     [2149524771,"D_801F2523"],
@@ -1142,7 +1141,6 @@
     [2149527008,"D_801F2DE0"],
     [2149527052,"D_801F2E0C"],
     [2149527076,"D_801F2E24"],
-    [2149527100,"D_801F2E3C"],
     [2149527124,"D_801F2E54"],
     [2149527128,"D_801F2E58"],
     [2149527184,"D_801F2E90"],
@@ -1624,7 +1622,6 @@
     [2149534624,"D_801F4BA0"],
     [2149534644,"D_801F4BB4"],
     [2149534648,"D_801F4BB8"],
-    [2149534664,"D_801F4BC8"],
     [2149534668,"D_801F4BCC"],
     [2149534736,"D_801F4C10"],
     [2149534744,"D_801F4C18"],
@@ -18703,6 +18700,7 @@
         [2149502904,"g_MenuCampMemberFrame",162],
         [2149503068,"g_NameEntryControlsFrame",162],
         [2149503232,"s_CampMenuState",8],
+        [2149503240,"g_MenuCampStepHandlers",20],
         [2149503260,"g_MenuCampChoiceStepHandlers",28],
         [2149503304,"g_MenuLoadGameStepHandlers",68],
         [2149503416,"g_NameEntryCommandLabels",28],
@@ -26179,6 +26177,7 @@
       "code":[2149526528,2149539072],
       "data":[
         [2149526528,"g_AreaModuleId",4],
+        [2149538816,"g_AreaRoutePoints",52],
         [2149539032,"g_AreaAnswerMessages",4]
       ],
       "disc_id":"BIN/WORLD01/AREA049.EMI#14",
@@ -26859,9 +26858,7 @@
         [2149533156,64,"Area_StartGeneFoundEvent"]
       ],
       "id":"emi/world01/area067/14",
-      "imports":[
-        [2148626436,"func_80117004",["emi/world01/area049/13"]]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":119,
       "ptr_aliases":[],
@@ -27315,7 +27312,6 @@
       ],
       "id":"emi/world02/area077/14",
       "imports":[
-        [2148626436,"func_80117004",["emi/world01/area049/13"]],
         [2149569356,"func_801FD34C",["emi/scenario/scena05/00","emi/scenario/scena06/00"]]
       ],
       "load":2149526528,
@@ -28616,9 +28612,7 @@
         [2149541748,524,"func_801F6774"]
       ],
       "id":"emi/world02/area104/14",
-      "imports":[
-        [2148626436,"func_80117004",["emi/world01/area049/13"]]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":156,
       "ptr_aliases":[],
@@ -28830,9 +28824,7 @@
         [2149537504,8,"Area_DoNothing"]
       ],
       "id":"emi/world02/area108/14",
-      "imports":[
-        [2148626436,"func_80117004",["emi/world01/area049/13"]]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":160,
       "ptr_aliases":[],
@@ -29502,9 +29494,7 @@
         [2149540752,328,"func_801F6390"]
       ],
       "id":"emi/world03/area121/14",
-      "imports":[
-        [2148626436,"func_80117004",["emi/world01/area049/13"]]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":173,
       "ptr_aliases":[],
@@ -30180,9 +30170,7 @@
         [2149540264,80,"Area_BlackShipOpenMessage"]
       ],
       "id":"emi/world03/area135/14",
-      "imports":[
-        [2148626436,"func_80117004",["emi/world01/area049/13"]]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":187,
       "ptr_aliases":[],
@@ -30716,9 +30704,7 @@
         [2149536556,264,"Area_ColonyDrawGradient"]
       ],
       "id":"emi/world03/area145/14",
-      "imports":[
-        [2148626436,"func_80117004",["emi/world01/area049/13"]]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":197,
       "ptr_aliases":[],
@@ -32039,9 +32025,7 @@
         [2149535376,68,"Area_MyriaStationInit"]
       ],
       "id":"emi/world04/area173/14",
-      "imports":[
-        [2148626436,"func_80117004",["emi/world01/area049/13"]]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":225,
       "ptr_aliases":[],

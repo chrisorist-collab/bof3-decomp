@@ -1210,7 +1210,9 @@ MATCH void Battle_PartyPayCommandAP(void) {
     }
     g_Battle.flags |= BATTLE_STATE_AP_PAID;
     g_Game.current->u.turn.command.type = BATTLE_COMMAND_EXAMINE;
-    if ((D_801CA71C[g_Battle.action_id].mask & BATTLE_ABILITY_ATTACK_POSE) != 0u) {
+    /* Equipment used as an item carries a packed category and ID beyond the ability table. */
+    if (PORT(g_Battle.action_id < ABILITY_COUNT&&)(D_801CA71C[g_Battle.action_id].mask & BATTLE_ABILITY_ATTACK_POSE) !=
+        0u) {
         SELF(PartyMember)->header.step += 1;
     } else {
         Battle_IsPartyMemberBlocked();

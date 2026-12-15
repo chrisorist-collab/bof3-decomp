@@ -25,7 +25,11 @@ extern u8       D_801F68B4[];
 #define AREA167_ENTRY_TABLE(type, offset, index) AREA_PAYLOAD_FIELD(D_801F4A68, type, offset, index)
 
 /* The per-sprite-row screen scale of the quad's far edge: a signed byte a row. */
-#define AREA_ROW_SCALE_OFFSET                    0x34
+enum {
+    AREA_ROW_SCALE_BYTES = 4
+};
+
+extern u8 D_801F4A9C[AREA_ROW_SCALE_BYTES];
 
 /* Clear the message request; when the selection is idle, hand the scene to its script with result 0x60. */
 #define AREA167_START_SCRIPT_ON_IDLE()      \

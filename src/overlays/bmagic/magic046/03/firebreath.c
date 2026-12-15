@@ -162,7 +162,9 @@ MATCH static void BMagic_FirebreathMoteStart(void) {
     angle                     = ratan2(SELF(PartyMember)->pos.x.fixed - g_BattleEffectBattler->pos.x.fixed,
                                        SELF(PartyMember)->pos.y.fixed - g_BattleEffectBattler->pos.y.fixed);
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
-    switch (g_BattleEnemyBattlers[g_Battle.active_battler - 3].enemy_id.byte.type) {
+    /* Party members learn Firebreath and use the default offsets. They have no enemy row. */
+    switch (PORT(BATTLER_IS_PLAYER(g_Battle.active_battler) ? 0 :) ENEMY_COMBATANT(g_Battle.active_battler)
+                .enemy_id.byte.type) {
         /* FAKE: retail compare tree needs a third case above 0x72 on the default body; the bytes keep no value for it. */
         case 0x73:
         default:

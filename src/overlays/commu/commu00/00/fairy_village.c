@@ -72,7 +72,7 @@ MATCH static void Fairy_AddRooms(void) {
         index = D_801455C0 + 1;
         if (g_GameAreaId >= index) {
             do {
-                type = D_801F2458[index];
+                type = D_801F24FC_Data.room_types[index - AREA_ID_FAIRY_VILLAGE_176];
                 if (type == 4) {
                     if (!(flags & 1)) {
                         FAIRY_UPDATES_BYTES[g_FairyVillageUpdateCount << 1] = type;

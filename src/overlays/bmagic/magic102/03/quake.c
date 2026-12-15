@@ -141,9 +141,9 @@ MATCH void BMagic_QuakeHeave(void) {
 
     for (i = 0; i < 16; i++) {
         rise = (rsin(((SELF(PartyMember)->arg.count << 7) + (i << 8)) & ANGLE_MASK) >> 8) -
-               (rsin((((SELF(PartyMember)->arg.count - 1) << 7) + (i << 8)) & ANGLE_MASK) >> 8);
+               (rsin((((SELF(PartyMember)->arg.count - 1) * 128) + (i << 8)) & ANGLE_MASK) >> 8);
         fall = (rsin(((SELF(PartyMember)->arg.count << 7) + ((i + 1) << 8)) & ANGLE_MASK) >> 8) -
-               (rsin((((SELF(PartyMember)->arg.count - 1) << 7) + ((i + 1) << 8)) & ANGLE_MASK) >> 8);
+               (rsin((((SELF(PartyMember)->arg.count - 1) * 128) + ((i + 1) << 8)) & ANGLE_MASK) >> 8);
         if (i == 0) {
             rise = 0;
         }
@@ -275,7 +275,7 @@ MATCH void BMagic_QuakeEnd(void) {
 /* Draws the textured quads of the five-record parts at parts like the resident Area_DrawPartQuads. */
 /* func_801EFEFC */
 MATCH static void BMagic_QuakeDrawTile(ScenePart* parts, s32 shift_x, s32 shift_y) {
-    SVECTOR    verts[4];
+    SVECTOR    verts[4] PORT(= {0});
     ScenePart* p;
     POLY_FT4*  prim;
     s32        i;
@@ -286,8 +286,8 @@ MATCH static void BMagic_QuakeDrawTile(ScenePart* parts, s32 shift_x, s32 shift_
     if ((Area_TestCondition(parts->head.id) << 24) == 0) {
         return;
     }
-    shift_x = (shift_x - 0x80) << 7;
-    shift_y = (shift_y - 0x80) << 7;
+    shift_x = (shift_x - 0x80) * 128;
+    shift_y = (shift_y - 0x80) * 128;
     BMagic_QuakeSampleWave(shift_x - 0x80, shift_y);
     for (n = 1; n != parts->head.count; n += 5) {
         setVector(&verts[0], shift_x + parts[n].vertex.x * 2, shift_y + parts[n].vertex.y * 2,
@@ -343,8 +343,8 @@ MATCH static void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shif
     if ((Area_TestCondition(parts->head.id) << 24) == 0) {
         return;
     }
-    shift_x = (shift_x - 0x80) << 7;
-    shift_y = (shift_y - 0x80) << 7;
+    shift_x = (shift_x - 0x80) * 128;
+    shift_y = (shift_y - 0x80) * 128;
     BMagic_QuakeSampleWave(shift_x - 0x80, shift_y);
     n = 1;
     if (parts->head.count != 1) {
@@ -402,7 +402,7 @@ MATCH static void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, 
     if ((Area_TestCondition(part_list[0].head.id) << 24) == 0) {
         return;
     }
-    setVector(&pos, ((x - 0x80) << 0x7) + part_list[1].vertex.x * 2, ((y - 0x80) << 7) + part_list[1].vertex.y * 2,
+    setVector(&pos, ((x - 0x80) * 128) + part_list[1].vertex.x * 2, ((y - 0x80) * 128) + part_list[1].vertex.y * 2,
               BMagic_QuakeSampleWave(pos.vx, pos.vy) + part_list[1].raw);
     setVector(&rot, (part_list[2].raw >> 0x14 & 0x3FF) * (scale = (g_FrameCount & 0xFFF) * 4),
               (part_list[2].raw >> 0xA & 0x3FF) * scale, (part_list[2].raw & 0x3FF) * scale);
@@ -502,8 +502,8 @@ MATCH static void BMagic_QuakeDrawGroundSprite(u8* record, s32 origin_x, s32 ori
     if ((Area_TestCondition(((GroundSpriteRecord*)record)->condition) << 24) == 0) {
         return;
     }
-    setVector(g_ScratchPadVectors, ((origin_x - 0x80) << 0x7) + ((GroundSpriteRecord*)record)->dx * 2,
-              ((origin_y - 0x80) << 7) + ((GroundSpriteRecord*)record)->dy * 2,
+    setVector(g_ScratchPadVectors, ((origin_x - 0x80) * 128) + ((GroundSpriteRecord*)record)->dx * 2,
+              ((origin_y - 0x80) * 128) + ((GroundSpriteRecord*)record)->dy * 2,
               -Area_HeightSample((g_ScratchPadVectors->vx + AREA_CELL_ORIGIN) << 9,
                                  (g_ScratchPadVectors->vy + AREA_CELL_ORIGIN) << 9) /
                   2);

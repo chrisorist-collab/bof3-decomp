@@ -99,7 +99,11 @@ ASSERT_OFFSET(SceneSampleSet, flags, 0x03);
 ASSERT_PSX_OFFSET(SceneSampleSet, tracks, 0x04);
 ASSERT_PSX_SIZE(SceneSampleSet, 0x8);
 
-extern SceneSampleSet D_801F6298;
+enum {
+    AREA_ZOMBIE_DRAGON_ROW_COUNT = 3
+};
+
+extern SceneSampleSet D_801F6298[AREA_ZOMBIE_DRAGON_ROW_COUNT];
 
 /* The trigger cell count the stage event walks. */
 #define AREA108_TRIGGER_COUNT 4

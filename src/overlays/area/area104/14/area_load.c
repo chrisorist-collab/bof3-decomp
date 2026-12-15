@@ -1,7 +1,5 @@
 #include "area104_14.h"
 
-void func_80117004(void);
-
 u8 g_AreaExits[60] = {62,  69, 121, 0,  0,  25, 0,   45, 0,   8,  7,   0,  69,  62, 121, 0,  0,  25, 0,   45,
                       1,   7,  7,   0,  23, 60, 101, 0,  128, 28, 0,   24, 0,   4,  5,   0,  23, 61, 101, 0,
                       128, 28, 0,   24, 0,  1,  5,   0,  26,  61, 101, 0,  128, 28, 0,   24, 1,  2,  5,   0};
@@ -14,8 +12,8 @@ u8 g_AreaSetupStream[68] = {224, 0,  0,   0,   0,   0,  0, 224, 24, 0,  20, 0,  
 void* g_AreaScripts[1] = {g_AreaScripts};
 
 AreaDefRow D_801F6A08[2] = {
-    {{36, 0, 0, 0}, (PanelPiece*)func_80117004},
-    {{36, 0, 0, 0}, (PanelPiece*)func_80117004},
+    {{36, 0, 0, 0}, (PanelPiece*)AREA_PANEL_BASE},
+    {{36, 0, 0, 0}, (PanelPiece*)AREA_PANEL_BASE},
 };
 
 u8 g_AreaRoutePoints[8] = {0, 0, 240, 254, 208, 255, 0, 0};
@@ -70,9 +68,8 @@ WorldMapMarker D_801F6AF8[6] = {
 
 Callback D_801F6B10[2] = {(Callback)Area_TidalCavesWalkLeaderByPad, func_801F4DE0};
 
-Callback D_801F6B18[4] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, func_801F5B24};
-
-void (*D_801F6B28[1])(void*) = {Area_DrawRisingGroundQuad};
+Callback D_801F6B18[5] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, func_801F5B24,
+                          Area_DrawRisingGroundQuad};
 
 u16 D_801F6B2C[4][6] = {
     {210, 255, 210, 134, 134, 179},

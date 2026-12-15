@@ -42,7 +42,7 @@ void Area_Update(void);
 #define AREA_TURN_SYNC Area_FollowLeaderDraw
 
 /* func_801F60F4 */
-void Area_DrawRisingGroundQuad(void* actor);
+void Area_DrawRisingGroundQuad(void);
 
 extern Callback D_801F68A4[];
 extern u8       D_801F68B8[];

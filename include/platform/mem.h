@@ -28,7 +28,8 @@
 #define PSX_ARENA_BATTLE_SCRIPTS 0x800F0800u /* battle script table */
 #define PSX_ARENA_AREA_CODE      0x800F5000u /* area overlay code arena */
 #define PSX_ARENA_MAP_BUNDLE     0x80104000u /* loaded area map bundle */
-#define PSX_ARENA_SND_HEAP       0x8011A000u /* sound VAB header & sequence buffer heap */
+#define PSX_ARENA_AREA_PANEL     (PSX_ARENA_MAP_BUNDLE + 0x13004u) /* loaded area EMI panel block quad data */
+#define PSX_ARENA_SND_HEAP       0x8011A000u                       /* sound VAB header & sequence buffer heap */
 
 #if TARGET_PSX
 #include "platform/psx/mem.h"

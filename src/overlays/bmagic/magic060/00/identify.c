@@ -259,6 +259,8 @@ MATCH static void BMagic_IdentifyDrawText(u8* text, s32 x, s32 y) {
             GFX_AddPrim(BMAGIC_LAYER_FOREGROUND, sizeof(POLY_FT4));
         }
         i++;
+        /* The twelve-glyph mask bar has no terminator for the next loop test. */
+        PORT(if (i == 12) break;)
         text++;
         x = x1;
     }

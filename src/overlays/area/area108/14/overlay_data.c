@@ -1,7 +1,5 @@
 #include "area108_14.h"
 
-void func_80117004(void);
-
 /* D_801F5718 */
 Callback g_AreaStepHandlers[4] ALIGNED(4) = {(Callback)Area_AdvanceActorStepOp, (Callback)Area_ExpandQuadRun,
                                              (Callback)Area_AdvanceActorStepOp_801F4108, (Callback)func_801F4128};
@@ -170,13 +168,10 @@ u8* D_801F6244[21] = {(u8*)D_801F5F4C,        (u8*)D_801F5F4C + 0x4,  (u8*)D_801
                       (u8*)D_801F5F4C + 0x50, (u8*)D_801F5F4C + 0x5C, (u8*)D_801F5F4C + 0x68,  (u8*)D_801F5F4C + 0x80,
                       (u8*)D_801F5F4C + 0x98, (u8*)D_801F5F4C + 0xB0, (u8*)D_801F5F4C + 0x174, (u8*)D_801F5F4C + 0x20C,
                       (u8*)D_801F5F4C + 0x29C};
-SceneSampleSet D_801F6298 ALIGNED(4) = {
-    33, {1, 1},
-     0, (SceneSample*)func_80117004
-};
-static SceneSampleSet s_gap_801F62A0[2] = {
-    {55, {0, 0}, 0x80, (SceneSample*)((u8*)func_80117004 + 0x528)},
-    {28, {0, 2}, 0x80, (SceneSample*)((u8*)func_80117004 + 0xDC0)},
+SceneSampleSet D_801F6298[AREA_ZOMBIE_DRAGON_ROW_COUNT] ALIGNED(4) = {
+    {33, {1, 1}, 0,    (SceneSample*)AREA_PANEL_BASE          },
+    {55, {0, 0}, 0x80, (SceneSample*)(AREA_PANEL_BASE + 0x528)},
+    {28, {0, 2}, 0x80, (SceneSample*)(AREA_PANEL_BASE + 0xDC0)},
 };
 static u8 s_gap_801F62B0[44]        = {0xB0, 0xFF, 0x30, 0x00, 0xFF, 0xFF, 0x40, 0x00, 0x30, 0x00, 0xFF,
                                        0xFF, 0xB0, 0xFF, 0xD0, 0xFF, 0xFF, 0xFF, 0x40, 0x00, 0xD0, 0xFF,
@@ -205,7 +200,7 @@ Callback  D_801F62DC[19] ALIGNED(4) = {(Callback)Area_ChoiceSetStoryFlag,
 AreaLoad  g_AreaLoad                = {
     D_801F5728 + 0x5C,
     NULL,
-    &D_801F6298,
+    D_801F6298,
     s_gap_801F62B0,
     D_801F5DE8,
     D_801F6244,
