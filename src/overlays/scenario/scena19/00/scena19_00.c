@@ -21,7 +21,8 @@ MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateHandlers, g_ScenarioState.step);
 }
 
-MATCH void func_801F6CA4(void) {
+/* func_801F6CA4 */
+MATCH void Scene_DebugSpawnActor(void) {
     SpawnedActor* slot;
     s32           index;
 

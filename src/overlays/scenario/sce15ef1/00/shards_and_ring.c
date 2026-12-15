@@ -68,7 +68,7 @@ MATCH void Scene_Scenario15OrbClearSparks(void) {
     u8             i;
     AreaSpawnSlot* slot;
 
-    slot = D_801D39A8;
+    slot = g_Scenario15EffectSlots;
     for (i = 0; i < EFFECT_SLOT_COUNT; i++, slot++) {
         slot->active = 0;
     }
@@ -80,7 +80,7 @@ MATCH void Scene_Scenario15OrbSpawnSpark(void) {
     AreaSpawnSlot* slot;
     Actor*         actor;
 
-    slot = D_801D39A8;
+    slot = g_Scenario15EffectSlots;
     for (i = 0; i < EFFECT_SLOT_COUNT; slot++, i++) {
         if (slot->active == 0) {
             slot->active = 1;
@@ -105,7 +105,7 @@ MATCH s32 Scene_Scenario15OrbDrawSparks(void) {
 
     alive = 0;
     Camera_SetMatrix(&matrix);
-    slot = D_801D39A8;
+    slot = g_Scenario15EffectSlots;
     for (i = 0; i < EFFECT_SLOT_COUNT; slot++, i++) {
         if (slot->active != 0) {
             alive = 1;
@@ -229,8 +229,8 @@ MATCH void Scene_Scenario15DissolveSpawnCopy(void) {
 
     slot = Actor_FindFreeSpawned();
     if (slot != GAME_NONE) {
-        D_801D40AC    = 1;
-        spawned_actor = &g_SpawnedActors[slot];
+        g_Scenario15CaptureRectIndex = 1;
+        spawned_actor                = &g_SpawnedActors[slot];
         GFX_ClearRect(0x340, 0x100, 0x80, 0x100);
         *spawned_actor      = *(SpawnedActor*)SELF(Actor)->sprite_section;
         actor               = (Actor*)spawned_actor;
@@ -238,8 +238,8 @@ MATCH void Scene_Scenario15DissolveSpawnCopy(void) {
         actor->header.mode  = 2;
         actor->header.step  = 0;
         actor->vars[2]      = 0x3A;
-        actor->screen_x     = D_801D393C[D_801D40AC].x;
-        actor->screen_y     = D_801D393C[D_801D40AC].y;
+        actor->screen_x     = g_Scenario15CaptureRects[g_Scenario15CaptureRectIndex].x;
+        actor->screen_y     = g_Scenario15CaptureRects[g_Scenario15CaptureRectIndex].y;
         if (actor->active_flags & 1) {
             actor->sheet_page = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x340, 0x100);
             actor->sheet_row  = 0x80;
@@ -273,12 +273,13 @@ MATCH void Scene_Scenario15DissolveCapture(void) {
     mode         = actor->timer - 1;
     actor->timer = mode;
     if (!(mode & BYTE_MASK)) {
-        setRECT(&rect, 832, 256, D_801D393C[D_801D40AC].w, D_801D393C[D_801D40AC].h);
+        setRECT(&rect, 832, 256, g_Scenario15CaptureRects[g_Scenario15CaptureRectIndex].w,
+                g_Scenario15CaptureRects[g_Scenario15CaptureRectIndex].h);
         StoreImage(&rect, (u32*)AREA_CAPTURE_IMAGE);
-        D_801D40B0         = AREA_CAPTURE_IMAGE;
-        D_801D40B4         = SCENE_DOT_TRAIL;
-        D_801D40A8         = 0;
-        SELF(Actor)->timer = 0;
+        g_Scenario15CapturePixel   = AREA_CAPTURE_IMAGE;
+        g_Scenario15TrailDotCursor = SCENE_DOT_TRAIL;
+        g_Scenario15TrailDotCount  = 0;
+        SELF(Actor)->timer         = 0;
         SELF(Actor)->header.mode++;
     }
 }
@@ -302,7 +303,7 @@ MATCH void Scene_Scenario15DissolveScatterDots(void) {
 
     dot = SCENE_DOT_TRAIL;
     j   = 0;
-    for (i = 0; i < D_801D40A8; i++) {
+    for (i = 0; i < g_Scenario15TrailDotCount; i++) {
         if ((i & 0xF) == 0) {
             j = 0;
             do {
@@ -356,7 +357,7 @@ MATCH void Scene_Scenario15DissolveStepDots(void) {
     actor = (Actor*)SELF(Actor)->sprite_section;
     actor->header.flags |= ACTOR_FLAG_HIDDEN;
     dot = SCENE_DOT_TRAIL;
-    for (i = 0; i < D_801D40A8; dot++, i++) {
+    for (i = 0; i < g_Scenario15TrailDotCount; dot++, i++) {
         if (dot->active != 0) {
             if (SELF(Actor)->vars[3] == 0) {
                 if (dot->life != 0) {
@@ -495,8 +496,8 @@ MATCH void Scene_Scenario15ReformSpawnCopy(void) {
     if (g_ScriptVars[0] == 0x29) {
         slot = Actor_FindFreeSpawned();
         if (slot != GAME_NONE) {
-            D_801D40AC    = 1;
-            spawned_actor = &g_SpawnedActors[slot];
+            g_Scenario15CaptureRectIndex = 1;
+            spawned_actor                = &g_SpawnedActors[slot];
             GFX_ClearRect(0x340, 0x100, 0x80, 0x100);
             *spawned_actor      = *(SpawnedActor*)SELF(Actor)->sprite_section;
             actor               = (Actor*)spawned_actor;
@@ -504,8 +505,8 @@ MATCH void Scene_Scenario15ReformSpawnCopy(void) {
             actor->header.mode  = 2;
             actor->header.step  = 0;
             actor->vars[2]      = 0x3A;
-            actor->screen_x     = D_801D393C[D_801D40AC].x;
-            actor->screen_y     = D_801D393C[D_801D40AC].y;
+            actor->screen_x     = g_Scenario15CaptureRects[g_Scenario15CaptureRectIndex].x;
+            actor->screen_y     = g_Scenario15CaptureRects[g_Scenario15CaptureRectIndex].y;
             actor->sheet_page   = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x340, 0x100);
             actor->sheet_row    = 0x80;
             actor->active_flags |= 0x88;
@@ -531,12 +532,13 @@ MATCH void Scene_Scenario15ReformCapture(void) {
     mode         = actor->timer - 1;
     actor->timer = mode;
     if (!(mode & BYTE_MASK)) {
-        setRECT(&rect, 832, 256, D_801D393C[D_801D40AC].w, D_801D393C[D_801D40AC].h);
+        setRECT(&rect, 832, 256, g_Scenario15CaptureRects[g_Scenario15CaptureRectIndex].w,
+                g_Scenario15CaptureRects[g_Scenario15CaptureRectIndex].h);
         StoreImage(&rect, (u32*)AREA_CAPTURE_IMAGE);
-        D_801D40B0         = AREA_CAPTURE_IMAGE;
-        D_801D40B4         = SCENE_DOT_TRAIL;
-        D_801D40A8         = 0;
-        SELF(Actor)->timer = 0;
+        g_Scenario15CapturePixel   = AREA_CAPTURE_IMAGE;
+        g_Scenario15TrailDotCursor = SCENE_DOT_TRAIL;
+        g_Scenario15TrailDotCount  = 0;
+        SELF(Actor)->timer         = 0;
         SELF(Actor)->header.mode++;
     }
 }
@@ -560,7 +562,7 @@ MATCH void Scene_Scenario15ReformScatterDots(void) {
 
     dot = SCENE_DOT_TRAIL;
     j   = 0;
-    for (i = 0; i < D_801D40A8; i++) {
+    for (i = 0; i < g_Scenario15TrailDotCount; i++) {
         if ((i & 0xF) == 0) {
             j = 0;
             do {
@@ -603,7 +605,7 @@ MATCH void Scene_Scenario15ReformGatherDots(void) {
 
     ((Actor*)SELF(Actor)->sprite_section)->header.flags |= ACTOR_FLAG_HIDDEN;
     dot = SCENE_DOT_TRAIL;
-    for (i = 0; i < D_801D40A8; dot++, i++) {
+    for (i = 0; i < g_Scenario15TrailDotCount; dot++, i++) {
         if (dot->active) {
             if (dot->life != 0) {
                 dot->x -= dot->dx;

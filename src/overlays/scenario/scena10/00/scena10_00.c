@@ -240,17 +240,17 @@ MATCH static void Scene_PartsBoardDrawFrame(u16 x, u16 y, u16 width, u16 height)
     i = 0;
     do {
         count = SCENE_PART_STOCK(i);
-        if (count > 3) {
-            count = 3;
+        if (count > SCENE_PART_STOCK_MAX) {
+            count = SCENE_PART_STOCK_MAX;
         }
         for (j = 0; j < count; j++) {
-            glyph = D_801FE830[i][j];
-            if (glyph != 10) {
+            glyph = g_ScenePartSlotGlyphs[i][j];
+            if (glyph != SCENE_PART_GLYPH_EMPTY) {
                 Scene_PartsBoardDrawCorner(g_ScenePartGlyphPos[glyph].vx + x, g_ScenePartGlyphPos[glyph].vy + y);
             }
         }
         i++;
-    } while (i < 8);
+    } while (i < SCENE_PART_SLOT_COUNT);
 }
 
 /* func_801F79E8 */

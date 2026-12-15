@@ -1,5 +1,6 @@
 ["emi/scenario/sce10eff/00"]
 g_SceneOverlayHeader = { addr = 0x801D0C00, type = "OverlayHeader", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
+s_SceneBandEffectStepHandlers = { addr = 0x801D0C04, type = "SceneBandEffectStepHandlers", size = 0xC, source = "Three-entry step callback table copied onto the stack by Scene_UpdateEffect." }
 Scene_UpdateEffect = { addr = 0x801D0C10, type = "func", source = "SCE10EFF.EMI entry, runs the effect handler selected by the work byte" }
 Scene_EffectBegin = { addr = 0x801D0C70, type = "func", source = "Entry 0 of the sce10eff scene effect (D_801D0C04): publishes the work pointer, initialises the record slots with ids 1 and 2 and the batch index, and queues SE 0x203." }
 Scene_EffectEnd = { addr = 0x801D0E64, type = "func", source = "Entry 1 of the sce10eff scene effect (D_801D0C04): resets the work area when the ticker reaches 9." }

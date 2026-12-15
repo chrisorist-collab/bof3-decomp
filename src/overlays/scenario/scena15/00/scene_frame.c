@@ -832,7 +832,7 @@ MATCH static void Scene_BandDrawSprite(WorldPos* pos, s32* vx) {
     Scena15SpriteCell* cell;
     s32                point[3];
 
-    cell = D_801FE5E8;
+    cell = g_SceneBandSpriteCells;
     if (SELF(Actor)->vars[3] & 0x4) {
         cell++;
     }

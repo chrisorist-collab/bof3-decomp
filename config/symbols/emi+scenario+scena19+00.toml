@@ -4,6 +4,7 @@ Scene_RunFrame = { addr = 0x801F6C04, type = "func", source = "Runs the routine 
 Scene_SelectFrameHandler1 = { addr = 0x801F6C40, type = "func", source = "Sets the scene frame handler index g_ScenarioMode to 1." }
 Scene_ModeEnterArea = { addr = 0x801F6C54, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F6C68, type = "func", source = "dispatches the state_04 table" }
+Scene_DebugSpawnActor = { addr = 0x801F6CA4, type = "func", source = "Debug state handler in scenario 19: spawns actor type 0x2F in a free slot when R1 is pressed." }
 Scene_DispatchActor = { addr = 0x801F6D10, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_ModeIdle_801F6D50 = { addr = 0x801F6D50, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_Scenario19TestArriveTrigger = { addr = 0x801F6D58, type = "func", source = "member of g_ScenarioNNHandlers (step_test or cell_test), returns 0" }

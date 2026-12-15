@@ -19,7 +19,8 @@ void Scene_RunFrame(void);
 void Scene_DispatchActor(Actor* entity);
 s8   Scene_Scenario19TestStepTrigger(s32 x, s32 y);
 s8   Scene_Scenario19TestArriveTrigger(s32 x, s32 y);
-void func_801F6CA4(void);
+/* func_801F6CA4 */
+void Scene_DebugSpawnActor(void);
 void Scene_ModeIdle_801F6D50(void);
 void Scene_SetPartyRyuYoungTeepoRei(void);
 void Scene_ModeIdle_801F6DB4(void);

@@ -13,6 +13,7 @@ Scene_Scenario15PillarUpdate = { addr = 0x801D0EAC, type = "func", source = "Run
 Scene_Scenario15PillarStart = { addr = 0x801D0EF0, type = "func", source = "Starts the light pillar at party member 2 position on the ground." }
 Scene_Scenario15PillarRise = { addr = 0x801D0F94, type = "func", source = "Raises the pillar top by 0x80 per frame and draws it until script var 0 reaches 0xB." }
 Scene_StepAdvanceActorMode = { addr = 0x801D1008, type = "func", source = "Calls Scene_AdvanceActorMode." }
+Scene_Scenario15PillarAdvanceMode = { addr = 0x801D1028, type = "func", source = "Duplicate step callback in g_SceneScenario15PillarModeHandlers calling Scene_AdvanceActorMode." }
 Scene_ClearActor_801D1048 = { addr = 0x801D1048, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_Scenario15BeamUpdate = { addr = 0x801D1068, type = "func", source = "Runs the light beam by mode." }
 Scene_Scenario15BeamStart = { addr = 0x801D10AC, type = "func", source = "Places the beam at the fixed cell 24,18, projects its angle and plays sound effect 0x202." }

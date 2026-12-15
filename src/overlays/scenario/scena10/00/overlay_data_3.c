@@ -12,7 +12,8 @@ SceneActorCallback g_SceneActorDispatch[10] ALIGNED(4) = {(SceneActorCallback)(v
                                                           (SceneActorCallback)(void (*)(void))Scene_AdvanceVoyageStep,
                                                           (SceneActorCallback)(void (*)(void))Scene_MarkVoyageFlag};
 u8                 D_801FE9A4[4] ALIGNED(4)            = {0x00, 0x00, 0x00, 0x00};
-Callback           D_801FE9A8[2] ALIGNED(4)            = {
+/* D_801FE9A8 */
+Callback           g_Scenario10TriggerHandlers[SCENARIO10_TRIGGER_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_BeginCaveTrigger,
     (Callback)Scene_BeginGaistTalk,
 };

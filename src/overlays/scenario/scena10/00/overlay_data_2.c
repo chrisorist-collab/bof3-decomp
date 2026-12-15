@@ -1,6 +1,7 @@
 #include "scena10_00.h"
 
-u8 D_801FE830[8][3] ALIGNED(4) = {
+/* D_801FE830 */
+u8 g_ScenePartSlotGlyphs[SCENE_PART_SLOT_COUNT][SCENE_PART_STOCK_MAX] ALIGNED(4) = {
     {0x00, 0x01, 0x0A},
     {0x0A, 0x0A, 0x0A},
     {0x02, 0x03, 0x04},

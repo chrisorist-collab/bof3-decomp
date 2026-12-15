@@ -111,7 +111,8 @@ MATCH void Scene_StepAdvanceActorMode(void) {
     Scene_AdvanceActorMode();
 }
 
-MATCH static void func_801D1028(void) {
+/* func_801D1028 */
+MATCH static void Scene_Scenario15PillarAdvanceMode(void) {
     Scene_AdvanceActorMode();
 }
 
@@ -475,7 +476,7 @@ Callback g_SceneScenario15RedGradientModeHandlers[3] = {
     Scene_Scenario15RedGradientStart, Scene_Scenario15RedGradientFadeIn, Scene_Scenario15RedGradientFadeOut};
 /* D_801D27D8 */
 Callback g_SceneScenario15PillarModeHandlers[5]  = {Scene_Scenario15PillarStart, Scene_Scenario15PillarRise,
-                                                    Scene_StepAdvanceActorMode, func_801D1028,
+                                                    Scene_StepAdvanceActorMode, Scene_Scenario15PillarAdvanceMode,
                                                     Scene_ClearActor_801D1048};
 /* D_801D27EC */
 Callback g_SceneScenario15BeamModeHandlers[5]    = {Scene_Scenario15BeamStart, Scene_Scenario15BeamDrop,

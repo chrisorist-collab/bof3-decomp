@@ -18,25 +18,30 @@ extern Callback g_Scenario15RingModes[];
 /* D_801D397C */
 extern Callback g_Scenario15ReformModes[];
 
-/* One of the sixteen effect slots at D_801D39A8. */
-#define EFFECT_SLOT_COUNT 16
+/* One of the sixteen effect slots in g_Scenario15EffectSlots. */
+#define EFFECT_SLOT_COUNT             16
+#define SCENARIO15_CAPTURE_RECT_COUNT 3
 
-/* D_801D3918 */
+/* D_801D39A8 */
+extern AreaSpawnSlot g_Scenario15EffectSlots[EFFECT_SLOT_COUNT];
 
-extern AreaSpawnSlot D_801D39A8[EFFECT_SLOT_COUNT];
-
-/* The captured image is 96 x 120 pixels (the larger rect of D_801D393C); D_801D40A8 dots of 10 bytes follow it. */
+/* The captured image is 96 x 120 pixels (the larger rect of g_Scenario15CaptureRects); g_Scenario15TrailDotCount dots of 10 bytes follow it. */
 #define SCENE_CAPTURE_PIXELS 96 * 120
 #define SCENE_DOT_TRAIL      AREA_CAPTURE_PARTICLES(TrailDot, SCENE_CAPTURE_PIXELS)
 
-extern RECT D_801D393C[];
+/* D_801D393C */
+extern RECT g_Scenario15CaptureRects[SCENARIO15_CAPTURE_RECT_COUNT];
 
 /* D_801D3B28 */
 extern SpinEffect g_WorldSpins[];
-extern u16        D_801D40A8;
-extern u8         D_801D40AC;
-extern u16*       D_801D40B0;
-extern TrailDot*  D_801D40B4;
+/* D_801D40A8 */
+extern u16        g_Scenario15TrailDotCount;
+/* D_801D40AC */
+extern u8         g_Scenario15CaptureRectIndex;
+/* D_801D40B0 */
+extern u16*       g_Scenario15CapturePixel;
+/* D_801D40B4 */
+extern TrailDot*  g_Scenario15TrailDotCursor;
 
 /* func_801D147C */
 void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags);

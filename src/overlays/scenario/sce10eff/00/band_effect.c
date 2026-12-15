@@ -24,7 +24,8 @@ static void Scene_DrawBands(s16 band_height, s16 radius, s16 jitter_mask);
 typedef StepHandlers3 SceneBandEffectStepHandlers;
 
 /* The overlay's three entry points. @source: read:Scene_UpdateEffect@0x801D0C10 */
-static SceneBandEffectStepHandlers D_801D0C04 = {
+/* D_801D0C04 */
+static SceneBandEffectStepHandlers s_SceneBandEffectStepHandlers = {
     {Scene_EffectBegin, Scene_EffectEnd, Scene_UpdateEffectState},
 };
 
@@ -32,7 +33,7 @@ static SceneBandEffectStepHandlers D_801D0C04 = {
 MATCH static void Scene_UpdateEffect(void) { /* func_801D0C10 */
     SceneBandEffectStepHandlers handlers;
 
-    handlers = D_801D0C04;
+    handlers = s_SceneBandEffectStepHandlers;
     handlers.steps[SELF(SceneBandEffect)->mode]();
 }
 

@@ -21,13 +21,19 @@ extern const char g_ScenePartCountFormat[];
 extern RectU16 g_ItemWindowBoxes[];
 /* D_801FE804 */
 extern u8      g_ScenePartSpriteOffset[2];
+#define SCENE_PART_SLOT_COUNT            8
+#define SCENE_PART_STOCK_MAX             3
+#define SCENE_PART_GLYPH_EMPTY           10
+#define SCENARIO10_TRIGGER_HANDLER_COUNT 2
+
 /* D_801FE808 */
-extern u8      g_ScenePartCursorPos[2];
-extern u8      D_801FE830[8][3];
+extern u8   g_ScenePartCursorPos[2];
+/* D_801FE830 */
+extern u8   g_ScenePartSlotGlyphs[SCENE_PART_SLOT_COUNT][SCENE_PART_STOCK_MAX];
 /* D_801FE848 */
-extern Pos2    g_ScenePartGlyphPos[];
+extern Pos2 g_ScenePartGlyphPos[];
 /* D_801FE874 */
-extern u8      g_ScenePartsTitle[];
+extern u8   g_ScenePartsTitle[];
 
 /* The g_SceneFlags bit the scene trigger row flags count from. */
 #define SCENE_TRIGGER_FLAG_BASE 0x20

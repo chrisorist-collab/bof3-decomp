@@ -42,7 +42,13 @@ Scene_Scenario15ReformGatherDots = { addr = 0x801D34F0, type = "func", source = 
 Scene_ClearActor_801D369C = { addr = 0x801D369C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_Scenario15RingDrawRing = { addr = 0x801D36BC, type = "func", source = "Scenario 15 ring effect routine: DrawRing. Role read from the body, with the port's routine at the same address as evidence." }
 g_SceneEntityDispatch = { addr = 0x801D3918, type = "Callback", size = 0x24, source = "scenario entity dispatch table" }
+g_Scenario15CaptureRects = { addr = 0x801D393C, type = "RECT", size = 0x18, source = "Three VRAM capture rectangles used by the scenario 15 dissolve and reform dot-trail effects." }
 g_Scenario15DissolveModes = { addr = 0x801D3954, type = "Callback", size = 0x18, source = "Mode table of the dissolve actor: spawn copy, capture, sample dots, scatter dots, step dots, clear." }
 g_Scenario15RingModes = { addr = 0x801D396C, type = "Callback", size = 0x10, source = "Mode table of the ring actor: start, grow, rewind, shrink." }
 g_Scenario15ReformModes = { addr = 0x801D397C, type = "Callback", size = 0x2C, source = "Mode table of the reform actor: shared dissolve steps, then spawn copy, capture, sample dots, scatter dots, gather dots, clear." }
+g_Scenario15EffectSlots = { addr = 0x801D39A8, type = "AreaSpawnSlot", size = 0x180, source = "Sixteen orb spark effect slots cleared, spawned, and drawn by Scene_Scenario15Orb*Sparks." }
 g_WorldSpins = { addr = 0x801D3B28, type = "SpinEffect", size = 0x580, source = "The 32 spin-effect records the scene sprite pass steps and draws." }
+g_Scenario15TrailDotCount = { addr = 0x801D40A8, type = "u16", size = 0x2, source = "Number of sampled non-transparent pixels currently stored in SCENE_DOT_TRAIL." }
+g_Scenario15CaptureRectIndex = { addr = 0x801D40AC, type = "u8", size = 0x1, source = "Index into g_Scenario15CaptureRects for the active dissolve or reform actor capture." }
+g_Scenario15CapturePixel = { addr = 0x801D40B0, type = "u16*", size = 0x4, source = "Read cursor scanning pixels from AREA_CAPTURE_IMAGE into trail dots." }
+g_Scenario15TrailDotCursor = { addr = 0x801D40B4, type = "TrailDot*", size = 0x4, source = "Write cursor appending sampled pixels into SCENE_DOT_TRAIL." }

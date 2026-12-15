@@ -96,6 +96,7 @@ g_GlowModeHandlers = { addr = 0x801FE5A0, type = "Callback", size = 0x10, source
 g_PartyDarkenHandlers = { addr = 0x801FE5B0, type = "Callback", size = 0x10, source = "Mode dispatch table for the scena15 party darken actor." }
 g_MyriaDarkenHandlers = { addr = 0x801FE5C0, type = "Callback", size = 0xC, source = "Mode dispatch table for the Myria room darken actor." }
 g_BandModeHandlers = { addr = 0x801FE5CC, type = "Callback", size = 0x1C, source = "Mode dispatch table for the energy barrier band actor." }
+g_SceneBandSpriteCells = { addr = 0x801FE5E8, type = "Scena15SpriteCell", size = 0xC, source = "Two sprite sheet cells selected by Scene_BandDrawSprite for the scena15 energy barrier." }
 g_Scenario15Handlers = { addr = 0x801FE5F4, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 15: g_ScenarioHandlers[15] points at it." }
 g_SampleEncounters = { addr = 0x801FE608, type = "u8", size = 0x64, source = "Ten 10-byte specimen lookalike encounter entries inside D_801FE5E8." }
 g_SceneFrameHandlers = { addr = 0x801FE66C, type = "Callback", size = 0xC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }

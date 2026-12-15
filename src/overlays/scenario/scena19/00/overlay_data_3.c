@@ -1,7 +1,7 @@
 #include "scena19_00.h"
 
 /* D_801F6DDC */
-Callback           g_SceneStateHandlers[1] ALIGNED(4) = {(Callback)func_801F6CA4};
+Callback           g_SceneStateHandlers[1] ALIGNED(4) = {(Callback)Scene_DebugSpawnActor};
 /* D_801F6DE0 */
 SceneActorCallback g_SceneActorDispatch[1] ALIGNED(4) = {
     (SceneActorCallback)Scene_ModeIdle_801F6D50,

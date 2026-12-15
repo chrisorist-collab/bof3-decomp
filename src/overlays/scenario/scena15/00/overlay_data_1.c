@@ -1,6 +1,7 @@
 #include "scena15_00.h"
 
-Scena15SpriteCell D_801FE5E8[2] ALIGNED(4) = {
+/* D_801FE5E8 */
+Scena15SpriteCell g_SceneBandSpriteCells[SCENE_BAND_SPRITE_CELL_COUNT] ALIGNED(4) = {
     {0x0340, 0x0000, 0x00, 0x60},
     {0x0240, 0x0000, 0x00, 0xC8}
 };

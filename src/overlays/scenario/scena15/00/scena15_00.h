@@ -42,7 +42,10 @@ ASSERT_OFFSET(Scena15SpriteCell, u, 0x4);
 ASSERT_OFFSET(Scena15SpriteCell, v, 0x5);
 ASSERT_SIZE(Scena15SpriteCell, 6);
 
-extern Scena15SpriteCell D_801FE5E8[];
+#define SCENE_BAND_SPRITE_CELL_COUNT 2
+
+/* D_801FE5E8 */
+extern Scena15SpriteCell g_SceneBandSpriteCells[SCENE_BAND_SPRITE_CELL_COUNT];
 
 /* func_801F75D8 */
 void Area_AddSpark(void);

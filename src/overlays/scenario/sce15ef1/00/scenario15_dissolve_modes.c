@@ -15,4 +15,5 @@ Callback g_Scenario15ReformModes[11] = {
     Scene_Scenario15ReformCapture,       Scene_Scenario15ReformSampleDots, Scene_Scenario15ReformScatterDots,
     Scene_Scenario15ReformGatherDots,    Scene_ClearActor_801D369C};
 
-AreaSpawnSlot D_801D39A8[16] = {0};
+/* D_801D39A8 */
+AreaSpawnSlot g_Scenario15EffectSlots[EFFECT_SLOT_COUNT] = {0};

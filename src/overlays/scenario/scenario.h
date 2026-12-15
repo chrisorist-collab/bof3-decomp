@@ -104,16 +104,10 @@ ASSERT_SIZE(SceneRequest, 4);
 
 s16  func_801F326C(u8 message);
 s16  func_801F37AC(s32 message);
-void func_801F74EC(void);
-void func_801F7A18(void);
 void Area_ClearWorkColumn(void);
 
 /* Scene dispatch table indexed by the mode byte at g_ScenarioMode. */
 FAKE_ALIAS_DECL(s8 g_ScenarioMode);
-/* Prototypes the images of this group share. */
-void          func_801D16DC(void);
-FallingSpark* func_801F8394(void);
-s32           func_801FC8F4(void);
 
 /* The dispatch tables the scenario step code indexes. */
 extern SceneActorCallback g_SceneActorDispatch[];
