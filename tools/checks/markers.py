@@ -43,7 +43,7 @@ TOKEN = re.compile(
     | (?P<directive>^[ \t]*\#(?:\\\n|[^\n])*)
     | (?P<ident>[A-Za-z_]\w*)
     | (?P<number>\d[\w.]*)
-    | (?P<space>\s+)
+    | (?P<space>[ \t\r]+|\n)
     | (?P<punct>.)
     """,
     re.DOTALL | re.MULTILINE | re.VERBOSE,

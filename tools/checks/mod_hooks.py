@@ -31,7 +31,7 @@ ZENNY_WRITE = re.compile(
 DEFINITION = re.compile(
     r"^(?:MATCH\s+|static\s+|inline\s+)*[A-Za-z_][\w \t\*]*?\b(\w+)\s*\([^;]*$"
 )
-MACRO = re.compile(r"^#\s*define\s+(\w+)\(")
+MACRO = re.compile(r"^[ \t]*#\s*define\s+(\w+)\(")
 HOOKED = re.compile(r"\bHOOK_VALUE\s*\(\s*HOOK_(?:REWARD|PRICE)_")
 ROW = re.compile(
     r"^\|\s*`([^`:]+):([^`:]+):(\d+)`\s*\|\s*`([^`]+)`\s*\|\s*([^|]+?)\s*\|"

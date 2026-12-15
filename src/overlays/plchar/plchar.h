@@ -6,8 +6,8 @@
 
 /* The two route directions a character program turns between; an image that turns between other directions defines both before including this file. */
 #ifndef CHARACTER_FACING_AWAY
-#  define CHARACTER_FACING_AWAY FACING_DOWN
-#  define CHARACTER_FACING_BACK FACING_RIGHT
+  #define CHARACTER_FACING_AWAY FACING_DOWN
+  #define CHARACTER_FACING_BACK FACING_RIGHT
 #endif
 
 /* Runs one route step's script: when the facing index has reached the direction byte, it selects the script id for the turn (0x40 at the back facing, 0x41 at the away facing) and advances the task state. */

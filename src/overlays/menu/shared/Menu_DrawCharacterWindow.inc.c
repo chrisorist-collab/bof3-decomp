@@ -1,18 +1,18 @@
 /* Draws one party member's status window from g_SaveData.characters. */
 #ifndef MENU_LABEL_POISON
-#  define MENU_LABEL_POISON g_MenuLabelPoison
+  #define MENU_LABEL_POISON g_MenuLabelPoison
 #endif
 #ifndef MENU_LABEL_CONFUSION
-#  define MENU_LABEL_CONFUSION g_MenuLabelConfusion
+  #define MENU_LABEL_CONFUSION g_MenuLabelConfusion
 #endif
 #ifndef MENU_FMT_CURRENT
-#  define MENU_FMT_CURRENT g_MenuCurrentValueFormat
+  #define MENU_FMT_CURRENT g_MenuCurrentValueFormat
 #endif
 #ifndef MENU_FMT_MAX
-#  define MENU_FMT_MAX g_MenuMaxValueFormat
+  #define MENU_FMT_MAX g_MenuMaxValueFormat
 #endif
 #ifndef MENU_CHAR_FRAME_SPRITES
-#  define MENU_CHAR_FRAME_SPRITES g_MenuCharacterFrameSprites
+  #define MENU_CHAR_FRAME_SPRITES g_MenuCharacterFrameSprites
 #endif
 
 /* func_801D27C4 (bate), func_801D376C (shisu), func_801D826C (shop), func_801DB764 (start/08) */

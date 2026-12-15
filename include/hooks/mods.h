@@ -14,14 +14,14 @@
  * inside Item_Add or Party_AddZenny. docs/mod-hooks.md lists every site and its context. */
 
 #if MATCHING && (defined(HOOK_VALUE) || defined(HOOK_EVENT))
-#  error "Host mod hooks are invalid in a matching build"
+  #error "Host mod hooks are invalid in a matching build"
 #endif
 
 /* Only hosts with a provider need draw-local context across calls. */
 #if defined(HOOK_VALUE) || defined(HOOK_EVENT)
-#  define HOOK_PROVIDER_ENABLED 1
+  #define HOOK_PROVIDER_ENABLED 1
 #else
-#  define HOOK_PROVIDER_ENABLED 0
+  #define HOOK_PROVIDER_ENABLED 0
 #endif
 
 enum HookId {
@@ -124,34 +124,34 @@ enum HookStat {
 
 /* GCC 2.7.2 predates standard variadic macros. */
 #if PSX_ABI
-#  ifndef HOOK_VALUE
-#    define HOOK_VALUE(id, value, context...) (value)
-#  endif
-#  ifndef HOOK_EVENT
-#    define HOOK_EVENT(id, context...) (0)
-#  endif
+  #ifndef HOOK_VALUE
+    #define HOOK_VALUE(id, value, context...) (value)
+  #endif
+  #ifndef HOOK_EVENT
+    #define HOOK_EVENT(id, context...) (0)
+  #endif
 #else
-#  ifndef HOOK_VALUE
-#    define HOOK_VALUE(id, value, ...) (value)
-#  endif
-#  ifndef HOOK_EVENT
-#    define HOOK_EVENT(id, ...) (0)
-#  endif
+  #ifndef HOOK_VALUE
+    #define HOOK_VALUE(id, value, ...) (value)
+  #endif
+  #ifndef HOOK_EVENT
+    #define HOOK_EVENT(id, ...) (0)
+  #endif
 #endif
 
 /* Filters a stored value in place where the game has no expression to wrap. A self-assignment
  * still emits a load and a store under GCC 2.7.2, so a matching build drops it. A host defines
  * only HOOK_VALUE. */
 #if MATCHING
-#  if PSX_ABI
-#    define HOOK_UPDATE(id, lvalue, context...) ((void)0)
-#  else
-#    define HOOK_UPDATE(id, lvalue, ...) ((void)0)
-#  endif
+  #if PSX_ABI
+    #define HOOK_UPDATE(id, lvalue, context...) ((void)0)
+  #else
+    #define HOOK_UPDATE(id, lvalue, ...) ((void)0)
+  #endif
 #elif PSX_ABI
-#  define HOOK_UPDATE(id, lvalue, context...) ((lvalue) = HOOK_VALUE(id, lvalue, ##context))
+  #define HOOK_UPDATE(id, lvalue, context...) ((lvalue) = HOOK_VALUE(id, lvalue, ##context))
 #else
-#  define HOOK_UPDATE(id, lvalue, ...) ((lvalue) = HOOK_VALUE(id, lvalue, ##__VA_ARGS__))
+  #define HOOK_UPDATE(id, lvalue, ...) ((lvalue) = HOOK_VALUE(id, lvalue, ##__VA_ARGS__))
 #endif
 
 #endif /* HOOKS_MODS_H */

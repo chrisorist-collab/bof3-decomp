@@ -1638,7 +1638,7 @@ SDK_SIZE_T = re.compile(
     r"#ifndef _SIZE_T\n#define _SIZE_T\ntypedef\s+unsigned int size_t;[^\n]*\n#endif"
 )
 MIPS_ASM_MACRO = re.compile(
-    r"^#[ \t]*define[ \t]+(\w+)\s*\(([^)]*)\)((?:[^\n]*\\\n)*[^\n]*)", re.M
+    r"^[ \t]*#[ \t]*define[ \t]+(\w+)\s*\(([^)]*)\)((?:[^\n]*\\\n)*[^\n]*)", re.M
 )
 RECORD = re.compile(r"typedef\s+(?:struct|union)\s*\w*\s*\{")
 #: The barrel the size probe compiles: every SDK record the game can see.

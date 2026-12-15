@@ -1,7 +1,7 @@
 #if AREA_ORIGIN_OFFSET == 0x2E
-#  define AREA_SLIDE_ORIGIN(actor) ((actor)->screen_x)
+  #define AREA_SLIDE_ORIGIN(actor) ((actor)->screen_x)
 #else
-#  define AREA_SLIDE_ORIGIN(actor) ((actor)->screen_y)
+  #define AREA_SLIDE_ORIGIN(actor) ((actor)->screen_y)
 #endif
 
 /* Advance the area origin one step and advance the work state once it passes image threshold. Each overlay's image header names its origin offset, step and threshold. */

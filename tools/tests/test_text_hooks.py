@@ -139,7 +139,7 @@ def test_only_draw_adapters_use_the_hook_tag() -> None:
     folder = "src/engine/ui/text"
     header = (ROOT / "include/hooks/text.h").read_text()
     adapters = set(
-        re.findall(r"^#\s*define\s+(HOOK_\w+)\(.*?\)\s+UI_\w+\(", header, re.M)
+        re.findall(r"^[ \t]*#\s*define\s+(HOOK_\w+)\(.*?\)\s+UI_\w+\(", header, re.M)
     )
     definitions = set()
     for path in (ROOT / folder).glob("*.c"):

@@ -19,9 +19,9 @@
  */
 #if MATCHING
 
-#  define Psx_VitalItemAddOrContinue(is_vital, vals, key, scratch_flag, vital_has, vital_add) ((void)0)
-#  define Psx_VitalItemRemoveOrContinue(is_vital, qtys, item_id, vital_remove)                ((void)0)
-#  define Psx_VitalItemCountOrContinue(is_vital, qtys, item_id, vital_has)                    ((void)0)
+  #define Psx_VitalItemAddOrContinue(is_vital, vals, key, scratch_flag, vital_has, vital_add) ((void)0)
+  #define Psx_VitalItemRemoveOrContinue(is_vital, qtys, item_id, vital_remove)                ((void)0)
+  #define Psx_VitalItemCountOrContinue(is_vital, qtys, item_id, vital_has)                    ((void)0)
 
 #else
 
@@ -66,7 +66,7 @@ FIX_HELPER static inline s32 Psx_TryVitalItemCount(int is_vital, const u8* qtys,
     return vital_has((s32)item_id) ? 1 : 0;
 }
 
-#  define Psx_VitalItemAddOrContinue(is_vital, vals, key, scratch_flag, vital_has, vital_add)                          \
+  #define Psx_VitalItemAddOrContinue(is_vital, vals, key, scratch_flag, vital_has, vital_add)                          \
       do {                                                                                                             \
           s32 vital_result = Psx_TryVitalItemAdd((is_vital), (vals), (key), (scratch_flag), (vital_has), (vital_add)); \
           if (vital_result >= 0) {                                                                                     \
@@ -74,7 +74,7 @@ FIX_HELPER static inline s32 Psx_TryVitalItemCount(int is_vital, const u8* qtys,
           }                                                                                                            \
       } while (0)
 
-#  define Psx_VitalItemRemoveOrContinue(is_vital, qtys, item_id, vital_remove)                      \
+  #define Psx_VitalItemRemoveOrContinue(is_vital, qtys, item_id, vital_remove)                      \
       do {                                                                                          \
           s32 vital_result = Psx_TryVitalItemRemove((is_vital), (qtys), (item_id), (vital_remove)); \
           if (vital_result >= 0) {                                                                  \
@@ -82,7 +82,7 @@ FIX_HELPER static inline s32 Psx_TryVitalItemCount(int is_vital, const u8* qtys,
           }                                                                                         \
       } while (0)
 
-#  define Psx_VitalItemCountOrContinue(is_vital, qtys, item_id, vital_has)                      \
+  #define Psx_VitalItemCountOrContinue(is_vital, qtys, item_id, vital_has)                      \
       do {                                                                                      \
           s32 vital_result = Psx_TryVitalItemCount((is_vital), (qtys), (item_id), (vital_has)); \
           if (vital_result >= 0) {                                                              \

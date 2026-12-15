@@ -198,8 +198,10 @@ def with_address_comment(path: Path, old: str, new: str, text: str) -> str:
     for line in lines:
         if path.suffix == ".h":
             hit = variable if old.startswith("D_") else prototype
-            wanted = bool(hit.match(line)) and not line.startswith(
-                ("#", "return", "        ")
+            wanted = (
+                bool(hit.match(line))
+                and not line.lstrip().startswith("#")
+                and not line.startswith(("return", "        "))
             )
         else:
             wanted = bool(function.match(line))
@@ -207,7 +209,7 @@ def with_address_comment(path: Path, old: str, new: str, text: str) -> str:
             if (
                 path.suffix == ".c"
                 and out
-                and out[-1].startswith("#ifdef NON_MATCHING")
+                and out[-1].lstrip().startswith("#ifdef NON_MATCHING")
             ):
                 out.insert(len(out) - 1, f"/* {old} */")
             else:

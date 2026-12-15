@@ -140,12 +140,12 @@ if [ -n "$draft" ] && [ "$(grep -cE '^NON_MATCHING[^(]*[ *][A-Za-z_][A-Za-z0-9_]
 			for (i = 1; i <= nd; i++) print ""
 			for (i = 1; i <= ne; i++) print (i == 1 || i == ne) ? "" : e[i]
 		}
-		blk == 0 && /^#ifdef NON_MATCHING[ \t]*$/ { blk = 1; depth = 0; nd = 1; ne = 0; d[1] = $0; next }
+		blk == 0 && /^[ \t]*#[ \t]*ifdef NON_MATCHING[ \t]*$/ { blk = 1; depth = 0; nd = 1; ne = 0; d[1] = $0; next }
 		blk == 0 { print; next }
-		/^#[ \t]*if/ { depth++ }
-		depth == 0 && blk == 1 && /^#[ \t]*else/ { blk = 2; e[++ne] = $0; next }
-		depth == 0 && /^#[ \t]*endif/ { if (blk == 1) d[++nd] = $0; else e[++ne] = $0; flush(); blk = 0; next }
-		/^#[ \t]*endif/ { depth-- }
+		/^[ \t]*#[ \t]*if/ { depth++ }
+		depth == 0 && blk == 1 && /^[ \t]*#[ \t]*else/ { blk = 2; e[++ne] = $0; next }
+		depth == 0 && /^[ \t]*#[ \t]*endif/ { if (blk == 1) d[++nd] = $0; else e[++ne] = $0; flush(); blk = 0; next }
+		/^[ \t]*#[ \t]*endif/ { depth-- }
 		{ if (blk == 1) d[++nd] = $0; else e[++ne] = $0 }' "$src" >"$only"
 fi
 if [ -n "${MATCH_SRC:-}" ] || [ -n "$only" ]; then

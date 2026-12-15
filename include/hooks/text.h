@@ -7,15 +7,15 @@
 /* A layout lives for one draw, including nested inserts. Keep the retail cursor
  * for byte consumption and timing, and apply advances only to output coordinates. */
 #if !HOOK_PROVIDER_ENABLED
-#  define HOOK_TextObserve(source, family, group, slot) ((void)0)
-#  define HOOK_TEXT_PEN(left, height)
-#  define HOOK_TextPlace(pen, x, y, glyph, style, palette, source) 0
-#  define HOOK_TextNewline(pen)                                    ((void)0)
-#  define HOOK_TEXT_X(pen, x)                                      (x)
-#  define HOOK_TEXT_Y(pen, y)                                      (y)
-#  define HOOK_TextDrawCell(pen, x, y, color, count, text)         UI_TextDraw(x, y, color, count, text)
-#  define HOOK_TextDrawRun(pen, color, count, text)                UI_TextDrawGlyphs(color, count, text)
-#  define HOOK_TextDrawAnimated(pen, color, text)                  UI_TextDrawGlyph(color, text)
+  #define HOOK_TextObserve(source, family, group, slot) ((void)0)
+  #define HOOK_TEXT_PEN(left, height)
+  #define HOOK_TextPlace(pen, x, y, glyph, style, palette, source) 0
+  #define HOOK_TextNewline(pen)                                    ((void)0)
+  #define HOOK_TEXT_X(pen, x)                                      (x)
+  #define HOOK_TEXT_Y(pen, y)                                      (y)
+  #define HOOK_TextDrawCell(pen, x, y, color, count, text)         UI_TextDraw(x, y, color, count, text)
+  #define HOOK_TextDrawRun(pen, color, count, text)                UI_TextDrawGlyphs(color, count, text)
+  #define HOOK_TextDrawAnimated(pen, color, text)                  UI_TextDrawGlyph(color, text)
 #else
 /* A shared offset can name multiple slots. Observe the selector while it is still available. */
 SEAM_HELPER static inline void HOOK_TextObserve(const u8* source, int family, int group, s16 slot) {
@@ -28,11 +28,11 @@ typedef struct HOOK_TextPen {
     s32 x, y;
 } HOOK_TextPen;
 
-#  define HOOK_TEXT_PEN(left, height)                    \
+  #define HOOK_TEXT_PEN(left, height)                    \
       HOOK_TextPen  layout = {left, height, 0, 0, 0, 0}; \
       HOOK_TextPen* pen    = &layout
-#  define HOOK_TEXT_X(pen, x0) ((pen)->x)
-#  define HOOK_TEXT_Y(pen, y0) ((pen)->y)
+  #define HOOK_TEXT_X(pen, x0) ((pen)->x)
+  #define HOOK_TEXT_Y(pen, y0) ((pen)->y)
 
 SEAM_HELPER static inline void HOOK_TextNewline(HOOK_TextPen* pen) {
     pen->dx = 0;
