@@ -8,7 +8,7 @@ MATCH void Menu_ExitCamp(void) {
 
     if (WINDOW_EFFECT_IDLE()) {
         for (i = 0; i < CHAR_INDEX_COUNT; i++) {
-            func_801E7210(i);
+            Menu_RollPanelIcons(i);
             Char_RebuildStats(&g_SaveData.characters[i]);
         }
         if (D_801ED7EC != 0) {

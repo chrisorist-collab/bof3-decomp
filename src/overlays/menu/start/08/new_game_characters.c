@@ -95,7 +95,7 @@ u8 s_CampMenuPanelIds[8] = {0x02, 0x01, 0x00, 0x0A, 0x08, 0x13, 0x09, 0x00};
 /* D_801EC35C */
 Callback g_MenuStartStepHandlers[MENU_START_STEP_COUNT] = {Menu_StartInit, Menu_RunStartMain, Menu_UpdateItems, Menu_UpdateSkills, Menu_UpdateEquip, Menu_UpdatePartyScreen, Menu_RunStats, Menu_UpdateConfig, Menu_StartStep8};
 /* D_801EC380 */
-Callback g_MenuStartMainSubStepHandlers[3] = {Menu_StartChooseCampIcon, Menu_StartEnterCommand, func_801D1FB4};
+Callback g_MenuStartMainSubStepHandlers[3] = {Menu_StartChooseCampIcon, Menu_StartEnterCommand, Menu_StartDrawClutStrip};
 u8 D_801EC38C[8] = {
     0x09, 0x0B, 0x0A, 0x0C, 0x08, 0x0D, 0x0E, 0x00,
 };
@@ -104,7 +104,7 @@ Callback g_MenuStatsSubStepHandlers[MENU_START_STEP6_COUNT] = {Menu_StatsOpen, M
 /* D_801EC3A8 */
 Callback g_MenuItemsSubStepHandlers[MENU_START_STEP2_COUNT] = {Menu_ItemsOpen, Menu_ItemsOpenWait, Menu_ItemsChooseCommand, Menu_ItemsChooseItem, Menu_ItemsClose, Menu_UpdateItemsSort, Menu_ItemsConfirmDiscard, Menu_ItemsChooseTarget, Menu_ItemsIdle, Menu_ItemsBrowseVital, Menu_ItemsWaitUse};
 /* D_801EC3D4 */
-Callback g_MenuItemsSortStepHandlers[3] = {func_801D3884, func_801D3A98, func_801D3D00};
+Callback g_MenuItemsSortStepHandlers[3] = {Menu_ItemsSortChooseCategory, Menu_ItemsSortChooseMethod, Menu_ItemsSortReorder};
 u8 D_801EC3E0[32] = {
     0x03, 0x00, 0x01, 0x02, 0x00, 0x00, 0x02, 0x00, 0x03, 0x00, 0x00, 0x00, 0x03, 0x00, 0x04, 0x05,
     0x00, 0x00, 0x02, 0x00, 0x05, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -112,15 +112,15 @@ u8 D_801EC3E0[32] = {
 /* D_801EC400 */
 Callback g_MenuItemSortStepHandlers[7] = {Menu_ItemSortPack, Menu_ItemSortAllTargetsFirst, Menu_ItemSortSelectableFirst, Menu_ItemSortWeaponsByPower, Menu_ItemSortArmorsByPower, Menu_ItemSortAccessoriesByIcon, Menu_ItemSortEquippableFirst};
 /* D_801EC41C */
-Callback g_MenuEquipSubStepHandlers[9] = {Menu_EquipOpen, Menu_EquipOpenWait, Menu_EquipChooseCommand, Menu_StartChooseMember, func_801D59C4, func_801D5A28, func_801D5E90, func_801D62AC, func_801D639C};
+Callback g_MenuEquipSubStepHandlers[9] = {Menu_EquipOpen, Menu_EquipOpenWait, Menu_EquipChooseCommand, Menu_StartChooseMember, Menu_EquipWaitSlide, Menu_EquipChooseSlot, Menu_EquipChooseGear, Menu_EquipClose, Menu_EquipCycleSlot};
 u16 D_801EC440[12] = {0x0022, 0x0023, 0x0029, 0x002a, 0x0024, 0x0025, 0x002b, 0x001e, 0x0001, 0x0000, 0x0000, 0x0001};
 /* D_801EC458 */
 u8 s_EquipSlotCategories[8] = {0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x46, 0x5F};
 /* D_801EC460 */
-Callback g_MenuSkillsStepHandlers[10] = {Menu_StartCursorReset, Menu_SkillsOpenWait, Menu_SkillsChooseCommand, Menu_SkillOrderPickMember, func_801D78FC, func_801D7E4C, func_801D8188, Menu_UpdateSkillsSubStep, func_801D8BA0, Menu_UpdateStartSkillsListStep};
+Callback g_MenuSkillsStepHandlers[10] = {Menu_StartCursorReset, Menu_SkillsOpenWait, Menu_SkillsChooseCommand, Menu_SkillOrderPickMember, Menu_SkillsChooseAbility, Menu_SkillsChooseTarget, Menu_SkillsConfirmAction, Menu_UpdateSkillsSubStep, Menu_SkillsClose, Menu_UpdateStartSkillsListStep};
 s32        D_801EC488[SKILLS_COMMAND_COUNT] = {44, 45, 46, 38};
 /* D_801EC498 */
-Callback g_MenuSkillsSubStepHandlers[3] = {func_801D8390, func_801D8680, Menu_ReorderSkills};
+Callback g_MenuSkillsSubStepHandlers[3] = {Menu_SkillsSortChooseCategory, Menu_SkillsSortChooseMethod, Menu_ReorderSkills};
 u8 D_801EC4A4[12] = {
     0x03, 0x00, 0x01, 0x02, 0x00, 0x00, 0x03, 0x00, 0x01, 0x02, 0x00, 0x00,
 };
@@ -144,7 +144,7 @@ Callback g_MenuPartySubStepHandlers[MENU_PARTY_STEP_COUNT] = {Menu_OpenPartyScre
 /* D_801EC530 */
 Callback g_MenuFormationStepHandlers[MENU_FORMATION_STEP_COUNT] = {Menu_FormationOpen, Menu_UpdateFormation, Menu_FormationClose};
 /* D_801EC53C */
-Callback g_MenuPartyChangeStepHandlers[3] = {func_801DA35C, Menu_UpdatePartyChange, func_801DA8E0};
+Callback g_MenuPartyChangeStepHandlers[3] = {Menu_PartyChangeOpen, Menu_UpdatePartyChange, Menu_PartyChangeClose};
 PartyChangeCell D_801EC548[3][2] = {
     {{17, 62, 1}, {157, 65, 3}},
     {{17, 116, 1}, {157, 117, 3}},
@@ -156,7 +156,7 @@ static u8 s_gap_801EC588[4] = {
     0x0A, 0x0B, 0x00, 0x00,
 };
 /* D_801EC58C */
-Callback g_MenuConfigScreenSubStepHandlers[3] = {func_801DB5E8, func_801DB65C, func_801DB67C};
+Callback g_MenuConfigScreenSubStepHandlers[3] = {Menu_ConfigScreenOpen, Menu_ConfigScreenUpdate, Menu_ConfigScreenClose};
 /* D_801EC598 */
 SpriteRunPart g_MenuCharacterFrameSprites[47] = {
     {0, 0, 0}, {0, 2, 2}, {3, 0, 1}, {3, 2, 3},
@@ -771,19 +771,19 @@ u8  s_PanelIconValues[52]    = {
     0xE0, 0x00, 0x80, 0x00, 0xE4, 0x01, 0x00, 0x00, 0x80, 0x00, 0x60, 0x00, 0x80, 0x00, 0xE4, 0x01,
 };
 /* D_801ED224 */
-MenuAbilityCallback g_MenuAbilityUseHandlers[10] = {func_801E792C,
+MenuAbilityCallback g_MenuAbilityUseHandlers[10] = {Menu_Ability_CannotUse,
                                                     Menu_Ability_RestoreHPByInt20,
                                                     Menu_Ability_RestoreHPByInt40,
                                                     Menu_Ability_RestoreHPFull,
                                                     Menu_Ability_RestoreHPByInt40Party,
                                                     Menu_Ability_RestoreHPByInt120Party,
                                                     Menu_Ability_CurePoison,
-                                                    func_801E7C70,
+                                                    Menu_Ability_NoEffect,
                                                     Menu_Ability_CureConfusionPoison,
                                                     Menu_Ability_RestoreHPFullCureConfusionPoison};
 /* D_801ED24C */
-MenuItemCallback    g_MenuItemUseHandlers[34]    = {func_801E7EB4,
-                                                    func_801E7EBC,
+MenuItemCallback    g_MenuItemUseHandlers[34]    = {Menu_Item_CannotUse,
+                                                    Menu_Item_RestoreHP20,
                                                     Menu_Item_RestoreHP40,
                                                     Menu_Item_RestoreHP100,
                                                     Menu_Item_RestoreHPFull,
@@ -814,7 +814,7 @@ MenuItemCallback    g_MenuItemUseHandlers[34]    = {func_801E7EB4,
                                                     Menu_Item_RestoreAP40,
                                                     Menu_Item_RestoreAP5_801E8B38,
                                                     Menu_Item_RestoreHP5,
-                                                    func_801E8BA0,
+                                                    Menu_Item_UseFaerieTiara,
                                                     Menu_Item_SetDesertReserve};
 /* D_801ED2D4 */
 u8                  g_SaveRecordTypeCommands[92] = {

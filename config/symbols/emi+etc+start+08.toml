@@ -1,11 +1,12 @@
 ["emi/etc/start/08"]
+# START.EMI entry 9, streamed with entry 8 (boot-slice-1018 report, stage 5).
 g_PartyStage = { addr = 0x1F800000, type = "u8", alias = true, field = "g_ScratchPad.cells.bytes", source = "ScratchPad bytes 0 to 2: the starting party's three member ids staged for EMI_PartyLoadArchives." }
 g_SndMono_nv = { addr = 0x80144951, type = "u8", size = 0x1, alias = true, source = "The g_SndMono byte under a plain view of its own; the start menu's settings step toggles it through one pointer." }
 g_StartPanels = { addr = 0x801484BC, type = "MenuPanelTask", size = 0x18C, alias = true, field = "g_UIPanelTasks[11]", source = "Slots 11 to 21 of g_UIPanelTasks under a symbol of their own: the start menu opens the item, equipment and cursor panels and steps between them through one pointer." }
 g_StartEquipPanel = { addr = 0x8014854C, type = "MenuPanelTask", alias = true, field = "g_UIPanelTasks[15]", source = "Slot 15 of g_UIPanelTasks, the equipment panel: element 4 of g_StartPanels." }
 g_StartSkillWindow = { addr = 0x80148578, type = "u8", size = 0x65, alias = true, field = "g_UIPanelTasks[16].v", source = "The skill order window byte (D_80148578) and, 0x64 later, the active byte of slot 19 of g_UIPanelTasks, reached through one pointer." }
-g_StartSkillLatch = { addr = 0x801485DC, type = "u8", size = 0x49, alias = true, field = "g_UIPanelTasks[19]", source = "The active byte of slot 19 of g_UIPanelTasks and, 0x48 later, that of slot 21: the skill order cursor steps clear one and set the other through one pointer." }
 g_CursorFramePanel = { addr = 0x801485DC, type = "MenuPanelTask", alias = true, field = "g_UIPanelTasks[19]", source = "Slot 19 of g_UIPanelTasks, the cursor frame: element 8 of g_StartPanels." }
+g_StartSkillLatch = { addr = 0x801485DC, type = "u8", size = 0x49, alias = true, field = "g_UIPanelTasks[19]", source = "The active byte of slot 19 of g_UIPanelTasks and, 0x48 later, that of slot 21: the skill order cursor steps clear one and set the other through one pointer." }
 g_StartCursorPanel = { addr = 0x80148624, type = "MenuPanelTask", alias = true, field = "g_UIPanelTasks[21]", source = "Slot 21 of g_UIPanelTasks, the pointing-hand cursor: element 10 of g_StartPanels." }
 g_ConfigSelect = { addr = 0x80148654, type = "u8", size = 0x2, alias = true, source = "The config screen's selection: byte 0 the selected value, byte 1 the selected row plus two; func_801E26A8 reads both through one base." }
 g_PartyCursor = { addr = 0x80148656, type = "s8", size = 0x1, alias = true, source = "Party slot the start menu's ability and skill lists read." }
@@ -43,13 +44,17 @@ s_RowCaptionTags = { addr = 0x801D0EB0, type = "char", size = 0x18, source = "Me
 g_SaveFileNameFormat = { addr = 0x801D0EC8, type = "char", size = 0x18, source = "Format of the card file name of a save slot: SAVE_RunLoadVerify formats the slot into it, func_801E54A4 filters the card directory with it and func_801E7348 compares directory names against it." }
 jtbl_801D0EE0 = { addr = 0x801D0EE0, type = "Callback", size = 0x20, source = "Menu_LoadGameReportStatus checks 8 entries at 0x801E5CBC before the indexed jump." }
 g_NameEntryFormats = { addr = 0x801D0F14, type = "char", size = 0x18, source = "Format strings used by the name entry and camp screens." }
+Menu_StartSeedNewGame = { addr = 0x801D0F2C, type = "func" }
 Party_InitDefaults = { addr = 0x801D15C0, type = "func", source = "Sets the default party: copies g_NewGameCharacters into g_Characters and sets the willpower of each character." }
 Menu_DispatchStep = { addr = 0x801D1740, type = "func", source = "Entry of the start menu: dispatches on the menu step byte g_MenuStep.step through the D_801EC35C handlers." }
 Menu_StartInit = { addr = 0x801D177C, type = "func", source = "Step 0 of g_MenuStartStepHandlers, referenced nowhere else; its role is the index" }
 Menu_RunStartMain = { addr = 0x801D1B24, type = "func", source = "Step 1 of g_MenuStartStepHandlers, referenced nowhere else; its role is the index" }
 Menu_StartChooseCampIcon = { addr = 0x801D1B60, type = "func", source = "left/right picks the camp icon, gates the return point entry" }
 Menu_StartEnterCommand = { addr = 0x801D1F38, type = "func", source = "when the timer runs out, jumps to step = chosen icon + 2" }
+Menu_StartDrawClutStrip = { addr = 0x801D1FB4, type = "func" }
 Menu_StartOpenCharacterPanels = { addr = 0x801D1FDC, type = "func", source = "creates one character panel per field member" }
+Menu_StartIsTileBlocked = { addr = 0x801D2190, type = "func" }
+Menu_StartSyncPartyChange = { addr = 0x801D21F4, type = "func" }
 Menu_RunStats = { addr = 0x801D2410, type = "func", source = "step 6 of g_MenuStartStepHandlers: runs the g_MenuStatsSubStepHandlers step the sub-step byte selects" }
 Menu_StatsOpen = { addr = 0x801D244C, type = "func", source = "Step 0 of g_MenuStatsSubStepHandlers, referenced nowhere else; its role is the index" }
 Menu_StatsOpenWait = { addr = 0x801D24AC, type = "func", source = "Step 1 of g_MenuStatsSubStepHandlers, referenced nowhere else; its role is the index" }
@@ -67,6 +72,9 @@ Menu_ItemsChooseCommand = { addr = 0x801D2EAC, type = "func", source = "Step 2 o
 Menu_ItemsChooseItem = { addr = 0x801D3174, type = "func", source = "Step 3 of g_MenuItemsSubStepHandlers, referenced nowhere else; its role is the index" }
 Menu_ItemsClose = { addr = 0x801D3768, type = "func", source = "Step 4 of g_MenuItemsSubStepHandlers, referenced nowhere else; its role is the index" }
 Menu_UpdateItemsSort = { addr = 0x801D3848, type = "func", source = "Step 5 of g_MenuItemsSubStepHandlers, referenced nowhere else; its role is the index" }
+Menu_ItemsSortChooseCategory = { addr = 0x801D3884, type = "func" }
+Menu_ItemsSortChooseMethod = { addr = 0x801D3A98, type = "func" }
+Menu_ItemsSortReorder = { addr = 0x801D3D00, type = "func" }
 Menu_ItemsConfirmDiscard = { addr = 0x801D40D8, type = "func", source = "Step 6 of g_MenuItemsSubStepHandlers, referenced nowhere else; its role is the index" }
 Menu_ItemsChooseTarget = { addr = 0x801D42F0, type = "func", source = "Step 7 of g_MenuItemsSubStepHandlers, referenced nowhere else; its role is the index" }
 Menu_ItemsIdle = { addr = 0x801D455C, type = "func", source = "Step 8 of g_MenuItemsSubStepHandlers, referenced nowhere else; its role is the index" }
@@ -88,6 +96,11 @@ Menu_EquipOpen = { addr = 0x801D52E8, type = "func", source = "opens the equip p
 Menu_EquipOpenWait = { addr = 0x801D5348, type = "func", source = "ticks the scene timer while the equip screen opens" }
 Menu_EquipChooseCommand = { addr = 0x801D53AC, type = "func", source = "moves the command cursor and shows its message" }
 Menu_StartChooseMember = { addr = 0x801D55B0, type = "func", source = "up/down moves the party-member cursor, opens the command" }
+Menu_EquipWaitSlide = { addr = 0x801D59C4, type = "func" }
+Menu_EquipChooseSlot = { addr = 0x801D5A28, type = "func" }
+Menu_EquipChooseGear = { addr = 0x801D5E90, type = "func" }
+Menu_EquipClose = { addr = 0x801D62AC, type = "func" }
+Menu_EquipCycleSlot = { addr = 0x801D639C, type = "func" }
 Menu_SwapBytes_801D6668 = { addr = 0x801D6668, type = "func", source = "Swaps the two bytes that two pointers address; the start callers pass entries of g_ItemCategoryIds and g_ItemCategoryCounts, adjacent rows or mirrored pairs. Same bytes as Menu_SwapBytes at 0x801D4A30." }
 Menu_EquipOpenPanels = { addr = 0x801D667C, type = "func", source = "sets the description, items and cursor panel tasks of the equip screen" }
 Menu_PreviewStrongestEquipment = { addr = 0x801D67D8, type = "func", source = "Fills g_EquipPreview for the party member at the slot: the weapon, shield, helmet and armor of most power in the inventory that the member can equip (a tie keeps the lower id), then the member's two accessories." }
@@ -101,14 +114,23 @@ Menu_StartCursorReset = { addr = 0x801D7240, type = "func", source = "clears the
 Menu_SkillsOpenWait = { addr = 0x801D72B0, type = "func", source = "ticks the scene timer while the skills screen opens" }
 Menu_SkillsChooseCommand = { addr = 0x801D7314, type = "func", source = "moves the command cursor and shows its message" }
 Menu_SkillOrderPickMember = { addr = 0x801D759C, type = "func", source = "party member and ability type cursors of the skill order screen, confirm advances the step" }
+Menu_SkillsChooseAbility = { addr = 0x801D78FC, type = "func" }
+Menu_SkillsChooseTarget = { addr = 0x801D7E4C, type = "func" }
+Menu_SkillsConfirmAction = { addr = 0x801D8188, type = "func" }
 Menu_UpdateSkillsSubStep = { addr = 0x801D8354, type = "func", source = "runs the skills sub step routine" }
+Menu_SkillsSortChooseCategory = { addr = 0x801D8390, type = "func" }
+Menu_SkillsSortChooseMethod = { addr = 0x801D8680, type = "func" }
 Menu_ReorderSkills = { addr = 0x801D8908, type = "func", source = "moves the skill list cursor and swaps two picked skills in a character's ability list (SkillOrder work area)" }
+Menu_SkillsClose = { addr = 0x801D8BA0, type = "func" }
 Menu_UpdateStartSkillsListStep = { addr = 0x801D8C8C, type = "func", source = "dispatches D_801EC4B0 by g_MenuStep.state" }
 Menu_SkillsListOpen = { addr = 0x801D8CC8, type = "func", source = "slot 0 of D_801EC4B0, the skills list step table" }
 Menu_SkillsListSlideIn = { addr = 0x801D8D64, type = "func", source = "slot 1 of D_801EC4B0, the skills list step table" }
 Menu_SkillsListChoose = { addr = 0x801D8DC8, type = "func", source = "slot 2 of D_801EC4B0, the skills list step table" }
 Menu_SkillsListSlideOut = { addr = 0x801D902C, type = "func", source = "slot 3 of D_801EC4B0, the skills list step table" }
 Menu_SkillsListClose = { addr = 0x801D90A8, type = "func", source = "slot 4 of D_801EC4B0, the skills list step table" }
+Menu_SkillsOpenPanels = { addr = 0x801D9110, type = "func" }
+Menu_SkillsFormatMessage = { addr = 0x801D9274, type = "func" }
+Menu_SkillsRunSort = { addr = 0x801D9304, type = "func" }
 Menu_SwapBytes_801D933C = { addr = 0x801D933C, type = "func", source = "Swaps the two bytes that two pointers address; the start callers pass entries of g_ItemCategoryIds and g_ItemCategoryCounts, adjacent rows or mirrored pairs. Same bytes as Menu_SwapBytes at 0x801D4A30." }
 Menu_PackSkills = { addr = 0x801D9350, type = "func", source = "moves the empty slots of the ability list to the end" }
 Menu_SortSkillsDescending = { addr = 0x801D942C, type = "func", source = "packs, then bubble-sorts the ability list in descending order of the ability row's byte 0" }
@@ -123,7 +145,9 @@ Menu_FormationOpen = { addr = 0x801D9B2C, type = "func", source = "Step 0 of g_M
 Menu_UpdateFormation = { addr = 0x801D9BDC, type = "func", source = "moves the formation cursor, picks and swaps two members (Menu_SwapBytes4 on g_PartyBattleOrder), confirms g_PartyFormation" }
 Menu_FormationClose = { addr = 0x801DA27C, type = "func", source = "Step 2 of g_MenuFormationStepHandlers, referenced nowhere else; its role is the index" }
 Menu_RunPartyChange = { addr = 0x801DA320, type = "func", source = "runs the party change steps by state: func_801DA35C, Menu_UpdatePartyChange, func_801DA8E0" }
+Menu_PartyChangeOpen = { addr = 0x801DA35C, type = "func" }
 Menu_UpdatePartyChange = { addr = 0x801DA474, type = "func", source = "moves the cursor between the field party and the reserve list and picks two members to swap" }
+Menu_PartyChangeClose = { addr = 0x801DA8E0, type = "func" }
 Menu_ClosePartyScreen = { addr = 0x801DA984, type = "func", source = "waits, hides the party panels and returns to the command menu (step 1)" }
 Menu_OpenFormationScreen = { addr = 0x801DAA68, type = "func", source = "opens the formation screen: description bar, member panels, then the formation grid (Menu_OpenFormation); sub_step 2" }
 Menu_DrawWindowClutStrip = { addr = 0x801DABE0, type = "func", source = "Same body as the copies of Menu_DrawWindowClutStrip in 3 images: Calls Menu_DrawClutStrip with g_WindowClut." }
@@ -131,12 +155,16 @@ Menu_SwapBytes_801DAC08 = { addr = 0x801DAC08, type = "func", source = "Swaps th
 Menu_OpenFormation = { addr = 0x801DAC1C, type = "func", source = "builds the formation grid cells and panels from the party menu flags and picks g_PartyFormation's cell" }
 Menu_OpenPartyChange = { addr = 0x801DAE14, type = "func", source = "lists the characters outside the field order into the reserve list and opens its panel" }
 Menu_SwapPartyMembers = { addr = 0x801DB04C, type = "func", source = "swaps a field member with another or a reserve member, with their skill order rows" }
+Menu_StartCloseFormationPanels = { addr = 0x801DB510, type = "func" }
 Menu_StartStep8 = { addr = 0x801DB550, type = "func", source = "Step 8 of g_MenuStartStepHandlers, referenced nowhere else; its role is the index" }
 Menu_DoNothing = { addr = 0x801DB58C, type = "func", source = "empty body" }
 Menu_DoNothing_801DB594 = { addr = 0x801DB594, type = "func", source = "empty body" }
 Menu_DoNothing_801DB59C = { addr = 0x801DB59C, type = "func", source = "empty body" }
 Menu_DoNothing_801DB5A4 = { addr = 0x801DB5A4, type = "func", source = "empty body" }
 Menu_UpdateConfig = { addr = 0x801DB5AC, type = "func", source = "Step 7 of g_MenuStartStepHandlers, referenced nowhere else; its role is the index" }
+Menu_ConfigScreenOpen = { addr = 0x801DB5E8, type = "func" }
+Menu_ConfigScreenUpdate = { addr = 0x801DB65C, type = "func" }
+Menu_ConfigScreenClose = { addr = 0x801DB67C, type = "func" }
 Menu_DrawCharacterWindow = { addr = 0x801DB764, type = "func", source = "Draws the window of one party member of the Bate menu from g_Characters: portrait, name, level, poison and confusion labels, HP and AP values and the experience bar." }
 Menu_DrawStatPanel = { addr = 0x801DBBCC, type = "func", source = "Draws the stat panel of party member palette_index at panel_x, panel_y: the power, defense, intelligence and agility labels with their u16 values from the character record, the status text when the status byte is not GAME_NONE, and the panel border sprite runs." }
 Menu_DrawEquipmentPanel = { addr = 0x801DBF04, type = "func", source = "Draws the equipment panel of character record_index: the filled panel, the EQUIP caption, the emblem and six rows with the weapon, shield, helmet, armor and two accessories, each with its row icon." }
@@ -229,21 +257,29 @@ Menu_DrawCampMember = { addr = 0x801E6388, type = "func", source = "draws the po
 Menu_DrawNameEntryGrid = { addr = 0x801E6490, type = "func", source = "Draws the name entry window: the 8 by 12 character grid of the page in D_801ED7E8 from D_801ECDBC, the Next, Back, Quit and Start labels and the cursor at D_801ED7E0 and D_801ED7E4." }
 Menu_DrawNameEntryControls = { addr = 0x801E6784, type = "func", source = "draws the name entry screen's command window: the OK, Del, Next and Back labels with the button icon beside each, the footer icons and the dot grid, framed by g_NameEntryControlsFrame" }
 SAVE_DrawSlots = { addr = 0x801E6C68, type = "func", source = "Draws the visible rows of the save file list and the panel header." }
+Menu_DrawTitleChoices = { addr = 0x801E6D88, type = "func" }
+Menu_DrawTitleChoiceSprite = { addr = 0x801E6E18, type = "func" }
 Menu_DrawNameEntryScreen = { addr = 0x801E7000, type = "func", source = "draws header, member, name controls and grid" }
 Menu_RollSum = { addr = 0x801E715C, type = "func", source = "sums count RANDOM_MOD rolls over low to high" }
+Menu_RollPanelIcons = { addr = 0x801E7210, type = "func" }
 Menu_ScanSaveCards = { addr = 0x801E7348, type = "func", source = "runs SAVE_AccessFile over both card ports" }
 Menu_DrawIconSprite = { addr = 0x801E7514, type = "func", source = "one SPRT from the icon geometry tables" }
 Menu_DrawBackdrop = { addr = 0x801E7608, type = "func", source = "Draws the four fixed backdrop icons of the start-menu screens." }
+Menu_DrawShadowBand = { addr = 0x801E7720, type = "func" }
 Menu_ClearSaveSlots = { addr = 0x801E77F0, type = "func", source = "sets every g_SaveSlots card_index to GAME_NONE" }
+Menu_Ability_CannotUse = { addr = 0x801E792C, type = "func" }
 Menu_Ability_RestoreHPByInt20 = { addr = 0x801E7934, type = "func", source = "Char_HPRestore of (INT+100)/5 to one target" }
 Menu_Ability_RestoreHPByInt40 = { addr = 0x801E79A8, type = "func", source = "Char_HPRestore of (INT+100)*40/100 to one target" }
 Menu_Ability_RestoreHPFull = { addr = 0x801E7A28, type = "func", source = "Char_HPRestore amount 0 (full) to one target" }
 Menu_Ability_RestoreHPByInt40Party = { addr = 0x801E7A60, type = "func", source = "(INT+100)*40/100 to every field member" }
 Menu_Ability_RestoreHPByInt120Party = { addr = 0x801E7B48, type = "func", source = "(INT+100)*120/100 to every field member" }
 Menu_Ability_CurePoison = { addr = 0x801E7C38, type = "func", source = "Char_ClearStatus STATUS_POISONED" }
+Menu_Ability_NoEffect = { addr = 0x801E7C70, type = "func" }
 Menu_Ability_CureConfusionPoison = { addr = 0x801E7C78, type = "func", source = "Char_ClearStatus 0xA0 = confused and poisoned" }
 Menu_Ability_RestoreHPFullCureConfusionPoison = { addr = 0x801E7CB0, type = "func", source = "full HP restore and clears confused and poisoned" }
 Menu_Ability_Use = { addr = 0x801E7D20, type = "func", source = "checks AP cost then dispatches D_801ED224 by ability" }
+Menu_Item_CannotUse = { addr = 0x801E7EB4, type = "func" }
+Menu_Item_RestoreHP20 = { addr = 0x801E7EBC, type = "func" }
 Menu_Item_RestoreHP40 = { addr = 0x801E7EF0, type = "func", source = "Char_HPRestore amount 40" }
 Menu_Item_RestoreHP100 = { addr = 0x801E7F24, type = "func", source = "Char_HPRestore amount 100" }
 Menu_Item_RestoreHPFull = { addr = 0x801E7F58, type = "func", source = "Char_HPRestore amount 0 (full)" }
@@ -274,6 +310,7 @@ Item_CurePoisonParty = { addr = 0x801E8A70, type = "func", source = "clears pois
 Menu_Item_RestoreAP40 = { addr = 0x801E8B04, type = "func", source = "Char_APRestore amount 40" }
 Menu_Item_RestoreAP5_801E8B38 = { addr = 0x801E8B38, type = "func", source = "Char_APRestore amount 5" }
 Menu_Item_RestoreHP5 = { addr = 0x801E8B6C, type = "func", source = "Char_HPRestore amount 5" }
+Menu_Item_UseFaerieTiara = { addr = 0x801E8BA0, type = "func" }
 Menu_Item_SetDesertReserve = { addr = 0x801E8C88, type = "func", source = "sets g_SaveData.desert.reserve to 0xF0" }
 Menu_Item_Use = { addr = 0x801E8C9C, type = "func", source = "dispatches D_801ED24C by g_SaveRecordTypeCommands" }
 Menu_UpdateStartPanel = { addr = 0x801E8D14, type = "func", source = "dispatches g_MenuStartPanelModeHandlers by panel mode" }
@@ -503,4 +540,3 @@ s_SkillOrderGroups = { addr = 0x801ED8B8, type = "u8", size = 0x18, source = "Th
 s_SkillOrderTypes = { addr = 0x801ED8D0, type = "u8", size = 0x12, source = "The six skill order type bytes of each party slot, cleared by func_801D177C and swapped by Menu_SwapPartyMembers." }
 SAVE_AccessFile = { addr = 0x801EEC30, type = "func", source = "Reads or writes the save file on the memory card: waits out the card status, loads the directory, opens the save file and transfers it through SAVE_TransferFile (body in start/09)." }
 func_801EFCA8 = { addr = 0x801EFCA8, type = "func", source = "The save-directory scan SAVE_ScanDirectory, which counts the save files whose name starts with the prefix; start/09 holds its body." }
-# START.EMI entry 9, streamed with entry 8 (boot-slice-1018 report, stage 5).

@@ -5,7 +5,7 @@ static void Menu_OpenFormation();
 static void Menu_OpenPartyChange(u16 buttons);
 static void Menu_SwapBytes_801DAC08(u8* first, u8* second);
 static u8   Menu_SwapPartyMembers(void);
-static void func_801DB510(void);
+static void Menu_StartCloseFormationPanels(void);
 
 /* func_801D970C */
 MATCH void Menu_UpdatePartyScreen(void) {
@@ -307,7 +307,8 @@ MATCH void Menu_RunPartyChange(void) {
     SYS_DISPATCH_BYTE(g_MenuPartyChangeStepHandlers, g_MenuStep.state);
 }
 
-MATCH void func_801DA35C(void) {
+/* func_801DA35C */
+MATCH void Menu_PartyChangeOpen(void) {
     u8             index;
     u8*            panel_data;
     u8             remaining;
@@ -452,7 +453,8 @@ MATCH void Menu_UpdatePartyChange(void) {
     }
 }
 
-MATCH void func_801DA8E0(void) {
+/* func_801DA8E0 */
+MATCH void Menu_PartyChangeClose(void) {
     u8* timer;
     u8  i;
 
@@ -481,7 +483,7 @@ MATCH void Menu_ClosePartyScreen(void) {
     count    = *counter - 1;
     *counter = count;
     if (count == 0) {
-        func_801DB510();
+        Menu_StartCloseFormationPanels();
         i     = 0;
         value = 4;
         for (; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
@@ -761,7 +763,8 @@ MATCH static u8 Menu_SwapPartyMembers(void) {
     return 0xFF;
 }
 
-MATCH static void func_801DB510(void) {
+/* func_801DB510 */
+MATCH static void Menu_StartCloseFormationPanels(void) {
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].active = 0;
     D_80148504.active                                = 0;
     g_UIPanelTasks[14].active                        = 0;
@@ -797,7 +800,8 @@ MATCH void Menu_UpdateConfig(void) {
     SYS_DISPATCH_BYTE(g_MenuConfigScreenSubStepHandlers, g_MenuStep.sub_step);
 }
 
-MATCH void func_801DB5E8(void) {
+/* func_801DB5E8 */
+MATCH void Menu_ConfigScreenOpen(void) {
     u8 state;
     u8 pending;
 
@@ -812,11 +816,13 @@ MATCH void func_801DB5E8(void) {
     D_801ED6A0         = pending;
 }
 
-MATCH void func_801DB65C(void) {
+/* func_801DB65C */
+MATCH void Menu_ConfigScreenUpdate(void) {
     Menu_RunConfigStep();
 }
 
-MATCH void func_801DB67C(void) {
+/* func_801DB67C */
+MATCH void Menu_ConfigScreenClose(void) {
     u8  i;
     u8  value;
     s16 offset;

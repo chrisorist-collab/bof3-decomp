@@ -289,7 +289,8 @@ MATCH s32 Menu_Item_RestoreHP5(s32 character_index, s32 record_index) {
     return (Char_HPRestore(character_index & BYTE_MASK, 5, record_index & BYTE_MASK) & BYTE_MASK) == 0 ? 3 : 0;
 }
 
-MATCH s32 func_801E8BA0(s32 unused_character, s32 unused_record) {
+/* func_801E8BA0 */
+MATCH s32 Menu_Item_UseFaerieTiara(s32 unused_character, s32 unused_record) {
     s32  bit_index;
     u8*  counter_byte;
     u8*  bitset;

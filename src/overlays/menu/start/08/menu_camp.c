@@ -106,8 +106,8 @@ MATCH void Menu_CampChoiceSetupSlide(void) {
     D_801ED868 = 0;
     Menu_DrawBackdrop();
     WinDrawCueText(70, 190, 0xA8);
-    func_801E7720(0xBE, *state);
-    func_801E6D88(1);
+    Menu_DrawShadowBand(0xBE, *state);
+    Menu_DrawTitleChoices(1);
     g_MenuCampStep += 1;
 }
 
@@ -118,8 +118,8 @@ MATCH void Menu_CampChoiceSlideIn(void) {
     Menu_DrawBackdrop();
     WinDrawCueText(70, 190, 0xA8);
     step = &g_MenuSelectValue;
-    func_801E7720(0xBE, *step);
-    func_801E6D88(1);
+    Menu_DrawShadowBand(0xBE, *step);
+    Menu_DrawTitleChoices(1);
     *step += 0x10;
     D_801ED864 += 8;
     D_801ED868 += 8;
@@ -138,7 +138,7 @@ MATCH void Menu_CampChoiceSlideIn(void) {
 /* func_801E441C */
 MATCH void Menu_CampChoicePick(void) {
     Menu_DrawBackdrop();
-    func_801E6D88(0);
+    Menu_DrawTitleChoices(0);
     if (g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM) {
         if ((D_801ED86C != 0) && (g_PadStates[0].pressed & (PADLup | PADLdown))) {
             D_801ED7EC ^= 1;
@@ -174,7 +174,7 @@ MATCH void Menu_CampChoiceEnd(void) {
         g_GameEntrySubstate = D_801ED7EC ? 2 : 3;
     } else {
         Menu_DrawBackdrop();
-        func_801E6D88(0);
+        Menu_DrawTitleChoices(0);
     }
 }
 

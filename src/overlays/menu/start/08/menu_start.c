@@ -2,8 +2,8 @@
 #include "start_08.h"
 
 static void Menu_StartOpenCharacterPanels(void);
-static s32  func_801D2190(void);
-static void func_801D21F4(void);
+static s32  Menu_StartIsTileBlocked(void);
+static void Menu_StartSyncPartyChange(void);
 static void Menu_StartOpenStatsPanels(void);
 static void Menu_StartOpenEquipmentPanel(void);
 
@@ -15,7 +15,8 @@ static u8 s_gap_801D0C00[4] = {
 };
 
 /* Seeds the save image from one starting point of the D_801EBA44 table. */
-MATCH void func_801D0F2C(u8 start) {
+/* func_801D0F2C */
+MATCH void Menu_StartSeedNewGame(u8 start) {
     u8*       stage;
     u8*       src;
     u8        member;
@@ -270,7 +271,7 @@ MATCH void Menu_StartChooseCampIcon(void) {
     if ((g_SaveData.return_point.pending == 0 &&
          ((g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) || g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) &&
          (Game_TryWorldMapExit(type) & BYTE_MASK)) ||
-        (g_SaveData.return_point.pending != 0 && (func_801D2190() & BYTE_MASK))) {
+        (g_SaveData.return_point.pending != 0 && (Menu_StartIsTileBlocked() & BYTE_MASK))) {
         g_UIPanelTasks[9].v.pick.disabled = 0;
     } else {
         g_UIPanelTasks[9].v.pick.disabled = 1;
@@ -294,7 +295,7 @@ MATCH void Menu_StartChooseCampIcon(void) {
         }
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
-        func_801D21F4();
+        Menu_StartSyncPartyChange();
         step     = &g_MenuPhaseSubStep;
         counter  = &g_GameEntrySubstate;
         total    = *counter + 1;
@@ -307,7 +308,7 @@ MATCH void Menu_StartChooseCampIcon(void) {
         selection = (s8*)&g_MenuSelectRow;
         if (*selection == 6) {
             if (g_UIPanelTasks[9].v.pick.disabled == 0) {
-                func_801D21F4();
+                Menu_StartSyncPartyChange();
                 D_8014869C = 1;
                 /* FAKE: retail takes the step counter's address before the increment. */
                 (*(CampMenuStepCounter*)&g_GameEntrySubstate).value++;
@@ -358,7 +359,8 @@ MATCH void Menu_StartEnterCommand(void) {
     }
 }
 
-MATCH void func_801D1FB4(void) {
+/* func_801D1FB4 */
+MATCH void Menu_StartDrawClutStrip(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
 }
 
@@ -425,7 +427,8 @@ MATCH static void Menu_StartOpenCharacterPanels(void) {
     panel->u.addr.cells[0] = 0;
 }
 
-MATCH static s32 func_801D2190(void) {
+/* func_801D2190 */
+MATCH static s32 Menu_StartIsTileBlocked(void) {
     u8 value;
     u8 code;
 
@@ -438,7 +441,8 @@ MATCH static s32 func_801D2190(void) {
     return 0;
 }
 
-MATCH static void func_801D21F4(void) {
+/* func_801D21F4 */
+MATCH static void Menu_StartSyncPartyChange(void) {
     u8 saved[PARTY_SLOT_COUNT][3];
     u8 i;
     u8 j;

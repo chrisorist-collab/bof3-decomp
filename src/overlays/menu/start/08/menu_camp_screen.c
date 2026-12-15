@@ -22,7 +22,8 @@ MATCH static u8 Menu_RollSum(s32 range_low, s32 range_high, s32 draw_count) {
     return sum;
 }
 
-MATCH void func_801E7210(u32 panel_index) {
+/* func_801E7210 */
+MATCH void Menu_RollPanelIcons(u32 panel_index) {
     u8* src;
     u8* dest;
     u8  a;
@@ -129,7 +130,8 @@ MATCH void Menu_DrawBackdrop(void) {
     Menu_DrawIconSprite(0xDA, 0x1C, 3, 2);
 }
 
-MATCH void func_801E7720(s16 tile_x, u8 tile_type) {
+/* func_801E7720 */
+MATCH void Menu_DrawShadowBand(s16 tile_x, u8 tile_type) {
     TILE* tile;
     s32   tpage;
 
@@ -176,6 +178,7 @@ MATCH void Menu_ClearSaveSlots(void) {
     }
 }
 
-MATCH s32 func_801E792C(s32 unused_caster_index, s32 unused_target_index, s32 unused_use_battle_record) {
+/* func_801E792C */
+MATCH s32 Menu_Ability_CannotUse(s32 unused_caster_index, s32 unused_target_index, s32 unused_use_battle_record) {
     return 3;
 }

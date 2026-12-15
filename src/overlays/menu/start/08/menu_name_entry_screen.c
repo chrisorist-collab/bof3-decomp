@@ -212,22 +212,24 @@ MATCH static void Menu_DrawNameEntryControls(u8 page, s32 x, s32 y) {
 /* Shared code, placed here for link order. */
 #include "overlays/menu/shared/SAVE_DrawSlots.inc.c"
 
-static void func_801E6E18(s16 x, s16 y, s32 row, s32 shade, u8 blend);
+static void Menu_DrawTitleChoiceSprite(s16 x, s16 y, s32 row, s32 shade, u8 blend);
 
 /* Prompt row/column state bytes and the prompt draw helper. */
 
-MATCH void func_801E6D88(s32 prompt_x) {
+/* func_801E6D88 */
+MATCH void Menu_DrawTitleChoices(s32 prompt_x) {
     if (D_801ED86C != 0) {
         prompt_x &= BYTE_MASK;
-        func_801E6E18(96, 80, 0, D_801ED864, prompt_x);
-        func_801E6E18(92, 112, 1, D_801ED868, prompt_x);
+        Menu_DrawTitleChoiceSprite(96, 80, 0, D_801ED864, prompt_x);
+        Menu_DrawTitleChoiceSprite(92, 112, 1, D_801ED868, prompt_x);
     } else {
-        func_801E6E18(96, 96, 0, D_801ED864, prompt_x & BYTE_MASK);
+        Menu_DrawTitleChoiceSprite(96, 96, 0, D_801ED864, prompt_x & BYTE_MASK);
     }
 }
 
 /* Draws one 16-row sprite at (x, y), first as an additive-blend halo when blend is set, then the plain sprite. */
-MATCH static void func_801E6E18(s16 x, s16 y, s32 row, s32 shade, u8 blend) {
+/* func_801E6E18 */
+MATCH static void Menu_DrawTitleChoiceSprite(s16 x, s16 y, s32 row, s32 shade, u8 blend) {
     SPRT* sprite;
     u8    widths[2] = {0x80, 0x90};
     u8    gray;

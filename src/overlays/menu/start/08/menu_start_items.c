@@ -335,7 +335,8 @@ MATCH void Menu_UpdateItemsSort(void) {
     SYS_DISPATCH_BYTE(g_MenuItemsSortStepHandlers, g_MenuStep.state);
 }
 
-MATCH void func_801D3884(void) {
+/* func_801D3884 */
+MATCH void Menu_ItemsSortChooseCategory(void) {
     s32 trigger;
     s8  step_down;
     u8  step_up;
@@ -394,7 +395,8 @@ MATCH void func_801D3884(void) {
     }
 }
 
-MATCH void func_801D3A98(void) {
+/* func_801D3A98 */
+MATCH void Menu_ItemsSortChooseMethod(void) {
     MenuPanelTask* task;
     s32            input;
     u8             entry;
@@ -444,7 +446,8 @@ MATCH void func_801D3A98(void) {
     }
 }
 
-MATCH void func_801D3D00(void) {
+/* func_801D3D00 */
+MATCH void Menu_ItemsSortReorder(void) {
     MenuChoicePanel* panel;
     u8*              state_counter;
     u8               cursor;
@@ -1207,14 +1210,16 @@ MATCH void Menu_StartChooseMember(void) {
     }
 }
 
-MATCH void func_801D59C4(void) {
+/* func_801D59C4 */
+MATCH void Menu_EquipWaitSlide(void) {
     u8* timer;
     u8  count;
 
     ETC_TICK_SCENE_TIMER();
 }
 
-MATCH void func_801D5A28(void) {
+/* func_801D5A28 */
+MATCH void Menu_EquipChooseSlot(void) {
     s32            buttons;
     u8             count;
     u8             group_index;
@@ -1337,7 +1342,8 @@ MATCH void func_801D5A28(void) {
 }
 
 /* Runs the skill-order type list: scrolls panel 14 by the pad, stores the pick in the order tables, and confirms or cancels. */
-MATCH void func_801D5E90(void) {
+/* func_801D5E90 */
+MATCH void Menu_EquipChooseGear(void) {
     MenuPanelTask* panel;
     MenuPanelTask* frame;
     s32            buttons;
@@ -1432,7 +1438,8 @@ MATCH void func_801D5E90(void) {
     }
 }
 
-MATCH void func_801D62AC(void) {
+/* func_801D62AC */
+MATCH void Menu_EquipClose(void) {
     s32 i;
     s32 off;
     s32 cell_value;
@@ -1463,7 +1470,8 @@ MATCH void func_801D62AC(void) {
     }
 }
 
-MATCH void func_801D639C(void) {
+/* func_801D639C */
+MATCH void Menu_EquipCycleSlot(void) {
     s32 input;
     s32 slot_flag;
     s32 group_index;
