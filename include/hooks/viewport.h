@@ -1,6 +1,7 @@
 #ifndef HOOKS_VIEWPORT_H
 #define HOOKS_VIEWPORT_H
 
+#include "platform/attributes.h"
 #include "platform/config.h"
 #include "platform/types.h"
 
@@ -57,7 +58,7 @@
 #define HOOK_VIEWPORT_WIDTH()  ((s32)HOOK_VIEWPORT_RIGHT() - (s32)HOOK_VIEWPORT_LEFT())
 
 /* Screen dimensions and host hooks may only be declared after this header. */
-static inline s32 DecompWs_MaxMargin(s32 left, s32 right, s32 width) {
+SEAM_HELPER static inline s32 DecompWs_MaxMargin(s32 left, s32 right, s32 width) {
     return -left > right - width ? -left : right - width;
 }
 
@@ -65,7 +66,7 @@ static inline s32 DecompWs_MaxMargin(s32 left, s32 right, s32 width) {
 
 #ifndef DECOMP_WS_RING_INSET
 /* The ring expands symmetrically by one cell per 20 pixels of extra margin. */
-static inline s32 DecompWs_RingInset(s32 inset, s32 margin) {
+SEAM_HELPER static inline s32 DecompWs_RingInset(s32 inset, s32 margin) {
     s32 cells;
     if (margin <= 0) {
         return inset;
@@ -78,7 +79,7 @@ static inline s32 DecompWs_RingInset(s32 inset, s32 margin) {
 #endif
 
 /* The world map skips two fewer record columns on either side of the terrain ring. */
-static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 retail, int world, s32 columns) {
+SEAM_HELPER static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 retail, int world, s32 columns) {
     s32 column = index + offset;
     if (world) {
         retail = retail < 2 ? 0 : retail - 2;
@@ -102,13 +103,13 @@ static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 retail, int w
 #define DECOMP_WS_PLUME_JITTER(data, x, y, layer)                                                             \
     ((data) ? RANDOM_MASK(3) : (s32)((g_FrameCount / 2 + (layer) * 3 + (u32)(x) / 128 + (u32)(y) / 128) & 3))
 
-static inline int DecompWs_OutsideX(s32 x, s32 pad_l, s32 pad_r, s32 left, s32 right) {
+SEAM_HELPER static inline int DecompWs_OutsideX(s32 x, s32 pad_l, s32 pad_r, s32 left, s32 right) {
     return x < left - pad_l || x > right + pad_r;
 }
 
 /* Allow a projected far corner to cross the edge before its cell anchor.
  * Keep the original inclusive 50-pixel padding at native width. */
-static inline int DecompWs_OutsideCell(s32 x, s32 left, s32 right, s32 width) {
+SEAM_HELPER static inline int DecompWs_OutsideCell(s32 x, s32 left, s32 right, s32 width) {
     s32 pad = (left < 0 || right > width) ? 97 : 50;
     return DecompWs_OutsideX(x, pad, pad, left, right);
 }

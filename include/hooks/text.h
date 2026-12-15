@@ -2,6 +2,7 @@
 #define HOOKS_TEXT_H
 
 #include "hooks/mods.h"
+#include "platform/attributes.h"
 
 /* A layout lives for one draw, including nested inserts. Keep the retail cursor
  * for byte consumption and timing, and apply advances only to output coordinates. */
@@ -17,7 +18,7 @@
 #define HOOK_TextDrawAnimated(pen, color, text)                  UI_TextDrawGlyph(color, text)
 #else
 /* A shared offset can name multiple slots. Observe the selector while it is still available. */
-static inline void HOOK_TextObserve(const u8* source, int family, int group, s16 slot) {
+SEAM_HELPER static inline void HOOK_TextObserve(const u8* source, int family, int group, s16 slot) {
     (void)HOOK_EVENT(HOOK_TEXT_GET, source, family, group, slot, g_GameAreaId);
 }
 
@@ -33,11 +34,12 @@ typedef struct HOOK_TextPen {
 #define HOOK_TEXT_X(pen, x0) ((pen)->x)
 #define HOOK_TEXT_Y(pen, y0) ((pen)->y)
 
-static inline void HOOK_TextNewline(HOOK_TextPen* pen) {
+SEAM_HELPER static inline void HOOK_TextNewline(HOOK_TextPen* pen) {
     pen->dx = 0;
 }
 
-static inline int HOOK_TextPlace(HOOK_TextPen* pen, int x, int y, int glyph, int style, int palette, const u8* source) {
+SEAM_HELPER static inline int HOOK_TextPlace(HOOK_TextPen* pen, int x, int y, int glyph, int style, int palette,
+                                             const u8* source) {
     pen->x = x + pen->dx;
     pen->y = y + pen->dy;
     if (HOOK_VALUE(HOOK_TEXT_WRAP, 0, pen->x, pen->y, pen->left, style, source)) {

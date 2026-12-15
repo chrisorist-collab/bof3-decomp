@@ -1,6 +1,7 @@
 #ifndef PLATFORM_SEAMS_H
 #define PLATFORM_SEAMS_H
 
+#include "platform/attributes.h"
 #include "platform/config.h"
 #include "platform/types.h"
 
@@ -38,20 +39,20 @@
 
 #else
 
-static inline void Psx_ClampU8Value(u8* value, u8 max_value) {
+PORT_HELPER static inline void Psx_ClampU8Value(u8* value, u8 max_value) {
     if (*value > max_value) {
         *value = max_value;
     }
 }
 
-static inline u32 Psx_SafeShopCountMaxValue(u32 zenny, s32 price, u32 stack_max) {
+PORT_HELPER static inline u32 Psx_SafeShopCountMaxValue(u32 zenny, s32 price, u32 stack_max) {
     if (price <= 0) {
         return stack_max;
     }
     return zenny / (u32)price;
 }
 
-static inline int Psx_CheckZeroProjectionDepth(s32 vz, s16* out_xy) {
+PORT_HELPER static inline int Psx_CheckZeroProjectionDepth(s32 vz, s16* out_xy) {
     if (vz != 0) {
         return 0;
     }
@@ -60,7 +61,7 @@ static inline int Psx_CheckZeroProjectionDepth(s32 vz, s16* out_xy) {
     return 1;
 }
 
-static inline int Psx_CheckZeroMoveTimer(u8 timer, s32* vel_z) {
+PORT_HELPER static inline int Psx_CheckZeroMoveTimer(u8 timer, s32* vel_z) {
     if (timer != 0) {
         return 0;
     }
@@ -68,7 +69,7 @@ static inline int Psx_CheckZeroMoveTimer(u8 timer, s32* vel_z) {
     return 1;
 }
 
-static inline int Psx_CheckNullExamineRecord(const void* record, u8* direction, u8 saved_dir) {
+PORT_HELPER static inline int Psx_CheckNullExamineRecord(const void* record, u8* direction, u8 saved_dir) {
     if (record != NULL) {
         return 0;
     }
@@ -76,8 +77,8 @@ static inline int Psx_CheckNullExamineRecord(const void* record, u8* direction, 
     return 1;
 }
 
-static inline int Psx_CheckNullExamineAction(const void* record, s32 msg_id, u8* request, u8 req_val, u8* step,
-                                             s32 set_step, void (*request_message)(s32)) {
+PORT_HELPER static inline int Psx_CheckNullExamineAction(const void* record, s32 msg_id, u8* request, u8 req_val,
+                                                         u8* step, s32 set_step, void (*request_message)(s32)) {
     if (record != NULL) {
         return 0;
     }
@@ -91,9 +92,10 @@ static inline int Psx_CheckNullExamineAction(const void* record, s32 msg_id, u8*
     return 1;
 }
 
-static inline int Psx_ResetInvalidFadeStep(u32 step, u32 limit, u8 fade_slot, u32 fade_count, int matches_owner,
-                                           void (*free_fade)(u8), u8* flags, u8 clear_mask, u8* mode, u8 saved_mode,
-                                           u8* step_out, u8 reset_step) {
+PORT_HELPER static inline int Psx_ResetInvalidFadeStep(u32 step, u32 limit, u8 fade_slot, u32 fade_count,
+                                                       int matches_owner, void (*free_fade)(u8), u8* flags,
+                                                       u8 clear_mask, u8* mode, u8 saved_mode, u8* step_out,
+                                                       u8 reset_step) {
     if (step < limit) {
         return 0;
     }
@@ -106,7 +108,8 @@ static inline int Psx_ResetInvalidFadeStep(u32 step, u32 limit, u8 fade_slot, u3
     return 1;
 }
 
-static inline int Psx_CheckInvalidIdentifyTarget(u8 selector, u8 party_count, u8 combatant_count, u8* pick_vars) {
+PORT_HELPER static inline int Psx_CheckInvalidIdentifyTarget(u8 selector, u8 party_count, u8 combatant_count,
+                                                             u8* pick_vars) {
     if (selector >= party_count && selector < combatant_count) {
         return 0;
     }
@@ -114,10 +117,11 @@ static inline int Psx_CheckInvalidIdentifyTarget(u8 selector, u8 party_count, u8
     return 1;
 }
 
-static inline int Psx_CancelMissingBattleTarget(u8 type_index, u8 none_val, u8                           active_battler,
-                                                void (*clear_pending)(u32), void (*cancel_turn)(u8), u8* actor_mode,
-                                                int is_player, u8* actor_step, u8* phase_mode, u8 turns_mode,
-                                                u8* phase_step, u8* phase_sub, u8* ui_step) {
+PORT_HELPER static inline int Psx_CancelMissingBattleTarget(u8 type_index, u8 none_val, u8 active_battler,
+                                                            void (*clear_pending)(u32), void (*cancel_turn)(u8),
+                                                            u8* actor_mode, int is_player, u8* actor_step,
+                                                            u8* phase_mode, u8 turns_mode, u8* phase_step,
+                                                            u8* phase_sub, u8* ui_step) {
     if (type_index != none_val) {
         return 0;
     }
@@ -132,8 +136,8 @@ static inline int Psx_CancelMissingBattleTarget(u8 type_index, u8 none_val, u8  
     return 1;
 }
 
-static inline int Psx_RunBattleEffectTarget(u8 type_index, u8 combatant_count, s32 action_id, void (*load_effect)(s32),
-                                            u8* ui_step) {
+PORT_HELPER static inline int Psx_RunBattleEffectTarget(u8 type_index, u8 combatant_count, s32 action_id,
+                                                        void (*load_effect)(s32), u8* ui_step) {
     if (type_index < combatant_count) {
         return 0;
     }
@@ -142,9 +146,9 @@ static inline int Psx_RunBattleEffectTarget(u8 type_index, u8 combatant_count, s
     return 1;
 }
 
-static inline s32 Psx_TryFallbackFormationTarget(u8 party_count, u8 two_count, u8 three_count, u8 formation,
-                                                 u8 partial_limit, u8         full_limit, u8 (*is_blocked)(u32),
-                                                 int (*next_random)(void), u8 none_val) {
+PORT_HELPER static inline s32 Psx_TryFallbackFormationTarget(u8 party_count, u8 two_count, u8 three_count, u8 formation,
+                                                             u8 partial_limit, u8 full_limit, u8 (*is_blocked)(u32),
+                                                             int (*next_random)(void), u8 none_val) {
     u8 formation_limit;
     u8 total;
     u8 running;
@@ -181,7 +185,8 @@ static inline s32 Psx_TryFallbackFormationTarget(u8 party_count, u8 two_count, u
     return none_val;
 }
 
-static inline int Psx_IsPartyMemberMissing(s32 party_size, s32 slot_count, const u8* field_order, u32 char_id) {
+PORT_HELPER static inline int Psx_IsPartyMemberMissing(s32 party_size, s32 slot_count, const u8* field_order,
+                                                       u32 char_id) {
     s32 slot;
 
     if (party_size <= 0 || party_size > slot_count) {

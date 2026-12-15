@@ -1,6 +1,7 @@
 #ifndef PLATFORM_EMI_H
 #define PLATFORM_EMI_H
 
+#include "platform/attributes.h"
 #include "platform/config.h"
 #include "platform/types.h"
 
@@ -26,8 +27,8 @@
 #define PSX_EMI_SECTOR_BYTES 0x800u
 #define PSX_EMI_SECTOR_WORDS 0x200u
 
-static inline void Psx_EmiLoadSE(u8* se_dest, u32* step, volatile u32* bytes_left, void* ring_slot,
-                                 int (*get_sector)(void*, int)) {
+PORT_HELPER static inline void Psx_EmiLoadSE(u8* se_dest, u32* step, volatile u32* bytes_left, void* ring_slot,
+                                             int (*get_sector)(void*, int)) {
     u8* dest          = se_dest + (*step * PSX_EMI_SECTOR_BYTES);
     u32 transfer_size = *bytes_left;
 

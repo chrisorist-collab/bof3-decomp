@@ -47,4 +47,16 @@
 #define NOINLINE
 #endif
 
+/*
+ * Non-retail function provenance qualifiers (zero-cost markers mirroring MATCH):
+ *   PORT_HELPER: 64-bit/host portability seam helper (not original PS1 retail code).
+ *   FIX_HELPER:  non-retail bugfix helper active only when !MATCHING.
+ *   SEAM_HELPER: host presentation/viewport/text seam helper (not retail code).
+ *   MOD_HELPER:  modding/hook ABI helper (not retail code).
+ */
+#define PORT_HELPER
+#define FIX_HELPER
+#define SEAM_HELPER
+#define MOD_HELPER
+
 #endif

@@ -354,8 +354,12 @@ def split_words(name: str) -> list[str]:
 
 def rejected_reason(name: str) -> str | None:
     """Why a new identifier breaks the vocabulary, or ``None`` when it follows it."""
-    # The helpers of include/match/match.h are named by what they do to the bytes.
-    if name.startswith("FAKE_") or ADDRESS_IDENT.fullmatch(name):
+    # The helpers of include/match/match.h and non-retail provenance tags are contract keywords.
+    if (
+        name.startswith("FAKE_")
+        or name in ("PORT_HELPER", "FIX_HELPER", "SEAM_HELPER", "MOD_HELPER")
+        or ADDRESS_IDENT.fullmatch(name)
+    ):
         return None
     for pattern, replacement in PREFIXES:
         if pattern.search(name):
