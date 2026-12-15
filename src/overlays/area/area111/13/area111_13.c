@@ -175,7 +175,8 @@ MATCH void UI_MessageAnswerSelect(void) {
     WORLD_SELECT_ANSWER_MESSAGE(3, 2);
 }
 
-MATCH void func_801F33F8(void) {
+/* func_801F33F8 */
+MATCH void Area_RelayPlatformConfirmEntry(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Game_SetScriptActive();
@@ -184,7 +185,8 @@ MATCH void func_801F33F8(void) {
     }
 }
 
-MATCH void func_801F3448(void) {
+/* func_801F3448 */
+MATCH void Area_RelayPlatformSyncLeaderAngle(void) {
     g_PartyActors[0].angle.z = g_PartyActors[1].angle.z;
 }
 
@@ -200,7 +202,7 @@ MATCH void Area_RelayPlatformMarkCell(void) {
     offset = 0;
     x      = (COORD_INT(SELF(Actor)->pos.x) - 11) >> 1;
     y      = (COORD_INT(SELF(Actor)->pos.y) - 177) >> 1;
-    func_801F4604(x, y, 0x10);
+    Area_RelayPlatformSetCellBlock(x, y, 0x10);
     facing = SELF(Actor)->direction & 7;
     for (;;) {
         if ((u16)(x += g_FacingCellSteps[facing].x) >= 7) {
@@ -224,7 +226,7 @@ done:
         g_ScriptState->steps = offset + 1;
     }
     SELF(Actor)->vel.z = 0;
-    func_801F4604(x, y, 0);
+    Area_RelayPlatformSetCellBlock(x, y, 0);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
 }
 
@@ -287,7 +289,7 @@ MATCH void Area_RelayPlatformPlaceMember(void) {
     index = (g_CurrentActor - g_PartyActors) + 1;
     x     = (COORD_INT(SELF(Actor)->pos.x) - 11) / 2;
     y     = (COORD_INT(SELF(Actor)->pos.y) - 177) / 2;
-    func_801F4604(x, y, 0);
+    Area_RelayPlatformSetCellBlock(x, y, 0);
     for (row = 0; row < 7; row++) {
         for (col = 0; col < 7; col++) {
             if ((D_801F5C18[row][col / 2] & 0xF) == index) {
@@ -387,7 +389,8 @@ done:
 
 /* Walks the lead party member toward the cell the focus actor faces, then starts
  * a 32-frame move along the step the cell's event record gives. */
-MATCH void func_801F3D3C(void) {
+/* func_801F3D3C */
+MATCH void Area_RelayPlatformSlideToTarget(void) {
     Coord target_x;
     Coord target_y;
     s32   dx;
@@ -414,7 +417,8 @@ MATCH void func_801F3D3C(void) {
     }
 }
 
-MATCH void func_801F3EE8(void) {
+/* func_801F3EE8 */
+MATCH void Area_RelayPlatformEvent(void) {
     s8 step;
 
     step = g_SceneEventStep_u8[0] - 1;
@@ -563,7 +567,8 @@ MATCH static void Area_RelayPlatformArmEvent(s32 direction) {
     Game_SetScriptActive();
 }
 
-MATCH void func_801F4604(s32 cell_x, s32 cell_y, s32 tile_value) {
+/* func_801F4604 */
+MATCH void Area_RelayPlatformSetCellBlock(s32 cell_x, s32 cell_y, s32 tile_value) {
     s32 y;
     s32 y_bottom;
     s32 x;
@@ -596,7 +601,7 @@ MATCH void Area_RelayPlatformInit(void) {
     if (g_GameCellType == 1) {
         for (i = 0; i < 7; i++) {
             for (j = 0; j < 7; j++) {
-                func_801F4604(j, i, D_801F5BC8[i][j]);
+                Area_RelayPlatformSetCellBlock(j, i, D_801F5BC8[i][j]);
             }
         }
         for (j = 0; j < 7; j++) {

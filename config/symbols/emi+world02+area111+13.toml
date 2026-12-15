@@ -1,8 +1,8 @@
 ["emi/world02/area111/13"]
-g_SceneEventStep_u8 = { addr = 0x801448EC, type = "u8", alias = true, source = "The scene event step byte (0x801448EC) as a u8 array; Fishing_ShowLocation and func_801F3EE8 read and step it." }
+g_SceneEventStep_u8 = { addr = 0x801448EC, type = "u8", alias = true, source = "The scene event step byte (0x801448EC) as a u8 array; Fishing_ShowLocation and Area_RelayPlatformEvent read and step it." }
 Area_CellSetCode = { addr = 0x801A4BC0, type = "func", source = "Writes the g_AreaCellCodes byte of the cell at (column, row); Area_CellGetCode reads the same index." }
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
-jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x60, source = "The switch table of func_801F3EE8: 24 jump targets of its jr dispatch." }
+jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x60, source = "The switch table of Area_RelayPlatformEvent: 24 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2C64, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_RingGrowStart = { addr = 0x801F2CA8, type = "func", source = "starts the ring effect: timer 40, radius start, sound" }
 Area_RingGrowRun = { addr = 0x801F2CFC, type = "func", source = "draws the ring and grows both radii until the timer ends" }
@@ -14,6 +14,8 @@ Area_RelayPlatformSlideWaitFlag = { addr = 0x801F319C, type = "func", source = "
 Area_RelayPlatformSlideMove = { addr = 0x801F31F0, type = "func", source = "Moves the slide until its limit, then ends the effect; port routine as evidence" }
 Area_RelayPlatformDrawSlide = { addr = 0x801F3244, type = "func", source = "Draws the slide as a textured quad; port routine as evidence" }
 UI_MessageAnswerSelect = { addr = 0x801F33D0, type = "func", source = "Sets g_UIMessageRequest to 3 when g_UIMessageChoice is nonzero, otherwise to 2." }
+Area_RelayPlatformConfirmEntry = { addr = 0x801F33F8, type = "func", source = "Clears the message request and starts scenario step 5 sub_step 0 once menu selection is idle." }
+Area_RelayPlatformSyncLeaderAngle = { addr = 0x801F3448, type = "func", source = "Copies party actor 1's Z angle onto party actor 0." }
 Area_RelayPlatformMarkCell = { addr = 0x801F3460, type = "func", source = "marks the running actor's platform cell" }
 Area_RelayPlatformAttachAtLeader = { addr = 0x801F35F4, type = "func", source = "reads the platform nibble at the leader cell" }
 Area_RelayPlatformSetMemberBit = { addr = 0x801F3768, type = "func", source = "script var 3 = 0x10 shifted by the actor slot" }
@@ -21,8 +23,11 @@ Area_RelayPlatformWaitMemberBit = { addr = 0x801F3790, type = "func", source = "
 Area_RelayPlatformPlaceMember = { addr = 0x801F3808, type = "func", source = "places the member key in the platform grid at its cell" }
 Area_RelayPlatformAttachAhead = { addr = 0x801F39E0, type = "func", source = "attaches the platform ahead of the party actor" }
 Area_RelayPlatformSlideAhead = { addr = 0x801F3BC0, type = "func", source = "slides the platform ahead of the running actor" }
+Area_RelayPlatformSlideToTarget = { addr = 0x801F3D3C, type = "func", source = "Computes 32-frame platform slide velocity toward the cell two tiles ahead of the linked party actor." }
+Area_RelayPlatformEvent = { addr = 0x801F3EE8, type = "func", source = "Scene event 17 state machine driving the Relay Point A sliding platform puzzle and gate unlock." }
 Area_RelayPlatformArriveHook = { addr = 0x801F4140, type = "func", source = "starts the platform events on arrival" }
 Area_RelayPlatformArmEvent = { addr = 0x801F4510, type = "func", source = "arms the event from the grid nibble at the leader cell" }
+Area_RelayPlatformSetCellBlock = { addr = 0x801F4604, type = "func", source = "Writes tile_value to the 2x2 cell block at Relay Point A puzzle grid coordinates (cell_x, cell_y)." }
 Area_RelayPlatformInit = { addr = 0x801F46A8, type = "func", source = "marks the grid cells on entry by cell type" }
 g_AreaModeHandlers = { addr = 0x801F4890, type = "Callback", size = 0xC, source = "routine table dispatched by Area_RunMode (Mode byte)" }
 g_AreaRelayPlatformSlideStepHandlers = { addr = 0x801F489C, type = "Callback", size = 0xC, source = "routine table dispatched by Area_RelayPlatformSlideUpdate (Step byte)" }

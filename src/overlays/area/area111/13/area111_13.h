@@ -16,10 +16,11 @@ extern u8       D_801F5BC8[7][7];
 extern u8       D_801F5BFC[][4];
 /* The cell grid's nibble table: four bytes per row, one nibble per cell. */
 extern u8       D_801F5C18[][4];
-/* g_SceneEventStep read unsigned: func_801F3EE8 switches on a byte load. */
+/* g_SceneEventStep read unsigned: Area_RelayPlatformEvent switches on a byte load. */
 FAKE_ALIAS_DECL(u8 g_SceneEventStep_u8[]);
 
-void func_801F4604(s32 cell_x, s32 cell_y, s32 tile_value);
+/* func_801F4604 */
+void Area_RelayPlatformSetCellBlock(s32 cell_x, s32 cell_y, s32 tile_value);
 
 /* sig-kept: the engine and this overlay share the 12-byte ScriptState record (once the engine's GameCursorState). */
 /* func_801AC768 */
@@ -31,8 +32,10 @@ void Area_RelayPlatformSlideStart(void);
 void Area_RelayPlatformSlideWaitFlag(void);
 void Area_RelayPlatformSlideMove(void);
 void UI_MessageAnswerSelect(void);
-void func_801F33F8(void);
-void func_801F3448(void);
+/* func_801F33F8 */
+void Area_RelayPlatformConfirmEntry(void);
+/* func_801F3448 */
+void Area_RelayPlatformSyncLeaderAngle(void);
 void Area_RelayPlatformMarkCell(void);
 void Area_RelayPlatformAttachAtLeader(void);
 void Area_RelayPlatformSetMemberBit(void);
@@ -40,7 +43,8 @@ void Area_RelayPlatformWaitMemberBit(void);
 void Area_RelayPlatformPlaceMember(void);
 void Area_RelayPlatformAttachAhead(void);
 void Area_RelayPlatformSlideAhead(void);
-void func_801F3D3C(void);
+/* func_801F3D3C */
+void Area_RelayPlatformSlideToTarget(void);
 void Area_RelayPlatformInit(void);
 
 s32 Area_RelayPlatformArriveHook(s32 x, s32 y);

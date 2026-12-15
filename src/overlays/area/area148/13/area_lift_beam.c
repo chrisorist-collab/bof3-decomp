@@ -102,7 +102,7 @@ MATCH static void Area_SetSceneMode1(void) {
 #include "overlays/area/shared/Area_ActorPlaceAtFocus.inc.c"
 
 static void Area_HeightSampleForward(void);
-static void func_801F45C8(void);
+static void Area_LiftBeamSetVelocity(void);
 static void Area_LiftDrawBeam(void* first, void* second);
 static void Area_LiftBeamTurnMembers(void);
 static void Area_LiftBeamDrawFan(s32 x, s32 y, s16 radius, u16 angle);
@@ -135,7 +135,8 @@ MATCH static void Area_AnswerLiftNormalMode(void) {
 }
 
 /* FAKE: the scene event reads stay on the symbol cells; as record members they moved the schedule. */
-MATCH void func_801F3C24(void) {
+/* func_801F3C24 */
+MATCH void Area_LiftAreaEvent(void) {
     s8*  event_mode;
     u8*  selection;
     u16* timer_ptr;
@@ -253,7 +254,8 @@ MATCH static u8 Area_TestEventTrigger(s32 x, s32 y) {
     return 0;
 }
 
-MATCH void func_801F4168(void) {
+/* func_801F4168 */
+MATCH void Area_StartEvent1FStepA(void) {
     Scene_StartEvent(0x1F, 0xA);
 }
 
@@ -280,7 +282,7 @@ MATCH static void Area_LiftBeamStart(void) {
     COORD_INT(SELF(Actor)->pos.z) = (u16)COORD_INT(SELF(Actor)->pos.z) + 0xC0;
     Area_HeightSampleForward();
     SELF(Actor)->direction = (SELF(Actor)->direction + 3) & 0x7;
-    func_801F45C8();
+    Area_LiftBeamSetVelocity();
     SELF(Actor)->vars[3]     = 2;
     SELF(Actor)->timer       = 80;
     SELF(Actor)->header.mode = 1;
@@ -302,7 +304,7 @@ MATCH static void Area_LiftBeamSweep(void) {
     Area_LiftBeamTurnMembers();
     if (SELF(Actor)->timer == 0) {
         SELF(Actor)->direction = (SELF(Actor)->direction + 2) & 0x7;
-        func_801F45C8();
+        Area_LiftBeamSetVelocity();
         SELF(Actor)->timer   = 80;
         SELF(Actor)->counter = RANDOM_MOD(45);
         if (SELF(Actor)->counter != 0) {
@@ -333,7 +335,8 @@ MATCH static void Area_HeightSampleForward(void) {
     SELF(Actor)->gravity = Area_HeightSample(SELF(Actor)->args[0], y) << 0x10;
 }
 
-MATCH static void func_801F45C8(void) {
+/* func_801F45C8 */
+MATCH static void Area_LiftBeamSetVelocity(void) {
     SELF(Actor)->vel.x = g_FacingOffsets[SELF(Actor)->direction].x << 1;
     SELF(Actor)->vel.y = g_FacingOffsets[SELF(Actor)->direction].y << 1;
 }
@@ -491,7 +494,7 @@ MATCH static void Area_LiftBeamDrawFan(s32 x, s32 y, s16 radius, u16 angle) {
     } while (i < 8);
 }
 
-Callback D_801F4FC4[5] = {func_801F2CA0, Area_WorldMapAdvanceAreaWhenPartyNear, Area_SlideScreenToEdge,
+Callback D_801F4FC4[5] = {Area_LiftDoorStart, Area_WorldMapAdvanceAreaWhenPartyNear, Area_SlideScreenToEdge,
                           Area_ActorAdvanceOutsidePartyCell, Area_AdvanceCountdown};
 
 u8 D_801F4FD8[76] = {0xC0, 0xFE, 0xC0, 0xFE, 0xC0, 0xFE, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x80, 0x01, 0x80, 0x01,

@@ -4,20 +4,22 @@
 #define COPY_XY(dst, src) (LOWU(dst) = LOWU(src))
 
 static void Area_DrawRingCone(s32 tint);
-static void func_801F3850(void);
+static void Area_RingScrollTexture(void);
 
 /* func_801F2C04 */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_RingStart(void) {
     SELF(Actor)->timer   = 0;
     SELF(Actor)->counter = 0;
     SELF(Actor)->header.step += 1;
     Area_DrawRingCone(0);
-    func_801F3850();
+    Area_RingScrollTexture();
 }
 
-MATCH static void func_801F2CA4(void) {
+/* func_801F2CA4 */
+MATCH static void Area_RingWaitCue(void) {
     if (g_AreaSceneMode == 1) {
         SELF(Actor)->header.step += 1;
     }
@@ -38,7 +40,7 @@ MATCH static void Area_RingRise(void) {
     Area_DrawRingCone(32 - SELF(Actor)->timer);
     SELF(Actor)->counter += 1;
     SELF(Actor)->counter &= 0x3F;
-    func_801F3850();
+    Area_RingScrollTexture();
 }
 
 /* func_801F2DB0 */
@@ -50,7 +52,7 @@ MATCH static void Area_RingHold(void) {
     Area_DrawRingCone(0);
     SELF(Actor)->counter = SELF(Actor)->counter + 2;
     SELF(Actor)->counter = SELF(Actor)->counter & 0x3F;
-    func_801F3850();
+    Area_RingScrollTexture();
 }
 
 /* func_801F2E48 */
@@ -99,7 +101,7 @@ MATCH static void Area_RingFade(void) {
     Area_DrawRingCone(actor);
     SELF(Actor)->counter += 4;
     SELF(Actor)->counter &= 0x3F;
-    func_801F3850();
+    Area_RingScrollTexture();
 
     if (D_801F412C[8] == 0) {
         SELF(Actor)->timer = 96;
@@ -215,7 +217,8 @@ MATCH static void Area_DrawRingCone(s32 tint) {
     }
 }
 
-MATCH static void func_801F3850(void) {
+/* func_801F3850 */
+MATCH static void Area_RingScrollTexture(void) {
     RECT rect;
 
     setRECT(&rect, 424, 320 - (SELF(Actor)->counter >> 1), 16, 32);
@@ -225,7 +228,8 @@ MATCH static void func_801F3850(void) {
 
 /* Draws the band of light the step sweeps: four full-texture quads per column, two columns, under
  * a draw mode whose texture window grows with the sweep. */
-MATCH void func_801F38C0(void) {
+/* func_801F38C0 */
+MATCH void Area_DesertManmoDrawSweep(void) {
     RECT*     window;
     POLY_FT4* prim;
     s32       shade[2];
@@ -329,5 +333,5 @@ MATCH void Area_SetSceneMode1(void) {
 }
 
 /* D_801F4138 */
-Callback g_AreaStepHandlers[6] = {func_801F2C48, func_801F2CA4, Area_RingRise,
-                                  Area_RingHold, Area_RingFade, Area_RingClose};
+Callback g_AreaStepHandlers[6] = {Area_RingStart, Area_RingWaitCue, Area_RingRise,
+                                  Area_RingHold,  Area_RingFade,    Area_RingClose};

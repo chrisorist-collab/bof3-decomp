@@ -57,7 +57,8 @@ MATCH static void Area_MyriaRoomSpawnEffect9DVariant1(void) {
     }
 }
 
-MATCH static void func_801F3F4C(void) {
+/* func_801F3F4C */
+MATCH static void Area_MyriaRoomSetLinkedTint(void) {
     g_SpawnedActors[SELF(Actor)->param.actor_slot].header.mode = 3;
     g_SpawnedActors[SELF(Actor)->param.actor_slot].tint.rgb.r  = 0x70;
     g_SpawnedActors[SELF(Actor)->param.actor_slot].tint.rgb.g  = 0x30;
@@ -152,7 +153,7 @@ MATCH static void Area_MyriaRoomTurnRightStep(void) {
 
 static void Area_MyriaRoomSetPose(u8* pairs, s32 facing);
 static void Area_MyriaRoomFadeTintUp(void);
-static void func_801F4C68(void);
+static void Area_MyriaRoomFadeTintDown(void);
 
 /* func_801F48EC */
 MATCH static void Area_MyriaRoomTurnLeftStep(void) {
@@ -191,7 +192,7 @@ MATCH static void Area_MyriaRoomSetPose(u8* pairs, s32 facing) {
 
 /* func_801F4AB4 */
 MATCH static void Area_MyriaRoomUpdateFade(void) {
-    Callback table[2] = {Area_MyriaRoomFadeTintUp, func_801F4C68};
+    Callback table[2] = {Area_MyriaRoomFadeTintUp, Area_MyriaRoomFadeTintDown};
 
     table[SELF(Actor)->vars[1]]();
 }
@@ -215,7 +216,8 @@ MATCH static void Area_MyriaRoomFadeTintUp(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH static void func_801F4C68(void) {
+/* func_801F4C68 */
+MATCH static void Area_MyriaRoomFadeTintDown(void) {
     Actor* work;
     s8     shade;
 
@@ -240,7 +242,8 @@ MATCH static void Area_PaletteFreeOnAreaChange(void) {
     }
 }
 
-MATCH static void func_801F4D54(void) {
+/* func_801F4D54 */
+MATCH static void Area_MyriaRoomLoadStagePalette(void) {
     GFX_PaletteLoad((SELF(Actor)->vars[2] << 6) + GAME_PALETTE_STAGE, 1);
 }
 
@@ -270,7 +273,8 @@ MATCH static void Area_AnswerPickStep(void) {
 MATCH static void Area_DoNothing(void) {
 }
 
-MATCH s32 func_801F4FA4(void) {
+/* func_801F4FA4 */
+MATCH s32 Area_ReturnZero(void) {
     return 0;
 }
 
@@ -764,7 +768,7 @@ Callback g_AreaAreaScripts[21] = {Area_StartPaletteAnimation,
                                   Area_MyriaRoomWaitWhileAreaChange,
                                   Area_MyriaRoomSpawnEffect9DVariant0,
                                   Area_MyriaRoomSpawnEffect9DVariant1,
-                                  func_801F3F4C,
+                                  Area_MyriaRoomSetLinkedTint,
                                   Area_MyriaRoomSinkAndBrighten,
                                   Area_ActorBeginScript,
                                   Area_ActorBeginScriptAtStart,
@@ -777,7 +781,7 @@ Callback g_AreaAreaScripts[21] = {Area_StartPaletteAnimation,
                                   Area_MyriaRoomFaceAwayFromLeader,
                                   Area_MyriaRoomUpdateFade,
                                   Area_PaletteFreeOnAreaChange,
-                                  func_801F4D54,
+                                  Area_MyriaRoomLoadStagePalette,
                                   Area_MyriaRoomSpawnLinkedActorA3,
                                   Area_WaitEMI};
 

@@ -37,7 +37,7 @@ AreaLoad g_AreaLoad = {
 WorldMapMessageRow D_801F4CF8[3] ALIGNED(4) = {{{150, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}},
                                                {{146, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}},
                                                {{147, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3}}};
-Callback D_801F4D58[15] ALIGNED(4)  = {(Callback)Area_WorldMapStartScene, (Callback)func_801F2FB0,
+Callback D_801F4D58[15] ALIGNED(4)  = {(Callback)Area_WorldMapStartScene, (Callback)Area_WorldMapSelectKeyScript,
                                        (Callback)Area_WidenActor,         (Callback)Area_RequestRestartOnEntryChange,
                                        (Callback)Area_ActorZoomOut,       (Callback)Area_ActorNextStep,
                                        (Callback)Area_UpdateHUD,          (Callback)Area_SlideScreenLeft,
@@ -68,4 +68,4 @@ FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] ALIGNED(4) = {
     {0x01, 0x00},
     {0x01, 0x01}
 };
-Callback D_801F4E28[2] ALIGNED(4) = {(Callback)func_801F44D0, (Callback)Area_StepStreamSetDrawMode};
+Callback D_801F4E28[2] ALIGNED(4) = {(Callback)Area_WorldMapStartCellActor, (Callback)Area_StepStreamSetDrawMode};

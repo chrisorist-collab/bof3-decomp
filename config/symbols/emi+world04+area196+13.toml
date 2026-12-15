@@ -1,11 +1,15 @@
 ["emi/world04/area196/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunStep = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_RingStart = { addr = 0x801F2C48, type = "func", source = "Initializes timer and counter for the Desert Manmo vortex cone, draws it, and scrolls its texture." }
+Area_RingWaitCue = { addr = 0x801F2CA4, type = "func", source = "Draws the vortex cone while waiting for g_AreaSceneMode == 1." }
 Area_RingRise = { addr = 0x801F2CF0, type = "func", source = "waits for scene mode 2 and raises the ring" }
 Area_RingHold = { addr = 0x801F2DB0, type = "func", source = "waits for scene mode 3 and holds the ring" }
 Area_RingFade = { addr = 0x801F2E48, type = "func", source = "fades the ring colours in a cascade" }
 Area_RingClose = { addr = 0x801F2FC4, type = "func", source = "shrinks the ring by 4 per frame and ends it" }
 Area_DrawRingCone = { addr = 0x801F3030, type = "func", source = "Draws sixteen rotated copies of a tapered ring of gouraud quads around the party leader, with two scaled sprites on each rim; the step routines of the effect call it with a tint." }
+Area_RingScrollTexture = { addr = 0x801F3850, type = "func", source = "Scrolls the 16x32 vortex texture strip in VRAM by counter >> 1." }
+Area_DesertManmoDrawSweep = { addr = 0x801F38C0, type = "func", source = "Draws two scrolling semi-transparent storm overlay passes across the viewport while g_AreaSceneMode is nonzero." }
 UI_MessageShowParty = { addr = 0x801F3F90, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameRequest to GAME_REQUEST_MESSAGE." }
 Area_ShowPartyMessage1 = { addr = 0x801F4054, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[1] lists." }
 Area_SetSceneMode1 = { addr = 0x801F4118, type = "func", source = "Sets g_AreaSceneMode to 1." }

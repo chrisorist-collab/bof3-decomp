@@ -13,7 +13,8 @@ MATCH static void Area_UpdateStep_801F3418(void) {
     SYS_DISPATCH_BYTE(D_801F3738, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F345C(void) {
+/* func_801F345C */
+MATCH void Area_SampleGateStart(void) {
     Actor* scratch;
     Actor* work;
     s32    index;
@@ -47,7 +48,8 @@ reset:
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_ActorAdvanceTimer.inc.c"
 
-MATCH void func_801F35B8(void) {
+/* func_801F35B8 */
+MATCH void Area_SampleGateClose(void) {
     u16 screen_y;
 
     screen_y              = SELF(Actor)->screen_y + 16;
@@ -64,6 +66,7 @@ MATCH void func_801F35B8(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/UI_MessageClearRequest.inc.c"
 
-MATCH void func_801F3674(void) {
+/* func_801F3674 */
+MATCH void Area_AnswerSampleConfirm(void) {
     AREA_ANSWER_INN_OR_PICK_PAIR(D_801F3940, D_801F3941);
 }

@@ -272,8 +272,8 @@ AreaDefRow g_AreaDefRows[3] = {
 u8       D_801F5B40[24] ALIGNED(4) = {0x00, 0x00, 0xF0, 0xFF, 0xA0, 0xFF, 0x00, 0x00, 0x40, 0x00, 0xA0, 0xFF,
                                       0xC0, 0xFF, 0xE0, 0xFF, 0xA0, 0xFF, 0x40, 0x00, 0xE0, 0xFF, 0xA0, 0xFF};
 Callback D_801F5B58[11] ALIGNED(4) = {(Callback)UI_MessageAnswerSelect,
-                                      (Callback)func_801F33F8,
-                                      (Callback)func_801F3448,
+                                      (Callback)Area_RelayPlatformConfirmEntry,
+                                      (Callback)Area_RelayPlatformSyncLeaderAngle,
                                       (Callback)Area_RelayPlatformMarkCell,
                                       (Callback)Area_RelayPlatformAttachAtLeader,
                                       (Callback)Area_RelayPlatformSetMemberBit,
@@ -281,7 +281,7 @@ Callback D_801F5B58[11] ALIGNED(4) = {(Callback)UI_MessageAnswerSelect,
                                       (Callback)Area_RelayPlatformPlaceMember,
                                       (Callback)Area_RelayPlatformAttachAhead,
                                       (Callback)Area_RelayPlatformSlideAhead,
-                                      (Callback)func_801F3D3C};
+                                      (Callback)Area_RelayPlatformSlideToTarget};
 /* D_801F5B84 */
 AreaLoad g_AreaLoad                = {
     D_801F48A8 + 0xE4,

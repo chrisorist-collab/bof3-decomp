@@ -58,7 +58,8 @@ extern Step2 g_PartyTrailOffset[PARTY_TRAIL_OFFSET_COUNT];
 
 /* The setup step the selector enters. */
 /* Area_LiftBeamDraw */
-void func_801F2CA0(void);
+/* func_801F2CA0 */
+void Area_LiftDoorStart(void);
 void Area_WorldMapAdvanceAreaWhenPartyNear(void);
 void Area_SlideScreenToEdge(void);
 void Area_ActorAdvanceOutsidePartyCell(void);

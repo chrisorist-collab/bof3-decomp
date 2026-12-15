@@ -13,9 +13,11 @@ MATCH void Area_Init(void) {
     SYS_ClearFlag(g_SaveData.scene_event_flags, 142U);
 }
 
-MATCH void func_801F2CA8(void){WORLD_MAP_SHOW_MESSAGE(D_801F4CF8, WORLD_MAP_MESSAGE_ROWS)}
+/* func_801F2CA8 */
+MATCH void Area_WorldMapShowMessage(void){WORLD_MAP_SHOW_MESSAGE(D_801F4CF8, WORLD_MAP_MESSAGE_ROWS)}
 
-MATCH void func_801F2DB0(void) {
+/* func_801F2DB0 */
+MATCH void Area_WorldMapUpdateCellType(void) {
     s32 x;
     s32 y;
     s32 scaled;

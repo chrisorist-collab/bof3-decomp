@@ -1,11 +1,11 @@
 #include "area166_13.h"
 
-Callback D_801F3718[5] = {func_801F2C48, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenOffBottom,
+Callback D_801F3718[5] = {Area_SampleDoorStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenOffBottom,
                           Area_ActorAdvanceWhenPartyAway, Area_SlideScreenUp};
 
 u8 D_801F372C[12] = {8, 14, 62, 2, 69, 2, 0, 0, 1, 255, 0, 0};
 
-Callback D_801F3738[4] = {func_801F345C, Area_ActorAdvanceTimer, func_801F35B8, Area_Update};
+Callback D_801F3738[4] = {Area_SampleGateStart, Area_ActorAdvanceTimer, Area_SampleGateClose, Area_Update};
 
 u8 D_801F3748[4][2] = {
     {8,  14 },
@@ -49,7 +49,7 @@ u8 g_AreaScript14_2[16] = {198, 128, 128, 128, 131, 161, 2, 140, 145, 159, 161, 
 
 u8* g_AreaScripts14[3] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2};
 
-Callback g_AreaSteps[2] = {UI_MessageClearRequest, func_801F3674};
+Callback g_AreaSteps[2] = {UI_MessageClearRequest, Area_AnswerSampleConfirm};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

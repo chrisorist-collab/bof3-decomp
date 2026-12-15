@@ -1,7 +1,10 @@
 ["emi/world03/area151/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 UI_MessageClearOnCancel = { addr = 0x801F2C04, type = "func", source = "Sets g_SceneEventStep to 2 when the menu selection is idle, and clears the message request." }
+Area_WorldMapShowSpot = { addr = 0x801F2C38, type = "func", source = "Displays the Kombinat world map spot message or builds the fishing spot target list for MSG_AREA151_TARGET_FISH_NOTICE." }
+Area_WorldMapUpdateCellType = { addr = 0x801F2E5C, type = "func", source = "Dispatches Kombinat world map cell marker handlers via AREA_STEP_WORLDMAP_CELL." }
 Area_WorldMapStartScene = { addr = 0x801F2FD0, type = "func", source = "Sets active_flags to 0x80, looks up scene record 0x1D1, sets byte 0x29 to 5, clears bytes 0x2A and 0x5D to 0x5F and sets header.mode (byte 0x01) to 1." }
+Area_WorldMapSelectKeyScript = { addr = 0x801F305C, type = "func", source = "Selects the Kombinat world map script from directional input via WORLD_MAP_SELECT_KEY_SCRIPT." }
 Area_WidenActor = { addr = 0x801F3194, type = "func", source = "same body as emi/world03/area115/13@0x801F3228 Area_WidenActor" }
 Area_RequestRestartOnEntryChange = { addr = 0x801F3210, type = "func", source = "same body as emi/world00/area033/13@0x801F31D4 Area_RequestRestartOnEntryChange" }
 Area_ActorZoomOut = { addr = 0x801F32D0, type = "func", source = "Centres the actor on the screen and shrinks the scale at +0x40 by 0x2000 each frame; when the timer at byte 0x09 reaches 0 it frees the actor if g_GameRequest is GAME_REQUEST_AREA_CHANGE, otherwise it clears byte 0x48 and sets header.mode (byte 0x01) to 1." }
@@ -28,6 +31,7 @@ Area_ActorSpawnFlock = { addr = 0x801F4128, type = "func", source = "Every 1024 
 Area_ActorStartFlying = { addr = 0x801F4264, type = "func", source = "Gives each flock member a velocity from its facing and backs it off along it so the flock enters from out of view, members 1 and 2 two cells to either side; selects the script for that facing. Step after Area_ActorSpawnFlock; Area_ActorFly follows." }
 Area_ActorFly = { addr = 0x801F4494, type = "func", source = "same body as emi/world00/area016/13@0x801F4528 Area_ActorFly" }
 Area_UpdateMode_801F4538 = { addr = 0x801F4538, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_WorldMapStartCellActor = { addr = 0x801F457C, type = "func", source = "Initializes a Kombinat world map cell actor via AREA_START_CELL_ACTOR." }
 Area_StepStreamSetDrawMode = { addr = 0x801F46AC, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_WorldMapUpdateClouds = { addr = 0x801F46D4, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
 g_AreaLoad = { addr = 0x801F52F4, type = "AreaLoad", size = 0x44, source = "Area program header." }

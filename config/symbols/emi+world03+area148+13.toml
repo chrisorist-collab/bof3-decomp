@@ -1,7 +1,8 @@
 ["emi/world03/area148/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
-jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x58, source = "The switch table of func_801F3C24: 22 jump targets of its jr dispatch." }
+jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x58, source = "The switch table of Area_LiftAreaEvent: 22 jump targets of its jr dispatch." }
 Area_RunStep = { addr = 0x801F2C5C, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_LiftDoorStart = { addr = 0x801F2CA0, type = "func", source = "Places the Caer Xhan lift door actor from D_801F4FD8 and runs AREA_ENTRY_CELL_AWAY_STEP." }
 Area_WorldMapAdvanceAreaWhenPartyNear = { addr = 0x801F2E64, type = "func", source = "Runs Area_WorldMapAdvanceWhenPartyNear, which adds 1 to header.step (byte 0x02) once the party is next to the work cell, then Area_Update(0)." }
 Area_SlideScreenToEdge = { addr = 0x801F2FA4, type = "func", source = "Adds 0x10 to the actor screen_y; at 0x80 or above adds 1 to header.step (byte 0x02); then runs Area_Update with -1 when the word at 0x32 is zero, else 0." }
 Area_ActorAdvanceOutsidePartyCell = { addr = 0x801F3020, type = "func", source = "Adds 1 to header.step (byte 0x02) when the party position (D_80145EC4, D_80145EC8) is more than two cells from the work cell along one axis, or from both of its halves along the other (axes by direction)." }
@@ -21,14 +22,17 @@ UI_MessageShowParty = { addr = 0x801F3A20, type = "func", source = "Looks throug
 Area_ShowPartyMessage1 = { addr = 0x801F3AE4, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[1] lists." }
 UI_MessageAnswerSelect = { addr = 0x801F3BA8, type = "func", source = "Sets g_UIMessageRequest to 6 when g_UIMessageChoice is nonzero, otherwise to 4." }
 Area_AnswerLiftNormalMode = { addr = 0x801F3BD0, type = "func", source = "area148 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_LiftAreaEvent = { addr = 0x801F3C24, type = "func", source = "Scene event 0x1F state machine handling Caer Xhan lift boarding, camera pan, and lighting toggle." }
 Area_TestEventTrigger = { addr = 0x801F4108, type = "func", source = "position test that starts a scene event" }
+Area_StartEvent1FStepA = { addr = 0x801F4168, type = "func", source = "Starts scene event 0x1F at step 0xA." }
 Area_StartSceneTrigger = { addr = 0x801F41A0, type = "func", source = "AREA_START_SCENE_TRIGGER macro" }
 Area_DoNothing = { addr = 0x801F4274, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_LiftBeamUpdate = { addr = 0x801F427C, type = "func", source = "area148 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_LiftBeamStart = { addr = 0x801F42C0, type = "func", source = "area148 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_LiftBeamSweep = { addr = 0x801F435C, type = "func", source = "area148 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_LiftBeamPause = { addr = 0x801F44B8, type = "func", source = "area148 routine; role read from the body, the PC port routine at the same address agrees" }
-Area_HeightSampleForward = { addr = 0x801F4544, type = "func", source = "Samples the terrain height 5 steps ahead of the task along its facing, stores that point in unk_18 and unk_1C and the height in gravity; called by func_801F42C0 when it starts its motion." }
+Area_HeightSampleForward = { addr = 0x801F4544, type = "func", source = "Samples the terrain height 5 steps ahead of the task along its facing, stores that point in unk_18 and unk_1C and the height in gravity; called by Area_LiftBeamStart when it starts its motion." }
+Area_LiftBeamSetVelocity = { addr = 0x801F45C8, type = "func", source = "Sets the lift beam's X and Y velocity from g_FacingOffsets[direction] << 1." }
 Area_LiftBeamTurnMembers = { addr = 0x801F4614, type = "func", source = "area148 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_LiftDrawBeam = { addr = 0x801F4798, type = "func", source = "area148 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_LiftDrawBeamBand = { addr = 0x801F4A50, type = "func", source = "area148 routine; role read from the body, the PC port routine at the same address agrees" }

@@ -23,6 +23,7 @@ Area_PaletteFreeOnChange = { addr = 0x801F3CE4, type = "func", source = "same bo
 Area_MyriaRoomWaitWhileAreaChange = { addr = 0x801F3D40, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_MyriaRoomSpawnEffect9DVariant0 = { addr = 0x801F3D78, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_MyriaRoomSpawnEffect9DVariant1 = { addr = 0x801F3E68, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_MyriaRoomSetLinkedTint = { addr = 0x801F3F4C, type = "func", source = "Switches the linked spawned actor to mode 3 and sets its tint RGB (0x70, 0x30)." }
 Area_MyriaRoomSinkAndBrighten = { addr = 0x801F3FFC, type = "func", source = "sinks the actor and brightens its tint" }
 Area_ActorBeginScript = { addr = 0x801F4100, type = "func", source = "Reads the script row of the loaded area at the script state row and cursor, begins the actor script of that step at the saved script_pc - 2, stores the row argument in byte 0x2A and advances the cursor by 2." }
 Area_ActorBeginScriptAtStart = { addr = 0x801F41A8, type = "func", source = "Starts the area script step at the cursor once the task script_pc is 2, otherwise moves the cursor back 2 to repeat the command." }
@@ -36,7 +37,10 @@ Area_MyriaRoomFaceAwayFromLeader = { addr = 0x801F49C8, type = "func", source = 
 Area_MyriaRoomSetPose = { addr = 0x801F4A5C, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_MyriaRoomUpdateFade = { addr = 0x801F4AB4, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_MyriaRoomFadeTintUp = { addr = 0x801F4B0C, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_MyriaRoomFadeTintDown = { addr = 0x801F4C68, type = "func", source = "Raises the actor while darkening its tint delta down to -0x80, then hides it." }
 Area_PaletteFreeOnAreaChange = { addr = 0x801F4D1C, type = "func", source = "Frees the palette slots of the task through GFX_PaletteFreeSlotOwner when g_GameRequest is GAME_REQUEST_AREA_CHANGE; no C caller, it is reached through the area174 tables." }
+Area_MyriaRoomLoadStagePalette = { addr = 0x801F4D54, type = "func", source = "Loads the stage palette selected by actor vars[2]." }
 Area_MyriaRoomSpawnLinkedActorA3 = { addr = 0x801F4D90, type = "func", source = "area174 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_AnswerPickStep = { addr = 0x801F4F6C, type = "func", source = "armed selection picks the scenario step" }
 Area_DoNothing = { addr = 0x801F4F9C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_ReturnZero = { addr = 0x801F4FA4, type = "func", source = "No-op area hook returning 0." }

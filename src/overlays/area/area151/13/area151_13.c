@@ -3,7 +3,8 @@
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
-MATCH void func_801F2C38(void) {
+/* func_801F2C38 */
+MATCH void Area_WorldMapShowSpot(void) {
     s8* state;
     u8* src;
     u8* dest;
@@ -74,6 +75,7 @@ MATCH void func_801F2C38(void) {
 
 #include "overlays/area/shared/Area_StepWorldMapCell.inc.c"
 
-MATCH void func_801F2E5C(void) {
+/* func_801F2E5C */
+MATCH void Area_WorldMapUpdateCellType(void) {
     AREA_STEP_WORLDMAP_CELL(D_801F542C);
 }

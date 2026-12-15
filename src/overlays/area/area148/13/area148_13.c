@@ -11,7 +11,8 @@ MATCH static void Area_RunStep(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/func_801F2C48.inc.c"
 
-MATCH void func_801F2CA0(void) {
+/* func_801F2CA0 */
+MATCH void Area_LiftDoorStart(void) {
     Actor* work;
     Actor* cell;
     Actor* actor;
