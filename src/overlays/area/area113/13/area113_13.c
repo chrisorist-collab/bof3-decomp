@@ -3,7 +3,8 @@
 
 /* area113's code in link order: one translation unit for the whole .text run. */
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_AnswerGiottoFishingRank(void) {
     u16 request;
 
     if (MENU_SELECTION_ARMED()) {
@@ -74,8 +75,11 @@ u8 g_AreaSetupChain0[12] = {
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
 Callback g_AreaSteps[5] = {
-    (Callback)func_801F2C04,   Area_AnswerMasterSubStep3,          Area_AnswerMasterSubStep5,
-    Area_AnswerMasterFarewell, Area_AnswerMasterFarewell_801F2D04,
+    (Callback)Area_AnswerGiottoFishingRank,
+    Area_AnswerMasterSubStep3,
+    Area_AnswerMasterSubStep5,
+    Area_AnswerMasterFarewell,
+    Area_AnswerMasterFarewell_801F2D04,
 };
 
 /* D_801F2DCC */

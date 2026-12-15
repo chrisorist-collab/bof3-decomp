@@ -32,6 +32,7 @@ void Area_InitFromLastArea(void);
 void Area_RhapalaClearCells(void);
 void Area_RhapalaGiveGuildBadge(void);
 void Area_SaveLeaderFacing(void);
-void func_801F3050(void);
+/* func_801F3050 */
+void Area_DockSpawnLeaderEffect(void);
 
 #endif

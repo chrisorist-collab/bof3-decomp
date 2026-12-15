@@ -12,6 +12,8 @@
 #define ACTOR_SCREEN_X_THRESHOLD 0x100
 
 /* The overlay's frame handler. */
+/* func_801F2C48 */
+void Area_SampleDoorStart(void);
 void Area_ActorAdvanceWhenPartyNear(void);
 void Area_SlideScreenX(void);
 void Area_ActorAdvanceWhenPartyAway(void);

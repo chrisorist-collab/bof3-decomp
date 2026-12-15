@@ -1,2 +1,3 @@
 ["emi/world04/area155/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_AnswerKombinatRobotGift = { addr = 0x801F2C04, type = "func", source = "Awards WEAPON_HOMING_BOMB on choice 2 in Kombinat and sets flag 1 on D_80144EF0." }

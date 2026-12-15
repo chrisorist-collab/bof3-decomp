@@ -1,7 +1,7 @@
 #include "area/map.h"
 #include "area158_13.h"
 
-Callback D_801F3420[5] = {func_801F2C48, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenOffBottom,
+Callback D_801F3420[5] = {Area_SampleDoorStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenOffBottom,
                           Area_ActorAdvanceWhenPartyAway, Area_SlideScreenUp};
 
 u8 D_801F3434[12] = {7, 14, 2, 16, 28, 2, 26, 10, 1, 255, 148, 8};

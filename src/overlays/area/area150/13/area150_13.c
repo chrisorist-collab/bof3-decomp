@@ -26,7 +26,8 @@ MATCH void Area_AnswerPickStep(void) {
     }
 }
 
-MATCH void func_801F2D0C(void) {
+/* func_801F2D0C */
+MATCH void Area_RunOasisDesertEvent(void) {
     switch (g_SaveData.scene_event.step) {
         case 10:
             MESSAGE_START_WAIT(MSG_AREA150_ASK_WAIT_FOR_NIGHT);

@@ -3,7 +3,8 @@
 
 /* area076's code in link order: one translation unit for the whole .text run. */
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_ClearMode5Event(void) {
     s8* state = &g_SaveData.scene_event.mode;
 
     if (*state == 5) {

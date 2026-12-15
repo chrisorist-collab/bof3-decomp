@@ -3,7 +3,8 @@
 
 /* area127's code in link order: one translation unit for the whole .text run. */
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_SteelGraveInteractMomo(void) {
     Actor* work;
 
     work = g_CurrentActor;
@@ -33,7 +34,7 @@ u8       g_AreaScript0[8]      = {0xF4, 0xFA, 0xC0, 0x00, 0xCA, 0x00, 0xFF, 0x00
 /* D_801F2D08 */
 u8*      g_AreaScripts[1]      = {g_AreaScript0};
 /* D_801F2D0C */
-Callback g_AreaAreaScripts[1]  = {func_801F2C04};
+Callback g_AreaAreaScripts[1]  = {Area_SteelGraveInteractMomo};
 /* g_AreaLoad */
 AreaLoad g_AreaLoad            = {g_AreaSetupStream,
                                   NULL,

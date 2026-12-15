@@ -42,3 +42,4 @@ Area_QueueSelectEffect = { addr = 0x801F3328, type = "func", source = "queues th
 Area_PinActorToScrollX = { addr = 0x801F3348, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_FairyVillageCheckEventCell = { addr = 0x801F3378, type = "func", source = "Same body as the copies of Area_FairyVillageCheckEventCell in 10 images: True at cell (0x3F,0xE) facing up and starts the scene event." }
 Area_FairyVillageDolphinReturnFromCell = { addr = 0x801F33E4, type = "func", source = "Same body as the copies of Area_FairyVillageDolphinReturnFromCell in 10 images: At the exit cell with the flag set, returns to the saved return point." }
+Area_FairyVillageDrawFountain = { addr = 0x801F3474, type = "func", source = "Draws 32x8 additive blue TILE_1 water fountain particles arcing from the fairy village fountain." }

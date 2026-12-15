@@ -204,7 +204,7 @@ u8 g_AreaCameraScript2[12] = {161, 1, 13, 25, 0, 61, 0, 131, 162, 239, 0, 0};
 
 u8* g_AreaCameraScripts[3] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2};
 
-Callback g_AreaSteps[12] = {Area_AnswerSetScenarioStep,   Area_AnswerRunStep0,          func_801F2D54,
+Callback g_AreaSteps[12] = {Area_AnswerSetScenarioStep,   Area_AnswerRunStep0,          Area_AnswerBeydTrainingStart,
                             Area_AnswerRunByFlag27,       Area_BeydSpawnType4AtMember0, Area_BeydSpawnType3AtMember0,
                             Area_BeydSpawnType3AtMember1, Area_BeydSpawnType3AtMember2, Area_BeydSpawnType1AtMember0,
                             Area_BeydSpawnType1AtMember1, Area_BeydSpawnType1AtMember2, Area_BeydPlayBGM3D};

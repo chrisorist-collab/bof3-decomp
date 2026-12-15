@@ -10,7 +10,8 @@
 
 #include "overlays/area/shared/Area_FairyVillageCells.inc.c"
 
-MATCH void func_801F3474(void) {
+/* func_801F3474 */
+MATCH void Area_FairyVillageDrawFountain(void) {
     TILE_1* tile;
     s32     i;
     s32     j;

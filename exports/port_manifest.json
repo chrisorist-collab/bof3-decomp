@@ -26468,7 +26468,7 @@
         [2149526928,120,"Area_ClearCellCodes"],
         [2149527048,120,"Area_SetCellCodes"],
         [2149527168,180,"Area_TestStepTrigger"],
-        [2149527348,156,"func_801F2F34"],
+        [2149527348,156,"Area_StartDurandalMasterEvent"],
         [2149527504,68,"Area_RunMode"],
         [2149527572,76,"Area_ActorSnapToGround"],
         [2149527648,72,"Area_DrawLinkedLightPillar"],
@@ -26557,7 +26557,7 @@
       "disc_id":"BIN/WORLD01/AREA062.EMI#13",
       "funcs":[
         [2149526532,120,"Area_StartPecoEvent"],
-        [2149526652,372,"func_801F2C7C"]
+        [2149526652,372,"Area_RunFlowerJewelEvent"]
       ],
       "id":"emi/world01/area062/13",
       "imports":[],
@@ -26945,7 +26945,7 @@
       "disc_id":"BIN/WORLD01/AREA071.EMI#13",
       "funcs":[
         [2149526532,240,"Area_SpawnLinkedEffect"],
-        [2149526772,136,"func_801F2CF4"]
+        [2149526772,136,"Area_BoumoreSpawnEffect25"]
       ],
       "id":"emi/world01/area071/13",
       "imports":[],
@@ -27137,7 +27137,7 @@
       ],
       "disc_id":"BIN/WORLD02/AREA076.EMI#13",
       "funcs":[
-        [2149526532,52,"func_801F2C04"]
+        [2149526532,52,"Area_ClearMode5Event"]
       ],
       "id":"emi/world02/area076/13",
       "imports":[],
@@ -27514,7 +27514,7 @@
       ],
       "disc_id":"BIN/WORLD02/AREA084.EMI#13",
       "funcs":[
-        [2149526532,112,"func_801F2C04"]
+        [2149526532,112,"Area_AngelTowerInteractMomo"]
       ],
       "id":"emi/world02/area084/13",
       "imports":[],
@@ -27893,7 +27893,7 @@
       "funcs":[
         [2149526556,188,"Area_AnswerSetScenarioStep"],
         [2149526744,124,"Area_AnswerRunStep0"],
-        [2149526868,128,"func_801F2D54"],
+        [2149526868,128,"Area_AnswerBeydTrainingStart"],
         [2149526996,200,"Area_AnswerRunByFlag27"],
         [2149527196,432,"Area_BeydSpawnType4AtMember0"],
         [2149527628,432,"Area_BeydSpawnType3AtMember0"],
@@ -27967,7 +27967,7 @@
         [2149527248,128,"Area_ClaimPartySlot0Type2"],
         [2149527376,128,"Area_ClaimPartySlot1Type3"],
         [2149527504,128,"Area_ClaimPartySlot2Type3"],
-        [2149527632,128,"func_801F3050"],
+        [2149527632,128,"Area_DockSpawnLeaderEffect"],
         [2149527760,72,"Area_RhapalaClearCells"],
         [2149527832,128,"Area_ClaimSlotType1AtMember1"],
         [2149527960,128,"Area_ClaimSlotType1AtMember2"],
@@ -28215,7 +28215,7 @@
       ],
       "disc_id":"BIN/WORLD02/AREA099.EMI#13",
       "funcs":[
-        [2149526536,28,"func_801F2C08"],
+        [2149526536,28,"Area_RefreshCameraOffsetZ"],
         [2149526564,28,"Area_ResetCameraOffsetZ"],
         [2149526592,296,"Area_StartTurnScript"],
         [2149526888,68,"Area_RiseUpdate"],
@@ -28663,7 +28663,7 @@
         [2149526600,44,"Area_WaitForBattle"],
         [2149526644,124,"Area_CheckBattleCount"],
         [2149526768,92,"Area_WaitInputToggleTide"],
-        [2149526860,176,"func_801F2D4C"],
+        [2149526860,176,"Area_TidalQuakeStep"],
         [2149527036,72,"Area_EndMessage"]
       ],
       "id":"emi/world02/area107/13",
@@ -28945,7 +28945,7 @@
       ],
       "disc_id":"BIN/WORLD02/AREA113.EMI#13",
       "funcs":[
-        [2149526532,92,"func_801F2C04"],
+        [2149526532,92,"Area_AnswerGiottoFishingRank"],
         [2149526624,48,"Area_AnswerMasterSubStep3"],
         [2149526672,48,"Area_AnswerMasterSubStep5"],
         [2149526720,68,"Area_AnswerMasterFarewell"],
@@ -29084,7 +29084,7 @@
       ],
       "disc_id":"BIN/WORLD03/AREA116.EMI#13",
       "funcs":[
-        [2149526532,104,"func_801F2C04"],
+        [2149526532,104,"Area_AnswerEmitaiFee"],
         [2149526636,48,"Area_AnswerMasterSubStep3"],
         [2149526684,48,"Area_AnswerMasterSubStep5"],
         [2149526732,68,"Area_AnswerDeclineLater"],
@@ -29548,7 +29548,7 @@
         [2149526892,164,"Area_DesertBattlefieldQuadSpritesBurst"],
         [2149527056,72,"Area_DesertBattlefieldQuadSpritesDrain"],
         [2149527128,36,"Area_DesertBattlefieldQuadSpritesResetScreen"],
-        [2149527164,276,"func_801F2E7C"],
+        [2149527164,276,"Area_DesertBattlefieldQuadSpritesSpawnLoop"],
         [2149527440,52,"Area_DesertBattlefieldQuadSpritesEnd"],
         [2149527492,492,"Area_DesertBattlefieldQuadSpriteDraw"],
         [2149527984,184,"Area_DesertBattlefieldQuadSpriteSpawn"],
@@ -29622,7 +29622,7 @@
       ],
       "disc_id":"BIN/WORLD03/AREA127.EMI#13",
       "funcs":[
-        [2149526532,112,"func_801F2C04"]
+        [2149526532,112,"Area_SteelGraveInteractMomo"]
       ],
       "id":"emi/world03/area127/13",
       "imports":[],
@@ -30701,7 +30701,7 @@
       "disc_id":"BIN/WORLD03/AREA147.EMI#13",
       "funcs":[
         [2149526532,68,"Area_RunStep"],
-        [2149526600,428,"func_801F2C48"],
+        [2149526600,428,"Area_HoneyRoomDoorStart"],
         [2149527028,320,"Area_WorldMapAdvanceAreaWhenPartyNear"],
         [2149527348,124,"Area_SlideScreenToEdge"],
         [2149527472,252,"Area_ActorAdvanceOutsidePartyCell"],
@@ -30869,7 +30869,7 @@
         [2149526584,120,"Area_RefillWaterJugs"],
         [2149526704,44,"UI_MessageAnswerSetFromAnswerMessages"],
         [2149526748,48,"Area_AnswerPickStep"],
-        [2149526796,588,"func_801F2D0C"],
+        [2149526796,588,"Area_RunOasisDesertEvent"],
         [2149527384,104,"Area_TestEventTrigger"]
       ],
       "id":"emi/world03/area150/13",
@@ -31106,7 +31106,7 @@
       ],
       "disc_id":"BIN/WORLD04/AREA155.EMI#13",
       "funcs":[
-        [2149526532,188,"func_801F2C04"]
+        [2149526532,188,"Area_AnswerKombinatRobotGift"]
       ],
       "id":"emi/world04/area155/13",
       "imports":[],
@@ -31197,7 +31197,7 @@
       "disc_id":"BIN/WORLD04/AREA158.EMI#13",
       "funcs":[
         [2149526532,68,"Area_RunStep"],
-        [2149526600,368,"func_801F2C48"],
+        [2149526600,368,"Area_SampleDoorStart"],
         [2149526968,320,"Area_ActorAdvanceWhenPartyNear"],
         [2149527288,92,"Area_SlideScreenOffBottom"],
         [2149527380,272,"Area_ActorAdvanceWhenPartyAway"],
@@ -31262,7 +31262,7 @@
       "disc_id":"BIN/WORLD04/AREA160.EMI#13",
       "funcs":[
         [2149526532,68,"Area_UpdateEvent"],
-        [2149526600,368,"func_801F2C48"],
+        [2149526600,368,"Area_SampleDoorStart"],
         [2149526968,320,"Area_ActorAdvanceWhenPartyNear"],
         [2149527288,92,"Area_SlideScreenX"],
         [2149527380,272,"Area_ActorAdvanceWhenPartyAway"],
@@ -31299,7 +31299,7 @@
       "disc_id":"BIN/WORLD04/AREA161.EMI#13",
       "funcs":[
         [2149526532,68,"Area_RunStep"],
-        [2149526600,368,"func_801F2C48"],
+        [2149526600,368,"Area_SampleDoorStart"],
         [2149526968,320,"Area_ActorAdvanceWhenPartyNear"],
         [2149527288,92,"Area_SlideScreenOffBottom"],
         [2149527380,272,"Area_ActorAdvanceWhenPartyAway"],
@@ -31334,7 +31334,7 @@
       "disc_id":"BIN/WORLD04/AREA162.EMI#13",
       "funcs":[
         [2149526532,68,"Area_UpdateEvent"],
-        [2149526600,368,"func_801F2C48"],
+        [2149526600,368,"Area_SampleDoorStart"],
         [2149526968,320,"Area_ActorAdvanceWhenPartyNear"],
         [2149527288,92,"Area_SlideScreenOffBottom"],
         [2149527380,272,"Area_ActorAdvanceWhenPartyAway"],
@@ -31371,7 +31371,7 @@
       "disc_id":"BIN/WORLD04/AREA163.EMI#13",
       "funcs":[
         [2149526532,68,"Area_UpdateEvent"],
-        [2149526600,368,"func_801F2C48"],
+        [2149526600,368,"Area_SampleDoorStart"],
         [2149526968,320,"Area_ActorAdvanceWhenPartyNear"],
         [2149527288,92,"Area_SlideScreenX"],
         [2149527380,272,"Area_ActorAdvanceWhenPartyAway"],
@@ -31408,7 +31408,7 @@
       "disc_id":"BIN/WORLD04/AREA164.EMI#13",
       "funcs":[
         [2149526532,68,"Area_UpdateEvent"],
-        [2149526600,368,"func_801F2C48"],
+        [2149526600,368,"Area_SampleDoorStart"],
         [2149526968,320,"Area_ActorAdvanceWhenPartyNear"],
         [2149527288,92,"Area_SlideScreenX"],
         [2149527380,272,"Area_ActorAdvanceWhenPartyAway"],
@@ -32772,7 +32772,7 @@
         [2149528392,48,"Area_PinActorToScrollX"],
         [2149528440,108,"Area_FairyVillageCheckEventCell"],
         [2149528548,144,"Area_FairyVillageDolphinReturnFromCell"],
-        [2149528692,672,"func_801F3474"]
+        [2149528692,672,"Area_FairyVillageDrawFountain"]
       ],
       "id":"emi/world04/area185/13",
       "imports":[],
@@ -32827,7 +32827,7 @@
         [2149526620,52,"UI_MessageClearOnCancel"],
         [2149526672,20,"Area_AdultCampStartEvent1D"],
         [2149526692,56,"Scene_ClearEventState"],
-        [2149526748,260,"func_801F2CDC"]
+        [2149526748,260,"Area_RunAdultCampLeaveEvent"]
       ],
       "id":"emi/world04/area187/13",
       "imports":[],

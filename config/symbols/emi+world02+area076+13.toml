@@ -1,5 +1,6 @@
 ["emi/world02/area076/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_ClearMode5Event = { addr = 0x801F2C04, type = "func", source = "Clears scene_event mode 5, step, and D_801448E9 on Lighthouse Outside entry." }
 g_AreaExits = { addr = 0x801F2C38, type = "u8", size = 0x24, source = "Exit records of the area program, 12 bytes each, read by Area_RequestLinkAtCell through AreaLoad.exits." }
 g_AreaSetupStream = { addr = 0x801F2C5C, type = "u8", size = 0x50, source = "Setup stream of the area program, run by Area_RunSetupStream when the area loads." }
 g_AreaScripts = { addr = 0x801F2CAC, size = 0x4, source = "Table of the area actor scripts, indexed by ScriptState.script_index." }

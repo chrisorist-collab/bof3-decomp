@@ -8,7 +8,8 @@
 
 #include "overlays/area/shared/func_801F2C48.inc.c"
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_HoneyRoomDoorStart(void) {
     Actor* work;
     Actor* cell;
     Actor* actor;
@@ -36,5 +37,5 @@ MATCH void func_801F2C48(void) {
 #include "overlays/area/shared/Area_ScreenSlide.inc.c"
 
 /* D_801F358C */
-Callback g_AreaStepHandlers[5] = {func_801F2C48, Area_WorldMapAdvanceAreaWhenPartyNear, Area_SlideScreenToEdge,
-                                  Area_ActorAdvanceOutsidePartyCell, Area_AdvanceCountdown};
+Callback g_AreaStepHandlers[5] = {Area_HoneyRoomDoorStart, Area_WorldMapAdvanceAreaWhenPartyNear,
+                                  Area_SlideScreenToEdge, Area_ActorAdvanceOutsidePartyCell, Area_AdvanceCountdown};

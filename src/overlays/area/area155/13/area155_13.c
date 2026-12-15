@@ -4,7 +4,8 @@
 
 /* area155's code in link order: one translation unit for the whole .text run. */
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_AnswerKombinatRobotGift(void) {
     u8* record;
     u8  i;
 
@@ -67,7 +68,7 @@ u8 g_AreaSetupChain0[16] = {249, 13, 241, 2, 1, 208, 0, 0, 8, 253, 208, 0, 0, 9,
 
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
-Callback g_AreaSteps[1] = {func_801F2C04};
+Callback g_AreaSteps[1] = {Area_AnswerKombinatRobotGift};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

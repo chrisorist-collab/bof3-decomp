@@ -37,7 +37,8 @@ MATCH static void Area_WaitInputToggleTide(void) {
     }
 }
 
-MATCH static void func_801F2D4C(void) {
+/* func_801F2D4C */
+MATCH static void Area_TidalQuakeStep(void) {
     Actor* work;
     s32    timer;
     s8     step;
@@ -65,8 +66,8 @@ MATCH static void Area_EndMessage(void) {
 }
 
 /* D_801F2E44 */
-Callback g_AreaModeHandlers[5] = {Area_WaitForBattle, Area_CheckBattleCount, Area_WaitInputToggleTide, func_801F2D4C,
-                                  Area_EndMessage};
+Callback g_AreaModeHandlers[5] = {Area_WaitForBattle, Area_CheckBattleCount, Area_WaitInputToggleTide,
+                                  Area_TidalQuakeStep, Area_EndMessage};
 
 u8       D_801F2E58[4]   = {0x00, 0x01, 0x00, 0xFF};
 /* D_801F2E5C */

@@ -16,7 +16,8 @@ MATCH static void Area_SpawnLinkedEffect(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
 }
 
-MATCH static void func_801F2CF4(void) {
+/* func_801F2CF4 */
+MATCH static void Area_BoumoreSpawnEffect25(void) {
     u8 index;
 
     index                       = Actor_FindFreeSpawned();
@@ -89,7 +90,7 @@ u8 g_AreaCameraScript0[52] = {161, 2,   232, 3,  242, 5,   22, 162, 161, 4,   13
 
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
-Callback g_AreaAreaScripts[2] = {Area_SpawnLinkedEffect, func_801F2CF4};
+Callback g_AreaAreaScripts[2] = {Area_SpawnLinkedEffect, Area_BoumoreSpawnEffect25};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

@@ -5,6 +5,7 @@
 
 #include "overlays/area/shared/func_801F2C48.inc.c"
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_SampleDoorStart(void) {
     AREA_START_WORK_AT_ENTRY_CELL_BODY(D_801F342C, -256);
 }

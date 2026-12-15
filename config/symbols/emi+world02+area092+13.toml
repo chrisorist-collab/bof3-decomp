@@ -3,6 +3,7 @@ g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EM
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x18, source = "The switch table of func_801F2C1C: 6 jump targets of its jr dispatch." }
 Area_AnswerSetScenarioStep = { addr = 0x801F2C1C, type = "func", source = "answer handler 0 by the choice step" }
 Area_AnswerRunStep0 = { addr = 0x801F2CD8, type = "func", source = "answer handler 1 that sets script flags on answer 0" }
+Area_AnswerBeydTrainingStart = { addr = 0x801F2D54, type = "func", source = "Selects Beyd training message from D_801F41C0 and starts scenario step 8 sub_step 0x28 on choice 0." }
 Area_AnswerRunByFlag27 = { addr = 0x801F2DD4, type = "func", source = "answer handler 3 that branches on story flag 0x1B" }
 Area_BeydSpawnType4AtMember0 = { addr = 0x801F2E9C, type = "func", source = "area092 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BeydSpawnType3AtMember0 = { addr = 0x801F304C, type = "func", source = "area092 routine; role read from the body, the PC port routine at the same address agrees" }

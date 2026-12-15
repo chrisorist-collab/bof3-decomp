@@ -14,7 +14,8 @@ MATCH static void Area_AdultCampStartEvent1D(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Scene_ClearEventState.inc.c"
 
-MATCH void func_801F2CDC(void) {
+/* func_801F2CDC */
+MATCH void Area_RunAdultCampLeaveEvent(void) {
     s8* state;
 
     state = &g_SaveData.scene_event.step;

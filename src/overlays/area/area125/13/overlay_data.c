@@ -12,7 +12,7 @@ Callback D_801F36CC[9] ALIGNED(4) = {
     (Callback)Area_DesertBattlefieldQuadSpritesInit,        (Callback)Area_DesertBattlefieldQuadSpritesLaunch,
     (Callback)Area_DesertBattlefieldQuadSpritesWait,        (Callback)Area_DesertBattlefieldQuadSpritesBurstStart,
     (Callback)Area_DesertBattlefieldQuadSpritesBurst,       (Callback)Area_DesertBattlefieldQuadSpritesDrain,
-    (Callback)Area_DesertBattlefieldQuadSpritesResetScreen, (Callback)func_801F2E7C,
+    (Callback)Area_DesertBattlefieldQuadSpritesResetScreen, (Callback)Area_DesertBattlefieldQuadSpritesSpawnLoop,
     (Callback)Area_DesertBattlefieldQuadSpritesEnd};
 u8 D_801F36F0[228] ALIGNED(4) = {
     0x02, 0x04, 0x04, 0x02, 0x01, 0x00, 0x00, 0x00, 0x1E, 0x1E, 0x0F, 0x1E, 0x0F, 0x00, 0x00, 0x00, 0x90, 0x00, 0x4F,

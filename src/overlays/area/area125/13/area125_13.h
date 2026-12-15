@@ -27,7 +27,8 @@ void Area_DesertBattlefieldQuadSpritesBurstStart(void);
 void Area_DesertBattlefieldQuadSpritesBurst(void);
 void Area_DesertBattlefieldQuadSpritesDrain(void);
 void Area_DesertBattlefieldQuadSpritesResetScreen(void);
-void func_801F2E7C(void);
+/* func_801F2E7C */
+void Area_DesertBattlefieldQuadSpritesSpawnLoop(void);
 void Area_DesertBattlefieldQuadSpritesEnd(void);
 void Area_BattlefieldSpawnWeightedActor(void);
 

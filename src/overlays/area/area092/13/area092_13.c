@@ -49,7 +49,8 @@ MATCH void Area_AnswerRunStep0(void) {
     }
 }
 
-MATCH void func_801F2D54(void) {
+/* func_801F2D54 */
+MATCH void Area_AnswerBeydTrainingStart(void) {
     s8 choice;
 
     choice                   = g_UIMessageChoice;

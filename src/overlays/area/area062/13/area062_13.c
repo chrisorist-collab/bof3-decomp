@@ -17,7 +17,8 @@ MATCH static void Area_StartPecoEvent(void) {
     }
 }
 
-MATCH void func_801F2C7C(void) {
+/* func_801F2C7C */
+MATCH void Area_RunFlowerJewelEvent(void) {
     s8* state;
     u8* record;
     u8  i;

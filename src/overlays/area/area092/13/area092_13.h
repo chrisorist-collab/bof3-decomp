@@ -26,6 +26,7 @@ void Area_BeydSpawnType3AtMember0(void);
 void Area_BeydSpawnType3AtMember1(void);
 void Area_BeydSpawnType3AtMember2(void);
 void Area_BeydSpawnType4AtMember0(void);
-void func_801F2D54(void);
+/* func_801F2D54 */
+void Area_AnswerBeydTrainingStart(void);
 
 #endif

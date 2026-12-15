@@ -4,3 +4,4 @@ Area_SetChoiceScriptArgs = { addr = 0x801F2C04, type = "func", source = "Clears 
 UI_MessageClearOnCancel = { addr = 0x801F2C5C, type = "func", source = "Sets g_SceneEventStep to 2 when the menu selection is idle, and clears the message request." }
 Area_AdultCampStartEvent1D = { addr = 0x801F2C90, type = "func", source = "area187 routine; role read from the body, the PC port routine at the same address agrees" }
 Scene_ClearEventState = { addr = 0x801F2CA4, type = "func", source = "Ends the scene event: clears the script-active flag, sets g_SceneEventMode to SCENE_EVENT_NONE and zeroes g_SceneEventStep and g_SceneEventSelection." }
+Area_RunAdultCampLeaveEvent = { addr = 0x801F2CDC, type = "func", source = "Prompts MSG_AREA187_ASK_READY_TO_GO, clears return_point and flag 119, and warps back." }

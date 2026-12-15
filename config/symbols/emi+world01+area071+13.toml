@@ -1,3 +1,4 @@
 ["emi/world01/area071/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_SpawnLinkedEffect = { addr = 0x801F2C04, type = "func", source = "Spawns effect actor type 0x3C linked to the current actor and plays area SE 7; the port's area 71 spawns effect 3C." }
+Area_BoumoreSpawnEffect25 = { addr = 0x801F2CF4, type = "func", source = "Claims a free spawned actor slot of type 0x25 on Mount Boumore." }

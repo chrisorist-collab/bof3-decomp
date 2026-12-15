@@ -17,7 +17,7 @@ void Area_Update(s32 arg);
 extern u8 D_801F35A0[];
 extern u8 D_801F35B0[];
 
-/* The payload func_801F2C48 steps by: x and y cell bytes, the z and screen-x
+/* The payload Area_HoneyRoomDoorStart steps by: x and y cell bytes, the z and screen-x
  * words, and the unk_32 byte indexed by the x cell alone. */
 extern u8 D_801F35C0[];
 extern u8 D_801F35D0[];

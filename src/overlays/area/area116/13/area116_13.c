@@ -3,7 +3,8 @@
 
 /* area116's code in link order: one translation unit for the whole .text run. */
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_AnswerEmitaiFee(void) {
     s32  message;
     u32* zenny;
 
@@ -125,8 +126,8 @@ u8 g_AreaSetupChain0[12] = {208, 0, 255, 255, 208, 8, 128, 26, 255, 0, 0, 0};
 
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
-Callback g_AreaSteps[5] = {func_801F2C04, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5, Area_AnswerDeclineLater,
-                           Area_AnswerDeclineLater_801F2D10};
+Callback g_AreaSteps[5] = {Area_AnswerEmitaiFee, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
+                           Area_AnswerDeclineLater, Area_AnswerDeclineLater_801F2D10};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

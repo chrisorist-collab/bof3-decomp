@@ -3,7 +3,8 @@
 
 /* area084's code in link order: one translation unit for the whole .text run. */
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_AngelTowerInteractMomo(void) {
     Actor* work;
 
     work = g_CurrentActor;
@@ -117,7 +118,7 @@ AreaDefRow g_AreaDefRows[1] = {
     {{24, 0, 1, 128}, g_AreaDefTarget0}
 };
 
-Callback g_AreaAreaScripts[1] = {func_801F2C04};
+Callback g_AreaAreaScripts[1] = {Area_AngelTowerInteractMomo};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

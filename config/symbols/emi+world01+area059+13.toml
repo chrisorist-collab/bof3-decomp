@@ -12,6 +12,7 @@ Area_ActorRunAreaStep = { addr = 0x801F2D5C, type = "func", source = "Clears the
 Area_ClearCellCodes = { addr = 0x801F2D90, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_SetCellCodes = { addr = 0x801F2E08, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_TestStepTrigger = { addr = 0x801F2E80, type = "func", source = "Returns 1 and runs script entry 0 when the party leader steps into the trigger band: x tile 70 to 72, y tile from AREA_STEP_TRIGGER_ROW for 3 rows, facing up-left or direction 6 or 7, with scene flag 0x33 set and g_GameCellType equal to 2; clears g_ScriptVars[0] first." }
+Area_StartDurandalMasterEvent = { addr = 0x801F2F34, type = "func", source = "Starts Durandal master scene event mode 4 selection 5 and resets the script actor." }
 Area_RunMode = { addr = 0x801F2FD0, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ActorSnapToGround = { addr = 0x801F3014, type = "func", source = "Stores the ground height Area_HeightSample returns at the actor position, shifted left 16, at byte 0x3C and adds 1 to header.mode (byte 0x01)." }
 Area_DrawLinkedLightPillar = { addr = 0x801F3060, type = "func", source = "Draws a light pillar at the position of the actor the scratchpad link cell (byte 0x44) points to." }

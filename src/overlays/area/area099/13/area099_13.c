@@ -1,7 +1,8 @@
 /* area099: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area099_13.h"
 
-MATCH static void func_801F2C08(void) {
+/* func_801F2C08 */
+MATCH static void Area_RefreshCameraOffsetZ(void) {
     u16 value;
 
     g_AreaCameraOffsetZ      = value;

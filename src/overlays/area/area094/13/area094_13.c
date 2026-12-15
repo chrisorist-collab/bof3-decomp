@@ -115,7 +115,8 @@ MATCH void Area_ClaimPartySlot2Type3(void) {
     Area_ClaimPartyActor(2, D_801F3504, 3);
 }
 
-MATCH void func_801F3050(void) {
+/* func_801F3050 */
+MATCH void Area_DockSpawnLeaderEffect(void) {
     u8  index;
     s16 y;
     s16 x;

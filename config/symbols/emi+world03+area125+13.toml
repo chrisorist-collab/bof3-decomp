@@ -8,6 +8,7 @@ Area_DesertBattlefieldQuadSpritesBurstStart = { addr = 0x801F2D3C, type = "func"
 Area_DesertBattlefieldQuadSpritesBurst = { addr = 0x801F2D6C, type = "func", source = "Every 15 ticks spawns 2 random quad sprites while the timer counts down in area125." }
 Area_DesertBattlefieldQuadSpritesDrain = { addr = 0x801F2E10, type = "func", source = "Steps the mode once no quad sprite is active in area125." }
 Area_DesertBattlefieldQuadSpritesResetScreen = { addr = 0x801F2E58, type = "func", source = "Clears the screen position of the task and steps the mode in area125." }
+Area_DesertBattlefieldQuadSpritesSpawnLoop = { addr = 0x801F2E7C, type = "func", source = "Spawns random desert battlefield quad sprites over 420 frames and runs the sprite update." }
 Area_DesertBattlefieldQuadSpritesEnd = { addr = 0x801F2F90, type = "func", source = "Clears the task once no quad sprite is active in area125." }
 Area_DesertBattlefieldQuadSpriteDraw = { addr = 0x801F2FC4, type = "func", source = "Draws one quad sprite as a textured quad in area125." }
 Area_DesertBattlefieldQuadSpriteSpawn = { addr = 0x801F31B0, type = "func", source = "Takes a free work row and fills it as the quad sprite of a slot in area125." }

@@ -1,6 +1,7 @@
 ["emi/world03/area147/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunStep = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_HoneyRoomDoorStart = { addr = 0x801F2C48, type = "func", source = "Places the Caer Xhan Honey Room sliding door actor from D_801F35C0 and advances step." }
 Area_WorldMapAdvanceAreaWhenPartyNear = { addr = 0x801F2DF4, type = "func", source = "Runs Area_WorldMapAdvanceWhenPartyNear, which adds 1 to header.step (byte 0x02) once the party is next to the work cell, then Area_Update(0)." }
 Area_SlideScreenToEdge = { addr = 0x801F2F34, type = "func", source = "Adds 0x10 to the actor screen_y; at 0x80 or above adds 1 to header.step (byte 0x02); then runs Area_Update with -1 when the word at 0x32 is zero, else 0." }
 Area_ActorAdvanceOutsidePartyCell = { addr = 0x801F2FB0, type = "func", source = "Adds 1 to header.step (byte 0x02) when the party position (D_80145EC4, D_80145EC8) is more than two cells from the work cell along one axis, or from both of its halves along the other (axes by direction)." }

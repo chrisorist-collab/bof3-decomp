@@ -1,9 +1,10 @@
 ["emi/world03/area150/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
-jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x34, source = "The switch table of func_801F2D0C: 13 jump targets of its jr dispatch." }
+jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x34, source = "The switch table of Area_RunOasisDesertEvent: 13 jump targets of its jr dispatch." }
 Area_RefillWaterJugs = { addr = 0x801F2C38, type = "func", source = "Choice zero refills water jugs and plays the item sound on success." }
 UI_MessageAnswerSetFromAnswerMessages = { addr = 0x801F2CB0, type = "func", source = "Stores the message id the answer table g_AreaAnswerMessages holds for the menu choice g_UIMessageChoice in g_UIMessageRequest." }
 Area_AnswerPickStep = { addr = 0x801F2CDC, type = "func", source = "armed selection picks the scene event step" }
+Area_RunOasisDesertEvent = { addr = 0x801F2D0C, type = "func", source = "Oasis event handling wait-for-night desert departure and oasis rest with XA fanfare." }
 Area_TestEventTrigger = { addr = 0x801F2F58, type = "func", source = "position test that starts a scene event" }
 g_WaterJugMessages = { addr = 0x801F3804, type = "u16", size = 0x4, source = "Choice messages before the three area answers." }
 g_AreaAnswerMessages = { addr = 0x801F3808, type = "u16", size = 0x6, source = "3 message IDs indexed by the choice before the end of the image." }

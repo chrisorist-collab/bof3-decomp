@@ -1,2 +1,3 @@
 ["emi/world02/area084/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_AngelTowerInteractMomo = { addr = 0x801F2C04, type = "func", source = "Sets event flag 49, applies cell palette (9, 16), and clears the actor when Momo leads." }

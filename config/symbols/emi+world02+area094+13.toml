@@ -8,6 +8,7 @@ Area_AnswerRunByFlag32 = { addr = 0x801F2DC4, type = "func", source = "answer ha
 Area_ClaimPartySlot0Type2 = { addr = 0x801F2ED0, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_ClaimPartySlot1Type3 = { addr = 0x801F2F50, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_ClaimPartySlot2Type3 = { addr = 0x801F2FD0, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_DockSpawnLeaderEffect = { addr = 0x801F3050, type = "func", source = "Claims an effect actor of type 4 at party slot 0 screen coordinates on Rhapala Dock." }
 Area_RhapalaClearCells = { addr = 0x801F30D0, type = "func", source = "area094 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_ClaimSlotType1AtMember1 = { addr = 0x801F3118, type = "func", source = "claims actor type 1 at party member 1" }
 Area_ClaimSlotType1AtMember2 = { addr = 0x801F3198, type = "func", source = "claims actor type 1 at party member 2" }

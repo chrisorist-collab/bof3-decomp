@@ -573,7 +573,7 @@ u8* g_AreaSetupLists[43] = {
     g_AreaSetupChain40, g_AreaSetupChain41, g_AreaSetupChain42};
 
 Callback g_AreaAreaScripts[13] = {
-    Area_ClaimPartySlot0Type2, Area_ClaimPartySlot1Type3,    Area_ClaimPartySlot2Type3,    func_801F3050,
+    Area_ClaimPartySlot0Type2, Area_ClaimPartySlot1Type3,    Area_ClaimPartySlot2Type3,    Area_DockSpawnLeaderEffect,
     Area_RhapalaClearCells,    Area_ClaimSlotType1AtMember1, Area_ClaimSlotType1AtMember2, Area_SaveLeaderFacing,
     Area_ClaimPartySlot0Type3, Area_ClaimSlotType4AtMember1, Area_ClaimSlotType4AtMember2, Area_RhapalaGiveGuildBadge,
     Area_ClaimPartySlot0Type4};

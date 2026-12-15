@@ -77,7 +77,8 @@ MATCH void Area_DesertBattlefieldQuadSpritesResetScreen(void) {
     SELF(Actor)->header.mode++;
 }
 
-MATCH void func_801F2E7C(void) {
+/* func_801F2E7C */
+MATCH void Area_DesertBattlefieldQuadSpritesSpawnLoop(void) {
     s16 screen_x;
     s16 screen_y;
 
