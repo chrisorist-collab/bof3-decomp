@@ -1,11 +1,12 @@
 #include "area030_04.h"
 
 /* 0x801E31E0 */
-u8 D_801E31E0[4] = {0};
+/* D_801E31E0 */
+u8 g_FishingTechSteps[FISHING_TECH_STEP_COUNT] = {0};
 
 /* 0x801E31E4 */
 /* D_801E31E4 */
-u8 g_FishingTechTimers[12] = {0};
+u8 g_FishingTechTimers[FISHING_TECH_TIMER_COUNT] = {0};
 
 /* 0x801E31F0 */
 /* D_801E31F0 */

@@ -8,9 +8,13 @@
 #include "platform/platform.h"
 
 /* Entries of the handler tables. */
-#define COMMU01_STEP_COUNT       3
-#define COMMU01_STEP2_COUNT      3
-#define COMMU01_STEP2_SUB1_COUNT 6
+#define COMMU01_STEP_COUNT         3
+#define COMMU01_STEP2_COUNT        3
+#define COMMU01_STEP2_SUB1_COUNT   6
+#define FAIRY_FORMAT_LENGTH        4
+#define FAIRY_ROOM_TYPE_MSG_COUNT  10
+#define FAIRY_CULTURE_LABEL_LENGTH 8
+#define FAIRY_ROOM_ICON_COUNT      12
 
 /* Where the cell cursor stands: on the idle fairies, in the room grid or on the job types. */
 enum {
@@ -54,14 +58,14 @@ ASSERT_OFFSET(CommuTypeRows, first, 0x0);
 ASSERT_OFFSET(CommuTypeRows, count, 0x1);
 ASSERT_SIZE(CommuTypeRows, 0x2);
 
-FAKE_ALIAS_DECL(s8 D_801455C2);
-/* The commu request slot run's byte columns: the type grid line, the cursor box
- * row and the byte the commit clears, each at the run's eight-byte row stride. */
 /* D_801D0C04 */
 extern u8             g_FairyChannelColors[12];
-extern char           D_801D0C10[];
-extern char           D_801D0C14[];
-extern u16            D_801D0C18[9];
+/* D_801D0C10 */
+extern char           g_FairyFoodCountFormat[FAIRY_FORMAT_LENGTH];
+/* D_801D0C14 */
+extern char           g_FairyCultureFormat[FAIRY_FORMAT_LENGTH];
+/* D_801D0C18 */
+extern u16            g_FairyRoomTypeMessages[FAIRY_ROOM_TYPE_MSG_COUNT];
 /* D_801D4BB8 */
 extern u16            g_FairyListMessages[10];
 /* D_801D4BCC */
@@ -79,11 +83,11 @@ extern u16            g_FairyOptionMessages[4];
 /* D_801D4C18 */
 extern u8             g_FairyOptionLines[][2];
 /* D_801D4C20 */
-extern u8             g_FairyBlinkChannels[];
-/* The separator text of the overview. */
-extern u8             D_801D4C30[];
-/* D_801D4C34 */
-extern u8             g_FairyRoomIcons[];
+extern u8             g_FairyBlinkChannels[16];
+/* D_801D4C30 */
+extern u8             g_FairyCultureLabel[FAIRY_CULTURE_LABEL_LENGTH];
+/* D_801D4C38 */
+extern u8             g_FairyRoomIconIds[FAIRY_ROOM_ICON_COUNT];
 /* D_801D4C44 */
 extern CommuCellFrame g_FairyCellFrames[COMMU_CELL_FRAME_TOTAL];
 /* D_801D4CD4 */
@@ -118,14 +122,18 @@ extern u8             g_FairyReturnStep;
 extern u16            g_FairyReturnMessage;
 /* D_801D4E18 */
 extern u8             g_FairyConfirmChoice;
-extern u8             D_801D4E1C;
-extern u8             D_801D4E20;
+/* D_801D4E1C */
+extern u8             g_FairyOptionMenu;
+/* D_801D4E20 */
+extern u8             g_FairySubOptionMenu;
 /* D_801D4E24 */
 extern u8             g_FairyJobOrdinal;
-extern u8             D_801D4E28;
-extern u8             D_801D4E2C;
-extern u8             D_801D4E30;
-extern u8             D_801F286D[];
+/* D_801D4E28 */
+extern u8             g_FairySelectedIndex;
+/* D_801D4E2C */
+extern u8             g_FairySelectedSubtype;
+/* D_801D4E30 */
+extern u8             g_FairySelectedStyle;
 
 /* The battle counter that follows the scene event's selection byte; retail loads
  * it off the selection pointer the commu request walks. */

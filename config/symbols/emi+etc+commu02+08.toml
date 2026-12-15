@@ -1,6 +1,15 @@
 ["emi/etc/commu02/08"]
 g_CasinoPayoutSet = { addr = 0x801448F2, type = "u8", size = 0x1, source = "The set the casino games read: 0 or 1 picks the row of their payout and prize rates." }
 g_EmiOverlayHeader = { addr = 0x801D0C00, type = "OverlayHeader", size = 0x4, source = "The overlay's payload prologue: the overlay id word the EMI loader compares with the archive's table of contents." }
+g_CasinoFormat7d = { addr = 0x801D0C04, type = "char", size = 0x4, source = "Format string %7d for right-aligned zenny and pot values." }
+g_CasinoFormat02d = { addr = 0x801D0C08, type = "char", size = 0x8, source = "Format string %02d for 2-digit pot display." }
+g_CasinoFormat03d = { addr = 0x801D0C10, type = "char", size = 0x8, source = "Format string %03d for 3-digit pot display." }
+g_CasinoFormat04d = { addr = 0x801D0C18, type = "char", size = 0x8, source = "Format string %04d for 4-digit pot display." }
+g_CasinoFormatInt = { addr = 0x801D0C20, type = "char", size = 0x4, source = "Format string %d for hits, blows, and round counts." }
+g_CasinoFormat3d = { addr = 0x801D0C24, type = "char", size = 0x8, source = "Format string %d%d%d for 3-digit Numbers guesses." }
+g_CasinoDashGlyph = { addr = 0x801D0C2C, type = "char", size = 0x4, source = "Dash separator between hits and blows on the Numbers board." }
+g_FairyStatBarColors = { addr = 0x801D0C30, type = "u8", size = 0xC, source = "RGB triples for the four fairy stat bars." }
+g_NameEntryTagLabels = { addr = 0x801D0C3C, type = "u8", size = 0x14, source = "Packed Next, Back, Quit, and End labels drawn on the name-entry grid." }
 FairyCasino_UpdateHighLow = { addr = 0x801D0C50, type = "func", source = "Overlay entry: dispatches g_Commu02Event0StepHandlers, the high-low game (commu02 scene event 0); its messages are the AREA175 HIGH_LOW and ASK_HOW_MUCH_BET set." }
 FairyCasino_HighLowUpdateStart = { addr = 0x801D0C8C, type = "func", source = "Step 0 of event 0: switches the BGM to BGM_COMMU02 and plays it." }
 FairyCasino_StartBGM = { addr = 0x801D0CC8, type = "func", source = "Saves g_SndBGMId, stops its sequence and requests BGM_COMMU02." }
@@ -43,7 +52,7 @@ FairyCasino_DrawZennyWindow = { addr = 0x801D3184, type = "func", source = "Draw
 FairyCasino_DrawValueWindow = { addr = 0x801D32A0, type = "func", source = "Draws the fairy casino value window; mode is the digit width the value is aligned to." }
 FairyCasino_UpdateNumbers = { addr = 0x801D3568, type = "func", source = "Overlay entry for the numbers game (commu02 scene event 1): dispatches g_Commu02Event1StepHandlers; its messages are the AREA175 NUMBERS set." }
 FairyCasino_NumbersUpdateStart = { addr = 0x801D35A4, type = "func", source = "Step 0 of event 1." }
-FairyCasino_StartBGM_801D35E0 = { addr = 0x801D35E0, type = "func", source = "Same bytes as FairyCasino_StartBGM." }
+FairyCasino_NumbersStartBGM = { addr = 0x801D35E0, type = "func", source = "Saves g_SndBGMId, stops its sequence and requests BGM_COMMU02 for the Numbers game." }
 FairyCasino_NumbersPlayBGM = { addr = 0x801D364C, type = "func", source = "Plays BGM_COMMU02 once EMI_IsReady and starts MSG_AREA175_NUMBERS_START." }
 FairyCasino_NumbersWaitStartMessage = { addr = 0x801D36A8, type = "func", source = "Waits for NUMBERS_START to end, then clears the value and slides in." }
 FairyCasino_NumbersSlideInPanels = { addr = 0x801D3700, type = "func", source = "Slides the guess record, zenny and value windows in." }
@@ -59,7 +68,7 @@ FairyCasino_NumbersNextGuess = { addr = 0x801D4158, type = "func", source = "Cop
 FairyCasino_NumbersAskPlayAgain = { addr = 0x801D42B4, type = "func", source = "Starts ASK_PLAY_AGAIN_NUMBERS." }
 FairyCasino_NumbersGivePrize = { addr = 0x801D437C, type = "func", source = "Adds the won item with Item_Add, or starts ITEMS_FULL_DISCARD." }
 FairyCasino_DrawNumbers = { addr = 0x801D448C, type = "func", source = "draws the Numbers game display by phase: the base windows, the picked row of g_Commu02Scratch sliding in over them, then the windows retracting" }
-FairyCasino_RestoreBGM_801D4840 = { addr = 0x801D4840, type = "func", source = "Same bytes as FairyCasino_RestoreBGM." }
+FairyCasino_NumbersRestoreBGM = { addr = 0x801D4840, type = "func", source = "COMMU02_START_SCENE_BGM: restarts the saved BGM after the Numbers game and advances the scene step." }
 FairyCasino_DrawRecordFrame = { addr = 0x801D4910, type = "func", source = "Draws the fairy casino board frame from its corner, edge and side pieces." }
 FairyCasino_DrawGuessRecord = { addr = 0x801D4AE0, type = "func", source = "Draws the eight record rows: filled rows up to the current one, dimmed blanks after it." }
 FairyCasino_DrawGuessTiles = { addr = 0x801D4EA4, type = "func", source = "Draws the three digit tiles of one guess row, the picked one raised." }
@@ -115,7 +124,7 @@ Fairy_NameMemberWaitLike = { addr = 0x801D7B50, type = "func", source = "Waits f
 Fairy_NameMemberApplyEntered = { addr = 0x801D7BE8, type = "func", source = "Event 3 member step: slides the member window out, then stores the typed name." }
 Fairy_NameMemberSlideOutBye = { addr = 0x801D7C6C, type = "func", source = "Event 3 member step: slides the member windows out and shows BYE_SEE_YOU." }
 Fairy_StartEndMessage = { addr = 0x801D7DD4, type = "func", source = "starts area message 0xF6 when the sub-step is zero" }
-Fairy_EndCommuScene_801D7E30 = { addr = 0x801D7E30, type = "func", source = "Last slot of g_Commu02Event3StepHandlers; adds 1 to g_SceneEventStep unless g_GameRequest is GAME_REQUEST_MESSAGE; same bytes as Fairy_EndCommuScene." }
+Fairy_EndNicknameScene = { addr = 0x801D7E30, type = "func", source = "Last slot of g_Commu02Event3StepHandlers; adds 1 to g_SceneEventStep unless g_GameRequest is GAME_REQUEST_MESSAGE." }
 Fairy_CountFairies = { addr = 0x801D7E64, type = "func", source = "Returns the number of fairy rows of g_FairyJobs whose active byte is nonzero, out of 60." }
 Fairy_FindActiveJob = { addr = 0x801D7EA0, type = "func", source = "walks the 0x3C g_FairyJobs rows and returns the index of the Nth active job, or 0xFF" }
 Fairy_DrawFairySlotRow = { addr = 0x801D7EF0, type = "func", source = "Draws the row of 20 empty fairy cells." }
@@ -142,18 +151,32 @@ Fairy_UpdateNameEntry = { addr = 0x801DA114, type = "func", source = "Moves the 
 Fairy_ApplyMemberName = { addr = 0x801DA7A4, type = "func", source = "Stores the typed name on the picked member and shows NICKNAME_REMINDER." }
 Fairy_ApplyFairyName = { addr = 0x801DA8E8, type = "func", source = "Stores the typed name on the picked fairy and shows NICKNAME_REMINDER." }
 g_NameEntryPage = { addr = 0x801DAAA8, type = "u8", size = 0x1, source = "The page of the name entry letter grid." }
+g_NameEntryGrid = { addr = 0x801DAAAC, type = "u8", size = 0x120, source = "Three 8x12 character grid pages used by the nickname entry screen." }
 g_Commu02Event0StepHandlers = { addr = 0x801DABCC, type = "Callback", size = 0xC, source = "the 3 step handlers of the commu02 scene event 0, called by func_801D0C50 (the overlay entry) and indexed by the commu step byte g_CommuStep" }
 g_Commu02Event0Step0StepHandlers = { addr = 0x801DABD8, type = "Callback", size = 0x8, source = "2 sub-step handlers of step 0 of the commu02 scene event 0, called by func_801D0C8C (the step 0 handler) and indexed by the commu sub-step byte g_CommuSubStep" }
 g_Commu02Event0Step1StepHandlers = { addr = 0x801DABE0, type = "Callback", size = 0x34, source = "13 sub-step handlers of step 1 of the commu02 scene event 0, called by func_801D0DA4 (the step 1 handler) and indexed by the commu sub-step byte g_CommuSubStep" }
 g_Commu02Event0Step1Sub2StepHandlers = { addr = 0x801DAC14, type = "Callback", size = 0xC, source = "3 handlers of sub-step 2 of step 1 of the commu02 scene event 0, called by func_801D0F4C (the sub-step 2 handler of step 1) and indexed by the commu sub-sub-step byte g_CommuSubSubStep" }
 g_Commu02Event0Step1Sub3StepHandlers = { addr = 0x801DAC20, type = "Callback", size = 0x14, source = "5 handlers of sub-step 3 of step 1 of the commu02 scene event 0, called by func_801D14D0 (the sub-step 3 handler of step 1) and indexed by the commu sub-sub-step byte g_CommuSubSubStep" }
+g_CasinoHighLowMultipliers = { addr = 0x801DAC34, type = "u16", size = 0x20, source = "High-Low payout multipliers in percent for the two payout sets across streaks 1..8." }
+g_CasinoColumnLabels = { addr = 0x801DAC54, type = "u8", size = 0xC, source = "Three 4-byte column panel labels: HIGH, LOW, SET." }
+g_CasinoFramePieces = { addr = 0x801DAC60, type = "u8", size = 0x48, source = "UV and size quads for the 18 casino window frame sprite pieces." }
+g_CasinoCashLabel = { addr = 0x801DACA8, type = "u8", size = 0x4, source = "Cash header label for the casino zenny window." }
+g_CasinoZennyGlyph = { addr = 0x801DACAC, type = "u8", size = 0x4, source = "Zenny unit glyph drawn beside cash values." }
+g_CasinoPotLabel = { addr = 0x801DACB0, type = "u8", size = 0x4, source = "Pot header label for the casino stake window." }
+g_CasinoPotZennyGlyph = { addr = 0x801DACB4, type = "u8", size = 0x4, source = "Zenny unit glyph drawn beside pot values." }
 g_Commu02Event1StepHandlers = { addr = 0x801DACB8, type = "Callback", size = 0xC, source = "the 3 step handlers of the commu02 scene event 1, called by func_801D3568 (the overlay entry) and indexed by the commu step byte g_CommuStep" }
 g_Commu02Event1Step0StepHandlers = { addr = 0x801DACC4, type = "Callback", size = 0x10, source = "4 sub-step handlers of step 0 of the commu02 scene event 1, called by func_801D35A4 (the step 0 handler) and indexed by the commu sub-step byte g_CommuSubStep" }
 g_Commu02Event1Step1StepHandlers = { addr = 0x801DACD4, type = "Callback", size = 0x24, source = "9 sub-step handlers of step 1 of the commu02 scene event 1, called by func_801D37EC (the step 1 handler) and indexed by the commu sub-step byte g_CommuSubStep" }
 g_Commu02Event1Step1Sub0StepHandlers = { addr = 0x801DACF8, type = "Callback", size = 0x8, source = "2 handlers of sub-step 0 of step 1 of the commu02 scene event 1, called by func_801D3828 (the sub-step 0 handler of step 1) and indexed by the commu sub-sub-step byte g_CommuSubSubStep" }
+g_CasinoNumbersPrizes = { addr = 0x801DAD00, type = "u8", size = 0x60, source = "48 item-id and item-category prize pairs for the Numbers game across 2 payout sets and 8 turns." }
+g_CasinoBlankGuess = { addr = 0x801DAD60, type = "u8", size = 0x4, source = "Placeholder triple glyph string for unentered Numbers guesses." }
+g_CasinoBlankScore = { addr = 0x801DAD64, type = "u8", size = 0x4, source = "Placeholder single glyph string for unscored Numbers hits and blows." }
 g_Commu02Event2StepHandlers = { addr = 0x801DAD68, type = "Callback", size = 0xC, source = "the 3 step handlers of the commu02 scene event 2, called by func_801D5034 (the overlay entry) and indexed by the commu step byte g_CommuStep" }
 g_Commu02Event2Step0StepHandlers = { addr = 0x801DAD74, type = "Callback", size = 0x8, source = "2 sub-step handlers of step 0 of the commu02 scene event 2, called by func_801D5070 (the step 0 handler) and indexed by the commu sub-step byte g_CommuSubStep" }
 g_Commu02Event2Step1StepHandlers = { addr = 0x801DAD7C, type = "Callback", size = 0x14, source = "5 sub-step handlers of step 1 of the commu02 scene event 2, called by func_801D5194 (the step 1 handler) and indexed by the commu sub-step byte g_CommuSubStep" }
+g_WordPhraseLayouts = { addr = 0x801DAD90, type = "u8", size = 0x48, source = "Eight 9-slot word-category layouts for the Fairy Village word-phrase event, terminated by 9." }
+g_WordPhraseRanges = { addr = 0x801DADD8, type = "u8", size = 0x8, source = "Base message offset and word count for each of the four word-phrase categories." }
+g_WordPhrasePatterns = { addr = 0x801DADE0, type = "u8", size = 0xC, source = "Four weighted word-phrase combination patterns (threshold, first category, second category or 0xFF)." }
 g_Commu02Event3StepHandlers = { addr = 0x801DADEC, type = "Callback", size = 0x14, source = "the 5 step handlers of the commu02 scene event 3, called by func_801D5D5C (the overlay entry) and indexed by the commu step byte g_CommuStep" }
 g_Commu02Event3Step1StepHandlers = { addr = 0x801DAE00, type = "Callback", size = 0x24, source = "9 sub-step handlers of step 1 of the commu02 scene event 3, called by func_801D5DF4 (the step 1 handler) and indexed by the commu sub-step byte g_CommuSubStep" }
 g_Commu02Event3Step1Sub6StepHandlers = { addr = 0x801DAE24, type = "Callback", size = 0xC, source = "3 handlers of sub-step 6 of step 1 of the commu02 scene event 3, called by func_801D640C (the sub-step 6 handler of step 1) and indexed by the commu sub-sub-step byte g_CommuSubSubStep" }
@@ -161,9 +184,15 @@ g_Commu02Event3Step1Sub7StepHandlers = { addr = 0x801DAE30, type = "Callback", s
 g_Commu02Event3Step2StepHandlers = { addr = 0x801DAE44, type = "Callback", size = 0x24, source = "9 sub-step handlers of step 2 of the commu02 scene event 3, called by func_801D6CDC (the step 2 handler) and indexed by the commu sub-step byte g_CommuSubStep" }
 g_Commu02Event3Step2Sub6StepHandlers = { addr = 0x801DAE68, type = "Callback", size = 0xC, source = "3 handlers of sub-step 6 of step 2 of the commu02 scene event 3, called by func_801D7474 (the sub-step 6 handler of step 2) and indexed by the commu sub-sub-step byte g_CommuSubSubStep" }
 g_Commu02Event3Step2Sub7StepHandlers = { addr = 0x801DAE74, type = "Callback", size = 0x14, source = "5 handlers of sub-step 7 of step 2 of the commu02 scene event 3, called by func_801D7660 (the sub-step 7 handler of step 2) and indexed by the commu sub-sub-step byte g_CommuSubSubStep" }
+g_FairyCellSprites = { addr = 0x801DAE88, type = "u8", size = 0x54, source = "Fourteen 6-byte sprite sheet records (u, v, w, h, clut_x, clut_y) drawn by Fairy_DrawCellSprite." }
 g_MenuPortraitAtlas = { addr = 0x801DAEDC, type = "u8", size = 0x134, source = "4-byte portrait atlas records read by Menu_DrawPortrait by atlas index." }
+g_NameEntryLegendLabels = { addr = 0x801DB038, type = "u8*", size = 0x20, source = "Eight string pointers for the name-entry control legend (OK, Del, Next, Back, End, blanks, dot leader)." }
+g_NameEntryDotLeader = { addr = 0x801DB054, type = "u8*", alias = true, source = "Interior alias of g_NameEntryLegendLabels[7]: dot leader glyph pointer." }
+g_DefaultMemberNames = { addr = 0x801DB058, type = "u8", size = 0x23, source = "Default 5-byte names restored when clearing a party member nickname." }
 g_CasinoStake = { addr = 0x801DB07C, type = "s32", size = 0x4, source = "The zenny of the round in the casino games: the bet in high-low, the 500 zenny prize in the numbers game, the payout after a win." }
 g_Commu02Scratch = { addr = 0x801DB080, type = "Commu02Scratch", size = 0x2C, source = "The overlay's scratch bytes: the numbers row, the typed or generated name, and the words each category already gave." }
+g_HighLowGuesses = { addr = 0x801DB089, type = "u8", alias = true, source = "Interior alias of g_Commu02Scratch + 9: per-card high/low guess bytes." }
+g_HighLowCardsEnd = { addr = 0x801DB093, type = "s8", alias = true, source = "Interior alias of g_Commu02Scratch + 0x13: last byte cleared by FairyCasino_HighLowShuffleCards." }
 g_WordPhraseFirst = { addr = 0x801DB0AD, type = "u8", size = 0x1, source = "The message index of the first word of the commu02 word phrase." }
 g_WordPhraseSecond = { addr = 0x801DB0AE, type = "u8", size = 0x1, source = "The message index of the second word of the commu02 word phrase; 0xFF when the phrase has one word." }
 g_Commu02Selection = { addr = 0x801DB0B4, type = "u8", size = 0x1, source = "The index the commu02 event steps act on: the card position, the picked member, the picked fairy, the word phrase set." }
@@ -178,7 +207,10 @@ g_NameEntryColumn = { addr = 0x801DB0D4, type = "u8", size = 0x1, source = "The 
 g_NameEntryRow = { addr = 0x801DB0D8, type = "u8", size = 0x1, source = "The row of the cursor on the name entry letter grid." }
 g_NameEntryDone = { addr = 0x801DB0DC, type = "u8", size = 0x1, source = "Set by the name entry when the player confirmed the name." }
 g_Fairies = { addr = 0x801F2700, type = "u8", size = 0x21C, alias = true, source = "the fairy roster: nine bytes a fairy, the five-byte name first" }
+g_CommuChoicePrimary = { addr = 0x801F2944, type = "u8", size = 0x1, source = "Primary menu choice latch shared by Fairy Village answer callbacks and commu overlays." }
+g_CommuChoiceSecondary = { addr = 0x801F2945, type = "u8", size = 0x1, source = "Secondary menu choice latch shared by Fairy Village scenes." }
+g_FairyActiveActor = { addr = 0x801F2948, type = "u8*", size = 0x4, source = "Pointer to the active village NPC Actor handed between commu overlays." }
 g_CommuStep = { addr = 0x801F294C, type = "u8", size = 0x1, source = "Fairy Village (commu) scene primary step index." }
 g_CommuSubStep = { addr = 0x801F294D, type = "u8", size = 0x1, source = "Fairy Village (commu) scene sub-step index." }
 g_CommuSubSubStep = { addr = 0x801F294E, type = "u8", size = 0x1, source = "Fairy Village (commu) scene sub-sub-step index." }
-D_801F294F = { addr = 0x801F294F, type = "u8", size = 0x1, source = "the pending selection byte checked by the commu02 fairy list" }
+g_CommuExitFlag = { addr = 0x801F294F, type = "u8", size = 0x1, source = "Decline / exit flag set by FairyCasino_AnswerNumbersPlayAgain and checked by commu02." }

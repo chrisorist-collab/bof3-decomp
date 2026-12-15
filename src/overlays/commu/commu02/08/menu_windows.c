@@ -136,9 +136,9 @@ MATCH void Fairy_DrawNameGrid(s32 raw_page, s32 raw_left, s32 raw_top, s32 raw_c
     u16 row;
     u16 col;
 
-    memcpy(tags, D_801D0C3C, sizeof(tags));
+    memcpy(tags, g_NameEntryTagLabels, sizeof(tags));
     UI_WindowDraw(left, top, 0x110, 123, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
-    cell = D_801DAAAC[page][0];
+    cell = g_NameEntryGrid[page][0];
     y    = top + 6;
     for (row = 0; row < 8; row++) {
         x = left + 4;
@@ -200,11 +200,12 @@ MATCH void Fairy_DrawStatLegend(s32 unused, s32 x, s32 y) {
     top  = y;
     UI_WindowDraw((u16)(x + 3), (u16)(y + 3), 0x4D, 0x2F, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     for (row = 0; row < 5; row++) {
-        UI_TextDrawString((s16)(x + 0x2A), (s16)(top + (row * 8) + 6), 0, MENU_LABEL_LENGTH, D_801DB038[row]);
+        UI_TextDrawString((s16)(x + 0x2A), (s16)(top + (row * 8) + 6), 0, MENU_LABEL_LENGTH,
+                          g_NameEntryLegendLabels[row]);
     }
     for (row = 0; row < 5; row++) {
         for (column = 0; column < 3; column++) {
-            dots = D_801DB054;
+            dots = g_NameEntryDotLeader;
             UI_TextDrawString((s16)(left + (column * 4) + 0x1A), (s16)(top + (row * 8) + 6), 0, 1, dots);
         }
     }
@@ -338,7 +339,7 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
     u16 pad;
 
     pressed = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (INPUT_DIRECTIONAL | PADL1 | PADL2 | PADR1 | PADR2));
-    cell    = &D_801DAAAC[g_NameEntryPage][(s8)g_NameEntryRow][(s8)g_NameEntryColumn];
+    cell    = &g_NameEntryGrid[g_NameEntryPage][(s8)g_NameEntryRow][(s8)g_NameEntryColumn];
     if (pressed & PADLup) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         do {
@@ -346,7 +347,7 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
             if ((s8)g_NameEntryRow < 0) {
                 g_NameEntryRow = 7;
             }
-        } while (D_801DAAAC[g_NameEntryPage][(s8)g_NameEntryRow][(s8)g_NameEntryColumn] == 0);
+        } while (g_NameEntryGrid[g_NameEntryPage][(s8)g_NameEntryRow][(s8)g_NameEntryColumn] == 0);
     } else if (pressed & PADLdown) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         do {
@@ -354,7 +355,7 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
             if ((s8)g_NameEntryRow >= 8) {
                 g_NameEntryRow = 0;
             }
-        } while (D_801DAAAC[g_NameEntryPage][(s8)g_NameEntryRow][(s8)g_NameEntryColumn] == 0);
+        } while (g_NameEntryGrid[g_NameEntryPage][(s8)g_NameEntryRow][(s8)g_NameEntryColumn] == 0);
     } else if (pressed & PADLleft) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         if (*cell != 0 && *cell < 6) {
@@ -365,7 +366,7 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
                 if ((s8)g_NameEntryColumn < 0) {
                     g_NameEntryColumn = 11;
                 }
-            } while (D_801DAAAC[g_NameEntryPage][(s8)g_NameEntryRow][(s8)g_NameEntryColumn] == 0);
+            } while (g_NameEntryGrid[g_NameEntryPage][(s8)g_NameEntryRow][(s8)g_NameEntryColumn] == 0);
         }
     } else if (pressed & PADLright) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -377,13 +378,13 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
                 if ((s8)g_NameEntryColumn >= 12) {
                     g_NameEntryColumn = 0;
                 }
-            } while (D_801DAAAC[g_NameEntryPage][(s8)g_NameEntryRow][(s8)g_NameEntryColumn] == 0);
+            } while (g_NameEntryGrid[g_NameEntryPage][(s8)g_NameEntryRow][(s8)g_NameEntryColumn] == 0);
         }
     }
 
     pad = g_PadStates[0].pressed;
     if (pad & PADRdown) {
-        cell = &D_801DAAAC[g_NameEntryPage][(s8)g_NameEntryRow][(s8)g_NameEntryColumn];
+        cell = &g_NameEntryGrid[g_NameEntryPage][(s8)g_NameEntryRow][(s8)g_NameEntryColumn];
         switch (*cell) {
             case 1:
                 if (g_NameEntryPosition < 4) {
@@ -482,7 +483,7 @@ MATCH void Fairy_ApplyMemberName(void) {
     }
     g_TextVariables[0][5] = 0;
     for (i = 0; i < 6; i++) {
-        D_801490F8[i] = g_Commu02Scratch.bytes[i];
+        g_TextVariables[1][i] = g_Commu02Scratch.bytes[i];
     }
     for (i = 0; i < 5; i++) {
         g_SaveData.characters[Party_FindJoinedCharacter(g_Commu02Selection)].name[i] = g_Commu02Scratch.bytes[i];
@@ -502,19 +503,19 @@ MATCH void Fairy_ApplyFairyName(void) {
 
     started = 0;
     for (i = 4; i >= 0; i--) {
-        if (D_801457E8[Fairy_FindActiveJob(g_Commu02Selection)][i] == 0xFF && started == 0) {
+        if (g_FairySavedNames[Fairy_FindActiveJob(g_Commu02Selection)][i] == 0xFF && started == 0) {
             g_TextVariables[0][i] = 0;
         } else {
             started               = 1;
-            g_TextVariables[0][i] = D_801457E8[Fairy_FindActiveJob(g_Commu02Selection)][i];
+            g_TextVariables[0][i] = g_FairySavedNames[Fairy_FindActiveJob(g_Commu02Selection)][i];
         }
     }
     g_TextVariables[0][5] = 0;
     for (i = 0; i < 6; i++) {
-        D_801490F8[i] = g_Commu02Scratch.bytes[i];
+        g_TextVariables[1][i] = g_Commu02Scratch.bytes[i];
     }
     i    = 0;
-    jobs = D_801457E8;
+    jobs = g_FairySavedNames;
     src  = g_Commu02Scratch.bytes;
     for (; i < 5; i++, src++) {
         if (*src == 0) {

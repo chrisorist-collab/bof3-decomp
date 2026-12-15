@@ -4,7 +4,8 @@
  * the mode byte selects mode 0/state 1 (set) or mode 6/state 0 (clear). Variant rows hold three
  * {x seed, y seed, resource id} cells. */
 /* clang-format off */
-FairyVillage D_801F24FC_Data = {
+/* D_801F24FC */
+FairyVillage g_FairyVillage = {
     {391, 392, 732, 733, 734, 735},
     {0x04, 0x05, 0x05, 0x04, 0x05, 0x05, 0x04, 0x05, 0x05, 0x05, 0x00, 0x00},
     {15, 18, 21, 24, 27, 30, 40},
@@ -23,14 +24,16 @@ FairyVillage D_801F24FC_Data = {
     {8, 13, 17, 21, 25, 29, 33, 39},
 };
 
-u8 D_801F2568[FAIRY_VILLAGE_TASK_ROW_COUNT][FAIRY_VILLAGE_TASK_ROW_FIELD_COUNT] = {
+/* D_801F2568 */
+u8 g_FairyJobSpawnSpots[FAIRY_VILLAGE_TASK_ROW_COUNT][FAIRY_VILLAGE_TASK_ROW_FIELD_COUNT] = {
     {52, 14, 1}, {41, 31, 1}, {32, 11, 0}, {24, 13, 0}, {29, 7, 1},
     {28, 13, 0}, {26, 16, 1}, {28, 4, 1},  {46, 20, 1}, {35, 31, 1},
     {25, 7, 1},  {32, 7, 1},  {49, 15, 1}, {42, 22, 1}, {25, 32, 1},
     {46, 12, 1}, {55, 15, 1}, {45, 14, 1}, {26, 4, 1},  {42, 28, 1},
 };
 
-u8 D_801F25A4[FAIRY_VILLAGE_VARIANT_ROW_COUNT][FAIRY_VILLAGE_VARIANT_ROW_FIELD_COUNT][FAIRY_VILLAGE_VARIANT_VARIANT_COUNT] = {
+/* D_801F25A4 */
+u8 g_FairyWorkerSpawnSpots[FAIRY_VILLAGE_VARIANT_ROW_COUNT][FAIRY_VILLAGE_VARIANT_ROW_FIELD_COUNT][FAIRY_VILLAGE_VARIANT_VARIANT_COUNT] = {
     {{45, 92, 5}, {48, 91, 5}, {42, 91, 5}},
     {{20, 71, 3}, {19, 69, 3}, {19, 74, 3}},
     {{20, 93, 3}, {19, 95, 3}, {19, 90, 3}},
@@ -53,10 +56,8 @@ Callback g_FairyGiftStepHandlers[FAIRY_GIFT_STEP_COUNT] = {
 
 /* D_801F2610 */
 Callback g_FairyExploreRewardStepHandlers[FAIRY_EXPLORE_REWARD_STEP_COUNT] = {
-    Fairy_RollExploreReward,
+    Fairy_RollExploreReward, Fairy_EndGiftScene,
 };
-
-static u8 s_FairyUnk118[4] = {0xFC, 0x1A, 0x1F, 0x80};
 
 /* D_801F2618 */
 u8 g_FairyExploreRewards[FAIRY_EXPLORE_COUNT * 2] = {
@@ -130,12 +131,13 @@ Callback g_FairyCommu04StepHandlers[FAIRY_COMMU04_STEP_COUNT] = {
     Fairy_GrantCopyResult, Fairy_EndGiftScene, Fairy_LoadCommu04, Fairy_EndEventLoad, func_801D0C04, Fairy_ReloadPartySprites, Fairy_EndCommu02Load,
 };
 
-FairyVariant D_801F26CC[5] = {
-    {0x005E, 0xFFFF, 0x0000},
-    {0x0064, 0xFFFF, 0x0000},
-    {0x0065, 0x0066, 0x0002},
-    {0x0067, 0x00D6, 0x0001},
-    {0x0068, 0x00D7, 0x0001},
+/* D_801F26CC */
+FairyCopyOutcome g_FairyCopyOutcomes[FAIRY_COPY_OUTCOME_COUNT] = {
+    {0x005E, 0xFFFF, {0x0000}},
+    {0x0064, 0xFFFF, {0x0000}},
+    {0x0065, 0x0066, {0x0002}},
+    {0x0067, 0x00D6, {0x0001}},
+    {0x0068, 0x00D7, {0x0001}},
 };
 
 /* D_801F26EC */
@@ -207,25 +209,31 @@ u8 g_Fairies[FAIRY_VILLAGE_COUNT][9] = {
     {'D', 'r', 'e', 'i', 0xFF, 2, 4, 5, 0},
 };
 
-static u8 s_FairyUnk420[12] = {0x01, 0x01, 0x02, 0x03, 0x03, 0x04, 0x05, 0x05, 0x06, 0x07, 0x08, 0x00};
+/* D_801F291C */
+u8 g_FairyAreaRoomLimits[FAIRY_AREA_LIMIT_COUNT] = {0x01, 0x01, 0x02, 0x03, 0x03, 0x04, 0x05, 0x05, 0x06, 0x07, 0x08, 0x00};
 
 /* D_801F2928 */
 volatile u8 g_FairyRoomTypeCounts[FAIRY_VILLAGE_VARIANT_COUNTER_COUNT] = {0, 0, 0, 0, 0, 0, 0, 0};
 
-u16 D_801F2930[FAIRY_VILLAGE_LABEL_ROW_COUNT][FAIRY_VILLAGE_LABEL_FIELD_COUNT] = {
+/* D_801F2930 */
+u16 g_FairyFortuneMessages[FAIRY_VILLAGE_LABEL_ROW_COUNT][FAIRY_VILLAGE_LABEL_FIELD_COUNT] = {
     {0x0000, 0x0000, 0x0000},
     {0x0000, 0x0000, 0x0000},
     {0x0000, 0x0000, 0x0000},
 };
 
-u8  D_801F2944 ALIGNED(4) = 0;
-u8  D_801F2945            = 0;
-u8* D_801F2948            = NULL;
+/* D_801F2944 */
+u8  g_CommuChoicePrimary ALIGNED(4) = 0;
+/* D_801F2945 */
+u8  g_CommuChoiceSecondary          = 0;
+/* D_801F2948 */
+u8* g_FairyActiveActor              = NULL;
 /* D_801F294C */
-u8  g_CommuStep            = 0;
+u8  g_CommuStep                     = 0;
 /* D_801F294D */
-u8  g_CommuSubStep            = 0;
+u8  g_CommuSubStep                  = 0;
 /* D_801F294E */
-u8  g_CommuSubSubStep            = 0;
-u8  D_801F294F            = 0;
+u8  g_CommuSubSubStep               = 0;
+/* D_801F294F */
+u8  g_CommuExitFlag                 = 0;
 /* clang-format on */

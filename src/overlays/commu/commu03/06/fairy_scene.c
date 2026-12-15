@@ -31,9 +31,9 @@ MATCH void Fairy_InitMusicRoom(void) {
         }
         g_TextVariables[i][5] = 0;
     }
-    D_801D1948 = 4;
-    D_801D1940 = 0;
-    D_801D1944 = g_SaveData.snd_bgm_id;
+    g_FairyMusicSlideTimer = 4;
+    g_FairyMusicTrackIndex = 0;
+    g_FairyMusicSavedBGM   = g_SaveData.snd_bgm_id;
     g_CommuSubStep++;
 }
 
@@ -41,10 +41,10 @@ MATCH void Fairy_InitMusicRoom(void) {
 MATCH void Fairy_SlideInMusicRoom(void) {
     u8 tick;
 
-    tick       = D_801D1948 - 1;
-    D_801D1948 = tick;
+    tick                   = g_FairyMusicSlideTimer - 1;
+    g_FairyMusicSlideTimer = tick;
     Fairy_DrawMusicRoom(0x32, (s16)(0x28 - ((tick & BYTE_MASK) * 0x32)));
-    if (D_801D1948 == 0) {
+    if (g_FairyMusicSlideTimer == 0) {
         g_CommuSubStep = 0;
         g_CommuStep += 1;
     }
@@ -66,19 +66,19 @@ MATCH void Fairy_SelectMusicTrack(void) {
     s16           cue;
 
     index   = g_SaveData.scene_event.selection;
-    count   = D_801457AB[(g_SaveData.fairy_jobs[index].type - 1) << 3];
+    count   = g_SaveData.fairy_rooms[(g_SaveData.fairy_jobs[index].type - 1) * 2][3];
     pad     = &g_PadStates[0].pressed;
     buttons = INPUT_REPEATED(*pad, PADLleft | PADLright);
     if (buttons != 0) {
         if ((buttons & PADLright) != 0) {
-            D_801D1940 = D_801D1940 + 1;
-            if (count < (s16)D_801D1940) {
-                D_801D1940 = 0;
+            g_FairyMusicTrackIndex = g_FairyMusicTrackIndex + 1;
+            if (count < (s16)g_FairyMusicTrackIndex) {
+                g_FairyMusicTrackIndex = 0;
             }
         } else if ((buttons & PADLleft) != 0) {
-            D_801D1940 = D_801D1940 - 1;
-            if ((s16)D_801D1940 < 0) {
-                D_801D1940 = count;
+            g_FairyMusicTrackIndex = g_FairyMusicTrackIndex - 1;
+            if ((s16)g_FairyMusicTrackIndex < 0) {
+                g_FairyMusicTrackIndex = count;
             }
         }
         Fairy_DrawMusicRoom(0x32, 0x28);
@@ -89,7 +89,7 @@ MATCH void Fairy_SelectMusicTrack(void) {
                 bgm_offset = g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
                 SND_SeqStop(*(g_SelectionSepSlots + bgm_offset), *(g_SelectionSequences + bgm_offset));
             }
-            cue = D_801D1918[D_801D1940];
+            cue = g_FairyMusicTrackIds[g_FairyMusicTrackIndex];
             if (g_SaveData.snd_bgm_id == cue) {
                 g_SaveData.snd_bgm_id = BGM_NONE;
             } else {
@@ -107,8 +107,8 @@ MATCH void Fairy_SelectMusicTrack(void) {
 /* func_801D1000 */
 MATCH void Fairy_PlayMusicTrack(void) {
     if (EMI_IsReady()) {
-        s16 index = D_801D1940;
-        u8  cue   = D_801D1918[index];
+        s16 index = g_FairyMusicTrackIndex;
+        u8  cue   = g_FairyMusicTrackIds[index];
         SND_BGMPlay(cue, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         g_CommuSubStep = 0;
     }
@@ -125,12 +125,12 @@ MATCH void Fairy_RestoreMusicRoomBGM(void) {
     s32 bgm_offset;
 
     if (g_SaveData.snd_bgm_id != BGM_NONE) {
-        if (g_SaveData.snd_bgm_id != D_801D1944) {
+        if (g_SaveData.snd_bgm_id != g_FairyMusicSavedBGM) {
             bgm_offset = g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
             SND_SeqStop(*(g_SelectionSepSlots + bgm_offset), *(g_SelectionSequences + bgm_offset));
         }
     }
-    SND_BGMRequest(D_801D1944);
+    SND_BGMRequest(g_FairyMusicSavedBGM);
     Fairy_DrawMusicRoom(0x32, 0x28);
     g_CommuSubStep += 1;
 }
@@ -138,8 +138,8 @@ MATCH void Fairy_RestoreMusicRoomBGM(void) {
 /* func_801D1124 */
 MATCH void Fairy_PlayRestoredBGM(void) {
     if (EMI_IsReady() != 0) {
-        SND_BGMPlay(D_801D1944, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-        D_801D1948 = 0;
+        SND_BGMPlay(g_FairyMusicSavedBGM, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+        g_FairyMusicSlideTimer = 0;
         g_CommuSubStep += 1;
     }
     Fairy_DrawMusicRoom(0x32, 0x28);
@@ -149,10 +149,10 @@ MATCH void Fairy_PlayRestoredBGM(void) {
 MATCH void Fairy_SlideOutMusicRoom(void) {
     u8 count;
 
-    count      = D_801D1948 + 1;
-    D_801D1948 = count;
+    count                  = g_FairyMusicSlideTimer + 1;
+    g_FairyMusicSlideTimer = count;
     Fairy_DrawMusicRoom(0x32, (s16)(0x28 - count * 0x32));
-    if (D_801D1948 == 4) {
+    if (g_FairyMusicSlideTimer == 4) {
         MESSAGE_START_WAIT(MSG_AREA175_THANKS_COME_BACK);
         g_CommuSubStep += 1;
     }
@@ -176,25 +176,27 @@ MATCH static void Fairy_DrawMusicRoom(s16 x, s16 y) {
     UI_WindowDrawOutline(x + 8, y + 8, 0xCA, 0x5E, 0);
     UI_WindowDrawOutline(x + 0x10, y + 0x12, 0xBC, 0x22, 1);
 
-    if (g_SaveData.snd_bgm_id == D_801D1918[D_801D1940]) {
-        UI_TextDraw(x + 0x14, y + 0x17, 2, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, D_801D1940 + 0x271));
+    if (g_SaveData.snd_bgm_id == g_FairyMusicTrackIds[g_FairyMusicTrackIndex]) {
+        UI_TextDraw(x + 0x14, y + 0x17, 2, TEXT_LENGTH_MAX,
+                    MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMusicTrackIndex + 0x271));
     } else {
-        UI_TextDraw(x + 0x14, y + 0x17, 0, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, D_801D1940 + 0x271));
+        UI_TextDraw(x + 0x14, y + 0x17, 0, TEXT_LENGTH_MAX,
+                    MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, g_FairyMusicTrackIndex + 0x271));
     }
 
     FAKE_NO_PROTO(UI_WindowDraw)(x + 0x48, y + 0x3C, 0x7C, 0xE, 1, (s8)g_SaveData.window_style);
     UI_WindowDrawOutline(x + 0x48, y + 0x3C, 0x7C, 0xE, 1);
 
     if (g_SndMono == 0) {
-        Fairy_DrawFontText(x + 0x10, y + 0x40, 0, D_801D1904);
+        Fairy_DrawFontText(x + 0x10, y + 0x40, 0, g_FairyMusicStereoLabel);
     } else {
-        Fairy_DrawFontText(x + 0x10, y + 0x40, 0, D_801D1908);
+        Fairy_DrawFontText(x + 0x10, y + 0x40, 0, g_FairyMusicMonoLabel);
     }
-    Fairy_DrawFontText(x + 0x20, y + 0x54, 0, D_801D190C);
-    UI_TextDrawString(x + 0x44, y + 0x54, 0, 3, D_801D18F4);
-    UI_TextDrawString(x + 0x5C, y + 0x54, 3, 1, D_801D18F8);
-    UI_TextDrawString(x + 0x94, y + 0x54, 0, 3, D_801D18F4);
-    UI_TextDrawString(x + 0xAC, y + 0x54, 3, 1, D_801D18FC);
+    Fairy_DrawFontText(x + 0x20, y + 0x54, 0, g_FairyMusicControlsLabel);
+    UI_TextDrawString(x + 0x44, y + 0x54, 0, 3, g_FairyMusicArrowLabel);
+    UI_TextDrawString(x + 0x5C, y + 0x54, 3, 1, g_FairyMusicPlayGlyph);
+    UI_TextDrawString(x + 0x94, y + 0x54, 0, 3, g_FairyMusicArrowLabel);
+    UI_TextDrawString(x + 0xAC, y + 0x54, 3, 1, g_FairyMusicExitGlyph);
 
     sums[0] = 0;
     sums[1] = 0;
@@ -271,11 +273,9 @@ MATCH static void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text) {
     }
 }
 
-MATCH static void func_801D18AC(void) {
-    u8* state;
-
-    state = &g_SaveData.scene_event.step;
-    *state += 1;
+/* func_801D18AC */
+MATCH static void Fairy_AdvanceMusicEventStep(void) {
+    COMMU_STEP_SCENE_EVENT();
 }
 
 /* Text strings of the scene, ahead of its code. */
@@ -289,31 +289,41 @@ static const char s_gap_801D0C3C[8]  = "TITLE";
 void Fairy_EndCommuScene(void);
 
 /* D_801D18C8 */
-Callback g_Commu03StepHandlers[3]      = {Fairy_RunMusicRoomOpen, Fairy_RunMusicRoomSelect, Fairy_RunMusicRoomClose};
+Callback   g_Commu03StepHandlers[3]      = {Fairy_RunMusicRoomOpen, Fairy_RunMusicRoomSelect, Fairy_RunMusicRoomClose};
 /* D_801D18D4 */
-Callback g_Commu03Step0StepHandlers[2] = {Fairy_InitMusicRoom, Fairy_SlideInMusicRoom};
+Callback   g_Commu03Step0StepHandlers[2] = {Fairy_InitMusicRoom, Fairy_SlideInMusicRoom};
 /* D_801D18DC */
-Callback g_Commu03Step1StepHandlers[2] = {Fairy_SelectMusicTrack, Fairy_PlayMusicTrack};
+Callback   g_Commu03Step1StepHandlers[2] = {Fairy_SelectMusicTrack, Fairy_PlayMusicTrack};
 /* D_801D18E4 */
-Callback g_Commu03Step2StepHandlers[4] = {Fairy_RestoreMusicRoomBGM, Fairy_PlayRestoredBGM, Fairy_SlideOutMusicRoom,
-                                          Fairy_EndCommuScene};
-u8       D_801D18F4[]                  = ">>>";
-u8       D_801D18F8[8]                 = {
-    0x81, 0x00, 0x00, 0x00, 0x82, 0x00, 0x00, 0x00,
+Callback   g_Commu03Step2StepHandlers[4] = {Fairy_RestoreMusicRoomBGM, Fairy_PlayRestoredBGM, Fairy_SlideOutMusicRoom,
+                                            Fairy_EndCommuScene};
+/* D_801D18F4 */
+u8         g_FairyMusicArrowLabel[FAIRY_MUSIC_GLYPH_LENGTH] = ">>>";
+/* D_801D18F8 */
+u8         g_FairyMusicPlayGlyph[FAIRY_MUSIC_GLYPH_LENGTH]  = {0x81, 0x00, 0x00, 0x00};
+/* D_801D18FC */
+u8         g_FairyMusicExitGlyph[FAIRY_MUSIC_GLYPH_LENGTH]  = {0x82, 0x00, 0x00, 0x00};
+static u8* s_gap_801D1900                                   = (u8*)s_gap_801D0C3C;
+/* D_801D1904 */
+u8*        g_FairyMusicStereoLabel                          = (u8*)s_gap_801D0C34;
+/* D_801D1908 */
+u8*        g_FairyMusicMonoLabel                            = (u8*)s_gap_801D0C2C;
+/* D_801D190C */
+u8*        g_FairyMusicControlsLabel                        = (u8*)s_gap_801D0C1C;
+static u8* s_gap_801D1910                                   = (u8*)s_gap_801D0C0C;
+static u8* s_gap_801D1914                                   = (u8*)s_gap_801D0C04;
+/* D_801D1918 */
+u8         g_FairyMusicTrackIds[FAIRY_MUSIC_TRACK_COUNT]    = {
+    0x00, 0x07, 0x0B, 0x0E, 0x42, 0x28, 0x47, 0x09, 0x1F, 0x25, 0x30, 0x20, 0x5B, 0x39,
+    0x3F, 0x55, 0x66, 0x83, 0x41, 0x7D, 0x11, 0x1B, 0x08, 0x23, 0x2D, 0x17, 0x33, 0x8B,
+    0x74, 0x86, 0x18, 0x1A, 0x0F, 0x38, 0x50, 0x52, 0x3C, 0x6B, 0x6F, 0x8E,
 };
-static u8* s_gap_801D1900 = (u8*)s_gap_801D0C3C;
-u8*        D_801D1904     = (u8*)s_gap_801D0C34;
-u8*        D_801D1908     = (u8*)s_gap_801D0C2C;
-u8*        D_801D190C     = (u8*)s_gap_801D0C1C;
-static u8* s_gap_801D1910 = (u8*)s_gap_801D0C0C;
-static u8* s_gap_801D1914 = (u8*)s_gap_801D0C04;
-u8         D_801D1918[44] = {
-    0x00, 0x07, 0x0B, 0x0E, 0x42, 0x28, 0x47, 0x09, 0x1F, 0x25, 0x30, 0x20, 0x5B, 0x39, 0x3F,
-    0x55, 0x66, 0x83, 0x41, 0x7D, 0x11, 0x1B, 0x08, 0x23, 0x2D, 0x17, 0x33, 0x8B, 0x74, 0x86,
-    0x18, 0x1A, 0x0F, 0x38, 0x50, 0x52, 0x3C, 0x6B, 0x6F, 0x8E, 0x00, 0x00, 0x00, 0x00,
-};
-u8        D_801D1944     = 0x00;
-static u8 s_gap_801D1945 = 0x00;
-static u8 s_gap_801D1946 = 0x00;
-static u8 s_gap_801D1947 = 0x00;
-u8        D_801D1948     = 0x00;
+/* D_801D1940 */
+s16                     g_FairyMusicTrackIndex = 0;
+/* D_801D1944 */
+u8 g_FairyMusicSavedBGM ALIGNED(4)             = 0x00;
+static u8               s_gap_801D1945         = 0x00;
+static u8               s_gap_801D1946         = 0x00;
+static u8               s_gap_801D1947         = 0x00;
+/* D_801D1948 */
+u8                      g_FairyMusicSlideTimer = 0x00;

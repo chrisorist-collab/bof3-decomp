@@ -77,7 +77,7 @@ MATCH void FairyCasino_HighLowShuffleCards(void) {
     FairyCasino_DrawValueWindow(168, 16, 0);
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         i   = 9;
-        ptr = &D_801DB093;
+        ptr = &g_HighLowCardsEnd;
         do {
             *ptr = 0;
             i -= 1;
@@ -365,7 +365,8 @@ MATCH void FairyCasino_HighLowShowResult(void) {
             UI_MessageStartArea(MSG_AREA175_HIGH_LOW_LOST);
         } else {
             g_CasinoStake =
-                (g_CasinoStake * D_801DAC34[g_CasinoPayoutSet][(s8)g_HighLowCardIndex - 1] + 50) / PERCENT_FULL;
+                (g_CasinoStake * g_CasinoHighLowMultipliers[g_CasinoPayoutSet][(s8)g_HighLowCardIndex - 1] + 50) /
+                PERCENT_FULL;
             UI_MessageStartArea(MSG_AREA175_HIGH_LOW_WON);
         }
         g_GameRequest = GAME_REQUEST_MESSAGE;
@@ -518,7 +519,7 @@ MATCH static void FairyCasino_DrawCardRow(s32 count, s32 shown, s32 chosen) {
     for (i = 0; i < (u8)count; i++) {
         y = 0x6C;
         if (i <= selected && selected != 0 && i != 0) {
-            if (D_801DB089[i] == 0) {
+            if (g_HighLowGuesses[i] == 0) {
                 y = 0x64;
             } else {
                 y = 0x74;
@@ -596,19 +597,19 @@ MATCH static void FairyCasino_DrawColumnPanel(s16 x, s16 y, u8 column, u8 style)
             left = x;
             FairyCasino_DrawFramePiece(left, y, 0xA);
             text_x = left + 6;
-            UI_TextDraw(column ? text_x + 4 : text_x, y + 3, UI_TEXT_NORMAL, 4, D_801DAC54[column]);
+            UI_TextDraw(column ? text_x + 4 : text_x, y + 3, UI_TEXT_NORMAL, 4, g_CasinoColumnLabels[column]);
             break;
         case 1:
             left = x;
             FairyCasino_DrawFramePiece(left, y, 9);
             text_x = left + 6;
-            UI_TextDraw(column ? text_x + 4 : text_x, y + 3, UI_TEXT_NORMAL, 3, D_801DAC54[column]);
+            UI_TextDraw(column ? text_x + 4 : text_x, y + 3, UI_TEXT_NORMAL, 3, g_CasinoColumnLabels[column]);
             break;
         case 2:
             left = x;
             FairyCasino_DrawFramePiece(left, y, 0xA);
             text_x = left + 6;
-            UI_TextDraw(column ? text_x + 4 : text_x, y + 3, UI_TEXT_DIM, 3, D_801DAC54[column]);
+            UI_TextDraw(column ? text_x + 4 : text_x, y + 3, UI_TEXT_DIM, 3, g_CasinoColumnLabels[column]);
             break;
     }
 }
@@ -666,9 +667,9 @@ MATCH static void FairyCasino_DrawFramePiece(s32 x, s32 y, s32 index) {
     SetSprt(sprt);
     index = (u8)index * 4;
     setXY0(sprt, x, y);
-    setWH(sprt, D_801DAC60[index + 2], D_801DAC60[index + 3]);
+    setWH(sprt, g_CasinoFramePieces[index + 2], g_CasinoFramePieces[index + 3]);
     PSX_SET_NEUTRAL_RGB(sprt);
-    setUV0(sprt, D_801DAC60[index], D_801DAC60[index + 1]);
+    setUV0(sprt, g_CasinoFramePieces[index], g_CasinoFramePieces[index + 1]);
     sprt->clut = getClut(112, 482);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }
@@ -703,11 +704,11 @@ MATCH static void FairyCasino_DrawFrame(s16 x, s16 y) {
 MATCH void FairyCasino_DrawZennyWindow(s32 x, s32 y) {
     UI_WindowDraw(x + 1, y + 1, 0x6A, 0x28, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
     FairyCasino_DrawFrame(x, y);
-    UI_TextDraw(x + 0x24, y + 7, UI_TEXT_NORMAL, 4, D_801DACA8);
-    TEXT_Format(g_UITextFormatBuffer, D_801D0C04, g_SaveData.zenny);
+    UI_TextDraw(x + 0x24, y + 7, UI_TEXT_NORMAL, 4, g_CasinoCashLabel);
+    TEXT_Format(g_UITextFormatBuffer, g_CasinoFormat7d, g_SaveData.zenny);
     y = (s16)(y + 0x18);
     UI_TextDrawASCII(x + 0x16, y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
-    UI_TextDraw(x + 0x4E, y, UI_TEXT_NORMAL, 1, D_801DACAC);
+    UI_TextDraw(x + 0x4E, y, UI_TEXT_NORMAL, 1, g_CasinoZennyGlyph);
 }
 
 /* Draws the fairy casino value window; mode is the digit width the value is aligned to. */
@@ -720,41 +721,41 @@ MATCH void FairyCasino_DrawValueWindow(s32 x, s32 y, u8 mode) {
     y2 = y;
     UI_WindowDraw(x + 1, y + 1, 0x6A, 0x28, UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
     FairyCasino_DrawFrame(x, y);
-    UI_TextDraw(x + 0x2C, y + 7, UI_TEXT_NORMAL, 3, D_801DACB0);
+    UI_TextDraw(x + 0x2C, y + 7, UI_TEXT_NORMAL, 3, g_CasinoPotLabel);
     switch (mode) {
         case 2:
             if (g_CasinoStake < 10) {
-                TEXT_Format(g_UITextFormatBuffer, D_801D0C08, g_CasinoStake);
+                TEXT_Format(g_UITextFormatBuffer, g_CasinoFormat02d, g_CasinoStake);
                 UI_TextDrawASCII(x + 0x3E, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             } else {
-                TEXT_Format(g_UITextFormatBuffer, D_801D0C04, g_CasinoStake);
+                TEXT_Format(g_UITextFormatBuffer, g_CasinoFormat7d, g_CasinoStake);
                 UI_TextDrawASCII(x + 0x16, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             }
             break;
         case 3:
             if (g_CasinoStake < 100) {
-                TEXT_Format(g_UITextFormatBuffer, D_801D0C10, g_CasinoStake);
+                TEXT_Format(g_UITextFormatBuffer, g_CasinoFormat03d, g_CasinoStake);
                 UI_TextDrawASCII(x + 0x36, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             } else {
-                TEXT_Format(g_UITextFormatBuffer, D_801D0C04, g_CasinoStake);
+                TEXT_Format(g_UITextFormatBuffer, g_CasinoFormat7d, g_CasinoStake);
                 UI_TextDrawASCII(x + 0x16, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             }
             break;
         case 4:
             if (g_CasinoStake < 1000) {
-                TEXT_Format(g_UITextFormatBuffer, D_801D0C18, g_CasinoStake);
+                TEXT_Format(g_UITextFormatBuffer, g_CasinoFormat04d, g_CasinoStake);
                 UI_TextDrawASCII(x + 0x2E, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             } else {
-                TEXT_Format(g_UITextFormatBuffer, D_801D0C04, g_CasinoStake);
+                TEXT_Format(g_UITextFormatBuffer, g_CasinoFormat7d, g_CasinoStake);
                 UI_TextDrawASCII(x + 0x16, y + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             }
             break;
         default:
-            TEXT_Format(g_UITextFormatBuffer, D_801D0C04, g_CasinoStake);
+            TEXT_Format(g_UITextFormatBuffer, g_CasinoFormat7d, g_CasinoStake);
             UI_TextDrawASCII(x2 + 0x16, y2 + 0x18, UI_TEXT_NORMAL, g_UITextFormatBuffer);
             break;
     }
-    UI_TextDraw(x2 + 0x4E, y2 + 0x18, UI_TEXT_NORMAL, 1, D_801DACB4);
+    UI_TextDraw(x2 + 0x4E, y2 + 0x18, UI_TEXT_NORMAL, 1, g_CasinoPotZennyGlyph);
 }
 
 /* func_801D3568 */
@@ -768,7 +769,7 @@ MATCH void FairyCasino_NumbersUpdateStart(void) {
 }
 
 /* func_801D35E0 */
-MATCH void FairyCasino_StartBGM_801D35E0(void) {
+MATCH void FairyCasino_NumbersStartBGM(void) {
     /* Plain pointers: const lifts the two reads above the g_Commu02SavedBGM store. */
     u8* cues;
     u8* sequences;
@@ -989,19 +990,19 @@ MATCH void FairyCasino_NumbersScoreGuess(void) {
     g_Commu02Scratch.bytes[(s8)g_Commu02Selection * 5 + 6] = hits;
     g_Commu02Scratch.bytes[(s8)g_Commu02Selection * 5 + 7] = blows;
     if (hits != 3) {
-        TEXT_Format(g_TextVariables[0], D_801D0C20, hits);
-        TEXT_Format(&g_TextVariables[0][0x20], D_801D0C20, blows);
+        TEXT_Format(g_TextVariables[0], g_CasinoFormatInt, hits);
+        TEXT_Format(&g_TextVariables[0][0x20], g_CasinoFormatInt, blows);
         UI_MessageStartArea(MSG_AREA175_SHOW_HITS_BLOWS);
         g_CommuSubStep++;
     } else {
-        TEXT_Format(g_TextVariables[0], D_801D0C20, (s8)g_Commu02Selection + 1);
+        TEXT_Format(g_TextVariables[0], g_CasinoFormatInt, (s8)g_Commu02Selection + 1);
         if ((g_Commu02ChoiceCursor = RANDOM_MASK(3)) >= 3) {
             g_Commu02ChoiceCursor -= RANDOM_MASK(3);
             g_Commu02ChoiceCursor =
                 (g_Commu02ChoiceCursor < 0) ? 0 : ((g_Commu02ChoiceCursor < 3) ? g_Commu02ChoiceCursor : 2);
         }
         index  = ((s8)g_Commu02Selection * 3 + g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
-        record = Item_GetRecord(D_801DAD00[0][index + 1], D_801DAD00[0][index]);
+        record = Item_GetRecord(g_CasinoNumbersPrizes[0][index + 1], g_CasinoNumbersPrizes[0][index]);
         for (i = 0; i < 12; i++) {
             g_TextVariables[1][i] = record[i];
         }
@@ -1092,8 +1093,8 @@ MATCH void FairyCasino_NumbersGivePrize(void) {
         u8 item;
 
         index    = ((s8)g_Commu02Selection * 3 + (s8)g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
-        category = D_801DAD00[0][index + 1];
-        item     = D_801DAD00[0][index];
+        category = g_CasinoNumbersPrizes[0][index + 1];
+        item     = g_CasinoNumbersPrizes[0][index];
         if (!(u8)Item_Add(category, item, HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_CASINO, category, item), 0)) {
             UI_MessageStartArea(MSG_AREA175_ITEMS_FULL_DISCARD);
             *state = GAME_REQUEST_MESSAGE;
@@ -1151,7 +1152,7 @@ MATCH void FairyCasino_DrawNumbers(void) {
             FairyCasino_DrawZennyWindow(0xCC, 0x10);
             FairyCasino_DrawValueWindow(0xCC, 0x3C, 0);
             if (g_Commu02Tick == 4) {
-                if (D_801F294F == 0) {
+                if (g_CommuExitFlag == 0) {
                     g_CommuSubStep    = 0;
                     g_CommuSubSubStep = 0;
                 } else {
@@ -1170,7 +1171,7 @@ MATCH void FairyCasino_DrawNumbers(void) {
                 g_CommuStep       = 2;
                 g_CommuSubStep    = 0;
                 g_CommuSubSubStep = 0;
-                D_801F294F        = 0;
+                g_CommuExitFlag   = 0;
             }
         }
     } else {
@@ -1183,7 +1184,7 @@ MATCH void FairyCasino_DrawNumbers(void) {
 }
 
 /* func_801D4840 */
-MATCH void FairyCasino_RestoreBGM_801D4840(void) {
+MATCH void FairyCasino_NumbersRestoreBGM(void) {
     s32 bgm_offset;
     u8* step;
 
@@ -1236,41 +1237,41 @@ MATCH static void FairyCasino_DrawGuessRecord(s16 x, s16 y, u8 flag) {
         sel = g_Commu02Selection;
         if (i == sel) {
             if (flag == 0) {
-                TEXT_FormatLiteral(g_UITextFormatBuffer, D_801DAD60);
+                TEXT_FormatLiteral(g_UITextFormatBuffer, g_CasinoBlankGuess);
                 ry = (s16)(y + dy);
                 UI_TextDrawASCII(x + 6, ry, UI_TEXT_NORMAL, g_UITextFormatBuffer);
-                TEXT_FormatLiteral(g_UITextFormatBuffer, D_801DAD64);
+                TEXT_FormatLiteral(g_UITextFormatBuffer, g_CasinoBlankScore);
                 UI_TextDrawASCII(x + 0x2F, ry, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
                 UI_TextDrawASCII(x + 0x43, ry, 1, g_UITextFormatBuffer);
             } else {
-                TEXT_Format(g_UITextFormatBuffer, D_801D0C24, g_Commu02Scratch.bytes[k], g_Commu02Scratch.bytes[k + 1],
-                            g_Commu02Scratch.bytes[k + 2]);
+                TEXT_Format(g_UITextFormatBuffer, g_CasinoFormat3d, g_Commu02Scratch.bytes[k],
+                            g_Commu02Scratch.bytes[k + 1], g_Commu02Scratch.bytes[k + 2]);
                 ry = (s16)(y + dy);
                 UI_TextDrawASCII(x + 6, ry, UI_TEXT_NORMAL, g_UITextFormatBuffer);
-                TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_Commu02Scratch.bytes[k + 3]);
+                TEXT_Format(g_UITextFormatBuffer, g_CasinoFormatInt, g_Commu02Scratch.bytes[k + 3]);
                 UI_TextDrawASCII(x + 0x2F, ry, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
-                TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_Commu02Scratch.bytes[k + 4]);
+                TEXT_Format(g_UITextFormatBuffer, g_CasinoFormatInt, g_Commu02Scratch.bytes[k + 4]);
                 UI_TextDrawASCII(x + 0x43, ry, 1, g_UITextFormatBuffer);
             }
-            UI_TextDrawGlyphString(x + 0x39, y + gy, UI_TEXT_NORMAL, D_801D0C2C);
+            UI_TextDrawGlyphString(x + 0x39, y + gy, UI_TEXT_NORMAL, g_CasinoDashGlyph);
         } else if (i < sel) {
-            TEXT_Format(g_UITextFormatBuffer, D_801D0C24, g_Commu02Scratch.bytes[k], g_Commu02Scratch.bytes[k + 1],
-                        g_Commu02Scratch.bytes[k + 2]);
+            TEXT_Format(g_UITextFormatBuffer, g_CasinoFormat3d, g_Commu02Scratch.bytes[k],
+                        g_Commu02Scratch.bytes[k + 1], g_Commu02Scratch.bytes[k + 2]);
             ry = (s16)(y + dy);
             UI_TextDrawASCII(x + 6, ry, UI_TEXT_NORMAL, g_UITextFormatBuffer);
-            TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_Commu02Scratch.bytes[k + 3]);
+            TEXT_Format(g_UITextFormatBuffer, g_CasinoFormatInt, g_Commu02Scratch.bytes[k + 3]);
             UI_TextDrawASCII(x + 0x2F, ry, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
-            TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_Commu02Scratch.bytes[k + 4]);
+            TEXT_Format(g_UITextFormatBuffer, g_CasinoFormatInt, g_Commu02Scratch.bytes[k + 4]);
             UI_TextDrawASCII(x + 0x43, ry, 1, g_UITextFormatBuffer);
-            UI_TextDrawGlyphString(x + 0x39, y + gy, UI_TEXT_NORMAL, D_801D0C2C);
+            UI_TextDrawGlyphString(x + 0x39, y + gy, UI_TEXT_NORMAL, g_CasinoDashGlyph);
         } else {
-            TEXT_FormatLiteral(g_UITextFormatBuffer, D_801DAD60);
+            TEXT_FormatLiteral(g_UITextFormatBuffer, g_CasinoBlankGuess);
             ry = (s16)(y + dy);
             UI_TextDrawASCII(x + 6, ry, UI_TEXT_DIM, g_UITextFormatBuffer);
-            TEXT_FormatLiteral(g_UITextFormatBuffer, D_801DAD64);
+            TEXT_FormatLiteral(g_UITextFormatBuffer, g_CasinoBlankScore);
             UI_TextDrawASCII(x + 0x2F, ry, UI_TEXT_DIM, g_UITextFormatBuffer);
             UI_TextDrawASCII(x + 0x43, ry, UI_TEXT_DIM, g_UITextFormatBuffer);
-            UI_TextDrawGlyphString(x + 0x39, y + gy, UI_TEXT_DIM, D_801D0C2C);
+            UI_TextDrawGlyphString(x + 0x39, y + gy, UI_TEXT_DIM, g_CasinoDashGlyph);
         }
     }
 }
@@ -1383,11 +1384,11 @@ MATCH void Fairy_RollWordPhrase(void) {
     g_Commu02Scratch.words.count[2] = 0;
     g_Commu02Scratch.words.count[3] = 0;
     for (row = 0; row < 9; row++) {
-        digit = D_801DAD90[(s8)g_Commu02Selection][row];
+        digit = g_WordPhraseLayouts[(s8)g_Commu02Selection][row];
         if (digit == 9) {
             break;
         }
-        value = Fairy_RollWordIndex(D_801DADD8[digit][1]);
+        value = Fairy_RollWordIndex(g_WordPhraseRanges[digit][1]);
         for (;;) {
             for (i = 0; i < g_Commu02Scratch.words.count[digit]; i++) {
                 if (g_Commu02Scratch.words.picked[digit * 10 + i] != (u8)value) {
@@ -1401,7 +1402,7 @@ MATCH void Fairy_RollWordPhrase(void) {
                 break;
             }
             value++;
-            if ((u8)value >= D_801DADD8[digit][1]) {
+            if ((u8)value >= g_WordPhraseRanges[digit][1]) {
                 value = 0;
             }
         }
@@ -1409,7 +1410,7 @@ MATCH void Fairy_RollWordPhrase(void) {
         g_Commu02Scratch.words.picked[digit * 10 + g_Commu02Scratch.words.count[digit]] = value;
         g_Commu02Scratch.words.count[digit]++;
 
-        id  = (u8)value + D_801DADD8[digit][0];
+        id  = (u8)value + g_WordPhraseRanges[digit][0];
         src = MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, id + 0x100);
         for (; i < TEXT_VARIABLE_LENGTH; i++) {
             g_TextVariables[row][i] = *src;
@@ -1422,7 +1423,7 @@ MATCH void Fairy_RollWordPhrase(void) {
 
     roll = RANDOM_MASK(0x7);
     for (digit = 0; digit < 3; digit++) {
-        if (roll >= D_801DADE0[digit][0]) {
+        if (roll >= g_WordPhrasePatterns[digit][0]) {
             break;
         }
     }
@@ -1434,38 +1435,38 @@ MATCH void Fairy_RollWordPhrase(void) {
 
     if RANDOM_MASK (1) {
         row = 0;
-        if (g_Commu02Scratch.words.count[D_801DADE0[digit][1]] - 1 > 0) {
+        if (g_Commu02Scratch.words.count[g_WordPhrasePatterns[digit][1]] - 1 > 0) {
             do {
                 if RANDOM_MASK (1) {
                     break;
                 }
                 row++;
-            } while (row < g_Commu02Scratch.words.count[D_801DADE0[digit][1]] - 1);
+            } while (row < g_Commu02Scratch.words.count[g_WordPhrasePatterns[digit][1]] - 1);
         }
-        g_WordPhraseFirst =
-            D_801DADD8[D_801DADE0[digit][1]][0] + g_Commu02Scratch.words.picked[D_801DADE0[digit][1] * 10 + row];
+        g_WordPhraseFirst = g_WordPhraseRanges[g_WordPhrasePatterns[digit][1]][0] +
+                            g_Commu02Scratch.words.picked[g_WordPhrasePatterns[digit][1] * 10 + row];
     } else {
-        g_WordPhraseFirst =
-            D_801DADD8[D_801DADE0[digit][1]][0] + Fairy_RollWordIndex(D_801DADD8[D_801DADE0[digit][1]][1]);
+        g_WordPhraseFirst = g_WordPhraseRanges[g_WordPhrasePatterns[digit][1]][0] +
+                            Fairy_RollWordIndex(g_WordPhraseRanges[g_WordPhrasePatterns[digit][1]][1]);
     }
 
-    if (D_801DADE0[digit][2] == 0xFF) {
+    if (g_WordPhrasePatterns[digit][2] == 0xFF) {
         g_WordPhraseSecond = 0xFF;
     } else if RANDOM_MASK (1) {
         row = 0;
-        if (g_Commu02Scratch.words.count[D_801DADE0[digit][2]] - 1 > 0) {
+        if (g_Commu02Scratch.words.count[g_WordPhrasePatterns[digit][2]] - 1 > 0) {
             do {
                 if RANDOM_MASK (1) {
                     break;
                 }
                 row++;
-            } while (row < g_Commu02Scratch.words.count[D_801DADE0[digit][2]] - 1);
+            } while (row < g_Commu02Scratch.words.count[g_WordPhrasePatterns[digit][2]] - 1);
         }
-        g_WordPhraseSecond =
-            D_801DADD8[D_801DADE0[digit][2]][0] + g_Commu02Scratch.words.picked[D_801DADE0[digit][2] * 10 + row];
+        g_WordPhraseSecond = g_WordPhraseRanges[g_WordPhrasePatterns[digit][2]][0] +
+                             g_Commu02Scratch.words.picked[g_WordPhrasePatterns[digit][2] * 10 + row];
     } else {
-        g_WordPhraseSecond =
-            D_801DADD8[D_801DADE0[digit][2]][0] + Fairy_RollWordIndex(D_801DADD8[D_801DADE0[digit][2]][1]);
+        g_WordPhraseSecond = g_WordPhraseRanges[g_WordPhrasePatterns[digit][2]][0] +
+                             Fairy_RollWordIndex(g_WordPhraseRanges[g_WordPhrasePatterns[digit][2]][1]);
     }
 
     g_Commu02Tick = 0;
@@ -1609,7 +1610,7 @@ MATCH static void Fairy_DrawWordPhrase(void) {
     g_UITextFormatBuffer[i] = STRING_SPACE;
     i++;
     for (j = 0; j < 5; j++) {
-        g_UITextFormatBuffer[i] = D_801457E8[D_801F2948[5]][j];
+        g_UITextFormatBuffer[i] = g_FairySavedNames[g_FairyActiveActor[5]][j];
         i++;
     }
     g_UITextFormatBuffer[i] = STRING_END;
@@ -1758,7 +1759,7 @@ MATCH void Fairy_NameFairyWaitPickAnswer(void) {
     u8 step;
 
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-        if (D_801F2944 == 0) {
+        if (g_CommuChoicePrimary == 0) {
             step = 6;
         } else {
             g_Commu02Tick = 5;
@@ -1790,7 +1791,7 @@ MATCH void Fairy_NameFairyStartConfirm(void) {
 /* func_801D64E0 */
 MATCH void Fairy_NameFairyWaitConfirm(void) {
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-        if (D_801F2945 != 0) {
+        if (g_CommuChoiceSecondary != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
             g_Commu02Tick = 0;
             g_CommuSubSubStep += 1;
@@ -1828,7 +1829,7 @@ MATCH void Fairy_NameFairyEntrySlideIn(void) {
     Fairy_DrawNameGrid(g_NameEntryPage, 0x18, g_Commu02Tick * 30 + 0x67, g_NameEntryColumn, g_NameEntryRow);
     g_Commu02Tick -= 1;
     if (g_Commu02Tick == 0) {
-        tbl  = D_801457E8;
+        tbl  = g_FairySavedNames;
         dest = g_Commu02Scratch.bytes;
         for (i = 0; i < 5; i++, dest++) {
             letter = tbl[Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK][i];
@@ -1891,7 +1892,7 @@ MATCH void Fairy_NameFairyEntrySlideOut(void) {
 MATCH void Fairy_NameFairyWaitLike(void) {
     Fairy_DrawFairyBox(0x44, 0x32, Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, 1);
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-        if (D_801F2945 == 0) {
+        if (g_CommuChoiceSecondary == 0) {
             g_Commu02Tick = 0;
             g_CommuSubSubStep += 1;
             return;
@@ -2090,7 +2091,7 @@ MATCH void Fairy_NameMemberWaitPickAnswer(void) {
     u8 step;
 
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-        if (D_801F2944 == 0) {
+        if (g_CommuChoicePrimary == 0) {
             step = 6;
         } else {
             g_Commu02Tick = 4;
@@ -2122,7 +2123,7 @@ MATCH void Fairy_NameMemberStartConfirm(void) {
 /* func_801D7548 */
 MATCH void Fairy_NameMemberWaitConfirm(void) {
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-        if (D_801F2945 != 0) {
+        if (g_CommuChoiceSecondary != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
             g_Commu02Tick = 0;
             g_CommuSubSubStep += 1;
@@ -2209,7 +2210,7 @@ MATCH void Fairy_NameMemberEntrySlideOut(void) {
             if (g_Commu02Scratch.bytes[0] == 0) {
                 for (i = 0; i < 5; i++) {
                     g_Commu02Scratch.bytes[i] =
-                        D_801DB058[Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK][i];
+                        g_DefaultMemberNames[Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK][i];
                 }
             }
             MESSAGE_START_WAIT(MSG_AREA175_ASK_LIKE_NICKNAME);
@@ -2226,7 +2227,7 @@ MATCH void Fairy_NameMemberEntrySlideOut(void) {
 MATCH void Fairy_NameMemberWaitLike(void) {
     Fairy_DrawMemberWindow(0x20, 0x2B, Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK, 1);
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-        if (D_801F2945 == 0) {
+        if (g_CommuChoiceSecondary == 0) {
             g_Commu02Tick = 0;
             g_CommuSubSubStep += 1;
             return;
@@ -2285,7 +2286,7 @@ MATCH void Fairy_StartEndMessage(void) {
 }
 
 /* func_801D7E30 */
-MATCH void Fairy_EndCommuScene_801D7E30(void) {
+MATCH void Fairy_EndNicknameScene(void) {
     COMMU_ADVANCE_STEP();
 }
 
@@ -2419,7 +2420,7 @@ MATCH static void Fairy_DrawStatBar(s16 x, s16 y, s32 width, u8 index) {
     u8*      color;
     s16      middle;
 
-    memcpy(colors, D_801D0C30, sizeof(colors));
+    memcpy(colors, g_FairyStatBarColors, sizeof(colors));
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
     prim->x0 = x;
@@ -2467,9 +2468,9 @@ MATCH static void Fairy_DrawCellSprite(s32 x_in, s32 y_in, s32 index) {
     sprt = GFX_CURSOR(SPRT);
     SetSprt(sprt);
     setXY0(sprt, x, y);
-    setUV0(sprt, D_801DAE88[slot][0], D_801DAE88[slot][1]);
-    setWH(sprt, D_801DAE88[slot][2], D_801DAE88[slot][3]);
-    sprt->clut = getClut(D_801DAE88[slot][4], D_801DAE88[slot][5] + 0x1E0);
+    setUV0(sprt, g_FairyCellSprites[slot][0], g_FairyCellSprites[slot][1]);
+    setWH(sprt, g_FairyCellSprites[slot][2], g_FairyCellSprites[slot][3]);
+    sprt->clut = getClut(g_FairyCellSprites[slot][4], g_FairyCellSprites[slot][5] + 0x1E0);
     PSX_SET_NEUTRAL_RGB(sprt);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
 }

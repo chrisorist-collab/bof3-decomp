@@ -14,9 +14,20 @@ Fairy_SlideOutMusicRoom = { addr = 0x801D1184, type = "func", source = "Music ro
 Fairy_EndCommuScene = { addr = 0x801D121C, type = "func", source = "Last slot of g_Commu03Step2StepHandlers; adds 1 to g_SceneEventStep unless g_GameRequest is GAME_REQUEST_MESSAGE." }
 Fairy_DrawMusicRoom = { addr = 0x801D1250, type = "func", source = "Draws the music room window: the track title, the volume labels and the left and right volume bars." }
 Fairy_DrawFontText = { addr = 0x801D1714, type = "func", source = "Draws a text string with the font sheet sprites." }
+Fairy_AdvanceMusicEventStep = { addr = 0x801D18AC, type = "func", source = "Advances the scene event step byte." }
 g_Commu03StepHandlers = { addr = 0x801D18C8, type = "Callback", size = 0xC, source = "the 3 step handlers of the commu03 scene, called by func_801D0C44 (the overlay entry) and indexed by the commu step byte g_CommuStep" }
 g_Commu03Step0StepHandlers = { addr = 0x801D18D4, type = "Callback", size = 0x8, source = "2 sub-step handlers of step 0 of the commu03 scene, called by func_801D0C80 (the step 0 handler) and indexed by the commu sub-step byte g_CommuSubStep" }
 g_Commu03Step1StepHandlers = { addr = 0x801D18DC, type = "Callback", size = 0x8, source = "2 sub-step handlers of step 1 of the commu03 scene, called by func_801D0DEC (the step 1 handler) and indexed by the commu sub-step byte g_CommuSubStep" }
 g_Commu03Step2StepHandlers = { addr = 0x801D18E4, type = "Callback", size = 0x10, source = "4 sub-step handlers of step 2 of the commu03 scene, called by func_801D1058 (the step 2 handler) and indexed by the commu sub-step byte g_CommuSubStep" }
+g_FairyMusicArrowLabel = { addr = 0x801D18F4, type = "u8", size = 0x4, source = "Arrow separator label (>>>) drawn in the music room controls row." }
+g_FairyMusicPlayGlyph = { addr = 0x801D18F8, type = "u8", size = 0x4, source = "Confirm button glyph drawn beside PLAY in the music room." }
+g_FairyMusicExitGlyph = { addr = 0x801D18FC, type = "u8", size = 0x4, source = "Cancel button glyph drawn beside EXIT in the music room." }
+g_FairyMusicStereoLabel = { addr = 0x801D1904, type = "u8*", size = 0x4, source = "Pointer to STEREO indicator label in the music room." }
+g_FairyMusicMonoLabel = { addr = 0x801D1908, type = "u8*", size = 0x4, source = "Pointer to MONO indicator label in the music room." }
+g_FairyMusicControlsLabel = { addr = 0x801D190C, type = "u8*", size = 0x4, source = "Pointer to PLAY/EXIT control legend in the music room." }
+g_FairyMusicTrackIds = { addr = 0x801D1918, type = "u8", size = 0x28, source = "Forty BGM track ids selectable in the fairy village music room." }
+g_FairyMusicTrackIndex = { addr = 0x801D1940, type = "s16", size = 0x2, source = "Currently selected track index in the fairy village music room." }
+g_FairyMusicSavedBGM = { addr = 0x801D1944, type = "u8", size = 0x1, source = "BGM id active before opening the music room, restored on close." }
+g_FairyMusicSlideTimer = { addr = 0x801D1948, type = "u8", size = 0x1, source = "Window slide-in and slide-out frame counter for the music room." }
 g_CommuStep = { addr = 0x801F294C, type = "u8", size = 0x1, source = "Fairy Village (commu) scene primary step index." }
 g_CommuSubStep = { addr = 0x801F294D, type = "u8", size = 0x1, source = "Fairy Village (commu) scene sub-step index." }

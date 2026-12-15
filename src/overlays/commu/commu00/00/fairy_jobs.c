@@ -18,22 +18,22 @@ MATCH void Fairy_SumClearBuildPower(void) {
     s32 type_10;
     s32 type_11;
 
-    type_10     = FAIRY_JOB_CLEAR;
-    type_11     = FAIRY_JOB_BUILD;
-    sum_10      = &D_801455C5;
-    sum_11      = sum_10 + 1;
-    *sum_10     = 0;
-    saved_value = sum_10;
-    new_var2    = sum_11;
-    D_801455C6  = 0;
+    type_10                = FAIRY_JOB_CLEAR;
+    type_11                = FAIRY_JOB_BUILD;
+    sum_10                 = &g_SaveData.fairy_job_sum;
+    sum_11                 = sum_10 + 1;
+    *sum_10                = 0;
+    saved_value            = sum_10;
+    new_var2               = sum_11;
+    g_FairyBuildPowerTotal = 0;
 
     for (i = 0; i < FAIRY_VILLAGE_COUNT; i++) {
         if (g_SaveData.fairy_jobs[i].active != 0) {
             type = g_SaveData.fairy_jobs[i].type;
             if (type == type_10) {
-                *saved_value += D_801F2706[i][0];
+                *saved_value += g_FairyBuildStats[i][0];
             } else if (type == type_11) {
-                *new_var2 += D_801F2706[i][0];
+                *new_var2 += g_FairyBuildStats[i][0];
             }
         }
     }
@@ -48,11 +48,11 @@ MATCH void Fairy_RollType8Labels(void) {
     s32 value;
     s16 candidate;
 
-    memcpy(caps, D_801EEC08, sizeof(caps));
+    memcpy(caps, g_FairyFortuneLabelCaps, sizeof(caps));
 
     for (row = 0; row < 3; row++) {
         for (count = 2; count >= 0; count--) {
-            D_801F2930[row][count] = 0;
+            g_FairyFortuneMessages[row][count] = 0;
         }
     }
 
@@ -68,14 +68,14 @@ MATCH void Fairy_RollType8Labels(void) {
             }
             candidate = (value & BYTE_MASK) + 0x9B;
             for (i = 0; i < 3; i++) {
-                if ((u16)candidate == D_801F2930[row][i]) {
+                if ((u16)candidate == g_FairyFortuneMessages[row][i]) {
                     break;
                 }
             }
             if ((u32)(candidate - 0x9F) < 2 || i < 3) {
                 continue;
             }
-            D_801F2930[row][count] = candidate;
+            g_FairyFortuneMessages[row][count] = candidate;
             count++;
         }
     }
@@ -174,7 +174,7 @@ MATCH static void Fairy_SetupJobActor(u8 source_index, u8 task_index) {
     SELF_SET(&g_Actors[task_index]);
     SELF(Actor)->vars[3] = 1;
 
-    if (D_801F2568[task_index][2] != 0) {
+    if (g_FairyJobSpawnSpots[task_index][2] != 0) {
         SELF(Actor)->header.mode       = 0;
         g_Actors[task_index].move_mode = 2;
         SELF(Actor)->header.step       = 1;
@@ -184,15 +184,15 @@ MATCH static void Fairy_SetupJobActor(u8 source_index, u8 task_index) {
         ACTOR_CLEAR_STEP();
     }
 
-    COORD_INT(SELF(Actor)->pos.x)  = D_801F2568[task_index][0];
+    COORD_INT(SELF(Actor)->pos.x)  = g_FairyJobSpawnSpots[task_index][0];
     COORD_FRAC(SELF(Actor)->pos.x) = 0;
-    COORD_INT(SELF(Actor)->pos.y)  = D_801F2568[task_index][1];
+    COORD_INT(SELF(Actor)->pos.y)  = g_FairyJobSpawnSpots[task_index][1];
     COORD_FRAC(SELF(Actor)->pos.y) = 0;
     distance =
         Area_HeightSample(g_Actors[task_index & BYTE_MASK].pos.x.fixed, g_Actors[task_index & BYTE_MASK].pos.y.fixed);
     COORD_INT(SELF(Actor)->pos.z) = distance;
     SELF(Actor)->vars[2]          = source_index;
-    Area_SceneSelectRecord(D_801F24FC[SELF(Actor)->vars[2] % 6]);
+    Area_SceneSelectRecord(g_FairyVillage.resource_ids[SELF(Actor)->vars[2] % 6]);
     Script_DispatchSelector(SELF(Actor)->direction);
 }
 
@@ -213,16 +213,16 @@ MATCH static void Fairy_SpawnWorker(u8 source_index, u8 task_index) {
     ACTOR_CLEAR_STEP();
     /* Each pair is written value half first, then the zero half the caller
      * reads back as one 32-bit coordinate word. */
-    COORD_INT(SELF(Actor)->pos.x)  = D_801F25A4[index][g_FairyRoomTypeCounts[index]][0];
+    COORD_INT(SELF(Actor)->pos.x)  = g_FairyWorkerSpawnSpots[index][g_FairyRoomTypeCounts[index]][0];
     COORD_FRAC(SELF(Actor)->pos.x) = 0;
     variant_index                  = index;
-    COORD_INT(SELF(Actor)->pos.y)  = D_801F25A4[index][g_FairyRoomTypeCounts[index]][1];
+    COORD_INT(SELF(Actor)->pos.y)  = g_FairyWorkerSpawnSpots[index][g_FairyRoomTypeCounts[index]][1];
     COORD_FRAC(SELF(Actor)->pos.y) = 0;
     distance = Area_HeightSample(LOWU(COORD_FRAC(SELF(Actor)->pos.x)), LOWU(COORD_FRAC(SELF(Actor)->pos.y)));
     COORD_INT(SELF(Actor)->pos.z) = distance;
-    SELF(Actor)->direction        = D_801F25A4[variant_index][g_FairyRoomTypeCounts[variant_index]][2];
+    SELF(Actor)->direction        = g_FairyWorkerSpawnSpots[variant_index][g_FairyRoomTypeCounts[variant_index]][2];
     SELF(Actor)->scale_flag       = 0;
-    Area_SceneSelectRecord(D_801F24FC[SELF(Actor)->vars[2] % 6]);
+    Area_SceneSelectRecord(g_FairyVillage.resource_ids[SELF(Actor)->vars[2] % 6]);
     Script_DispatchSelector(SELF(Actor)->direction);
     switch (g_FairyRooms[variant_index * 8]) {
         case FAIRY_ROOM_EMPTY:

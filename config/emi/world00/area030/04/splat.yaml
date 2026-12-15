@@ -27,7 +27,7 @@ segments:
     subsegments:
       - [0x90, c, area030_04]
       - [0x110D4, .data, data]
-      - [0x125E0, .data, data_801E31E0]
+      - [0x125E0, .data, fishing_tech_steps]
   # g_FishingNewRecord stays raw: C .data end alignment adds three bytes past the image.
   - name: tail
     type: code

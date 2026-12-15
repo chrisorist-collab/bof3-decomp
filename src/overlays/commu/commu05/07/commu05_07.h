@@ -11,6 +11,14 @@
 /* The overlay's step table: the handlers the entry stub dispatches, selected
  * by the commu step byte commu00 owns. */
 #define COMMU05_STEP_COUNT             3
+#define FAIRY_REPORT_PAGE_FMT_LENGTH   8
+#define FAIRY_REPORT_COUNT_FMT_LENGTH  4
+#define FAIRY_REPORT_LABEL_LENGTH      8
+#define FAIRY_UPDATE_MSG_COUNT         8
+#define FAIRY_UPDATE_MSG_FIELDS        2
+#define FAIRY_REPORT_EDGE_TILE_COUNT   16
+#define FAIRY_REPORT_BODY_TILE_COUNT   10
+#define FAIRY_REPORT_TILE_COORDS       2
 
 #define FAIRY_POPULATION_COUNT_X       108
 
@@ -21,9 +29,11 @@ typedef struct {
 
 ASSERT_SIZE(Commu05State, 0x03);
 
-extern Commu05State D_801D19F0;
+/* D_801D19F0 */
+extern Commu05State g_FairyReportPages;
 /* The page shown, counted across the three lists. */
-extern s8           D_801D19F4;
+/* D_801D19F4 */
+extern s8           g_FairyReportPageIndex;
 
 /* func_801D0F50 */
 void        Fairy_DrawReportIcon(s16 x, s16 y, u8 row);
@@ -33,23 +43,30 @@ void        Fairy_DrawBirthPage(s16 x, s16 y, u8 group);
 void        Fairy_DrawUpdatePage(s16 x, s16 y, u8 group);
 /* func_801D1724 */
 void        Fairy_DrawReportFrame(u16 x, u16 y);
-extern char D_801D0C04[];
-
-/* The background panel's cell origins, a u and a v byte per tile:
- * D_801D199C, D_801D19BC and D_801D19DC. */
-extern u8 D_801D0C0C[];
+/* D_801D0C04 */
+extern char g_FairyReportPageFormat[FAIRY_REPORT_PAGE_FMT_LENGTH];
+/* D_801D0C0C */
+extern u8   g_FairyReportCountFormat[FAIRY_REPORT_COUNT_FMT_LENGTH];
 
 /* g_EmiOverlayHeader */
 /* D_801D1950 */
 extern Callback g_Commu05StepHandlers[COMMU05_STEP_COUNT];
-extern u8       D_801D195C[];
-extern u8       D_801D1964[];
-extern u8       D_801D196C[];
-extern u8       D_801D1974[];
-extern u16      D_801D197C[][2];
-extern u8       D_801D199C[][2];
-extern u8       D_801D19BC[][2];
-extern u8       D_801D19DC[][2];
+/* D_801D195C */
+extern u8       g_FairyDeathPluralLabel[FAIRY_REPORT_LABEL_LENGTH];
+/* D_801D1964 */
+extern u8       g_FairyDeathSingularLabel[FAIRY_REPORT_LABEL_LENGTH];
+/* D_801D196C */
+extern u8       g_FairyBirthPluralLabel[FAIRY_REPORT_LABEL_LENGTH];
+/* D_801D1974 */
+extern u8       g_FairyBirthSingularLabel[FAIRY_REPORT_LABEL_LENGTH];
+/* D_801D197C */
+extern u16      g_FairyUpdateMessages[FAIRY_UPDATE_MSG_COUNT][FAIRY_UPDATE_MSG_FIELDS];
+/* D_801D199C */
+extern u8       g_FairyReportTopTiles[FAIRY_REPORT_EDGE_TILE_COUNT][FAIRY_REPORT_TILE_COORDS];
+/* D_801D19BC */
+extern u8       g_FairyReportBottomTiles[FAIRY_REPORT_EDGE_TILE_COUNT][FAIRY_REPORT_TILE_COORDS];
+/* D_801D19DC */
+extern u8       g_FairyReportBodyTiles[FAIRY_REPORT_BODY_TILE_COUNT][FAIRY_REPORT_TILE_COORDS];
 
 /* func_801D0C4C */
 void Fairy_CountReportPages(void);

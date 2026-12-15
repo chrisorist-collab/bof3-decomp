@@ -2,6 +2,9 @@
 g_SceneEventStep_u8 = { addr = 0x801448EC, type = "u8", size = 0x1, alias = true, source = "The scene event step byte as a u8 array; the commu01 menu steps read and step it." }
 g_EmiOverlayHeader = { addr = 0x801D0C00, type = "OverlayHeader", size = 0x4, source = "The overlay's payload prologue: the overlay id word the EMI loader compares with the archive's table of contents." }
 g_FairyChannelColors = { addr = 0x801D0C04, type = "u8", size = 0xC, source = "The RGB colours of the four channel bars, one triple each." }
+g_FairyFoodCountFormat = { addr = 0x801D0C10, type = "char", size = 0x4, source = "Format string %2d used for the Fairy Village food stock display." }
+g_FairyCultureFormat = { addr = 0x801D0C14, type = "char", size = 0x4, source = "Format string %d used for the Fairy Village culture level display." }
+g_FairyRoomTypeMessages = { addr = 0x801D0C18, type = "u16", size = 0x14, source = "Area message ids describing each Fairy Village room type from Merchant through Copy." }
 Fairy_Commu01Update = { addr = 0x801D0C2C, type = "func", source = "Entry of the commu01 scene: runs the step handler the commu step byte selects from g_Commu01StepHandlers." }
 Fairy_Commu01Start = { addr = 0x801D0C68, type = "func", source = "Step 0: puts the cell cursor on the idle fairies, shows the overview message and advances the step." }
 Fairy_Commu01PickCell = { addr = 0x801D0CAC, type = "func", source = "Step 1: moves the cell cursor over the idle fairies, rooms and job types; confirming a cell that has jobs, or an unlocked room, advances the step." }
@@ -47,8 +50,10 @@ g_Commu01Step2Sub1StepHandlers = { addr = 0x801D4BEC, type = "Callback", size = 
 g_FairyListOptionTypes = { addr = 0x801D4C04, type = "u8", size = 0xC, source = "The option list each row of the room type list opens; 0xFF for a row with none." }
 g_FairyOptionMessages = { addr = 0x801D4C10, type = "u16", size = 0x8, source = "The message each option list shows on top, by option list." }
 g_FairyOptionLines = { addr = 0x801D4C18, type = "u8", size = 0x8, source = "By option list: the number of lines and the option list of the next choice, 0xFF for none." }
-g_FairyBlinkChannels = { addr = 0x801D4C20, type = "u8", size = 0x14, source = "The channel bar of the fairy box that blinks, by the type of the cell the job moves to." }
-g_FairyRoomIcons = { addr = 0x801D4C34, type = "u8", size = 0x10, source = "The icon each room type draws in the overview." }
+g_FairyBlinkChannels = { addr = 0x801D4C20, type = "u8", size = 0x10, source = "The channel bar of the fairy box that blinks, by the type of the cell the job moves to." }
+g_FairyCultureLabel = { addr = 0x801D4C30, type = "u8", size = 0x8, source = "Label text Culture drawn on the Fairy Village overview header." }
+g_FairyRoomIcons = { addr = 0x801D4C34, type = "u8", alias = true, source = "Pre-biased (-4) alias of g_FairyRoomIconIds at g_FairyCultureLabel + 4." }
+g_FairyRoomIconIds = { addr = 0x801D4C38, type = "u8", size = 0xC, source = "The icon each room type draws in the overview, indexed by room_type - 4." }
 g_FairyCellFrames = { addr = 0x801D4C44, type = "CommuCellFrame", size = 0x90, source = "The outline points of the twelve cells of the overview." }
 g_FairyIconCluts = { addr = 0x801D4CD4, type = "u8", size = 0xC, source = "The palette row each room icon draws with, by icon." }
 g_FairyPieces = { addr = 0x801D4CE0, type = "u8", size = 0x54, source = "The pieces the fairy screens draw: texture position, size and palette, six bytes each." }
@@ -67,7 +72,13 @@ g_FairyMessage = { addr = 0x801D4E0C, type = "u16", size = 0x2, source = "The id
 g_FairyReturnStep = { addr = 0x801D4E10, type = "u8", size = 0x1, source = "The sub-step the confirm question returns to." }
 g_FairyReturnMessage = { addr = 0x801D4E14, type = "u16", size = 0x2, source = "The message the confirm question returns to." }
 g_FairyConfirmChoice = { addr = 0x801D4E18, type = "u8", size = 0x1, source = "The answer of the confirm question under the cursor, 0 yes and 1 no, toggled by left and right." }
+g_FairyOptionMenu = { addr = 0x801D4E1C, type = "u8", size = 0x1, source = "Active room option menu id (0..3), or 0xFF when closed." }
+g_FairySubOptionMenu = { addr = 0x801D4E20, type = "u8", size = 0x1, source = "Active room sub-option menu id (0..3), or 0xFF when closed." }
 g_FairyJobOrdinal = { addr = 0x801D4E24, type = "u8", size = 0x1, source = "The cursor place among the active jobs of the selected job type; in the room list 0 is the room itself." }
+g_FairySelectedIndex = { addr = 0x801D4E28, type = "u8", size = 0x1, source = "Selected target cell during job moves, or selected room type row (0..9) in the room menu." }
+g_FairySelectedSubtype = { addr = 0x801D4E2C, type = "u8", size = 0x1, source = "Selected room subtype row in the room option menu." }
+g_FairySelectedStyle = { addr = 0x801D4E30, type = "u8", size = 0x1, source = "Selected merchant focus style (0 speed, 1 ability) in the sub-option menu." }
 g_Fairies = { addr = 0x801F2700, type = "u8", size = 0x21C, alias = true, source = "the fairy roster: the channel bytes of each nine-byte row feed the commu01 record boxes" }
+g_FairyAreaRoomLimits = { addr = 0x801F291C, type = "u8", size = 0xC, alias = true, source = "Maximum room slots available in each Fairy Village area (175..185)." }
 g_CommuStep = { addr = 0x801F294C, type = "u8", size = 0x1, source = "Fairy Village (commu) scene primary step index." }
 g_CommuSubStep = { addr = 0x801F294D, type = "u8", size = 0x1, source = "Fairy Village (commu) scene sub-step index." }

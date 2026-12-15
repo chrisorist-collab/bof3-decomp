@@ -9,7 +9,7 @@
 #include "platform/platform.h"
 
 #define FISHING_ROW          ((Actor*)g_CurrentActor)
-#define FISHING_ENTRY(index) (&((FishingSceneCue*)g_FishingSpecies)[(index)])
+#define FISHING_ENTRY(index) (&g_FishingSpecies.rows[(index)])
 
 /* The fishing messages: indexes into the message table the pond loads at
  * AREA_MESSAGE_TABLE (the AREA030, AREA089 and AREA129 payload). */
@@ -57,12 +57,39 @@ typedef enum FishingMessageId {
 #define FISHING_BANNER_COUNTER_X  172
 #define FISHING_BANNER_COUNTER_Y  148
 
-/* The motion word at 0x34 is loaded as a whole, and 0x36 is its upper half. */
+/* Fishing scene modes indexed by g_FishingSceneModeHandlers[12]. */
+typedef enum FishingSceneMode {
+    FISHING_SCENE_ENTRY      = 0,
+    FISHING_SCENE_READY      = 1,
+    FISHING_SCENE_CAST       = 2,
+    FISHING_SCENE_WAIT       = 3,
+    FISHING_SCENE_HOOKED     = 4,
+    FISHING_SCENE_SNAGGED    = 5,
+    FISHING_SCENE_LINE_BROKE = 6,
+    FISHING_SCENE_ESCAPED    = 7,
+    FISHING_SCENE_RESET      = 8,
+    FISHING_SCENE_MENU       = 9,
+    FISHING_SCENE_SURVEY     = 10,
+    FISHING_SCENE_EXIT       = 11,
+} FishingSceneMode;
+
+/* Reel winding sound states stored in g_FishingReelState. */
+typedef enum FishingReelState {
+    FISHING_REEL_IDLE = 0,
+    FISHING_REEL_SLOW = 1,
+    FISHING_REEL_FAST = 2,
+} FishingReelState;
+
+/* Lure type flags in FishingTarget.type_flags. */
+#define FISHING_LURE_TYPE_MASK    0x0F
+#define FISHING_LURE_ALWAYS_CHASE 0x80
+
+/* The motion word at 0x34 is loaded as a whole (16.16 x position), and 0x36 is its upper half. */
 typedef union FishingMotion {
-    s32 unk_34;
+    s32 fixed;
 
     struct {
-        s16 unk_34;
+        s16 frac;
         s16 cursor; /* the accessory selection row cursor */
     } half;
 } FishingMotion;
@@ -71,11 +98,11 @@ ASSERT_SIZE(FishingMotion, 0x4);
 
 /* The bounce accumulator at 0x3C is a 16.16 Coord; part.integer at 0x3E is its upper half. */
 
-/* The low cell of 0x38 is read as a byte and, by Fishing_StepCellSnap, as a
+/* The low cell of 0x38 is read as a byte (shop list row count) and, by Fishing_StepCellSnap, as a
  * halfword over 0x38-0x39: the low half of the fixed-point y, whose sign bit
  * it keeps. */
 typedef union FishingStateSlotLow {
-    u8  unk_38; /* the byte at 0x38 */
+    u8  row_count; /* shop list row count at 0x38 */
     s16 pos_low;
 } FishingStateSlotLow;
 
@@ -157,7 +184,7 @@ typedef struct FishingState {
     s32                           cursor_10; /* the icon cursor; it steps by 8 and stops at 0xAE */
     s32                           bounce_speed;
     u32                           step_delta;
-    u32                           unk_1C;
+    u32                           counter_1C;
     u32                           bounce_accel;
     u8                            active_flags;
     u8                            saved_25; /* a value copied in from the entry table */
@@ -167,15 +194,15 @@ typedef struct FishingState {
     u8                            state_29;
     u8                            state_2A;
     u8                            pad_2B[0x1];
-    u16                           unk_2C;
+    u16                           script_section;
     u16                           origin_x; /* the panel's screen origin x */
     u16                           origin_y; /* the panel's screen origin y */
     u8                            pad_32[0x2];
     /* 0x34 */ FishingMotion      motion;
     /* 0x38 */ FishingStateY      y_38;
     /* 0x3C */ Coord              bounce;
-    /* 0x40 */ u32                unk_40;
-    u32                           unk_44;
+    /* 0x40 */ u32                scale_x;
+    /* 0x44 */ u32                scale_y;
     u8                            counter_48;
     u8                            counter_49;
     u8                            column; /* the table column the row is read from */
@@ -184,13 +211,13 @@ typedef struct FishingState {
     /* 0x50 */ FishingItemPointer item;
     /* 0x54 */ FishingItemPointer text;
     u16                           flags_58;
-    u16                           unk_5A;
-    u8                            unk_5C;
+    u16                           frame_cells;
+    u8                            tint_flags;
     RGBS8                         tint; /* 0x5D: the fade step of each channel; -0x80 ends a channel */
-    u32                           unk_60;
-    u32                           unk_64;
-    u32                           unk_68;
-    u32                           unk_6C;
+    u32                           screen_depth;
+    u32                           angle_x;
+    u32                           angle_y;
+    u32                           angle_z;
 } FishingState;
 
 ASSERT_OFFSET(FishingState, y_38, 0x38);
@@ -200,28 +227,77 @@ DECOMP_STATIC_ASSERT(FishingState_slot_3A, DECOMP_OFFSETOF(FishingState, y_38.sl
 DECOMP_STATIC_ASSERT(FishingState_item_parity, DECOMP_OFFSETOF(FishingState, item) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(FishingState_tint_parity,
                      DECOMP_OFFSETOF(FishingState, tint) == DECOMP_OFFSETOF(Actor, tint.rgb.r));
-DECOMP_STATIC_ASSERT(FishingState_unk_64_parity,
-                     DECOMP_OFFSETOF(FishingState, unk_64) == DECOMP_OFFSETOF(Actor, angle));
+DECOMP_STATIC_ASSERT(FishingState_angle_x_parity,
+                     DECOMP_OFFSETOF(FishingState, angle_x) == DECOMP_OFFSETOF(Actor, angle));
 
-/* The 0x24-byte fishing scene cue rows at g_FishingSpecies, indexed by the work's
- * cue_index and selected by the g_FishingPromptSets queue table. scene_id is
- * the scene func_8014DD3C resolves; count limits the spawn facing. The rest is
- * not modelled. */
+#define FISHING_LURE_PREF_COUNT      6
+#define FISHING_PULL_ODD_COUNT       16
+#define FISHING_SPECIES_ROW_COUNT    22
+#define FISHING_SPECIES_TOTAL_COUNT  23
+#define FISHING_SPECIES_STAMINA_SPAN 0x31E
+#define FISHING_SPECIES_LIMIT_SPAN   0x31D
+#define FISHING_CUE_GLYPH_LENGTH     2
+#define FISHING_CUE_COLOR_COUNT      4
+#define FISHING_GUIDE_RYU_STEP_COUNT 12
+#define FISHING_GUIDE_GAUGE_HANDLERS 2
+#define FISHING_GUIDE_GAUGE_STEPS    4
+#define FISHING_BANNER_STEP_COUNT    12
+#define FISHING_MENU_EQUIP_LENGTH    5
+#define FISHING_MENU_GUIDE_LENGTH    7
+#define FISHING_TECH_PATTERN_COUNT   4
+#define FISHING_ROD_COUNT            6
+#define FISHING_LURE_COUNT           18
+#define FISHING_TECH_STEP_COUNT      4
+#define FISHING_TECH_TIMER_COUNT     12
+
+/* The 0x24-byte fishing species rows at g_FishingSpecies, indexed by species id. */
 typedef struct FishingSceneCue {
-    u16 scene_id;
-    u16 hook_scene_id; /* the scene Fishing_FishFight selects when the fish bites */
-    u8  pad_04[6];
-    u8  count;
-    u8  pad_0B[4];
-    u8  catch_limit; /* the value at which Fishing_CatchScore pays in full */
-    u8  pad_10[2];
-    u16 catch_score; /* the score a catch at the limit pays; Fishing_CatchScore reads it through D_801E2ADA (the member form changes the bytes) */
-    u8 pad_14[0x10];
+    /* 0x00 */ u16 scene_id;
+    /* 0x02 */ u16 hook_scene_id;                       /* the scene Fishing_FishFight selects when the fish bites */
+    /* 0x04 */ u8  lure_prefs[FISHING_LURE_PREF_COUNT]; /* lure interest grade per lure type 0..5 */
+    /* 0x0A */ u8  count;                               /* minimum pond row / spawn depth */
+    /* 0x0B */ u8  swim_range;                          /* vertical swim band half-extent */
+    /* 0x0C */ u8  bite_chance;                         /* bite roll threshold against rand() & 0xF */
+    /* 0x0D */ u8  size_grade;    /* >= 2 selects big-catch SE; low 3 bits mask fight pull speed */
+    /* 0x0E */ u8  stamina_scale; /* species base stamina scaled by length */
+    /* 0x0F */ u8  catch_limit;   /* the value at which Fishing_CatchScore pays in full */
+    /* 0x10 */ u8  side_pull_flag;
+    /* 0x11 */ u8  pad_11;
+    /* 0x12 */ u16 catch_score;                       /* the score a catch at the limit pays */
+    /* 0x14 */ u8  pull_odds[FISHING_PULL_ODD_COUNT]; /* fight pull behavior odds */
 } FishingSceneCue;
 
 ASSERT_OFFSET(FishingSceneCue, scene_id, 0x00);
+ASSERT_OFFSET(FishingSceneCue, lure_prefs, 0x04);
 ASSERT_OFFSET(FishingSceneCue, count, 0x0A);
+ASSERT_OFFSET(FishingSceneCue, swim_range, 0x0B);
+ASSERT_OFFSET(FishingSceneCue, bite_chance, 0x0C);
+ASSERT_OFFSET(FishingSceneCue, size_grade, 0x0D);
+ASSERT_OFFSET(FishingSceneCue, stamina_scale, 0x0E);
+ASSERT_OFFSET(FishingSceneCue, catch_limit, 0x0F);
+ASSERT_OFFSET(FishingSceneCue, side_pull_flag, 0x10);
+ASSERT_OFFSET(FishingSceneCue, catch_score, 0x12);
+ASSERT_OFFSET(FishingSceneCue, pull_odds, 0x14);
 ASSERT_SIZE(FishingSceneCue, 0x24);
+
+/* 22 full fish species rows plus row 22 (Manillo, 20 bytes without pull_odds). */
+typedef struct FishingSpecies {
+    FishingSceneCue rows[FISHING_SPECIES_ROW_COUNT];
+    u16             manillo_scene_id;
+    u16             manillo_hook_scene_id;
+    u8              manillo_lure_prefs[FISHING_LURE_PREF_COUNT];
+    u8              manillo_count;
+    u8              manillo_swim_range;
+    u8              manillo_bite_chance;
+    u8              manillo_size_grade;
+    u8              manillo_stamina_scale;
+    u8              manillo_catch_limit;
+    u8              manillo_side_pull_flag;
+    u8              manillo_pad_11;
+    u16             manillo_catch_score;
+} FishingSpecies;
+
+ASSERT_SIZE(FishingSpecies, 0x32C);
 
 /* The world panel's selection state word at the head of each 0x98-byte field
  * work row; Fishing_HookedReel latches the pad state here and the byte at +1 is the
@@ -246,25 +322,25 @@ ASSERT_OFFSET(PanelIcon, u, 0x0C);
 ASSERT_OFFSET(PanelIcon, v, 0x0D);
 ASSERT_SIZE(PanelIcon, 0x10);
 
-/* g_FishingLureRow selects a 0x14-byte row from D_801E2720. */
+/* g_FishingLureRow selects a 0x14-byte row from g_FishingLures (ACCESSORY_WORM..ACCESSORY_DING_FROG). */
 typedef struct FishingTarget {
-    s32 unk_00;     /* 0x00 */
-    s32 unk_04;     /* 0x04 */
-    s32 unk_08;     /* 0x08 */
-    u16 scene_id;   /* 0x0C the scene record Area_SceneSelectRecord selects */
-    u8  unk_0E;     /* 0x0E */
-    u8  unk_0F;     /* 0x0F */
-    u8  step_index; /* 0x10 the step the fishing state resumes at */
-    s8  chance;     /* 0x11 compared against RANDOM_MASK(0xF) */
-    u8  pad_12[2];  /* 0x12 */
+    s32 idle_vz;     /* 0x00 16.16 vertical float/sink velocity when idle */
+    s32 reel_vz;     /* 0x04 16.16 vertical float/sink velocity while reeling */
+    s32 sideways_vz; /* 0x08 16.16 vertical float/sink velocity while steering/twitching */
+    u16 scene_id;    /* 0x0C the scene record Area_SceneSelectRecord selects */
+    u8  type_flags;  /* 0x0E low nibble: lure type 0..5; bit 7 (0x80): guaranteed chase */
+    u8  depth_level; /* 0x0F lure depth/tech tier 0..3 */
+    u8  step_index;  /* 0x10 the step the fishing state resumes at */
+    s8  chance;      /* 0x11 compared against RANDOM_MASK(0xF) */
+    u8  pad_12[2];   /* 0x12 */
 } FishingTarget;
 
-ASSERT_OFFSET(FishingTarget, unk_00, 0x00);
-ASSERT_OFFSET(FishingTarget, unk_04, 0x04);
-ASSERT_OFFSET(FishingTarget, unk_08, 0x08);
+ASSERT_OFFSET(FishingTarget, idle_vz, 0x00);
+ASSERT_OFFSET(FishingTarget, reel_vz, 0x04);
+ASSERT_OFFSET(FishingTarget, sideways_vz, 0x08);
 ASSERT_OFFSET(FishingTarget, scene_id, 0x0C);
-ASSERT_OFFSET(FishingTarget, unk_0E, 0x0E);
-ASSERT_OFFSET(FishingTarget, unk_0F, 0x0F);
+ASSERT_OFFSET(FishingTarget, type_flags, 0x0E);
+ASSERT_OFFSET(FishingTarget, depth_level, 0x0F);
 ASSERT_OFFSET(FishingTarget, step_index, 0x10);
 ASSERT_OFFSET(FishingTarget, chance, 0x11);
 ASSERT_OFFSET(FishingTarget, pad_12, 0x12);
@@ -327,16 +403,8 @@ extern u8 s_ShopMode;
 extern u8 g_FishingShopStep;
 extern u8 D_800F724E;
 extern u8 D_800F724F;
-FAKE_ALIAS_DECL(u8 D_8014403D);
-FAKE_ALIAS_DECL(u8 D_80144125);
-FAKE_ALIAS_DECL(u16 D_80144154);
-FAKE_ALIAS_DECL(u8 D_80144199);
-FAKE_ALIAS_DECL(u8 D_8014419E);
-FAKE_ALIAS_DECL(u8 D_8014420D);
-FAKE_ALIAS_DECL(u8 D_80144216);
-FAKE_ALIAS_DECL(s32 D_8014421C);
-FAKE_ALIAS_DECL(u16 D_801442AC);
-FAKE_ALIAS_DECL(u16 D_801442BE);
+/* D_80144216 */
+FAKE_ALIAS_DECL(u8 g_FishingReelCounter);
 /* D_801468A4 declared in sys/actor.h. */
 /* Removed D_80146918: use g_Actors[i].roll_90 directly. */
 /* D_80181AC0 */
@@ -411,36 +479,51 @@ typedef struct {
 
 ASSERT_PSX_SIZE(FishingLureLabel, 0x8);
 
-extern FishingMessage g_FishingMessages[];
-extern u8             D_801E1E78[];
-extern uptr           D_801E1E7C[];
-extern u8             D_801E1E80[];
+extern FishingMessage g_FishingMessages[13];
 
-/* Contiguous byte/callback runs: the compiler aligns every object to 4 bytes, while these
- * retail rows sit at odd offsets. Each field comment keeps its retail address. */
-struct FishingCueColors {
-    u8 unk_00[2];  /* D_801E1F14 */
-    u8 unk_02[10]; /* D_801E1F16 */
-};
+/* One 3-byte cue glyph + palette row in g_FishingCueColors. */
+typedef struct FishingCueColor {
+    u8 glyph[FISHING_CUE_GLYPH_LENGTH];
+    u8 palette;
+} FishingCueColor;
 
-struct FishingStepRows {
-    u8       unk_00[1];    /* D_801E1FE8 */
-    u8       unk_01[23];   /* D_801E1FE9 */
-    Callback callbacks[2]; /* D_801E2000 */
-    u8       unk_08[1];    /* D_801E2008 */
-    u8       unk_09[1];    /* D_801E2009 */
-    u8       unk_0A[10];   /* D_801E200A */
-};
+ASSERT_SIZE(FishingCueColor, 0x3);
 
-struct FishingBannerRows {
-    s8 unk_00[1];  /* D_801E2024 */
-    u8 unk_01[1];  /* D_801E2025 */
-    s8 unk_02[34]; /* D_801E2026 */
-};
+typedef struct FishingCueColors {
+    FishingCueColor entries[FISHING_CUE_COLOR_COUNT]; /* D_801E1F14 */
+} FishingCueColors;
+
+ASSERT_SIZE(FishingCueColors, 0xC);
+
+/* One 2-byte Ryu guide demo step: script id and frame duration. */
+typedef struct FishingGuideRyuStep {
+    u8 script_id;
+    u8 duration;
+} FishingGuideRyuStep;
+
+ASSERT_SIZE(FishingGuideRyuStep, 0x2);
+
+/* One 3-byte cast gauge guide demo step: script id, frame duration, and gauge mode. */
+typedef struct FishingGuideGaugeStep {
+    u8 script_id;
+    u8 duration;
+    u8 mode;
+} FishingGuideGaugeStep;
+
+ASSERT_SIZE(FishingGuideGaugeStep, 0x3);
+
+/* One 3-byte depth banner guide demo step: script id, frame duration, and depth delta. */
+typedef struct FishingBannerStep {
+    s8 script_id;
+    u8 duration;
+    s8 delta;
+} FishingBannerStep;
+
+ASSERT_SIZE(FishingBannerStep, 0x3);
 
 struct FishingMenuLabels {
-    u8 unk_00[5]; /* D_801E21D4 */
-    u8 unk_05[7]; /* D_801E21D9 */
+    u8 equip[FISHING_MENU_EQUIP_LENGTH]; /* D_801E21D4 */
+    u8 guide[FISHING_MENU_GUIDE_LENGTH]; /* D_801E21D9 */
 };
 
 /* The script and swim state of each swim heading. */
@@ -449,8 +532,7 @@ struct FishingPanelRows {
 };
 
 /* D_801E1F14 */
-extern struct FishingCueColors  g_FishingCueColors;
-extern u8                       D_801E1F16[];
+extern FishingCueColors         g_FishingCueColors;
 /* D_801E1F20 */
 extern u8                       g_FishingPromptSets[][4];
 /* D_801E1F44 */
@@ -462,18 +544,15 @@ extern Callback                 g_FishingModeModeHandlers[];
 /* D_801E1FD4 */
 extern Callback                 g_FishingGuideIntroHandlers[];
 /* D_801E1FE8 */
-extern struct FishingStepRows   g_FishingStepRows;
-extern u8                       D_801E1FE9[];
-extern Callback                 D_801E2000[];
-extern u8                       D_801E2008[];
-extern u8                       D_801E2009[];
-extern u8                       D_801E200A[];
+extern FishingGuideRyuStep      g_FishingGuideRyuSteps[FISHING_GUIDE_RYU_STEP_COUNT];
+/* D_801E2000 */
+extern Callback                 g_FishingGuideGaugeHandlers[FISHING_GUIDE_GAUGE_HANDLERS];
+/* D_801E2008 */
+extern FishingGuideGaugeStep    g_FishingGuideGaugeSteps[FISHING_GUIDE_GAUGE_STEPS];
 /* D_801E2014 */
 extern Callback                 g_FishingGuideDepthHandlers[];
 /* D_801E2024 */
-extern struct FishingBannerRows g_FishingBannerRows;
-extern u8                       D_801E2025[];
-extern s8                       D_801E2026[];
+extern FishingBannerStep        g_FishingBannerSteps[FISHING_BANNER_STEP_COUNT];
 /* D_801E2048 */
 extern Callback                 g_FishingGuideTechHandlers[];
 /* D_801E2050 */
@@ -502,7 +581,6 @@ extern u8                       g_FishingRodLabel[];
 extern s32                      g_FishingLureLabel;
 /* D_801E21D4 */
 extern struct FishingMenuLabels g_FishingMenuLabels;
-extern u8                       D_801E21D9[];
 /* D_801E21E0 */
 extern Callback                 g_FishingSceneModeHandlers[];
 /* D_801E2210 */
@@ -555,41 +633,53 @@ typedef struct FishingDrawMode {
 
 ASSERT_SIZE(FishingDrawMode, 0x10);
 
-extern FishingDrawMode       g_FishingDrawModes[FISHING_DRAW_MODE_COUNT];
+extern FishingDrawMode  g_FishingDrawModes[FISHING_DRAW_MODE_COUNT];
 /* D_801E2424 */
-extern PanelIcon             g_FishingSprites[];
-extern u8                    D_801E2720[];
-extern u8                    D_801E2748[];
+extern PanelIcon        g_FishingSprites[];
 /* D_801E28C4 */
-extern u8                    g_FishingManilloLabel[];
+extern u8               g_FishingManilloLabel[];
 /* D_801E28D0 */
-extern u8                    g_FishingUnknownLabel[];
-extern FishingLureLabel      D_801E28F4[4];
+extern u8               g_FishingUnknownLabel[];
+/* D_801E28F4 */
+extern FishingLureLabel g_FishingTechPatterns[FISHING_TECH_PATTERN_COUNT];
+/* D_801E2914 */
+extern FishingRod       g_FishingRods[FISHING_ROD_COUNT];
+/* D_801E2950 */
+extern FishingTarget    g_FishingLures[FISHING_LURE_COUNT];
 /* D_801E2AB8 */
-extern u8                    g_FishingPullPatterns[];
+extern u8               g_FishingPullPatterns[];
+
+/* Interior column views into g_FishingSpecies (needed to match GCC 2.7.2 symbol folding). */
+typedef struct FishingSpeciesScore {
+    u16 catch_score;
+    u8  pad[sizeof(FishingSceneCue) - sizeof(u16)];
+} FishingSpeciesScore;
+
+ASSERT_SIZE(FishingSpeciesScore, sizeof(FishingSceneCue));
+
 /* D_801E2AC8 */
-extern u8                    g_FishingSpecies[];
-extern u8                    D_801E2ACA[];
+extern FishingSpecies        g_FishingSpecies;
 /* D_801E2ACC */
-extern u8                    D_801E2ACC[][sizeof(FishingSceneCue)];
-extern u8                    D_801E2AD2[];
-extern u8                    D_801E2AD3[];
+extern u8                    g_FishingSpeciesLurePrefs[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];
+/* D_801E2AD2 */
+extern u8                    g_FishingSpeciesMinRows[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];
 /* D_801E2AD4 */
-extern u8                    D_801E2AD4[][sizeof(FishingSceneCue)];
-extern u8                    D_801E2AD5[];
-extern u8                    D_801E2AD7[];
-/* D_801E2AD8 */
-extern u8                    D_801E2AD8[];
-extern u8                    D_801E2ADA[];
+extern u8                    g_FishingSpeciesBiteChances[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];
+/* D_801E2AD6 */
+extern u8                    g_FishingSpeciesStamina[FISHING_SPECIES_STAMINA_SPAN];
+/* D_801E2AD7 */
+extern u8                    g_FishingSpeciesCatchLimits[FISHING_SPECIES_LIMIT_SPAN];
+/* D_801E2ADA */
+extern FishingSpeciesScore   g_FishingSpeciesCatchScores[FISHING_SPECIES_TOTAL_COUNT];
 /* D_801E2DF4 */
 extern s8                    g_FishingSpawnCounts[];
 /* D_801E2F7C */
 extern FishingTrade          g_FishingTrades[55];
 extern FishingCompanionCells g_FishingShopStock;
-extern u8                    D_801E31E0[];
-extern u8                    D_801E31E3;
+/* D_801E31E0 */
+extern u8                    g_FishingTechSteps[FISHING_TECH_STEP_COUNT];
 /* D_801E31E4 */
-extern u8                    g_FishingTechTimers[];
+extern u8                    g_FishingTechTimers[FISHING_TECH_TIMER_COUNT];
 /* D_801E31F0 */
 extern u8                    g_FishingTechPressed;
 /* D_801E31F4 */
@@ -729,7 +819,7 @@ void Fishing_RecordSlideOut(void);
 /* func_801D56F4 */
 void Fishing_UpdateSubStepByMode(void);
 /* func_801D576C */
-void Fishing_UpdateSubStep_801D576C(void);
+void Fishing_GuideIntroRun(void);
 /* func_801D57B0 */
 void Fishing_GuideRyuInit(void);
 /* func_801D5958 */
@@ -740,18 +830,14 @@ void Fishing_GuideFishInit(void);
 void Fishing_GuideStepActor(void);
 /* func_801D5B70 */
 void Fishing_GuideCastInit(void);
-/* Fishing_RunSubStep_801D5C48 */
-/* Fishing_RunSubStep_801D5C48 */
 /* func_801D5C48 */
-void Fishing_RunSubStep_801D5C48(void);
+void Fishing_GuideGaugeRun(void);
 /* func_801D5C8C */
 void Fishing_GuideGaugeInit(void);
 /* func_801D5D88 */
 void Fishing_ScrollBanner(void);
-/* Fishing_RunSubStep_801D6000 */
-/* Fishing_RunSubStep_801D6000 */
 /* func_801D6000 */
-void Fishing_RunSubStep_801D6000(void);
+void Fishing_GuideDepthRun(void);
 /* func_801D6044 */
 void Fishing_GuideDepthInit(void);
 /* func_801D6128 */
@@ -760,26 +846,20 @@ void Fishing_ScrollTitleBanner(void);
 void Fishing_GuideBiteInit(void);
 /* func_801D64E8 */
 void Fishing_BlinkUntilTimeout(void);
-/* Fishing_RunSubStep_801D6554 */
-/* Fishing_RunSubStep_801D6554 */
 /* func_801D6554 */
-void Fishing_RunSubStep_801D6554(void);
+void Fishing_GuideTechRun(void);
 /* func_801D6598 */
 void Fishing_GuideTechInit(void);
 /* func_801D6684 */
 void Fishing_GuideTechStep(void);
-/* Fishing_RunSubStep_801D69E8 */
-/* Fishing_RunSubStep_801D69E8 */
 /* func_801D69E8 */
-void Fishing_RunSubStep_801D69E8(void);
+void Fishing_GuideReelRun(void);
 /* func_801D6A2C */
 void Fishing_GuideReelInit(void);
 /* func_801D6CB0 */
 void Fishing_GuideReelStep(void);
-/* Fishing_RunSubStep_801D6EC4 */
-/* Fishing_RunSubStep_801D6EC4 */
 /* func_801D6EC4 */
-void Fishing_RunSubStep_801D6EC4(void);
+void Fishing_GuideTensionRun(void);
 /* func_801D6F08 */
 void Fishing_GuideTensionInit(void);
 /* func_801D6F34 */
@@ -890,22 +970,16 @@ void Fishing_LureConsume(void);
 void Fishing_FailWaitBanner(void);
 /* func_801DC568 */
 void Fishing_EndWait(void);
-/* Fishing_RunSubStep_801DC590 */
-/* Fishing_RunSubStep_801DC590 */
 /* func_801DC590 */
-void Fishing_RunSubStep_801DC590(void);
+void Fishing_LineBrokeRun(void);
 /* func_801DC5D4 */
 void Fishing_ShowLineBroke(void);
-/* Fishing_RunSubStep_801DC64C */
-/* Fishing_RunSubStep_801DC64C */
 /* func_801DC64C */
-void Fishing_RunSubStep_801DC64C(void);
+void Fishing_EscapedRun(void);
 /* func_801DC690 */
 void Fishing_ShowCatchEscaped(void);
-/* Fishing_RunSubStep_801DC708 */
-/* Fishing_RunSubStep_801DC708 */
 /* func_801DC708 */
-void Fishing_RunSubStep_801DC708(void);
+void Fishing_ResetRun(void);
 /* func_801DC74C */
 void Fishing_EntryStart(void);
 /* func_801DC7EC */
@@ -936,10 +1010,8 @@ void Fishing_MenuRecordPage(void);
 void Fishing_MenuHowToPage(void);
 /* func_801DD90C */
 void Fishing_MenuClose(void);
-/* Fishing_RunSubStep_801DD95C */
-/* Fishing_RunSubStep_801DD95C */
 /* func_801DD95C */
-void Fishing_RunSubStep_801DD95C(void);
+void Fishing_SurveyRun(void);
 /* func_801DD9A0 */
 void Fishing_SurveyPond(void);
 /* func_801DDB74 */

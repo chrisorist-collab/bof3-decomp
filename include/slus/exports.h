@@ -11,6 +11,7 @@
 #include "slus/functions.h"
 #include "battle/records.h"
 #include "common/callback.h"
+#include "game/fairy.h"
 #include "sys/scene.h"
 #include "sys/sched.h"
 #include "platform/platform.h"
@@ -162,10 +163,19 @@ FAKE_ALIAS_DECL(u8 D_80144EA0[]);
 FAKE_ALIAS_DECL(u8 D_80144EA8[]);
 FAKE_ALIAS_DECL(u8 D_80144F5E);
 FAKE_ALIAS_DECL(u8 D_801454EC);
-FAKE_ALIAS_DECL(u8 D_801457A9[]);
-FAKE_ALIAS_DECL(u8 D_801457AA[]);
+/* D_801455C0 */
+FAKE_ALIAS_DECL(u16 g_FairyVisitedAreaId);
+/* D_801457A9 */
+FAKE_ALIAS_DECL(u8 g_FairyRoomSubtypes[FAIRY_ROOM_BYTES]);
+/* D_801457AA */
+FAKE_ALIAS_DECL(u8 g_FairyRoomStyles[FAIRY_ROOM_BYTES]);
+/* D_801457AB */
+FAKE_ALIAS_DECL(u8 g_FairyRoomLevels[FAIRY_ROOM_BYTES]);
 FAKE_ALIAS_DECL(u8 D_801457AB[]);
-FAKE_ALIAS_DECL(u8 D_801457E8[][5]);
+/* D_801457AC */
+FAKE_ALIAS_DECL(s32 g_FairyRoomTimers);
+/* D_801457E8 */
+FAKE_ALIAS_DECL(u8 g_FairySavedNames[FAIRY_JOB_COUNT][FAIRY_NAME_LENGTH]);
 /* D_80145E20 */
 extern s32 g_SysCardSoftwareErrorEvent;
 /* D_80145E24 */

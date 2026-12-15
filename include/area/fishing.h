@@ -5,8 +5,8 @@
  *
  * | Table | Address | Record | Rows | Reader |
  * | --- | --- | ---: | ---: | --- |
- * | rod table | `0x801E2748` | 10 bytes | — | `emi/world00/area030/04@0x801DDE2C` |
- * | lure table | `0x801E2720` | 20 bytes | — | `emi/world00/area030/04@0x801DDE2C` |
+ * | rod table | `0x801E2914` (base `-46*10` = `0x801E2748`) | 10 bytes | 6 | `emi/world00/area030/04@0x801DDE2C` |
+ * | lure table | `0x801E2950` (base `-28*20` = `0x801E2720`) | 20 bytes | 18 | `emi/world00/area030/04@0x801DDE2C` |
  * | pond rows | `0x80146888` | 0x98 bytes | 30 | `emi/world00/area030/04@0x801DBBAC`, `@0x801E026C`, `@0x801DE5EC` |
  * | caught-fish bytes | `0x80144FE4` | 1 byte | — | `emi/world00/area030/04@0x801D5048`, `@0x801D4884`, `@0x801DB554` |
  *
@@ -17,9 +17,9 @@
 #include "types.h"
 
 /*
- * Fishing state. The code addresses `lure_table + lure * 20` and `rod_table + rod * 10`
- * (func_801DDE2C). Other references give the same record strides at RAM addresses
- * 0x801E2914 and 0x801E2950; these are unverified. Record fields:
+ * Fishing state. The rod table holds 6 rows (ACCESSORY_WOODEN_ROD..ACCESSORY_MASTERS_ROD,
+ * pre-biased by -46 * 10) and the lure table holds 18 rows (ACCESSORY_WORM..ACCESSORY_DING_FROG,
+ * pre-biased by -28 * 20), read by Fishing_SelectGear. Record fields:
  * @source: wiki:data/field#fairy-village-and-fishing.
  */
 
@@ -57,7 +57,7 @@ typedef struct FishingRod {
     s8 cursor_return_speed;
     s8 cursor_left_speed;
     s8 cursor_right_speed;
-    s8 unk_07;
+    s8 cursor_fast_return_speed;
     u8 snap_left_tension;
     u8 snap_right_tension;
 } FishingRod;
@@ -69,6 +69,7 @@ ASSERT_OFFSET(FishingRod, reel_cursor_size, 0x03);
 ASSERT_OFFSET(FishingRod, cursor_return_speed, 0x04);
 ASSERT_OFFSET(FishingRod, cursor_left_speed, 0x05);
 ASSERT_OFFSET(FishingRod, cursor_right_speed, 0x06);
+ASSERT_OFFSET(FishingRod, cursor_fast_return_speed, 0x07);
 ASSERT_OFFSET(FishingRod, snap_left_tension, 0x08);
 ASSERT_OFFSET(FishingRod, snap_right_tension, 0x09);
 ASSERT_SIZE(FishingRod, FISHING_ROD_STRIDE);

@@ -19,16 +19,16 @@ MATCH void Fairy_SetLabelRoomType0(u8 task_index) {
 MATCH void Fairy_SetLabelRoomType4(u8 task_index, u8 record_type_index) {
     SELF(Actor)->vars[3] = 1;
 
-    if ((D_801455C4 == 7 && VILLAGE_ROOM_SUBTYPE(record_type_index) != 0) ||
-        (D_801455C3 == 0xA && VILLAGE_ROOM_SUBTYPE(record_type_index) == 0)) {
+    if ((g_SaveData.fairy_culture == 7 && VILLAGE_ROOM_SUBTYPE(record_type_index) != 0) ||
+        (g_SaveData.fairy_job_progress == 0xA && VILLAGE_ROOM_SUBTYPE(record_type_index) == 0)) {
         g_Actors[task_index].message_id = 0xCC;
     } else {
         g_Actors[task_index].message_id = VILLAGE_ROOM_SUBTYPE(record_type_index) + 0xC8;
     }
 }
 
-/* Byte fields of each 8-byte record-type entry. */
-#define RECORD_TYPE_FIELD_2(index) (D_801457AA[((index) & BYTE_MASK) * 8])
+/* Focus style byte of each 8-byte room entry. */
+#define RECORD_TYPE_FIELD_2(index) (g_FairyRoomStyles[((index) & BYTE_MASK) * 8])
 
 /* func_801F0D3C */
 MATCH void Fairy_SetLabelRoomType5(u8 task_index, u8 record_type_index) {
@@ -83,7 +83,7 @@ MATCH void Fairy_SetLabelRoomType8(u8 source_index, u8 task_index, u8 record_typ
         bucket = 2;
     }
 
-    g_Actors[task_index].message_id = D_801F2930[bucket][g_FairyRoomTypeCounts[record_type_index]];
+    g_Actors[task_index].message_id = g_FairyFortuneMessages[bucket][g_FairyRoomTypeCounts[record_type_index]];
 }
 
 /* func_801F0FBC */
@@ -114,10 +114,12 @@ MATCH void Fairy_SetLabelRoomType10(u8 task_index, u8 record_type_index) {
 
 /* func_801F1110 */
 MATCH void Fairy_SetLabelRoomType11(u8 task_index, u8 record_type_index) {
+    u8* counts;
     u32 variant;
 
     SELF(Actor)->vars[3] = 1;
-    variant              = ((u8*)g_FairyRoomTypeCounts)[record_type_index];
+    counts               = (u8*)g_FairyRoomTypeCounts;
+    variant              = counts[record_type_index];
 
     if (variant == 0) {
         g_Actors[task_index].message_id = 0xC009;
@@ -153,10 +155,10 @@ MATCH static s32 Fairy_StartCommu01Scene(u8* active_ui) {
 }
 
 /* FAKE: the outer index is spelled `<< 3`; `* 8` lets combine fold the -1 into
- * the table base (D_801457AB-8) and loses the retail addiu/sll pair. */
+ * the table base (g_FairyRoomLevels-8) and loses the retail addiu/sll pair. */
 /* func_801F12C8 */
 MATCH static s32 Fairy_StockShopFromJob(volatile Actor* slot) {
-    g_GameShopStock[slot->args[1]].item_count = D_801457AB[(g_FairyJobs[slot->vars[2]].type - 1) << 3];
+    g_GameShopStock[slot->args[1]].item_count = g_FairyRoomLevels[(g_FairyJobs[slot->vars[2]].type - 1) << 3];
     return 0;
 }
 
@@ -170,7 +172,7 @@ MATCH static s32 Fairy_ShowPlayRecordMessage(void) {
     TEXT_Format(dest, fmt, g_PlayClock.hours);
     TEXT_Format(dest + 0x20, fmt, g_PlayClock.minutes);
     TEXT_Format(dest + 0x40, fmt, g_SaveData.battle_count);
-    TEXT_Format(dest + 0x60, fmt, D_80145030);
+    TEXT_Format(dest + 0x60, fmt, g_SaveData.total_zenny_earned);
     MESSAGE_START_WAIT(MSG_AREA175_PLAY_RECORD_INTRO);
     return 0;
 }
@@ -182,9 +184,9 @@ MATCH static s32 Fairy_ShowDrawerRecordMessage(void) {
 
     dest = (char*)g_TextVariables;
     fmt  = g_FairyRecordFormat;
-    TEXT_Format(dest, fmt, D_80145034);
-    TEXT_Format(dest + 0x20, fmt, D_80145038);
-    TEXT_Format(dest + 0x40, fmt, D_8014503C);
+    TEXT_Format(dest, fmt, g_SaveData.chests_opened);
+    TEXT_Format(dest + 0x20, fmt, g_SaveData.search_spots_found);
+    TEXT_Format(dest + 0x40, fmt, g_SaveData.fishing_sessions);
     MESSAGE_START_WAIT(MSG_AREA175_PLAY_RECORD_DRAWERS);
     return 0;
 }
@@ -312,14 +314,14 @@ MATCH void Fairy_LoadCommu01(void) {
 MATCH void Fairy_EndEventLoad(void) {
     if (EMI_IsReady()) {
         GFX_PaletteReset();
-        g_GfxPalettePending = 1;
-        g_CommuStep         = 0;
-        g_CommuSubStep      = 0;
-        g_CommuSubSubStep   = 0;
-        D_801F294F          = 0;
-        D_801F2944          = 0;
-        D_801F2945          = 0;
-        FAIRY_EVENT_STEP    = FAIRY_EVENT_STEP + 1;
+        g_GfxPalettePending    = 1;
+        g_CommuStep            = 0;
+        g_CommuSubStep         = 0;
+        g_CommuSubSubStep      = 0;
+        g_CommuExitFlag        = 0;
+        g_CommuChoicePrimary   = 0;
+        g_CommuChoiceSecondary = 0;
+        FAIRY_EVENT_STEP       = FAIRY_EVENT_STEP + 1;
     }
 }
 
@@ -375,7 +377,7 @@ MATCH void Fairy_GrantGift(void) {
         for (j = 0; j < 12; j++) {
             g_TextVariables[0][j] = src[j];
         }
-        D_801490E4[0] = 0;
+        g_TextVariables[0][12] = 0;
         UI_MessageStartArea(MSG_AREA175_GIFT_RECEIVED);
         if (!(Item_Add(buf[i].item_type, buf[i].item_index,
                        HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_FAIRY, buf[i].item_type, buf[i].item_index), 0) &
@@ -431,7 +433,7 @@ MATCH void Fairy_RollExploreReward(void) {
     u8              high;
     u8              low;
 
-    memcpy(buf, D_801EEC98, sizeof(buf));
+    memcpy(buf, g_FairyExploreRewardRolls, sizeof(buf));
     edp   = &g_SceneEventState.selection;
     state = g_FairyJobs[*edp].record_state;
     if (state == 3) {
@@ -448,22 +450,22 @@ MATCH void Fairy_RollExploreReward(void) {
             roll = 0x64;
         }
         offset = g_FairyJobs[*edp].type - 1;
-        if ((u8)roll < buf[D_801457A9[offset * 8]].value) {
+        if ((u8)roll < buf[g_FairyRoomSubtypes[offset * 8]].value) {
             roll = 0;
         } else {
-            roll -= buf[D_801457A9[offset * 8]].value;
+            roll -= buf[g_FairyRoomSubtypes[offset * 8]].value;
         }
         offset = g_FairyJobs[g_SceneEventState.selection].type - 1;
         for (i = 1; i < 3; i++) {
-            if (buf[D_801457A9[offset * 8]].weights[i - 1] >= (u8)roll) {
+            if (buf[g_FairyRoomSubtypes[offset * 8]].weights[i - 1] >= (u8)roll) {
                 break;
             }
-            roll -= buf[D_801457A9[offset * 8]].weights[i - 1];
+            roll -= buf[g_FairyRoomSubtypes[offset * 8]].weights[i - 1];
         }
         i      = (i - 1) * 16;
         offset = (i + RANDOM_MASK(0xF)) * 2;
-        /* FAKE: retail indexes D_801F2619 (g_FairyExploreRewards + 1) directly. */
-        high   = (FAKE(D_801F2619) PORT(g_FairyExploreRewards + 1))[offset];
+        /* FAKE: retail indexes g_FairyExploreRewardTypes (g_FairyExploreRewards + 1) directly. */
+        high   = (FAKE(g_FairyExploreRewardTypes) PORT(g_FairyExploreRewards + 1))[offset];
         low    = g_FairyExploreRewards[offset];
         if (!(Item_Add(high, low, HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_FAIRY, high, low), 0) & BYTE_MASK)) {
             UI_MessageStartArea(MSG_AREA175_EXPLORE_ITEMS_FULL);
@@ -473,7 +475,7 @@ MATCH void Fairy_RollExploreReward(void) {
             for (i = 0; i < 12; i++) {
                 g_TextVariables[0][i] = src[i];
             }
-            D_801490E4[0] = 0;
+            g_TextVariables[0][12] = 0;
             UI_MessageStartArea(MSG_AREA175_EXPLORE_FOUND_ITEM);
             edp_tail                                                   = &g_SceneEventState.selection;
             g_FairyJobs[*edp_tail].progress_anchor                     = g_SaveData.battle_count;
@@ -553,8 +555,8 @@ MATCH void Fairy_GrantCopyResult(void) {
     record_byte = g_FairyJobs[g_SceneEventState.selection].copy_slot_state;
     entry_index = record_byte >> 4;
     variant     = entry_index;
-    if (D_801F26CC[variant].count == 0) {
-        message_id = D_801F26CC[variant].message_id;
+    if (g_FairyCopyOutcomes[variant].count.half == 0) {
+        message_id = g_FairyCopyOutcomes[variant].message_id;
         if (variant == 0) {
             FAIRY_EVENT_STEP = 2;
         } else {
@@ -571,19 +573,18 @@ MATCH void Fairy_GrantCopyResult(void) {
         for (i = 0; i < 12; i++) {
             g_TextVariables[0][i] = src[i];
         }
-        D_801490E4[0] = 0;
-        edp           = &g_SceneEventState.selection;
+        g_TextVariables[0][12] = 0;
+        edp                    = &g_SceneEventState.selection;
         if (Item_Add(g_FairyJobs[*edp].copy_slot_state & COPY_CATEGORY_MASK, g_FairyJobs[*edp].record_state,
-                     /* The pending count's low byte: retail loads one byte. */
-                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, ((u8*)D_801F26CC)[entry_index * 6 + 4], SOURCE_FAIRY,
+                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, g_FairyCopyOutcomes[entry_index].count.byte, SOURCE_FAIRY,
                                 g_FairyJobs[*edp].copy_slot_state & COPY_CATEGORY_MASK, g_FairyJobs[*edp].record_state),
                      0) &
             BYTE_MASK) {
             g_FairyJobs[*edp].record_state    = 0;
             g_FairyJobs[*edp].copy_slot_state = 0;
-            message_id                        = D_801F26CC[entry_index].message_id;
+            message_id                        = g_FairyCopyOutcomes[entry_index].message_id;
         } else {
-            message_id = D_801F26CC[entry_index].item_id;
+            message_id = g_FairyCopyOutcomes[entry_index].full_message_id;
         }
         FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
     }
@@ -606,7 +607,7 @@ MATCH void Fairy_RunCommu05Scene(void) {
 
 /* func_801F22C8 */
 MATCH void Fairy_LoadCommu05(void) {
-    if (D_80145E44 == 0 && g_FairyVillagePendingQueueCount == 0 && g_FairyVillageUpdateCount == 0) {
+    if (g_FairyDeathCount == 0 && g_FairyVillagePendingQueueCount == 0 && g_FairyVillageUpdateCount == 0) {
         g_SceneEventState.mode = SCENE_EVENT_MESSAGE;
     } else {
         g_AreaWalkFlags |= AREA_WALK_BUSY_ALL;
@@ -633,14 +634,11 @@ MATCH static void Fairy_RunFarewellStream(void) {
     variant = &g_SceneEventState.step;
     switch (*variant) {
         case 0:
-            D_801F2945 = g_SndBGMId;
-            SND_SeqStop(g_SelectionSepSlots[D_801F2945 * BGM_TRACK_SIZE],
-                        g_SelectionSequences[D_801F2945 * BGM_TRACK_SIZE]);
-            SND_XAStartStream(D_801F2944 == 0 ? 8 : 10, 1);
-            /* FAKE: the original spells this increment off the neighboring mode
-             * byte, so the switch's cached g_SceneEventState.step address is not reused; both
-             * expressions resolve to 0x801448EC. */
-            ((s8*)&g_SaveData.scene_event.mode)[1] += 1;
+            g_CommuChoiceSecondary = g_SndBGMId;
+            SND_SeqStop(g_SelectionSepSlots[g_CommuChoiceSecondary * BGM_TRACK_SIZE],
+                        g_SelectionSequences[g_CommuChoiceSecondary * BGM_TRACK_SIZE]);
+            SND_XAStartStream(g_CommuChoicePrimary == 0 ? 8 : 10, 1);
+            FAIRY_EVENT_STEP += 1;
             break;
         case 1:
             if ((SND_XAIsIdle() & BYTE_MASK) != 0) {
@@ -650,7 +648,7 @@ MATCH static void Fairy_RunFarewellStream(void) {
             break;
         case 2:
             if (g_GameRequest != *variant) {
-                SND_BGMPlay(D_801F2945, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+                SND_BGMPlay(g_CommuChoiceSecondary, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
                 g_AreaWalkFlags &= ~AREA_WALK_BUSY_ALL;
                 Scene_ClearEventState();
                 Fairy_ResumeActiveActor();

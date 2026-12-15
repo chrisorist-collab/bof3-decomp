@@ -26,25 +26,25 @@ MATCH void Fairy_InitVillage(void) {
         active_count = Fairy_CountFairies();
         Fairy_RollType8Labels();
         active_count &= BYTE_MASK;
-        D_80145E44                      = 0;
+        g_FairyDeathCount               = 0;
         g_FairyVillagePendingQueueCount = 0;
         g_FairyVillageUpdateCount       = 0;
         if (active_count == 0) {
             for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
                 Fairy_JoinVillage();
             }
-            D_801455C2 = 0xA;
-            D_801455A8 = 0;
-            D_801455C3 = 1;
-            D_801455C4 = 0;
-            D_801455C5 = 0;
-            D_801455C6 = 0;
-            D_801455AC = g_SaveData.battle_count;
-            D_801455B0 = g_SaveData.battle_count;
-            D_801455B4 = g_SaveData.battle_count;
-            D_801455B8 = g_SaveData.battle_count;
-            D_801455BC = g_SaveData.battle_count;
-            D_801455C0 = g_GameAreaId;
+            g_SaveData.fairy_count           = 0xA;
+            g_SaveData.fairy_group_timers[0] = 0;
+            g_SaveData.fairy_job_progress    = 1;
+            g_SaveData.fairy_culture         = 0;
+            g_SaveData.fairy_job_sum         = 0;
+            g_SaveData.fairy_job_target      = 0;
+            g_SaveData.fairy_group_timers[1] = g_SaveData.battle_count;
+            g_SaveData.fairy_group_timers[2] = g_SaveData.battle_count;
+            g_SaveData.fairy_group_timers[3] = g_SaveData.battle_count;
+            g_SaveData.fairy_group_timers[4] = g_SaveData.battle_count;
+            g_SaveData.fairy_group_timers[5] = g_SaveData.battle_count;
+            g_FairyVisitedAreaId             = g_GameAreaId;
         } else {
             Fairy_AddRooms();
             Fairy_UpdateFoodStock(active_count);
@@ -68,30 +68,30 @@ MATCH static void Fairy_AddRooms(void) {
     s32 type;
 
     flags = 0;
-    if (g_GameAreaId > D_801455C0) {
-        index = D_801455C0 + 1;
+    if (g_GameAreaId > g_FairyVisitedAreaId) {
+        index = g_FairyVisitedAreaId + 1;
         if (g_GameAreaId >= index) {
             do {
-                type = D_801F24FC_Data.room_types[index - AREA_ID_FAIRY_VILLAGE_176];
+                type = g_FairyVillage.room_types[index - AREA_ID_FAIRY_VILLAGE_176];
                 if (type == 4) {
                     if (!(flags & 1)) {
-                        FAIRY_UPDATES_BYTES[g_FairyVillageUpdateCount << 1] = type;
+                        g_FairyVillageUpdates[g_FairyVillageUpdateCount].type = type;
                         flags |= 1;
                         g_FairyVillageUpdateCount += 1;
                     }
                 } else if (type == 5 && !(flags & 2)) {
-                    FAIRY_UPDATES_BYTES[g_FairyVillageUpdateCount << 1] = 5;
+                    g_FairyVillageUpdates[g_FairyVillageUpdateCount].type = 5;
                     flags |= 2;
                     g_FairyVillageUpdateCount += 1;
                 }
                 index += 1;
             } while (g_GameAreaId >= index);
         }
-        D_801455C0 = g_GameAreaId;
+        g_FairyVisitedAreaId = g_GameAreaId;
     }
 }
 
-/* Runs the village upkeep for one row count: Fairy_JoinVillage per 10 battles or Fairy_LoseRandomFairy per 20 since the D_801455AC and D_801455B0 stamps. */
+/* Runs the village upkeep for one row count: Fairy_JoinVillage per 10 battles or Fairy_LoseRandomFairy per 20 since the fairy_group_timers[1] and [2] stamps. */
 /* func_801EEEF0 */
 MATCH static void Fairy_RunVillageUpkeep(u32 row) {
     s8*  fairy_count;
@@ -109,12 +109,12 @@ MATCH static void Fairy_RunVillageUpkeep(u32 row) {
     if ((s32)(row * 4) < fairies) {
         battle_count = &g_SaveData.battle_count;
         battles      = *battle_count;
-        if (battles - D_801455B0 > 20) {
-            D_801455B0 = battles - 20;
+        if (battles - g_SaveData.fairy_group_timers[2] > 20) {
+            g_SaveData.fairy_group_timers[2] = battles - 20;
         }
         if (row < 20) {
             slots = ((fairies - (s32)(row * 4)) >> 2) + 1;
-            count = (battles - D_801455AC) / 10;
+            count = (battles - g_SaveData.fairy_group_timers[1]) / 10;
             if (slots < count) {
                 count = slots;
             }
@@ -126,17 +126,17 @@ MATCH static void Fairy_RunVillageUpkeep(u32 row) {
                     }
                     Fairy_JoinVillage();
                 }
-                battle_count = &g_SaveData.battle_count;
-                D_801455AC   = *battle_count;
+                battle_count                     = &g_SaveData.battle_count;
+                g_SaveData.fairy_group_timers[1] = *battle_count;
             }
         }
     } else if (fairies == 0) {
         battles = g_SaveData.battle_count;
-        if (battles - D_801455AC > 10) {
-            D_801455AC = battles - 10;
+        if (battles - g_SaveData.fairy_group_timers[1] > 10) {
+            g_SaveData.fairy_group_timers[1] = battles - 10;
         }
         if (row >= 2) {
-            count = (battles - D_801455B0) / 20;
+            count = (battles - g_SaveData.fairy_group_timers[2]) / 20;
             if (count != 0) {
                 for (i = 0; i < count; i++) {
                     first = row;
@@ -145,16 +145,16 @@ MATCH static void Fairy_RunVillageUpkeep(u32 row) {
                     }
                     Fairy_LoseRandomFairy();
                 }
-                D_801455B0 = g_SaveData.battle_count;
+                g_SaveData.fairy_group_timers[2] = g_SaveData.battle_count;
             }
         }
     } else {
         battles = g_SaveData.battle_count;
-        if (battles - D_801455AC > 10) {
-            D_801455AC = battles - 10;
+        if (battles - g_SaveData.fairy_group_timers[1] > 10) {
+            g_SaveData.fairy_group_timers[1] = battles - 10;
         }
-        if (battles - D_801455B0 > 20) {
-            D_801455B0 = battles - 20;
+        if (battles - g_SaveData.fairy_group_timers[2] > 20) {
+            g_SaveData.fairy_group_timers[2] = battles - 20;
         }
     }
 }
@@ -171,7 +171,7 @@ MATCH static void Fairy_UpdateFoodStock(s32 battle_count) {
     s32 value;
     s32 result;
 
-    dec = (g_SaveData.battle_count - D_801455B4) / 5u;
+    dec = (g_SaveData.battle_count - g_SaveData.fairy_group_timers[3]) / 5u;
     if ((u16)dec != 0u) {
         doubled_battle_count = (battle_count & BYTE_MASK) * 2;
         total                = 0;
@@ -189,7 +189,7 @@ MATCH static void Fairy_UpdateFoodStock(s32 battle_count) {
             j += 9;
         } while (i < FAIRY_VILLAGE_COUNT);
 
-        value = D_801455C2 + ((s16)total - doubled_battle_count) * (u16)dec;
+        value = g_SaveData.fairy_count + ((s16)total - doubled_battle_count) * (u16)dec;
         if (value >= 0) {
             result = 99;
             if (value < 100) {
@@ -198,8 +198,8 @@ MATCH static void Fairy_UpdateFoodStock(s32 battle_count) {
         } else {
             result = 0;
         }
-        D_801455C2 = result;
-        D_801455B4 = g_SaveData.battle_count;
+        g_SaveData.fairy_count           = result;
+        g_SaveData.fairy_group_timers[3] = g_SaveData.battle_count;
     }
 }
 
@@ -210,7 +210,7 @@ MATCH static void Fairy_RaiseType4SubtypeLevel(void) {
     s32 room;
     s32 room_off;
     s32 room_next;
-    s32 rec_off;
+    s32 job;
     s32 weight_off;
     s16 wait;
     u8* level;
@@ -218,19 +218,18 @@ MATCH static void Fairy_RaiseType4SubtypeLevel(void) {
 
     total = 0;
     count = 0;
-    if (D_801455C4 < 7) {
+    if (g_SaveData.fairy_culture < 7) {
         room     = 0;
         type     = 4;
         room_off = 0;
         for (; room < 8; room++, room_off += 8) {
-            if (g_FairyRooms[room_off] == type && D_801457A9[room_off] != 0) {
+            if (g_FairyRooms[room_off] == type && g_FairyRoomSubtypes[room_off] != 0) {
                 room_next  = room + 1;
                 weight_off = 0;
-                for (rec_off = 0; rec_off < 480; rec_off += 8) {
-                    if (((u8*)g_SaveData.fairy_jobs)[rec_off] != 0 &&
-                        ((u8*)g_SaveData.fairy_jobs)[rec_off + 1] == room_next) {
+                for (job = 0; job < FAIRY_VILLAGE_COUNT; job++) {
+                    if (g_SaveData.fairy_jobs[job].active != 0 && g_SaveData.fairy_jobs[job].type == room_next) {
                         count += 1;
-                        total += D_801F2708[weight_off];
+                        total += g_FairyScholarStats[weight_off];
                     }
                     weight_off += 9;
                 }
@@ -238,14 +237,14 @@ MATCH static void Fairy_RaiseType4SubtypeLevel(void) {
         }
         if ((count & BYTE_MASK) != 0) {
             level = &g_SaveData.fairy_culture;
-            wait  = (D_801F2514[*level] - total);
+            wait  = (g_FairyCultureThresholds[*level] - total);
             if (wait <= 0) {
                 wait = 1;
             }
-            if ((g_SaveData.battle_count - D_801455B8) >= wait) {
+            if ((g_SaveData.battle_count - g_SaveData.fairy_group_timers[4]) >= wait) {
                 (*level) += 1;
-                D_801455B8 += wait;
-                D_80145E60[g_FairyVillageUpdateCount].type = 7;
+                g_SaveData.fairy_group_timers[4] += wait;
+                g_FairyVillageUpdates[g_FairyVillageUpdateCount].type = 7;
                 g_FairyVillageUpdateCount += 1;
             }
         }
@@ -260,29 +259,28 @@ MATCH static void Fairy_RaiseType4BaseLevel(void) {
     s32 val;
     s32 step;
     s32 next;
-    s32 inner;
+    s32 job;
     s32 off;
     s16 amount;
 
     count = 0;
-    if (D_801455C3 < 10U) {
+    if (g_SaveData.fairy_job_progress < 10U) {
         outer = 0;
         val   = 4;
         step  = 0;
         do {
-            if ((g_FairyRooms[step] == val) && (D_801457A9[step] == 0)) {
-                next  = outer + 1;
-                off   = 0;
-                inner = 0;
+            if ((g_FairyRooms[step] == val) && (g_FairyRoomSubtypes[step] == 0)) {
+                next = outer + 1;
+                off  = 0;
+                job  = 0;
                 do {
-                    if ((((u8*)g_SaveData.fairy_jobs)[inner] != 0) &&
-                        (((u8*)g_SaveData.fairy_jobs)[inner + 1] == next)) {
+                    if ((g_SaveData.fairy_jobs[job].active != 0) && (g_SaveData.fairy_jobs[job].type == next)) {
                         count += 1;
-                        sum += D_801F2708[off];
+                        sum += g_FairyScholarStats[off];
                     }
-                    inner += 8;
+                    job += 1;
                     off += 9;
-                } while (inner < 480);
+                } while (job < FAIRY_VILLAGE_COUNT);
             }
             outer += 1;
             step += 8;
@@ -292,10 +290,11 @@ MATCH static void Fairy_RaiseType4BaseLevel(void) {
             if (amount <= 0) {
                 amount = 1;
             }
-            if ((g_SaveData.battle_count - D_801455BC) >= amount && D_801455C4 >= D_801F2523[D_801455C3 & BYTE_MASK]) {
-                D_801455C3 += 1;
-                D_801455BC += amount;
-                D_80145E60[g_FairyVillageUpdateCount].type = 6;
+            if ((g_SaveData.battle_count - g_SaveData.fairy_group_timers[5]) >= amount &&
+                g_SaveData.fairy_culture >= g_FairyJobProgressCaps[g_SaveData.fairy_job_progress & BYTE_MASK]) {
+                g_SaveData.fairy_job_progress += 1;
+                g_SaveData.fairy_group_timers[5] += amount;
+                g_FairyVillageUpdates[g_FairyVillageUpdateCount].type = 6;
                 g_FairyVillageUpdateCount += 1;
             }
         }
@@ -308,33 +307,33 @@ MATCH void Fairy_ProgressType5Rooms(void) {
     s32 active_job_count;
     /* FAKE: the group byte offset stays in a3 so the table bases stay direct; the plain form is 143 rows off. */
     FAKE_REG(s32, group_byte_offset, "a3");
-    s32  group_number;
-    s32  job;
-    s32  queue_record_index;
-    s32  record_group_number;
-    s32  queue_group_number;
-    u32* battle_count_ptr;
-    u32* timer_ptr;
-    u16  weighted_progress;
-    u32  battle_delta;
-    u8   current_progress;
-    u32  updated_progress;
-    u32  queue_offset;
-    u32  queue_entry_offset;
-    s16  limit;
+    s32                    group_number;
+    s32                    job;
+    s32                    queue_record_index;
+    s32                    record_group_number;
+    s32                    queue_group_number;
+    FairyBattleSaveWindow* save_window;
+    u32*                   timer_ptr;
+    u16                    weighted_progress;
+    u32                    battle_delta;
+    u8                     current_progress;
+    u32                    updated_progress;
+    u32                    queue_offset;
+    u32                    queue_entry_offset;
+    s16                    limit;
 
     group_number      = 1;
-    battle_count_ptr  = &g_SaveData.battle_count;
-    timer_ptr         = battle_count_ptr + 0x780 / sizeof(u32);
+    save_window       = (FairyBattleSaveWindow*)&g_SaveData.battle_count;
+    timer_ptr         = &save_window->first_room_timer;
     group_byte_offset = 0;
     do {
         weighted_progress = 0;
         active_job_count  = 0;
         if (g_FairyRooms[group_byte_offset] == 5) {
-            current_progress = D_801457AB[group_byte_offset];
+            current_progress = g_FairyRoomLevels[group_byte_offset];
             if (current_progress == 0) {
-                D_801457AB[group_byte_offset] = 1;
-                *timer_ptr                    = *battle_count_ptr;
+                g_FairyRoomLevels[group_byte_offset] = 1;
+                *timer_ptr                           = save_window->battle_count;
             } else if (current_progress < 11) {
                 record_group_number = group_number;
                 for (job = 0; job < FAIRY_JOB_COUNT; job++) {
@@ -345,24 +344,24 @@ MATCH void Fairy_ProgressType5Rooms(void) {
                     }
                 }
                 if ((u8)active_job_count != 0) {
-                    battle_delta = *battle_count_ptr - *timer_ptr;
-                    limit        = D_801457AA[group_byte_offset] * 6 - (weighted_progress - 12);
+                    battle_delta = save_window->battle_count - *timer_ptr;
+                    limit        = g_FairyRoomStyles[group_byte_offset] * 6 - (weighted_progress - 12);
                     if (limit < 5) {
                         limit = 5;
                     }
                     battle_delta /= limit;
-                    limit = ((u8*)battle_count_ptr)[0x598] + 4;
-                    if (battle_delta != 0 && D_801457AB[group_byte_offset] < limit) {
-                        updated_progress              = D_801457AB[group_byte_offset] + battle_delta;
-                        D_801457AB[group_byte_offset] = updated_progress;
+                    limit = save_window->fairy_culture + 4;
+                    if (battle_delta != 0 && g_FairyRoomLevels[group_byte_offset] < limit) {
+                        updated_progress                     = g_FairyRoomLevels[group_byte_offset] + battle_delta;
+                        g_FairyRoomLevels[group_byte_offset] = updated_progress;
                         if (limit < (s32)(updated_progress & BYTE_MASK)) {
-                            D_801457AB[group_byte_offset] = limit;
+                            g_FairyRoomLevels[group_byte_offset] = limit;
                         }
-                        queue_record_index                            = 0;
-                        queue_group_number                            = group_number;
-                        queue_offset                                  = g_FairyVillageUpdateCount * 2;
-                        *(u32*)((u8*)&D_801457AC + group_byte_offset) = *battle_count_ptr;
-                        D_80145E60[g_FairyVillageUpdateCount].type    = 0;
+                        queue_record_index                                    = 0;
+                        queue_group_number                                    = group_number;
+                        queue_offset                                          = g_FairyVillageUpdateCount * 2;
+                        *(u32*)((u8*)&g_FairyRoomTimers + group_byte_offset)  = save_window->battle_count;
+                        g_FairyVillageUpdates[g_FairyVillageUpdateCount].type = 0;
                         while (queue_record_index < FAIRY_VILLAGE_COUNT) {
                             if (g_SaveData.fairy_jobs[queue_record_index].active != 0 &&
                                 g_SaveData.fairy_jobs[queue_record_index].type == queue_group_number) {
@@ -370,8 +369,8 @@ MATCH void Fairy_ProgressType5Rooms(void) {
                             }
                             queue_record_index += 1;
                         }
-                        queue_entry_offset                          = g_FairyVillageUpdateCount * 2;
-                        D_80145E60[g_FairyVillageUpdateCount].fairy = queue_record_index;
+                        queue_entry_offset                                     = g_FairyVillageUpdateCount * 2;
+                        g_FairyVillageUpdates[g_FairyVillageUpdateCount].fairy = queue_record_index;
                         g_FairyVillageUpdateCount += 1;
                     }
                 }
@@ -379,7 +378,7 @@ MATCH void Fairy_ProgressType5Rooms(void) {
         }
         group_number += 1;
         timer_ptr += 2;
-        more_group_rows = (sptr)timer_ptr < (sptr)&D_801457EC;
+        more_group_rows = (sptr)timer_ptr < (sptr)g_SaveData.fairy_names;
         group_byte_offset += 8;
     } while (more_group_rows != 0);
 }
@@ -409,9 +408,10 @@ MATCH static void Fairy_ResolveExploreTrips(void) {
             if (g_SaveData.fairy_jobs[index].active == 0 || g_SaveData.fairy_jobs[index].type != room + 1) {
                 continue;
             }
-            if (g_SaveData.battle_count - g_SaveData.fairy_jobs[index].progress_anchor >= (D_801457A9[entry] + 1) * 6) {
+            if (g_SaveData.battle_count - g_SaveData.fairy_jobs[index].progress_anchor >=
+                (g_FairyRoomSubtypes[entry] + 1) * 6) {
                 if (g_SaveData.fairy_jobs[index].record_state < 2) {
-                    trip   = D_801457A9[entry] * 2 + 1;
+                    trip   = g_FairyRoomSubtypes[entry] * 2 + 1;
                     chance = trip * 10 - g_Fairies[index][5] * trip;
                     roll   = RANDOM_MASK(0x7F);
                     if (roll > 100) {
@@ -420,8 +420,8 @@ MATCH static void Fairy_ResolveExploreTrips(void) {
                     if (chance > roll) {
                         if ((u8)Fairy_CountFairies() >= 2) {
                             g_SaveData.fairy_jobs[index].active = 0;
-                            D_80145E30[D_80145E44]              = index | 0x80;
-                            D_80145E44++;
+                            g_FairyDeathList[g_FairyDeathCount] = index | 0x80;
+                            g_FairyDeathCount++;
                             continue;
                         }
                         g_SaveData.fairy_jobs[index].record_state                 = 3;
@@ -431,14 +431,14 @@ MATCH static void Fairy_ResolveExploreTrips(void) {
                         if (roll > 100) {
                             roll -= 100;
                         }
-                        if (roll < threshold.roll[D_801457A9[entry]]) {
+                        if (roll < threshold.roll[g_FairyRoomSubtypes[entry]]) {
                             g_SaveData.fairy_jobs[index].record_state = 3;
                         } else {
                             g_SaveData.fairy_jobs[index].record_state = 2;
                         }
                         FAIRY_UPDATES_BYTES[(u16)(g_FairyVillageUpdateCount * 2)] = 2;
                     }
-                    D_80145E60[g_FairyVillageUpdateCount].fairy = index;
+                    g_FairyVillageUpdates[g_FairyVillageUpdateCount].fairy = index;
                     g_FairyVillageUpdateCount++;
                 }
             } else {
@@ -497,11 +497,11 @@ MATCH static void Fairy_QueueCopyJobs(void) {
                     break;
             }
             for (type_index = 0; type_index < FAIRY_VILLAGE_COPY_CLASS_COUNT; type_index++) {
-                if ((price & HALF_MASK) <= D_801F24FC_Data.copy_class[type_index][0]) {
+                if ((price & HALF_MASK) <= g_FairyVillage.copy_class[type_index][0]) {
                     break;
                 }
             }
-            wait = D_801F24FC_Data.copy_class[type_index][1];
+            wait = g_FairyVillage.copy_class[type_index][1];
             if ((u32)(g_SaveData.battle_count - g_SaveData.fairy_jobs[job].progress_anchor) < wait) {
                 continue;
             }
@@ -510,8 +510,8 @@ MATCH static void Fairy_QueueCopyJobs(void) {
                 g_SaveData.fairy_jobs[job].copy_slot_state |= 0x30;
                 goto queue;
             }
-            value = D_801F24FC_Data.copy_class[type_index][2] +
-                    (D_801F24FC_Data.copy_class[type_index][2] * g_Fairies[job][8]) / 20;
+            value = g_FairyVillage.copy_class[type_index][2] +
+                    (g_FairyVillage.copy_class[type_index][2] * g_Fairies[job][8]) / 20;
             if (value >= 0) {
                 clamped = value;
                 if (value >= 0x65) {
@@ -543,8 +543,8 @@ MATCH static void Fairy_QueueCopyJobs(void) {
                 }
             }
         queue:
-            D_80145E60[g_FairyVillageUpdateCount].type  = 3;
-            D_80145E60[g_FairyVillageUpdateCount].fairy = job;
+            g_FairyVillageUpdates[g_FairyVillageUpdateCount].type  = 3;
+            g_FairyVillageUpdates[g_FairyVillageUpdateCount].fairy = job;
             g_FairyVillageUpdateCount += 1;
         }
     }
@@ -579,11 +579,11 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
     do {
         active_record_count = 0;
         if (g_FairyRooms[group_byte_offset] == 0xB) {
-            current_progress = D_801457AB[group_byte_offset];
+            current_progress = g_FairyRoomLevels[group_byte_offset];
             if (current_progress == 0) {
-                D_801457AB[group_byte_offset] = 5;
-                *timer_ptr                    = save_window->battle_count;
-            } else if (current_progress < (&D_801F2560)[D_801455C4]) {
+                g_FairyRoomLevels[group_byte_offset] = 5;
+                *timer_ptr                           = save_window->battle_count;
+            } else if (current_progress < g_FairyMusicLevelCaps[g_SaveData.fairy_culture]) {
                 record_group_number = group_number;
                 for (job = 0; job < FAIRY_JOB_COUNT; job++) {
                     if (g_SaveData.fairy_jobs[job].active != 0 &&
@@ -595,19 +595,19 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
                 if (record_count_low_byte != 0) {
                     battle_delta = (save_window->battle_count - *timer_ptr) / (6 - record_count_low_byte);
                     if (battle_delta != 0) {
-                        updated_progress              = battle_delta + D_801457AB[group_byte_offset];
-                        D_801457AB[group_byte_offset] = updated_progress;
-                        progress_or_queue_count       = (&D_801F2560)[save_window->fairy_culture];
-                        queue_record_index            = 0;
+                        updated_progress                     = battle_delta + g_FairyRoomLevels[group_byte_offset];
+                        g_FairyRoomLevels[group_byte_offset] = updated_progress;
+                        progress_or_queue_count              = g_FairyMusicLevelCaps[save_window->fairy_culture];
+                        queue_record_index                   = 0;
                         if (progress_or_queue_count < (updated_progress & BYTE_MASK)) {
-                            D_801457AB[group_byte_offset] = progress_or_queue_count;
+                            g_FairyRoomLevels[group_byte_offset] = progress_or_queue_count;
                         }
-                        queue_group_number                            = group_number;
-                        progress_or_queue_count                       = g_FairyVillageUpdateCount;
-                        queue_scan_offset                             = 0;
-                        *(u32*)((u8*)&D_801457AC + group_byte_offset) = save_window->battle_count;
-                        queue_offset                                  = progress_or_queue_count * 2;
-                        D_80145E60[progress_or_queue_count].type      = 1;
+                        queue_group_number                                   = group_number;
+                        progress_or_queue_count                              = g_FairyVillageUpdateCount;
+                        queue_scan_offset                                    = 0;
+                        *(u32*)((u8*)&g_FairyRoomTimers + group_byte_offset) = save_window->battle_count;
+                        queue_offset                                         = progress_or_queue_count * 2;
+                        g_FairyVillageUpdates[progress_or_queue_count].type  = 1;
                     scan_queue:
                         if (((u8*)g_SaveData.fairy_jobs)[queue_scan_offset] == 0 ||
                             ((u8*)g_SaveData.fairy_jobs)[queue_scan_offset + 1] != queue_group_number) {
@@ -618,8 +618,8 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
                                 goto scan_queue;
                             }
                         }
-                        queue_entry_offset                          = g_FairyVillageUpdateCount * 2;
-                        D_80145E60[g_FairyVillageUpdateCount].fairy = queue_record_index;
+                        queue_entry_offset                                     = g_FairyVillageUpdateCount * 2;
+                        g_FairyVillageUpdates[g_FairyVillageUpdateCount].fairy = queue_record_index;
                         g_FairyVillageUpdateCount += 1;
                     }
                 }
@@ -627,7 +627,7 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
         }
         group_number += 1;
         timer_ptr += 2;
-        more_group_rows = (sptr)timer_ptr < (sptr)&D_801457EC;
+        more_group_rows = (sptr)timer_ptr < (sptr)g_SaveData.fairy_names;
         group_byte_offset += 8;
     } while (more_group_rows != 0);
     return more_group_rows;
@@ -635,7 +635,7 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
 
 /* func_801F00D4 */
 MATCH static void Fairy_JoinVillage(void) {
-    u32* count_ptr;
+    FairyBattleSaveWindow* save_window;
     /* FAKE: keeps the advanced destination pointer in v1. */
     FAKE_REG(u8*, dest, "v1");
     u8* src;
@@ -651,11 +651,11 @@ MATCH static void Fairy_JoinVillage(void) {
     if (index >= FAIRY_VILLAGE_COUNT) {
         index -= FAIRY_VILLAGE_COUNT;
     }
-    one       = 1;
-    count_ptr = &g_SaveData.battle_count;
+    one         = 1;
+    save_window = (FairyBattleSaveWindow*)&g_SaveData.battle_count;
     /* The job names sit at save offset 0xF10; a g_SaveData member changes the code size. */
-    dest      = (u8*)count_ptr + 0x7BC;
-    src       = g_Fairies[0];
+    dest        = save_window->saved_names[0];
+    src         = g_Fairies[0];
     for (;;) {
         if (g_SaveData.fairy_jobs[index].active == 0) {
             dest_offset                                  = index * 5;
@@ -664,7 +664,7 @@ MATCH static void Fairy_JoinVillage(void) {
             copy_src                                     = (u8*)(src_offset + (uptr)src);
             g_SaveData.fairy_jobs[index].active          = one;
             g_SaveData.fairy_jobs[index].type            = FAIRY_JOB_IDLE;
-            count                                        = *count_ptr;
+            count                                        = save_window->battle_count;
             end                                          = dest + 5;
             g_SaveData.fairy_jobs[index].record_state    = 0;
             g_SaveData.fairy_jobs[index].progress_anchor = count;
@@ -673,7 +673,7 @@ MATCH static void Fairy_JoinVillage(void) {
                 *dest++ = *copy_src++;
             } while ((sptr)dest < (sptr)end);
 
-            D_80145E48[g_FairyVillagePendingQueueCount] = index;
+            g_FairyJoinedList[g_FairyVillagePendingQueueCount] = index;
             g_FairyVillagePendingQueueCount++;
             return;
         }
@@ -700,8 +700,8 @@ MATCH static void Fairy_LoseRandomFairy(void) {
         if (g_SaveData.fairy_jobs[index].active != 0) {
             if (g_SaveData.fairy_jobs[index].type != FAIRY_JOB_HUNT || flag != 0) {
                 g_SaveData.fairy_jobs[index].active = 0;
-                D_80145E30[D_80145E44]              = index;
-                D_80145E44                          = D_80145E44 + 1;
+                g_FairyDeathList[g_FairyDeathCount] = index;
+                g_FairyDeathCount                   = g_FairyDeathCount + 1;
                 return;
             }
         }

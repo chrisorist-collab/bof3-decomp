@@ -5,8 +5,13 @@
 #include "match/match.h"
 #include "game/records.h"
 
-#define FAIRY_JOB_COUNT  60
-#define FAIRY_JOB_STRIDE 0x8
+#define FAIRY_JOB_COUNT            60
+#define FAIRY_JOB_STRIDE           0x8
+#define FAIRY_NAME_LENGTH          5
+#define FAIRY_ROOM_BYTES           0x40
+#define FAIRY_ROSTER_LIST_SIZE     0x14
+#define FAIRY_VILLAGE_UPDATE_COUNT 24
+#define FAIRY_AREA_LIMIT_COUNT     12
 
 /* The fairy village's data tables: the 720-fairy roster and the reward tables
  * that the communication minigame reads. `FAIRY_*` in game/records.h holds the
@@ -108,8 +113,11 @@ ASSERT_OFFSET(FairyVillageState, update_count, 0x2D);
 ASSERT_OFFSET(FairyVillageState, updates, 0x30);
 ASSERT_SIZE(FairyVillageState, 0x60);
 
-extern u8                 D_80145E30[0x14];
-extern u8                 D_80145E48[0x14];
-extern FairyVillageUpdate D_80145E60[24];
+/* D_80145E30 */
+extern u8                 g_FairyDeathList[FAIRY_ROSTER_LIST_SIZE];
+/* D_80145E48 */
+extern u8                 g_FairyJoinedList[FAIRY_ROSTER_LIST_SIZE];
+/* D_80145E60 */
+extern FairyVillageUpdate g_FairyVillageUpdates[FAIRY_VILLAGE_UPDATE_COUNT];
 
 #endif

@@ -27,7 +27,8 @@ const FairyGift g_FairyGifts[FAIRY_GIFT_COUNT] = {
     {500, ACCESSORY_SPIRIT_RING,  ITEM_CATEGORY_ACCESSORY},
 };
 
-const FairyRewardRoll D_801EEC98[FAIRY_EXPLORE_TRIP_COUNT] = {
+/* D_801EEC98 */
+const FairyRewardRoll g_FairyExploreRewardRolls[FAIRY_EXPLORE_TRIP_COUNT] = {
     {65, {30, 5, 100} },
     {55, {25, 20, 100}},
     {25, {30, 30, 15} },

@@ -74,7 +74,7 @@ MATCH void Fishing_HUDInit(void) {
     blank                      = SELF(FishingState);
     panel->origin_x            = 0x39;
     panel->origin_y            = 0xC8;
-    blank->unk_5C              = 0;
+    blank->tint_flags          = 0;
     SELF(FishingState)->tint.r = 0;
     SELF(FishingState)->tint.g = 0;
     SELF(FishingState)->tint.b = 0;
@@ -148,33 +148,33 @@ MATCH void Fishing_UpdateSubStep(void) {
  * scratchpad state byte 0x03. */
 /* func_801D0F5C */
 MATCH void Fishing_LoadAreaClut(void) {
-    u8* selected;
-    u8* dest;
-    u32 palette;
-    u32 row;
-    u32 offset;
-    u8  entry;
-    u16 color;
-    s32 i;
+    u8*  selected;
+    u16* dest;
+    u32  palette;
+    u32  row;
+    u32  offset;
+    u8   entry;
+    u16  color;
+    s32  i;
 
     i        = 1;
     selected = &g_Game.members[0].clut_select;
     palette  = AREA_PALETTE_WORK;
-    dest     = GAME_PALETTE_MIRROR + 2;
+    dest     = (u16*)GAME_PALETTE_MIRROR + 1;
     do {
         entry  = *selected;
         offset = i * 2;
         row    = ((entry >> 3) << 9) + palette;
         color  = MEM(u16, offset + (((entry & 0x7) << 6) + row));
         i += 1;
-        *(u16*)(dest + 0xC0) = color | PSX_COLOR_STP_BIT;
-        dest += 2;
+        dest[96] = color | PSX_COLOR_STP_BIT;
+        dest += 1;
     } while (i < 31);
 
-    D_800396C0[0]              = 0;
-    D_800396FE                 = 0;
-    g_GfxPalettePending        = 1;
-    SELF(FishingState)->unk_5C = 1;
+    D_800396C0[0]                  = 0;
+    D_800396FE                     = 0;
+    g_GfxPalettePending            = 1;
+    SELF(FishingState)->tint_flags = 1;
 
     if (COORD_INT(g_AreaCamera.scroll_y) >= 0x39) {
         SELF(FishingState)->mode_index = 3;
@@ -218,7 +218,7 @@ MATCH void Fishing_HUDTintBrighten(void) {
  */
 /* func_801D11C0 */
 MATCH void Fishing_CopyPlayerAnim(void) {
-    if (D_80145E92[0] == 1) {
+    if (g_Game.members[0].header.step == 1) {
         ACTOR_CLEAR_STEP();
         return;
     }
@@ -277,7 +277,7 @@ MATCH void Fishing_InitHUDClut(void) {
     SELF(FishingState)->saved_index = SELF(FishingState)->saved_value_27;
     SELF(FishingState)->flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     SELF(FishingState)->saved_value_27 = 0x7B;
-    SELF(FishingState)->unk_5C         = 1;
+    SELF(FishingState)->tint_flags     = 1;
     SELF(FishingState)->tint.r         = -0x40;
     SELF(FishingState)->tint.g         = -0x40;
     SELF(FishingState)->tint.b         = -0x40;
@@ -315,7 +315,7 @@ MATCH void Fishing_HUDTintDarken(void) {
 MATCH void Fishing_SelectHUDMode(void) {
     FishingState* spike;
 
-    if (D_80145E92[0] == 1) {
+    if (g_Game.members[0].header.step == 1) {
         spike             = SELF(FishingState);
         spike->mode_index = 0;
     } else {
@@ -356,7 +356,7 @@ MATCH static void Fishing_DrawHUD(s16 panel_x, s16 panel_y) {
     CLAMP_MIN(remaining, 0);
     TEXT_Format(g_UITextFormatBuffer, g_FishingTwoDigitFormat, remaining);
 
-    if (remaining >= 0x32 && D_80145E92[0] == 0x4 && (g_FrameCount & 4) != 0) {
+    if (remaining >= 0x32 && g_Game.members[0].header.step == 0x4 && (g_FrameCount & 4) != 0) {
         UI_TextDrawASCII((panel_x + 240), (panel_y + 26), UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
     } else {
         UI_TextDrawASCII((panel_x + 240), (panel_y + 26), UI_TEXT_NORMAL, g_UITextFormatBuffer);
@@ -487,7 +487,7 @@ MATCH void Fishing_CastGaugeInit(void) {
     cast_speed            = g_FishingRodRow->cast_power_speed;
     record->pos_x         = 0;
     record->cursor_10     = 0;
-    record->unk_1C        = 0;
+    record->counter_1C    = 0;
     record->step_delta    = cast_speed;
     record->handler_index = (record->handler_index + 1);
 }
@@ -595,7 +595,7 @@ MATCH void Fishing_CastGaugeSweep(void) {
     Fishing_SetDrawMode(0, GFX_LAYER_EFFECT_FRONT);
     Fishing_DrawSprite(16, GFX_LAYER_EFFECT_FRONT, 135, 180);
     Fishing_DrawGaugeFill(136, 203, ((SELF(FishingState)->pos_x * 96) / 255), 2);
-    if (D_80145E92[0] == 3) {
+    if (g_Game.members[0].header.step == 3) {
         SELF(FishingState)->origin_x = 0xB8;
         SELF(FishingState)->origin_y = 0xD1;
         SELF(FishingState)->handler_index += 1;
@@ -619,7 +619,7 @@ MATCH void Fishing_CastGaugeShowGear(void) {
         UI_TextDraw(138, 200, UI_TEXT_NORMAL, ITEM_NAME_LENGTH, (u8*)&g_Accessories[label]);
     }
 
-    count = (g_SpawnedActors[0].owner_slot - g_FishingLureRow->unk_0F);
+    count = (g_SpawnedActors[0].owner_slot - g_FishingLureRow->depth_level);
     if (count >= 0) {
         elapsed = count;
         if (count >= 5) {
@@ -659,9 +659,9 @@ MATCH void Fishing_LureCast(void) {
     s32           index;
 
     work                                  = SELF(FishingState);
-    work->motion.unk_34                   = g_Game.members[0].pos.x.fixed;
+    work->motion.fixed                    = g_Game.members[0].pos.x.fixed;
     work->y_38.pos_y                      = g_Game.members[0].pos.y.fixed - COORD_HALF;
-    COORD_INT(SELF(FishingState)->bounce) = Area_HeightSample(work->motion.unk_34, work->y_38.pos_y) + 0x100;
+    COORD_INT(SELF(FishingState)->bounce) = Area_HeightSample(work->motion.fixed, work->y_38.pos_y) + 0x100;
 
     distance                      = g_FishingRodRow->max_distance * g_SpawnedActors[2].vx / 255 + 8;
     SELF(FishingState)->cursor_10 = distance;
@@ -687,16 +687,16 @@ MATCH void Fishing_LureCast(void) {
     SELF(FishingState)->state_29     = 5;
     SELF(FishingState)->counter_48   = 1;
     SELF(FishingState)->flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
-    SELF(FishingState)->saved_index = 0;
-    SELF(FishingState)->tint.r      = 0;
-    SELF(FishingState)->tint.g      = 0;
-    SELF(FishingState)->tint.b      = 0;
-    SELF(FishingState)->unk_60      = 0;
-    SELF(FishingState)->unk_64      = 0;
-    SELF(FishingState)->unk_68      = 0;
-    SELF(FishingState)->unk_6C      = 0;
-    SELF(FishingState)->state_2A    = 0;
-    SELF(FishingState)->counter_48  = 1;
+    SELF(FishingState)->saved_index  = 0;
+    SELF(FishingState)->tint.r       = 0;
+    SELF(FishingState)->tint.g       = 0;
+    SELF(FishingState)->tint.b       = 0;
+    SELF(FishingState)->screen_depth = 0;
+    SELF(FishingState)->angle_x      = 0;
+    SELF(FishingState)->angle_y      = 0;
+    SELF(FishingState)->angle_z      = 0;
+    SELF(FishingState)->state_2A     = 0;
+    SELF(FishingState)->counter_48   = 1;
 
     Area_SceneSelectRecord(g_FishingLureRow->scene_id);
     Script_Select(1);
@@ -705,7 +705,7 @@ MATCH void Fishing_LureCast(void) {
         g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[index].type         = 10;
     }
-    SELF(FishingState)->counter_07 = g_FishingLureRow->unk_0F;
+    SELF(FishingState)->counter_07 = g_FishingLureRow->depth_level;
     SELF(FishingState)->handler_index++;
 }
 
@@ -763,10 +763,10 @@ MATCH void Fishing_LureFly(void) {
             work_d->bounce_speed = 0;
             work_d->bounce_accel = 0;
         }
-        work_e                = SELF(FishingState);
-        work_e->motion.unk_34 = (work_e->motion.unk_34 + work_e->pos_x);
-        work_e->y_38.pos_y    = (work_e->y_38.pos_y - 0x4000);
-        work_e->bounce.fixed  = (work_e->bounce.fixed + work_e->bounce_speed);
+        work_e               = SELF(FishingState);
+        work_e->motion.fixed = (work_e->motion.fixed + work_e->pos_x);
+        work_e->y_38.pos_y   = (work_e->y_38.pos_y - 0x4000);
+        work_e->bounce.fixed = (work_e->bounce.fixed + work_e->bounce_speed);
         if (work_e->y_38.pos_y == TO_COORD(60)) {
             g_AreaCameraSpeed = 0x40;
         }
@@ -800,12 +800,12 @@ MATCH void Fishing_LureFloat(void) {
 
     if (SELF(FishingState)->step_index != 0) {
         SELF(FishingState)->step_index -= 1;
-        if (SELF(FishingState)->step_index == 0 && (s8)g_FishingLureRow->unk_0F < SELF(FishingState)->counter_07) {
+        if (SELF(FishingState)->step_index == 0 && (s8)g_FishingLureRow->depth_level < SELF(FishingState)->counter_07) {
             SELF(FishingState)->step_index = g_FishingLureRow->step_index;
             SELF(FishingState)->counter_07 -= 1;
         }
     }
-    SELF(FishingState)->motion.unk_34 += SELF(FishingState)->pos_x;
+    SELF(FishingState)->motion.fixed += SELF(FishingState)->pos_x;
     SELF(FishingState)->y_38.pos_y += SELF(FishingState)->cursor_10;
     step                             = SELF(FishingState)->bounce_speed + SELF(FishingState)->bounce_accel;
     total                            = SELF(FishingState)->bounce.fixed + step;
@@ -835,7 +835,7 @@ MATCH void Fishing_LureFloat(void) {
             }
         }
     }
-    SELF(FishingState)->unk_5C = 0;
+    SELF(FishingState)->tint_flags = 0;
     if (COORD_INT(SELF(FishingState)->bounce) > 0) {
         SELF(FishingState)->flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
         SELF(FishingState)->tint.r = 0;
@@ -871,7 +871,7 @@ MATCH void Fishing_LureHooked(void) {
     }
 
     work                    = SELF(FishingState);
-    work->motion.unk_34     = g_Actors[g_FishingHookedFish].pos.x.fixed;
+    work->motion.fixed      = g_Actors[g_FishingHookedFish].pos.x.fixed;
     work->y_38.pos_y        = g_Actors[g_FishingHookedFish].pos.y.fixed;
     COORD_INT(work->bounce) = COORD_INT(g_Actors[g_FishingHookedFish].pos.z);
 
@@ -893,8 +893,8 @@ MATCH void Fishing_ActorUpdate(void) {
  * Fishing_ActorFollow and advances the scratch work index at 0x01. */
 /* func_801D29BC */
 MATCH void Fishing_ActorInit(void) {
-    volatile Actor* leader;
-    volatile u8*    work;
+    volatile Actor*        leader;
+    volatile FishingState* work;
 
     leader = (Actor*)&g_SpawnedActors[0];
 
@@ -905,18 +905,18 @@ MATCH void Fishing_ActorInit(void) {
     SELF(FishingState)->saved_value_28 = leader->palette_8bit;
     SELF(FishingState)->state_29       = 5;
 
-    work                       = SELF(volatile u8);
-    work[0x48u]                = 0;
-    ((u32*)work)[0x3Cu / 4u]   = 0;
-    SELF(FishingState)->unk_5C = 0;
+    work                           = SELF(volatile FishingState);
+    work->counter_48               = 0;
+    work->bounce.fixed             = 0;
+    SELF(FishingState)->tint_flags = 0;
 
-    SELF(FishingState)->tint.r = -100;
-    SELF(FishingState)->tint.g = -100;
-    SELF(FishingState)->tint.b = -100;
-    SELF(FishingState)->unk_60 = 0;
-    SELF(FishingState)->unk_64 = 0;
-    SELF(FishingState)->unk_68 = 0;
-    SELF(FishingState)->unk_6C = 0;
+    SELF(FishingState)->tint.r       = -100;
+    SELF(FishingState)->tint.g       = -100;
+    SELF(FishingState)->tint.b       = -100;
+    SELF(FishingState)->screen_depth = 0;
+    SELF(FishingState)->angle_x      = 0;
+    SELF(FishingState)->angle_y      = 0;
+    SELF(FishingState)->angle_z      = 0;
 
     Fishing_ActorFollow();
 
@@ -1116,7 +1116,7 @@ MATCH void Fishing_ReelGaugeUpdate(void) {
         flip    = g_Actors[g_FishingHookedFish].vel.y >= 0;
         arrow_y = fish_y < 144 ? 144 : fish_y > 228 ? 228 : fish_y;
         Fishing_DrawFishArrow(arrow_y, 203, flip, 2);
-        if (D_80145E92[0] == 4 && g_Actors[g_FishingHookedFish].vars[1] != 3 &&
+        if (g_Game.members[0].header.step == 4 && g_Actors[g_FishingHookedFish].vars[1] != 3 &&
             (marker_y < arrow_y || arrow_y < line) && !(g_FrameCount & 0xF)) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 7));
         }
@@ -1292,14 +1292,16 @@ MATCH static void Fishing_PromptUpdate(void) {
  * rewinds the panel vertical offset to -0x19, and advances the state byte. */
 /* func_801D3650 */
 MATCH void Fishing_PromptInit(void) {
-    u8* ptr;
-    u8* ptr2;
+    FishingState* state;
+    FishingState* next;
+    s32           start_y;
 
-    ptr                 = SELF(u8);
-    ptr[7]              = 0;
-    ptr2                = SELF(u8);
-    *(s16*)(ptr + 0x30) = -0x19;
-    ptr2[1]             = (ptr2[1] + 1);
+    state             = SELF(FishingState);
+    state->counter_07 = 0;
+    next              = SELF(FishingState);
+    start_y           = -0x19;
+    state->origin_y   = start_y;
+    next->handler_index += 1;
 }
 
 /* Advances the local scratch vertical offset, wraps it at the panel
@@ -1482,14 +1484,14 @@ MATCH void Fishing_PromptScrollText(void) {
                           FISHING_CURSOR_TIMER * 2 + 0x11D);
     }
     if (FISHING_CURSOR_COUNT != 0) {
-        UI_TextDraw(FISHING_CURSOR_ROW_Y, (D_80144154 + 2), UI_TEXT_NORMAL, FISHING_CURSOR_COUNT,
+        UI_TextDraw(FISHING_CURSOR_ROW_Y, (g_SpawnedActors[3].screen_y + 2), UI_TEXT_NORMAL, FISHING_CURSOR_COUNT,
                     g_FishingMessages[FISHING_CURSOR_CATEGORY].text);
     }
 }
 
-/* One palette row of D_801E1E80 spans this many bytes. */
+/* One palette row of g_FishingMessages spans this many bytes. */
 #define FISHING_PALETTE_ROW_STRIDE 0xC
-/* A palette colour entry spans this many bytes in g_FishingCueColors.unk_00 and D_801E1F16. */
+/* A palette colour entry spans this many bytes in g_FishingCueColors. */
 #define FISHING_COLOR_ENTRY_SIZE   3
 /* The queue table g_FishingPromptSets holds this many column slots per row. */
 #define FISHING_QUEUE_COLUMN_COUNT 3
@@ -1526,8 +1528,9 @@ MATCH void Fishing_PromptGrowGlyphs(void) {
         work->step_index = (count - 1);
         anim             = SELF(FishingState);
         anim_count       = anim->step_index;
-        color_offset     = *(D_801E1E80 + (anim->row_4B * FISHING_PALETTE_ROW_STRIDE)) * FISHING_COLOR_ENTRY_SIZE;
-        Fishing_DrawGlyph(*(D_801E1F16 + color_offset), color_offset + g_FishingCueColors.unk_00,
+        color_offset     = g_FishingMessages[anim->row_4B].palette;
+        Fishing_DrawGlyph(g_FishingCueColors.entries[color_offset].palette,
+                          g_FishingCueColors.entries[color_offset].glyph,
                           FISHING_PALETTE_WIDTH - (anim_count * FISHING_EXPAND_STEP_STRIDE),
                           0x125 - ((FISHING_EXPAND_STEP_COUNT - anim_count) * FISHING_EXPAND_STEP_STRIDE));
     } else {
@@ -1556,15 +1559,16 @@ MATCH void Fishing_PromptGrowGlyphs(void) {
             flag->handler_index = (flag->handler_index + 1);
         }
         palette = SELF(FishingState);
-        color   = *(D_801E1E80 + (palette->row_4B * FISHING_PALETTE_ROW_STRIDE));
+        color   = g_FishingMessages[palette->row_4B].palette;
         if (color != GAME_NONE) {
-            color_index = color * FISHING_COLOR_ENTRY_SIZE;
-            UI_TextDraw((palette->origin_x + (palette->counter_49 * FISHING_PALETTE_WIDTH)), (D_80144154 + 2),
-                        *(D_801E1F16 + color_index), 1U, (color_index + g_FishingCueColors.unk_00));
+            UI_TextDraw((palette->origin_x + (palette->counter_49 * FISHING_PALETTE_WIDTH)),
+                        (g_SpawnedActors[3].screen_y + 2), g_FishingCueColors.entries[color].palette, 1U,
+                        g_FishingCueColors.entries[color].glyph);
         }
     }
     draw = SELF(FishingState);
-    UI_TextDraw(draw->origin_x, (D_80144154 + 2), UI_TEXT_NORMAL, draw->counter_49, draw->item.pointer);
+    UI_TextDraw(draw->origin_x, (g_SpawnedActors[3].screen_y + 2), UI_TEXT_NORMAL, draw->counter_49,
+                draw->item.pointer);
 }
 
 /* Advances the area message scroll, draws its text line and icon strip. */
@@ -1599,21 +1603,19 @@ MATCH void Fishing_PromptScrollGlyphs(void) {
                           ((8 - ((4 - SELF(FishingState)->timer) * 2)) & 0xFE) | 0x80, 0x1D);
     }
     if (SELF(FishingState)->counter_49 != 0) {
-        u16* ox = &D_80144154;
+        s16* ox = &g_SpawnedActors[3].screen_y;
         UI_TextDraw(SELF(FishingState)->origin_x, (*ox + 2), UI_TEXT_NORMAL, SELF(FishingState)->counter_49,
                     SELF(FishingState)->item.pointer);
-        id = D_801E1E80[SELF(FishingState)->row_4B * 0xC];
+        id = g_FishingMessages[SELF(FishingState)->row_4B].palette;
         if (id != GAME_NONE) {
-            index = id * 3;
             UI_TextDraw((SELF(FishingState)->origin_x + (SELF(FishingState)->counter_49 * 8)), (*ox + 2),
-                        D_801E1F16[index], 1, (u8*)(index + g_FishingCueColors.unk_00));
+                        g_FishingCueColors.entries[id].palette, 1, g_FishingCueColors.entries[id].glyph);
         }
     } else {
-        id = D_801E1E80[SELF(FishingState)->row_4B * 0xC];
+        id = g_FishingMessages[SELF(FishingState)->row_4B].palette;
         if (id != GAME_NONE) {
-            index = id * 3;
-            UI_TextDraw(SELF(FishingState)->origin_x, (D_80144154 + 2), D_801E1F16[index], 1,
-                        (u8*)(index + g_FishingCueColors.unk_00));
+            UI_TextDraw(SELF(FishingState)->origin_x, (g_SpawnedActors[3].screen_y + 2),
+                        g_FishingCueColors.entries[id].palette, 1, g_FishingCueColors.entries[id].glyph);
             if ((s16)SELF(FishingState)->origin_x == 0x1D) {
                 SELF(FishingState)->timer = 4;
                 SELF(FishingState)->handler_index += 1;
@@ -1638,8 +1640,8 @@ MATCH void Fishing_PromptShrinkGlyphs(void) {
 
     state = SELF(FishingState);
     if (state->timer != 0) {
-        index = D_801E1E80[state->row_4B * 0xC] * 3;
-        Fishing_DrawGlyph(D_801E1F16[index], g_FishingCueColors.unk_00 + index,
+        index = g_FishingMessages[state->row_4B].palette;
+        Fishing_DrawGlyph(g_FishingCueColors.entries[index].palette, g_FishingCueColors.entries[index].glyph,
                           ((8 - (4 - state->timer) * 2) & 0xFE) | 0x80, 0x1D);
         return;
     }
@@ -1671,14 +1673,14 @@ MATCH void Fishing_InitCursor(void) {
     work->saved_index = 0;
     advanced          = SELF(FishingState);
 
-    work->motion.unk_34 = 0;
-    work->y_38.pos_y    = 0;
-    work->bounce.fixed  = 0;
-    work->pos_x         = 0;
-    work->cursor_10     = 0;
+    work->motion.fixed = 0;
+    work->y_38.pos_y   = 0;
+    work->bounce.fixed = 0;
+    work->pos_x        = 0;
+    work->cursor_10    = 0;
 
-    advanced->unk_2C        = 0xFFFF;
-    advanced->handler_index = (advanced->handler_index + 1);
+    advanced->script_section = 0xFFFF;
+    advanced->handler_index  = (advanced->handler_index + 1);
 }
 
 /* Steps the area panel back one cursor row (unk_09); when it reaches
@@ -2114,7 +2116,7 @@ MATCH void Fishing_RecordSlideIn(void) {
         g_SpawnedActors[index].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[index].type         = 0x1A;
         g_SpawnedActors[index].header.mode  = 0x10;
-        g_SpawnedActors[index].header.step  = (u8) * (u16*)&COORD_INT(SELF(Actor)->pos.z);
+        g_SpawnedActors[index].header.step  = (u8)COORD_INT(SELF(Actor)->pos.z);
 
         work                = SELF(FishingState);
         work->handler_index = (u8)(work->handler_index + 1);
@@ -2201,7 +2203,7 @@ MATCH void Fishing_UpdateSubStepByMode(void) {
 /* Dispatches the AREA030 scratchpad state byte through the overlay's
  * jump table. */
 /* func_801D576C */
-MATCH void Fishing_UpdateSubStep_801D576C(void) {
+MATCH void Fishing_GuideIntroRun(void) {
     g_FishingGuideIntroHandlers[SELF(FishingState)->sub_index]();
 }
 
@@ -2266,16 +2268,16 @@ MATCH void Fishing_GuideRyuStep(void) {
 
     work = SELF(FishingState);
     if (work->timer == 0) {
-        index = work->step_index * 2;
-        if (g_FishingStepRows.unk_00[index] == GAME_NONE) {
-            work->step_index = D_801E1FE9[index];
+        index = work->step_index;
+        if (g_FishingGuideRyuSteps[index].script_id == GAME_NONE) {
+            work->step_index = g_FishingGuideRyuSteps[index].duration;
         }
 
         next = SELF(FishingState);
-        Script_Select(g_FishingStepRows.unk_00[next->step_index * 2]);
+        Script_Select(g_FishingGuideRyuSteps[next->step_index].script_id);
 
         current        = SELF(FishingState);
-        current->timer = D_801E1FE9[current->step_index * 2];
+        current->timer = g_FishingGuideRyuSteps[current->step_index].duration;
 
         current             = SELF(FishingState);
         current->step_index = (current->step_index + 1);
@@ -2376,13 +2378,13 @@ MATCH void Fishing_GuideCastInit(void) {
 
 /* Reads the byte at offset 0x03 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
- * handler stored at that index in the D_801E2000 dispatch table. */
+ * handler stored at that index in the g_FishingGuideGaugeHandlers dispatch table. */
 
-/* Fishing_RunSubStep_801D5C48 */
-/* Fishing_RunSubStep_801D5C48 */
+/* Fishing_GuideGaugeRun */
+/* Fishing_GuideGaugeRun */
 /* func_801D5C48 */
-MATCH void Fishing_RunSubStep_801D5C48(void) {
-    Callback handler = D_801E2000[SELF(Actor)->vars[0]];
+MATCH void Fishing_GuideGaugeRun(void) {
+    Callback handler = g_FishingGuideGaugeHandlers[SELF(Actor)->vars[0]];
     handler();
 }
 
@@ -2434,15 +2436,15 @@ MATCH void Fishing_ScrollBanner(void) {
 
     mode = SELF(FishingState)->timer;
     if (mode == 0) {
-        offset = SELF(FishingState)->step_index * 3;
-        if (D_801E2008[offset] == GAME_NONE) {
-            SELF(FishingState)->step_index = D_801E2009[offset];
+        offset = SELF(FishingState)->step_index;
+        if (g_FishingGuideGaugeSteps[offset].script_id == GAME_NONE) {
+            SELF(FishingState)->step_index = g_FishingGuideGaugeSteps[offset].duration;
             SELF(FishingState)->pos_x      = 0;
             SELF(FishingState)->step_delta = 4;
             SELF(FishingState)->cue_index  = 0;
         }
-        Script_Select(D_801E2008[SELF(FishingState)->step_index * 3]);
-        SELF(FishingState)->timer = D_801E2009[SELF(FishingState)->step_index * 3];
+        Script_Select(g_FishingGuideGaugeSteps[SELF(FishingState)->step_index].script_id);
+        SELF(FishingState)->timer = g_FishingGuideGaugeSteps[SELF(FishingState)->step_index].duration;
         SELF(FishingState)->step_index += 1;
     } else {
         SELF(FishingState)->timer = mode - 1;
@@ -2455,7 +2457,7 @@ MATCH void Fishing_ScrollBanner(void) {
     Fishing_DrawSprite(16, GFX_LAYER_UI, 54, 128);
     work     = SELF(FishingState);
     previous = work->step_index - 1;
-    mode     = D_801E200A[previous * 3];
+    mode     = g_FishingGuideGaugeSteps[previous].mode;
     if (mode == 0) {
         scroll      = work->pos_x + work->step_delta;
         work->pos_x = scroll;
@@ -2481,10 +2483,10 @@ MATCH void Fishing_ScrollBanner(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the g_FishingGuideDepthHandlers dispatch table. */
 
-/* Fishing_RunSubStep_801D6000 */
-/* Fishing_RunSubStep_801D6000 */
+/* Fishing_GuideDepthRun */
+/* Fishing_GuideDepthRun */
 /* func_801D6000 */
-MATCH void Fishing_RunSubStep_801D6000(void) {
+MATCH void Fishing_GuideDepthRun(void) {
     Callback handler = g_FishingGuideDepthHandlers[SELF(Actor)->vars[0]];
     handler();
 }
@@ -2540,14 +2542,14 @@ MATCH void Fishing_ScrollTitleBanner(void) {
 
     count = BANNER_TIMER;
     if (count == 0) {
-        entry_offset = BANNER_INDEX * 3;
-        if (g_FishingBannerRows.unk_00[entry_offset] == 0) {
-            BANNER_INDEX = D_801E2025[entry_offset];
+        entry_offset = BANNER_INDEX;
+        if (g_FishingBannerSteps[entry_offset].script_id == 0) {
+            BANNER_INDEX = g_FishingBannerSteps[entry_offset].duration;
             BANNER_FRAME = 0;
         }
-        Script_Select(g_FishingBannerRows.unk_00[BANNER_INDEX * 3]);
-        BANNER_TIMER = D_801E2025[BANNER_INDEX * 3];
-        if (D_801E2026[BANNER_INDEX * 3] == 0x50) {
+        Script_Select(g_FishingBannerSteps[BANNER_INDEX].script_id);
+        BANNER_TIMER = g_FishingBannerSteps[BANNER_INDEX].duration;
+        if (g_FishingBannerSteps[BANNER_INDEX].delta == 0x50) {
             entry                               = Actor_FindFreeSpawned() & BYTE_MASK;
             g_SpawnedActors[entry].header.flags = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[entry].type         = 0x1A;
@@ -2565,7 +2567,7 @@ MATCH void Fishing_ScrollTitleBanner(void) {
     Area_AddActor();
     prev = BANNER_INDEX;
     prev -= 1;
-    delta = D_801E2026[prev * 3];
+    delta = g_FishingBannerSteps[prev].delta;
     if (delta != 0x50 && !(g_FrameCount & 0x3)) {
         BANNER_FRAME += delta;
         work  = SELF(FishingState);
@@ -2587,7 +2589,7 @@ MATCH void Fishing_ScrollTitleBanner(void) {
     Fishing_DrawSprite(20, GFX_LAYER_UI, 228, 104);
     last = BANNER_INDEX;
     last -= 1;
-    if (D_801E2026[last * 3] != 0) {
+    if (g_FishingBannerSteps[last].delta != 0) {
         Fishing_DrawIcon(252, BANNER_FRAME + 112, 1);
     }
 }
@@ -2614,8 +2616,8 @@ MATCH void Fishing_GuideBiteInit(void) {
     center          = SELF(FishingState);
     center->tint.r  = 0;
     retired         = SELF(FishingState);
-    center->unk_40  = 0x8000;
-    center->unk_44  = 0x8000;
+    center->scale_x = 0x8000;
+    center->scale_y = 0x8000;
     retired->tint.g = 0;
 
     SELF(FishingState)->tint.b = 0;
@@ -2651,10 +2653,10 @@ MATCH void Fishing_BlinkUntilTimeout(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the g_FishingGuideTechHandlers dispatch table. */
 
-/* Fishing_RunSubStep_801D6554 */
-/* Fishing_RunSubStep_801D6554 */
+/* Fishing_GuideTechRun */
+/* Fishing_GuideTechRun */
 /* func_801D6554 */
-MATCH void Fishing_RunSubStep_801D6554(void) {
+MATCH void Fishing_GuideTechRun(void) {
     Callback handler = g_FishingGuideTechHandlers[SELF(Actor)->vars[0]];
     handler();
 }
@@ -2750,10 +2752,10 @@ MATCH void Fishing_GuideTechStep(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the g_FishingGuideReelHandlers dispatch table. */
 
-/* Fishing_RunSubStep_801D69E8 */
-/* Fishing_RunSubStep_801D69E8 */
+/* Fishing_GuideReelRun */
+/* Fishing_GuideReelRun */
 /* func_801D69E8 */
-MATCH void Fishing_RunSubStep_801D69E8(void) {
+MATCH void Fishing_GuideReelRun(void) {
     Callback handler = g_FishingGuideReelHandlers[SELF(Actor)->vars[0]];
     handler();
 }
@@ -2891,10 +2893,10 @@ MATCH void Fishing_GuideReelStep(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the g_FishingGuideTensionHandlers dispatch table. */
 
-/* Fishing_RunSubStep_801D6EC4 */
-/* Fishing_RunSubStep_801D6EC4 */
+/* Fishing_GuideTensionRun */
+/* Fishing_GuideTensionRun */
 /* func_801D6EC4 */
-MATCH void Fishing_RunSubStep_801D6EC4(void) {
+MATCH void Fishing_GuideTensionRun(void) {
     Callback handler = g_FishingGuideTensionHandlers[SELF(Actor)->vars[0]];
     handler();
 }
@@ -3261,7 +3263,8 @@ MATCH void Fishing_ShopDrawRodList(s16 x, u16 y) {
         if (work->pos_x == row) {
             work->motion.half.cursor = slot;
         }
-        if (D_80145E94[0] == 2 && !(((work = SELF(FishingState))->counter_07) & 1) && work->pos_x == row) {
+        if (g_Game.members[0].pick.vars == 2 && !(((work = SELF(FishingState))->counter_07) & 1) &&
+            work->pos_x == row) {
             UI_TextDraw(x + 5, (s16)(y + 25 + row * FISHING_ACCESSORY_ROW_HEIGHT), UI_TEXT_DIM, ITEM_NAME_LENGTH,
                         (u8*)&g_Accessories[*slot_list]);
             UI_TextDraw(x + 5, (s16)(y + 23 + row * FISHING_ACCESSORY_ROW_HEIGHT), UI_TEXT_NORMAL, ITEM_NAME_LENGTH,
@@ -3352,9 +3355,9 @@ MATCH void Fishing_ShopDrawLureList(s16 panel_x, s16 panel_y) {
     if (SELF(FishingState)->step_index != 0) {
         SELF(FishingState)->step_index--;
         if (SELF(FishingState)->counter_08 != 0) {
-            max_rows = SELF(FishingState)->y_38.slot.low.unk_38;
+            max_rows = SELF(FishingState)->y_38.slot.low.row_count;
         } else {
-            max_rows = SELF(FishingState)->y_38.slot.low.unk_38 - 1;
+            max_rows = SELF(FishingState)->y_38.slot.low.row_count - 1;
         }
         max_count = 10;
         if (SELF(FishingState)->counter_08 != 0) {
@@ -3363,7 +3366,7 @@ MATCH void Fishing_ShopDrawLureList(s16 panel_x, s16 panel_y) {
             offset_y = 25 - (3 - SELF(FishingState)->step_index) * 4;
         }
     } else {
-        max_rows  = SELF(FishingState)->y_38.slot.low.unk_38;
+        max_rows  = SELF(FishingState)->y_38.slot.low.row_count;
         max_count = 9;
         offset_y  = 25;
     }
@@ -3373,7 +3376,7 @@ MATCH void Fishing_ShopDrawLureList(s16 panel_x, s16 panel_y) {
     do {
         if (g_Accessories[g_SaveData.inventory_ids[3][slot]].type == ITEM_TYPE_FISHING_LURE) {
             if (row >= max_rows && index < max_count) {
-                if (*D_80145E94 == 2 && (SELF(FishingState)->counter_07 & 1) &&
+                if (g_Game.members[0].pick.vars == 2 && (SELF(FishingState)->counter_07 & 1) &&
                     SELF(FishingState)->cursor_10 == index) {
                     UI_TextDraw(panel_x + 5, panel_y + offset_y + (s16)(index * 13), UI_TEXT_DIM, ITEM_NAME_LENGTH,
                                 (u8*)&g_Accessories[g_SaveData.inventory_ids[3][slot]]);
@@ -3404,8 +3407,8 @@ MATCH void Fishing_ShopDrawLureList(s16 panel_x, s16 panel_y) {
         }
         slot++;
     } while (slot < 128);
-    last                       = row - 1;
-    SELF(FishingState)->unk_1C = last;
+    last                           = row - 1;
+    SELF(FishingState)->counter_1C = last;
     if (SELF(FishingState)->cursor_10 >= index) {
         SELF(FishingState)->cursor_10 = (last != 0 && index != 0) ? (index - 1) : 0;
     }
@@ -3448,7 +3451,7 @@ MATCH void Fishing_ShopDrawEquipment(s16 x, s16 y) {
     x0 = x;
     y0 = y;
     Fishing_ShopDrawPanelFrame(x, y);
-    UI_TextDraw((s16)(x + 51), (s16)(y + 7), UI_TEXT_NORMAL, 5U, g_FishingMenuLabels.unk_00);
+    UI_TextDraw((s16)(x + 51), (s16)(y + 7), UI_TEXT_NORMAL, 5U, g_FishingMenuLabels.equip);
     if (SELF(Actor)->option_flags & 0x80) {
         u8* rod;
 
@@ -3483,7 +3486,7 @@ MATCH void Fishing_ShopDrawEquipment(s16 x, s16 y) {
         UI_TextDraw((s16)(x + 28), (s16)(y + 40), SELF(Actor)->option_flags & ACTOR_OPT_KEEP_FACING, ITEM_NAME_LENGTH,
                     (u8*)&g_Accessories[g_SaveData.fishing_equipment.lure_id]);
     }
-    UI_TextDraw((s16)(x0 + 51), (s16)(y0 + 71), UI_TEXT_NORMAL, 5U, D_801E21D9);
+    UI_TextDraw((s16)(x0 + 51), (s16)(y0 + 71), UI_TEXT_NORMAL, 5U, g_FishingMenuLabels.guide);
     guide = SELF(Actor)->script_section;
     if (guide != 0xFFFF) {
         UI_TextDraw(25, 154, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, guide));
@@ -3795,7 +3798,7 @@ MATCH void Fishing_EntryBegin(void) {
     work->state_29 = 5;
 
     state    = SELF(FishingState);
-    distance = Area_HeightSample(state->motion.unk_34, state->y_38.pos_y);
+    distance = Area_HeightSample(state->motion.fixed, state->y_38.pos_y);
 
     panel                                 = g_Game.current;
     COORD_INT(SELF(FishingState)->bounce) = distance;
@@ -3810,22 +3813,22 @@ MATCH void Fishing_EntryBegin(void) {
     work->sub_index = (work->sub_index + 1);
 }
 
-/* When halfword `g_UIWindowEffectBusy` is clear, clears byte `D_8014419E`,
- * increments byte `D_80144199`, then increments byte 0x03 of the scratchpad
+/* When halfword `g_UIWindowEffectBusy` is clear, clears byte `g_SpawnedActors[4].area_slot`,
+ * increments byte `g_SpawnedActors[4].header.mode`, then increments byte 0x03 of the scratchpad
  * work object. */
 /* func_801D9C4C */
 MATCH void Fishing_EntryWait(void) {
     u8* p;
 
     if (WINDOW_EFFECT_IDLE()) {
-        D_8014419E = 0;
-        p          = &D_80144199;
-        *p         = (*p + 1);
+        p                            = &g_SpawnedActors[4].header.mode;
+        g_SpawnedActors[4].area_slot = 0;
+        *p                           = (*p + 1);
         SELF(FishingState)->sub_index += 1;
     }
 }
 
-/* When byte `D_80144199` equals 4, increments byte `D_8014403D`,
+/* When byte `g_SpawnedActors[4].header.mode` equals 4, increments byte `g_SpawnedActors[1].header.mode`,
  * then advances the scratchpad work object: byte 0x02 += 1, byte 0x03 = 0. */
 /* func_801D9C9C */
 MATCH void Fishing_EntryDone(void) {
@@ -4241,7 +4244,7 @@ MATCH void Fishing_WaitStart(void) {
     s32           i;
 
     i     = 3;
-    flags = &D_801E31E3;
+    flags = &g_FishingTechSteps[3];
 
     counter                      = &g_SpawnedActors[1].header.step;
     g_SpawnedActors[4].area_slot = 1;
@@ -4323,38 +4326,38 @@ MATCH void Fishing_WaitInput(void) {
         if (g_PadStates[0].held & PADLleft) {
             actor->vx          = -ONE;
             actor->selection   = ONE;
-            actor->vz          = g_FishingLureRow->unk_08;
+            actor->vz          = g_FishingLureRow->sideways_vz;
             g_FishingReelState = 1;
             Script_Request(6);
         } else if (g_PadStates[0].held & PADLright) {
             actor->vx          = ONE;
             actor->selection   = ONE;
             g_FishingReelState = 1;
-            actor->vz          = g_FishingLureRow->unk_08;
+            actor->vz          = g_FishingLureRow->sideways_vz;
             Script_Request(5);
         } else if (g_PadStates[0].held & PADRdown) {
             actor->vx = 0;
             if (g_ScratchPad.cells.bytes[0] != 0) {
                 actor->selection   = 0x2000;
                 g_FishingReelState = 2;
-                actor->vz          = g_FishingLureRow->unk_08;
+                actor->vz          = g_FishingLureRow->sideways_vz;
                 Script_Request(4);
             } else {
                 actor->selection   = ONE;
                 g_FishingReelState = 1;
-                actor->vz          = g_FishingLureRow->unk_04;
+                actor->vz          = g_FishingLureRow->reel_vz;
                 Script_Request(3);
             }
         } else if (g_ScratchPad.cells.bytes[0] != 0) {
             actor->vx          = 0;
             actor->selection   = ONE;
             g_FishingReelState = 2;
-            actor->vz          = g_FishingLureRow->unk_08;
+            actor->vz          = g_FishingLureRow->sideways_vz;
             Script_Request(4);
         } else {
             actor->vx          = 0;
             actor->selection   = 0;
-            actor->vz          = g_FishingLureRow->unk_00;
+            actor->vz          = g_FishingLureRow->idle_vz;
             g_FishingReelState = 0;
             Script_Request(3);
         }
@@ -4398,7 +4401,7 @@ MATCH void Fishing_WaitCameraBack(void) {
     }
 }
 
-/* When flag `g_AreaCameraMoving` and flag `D_80144125` are both clear,
+/* When flag `g_AreaCameraMoving` and flag `g_SpawnedActors[3].header.mode` are both clear,
  * writes 1 to byte 0x02 and 0 to byte 0x03 of the scratchpad work object. */
 /* func_801DAE84 */
 MATCH void Fishing_WaitEnd(void) {
@@ -4456,7 +4459,7 @@ MATCH void Fishing_HookedWaitBanner(void) {
 MATCH static void Fishing_ReelSetSpeed(void) {
     if (SELF(FishingState)->timer != 0) {
         g_FishingReelState           = 2;
-        g_SpawnedActors[5].selection = g_FishingRodRow->unk_07;
+        g_SpawnedActors[5].selection = g_FishingRodRow->cursor_fast_return_speed;
     } else {
         g_FishingReelState           = 1;
         g_SpawnedActors[5].selection = g_FishingRodRow->cursor_return_speed;
@@ -4468,9 +4471,9 @@ MATCH static void Fishing_ReelSetSpeed(void) {
 /* func_801DB0AC */
 MATCH static void Fishing_FlashHookedFish(void) {
     if ((g_FrameCount & (3 >> g_FishingRodRow->reel_cursor_size)) == 0) {
-        D_801468A4[g_FishingHookedFish].state = -1;
+        g_Actors[g_FishingHookedFish].args[1] = -1;
     } else {
-        D_801468A4[g_FishingHookedFish].state = 0;
+        g_Actors[g_FishingHookedFish].args[1] = 0;
     }
 }
 
@@ -4491,13 +4494,13 @@ MATCH void Fishing_HookedReel(void) {
 
     g_FishingReelPrevState = g_FishingReelState;
     if (g_SpawnedActors[0].pos.y.fixed >= FISHING_CATCH_HEIGHT) {
-        D_80144199                                                      = 1;
-        D_8014419E                                                      = 4;
-        D_8014403D                                                      = 4;
-        D_80144125                                                      = 7;
-        g_SpawnedActors[0].header.mode                                  = 0;
-        D_8014420D                                                      = 0;
-        D_80146889[g_FishingHookedFish * sizeof(FishingSelectionState)] = 6;
+        g_SpawnedActors[4].header.mode            = 1;
+        g_SpawnedActors[4].area_slot              = 4;
+        g_SpawnedActors[1].header.mode            = 4;
+        g_SpawnedActors[3].header.mode            = 7;
+        g_SpawnedActors[0].header.mode            = 0;
+        g_SpawnedActors[5].header.mode            = 0;
+        g_Actors[g_FishingHookedFish].header.mode = 6;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
         SND_SeqStop(0, 1);
         SND_BGMPlay(0x2A, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -4507,9 +4510,9 @@ MATCH void Fishing_HookedReel(void) {
     }
     if (g_PadStates[0].held & (PADLleft | PADLdown)) {
         if (g_PadStates[0].pressed & (PADLleft | PADLdown)) {
-            g_FishingReelState        = 2;
-            SELF(FishingState)->timer = 8;
-            D_8014421C                = g_FishingRodRow->cursor_left_speed;
+            g_FishingReelState           = 2;
+            SELF(FishingState)->timer    = 8;
+            g_SpawnedActors[5].selection = g_FishingRodRow->cursor_left_speed;
             Script_Request(8);
             goto counted; /* the pad press counts as one state change */
         }
@@ -4518,15 +4521,15 @@ MATCH void Fishing_HookedReel(void) {
             work->timer -= 1;
             Script_AnimStepLoop();
         counted:
-            D_80144216 += 1;
+            g_FishingReelCounter += 1;
         } else {
-            D_8014421C         = 0;
-            g_FishingReelState = 0;
+            g_SpawnedActors[5].selection = 0;
+            g_FishingReelState           = 0;
             Script_Request(7);
         }
         if (g_PadStates[0].pressed & PADRdown) {
-            D_801468A4[g_FishingHookedFish].state =
-                (s8)(D_801468A4[g_FishingHookedFish].state - (g_FishingRodRow->reel_cursor_size + 2));
+            g_Actors[g_FishingHookedFish].args[1] =
+                (s8)(g_Actors[g_FishingHookedFish].args[1] - (g_FishingRodRow->reel_cursor_size + 2));
             Script_Request(7);
             Fishing_ReelSetSpeed();
             goto counted_again;
@@ -4536,33 +4539,31 @@ MATCH void Fishing_HookedReel(void) {
             Fishing_ReelSetSpeed();
             Script_AnimStepLoop();
         counted_again:
-            counter = &D_80144216;
+            counter = &g_SpawnedActors[5].counter;
             *counter += 1;
         }
     } else if (g_PadStates[0].held & (PADLup | PADLright)) {
-        s32* word = (s32*)((u8*)D_801468A4 + g_FishingHookedFish * sizeof(FishingSelectionState));
-
-        g_FishingReelState = 0;
-        D_8014421C         = g_FishingRodRow->cursor_right_speed;
-        *word              = 0;
+        g_FishingReelState                    = 0;
+        g_SpawnedActors[5].selection          = g_FishingRodRow->cursor_right_speed;
+        g_Actors[g_FishingHookedFish].args[1] = 0;
         Script_Request(0);
-        D_80144216 -= 1;
+        g_SpawnedActors[5].counter -= 1;
     } else if (g_PadStates[0].held & PADRdown) {
         if (g_PadStates[0].pressed & PADRdown) {
-            D_801468A4[g_FishingHookedFish].state =
-                (s8)(D_801468A4[g_FishingHookedFish].state - (g_FishingRodRow->reel_cursor_size + 2));
+            g_Actors[g_FishingHookedFish].args[1] =
+                (s8)(g_Actors[g_FishingHookedFish].args[1] - (g_FishingRodRow->reel_cursor_size + 2));
         } else {
             Fishing_FlashHookedFish();
         }
-        g_FishingReelState = 1;
-        D_8014421C         = g_FishingRodRow->cursor_return_speed;
+        g_FishingReelState           = 1;
+        g_SpawnedActors[5].selection = g_FishingRodRow->cursor_return_speed;
         Script_Request(7);
         Script_AnimStepLoop();
-        D_80144216 += 1;
+        g_SpawnedActors[5].counter += 1;
     } else {
         g_FishingReelState                    = 0;
-        D_8014421C                            = 0;
-        D_801468A4[g_FishingHookedFish].state = 0;
+        g_SpawnedActors[5].selection          = 0;
+        g_Actors[g_FishingHookedFish].args[1] = 0;
         Script_Request(7);
     }
     Fishing_ReelPlaySE();
@@ -4612,7 +4613,7 @@ MATCH void Fishing_CatchBarSlideIn(void) {
     if (SELF(FishingState)->timer == 0) {
         slot = g_Actors[g_FishingHookedFish].vars[3];
         cue  = 0x20B;
-        if (D_801E2AD5[slot * 0x24] >= 2) {
+        if (FISHING_ENTRY(slot)->size_grade >= 2) {
             cue = 0x20C;
         }
         SND_SEPlay(cue);
@@ -5004,10 +5005,10 @@ MATCH void Fishing_EndWait(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the g_FishingLineBrokeHandlers dispatch table. */
 
-/* Fishing_RunSubStep_801DC590 */
-/* Fishing_RunSubStep_801DC590 */
+/* Fishing_LineBrokeRun */
+/* Fishing_LineBrokeRun */
 /* func_801DC590 */
-MATCH void Fishing_RunSubStep_801DC590(void) {
+MATCH void Fishing_LineBrokeRun(void) {
     Callback handler = g_FishingLineBrokeHandlers[SELF(Actor)->vars[0]];
     handler();
 }
@@ -5021,10 +5022,10 @@ MATCH void Fishing_ShowLineBroke(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the g_FishingEscapedHandlers dispatch table. */
 
-/* Fishing_RunSubStep_801DC64C */
-/* Fishing_RunSubStep_801DC64C */
+/* Fishing_EscapedRun */
+/* Fishing_EscapedRun */
 /* func_801DC64C */
-MATCH void Fishing_RunSubStep_801DC64C(void) {
+MATCH void Fishing_EscapedRun(void) {
     Callback handler = g_FishingEscapedHandlers[SELF(Actor)->vars[0]];
     handler();
 }
@@ -5038,10 +5039,10 @@ MATCH void Fishing_ShowCatchEscaped(void) {
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the g_FishingResetHandlers dispatch table. */
 
-/* Fishing_RunSubStep_801DC708 */
-/* Fishing_RunSubStep_801DC708 */
+/* Fishing_ResetRun */
+/* Fishing_ResetRun */
 /* func_801DC708 */
-MATCH void Fishing_RunSubStep_801DC708(void) {
+MATCH void Fishing_ResetRun(void) {
     Callback handler = g_FishingResetHandlers[SELF(Actor)->vars[0]];
     handler();
 }
@@ -5245,9 +5246,12 @@ MATCH void Fishing_MenuEquipList(void) {
     pad       = *pad_state;
 
     if (pad & g_InputMasks[FISHING_INPUT_CANCEL]) {
+        u8* owner;
+
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        D_801442AC = 0xFFFF;
-        g_SpawnedActors[6].owner_slot |= 0x80;
+        owner                             = &g_SpawnedActors[6].owner_slot;
+        g_SpawnedActors[6].script_section = 0xFFFF;
+        *owner |= 0x80;
         SELF(FishingState)->sub_index -= 1;
         SELF(FishingState)->flag_04 = 0;
         return;
@@ -5279,13 +5283,13 @@ MATCH void Fishing_MenuEquipList(void) {
             value = g_SaveData.fishing_equipment.lure_id;
             value = (value != 0) ? value + 4 : 0xFFFF;
         }
-        D_801442AC = value;
+        g_SpawnedActors[6].script_section = value;
     }
     UI_CursorDraw(28, (g_SpawnedActors[6].owner_slot & 0x1) * 16 + 88, 0);
 }
 
 /* One accessory slot of the slot list: the accessory id the row holds. */
-#define FISHING_ACCESSORY_SLOT(slot) (((u8*)&g_SaveData.window_style + FISHING_ACCESSORY_SLOT_OFFSET)[(slot)])
+#define FISHING_ACCESSORY_SLOT(slot) (g_SaveData.inventory_ids[ITEM_CATEGORY_ACCESSORY][(slot)])
 
 /* The rod and lure equip panels: the pad repeat walks the cursor row, the page
  * keys step the lure page, and the pick button swaps the selected accessory with
@@ -5468,7 +5472,7 @@ MATCH void Fishing_MenuRecordPage(void) {
 
     if ((g_PadStates[0].pressed & PADLright) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-        index                                = D_801442BE + 1;
+        index                                = g_SpawnedActors[6].pos.z.part.integer + 1;
         COORD_FRAC(g_SpawnedActors[6].pos.z) = index;
         if ((index & HALF_MASK) >= 0x17) {
             COORD_FRAC(g_SpawnedActors[6].pos.z) = 0;
@@ -5480,7 +5484,7 @@ MATCH void Fishing_MenuRecordPage(void) {
 
     if ((g_PadStates[0].pressed & PADLleft) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-        index                                = D_801442BE - 1;
+        index                                = g_SpawnedActors[6].pos.z.part.integer - 1;
         COORD_FRAC(g_SpawnedActors[6].pos.z) = index;
         if ((s16)index < 0) {
             COORD_FRAC(g_SpawnedActors[6].pos.z) = 0x16;
@@ -5541,10 +5545,10 @@ MATCH void Fishing_MenuClose(void) {
 /* Reads the byte at offset 0x03 of the scratchpad work object
  * pointed at by the non-volatile pointer cell at 0x1F800044, then calls the
  * handler stored at that index in the g_FishingSurveyHandlers dispatch table. */
-/* Fishing_RunSubStep_801DD95C */
-/* Fishing_RunSubStep_801DD95C */
+/* Fishing_SurveyRun */
+/* Fishing_SurveyRun */
 /* func_801DD95C */
-MATCH void Fishing_RunSubStep_801DD95C(void) {
+MATCH void Fishing_SurveyRun(void) {
     Callback handler;
 
     handler = g_FishingSurveyHandlers[SELF(Actor)->vars[0]];
@@ -5606,7 +5610,7 @@ MATCH void Fishing_SurveyPond(void) {
     }
 }
 
-/* When flag `g_AreaCameraMoving` is clear, increments counter `D_8014403D`
+/* When flag `g_AreaCameraMoving` is clear, increments counter `g_SpawnedActors[1].header.mode`
  * and arms the scratchpad work object: byte 0x02 = 1, byte 0x03 = 0. */
 /* func_801DDB74 */
 MATCH void Fishing_ResumeWhenCameraStops(void) {
@@ -5633,7 +5637,7 @@ MATCH void Fishing_RunExitStep(void) {
     handler();
 }
 
-/* When flag `D_80144125` is clear, calls `UI_ModeSet` with 0 and
+/* When flag `g_SpawnedActors[3].header.mode` is clear, calls `UI_ModeSet` with 0 and
  * increments byte 0x03 of the scratchpad work object. */
 /* func_801DDC0C */
 MATCH void Fishing_StartFadeOut(void) {
@@ -5673,7 +5677,7 @@ MATCH void Fishing_FadeInScene(void) {
     SELF(Actor)->vars[0] = (SELF(Actor)->vars[0] + 1u);
 }
 
-/* When halfword `g_UIWindowEffectBusy` is clear, increments byte `D_8014403D`
+/* When halfword `g_UIWindowEffectBusy` is clear, increments byte `g_SpawnedActors[1].header.mode`
  * and arms the scratchpad work object: byte 0x02 = 1, byte 0x03 = 0. */
 /* func_801DDCF8 */
 MATCH void Fishing_ResumeWhenWindowIdle(void) {
@@ -5724,10 +5728,10 @@ MATCH void Fishing_FailStart(void) {
 /* func_801DDE2C */
 MATCH static void Fishing_SelectGear(void) {
     if (g_SaveData.fishing_equipment.lure_id != 0) {
-        g_FishingLureRow = (FishingTarget*)(D_801E2720 + g_SaveData.fishing_equipment.lure_id * sizeof(FishingTarget));
+        g_FishingLureRow = &g_FishingLures[g_SaveData.fishing_equipment.lure_id - ACCESSORY_WORM];
     }
     if (g_SaveData.fishing_equipment.rod_id != 0) {
-        g_FishingRodRow = (FishingRod*)(D_801E2748 + g_SaveData.fishing_equipment.rod_id * sizeof(FishingRod));
+        g_FishingRodRow = &g_FishingRods[g_SaveData.fishing_equipment.rod_id - ACCESSORY_WOODEN_ROD];
     }
 }
 
@@ -5831,14 +5835,14 @@ MATCH static void Fishing_StepLabelSlots(void) {
 
     Fishing_UpdateButtonFlag();
     for (i = 0; i < 4; i++) {
-        v    = D_801E31E0[i];
-        m    = D_801E28F4[i].frames[v] & 0x7F;
+        v    = g_FishingTechSteps[i];
+        m    = g_FishingTechPatterns[i].frames[v] & 0x7F;
         mode = 0;
         if (v != 0) {
             g_FishingTechTimers[i] = (g_FishingTechTimers[i] - 1);
         }
         if (g_FishingTechPressed == 1) {
-            if (D_801E31E0[i] != 0) {
+            if (g_FishingTechSteps[i] != 0) {
                 if (g_FishingTechTimers[i] < 4) {
                     mode = (m == 1) ? 1 : 2;
                 } else {
@@ -5854,32 +5858,29 @@ MATCH static void Fishing_StepLabelSlots(void) {
             }
         }
         if (mode == 1) {
-            v = D_801E31E0[i];
-            if ((D_801E28F4[i].frames[v] & 0x80) != 0) {
-                grow  = D_801E28F4[i].growth;
+            v = g_FishingTechSteps[i];
+            if ((g_FishingTechPatterns[i].frames[v] & 0x80) != 0) {
+                grow  = g_FishingTechPatterns[i].growth;
                 limit = g_SpawnedActors[0].owner_slot;
-                span  = g_FishingLureRow->unk_0F;
+                span  = g_FishingLureRow->depth_level;
                 if (grow + span >= limit) {
                     g_SpawnedActors[0].owner_slot = (grow + span);
                     g_SpawnedActors[0].counter    = g_FishingLureRow->step_index;
                 }
-                D_801E31E0[i]          = 0;
+                g_FishingTechSteps[i]  = 0;
                 g_FishingTechTimers[i] = 0;
             } else {
-                D_801E31E0[i]          = (v + 1);
+                g_FishingTechSteps[i]  = (v + 1);
                 g_FishingTechTimers[i] = 0xC;
             }
         } else if (mode == 2) {
             g_FishingTechTimers[i] = 0;
-            D_801E31E0[i]          = 0;
+            g_FishingTechSteps[i]  = 0;
         }
     }
 }
 
-/* The spawn type and limit byte of each 0x24-byte species row, and the spawn counts. The type byte
- * is the byte after D_801E2AD5; the header gives it no symbol. */
-#define FISH_TYPES            (D_801E2AD5 + 1)
-#define LIMIT_TABLE           D_801E2AD7
+/* The spawn count table for each pond. */
 #define COUNT_TABLE           ((u8*)g_FishingSpawnCounts)
 
 /* The spawn column count, the type row stride and the state row stride. */
@@ -5921,17 +5922,17 @@ MATCH void Fishing_SpawnFish(void) {
         count = (table + g_GameEntryFacing * FISHING_SPAWN_COLUMNS)[column];
         while (count > 0) {
             SELF_SET(&g_Actors[row_index]);
-            g_CurrentActor       = &g_Actors[row_index];
-            *(u8*)g_CurrentActor = 0x21;
-            SELF(Actor)->vars[2] = row_index;
-            SELF(Actor)->vars[3] = column;
-            FISHING_ROW->roll_90 = RANDOM_MASK(BYTE_MASK);
-            fish                 = FISHING_ROW;
-            task                 = SELF(Actor);
+            g_CurrentActor            = &g_Actors[row_index];
+            FISHING_ROW->header.flags = 0x21;
+            SELF(Actor)->vars[2]      = row_index;
+            SELF(Actor)->vars[3]      = column;
+            FISHING_ROW->roll_90      = RANDOM_MASK(BYTE_MASK);
+            fish                      = FISHING_ROW;
+            task                      = SELF(Actor);
         retry:
             roll   = fish->roll_90;
             offset = task->vars[3] * FISHING_TYPE_STRIDE;
-            limit  = LIMIT_TABLE[offset];
+            limit  = g_FishingSpeciesCatchLimits[offset];
             masked = roll & 0xFFFF;
             if (limit < masked) {
                 next          = roll - (limit >> 1);
@@ -5946,14 +5947,16 @@ MATCH void Fishing_SpawnFish(void) {
             }
             fish->roll_90 = value;
             FAKE_ORDER_FENCE(); /* FAKE: keep the clamp store before the row and task loads. */
-            row        = FISHING_ROW;
+            row = FISHING_ROW;
             /* FAKE: assigning the type offset to walk preserves the 0x30-byte frame. */
-            ROW_VALUE  = FISH_TYPES[SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE] *
-                         (row->roll_90 * 10 / LIMIT_TABLE[walk = SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE]) / 10;
+            ROW_VALUE =
+                g_FishingSpeciesStamina[SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE] *
+                (row->roll_90 * 10 / g_FishingSpeciesCatchLimits[walk = SELF(Actor)->vars[3] * FISHING_TYPE_STRIDE]) /
+                10;
             ROW_VALUE2 = ROW_VALUE;
             type       = SELF(Actor)->vars[3];
-            if (type != 0x15 && ROW_ROLL == LIMIT_TABLE[type * FISHING_TYPE_STRIDE]) {
-                table = &LIMIT_TABLE[type * FISHING_TYPE_STRIDE];
+            if (type != 0x15 && ROW_ROLL == g_FishingSpeciesCatchLimits[type * FISHING_TYPE_STRIDE]) {
+                table = &g_FishingSpeciesCatchLimits[type * FISHING_TYPE_STRIDE];
                 limit = *table;
                 for (walk = 0; walk <= (u8)(limit / 10); walk++) {
                     if (!RANDOM_MASK(1)) {
@@ -5992,18 +5995,16 @@ MATCH static void Fishing_UpdateFish(void) {
     off   = 0;
     for (; i < 30; i++, off += sizeof(Actor)) {
         FishingState* record;
-        u8*           current;
+        Actor*        current;
 
-        /* FAKE: retail reads g_Actors as u8[]. */
-        if (((u8*)g_Actors)[off] == 0) {
+        if (g_Actors[i].header.flags == 0) {
             continue;
         }
 
-        /* FAKE: retail reads g_Actors as u8[]. */
-        current = &((u8*)g_Actors)[off];
+        current = &g_Actors[i];
         SELF_SET(current);
-        g_CurrentActor = (Actor*)current;
-        table[current[1]]();
+        g_CurrentActor = current;
+        table[current->header.mode]();
 
         record = SELF(FishingState);
         if ((record->flags & ACTOR_FLAG_SEMI_TRANSPARENT) != 0) {
@@ -6039,19 +6040,19 @@ MATCH void Fishing_FishAppear(void) {
     SELF(FishingState)->timer        = 0;
     SELF(FishingState)->saved_index  = 0;
     FISHING_ROW->fish_row            = (u8)RANDOM_MASK(3);
-    if ((u32)FISHING_ROW->fish_row < (u32)D_801E2AD2[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)]) {
-        FISHING_ROW->fish_row = D_801E2AD2[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)];
+    if ((u32)FISHING_ROW->fish_row < (u32)g_FishingSpeciesMinRows[SELF(FishingState)->cue_index][0]) {
+        FISHING_ROW->fish_row = g_FishingSpeciesMinRows[SELF(FishingState)->cue_index][0];
     }
     FISHING_ROW->fish_row &= 3;
-    coord                             = TO_COORD(20);
-    SELF(FishingState)->motion.unk_34 = coord - (RANDOM_MASK(0xF) << 0x10);
-    coord                             = TO_COORD(62);
+    coord                            = TO_COORD(20);
+    SELF(FishingState)->motion.fixed = coord - (RANDOM_MASK(0xF) << 0x10);
+    coord                            = TO_COORD(62);
     coord -= FISHING_ROW->fish_row * TO_COORD(12);
     coord -= RANDOM_MASK(0xF) << 0x10;
-    SELF(FishingState)->y_38.pos_y = coord;
-    coord = -(D_801E2AD2[(s16)(SELF(FishingState)->cue_index * sizeof(FishingSceneCue))] << 0x18);
+    SELF(FishingState)->y_38.pos_y        = coord;
+    coord                                 = -(g_FishingSpeciesMinRows[SELF(FishingState)->cue_index][0] << 0x18);
     COORD_INT(SELF(FishingState)->bounce) = (s16)((coord >> 0x10) - (RANDOM_MASK(7) << 5));
-    limit = Area_HeightSample(SELF(FishingState)->motion.unk_34, SELF(FishingState)->y_38.pos_y);
+    limit = Area_HeightSample(SELF(FishingState)->motion.fixed, SELF(FishingState)->y_38.pos_y);
     if (COORD_INT(SELF(FishingState)->bounce) == 0) {
         COORD_INT(SELF(FishingState)->bounce) = -0x20;
     } else if (COORD_INT(SELF(FishingState)->bounce) < limit) {
@@ -6082,7 +6083,7 @@ MATCH void Fishing_FishSwim(void) {
             roll = rand();
             if (g_FishingSplashActive == 0) {
                 work = SELF(FishingState);
-                if (COORD_INT(work->bounce) == 0 && !(roll & 0x3) && D_80145E92[0] != 4 &&
+                if (COORD_INT(work->bounce) == 0 && !(roll & 0x3) && g_Game.members[0].header.step != 4 &&
                     work->cue_index != FISHING_IDLE_CUE) {
                     g_FishingSplashActive = 1;
                     Area_SceneSelectRecord(FISHING_ENTRY(work->cue_index)->hook_scene_id);
@@ -6107,7 +6108,7 @@ MATCH void Fishing_FishSwim(void) {
             Fishing_FishStepHeading();
             SELF(FishingState)->state_2A = g_FishingPanelRows.heading[SELF(FishingState)->counter_08][1];
             Script_Request(g_FishingPanelRows.heading[SELF(FishingState)->counter_08][0]);
-            turn = Area_HeightSample(SELF(FishingState)->motion.unk_34 + SELF(FishingState)->pos_x * 0x10,
+            turn = Area_HeightSample(SELF(FishingState)->motion.fixed + SELF(FishingState)->pos_x * 0x10,
                                      SELF(FishingState)->y_38.pos_y + SELF(FishingState)->cursor_10 * 0x10);
             work = SELF(FishingState);
             if (COORD_INT(work->bounce) < turn) {
@@ -6116,14 +6117,13 @@ MATCH void Fishing_FishSwim(void) {
                 work->bounce_speed = 0;
                 if (roll & 0x10) {
                     if (roll & 0x20) {
-                        if (COORD_INT(work->bounce) != 0 && -(D_801E2AD2[work->cue_index * sizeof(FishingSceneCue)]
-                                                              << 8) >= COORD_INT(work->bounce) + 0x20) {
+                        if (COORD_INT(work->bounce) != 0 &&
+                            -(FISHING_ENTRY(work->cue_index)->count << 8) >= COORD_INT(work->bounce) + 0x20) {
                             work->bounce_speed = 2;
                         }
                     } else {
                         delta = COORD_INT(work->bounce) - 0x20;
-                        if (delta >= turn &&
-                            delta >= -((D_801E2AD2[work->cue_index * sizeof(FishingSceneCue)] + 1) << 8)) {
+                        if (delta >= turn && delta >= -((FISHING_ENTRY(work->cue_index)->count + 1) << 8)) {
                             work->bounce_speed = -2;
                         }
                     }
@@ -6189,7 +6189,7 @@ MATCH void Fishing_FishChase(void) {
             SELF(FishingState)->handler_index = 1;
         } else {
             roll = rand();
-            dx   = g_SpawnedActors[0].pos.x.fixed - SELF(FishingState)->motion.unk_34;
+            dx   = g_SpawnedActors[0].pos.x.fixed - SELF(FishingState)->motion.fixed;
             dy   = g_SpawnedActors[0].pos.y.fixed - SELF(FishingState)->y_38.pos_y;
             if (dx < 0 && dy < 0) {
                 SELF(FishingState)->counter_08 = 0;
@@ -6211,8 +6211,8 @@ MATCH void Fishing_FishChase(void) {
 
             {
                 s32 cue_offset = SELF(FishingState)->cue_index * sizeof(FishingSceneCue);
-                s32 kind       = g_FishingLureRow->unk_0E & 0xF;
-                u8* row        = (u8*)&D_801E2ACC + cue_offset;
+                s32 kind       = g_FishingLureRow->type_flags & FISHING_LURE_TYPE_MASK;
+                u8* row        = &g_FishingSpeciesLurePrefs[0][0] + cue_offset;
                 size           = g_SpawnedActors[0].owner_slot - row[kind];
             }
             size = (size < -1) ? -1 : (size < 4) ? size : 3;
@@ -6260,7 +6260,7 @@ MATCH void Fishing_FishChase(void) {
             }
 
             Fishing_FishStepHeading();
-            height = Area_HeightSample(SELF(FishingState)->motion.unk_34 + SELF(FishingState)->pos_x * 0x10,
+            height = Area_HeightSample(SELF(FishingState)->motion.fixed + SELF(FishingState)->pos_x * 0x10,
                                        SELF(FishingState)->y_38.pos_y + SELF(FishingState)->cursor_10 * 0x10);
             if (COORD_INT(SELF(FishingState)->bounce) < height) {
                 SELF(FishingState)->bounce_speed = (height - COORD_INT(SELF(FishingState)->bounce)) / 16;
@@ -6277,14 +6277,15 @@ MATCH void Fishing_FishChase(void) {
             Script_Request(g_FishingPanelRows.heading[SELF(FishingState)->counter_08][0]);
 
             if ((Fishing_CheckAnchorSettle() & BYTE_MASK) &&
-                (D_801E2AD4[SELF(FishingState)->cue_index][0] > (rand() & 0xF) || (g_FishingLureRow->unk_0E & 0x80))) {
+                (g_FishingSpeciesBiteChances[SELF(FishingState)->cue_index][0] > (rand() & 0xF) ||
+                 (g_FishingLureRow->type_flags & FISHING_LURE_ALWAYS_CHASE))) {
                 s32 cue_offset = SELF(FishingState)->cue_index * sizeof(FishingSceneCue);
-                s32 kind       = g_FishingLureRow->unk_0E & 0xF;
-                u8* row        = (u8*)&D_801E2ACC + cue_offset;
+                s32 kind       = g_FishingLureRow->type_flags & FISHING_LURE_TYPE_MASK;
+                u8* row        = &g_FishingSpeciesLurePrefs[0][0] + cue_offset;
 
                 if ((s8)row[kind] != 9) {
                     g_FishingHookedFish              = SELF(Actor)->vars[2];
-                    D_80145E92[0]                    = 4;
+                    g_Game.members[0].header.step    = 4;
                     g_PartyLeaderSubStep[0]          = 0;
                     g_SpawnedActors[0].header.mode   = 5;
                     g_SpawnedActors[0].vx            = 0;
@@ -6365,7 +6366,7 @@ MATCH void Fishing_FishFight(void) {
     if (SELF(FishingState)->y_38.pos_y <= 0x8000) {
         g_SpawnedActors[5].selection   = -7;
         g_SpawnedActors[0].header.mode = 0;
-        D_80145E92[0]                  = 6;
+        g_Game.members[0].header.step  = 6;
         g_PartyLeaderSubStep[0]        = 0;
         SELF(FishingState)->handler_index += 1;
         return;
@@ -6402,7 +6403,7 @@ MATCH void Fishing_FishFight(void) {
                     (Fishing_CursorDistanceFlag(upper, 1) & BYTE_MASK)) {
                     g_SpawnedActors[5].selection   = -7;
                     g_SpawnedActors[0].header.mode = 0;
-                    D_80145E92[0]                  = 6;
+                    g_Game.members[0].header.step  = 6;
                     g_PartyLeaderSubStep[0]        = 0;
                     SELF(FishingState)->handler_index += 1;
                     return;
@@ -6413,7 +6414,7 @@ MATCH void Fishing_FishFight(void) {
             if (SELF(FishingState)->saved_index >= g_FishingRodRow->snap_right_tension) {
                 SELF(FishingState)->saved_index = 0;
                 if (Fishing_CursorDistanceFlag(lower, 2) & BYTE_MASK) {
-                    D_80145E92[0]                  = 7;
+                    g_Game.members[0].header.step  = 7;
                     g_PartyLeaderSubStep[0]        = 0;
                     g_SpawnedActors[0].header.mode = 0;
                     SELF(FishingState)->handler_index += 1;
@@ -6454,7 +6455,7 @@ MATCH void Fishing_FishFight(void) {
         if (RANDOM_MASK(0xF) < (&odds[grade << 2])[1]) {
             if (FISHING_ROW->ext.fishing.stamina > (FISHING_ROW->ext.fishing.stamina_max << 16 >> 20)) {
                 SELF(FishingState)->cursor_10 =
-                    (rand() & (D_801E2AD5[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)] & 0x7)) + 1;
+                    (rand() & (FISHING_ENTRY(SELF(FishingState)->cue_index)->size_grade & 0x7)) + 1;
                 if ((s8)SELF(FishingState)->step_index < 0) {
                     SELF(FishingState)->cursor_10 += RANDOM_MASK(1);
                 }
@@ -6479,7 +6480,7 @@ MATCH void Fishing_FishFight(void) {
                 FISHING_ROW->timer_75         = 0;
             }
 
-            if (D_801E2AD8[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)] != 0) {
+            if (FISHING_ENTRY(SELF(FishingState)->cue_index)->side_pull_flag != 0) {
                 if RANDOM_MASK (1) {
                     if RANDOM_MASK (1) {
                         SELF(FishingState)->pos_x = 0x1000;
@@ -6516,7 +6517,7 @@ MATCH void Fishing_FishFight(void) {
         } else if ((g_FrameCount & 1) != 0) {
             Fishing_FishStaminaAdd(FISHING_ROW->timer_75);
         }
-        SELF(FishingState)->step_index += SELF(FishingState)->cursor_10 + SELF(FishingState)->unk_1C;
+        SELF(FishingState)->step_index += SELF(FishingState)->cursor_10 + SELF(FishingState)->counter_1C;
     }
 
     {
@@ -6543,17 +6544,17 @@ MATCH void Fishing_FishFight(void) {
             }
         }
         if (SELF(FishingState)->pos_x < 0) {
-            if (SELF(FishingState)->motion.unk_34 <= 0x60000) {
+            if (SELF(FishingState)->motion.fixed <= 0x60000) {
                 SELF(FishingState)->pos_x = -SELF(FishingState)->pos_x;
             }
         } else if (SELF(FishingState)->pos_x > 0) {
-            if (SELF(FishingState)->motion.unk_34 > 0x13FFFF) {
+            if (SELF(FishingState)->motion.fixed > 0x13FFFF) {
                 SELF(FishingState)->pos_x = -SELF(FishingState)->pos_x;
             }
         } else {
             SELF(FishingState)->pos_x = 0;
         }
-        SELF(FishingState)->motion.unk_34 += SELF(FishingState)->pos_x;
+        SELF(FishingState)->motion.fixed += SELF(FishingState)->pos_x;
         if (SELF(FishingState)->pos_x < -0x800) {
             SELF(FishingState)->counter_08 = 0;
         } else if (SELF(FishingState)->pos_x > 0x800) {
@@ -6564,7 +6565,7 @@ MATCH void Fishing_FishFight(void) {
     } else if ((s8)(work = SELF(FishingState))->step_index < g_SpawnedActors[5].screen_y &&
                g_SpawnedActors[5].selection < 0) {
         rise  = 0x3E - work->y_38.slot.slot;
-        drift = (0xF0000 - work->motion.unk_34) >> 4;
+        drift = (0xF0000 - work->motion.fixed) >> 4;
         if (rise != 0) {
             rise        = drift / rise;
             work->pos_x = rise;
@@ -6573,7 +6574,7 @@ MATCH void Fishing_FishFight(void) {
         } else {
             work->pos_x = 0;
         }
-        SELF(FishingState)->motion.unk_34 += SELF(FishingState)->pos_x;
+        SELF(FishingState)->motion.fixed += SELF(FishingState)->pos_x;
         if (COORD_INT(SELF(FishingState)->bounce) < 0) {
             COORD_INT(SELF(FishingState)->bounce) += 8;
         }
@@ -6644,22 +6645,22 @@ MATCH void Fishing_StepCellSnap(void) {
     FAKE_REG(u16, value, "v0");
     FishingState* ended;
 
-    work                = SELF(FishingState);
-    work->motion.unk_34 = work->motion.unk_34 + work->pos_x;
-    timer               = work->timer;
-    work->timer         = timer - 1;
-    checked             = SELF(FishingState);
-    work->y_38.pos_y    = work->y_38.pos_y + work->cursor_10;
-    state               = 1;
+    work               = SELF(FishingState);
+    work->motion.fixed = work->motion.fixed + work->pos_x;
+    timer              = work->timer;
+    work->timer        = timer - 1;
+    checked            = SELF(FishingState);
+    work->y_38.pos_y   = work->y_38.pos_y + work->cursor_10;
+    state              = 1;
     if (checked->timer == 0) {
         checked->handler_index = state;
         ended                  = SELF(FishingState);
-        value                  = checked->motion.half.unk_34;
+        value                  = checked->motion.half.frac;
         value &= 0x8000;
-        checked->motion.half.unk_34 = value;
-        checked->pos_x              = 0;
-        checked->cursor_10          = 0;
-        value                       = checked->y_38.slot.low.pos_low;
+        checked->motion.half.frac = value;
+        checked->pos_x            = 0;
+        checked->cursor_10        = 0;
+        value                     = checked->y_38.slot.low.pos_low;
         value &= 0x8000;
         checked->y_38.slot.low.pos_low = value;
         ended->mode_index              = 0;
@@ -6799,7 +6800,7 @@ MATCH static void Fishing_MoveFish(void) {
     if (SELF(Actor)->timer != 0) {
         SELF(Actor)->timer = (u8)(SELF(Actor)->timer - 1u);
         work               = SELF(FishingState);
-        work->motion.unk_34 += work->pos_x;
+        work->motion.fixed += work->pos_x;
         work->y_38.pos_y += work->cursor_10;
         COORD_INT(work->bounce) = (u16)(COORD_INT(work->bounce) + work->bounce_speed);
     }
@@ -6825,7 +6826,7 @@ MATCH static void Fishing_FishStepHeading(void) {
         SELF(FishingState)->pos_x     = SELF(FishingState)->pos_x * 2;
         SELF(FishingState)->cursor_10 = SELF(FishingState)->cursor_10 * 2;
     }
-    pos_x = SELF(FishingState)->motion.unk_34;
+    pos_x = SELF(FishingState)->motion.fixed;
     if (pos_x <= TO_COORD(8)) {
         if (SELF(FishingState)->pos_x < 0) {
             SELF(FishingState)->pos_x = -SELF(FishingState)->pos_x;
@@ -6835,7 +6836,7 @@ MATCH static void Fishing_FishStepHeading(void) {
     }
     row_offset  = FISHING_ROW->fish_row * TO_COORD(12);
     base        = TO_COORD(62) - row_offset;
-    face_offset = D_801E2AD3[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)] * TO_COORD(15);
+    face_offset = FISHING_ENTRY(SELF(FishingState)->cue_index)->swim_range * TO_COORD(15);
     upper_limit = base + face_offset;
     lower_limit = TO_COORD(50) - face_offset - row_offset;
     upper_limit =
@@ -6883,9 +6884,9 @@ MATCH static bool Fishing_LureInRange(void) {
     s32            range;
 
     if (g_SpawnedActors[0].header.mode == 4) {
-        if (g_FishingHookedFish == GAME_NONE && D_80145E92[0] == 3) {
+        if (g_FishingHookedFish == GAME_NONE && g_Game.members[0].header.step == 3) {
             if (SELF(FishingState)->cue_index == 0x16 &&
-                (g_FishingLureRow->unk_0E & 0xF) == g_SpawnedActors[0].header.mode) {
+                (g_FishingLureRow->type_flags & 0xF) == g_SpawnedActors[0].header.mode) {
                 return true;
             }
             target     = g_FishingLureRow;
@@ -6894,9 +6895,9 @@ MATCH static bool Fishing_LureInRange(void) {
              * pointer load (retail +0x8C before +0x90). */
             FAKE_BARRIER();
             work  = SELF(FishingState);
-            range = (entry_byte - target->unk_0F + 3) & BYTE_MASK;
+            range = (entry_byte - target->depth_level + 3) & BYTE_MASK;
             /* FAKE: Actor_IsInRange reads the slot through the field actor layout. */
-            if (Actor_IsInRange(work->motion.unk_34, work->y_38.pos_y, COORD_INT(work->bounce), range,
+            if (Actor_IsInRange(work->motion.fixed, work->y_38.pos_y, COORD_INT(work->bounce), range,
                                 (Actor*)g_SpawnedActors) &
                 BYTE_MASK) {
                 return true;
@@ -6933,11 +6934,11 @@ MATCH static s32 Fishing_CheckAnchorSettle(void) {
         return result;
     }
     limit = 32767;
-    if (3 != D_80145E92[0]) {
+    if (3 != g_Game.members[0].header.step) {
         return result;
     }
     work = SELF(FishingState);
-    d    = -g_SpawnedActors[0].pos.x.fixed + work->motion.unk_34;
+    d    = -g_SpawnedActors[0].pos.x.fixed + work->motion.fixed;
     if (d < 0) {
         d = -d;
     }
@@ -7032,10 +7033,10 @@ MATCH static s32 Fishing_CatchScore(u8 row_index, u16 value) {
 
     limit = FISHING_ENTRY(row_index)->catch_limit;
     if (value >= (u32)limit) {
-        return *(u16*)(D_801E2ADA + row_index * 0x24);
+        return g_FishingSpeciesCatchScores[row_index].catch_score;
     }
     q = (value * 10) / limit;
-    return (u16)(*(u16*)(D_801E2ADA + row_index * 0x24) * q / 10);
+    return (u16)(g_FishingSpeciesCatchScores[row_index].catch_score * q / 10);
 }
 
 /* Sums the per-slot results of the slot helper for every set byte of
@@ -7270,8 +7271,7 @@ MATCH static void Fishing_DrawIconRow(s16 cell_x, s16 cell_y, u16 icon_index) {
 
     if (icon_index != 65535) {
         UI_TextDraw((cell_x + 10), (cell_y + 8), UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                    MEM_PTR(u8, PSX_ARENA_TEXT) +
-                        *(u16*)((u8*)MEM_PTR(const volatile u16, PSX_ARENA_TEXT) + icon_index * 2));
+                    MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, icon_index));
     }
 }
 

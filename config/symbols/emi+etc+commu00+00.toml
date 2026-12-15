@@ -1,8 +1,10 @@
 ["emi/etc/commu00/00"]
 g_CasinoPayoutSet = { addr = 0x801448F2, type = "u8", size = 0x1, source = "The set the casino games read: 0 or 1 picks the row of their payout and prize rates." }
 g_FairyVillageOverlayHeader = { addr = 0x801EEC00, type = "FairyVillageOverlayHeader", size = 0xC, source = "The fairy village overlay's payload prologue: its overlay id, the exploration success thresholds and the label caps." }
+g_FairyFortuneLabelCaps = { addr = 0x801EEC08, type = "s8", alias = true, source = "Interior alias of g_FairyVillageOverlayHeader.label_cap: fortune-teller message id caps per age bucket (15, 20, 25)." }
 jtbl_801EEC0C = { addr = 0x801EEC0C, type = "Callback", size = 0x38, source = "Fairy_SpawnWorker checks 14 entries at 0x801F0AB4 before the indexed jump." }
 g_FairyGifts = { addr = 0x801EEC48, type = "FairyGift", size = 0x50, source = "Fairy_GrantGift copies the 20 FairyGift records before the exploration rolls." }
+g_FairyExploreRewardRolls = { addr = 0x801EEC98, type = "FairyRewardRoll", size = 0xC, source = "Weighted exploration reward roll rows copied by Fairy_RollExploreReward." }
 Fairy_InitVillage = { addr = 0x801EECA4, type = "func", source = "Sets up the fairy village each time g_GameAreaId changes from g_GameLastAreaId: with no active fairy it adds BATTLE_PARTY_CHARACTERS_COUNT fairies and stamps g_BattleCount into the roster counters; otherwise it queues the new rooms and runs the roster upkeep. Always ends by building the village jobs." }
 Fairy_AddRooms = { addr = 0x801EEDF8, type = "func", source = "Queues the fairy village room of type 4 and of type 5 into D_80145E60 once each, for the areas between D_801455C0 and g_GameAreaId, then stores g_GameAreaId into D_801455C0." }
 Fairy_RunVillageUpkeep = { addr = 0x801EEEF0, type = "func", source = "Runs the village upkeep for one row count: a fairy joins per 10 battles, one is lost per 20." }
@@ -65,17 +67,34 @@ Fairy_GrantCopyResult = { addr = 0x801F205C, type = "func", source = "Commu04 sc
 Fairy_RunCommu05Scene = { addr = 0x801F228C, type = "func", source = "Runs the commu05 scene's steps: g_FairyCommu05StepHandlers indexed by g_SceneEventStep, whose step 2 is the commu05 overlay entry. g_SceneEvents entry 26." }
 Fairy_EndCommu05Load = { addr = 0x801F235C, type = "func", source = "Commu05 scene step: once the load is done, clears the walk lock and resumes." }
 Fairy_RunFarewellStream = { addr = 0x801F23A4, type = "func", source = "Scene event mode 60: stops the BGM, plays an XA stream and shows SEE_YOU_LATER_END." }
+g_FairyVillage = { addr = 0x801F24FC, type = "FairyVillage", size = 0x6C, source = "Shared Fairy Village config block: sprite ids, area room types, culture thresholds, job caps, copy classes, and music caps." }
+g_FairyCultureThresholds = { addr = 0x801F2514, type = "u16", alias = true, source = "Interior alias of g_FairyVillage.culture_threshold." }
+g_FairyJobProgressCaps = { addr = 0x801F2523, type = "u8", alias = true, source = "Interior alias of g_FairyVillage.job_progress_cap." }
+g_FairyMusicLevelCaps = { addr = 0x801F2560, type = "u8", alias = true, source = "Interior alias of g_FairyVillage.music_level_cap." }
+g_FairyJobSpawnSpots = { addr = 0x801F2568, type = "u8", size = 0x3C, source = "Spawn tile coordinates and roam mode for the 20 village job actor slots." }
+g_FairyWorkerSpawnSpots = { addr = 0x801F25A4, type = "u8", size = 0x48, source = "Spawn tile coordinates and facing for up to 3 worker fairies in each of the 8 rooms." }
 g_FairyCommu01StepHandlers = { addr = 0x801F25EC, type = "Callback", size = 0x18, source = "the 6 step handlers of the commu01 scene that the village runs through Fairy_RunCommu01Scene, indexed by g_SceneEventStep; entry 3 is the commu01 overlay entry" }
 g_FairyGiftStepHandlers = { addr = 0x801F2604, type = "Callback", size = 0xC, source = "the 3 step handlers of the fairy gift event, starting with Fairy_GrantGift, run through Fairy_RunGiftScene and indexed by g_SceneEventStep" }
-g_FairyExploreRewardStepHandlers = { addr = 0x801F2610, type = "Callback", size = 0x4, source = "the step handler of the fairy explore-reward event, Fairy_RollExploreReward, run through Fairy_RunExploreReward and indexed by g_SceneEventStep" }
+g_FairyExploreRewardStepHandlers = { addr = 0x801F2610, type = "Callback", size = 0x8, source = "the 2 step handlers of the fairy explore-reward event (Fairy_RollExploreReward, Fairy_EndGiftScene), run through Fairy_RunExploreReward and indexed by g_SceneEventStep" }
 g_FairyExploreRewards = { addr = 0x801F2618, type = "u8", size = 0x60, source = "Two reward bytes per entry for the 48 exploration outcomes in fairy_village_tables.c." }
+g_FairyExploreRewardTypes = { addr = 0x801F2619, type = "u8", alias = true, source = "Interior alias of g_FairyExploreRewards + 1: item category byte of each exploration reward pair." }
 g_FairyCommu02StepHandlers = { addr = 0x801F2678, type = "Callback", size = 0x14, source = "the 5 step handlers of the commu02 scene that the village runs through Fairy_RunCommu02Scene, indexed by g_SceneEventStep" }
 g_FairyCommu02Events = { addr = 0x801F268C, type = "Callback", size = 0x10, source = "the 4 overlay entries of the commu02 scene events 0 to 3, called by Fairy_UpdateCommu02Events and indexed by g_SceneEventSelection" }
 g_FairyCommu03StepHandlers = { addr = 0x801F269C, type = "Callback", size = 0x14, source = "the 5 step handlers of the commu03 scene that the village runs through Fairy_RunCommu03Scene, indexed by g_SceneEventStep; entry 2 is the commu03 overlay entry" }
 g_FairyCommu04StepHandlers = { addr = 0x801F26B0, type = "Callback", size = 0x1C, source = "the 7 step handlers of the commu04 scene that the village runs through Fairy_RunCommu04Scene, indexed by g_SceneEventStep; entry 4 is the commu04 overlay entry" }
+g_FairyCopyOutcomes = { addr = 0x801F26CC, type = "FairyCopyOutcome", size = 0x1E, source = "Copy-shop completion messages and item grant counts for copy states 0..4." }
 g_FairyCommu05StepHandlers = { addr = 0x801F26EC, type = "Callback", size = 0x14, source = "the 5 step handlers of the commu05 scene that the village runs through Fairy_RunCommu05Scene, indexed by g_SceneEventStep; entry 2 is the commu05 overlay entry" }
 g_Fairies = { addr = 0x801F2700, type = "u8", size = 0x21C, source = "the fairy roster: 60 rows of nine bytes, the five-byte name first." }
+g_FairyBuildStats = { addr = 0x801F2706, type = "u8", alias = true, source = "Interior alias of g_Fairies + 6: clear/build power stat column." }
+g_FairyScholarStats = { addr = 0x801F2708, type = "u8", alias = true, source = "Interior alias of g_Fairies + 8: scholar/copy power stat column." }
+g_FairyAreaRoomLimits = { addr = 0x801F291C, type = "u8", size = 0xC, source = "Maximum room slots available in each Fairy Village area (175..185)." }
+g_FairyRoomTypeCounts = { addr = 0x801F2928, type = "u8", size = 0x8, source = "Active worker counts per village room slot." }
+g_FairyFortuneMessages = { addr = 0x801F2930, type = "u16", size = 0x12, source = "Rolled fortune-teller message ids for each of the 3 battle-count buckets." }
+g_CommuChoicePrimary = { addr = 0x801F2944, type = "u8", size = 0x1, source = "Primary menu choice latch shared by Fairy Village answer callbacks and commu overlays." }
+g_CommuChoiceSecondary = { addr = 0x801F2945, type = "u8", size = 0x1, source = "Secondary menu choice latch / saved BGM id shared by Fairy Village scenes." }
+g_FairyActiveActor = { addr = 0x801F2948, type = "u8*", size = 0x4, source = "Pointer to the active village NPC Actor handed between commu overlays." }
 # Fairy table extents; the types are in include/game/fairy.h.
 g_CommuStep = { addr = 0x801F294C, type = "u8", size = 0x1, source = "Fairy Village (commu) scene primary step index." }
 g_CommuSubStep = { addr = 0x801F294D, type = "u8", size = 0x1, source = "Fairy Village (commu) scene sub-step index." }
 g_CommuSubSubStep = { addr = 0x801F294E, type = "u8", size = 0x1, source = "Fairy Village (commu) scene sub-sub-step index." }
+g_CommuExitFlag = { addr = 0x801F294F, type = "u8", size = 0x1, source = "Decline / exit flag set by FairyCasino_AnswerNumbersPlayAgain and checked by commu02." }

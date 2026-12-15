@@ -12,13 +12,15 @@ u8  g_FairyOptionLines[4][2] ALIGNED(4)   = {
     {0x00, 0x00}
 };
 /* D_801D4C20 */
-u8             g_FairyBlinkChannels[20] ALIGNED(4) = {0xFF, 0x00, 0x01, 0x01, 0x03, 0x02, 0x02, 0xFF, 0x03, 0x00,
-                                                      0x02, 0xFF, 0xFF, 0x03, 0x00, 0x00, 0x43, 0x75, 0x6C, 0x74};
-/* D_801D4C34 */
-u8             g_FairyRoomIcons[16] ALIGNED(4)     = {0x75, 0x72, 0x65, 0x00, 0x00, 0x08, 0x0B, 0x06,
-                                                      0x07, 0x02, 0x05, 0x03, 0x04, 0x01, 0x00, 0x00};
+u8             g_FairyBlinkChannels[16] ALIGNED(4) = {0xFF, 0x00, 0x01, 0x01, 0x03, 0x02, 0x02, 0xFF,
+                                                      0x03, 0x00, 0x02, 0xFF, 0xFF, 0x03, 0x00, 0x00};
+/* D_801D4C30 */
+u8             g_FairyCultureLabel[FAIRY_CULTURE_LABEL_LENGTH] ALIGNED(4) = "Culture";
+/* D_801D4C38 */
+u8             g_FairyRoomIconIds[FAIRY_ROOM_ICON_COUNT] ALIGNED(4)       = {0x00, 0x08, 0x0B, 0x06, 0x07, 0x02,
+                                                                             0x05, 0x03, 0x04, 0x01, 0x00, 0x00};
 /* D_801D4C44 */
-CommuCellFrame g_FairyCellFrames[COMMU_CELL_FRAME_TOTAL] ALIGNED(4) = {
+CommuCellFrame g_FairyCellFrames[COMMU_CELL_FRAME_TOTAL] ALIGNED(4)       = {
     {{{32, 56}, {32, 56}, {200, 72}}},      {{{54, 107}, {32, 128}, {72, 147}}},
     {{{106, 107}, {84, 128}, {124, 147}}},  {{{158, 107}, {136, 128}, {176, 147}}},
     {{{210, 107}, {188, 128}, {228, 147}}}, {{{54, 168}, {32, 189}, {72, 208}}},
@@ -131,11 +133,13 @@ u8        g_FairyConfirmChoice               = 0x00;
 static u8 s_gap_801D4E19                     = 0x00;
 static u8 s_gap_801D4E1A                     = 0x00;
 static u8 s_gap_801D4E1B                     = 0x00;
-u8        D_801D4E1C                         = 0x00;
+/* D_801D4E1C */
+u8        g_FairyOptionMenu                  = 0x00;
 static u8 s_gap_801D4E1D                     = 0x00;
 static u8 s_gap_801D4E1E                     = 0x00;
 static u8 s_gap_801D4E1F                     = 0x00;
-u8        D_801D4E20                         = 0x00;
+/* D_801D4E20 */
+u8        g_FairySubOptionMenu               = 0x00;
 static u8 s_gap_801D4E21                     = 0x00;
 static u8 s_gap_801D4E22                     = 0x00;
 static u8 s_gap_801D4E23                     = 0x00;
@@ -144,12 +148,15 @@ u8        g_FairyJobOrdinal                  = 0x00;
 static u8 s_gap_801D4E25                     = 0x00;
 static u8 s_gap_801D4E26                     = 0x00;
 static u8 s_gap_801D4E27                     = 0x00;
-u8        D_801D4E28                         = 0x00;
+/* D_801D4E28 */
+u8        g_FairySelectedIndex               = 0x00;
 static u8 s_gap_801D4E29                     = 0x00;
 static u8 s_gap_801D4E2A                     = 0x00;
 static u8 s_gap_801D4E2B                     = 0x00;
-u8        D_801D4E2C                         = 0x00;
+/* D_801D4E2C */
+u8        g_FairySelectedSubtype             = 0x00;
 static u8 s_gap_801D4E2D                     = 0x00;
 static u8 s_gap_801D4E2E                     = 0x00;
 static u8 s_gap_801D4E2F                     = 0x00;
-u8        D_801D4E30                         = 0x00;
+/* D_801D4E30 */
+u8        g_FairySelectedStyle               = 0x00;

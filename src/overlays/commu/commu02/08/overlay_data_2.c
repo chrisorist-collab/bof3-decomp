@@ -1,8 +1,9 @@
 #include "commu02_08.h"
 
 /* D_801DAAA8 */
-u8 g_NameEntryPage      = 0x02;
-u8 D_801DAAAC[3][8][12] = {
+u8 g_NameEntryPage                                                                    = 0x02;
+/* D_801DAAAC */
+u8 g_NameEntryGrid[NAME_ENTRY_PAGE_COUNT][NAME_ENTRY_ROW_COUNT][NAME_ENTRY_COL_COUNT] = {
     0xAB, 0xAC, 0xAD, 0xAE, 0xAF, 0xD1, 0xD2, 0xD3, 0xD4, 0xD5, 0x5D, 0x5C, 0xB0, 0xB1, 0xB2, 0xB3, 0xB4, 0xE2,
     0xE3, 0xE4, 0xE5, 0xE6, 0x3D, 0x92, 0xB5, 0xB6, 0xB7, 0xB8, 0xB9, 0xE7, 0xE8, 0xE9, 0xEA, 0xEB, 0xFB, 0xFF,
     0xBA, 0xBB, 0xBC, 0xBD, 0xBE, 0xEC, 0xED, 0xEE, 0xEF, 0xF0, 0x01, 0x01, 0xBF, 0xC0, 0xC1, 0xC2, 0xC3, 0xF1,
@@ -45,26 +46,36 @@ Callback g_Commu02Event0Step1Sub2StepHandlers[3] ALIGNED(4) = {
 Callback g_Commu02Event0Step1Sub3StepHandlers[5] ALIGNED(4) = {
     FairyCasino_HighLowShuffleCards, FairyCasino_HighLowDealCards, FairyCasino_HighLowShowBonusCards,
     FairyCasino_HighLowWaitGuessMessage, FairyCasino_HighLowSlideInPanels};
-u16 D_801DAC34[2][8] ALIGNED(4) = {
+/* D_801DAC34 */
+u16 g_CasinoHighLowMultipliers[CASINO_PAYOUT_SET_COUNT][CASINO_STREAK_COUNT] ALIGNED(4) = {
     {0x0078, 0x00B4, 0x0145, 0x02BC, 0x0717, 0x0E10, 0x1C20, 0x3840},
     {0x0064, 0x006E, 0x00F0, 0x0398, 0x0B54, 0x16A8, 0x54C4, 0xDAC0}
 };
-u8 D_801DAC54[3][4] = {
-    {0x48, 0x49, 0x47, 0x48},
-    {0x4C, 0x4F, 0x57, 0x00},
-    {0x53, 0x45, 0x54, 0x00},
+/* D_801DAC54 */
+u8 g_CasinoColumnLabels[CASINO_COLUMN_COUNT][CASINO_COLUMN_LABEL_LENGTH] = {
+    {'H', 'I', 'G', 'H' },
+    {'L', 'O', 'W', '\0'},
+    {'S', 'E', 'T', '\0'},
 };
-u8       D_801DAC60[88] = {0x58, 0x80, 0x20, 0x18, 0x20, 0x80, 0x08, 0x18, 0x40, 0x80, 0x18, 0x18, 0x38, 0x80, 0x08,
-                           0x18, 0x00, 0x98, 0x08, 0x08, 0x10, 0x98, 0x08, 0x08, 0x18, 0xA0, 0x08, 0x08, 0x20, 0xA0,
-                           0x08, 0x08, 0x28, 0xA0, 0x08, 0x08, 0x28, 0xA8, 0x30, 0x18, 0x58, 0xA8, 0x30, 0x18, 0x28,
-                           0xA8, 0x08, 0x08, 0x50, 0xA8, 0x08, 0x08, 0x08, 0xA0, 0x08, 0x08, 0x00, 0x98, 0x08, 0x08,
-                           0x10, 0x98, 0x08, 0x08, 0x00, 0xA0, 0x08, 0x08, 0x10, 0xA0, 0x08, 0x08, 0x43, 0x61, 0x73,
-                           0x68, 0x60, 0x00, 0x00, 0x00, 0x50, 0x6F, 0x74, 0x00, 0x60, 0x00, 0x00, 0x00};
+/* D_801DAC60 */
+u8 g_CasinoFramePieces[CASINO_FRAME_PIECE_BYTES] = {
+    0x58, 0x80, 0x20, 0x18, 0x20, 0x80, 0x08, 0x18, 0x40, 0x80, 0x18, 0x18, 0x38, 0x80, 0x08, 0x18, 0x00, 0x98,
+    0x08, 0x08, 0x10, 0x98, 0x08, 0x08, 0x18, 0xA0, 0x08, 0x08, 0x20, 0xA0, 0x08, 0x08, 0x28, 0xA0, 0x08, 0x08,
+    0x28, 0xA8, 0x30, 0x18, 0x58, 0xA8, 0x30, 0x18, 0x28, 0xA8, 0x08, 0x08, 0x50, 0xA8, 0x08, 0x08, 0x08, 0xA0,
+    0x08, 0x08, 0x00, 0x98, 0x08, 0x08, 0x10, 0x98, 0x08, 0x08, 0x00, 0xA0, 0x08, 0x08, 0x10, 0xA0, 0x08, 0x08};
+/* D_801DACA8 */
+u8       g_CasinoCashLabel[CASINO_LABEL_LENGTH]     = {'C', 'a', 's', 'h'};
+/* D_801DACAC */
+u8       g_CasinoZennyGlyph[CASINO_LABEL_LENGTH]    = {0x60, 0x00, 0x00, 0x00};
+/* D_801DACB0 */
+u8       g_CasinoPotLabel[CASINO_LABEL_LENGTH]      = {'P', 'o', 't', '\0'};
+/* D_801DACB4 */
+u8       g_CasinoPotZennyGlyph[CASINO_LABEL_LENGTH] = {0x60, 0x00, 0x00, 0x00};
 /* D_801DACB8 */
-Callback g_Commu02Event1StepHandlers[3] ALIGNED(4) = {FairyCasino_NumbersUpdateStart, FairyCasino_NumbersUpdateRound,
-                                                      FairyCasino_RestoreBGM_801D4840};
+Callback g_Commu02Event1StepHandlers[3] ALIGNED(4)  = {FairyCasino_NumbersUpdateStart, FairyCasino_NumbersUpdateRound,
+                                                       FairyCasino_NumbersRestoreBGM};
 /* D_801DACC4 */
-Callback g_Commu02Event1Step0StepHandlers[4] ALIGNED(4) = {FairyCasino_StartBGM_801D35E0, FairyCasino_NumbersPlayBGM,
+Callback g_Commu02Event1Step0StepHandlers[4] ALIGNED(4) = {FairyCasino_NumbersStartBGM, FairyCasino_NumbersPlayBGM,
                                                            FairyCasino_NumbersWaitStartMessage,
                                                            FairyCasino_NumbersSlideInPanels};
 /* D_801DACD4 */
@@ -75,7 +86,8 @@ Callback g_Commu02Event1Step1StepHandlers[9] ALIGNED(4) = {
 /* D_801DACF8 */
 Callback g_Commu02Event1Step1Sub0StepHandlers[2] ALIGNED(4) = {FairyCasino_NumbersPickAnswer,
                                                                FairyCasino_NumbersDealTiles};
-u8       D_801DAD00[48][2] ALIGNED(4)                       = {
+/* D_801DAD00 */
+u8       g_CasinoNumbersPrizes[CASINO_PRIZE_ENTRY_COUNT][CASINO_PRIZE_FIELD_COUNT] ALIGNED(4) = {
     {0x1A, 0x03},
     {0x16, 0x03},
     {0x19, 0x03},
@@ -125,16 +137,20 @@ u8       D_801DAD00[48][2] ALIGNED(4)                       = {
     {0x37, 0x00},
     {0x09, 0x00}
 };
-u8       D_801DAD60[8]                       = {0x5C, 0x5C, 0x5C, 0x00, 0x5C, 0x00, 0x00, 0x00};
+/* D_801DAD60 */
+u8       g_CasinoBlankGuess[CASINO_LABEL_LENGTH] = {0x5C, 0x5C, 0x5C, 0x00};
+/* D_801DAD64 */
+u8       g_CasinoBlankScore[CASINO_LABEL_LENGTH] = {0x5C, 0x00, 0x00, 0x00};
 /* D_801DAD68 */
-Callback g_Commu02Event2StepHandlers[3]      = {Fairy_UpdateWordPhraseStart, Fairy_UpdateWordPhraseShow,
-                                                Fairy_EndCommuScene};
+Callback g_Commu02Event2StepHandlers[3]          = {Fairy_UpdateWordPhraseStart, Fairy_UpdateWordPhraseShow,
+                                                    Fairy_EndCommuScene};
 /* D_801DAD74 */
-Callback g_Commu02Event2Step0StepHandlers[2] = {Fairy_FadeOutForWordPhrase, Fairy_StartWordPhraseBGM};
+Callback g_Commu02Event2Step0StepHandlers[2]     = {Fairy_FadeOutForWordPhrase, Fairy_StartWordPhraseBGM};
 /* D_801DAD7C */
 Callback g_Commu02Event2Step1StepHandlers[5] = {Fairy_RollWordPhrase, Fairy_RevealWordPhrase, Fairy_WaitWordPhraseKey,
                                                 Fairy_RestoreWordPhraseBGM, Fairy_EndWordPhraseMessage};
-u8       D_801DAD90[8][9]                    = {
+/* D_801DAD90 */
+u8       g_WordPhraseLayouts[WORD_PHRASE_LAYOUT_COUNT][WORD_PHRASE_SLOT_COUNT] = {
     {0x00, 0x01, 0x02, 0x01, 0x03, 0x01, 0x01, 0x03, 0x09},
     {0x02, 0x01, 0x02, 0x01, 0x00, 0x03, 0x01, 0x01, 0x09},
     {0x02, 0x00, 0x01, 0x01, 0x01, 0x01, 0x02, 0x01, 0x03},
@@ -144,13 +160,15 @@ u8       D_801DAD90[8][9]                    = {
     {0x02, 0x02, 0x01, 0x03, 0x01, 0x02, 0x01, 0x09, 0x09},
     {0x02, 0x00, 0x01, 0x02, 0x01, 0x02, 0x01, 0x09, 0x09}
 };
-u8 D_801DADD8[4][2] = {
+/* D_801DADD8 */
+u8 g_WordPhraseRanges[WORD_PHRASE_CAT_COUNT][WORD_PHRASE_RANGE_FIELDS] = {
     {0x00, 0x16},
     {0x19, 0x63},
     {0x7D, 0x40},
     {0xBE, 0x31}
 };
-u8 D_801DADE0[4][3] = {
+/* D_801DADE0 */
+u8 g_WordPhrasePatterns[WORD_PHRASE_PATTERN_COUNT][WORD_PHRASE_PATTERN_FIELDS] = {
     {0x07, 0x03, 0x01},
     {0x06, 0x02, 0x00},
     {0x05, 0x02, 0x01},
@@ -158,7 +176,7 @@ u8 D_801DADE0[4][3] = {
 };
 /* D_801DADEC */
 Callback g_Commu02Event3StepHandlers[5]      = {Fairy_StartEventMessage, Fairy_UpdateNameFairy, Fairy_UpdateNameMember,
-                                                Fairy_StartEndMessage, Fairy_EndCommuScene_801D7E30};
+                                                Fairy_StartEndMessage, Fairy_EndNicknameScene};
 /* D_801DAE00 */
 Callback g_Commu02Event3Step1StepHandlers[9] = {
     Fairy_Confirm,           Fairy_NameFairySlideIn,        Fairy_NameFairyPick,          Fairy_NameFairyAsk,
@@ -188,7 +206,8 @@ Callback g_Commu02Event3Step2Sub6StepHandlers[3] ALIGNED(4) = {
 Callback g_Commu02Event3Step2Sub7StepHandlers[5] ALIGNED(4) = {Fairy_NameMemberEntrySlideIn, Fairy_NameMemberEntryEdit,
                                                                Fairy_NameMemberEntrySlideOut, Fairy_NameMemberWaitLike,
                                                                Fairy_NameMemberApplyEntered};
-u8       D_801DAE88[14][6] ALIGNED(4)                       = {
+/* D_801DAE88 */
+u8       g_FairyCellSprites[FAIRY_CELL_SPRITE_COUNT][FAIRY_CELL_SPRITE_BYTES] ALIGNED(4) = {
     {0x00, 0xD8, 0x20, 0x28, 0x80, 0x01},
     {0xF0, 0xE0, 0x08, 0x10, 0xA0, 0x01},
     {0x40, 0xF0, 0x18, 0x10, 0x90, 0x01},
@@ -223,17 +242,20 @@ u8 g_MenuPortraitAtlas[308] ALIGNED(4) = {
     0x06, 0x05, 0x0E, 0x07, 0x00, 0x0D, 0x07, 0x05, 0x0E, 0x08, 0x00, 0x0D, 0x08, 0x05, 0x0E, 0x09, 0x00, 0x12, 0x09,
     0x01, 0x10, 0x09, 0x02, 0x10, 0x09, 0x03, 0x10, 0x09, 0x04, 0x10, 0x09, 0x05, 0x13, 0x0A, 0x00, 0x31, 0x00, 0x00,
     0xFF, 0x00, 0x00, 0x00};
-u8        D_801DB010[4] ALIGNED(4)    = {0x4F, 0x4B, 0x00, 0x00};
-u8        D_801DB014[4] ALIGNED(4)    = {0x44, 0x65, 0x6C, 0x00};
-u8        D_801DB018[8] ALIGNED(4)    = {0x4E, 0x65, 0x78, 0x74, 0x00, 0x00, 0x00, 0x00};
-u8        D_801DB020[8] ALIGNED(4)    = {0x42, 0x61, 0x63, 0x6B, 0x00, 0x00, 0x00, 0x00};
-u8        D_801DB028[4] ALIGNED(4)    = {0x45, 0x6E, 0x64, 0x00};
-u8        D_801DB02C[4] ALIGNED(4)    = {0x00, 0x00, 0x00, 0x00};
-u8        D_801DB030[4] ALIGNED(4)    = {0x00, 0x00, 0x00, 0x00};
-u8        D_801DB034[4] ALIGNED(4)    = {0x3E, 0x00, 0x00, 0x00};
-const u8* D_801DB038[8]               = {(u8*)D_801DB010, (u8*)D_801DB014, (u8*)D_801DB018, (u8*)D_801DB020,
-                                         (u8*)D_801DB028, (u8*)D_801DB02C, (u8*)D_801DB030, (u8*)D_801DB034};
-u8        D_801DB058[7][5] ALIGNED(4) = {
+static u8 s_NameLegendOk[NAME_ENTRY_LEGEND_SHORT_LENGTH] ALIGNED(4)     = {'O', 'K', '\0', '\0'};
+static u8 s_NameLegendDel[NAME_ENTRY_LEGEND_SHORT_LENGTH] ALIGNED(4)    = {'D', 'e', 'l', '\0'};
+static u8 s_NameLegendNext[NAME_ENTRY_LEGEND_LONG_LENGTH] ALIGNED(4)    = {'N', 'e', 'x', 't', '\0', '\0', '\0', '\0'};
+static u8 s_NameLegendBack[NAME_ENTRY_LEGEND_LONG_LENGTH] ALIGNED(4)    = {'B', 'a', 'c', 'k', '\0', '\0', '\0', '\0'};
+static u8 s_NameLegendEnd[NAME_ENTRY_LEGEND_SHORT_LENGTH] ALIGNED(4)    = {'E', 'n', 'd', '\0'};
+static u8 s_NameLegendEmpty1[NAME_ENTRY_LEGEND_SHORT_LENGTH] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
+static u8 s_NameLegendEmpty2[NAME_ENTRY_LEGEND_SHORT_LENGTH] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00};
+static u8 s_NameLegendDot[NAME_ENTRY_LEGEND_SHORT_LENGTH] ALIGNED(4)    = {0x3E, 0x00, 0x00, 0x00};
+/* D_801DB038 */
+const u8* g_NameEntryLegendLabels[NAME_ENTRY_LEGEND_COUNT] = {s_NameLegendOk,     s_NameLegendDel, s_NameLegendNext,
+                                                              s_NameLegendBack,   s_NameLegendEnd, s_NameLegendEmpty1,
+                                                              s_NameLegendEmpty2, s_NameLegendDot};
+/* D_801DB058 */
+u8        g_DefaultMemberNames[PARTY_DEFAULT_MEMBER_COUNT][FAIRY_NAME_LENGTH] ALIGNED(4) = {
     {0xD2, 0xE0, 0xAD, 0x00, 0x00},
     {0xC0, 0xFC, 0xBF, 0x00, 0x00},
     {0xE2, 0xFC, 0xD1, 0xD8, 0xF0},
