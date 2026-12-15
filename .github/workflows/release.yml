@@ -77,6 +77,9 @@ jobs:
           retention-days: ${{ steps.meta.outputs.stage_draft == 'true' && 30 || 7 }}
 
   ci:
+    permissions:
+      contents: read
+      pull-requests: read
     uses: ./.github/workflows/ci.yml
 
   draft-release:

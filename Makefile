@@ -91,7 +91,7 @@ gate: need-cmake $(BLD)/build.ninja ## The full gate: every check a push needs (
 
 clean: ## Remove built objects, images, the report and scratch; keep the disc, venv and CMake setup.
 	if [ -f $(BLD)/build.ninja ]; then $(CMAKE) --build $(BLD) --target clean >/dev/null; fi
-	rm -rf work build/report.json build/pre-push
+	rm -rf work build/report.json build/pre-push $(BLD)/build.ninja build/split-cache.json
 
 distclean: clean ## Also remove the CMake folder and .venv; keep the disc and toolchains.
 	rm -rf $(BLD) .venv
