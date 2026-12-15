@@ -211,7 +211,7 @@ extern Callback      g_MenuOptionStepHandlers[3];
 extern Callback      g_MenuActionStepHandlers[3];
 /* D_801C7C24 */
 extern Callback      g_UIPanelTaskStepHandlers[4];
-extern u8*           g_ItemCategoryLabelPointers[5];
+extern u8*           g_ItemCategoryLabelPointers[ITEM_CATEGORY_COUNT];
 /* D_801C7C70 */
 extern Callback      g_ActorTypes[187];
 FAKE_ALIAS_DECL(u8 D_801C7F74[]);

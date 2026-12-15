@@ -123,13 +123,13 @@ Callback g_UIPanelTaskStepHandlers[4] = {UI_PanelStepIdle, UI_PanelSlideOutTask,
                                          UI_PanelSlideInTaskLow};
 
 /* D_801C7C34 */
-static char g_ItemCategoryLabels[5][8] = {"ITEM" T_END T_END T_END T_END, "WEAPON" T_END T_END, "ARMOR" T_END3,
-                                          "OPTION" T_END T_END, "VITAL" T_END3};
+static char g_ItemCategoryLabels[ITEM_CATEGORY_COUNT][ITEM_CATEGORY_LABEL_LENGTH] = {
+    "ITEM" T_END T_END T_END T_END, "WEAPON" T_END T_END, "ARMOR" T_END3, "OPTION" T_END T_END, "VITAL" T_END3};
 
 /* D_801C7C5C */
-u8* g_ItemCategoryLabelPointers[5] = {(u8*)g_ItemCategoryLabels[0], (u8*)g_ItemCategoryLabels[1],
-                                      (u8*)g_ItemCategoryLabels[2], (u8*)g_ItemCategoryLabels[3],
-                                      (u8*)g_ItemCategoryLabels[4]};
+u8* g_ItemCategoryLabelPointers[ITEM_CATEGORY_COUNT] = {(u8*)g_ItemCategoryLabels[0], (u8*)g_ItemCategoryLabels[1],
+                                                        (u8*)g_ItemCategoryLabels[2], (u8*)g_ItemCategoryLabels[3],
+                                                        (u8*)g_ItemCategoryLabels[4]};
 
 /* D_801C7C70 */
 Callback g_ActorTypes[187] = {WorldMap_StepWalk,
@@ -793,8 +793,9 @@ AreaActionCallback g_AreaActions[11] = {
 u8 g_FindZenny[4] = {0x00, 0x00, 0x01, 0x0A};
 
 /* D_801C893C */
-u8* g_ItemCategoryIds[5] = {g_SaveData.inventory_ids[0], g_SaveData.inventory_ids[1], g_SaveData.inventory_ids[2],
-                            g_SaveData.inventory_ids[3], g_SaveData.vital_item_ids};
+u8* g_ItemCategoryIds[ITEM_CATEGORY_COUNT] = {g_SaveData.inventory_ids[0], g_SaveData.inventory_ids[1],
+                                              g_SaveData.inventory_ids[2], g_SaveData.inventory_ids[3],
+                                              g_SaveData.vital_item_ids};
 
 /* Retail defect: the vital category has no counts row, so g_ItemCategoryCounts[ITEM_CATEGORY_VITAL]
  * is NULL and the PS1 item routines read/write RAM through that NULL base. Native builds point the
@@ -811,8 +812,9 @@ PORT(u8 s_VitalItemCounts[INV_SLOTS_PER_CATEGORY] =
          "\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001\001";);
 
 /* D_801C8950 */
-u8* g_ItemCategoryCounts[5] = {g_SaveData.inventory_counts[0], g_SaveData.inventory_counts[1],
-                               g_SaveData.inventory_counts[2], g_SaveData.inventory_counts[3], PORT(s_VitalItemCounts)};
+u8* g_ItemCategoryCounts[ITEM_CATEGORY_COUNT] = {g_SaveData.inventory_counts[0], g_SaveData.inventory_counts[1],
+                                                 g_SaveData.inventory_counts[2], g_SaveData.inventory_counts[3],
+                                                 PORT(s_VitalItemCounts)};
 
 /* D_801C8964 */
 Item g_Items[ITEM_COUNT] = {

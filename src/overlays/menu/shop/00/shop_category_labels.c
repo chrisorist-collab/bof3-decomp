@@ -7,7 +7,7 @@ static char D_801E5B38[8] = "OPTION";
 static char D_801E5B40[8] = "VITAL";
 
 /* D_801E5B48 */
-u8* g_MenuInventoryTitles[5] = {
+u8* g_MenuInventoryTitles[ITEM_CATEGORY_COUNT] = {
     (u8*)D_801E5B20, (u8*)D_801E5B28, (u8*)D_801E5B30, (u8*)D_801E5B38, (u8*)D_801E5B40,
 };
 
@@ -31,6 +31,6 @@ static char D_801E5BA4[8] = "OPTION";
 static char D_801E5BAC[8] = "VITAL";
 
 /* D_801E5BB4 */
-u8* g_MenuEquipTitles[5] = {
+u8* g_MenuEquipTitles[ITEM_CATEGORY_COUNT] = {
     (u8*)D_801E5B8C, (u8*)D_801E5B94, (u8*)D_801E5B9C, (u8*)D_801E5BA4, (u8*)D_801E5BAC,
 };

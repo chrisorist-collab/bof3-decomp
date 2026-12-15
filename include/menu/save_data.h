@@ -115,8 +115,8 @@ typedef struct SaveData {
     /* 0x760 */ u32              search_spots_found; /* D_80145038 */
     /* 0x764 */ u32              fishing_sessions;   /* D_8014503C */
     /* 0x768 */ ReturnPoint      return_point;
-    /* 0x774 */ u8               inventory_ids[4][INV_SLOTS_PER_CATEGORY];
-    /* 0x974 */ u8               inventory_counts[4][INV_SLOTS_PER_CATEGORY];
+    /* 0x774 */ u8               inventory_ids[ITEM_STANDARD_CATEGORY_COUNT][INV_SLOTS_PER_CATEGORY];
+    /* 0x974 */ u8               inventory_counts[ITEM_STANDARD_CATEGORY_COUNT][INV_SLOTS_PER_CATEGORY];
     /* 0xB74 */ u8               vital_item_ids[INV_VITAL_ITEM_SLOTS];
     /* 0xB94 */ u8
         ability_stock[ABILITY_STOCK_SLOT_COUNT]; /* the abilities the party carries unequipped, packed to the front */

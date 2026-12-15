@@ -88,16 +88,34 @@ typedef struct Gene {
 
 ASSERT_SIZE(Gene, GENE_OBJECT_SIZE);
 
+/* Dimensions and sentinel values for the dragon-form and gene-affinity rows. */
+enum {
+    DRAGON_BASE_FORM_COUNT       = 4,    /* non-predetermined dragon forms (0..3) */
+    DRAGON_FORM_RECIPE_COUNT     = 11,   /* predetermined gene-recipe rows (forms 4..14) */
+    DRAGON_GENE_SLOTS            = 3,    /* genes per transformation / abilities per base or combo row */
+    DRAGON_GENE_WILDCARD         = 0xFF, /* wildcard gene slot in g_DragonFormRecipes */
+    GENE_AFFINITY_ELEMENT_COUNT  = 5,    /* Flame, Frost, Thunder, Shadow, Radiance */
+    GENE_AFFINITY_LEVEL_COUNT    = 5,    /* clamped affinity levels (-2..+2) */
+    GENE_AFFINITY_BONUS_OFFSET   = 2,    /* shifts signed affinity (-2..+2) into 0..4 */
+    GENE_AFFINITY_GROUP_COUNT    = 3,    /* resistance-bonus row groups in s_BattleAffinityLevelBonus */
+    DRAGON_STAT_MULTIPLIER_COUNT = 5,    /* HP, Power, Defense, Agility, Intelligence */
+    DRAGON_COMBO_ABILITY_COUNT   = 15,   /* rows in g_DragonComboAbilities */
+    DRAGON_FORM_STATS_COUNT      = 21,   /* rows in g_DragonFormStats */
+    DRAGON_FORM_ABILITY_SLOTS    = 8,    /* ability slots per row in g_BattleFormAbilityIds */
+    DRAGON_FORM_MESSAGE_COUNT    = 28,   /* entries in g_DragonFormMessageIds */
+    DRAGON_POINTER_COUNT         = 10,   /* entries in DragonPointers.pointer */
+};
+
 /* The ten per-gene pointers. Their owner and consumer are unverified. */
 typedef struct DragonPointers {
-    u32 pointer[10];
+    u32 pointer[DRAGON_POINTER_COUNT];
 } DragonPointers;
 
 ASSERT_SIZE(DragonPointers, DRAGON_POINTERS_SIZE);
 
 /* 0x800B4EE0: per-form multipliers plus nine resistances. */
 typedef struct DragonFormStats {
-    u8 multipliers[5];
+    u8 multipliers[DRAGON_STAT_MULTIPLIER_COUNT];
     u8 resistances[RES_INDEX_COUNT];
 } DragonFormStats;
 
@@ -106,21 +124,21 @@ ASSERT_SIZE(DragonFormStats, DRAGON_FORM_STATS_SIZE);
 
 /* 0x800B4C7C: per-gene AP cost, 8-bit entries, padded to 0x10 bytes. */
 extern u8 g_GeneAPCosts[GENE_ID_COUNT + 2];
-/* 0x800B4D4C / 0x800B4D58: 11 predetermined forms; 0xFF is a wildcard gene and
- * the dragon id is `row + 4`. g_DragonFormRecipes is read as [selection id][slot]. */
+/* 0x800B4D4C / 0x800B4D58: predetermined forms; DRAGON_GENE_WILDCARD is a wildcard gene and
+ * the dragon id is `row + DRAGON_BASE_FORM_COUNT`. g_DragonFormRecipes is read as [selection id][slot]. */
 /* D_800B4D4C */
-extern u8 g_DragonFormPalettes[11];
+extern u8 g_DragonFormPalettes[DRAGON_FORM_RECIPE_COUNT];
 /* D_800B4D58 */
-extern u8 g_DragonFormRecipes[11][3];
+extern u8 g_DragonFormRecipes[DRAGON_FORM_RECIPE_COUNT][DRAGON_GENE_SLOTS];
 /* 0x800B4E8C: affinity-level bonus in ten-point steps, indexed by
- * `clamp(affinity_level + 2, 0, 4)`. */
+ * `clamp(affinity_level + GENE_AFFINITY_BONUS_OFFSET, 0, GENE_AFFINITY_LEVEL_COUNT - 1)`. */
 /* D_800B4E8C */
-extern s8 g_GeneAffinityStatBonuses[5];
+extern s8 g_GeneAffinityStatBonuses[GENE_AFFINITY_LEVEL_COUNT];
 /* 0x800B4EA4: base ability ids for the four non-predetermined forms. */
 /* D_800B4EA4 */
-extern u8 g_DragonBaseAbilities[4][3];
+extern u8 g_DragonBaseAbilities[DRAGON_BASE_FORM_COUNT][DRAGON_GENE_SLOTS];
 /* 0x800B4EB0: ability ids per affinity combination, 15 rows of three. */
 /* D_800B4EB0 */
-extern u8 g_DragonComboAbilities[15][3];
+extern u8 g_DragonComboAbilities[DRAGON_COMBO_ABILITY_COUNT][DRAGON_GENE_SLOTS];
 
 #endif

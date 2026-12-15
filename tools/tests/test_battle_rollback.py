@@ -15,9 +15,11 @@ PROBE = r"""
 
 #undef g_ScratchPad
 static ScratchPad g_ScratchPad;
+SaveData g_SaveData;
 
 #include "engine/party/item/item_add.c"
 #include "engine/party/item/item_remove.c"
+#include "engine/party/item/item_vital.c"
 
 u8 Battle_RestoreItem(u32 counter_index, u32 packed_value);
 

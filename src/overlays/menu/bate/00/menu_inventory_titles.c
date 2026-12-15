@@ -7,8 +7,8 @@ static u8 s_InventoryTitleOption[8] = "OPTION" T_END;
 static u8 s_InventoryTitleVital[8]  = "VITAL" T_END;
 
 /* D_801D8E4C */
-u8* g_MenuInventoryTitles[5] = {s_InventoryTitleItem, s_InventoryTitleWeapon, s_InventoryTitleArmor,
-                                s_InventoryTitleOption, s_InventoryTitleVital};
+u8* g_MenuInventoryTitles[ITEM_CATEGORY_COUNT] = {s_InventoryTitleItem, s_InventoryTitleWeapon, s_InventoryTitleArmor,
+                                                  s_InventoryTitleOption, s_InventoryTitleVital};
 
 static u8 s_AbilityTitleHeal[8]   = "HEAL" T_END;
 static u8 s_AbilityTitleAssist[8] = "ASSIST" T_END;
@@ -25,8 +25,8 @@ static u8 s_EquipTitleOption[8] = "OPTION" T_END;
 static u8 s_EquipTitleVital[8]  = "VITAL" T_END;
 
 /* D_801D8EB8 */
-u8* g_MenuEquipTitles[5] = {s_EquipTitleItem, s_EquipTitleWeapon, s_EquipTitleArmor, s_EquipTitleOption,
-                            s_EquipTitleVital};
+u8* g_MenuEquipTitles[ITEM_CATEGORY_COUNT] = {s_EquipTitleItem, s_EquipTitleWeapon, s_EquipTitleArmor,
+                                              s_EquipTitleOption, s_EquipTitleVital};
 
 /* D_801D8ECC */
 u16 g_BateEquipPreviewStats[26] = {0};

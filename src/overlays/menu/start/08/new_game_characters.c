@@ -444,19 +444,19 @@ u8 g_MenuClutStripEntries[0x4C] = {
     0x1C, 0x1E, 0x20, 0x29, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x2A,
 };
 /* D_801ECC38 */
-u8        g_MenuClutStripPalettes[4] = {0x00, 0x16, 0x2A, 0x3C};
-static u8 s_InventoryTitleItem[8]    = "ITEM" T_END;
-static u8 s_InventoryTitleWeapon[8]  = "WEAPON" T_END;
-static u8 s_InventoryTitleArmor[8]   = "ARMOR" T_END;
-static u8 s_InventoryTitleOption[8]  = "OPTION" T_END;
-static u8 s_InventoryTitleVital[8]   = "VITAL" T_END;
+u8        g_MenuClutStripPalettes[4]           = {0x00, 0x16, 0x2A, 0x3C};
+static u8 s_InventoryTitleItem[8]              = "ITEM" T_END;
+static u8 s_InventoryTitleWeapon[8]            = "WEAPON" T_END;
+static u8 s_InventoryTitleArmor[8]             = "ARMOR" T_END;
+static u8 s_InventoryTitleOption[8]            = "OPTION" T_END;
+static u8 s_InventoryTitleVital[8]             = "VITAL" T_END;
 /* D_801ECC64 */
-u8*       g_MenuInventoryTitles[5]   = {s_InventoryTitleItem, s_InventoryTitleWeapon, s_InventoryTitleArmor,
-                                        s_InventoryTitleOption, s_InventoryTitleVital};
-static u8 s_AbilityTitleHeal[8]      = "HEAL" T_END;
-static u8 s_AbilityTitleAssist[8]    = "ASSIST" T_END;
-static u8 s_AbilityTitleAttack[8]    = "ATTACK" T_END;
-static u8 s_AbilityTitleSkill[8]     = "SKILL" T_END;
+u8* g_MenuInventoryTitles[ITEM_CATEGORY_COUNT] = {s_InventoryTitleItem, s_InventoryTitleWeapon, s_InventoryTitleArmor,
+                                                  s_InventoryTitleOption, s_InventoryTitleVital};
+static u8 s_AbilityTitleHeal[8]                = "HEAL" T_END;
+static u8 s_AbilityTitleAssist[8]              = "ASSIST" T_END;
+static u8 s_AbilityTitleAttack[8]              = "ATTACK" T_END;
+static u8 s_AbilityTitleSkill[8]               = "SKILL" T_END;
 /* D_801ECC98 */
 u8* g_MenuAbilityListNames[4]   = {s_AbilityTitleHeal, s_AbilityTitleAssist, s_AbilityTitleAttack, s_AbilityTitleSkill};
 static u8 s_EquipTitleItem[8]   = "ITEM" T_END;
@@ -465,13 +465,13 @@ static u8 s_EquipTitleArmor[8]  = "ARMOR" T_END;
 static u8 s_EquipTitleOption[8] = "OPTION" T_END;
 static u8 s_EquipTitleVital[8]  = "VITAL" T_END;
 /* D_801ECCD0 */
-u8*       g_MenuEquipTitles[5]  = {s_EquipTitleItem, s_EquipTitleWeapon, s_EquipTitleArmor, s_EquipTitleOption,
-                                   s_EquipTitleVital};
-Callback  g_MenuConfigStepHandlers[5]     = {Menu_ConfigOpen, Menu_ConfigChooseHeader, Menu_ConfigChooseOption,
-                                             Menu_ConfigChooseButtons, Menu_ConfigClose};
+u8*       g_MenuEquipTitles[ITEM_CATEGORY_COUNT] = {s_EquipTitleItem, s_EquipTitleWeapon, s_EquipTitleArmor,
+                                                    s_EquipTitleOption, s_EquipTitleVital};
+Callback  g_MenuConfigStepHandlers[5]            = {Menu_ConfigOpen, Menu_ConfigChooseHeader, Menu_ConfigChooseOption,
+                                                    Menu_ConfigChooseButtons, Menu_ConfigClose};
 /* D_801ECCF8 */
-Callback  g_MenuConfigOpenStepHandlers[3] = {Menu_ConfigFadeIn, Menu_ConfigShow, Menu_ConfigSlideIn};
-static u8 s_gap_801ECD04[24]              = {
+Callback  g_MenuConfigOpenStepHandlers[3]        = {Menu_ConfigFadeIn, Menu_ConfigShow, Menu_ConfigSlideIn};
+static u8 s_gap_801ECD04[24]                     = {
     0xBE, 0x00, 0x00, 0x00, 0xC7, 0x00, 0x00, 0x00, 0xBD, 0x00, 0x00, 0x00,
     0xBC, 0x00, 0x00, 0x00, 0x00, 0x01, 0x06, 0x02, 0x03, 0x04, 0x00, 0x00,
 };

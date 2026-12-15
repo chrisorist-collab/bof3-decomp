@@ -1478,7 +1478,7 @@ static u8 s_BattleInvTitleArmor[8]                 = "ARMOR";
 static u8 s_BattleInvTitleOption[8]                = "OPTION";
 static u8 s_BattleInvTitleVital[8]                 = "VITAL";
 /* D_800B6E88 */
-u8*       g_MenuInventoryTitles[5]                 = {
+u8*       g_MenuInventoryTitles[ITEM_CATEGORY_COUNT] = {
     s_BattleInvTitleItem, s_BattleInvTitleWeapon, s_BattleInvTitleArmor, s_BattleInvTitleOption, s_BattleInvTitleVital,
 };
 static char s_BattleAbilTitleHeal[8]   = "HEAL";
@@ -1505,13 +1505,13 @@ BattlePanelEquipTables s_BattlePanelEquipTables = {
     {0x01, 0x02, 0x02, 0x02, 0x03, 0x03},
     {0x00, 0x00},
 };
-static u8 s_BattleEquipTitleItem[8]   = "ITEM";
-static u8 s_BattleEquipTitleWeapon[8] = "WEAPON";
-static u8 s_BattleEquipTitleArmor[8]  = "ARMOR";
-static u8 s_BattleEquipTitleOption[8] = "OPTION";
-static u8 s_BattleEquipTitleVital[8]  = "VITAL";
+static u8 s_BattleEquipTitleItem[8]              = "ITEM";
+static u8 s_BattleEquipTitleWeapon[8]            = "WEAPON";
+static u8 s_BattleEquipTitleArmor[8]             = "ARMOR";
+static u8 s_BattleEquipTitleOption[8]            = "OPTION";
+static u8 s_BattleEquipTitleVital[8]             = "VITAL";
 /* D_800B6F28 */
-u8*       g_MenuEquipTitles[5]        = {
+u8*       g_MenuEquipTitles[ITEM_CATEGORY_COUNT] = {
     s_BattleEquipTitleItem,   s_BattleEquipTitleWeapon, s_BattleEquipTitleArmor,
     s_BattleEquipTitleOption, s_BattleEquipTitleVital,
 };

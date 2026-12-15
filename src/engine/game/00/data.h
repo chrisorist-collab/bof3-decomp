@@ -109,8 +109,8 @@ extern ScenarioHandlers*    g_ScenarioHandlers[20];
 extern AreaHooks            g_AreaHooks;
 /* D_801C890C */
 extern AreaActionCallback   g_AreaActions[11];
-extern u8*                  g_ItemCategoryIds[5];
-extern u8*                  g_ItemCategoryCounts[5];
+extern u8*                  g_ItemCategoryIds[ITEM_CATEGORY_COUNT];
+extern u8*                  g_ItemCategoryCounts[ITEM_CATEGORY_COUNT];
 extern ShopStock            g_GameShopStock[SHOP_COUNT];
 /* D_801CCE84 */
 extern UvRect               g_UISpriteRects896[62];

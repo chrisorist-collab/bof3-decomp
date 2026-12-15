@@ -383,7 +383,7 @@ extern u16                           g_BattleDragonArchiveSoloA[2];
 extern u16                           g_BattleDragonArchiveRowB[20];
 extern u16                           g_BattleDragonArchiveSoloB[2];
 extern u16                           g_BattleDragonArchiveRowsC[6][20];
-extern u8                            g_DragonFormMessageIds[28];
+extern u8                            g_DragonFormMessageIds[DRAGON_FORM_MESSAGE_COUNT];
 /* D_800B4CAC */
 extern Callback                      g_BattleGeneStepHandlers[7];
 /* D_800B4CC8 */
@@ -401,12 +401,12 @@ extern Callback                      g_BattleGeneStep6ModeHandlers[7];
 /* D_800B4D7C */
 extern u8                            g_GeneAffinityRows[GENE_ID_COUNT][GENE_AFFINITY_COUNT];
 /* D_800B4E78 */
-extern u8                            g_DragonBaseMultipliers[4][5];
+extern u8                            g_DragonBaseMultipliers[DRAGON_BASE_FORM_COUNT][DRAGON_STAT_MULTIPLIER_COUNT];
 /* D_800B4E94 */
-extern u8                            s_BattleAffinityLevelBonus[3][5];
-extern DragonFormStats               g_DragonFormStats[21];
+extern u8                            s_BattleAffinityLevelBonus[GENE_AFFINITY_GROUP_COUNT][GENE_AFFINITY_LEVEL_COUNT];
+extern DragonFormStats               g_DragonFormStats[DRAGON_FORM_STATS_COUNT];
 /* D_800B5008 */
-extern u8                            g_BattleFormAbilityIds[21][8];
+extern u8                            g_BattleFormAbilityIds[DRAGON_FORM_STATS_COUNT][DRAGON_FORM_ABILITY_SLOTS];
 /* D_800B51E8 */
 extern u16                           g_BattleEnemyPanelOrigins[4][2];
 

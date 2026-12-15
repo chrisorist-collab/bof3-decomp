@@ -76,6 +76,13 @@ typedef enum ItemCategory {
     ITEM_CATEGORY_EMPTY     = 0xFF,
 } ItemCategory;
 
+/* Counts and fixed widths for the inventory category rows. */
+enum {
+    ITEM_STANDARD_CATEGORY_COUNT = 4, /* countable categories: item, weapon, armor, accessory */
+    ITEM_CATEGORY_COUNT          = 5, /* ITEM_STANDARD_CATEGORY_COUNT + ITEM_CATEGORY_VITAL */
+    ITEM_CATEGORY_LABEL_LENGTH   = 8, /* fixed width of each g_ItemCategoryLabels entry */
+};
+
 typedef struct VitalItem {
     u8  name[ITEM_NAME_LENGTH];
     u16 description; /* Item_GetDescription, category ITEM_CATEGORY_VITAL */
@@ -625,15 +632,15 @@ typedef enum VitalItemId {
 /* The five equipment tables; counts are owned by game/records.h. Read through
  * the record types above so the offsets stay declared in one place. */
 /* D_801C8964 */
-extern Item               g_Items[];
+extern Item               g_Items[ITEM_COUNT];
 /* D_801C8FDC */
-extern volatile VitalItem g_VitalItems[];
+extern volatile VitalItem g_VitalItems[VITAL_ITEM_COUNT];
 /* D_801C90DC */
-extern Weapon             g_Weapons[];
+extern Weapon             g_Weapons[WEAPON_COUNT];
 /* D_801C98A4 */
-extern Armor              g_Armors[];
+extern Armor              g_Armors[ARMOR_COUNT];
 /* D_801C9E7C */
-extern Accessory          g_Accessories[];
+extern Accessory          g_Accessories[ACCESSORY_COUNT];
 
 /* Resolves one GAME.EMI equipment record from its category and key: the
  * category selects the item, weapon, armor, accessory or vital-item table above,

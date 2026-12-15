@@ -1,5 +1,6 @@
 /* The item counts. */
 #include "engine/slus/slus.h"
+#include "platform/item.h"
 
 /* Counts how many of one item_id the party holds. */
 /* func_8016628C */
@@ -14,6 +15,7 @@ MATCH s32 Item_Count(u8 category, s32 item, u8 mode) {
     if (mode == 0) {
         ids  = g_ItemCategoryIds[category];
         qtys = g_ItemCategoryCounts[category];
+        Psx_VitalItemCountOrContinue(category == ITEM_CATEGORY_VITAL, qtys, item_id, Item_VitalHas);
         for (i = 0; i < INV_SLOTS_PER_CATEGORY; i++) {
             if (item_id == *ids)
                 return *qtys;
@@ -70,10 +72,10 @@ MATCH u8 Item_CountHeld(u32 category) {
 
     count = 0;
     p     = g_ItemCategoryIds[category & BYTE_MASK];
-    if ((category & BYTE_MASK) < 4u) {
-        limit = 128;
+    if ((category & BYTE_MASK) < ITEM_STANDARD_CATEGORY_COUNT) {
+        limit = INV_SLOTS_PER_CATEGORY;
     } else {
-        limit = 32;
+        limit = INV_VITAL_ITEM_SLOTS;
     }
     index = 0;
     if (limit != 0) {

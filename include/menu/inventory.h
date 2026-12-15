@@ -1,6 +1,7 @@
 #ifndef MENU_INVENTORY_H
 #define MENU_INVENTORY_H
 
+#include "game/item.h"
 #include "gfx/prim.h"
 #include "types.h"
 
@@ -26,8 +27,8 @@
 /* One id row and one count row per ITEM_CATEGORY_ITEM..ITEM_CATEGORY_ACCESSORY. */
 
 /* The five list titles the inventory and equip menus draw. */
-extern u8* g_MenuInventoryTitles[5];
-extern u8* g_MenuEquipTitles[5];
+extern u8* g_MenuInventoryTitles[ITEM_CATEGORY_COUNT];
+extern u8* g_MenuEquipTitles[ITEM_CATEGORY_COUNT];
 
 /* The equip choices each item offers: the ids and how many follow. */
 /* D_800B6F70 (battle/15), D_801D8F48 (bate), D_801D9F28 (shisu), D_801E6144 (shop), D_801ED6D8 (start/08) */
