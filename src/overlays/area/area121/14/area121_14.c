@@ -8,7 +8,8 @@ MATCH void Area_SteelBeachUpdateCamera(void) {
     SYS_DISPATCH_BYTE(D_801F67B4, SELF(Actor)->vars[1]);
 }
 
-MATCH void func_801F2C80(void) {
+/* func_801F2C80 */
+MATCH void Area_SteelBeachCameraStart(void) {
     g_AreaCameraOffsetZ  = -0x424;
     SELF(Actor)->vars[1] = 1;
     g_ScriptState->cursor -= 2;
@@ -26,7 +27,8 @@ MATCH void Area_SteelBeachCameraApproach(void) {
     g_AreaCameraRefreshCount = 2;
 }
 
-MATCH void func_801F2D30(void) {
+/* func_801F2D30 */
+MATCH void Area_SteelBeachTriggerScenarioStep4(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     g_CurrentActor->script_index  = 0;
     g_CurrentActor->script_cursor = 0;
@@ -54,7 +56,8 @@ MATCH void Area_SteelBeachSpawnEffectBA(void) {
     slot->type         = 0xBA;
 }
 
-MATCH void func_801F2E1C(void) {
+/* func_801F2E1C */
+MATCH void Area_SteelBeachShowRequestMessage(void) {
     s32 i;
     u16 seed;
     s8* step;
@@ -89,6 +92,7 @@ MATCH void func_801F2E1C(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunCellTypeStep.inc.c"
 
-MATCH void func_801F2F04(void) {
+/* func_801F2F04 */
+MATCH void Area_RunCellTypeStep(void) {
     AREA_RUN_CELL_TYPE_STEP(D_801F67C4);
 }

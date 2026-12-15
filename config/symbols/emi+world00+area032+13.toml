@@ -11,9 +11,18 @@ Area_RunMode = { addr = 0x801F30A8, type = "func", source = "dispatch table inde
 Area_StartRecordFadePair = { addr = 0x801F30EC, type = "func", source = "starts the fade pair from the script record table" }
 Actor_Reveal = { addr = 0x801F3480, type = "func", source = "Keeps the actor slot at the work byte 0x0B hidden until the timer at byte 0x09 reaches zero, then shows it, clears the two actor slots at the work bytes 0x03 and 0x04 and sets the handler index at byte 0x01 to 2." }
 Actor_FreePaletteFades = { addr = 0x801F35B4, type = "func", source = "Frees the two palette fade targets of the actor slot and resets the area work." }
+Area_AnswerTriggerLeaderScript80 = { addr = 0x801F363C, type = "func", source = "Clears the message request and, when g_UIMessageChoice is 1, triggers Script_Select(0x80) on the party leader." }
 UI_MessageClear = { addr = 0x801F36A0, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 5 and g_SceneEventSelection to 0xFF." }
 Area_RunSubStep = { addr = 0x801F36E4, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_GhostFadeOutStart = { addr = 0x801F3728, type = "func", source = "Marks the actor semi-transparent with tint active, sets vars[1] to 1, and steps X by vel.x while holding slide_counter." }
+Area_GhostFadeOutStep = { addr = 0x801F378C, type = "func", source = "Steps Area_StepFadeOut(8) while sliding X by vel.x and clears vars[1] once faded out." }
 Area_RunSubStep_801F3800 = { addr = 0x801F3800, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_GhostFadeInStart = { addr = 0x801F3844, type = "func", source = "Allocates a palette fade, unhides the semi-transparent actor at tint -0x80 with vel.x = 0x2000, sets vars[1] to 1, and holds script_cursor." }
+Area_GhostFadeInStep = { addr = 0x801F3920, type = "func", source = "Ramps tint deltas +4/frame to -0x40 while advancing X, then frees the palette fade and clears semi-transparency." }
+Area_SpawnEffect50Layer120 = { addr = 0x801F3A78, type = "func", source = "Spawns a type 0x50 effect actor offset by (+0x4000 Y, +0x01000000 Z) on layer 0x78." }
+Area_SpawnEffect4FLinked = { addr = 0x801F3C18, type = "func", source = "Spawns a type 0x4F effect actor linked to the current actor index." }
+Area_SpawnEffect4E = { addr = 0x801F3D28, type = "func", source = "Spawns a type 0x4E effect actor." }
+Area_SpawnEffect50Layer60 = { addr = 0x801F3DCC, type = "func", source = "Spawns a type 0x50 effect actor offset by (+COORD_HALF Y, +0x01000000 Z) on layer 0x3C." }
 s_MarkerModeHandlers = { addr = 0x801F3F6C, type = "Callback", size = 0x20, source = "The 8 mode callbacks indexed by the actor mode." }
 g_AreaModeHandlers = { addr = 0x801F3F80, type = "Callback", size = 0xC, alias = true, source = "The last 3 entries of s_MarkerModeHandlers, beginning at index 5." }
 g_AreaLoad = { addr = 0x801F48BC, type = "AreaLoad", size = 0x44, source = "Area program header." }

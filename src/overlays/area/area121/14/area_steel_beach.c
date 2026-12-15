@@ -62,7 +62,8 @@ MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, u8 dir) {
 
 /* func_801F5268 */
 
-MATCH void func_801F5324(void) {
+/* func_801F5324 */
+MATCH void Area_SteelBeachStepLeaderMove(void) {
     u8     count;
     Actor* work;
 
@@ -116,7 +117,8 @@ MATCH static void Area_UpdateMode_801F5918(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_TorchTurnUpdate.inc.c"
 
-MATCH void func_801F6068(void) {
+/* func_801F6068 */
+MATCH void Area_WaitAndDrawRisingQuad(void) {
     u8 count;
 
     count = SELF(Actor)->counter;
@@ -139,7 +141,8 @@ MATCH void Area_DrawRisingGroundQuad(void) {
     AREA_DRAW_RISING_GROUND_QUAD();
 }
 
-MATCH void func_801F6390(void) {
+/* func_801F6390 */
+MATCH void Area_SteelBeachDrawSkyGradient(void) {
     s32      tpage;
     POLY_G4* poly;
 

@@ -70,11 +70,25 @@ void Area_ActorStartFlying(void);
 void Area_StepStreamSetDrawMode(void);
 void Area_SteelBeachWalkLeaderByPad(s32 input);
 void UI_MessageClearOnCancel(void);
-void func_801F2C80(void);
-void func_801F2D30(void);
-void func_801F3104(void);
-void func_801F4624(void);
-void func_801F5324(void);
-void func_801F6068(void);
+/* func_801F2C80 */
+void Area_SteelBeachCameraStart(void);
+/* func_801F2D30 */
+void Area_SteelBeachTriggerScenarioStep4(void);
+/* func_801F2E1C */
+void Area_SteelBeachShowRequestMessage(void);
+/* func_801F2F04 */
+void Area_RunCellTypeStep(void);
+/* func_801F3104 */
+void Area_SelectWorldMapKeyScript(void);
+/* func_801F4624 */
+void Area_StartCellActor(void);
+/* func_801F477C */
+void Area_UpdateCloudPair(void);
+/* func_801F5324 */
+void Area_SteelBeachStepLeaderMove(void);
+/* func_801F6068 */
+void Area_WaitAndDrawRisingQuad(void);
+/* func_801F6390 */
+void Area_SteelBeachDrawSkyGradient(void);
 
 #endif

@@ -20,7 +20,8 @@ MATCH static void Area_UpdateMode_801F45E0(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_StartCellActor.inc.c"
 
-MATCH void func_801F4624(void) {
+/* func_801F4624 */
+MATCH void Area_StartCellActor(void) {
     AREA_START_CELL_ACTOR(D_801F64E8, D_801F64E9);
 }
 
@@ -29,6 +30,7 @@ MATCH void func_801F4624(void) {
 
 #include "overlays/area/shared/Area_WorldMapUpdateCloudPair.inc.c"
 
-MATCH void func_801F477C(void) {
+/* func_801F477C */
+MATCH void Area_UpdateCloudPair(void) {
     AREA_WORLDMAP_UPDATE_CLOUD_PAIR();
 }

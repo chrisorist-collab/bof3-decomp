@@ -2,9 +2,14 @@
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
 UI_MessageClearOnCancel = { addr = 0x801F2C08, type = "func", source = "Sets g_SceneEventStep to 2 when the menu selection is idle, and clears the message request." }
 Area_SteelBeachUpdateCamera = { addr = 0x801F2C3C, type = "func", source = "area121 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_SteelBeachCameraStart = { addr = 0x801F2C80, type = "func", source = "Sets g_AreaCameraOffsetZ to -0x424, advances actor vars[1] to 1, and holds the script cursor." }
 Area_SteelBeachCameraApproach = { addr = 0x801F2CBC, type = "func", source = "area121 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_SteelBeachTriggerScenarioStep4 = { addr = 0x801F2D30, type = "func", source = "Clears interaction pending, resets script state and vars, plays area SE 0x17, and sets scenario step 4." }
 Area_SteelBeachSpawnEffectBA = { addr = 0x801F2DC0, type = "func", source = "area121 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_SteelBeachShowRequestMessage = { addr = 0x801F2E1C, type = "func", source = "Matches g_GameArea.request_area_id against the 4-entry area table D_801F67BC and displays message i+1." }
+Area_RunCellTypeStep = { addr = 0x801F2F04, type = "func", source = "AREA_RUN_CELL_TYPE_STEP wrapper dispatching through D_801F67C4." }
 Area_SceneInitActor = { addr = 0x801F3078, type = "func", source = "Sets active_flags to 0x80, looks up scene record 0x158, sets byte 0x29 to 5, clears byte 0x2A and the tint bytes and sets header.mode (byte 0x01) to 1." }
+Area_SelectWorldMapKeyScript = { addr = 0x801F3104, type = "func", source = "WORLD_MAP_SELECT_KEY_SCRIPT wrapper scanning D_801F64D8." }
 Area_WidenActor = { addr = 0x801F323C, type = "func", source = "Centres the actor and moves its scale at +0x40 up by 0x2000 each frame while counting byte 0x09 down; at 0 clears byte 0x48 and sets header.mode (byte 0x01) to 3." }
 Area_RequestRestartOnEntryChange = { addr = 0x801F32B8, type = "func", source = "Outside game entry state 1, when the step byte 0x0B no longer matches option_flags, an area change is requested, or a step-1 actor no longer matches g_GameEntryAreaId, arms the restart: byte 0x48 to 2, timer to 8, header.mode to 4." }
 Area_NarrowActorOrClear = { addr = 0x801F3378, type = "func", source = "Centres the actor and moves its scale at +0x40 down by 0x2000 each frame while counting byte 0x09 down; at 0 frees the actor when g_GameRequest is GAME_REQUEST_AREA_CHANGE, else clears byte 0x48 and sets header.mode (byte 0x01) to 1." }
@@ -31,13 +36,16 @@ Area_ActorSpawnFlock = { addr = 0x801F41D0, type = "func", source = "Every 1024 
 Area_ActorStartFlying = { addr = 0x801F430C, type = "func", source = "Gives each flock member a velocity from its facing and backs it off along it so the flock enters from out of view, members 1 and 2 two cells to either side; selects the script for that facing. Step after Area_ActorSpawnFlock; Area_ActorFly follows." }
 Area_ActorFly = { addr = 0x801F453C, type = "func", source = "Flies the flock member by its velocity each frame and runs the area projection; frees it once header.flags bit 0x80 is set after it was seen clear (it has left the screen)." }
 Area_UpdateMode_801F45E0 = { addr = 0x801F45E0, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_StartCellActor = { addr = 0x801F4624, type = "func", source = "AREA_START_CELL_ACTOR wrapper reading D_801F64E8 and D_801F64E9." }
 Area_StepStreamSetDrawMode = { addr = 0x801F4754, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
+Area_UpdateCloudPair = { addr = 0x801F477C, type = "func", source = "AREA_WORLDMAP_UPDATE_CLOUD_PAIR wrapper." }
 Area_UpdateStepGauge = { addr = 0x801F4B00, type = "func", source = "runs a step table row then Area_UpdateRunGauge" }
 Area_SteelBeachWalkLeaderByPad = { addr = 0x801F4B4C, type = "func", source = "area121 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_ActorFacingToward = { addr = 0x801F4F78, type = "func", source = "Returns the eight-way facing code (a g_FacingStepOffsets row) that points from the actor row to the given position: the signs of dx and dy against the row's x and y select 0 to 7, and equal positions give 1 (func_801F4A34 in area104/14, func_801F4F78 in area121/14)." }
 Area_TurnToFreeFacing = { addr = 0x801F5028, type = "func", source = "turns the actor toward the target and retries until the cell ahead is free" }
 Area_InteractStep = { addr = 0x801F50F4, type = "func", source = "runs the interact step with the free-facing helper" }
 Area_TryFreeFacingStep = { addr = 0x801F5268, type = "func", source = "runs the probe step with the free-facing helper" }
+Area_SteelBeachStepLeaderMove = { addr = 0x801F5324, type = "func", source = "Steps the move timer with Actor_MovementUpdate and calls Area_SteelBeachWalkLeaderStep when it reaches zero." }
 Area_SteelBeachWalkLeaderStep = { addr = 0x801F5380, type = "func", source = "area121 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_GameRequestMenuOnInput = { addr = 0x801F5578, type = "func", source = "When the FIELD_INPUT_MENU button is pressed and GAME_FLAG_MENU_LOCK is clear: plays SE EMI_SE_ID(1, 5), sets g_GameRequest to GAME_REQUEST_MENU, clears the actor step and returns 1; otherwise returns 0." }
 Area_TestViewInput_801F55EC = { addr = 0x801F55EC, type = "func", source = "WORLD_INPUT_VIEW press starts game state 4" }
@@ -54,7 +62,9 @@ Area_SpawnSpinEffect = { addr = 0x801F5CD0, type = "func", source = "Starts the 
 Area_EndTurn = { addr = 0x801F5E2C, type = "func", source = "Stores direction into the last-heading byte D_80145E98 unless a turn to it or to its opposite is refused, then runs the image's step." }
 Area_StartTurn = { addr = 0x801F5ECC, type = "func", source = "Begins one turning step: when direction is within two steps of the stored direction D_80145E98, moves direction one step toward it, sets the turn velocity at +0x14 to -0x40 or +0x40, the 8-frame timer at +0x09 and state_01 to 2, stores the new direction in D_80145E98, runs Area_UpdateTurn once and returns 1, else returns 0; Area_EndTurn calls it for the direction and for its opposite (direction ^ 4)." }
 Area_UpdateTurn = { addr = 0x801F5FF8, type = "func", source = "Runs one frame of a turning step: adds the velocity at +0x14 to the angle at +0x6C (masked to 0xFFF), counts the timer at +0x09 down and, at zero, sets state_01 to 1 and calls Area_EndTurn, else calls the image's per-frame sync; Area_StartTurn calls it." }
+Area_WaitAndDrawRisingQuad = { addr = 0x801F6068, type = "func", source = "Counts down actor counter, aligns position to party leader + 128 Z, calls Area_DrawRisingGroundQuad, and advances mode." }
 Area_DrawRisingGroundQuad = { addr = 0x801F60F4, type = "func", source = "rising ground quad" }
+Area_SteelBeachDrawSkyGradient = { addr = 0x801F6390, type = "func", source = "Draws a backdrop POLY_G4 blue-to-white sky gradient sized by D_801F68B8[g_AreaSceneMode] when g_AreaSceneMode is 1 or 2." }
 g_AreaModeHandlers = { addr = 0x801F67D8, type = "Callback", size = 0x8, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
 g_AreaStepHandlers = { addr = 0x801F67E0, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
 g_AreaSubStepHandlers = { addr = 0x801F67F0, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }

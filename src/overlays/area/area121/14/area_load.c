@@ -72,7 +72,8 @@ AreaDefRow D_801F6750[2] = {
     {{36, 0, 0, 0}, (PanelPiece*)(AREA_PANEL_BASE + 0x708)},
 };
 
-Callback g_AreaAreaScripts[3] = {Area_SteelBeachUpdateCamera, func_801F2D30, Area_SteelBeachSpawnEffectBA};
+Callback g_AreaAreaScripts[3] = {Area_SteelBeachUpdateCamera, Area_SteelBeachTriggerScenarioStep4,
+                                 Area_SteelBeachSpawnEffectBA};
 
 Callback g_AreaSteps[1] = {UI_MessageClearOnCancel};
 
@@ -97,12 +98,12 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-Callback D_801F67B4[2] = {func_801F2C80, Area_SteelBeachCameraApproach};
+Callback D_801F67B4[2] = {Area_SteelBeachCameraStart, Area_SteelBeachCameraApproach};
 
 u16 D_801F67BC[4] = {94, 130, 128, 104};
 
-Callback D_801F67C4[5] = {Area_SceneInitActor, func_801F3104, Area_WidenActor, Area_RequestRestartOnEntryChange,
-                          Area_NarrowActorOrClear};
+Callback D_801F67C4[5] = {Area_SceneInitActor, Area_SelectWorldMapKeyScript, Area_WidenActor,
+                          Area_RequestRestartOnEntryChange, Area_NarrowActorOrClear};
 
 /* D_801F67D8 */
 Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_UpdateHUD};
@@ -132,12 +133,12 @@ Callback D_801F6870[3] = {Area_ActorSpawnFlock, Area_ActorStartFlying, Area_Acto
 
 u8 D_801F687C[24] = {0, 0, 0, 224, 0, 224, 0, 0, 0, 0, 0, 32, 0, 32, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1};
 
-Callback D_801F6894[2] = {func_801F4624, Area_StepStreamSetDrawMode};
+Callback D_801F6894[2] = {Area_StartCellActor, Area_StepStreamSetDrawMode};
 
 /* D_801F689C */
-Callback g_AreaStepGaugeStepHandlers[2] = {(Callback)Area_SteelBeachWalkLeaderByPad, func_801F5324};
+Callback g_AreaStepGaugeStepHandlers[2] = {(Callback)Area_SteelBeachWalkLeaderByPad, Area_SteelBeachStepLeaderMove};
 
-Callback D_801F68A4[5] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, func_801F6068,
+Callback D_801F68A4[5] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, Area_WaitAndDrawRisingQuad,
                           Area_DrawRisingGroundQuad};
 
 u8 D_801F68B8[3] = {0, 120, 200};

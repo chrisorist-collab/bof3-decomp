@@ -1,18 +1,27 @@
 #include "area032_13.h"
 
-static void func_801F3728(void);
-static void func_801F378C(void);
-static void func_801F3844(void);
-static void func_801F3920(void);
+/* func_801F3728 */
+static void Area_GhostFadeOutStart(void);
+/* func_801F378C */
+static void Area_GhostFadeOutStep(void);
+/* func_801F3844 */
+static void Area_GhostFadeInStart(void);
+/* func_801F3920 */
+static void Area_GhostFadeInStep(void);
 
-static void func_801F363C(void);
+/* func_801F363C */
+static void Area_AnswerTriggerLeaderScript80(void);
 static void UI_MessageClear(void);
 static void Area_RunSubStep(void);
 static void Area_RunSubStep_801F3800(void);
-void        func_801F3A78(void);
-static void func_801F3C18(void);
-void        func_801F3D28(void);
-static void func_801F3DCC(void);
+/* func_801F3A78 */
+void        Area_SpawnEffect50Layer120(void);
+/* func_801F3C18 */
+static void Area_SpawnEffect4FLinked(void);
+/* func_801F3D28 */
+void        Area_SpawnEffect4E(void);
+/* func_801F3DCC */
+static void Area_SpawnEffect50Layer60(void);
 
 static const Callback g_AreaSubStepHandlers[2];
 static const Callback D_801F4908[2];
@@ -20,7 +29,8 @@ static const Callback D_801F4908[2];
 /* Shared code, placed here for link order. */
 #include "shared/Actor_FreePaletteFades.inc.c"
 
-MATCH static void func_801F363C(void) {
+/* func_801F363C */
+MATCH static void Area_AnswerTriggerLeaderScript80(void) {
     u8* previous;
 
     MESSAGE_REQUEST_CLEAR();
@@ -38,7 +48,8 @@ MATCH static void func_801F363C(void) {
 /* func_801F36E4 */
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
-MATCH static void func_801F3728(void) {
+/* func_801F3728 */
+MATCH static void Area_GhostFadeOutStart(void) {
     u16* counter;
     s32  value;
     u8   flag;
@@ -58,7 +69,8 @@ MATCH static void func_801F3728(void) {
     *counter -= 2;
 }
 
-MATCH static void func_801F378C(void) {
+/* func_801F378C */
+MATCH static void Area_GhostFadeOutStep(void) {
     Actor* slot;
     u16    counter;
 
@@ -77,7 +89,8 @@ MATCH static void Area_RunSubStep_801F3800(void) {
     SYS_DISPATCH_BYTE(D_801F4908, SELF(Actor)->vars[1]);
 }
 
-MATCH static void func_801F3844(void) {
+/* func_801F3844 */
+MATCH static void Area_GhostFadeInStart(void) {
     /* FAKE: v1 pin keeps slot pointer live; unpinned spills to a1. */
     FAKE_REG(Actor*, work, "v1");
     Actor* slot;
@@ -104,7 +117,8 @@ MATCH static void func_801F3844(void) {
     base->script_cursor -= 2;
 }
 
-MATCH static void func_801F3920(void) {
+/* func_801F3920 */
+MATCH static void Area_GhostFadeInStep(void) {
     Actor* work;
     Actor* slot;
 
@@ -136,7 +150,8 @@ MATCH static void func_801F3920(void) {
 
 /* Original passes no mode argument; declared arg-less to match. */
 
-MATCH void func_801F3A78(void) {
+/* func_801F3A78 */
+MATCH void Area_SpawnEffect50Layer120(void) {
     u8 index;
 
     index                    = Actor_FindFreeSpawned();
@@ -153,7 +168,8 @@ MATCH void func_801F3A78(void) {
     g_SpawnedActors[SELF(Actor)->param.value].layer        = 0x78;
 }
 
-MATCH static void func_801F3C18(void) {
+/* func_801F3C18 */
+MATCH static void Area_SpawnEffect4FLinked(void) {
     u8 slot;
 
     slot                     = Actor_FindFreeSpawned();
@@ -165,7 +181,8 @@ MATCH static void func_801F3C18(void) {
     }
 }
 
-MATCH void func_801F3D28(void) {
+/* func_801F3D28 */
+MATCH void Area_SpawnEffect4E(void) {
     u8 slot;
 
     slot                     = Actor_FindFreeSpawned();
@@ -178,7 +195,8 @@ MATCH void func_801F3D28(void) {
 
 /* Original passes no mode argument; declared arg-less to match. */
 
-MATCH static void func_801F3DCC(void) {
+/* func_801F3DCC */
+MATCH static void Area_SpawnEffect50Layer60(void) {
     u8 index;
 
     index                    = Actor_FindFreeSpawned();
@@ -197,8 +215,8 @@ MATCH static void func_801F3DCC(void) {
 
 /* The area actor's mode handlers; the records of the area032_13 script block point at it. */
 static const Callback s_AreaActorModeHandlers[8] = {
-    func_801F363C, UI_MessageClear, Area_RunSubStep, Area_RunSubStep_801F3800,
-    func_801F3A78, func_801F3C18,   func_801F3D28,   func_801F3DCC,
+    Area_AnswerTriggerLeaderScript80, UI_MessageClear,          Area_RunSubStep,    Area_RunSubStep_801F3800,
+    Area_SpawnEffect50Layer120,       Area_SpawnEffect4FLinked, Area_SpawnEffect4E, Area_SpawnEffect50Layer60,
 };
 /* D_801F48BC */
 const AreaLoad g_AreaLoad = {
@@ -227,10 +245,10 @@ const AreaLoad g_AreaLoad = {
 /* Handlers selected by work byte +0x04. */
 /* D_801F4900 */
 static const Callback g_AreaSubStepHandlers[2] = {
-    func_801F3728,
-    func_801F378C,
+    Area_GhostFadeOutStart,
+    Area_GhostFadeOutStep,
 };
 static const Callback D_801F4908[2] = {
-    func_801F3844,
-    func_801F3920,
+    Area_GhostFadeInStart,
+    Area_GhostFadeInStep,
 };
