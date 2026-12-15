@@ -1,7 +1,8 @@
 /* area050: one source file; the bytes show no boundary inside this image. */
 #include "area050_13.h"
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_AnswerMasterBattleStreak(void) {
     u16 request;
 
     if (MENU_SELECTION_ARMED()) {
@@ -299,7 +300,7 @@ u8 g_AreaSetupChain7[24] = {241, 2, 26, 208, 0,   0, 52, 253, 241, 2,   61,  208
 u8* g_AreaSetupLists[8] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2, g_AreaSetupChain3,
                            g_AreaSetupChain4, g_AreaSetupChain5, g_AreaSetupChain6, g_AreaSetupChain7};
 
-Callback g_AreaSteps[5] = {func_801F2C04, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
+Callback g_AreaSteps[5] = {Area_AnswerMasterBattleStreak, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
                            Area_AnswerComeBackAnytime, Area_AnswerComeBackAnytime_801F2D04};
 
 PanelPiece g_AreaDefTarget0[11] = {

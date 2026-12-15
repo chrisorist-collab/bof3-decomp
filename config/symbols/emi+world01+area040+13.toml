@@ -16,5 +16,6 @@ Area_PuzzleRun = { addr = 0x801F3254, type = "func", source = "event tail that r
 Area_PuzzleArriveHook = { addr = 0x801F3400, type = "func", source = "arrival hook that arms the puzzle event when the leader reaches a grid cell" }
 Area_IsPuzzleSolved = { addr = 0x801F3570, type = "func", source = "compares the 16 grid tiles against the solution pattern" }
 Area_PuzzleClearGrid = { addr = 0x801F369C, type = "func", source = "clears the 4 by 4 grid cells" }
+Area_PuzzleMarkPrevCell = { addr = 0x801F372C, type = "func", source = "Marks the previous puzzle grid cell behind the leader with code 0x50." }
 Area_DrawMarkedCellQuads = { addr = 0x801F37D4, type = "func", source = "Draws a flat quad, grey pulsing with the frame, at each 4x4 cell with code 0x50 and a cell id." }
 Area_PuzzleInitCells = { addr = 0x801F3A00, type = "func", source = "resets the lever nibble and fills the gate cells on entry" }

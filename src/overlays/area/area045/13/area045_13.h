@@ -68,7 +68,8 @@ void Area_HoldHUDBanner(void);
 void Area_LowerHUDBanner(void);
 void Area_ActorSpawnFlock(void);
 void Area_ActorStartFlying(void);
-void func_801F4610(void);
+/* func_801F4610 */
+void Area_StartCellActor(void);
 void Area_StepStreamSetDrawMode(void);
 
 #endif

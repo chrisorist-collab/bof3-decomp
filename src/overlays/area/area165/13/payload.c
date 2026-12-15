@@ -1,12 +1,12 @@
 #include "area/map.h"
 #include "area165_13.h"
 
-Callback D_801F3594[5] = {func_801F2C48, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
+Callback D_801F3594[5] = {Area_SampleDoorStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
                           Area_ActorAdvanceWhenPartyAway, Area_SlideScreenDown};
 
 u8 D_801F35A8[8] = {30, 2, 38, 2, 1, 255, 0, 0};
 
-Callback D_801F35B0[4] = {func_801F345C, Area_ActorAdvanceTimer, func_801F3518, Area_Update};
+Callback D_801F35B0[4] = {Area_SampleGateStart, Area_ActorAdvanceTimer, Area_SampleGateClose, Area_Update};
 
 u8 D_801F35C0[4] = {30, 2, 38, 2};
 

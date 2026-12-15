@@ -9,7 +9,8 @@ MATCH static void Area_UpdateStep_801F3418(void) {
     SYS_DISPATCH_BYTE(D_801F35B0, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F345C(void) {
+/* func_801F345C */
+MATCH void Area_SampleGateStart(void) {
     Actor* work;
     Actor* check;
     s32    index;
@@ -34,7 +35,8 @@ MATCH void func_801F345C(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_ActorAdvanceTimer.inc.c"
 
-MATCH void func_801F3518(void) {
+/* func_801F3518 */
+MATCH void Area_SampleGateClose(void) {
     u16 screen_y;
 
     screen_y              = SELF(Actor)->screen_y - 0x10;

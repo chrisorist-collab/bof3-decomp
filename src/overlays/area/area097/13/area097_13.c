@@ -3,7 +3,8 @@
 
 /* area097's code in link order: one translation unit for the whole .text run. */
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_RunZubloGateEvent(void) {
     u8* result;
     s8* state = &g_SaveData.scene_event.step;
 
@@ -24,7 +25,8 @@ MATCH void func_801F2C04(void) {
     }
 }
 
-MATCH s32 func_801F2C98(s32 x, s32 y) {
+/* func_801F2C98 */
+MATCH s32 Area_ZubloCheckGuildLetter(s32 x, s32 y) {
     u8 facing = g_Game.members[0].facing;
 
     if (y <= TO_COORD(58) && (FIX_INT(x) - 48) < 3U) {

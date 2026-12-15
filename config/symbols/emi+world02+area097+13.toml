@@ -1,3 +1,5 @@
 ["emi/world02/area097/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_RunZubloGateEvent = { addr = 0x801F2C04, type = "func", source = "Mount Zublo entrance gate event 0xD waiting on g_ScriptVars[3] == 2 before releasing control." }
+Area_ZubloCheckGuildLetter = { addr = 0x801F2C98, type = "func", source = "Starts gate event 0xD when crossing the Mount Zublo entrance without VITAL_ITEM_GUILD_LETTER." }
 Area_TestGuildLetter = { addr = 0x801F2D28, type = "func", source = "sets the flag when VITAL_ITEM_GUILD_LETTER is held" }

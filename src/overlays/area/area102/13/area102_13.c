@@ -108,7 +108,8 @@ loop:
     }
 }
 
-MATCH s32 func_801F3194(void) {
+/* func_801F3194 */
+MATCH s32 Area_IsPillarOnScreen(void) {
     s32 vx;
     s32 vy;
     s16 vz;
@@ -131,7 +132,8 @@ MATCH static void Area_UpdateStep_801F3264(void) {
     SYS_DISPATCH_BYTE(D_801F3948, SELF(Actor)->header.step);
 }
 
-MATCH static void func_801F32A8(void) {
+/* func_801F32A8 */
+MATCH static void Area_LeaningPillarStart(void) {
     Actor* gate;
     Actor* level;
     Actor* from;
@@ -292,8 +294,8 @@ Callback g_AreaStepHandlers[5] = {Area_PillarStart, Area_TickTaskTimer, Area_Pil
 
 u8 D_801F3944[4] = {0x55, 0x2D, 0x3C, 0x1E};
 
-Callback D_801F3948[5] = {func_801F32A8, Area_TickTaskTimer_801F3388, Area_DrawTimedStep, Area_LeaningPillarHurt,
-                          Area_LeaningPillarSink};
+Callback D_801F3948[5] = {Area_LeaningPillarStart, Area_TickTaskTimer_801F3388, Area_DrawTimedStep,
+                          Area_LeaningPillarHurt, Area_LeaningPillarSink};
 
 u8  D_801F395C[76]  = {0x73, 0x4B, 0x5A, 0x3C, 0x3D, 0x5F, 0x66, 0x00, 0x80, 0x06, 0x00, 0x27, 0x00, 0x02, 0x01, 0x00,
                        0x06, 0x28, 0x66, 0x00, 0x80, 0x3D, 0x00, 0x60, 0x00, 0x02, 0x05, 0x00, 0x43, 0x2E, 0x66, 0x00,

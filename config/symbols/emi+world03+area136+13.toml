@@ -11,9 +11,11 @@ Area_SpawnMember1Effect2 = { addr = 0x801F2E50, type = "func", source = "spawns 
 Area_SpawnMember2Effect2 = { addr = 0x801F2ED0, type = "func", source = "spawns effect 2 at party member 2" }
 Area_SpawnMember1Effect1 = { addr = 0x801F2F50, type = "func", source = "spawns effect 1 at party member 1" }
 Area_BoostCounterSetCellCode10 = { addr = 0x801F2FD0, type = "func", source = "area136 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_BoostCounterCheckRange = { addr = 0x801F3018, type = "func", source = "Sets g_ScriptVars[0] to 0xA when D_801FD288 is in [0x62, 0x66], else 0x1E." }
 Area_SpawnMember1Effect3 = { addr = 0x801F3048, type = "func", source = "spawns effect 3 at party member 1" }
 Area_SpawnLeaderEffect1 = { addr = 0x801F30C8, type = "func", source = "spawns effect 1 at the leader" }
 Area_SubCameraOffsetY2 = { addr = 0x801F3148, type = "func", source = "Subtracts 2 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_AddCameraOffsetY2 = { addr = 0x801F3170, type = "func", source = "Adds 2 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_BoostCounterEvent = { addr = 0x801F3198, type = "func", source = "event tail with the boost counter steps" }
+Area_BoostCounterUpdateCellScript = { addr = 0x801F33BC, type = "func", source = "Selects party leader script 2 or 4 on Black Ship Boost Counter cell transitions between 1 and 4." }
 g_AreaAnswerScriptMessages = { addr = 0x801F43F8, type = "u16", size = 0x4, source = "2 message IDs indexed by the choice before the next answer pair." }

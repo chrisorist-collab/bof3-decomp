@@ -176,7 +176,7 @@ FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] = {
     {0x01, 0x01},
 };
 
-Callback D_801F5408[2] = {func_801F4610, Area_StepStreamSetDrawMode};
+Callback D_801F5408[2] = {Area_StartCellActor, Area_StepStreamSetDrawMode};
 
 /* D_801F5410 */
 WorldCloudTexture g_WorldMapCloudTexture = {

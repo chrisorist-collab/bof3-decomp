@@ -2,6 +2,8 @@
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_EnterRelayPointPortal = { addr = 0x801F2C04, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ActorRunAreaStep = { addr = 0x801F2C34, type = "func", source = "Clears the work byte 0x48 and frees the palette fade target of the current g_Self." }
+Area_ContainerYardResetDrawLayer = { addr = 0x801F2C68, type = "func", source = "Clears field status flag bit 0 and restores the actor draw layer to g_AreaDrawMode." }
+Area_ContainerYardCheckTrigger = { addr = 0x801F2C9C, type = "func", source = "Triggers Scene_SetupParty(0) when entering the Container Yard trigger box with flag 51 set." }
 Area_ContainerYardStartEvent2CSelection4 = { addr = 0x801F2D50, type = "func", source = "area146 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_RunMode = { addr = 0x801F2D90, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ActorSnapToGround = { addr = 0x801F2DD4, type = "func", source = "Stores the ground height Area_HeightSample returns at the actor position, shifted left 16, at byte 0x3C and adds 1 to header.mode (byte 0x01)." }

@@ -30,6 +30,7 @@ Area_ActorSpawnFlock = { addr = 0x801F41BC, type = "func", source = "Every 1024 
 Area_ActorStartFlying = { addr = 0x801F42F8, type = "func", source = "Gives each flock member a velocity from its facing and backs it off along it so the flock enters from out of view, members 1 and 2 two cells to either side; selects the script for that facing. Step after Area_ActorSpawnFlock; Area_ActorFly follows." }
 Area_ActorFly = { addr = 0x801F4528, type = "func", source = "Flies the flock member by its velocity each frame and runs the area projection; frees it once header.flags bit 0x80 is set after it was seen clear (it has left the screen)." }
 Area_UpdateMode2 = { addr = 0x801F45CC, type = "func", source = "body runs the table the task mode or step selects" }
+Area_StartCellActor = { addr = 0x801F4610, type = "func", source = "Starts a Wyndia world map point actor from D_801F4DA4." }
 Area_StepStreamSetDrawMode = { addr = 0x801F4740, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_WorldMapUpdateClouds = { addr = 0x801F4768, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
 g_AreaLoad = { addr = 0x801F5178, type = "AreaLoad", size = 0x44, source = "Area program header." }

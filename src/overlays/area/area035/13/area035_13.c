@@ -27,7 +27,8 @@ MATCH static void Area_StartChoice3(void) {
     Area_BeginChoiceScript(3);
 }
 
-MATCH static void func_801F2D54(void) {
+/* func_801F2D54 */
+MATCH static void Area_ClearInteractionAndActor(void) {
     ((Actor*)g_CurrentActor)->interaction_flags = (((Actor*)g_CurrentActor)->interaction_flags & 0xFE);
     *SELF(s8)                                   = 0;
 }
@@ -75,7 +76,8 @@ u8 g_AreaCameraScript0[12] = {232, 2, 161, 3, 13, 63, 0, 55, 0, 131, 239, 0};
 
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
-Callback g_AreaAreaScripts[4] = {Area_StartChoice1, Area_StartChoice2, Area_StartChoice3, func_801F2D54};
+Callback g_AreaAreaScripts[4] = {Area_StartChoice1, Area_StartChoice2, Area_StartChoice3,
+                                 Area_ClearInteractionAndActor};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

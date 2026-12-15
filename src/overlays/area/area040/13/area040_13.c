@@ -4,7 +4,7 @@
 static s32  Area_GateUpdateCells(void);
 static void Area_DrawMarkedCellQuads(void);
 static void Area_PuzzleClearGrid(void);
-static void func_801F372C(s32 pos0, s32 pos1);
+static void Area_PuzzleMarkPrevCell(s32 pos0, s32 pos1);
 static s32  Area_IsPuzzleSolved(void);
 
 /* func_801F2C04 */
@@ -294,7 +294,7 @@ MATCH s32 Area_PuzzleArriveHook(s32 x, s32 y) {
         } else {
             Area_CellClearPalette(cell_x, cell_y);
         }
-        func_801F372C(x, y);
+        Area_PuzzleMarkPrevCell(x, y);
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
         return 0;
     }
@@ -345,7 +345,8 @@ MATCH static void Area_PuzzleClearGrid(void) {
     }
 }
 
-MATCH static void func_801F372C(s32 pos0, s32 pos1) {
+/* func_801F372C */
+MATCH static void Area_PuzzleMarkPrevCell(s32 pos0, s32 pos1) {
     s16 cell0;
     s16 cell1;
     s32 off;

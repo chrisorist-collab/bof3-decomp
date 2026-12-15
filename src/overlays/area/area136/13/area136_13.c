@@ -120,7 +120,8 @@ MATCH void Area_BoostCounterSetCellCode10(void) {
     Area_CellSetCode(9, 91, 0x10);
 }
 
-MATCH void func_801F3018(void) {
+/* func_801F3018 */
+MATCH void Area_BoostCounterCheckRange(void) {
     u8 value;
 
     value = D_801FD288 - 0x62;
@@ -247,7 +248,8 @@ MATCH void Area_BoostCounterEvent(void) {
     }
 }
 
-MATCH void func_801F33BC(void) {
+/* func_801F33BC */
+MATCH void Area_BoostCounterUpdateCellScript(void) {
     if (g_GameLastCellType == 1 && g_GameCellType == 4) {
         g_PartyActors[0].script_index = 2;
     }

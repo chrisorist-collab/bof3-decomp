@@ -22,11 +22,15 @@ extern u8       D_801F35C0[];
 extern u8       D_801F35C1[];
 
 /* The overlay's frame handler. */
+/* func_801F2C48 */
+void Area_SampleDoorStart(void);
 void Area_ActorAdvanceWhenPartyNear(void);
 void Area_SlideScreenX(void);
 void Area_ActorAdvanceWhenPartyAway(void);
 void Area_SlideScreenDown(void);
-void func_801F345C(void);
+/* func_801F345C */
+void Area_SampleGateStart(void);
 void Area_ActorAdvanceTimer(void);
-void func_801F3518(void);
+/* func_801F3518 */
+void Area_SampleGateClose(void);
 #endif

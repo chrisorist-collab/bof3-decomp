@@ -36,7 +36,9 @@ void Area_SpawnMember1Effect2(void);
 void Area_SpawnMember1Effect3(void);
 void Area_SpawnMember2Effect2(void);
 void Area_SubCameraOffsetY2(void);
-void func_801F3018(void);
-void func_801F33BC(void);
+/* func_801F3018 */
+void Area_BoostCounterCheckRange(void);
+/* func_801F33BC */
+void Area_BoostCounterUpdateCellScript(void);
 
 #endif

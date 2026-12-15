@@ -7,7 +7,9 @@ Area_PillarRise = { addr = 0x801F2D84, type = "func", source = "draws the rising
 Area_PillarHold = { addr = 0x801F2E28, type = "func", source = "draws the full pillar and clears the cell code after 30 frames" }
 Area_PillarSink = { addr = 0x801F2EC0, type = "func", source = "draws the sinking pillar and restarts when it is low" }
 Area_PillarDraw = { addr = 0x801F2F44, type = "func", source = "draws eight rising squares from the cell by step count" }
+Area_IsPillarOnScreen = { addr = 0x801F3194, type = "func", source = "Projects the pillar actor position and returns 1 if within the screen margin." }
 Area_UpdateStep_801F3264 = { addr = 0x801F3264, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_LeaningPillarStart = { addr = 0x801F32A8, type = "func", source = "Initializes the leaning pillar timer from cell parity, ground height, and slope direction." }
 Area_TickTaskTimer_801F3388 = { addr = 0x801F3388, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_DrawTimedStep = { addr = 0x801F3408, type = "func", source = "AREA_TIMED_DRAW_STEP macro" }
 Area_LeaningPillarHurt = { addr = 0x801F3490, type = "func", source = "hurts the party members in the two cells ahead" }

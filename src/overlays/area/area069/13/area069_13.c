@@ -6,14 +6,16 @@ MATCH static void Area_UpdateGlideStep(void) {
     SYS_DISPATCH_BYTE(D_801F3DF0, SELF(Actor)->vars[1]);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_GlideStart(void) {
     AREA_SLIDE_BACK_STEP();
 }
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_SlideActorStep.inc.c"
 
-MATCH void func_801F2C88(void) {
+/* func_801F2C88 */
+MATCH void Area_GlideStep(void) {
     AREA_SLIDE_ACTOR_STEP(D_801F3DF8);
 }
 
@@ -449,6 +451,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-Callback D_801F3DF0[2] = {func_801F2C48, func_801F2C88};
+Callback D_801F3DF0[2] = {Area_GlideStart, Area_GlideStep};
 
 s8 D_801F3DF8[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

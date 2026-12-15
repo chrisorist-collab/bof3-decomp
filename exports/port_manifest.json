@@ -25445,7 +25445,7 @@
         [2149526532,112,"Area_StartChoice1"],
         [2149526644,112,"Area_StartChoice2"],
         [2149526756,112,"Area_StartChoice3"],
-        [2149526868,44,"func_801F2D54"]
+        [2149526868,44,"Area_ClearInteractionAndActor"]
       ],
       "id":"emi/world00/area035/13",
       "imports":[],
@@ -25633,7 +25633,7 @@
         [2149528576,368,"Area_PuzzleArriveHook"],
         [2149528944,300,"Area_IsPuzzleSolved"],
         [2149529244,144,"Area_PuzzleClearGrid"],
-        [2149529388,168,"func_801F372C"],
+        [2149529388,168,"Area_PuzzleMarkPrevCell"],
         [2149529556,556,"Area_DrawMarkedCellQuads"],
         [2149530112,520,"Area_PuzzleInitCells"]
       ],
@@ -25898,7 +25898,7 @@
         [2149532408,560,"Area_ActorStartFlying"],
         [2149532968,164,"Area_ActorFly"],
         [2149533132,68,"Area_UpdateMode2"],
-        [2149533200,304,"func_801F4610"],
+        [2149533200,304,"Area_StartCellActor"],
         [2149533504,40,"Area_StepStreamSetDrawMode"],
         [2149533544,1556,"Area_WorldMapUpdateClouds"]
       ],
@@ -26164,7 +26164,7 @@
       ],
       "disc_id":"BIN/WORLD01/AREA050.EMI#13",
       "funcs":[
-        [2149526532,92,"func_801F2C04"],
+        [2149526532,92,"Area_AnswerMasterBattleStreak"],
         [2149526624,48,"Area_AnswerMasterSubStep3"],
         [2149526672,48,"Area_AnswerMasterSubStep5"],
         [2149526720,68,"Area_AnswerComeBackAnytime"],
@@ -26896,8 +26896,8 @@
       "disc_id":"BIN/WORLD01/AREA069.EMI#13",
       "funcs":[
         [2149526532,68,"Area_UpdateGlideStep"],
-        [2149526600,64,"func_801F2C48"],
-        [2149526664,144,"func_801F2C88"]
+        [2149526600,64,"Area_GlideStart"],
+        [2149526664,144,"Area_GlideStep"]
       ],
       "id":"emi/world01/area069/13",
       "imports":[],
@@ -27034,8 +27034,8 @@
         [2149526672,48,"Area_AnswerMasterSubStep5"],
         [2149526720,68,"Area_AnswerMasterFarewell"],
         [2149526788,68,"Area_AnswerMasterFarewell_801F2D04"],
-        [2149526856,300,"func_801F2D48"],
-        [2149527156,32,"func_801F2E74"],
+        [2149526856,300,"Area_UrkanTapaPushBlock"],
+        [2149527156,32,"Area_ClearInteractionPending"],
         [2149527188,56,"Area_StartMasterEvent"]
       ],
       "id":"emi/world01/area074/13",
@@ -28085,8 +28085,8 @@
       ],
       "disc_id":"BIN/WORLD02/AREA097.EMI#13",
       "funcs":[
-        [2149526532,148,"func_801F2C04"],
-        [2149526680,144,"func_801F2C98"],
+        [2149526532,148,"Area_RunZubloGateEvent"],
+        [2149526680,144,"Area_ZubloCheckGuildLetter"],
         [2149526824,56,"Area_TestGuildLetter"]
       ],
       "id":"emi/world02/area097/13",
@@ -28369,9 +28369,9 @@
         [2149527080,152,"Area_PillarHold"],
         [2149527232,132,"Area_PillarSink"],
         [2149527364,592,"Area_PillarDraw"],
-        [2149527956,208,"func_801F3194"],
+        [2149527956,208,"Area_IsPillarOnScreen"],
         [2149528164,68,"Area_UpdateStep_801F3264"],
-        [2149528232,224,"func_801F32A8"],
+        [2149528232,224,"Area_LeaningPillarStart"],
         [2149528456,128,"Area_TickTaskTimer_801F3388"],
         [2149528584,136,"Area_DrawTimedStep"],
         [2149528720,416,"Area_LeaningPillarHurt"],
@@ -29704,7 +29704,7 @@
       "disc_id":"BIN/WORLD03/AREA130.EMI#13",
       "funcs":[
         [2149526556,68,"Area_RunMode"],
-        [2149526624,124,"func_801F2C60"],
+        [2149526624,124,"Area_SpinStart"],
         [2149526748,308,"Area_UpdateSpin"],
         [2149527056,32,"Area_ClearActor"],
         [2149527088,672,"Area_DrawSpinTriangle"],
@@ -29712,10 +29712,10 @@
         [2149528040,68,"Area_UpdateMode_801F31E8"],
         [2149528108,88,"Area_ParchRingStart"],
         [2149528196,184,"Area_ParchRingGrow"],
-        [2149528380,144,"func_801F333C"],
+        [2149528380,144,"Area_ParchRingSpin"],
         [2149528524,52,"Area_ParchRingEnd"],
         [2149528576,432,"Area_ParchRingDraw"],
-        [2149529008,140,"func_801F35B0"],
+        [2149529008,140,"Area_AnswerParchConfirm"],
         [2149529148,128,"Area_ParchSpawnType4AtMember0"],
         [2149529276,128,"Area_ParchSpawnType3AtMember0"],
         [2149529404,36,"Area_StopSequence"],
@@ -29859,8 +29859,8 @@
       ],
       "disc_id":"BIN/WORLD03/AREA133.EMI#13",
       "funcs":[
-        [2149526556,208,"func_801F2C1C"],
-        [2149526764,128,"func_801F2CEC"],
+        [2149526556,208,"Area_AnswerBoatRoute"],
+        [2149526764,128,"Area_BoatSpawnLeaderEffect"],
         [2149526892,40,"Area_SubCameraOffsetY4"],
         [2149526932,40,"Area_AddCameraOffsetY4"],
         [2149526972,24,"Area_SaveLeaderFacing"]
@@ -30152,13 +30152,13 @@
         [2149527248,128,"Area_SpawnMember2Effect2"],
         [2149527376,128,"Area_SpawnMember1Effect1"],
         [2149527504,72,"Area_BoostCounterSetCellCode10"],
-        [2149527576,48,"func_801F3018"],
+        [2149527576,48,"Area_BoostCounterCheckRange"],
         [2149527624,128,"Area_SpawnMember1Effect3"],
         [2149527752,128,"Area_SpawnLeaderEffect1"],
         [2149527880,40,"Area_SubCameraOffsetY2"],
         [2149527920,40,"Area_AddCameraOffsetY2"],
         [2149527960,548,"Area_BoostCounterEvent"],
-        [2149528508,104,"func_801F33BC"]
+        [2149528508,104,"Area_BoostCounterUpdateCellScript"]
       ],
       "id":"emi/world03/area136/13",
       "imports":[],
@@ -30668,8 +30668,8 @@
       "funcs":[
         [2149526532,48,"Area_EnterRelayPointPortal"],
         [2149526580,52,"Area_ActorRunAreaStep"],
-        [2149526632,52,"func_801F2C68"],
-        [2149526684,180,"func_801F2C9C"],
+        [2149526632,52,"Area_ContainerYardResetDrawLayer"],
+        [2149526684,180,"Area_ContainerYardCheckTrigger"],
         [2149526864,64,"Area_ContainerYardStartEvent2CSelection4"],
         [2149526928,68,"Area_RunMode"],
         [2149526996,76,"Area_ActorSnapToGround"],
@@ -31445,16 +31445,16 @@
       "disc_id":"BIN/WORLD04/AREA165.EMI#13",
       "funcs":[
         [2149526532,68,"Area_RunStep"],
-        [2149526600,368,"func_801F2C48"],
+        [2149526600,368,"Area_SampleDoorStart"],
         [2149526968,320,"Area_ActorAdvanceWhenPartyNear"],
         [2149527288,92,"Area_SlideScreenX"],
         [2149527380,272,"Area_ActorAdvanceWhenPartyAway"],
         [2149527652,112,"Area_SlideScreenDown"],
         [2149527764,836,"Area_Update"],
         [2149528600,68,"Area_UpdateStep_801F3418"],
-        [2149528668,108,"func_801F345C"],
+        [2149528668,108,"Area_SampleGateStart"],
         [2149528776,80,"Area_ActorAdvanceTimer"],
-        [2149528856,124,"func_801F3518"]
+        [2149528856,124,"Area_SampleGateClose"]
       ],
       "id":"emi/world04/area165/13",
       "imports":[],

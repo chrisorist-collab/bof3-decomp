@@ -21,7 +21,8 @@ extern Callback D_801F3EE4[];
 extern u8       D_801F3EF4[];
 extern u16      D_801F5058[];
 
-void func_801F2C60(void);
+/* func_801F2C60 */
+void Area_SpinStart(void);
 void Area_UpdateSpin(void);
 void Area_ClearActor(void);
 

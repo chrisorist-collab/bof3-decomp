@@ -8,7 +8,8 @@ MATCH static void Area_RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F3ED8, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C60(void) {
+/* func_801F2C60 */
+MATCH void Area_SpinStart(void) {
     s32         i;
     SpinEffect* work;
 

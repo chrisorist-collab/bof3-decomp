@@ -1,7 +1,8 @@
 /* area133: one source file; the bytes show no boundary inside this image. */
 #include "area133_13.h"
 
-MATCH void func_801F2C1C(void) {
+/* func_801F2C1C */
+MATCH void Area_AnswerBoatRoute(void) {
     Actor* work;
 
     work                     = g_ScriptActor;
@@ -28,7 +29,8 @@ MATCH void func_801F2C1C(void) {
     }
 }
 
-MATCH static void func_801F2CEC(void) {
+/* func_801F2CEC */
+MATCH static void Area_BoatSpawnLeaderEffect(void) {
     u8  index;
     s16 y;
     s16 x;
@@ -238,9 +240,10 @@ u8 g_AreaCameraScript1[24] = {244, 4, 0, 20, 95, 95, 95, 250, 0, 8, 4, 0, 162, 2
 
 u8* g_AreaCameraScripts[2] = {g_AreaCameraScript0, g_AreaCameraScript1};
 
-Callback g_AreaAreaScripts[4] = {func_801F2CEC, Area_SubCameraOffsetY4, Area_AddCameraOffsetY4, Area_SaveLeaderFacing};
+Callback g_AreaAreaScripts[4] = {Area_BoatSpawnLeaderEffect, Area_SubCameraOffsetY4, Area_AddCameraOffsetY4,
+                                 Area_SaveLeaderFacing};
 
-Callback g_AreaSteps[1] = {func_801F2C1C};
+Callback g_AreaSteps[1] = {Area_AnswerBoatRoute};
 
 PanelPiece g_AreaDefTarget0[39] = {
     {5,

@@ -2,6 +2,7 @@
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x18, source = "The switch table of func_801F3CD0: 6 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2C1C, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_SpinStart = { addr = 0x801F2C60, type = "func", source = "Initializes 32 spin-effect records via Area_InitSpin and advances mode." }
 Area_UpdateSpin = { addr = 0x801F2CDC, type = "func", source = "same body as emi/world04/area175/13@0x801F2CD8 Area_UpdateSpin" }
 Area_ClearActor = { addr = 0x801F2E10, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_DrawSpinTriangle = { addr = 0x801F2E30, type = "func", source = "Draws one spin-effect triangle: a gradient POLY_G3 from the record origin and its two rotated vertex offsets, shaded by the record fade; the sibling of Area_InitSpin." }
@@ -9,8 +10,10 @@ Area_InitSpin = { addr = 0x801F30D0, type = "func", source = "Starts one spin-ef
 Area_UpdateMode_801F31E8 = { addr = 0x801F31E8, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ParchRingStart = { addr = 0x801F322C, type = "func", source = "starts the ring from the record 2 value" }
 Area_ParchRingGrow = { addr = 0x801F3284, type = "func", source = "grows the ring radii and draws it" }
+Area_ParchRingSpin = { addr = 0x801F333C, type = "func", source = "Spins g_Actors[2].sort_key and draws the Parch ring while counting down its timer." }
 Area_ParchRingEnd = { addr = 0x801F33CC, type = "func", source = "copies the ring value back to record 2 and clears the actor" }
 Area_ParchRingDraw = { addr = 0x801F3400, type = "func", source = "draws 32 triangles round a centre with two radii" }
+Area_AnswerParchConfirm = { addr = 0x801F35B0, type = "func", source = "Selects Parch confirmation message from D_801F5058 and starts scenario step 6 sub_step 0xA on choice 0." }
 Area_ParchSpawnType4AtMember0 = { addr = 0x801F363C, type = "func", source = "area130 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_ParchSpawnType3AtMember0 = { addr = 0x801F36BC, type = "func", source = "area130 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_StopSequence = { addr = 0x801F373C, type = "func", source = "stops the sequence" }
