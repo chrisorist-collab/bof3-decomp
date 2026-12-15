@@ -1,10 +1,17 @@
 ["emi/world02/area086/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunStep = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_FreighterGateInit = { addr = 0x801F2C48, type = "func", source = "Initializes a freighter gate actor's event flag bit and initial height, updates gate cells, and draws the gate." }
+Area_FreighterGateWait = { addr = 0x801F2CAC, type = "func", source = "Waits for a freighter gate's event flag, plays gate sound effects, and advances to the move step." }
+Area_FreighterGateMove = { addr = 0x801F2D28, type = "func", source = "Steps a freighter gate height over 16 frames, cycles its phase, clears the event flag, and redraws." }
+Area_FreighterUpdateGateCells = { addr = 0x801F2DE8, type = "func", source = "Marks the gate span's cell collision codes and updates ground height bytes from gate height." }
+Area_FreighterDrawGate = { addr = 0x801F3070, type = "func", source = "Draws a freighter gate's POLY_FT4 quad parts at its current z height." }
+Area_FreighterTryTriggerSwitch = { addr = 0x801F3350, type = "func", source = "Checks the three freighter gate switch cells and facing, ensures the gate rect is clear of party members, and toggles the gate flag." }
 Area_FindMemberAt = { addr = 0x801F34F8, type = "func", source = "Returns the first party member (g_Game.members, header.flags set) whose position plus unk_0C/unk_10 times unk_09 lies within (speed + 2) << 15 of (x << 16, y << 16), or -1." }
+Area_FreighterOnLoad = { addr = 0x801F3604, type = "func", source = "Blocks cells (11, 9) and (11, 10) with code 0x50 while scenario_id is before SCENARIO_DRAGNIER." }
 g_AreaStepHandlers = { addr = 0x801F3658, type = "Callback", size = 0xC, source = "table of Area_RunStep" }
-D_801F3674 = { addr = 0x801F3674, type = "s8", alias = true, source = "The two cell depths of each depth row func_801F3070 queues its quads at; inside D_801F364C." }
-D_801F367C = { addr = 0x801F367C, type = "u8", alias = true, source = "The first and end part of each part range func_801F3070 draws; inside D_801F364C." }
-D_801F3684 = { addr = 0x801F3684, type = "s8", alias = true, source = "The corner offsets of each quad shape func_801F3070 reads; inside D_801F364C." }
-D_801F36C0 = { addr = 0x801F36C0, type = "AreaQuadPart", alias = true, source = "The part table func_801F3070 draws: cell word and tile word per quad; inside D_801F364C." }
+D_801F3674 = { addr = 0x801F3674, type = "s8", alias = true, source = "The two cell depths of each depth row Area_FreighterDrawGate queues its quads at; inside D_801F364C." }
+D_801F367C = { addr = 0x801F367C, type = "u8", alias = true, source = "The first and end part of each part range Area_FreighterDrawGate draws; inside D_801F364C." }
+D_801F3684 = { addr = 0x801F3684, type = "s8", alias = true, source = "The corner offsets of each quad shape Area_FreighterDrawGate reads; inside D_801F364C." }
+D_801F36C0 = { addr = 0x801F36C0, type = "AreaQuadPart", alias = true, source = "The part table Area_FreighterDrawGate draws: cell word and tile word per quad; inside D_801F364C." }
 g_AreaLoad = { addr = 0x801F3CA8, type = "AreaLoad", size = 0x44, source = "Area program header." }

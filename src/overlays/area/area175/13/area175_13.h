@@ -31,13 +31,14 @@ extern Callback D_801F5370[];
 extern s8       D_801F5378[];
 extern s16      D_801F5388[];
 
-/* Fairy_InitVillage in the commu overlay at the same address. */
-void func_801EECA4(void);
 void Area_FairyVillageDolphinInitSpins(void);
 void Area_UpdateSpin(void);
 void Area_ClearActor(void);
 
-s32 Area_FairyVillageDolphinReturnFromCell(s32 entry_x, s32 entry_y);
-s32 Area_FairyVillageCheckEventCell(u16 handler_x, u16 handler_y);
+s32  Area_FairyVillageDolphinReturnFromCell(s32 entry_x, s32 entry_y);
+void Area_FairyVillageDolphinSpawnSpins(void);
+void Area_FairyVillageDolphinShowMessage(void);
+s32  Area_FairyVillageCheckEventCell(u16 handler_x, u16 handler_y);
+void Area_FairyVillageDolphinSetupScene(Actor* actor);
 
 #endif

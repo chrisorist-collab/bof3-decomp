@@ -2,7 +2,8 @@
 #include "area044_13.h"
 
 /* Place the first two work records at the script row's cells; states 0 and 2 clear the vars and flags. */
-MATCH static void func_801F2CB0(void) {
+/* func_801F2CB0 */
+MATCH static void Area_MomoTowerOnLoad(void) {
     u8  mode;
     u8  index;
     u8  row;
@@ -32,11 +33,12 @@ MATCH static void func_801F2CB0(void) {
         COORD_FRAC(g_PartyActors[1].pos.y) = COORD_HALF;
         COORD_INT(g_PartyActors[1].pos.z)  = 0x80;
         g_PartyActors[1].interaction_flags |= 0x80;
-        func_801F2DF4();
+        Area_MomoTowerUpdatePlatformCells();
     }
 }
 
-MATCH void func_801F2DF4(void) {
+/* func_801F2DF4 */
+MATCH void Area_MomoTowerUpdatePlatformCells(void) {
     u8  state;
     u8  variant;
     u8  i;
@@ -140,7 +142,8 @@ MATCH void func_801F2DF4(void) {
 }
 
 /* Starts a party actor walking along a facing; a member already bound to it catches up first. */
-MATCH void func_801F318C(u8 facing, u8 actor_index) {
+/* func_801F318C */
+MATCH void Area_MomoTowerSlidePlatform(u8 facing, u8 actor_index) {
     Actor* actor;
     u8     i;
     s8     slot;
@@ -173,7 +176,8 @@ MATCH void func_801F318C(u8 facing, u8 actor_index) {
 }
 
 /* Sets the flag bit of the trigger record that matches the two cell coordinates and queues its cue. */
-MATCH s32 func_801F33A8(s32 x, s32 y) {
+/* func_801F33A8 */
+MATCH s32 Area_MomoTowerTryTriggerSwitch(s32 x, s32 y) {
     s32 i;
     s32 off;
     u8* mode;
@@ -202,7 +206,8 @@ MATCH s32 func_801F33A8(s32 x, s32 y) {
 }
 
 /* FAKE: the scene event reads stay on the symbol cells; as record members they moved the schedule. */
-MATCH void func_801F34A0(void) {
+/* func_801F34A0 */
+MATCH void Area_MomoTowerRunSwitchAScene(void) {
     u8 state;
     u8 state_type;
     u8 slot;
@@ -215,7 +220,7 @@ MATCH void func_801F34A0(void) {
         case 0:
             if (state_type == 0) {
                 if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x16) != 0) {
-                    func_801F318C(FACING_RIGHT, 0);
+                    Area_MomoTowerSlidePlatform(FACING_RIGHT, 0);
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                     g_ScriptVars[3]             = (g_ScriptVars[3] & 0xF0) | 1;
                     g_SaveData.scene_event.step = 1;
@@ -223,7 +228,7 @@ MATCH void func_801F34A0(void) {
                 }
             } else if (state_type == 1) {
                 if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x16) == 0) {
-                    func_801F318C(FACING_LEFT, 0);
+                    Area_MomoTowerSlidePlatform(FACING_LEFT, 0);
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                     g_ScriptVars[3] &= 0xF0;
                     g_SaveData.scene_event.step = 1;
@@ -237,14 +242,14 @@ MATCH void func_801F34A0(void) {
             if (g_PartyActors[0].timer != 0) {
                 break;
             }
-            func_801F2DF4();
+            Area_MomoTowerUpdatePlatformCells();
             /* fallthrough */
         case 10: {
             s8* step;
 
             if (slot == 0) {
                 if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x16) != 0) {
-                    func_801F318C(FACING_UP, 1);
+                    Area_MomoTowerSlidePlatform(FACING_UP, 1);
                     SND_SEPlay((g_SaveData.scene_event.step == 1) ? EMI_SE_ID(SND_BANK_AREA, 0x0E)
                                                                   : EMI_SE_ID(SND_BANK_AREA, 1));
                     g_ScriptVars[3]             = (g_ScriptVars[3] & 0x0F) | 0x10;
@@ -252,7 +257,7 @@ MATCH void func_801F34A0(void) {
                 }
             } else if (slot == 1) {
                 if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x16) == 0) {
-                    func_801F318C(FACING_DOWN, 1);
+                    Area_MomoTowerSlidePlatform(FACING_DOWN, 1);
                     SND_SEPlay((g_SaveData.scene_event.step == 1) ? EMI_SE_ID(SND_BANK_AREA, 0x0E)
                                                                   : EMI_SE_ID(SND_BANK_AREA, 1));
                     g_ScriptVars[3] &= 0x0F;
@@ -270,7 +275,7 @@ MATCH void func_801F34A0(void) {
 
         case 11:
             if (g_PartyActors[1].timer == 0) {
-                func_801F2DF4();
+                Area_MomoTowerUpdatePlatformCells();
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
                 g_SaveData.scene_event.step = 20;
             }
@@ -420,7 +425,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        NULL,
                        NULL,
-                       func_801F2CB0};
+                       Area_MomoTowerOnLoad};
 
 u8 D_801F3FB4[36] = {60, 10, 64, 10, 60, 14, 0,  0, 62, 12, 62, 8,  58, 12, 0,  0, 54, 8,
                      7,  22, 8,  68, 15, 3,  22, 8, 54, 10, 7,  23, 9,  68, 17, 3, 23, 9};

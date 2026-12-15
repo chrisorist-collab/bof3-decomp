@@ -1,31 +1,34 @@
 /* area086: one source file; the bytes show no boundary inside this image. */
 #include "area086_13.h"
 
-static void func_801F2DE8(void);
+static void Area_FreighterUpdateGateCells(void);
 static s8   Area_FindMemberAt(s32 x, s32 y);
 
 /* func_801F2C04 */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_FreighterGateInit(void) {
     COORD_FRAC(SELF(Actor)->pos.x) = D_801F3664[COORD_INT(SELF(Actor)->pos.x)];
     COORD_INT(SELF(Actor)->pos.z)  = D_801F3668[COORD_INT(SELF(Actor)->pos.y)];
     SELF(Actor)->header.step++;
-    func_801F2DE8();
-    func_801F3070();
+    Area_FreighterUpdateGateCells();
+    Area_FreighterDrawGate();
 }
 
-MATCH static void func_801F2CAC(void) {
+/* func_801F2CAC */
+MATCH static void Area_FreighterGateWait(void) {
     if (SYS_TestFlag(g_SaveData.scene_event_flags, COORD_FRAC(SELF(Actor)->pos.x)) != 0) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
     }
-    func_801F3070();
+    Area_FreighterDrawGate();
 }
 
-MATCH void func_801F2D28(void) {
+/* func_801F2D28 */
+MATCH void Area_FreighterGateMove(void) {
     COORD_INT(SELF(Actor)->pos.z) += D_801F3670[COORD_INT(SELF(Actor)->pos.y)];
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 16) {
@@ -33,12 +36,13 @@ MATCH void func_801F2D28(void) {
         SYS_ClearFlag(g_SaveData.scene_event_flags, COORD_FRAC(SELF(Actor)->pos.x));
         SELF(Actor)->header.step--;
     }
-    func_801F2DE8();
-    func_801F3070();
+    Area_FreighterUpdateGateCells();
+    Area_FreighterDrawGate();
 }
 
 /* Marks the gate span's cells with byte code 0x21 (0 while pos.z is -0x200), then rewrites each cell's height byte from the ground height and pos.z. */
-MATCH static void func_801F2DE8(void) {
+/* func_801F2DE8 */
+MATCH static void Area_FreighterUpdateGateCells(void) {
     AreaMapBundle* map;
     s32            x;
     s32            y;
@@ -64,7 +68,8 @@ MATCH static void func_801F2DE8(void) {
     }
 }
 
-MATCH void func_801F3070(void) {
+/* func_801F3070 */
+MATCH void Area_FreighterDrawGate(void) {
     POLY_FT4* prim;
     Coord     x;
     Coord     y;
@@ -100,7 +105,8 @@ MATCH void func_801F3070(void) {
     }
 }
 
-MATCH s32 func_801F3350(s32 x, s32 y) {
+/* func_801F3350 */
+MATCH s32 Area_FreighterTryTriggerSwitch(s32 x, s32 y) {
     s32 i;
     s32 entry;
     s32 rect;
@@ -152,7 +158,8 @@ MATCH s32 func_801F3350(s32 x, s32 y) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_FindMemberAt.inc.c"
 
-MATCH void func_801F3604(void) {
+/* func_801F3604 */
+MATCH void Area_FreighterOnLoad(void) {
     if (g_ScenarioState.scenario_id < SCENARIO_DRAGNIER) {
         Area_CellSetCode(11, 9, 0x50);
         Area_CellSetCode(11, 10, 0x50);
@@ -160,4 +167,4 @@ MATCH void func_801F3604(void) {
 }
 
 /* D_801F3658 */
-Callback g_AreaStepHandlers[3] = {func_801F2C48, func_801F2CAC, func_801F2D28};
+Callback g_AreaStepHandlers[3] = {Area_FreighterGateInit, Area_FreighterGateWait, Area_FreighterGateMove};

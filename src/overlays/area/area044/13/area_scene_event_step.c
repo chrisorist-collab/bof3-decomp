@@ -2,7 +2,8 @@
 #include "area044_13.h"
 
 /* FAKE: the scene event reads stay on the symbol cells; as record members they moved the schedule. */
-MATCH void func_801F3740(void) {
+/* func_801F3740 */
+MATCH void Area_MomoTowerRunSwitchBScene(void) {
     u8 state;
     u8 state_type;
     u8 slot;
@@ -15,7 +16,7 @@ MATCH void func_801F3740(void) {
         case 0:
             if (slot == 0) {
                 if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x17) != 0) {
-                    func_801F318C(FACING_LEFT, 1);
+                    Area_MomoTowerSlidePlatform(FACING_LEFT, 1);
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                     g_ScriptVars[3]  = (g_ScriptVars[3] & 0x0F) | 0x20;
                     g_SceneEventStep = 1;
@@ -23,7 +24,7 @@ MATCH void func_801F3740(void) {
                 }
             } else if (slot == 2) {
                 if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x17) == 0) {
-                    func_801F318C(FACING_RIGHT, 1);
+                    Area_MomoTowerSlidePlatform(FACING_RIGHT, 1);
                     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 1));
                     g_ScriptVars[3] &= 0x0F;
                     g_SceneEventStep = 1;
@@ -37,20 +38,20 @@ MATCH void func_801F3740(void) {
             if (g_PartyActors[1].timer != 0) {
                 break;
             }
-            func_801F2DF4();
+            Area_MomoTowerUpdatePlatformCells();
             /* fallthrough */
         case 10: {
             s8* step;
 
             if (state_type == 0) {
                 if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x17) != 0) {
-                    func_801F318C(FACING_DOWN, 0);
+                    Area_MomoTowerSlidePlatform(FACING_DOWN, 0);
                     g_ScriptVars[3] = (g_ScriptVars[3] & 0xF0) | 2;
                     goto advance;
                 }
             } else if (state_type == 2) {
                 if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x17) == 0) {
-                    func_801F318C(FACING_UP, 0);
+                    Area_MomoTowerSlidePlatform(FACING_UP, 0);
                     g_ScriptVars[3] &= 0xF0;
                     goto advance;
                 }
@@ -71,7 +72,7 @@ MATCH void func_801F3740(void) {
 
         case 11:
             if (g_PartyActors[0].timer == 0) {
-                func_801F2DF4();
+                Area_MomoTowerUpdatePlatformCells();
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
                 g_SceneEventStep = 20;
             }

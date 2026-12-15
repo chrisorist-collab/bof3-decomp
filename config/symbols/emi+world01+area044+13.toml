@@ -1,4 +1,10 @@
 ["emi/world01/area044/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
-jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x54, source = "The switch table of func_801F34A0: 21 jump targets of its jr dispatch." }
-jtbl_801F2C5C = { addr = 0x801F2C5C, type = "Callback", size = 0x54, source = "The switch table of func_801F3740: 21 jump targets of its jr dispatch." }
+jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x54, source = "The switch table of Area_MomoTowerRunSwitchAScene: 21 jump targets of its jr dispatch." }
+jtbl_801F2C5C = { addr = 0x801F2C5C, type = "Callback", size = 0x54, source = "The switch table of Area_MomoTowerRunSwitchBScene: 21 jump targets of its jr dispatch." }
+Area_MomoTowerOnLoad = { addr = 0x801F2CB0, type = "func", source = "Resets sliding platform script state on fresh entry or places the two platforms from g_ScriptVars[3] and refreshes cell codes." }
+Area_MomoTowerUpdatePlatformCells = { addr = 0x801F2DF4, type = "func", source = "Updates walkable and blocked cell codes for both Momo's Tower sliding platforms based on g_ScriptVars[3]." }
+Area_MomoTowerSlidePlatform = { addr = 0x801F318C, type = "func", source = "Starts a sliding platform moving along a facing for 32 frames, carrying any overlapping party member." }
+Area_MomoTowerTryTriggerSwitch = { addr = 0x801F33A8, type = "func", source = "Checks the four Momo's Tower platform switch cells and facing, toggles the switch flag, and queues its scene event." }
+Area_MomoTowerRunSwitchAScene = { addr = 0x801F34A0, type = "func", source = "Scene event handler for switch flag 0x16 sliding platform 0 horizontally and platform 1 vertically." }
+Area_MomoTowerRunSwitchBScene = { addr = 0x801F3740, type = "func", source = "Scene event handler for switch flag 0x17 sliding platform 1 horizontally and platform 0 vertically." }

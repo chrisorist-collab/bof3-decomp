@@ -2527,7 +2527,6 @@
     [2149510244,"func_801EEC64"],
     [2149510268,"func_801EEC7C"],
     [2149510304,"func_801EECA0"],
-    [2149510308,"func_801EECA4"],
     [2149510384,"func_801EECF0"],
     [2149510512,"func_801EED70"],
     [2149510524,"func_801EED7C"],
@@ -25829,12 +25828,12 @@
       ],
       "disc_id":"BIN/WORLD01/AREA044.EMI#13",
       "funcs":[
-        [2149526704,324,"func_801F2CB0"],
-        [2149527028,920,"func_801F2DF4"],
-        [2149527948,540,"func_801F318C"],
-        [2149528488,248,"func_801F33A8"],
-        [2149528736,672,"func_801F34A0"],
-        [2149529408,636,"func_801F3740"]
+        [2149526704,324,"Area_MomoTowerOnLoad"],
+        [2149527028,920,"Area_MomoTowerUpdatePlatformCells"],
+        [2149527948,540,"Area_MomoTowerSlidePlatform"],
+        [2149528488,248,"Area_MomoTowerTryTriggerSwitch"],
+        [2149528736,672,"Area_MomoTowerRunSwitchAScene"],
+        [2149529408,636,"Area_MomoTowerRunSwitchBScene"]
       ],
       "id":"emi/world01/area044/13",
       "imports":[],
@@ -27596,14 +27595,14 @@
       "disc_id":"BIN/WORLD02/AREA086.EMI#13",
       "funcs":[
         [2149526532,68,"Area_RunStep"],
-        [2149526600,100,"func_801F2C48"],
-        [2149526700,124,"func_801F2CAC"],
-        [2149526824,192,"func_801F2D28"],
-        [2149527016,648,"func_801F2DE8"],
-        [2149527664,736,"func_801F3070"],
-        [2149528400,424,"func_801F3350"],
+        [2149526600,100,"Area_FreighterGateInit"],
+        [2149526700,124,"Area_FreighterGateWait"],
+        [2149526824,192,"Area_FreighterGateMove"],
+        [2149527016,648,"Area_FreighterUpdateGateCells"],
+        [2149527664,736,"Area_FreighterDrawGate"],
+        [2149528400,424,"Area_FreighterTryTriggerSwitch"],
         [2149528824,268,"Area_FindMemberAt"],
-        [2149529092,72,"func_801F3604"]
+        [2149529092,72,"Area_FreighterOnLoad"]
       ],
       "id":"emi/world02/area086/13",
       "imports":[
@@ -32109,21 +32108,19 @@
         [2149531580,32,"Area_QueueSelectEffect"],
         [2149531612,48,"Area_PinActorToScrollX"],
         [2149531660,160,"Area_FairyVillageDolphinShakeDuringMessage"],
-        [2149531820,344,"func_801F40AC"],
+        [2149531820,344,"Area_FairyVillageDolphinSpawnSpins"],
         [2149532164,68,"Area_RunSubStep"],
-        [2149532232,36,"func_801F4248"],
-        [2149532268,176,"func_801F426C"],
-        [2149532444,128,"func_801F431C"],
-        [2149532572,208,"func_801F439C"],
-        [2149532780,108,"func_801F446C"],
+        [2149532232,36,"Area_FairyVillageDolphinStartShake"],
+        [2149532268,176,"Area_FairyVillageDolphinShakeStep"],
+        [2149532444,128,"Area_FairyVillageDolphinSpawnDisc"],
+        [2149532572,208,"Area_FairyVillageDolphinShowMessage"],
+        [2149532780,108,"Area_FairyVillageDolphinStartRouteScript"],
         [2149532888,80,"Area_FairyVillageDisarmReturn"],
         [2149532968,108,"Area_FairyVillageCheckEventCell"],
-        [2149533076,88,"func_801F4594"]
+        [2149533076,88,"Area_FairyVillageDolphinSetupScene"]
       ],
       "id":"emi/world04/area175/13",
-      "imports":[
-        [2149510308,"func_801EECA4",["emi/bmagic/magic060/00","emi/bmagic/magic088/03","emi/bmagic/magic150/03","emi/etc/commu00/00"]]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":227,
       "ptr_aliases":[],

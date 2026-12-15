@@ -1,4 +1,5 @@
 ["emi/world04/area175/13"]
+Fairy_InitVillage = { addr = 0x801EECA4, type = "func", alias = true, source = "Sets up the fairy village each time g_GameAreaId changes from g_GameLastAreaId: with no active fairy it adds BATTLE_PARTY_CHARACTERS_COUNT fairies and stamps g_BattleCount into the roster counters; otherwise it queues the new rooms and runs the roster upkeep. Always ends by building the village jobs." }
 g_CommuChoicePrimary = { addr = 0x801F2944, type = "u8", size = 0x1, source = "Primary menu choice latch shared by Fairy Village answer callbacks and commu overlays." }
 g_CommuChoiceSecondary = { addr = 0x801F2945, type = "u8", size = 0x1, source = "Secondary menu choice latch shared by Fairy Village scenes." }
 g_CommuStep = { addr = 0x801F294C, type = "u8", size = 0x1, source = "Fairy Village (commu) scene primary step index." }
@@ -59,6 +60,13 @@ Area_FairyVillageDolphinReturnFromCell = { addr = 0x801F3F2C, type = "func", sou
 Area_QueueSelectEffect = { addr = 0x801F3FBC, type = "func", source = "queues the selection sound effect (0x201)" }
 Area_PinActorToScrollX = { addr = 0x801F3FDC, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_FairyVillageDolphinShakeDuringMessage = { addr = 0x801F400C, type = "func", source = "Offsets the actor by the shake table while a message is shown in area175." }
+Area_FairyVillageDolphinSpawnSpins = { addr = 0x801F40AC, type = "func", source = "Spawns actor type 0x1F (spin triangle effect) at (46, 92, 416) or rewinds script cursor until a slot is free." }
 Area_RunSubStep = { addr = 0x801F4204, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_FairyVillageDolphinStartShake = { addr = 0x801F4248, type = "func", source = "Initializes the 32-frame dolphin shake counter and advances sub-step." }
+Area_FairyVillageDolphinShakeStep = { addr = 0x801F426C, type = "func", source = "Shakes the actor along D_801F5378 for 32 frames, rewinding script_cursor until complete." }
+Area_FairyVillageDolphinSpawnDisc = { addr = 0x801F431C, type = "func", source = "Spawns actor type 0x39 (radial light disc) at the actor's screen position." }
+Area_FairyVillageDolphinShowMessage = { addr = 0x801F439C, type = "func", source = "Starts a message selected from D_801F5388 by the current script byte operand and updates script flags." }
+Area_FairyVillageDolphinStartRouteScript = { addr = 0x801F446C, type = "func", source = "Locks the actor route, enables step-move, and selects script 0xA." }
 Area_FairyVillageDisarmReturn = { addr = 0x801F44D8, type = "func", source = "Same body as the copies of Area_FairyVillageDisarmReturn in 11 images: Clears the return flag and plays area sound 12 on a cell." }
 Area_FairyVillageCheckEventCell = { addr = 0x801F4528, type = "func", source = "Same body as the copies of Area_FairyVillageCheckEventCell: true at cell (0x3F,0xE) facing up and starts the scene event." }
+Area_FairyVillageDolphinSetupScene = { addr = 0x801F4594, type = "func", source = "Configures the dolphin scene actor for script 0xD, sets scene event flag 149, and runs Scene_SetupParty(4)." }

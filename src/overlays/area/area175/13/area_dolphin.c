@@ -194,7 +194,8 @@ MATCH static void Area_FairyVillageDolphinShakeDuringMessage(void) {
     }
 }
 
-MATCH void func_801F40AC(void) {
+/* func_801F40AC */
+MATCH void Area_FairyVillageDolphinSpawnSpins(void) {
     u8 slot;
 
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
@@ -215,7 +216,8 @@ MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F5370, SELF(Actor)->vars[1]);
 }
 
-MATCH static void func_801F4248(void) {
+/* func_801F4248 */
+MATCH static void Area_FairyVillageDolphinStartShake(void) {
     Actor* work;
 
     work          = (Actor*)SELF(volatile Actor);
@@ -224,7 +226,8 @@ MATCH static void func_801F4248(void) {
     work->vars[1] = 1;
 }
 
-MATCH static void func_801F426C(void) {
+/* func_801F426C */
+MATCH static void Area_FairyVillageDolphinShakeStep(void) {
     Actor* work;
     Actor* check;
 
@@ -240,7 +243,8 @@ MATCH static void func_801F426C(void) {
     }
 }
 
-MATCH static void func_801F431C(void) {
+/* func_801F431C */
+MATCH static void Area_FairyVillageDolphinSpawnDisc(void) {
     SpawnedActor* slot;
     s32           index;
 
@@ -254,7 +258,8 @@ MATCH static void func_801F431C(void) {
     }
 }
 
-MATCH void func_801F439C(void) {
+/* func_801F439C */
+MATCH void Area_FairyVillageDolphinShowMessage(void) {
     AreaLoad* bank;
     u8**      table;
     u8*       row;
@@ -269,7 +274,8 @@ MATCH void func_801F439C(void) {
     g_ScriptState->cursor++;
 }
 
-MATCH static void func_801F446C(void) {
+/* func_801F446C */
+MATCH static void Area_FairyVillageDolphinStartRouteScript(void) {
     g_ScriptState->flags |= 0x40;
     SELF(Actor)->option_flags |= ACTOR_OPT_ROUTE_LOCKED;
     SELF(Actor)->header.flags |= ACTOR_FLAG_STEP_MOVE;
@@ -280,7 +286,7 @@ MATCH static void func_801F446C(void) {
 /* func_801F44D8 */
 MATCH static void Area_FairyVillageDisarmReturn(void) {
     if (g_ScenarioState.scenario_id >= SCENARIO_ADULT_DAUNA) {
-        func_801EECA4();
+        Fairy_InitVillage();
     }
     D_801455C7 = 0;
     if (g_GameArea.cell_type != 0) {
@@ -302,7 +308,8 @@ MATCH s32 Area_FairyVillageCheckEventCell(u16 handler_x, u16 handler_y) {
     return 0;
 }
 
-MATCH void func_801F4594(Actor* actor) {
+/* func_801F4594 */
+MATCH void Area_FairyVillageDolphinSetupScene(Actor* actor) {
     actor->header.mode   = 4;
     actor->move_mode     = 2;
     actor->script_index  = 0xD;
@@ -579,11 +586,11 @@ Callback g_AreaSteps[37] = {Fairy_AnswerWaitForNightfall,
                             Area_QueueSelectEffect,
                             Area_PinActorToScrollX,
                             Area_FairyVillageDolphinShakeDuringMessage,
-                            func_801F40AC,
+                            Area_FairyVillageDolphinSpawnSpins,
                             Area_RunSubStep,
-                            func_801F431C,
-                            func_801F439C,
-                            func_801F446C};
+                            Area_FairyVillageDolphinSpawnDisc,
+                            Area_FairyVillageDolphinShowMessage,
+                            Area_FairyVillageDolphinStartRouteScript};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -608,7 +615,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
 
 s8 D_801F5360[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 
-Callback D_801F5370[2] = {func_801F4248, func_801F426C};
+Callback D_801F5370[2] = {Area_FairyVillageDolphinStartShake, Area_FairyVillageDolphinShakeStep};
 
 s8 D_801F5378[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 
