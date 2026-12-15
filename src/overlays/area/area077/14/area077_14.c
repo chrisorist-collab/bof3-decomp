@@ -1125,7 +1125,7 @@ MATCH static void Area_LighthouseStepJump(void) {
     base  = table[state->script_index];
     entry = base + state->cursor;
     index = entry[2];
-    if (func_801FD34C(state, D_801F6B60[index][0], D_801F6B60[index][1], 0x40, -0x400, 4, 0)) {
+    if (func_801FD34C(state, D_801F6B60[index].x, D_801F6B60[index].y, 0x40, -0x400, 4, 0)) {
         record = g_ScriptState;
         value  = record->cursor - 2;
     } else {

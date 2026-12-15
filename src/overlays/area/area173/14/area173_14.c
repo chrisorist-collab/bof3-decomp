@@ -243,12 +243,12 @@ MATCH static void Area_MyriaStationDoorDrawPart(s32 frame) {
     s32       depth;
     s32       flag;
 
-    part = D_801F52E8[frame][0];
-    if (part >= D_801F52E9[frame][0]) {
+    part = D_801F52E8[frame].start;
+    if (part >= D_801F52E8[frame].end) {
         return;
     }
     slot = SPAD_SCREEN_U16;
-    while (part < D_801F52E9[frame][0]) {
+    while (part < D_801F52E8[frame].end) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);

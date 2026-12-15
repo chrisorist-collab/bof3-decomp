@@ -7,7 +7,7 @@ u8 D_801F372C[12] = {8, 14, 62, 2, 69, 2, 0, 0, 1, 255, 0, 0};
 
 Callback D_801F3738[4] = {Area_SampleGateStart, Area_ActorAdvanceTimer, Area_SampleGateClose, Area_Update};
 
-u8 D_801F3748[4][2] = {
+Cell2 D_801F3748[4] = {
     {8,  14 },
     {62, 2  },
     {69, 2  },

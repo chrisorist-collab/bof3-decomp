@@ -496,7 +496,7 @@ extern u8                          D_8017F91C;
 extern u8                          D_8017F91D;
 extern const u16                   D_8017F92C[2];
 extern const u16                   D_8017F930[10];
-extern const u16                   D_8017F944[7][2];
+extern const ScreenOrigin          D_8017F944[7];
 extern u16                         D_8017F946;
 extern const WindowTextRow         D_8017F960[3];
 extern PanelRowWindow              D_8017F962[];

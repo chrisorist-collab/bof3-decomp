@@ -6110,8 +6110,8 @@ MATCH void Fishing_FishSwim(void) {
                 }
             }
             Fishing_FishStepHeading();
-            SELF(FishingState)->state_2A = g_FishingPanelRows.heading[SELF(FishingState)->counter_08][1];
-            Script_Request(g_FishingPanelRows.heading[SELF(FishingState)->counter_08][0]);
+            SELF(FishingState)->state_2A = g_FishingPanelRows.heading[SELF(FishingState)->counter_08].state;
+            Script_Request(g_FishingPanelRows.heading[SELF(FishingState)->counter_08].script);
             turn = Area_HeightSample(SELF(FishingState)->motion.fixed + SELF(FishingState)->pos_x * 0x10,
                                      SELF(FishingState)->y_38.pos_y + SELF(FishingState)->cursor_10 * 0x10);
             work = SELF(FishingState);
@@ -6164,10 +6164,10 @@ MATCH void Fishing_FishTurn(void) {
         work->flags = (work->flags | ACTOR_FLAG_SEMI_TRANSPARENT);
 
         panel                          = SELF(FishingState);
-        panel->state_2A                = g_FishingPanelRows.heading[panel->counter_08][1];
+        panel->state_2A                = g_FishingPanelRows.heading[panel->counter_08].state;
         SELF(FishingState)->counter_48 = 2;
 
-        Script_Select(g_FishingPanelRows.heading[SELF(FishingState)->counter_08][0]);
+        Script_Select(g_FishingPanelRows.heading[SELF(FishingState)->counter_08].script);
 
         state                             = SELF(FishingState);
         state->bounce_speed               = -2;
@@ -6277,8 +6277,8 @@ MATCH void Fishing_FishChase(void) {
                 }
             }
 
-            SELF(FishingState)->state_2A = g_FishingPanelRows.heading[SELF(FishingState)->counter_08][1];
-            Script_Request(g_FishingPanelRows.heading[SELF(FishingState)->counter_08][0]);
+            SELF(FishingState)->state_2A = g_FishingPanelRows.heading[SELF(FishingState)->counter_08].state;
+            Script_Request(g_FishingPanelRows.heading[SELF(FishingState)->counter_08].script);
 
             if ((Fishing_CheckAnchorSettle() & BYTE_MASK) &&
                 (g_FishingSpeciesBiteChances[SELF(FishingState)->cue_index][0] > (rand() & 0xF) ||
@@ -6303,8 +6303,8 @@ MATCH void Fishing_FishChase(void) {
                     SELF(FishingState)->saved_index  = 0;
                     SELF(FishingState)->handler_index++;
                     SELF(FishingState)->counter_08 = 1;
-                    SELF(FishingState)->state_2A   = g_FishingPanelRows.heading[SELF(FishingState)->counter_08][1];
-                    Script_Request(g_FishingPanelRows.heading[SELF(FishingState)->counter_08][0]);
+                    SELF(FishingState)->state_2A   = g_FishingPanelRows.heading[SELF(FishingState)->counter_08].state;
+                    Script_Request(g_FishingPanelRows.heading[SELF(FishingState)->counter_08].script);
                     Script_AnimStepLoop();
                     return;
                 }
@@ -6380,8 +6380,8 @@ MATCH void Fishing_FishFight(void) {
         if (Script_AnimStepLoop() & BYTE_MASK) {
             Area_SceneSelectRecord(FISHING_ENTRY(SELF(FishingState)->cue_index)->scene_id);
             SELF(FishingState)->flags |= 0x20;
-            SELF(FishingState)->state_2A = g_FishingPanelRows.heading[SELF(FishingState)->counter_08][1];
-            Script_Select(g_FishingPanelRows.heading[SELF(FishingState)->counter_08][0]);
+            SELF(FishingState)->state_2A = g_FishingPanelRows.heading[SELF(FishingState)->counter_08].state;
+            Script_Select(g_FishingPanelRows.heading[SELF(FishingState)->counter_08].script);
             COORD_INT(SELF(FishingState)->bounce) = -0x20;
             SELF(FishingState)->flag_04           = 0;
             SELF(FishingState)->counter_48        = 2;
@@ -6598,8 +6598,8 @@ MATCH void Fishing_FishFight(void) {
         }
     }
 
-    SELF(FishingState)->state_2A = g_FishingPanelRows.heading[SELF(FishingState)->counter_08][1];
-    Script_Request(g_FishingPanelRows.heading[SELF(FishingState)->counter_08][0]);
+    SELF(FishingState)->state_2A = g_FishingPanelRows.heading[SELF(FishingState)->counter_08].state;
+    Script_Request(g_FishingPanelRows.heading[SELF(FishingState)->counter_08].script);
     Script_AnimStepLoop();
 }
 

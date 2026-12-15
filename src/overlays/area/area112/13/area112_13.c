@@ -129,8 +129,8 @@ MATCH static void Area_RelayDrawGate(void) {
     s32           corner;
     AreaQuadPart* quad;
 
-    part = D_801F4250[COORD_INT(SELF(Actor)->pos.x)][0];
-    if (part < D_801F4250[COORD_INT(SELF(Actor)->pos.x)][1]) {
+    part = D_801F4250[COORD_INT(SELF(Actor)->pos.x)].start;
+    if (part < D_801F4250[COORD_INT(SELF(Actor)->pos.x)].end) {
         quad = &D_801F4294[part];
         do {
             prim = (POLY_FT4*)g_GfxPrimCursor;
@@ -160,7 +160,7 @@ MATCH static void Area_RelayDrawGate(void) {
             }
             part++;
             quad = &D_801F4294[part];
-        } while (part < D_801F4250[COORD_INT(SELF(Actor)->pos.x)][1]);
+        } while (part < D_801F4250[COORD_INT(SELF(Actor)->pos.x)].end);
     }
 }
 

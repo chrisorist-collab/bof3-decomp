@@ -80,7 +80,7 @@ extern u8       D_801F6B48[];
 extern u8       D_801F6B50[];
 extern u8       D_801F6B58[];
 /* The twelve signed offset pairs the script row's entry byte selects. */
-extern s8       D_801F6B60[][2];
+extern Step2    D_801F6B60[];
 extern u8       D_801F6B6C;
 extern u8       D_801F6B70;
 extern u8       D_801F6B74;

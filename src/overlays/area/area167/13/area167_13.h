@@ -18,7 +18,7 @@ extern Callback D_801F4A88[];
 extern Callback D_801F4AA0[];
 extern Callback D_801F4AB0[];
 /* The effect's restart y and bottom y for each side. */
-extern u8       D_801F4AC4[][2];
+extern RangeU8  D_801F4AC4[2];
 /* Trigger records at the tail of the payload: two match bytes, a mode nibble and a flag bit. */
 extern u8       D_801F68B4[];
 

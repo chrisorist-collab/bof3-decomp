@@ -24,7 +24,7 @@ extern u8           D_801F4228[2][11];
 /* The two cell depths of each depth row: [1] while the task step is 2, else [0]. */
 extern s8                  D_801F4240[][2];
 /* The first and end part of each part range Area_RelayDrawGate draws. */
-extern u8                  D_801F4250[4][2];
+extern RangeU8             D_801F4250[4];
 /* The four corner offsets (x, y, z) of each quad shape, in 128-unit steps. */
 extern s8                  D_801F4258[5][4][3];
 extern AreaQuadPart        D_801F4294[89];

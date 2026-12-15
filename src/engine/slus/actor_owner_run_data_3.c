@@ -148,7 +148,7 @@ const ScriptEntry* const D_80181C7C[11] = {
 
 /* Formation offsets, byte records and the {list, count} index into the byte records, read by the emi/etc/game/00 consumers. */
 
-const s32 D_80181CA8[30][2] = {
+const Offset2 D_80181CA8[30] = {
     {0,        0       },
     {0,        0       },
     {0,        0       },

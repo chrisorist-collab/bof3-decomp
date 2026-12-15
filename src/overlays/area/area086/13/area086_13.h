@@ -18,7 +18,7 @@ extern s8 D_801F3670[];
 /* The two cell depths of each depth row: [0] while pos.z is -0x200, else [1]. */
 extern s8           D_801F3674[][2];
 /* The first and end part of each part range Area_FreighterDrawGate draws. */
-extern u8           D_801F367C[][2];
+extern RangeU8      D_801F367C[];
 /* The four corner offsets (x, y, z) of each quad shape, in 128-unit steps. */
 extern s8           D_801F3684[][4][3];
 extern AreaQuadPart D_801F36C0[];

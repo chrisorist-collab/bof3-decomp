@@ -14,10 +14,10 @@ extern u8       D_801F372C[];
 extern Callback D_801F3738[];
 
 /* The destination x and y byte pairs this pass indexes by the current x cell. */
-extern u8 D_801F3748[][2];
+extern Cell2 D_801F3748[4];
 /* The two step tables this pass indexes by the menu selection. */
-extern u8 D_801F3940[];
-extern u8 D_801F3941[];
+extern u8    D_801F3940[];
+extern u8    D_801F3941[];
 
 /* The game-overlay state bytes the cancel path resets. */
 

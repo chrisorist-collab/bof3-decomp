@@ -664,18 +664,18 @@ MATCH static void Menu_OpenPartyChange(u16 buttons) {
     D_80148500                                       = D_801ED690;
 
     for (i = 0; i < n; i++) {
-        D_801ED694[i][0] = 1;
+        D_801ED694[i].active = 1;
     }
     for (; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
-        D_801ED694[i][0] = 0;
+        D_801ED694[i].active = 0;
     }
 
     for (i = 0; i < g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.row; i++) {
-        D_801ED694[i][1] = 1;
+        D_801ED694[i].reserve = 1;
     }
     /* Retail tests the same count again, which the loop above has already reached. */
     for (; i < g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.row; i++) {
-        D_801ED694[i][1] = 0;
+        D_801ED694[i].reserve = 0;
     }
 
     g_MenuStateSlot4 = 0x7F;

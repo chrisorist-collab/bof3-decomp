@@ -47,8 +47,7 @@ extern Callback D_801F4EF4[];
 extern AreaPart D_801F4F14[];
 
 /* Each sweep frame's first and last cell row. */
-extern u8       D_801F52E8[][2];
-extern u8       D_801F52E9[][2];
+extern RangeU8  D_801F52E8[4];
 extern Callback D_801F52F0[];
 
 /* The two boards Area_MyriaStationPanelDraw draws: the scroll factor of each mode, the

@@ -431,33 +431,42 @@ extern u8            g_EquipPreview[EQUIP_SLOT_COUNT];
 extern s8            D_801ED648;
 /* The start overlay's slot rows (three bytes per slot) and its byte table; every reader indexes or walks them as bytes. */
 /* D_801ED680 */
-extern u8  g_FormationCells[][3]; /* the 3x3 formation grid: column 0 a member present, 1 and 2 a usable cell */
+extern u8 g_FormationCells[][3]; /* the 3x3 formation grid: column 0 a member present, 1 and 2 a usable cell */
 /* D_801ED68C */
-extern u8  g_MenuPartyCommand;
-extern u8  D_801ED690[];
-extern u8  D_801ED694[][2];
-extern u8  D_801ED6A0;
-extern u8* D_801ED7D8;
-extern u8  D_801ED7DC;
-extern s8  D_801ED7E0;
-extern s8  D_801ED7E4;
-extern u8  D_801ED7E8;
-extern u8  D_801ED7EC;
+extern u8 g_MenuPartyCommand;
+extern u8 D_801ED690[];
+
+typedef struct PartySwapSlotFlags {
+    u8 active;
+    u8 reserve;
+} PartySwapSlotFlags;
+
+ASSERT_OFFSET(PartySwapSlotFlags, reserve, 0x01);
+ASSERT_SIZE(PartySwapSlotFlags, 0x02);
+
+extern PartySwapSlotFlags D_801ED694[4];
+extern u8                 D_801ED6A0;
+extern u8*                D_801ED7D8;
+extern u8                 D_801ED7DC;
+extern s8                 D_801ED7E0;
+extern s8                 D_801ED7E4;
+extern u8                 D_801ED7E8;
+extern u8                 D_801ED7EC;
 /* D_801ED7F0 */
-extern s8  g_MenuStartTimer;
-extern u8  D_801ED7F4;
-extern u8  D_801ED7F8;
+extern s8                 g_MenuStartTimer;
+extern u8                 D_801ED7F4;
+extern u8                 D_801ED7F8;
 /* D_801ED800 */
-extern u8  g_MenuStartReturnStep;
-extern u8  g_MenuCampStep;
-extern u8  D_801ED864;
-extern u8  D_801ED868;
-extern u8  D_801ED86C;
-extern u8  D_801ED870;
-extern u8  D_801ED890;
-extern u8  D_801ED891;
-extern u8  s_ChoiceMenuValues[8];
-extern u8  s_ChoiceMenuCursors[12];
+extern u8                 g_MenuStartReturnStep;
+extern u8                 g_MenuCampStep;
+extern u8                 D_801ED864;
+extern u8                 D_801ED868;
+extern u8                 D_801ED86C;
+extern u8                 D_801ED870;
+extern u8                 D_801ED890;
+extern u8                 D_801ED891;
+extern u8                 s_ChoiceMenuValues[8];
+extern u8                 s_ChoiceMenuCursors[12];
 /* The g_SndMono byte under a plain view of its own (an alias row); the settings step reads and writes it through one pointer. */
 FAKE_ALIAS_DECL(u8 g_SndMono_nv);
 extern u8            s_SkillOrderCursors[4][4];

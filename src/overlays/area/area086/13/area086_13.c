@@ -78,7 +78,7 @@ MATCH void Area_FreighterDrawGate(void) {
     s32       part;
     s32       corner;
 
-    for (part = D_801F367C[COORD_INT(SELF(Actor)->pos.x)][0]; part < D_801F367C[COORD_INT(SELF(Actor)->pos.x)][1];
+    for (part = D_801F367C[COORD_INT(SELF(Actor)->pos.x)].start; part < D_801F367C[COORD_INT(SELF(Actor)->pos.x)].end;
          part++) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);

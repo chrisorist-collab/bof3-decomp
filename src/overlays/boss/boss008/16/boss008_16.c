@@ -342,7 +342,7 @@ MATCH static void Boss_EndDoksenBattle(void) {
 /* Draws a 64-triangle ring of radius phase around the current enemy, white at its centre and the enemy type's D_800C2640 colour at the rim. */
 /* func_800C236C */
 MATCH static void Boss_DrawGlowRing(u8 phase) {
-    s32           ring[64][2];
+    Vec2S32       ring[64];
     EnemyBattler* enemy;
     POLY_G3*      prim;
     u8            i;
@@ -350,8 +350,8 @@ MATCH static void Boss_DrawGlowRing(u8 phase) {
 
     i = 0;
     do {
-        ring[i][0] = FIXED_MUL(rsin(i << 7), phase);
-        ring[i][1] = FIXED_MUL(rcos(i << 7), phase);
+        ring[i].x = FIXED_MUL(rsin(i << 7), phase);
+        ring[i].y = FIXED_MUL(rcos(i << 7), phase);
         i++;
     } while (i < ARRAY_COUNT(ring));
 
@@ -369,8 +369,8 @@ MATCH static void Boss_DrawGlowRing(u8 phase) {
                 g_BossDissolveColors[g_BattleCurrentEnemy->voice_bank_offset - 8].b);
         enemy = SELF(EnemyBattler);
         next  = (i + 1) & 0x1F;
-        setXY3(prim, enemy->screen_x, enemy->screen_y, enemy->screen_x + ring[i][0], enemy->screen_y + ring[i][1],
-               enemy->screen_x + ring[next][0], enemy->screen_y + ring[next][1]);
+        setXY3(prim, enemy->screen_x, enemy->screen_y, enemy->screen_x + ring[i].x, enemy->screen_y + ring[i].y,
+               enemy->screen_x + ring[next].x, enemy->screen_y + ring[next].y);
         PSX_SET_SEMI_TRANSPARENT(prim);
         GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G3));
         i++;

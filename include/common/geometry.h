@@ -91,6 +91,15 @@ typedef Offset2 SpriteScale;
 /* A rotation accumulator per axis, in whole units. */
 typedef Vec3S32 Angle3;
 
+/* A half-open [start, end) or [min, max] byte index range. */
+typedef struct RangeU8 {
+    u8 start;
+    u8 end;
+} RangeU8;
+
+ASSERT_OFFSET(RangeU8, end, 0x01);
+ASSERT_SIZE(RangeU8, 0x02);
+
 ASSERT_SIZE(Vec2U8, 0x02);
 ASSERT_OFFSET(Vec2U8, y, 0x01);
 ASSERT_SIZE(Vec2S8, 0x02);

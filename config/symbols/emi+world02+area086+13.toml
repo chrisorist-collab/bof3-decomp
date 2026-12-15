@@ -11,7 +11,7 @@ Area_FindMemberAt = { addr = 0x801F34F8, type = "func", source = "Returns the fi
 Area_FreighterOnLoad = { addr = 0x801F3604, type = "func", source = "Blocks cells (11, 9) and (11, 10) with code 0x50 while scenario_id is before SCENARIO_DRAGNIER." }
 g_AreaStepHandlers = { addr = 0x801F3658, type = "Callback", size = 0xC, source = "table of Area_RunStep" }
 D_801F3674 = { addr = 0x801F3674, type = "s8", alias = true, source = "The two cell depths of each depth row Area_FreighterDrawGate queues its quads at; inside D_801F364C." }
-D_801F367C = { addr = 0x801F367C, type = "u8", alias = true, source = "The first and end part of each part range Area_FreighterDrawGate draws; inside D_801F364C." }
+D_801F367C = { addr = 0x801F367C, type = "RangeU8", alias = true, source = "The first and end part of each part range Area_FreighterDrawGate draws; inside D_801F364C." }
 D_801F3684 = { addr = 0x801F3684, type = "s8", alias = true, source = "The corner offsets of each quad shape Area_FreighterDrawGate reads; inside D_801F364C." }
 D_801F36C0 = { addr = 0x801F36C0, type = "AreaQuadPart", alias = true, source = "The part table Area_FreighterDrawGate draws: cell word and tile word per quad; inside D_801F364C." }
 g_AreaLoad = { addr = 0x801F3CA8, type = "AreaLoad", size = 0x44, source = "Area program header." }

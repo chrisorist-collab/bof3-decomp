@@ -529,8 +529,16 @@ struct FishingMenuLabels {
 };
 
 /* The script and swim state of each swim heading. */
+typedef struct FishingHeading {
+    u8 script;
+    u8 state;
+} FishingHeading;
+
+ASSERT_OFFSET(FishingHeading, state, 0x01);
+ASSERT_SIZE(FishingHeading, 0x02);
+
 struct FishingPanelRows {
-    u8 heading[8][2]; /* D_801E2330 */
+    FishingHeading heading[8]; /* D_801E2330 */
 };
 
 /* D_801E1F14 */

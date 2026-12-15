@@ -664,7 +664,6 @@ src/engine/game/00/game_00.h:D_801468C2
 src/engine/game/00/game_00.h:D_80181B1C
 src/engine/game/00/game_00.h:D_80181B28
 src/engine/game/00/game_00.h:D_80181CA8
-src/engine/game/00/game_00.h:D_80181CA8
 src/engine/game/00/game_00.h:D_8018214C
 src/engine/game/00/game_00.h:colors
 src/engine/game/00/game_00.h:g_ActorValueDigitsFormat
@@ -744,7 +743,6 @@ src/engine/slus/actor_owner_run_data_2.c:D_8017F880
 src/engine/slus/actor_owner_run_data_2.c:D_8017F92C
 src/engine/slus/actor_owner_run_data_2.c:D_8017F930
 src/engine/slus/actor_owner_run_data_2.c:D_8017F944
-src/engine/slus/actor_owner_run_data_2.c:D_8017F944
 src/engine/slus/actor_owner_run_data_2.c:D_8017F960
 src/engine/slus/actor_owner_run_data_2.c:g_AnswerMessages
 src/engine/slus/actor_owner_run_data_2.c:g_AreaCellDrawHandlers
@@ -764,7 +762,6 @@ src/engine/slus/actor_owner_run_data_3.c:D_80181B34
 src/engine/slus/actor_owner_run_data_3.c:D_80181B34
 src/engine/slus/actor_owner_run_data_3.c:D_80181BDC
 src/engine/slus/actor_owner_run_data_3.c:D_80181C7C
-src/engine/slus/actor_owner_run_data_3.c:D_80181CA8
 src/engine/slus/actor_owner_run_data_3.c:D_80181CA8
 src/engine/slus/actor_owner_run_data_3.c:g_AreaClimbHeightOffsets
 src/engine/slus/actor_owner_run_data_3.c:g_AreaClimbRiseSteps
@@ -820,7 +817,6 @@ src/engine/slus/slus.h:D_8017F814
 src/engine/slus/slus.h:D_8017F880
 src/engine/slus/slus.h:D_8017F92C
 src/engine/slus/slus.h:D_8017F930
-src/engine/slus/slus.h:D_8017F944
 src/engine/slus/slus.h:D_8017F944
 src/engine/slus/slus.h:D_8017F960
 src/engine/slus/slus.h:D_8017F962
@@ -2460,7 +2456,6 @@ src/overlays/area/area030/04/area030_04.h:g_FishingTwoDigitFormat
 src/overlays/area/area030/04/area030_04.h:g_FishingUnknownLabel
 src/overlays/area/area030/04/area030_04.h:g_FishingWaitStepHandlers
 src/overlays/area/area030/04/area030_04.h:g_FishingWindowFills
-src/overlays/area/area030/04/area030_04.h:heading
 src/overlays/area/area030/04/area030_04.h:heading
 src/overlays/area/area030/04/area030_04.h:pad_01
 src/overlays/area/area030/04/area030_04.h:pad_05
@@ -4333,7 +4328,6 @@ src/overlays/area/area077/14/area077_14.h:D_801F6B48
 src/overlays/area/area077/14/area077_14.h:D_801F6B50
 src/overlays/area/area077/14/area077_14.h:D_801F6B58
 src/overlays/area/area077/14/area077_14.h:D_801F6B60
-src/overlays/area/area077/14/area077_14.h:D_801F6B60
 src/overlays/area/area077/14/area077_14.h:edges
 src/overlays/area/area077/14/area077_14.h:pad_D00
 src/overlays/area/area077/14/area077_14.h:spins
@@ -4910,7 +4904,6 @@ src/overlays/area/area086/13/area086_13.h:D_801F3668
 src/overlays/area/area086/13/area086_13.h:D_801F3670
 src/overlays/area/area086/13/area086_13.h:D_801F3674
 src/overlays/area/area086/13/area086_13.h:D_801F3674
-src/overlays/area/area086/13/area086_13.h:D_801F367C
 src/overlays/area/area086/13/area086_13.h:D_801F367C
 src/overlays/area/area086/13/area086_13.h:D_801F3684
 src/overlays/area/area086/13/area086_13.h:D_801F3684
@@ -5645,7 +5638,6 @@ src/overlays/area/area112/13/area112_13.h:D_801F4228
 src/overlays/area/area112/13/area112_13.h:D_801F4228
 src/overlays/area/area112/13/area112_13.h:D_801F4240
 src/overlays/area/area112/13/area112_13.h:D_801F4240
-src/overlays/area/area112/13/area112_13.h:D_801F4250
 src/overlays/area/area112/13/area112_13.h:D_801F4250
 src/overlays/area/area112/13/area112_13.h:D_801F4258
 src/overlays/area/area112/13/area112_13.h:D_801F4258
@@ -7040,13 +7032,11 @@ src/overlays/area/area166/13/area166_13.h:D_801F3718
 src/overlays/area/area166/13/area166_13.h:D_801F372C
 src/overlays/area/area166/13/area166_13.h:D_801F3738
 src/overlays/area/area166/13/area166_13.h:D_801F3748
-src/overlays/area/area166/13/area166_13.h:D_801F3748
 src/overlays/area/area166/13/area166_13.h:D_801F3940
 src/overlays/area/area166/13/area166_13.h:D_801F3941
 src/overlays/area/area166/13/payload.c:D_801F3718
 src/overlays/area/area166/13/payload.c:D_801F372C
 src/overlays/area/area166/13/payload.c:D_801F3738
-src/overlays/area/area166/13/payload.c:D_801F3748
 src/overlays/area/area166/13/payload.c:D_801F3748
 src/overlays/area/area166/13/payload.c:D_801F3940
 src/overlays/area/area166/13/payload.c:g_AreaExits
@@ -7066,14 +7056,12 @@ src/overlays/area/area167/13/area167_13.h:D_801F4A88
 src/overlays/area/area167/13/area167_13.h:D_801F4AA0
 src/overlays/area/area167/13/area167_13.h:D_801F4AB0
 src/overlays/area/area167/13/area167_13.h:D_801F4AC4
-src/overlays/area/area167/13/area167_13.h:D_801F4AC4
 src/overlays/area/area167/13/area167_13.h:D_801F68B4
 src/overlays/area/area167/13/area_myria_room.c:D_801F4A68
 src/overlays/area/area167/13/area_myria_room.c:D_801F4A88
 src/overlays/area/area167/13/area_myria_room.c:D_801F4A9C
 src/overlays/area/area167/13/area_myria_room.c:D_801F4AA0
 src/overlays/area/area167/13/area_myria_room.c:D_801F4AB0
-src/overlays/area/area167/13/area_myria_room.c:D_801F4AC4
 src/overlays/area/area167/13/area_myria_room.c:D_801F4AC4
 src/overlays/area/area167/13/area_myria_room.c:D_801F68B4
 src/overlays/area/area167/13/area_myria_room.c:g_AreaDefRows
@@ -7430,9 +7418,6 @@ src/overlays/area/area173/14/area173_14.h:D_801F4EEC
 src/overlays/area/area173/14/area173_14.h:D_801F4EF4
 src/overlays/area/area173/14/area173_14.h:D_801F4F14
 src/overlays/area/area173/14/area173_14.h:D_801F52E8
-src/overlays/area/area173/14/area173_14.h:D_801F52E8
-src/overlays/area/area173/14/area173_14.h:D_801F52E9
-src/overlays/area/area173/14/area173_14.h:D_801F52E9
 src/overlays/area/area173/14/area173_14.h:D_801F52F0
 src/overlays/area/area173/14/area173_14.h:D_801F5304
 src/overlays/area/area173/14/area173_14.h:D_801F5308
@@ -7453,7 +7438,6 @@ src/overlays/area/area173/14/payload.c:D_801F4ED4
 src/overlays/area/area173/14/payload.c:D_801F4EEC
 src/overlays/area/area173/14/payload.c:D_801F4EF4
 src/overlays/area/area173/14/payload.c:D_801F4F14
-src/overlays/area/area173/14/payload.c:D_801F52E8
 src/overlays/area/area173/14/payload.c:D_801F52E8
 src/overlays/area/area173/14/payload.c:D_801F52F0
 src/overlays/area/area173/14/payload.c:D_801F5304
@@ -8813,10 +8797,8 @@ src/overlays/bmagic/magic013/03/snap_spark_handlers.c:g_BMagicSnapSparkStepHandl
 src/overlays/bmagic/magic015/00/flying_kick.c:handlers
 src/overlays/bmagic/magic015/00/flying_kick.c:handlers
 src/overlays/bmagic/magic015/00/magic015_00.h:D_801F1640
-src/overlays/bmagic/magic015/00/magic015_00.h:D_801F1640
 src/overlays/bmagic/magic015/00/magic015_00.h:g_BMagicChargeImageStepHandlers
 src/overlays/bmagic/magic015/00/magic015_00.h:g_BMagicFlyingKickImageStepHandlers
-src/overlays/bmagic/magic015/00/overlay_data.c:D_801F1640
 src/overlays/bmagic/magic015/00/overlay_data.c:D_801F1640
 src/overlays/bmagic/magic015/00/overlay_data.c:g_BMagicEffectModeHandlers
 src/overlays/bmagic/magic015/00/overlay_header_data.c:g_BMagicChargeImageStepHandlers
@@ -9751,7 +9733,6 @@ src/overlays/boss/boss008/16/boss008_16.c:g_BossKassenScriptHandlers
 src/overlays/boss/boss008/16/boss008_16.c:g_BossModeHandlers
 src/overlays/boss/boss008/16/boss008_16.c:g_BossStepHandlers
 src/overlays/boss/boss008/16/boss008_16.c:g_BossTorastScriptHandlers
-src/overlays/boss/boss008/16/boss008_16.c:ring
 src/overlays/boss/boss008/16/boss008_16.c:ring
 src/overlays/boss/boss008/16/boss008_16.h:g_BossDefeatSubStepHandlers
 src/overlays/boss/boss008/16/boss008_16.h:g_BossDissolveColors
@@ -10937,7 +10918,6 @@ src/overlays/menu/start/08/new_game_characters.c:D_801ED138
 src/overlays/menu/start/08/new_game_characters.c:D_801ED5D4
 src/overlays/menu/start/08/new_game_characters.c:D_801ED690
 src/overlays/menu/start/08/new_game_characters.c:D_801ED694
-src/overlays/menu/start/08/new_game_characters.c:D_801ED694
 src/overlays/menu/start/08/new_game_characters.c:D_801ED878
 src/overlays/menu/start/08/new_game_characters.c:g_FormationCells
 src/overlays/menu/start/08/new_game_characters.c:g_FormationCells
@@ -11141,7 +11121,6 @@ src/overlays/menu/start/08/start_08.h:D_801ED204
 src/overlays/menu/start/08/start_08.h:D_801ED5D4
 src/overlays/menu/start/08/start_08.h:D_801ED5DC
 src/overlays/menu/start/08/start_08.h:D_801ED690
-src/overlays/menu/start/08/start_08.h:D_801ED694
 src/overlays/menu/start/08/start_08.h:D_801ED694
 src/overlays/menu/start/08/start_08.h:D_801ED878
 src/overlays/menu/start/08/start_08.h:back
