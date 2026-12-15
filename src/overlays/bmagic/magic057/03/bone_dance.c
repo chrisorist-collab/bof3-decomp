@@ -305,7 +305,7 @@ MATCH static void BMagic_BoneDanceShakeUp(void) {
 
 /* Shake step 2: clears the effect. */
 /* func_801EF81C */
-MATCH static void Effect_End_801EF81C(void) {
+MATCH static void BMagic_BoneDanceShakeEnd(void) {
     Effect_Reset();
 }
 
@@ -389,7 +389,7 @@ static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceBoneStepHandlers = {
 };
 /* D_801EEC38 */
 static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceShakeStepHandlers = {
-    {BMagic_BoneDanceShakeStart, BMagic_BoneDanceShakeRun, Effect_End_801EF81C}
+    {BMagic_BoneDanceShakeStart, BMagic_BoneDanceShakeRun, BMagic_BoneDanceShakeEnd}
 };
 /* D_801EEC44 */
 static const BMagicBoneDanceStepHandlers s_BMagicBoneDanceGroundStepHandlers = {

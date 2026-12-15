@@ -27,7 +27,7 @@ BMagic_PrismDrawWave = { addr = 0x801EF330, type = "func", source = "Draws a ful
 BMagic_PrismFlashUpdate = { addr = 0x801EF7F8, type = "func", source = "Dispatches the prism flash steps and draws the full-screen flash quad." }
 BMagic_PrismFlashWait = { addr = 0x801EF870, type = "func", source = "Waits for the prism wave to begin fading before triggering the screen flash." }
 Effect_CountUpByTwoAndStep = { addr = 0x801EF8C4, type = "func", source = "Counts the effect timer (byte 0x09) up by two and advances header.step (byte 0x02) at 16 in magic111." }
-Effect_TickOnTimerZero_801EF914 = { addr = 0x801EF914, type = "func", source = "Counts the effect timer (byte 0x09) down by 2 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic111." }
+BMagic_PrismFlashHold = { addr = 0x801EF914, type = "func", source = "Counts the effect timer (byte 0x09) down by 2 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic111." }
 BMagic_PrismDrawFlash = { addr = 0x801EF970, type = "func", source = "Draws the full-screen flash quad for the prism effect." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFA9C, type = "Callback", size = 0xC, source = "Handlers of magic111, run by header.mode (byte 0x01)." }
 s_BMagicPrismWaveStepHandlers = { addr = 0x801EFAA8, type = "Callback", size = 0x10, source = "Step handlers of the effect, run by header.step (byte 0x02) through SYS_DISPATCH_BYTE." }

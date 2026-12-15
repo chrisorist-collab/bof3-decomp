@@ -36,7 +36,7 @@ Effect_End = { addr = 0x801EF874, type = "func", source = "same body as emi/bmag
 BMagic_DisembowelShadowUpdate = { addr = 0x801EF894, type = "func", source = "Disembowel effect routine: shadow run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DisembowelShadowStart = { addr = 0x801EF928, type = "func", source = "Disembowel effect routine: shadow start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DisembowelShadowApproach = { addr = 0x801EFA70, type = "func", source = "Disembowel effect routine: shadow approach. Role read from the body, with the port's routine at the same address as evidence." }
-Effect_End_801EFAD4 = { addr = 0x801EFAD4, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
+BMagic_DisembowelShadowEnd = { addr = 0x801EFAD4, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 BMagic_DisembowelSlashRun = { addr = 0x801EFAF4, type = "func", source = "Disembowel effect routine: slash run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DisembowelSlashStart = { addr = 0x801EFBA0, type = "func", source = "Disembowel effect routine: slash start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DisembowelSlashPlay = { addr = 0x801EFD10, type = "func", source = "Plays a Disembowel slash animation and marks damage on the final hit." }

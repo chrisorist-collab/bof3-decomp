@@ -214,7 +214,7 @@ MATCH static void BMagic_SacrificeShadowUpdate(void) {
 }
 
 /* func_801EFAD8 */
-MATCH static void Effect_CopyBattlerCoords_801EFAD8(void) {
+MATCH static void BMagic_SacrificeCopyCoords(void) {
     BMAGIC_COPY_BATTLER_COORDS();
 }
 
@@ -432,5 +432,5 @@ static Callback s_BMagicSacrificeDomeStepHandlers[3] = {Effect_CopyBattlerCoords
                                                         BMagic_SacrificeDomeEnd};
 
 /* D_801F0760 */
-static Callback s_BMagicSacrificeShadowStepHandlers[4] = {Effect_CopyBattlerCoords_801EFAD8, BMagic_SacrificeShadowGrow,
+static Callback s_BMagicSacrificeShadowStepHandlers[4] = {BMagic_SacrificeCopyCoords, BMagic_SacrificeShadowGrow,
                                                           Effect_HoldShadowStep, Effect_CountDownTimerCapped};

@@ -21,7 +21,7 @@ BMagic_WeretigerBurst = { addr = 0x801EEFF8, type = "func", source = "Weretiger 
 BMagic_DoNothing = { addr = 0x801EF0D8, type = "func", source = "empty" }
 BMagic_WeretigerCopyAlloc = { addr = 0x801EF0E0, type = "func", source = "Allocates one copy effect and copies the active party member's record into it in magic064 (Weretiger)." }
 BMagic_WeretigerFreeFadeTarget = { addr = 0x801EF20C, type = "func", source = "waits then frees the fade palette target" }
-BMagic_DoNothing_801EF29C = { addr = 0x801EF29C, type = "func", source = "empty" }
+BMagic_WeretigerIdle = { addr = 0x801EF29C, type = "func", source = "empty" }
 BMagic_WeretigerLoadForm = { addr = 0x801EF2A4, type = "func", source = "Weretiger effect routine: load form. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerFadeIn = { addr = 0x801EF3C8, type = "func", source = "Weretiger effect routine: fade in. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_WeretigerWaitScript = { addr = 0x801EF570, type = "func", source = "Weretiger effect routine: wait script. Role read from the body, with the port's routine at the same address as evidence." }

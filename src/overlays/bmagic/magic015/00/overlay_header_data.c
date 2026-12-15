@@ -7,12 +7,12 @@ BMagicFlyingKickModeHandlers g_BMagicChargeTaskModeHandlers ALIGNED(4) = {
 };
 /* D_801EEC14 */
 BMagicFlyingKickModeHandlers g_BMagicAirRaidModeHandlers ALIGNED(4) = {
-    {(Callback)BMagic_ChargeCopyBattler, (Callback)BMagic_ChargeEnd_801EF594, (Callback)Effect_StartPlaying_801EF610,
+    {(Callback)BMagic_ChargeCopyBattler, (Callback)BMagic_AirRaidEnd, (Callback)BMagic_AirRaidStartPlay,
      (Callback)Effect_PlayOnce}
 };
 /* D_801EEC24 */
 BMagicFlyingKickModeHandlers g_BMagicFlyingKickTaskModeHandlers ALIGNED(4) = {
-    {(Callback)BMagic_FlyingKickInit, (Callback)BMagic_FlyingKickEnd, (Callback)Effect_StartPlaying_801EF9B0,
+    {(Callback)BMagic_FlyingKickInit, (Callback)BMagic_FlyingKickEnd, (Callback)BMagic_FlyingKickStartPlay,
      (Callback)Effect_PlayOnce}
 };
 /* D_801EEC34 */
@@ -28,13 +28,12 @@ BMagicChargeTrailStepHandlers g_BMagicChargeTrailStepHandlers ALIGNED(4) = {
 };
 /* D_801EEC68 */
 Callback g_BMagicChargeImageStepHandlers[7] ALIGNED(4) = {
-    (Callback)BMagic_ChargeImageStart,  (Callback)BMagic_ChargeImageRise,
-    (Callback)BMagic_ChargeImageStrike, (Callback)BMagic_ChargeImageFall,
-    (Callback)BMagic_ChargeImageRejoin, (Callback)BMagic_FlyingKickImageRejoin_801F0A94,
+    (Callback)BMagic_ChargeImageStart, (Callback)BMagic_ChargeImageRise,   (Callback)BMagic_ChargeImageStrike,
+    (Callback)BMagic_ChargeImageFall,  (Callback)BMagic_ChargeImageRejoin, (Callback)BMagic_ChargeImageReturn,
     (Callback)BMagic_ChargeImageFade};
 /* D_801EEC84 */
 Callback g_BMagicFlyingKickImageStepHandlers[7] ALIGNED(4) = {
     (Callback)BMagic_FlyingKickImageStart,  (Callback)BMagic_FlyingKickImageRise,
     (Callback)BMagic_FlyingKickImageStrike, (Callback)BMagic_FlyingKickImageFall,
     (Callback)BMagic_FlyingKickImageRejoin, (Callback)BMagic_FlyingKickImageFade,
-    (Callback)Effect_End_801F1230};
+    (Callback)BMagic_FlyingKickImageEnd};

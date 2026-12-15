@@ -83,11 +83,11 @@ MATCH static void BMagic_RestLighten(void) {
 }
 
 /* func_801EF344 */
-MATCH static void Effect_PlayOnce_801EF344(void) {
+MATCH static void BMagic_RestTintPlayOnce(void) {
     BATTLE_PLAY_ONCE();
 }
 
 /* D_801EEC14 */
 static const BMagicRestFadeStepHandlers g_BMagicRestTintStepHandlers = {
-    {Effect_StartPaletteFade, BMagic_RestDarken, BMagic_RestLighten, Effect_PlayOnce_801EF344}
+    {Effect_StartPaletteFade, BMagic_RestDarken, BMagic_RestLighten, BMagic_RestTintPlayOnce}
 };

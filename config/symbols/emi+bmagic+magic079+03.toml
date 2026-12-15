@@ -28,9 +28,9 @@ BMagic_DrainOrbCPlace = { addr = 0x801EFC74, type = "func", source = "Drain effe
 Effect_CountUpAndStep = { addr = 0x801EFCDC, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic079 (Drain)." }
 BMagic_DrainOrbCWait = { addr = 0x801EFD2C, type = "func", source = "Counts the timer down and advances when the effect battler's ticker equals the mode in magic079 (Drain)." }
 BMagic_DrainOrbCEnd = { addr = 0x801EFD84, type = "func", source = "Counts the timer and counter down; at 4 lowers the active ticker and clears the effect in magic079 (Drain)." }
-BMagic_DrainOrbDiscRun_801EFE00 = { addr = 0x801EFE00, type = "func", source = "dispatches the step table then draws with BMagic_DrainOrbDrawDisc" }
+BMagic_DrainOrbDiscUpdate = { addr = 0x801EFE00, type = "func", source = "dispatches the step table then draws with BMagic_DrainOrbDrawDisc" }
 BMagic_DrainOrbDiscPlace = { addr = 0x801EFE88, type = "func", source = "After its delay copies the active actor's position, sets the counter to 4 and advances in magic079 (Drain)." }
-Effect_CountUpAndStep_801EFF08 = { addr = 0x801EFF08, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic079 (Drain)." }
+BMagic_DrainOrbCountUp = { addr = 0x801EFF08, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 16 in magic079 (Drain)." }
 BMagic_DrainOrbDiscWait = { addr = 0x801EFF58, type = "func", source = "Raises the timer and advances when the effect battler's ticker equals the mode in magic079 (Drain)." }
 BMagic_DrainOrbDiscEnd = { addr = 0x801EFFB0, type = "func", source = "Raises the timer and lowers the counter; at 4 lowers the active ticker and clears the effect in magic079 (Drain)." }
 BMagic_DrainOrbDrawDisc = { addr = 0x801F002C, type = "func", source = "Drain effect routine: orb draw disc. Role read from the body, with the port's routine at the same address as evidence." }

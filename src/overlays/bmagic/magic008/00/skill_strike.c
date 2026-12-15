@@ -144,15 +144,14 @@ MATCH void BMagic_SkillStrikeDashEnd(void) {
 }
 
 /* func_801EF728 */
-MATCH void Effect_StartPlaying_801EF728(void) {
+MATCH void BMagic_SkillStrikeDashStartPlay(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();
 }
 
-/* BMagic_SkillStrikeGrowUpdate_801EF75C */
 /* func_801EF75C */
-MATCH static void BMagic_SkillStrikeGrowUpdate_801EF75C(void) {
+MATCH static void BMagic_SkillStrikeSurgeUpdate(void) {
     BMagicSkillStrikeStepHandlers handlers;
 
     handlers = g_BMagicSkillStrikeSurgeModeHandlers;
@@ -188,7 +187,7 @@ MATCH void BMagic_SkillStrikeTwoBlowsEnd(void) {
 }
 
 /* func_801EFA40 */
-MATCH void Effect_StartPlaying_801EFA40(void) {
+MATCH void BMagic_SkillStrikeTwoBlowsStartPlay(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();
@@ -234,7 +233,7 @@ MATCH void BMagic_SkillStrikeThreeBlowsEnd(void) {
 }
 
 /* func_801EFCFC */
-MATCH void Effect_StartPlaying_801EFCFC(void) {
+MATCH void BMagic_SkillStrikeThreeBlowsStartPlay(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();
@@ -640,7 +639,7 @@ MATCH void BMagic_SkillStrikeDashFade(void) {
 }
 
 /* func_801F1274 */
-MATCH void Effect_End_801F1274(void) {
+MATCH void BMagic_SkillStrikeDashClear(void) {
     Effect_Reset();
 }
 
@@ -677,7 +676,7 @@ MATCH void BMagic_SkillStrikeTwoBlowsHit(void) {
 }
 
 /* func_801F16E8 */
-MATCH void Effect_End_801F16E8(void) {
+MATCH void BMagic_SkillStrikeTwoBlowsClear(void) {
     Effect_Reset();
 }
 
@@ -686,7 +685,7 @@ MATCH void BMagic_SkillStrikeThreeBlowsRun(void){
     BMAGIC_DISPATCH_STEPS_GRID_IF_ALIVE(BMagicSkillStrikeThreeBlowsStepHandlers, g_BMagicSkillStrikeComboStepHandlers)}
 
 /* func_801F17BC */
-MATCH void Effect_SetDuration_801F17BC(void) {
+MATCH void BMagic_SkillStrikeThreeBlowsStart(void) {
     BMAGIC_RELOAD_TIMER_AND_STEP();
 }
 
@@ -721,6 +720,6 @@ MATCH void BMagic_SkillStrikeThreeBlowsHit(void) {
 }
 
 /* func_801F1BCC */
-MATCH void Effect_End_801F1BCC(void) {
+MATCH void BMagic_SkillStrikeThreeBlowsClear(void) {
     Effect_Reset();
 }

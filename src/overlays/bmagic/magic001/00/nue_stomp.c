@@ -24,12 +24,12 @@ static const BMagicNueStompChildStepHandlers s_BMagicNueStompChildStepHandlers =
      BMagic_NueStompChildCrouch, BMagic_NueStompChildBounce, BMagic_NueStompFall, BMagic_NueStompChildStomp,
      BMagic_NueStompChildLand, BMagic_NueStompChildDim, BMagic_NueStompChildFade}
 };
-static void BMagic_NueStompEndWhenChildDone_801EFA14(void);
+static void BMagic_NueStompJumpEndWhenDone(void);
 static void BMagic_NueStompJumpStart(void);
 
 /* D_801EEC3C */
 static const BMagicNueStompJumpStepHandlers s_BMagicNueStompJumpStepHandlers = {
-    {BMagic_NueStompJumpStart, BMagic_NueStompEndWhenChildDone_801EFA14, Effect_StartPlaying_801EFA84}
+    {BMagic_NueStompJumpStart, BMagic_NueStompJumpEndWhenDone, BMagic_NueStompJumpStartPlay}
 };
 static void BMagic_NueStompJumpChildBegin(void);
 static void BMagic_NueStompJumpChildDim(void);
@@ -311,12 +311,12 @@ MATCH static void BMagic_NueStompJumpStart(void) {
 }
 
 /* func_801EFA14 */
-MATCH static void BMagic_NueStompEndWhenChildDone_801EFA14(void) {
+MATCH static void BMagic_NueStompJumpEndWhenDone(void) {
     BMagic_ClearWorkFlagsAndStep();
 }
 
 /* func_801EFA84 */
-MATCH void Effect_StartPlaying_801EFA84(void) {
+MATCH void BMagic_NueStompJumpStartPlay(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();

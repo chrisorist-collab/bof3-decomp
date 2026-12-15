@@ -19,7 +19,7 @@ MATCH void BMagic_CombustionSparkEnd(void) {
 }
 
 /* func_801F0168 */
-MATCH void Effect_SetActorMatrix_801F0168(void) {
+MATCH void BMagic_CombustionSetSparkMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;

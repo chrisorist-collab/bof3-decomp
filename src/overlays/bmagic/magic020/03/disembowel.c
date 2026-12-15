@@ -268,7 +268,7 @@ MATCH static void BMagic_DisembowelShadowApproach(void) {
 }
 
 /* func_801EFAD4 */
-MATCH static void Effect_End_801EFAD4(void) {
+MATCH static void BMagic_DisembowelShadowEnd(void) {
     Effect_Reset();
 }
 
@@ -354,7 +354,7 @@ static const BMagicDisembowelLeadStepHandlers s_BMagicDisembowelLeadStepHandlers
 };
 /* D_801EEC3C */
 static const BMagicDisembowelShadowStepHandlers s_BMagicDisembowelShadowStepHandlers = {
-    {BMagic_DisembowelShadowStart, BMagic_DisembowelShadowApproach, Effect_End_801EFAD4}
+    {BMagic_DisembowelShadowStart, BMagic_DisembowelShadowApproach, BMagic_DisembowelShadowEnd}
 };
 
 /* D_801EFEB8 */

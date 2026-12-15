@@ -235,7 +235,7 @@ MATCH static void BMagic_ElementalStrikeCopyPlay(void) {
 #include "overlays/bmagic/shared/Effect_LowerTickerStepOnReady.inc.c"
 
 /* func_801EFAD4 */
-MATCH static void Effect_End_801EFAD4(void) {
+MATCH static void BMagic_ElementalStrikeCopyEnd(void) {
     Effect_Reset();
 }
 
@@ -299,5 +299,5 @@ MATCH void BMagic_ElementalStrikeBurst(void) {
 
 /* D_801EEC18 */
 static const BMagicElementalStrikeCopyStepHandlers s_BMagicElementalStrikeCopyStepHandlers = {
-    {Effect_SetDuration, BMagic_ElementalStrikeCopyPlay, Effect_LowerTickerStepOnReady, Effect_End_801EFAD4}
+    {Effect_SetDuration, BMagic_ElementalStrikeCopyPlay, Effect_LowerTickerStepOnReady, BMagic_ElementalStrikeCopyEnd}
 };

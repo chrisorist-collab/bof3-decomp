@@ -459,7 +459,7 @@ MATCH static void BMagic_MindSwordFlashGrow(void) {
 #include "overlays/bmagic/shared/Effect_NextStepOnLastTick.inc.c"
 
 /* func_801F0684 */
-MATCH static void Effect_TickOnTimerZero_801F0684(void) {
+MATCH static void BMagic_MindSwordFlashHold(void) {
     PartyMember* work;
 
     BMAGIC_TICK_ON_TIMER_ZERO(EFFECT_TIMER_TICK);
@@ -513,8 +513,7 @@ static const BMagicMindSwordSparkStepHandlers s_BMagicMindSwordSparkStepHandlers
 };
 /* D_801EEC28 */
 static const BMagicMindSwordFlashStepHandlers s_BMagicMindSwordFlashStepHandlers = {
-    {BMagic_MindSwordFlashPlace, BMagic_MindSwordFlashGrow, Effect_NextStepOnLastTick,
-     Effect_TickOnTimerZero_801F0684}
+    {BMagic_MindSwordFlashPlace, BMagic_MindSwordFlashGrow, Effect_NextStepOnLastTick, BMagic_MindSwordFlashHold}
 };
 
 /* D_801F0A24 */

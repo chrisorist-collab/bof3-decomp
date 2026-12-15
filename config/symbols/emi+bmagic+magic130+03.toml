@@ -20,7 +20,7 @@ BMagic_VenomSpriteFade = { addr = 0x801EF1E0, type = "func", source = "Darkens a
 BMagic_VenomRingUpdate = { addr = 0x801EF284, type = "func", source = "Venom effect routine: ring run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_VenomRingStart = { addr = 0x801EF354, type = "func", source = "Venom effect routine: ring start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_VenomRingGrow = { addr = 0x801EF3DC, type = "func", source = "Venom effect routine: ring grow. Role read from the body, with the port's routine at the same address as evidence." }
-Effect_CountDownTimerStep_801EF42C = { addr = 0x801EF42C, type = "func", source = "Counts the effect timer (byte 0x09) down and advances header.step (byte 0x02) at zero in magic130 (Venom)." }
+BMagic_VenomRingHold = { addr = 0x801EF42C, type = "func", source = "Counts the effect timer (byte 0x09) down and advances header.step (byte 0x02) at zero in magic130 (Venom)." }
 Effect_WaitThenEnd = { addr = 0x801EF478, type = "func", source = "Counts the effect counter (byte 0x0A) down; at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic130 (Venom)." }
 BMagic_VenomRingDrawFan = { addr = 0x801EF4D4, type = "func", source = "Venom effect routine: ring draw fan. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_VenomRingDrawBand = { addr = 0x801EF730, type = "func", source = "Venom effect routine: ring draw band. Role read from the body, with the port's routine at the same address as evidence." }

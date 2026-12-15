@@ -12,18 +12,18 @@ BMagicSkillStrikeModeHandlers g_BMagicSkillStrikeGlowModeHandlers ALIGNED(4) = {
 };
 /* D_801EEC20 */
 BMagicSkillStrikeStepHandlers g_BMagicSkillStrikeDashModeHandlers ALIGNED(4) = {
-    {(Callback)BMagic_SkillStrikeDashInit, (Callback)BMagic_SkillStrikeDashEnd, (Callback)Effect_StartPlaying_801EF728,
-     (Callback)Effect_PlayOnce}
+    {(Callback)BMagic_SkillStrikeDashInit, (Callback)BMagic_SkillStrikeDashEnd,
+     (Callback)BMagic_SkillStrikeDashStartPlay, (Callback)Effect_PlayOnce}
 };
 /* D_801EEC30 */
 BMagicSkillStrikeStepHandlers g_BMagicSkillStrikeSurgeModeHandlers ALIGNED(4) = {
     {(Callback)BMagic_SkillStrikeTwoBlowsInit, (Callback)BMagic_SkillStrikeTwoBlowsEnd,
-     (Callback)Effect_StartPlaying_801EFA40, (Callback)Effect_PlayOnce}
+     (Callback)BMagic_SkillStrikeTwoBlowsStartPlay, (Callback)Effect_PlayOnce}
 };
 /* D_801EEC40 */
 BMagicSkillStrikeModeHandlers g_BMagicSkillStrikeThreeBlowsStepHandlers ALIGNED(4) = {
     {(Callback)BMagic_SkillStrikeThreeBlowsInit, (Callback)BMagic_SkillStrikeThreeBlowsEnd,
-     (Callback)Effect_StartPlaying_801EFCFC}
+     (Callback)BMagic_SkillStrikeThreeBlowsStartPlay}
 };
 /* D_801EEC4C */
 BMagicSkillStrikeModeHandlers g_BMagicSkillStrikeModeHandlers ALIGNED(4) = {
@@ -50,19 +50,19 @@ BMagicSkillStrikeStepHandlers g_BMagicSkillStrikeStepHandlers ALIGNED(4) = {
 BMagicSkillStrikeSequenceStepHandlers g_BMagicSkillStrikeDashStepHandlers ALIGNED(4) = {
     {(Callback)BMagic_SkillStrikeDashStart, (Callback)BMagic_SkillStrikeDashFlicker,
      (Callback)BMagic_SkillStrikeDashStrike, (Callback)BMagic_SkillStrikeDashWait, (Callback)BMagic_SkillStrikeDashFade,
-     (Callback)Effect_End_801F1274}
+     (Callback)BMagic_SkillStrikeDashClear}
 };
 /* D_801EECAC */
 BMagicSkillStrikeTwoBlowsStepHandlers g_BMagicSkillStrikeTwoBlowsStepHandlers ALIGNED(4) = {
     {(Callback)Effect_SetDuration, (Callback)BMagic_SkillStrikeTwoBlowsStrike, (Callback)BMagic_SkillStrikeTwoBlowsWait,
      (Callback)BMagic_SkillStrikeTwoBlowsHit, (Callback)BMagic_SkillStrikeTwoBlowsStrike,
-     (Callback)BMagic_SkillStrikeTwoBlowsWait, (Callback)Effect_End_801F16E8}
+     (Callback)BMagic_SkillStrikeTwoBlowsWait, (Callback)BMagic_SkillStrikeTwoBlowsClear}
 };
 /* D_801EECC8 */
 BMagicSkillStrikeThreeBlowsStepHandlers g_BMagicSkillStrikeComboStepHandlers ALIGNED(4) = {
-    {(Callback)Effect_SetDuration_801F17BC, (Callback)BMagic_SkillStrikeThreeBlowsStrike,
+    {(Callback)BMagic_SkillStrikeThreeBlowsStart, (Callback)BMagic_SkillStrikeThreeBlowsStrike,
      (Callback)BMagic_SkillStrikeThreeBlowsWait, (Callback)BMagic_SkillStrikeThreeBlowsHit,
      (Callback)BMagic_SkillStrikeThreeBlowsStrike, (Callback)BMagic_SkillStrikeThreeBlowsWait,
      (Callback)BMagic_SkillStrikeThreeBlowsHit, (Callback)BMagic_SkillStrikeThreeBlowsStrike,
-     (Callback)BMagic_SkillStrikeThreeBlowsWait, (Callback)Effect_End_801F1BCC}
+     (Callback)BMagic_SkillStrikeThreeBlowsWait, (Callback)BMagic_SkillStrikeThreeBlowsClear}
 };

@@ -226,7 +226,7 @@ MATCH static void BMagic_BoneDartShadowFade(void) {
 }
 
 /* func_801EF8A4 */
-MATCH static void Effect_TickDownAndClear_801EF8A4(void) {
+MATCH static void BMagic_BoneDartShadowClear(void) {
     EFFECT_TICK_DOWN_AND_CLEAR();
 }
 
@@ -239,5 +239,4 @@ static Callback s_BMagicBoneDartShaftHandlers[BMAGIC_BONE_DART_STEP_COUNT] = {
     BMagic_BoneDartShaftStart, BMagic_BoneDartShaftFly, BMagic_BoneDartShaftBounce, Effect_TickDownAndClear};
 /* D_801EF8F0 */
 static Callback s_BMagicBoneDartShadowHandlers[BMAGIC_BONE_DART_STEP_COUNT] = {
-    BMagic_BoneDartShadowStart, BMagic_BoneDartShadowFollow, BMagic_BoneDartShadowFade,
-    Effect_TickDownAndClear_801EF8A4};
+    BMagic_BoneDartShadowStart, BMagic_BoneDartShadowFollow, BMagic_BoneDartShadowFade, BMagic_BoneDartShadowClear};

@@ -30,7 +30,7 @@ BMagic_BoneDanceShakeStart = { addr = 0x801EF5BC, type = "func", source = "Shake
 BMagic_BoneDanceShakeRun = { addr = 0x801EF620, type = "func", source = "Shake step 1: runs the shake phase, moves the camera by its offset, and at the end of each of 3 shakes queues the sound again; after the third it advances the task." }
 BMagic_BoneDanceShakeDown = { addr = 0x801EF7A0, type = "func", source = "Shake phase 0: lowers the camera offset to -3, then switches to the rise phase." }
 BMagic_BoneDanceShakeUp = { addr = 0x801EF7E0, type = "func", source = "Shake phase 1: raises the camera offset back to 0, then switches to the drop phase." }
-Effect_End_801EF81C = { addr = 0x801EF81C, type = "func", source = "Shake step 2: clears the effect." }
+BMagic_BoneDanceShakeEnd = { addr = 0x801EF81C, type = "func", source = "Shake step 2: clears the effect." }
 BMagic_BoneDanceGroundUpdate = { addr = 0x801EF83C, type = "func", source = "Runs the ground step that header.step selects with the battle script table set, and draws it until the first bone has ended (the task's byte 0x0A is 0)." }
 BMagic_BoneDanceGroundStart = { addr = 0x801EF900, type = "func", source = "Ground step 0: places the actor on the ground height at the effect battler and starts script 0 dark." }
 BMagic_BoneDanceGroundFollow = { addr = 0x801EFA38, type = "func", source = "Ground step 1: keeps the actor on the ground height at the effect battler until that effect ends." }

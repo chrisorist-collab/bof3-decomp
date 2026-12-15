@@ -3,7 +3,7 @@
 
 #include "overlays/bmagic/shared/Effect_SetActorMatrixQuarterRoll.inc.c"
 
-static void Effect_SetActorMatrix_801F1DC0(void);
+static void BMagic_AccessionSetGlowMatrix(void);
 static void BMagic_DrawGlowRingInner(void);
 static void BMagic_DrawGlowRingOuter(void);
 
@@ -125,7 +125,7 @@ MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask
 MATCH static void BMagic_AccessionGlowUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicAccessionGlowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Effect_SetActorMatrix_801F1DC0();
+        BMagic_AccessionSetGlowMatrix();
         BMagic_DrawGlowRingInner();
         BMagic_DrawGlowRingOuter();
         PopMatrix();
@@ -166,7 +166,7 @@ MATCH void BMagic_AccessionGlowGrow(void) {
 #include "overlays/bmagic/shared/Effect_RiseUntilTimerZero.inc.c"
 
 /* func_801F1DC0 */
-MATCH static void Effect_SetActorMatrix_801F1DC0(void) {
+MATCH static void BMagic_AccessionSetGlowMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;

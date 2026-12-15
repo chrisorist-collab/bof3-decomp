@@ -47,7 +47,7 @@ BMagic_KaiserBreathBeamStart = { addr = 0x801F0BCC, type = "func", source = "Pla
 BMagic_KaiserBreathBeamGrow = { addr = 0x801F0C4C, type = "func", source = "Widens the beam until it reaches its full radius." }
 BMagic_KaiserBreathBeamHold = { addr = 0x801F0C98, type = "func", source = "Counts the effect counter (byte 0x0A) down and advances header.step (byte 0x02) at zero in magic131 (KaiserBreath)." }
 BMagic_KaiserBreathBeamEnd = { addr = 0x801F0CE4, type = "func", source = "Widens the beam while it fades and ends it." }
-Effect_SetActorMatrix_801F0D44 = { addr = 0x801F0D44, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic131 (KaiserBreath)." }
+BMagic_KaiserBreathSetBeamMatrix = { addr = 0x801F0D44, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic131 (KaiserBreath)." }
 BMagic_KaiserBreathDrawBeam = { addr = 0x801F0DF4, type = "func", source = "Draws the beam as a ring of 16 textured quads along the view depth." }
 BMagic_KaiserBreathUpdateParticle = { addr = 0x801F10F4, type = "func", source = "Runs the orb or spark handler the particle's mode selects." }
 BMagic_KaiserBreathUpdateOrb = { addr = 0x801F1138, type = "func", source = "Runs the orb's step and draws its glow once it has started." }

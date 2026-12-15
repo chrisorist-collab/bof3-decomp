@@ -20,7 +20,7 @@ static inline void BMagic_ClearWorkFlagsAndStep(void) {
 }
 
 void Effect_PrimeTintOnScriptReady(void);
-void Effect_StartPlaying_801EFA84(void);
+void BMagic_NueStompJumpStartPlay(void);
 
 void BMagic_NueStompStart(void);
 void BMagic_NueStompEndWhenChildDone(void);

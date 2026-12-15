@@ -28,7 +28,7 @@ BMagic_SacrificeDomeEnd = { addr = 0x801EF37C, type = "func", source = "Widens t
 Effect_SetActorMatrix = { addr = 0x801EF410, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic056 (Sacrifice)." }
 BMagic_SacrificeDrawDome = { addr = 0x801EF4C0, type = "func", source = "Draws the textured dome as eight bands of 32 additive quads, each band shaded by how far the counter (byte 0x09) has passed it." }
 BMagic_SacrificeShadowUpdate = { addr = 0x801EFA50, type = "func", source = "Runs the shadow's step and draws the shadow disc." }
-Effect_CopyBattlerCoords_801EFAD8 = { addr = 0x801EFAD8, type = "func", source = "Copies the position of g_BattleEffectBattler into the effect, clears the effect timer (byte 0x09) and counter (byte 0x0A) and advances header.step (byte 0x02) in magic056 (Sacrifice)." }
+BMagic_SacrificeCopyCoords = { addr = 0x801EFAD8, type = "func", source = "Copies the position of g_BattleEffectBattler into the effect, clears the effect timer (byte 0x09) and counter (byte 0x0A) and advances header.step (byte 0x02) in magic056 (Sacrifice)." }
 BMagic_SacrificeShadowGrow = { addr = 0x801EFB38, type = "func", source = "Counts the shadow's timer up by 2 and its radius counter by 1 until 12." }
 Effect_HoldShadowStep = { addr = 0x801EFBA4, type = "func", source = "Counts the effect timer (byte 0x09) up and advances header.step (byte 0x02) at 30 in magic056 (Sacrifice)." }
 Effect_CountDownTimerCapped = { addr = 0x801EFBF4, type = "func", source = "Raises the effect timer (byte 0x09) up to 0x2E, counts the effect counter (byte 0x0A) down and at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic056 (Sacrifice)." }

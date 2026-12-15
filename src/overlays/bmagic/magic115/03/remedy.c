@@ -207,7 +207,7 @@ MATCH static void BMagic_RemedyMoteDim(void) {
 }
 
 /* func_801EF888 */
-MATCH static void Effect_TickDownAndClear_801EF888(void) {
+MATCH static void BMagic_RemedyMoteFadeOut(void) {
     EFFECT_TICK_DOWN_AND_CLEAR();
 }
 
@@ -218,5 +218,5 @@ Callback g_BMagicEffectModeHandlers[BMAGIC_REMEDY_MODE_COUNT] = {BMagic_RemedyOr
 static Callback s_BMagicRemedyOrbitHandlers[BMAGIC_REMEDY_STEP_COUNT] = {
     BMagic_RemedyOrbitStart, BMagic_RemedyOrbit, BMagic_RemedyOrbitFade, Effect_TickDownAndClear};
 /* D_801EF8D4 */
-static Callback s_BMagicRemedyMoteHandlers[BMAGIC_REMEDY_STEP_COUNT] = {
-    BMagic_RemedyMoteStart, BMagic_RemedyMoteTick, BMagic_RemedyMoteDim, Effect_TickDownAndClear_801EF888};
+static Callback s_BMagicRemedyMoteHandlers[BMAGIC_REMEDY_STEP_COUNT] = {BMagic_RemedyMoteStart, BMagic_RemedyMoteTick,
+                                                                        BMagic_RemedyMoteDim, BMagic_RemedyMoteFadeOut};

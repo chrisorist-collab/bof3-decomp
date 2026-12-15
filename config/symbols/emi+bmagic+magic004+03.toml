@@ -30,7 +30,7 @@ BMagic_ElementalStrikeCopyUpdate = { addr = 0x801EF910, type = "func", source = 
 Effect_SetDuration = { addr = 0x801EF9A0, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic004 (ThundrStrike)." }
 BMagic_ElementalStrikeCopyPlay = { addr = 0x801EF9E8, type = "func", source = "ThundrStrike effect routine: copy play. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_LowerTickerStepOnReady = { addr = 0x801EFA70, type = "func", source = "Lowers the active battler's ticker (byte 0x0B) and advances header.step (byte 0x02) once the script stream reports ready (Script_AnimStepOnce) in magic004 (ThundrStrike)." }
-Effect_End_801EFAD4 = { addr = 0x801EFAD4, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
+BMagic_ElementalStrikeCopyEnd = { addr = 0x801EFAD4, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 BMagic_UpdateStep = { addr = 0x801EFAF4, type = "func", source = "Runs the battle magic effect step with the script table set for the overlay." }
 Effect_StepWhileTickUnderTwo = { addr = 0x801EFBA8, type = "func", source = "Advances header.step (byte 0x02) while the ticker (byte 0x0B) of g_BattleEffectBattler is under 2 in magic004 (ThundrStrike)." }
 BMagic_ElementalStrikePlaceAtActor = { addr = 0x801EFBEC, type = "func", source = "ThundrStrike effect routine: fx start. Role read from the body, with the port's routine at the same address as evidence." }

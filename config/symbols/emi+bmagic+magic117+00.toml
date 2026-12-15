@@ -14,4 +14,4 @@ BMagic_RestTintTask = { addr = 0x801EF000, type = "func", source = "Rest effect 
 Effect_StartPaletteFade = { addr = 0x801EF06C, type = "func", source = "Frees the selected actor's palette fade, allocates a new one into the effect ticker (byte 0x0B), clears the effect timer (byte 0x09) and advances header.mode (byte 0x01) in magic117 (Rest, Douse, Snooze)." }
 BMagic_RestDarken = { addr = 0x801EF0F8, type = "func", source = "Darkens the Rest battler palette fade over 16 frames." }
 BMagic_RestLighten = { addr = 0x801EF20C, type = "func", source = "Rest effect routine: lighten. Role read from the body, with the port's routine at the same address as evidence." }
-Effect_PlayOnce_801EF344 = { addr = 0x801EF344, type = "func", source = "Plays the effect the target selector chose, raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic117 (Rest, Douse, Snooze)." }
+BMagic_RestTintPlayOnce = { addr = 0x801EF344, type = "func", source = "Plays the effect the target selector chose, raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in magic117 (Rest, Douse, Snooze)." }

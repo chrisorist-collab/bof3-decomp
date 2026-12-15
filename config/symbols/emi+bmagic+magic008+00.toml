@@ -41,15 +41,15 @@ BMagic_SkillStrikeGlowEnd = { addr = 0x801EF324, type = "func", source = "Ends t
 BMagic_SkillStrikeDashUpdate = { addr = 0x801EF384, type = "func", source = "Runs the step routines of the dash variant of the skill strike on the caster." }
 BMagic_SkillStrikeDashInit = { addr = 0x801EF3F0, type = "func", source = "Starts the dash variant of the skill strike: places the caster, selects its battle script and spawns the dash effect." }
 BMagic_SkillStrikeDashEnd = { addr = 0x801EF6AC, type = "func", source = "same body as emi/bmagic/magic015/00@0x801EF150 BMagic_ChargeEnd" }
-Effect_StartPlaying_801EF728 = { addr = 0x801EF728, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
-BMagic_SkillStrikeGrowUpdate_801EF75C = { addr = 0x801EF75C, type = "func", source = "same body as BMagic_SkillStrikeGrowUpdate" }
+BMagic_SkillStrikeDashStartPlay = { addr = 0x801EF728, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
+BMagic_SkillStrikeSurgeUpdate = { addr = 0x801EF75C, type = "func", source = "same body as BMagic_SkillStrikeGrowUpdate" }
 BMagic_SkillStrikeTwoBlowsInit = { addr = 0x801EF7C8, type = "func", source = "Starts the two-blow variant of the skill strike: places the caster, selects its battle script and spawns the two-blow effect." }
 BMagic_SkillStrikeTwoBlowsEnd = { addr = 0x801EF9D4, type = "func", source = "Ends the two-blow variant once the effect has set the caster's done flag." }
-Effect_StartPlaying_801EFA40 = { addr = 0x801EFA40, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
+BMagic_SkillStrikeTwoBlowsStartPlay = { addr = 0x801EFA40, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
 BMagic_SkillStrikeThreeBlowsUpdate = { addr = 0x801EFA74, type = "func", source = "Runs the step routines of the three-blow variant of the skill strike on the caster." }
 BMagic_SkillStrikeThreeBlowsInit = { addr = 0x801EFAD4, type = "func", source = "Starts the three-blow variant of the skill strike: places the caster, selects its battle script and spawns the three-blow effect." }
 BMagic_SkillStrikeThreeBlowsEnd = { addr = 0x801EFC90, type = "func", source = "Ends the three-blow variant once the effect has set the caster's done flag." }
-Effect_StartPlaying_801EFCFC = { addr = 0x801EFCFC, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
+BMagic_SkillStrikeThreeBlowsStartPlay = { addr = 0x801EFCFC, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic008 (Gambit, Mind Flay, Blind…)." }
 BMagic_SkillStrikeUpdate = { addr = 0x801EFD30, type = "func", source = "Runs the task's current mode: start the strike, wait for it, then launch the follow-up effect (magic008, the strike of Gambit, Mind Flay, Blind, Devour, Target, Syphon, Feign Swing, Backhand and Risky Blow)." }
 BMagic_SkillStrikeInit = { addr = 0x801EFD90, type = "func", source = "Places the task at the battler, starts the strike effect on a copy of the battler, flags the battler busy and copies the battle overlay palette row from the arena palette." }
 BMagic_SkillStrikeSpawnFollowUp = { addr = 0x801F0018, type = "func", source = "Task step: once the strike effects are done, spawns the follow-up marker at the selected actor and hands the battler over." }
@@ -81,18 +81,18 @@ BMagic_SkillStrikeDashFlicker = { addr = 0x801F0FA4, type = "func", source = "Fl
 BMagic_SkillStrikeDashStrike = { addr = 0x801F1090, type = "func", source = "Plays the dash strike effect's animation and marks the target damaged when the timer runs out." }
 BMagic_SkillStrikeDashWait = { addr = 0x801F117C, type = "func", source = "Waits for the dash strike effect's animation to end." }
 BMagic_SkillStrikeDashFade = { addr = 0x801F11C4, type = "func", source = "Lowers the tint of the dash strike effect until it is dark." }
-Effect_End_801F1274 = { addr = 0x801F1274, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
+BMagic_SkillStrikeDashClear = { addr = 0x801F1274, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 BMagic_SkillStrikeTwoBlowsUpdate = { addr = 0x801F1294, type = "func", source = "Runs the step routines of the two-blow strike effect, and keeps it on the grid while it shows." }
 Effect_SetDuration = { addr = 0x801F133C, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic008 (Gambit, Mind Flay, Blind…)." }
 BMagic_SkillStrikeTwoBlowsStrike = { addr = 0x801F1384, type = "func", source = "Plays the two-blow strike effect's animation and marks the target damaged when the timer runs out." }
 BMagic_SkillStrikeTwoBlowsWait = { addr = 0x801F1400, type = "func", source = "Waits for the two-blow strike effect's animation to end." }
 BMagic_SkillStrikeTwoBlowsHit = { addr = 0x801F1474, type = "func", source = "Plays the hit on the target when it can be hit, else jumps to the final step." }
-Effect_End_801F16E8 = { addr = 0x801F16E8, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
+BMagic_SkillStrikeTwoBlowsClear = { addr = 0x801F16E8, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 BMagic_SkillStrikeThreeBlowsRun = { addr = 0x801F1708, type = "func", source = "Runs the step routines of the three-blow strike effect, and keeps it on the grid while it shows." }
-Effect_SetDuration_801F17BC = { addr = 0x801F17BC, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic008 (Gambit, Mind Flay, Blind…)." }
+BMagic_SkillStrikeThreeBlowsStart = { addr = 0x801F17BC, type = "func", source = "Reloads the effect timer (byte 0x09) with the value func_800AFF98 returns and advances header.step (byte 0x02) in magic008 (Gambit, Mind Flay, Blind…)." }
 BMagic_SkillStrikeThreeBlowsStrike = { addr = 0x801F1804, type = "func", source = "Plays the three-blow strike effect's animation and marks the target damaged when the timer runs out." }
 BMagic_SkillStrikeThreeBlowsWait = { addr = 0x801F1880, type = "func", source = "Waits for the three-blow strike effect's animation to end." }
 BMagic_SkillStrikeThreeBlowsHit = { addr = 0x801F18F4, type = "func", source = "Plays the hit on the target when it can be hit, else jumps to the final step." }
-Effect_End_801F1BCC = { addr = 0x801F1BCC, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
+BMagic_SkillStrikeThreeBlowsClear = { addr = 0x801F1BCC, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 g_BMagicEffectModeHandlers = { addr = 0x801F1BEC, type = "Callback", size = 0x18, source = "Handlers of magic008 (Gambit, Mind Flay, Blind…), run by header.mode (byte 0x01)." }
 g_BMagicSkillStrikeDashOffsets = { addr = 0x801F1C04, type = "Offset2", size = 0x18, source = "Three Offset2 velocity pairs indexed by the skill strike timer." }

@@ -34,7 +34,7 @@ BMagic_MindSwordFlashUpdate = { addr = 0x801F04F4, type = "func", source = "Mind
 BMagic_MindSwordFlashPlace = { addr = 0x801F05A4, type = "func", source = "Places the Mind Sword impact flash at the selected target." }
 BMagic_MindSwordFlashGrow = { addr = 0x801F05F4, type = "func", source = "MindSword effect routine: flash grow. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_NextStepOnLastTick = { addr = 0x801F0644, type = "func", source = "Advances header.step (byte 0x02) when the active battler's ticker (byte 0x0B) is 1 in magic006 (Mind Sword)." }
-Effect_TickOnTimerZero_801F0684 = { addr = 0x801F0684, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic006 (Mind Sword)." }
+BMagic_MindSwordFlashHold = { addr = 0x801F0684, type = "func", source = "Counts the effect timer (byte 0x09) down by 1 per frame; at zero lowers the ticker (byte 0x0B) of g_BattleEffectBattler and clears the effect in magic006 (Mind Sword)." }
 Effect_SetActorMatrix = { addr = 0x801F06E0, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic006 (Mind Sword)." }
 BMagic_MindSwordFlashDraw = { addr = 0x801F0790, type = "func", source = "MindSword effect routine: flash draw. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0A24, type = "Callback", size = 0xC, source = "Handlers of magic006 (Mind Sword), run by header.mode (byte 0x01)." }

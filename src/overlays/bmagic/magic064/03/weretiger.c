@@ -167,7 +167,7 @@ MATCH static void BMagic_WeretigerFreeFadeTarget(void) {
 }
 
 /* func_801EF29C */
-MATCH static void BMagic_DoNothing_801EF29C(void) {
+MATCH static void BMagic_WeretigerIdle(void) {
 }
 
 /* func_801EF2A4 */
@@ -782,7 +782,7 @@ MATCH static void BMagic_ProjectCell(s32 px, s32 py, AreaCell* out) {
 /* D_801EEC10 */
 static const BMagicWeretigerStepHandlers s_BMagicWeretigerStepHandlers = {
     {BMagic_WeretigerPose, BMagic_WeretigerWaitPose, BMagic_WeretigerFocusActor, BMagic_WeretigerBurst,
-     BMagic_DoNothing, BMagic_WeretigerCopyAlloc, BMagic_WeretigerFreeFadeTarget, BMagic_DoNothing_801EF29C,
+     BMagic_DoNothing, BMagic_WeretigerCopyAlloc, BMagic_WeretigerFreeFadeTarget, BMagic_WeretigerIdle,
      BMagic_WeretigerLoadForm, BMagic_WeretigerFadeIn, BMagic_WeretigerWaitScript, BMagic_WeretigerReturn}
 };
 

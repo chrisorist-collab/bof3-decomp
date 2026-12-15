@@ -8,7 +8,7 @@
 FAKE_ALIAS_DECL(u16 D_1F80000A);
 
 /* func_801F0168 */
-void Effect_SetActorMatrix_801F0168(void);
+void BMagic_CombustionSetSparkMatrix(void);
 /* func_801F0218 */
 void BMagic_CombustionDrawSpark(void);
 

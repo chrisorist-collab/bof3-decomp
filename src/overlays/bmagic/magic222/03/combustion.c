@@ -238,7 +238,7 @@ MATCH void BMagic_DrawDarkRing(void) {
 
 /* func_801EFDEC */
 MATCH void BMagic_CombustionSparkUpdate(void) {
-    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicCombustionSparkStepHandlers, Effect_SetActorMatrix_801F0168,
+    BMAGIC_DISPATCH_AND_DRAW_IN_OWN_MATRIX(s_BMagicCombustionSparkStepHandlers, BMagic_CombustionSetSparkMatrix,
                                            BMagic_CombustionDrawSpark);
 }
 

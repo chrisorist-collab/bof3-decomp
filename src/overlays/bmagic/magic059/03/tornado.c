@@ -172,7 +172,7 @@ MATCH static void BMagic_TornadoFunnelGrow(void) {
 }
 
 /* func_801EF570 */
-MATCH static void BMagic_TornadoHold_801EF570(void) {
+MATCH static void BMagic_TornadoFunnelHold(void) {
     u8 timer;
 
     BMAGIC_STEP_TIMER(arg.count, 1, 160);
@@ -447,7 +447,7 @@ Callback g_BMagicEffectModeHandlers[1] = {BMagic_TornadoFunnelUpdate};
 
 /* D_801F0670 */
 Callback g_BMagicTornadoFunnelStepHandlers[5] = {BMagic_TornadoFunnelStart, BMagic_TornadoFunnelGrow,
-                                                 BMagic_TornadoHold_801EF570, Effect_CountDownTimer,
+                                                 BMagic_TornadoFunnelHold, Effect_CountDownTimer,
                                                  BMagic_TornadoMoteTask};
 
 /* D_801F0684 */

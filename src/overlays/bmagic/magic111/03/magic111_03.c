@@ -194,7 +194,7 @@ MATCH static void BMagic_PrismFlashWait(void) {
 #include "overlays/bmagic/shared/Effect_CountUpByTwoAndStep.inc.c"
 
 /* func_801EF914 */
-MATCH static void Effect_TickOnTimerZero_801EF914(void) {
+MATCH static void BMagic_PrismFlashHold(void) {
     PartyMember* work;
 
     BMAGIC_TICK_ON_TIMER_ZERO(2);
@@ -220,4 +220,4 @@ static Callback s_BMagicPrismWaveStepHandlers[4]  = {BMagic_PrismWaveStart, Effe
                                                      Effect_CountDownAndStep, Effect_TickOnTimerZero};
 /* D_801EFAB8 */
 static Callback s_BMagicPrismFlashStepHandlers[3] = {BMagic_PrismFlashWait, Effect_CountUpByTwoAndStep,
-                                                     Effect_TickOnTimerZero_801EF914};
+                                                     BMagic_PrismFlashHold};

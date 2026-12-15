@@ -34,7 +34,7 @@ BMagic_DrawDarkRing = { addr = 0x801EFC98, type = "func", source = "draws 64 sub
 BMagic_RagnarokSparkRun = { addr = 0x801EFFB8, type = "func", source = "dispatches the step table then draws with BMagic_RagnarokDrawSpark" }
 BMagic_RagnarokSparkInit = { addr = 0x801F0040, type = "func", source = "Ragnarok effect routine: spark init. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RagnarokSparkFade = { addr = 0x801F00D8, type = "func", source = "Expands and fades a Ragnarok spark until its timer ends." }
-Effect_SetActorMatrix_801F0138 = { addr = 0x801F0138, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic110 (Ragnarok)." }
+BMagic_RagnarokSetSparkMatrix = { addr = 0x801F0138, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic110 (Ragnarok)." }
 BMagic_RagnarokDrawSpark = { addr = 0x801F01E8, type = "func", source = "Ragnarok effect routine: draw spark. Role read from the body, with the port's routine at the same address as evidence." }
 g_BMagicEffectModeHandlers = { addr = 0x801F046C, type = "Callback", size = 0xC, source = "Handlers of magic110 (Ragnarok), run by header.mode (byte 0x01)." }
 s_BMagicRagnarokSpriteChildStepHandlers = { addr = 0x801F0478, type = "Callback", size = 0x14, source = "table BMagic_RagnarokSpriteChild dispatches by its mode, step or sub-step index" }

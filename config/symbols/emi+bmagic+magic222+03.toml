@@ -32,7 +32,7 @@ BMagic_CombustionSparkUpdate = { addr = 0x801EFDEC, type = "func", source = "Run
 BMagic_FireSparkPlace = { addr = 0x801EFE74, type = "func", source = "Places the spark at a random distance of 8 to 15 from the effect battler, at the angle its index (byte 0x0B) gives, an eighth of a turn each, and loads the counter with 8 and the timer with 16." }
 BMagic_CombustionSparkFly = { addr = 0x801EFF7C, type = "func", source = "Moves the spark 1 further out per frame; steps once the counter has counted down to zero." }
 BMagic_CombustionSparkEnd = { addr = 0x801F0070, type = "func", source = "Moves the spark 1 further out per frame; once the timer has counted down to zero lowers the effect battler's live-effect count and resets the effect." }
-Effect_SetActorMatrix_801F0168 = { addr = 0x801F0168, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic222 (Combustion)." }
+BMagic_CombustionSetSparkMatrix = { addr = 0x801F0168, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic222 (Combustion)." }
 BMagic_CombustionDrawSpark = { addr = 0x801F0218, type = "func", source = "Draws a textured additive square round the spark, 0x100 from its centre to a corner, shaded by the timer times 8." }
 BMagic_CombustionWaveUpdate = { addr = 0x801F0504, type = "func", source = "Runs the wave's step and, once started, draws the wave twice." }
 BMagic_CombustionWavePlace = { addr = 0x801F0584, type = "func", source = "Takes the effect battler's screen point, applies damage flag 0x10 to the target selector, loads the wave radius (byte 0x0B) with 8, the counter with 0 and the timer with 4, and steps." }

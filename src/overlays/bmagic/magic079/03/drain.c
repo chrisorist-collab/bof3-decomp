@@ -376,10 +376,10 @@ MATCH static void BMagic_DrainOrbCEnd(void) {
     }
 }
 
-/* BMagic_DrainOrbDiscRun_801EFE00 */
-/* BMagic_DrainOrbDiscRun_801EFE00 */
+/* BMagic_DrainOrbDiscUpdate */
+/* BMagic_DrainOrbDiscUpdate */
 /* func_801EFE00 */
-MATCH static void BMagic_DrainOrbDiscRun_801EFE00(void) {
+MATCH static void BMagic_DrainOrbDiscUpdate(void) {
     BMAGIC_DISPATCH_AND_DRAW(s_BMagicDrainOrbDiscStepHandlers, BMagic_DrainOrbDrawDisc);
 }
 
@@ -401,7 +401,7 @@ MATCH static void BMagic_DrainOrbDiscPlace(void) {
 }
 
 /* func_801EFF08 */
-MATCH static void Effect_CountUpAndStep_801EFF08(void) {
+MATCH static void BMagic_DrainOrbCountUp(void) {
     BMAGIC_COUNT_UP_AND_STEP();
 }
 
@@ -470,7 +470,7 @@ MATCH static void BMagic_DrainOrbDrawDisc(void) {
 
 /* D_801F02A4 */
 Callback g_BMagicEffectModeHandlers[4] = {BMagic_DrainOrbATask, BMagic_DrainOrbRun, BMagic_DrainOrbDiscRun,
-                                          BMagic_DrainOrbDiscRun_801EFE00};
+                                          BMagic_DrainOrbDiscUpdate};
 
 /* D_801F02B4 */
 static Callback s_BMagicDrainOrbAStepHandlers[5] = {BMagic_DrainOrbAPlace, BMagic_DrainOrbASink, BMagic_DrainOrbARun,
@@ -491,7 +491,7 @@ static Callback s_BMagicDrainOrbCStepHandlers[4] = {BMagic_DrainOrbCPlace, Effec
                                                     BMagic_DrainOrbCEnd};
 
 /* D_801F036C */
-static Callback s_BMagicDrainOrbDiscStepHandlers[4] = {BMagic_DrainOrbDiscPlace, Effect_CountUpAndStep_801EFF08,
+static Callback s_BMagicDrainOrbDiscStepHandlers[4] = {BMagic_DrainOrbDiscPlace, BMagic_DrainOrbCountUp,
                                                        BMagic_DrainOrbDiscWait, BMagic_DrainOrbDiscEnd};
 
 /* D_801F037C */

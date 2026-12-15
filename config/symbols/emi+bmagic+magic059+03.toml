@@ -18,7 +18,7 @@ BMagic_DispatchEffectMode = { addr = 0x801EF1E0, type = "func", source = "Runs t
 BMagic_TornadoFunnelUpdate = { addr = 0x801EF224, type = "func", source = "Dispatches Tornado funnel steps and draws its 16 spinning wind bands." }
 BMagic_TornadoFunnelStart = { addr = 0x801EF4C4, type = "func", source = "Resets Tornado funnel counters and advances step." }
 BMagic_TornadoFunnelGrow = { addr = 0x801EF504, type = "func", source = "Tornado effect routine: funnel grow. Role read from the body, with the port's routine at the same address as evidence." }
-BMagic_TornadoHold_801EF570 = { addr = 0x801EF570, type = "func", source = "same body as emi/bmagic/magic059/03@0x801F00DC BMagic_TornadoHold" }
+BMagic_TornadoFunnelHold = { addr = 0x801EF570, type = "func", source = "same body as emi/bmagic/magic059/03@0x801F00DC BMagic_TornadoHold" }
 Effect_CountDownTimer = { addr = 0x801EF5C0, type = "func", source = "Raises the effect timer (byte 0x09) by 1, counts the effect counter (byte 0x0A) down and at zero lowers the active battler's ticker (byte 0x0B) and clears the effect in magic059 (Tornado)." }
 BMagic_TornadoFunnelMatrix = { addr = 0x801EF638, type = "func", source = "Sets the GTE model matrix for the Tornado funnel from the active battler." }
 BMagic_TornadoFunnelDrawBand = { addr = 0x801EF70C, type = "func", source = "Tornado effect routine: funnel draw band. Role read from the body, with the port's routine at the same address as evidence." }

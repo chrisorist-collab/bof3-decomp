@@ -61,7 +61,7 @@ BMagic_AccessionGlowUpdate = { addr = 0x801F1C3C, type = "func", source = "Runs 
 BMagic_AccessionGlowStart = { addr = 0x801F1CCC, type = "func", source = "Places the glow at the battler with its starting radius and shade." }
 BMagic_AccessionGlowGrow = { addr = 0x801F1D28, type = "func", source = "Widens the glow by 0x80 per frame until its radius reaches 0x400." }
 Effect_RiseUntilTimerZero = { addr = 0x801F1D60, type = "func", source = "Raises the effect by 0x20 per frame and counts byte 0x09 down; at zero decrements the battler's byte 0x0B and clears the actor." }
-Effect_SetActorMatrix_801F1DC0 = { addr = 0x801F1DC0, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic151 (Accession)." }
+BMagic_AccessionSetGlowMatrix = { addr = 0x801F1DC0, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic151 (Accession)." }
 BMagic_DrawGlowRingInner = { addr = 0x801F1E70, type = "func", source = "draws 64 additive POLY_G4 quads from the effect radius (word 0x14) to 64 past it, shaded fifteen times byte 0x09 at the outer edge, in magic151 (Accession)" }
 BMagic_DrawGlowRingOuter = { addr = 0x801F2188, type = "func", source = "draws 64 additive POLY_G4 quads from 64 to 128 past the effect radius (word 0x14), shaded fifteen times byte 0x09 at the inner edge, in magic151 (Accession)" }
 g_BMagicEffectModeHandlers = { addr = 0x801F24A4, type = "Callback", size = 0x14, source = "Handlers of magic151 (Accession), run by header.mode (byte 0x01)." }
