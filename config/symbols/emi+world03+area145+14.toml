@@ -2,15 +2,24 @@
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x8C, source = "The switch table of func_801F45EC: 35 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2C90, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_FenceArcInit = { addr = 0x801F2CD4, type = "func", source = "sets electric fence arc anchor at (49.5, 99.5), queues area SE 8, and advances mode" }
+Area_FenceArcUpdate = { addr = 0x801F2D44, type = "func", source = "draws all four electric fence spans via Area_FenceArcDrawSpan and dispatches step handler" }
+Area_FenceArcWaitIdle = { addr = 0x801F2E2C, type = "func", source = "advances electric fence step to 1 once g_GameRequest leaves GAME_REQUEST_AREA_CHANGE" }
 Area_PlaySEOnAreaChange = { addr = 0x801F2E58, type = "func", source = "SE when the area changes" }
 Area_UpdateMode_801F2E88 = { addr = 0x801F2E88, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_BeamBarrierStart = { addr = 0x801F2ECC, type = "func", source = "sets the beam ends" }
 Area_ClearActor = { addr = 0x801F2F10, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_FenceArcDrawSpan = { addr = 0x801F2F30, type = "func", source = "projects 16 jittered LINE_F2 electric arc segments between two endpoints with glow strips" }
+Area_FenceArcDrawGlow = { addr = 0x801F311C, type = "func", source = "emits two mirrored semi-transparent POLY_G4 glow quads along a lightning segment normal" }
+Area_BeamBarrierDraw = { addr = 0x801F332C, type = "func", source = "projects both beam endpoints and renders end fans plus connecting barrier sides" }
 Area_BeamBarrierDrawEnd = { addr = 0x801F34C8, type = "func", source = "triangle fan at a beam end" }
 Area_BeamBarrierDrawSides = { addr = 0x801F3618, type = "func", source = "two quads along the beam" }
 Area_UpdateMode_801F389C = { addr = 0x801F389C, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_LightPillarInit = { addr = 0x801F38E0, type = "func", source = "positions the light pillar actor at cell (10, 99) on sampled terrain height and advances mode" }
 Area_DrawActorLightPillar = { addr = 0x801F3938, type = "func", source = "Area_DrawMatrixLightPillar at the actor position" }
 Area_DrawMatrixLightPillar = { addr = 0x801F3980, type = "func", source = "Draws a pillar of light at pos like Area_DrawLightPillar, with the camera matrix in a local of its own; one body shared by area100 and area145." }
+Area_AnswerColonyPrompt = { addr = 0x801F3C90, type = "func", source = "clears message request and sets g_ScriptVars[0] to 8 on confirm or 0xA with scenario step 3/10" }
+Area_MirrorStartTurn = { addr = 0x801F3CE4, type = "func", source = "starts a 16-frame 45-degree Z-axis turn ramp on the current colony mirror actor" }
 Area_RunSubStep = { addr = 0x801F3DCC, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_ColonyDropStart = { addr = 0x801F3E10, type = "func", source = "Shows the drop and sets its height; port routine as evidence" }
 Area_ColonyDropFall = { addr = 0x801F3F18, type = "func", source = "Accelerates the drop until it lands; port routine as evidence" }
@@ -27,6 +36,10 @@ Area_ColonyStartEvent2CSelection15 = { addr = 0x801F439C, type = "func", source 
 Area_TestStepTrigger = { addr = 0x801F43DC, type = "func", source = "starts scene event 20 on the entry cells" }
 Area_TestCellFacing = { addr = 0x801F4504, type = "func", source = "finds the cell and facing entry" }
 Area_RunOpeningScene = { addr = 0x801F45EC, type = "func", source = "Runs the opening scene: the two actor spawns, the scroll route and the closing window." }
+Area_LaserTraceOrigin = { addr = 0x801F4CF0, type = "func", source = "spawns initial laser emitter trail up to frame 5 and chains to mirror 0 reflection" }
+Area_LaserTraceMirror0 = { addr = 0x801F4DA4, type = "func", source = "traces laser reflection from mirror 0 along its angle heading and chains to mirror 1" }
+Area_LaserTraceMirror1 = { addr = 0x801F4EDC, type = "func", source = "traces second-stage mirror laser reflection and chains to final mirror leg" }
+Area_LaserTraceMirror2 = { addr = 0x801F504C, type = "func", source = "traces final third-stage mirror laser reflection and returns puzzle completion code" }
 Area_ColonySpawnTrail = { addr = 0x801F5190, type = "func", source = "Claims a spawned actor for a trail piece; port routine as evidence" }
 Area_DoNothing = { addr = 0x801F5324, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ColonyDrawGradient = { addr = 0x801F532C, type = "func", source = "Draws a full-screen gradient quad once the scene mode is set; port routine as evidence" }

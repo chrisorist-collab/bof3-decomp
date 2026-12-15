@@ -1,7 +1,7 @@
 /* area075: one source file; the bytes show no boundary inside this image. */
 #include "area075_13.h"
 
-static void func_801F2E64(s32 phase, s32 semi_trans);
+static void Area_RopeEffectDraw(s32 phase, s32 semi_trans);
 static void Area_ContestReset(void);
 static void Area_ContestRunPhase(void);
 static void Area_ContestDrawCounters(void);
@@ -10,7 +10,8 @@ static void UI_WindowDrawPanel(s16 x, s16 y, s16 width, s16 height, u8 mode);
 /* func_801F2CA0 */
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
-MATCH void func_801F2CE4(void) {
+/* func_801F2CE4 */
+MATCH void Area_RopeEffectInit(void) {
     g_Area075Contest.f.slots[SELF(Actor)->param.value] = SELF(SpawnedActor) - g_SpawnedActors;
     SELF(Actor)->counter                               = 0x80;
     SELF(Actor)->vel.x                                 = 0;
@@ -19,13 +20,15 @@ MATCH void func_801F2CE4(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-MATCH static void func_801F2D88(void) {
+/* func_801F2D88 */
+MATCH static void Area_RopeEffectUpdate(void) {
     SELF(Actor)->counter = SELF(Actor)->counter + SELF(Actor)->vel.x;
     SELF(Actor)->vel.x   = 0;
-    func_801F2E64(SELF(Actor)->vars[3], 0);
+    Area_RopeEffectDraw(SELF(Actor)->vars[3], 0);
 }
 
-MATCH static void func_801F2DD8(void) {
+/* func_801F2DD8 */
+MATCH static void Area_RopeEffectFadeOut(void) {
     u8 tint;
 
     tint                    = SELF(Actor)->tint.rgb.r - 2;
@@ -37,11 +40,12 @@ MATCH static void func_801F2DD8(void) {
     if (!(SELF(Actor)->tint.rgb.r & 0x1F)) {
         SELF(Actor)->vars[3] += 1;
     }
-    func_801F2E64(SELF(Actor)->vars[3], 1);
+    Area_RopeEffectDraw(SELF(Actor)->vars[3], 1);
 }
 
 /* The target cell's projected quad and the texture window it is cut from. */
-MATCH static void func_801F2E64(s32 phase, s32 semi_trans) {
+/* func_801F2E64 */
+MATCH static void Area_RopeEffectDraw(s32 phase, s32 semi_trans) {
     POLY_FT4* prim;
     s16*      rect;
     s16*      next;
@@ -105,7 +109,8 @@ MATCH static void func_801F2E64(s32 phase, s32 semi_trans) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_TWIN));
 }
 
-MATCH void func_801F317C(void) {
+/* func_801F317C */
+MATCH void Area_SetupPartyLeader(void) {
     Scene_SetupParty(0);
 }
 
@@ -130,7 +135,8 @@ MATCH void Area_ShowSlotEffects(void) {
     g_SpawnedActors[g_Area075Contest.f.slots[1]].header.mode = 2;
 }
 
-MATCH void func_801F32C8(void) {
+/* func_801F32C8 */
+MATCH void Area_StartForemanCutscene(void) {
     g_Actors[5].script_index  = 7;
     g_Actors[5].move_mode     = 2;
     g_Actors[5].script_cursor = 0;
@@ -168,16 +174,18 @@ MATCH void Area_SpawnFiveActors(void) {
 
 static void Area_ContestPartnerPress(void);
 static void Area_ContestPlayerPress(void);
-static void func_801F47BC(void);
+static void Area_ContestCheckWrongPress(void);
 
-MATCH void func_801F3414(void) {
+/* func_801F3414 */
+MATCH void Area_DebrisInitRise(void) {
     SELF(Actor)->vel.z    = D_801F5810[SELF(Actor)->param.value];
     SELF(Actor)->rotation = 3;
     SELF(Actor)->vars[1]  = 1;
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F346C(void) {
+/* func_801F346C */
+MATCH void Area_DebrisFadeAndMove(void) {
     s8 blue;
 
     blue = SELF(Actor)->tint.delta.r;
@@ -194,7 +202,8 @@ MATCH void func_801F346C(void) {
     }
 }
 
-MATCH void func_801F3530(void) {
+/* func_801F3530 */
+MATCH void Area_ScrollBothRopes(void) {
     s32 step = !(g_FrameCount & 0x3);
 
     g_SpawnedActors[g_Area075Contest.f.slots[0]].vx -= step;
@@ -209,13 +218,15 @@ MATCH void Area_RunSubStep_801F35F4(void) {
     SYS_DISPATCH_BYTE(D_801F5818, SELF(Actor)->vars[1]);
 }
 
-MATCH void func_801F3638(void) {
+/* func_801F3638 */
+MATCH void Area_PlayAreaSE0AndHold(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_AREA, 0));
     g_ScriptState->cursor -= 2;
     SELF(Actor)->vars[1] = 1;
 }
 
-MATCH void func_801F3680(void) {
+/* func_801F3680 */
+MATCH void Area_TrackScrollYWhileBusy(void) {
     if (g_GameRequest != GAME_REQUEST_IDLE) {
         SELF(Actor)->pos.y.fixed = g_AreaScrollTargetY;
         g_ScriptState->cursor -= 2;
@@ -224,7 +235,8 @@ MATCH void func_801F3680(void) {
     }
 }
 
-MATCH void func_801F36DC(void) {
+/* func_801F36DC */
+MATCH void Area_TrackScrollYUntilAreaChange(void) {
     if (g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x07));
     } else {
@@ -555,7 +567,7 @@ MATCH void Area_ContestPhasePlay(void) {
         case 0:
             Area_ContestPartnerPress();
         default:
-            func_801F47BC();
+            Area_ContestCheckWrongPress();
             break;
     }
 
@@ -642,7 +654,8 @@ MATCH static void Area_ContestPlayerPress(void) {
     }
 }
 
-MATCH static void func_801F47BC(void) {
+/* func_801F47BC */
+MATCH static void Area_ContestCheckWrongPress(void) {
     if ((g_Area075Contest.f.flags & 0x8) != 0) {
         return;
     }
@@ -704,9 +717,9 @@ MATCH void Area_DoNothing_801F4FCC(void) {
 
 /* D_801F4FD4 */
 Callback g_AreaModeHandlers[] = {
-    func_801F2CE4,
-    func_801F2D88,
-    func_801F2DD8,
+    Area_RopeEffectInit,
+    Area_RopeEffectUpdate,
+    Area_RopeEffectFadeOut,
 };
 
 /* D_801F2C94 */

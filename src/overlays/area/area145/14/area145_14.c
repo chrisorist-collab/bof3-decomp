@@ -4,22 +4,23 @@
 
 void Area_BeamBarrierDrawEnd(s16 x, s16 y, s16 radius, u16 angle);
 
-static void func_801F2F30(s32* first, s32* second);
-static void func_801F332C(s32* first, s32* second);
-static void func_801F311C(s16 x0, s16 y0, s16 x1, s16 y1);
+static void Area_FenceArcDrawSpan(s32* first, s32* second);
+static void Area_BeamBarrierDraw(s32* first, s32* second);
+static void Area_FenceArcDrawGlow(s16 x0, s16 y0, s16 x1, s16 y1);
 static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 angle1, s16 x2, s16 y2, s16 radius2, u16 angle2);
 static void Area_DrawMatrixLightPillar(s32* pos);
 static u8   Area_ColonySpawnTrail(s32 x1, s32 y1, s32 x2, s32 y2);
-static u8   func_801F4DA4(u32 frame);
-static u8   func_801F4EDC(s32 t, u32 stage);
-static u8   func_801F4CF0(u16 frame);
-static u8   func_801F504C(s32 t, u32 stage);
+static u8   Area_LaserTraceMirror0(u32 frame);
+static u8   Area_LaserTraceMirror1(s32 t, u32 stage);
+static u8   Area_LaserTraceOrigin(u16 frame);
+static u8   Area_LaserTraceMirror2(s32 t, u32 stage);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C90 */
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
-MATCH void func_801F2CD4(void) {
+/* func_801F2CD4 */
+MATCH void Area_FenceArcInit(void) {
     SELF(Actor)->pos.x.fixed = TO_COORD(49) + COORD_HALF;
     SELF(Actor)->pos.y.fixed = TO_COORD(99) + COORD_HALF;
     SELF(Actor)->gravity     = 0x500000;
@@ -29,7 +30,8 @@ MATCH void func_801F2CD4(void) {
     SELF(Actor)->header.step = 0;
 }
 
-MATCH void func_801F2D44(void) {
+/* func_801F2D44 */
+MATCH void Area_FenceArcUpdate(void) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
@@ -37,12 +39,13 @@ MATCH void func_801F2D44(void) {
         SELF(Actor)->vel.y   = (D_801F543C[i].y0 << 16) | 0x8000;
         SELF(Actor)->args[0] = (D_801F543C[i].x_end << 16) | 0x8000;
         SELF(Actor)->args[1] = (D_801F543C[i].y_end << 16) | 0x8000;
-        func_801F2F30(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
+        Area_FenceArcDrawSpan(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
     }
     D_801F544C[SELF(Actor)->header.step]();
 }
 
-MATCH void func_801F2E2C(void) {
+/* func_801F2E2C */
+MATCH void Area_FenceArcWaitIdle(void) {
     if (g_GameRequest != GAME_REQUEST_AREA_CHANGE) {
         SELF(Actor)->header.step = 1;
     }
@@ -70,7 +73,7 @@ MATCH void Area_BeamBarrierStart(void) {
     Actor* work;
 
     work = SELF(Actor);
-    func_801F332C(&work->vel.x, work->args);
+    Area_BeamBarrierDraw(&work->vel.x, work->args);
     SELF(Actor)->header.mode += 1;
 }
 
@@ -79,7 +82,8 @@ MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
 
-MATCH static void func_801F2F30(s32* first, s32* second) {
+/* func_801F2F30 */
+MATCH static void Area_FenceArcDrawSpan(s32* first, s32* second) {
     DVECTOR  screen;
     VECTOR   vertex;
     MATRIX   camera;
@@ -122,12 +126,13 @@ MATCH static void func_801F2F30(s32* first, s32* second) {
         prim->y1 = screen.vy;
         PSX_SET_NEUTRAL_RGB(prim);
         GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
-        func_801F311C(prim->x0, prim->y0, prim->x1, prim->y1);
+        Area_FenceArcDrawGlow(prim->x0, prim->y0, prim->x1, prim->y1);
         i++;
     } while (i < 17);
 }
 
-MATCH static void func_801F311C(s16 x0, s16 y0, s16 x1, s16 y1) {
+/* func_801F311C */
+MATCH static void Area_FenceArcDrawGlow(s16 x0, s16 y0, s16 x1, s16 y1) {
     VECTOR   normal;
     POLY_G4* prim;
 
@@ -154,7 +159,8 @@ MATCH static void func_801F311C(s16 x0, s16 y0, s16 x1, s16 y1) {
     GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_G4));
 }
 
-MATCH static void func_801F332C(s32* first, s32* second) {
+/* func_801F332C */
+MATCH static void Area_BeamBarrierDraw(s32* first, s32* second) {
     SVECTOR screen[2];
     u16     size[2];
     u16     scale[2];
@@ -240,7 +246,8 @@ MATCH static void Area_UpdateMode_801F389C(void) {
     SYS_DISPATCH_BYTE(D_801F545C, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F38E0(void) {
+/* func_801F38E0 */
+MATCH void Area_LightPillarInit(void) {
     Actor* work;
     Actor* depth_target;
     s32    result;
@@ -269,7 +276,8 @@ MATCH void Area_DrawActorLightPillar(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_DrawMatrixLightPillar.inc.c"
 
-MATCH void func_801F3C90(void) {
+/* func_801F3C90 */
+MATCH void Area_AnswerColonyPrompt(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
         g_ScriptVars[0] = 8;
@@ -280,7 +288,8 @@ MATCH void func_801F3C90(void) {
     }
 }
 
-MATCH void func_801F3CE4(void) {
+/* func_801F3CE4 */
+MATCH void Area_MirrorStartTurn(void) {
     u8*          index;
     s32          offset;
     s32          delta;
@@ -483,7 +492,7 @@ MATCH void Area_RunOpeningScene(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
             break;
         case 12:
-            result = func_801F4CF0(++g_SaveData.scene_event_timer);
+            result = Area_LaserTraceOrigin(++g_SaveData.scene_event_timer);
             switch (result) {
                 case 1:
                     break;
@@ -608,7 +617,8 @@ MATCH void Area_RunOpeningScene(void) {
     }
 }
 
-MATCH static u8 func_801F4CF0(u16 frame) {
+/* func_801F4CF0 */
+MATCH static u8 Area_LaserTraceOrigin(u16 frame) {
     u8  result;
     s32 y;
 
@@ -623,7 +633,7 @@ MATCH static u8 func_801F4CF0(u16 frame) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
     }
     if (frame >= 5) {
-        result = func_801F4DA4(frame);
+        result = Area_LaserTraceMirror0(frame);
         if (frame >= 56) {
             return 2;
         }
@@ -631,7 +641,8 @@ MATCH static u8 func_801F4CF0(u16 frame) {
     return result;
 }
 
-MATCH static u8 func_801F4DA4(u32 frame) {
+/* func_801F4DA4 */
+MATCH static u8 Area_LaserTraceMirror0(u32 frame) {
     s32 elapsed;
     u16 t;
     u32 off;
@@ -669,10 +680,11 @@ MATCH static u8 func_801F4DA4(u32 frame) {
     if (t == D_801F5CDD[off]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
     }
-    return func_801F4EDC(t, D_801F5CDE[off]);
+    return Area_LaserTraceMirror1(t, D_801F5CDE[off]);
 }
 
-MATCH static u8 func_801F4EDC(s32 t, u32 stage) {
+/* func_801F4EDC */
+MATCH static u8 Area_LaserTraceMirror1(s32 t, u32 stage) {
     Area145Step* step;
     Actor*       actor;
     u16          elapsed;
@@ -717,12 +729,13 @@ MATCH static u8 func_801F4EDC(s32 t, u32 stage) {
     if (elapsed == step->duration) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
     }
-    return func_801F504C(elapsed, step->unk_2);
+    return Area_LaserTraceMirror2(elapsed, step->unk_2);
 }
 
-/* The second leg of func_801F4EDC's walk: moves the party actor along its step from frame 10 and returns 1
- * while the step runs, then the step's next stage. */
-MATCH static u8 func_801F504C(s32 t, u32 stage) {
+/* The second leg of Area_LaserTraceMirror1's reflection: traces the final laser beam leg from frame 10
+ * and returns 1 while advancing, then the target completion code. */
+/* func_801F504C */
+MATCH static u8 Area_LaserTraceMirror2(s32 t, u32 stage) {
     Area145Step* step;
     Actor*       actor;
     u16          elapsed;
@@ -810,4 +823,4 @@ MATCH static void Area_ColonyDrawGradient(void) {
 }
 
 /* D_801F5434 */
-Callback g_AreaModeHandlers[2] = {func_801F2CD4, func_801F2D44};
+Callback g_AreaModeHandlers[2] = {Area_FenceArcInit, Area_FenceArcUpdate};

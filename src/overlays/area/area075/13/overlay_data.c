@@ -115,19 +115,14 @@ u8  D_801F5680[152] ALIGNED(4) = {
     0x20, 0xF9, 0xD0, 0x08, 0x80, 0x29, 0xFE, 0xFD, 0xD0, 0x00, 0x20, 0xF9, 0xD0, 0x08, 0x80, 0x29, 0xFE, 0xFF, 0x00};
 u8*      D_801F5718[6]             = {(u8*)D_801F5680,        (u8*)D_801F5680 + 0x18, (u8*)D_801F5680 + 0x28,
                                       (u8*)D_801F5680 + 0x38, (u8*)D_801F5680 + 0x6C, (u8*)D_801F5680 + 0x78};
-Callback D_801F5730[10] ALIGNED(4) = {(Callback)Area_AnswerForemanStartTest,
-                                      (Callback)Area_AnswerForemanReady,
-                                      (Callback)func_801F317C,
-                                      (Callback)Area_StartEvent30,
-                                      (Callback)Area_MarkActorSlot,
-                                      (Callback)Area_MarkActorSlot_801F321C,
-                                      (Callback)Area_ShowSlotEffects,
-                                      (Callback)func_801F32C8,
-                                      (Callback)Area_SpawnFiveActors,
-                                      (Callback)Area_RunSubStep};
+Callback D_801F5730[10] ALIGNED(4) = {(Callback)Area_AnswerForemanStartTest, (Callback)Area_AnswerForemanReady,
+                                      (Callback)Area_SetupPartyLeader,       (Callback)Area_StartEvent30,
+                                      (Callback)Area_MarkActorSlot,          (Callback)Area_MarkActorSlot_801F321C,
+                                      (Callback)Area_ShowSlotEffects,        (Callback)Area_StartForemanCutscene,
+                                      (Callback)Area_SpawnFiveActors,        (Callback)Area_RunSubStep};
 Callback D_801F5758[2] ALIGNED(4)  = {(Callback)func_801FD734, (Callback)func_801FD814};
-Callback D_801F5760[3] ALIGNED(4)  = {(Callback)func_801F3530, (Callback)Area_RunSubStep_801F35F4,
-                                      (Callback)func_801F36DC};
+Callback D_801F5760[3] ALIGNED(4)  = {(Callback)Area_ScrollBothRopes, (Callback)Area_RunSubStep_801F35F4,
+                                      (Callback)Area_TrackScrollYUntilAreaChange};
 /* D_801F576C */
 AreaLoad g_AreaLoad                = {
     area075_13_payload + 0x30,
@@ -159,9 +154,9 @@ u8 D_801F57B0[5][0x11] ALIGNED(4) = {
     {0x00, 0x00, 0x67, 0x81, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00, 0x04, 0x03, 0x00, 0x89, 0xFF, 0xFF, 0x0A}
 };
 /* D_801F5808 */
-Callback g_AreaSubStepHandlers[2] ALIGNED(4) = {(Callback)func_801F3414, (Callback)func_801F346C};
+Callback g_AreaSubStepHandlers[2] ALIGNED(4) = {(Callback)Area_DebrisInitRise, (Callback)Area_DebrisFadeAndMove};
 u8       D_801F5810[8] ALIGNED(4)            = {0x12, 0x12, 0x12, 0x00, 0x00, 0x00, 0x00, 0x00};
-Callback D_801F5818[7] ALIGNED(4)            = {(Callback)func_801F3638,           (Callback)func_801F3680,
+Callback D_801F5818[7] ALIGNED(4)            = {(Callback)Area_PlayAreaSE0AndHold, (Callback)Area_TrackScrollYWhileBusy,
                                                 (Callback)Area_DoNothing,          (Callback)Area_DealPhase,
                                                 (Callback)Area_ContestPhasePlay,   (Callback)Area_ContestPhaseMissed,
                                                 (Callback)Area_ContestPhaseReached};

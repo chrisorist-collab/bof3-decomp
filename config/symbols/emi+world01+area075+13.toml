@@ -3,13 +3,25 @@ g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EM
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x90, source = "The switch table of func_801F37EC: 36 jump targets of its jr dispatch." }
 g_AreaContestDistanceFormat = { addr = 0x801F2C94, type = "u8", size = 0xC, source = "format string %02d.%02dM passed to sprintf in Area_ContestDrawCounters" }
 Area_RunMode = { addr = 0x801F2CA0, type = "func", source = "body runs the table the task mode or step selects" }
+Area_RopeEffectInit = { addr = 0x801F2CE4, type = "func", source = "records rope spawned actor slot in g_Area075Contest.f.slots and initializes rope scroll and tint" }
+Area_RopeEffectUpdate = { addr = 0x801F2D88, type = "func", source = "advances rope scroll counter from vel.x and draws the rope quad" }
+Area_RopeEffectFadeOut = { addr = 0x801F2DD8, type = "func", source = "fades rope tint to zero while drawing semi-transparent rope quad, then clears actor" }
+Area_RopeEffectDraw = { addr = 0x801F2E64, type = "func", source = "projects the scrolling rope POLY_FT4 over sampled terrain inside a DR_TWIN texture window" }
+Area_SetupPartyLeader = { addr = 0x801F317C, type = "func", source = "calls Scene_SetupParty(0)" }
 Area_StartEvent30 = { addr = 0x801F319C, type = "func", source = "starts scene event 30" }
 Area_MarkActorSlot = { addr = 0x801F31D0, type = "func", source = "stores the running actor's slot in a global" }
 Area_MarkActorSlot_801F321C = { addr = 0x801F321C, type = "func", source = "stores the running actor's slot in a global" }
 Area_ShowSlotEffects = { addr = 0x801F3268, type = "func", source = "sets both marked spawned actors to mode 2" }
+Area_StartForemanCutscene = { addr = 0x801F32C8, type = "func", source = "starts g_Actors[5] on script 7 in move_mode 2 and mode 4" }
 Area_SpawnFiveActors = { addr = 0x801F32FC, type = "func", source = "spawns five actors from the table" }
 Area_RunSubStep = { addr = 0x801F33D0, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_DebrisInitRise = { addr = 0x801F3414, type = "func", source = "seeds vel.z from D_801F5810[param] and advances sub-step 1" }
+Area_DebrisFadeAndMove = { addr = 0x801F346C, type = "func", source = "dims RGB tint by 8 per frame while advancing position by vel until faded out" }
+Area_ScrollBothRopes = { addr = 0x801F3530, type = "func", source = "decrements vx on both contest rope spawned actors every 4th frame while g_ScriptVars[0] < 0x20" }
 Area_RunSubStep_801F35F4 = { addr = 0x801F35F4, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_PlayAreaSE0AndHold = { addr = 0x801F3638, type = "func", source = "queues area SE 0 and advances sub-step 1 while repeating script step" }
+Area_TrackScrollYWhileBusy = { addr = 0x801F3680, type = "func", source = "tracks actor pos.y to g_AreaScrollTargetY while g_GameRequest != GAME_REQUEST_IDLE" }
+Area_TrackScrollYUntilAreaChange = { addr = 0x801F36DC, type = "func", source = "plays area SE 7 on GAME_REQUEST_AREA_CHANGE, else tracks pos.y to g_AreaScrollTargetY" }
 Area_AnswerForemanStartTest = { addr = 0x801F3740, type = "func", source = "Answer callback: accepting shows MSG_AREA075_FOREMAN_START_TEST and starts the test step, else MSG_AREA075_FOREMAN_ASK_REPEAT." }
 Area_AnswerForemanReady = { addr = 0x801F3790, type = "func", source = "Answer callback: accepting clears the message and starts the test run, else shows MSG_AREA075_FOREMAN_ASK_READY." }
 Area_PressesEvent = { addr = 0x801F37EC, type = "func", source = "event tail with the press steps" }
@@ -24,6 +36,7 @@ Area_ContestPhaseMissed = { addr = 0x801F443C, type = "func", source = "sets fla
 Area_ContestPhaseReached = { addr = 0x801F4470, type = "func", source = "clears flag 0x41, poses the actor" }
 Area_ContestPartnerPress = { addr = 0x801F45A8, type = "func", source = "partner press from the pattern table" }
 Area_ContestPlayerPress = { addr = 0x801F46D4, type = "func", source = "player press on the button" }
+Area_ContestCheckWrongPress = { addr = 0x801F47BC, type = "func", source = "records a contest miss when player presses Circle during a non-pull pose" }
 Area_ContestDrawCounters = { addr = 0x801F4874, type = "func", source = "draws the counters" }
 UI_WindowDrawPanel = { addr = 0x801F4A50, type = "func", source = "Draws a window panel at (x, y) as four textured quads (the left edge, two halves of the middle, the right edge) between two texture-window draw modes, then its frame with UI_WindowDrawFrame; mode selects the bright shade, the additive page and the clut row." }
 Area_DoNothing_801F4FCC = { addr = 0x801F4FCC, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }

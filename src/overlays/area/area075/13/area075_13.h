@@ -77,22 +77,32 @@ extern u16                 g_Area075PlayerGauge;
 
 void Area_AnswerForemanStartTest(void);
 void Area_AnswerForemanReady(void);
-void func_801F317C(void);
+/* func_801F2CE4 */
+void Area_RopeEffectInit(void);
+/* func_801F317C */
+void Area_SetupPartyLeader(void);
 void Area_StartEvent30(void);
 void Area_MarkActorSlot(void);
 void Area_MarkActorSlot_801F321C(void);
 void Area_ShowSlotEffects(void);
-void func_801F32C8(void);
+/* func_801F32C8 */
+void Area_StartForemanCutscene(void);
 void Area_SpawnFiveActors(void);
 void Area_RunSubStep(void);
-void func_801F3530(void);
+/* func_801F3530 */
+void Area_ScrollBothRopes(void);
 void Area_RunSubStep_801F35F4(void);
-void func_801F36DC(void);
+/* func_801F36DC */
+void Area_TrackScrollYUntilAreaChange(void);
 void Area_DoNothing_801F4FCC(void);
-void func_801F3414(void);
-void func_801F346C(void);
-void func_801F3638(void);
-void func_801F3680(void);
+/* func_801F3414 */
+void Area_DebrisInitRise(void);
+/* func_801F346C */
+void Area_DebrisFadeAndMove(void);
+/* func_801F3638 */
+void Area_PlayAreaSE0AndHold(void);
+/* func_801F3680 */
+void Area_TrackScrollYWhileBusy(void);
 void Area_DoNothing(void);
 void Area_DealPhase(void);
 void Area_ContestPhasePlay(void);
