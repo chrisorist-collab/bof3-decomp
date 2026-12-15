@@ -11,7 +11,7 @@
  *   g_Battle.action   BattleAction *        battle family header (src/overlays/battle/battle.h)
  *   D_801463DC   EncounterEnemy[]   battle/battle/15 image header, etc/game/00 image header
  *   D_801ED9B0   PanelOwner[]  battle family header (src/overlays/battle/battle.h)
- *   D_801CA71C   BattleSelectionType[]    battle family header (src/overlays/battle/battle.h)
+ *   g_AbilityTraits   BattleSelectionType[]    battle family header (src/overlays/battle/battle.h)
  *
  * Where the two overlays name one member differently, the retail access
  * decides: the comment on each member records which unit reads it. */
@@ -120,6 +120,8 @@ typedef struct BattleSelectionType {
 
 ASSERT_OFFSET(BattleSelectionType, mask, 0x00);
 ASSERT_SIZE(BattleSelectionType, 0x14);
+/* D_801CA71C */
+FAKE_ALIAS_DECL(volatile BattleSelectionType g_AbilityTraits[ABILITY_COUNT]);
 
 /* The word at +0x60 of a queued slot. battle/battle/15 stores the action's target
  * index there (Battle_QueueActionEffect) and battle/battle/03 reads the low halfword of it to
@@ -846,7 +848,7 @@ typedef struct BattleState {
     /* 0x9C */ PartyMember*      active_actor; /* the active battler's record: a party member or an enemy row */
     /* 0xA0 */ BattleAction*     action;
     /* 0xA4 */ u8                target_selector;
-    /* 0xA5 */ u8                unk_A5;
+    /* 0xA5 */ u8                target_action_type;
     /* 0xA6 */ s16               target_screen_x;     /* D_80146386 */
     /* 0xA8 */ s16               target_screen_y;     /* D_80146388 */
     /* 0xAA */ s16               target_screen_depth; /* D_8014638A */
@@ -931,21 +933,21 @@ ASSERT_PSX_SIZE(BattleState, 0xFC);
 
 /* Swap the active and target BattleActorSlot fields of `battle`. */
 /* FAKE: retail copies the two 16-byte spans via BattleActorSlot; native host swaps the fields explicitly because 64-bit pointer alignment pads active_battler..action differently from BattleActorSlot. */
-#define BATTLE_SWAP_ACTOR_SLOTS(battle, saved)                                                             \
-    FAKE((saved)                                      = *(BattleActorSlot*)&(battle).active_battler;       \
-         *(BattleActorSlot*)&(battle).active_battler  = *(BattleActorSlot*)&(battle).target_selector;      \
-         *(BattleActorSlot*)&(battle).target_selector = (saved))                                           \
-    PORT((saved).battler = (battle).active_battler; (battle).active_battler = (battle).target_selector;    \
-         (battle).target_selector = (saved).battler; (saved).action_type = (battle).action_type;           \
-         (battle).action_type = (battle).unk_A5; (battle).unk_A5 = (saved).action_type;                    \
-         (saved).screen_x = (battle).active_screen_x; (battle).active_screen_x = (battle).target_screen_x; \
-         (battle).target_screen_x = (saved).screen_x; (saved).screen_y = (battle).active_screen_y;         \
-         (battle).active_screen_y = (battle).target_screen_y; (battle).target_screen_y = (saved).screen_y; \
-         (saved).screen_depth         = (s16)(battle).active_screen_depth;                                 \
-         (battle).active_screen_depth = (u16)(battle).target_screen_depth;                                 \
-         (battle).target_screen_depth = (saved).screen_depth; (saved).actor = (battle).active_actor;       \
-         (battle).active_actor = (battle).selected_actor; (battle).selected_actor = (saved).actor;         \
-         (saved).action = (battle).action; (battle).action = (BattleAction*)(battle).active_turn;          \
+#define BATTLE_SWAP_ACTOR_SLOTS(battle, saved)                                                                  \
+    FAKE((saved)                                      = *(BattleActorSlot*)&(battle).active_battler;            \
+         *(BattleActorSlot*)&(battle).active_battler  = *(BattleActorSlot*)&(battle).target_selector;           \
+         *(BattleActorSlot*)&(battle).target_selector = (saved))                                                \
+    PORT((saved).battler = (battle).active_battler; (battle).active_battler = (battle).target_selector;         \
+         (battle).target_selector = (saved).battler; (saved).action_type = (battle).action_type;                \
+         (battle).action_type = (battle).target_action_type; (battle).target_action_type = (saved).action_type; \
+         (saved).screen_x = (battle).active_screen_x; (battle).active_screen_x = (battle).target_screen_x;      \
+         (battle).target_screen_x = (saved).screen_x; (saved).screen_y = (battle).active_screen_y;              \
+         (battle).active_screen_y = (battle).target_screen_y; (battle).target_screen_y = (saved).screen_y;      \
+         (saved).screen_depth         = (s16)(battle).active_screen_depth;                                      \
+         (battle).active_screen_depth = (u16)(battle).target_screen_depth;                                      \
+         (battle).target_screen_depth = (saved).screen_depth; (saved).actor = (battle).active_actor;            \
+         (battle).active_actor = (battle).selected_actor; (battle).selected_actor = (saved).actor;              \
+         (saved).action = (battle).action; (battle).action = (BattleAction*)(battle).active_turn;               \
          (battle).active_turn                              = (BattleTurn*)(saved).action)
 
 /* D_801462E0 */
@@ -964,7 +966,7 @@ typedef enum BattleActionType {
     BATTLE_ACTION_ATTACK  = 1, /* a plain attack: Battle_ApplyDamage */
     BATTLE_ACTION_DEFEND  = 2, /* enemy defend (ENEMY_EVENT_DEFEND) */
     BATTLE_ACTION_ESCAPE  = 3, /* enemy escape (ENEMY_EVENT_ESCAPE) */
-    BATTLE_ACTION_ABILITY = 4, /* g_Battle.action_id indexes the ability table D_801CA71C */
+    BATTLE_ACTION_ABILITY = 4, /* g_Battle.action_id indexes the ability table g_AbilityTraits */
     BATTLE_ACTION_ITEM    = 5, /* g_Battle.action_id is category << 8 | item id */
 } BattleActionType;
 

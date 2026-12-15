@@ -18,7 +18,7 @@ typedef struct SpriteCell {
 
 ASSERT_SIZE(SpriteCell, 0x5);
 
-/* The 0xC-byte panel sort rows at 0x80147CFC: func_8015AD00 fills one row per quad, Area_DrawGridActors walks the list, and MATH_SwapVectors swaps two rows. */
+/* The 0xC-byte panel sort rows at 0x80147CFC: SYS_ProjectPanelQuads fills one row per quad, Area_DrawGridActors walks the list, and MATH_SwapVectors swaps two rows. */
 typedef struct PanelSortItem {
     u8* primitive; /* 0x00 */
     u16 z;         /* 0x04 - largest projected z of the quad; `lh` reads */
@@ -230,9 +230,11 @@ void Area_SetWalkVelocity(void);
 /* func_80167E00 */
 void Area_AssignDrawLayers(void);
 
-void func_8015A7E8(void);
+/* func_8015A7E8 */
+void Area_StepPartyActors(void);
 
-void       func_80167910(void);
+/* func_80167910 */
+void       Area_DrawIndicator(void);
 extern s32 Area_CellAllocPrimSlot(void);
 
 #endif

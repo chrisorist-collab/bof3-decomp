@@ -66,28 +66,28 @@ MATCH void UI_PanelResetTasks(void) {
     s32 i;
 
     for (i = 0; i < MENU_PANEL_COUNT; i++) {
-        g_UIPanelTasks[i].active        = 0;
-        g_UIPanelTasks[i].panel         = 0;
-        g_UIPanelTasks[i].mode          = 0;
-        g_UIPanelTasks[i].state         = 0;
-        g_UIPanelTasks[i].layer         = 0;
-        g_UIPanelTasks[i].pos.vx        = 0;
-        g_UIPanelTasks[i].pos.vy        = 0;
-        g_UIPanelTasks[i].v.vars[0]     = 0;
-        g_UIPanelTasks[i].v.vars[1]     = 0;
-        g_UIPanelTasks[i].v.vars[2]     = 0;
-        g_UIPanelTasks[i].v.vars[3]     = 0;
-        g_UIPanelTasks[i].v.vars[4]     = 0;
-        g_UIPanelTasks[i].flags         = 0;
-        g_UIPanelTasks[i].ap_extra_bar  = 0;
-        g_UIPanelTasks[i].u.addr.unk_10 = 0;
-        g_UIPanelTasks[i].u.addr.unk_12 = 0;
-        g_UIPanelTasks[i].u.addr.unk_14 = 0;
-        g_UIPanelTasks[i].u.addr.unk_16 = 0;
-        g_UIPanelTasks[i].u.addr.unk_18 = 0;
-        g_UIPanelTasks[i].u.addr.unk_1A = 0;
-        g_UIPanelTasks[i].u.addr.unk_1C = 0;
-        g_UIPanelTasks[i].u.addr.unk_1E = 0;
+        g_UIPanelTasks[i].active          = 0;
+        g_UIPanelTasks[i].panel           = 0;
+        g_UIPanelTasks[i].mode            = 0;
+        g_UIPanelTasks[i].state           = 0;
+        g_UIPanelTasks[i].layer           = 0;
+        g_UIPanelTasks[i].pos.vx          = 0;
+        g_UIPanelTasks[i].pos.vy          = 0;
+        g_UIPanelTasks[i].v.vars[0]       = 0;
+        g_UIPanelTasks[i].v.vars[1]       = 0;
+        g_UIPanelTasks[i].v.vars[2]       = 0;
+        g_UIPanelTasks[i].v.vars[3]       = 0;
+        g_UIPanelTasks[i].v.vars[4]       = 0;
+        g_UIPanelTasks[i].flags           = 0;
+        g_UIPanelTasks[i].ap_extra_bar    = 0;
+        g_UIPanelTasks[i].u.addr.cells[0] = 0;
+        g_UIPanelTasks[i].u.addr.cells[1] = 0;
+        g_UIPanelTasks[i].u.addr.cells[2] = 0;
+        g_UIPanelTasks[i].u.addr.cells[3] = 0;
+        g_UIPanelTasks[i].u.addr.cells[4] = 0;
+        g_UIPanelTasks[i].u.addr.cells[5] = 0;
+        g_UIPanelTasks[i].u.addr.cells[6] = 0;
+        g_UIPanelTasks[i].u.addr.cells[7] = 0;
     }
     g_UIPanelMode = 0;
 }

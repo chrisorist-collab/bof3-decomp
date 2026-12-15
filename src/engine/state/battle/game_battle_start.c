@@ -3,9 +3,9 @@
 #include "hooks/mods.h"
 
 static void Game_PlaceParty(s32 x, s32 y, u8 type);
-static void func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index);
-static s32  func_801C0F9C(u8 source_row);
-static s32  func_801C0E48(void);
+static void Game_PlaceLeaderAtAnchor(s32 anchor_x, s32 anchor_y, s32 anchor_index);
+static s32  Game_GatherSelectMember(u8 source_row);
+static s32  Game_GatherAdvanceMember(void);
 
 /* func_801BEDD0 */
 MATCH void Game_BattleQueueEncounterTurns(void) {
@@ -669,7 +669,7 @@ MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
         if (!(g_Game.flags & 0x800)) {
             Game_PlaceParty(x, y, z & BYTE_MASK);
         } else {
-            func_801C090C(x, y, z & BYTE_MASK);
+            Game_PlaceLeaderAtAnchor(x, y, z & BYTE_MASK);
         }
         g_AreaScrollTargetX = g_Game.members[0].pos.x.fixed;
         g_AreaScrollTargetY = g_Game.members[0].pos.y.fixed;
@@ -682,7 +682,8 @@ MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
     g_AreaScrollTargetY           = TO_COORD(60);
 }
 
-MATCH void func_801C05AC(void) {
+/* func_801C05AC */
+MATCH void Game_UpdatePartyMembers(void) {
     PartyMember* member;
     s32          i;
 
@@ -746,7 +747,8 @@ MATCH static void Game_PlaceParty(s32 x, s32 y, u8 type) {
     }
 }
 
-MATCH static void func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index) {
+/* func_801C090C */
+MATCH static void Game_PlaceLeaderAtAnchor(s32 anchor_x, s32 anchor_y, s32 anchor_index) {
     u8   count;
     s32  x;
     s32  y;
@@ -784,13 +786,15 @@ MATCH static void func_801C090C(s32 anchor_x, s32 anchor_y, s32 anchor_index) {
     }
 }
 
-MATCH void func_801C0A68(void) {
+/* func_801C0A68 */
+MATCH void Game_GatherUpdate(void) {
     if (g_Game.gather.active != 0) {
         D_801CD49C[g_Game.gather.mode]();
     }
 }
 
-MATCH void func_801C0AB4(void) {
+/* func_801C0AB4 */
+MATCH void Game_GatherStepFollow(void) {
     u8*  counter;
     u8*  count;
     u8   count_next;
@@ -838,7 +842,8 @@ MATCH void func_801C0AB4(void) {
     }
 }
 
-MATCH void func_801C0CDC(void) {
+/* func_801C0CDC */
+MATCH void Game_GatherStepByFacing(void) {
     u8  state;
     s32 mode;
 
@@ -848,17 +853,19 @@ MATCH void func_801C0CDC(void) {
     } else {
         mode = 3;
     }
-    func_801C0F9C(mode);
+    Game_GatherSelectMember(mode);
 }
 
-MATCH void func_801C0D34(void) {
-    func_801C0F9C(4);
+/* func_801C0D34 */
+MATCH void Game_GatherStepMode4(void) {
+    Game_GatherSelectMember(4);
 }
 
-MATCH void func_801C0D54(void) {
+/* func_801C0D54 */
+MATCH void Game_GatherDropMember(void) {
     u8 arg;
 
-    if (func_801C0E48() & BYTE_MASK) {
+    if (Game_GatherAdvanceMember() & BYTE_MASK) {
         arg = 0x3B;
         if (SELF(Actor)->direction == FACING_RIGHT)
             arg = 0x3A;
@@ -874,7 +881,8 @@ MATCH void func_801C0D54(void) {
     }
 }
 
-MATCH static s32 func_801C0E48(void) {
+/* func_801C0E48 */
+MATCH static s32 Game_GatherAdvanceMember(void) {
     u8  result;
     u8* record;
     u8  count;
@@ -925,7 +933,8 @@ MATCH static s32 func_801C0E48(void) {
 
 /* Slot-selection cursor D_80146262, its capacity g_Game.party_size, the per-slot active bits g_Game.flags and the selection flag D_80146260. */
 
-MATCH static s32 func_801C0F9C(u8 source_row) {
+/* func_801C0F9C */
+MATCH static s32 Game_GatherSelectMember(u8 source_row) {
     s32 i;
     s32 prev;
 

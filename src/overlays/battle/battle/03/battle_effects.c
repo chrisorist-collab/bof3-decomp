@@ -17,8 +17,8 @@ MATCH void Battle_UpdateEffects(void) {
     effect   = g_BattleEffects;
     do {
         if (g_BattleEffects[i].header.flags != 0u) {
-            target     = g_BattleEffects[i].target.party;
-            D_801EC2E0 = effect;
+            target               = g_BattleEffects[i].target.party;
+            g_BattleActiveEffect = effect;
             SELF_SET(effect);
             g_BattleEffectBattler = target;
             funcs[effect->slot_mode]();
@@ -47,17 +47,17 @@ MATCH u32 Battle_AllocEffect(BattleEffectMode mode, u32 effect_type) {
 
 /* func_801E5988 */
 MATCH void Effect_Reset(void) {
-    ((u8*)(D_801EC2E0))[0x00] = 0u;
-    ((u8*)(D_801EC2E0))[0x05] = 0u;
-    ((u8*)(D_801EC2E0))[0x06] = 0u;
-    ((u8*)(D_801EC2E0))[0x01] = 0u;
-    ((u8*)(D_801EC2E0))[0x02] = 0u;
-    ((u8*)(D_801EC2E0))[0x03] = 0u;
-    ((u8*)(D_801EC2E0))[0x04] = 0u;
-    ((u8*)(D_801EC2E0))[0x48] = 0u;
-    D_801EC2E0->tint.rgb.r    = 0u;
-    D_801EC2E0->tint.rgb.g    = 0u;
-    D_801EC2E0->tint.rgb.b    = 0u;
+    ((u8*)(g_BattleActiveEffect))[0x00] = 0u;
+    ((u8*)(g_BattleActiveEffect))[0x05] = 0u;
+    ((u8*)(g_BattleActiveEffect))[0x06] = 0u;
+    ((u8*)(g_BattleActiveEffect))[0x01] = 0u;
+    ((u8*)(g_BattleActiveEffect))[0x02] = 0u;
+    ((u8*)(g_BattleActiveEffect))[0x03] = 0u;
+    ((u8*)(g_BattleActiveEffect))[0x04] = 0u;
+    ((u8*)(g_BattleActiveEffect))[0x48] = 0u;
+    g_BattleActiveEffect->tint.rgb.r    = 0u;
+    g_BattleActiveEffect->tint.rgb.g    = 0u;
+    g_BattleActiveEffect->tint.rgb.b    = 0u;
 }
 
 /* Queued-slot entries (stride 0x78) whose key-state bytes are cleared. */
@@ -94,7 +94,7 @@ MATCH void Battle_DoNothing_801E5AEC(void) {
 MATCH void Battle_RunBattlerEffect(void) {
     BattleBattlerEffectStepHandlers table = g_BattleBattlerEffectStepHandlers;
 
-    table.steps[D_801EC2E0->effect_type]();
+    table.steps[g_BattleActiveEffect->effect_type]();
 }
 
 /* func_801E5B8C */
@@ -102,7 +102,7 @@ MATCH void Battle_RunMagicEffect(void) {
     BattleMagicEffectStepHandlers table;
 
     table = g_BattleMagicEffectStepHandlers;
-    table.steps[D_801EC2E0->effect_type]();
+    table.steps[g_BattleActiveEffect->effect_type]();
 }
 
 /* func_801E5C1C */
@@ -110,5 +110,5 @@ MATCH void Battle_RunBossEffect(void) {
     StepHandlers8 handlers;
 
     handlers = g_BattleBossEffectStepHandlers;
-    handlers.steps[D_801EC2E0->effect_type]();
+    handlers.steps[g_BattleActiveEffect->effect_type]();
 }

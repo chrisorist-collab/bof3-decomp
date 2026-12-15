@@ -50,7 +50,7 @@ MATCH static void BMagic_BoneDanceStart(void) {
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 1));
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 2));
     work = SELF(PartyMember);
-    SELF_SET(D_801EC2E0->target.party);
+    SELF_SET(g_BattleActiveEffect->target.party);
     Script_Select(3U);
     SELF_SET(work);
     slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_BONE_DANCE) & BYTE_MASK;
@@ -66,7 +66,7 @@ MATCH static void BMagic_BoneDanceWaitShake(void) {
     PartyMember* work;
 
     work = SELF(PartyMember);
-    SELF_SET(D_801EC2E0->target.party);
+    SELF_SET(g_BattleActiveEffect->target.party);
     Script_AnimStepOnce();
     SELF_SET(work);
     work->arg.count          = 0;

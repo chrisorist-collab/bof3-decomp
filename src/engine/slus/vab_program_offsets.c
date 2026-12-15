@@ -315,7 +315,7 @@ uptr D_80183A1C[17] = {
 
 Callback D_80183A60[4] = {
     Area_SceneInit,
-    func_80167428,
+    Area_SceneCameraUpdate,
     Area_SceneStepTimer,
     Area_HeightSyncScroll,
 };

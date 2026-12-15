@@ -34,7 +34,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
 
     selected                               = D_801E6260;
     g_UIPanelTasks[1].v.selection.selected = 0xFF;
-    g_UIPanelTasks[0].u.addr.unk_10        = selected + 0x73;
+    g_UIPanelTasks[0].u.addr.cells[0]      = selected + 0x73;
     if (g_UIPanelTasks[1].state == 0) {
         g_UIPanelTasks[21].active = 1;
         g_UIPanelTasks[21].pos.vx = g_UIPanelTasks[1].pos.vx + selected * 0x30;
@@ -62,7 +62,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
             has_item = Item_VitalHas(VITAL_ITEM_FOUNTAIN_PEN);
             if (has_item == 0) {
                 g_MenuPhaseSubStep++;
-                D_8014865B = 1;
+                g_MenuYesNoCursor = 1;
             } else {
                 /* FAKE: hold the confirm sound argument in a0 during panel setup. */
                 FAKE_REG(u32, confirm_sound, "a0");
@@ -95,7 +95,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
                 g_MenuStep.sub_step++;
                 SND_SEPlay(confirm_sound);
                 g_UIPanelTasks[1].v.selection.selected = D_801E6260;
-                D_80148654                             = 5;
+                g_MenuSelectValue                      = 5;
                 return;
             }
         } else {
@@ -115,8 +115,8 @@ MATCH void Menu_SkillInkChooseCommand(void) {
         }
         g_UIPanelTasks[1].v.selection.selected = D_801E6260;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-        D_80148654       = 5;
-        g_MenuPhaseState = 0;
+        g_MenuSelectValue = 5;
+        g_MenuPhaseState  = 0;
     } else if (*pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_UIPanelTasks[0].state   = 1;
@@ -126,7 +126,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
         if (has_item == 0) {
             g_UIPanelTasks[6].state = 1;
         }
-        D_80148654         = 5;
+        g_MenuSelectValue  = 5;
         g_MenuPhaseSubStep = 4;
     }
 }
@@ -148,7 +148,7 @@ MATCH void Menu_SkillInkSub2Step0(void) {
     /* FAKE: pin keeps the shared constant 2 in the retail v1 home. */
     FAKE_REG(u8, two, "v1");
 
-    toggle     = &D_8014865B;
+    toggle     = &g_MenuYesNoCursor;
     pad        = &g_PadStates[0].pressed;
     D_80148340 = 0x36;
     D_80148624 = 1;
@@ -461,7 +461,7 @@ MATCH void Menu_SkillInkSub3Step0(void) {
     u8* delay_ptr;
     u8  count;
 
-    delay_ptr = &D_80148654;
+    delay_ptr = &g_MenuSelectValue;
     if (TIMER_EXPIRED(*delay_ptr)) {
         g_UIPanelTasks[5].panel                = 7;
         g_UIPanelTasks[5].mode                 = 0xE;

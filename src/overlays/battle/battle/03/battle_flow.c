@@ -195,14 +195,14 @@ MATCH void Battle_OpenPanels(void) {
     s16 panel_x;
     s16 panel_y;
 
-    D_801EBF04               = 0;
-    D_801EC328               = 0;
-    slot                     = UI_PanelOpenTask(0x14, 3) & BYTE_MASK;
-    D_80148332[slot].mode_00 = 7;
-    D_80148332[slot].x_02    = 0x14;
-    D_80148332[slot].state   = 0;
-    D_80148332[slot].y_04    = -0x16;
-    group                    = &g_Battle.outcome.surprise;
+    D_801EBF04                = 0;
+    g_BattleMessageWriteIndex = 0;
+    slot                      = UI_PanelOpenTask(0x14, 3) & BYTE_MASK;
+    D_80148332[slot].mode_00  = 7;
+    D_80148332[slot].x_02     = 0x14;
+    D_80148332[slot].state    = 0;
+    D_80148332[slot].y_04     = -0x16;
+    group                     = &g_Battle.outcome.surprise;
     if (*group == 1) {
         Battle_AddMessage(2, 0x30, UI_MessageGetText(BATTLE_TEXT_INITIATIVE_PARTY));
     }

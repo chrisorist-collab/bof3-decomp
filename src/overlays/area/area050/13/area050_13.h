@@ -6,6 +6,6 @@
 
 #include "overlays/area/worlds/world01.h"
 
-FAKE_ALIAS_DECL(u8 D_801454F3);
+FAKE_ALIAS_DECL(u8 g_MasterBattleStreak);
 
 #endif

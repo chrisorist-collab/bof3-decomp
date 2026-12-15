@@ -58,7 +58,7 @@ MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
 
     UI_WindowDraw(task->pos.vx + 3, task->pos.vy + 3, MENU_INVENTORY_WINDOW_WIDTH, MENU_INVENTORY_WINDOW_HEIGHT,
                   UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
-    first  = UI_ScrollList(&task->v.equip.first, &scroll_y, &scroll_rows, (u8*)&task->u.addr.unk_10);
+    first  = UI_ScrollList(&task->v.equip.first, &scroll_y, &scroll_rows, (u8*)&task->u.addr.cells[0]);
     ids    = &g_MenuEquipChoiceIds[first];
     counts = &g_MenuEquipChoiceCounts[first];
     y      = task->pos.vy + (s8)scroll_y;

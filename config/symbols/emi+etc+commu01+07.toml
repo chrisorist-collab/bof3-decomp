@@ -40,10 +40,10 @@ Fairy_ShowTargetMessage = { addr = 0x801D4AAC, type = "func", source = "Sets the
 Fairy_AskConfirm = { addr = 0x801D4B58, type = "func", size = 0x60, source = "Starts the confirm question: keeps the sub-step and message to return to and shows the question." }
 g_FairyRoomMessages = { addr = 0x801D4BB0, type = "u16", alias = true, source = "The message each room type shows on top, by room type." }
 g_FairyListMessages = { addr = 0x801D4BB8, type = "u16", size = 0x14, source = "The message each row of the room type list shows on top." }
-g_Commu01StepHandlers = { addr = 0x801D4BCC, type = "Callback", size = 0xC, source = "the 3 step handlers of the commu01 scene, called by func_801D0C2C (the overlay entry) and indexed by the commu step byte D_801F294C" }
+g_Commu01StepHandlers = { addr = 0x801D4BCC, type = "Callback", size = 0xC, source = "the 3 step handlers of the commu01 scene, called by func_801D0C2C (the overlay entry) and indexed by the commu step byte g_CommuStep" }
 g_Commu01Step2StepHandlers = { addr = 0x801D4BD8, type = "Callback", size = 0xC, source = "3 sub-step handlers of step 2 of the commu01 scene, called by func_801D0E44 (the step 2 handler) and indexed by the commu01 phase byte D_801D4E08" }
 g_Commu01MoveStepHandlers = { addr = 0x801D4BE4, type = "Callback", size = 0x8, source = "The two handlers of the job move, run by the sub-step byte: pick the job, pick the target." }
-g_Commu01Step2Sub1StepHandlers = { addr = 0x801D4BEC, type = "Callback", size = 0x18, source = "6 handlers of sub-step 1 of step 2 of the commu01 scene, called by func_801D1328 (the sub-step 1 handler of step 2) and indexed by the commu sub-step byte D_801F294D" }
+g_Commu01Step2Sub1StepHandlers = { addr = 0x801D4BEC, type = "Callback", size = 0x18, source = "6 handlers of sub-step 1 of step 2 of the commu01 scene, called by func_801D1328 (the sub-step 1 handler of step 2) and indexed by the commu sub-step byte g_CommuSubStep" }
 g_FairyListOptionTypes = { addr = 0x801D4C04, type = "u8", size = 0xC, source = "The option list each row of the room type list opens; 0xFF for a row with none." }
 g_FairyOptionMessages = { addr = 0x801D4C10, type = "u16", size = 0x8, source = "The message each option list shows on top, by option list." }
 g_FairyOptionLines = { addr = 0x801D4C18, type = "u8", size = 0x8, source = "By option list: the number of lines and the option list of the next choice, 0xFF for none." }
@@ -69,3 +69,5 @@ g_FairyReturnMessage = { addr = 0x801D4E14, type = "u16", size = 0x2, source = "
 g_FairyConfirmChoice = { addr = 0x801D4E18, type = "u8", size = 0x1, source = "The answer of the confirm question under the cursor, 0 yes and 1 no, toggled by left and right." }
 g_FairyJobOrdinal = { addr = 0x801D4E24, type = "u8", size = 0x1, source = "The cursor place among the active jobs of the selected job type; in the room list 0 is the room itself." }
 g_Fairies = { addr = 0x801F2700, type = "u8", size = 0x21C, alias = true, source = "the fairy roster: the channel bytes of each nine-byte row feed the commu01 record boxes" }
+g_CommuStep = { addr = 0x801F294C, type = "u8", size = 0x1, source = "Fairy Village (commu) scene primary step index." }
+g_CommuSubStep = { addr = 0x801F294D, type = "u8", size = 0x1, source = "Fairy Village (commu) scene sub-step index." }

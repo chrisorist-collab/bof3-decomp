@@ -99,14 +99,15 @@ FAKE_ALIAS_DECL(u8 D_80148624);
 FAKE_ALIAS_DECL(u8 D_80148625);
 FAKE_ALIAS_DECL(u8 D_80148626);
 FAKE_ALIAS_DECL(volatile u8 D_80148627);
+/* g_MenuSelectValue */
 /* D_80148654 */
 extern u8 g_ConfigSelect[2];
 /* D_80148656 */
 extern u8 g_InoculationState[8];
 /* The signed party selection shares the first inoculation byte. */
 FAKE_ALIAS_DECL(s8 g_PartyCursor);
-FAKE_ALIAS_DECL(s8 D_80148658);
-FAKE_ALIAS_DECL(s8 D_8014865B);
+FAKE_ALIAS_DECL(s8 g_MenuStateSlot2);
+FAKE_ALIAS_DECL(s8 g_MenuYesNoCursor);
 extern u8         D_80148698;
 /* D_801492D8 */
 extern AreaCamera g_AreaCamera;
@@ -169,12 +170,17 @@ extern u8              g_AreaCameraRefreshCount;
 extern u8              D_8014933A;
 /* D_8014933B */
 extern u8              g_AreaSceneMode;
-extern u8              D_8014933C;
+/* D_8014933C */
+extern u8              g_AreaSceneScriptActive;
 /* D_80149340 */
 extern u8              g_AreaHeightOffsetEnabled;
 extern AreaLoad* const g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
 extern const u8        g_UIIconClutColumns[0x18];
 /* Constant storage. A const-qualified import lets GCC 2.7.2 merge retail slot loads. */
+/* D_80181B00 */
+extern PORT(const) s8 g_FacingCellSteps[8][2];
+/* D_80181B01 */
+FAKE_ALIAS_DECL(s8 g_FacingCellStepsY[]);
 /* D_80181B10 */
 extern PORT(const) u8 g_CharSlot[12];
 /* D_80181B88 */
@@ -188,9 +194,12 @@ extern const ScriptList g_AreaMusicChoices[15]; /* 0x80181E40 */
 extern s16      g_EncounterSteps;
 extern u8       D_80145E44;
 extern const u8 D_80181B34[20][3];
-extern u8       D_801F294C;
-extern u8       D_801F294D;
-extern u8       D_801F294E;
+/* D_801F294C */
+extern u8       g_CommuStep;
+/* D_801F294D */
+extern u8       g_CommuSubStep;
+/* D_801F294E */
+extern u8       g_CommuSubSubStep;
 /* The main executable keeps the interrupt dispatcher table and SPU handles.
  * D_80185690 stores the table address 0x80185670; libetc wrappers load it and
  * fetch one slot: DMACallback 0x04, InterruptCallback 0x08, ResetCallback

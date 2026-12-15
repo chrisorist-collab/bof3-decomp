@@ -6,7 +6,7 @@ MATCH void func_801F2C04(void) {
 
     if (MENU_SELECTION_ARMED()) {
         request = 0x84;
-    } else if (D_801454F3 < 0x1E) {
+    } else if (g_MasterBattleStreak < 0x1E) {
         request = 0x83;
     } else {
         request                  = 0x82;

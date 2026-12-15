@@ -7,10 +7,10 @@ MATCH void UI_MessageAnswerSet0(void) {
     g_UIMessageState.request = g_AnswerMessages[g_UIMessageWindow.selection_index];
     switch (g_UIMessageWindow.selection_index) {
         case 0:
-            D_8014865B = 1;
+            g_MenuYesNoCursor = 1;
             break;
         case 1:
-            D_8014865B = 0;
+            g_MenuYesNoCursor = 0;
             break;
         default:
             break;

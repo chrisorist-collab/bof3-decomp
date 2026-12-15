@@ -5,7 +5,7 @@ static void Fairy_DrawDeathPage(s16 x, s16 y, u8 group);
 /* The overlay entry: the commu state byte selects the step handler. */
 /* func_801D0C10 */
 MATCH static void Fairy_UpdateVillageReport(void) {
-    SYS_DISPATCH_BYTE(g_Commu05StepHandlers, D_801F294C);
+    SYS_DISPATCH_BYTE(g_Commu05StepHandlers, g_CommuStep);
 }
 
 /* func_801D0C4C */
@@ -26,7 +26,7 @@ MATCH void Fairy_CountReportPages(void) {
         D_801D19F0.pages[2] = 0;
     }
     D_801D19F4 = 0;
-    D_801F294C += 1;
+    g_CommuStep += 1;
 }
 
 /* func_801D0D4C */
@@ -74,7 +74,7 @@ MATCH void Fairy_BrowseReport(void) {
     TEXT_Format(g_UITextFormatBuffer, D_801D0C04, D_801D19F4 + 1, remaining);
     UI_TextDrawGlyphString(0xEE, 0x2C, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     if (g_PadStates[0].pressed & (g_InputMasks[INPUT_SLOT_CANCEL] | g_InputMasks[INPUT_SLOT_CONFIRM])) {
-        D_801F294C += 1;
+        g_CommuStep += 1;
     }
 }
 

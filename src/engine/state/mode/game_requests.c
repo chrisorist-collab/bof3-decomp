@@ -35,7 +35,8 @@ MATCH bool Game_MenuRequestField(void) {
     return 0;
 }
 
-MATCH static s32 func_801B57F8(void) {
+/* func_801B57F8 */
+MATCH static s32 Game_CanAcceptFieldRequest(void) {
     u32 mode;
 
     if (((g_Game.flags | g_Game.walk_flags) & AREA_WALK_BUSY_ALL) != 0) {

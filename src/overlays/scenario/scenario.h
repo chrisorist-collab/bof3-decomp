@@ -7,18 +7,19 @@
 #include "scenario/runtime.h"
 
 /* The callers pass x and y as u16; the callee compares their low bytes. */
-s8 func_801A7AD8(u8* entry, u8 count, u16 x, u16 y);
+/* func_801A7AD8 */
+s8 Game_FindAreaTrigger(u8* entry, u8 count, u16 x, u16 y);
 
 /* The body of a scene's position probe. */
-#define SCENE_PROBE_POSITION(table, count, handlers)   \
-    do {                                               \
-        s8 index;                                      \
-                                                       \
-        index = func_801A7AD8((table), (count), x, y); \
-        if (index < 0) {                               \
-            return -1;                                 \
-        }                                              \
-        return (handlers)[index]();                    \
+#define SCENE_PROBE_POSITION(table, count, handlers)          \
+    do {                                                      \
+        s8 index;                                             \
+                                                              \
+        index = Game_FindAreaTrigger((table), (count), x, y); \
+        if (index < 0) {                                      \
+            return -1;                                        \
+        }                                                     \
+        return (handlers)[index]();                           \
     } while (0)
 
 /* Hand a scene over to the actor routine of `scene`: enter mode 4 with the given state and clear the actor's word at +0x7E. */
@@ -107,8 +108,8 @@ void func_801F74EC(void);
 void func_801F7A18(void);
 void Area_ClearWorkColumn(void);
 
-/* Scene dispatch table indexed by the mode byte at D_80146872. */
-FAKE_ALIAS_DECL(s8 D_80146872);
+/* Scene dispatch table indexed by the mode byte at g_ScenarioMode. */
+FAKE_ALIAS_DECL(s8 g_ScenarioMode);
 /* Prototypes the images of this group share. */
 void          func_801D16DC(void);
 FallingSpark* func_801F8394(void);
@@ -155,8 +156,8 @@ void Party_FlashDamage(s32 color_index);
 
 #define SCENE_INIT_CHAPTER_FLAGS(flag_var) \
     do {                                   \
-        D_80146872 = 1;                    \
-        (flag_var) = 0;                    \
+        g_ScenarioMode = 1;                \
+        (flag_var)     = 0;                \
     } while (0)
 
 #define SCENE_PARTY_HAS_CHAR(char_id)                          \

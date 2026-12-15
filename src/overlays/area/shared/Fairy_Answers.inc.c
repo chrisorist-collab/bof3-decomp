@@ -49,10 +49,10 @@ MATCH void FairyCopyShop_AnswerConfirmItem(void) {
 MATCH void FairyCopyShop_AnswerChooseOther(void) {
     if (MENU_SELECTION_IDLE()) {
         MESSAGE_REQUEST_CLEAR();
-        D_801F294D = 0;
+        g_CommuSubStep = 0;
     } else {
         g_UIMessageState.request = MSG_AREA175_SEE_YOU_LATER;
-        D_801F294C++;
+        g_CommuStep++;
     }
 }
 
@@ -82,7 +82,7 @@ MATCH void FairyCasino_AnswerHighLowKeepPlaying(void) {
         MESSAGE_REQUEST_CLEAR();
     } else {
         g_UIMessageState.request = MSG_AREA175_HIGH_LOW_QUIT_PAYOUT;
-        D_801F294D               = 0xA;
+        g_CommuSubStep           = 0xA;
     }
 }
 
@@ -137,7 +137,7 @@ MATCH void FairyCasino_AnswerPickNumbersInvite(void) {
         g_UIMessageState.request = MSG_AREA175_ASK_RULES_REMEMBERED;
     } else {
         g_UIMessageState.request = MSG_AREA175_DECLINE_PICK_NUMBERS;
-        D_801F294C               = 2;
+        g_CommuStep              = 2;
     }
 }
 
@@ -164,12 +164,12 @@ MATCH void FairyFortuneTeller_AnswerPreviousLifeName(void) {
 MATCH void FairyCasino_AnswerHighLowPlayAgain(void) {
     if (MENU_SELECTION_IDLE()) {
         g_UIMessageState.request = MSG_AREA175_HIGH_LOW_START;
-        D_801F294D               = 0xB;
+        g_CommuSubStep           = 0xB;
     } else {
         g_UIMessageState.request = MSG_AREA175_DECLINE_HIGH_LOW;
-        D_801F294D               = 0xC;
+        g_CommuSubStep           = 0xC;
     }
-    D_801F294E = 0;
+    g_CommuSubSubStep = 0;
 }
 
 /* func_801F3D18, func_801F30C4 */
@@ -185,9 +185,9 @@ MATCH void FairyNickname_AnswerHelpNicknames(void) {
 /* func_801F3D60, func_801F310C */
 MATCH void FairyNickname_AnswerWhoGivesNicknames(void) {
     if (MENU_SELECTION_IDLE()) {
-        D_801F294C = 1;
+        g_CommuStep = 1;
     } else {
-        D_801F294C = 2;
+        g_CommuStep = 2;
     }
     g_UIMessageState.request = MSG_AREA175_PICK_NICKNAME_TARGET;
 }
@@ -206,10 +206,10 @@ MATCH void FairyNickname_AnswerLikeNickname(void) {
 MATCH void FairyNickname_AnswerKeepMakingNicknames(void) {
     if (MENU_SELECTION_IDLE()) {
         MESSAGE_REQUEST_CLEAR();
-        D_801F294C = 0;
+        g_CommuStep = 0;
     } else {
         g_UIMessageState.request = MSG_AREA175_BYE_SEE_YOU;
-        D_801F294C               = 4;
+        g_CommuStep              = 4;
     }
 }
 

@@ -38,7 +38,8 @@ Keep disc dumps, extracted data, and toolchain artifacts local (Git ignores them
 3. **Verify and gate.** Run `make check-<image>` (with `/` written as `+`) and `make format gate`
    before pushing.
 4. **Commit and open a PR.** Branch from `main` (or `enhanced` only for `bof3-enhanced` hook and
-   widescreen seams; general fixes land on `main` first and merge into `enhanced`). Keep one topic
+   widescreen seams; general fixes land on `main` first and merge into `enhanced`—see
+   [branches](docs/branches.md)). Keep one topic
    per PR, commit as `type(scope): subject` without trailers or tool attribution, fill the
    [pull request template](.github/PULL_REQUEST_TEMPLATE.md) with retail evidence for new names or
    types, and add the `ci` label to trigger CI checks.

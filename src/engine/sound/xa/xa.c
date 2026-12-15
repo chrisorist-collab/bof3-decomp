@@ -350,5 +350,6 @@ MATCH static void SND_FadeCDVolume(s32 level) {
 }
 
 /* Empty stub (retail `jr ra; nop`); callers pass two arguments. */
-MATCH void func_80164020(s32 stream_id, s32 mode) {
+/* func_80164020 */
+MATCH void SND_XAStreamNoop(s32 stream_id, s32 mode) {
 }

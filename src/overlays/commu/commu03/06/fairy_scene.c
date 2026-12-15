@@ -12,12 +12,12 @@ void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
 /* The commu03 overlay entry: the shared commu step byte selects the handler. */
 /* func_801D0C44 */
 MATCH static void Fairy_RunMusicRoom(void) {
-    SYS_DISPATCH_BYTE(g_Commu03StepHandlers, D_801F294C);
+    SYS_DISPATCH_BYTE(g_Commu03StepHandlers, g_CommuStep);
 }
 
 /* func_801D0C80 */
 MATCH void Fairy_RunMusicRoomOpen(void) {
-    SYS_DISPATCH_BYTE(g_Commu03Step0StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu03Step0StepHandlers, g_CommuSubStep);
 }
 
 /* func_801D0CBC */
@@ -34,7 +34,7 @@ MATCH void Fairy_InitMusicRoom(void) {
     D_801D1948 = 4;
     D_801D1940 = 0;
     D_801D1944 = g_SaveData.snd_bgm_id;
-    D_801F294D++;
+    g_CommuSubStep++;
 }
 
 /* func_801D0D60 */
@@ -45,14 +45,14 @@ MATCH void Fairy_SlideInMusicRoom(void) {
     D_801D1948 = tick;
     Fairy_DrawMusicRoom(0x32, (s16)(0x28 - ((tick & BYTE_MASK) * 0x32)));
     if (D_801D1948 == 0) {
-        D_801F294D = 0;
-        D_801F294C += 1;
+        g_CommuSubStep = 0;
+        g_CommuStep += 1;
     }
 }
 
 /* func_801D0DEC */
 MATCH void Fairy_RunMusicRoomSelect(void) {
-    SYS_DISPATCH_BYTE(g_Commu03Step1StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu03Step1StepHandlers, g_CommuSubStep);
 }
 
 /* func_801D0E28 */
@@ -94,11 +94,11 @@ MATCH void Fairy_SelectMusicTrack(void) {
                 g_SaveData.snd_bgm_id = BGM_NONE;
             } else {
                 SND_BGMRequest(cue);
-                D_801F294D += 1;
+                g_CommuSubStep += 1;
             }
         } else if ((held & PADRup) != 0) {
-            D_801F294D = 0;
-            D_801F294C += 1;
+            g_CommuSubStep = 0;
+            g_CommuStep += 1;
         }
         Fairy_DrawMusicRoom(0x32, 0x28);
     }
@@ -110,14 +110,14 @@ MATCH void Fairy_PlayMusicTrack(void) {
         s16 index = D_801D1940;
         u8  cue   = D_801D1918[index];
         SND_BGMPlay(cue, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-        D_801F294D = 0;
+        g_CommuSubStep = 0;
     }
     Fairy_DrawMusicRoom(0x32, 0x28);
 }
 
 /* func_801D1058 */
 MATCH void Fairy_RunMusicRoomClose(void) {
-    SYS_DISPATCH_BYTE(g_Commu03Step2StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu03Step2StepHandlers, g_CommuSubStep);
 }
 
 /* func_801D1094 */
@@ -132,7 +132,7 @@ MATCH void Fairy_RestoreMusicRoomBGM(void) {
     }
     SND_BGMRequest(D_801D1944);
     Fairy_DrawMusicRoom(0x32, 0x28);
-    D_801F294D += 1;
+    g_CommuSubStep += 1;
 }
 
 /* func_801D1124 */
@@ -140,7 +140,7 @@ MATCH void Fairy_PlayRestoredBGM(void) {
     if (EMI_IsReady() != 0) {
         SND_BGMPlay(D_801D1944, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         D_801D1948 = 0;
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
     Fairy_DrawMusicRoom(0x32, 0x28);
 }
@@ -154,7 +154,7 @@ MATCH void Fairy_SlideOutMusicRoom(void) {
     Fairy_DrawMusicRoom(0x32, (s16)(0x28 - count * 0x32));
     if (D_801D1948 == 4) {
         MESSAGE_START_WAIT(MSG_AREA175_THANKS_COME_BACK);
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
 }
 

@@ -28,7 +28,7 @@ static void Fairy_DrawRoomIcon(s16 x, s16 y, u8 icon);
 /* The scene entry: the commu step byte selects the step handler. */
 /* func_801D0C2C */
 MATCH static void Fairy_Commu01Update(void) {
-    SYS_DISPATCH_BYTE(g_Commu01StepHandlers, D_801F294C);
+    SYS_DISPATCH_BYTE(g_Commu01StepHandlers, g_CommuStep);
 }
 
 /* Puts the cell cursor on the idle fairies and shows the overview message. */
@@ -38,7 +38,7 @@ MATCH static void Fairy_Commu01Start(void) {
     g_FairyCursorGridRow = 0;
     g_FairyCursorZone    = FAIRY_CURSOR_IDLE;
     g_FairyMessage       = 181;
-    D_801F294C++;
+    g_CommuStep++;
 }
 
 /* Confirms the selected cell, or moves the cell cursor. */
@@ -54,7 +54,7 @@ MATCH static void Fairy_Commu01PickCell(void) {
         g_FairyMessage = MESSAGE_NONE;
         *counter += 1;
     } else if (pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        D_801F294D                = 0;
+        g_CommuSubStep            = 0;
         g_FairyJobOrdinal         = 0;
         g_FairySavedCursorColumn  = g_FairyCursorColumn;
         g_FairySavedCursorGridRow = g_FairyCursorGridRow;
@@ -66,7 +66,7 @@ MATCH static void Fairy_Commu01PickCell(void) {
                 if (Fairy_CountActiveJobs(g_SaveData.scene_event.selection) != 0) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
                     Fairy_ShowTypeMessage();
-                    D_801F294C++;
+                    g_CommuStep++;
                 } else {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                 }
@@ -77,7 +77,7 @@ MATCH static void Fairy_Commu01PickCell(void) {
                 } else {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
                     Fairy_ShowTypeMessage();
-                    D_801F294C++;
+                    g_CommuStep++;
                 }
                 break;
             default:
@@ -100,7 +100,7 @@ MATCH static void Fairy_Commu01DispatchMode(void) {
 /* Runs the move handler the sub-step selects. */
 /* func_801D0E80 */
 MATCH static void Fairy_Commu01DispatchMove(void) {
-    SYS_DISPATCH_BYTE(g_Commu01MoveStepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu01MoveStepHandlers, g_CommuSubStep);
 }
 
 /* Moves the cursor among the active jobs of the selected job type and draws the job box. */
@@ -123,12 +123,12 @@ MATCH static void Fairy_Commu01PickJob(void) {
     if (pad & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_FairyMessage = 0xB5;
-        D_801F294C--;
+        g_CommuStep--;
     } else if (pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         g_FairyMessage = 0x44;
         D_801D4E28     = g_SaveData.scene_event.selection;
-        D_801F294D++;
+        g_CommuSubStep++;
     } else {
         count     = Fairy_CountActiveJobs(g_SaveData.scene_event.selection);
         direction = INPUT_REPEATED(*pad_word, (PADLleft | PADLright));
@@ -214,7 +214,7 @@ MATCH static void Fairy_Commu01PickTarget(void) {
 /* Runs the room handler the sub-step selects. */
 /* func_801D1328 */
 MATCH static void Fairy_Commu01DispatchRoom(void) {
-    SYS_DISPATCH_BYTE(g_Commu01Step2Sub1StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu01Step2Sub1StepHandlers, g_CommuSubStep);
 }
 
 /* Moves the cursor among a room and its jobs; confirming a job starts its move, confirming the room opens its type list. */
@@ -232,14 +232,14 @@ MATCH static void Fairy_Commu01PickRoomJob(void) {
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_FairyMessage = 181;
-        D_801F294C--;
+        g_CommuStep--;
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         row = g_FairyJobOrdinal;
         if (row != 0) {
             g_FairyMessage = 68;
             D_801D4E28     = g_SaveData.scene_event.selection;
-            D_801F294D++;
+            g_CommuSubStep++;
         } else {
             room = g_SaveData.scene_event.selection - 1;
             if (g_FairyRooms[room * 8] == 0) {
@@ -247,11 +247,11 @@ MATCH static void Fairy_Commu01PickRoomJob(void) {
             } else {
                 D_801D4E28 = g_FairyRooms[room * 8] - 4;
             }
-            D_801D4E1C = 0xFF;
-            D_801D4E20 = 0xFF;
-            D_801D4E2C = 0;
-            D_801D4E30 = 0;
-            D_801F294D = 2;
+            D_801D4E1C     = 0xFF;
+            D_801D4E20     = 0xFF;
+            D_801D4E2C     = 0;
+            D_801D4E30     = 0;
+            g_CommuSubStep = 2;
         }
     } else {
         buttons = INPUT_REPEATED(g_PadStates[0].pressed, (PADLright | PADLleft));
@@ -337,7 +337,7 @@ MATCH static void Fairy_Commu01PickRoomType(void) {
     if (pad & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         Fairy_ShowTypeMessage();
-        D_801F294D = 0;
+        g_CommuSubStep = 0;
     } else if (pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
         srow = D_801D4E28;
         type = g_FairyListOptionTypes[srow];
@@ -354,7 +354,7 @@ MATCH static void Fairy_Commu01PickRoomType(void) {
             D_801D4E1C = g_FairyListOptionTypes[srow];
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             g_FairyMessage = g_FairyOptionMessages[D_801D4E1C];
-            D_801F294D++;
+            g_CommuSubStep++;
         }
     } else {
         direction = INPUT_REPEATED(pad, (PADLup | PADLdown));
@@ -405,7 +405,7 @@ MATCH static void Fairy_Commu01PickRoomLine(void) {
     if (pad & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         D_801D4E1C = 0xFF;
-        D_801F294D--;
+        g_CommuSubStep--;
     } else if (pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
         if (g_FairyOptionLines[D_801D4E1C][1] == 0xFF) {
             Fairy_AskConfirm();
@@ -420,7 +420,7 @@ MATCH static void Fairy_Commu01PickRoomLine(void) {
             D_801D4E20 = g_FairyOptionLines[D_801D4E1C][1];
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             g_FairyMessage = 0x46;
-            D_801F294D++;
+            g_CommuSubStep++;
         }
     } else {
         direction = INPUT_REPEATED(pad, (PADLup | PADLdown));
@@ -470,7 +470,7 @@ MATCH static void Fairy_Commu01PickRoomPair(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_FairyMessage = 0x45;
         D_801D4E20     = 0xFF;
-        D_801F294D--;
+        g_CommuSubStep--;
     } else if (pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
         Fairy_AskConfirm();
     } else {
@@ -518,7 +518,7 @@ MATCH static void Fairy_Commu01ConfirmRoom(void) {
         if (g_FairyConfirmChoice != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             g_FairyMessage = g_FairyReturnMessage;
-            D_801F294D     = g_FairyReturnStep;
+            g_CommuSubStep = g_FairyReturnStep;
         } else {
             index = g_SaveData.scene_event.selection - 1;
             if (g_FairyRooms[index * 8] != (s8)D_801D4E28 + 4 || D_801457A9[index * 8] != (s8)D_801D4E2C ||
@@ -550,12 +550,12 @@ MATCH static void Fairy_Commu01ConfirmRoom(void) {
             g_FairyCursorZone                            = g_FairySavedCursorZone;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             g_FairyMessage = 0xB5;
-            D_801F294C     = D_801F294C - 1;
+            g_CommuStep    = g_CommuStep - 1;
         }
     } else if (pad & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_FairyMessage = g_FairyReturnMessage;
-        D_801F294D     = g_FairyReturnStep;
+        g_CommuSubStep = g_FairyReturnStep;
     } else {
         direction = INPUT_REPEATED(pad, (PADLleft | PADLright));
         if (direction & (PADLleft | PADLright)) {
@@ -1235,7 +1235,7 @@ MATCH static void Fairy_RestoreCursor(void) {
     g_FairyCursorGridRow = g_FairySavedCursorGridRow;
     g_FairyCursorZone    = g_FairySavedCursorZone;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-    D_801F294D--;
+    g_CommuSubStep--;
 }
 
 /* Moves the job at the cursor to the picked job type and returns whether it went through. */
@@ -1268,9 +1268,9 @@ MATCH static s32 Fairy_MoveJob(s32 ordinal_offset) {
             anchor                                      = g_SaveData.battle_count;
             g_SaveData.fairy_jobs[slot].record_state    = 0;
             g_SaveData.fairy_jobs[slot].copy_slot_state = 0;
-            step                                        = D_801F294C - 1;
+            step                                        = g_CommuStep - 1;
             g_SaveData.fairy_jobs[slot].progress_anchor = anchor;
-            D_801F294C                                  = step;
+            g_CommuStep                                 = step;
             committed                                   = 1;
             break;
     }
@@ -1351,12 +1351,12 @@ MATCH static void Fairy_ShowTargetMessage(u8* target) {
 /* Shows the confirm question, keeping the sub-step and message to return to. */
 /* func_801D4B58 */
 MATCH static void Fairy_AskConfirm(void) {
-    g_FairyReturnStep    = D_801F294D;
+    g_FairyReturnStep    = g_CommuSubStep;
     g_FairyReturnMessage = g_FairyMessage;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
     g_FairyMessage       = 61;
     g_FairyConfirmChoice = 0;
-    D_801F294D           = 5;
+    g_CommuSubStep       = 5;
 }
 
 /* D_801D4BCC */

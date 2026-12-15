@@ -734,7 +734,7 @@ MATCH s8 Scene_CheckWyndiaCell(s32 entry_x, s32 entry_y) {
     s8  index;
     s32 result;
 
-    index = func_801A7AD8(g_SceneWyndiaCellTriggers, 1, entry_x, entry_y);
+    index = Game_FindAreaTrigger(g_SceneWyndiaCellTriggers, 1, entry_x, entry_y);
     if (index >= 0) {
         SYS_DISPATCH_BYTE(g_SceneWyndiaCellHandlers, index);
         result = 1;

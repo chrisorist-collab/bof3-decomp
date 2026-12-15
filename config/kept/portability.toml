@@ -40,7 +40,7 @@ reason = "EMI_NextEntry reads the header entry count through a pointer retail ha
 file = "src/engine/state/battle/game_battle_start.c"
 kind = "avoid-ub"
 count = 2
-reason = "Game_BattleStart indexes g_AreaEncounterPlacement.party[order] without guarding order == PARTY_SLOT_COUNT; func_801C0F9C shifts g_Game.flags by member_index - 1 when member_index == 0"
+reason = "Game_BattleStart indexes g_AreaEncounterPlacement.party[order] without guarding order == PARTY_SLOT_COUNT; Game_GatherSelectMember shifts g_Game.flags by member_index - 1 when member_index == 0"
 
 [[kept]]
 file = "src/engine/ui/text/ui_list_draw.c"

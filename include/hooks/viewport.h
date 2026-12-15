@@ -93,7 +93,7 @@ static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 retail, int w
 #define DECOMP_WS_DRAW_RECORD(data, x, y, index, offset)                                                               \
     do {                                                                                                               \
         CellDrawCallback draw_ = g_AreaCellDrawHandlers[(data)[3]];                                                    \
-        int margin_ = draw_ == func_801569B8 &&                                                                        \
+        int margin_ = draw_ == Area_DrawCellPlume &&                                                                   \
                       DecompWs_MarginRecord((index), (offset), D_80149341,                                             \
                                             g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP, AREA_CELL_GRID_COLS); \
         draw_(margin_ ? NULL : (data), (x), (y));                                                                      \

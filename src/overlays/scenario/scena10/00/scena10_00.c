@@ -340,7 +340,7 @@ MATCH static void Scene_PartsBoardDrawWindow(void) {
 
 /* func_801F7F8C */
 MATCH void Scene_ModeStart(void) {
-    D_80146872 = 1;
+    g_ScenarioMode = 1;
 }
 
 /* func_801F7FA0 */
@@ -447,7 +447,7 @@ MATCH void Scene_ModeEnterArea(void) {
             }
         }
     }
-    D_80146872 = 2;
+    g_ScenarioMode = 2;
 }
 
 /* func_801F8550 */

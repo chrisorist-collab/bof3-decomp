@@ -44,14 +44,14 @@ MATCH void Menu_BateEquipChooseItem(void) {
             g_UIPanelTasks[0].v.equip.cursor = old_cursor - 1;
         }
         if (g_UIPanelTasks[0].v.equip.cursor < g_UIPanelTasks[0].v.equip.first) {
-            g_UIPanelTasks[0].u.addr.unk_10 = 240;
+            g_UIPanelTasks[0].u.addr.cells[0] = 240;
         }
     } else if (buttons & PADLdown) {
         if (old_cursor < 127) {
             g_UIPanelTasks[0].v.equip.cursor = old_cursor + 1;
         }
         if (g_UIPanelTasks[0].v.equip.cursor >= g_UIPanelTasks[0].v.equip.first + 9) {
-            g_UIPanelTasks[0].u.addr.unk_10 = 16;
+            g_UIPanelTasks[0].u.addr.cells[0] = 16;
         }
     } else if (buttons & PADL1) {
         first_row = g_UIPanelTasks[0].v.equip.first;
@@ -81,7 +81,7 @@ MATCH void Menu_BateEquipChooseItem(void) {
     if (old_cursor != *cursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
-    if ((s16)g_UIPanelTasks[0].u.addr.unk_10 == 0) {
+    if ((s16)g_UIPanelTasks[0].u.addr.cells[0] == 0) {
         pad = g_PadStates[0].pressed;
         if (pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
             if (g_UIPanelTasks[0].flags != 0) {
@@ -107,7 +107,7 @@ MATCH void Menu_RunBateStep2Sub2(void) {
 
 /* func_801D1578 */
 MATCH void Menu_BateFadeOutCountdown(void) {
-    u8* timer = &D_80148654;
+    u8* timer = &g_MenuSelectValue;
     u8  count;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
@@ -122,7 +122,7 @@ MATCH void Menu_BateFadeOutCountdown(void) {
 /* func_801D15E4 */
 MATCH void Menu_BateFadeOutEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
-        D_80148654         = 0;
+        g_MenuSelectValue  = 0;
         g_MenuPhaseStep    = 1;
         g_MenuPhaseSubStep = 0;
         g_MenuPhaseState   = 0;
@@ -270,7 +270,7 @@ MATCH void func_801D1C90(void) {
     g_UIPanelTasks[0].v.equip.first        = 0;
     g_UIPanelTasks[0].v.equip.category     = ITEM_CATEGORY_ITEM;
     g_UIPanelTasks[0].flags                = 0;
-    g_UIPanelTasks[0].u.addr.unk_10        = 0;
+    g_UIPanelTasks[0].u.addr.cells[0]      = 0;
     g_UIPanelTasks[0].item_table           = D_801D8EE0;
     g_UIPanelTasks[1].panel                = 2;
     g_UIPanelTasks[1].mode                 = 3;
@@ -289,16 +289,16 @@ MATCH void func_801D1C90(void) {
     g_UIPanelTasks[2].active               = 1;
     g_UIPanelTasks[2].pos.vx               = 0x14;
     g_UIPanelTasks[2].pos.vy               = -0x14;
-    g_UIPanelTasks[2].u.addr.unk_10        = 0;
-    g_UIPanelTasks[2].u.addr.unk_12        = 0x118;
+    g_UIPanelTasks[2].u.addr.cells[0]      = 0;
+    g_UIPanelTasks[2].u.addr.cells[1]      = 0x118;
     g_UIPanelTasks[3].panel                = 2;
     g_UIPanelTasks[3].mode                 = 4;
     g_UIPanelTasks[3].state                = 3;
     g_UIPanelTasks[3].active               = 1;
     g_UIPanelTasks[3].pos.vx               = 0xA4;
     g_UIPanelTasks[3].pos.vy               = -0x14;
-    g_UIPanelTasks[3].u.addr.unk_10        = 0;
-    g_UIPanelTasks[3].u.addr.unk_12        = 0x80;
+    g_UIPanelTasks[3].u.addr.cells[0]      = 0;
+    g_UIPanelTasks[3].u.addr.cells[1]      = 0x80;
     g_UIPanelTasks[4].panel                = 2;
     g_UIPanelTasks[4].mode                 = 1;
     g_UIPanelTasks[4].active               = 0;
@@ -378,7 +378,7 @@ MATCH void Menu_BateStatsOpen(void) {
     func_801D2304(0x37, 0x37);
     if (WINDOW_EFFECT_IDLE()) {
         Menu_BateStatsInit();
-        D_80148658       = 0;
+        g_MenuStateSlot2 = 0;
         g_MenuPhaseState = 0;
         g_MenuPhaseSubStep += 1;
     }
@@ -393,7 +393,7 @@ MATCH void Menu_BateStatsCount(void) {
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
     func_801D2304(55, 55);
-    stat = &D_80148658;
+    stat = &g_MenuStateSlot2;
     if (*stat < 6) {
         counter = &g_BateTrainingShown[*stat];
         *counter += D_801D8778[*stat];
@@ -412,7 +412,7 @@ MATCH void Menu_BateStatsCount(void) {
 /* func_801D2298 */
 MATCH void Menu_BateStatsEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
-        D_80148654         = 0;
+        g_MenuSelectValue  = 0;
         g_MenuPhaseStep    = 1;
         g_MenuPhaseSubStep = 0;
         g_MenuPhaseState   = 0;

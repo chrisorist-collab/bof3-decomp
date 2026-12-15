@@ -1,7 +1,7 @@
 /* The scene reset. */
 #include "engine/slus/slus.h"
 
-/* Resets the mode work record: clears the counters g_AreaCameraSpeed/g_AreaCameraHeightDelta and the words at +0x0C..+0x14 of the work area, sets byte +0x11C of the mode work area to 3, then runs func_80167428 (when the 0xF000 field of g_Game.input is set) or arms the work flag byte at +0x01. */
+/* Resets the mode work record: clears the counters g_AreaCameraSpeed/g_AreaCameraHeightDelta and the words at +0x0C..+0x14 of the work area, sets byte +0x11C of the mode work area to 3, then runs Area_SceneCameraUpdate (when the 0xF000 field of g_Game.input is set) or arms the work flag byte at +0x01. */
 /* func_8016788C */
 MATCH void Area_SceneReset(void) {
     Actor*       work;
@@ -16,14 +16,15 @@ MATCH void Area_SceneReset(void) {
     work->vel.z                       = 0;
     LOBU(mode_work->u.turn.hp_change) = 3; /* FAKE: retail stores the byte. */
     if (g_Game.input & INPUT_DIRECTIONAL) {
-        func_80167428();
+        Area_SceneCameraUpdate();
     } else {
         SELF(Actor)->header.mode = 1;
     }
 }
 
 /* Draws the outlined, rotating fairy portrait. */
-MATCH void func_80167910(void) {
+/* func_80167910 */
+MATCH void Area_DrawIndicator(void) {
     SVECTOR   rot;
     SVECTOR   axis;
     MATRIX    mtx;

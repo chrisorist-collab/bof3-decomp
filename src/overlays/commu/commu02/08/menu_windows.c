@@ -402,7 +402,7 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
                 }
                 break;
             case 3:
-                D_801F294E += 1;
+                g_CommuSubSubStep += 1;
                 return 0;
             case 4:
                 g_PadStates[0].pressed = pad | PADstart;
@@ -467,7 +467,7 @@ MATCH s8 Fairy_UpdateNameEntry(void) {
                 g_Commu02Scratch.bytes[i] = 0;
             }
         }
-        D_801F294E += 1;
+        g_CommuSubSubStep += 1;
         return 1;
     }
     return 0;
@@ -488,9 +488,9 @@ MATCH void Fairy_ApplyMemberName(void) {
         g_SaveData.characters[Party_FindJoinedCharacter(g_Commu02Selection)].name[i] = g_Commu02Scratch.bytes[i];
     }
     MESSAGE_START_WAIT(MSG_AREA175_NICKNAME_REMINDER);
-    D_801F294C = 3;
-    D_801F294D = 0;
-    D_801F294E = 0;
+    g_CommuStep       = 3;
+    g_CommuSubStep    = 0;
+    g_CommuSubSubStep = 0;
 }
 
 /* func_801DA8E8 */
@@ -524,7 +524,7 @@ MATCH void Fairy_ApplyFairyName(void) {
         }
     }
     MESSAGE_START_WAIT(MSG_AREA175_NICKNAME_REMINDER);
-    D_801F294C = 3;
-    D_801F294D = 0;
-    D_801F294E = 0;
+    g_CommuStep       = 3;
+    g_CommuSubStep    = 0;
+    g_CommuSubSubStep = 0;
 }

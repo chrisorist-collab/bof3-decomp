@@ -43,7 +43,7 @@ MATCH void Scene_RunInn(void) {
             g_SaveData.scene_event.step = SCENE_INN_SAVE_OPEN;
             break;
         case SCENE_INN_SAVE_OPEN:
-            D_8014865C                  = -2;
+            g_MenuFontParam             = -2;
             D_80148698                  = 1;
             g_GameMode                  = GAME_MODE_SHOP;
             g_MenuStep.step             = 0;
@@ -100,7 +100,7 @@ MATCH void Scene_RunInn(void) {
             if (WINDOW_EFFECT_BUSY()) {
                 break;
             }
-            D_8014865C                  = -2;
+            g_MenuFontParam             = -2;
             D_80148698                  = 1;
             g_GameMode                  = GAME_MODE_SHOP;
             g_MenuStep.step             = 0;

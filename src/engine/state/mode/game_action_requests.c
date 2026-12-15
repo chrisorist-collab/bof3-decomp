@@ -164,7 +164,8 @@ end:;
 }
 
 /* The world map supplies the cell code and the camp menu supplies the icon type. Neither affects the destination. */
-MATCH bool func_801B6470(s32 unused) {
+/* func_801B6470 */
+MATCH bool Game_TryWorldMapExit(s32 unused) {
     u16 world_id;
     s32 index;
     s32 i;
@@ -174,8 +175,9 @@ MATCH bool func_801B6470(s32 unused) {
 
     if ((g_Game.flags & 0x4000) == 0 && (g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK) != 0xC) {
         if (LOHU(g_GameAreaId) != AREA_ID_DESERT_OF_DEATH_MAP) {
-            if ((func_801B6610(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)) & BYTE_MASK) !=
-                0) {
+            if ((Game_IsWorldMapExitBlockedCell(COORD_INT(g_Game.members[0].pos.x),
+                                                COORD_INT(g_Game.members[0].pos.y)) &
+                 BYTE_MASK) != 0) {
                 return 0;
             }
             if ((g_Game.walk_flags & AREA_WALK_TRANSITION) != 0) {
@@ -193,7 +195,7 @@ MATCH bool func_801B6470(s32 unused) {
             }
             return 0;
         }
-        index             = D_8014933C == 0 ? 3 : 0;
+        index             = g_AreaSceneScriptActive == 0 ? 3 : 0;
         map_id            = s_AreaScenePositions[index];
         g_GameEntryAreaId = map_id;
         x                 = s_AreaScenePositions[index + 1];
@@ -206,7 +208,8 @@ MATCH bool func_801B6470(s32 unused) {
     return 0;
 }
 
-MATCH bool func_801B6610(s16 map_x, s16 map_y) {
+/* func_801B6610 */
+MATCH bool Game_IsWorldMapExitBlockedCell(s16 map_x, s16 map_y) {
     s32 cell_code;
     s32 index;
     s32 sentinel;

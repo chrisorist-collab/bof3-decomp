@@ -142,9 +142,9 @@ MATCH static void Battle_ChooseAbility(void) {
     entry                             = Party_GetAbilities(message[0], group->index, 1);
     type                              = entry[group->cursor];
     handle                            = UI_MessageGetText(*(u16*)(D_801CA71E + type * 0x14));
-    ring_index                        = (D_801EC328 - 1) & 0xF;
+    ring_index                        = (g_BattleMessageWriteIndex - 1) & 0xF;
     g_BattleMessages[ring_index].text = handle;
-    if ((s16)g_UIPanelTasks[16].u.addr.unk_12 != 0) {
+    if ((s16)g_UIPanelTasks[16].u.addr.cells[1] != 0) {
         return;
     }
     if ((g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {
@@ -152,7 +152,8 @@ MATCH static void Battle_ChooseAbility(void) {
         D_801485DC                                                                  = 0u;
         g_BattleMessages[ring_index].record_type                                    = 1u;
         g_SaveData.battle_ability_cursors[g_UIPanelTasks[16].v.abilities.member][0] = group->index;
-        g_SaveData.battle_ability_cursors[g_UIPanelTasks[16].v.abilities.member][1] = g_UIPanelTasks[16].u.addr.unk_10;
+        g_SaveData.battle_ability_cursors[g_UIPanelTasks[16].v.abilities.member][1] =
+            g_UIPanelTasks[16].u.addr.cells[0];
         g_SaveData.battle_ability_cursors[g_UIPanelTasks[16].v.abilities.member][2] = group->cursor;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_Battle.ui_step += 1;
@@ -167,7 +168,8 @@ MATCH static void Battle_ChooseAbility(void) {
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         g_SaveData.battle_ability_cursors[g_UIPanelTasks[16].v.abilities.member][0] = group->index;
-        g_SaveData.battle_ability_cursors[g_UIPanelTasks[16].v.abilities.member][1] = g_UIPanelTasks[16].u.addr.unk_10;
+        g_SaveData.battle_ability_cursors[g_UIPanelTasks[16].v.abilities.member][1] =
+            g_UIPanelTasks[16].u.addr.cells[0];
         g_SaveData.battle_ability_cursors[g_UIPanelTasks[16].v.abilities.member][2] = group->cursor;
         entry                               = Party_GetAbilities(message[0], group->index, 1);
         turn                                = g_BattleActorTurn;
@@ -353,7 +355,7 @@ MATCH static void Battle_ResetSelectionLatch(void) {
     g_BattleMessageSlot->header.mode = 2;
 
     g_Battle.command_count += 1u;
-    g_BattleMessages[((D_801EC328 - 1) & 0xF)].record_type = 1u;
+    g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].record_type = 1u;
     Battle_ClearMenuPanels();
     g_Battle.phase.step     = 1;
     g_Battle.phase.sub_step = 0;

@@ -3,8 +3,8 @@
 
 static void Party_CellWalkEnd(void);
 
-static void func_801B8A9C(void);
-static bool func_801B8D18(void);
+static void Party_PickFallFacing(void);
+static bool Party_IsAtLedgeEdge(void);
 static bool Party_CanClimbStep(s32 pos_x, s32 pos_y, s16* distance_out, s32 probe_mode);
 
 /* func_801B870C */
@@ -40,8 +40,8 @@ MATCH void Party_CellWalkMove(void) {
             Party_CellWalkEnd();
             return;
         }
-        func_801B8A9C();
-        if (func_801B8D18() & BYTE_MASK) {
+        Party_PickFallFacing();
+        if (Party_IsAtLedgeEdge() & BYTE_MASK) {
             Script_Request(SELF(Actor)->direction);
             SELF(Actor)->header.step = PARTY_MOVE_STEP_JUMP;
             SELF(Actor)->vars[0]     = PARTY_CELL_WALK_STEP_START;
@@ -102,7 +102,8 @@ MATCH static void Party_CellWalkEnd(void) {
     SELF(Actor)->vars[0]               = 0;
 }
 
-MATCH static void func_801B8A9C(void) {
+/* func_801B8A9C */
+MATCH static void Party_PickFallFacing(void) {
     s16 vals[2];
     u8  route;
     /* FAKE: retail keeps the direction counter in s2. */
@@ -176,7 +177,8 @@ MATCH static bool Party_CanClimbStep(s32 pos_x, s32 pos_y, s16* distance_out, s3
 
 /* Scratch byte 0: nonzero while the current route probe is active. */
 
-MATCH static bool func_801B8D18(void) {
+/* func_801B8D18 */
+MATCH static bool Party_IsAtLedgeEdge(void) {
     s16 value;
     s32 x;
     s32 y;

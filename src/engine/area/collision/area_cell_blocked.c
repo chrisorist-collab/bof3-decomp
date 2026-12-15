@@ -38,6 +38,7 @@ MATCH s32 Area_IsStepTooHighAt(s32 x, s32 y) {
     return 0;
 }
 
-MATCH s32 func_801A223C(s32 x, s32 y) {
+/* func_801A223C */
+MATCH s32 Area_CheckStepTooHigh(s32 x, s32 y) {
     return Area_IsStepTooHighAt(x, y) & BYTE_MASK;
 }

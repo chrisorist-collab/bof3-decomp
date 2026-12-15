@@ -50,7 +50,7 @@ MATCH void Menu_UpdateCampChoice(void) {
 /* func_801E4060 */
 MATCH void Menu_CampChoiceBegin(void) {
     Menu_DrawBackdrop();
-    D_80148654 = 2;
+    g_MenuSelectValue = 2;
     g_MenuCampStep += 1;
 }
 
@@ -60,7 +60,7 @@ MATCH void Menu_CampChoiceDelay(void) {
 
     Menu_DrawBackdrop();
     WinDrawCueText(70, 190, 0xA8);
-    timer = &D_80148654;
+    timer = &g_MenuSelectValue;
     if (TIMER_EXPIRED(*timer)) {
         g_MenuCampStep++;
     }
@@ -100,7 +100,7 @@ MATCH void Menu_CampChoiceScanCards(void) {
 MATCH void Menu_CampChoiceSetupSlide(void) {
     u8* state;
 
-    state      = &D_80148654;
+    state      = &g_MenuSelectValue;
     *state     = 0;
     D_801ED864 = 0;
     D_801ED868 = 0;
@@ -117,7 +117,7 @@ MATCH void Menu_CampChoiceSlideIn(void) {
 
     Menu_DrawBackdrop();
     WinDrawCueText(70, 190, 0xA8);
-    step = &D_80148654;
+    step = &g_MenuSelectValue;
     func_801E7720(0xBE, *step);
     func_801E6D88(1);
     *step += 0x10;
@@ -130,7 +130,7 @@ MATCH void Menu_CampChoiceSlideIn(void) {
     } else if (D_801ED864 >= 0x41) {
         D_801ED864 = 0x40;
     }
-    if (D_80148654 == 0) {
+    if (g_MenuSelectValue == 0) {
         g_MenuCampStep += 1;
     }
 }

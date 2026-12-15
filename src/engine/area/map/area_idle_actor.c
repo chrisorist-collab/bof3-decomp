@@ -26,7 +26,7 @@ MATCH void Area_UpdateIdleActor(void) {
 
     Party_RegenHPByEquipment();
     Party_TickConfusion();
-    func_801C329C();
+    Party_TickPoison();
     Party_FloorDamageUpdate();
     if (!(Party_TestFloorDamageHeavy(0) & BYTE_MASK) && !(Party_TestFloorDamageMedium(0) & BYTE_MASK) &&
         !(Party_StartCellWalk() & BYTE_MASK)) {

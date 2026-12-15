@@ -74,7 +74,7 @@ extern SpriteRunPart g_MenuCaptionRight[4];
 extern SpriteRunPart g_MenuClockCaption[6];
 extern SpriteRunPart g_MenuCommandFrame[8];
 extern SpriteRunPart g_MenuCommandFrameSelected[8];
-FAKE_ALIAS_DECL(u8 D_80148654);
+FAKE_ALIAS_DECL(u8 g_MenuSelectValue);
 extern u8*                g_ItemCategoryIds[];
 extern u8*                g_ItemCategoryCounts[];
 /* D_801D9780 */
@@ -226,7 +226,8 @@ void func_801D1A20(void);
 void Shisu_Task3PanelSetPosX(void);
 void func_801D32A0(void);
 
-void func_8015B2AC(s16* out, s32* in);
+/* func_8015B2AC */
+void SYS_TransformLightVector(s16* out, s32* in);
 /* func_80164EF8 */
 void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
 #endif

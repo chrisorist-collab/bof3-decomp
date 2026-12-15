@@ -32,7 +32,7 @@ MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u
         multiplier = 50;
     }
     damage    = (damage * multiplier) / 100u;
-    rule_mask = D_801CA71C[g_Battle.action_id].mask & ELEM_ALL;
+    rule_mask = g_AbilityTraits[g_Battle.action_id].mask & ELEM_ALL;
     if (rule_mask != 0) {
         if (element_flag != 0) {
             element_mod = Battle_GetElementDamage(battler_index, rule_mask);
@@ -633,7 +633,7 @@ MATCH s16 Battle_RollHPDamage(s32 divisor) {
     } else {
         base = ENEMY_COMBATANT(mode).hp;
     }
-    type_mask    = D_801CA71C[g_Battle.action_id].mask;
+    type_mask    = g_AbilityTraits[g_Battle.action_id].mask;
     mod          = 100;
     element_mask = type_mask & ELEM_ALL;
     if ((type_mask & (ELEM_FIRE | ELEM_FROST | ELEM_ELECTRIC | ELEM_EARTH | ELEM_WIND)) != 0u) {

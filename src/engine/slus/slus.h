@@ -56,10 +56,10 @@
     } while (0)
 
 /* Force the word's top byte to the bundle tag and run its bundle-list entry. */
-#define SLUS_RETAG_BUNDLE_AND_RUN(bundle_tag)                                                   \
-    word    = (*record & 0x00FFFFFF) | (bundle_tag);                                            \
-    *record = word;                                                                             \
-    func_801576FC(AREA_MAP_BYTES + g_AreaMapBundle.object_list_28 * 4 + (word & HALF_MASK) * 4)
+#define SLUS_RETAG_BUNDLE_AND_RUN(bundle_tag)                                                           \
+    word    = (*record & 0x00FFFFFF) | (bundle_tag);                                                    \
+    *record = word;                                                                                     \
+    Area_ApplyCellPatches(AREA_MAP_BYTES + g_AreaMapBundle.object_list_28 * 4 + (word & HALF_MASK) * 4)
 
 /* One alias arm of a record reader: the tone table and the record table of the bank `alias`. */
 #define SLUS_SE_ALIAS_ARM(alias, tones, se_records)                  \
@@ -680,8 +680,7 @@ extern ActorModeCallback       g_ActorModeHandlers[ACTOR_MODE_COUNT];
 extern u8*                     g_ItemCategoryIds[];
 extern u8*                     g_ItemCategoryCounts[];
 /* Ability elements and flags share a 16-bit mask in this image. */
-extern u16                     D_801CA71C;
-/* Not volatile: 37 matched SLUS readers keep the pointer in a register across a block (func_8015AD00 at +0xBC), and a volatile cell adds a reload there. */
+/* Not volatile: 37 matched SLUS readers keep the pointer in a register across a block (SYS_ProjectPanelQuads at +0xBC), and a volatile cell adds a reload there. */
 extern u8                      D_801F2C18;
 extern u8                      D_801F2C3C;
 extern u8                      D_801F2C64;
@@ -945,28 +944,40 @@ void        UI_MessageAnswerSet14(void);
 void        UI_MessageAnswerSet15(void);
 /* The cell record the tile-ring draw is working on. */
 /* D_1F800010 declared in sys/scratchpad.h. */
-void        func_8015642C(u8* obj, s32 x, s32 y);
-void        func_8015684C(u32* record, s32 cell_x, s32 cell_y);
-void        func_801569B8(u8* record, s32 cell_x, s32 cell_y);
+/* func_8015642C */
+void        Area_DrawCellSpritePairs(u8* obj, s32 x, s32 y);
+/* func_8015684C */
+void        Area_DrawCellQuad(u32* record, s32 cell_x, s32 cell_y);
+/* func_801569B8 */
+void        Area_DrawCellPlume(u8* record, s32 cell_x, s32 cell_y);
 /* func_8015763C */
 void        Area_CellDrawNone(void);
-void        func_80157644(u32* record, s32 unused_x, s32 unused_y);
-void        func_801576A0(u32* record, s32 unused_x, s32 unused_y);
-void        func_801576FC(u8* record);
-void        func_801583BC(void* obj);
-void        func_80158830(void* obj);
-void        func_80158940(void* obj);
+/* func_80157644 */
+void        Area_RetagBundle25AndRun(u32* record, s32 unused_x, s32 unused_y);
+/* func_801576A0 */
+void        Area_RetagBundle23AndRun(u32* record, s32 unused_x, s32 unused_y);
+/* func_801576FC */
+void        Area_ApplyCellPatches(u8* record);
+/* func_801583BC */
+void        Area_LatchBundleColors(void* obj);
+/* func_80158830 */
+void        Area_QueueMoveRect(void* obj);
+/* func_80158940 */
+void        Area_UpdateLayerRects(void* obj);
 /* func_8015A9A4 */
 extern void Actor_ProjectVisible(void);
-s8          func_8015AD00(PanelSortItem* sort_list);
-void        func_8015B2AC(s16* out, s32* in);
+/* func_8015AD00 */
+s8          SYS_ProjectPanelQuads(PanelSortItem* sort_list);
+/* func_8015B2AC */
+void        SYS_TransformLightVector(s16* out, s32* in);
 /* func_8015B83C */
 u8          Game_IsGeneFound(u8** cursor);
 /* func_80163698 */
 void        EMI_DoNothing(void);
 /* func_801642F4 */
 u8*         LZ77_CopyBytes(u8* dest, const u8* src, u32 count);
-extern void func_80167428(void);
+/* func_80167428 */
+extern void Area_SceneCameraUpdate(void);
 /* func_8016BA04 */
 void        SND_QuitSPU(void);
 /* D_8017F8FC */

@@ -83,7 +83,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
     SYS_ClearFlag(g_SaveData.scene_event_flags, 0x1Cu);
     g_ScenarioState.mode = 1u;
     Game_ScenarioUpdate();
-    func_801C05AC();
+    Game_UpdatePartyMembers();
 
     world_flags = g_AreaWalkFlags;
     if (!(world_flags & AREA_WALK_MAP_LOADING)) {

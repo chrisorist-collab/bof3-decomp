@@ -1,4 +1,7 @@
 ["emi/world04/area175/13"]
+g_CommuStep = { addr = 0x801F294C, type = "u8", size = 0x1, source = "Fairy Village (commu) scene primary step index." }
+g_CommuSubStep = { addr = 0x801F294D, type = "u8", size = 0x1, source = "Fairy Village (commu) scene sub-step index." }
+g_CommuSubSubStep = { addr = 0x801F294E, type = "u8", size = 0x1, source = "Fairy Village (commu) scene sub-sub-step index." }
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "UI_MessageAnswerSet checks 5 entries at 0x801F3E5C before the indexed jump." }
 Area_RunMode = { addr = 0x801F2C18, type = "func", source = "dispatch table indexed by the actor header.mode" }

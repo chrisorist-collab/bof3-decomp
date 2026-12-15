@@ -283,7 +283,7 @@ MATCH void Scene_ModeStart(void) {
     Scene_RunScenario(0);
     SYS_SetFlag(g_SaveData.scene_event_flags, 67);
     SYS_ClearFlag(g_SaveData.scene_event_flags, 66);
-    D_80146872 = 1;
+    g_ScenarioMode = 1;
 }
 
 /* func_801F7DBC */

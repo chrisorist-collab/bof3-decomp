@@ -1,6 +1,6 @@
 ["emi/etc/commu05/07"]
 g_EmiOverlayHeader = { addr = 0x801D0C00, type = "OverlayHeader", size = 0x4, source = "The overlay's payload prologue: the overlay id word the EMI loader compares with the archive's table of contents." }
-Fairy_UpdateVillageReport = { addr = 0x801D0C10, type = "func", source = "Overlay entry of the commu05 scene: dispatches g_Commu05StepHandlers on the step byte D_801F294C." }
+Fairy_UpdateVillageReport = { addr = 0x801D0C10, type = "func", source = "Overlay entry of the commu05 scene: dispatches g_Commu05StepHandlers on the step byte g_CommuStep." }
 Fairy_CountReportPages = { addr = 0x801D0C4C, type = "func", source = "Counts the pages of the death, birth and update lists." }
 Fairy_BrowseReport = { addr = 0x801D0D4C, type = "func", source = "Draws the report page picked by the pad; left and right turn the page." }
 Fairy_EndVillageReport = { addr = 0x801D0F34, type = "func", source = "Ends the village report: adds one to the scene step." }
@@ -10,4 +10,5 @@ Fairy_DrawBirthPage = { addr = 0x801D129C, type = "func", source = "Draws a page
 Fairy_DrawUpdatePage = { addr = 0x801D14C8, type = "func", source = "Draws a page of the village update list." }
 Fairy_DrawReportStrip = { addr = 0x801D1670, type = "func", source = "Draws one strip sprite of the report frame." }
 Fairy_DrawReportFrame = { addr = 0x801D1724, type = "func", source = "Draws the report window frame." }
-g_Commu05StepHandlers = { addr = 0x801D1950, type = "Callback", size = 0xC, source = "the 3 step handlers of the commu05 scene, called by func_801D0C10 (the overlay entry) and indexed by the commu step byte D_801F294C" }
+g_Commu05StepHandlers = { addr = 0x801D1950, type = "Callback", size = 0xC, source = "the 3 step handlers of the commu05 scene, called by func_801D0C10 (the overlay entry) and indexed by the commu step byte g_CommuStep" }
+g_CommuStep = { addr = 0x801F294C, type = "u8", size = 0x1, source = "Fairy Village (commu) scene primary step index." }

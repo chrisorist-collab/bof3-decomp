@@ -12,7 +12,6 @@ FAKE_ALIAS_DECL(u8 D_80144EF0[]);
 
 /* The work word the stage route reads. */
 /* The shared route steps the stage table indexes. */
-extern s8 D_80181B00[][2];
 
 /* The scratchpad work pointer; the dispatch entry bytes select a handler. */
 
@@ -51,7 +50,6 @@ extern u8                  D_801F5CDE[];
 
 /* The per-direction stage steps of a full stage and of a half stage: the route
  * index, the stage length and the next stage code in each four-byte record. */
-/* One walk step per facing: the heading into D_80181B00 and the frames it lasts. */
 typedef struct {
     u8 heading;
     u8 duration;

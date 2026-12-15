@@ -158,7 +158,7 @@ MATCH static void Boss_StartCastAction(void) {
     } else {
         SELF(PartyMember)->arg.vars = 0;
     }
-    if (!(D_801CA71C[g_Battle.action_id].mask & 0x800)) {
+    if (!(g_AbilityTraits[g_Battle.action_id].mask & 0x800)) {
         SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].script_args[3];
         switch (g_Battle.action_id) {
             case ABILITY_SANCTUARY:
@@ -243,7 +243,7 @@ MATCH static void Boss_ConsumeMagicAP(void) {
 
 /* func_800C21E4 */
 MATCH static void Boss_WaitMagicEffect(void) {
-    if ((D_801CA71C[g_Battle.action_id].mask & 0x800) == 0) {
+    if ((g_AbilityTraits[g_Battle.action_id].mask & 0x800) == 0) {
         Battle_IsEnemyBlockedOnce();
     }
 }

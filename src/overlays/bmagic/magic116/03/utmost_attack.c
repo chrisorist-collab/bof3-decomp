@@ -13,12 +13,12 @@ static u8 BMagic_UtmostAttackDrawStreaks(void);
 MATCH void BMagic_UtmostAttackStart(void) {
     PartyMember* saved_work;
 
-    SELF(PartyMember)->pos.x.fixed = D_801EC2E0->target.party->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = D_801EC2E0->target.party->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = D_801EC2E0->target.party->pos.z.fixed + 0x01000000;
+    SELF(PartyMember)->pos.x.fixed = g_BattleActiveEffect->target.party->pos.x.fixed;
+    SELF(PartyMember)->pos.y.fixed = g_BattleActiveEffect->target.party->pos.y.fixed;
+    SELF(PartyMember)->pos.z.fixed = g_BattleActiveEffect->target.party->pos.z.fixed + 0x01000000;
     BMagic_UtmostAttackClearStreaks();
     saved_work = SELF(PartyMember);
-    SELF_SET(D_801EC2E0->target.party);
+    SELF_SET(g_BattleActiveEffect->target.party);
     Script_Select(1U);
     SELF_SET(saved_work);
     saved_work->header.mode += 1;
@@ -29,7 +29,7 @@ MATCH void BMagic_UtmostAttackWaitCaster(void) {
     PartyMember* saved;
 
     saved = SELF(PartyMember);
-    SELF_SET(D_801EC2E0->target.party);
+    SELF_SET(g_BattleActiveEffect->target.party);
     if (Script_AnimStepOnce() & BYTE_MASK) {
         SELF_SET(saved);
         saved->arg.count = 0x78;

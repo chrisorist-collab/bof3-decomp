@@ -71,7 +71,8 @@ MATCH void Party_BattlersSwapRows(s32 slot_a, s32 slot_b, s32 skip_state) {
 
 /* Typed view of the party stats table (the 0xA4-byte Character rows). */
 
-MATCH void func_801BEBB0(void) {
+/* func_801BEBB0 */
+MATCH void Party_RollPreemptiveBattle(void) {
     u8* base;
     u8* cell;
     s32 slot;

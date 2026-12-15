@@ -2,6 +2,7 @@
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = "Marks the selected battlers as damaged." }
 Battle_AllocEffect = { addr = 0x801E590C, type = "func", source = "Claims a free battle effect slot of the given size class and returns its index." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
+g_BattleActiveEffect = { addr = 0x801EC2E0, type = "BattleEffect*", size = 0x4, source = "Pointer to the currently executing BattleEffect." }
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", size = 0x78, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 D_801EC344 = { addr = 0x801EC344, type = "BattleEffectWordColumn", size = 0x1, alias = true, source = "g_BattleEffects+0x14" }
 D_801EC350 = { addr = 0x801EC350, type = "BattleEffectWordColumn", alias = true, source = "g_BattleEffects+0x20" }

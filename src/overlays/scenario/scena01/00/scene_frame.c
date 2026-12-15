@@ -257,7 +257,7 @@ MATCH void Scene_EnterCedarWoods(void) {
     Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_BEFORE_NUE, TO_COORD(87), TO_COORD(4), FACING_LEFT);
     *D_80144E90          = 0;
     g_ScriptVarsReq.word = 0;
-    D_80146872           = 1;
+    g_ScenarioMode       = 1;
 }
 
 /* func_801F8050 */

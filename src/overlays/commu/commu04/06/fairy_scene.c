@@ -6,7 +6,7 @@ static void Fairy_SetupCopyItemPanel(void);
  * then the menu panels refresh while the game state is still zero. */
 /* func_801D0C04 */
 MATCH static void Fairy_UpdateCopyShop(void) {
-    g_Commu04StepHandlers[D_801F294C]();
+    g_Commu04StepHandlers[g_CommuStep]();
     if (g_GameRequest == GAME_REQUEST_IDLE) {
         UI_PanelUpdateTasks();
     }
@@ -14,7 +14,7 @@ MATCH static void Fairy_UpdateCopyShop(void) {
 
 /* func_801D0C5C */
 MATCH static void Fairy_UpdateCopyShopSteps(void) {
-    SYS_DISPATCH_BYTE(g_Commu04Step0StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu04Step0StepHandlers, g_CommuSubStep);
 }
 
 /* func_801D0C98 */
@@ -24,7 +24,7 @@ MATCH static void Fairy_AskCopyItem(void) {
     if (*state != GAME_REQUEST_MESSAGE) {
         UI_MessageStartArea(MSG_AREA175_PICK_ITEM);
         *state = GAME_REQUEST_MESSAGE;
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
 }
 
@@ -34,7 +34,7 @@ MATCH static void Fairy_OpenCopyItemPanel(void) {
         UI_PanelResetTasks();
         Fairy_SetupCopyItemPanel();
         D_801D1774 = 4;
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
 }
 
@@ -125,7 +125,7 @@ MATCH static void Fairy_PickCopyItem(void) {
             g_UIPanelTasks[1].active = 0;
             g_UIPanelTasks[0].state  = 1;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-            D_801F294D += 1;
+            g_CommuSubStep += 1;
         } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
             item_entry = g_ItemCategoryIds[g_Commu04ItemPanel.group][g_Commu04ItemPanel.group_cursor];
             if (item_entry == 0) {
@@ -138,7 +138,7 @@ MATCH static void Fairy_PickCopyItem(void) {
             g_SaveData.fairy_jobs[*selection].copy_slot_state = g_Commu04ItemPanel.group;
             g_UIPanelTasks[0].state                           = 1;
             g_UIPanelTasks[1].active                          = 0;
-            D_801F294D                                        = 4;
+            g_CommuSubStep                                    = 4;
         }
         item_entry = g_ItemCategoryIds[g_Commu04ItemPanel.group][g_Commu04ItemPanel.group_cursor];
         if (item_entry != 0) {
@@ -159,7 +159,7 @@ MATCH static void Fairy_CloseCopyItemPanel(void) {
     if (g_UIPanelTasks[0].state == 0) {
         UI_PanelResetTasks();
         MESSAGE_START_WAIT(MSG_AREA175_SEE_YOU_LATER);
-        D_801F294C += 1;
+        g_CommuStep += 1;
     }
 }
 
@@ -199,7 +199,7 @@ MATCH static void Fairy_ConfirmCopyItem(void) {
     /* The copy shop handles the unsellable rows like the vital items. */
     if (flags & ITEM_UNSELLABLE) {
         UI_MessageStartArea(MSG_AREA175_COPY_CANNOT_HELP);
-        D_801F294D = 6;
+        g_CommuSubStep = 6;
     } else {
         record = Item_GetRecord(g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].copy_slot_state,
                                 g_SaveData.fairy_jobs[g_SaveData.scene_event.selection].record_state);
@@ -209,7 +209,7 @@ MATCH static void Fairy_ConfirmCopyItem(void) {
         g_TextVariables[0][ITEM_NAME_LENGTH] = 0;
         UI_MessageStartArea(MSG_AREA175_CONFIRM_ITEM);
         D_801D1774 = 0;
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
     g_GameRequest = GAME_REQUEST_MESSAGE;
 }
@@ -225,11 +225,11 @@ MATCH static void Fairy_StartCopyJob(void) {
         Item_Remove(g_SaveData.fairy_jobs[*selection].copy_slot_state, g_SaveData.fairy_jobs[*selection].record_state,
                     1, 0);
         g_SaveData.fairy_jobs[*selection].copy_slot_state |= 0x10;
-        step      = D_801F294C;
+        step      = g_CommuStep;
         job_index = *selection;
         step += 1;
         g_SaveData.fairy_jobs[job_index].progress_anchor = g_SaveData.battle_count;
-        D_801F294C                                       = step;
+        g_CommuStep                                      = step;
     }
 }
 

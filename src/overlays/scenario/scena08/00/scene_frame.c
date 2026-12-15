@@ -1072,7 +1072,7 @@ MATCH static void Scene_DrawSlashLine(WorldPos* pos, s32* vx) {
 MATCH void Scene_ModeStart(void) {
     g_SaveData.scene_flag_rows[SCENARIO_ADULT_DAUNA][0] = 0;
     g_ScriptVarsWord                                    = 0;
-    D_80146872                                          = 1;
+    g_ScenarioMode                                      = 1;
     Party_RebuildAllStats();
     Scene_ReplacePassportWithOldPassport();
     SYS_SetFlag(g_SaveData.scene_event_flags, 67);
@@ -1220,7 +1220,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_GameFlags &= 0xFFDF;
         }
     }
-    D_80146872 = 2;
+    g_ScenarioMode = 2;
 }
 
 /* func_801FAB5C */

@@ -161,7 +161,8 @@ MATCH void Actor_ShatterRun(Actor* actor) {
 
 /* The battle slot byte views are volatile so the selection loop keeps the per-byte symbol addressing instead of a strength-reduced pointer. */
 
-MATCH void func_8019F840(void) {
+/* func_8019F840 */
+MATCH void Actor_ResumePartyFromLift(void) {
     s32 i;
     s32 offset;
     /* FAKE: unused frame, 8 bytes. */
@@ -190,8 +191,8 @@ MATCH void func_8019F840(void) {
                     } else {
                         D_80145E92[offset] = 2;
                     }
-                    D_80145E93[offset] = 0;
-                    D_80145E94[offset] = 0;
+                    g_PartyLeaderSubStep[offset] = 0;
+                    D_80145E94[offset]           = 0;
                 }
                 i++;
                 offset = i * sizeof(PartyMember);

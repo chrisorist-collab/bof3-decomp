@@ -27,7 +27,7 @@ MATCH void Menu_SaveWaitMessage(void) {
             break;
     }
     /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
-    p   = &D_80148654;
+    p   = &g_MenuSelectValue;
     val = *p - 1;
     *p  = val;
     if (val == 0) {
@@ -41,9 +41,9 @@ MATCH void Menu_SaveWaitAnswer(void) {
 
     MENU_DRAW_HEADER();
     if (g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM) {
-        if (D_8014865B == 0) {
+        if (g_MenuYesNoCursor == 0) {
             count              = g_MenuPhaseSubStep;
-            D_80148654         = 0;
+            g_MenuSelectValue  = 0;
             g_MenuPhaseSubStep = count + 1;
         } else {
             g_MenuPhaseSubStep = 3;
@@ -58,7 +58,7 @@ MATCH void Menu_InnClose(void) {
     u8  cursor;
     u8  count;
 
-    counter = &D_80148654;
+    counter = &g_MenuSelectValue;
     cursor  = *counter;
     Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - cursor * 20) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT,
                        g_SaveData.window_style);
@@ -70,7 +70,7 @@ MATCH void Menu_InnClose(void) {
         g_MenuStep.sub_step = 0;
         if (g_GameRequestFlags == AREA_LOAD_FLAG_SHOP || g_GameAreaId == AREA_ID_BLACK_SHIP ||
             g_GameAreaId == AREA_ID_BOAT_AFTER_BLACK_SHIP || g_GameAreaId == AREA_ID_DESERT_ENTRANCE_CAMP) {
-            D_8014865C = D_8014865F;
+            g_MenuFontParam = D_8014865F;
         }
     }
 }
@@ -181,7 +181,7 @@ MATCH void Shop_CampRestPlayJingle(void) {
     Shop_ClearScreenTile();
     SND_XAStartStream(0, 1);
     count              = g_MenuPhaseSubStep;
-    D_80148654         = 0x96;
+    g_MenuSelectValue  = 0x96;
     g_MenuPhaseSubStep = count + 1;
 }
 

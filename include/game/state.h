@@ -196,7 +196,7 @@ typedef struct Battler {
     u16                 frame_cells;
     ActorTint           tint;
     s32                 rotation_angle;
-    s32                 unk_64;
+    s32                 angle_x;
     u8                  pad_68[8];
     u8                  speed;
     u8                  pad_71[3];
@@ -205,7 +205,7 @@ typedef struct Battler {
 ASSERT_PSX_SIZE(Battler, 0x74);
 DECOMP_STATIC_ASSERT(Battler_script_parity, DECOMP_OFFSETOF(Battler, script) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(Battler_tint_parity, DECOMP_OFFSETOF(Battler, tint) == DECOMP_OFFSETOF(Actor, tint));
-DECOMP_STATIC_ASSERT(Battler_unk_64_parity, DECOMP_OFFSETOF(Battler, unk_64) == DECOMP_OFFSETOF(Actor, angle));
+DECOMP_STATIC_ASSERT(Battler_angle_x_parity, DECOMP_OFFSETOF(Battler, angle_x) == DECOMP_OFFSETOF(Actor, angle));
 DECOMP_STATIC_ASSERT(Battler_speed_parity, DECOMP_OFFSETOF(Battler, speed) == DECOMP_OFFSETOF(Actor, voice_flags));
 
 /* One party member's live work record: the task header, a copy of the member's Character and the state the field and the battle keep in it. */
@@ -246,7 +246,7 @@ typedef struct PartyMember {
     u16                 frame_cells; /* +0x5A */
     ActorTint           tint;
     s32 rotation_angle; /* +0x60 the cell Area_AddGridActor stores the rotation in; bmagic effects read its low halfword */
-    s32       unk_64; /* +0x64 the offset magic109 sweeps between -0x7F and 0x80 in steps of 8 */
+    s32       angle_x; /* +0x64 the offset magic109 sweeps between -0x7F and 0x80 in steps of 8 */
     u8        pad_68[8];
     u8        speed;
     u8        pad_71[3];
@@ -298,7 +298,8 @@ ASSERT_PSX_OFFSET(PartyMember, character_index, 0x13C);
 ASSERT_PSX_SIZE(PartyMember, 0x140);
 DECOMP_STATIC_ASSERT(PartyMember_script_parity, DECOMP_OFFSETOF(PartyMember, script) == DECOMP_OFFSETOF(Actor, script));
 DECOMP_STATIC_ASSERT(PartyMember_tint_parity, DECOMP_OFFSETOF(PartyMember, tint) == DECOMP_OFFSETOF(Actor, tint));
-DECOMP_STATIC_ASSERT(PartyMember_unk_64_parity, DECOMP_OFFSETOF(PartyMember, unk_64) == DECOMP_OFFSETOF(Actor, angle));
+DECOMP_STATIC_ASSERT(PartyMember_angle_x_parity,
+                     DECOMP_OFFSETOF(PartyMember, angle_x) == DECOMP_OFFSETOF(Actor, angle));
 DECOMP_STATIC_ASSERT(PartyMember_speed_parity,
                      DECOMP_OFFSETOF(PartyMember, speed) == DECOMP_OFFSETOF(Actor, voice_flags));
 DECOMP_STATIC_ASSERT(PartyMember_chr_parity,
@@ -373,7 +374,7 @@ FAKE_ALIAS_DECL(u16 g_GameFlags);
 FAKE_ALIAS_DECL(u16 g_AreaWalkFlags);
 FAKE_ALIAS_DECL(u8 D_80145E91[]);
 FAKE_ALIAS_DECL(u8 D_80145E92[]);
-FAKE_ALIAS_DECL(u8 D_80145E93[]);
+FAKE_ALIAS_DECL(u8 g_PartyLeaderSubStep[]);
 FAKE_ALIAS_DECL(u8 D_80145E94[]);
 FAKE_ALIAS_DECL(u8 D_80145E9B);
 FAKE_ALIAS_DECL(u8 D_80145EED[3]);

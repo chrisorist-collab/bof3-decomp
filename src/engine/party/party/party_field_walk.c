@@ -7,10 +7,10 @@ static s32 Party_GetWalkTypeWide(void);
 
 static s32 Party_GetWalkTypeSingle(void);
 
-static u8   func_801B9F08(u8 cell0, u8 cell1, s8 cell2);
-static s32  func_801BB7B0(s32 selector);
-static bool func_801BB1B8(void);
-static bool func_801BB6F0(s32 command);
+static u8   Party_EvalWalkCells3(u8 cell0, u8 cell1, s8 cell2);
+static s32  Party_MapSpecialCellAction(s32 selector);
+static bool Party_ResolveBlockedFacing(void);
+static bool Party_IsLedgeFacingMatch(s32 command);
 
 /* func_801B91CC */
 /* Runs the floor damage sub-step the actor's unk_03 selects. */
@@ -140,16 +140,16 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
     if (COORD_FRAC(SELF(Actor)->pos.x) != 0 && COORD_FRAC(SELF(Actor)->pos.y) != 0) {
         return 1;
     }
-    x     = COORD_INT(SELF(Actor)->pos.x) + (s8)D_80181B00[WDIR][0];
-    y_arg = y = COORD_INT(SELF(Actor)->pos.y) + (s8)D_80181B00[WDIR][1];
+    x     = COORD_INT(SELF(Actor)->pos.x) + (s8)g_FacingCellSteps[WDIR][0];
+    y_arg = y = COORD_INT(SELF(Actor)->pos.y) + (s8)g_FacingCellSteps[WDIR][1];
     Area_CheckWalkCells(x, y_arg);
 
     if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
         if (COORD_FRAC(SELF(Actor)->pos.x) == 0) {
             if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
-                g_ScratchPad.cells.bytes[8] = func_801B9F08(1, 2, 3);
-                g_ScratchPad.cells.bytes[9] = func_801B9F08(2, 0, 0);
-                PAD_C                       = func_801B9F08(3, 0, 0);
+                g_ScratchPad.cells.bytes[8] = Party_EvalWalkCells3(1, 2, 3);
+                g_ScratchPad.cells.bytes[9] = Party_EvalWalkCells3(2, 0, 0);
+                PAD_C                       = Party_EvalWalkCells3(3, 0, 0);
                 if (g_ScratchPad.cells.bytes[8] == 0xB0) {
                     return 6;
                 }
@@ -168,20 +168,20 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
                     }
                     if (!(g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP)) {
                         if ((PAD_B & 0xF0) == 0xA0 && (WDIR == 1 || WDIR == 5)) {
-                            return func_801BB7B0(9) & BYTE_MASK;
+                            return Party_MapSpecialCellAction(9) & BYTE_MASK;
                         }
                         if ((PAD_C & 0xF0) == 0xA0 && (WDIR == 3 || WDIR == 7)) {
-                            return func_801BB7B0(0xA) & BYTE_MASK;
+                            return Party_MapSpecialCellAction(0xA) & BYTE_MASK;
                         }
                         if ((PAD_B & 0xF0) == 0xA0) {
                             WDIR = dir;
                             Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
-                            return func_801BB7B0(9) & BYTE_MASK;
+                            return Party_MapSpecialCellAction(9) & BYTE_MASK;
                         }
                         if ((PAD_C & 0xF0) == 0xA0) {
                             WDIR = dir;
                             Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
-                            return func_801BB7B0(0xA) & BYTE_MASK;
+                            return Party_MapSpecialCellAction(0xA) & BYTE_MASK;
                         }
                     }
                     if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
@@ -203,7 +203,7 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
                 }
             }
         } else if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
-            PAD_A = func_801B9F08(2, 4, 0);
+            PAD_A = Party_EvalWalkCells3(2, 4, 0);
             if (PAD_A == 0x70) {
                 Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
                 return 7;
@@ -217,9 +217,9 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
             if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
                 Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
             }
-            return func_801BB7B0(8) & BYTE_MASK;
+            return Party_MapSpecialCellAction(8) & BYTE_MASK;
         }
-        PAD_A = func_801B9F08(3, 5, 0);
+        PAD_A = Party_EvalWalkCells3(3, 5, 0);
         if (PAD_A == 0x70) {
             Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
             return 7;
@@ -236,12 +236,12 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
         if (!(WDIR & AREA_LOAD_FLAG_WORLD_MAP)) {
             Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
         }
-        return func_801BB7B0(8) & BYTE_MASK;
+        return Party_MapSpecialCellAction(8) & BYTE_MASK;
     }
 
     if (COORD_FRAC(SELF(Actor)->pos.x) == 0) {
         if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
-            PAD_A = func_801B9F08(1, 0, 0);
+            PAD_A = Party_EvalWalkCells3(1, 0, 0);
             if (PAD_A == 0xB0) {
                 return 6;
             }
@@ -251,13 +251,13 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
             if ((PAD_A & 0xF0) != 0xA0) {
                 return 3;
             }
-            return func_801BB7B0(8) & BYTE_MASK;
+            return Party_MapSpecialCellAction(8) & BYTE_MASK;
         }
     } else if (COORD_FRAC(SELF(Actor)->pos.y) == 0) {
         if (SELF(Actor)->direction & 2) {
             return 3;
         }
-        PAD_A = func_801B9F08(2, 4, 0);
+        PAD_A = Party_EvalWalkCells3(2, 4, 0);
         if (PAD_A == 0xB0) {
             return 6;
         }
@@ -286,7 +286,7 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
             return (Actor_SnapFacingByCells(2, 4, 7, 0xA3) & BYTE_MASK) == 0;
         }
         if ((PAD_A & 0xF0) == 0xA0) {
-            return func_801BB7B0(8) & BYTE_MASK;
+            return Party_MapSpecialCellAction(8) & BYTE_MASK;
         }
         height = Area_HeightReadStep(((((s16)COORD_INT(SELF(Actor)->pos.x) * 2) + 1) << 0x10) >> 1, y_arg << 0x10,
                                      FACING_UP);
@@ -299,7 +299,7 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
     if (!(WDIR & 2)) {
         return 3;
     }
-    PAD_A = func_801B9F08(3, 5, 0);
+    PAD_A = Party_EvalWalkCells3(3, 5, 0);
     if (PAD_A == 0xB0) {
         return 6;
     }
@@ -328,7 +328,7 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
         return -((Actor_SnapFacingByCells(3, 5, 1, 0xA3) & BYTE_MASK) == 0) & 3;
     }
     if ((PAD_A & 0xF0) == 0xA0) {
-        return func_801BB7B0(8) & BYTE_MASK;
+        return Party_MapSpecialCellAction(8) & BYTE_MASK;
     }
     height = Area_HeightReadStep(x << 0x10, ((((s16)COORD_INT(SELF(Actor)->pos.y) * 2) + 1) << 0x10) >> 1, FACING_UP);
     if (PAD_FLAG != 0 && height >= 0x41) {
@@ -338,7 +338,8 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
     return 3;
 }
 
-MATCH static u8 func_801B9F08(u8 cell0, u8 cell1, s8 cell2) {
+/* func_801B9F08 */
+MATCH static u8 Party_EvalWalkCells3(u8 cell0, u8 cell1, s8 cell2) {
     u8  cells[3];
     s32 count;
     u8* pos;
@@ -434,7 +435,8 @@ done:
     return 0;
 }
 
-MATCH static s32 func_801BA278(u8 cell0, u8 cell1, u8 cell2, u8 cell3, u8 cell4) {
+/* func_801BA278 */
+MATCH static s32 Party_EvalWalkCells5(u8 cell0, u8 cell1, u8 cell2, u8 cell3, u8 cell4) {
     u8  cells[5];
     s32 count;
     u8* pos;
@@ -582,32 +584,32 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
     if (COORD_FRAC(SELF(Actor)->pos.x) == 0 && COORD_FRAC(SELF(Actor)->pos.y) == 0) {
         return 1;
     }
-    switch (D_80181B00[SELF(Actor)->direction][0]) {
+    switch (g_FacingCellSteps[SELF(Actor)->direction][0]) {
         case 1:
             dx = 2;
             break;
         default:
-            dx = D_80181B00[SELF(Actor)->direction][0];
+            dx = g_FacingCellSteps[SELF(Actor)->direction][0];
             break;
     }
-    switch (D_80181B00[SELF(Actor)->direction][1]) {
+    switch (g_FacingCellSteps[SELF(Actor)->direction][1]) {
         case 1:
             dy = 2;
             break;
         default:
-            dy = D_80181B00[SELF(Actor)->direction][1];
+            dy = g_FacingCellSteps[SELF(Actor)->direction][1];
             break;
     }
     ahead_x = (u16)COORD_INT(SELF(Actor)->pos.x) + dx;
     ahead_y = (u16)COORD_INT(SELF(Actor)->pos.y) + dy;
     cell_x  = COORD_INT(SELF(Actor)->pos.x);
-    if (D_80181B00[SELF(Actor)->direction][0] != 1) {
+    if (g_FacingCellSteps[SELF(Actor)->direction][0] != 1) {
         near_x = cell_x;
     } else {
         near_x = cell_x + 1;
     }
     cell_y = COORD_INT(SELF(Actor)->pos.y);
-    if (D_80181B00[SELF(Actor)->direction][1] != 1) {
+    if (g_FacingCellSteps[SELF(Actor)->direction][1] != 1) {
         near_y = cell_y;
     } else {
         near_y = cell_y + 1;
@@ -618,9 +620,9 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
     if (!(dir & 1)) {
         if (COORD_FRAC(SELF(Actor)->pos.x) != 0) {
             if (COORD_FRAC(SELF(Actor)->pos.y) != 0) {
-                g_ScratchPad.cells.bytes[8]  = func_801BA278(1, 2, 3, 4, 5);
-                g_ScratchPad.cells.bytes[9]  = func_801BA278(4, 5, 0, 0, 0);
-                cell                         = func_801BA278(2, 3, 0, 0, 0);
+                g_ScratchPad.cells.bytes[8]  = Party_EvalWalkCells5(1, 2, 3, 4, 5);
+                g_ScratchPad.cells.bytes[9]  = Party_EvalWalkCells5(4, 5, 0, 0, 0);
+                cell                         = Party_EvalWalkCells5(2, 3, 0, 0, 0);
                 g_ScratchPad.cells.bytes[10] = cell;
                 if (g_ScratchPad.cells.bytes[8] == 0xB0) {
                     return 6;
@@ -633,31 +635,31 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
                     Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
                     return 7;
                 }
-                if (func_801BB1B8() & BYTE_MASK) {
+                if (Party_ResolveBlockedFacing() & BYTE_MASK) {
                     return 0;
                 }
                 if ((g_ScratchPad.cells.bytes[9] & 0xF0) == 0xA0 &&
                     (SELF(Actor)->direction == FACING_UP || SELF(Actor)->direction == FACING_DOWN)) {
-                    return (u8)func_801BB7B0(9);
+                    return (u8)Party_MapSpecialCellAction(9);
                 }
                 if ((g_ScratchPad.cells.bytes[10] & 0xF0) == 0xA0 &&
                     (SELF(Actor)->direction == FACING_RIGHT || SELF(Actor)->direction == FACING_LEFT)) {
-                    return (u8)func_801BB7B0(10);
+                    return (u8)Party_MapSpecialCellAction(10);
                 }
                 if ((g_ScratchPad.cells.bytes[9] & 0xF0) == 0xA0) {
                     SELF(Actor)->direction = facing;
                     Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
-                    return (u8)func_801BB7B0(9);
+                    return (u8)Party_MapSpecialCellAction(9);
                 }
                 if ((g_ScratchPad.cells.bytes[10] & 0xF0) == 0xA0) {
                     SELF(Actor)->direction = facing;
                     Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
-                    return (u8)func_801BB7B0(10);
+                    return (u8)Party_MapSpecialCellAction(10);
                 }
                 Area_WalkTurnFromHighStep(ahead_x, ahead_y);
                 return 3;
             }
-            cell = g_ScratchPad.cells.bytes[8] = func_801BA278(3, 2, 6, 0, 0);
+            cell = g_ScratchPad.cells.bytes[8] = Party_EvalWalkCells5(3, 2, 6, 0, 0);
             if (cell == 0xB0) {
                 return 6;
             }
@@ -668,7 +670,7 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
                 if (!(SELF(Actor)->direction & 1)) {
                     Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
                 }
-                return (u8)func_801BB7B0(8);
+                return (u8)Party_MapSpecialCellAction(8);
             }
             if (SELF(Actor)->direction & 1) {
                 return 3;
@@ -687,7 +689,7 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
             }
             return 3;
         }
-        cell = g_ScratchPad.cells.bytes[8] = func_801BA278(5, 4, 7, 0, 0);
+        cell = g_ScratchPad.cells.bytes[8] = Party_EvalWalkCells5(5, 4, 7, 0, 0);
         if (cell == 0xB0) {
             return 6;
         }
@@ -698,7 +700,7 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
             if (!(SELF(Actor)->direction & 1)) {
                 Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
             }
-            return (u8)func_801BB7B0(8);
+            return (u8)Party_MapSpecialCellAction(8);
         }
         if (SELF(Actor)->direction & 1) {
             return 3;
@@ -721,9 +723,9 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
     if (COORD_FRAC(SELF(Actor)->pos.x) != 0) {
         if (COORD_FRAC(SELF(Actor)->pos.y) != 0) {
             if (dir & 2) {
-                g_ScratchPad.cells.bytes[8] = func_801BA278(2, 3, 0, 0, 0);
+                g_ScratchPad.cells.bytes[8] = Party_EvalWalkCells5(2, 3, 0, 0, 0);
             } else {
-                g_ScratchPad.cells.bytes[8] = func_801BA278(4, 5, 0, 0, 0);
+                g_ScratchPad.cells.bytes[8] = Party_EvalWalkCells5(4, 5, 0, 0, 0);
             }
             cell_type = g_ScratchPad.cells.bytes[8];
             if (cell_type == 0xB0) {
@@ -736,7 +738,7 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
                 return 0;
             }
             if ((cell_type & 0xF0) == 0xA0) {
-                return (u8)func_801BB7B0(8);
+                return (u8)Party_MapSpecialCellAction(8);
             }
             if (SELF(Actor)->direction & 2) {
                 probe = ahead_x;
@@ -754,10 +756,10 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
                 }
             }
         } else if (dir & 2) {
-            g_ScratchPad.cells.bytes[8]  = func_801BA278(3, 2, 6, 0, 0);
-            g_ScratchPad.cells.bytes[9]  = func_801B9F08(3, 0, 0);
-            g_ScratchPad.cells.bytes[10] = func_801B9F08(6, 0, 0);
-            g_ScratchPad.cells.bytes[11] = func_801B9F08(2, 0, 0);
+            g_ScratchPad.cells.bytes[8]  = Party_EvalWalkCells5(3, 2, 6, 0, 0);
+            g_ScratchPad.cells.bytes[9]  = Party_EvalWalkCells3(3, 0, 0);
+            g_ScratchPad.cells.bytes[10] = Party_EvalWalkCells3(6, 0, 0);
+            g_ScratchPad.cells.bytes[11] = Party_EvalWalkCells3(2, 0, 0);
             cell                         = g_ScratchPad.cells.bytes[8];
             if (cell == 0xB0) {
                 return 6;
@@ -784,7 +786,7 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
                 }
             }
             if ((g_ScratchPad.cells.bytes[8] & 0xF0) == 0xA0) {
-                return (u8)func_801BB7B0(8);
+                return (u8)Party_MapSpecialCellAction(8);
             }
             probe = ahead_x;
             if (Area_IsStepTooHigh(probe, probe, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.y) + 1, 1) &
@@ -799,10 +801,10 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
             }
         }
     } else if (!(dir & 2)) {
-        g_ScratchPad.cells.bytes[8]  = func_801BA278(5, 4, 7, 0, 0);
-        g_ScratchPad.cells.bytes[9]  = func_801B9F08(5, 0, 0);
-        g_ScratchPad.cells.bytes[10] = func_801B9F08(7, 0, 0);
-        g_ScratchPad.cells.bytes[11] = func_801B9F08(4, 0, 0);
+        g_ScratchPad.cells.bytes[8]  = Party_EvalWalkCells5(5, 4, 7, 0, 0);
+        g_ScratchPad.cells.bytes[9]  = Party_EvalWalkCells3(5, 0, 0);
+        g_ScratchPad.cells.bytes[10] = Party_EvalWalkCells3(7, 0, 0);
+        g_ScratchPad.cells.bytes[11] = Party_EvalWalkCells3(4, 0, 0);
         cell                         = g_ScratchPad.cells.bytes[8];
         if (cell == 0xB0) {
             return 6;
@@ -829,7 +831,7 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
             }
         }
         if ((g_ScratchPad.cells.bytes[8] & 0xF0) == 0xA0) {
-            return (u8)func_801BB7B0(8);
+            return (u8)Party_MapSpecialCellAction(8);
         }
         probe = ahead_y;
         if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.x) + 1, probe, probe, 3) &
@@ -847,7 +849,8 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
 }
 
 /* The retail code never reads $a0; the caller's argument is a leftover register value kept in the prototype. */
-MATCH static bool func_801BB1B8(void) {
+/* func_801BB1B8 */
+MATCH static bool Party_ResolveBlockedFacing(void) {
     u8 mode;
 
     mode = g_ScratchPad.cells.bytes[8];
@@ -869,7 +872,8 @@ MATCH static bool func_801BB1B8(void) {
     return 0;
 }
 
-MATCH s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
+/* func_801BB2B8 */
+MATCH s32 Party_ClassifyStepCell(s32 x0, s32 y0, s32 x1, s32 y1) {
     s32    hx0;
     s32    hy0;
     Coord  to_x;
@@ -928,7 +932,7 @@ MATCH s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
         case 0xC0:
         case 0xD0:
         case 0xE0:
-            if ((u8)func_801BB6F0(code2 & 0xFF))
+            if ((u8)Party_IsLedgeFacingMatch(code2 & 0xFF))
                 return 0xB0;
             if ((u8)Party_IsStepTooHighRead(hx0, hy0))
                 return 0xFF;
@@ -988,7 +992,8 @@ MATCH s32 func_801BB2B8(s32 x0, s32 y0, s32 x1, s32 y1) {
     return (u8)Party_IsStepTooHighRead(hx0, hy0) ? 0xFF : 0;
 }
 
-MATCH static bool func_801BB6F0(s32 command) {
+/* func_801BB6F0 */
+MATCH static bool Party_IsLedgeFacingMatch(s32 command) {
     u32 facing_code;
     u8  route;
 
@@ -1020,7 +1025,8 @@ MATCH static s32 Party_IsStepTooHighRead(s32 x, s32 y) {
     return 0;
 }
 
-MATCH static s32 func_801BB7B0(s32 selector) {
+/* func_801BB7B0 */
+MATCH static s32 Party_MapSpecialCellAction(s32 selector) {
     s32 cell_code;
 
     cell_code = g_ScratchPad.cells.bytes[selector & BYTE_MASK] & 0xF;
@@ -1038,7 +1044,8 @@ MATCH static s32 func_801BB7B0(s32 selector) {
     }
 }
 
-MATCH static s32 func_801BB81C(s32 first_slot, s32 second_slot) {
+/* func_801BB81C */
+MATCH static s32 Party_CellsSplitLayerMismatch(s32 first_slot, s32 second_slot) {
     u8  value_a;
     u8  value_b;
     s32 class_a;

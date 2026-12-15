@@ -9,7 +9,7 @@ MATCH void Battle_UpdateScreenFlash(void) {
     StepHandlers3 handlers;
 
     handlers = g_BattleScreenFlashStepHandlers;
-    handlers.steps[D_801EC2E0->header.mode]();
+    handlers.steps[g_BattleActiveEffect->header.mode]();
 }
 
 /* func_801E6420 */
@@ -17,12 +17,12 @@ MATCH void Battle_StartScreenFlash(void) {
     BattleEffect* slot;
 
     Battle_QueueEvent(1, 0, 0, 30, BATTLER_IS_PLAYER(g_Battle.active_battler) ? D_801EB05B : D_801EB068);
-    slot                 = D_801EC2E0;
+    slot                 = g_BattleActiveEffect;
     g_BattleMessageState = 1;
     slot->arg.count      = 2;
     slot->vars[0]        = 0x100;
     slot->vars[1]        = 0;
-    D_801EC2E0->header.mode++;
+    g_BattleActiveEffect->header.mode++;
 }
 
 /* func_801E64B4 */
@@ -30,15 +30,15 @@ MATCH void Battle_RaiseScreenFlash(void) {
     BattleEffect* slot;
     s32           shade;
 
-    g_AreaCameraOffsetZ -= D_801EC2E0->vars[0];
+    g_AreaCameraOffsetZ -= g_BattleActiveEffect->vars[0];
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
-        shade = D_801EC2E0->vars[1];
+        shade = g_BattleActiveEffect->vars[1];
         Battle_DrawTile(0, 0, 11, ((shade << 10) + (shade << 5) + shade) & HALF_MASK, 1);
     } else {
-        Battle_DrawTile(0, 0, 11, (D_801EC2E0->vars[1] << 10) & 0xFC00, 1);
+        Battle_DrawTile(0, 0, 11, (g_BattleActiveEffect->vars[1] << 10) & 0xFC00, 1);
     }
-    slot                     = D_801EC2E0;
+    slot                     = g_BattleActiveEffect;
     g_AreaCameraRefreshCount = 2;
     slot->vars[1] += 8;
     if (slot->arg.count != 0) {
@@ -46,7 +46,7 @@ MATCH void Battle_RaiseScreenFlash(void) {
         return;
     }
     slot->header.mode += 1;
-    D_801EC2E0->arg.count = 2;
+    g_BattleActiveEffect->arg.count = 2;
 }
 
 /* func_801E65F8 */
@@ -55,17 +55,17 @@ MATCH void Battle_LowerScreenFlash(void) {
     s32           shade;
     u8            count;
 
-    g_AreaCameraOffsetZ += D_801EC2E0->vars[0];
+    g_AreaCameraOffsetZ += g_BattleActiveEffect->vars[0];
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
         /* Replicates the slot's +0x10 cell into all three 5-bit color channels. */
-        shade = D_801EC2E0->vars[1];
+        shade = g_BattleActiveEffect->vars[1];
         Battle_DrawTile(0, 0, 11, ((shade << 0xA) + (shade << 5) + shade) & HALF_MASK, 1);
     } else {
         /* Only the red channel of the scaled color is kept. */
-        Battle_DrawTile(0, 0, 11, (D_801EC2E0->vars[1] << 0xA) & 0xFC00, 1);
+        Battle_DrawTile(0, 0, 11, (g_BattleActiveEffect->vars[1] << 0xA) & 0xFC00, 1);
     }
-    slot                     = D_801EC2E0;
+    slot                     = g_BattleActiveEffect;
     g_AreaCameraRefreshCount = 2;
     slot->vars[1] -= 8;
     count = slot->arg.count;
@@ -130,7 +130,7 @@ MATCH void Battle_UpdateScreenFade(void) {
     StepHandlers3 handlers;
 
     handlers = g_BattleScreenFadeStepHandlers;
-    handlers.steps[D_801EC2E0->header.mode]();
+    handlers.steps[g_BattleActiveEffect->header.mode]();
 }
 
 /* func_801E6990 */
@@ -193,7 +193,7 @@ MATCH void func_801E6B28(void) {
     SELF(PartyMember)->active_flags = 0x80;
     SELF(PartyMember)->mirror       = 0;
     type                            = g_Battle.action->ability_id;
-    if ((D_801CA71C[type].mask & 0x200u) != 0u) {
+    if ((g_AbilityTraits[type].mask & 0x200u) != 0u) {
         Script_Select(0);
     } else {
         Script_Select(2);

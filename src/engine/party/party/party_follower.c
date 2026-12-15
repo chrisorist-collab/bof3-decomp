@@ -5,7 +5,7 @@
 /* Runs a follower's frame: the per-frame helper, then the mode handler. */
 /* func_801BBE48 */
 MATCH void Party_UpdateFollower(void) {
-    func_801C3154();
+    Party_RestoreFlashPalette();
     /* Native builds skip the reserved follower modes instead of calling through NULL. */
     PORT(if (g_PartyFollowerModeHandlers[SELF(Actor)->header.mode] == NULL) return;)
     g_PartyFollowerModeHandlers[SELF(Actor)->header.mode]();
@@ -111,8 +111,8 @@ MATCH void Party_FollowerWalk(void) {
                     temp7->header.step       = 0;
                     return;
                 }
-                if ((func_801BD938() & BYTE_MASK) == 0) {
-                    temp2 = func_801BC760() & BYTE_MASK;
+                if ((Area_TryFollowerIdleAction() & BYTE_MASK) == 0) {
+                    temp2 = Area_UpdateFollowerFollow() & BYTE_MASK;
                     if (temp2 < 5) {
                         not_zero = temp2 != 0;
                         if (not_zero) {
@@ -141,7 +141,7 @@ MATCH void Party_FollowerWalk(void) {
                         g_Game.current->u.field.step.value = 0;
                     }
                     Area_SetWalkVelocity();
-                    func_801C4C48();
+                    Area_CheckWalkStepHeight();
                     Script_Request((SELF(Actor)->direction + 8) & BYTE_MASK);
                     if (g_Game.current->chr.character_id == CHAR_ID_GARR) {
                         temp10 = SELF(Actor);

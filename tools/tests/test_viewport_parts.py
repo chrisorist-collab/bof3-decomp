@@ -56,7 +56,7 @@ SUFFIX = r"""static int draw(int kind,int x,int y){
  sprite[8]=1;sprite[9]=1;sprite[10]=1;sprite[13]=16;sprite[15]=16;
  if(kind==0)Area_DrawPartQuads(parts,128,128);
  else if(kind==1)Area_DrawQuad(parts,128,128);
- else if(kind==2)func_8015642C(object,129,128);
+ else if(kind==2)Area_DrawCellSpritePairs(object,129,128);
  else Area_SceneDrawSprite(sprite,128,128);
  assert(g_GfxPrimCursor == (u8*)buffer + packets * sizeof(POLY_FT4));
  if(packets) assert(buffer[0].code == 0x2c);
@@ -108,7 +108,7 @@ def test_area_part_packets(tmp_path: Path, widescreen: int) -> None:
     ]
     functions = "\n".join(
         _function(cells, name)
-        for name in ("Area_DrawPartQuads", "Area_DrawQuad", "func_8015642C")
+        for name in ("Area_DrawPartQuads", "Area_DrawQuad", "Area_DrawCellSpritePairs")
     )
     source = tmp_path / "parts.c"
     source.write_text(

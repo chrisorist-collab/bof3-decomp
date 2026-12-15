@@ -232,7 +232,7 @@ FAKE_ALIAS_DECL(u8 g_MenuPhaseStep);
 FAKE_ALIAS_DECL(u8 g_MenuPhaseSubStep);
 FAKE_ALIAS_DECL(u8 g_MenuPhaseState);
 extern u8 D_80148653;
-FAKE_ALIAS_DECL(u8 D_8014865D);
+FAKE_ALIAS_DECL(u8 g_MenuStateSlot7);
 extern u8 D_8014865F;
 extern u8 D_80148660;
 extern u8 D_80148661;

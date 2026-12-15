@@ -8,12 +8,12 @@ MATCH void Scene_RunFrame(void) {
 
 /* func_801F6C40 */
 MATCH void Scene_SelectFrameHandler1(void) {
-    D_80146872 = 1;
+    g_ScenarioMode = 1;
 }
 
 /* func_801F6C54 */
 MATCH void Scene_ModeEnterArea(void) {
-    D_80146872 = 2;
+    g_ScenarioMode = 2;
 }
 
 /* func_801F6C68 */

@@ -1,10 +1,10 @@
 /* The actor motion modes: wander, flee, chase, route and the request script. */
 #include "engine/game/00/game_00.h"
 
-static s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused);
+static s32 Actor_CheckAheadEdgeWide(s32 x, s32 y, s32 route, s32 unused);
 
-static s32 func_801A1BC0(Actor* record);
-static s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused);
+static s32 Actor_CheckAheadCells(Actor* record);
+static s32 Actor_CheckAheadEdgeNarrow(s32 x, s32 y, s32 route, s32 unused);
 
 /* func_801A0AE4 */
 MATCH void Actor_UpdateWander(Actor* record) {
@@ -60,7 +60,7 @@ MATCH void Actor_UpdateWander(Actor* record) {
             SELF(Actor)->timer     = 0U;
             SELF(Actor)->direction = saved;
         after_check:
-            func_801A2AE4(record, saved);
+            Actor_SyncRouteMovingState(record, saved);
             goto end_step;
         }
     } else {
@@ -121,7 +121,7 @@ MATCH void Actor_RunFlee(Actor* entity) {
         SELF(Actor)->timer     = 0;
         SELF(Actor)->direction = saved;
     }
-    func_801A2AE4(entity, saved);
+    Actor_SyncRouteMovingState(entity, saved);
     Area_SetXFixed(entity);
 }
 
@@ -181,7 +181,7 @@ MATCH void Actor_UpdateChase(Actor* record) {
                 SELF(Actor)->timer     = 0U;
                 SELF(Actor)->direction = saved;
             after_check:
-                func_801A2AE4(record, saved);
+                Actor_SyncRouteMovingState(record, saved);
                 goto end_step;
             }
         }
@@ -248,7 +248,7 @@ MATCH void Actor_UpdateWanderHome(Actor* record) {
             SELF(Actor)->timer     = 0U;
             SELF(Actor)->direction = saved;
         after_check:
-            func_801A2AE4(record, saved);
+            Actor_SyncRouteMovingState(record, saved);
             goto end_step;
         }
     } else {
@@ -342,7 +342,7 @@ MATCH void Actor_RunRoute(void* entity) {
         SELF(Actor)->direction |= 8;
         rec->interaction_flags |= ACTOR_INTERACTION_MOVING;
     }
-    func_801A2AE4(rec, saved_route);
+    Actor_SyncRouteMovingState(rec, saved_route);
 only_update:
     Area_SetXFixed(rec);
 }
@@ -389,7 +389,8 @@ stored:
     return result;
 }
 
-MATCH void func_801A18C8(Actor* record) {
+/* func_801A18C8 */
+MATCH void Actor_EndInteraction(Actor* record) {
     u8*    game_state;
     Actor* work;
     s32    state;
@@ -403,7 +404,7 @@ MATCH void func_801A18C8(Actor* record) {
         }
         if (*game_state != state) {
             if (SELF(Actor)->vars[3] == 5) {
-                D_8014865C          = work - g_Actors;
+                g_MenuFontParam     = work - g_Actors;
                 g_MenuStep.step     = 0;
                 g_MenuStep.sub_step = 0;
                 g_GameMode          = GAME_MODE_SHOP;
@@ -487,7 +488,7 @@ MATCH bool Actor_IsAheadBlocked(Actor* arg) {
     pos_y = arg->pos.y.fixed + g_FacingStepOffsets[route].y;
     y     = pos_y;
 
-    if ((func_801A1BC0(arg) & BYTE_MASK) != 0u) {
+    if ((Actor_CheckAheadCells(arg) & BYTE_MASK) != 0u) {
         return 1;
     }
 
@@ -500,7 +501,8 @@ MATCH bool Actor_IsAheadBlocked(Actor* arg) {
 
 /* Route movement step table in main-exe data: one 8-byte record per route {x step, y step}. */
 
-MATCH static s32 func_801A1BC0(Actor* record) {
+/* func_801A1BC0 */
+MATCH static s32 Actor_CheckAheadCells(Actor* record) {
     Actor* work;
     u8     route;
     s32    xstep;
@@ -522,15 +524,16 @@ MATCH static s32 func_801A1BC0(Actor* record) {
     y      = next_y;
 
     if (work->voice_flags.scene_flag == 0u) {
-        result = func_801A1ED8(x, y, route, route);
+        result = Actor_CheckAheadEdgeNarrow(x, y, route, route);
     } else {
-        result = func_801A1C5C(x, y, route, route);
+        result = Actor_CheckAheadEdgeWide(x, y, route, route);
     }
     return result & BYTE_MASK;
 }
 
 /* Accumulates the blocked-cell and step-height probes across the edge the route faces. */
-MATCH static s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused) {
+/* func_801A1C5C */
+MATCH static s32 Actor_CheckAheadEdgeWide(s32 x, s32 y, s32 route, s32 unused) {
     u8  sum;
     s32 along;
 
@@ -620,7 +623,8 @@ MATCH static s32 func_801A1C5C(s32 x, s32 y, s32 route, s32 unused) {
 }
 
 /* Accumulates the blocked-cell probes around a 16.16 point for the route's facing. */
-MATCH static s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
+/* func_801A1ED8 */
+MATCH static s32 Actor_CheckAheadEdgeNarrow(s32 x, s32 y, s32 route, s32 unused) {
     u8 sum;
 
     switch (route & BYTE_MASK) {
@@ -631,8 +635,8 @@ MATCH static s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
             sum = AREA_CELL_BLOCKED(col & HALF_MASK, row);
             if (x & HALF_MASK) {
                 sum += AREA_CELL_BLOCKED((col + 1) & HALF_MASK, row);
-                sum += func_801A223C(x & ~HALF_MASK, y);
-                sum += func_801A223C(x + COORD_HALF, y);
+                sum += Area_CheckStepTooHigh(x & ~HALF_MASK, y);
+                sum += Area_CheckStepTooHigh(x + COORD_HALF, y);
             }
             break;
         }
@@ -644,8 +648,8 @@ MATCH static s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
                 sum = AREA_CELL_BLOCKED(col & HALF_MASK, row);
                 if (x & HALF_MASK) {
                     sum += AREA_CELL_BLOCKED((col + 1) & HALF_MASK, row);
-                    sum += func_801A223C(x & ~HALF_MASK, y);
-                    sum += func_801A223C(x + COORD_HALF, y);
+                    sum += Area_CheckStepTooHigh(x & ~HALF_MASK, y);
+                    sum += Area_CheckStepTooHigh(x + COORD_HALF, y);
                 }
             } else {
                 s32 col = FIX_INT(x);
@@ -654,8 +658,8 @@ MATCH static s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
                 sum = AREA_CELL_BLOCKED(col & HALF_MASK, row);
                 if (x & HALF_MASK) {
                     sum += AREA_CELL_BLOCKED((col + 1) & HALF_MASK, row);
-                    sum += func_801A223C(x & ~HALF_MASK, y);
-                    sum += func_801A223C(x + COORD_HALF, y);
+                    sum += Area_CheckStepTooHigh(x & ~HALF_MASK, y);
+                    sum += Area_CheckStepTooHigh(x + COORD_HALF, y);
                 }
             }
             break;
@@ -666,8 +670,8 @@ MATCH static s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
             sum = AREA_CELL_BLOCKED(column, row & HALF_MASK);
             if (y & HALF_MASK) {
                 sum += AREA_CELL_BLOCKED(column, (row + 1) & HALF_MASK);
-                sum += func_801A223C(x, y & ~HALF_MASK);
-                sum += func_801A223C(x, y + COORD_HALF);
+                sum += Area_CheckStepTooHigh(x, y & ~HALF_MASK);
+                sum += Area_CheckStepTooHigh(x, y + COORD_HALF);
             }
             break;
         }
@@ -679,8 +683,8 @@ MATCH static s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
                 sum = AREA_CELL_BLOCKED(column, row & HALF_MASK);
                 if (y & HALF_MASK) {
                     sum += AREA_CELL_BLOCKED(column, (row + 1) & HALF_MASK);
-                    sum += func_801A223C(x, y & ~HALF_MASK);
-                    sum += func_801A223C(x, y + COORD_HALF);
+                    sum += Area_CheckStepTooHigh(x, y & ~HALF_MASK);
+                    sum += Area_CheckStepTooHigh(x, y + COORD_HALF);
                 }
             } else {
                 u16 column = FIX_INT(x);
@@ -689,8 +693,8 @@ MATCH static s32 func_801A1ED8(s32 x, s32 y, s32 route, s32 unused) {
                 sum = AREA_CELL_BLOCKED(column, row & HALF_MASK);
                 if (y & HALF_MASK) {
                     sum += AREA_CELL_BLOCKED(column, (row + 1) & HALF_MASK);
-                    sum += func_801A223C(x, y & ~HALF_MASK);
-                    sum += func_801A223C(x, y + COORD_HALF);
+                    sum += Area_CheckStepTooHigh(x, y & ~HALF_MASK);
+                    sum += Area_CheckStepTooHigh(x, y + COORD_HALF);
                 }
             }
             break;

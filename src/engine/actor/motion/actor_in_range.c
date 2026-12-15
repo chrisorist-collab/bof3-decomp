@@ -37,7 +37,7 @@ MATCH s8 Actor_FindInRange(s32 pos_x, s32 pos_y, s32 range_mode) {
     s32 off;
     u8* slot;
 
-    type  = func_801BDCF8(pos_x, pos_y);
+    type  = Party_ClampFloorHeight(pos_x, pos_y);
     index = 0;
     off   = 0;
     do {

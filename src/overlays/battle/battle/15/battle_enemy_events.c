@@ -266,7 +266,7 @@ MATCH static u8 Battle_ActionHasElement(u16 required_mask) {
 
     action_type = LOBU(g_Battle.action_type);
     if (action_type == BATTLE_ACTION_ABILITY) {
-        if (D_801CA71C[g_Battle.action_id].mask & required_mask)
+        if (g_AbilityTraits[g_Battle.action_id].mask & required_mask)
             return true;
         action_type = g_BattleActionType_nv;
     }

@@ -75,7 +75,7 @@ MATCH void Menu_SkillsChooseCommand(void) {
         }
         if (D_801ED648 == 3) {
             g_BattleChoicePhase = 1;
-            D_80148654          = 7;
+            g_MenuSelectValue   = 7;
             g_MenuPhaseState    = 0;
             g_MenuPhaseSubStep += 7;
             return;
@@ -97,7 +97,7 @@ MATCH void Menu_SkillsChooseCommand(void) {
         g_UIPanelTasks[MENU_START_PANEL_COMMANDS].state    = 1;
         g_BattleChoicePhase                                = 1;
         g_UIPanelTasks[MENU_START_PANEL_CURSOR].active     = 0;
-        D_80148654                                         = 5;
+        g_MenuSelectValue                                  = 5;
         *step                                              = *step + 6;
     }
 }
@@ -162,7 +162,7 @@ MATCH void Menu_SkillOrderPickMember(void) {
         }
     }
     if (D_801ED648 != 2) {
-        task->u.addr.unk_10 = 0;
+        task->u.addr.cells[0] = 0;
         if ((input & PADLleft) != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
             task->v.abilities.tabs = 0x32;
@@ -177,7 +177,7 @@ MATCH void Menu_SkillOrderPickMember(void) {
             }
         }
     } else {
-        task->u.addr.unk_10 = 1;
+        task->u.addr.cells[0] = 1;
     }
     if (task->v.abilities.member != previous) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
@@ -299,12 +299,12 @@ MATCH void func_801D78FC(void) {
             g_BattleChoicePhase       = 4;
             D_80148624                = 1;
             g_UIPanelTasks[19].active = 0;
-            D_80148658                = 0;
+            g_MenuStateSlot2          = 0;
             D_8014857D                = D_8014857C;
             g_MenuPhaseSubStep++;
         } else if (Char_CanUseAbility(panel->v.abilities.type, panel->v.abilities.member, ability_id) != 0) {
-            D_8014865B = 0;
-            D_8014857D = D_8014857C;
+            g_MenuYesNoCursor = 0;
+            D_8014857D        = D_8014857C;
             g_MenuPhaseSubStep += 2;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
@@ -341,7 +341,7 @@ MATCH void func_801D7E4C(void) {
     *flag = 0;
     if (state == 0) {
         x                                                           = g_UIPanelTasks[MENU_START_PANEL_ITEMS].pos.vx;
-        y                                                           = D_80148658 * 0x36;
+        y                                                           = g_MenuStateSlot2 * 0x36;
         *latch                                                      = 1;
         g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME].v.frame.color = 1;
         g_UIPanelTasks[19].pos.vx                                   = x;
@@ -351,7 +351,7 @@ MATCH void func_801D7E4C(void) {
     }
     buttons = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
     count   = Party_CountOrder(PARTY_ORDER_FIELD);
-    cursor  = &D_80148658;
+    cursor  = &g_MenuStateSlot2;
     old     = *cursor;
     if (buttons & PADLup) {
         *cursor -= 1;
@@ -364,7 +364,7 @@ MATCH void func_801D7E4C(void) {
             *cursor = 0;
         }
     }
-    sel = &D_80148658;
+    sel = &g_MenuStateSlot2;
     if ((s8)old != *sel) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
@@ -418,7 +418,7 @@ MATCH void func_801D8188(void) {
     bar   = *(u16*)(slot - (10 * sizeof(MenuPanelTask) - DECOMP_OFFSETOF(MenuPanelTask, pos.vx)));
     *slot = 1;
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x31;
-    toggle                                                    = &D_8014865B;
+    toggle                                                    = &g_MenuYesNoCursor;
     sel                                                       = 1 - *toggle;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx            = bar + (sel << 5) + 0xDE;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy            = g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].pos.vy + 5;
@@ -667,7 +667,7 @@ MATCH void func_801D8BA0(void) {
     u8* cell;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    cell       = &D_80148654;
+    cell       = &g_MenuSelectValue;
     cell_value = *cell - 1;
     *cell      = cell_value;
     if (!(cell_value & BYTE_MASK)) {
@@ -684,7 +684,7 @@ MATCH void func_801D8BA0(void) {
         g_UIPanelTasks[8].state  = 2;
         g_UIPanelTasks[9].state  = 2;
         g_UIPanelTasks[10].state = 2;
-        D_80148654               = 0;
+        g_MenuSelectValue        = 0;
         g_MenuStep.step          = MENU_START_STEP_MAIN;
         g_MenuStep.sub_step      = 0;
         D_80148665               = g_PartyCursor;
@@ -701,7 +701,7 @@ MATCH void Menu_SkillsListOpen(void) {
     u8* counter;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    counter = &D_80148654;
+    counter = &g_MenuSelectValue;
     *counter -= 1;
     if (*counter == 0) {
         Menu_SkillsListOpenPanel();
@@ -716,7 +716,7 @@ MATCH void Menu_SkillsListOpen(void) {
 /* func_801D8D64 */
 MATCH void Menu_SkillsListSlideIn(void) {
     /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
-    u8* timer = &D_80148654;
+    u8* timer = &g_MenuSelectValue;
     u8  count;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
@@ -808,7 +808,7 @@ MATCH void Menu_SkillsListChoose(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_UIPanelTasks[17].state                       = 1;
         g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 0;
-        D_80148654                                     = 7;
+        g_MenuSelectValue                              = 7;
         g_MenuPhaseState += 1;
     }
 }
@@ -818,7 +818,7 @@ MATCH void Menu_SkillsListSlideOut(void) {
     u8* timer;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    timer = &D_80148654;
+    timer = &g_MenuSelectValue;
     if (TIMER_EXPIRED(*timer)) {
         g_BattleChoicePhase = 2;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
@@ -830,7 +830,7 @@ MATCH void Menu_SkillsListSlideOut(void) {
 /* func_801D90A8 */
 MATCH void Menu_SkillsListClose(void) {
     /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
-    u8* timer = &D_80148654;
+    u8* timer = &g_MenuSelectValue;
     u8  count;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);

@@ -23,7 +23,8 @@ MATCH u32 Area_GetWidth(s32 map_column, s32 map_row) {
 
 /* Callee entry writes one word through out and returns the incoming pointer (caller ignores the result). */
 
-MATCH bool func_801C7064(s32 x, s32 y, s32 reach, s32 height) {
+/* func_801C7064 */
+MATCH bool Area_IsFootprintOnScreen(s32 x, s32 y, s32 reach, s32 height) {
     u16 halves[2];
     s32 step;
     s32 prev;

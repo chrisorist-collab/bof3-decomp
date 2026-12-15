@@ -45,7 +45,8 @@ MATCH void Char_RebuildPartyStats(void) {
     }
 }
 
-MATCH void func_801C1840(void) {
+/* func_801C1840 */
+MATCH void Char_ClearBattleAbilityCursors(void) {
     u8* entry;
     u8* cell;
     s32 outer;

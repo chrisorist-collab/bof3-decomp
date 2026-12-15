@@ -27,7 +27,8 @@ MATCH void SYS_InitScratchpad(u8* panel) {
 }
 
 /* Projects the panel's textured-quad table through the GTE into the primitive list, fills one sort-list row per quad and returns the quad count. */
-MATCH s8 func_8015AD00(PanelSortItem* sort_list) {
+/* func_8015AD00 */
+MATCH s8 SYS_ProjectPanelQuads(PanelSortItem* sort_list) {
     CVECTOR        color;
     VECTOR         unused_vector; /* Unused vector slot at sp+0x18. */
     VECTOR         normal;
@@ -56,7 +57,7 @@ MATCH s8 func_8015AD00(PanelSortItem* sort_list) {
         ScaleMatrix(&m, &normal);
     }
     light = m;
-    func_8015B2AC(D_801481B8.m[0], &SELF(Actor)->angle.x);
+    SYS_TransformLightVector(D_801481B8.m[0], &SELF(Actor)->angle.x);
     Camera_ApplyMatrix(&light);
     SetLightMatrix(&D_801481B8);
 
@@ -147,7 +148,8 @@ MATCH s8 func_8015AD00(PanelSortItem* sort_list) {
 }
 
 /* Transforms a point by the camera and object matrices. */
-MATCH void func_8015B2AC(s16* out, s32* in) {
+/* func_8015B2AC */
+MATCH void SYS_TransformLightVector(s16* out, s32* in) {
     MATRIX  matrix;
     VECTOR  vec;
     SVECTOR rot;

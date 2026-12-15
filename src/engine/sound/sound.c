@@ -103,7 +103,8 @@ MATCH void SND_VoiceUpdateStatus(void) {
 }
 
 /* Adds amount to the indexed D_80148FE0 byte, resetting it at 0x7F. */
-MATCH void func_8015D0B8(s32 slot, s32 amount) {
+/* func_8015D0B8 */
+MATCH void SND_StepSlotCounter(s32 slot, s32 amount) {
     u32 index;
     s8  value;
 

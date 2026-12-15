@@ -24,7 +24,8 @@ MATCH s32 Game_ScenarioCall(u16 handler_arg0, u16 handler_arg1) {
     return result;
 }
 
-MATCH s8 func_801A7AD8(u8* entry, u8 count, u16 x, u16 y) {
+/* func_801A7AD8 */
+MATCH s8 Game_FindAreaTrigger(u8* entry, u8 count, u16 x, u16 y) {
     s32 i;
     s32 j;
     s32 type;

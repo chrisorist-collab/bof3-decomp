@@ -535,7 +535,7 @@ MATCH static void Scene_AddTaggedPrim(s32 x, s32 y, s32 depth, s32 size, u32 tag
 
 /* func_801F8124 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, g_ScenarioMode);
 }
 
 /* func_801F8160 */
@@ -651,7 +651,7 @@ MATCH static void Scene_MomoTowerHandOver(void) {
             }
         }
     }
-    D_80146872 = 2;
+    g_ScenarioMode = 2;
 }
 
 /* func_801F863C */
@@ -949,7 +949,7 @@ MATCH void Scene_RunTowerVisit(void) {
             if (g_GameRequest == GAME_REQUEST_MESSAGE) {
                 break;
             }
-            D_8014865C               = -2;
+            g_MenuFontParam          = -2;
             D_80148698               = 1;
             g_GameMode               = GAME_MODE_SHOP;
             g_MenuStep.step          = 0;

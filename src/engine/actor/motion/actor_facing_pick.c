@@ -146,7 +146,8 @@ MATCH s32 Actor_PickFacingByLeaderDistance(Actor* entity, u8 route_step) {
     return best;
 }
 
-MATCH void func_801A3080(Actor* actor, u8 facing) {
+/* func_801A3080 */
+MATCH void Actor_StartSlopeTurnRamp(Actor* actor, u8 facing) {
     Actor* work;
     s32    angle_x;
     s32    angle_y;

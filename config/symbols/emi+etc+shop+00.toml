@@ -1,6 +1,6 @@
 ["emi/etc/shop/00"]
 g_SaveBuffer = { addr = 0x800C1A00, alias = true, source = "The resident save image, a SaveData at PSX_ARENA_SAVE_IMAGE that code reaches through SAVE_IMAGE." }
-g_InoculationState = { addr = 0x80148656, type = "u8", size = 0x6, alias = true, source = "The inoculation screens' bytes from D_80148656: the member row, then five bytes on to the yes/no toggle D_8014865B that Menu_InoculationDrawCursor reads at state + 5." }
+g_InoculationState = { addr = 0x80148656, type = "u8", size = 0x6, alias = true, source = "The inoculation screens' bytes from D_80148656: the member row, then five bytes on to the yes/no toggle g_MenuYesNoCursor that Menu_InoculationDrawCursor reads at state + 5." }
 jtbl_801D0C04 = { addr = 0x801D0C04, type = "Callback", size = 0x38, source = "The switch table of Shop_Equip: the jump targets of its jr dispatch." }
 jtbl_801D0C3C = { addr = 0x801D0C3C, type = "Callback", size = 0x2C, source = "Menu_SaveReportResult checks 11 entries at 0x801D545C before the indexed jump." }
 jtbl_801D0C7C = { addr = 0x801D0C7C, type = "Callback", size = 0x18, source = "Menu_SaveWaitMessage checks 6 entries at 0x801D5E98 before the indexed jump." }
@@ -140,7 +140,7 @@ Menu_DrawPanelIcon = { addr = 0x801DA120, type = "func", source = "Draws one men
 Menu_DrawExperienceLine = { addr = 0x801DA1D8, type = "func", source = "Draws the red experience line of a character from x, y: its length is the experience gained since level, scaled by 57 over the span to the next level, and is zero when both levels need the same experience." }
 Menu_DrawZennyWindow = { addr = 0x801DA2F4, type = "func", source = "Draws the zenny window at panel_x, panel_y: the caption_value printed through g_MenuZennyFormat, the zenny icon and the caption glyph runs." }
 Menu_DrawPlayTimeWindow = { addr = 0x801DA47C, type = "func", source = "Draws the play time window at panel_x, panel_y: hours and minutes of g_PlayClock and a colon that shows while g_PlayClock.thirtieths is below 15, then the clock caption and glyph runs." }
-Menu_ChooseYesNo = { addr = 0x801DA678, type = "func", source = "Runs the yes/no prompt of the menu: the cursor sits at a position set by flag D_8014865B, left or right flips the flag, Cancel clears it and returns true, Confirm keeps it and returns true." }
+Menu_ChooseYesNo = { addr = 0x801DA678, type = "func", source = "Runs the yes/no prompt of the menu: the cursor sits at a position set by flag g_MenuYesNoCursor, left or right flips the flag, Cancel clears it and returns true, Confirm keeps it and returns true." }
 Menu_DrawCommandRow = { addr = 0x801DA77C, type = "func", source = "Draws the command buttons of g_MenuCommandRows[row] (up to four, count in byte 0): label and frame per button, the selected one with the selected frame. A button is dimmed (colour 7) when it is not the selected one, when label 0x12 shows without g_GameRequestFlags bit 0, or when label 8 shows without the fountain pen and without ink." }
 Item_GetPrice = { addr = 0x801DA9C4, type = "func", source = "Returns the u16 price of item_id from the table of its category: item, weapon, armor or accessory." }
 Char_GetExpForLevel = { addr = 0x801DAA78, type = "func", source = "Returns the experience a character needs to reach a level: the sum of the first level u16 entries of the character row of g_LevelGrowth, or -1 from level 100." }

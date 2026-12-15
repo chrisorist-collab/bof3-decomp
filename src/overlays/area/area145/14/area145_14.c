@@ -647,13 +647,13 @@ MATCH static u8 func_801F4DA4(u32 frame) {
     t       = elapsed;
     off     = ((s32)g_PartyActors[0].angle.z >> 7) & 0xC;
     limit   = D_801F5CDD[off];
-    dx      = D_80181B00[D_801F5CDC[off]][0] << 16;
+    dx      = g_FacingCellSteps[D_801F5CDC[off]][0] << 16;
     mx      = elapsed;
     if (limit < t) {
         mx = limit;
     }
     x  = g_PartyActors[0].pos.x.fixed + dx * (u16)mx;
-    dy = TO_COORD(D_80181B00[D_801F5CDC[off]][1]);
+    dy = TO_COORD(g_FacingCellSteps[D_801F5CDC[off]][1]);
     my = elapsed;
     if (limit < t) {
         my = limit;
@@ -696,12 +696,12 @@ MATCH static u8 func_801F4EDC(s32 t, u32 stage) {
     actor    = &g_PartyActors[(u8)stage]; /* Unused: retail forms the actor index here. */
     elapsed  = t;
     duration = step->duration;
-    dx       = D_80181B00[step->heading][0] << 16;
+    dx       = g_FacingCellSteps[step->heading][0] << 16;
     if (duration < elapsed) {
         moved_x = duration;
     }
     x       = g_PartyActors[(u8)stage].pos.x.fixed + dx * (u16)moved_x;
-    dy      = D_80181B00[step->heading][1] << 16;
+    dy      = g_FacingCellSteps[step->heading][1] << 16;
     moved_y = t;
     if (duration < elapsed) {
         moved_y = duration;
@@ -746,12 +746,12 @@ MATCH static u8 func_801F504C(s32 t, u32 stage) {
     actor    = &g_PartyActors[(u8)stage]; /* Unused: retail forms the actor index here. */
     elapsed  = t;
     duration = step->duration;
-    dx       = D_80181B00[step->heading][0] << 16;
+    dx       = g_FacingCellSteps[step->heading][0] << 16;
     if (duration < elapsed) {
         moved_x = duration;
     }
     x       = g_PartyActors[(u8)stage].pos.x.fixed + dx * (u16)moved_x;
-    dy      = D_80181B00[step->heading][1] << 16;
+    dy      = g_FacingCellSteps[step->heading][1] << 16;
     moved_y = t;
     if (duration < elapsed) {
         moved_y = duration;

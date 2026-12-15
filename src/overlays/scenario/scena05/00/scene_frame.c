@@ -167,7 +167,7 @@ MATCH static void Scene_DrawAuraRing(s32 x, s32 y, s32 z, u16 angle) {
 
 /* func_801F7AB4 */
 MATCH void Scene_InitContestChapter(void) {
-    D_80146872 = 1;
+    g_ScenarioMode = 1;
 }
 
 /* Shared code, placed here for link order. */

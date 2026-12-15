@@ -775,12 +775,14 @@ static u8 s_gap_801EBF0C[0x14] = {0};
 PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT] = {0};
 
 /* 0x801EC2E0 */
-BattleEffect* volatile D_801EC2E0 = NULL;
-u8        D_801EC2E4              = 0;
+/* D_801EC2E0 */
+BattleEffect* volatile g_BattleActiveEffect = NULL;
+u8        D_801EC2E4                        = 0;
 /* D_801EC2E8 */
-Stats     g_BattleCalcStats[2]    = {0};
-u8        D_801EC328              = 0;
-static u8 s_gap_801EC32C[4]       = {0};
+Stats     g_BattleCalcStats[2]              = {0};
+/* D_801EC328 */
+u8        g_BattleMessageWriteIndex         = 0;
+static u8 s_gap_801EC32C[4]                 = {0};
 
 /* 0x801EC330 */
 /* D_801EC330 */

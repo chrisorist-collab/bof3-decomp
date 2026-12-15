@@ -5,7 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern BattleEffect* D_801EC2E0;
+/* D_801EC2E0 */
+extern BattleEffect* g_BattleActiveEffect;
 
 /* D_801EEC20 */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */

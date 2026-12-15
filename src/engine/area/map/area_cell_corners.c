@@ -1,15 +1,17 @@
 /* The cell corner test. */
 #include "engine/game/00/game_00.h"
 
-static u8 func_801C476C(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells);
-static u8 func_801C48FC(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells);
+static u8 Area_CellCornersLackCode(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells);
+static u8 Area_CellNeighborhoodClear(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells);
 
 /* func_801C472C */
 MATCH u8 Area_CellTestCorners(s32 pos_x, s32 pos_y, s32 flag, s32 wanted_code, u8 mask_cells) {
-    GAME_TEST_MAP_CELLS(func_801C48FC, func_801C476C, pos_x, pos_y, flag, wanted_code, mask_cells);
+    GAME_TEST_MAP_CELLS(Area_CellNeighborhoodClear, Area_CellCornersLackCode, pos_x, pos_y, flag, wanted_code,
+                        mask_cells);
 }
 
-MATCH static u8 func_801C476C(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells) {
+/* func_801C476C */
+MATCH static u8 Area_CellCornersLackCode(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells) {
     u8  cells[4];
     s16 x;
     s16 y;
@@ -47,7 +49,8 @@ found:
     return 1;
 }
 
-MATCH static u8 func_801C48FC(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells) {
+/* func_801C48FC */
+MATCH static u8 Area_CellNeighborhoodClear(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells) {
     u8  cells[4];
     s32 i;
 
@@ -119,7 +122,8 @@ fail:
     return 0;
 }
 
-MATCH void func_801C4C48(void) {
+/* func_801C4C48 */
+MATCH void Area_CheckWalkStepHeight(void) {
     Actor* work;
     u8     step;
     s32    x;

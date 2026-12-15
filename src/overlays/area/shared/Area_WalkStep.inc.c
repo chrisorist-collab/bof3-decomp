@@ -27,7 +27,7 @@
     }                                                                                                                 \
     Area_ActorStopMoving();                                                                                           \
     if (Area_TestStepHooks(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) == 0) {                                \
-        func_801C329C();                                                                                              \
+        Party_TickPoison();                                                                                           \
         if (!(g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING)) {              \
             value = g_Game.input &                                                                                    \
                     (g_InputMasks[WORLD_INPUT_RUN] | (g_InputMasks[WORLD_INPUT_ENTER] | INPUT_DIRECTIONAL));          \

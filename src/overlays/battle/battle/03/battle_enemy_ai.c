@@ -802,7 +802,7 @@ MATCH void Battle_EnemyDamageStart(void) {
             Battle_PlayActionSound();
             Battle_StartHitEffect();
         }
-        if (g_Battle.action_type == BATTLE_ACTION_ABILITY && (D_801CA71C[g_Battle.action_id].mask & 0x800)) {
+        if (g_Battle.action_type == BATTLE_ACTION_ABILITY && (g_AbilityTraits[g_Battle.action_id].mask & 0x800)) {
             Battle_PlayActionSound();
             Battle_StartHitEffect();
         }
@@ -1092,7 +1092,7 @@ MATCH void Battle_EnemyStartCast(void) {
         next_step:
             SELF(PartyMember)->arg.vars = 0U;
         }
-        if (!(D_801CA71C[g_Battle.action_id].mask & 0x800)) {
+        if (!(g_AbilityTraits[g_Battle.action_id].mask & 0x800)) {
             SELF(PartyMember)->arg.vars = ENCOUNTER_ENEMIES[g_BattleCurrentEnemy->type].script_args[3];
             Battle_RequestEnemyScript(6U);
             work              = SELF(PartyMember);
@@ -1155,14 +1155,14 @@ MATCH void Battle_EnemyPayCommandAP(void) {
     }
     g_Battle.flags |= BATTLE_STATE_AP_PAID;
     g_BattleCurrentEnemy->turn.command.type = BATTLE_COMMAND_EXAMINE;
-    if ((D_801CA71C[g_Battle.action_id].mask & 0x800u) == 0u) {
+    if ((g_AbilityTraits[g_Battle.action_id].mask & 0x800u) == 0u) {
         Battle_IsEnemyBlockedOnce();
     }
     SELF(PartyMember)->header.step += 1;
 }
 
 MATCH void func_801E4ECC(void) {
-    if ((D_801CA71C[g_Battle.action_id].mask & 0x800u) == 0u) {
+    if ((g_AbilityTraits[g_Battle.action_id].mask & 0x800u) == 0u) {
         Battle_IsEnemyBlockedOnce();
     }
     SELF(PartyMember)->arg.count += 1u;

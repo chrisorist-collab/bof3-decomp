@@ -139,7 +139,6 @@ include/game/game.h:D_801C8384
 include/game/game.h:D_801CA624
 include/game/game.h:D_801CA71E
 include/game/game.h:D_801CD0F4
-include/game/game.h:D_801CD1D8
 include/game/game.h:D_801CD226
 include/game/game.h:D_801CD384
 include/game/game.h:D_801CD47C
@@ -205,6 +204,7 @@ include/game/game.h:g_PartyLeaderModeHandlers
 include/game/game.h:g_PartyLeaderStepHandlers
 include/game/game.h:g_PartyScriptWalkStepHandlers
 include/game/game.h:g_PartyWalkTransitStepHandlers
+include/game/game.h:g_PersonalActionHandlers
 include/game/game.h:g_PersonalActions
 include/game/game.h:g_SceneEvents
 include/game/game.h:g_SceneObjects
@@ -284,12 +284,12 @@ include/game/script.h:bytes
 include/game/script.h:g_ScriptVars
 include/game/state.h:D_80145E91
 include/game/state.h:D_80145E92
-include/game/state.h:D_80145E93
 include/game/state.h:D_80145E94
 include/game/state.h:D_80145EED
 include/game/state.h:D_80145F1A
 include/game/state.h:D_80145FB4
 include/game/state.h:g_BattlePartyBattlers
+include/game/state.h:g_PartyLeaderSubStep
 include/game/state.h:members
 include/game/state.h:pad_02
 include/game/state.h:pad_02
@@ -425,6 +425,9 @@ include/slus/data.h:g_AreaClimbRiseSteps
 include/slus/data.h:g_AreaMusicChoices
 include/slus/data.h:g_CharSlot
 include/slus/data.h:g_ConfigSelect
+include/slus/data.h:g_FacingCellSteps
+include/slus/data.h:g_FacingCellSteps
+include/slus/data.h:g_FacingCellStepsY
 include/slus/data.h:g_InoculationState
 include/slus/data.h:g_RouteSpeedScale
 include/slus/data.h:g_SceneEventFlags
@@ -567,7 +570,6 @@ src/engine/game/00/area_run_setup_branch_data.c:g_ItemCapacityFormat
 src/engine/game/00/data.c:D_801C8384
 src/engine/game/00/data.c:D_801CA624
 src/engine/game/00/data.c:D_801CD0F4
-src/engine/game/00/data.c:D_801CD1D8
 src/engine/game/00/data.c:D_801CD384
 src/engine/game/00/data.c:D_801CD47C
 src/engine/game/00/data.c:D_801CD49C
@@ -640,6 +642,7 @@ src/engine/game/00/data.c:g_PartyLeaderModeHandlers
 src/engine/game/00/data.c:g_PartyLeaderStepHandlers
 src/engine/game/00/data.c:g_PartyScriptWalkStepHandlers
 src/engine/game/00/data.c:g_PartyWalkTransitStepHandlers
+src/engine/game/00/data.c:g_PersonalActionHandlers
 src/engine/game/00/data.c:g_PersonalActions
 src/engine/game/00/data.c:g_ScenarioHandlers
 src/engine/game/00/data.c:g_SceneEvents
@@ -719,9 +722,6 @@ src/engine/game/00/game_00.h:D_80145004
 src/engine/game/00/game_00.h:D_80146893
 src/engine/game/00/game_00.h:D_801468BE
 src/engine/game/00/game_00.h:D_801468C2
-src/engine/game/00/game_00.h:D_80181B00
-src/engine/game/00/game_00.h:D_80181B00
-src/engine/game/00/game_00.h:D_80181B01
 src/engine/game/00/game_00.h:D_80181B1C
 src/engine/game/00/game_00.h:D_80181B28
 src/engine/game/00/game_00.h:D_80181CA8
@@ -827,8 +827,6 @@ src/engine/slus/actor_owner_run_data_2.c:g_SpriteSizes
 src/engine/slus/actor_owner_run_data_2.c:g_TextRowOffsets
 src/engine/slus/actor_owner_run_data_2.c:g_TextRowShades
 src/engine/slus/actor_owner_run_data_2.c:s_DefaultInputMasks
-src/engine/slus/actor_owner_run_data_3.c:D_80181B00
-src/engine/slus/actor_owner_run_data_3.c:D_80181B00
 src/engine/slus/actor_owner_run_data_3.c:D_80181B1C
 src/engine/slus/actor_owner_run_data_3.c:D_80181B28
 src/engine/slus/actor_owner_run_data_3.c:D_80181B34
@@ -841,6 +839,8 @@ src/engine/slus/actor_owner_run_data_3.c:g_AreaClimbHeightOffsets
 src/engine/slus/actor_owner_run_data_3.c:g_AreaClimbRiseSteps
 src/engine/slus/actor_owner_run_data_3.c:g_AreaMusicChoices
 src/engine/slus/actor_owner_run_data_3.c:g_CharSlot
+src/engine/slus/actor_owner_run_data_3.c:g_FacingCellSteps
+src/engine/slus/actor_owner_run_data_3.c:g_FacingCellSteps
 src/engine/slus/actor_owner_run_data_3.c:g_FacingOffsets
 src/engine/slus/actor_owner_run_data_3.c:g_FacingStepOffsets
 src/engine/slus/actor_owner_run_data_3.c:g_RouteSpeedScale
@@ -3112,8 +3112,6 @@ src/overlays/area/area040/13/area040_13.c:g_AreaSetupLists
 src/overlays/area/area040/13/area040_13.c:g_AreaSetupStream
 src/overlays/area/area040/13/area040_13.c:g_AreaSteps
 src/overlays/area/area040/13/area040_13.c:g_AreaUnk2C
-src/overlays/area/area040/13/area040_13.h:D_80181B00
-src/overlays/area/area040/13/area040_13.h:D_80181B00
 src/overlays/area/area040/13/area040_13.h:D_801F4960
 src/overlays/area/area040/13/area040_13.h:D_801F4960
 src/overlays/area/area040/13/area040_13.h:D_801F4970
@@ -5755,8 +5753,6 @@ src/overlays/area/area110/13/area110_13.c:g_AreaSetupStream
 src/overlays/area/area110/13/area110_13.c:g_AreaSpawnPositions
 src/overlays/area/area110/13/area110_13.c:g_AreaSpawnWeights
 src/overlays/area/area111/13/area111_13.c:g_AreaModeHandlers
-src/overlays/area/area111/13/area111_13.h:D_80181B00
-src/overlays/area/area111/13/area111_13.h:D_80181B00
 src/overlays/area/area111/13/area111_13.h:D_801F5BC8
 src/overlays/area/area111/13/area111_13.h:D_801F5BC8
 src/overlays/area/area111/13/area111_13.h:D_801F5BFC
@@ -6718,8 +6714,6 @@ src/overlays/area/area140/13/area140_13.c:g_AreaSetupLists
 src/overlays/area/area140/13/area140_13.c:g_AreaSetupStream
 src/overlays/area/area140/13/area140_13.c:g_AreaSteps
 src/overlays/area/area140/13/area140_13.c:g_AreaUnk2C
-src/overlays/area/area140/13/area140_13.h:D_80181B00
-src/overlays/area/area140/13/area140_13.h:D_80181B00
 src/overlays/area/area140/13/area140_13.h:D_801F47C4
 src/overlays/area/area140/13/area140_13.h:D_801F47F4
 src/overlays/area/area140/13/area140_13.h:D_801F4800
@@ -6838,8 +6832,6 @@ src/overlays/area/area145/14/area145_14.c:scale
 src/overlays/area/area145/14/area145_14.c:screen
 src/overlays/area/area145/14/area145_14.c:size
 src/overlays/area/area145/14/area145_14.h:D_80144EF0
-src/overlays/area/area145/14/area145_14.h:D_80181B00
-src/overlays/area/area145/14/area145_14.h:D_80181B00
 src/overlays/area/area145/14/area145_14.h:D_801F543C
 src/overlays/area/area145/14/area145_14.h:D_801F544C
 src/overlays/area/area145/14/area145_14.h:D_801F5454
@@ -8494,7 +8486,6 @@ src/overlays/battle/batl_ovr/00/battle_game_over.c:g_BattleGameOverPartyPosition
 src/overlays/battle/batl_ovr/00/battle_game_over.c:g_BattleGameOverPartyPositions
 src/overlays/battle/batl_ovr/00/battle_game_over.c:g_BattleGameOverStepHandlers
 src/overlays/battle/battle.h:D_801463B8
-src/overlays/battle/battle.h:D_801CA71C
 src/overlays/battle/battle.h:D_801ED9B0
 src/overlays/battle/battle.h:g_BattleAIActionSlots
 src/overlays/battle/battle.h:g_BattleActionSelection

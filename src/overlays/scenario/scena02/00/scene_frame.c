@@ -12,7 +12,7 @@ MATCH void Scene_RunFrame(void) {
 MATCH void Scene_InitManorChapter(void) {
     *g_Scenario2Flags = 0;
     g_ScriptVarsWord  = 0;
-    D_80146872        = 1;
+    g_ScenarioMode    = 1;
 }
 
 /* Shared code, placed here for link order. */

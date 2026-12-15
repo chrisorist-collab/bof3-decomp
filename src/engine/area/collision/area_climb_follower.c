@@ -51,7 +51,8 @@ MATCH void Area_ClimbFollowerLadder(void) {
     }
 }
 
-MATCH bool func_801BD938(void) {
+/* func_801BD938 */
+MATCH bool Area_TryFollowerIdleAction(void) {
     u8 index;
     u8 slot;
 

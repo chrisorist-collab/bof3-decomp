@@ -50,7 +50,8 @@ MATCH void WorldMap_StepScript(void) {
     g_WorldMapRegions[WorldMap_FindRegion() & BYTE_MASK].script();
 }
 
-MATCH void func_8019A330(void) {
+/* func_8019A330 */
+MATCH void WorldMap_DispatchTidalCaves(void) {
     AREA_DISPATCH_TIDAL_CAVES(func_801F53D4, func_801F5918);
 }
 

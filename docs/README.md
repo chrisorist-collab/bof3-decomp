@@ -7,6 +7,7 @@ Each page owns one part of the project. Modders start with [reproduce](reproduce
 | Page                            | Job                                                                             |
 | ------------------------------- | ------------------------------------------------------------------------------- |
 | [build](build.md)               | Requirements, every `make` target, and the two build modes                      |
+| [branches](branches.md)         | `main` vs `enhanced` responsibilities and forward-merge (dogfood) workflow      |
 | [toolchain](toolchain.md)       | Set up, build, compile, inspect bytes and find twins                            |
 | [matching](matching.md)         | Match, diagnose and polish a function: gates, markers and labels                |
 | [conventions](conventions.md)   | Write the code: types, values, helpers and comments                             |

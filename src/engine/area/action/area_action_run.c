@@ -17,7 +17,8 @@ MATCH void AreaAction_Run(s32 step_index) {
     handler(step_index, index);
 }
 
-MATCH s32 func_801ACE9C(s32 index) {
+/* func_801ACE9C */
+MATCH s32 Area_GetSceneActorDefId(s32 index) {
     return g_SceneActorDefs[(u16)index].id;
 }
 

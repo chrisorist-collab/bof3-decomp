@@ -5,7 +5,7 @@
 MATCH void Game_RunSceneFrame(void) {
     Party_RunFrame();
     Camera_Update();
-    func_80167910();
+    Area_DrawIndicator();
     Area_UpdateParty();
     Area_QueuePartyDraw();
     Area_AssignDrawLayers();

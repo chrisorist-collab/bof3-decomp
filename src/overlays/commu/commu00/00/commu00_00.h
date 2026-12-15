@@ -210,8 +210,10 @@ extern volatile u8  g_FairyRoomTypeCounts[FAIRY_VILLAGE_VARIANT_COUNTER_COUNT];
 extern u16          D_801F2930[FAIRY_VILLAGE_LABEL_ROW_COUNT][FAIRY_VILLAGE_LABEL_FIELD_COUNT];
 extern u8           D_801F2944;
 extern u8           D_801F2945;
-extern u8           D_801F294D;
-extern u8           D_801F294E;
+/* D_801F294D */
+extern u8           g_CommuSubStep;
+/* D_801F294E */
+extern u8           g_CommuSubSubStep;
 extern u8           D_801F294F;
 extern FairyVillage D_801F24FC_Data;
 

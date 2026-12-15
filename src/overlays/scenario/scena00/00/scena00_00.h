@@ -148,7 +148,8 @@ extern u8                g_SceneCagePadPairs[16][2];
 /* D_801FCA90 */
 extern SceneSampleEffect g_SceneEffect;
 
-void func_80164020(s32 stream_id, s32 mode);
+/* func_80164020 */
+void SND_XAStreamNoop(s32 stream_id, s32 mode);
 /* func_801F8D70 */
 void Scene_UpdateTetherCable(void);
 /* func_801FA7D8 */

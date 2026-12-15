@@ -141,7 +141,7 @@ MATCH static void Scene_SparkSpawn(void) {
 
 /* func_801F790C */
 MATCH void Scene_ModeStart(void) {
-    D_80146872 = 1;
+    g_ScenarioMode = 1;
 }
 
 /* starts the scene events of the area and cell the party enters */

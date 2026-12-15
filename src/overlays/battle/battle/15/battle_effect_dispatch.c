@@ -310,16 +310,16 @@ MATCH static void func_800ADA4C(void) {
     work->script_record               = 0xFF;
     slotp                             = SELF(PartyMember);
     work->pos.z.fixed                 = 0;
-    pair                              = &g_UIPanelTasks[18].u.addr.unk_12;
+    pair                              = &g_UIPanelTasks[18].u.addr.cells[1];
     base                              = (u8*)g_BattleTargetRows;
     row                               = base + ((*pair + slotp->arg.count) * 4);
     slot                              = row[slotp->timer];
     if (slot != GAME_NONE) {
         Script_Select(slot);
     }
-    g_UIPanelTasks[18].u.addr.unk_1E = *pair;
-    work                             = SELF(PartyMember);
-    work->header.mode                = work->header.mode + 1;
+    g_UIPanelTasks[18].u.addr.cells[7] = *pair;
+    work                               = SELF(PartyMember);
+    work->header.mode                  = work->header.mode + 1;
 }
 
 MATCH static void func_800ADB74(void) {
@@ -333,7 +333,7 @@ MATCH static void func_800ADB74(void) {
         SELF(PartyMember)->header.step = 0;
         return;
     }
-    if ((s16)g_UIPanelTasks[18].u.addr.unk_1E != g_UIPanelTasks[18].u.battle.row_base) {
+    if ((s16)g_UIPanelTasks[18].u.addr.cells[7] != g_UIPanelTasks[18].u.battle.row_base) {
         SELF(PartyMember)->header.mode = 0;
         return;
     }

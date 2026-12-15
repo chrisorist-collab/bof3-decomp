@@ -101,9 +101,9 @@ MATCH static void Battle_GeneChoicePick(void) {
     s32  trigger;
     u16  held;
 
-    g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = UI_MessageGetText(*state + 0x42);
-    trigger                                         = INPUT_REPEATED(*pad_state, (PADLright | PADLdown | PADLleft));
-    held                                            = *pad_state;
+    g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].text = UI_MessageGetText(*state + 0x42);
+    trigger = INPUT_REPEATED(*pad_state, (PADLright | PADLdown | PADLleft));
+    held    = *pad_state;
     if (held & g_InputMasks[BATTLE_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_Battle.ui_mode += 2;
@@ -218,15 +218,15 @@ MATCH static void Battle_GeneLeftListOpen(void) {
     if ((*flag & 0x1) == 0) {
         *flag = 0;
         UI_PanelOpenTask(0x12, 5);
-        g_UIPanelTasks[18].mode                         = 2;
-        g_UIPanelTasks[18].pos.vx                       = -0xA5;
-        g_BattlePanelMode                               = 0;
-        g_UIPanelTasks[18].pos.vy                       = 0x3F;
-        g_BattleTargetCursorCol                         = 0;
-        D_801485CA                                      = 0;
-        g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = UI_MessageGetText(0x59);
-        count                                           = g_BattleUIState + 1;
-        state                                           = &g_Battle.selection;
+        g_UIPanelTasks[18].mode                                        = 2;
+        g_UIPanelTasks[18].pos.vx                                      = -0xA5;
+        g_BattlePanelMode                                              = 0;
+        g_UIPanelTasks[18].pos.vy                                      = 0x3F;
+        g_BattleTargetCursorCol                                        = 0;
+        D_801485CA                                                     = 0;
+        g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].text = UI_MessageGetText(0x59);
+        count                                                          = g_BattleUIState + 1;
+        state                                                          = &g_Battle.selection;
         *state |= 0x80;
         g_BattleUIState = count;
     }
@@ -541,7 +541,7 @@ MATCH static void Battle_GeneGridPick(void) {
             text_id = BLANK_TEXT;
         }
     }
-    g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = UI_MessageGetText(text_id);
+    g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].text = UI_MessageGetText(text_id);
 
     buttons = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
     if ((buttons & PADLup) && (s8)g_Battle.cursor.gene.row >= 0) {
@@ -597,16 +597,16 @@ MATCH static void Battle_GeneGridQuit(void) {
 MATCH static void Battle_GeneGridEnd(void) {
     if (EMI_IsReady() != 0) {
         GFX_PaletteCopy(27);
-        g_GfxPalettePending                                    = 1;
-        g_Battle.selection_latch                               = 0;
-        g_BattleActorTurn->command.type                        = BATTLE_COMMAND_ABILITY;
-        g_BattleMessageSlot->header.mode                       = 2;
-        g_Battle.command_count                                 = g_Battle.command_count + 1;
-        g_BattleMessages[((D_801EC328 - 1) & 0xF)].record_type = 1;
-        g_Battle.phase.step                                    = 1;
-        g_Battle.phase.sub_step                                = 0;
-        g_Battle.ui_step                                       = 0;
-        g_Battle.ui_mode                                       = 0;
+        g_GfxPalettePending                                                   = 1;
+        g_Battle.selection_latch                                              = 0;
+        g_BattleActorTurn->command.type                                       = BATTLE_COMMAND_ABILITY;
+        g_BattleMessageSlot->header.mode                                      = 2;
+        g_Battle.command_count                                                = g_Battle.command_count + 1;
+        g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].record_type = 1;
+        g_Battle.phase.step                                                   = 1;
+        g_Battle.phase.sub_step                                               = 0;
+        g_Battle.ui_step                                                      = 0;
+        g_Battle.ui_mode                                                      = 0;
     }
 }
 
@@ -639,15 +639,15 @@ MATCH static void Battle_GeneRightListOpen(void) {
     if ((*flag & 0x1) == 0) {
         *flag = 0;
         UI_PanelOpenTask(0x13, 5);
-        g_UIPanelTasks[19].mode                         = 3;
-        g_UIPanelTasks[19].pos.vx                       = 0x15B;
-        g_UIPanelTasks[19].state                        = 0;
-        g_UIPanelTasks[19].pos.vy                       = 0x3F;
-        g_UIPanelTasks[19].u.battle.cursor              = 0;
-        g_UIPanelTasks[19].u.battle.row_base            = 0;
-        g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = UI_MessageGetText(0x63);
-        count                                           = g_BattleUIState + 1;
-        state                                           = &g_Battle.selection;
+        g_UIPanelTasks[19].mode                                        = 3;
+        g_UIPanelTasks[19].pos.vx                                      = 0x15B;
+        g_UIPanelTasks[19].state                                       = 0;
+        g_UIPanelTasks[19].pos.vy                                      = 0x3F;
+        g_UIPanelTasks[19].u.battle.cursor                             = 0;
+        g_UIPanelTasks[19].u.battle.row_base                           = 0;
+        g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].text = UI_MessageGetText(0x63);
+        count                                                          = g_BattleUIState + 1;
+        state                                                          = &g_Battle.selection;
         *state |= 0x80;
         g_BattleUIState = count;
     }
@@ -891,11 +891,11 @@ MATCH static void func_800A60DC(void) {
     u16  cursor_total;
     u8   state;
     u8*  resource;
-    resource                                        = UI_MessageGetText(0x61);
-    pad_state                                       = &g_PadStates[0].pressed;
-    g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = resource;
-    input                                           = INPUT_REPEATED(*pad_state, (PADLup | PADLdown | PADL1 | PADR1));
-    pad                                             = *pad_state;
+    resource                                                       = UI_MessageGetText(0x61);
+    pad_state                                                      = &g_PadStates[0].pressed;
+    g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].text = resource;
+    input = INPUT_REPEATED(*pad_state, (PADLup | PADLdown | PADL1 | PADR1));
+    pad   = *pad_state;
 
     if (pad & g_InputMasks[BATTLE_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -970,11 +970,11 @@ MATCH static void Battle_GeneEditConfirmPrompt(void) {
     u8*           page_counter;
     u16*          effect_flag;
 
-    value                                           = UI_MessageGetText(0x62);
-    g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = value;
-    pad_state                                       = &g_PadStates[0].pressed;
-    decoded                                         = INPUT_REPEATED(*pad_state, (PADLright | PADLleft));
-    pad                                             = *pad_state;
+    value                                                          = UI_MessageGetText(0x62);
+    g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].text = value;
+    pad_state                                                      = &g_PadStates[0].pressed;
+    decoded                                                        = INPUT_REPEATED(*pad_state, (PADLright | PADLleft));
+    pad                                                            = *pad_state;
     if ((pad & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         page_counter = &g_Battle.ui_mode;
@@ -1026,10 +1026,10 @@ MATCH static void Battle_GeneEditLeftListPick(void) {
     u16* pad_state;
     u8*  state;
 
-    g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = UI_MessageGetText(0x60);
-    pad_state                                       = &g_PadStates[0].pressed;
-    input                                           = INPUT_REPEATED(*pad_state, (PADLup | PADLdown | PADL1 | PADR1));
-    pad                                             = *pad_state;
+    g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].text = UI_MessageGetText(0x60);
+    pad_state                                                      = &g_PadStates[0].pressed;
+    input = INPUT_REPEATED(*pad_state, (PADLup | PADLdown | PADL1 | PADR1));
+    pad   = *pad_state;
     if (pad & g_InputMasks[BATTLE_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         state = &g_Battle.ui_mode;

@@ -191,12 +191,12 @@ MATCH static void Scene_DrawBeamLine(s32* pos_a, s32* pos_b, u8 shade) {
 
 /* func_801F7F28 */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, g_ScenarioMode);
 }
 
 /* func_801F7F64 */
 MATCH void Scene_ModeStart(void) {
-    D_80146872 = 1;
+    g_ScenarioMode = 1;
 }
 
 /* func_801F7F78 */
@@ -448,7 +448,7 @@ MATCH void Scene_ModeEnterArea(void) {
         g_ScenarioState.sub_step = 0;
         g_ScenarioState.step     = 0;
     }
-    D_80146872 = 2;
+    g_ScenarioMode = 2;
 }
 
 /* func_801F886C */

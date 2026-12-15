@@ -8,7 +8,7 @@ jtbl_801F6DA4 = { addr = 0x801F6DA4, type = "Callback", size = 0x88, source = "S
 jtbl_801F6E2C = { addr = 0x801F6E2C, type = "Callback", size = 0x128, source = "Scene_RunEdenFlashback checks 74 entries at 0x801F9840 before the indexed jump." }
 jtbl_801F6F54 = { addr = 0x801F6F54, type = "Callback", size = 0x84, source = "Scene_RunTeepoFight checks 33 entries at 0x801FA9D8 before the indexed jump." }
 Scene_RunFrame = { addr = 0x801F6FD8, type = "func", source = "Dispatches the active scena14 frame mode handler from g_SceneFrameHandlers." }
-func_801F6FE0 = { addr = 0x801F6FE0, type = "func", alias = true, source = "Scene_RunFrame+0x8, after its D_80146872 load; the start the split used before the function was reunited" }
+func_801F6FE0 = { addr = 0x801F6FE0, type = "func", alias = true, source = "Scene_RunFrame+0x8, after its g_ScenarioMode load; the start the split used before the function was reunited" }
 Scene_ModeStart = { addr = 0x801F7014, type = "func", source = "Advances the scene frame mode from 0 to 1 on area entry." }
 Scene_ModeEnterArea = { addr = 0x801F7028, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_GrayscalePalettes = { addr = 0x801F7960, type = "func", source = "Averages RGB channels in the working area palette into grayscale for Eden flashback scenes." }

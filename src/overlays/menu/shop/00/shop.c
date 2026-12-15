@@ -27,7 +27,7 @@ MATCH void Menu_SelectScreen(void) {
     u32        have;
     u32        need;
 
-    index = D_8014865C;
+    index = g_MenuFontParam;
     if (index < 0) {
         g_MenuStep.step = D_80148698 + 2;
     } else {
@@ -55,8 +55,8 @@ MATCH void Menu_SelectScreen(void) {
 
     g_MenuStep.sub_step = 0;
     g_MenuStep.state    = 0;
-    D_80148654          = 6;
-    D_8014865A          = 0;
+    g_MenuSelectValue   = 6;
+    g_MenuStateSlot4    = 0;
     D_8018E7CC          = (u8*)&g_GameShopStock[D_80148699];
 }
 
@@ -71,7 +71,7 @@ MATCH void Menu_ScreenStep1(void) {
     s8     index;
     u16*   counter;
 
-    index = D_8014865C;
+    index = g_MenuFontParam;
     if (index >= 0) {
         slot = &g_Actors[index];
         SELF_SET(slot);
@@ -108,8 +108,8 @@ MATCH void Shop_OpenSlideIn(void) {
     s32 result;
 
     func_801D3710();
-    D_80148654 = 6;
-    D_801E6058 = 0;
+    g_MenuSelectValue = 6;
+    D_801E6058        = 0;
     g_MenuPhaseState += 1;
     for (index = 0; index < D_8018E7CC[0]; index++) {
         offset = index * 2;
@@ -125,7 +125,7 @@ MATCH void Shop_OpenSlideIn(void) {
 /* func_801D1254 */
 MATCH void Shop_OpenWait(void) {
     /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
-    volatile u8* p   = &D_80148654;
+    volatile u8* p   = &g_MenuSelectValue;
     u8           val = *p - 1;
 
     *p = val;
@@ -134,7 +134,7 @@ MATCH void Shop_OpenWait(void) {
         D_801E603C       = 0;
         D_801E6040       = 0;
         *p               = 0;
-        D_80148655       = 0;
+        g_MenuSelectRow  = 0;
         g_MenuStep.state = 0;
         g_MenuStep.sub_step += 1;
     }
@@ -162,7 +162,7 @@ MATCH void func_801D12FC(void) {
     if (*pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-        D_80148654 = 5;
+        g_MenuSelectValue = 5;
         /* signed byte load is required here: retail uses lb, not lbu */
         if (*mode == 0) {
             g_MenuPhaseSubStep += 1;
@@ -177,7 +177,7 @@ MATCH void func_801D12FC(void) {
         D_80148357              = 1;
         D_80148624              = 0;
         D_80148600              = 0;
-        D_80148654              = 5;
+        g_MenuSelectValue       = 5;
         g_MenuPhaseSubStep += 3;
     }
 }
@@ -300,7 +300,7 @@ MATCH void Shop_BuyChooseItem(void) {
             }
         }
         if (g_SaveData.zenny >= (u32)g_ShopItemPrice) {
-            D_8014865B = 1;
+            g_MenuYesNoCursor = 1;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             g_MenuPhaseState += 1;
         } else {
@@ -380,7 +380,7 @@ MATCH void Shop_BuyChooseCount(void) {
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         if (g_ShopItemCount != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-            D_8014865B = 1;
+            g_MenuYesNoCursor = 1;
             g_MenuPhaseState += 1;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
@@ -398,7 +398,7 @@ MATCH void Shop_BuyConfirm(void) {
     u16* pad;
 
     UI_MessageSetVariable(0, 12, Item_GetRecord(g_ShopItemCategory, g_ShopItemId));
-    toggle                    = &D_8014865B;
+    toggle                    = &g_MenuYesNoCursor;
     pad                       = &g_PadStates[0].pressed;
     D_80148340                = 0x49;
     g_UIPanelTasks[21].active = 1;
@@ -447,7 +447,7 @@ MATCH void Shop_BuyAskEquip(void) {
     s16  count;
 
     block = Item_GetRecord(g_ShopItemCategory, g_ShopItemId);
-    mode  = &D_8014865B;
+    mode  = &g_MenuYesNoCursor;
     pad   = &g_PadStates[0].pressed;
     UI_MessageSetVariable(0, 0xC, block);
     D_80148340                = 0x4A;
@@ -486,8 +486,8 @@ MATCH void Shop_BuyChooseMember(void) {
     s32 index;
 
     UI_MessageSetVariable(0, 0xC, Item_GetRecord(g_ShopItemCategory, g_ShopItemId));
-    g_UIPanelTasks[0].u.addr.unk_10 = 0x4B;
-    cursor                          = &D_80148656;
+    g_UIPanelTasks[0].u.addr.cells[0] = 0x4B;
+    cursor                            = &D_80148656;
     /* FAKE: block boundary keeps the panel base for the cursor panel store. Pure C: 22 rows. */
     FAKE_ORDER_FENCE();
     D_80148624                = 0;
@@ -532,7 +532,7 @@ MATCH void Shop_BuyChooseMember(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             g_UIPanelTasks[20].active = 0;
             D_801E6054                = 0;
-            D_80148654                = 5;
+            g_MenuSelectValue         = 5;
             g_MenuPhaseState += 1;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
@@ -776,7 +776,7 @@ MATCH void Shop_SellChooseItem(void) {
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             g_UIPanelTasks[7].state = 1;
-            D_80148654              = 7;
+            g_MenuSelectValue       = 7;
             g_MenuPhaseState += 3;
         }
     }
@@ -831,7 +831,7 @@ MATCH void Shop_SellChooseCount(void) {
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-        D_8014865B = 1;
+        g_MenuYesNoCursor = 1;
         g_MenuPhaseState += 1;
         return;
     }
@@ -852,7 +852,7 @@ MATCH void Shop_SellConfirm(void) {
 
     UI_MessageSetVariable(0, 12, Item_GetRecord(g_ShopItemCategory, g_ShopItemId));
     D_80148340                = 0x52;
-    toggle                    = &D_8014865B;
+    toggle                    = &g_MenuYesNoCursor;
     g_UIPanelTasks[21].active = 1;
     pad                       = &g_PadStates[0].pressed;
     g_UIPanelTasks[21].pos.vx = g_UIPanelTasks[0].pos.vx + (1 - *toggle) * 32 + 0xDE;
@@ -894,7 +894,7 @@ MATCH void Shop_SellEnd(void) {
     u8* counter_ptr;
     u8  counter;
 
-    counter_ptr               = &D_80148654;
+    counter_ptr               = &g_MenuSelectValue;
     g_UIPanelTasks[21].active = 0;
     counter                   = *counter_ptr - 1;
     *counter_ptr              = counter;
@@ -969,7 +969,7 @@ MATCH void Shop_SellOnlySlideIn(void) {
     g_UIPanelTasks[1].state   = 1;
     g_UIPanelTasks[7].state   = 1;
     g_UIPanelTasks[21].active = 0;
-    D_80148654                = 5;
+    g_MenuSelectValue         = 5;
     g_MenuStep.state          = 0;
     g_MenuStep.sub_step += 2;
 }
@@ -986,7 +986,7 @@ MATCH void Shop_SellOnlyClose(void) {
     volatile u8* timer;
     u8           remaining;
 
-    timer     = &D_80148654;
+    timer     = &g_MenuSelectValue;
     remaining = *timer - 1;
     *timer    = remaining;
     if (remaining == 0) {

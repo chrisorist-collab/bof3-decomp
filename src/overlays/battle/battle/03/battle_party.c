@@ -206,7 +206,7 @@ MATCH static void Battle_PartyPickAnimScript(void) {
             battler = g_Game.current;
             if (battler->u.turn.action_flags.value & BATTLER_ACTION_ABILITY_ALT_POSE) {
                 Script_Request(SELF(PartyMember)->facing + 0x38);
-            } else if (D_801CA71C[battler->u.turn.command.id].mask & BATTLE_ABILITY_ATTACK_POSE) {
+            } else if (g_AbilityTraits[battler->u.turn.command.id].mask & BATTLE_ABILITY_ATTACK_POSE) {
                 Script_Request(SELF(PartyMember)->facing + 0x8);
             } else {
                 Script_Request(SELF(PartyMember)->facing + 0x28);
@@ -562,7 +562,7 @@ MATCH void Battle_PartyDamageStart(void) {
             Battle_StartHitEffect();
         }
         if (g_Battle.action_type == BATTLE_ACTION_ABILITY &&
-            (D_801CA71C[g_Battle.action_id].mask & BATTLE_ABILITY_ATTACK_POSE)) {
+            (g_AbilityTraits[g_Battle.action_id].mask & BATTLE_ABILITY_ATTACK_POSE)) {
             Battle_PlayActionSound();
             Battle_StartHitEffect();
         }
@@ -601,7 +601,7 @@ MATCH void Battle_PartyDamageEnd(void) {
                     }
                 }
                 if ((g_Battle.action_type == BATTLE_ACTION_ABILITY) &&
-                    ((D_801CA71C[g_Battle.action_id].mask & BATTLE_ABILITY_ATTACK_POSE) != 0) &&
+                    ((g_AbilityTraits[g_Battle.action_id].mask & BATTLE_ABILITY_ATTACK_POSE) != 0) &&
                     ((Battle_CanPartyReprisal() & BYTE_MASK) != 0) &&
                     ((g_Abilities[g_Battle.action_id].targeting_flags & ABILITY_TARGET_FLAG_ALL) == 0)) {
                     g_Battle.flags |= BATTLE_STATE_REPRISAL_PENDING;
@@ -1132,7 +1132,7 @@ MATCH void Battle_PartyStartCast(void) {
         } else {
             SELF(PartyMember)->arg.vars = 0;
         }
-        if (!(D_801CA71C[g_Battle.action_id].mask & BATTLE_ABILITY_ATTACK_POSE)) {
+        if (!(g_AbilityTraits[g_Battle.action_id].mask & BATTLE_ABILITY_ATTACK_POSE)) {
             work = g_Game.current;
             if (work->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM) {
                 SELF(PartyMember)->arg.vars = D_801EB23C[g_Battle.dragon_form];
@@ -1211,8 +1211,8 @@ MATCH void Battle_PartyPayCommandAP(void) {
     g_Battle.flags |= BATTLE_STATE_AP_PAID;
     g_Game.current->u.turn.command.type = BATTLE_COMMAND_EXAMINE;
     /* Equipment used as an item carries a packed category and ID beyond the ability table. */
-    if (PORT(g_Battle.action_id < ABILITY_COUNT&&)(D_801CA71C[g_Battle.action_id].mask & BATTLE_ABILITY_ATTACK_POSE) !=
-        0u) {
+    if (PORT(g_Battle.action_id < ABILITY_COUNT&&)(g_AbilityTraits[g_Battle.action_id].mask &
+                                                   BATTLE_ABILITY_ATTACK_POSE) != 0u) {
         SELF(PartyMember)->header.step += 1;
     } else {
         Battle_IsPartyMemberBlocked();

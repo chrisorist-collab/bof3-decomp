@@ -53,7 +53,7 @@ MATCH u8 Actor_StepWalk(void) {
 
                 height = Area_HeightReadStep(sample_x.fixed, sample_y.fixed, SELF(Actor)->direction);
             }
-            func_801B13BC();
+            Actor_StageScratchpadCell();
             if (g_ScratchPad.cells.bytes[0] != 0) {
                 if ((s16)height >= 0x41) {
                     if (!(Area_RequestLinkAtCell(g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[3]) &
@@ -118,7 +118,7 @@ MATCH u8 Actor_StepWalk(void) {
             }
             return 0;
         case 4:
-            func_801B13BC();
+            Actor_StageScratchpadCell();
             if (!(Area_RequestLinkAtCell(g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[3]) & BYTE_MASK)) {
                 game = &g_Game;
                 game->walk_flags |= 0x80 | AREA_WALK_ENTRY_PENDING;
@@ -126,7 +126,7 @@ MATCH u8 Actor_StepWalk(void) {
             }
             return 1;
         case 5:
-            func_801B13BC();
+            Actor_StageScratchpadCell();
             if (!(Area_RequestLinkAtCell(g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[3]) & BYTE_MASK)) {
                 game = &g_Game;
                 game->walk_flags |= 0x100 | AREA_WALK_ENTRY_PENDING;

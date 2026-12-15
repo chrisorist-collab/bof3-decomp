@@ -1,7 +1,7 @@
 #include "engine/game/00/game_00.h"
 
 /* Entity spawn counter cell in scratchpad (signed 16-bit slot index). */
-/* The entry cell is stored through D_1F800002 and read back signed. */
+/* The entry cell is stored through g_ScratchEntryWord and read back signed. */
 /* func_801A9DE8 */
 /* Runs one motion opcode. */
 /* func_801A9DE8 */
@@ -54,9 +54,9 @@ MATCH u8 Script_OpsRunMotion(ScriptState* state, ScriptStream table, u8 value) {
                     s16* counter;
                     s32  step;
 
-                    counter    = (s16*)&g_ScratchPad;
-                    *counter   = COORD_INT(SELF(Actor)->pos.z);
-                    D_1F800002 = (s16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4));
+                    counter            = (s16*)&g_ScratchPad;
+                    *counter           = COORD_INT(SELF(Actor)->pos.z);
+                    g_ScratchEntryWord = (s16)((*(table + state->cursor + 3) << 8) | *(table + state->cursor + 4));
                     Area_SetFacingOffsetX(value);
                     step                     = (0x80 / g_AreaCameraSpeed) * g_ScrollActor.script_state.steps;
                     g_ScrollActor.base.vel.z = ((g_ScratchPad.cells.halves[1] - *counter) << 16) / step;

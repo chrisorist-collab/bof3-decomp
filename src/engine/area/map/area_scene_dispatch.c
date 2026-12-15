@@ -25,7 +25,8 @@ MATCH void Area_SceneInit(void) {
     work->header.mode                      = work->header.mode + 1;
 }
 
-MATCH void func_80167428(void) {
+/* func_80167428 */
+MATCH void Area_SceneCameraUpdate(void) {
     PartyMember* player;
     s32          dx;
     s32          dy;
@@ -117,7 +118,7 @@ MATCH void func_80167428(void) {
             g_Game.current->u.field.counter.unsigned_value = 3;
         walk_done:
             Area_RunWalk();
-            func_801C4C48();
+            Area_CheckWalkStepHeight();
             SELF(Actor)->timer--;
             Actor_MovementUpdate();
             SELF(Actor)->header.mode = 2;

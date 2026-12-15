@@ -10,7 +10,7 @@ FAKE_ALIAS_DECL(u8 D_8014835F);
 FAKE_ALIAS_DECL(u8 D_80148361);
 FAKE_ALIAS_DECL(s16 D_80148388);
 FAKE_ALIAS_DECL(s16 D_801483AC);
-FAKE_ALIAS_DECL(u8 D_80148654);
+FAKE_ALIAS_DECL(u8 g_MenuSelectValue);
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
@@ -134,7 +134,7 @@ typedef struct BateState {
 
 ASSERT_SIZE(BateState, 0x12);
 
-FAKE_ALIAS_DECL(s8 D_80148659);
+FAKE_ALIAS_DECL(s8 g_MenuStateSlot3);
 extern u8        D_801D86F8[];
 extern BateState D_801D8ED4;
 /* The stat tally: the six targets it counts to and the six shown counters. */

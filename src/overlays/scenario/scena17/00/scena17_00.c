@@ -25,7 +25,7 @@ MATCH void Scene_EnterSaveArea(void) {
     g_AreaDrawFlags     = AREA_DRAW_ALL_FLAGS;
     Game_RequestAreaChange(AREA_ID_END_GAME_SAVE, TO_COORD(182), TO_COORD(18) + COORD_HALF, FACING_LEFT);
     g_ScriptVarsReq.word = 0;
-    D_80146872           = 1;
+    g_ScenarioMode       = 1;
 }
 
 /* func_801F77B4 */
@@ -841,7 +841,7 @@ MATCH void Scene_EnterSaveMenu(void) {
     g_Game.members[0].facing                  = FACING_RIGHT;
     g_SaveData.snd_bgm_id                     = 0x6F;
     g_ScenarioState.scenario_id               = SCENARIO_MYRIA_STATION;
-    D_8014865C                                = -2;
+    g_MenuFontParam                           = -2;
     g_Game.members[0].pos.y.fixed             = TO_COORD_HALF(33);
     D_80146873                                = 0;
     g_ScenarioState.step                      = 0;

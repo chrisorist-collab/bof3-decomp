@@ -347,7 +347,7 @@ extern ScrollActor g_ScrollActor;
 
 /* A party slot's turn ramp: each frame Actor_TurnRampStep and Area_StepActorWalk add the steps to Actor.angle until the counts run out. */
 typedef struct ActorTurnRamp {
-    u8     flags;     /* 0x00 - bit 0 set: func_801A3080 leaves the ramp alone */
+    u8     flags;     /* 0x00 - bit 0 set: Actor_StartSlopeTurnRamp leaves the ramp alone */
     s8     frames_xy; /* 0x01 */
     s8     frames_z;  /* 0x02 */
     u8     unk_03;    /* 0x03 */

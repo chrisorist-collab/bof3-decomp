@@ -65,7 +65,7 @@ MATCH void Scene_RunCabinRest(void) {
         case 2:
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 if (g_ScriptVars[0] == 0xC8) {
-                    D_8014865C               = -2;
+                    g_MenuFontParam          = -2;
                     D_80148698               = 1;
                     g_GameMode               = GAME_MODE_SHOP;
                     g_MenuStep.step          = 0;

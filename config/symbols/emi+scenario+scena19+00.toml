@@ -1,7 +1,7 @@
 ["emi/scenario/scena19/00"]
 g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
 Scene_RunFrame = { addr = 0x801F6C04, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
-Scene_SelectFrameHandler1 = { addr = 0x801F6C40, type = "func", source = "Sets the scene frame handler index D_80146872 to 1." }
+Scene_SelectFrameHandler1 = { addr = 0x801F6C40, type = "func", source = "Sets the scene frame handler index g_ScenarioMode to 1." }
 Scene_ModeEnterArea = { addr = 0x801F6C54, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F6C68, type = "func", source = "dispatches the state_04 table" }
 Scene_DispatchActor = { addr = 0x801F6D10, type = "func", source = "dispatches a scenario actor to its callback handler" }

@@ -385,8 +385,8 @@ MATCH static void func_801F3E30(void) {
 
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x66) != 0) {
         SELF(Actor)->direction = g_Game.members[0].facing;
-        shift_x                = D_80181B00[SELF(Actor)->direction][0];
-        shift_y                = D_80181B00[SELF(Actor)->direction][1];
+        shift_x                = g_FacingCellSteps[SELF(Actor)->direction][0];
+        shift_y                = g_FacingCellSteps[SELF(Actor)->direction][1];
         x                      = COORD_INT(SELF(Actor)->pos.x) + (s8)shift_x;
         y                      = COORD_INT(SELF(Actor)->pos.y) + (s8)shift_y;
         if (g_Game.members[0].arg.count != 0 && g_Game.members[0].u.field.mode.unsigned_value == 1) {

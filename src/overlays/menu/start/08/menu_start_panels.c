@@ -427,7 +427,7 @@ MATCH void Menu_FormationPanel(void) {
     Menu_DrawFormationPreview(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.formation.index,
                               g_UIPanelCurrent->v.formation.blink, ((s16*)g_UIPanelCurrent)[8]);
     if (g_UIPanelCurrent->v.formation.blink != 0) {
-        g_UIPanelCurrent->u.addr.unk_10 = (g_UIPanelCurrent->u.addr.unk_10 + 0x40);
+        g_UIPanelCurrent->u.addr.cells[0] = (g_UIPanelCurrent->u.addr.cells[0] + 0x40);
         Menu_DrawCursorFrame((g_UIPanelCurrent->pos.vx + 4), g_UIPanelCurrent->pos.vy, 68, 52, 0, 6);
     }
 }

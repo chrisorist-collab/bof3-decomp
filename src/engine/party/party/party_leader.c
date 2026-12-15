@@ -1,7 +1,7 @@
 /* The party leader run and the leader input routines. */
 #include "engine/game/00/game_00.h"
 
-static void func_801B0C88(void);
+static void Party_UpdateWalkSpeed(void);
 
 /* func_801B00F8 */
 /* Runs the leader's frame: the per-frame helper, the countdown byte, then the mode handler. */
@@ -9,12 +9,12 @@ static void func_801B0C88(void);
 MATCH void Party_UpdateLeader(void) {
     u8 countdown;
 
-    func_801C3154();
+    Party_RestoreFlashPalette();
     countdown = D_80146256;
     if (countdown != 0) {
         D_80146256 = countdown - 1;
     }
-    func_801BDBC4();
+    Party_ReadFieldInput();
     g_PartyLeaderModeHandlers[SELF(Actor)->header.mode]();
 }
 
@@ -69,7 +69,7 @@ MATCH void Party_LeaderIdle(void) {
     if (!(g_Game.flags & GAME_FLAG_SCRIPT_ACTIVE) && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) &&
         (g_GameRequest != GAME_REQUEST_AREA_CHANGE) && !(Party_TestFloorDamageHeavy(1) & BYTE_MASK) &&
         !(Party_TestFloorDamageMedium(1) & BYTE_MASK)) {
-        if (func_801B544C() & BYTE_MASK) {
+        if (Area_TryLeaderIdleAction() & BYTE_MASK) {
             g_Game.current->u.field.step.value = 0;
             return;
         }
@@ -165,9 +165,9 @@ MATCH void Party_LeaderWalk(void) {
                 goto next_step;
             }
             SELF(Actor)->param.value = 0;
-            func_801B0C88();
+            Party_UpdateWalkSpeed();
             Area_RunWalk();
-            func_801C4C48();
+            Area_CheckWalkStepHeight();
             SELF(Actor)->param.value = 0;
             if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
                 if (g_Game.walk_flags & (AREA_WALK_TRANSITION | 0x2000)) {
@@ -273,7 +273,8 @@ MATCH void Party_LeaderWalk(void) {
     }
 }
 
-MATCH static void func_801B0C88(void) {
+/* func_801B0C88 */
+MATCH static void Party_UpdateWalkSpeed(void) {
     s32 index;
     s32 total;
     u8  sel;
@@ -322,7 +323,7 @@ MATCH void Party_LeaderMoveTimer(void) {
     work                                        = SELF(Actor);
     count                                       = work->timer;
     if (count == 0) {
-        func_801B146C();
+        Actor_EndFieldStep();
     } else {
         work->timer = count - 1;
         Actor_MovementUpdate();

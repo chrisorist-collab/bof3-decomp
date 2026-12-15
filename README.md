@@ -58,7 +58,8 @@ portable-C work. Functions are addressed as `TARGET@0xADDRESS`, for example
 | `enhanced` | `main` + minimal hook, widescreen, and QoL seams (`include/hooks/`) | `bof3-enhanced`                  |
 
 Every matching, portability, UB, header, and build fix lands on `main` first and merges forward into
-`enhanced`. Both branches stay 100% byte-matching on PS1 (`make check` and `make gate`).
+`enhanced`. Both branches stay 100% byte-matching on PS1 (`make check` and `make gate`). See
+[branches](docs/branches.md) for each branch's responsibilities and the merge workflow.
 
 ## Docs
 

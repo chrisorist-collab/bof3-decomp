@@ -19,7 +19,8 @@ MATCH void Area_UpdateParty(void) {
 }
 
 /* Publishes each of the four 0x98-byte work records, honouring the record flag and dispatching the mode table for active records. */
-MATCH void func_8015A7E8(void) {
+/* func_8015A7E8 */
+MATCH void Area_StepPartyActors(void) {
     Actor* rec;
     Actor* base;
     u32    i;
@@ -39,7 +40,7 @@ MATCH void func_8015A7E8(void) {
                 if ((ctrl & LZ77_CONTROL_LITERAL_FLAG) != 0) {
                     Actor_StartMessage((ScriptState*)&g_PartyActors[i & BYTE_MASK].interaction_flags);
                 } else {
-                    func_801A18C8((Actor*)((i & BYTE_MASK) * sizeof(Actor) + (uptr)base));
+                    Actor_EndInteraction((Actor*)((i & BYTE_MASK) * sizeof(Actor) + (uptr)base));
                 }
                 continue;
             }

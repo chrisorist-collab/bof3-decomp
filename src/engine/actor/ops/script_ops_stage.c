@@ -97,7 +97,7 @@ MATCH u8 Script_OpsRunStage(ScriptState* state, ScriptStream table, u8 value) {
             state->cursor += 2;
             break;
         case ACTOR_SCRIPT_STAGE_SOUND_STUB:
-            func_80164020(SCRIPT_ARG16(table, state, 1), 1);
+            SND_XAStreamNoop(SCRIPT_ARG16(table, state, 1), 1);
             state->cursor += 2;
             break;
         case ACTOR_SCRIPT_STAGE_WAIT_XA_IDLE:

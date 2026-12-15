@@ -89,7 +89,7 @@
                     break;                                                                                             \
                 }                                                                                                      \
                 Area_RunWalk();                                                                                        \
-                func_801C4C48();                                                                                       \
+                Area_CheckWalkStepHeight();                                                                            \
                 moving_task = SELF(Actor);                                                                             \
                 moving_task->timer--;                                                                                  \
                 Actor_MovementUpdate();                                                                                \

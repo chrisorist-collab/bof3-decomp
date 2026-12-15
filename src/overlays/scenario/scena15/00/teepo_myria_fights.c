@@ -180,7 +180,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
                 break;
             }
             for (i = 0; i < ACTOR_COUNT; i++) {
-                if (func_801ACE9C(g_Actors[i].script_section) == 0x308) {
+                if (Area_GetSceneActorDefId(g_Actors[i].script_section) == 0x308) {
                     g_Actors[i].script_index  = 0x24;
                     g_Actors[i].script_cursor = 0;
                     break;

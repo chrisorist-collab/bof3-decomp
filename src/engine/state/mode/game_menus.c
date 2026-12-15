@@ -37,8 +37,8 @@ MATCH void Game_ShopLoadOverlay(void) {
     Actor* work;
     u16*   substate;
 
-    if (D_8014865C >= 0) {
-        work = &g_Actors[D_8014865C];
+    if (g_MenuFontParam >= 0) {
+        work = &g_Actors[g_MenuFontParam];
         SELF_SET(work);
         if (work->args[0] == 9) {
             g_GameMode          = GAME_MODE_FIELD;

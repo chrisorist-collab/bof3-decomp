@@ -203,10 +203,10 @@ MATCH void Area_RelayPlatformMarkCell(void) {
     func_801F4604(x, y, 0x10);
     facing = SELF(Actor)->direction & 7;
     for (;;) {
-        if ((u16)(x += D_80181B00[facing][0]) >= 7) {
+        if ((u16)(x += g_FacingCellSteps[facing][0]) >= 7) {
             goto done;
         }
-        if ((u16)(y += D_80181B00[facing][1]) >= 7) {
+        if ((u16)(y += g_FacingCellSteps[facing][1]) >= 7) {
             goto done;
         }
         if (x & 1) {
@@ -317,8 +317,8 @@ MATCH void Area_RelayPlatformAttachAhead(void) {
     y      = (COORD_INT(g_PartyActors[LOBU(SELF(Actor)->args[0])].pos.y) - 177) / 2;
     x      = (COORD_INT(g_PartyActors[LOBU(SELF(Actor)->args[0])].pos.x) - 11) / 2;
     facing = SELF(Actor)->direction & 7;
-    x += D_80181B00[facing][0];
-    y += D_80181B00[facing][1];
+    x += g_FacingCellSteps[facing][0];
+    y += g_FacingCellSteps[facing][1];
     if (x >= 7) {
         return;
     }
@@ -363,10 +363,10 @@ MATCH void Area_RelayPlatformSlideAhead(void) {
     y      = (u32)(COORD_INT(SELF(Actor)->pos.y) - 177) >> 1;
     facing = SELF(Actor)->direction & 7;
     for (;;) {
-        if ((u8)(x += D_80181B00[facing][0]) >= 7) {
+        if ((u8)(x += g_FacingCellSteps[facing][0]) >= 7) {
             goto done;
         }
-        if ((u8)(y += D_80181B00[facing][1]) >= 7) {
+        if ((u8)(y += g_FacingCellSteps[facing][1]) >= 7) {
             goto done;
         }
         if (Area_SlideCell(x, y) == 0xF) {
@@ -400,8 +400,8 @@ MATCH void func_801F3D3C(void) {
     target_y.fixed = g_PartyActors[SELF(Actor)->args[0]].pos.y.fixed;
     facing         = SELF(Actor)->direction & 7;
     /* The facing step bytes count half cells. */
-    COORD_INT(target_x) += D_80181B00[facing][0] << 1;
-    COORD_INT(target_y) += D_80181B00[facing][1] << 1;
+    COORD_INT(target_x) += g_FacingCellSteps[facing][0] << 1;
+    COORD_INT(target_y) += g_FacingCellSteps[facing][1] << 1;
     dx = target_x.fixed - SELF(Actor)->pos.x.fixed;
     dy = target_y.fixed - SELF(Actor)->pos.y.fixed;
     dz = Area_HeightSample(target_x.fixed, target_y.fixed) - COORD_INT(SELF(Actor)->pos.z);
@@ -500,35 +500,35 @@ MATCH s32 Area_RelayPlatformArriveHook(s32 x, s32 y) {
     }
     cell_x = x >> 15;
     cell_y = y >> 15;
-    if (cell_x == 22 && (u16)(cell_y - 354) < 27 && cell_x - D_80181B00[SELF(Actor)->direction & 7][0] == 21) {
+    if (cell_x == 22 && (u16)(cell_y - 354) < 27 && cell_x - g_FacingCellSteps[SELF(Actor)->direction & 7][0] == 21) {
         Area_RelayPlatformArmEvent(3);
         return 0;
     }
-    if (cell_x == 48 && (u16)(cell_y - 354) < 27 && cell_x - D_80181B00[SELF(Actor)->direction & 7][0] == 49) {
+    if (cell_x == 48 && (u16)(cell_y - 354) < 27 && cell_x - g_FacingCellSteps[SELF(Actor)->direction & 7][0] == 49) {
         Area_RelayPlatformArmEvent(7);
         return 0;
     }
-    if (cell_y == 354 && (u16)(cell_x - 22) < 27 && cell_y - D_80181B00[SELF(Actor)->direction & 7][1] == 353) {
+    if (cell_y == 354 && (u16)(cell_x - 22) < 27 && cell_y - g_FacingCellSteps[SELF(Actor)->direction & 7][1] == 353) {
         Area_RelayPlatformArmEvent(5);
         return 0;
     }
-    if (cell_y == 380 && (u16)(cell_x - 22) < 27 && cell_y - D_80181B00[SELF(Actor)->direction & 7][1] == 381) {
+    if (cell_y == 380 && (u16)(cell_x - 22) < 27 && cell_y - g_FacingCellSteps[SELF(Actor)->direction & 7][1] == 381) {
         Area_RelayPlatformArmEvent(1);
         return 0;
     }
-    if (cell_x == 32 && (u16)(cell_y - 366) < 3 && cell_x - D_80181B00[SELF(Actor)->direction & 7][0] == 33) {
+    if (cell_x == 32 && (u16)(cell_y - 366) < 3 && cell_x - g_FacingCellSteps[SELF(Actor)->direction & 7][0] == 33) {
         Area_RelayPlatformArmEvent(7);
         return 0;
     }
-    if (cell_x == 38 && (u16)(cell_y - 366) < 3 && cell_x - D_80181B00[SELF(Actor)->direction & 7][0] == 37) {
+    if (cell_x == 38 && (u16)(cell_y - 366) < 3 && cell_x - g_FacingCellSteps[SELF(Actor)->direction & 7][0] == 37) {
         Area_RelayPlatformArmEvent(3);
         return 0;
     }
-    if (cell_y == 364 && (u16)(cell_x - 34) < 3 && cell_y - D_80181B00[SELF(Actor)->direction & 7][1] == 365) {
+    if (cell_y == 364 && (u16)(cell_x - 34) < 3 && cell_y - g_FacingCellSteps[SELF(Actor)->direction & 7][1] == 365) {
         Area_RelayPlatformArmEvent(1);
         return 0;
     }
-    if (cell_y == 370 && (u16)(cell_x - 34) < 3 && cell_y - D_80181B00[SELF(Actor)->direction & 7][1] == 369) {
+    if (cell_y == 370 && (u16)(cell_x - 34) < 3 && cell_y - g_FacingCellSteps[SELF(Actor)->direction & 7][1] == 369) {
         Area_RelayPlatformArmEvent(5);
         return 0;
     }

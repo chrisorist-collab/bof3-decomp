@@ -9,7 +9,8 @@ extern Callback D_800C1804[];
 extern u8       D_800C1B34[];
 extern u16      D_800C1B40[];
 
-extern BattleEffect* D_801EC2E0;
+/* D_801EC2E0 */
+extern BattleEffect* g_BattleActiveEffect;
 extern u16           g_BossEnemyScript[];
 extern u16           g_BossEnemyActions[];
 

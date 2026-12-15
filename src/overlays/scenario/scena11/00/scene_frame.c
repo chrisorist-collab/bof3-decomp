@@ -70,7 +70,7 @@ MATCH static void Scene_BoatSwayLeft(void) {
 /* func_801F72C4 */
 MATCH void Scene_ModeStart(void) {
     g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-    D_80146872      = 1;
+    g_ScenarioMode  = 1;
 }
 
 /* func_801F72E4 */

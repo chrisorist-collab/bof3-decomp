@@ -6,7 +6,7 @@ const Callback g_CDStateHandlers[CD_STATE_COUNT] = {
 
 const EmiRingSteps g_EmiRingSteps = {
     {
-     (uptr)func_80163230,
+     (uptr)EMI_SectorIdle,
      (uptr)EMI_SectorCopyToScratchpad,
      (uptr)EMI_SectorDecompress,
      (uptr)EMI_SectorUploadImage,

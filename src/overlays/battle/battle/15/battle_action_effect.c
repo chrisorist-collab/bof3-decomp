@@ -18,7 +18,7 @@ MATCH void Battle_CommandGridIconUpdate(void) {
         SELF(PartyMember)->header.step = 0;
         return;
     }
-    if ((s16)g_UIPanelTasks[19].u.addr.unk_1E != g_UIPanelTasks[19].u.battle.row_base) {
+    if ((s16)g_UIPanelTasks[19].u.addr.cells[7] != g_UIPanelTasks[19].u.battle.row_base) {
         SELF(PartyMember)->header.mode = 0;
         return;
     }
@@ -96,7 +96,7 @@ MATCH void Battle_StartActionEffect(s32 battler_index, PartyMember* work_ptr) {
     queued_slot =
         Battle_AllocEffect(BATTLE_EFFECT_MODE_ACTION, g_BattleActionSelection[action_id & BYTE_MASK]) & BYTE_MASK;
     g_BattleEffects[queued_slot].target.party = work_cell;
-    if (D_801CA71C[*active_index].mask & 0x1000) {
+    if (g_AbilityTraits[*active_index].mask & 0x1000) {
         linked_slot                                = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 67U) & BYTE_MASK;
         g_BattleEffects[linked_slot].target.effect = &g_BattleEffects[queued_slot];
         g_BattleEffects[linked_slot].param.vars    = action_id;

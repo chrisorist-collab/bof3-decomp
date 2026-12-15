@@ -66,7 +66,7 @@ MATCH void Boss_StartBarrageAnim(void) {
     PartyMember* saved;
 
     saved = SELF(PartyMember);
-    SELF_SET(D_801EC2E0->target.party);
+    SELF_SET(g_BattleActiveEffect->target.party);
     Script_Select(2);
     SELF_SET(saved);
     saved->vars[0] = 8;
@@ -85,7 +85,7 @@ MATCH void Boss_WaitBarrageSound(void) {
         SELF(PartyMember)->header.mode += 1;
     }
     saved_work = (SELF(PartyMember));
-    SELF_SET(D_801EC2E0->target.party);
+    SELF_SET(g_BattleActiveEffect->target.party);
     Script_AnimStepOnce();
     SELF_SET(saved_work);
 }
@@ -95,7 +95,7 @@ MATCH void Boss_EndBarrageWindup(void) {
     PartyMember* saved;
 
     saved = SELF(PartyMember);
-    SELF_SET((D_801EC2E0->target.bytes));
+    SELF_SET((g_BattleActiveEffect->target.bytes));
     if (Script_AnimStepOnce() & BYTE_MASK) {
         saved->timer = 0;
         saved->header.mode++;

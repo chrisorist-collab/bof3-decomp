@@ -7,7 +7,6 @@
 #include "overlays/area/worlds/world02.h"
 
 /* The facing step bytes the cell walk advances by: x and y, one byte per facing. */
-extern s8       D_80181B00[][2];
 /* D_801F4890 */
 extern Callback g_AreaModeHandlers[];
 /* D_801F489C */

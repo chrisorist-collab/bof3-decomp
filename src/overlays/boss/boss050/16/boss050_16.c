@@ -68,7 +68,7 @@ MATCH void Boss_StartAttackEffect(void) {
     PartyMember* saved;
 
     saved = (SELF(PartyMember));
-    SELF_SET(D_801EC2E0->target.party);
+    SELF_SET(g_BattleActiveEffect->target.party);
     Battle_PlayEnemySE((*g_BattleCurrentEnemy->sound_ids + 4) & HALF_MASK);
     Script_Select(2U);
     SELF_SET(saved);
@@ -80,7 +80,7 @@ MATCH void Boss_StepAttackEffect(void) {
     PartyMember* saved;
 
     saved = SELF(PartyMember);
-    SELF_SET((D_801EC2E0->target.bytes));
+    SELF_SET((g_BattleActiveEffect->target.bytes));
     if (Script_AnimStepOnce() & BYTE_MASK) {
         saved->header.mode++;
     }

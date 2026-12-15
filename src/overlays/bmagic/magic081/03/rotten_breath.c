@@ -55,7 +55,7 @@ MATCH static void BMagic_RottenBreathStart(void) {
             g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][index] | PSX_COLOR_STP_BIT;
     }
 
-    effect                                          = D_801EC2E0;
+    effect                                          = g_BattleActiveEffect;
     saved                                           = SELF(PartyMember);
     g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW][0] = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW][0];
     SELF_SET(Effect_GetTarget(effect));
@@ -69,7 +69,7 @@ MATCH static void BMagic_RottenBreathWaitScript(void) {
     PartyMember* saved;
 
     saved = SELF(PartyMember);
-    SELF_SET(D_801EC2E0->target.party);
+    SELF_SET(g_BattleActiveEffect->target.party);
     if (Script_AnimStepOnce() & BYTE_MASK) {
         saved->header.mode++;
     }
@@ -87,7 +87,7 @@ MATCH static void BMagic_RottenBreathCloudSpawn(void) {
     g_BattleEffects[index].header.mode  = 0;
     saved                               = SELF(PartyMember);
     g_BattleEffects[index].target.party = published;
-    SELF_SET(D_801EC2E0->target.party);
+    SELF_SET(g_BattleActiveEffect->target.party);
     Script_AnimStepOnce();
     SELF_SET(saved);
     saved->param.timer = 1;
@@ -99,7 +99,7 @@ MATCH static void BMagic_RottenBreathEnd(void) {
     PartyMember* saved_work;
 
     saved_work = SELF(PartyMember);
-    SELF_SET(D_801EC2E0->target.party);
+    SELF_SET(g_BattleActiveEffect->target.party);
     Script_AnimStepOnce();
     SELF_SET(saved_work);
     if (saved_work->param.timer == 0) {

@@ -224,7 +224,7 @@ Callback g_ActorTypes[187] = {WorldMap_StepWalk,
                               func_801F2C30,
                               func_801F2C7C,
                               func_801F2CA0,
-                              func_8019A330,
+                              WorldMap_DispatchTidalCaves,
                               func_801F6F68,
                               func_801F7518,
                               func_801F986C,
@@ -244,7 +244,7 @@ Callback g_ActorTypes[187] = {WorldMap_StepWalk,
                               func_801F735C,
                               func_80117610,
                               (Callback)func_801F2C04,
-                              func_8019F840,
+                              Actor_ResumePartyFromLift,
                               func_801F46A0,
                               func_801F2C1C,
                               func_801F2DB0,
@@ -691,7 +691,7 @@ Callback g_WorldMapGuides[11] = {func_801F2C38, func_801F2D18, func_801F2C38, fu
                                  func_801F2E1C, func_801F2C38, func_801F2CA8};
 
 #define SCENE_HANDLERS(SCENE_HANDLER)                                                             \
-    SCENE_HANDLER(func_801F2D28), SCENE_HANDLER(func_801A8714), SCENE_HANDLER(func_801F1294),     \
+    SCENE_HANDLER(func_801F2D28), SCENE_HANDLER(Scene_DefaultHandler), SCENE_HANDLER(func_801F1294),     \
         SCENE_HANDLER(func_801F1318), SCENE_HANDLER(func_801F13B8), SCENE_HANDLER(func_801F1444), \
         SCENE_HANDLER(func_801F1484), SCENE_HANDLER(func_801F14C4), SCENE_HANDLER(func_801F14F8), \
         SCENE_HANDLER(func_801F1538), SCENE_HANDLER(func_801F12C8), SCENE_HANDLER(func_801F1578), \
@@ -714,7 +714,7 @@ Callback g_WorldMapGuides[11] = {func_801F2C38, func_801F2D18, func_801F2C38, fu
         SCENE_HANDLER(func_801F4288), SCENE_HANDLER(func_801F3184), SCENE_HANDLER(func_801F15B8), \
         SCENE_HANDLER(func_801F2CA8), SCENE_HANDLER(func_801F4594), SCENE_HANDLER(func_801F3C9C)
 
-DECLARE_SCENE_HANDLERS(SCENE_HANDLERS, func_801A8714);
+DECLARE_SCENE_HANDLERS(SCENE_HANDLERS, Scene_DefaultHandler);
 
 /* D_801C85F0 */
 SceneActorCallback g_SceneObjects[66] = {SCENE_HANDLERS(BIND_SCENE_HANDLER)};
@@ -2983,7 +2983,7 @@ Callback g_PartyLeaderModeHandlers[15] = {Party_LeaderStart,
                                           Game_LeaderSwitchUpdate,
                                           Game_MenuRun,
                                           Game_BattleGatherUpdate,
-                                          func_801B2C38,
+                                          Game_PersonalActionUpdate,
                                           Actor_LeaderExamineRun,
                                           Area_Climb,
                                           func_801D9B14,
@@ -3045,7 +3045,8 @@ u8 s_MenuBattlerTypes[4] = {0x03, 0x06, 0x08, 0x00};
 /* D_801CD1CC */
 u8 s_RouteSlotAlternates[12] = {0x00, 0x00, 0x01, 0x00, 0x01, 0x01, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00};
 
-Callback D_801CD1D8[19] = {func_801CFCF8, func_801CFAFC, func_801D05A8, func_801CFF20, func_801D09CC,
+/* D_801CD1D8 */
+Callback g_PersonalActionHandlers[19] = {func_801CFCF8, func_801CFAFC, func_801D05A8, func_801CFF20, func_801D09CC,
                            func_801D026C, func_801D07D0, func_801CFA74, func_801CFE54, func_801D0900,
                            func_801CFC2C, func_801CF878, func_801CF564, func_801CF878, func_801D0324,
                            func_801CF650, func_801D0704, func_801CFA30, func_801D04DC};
@@ -3170,8 +3171,8 @@ Callback g_PartyFollowerModeHandlers[15] = {Party_FollowerStart,
                                             Area_WaitLeaderSwitch,
                                             Area_WaitMenu,
                                             Area_FollowerDoNothing,
-                                            func_801BD394,
-                                            func_801BD5A4,
+                                            Area_FollowerPersonalAction,
+                                            Area_FollowerSurpriseUpdate,
                                             Area_ClimbFollower,
                                             0,
                                             0,
@@ -3221,7 +3222,7 @@ Vec2S32 D_801CD47C[4] = {
     {-32768,           0               }
 };
 
-Callback D_801CD49C[4] = {func_801C0AB4, func_801C0CDC, func_801C0D34, func_801C0D54};
+Callback D_801CD49C[4] = {Game_GatherStepFollow, Game_GatherStepByFacing, Game_GatherStepMode4, Game_GatherDropMember};
 
 SlotSource D_801CD4AC[5] = {
     {0x00, 0x00, 0x00, 0x00},

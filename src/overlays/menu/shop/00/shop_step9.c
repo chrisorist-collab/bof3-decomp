@@ -19,9 +19,9 @@ MATCH void Shop_Step9Sub0Step0(void) {
     u8 count;
 
     func_801E2650();
-    count            = g_MenuPhaseState;
-    D_80148654       = 6;
-    g_MenuPhaseState = count + 1;
+    count             = g_MenuPhaseState;
+    g_MenuSelectValue = 6;
+    g_MenuPhaseState  = count + 1;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
 }
 
@@ -31,7 +31,7 @@ MATCH void Shop_Step9Sub0Step1(void) {
     u8           temp;
     u8           count;
 
-    timer  = &D_80148654;
+    timer  = &g_MenuSelectValue;
     temp   = *timer - 1;
     *timer = temp;
     if (temp == 0) {
@@ -106,7 +106,7 @@ MATCH void Shop_Step9Sub1Step0(void) {
                 func_801E2724();
                 g_UIPanelTasks[1].state   = 3;
                 g_UIPanelTasks[21].active = 0;
-                D_80148654                = 8;
+                g_MenuSelectValue         = 8;
                 g_MenuPhaseState += 1;
             } else {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
@@ -117,7 +117,7 @@ MATCH void Shop_Step9Sub1Step0(void) {
             g_UIPanelTasks[0].state   = 1;
             g_UIPanelTasks[1].state   = 1;
             g_UIPanelTasks[21].active = 0;
-            D_80148654                = 0xA;
+            g_MenuSelectValue         = 0xA;
             g_MenuPhaseState          = 0;
             g_MenuPhaseSubStep += 1;
         }
@@ -132,7 +132,7 @@ MATCH void Shop_Step9Sub1Step1(void) {
     D_80148340                    = g_UIPanelTasks[1].flags + 0x122;
     g_UIPanelTasks[1].v.rows.mark = g_UIPanelTasks[1].v.rows.cursor;
 
-    counter = &D_80148654;
+    counter = &g_MenuSelectValue;
     count   = *counter;
     if (count != 0) {
         *counter = count - 1;
@@ -155,7 +155,7 @@ MATCH void Shop_Step9Sub1Step2(void) {
     volatile u8* timer;
     u8           temp;
 
-    timer  = &D_80148654;
+    timer  = &g_MenuSelectValue;
     temp   = *timer - 1;
     *timer = temp;
     if (temp == 0) {

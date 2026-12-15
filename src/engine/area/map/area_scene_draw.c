@@ -246,7 +246,7 @@ MATCH void Area_DrawGridActors(void) {
                 SELF_SET(obj);
                 if (obj[0x24] & 0x40) {
                     HOOK_BEGIN_FIELD_MODEL(obj);
-                    rows += func_8015AD00(&D_80147D08[rows]);
+                    rows += SYS_ProjectPanelQuads(&D_80147D08[rows]);
                     HOOK_END_FIELD_DRAW();
                 } else {
                     panel = rows;

@@ -4,7 +4,8 @@
 
 /* Scratchpad map-coordinate staging. */
 
-MATCH void func_801B13BC(void) {
+/* func_801B13BC */
+MATCH void Actor_StageScratchpadCell(void) {
     u16  value;
     s32  flag;
     s16* counter;
@@ -28,7 +29,8 @@ MATCH void func_801B13BC(void) {
     }
 }
 
-MATCH void func_801B146C(void) {
+/* func_801B146C */
+MATCH void Actor_EndFieldStep(void) {
     u8     state_flags;
     u8     level_flag;
     u8     work_count;
@@ -164,7 +166,7 @@ MATCH void func_801B146C(void) {
                 Actor_RequestRoute(SELF(Actor)->direction);
                 goto end_step;
             }
-            func_801C329C();
+            Party_TickPoison();
             if (!GAME_SCRIPT_ACTIVE() && !(g_AreaWalkFlags & AREA_WALK_ENTRY_PENDING) &&
                 (g_Game.input & (g_InputMasks[FIELD_INPUT_INTERACT] | INPUT_DIRECTIONAL))) {
                 Party_LeaderWalk();

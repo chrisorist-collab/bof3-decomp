@@ -21,7 +21,7 @@ jtbl_801F71F4 = { addr = 0x801F71F4, type = "Callback", size = 0x58, source = "T
 jtbl_801F724C = { addr = 0x801F724C, type = "Callback", size = 0x2C, source = "The switch table of func_801FC718: 11 jump targets of its jr dispatch." }
 jtbl_801F727C = { addr = 0x801F727C, type = "Callback", size = 0x1C, source = "The switch table of func_801FCD38: 7 jump targets of its jr dispatch." }
 Scene_RunFrame = { addr = 0x801F7298, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
-func_801F72A0 = { addr = 0x801F72A0, type = "func", alias = true, source = "Scene_RunFrame+0x8, after its D_80146872 load; the start the split used before the function was reunited" }
+func_801F72A0 = { addr = 0x801F72A0, type = "func", alias = true, source = "Scene_RunFrame+0x8, after its g_ScenarioMode load; the start the split used before the function was reunited" }
 Scene_InitRhapalaChapter = { addr = 0x801F72D4, type = "func", source = "seeds Beyd's initial stats and advances to area entry mode" }
 Scene_ModeEnterArea = { addr = 0x801F7300, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F7A00, type = "func", source = "dispatches the state_04 table" }

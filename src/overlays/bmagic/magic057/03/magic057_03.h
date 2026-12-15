@@ -5,7 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern BattleEffect* volatile D_801EC2E0;
+/* D_801EC2E0 */
+extern BattleEffect* volatile g_BattleActiveEffect;
 
 /* The effects the task spawns: header.mode picks the routine s_BMagicBoneDanceEffectModeHandlers runs. */
 typedef enum BMagicBoneDanceEffectMode {

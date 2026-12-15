@@ -1010,7 +1010,7 @@ static inline void Fishing_DrawCue(u8 accessory_cue) {
 
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     mask = 0;
-    if (D_80145E93[0] >= 3u) {
+    if (g_PartyLeaderSubStep[0] >= 3u) {
         record = SELF(FishingState);
         mask   = BIT(record->cue_index) & BYTE_MASK;
     }

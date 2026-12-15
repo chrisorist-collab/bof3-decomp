@@ -58,7 +58,7 @@ confirm:
             g_Commu02Tick = 4;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             g_SaveData.zenny -= g_CasinoStake;
-            D_801F294E++;
+            g_CommuSubSubStep++;
             goto draw;
         }
     } else if ((g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_CANCEL]) == 0) {
@@ -67,10 +67,10 @@ confirm:
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
     g_Commu02Tick = 0;
-    D_801F294E += 2;
+    g_CommuSubSubStep += 2;
 
 draw:
-    if (D_801F294C == 1 && D_801F294D == 2) {
+    if (g_CommuStep == 1 && g_CommuSubStep == 2) {
         FairyCasino_DrawZennyWindow(0x6E, 0x48);
         FairyCasino_DrawValueWindow(0x6E, 0x74, (u8)(g_Commu02Selection + 1));
         FairyCasino_DrawCellUnderline(0xB4 - (s8)g_Commu02Selection * 8, 0x99);

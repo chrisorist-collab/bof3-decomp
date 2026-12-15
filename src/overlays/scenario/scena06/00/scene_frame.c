@@ -9,7 +9,7 @@ MATCH void Scene_RunFrame(void) {
 /* func_801F72D4 */
 MATCH void Scene_InitRhapalaChapter(void) {
     Scene_InitBeydStats();
-    D_80146872 = 1;
+    g_ScenarioMode = 1;
 }
 
 /* func_801F7300 */

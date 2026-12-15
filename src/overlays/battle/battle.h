@@ -177,7 +177,7 @@ extern BattleVoiceLine* g_BattleVoiceLists[BATTLE_VOICE_LIST_COUNT];
  * enemy records (stride 0x118), each anchored at the field the retail symbol
  * names. */
 
-/* One 8-byte message of the 16-message ring at g_BattleMessages; D_801EC328 is the next message to fill. */
+/* One 8-byte message of the 16-message ring at g_BattleMessages; g_BattleMessageWriteIndex is the next message to fill. */
 typedef struct BattleMessageSlot {
     u8  flags;       /* 0x00 bit 0 waits for a button, bit 1 counts record_type down */
     u8  record_type; /* 0x01 the record type, or the wait countdown while bit 1 of flags is set */
@@ -218,16 +218,16 @@ FAKE_ALIAS_DECL(volatile u8 g_BattleUIState);
 /* Main-executable battle-selection cell consumed by the countdown arm. */
 FAKE_ALIAS_DECL(u8 g_BattleActionType_nv);
 FAKE_ALIAS_DECL(u8 D_801463B8[]);
-extern volatile BattleSelectionType D_801CA71C[];
 /* D_801EB0B0 */
-extern Offset2S8                    g_BattlePanelOffsets[COMBATANT_COUNT][4];
-extern BattleTurn*                  g_BattleActorTurn;
+extern Offset2S8       g_BattlePanelOffsets[COMBATANT_COUNT][4];
+extern BattleTurn*     g_BattleActorTurn;
 /* D_801EB4F0 */
-extern BattleEventSlot              g_BattleEventSlots[8];
-extern u8                           D_801EB5A8;
+extern BattleEventSlot g_BattleEventSlots[8];
+extern u8              D_801EB5A8;
 /* D_801EBF08 */
-extern PartyMember*                 g_BattleMessageSlot;
-extern u8                           D_801EC328;
+extern PartyMember*    g_BattleMessageSlot;
+/* D_801EC328 */
+extern u8              g_BattleMessageWriteIndex;
 
 /* func_801DEA64 */
 void Battle_ShowMessage(PartyMember* member);

@@ -116,7 +116,7 @@ MATCH static void Battle_SelectItem(void) {
         Item_GetDescription(g_UIPanelTasks[16].v.items.group,
                             g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) &
         HALF_MASK);
-    g_BattleMessages[((D_801EC328 - 1) & 0xF)].text = handle;
+    g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].text = handle;
     if (g_BattleChoicePanel.items.confirm_timer != 0) {
         return;
     }
@@ -134,13 +134,13 @@ MATCH static void Battle_SelectItem(void) {
         return;
     }
     if ((g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {
-        g_BattleChoicePhase                                    = 1u;
-        D_801485DC                                             = 0u;
-        g_BattleMessages[((D_801EC328 - 1) & 0xF)].record_type = 1u;
-        D_801454FD                                             = g_UIPanelTasks[16].v.items.group;
-        D_801454FE                                             = g_UIPanelTasks[16].v.items.first;
-        D_801454FF                                             = g_UIPanelTasks[16].v.items.cursor;
-        g_BattleMessageSlot->u.turn.command.type               = BATTLE_COMMAND_EXAMINE;
+        g_BattleChoicePhase                                                   = 1u;
+        D_801485DC                                                            = 0u;
+        g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].record_type = 1u;
+        D_801454FD                                                            = g_UIPanelTasks[16].v.items.group;
+        D_801454FE                                                            = g_UIPanelTasks[16].v.items.first;
+        D_801454FF                                                            = g_UIPanelTasks[16].v.items.cursor;
+        g_BattleMessageSlot->u.turn.command.type                              = BATTLE_COMMAND_EXAMINE;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_Battle.ui_step += 1u;
         return;
@@ -330,8 +330,8 @@ MATCH static void Battle_ConfirmItem(void) {
     g_BattleMessageSlot->header.mode = 2u;
 
     g_Battle.command_count += 1u;
-    g_BattleMessages[((D_801EC328 - 1) & 0xF)].record_type = 1u;
-    g_BattleActorTurn->choice                              = *cursor;
+    g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].record_type = 1u;
+    g_BattleActorTurn->choice                                             = *cursor;
     if (g_ItemCategoryCounts[*group][*cursor] >= 2u) {
         g_ItemCategoryCounts[*group][*cursor] -= 1u;
     } else {

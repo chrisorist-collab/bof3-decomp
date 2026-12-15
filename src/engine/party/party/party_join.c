@@ -5,7 +5,7 @@
 MATCH s32 Party_MemberJoin(s32 char_id) {
     s32 id;
 
-    func_801C1840();
+    Char_ClearBattleAbilityCursors();
     id = char_id & BYTE_MASK;
     /* FAKE: retail reads g_CharSlot as u8[]. */
     g_SaveData.characters[((u8*)g_CharSlot)[id]].party_flags |= PARTY_FLAG_JOINED;
@@ -39,7 +39,7 @@ MATCH s32 Party_MemberJoin(s32 char_id) {
 MATCH void Party_MemberRemove(s32 character_id) {
     s32 slot;
 
-    func_801C1840();
+    Char_ClearBattleAbilityCursors();
     PORT(if (g_PartySize <= 0 || g_PartySize > PARTY_SLOT_COUNT) { return; })
     PORT(for (slot = 0;
               slot < g_PartySize && g_SaveData.party.order[PARTY_ORDER_FIELD][slot] != (character_id & BYTE_MASK);

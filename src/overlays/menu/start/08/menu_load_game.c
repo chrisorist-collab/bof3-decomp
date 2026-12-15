@@ -225,7 +225,7 @@ MATCH void Menu_LoadGameChooseSlot(void) {
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         if (*(&g_SaveSlots[0].bytes.card_index + (g_SaveSlotFirst * SHOP_SLOT_STRIDE)) != GAME_NONE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-            D_8014865B = 1;
+            g_MenuYesNoCursor = 1;
             g_MenuCampStep++;
             return;
         }
@@ -247,7 +247,7 @@ MATCH void Menu_LoadGameConfirm(void) {
     WinDrawCueText(28, 21, 0xB9);
     SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
     if ((Menu_ChooseYesNo() & BYTE_MASK) != 0) {
-        if (D_8014865B != 0) {
+        if (g_MenuYesNoCursor != 0) {
             count                 = g_MenuCampStep;
             D_801ED7FC            = 0xA;
             g_MenuCampStep        = 0xE;
@@ -302,8 +302,8 @@ MATCH void SAVE_RunLoadVerify(void) {
                 } else {
                     SsSetMono();
                 }
-                D_80148654       = 0x3C;
-                g_SaveCardStatus = SAVE_LOAD_STATUS_LOADED;
+                g_MenuSelectValue = 0x3C;
+                g_SaveCardStatus  = SAVE_LOAD_STATUS_LOADED;
             }
         }
     }
@@ -366,7 +366,7 @@ MATCH void Menu_LoadGameReportStatus(void) {
     UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(D_801ED7FC + 0xA6));
     /* The retail code reaches the countdown byte through its address. */
     if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) != 0 ||
-        (g_MenuStartReturnStep == 0xF && --*(timer = &D_80148654) == 0)) {
+        (g_MenuStartReturnStep == 0xF && --*(timer = &g_MenuSelectValue) == 0)) {
         if (g_MenuStartReturnStep != 0xF) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         }

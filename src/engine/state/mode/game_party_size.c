@@ -12,7 +12,7 @@ MATCH s8 Game_FindPartyMemberAt(s32 pos_x, s32 pos_y, s32 range_mode) {
     s32 off;
     u8* ptr;
 
-    v     = func_801BDCF8(pos_x, pos_y);
+    v     = Party_ClampFloorHeight(pos_x, pos_y);
     index = 0;
     count = g_Game.party_size;
     if (count > 0) {

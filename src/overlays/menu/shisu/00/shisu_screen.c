@@ -356,7 +356,7 @@ MATCH void Shisu_StartColorFade(void) {
     if ((D_801DA0C6 != 0) && (D_801DA04E != 0)) {
         D_801DA0C0.header.mode = 4;
         D_801DA048.header.mode = 4;
-        D_80148654             = 0;
+        g_MenuSelectValue      = 0;
         D_801D9EF0[0]          = g_ShisuTopping[0];
         D_801D9EF0[1]          = g_ShisuTopping[1];
         D_801D9EF0[2]          = g_ShisuTopping[2];
@@ -378,7 +378,7 @@ MATCH void func_801D1A20(void) {
     u8  level;
     u8* fade;
 
-    fade     = &D_80148654;
+    fade     = &g_MenuSelectValue;
     level    = *fade;
     topping0 = D_801D9EF0[0];
     if (topping0 < level) {
@@ -416,7 +416,7 @@ MATCH void Shisu_StepColorFade(void) {
     u8* fade;
     u8  level;
 
-    fade              = &D_80148654;
+    fade              = &g_MenuSelectValue;
     level             = *fade;
     g_ShisuTopping[0] = (D_801D9EF0[0] < level) ? level : D_801D9EF0[0];
     g_ShisuTopping[1] = (D_801D9EF0[1] < level) ? level : D_801D9EF0[1];
@@ -624,7 +624,7 @@ MATCH void func_801D2308(void* record) {
         ScaleMatrix(&m, &normal);
     }
     light = m;
-    func_8015B2AC(light_mtx.m[0], &SELF(Actor)->angle.x);
+    SYS_TransformLightVector(light_mtx.m[0], &SELF(Actor)->angle.x);
     Camera_ApplyMatrix(&light);
     SetLightMatrix(&light_mtx);
 

@@ -12,7 +12,6 @@
 
 /* The x step of each facing in the resident facing table, and the y step as the
  * second byte. */
-extern u8 D_80181B00[][2];
 
 /* The state handler tables the dispatchers index. */
 extern Callback D_801F47C4[];

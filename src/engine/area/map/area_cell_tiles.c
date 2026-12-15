@@ -471,7 +471,7 @@ MATCH s8 Area_TestCondition(s32 request) {
         return tag & 0x1;
     }
     if ((tag & 0xFF00) == 0xFF00) {
-        return D_8014933C ^ (tag & 0x1);
+        return g_AreaSceneScriptActive ^ (tag & 0x1);
     }
     if ((tag & 0xFF00) == 0xFE00) {
         return ((request & BYTE_MASK) ^ g_AreaSceneMode) == 0;
@@ -596,7 +596,8 @@ MATCH void Area_DrawQuad(ScenePart* parts, s32 origin_x, s32 origin_y) {
 }
 
 /* Draws the shadowed sprite pairs of the field object at obj, positioned from the (x, y) map cell. */
-MATCH void func_8015642C(u8* obj, s32 x, s32 y) {
+/* func_8015642C */
+MATCH void Area_DrawCellSpritePairs(u8* obj, s32 x, s32 y) {
     s32 depth;
     s32 flag;
     s32 order;
@@ -732,7 +733,8 @@ MATCH void func_8015642C(u8* obj, s32 x, s32 y) {
 }
 
 /* Builds the projected quad for one map cell's texture entry, stages the primitive, and appends it to the ordering table. */
-MATCH void func_8015684C(u32* record, s32 cell_x, s32 cell_y) {
+/* func_8015684C */
+MATCH void Area_DrawCellQuad(u32* record, s32 cell_x, s32 cell_y) {
     AreaCellCorners* cell;
     AreaCellCorners* row;
     POLY_FT4*        prim;
@@ -778,7 +780,8 @@ MATCH void func_8015684C(u32* record, s32 cell_x, s32 cell_y) {
 }
 
 /* Draws eight stacked quads over a cell, each wider and lower than the last, swaying with the frame count. */
-MATCH void func_801569B8(u8* record, s32 cell_x, s32 cell_y) {
+/* func_801569B8 */
+MATCH void Area_DrawCellPlume(u8* record, s32 cell_x, s32 cell_y) {
     s32       p;
     s32       flag;
     POLY_FT4* prim;

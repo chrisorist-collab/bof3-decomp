@@ -39,7 +39,7 @@ typedef enum MenuStartMode {
 /* Kept: tested as an inline, the member's local frame disappears and the bytes move; the do/while form moves bytes too. */
 #define ETC_TICK_SCENE_TIMER()                  \
     Menu_DrawClutStrip(g_SaveData.window_clut); \
-    timer  = &D_80148654;                       \
+    timer  = &g_MenuSelectValue;                \
     count  = *timer - 1;                        \
     *timer = count;                             \
     if (count == 0) {                           \
@@ -220,9 +220,9 @@ FAKE_ALIAS_DECL(MenuPanelTask g_StartPanels[11]);
 FAKE_ALIAS_DECL(u8 g_StartSkillWindow[0x65]);
 FAKE_ALIAS_DECL(u8 g_StartSkillLatch[0x49]);
 #ifdef FAKE_DECL_START08_TIMER_VOLATILE
-FAKE_ALIAS_DECL(volatile u8 D_80148654);
+FAKE_ALIAS_DECL(volatile u8 g_MenuSelectValue);
 #else
-FAKE_ALIAS_DECL(u8 D_80148654);
+FAKE_ALIAS_DECL(u8 g_MenuSelectValue);
 #endif
 /* The save/card probe's result word; the start rows read its low byte with LOBU, and etc/start/09 and etc/shop/00 test and store the whole word. */
 /* D_8018E990 */
@@ -831,8 +831,8 @@ static inline void Menu_AdvancePanelYField6(void) {
 
 s32 Char_GetExpForLevel(s32 character, s32 level);
 /* D_801485B9 and D_801485BA declared in menu/panel.h. */
-FAKE_ALIAS_DECL(s8 D_80148659);
-FAKE_ALIAS_DECL(u8 D_8014865A);
+FAKE_ALIAS_DECL(s8 g_MenuStateSlot3);
+FAKE_ALIAS_DECL(u8 g_MenuStateSlot4);
 extern u8   D_80181B1A;
 extern u8*  D_801C8940;
 extern u8*  D_801C8944;

@@ -222,26 +222,14 @@ ASSERT_OFFSET(MenuPanelBattle, max_hp, 0x0C);
 ASSERT_OFFSET(MenuPanelBattle, max_ap, 0x0E);
 ASSERT_SIZE(MenuPanelBattle, 0x10);
 
+#define MENU_PANEL_EXTRA_CELL_COUNT 8
+
 /* Cells read by address where the bytes change from use to use. */
 typedef struct MenuPanelExtraCells {
-    u16 unk_10;
-    u16 unk_12;
-    u16 unk_14;
-    u16 unk_16;
-    u16 unk_18;
-    u16 unk_1A;
-    u16 unk_1C;
-    u16 unk_1E;
+    u16 cells[MENU_PANEL_EXTRA_CELL_COUNT];
 } MenuPanelExtraCells;
 
-ASSERT_OFFSET(MenuPanelExtraCells, unk_10, 0x00);
-ASSERT_OFFSET(MenuPanelExtraCells, unk_12, 0x02);
-ASSERT_OFFSET(MenuPanelExtraCells, unk_14, 0x04);
-ASSERT_OFFSET(MenuPanelExtraCells, unk_16, 0x06);
-ASSERT_OFFSET(MenuPanelExtraCells, unk_18, 0x08);
-ASSERT_OFFSET(MenuPanelExtraCells, unk_1A, 0x0A);
-ASSERT_OFFSET(MenuPanelExtraCells, unk_1C, 0x0C);
-ASSERT_OFFSET(MenuPanelExtraCells, unk_1E, 0x0E);
+ASSERT_OFFSET(MenuPanelExtraCells, cells, 0x00);
 ASSERT_SIZE(MenuPanelExtraCells, 0x10);
 
 /* Where a message panel opens: x and y in screen units, 16 per panel position step. Bank 0 is for the wide panels
@@ -632,7 +620,7 @@ FAKE_ALIAS_DECL(u16 D_8014862A);
 /* Panel-task block bytes 0x80148648..0x80148652; read by etc/game/00 and etc/shop/00. */
 /* D_80148648 */
 extern MenuPanelTask* g_UIPanelCurrent;
-FAKE_ALIAS_DECL(s8 D_8014865C);
+FAKE_ALIAS_DECL(s8 g_MenuFontParam);
 extern u8 D_80148699;
 
 /* Draw the panel's icon through the PsyQ 8x8 sprite primitive. The panel writes

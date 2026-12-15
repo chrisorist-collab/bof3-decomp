@@ -12,7 +12,8 @@ extern StepHandlers3 D_800C182C;
 extern u8            D_800C2078[];
 extern u16           D_800C2084[];
 
-extern BattleEffect*       D_801EC2E0;
+/* D_801EC2E0 */
+extern BattleEffect*       g_BattleActiveEffect;
 extern u8                  g_BossEnemyScript[];
 extern BossEnemyScriptByte g_BossEnemyActions[];
 

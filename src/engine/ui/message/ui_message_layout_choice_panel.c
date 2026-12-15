@@ -43,21 +43,21 @@ MATCH void UI_MessageLayoutChoicePanel(void) {
         } while (g_UIMessageWindow.last_row >= (row & BYTE_MASK));
     }
 
-    g_UIPanelCurrent->v.box.w       = 220;
-    height                          = count * 13;
-    g_UIPanelCurrent->v.box.h       = (s32)height + 8 + g_UIMessageWindow.last_row * 2;
-    x                               = g_UIPanelCurrent->v.box.w;
-    g_UIPanelCurrent->u.addr.unk_18 = 48;
+    g_UIPanelCurrent->v.box.w         = 220;
+    height                            = count * 13;
+    g_UIPanelCurrent->v.box.h         = (s32)height + 8 + g_UIMessageWindow.last_row * 2;
+    x                                 = g_UIPanelCurrent->v.box.w;
+    g_UIPanelCurrent->u.addr.cells[4] = 48;
     x >>= 1;
-    g_UIPanelCurrent->pos.vx        = (x + 48) * 16;
-    y                               = ((u32)g_UIPanelCurrent->v.box.h >> 1) + 120;
-    g_UIPanelCurrent->pos.vy        = (y - (height >> 1)) << 4;
-    g_UIPanelCurrent->u.addr.unk_1A = 120 - ((s32)height + g_UIMessageWindow.last_row) / 2;
-    g_UIPanelCurrent->u.addr.unk_10 = 0;
-    g_UIPanelCurrent->u.addr.unk_12 = 0;
-    g_UIPanelCurrent->u.addr.unk_14 = (g_UIPanelCurrent->v.box.w * 16) / 5;
-    g_UIPanelCurrent->u.addr.unk_16 = (g_UIPanelCurrent->v.box.h * 16) / 5;
-    count                           = 124 - ((s32)height + g_UIMessageWindow.last_row) / 2;
+    g_UIPanelCurrent->pos.vx          = (x + 48) * 16;
+    y                                 = ((u32)g_UIPanelCurrent->v.box.h >> 1) + 120;
+    g_UIPanelCurrent->pos.vy          = (y - (height >> 1)) << 4;
+    g_UIPanelCurrent->u.addr.cells[5] = 120 - ((s32)height + g_UIMessageWindow.last_row) / 2;
+    g_UIPanelCurrent->u.addr.cells[0] = 0;
+    g_UIPanelCurrent->u.addr.cells[1] = 0;
+    g_UIPanelCurrent->u.addr.cells[2] = (g_UIPanelCurrent->v.box.w * 16) / 5;
+    g_UIPanelCurrent->u.addr.cells[3] = (g_UIPanelCurrent->v.box.h * 16) / 5;
+    count                             = 124 - ((s32)height + g_UIMessageWindow.last_row) / 2;
     for (i = 0; g_UIMessageWindow.last_row >= i; i++) {
         D_801490CF[i] = count + D_801490CF[i] * 13 + i * 2;
     }

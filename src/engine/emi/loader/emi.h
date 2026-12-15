@@ -35,8 +35,9 @@ void CD_OnRead(void);
 void CD_Pause(void);
 /* func_80162F88 */
 void CD_OnPause(void);
+/* EMI_SectorIdle */
 /* func_80163230 */
-void func_80163230(void);
+void EMI_SectorIdle(void);
 /* func_80163238 */
 void EMI_SectorDecompress(void);
 /* func_8016327C */

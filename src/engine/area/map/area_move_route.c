@@ -123,7 +123,8 @@ MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) 
     return out;
 }
 
-MATCH static void func_801AC0A0(s8 tuning_delta) {
+/* func_801AC0A0 */
+MATCH static void Area_SetVelocityToSelector(s8 tuning_delta) {
     Actor* work;
     VECTOR pos;
     s8     arg;
@@ -228,7 +229,7 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
         slot  = ((u32)((g_CurrentActor - g_PartyActors) * 8)) >> 3;
         if ((((pos_x ^ (pos_x + SELF(Actor)->vel.x)) & 0x8000) != 0) ||
             ((pos_y = SELF(Actor)->pos.y.fixed, (((pos_y ^ (pos_y + delta)) & 0x8000)) != 0))) {
-            func_801A3080(g_CurrentActor, SELF(Actor)->direction & 0x7);
+            Actor_StartSlopeTurnRamp(g_CurrentActor, SELF(Actor)->direction & 0x7);
         }
         index = (s8)slot;
         old_a = g_ActorTurnRamps[index].frames_xy;
@@ -289,7 +290,7 @@ MATCH void Area_SetActorMode(ScriptState* cursor_state, s32 mode_byte, s32 value
             slot->args[0] = value_18 & BYTE_MASK;
             slot->args[1] = value_1C & BYTE_MASK;
             if (cursor_state->move_mode != 0) {
-                func_801AC0A0(extra_value);
+                Area_SetVelocityToSelector(extra_value);
             }
             cursor_state->cursor = cursor_state->cursor + 3;
             return;
@@ -304,7 +305,7 @@ MATCH void Area_SetActorMode(ScriptState* cursor_state, s32 mode_byte, s32 value
             slot->args[0]            = value_18 & BYTE_MASK;
             slot->args[1]            = value_1C & BYTE_MASK;
             if (cursor_state->move_mode != 0) {
-                func_801AC0A0(extra_value);
+                Area_SetVelocityToSelector(extra_value);
                 cursor_state->steps = 1;
             }
             cursor_state->cursor = cursor_state->cursor + 3;

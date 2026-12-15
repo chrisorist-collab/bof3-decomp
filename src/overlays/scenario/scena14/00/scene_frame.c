@@ -10,7 +10,7 @@ MATCH void Scene_RunFrame(void) {
 
 /* func_801F7014 */
 MATCH void Scene_ModeStart(void) {
-    D_80146872 = 1;
+    g_ScenarioMode = 1;
 }
 
 /* Sets up each area of the chapter on entry from the scene flags: party placement, camera, actors and pending steps. */
@@ -176,7 +176,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_ScenarioState.sub_step = 0xA;
         }
     }
-    D_80146872 = 2;
+    g_ScenarioMode = 2;
 }
 
 /* Averages each working palette colour's red, green and blue channels into a grey level and keeps the mask bit, then marks the palette for upload. */

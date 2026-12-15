@@ -405,7 +405,8 @@ extern BattleRank       D_801EB550[];
 /* D_801EBF20 */
 extern PartyMember      s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT]; /* Alternate local work entries. */
 extern u8               D_801EBF04;
-extern BattleEffect* volatile D_801EC2E0;
+/* D_801EC2E0 */
+extern BattleEffect* volatile g_BattleActiveEffect;
 extern u8  D_801EC2E4;
 /* kept: the overlays disagree on the sign of the defense word here, and Battle_PartyDamageStart's evasion update moves its code through the typed member. */
 extern u16 D_801EC2EE;
@@ -1012,18 +1013,19 @@ extern void        Battle_SlideOutMessagePanel(void);
 /* func_801EAB64 */
 extern void        Battle_DoNothing(void);
 extern volatile u8 D_801F0000[];
-/* Under TARGET_PSX, D_801EC328 and D_801EBF04 share the D_801F0000 lui base
+/* Under TARGET_PSX, g_BattleMessageWriteIndex and D_801EBF04 share the D_801F0000 lui base
  * in Battle_HasPendingMessages and Battle_AdvanceMessage; on host, read the
  * symbols directly without OOB negative indexing. */
 #define BATTLE_HAS_PENDING_MESSAGES_BODY()                                                               \
     FAKE(s16 target_offset = 0xC328u; s16 index_offset = 0xBF04u; u8 target = D_801F0000[target_offset]; \
          u8 index = D_801F0000[index_offset]; return index != target)                                    \
-    PORT(return D_801EBF04 != D_801EC328)
+    PORT(return D_801EBF04 != g_BattleMessageWriteIndex)
 #define BATTLE_ADVANCE_MESSAGE_BODY()                                                                                  \
     FAKE(u8* const base = ((u8*)&D_801F0000); s16 target_offset = 0xC328u; s16 index_offset = 0xBF04u;                 \
          u8 index = base[index_offset]; u8 target = base[target_offset]; index = (index + 1u) & 0xFu;                  \
          base[index_offset]                                                    = index; return (target ^ index) == 0u) \
-    PORT(u8 index = (D_801EBF04 + 1u) & 0xFu; u8 target = D_801EC328; D_801EBF04 = index; return (target ^ index) == 0u)
+    PORT(u8 index = (D_801EBF04 + 1u) & 0xFu; u8 target = g_BattleMessageWriteIndex; D_801EBF04 = index;               \
+         return (target ^ index) == 0u)
 /* The effect entry points this overlay calls by their fixed address. */
 void func_801EEEC8(void);
 

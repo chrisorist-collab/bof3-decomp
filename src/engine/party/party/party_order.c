@@ -21,7 +21,8 @@ MATCH u8 Party_CountOrder(u8 order) {
     return index;
 }
 
-MATCH void func_801BDBC4(void) {
+/* func_801BDBC4 */
+MATCH void Party_ReadFieldInput(void) {
     s32 i;
     s32 offset;
     s32 count;
@@ -56,7 +57,8 @@ MATCH void func_801BDBC4(void) {
     }
 }
 
-MATCH s16 func_801BDCF8(s32 x, s32 y) {
+/* func_801BDCF8 */
+MATCH s16 Party_ClampFloorHeight(s32 x, s32 y) {
     s16 floor_z;
     s16 limit;
     s32 delta;

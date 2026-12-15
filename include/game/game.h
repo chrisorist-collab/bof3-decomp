@@ -103,7 +103,7 @@ extern PaletteFade g_PaletteFades[PALETTE_FADE_COUNT];
 extern GraphicsPaletteAnimation g_PaletteAnimations[PALETTE_ANIMATION_COUNT];
 
 /* The game's area state at 0x80143F00: the area being run, the area to return to and the pending area request.
- * Game_EnterArea stores the current area, its cell type and the scroll target into last_*, and func_801B146C hands
+ * Game_EnterArea stores the current area, its cell type and the scroll target into last_*, and Actor_EndFieldStep hands
  * them back to Game_RequestAreaChange; Game_RequestAreaChange stores the request fields in the order of its
  * arguments. The members keep their own globals (several images read them with a different width or volatile). */
 typedef struct GameAreaState {
@@ -363,7 +363,8 @@ extern u8                 s_EncounterStepThresholds[16];
 extern u8                 s_MenuBattlerTypes[4];
 /* D_801CD1CC */
 extern u8                 s_RouteSlotAlternates[12];
-extern Callback           D_801CD1D8[19];
+/* D_801CD1D8 */
+extern Callback           g_PersonalActionHandlers[19];
 extern u8                 D_801CD226[];
 /* D_801CD29C */
 extern u8                 s_AreaScenePositions[8];

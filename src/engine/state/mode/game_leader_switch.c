@@ -6,7 +6,8 @@ MATCH void Game_LeaderSwitchUpdate(void) {
     g_GameLeaderSwitchStepHandlers[SELF(Actor)->header.step]();
 }
 
-MATCH static s32 func_801B1B2C(s32 x, s32 y, s32 probe_type, s32 flags) {
+/* func_801B1B2C */
+MATCH static s32 Game_LeaderSwitchTestSpot(s32 x, s32 y, s32 probe_type, s32 flags) {
     s16    value;
     s32    mode;
     s32    px;
@@ -39,7 +40,8 @@ MATCH static s32 func_801B1B2C(s32 x, s32 y, s32 probe_type, s32 flags) {
     return 0;
 }
 
-MATCH static s32 func_801B1C18(s32 x, s32 y, s32 mode) {
+/* func_801B1C18 */
+MATCH static s32 Game_LeaderSwitchTestPath(s32 x, s32 y, s32 mode) {
     s16 value;
     s32 i;
     s32 px;
@@ -114,20 +116,23 @@ MATCH void Game_LeaderSwitchGather(void) {
             }
             if (!(leader->status.field.flags.unsigned_value & 1) && slot != 0) {
                 index  = (slot - 1) * 2 + facing * 4;
-                ok     = func_801B1B2C(leader->pos.x.fixed + (s_EntityPlacementOffsets[index] << 15),
-                                       leader->pos.y.fixed + (s_EntityPlacementOffsets[index + 1] << 15), facing,
-                                       member->speed);
-                placed = (ok & BYTE_MASK) ? func_801B1C18(SPAD(0u)->cells.words[2], SPAD(0u)->cells.words[3],
-                                                          SELF(PartyMember)->speed)
-                                          : 0;
+                ok     = Game_LeaderSwitchTestSpot(leader->pos.x.fixed + (s_EntityPlacementOffsets[index] << 15),
+                                                   leader->pos.y.fixed + (s_EntityPlacementOffsets[index + 1] << 15),
+                                                   facing, member->speed);
+                placed = (ok & BYTE_MASK)
+                             ? Game_LeaderSwitchTestPath(SPAD(0u)->cells.words[2], SPAD(0u)->cells.words[3],
+                                                         SELF(PartyMember)->speed)
+                             : 0;
                 if ((ok & BYTE_MASK) && (placed & BYTE_MASK)) {
                     goto found;
                 }
-                if (!(func_801B1B2C(g_Game.members[0].pos.x.fixed, D_80145EC8, facing, SELF(PartyMember)->speed) &
+                if (!(Game_LeaderSwitchTestSpot(g_Game.members[0].pos.x.fixed, D_80145EC8, facing,
+                                                SELF(PartyMember)->speed) &
                       BYTE_MASK)) {
                     goto next;
                 }
-            } else if (!(func_801B1B2C(leader->pos.x.fixed, leader->pos.y.fixed, facing, member->speed) & BYTE_MASK)) {
+            } else if (!(Game_LeaderSwitchTestSpot(leader->pos.x.fixed, leader->pos.y.fixed, facing, member->speed) &
+                         BYTE_MASK)) {
                 goto next;
             }
         found:
@@ -232,25 +237,27 @@ MATCH void Game_LeaderSwitchPlaceMembers(void) {
             }
             if (!(g_Game.members[0].status.field.flags.unsigned_value & 1)) {
                 if (i != 0) {
-                    index  = (i - 1) * 2 + SELF(PartyMember)->facing * 4;
-                    ok     = func_801B1B2C(g_Game.members[0].pos.x.fixed + (s_EntityPlacementOffsets[index] << 15),
-                                           g_Game.members[0].pos.y.fixed + (s_EntityPlacementOffsets[index + 1] << 15),
-                                           SELF(PartyMember)->facing, SELF(PartyMember)->speed);
-                    placed = (ok & BYTE_MASK) ? func_801B1C18(g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[3],
-                                                              SELF(PartyMember)->speed)
-                                              : 0;
+                    index = (i - 1) * 2 + SELF(PartyMember)->facing * 4;
+                    ok    = Game_LeaderSwitchTestSpot(
+                        g_Game.members[0].pos.x.fixed + (s_EntityPlacementOffsets[index] << 15),
+                        g_Game.members[0].pos.y.fixed + (s_EntityPlacementOffsets[index + 1] << 15),
+                        SELF(PartyMember)->facing, SELF(PartyMember)->speed);
+                    placed = (ok & BYTE_MASK)
+                                 ? Game_LeaderSwitchTestPath(g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[3],
+                                                             SELF(PartyMember)->speed)
+                                 : 0;
                     if ((ok & BYTE_MASK) && (placed & BYTE_MASK)) {
                         goto found;
                     }
-                    func_801B1B2C(g_Game.members[0].pos.x.fixed, D_80145EC8, SELF(PartyMember)->facing,
-                                  SELF(PartyMember)->speed);
+                    Game_LeaderSwitchTestSpot(g_Game.members[0].pos.x.fixed, D_80145EC8, SELF(PartyMember)->facing,
+                                              SELF(PartyMember)->speed);
                 } else {
-                    func_801B1B2C(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed,
-                                  SELF(PartyMember)->facing, SELF(PartyMember)->speed);
+                    Game_LeaderSwitchTestSpot(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed,
+                                              SELF(PartyMember)->facing, SELF(PartyMember)->speed);
                 }
             } else {
-                func_801B1B2C(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, SELF(PartyMember)->facing,
-                              SELF(PartyMember)->speed);
+                Game_LeaderSwitchTestSpot(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed,
+                                          SELF(PartyMember)->facing, SELF(PartyMember)->speed);
             }
         found:
             SELF(PartyMember)->pos.x.fixed = g_ScratchPad.cells.words[2];
@@ -368,7 +375,7 @@ MATCH void Game_BattleGatherStart(void) {
     u8  state;
 
     if (BATTLE_IS_RANDOM()) {
-        func_801BEBB0();
+        Party_RollPreemptiveBattle();
     } else {
         index = 1;
         if (index < g_Game.party_size) {
@@ -402,11 +409,12 @@ MATCH void Game_BattleGatherWait(void) {
     }
 }
 
-MATCH void func_801B2C38(void) {
+/* func_801B2C38 */
+MATCH void Game_PersonalActionUpdate(void) {
     if (g_Game.input != 0) {
         g_Game.current->u.field.mode.unsigned_value = 0U;
     } else {
-        D_801CD1D8[g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK]();
+        g_PersonalActionHandlers[g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK]();
     }
     if (g_Game.current->u.field.mode.unsigned_value == 0) {
         Script_Request(SELF(Actor)->direction);

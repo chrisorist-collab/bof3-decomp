@@ -518,12 +518,12 @@ FAKE_ALIAS_DECL(u8* D_801485D8);
 FAKE_ALIAS_DECL(volatile u16 D_801485EC);
 FAKE_ALIAS_DECL(s16 D_801485EE);
 FAKE_ALIAS_DECL(volatile u8 D_8014862F);
-FAKE_ALIAS_DECL(volatile u8 D_80148654);
+FAKE_ALIAS_DECL(volatile u8 g_MenuSelectValue);
 extern u8                        D_80148656;
 /* Proven game-RAM base for battle state (0x80140000). Battle_ResetPartyStats already
  * references it through a local extern of this exact type. */
 /* Handle ring slot array: one u32 per 8-byte record (func_800A60DC writes
- * g_BattleMessages[(D_801EC328 - 1) & 0xF].text). */
+ * g_BattleMessages[(g_BattleMessageWriteIndex - 1) & 0xF].text). */
 extern u8*                       g_ItemCategoryIds[];
 extern u8*                       g_ItemCategoryCounts[];
 extern char                      g_MenuInventoryCountFormat[];
@@ -1138,10 +1138,10 @@ static inline void BattleRunHandlerQuad(const BattleSelectionEffectModeHandlers*
 
 /* Seed the panel task after the queued slot grid is filled. */
 static inline void Battle_SeedQueuedSlotPanel(u8 unk14, u8 unk08) {
-    g_UIPanelCurrent->u.addr.unk_14 = unk14;
-    g_UIPanelCurrent->v.gauge.w     = unk08;
-    g_UIPanelCurrent->v.gauge.h     = 0x11;
-    g_UIPanelCurrent->state         = (u8)(g_UIPanelCurrent->state + 1);
+    g_UIPanelCurrent->u.addr.cells[2] = unk14;
+    g_UIPanelCurrent->v.gauge.w       = unk08;
+    g_UIPanelCurrent->v.gauge.h       = 0x11;
+    g_UIPanelCurrent->state           = (u8)(g_UIPanelCurrent->state + 1);
 }
 
 /* Add the queued text message and advance the battle UI state. The member declares temp. */

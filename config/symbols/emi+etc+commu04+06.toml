@@ -2,7 +2,7 @@
 g_Commu04ItemPanel = { addr = 0x80148330, type = "MenuChoicePanel", size = 0x40, alias = true, source = "g_UIPanelTasks[0] as the item choice panel func_801D0D4C steps: retail reads its members absolute." }
 g_EmiOverlayHeader = { addr = 0x801D0C00, type = "OverlayHeader", size = 0x4, source = "The overlay's payload prologue: the overlay id word the EMI loader compares with the archive's table of contents." }
 Fairy_UpdateCopyShop = { addr = 0x801D0C04, type = "func", source = "Overlay entry of the commu04 scene: dispatches g_Commu04StepHandlers, then refreshes the menu panels." }
-Fairy_UpdateCopyShopSteps = { addr = 0x801D0C5C, type = "func", source = "Step 0 of the copy shop: dispatches its sub-steps on D_801F294D." }
+Fairy_UpdateCopyShopSteps = { addr = 0x801D0C5C, type = "func", source = "Step 0 of the copy shop: dispatches its sub-steps on g_CommuSubStep." }
 Fairy_AskCopyItem = { addr = 0x801D0C98, type = "func", source = "Copy shop sub-step: shows PICK_ITEM." }
 Fairy_OpenCopyItemPanel = { addr = 0x801D0CF4, type = "func", source = "Copy shop sub-step: opens the item panel once the message ends." }
 Fairy_PickCopyItem = { addr = 0x801D0D4C, type = "func", source = "Copy shop sub-step: the item panel walks the list and confirm stores the pick." }
@@ -12,5 +12,7 @@ Fairy_StartCopyJob = { addr = 0x801D1568, type = "func", source = "Copy shop sub
 Fairy_AskChooseOtherItem = { addr = 0x801D1628, type = "func", source = "Copy shop sub-step: shows ASK_CHOOSE_OTHER." }
 Fairy_EndCommuScene = { addr = 0x801D1670, type = "func", source = "Last slot of g_Commu04StepHandlers; adds 1 to g_SceneEventStep unless g_GameRequest is GAME_REQUEST_MESSAGE." }
 Fairy_SetupCopyItemPanel = { addr = 0x801D16A4, type = "func", source = "Fills the two panel tasks of the item picker." }
-g_Commu04StepHandlers = { addr = 0x801D1750, type = "Callback", size = 0x8, source = "the 2 step handlers of the commu04 scene, called by func_801D0C04 (the overlay entry) and indexed by the commu step byte D_801F294C" }
-g_Commu04Step0StepHandlers = { addr = 0x801D1758, type = "Callback", size = 0x1C, source = "7 sub-step handlers of step 0 of the commu04 scene, called by func_801D0C5C (the step 0 handler) and indexed by the commu sub-step byte D_801F294D" }
+g_Commu04StepHandlers = { addr = 0x801D1750, type = "Callback", size = 0x8, source = "the 2 step handlers of the commu04 scene, called by func_801D0C04 (the overlay entry) and indexed by the commu step byte g_CommuStep" }
+g_Commu04Step0StepHandlers = { addr = 0x801D1758, type = "Callback", size = 0x1C, source = "7 sub-step handlers of step 0 of the commu04 scene, called by func_801D0C5C (the step 0 handler) and indexed by the commu sub-step byte g_CommuSubStep" }
+g_CommuStep = { addr = 0x801F294C, type = "u8", size = 0x1, source = "Fairy Village (commu) scene primary step index." }
+g_CommuSubStep = { addr = 0x801F294D, type = "u8", size = 0x1, source = "Fairy Village (commu) scene sub-step index." }

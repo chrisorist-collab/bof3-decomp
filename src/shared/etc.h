@@ -44,7 +44,7 @@ FAKE_ALIAS_DECL(s8 D_8014849A);
 FAKE_ALIAS_DECL(s8 D_80148600);
 FAKE_ALIAS_DECL(u8 D_8014860A);
 FAKE_ALIAS_DECL(u8 D_8014860B);
-FAKE_ALIAS_DECL(u8 D_80148655);
+FAKE_ALIAS_DECL(u8 g_MenuSelectRow);
 /* D_801EC628 */
 extern SpriteRunPart g_MenuStatFrameLeft[14];
 /* D_801EC654 */
@@ -82,7 +82,8 @@ extern u8*         D_801F2948;
 /* Bate and Shisu read scenario_id from the resident scenario record. */
 struct ScenarioState;
 
-bool func_801B6470(s32 unused);
+/* func_801B6470 */
+bool Game_TryWorldMapExit(s32 unused);
 void func_801D0C04(void);
 void func_801D0C10(void);
 void func_801D0C2C(void);

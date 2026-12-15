@@ -4,7 +4,7 @@
 /* func_801991B8 */
 MATCH void Area_RunFrame(void) {
     Actor_UpdateScrollMode();
-    func_8015A7E8();
+    Area_StepPartyActors();
     Party_RunFrame();
     Actor_RunInteractions();
     Camera_Update();
@@ -22,7 +22,7 @@ MATCH void Area_RunScenarioFrame(void) {
     Game_ScenarioUpdate();
     UI_PanelUpdateTasks();
     Actor_UpdateScrollMode();
-    func_8015A7E8();
+    Area_StepPartyActors();
     Party_RunFrame();
     Actor_RunInteractions();
     Camera_Update();

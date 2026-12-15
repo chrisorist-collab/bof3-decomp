@@ -102,7 +102,7 @@ MATCH void Battle_TurnLearnMessage(void) {
         do {
             (*selection)++;
             action_ref = g_Battle.action;
-            mask       = D_801CA71C[action_ref->ability_id].mask;
+            mask       = g_AbilityTraits[action_ref->ability_id].mask;
             if (mask & 0x200) {
                 if (!(g_Game.members[*selection - 1].u.turn.damage_flags.value & BATTLER_DAMAGE_LEARNING)) {
                     continue;

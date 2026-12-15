@@ -1,6 +1,6 @@
 ["emi/etc/commu03/06"]
 g_EmiOverlayHeader = { addr = 0x801D0C00, type = "OverlayHeader", size = 0x4, source = "The overlay's payload prologue: the overlay id word the EMI loader compares with the archive's table of contents." }
-Fairy_RunMusicRoom = { addr = 0x801D0C44, type = "func", source = "Overlay entry of the commu03 scene: dispatches g_Commu03StepHandlers on the step byte D_801F294C." }
+Fairy_RunMusicRoom = { addr = 0x801D0C44, type = "func", source = "Overlay entry of the commu03 scene: dispatches g_Commu03StepHandlers on the step byte g_CommuStep." }
 Fairy_RunMusicRoomOpen = { addr = 0x801D0C80, type = "func", source = "Step 0 of the music room: dispatches the setup and slide-in sub-steps." }
 Fairy_InitMusicRoom = { addr = 0x801D0CBC, type = "func", source = "Music room sub-step: copies the party names to the text variables and saves the playing BGM." }
 Fairy_SlideInMusicRoom = { addr = 0x801D0D60, type = "func", source = "Music room sub-step: slides the window in." }
@@ -14,7 +14,9 @@ Fairy_SlideOutMusicRoom = { addr = 0x801D1184, type = "func", source = "Music ro
 Fairy_EndCommuScene = { addr = 0x801D121C, type = "func", source = "Last slot of g_Commu03Step2StepHandlers; adds 1 to g_SceneEventStep unless g_GameRequest is GAME_REQUEST_MESSAGE." }
 Fairy_DrawMusicRoom = { addr = 0x801D1250, type = "func", source = "Draws the music room window: the track title, the volume labels and the left and right volume bars." }
 Fairy_DrawFontText = { addr = 0x801D1714, type = "func", source = "Draws a text string with the font sheet sprites." }
-g_Commu03StepHandlers = { addr = 0x801D18C8, type = "Callback", size = 0xC, source = "the 3 step handlers of the commu03 scene, called by func_801D0C44 (the overlay entry) and indexed by the commu step byte D_801F294C" }
-g_Commu03Step0StepHandlers = { addr = 0x801D18D4, type = "Callback", size = 0x8, source = "2 sub-step handlers of step 0 of the commu03 scene, called by func_801D0C80 (the step 0 handler) and indexed by the commu sub-step byte D_801F294D" }
-g_Commu03Step1StepHandlers = { addr = 0x801D18DC, type = "Callback", size = 0x8, source = "2 sub-step handlers of step 1 of the commu03 scene, called by func_801D0DEC (the step 1 handler) and indexed by the commu sub-step byte D_801F294D" }
-g_Commu03Step2StepHandlers = { addr = 0x801D18E4, type = "Callback", size = 0x10, source = "4 sub-step handlers of step 2 of the commu03 scene, called by func_801D1058 (the step 2 handler) and indexed by the commu sub-step byte D_801F294D" }
+g_Commu03StepHandlers = { addr = 0x801D18C8, type = "Callback", size = 0xC, source = "the 3 step handlers of the commu03 scene, called by func_801D0C44 (the overlay entry) and indexed by the commu step byte g_CommuStep" }
+g_Commu03Step0StepHandlers = { addr = 0x801D18D4, type = "Callback", size = 0x8, source = "2 sub-step handlers of step 0 of the commu03 scene, called by func_801D0C80 (the step 0 handler) and indexed by the commu sub-step byte g_CommuSubStep" }
+g_Commu03Step1StepHandlers = { addr = 0x801D18DC, type = "Callback", size = 0x8, source = "2 sub-step handlers of step 1 of the commu03 scene, called by func_801D0DEC (the step 1 handler) and indexed by the commu sub-step byte g_CommuSubStep" }
+g_Commu03Step2StepHandlers = { addr = 0x801D18E4, type = "Callback", size = 0x10, source = "4 sub-step handlers of step 2 of the commu03 scene, called by func_801D1058 (the step 2 handler) and indexed by the commu sub-step byte g_CommuSubStep" }
+g_CommuStep = { addr = 0x801F294C, type = "u8", size = 0x1, source = "Fairy Village (commu) scene primary step index." }
+g_CommuSubStep = { addr = 0x801F294D, type = "u8", size = 0x1, source = "Fairy Village (commu) scene sub-step index." }

@@ -122,8 +122,8 @@ typedef struct SaveData {
         ability_stock[ABILITY_STOCK_SLOT_COUNT]; /* the abilities the party carries unequipped, packed to the front */
     /* 0xC14 */ u8              fishing_rank;    /* D_801454EC */
     /* 0xC15 */ u8              unk_C15[5];
-    /* 0xC1A */ u8              world_banner_state; /* D_801454F2 */
-    /* 0xC1B */ u8              unk_C1B;
+    /* 0xC1A */ u8              world_banner_state;   /* D_801454F2 */
+    /* 0xC1B */ u8              master_battle_streak; /* Fahl's 30-battle streak without resting at an inn */
     /* 0xC1C */ u8              battle_ability_cursors[PARTY_SLOT_COUNT][3]; /* D_801454F4 */
     /* 0xC25 */ u8              battle_item_category;                        /* D_801454FD */
     /* 0xC26 */ u8              battle_item_page;                            /* D_801454FE */

@@ -15,7 +15,7 @@
 #define ENCOUNTER_SPAWN_OFFSET_COUNT 50
 #define ENTITY_SPAWN_SEARCH_COUNT    (ENCOUNTER_SPAWN_OFFSET_COUNT - 1)
 
-/* Eight-byte area entry: the area id it applies to, then the map id and the x and y that func_801B6470 stages for the transition. */
+/* Eight-byte area entry: the area id it applies to, then the map id and the x and y that Game_TryWorldMapExit stages for the transition. */
 typedef struct WorldMapDestination {
     u16 area_id;
     u16 map_id;
@@ -25,7 +25,7 @@ typedef struct WorldMapDestination {
 
 ASSERT_SIZE(WorldMapDestination, 0x8);
 
-/* One of five source slots; func_801C0F9C reads the four bytes. */
+/* One of five source slots; Game_GatherSelectMember reads the four bytes. */
 typedef struct SlotSource {
     u8 unk_00;
     u8 unk_01;
@@ -132,7 +132,8 @@ extern Pos2                g_CameraEncounterOffsets[5];
 extern PartySlot           D_801CD944[3];
 
 /* func_801A17A0 */
-s32 func_801ACE9C(s32 index);
+/* func_801ACE9C */
+s32 Area_GetSceneActorDefId(s32 index);
 /* func_801A79A4 */
 
 #endif

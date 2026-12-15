@@ -15,17 +15,17 @@ MATCH void Menu_InnOpen(void) {
 
     /* The state byte is read before the delay counter is stored: the original schedule interleaves the two accesses in that order. */
     count              = g_MenuPhaseSubStep;
-    D_80148654         = 4;
+    g_MenuSelectValue  = 4;
     g_MenuPhaseSubStep = count + 1;
     D_801E60F0         = 0;
     g_MenuPhaseState   = 0;
     if (g_GameArea.request_flags == AREA_LOAD_FLAG_SHOP || g_GameArea.area_id == AREA_ID_BLACK_SHIP ||
         g_GameArea.area_id == AREA_ID_BOAT_AFTER_BLACK_SHIP || g_GameArea.area_id == AREA_ID_DESERT_ENTRANCE_CAMP) {
-        selection  = D_8014865C;
-        D_8014865C = -2;
-        D_8014865F = selection;
+        selection       = g_MenuFontParam;
+        g_MenuFontParam = -2;
+        D_8014865F      = selection;
     }
-    if (D_8014865C == -2) {
+    if (g_MenuFontParam == -2) {
         g_MenuPhaseSubStep = 3;
         g_MenuPhaseState   = 0;
     }
@@ -45,7 +45,7 @@ MATCH void Menu_InnMenuHeaderIn(void) {
     u8  count;
     u8  next;
 
-    counter = &D_80148654;
+    counter = &g_MenuSelectValue;
     cursor  = *counter;
     Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - cursor * 20) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT,
                        g_SaveData.window_style);
@@ -53,10 +53,10 @@ MATCH void Menu_InnMenuHeaderIn(void) {
     count--;
     *counter = count;
     if (count == 0) {
-        next             = g_MenuPhaseState;
-        D_8014865B       = 1;
-        g_MenuPhaseState = next + 1;
-        if (D_8014865C != -1) {
+        next              = g_MenuPhaseState;
+        g_MenuYesNoCursor = 1;
+        g_MenuPhaseState  = next + 1;
+        if (g_MenuFontParam != -1) {
             UI_MessageRequest(MSG_SYSTEM_ASK_WHAT_TO_DO_ALT);
         }
     }
@@ -67,16 +67,16 @@ MATCH void Menu_InnMenuAskStay(void) {
     u8 count;
 
     MENU_DRAW_HEADER();
-    if (D_8014865C != -1) {
+    if (g_MenuFontParam != -1) {
         TEXT_Format(g_UITextFormatBuffer, D_801D0C1C, D_80148699 * 10);
         UI_MessageSetVariable(0, 8, g_UITextFormatBuffer);
         WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA1);
         Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_SaveData.zenny);
     }
     if (g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM) {
-        count            = g_MenuPhaseState;
-        D_80148654       = 6;
-        g_MenuPhaseState = count + 1;
+        count             = g_MenuPhaseState;
+        g_MenuSelectValue = 6;
+        g_MenuPhaseState  = count + 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
 }
@@ -86,10 +86,10 @@ MATCH void Menu_InnMenuChoiceIn(void) {
     u8* counter;
     u8  count;
 
-    counter = &D_80148654;
+    counter = &g_MenuSelectValue;
     Menu_InnDrawChoiceWindow(0x6E - *counter * 48, 0x4C);
     MENU_DRAW_HEADER();
-    if (D_8014865C != -1) {
+    if (g_MenuFontParam != -1) {
         WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA1);
         Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_SaveData.zenny);
     }
@@ -110,7 +110,7 @@ MATCH void Menu_InnMenuChooseStay(void) {
 
     Menu_InnDrawChoiceWindow(0x6E, 0x4C);
     MENU_DRAW_HEADER();
-    if (D_8014865C != -1) {
+    if (g_MenuFontParam != -1) {
         WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA1);
         Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_SaveData.zenny);
     }
@@ -132,9 +132,9 @@ MATCH void Menu_InnMenuChooseStay(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        mode       = D_801E60F0;
-        D_80148654 = 0;
-        D_801E60F4 = 0;
+        mode              = D_801E60F0;
+        g_MenuSelectValue = 0;
+        D_801E60F4        = 0;
         if (mode == 0) {
             rate = &D_80148699;
             gold = &g_SaveData.zenny;
@@ -156,8 +156,8 @@ MATCH void Menu_InnMenuChooseStay(void) {
         return;
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-    D_80148654 = 0;
-    D_801E60F4 = 1;
+    g_MenuSelectValue = 0;
+    D_801E60F4        = 1;
     g_MenuPhaseState += 2;
 }
 
@@ -165,7 +165,7 @@ MATCH void Menu_InnMenuChooseStay(void) {
 MATCH void Menu_InnMenuNoMoney(void) {
     Menu_InnDrawChoiceWindow(0x6E, 0x4C);
     MENU_DRAW_HEADER();
-    if (D_8014865C != -1) {
+    if (g_MenuFontParam != -1) {
         Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_SaveData.zenny);
     }
     WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA2);
@@ -181,10 +181,10 @@ MATCH void Menu_InnMenuChoiceOut(void) {
     s8  count;
     s16 incr;
 
-    counter = &D_80148654;
+    counter = &g_MenuSelectValue;
     Menu_InnDrawChoiceWindow(*counter * 48 + 0x6E, 0x4C);
     MENU_DRAW_HEADER();
-    if (D_8014865C != -1) {
+    if (g_MenuFontParam != -1) {
         Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_SaveData.zenny);
     }
     count    = *counter;
@@ -226,11 +226,11 @@ MATCH void Menu_InnRestFadeOut(void) {
     u8  count;
 
     MENU_DRAW_HEADER();
-    if (D_8014865C != -1) {
+    if (g_MenuFontParam != -1) {
         WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA4);
     }
-    count      = D_80148654 - 1;
-    D_80148654 = count;
+    count             = g_MenuSelectValue - 1;
+    g_MenuSelectValue = count;
     if ((count & BYTE_MASK) == 0) {
         g_MenuPhaseState += 1;
         UI_ModeSet(UI_MODE_FADE_OUT);
@@ -253,7 +253,7 @@ MATCH void Menu_InnRestWaitFade(void) {
         Shop_ClearScreenTile();
         counter = &g_MenuStep.state;
         *counter += 1;
-    } else if (D_8014865C != -1) {
+    } else if (g_MenuFontParam != -1) {
         MENU_DRAW_HEADER();
         WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA4);
     }
@@ -265,9 +265,9 @@ MATCH void Menu_InnRestPlayJingle(void) {
 
     Shop_ClearScreenTile();
     SND_XAStartStream(0, 1);
-    count            = g_MenuPhaseState;
-    D_80148654       = 0x96;
-    g_MenuPhaseState = count + 1;
+    count             = g_MenuPhaseState;
+    g_MenuSelectValue = 0x96;
+    g_MenuPhaseState  = count + 1;
 }
 
 /* func_801D43F0 */
@@ -282,11 +282,11 @@ MATCH void Menu_InnRestAskSave(void) {
     MENU_DRAW_HEADER();
     if (WINDOW_EFFECT_IDLE()) {
         Shop_RestoreParty(1);
-        D_8014865B           = 1;
+        g_MenuYesNoCursor    = 1;
         g_MenuPhaseState     = g_MenuPhaseState + 1;
         g_InputRepeatButtons = 0;
         g_InputRepeatDelay   = 0;
-        if (D_8014865C != -1) {
+        if (g_MenuFontParam != -1) {
             UI_MessageRequest(MSG_SYSTEM_ASK_SAVE_MORNING);
         }
         for (i = 0; i < 4; i++) {
@@ -302,7 +302,7 @@ MATCH void Menu_InnRestWaitSaveAnswer(void) {
     s32 confirm;
 
     MENU_DRAW_HEADER();
-    if (D_8014865C != -1) {
+    if (g_MenuFontParam != -1) {
         confirm = g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM;
     } else {
         WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x1D);
@@ -318,14 +318,14 @@ MATCH void Menu_InnRestEnd(void) {
     u8 count;
 
     MENU_DRAW_HEADER();
-    if (D_8014865B == 0) {
+    if (g_MenuYesNoCursor == 0) {
         count              = g_MenuPhaseSubStep;
-        D_80148654         = 0;
+        g_MenuSelectValue  = 0;
         g_MenuPhaseState   = 0;
         g_MenuPhaseSubStep = count + 2;
     } else {
         count              = g_MenuPhaseSubStep;
-        D_80148654         = 0;
+        g_MenuSelectValue  = 0;
         g_MenuPhaseState   = 0;
         g_MenuPhaseSubStep = count + 1;
     }
@@ -357,13 +357,13 @@ MATCH void Menu_SaveWaitCardCheck(void) {
     D_801E6110 = 0;
     D_801E60EC = SAVE_WAIT_CARD_CHECK;
     MENU_DRAW_HEADER();
-    D_801E6080 = 0;
+    D_801E6080        = 0;
     /* Pointer form: retail keeps one base register across the counter read and the store, which symbol accesses would re-materialize. */
-    state      = &g_MenuStep.state;
-    count      = *state;
-    *state     = 0x13;
-    D_80148654 = 2;
-    D_801E6094 = count + 1;
+    state             = &g_MenuStep.state;
+    count             = *state;
+    *state            = 0x13;
+    g_MenuSelectValue = 2;
+    D_801E6094        = count + 1;
 }
 
 /* func_801D47AC */
@@ -403,9 +403,9 @@ MATCH void Menu_SaveCheckCards(void) {
         D_801E60F8       = 0;
         return;
     }
-    count            = g_MenuPhaseState;
-    D_80148654       = 4;
-    g_MenuPhaseState = count + 1;
+    count             = g_MenuPhaseState;
+    g_MenuSelectValue = 4;
+    g_MenuPhaseState  = count + 1;
 }
 
 /* func_801D4970 */
@@ -413,7 +413,7 @@ MATCH void Menu_SavePortTabsIn(void) {
     u8* counter;
     u8  count;
 
-    counter = &D_80148654;
+    counter = &g_MenuSelectValue;
     count   = *counter;
     if (count == 4) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
@@ -453,12 +453,12 @@ MATCH void Menu_SaveChoosePort(void) {
     }
     pad = &g_PadStates[0].pressed;
     if ((*pad & g_InputMasks[MENU_INPUT_CONFIRM]) != 0) {
-        D_801E60EC = SAVE_WAIT_SCAN;
-        mode       = &g_MenuStep.state;
-        count      = *mode;
-        *mode      = 0x13;
-        D_80148654 = 2;
-        D_801E6094 = count + 1;
+        D_801E60EC        = SAVE_WAIT_SCAN;
+        mode              = &g_MenuStep.state;
+        count             = *mode;
+        *mode             = 0x13;
+        g_MenuSelectValue = 2;
+        D_801E6094        = count + 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
     }
     if ((*pad & g_InputMasks[MENU_INPUT_CANCEL]) != 0) {
@@ -501,7 +501,7 @@ MATCH void Menu_SavePortTabsOut(void) {
     u8* counter;
     u8  count;
 
-    counter = &D_80148654;
+    counter = &g_MenuSelectValue;
     SAVE_DrawPortTabs(98 + *counter * 48, 76, D_801E60F8, g_SaveCardPort, 1);
     MENU_DRAW_HEADER();
     count    = *counter + 1;
@@ -520,7 +520,7 @@ MATCH void Menu_SaveSlotsIn(void) {
     u8* counter;
     u8  count;
 
-    counter = &D_80148654;
+    counter = &g_MenuSelectValue;
     count   = *counter;
     if (count == 4) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
@@ -568,16 +568,16 @@ MATCH void Menu_SaveChooseSlot(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         if (g_SaveSlots[g_SaveSlotFirst].bytes.card_index == GAME_NONE) {
             if (D_801E60FC != 0) {
-                D_8014865B       = 0;
-                g_MenuPhaseState = 0xD;
+                g_MenuYesNoCursor = 0;
+                g_MenuPhaseState  = 0xD;
             } else {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                 g_MenuPhaseState = 0xC;
                 g_SaveCardStatus = CARD_EVENT_CAPACITY;
             }
         } else {
-            D_8014865B       = 0;
-            g_MenuPhaseState = g_MenuPhaseState + 1;
+            g_MenuYesNoCursor = 0;
+            g_MenuPhaseState  = g_MenuPhaseState + 1;
         }
     } else if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -593,13 +593,13 @@ MATCH void Menu_SaveConfirmOverwrite(void) {
     WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x9F);
     SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
     if ((Menu_ChooseYesNo() & BYTE_MASK) != 0) {
-        if (D_8014865B != 0) {
+        if (g_MenuYesNoCursor != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-            count            = g_MenuPhaseState;
-            D_801E60EC       = SAVE_WAIT_OVERWRITE;
-            g_MenuPhaseState = 0x13;
-            D_80148654       = 2;
-            D_801E6094       = ++count;
+            count             = g_MenuPhaseState;
+            D_801E60EC        = SAVE_WAIT_OVERWRITE;
+            g_MenuPhaseState  = 0x13;
+            g_MenuSelectValue = 2;
+            D_801E6094        = ++count;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             g_MenuPhaseState--;
@@ -627,10 +627,10 @@ MATCH void Menu_SaveOverwriteSlot(void) {
             TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
             if (SAVE_AccessFile(1, g_UITextFormatBuffer, 2, SAVE_FILE_SIZE, 0) != -1) {
                 Menu_SaveCopySlotRow(g_SaveSlotFirst, name - 0x7A);
-                g_SaveCardStatus = SAVE_WRITE_STATUS_SAVED;
-                g_MenuStep.state = 0xC;
-                D_80148654       = 0x3C;
-                D_801E60F0       = 2;
+                g_SaveCardStatus  = SAVE_WRITE_STATUS_SAVED;
+                g_MenuStep.state  = 0xC;
+                g_MenuSelectValue = 0x3C;
+                D_801E60F0        = 2;
                 return;
             }
         }
@@ -645,7 +645,7 @@ MATCH void Menu_SaveSlotsOut(void) {
     u8  step;
 
     MENU_DRAW_HEADER();
-    cursor = &D_80148654;
+    cursor = &g_MenuSelectValue;
     SAVE_DrawSlots((*cursor * 0x50 + SAVE_SLOTS_X), SAVE_SLOTS_Y, 0);
     step    = *cursor + 1;
     *cursor = step;
@@ -672,10 +672,10 @@ MATCH void Menu_SaveReportResult(void) {
             resource = 3;
             break;
         case CARD_EVENT_NEW:
-            resource    = 4;
-            D_801E607C  = 0;
-            D_8014865B  = 0;
-            panel_timer = 15;
+            resource          = 4;
+            D_801E607C        = 0;
+            g_MenuYesNoCursor = 0;
+            panel_timer       = 15;
             break;
         case CARD_EVENT_ERROR:
             resource = 5;
@@ -690,7 +690,7 @@ MATCH void Menu_SaveReportResult(void) {
             SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
             g_SaveSlotCount                 = 3;
             D_801E60FC                      = 0xF;
-            D_8014865B                      = 0;
+            g_MenuYesNoCursor               = 0;
             g_SaveSlotFirst                 = 0;
             g_SaveSlots[2].bytes.card_index = GAME_NONE;
             g_SaveSlots[1].bytes.card_index = GAME_NONE;
@@ -717,7 +717,7 @@ MATCH void Menu_SaveReportResult(void) {
             SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
             g_SaveSlotCount                 = 3;
             D_801E60FC                      = 0xF;
-            D_8014865B                      = 0;
+            g_MenuYesNoCursor               = 0;
             g_SaveSlotFirst                 = 0;
             g_SaveSlots[2].bytes.card_index = GAME_NONE;
             g_SaveSlots[1].bytes.card_index = GAME_NONE;
@@ -747,8 +747,8 @@ MATCH void Menu_SaveReportResult(void) {
     }
     if ((g_PadStates[0].pressed != 0) ||
         (((g_SaveCardStatus == SAVE_WRITE_STATUS_CREATED) || (g_SaveCardStatus == SAVE_WRITE_STATUS_SAVED)) &&
-         (timer_p = &D_80148654, next = *timer_p - 1, *timer_p = next, ((next & BYTE_MASK) == 0)))) {
-        D_80148654 = 0;
+         (timer_p = &g_MenuSelectValue, next = *timer_p - 1, *timer_p = next, ((next & BYTE_MASK) == 0)))) {
+        g_MenuSelectValue = 0;
         if ((g_SaveCardStatus != SAVE_WRITE_STATUS_SAVED) && (g_SaveCardStatus != SAVE_WRITE_STATUS_CREATED)) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         }
@@ -765,13 +765,13 @@ MATCH void Menu_SaveConfirmCreate(void) {
     WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x90);
     SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
     if (Menu_ChooseYesNo() & BYTE_MASK) {
-        if (D_8014865B != 0) {
+        if (g_MenuYesNoCursor != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-            prev             = g_MenuPhaseState;
-            D_801E60EC       = SAVE_WAIT_CREATE;
-            g_MenuPhaseState = 0x13;
-            D_80148654       = 2;
-            D_801E6094       = prev + 1;
+            prev              = g_MenuPhaseState;
+            D_801E60EC        = SAVE_WAIT_CREATE;
+            g_MenuPhaseState  = 0x13;
+            g_MenuSelectValue = 2;
+            D_801E6094        = prev + 1;
             return;
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -806,10 +806,10 @@ MATCH void Menu_SaveCreateSlot(void) {
                 D_801E610C += 1;
             }
             if (SAVE_AccessFile(1, date_label, 2, SAVE_FILE_SIZE, 0) != -1) {
-                g_SaveCardStatus = SAVE_WRITE_STATUS_CREATED;
-                g_MenuStep.state = 0xC;
-                D_80148654       = 0x3C;
-                D_801E60F0       = 2;
+                g_SaveCardStatus  = SAVE_WRITE_STATUS_CREATED;
+                g_MenuStep.state  = 0xC;
+                g_MenuSelectValue = 0x3C;
+                D_801E60F0        = 2;
                 return;
             }
         }
@@ -830,7 +830,7 @@ MATCH void Menu_SaveAskFormat(void) {
     WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x91);
     SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
     if ((Menu_ChooseYesNo() & BYTE_MASK) != 0) {
-        flag = &D_8014865B;
+        flag = &g_MenuYesNoCursor;
         if (*flag != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             count = g_MenuStep.state;
@@ -852,13 +852,13 @@ MATCH void Menu_SaveConfirmFormat(void) {
     WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x92);
     SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
     if (Menu_ChooseYesNo() & BYTE_MASK) {
-        if (D_8014865B != 0) {
+        if (g_MenuYesNoCursor != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-            prev             = g_MenuPhaseState;
-            D_801E60EC       = SAVE_WAIT_FORMAT;
-            g_MenuPhaseState = 0x13;
-            D_80148654       = 2;
-            D_801E6094       = prev + 1;
+            prev              = g_MenuPhaseState;
+            D_801E60EC        = SAVE_WAIT_FORMAT;
+            g_MenuPhaseState  = 0x13;
+            g_MenuSelectValue = 2;
+            D_801E6094        = prev + 1;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             g_MenuPhaseState = 4;
@@ -893,16 +893,16 @@ MATCH void Menu_SaveAskNext(void) {
     MENU_DRAW_HEADER();
     panel_state  = &g_MenuPhaseState;
     *panel_state = 0;
-    if (D_801E60F0 == 2 || D_8014865C == -2) {
+    if (D_801E60F0 == 2 || g_MenuFontParam == -2) {
         if (g_SysThreads[0].tail.game_entry.pad_29[3] != 0 && D_801E6110 == 0) {
             g_InputRepeatButtons = 0;
             g_InputRepeatDelay   = 0;
-            D_8014865B           = 0;
+            g_MenuYesNoCursor    = 0;
             *panel_state         = 0x14;
             UI_MessageRequest(MSG_SYSTEM_ASK_WHAT_TO_DO);
         } else {
             count              = g_MenuPhaseSubStep;
-            D_80148654         = 0;
+            g_MenuSelectValue  = 0;
             g_MenuPhaseSubStep = count + 1;
         }
     } else {

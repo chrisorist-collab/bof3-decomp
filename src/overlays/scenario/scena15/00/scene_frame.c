@@ -572,13 +572,13 @@ MATCH static void Scene_HighlightMyriaActors(void) {
 
     actor = SELF(Actor);
     for (i = 0; i < ACTOR_COUNT; i++) {
-        if (func_801ACE9C(g_Actors[i].script_section) == 0x261) {
+        if (Area_GetSceneActorDefId(g_Actors[i].script_section) == 0x261) {
             work = &g_Actors[i];
             SELF_SET(work);
             work->draw_layer = 3;
             Area_AddGridActor();
         }
-        if (func_801ACE9C(g_Actors[i].script_section) == 0x308 && SYS_TestFlag(g_SceneFlags, 0x11)) {
+        if (Area_GetSceneActorDefId(g_Actors[i].script_section) == 0x308 && SYS_TestFlag(g_SceneFlags, 0x11)) {
             work = &g_Actors[i];
             SELF_SET(work);
             work->draw_layer = 3;
@@ -997,7 +997,7 @@ void Scene_BeginSampleFight(u8 point);
 
 /* func_801F9CE8 */
 MATCH void Scene_ModeStart(void) {
-    D_80146872 = 1;
+    g_ScenarioMode = 1;
 }
 
 /* Sets up the scene of the area being entered. */
@@ -1154,7 +1154,7 @@ MATCH void Scene_ModeEnterArea(void) {
             g_AreaDrawFlags   = AREA_DRAW_ALL_FLAGS;
         }
     }
-    D_80146872 = 2;
+    g_ScenarioMode = 2;
 }
 
 /* func_801FA6BC */

@@ -213,11 +213,11 @@ void Fairy_DrawMemberGrid(void);
  * the overlay is ready and step the scene event. A statement macro: the member declares s32 bgm_offset
  * and u8* step. */
 #define COMMU02_START_SCENE_BGM()                                                                                  \
-    if (D_801F294D == 0) {                                                                                         \
+    if (g_CommuSubStep == 0) {                                                                                     \
         if (g_GameRequest != GAME_REQUEST_MESSAGE) {                                                               \
             SND_SeqStop(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence); \
             SND_BGMRequest(g_Commu02SavedBGM);                                                                     \
-            D_801F294D += 1;                                                                                       \
+            g_CommuSubStep += 1;                                                                                   \
         }                                                                                                          \
     } else if (EMI_IsReady() != 0) {                                                                               \
         SND_BGMPlay(g_Commu02SavedBGM, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);                              \

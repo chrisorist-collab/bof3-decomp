@@ -87,14 +87,16 @@ MATCH void Area_CellDrawNone(void) {
 }
 
 /* Keeps the low 24 bits of the word at record and forces its top byte to 0x25, then runs the (MAP_BUNDLE_BASE + 0x00)-bundle list entry that g_AreaMapBundle.object_list_28 plus the word's low halfword selects. */
-MATCH void func_80157644(u32* record, s32 unused_x, s32 unused_y) {
+/* func_80157644 */
+MATCH void Area_RetagBundle25AndRun(u32* record, s32 unused_x, s32 unused_y) {
     u32 word;
 
     SLUS_RETAG_BUNDLE_AND_RUN(0x25000000);
 }
 
 /* Keeps the low 24 bits of the word at record and forces its top byte to 0x23, then runs the (MAP_BUNDLE_BASE + 0x00)-bundle list entry that g_AreaMapBundle.object_list_28 plus the word's low halfword selects. */
-MATCH void func_801576A0(u32* record, s32 unused_x, s32 unused_y) {
+/* func_801576A0 */
+MATCH void Area_RetagBundle23AndRun(u32* record, s32 unused_x, s32 unused_y) {
     u32 word;
 
     SLUS_RETAG_BUNDLE_AND_RUN(0x23000000);
@@ -118,7 +120,8 @@ typedef union AreaPatchWord {
 } AreaPatchWord;
 
 /* Applies a cell patch list. */
-MATCH void func_801576FC(u8* record) {
+/* func_801576FC */
+MATCH void Area_ApplyCellPatches(u8* record) {
     AreaPatchWord* list = (AreaPatchWord*)record;
     AreaPatchWord* entry;
     POLY_FT4*      prim;
@@ -359,13 +362,31 @@ MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
     }
 }
 
-/* Mirrors bit 0 of g_ScenarioState.flags_01 into D_8014933C, walks the bundle's opcode list g_AreaMapBundle.opcode_list_offset through the g_BundleOpcodes handlers (opcode = low six bits of byte +3, byte +2 the stride), marks the palette dirty via Area_PaletteCycle, then walks g_AreaMapBundle.object_list_28 through func_801576FC; both stop at a zero terminator. */
+typedef union AreaBundleRecordWord {
+    u32 word;
+    u16 u16_val;
+    s16 s16_val;
+
+    struct {
+        u16 lo;
+        u16 hi;
+    } half;
+
+    struct {
+        u8 b0;
+        u8 b1;
+        u8 count;
+        u8 op;
+    } bytes;
+} AreaBundleRecordWord;
+
+/* Mirrors bit 0 of g_ScenarioState.flags_01 into g_AreaSceneScriptActive, walks the bundle's opcode list g_AreaMapBundle.opcode_list_offset through the g_BundleOpcodes handlers (opcode = low six bits of byte +3, byte +2 the stride), marks the palette dirty via Area_PaletteCycle, then walks g_AreaMapBundle.object_list_28 through Area_ApplyCellPatches; both stop at a zero terminator. */
 /* func_80157F98 */
 MATCH void Area_BundleRunOpcodes(void) {
     u8* record;
 
-    record     = AREA_MAP_BYTES + g_AreaMapBundle.opcode_list_offset * 4;
-    D_8014933C = g_ScenarioState.flags_01 & 0x1;
+    record                  = AREA_MAP_BYTES + g_AreaMapBundle.opcode_list_offset * 4;
+    g_AreaSceneScriptActive = g_ScenarioState.flags_01 & 0x1;
     while (*(u32*)record != 0) {
         g_BundleOpcodes[record[3] & 0x3F](record);
         record += record[2] * 4;
@@ -373,7 +394,7 @@ MATCH void Area_BundleRunOpcodes(void) {
     Area_PaletteCycle();
     record = AREA_MAP_BYTES + g_AreaMapBundle.object_list_28 * 4;
     while (*(u32*)record != 0) {
-        func_801576FC(record);
+        Area_ApplyCellPatches(record);
         record += *(u16*)(record + 2) * 4 + 4;
     }
 }
@@ -523,24 +544,38 @@ MATCH void Area_PaletteApplyTint(s32 column_mask, s32 row_mask, s32 red, s32 gre
     g_GfxPalettePending = 1;
 }
 
-/* Latches two record fields into the bundle header color_1A pair, picking the word or halfword fields by the D_8014933C mode byte. */
-MATCH void func_801583BC(void* obj) {
+typedef struct AreaBundleColorRecord {
+    u32 header;
+
+    union {
+        s32 word;
+
+        struct {
+            u16 lo;
+            u16 hi;
+        } half;
+    } color[2];
+} AreaBundleColorRecord;
+
+/* Latches two record fields into the bundle header color_1A pair, picking the word or halfword fields by the g_AreaSceneScriptActive mode byte. */
+/* func_801583BC */
+MATCH void Area_LatchBundleColors(void* obj) {
     s32 first;
     /* FAKE: pin the second field result in the retail destination register. */
     FAKE_REG(s32, second, "v1");
 
-    if (D_8014933C != 0) {
-        first  = *(u16*)((u8*)obj + 6);
-        second = *(u16*)((u8*)obj + 10);
+    if (g_AreaSceneScriptActive != 0) {
+        first  = ((AreaBundleColorRecord*)obj)->color[0].half.hi;
+        second = ((AreaBundleColorRecord*)obj)->color[1].half.hi;
     } else {
-        first  = *(s32*)((u8*)obj + 4);
-        second = *(s32*)((u8*)obj + 8);
+        first  = ((AreaBundleColorRecord*)obj)->color[0].word;
+        second = ((AreaBundleColorRecord*)obj)->color[1].word;
     }
     g_AreaMapBundle.color[0] = first;
     g_AreaMapBundle.color[1] = second;
 }
 
-/* Writes one 4-byte cell record into the bundle's cell area: the u16 grid slot under (row, column) holds the record id, and the record is copied from cell+4 (cell+8 while D_8014933C is zero) to the scaled slot after the 4bpp cell image. */
+/* Writes one 4-byte cell record into the bundle's cell area: the u16 grid slot under (row, column) holds the record id, and the record is copied from cell+4 (cell+8 while g_AreaSceneScriptActive is zero) to the scaled slot after the 4bpp cell image. */
 /* func_80158400 */
 MATCH void Area_CellWriteRecord(u8* cell) {
     u32  scratch[2];
@@ -549,7 +584,7 @@ MATCH void Area_CellWriteRecord(u8* cell) {
 
     src  = (u32*)(cell + 4);
     dest = &AREA_MAP_TILES[*(AREA_MAP_GRID + cell[1] + cell[0] * AREA_MAP_BUNDLE->width)];
-    if (D_8014933C == 0) {
+    if (g_AreaSceneScriptActive == 0) {
         src = (u32*)(cell + 8);
     }
     *dest = *src;
@@ -558,13 +593,13 @@ MATCH void Area_CellWriteRecord(u8* cell) {
 /* While bit 2 of g_AreaDrawFlags is set, walks the bundle record list at g_AreaMapBundle.record_list_offset (four-byte units): the opcode (low seven bits of +3) selects the handler in g_BundleRecordOpcodes and the word count at +2 advances. */
 /* func_801584A4 */
 MATCH void Area_BundleRunRecords(void) {
-    u8* record;
+    AreaBundleRecordWord* record;
 
     if ((g_AreaDrawFlags & AREA_DRAW_CELL_LAYERS) != 0) {
-        record = AREA_MAP_BYTES + g_AreaMapBundle.record_list_offset * 4;
-        while (*(u32*)record != 0) {
-            g_BundleRecordOpcodes[record[3] & 0x7F](record);
-            record += record[2] * 4;
+        record = (AreaBundleRecordWord*)(AREA_MAP_BYTES + g_AreaMapBundle.record_list_offset * 4);
+        while (record->word != 0) {
+            g_BundleRecordOpcodes[record->bytes.op & 0x7F]((u8*)record);
+            record += record->bytes.count;
         }
     }
 }
@@ -574,22 +609,22 @@ MATCH void Area_BundleRunRecords(void) {
 /* Searches the palette records for the id g_FrameCount modulo the header word gives, copies the record's 0x20 bytes into the palette bank and raises the palette stage serial; a record id above the wanted id ends the search. */
 /* func_80158550 */
 MATCH void Area_AnimateClut(u8* palette_list) {
-    s32* dest;
-    s32* src;
-    s32  count;
-    s32  id;
-    u32  entry;
-    u32  base;
-    u8*  ptr;
+    s32*                  dest;
+    s32*                  src;
+    s32                   count;
+    s32                   id;
+    u32                   entry;
+    u32                   base;
+    AreaBundleRecordWord* ptr;
 
-    ptr = palette_list;
-    id  = (g_FrameCount % *(u16*)ptr) + 1;
-    ptr += 4;
-    if ((Area_TestCondition(*(s16*)ptr) << 24) != 0) {
+    ptr = (AreaBundleRecordWord*)palette_list;
+    id  = (g_FrameCount % ptr->u16_val) + 1;
+    ptr += 1;
+    if ((Area_TestCondition(ptr->s16_val) << 24) != 0) {
         base = AREA_PALETTE_WORK;
         for (;;) {
-            ptr += 4;
-            entry = *(u32*)ptr;
+            ptr += 1;
+            entry = ptr->word;
             if (id == (entry >> 24)) {
                 count = 0;
                 dest  = MEM_PTR(s32, (((entry >> 4) & BYTE_MASK) << 9) + (((entry & 0xF) << 5) + base));
@@ -613,19 +648,19 @@ MATCH void Area_AnimateClut(u8* palette_list) {
 /* Draws a Gouraud-shaded quadrangle sized and coloured from the record at record when its corners fall inside the current draw area. */
 /* func_8015864C */
 MATCH void Area_DrawGouraudQuad(u32* record) {
-    u8*      src;
-    u32      x_limit;
-    u32      y_limit;
-    u32      packed;
-    s32      tpage;
-    POLY_G4* prim;
+    AreaBundleRecordWord* src;
+    u32                   x_limit;
+    u32                   y_limit;
+    u32                   packed;
+    s32                   tpage;
+    POLY_G4*              prim;
 
-    src = (u8*)record;
+    src = (AreaBundleRecordWord*)record;
     if (D_8014933A != 0) {
-        src += 4;
+        src += 1;
         x_limit = (u32)(0x7FFF - g_AreaCamera.x) >> 8;
         y_limit = (0x8000 - g_AreaCamera.y) >> 8;
-        packed  = *(u32*)src;
+        packed  = src->word;
         if (((s32)x_limit >= (s32)(packed & BYTE_MASK)) && ((s32)y_limit >= (s32)((packed >> 8) & BYTE_MASK)) &&
             ((s32)((packed >> 16) & BYTE_MASK) >= (s32)x_limit) && ((s32)(packed >> 24) >= (s32)y_limit)) {
             tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
@@ -633,15 +668,15 @@ MATCH void Area_DrawGouraudQuad(u32* record) {
             prim = GFX_BeginPolyG4(0);
             setXY4(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT(), 0, HOOK_VIEWPORT_LEFT(), SCREEN_HEIGHT,
                    HOOK_VIEWPORT_RIGHT(), SCREEN_HEIGHT);
-            if (D_8014933C != 0) {
-                src += 8;
+            if (g_AreaSceneScriptActive != 0) {
+                src += 2;
             } else {
-                src += 4;
+                src += 1;
             }
-            setRGB0(prim, prim->r1 = (*(u32*)src & 0x1F) * 8, prim->g1 = (*(u32*)src >> 2) & 0xF8,
-                    prim->b1 = (*(u32*)src >> 7) & 0xF8);
-            setRGB2(prim, prim->r3 = (*(u16*)(src + 2) & 0x1F) * 8, prim->g3 = (*(u32*)src >> 18) & 0xF8,
-                    prim->b3 = (*(u32*)src >> 23) & 0xF8);
+            setRGB0(prim, prim->r1 = (src->word & 0x1F) * 8, prim->g1 = (src->word >> 2) & 0xF8,
+                    prim->b1 = (src->word >> 7) & 0xF8);
+            setRGB2(prim, prim->r3 = (src->half.hi & 0x1F) * 8, prim->g3 = (src->word >> 18) & 0xF8,
+                    prim->b3 = (src->word >> 23) & 0xF8);
             GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_G4));
         }
     }
@@ -667,7 +702,8 @@ typedef union MoveEntry {
 } MoveEntry;
 
 /* Draws the record's selected move entry as a display rectangle and queues the primitive. */
-MATCH void func_80158830(void* obj) {
+/* func_80158830 */
+MATCH void Area_QueueMoveRect(void* obj) {
     RECT       rect;
     MoveEntry* entry;
     u32        control;
@@ -719,7 +755,8 @@ typedef union AreaRectWord {
 } AreaRectWord;
 
 /* Marks the layer and marker bytes of every entry whose rectangle contains one of the three layer points or the base point. */
-MATCH void func_80158940(void* obj) {
+/* func_80158940 */
+MATCH void Area_UpdateLayerRects(void* obj) {
     AreaRectWord* cursor = obj;
     u8*           flag;
     u8*           marker;

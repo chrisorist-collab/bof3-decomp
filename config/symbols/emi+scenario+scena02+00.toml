@@ -25,7 +25,7 @@ jtbl_801F7094 = { addr = 0x801F7094, type = "Callback", size = 0x7C, source = "S
 jtbl_801F7114 = { addr = 0x801F7114, type = "Callback", size = 0x20, source = "Scene_RunManorAlarm checks 8 entries at 0x801FBB6C before the indexed jump." }
 jtbl_801F7134 = { addr = 0x801F7134, type = "Callback", size = 0x68, source = "Scene_RunManorRest checks 26 entries at 0x801FBC78 before the indexed jump." }
 Scene_RunFrame = { addr = 0x801F719C, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
-func_801F71A4 = { addr = 0x801F71A4, type = "func", alias = true, source = "Scene_RunFrame+0x8, after its D_80146872 load; the start the split used before the function was reunited" }
+func_801F71A4 = { addr = 0x801F71A4, type = "func", alias = true, source = "Scene_RunFrame+0x8, after its g_ScenarioMode load; the start the split used before the function was reunited" }
 Scene_InitManorChapter = { addr = 0x801F71D8, type = "func", source = "clears McNeil Manor scenario flags and advances to area entry mode" }
 Scene_ModeEnterArea = { addr = 0x801F71FC, type = "func", source = "Scenario mode 1: sets up the scene from the area the player entered, then moves the mode byte on to 2." }
 Scene_ModeRun = { addr = 0x801F7A60, type = "func", source = "dispatches the state_04 table" }

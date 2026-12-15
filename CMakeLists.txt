@@ -39,9 +39,8 @@ else()
   endif()
 endif()
 
-find_program(SH_EXE sh REQUIRED)
-find_program(ENV_EXE env REQUIRED)
-find_program(TOUCH_EXE touch REQUIRED)
+find_program(SH_EXE sh)
+find_program(ENV_EXE env)
 
 # Each entry is "<path>|<fix>" for the tools required to compile PSX images.
 set(COMPILER_TOOL_CHECKS
@@ -91,6 +90,9 @@ else()
 endif()
 
 if(HAVE_COMPILER)
+  if(NOT SH_EXE OR NOT ENV_EXE)
+    message(FATAL_ERROR "PS1 build requires POSIX sh and env")
+  endif()
   set(VENV_PYTHON "${ROOT}/.venv/bin/python")
   set(BINUTILS "${ROOT}/bin/internal/binutils")
   set(AS_EXE "${BINUTILS}/as")
@@ -550,26 +552,28 @@ if(HAVE_GAME)
 endif()
 
 if(PROJECT_IS_TOP_LEVEL)
-  # The rows of tools/gate.txt that name a build target run as that target, with no base ref.
-  file(STRINGS "${TOOLS}/gate.txt" GATE_LINES)
-  foreach(row IN LISTS GATE_LINES)
-    if(row MATCHES "^#" OR row STREQUAL "")
-      continue()
-    endif()
-    string(REPLACE "|" ";" fields "${row}")
-    list(LENGTH fields nfields)
-    if(nfields EQUAL 5)
-      list(GET fields 3 target_name)
-      list(GET fields 4 cmd)
-      if(NOT target_name STREQUAL "")
-        add_custom_target("${target_name}"
-          COMMAND "${ENV_EXE}" "bld=${BLD}" "ref=" "${SH_EXE}" -c "${cmd}"
-          WORKING_DIRECTORY "${ROOT}"
-          VERBATIM
-        )
+  if(SH_EXE AND ENV_EXE)
+    # The rows of tools/gate.txt that name a build target run as that target, with no base ref.
+    file(STRINGS "${TOOLS}/gate.txt" GATE_LINES)
+    foreach(row IN LISTS GATE_LINES)
+      if(row MATCHES "^#" OR row STREQUAL "")
+        continue()
       endif()
-    endif()
-  endforeach()
+      string(REPLACE "|" ";" fields "${row}")
+      list(LENGTH fields nfields)
+      if(nfields EQUAL 5)
+        list(GET fields 3 target_name)
+        list(GET fields 4 cmd)
+        if(NOT target_name STREQUAL "")
+          add_custom_target("${target_name}"
+            COMMAND "${ENV_EXE}" "bld=${BLD}" "ref=" "${SH_EXE}" -c "${cmd}"
+            WORKING_DIRECTORY "${ROOT}"
+            VERBATIM
+          )
+        endif()
+      endif()
+    endforeach()
+  endif()
 
   add_custom_target(format
     COMMAND "${TOOLS}/format.sh"
@@ -590,10 +594,12 @@ if(PROJECT_IS_TOP_LEVEL)
     set_tests_properties(tools PROPERTIES TIMEOUT 600)
     add_test(NAME tools-slow COMMAND "${ROOT}/.venv/bin/pytest" -q -m slow WORKING_DIRECTORY "${ROOT}")
     set_tests_properties(tools-slow PROPERTIES TIMEOUT 600)
-  else()
+  elseif(SH_EXE)
     message(STATUS "Tool tests cannot run: pytest is missing. Run tools/setup.sh --dev, then cmake -G Ninja -B build/cmake -S .")
     add_test(NAME tools
       COMMAND "${SH_EXE}" -c "echo 'pytest is missing: run tools/setup.sh --dev, then cmake -G Ninja -B build/cmake -S .' >&2; exit 1"
     )
+  else()
+    message(STATUS "Tool tests cannot run: pytest is missing.")
   endif()
 endif()

@@ -1,11 +1,12 @@
 /* The idle actor timer and update. */
 #include "engine/game/00/game_00.h"
 
-static void func_801BCD60(s32 target_x, s32 target_y);
+static void Area_WarpFollowerCloser(s32 target_x, s32 target_y);
 
-static void func_801BD290(s32 pos_x, s32 pos_y, s8* direction_out);
+static void Area_DirectionToPoint(s32 pos_x, s32 pos_y, s8* direction_out);
 
-MATCH u8 func_801BC760(void) {
+/* func_801BC760 */
+MATCH u8 Area_UpdateFollowerFollow(void) {
     PartyMember* member;
     PartyMember* state;
     PartyMember* saved;
@@ -60,7 +61,7 @@ MATCH u8 func_801BC760(void) {
     if (abs(SELF(Actor)->pos.x.fixed - tgt_x) <= span && abs(SELF(Actor)->pos.y.fixed - tgt_y) <= span) {
         return 1;
     }
-    func_801BCD60(near_x, near_y);
+    Area_WarpFollowerCloser(near_x, near_y);
     dx = abs(SELF(Actor)->pos.x.fixed - near_x);
     if (dx > TO_COORD(6) || (dy = abs(SELF(Actor)->pos.y.fixed - near_y)) > TO_COORD(6)) {
         g_GameState->u.field.counter.unsigned_value = 5;
@@ -81,7 +82,7 @@ MATCH u8 func_801BC760(void) {
         count = 3;
     }
     state->u.field.counter.unsigned_value = count;
-    func_801BD290(near_x, near_y, (s8*)&SELF(Actor)->direction);
+    Area_DirectionToPoint(near_x, near_y, (s8*)&SELF(Actor)->direction);
     result = Party_CheckWalkStep();
     if ((result & BYTE_MASK) != 1) {
         dy = abs(g_ScratchPad.cells.words[2] - near_x) + abs(g_ScratchPad.cells.words[3] - near_y);
@@ -124,7 +125,8 @@ MATCH u8 func_801BC760(void) {
     return result;
 }
 
-MATCH static void func_801BCD60(s32 target_x, s32 target_y) {
+/* func_801BCD60 */
+MATCH static void Area_WarpFollowerCloser(s32 target_x, s32 target_y) {
     s8  direction;
     s32 start_x;
     s32 start_y;
@@ -165,7 +167,7 @@ MATCH static void func_801BCD60(s32 target_x, s32 target_y) {
         tries = 1;
     }
     for (left = tries; left > 0; left--) {
-        func_801BD290(target_x, target_y, &direction);
+        Area_DirectionToPoint(target_x, target_y, &direction);
         SELF(Actor)->pos.x.fixed = start_x + (g_FacingStepOffsets[(u8)direction].x << 1) * left;
         /* FAKE: non-const view of the facing table on the second read keeps retail's store order. */
         SELF(Actor)->pos.y.fixed = start_y + ((*(Offset2(*)[8])g_FacingStepOffsets)[(u8)direction].y << 1) * left;
@@ -240,7 +242,8 @@ MATCH static void func_801BCD60(s32 target_x, s32 target_y) {
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
 }
 
-MATCH static void func_801BD290(s32 pos_x, s32 pos_y, s8* direction_out) {
+/* func_801BD290 */
+MATCH static void Area_DirectionToPoint(s32 pos_x, s32 pos_y, s8* direction_out) {
     Actor* work;
     s32    dx;
     s32    dy;
@@ -291,7 +294,8 @@ MATCH void Area_WaitMenu(void) {
 MATCH void Area_FollowerDoNothing(void) {
 }
 
-MATCH void func_801BD394(void) {
+/* func_801BD394 */
+MATCH void Area_FollowerPersonalAction(void) {
     Actor* actor;
     Actor* slot;
     s32    x;
@@ -334,7 +338,7 @@ MATCH void func_801BD394(void) {
     if ((g_Game.walk_flags & (AREA_WALK_LEADER_SWITCH_ACTIVE | AREA_WALK_MENU_ACTIVE | AREA_WALK_TRANSITION)) || flag) {
         g_Game.current->u.field.mode.unsigned_value = 0;
     } else {
-        D_801CD1D8[g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK]();
+        g_PersonalActionHandlers[g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK]();
     }
     if (g_Game.current->u.field.mode.unsigned_value == 0) {
         Script_Request(SELF(Actor)->direction);
@@ -346,7 +350,8 @@ MATCH void func_801BD394(void) {
     }
 }
 
-MATCH void func_801BD5A4(void) {
+/* func_801BD5A4 */
+MATCH void Area_FollowerSurpriseUpdate(void) {
     Actor*       work;
     Actor*       tail;
     PartyMember* member;

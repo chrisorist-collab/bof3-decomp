@@ -150,7 +150,8 @@ MATCH void Party_FlashDamage(s32 color_index) {
 /* Literal addresses keep the lui+ori codegen the original binary uses for these blocks. */
 #define CLUT_BLOCK_SRC 0x80033800u
 
-MATCH void func_801C3154(void) {
+/* func_801C3154 */
+MATCH void Party_RestoreFlashPalette(void) {
     volatile Actor* work;
     u32             base_dest;
     u32             base_src;
@@ -196,7 +197,8 @@ MATCH void Party_SetFieldFlagsByStatus(void) {
 
 /* K&R call forwards a0 untouched as the mode argument. */
 
-MATCH void func_801C329C(void) {
+/* func_801C329C */
+MATCH void Party_TickPoison(void) {
     s32           index;
     Actor*        actor;
     s32           found;

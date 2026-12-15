@@ -236,7 +236,8 @@ loop:
 }
 
 /* Moves two shared coordinates toward a limit while waiting for the scheduler. */
-MATCH void func_8014F2F0(void) {
+/* func_8014F2F0 */
+MATCH void GFX_FadeCameraZoomOut(void) {
     u16          level;
     s32          iteration;
     s32          result;

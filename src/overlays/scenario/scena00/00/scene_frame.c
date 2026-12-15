@@ -1053,7 +1053,7 @@ MATCH static void Scene_DrawTetherCable(void) {
 
 /* func_801F913C */
 MATCH void Scene_RunFrame(void) {
-    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, D_80146872);
+    SYS_DISPATCH_BYTE(g_SceneFrameHandlers, g_ScenarioMode);
 }
 
 /* func_801F9178 */
@@ -1091,7 +1091,7 @@ MATCH static void Scene_ModeStart(void) {
         SYS_ThreadWait(1U);
     }
     g_ScriptVarsReq.word = 0;
-    D_80146872           = 1;
+    g_ScenarioMode       = 1;
 }
 
 /* func_801F92DC */
@@ -1178,7 +1178,7 @@ MATCH static void Scene_ModeEnterArea(void) {
         }
         g_ScenarioState.step = next_state;
     }
-    D_80146872 = 2;
+    g_ScenarioMode = 2;
 }
 
 /* func_801F9644 */

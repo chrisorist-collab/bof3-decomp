@@ -207,7 +207,7 @@ MATCH void Game_UpdateField(void) {
         }
         case GAME_REQUEST_SHOP:
             g_MenuStep.step     = 6;
-            D_8014865C          = -1;
+            g_MenuFontParam     = -1;
             g_MenuStep.sub_step = 0;
             g_MenuStep.state    = 0;
             g_GameMode          = GAME_MODE_SHOP;
@@ -261,7 +261,7 @@ MATCH void Game_MenuLoad(void) {
     GFX_PaletteCopy(2u);
     g_GfxPalettePending = 1u;
     g_MenuStep.step     = 0u;
-    D_80148654          = 3;
+    g_MenuSelectValue   = 3;
     /* FAKE: keep the mode argument in the call delay slot. */
     do {
         UI_ModeSet(UI_MODE_FAST_FADE_IN);

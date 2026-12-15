@@ -516,7 +516,8 @@ MATCH static void EMI_UpdateStream(void) {
 }
 
 /* No-op (empty body in retail). */
-MATCH void func_80163230(void) {
+/* func_80163230 */
+MATCH void EMI_SectorIdle(void) {
 }
 
 /* The subtract-of-negated-offset form is load-bearing: retail's `addu v1,v1,v0` needs the pointer as the first operand after folding. */

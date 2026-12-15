@@ -8,7 +8,8 @@ MATCH void Game_ScenarioDispatch(s32 handler_index) {
     D_801CD510[g_ScenarioState.scenario_id][handler_index & BYTE_MASK]();
 }
 
-MATCH static void func_801C1E88(s32 key, s32* counter) {
+/* func_801C1E88 */
+MATCH static void Game_CountEmptyFairyRooms(s32 key, s32* counter) {
     s32 room_index;
     s32 outer;
     s32 total;
@@ -40,7 +41,8 @@ MATCH static void func_801C1E88(s32 key, s32* counter) {
     }
 }
 
-MATCH static void func_801C1F4C(s32 key) {
+/* func_801C1F4C */
+MATCH static void Game_TickEmptyFairyRoomTimers(s32 key) {
     s8* counter;
     s32 step;
     s32 outer;
@@ -73,7 +75,8 @@ MATCH static void func_801C1F4C(s32 key) {
     } while (outer < 8);
 }
 
-MATCH void func_801C2018(void) {
+/* func_801C2018 */
+MATCH void Game_UpdatePostBattleProgress(void) {
     s32 selected_record_count;
     s32 type_10_count;
     s32 record_type_11;
@@ -142,13 +145,13 @@ MATCH void func_801C2018(void) {
             }
             status_byte_ptr = &g_SaveData.fairy_culture;
             if (*status_byte_ptr < 7U) {
-                func_801C1E88(1, (s32*)(status_byte_ptr - 0xC));
+                Game_CountEmptyFairyRooms(1, (s32*)(status_byte_ptr - 0xC));
             }
             if (*(u8*)(&g_SaveData.fairy_job_progress) < 0xAU) {
-                func_801C1E88(0, (s32*)(status_byte_ptr - 8));
+                Game_CountEmptyFairyRooms(0, (s32*)(status_byte_ptr - 8));
             }
-            func_801C1F4C(5);
-            func_801C1F4C(0xB);
+            Game_TickEmptyFairyRoomTimers(5);
+            Game_TickEmptyFairyRoomTimers(0xB);
         }
     }
     if ((SYS_TestFlag(g_SaveData.scene_event_flags, 245U) == 0) && (D_801455C4 >= 4U)) {

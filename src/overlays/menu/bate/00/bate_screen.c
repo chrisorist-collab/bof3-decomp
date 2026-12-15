@@ -49,7 +49,7 @@ MATCH void func_801D0EE4(void) {
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     func_801D1C90();
-    D_80148654 = 4;
+    g_MenuSelectValue = 4;
     g_MenuPhaseState++;
     strncpy((char*)g_SaveData.characters[CHAR_INDEX_WHELP].name, (char*)D_801D86F8, 5);
 }
@@ -58,13 +58,13 @@ MATCH void func_801D0F70(void) {
     u8* timer;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    timer = &D_80148654;
+    timer = &g_MenuSelectValue;
     if (TIMER_EXPIRED(*timer)) {
         D_801D8ED4.unk_00 = 0;
         D_801D8ED4.unk_04 = 1;
         D_801D8ED4.unk_08 = 0;
         g_MenuStep.state  = 0;
-        D_80148659        = 0;
+        g_MenuStateSlot3  = 0;
         g_MenuStep.sub_step += 1;
     }
 }
@@ -116,7 +116,7 @@ MATCH void func_801D1044(void) {
         g_UIPanelTasks[3].state   = 1;
         g_UIPanelTasks[4].active  = 0;
         g_UIPanelTasks[21].active = 0;
-        D_80148654                = 5;
+        g_MenuSelectValue         = 5;
         g_MenuStep.state          = 0;
         g_MenuStep.sub_step += 1;
     }

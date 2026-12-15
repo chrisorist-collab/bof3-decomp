@@ -16,7 +16,7 @@ MATCH void Menu_InoculationSlideIn(void) {
     u8  count;
     u8  state;
 
-    timer = &D_80148654;
+    timer = &g_MenuSelectValue;
     if (*timer == 6) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
@@ -27,7 +27,7 @@ MATCH void Menu_InoculationSlideIn(void) {
     if (count == 0) {
         D_80148656          = 0;
         *timer              = 0;
-        D_80148655          = 0;
+        g_MenuSelectRow     = 0;
         D_8014865F          = 0;
         g_MenuStep.state    = 0;
         state               = g_MenuStep.sub_step;
@@ -72,21 +72,21 @@ MATCH void Menu_InoculationChooseMember(void) {
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         if (g_SaveData.characters[g_Game.members[(s8)D_80148656].character_index].inoculations != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
-            D_8014865B = 1;
-            D_8014865F = 2;
-            D_80148654 = 0x3C;
+            g_MenuYesNoCursor = 1;
+            D_8014865F        = 2;
+            g_MenuSelectValue = 0x3C;
             g_MenuPhaseSubStep += 6;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-            D_8014865D = 0;
+            g_MenuStateSlot7 = 0;
             g_MenuPhaseSubStep += 1;
         }
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        D_8014865B         = 0xF;
+        g_MenuYesNoCursor  = 0xF;
         g_MenuPhaseSubStep = 6;
-        D_80148654         = 0x3C;
+        g_MenuSelectValue  = 0x3C;
     }
 }
 
@@ -97,7 +97,7 @@ MATCH void Menu_InoculationChooseType(void) {
     u8  id;
 
     Menu_InoculationDrawPanel(0);
-    cursor = &D_8014865D;
+    cursor = &g_MenuStateSlot7;
     WinDrawCueText(28, 21, (u16)((s8)*cursor + 0x65));
     Menu_DrawInoculationWindow(D_80148656, 152, 63, 0, 0xFF);
     Menu_DrawCursorFrame(17, ((s8)D_80148656 * 0x36 + 0x3E) & 0xFFFE, 128, 52, 0, 6);
@@ -112,21 +112,21 @@ MATCH void Menu_InoculationChooseType(void) {
     }
     if (input & PADLup) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        if (--(LOB(D_8014865D)) < 0) {
-            LOB(D_8014865D) = 7;
+        if (--(LOB(g_MenuStateSlot7)) < 0) {
+            LOB(g_MenuStateSlot7) = 7;
         }
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         id = g_Game.members[(s8)D_80148656].character_index;
         if (g_SaveData.zenny < (g_SaveData.characters[id].level * 10)) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
-            D_8014865B = 0xB;
-            D_8014865F = 0xC;
-            D_80148654 = 0x3C;
+            g_MenuYesNoCursor = 0xB;
+            D_8014865F        = 0xC;
+            g_MenuSelectValue = 0x3C;
             g_MenuPhaseSubStep += 5;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-            D_8014865B = 0;
+            g_MenuYesNoCursor = 0;
             g_MenuPhaseSubStep += 1;
         }
     }
@@ -144,16 +144,16 @@ MATCH void Menu_InoculationConfirm(void) {
     Menu_InoculationDrawPanel(0);
     WinDrawCueText(28, 21, 0x6D);
     state = &D_80148656;
-    Menu_DrawInoculationWindow(state[0], 152, 63, 0, D_8014865D);
+    Menu_DrawInoculationWindow(state[0], 152, 63, 0, g_MenuStateSlot7);
     Menu_DrawCursorFrame(17, ((s8)state[0] * 0x36 + 0x3E) & 0xFFFE, 128, 52, 0, 6);
     if ((Menu_ChooseYesNo() & BYTE_MASK) != 0) {
-        if (D_8014865B != 0) {
+        if (g_MenuYesNoCursor != 0) {
             u8 turns;
 
-            turns_left = &g_SaveData.zenny;
-            turns      = g_SaveData.characters[g_Game.members[(s8)state[0]].character_index].level;
-            D_8014865B = 0xC;
-            D_80148654 = 0x3C;
+            turns_left        = &g_SaveData.zenny;
+            turns             = g_SaveData.characters[g_Game.members[(s8)state[0]].character_index].level;
+            g_MenuYesNoCursor = 0xC;
+            g_MenuSelectValue = 0x3C;
             g_MenuPhaseSubStep += 2;
             *turns_left -= turns * 0xA;
             return;
@@ -168,11 +168,11 @@ MATCH void Menu_InoculationSlideOut(void) {
     u8 count;
 
     Menu_InoculationDrawPanel(1);
-    Menu_DrawInoculationWindow(D_80148656, D_80148654 * 0x20 + 0x98, 63, 0, 0xFF);
-    count      = D_80148654 + 1;
-    D_80148654 = count;
+    Menu_DrawInoculationWindow(D_80148656, g_MenuSelectValue * 0x20 + 0x98, 63, 0, 0xFF);
+    count             = g_MenuSelectValue + 1;
+    g_MenuSelectValue = count;
     if (count == 7) {
-        D_80148654          = 0;
+        g_MenuSelectValue   = 0;
         g_MenuStep.step     = 1;
         g_MenuStep.sub_step = 0;
         g_MenuStep.state    = 0;
@@ -184,11 +184,11 @@ MATCH void Menu_InoculationDoneMessage(void) {
     u8* state;
 
     state = g_InoculationState;
-    Menu_DrawInoculationWindow(state[0], 152, 63, 0, D_8014865D);
+    Menu_DrawInoculationWindow(state[0], 152, 63, 0, g_MenuStateSlot7);
     Menu_InoculationDrawPanel(0);
     Menu_DrawCursorFrame(17U, (((s8)state[0] * 0x36) + 0x3E) & 0xFFFE, 128, 52, 0U, 6);
     if (Menu_InoculationDrawCursor(state + 5, 15) & BYTE_MASK) {
-        g_SaveData.characters[g_Game.members[(s8)state[0]].character_index].inoculations = 1 << (s8)D_8014865D;
+        g_SaveData.characters[g_Game.members[(s8)state[0]].character_index].inoculations = 1 << (s8)g_MenuStateSlot7;
         Char_RebuildStats(&g_SaveData.characters[g_Game.members[(s8)state[0]].character_index]);
         g_MenuPhaseSubStep -= 4;
     }
@@ -204,7 +204,7 @@ MATCH void Menu_InoculationQuitMessage(void) {
     Menu_InoculationDrawPanel(0);
     if ((Menu_InoculationDrawCursor((u8*)(slot + 5), 16) & BYTE_MASK) != 0) {
         count              = g_MenuPhaseSubStep;
-        D_80148654         = 0;
+        g_MenuSelectValue  = 0;
         g_MenuPhaseSubStep = count - 2;
     }
 }
@@ -281,7 +281,7 @@ MATCH static void Menu_InoculationDrawPanel(s32 panel_x) {
     u8  call_arg4;
 
     if (panel_x & BYTE_MASK) {
-        s2 = D_80148654;
+        s2 = g_MenuSelectValue;
     } else {
         s2 = 0;
     }

@@ -416,8 +416,8 @@ MATCH static void Battle_DimPanel(void) {
     u16            value_12;
 
     task         = g_UIPanelCurrent;
-    value_10     = task->u.addr.unk_10;
-    value_12     = task->u.addr.unk_12;
+    value_10     = task->u.addr.cells[0];
+    value_12     = task->u.addr.cells[1];
     task->layer  = 0u;
     task2        = g_UIPanelCurrent;
     task->pos.vx = value_10;
@@ -586,7 +586,7 @@ MATCH void Battle_UpdateMessagePanel(void) {
 
 /* func_801EA848 */
 MATCH void Battle_WaitMessage(void) {
-    if (D_801EC328 != D_801EBF04) {
+    if (g_BattleMessageWriteIndex != D_801EBF04) {
         g_UIPanelCurrent->state++;
         D_801EC2E4 = 1;
     }

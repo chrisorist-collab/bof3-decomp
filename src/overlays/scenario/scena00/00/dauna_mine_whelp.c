@@ -177,7 +177,7 @@ MATCH void Scene_RunWhelpAwakening(void) {
 
         case 9:
             if (g_ScriptVarsReq.byte == 0x14u) {
-                func_80164020(0u, 1u);
+                SND_XAStreamNoop(0u, 1u);
                 g_ScenarioState.timer    = 0x25Cu;
                 g_ScenarioState.sub_step = 0xAu;
                 return;

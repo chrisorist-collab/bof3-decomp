@@ -41,8 +41,8 @@ MATCH void Shop_RestoreParty(s32 reset_slots) {
         index += 1;
     } while ((index & BYTE_MASK) < 8U);
     if ((SYS_TestFlag(g_SaveData.masters_met, 4) != 0) && (SYS_TestFlag(g_SaveData.masters_apprenticed, 4) == 0) &&
-        (g_SaveData.unk_C1B < 0x1EU)) {
-        g_SaveData.unk_C1B = 0;
+        (g_SaveData.master_battle_streak < 0x1EU)) {
+        g_SaveData.master_battle_streak = 0;
     }
 }
 

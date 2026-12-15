@@ -34,7 +34,8 @@ MATCH void Actor_DispatchMode(s32 mode_index) {
     (*slot)(g_CurrentActor);
 }
 
-MATCH void func_801A27C4(Actor* entity) {
+/* func_801A27C4 */
+MATCH void Actor_TryStepAside(Actor* entity) {
     s32 mode;
     u8  saved;
     u8  i;
@@ -106,12 +107,13 @@ MATCH u8 Actor_FindFreeFacing(Actor* entity) {
     return 0xFF;
 }
 
-MATCH void func_801A2AE4(Actor* entity, u8 route_flag) {
+/* func_801A2AE4 */
+MATCH void Actor_SyncRouteMovingState(Actor* entity, u8 route_flag) {
     u8* flag;
 
     if (SELF(Actor)->vars[3] == 0x0A) {
         if (SELF(Actor)->timer != 0 && (GAME_WORK_AREA_PTR->interaction_flags & ACTOR_INTERACTION_MOVING) != 0) {
-            func_801A3080(entity, SELF(Actor)->direction & 0x7);
+            Actor_StartSlopeTurnRamp(entity, SELF(Actor)->direction & 0x7);
             entity->interaction_flags &= ~ACTOR_INTERACTION_MOVING;
         }
     } else if ((SELF(Actor)->option_flags & ACTOR_OPT_ROUTE_LOCKED) != 0) {

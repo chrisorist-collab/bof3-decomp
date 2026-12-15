@@ -45,8 +45,8 @@ MATCH void FairyCasino_HighLowSlideInWindows(void) {
     FairyCasino_DrawValueWindow(0xA8 - ((u8)g_Commu02Tick * value_x_step), 0x10 - ((u8)g_Commu02Tick * value_y_step),
                                 0);
     if ((u8)g_Commu02Tick == 0) {
-        D_801F294E = 0;
-        D_801F294D += 1;
+        g_CommuSubSubStep = 0;
+        g_CommuSubStep += 1;
     }
 }
 
@@ -65,7 +65,7 @@ MATCH void FairyCasino_HighLowSlideOutBetWindows(void) {
 
 /* func_801D14D0 */
 MATCH void FairyCasino_HighLowUpdateCards(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event0Step1Sub3StepHandlers, D_801F294E);
+    SYS_DISPATCH_BYTE(g_Commu02Event0Step1Sub3StepHandlers, g_CommuSubSubStep);
 }
 
 /* func_801D150C */
@@ -87,7 +87,7 @@ MATCH void FairyCasino_HighLowShuffleCards(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
         g_Commu02Tick      = 3;
         g_Commu02Selection = 0;
-        D_801F294E += 1;
+        g_CommuSubSubStep += 1;
     }
 }
 
@@ -130,7 +130,7 @@ MATCH void FairyCasino_HighLowDealCards(void) {
                     }
                 }
             }
-            D_801F294E += 1;
+            g_CommuSubSubStep += 1;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
             g_Commu02Tick = 2;
@@ -155,7 +155,7 @@ MATCH void FairyCasino_HighLowShowBonusCards(void) {
     FairyCasino_DrawZennyWindow(0x26, 0x10);
     FairyCasino_DrawValueWindow(0xA8, 0x10, 0);
     MESSAGE_START_WAIT(MSG_AREA175_ASK_HIGH_OR_LOW);
-    D_801F294E += 1;
+    g_CommuSubSubStep += 1;
 }
 
 /* func_801D184C */
@@ -177,7 +177,7 @@ MATCH void FairyCasino_HighLowWaitGuessMessage(void) {
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x102));
         g_Commu02Tick = 4;
-        D_801F294E += 1;
+        g_CommuSubSubStep += 1;
     }
 }
 
@@ -198,8 +198,8 @@ MATCH void FairyCasino_HighLowSlideInPanels(void) {
     if (check == 0) {
         g_Commu02Selection    = 0;
         g_Commu02ChoiceCursor = 0;
-        D_801F294E            = 0;
-        D_801F294D += 1;
+        g_CommuSubSubStep     = 0;
+        g_CommuSubStep += 1;
     }
 }
 
@@ -236,7 +236,7 @@ MATCH void FairyCasino_HighLowEditGuesses(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
             g_Commu02Tick = 0;
-            D_801F294D++;
+            g_CommuSubStep++;
         } else if ((slot = LOB(g_Commu02Selection)) < 8) {
             g_Commu02Scratch.bytes[10 + slot] = (u8)g_Commu02ChoiceCursor;
             g_Commu02Selection++;
@@ -292,7 +292,7 @@ MATCH void FairyCasino_HighLowSlideCardRow(void) {
     if (g_Commu02Tick == 4) {
         g_Commu02Tick      = 0x1E;
         g_HighLowCardIndex = 1;
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
 }
 
@@ -316,7 +316,7 @@ MATCH void FairyCasino_HighLowRevealCard(void) {
                 g_HighLowCardIndex = old;
                 g_HighLowLost      = 0;
                 g_Commu02Tick      = 0x3C;
-                D_801F294D += 1;
+                g_CommuSubStep += 1;
             } else {
                 g_Commu02Tick = 0x1E;
             }
@@ -324,7 +324,7 @@ MATCH void FairyCasino_HighLowRevealCard(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
             g_HighLowLost = 1;
             g_Commu02Tick = 0x3C;
-            D_801F294D += 1;
+            g_CommuSubStep += 1;
         }
     }
     FairyCasino_DrawCardRow((u8)(g_Commu02Selection + 1), (u8)g_HighLowCardIndex, g_Commu02Selection);
@@ -343,7 +343,7 @@ MATCH void FairyCasino_HighLowWaitReveal(void) {
     g_Commu02Tick = count;
     if (!(count & BYTE_MASK)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
 }
 
@@ -369,7 +369,7 @@ MATCH void FairyCasino_HighLowShowResult(void) {
             UI_MessageStartArea(MSG_AREA175_HIGH_LOW_WON);
         }
         g_GameRequest = GAME_REQUEST_MESSAGE;
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
     FairyCasino_DrawZennyWindow(0x26, 0x10);
     FairyCasino_DrawValueWindow(0xA8, 0x10, 0);
@@ -383,11 +383,11 @@ MATCH void FairyCasino_HighLowStartRound(void) {
         if (g_CasinoStake >= 10000) {
             UI_MessageStartArea(MSG_AREA175_CANNOT_PAY_BET);
             *state = GAME_REQUEST_MESSAGE;
-            D_801F294D += 1;
+            g_CommuSubStep += 1;
         } else {
             UI_MessageStartArea(MSG_AREA175_HIGH_LOW_START);
-            *state     = GAME_REQUEST_MESSAGE;
-            D_801F294D = 3;
+            *state         = GAME_REQUEST_MESSAGE;
+            g_CommuSubStep = 3;
         }
     }
     FairyCasino_DrawZennyWindow(0x26, 0x10);
@@ -416,12 +416,12 @@ MATCH void FairyCasino_HighLowRestartBet(void) {
     if (*state == GAME_REQUEST_MESSAGE) {
         FairyCasino_DrawZennyWindow(0x26, 0x10);
         FairyCasino_DrawValueWindow(0xA8, 0x10, 0);
-    } else if (D_801F294E == 0) {
+    } else if (g_CommuSubSubStep == 0) {
         FairyCasino_DrawZennyWindow(0x26, 0x10);
         FairyCasino_DrawValueWindow(0xA8, 0x10, 0);
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
         g_Commu02Tick = 4;
-        D_801F294E += 1;
+        g_CommuSubSubStep += 1;
     } else {
         s32 x_delta = 0x12;
         s32 y_delta = 0xE;
@@ -440,8 +440,8 @@ MATCH void FairyCasino_HighLowRestartBet(void) {
             *state             = GAME_REQUEST_MESSAGE;
             g_CasinoStake      = 0;
             g_Commu02Selection = 0;
-            D_801F294D         = 1;
-            D_801F294E         = 0;
+            g_CommuSubStep     = 1;
+            g_CommuSubSubStep  = 0;
         }
     }
 }
@@ -451,12 +451,12 @@ MATCH void FairyCasino_HighLowSlideOutWindows(void) {
     s8 step;
 
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-        if (D_801F294E == 0) {
+        if (g_CommuSubSubStep == 0) {
             FairyCasino_DrawZennyWindow(0x26, 0x10);
             FairyCasino_DrawValueWindow(0xA8, 0x10, 0);
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
             g_Commu02Tick = 0;
-            D_801F294E += 1;
+            g_CommuSubSubStep += 1;
             return;
         }
         step          = g_Commu02Tick + 1;
@@ -464,8 +464,8 @@ MATCH void FairyCasino_HighLowSlideOutWindows(void) {
         FairyCasino_DrawZennyWindow(0x26, 0x10 - ((step & BYTE_MASK) * 0x14));
         FairyCasino_DrawValueWindow(0xA8, 0x10 - ((u8)g_Commu02Tick * 0x14), 0);
         if ((u8)g_Commu02Tick == 4) {
-            D_801F294C = 2;
-            D_801F294D = 0;
+            g_CommuStep    = 2;
+            g_CommuSubStep = 0;
         }
     } else {
         FairyCasino_DrawZennyWindow(0x26, 0x10);
@@ -639,8 +639,8 @@ MATCH static void FairyCasino_DrawCard(s32 x, s32 y, s32 icon) {
 MATCH static void FairyCasino_HighLowDecline(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     MESSAGE_START_WAIT(MSG_AREA175_DECLINE_HIGH_LOW);
-    D_801F294D = 0;
-    D_801F294C++;
+    g_CommuSubStep = 0;
+    g_CommuStep++;
 }
 
 /* func_801D2E60 */
@@ -759,12 +759,12 @@ MATCH void FairyCasino_DrawValueWindow(s32 x, s32 y, u8 mode) {
 
 /* func_801D3568 */
 MATCH static void FairyCasino_UpdateNumbers(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event1StepHandlers, D_801F294C);
+    SYS_DISPATCH_BYTE(g_Commu02Event1StepHandlers, g_CommuStep);
 }
 
 /* func_801D35A4 */
 MATCH void FairyCasino_NumbersUpdateStart(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event1Step0StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu02Event1Step0StepHandlers, g_CommuSubStep);
 }
 
 /* func_801D35E0 */
@@ -778,7 +778,7 @@ MATCH void FairyCasino_StartBGM_801D35E0(void) {
     sequences         = (u8*)g_SelectionSequences + g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
     SND_SeqStop(*cues, *sequences);
     SND_BGMRequest(BGM_COMMU02);
-    D_801F294D += 1;
+    g_CommuSubStep += 1;
 }
 
 /* func_801D364C */
@@ -786,7 +786,7 @@ MATCH void FairyCasino_NumbersPlayBGM(void) {
     if (EMI_IsReady() != 0) {
         SND_BGMPlay(BGM_COMMU02, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         MESSAGE_START_WAIT(MSG_AREA175_NUMBERS_START);
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
 }
 
@@ -796,7 +796,7 @@ MATCH void FairyCasino_NumbersWaitStartMessage(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
         g_Commu02Tick = 4;
         g_CasinoStake = 0;
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
 }
 
@@ -813,19 +813,19 @@ MATCH void FairyCasino_NumbersSlideInPanels(void) {
     FairyCasino_DrawCard(0x68, 0x40 - ((u8)g_Commu02Tick * 0x1E), 0xFF);
     check = g_Commu02Tick;
     if (check == 0) {
-        D_801F294D = 0;
-        D_801F294C += 1;
+        g_CommuSubStep = 0;
+        g_CommuStep += 1;
     }
 }
 
 /* func_801D37EC */
 MATCH void FairyCasino_NumbersUpdateRound(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event1Step1StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu02Event1Step1StepHandlers, g_CommuSubStep);
 }
 
 /* func_801D3828 */
 MATCH void FairyCasino_NumbersUpdateDeal(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event1Step1Sub0StepHandlers, D_801F294E);
+    SYS_DISPATCH_BYTE(g_Commu02Event1Step1Sub0StepHandlers, g_CommuSubSubStep);
 }
 
 /* func_801D3864 */
@@ -867,7 +867,7 @@ MATCH void FairyCasino_NumbersPickAnswer(void) {
     FairyCasino_DrawValueWindow(0xCC, 0x3C, 0);
     g_Commu02Tick = 4;
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-    D_801F294E += 1;
+    g_CommuSubSubStep += 1;
 }
 
 /* func_801D39A4 */
@@ -886,15 +886,15 @@ MATCH void FairyCasino_NumbersDealTiles(void) {
     FairyCasino_DrawCard(0x68, 0x40, 0xFF);
     check = g_Commu02Tick;
     if (check == 0) {
-        D_801F294E = 0;
-        D_801F294D += 1;
+        g_CommuSubSubStep = 0;
+        g_CommuSubStep += 1;
     }
 }
 
 /* func_801D3B04 */
 MATCH void FairyCasino_NumbersAskGuess(void) {
     MESSAGE_START_WAIT(MSG_AREA175_ASK_NUMBER_GUESS);
-    D_801F294D++;
+    g_CommuSubStep++;
     FairyCasino_DrawGuessRecord(16, 24, 0);
     FairyCasino_DrawAnswerTiles(104, 64, 0);
     FairyCasino_DrawGuessTiles(104, 120, g_Commu02Selection, 0);
@@ -906,7 +906,7 @@ MATCH void FairyCasino_NumbersAskGuess(void) {
 MATCH void FairyCasino_NumbersWaitGuessMessage(void) {
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         g_Commu02ChoiceCursor = 0;
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
     FairyCasino_DrawGuessRecord(0x10, 0x18, 0);
     FairyCasino_DrawAnswerTiles(0x68, 0x40, 0);
@@ -953,7 +953,7 @@ MATCH void FairyCasino_NumbersEditGuess(void) {
         }
     } else if (*pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
     FairyCasino_DrawGuessRecord(0x10, 0x18, 0);
     FairyCasino_DrawAnswerTiles(0x68, 0x40, 0);
@@ -992,7 +992,7 @@ MATCH void FairyCasino_NumbersScoreGuess(void) {
         TEXT_Format(g_TextVariables[0], D_801D0C20, hits);
         TEXT_Format(&g_TextVariables[0][0x20], D_801D0C20, blows);
         UI_MessageStartArea(MSG_AREA175_SHOW_HITS_BLOWS);
-        D_801F294D++;
+        g_CommuSubStep++;
     } else {
         TEXT_Format(g_TextVariables[0], D_801D0C20, (s8)g_Commu02Selection + 1);
         if ((g_Commu02ChoiceCursor = RANDOM_MASK(3)) >= 3) {
@@ -1007,7 +1007,7 @@ MATCH void FairyCasino_NumbersScoreGuess(void) {
         }
         g_TextVariables[1][12] = 0;
         UI_MessageStartArea(MSG_AREA175_NUMBERS_WON_PRIZE);
-        D_801F294D = 7;
+        g_CommuSubStep = 7;
     }
     g_GameRequest = GAME_REQUEST_MESSAGE;
     FairyCasino_DrawGuessRecord(16, 24, 0);
@@ -1043,11 +1043,11 @@ MATCH void FairyCasino_NumbersNextGuess(void) {
                 i++;
                 *dest_item = value;
             } while (i < 3);
-            D_801F294D = 1;
+            g_CommuSubStep = 1;
         } else {
             UI_MessageStartArea(MSG_AREA175_NUMBERS_SHOW_ANSWER);
             *state = 2;
-            D_801F294D += 1;
+            g_CommuSubStep += 1;
         }
         FairyCasino_DrawGuessRecord(16, 24, 0);
         FairyCasino_DrawGuessTiles(104, 120, (u8)(g_Commu02Selection - 1), 0);
@@ -1067,8 +1067,8 @@ MATCH void FairyCasino_NumbersAskPlayAgain(void) {
     state = &g_GameRequest;
     if (*state != GAME_REQUEST_MESSAGE) {
         UI_MessageStartArea(MSG_AREA175_ASK_PLAY_AGAIN_NUMBERS);
-        *state     = GAME_REQUEST_MESSAGE;
-        D_801F294D = 8;
+        *state         = GAME_REQUEST_MESSAGE;
+        g_CommuSubStep = 8;
     }
     FairyCasino_DrawGuessRecord(16, 24, 1);
     FairyCasino_DrawAnswerTiles(104, 64, 1);
@@ -1098,7 +1098,7 @@ MATCH void FairyCasino_NumbersGivePrize(void) {
             UI_MessageStartArea(MSG_AREA175_ITEMS_FULL_DISCARD);
             *state = GAME_REQUEST_MESSAGE;
         }
-        D_801F294D = 6;
+        g_CommuSubStep = 6;
     }
     FairyCasino_DrawGuessRecord(0x10, 0x18, 1);
     FairyCasino_DrawAnswerTiles(0x68, 0x40, 1);
@@ -1124,15 +1124,15 @@ MATCH void FairyCasino_DrawNumbers(void) {
         selected = 7;
     }
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-        if (D_801F294E == 0) {
+        if (g_CommuSubSubStep == 0) {
             g_Commu02Tick = 0;
             FairyCasino_DrawAnswerTiles(0x68, 0x40, 1);
             FairyCasino_DrawGuessTiles(0x68, 0x78, selected, 0);
             FairyCasino_DrawGuessRecord(0x10, 0x18, 1);
             FairyCasino_DrawZennyWindow(0xCC, 0x10);
             FairyCasino_DrawValueWindow(0xCC, 0x3C, 0);
-            D_801F294E += 1;
-        } else if (D_801F294E == 1) {
+            g_CommuSubSubStep += 1;
+        } else if (g_CommuSubSubStep == 1) {
             g_Commu02Tick += 1;
             row = selected * 4;
             row += selected;
@@ -1152,12 +1152,12 @@ MATCH void FairyCasino_DrawNumbers(void) {
             FairyCasino_DrawValueWindow(0xCC, 0x3C, 0);
             if (g_Commu02Tick == 4) {
                 if (D_801F294F == 0) {
-                    D_801F294D = 0;
-                    D_801F294E = 0;
+                    g_CommuSubStep    = 0;
+                    g_CommuSubSubStep = 0;
                 } else {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
-                    g_Commu02Tick = 0;
-                    D_801F294E    = 2;
+                    g_Commu02Tick     = 0;
+                    g_CommuSubSubStep = 2;
                 }
             }
         } else {
@@ -1167,10 +1167,10 @@ MATCH void FairyCasino_DrawNumbers(void) {
             FairyCasino_DrawValueWindow(0xCC + g_Commu02Tick * 30, 0x3C, 0);
             FairyCasino_DrawCard(0x68, 0x40 - g_Commu02Tick * 30, GAME_NONE);
             if (g_Commu02Tick == 5) {
-                D_801F294C = 2;
-                D_801F294D = 0;
-                D_801F294E = 0;
-                D_801F294F = 0;
+                g_CommuStep       = 2;
+                g_CommuSubStep    = 0;
+                g_CommuSubSubStep = 0;
+                D_801F294F        = 0;
             }
         }
     } else {
@@ -1319,18 +1319,18 @@ MATCH static void FairyCasino_DrawAnswerTiles(s32 x, s32 y, s32 show_values) {
 
 /* func_801D5034 */
 MATCH static void Fairy_UpdateWordPhraseEvent(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event2StepHandlers, D_801F294C);
+    SYS_DISPATCH_BYTE(g_Commu02Event2StepHandlers, g_CommuStep);
 }
 
 /* func_801D5070 */
 MATCH void Fairy_UpdateWordPhraseStart(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event2Step0StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu02Event2Step0StepHandlers, g_CommuSubStep);
 }
 
 /* func_801D50AC */
 MATCH void Fairy_FadeOutForWordPhrase(void) {
     UI_ModeSet(UI_MODE_FADE_OUT);
-    D_801F294D += 1;
+    g_CommuSubStep += 1;
 }
 
 /* func_801D50E4 */
@@ -1352,14 +1352,14 @@ MATCH void Fairy_StartWordPhraseBGM(void) {
         SYS_ThreadWait(1);
     }
     SND_BGMPlay(0x67, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
-    state      = D_801F294C;
-    D_801F294D = 0;
-    D_801F294C = state + 1;
+    state          = g_CommuStep;
+    g_CommuSubStep = 0;
+    g_CommuStep    = state + 1;
 }
 
 /* func_801D5194 */
 MATCH void Fairy_UpdateWordPhraseShow(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event2Step1StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu02Event2Step1StepHandlers, g_CommuSubStep);
 }
 
 /* Deals a numbers board round: fills four per-digit rows of the board with the
@@ -1469,7 +1469,7 @@ MATCH void Fairy_RollWordPhrase(void) {
     }
 
     g_Commu02Tick = 0;
-    D_801F294D += 1;
+    g_CommuSubStep += 1;
 }
 
 /* func_801D5788 */
@@ -1515,7 +1515,7 @@ MATCH void Fairy_RevealWordPhrase(void) {
         g_Commu02Tick = n + 3;
     }
     if (g_Commu02Tick >= 0xC8) {
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
 }
 
@@ -1524,7 +1524,7 @@ MATCH void Fairy_WaitWordPhraseKey(void) {
     Fairy_DrawWordPhrase();
     if (g_PadStates[0].pressed != 0) {
         UI_ModeSet(UI_MODE_FADE_OUT);
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
 }
 
@@ -1539,7 +1539,7 @@ MATCH void Fairy_RestoreWordPhraseBGM(void) {
         SND_BGMPlay(g_Commu02SavedBGM, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
         g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
         UI_ModeSet(UI_MODE_FADE_IN);
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
         return;
     }
     Fairy_DrawWordPhrase();
@@ -1549,8 +1549,8 @@ MATCH void Fairy_RestoreWordPhraseBGM(void) {
 MATCH void Fairy_EndWordPhraseMessage(void) {
     if (WINDOW_EFFECT_IDLE()) {
         MESSAGE_START_WAIT(MSG_AREA175_CANNOT_HELP);
-        D_801F294D = 0;
-        D_801F294C += 1;
+        g_CommuSubStep = 0;
+        g_CommuStep += 1;
     }
 }
 
@@ -1620,7 +1620,7 @@ MATCH static void Fairy_DrawWordPhrase(void) {
 
 /* func_801D5D5C */
 MATCH static void Fairy_UpdateNickname(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event3StepHandlers, D_801F294C);
+    SYS_DISPATCH_BYTE(g_Commu02Event3StepHandlers, g_CommuStep);
 }
 
 /* func_801D5D98 */
@@ -1630,13 +1630,13 @@ MATCH void Fairy_StartEventMessage(void) {
     if (*state != GAME_REQUEST_MESSAGE) {
         UI_MessageStartArea(MSG_AREA175_ASK_NICKNAME_WHO);
         *state = GAME_REQUEST_MESSAGE;
-        D_801F294C += 1;
+        g_CommuStep += 1;
     }
 }
 
 /* func_801D5DF4 */
 MATCH void Fairy_UpdateNameFairy(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event3Step1StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu02Event3Step1StepHandlers, g_CommuSubStep);
 }
 
 /* func_801D5E30 */
@@ -1646,7 +1646,7 @@ MATCH void Fairy_Confirm(void) {
         g_Commu02Tick          = 4;
         g_Commu02Selection     = 0;
         g_Commu02HeaderMessage = 0xF0;
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
 }
 
@@ -1663,7 +1663,7 @@ MATCH void Fairy_NameFairySlideIn(void) {
     Fairy_DrawFairyCountBar(0x4A, 0x64 - ((u8)g_Commu02Tick * 0x1E));
     check = g_Commu02Tick;
     if (check == 0) {
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
 }
 
@@ -1675,10 +1675,10 @@ MATCH void Fairy_NameFairyPick(void) {
         g_Commu02HeaderMessage = 0xF1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x04));
         g_Commu02ChoiceCursor = 0;
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x06));
-        D_801F294D = 8;
+        g_CommuSubStep = 8;
     } else {
         pressed = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (PADLleft | PADLright));
         if (pressed & HALF_MASK) {
@@ -1715,13 +1715,13 @@ MATCH void Fairy_NameFairyAsk(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x04));
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
         g_Commu02Tick = 0;
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         cue = 0x106;
     play_cue:
         g_Commu02HeaderMessage = 0xF0;
         SND_SEPlay(cue);
-        D_801F294D -= 1;
+        g_CommuSubStep -= 1;
     } else if (INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (PADLleft | PADLright)) & HALF_MASK) {
         g_Commu02ChoiceCursor ^= 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x00));
@@ -1748,8 +1748,8 @@ MATCH void Fairy_NameFairySlideOut(void) {
     Fairy_DrawFairyCountBar(0x4A, ((u8)g_Commu02Tick * 0x28) + 0x64);
     Fairy_DrawFairyBox(0x44, 0x32, Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, 0);
     if ((u8)g_Commu02Tick == 4) {
-        g_Commu02Tick = 5;
-        D_801F294D    = 7;
+        g_Commu02Tick  = 5;
+        g_CommuSubStep = 7;
     }
 }
 
@@ -1764,14 +1764,14 @@ MATCH void Fairy_NameFairyWaitPickAnswer(void) {
             g_Commu02Tick = 5;
             step          = 7;
         }
-        D_801F294D = step;
+        g_CommuSubStep = step;
     }
     Fairy_DrawFairyBox(0x44, 0x32, Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, 0);
 }
 
 /* func_801D640C */
 MATCH void Fairy_UpdateNameFairyConfirm(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event3Step1Sub6StepHandlers, D_801F294E);
+    SYS_DISPATCH_BYTE(g_Commu02Event3Step1Sub6StepHandlers, g_CommuSubSubStep);
 }
 
 /* func_801D6448 */
@@ -1783,7 +1783,7 @@ MATCH void Fairy_NameFairyStartConfirm(void) {
         g_TextVariables[0][i] = g_Commu02Scratch.bytes[i];
     }
     MESSAGE_START_WAIT(MSG_AREA175_CONFIRM_NICKNAME);
-    D_801F294E++;
+    g_CommuSubSubStep++;
     Fairy_DrawFairyBox(0x44, 0x32, Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, 0);
 }
 
@@ -1793,9 +1793,9 @@ MATCH void Fairy_NameFairyWaitConfirm(void) {
         if (D_801F2945 != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
             g_Commu02Tick = 0;
-            D_801F294E += 1;
+            g_CommuSubSubStep += 1;
         } else {
-            D_801F294E = 0;
+            g_CommuSubSubStep = 0;
         }
     }
     Fairy_DrawFairyBox(0x44, 0x32, Fairy_FindActiveJob(g_Commu02Selection) & BYTE_MASK, 0);
@@ -1812,7 +1812,7 @@ MATCH void Fairy_NameFairyApplyGenerated(void) {
 
 /* func_801D65F8 */
 MATCH void Fairy_UpdateNameFairyEntry(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event3Step1Sub7StepHandlers, D_801F294E);
+    SYS_DISPATCH_BYTE(g_Commu02Event3Step1Sub7StepHandlers, g_CommuSubSubStep);
 }
 
 /* func_801D6634 */
@@ -1843,7 +1843,7 @@ MATCH void Fairy_NameFairyEntrySlideIn(void) {
         g_NameEntryColumn   = 0;
         g_NameEntryRow      = 0;
         g_NameEntryPage     = 2;
-        D_801F294E += 1;
+        g_CommuSubSubStep += 1;
     }
 }
 
@@ -1878,11 +1878,11 @@ MATCH void Fairy_NameFairyEntrySlideOut(void) {
                 }
             }
             MESSAGE_START_WAIT(MSG_AREA175_ASK_LIKE_NICKNAME);
-            D_801F294E += 1;
+            g_CommuSubSubStep += 1;
         } else {
             MESSAGE_START_WAIT(MSG_AREA175_BYE_SEE_YOU);
-            D_801F294C = 4;
-            D_801F294D = 0;
+            g_CommuStep    = 4;
+            g_CommuSubStep = 0;
         }
     }
 }
@@ -1893,11 +1893,11 @@ MATCH void Fairy_NameFairyWaitLike(void) {
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         if (D_801F2945 == 0) {
             g_Commu02Tick = 0;
-            D_801F294E += 1;
+            g_CommuSubSubStep += 1;
             return;
         }
-        g_Commu02Tick = 4;
-        D_801F294E    = 0;
+        g_Commu02Tick     = 4;
+        g_CommuSubSubStep = 0;
     }
 }
 
@@ -1922,14 +1922,14 @@ MATCH void Fairy_NameFairyQuit(void) {
     Fairy_DrawFairyCountBar(0x4A, 0x64 - ((u8)g_Commu02Tick * 0x1E));
     if ((u8)g_Commu02Tick == 4) {
         MESSAGE_START_WAIT(MSG_AREA175_BYE_SEE_YOU);
-        D_801F294C = 4;
-        D_801F294D = 0;
+        g_CommuStep    = 4;
+        g_CommuSubStep = 0;
     }
 }
 
 /* func_801D6CDC */
 MATCH void Fairy_UpdateNameMember(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event3Step2StepHandlers, D_801F294D);
+    SYS_DISPATCH_BYTE(g_Commu02Event3Step2StepHandlers, g_CommuSubStep);
 }
 
 /* func_801D6D18 */
@@ -1954,7 +1954,7 @@ MATCH void Fairy_NameMemberSlideIn(void) {
         }
     }
     if (g_Commu02Tick == 0) {
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     }
 }
 
@@ -1973,12 +1973,12 @@ MATCH void Fairy_SelectMember(void) {
         g_Commu02HeaderMessage = 0xF1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x04));
         g_Commu02ChoiceCursor = 0;
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     } else if ((pressed & g_InputMasks[MENU_INPUT_CANCEL]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x06));
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
-        g_Commu02Tick = 0;
-        D_801F294D    = 8;
+        g_Commu02Tick  = 0;
+        g_CommuSubStep = 8;
     } else {
         limit    = Fairy_CountJoinedMembers() - 1;
         repeated = INPUT_GetRepeatedButtons(*pad & INPUT_DIRECTIONAL);
@@ -2025,13 +2025,13 @@ MATCH void Fairy_NameMemberAsk(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x04));
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
         g_Commu02Tick = 0;
-        D_801F294D += 1;
+        g_CommuSubStep += 1;
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         cue = 0x106;
     play_cue:
         g_Commu02HeaderMessage = 0xF0;
         SND_SEPlay(cue);
-        D_801F294D -= 1;
+        g_CommuSubStep -= 1;
     } else if (INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (PADLleft | PADLright)) & HALF_MASK) {
         g_Commu02ChoiceCursor ^= 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x00));
@@ -2080,8 +2080,8 @@ MATCH void Fairy_NameMemberSlideApart(void) {
         }
     }
     if (g_Commu02Tick == 4) {
-        g_Commu02Tick = 4;
-        D_801F294D    = 7;
+        g_Commu02Tick  = 4;
+        g_CommuSubStep = 7;
     }
 }
 
@@ -2096,14 +2096,14 @@ MATCH void Fairy_NameMemberWaitPickAnswer(void) {
             g_Commu02Tick = 4;
             step          = 7;
         }
-        D_801F294D = step;
+        g_CommuSubStep = step;
     }
     Fairy_DrawMemberWindow(0x20, 0x2B, Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK, 0);
 }
 
 /* func_801D7474 */
 MATCH void Fairy_UpdateNameMemberConfirm(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event3Step2Sub6StepHandlers, D_801F294E);
+    SYS_DISPATCH_BYTE(g_Commu02Event3Step2Sub6StepHandlers, g_CommuSubSubStep);
 }
 
 /* func_801D74B0 */
@@ -2115,7 +2115,7 @@ MATCH void Fairy_NameMemberStartConfirm(void) {
         g_TextVariables[0][i] = g_Commu02Scratch.bytes[i];
     }
     MESSAGE_START_WAIT(MSG_AREA175_CONFIRM_NICKNAME);
-    D_801F294E++;
+    g_CommuSubSubStep++;
     Fairy_DrawMemberWindow(0x20, 0x2B, Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK, 0);
 }
 
@@ -2125,9 +2125,9 @@ MATCH void Fairy_NameMemberWaitConfirm(void) {
         if (D_801F2945 != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
             g_Commu02Tick = 0;
-            D_801F294E += 1;
+            g_CommuSubSubStep += 1;
         } else {
-            D_801F294E = 0;
+            g_CommuSubSubStep = 0;
         }
     }
     Fairy_DrawMemberWindow(0x20, 0x2B, Party_FindJoinedCharacter(g_Commu02Selection) & BYTE_MASK, 0);
@@ -2145,7 +2145,7 @@ MATCH void Fairy_NameMemberApplyGenerated(void) {
 
 /* func_801D7660 */
 MATCH void Fairy_UpdateNameMemberEntry(void) {
-    SYS_DISPATCH_BYTE(g_Commu02Event3Step2Sub7StepHandlers, D_801F294E);
+    SYS_DISPATCH_BYTE(g_Commu02Event3Step2Sub7StepHandlers, g_CommuSubSubStep);
 }
 
 /* func_801D769C */
@@ -2176,7 +2176,7 @@ MATCH void Fairy_NameMemberEntrySlideIn(void) {
         g_NameEntryColumn   = 0;
         g_NameEntryRow      = 0;
         g_NameEntryPage     = 2;
-        D_801F294E += 1;
+        g_CommuSubSubStep += 1;
     }
 }
 
@@ -2213,11 +2213,11 @@ MATCH void Fairy_NameMemberEntrySlideOut(void) {
                 }
             }
             MESSAGE_START_WAIT(MSG_AREA175_ASK_LIKE_NICKNAME);
-            D_801F294E += 1;
+            g_CommuSubSubStep += 1;
         } else {
             MESSAGE_START_WAIT(MSG_AREA175_BYE_SEE_YOU);
-            D_801F294C = 4;
-            D_801F294D = 0;
+            g_CommuStep    = 4;
+            g_CommuSubStep = 0;
         }
     }
 }
@@ -2228,11 +2228,11 @@ MATCH void Fairy_NameMemberWaitLike(void) {
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         if (D_801F2945 == 0) {
             g_Commu02Tick = 0;
-            D_801F294E += 1;
+            g_CommuSubSubStep += 1;
             return;
         }
-        g_Commu02Tick = 4;
-        D_801F294E    = 0;
+        g_Commu02Tick     = 4;
+        g_CommuSubSubStep = 0;
     }
 }
 
@@ -2269,8 +2269,8 @@ MATCH void Fairy_NameMemberSlideOutBye(void) {
     }
     if (g_Commu02Tick == 4) {
         MESSAGE_START_WAIT(MSG_AREA175_BYE_SEE_YOU);
-        D_801F294C = 4;
-        D_801F294D = 0;
+        g_CommuStep    = 4;
+        g_CommuSubStep = 0;
     }
 }
 
@@ -2278,7 +2278,7 @@ MATCH void Fairy_NameMemberSlideOutBye(void) {
 MATCH void Fairy_StartEndMessage(void) {
     u8* state = &g_GameRequest;
 
-    if (*state != GAME_REQUEST_MESSAGE && D_801F294D == 0) {
+    if (*state != GAME_REQUEST_MESSAGE && g_CommuSubStep == 0) {
         UI_MessageStartArea(MSG_AREA175_ASK_KEEP_NICKNAMING);
         *state = GAME_REQUEST_MESSAGE;
     }

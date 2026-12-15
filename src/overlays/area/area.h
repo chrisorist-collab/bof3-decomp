@@ -8,7 +8,8 @@
 #include "scenario/runtime.h"
 #include "menu/save_data.h"
 
-void func_801576FC(u8* record);
+/* func_801576FC */
+void Area_ApplyCellPatches(u8* record);
 
 /* A ring of glow points around `center`: screen positions of the ring points, projected each frame. */
 typedef struct AreaRing {
@@ -234,14 +235,14 @@ static inline void Area_ClaimPartyActor(s32 slot, const u8* table, s32 type) {
     }
 }
 
-/* Walk the map bundle's object list g_AreaMapBundle.object_list_28 through func_801576FC until its zero
+/* Walk the map bundle's object list g_AreaMapBundle.object_list_28 through Area_ApplyCellPatches until its zero
  * terminator. */
 static inline void Area_RunBundleObjects(void) {
     u8* record;
 
     record = (u8*)AREA_MAP_SECTION(g_AreaMapBundle.object_list_28);
     while (LOWU(((AreaMapPartHeader*)record)->tag) != 0) {
-        func_801576FC(record);
+        Area_ApplyCellPatches(record);
         record += ((AreaMapPartHeader*)record)->body_size * 4 + 4;
     }
 }

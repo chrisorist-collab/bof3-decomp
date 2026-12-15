@@ -1,6 +1,6 @@
 #include "engine/slus/slus.h"
 
-/* Returns the 1-based index of the first set bit in the low nine bits of the 0x14-stride D_801CA71C entry, or 0 when none is set. */
+/* Returns the 1-based index of the first set bit in the low nine bits of the 0x14-stride g_AbilityTraits entry, or 0 when none is set. */
 /* func_801660DC */
 MATCH s32 Char_AbilityGetElement(s32 ability_id) {
     s32 flags;
@@ -8,7 +8,7 @@ MATCH s32 Char_AbilityGetElement(s32 ability_id) {
     u8  index;
     u16 result;
 
-    flags = (&D_801CA71C)[(ability_id & BYTE_MASK) * 0xA];
+    flags = ((BattleSelectionType*)g_AbilityTraits)[ability_id & BYTE_MASK].mask;
     if ((flags & ELEM_ALL) == 0) {
         return 0;
     }

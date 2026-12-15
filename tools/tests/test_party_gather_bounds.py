@@ -1,4 +1,4 @@
-"""Exercise Party_MemberRemove and func_801C0AB4 native bounds under GCC -O3."""
+"""Exercise Party_MemberRemove and Game_GatherStepFollow native bounds under GCC -O3."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ __UINTPTR_TYPE__ TestAddress(unsigned long address) {
 static s32 s_clear_calls;
 static u8 s_last_clear_slot;
 
-void func_801C1840(void) {}
+void Char_ClearBattleAbilityCursors(void) {}
 void Party_BattlersClearState(s32 slot) {
     s_clear_calls++;
     s_last_clear_slot = (u8)slot;
@@ -227,7 +227,7 @@ static void reset_gather(s32 party_size) {
 int main(void) {
     /* 1. Party size 1: single call clears member 0, palette, gather active, and walk lock. */
     reset_gather(1);
-    func_801C0AB4();
+    Game_GatherStepFollow();
     assert((g_Game.members[0].header.flags & 0x40) == 0);
     assert((g_Game.members[0].status.field.flags.unsigned_value & 0x02) == 0);
     assert(s_battler_clear_calls == 1);
@@ -238,13 +238,13 @@ int main(void) {
 
     /* 2. Party size 2: step 0 then leader move > 0xFFFF updates member 1 and completes gather. */
     reset_gather(2);
-    func_801C0AB4();
+    Game_GatherStepFollow();
     assert(D_80146262 == 1);
     assert(s_palette_clear_calls == 0);
     assert(D_80146260 == 1);
 
     g_Game.members[0].pos.x.fixed = 0x20000;
-    func_801C0AB4();
+    Game_GatherStepFollow();
     assert((g_Game.members[1].header.flags & 0x40) == 0);
     assert(g_Game.members[1].header.mode == 2 && g_Game.members[1].header.step == 2);
     assert(g_Game.members[1].sub.sub_step == 0 && g_Game.members[1].pick.vars == 0);
@@ -258,11 +258,11 @@ int main(void) {
     /* 3. Party size 3: updates members 1 and 2, respecting g_GameFlags mask on slot 1. */
     reset_gather(3);
     g_GameFlags = BIT(1);
-    func_801C0AB4();
+    Game_GatherStepFollow();
     assert(D_80146262 == 1 && s_palette_clear_calls == 0);
 
     g_Game.members[0].pos.y.fixed = 0x20000;
-    func_801C0AB4();
+    Game_GatherStepFollow();
     assert((g_Game.members[1].header.flags & 0x40) != 0);
     assert((g_Game.walk_flags & BIT(1)) != 0);
     assert((g_Game.members[2].header.flags & 0x40) == 0);
@@ -276,7 +276,7 @@ int main(void) {
     reset_gather(4);
     D_80146262 = 1;
     g_Game.members[0].pos.x.fixed = 0x20000;
-    func_801C0AB4();
+    Game_GatherStepFollow();
     assert((g_Game.members[1].header.flags & 0x40) == 0);
     assert((g_Game.members[2].header.flags & 0x40) == 0);
     assert(D_80146262 == 3);
@@ -286,14 +286,14 @@ int main(void) {
     reset_gather(3);
     D_80146262 = 16;
     g_Game.members[0].pos.x.fixed = 0x20000;
-    func_801C0AB4();
+    Game_GatherStepFollow();
     assert(D_80146262 == 16);
     assert((g_Game.members[1].header.flags & 0x40) != 0);
 
     reset_gather(3);
     D_80146262 = 255;
     g_Game.members[0].pos.x.fixed = 0x20000;
-    func_801C0AB4();
+    Game_GatherStepFollow();
     assert(D_80146262 == 255);
     return 0;
 }

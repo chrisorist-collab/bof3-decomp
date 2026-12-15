@@ -221,8 +221,11 @@ u16 D_801F2930[FAIRY_VILLAGE_LABEL_ROW_COUNT][FAIRY_VILLAGE_LABEL_FIELD_COUNT] =
 u8  D_801F2944 ALIGNED(4) = 0;
 u8  D_801F2945            = 0;
 u8* D_801F2948            = NULL;
-u8  D_801F294C            = 0;
-u8  D_801F294D            = 0;
-u8  D_801F294E            = 0;
+/* D_801F294C */
+u8  g_CommuStep            = 0;
+/* D_801F294D */
+u8  g_CommuSubStep            = 0;
+/* D_801F294E */
+u8  g_CommuSubSubStep            = 0;
 u8  D_801F294F            = 0;
 /* clang-format on */

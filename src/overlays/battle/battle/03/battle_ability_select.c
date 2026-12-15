@@ -40,7 +40,7 @@ MATCH void Battle_SelectAbility(void) {
         ap     = ENEMY_COMBATANT(g_Battle.active_battler).ap;
         status = ENEMY_COMBATANT(g_Battle.active_battler).status;
     }
-    if ((status & STATUS_SILENCED) != 0 && (D_801CA71C[LOHU(g_Battle.action_id)].mask & 0x400)) {
+    if ((status & STATUS_SILENCED) != 0 && (g_AbilityTraits[LOHU(g_Battle.action_id)].mask & 0x400)) {
         Battle_OpenPanel();
         Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(0x37));
         g_Battle.phase.step     = 0;

@@ -5,7 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern BattleEffect* D_801EC2E0;
+/* D_801EC2E0 */
+extern BattleEffect* g_BattleActiveEffect;
 
 /* The direction the magic002 sphere's two shades are measured against. */
 /* D_801EEC10 */

@@ -20,13 +20,13 @@ MATCH void BMagic_OrbSpawn(void) {
         ((g_Battle.selected_actor->screen_y.signed_value - g_Game.members[0].screen_y.signed_value) << 16) / 10;
     g_BattleEffects[index].target_index.target_index = 0x100;
     g_BattleEffects[index].script_pc                 = 0x100;
-    D_801EC2E0->target.effect                        = &g_BattleEffects[index];
+    g_BattleActiveEffect->target.effect              = &g_BattleEffects[index];
     SELF(PartyMember)->header.mode += 1;
 }
 
 /* func_801EEDE4 */
 MATCH void BMagic_OrbWait(void) {
-    if (D_801EC2E0->target.party->arg.count >= 0x28) {
+    if (g_BattleActiveEffect->target.party->arg.count >= 0x28) {
         SELF(PartyMember)->header.mode++;
     }
 }

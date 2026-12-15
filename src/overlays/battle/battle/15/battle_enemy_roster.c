@@ -284,17 +284,17 @@ MATCH void Battle_PlaceEnemyPanels(void) {
                     j     = j - 1;
                     panel = panels;
                     panels++;
-                    panel                                   = 0xC - panel;
-                    g_UIPanelTasks[panel].mode              = 4;
-                    g_UIPanelTasks[panel].state             = 0;
-                    (&g_UIPanelTasks[panel])->u.addr.unk_10 = x;
-                    g_UIPanelTasks[panel].pos.vx            = x;
-                    (&g_UIPanelTasks[panel])->u.addr.unk_12 = y;
-                    g_UIPanelTasks[panel].pos.vy            = y;
-                    y                                       = y + 8;
-                    g_UIPanelTasks[panel].v.gauge.slot      = k + 3;
-                    g_UIPanelTasks[panel].v.gauge.w         = 0;
-                    g_UIPanelTasks[panel].v.gauge.h         = 0;
+                    panel                                     = 0xC - panel;
+                    g_UIPanelTasks[panel].mode                = 4;
+                    g_UIPanelTasks[panel].state               = 0;
+                    (&g_UIPanelTasks[panel])->u.addr.cells[0] = x;
+                    g_UIPanelTasks[panel].pos.vx              = x;
+                    (&g_UIPanelTasks[panel])->u.addr.cells[1] = y;
+                    g_UIPanelTasks[panel].pos.vy              = y;
+                    y                                         = y + 8;
+                    g_UIPanelTasks[panel].v.gauge.slot        = k + 3;
+                    g_UIPanelTasks[panel].v.gauge.w           = 0;
+                    g_UIPanelTasks[panel].v.gauge.h           = 0;
                 }
             }
             y = saved_y - 2;
@@ -327,17 +327,17 @@ MATCH void Battle_PlaceEnemyPanels(void) {
                     j     = j - 1;
                     panel = panels;
                     panels++;
-                    panel                                   = 0xC - panel;
-                    g_UIPanelTasks[panel].mode              = 4;
-                    g_UIPanelTasks[panel].state             = 0;
-                    (&g_UIPanelTasks[panel])->u.addr.unk_10 = x;
-                    g_UIPanelTasks[panel].pos.vx            = x;
-                    (&g_UIPanelTasks[panel])->u.addr.unk_12 = y;
-                    g_UIPanelTasks[panel].pos.vy            = y;
-                    y                                       = y + 8;
-                    g_UIPanelTasks[panel].v.gauge.slot      = k + 3;
-                    g_UIPanelTasks[panel].v.gauge.w         = 0;
-                    g_UIPanelTasks[panel].v.gauge.h         = 0;
+                    panel                                     = 0xC - panel;
+                    g_UIPanelTasks[panel].mode                = 4;
+                    g_UIPanelTasks[panel].state               = 0;
+                    (&g_UIPanelTasks[panel])->u.addr.cells[0] = x;
+                    g_UIPanelTasks[panel].pos.vx              = x;
+                    (&g_UIPanelTasks[panel])->u.addr.cells[1] = y;
+                    g_UIPanelTasks[panel].pos.vy              = y;
+                    y                                         = y + 8;
+                    g_UIPanelTasks[panel].v.gauge.slot        = k + 3;
+                    g_UIPanelTasks[panel].v.gauge.w           = 0;
+                    g_UIPanelTasks[panel].v.gauge.h           = 0;
                 }
             }
             y = saved_y - 2;

@@ -1685,7 +1685,7 @@ MATCH void Fishing_InitCursor(void) {
  * row 0 it sets the 0x0B mode and moves unk_01 to the next state, or to 4
  * when bit 0 of unk_07 is set. It then draws the panel frame and rows at the
  * row offset, the selection mask (1 << unk_06) appearing only in mode 0x0B
- * once D_80145E93 is at least 3. */
+ * once g_PartyLeaderSubStep is at least 3. */
 /* func_801D4378 */
 MATCH void Fishing_StepPanelBack(void) {
     s32 mask;
@@ -1707,7 +1707,7 @@ MATCH void Fishing_StepPanelBack(void) {
     } else {
         Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
         mask = 0;
-        if (D_80145E93[0] >= 3) {
+        if (g_PartyLeaderSubStep[0] >= 3) {
             mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
         }
         Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
@@ -1764,7 +1764,7 @@ MATCH void Fishing_ShopPageSlideIn(void) {
     } else {
         Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0U);
         flags = 0;
-        if (D_80145E93[0] >= 3) {
+        if (g_PartyLeaderSubStep[0] >= 3) {
             flags = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
         }
         x = FISHING_SHOP_COLUMNS_X;
@@ -1828,7 +1828,7 @@ loop:
     }
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0U);
     mask = 0;
-    if (D_80145E93[0] >= 3) {
+    if (g_PartyLeaderSubStep[0] >= 3) {
         mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
@@ -1864,7 +1864,7 @@ MATCH void Fishing_CatchPageSlideIn(void) {
     Fishing_DrawIconRow(8, SELF(FishingState)->timer * FISHING_CATCH_ROW_STEP + FISHING_CATCH_ROW_Y, 65535);
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     mask = 0;
-    if (D_80145E93[0] >= 3u) {
+    if (g_PartyLeaderSubStep[0] >= 3u) {
         mask = BIT(SELF(FishingState)->cue_index) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
@@ -1900,7 +1900,7 @@ MATCH void Fishing_CatchPageShow(void) {
     Fishing_DrawPageNumber();
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     mask = 0;
-    if (D_80145E93[0] >= 3u) {
+    if (g_PartyLeaderSubStep[0] >= 3u) {
         mask = BIT(SELF(FishingState)->cue_index) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
@@ -1944,7 +1944,7 @@ MATCH void Fishing_CatchPageIconOut(void) {
     Fishing_DrawPageNumber();
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     mask = 0;
-    if (D_80145E93[0] >= 3) {
+    if (g_PartyLeaderSubStep[0] >= 3) {
         mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
@@ -2001,7 +2001,7 @@ MATCH void Fishing_CatchPageIconIn(void) {
     Fishing_DrawPageNumber();
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     mask = 0;
-    if (D_80145E93[0] >= 3) {
+    if (g_PartyLeaderSubStep[0] >= 3) {
         mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
@@ -2027,7 +2027,7 @@ MATCH void Fishing_CatchPageSlideOut(void) {
         goto draw; /* the shared tail draws the row once, from either arm */
     }
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, height, 0);
-    if (D_80145E93[0] >= 3) {
+    if (g_PartyLeaderSubStep[0] >= 3) {
         mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
     } else {
         mask = 0;
@@ -2061,7 +2061,7 @@ draw:
 }
 
 /* Draws a fixed frame, passes a bit selected by work byte 6 when
- * D_80145E93 is at least 3, then resets work fields and increments byte 1. */
+ * g_PartyLeaderSubStep is at least 3, then resets work fields and increments byte 1. */
 /* func_801D52D4 */
 MATCH void Fishing_RecordInit(void) {
     FishingState* work;
@@ -2071,7 +2071,7 @@ MATCH void Fishing_RecordInit(void) {
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
 
     mask = 0;
-    if (D_80145E93[0] >= 3) {
+    if (g_PartyLeaderSubStep[0] >= 3) {
         mask = (1u << SELF(Actor)->vars[3]) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
@@ -2100,7 +2100,7 @@ MATCH void Fishing_RecordSlideIn(void) {
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
 
     mask = 0;
-    if (D_80145E93[0] >= 3) {
+    if (g_PartyLeaderSubStep[0] >= 3) {
         mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
     }
     Fishing_DrawTabs(FISHING_SHOP_COLUMNS_X, FISHING_SHOP_COLUMNS_Y, mask);
@@ -2131,7 +2131,7 @@ MATCH void Fishing_RecordShow(void) {
 
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     mask = 0;
-    if (D_80145E93[0] >= 3u) {
+    if (g_PartyLeaderSubStep[0] >= 3u) {
         record = SELF(FishingState);
         mask   = BIT(record->cue_index) & BYTE_MASK;
     }
@@ -2165,7 +2165,7 @@ MATCH void Fishing_RecordSlideOut(void) {
     } else {
         Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
         mask = 0;
-        if (D_80145E93[0] >= 3) {
+        if (g_PartyLeaderSubStep[0] >= 3) {
             mask = (1 << SELF(FishingState)->cue_index) & BYTE_MASK;
         }
         offset = FISHING_SHOP_COLUMNS_X;
@@ -6285,7 +6285,7 @@ MATCH void Fishing_FishChase(void) {
                 if ((s8)row[kind] != 9) {
                     g_FishingHookedFish              = SELF(Actor)->vars[2];
                     D_80145E92[0]                    = 4;
-                    D_80145E93[0]                    = 0;
+                    g_PartyLeaderSubStep[0]          = 0;
                     g_SpawnedActors[0].header.mode   = 5;
                     g_SpawnedActors[0].vx            = 0;
                     g_SpawnedActors[0].selection     = 0;
@@ -6366,7 +6366,7 @@ MATCH void Fishing_FishFight(void) {
         g_SpawnedActors[5].selection   = -7;
         g_SpawnedActors[0].header.mode = 0;
         D_80145E92[0]                  = 6;
-        D_80145E93[0]                  = 0;
+        g_PartyLeaderSubStep[0]        = 0;
         SELF(FishingState)->handler_index += 1;
         return;
     }
@@ -6403,7 +6403,7 @@ MATCH void Fishing_FishFight(void) {
                     g_SpawnedActors[5].selection   = -7;
                     g_SpawnedActors[0].header.mode = 0;
                     D_80145E92[0]                  = 6;
-                    D_80145E93[0]                  = 0;
+                    g_PartyLeaderSubStep[0]        = 0;
                     SELF(FishingState)->handler_index += 1;
                     return;
                 }
@@ -6414,7 +6414,7 @@ MATCH void Fishing_FishFight(void) {
                 SELF(FishingState)->saved_index = 0;
                 if (Fishing_CursorDistanceFlag(lower, 2) & BYTE_MASK) {
                     D_80145E92[0]                  = 7;
-                    D_80145E93[0]                  = 0;
+                    g_PartyLeaderSubStep[0]        = 0;
                     g_SpawnedActors[0].header.mode = 0;
                     SELF(FishingState)->handler_index += 1;
                     return;
@@ -6722,7 +6722,7 @@ MATCH void Fishing_WaitCueFlags(void) {
  * >= 10. */
 /* func_801E023C */
 MATCH void Fishing_CueClear(void) {
-    if (D_80145E93[0] >= 10u) {
+    if (g_PartyLeaderSubStep[0] >= 10u) {
         *SELF(u8) = 0u;
     }
 }

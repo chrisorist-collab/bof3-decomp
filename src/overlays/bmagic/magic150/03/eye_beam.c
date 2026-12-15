@@ -11,8 +11,9 @@ static void BMagic_EyeBeamDraw(void);
 
 /* func_801EECA4 */
 MATCH void BMagic_EyeBeamStart(void) {
-    setVector(&g_BMagicEyeBeamState.origin, D_801EC2E0->target.party->pos.x.fixed + 0x14000,
-              D_801EC2E0->target.party->pos.y.fixed, D_801EC2E0->target.party->pos.z.fixed + (0x2C0 << 16));
+    setVector(&g_BMagicEyeBeamState.origin, g_BattleActiveEffect->target.party->pos.x.fixed + 0x14000,
+              g_BattleActiveEffect->target.party->pos.y.fixed,
+              g_BattleActiveEffect->target.party->pos.z.fixed + (0x2C0 << 16));
     g_BMagicEyeBeamState.radius = 0;
     g_BMagicEyeBeamState.offset = 0;
     g_BMagicEyeBeamState.angle  = 0;

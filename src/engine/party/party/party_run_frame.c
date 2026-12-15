@@ -2,7 +2,7 @@
 
 /* func_80199440 */
 MATCH void Party_RunFrame(void) {
-    func_801C0A68();
+    Game_GatherUpdate();
     if (((g_GameFlags | g_AreaWalkFlags) & BIT(0)) == 0) {
         g_GameState = g_Game.members;
         SELF_SET(g_Game.members);

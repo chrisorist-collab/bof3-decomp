@@ -14,7 +14,7 @@ MATCH void Menu_ConfigOpen(void) {
 /* func_801E16F8 */
 MATCH void Menu_ConfigFadeIn(void) {
     UI_ModeSet(UI_MODE_FADE_IN);
-    D_80148655 = 0;
+    g_MenuSelectRow = 0;
     D_80148653 += 1;
 }
 
@@ -25,8 +25,8 @@ MATCH void Menu_ConfigShow(void) {
     Menu_DrawConfigWindow(0x1C, 0x40);
     Menu_DrawConfigCommandRow(0xFF, 0x70, 0x26);
     if (WINDOW_EFFECT_IDLE()) {
-        D_80148654 = 0;
-        D_80148653 = 0;
+        g_MenuSelectValue = 0;
+        D_80148653        = 0;
         g_MenuPhaseState += 1;
     }
 }
@@ -35,20 +35,20 @@ MATCH void Menu_ConfigShow(void) {
 MATCH void Menu_ConfigSlideIn(void) {
     u8 next;
 
-    D_80148655 = 0;
-    if (D_80148654 == 5) {
+    g_MenuSelectRow = 0;
+    if (g_MenuSelectValue == 5) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - D_80148654 * 0x10) & 0xFFF0, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT,
+    Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - g_MenuSelectValue * 0x10) & 0xFFF0, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT,
                        g_SaveData.window_style);
-    Menu_DrawConfigWindow((D_80148654 << 6) | 0x1C, 0x40);
-    Menu_DrawConfigCommandRow(0xFF, 0x70, 0x26 - D_80148654 * 0x10);
-    next       = D_80148654 - 1;
-    D_80148654 = next;
+    Menu_DrawConfigWindow((g_MenuSelectValue << 6) | 0x1C, 0x40);
+    Menu_DrawConfigCommandRow(0xFF, 0x70, 0x26 - g_MenuSelectValue * 0x10);
+    next              = g_MenuSelectValue - 1;
+    g_MenuSelectValue = next;
     if (next == 0) {
-        D_80148654 = 0;
-        D_80148653 = 0;
+        g_MenuSelectValue = 0;
+        D_80148653        = 0;
         g_MenuPhaseState += 1;
     }
 }
@@ -57,45 +57,45 @@ MATCH void Menu_ConfigSlideIn(void) {
 MATCH void Menu_ConfigChooseHeader(void) {
     s32 pressed;
 
-    D_80148654 = 0;
+    g_MenuSelectValue = 0;
     Menu_DrawClutStrip(g_SaveData.window_clut);
     Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
-    WinDrawCueText(28, 19, (u16)((s8)D_80148655 + 0xBC));
+    WinDrawCueText(28, 19, (u16)((s8)g_MenuSelectRow + 0xBC));
     Menu_DrawConfigWindow(0x1C, 0x40);
     Menu_DrawConfigCommandRow(0xFF, 0x70, 0x26);
-    UI_CursorDraw((((s8)D_80148655 * 0x30) + 0x76) & 0xFFFE, 42, 0);
+    UI_CursorDraw((((s8)g_MenuSelectRow * 0x30) + 0x76) & 0xFFFE, 42, 0);
     pressed = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & INPUT_DIRECTIONAL);
     if (pressed & (PADLright | PADLleft)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
         /* Retail reads this byte signed for the toggle test. */
-        if (LOB(D_80148655) == 0) {
-            D_80148655 = 1;
+        if (LOB(g_MenuSelectRow) == 0) {
+            g_MenuSelectRow = 1;
         } else {
-            D_80148655 = 0;
+            g_MenuSelectRow = 0;
         }
     }
     if (pressed & PADLup) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        D_80148655 = 7;
+        g_MenuSelectRow = 7;
         g_MenuPhaseState += 1;
         return;
     }
     if (pressed & PADLdown) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        D_80148655 = 2;
+        g_MenuSelectRow = 2;
         g_MenuPhaseState += 1;
         return;
     }
     if (g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_CONFIRM]) {
-        s8* mode = (s8*)&D_80148655;
+        s8* mode = (s8*)&g_MenuSelectRow;
 
         if (*mode == 0) {
             if (g_GameMode != GAME_MODE_FIELD) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
             }
-            D_80148653 = 0;
-            D_80148654 = 0;
+            D_80148653        = 0;
+            g_MenuSelectValue = 0;
             g_MenuPhaseState += 3;
             return;
         }
@@ -130,8 +130,8 @@ advance:
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
-    D_80148654 = 0;
-    D_80148653 = 0;
+    g_MenuSelectValue = 0;
+    D_80148653        = 0;
     g_MenuPhaseState += 3;
 }
 
@@ -155,7 +155,7 @@ MATCH void Menu_ConfigChooseOption(void) {
     u8   next;
     s32  input;
 
-    selection = &D_80148655;
+    selection = &g_MenuSelectRow;
     Menu_DrawClutStrip(g_SaveData.window_clut);
     Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     WinDrawCueText(28, 19, (u16)((s8)*selection + 0xBC));
@@ -243,7 +243,7 @@ MATCH void Menu_ConfigChooseOption(void) {
         case MENU_CONFIG_ROW_BUTTONS:
             if (g_PadStates[0].pressed & (g_InputMasks[MENU_INPUT_CONFIRM] | PADLright | PADLleft)) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-                D_80148655 = 8;
+                g_MenuSelectRow = 8;
                 g_MenuPhaseState++;
                 return;
             }
@@ -253,27 +253,27 @@ MATCH void Menu_ConfigChooseOption(void) {
     input = INPUT_REPEATED(*pad, INPUT_DIRECTIONAL);
     if (input & PADLup) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        D_80148654 = 0;
-        D_80148655--;
-        if ((s8)D_80148655 < 2) {
-            D_80148655 = 0;
+        g_MenuSelectValue = 0;
+        g_MenuSelectRow--;
+        if ((s8)g_MenuSelectRow < 2) {
+            g_MenuSelectRow = 0;
             g_MenuPhaseState--;
         }
     } else if (input & PADLdown) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        D_80148654 = 0;
-        D_80148655++;
-        if ((s8)D_80148655 >= 8) {
-            D_80148655 = 0;
+        g_MenuSelectValue = 0;
+        g_MenuSelectRow++;
+        if ((s8)g_MenuSelectRow >= 8) {
+            g_MenuSelectRow = 0;
             g_MenuPhaseState--;
         }
     } else if (*pad & (g_InputMasks[MENU_INPUT_CANCEL] | PADstart)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        step       = &g_MenuPhaseState;
-        D_80148655 = 0;
+        step            = &g_MenuPhaseState;
+        g_MenuSelectRow = 0;
         (*step)--;
     }
-    timer = &D_80148654;
+    timer = &g_MenuSelectValue;
     if (*timer < 3) {
         (*timer)++;
     }
@@ -294,7 +294,7 @@ MATCH void Menu_ConfigChooseButtons(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     Menu_DrawHeaderBar(MENU_HEADER_X, 16, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, g_SaveData.window_style);
     Menu_DrawConfigWindow(0x1C, 0x40);
-    cursor = &D_80148655;
+    cursor = &g_MenuSelectRow;
     Menu_DrawConfigCommandRow(*cursor, 0x70, 0x26);
     cue = (s8)*cursor;
     if (cue != 9) {
@@ -305,7 +305,7 @@ MATCH void Menu_ConfigChooseButtons(void) {
         WinDrawCueText(28, 19, (g_SaveData.auto_run == 0) ? 0xC5 : 0xCA);
     }
     Menu_DrawButtonConfigWindow(0xA8, 0x62);
-    UI_CursorDraw(0xB0, (((s8)D_80148655 - 8) * 0x12 + 0x6A) & 0xFFFE, 0);
+    UI_CursorDraw(0xB0, (((s8)g_MenuSelectRow - 8) * 0x12 + 0x6A) & 0xFFFE, 0);
     buttons = g_PadStates[0].pressed & (PADRup | PADRdown | PADRleft | PADRright | PADL1 | PADR1);
     pressed = (u16)buttons;
     if (pressed != 0) {
@@ -328,16 +328,16 @@ MATCH void Menu_ConfigChooseButtons(void) {
             }
         }
         if (i != 6) {
-            g_InputMasks[D_801ECD14[i]] = g_InputMasks[D_801ECD0C[(s8)D_80148655]];
+            g_InputMasks[D_801ECD14[i]] = g_InputMasks[D_801ECD0C[(s8)g_MenuSelectRow]];
         }
-        g_InputMasks[D_801ECD0C[(s8)D_80148655]] = buttons;
+        g_InputMasks[D_801ECD0C[(s8)g_MenuSelectRow]] = buttons;
         g_InputMasks[INPUT_SLOT_SPEAK] |= PADL2 | PADR2;
         g_InputMasks[INPUT_SLOT_CONFIRM] |= PADL2 | PADR2;
     }
     buttons = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
     if (buttons & PADLup) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        row  = &D_80148655;
+        row  = &g_MenuSelectRow;
         *row = *row - 1;
         if ((s8)*row < 8) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -345,7 +345,7 @@ MATCH void Menu_ConfigChooseButtons(void) {
         }
     } else if (buttons & PADLdown) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        row  = &D_80148655;
+        row  = &g_MenuSelectRow;
         *row = *row + 1;
         if ((s8)*row >= 0xE) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -353,13 +353,13 @@ MATCH void Menu_ConfigChooseButtons(void) {
         }
     } else if (g_PadStates[0].pressed & (PADLright | PADLleft)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-        D_80148655       = 7;
+        g_MenuSelectRow  = 7;
         g_MenuPhaseState = g_MenuPhaseState - 1;
     } else if (g_PadStates[0].pressed & PADstart) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        step       = &g_MenuPhaseState;
-        D_80148655 = 0;
-        *step      = *step - 2;
+        step            = &g_MenuPhaseState;
+        g_MenuSelectRow = 0;
+        *step           = *step - 2;
     }
 }
 
@@ -383,7 +383,7 @@ MATCH void Menu_ConfigSlideOut(void) {
         D_80148653 += 1;
         return;
     }
-    level = &D_80148654;
+    level = &g_MenuSelectValue;
     Menu_DrawHeaderBar(MENU_HEADER_X, (0x10 - *level * 0x10) & 0xFFF0, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT,
                        g_SaveData.window_style);
     Menu_DrawConfigWindow((*level << 6) | 0x1C, 0x40);

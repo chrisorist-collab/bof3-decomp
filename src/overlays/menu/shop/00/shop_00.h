@@ -17,7 +17,7 @@
 /* Kept: as an inline the frame grows 4 bytes (0xBC, retail 0xB8) and the do/while form moves bytes. */
 #define ETC_DRAW_CURSOR(row_y, icon, frame)                        \
     WinDrawCueText(MENU_PROMPT_X, (row_y), *cursor_byte + (icon)); \
-    counter = &D_80148654;                                         \
+    counter = &g_MenuSelectValue;                                  \
     count   = *counter;                                            \
     count--;                                                       \
     *counter = count;                                              \
@@ -37,7 +37,7 @@
         u8  count;                                   \
                                                      \
         Shop_ClearScreenTile();                      \
-        counter = &D_80148654;                       \
+        counter = &g_MenuSelectValue;                \
         count   = *counter;                          \
         if (count != 0) {                            \
             count--;                                 \
@@ -99,10 +99,10 @@ FAKE_ALIAS_DECL(u8 D_80148601);
 FAKE_ALIAS_DECL(u8 D_80148602);
 /* D_80148628 and D_8014862A declared in menu/panel.h. */
 FAKE_ALIAS_DECL(u8* D_80148644);
-FAKE_ALIAS_DECL(u8 D_80148654);
+FAKE_ALIAS_DECL(u8 g_MenuSelectValue);
 extern u8 D_80148656;
-FAKE_ALIAS_DECL(s8 D_80148659);
-FAKE_ALIAS_DECL(s8 D_8014865A);
+FAKE_ALIAS_DECL(s8 g_MenuStateSlot3);
+FAKE_ALIAS_DECL(s8 g_MenuStateSlot4);
 /* D_8018E990 */
 extern u8        g_SaveCardDirectory[];
 extern u8*       g_ItemCategoryIds[];
@@ -792,7 +792,7 @@ void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
 
 /* Decrement the countdown; on zero run the panel reset and latch g_MenuStep.step. */
 static inline void Menu_TickCountdown(void) {
-    volatile u8* p   = &D_80148654;
+    volatile u8* p   = &g_MenuSelectValue;
     u8           val = *p - 1;
 
     *p = val;
@@ -817,7 +817,7 @@ static inline void Menu_ClearScreenTile(void) {
 
 /* Counts the cue counter down and steps the shop when it reaches zero. */
 #define SHOP_TICK_COUNTDOWN_AND_STEP() \
-    p   = &D_80148654;                 \
+    p   = &g_MenuSelectValue;          \
     val = *p - 1;                      \
     *p  = val;                         \
     if (val == 0) {                    \

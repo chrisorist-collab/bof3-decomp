@@ -306,16 +306,16 @@ MATCH void Fairy_LoadCommu01(void) {
 }
 
 /* Cleared here: D_801F2944/D_801F2945 also serve Fairy_RunFarewellStream's selection
- * latch, while the four bytes D_801F294C..D_801F294F have no reader. */
+ * latch, while the four bytes g_CommuStep..D_801F294F have no reader. */
 
 /* func_801F17A4 */
 MATCH void Fairy_EndEventLoad(void) {
     if (EMI_IsReady()) {
         GFX_PaletteReset();
         g_GfxPalettePending = 1;
-        D_801F294C          = 0;
-        D_801F294D          = 0;
-        D_801F294E          = 0;
+        g_CommuStep         = 0;
+        g_CommuSubStep      = 0;
+        g_CommuSubSubStep   = 0;
         D_801F294F          = 0;
         D_801F2944          = 0;
         D_801F2945          = 0;

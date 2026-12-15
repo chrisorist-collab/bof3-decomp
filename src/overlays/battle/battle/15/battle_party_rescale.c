@@ -170,7 +170,7 @@ MATCH s32 Battle_PickLearner(void) {
     BattleAction* action;
 
     action = g_Battle.action;
-    mask   = (u8)((D_801CA71C[action->ability_id].mask >> 9) & 1);
+    mask   = (u8)((g_AbilityTraits[action->ability_id].mask >> 9) & 1);
     active = g_Battle.target_selector;
     /* FAKE: keeps the count clear at the head of the branch (it fills the branch delay slot, not the load delay). */
     FAKE_ORDER_FENCE();
@@ -338,7 +338,7 @@ MATCH s32 Battle_LearnSkill(void) {
             if (flags & 0x8) {
                 if ((Battle_HasLearnedAbility((u8)g_Battle.action->ability_id) & BYTE_MASK) == 0) {
                     type = g_Battle.action->ability_id;
-                    if (D_801CA71C[type].mask & 0x200) {
+                    if (g_AbilityTraits[type].mask & 0x200) {
                         Char_AbilityAdd(type, slot, 0, 1);
                         Char_AbilityAdd(g_Battle.action->ability_id, (&g_Game.members[0].character_index)[off], 0, 0);
                         type = g_Battle.action->ability_id;

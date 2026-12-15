@@ -88,8 +88,9 @@ bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y);
 void Area_QueueActors(void);
 /* Area_QueueBattleActors */
 void Area_QueueBattleActors(void);
+/* Actor_EndInteraction */
 /* func_801A18C8 */
-void func_801A18C8(Actor* record);
+void Actor_EndInteraction(Actor* record);
 /* func_801A1AE4 */
 bool Actor_IsAheadBlocked(Actor* arg);
 /* Game_RunAreaAction */
@@ -117,8 +118,9 @@ s32  MATH_TriangleWinding(Pos2* origin, Pos2* first_point, Pos2* second_point);
 /* Actor_StepWalk */
 /* func_801B0E44 */
 u8   Actor_StepWalk(void);
+/* Game_IsWorldMapExitBlockedCell */
 /* func_801B6610 */
-bool func_801B6610(s16 map_x, s16 map_y);
+bool Game_IsWorldMapExitBlockedCell(s16 map_x, s16 map_y);
 /* Area_QueuePartyDraw */
 /* func_801BDAB8 */
 void Area_QueuePartyDraw(void);
@@ -133,9 +135,11 @@ void func_801C2710(void);
 bool Area_StepFadeOut(s8 tuning_delta);
 /* func_801C2BEC */
 void Party_FloorDamageUpdate(void);
+/* Party_TickPoison */
 /* func_801C329C */
-void func_801C329C(void);
+void Party_TickPoison(void);
+/* Area_CheckWalkStepHeight */
 /* func_801C4C48 */
-void func_801C4C48(void);
+void Area_CheckWalkStepHeight(void);
 
 #endif

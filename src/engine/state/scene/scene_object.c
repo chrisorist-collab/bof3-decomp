@@ -6,7 +6,8 @@ MATCH void Scene_DispatchObject(Actor* record) {
     g_SceneObjects[record->callback_index](record, &g_SaveData.scene_event_flags);
 }
 
-MATCH s32 func_801A8714(void) {
+/* func_801A8714 */
+MATCH s32 Scene_DefaultHandler(void) {
     g_ScriptVars[0] = 0xF0;
     return 0;
 }

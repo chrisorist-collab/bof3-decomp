@@ -10,11 +10,11 @@ MATCH void Battle_UpdateDamageNumber(void) {
     BattleEffect* work;
 
     handlers = g_BattleDamageNumberStepHandlers;
-    handlers.steps[D_801EC2E0->header.mode]();
+    handlers.steps[g_BattleActiveEffect->header.mode]();
     if (ACTOR_IN_USE(*SELF(PartyMember))) {
-        switch (D_801EC2E0->detail.label) {
+        switch (g_BattleActiveEffect->detail.label) {
             case 0:
-                slot = D_801EC2E0;
+                slot = g_BattleActiveEffect;
                 if (slot->header.mode < 3U) {
                     Battle_DrawRollingDigits(slot->palette);
                 } else {
@@ -23,15 +23,15 @@ MATCH void Battle_UpdateDamageNumber(void) {
                 }
                 break;
             case 1:
-                work = D_801EC2E0;
+                work = g_BattleActiveEffect;
                 Battle_DrawDamageLabel(COORD_INT(work->pos.x), COORD_INT(work->pos.y), work->palette, 2);
                 break;
             case 2:
-                work = D_801EC2E0;
+                work = g_BattleActiveEffect;
                 Battle_DrawDamageLabel(COORD_INT(work->pos.x), COORD_INT(work->pos.y), work->palette, 1);
                 break;
             case 3:
-                work = D_801EC2E0;
+                work = g_BattleActiveEffect;
                 Battle_DrawDamageLabel(COORD_INT(work->pos.x), COORD_INT(work->pos.y), work->palette, 0);
                 break;
             case 4:
@@ -57,7 +57,7 @@ MATCH void Battle_StartDamageNumber(void) {
     s16  y;
     s16* dest_y;
 
-    slot   = D_801EC2E0;
+    slot   = g_BattleActiveEffect;
     source = slot->target.party;
     if (source->slot < BATTLE_PARTY_CHARACTERS_COUNT) {
         x_offset               = g_BattlePanelOffsets[source->script_section.value][source->facing].x;
@@ -78,13 +78,13 @@ MATCH void Battle_StartDamageNumber(void) {
     dest_y  = &COORD_INT(slot->pos.y);
     *dest_y = y + (s8)offset;
     /* The running slot can change hands, so re-read it before each phase. */
-    check   = D_801EC2E0;
+    check   = g_BattleActiveEffect;
     if (check->param.vars == 1) {
         COORD_INT(check->pos.y) -= 9;
     }
     divisor = 0x64;
     /* Drop a decimal place per pass until the value still fits the divisor. */
-    current = D_801EC2E0;
+    current = g_BattleActiveEffect;
     for (digits = 2; digits != 0; digits--) {
         if ((current->target_index.target_index / (divisor & BYTE_MASK)) > 0) {
             break;
@@ -98,18 +98,18 @@ MATCH void Battle_StartDamageNumber(void) {
         ENEMY_COMBATANT(member).turn.damage_flags.value |= BATTLER_DAMAGE_NUMBER;
     }
     /* The slot pointer is live, so each write reads the running slot again. */
-    D_801EC2E0->timer     = digits;
-    D_801EC2E0->arg.count = 8;
-    work                  = D_801EC2E0;
-    work->depth           = 0;
+    g_BattleActiveEffect->timer     = digits;
+    g_BattleActiveEffect->arg.count = 8;
+    work                            = g_BattleActiveEffect;
+    work->depth                     = 0;
     work->header.mode += 1;
 }
 
 /* func_801E6088 */
 MATCH void Battle_HoldDamageNumber(void) {
-    if (D_801EC2E0->arg.count-- == 0) {
-        D_801EC2E0->header.mode++;
-        D_801EC2E0->arg.count = 4;
+    if (g_BattleActiveEffect->arg.count-- == 0) {
+        g_BattleActiveEffect->header.mode++;
+        g_BattleActiveEffect->arg.count = 4;
     }
 }
 
@@ -119,13 +119,13 @@ MATCH void Battle_RiseDamageNumber(void) {
     BattleEffect* work;
     u8            count;
 
-    slot = work = D_801EC2E0;
+    slot = work = g_BattleActiveEffect;
     slot->pos.y.fixed += TO_COORD(4);
     count           = slot->arg.count;
     slot->arg.count = count + 0xFF;
     if (count == 0) {
-        D_801EC2E0->header.mode += 1;
-        slot          = D_801EC2E0;
+        g_BattleActiveEffect->header.mode += 1;
+        slot          = g_BattleActiveEffect;
         slot->vars[0] = 0x8000;
         slot->vars[1] = 0xFFFA0000;
         slot->vars[4] = COORD_INT(slot->pos.y);
@@ -138,12 +138,12 @@ MATCH void Battle_BounceDamageNumber(void) {
     BattleEffect* work;
     BattleEffect* saved_value;
 
-    work = D_801EC2E0;
+    work = g_BattleActiveEffect;
     if ((COORD_INT(work->pos.y) >= work->vars[4]) && (work->vars[3] != COORD_INT(work->pos.x))) {
         work->arg.count = 10;
-        D_801EC2E0->header.mode++;
+        g_BattleActiveEffect->header.mode++;
     } else {
-        work = saved_value = D_801EC2E0;
+        work = saved_value = g_BattleActiveEffect;
         work->pos.x.fixed += work->vars[0];
         saved_value->pos.y.fixed += saved_value->vars[1];
         saved_value->vars[1] += 0x14000;
@@ -160,11 +160,11 @@ MATCH void Battle_EndDamageNumber(void) {
     u8            count;
     u8            index;
 
-    work            = D_801EC2E0;
+    work            = g_BattleActiveEffect;
     count           = work->arg.count;
     work->arg.count = count + 0xFF;
     if (count == 0) {
-        index = D_801EC2E0->target.party->slot;
+        index = g_BattleActiveEffect->target.party->slot;
         if (index < 3) {
             g_Game.members[index].u.turn.damage_flags.value &= ~BATTLER_DAMAGE_NUMBER;
         } else {
@@ -196,13 +196,13 @@ MATCH static void Battle_DrawRollingDigits(u8 palette) {
     s16              current_digit;
     s8               digit_index;
 
-    view        = (BattleDigitRoll*)D_801EC2E0;
+    view        = (BattleDigitRoll*)g_BattleActiveEffect;
     counter     = (view->digit + 1);
     view->digit = counter % 10;
 
     if ((digit_index = view->last_digit) >= 0) {
         do {
-            loop_view     = (BattleDigitRoll*)D_801EC2E0;
+            loop_view     = (BattleDigitRoll*)g_BattleActiveEffect;
             current_digit = loop_view->digit;
             Battle_DrawNumber((loop_view->x - digit_index * 8 - 12), loop_view->y, palette,
                               ((current_digit + digit_index) % 10));

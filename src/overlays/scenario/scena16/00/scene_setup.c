@@ -23,7 +23,7 @@ static SceneEventCallback s_SceneEventHandlers[1];
 MATCH void Scene_RunFrame(void) {
     s8 mode;
 
-    mode = D_80146872;
+    mode = g_ScenarioMode;
     s_SceneFrameHandlers[mode]();
 }
 
@@ -47,7 +47,7 @@ MATCH static void Scene_ModeStart(void) {
     }
 
     g_ScriptVarsReq.word = 0u;
-    D_80146872           = 1;
+    g_ScenarioMode       = 1;
 }
 
 /* Current area id (u16) and the frontend popup word cell, both fixed by the shipped image layout. */
@@ -75,7 +75,7 @@ MATCH static void Scene_ModeEnterArea(void) {
             break;
     }
 
-    D_80146872 = 2;
+    g_ScenarioMode = 2;
 }
 
 /* func_801F6E30 */
