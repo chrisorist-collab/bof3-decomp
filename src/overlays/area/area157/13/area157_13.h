@@ -23,15 +23,22 @@ extern u8       D_801F38E0[];
 extern Callback D_801F3924[];
 extern u8       D_801F3938[];
 
+/* func_801F2C48 */
+void Area_LockDoorInit(void);
 void Area_ActorAdvanceWhenPartyNear(void);
 void Area_SlideScreenX(void);
 void Area_ActorAdvanceWhenPartyAway(void);
 void Area_SlideScreenDown(void);
-void func_801F3484(void);
-void func_801F35E0(void);
-void func_801F3718(void);
-void func_801F3760(void);
-void func_801F3864(void);
+/* func_801F3484 */
+void Area_LockTriggerInit(void);
+/* func_801F35E0 */
+void Area_LockTriggerWaitNear(void);
+/* func_801F3718 */
+void Area_LockTriggerSlideOpen(void);
+/* func_801F3760 */
+void Area_LockTriggerWaitAway(void);
+/* func_801F3864 */
+void Area_LockTriggerSlideClose(void);
 
 /* The target's final handler. */
 #endif

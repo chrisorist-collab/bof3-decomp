@@ -1,7 +1,7 @@
 #include "area/map.h"
 #include "area157_13.h"
 
-Callback D_801F38CC[5] = {func_801F2C48, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
+Callback D_801F38CC[5] = {Area_LockDoorInit, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
                           Area_ActorAdvanceWhenPartyAway, Area_SlideScreenDown};
 
 u8 D_801F38E0[68] = {48,  60,  42,  62,  16,  60,  34,  50,  32,  52,  28,  50,  24, 52,  16,  40,  40,
@@ -9,7 +9,8 @@ u8 D_801F38E0[68] = {48,  60,  42,  62,  16,  60,  34,  50,  32,  52,  28,  50, 
                      128, 255, 128, 255, 128, 255, 128, 255, 0,   254, 0,   254, 0,  254, 128, 255, 128,
                      255, 0,   254, 0,   254, 128, 255, 0,   254, 0,   254, 0,   0,  1,   255, 0,   0};
 
-Callback D_801F3924[5] = {func_801F3484, func_801F35E0, func_801F3718, func_801F3760, func_801F3864};
+Callback D_801F3924[5] = {Area_LockTriggerInit, Area_LockTriggerWaitNear, Area_LockTriggerSlideOpen,
+                          Area_LockTriggerWaitAway, Area_LockTriggerSlideClose};
 
 u8 D_801F3938[20] = {33, 62, 34, 57, 43, 52, 16, 51, 25, 42, 46, 51, 48, 25, 22, 33, 28, 33, 33, 30};
 

@@ -1,7 +1,13 @@
 ["emi/world03/area128/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_MachineDockDrawGlowRing = { addr = 0x801F2C04, type = "func", source = "Draws six translucent POLY_G4 glow quads along the camera angle around the dock ring." }
+Area_AnswerBoardShip = { addr = 0x801F2F84, type = "func", source = "Answer callback for boarding the ship: choice 0 jumps script cursor to 11, sets var 0 to 15 and sub_step 3; otherwise sub_step 8." }
 Area_AnswerStartNow = { addr = 0x801F2FD8, type = "func", source = "Answer callback: accepting starts the event and shows MSG_AREA128_START_NOW, else clears the request." }
+Area_MachineDockPlaceActor = { addr = 0x801F3030, type = "func", source = "Places the dock actor at (78.5, 8.5) for Garr or (78.5, 8) otherwise, facing up." }
 Area_SkipIfGarr = { addr = 0x801F307C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-D_801F3328 = { addr = 0x801F3328, type = "AreaGlowReach", alias = true, source = "The glow reach of each ring point func_801F2C04 draws; inside D_801F32E0." }
-D_801F334C = { addr = 0x801F334C, type = "u8", size = 0x6, alias = true, source = "The first ring point of each glow quad func_801F2C04 draws; inside D_801F32E0." }
+Area_MachineDockDepartEvent = { addr = 0x801F30BC, type = "func", source = "Scene event 0x38 handler: step 0 sets up party and flag 136; step 10 sets flag 137 and transitions to AREA_ID_STEEL_BEACH_MAP." }
+Area_MachineDockStartEvent38 = { addr = 0x801F3184, type = "func", source = "Starts scene event 0x38 step 0 and advances the actor script cursor." }
+Area_MachineDockOnLoad = { addr = 0x801F31D0, type = "func", source = "Updates dock flags when arriving from Steel Beach and opens dock cells after SCENARIO_SHISU when flag 67 is set." }
+D_801F3328 = { addr = 0x801F3328, type = "AreaGlowReach", alias = true, source = "The glow reach of each ring point Area_MachineDockDrawGlowRing draws; inside D_801F32E0." }
+D_801F334C = { addr = 0x801F334C, type = "u8", size = 0x6, alias = true, source = "The first ring point of each glow quad Area_MachineDockDrawGlowRing draws; inside D_801F32E0." }
 g_AreaLoad = { addr = 0x801F3DA8, type = "AreaLoad", size = 0x44, source = "Area program header." }

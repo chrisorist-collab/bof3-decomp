@@ -1,7 +1,7 @@
 #include "area087_13.h"
 
-Callback D_801F5734[5]            = {func_801F3094, func_801F3120, Area_WidenActor, Area_RequestRestartOnEntryChange,
-                                     Area_ActorZoomOut};
+Callback D_801F5734[5]            = {Area_SceneInitActor, Area_SelectWorldMapKeyScript, Area_WidenActor,
+                                     Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
 /* D_801F5748 */
 Callback g_AreaModeHandlers[2]    = {Area_ActorNextStep, Area_UpdateHUD};
 /* D_801F5750 */

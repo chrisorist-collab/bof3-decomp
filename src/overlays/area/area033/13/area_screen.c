@@ -8,7 +8,8 @@ static void Area_RunStep(void);
 static void Area_UpdateSubStepByWork0(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
 
-MATCH void func_801F3020(void) {
+/* func_801F3020 */
+MATCH void Area_SelectWorldMapKeyScript(void) {
     Actor* scratch;
     s32    i;
     u32    key;

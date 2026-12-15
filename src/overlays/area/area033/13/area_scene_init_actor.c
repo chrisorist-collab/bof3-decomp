@@ -2,7 +2,8 @@
 #include "area033_13.h"
 
 /* Each access reloads the work cell through g_Self. */
-MATCH void func_801F2F94(void) {
+/* func_801F2F94 */
+MATCH void Area_SceneInitActor(void) {
     SELF(Actor)->active_flags = 0x80;
     Area_SceneSelectRecord(0xF);
     SELF(Actor)->draw_layer = 5;

@@ -7,18 +7,21 @@
 
 #include "overlays/area/shared/Area_ShowWorldMapSpot.inc.c"
 
-MATCH void func_801F2C6C(void) {
+/* func_801F2C6C */
+MATCH void Area_ShowWorldMapSpot(void) {
     AREA_SHOW_WORLDMAP_SPOT_STRIDED(D_801F55D8, 10, D_801F4DD4, D_801F5718, D_801F5719, 3, 5, 5, D_801F5728);
 }
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunCellTypeStep.inc.c"
 
-MATCH void func_801F2F20(void) {
+/* func_801F2F20 */
+MATCH void Area_RunCellTypeStep(void) {
     AREA_RUN_CELL_TYPE_STEP(D_801F5734);
 }
 
-MATCH void func_801F3094(void) {
+/* func_801F3094 */
+MATCH void Area_SceneInitActor(void) {
     SELF(Actor)->active_flags = 0x80;
     Area_SceneSelectRecord(0x156);
     SELF(Actor)->draw_layer = 5;
@@ -35,7 +38,8 @@ static void Area_RunStep(void);
 static void Area_UpdateSubStepByWork0(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
 
-MATCH void func_801F3120(void) {
+/* func_801F3120 */
+MATCH void Area_SelectWorldMapKeyScript(void) {
     Actor* scratch;
     s32    i;
     u32    key;

@@ -9,11 +9,13 @@ MATCH static void Area_UpdateStep_801F3440(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/func_801F2C48.inc.c"
 
-MATCH void func_801F3484(void) {
+/* func_801F3484 */
+MATCH void Area_LockTriggerInit(void) {
     AREA_START_ENTRY_CELL(D_801F3938, 256, -2);
 }
 
-MATCH void func_801F35E0(void) {
+/* func_801F35E0 */
+MATCH void Area_LockTriggerWaitNear(void) {
     if (SELF(Actor)->direction != FACING_UP_LEFT) {
         if (abs(g_Game.members[0].pos.y.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.y) - 2) | COORD_HALF)) <=
             COORD_HALF) {
@@ -39,14 +41,16 @@ MATCH void func_801F35E0(void) {
     }
 }
 
-MATCH void func_801F3718(void) {
+/* func_801F3718 */
+MATCH void Area_LockTriggerSlideOpen(void) {
     SELF(Actor)->screen_y += 0x20;
     if (SELF(Actor)->screen_y >= 0x100) {
         SELF(Actor)->header.step++;
     }
 }
 
-MATCH void func_801F3760(void) {
+/* func_801F3760 */
+MATCH void Area_LockTriggerWaitAway(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -77,7 +81,8 @@ advance:
     work->header.step++;
 }
 
-MATCH void func_801F3864(void) {
+/* func_801F3864 */
+MATCH void Area_LockTriggerSlideClose(void) {
     Actor* work;
 
     work = SELF(Actor);

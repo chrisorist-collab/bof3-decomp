@@ -5,7 +5,8 @@
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(128);
 
 /* Draws the six translucent glow quads of the ring: each spans two ring points and fades from their shade to black where it reaches out along the camera angle. */
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_MachineDockDrawGlowRing(void) {
     POLY_G4* prim;
     s32      quad;
     s32      i;
@@ -43,7 +44,8 @@ MATCH void func_801F2C04(void) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256));
 }
 
-MATCH void func_801F2F84(void) {
+/* func_801F2F84 */
+MATCH void Area_AnswerBoardShip(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 0) {
         g_ScriptActor->script_cursor = 11;
@@ -64,7 +66,8 @@ MATCH void Area_AnswerStartNow(void) {
     }
 }
 
-MATCH void func_801F3030(void) {
+/* func_801F3030 */
+MATCH void Area_MachineDockPlaceActor(void) {
     Actor*       work;
     PartyMember* member;
 
@@ -87,7 +90,8 @@ MATCH void Area_SkipIfGarr(void) {
     }
 }
 
-MATCH void func_801F30BC(void) {
+/* func_801F30BC */
+MATCH void Area_MachineDockDepartEvent(void) {
     s8* state;
 
     state = &g_SaveData.scene_event.step;
@@ -113,7 +117,8 @@ MATCH void func_801F30BC(void) {
     }
 }
 
-MATCH void func_801F3184(void* entity) {
+/* func_801F3184 */
+MATCH void Area_MachineDockStartEvent38(void* entity) {
     Actor* actor;
 
     actor = entity;
@@ -123,7 +128,8 @@ MATCH void func_801F3184(void* entity) {
     actor->script_cursor = actor->script_cursor + 1;
 }
 
-MATCH void func_801F31D0(void) {
+/* func_801F31D0 */
+MATCH void Area_MachineDockOnLoad(void) {
     if (g_GameArea.last_area_id == AREA_ID_STEEL_BEACH_MAP) {
         SYS_SetFlag(g_SaveData.scene_event_flags, 67);
         SYS_ClearFlag(g_SaveData.scene_event_flags, 66);

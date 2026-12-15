@@ -3,7 +3,8 @@
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
-MATCH void func_801F2C38(void) {
+/* func_801F2C38 */
+MATCH void Area_ClearBridgeCellCodes(void) {
     Area_CellSetCode(58, 28, 0);
     Area_CellSetCode(59, 28, 0);
     Area_CellSetCode(58, 29, 0);
@@ -21,9 +22,11 @@ MATCH void Area_ClearCellCodes(void) {
     Area_CellSetCode(18, 22, 0);
 }
 
-MATCH void func_801F2D18(void){WORLD_MAP_SHOW_MESSAGE(D_801F4EA4, WORLD_MAP_MESSAGE_ROWS)}
+/* func_801F2D18 */
+MATCH void Area_WorldMapShowMessage(void){WORLD_MAP_SHOW_MESSAGE(D_801F4EA4, WORLD_MAP_MESSAGE_ROWS)}
 #include "overlays/area/shared/Area_StepWorldMapCell.inc.c"
 
-MATCH void func_801F2E20(void) {
+/* func_801F2E20 */
+MATCH void Area_StepWorldMapCell(void) {
     AREA_STEP_WORLDMAP_CELL(D_801F4F64);
 }

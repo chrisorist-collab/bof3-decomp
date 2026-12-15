@@ -1,9 +1,15 @@
 ["emi/world04/area157/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunStep = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_LockDoorInit = { addr = 0x801F2C48, type = "func", source = "Initializes a Caer Xhan sliding lock door actor from D_801F38E0 and runs Area_Update." }
 Area_ActorAdvanceWhenPartyNear = { addr = 0x801F2DEC, type = "func", source = "Runs Area_Update after Area_WorldMapAdvanceWhenPartyNear, which adds 1 to header.step (byte 0x02) and plays SE EMI_SE_ID(2, 0) when g_GameRequest is 0, once the party is within half a cell of the work cell along one axis and within a cell of it along the other (axes by direction)." }
 Area_SlideScreenX = { addr = 0x801F2F2C, type = "func", source = "Adds ACTOR_SCREEN_X_STEP to the screen origin of the work record and, once it reaches ACTOR_SCREEN_X_THRESHOLD, adds 1 to the step (byte 0x02); runs Area_Update." }
 Area_ActorAdvanceWhenPartyAway = { addr = 0x801F2F88, type = "func", source = "Adds 1 to header.step (byte 0x02) when the party position (D_80145EC4, D_80145EC8) is more than two cells from the work cell along one axis, or from both of its halves along the other (axes by direction); then runs Area_Update." }
 Area_SlideScreenDown = { addr = 0x801F3098, type = "func", source = "Subtracts 0x20 from the actor screen_y; at 0 or below sets header.step (byte 0x02) to 1 and plays SE EMI_SE_ID(2, 1) when g_GameRequest is GAME_REQUEST_IDLE; then runs Area_Update." }
 Area_Update = { addr = 0x801F3108, type = "func", source = "Sets header.step (byte 0x02) to 3 when D_801454F2 is 2, then draws the area HUD at the actor screen_x with Area_DrawHUD." }
 Area_UpdateStep_801F3440 = { addr = 0x801F3440, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_LockTriggerInit = { addr = 0x801F3484, type = "func", source = "Initializes a Caer Xhan lock trigger actor from D_801F3938 via AREA_START_ENTRY_CELL." }
+Area_LockTriggerWaitNear = { addr = 0x801F35E0, type = "func", source = "Waits for the party leader to approach the Caer Xhan lock trigger cell, plays sound 0, and advances step." }
+Area_LockTriggerSlideOpen = { addr = 0x801F3718, type = "func", source = "Advances lock trigger screen_y by 0x20 per frame up to 0x100, then advances step." }
+Area_LockTriggerWaitAway = { addr = 0x801F3760, type = "func", source = "Waits while the party leader stays near the open lock trigger, then advances step." }
+Area_LockTriggerSlideClose = { addr = 0x801F3864, type = "func", source = "Lowers lock trigger screen_y by 0x20 per frame to 0, plays sound 1, and returns to step 1." }

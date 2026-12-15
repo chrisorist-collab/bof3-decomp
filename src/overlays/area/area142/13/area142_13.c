@@ -1,11 +1,12 @@
 /* area142: one source file; the bytes show no boundary inside this image. */
 #include "area142_13.h"
 
-static void func_801F2CB0(s32 timer);
+static void Area_DreamDrawSpiral(s32 timer);
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_DreamSpiralUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F3554, SELF(Actor)->header.step);
-    func_801F2CB0(SELF(Actor)->timer);
+    Area_DreamDrawSpiral(SELF(Actor)->timer);
 }
 
 /* Clears the effect timer and advances to the next step. */
@@ -15,12 +16,14 @@ MATCH void Effect_ClearTimerNextStep(void) {
     SELF(Actor)->header.step += 1;
 }
 
-MATCH void func_801F2C90(void) {
+/* func_801F2C90 */
+MATCH void Area_DreamSpiralAdvance(void) {
     SELF(Actor)->timer += 2;
 }
 
 /* The area's spiral backdrop: sixteen wedge-and-band steps turn with the actor timer, behind the scene. */
-MATCH static void func_801F2CB0(s32 timer) {
+/* func_801F2CB0 */
+MATCH static void Area_DreamDrawSpiral(s32 timer) {
     typedef struct {
         POLY_G3 wedge;
         POLY_G4 inner_band;
@@ -121,7 +124,8 @@ MATCH static void func_801F2CB0(s32 timer) {
 }
 
 /* The scroll target's tile ring: a 16 by 16 grid of semi-transparent, shaded tiles. */
-MATCH void func_801F3118(void) {
+/* func_801F3118 */
+MATCH void Area_DreamDrawTileRing(void) {
     TILE_1* tile;
     s32     fade;
     s32     i;
@@ -170,7 +174,8 @@ MATCH void func_801F3118(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
-MATCH static void func_801F3458(void) {
+/* func_801F3458 */
+MATCH static void Area_DreamWaitBattleStart(void) {
     if (g_ScriptVars[0] != 1) {
         if (g_GameRequest == GAME_REQUEST_BATTLE) {
             SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
@@ -180,7 +185,8 @@ MATCH static void func_801F3458(void) {
     }
 }
 
-MATCH static void func_801F34D0(void) {
+/* func_801F34D0 */
+MATCH static void Area_DreamWaitBattleEnd(void) {
     if (g_GameRequest != GAME_REQUEST_BATTLE) {
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
         Script_Select(SELF(Actor)->direction);
@@ -189,7 +195,7 @@ MATCH static void func_801F34D0(void) {
     g_ScriptState->cursor -= 2;
 }
 
-Callback D_801F3554[2] = {Effect_ClearTimerNextStep, func_801F2C90};
+Callback D_801F3554[2] = {Effect_ClearTimerNextStep, Area_DreamSpiralAdvance};
 
 s8 D_801F355C[4]    = {0x01, 0xFF, 0x01, 0x02};
 /* D_801F3560 */
@@ -336,4 +342,4 @@ AreaLoad g_AreaLoad           = {g_AreaSetupStream,
                                  NULL};
 
 /* D_801F3B7C */
-Callback g_AreaSubStepHandlers[2] = {func_801F3458, func_801F34D0};
+Callback g_AreaSubStepHandlers[2] = {Area_DreamWaitBattleStart, Area_DreamWaitBattleEnd};

@@ -1,7 +1,7 @@
 #include "area033_13.h"
 
-Callback D_801F4F64[5] = {func_801F2F94, func_801F3020, Area_WidenActor, Area_RequestRestartOnEntryChange,
-                          Area_ActorZoomOut};
+Callback D_801F4F64[5]                            = {Area_SceneInitActor, Area_SelectWorldMapKeyScript, Area_WidenActor,
+                                                     Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
 /* D_801F4F78 */
 Callback g_AreaModeHandlers[WORLD_MAP_MODE_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
 /* D_801F4F80 */

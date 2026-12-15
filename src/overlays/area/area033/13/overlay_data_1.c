@@ -24,7 +24,7 @@ u8 area033_13_payload[388] ALIGNED(4) = {
     0xDE, 0x00, 0xFF, 0x00, 0xDE, 0x01, 0xFF, 0x00};
 u8* g_AreaScripts[2] = {area033_13_payload + 0x17C, area033_13_payload + 0x180};
 
-Callback g_AreaAreaScripts[3] = {func_801F2C38, Area_ClearCellCodes, UI_MessageClearOnCancel};
+Callback g_AreaAreaScripts[3] = {Area_ClearBridgeCellCodes, Area_ClearCellCodes, UI_MessageClearOnCancel};
 
 /* D_801F4E60 */
 AreaLoad g_AreaLoad = {

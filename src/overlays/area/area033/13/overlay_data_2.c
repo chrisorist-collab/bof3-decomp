@@ -15,4 +15,4 @@ FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] ALIGNED(4) = {
     {0x01, 0x01}
 };
 void (*g_AreaMode2ModeHandlers[2])(void)
-    ALIGNED(4) = {(void (*)(void))func_801F4544, (void (*)(void))Area_StepStreamSetDrawMode};
+    ALIGNED(4) = {(void (*)(void))Area_StartCellActor, (void (*)(void))Area_StepStreamSetDrawMode};

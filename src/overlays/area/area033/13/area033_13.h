@@ -57,15 +57,23 @@ void Area_RequestRestartOnEntryChange(void);
 void Area_UpdateHUD(void);
 void Area_SlideHUDBannerLeft(void);
 void Area_WidenActor(void);
-void func_801F2F94(void);
-void func_801F3020(void);
+/* func_801F2F94 */
+void Area_SceneInitActor(void);
+/* func_801F3020 */
+void Area_SelectWorldMapKeyScript(void);
 void Area_ActorSpawnFlock(void);
 void Area_ActorStartFlying(void);
 
-void func_801F2C38(void);
+/* func_801F2C38 */
+void Area_ClearBridgeCellCodes(void);
 void Area_ClearCellCodes(void);
 void UI_MessageClearOnCancel(void);
-void func_801F4544(void);
+/* func_801F2D18 */
+void Area_WorldMapShowMessage(void);
+/* func_801F2E20 */
+void Area_StepWorldMapCell(void);
+/* func_801F4544 */
+void Area_StartCellActor(void);
 void Area_StepStreamSetDrawMode(void);
 
 #endif

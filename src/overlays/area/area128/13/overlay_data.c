@@ -158,8 +158,8 @@ u8  D_801F3D68[40] ALIGNED(4)     = {0xF9, 0x0A, 0xF0, 0x0B, 0x05, 0xD0, 0x00, 0
                                      0xD0, 0x00, 0x00, 0x19, 0xFE, 0xFF, 0xF1, 0x0C, 0x88, 0xD0, 0x00, 0xFF, 0xFF, 0xD0,
                                      0x08, 0x80, 0x3D, 0xFD, 0xD0, 0x00, 0x00, 0x48, 0xFE, 0xFF, 0x00, 0x00};
 u8* D_801F3D90[2]                 = {(u8*)D_801F3D68, (u8*)D_801F3D68 + 0x14};
-Callback D_801F3D98[4] ALIGNED(4) = {(Callback)func_801F2F84, (Callback)Area_AnswerStartNow, (Callback)func_801F3030,
-                                     (Callback)Area_SkipIfGarr};
+Callback D_801F3D98[4] ALIGNED(4) = {(Callback)Area_AnswerBoardShip, (Callback)Area_AnswerStartNow,
+                                     (Callback)Area_MachineDockPlaceActor, (Callback)Area_SkipIfGarr};
 /* D_801F3DA8 */
 AreaLoad g_AreaLoad               = {
     D_801F334C + 0x68,
@@ -181,5 +181,5 @@ AreaLoad g_AreaLoad               = {
     D_801F3D98,
     NULL,
     &D_801F3D98[2],
-    func_801F31D0,
+    Area_MachineDockOnLoad,
 };

@@ -26,15 +26,24 @@ ASSERT_SIZE(AreaGlowReach, 0x4);
 
 extern AreaGlowPoint D_801F32E0[];
 extern AreaGlowReach D_801F3328[];
-/* The glow quads func_801F2C04 draws. */
+/* The glow quads Area_MachineDockDrawGlowRing draws. */
 #define AREA128_GLOW_QUAD_COUNT 6
 /* The first point of each glow quad: the quad spans it and the next one. */
 extern u8 D_801F334C[AREA128_GLOW_QUAD_COUNT];
 
-void func_801F2F84(void);
+/* func_801F2C04 */
+void Area_MachineDockDrawGlowRing(void);
+/* func_801F2F84 */
+void Area_AnswerBoardShip(void);
 void Area_AnswerStartNow(void);
-void func_801F3030(void);
+/* func_801F3030 */
+void Area_MachineDockPlaceActor(void);
 void Area_SkipIfGarr(void);
-void func_801F31D0(void);
+/* func_801F30BC */
+void Area_MachineDockDepartEvent(void);
+/* func_801F3184 */
+void Area_MachineDockStartEvent38(void* entity);
+/* func_801F31D0 */
+void Area_MachineDockOnLoad(void);
 
 #endif

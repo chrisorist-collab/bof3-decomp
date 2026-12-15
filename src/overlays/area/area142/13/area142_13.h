@@ -16,7 +16,12 @@ extern s8       D_801F355C[];
 /* D_801F3B7C */
 extern Callback g_AreaSubStepHandlers[];
 
+/* func_801F2C04 */
+void Area_DreamSpiralUpdate(void);
 void Effect_ClearTimerNextStep(void);
-void func_801F2C90(void);
+/* func_801F2C90 */
+void Area_DreamSpiralAdvance(void);
+/* func_801F3118 */
+void Area_DreamDrawTileRing(void);
 
 #endif
