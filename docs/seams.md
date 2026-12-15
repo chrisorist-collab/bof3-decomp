@@ -11,4 +11,6 @@ supply definitions at the final link. Only the standalone smoke executable links
 | `platform/mem.h`   | Direct addresses and scratchpad task cell | Classic maps addresses through `PSX_ADDR` and `PSX_GUEST_ADDR`.                                                                         |
 | `hooks/runtime.h`  | Original loop, movie and timing           | Classic supplies frame, resume and movie callbacks.                                                                                     |
 | `hooks/overlay.h`  | Original transfer and overlay references  | Classic tracks loading. The native generator binds overlay references.                                                                  |
-| `hooks/viewport.h` | Retail bounds                             | Enhanced can select extended horizontal bounds.                                                                                         |
+| `hooks/gameplay.h` | Retail gameplay behavior                  | Optional host fix seams (for example battle item rollback).                                                                             |
+| `hooks/viewport.h` | Retail bounds                             | Enhanced can select extended horizontal bounds (`DECOMP_FEATURE_WIDESCREEN`).                                                           |
+| `hooks/mods.h`     | Identity value and zero event defaults    | Core value/event hooks on `main`; extended mod/QoL hook table (`config/hooks.toml`) on `enhanced` ([mod hooks](mod-hooks.md)).          |

@@ -50,6 +50,16 @@ portable-C work. Functions are addressed as `TARGET@0xADDRESS`, for example
 - [Contributing](CONTRIBUTING.md): workflow and pull requests.
 - [Matching](docs/matching.md): how to match and polish a function.
 
+## Branches
+
+| Branch     | Contents                                                            | Consumer                         |
+| ---------- | ------------------------------------------------------------------- | -------------------------------- |
+| `main`     | 1:1 matching PS1 C + native-portability baseline                    | `bof3-classic`, release matching |
+| `enhanced` | `main` + minimal hook, widescreen, and QoL seams (`include/hooks/`) | `bof3-enhanced`                  |
+
+Every matching, portability, UB, header, and build fix lands on `main` first and merges forward into
+`enhanced`. Both branches stay 100% byte-matching on PS1 (`make check` and `make gate`).
+
 ## Docs
 
 The [documentation index](docs/README.md) lists every page. The ones most readers need:
@@ -57,7 +67,8 @@ The [documentation index](docs/README.md) lists every page. The ones most reader
 - [Build and verify](docs/build.md): what do I need, and which command does what?
 - [Tools reference](tools/README.md): which CMake target or script runs a task?
 - [Conventions](docs/conventions.md) and [naming](docs/naming.md): how do I write and name code?
-- [Portability](docs/portability.md): how does the same C build for PS1 and 64-bit hosts?
+- [Portability](docs/portability.md) and [seams](docs/seams.md): how does the same C build for PS1 and 64-bit hosts?
+- [Mod hooks](docs/mod-hooks.md): host value and lifecycle hook seams.
 - [Layout](docs/layout.md): where do source, headers, and symbols live?
 
 ## License

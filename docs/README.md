@@ -15,6 +15,7 @@ Each page owns one part of the project. Modders start with [reproduce](reproduce
 | [units](units.md)               | Translation units: the evidence and the build to the disc                       |
 | [portability](portability.md)   | `TARGET_PSX=1` vs `TARGET_PSX=0` seams, `PSX_ADDR`, types and `AVOID_UB` rules  |
 | [seams](seams.md)               | Compile-time seams: the PS1 default and native form of each platform interface  |
+| [mod-hooks](mod-hooks.md)       | Host value, event, and reward hook seams (`include/hooks/mods.h`)               |
 | [subsystems](subsystems.md)     | Which `src/` directories, records and headers each subsystem owns, and its debt |
 | [area-program](area-program.md) | The area image tail: the `AreaLoad` record and the sections it points to        |
 | [reproduce](reproduce.md)       | `bof3` commands to inspect, export, and repack disc data                        |

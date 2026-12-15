@@ -30,12 +30,13 @@ covers every includer (`src/overlays/<group>/shared/<Name>.inc.c`, then `src/sha
 
 ### Order-sensitive macros
 
-Three macros select a declaration variant when headers are first included, so their `#define` must
-appear **before the unit's first `#include`**. Each pair shares one name with a different qualifier
-or visibility; never merge them or move the `#define` into a header:
+Pre-include declaration switches select a declaration variant when headers are first included, so
+their `#define` must appear **before the unit's first `#include`**. Each pair shares one name with a
+different qualifier or visibility; never merge them or move the `#define` into a header (see
+`include/match/match.h` for the full `FAKE_DECL_*` list):
 
 - `FAKE_DECL_SELF_VOLATILE` (`include/platform/mem.h`): `volatile` view of `g_Self`.
-- `FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE` (`include/slus/data.h`): `volatile u8 g_GfxPalettePending`.
+- `FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE` (`include/slus/data.h`): `volatile u8 g_GfxPalettePending` (and sibling `FAKE_DECL_*` switches in `include/match/match.h`).
 - `ENGINE_LOCAL_DECLS` (engine module headers): prototypes visible only to `slus` and `game/00`
   (hiding them from overlays is required because overlays without a prototype compile calls
   differently).

@@ -152,7 +152,7 @@ priority tie.
 
 Source model, size, control flow and accesses are right; scheduling, allocation or profile remains.
 Test one supported profile at a time against the same source ([compiler
-chain](toolchain.md#compiler-chain)). Never rewrite C to fake an assembler expansion.
+chain](toolchain.md#compiler-chain-and-identity)). Never rewrite C to fake an assembler expansion.
 
 ## Tactics for GCC 2.7.2
 

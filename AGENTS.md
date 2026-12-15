@@ -1,10 +1,45 @@
 # Agent rules
 
-bof3-decomp is a matching decompilation of *Breath of Fire III* (US, PS1): C that compiles to the retail
-bytes. Preserve every matched function's bytes. Run `make gate` before you report.
+bof3-decomp is a 1:1 byte-matching decompilation of *Breath of Fire III* (US, PS1, `SLUS-00422`):
+all 428 code images compile to the retail bytes (`TARGET_PSX=1`) and build as portable 64-bit C
+(`TARGET_PSX=0`). Preserve every matched function's bytes.
 
-- Never amend, force-push, rebase or stash; integrate `main` with `git merge`.
-- Never read another decompilation of this game. The one exception is the decompilation of the 2001 PC
-  port (github.com/kerokline/BreathOfFire3PCPort), as a guide to structure only.
+## Branches
+
+| Branch     | Role                                                                   | Consumer                         |
+| ---------- | ---------------------------------------------------------------------- | -------------------------------- |
+| `main`     | 1:1 matching PS1 C + native-portability baseline                       | `bof3-classic`, release matching |
+| `enhanced` | `main` + minimal hook, widescreen, and QoL seams (`config/hooks.toml`) | `bof3-enhanced` only             |
+
+- Land matching, portability, UB, header, build, and shared-doc fixes on `main` first.
+- Keep `enhanced` limited to hook, widescreen, and enhanced-only seams; integrate `main` into
+  `enhanced` with `git merge`, never rebase.
+
+## Git and pull requests
+
+- Public repository: land all changes through pull requests. Never push directly to `main`, and
+  never amend, force-push, rebase, or stash.
+- PR titles must follow `type(scope): subject` (no final period); PR bodies must have `## What`,
+  `## Why`, and `## Checks` in that order (`tools/checks/pr.py`). Add the `ci` label to trigger CI.
+- Never commit copyrighted disc data, extracted assets, PsyQ binaries, private runner labels, or
+  tool/model attribution.
+- Never read another decompilation of this game. The one exception is the decompilation of the 2001
+  PC port (`github.com/kerokline/BreathOfFire3PCPort`), as a guide to structure only.
 - Only the owner adds a `Match-Removed` line.
-- Matching: [docs/matching.md](docs/matching.md).
+
+## Verification
+
+Commit changes first (the gate compares commits), then run:
+
+- Full gate (with US disc): `make gate` (runs `tools/pre_push.sh`, all checks in `tools/gate.txt`).
+- Single image byte check: `make check-<image>` (with `/` written as `+`).
+- Disc-free setup and checks: `tools/setup.sh --dev --no-payloads --no-sdk`, then
+  `cmake --build build/cmake --target native-smoke`, `make test`, and `tools/pre_push.sh`.
+- Formatting: `make format` (`CHECK=1` to verify only).
+
+## References
+
+- Matching: [docs/matching.md](docs/matching.md)
+- Portability and seams: [docs/portability.md](docs/portability.md), [docs/seams.md](docs/seams.md)
+- Mod hooks: [docs/mod-hooks.md](docs/mod-hooks.md)
+- Tool and gate index: [tools/README.md](tools/README.md)

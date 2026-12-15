@@ -18,9 +18,9 @@ from each project's repository; read the upstream terms before you redistribute 
 | `m2c` | GPL-3.0 | submodule | pin only |
 | `psx_psyq_signatures` | none stated | submodule | pin only |
 | `splat64`, `spimdisasm` | MIT | Python packages locked in `uv.lock` | no |
-| `objdiff-cli` | Apache-2.0 | release download in [docs/toolchain.md](../docs/toolchain.md#matching-tools) | no |
-| `coddog` | Apache-2.0 | release download in [docs/toolchain.md](../docs/toolchain.md#matching-tools) | no |
-| `rizin` | LGPL-3.0 | release download in [docs/toolchain.md](../docs/toolchain.md#matching-tools) | no |
+| `objdiff-cli` | Apache-2.0 | `tools/setup.sh --matching` ([tools](../tools/README.md#tasks)) | no |
+| `coddog` | Apache-2.0 | `tools/setup.sh --matching` ([tools](../tools/README.md#tasks)) | no |
+| `rizin` | LGPL-3.0 | `tools/setup.sh --matching` ([tools](../tools/README.md#tasks)) | no |
 | `bof3-data-doc` | none stated: cite only | submodule under `references/` | pin only |
 | `vast-violence` | none stated: cite only | submodule under `references/` | pin only |
 | `bof3-notes` | CC-BY-SA-4.0: cite, copy no text | submodule under `references/` | pin only |
@@ -28,7 +28,7 @@ from each project's repository; read the upstream terms before you redistribute 
 | `bof3-script-editor` | MIT | submodule under `references/` | pin only |
 
 Downloads that git cannot pin carry their sha256 in `tools/setup.sh` and `tools/psyq.sh`. The host
-tools are listed in the [toolchain guide](../docs/toolchain.md#host-tools). `tools/setup.sh` installs
+tools are listed in the [build requirements](../docs/build.md#requirements). `tools/setup.sh` installs
 them.
 
 Fetched sources are third-party code, not a home for repo-owned tooling. Before you patch a fork,

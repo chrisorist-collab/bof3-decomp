@@ -149,9 +149,9 @@ enum HookStat {
 #define HOOK_UPDATE(id, lvalue, ...) ((void)0)
 #endif
 #elif PSX_ABI
-#define HOOK_UPDATE(id, lvalue, context...) ((lvalue) = HOOK_VALUE(id, lvalue, context))
+#define HOOK_UPDATE(id, lvalue, context...) ((lvalue) = HOOK_VALUE(id, lvalue, ##context))
 #else
-#define HOOK_UPDATE(id, lvalue, ...) ((lvalue) = HOOK_VALUE(id, lvalue, __VA_ARGS__))
+#define HOOK_UPDATE(id, lvalue, ...) ((lvalue) = HOOK_VALUE(id, lvalue, ##__VA_ARGS__))
 #endif
 
 #endif /* HOOKS_MODS_H */

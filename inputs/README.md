@@ -7,7 +7,7 @@ Put the CUE sheet and both BIN tracks in `inputs/external/`. `tools/setup.sh` ex
 `build/disc`. The ignored `inputs/external/private-assets/` cache holds the downloads
 `tools/setup.sh` fetches (PsyQ 3.7, Sony's SDK, from archive.org at your own responsibility). Without media the disc step fails and names this directory; run
 `tools/setup.sh --no-payloads` to set up for the disc-free checks
-([toolchain](../docs/toolchain.md#without-a-disc)).
+([contributing](../CONTRIBUTING.md#quickstart)).
 
 ## The disc
 
@@ -34,4 +34,4 @@ An archive with another hash can still be right: the track hashes decide. Unpack
 
 `tools/setup.sh` checks both track files before it extracts, then every extracted file and every
 code image, and names each one that differs. Check again at any time with `tools/build/disc.py verify`
-([disc manifest](../docs/toolchain.md#disc-manifest)).
+([build commands](../docs/build.md#commands)).
