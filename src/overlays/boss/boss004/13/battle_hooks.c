@@ -10,12 +10,12 @@ static void Boss_EndMinerEngineerBattle(void);
 
 /* func_800C18A4 */
 MATCH static void Boss_InitEnemyScript(void) {
-    Boss_StartEnemyScript(D_800C2720, Boss_EnemyScriptMode, D_800C2738);
+    Boss_StartEnemyScript(g_BossEnemyScript, Boss_EnemyScriptMode, g_BossEnemyActions);
 }
 
 /* func_800C18FC */
 MATCH void Boss_RunHitStep(void) {
-    SYS_DISPATCH_TASK(D_800C2770, step, g_Self);
+    SYS_DISPATCH_TASK(g_BossHitStepHandlers, step, g_Self);
 }
 
 /* func_800C1940 */
@@ -52,7 +52,7 @@ MATCH static void Boss_DropCharredBody(void) {
         }
         COORD_INT(SELF(PartyMember)->pos.z) =
             Area_HeightSample(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed);
-        g_BattleCurrentEnemy->script = D_800C272C;
+        g_BattleCurrentEnemy->script = g_BossCharredScripts;
         Script_Select(1U);
         result = &g_Battle.outcome.result;
         *result |= 4;
@@ -137,18 +137,22 @@ MATCH static void Boss_EndMinerEngineerBattle(void) {
     SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[1].frame_cells;
 }
 
-u8       D_800C272C[12]         = {0x01, 0x81, 0x01, 0x81, 0x01, 0x81, 0x01, 0x81, 0x01, 0x81, 0x00, 0x00};
+/* D_800C272C */
+u8       g_BossCharredScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x01, 0x81, 0x01, 0x81, 0x01, 0x81,
+                                                          0x01, 0x81, 0x01, 0x81, 0x00, 0x00};
 /* D_800C2738 */
-u16      g_BossEnemyActions[4]  = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
+u16      g_BossEnemyActions[4]                         = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 /* D_800C2740 */
 Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
                                    Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
                                    Boss_RunHitStep,           Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
                                    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Boss_RunStep};
-Callback D_800C2770[6]          = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                   Battle_EnemyUpdateRecoil, Boss_EndDefeat,           Battle_EnemyRunHPChange};
+/* D_800C2770 */
+Callback g_BossHitStepHandlers[BOSS_HIT_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
+                                                       Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
+                                                       Boss_EndDefeat,         Battle_EnemyRunHPChange};
 /* D_800C2788 */
-Callback g_BossStepHandlers[3]  = {Boss_StartCollapseTimer, Boss_DropCharredBody, Boss_StepScriptAnimation};
+Callback g_BossStepHandlers[3]            = {Boss_StartCollapseTimer, Boss_DropCharredBody, Boss_StepScriptAnimation};
 /* D_800C2794 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1BFC, Boss_DoNothing_800C1C04};
 

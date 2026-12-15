@@ -6,16 +6,13 @@
 
 #include "overlays/boss/boss.h"
 
-extern ModeHandlers10 D_800C1804;
+extern ModeHandlers10 g_BossBarrageModeHandlers;
 
-extern StepHandlers3 D_800C182C;
-extern u8            D_800C2078[];
-extern u16           D_800C2084[];
+extern StepHandlers3 g_BossDropProjectileStepHandlers;
 
 /* D_801EC2E0 */
-extern BattleEffect*       g_BattleActiveEffect;
-extern u8                  g_BossEnemyScript[];
-extern BossEnemyScriptByte g_BossEnemyActions[];
+extern u8  g_BossEnemyScript[];
+extern u16 g_BossEnemyActions[];
 
 void Boss_EndBarrageWindup(void);
 void Boss_FallDropProjectile(void);

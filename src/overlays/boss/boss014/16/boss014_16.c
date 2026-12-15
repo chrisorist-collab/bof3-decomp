@@ -41,7 +41,7 @@ MATCH void Boss_RunSample8Mode(void) {
 
 /* func_800C1934 */
 MATCH static void Boss_InitSample8Script(void) {
-    Boss_StartEnemyScriptAction(g_BossEnemyScripts, Boss_RunSample8Script, D_800C1B3C);
+    Boss_StartEnemyScriptAction(g_BossEnemyScripts, Boss_RunSample8Script, &g_BossEnemyActions[4]);
 }
 
 /* func_800C1998 */

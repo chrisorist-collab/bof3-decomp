@@ -3,6 +3,6 @@
 MATCH static void Boss_UpdateSubStep(void) {
     Callback steps[3];
 
-    memcpy(steps, D_800C1804, sizeof(steps));
+    memcpy(steps, g_BossSubStepHandlers, sizeof(steps));
     steps[SELF(Actor)->header.step]();
 }

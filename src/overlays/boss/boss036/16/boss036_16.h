@@ -7,7 +7,6 @@
 
 /* The scratchpad work area is a PartyMember record in this image. */
 
-extern Callback D_800C1804[];
 /* D_800C2020 */
 extern u8       g_BossLungeScripts[];
 /* D_800C202C */

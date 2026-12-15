@@ -5,7 +5,11 @@
 
 #include "overlays/boss/boss.h"
 
-extern u16 D_800C1A94[];
+enum {
+    BOSS017_ENEMY_ACTION_COUNT = 12
+};
+
+extern u16 g_BossEnemyActions[BOSS017_ENEMY_ACTION_COUNT];
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss017+16.toml. */
 

@@ -1,6 +1,7 @@
 ["emi/boss/boss051/16"]
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
 g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+g_BossStrikeEffectStepHandlers = { addr = 0x800C1804, type = "Callback", size = 0x10 }
 Boss_RunMode = { addr = 0x800C1814, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_SetEnemyScript = { addr = 0x800C1858, type = "func", source = "sets boss051 enemy script, mode handler and action table and starts task mode 2" }
 Boss_RunStep = { addr = 0x800C18BC, type = "func", source = "body runs the table the task step byte selects" }

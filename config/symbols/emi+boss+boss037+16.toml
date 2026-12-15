@@ -10,6 +10,8 @@ Boss_InstallBattleHooks = { addr = 0x800C18FC, type = "func", source = "Installs
 Boss_RunBattleEvent = { addr = 0x800C1934, type = "func", source = "Handles the boss battle events of boss037: ignores every event mode and returns 0." }
 Boss_ChooseBattleEnding = { addr = 0x800C193C, type = "func", source = "Chooses how the boss battle of boss037 ends (g_BattleChooseEndingHook). On victory sets g_ScenarioState.step_05 to 28, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
 Boss_EndBattle = { addr = 0x800C1988, type = "func", source = "Ends the boss battle of boss037: the battle-end hook (g_BattleEndHook) of this set, which does nothing." }
+g_BossEnemyScript = { addr = 0x800C1990, type = "u8", size = 0xC }
+g_BossEnemyActions = { addr = 0x800C199C, type = "u16", size = 0x8 }
 g_BossModeHandlers = { addr = 0x800C19A4, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C19D4, type = "Callback", size = 0xC, source = "Script mode handlers for the boss." }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", alias = true, source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory." }

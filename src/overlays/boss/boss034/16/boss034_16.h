@@ -24,7 +24,7 @@ extern Callback g_BossSpinDefeatHandlers[];
 extern Callback g_BossSample3ModeHandlers[];
 /* D_800C276C */
 extern Callback g_BossSample3ScriptHandlers[];
-extern u8       D_800C2778;
+extern u8       g_BossReiPartySlot;
 extern u8       D_80181B14;
 
 void Boss_DoNothing(void);

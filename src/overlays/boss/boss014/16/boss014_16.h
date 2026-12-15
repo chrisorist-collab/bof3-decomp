@@ -9,7 +9,6 @@
 extern u8  g_BossEnemyScripts[];
 /* D_800C1B34 */
 extern u16 g_BossEnemyActions[];
-extern u16 D_800C1B3C[];
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss014+16.toml. */
 

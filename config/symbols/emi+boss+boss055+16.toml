@@ -2,6 +2,14 @@
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
 Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", alias = true, source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again." }
 g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+g_BossLowerLayerScripts = { addr = 0x800C1804, type = "Boss055ScriptIds", size = 0xA }
+g_BossUpperLayerScripts = { addr = 0x800C1810, type = "Boss055ScriptIds", size = 0xA }
+g_BossCoreLayerScripts = { addr = 0x800C181C, type = "Boss055ScriptIds", size = 0xA }
+g_BossCastOverlayScripts = { addr = 0x800C1828, type = "Boss055ScriptIds", size = 0xA }
+g_BossStrikeOverlayScripts = { addr = 0x800C1834, type = "Boss055ScriptIds", size = 0xA }
+g_BossReactOverlayScripts = { addr = 0x800C1840, type = "Boss055ScriptIds", size = 0xA }
+g_BossHolocaustStepHandlers = { addr = 0x800C184C, type = "Callback", size = 0xC }
+g_BossHolocaustOverlayScripts = { addr = 0x800C1858, type = "Boss055ScriptIds", size = 0xA }
 Boss_RunMode = { addr = 0x800C1864, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemyScript = { addr = 0x800C18A8, type = "func", source = "sets the enemy script, mode handler and action table, then starts the animation loop; same shape as the other bosses' Boss_InitEnemyScript" }
 Boss_RunStep = { addr = 0x800C1960, type = "func", source = "body runs the table the task step byte selects" }
@@ -62,9 +70,17 @@ Boss_WaitHolocaustOverlay = { addr = 0x800C3134, type = "func", source = "Holds 
 Boss_EndHolocaustOverlay = { addr = 0x800C31F0, type = "func", source = "Plays Myria's Holocaust recovery animation and advances her step." }
 Area_RoundSpriteCoordinate = { addr = 0x800C3254, type = "func", source = "Rounds a 16.16 sprite cell coordinate up to the next whole unit when its fraction is nonzero and step is not negative, and returns the whole part." }
 Boss_CopyEffectTransform = { addr = 0x800C3284, type = "func", source = "copies the g_BattleEffectBattler transform, scale and flags into the task and rounds the sprite coordinates" }
+g_BossEffectOffsets = { addr = 0x800C34D4, type = "Pos2", size = 0x1C }
+g_BossEnemyScript = { addr = 0x800C34F0, type = "u8", size = 0xC }
+g_BossSoundAndPaletteWords = { addr = 0x800C34FC, type = "u16", size = 0x30 }
+g_BossPaletteAnimFrames = { addr = 0x800C352C, type = "u8*", size = 0x40 }
 g_BossModeHandlers = { addr = 0x800C356C, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
 g_BossStepHandlers = { addr = 0x800C359C, type = "Callback", size = 0x8, source = "table of Boss_RunStep" }
 g_BossStrikeSubStepHandlers = { addr = 0x800C35A4, type = "Callback", size = 0x8, source = "table Boss_UpdateStep2 dispatches by its mode, step or sub-step index" }
+g_BossStrikeStepHandlers = { addr = 0x800C35AC, type = "Callback", size = 0x8 }
+g_BossHitStepHandlers = { addr = 0x800C35B4, type = "Callback", size = 0x18 }
+g_BossCastStepHandlers = { addr = 0x800C35CC, type = "Callback", size = 0xC }
+g_BossMagicStepHandlers = { addr = 0x800C35D8, type = "Callback", size = 0x14 }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C35EC, type = "Callback", size = 0xC, source = "table Boss_EnemyScriptMode dispatches by its mode, step or sub-step index" }
 g_BossEffectModeHandlers = { addr = 0x800C35F8, type = "Callback", size = 0x1C, source = "table of Boss_UpdateEffectMode: the routine its mode byte selects" }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", alias = true, source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory." }

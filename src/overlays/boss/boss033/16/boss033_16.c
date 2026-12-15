@@ -11,7 +11,7 @@ static void Boss_EndBattle(void);
 
 /* func_800C1848 */
 MATCH static void Boss_InitEnemyScript(void) {
-    Boss_StartEnemyScript(D_800C2744, Boss_EnemyScriptMode, D_800C2750);
+    Boss_StartEnemyScript(g_BossEnemyScript, Boss_EnemyScriptMode, g_BossEnemyActions);
 }
 
 /* func_800C18A0 */

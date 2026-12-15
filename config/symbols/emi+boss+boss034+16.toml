@@ -40,6 +40,7 @@ g_BossSpinDefeatHandlers = { addr = 0x800C2714, type = "Callback", size = 0x1C, 
 g_BossEnemyScriptModeHandlers = { addr = 0x800C2730, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptMode" }
 g_BossSample3ModeHandlers = { addr = 0x800C273C, type = "Callback", size = 0x30, source = "table Boss_UpdateModeEnemy2 dispatches by its mode, step or sub-step index" }
 g_BossSample3ScriptHandlers = { addr = 0x800C276C, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptModeEnemy2: the routine its mode byte selects" }
+g_BossReiPartySlot = { addr = 0x800C2778, type = "u8", size = 0x1 }
 Battle_EndVictory = { addr = 0x801DDED8, type = "func", alias = true, source = "Ends the battle in victory: sets the battle phase to the result mode at step 1, which plays the victory sequence, poses the party and opens the result panel. Boss battles call it from their ending hook when the result is a victory." }
 Battle_EndDefeat = { addr = 0x801DDF00, type = "func", alias = true, source = "Ends the battle in defeat: sets the battle phase to the result mode at step 2, which plays the defeat sequence and shows the defeat message. Boss battles call it from their ending hook when the result is not a victory." }
 Battle_EnemyRequestStance = { addr = 0x801E35D8, type = "func", source = "script 0, or 8 when defending, then mode + 1" }

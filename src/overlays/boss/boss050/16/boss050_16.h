@@ -5,14 +5,11 @@
 
 #include "overlays/boss/boss.h"
 
-extern Callback D_800C1804[];
-extern u8       D_800C1B34[];
-extern u16      D_800C1B40[];
+extern Callback g_BossAttackEffectStepHandlers[BOSS_SUB_STEP_COUNT];
 
 /* D_801EC2E0 */
-extern BattleEffect* g_BattleActiveEffect;
-extern u16           g_BossEnemyScript[];
-extern u16           g_BossEnemyActions[];
+extern u8  g_BossEnemyScript[];
+extern u16 g_BossEnemyActions[];
 
 void Boss_StartAttackEffect(void);
 void Boss_StepAttackEffect(void);

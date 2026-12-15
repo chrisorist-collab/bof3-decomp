@@ -176,7 +176,7 @@ MATCH static void Boss_InstallMikbaHooks(void) {
 
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
         if (g_Game.members[i].character_index == D_80181B14) {
-            D_800C2778 = i;
+            g_BossReiPartySlot = i;
         }
     }
     g_Battle.choose_ending_hook = Boss_ChooseMikbaEnding;
@@ -194,23 +194,24 @@ MATCH static u8 Boss_RunMikbaEvent(u32 mode) {
             break;
         case BOSS_EVENT_ACTION_START:
             if (!(g_Battle.boss_flags & BOSS034_FLAG_WERETIGER_GRANTED) &&
-                (g_Battle.boss_flags & BOSS034_FLAG_FIRST_TURN_INSERTED) && (g_Battle.active_battler == D_800C2778)) {
+                (g_Battle.boss_flags & BOSS034_FLAG_FIRST_TURN_INSERTED) &&
+                (g_Battle.active_battler == g_BossReiPartySlot)) {
                 g_Battle.action_type        = BATTLE_ACTION_ABILITY;
                 g_Battle.action->type       = BATTLE_ACTION_ABILITY;
                 g_Battle.action->ability_id = ABILITY_WERETIGER;
                 g_Battle.action_id          = ABILITY_WERETIGER;
-                g_Battle.target_selector    = D_800C2778;
+                g_Battle.target_selector    = g_BossReiPartySlot;
                 g_Battle.boss_flags |= BOSS034_FLAG_WERETIGER_GRANTED;
                 Char_AbilityAdd(ABILITY_WERETIGER, CHAR_ID_REI, 0, 0);
-                Char_AbilityAdd(ABILITY_WERETIGER, D_800C2778, 0, 1);
+                Char_AbilityAdd(ABILITY_WERETIGER, g_BossReiPartySlot, 0, 1);
             }
             break;
         case BOSS_EVENT_RESTART_END:
             if (!(g_Battle.flags & BATTLE_STATE_RELOAD_PARTY) &&
                 !(g_Battle.boss_flags & BOSS034_FLAG_FIRST_TURN_INSERTED) &&
-                !(g_Game.members[D_800C2778].chr.status & STATUS_LOW_HP)) {
+                !(g_Game.members[g_BossReiPartySlot].chr.status & STATUS_LOW_HP)) {
                 g_Battle.boss_flags |= BOSS034_FLAG_FIRST_TURN_INSERTED;
-                Battle_InsertTurnFirst(D_800C2778);
+                Battle_InsertTurnFirst(g_BossReiPartySlot);
             }
             break;
     }
@@ -227,7 +228,7 @@ MATCH static void Boss_ChooseMikbaEnding(void) {
         BOSS_SEND_PARTY_TO_ENDING_POSE(2)
         if (!(g_Battle.boss_flags & BOSS034_FLAG_WERETIGER_GRANTED)) {
             Char_AbilityAdd(ABILITY_WERETIGER, CHAR_ID_REI, 0, 0);
-            Char_AbilityAdd(ABILITY_WERETIGER, D_800C2778, 0, 1);
+            Char_AbilityAdd(ABILITY_WERETIGER, g_BossReiPartySlot, 0, 1);
         }
         g_BattleResult |= BATTLE_RESULT_NO_BGM;
         Battle_EndVictory();
@@ -362,4 +363,5 @@ Callback g_BossSample3ModeHandlers[12] = {
 /* D_800C276C */
 Callback g_BossSample3ScriptHandlers[3] = {Boss_DoNothing_800C1E90, Boss_DoNothing_800C1E98, Boss_DoNothing_800C1EA0};
 
-u8 D_800C2778 ALIGNED(4) = 0;
+/* D_800C2778 */
+u8 g_BossReiPartySlot ALIGNED(4) = 0;

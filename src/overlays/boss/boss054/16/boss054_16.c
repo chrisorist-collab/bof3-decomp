@@ -12,7 +12,7 @@ static void Boss_StepDropProjectile(void);
 
 /* func_800C187C */
 MATCH static void Boss_InitEnemyAction(void) {
-    Boss_StartEnemyScriptAction(D_800C2078, Boss_EnemyScriptMode, D_800C2084);
+    Boss_StartEnemyScriptAction(g_BossEnemyScript, Boss_EnemyScriptMode, g_BossEnemyActions);
 }
 
 /* func_800C18E0 */
@@ -57,7 +57,7 @@ MATCH static void Boss_EndBattle(void) {
 MATCH static void Boss_RunBarrageEffect(void) {
     ModeHandlers10 handlers;
 
-    handlers = D_800C1804;
+    handlers = g_BossBarrageModeHandlers;
     handlers.modes[SELF(PartyMember)->header.mode]();
 }
 
@@ -152,7 +152,7 @@ MATCH void Boss_RunDropProjectile(void) {
 MATCH static void Boss_StepDropProjectile(void) {
     StepHandlers3 handlers;
 
-    handlers = D_800C182C;
+    handlers = g_BossDropProjectileStepHandlers;
     handlers.steps[SELF(PartyMember)->header.step]();
     if (ACTOR_IN_USE(*SELF(PartyMember))) {
         Script_AnimStepLoop();
@@ -206,9 +206,9 @@ MATCH void Boss_HitDropProjectile(void) {
 }
 
 /* D_800C2078 */
-u8                  g_BossEnemyScript[12]  = {0x00, 0x00, 0x01, 0x01, 0x04, 0x04, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00};
+u8       g_BossEnemyScript[12]  = {0x00, 0x00, 0x01, 0x01, 0x04, 0x04, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00};
 /* D_800C2084 */
-BossEnemyScriptByte g_BossEnemyActions[12] = {0x00, 0x06, 0x00, 0x06, 0x02, 0x06, 0xFF, 0xFF, 0x01, 0x06, 0x00, 0x00};
+u16      g_BossEnemyActions[6]  = {0x0600, 0x0600, 0x0602, 0xFFFF, 0x0601, 0x0000};
 /* D_800C2090 */
 Callback g_BossModeHandlers[12] = {Boss_InitEnemyAction,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
                                    Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,

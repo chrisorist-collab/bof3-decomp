@@ -7,7 +7,11 @@
 
 /* The scratchpad work area is a PartyMember record in this image. */
 
-extern Callback D_800C1804[];
+enum {
+    BOSS051_STRIKE_EFFECT_STEP_COUNT = 4
+};
+
+extern Callback g_BossStrikeEffectStepHandlers[BOSS051_STRIKE_EFFECT_STEP_COUNT];
 /* D_800C1DB0 */
 extern u8       g_BossEnemyScript[];
 /* D_800C1DBC */

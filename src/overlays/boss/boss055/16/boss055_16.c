@@ -33,14 +33,14 @@ MATCH static void Boss_InitEnemyScript(void) {
 
     enemy         = g_BattleCurrentEnemy;
     g_Battle.work = 0;
-    EnemyBattler_SetScript(enemy, D_800C34F0, Boss_EnemyScriptMode, D_800C34FC);
+    EnemyBattler_SetScript(enemy, g_BossEnemyScript, Boss_EnemyScriptMode, g_BossSoundAndPaletteWords);
     enemy->draw_layer = 6;
     enemy->turn.action_flags.value |= BATTLER_ACTION_OWN_MODE;
     Battle_RequestEnemyScript(0);
     Boss_SpawnEnemyEffect(0, 6);
     Boss_SpawnEnemyEffect(1, 6);
     Boss_SpawnEnemyEffect(2, 6);
-    GFX_PaletteStartAnimation(SELF(u8), (u8*)D_800C352C);
+    GFX_PaletteStartAnimation(SELF(u8), (u8*)g_BossPaletteAnimFrames);
     SELF(PartyMember)->header.mode = 2;
     Script_AnimStepLoop();
 }
@@ -95,7 +95,7 @@ MATCH static void Boss_TickStrikeSound(void) {
 
 /* func_800C1B6C */
 MATCH static void Boss_RunStrikeStep(void) {
-    SYS_DISPATCH_TASK(D_800C35AC, step, g_Self);
+    SYS_DISPATCH_TASK(g_BossStrikeStepHandlers, step, g_Self);
 }
 
 /* func_800C1BB0 */
@@ -109,7 +109,7 @@ MATCH static void Boss_MarkStrikeTarget(void) {
 
 /* func_800C1C40 */
 MATCH static void Boss_RunHitStep(void) {
-    SYS_DISPATCH_TASK(D_800C35B4, step, g_Self);
+    SYS_DISPATCH_TASK(g_BossHitStepHandlers, step, g_Self);
 }
 
 /* func_800C1C84 */
@@ -138,7 +138,7 @@ MATCH static void Boss_StartDeath(void) {
 
 /* func_800C1D8C */
 MATCH static void Boss_RunCastStep(void) {
-    SYS_DISPATCH_TASK(D_800C35CC, step, g_Self);
+    SYS_DISPATCH_TASK(g_BossCastStepHandlers, step, g_Self);
 }
 
 /* func_800C1DD0 */
@@ -215,7 +215,7 @@ MATCH static void Boss_WaitCastAnim(void) {
 
 /* func_800C20A4 */
 MATCH static void Boss_RunMagicAction(void) {
-    D_800C35D8[SELF(PartyMember)->header.step]();
+    g_BossMagicStepHandlers[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.mode == 8 && SELF(PartyMember)->header.step < 3) {
         Boss_CheckMagicDone();
     }
@@ -371,7 +371,7 @@ MATCH static void Boss_InitLowerLayer(void) {
 MATCH static void Boss_SyncLowerLayer(void) {
     Boss055ScriptIds scripts;
 
-    scripts = D_800C1804;
+    scripts = g_BossLowerLayerScripts;
     if (g_BattleEffectBattler->param.timer != 0) {
         Script_Select(scripts.byte[g_Battle.work]);
     }
@@ -401,7 +401,7 @@ MATCH static void Boss_InitUpperLayer(void) {
 MATCH static void Boss_SyncUpperLayer(void) {
     Boss055ScriptIds scripts;
 
-    scripts = D_800C1810;
+    scripts = g_BossUpperLayerScripts;
     if (g_BattleEffectBattler->param.timer != 0) {
         Script_Select(scripts.byte[g_Battle.work]);
     }
@@ -431,7 +431,7 @@ MATCH static void Boss_InitCoreLayer(void) {
 MATCH static void Boss_SyncCoreLayer(void) {
     Boss055ScriptIds scripts;
 
-    scripts = D_800C181C;
+    scripts = g_BossCoreLayerScripts;
     if (g_BattleEffectBattler->param.timer != 0) {
         Script_Select(scripts.byte[g_Battle.work]);
     }
@@ -451,7 +451,7 @@ MATCH static void Boss_RunCastOverlay(void) {
 MATCH static void Boss_InitCastOverlay(void) {
     Boss055ScriptIds scripts;
 
-    scripts = D_800C1828;
+    scripts = g_BossCastOverlayScripts;
     Area_SceneSelectRecord(0x30D);
     SELF(PartyMember)->scale_flag   = 0;
     SELF(PartyMember)->active_flags = 0;
@@ -485,7 +485,7 @@ MATCH static void Boss_RunStrikeOverlay(void) {
 MATCH static void Boss_InitStrikeOverlay(void) {
     Boss055ScriptIds scripts;
 
-    scripts = D_800C1834;
+    scripts = g_BossStrikeOverlayScripts;
     Area_SceneSelectRecord(0x318);
     SELF(PartyMember)->scale_flag   = 0;
     SELF(PartyMember)->active_flags = 0;
@@ -520,7 +520,7 @@ MATCH static void Boss_RunReactOverlay(void) {
 MATCH static void Boss_InitReactOverlay(void) {
     Boss055ScriptIds scripts;
 
-    scripts = D_800C1840;
+    scripts = g_BossReactOverlayScripts;
     Area_SceneSelectRecord(0x318);
     SELF(PartyMember)->scale_flag   = 0;
     SELF(PartyMember)->active_flags = 0;
@@ -547,7 +547,7 @@ MATCH static void Boss_StepReactOverlay(void) {
 MATCH static void Boss_RunHolocaustOverlay(void) {
     Callback steps[3];
 
-    memcpy(steps, D_800C184C, sizeof(steps));
+    memcpy(steps, g_BossHolocaustStepHandlers, sizeof(steps));
     steps[SELF(PartyMember)->header.step]();
 }
 
@@ -555,7 +555,7 @@ MATCH static void Boss_RunHolocaustOverlay(void) {
 MATCH void Boss_InitHolocaustOverlay(void) {
     Boss055ScriptIds scripts;
 
-    scripts = D_800C1858;
+    scripts = g_BossHolocaustOverlayScripts;
     Area_SceneSelectRecord(0x318);
     SELF(PartyMember)->scale_flag   = 0;
     SELF(PartyMember)->active_flags = 0;
@@ -571,7 +571,7 @@ MATCH void Boss_InitHolocaustOverlay(void) {
 MATCH void Boss_WaitHolocaustOverlay(void) {
     Boss055ScriptIds scripts;
 
-    scripts = D_800C1858;
+    scripts = g_BossHolocaustOverlayScripts;
     if (g_BattleEffectBattler->param.timer != 0) {
         Script_Select(scripts.byte[g_Battle.work]);
         SELF(PartyMember)->header.step++;
@@ -614,18 +614,21 @@ MATCH static void Boss_CopyEffectTransform(void) {
 
     if (SELF(PartyMember)->scale_flag != 0) {
         SELF(PartyMember)->screen_x.value += Area_RoundSpriteCoordinate(
-            D_800C34D4[SELF(PartyMember)->header.mode].vx * SELF(PartyMember)->scale.x, SELF(PartyMember)->scale.x);
+            g_BossEffectOffsets[SELF(PartyMember)->header.mode].vx * SELF(PartyMember)->scale.x,
+            SELF(PartyMember)->scale.x);
         SELF(PartyMember)->screen_y.value += Area_RoundSpriteCoordinate(
-            D_800C34D4[SELF(PartyMember)->header.mode].vy * SELF(PartyMember)->scale.y, SELF(PartyMember)->scale.y);
+            g_BossEffectOffsets[SELF(PartyMember)->header.mode].vy * SELF(PartyMember)->scale.y,
+            SELF(PartyMember)->scale.y);
     } else {
         SELF(PartyMember)->screen_x.value +=
-            Area_RoundSpriteCoordinate(TO_COORD(D_800C34D4[SELF(PartyMember)->header.mode].vx), TO_COORD(1));
+            Area_RoundSpriteCoordinate(TO_COORD(g_BossEffectOffsets[SELF(PartyMember)->header.mode].vx), TO_COORD(1));
         SELF(PartyMember)->screen_y.value +=
-            Area_RoundSpriteCoordinate(TO_COORD(D_800C34D4[SELF(PartyMember)->header.mode].vy), TO_COORD(1));
+            Area_RoundSpriteCoordinate(TO_COORD(g_BossEffectOffsets[SELF(PartyMember)->header.mode].vy), TO_COORD(1));
     }
 }
 
-Pos2 D_800C34D4[7] = {
+/* D_800C34D4 */
+Pos2 g_BossEffectOffsets[BOSS055_EFFECT_OFFSET_COUNT] = {
     {-47, 41 },
     {-60, -73},
     {0,   0  },
@@ -634,13 +637,21 @@ Pos2 D_800C34D4[7] = {
     {-60, -73},
     {-60, -73}
 };
-u8  D_800C34F0[12] = {0x0D, 0x0D, 0x0B, 0x0B, 0x09, 0x09, 0x08, 0x08, 0x09, 0x09, 0x0B, 0x0B};
-u16 D_800C34FC[24] = {0x0600, 0x0602, 0x0601, 0xFFFF, 0xD078, 0x6208, 0xA878, 0x0208, 0xD878, 0x0208, 0xA078, 0x0208,
-                      0xD878, 0x0208, 0xA878, 0x0208, 0xD078, 0x0208, 0x06FF, 0x0000, 0xD078, 0x4008, 0x01FF, 0x0000};
-u8* D_800C352C[16] = {(u8*)&D_800C34FC[4],  (u8*)&D_800C34FC[4],  (u8*)&D_800C34FC[4],  (u8*)&D_800C34FC[4],
-                      (u8*)&D_800C34FC[4],  (u8*)&D_800C34FC[4],  (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20],
-                      (u8*)&D_800C34FC[4],  (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20],
-                      (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20], (u8*)&D_800C34FC[20]};
+/* D_800C34F0 */
+u8  g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]                   = {0x0D, 0x0D, 0x0B, 0x0B, 0x09, 0x09,
+                                                                    0x08, 0x08, 0x09, 0x09, 0x0B, 0x0B};
+/* D_800C34FC */
+u16 g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT] = {
+    0x0600, 0x0602, 0x0601, 0xFFFF, 0xD078, 0x6208, 0xA878, 0x0208, 0xD878, 0x0208, 0xA078, 0x0208,
+    0xD878, 0x0208, 0xA878, 0x0208, 0xD078, 0x0208, 0x06FF, 0x0000, 0xD078, 0x4008, 0x01FF, 0x0000};
+/* D_800C352C */
+u8* g_BossPaletteAnimFrames[BOSS055_PALETTE_ANIM_FRAME_COUNT] = {
+    (u8*)&g_BossSoundAndPaletteWords[4],  (u8*)&g_BossSoundAndPaletteWords[4],  (u8*)&g_BossSoundAndPaletteWords[4],
+    (u8*)&g_BossSoundAndPaletteWords[4],  (u8*)&g_BossSoundAndPaletteWords[4],  (u8*)&g_BossSoundAndPaletteWords[4],
+    (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[4],
+    (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20],
+    (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20],
+    (u8*)&g_BossSoundAndPaletteWords[20]};
 /* D_800C356C */
 Callback g_BossModeHandlers[12]         = {Boss_InitEnemyScript,      Battle_EnemyDoNothing, Boss_RunStep,
                                            Battle_EnemyUpdateIdle,    Boss_RunStrikeSubStep, Boss_RunStrikeStep,
@@ -650,12 +661,18 @@ Callback g_BossModeHandlers[12]         = {Boss_InitEnemyScript,      Battle_Ene
 Callback g_BossStepHandlers[2]          = {Boss_StartStance, Boss_EnterIdleMode};
 /* D_800C35A4 */
 Callback g_BossStrikeSubStepHandlers[2] = {Boss_StartStrikeOverlay, Boss_TickStrikeSound};
-Callback D_800C35AC[2]                  = {Boss_MarkStrikeTarget, Boss_RaiseEffectPlaying};
-Callback D_800C35B4[6]                  = {Boss_StartHitReact,       Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                           Battle_EnemyUpdateRecoil, Boss_StartDeath,          Battle_EnemyRunHPChange};
-Callback D_800C35CC[3]                  = {Boss_StartCastAction, Boss_TickCastSound, Boss_WaitCastAnim};
-Callback D_800C35D8[5] = {Boss_StepMagicAnim, Boss_ConsumeMagicAP, Boss_WaitMagicEffect, Boss_ClearPartSync,
-                          Boss_EndHolocaustAction};
+/* D_800C35AC */
+Callback g_BossStrikeStepHandlers[BOSS055_STRIKE_STEP_COUNT] = {Boss_MarkStrikeTarget, Boss_RaiseEffectPlaying};
+/* D_800C35B4 */
+Callback g_BossHitStepHandlers[BOSS_HIT_STEP_COUNT]          = {Boss_StartHitReact,     Battle_EnemyUpdateDamage,
+                                                                Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
+                                                                Boss_StartDeath,        Battle_EnemyRunHPChange};
+/* D_800C35CC */
+Callback g_BossCastStepHandlers[BOSS055_CAST_STEP_COUNT]     = {Boss_StartCastAction, Boss_TickCastSound,
+                                                                Boss_WaitCastAnim};
+/* D_800C35D8 */
+Callback g_BossMagicStepHandlers[BOSS055_MAGIC_STEP_COUNT]   = {
+    Boss_StepMagicAnim, Boss_ConsumeMagicAP, Boss_WaitMagicEffect, Boss_ClearPartSync, Boss_EndHolocaustAction};
 /* D_800C35EC */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C2330, Boss_DoNothing_800C2338};
 /* D_800C35F8 */

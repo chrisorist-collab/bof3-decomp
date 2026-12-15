@@ -12,7 +12,7 @@ static void Boss_EndBattle(void);
 
 /* func_800C1854 */
 MATCH static void Boss_InitEnemyAction(void) {
-    Boss_StartEnemyScriptAction(D_800C1B34, Boss_EnemyScriptMode, D_800C1B40);
+    Boss_StartEnemyScriptAction(g_BossEnemyScript, Boss_EnemyScriptMode, g_BossEnemyActions);
 }
 
 /* func_800C18B8 */
@@ -59,7 +59,7 @@ MATCH static void Boss_EndBattle(void) {
 MATCH static void Boss_RunAttackEffect(void) {
     Callback steps[3];
 
-    memcpy(steps, D_800C1804, sizeof(steps));
+    memcpy(steps, g_BossAttackEffectStepHandlers, sizeof(steps));
     steps[SELF(Actor)->header.mode]();
 }
 
@@ -88,7 +88,7 @@ MATCH void Boss_StepAttackEffect(void) {
 }
 
 /* D_800C1B34 */
-u16      g_BossEnemyScript[6]   = {0, 0x0101, 0x0404, 0x0303, 0, 0};
+u8       g_BossEnemyScript[12]  = {0x00, 0x00, 0x01, 0x01, 0x04, 0x04, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00};
 /* D_800C1B40 */
 u16      g_BossEnemyActions[6]  = {0x0600, 0x0600, 0x0602, 0xFFFF, 0x0601, 0};
 /* D_800C1B4C */

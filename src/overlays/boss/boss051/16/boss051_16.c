@@ -82,7 +82,7 @@ MATCH static void Boss_EndBattle(void) {
 MATCH void Boss_RunStrikeEffect(void) {
     Callback steps[4];
 
-    memcpy(steps, D_800C1804, sizeof(steps));
+    memcpy(steps, g_BossStrikeEffectStepHandlers, sizeof(steps));
     steps[SELF(PartyMember)->header.mode]();
 }
 

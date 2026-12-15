@@ -7,7 +7,6 @@
 
 void Battle_CancelTurn(u8 battler_index);
 
-extern u8  D_800C1990[];
 typedef u8 BossEnemyScriptByte;
 
 extern u8 g_BossEnemyScripts[];
@@ -81,6 +80,17 @@ void Battle_EnemyRunHPChange(void);
 
 extern Callback g_BossStepHandlers[];
 extern Callback g_BossEnemyScriptModeHandlers[];
-extern Callback g_BossModeHandlers[];
+
+enum {
+    BOSS_ENEMY_SCRIPT_COUNT = 12,
+    BOSS_ENEMY_ACTION_COUNT = 4,
+    BOSS_HIT_STEP_COUNT     = 6,
+    BOSS_SUB_STEP_COUNT     = 3,
+};
+
+extern BattleEffect* g_BattleActiveEffect;
+extern Callback      g_BossModeHandlers[];
+extern Callback      g_BossHitStepHandlers[BOSS_HIT_STEP_COUNT];
+extern Callback      g_BossSubStepHandlers[BOSS_SUB_STEP_COUNT];
 
 #endif

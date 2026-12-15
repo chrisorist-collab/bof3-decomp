@@ -17,24 +17,33 @@ typedef union Boss055ScriptIds {
 
 ASSERT_SIZE(Boss055ScriptIds, 10);
 
-extern Boss055ScriptIds D_800C1804;
-extern Boss055ScriptIds D_800C1810;
-extern Boss055ScriptIds D_800C181C;
-extern Boss055ScriptIds D_800C1828;
-extern Boss055ScriptIds D_800C1834;
-extern Boss055ScriptIds D_800C1840;
-extern Callback         D_800C184C[];
-extern Boss055ScriptIds D_800C1858;
-extern Pos2             D_800C34D4[];
-extern u8               D_800C34F0[];
-extern u16              D_800C34FC[];
-extern u8*              D_800C352C[];
+extern Boss055ScriptIds g_BossLowerLayerScripts;
+extern Boss055ScriptIds g_BossUpperLayerScripts;
+extern Boss055ScriptIds g_BossCoreLayerScripts;
+extern Boss055ScriptIds g_BossCastOverlayScripts;
+extern Boss055ScriptIds g_BossStrikeOverlayScripts;
+extern Boss055ScriptIds g_BossReactOverlayScripts;
+
+enum {
+    BOSS055_EFFECT_OFFSET_COUNT      = 7,
+    BOSS055_SOUND_PALETTE_WORD_COUNT = 24,
+    BOSS055_PALETTE_ANIM_FRAME_COUNT = 16,
+    BOSS055_STRIKE_STEP_COUNT        = 2,
+    BOSS055_CAST_STEP_COUNT          = 3,
+    BOSS055_MAGIC_STEP_COUNT         = 5,
+};
+
+extern Callback         g_BossHolocaustStepHandlers[BOSS_SUB_STEP_COUNT];
+extern Boss055ScriptIds g_BossHolocaustOverlayScripts;
+extern Pos2             g_BossEffectOffsets[BOSS055_EFFECT_OFFSET_COUNT];
+extern u8               g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT];
+extern u16              g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT];
+extern u8*              g_BossPaletteAnimFrames[BOSS055_PALETTE_ANIM_FRAME_COUNT];
 /* D_800C35A4 */
 extern Callback         g_BossStrikeSubStepHandlers[];
-extern Callback         D_800C35AC[];
-extern Callback         D_800C35B4[];
-extern Callback         D_800C35CC[];
-extern Callback         D_800C35D8[];
+extern Callback         g_BossStrikeStepHandlers[BOSS055_STRIKE_STEP_COUNT];
+extern Callback         g_BossCastStepHandlers[BOSS055_CAST_STEP_COUNT];
+extern Callback         g_BossMagicStepHandlers[BOSS055_MAGIC_STEP_COUNT];
 /* D_800C35F8 */
 extern Callback         g_BossEffectModeHandlers[];
 /* D_801EB630 */

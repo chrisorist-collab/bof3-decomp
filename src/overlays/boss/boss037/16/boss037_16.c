@@ -50,21 +50,24 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 MATCH static void Boss_EndBattle(void) {
 }
 
-u8       D_800C1990[12]         = {0x00, 0x00, 0x02, 0x02, 0x03, 0x03, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00};
-u16      D_800C199C[4]          = {0x0601, 0x0600, 0x0602, 0xFFFF};
+/* D_800C1990 */
+u8       g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]  = {0x00, 0x00, 0x02, 0x02, 0x03, 0x03,
+                                                        0x01, 0x01, 0x00, 0x00, 0x00, 0x00};
+/* D_800C199C */
+u16      g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT] = {0x0601, 0x0600, 0x0602, 0xFFFF};
 /* D_800C19A4 */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemy,
-                                   Battle_EnemyDoNothing,
-                                   Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,
-                                   Battle_EnemyModeStartAction,
-                                   Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit,
-                                   Battle_EnemyUpdateCast,
-                                   Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep,
-                                   Battle_EnemyDoNothing,
-                                   Battle_EnemyReact};
+Callback g_BossModeHandlers[12]                      = {Boss_InitEnemy,
+                                                        Battle_EnemyDoNothing,
+                                                        Battle_EnemyRequestStance,
+                                                        Battle_EnemyUpdateIdle,
+                                                        Battle_EnemyModeStartAction,
+                                                        Battle_EnemyUpdateStrike,
+                                                        Battle_EnemyUpdateHit,
+                                                        Battle_EnemyUpdateCast,
+                                                        Battle_EnemyUpdateAction,
+                                                        Battle_EnemyRunEscapeStep,
+                                                        Battle_EnemyDoNothing,
+                                                        Battle_EnemyReact};
 
 /* D_800C19D4 */
 Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C18EC, Boss_DoNothing_800C18F4};

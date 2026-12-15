@@ -30,8 +30,10 @@ Boss_RunMinerForemanEvent = { addr = 0x800C2384, type = "func", source = "Handle
 Boss_ChooseMinerForemanEnding = { addr = 0x800C2524, type = "func", source = "Chooses how the boss battle of boss004 (set 3) ends (g_BattleChooseEndingHook). On defeat sets g_Game.battle_order to 7, sets 0x80 in g_BattleOptions, runs Battle_EndToArea, sets g_ScenarioState.step_05 to 0x32; otherwise advances g_ScenarioState.step_05, runs Battle_EndToArea." }
 Boss_EndMinerForemanBattle = { addr = 0x800C25A4, type = "func", source = "Ends the boss battle of boss004 (set 3): the battle-end hook (g_BattleEndHook) of this set." }
 g_BossEnemyScript = { addr = 0x800C2720, type = "u8", size = 0xC, source = "enemy script passed to Boss_StartEnemyScript" }
+g_BossCharredScripts = { addr = 0x800C272C, type = "u8", size = 0xC }
 g_BossEnemyActions = { addr = 0x800C2738, type = "u16", size = 0x8, source = "enemy actions passed to Boss_StartEnemyScript" }
 g_BossModeHandlers = { addr = 0x800C2740, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
+g_BossHitStepHandlers = { addr = 0x800C2770, type = "Callback", size = 0x18 }
 g_BossStepHandlers = { addr = 0x800C2788, type = "Callback", size = 0xC, source = "table of Boss_RunStep" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C2794, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptMode" }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", alias = true, source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script." }

@@ -1,6 +1,7 @@
 ["emi/boss/boss050/16"]
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = "Marks the selected battlers as damaged." }
 g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
+g_BossAttackEffectStepHandlers = { addr = 0x800C1804, type = "Callback", size = 0xC }
 Boss_RunMode = { addr = 0x800C1810, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemyAction = { addr = 0x800C1854, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
 Boss_EnemyScriptMode = { addr = 0x800C18B8, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
@@ -15,7 +16,7 @@ Boss_RunAttackEffect = { addr = 0x800C19A8, type = "func", source = "Dispatches 
 Boss_StartAttackEffect = { addr = 0x800C1A08, type = "func", source = "Plays the attack sound and selects script 2 on the target battler." }
 Boss_StepAttackEffect = { addr = 0x800C1A84, type = "func", source = "Steps the target battler's attack script until complete." }
 Effect_PlayOnce = { addr = 0x800C1AEC, type = "func", source = "Plays the effect the target selector chose, raises BATTLE_STATE_EFFECT_PLAYING and clears the effect in the boss050 battle." }
-g_BossEnemyScript = { addr = 0x800C1B34, type = "u16", size = 0xC, source = "enemy script passed to Boss_StartEnemyScriptAction" }
+g_BossEnemyScript = { addr = 0x800C1B34, type = "u8", size = 0xC, source = "enemy script passed to Boss_StartEnemyScriptAction" }
 g_BossEnemyActions = { addr = 0x800C1B40, type = "u16", size = 0xC, source = "enemy actions passed to Boss_StartEnemyScriptAction" }
 g_BossModeHandlers = { addr = 0x800C1B4C, type = "Callback", size = 0x30, source = "table of Boss_RunMode" }
 g_BossEnemyScriptModeHandlers = { addr = 0x800C1B7C, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptMode" }

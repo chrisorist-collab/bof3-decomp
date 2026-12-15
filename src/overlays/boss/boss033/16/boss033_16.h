@@ -6,8 +6,6 @@
 #include "overlays/boss/boss.h"
 #include "overlays/battle/battle.h"
 
-extern u8                  D_800C2744[];
-extern u16                 D_800C2750[];
 /* D_800C2798 */
 extern Callback            g_BossRetreatStepHandlers[];
 /* D_800C27AC */
