@@ -23,7 +23,7 @@ extern u8           D_801F4228[2][11];
 
 /* The two cell depths of each depth row: [1] while the task step is 2, else [0]. */
 extern s8                  D_801F4240[][2];
-/* The first and end part of each part range func_801F3274 draws. */
+/* The first and end part of each part range Area_RelayDrawGate draws. */
 extern u8                  D_801F4250[4][2];
 /* The four corner offsets (x, y, z) of each quad shape, in 128-unit steps. */
 extern s8                  D_801F4258[5][4][3];
@@ -54,6 +54,12 @@ extern u8           D_801F4928[4];
 /* The four zones Area_IsMemberNearBoxes tests the party against: cell (x, y) and reach (w, h). */
 extern AreaCellRect D_801F492C[4];
 
+/* func_801F2C5C */
+void Area_RelayGateInit(void);
+/* func_801F2D18 */
+void Area_RelayGateWaitOpen(void);
+/* func_801F2DA0 */
+void Area_RelayGateMove(void);
 void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);
 

@@ -6,7 +6,8 @@ MATCH static void Area_UpdateActorStep(void) {
     SYS_DISPATCH_BYTE(g_AreaActorStepHandlers, SELF(Actor)->vars[1]);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_MikbaFadeOutStart(void) {
     Actor* tint;
 
     g_CurrentActor->fade_slot = GFX_PaletteAllocFade(g_Self, 0, 0, 0, 1);
@@ -23,7 +24,8 @@ MATCH void func_801F2C48(void) {
     g_CurrentActor->script_cursor = g_CurrentActor->script_cursor - 2;
 }
 
-MATCH void func_801F2D0C(void) {
+/* func_801F2D0C */
+MATCH void Area_MikbaFadeOutStep(void) {
     s8     tune_a;
     s8     tune_b;
     s8     tune_c;
@@ -56,7 +58,8 @@ MATCH void func_801F2D0C(void) {
     }
 }
 
-MATCH static void func_801F2E28(void) {
+/* func_801F2E28 */
+MATCH static void Area_MikbaSpawnEffect(void) {
     u8 slot;
 
     slot                        = Actor_FindFreeSpawned();
@@ -75,7 +78,8 @@ MATCH static void func_801F2E28(void) {
     }
 }
 
-MATCH static void func_801F2FBC(void) {
+/* func_801F2FBC */
+MATCH static void Area_MikbaSetupFadeActor(void) {
     Actor* work;
 
     GFX_PaletteFreeFadeTarget(g_Self);
@@ -93,7 +97,8 @@ MATCH static void func_801F2FBC(void) {
     SELF(Actor)->rotation       = 3;
 }
 
-MATCH void func_801F3070(void) {
+/* func_801F3070 */
+MATCH void Area_MikbaActivateSwitch(void) {
     SYS_SetFlag(g_SaveData.scene_event_flags, 127U);
     Area_CellSetPalette(68, 11);
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
@@ -242,7 +247,7 @@ u8 g_AreaSetupChain2[20] = {241, 11, 4, 208, 0, 0, 42, 253, 208, 0, 255, 255, 20
 
 u8* g_AreaSetupLists[3] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2};
 
-Callback g_AreaAreaScripts[3] = {Area_UpdateActorStep, func_801F2E28, func_801F2FBC};
+Callback g_AreaAreaScripts[3] = {Area_UpdateActorStep, Area_MikbaSpawnEffect, Area_MikbaSetupFadeActor};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -266,4 +271,4 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F37F8 */
-Callback g_AreaActorStepHandlers[2] = {func_801F2C48, func_801F2D0C};
+Callback g_AreaActorStepHandlers[2] = {Area_MikbaFadeOutStart, Area_MikbaFadeOutStep};

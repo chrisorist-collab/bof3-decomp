@@ -1,13 +1,13 @@
 /* area106: one source file; the bytes show no boundary inside this image. */
 #include "area106_13.h"
 
-static void func_801F2F38(s32 index, s32 height);
-static void func_801F31DC(s32 depth, s32 height);
+static void Area_TidalCavesInnerDrawRingQuads(s32 index, s32 height);
+static void Area_TidalCavesInnerDrawWaterQuads(s32 depth, s32 height);
 
 /* func_801F2C48 */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
-static void func_801F33D4(s32 size);
+static void Area_TidalCavesInnerDrawRippleRings(s32 size);
 static void Area_TidalCavesInnerStartEvent(s32 state);
 
 /* func_801F2C8C */
@@ -19,20 +19,21 @@ MATCH void Area_TidalCavesInnerRingStart(void) {
     actor->header.step++;
 }
 
-MATCH void func_801F2CB4(void) {
+/* func_801F2CB4 */
+MATCH void Area_TidalCavesInnerRingWait(void) {
     Actor* work;
 
     if (g_AreaSceneMode == 1) {
         SELF(Actor)->timer = 0;
         work               = SELF(Actor);
         work->header.step++;
-        func_801F2F38(0, 0);
+        Area_TidalCavesInnerDrawRingQuads(0, 0);
     }
 }
 
 /* func_801F2D0C */
 MATCH void Area_TidalCavesInnerRingTurn(void) {
-    func_801F2F38(SELF(Actor)->timer >= 12, D_801F3E90[SELF(Actor)->timer] << 4);
+    Area_TidalCavesInnerDrawRingQuads(SELF(Actor)->timer >= 12, D_801F3E90[SELF(Actor)->timer] << 4);
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 16U) {
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 79) != 0) {
@@ -48,7 +49,7 @@ MATCH void Area_TidalCavesInnerRingTurn(void) {
 /* func_801F2DDC */
 MATCH void Area_TidalCavesInnerRingHold(void) {
     if (SELF(Actor)->timer != 0) {
-        func_801F2F38(1, D_801F3E90[SELF(Actor)->timer] << 4);
+        Area_TidalCavesInnerDrawRingQuads(1, D_801F3E90[SELF(Actor)->timer] << 4);
         SELF(Actor)->timer += 1;
     }
     if (SELF(Actor)->timer == 23) {
@@ -58,9 +59,10 @@ MATCH void Area_TidalCavesInnerRingHold(void) {
     }
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x4F) != 0) {
         if (SELF(Actor)->counter < 0x19) {
-            func_801F31DC(D_801F3E90[0x2C + SELF(Actor)->counter] << 2, D_801F3E90[0x48 + (SELF(Actor)->counter >> 1)]);
+            Area_TidalCavesInnerDrawWaterQuads(D_801F3E90[0x2C + SELF(Actor)->counter] << 2,
+                                               D_801F3E90[0x48 + (SELF(Actor)->counter >> 1)]);
         }
-        func_801F33D4(SELF(Actor)->counter);
+        Area_TidalCavesInnerDrawRippleRings(SELF(Actor)->counter);
     }
     SELF(Actor)->counter += 1;
     if (SELF(Actor)->counter >= 0x31) {
@@ -69,7 +71,8 @@ MATCH void Area_TidalCavesInnerRingHold(void) {
 }
 
 /* Draws four textured quads at the current tilt. */
-MATCH static void func_801F2F38(s32 index, s32 height) {
+/* func_801F2F38 */
+MATCH static void Area_TidalCavesInnerDrawRingQuads(s32 index, s32 height) {
     SVECTOR   pos;
     SVECTOR   rot;
     MATRIX    matrix;
@@ -140,7 +143,8 @@ next_tile:
 }
 
 /* Draws corner rows 1 and 2 of the quad table as back-scene quads, each depth byte scaled by depth. */
-MATCH static void func_801F31DC(s32 depth, s32 height) {
+/* func_801F31DC */
+MATCH static void Area_TidalCavesInnerDrawWaterQuads(s32 depth, s32 height) {
     POLY_FT4* prim;
     s32       i;
     s32       j;
@@ -176,7 +180,8 @@ MATCH static void func_801F31DC(s32 depth, s32 height) {
 
 /* Draws one waterfall layer ring: a cap pair, sixteen half-shade segments, a second cap pair and
  * thirty-two further segments, once for each of the three layers. */
-MATCH static void func_801F33D4(s32 size) {
+/* func_801F33D4 */
+MATCH static void Area_TidalCavesInnerDrawRippleRings(s32 size) {
     LINE_F2* prim;
     s32      layer;
     s32      shade;
@@ -254,7 +259,8 @@ MATCH static void func_801F33D4(s32 size) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_SCENE_BACK, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256));
 }
 
-MATCH void func_801F38E8(void) {
+/* func_801F38E8 */
+MATCH void Area_TidalCavesInnerTriggerRing(void) {
     ((Actor*)g_CurrentActor)->interaction_flags &= 0xFEu;
 
     if (g_CharSlot[g_Game.members[0].chr.character_id] == 0) {
@@ -312,7 +318,8 @@ MATCH void Area_PlaceByFlagPair(void) {
     }
 }
 
-MATCH void func_801F3B4C(void) {
+/* func_801F3B4C */
+MATCH void Area_TidalCavesInnerSwitchEvent(void) {
     u8* step;
 
     switch (g_SaveData.scene_event.step) {

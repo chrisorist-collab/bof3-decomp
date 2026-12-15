@@ -38,16 +38,20 @@ extern u8 D_801F3F34[][4][3];
 /* The bits of a tile word a depth-scaled offset may change. */
 #define AREA106_TILE_WORD_MASK (0xFFF8u << 16)
 
-/* The ring centre x and y func_801F33D4 keeps on the scratchpad, read back as unsigned halfwords. */
+/* The ring centre x and y Area_TidalCavesInnerDrawRippleRings keeps on the scratchpad, read back as unsigned halfwords. */
 /* D_1F800034[0..1] declared in sys/scratchpad.h. */
 
 void Area_TidalCavesInnerRingStart(void);
-void func_801F2CB4(void);
+/* func_801F2CB4 */
+void Area_TidalCavesInnerRingWait(void);
 void Area_TidalCavesInnerRingTurn(void);
 void Area_TidalCavesInnerRingHold(void);
-void func_801F38E8(void);
+/* func_801F38E8 */
+void Area_TidalCavesInnerTriggerRing(void);
 void Area_PlaceByFlags(void);
 void Area_PlaceByFlagPair(void);
+/* func_801F3B4C */
+void Area_TidalCavesInnerSwitchEvent(void);
 
 s32 Area_TidalCavesInnerStepHook(s32 entry_x, s32 entry_y);
 

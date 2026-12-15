@@ -12,9 +12,15 @@ Area_GarrFightBlinkUpdate = { addr = 0x801F309C, type = "func", source = "Dispat
 Area_GarrFightBlinkStart = { addr = 0x801F30E0, type = "func", source = "Sets up the blink's lines and takes the next mode; port routine as evidence" }
 Area_GarrFightBlinkStep = { addr = 0x801F35A0, type = "func", source = "Blinks the lines each frame; port routine as evidence" }
 Actor_FreePaletteFades = { addr = 0x801F36B4, type = "func", source = "Frees the two palette fade targets of the actor slot and resets the area work." }
+Area_GarrFightBeginWalk = { addr = 0x801F373C, type = "func", source = "Starts the Garr fight walk step by setting script steps, facing offset X, and locking scroll/actor Y to 62." }
+Area_GarrFightFollowGarr = { addr = 0x801F37C0, type = "func", source = "Tracks Garr's party position until scenario progress 0xC06, then unhides, loads Garr's sprite, and selects script 1." }
+Area_GarrFightResetState = { addr = 0x801F38D0, type = "func", source = "Sets vars[3] to 7 and clears fish_row on the current actor." }
+Area_GarrFightSpawnBlinkLeader = { addr = 0x801F38F0, type = "func", source = "Spawns actor type 0x47 linked to the party leader (link 1) and plays area sound 0." }
+Area_GarrFightSpawnBlinkGarr = { addr = 0x801F39F4, type = "func", source = "Spawns actor type 0x47 linked to Garr (link 0) and plays area sound 0." }
 Area_AngelTowerGarrFightSelectScript = { addr = 0x801F3AF8, type = "func", source = "Selects scene record 0x184 and script 0 and mirrors the actor in area085." }
 Area_AngelTowerGarrFightStartPaletteAnimation = { addr = 0x801F3B5C, type = "func", source = "Frees the palette slot owner, starts the palette animation and selects script 0 in area085." }
 Area_ActorFreePalette = { addr = 0x801F3BA4, type = "func", source = "Frees the palette slots owned by the running task g_Self through GFX_PaletteFreeSlotOwner; the same body is Area_ActorFreePalette in area198." }
+Area_GarrFightLiftActor = { addr = 0x801F3BCC, type = "func", source = "Raises the actor's z coordinate by 24 units." }
 Area_AngelTowerGarrFightPlaySound = { addr = 0x801F3BEC, type = "func", source = "Plays area sound 1 unless the area is changing in area085." }
 Area_AngelTowerGarrFightFadePaletteDown = { addr = 0x801F3C1C, type = "func", source = "Calls Area_AngelTowerGarrFightFadePalette with -8 in area085." }
 Area_AngelTowerGarrFightFadePalette = { addr = 0x801F3C3C, type = "func", source = "Copies the 0x80034400 palette to 0x80038400 with delta added to each colour in area085." }

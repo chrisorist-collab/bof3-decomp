@@ -1,8 +1,14 @@
 ["emi/world02/area112/13"]
-g_AreaMapHeightOffset = { addr = 0x8010402A, type = "u16", size = 0x2, alias = true, source = "Height-table byte offset read as a scalar by func_801F2EA8; it is the same cell as AreaMapBundle.height_offset at 0x8010402A." }
+g_AreaMapHeightOffset = { addr = 0x8010402A, type = "u16", size = 0x2, alias = true, source = "Height-table byte offset read as a scalar by Area_RelayUpdateGateCells; it is the same cell as AreaMapBundle.height_offset at 0x8010402A." }
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
-jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "The switch table of func_801F3730: 5 jump targets of its jr dispatch." }
+jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "The switch table of Area_RelayChoiceDestination: 5 jump targets of its jr dispatch." }
 Area_RunStep = { addr = 0x801F2C18, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_RelayGateInit = { addr = 0x801F2C5C, type = "func", source = "Initializes a relay gate actor's event flag bit and initial height, updates gate cells, and draws the gate." }
+Area_RelayGateWaitOpen = { addr = 0x801F2D18, type = "func", source = "Waits for a relay gate flag to be set, starts opening movement, updates cells, and plays gate sound effects." }
+Area_RelayGateMove = { addr = 0x801F2DA0, type = "func", source = "Steps a relay gate height over 16 frames, refreshes cells on completion, and draws the gate." }
+Area_RelayGateWaitClose = { addr = 0x801F2E14, type = "func", source = "Waits for a relay gate flag to clear, starts closing movement, updates cells, and plays gate sound effects." }
+Area_RelayUpdateGateCells = { addr = 0x801F2EA8, type = "func", source = "Updates relay gate span collision codes or shade words and ground height bytes." }
+Area_RelayDrawGate = { addr = 0x801F3274, type = "func", source = "Draws a relay gate's POLY_FT4 quad parts at its current z height." }
 Area_RelayChangeArea = { addr = 0x801F3558, type = "func", source = "picks the destination area from story flags 52 and 53" }
 Area_ActorRunAreaStep = { addr = 0x801F3638, type = "func", source = "Clears the work byte 0x48 and frees the palette fade target of the current g_Self." }
 UI_MessageShowParty = { addr = 0x801F366C, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameRequest to GAME_REQUEST_MESSAGE." }

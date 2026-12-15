@@ -1,4 +1,9 @@
 ["emi/world01/area043/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_UpdateActorStep = { addr = 0x801F2C04, type = "func", source = "Dispatches the actor's step byte through D_801F37F8; the port's area 43 runs the object." }
+Area_MikbaFadeOutStart = { addr = 0x801F2C48, type = "func", source = "Allocates a palette fade with -0x40 RGB deltas, enables semi-transparency and scaling, and advances to sub-step 1." }
+Area_MikbaFadeOutStep = { addr = 0x801F2D0C, type = "func", source = "Steps RGB fade deltas toward -0x80 while growing scale by 2048 per frame, then frees fade and hides the actor." }
+Area_MikbaSpawnEffect = { addr = 0x801F2E28, type = "func", source = "Spawns actor type 0x37 with script section 0x64 at the actor position plus +128 z." }
+Area_MikbaSetupFadeActor = { addr = 0x801F2FBC, type = "func", source = "Selects scene record 0x1BD script 0, sets scale 57344, allocates palette fade with +0x14 deltas, and sets rotation 3." }
+Area_MikbaActivateSwitch = { addr = 0x801F3070, type = "func", source = "Sets scene event flag 127, updates cell palette at (68, 11), and plays common sound 3." }
 g_AreaActorStepHandlers = { addr = 0x801F37F8, type = "Callback", size = 0x8, source = "routine table dispatched by Area_UpdateActorStep (Step byte)" }

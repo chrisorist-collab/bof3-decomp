@@ -1,14 +1,20 @@
 ["emi/world02/area106/13"]
-g_ScratchPadScreen = { addr = 0x1F800034, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.screen[0]", source = "ScratchPad.screen[0] x as a halfword: func_801F33D4 keeps the ring centre x there." }
-g_ScratchPadScreenY = { addr = 0x1F800036, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.screen[1]", source = "ScratchPad.screen[1] y as a halfword: func_801F33D4 keeps the ring centre y there." }
+g_ScratchPadScreen = { addr = 0x1F800034, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.screen[0]", source = "ScratchPad.screen[0] x as a halfword: Area_TidalCavesInnerDrawRippleRings keeps the ring centre x there." }
+g_ScratchPadScreenY = { addr = 0x1F800036, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.screen[1]", source = "ScratchPad.screen[1] y as a halfword: Area_TidalCavesInnerDrawRippleRings keeps the ring centre y there." }
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
-jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x44, source = "The switch table of func_801F3B4C: 17 jump targets of its jr dispatch." }
+jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x44, source = "The switch table of Area_TidalCavesInnerSwitchEvent: 17 jump targets of its jr dispatch." }
 Area_RunStep = { addr = 0x801F2C48, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_TidalCavesInnerRingStart = { addr = 0x801F2C8C, type = "func", source = "Sets the cue byte to 2 and takes the next step; port routine as evidence" }
+Area_TidalCavesInnerRingWait = { addr = 0x801F2CB4, type = "func", source = "Waits for g_AreaSceneMode == 1, resets timer, advances step, and draws the ring quads at tilt 0." }
 Area_TidalCavesInnerRingTurn = { addr = 0x801F2D0C, type = "func", source = "Draws the ring as it turns, then takes the next step; port routine as evidence" }
 Area_TidalCavesInnerRingHold = { addr = 0x801F2DDC, type = "func", source = "Holds the ring while its counter runs; port routine as evidence" }
+Area_TidalCavesInnerDrawRingQuads = { addr = 0x801F2F38, type = "func", source = "Draws four tilted POLY_FT4 quads for the tidal caves mechanism." }
+Area_TidalCavesInnerDrawWaterQuads = { addr = 0x801F31DC, type = "func", source = "Draws back-scene waterfall quads from corner rows 1 and 2 of D_801F3F34." }
+Area_TidalCavesInnerDrawRippleRings = { addr = 0x801F33D4, type = "func", source = "Draws three expanding semi-transparent LINE_F2 waterfall ripple rings." }
+Area_TidalCavesInnerTriggerRing = { addr = 0x801F38E8, type = "func", source = "Clears interaction pending bit and triggers g_AreaSceneMode = 1 when Ryu leads." }
 Area_PlaceByFlags = { addr = 0x801F3940, type = "func", source = "places the object by story flags 81 and 79" }
 Area_PlaceByFlagPair = { addr = 0x801F3A60, type = "func", source = "picks the cell from flags 82 and 83" }
+Area_TidalCavesInnerSwitchEvent = { addr = 0x801F3B4C, type = "func", source = "Scene event 36 handler running party setup and toggling tidal cave switch flags." }
 Area_TidalCavesInnerStepHook = { addr = 0x801F3CD4, type = "func", source = "starts the event when stepping on one of the marked cells" }
 Area_TidalCavesInnerStartEvent = { addr = 0x801F3E54, type = "func", source = "starts event tail 36 with the given state" }
 g_AreaStepHandlers = { addr = 0x801F3EAC, type = "Callback", size = 0x10, source = "table of Area_RunStep" }

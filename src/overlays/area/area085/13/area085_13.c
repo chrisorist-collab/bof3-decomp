@@ -200,7 +200,8 @@ MATCH static void Area_GarrFightBlinkStep(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Actor_FreePaletteFades.inc.c"
 
-MATCH static void func_801F373C(void) {
+/* func_801F373C */
+MATCH static void Area_GarrFightBeginWalk(void) {
     g_ScriptState->steps = ((s32)(SELF(Actor)->pos.x.fixed + TO_COORD(-22)) >> 0xF);
     Area_SetFacingOffsetX(7);
     g_AreaCameraHeightDelta = 0;
@@ -210,7 +211,8 @@ MATCH static void func_801F373C(void) {
     SELF(Actor)->pos.y.fixed = TO_COORD(62);
 }
 
-MATCH static void func_801F37C0(void) {
+/* func_801F37C0 */
+MATCH static void Area_GarrFightFollowGarr(void) {
     Actor* work;
     u8     i;
 
@@ -231,12 +233,14 @@ MATCH static void func_801F37C0(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH static void func_801F38D0(void) {
+/* func_801F38D0 */
+MATCH static void Area_GarrFightResetState(void) {
     SELF(Actor)->vars[3]               = 7;
     ((Actor*)g_CurrentActor)->fish_row = 0;
 }
 
-MATCH static void func_801F38F0(void) {
+/* func_801F38F0 */
+MATCH static void Area_GarrFightSpawnBlinkLeader(void) {
     u8 slot;
 
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
@@ -251,7 +255,8 @@ MATCH static void func_801F38F0(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH static void func_801F39F4(void) {
+/* func_801F39F4 */
+MATCH static void Area_GarrFightSpawnBlinkGarr(void) {
     u8 slot;
 
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
@@ -285,7 +290,8 @@ MATCH void Area_AngelTowerGarrFightStartPaletteAnimation(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_ActorFreePalette.inc.c"
 
-MATCH static void func_801F3BCC(void) {
+/* func_801F3BCC */
+MATCH static void Area_GarrFightLiftActor(void) {
     Actor* actor;
 
     actor = SELF(Actor);
@@ -486,15 +492,15 @@ u8* g_AreaScripts14[12] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2,
                            g_AreaScript14_4, g_AreaScript14_5, g_AreaScript14_6,  g_AreaScript14_7,
                            g_AreaScript14_8, g_AreaScript14_9, g_AreaScript14_10, g_AreaScript14_11};
 
-Callback g_AreaAreaScripts[10] = {func_801F373C,
-                                  func_801F37C0,
-                                  func_801F38D0,
-                                  func_801F38F0,
-                                  func_801F39F4,
+Callback g_AreaAreaScripts[10] = {Area_GarrFightBeginWalk,
+                                  Area_GarrFightFollowGarr,
+                                  Area_GarrFightResetState,
+                                  Area_GarrFightSpawnBlinkLeader,
+                                  Area_GarrFightSpawnBlinkGarr,
                                   Area_AngelTowerGarrFightSelectScript,
                                   Area_AngelTowerGarrFightStartPaletteAnimation,
                                   Area_ActorFreePalette,
-                                  func_801F3BCC,
+                                  Area_GarrFightLiftActor,
                                   Area_AngelTowerGarrFightPlaySound};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,

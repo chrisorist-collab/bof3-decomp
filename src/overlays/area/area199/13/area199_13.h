@@ -55,10 +55,14 @@ extern Area199TrailCell g_Area199TrailCells[32][2]; /* D_801F54D0 */
 extern s8               D_801F54D2;
 extern s8               D_801F54D5;
 
-void func_801F2CC0(void);
-void func_801F2CE0(void);
-void func_801F2DE8(void);
-void func_801F2E14(void);
+/* func_801F2CC0 */
+void Area_EndSaveDrawBackdropStatic(void);
+/* func_801F2CE0 */
+void Area_EndSaveScrollBackdrop(void);
+/* func_801F2DE8 */
+void Area_EndSaveStartSlide(void);
+/* func_801F2E14 */
+void Area_EndSaveClearTrails(void);
 
 void Area_AnswerPickStep(void);
 

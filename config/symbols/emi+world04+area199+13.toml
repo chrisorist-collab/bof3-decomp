@@ -1,7 +1,13 @@
 ["emi/world04/area199/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunSceneMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by g_AreaSceneMode" }
+Area_EndSaveWaitCamera = { addr = 0x801F2C50, type = "func", source = "Sets actor step to 4 once g_AreaCameraX reaches 0x16FF." }
 Area_EndSaveOverlaySlide = { addr = 0x801F2C7C, type = "func", source = "counts the overlay offset down every fourth frame and draws it" }
+Area_EndSaveDrawBackdropStatic = { addr = 0x801F2CC0, type = "func", source = "Draws the end-game backdrop at zero vertical offset." }
+Area_EndSaveScrollBackdrop = { addr = 0x801F2CE0, type = "func", source = "Scrolls the end-game backdrop vertically up to 256 while drawing the rising glow above 128." }
+Area_EndSaveResetTrails = { addr = 0x801F2D7C, type = "func", source = "Resets scene mode, backdrop coordinates, and initial member trail cells." }
+Area_EndSaveStartSlide = { addr = 0x801F2DE8, type = "func", source = "Clears member trails and sets g_AreaSceneMode to 1 to start the backdrop slide." }
+Area_EndSaveClearTrails = { addr = 0x801F2E14, type = "func", source = "Clears all 32 trail cell entries for both members and resets scene mode to 0." }
 Area_DrawBackdrop = { addr = 0x801F2E80, type = "func", source = "Draws the area backdrop: the two opening panels then the cell sprites of the payload table." }
 Area_DrawMemberTrails = { addr = 0x801F3398, type = "func", source = "Stages each member's walked cells and draws both trail rows at every live cell." }
 Area_DrawRisingGlow = { addr = 0x801F36DC, type = "func", source = "Draws a disc that grows and brightens with the timer and four closing rings." }

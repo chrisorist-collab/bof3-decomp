@@ -9,7 +9,7 @@ static void Area_DrawLightPillar(void);
 static void Area_DrawRisingGlow(void);
 static void Area_DrawShadedRing(s32 x, s32 y, s32 radius, s32 shade);
 static void Area_EndSaveDiscDraw(s32 x, s32 y, s32 radius, s32 shade_in);
-void        func_801F2E14(void);
+void        Area_EndSaveClearTrails(void);
 
 /* func_801F2C04 */
 MATCH static void Area_RunSceneMode(void) {
@@ -21,7 +21,8 @@ MATCH static void Area_RunSceneMode(void) {
     Area_DrawLightPillar();
 }
 
-MATCH static void func_801F2C50(void) {
+/* func_801F2C50 */
+MATCH static void Area_EndSaveWaitCamera(void) {
     if (g_AreaCameraX == 0x16FF) {
         SELF(Actor)->header.step = 4;
     }
@@ -36,11 +37,13 @@ MATCH static void Area_EndSaveOverlaySlide(void) {
     Area_DrawBackdrop(x);
 }
 
-MATCH void func_801F2CC0(void) {
+/* func_801F2CC0 */
+MATCH void Area_EndSaveDrawBackdropStatic(void) {
     Area_DrawBackdrop(0);
 }
 
-MATCH void func_801F2CE0(void) {
+/* func_801F2CE0 */
+MATCH void Area_EndSaveScrollBackdrop(void) {
     Actor* actor = SELF(Actor);
     s32    y     = actor->pos.y.fixed;
 
@@ -55,7 +58,8 @@ MATCH void func_801F2CE0(void) {
     Area_DrawBackdrop(SELF(Actor)->pos.y.fixed);
 }
 
-MATCH static void func_801F2D7C(void) {
+/* func_801F2D7C */
+MATCH static void Area_EndSaveResetTrails(void) {
     Actor* work;
 
     do {
@@ -73,12 +77,14 @@ MATCH static void func_801F2D7C(void) {
     } while (0);
 }
 
-MATCH void func_801F2DE8(void) {
-    func_801F2E14();
+/* func_801F2DE8 */
+MATCH void Area_EndSaveStartSlide(void) {
+    Area_EndSaveClearTrails();
     g_AreaSceneMode = 1;
 }
 
-MATCH void func_801F2E14(void) {
+/* func_801F2E14 */
+MATCH void Area_EndSaveClearTrails(void) {
     s32 i;
     s32 offset;
     s32 j;
@@ -402,5 +408,6 @@ MATCH void Area_AnswerPickStep(void) {
     }
 }
 
-Callback D_801F44B8[7] = {
-    func_801F2C50, Area_EndSaveOverlaySlide, func_801F2CC0, func_801F2CE0, func_801F2D7C, func_801F2DE8, func_801F2E14};
+Callback D_801F44B8[7] = {Area_EndSaveWaitCamera,     Area_EndSaveOverlaySlide, Area_EndSaveDrawBackdropStatic,
+                          Area_EndSaveScrollBackdrop, Area_EndSaveResetTrails,  Area_EndSaveStartSlide,
+                          Area_EndSaveClearTrails};

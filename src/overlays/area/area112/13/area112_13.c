@@ -1,18 +1,18 @@
 /* area112: one source file; the bytes show no boundary inside this image. */
 #include "area112_13.h"
 
-static void func_801F3274(void);
+static void Area_RelayDrawGate(void);
 
 static bool Area_IsMemberNearBoxes(void);
 
-static void func_801F2EA8(void);
+static void Area_RelayUpdateGateCells(void);
 static void Area_DrawLightPillar(s32* pos);
 
 /* func_801F2C18 */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
 /* func_801F2C5C */
-MATCH void func_801F2C5C(void) {
+MATCH void Area_RelayGateInit(void) {
     u8 flag_id;
 
     flag_id                        = D_801F420C[COORD_INT(SELF(Actor)->pos.x)];
@@ -28,23 +28,25 @@ MATCH void func_801F2C5C(void) {
         COORD_INT(task->pos.z) = D_801F4210[COORD_INT(task->pos.x)];
         task->header.step      = 4;
     }
-    func_801F2EA8();
-    func_801F3274();
+    Area_RelayUpdateGateCells();
+    Area_RelayDrawGate();
 }
 
-MATCH void func_801F2D18(void) {
+/* func_801F2D18 */
+MATCH void Area_RelayGateWaitOpen(void) {
     if (SYS_TestFlag(g_SaveData.scene_event_flags, COORD_FRAC(SELF(Actor)->pos.x))) {
         SELF(Actor)->timer            = 0;
         SELF(Actor)->header.step      = 1;
         COORD_INT(SELF(Actor)->pos.y) = -8;
-        func_801F2EA8();
+        Area_RelayUpdateGateCells();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
     }
-    func_801F3274();
+    Area_RelayDrawGate();
 }
 
-MATCH void func_801F2DA0(void) {
+/* func_801F2DA0 */
+MATCH void Area_RelayGateMove(void) {
     Actor* work  = SELF(Actor);
     u8     timer = work->timer + 1;
     u16    y     = COORD_INT(work->pos.y);
@@ -53,27 +55,29 @@ MATCH void func_801F2DA0(void) {
     COORD_INT(work->pos.z) += y;
     if (SELF(Actor)->timer >= 16) {
         SELF(Actor)->header.step++;
-        func_801F2EA8();
+        Area_RelayUpdateGateCells();
     }
-    func_801F3274();
+    Area_RelayDrawGate();
 }
 
-MATCH static void func_801F2E14(void) {
+/* func_801F2E14 */
+MATCH static void Area_RelayGateWaitClose(void) {
     if (!SYS_TestFlag(g_SaveData.scene_event_flags, COORD_FRAC(SELF(Actor)->pos.x))) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;
         COORD_INT(SELF(Actor)->pos.y) = 8;
-        func_801F2EA8();
+        Area_RelayUpdateGateCells();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
     }
-    func_801F3274();
+    Area_RelayDrawGate();
 }
 
 /* Marks the gate span's cells with byte code 0x11 (0 while the task step is 2), writes the
  * span's cell words from the gate's shade row when the cell column is not zero, then rewrites
  * each cell's height byte from the ground height and the gate's z. */
-MATCH static void func_801F2EA8(void) {
+/* func_801F2EA8 */
+MATCH static void Area_RelayUpdateGateCells(void) {
     s32 n;
     s32 flag;
     s32 x;
@@ -114,7 +118,8 @@ MATCH static void func_801F2EA8(void) {
     }
 }
 
-MATCH static void func_801F3274(void) {
+/* func_801F3274 */
+MATCH static void Area_RelayDrawGate(void) {
     POLY_FT4*     prim;
     Coord         x;
     Coord         y;
@@ -339,7 +344,8 @@ MATCH static bool Area_IsMemberNearBoxes(void) {
 #include "overlays/area/shared/Area_DrawLightPillar.inc.c"
 
 /* D_801F41F8 */
-Callback g_AreaStepHandlers[5] = {func_801F2C5C, func_801F2DA0, func_801F2E14, func_801F2DA0, func_801F2D18};
+Callback g_AreaStepHandlers[5] = {Area_RelayGateInit, Area_RelayGateMove, Area_RelayGateWaitClose, Area_RelayGateMove,
+                                  Area_RelayGateWaitOpen};
 
 u8 D_801F420C[1220] = {
     0x3C, 0x3E, 0x3D, 0x3F, 0x00, 0xFB, 0x80, 0xFC, 0x80, 0xFC, 0x80, 0xFC, 0x0C, 0x12, 0x0D, 0x19, 0x13, 0x0B, 0x1E,
