@@ -8,6 +8,14 @@ Area_AnswerMasterSubStep5 = { addr = 0x801F2CB4, type = "func", source = "Area b
 Area_AnswerMasterFarewell = { addr = 0x801F2CE4, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA091_MASTER_FAREWELL and arms the master panel step, else clears the request." }
 Area_AnswerMasterFarewell_801F2D28 = { addr = 0x801F2D28, type = "func", source = "Second copy of the answer callback for MSG_AREA091_MASTER_FAREWELL." }
 Area_RunSubStep = { addr = 0x801F2D6C, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_ShrineCheckLeaderAndTiara = { addr = 0x801F2DB0, type = "func", source = "Requires Peco or Teepo leader and Faerie Tiara, triggering ripple mode without the tiara or advancing vars[1] with it." }
+Area_ShrineWaitLeaderStop = { addr = 0x801F2E6C, type = "func", source = "Waits for leader field mode 0, plays area SE 0, resets counter/param, and advances vars[1]." }
+Area_ShrineDrawYellowDisc = { addr = 0x801F2ED4, type = "func", source = "Draws a 32-segment semi-transparent yellow-to-black POLY_G3 light fan at (31.5, 26)." }
+Area_ShrineExpandLightAndPan = { addr = 0x801F312C, type = "func", source = "Expands the light disc for 30 frames, sets flag 107 / Scene_SetupParty, and pans camera to (31.5, 26)." }
+Area_ShrineClearPaletteAndReveal = { addr = 0x801F3228, type = "func", source = "Places and unhides the actor at (31.5, 26, -0x100) with a cleared 32-color palette once the camera settles." }
+Area_ShrineFadeInPalette = { addr = 0x801F3318, type = "func", source = "Restores the 32-color palette from outside in at half then full intensity while holding the light disc." }
+Area_ShrineShrinkLightAndEnd = { addr = 0x801F3504, type = "func", source = "Shrinks the light disc over 30 frames, sets g_ScriptVars[3] = 1, and clears script active." }
 Area_StartMasterEvent = { addr = 0x801F35BC, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
+Area_ShrineDrawRippleRings = { addr = 0x801F35F4, type = "func", source = "Draws three expanding rings of LINE_F2 and TILE_1 sparkles while g_AreaSceneMode is nonzero." }
 g_AreaSubStepHandlers = { addr = 0x801F3B44, type = "Callback", size = 0x1C, source = "table of Area_RunSubStep" }
 g_AreaLoad = { addr = 0x801F3B60, type = "AreaLoad", size = 0x44, source = "Area program header." }

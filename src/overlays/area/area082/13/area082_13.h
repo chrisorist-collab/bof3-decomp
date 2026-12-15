@@ -40,7 +40,8 @@ void Area_AngelTowerSkyWaitDim(void);
 void Area_AngelTowerSkyUndim(void);
 void Area_AngelTowerSkyWarm(void);
 void Area_DrawGradientWait(void);
-void func_801F4C90(void);
+/* func_801F4C90 */
+void Area_AngelTowerSkyCool(void);
 void Area_AngelTowerSkyWaitSound(void);
 void Area_AngelTowerSkyDim(void);
 void Area_DrawGradientWait_801F4F28(void);
@@ -51,9 +52,12 @@ void Area_AngelTowerSkySpin(void);
 void Area_AngelTowerSkySpinFade(void);
 void Area_DrawGradientWait_801F527C(void);
 void Area_AngelTowerSkyWhiteOut(void);
-void func_801F5594(void);
-void func_801F55F4(void);
-void func_801F5608(void);
+/* func_801F5594 */
+void Area_AngelTowerBranchByChar(void);
+/* func_801F55F4 */
+void Area_AngelTowerSetVoiceFlags5(void);
+/* func_801F5608 */
+void Area_AngelTowerBranchPartyMember(void);
 void Area_ShowEntryDenied(void);
 
 #endif

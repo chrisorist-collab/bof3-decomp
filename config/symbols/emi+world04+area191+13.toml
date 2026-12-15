@@ -14,10 +14,17 @@ Area_AnswerSelectMessage_801F2FEC = { addr = 0x801F2FEC, type = "func", source =
 Area_RunSelectEventStep = { addr = 0x801F3014, type = "func", source = "calls Area_WorldMapSelectEventStep" }
 Area_AnswerBreakCamp = { addr = 0x801F3054, type = "func", source = "answer picks the camp event or the scenario step" }
 Area_CloseTalk = { addr = 0x801F30DC, type = "func", source = "Reactivates the script (Game_SetScriptActive), clears the current actor's ACTOR_FLAG_INTERACTION_PENDING bit and advances its counter at 0x7E." }
+Area_DesertCampTriggerStep2 = { addr = 0x801F3130, type = "func", source = "Activates script, clears interaction pending, advances cursor, and sets scenario step 2 sub_step 0x19." }
 Area_RunSubStep = { addr = 0x801F31A0, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_DesertCampPulseStart = { addr = 0x801F31E4, type = "func", source = "Sets scale_flag 2, scale 65536, counter 0xFF, orange tint, and vars[1] = 1." }
+Area_DesertCampPulseGrow = { addr = 0x801F3278, type = "func", source = "Slides X by vel.x and grows scale +0x2000/frame, switching to shrink every 4 frames." }
+Area_DesertCampPulseShrink = { addr = 0x801F3320, type = "func", source = "Slides X by vel.x and shrinks scale -0x2000/frame, switching to grow every 4 frames." }
 Area_BreakCampEvent = { addr = 0x801F33C8, type = "func", source = "event tail that asks to break camp and runs the answer" }
 Area_DesertCampFirstStartEntryEvent35 = { addr = 0x801F3658, type = "func", source = "area191 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_CampTalkMessage = { addr = 0x801F37AC, type = "func", source = "returns the camp talk message for a character" }
 Area_SelectIndexedEntry = { addr = 0x801F3924, type = "func", source = "AREA_INDEXED_ENTRY" }
 Area_CampInit = { addr = 0x801F3964, type = "func", source = "sets the camp scenes up from the scenario and flags on entry" }
+Area_DesertCampSpawnParty = { addr = 0x801F39AC, type = "func", source = "AREA_DESERT_CAMP_SPAWN_BODY(D_801F43D8) wrapper spawning desert camp party members." }
+Area_DesertCampHealAndSyncParty = { addr = 0x801F3AB0, type = "func", source = "Restores HP, AP, and status for all recruited characters and syncs active field party slots." }
+Area_DesertCampAdvanceDayOnFlag = { addr = 0x801F3BE0, type = "func", source = "When scene event flag 119 is set, resets camp counters, increments day counter D_80144F56, sets flags_01 bit 0, and clears actor." }
 g_AreaDesertCampTintModeHandlers = { addr = 0x801F3C54, type = "Callback", size = 0x10, source = "routine table dispatched by Area_DesertCampTintUpdate (Mode byte)" }

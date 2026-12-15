@@ -8,7 +8,7 @@ s8       D_801F578C[68] ALIGNED(4) = {0,  0,  0,  1,  1,  0,  1,  -1, 1,  -2, 2,
 Callback g_AreaAngelTowerSkyStepHandlers[16] ALIGNED(4) = {
     (Callback)Area_AngelTowerSkyStart,        (Callback)Area_AngelTowerSkyWaitDim,
     (Callback)Area_AngelTowerSkyUndim,        (Callback)Area_AngelTowerSkyWarm,
-    (Callback)Area_DrawGradientWait,          (Callback)func_801F4C90,
+    (Callback)Area_DrawGradientWait,          (Callback)Area_AngelTowerSkyCool,
     (Callback)Area_AngelTowerSkyWaitSound,    (Callback)Area_AngelTowerSkyDim,
     (Callback)Area_DrawGradientWait_801F4F28, (Callback)Area_AngelTowerSkyTrail,
     (Callback)Area_DrawGradientWait_801F5068, (Callback)Area_AngelTowerSkyFlash,
@@ -168,8 +168,8 @@ u8  D_801F61FC[128] ALIGNED(4) = {
     0x02, 0xD0, 0x00, 0x00, 0x1C, 0xFD, 0xD0, 0x00, 0x00, 0x44, 0xFE, 0xFF, 0x00, 0x00};
 u8* D_801F627C[7] = {(u8*)D_801F61FC,        (u8*)D_801F61FC + 0x18, (u8*)D_801F61FC + 0x30, (u8*)D_801F61FC + 0x40,
                      (u8*)D_801F61FC + 0x50, (u8*)D_801F61FC + 0x60, (u8*)D_801F61FC + 0x70};
-Callback D_801F6298[4] ALIGNED(4) = {(Callback)func_801F5594, (Callback)func_801F55F4, (Callback)func_801F5608,
-                                     (Callback)Area_ShowEntryDenied};
+Callback D_801F6298[4] ALIGNED(4) = {(Callback)Area_AngelTowerBranchByChar, (Callback)Area_AngelTowerSetVoiceFlags5,
+                                     (Callback)Area_AngelTowerBranchPartyMember, (Callback)Area_ShowEntryDenied};
 /* D_801F62A8 */
 AreaLoad g_AreaLoad               = {
     D_801F5810 + 0x30,

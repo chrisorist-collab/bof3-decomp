@@ -27,11 +27,15 @@ Callback D_801F3B30[5] ALIGNED(4) = {(Callback)Area_AnswerMasterFlowerJewel, (Ca
                                      (Callback)Area_AnswerMasterSubStep5, (Callback)Area_AnswerMasterFarewell,
                                      (Callback)Area_AnswerMasterFarewell_801F2D28};
 /* D_801F3B44 */
-Callback g_AreaSubStepHandlers[7] ALIGNED(4) = {
-    (Callback)func_801F2DB0, (Callback)func_801F2E6C, (Callback)func_801F312C,  (Callback)func_801F3228,
-    (Callback)func_801F3318, (Callback)func_801F3504, (Callback)Area_RunSubStep};
+Callback g_AreaSubStepHandlers[7] ALIGNED(4) = {(Callback)Area_ShrineCheckLeaderAndTiara,
+                                                (Callback)Area_ShrineWaitLeaderStop,
+                                                (Callback)Area_ShrineExpandLightAndPan,
+                                                (Callback)Area_ShrineClearPaletteAndReveal,
+                                                (Callback)Area_ShrineFadeInPalette,
+                                                (Callback)Area_ShrineShrinkLightAndEnd,
+                                                (Callback)Area_RunSubStep};
 /* D_801F3B60 */
-AreaLoad g_AreaLoad = {
+AreaLoad g_AreaLoad                          = {
     area091_13_payload + 0x24,
     D_801F3B2C,
     D_801F3B20,

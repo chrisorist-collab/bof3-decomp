@@ -45,7 +45,8 @@ MATCH void Area_AnswerMasterFarewell_801F2D28(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunSubStep.inc.c"
 
-MATCH void func_801F2DB0(void) {
+/* func_801F2DB0 */
+MATCH void Area_ShrineCheckLeaderAndTiara(void) {
     if (*g_SaveData.party.order[PARTY_ORDER_FIELD] != CHAR_ID_PECO &&
         *g_SaveData.party.order[PARTY_ORDER_FIELD] != CHAR_ID_TEEPO) {
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
@@ -61,7 +62,8 @@ MATCH void func_801F2DB0(void) {
     SELF(Actor)->vars[1] += 1;
 }
 
-MATCH void func_801F2E6C(void) {
+/* func_801F2E6C */
+MATCH void Area_ShrineWaitLeaderStop(void) {
     if (g_Game.members[0].u.field.mode.unsigned_value == 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x00));
         SELF(Actor)->counter     = 0;
@@ -70,7 +72,8 @@ MATCH void func_801F2E6C(void) {
     }
 }
 
-MATCH static void func_801F2ED4(u16 radius, u16 color) {
+/* func_801F2ED4 */
+MATCH static void Area_ShrineDrawYellowDisc(u16 radius, u16 color) {
     SVECTOR  pos;
     SVECTOR  rot;
     MATRIX   matrix;
@@ -123,7 +126,8 @@ MATCH static void func_801F2ED4(u16 radius, u16 color) {
     PopMatrix();
 }
 
-MATCH void func_801F312C(void) {
+/* func_801F312C */
+MATCH void Area_ShrineExpandLightAndPan(void) {
     Actor* actor;
     u32    value;
 
@@ -143,10 +147,11 @@ MATCH void func_801F312C(void) {
         g_AreaCameraSpeed = 0x20;
         actor->vars[1] += 1;
     }
-    func_801F2ED4(SELF(Actor)->counter * 10, 0xFF);
+    Area_ShrineDrawYellowDisc(SELF(Actor)->counter * 10, 0xFF);
 }
 
-MATCH void func_801F3228(void) {
+/* func_801F3228 */
+MATCH void Area_ShrineClearPaletteAndReveal(void) {
     Actor* task;
     s32    i;
     u8     cell;
@@ -177,7 +182,7 @@ MATCH void func_801F3228(void) {
         SELF(Actor)->param.value = 0;
         SELF(Actor)->counter     = 2;
     }
-    func_801F2ED4(300, 0xFF);
+    Area_ShrineDrawYellowDisc(300, 0xFF);
 }
 
 /* Keeps the store's palette address terms materialising in retail's order. */
@@ -185,7 +190,8 @@ static inline uptr Area_PaletteAddr(uptr base, uptr offset) {
     return base + offset;
 }
 
-MATCH void func_801F3318(void) {
+/* func_801F3318 */
+MATCH void Area_ShrineFadeInPalette(void) {
     u16* colors;
     u16* entry;
     u16  color_a;
@@ -238,10 +244,11 @@ MATCH void func_801F3318(void) {
         }
     }
     g_GfxPalettePending++;
-    func_801F2ED4(300, 0xFF);
+    Area_ShrineDrawYellowDisc(300, 0xFF);
 }
 
-MATCH void func_801F3504(void) {
+/* func_801F3504 */
+MATCH void Area_ShrineShrinkLightAndEnd(void) {
     SELF(Actor)->counter -= 1;
     if (SELF(Actor)->counter == 0) {
         g_ScriptVars[3]      = 1;
@@ -250,7 +257,7 @@ MATCH void func_801F3504(void) {
         g_CurrentActor->script_cursor += 1;
         Game_ClearScriptActive();
     }
-    func_801F2ED4(SELF(Actor)->counter * 10, 0xFF);
+    Area_ShrineDrawYellowDisc(SELF(Actor)->counter * 10, 0xFF);
 }
 
 /* func_801F35BC */
@@ -262,7 +269,8 @@ MATCH static s32 Area_StartMasterEvent(void) {
 }
 
 /* Three rings of fading lines and tiles around the task; the scene mode clears once the last has faded. */
-MATCH void func_801F35F4(void) {
+/* func_801F35F4 */
+MATCH void Area_ShrineDrawRippleRings(void) {
     LINE_F2* line;
     TILE_1*  tile;
     s32      depth;

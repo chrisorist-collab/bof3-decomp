@@ -46,6 +46,10 @@ extern u8* D_801F43D8[];
 /* Starts scene event 0x35 when the actor stands on an 0xA6 cell. */
 /* The camp message the selection row picks. */
 
-u16 Area_CampTalkMessage(u8 character_id);
+/* func_801F31E4 */
+void Area_DesertCampPulseStart(void);
+u16  Area_CampTalkMessage(u8 character_id);
+/* func_801F3BE0 */
+void Area_DesertCampAdvanceDayOnFlag(void);
 
 #endif

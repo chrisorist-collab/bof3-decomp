@@ -17,12 +17,20 @@ void Area_AnswerMasterSubStep3(void);
 void Area_AnswerMasterSubStep5(void);
 void Area_AnswerMasterFarewell(void);
 void Area_AnswerMasterFarewell_801F2D28(void);
-void func_801F2DB0(void);
-void func_801F2E6C(void);
-void func_801F312C(void);
-void func_801F3228(void);
-void func_801F3318(void);
-void func_801F3504(void);
 void Area_RunSubStep(void);
+/* func_801F2DB0 */
+void Area_ShrineCheckLeaderAndTiara(void);
+/* func_801F2E6C */
+void Area_ShrineWaitLeaderStop(void);
+/* func_801F312C */
+void Area_ShrineExpandLightAndPan(void);
+/* func_801F3228 */
+void Area_ShrineClearPaletteAndReveal(void);
+/* func_801F3318 */
+void Area_ShrineFadeInPalette(void);
+/* func_801F3504 */
+void Area_ShrineShrinkLightAndEnd(void);
+/* func_801F35F4 */
+void Area_ShrineDrawRippleRings(void);
 
 #endif

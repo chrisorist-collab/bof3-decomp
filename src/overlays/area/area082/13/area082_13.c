@@ -129,7 +129,9 @@ MATCH static void Area_AngelTowerRingFall(void) {
 
 #include "shared/GFX_DrawRingFan.inc.c"
 
-MATCH static void func_801F2F50(Vec3S32* pos, s16 radius_a, s16 radius_b, u16 angle_b, u8 shade_a, u8 shade_b) {
+/* func_801F2F50 */
+MATCH static void Area_AngelTowerDrawRingFan(Vec3S32* pos, s16 radius_a, s16 radius_b, u16 angle_b, u8 shade_a,
+                                             u8 shade_b) {
     GFX_DrawRingFan(pos, radius_a, radius_b, angle_b, shade_a, shade_b);
 }
 
@@ -147,7 +149,7 @@ MATCH static void Area_AngelTowerRingDraw(void) {
     x     = SELF(Actor)->angle.x;
     y     = SELF(Actor)->angle.y;
     z     = SELF(Actor)->angle.z;
-    func_801F2F50(&pos, x, y, z, 0xC0, 0);
+    Area_AngelTowerDrawRingFan(&pos, x, y, z, 0xC0, 0);
 }
 
 /* func_801F3304 */
@@ -323,7 +325,8 @@ MATCH static void Area_AngelTowerSpinStart(void) {
     Area_AngelTowerSpinDrawImage();
 }
 
-MATCH static void func_801F3C7C(void) {
+/* func_801F3C7C */
+MATCH static void Area_AngelTowerSpinPulse1(void) {
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 17U) {
         SELF(Actor)->timer       = 0;
@@ -333,7 +336,8 @@ MATCH static void func_801F3C7C(void) {
     Area_AngelTowerSpinDrawImage();
 }
 
-MATCH static void func_801F3D04(void) {
+/* func_801F3D04 */
+MATCH static void Area_AngelTowerSpinPulse2(void) {
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 17U) {
         SELF(Actor)->timer       = 0;
@@ -343,7 +347,8 @@ MATCH static void func_801F3D04(void) {
     Area_AngelTowerSpinDrawImage();
 }
 
-MATCH static void func_801F3D8C(void) {
+/* func_801F3D8C */
+MATCH static void Area_AngelTowerSpinPulseEnd(void) {
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 17) {
         SELF(Actor)->timer = 0;
@@ -722,7 +727,8 @@ MATCH void Area_DrawGradientWait(void) {
 }
 
 /* Steps the screen ramp colour with the work timer and flags its end. */
-MATCH void func_801F4C90(void) {
+/* func_801F4C90 */
+MATCH void Area_AngelTowerSkyCool(void) {
     s32 level;
     u32 color;
 
@@ -929,7 +935,8 @@ MATCH static void Area_DrawGradient(s32 colors) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, texture_page);
 }
 
-MATCH void func_801F5594(void) {
+/* func_801F5594 */
+MATCH void Area_AngelTowerBranchByChar(void) {
     u8 slot;
 
     slot = g_Game.current->chr.character_id;
@@ -942,11 +949,13 @@ MATCH void func_801F5594(void) {
     }
 }
 
-MATCH void func_801F55F4(void) {
+/* func_801F55F4 */
+MATCH void Area_AngelTowerSetVoiceFlags5(void) {
     SELF(Actor)->voice_flags.raw = 5;
 }
 
-MATCH void func_801F5608(void) {
+/* func_801F5608 */
+MATCH void Area_AngelTowerBranchPartyMember(void) {
     if (g_Game.current->chr.character_id == CHAR_ID_NINA_ADULT) {
         g_ScriptState->cursor = g_ScriptState->cursor;
     }
@@ -983,11 +992,6 @@ Vec2S8 D_801F5764[4] = {
 };
 
 /* D_801F576C */
-Callback g_AreaAngelTowerSpinStepHandlers[AREA_ANGEL_TOWER_SPIN_STEP_COUNT] = {Area_AngelTowerSpinStart,
-                                                                               func_801F3C7C,
-                                                                               func_801F3D04,
-                                                                               func_801F3D8C,
-                                                                               Area_AngelTowerSpinTrailsIn,
-                                                                               Area_AngelTowerSpinTrailsOut,
-                                                                               Area_AngelTowerSpinTurn,
-                                                                               Area_AngelTowerSpinFade};
+Callback g_AreaAngelTowerSpinStepHandlers[AREA_ANGEL_TOWER_SPIN_STEP_COUNT] = {
+    Area_AngelTowerSpinStart,    Area_AngelTowerSpinPulse1,    Area_AngelTowerSpinPulse2, Area_AngelTowerSpinPulseEnd,
+    Area_AngelTowerSpinTrailsIn, Area_AngelTowerSpinTrailsOut, Area_AngelTowerSpinTurn,   Area_AngelTowerSpinFade};
