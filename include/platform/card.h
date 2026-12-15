@@ -7,7 +7,7 @@
 /* A memory card title occupies a fixed-width field. A full title has no terminator. */
 #if TARGET_PSX
 /* @bug Retail strcpy writes the terminator into the reserve after a full title. */
-#define Psx_CopyCardTitle(dst, src, width) strcpy(dst, src)
+#  define Psx_CopyCardTitle(dst, src, width) strcpy(dst, src)
 #else
 PORT_HELPER static inline void Psx_CopyCardTitle(char* dst, const char* src, unsigned int width) {
     unsigned int i;

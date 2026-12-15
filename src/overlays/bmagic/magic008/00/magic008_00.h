@@ -95,7 +95,7 @@ void                                           Battle_ClearCellPaletteEntry(Part
                     SELF(PartyMember)->script_record = 0xFF;                                                        \
                     Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);                                       \
                 }                                                                                                   \
-                SELF(PartyMember)->arg.count = func_800AFF98();                                                     \
+                SELF(PartyMember)->arg.count = Battle_SelectStepRule();                                             \
                 SELF(PartyMember)->header.step++;                                                                   \
             }                                                                                                       \
         } else {                                                                                                    \
@@ -110,7 +110,7 @@ void                                           Battle_ClearCellPaletteEntry(Part
                     SELF(PartyMember)->script_record = 0xFF;                                                        \
                     Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);                                       \
                 }                                                                                                   \
-                SELF(PartyMember)->arg.count = func_800AFF98();                                                     \
+                SELF(PartyMember)->arg.count = Battle_SelectStepRule();                                             \
                 SELF(PartyMember)->header.step++;                                                                   \
             }                                                                                                       \
         }                                                                                                           \

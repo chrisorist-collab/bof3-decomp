@@ -7,9 +7,9 @@
 #include "platform/assert.h"
 
 #if PSX_ABI
-#include "platform/psx/types.h"
+#  include "platform/psx/types.h"
 #else
-#include "platform/native/types.h"
+#  include "platform/native/types.h"
 #endif
 
 /* clang-format off */
@@ -35,13 +35,13 @@ typedef s8*  MAY_ALIAS s8_cursor_alias;
  * names storage instead and always uses the original field offsets.
  * GCC and Clang classify integer expressions as 1. */
 #if !TARGET_PSX && defined(__BYTE_ORDER__) && defined(__ORDER_BIG_ENDIAN__) && (__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)
-#define SCALAR_OFFSET(x, width, fallback)                                                          \
-    ((__builtin_classify_type(x) == 1 && sizeof(x) >= (width)) ? sizeof(x) - (width) : (fallback))
-#define LOW_PART(type, x) (*(type*)((u8*)&(x) + SCALAR_OFFSET(x, sizeof(type), 0U)))
-#define HIGH_HALF(x)      (*(s16_alias*)((u8*)&(x) + SCALAR_OFFSET(x, sizeof(u32), sizeof(u16))))
+#  define SCALAR_OFFSET(x, width, fallback)                                                          \
+      ((__builtin_classify_type(x) == 1 && sizeof(x) >= (width)) ? sizeof(x) - (width) : (fallback))
+#  define LOW_PART(type, x) (*(type*)((u8*)&(x) + SCALAR_OFFSET(x, sizeof(type), 0U)))
+#  define HIGH_HALF(x)      (*(s16_alias*)((u8*)&(x) + SCALAR_OFFSET(x, sizeof(u32), sizeof(u16))))
 #else
-#define LOW_PART(type, x) (*(type*)&(x))
-#define HIGH_HALF(x)      (((s16_alias*)&(x))[1])
+#  define LOW_PART(type, x) (*(type*)&(x))
+#  define HIGH_HALF(x)      (((s16_alias*)&(x))[1])
 #endif
 
 DECOMP_STATIC_ASSERT(s8_width, sizeof(s8) == 1);

@@ -2392,7 +2392,6 @@
     [2148202168,"func_800AF6B8"],
     [2148202340,"func_800AF764"],
     [2148203604,"func_800AFC54"],
-    [2148204440,"func_800AFF98"],
     [2148204928,"func_800B0180"],
     [2148212872,"func_800B2088"],
     [2148276228,"func_800C1804"],
@@ -5109,9 +5108,7 @@
         [2149517864,80,"Actor_Clear"]
       ],
       "id":"emi/bmagic/magic003/03",
-      "imports":[
-        [2148204440,"func_800AFF98",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":326,
       "ptr_aliases":[],
@@ -5335,8 +5332,7 @@
       ],
       "id":"emi/bmagic/magic008/00",
       "imports":[
-        [2148203604,"func_800AFC54",["emi/battle/battle/15"]],
-        [2148204440,"func_800AFF98",["emi/battle/battle/15"]]
+        [2148203604,"func_800AFC54",["emi/battle/battle/15"]]
       ],
       "load":2149510144,
       "module_id":335,
@@ -5646,8 +5642,7 @@
       ],
       "id":"emi/bmagic/magic017/03",
       "imports":[
-        [2148203604,"func_800AFC54",["emi/battle/battle/15"]],
-        [2148204440,"func_800AFF98",["emi/battle/battle/15"]]
+        [2148203604,"func_800AFC54",["emi/battle/battle/15"]]
       ],
       "load":2149510144,
       "module_id":334,
@@ -5707,8 +5702,7 @@
       "id":"emi/bmagic/magic020/03",
       "imports":[
         [2148201140,"func_800AF2B4",["emi/battle/battle/15"]],
-        [2148203604,"func_800AFC54",["emi/battle/battle/15"]],
-        [2148204440,"func_800AFF98",["emi/battle/battle/15"]]
+        [2148203604,"func_800AFC54",["emi/battle/battle/15"]]
       ],
       "load":2149510144,
       "module_id":336,

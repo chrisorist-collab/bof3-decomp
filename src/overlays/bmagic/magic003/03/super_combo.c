@@ -229,7 +229,7 @@ MATCH static void BMagic_SuperComboStrikeStart(void) {
         SELF(PartyMember)->vars[4] = y;
         SELF(PartyMember)->scale.y = z;
         Effect_RotatePosition(SELF(PartyMember));
-        SELF(PartyMember)->arg.vars = func_800AFF98();
+        SELF(PartyMember)->arg.vars = Battle_SelectStepRule();
         SELF(PartyMember)->header.step += 1;
     }
 }

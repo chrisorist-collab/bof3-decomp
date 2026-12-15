@@ -6,7 +6,7 @@
 
 /* Status markers (`tools/checks/markers.py`): MATCH tags byte-matching C; hand asm uses `#if USE_ASM`. */
 #ifndef MATCH
-#define MATCH
+#  define MATCH
 #endif
 
 /*
@@ -26,97 +26,97 @@
 #if MATCHING
 
 /* These callers read the full return register after passing two signed words. */
-#define FAKE_CALL_WORD2(fn)           ((s32 (*)(s32, s32))(fn))
+#  define FAKE_CALL_WORD2(fn)           ((s32 (*)(s32, s32))(fn))
 
 /* Call fn as retail did, without its prototype: arguments get only the default promotions. */
-#define FAKE_NO_PROTO(fn)             ((void (*)())(fn))
+#  define FAKE_NO_PROTO(fn)             ((void (*)())(fn))
 
 /* Barrier that constrains scheduling and reloads. */
-#define FAKE_BARRIER()                __asm__ __volatile__("" : : : "memory")
+#  define FAKE_BARRIER()                __asm__ __volatile__("" : : : "memory")
 
 /* Last-resort local allocator constraint (`reg` is a GCC MIPS register name). */
-#define FAKE_REG(type, name, reg)     register type name asm(reg)
+#  define FAKE_REG(type, name, reg)     register type name asm(reg)
 
 /* Retail frame bytes that no statement, struct, array, spilled argument or
  * local type explains: n unused objects of type in matching builds, inert when !MATCHING. */
-#define FAKE_STACK_PADS(type, n)      type stack_pad[n]
+#  define FAKE_STACK_PADS(type, n)      type stack_pad[n]
 
 /* Force one access through a volatile pointer without declaring a volatile object. */
-#define FAKE_VOLATILE_PTR(type, expr) (volatile type*)(expr)
-#define FAKE_VOLATILE(type, x)        (*FAKE_VOLATILE_PTR(type, &(x)))
+#  define FAKE_VOLATILE_PTR(type, expr) (volatile type*)(expr)
+#  define FAKE_VOLATILE(type, x)        (*FAKE_VOLATILE_PTR(type, &(x)))
 
 /* Register-level operand constraints. */
-#define FAKE_OPAQUE(x)                __asm__ __volatile__("" : "=r"(x) : "0"(x))
-#define FAKE_USE(x)                   __asm__ __volatile__("" : : "r"(x))
+#  define FAKE_OPAQUE(x)                __asm__ __volatile__("" : "=r"(x) : "0"(x))
+#  define FAKE_USE(x)                   __asm__ __volatile__("" : : "r"(x))
 
 /* Register-clobber barrier for MIPS delay-slot ordering. */
-#define FAKE_CLOBBER(reg)             __asm__ __volatile__("" : : : reg)
+#  define FAKE_CLOBBER(reg)             __asm__ __volatile__("" : : : reg)
 
 /* An empty boundary: splits the schedule at this point without holding any statement. */
-#define FAKE_ORDER_FENCE() \
-    do {                   \
-    } while (0)
+#  define FAKE_ORDER_FENCE() \
+      do {                   \
+      } while (0)
 
 /* Code-path seams: FAKE(x) expands only when MATCHING=1; PORT(x) expands only when MATCHING=0. */
-#define FAKE(x) x
-#define PORT(x)
+#  define FAKE(x) x
+#  define PORT(x)
 
 /* Parameter list omitted in matching builds so GCC 2.7.2 passes narrow arguments unnarrowed. */
-#define FAKE_OMIT_PROTO(params)                     ()
+#  define FAKE_OMIT_PROTO(params)                     ()
 
 /* Call a function with an extra argument in matching builds to pin a register before the call. */
-#define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg) (((ret (*)(arg_type))(void*)(fn))(arg))
-#define FAKE_CALL_WITH_EXTRA(fn, extra, args...)    FAKE_NO_PROTO(fn)(args, (extra))
+#  define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg) (((ret (*)(arg_type))(void*)(fn))(arg))
+#  define FAKE_CALL_WITH_EXTRA(fn, extra, args...)    FAKE_NO_PROTO(fn)(args, (extra))
 
 #else /* !MATCHING */
 
-#define FAKE_CALL_WORD2(fn) (fn)
-#define FAKE_NO_PROTO(fn)   (fn)
-#define FAKE_BARRIER()
-#define FAKE_REG(type, name, reg)     type name
-#define FAKE_STACK_PADS(type, n)      struct StackPadding
-#define FAKE_VOLATILE_PTR(type, expr) (type*)(expr)
-#define FAKE_VOLATILE(type, x)        (*(type*)&(x))
-#define FAKE_OPAQUE(x)
-#define FAKE_USE(x)
-#define FAKE_CLOBBER(reg)
-#define FAKE_ORDER_FENCE() ((void)0)
-#define FAKE(x)
-#define PORT(x)                                     x
+#  define FAKE_CALL_WORD2(fn) (fn)
+#  define FAKE_NO_PROTO(fn)   (fn)
+#  define FAKE_BARRIER()
+#  define FAKE_REG(type, name, reg)     type name
+#  define FAKE_STACK_PADS(type, n)      struct StackPadding
+#  define FAKE_VOLATILE_PTR(type, expr) (type*)(expr)
+#  define FAKE_VOLATILE(type, x)        (*(type*)&(x))
+#  define FAKE_OPAQUE(x)
+#  define FAKE_USE(x)
+#  define FAKE_CLOBBER(reg)
+#  define FAKE_ORDER_FENCE() ((void)0)
+#  define FAKE(x)
+#  define PORT(x)                                     x
 
-#define FAKE_OMIT_PROTO(params)                     params
+#  define FAKE_OMIT_PROTO(params)                     params
 
-#define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg) ((void)(arg), (fn)())
-#if PSX_ABI
-#define FAKE_CALL_WITH_EXTRA(fn, extra, args...) ((void)(extra), (fn)(args))
-#else
-#define FAKE_CALL_WITH_EXTRA(fn, extra, ...) ((void)(extra), (fn)(__VA_ARGS__))
-#endif
+#  define FAKE_CALL_EXTRA_ARG(fn, ret, arg_type, arg) ((void)(arg), (fn)())
+#  if PSX_ABI
+#    define FAKE_CALL_WITH_EXTRA(fn, extra, args...) ((void)(extra), (fn)(args))
+#  else
+#    define FAKE_CALL_WITH_EXTRA(fn, extra, ...) ((void)(extra), (fn)(__VA_ARGS__))
+#  endif
 
 #endif /* MATCHING */
 
 /* Interior names are linker symbols on PS1 and field expressions on hosts. */
 #if TARGET_PSX
-#define FAKE_ALIAS_DECL(decl) extern decl
+#  define FAKE_ALIAS_DECL(decl) extern decl
 #else
-#define FAKE_ALIAS_DECL(decl) struct AliasDeclaration
+#  define FAKE_ALIAS_DECL(decl) struct AliasDeclaration
 #endif
 
 #ifndef INCLUDE_ASM
-#if TARGET_PSX && !defined(M2CTX)
-#ifndef ASM_DIR
-#error "INCLUDE_ASM needs -DASM_DIR=\"build/asm/<target>\" from the build"
-#endif
-#define INCLUDE_ASM(NAME)                                \
-    __asm__(".section .text\n"                           \
-            "    .set noat\n"                            \
-            "    .set noreorder\n"                       \
-            "    .include \"" ASM_DIR "/" #NAME ".s\"\n" \
-            "    .set reorder\n"                         \
-            "    .set at\n")
-#else
-#define INCLUDE_ASM(NAME)
-#endif
+#  if TARGET_PSX && !defined(M2CTX)
+#    ifndef ASM_DIR
+#      error "INCLUDE_ASM needs -DASM_DIR=\"build/asm/<target>\" from the build"
+#    endif
+#    define INCLUDE_ASM(NAME)                                \
+        __asm__(".section .text\n"                           \
+                "    .set noat\n"                            \
+                "    .set noreorder\n"                       \
+                "    .include \"" ASM_DIR "/" #NAME ".s\"\n" \
+                "    .set reorder\n"                         \
+                "    .set at\n")
+#  else
+#    define INCLUDE_ASM(NAME)
+#  endif
 #endif
 
 #endif /* MATCH_MATCH_H */

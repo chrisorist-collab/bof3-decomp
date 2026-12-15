@@ -5,18 +5,18 @@
 
 #if !PSX_ABI
 /* C23 and C++ define bool, true and false themselves; C99+ host builds use <stdbool.h>. */
-#if !defined(__cplusplus) && (!defined(__STDC_VERSION__) || __STDC_VERSION__ < 202311L)
-#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L
-#include <stdbool.h>
-#elif !defined(__bool_true_false_are_defined) && !defined(bool)
+#  if !defined(__cplusplus) && (!defined(__STDC_VERSION__) || __STDC_VERSION__ < 202311L)
+#    if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L
+#      include <stdbool.h>
+#    elif !defined(__bool_true_false_are_defined) && !defined(bool)
 enum {
     false,
     true
 };
 
 typedef signed int bool;
-#endif
-#endif
+#    endif
+#  endif
 
 /* clang-format off */
 #if defined(DECOMP_TYPES_HEADER)

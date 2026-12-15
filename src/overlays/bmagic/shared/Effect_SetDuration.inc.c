@@ -2,7 +2,7 @@
 /* Effect_SetDuration (magic009 through EFFECT_TIMER_RELOAD, magic004, magic008, magic021, magic065, magic154, magic161), Effect_ReloadTimerAndStep2 (magic008). */
 /* The function whose return value reloads the timer; an image header sets it, the default is func_800AFF98 (magic009 uses Battle_SelectAltStepRule, the second table). */
 #ifndef EFFECT_TIMER_RELOAD
-#define EFFECT_TIMER_RELOAD func_800AFF98
+#  define EFFECT_TIMER_RELOAD Battle_SelectStepRule
 #endif
 /* The statements of Effect_SetDuration; each member has no locals. */
 #define BMAGIC_RELOAD_TIMER_AND_STEP()                                  \

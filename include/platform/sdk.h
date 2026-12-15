@@ -3,9 +3,9 @@
 
 #include "platform/types.h"
 #ifdef PLATFORM_SDK_HEADER
-#include PLATFORM_SDK_HEADER
+#  include PLATFORM_SDK_HEADER
 #else
-#include "platform/psx/sdk.h"
+#  include "platform/psx/sdk.h"
 #endif
 
 struct EXEC;

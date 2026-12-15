@@ -360,7 +360,7 @@ MATCH void BMagic_SkillStrikeGrowScaleUp(void) {
     work->scale.x += 0x400;
     work->scale.y += 0x800;
     if (timer == 0) {
-        SELF(PartyMember)->arg.vars = func_800AFF98();
+        SELF(PartyMember)->arg.vars = Battle_SelectStepRule();
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -450,7 +450,7 @@ MATCH void BMagic_SkillStrikeGlowBrighten(void) {
     count                       = SELF(PartyMember)->arg.vars - 1;
     SELF(PartyMember)->arg.vars = count;
     if (!(count & BYTE_MASK)) {
-        SELF(PartyMember)->arg.vars = func_800AFF98();
+        SELF(PartyMember)->arg.vars = Battle_SelectStepRule();
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -504,7 +504,7 @@ MATCH void BMagic_SkillStrikeEffectUpdate(void) {
 
 /* func_801F09D0 */
 MATCH void BMagic_SkillStrikeEffectStart(void) {
-    SELF(PartyMember)->arg.vars    = func_800AFF98();
+    SELF(PartyMember)->arg.vars    = Battle_SelectStepRule();
     SELF(PartyMember)->header.step = SELF(PartyMember)->header.step + 1;
     Area_AddGridActor();
 }
@@ -575,7 +575,7 @@ MATCH void BMagic_SkillStrikeDashStart(void) {
     SELF(PartyMember)->vars[0]        = g_BMagicSkillStrikeDashOffsets[SELF(PartyMember)->param.timer].x;
     SELF(PartyMember)->vars[1]        = g_BMagicSkillStrikeDashOffsets[SELF(PartyMember)->param.timer].y;
     Effect_RotatePosition(SELF(PartyMember));
-    SELF(PartyMember)->arg.vars = func_800AFF98();
+    SELF(PartyMember)->arg.vars = Battle_SelectStepRule();
     SELF(PartyMember)->header.step += 1;
 }
 

@@ -62,7 +62,8 @@ void        Battle_PlayActiveBattlerSE(s32 effect_0, s32 effect_1);
 u8          Battle_SlotIsBlocked(u32 slot);
 /* func_800AFD9C */
 void        Battle_CenterCamera(void);
-u8          func_800AFF98(void);
+/* func_800AFF98 */
+u8          Battle_SelectStepRule(void);
 /* func_801D8270 */
 extern void Battle_DrawEventPanelFrame(s32 x, s32 y);
 /* func_801D9484 */

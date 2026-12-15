@@ -152,7 +152,7 @@ MATCH static void BMagic_DisembowelLeadApproach(void) {
     selected = &g_Battle.selected_actor;
     func_800AF2B4((BattleRange*)*selected, 0x60);
     if (Battle_IsInRange((BattleRange*)*selected, 0x20000)) {
-        SELF(PartyMember)->arg.vars        = func_800AFF98();
+        SELF(PartyMember)->arg.vars        = Battle_SelectStepRule();
         g_BattleEffectBattler->param.timer = 0xFF;
         SELF(PartyMember)->header.step++;
     }

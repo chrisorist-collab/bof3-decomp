@@ -6,7 +6,7 @@
 /* 4096 is 1.0 and one turn; angles use the same unit. PsyQ <libgte.h> also
  * defines ONE with the same value. */
 #ifndef ONE
-#define ONE 4096
+#  define ONE 4096
 #endif
 
 /* Fixed-point multiply by 1.0 (ONE): two ONE-scaled values, result ONE-scaled. */

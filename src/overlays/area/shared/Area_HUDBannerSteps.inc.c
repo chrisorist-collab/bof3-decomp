@@ -20,9 +20,9 @@
     if (GAME_SCRIPT_ACTIVE() == 0) {                        \
         goto done;                                          \
     }                                                       \
-    force:                                                  \
+force:                                                      \
     SELF(Actor)->vars[0] = 3;                               \
-    done:                                                   \
+done:                                                       \
     draw_banner(0x5C, SELF(Actor)->screen_y)
 
 #define AREA_COUNT_HUD_BANNER_HOLD_BODY(draw_banner)        \
@@ -44,9 +44,9 @@
     if (GAME_SCRIPT_ACTIVE() == 0) {                        \
         goto done;                                          \
     }                                                       \
-    bump:                                                   \
+bump:                                                       \
     SELF(Actor)->vars[0]++;                                 \
-    done:                                                   \
+done:                                                       \
     draw_banner(0x5C, SELF(Actor)->screen_y)
 
 #define AREA_STEP_HUD_BANNER_DOWN_BODY(draw_banner)                                              \

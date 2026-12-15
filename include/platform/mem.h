@@ -32,25 +32,25 @@
 #define PSX_ARENA_SND_HEAP       0x8011A000u                       /* sound VAB header & sequence buffer heap */
 
 #if TARGET_PSX
-#include "platform/psx/mem.h"
+#  include "platform/psx/mem.h"
 #else
-#include "platform/native/mem.h"
+#  include "platform/native/mem.h"
 #endif
 
 /* Records whose only addresses are PsxAddress cells keep their PS1 layout
  * in the port. Standalone native builds store pointers in those cells. */
 #ifdef BOF3_PORT
 typedef u32 PsxAddress;
-#define ASSERT_GUEST_OFFSET          ASSERT_OFFSET
-#define ASSERT_GUEST_SIZE            ASSERT_SIZE
-#define PSX_PACK_ADDR(host)          PSX_GUEST_ADDR(host)
-#define PSX_UNPACK_ADDR(type, guest) MEM_PTR(type, (guest))
+#  define ASSERT_GUEST_OFFSET          ASSERT_OFFSET
+#  define ASSERT_GUEST_SIZE            ASSERT_SIZE
+#  define PSX_PACK_ADDR(host)          PSX_GUEST_ADDR(host)
+#  define PSX_UNPACK_ADDR(type, guest) MEM_PTR(type, (guest))
 #else
 typedef u8* PsxAddress;
-#define ASSERT_GUEST_OFFSET          ASSERT_PSX_OFFSET
-#define ASSERT_GUEST_SIZE            ASSERT_PSX_SIZE
-#define PSX_PACK_ADDR(host)          ((u8*)(host))
-#define PSX_UNPACK_ADDR(type, guest) ((type*)(guest))
+#  define ASSERT_GUEST_OFFSET          ASSERT_PSX_OFFSET
+#  define ASSERT_GUEST_SIZE            ASSERT_PSX_SIZE
+#  define PSX_PACK_ADDR(host)          ((u8*)(host))
+#  define PSX_UNPACK_ADDR(type, guest) ((type*)(guest))
 #endif
 
 /* Address conversion: no memory access occurs. The address is a PS1 absolute

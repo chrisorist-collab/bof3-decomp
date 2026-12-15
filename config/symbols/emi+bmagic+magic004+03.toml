@@ -4,6 +4,7 @@ Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the sel
 Battle_SelectActiveBattlerScript = { addr = 0x800AEF98, type = "func", alias = true, source = "Selects the active battler's actor script for a step and payload; a party member's facing offsets the step." }
 Battle_FadePoisonedBattler = { addr = 0x800AF814, type = "func", alias = true, source = "Starts the palette fade of the battler at battler_index when it is poisoned: party members 0 to 2 from g_Game.members, enemies from g_BattleEnemies; does nothing for a blocked slot." }
 Battle_PlayActiveBattlerSE = { addr = 0x800AFC98, type = "func", alias = true, source = "Plays the active battler's SEs: a party member's two effect SEs, or the enemy SE and selection voice." }
+Battle_SelectStepRule = { addr = 0x800AFF98, type = "func", alias = true, source = "Defined in battle/battle/15; selects a battle step rule for a player battler." }
 GFX_PaletteAllocFade = { addr = 0x8019651C, type = "func", alias = true }
 GFX_PaletteFreeFadeTarget = { addr = 0x80196718, type = "func", alias = true }
 Battle_SlotIsBlocked = { addr = 0x801DB524, type = "func", alias = true, source = "Tells whether a battler slot can not be selected." }

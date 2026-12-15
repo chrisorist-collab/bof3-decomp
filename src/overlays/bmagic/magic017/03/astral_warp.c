@@ -182,7 +182,7 @@ MATCH static void BMagic_AstralWarpImageReturn(void) {
             if (g_Battle.active_battler >= 3) {
                 Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);
             }
-            SELF(PartyMember)->arg.vars = func_800AFF98();
+            SELF(PartyMember)->arg.vars = Battle_SelectStepRule();
             SELF(PartyMember)->header.step += 1;
             return;
         }

@@ -590,7 +590,7 @@ MATCH void Battle_CenterCamera(void) {
 }
 
 /* func_800AFF98 */
-MATCH static u8 Battle_SelectStepRule(void) {
+MATCH u8 Battle_SelectStepRule(void) {
     BATTLE_BATTLER_STEP_RULE(g_BattleDragonStepRules, g_BattlePlayerStepRules, (&ENCOUNTER_ENEMIES[0].script_args[2]));
 }
 
