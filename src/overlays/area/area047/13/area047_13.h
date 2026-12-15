@@ -37,4 +37,7 @@ ASSERT_SIZE(AreaRingEffect, 0x18);
 
 FAKE_ALIAS_DECL(s16 D_801492DC);
 
+/* func_801F34A0 */
+void Area_BalconyDrawBanner(void);
+
 #endif

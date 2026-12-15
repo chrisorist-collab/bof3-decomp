@@ -1,7 +1,8 @@
 /* area051: one source file; the bytes show no boundary inside this image. */
 #include "area051_13.h"
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_MyrnegCheckFloorDamage(void) {
     u8 code;
 
     code = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->voice_flags.raw);
@@ -10,7 +11,8 @@ MATCH void func_801F2C04(void) {
     }
 }
 
-MATCH void func_801F2C7C(void) {
+/* func_801F2C7C */
+MATCH void Area_MyrnegFollowSourceActor(void) {
     Actor* source;
     s32    y;
 
@@ -27,7 +29,8 @@ MATCH static void UI_MessageAnswerSelect(void) {
     WORLD_SELECT_ANSWER_MESSAGE(1, 0x14);
 }
 
-MATCH static void func_801F2D00(void) {
+/* func_801F2D00 */
+MATCH static void Area_MyrnegPatchMapRecord81(void) {
     u32* p;
 
     if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 19) == 0) {
@@ -184,7 +187,7 @@ u8 g_AreaScript14_6[8] = {13, 0, 0, 0, 0, 235, 255, 0};
 u8* g_AreaScripts14[7] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2, g_AreaScript14_3,
                           g_AreaScript14_4, g_AreaScript14_5, g_AreaScript14_6};
 
-Callback g_AreaSteps[3] = {UI_MessageAnswerSelect, func_801F2C04, func_801F2C7C};
+Callback g_AreaSteps[3] = {UI_MessageAnswerSelect, Area_MyrnegCheckFloorDamage, Area_MyrnegFollowSourceActor};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
@@ -205,4 +208,4 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSteps,
                        NULL,
                        &g_AreaSteps[1],
-                       func_801F2D00};
+                       Area_MyrnegPatchMapRecord81};

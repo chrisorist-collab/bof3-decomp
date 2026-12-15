@@ -2,4 +2,7 @@
 g_AreaCellPacketTailsRow15 = { addr = 0x80142F94, alias = true, field = "g_AreaCellPacketLists[15][0].tail", source = "tail words of row 15 of g_AreaCellPacketLists (offset 4), indexed by the buffer plus 4" }
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunStep = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_BridgeBackdropStart = { addr = 0x801F2C48, type = "func", source = "Sets the Checkpoint Bridge camera pitch and geometry offset and advances step." }
+Area_BridgeDrawBackdrop = { addr = 0x801F2C90, type = "func", source = "Draws the Checkpoint Bridge scrolling sky clouds, horizon glow band, and per-cell shade rows." }
 Area_ReservePrimBytes = { addr = 0x801F3288, type = "func", source = "advances the primitive cursor when the arena has room for the size" }
+Area_BridgeSetWalkFlag = { addr = 0x801F3310, type = "func", source = "Sets g_GameFlags bit 0x2000 for the Checkpoint Bridge area." }

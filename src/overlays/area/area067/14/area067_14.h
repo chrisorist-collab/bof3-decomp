@@ -54,10 +54,17 @@ void Area_ClaimPartySlot2Type3(void);
 void Area_SpawnType2DAtFocus(void);
 void Area_StopSequence(void);
 void UI_MessageAnswerSet(void);
-void func_801F3EC4(void);
-void func_801F400C(void);
-void func_801F4098(void);
-void func_801F451C(void);
-void func_801F45BC(void);
+/* func_801F3EC4 */
+void Area_PinActorDrawLayer(void);
+/* func_801F3F80 */
+void Area_SpawnPartySlot0Actor(void);
+/* func_801F400C */
+void Area_SpawnPartySlot1Actor(void);
+/* func_801F4098 */
+void Area_SpawnPartySlot2Actor(void);
+/* func_801F451C */
+void Area_GorgeInteractPeco(void);
+/* func_801F45BC */
+void Area_GorgeClearCellCode(void);
 
 #endif

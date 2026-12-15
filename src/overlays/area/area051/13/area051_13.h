@@ -6,7 +6,7 @@
 
 #include "overlays/area/worlds/world01.h"
 
-/* Both body words of the map bundle's 0x81 record, written by func_801F2D00. */
+/* Both body words of the map bundle's 0x81 record, written by Area_MyrnegPatchMapRecord81. */
 #define AREA051_RECORD_81_WORD ((0x0421u << 16) | 0x4E73u)
 
 #endif

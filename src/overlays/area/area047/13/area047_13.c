@@ -231,18 +231,20 @@ MATCH static u8 Area_RingEffectStep(void) {
     return alive;
 }
 
-MATCH void func_801F3448(void) {
+/* func_801F3448 */
+MATCH void Area_BalconyBannerUpdate(void) {
     if (SELF(Actor)->header.step == 0) {
         SELF(Actor)->pos.x.fixed = -0x3900;
         SELF(Actor)->pos.y.fixed = -0x3880;
         SELF(Actor)->pos.z.fixed = -0x7F0;
         SELF(Actor)->header.step += 1;
     }
-    func_801F34A0();
+    Area_BalconyDrawBanner();
 }
 
 /* Draws the animated ribbon around the actor. */
-MATCH void func_801F34A0(void) {
+/* func_801F34A0 */
+MATCH void Area_BalconyDrawBanner(void) {
     SVECTOR   position;
     SVECTOR   rotation;
     MATRIX    matrix;
@@ -328,7 +330,8 @@ MATCH static void Area_PlaceAtStart(void) {
     D_801492DC           = 0xF8;
 }
 
-MATCH static void func_801F396C(void) {
+/* func_801F396C */
+MATCH static void Area_BalconySpawnEffect(void) {
     s32           actor_slot;
     SpawnedActor* slot;
 
@@ -430,7 +433,7 @@ u8 g_AreaCameraScript0[24] = {161, 10, 244, 6,   0,   0,   161, 11,  222, 0,   1
 
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
-Callback g_AreaAreaScripts[2] = {Area_PlaceAtStart, func_801F396C};
+Callback g_AreaAreaScripts[2] = {Area_PlaceAtStart, Area_BalconySpawnEffect};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

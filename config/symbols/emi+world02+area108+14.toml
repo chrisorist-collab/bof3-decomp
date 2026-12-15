@@ -16,6 +16,7 @@ Area_ZombieDragonSplitModel = { addr = 0x801F321C, type = "func", source = "Copi
 Area_ZombieDragonStepPieces = { addr = 0x801F34B8, type = "func", source = "Moves and turns each piece of the split model; port routine as evidence" }
 Area_ZombieDragonTurnPiece = { addr = 0x801F3588, type = "func", source = "Turns one piece by random angles; port routine as evidence" }
 Area_ZombieDragonDiscUpdate = { addr = 0x801F36A4, type = "func", source = "Dispatches the disc effect's mode routines; port routine as evidence" }
+Area_ZombieDragonDiscStart = { addr = 0x801F36E8, type = "func", source = "Places the Zombie Dragon disc effect at (36, 65.5), resets radius and tint, and enters mode 1." }
 Area_ZombieDragonDiscGrow = { addr = 0x801F376C, type = "func", source = "Projects the point and grows the disc; port routine as evidence" }
 Area_ZombieDragonDiscHold = { addr = 0x801F384C, type = "func", source = "Holds the disc until its timer ends; port routine as evidence" }
 Area_ZombieDragonDiscShrink = { addr = 0x801F3920, type = "func", source = "Shrinks the disc over a full-screen tint; port routine as evidence" }
@@ -30,6 +31,7 @@ Area_RunStep = { addr = 0x801F3FF8, type = "func", source = "dispatch table inde
 Area_AdvanceActorStepOp = { addr = 0x801F403C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ExpandQuadRun = { addr = 0x801F405C, type = "func", source = "grows the quad for 108 frames while script var is 0xE" }
 Area_AdvanceActorStepOp_801F4108 = { addr = 0x801F4108, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_ExpandQuadEnd = { addr = 0x801F4128, type = "func", source = "Clears g_AreaSceneMode and frees the expand-quad actor once g_ScriptVars[0] reaches 0x1C." }
 Area_DrawExpandQuad = { addr = 0x801F4160, type = "func", source = "draws a screen quad grown by the step" }
 Area_ChoiceSetStoryFlag = { addr = 0x801F4298, type = "func", source = "sets story flag 0x1E or 0x1F by the message answer" }
 UI_MessageClearRequest = { addr = 0x801F4320, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_SELECTION." }
@@ -45,7 +47,10 @@ Area_PickScriptByFlags = { addr = 0x801F4A18, type = "func", source = "picks the
 Area_SetFlagForSlot5Leader = { addr = 0x801F4A98, type = "func", source = "sets flag 48 when the leader is character slot 5" }
 Area_RunSubStep = { addr = 0x801F4B14, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_FadeActorInit = { addr = 0x801F4B58, type = "func", source = "allocates a fade palette and starts a black tint fade" }
+Area_FadeActorStep = { addr = 0x801F4C28, type = "func", source = "Ramps the actor RGB tint deltas toward -0x30 and frees its fade palette once complete." }
 Area_ReserveActorSlot = { addr = 0x801F4D60, type = "func", source = "finds a free actor slot or backs up the script" }
+Area_ZombieDragonSpawnEffect = { addr = 0x801F4DC8, type = "func", source = "Spawns a type 0x51 mode 0xA effect actor at (21.5, 65.5) or rewinds the script cursor if full." }
+Area_PinActorDrawLayer = { addr = 0x801F4E9C, type = "func", source = "Sets active_flags bit 0x10 so the actor stays pinned to draw layer 4." }
 Area_PauseBGM = { addr = 0x801F4EBC, type = "func", source = "pauses the BGM" }
 Area_ResumeBGM = { addr = 0x801F4EE4, type = "func", source = "resumes the BGM" }
 Area_ScriptWaitLowerCells = { addr = 0x801F4F0C, type = "func", source = "lowers the cells once the area change is requested" }

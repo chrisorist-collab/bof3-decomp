@@ -1,3 +1,6 @@
 ["emi/world01/area051/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_MyrnegCheckFloorDamage = { addr = 0x801F2C04, type = "func", source = "Applies floor hazard damage to a party member overlapping the actor when idle." }
+Area_MyrnegFollowSourceActor = { addr = 0x801F2C7C, type = "func", source = "Aligns the actor above the source actor 10 slots earlier at ground height minus 0x40." }
 UI_MessageAnswerSelect = { addr = 0x801F2CD8, type = "func", source = "Sets g_UIMessageRequest to 1 when g_UIMessageChoice is nonzero, otherwise to 0x14." }
+Area_MyrnegPatchMapRecord81 = { addr = 0x801F2D00, type = "func", source = "Patches map bundle record type 0x81 with AREA051_RECORD_81_WORD when Desert of Death flag 19 is set and 20 is clear." }

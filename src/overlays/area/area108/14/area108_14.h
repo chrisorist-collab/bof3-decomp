@@ -98,14 +98,14 @@ extern SceneSampleSet D_801F6298[AREA_ZOMBIE_DRAGON_ROW_COUNT];
 
 extern SceneTrigger D_801F63CC[];
 
-void func_801F36E8(void);
-void Area_FadeActorInit(void);
-void func_801F4C28(void);
+/* func_801F36E8 */
+void Area_ZombieDragonDiscStart(void);
 
 void Area_AdvanceActorStepOp(void);
 void Area_ExpandQuadRun(void);
 void Area_AdvanceActorStepOp_801F4108(void);
-void func_801F4128(void);
+/* func_801F4128 */
+void Area_ExpandQuadEnd(void);
 void Area_ChoiceSetStoryFlag(void);
 void UI_MessageClearRequest(void);
 void UI_MessageClear(void);
@@ -119,9 +119,14 @@ void Area_PlaceActor_801F4998(void);
 void Area_PickScriptByFlags(void);
 void Area_SetFlagForSlot5Leader(void);
 void Area_RunSubStep(void);
+void Area_FadeActorInit(void);
+/* func_801F4C28 */
+void Area_FadeActorStep(void);
 void Area_ReserveActorSlot(void);
-void func_801F4DC8(void);
-void func_801F4E9C(void);
+/* func_801F4DC8 */
+void Area_ZombieDragonSpawnEffect(void);
+/* func_801F4E9C */
+void Area_PinActorDrawLayer(void);
 void Area_PauseBGM(void);
 void Area_ResumeBGM(void);
 void Area_ScriptWaitLowerCells(void);

@@ -21,8 +21,12 @@ Area_DropLaunch = { addr = 0x801F3D54, type = "func", source = "sets a drop movi
 Area_AnswerPickMessageScript = { addr = 0x801F3E04, type = "func", source = "choice selects the message and script variable" }
 UI_MessageAnswerSet = { addr = 0x801F3E50, type = "func", source = "Stores the message id the answer table D_801F5390 holds for the menu choice g_UIMessageChoice in g_UIMessageRequest." }
 Area_AnswerPickMessageScript_801F3E7C = { addr = 0x801F3E7C, type = "func", source = "choice selects the message and script variable" }
+Area_PinActorDrawLayer = { addr = 0x801F3EC4, type = "func", source = "Sets active_flags bit 0x10 so the actor stays pinned to draw layer 4." }
 Area_Actor0StepRight = { addr = 0x801F3EE4, type = "func", source = "actor 0 x + 0x800" }
 Area_SpawnType2DAtFocus = { addr = 0x801F3F00, type = "func", source = "spawns actor type 2D" }
+Area_SpawnPartySlot0Actor = { addr = 0x801F3F80, type = "func", source = "Spawns an effect actor at party slot 0's position using D_801F4644." }
+Area_SpawnPartySlot1Actor = { addr = 0x801F400C, type = "func", source = "Spawns an effect actor at party slot 1's position using D_801F4644." }
+Area_SpawnPartySlot2Actor = { addr = 0x801F4098, type = "func", source = "Spawns an effect actor at party slot 2's position using D_801F4644." }
 Area_ClaimPartySlot0Type3 = { addr = 0x801F4124, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_ClaimPartySlot1Type3 = { addr = 0x801F41A4, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_ClaimPartySlot2Type3 = { addr = 0x801F4224, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
@@ -34,5 +38,7 @@ Area_Actor1StepRight = { addr = 0x801F4440, type = "func", source = "actor 1 x +
 Area_Actor1StepLeft = { addr = 0x801F445C, type = "func", source = "actor 1 x - 0x800" }
 Area_StopSequence = { addr = 0x801F4478, type = "func", source = "stops the sequence" }
 Area_ClaimPartySlot0Type4 = { addr = 0x801F449C, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_GorgeInteractPeco = { addr = 0x801F451C, type = "func", source = "Clears interaction pending and starts scenario step 4 when Peco leads the party." }
+Area_GorgeClearCellCode = { addr = 0x801F45BC, type = "func", source = "Clears the cell code at (37, 11) in Maekyss Gorge." }
 Area_StartGeneFoundEvent = { addr = 0x801F45E4, type = "func", source = "Scene_StartEvent(44) is SCENE_EVENT_GENE_FOUND" }
 g_AreaModeHandlers = { addr = 0x801F4624, type = "Callback", size = 0x20, source = "routine table dispatched by Area_RunMode (Mode byte)" }

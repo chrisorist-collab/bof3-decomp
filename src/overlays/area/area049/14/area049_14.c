@@ -38,7 +38,8 @@ MATCH static s32 Area_TestTriggerBoxes(u8 member) {
     AREA_FIND_TRIGGER_BOX_WHILE(member, D_801F5C08, 7);
 }
 
-MATCH void func_801F2DCC(void) {
+/* func_801F2DCC */
+MATCH void Area_PlantSyncConveyorWalk(void) {
     PartyMember* saved;
     PartyMember* record;
     u32          index;
@@ -129,7 +130,8 @@ MATCH void func_801F2DCC(void) {
     SELF_SET(saved);
 }
 
-MATCH s32 func_801F3194(s32 x, s32 y) {
+/* func_801F3194 */
+MATCH s32 Area_PlantToggleSwitch(s32 x, s32 y) {
     s32 i;
     s32 off;
     u8* mode;
@@ -181,13 +183,15 @@ MATCH static void Area_SetCellCodes(void) {
     Area_CellSetCode(43, 92, 161);
 }
 
-MATCH static void func_801F33A0(void) {
+/* func_801F33A0 */
+MATCH static void Area_PlantCheckSlot1Rei(void) {
     if (g_SaveData.party.order[PARTY_ORDER_FIELD][1] == CHAR_ID_REI) {
         g_ScriptVars[1] = 1;
     }
 }
 
-MATCH static void func_801F33C4(void) {
+/* func_801F33C4 */
+MATCH static void Area_PlantCheckSlot2Rei(void) {
     if (g_SaveData.party.order[PARTY_ORDER_FIELD][2] == CHAR_ID_REI) {
         g_ScriptVars[2] = 1;
     }
@@ -1053,8 +1057,8 @@ Callback g_AreaSteps[23] = {Area_AnswerPickMessageFlag59,
                             Area_SetSceneFlag63,
                             Area_ClearCellCodes,
                             Area_SetCellCodes,
-                            func_801F33A0,
-                            func_801F33C4,
+                            Area_PlantCheckSlot1Rei,
+                            Area_PlantCheckSlot2Rei,
                             Area_AddCameraOffsetY20,
                             Area_SubCameraOffsetY20,
                             Area_ResetCameraOffsetY,

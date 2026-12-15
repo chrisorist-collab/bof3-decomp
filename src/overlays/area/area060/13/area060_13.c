@@ -9,7 +9,8 @@ MATCH static void Area_RunStep(void) {
     SYS_DISPATCH_BYTE(D_801F3330, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_BridgeBackdropStart(void) {
     g_AreaCameraAngle.vx = -0x340;
     SetGeomOffset(0xA0, 0x90);
     SELF(Actor)->header.step += 1;
@@ -21,7 +22,8 @@ MATCH void func_801F2C48(void) {
 #define CELL_SHADES(high, low) (((high) << 24) | ((high) << 16) | ((low) << 8) | (low))
 
 /* The map reveal: the scrolling backdrop, the shade band and the cell rows around the target. */
-MATCH void func_801F2C90(void) {
+/* func_801F2C90 */
+MATCH void Area_BridgeDrawBackdrop(void) {
     POLY_FT4* poly;
     POLY_G4*  quads;
     POLY_G4*  quad;
@@ -132,11 +134,12 @@ MATCH void func_801F2C90(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_ReservePrimBytes.inc.c"
 
-MATCH static void func_801F3310(void) {
+/* func_801F3310 */
+MATCH static void Area_BridgeSetWalkFlag(void) {
     g_GameFlags |= 0x2000;
 }
 
-Callback D_801F3330[2] = {func_801F2C48, func_801F2C90};
+Callback D_801F3330[2] = {Area_BridgeBackdropStart, Area_BridgeDrawBackdrop};
 
 u16 D_801F3338[6] = {0, 60, 160, 260, 320, 0};
 
@@ -188,4 +191,4 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        NULL,
                        NULL,
-                       func_801F3310};
+                       Area_BridgeSetWalkFlag};

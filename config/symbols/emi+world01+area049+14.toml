@@ -5,9 +5,13 @@ UI_MessageAnswerSetFromAnswerMessages = { addr = 0x801F2C54, type = "func", sour
 Area_MoveEventFlag2To3 = { addr = 0x801F2C80, type = "func", source = "clears scene event flag 2, sets 3" }
 Area_TestEntryTrigger = { addr = 0x801F2CC0, type = "func", source = "runs the flag move at cell 77 type 0" }
 Area_TestTriggerBoxes = { addr = 0x801F2D00, type = "func", source = "trigger box test for a party member" }
+Area_PlantSyncConveyorWalk = { addr = 0x801F2DCC, type = "func", source = "Drives party movement along Plant conveyor trigger boxes, reversing direction when switch flags flip." }
+Area_PlantToggleSwitch = { addr = 0x801F3194, type = "func", source = "Matches interacted cell and facing against the 9 Plant switch slots, toggling the switch flag with SE 2." }
 Area_SetSceneFlag63 = { addr = 0x801F3288, type = "func", source = "sets scene flag 63" }
 Area_ClearCellCodes = { addr = 0x801F32B0, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_SetCellCodes = { addr = 0x801F3328, type = "func", source = "a run of Area_CellSetCode calls" }
+Area_PlantCheckSlot1Rei = { addr = 0x801F33A0, type = "func", source = "Sets g_ScriptVars[1] to 1 when field party slot 1 is Rei." }
+Area_PlantCheckSlot2Rei = { addr = 0x801F33C4, type = "func", source = "Sets g_ScriptVars[2] to 1 when field party slot 2 is Rei." }
 Area_AddCameraOffsetY20 = { addr = 0x801F33E8, type = "func", source = "Adds 0x14 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_SubCameraOffsetY20 = { addr = 0x801F3410, type = "func", source = "Subtracts 0x14 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetY = { addr = 0x801F3438, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }

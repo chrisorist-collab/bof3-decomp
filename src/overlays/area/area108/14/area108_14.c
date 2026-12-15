@@ -239,7 +239,8 @@ MATCH static void Area_ZombieDragonDiscUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaZombieDragonDiscModeHandlers, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F36E8(void) {
+/* func_801F36E8 */
+MATCH void Area_ZombieDragonDiscStart(void) {
     Actor* work;
 
     SELF(Actor)->pos.x.fixed      = TO_COORD(36);
@@ -449,7 +450,8 @@ MATCH void Area_AdvanceActorStepOp_801F4108(void) {
     actor->header.step++;
 }
 
-MATCH void func_801F4128(void) {
+/* func_801F4128 */
+MATCH void Area_ExpandQuadEnd(void) {
     if (g_ScriptVars[0] == 0x1C) {
         g_AreaSceneMode = 0;
         Actor_Clear();
@@ -719,7 +721,8 @@ MATCH void Area_FadeActorInit(void) {
     g_CurrentActor->script_cursor = (g_CurrentActor->script_cursor - 2);
 }
 
-MATCH void func_801F4C28(void) {
+/* func_801F4C28 */
+MATCH void Area_FadeActorStep(void) {
     s8     tune_a;
     s8     tune_b;
     s8     tune_c;
@@ -766,7 +769,8 @@ MATCH void Area_ReserveActorSlot(void) {
     }
 }
 
-MATCH void func_801F4DC8(void) {
+/* func_801F4DC8 */
+MATCH void Area_ZombieDragonSpawnEffect(void) {
     SpawnedActor* slot;
     u8            index;
 
@@ -785,7 +789,8 @@ MATCH void func_801F4DC8(void) {
     g_ScriptState->cursor -= 2;
 }
 
-MATCH void func_801F4E9C(void) {
+/* func_801F4E9C */
+MATCH void Area_PinActorDrawLayer(void) {
     Actor* actor;
 
     actor = SELF(Actor);
@@ -984,10 +989,6 @@ Callback g_AreaZombieDragonShardsModeHandlers[3] = {Area_ZombieDragonShardsStart
                                                     Area_ZombieDragonShardsEnd};
 Callback D_801F56F4[2]                           = {Area_ZombieDragonShardFly, Area_ZombieDragonShardDrift};
 /* D_801F56FC */
-Callback g_AreaZombieDragonDiscModeHandlers[7]   = {func_801F36E8,
-                                                    Area_ZombieDragonDiscGrow,
-                                                    Area_ZombieDragonDiscHold,
-                                                    Area_ZombieDragonDiscShrink,
-                                                    Area_ZombieDragonDiscWaitCue,
-                                                    Area_ZombieDragonDiscFade,
-                                                    Area_ZombieDragonDiscEnd};
+Callback g_AreaZombieDragonDiscModeHandlers[7]   = {
+    Area_ZombieDragonDiscStart,   Area_ZombieDragonDiscGrow, Area_ZombieDragonDiscHold, Area_ZombieDragonDiscShrink,
+    Area_ZombieDragonDiscWaitCue, Area_ZombieDragonDiscFade, Area_ZombieDragonDiscEnd};

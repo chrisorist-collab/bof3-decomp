@@ -480,7 +480,8 @@ MATCH void Area_AnswerPickMessageScript_801F3E7C(void) {
     }
 }
 
-MATCH void func_801F3EC4(void) {
+/* func_801F3EC4 */
+MATCH void Area_PinActorDrawLayer(void) {
     Actor* actor;
 
     actor               = SELF(Actor);
@@ -507,7 +508,8 @@ MATCH void Area_SpawnType2DAtFocus(void) {
     }
 }
 
-MATCH void func_801F3F80(void) {
+/* func_801F3F80 */
+MATCH void Area_SpawnPartySlot0Actor(void) {
     u8  index;
     s32 y;
     s32 x;
@@ -525,7 +527,8 @@ MATCH void func_801F3F80(void) {
     }
 }
 
-MATCH void func_801F400C(void) {
+/* func_801F400C */
+MATCH void Area_SpawnPartySlot1Actor(void) {
     u8  index;
     s16 y;
     s16 x;
@@ -543,7 +546,8 @@ MATCH void func_801F400C(void) {
     }
 }
 
-MATCH void func_801F4098(void) {
+/* func_801F4098 */
+MATCH void Area_SpawnPartySlot2Actor(void) {
     u8  index;
     s16 y;
     s16 x;
@@ -636,7 +640,8 @@ MATCH void Area_ClaimPartySlot0Type4(void) {
     Area_ClaimPartyActor(0, D_801F4654, 4);
 }
 
-MATCH void func_801F451C(void) {
+/* func_801F451C */
+MATCH void Area_GorgeInteractPeco(void) {
     if (g_Game.members[0].chr.character_id == CHAR_ID_PECO) {
         g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
         Game_SetScriptActive();
@@ -651,7 +656,8 @@ MATCH void func_801F451C(void) {
     }
 }
 
-MATCH void func_801F45BC(void) {
+/* func_801F45BC */
+MATCH void Area_GorgeClearCellCode(void) {
     Area_CellSetCode(37, 11, 0);
 }
 

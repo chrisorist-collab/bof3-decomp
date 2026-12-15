@@ -11,5 +11,8 @@ Area_RingEffectDrawGlow = { addr = 0x801F31F4, type = "func", source = "draws th
 Area_ClearEffectRows = { addr = 0x801F3298, type = "func", source = "clears the in-use byte of each of the 16 work rows" }
 Area_AllocRing = { addr = 0x801F32C4, type = "func", source = "first ring whose flag byte is zero is marked used" }
 Area_RingEffectStep = { addr = 0x801F330C, type = "func", source = "steps the ring table" }
+Area_BalconyBannerUpdate = { addr = 0x801F3448, type = "func", source = "Places the Wyndia balcony banner actor on step 0 and draws the animated ribbon." }
+Area_BalconyDrawBanner = { addr = 0x801F34A0, type = "func", source = "Draws the 16-segment wavy textured POLY_GT4 banner around the actor." }
 Area_PlaceAtStart = { addr = 0x801F38F4, type = "func", source = "puts the actor and the scroll at the start cell" }
+Area_BalconySpawnEffect = { addr = 0x801F396C, type = "func", source = "Spawns a type 0x3D effect actor in Wyndia balcony." }
 g_AreaModeHandlers = { addr = 0x801F39C8, type = "Callback", size = 0x10, source = "routine table dispatched by Area_RunMode (Mode byte)" }
