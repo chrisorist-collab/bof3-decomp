@@ -256,7 +256,7 @@ MATCH static u32 Battle_FindLevelThreshold(u8 compare_value, u32 side) {
         }
         index += 1u;
     }
-    return BATTLE_LEVEL_THRESHOLD_COUNT;
+    return BATTLE_LEVEL_THRESHOLD_COUNT PORT(-1u);
 }
 
 /* clears one local/enemy ranking scratch set across all battlers.

@@ -19,7 +19,7 @@ MATCH void GFX_UpdateTransferQueue(void) {
             index  = i;
             rect.x = table1[index];
             rect.y = table2[index];
-            record = MEM_PTR(u16, D_80145A04[index]);
+            record = PSX_UNPACK_ADDR(u16, D_80145A04[index]);
             setWH(&rect, *record++, *record++);
             type = *(s32*)record;
             if (type == 1) {

@@ -1175,6 +1175,10 @@ MATCH static s32 func_801F5BCC(s16 height) {
     SELF(Actor)->timer = ABS(step) * 0x10;
     SELF(Actor)->vel.y = 0;
     SELF(Actor)->vel.x = 0;
+    PORT(if (SELF(Actor)->timer == 0) {
+        SELF(Actor)->vel.z = 0;
+        return 0;
+    })
     SELF(Actor)->vel.z = dy / SELF(Actor)->timer;
     return SELF(Actor)->vel.z;
 }

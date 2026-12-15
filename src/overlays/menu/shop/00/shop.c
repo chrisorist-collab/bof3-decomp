@@ -926,7 +926,7 @@ MATCH void Shop_SellOnlyOpen(void) {
     g_UIPanelTasks[0].mode  = 0;
     g_UIPanelTasks[0].state = 2;
     *p                      = 1;
-    p += 0x24;
+    p += sizeof(MenuPanelTask);
     D_80148334        = 0x14;
     /* FAKE: retail reads D_80148336 as s16. */
     (LOH(D_80148336)) = -0x14;
@@ -935,7 +935,7 @@ MATCH void Shop_SellOnlyOpen(void) {
     D_80148356        = 1;
     D_80148357        = 2;
     *p                = 1;
-    p += 0x2D0;
+    p += 20 * sizeof(MenuPanelTask);
     D_80148358 = 0x68;
     D_8014835A = -0x14;
     D_80148625 = 7;
@@ -943,7 +943,7 @@ MATCH void Shop_SellOnlyOpen(void) {
     *p         = 0;
     D_80148430 = SCREEN_WIDTH;
     D_80148432 = 0x3E;
-    p -= 0x1F8;
+    p -= 14 * sizeof(MenuPanelTask);
     *p         = 1;
     D_8014842D = 7;
     D_8014842E = 9;

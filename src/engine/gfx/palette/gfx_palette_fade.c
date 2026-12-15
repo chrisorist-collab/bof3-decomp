@@ -80,6 +80,8 @@ MATCH u8 GFX_PaletteMarkCells(u8 mode, u8 value, u8 search) {
         value  = 0xFF;
     }
 
+    PORT(if (result == 0xFFu) { return result; })
+
     row    = g_ScratchPad.cells.bytes[0];
     column = g_ScratchPad.cells.bytes[1];
     switch (mode) {

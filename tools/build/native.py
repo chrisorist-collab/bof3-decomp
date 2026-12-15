@@ -409,6 +409,28 @@ def _unwrap_port_decls(txt: str) -> str:
     return "".join(out)
 
 
+def _split_top_level_commas(s: str) -> list[str]:
+    """Split a declaration statement on top-level commas outside ``(...)`` and ``[...]``."""
+    parts: list[str] = []
+    depth_p = 0
+    depth_b = 0
+    start = 0
+    for i, ch in enumerate(s):
+        if ch == "(":
+            depth_p += 1
+        elif ch == ")":
+            depth_p = max(0, depth_p - 1)
+        elif ch == "[":
+            depth_b += 1
+        elif ch == "]":
+            depth_b = max(0, depth_b - 1)
+        elif ch == "," and depth_p == 0 and depth_b == 0:
+            parts.append(s[start:i].strip())
+            start = i + 1
+    parts.append(s[start:].strip())
+    return parts
+
+
 def parse_mutable_globals(text: str) -> list[MutableVar]:
     """Return deduplicated file-scope non-``const`` variable definitions from C source ``text``."""
     flat_txt = _unwrap_port_decls(_strip_preprocessor(_strip_blocks_at_depth0(text)))
@@ -418,58 +440,83 @@ def parse_mutable_globals(text: str) -> list[MutableVar]:
         s = " ".join(stmt.split()).strip()
         if not s or s.startswith(("extern ", "typedef ", "ASSERT_", "FAKE_ALIAS_DECL")):
             continue
-        eq = s.find("=")
-        has_init = eq >= 0
-        head = s[: eq + 1] if has_init else s + ";"
-        # Ignore function prototypes (parens outside `(*name)` / `PORT(...)` / `ALIGNED(...)` / `[...]`).
-        no_brackets = re.sub(r"\[[^\]]*\]", "", head)
-        if (
-            "(" in no_brackets
-            and "(*" not in no_brackets
-            and "PORT(" not in no_brackets
-            and "ALIGNED(" not in no_brackets
-        ):
-            continue
-        m = _STATE_VAR_DECL.match(head)
-        if not m:
-            continue
-        is_fnptr = m[2] is not None
-        name = m[2] or m[4]
-        dims = m[3] if is_fnptr else m[5]
-        if name in _STATE_SKIP_KW:
-            continue
-        full_prefix = head[: m.start(2) if is_fnptr else m.start(4)]
-        if is_fnptr:
-            is_const = bool(
-                re.search(r"\(\s*\*\s*(?:const|PORT\(\s*const\s*\))\b", head)
-            )
-            ty = "Callback"
-        else:
-            last_star = full_prefix.rfind("*")
-            if last_star >= 0:
-                tail = full_prefix[last_star + 1 :]
-                is_const = bool(re.search(r"\bconst\b|PORT\(\s*const\s*\)", tail))
-            else:
+        parts = _split_top_level_commas(s)
+        base_spec: str | None = None
+        for idx, part in enumerate(parts):
+            if not part:
+                continue
+            cand = part if idx == 0 else (f"{base_spec} {part}" if base_spec else "")
+            if not cand:
+                break
+            eq = cand.find("=")
+            has_init = eq >= 0
+            head = cand[: eq + 1] if has_init else cand + ";"
+            # Ignore function prototypes (parens outside `(*name)` / `PORT(...)` / `ALIGNED(...)` / `[...]`).
+            no_brackets = re.sub(r"\[[^\]]*\]", "", head)
+            if (
+                "(" in no_brackets
+                and "(*" not in no_brackets
+                and "PORT(" not in no_brackets
+                and "ALIGNED(" not in no_brackets
+            ):
+                break
+            m = _STATE_VAR_DECL.match(head)
+            if not m:
+                if idx == 0:
+                    break
+                continue
+            is_fnptr = m[2] is not None
+            name = m[2] or m[4]
+            dims = m[3] if is_fnptr else m[5]
+            if name in _STATE_SKIP_KW:
+                if idx == 0:
+                    break
+                continue
+            full_prefix = head[: m.start(2) if is_fnptr else m.start(4)]
+            if idx == 0:
+                if is_fnptr:
+                    paren = full_prefix.find("(")
+                    base_spec = (
+                        full_prefix[:paren].strip()
+                        if paren >= 0
+                        else full_prefix.strip()
+                    )
+                else:
+                    star = full_prefix.find("*")
+                    base_spec = (
+                        full_prefix[:star].strip() if star >= 0 else full_prefix.strip()
+                    )
+            if is_fnptr:
                 is_const = bool(
-                    re.search(r"\bconst\b|PORT\(\s*const\s*\)", full_prefix)
+                    re.search(r"\(\s*\*\s*(?:const|PORT\(\s*const\s*\))\b", head)
                 )
-            ty = re.sub(
-                r"\b(?:static|const|volatile|struct|union|enum)\b|PORT\(\s*const\s*\)",
-                "",
-                full_prefix,
-            ).strip()
-            ty = " ".join(ty.split())
-        if is_const:
-            const_names.add(name)
-            by_name.pop(name, None)
-            continue
-        if name in const_names:
-            continue
-        prev = by_name.get(name)
-        if prev is None:
-            by_name[name] = MutableVar(name, ty, dims, has_init)
-        elif has_init and not prev.has_init:
-            by_name[name] = prev._replace(has_init=True)
+                ty = "Callback"
+            else:
+                last_star = full_prefix.rfind("*")
+                if last_star >= 0:
+                    tail = full_prefix[last_star + 1 :]
+                    is_const = bool(re.search(r"\bconst\b|PORT\(\s*const\s*\)", tail))
+                else:
+                    is_const = bool(
+                        re.search(r"\bconst\b|PORT\(\s*const\s*\)", full_prefix)
+                    )
+                ty = re.sub(
+                    r"\b(?:static|const|volatile|struct|union|enum)\b|PORT\(\s*const\s*\)",
+                    "",
+                    full_prefix,
+                ).strip()
+                ty = " ".join(ty.split())
+            if is_const:
+                const_names.add(name)
+                by_name.pop(name, None)
+                continue
+            if name in const_names:
+                continue
+            prev = by_name.get(name)
+            if prev is None:
+                by_name[name] = MutableVar(name, ty, dims, has_init)
+            elif has_init and not prev.has_init:
+                by_name[name] = prev._replace(has_init=True)
     return list(by_name.values())
 
 
@@ -3052,6 +3099,18 @@ def slots_text(
         "    native_init_captured = 1;",
         "}",
         "",
+        "/* Capture initial .data bytes automatically at startup so lazy resets never snapshot mutated state. */",
+        "#if defined(__GNUC__) || defined(__clang__)",
+        "__attribute__((constructor))",
+        "static void native_state_auto_capture_init(void) {",
+        "    native_state_capture_init();",
+        "}",
+        "#elif defined(_MSC_VER)",
+        '#pragma section(".CRT$XCU", read)',
+        '__declspec(allocate(".CRT$XCU"))',
+        "static void (*native_state_auto_capture_init_ptr)(void) = native_state_capture_init;",
+        "#endif",
+        "",
         "/* Restore one image's mutable .data to initial bytes and zero its .bss. */",
         "void native_image_reset(int image) {",
         "    const NativeImage* img;",
@@ -3094,9 +3153,12 @@ def slots_text(
         "    native_slot_reset();",
         "}",
         "",
-        "/* The EMI load hook: the image (an index of native_images) now holds its slot. */",
+        "/* The EMI load hook: reset non-resident overlay state and bind the image to its slot. */",
         "void native_slot_load(int image) {",
         "    if (image >= 0 && image < native_image_count) {",
+        "        if (!native_images[image].is_resident) {",
+        "            native_image_reset(image);",
+        "        }",
         "        native_slot_current[native_images[image].slot] = image;",
         "    }",
         "}",

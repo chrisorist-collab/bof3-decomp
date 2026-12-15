@@ -104,9 +104,15 @@ static inline void Battle_RefreshFormPanel(void) {
     g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].u.battle.ap =
         g_Game.members[SELF(PartyMember)->slot].chr.ap;
     g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].v.gauge.hp_bar =
-        g_Game.members[SELF(PartyMember)->slot].chr.hp * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp;
+        PORT(g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp == 0 ? 0 :)
+            g_Game.members[SELF(PartyMember)->slot]
+                .chr.hp *
+        55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_hp;
     g_UIPanelTasks[SELF(PartyMember)->slot + MENU_PANEL_BATTLER_FIRST].v.gauge.ap_bar =
-        g_Game.members[SELF(PartyMember)->slot].chr.ap * 55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap;
+        PORT(g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap == 0 ? 0 :)
+            g_Game.members[SELF(PartyMember)->slot]
+                .chr.ap *
+        55 / g_Game.members[SELF(PartyMember)->slot].chr.stats.max_ap;
     Script_Select(SELF(PartyMember)->facing + 4);
     GFX_PaletteLoad(BATTLE_ACTION_BLOCK_TABLE + (SELF(PartyMember)->slot << 6), 0);
     Battle_StartStatusFade(g_Game.members[SELF(PartyMember)->slot].chr.status);

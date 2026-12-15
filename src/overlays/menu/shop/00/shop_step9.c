@@ -205,8 +205,8 @@ MATCH static void func_801E2650(void) {
     D_80148626              = 3;
     D_80148340              = 0;
     D_80148625              = 7;
-    offset                  = 0x2D0;
-    panel                   = panel + 0x2F4;
+    offset                  = 20 * sizeof(MenuPanelTask);
+    panel                   = panel + 21 * sizeof(MenuPanelTask);
     panel[0]                = 0;
     D_80148356              = 0xF;
     D_80148360              = 0x7F;
@@ -238,7 +238,7 @@ MATCH static void func_801E2724(void) {
     g_UIPanelTasks[3].panel     = 7;
     g_UIPanelTasks[3].state     = 2;
     g_UIPanelTasks[3].pos.vy    = 0xF0;
-    flags += 0x24;
+    flags += sizeof(MenuPanelTask);
     *flags = 1;
 }
 

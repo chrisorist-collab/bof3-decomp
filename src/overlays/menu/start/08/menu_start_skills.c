@@ -128,12 +128,12 @@ MATCH void Menu_SkillOrderPickMember(void) {
     window[0]  = style;
     D_80148624 = 0;
     if (message_state == 0) {
-        window[0x64]              = 1;
-        D_801485E7                = 1;
-        g_UIPanelTasks[19].pos.vx = D_801483C4;
-        g_UIPanelTasks[19].pos.vy = D_801483C6 + D_8014857A * 0x36;
+        window[3 * sizeof(MenuPanelTask) - DECOMP_OFFSETOF(MenuPanelTask, v)] = 1;
+        D_801485E7                                                            = 1;
+        g_UIPanelTasks[19].pos.vx                                             = D_801483C4;
+        g_UIPanelTasks[19].pos.vy                                             = D_801483C6 + D_8014857A * 0x36;
     } else {
-        window[0x64] = 0;
+        window[3 * sizeof(MenuPanelTask) - DECOMP_OFFSETOF(MenuPanelTask, v)] = 0;
     }
     UI_MessageSetVariable(
         0, 5, (u8*)&g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_8014857A]]]);
@@ -336,8 +336,8 @@ MATCH void func_801D7E4C(void) {
     u8* flag;
     Menu_DrawClutStrip(g_SaveData.window_clut);
     state = g_UIPanelTasks[MENU_START_PANEL_ITEMS].state;
-    flag  = &g_StartSkillLatch[0x48];
-    latch = flag - 0x48;
+    flag  = &g_StartSkillLatch[2 * sizeof(MenuPanelTask)];
+    latch = flag - 2 * sizeof(MenuPanelTask);
     *flag = 0;
     if (state == 0) {
         x                                                           = g_UIPanelTasks[MENU_START_PANEL_ITEMS].pos.vx;

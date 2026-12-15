@@ -27,7 +27,6 @@ headers = [
   "include/sys/emi.h",
   "include/sys/lz77.h",
   "include/sys/str.h",
-  "include/audio/bank.h",
   "include/audio/bgm.h",
   "include/audio/se.h",
   "include/audio/sep.h",

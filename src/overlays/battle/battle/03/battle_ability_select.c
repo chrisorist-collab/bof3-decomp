@@ -19,11 +19,13 @@ MATCH void Battle_SelectAbility(void) {
         *battle_half = g_Battle.action->ability_id;
         if (Battle_CanUseAbilityOnTarget() & BYTE_MASK) {
             Battle_CancelTurn(g_Battle.active_battler);
-            BATTLE_ACTIVE_PARTY.header.mode = 2;
-            BATTLE_ACTIVE_PARTY.header.step = 0;
-            g_Battle.phase.mode             = BATTLE_MODE_TURNS;
-            g_Battle.phase.step             = 0;
-            g_Battle.phase.sub_step         = 0;
+            PORT(if (BATTLER_IS_PLAYER(g_Battle.active_battler))) {
+                BATTLE_ACTIVE_PARTY.header.mode = 2;
+                BATTLE_ACTIVE_PARTY.header.step = 0;
+            }
+            g_Battle.phase.mode     = BATTLE_MODE_TURNS;
+            g_Battle.phase.step     = 0;
+            g_Battle.phase.sub_step = 0;
             return;
         }
         if (*battle_half != 0x97) {
@@ -235,11 +237,13 @@ MATCH void Battle_TurnItemName(void) {
     if ((Battle_CanUseItemOnTarget() & BYTE_MASK) != 0) {
         Battle_RestoreQueuedItem(g_Battle.active_battler);
         Battle_CancelTurn(g_Battle.active_battler);
-        BATTLE_ACTIVE_PARTY.header.mode = 2;
-        BATTLE_ACTIVE_PARTY.header.step = 0;
-        g_Battle.phase.mode             = BATTLE_MODE_TURNS;
-        g_Battle.phase.step             = 0;
-        g_Battle.phase.sub_step         = 0;
+        PORT(if (BATTLER_IS_PLAYER(g_Battle.active_battler))) {
+            BATTLE_ACTIVE_PARTY.header.mode = 2;
+            BATTLE_ACTIVE_PARTY.header.step = 0;
+        }
+        g_Battle.phase.mode     = BATTLE_MODE_TURNS;
+        g_Battle.phase.step     = 0;
+        g_Battle.phase.sub_step = 0;
         return;
     }
     packed = g_Battle.action->ability_id;

@@ -138,7 +138,7 @@ g_SceneActorDefs = { addr = 0x801459F4, type = "AreaActorDef*", size = 0x4, sour
 g_SysSectorBuffer = { addr = 0x801459F8, type = "void*", size = 0x4, source = "The CD sector staging pointer: SYS_PrepareFrame resets it to AREA_WORK and SYS_LoadExe reads each executable sector there." }
 g_GfxUploadCursor = { addr = 0x801459FC, type = "u8*", size = 0x4, source = "The VRAM upload cursor: GFX_DecodeLzss and GFX_ExpandRGB555 decode into it, LoadImage uploads the block and the cursor advances past the aligned size." }
 g_GfxTransferCount = { addr = 0x80145A00, type = "u8", size = 0x1, source = "Count of queued VRAM transfers: Actor_SelectSprite appends and GFX_UpdateTransferQueue drains it." }
-D_80145A04 = { addr = 0x80145A04, type = "s32", size = 0x50, source = "Queued GFX transfer source pointers (20 entries, slus.h)." }
+D_80145A04 = { addr = 0x80145A04, type = "PsxAddress", size = 0x50, source = "Queued GFX transfer source pointers (20 entries, slus.h)." }
 D_80145A54 = { addr = 0x80145A54, type = "u16", size = 0x50, source = "Queued GFX transfer destination parameters (40 halfwords, slus.h)." }
 g_PadStates = { addr = 0x80145AA4, type = "PadState", size = 0x10, source = "The two pads' state records that SYS_UpdateKeyState publishes from PadRead(0): held now, held last frame and newly pressed buttons." }
 g_InputPressed = { addr = 0x80145AA8, type = "u16", alias = true, source = "g_PadStates[0].pressed, the buttons newly pressed this frame." }

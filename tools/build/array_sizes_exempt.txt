@@ -933,7 +933,6 @@ src/engine/slus/slus.h:pad_84
 src/engine/slus/slus.h:s_DefaultInputMasks
 src/engine/slus/slus.h:spill
 src/engine/slus/slus.h:steps
-src/engine/slus/slus.h:unk_04
 src/engine/slus/slus.h:unk_10
 src/engine/slus/vab_program_offsets.c:D_801839EC
 src/engine/slus/vab_program_offsets.c:D_80183A1C

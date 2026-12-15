@@ -36,10 +36,12 @@ MATCH static void Battle_TryEscape(void) {
     } else {
         for (slot = 3; slot < COMBATANT_COUNT; slot++) {
             if (Battle_SlotIsBlocked((u8)slot) == 0) {
+                PORT(enemy_sum += g_BattleEnemyBattlers[slot - 3].stats.agility; continue;)
                 enemy_sum += g_BattleEnemyBattlers[slot].stats.agility;
             }
         }
         divisor = g_Battle.living_enemy_count;
+        PORT(if (divisor != 0))
         enemy_sum /= divisor;
 
         for (slot = 0; slot < g_Battle.party_count; slot++) {
@@ -47,6 +49,7 @@ MATCH static void Battle_TryEscape(void) {
                 player_sum += g_Game.members[slot].chr.stats.agility;
             }
         }
+        PORT(if (g_Battle.living_party_count != 0))
         player_sum /= g_Battle.living_party_count;
 
         roll = Battle_CalcEscapeChance(player_sum - enemy_sum) & BYTE_MASK;

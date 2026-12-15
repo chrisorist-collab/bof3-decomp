@@ -444,6 +444,39 @@ def test_port_wrapped_definitions_are_native_state() -> None:
     ]
 
 
+def test_comma_separated_globals_are_native_state() -> None:
+    from build.native import parse_mutable_globals
+
+    vars_ = parse_mutable_globals(
+        "static u8 pad_a = 0, pad_b = 0, pad_c;\n"
+        "const char *p1 = 0, *const p2 = 0, *p3;\n"
+    )
+    assert [(v.name, v.c_type, v.has_init) for v in vars_] == [
+        ("pad_a", "u8", True),
+        ("pad_b", "u8", True),
+        ("pad_c", "u8", False),
+        ("p1", "char *", True),
+        ("p3", "char *", False),
+    ]
+    source = repo_layout().root / "src/overlays/area/area030/05/area030_05.c"
+    names = {v.name for v in parse_mutable_globals(source.read_text(encoding="utf-8"))}
+    for sym in (
+        "pad_800F723D",
+        "pad_800F723E",
+        "pad_800F723F",
+        "pad_800F7241",
+        "pad_800F7242",
+        "pad_800F7243",
+        "pad_800F7245",
+        "pad_800F7246",
+        "pad_800F7247",
+        "pad_800F7249",
+        "pad_800F724A",
+        "pad_800F724B",
+    ):
+        assert sym in names
+
+
 def test_vital_item_counts_are_native_state() -> None:
     from build.native import parse_mutable_globals
 
@@ -533,14 +566,16 @@ def test_state_regions_reset_data_and_bss_and_expose_pointer_spans(tmp_path) -> 
         "    assert(native_images[b15].pointer_chunks[0].spans[2].count == 2ul);\n"
         "    assert(native_images[b15].pointer_chunks[0].spans[2].field_offset ==\n"
         "           native_images[b15].pointer_chunks[0].spans[1].field_offset);\n"
-        "    native_state_capture_init();\n"
         "    assert(check_unit_initial());\n"
         "    mutate_unit();\n"
         "    assert(!check_unit_initial());\n"
         "    native_image_reset(b15);\n"
         "    assert(check_unit_initial());\n"
         "    mutate_unit();\n"
+        "    assert(!check_unit_initial());\n"
         "    native_slot_load(b15);\n"
+        "    assert(check_unit_initial());\n"
+        "    mutate_unit();\n"
         "    native_state_reset_all();\n"
         "    assert(check_unit_initial());\n"
         "    assert(native_slot_current[native_images[b15].slot] == -1);\n"

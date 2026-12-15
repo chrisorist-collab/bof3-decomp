@@ -243,13 +243,13 @@ ASSERT_SIZE(WindowTextRow, 0x06);
 /* The bank records at g_EmiBanks seen from its second symbol, 0x80146780 (EMIBank + 4): EMI_VABLoadHeader and SND_SetBankLayout reach it through this symbol and a typed EMIBank access moves their register allocation. */
 typedef struct EMIAudioLink {
     u32 word;
-    u8  unk_04[8];
+    u8  unk_04[sizeof(PsxAddress) + 4];
     u16 index;
     u16 state;
     u8  unk_10[4];
 } EMIAudioLink;
 
-ASSERT_SIZE(EMIAudioLink, 0x14);
+ASSERT_GUEST_SIZE(EMIAudioLink, 0x14);
 
 /* The selected record byte at 0x80146870/0x80146874: the equality and order tests read it unsigned, the getter returns it sign-extended. */
 typedef union RecordKey {
