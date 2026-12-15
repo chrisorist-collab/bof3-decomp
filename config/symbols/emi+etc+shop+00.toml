@@ -30,6 +30,7 @@ Shop_RunOpen = { addr = 0x801D1120, type = "func", source = "step 0 of g_ShopScr
 Shop_OpenSlideIn = { addr = 0x801D115C, type = "func", source = "Step 0 of g_ShopOpenStepHandlers, referenced nowhere else; its role is the index" }
 Shop_OpenWait = { addr = 0x801D1254, type = "func", source = "Step 1 of g_ShopOpenStepHandlers, referenced nowhere else; its role is the index" }
 Shop_RunCommandChoice = { addr = 0x801D12C0, type = "func", source = "step 1 of g_ShopScreenStepHandlers: runs the g_ShopCommandChoiceStepHandlers step the sub-step byte selects" }
+Shop_SelectBuyOrSell = { addr = 0x801D12FC, type = "func", source = "Handles left/right toggling between Buy and Sell on the main shop command bar and dispatches confirm or cancel." }
 Shop_RunBuy = { addr = 0x801D14B0, type = "func", source = "step 2 of g_ShopScreenStepHandlers: runs the g_ShopBuyStepHandlers step the sub-step byte selects" }
 Shop_BuyOpen = { addr = 0x801D14EC, type = "func", source = "Step 0 of g_ShopBuyStepHandlers, referenced nowhere else; its role is the index" }
 Shop_BuyChooseItem = { addr = 0x801D163C, type = "func", source = "Step 1 of g_ShopBuyStepHandlers, referenced nowhere else; its role is the index" }
@@ -54,6 +55,7 @@ Shop_SellOnlyClose = { addr = 0x801D352C, type = "func", source = "Step 3 of g_S
 Shop_PickPricePercent = { addr = 0x801D3560, type = "func", source = "sets g_ShopPricePercent to 100, or 80 (0x50) when a party member wears the Coupons accessory" }
 Shop_ApplyPercent = { addr = 0x801D3654, type = "func", source = "Returns value * percent / 100, at least 1; the item list prices its rows through it." }
 Shop_GetSellPrice = { addr = 0x801D3688, type = "func", source = "Returns half the item price, or 50 times the price for antique shop items from Clay Vase through Dragon Tear." }
+Shop_InitMainPanels = { addr = 0x801D3710, type = "func", source = "Initializes panels 0 to 2 and clears cursor/help panels 20 and 21 for the main shop screen." }
 Shop_Equip = { addr = 0x801D3828, type = "func", source = "Swaps one equipment slot of a party member for the chosen item; called by the shop equip step func_801D23E4." }
 Menu_UpdateInn = { addr = 0x801D39BC, type = "func", source = "Inn screen: runs the inn state table g_InnSubStepHandlers by sub step (start, menu, rest, save, close)." }
 Menu_InnOpen = { addr = 0x801D39F8, type = "func", source = "Step 0 of g_InnSubStepHandlers, referenced nowhere else; its role is the index" }
@@ -103,12 +105,14 @@ Shop_CampRestWaitJingle = { addr = 0x801D65EC, type = "func", source = "Step 3 o
 Shop_CampRestWaitFade = { addr = 0x801D6668, type = "func", source = "Step 4 of g_ShopCampRestSubStepHandlers, referenced nowhere else; its role is the index" }
 Shop_CampRestDone = { addr = 0x801D66AC, type = "func", source = "Step 5 of g_ShopCampRestSubStepHandlers, referenced nowhere else; its role is the index" }
 Shop_CampRestWaitMessage = { addr = 0x801D66C8, type = "func", source = "Step 6 of g_ShopCampRestSubStepHandlers, referenced nowhere else; its role is the index" }
+SAVE_DrawSlotCursor = { addr = 0x801D66F8, type = "func", source = "Draws the save slot cursor sprite via ETC_DRAW_CURSOR." }
 SAVE_DrawSlots = { addr = 0x801D67B0, type = "func", source = "Draws the visible rows of the shop stock list from g_SaveSlotFirst for g_SaveSlotCount rows, and the panel header." }
 Shop_RestoreParty = { addr = 0x801D68D0, type = "func", source = "restores HP and AP of the party slots, optionally resetting the slots" }
 SAVE_BuildSlotImage = { addr = 0x801D69E0, type = "func", source = "Builds the save image at D_801448D8: copies g_ScenarioState, the party order and the five-byte name, sums the image and stores the sum in the save image's checksum." }
 Menu_SaveCopySlotRow = { addr = 0x801D6CE4, type = "func", source = "copies the save slot row from the source record" }
 Menu_InnDrawChoiceWindow = { addr = 0x801D6D6C, type = "func", source = "draws the window and frame of the inn choice at the strip position" }
 Shop_ClearScreenTile = { addr = 0x801D6E94, type = "func", source = "clears the screen tile after the inn or camp rest" }
+SAVE_ScanCardSlots = { addr = 0x801D6F00, type = "func", source = "Scans the memory card directory, counts free blocks, and filters Breath of Fire III save slot entries." }
 SAVE_FormatSlot = { addr = 0x801D7080, type = "func", source = "Formats the play time and leader level line of a save slot." }
 Menu_ClearSaveSlots = { addr = 0x801D7208, type = "func", source = "byte twin of the start/08 routine" }
 Menu_UpdateInoculation = { addr = 0x801D7344, type = "func", source = "Inoculation screen: runs g_InoculationSubStepHandlers by sub step; the window lists the Character inoculations bits at 10 zenny per level." }
@@ -171,6 +175,7 @@ Menu_PartySwapReplaceWait = { addr = 0x801DE8E8, type = "func", source = "Step 1
 Menu_PartySwapReplaceChoose = { addr = 0x801DE944, type = "func", source = "Step 2 of g_PartySwapReplaceStepHandlers, referenced nowhere else; its role is the index" }
 Menu_PartySwapReplaceEnd = { addr = 0x801DEE20, type = "func", source = "Step 3 of g_PartySwapReplaceStepHandlers, referenced nowhere else; its role is the index" }
 Menu_PartySwapSlideRows = { addr = 0x801DEE64, type = "func", source = "slides the party rows in by their count" }
+Menu_PartySwapDrawReserveList = { addr = 0x801DF00C, type = "func", source = "Draws the reserve party member list window with portraits, names, levels, and status labels." }
 Menu_SwapBytes_801DF464 = { addr = 0x801DF464, type = "func", source = "Swaps the two bytes that two pointers address; same bytes as Menu_SwapBytes at 0x801D7E08." }
 Menu_PartySwapApply = { addr = 0x801DF478, type = "func", source = "swaps the picked members in the field order" }
 Menu_PartySwapDrawRows = { addr = 0x801DF6A8, type = "func", source = "draws the party rows at the slot positions" }
@@ -189,6 +194,7 @@ Menu_SkillInkSub3Step0 = { addr = 0x801E0968, type = "func", source = "Step 0 of
 Menu_SkillInkSub3Step1 = { addr = 0x801E09F4, type = "func", source = "Step 1 of g_SkillInkSub3StepHandlers, referenced nowhere else; its role is the index" }
 Menu_SkillInkSub3Step2 = { addr = 0x801E0BAC, type = "func", source = "Step 2 of g_SkillInkSub3StepHandlers, referenced nowhere else; its role is the index" }
 Menu_SkillInkWaitClose = { addr = 0x801E0F28, type = "func", source = "Step 4 of g_SkillInkSubStepHandlers, referenced nowhere else; its role is the index" }
+Menu_SkillInkInitPanels = { addr = 0x801E0F78, type = "func", source = "Collects joined party members and opens the skill-ink selection panels (plus the ink counter panel when Fountain Pen is not owned)." }
 Shop_DrawAbilityStock = { addr = 0x801E112C, type = "func", source = "panel mode 11 draw; lists the character's ability slots" }
 Shop_DrawSkillList = { addr = 0x801E1710, type = "func", source = "panel mode 12 draw; lists abilities.skill with the cursor rows" }
 Menu_UpdateAbilityStockSort = { addr = 0x801E1B80, type = "func", source = "runs the stock command the cursor row selects through g_AbilityStockCommands" }
@@ -209,6 +215,8 @@ Shop_UpdateStep9Sub2 = { addr = 0x801E2590, type = "func", source = "step 2 of g
 Shop_Step9Sub2Step0 = { addr = 0x801E25CC, type = "func", source = "Step 0 of g_ShopStep9Sub2StepHandlers, referenced nowhere else; its role is the index" }
 Shop_Step9Sub2Step1 = { addr = 0x801E2610, type = "func", source = "Step 1 of g_ShopStep9Sub2StepHandlers, referenced nowhere else; its role is the index" }
 Shop_Step9Sub2Step2 = { addr = 0x801E262C, type = "func", source = "Step 2 of g_ShopStep9Sub2StepHandlers, referenced nowhere else; its role is the index" }
+Shop_InitStep9MainPanels = { addr = 0x801E2650, type = "func", source = "Initializes panels 0 and 1 and clears panel 21 for the shop step 9 sub-screen." }
+Shop_InitStep9DetailPanels = { addr = 0x801E2724, type = "func", source = "Initializes detail panels 2 and 3 for the shop step 9 sub-screen." }
 Shop_UpdatePanelMode = { addr = 0x801E27BC, type = "func", source = "runs the panel mode routine of the current panel" }
 Menu_IdleStep = { addr = 0x801E2800, type = "func", source = "the empty step-0 handler every shop panel state table starts with" }
 Menu_MessagePanel = { addr = 0x801E2808, type = "func", source = "panel mode 0 of the shop: the full-width header bar with a message" }

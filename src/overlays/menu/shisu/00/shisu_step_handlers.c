@@ -10,8 +10,8 @@ Callback g_ShisuStep3SubStepHandlers[2]  = {Shisu_FadeOutStart, Shisu_FadeOutWai
 /* D_801D9700 */
 Callback g_ShisuStep2SubStepHandlers[3]  = {Shisu_RunCommandMenu, Shisu_RunIngredientMenu, Menu_RunShisuStep2Sub2};
 /* D_801D970C */
-Callback g_ShisuStep2Sub2StepHandlers[5] = {Menu_SetState, func_801D1910, Shisu_StartColorFade, func_801D1A20,
-                                            Shisu_StepColorFade};
+Callback g_ShisuStep2Sub2StepHandlers[5] = {Menu_SetState, Shisu_WaitModelsReady, Shisu_StartColorFade,
+                                            Shisu_FadeColorsUp, Shisu_StepColorFade};
 /* D_801D9720 */
 Callback g_ShisuBaseModeHandlers[5]      = {Menu_DoNothing, Shisu_TurnBaseRight, Shisu_TurnBaseStep, Shisu_DropBase,
                                             Shisu_BaseHold};
@@ -27,4 +27,4 @@ Callback g_ShisuTask1StepHandlers[3]     = {Menu_DoNothing_801D2FE0, Shisu_Task1
 Callback g_ShisuTask2StepHandlers[3]     = {Menu_DoNothing_801D2FE0, Shisu_Task2PanelSlideOut, Menu_AdvancePanelY};
 
 /* D_801D9774 */
-Callback g_ShisuTask3StepHandlers[3] = {Menu_DoNothing_801D2FE0, func_801D32A0, Shisu_Task3PanelSetPosX};
+Callback g_ShisuTask3StepHandlers[3] = {Menu_DoNothing_801D2FE0, Shisu_Task3PanelSlideOut, Shisu_Task3PanelSetPosX};

@@ -41,20 +41,22 @@ MATCH void Menu_StartFadeIn(void) {
     *count += 1;
 }
 
-MATCH void func_801D0EE4(void) {
+/* func_801D0EE4 */
+MATCH void Menu_BateOpenEquipPanels(void) {
     u8* base = &g_SaveData.window_clut;
     Menu_DrawClutStrip(*base);
     if (WINDOW_EFFECT_BUSY()) {
         return;
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-    func_801D1C90();
+    Menu_BateInitEquipPanels();
     g_MenuSelectValue = 4;
     g_MenuPhaseState++;
     strncpy((char*)g_SaveData.characters[CHAR_INDEX_WHELP].name, (char*)D_801D86F8, 5);
 }
 
-MATCH void func_801D0F70(void) {
+/* func_801D0F70 */
+MATCH void Menu_BateWaitPanelsOpen(void) {
     u8* timer;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
@@ -75,7 +77,8 @@ MATCH void Menu_UpdateBateStep2Sub1(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
 }
 
-MATCH void func_801D1044(void) {
+/* func_801D1044 */
+MATCH void Menu_BateSelectEquipSlot(void) {
     s32 pressed;
     u8* item;
     u8* step;

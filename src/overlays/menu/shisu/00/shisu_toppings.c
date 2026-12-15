@@ -1,7 +1,7 @@
 /* The shisu base and topping steps and the panel tasks of the shisu menu. */
 #include "shisu_00.h"
 
-static void func_801D3320(MenuPanelTask* task);
+static void Shisu_Task3PanelDraw(MenuPanelTask* task);
 
 /* Slide the master panel up to y -20 and stop it there. */
 static inline void Menu_SlidePanelUp(void) {
@@ -47,7 +47,7 @@ MATCH static void Shisu_UpdateToppingScale(void) {
     } else {
         *blue = 0;
     }
-    func_801D2308(&D_801DA0C0);
+    Shisu_DrawDishModel(&D_801DA0C0);
     g_ShisuToppingR = saved[0];
     g_ShisuToppingG = saved[1];
     g_ShisuToppingB = saved[2];
@@ -242,10 +242,11 @@ MATCH void Menu_AdvancePanelY(void) {
 /* func_801D324C */
 MATCH void Menu_UpdateShisuTask3(void) {
     g_ShisuTask3StepHandlers[g_UIPanelCurrent->state]();
-    func_801D3320(g_UIPanelCurrent);
+    Shisu_Task3PanelDraw(g_UIPanelCurrent);
 }
 
-MATCH void func_801D32A0(void) {
+/* func_801D32A0 */
+MATCH void Shisu_Task3PanelSlideOut(void) {
     u16 x;
 
     x                        = g_UIPanelCurrent->pos.vx - 0x20;
@@ -268,7 +269,8 @@ MATCH void Shisu_Task3PanelSetPosX(void) {
     }
 }
 
-MATCH static void func_801D3320(MenuPanelTask* task) {
+/* func_801D3320 */
+MATCH static void Shisu_Task3PanelDraw(MenuPanelTask* task) {
     u8 i;
 
     UI_WindowDraw((u16)(task->pos.vx + 3), (u16)(task->pos.vy + 3), 149, 160, UI_WINDOW_STYLE_PLAIN,

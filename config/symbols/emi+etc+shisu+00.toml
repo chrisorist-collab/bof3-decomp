@@ -30,13 +30,16 @@ Shisu_RunCommandMenu = { addr = 0x801D11F4, type = "func", source = "toggles the
 Shisu_RunIngredientMenu = { addr = 0x801D14C0, type = "func", source = "moves the ingredient cursor with up and down" }
 Menu_RunShisuStep2Sub2 = { addr = 0x801D1898, type = "func", source = "dispatches g_ShisuStep2Sub2StepHandlers" }
 Menu_SetState = { addr = 0x801D18E4, type = "func", source = "the body stores into g_MenuStep.state" }
+Shisu_WaitModelsReady = { addr = 0x801D1910, type = "func", source = "Waits until both shisu dish model actors are ready, then advances both actors to mode 3 and increments the menu state." }
 Shisu_StartColorFade = { addr = 0x801D1964, type = "func", source = "copies topping and base colors for the fade" }
+Shisu_FadeColorsUp = { addr = 0x801D1A20, type = "func", source = "Fades the six topping and base tint channels upward toward white by 8 per frame before Shisu_StepColorFade fades them back." }
 Shisu_StepColorFade = { addr = 0x801D1B58, type = "func", source = "raises the colors to the fade level, level minus 8 per frame" }
 Shisu_CountIngredients = { addr = 0x801D1CA4, type = "func", source = "fills g_ShisuIngredients.held with Item_Count of each ingredient" }
 Shisu_OpenPanels = { addr = 0x801D1D1C, type = "func", source = "sets the four panel tasks of the screen" }
 Shisu_ClosePanels = { addr = 0x801D1E34, type = "func", source = "sets panel states to 1 and clears the first" }
 Shisu_GetToppingSize = { addr = 0x801D1E60, type = "func", source = "maps the flag value to the topping size" }
 Shisu_ScoreDish = { addr = 0x801D1EE8, type = "func", source = "computes the score percent from the topping size and rounds" }
+Shisu_DrawDishModel = { addr = 0x801D2308, type = "func", source = "Transforms and renders a 3D shisu dish model record from its PanelPiece quad list." }
 Shisu_InitModels = { addr = 0x801D27BC, type = "func", source = "seeds the dish model records" }
 Shisu_UpdateBaseScale = { addr = 0x801D2978, type = "func", source = "picks the base scale from the shaly seed count" }
 Shisu_UpdateToppingScale = { addr = 0x801D2ADC, type = "func", source = "picks the topping scale and darkens the color by horseradish" }
@@ -63,7 +66,9 @@ Shisu_UpdateCommandPanel = { addr = 0x801D3164, type = "func", source = "Entry a
 Shisu_Task2PanelSlideOut = { addr = 0x801D31CC, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
 Menu_AdvancePanelY = { addr = 0x801D320C, type = "func", source = "the body stores into g_UIPanelCurrent->pos.y" }
 Menu_UpdateShisuTask3 = { addr = 0x801D324C, type = "func", source = "dispatches g_ShisuTask3StepHandlers by the panel state" }
+Shisu_Task3PanelSlideOut = { addr = 0x801D32A0, type = "func", source = "Slides the shisu ingredient list panel left off-screen until x < -200." }
 Shisu_Task3PanelSetPosX = { addr = 0x801D32E0, type = "func", source = "the body stores into g_UIPanelCurrent->pos.x. Same body as emi/etc/game/00@0x8019982C UI_PanelSetPosX." }
+Shisu_Task3PanelDraw = { addr = 0x801D3320, type = "func", source = "Draws the four-row shisu ingredient list panel and its border sprites." }
 Menu_DrawCharacterWindow = { addr = 0x801D376C, type = "func", source = "Draws the window of one party member of the Bate menu from g_Characters: portrait, name, level, poison and confusion labels, HP and AP values and the experience bar." }
 Menu_DrawStatPanel = { addr = 0x801D3BD4, type = "func", source = "Draws the stat panel of party member palette_index at panel_x, panel_y: the power, defense, intelligence and agility labels with their u16 values from the character record, the status text when the status byte is not GAME_NONE, and the panel border sprite runs." }
 Menu_DrawEquipmentPanel = { addr = 0x801D3F0C, type = "func", source = "Draws the equipment panel of character record_index: the filled panel, the EQUIP caption, the emblem and six rows with the weapon, shield, helmet, armor and two accessories, each with its row icon." }
@@ -93,6 +98,7 @@ Menu_DrawClutStrip = { addr = 0x801D7224, type = "func", source = "Draws the fiv
 Menu_DrawFilledPanel = { addr = 0x801D7418, type = "func", source = "Draws a filled menu panel at x, y of width and height cells: the window body and its tiled 8-pixel border sprites." }
 Menu_DrawWindowFrame = { addr = 0x801D76F4, type = "func", source = "Draws a window frame of width x height 8-pixel cells from stretched border sprites and four corner sprites." }
 Menu_DrawInventoryWindow = { addr = 0x801D7BFC, type = "func", source = "Draws the inventory panel of one item category: the item rows with their counts, dimmed when the party member cannot use them and raised on the cursor rows, the category title, the held count against the capacity, the two tab runs and the scroll bar." }
+Menu_ShisuDrawAbilityWindow = { addr = 0x801D835C, type = "func", source = "Draws the shared ability list window for a party member in the shisu overlay." }
 Menu_DrawPanelFrame = { addr = 0x801D8850, type = "func", source = "Draws the 8-pixel frame of a menu panel of width x height cells at x, y: border sprites 0x29 to 0x2E along the edges and corner sprites 0x28, 0x2A, 0x2D and 0x2F." }
 Menu_DrawEquipChoiceWindow = { addr = 0x801D8A78, type = "func", source = "Draws the equip list: gathers the inventory rows of the equipment slot's category (unk_09) that the party member can equip, armor only of the slot's type, into g_MenuEquipChoiceIds and g_MenuEquipChoiceCounts, then draws them with the category title, the choice count and the scroll bar." }
 SAVE_DrawSlot = { addr = 0x801D91B0, type = "func", source = "Draws the save slot window, party icons, name, level, time and experience." }

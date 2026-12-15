@@ -171,12 +171,16 @@ void Menu_UpdateBateStep2Sub0(void);
 void Menu_UpdateBateStep2Sub1(void);
 void Menu_RunBateStep2Sub2(void);
 void Menu_StartFadeIn(void);
-void func_801D0EE4(void);
-void func_801D0F70(void);
-void func_801D1044(void);
+/* func_801D0EE4 */
+void Menu_BateOpenEquipPanels(void);
+/* func_801D0F70 */
+void Menu_BateWaitPanelsOpen(void);
+/* func_801D1044 */
+void Menu_BateSelectEquipSlot(void);
 /* func_80164EF8 */
 void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
-void func_801D1C90(void);
+/* func_801D1C90 */
+void Menu_BateInitEquipPanels(void);
 void Menu_BateStatsCount(void);
 void Menu_BateStatsEnd(void);
 void Menu_RunBateStep3Sub0(void);

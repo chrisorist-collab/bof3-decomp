@@ -155,8 +155,8 @@ FAKE_ALIAS_DECL(s8 D_80144E5E);
 FAKE_ALIAS_DECL(u8 D_80144FF9);
 FAKE_ALIAS_DECL(s16 D_80148364);
 FAKE_ALIAS_DECL(u8 D_8014839C);
-/* Shisu_CountIngredients */
-extern void             func_801D2308(void* record);
+/* func_801D2308 */
+extern void             Shisu_DrawDishModel(void* record);
 /* D_801DA028 */
 extern ShisuIngredients g_ShisuIngredients;
 extern s32              D_801DA034;
@@ -220,11 +220,14 @@ void UI_CursorDrawPanel(void);
 void Shisu_Task1PanelSlideIn(void);
 void Shisu_Task1PanelSlideOut(void);
 void Shisu_Task2PanelSlideOut(void);
-void func_801D1910(void);
-void func_801D1A20(void);
+/* func_801D1910 */
+void Shisu_WaitModelsReady(void);
+/* func_801D1A20 */
+void Shisu_FadeColorsUp(void);
 
 void Shisu_Task3PanelSetPosX(void);
-void func_801D32A0(void);
+/* func_801D32A0 */
+void Shisu_Task3PanelSlideOut(void);
 
 /* func_8015B2AC */
 void SYS_TransformLightVector(s16* out, s32* in);

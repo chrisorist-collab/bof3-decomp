@@ -187,12 +187,13 @@ MATCH static void Master_UpdateEnroll(void) {
 
 /* func_801D2C24 */
 MATCH static void Master_PickApprentice(void) {
-    func_801D0DD4((u16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_PICK_APPRENTICE), 0);
+    Menu_MasterSelectMember((u16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_PICK_APPRENTICE),
+                            0);
 }
 
 /* func_801D2C64 */
 MATCH static void Master_ConfirmEnroll(void) {
-    func_801D10AC((u16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_CONFIRM));
+    Menu_MasterConfirmChoice((u16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_CONFIRM));
 }
 
 /* Main-RAM shop state, lookup tables, and working buffers. */
@@ -284,12 +285,13 @@ MATCH static void Master_UpdateQuit(void) {
 
 /* func_801D3310 */
 MATCH void Master_PickQuitter(void) {
-    func_801D0DD4((u16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_PICK_QUITTER), 1);
+    Menu_MasterSelectMember((u16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_PICK_QUITTER),
+                            1);
 }
 
 /* func_801D3350 */
 MATCH static void Master_ConfirmQuit(void) {
-    func_801D10AC((u16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_CONFIRM));
+    Menu_MasterConfirmChoice((u16)(s_MenuMasterMessageIds[g_SceneEventState.selection] + MASTER_MESSAGE_CONFIRM));
 }
 
 /* Stock list (stride 0x140 per entry) and the character records' master id byte at +0x1B (stride 0xA4). */
@@ -810,13 +812,13 @@ static Callback s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT] = {
 
 /* D_801D421C */
 static Callback s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT] = {
-    Master_PartyListOpen, Master_PartyListSlideIn, Master_PickApprentice, Master_ConfirmEnroll,     func_801D12FC,
+    Master_PartyListOpen, Master_PartyListSlideIn, Master_PickApprentice, Master_ConfirmEnroll,     Menu_MasterSlideOut,
     Master_Enroll,        Master_WaitEnrollReply,  Master_NextEnroll,     Master_WaitEnrollMessage,
 };
 
 /* D_801D4240 */
 static Callback s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT] = {
-    Master_PartyListOpen, Master_PartyListSlideIn, Master_PickQuitter, Master_ConfirmQuit,     func_801D12FC,
+    Master_PartyListOpen, Master_PartyListSlideIn, Master_PickQuitter, Master_ConfirmQuit,     Menu_MasterSlideOut,
     Master_Quit,          Master_WaitQuitReply,    Master_NextQuit,    Master_WaitQuitMessage,
 };
 

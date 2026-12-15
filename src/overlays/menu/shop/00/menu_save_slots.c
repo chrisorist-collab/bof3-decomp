@@ -1,7 +1,8 @@
 /* The save slots: the slot list, the slot image and the slot format. */
 #include "shop_00.h"
 
-MATCH static s32 func_801D66F8(u8* cursor_byte, s32 palette_index) {
+/* func_801D66F8 */
+MATCH static s32 SAVE_DrawSlotCursor(u8* cursor_byte, s32 palette_index) {
     u8* counter;
     u8  count;
 
@@ -148,7 +149,8 @@ typedef struct ShopFilter {
     u32 count;
 } ShopFilter;
 
-MATCH void func_801D6F00(void) {
+/* func_801D6F00 */
+MATCH void SAVE_ScanCardSlots(void) {
     ShopFilter* record;
     s32         count;
     u8          i;

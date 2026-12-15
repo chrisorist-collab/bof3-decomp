@@ -79,7 +79,8 @@ const u8   D_801D0D48[4]                = {0, 0, 0, 0};
 
 #include "overlays/menu/shared/Menu_DrawInventoryWindow.inc.c"
 
-MATCH static void func_801D835C(MenuChoicePanel* panel) {
+/* func_801D835C */
+MATCH static void Menu_ShisuDrawAbilityWindow(MenuChoicePanel* panel) {
     Ability* ability;
     u8*      list;
     s32      level;

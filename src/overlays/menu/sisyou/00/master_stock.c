@@ -52,7 +52,8 @@ MATCH void Master_PartyListSlideIn(void) {
 
 /* Stock list (stride 0x140 per entry) and the character records' master id byte at +0x1B (stride 0xA4). */
 
-MATCH void func_801D0DD4(s32 message_id, s32 confirm) {
+/* func_801D0DD4 */
+MATCH void Menu_MasterSelectMember(s32 message_id, s32 confirm) {
     u16* padp;
     s32  trig;
     u16  pad;
@@ -135,7 +136,8 @@ after_input:
 
 /* Stock list (stride 0x140 per entry). */
 
-MATCH void func_801D10AC(u32 message_id) {
+/* func_801D10AC */
+MATCH void Menu_MasterConfirmChoice(u32 message_id) {
     u16* padp;
     s32  trig;
     u16  pad;
@@ -196,7 +198,8 @@ MATCH void func_801D10AC(u32 message_id) {
 
 /* Stock list (stride 0x140 per entry) and item count. */
 
-MATCH void func_801D12FC(void) {
+/* func_801D12FC */
+MATCH void Menu_MasterSlideOut(void) {
     s32 count;
     s32 row;
     u8* entryp;

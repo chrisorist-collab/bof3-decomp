@@ -111,8 +111,12 @@ extern Callback           g_MasterMenuStepHandlers[MASTER_MENU_STEP_COUNT];
 void Master_PartyListOpen(void);
 /* func_801D0C88 */
 void Master_PartyListSlideIn(void);
-void func_801D0DD4(s32 message_id, s32 confirm);
-void func_801D10AC(u32 message_id);
+/* func_801D0DD4 */
+void Menu_MasterSelectMember(s32 message_id, s32 confirm);
+/* func_801D10AC */
+void Menu_MasterConfirmChoice(u32 message_id);
+/* func_801D12FC */
+void Menu_MasterSlideOut(void);
 void Menu_DrawMasterPartyRow(u16 x, u16 y, u8 entry, u8 icon);
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index);

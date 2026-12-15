@@ -423,6 +423,8 @@ void Shop_OpenSlideIn(void);
 void Shop_OpenWait(void);
 /* func_801D12C0 */
 void Shop_RunCommandChoice(void);
+/* func_801D12FC */
+void Shop_SelectBuyOrSell(void);
 /* func_801D14B0 */
 void Shop_RunBuy(void);
 /* func_801D14EC */
@@ -565,7 +567,8 @@ void SAVE_BuildSlotImage(void);
 void Menu_SaveCopySlotRow(u8 slot_index, u8* source_record);
 void Menu_InnDrawChoiceWindow(s32 strip_x, s32 strip_y);
 void Shop_ClearScreenTile(void);
-void func_801D6F00(void);
+/* func_801D6F00 */
+void SAVE_ScanCardSlots(void);
 /* Menu_ClearSaveSlots */
 void Menu_ClearSaveSlots(void);
 /* func_801D7344 */

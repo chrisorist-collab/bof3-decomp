@@ -1,6 +1,6 @@
 #include "bate_00.h"
 
-static void func_801D2304(s32 x, s32 y);
+static void Menu_BateDrawTrainingResults(s32 x, s32 y);
 
 static void Menu_BateSetEquipability(void);
 static void Menu_ApplyEquipment(void);
@@ -240,7 +240,8 @@ MATCH static void Menu_BateCalcPreviewStats(u16* base, u16* current, u16* trial,
 }
 
 /* Opens panels 0 to 3 and closes panel 4; panel 0 selects the first party slot that holds 0 or 7. */
-MATCH void func_801D1C90(void) {
+/* func_801D1C90 */
+MATCH void Menu_BateInitEquipPanels(void) {
     u8  i;
     s32 terminator;
     u8* task;
@@ -375,7 +376,7 @@ MATCH void Menu_StartFadeIn_801D20E8(void) {
 /* func_801D211C */
 MATCH void Menu_BateStatsOpen(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    func_801D2304(0x37, 0x37);
+    Menu_BateDrawTrainingResults(0x37, 0x37);
     if (WINDOW_EFFECT_IDLE()) {
         Menu_BateStatsInit();
         g_MenuStateSlot2 = 0;
@@ -392,7 +393,7 @@ MATCH void Menu_BateStatsCount(void) {
     s32* counter;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    func_801D2304(55, 55);
+    Menu_BateDrawTrainingResults(55, 55);
     stat = &g_MenuStateSlot2;
     if (*stat < 6) {
         counter = &g_BateTrainingShown[*stat];
@@ -419,11 +420,12 @@ MATCH void Menu_BateStatsEnd(void) {
         return;
     }
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    func_801D2304(0x37, 0x37);
+    Menu_BateDrawTrainingResults(0x37, 0x37);
 }
 
 /* Draws the stats panel: three rows of label, counter and record. */
-MATCH static void func_801D2304(s32 x, s32 y) {
+/* func_801D2304 */
+MATCH static void Menu_BateDrawTrainingResults(s32 x, s32 y) {
     u16 left;
     u16 top;
     u8  i;

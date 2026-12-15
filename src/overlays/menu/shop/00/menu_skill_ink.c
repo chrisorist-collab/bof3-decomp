@@ -1,21 +1,21 @@
 /* The skill ink steps and their sub steps. */
 #include "shop_00.h"
 
-static void func_801E0F78(void);
+static void Menu_SkillInkInitPanels(void);
 
 /* func_801DF978 */
 MATCH void Menu_UpdateSkillInk(void) {
     SYS_DISPATCH_BYTE(g_SkillInkSubStepHandlers, g_MenuStep.sub_step);
 }
 
-/* File-local declarations: D_801E6260 and func_801E0F78 are not shared with other targets yet, so they stay owned by this translation unit. */
+/* File-local declarations: D_801E6260 and Menu_SkillInkInitPanels are not shared with other targets yet, so they stay owned by this translation unit. */
 
 /* func_801DF9B4 */
 MATCH void Menu_SkillInkOpen(void) {
     u8* counter;
     u8  count;
 
-    func_801E0F78();
+    Menu_SkillInkInitPanels();
     counter    = &g_MenuStep.sub_step;
     count      = *counter;
     D_801E6260 = 0;
@@ -636,7 +636,8 @@ MATCH void Menu_SkillInkWaitClose(void) {
     Menu_TickCountdown();
 }
 
-MATCH static void func_801E0F78(void) {
+/* func_801E0F78 */
+MATCH static void Menu_SkillInkInitPanels(void) {
     u8 count;
 
     D_801E6258 = 0;

@@ -27,13 +27,17 @@ Menu_ResetPanels = { addr = 0x801D0E04, type = "func", source = "resets menu pan
 Menu_UpdateBateStep2 = { addr = 0x801D0E38, type = "func", source = "step 2 of g_MenuBateStepHandlers: runs the g_MenuBateStep2SubStepHandlers step the sub-step byte selects" }
 Menu_UpdateBateStep2Sub0 = { addr = 0x801D0E74, type = "func", source = "dispatches g_MenuBateStep2Sub0StepHandlers" }
 Menu_StartFadeIn = { addr = 0x801D0EB0, type = "func", source = "sets fast fade-in mode and advances the menu step state" }
+Menu_BateOpenEquipPanels = { addr = 0x801D0EE4, type = "func", source = "Waits for window fade-in, initializes Beyd's equipment panels, and copies Beyd's name into the temporary character slot." }
+Menu_BateWaitPanelsOpen = { addr = 0x801D0F70, type = "func", source = "Waits for the Beyd equipment panel open timer and advances to slot selection." }
 Menu_UpdateBateStep2Sub1 = { addr = 0x801D0FF8, type = "func", source = "dispatches g_MenuBateStep2Sub1StepHandlers" }
+Menu_BateSelectEquipSlot = { addr = 0x801D1044, type = "func", source = "Toggles cursor between Beyd's weapon and armor slots, updates item description, and handles confirm or cancel." }
 Menu_BateEquipChooseItem = { addr = 0x801D1244, type = "func", source = "moves the item cursor and applies the picked equipment" }
 Menu_RunBateStep2Sub2 = { addr = 0x801D153C, type = "func", source = "dispatches g_MenuBateStep2Sub2StepHandlers" }
 Menu_BateFadeOutCountdown = { addr = 0x801D1578, type = "func", source = "counts the timer down then starts the fast fade out" }
 Menu_BateFadeOutEnd = { addr = 0x801D15E4, type = "func", source = "resets the steps when the fade thread ends" }
 Menu_BateDrawEquipPreview = { addr = 0x801D165C, type = "func", source = "draws the stat changes of the item for the member" }
 Menu_BateCalcPreviewStats = { addr = 0x801D1AB8, type = "func", source = "computes current and trial stats from the equipped weapon and armor" }
+Menu_BateInitEquipPanels = { addr = 0x801D1C90, type = "func", source = "Opens menu panels 0 to 3 for Beyd's equipment screen and closes panel 4." }
 Menu_ApplyEquipment = { addr = 0x801D1E8C, type = "func", source = "Applies the equipment menu's trial set to g_Characters[7]: for each slot whose chosen item changed it removes the new item from the inventory, returns the old one and stores the new one, then rebuilds the record's stats." }
 Menu_BateSetEquipability = { addr = 0x801D1FA0, type = "func", source = "sets the can-equip flag and the trial equipment" }
 Menu_RunBateStep3 = { addr = 0x801D2070, type = "func", source = "step 3 of g_MenuBateStepHandlers: runs the g_MenuBateStep3StepHandlers step the sub-step byte selects" }
@@ -42,6 +46,7 @@ Menu_StartFadeIn_801D20E8 = { addr = 0x801D20E8, type = "func", source = "same b
 Menu_BateStatsOpen = { addr = 0x801D211C, type = "func", source = "draws the stat window and resets the gain counters" }
 Menu_BateStatsCount = { addr = 0x801D2190, type = "func", source = "raises the shown stat counters by their rate" }
 Menu_BateStatsEnd = { addr = 0x801D2298, type = "func", source = "resets the steps when the fade thread ends" }
+Menu_BateDrawTrainingResults = { addr = 0x801D2304, type = "func", source = "Draws Beyd's three-row training results window (successful blocks, defense, hits, and stat gains)." }
 Menu_BateStatsInit = { addr = 0x801D259C, type = "func", source = "clears the six stat counters and copies the stat sources" }
 Menu_BateDrawTick = { addr = 0x801D26E0, type = "func", source = "draws a short vertical line at the position" }
 Menu_DrawCharacterWindow = { addr = 0x801D27C4, type = "func", source = "Draws the window of one party member of the Bate menu from g_Characters: portrait, name, level, poison and confusion labels, HP and AP values and the experience bar." }

@@ -20,7 +20,7 @@ Callback g_ShopOpenStepHandlers[SHOP_STEP2_SUB0_COUNT] = {
 
 /* D_801E518C */
 Callback g_ShopCommandChoiceStepHandlers[SHOP_STEP2_SUB1_COUNT] = {
-    func_801D12FC,
+    Shop_SelectBuyOrSell,
 };
 
 /* D_801E5190 */

@@ -338,7 +338,8 @@ MATCH void Menu_SetState(void) {
     *count                 = state + 1;
 }
 
-MATCH void func_801D1910(void) {
+/* func_801D1910 */
+MATCH void Shisu_WaitModelsReady(void) {
     if ((D_801DA0C6 != 0) && (D_801DA04E != 0)) {
         D_801DA0C0.header.mode = 3;
         D_801DA048.header.mode = 3;
@@ -368,7 +369,8 @@ MATCH void Shisu_StartColorFade(void) {
 }
 
 /* Fades the six tint channels up to the fade level. */
-MATCH void func_801D1A20(void) {
+/* func_801D1A20 */
+MATCH void Shisu_FadeColorsUp(void) {
     u8  base2;
     u8  base1;
     u8  base0;
@@ -591,7 +593,8 @@ MATCH static u8 Shisu_ScoreDish(void) {
     return g_ShisuDishScore;
 }
 
-MATCH void func_801D2308(void* record) {
+/* func_801D2308 */
+MATCH void Shisu_DrawDishModel(void* record) {
     CVECTOR        color;
     VECTOR         unused;
     VECTOR         normal;
@@ -780,7 +783,7 @@ MATCH void Shisu_UpdateBaseScale(void) {
             *blue = 0;
         }
     }
-    func_801D2308(&D_801DA048);
+    Shisu_DrawDishModel(&D_801DA048);
     g_ShisuBaseR = saved[0];
     g_ShisuBaseG = saved[1];
     g_ShisuBaseB = saved[2];

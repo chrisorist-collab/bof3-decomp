@@ -479,7 +479,7 @@ MATCH void Menu_SaveScanPort(void) {
     SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
     SAVE_AccessFile(0, 0, 0, 0, 0);
     if (g_SaveCardStatus == CARD_EVENT_OK) {
-        func_801D6F00();
+        SAVE_ScanCardSlots();
         if (g_SaveSlotCount != 0) {
             Menu_ClearSaveSlots();
             mode            = &g_MenuStep.state;

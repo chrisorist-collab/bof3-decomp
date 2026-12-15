@@ -3,7 +3,7 @@
 #include "hooks/mods.h"
 #include "platform/seams.h"
 
-static void func_801D3710(void);
+static void Shop_InitMainPanels(void);
 static void Shop_PickPricePercent(u16* result_code);
 static void Shop_Equip(u8 character_id, u8 slot, u8 item_id);
 
@@ -108,7 +108,7 @@ MATCH void Shop_OpenSlideIn(void) {
     s32 offset;
     s32 result;
 
-    func_801D3710();
+    Shop_InitMainPanels();
     g_MenuSelectValue = 6;
     D_801E6058        = 0;
     g_MenuPhaseState += 1;
@@ -148,7 +148,8 @@ MATCH void Shop_RunCommandChoice(void) {
     SYS_DISPATCH_BYTE(g_ShopCommandChoiceStepHandlers, g_MenuStep.state);
 }
 
-MATCH void func_801D12FC(void) {
+/* func_801D12FC */
+MATCH void Shop_SelectBuyOrSell(void) {
     u16* pad  = &g_PadStates[0].pressed;
     s8*  mode = (s8*)&D_801E6040;
 
@@ -1051,7 +1052,8 @@ MATCH u32 Shop_GetSellPrice(ItemCategory category, s32 item_id, s32 antique_shop
 
 /* File-local declarations: shop panel configuration bytes and halfwords. */
 
-MATCH static void func_801D3710(void) {
+/* func_801D3710 */
+MATCH static void Shop_InitMainPanels(void) {
     u8* panel;
     s32 offset;
 

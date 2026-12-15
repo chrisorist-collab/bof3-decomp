@@ -3,7 +3,7 @@
 
 #include "overlays/menu/shared/SAVE_DrawPortTabs.inc.c"
 
-static void func_801DF00C(s32 x, s32 y);
+static void Menu_PartySwapDrawReserveList(s32 x, s32 y);
 
 static void Menu_PartySwapDrawRows(void);
 static void Menu_PartySwapSlideRows(void);
@@ -421,12 +421,13 @@ MATCH static void Menu_PartySwapSlideRows(void) {
     }
     /* FAKE: second pointer local for the post-loop use, pure-C best 85.85%. */
     counter_end = &g_MenuSelectValue;
-    func_801DF00C(((*counter_end * 45) + 0x96) & HALF_MASK, 0x3B);
+    Menu_PartySwapDrawReserveList(((*counter_end * 45) + 0x96) & HALF_MASK, 0x3B);
     Menu_DrawHeaderBar(MENU_HEADER_X, (0x12 - (*counter_end * 8)) & 0xFFFE, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT,
                        g_SaveData.window_style);
 }
 
-MATCH static void func_801DF00C(s32 x, s32 y) {
+/* func_801DF00C */
+MATCH static void Menu_PartySwapDrawReserveList(s32 x, s32 y) {
     Character* record;
     Character* party;
     s32        base_x;
@@ -596,7 +597,7 @@ MATCH static void Menu_PartySwapDrawRows(void) {
             slot += 1;
         } while (slot < count);
     }
-    func_801DF00C(0x96, 0x3B);
+    Menu_PartySwapDrawReserveList(0x96, 0x3B);
     if (g_MenuStateSlot4 != 0x7F) {
         cell = &D_801E5BC8[(s8)g_MenuStateSlot7][g_MenuStateSlot4];
         if (cell->compact != 0) {
