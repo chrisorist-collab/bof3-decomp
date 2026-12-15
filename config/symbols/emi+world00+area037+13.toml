@@ -2,6 +2,9 @@
 g_MenuMasterStep = { addr = 0x801D4285, type = "u8", size = 0x1, source = "Current step of the master menu (retail text Master), indexing the step handlers." }
 g_MenuMasterSubStep = { addr = 0x801D4286, type = "u8", size = 0x1, source = "Current sub-step of the master menu that the step handlers advance." }
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_WyndiaBannerUpdate = { addr = 0x801F2C04, type = "func", source = "Initializes Wyndia banner actor position from cell tables and draws it while the camera is within ten cells." }
+Area_WyndiaDrawBanner = { addr = 0x801F2D44, type = "func", source = "Draws sixteen animated Gouraud-textured quads forming the waving Wyndia banner." }
+Area_WyndiaFountainDraw = { addr = 0x801F31B0, type = "func", source = "Draws eight glowing fountain water spokes of 32 dots each near cell (45, 35) while within camera range." }
 Area_AnswerFollowMe = { addr = 0x801F3464, type = "func", source = "Answer callback: with the menu selection idle shows MSG_AREA037_FOLLOW_ME, else MSG_AREA037_DECLINED_COME_BACK." }
 Area_AnswerMasterSubStep3 = { addr = 0x801F34A8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F34D8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
@@ -17,6 +20,8 @@ Area_AnswerAcceptedGoodLuck = { addr = 0x801F3728, type = "func", source = "Answ
 Area_AnswerDeclinedSeeAround = { addr = 0x801F376C, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA037_DECLINED_SEE_AROUND and arms the master panel step, else clears the request." }
 Area_AnswerDeclinedSeeAround_801F37B0 = { addr = 0x801F37B0, type = "func", source = "Second copy of the answer callback for MSG_AREA037_DECLINED_SEE_AROUND." }
 Area_AnswerGameInvitation = { addr = 0x801F37F4, type = "func", source = "Answer callback: accepting sets up the party and the script variable, declining shows MSG_AREA037_GAME_DECLINED_COME_BACK." }
+Area_AnswerHideSeekChoice = { addr = 0x801F3854, type = "func", source = "Answer callback for Wyndia hide-and-seek prompt: choice 0 starts event 48, choices 1 and 2 set g_ScriptVars[3]." }
+Area_WyndiaHideSeekEvent = { addr = 0x801F38DC, type = "func", source = "Scene event 48 handler resetting the Wyndia hide-and-seek minigame, reloading the area, and showing MSG_AREA037_GAME_READY." }
 Area_StartMasterEvent = { addr = 0x801F3A34, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
 Area_StartMasterEvent_801F3A6C = { addr = 0x801F3A6C, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
 Area_StartMasterEvent_801F3AA4 = { addr = 0x801F3AA4, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }

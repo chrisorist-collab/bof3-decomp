@@ -36,9 +36,11 @@ extern u8       D_801F59E8;
 extern u8       D_801F59EC;
 
 /* The work bound lookup of the party row's trigger box. */
-void func_801F4CD0(void);
+/* func_801F4CD0 */
+void Area_FactoryTriggerWalkSync(void);
 /* The resident field-step helpers the party sync calls. */
 
-s32 func_801F502C(s32 x, s32 y);
+/* func_801F502C */
+s32 Area_FactorySwitchHook(s32 x, s32 y);
 
 #endif

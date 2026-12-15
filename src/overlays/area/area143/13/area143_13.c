@@ -149,7 +149,8 @@ MATCH static void Area_SparkEmittersSeed(void){AREA_SEED_SPARK_EMITTERS(D_801F42
 /* func_801F31EC */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
-MATCH void func_801F3230(void) {
+/* func_801F3230 */
+MATCH void Area_DragnierRingWait(void) {
     if (g_AreaSceneMode != 1) {
         return;
     }
@@ -158,7 +159,8 @@ MATCH void func_801F3230(void) {
     SELF(Actor)->header.step += 1;
 }
 
-MATCH void func_801F3278(void) {
+/* func_801F3278 */
+MATCH void Area_DragnierRingSweep(void) {
     s32 z;
     s32 height;
     s32 top;
@@ -184,7 +186,8 @@ MATCH void func_801F3278(void) {
     }
 }
 
-MATCH void func_801F3304(void) {
+/* func_801F3304 */
+MATCH void Area_DragnierRingExpand(void) {
     s32 current;
     s32 height;
     s32 top;
@@ -393,7 +396,8 @@ MATCH void UI_MessageAnswerSelect(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0x4A, 0x49);
 }
 
-MATCH void func_801F3AF4(void) {
+/* func_801F3AF4 */
+MATCH void Area_AnswerDragnierPortal(void) {
     Actor* work;
 
     if (g_UIMessageChoice == 0) {
@@ -433,7 +437,8 @@ MATCH void func_801F3AF4(void) {
 /* Script condition: g_GameCellType is 1, the high halves of x and y fall in
  * 0x37..0x39 and 0x64..0x66, and g_Game.members[0].facing is 0, 6 or 7; the match clears the
  * first script variable and calls Scene_SetupParty(0). */
-MATCH s32 func_801F3D78(s32 x, s32 y) {
+/* func_801F3D78 */
+MATCH s32 Area_DragnierStepHook(s32 x, s32 y) {
     if (g_GameArea.cell_type == 1 && (FIX_INT(x) - 55) < 3U) {
         if ((FIX_INT(y) - 100) < 3U &&
             (g_Game.members[0].facing == FACING_UP_LEFT || (g_Game.members[0].facing - 6) < 2U)) {
@@ -445,7 +450,8 @@ MATCH s32 func_801F3D78(s32 x, s32 y) {
     return 0;
 }
 
-MATCH s32 func_801F3E00(void) {
+/* func_801F3E00 */
+MATCH s32 Area_DragnierStartMasterEvent(void) {
     Game_SetScriptActive();
     g_SaveData.scene_event.mode      = SCENE_EVENT_MASTER;
     g_SaveData.scene_event.selection = 0xF;
@@ -456,7 +462,8 @@ MATCH s32 func_801F3E00(void) {
     return 0;
 }
 
-MATCH void func_801F3E60(s32 shift) {
+/* func_801F3E60 */
+MATCH void Area_DragnierDimPalettes(s32 shift) {
     s32        block;
     s32        i;
     u16*       destination;

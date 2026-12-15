@@ -49,9 +49,12 @@ extern u16 D_801F5310;
 void Area_SparksEnd(void);
 void Area_SparksPour(void);
 void Area_SparksStart(void);
-void func_801F3230(void);
-void func_801F3278(void);
-void func_801F3304(void);
+/* func_801F3230 */
+void Area_DragnierRingWait(void);
+/* func_801F3278 */
+void Area_DragnierRingSweep(void);
+/* func_801F3304 */
+void Area_DragnierRingExpand(void);
 void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);
 
@@ -61,7 +64,8 @@ void Area_AnswerMasterSubStep5(void);
 void Area_AnswerMasterFarewell(void);
 void Area_AnswerMasterFarewell_801F3A88(void);
 void UI_MessageAnswerSelect(void);
-void func_801F3AF4(void);
+/* func_801F3AF4 */
+void Area_AnswerDragnierPortal(void);
 void UI_MessageClearRequest(void);
 void UI_MessageClear(void);
 void Area_EnterRelayPointPortal(void);

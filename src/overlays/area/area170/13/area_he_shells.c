@@ -147,7 +147,8 @@ MATCH static void Area_HeShellsInit(void) {
     }
 }
 
-MATCH void func_801F4B58(void) {
+/* func_801F4B58 */
+MATCH void Area_HeShellsEvent(void) {
     u8   slot;
     u16* countdown;
 
@@ -405,7 +406,8 @@ MATCH s32 Area_HeShellsStepHook(s32 x, s32 y) {
     return 0;
 }
 
-MATCH s32 func_801F5698(void) {
+/* func_801F5698 */
+MATCH s32 Area_HeShellsOpenDialEvent(void) {
     s8* flags;
 
     Game_SetScriptActive();
@@ -421,7 +423,8 @@ MATCH static void Area_HeShellsSetEventFlag103(void) {
     SYS_SetFlag(g_SaveData.scene_event_flags, 103);
 }
 
-MATCH void func_801F5708(void) {
+/* func_801F5708 */
+MATCH void Area_HeShellsOpenChest(void) {
     Actor* work;
     s32    request;
 
@@ -446,7 +449,7 @@ done:
     SELF_SET(work);
 }
 
-Callback D_801F57BC[4] = {Area_HeShellsDialStart, Area_HeShellsDialInput, func_801F2F48, Area_ClearActor};
+Callback D_801F57BC[4] = {Area_HeShellsDialStart, Area_HeShellsDialInput, Area_HeShellsDialApply, Area_ClearActor};
 
 u8 D_801F57CC[2][7][9] = {
     {

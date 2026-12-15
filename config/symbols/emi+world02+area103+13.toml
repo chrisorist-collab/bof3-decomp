@@ -4,6 +4,7 @@ g_GameEntryStateWord = { addr = 0x80143B90, alias = true, field = "g_SysThreads[
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true }
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_ZubloSpiralUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the spiral effect's mode routines; port routine as evidence" }
+Area_ZubloSpiralStart = { addr = 0x801F2C48, type = "func", source = "Initializes the three Mt. Zublo spirals, sets timer to 128, plays area SE 0 and 10, and advances mode." }
 Area_ZubloSpiralRise = { addr = 0x801F2CB0, type = "func", source = "Draws the glow and the three spirals while they rise; port routine as evidence" }
 Area_ZubloSpiralFade = { addr = 0x801F2E5C, type = "func", source = "Draws the glow and the spirals while they fade; port routine as evidence" }
 Area_ClearActor = { addr = 0x801F2F98, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
@@ -18,6 +19,10 @@ Area_ZubloDrawRing = { addr = 0x801F38DC, type = "func", source = "Draws the rin
 Area_ZubloSceneUpdate = { addr = 0x801F3BD0, type = "func", source = "Dispatches the scene steps; port routine as evidence" }
 Area_ZubloSceneStart = { addr = 0x801F3C14, type = "func", source = "Sets the scene actor's start position" }
 Area_ZubloSceneWaitCue = { addr = 0x801F3C6C, type = "func", source = "Waits for script variable 0xC, then spawns the type 0x18 actor; port routine as evidence" }
+Area_ZubloSceneRaise = { addr = 0x801F3D68, type = "func", source = "Ramps sort_key from 0 to 128 while stepping the Zublo lava scene, then sets *g_ScriptVars to 0xD." }
+Area_ZubloSceneMoveSouth = { addr = 0x801F3E10, type = "func", source = "Moves the Zublo scene actor south until cell y reaches 25." }
+Area_ZubloSceneMoveSouthWest = { addr = 0x801F3EB4, type = "func", source = "Moves the Zublo scene actor diagonally southwest until cell y reaches 28." }
+Area_ZubloSceneMoveWest = { addr = 0x801F3F60, type = "func", source = "Moves the Zublo scene actor west past cell x 79, then advances step on beat frame 3." }
 Area_ZubloSceneCount = { addr = 0x801F4030, type = "func", source = "Steps the three-stage count every fifth frame; port routine as evidence" }
 Area_ZubloSceneWaitBattle = { addr = 0x801F4108, type = "func", source = "Waits for the battle state; port routine as evidence" }
 Area_ZubloSceneSettle = { addr = 0x801F41EC, type = "func", source = "Lets the count settle; port routine as evidence" }

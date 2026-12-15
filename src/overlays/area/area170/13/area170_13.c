@@ -1,7 +1,7 @@
 /* area170: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area170_13.h"
 
-static void func_801F31DC(s32 x, s32 y);
+static void Area_HeShellsDrawPanel(s32 x, s32 y);
 static void Area_HeShellsDrawMode(u16 line_index);
 static void Area_HeShellsFillQuad(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2, s16 x3, s16 y3, u8 r, u8 g, u8 b,
                                   u8 semi_trans);
@@ -59,10 +59,11 @@ MATCH void Area_HeShellsDialInput(void) {
         SELF(Actor)->header.mode += 2;
     }
 
-    func_801F31DC(LOH(SELF(Actor)->screen_x), SELF(Actor)->screen_y);
+    Area_HeShellsDrawPanel(LOH(SELF(Actor)->screen_x), SELF(Actor)->screen_y);
 }
 
-MATCH void func_801F2F48(void) {
+/* func_801F2F48 */
+MATCH void Area_HeShellsDialApply(void) {
     Area_HeShellsSetMap();
     SELF(Actor)->header.mode++;
 }
@@ -108,7 +109,8 @@ MATCH static void Area_HeShellsDrawDial(s16 x, s16 y, s8* glyphs, u8 phase) {
 
 /* Draws the three glyph panels, the arrow between them and, every other frame, the row bars of
  * the panel SELF(Actor)->vars[3] selects. */
-MATCH static void func_801F31DC(s32 x, s32 y) {
+/* func_801F31DC */
+MATCH static void Area_HeShellsDrawPanel(s32 x, s32 y) {
     s32 panel_x;
     s32 offset;
     s16 left;

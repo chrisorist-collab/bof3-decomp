@@ -13,6 +13,9 @@ Area_SparksStep = { addr = 0x801F2EF0, type = "func", source = "steps and draws 
 Area_SparkEmittersSeed = { addr = 0x801F2FE0, type = "func", source = "AREA_SEED_SPARK_EMITTERS on the emitter table" }
 Area_StepSparkEmitters = { addr = 0x801F30A0, type = "func", source = "Counts down every active spark emitter and spawns two sprite sparks near it as its timer runs out; returns whether any is active; one body shared by sce15ef3 and area143." }
 Area_RunStep = { addr = 0x801F31EC, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_DragnierRingWait = { addr = 0x801F3230, type = "func", source = "Waits for g_AreaSceneMode == 1, zeroes param and pos.z, and advances step." }
+Area_DragnierRingSweep = { addr = 0x801F3278, type = "func", source = "Sweeps a single Dragnier portal light ring band across radius 0..0x100." }
+Area_DragnierRingExpand = { addr = 0x801F3304, type = "func", source = "Draws eight concentric alternating ring bands across radius 0..0x100, updates cell palette, and ends the effect." }
 Area_DragnierSurfaceDrawRing = { addr = 0x801F3584, type = "func", source = "draws 32 quads in a ring at a height" }
 Area_AnswerMasterTeachReady = { addr = 0x801F3988, type = "func", source = "Answer callback: shows MSG_AREA143_MASTER_TEACH_READY once all genes are found, else the not-ready message." }
 Area_AnswerMasterSubStep3 = { addr = 0x801F39E4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
@@ -20,12 +23,16 @@ Area_AnswerMasterSubStep5 = { addr = 0x801F3A14, type = "func", source = "Area b
 Area_AnswerMasterFarewell = { addr = 0x801F3A44, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA143_MASTER_FAREWELL and arms the master panel step, else clears the request." }
 Area_AnswerMasterFarewell_801F3A88 = { addr = 0x801F3A88, type = "func", source = "Second copy of the answer callback for MSG_AREA143_MASTER_FAREWELL." }
 UI_MessageAnswerSelect = { addr = 0x801F3ACC, type = "func", source = "Sets g_UIMessageRequest to 0x4A when g_UIMessageChoice is nonzero, otherwise to 0x49." }
+Area_AnswerDragnierPortal = { addr = 0x801F3AF4, type = "func", source = "Answer callback for the Dragnier portal prompt: starts scenario step 8 on confirm or shows MSG_AREA143_076 on decline." }
 UI_MessageClearRequest = { addr = 0x801F3B8C, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_SELECTION." }
 UI_MessageClear = { addr = 0x801F3BCC, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 5 and g_SceneEventSelection to 0xFF." }
 Area_EnterRelayPointPortal = { addr = 0x801F3C10, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ActorRunAreaStep = { addr = 0x801F3C40, type = "func", source = "Clears the work byte 0x48 and frees the palette fade target of the current g_Self." }
 UI_MessageShowParty = { addr = 0x801F3C74, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameRequest to GAME_REQUEST_MESSAGE." }
 Area_SkipScriptIfAdultRyu = { addr = 0x801F3D38, type = "func", source = "Entry slot 14 of the 18-pointer area script-call table; adds 3 to the script cursor when g_Game.current chr.character_id is CHAR_ID_RYU_ADULT." }
+Area_DragnierStepHook = { addr = 0x801F3D78, type = "func", source = "Area step hook on cell type 1 within x 55..57, y 100..102 facing up/left: clears script var 0 and calls Scene_SetupParty(0)." }
+Area_DragnierStartMasterEvent = { addr = 0x801F3E00, type = "func", source = "Starts SCENE_EVENT_MASTER selection 0xF (Ladon) and triggers the Dragnier ring scene mode on first talk." }
+Area_DragnierDimPalettes = { addr = 0x801F3E60, type = "func", source = "Right-shifts RGB channels of area palette banks 3..13 by shift bits and marks palettes pending." }
 Area_UpdateMode_801F3F04 = { addr = 0x801F3F04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ActorSnapToGround = { addr = 0x801F3F48, type = "func", source = "Stores the ground height Area_HeightSample returns at the actor position, shifted left 16, at byte 0x3C and adds 1 to header.mode (byte 0x01)." }
 Area_DrawActorLightPillar = { addr = 0x801F3F94, type = "func", source = "draws a light pillar at the actor's position" }

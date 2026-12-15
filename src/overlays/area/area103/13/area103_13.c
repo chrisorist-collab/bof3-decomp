@@ -19,7 +19,8 @@ MATCH static void Area_ZubloSpiralUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F5934, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_ZubloSpiralStart(void) {
     Area_ZubloInitSpirals();
     SELF(Actor)->timer   = 128;
     SELF(Actor)->counter = 0;
@@ -371,7 +372,8 @@ MATCH static void Area_ZubloSceneWaitCue(void) {
     Area_StepSceneFrame();
 }
 
-MATCH static void func_801F3D68(void) {
+/* func_801F3D68 */
+MATCH static void Area_ZubloSceneRaise(void) {
     s16 timer;
 
     timer = SELF(Actor)->sort_key;
@@ -384,7 +386,8 @@ MATCH static void func_801F3D68(void) {
     Area_StepSceneFrame();
 }
 
-MATCH static void func_801F3E10(void) {
+/* func_801F3E10 */
+MATCH static void Area_ZubloSceneMoveSouth(void) {
     if (COORD_INT(SELF(Actor)->pos.y) < 25) {
         SELF(Actor)->pos.y.fixed += 0x1000;
     } else {
@@ -393,7 +396,8 @@ MATCH static void func_801F3E10(void) {
     Area_StepSceneFrame();
 }
 
-MATCH static void func_801F3EB4(void) {
+/* func_801F3EB4 */
+MATCH static void Area_ZubloSceneMoveSouthWest(void) {
     if (COORD_INT(SELF(Actor)->pos.y) < 28) {
         SELF(Actor)->pos.x.fixed -= 0x800;
         SELF(Actor)->pos.y.fixed += 0x800;
@@ -403,7 +407,8 @@ MATCH static void func_801F3EB4(void) {
     Area_StepSceneFrame();
 }
 
-MATCH static void func_801F3F60(void) {
+/* func_801F3F60 */
+MATCH static void Area_ZubloSceneMoveWest(void) {
     if (COORD_INT(SELF(Actor)->pos.x) >= 79) {
         SELF(Actor)->pos.x.fixed -= 0x1000;
     } else if (((g_FrameCount / 5) & 0x3) == 3) {
@@ -958,7 +963,7 @@ MATCH static void Area_ZubloStartEvent2CSelection8(void) {
     g_SaveData.scene_event.selection = 8;
 }
 
-Callback D_801F5934[4] = {func_801F2C48, Area_ZubloSpiralRise, Area_ZubloSpiralFade, Area_ClearActor};
+Callback D_801F5934[4] = {Area_ZubloSpiralStart, Area_ZubloSpiralRise, Area_ZubloSpiralFade, Area_ClearActor};
 
 u8 D_801F5944[4] = {0, 0, 0, 0};
 
@@ -966,14 +971,11 @@ u8 D_801F5944[4] = {0, 0, 0, 0};
 Callback g_AreaZubloRingModeHandlers[3] = {Area_ZubloRingStart, Area_ZubloRingGrow, Area_ZubloRingFade};
 
 /* D_801F5954 */
-Callback g_AreaZubloSceneStepHandlers[16] = {Area_ZubloSceneStart,  Area_ZubloSceneWaitCue,
-                                             func_801F3D68,         func_801F3E10,
-                                             func_801F3EB4,         func_801F3F60,
-                                             Area_ZubloSceneCount,  Area_ZubloSceneWaitBattle,
-                                             Area_ZubloSceneSettle, Area_ZubloSceneEnd,
-                                             Area_ZubloBeatStart,   Area_ZubloBeatWaitCue,
-                                             Area_ZubloBeatCount,   Area_ZubloBeatWaitBattle,
-                                             Area_ZubloBeatSettle,  Area_ZubloSceneClose};
+Callback g_AreaZubloSceneStepHandlers[16] = {
+    Area_ZubloSceneStart,         Area_ZubloSceneWaitCue,   Area_ZubloSceneRaise, Area_ZubloSceneMoveSouth,
+    Area_ZubloSceneMoveSouthWest, Area_ZubloSceneMoveWest,  Area_ZubloSceneCount, Area_ZubloSceneWaitBattle,
+    Area_ZubloSceneSettle,        Area_ZubloSceneEnd,       Area_ZubloBeatStart,  Area_ZubloBeatWaitCue,
+    Area_ZubloBeatCount,          Area_ZubloBeatWaitBattle, Area_ZubloBeatSettle, Area_ZubloSceneClose};
 
 LightPillarQuad D_801F5994[16] = {
     {{0, 0, 0, 64},    1, {4, 0},   6 },

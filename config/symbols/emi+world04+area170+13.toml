@@ -1,11 +1,13 @@
 ["emi/world04/area170/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
-jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0xF4, source = "The switch table of func_801F4B58: 61 jump targets of its jr dispatch." }
+jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0xF4, source = "The switch table of Area_HeShellsEvent: 61 jump targets of its jr dispatch." }
 Area_HeShellsDialUpdate = { addr = 0x801F2CF8, type = "func", source = "Dispatches the dial effect's mode routines; port routine at the same address as evidence" }
 Area_HeShellsDialStart = { addr = 0x801F2D3C, type = "func", source = "Sets the dial's cursor and map pointer; port routine as evidence" }
 Area_HeShellsDialInput = { addr = 0x801F2D80, type = "func", source = "Turns the dial from the pad and redraws it; port routine as evidence" }
+Area_HeShellsDialApply = { addr = 0x801F2F48, type = "func", source = "Applies the current dial phases via Area_HeShellsSetMap and advances mode." }
 Area_ClearActor = { addr = 0x801F2F80, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_HeShellsDrawDial = { addr = 0x801F2FA0, type = "func", source = "Draws the dial panel, its grid and its marks; port routine as evidence" }
+Area_HeShellsDrawPanel = { addr = 0x801F31DC, type = "func", source = "Draws the three HE Shells dial panels, frame, and blinking cursor highlight." }
 Area_HeShellsFillQuad = { addr = 0x801F3594, type = "func", source = "Draws a filled quad with the stored colour; port routine as evidence" }
 Area_HeShellsFillTriangle = { addr = 0x801F3698, type = "func", source = "Draws a filled triangle with the stored colour; port routine as evidence" }
 Area_HeShellsDrawLine = { addr = 0x801F3774, type = "func", source = "Draws a line with a colour and a blend flag" }
@@ -31,5 +33,8 @@ Area_AnswerPickStep = { addr = 0x801F4A4C, type = "func", source = "armed select
 Area_HeShellsSetGameFlags1010 = { addr = 0x801F4A7C, type = "func", source = "area170 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_HeShellsClearGameFlags1010 = { addr = 0x801F4A9C, type = "func", source = "area170 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_HeShellsInit = { addr = 0x801F4ABC, type = "func", source = "sets the mode and the step from the flags on entry" }
+Area_HeShellsEvent = { addr = 0x801F4B58, type = "func", source = "Scene event 0x25 state machine managing the Myria Station elevators, dial console, and spark floor." }
 Area_HeShellsStepHook = { addr = 0x801F53A4, type = "func", source = "starts the event when stepping on the marked cells of cell type 4" }
+Area_HeShellsOpenDialEvent = { addr = 0x801F5698, type = "func", source = "Starts scene event 0x25 at step 0x28 to open the dial console and clears event flag 126." }
 Area_HeShellsSetEventFlag103 = { addr = 0x801F56E0, type = "func", source = "area170 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_HeShellsOpenChest = { addr = 0x801F5708, type = "func", source = "Opens the HE Shells weapon chest, setting event flag 121 and displaying MSG_AREA170_FOUND_HE_SHELLS." }

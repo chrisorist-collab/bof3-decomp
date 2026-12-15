@@ -1,6 +1,7 @@
 ["emi/world03/area118/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_FactoryClockUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the clock effect's mode routines; port routine at the same address as evidence" }
+Area_FactoryClockStart = { addr = 0x801F2C48, type = "func", source = "Resets the packed factory clock counter D_801F59E4 and advances mode." }
 Area_FactoryClockTick = { addr = 0x801F2C6C, type = "func", source = "Counts the frames of the clock while the game state is held; port routine as evidence" }
 Area_FactoryClockStop = { addr = 0x801F2D78, type = "func", source = "Sets the scenario flag and ends the clock when the message is done; port routine as evidence" }
 Area_FactoryPulseUpdate = { addr = 0x801F2E20, type = "func", source = "Dispatches the pulse effect's mode routines; port routine as evidence" }
@@ -10,12 +11,14 @@ Area_FactoryGateUpdate = { addr = 0x801F3014, type = "func", source = "Dispatche
 Area_FactoryGateStart = { addr = 0x801F3058, type = "func", source = "Sets the gate's cell and flag from the actor's variant; port routine as evidence" }
 Area_FactoryGateWait = { addr = 0x801F33A4, type = "func", source = "Waits for the scene mode and the leader, then plays a sound; port routine as evidence" }
 Area_FactoryGateLower = { addr = 0x801F3534, type = "func", source = "Lowers the gate until it is off screen, then takes the next step" }
+Area_FactoryGateOpenWait = { addr = 0x801F3590, type = "func", source = "Holds the lowered factory gate open until the scene mode clears and the party leader moves over two cells away." }
 Area_FactoryGateRaise = { addr = 0x801F36B4, type = "func", source = "Raises the gate; port routine as evidence" }
 Area_FactoryGateClosed = { addr = 0x801F3748, type = "func", source = "Closes the cells while the gate's flag is set; port routine as evidence" }
 Area_FactoryDrawGate = { addr = 0x801F381C, type = "func", source = "Draws the gate as a textured quad" }
 Area_FactoryMirrorGateUpdate = { addr = 0x801F3C10, type = "func", source = "Dispatches the mirrored gate effect's steps; port routine as evidence" }
 Area_FactoryMirrorGateStart = { addr = 0x801F3C54, type = "func", source = "Starts the gate like Area_FactoryGateStart with the mirrored variant; port routine as evidence" }
 Area_FactoryMirrorGateWait = { addr = 0x801F3EEC, type = "func", source = "Waits for the scene mode and plays a sound; port routine as evidence" }
+Area_FactoryMirrorGateOpenWait = { addr = 0x801F3FD0, type = "func", source = "Holds the mirrored gate open until the scene mode clears and the leader leaves, then closes its cells and starts raising." }
 Area_FactoryWallUpdate = { addr = 0x801F410C, type = "func", source = "Dispatches the wall effect's steps; port routine as evidence" }
 Area_FactoryWallStart = { addr = 0x801F4150, type = "func", source = "Takes the wall's variant from the actor's tile; port routine as evidence" }
 Area_FactoryWallShine = { addr = 0x801F4278, type = "func", source = "Lights the wall while its scene flag is clear; port routine as evidence" }
@@ -25,3 +28,6 @@ Area_FactoryWallFlash = { addr = 0x801F447C, type = "func", source = "Flashes th
 Area_FactoryDrawWall = { addr = 0x801F4634, type = "func", source = "Draws the wall as a vertical textured quad; port routine as evidence" }
 Area_FactoryDrawWallLine = { addr = 0x801F48E0, type = "func", source = "Draws a semi-transparent line along the wall; port routine as evidence" }
 Area_ClaimPartySlot0Type1 = { addr = 0x801F4B88, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_FactoryFindTriggerBox = { addr = 0x801F4C08, type = "func", source = "Finds the trigger box containing a party member using AREA_FIND_TRIGGER_BOX_DO." }
+Area_FactoryTriggerWalkSync = { addr = 0x801F4CD0, type = "func", source = "Synchronizes party walking inside flagged trigger boxes using AREA_TRIGGER_WALK_SYNC_FLAGGED." }
+Area_FactorySwitchHook = { addr = 0x801F502C, type = "func", source = "Area interact hook toggling the Factory trigger switch via AREA_TOGGLE_TRIGGER_SWITCH." }

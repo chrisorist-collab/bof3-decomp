@@ -39,7 +39,8 @@ extern u8 D_801F64B8[];
 
 void Area_HeShellsDialStart(void);
 void Area_HeShellsDialInput(void);
-void func_801F2F48(void);
+/* func_801F2F48 */
+void Area_HeShellsDialApply(void);
 void Area_ClearActor(void);
 /* func_801F3994 */
 void Area_HeShellsSetMap(void);

@@ -7,7 +7,8 @@ MATCH static void Area_FactoryClockUpdate(void) {
     SYS_DISPATCH_BYTE(D_801F5124, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_FactoryClockStart(void) {
     D_801F59E4 = 0;
     SELF(Actor)->header.mode += 1;
 }
@@ -205,7 +206,8 @@ MATCH static void Area_FactoryGateLower(void) {
     Area_FactoryDrawGate(0);
 }
 
-MATCH static void func_801F3590(void) {
+/* func_801F3590 */
+MATCH static void Area_FactoryGateOpenWait(void) {
     Actor* work;
 
     if (g_GameArea.cell_type == 0 && g_AreaSceneMode == SELF(Actor)->counter) {
@@ -393,7 +395,8 @@ MATCH static void Area_FactoryMirrorGateWait(void) {
     Area_FactoryDrawGate(1);
 }
 
-MATCH static void func_801F3FD0(void) {
+/* func_801F3FD0 */
+MATCH static void Area_FactoryMirrorGateOpenWait(void) {
     if (g_AreaSceneMode != SELF(Actor)->counter) {
         if (abs(g_Game.members[0].pos.x.fixed - (TO_COORD((s32)COORD_INT(SELF(Actor)->pos.x) + 1) | COORD_HALF)) >
                 TO_COORD(2) ||
@@ -558,7 +561,7 @@ MATCH static void Area_ClaimPartySlot0Type1(void) {
 
 u8 D_801F511C[8] = {47, 63, 79, 95, 111, 95, 79, 63};
 
-Callback D_801F5124[3] = {func_801F2C48, Area_FactoryClockTick, Area_FactoryClockStop};
+Callback D_801F5124[3] = {Area_FactoryClockStart, Area_FactoryClockTick, Area_FactoryClockStop};
 
 Callback D_801F5130[2] = {Area_FactoryPulseStart, Area_FactoryPulsePulse};
 
@@ -566,11 +569,11 @@ u8 D_801F5138[52] = {12, 13, 15, 17, 0,  254, 192, 250, 64, 252, 64, 252, 64, 25
                      0,  0,  37, 1,  41, 1,   39,  1,   37, 1,   35, 1,   39, 1,   37, 1,   0,   0,
                      71, 3,  6,  3,  6,  7,   6,   17,  6,  27,  58, 17,  63, 22,  0,  0};
 
-Callback D_801F516C[6] = {Area_FactoryGateStart, Area_FactoryGateWait,  Area_FactoryGateLower,
-                          func_801F3590,         Area_FactoryGateRaise, Area_FactoryGateClosed};
+Callback D_801F516C[6] = {Area_FactoryGateStart,    Area_FactoryGateWait,  Area_FactoryGateLower,
+                          Area_FactoryGateOpenWait, Area_FactoryGateRaise, Area_FactoryGateClosed};
 
-Callback D_801F5184[5] = {Area_FactoryMirrorGateStart, Area_FactoryMirrorGateWait, Area_FactoryGateLower, func_801F3FD0,
-                          Area_FactoryGateRaise};
+Callback D_801F5184[5] = {Area_FactoryMirrorGateStart, Area_FactoryMirrorGateWait, Area_FactoryGateLower,
+                          Area_FactoryMirrorGateOpenWait, Area_FactoryGateRaise};
 
 u8 D_801F5198[4] = {0, 12, 13, 15};
 

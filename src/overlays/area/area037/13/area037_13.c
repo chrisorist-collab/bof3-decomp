@@ -2,9 +2,10 @@
 #include "area037_13.h"
 #include "platform/platform.h"
 
-static void func_801F2D44(void);
+static void Area_WyndiaDrawBanner(void);
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_WyndiaBannerUpdate(void) {
     Actor* work;
     s32    dx;
     s32    dy;
@@ -26,7 +27,7 @@ MATCH void func_801F2C04(void) {
             dy = COORD_INT(g_AreaCamera.scroll_y) + 6;
             dy -= D_801F3B38[cell_index];
             if (ABS(dy) < 0xB) {
-                func_801F2D44();
+                Area_WyndiaDrawBanner();
             }
         }
     }
@@ -34,7 +35,8 @@ MATCH void func_801F2C04(void) {
 
 /* Draws the rotating petal fan around the actor: sixteen Gouraud quads whose radius and shade
  * follow the frame count. */
-MATCH static void func_801F2D44(void) {
+/* func_801F2D44 */
+MATCH static void Area_WyndiaDrawBanner(void) {
     SVECTOR   position;
     SVECTOR   rotation;
     MATRIX    matrix;
@@ -107,7 +109,8 @@ MATCH static void func_801F2D44(void) {
 }
 
 /* Draws the eight glowing spokes of the ring at its fixed cell, 32 dots each, while the camera is within ten cells of it. */
-MATCH void func_801F31B0(void) {
+/* func_801F31B0 */
+MATCH void Area_WyndiaFountainDraw(void) {
     TILE_1* tile;
     s32     i;
     s32     j;
@@ -231,7 +234,8 @@ MATCH static void Area_AnswerGameInvitation(void) {
     }
 }
 
-MATCH static void func_801F3854(void) {
+/* func_801F3854 */
+MATCH static void Area_AnswerHideSeekChoice(void) {
     s8 choice = g_UIMessageChoice;
 
     if (choice == 0) {
@@ -247,7 +251,8 @@ MATCH static void func_801F3854(void) {
     }
 }
 
-MATCH void func_801F38DC(void) {
+/* func_801F38DC */
+MATCH void Area_WyndiaHideSeekEvent(void) {
     s8* state;
     u8* request;
 
@@ -622,7 +627,7 @@ Callback g_AreaSteps[22] = {Area_AnswerFollowMe,
                             Area_AnswerDeclinedSeeAround,
                             Area_AnswerDeclinedSeeAround_801F37B0,
                             Area_AnswerGameInvitation,
-                            func_801F3854};
+                            Area_AnswerHideSeekChoice};
 
 u8 g_AreaCameraScript0[12] = {13, 32, 0, 57, 0, 131, 160, 1, 239, 0, 0, 0};
 
