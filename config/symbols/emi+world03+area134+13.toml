@@ -2,6 +2,7 @@
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_BlackShipAmmoniteEnterMode1 = { addr = 0x801F2C48, type = "func", source = "Calls Area_EnterMode1 for row 0 in area134 (BLACK_SHIP_AMMONITE, ident certain)." }
+Area_Row0StepSceneModes = { addr = 0x801F2C78, type = "func", source = "Steps chaser row 0 through AREA_STEP_SCENE_MODES." }
 Area_Row0AdvanceMode3 = { addr = 0x801F2D94, type = "func", source = "moves chaser row 0 on and sets mode 3" }
 Area_Row0TestCaughtMode4 = { addr = 0x801F2DE8, type = "func", source = "mode 13 once row 0 reaches the leader, else mode 4" }
 Area_Row0AdvanceMode5 = { addr = 0x801F2E68, type = "func", source = "moves chaser row 0 on and sets mode 5" }
@@ -22,6 +23,8 @@ Area_Row0CountSteps = { addr = 0x801F3370, type = "func", source = "counts steps
 Area_DoNothing = { addr = 0x801F33B8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ChaserRetry = { addr = 0x801F33C0, type = "func", source = "mode 23 on a fail, else clears the variable and restarts" }
 Area_ClearActor = { addr = 0x801F3420, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_ChaserResolveEscape = { addr = 0x801F3440, type = "func", source = "Checks whether party member 2 passed x > 0x33FFFF to set escape or fail sub-step, then clears the chaser actor." }
+Area_Row0CaughtLeader = { addr = 0x801F34DC, type = "func", source = "Records horizontal gap between party leader and row 0 chaser, sets fail sub-step 0x1E, and clears the actor." }
 Area_UpdateMode_801F3560 = { addr = 0x801F3560, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_BlackShipAmmoniteRow1EnterMode1 = { addr = 0x801F35A4, type = "func", source = "Calls Area_EnterMode1 for row 1 in area134." }
 Area_StepSceneModes_801F35D4 = { addr = 0x801F35D4, type = "func", source = "AREA_STEP_SCENE_MODES macro" }
@@ -46,8 +49,12 @@ Area_DoNothing_801F3D38 = { addr = 0x801F3D38, type = "func", source = "Area bod
 Area_DoNothing_801F3D40 = { addr = 0x801F3D40, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ClearActor_801F3D48 = { addr = 0x801F3D48, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_ClearActor_801F3D68 = { addr = 0x801F3D68, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_Row1CaughtLeader = { addr = 0x801F3D88, type = "func", source = "Records horizontal gap between party leader and row 1 chaser, sets fail sub-step 0x1E, and clears the actor." }
 Area_DispatchMode = { addr = 0x801F3E0C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_WaitPressRight = { addr = 0x801F3E50, type = "func", source = "mode 1 when the pad holds right" }
+Area_ChaserRollWatch = { addr = 0x801F3E8C, type = "func", source = "Checks escape/fail and rolls the watch step budget from D_801F5724 into g_ScriptVars[1]." }
+Area_ChaserWatchInput = { addr = 0x801F3F78, type = "func", source = "Monitors right-pad movement during watch phase and trips caught state 0x80 if held past 16 frames." }
+Area_ChaserPauseWait = { addr = 0x801F40C8, type = "func", source = "Counts down the pause timer between watch cycles and returns to mode 1." }
 Area_ClearActor_801F41B0 = { addr = 0x801F41B0, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_UpdateMode_801F41D0 = { addr = 0x801F41D0, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_QuadEmitterInit = { addr = 0x801F4214, type = "func", source = "clears the work column on first use, sets timer 128 and counts the emitter" }

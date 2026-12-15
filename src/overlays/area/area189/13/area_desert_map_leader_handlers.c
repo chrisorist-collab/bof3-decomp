@@ -2,4 +2,5 @@
 
 /* D_801F62F4 */
 Callback g_AreaDesertMapLeaderStepHandlers[5] = {Area_DesertMapLeaderStart, Area_DesertMapLeaderProject,
-                                                 Area_DesertMapLeaderControl, func_801F53E4, Area_DesertMapLeaderTurn};
+                                                 Area_DesertMapLeaderControl, Area_DesertMapLeaderMove,
+                                                 Area_DesertMapLeaderTurn};

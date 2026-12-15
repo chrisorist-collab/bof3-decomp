@@ -19,7 +19,8 @@ MATCH static void Area_BlackShipAmmoniteEnterMode1(void) {
     Area_EnterMode1();
 }
 
-MATCH static void func_801F2C78(void) {
+/* func_801F2C78 */
+MATCH static void Area_Row0StepSceneModes(void) {
     Actor* work;
 
     AREA_STEP_SCENE_MODES(work);
@@ -229,7 +230,8 @@ MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
 
-MATCH void func_801F3440(void) {
+/* func_801F3440 */
+MATCH void Area_ChaserResolveEscape(void) {
     Actor* actor;
     u8     step;
 
@@ -250,7 +252,8 @@ MATCH void func_801F3440(void) {
     Actor_Clear();
 }
 
-MATCH static void func_801F34DC(void) {
+/* func_801F34DC */
+MATCH static void Area_Row0CaughtLeader(void) {
     u8     scene_step = 0x1E;
     Actor* work;
     s32    edge;
@@ -486,7 +489,8 @@ MATCH static void Area_ClearActor_801F3D68(void) {
     Actor_Clear();
 }
 
-MATCH static void func_801F3D88(void) {
+/* func_801F3D88 */
+MATCH static void Area_Row1CaughtLeader(void) {
     Actor* work;
     void*  address;
     s32*   edge_address;
@@ -519,7 +523,8 @@ MATCH static void Area_WaitPressRight(void) {
     }
 }
 
-MATCH static void func_801F3E8C(void) {
+/* func_801F3E8C */
+MATCH static void Area_ChaserRollWatch(void) {
     Actor* actor;
     u8*    state;
 
@@ -544,7 +549,8 @@ MATCH static void func_801F3E8C(void) {
     }
 }
 
-MATCH static void func_801F3F78(void) {
+/* func_801F3F78 */
+MATCH static void Area_ChaserWatchInput(void) {
     u8*    state;
     Actor* actor;
     u8*    p;
@@ -585,7 +591,8 @@ MATCH static void func_801F3F78(void) {
     }
 }
 
-MATCH static void func_801F40C8(void) {
+/* func_801F40C8 */
+MATCH static void Area_ChaserPauseWait(void) {
     Actor* actor;
     u8*    state;
 
@@ -924,7 +931,7 @@ u8 D_801F5724[32] = {0x03, 0x04, 0x04, 0x05, 0x03, 0x05, 0x04, 0x04, 0x04, 0x03,
 
 /* D_801F5744 */
 Callback g_AreaModeHandlers[24] = {Area_BlackShipAmmoniteEnterMode1,
-                                   func_801F2C78,
+                                   Area_Row0StepSceneModes,
                                    Area_Row0AdvanceMode3,
                                    Area_Row0TestCaughtMode4,
                                    Area_Row0AdvanceMode5,
@@ -945,8 +952,8 @@ Callback g_AreaModeHandlers[24] = {Area_BlackShipAmmoniteEnterMode1,
                                    Area_DoNothing,
                                    Area_ChaserRetry,
                                    Area_ClearActor,
-                                   func_801F3440,
-                                   func_801F34DC};
+                                   Area_ChaserResolveEscape,
+                                   Area_Row0CaughtLeader};
 Callback D_801F57A4[24]         = {Area_BlackShipAmmoniteRow1EnterMode1,
                                    Area_StepSceneModes_801F35D4,
                                    Area_Row1AdvanceMode3,
@@ -970,8 +977,9 @@ Callback D_801F57A4[24]         = {Area_BlackShipAmmoniteRow1EnterMode1,
                                    Area_DoNothing_801F3D40,
                                    Area_ClearActor_801F3D48,
                                    Area_ClearActor_801F3D68,
-                                   func_801F3D88};
-Callback D_801F5804[5] = {Area_WaitPressRight, func_801F3E8C, func_801F3F78, func_801F40C8, Area_ClearActor_801F41B0};
+                                   Area_Row1CaughtLeader};
+Callback D_801F5804[5] = {Area_WaitPressRight, Area_ChaserRollWatch, Area_ChaserWatchInput, Area_ChaserPauseWait,
+                          Area_ClearActor_801F41B0};
 
 s32 D_801F5818 = 0;
 

@@ -1,22 +1,28 @@
 ["emi/world04/area189/13"]
 g_AreaCellPacketTailsRow45 = { addr = 0x80143534, alias = true, field = "g_AreaCellPacketLists[45][0].tail", source = "tail words of row 45 of g_AreaCellPacketLists (offset 4), indexed by the buffer plus 4" }
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_DesertMapUpdateCamera = { addr = 0x801F2C04, type = "func", source = "Updates the Desert of Death camera rotation/translation matrix and triggers Area_DesertMapDrawCells when refresh is pending." }
+Area_DesertMapDrawCells = { addr = 0x801F2DE0, type = "func", source = "Projects, culls, textures, and links the visible rotated band of Desert of Death terrain cells." }
 Area_CellSetTexture = { addr = 0x801F3378, type = "func", source = "Sets a cell primitive's clut, texture page, corner UVs and shade from the packed cell texture word." }
 Area_DesertMapSkyUpdate = { addr = 0x801F343C, type = "func", source = "Dispatches the sky effect's steps" }
+Area_DesertMapSkyStart = { addr = 0x801F3480, type = "func", source = "Initializes the Desert of Death sky actor on record 680, script 0, draw layer 6, and advances its step." }
 Area_DesertMapSkyStep = { addr = 0x801F34EC, type = "func", source = "Follows the camera, then draws the sky" }
 Area_DesertMapSkyFollow = { addr = 0x801F3514, type = "func", source = "Moves the sky sprite with the camera; port routine as evidence" }
 Area_DesertMapSkyDraw = { addr = 0x801F3800, type = "func", source = "Draws the sky's layers; port routine as evidence" }
 Area_DesertMapSkyDrawGlow = { addr = 0x801F4150, type = "func", source = "Draws three glow quads at three brightness levels; port routine as evidence" }
 Area_DesertMapSkyDrawStars = { addr = 0x801F43E8, type = "func", source = "Draws up to six stars as 1 by 1 tiles; port routine as evidence" }
 Area_ReservePrimBytes = { addr = 0x801F497C, type = "func", source = "advances the primitive cursor when the arena has room for the size" }
+Area_DesertMapSampleHeight = { addr = 0x801F4A04, type = "func", source = "Computes the bilinear terrain height of a Desert of Death map cell from its four corner heights." }
 Area_DesertMapSkyDrawTwinkle = { addr = 0x801F4B64, type = "func", source = "Draws four tiles around a star; port routine as evidence" }
 Area_DesertMapInit = { addr = 0x801F4C38, type = "func", source = "shows all draw layers when flag 130 is set" }
 Area_StartEvent32 = { addr = 0x801F4C70, type = "func", source = "Clears the message request, then starts scene event 0x32 at step 0 once the menu selection is idle." }
 Area_StartEvent32Step1 = { addr = 0x801F4CC0, type = "func", source = "Clears the message request, then starts scene event 0x32 at step 1 once the menu selection is idle." }
+Area_DesertMapReturnEvent = { addr = 0x801F4D14, type = "func", source = "Scene event 0x32 handler warping back to the Oasis or Desert Entrance Camp once the confirmation message ends." }
 Area_DesertMapLeaderUpdate = { addr = 0x801F4D9C, type = "func", source = "Dispatches the leader's steps; port routine as evidence" }
 Area_DesertMapLeaderStart = { addr = 0x801F4DE0, type = "func", source = "Sets the map camera and the leader's start; port routine as evidence" }
 Area_DesertMapLeaderProject = { addr = 0x801F5038, type = "func", source = "Projects the leader to the map screen; port routine as evidence" }
 Area_DesertMapLeaderControl = { addr = 0x801F518C, type = "func", source = "Reads the pad, starts a move or opens a menu; port routine as evidence" }
+Area_DesertMapLeaderMove = { addr = 0x801F53E4, type = "func", source = "Advances the Desert of Death leader movement step until timer reaches 0, then invokes Area_DesertMapStepArrive." }
 Area_DesertMapLeaderTurn = { addr = 0x801F5440, type = "func", source = "Turns the camera angle by the leader's turn byte; port routine as evidence" }
 Area_DesertMapStartMove = { addr = 0x801F54B0, type = "func", source = "Sets the move timer and velocity from the leader's direction" }
 Area_DesertMapStepMove = { addr = 0x801F559C, type = "func", source = "Moves the leader by its velocity for one frame; port routine as evidence" }
@@ -28,6 +34,7 @@ Actor_ClearVelocity = { addr = 0x801F5F20, type = "func", source = "Zeroes the v
 Actor_ClearVelocity_801F5F20 = { addr = 0x801F5F20, type = "func", alias = true, source = "Link-only name for the area189 copy of Actor_ClearVelocity; the engine copy at 0x801C5798 is visible to the area189 link too, so a draft cannot resolve the bare name." }
 Area_DesertMapReadDirection = { addr = 0x801F5F3C, type = "func", source = "Returns the held direction and sets the script record; port routine as evidence" }
 Char_AddFatigue = { addr = 0x801F6024, type = "func", source = "Adds 1 to the fatigue of each of the seven g_Characters while it is below 9 and rebuilds that character's stats with Char_RebuildStats." }
+Area_DesertMapDrainHP = { addr = 0x801F6088, type = "func", source = "Drains 2% of base max HP (leaving at least 1 HP) from all seven characters when walking in the desert without water." }
 g_AreaDesertMapSkyStepHandlers = { addr = 0x801F6238, type = "Callback", size = 0x8, source = "table Area_DesertMapSkyUpdate dispatches by its mode, step or sub-step index" }
 g_AreaLoad = { addr = 0x801F62AC, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaDesertMapLeaderStepHandlers = { addr = 0x801F62F4, type = "Callback", size = 0x14, source = "table Area_DesertMapLeaderUpdate dispatches by its mode, step or sub-step index" }

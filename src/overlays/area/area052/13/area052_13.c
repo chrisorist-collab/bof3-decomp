@@ -6,13 +6,14 @@ static void Area_EffectRowsSpawn(void);
 static s32  Area_UpdateEffectRows(void);
 static s32  Area_GetCursor(s32* x, s32* y);
 static void Area_BlockRestore(s32 x, s32 y);
-static void func_801F431C(void);
+static void Area_DumpSpawnBurstLarge(void);
 static void Area_BlockDropColumn(s32 x, s32 y);
 
 /* func_801F2CC4 */
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
-MATCH static void func_801F2D08(void) {
+/* func_801F2D08 */
+MATCH static void Area_EffectBurstInit(void) {
     SpawnedActor* slot;
     u8            i;
 
@@ -206,7 +207,8 @@ MATCH static void Area_BlockShiftZ(void) {
     }
 }
 
-MATCH static void func_801F35A0(void) {
+/* func_801F35A0 */
+MATCH static void Area_BlockWrapConveyor(void) {
     s32 column_fixed;
     s32 initial_column;
     s32 column;
@@ -356,8 +358,9 @@ MATCH static void Area_BlockRestore(s32 x, s32 y) {
     } while (i < 2);
 }
 
-MATCH static void func_801F3D24(void) {
-    func_801F431C();
+/* func_801F3D24 */
+MATCH static void Area_DumpTriggerBurstLarge(void) {
+    Area_DumpSpawnBurstLarge();
 }
 
 /* func_801F3D44 */
@@ -376,7 +379,8 @@ MATCH static bool Area_IsPartyInRect(void) {
     return false;
 }
 
-MATCH u8 func_801F3E14(u8 x, u8 y) {
+/* func_801F3E14 */
+MATCH u8 Area_DumpSwitchHook(u8 x, u8 y) {
     s32 i;
     /* FAKE: retail addresses the scene flags (g_SceneEventFlags) from the mode byte. */
     u8* mode;
@@ -402,7 +406,8 @@ MATCH u8 func_801F3E14(u8 x, u8 y) {
     return 1;
 }
 
-MATCH void func_801F3F34(void) {
+/* func_801F3F34 */
+MATCH void Area_DumpConveyorEvent(void) {
     switch (g_SaveData.scene_event.step) {
         case 0:
             g_ScriptVars[3]              = 1;
@@ -496,7 +501,7 @@ MATCH void func_801F3F34(void) {
 
         case 46:
             if (g_ScriptVars[3] == 30) {
-                func_801F3D24();
+                Area_DumpTriggerBurstLarge();
                 g_SaveData.scene_event.step = 47;
             }
             break;
@@ -523,7 +528,8 @@ MATCH static void Area_ClearSceneFlag37(void) {
     SYS_ClearFlag(g_SaveData.scene_event_flags, 37U);
 }
 
-MATCH static void func_801F4290(void) {
+/* func_801F4290 */
+MATCH static void Area_DumpSpawnBurstSmall(void) {
     s32           actor_slot;
     SpawnedActor* slot;
 
@@ -546,7 +552,8 @@ MATCH static void func_801F4290(void) {
     slot->link = 8;
 }
 
-MATCH static void func_801F431C(void) {
+/* func_801F431C */
+MATCH static void Area_DumpSpawnBurstLarge(void) {
     s32           actor_slot;
     SpawnedActor* slot;
 
@@ -588,7 +595,7 @@ MATCH static void Area_BlockShiftXBack(void) {
 
 /* D_801F44B8 */
 Callback g_AreaModeHandlers[] = {
-    func_801F2D08,
+    Area_EffectBurstInit,
     Area_EffectBurstRun,
     Area_EffectRowsEnd,
 };
@@ -864,9 +871,15 @@ AreaDefRow g_AreaDefRows[2] = {
     {{6, 1, 1, 128},   g_AreaDefTarget1}
 };
 
-Callback g_AreaAreaScripts[9] = {
-    Area_BlockCellsUnderActor, Area_BlockShiftZ, func_801F35A0, Area_StepPartyToBridge, Area_StepPartyToBridge_801F3894,
-    Area_ClearSceneFlag37,     func_801F4290,    func_801F431C, Area_BlockShiftXBack};
+Callback g_AreaAreaScripts[9] = {Area_BlockCellsUnderActor,
+                                 Area_BlockShiftZ,
+                                 Area_BlockWrapConveyor,
+                                 Area_StepPartyToBridge,
+                                 Area_StepPartyToBridge_801F3894,
+                                 Area_ClearSceneFlag37,
+                                 Area_DumpSpawnBurstSmall,
+                                 Area_DumpSpawnBurstLarge,
+                                 Area_BlockShiftXBack};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

@@ -6,7 +6,7 @@
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(189);
 
-void        func_801F2DE0(void);
+void        Area_DesertMapDrawCells(void);
 static void Area_CellSetTexture(s32 texture, POLY_FT4* prim);
 static void Area_DesertMapSkyFollow(void);
 static void Area_DesertMapSkyDraw(void);
@@ -22,9 +22,10 @@ static void Area_DesertMapStartMove(void);
 static void Area_DesertMapStepMove(void);
 static void Area_DesertMapStepArrive(void);
 static void Char_AddFatigue(void);
-static void func_801F6088(void);
+static void Area_DesertMapDrainHP(void);
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_DesertMapUpdateCamera(void) {
     SVECTOR view;
     VECTOR  trans;
 
@@ -49,7 +50,7 @@ MATCH void func_801F2C04(void) {
     SetRotMatrix(&g_CameraMatrix);
     SetTransMatrix(&g_CameraMatrix);
     if (g_AreaCameraRefreshCount != 0) {
-        func_801F2DE0();
+        Area_DesertMapDrawCells();
         g_AreaCameraRefreshCount -= 1;
     }
 }
@@ -57,7 +58,8 @@ MATCH void func_801F2C04(void) {
 /* Draws the visible band of the map: the two per-buffer lists of every grid row are emptied, then
  * each cell of the rotated band is projected, culled against the screen box, textured, and linked
  * into the list its row and the draw buffer select. */
-MATCH void func_801F2DE0(void) {
+/* func_801F2DE0 */
+MATCH void Area_DesertMapDrawCells(void) {
     u8*       base;
     u8*       next;
     s8*       rec;
@@ -203,7 +205,8 @@ MATCH static void Area_DesertMapSkyUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaDesertMapSkyStepHandlers, SELF(Actor)->header.step);
 }
 
-MATCH void func_801F3480(void) {
+/* func_801F3480 */
+MATCH void Area_DesertMapSkyStart(void) {
     Area_SceneSelectRecord(680);
     SELF(Actor)->active_flags = 0;
     Script_Select(0);
@@ -558,7 +561,8 @@ MATCH static void Area_DesertMapSkyDrawStars(s32 scale) {
 #include "overlays/area/shared/Area_ReservePrimBytes.inc.c"
 
 /* Bilinear height of the map cell at the 16.16 point from its four corner heights. */
-MATCH static s16 func_801F4A04(s32 x, s32 y) {
+/* func_801F4A04 */
+MATCH static s16 Area_DesertMapSampleHeight(s32 x, s32 y) {
     s32   cell_x;
     s32   cell_y;
     u8    block;
@@ -636,7 +640,8 @@ MATCH void Area_StartEvent32Step1(void) {
     }
 }
 
-MATCH void func_801F4D14(void) {
+/* func_801F4D14 */
+MATCH void Area_DesertMapReturnEvent(void) {
     u8* flags;
 
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
@@ -679,7 +684,7 @@ MATCH void Area_DesertMapLeaderStart(void) {
     x                        = LOW(SELF(Actor)->pos.x.fixed);
     y                        = LOW(SELF(Actor)->pos.y.fixed);
     g_AreaCameraRefreshCount = 4;
-    SELF(Actor)->pos.z.fixed = TO_COORD(func_801F4A04(x, y));
+    SELF(Actor)->pos.z.fixed = TO_COORD(Area_DesertMapSampleHeight(x, y));
     Actor_ClearVelocity();
     SELF(Actor)->active_flags  = 0;
     SELF(Actor)->script_record = 0;
@@ -806,7 +811,8 @@ MATCH void Area_DesertMapLeaderControl(void) {
     }
 }
 
-MATCH void func_801F53E4(void) {
+/* func_801F53E4 */
+MATCH void Area_DesertMapLeaderMove(void) {
     Actor* work;
 
     g_Game.current->u.field.mode.unsigned_value = 1;
@@ -840,8 +846,8 @@ MATCH static void Area_DesertMapStartMove(void) {
     SELF(Actor)->timer = 8;
     SELF(Actor)->vel.x = D_801F6308[SELF(Actor)->direction].x * 2;
     SELF(Actor)->vel.y = D_801F6308[SELF(Actor)->direction].y * 2;
-    ground             = func_801F4A04(SELF(Actor)->pos.x.fixed + SELF(Actor)->vel.x * SELF(Actor)->timer,
-                                       SELF(Actor)->pos.y.fixed + SELF(Actor)->vel.y * SELF(Actor)->timer);
+    ground             = Area_DesertMapSampleHeight(SELF(Actor)->pos.x.fixed + SELF(Actor)->vel.x * SELF(Actor)->timer,
+                                                    SELF(Actor)->pos.y.fixed + SELF(Actor)->vel.y * SELF(Actor)->timer);
     SELF(Actor)->vel.z = (TO_COORD(ground) - SELF(Actor)->pos.z.fixed) / SELF(Actor)->timer;
 }
 
@@ -904,7 +910,7 @@ MATCH static void Area_DesertMapStepArrive(void) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0xB));
                 D_80146881 = 0;
             } else {
-                func_801F6088();
+                Area_DesertMapDrainHP();
                 g_AreaSceneMode = 1;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 8));
                 D_80146881 = D_80146881 + 1;
@@ -1062,7 +1068,8 @@ loop:
     }
 }
 
-MATCH static void func_801F6088(void) {
+/* func_801F6088 */
+MATCH static void Area_DesertMapDrainHP(void) {
     s32 i;
     u16 amount;
     u16 loss;

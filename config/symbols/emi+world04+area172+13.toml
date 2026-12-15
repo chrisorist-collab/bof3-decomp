@@ -1,7 +1,10 @@
 ["emi/world04/area172/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_TeepoFlashUpdate = { addr = 0x801F2C04, type = "func", source = "Dispatches the flash effect's mode routines; port routine at the same address as evidence" }
+Area_TeepoFlashStart = { addr = 0x801F2C48, type = "func", source = "Initializes screen tint RGB to 0, sets timer to 90, and enters mode 1." }
+Area_TeepoFlashIn = { addr = 0x801F2C84, type = "func", source = "Ramps screen tint intensity over 90 frames while drawing tint and redrawing sprites, then enters mode 2." }
 Area_TeepoFlashHold = { addr = 0x801F2D20, type = "func", source = "Draws the screen tint and redraws the sprites; port routine as evidence" }
+Area_TeepoFlashFadeInit = { addr = 0x801F2D48, type = "func", source = "Sets tint delta to -1, draws screen tint mode 1, sets timer to 4, and enters mode 4." }
 Area_TeepoFlashOut = { addr = 0x801F2D98, type = "func", source = "Counts down while drawing the tint, then releases the effect; port routine as evidence" }
 Area_TeepoDrawScreenTint = { addr = 0x801F2DF4, type = "func", source = "Draws a full-screen tint with a given blend mode; port routine as evidence" }
 Area_TeepoRedrawSprites = { addr = 0x801F2ED8, type = "func", source = "Makes each of the first six sprite records current and redraws it; port routine as evidence" }
@@ -30,17 +33,21 @@ Area_TeepoDrawBurst = { addr = 0x801F4138, type = "func", source = "Draws the bu
 Area_TeepoFightClearEventFlag78 = { addr = 0x801F4324, type = "func", source = "area172 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_TeepoFightSkipScriptIfReiPresent = { addr = 0x801F434C, type = "func", source = "area172 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_TeepoFightUpdateFall = { addr = 0x801F43C8, type = "func", source = "area172 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_TeepoFightFallStart = { addr = 0x801F440C, type = "func", source = "Reveals the falling actor semi-transparent with tint -0x80, clears velocity, and applies gravity -8." }
 Area_TeepoFightFallStep = { addr = 0x801F44C4, type = "func", source = "area172 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_TeepoFightUpdateSlide = { addr = 0x801F471C, type = "func", source = "area172 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_TeepoSlideStart = { addr = 0x801F4760, type = "func", source = "makes the actor semi-transparent and starts its tint" }
+Area_TeepoSlideFadeTint = { addr = 0x801F47F0, type = "func", source = "Steps the actor tint fade using AREA_FADE_ACTOR_TINT_BODY(2)." }
 Area_TeepoDrift = { addr = 0x801F491C, type = "func", source = "moves the actor while script var 0 is below 7" }
 Area_TeepoFightSpawnEffect92 = { addr = 0x801F49DC, type = "func", source = "area172 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_TeepoFightTintOn = { addr = 0x801F4AAC, type = "func", source = "area172 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_TeepoFightTintOff = { addr = 0x801F4AF4, type = "func", source = "area172 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_TeepoFightConfirmWarp = { addr = 0x801F4B3C, type = "func", source = "Starts scene event 0x23 step 5 if Desert flag 18 is set, else enters scenario step 6 once menu selection is idle." }
 Area_TeepoFightEvent = { addr = 0x801F4BC0, type = "func", source = "event tail with the Teepo fight steps" }
 Area_TeepoStepHook = { addr = 0x801F4CC4, type = "func", source = "starts event 35 when stepping on the marked cells" }
 Area_TeepoInitCell = { addr = 0x801F4D58, type = "func", source = "sets the cell code of the room entry" }
 Area_TeepoPanelUpdate = { addr = 0x801F4D80, type = "func", source = "Dispatches the panel effect's mode routines; port routine as evidence" }
+Area_TeepoPanelStart = { addr = 0x801F4DC4, type = "func", source = "Zeroes panel screen_x and vel.x and enters mode 1." }
 Area_TeepoPanelGrow = { addr = 0x801F4DE0, type = "func", source = "Widens the panel each frame; port routine as evidence" }
 Area_TeepoPanelHold = { addr = 0x801F4E68, type = "func", source = "Draws the panel until its cue; port routine as evidence" }
 Area_TeepoFightDrawPanel = { addr = 0x801F4E8C, type = "func", source = "area172 routine; role read from the body, the PC port routine at the same address agrees" }

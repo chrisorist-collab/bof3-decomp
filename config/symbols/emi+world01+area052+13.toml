@@ -1,7 +1,8 @@
 ["emi/world01/area052/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
-jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0xC0, source = "The switch table of func_801F3F34: 48 jump targets of its jr dispatch." }
+jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0xC0, source = "The switch table of Area_DumpConveyorEvent: 48 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2CC4, type = "func", source = "body runs the table the task mode or step selects" }
+Area_EffectBurstInit = { addr = 0x801F2D08, type = "func", source = "Ensures only one type 0x48 burst actor is active, clears effect rows, plays area SE 3, and advances mode." }
 Area_EffectBurstRun = { addr = 0x801F2DCC, type = "func", source = "spawns a row burst every fourth frame up to its count while updating the rows" }
 Area_EffectRowsEnd = { addr = 0x801F2E94, type = "func", source = "updates the rows and ends the actor once none are active" }
 Area_EffectRowDraw = { addr = 0x801F2EC8, type = "func", source = "draws one effect row as an additive sprite" }
@@ -11,13 +12,19 @@ Area_ClearEffectRows = { addr = 0x801F3194, type = "func", source = "clears the 
 Area_UpdateEffectRows = { addr = 0x801F31C0, type = "func", source = "Ages the sixteen effect rows at the work window: draws each active row, raises its z by 0x3000, shrinks its 0x14 byte by 0x18, frees the row when its life byte reaches zero, and returns whether any row was active." }
 Area_BlockCellsUnderActor = { addr = 0x801F3280, type = "func", source = "Saves the cell codes of the two-by-two block under the actor and blocks the four cells." }
 Area_BlockShiftZ = { addr = 0x801F3414, type = "func", source = "shifts the block along z" }
+Area_BlockWrapConveyor = { addr = 0x801F35A0, type = "func", source = "Restores the 2x2 block at (17, 41), wraps the block back to row 7, and re-blocks the 2x2 cells there." }
 Area_StepPartyToBridge = { addr = 0x801F37A8, type = "func", source = "AREA_STEP_PARTY_TO_BRIDGE macro" }
 Area_StepPartyToBridge_801F3894 = { addr = 0x801F3894, type = "func", source = "AREA_STEP_PARTY_TO_BRIDGE macro" }
 Area_GetCursor = { addr = 0x801F3980, type = "func", source = "the body returns g_ScriptState->cursor" }
 Area_BlockShiftX = { addr = 0x801F3A14, type = "func", source = "shifts the block along x" }
 Area_BlockDropColumn = { addr = 0x801F3BA0, type = "func", source = "drops the block column" }
 Area_BlockRestore = { addr = 0x801F3C4C, type = "func", source = "restores the block cells" }
+Area_DumpTriggerBurstLarge = { addr = 0x801F3D24, type = "func", source = "Invokes Area_DumpSpawnBurstLarge from the Dump conveyor scene event." }
 Area_IsPartyInRect = { addr = 0x801F3D44, type = "func", source = "true when any party member stands inside the rectangle picked by the scene step" }
+Area_DumpSwitchHook = { addr = 0x801F3E14, type = "func", source = "Area interact hook for Dump conveyor switches: warns if the party is in the hazard rect, else toggles the switch flag and starts event 15." }
+Area_DumpConveyorEvent = { addr = 0x801F3F34, type = "func", source = "Scene event 15 state machine driving the Dump conveyor and bridge controls." }
 Area_ClearSceneFlag37 = { addr = 0x801F4268, type = "func", source = "clears scene flag 37" }
+Area_DumpSpawnBurstSmall = { addr = 0x801F4290, type = "func", source = "Spawns a type 0x48 burst actor with link 8 at cell (136, 17)." }
+Area_DumpSpawnBurstLarge = { addr = 0x801F431C, type = "func", source = "Spawns a type 0x48 burst actor with link 16 at cell (137, 17.5)." }
 Area_BlockShiftXBack = { addr = 0x801F43B0, type = "func", source = "shifts the block back along x" }
 g_AreaModeHandlers = { addr = 0x801F44B8, type = "Callback", size = 0xC, source = "routine table dispatched by Area_RunMode (Mode byte)" }

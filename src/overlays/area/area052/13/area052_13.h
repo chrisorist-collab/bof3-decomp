@@ -83,6 +83,7 @@ void                   Area_BlockShiftX(Coord x, Coord y);
         }                                                                    \
     } while (0)
 
-u8 func_801F3E14(u8 x, u8 y);
+/* func_801F3E14 */
+u8 Area_DumpSwitchHook(u8 x, u8 y);
 
 #endif
