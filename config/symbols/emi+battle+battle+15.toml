@@ -7,10 +7,13 @@ jtbl_80096934 = { addr = 0x80096934, type = "Callback", size = 0x1C, source = "B
 jtbl_80096954 = { addr = 0x80096954, type = "Callback", size = 0x20, source = "Battle_SetEnemyResistance checks 8 entries at 0x8009CF84 before the indexed jump." }
 jtbl_80096974 = { addr = 0x80096974, type = "Callback", size = 0x20, source = "Battle_PickFormation checks 8 entries at 0x800A80F8 before the indexed jump." }
 g_BattleGeneIconStepHandlers = { addr = 0x80096994, type = "BattleEffectStepHandlers", size = 0xC, source = "steps of the gene icon effect: Battle_GeneIconStart, Battle_GeneIconRun, Battle_EndEffect" }
+g_BattleAccessionIconStepHandlers = { addr = 0x800969A0, type = "BattleEffectStepHandlers", size = 0xC, source = "Step handlers for the Dragon Gene accession icon effect." }
+g_BattleGeneListIconStepHandlers = { addr = 0x800969AC, type = "BattleEffectStepHandlers", size = 0xC, source = "Step handlers for the saved gene-list row icon effect." }
 g_BattleCommandGridIconStepHandlers = { addr = 0x800969B8, type = "BattleEffectStepHandlers", size = 0xC, source = "steps of the type 14 icon effect" }
 g_BattleSelectionEffectModeHandlers = { addr = 0x800969C4, type = "BattleSelectionEffectModeHandlers", size = 0x20, source = "Two groups of four modes for magic effects 72 and 2, starting at func_800AE574 and func_800AE82C." }
 g_BattleChoicePanelModeHandlers = { addr = 0x800969E4, type = "BattleChoicePanelModeHandlers", size = 0x14, source = "modes of the choice panel: AP panel, choice boxes, gene list, command list, command grid" }
 g_BattleAPPanelStepHandlers = { addr = 0x800969F8, type = "BattleChoicePanelStepHandlers", size = 0xC, source = "steps of the AP panel: open, slide in, slide out" }
+g_BattleFormatAPCost = { addr = 0x80096A04, type = "u8", size = 0x4, source = "Format string (%2d) for Dragon Gene AP cost." }
 g_BattleChoiceBoxesStepHandlers = { addr = 0x80096A08, type = "BattleChoicePanelStepHandlers", size = 0xC, source = "steps of the choice boxes" }
 g_BattleGeneListStepHandlers = { addr = 0x80096A14, type = "BattleGeneListStepHandlers", size = 0x14, source = "steps of the gene list" }
 g_BattleFormatCount = { addr = 0x80096A28, type = "char", size = 0x4, source = "Format string (%d) for battle list counts." }
@@ -77,10 +80,13 @@ Battle_SelectEquipItem = { addr = 0x80099B74, type = "func", source = "Use-equip
 Battle_RouteEquipItem = { addr = 0x80099E80, type = "func", source = "Routes the equipped item's use by its flags: show-animation items enter the target picks (story items ui_step 9, the rest ui_step 8), the others take the flag target and go to the confirm." }
 Battle_UpdateEquipItemMode = { addr = 0x80099F90, type = "func", source = "dispatches the equip item table D_800B448C by ui_mode" }
 Battle_SetEquipTarget = { addr = 0x80099FCC, type = "func", source = "Sets the equipped item's action target from its flags (the first enemy for show-name items, the first party slot otherwise) and sets the selection latch." }
+Battle_SelectEquipEnemyTarget = { addr = 0x8009A0A4, type = "func", source = "Selects an enemy target for an equipped item command." }
+Battle_SelectEquipPartyTarget = { addr = 0x8009A254, type = "func", source = "Selects a party target for an equipped item command." }
 Battle_ConfirmEquipItem = { addr = 0x8009A468, type = "func", source = "Plays SE 4, sets the command type to Item, clears the menu panels and returns the battle to phase step 1." }
 Battle_CancelEquipItem = { addr = 0x8009A518, type = "func", source = "Plays SE 6, shows the active message slot and returns the battle to phase step 4." }
 Battle_UpdateEquipCommandMode = { addr = 0x8009A590, type = "func", source = "runs the equip command routine of the ui mode" }
 Battle_SetItemCommandTarget = { addr = 0x8009A5CC, type = "func", source = "sets the command target side from the item flags" }
+Battle_ToggleEquipTargetSide = { addr = 0x8009A664, type = "func", source = "Toggles the target side for an all-side equipped item command." }
 Battle_ApplyEquipment = { addr = 0x8009A744, type = "func", source = "Applies the equipment chosen in the item list: moves the six equipment slots through Item_Remove and Item_Add and rebuilds the stats." }
 Battle_PreviewEquipment = { addr = 0x8009AAE8, type = "func", source = "Records whether the character can equip the selected item and fills s_BattleEquipment with the equipment changed at the row." }
 Battle_Unequip = { addr = 0x8009AC18, type = "func", source = "Removes the equipment at the row back to the inventory and rebuilds the stats." }
@@ -91,10 +97,12 @@ Battle_InitEquipUsePanel = { addr = 0x8009B160, type = "func", source = "Sets up
 Battle_ClearMenuPanels = { addr = 0x8009B20C, type = "func", source = "Clears menu panel tasks 16 through 19 with UI_PanelClear." }
 Battle_RunEscapeCommand = { addr = 0x8009B274, type = "func", source = "Runs the Escape command: calls the step its ui_step selects. Entry 6 of the battle command sub-steps." }
 Battle_TryEscape = { addr = 0x8009B2B0, type = "func", source = "Counts an escape attempt and rolls it against the agility of the party and the enemies; sets ui_step." }
+Battle_RunEscapeFailMode = { addr = 0x8009B44C, type = "func", source = "Dispatches the failed escape camera and recovery mode step." }
 Battle_StartEscapeScroll = { addr = 0x8009B488, type = "func", source = "Starts the scroll after the escape roll: clears the event slot, loads the battle SE archive, applies the scroll delta to the area target cell, sets the camera height step and resets the party command modes." }
 Battle_ScrollEscapeOut = { addr = 0x8009B700, type = "func", source = "Scrolls the area camera away by the battle scroll delta (camera step 0x80) while the party attempts the escape." }
 Battle_ScrollEscapeBack = { addr = 0x8009B794, type = "func", source = "Scrolls the area camera back by the battle scroll delta (camera step 0x40) after the failed escape attempt." }
 Battle_FailEscape = { addr = 0x8009B828, type = "func", source = "Shows battle message 15 (You can't escape!) for 45 frames, resets the party facing and returns the battle to turns." }
+Battle_RunEscapeSuccessMode = { addr = 0x8009B964, type = "func", source = "Dispatches the successful escape camera and exit mode step." }
 Battle_SucceedEscape = { addr = 0x8009B9A0, type = "func", source = "Frees the palette fade of the eight enemy battlers, shows battle message 16 (You managed to escape...) for 45 frames and advances the scroll." }
 Battle_EndEscape = { addr = 0x8009BA7C, type = "func", source = "Ends the escape: when no outcome event flag holds it, sets the phase mode to result and clears the camera step." }
 Battle_CalcEscapeChance = { addr = 0x8009BACC, type = "func", source = "Escape chance from the agility difference, raised on the second attempt and by a status bonus, clamped to 0x40." }
@@ -110,6 +118,7 @@ Battle_SetEnemyResistance = { addr = 0x8009CF80, type = "func", source = "Sets o
 Battle_MergeEnemyPanels = { addr = 0x8009CFEC, type = "func", source = "Removes the entries of the enemy panel list D_801ED9B0 that repeat an enemy type and panel id, keeping the first; called after the enemy events trigger." }
 Battle_ApplyQueuedHit = { addr = 0x8009D198, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_DealNoDamage = { addr = 0x8009DA94, type = "func", source = "Marks the damage applied and changes nothing else." }
+Battle_CastNueStomp = { addr = 0x8009DAB4, type = "func", source = "Applies Nue Stomp damage with a random half, normal, or 1.5x power roll." }
 Battle_CastThunderStrike = { addr = 0x8009DBA4, type = "func", source = "g_BattleItemEffects slot 2, selected by A:THUNDER_STRIKE" }
 Battle_CastBoneDart = { addr = 0x8009DC6C, type = "func", source = "g_BattleItemEffects slot 3, selected by A:BONE_DART" }
 Battle_ApplyAbilityDamage = { addr = 0x8009DCC8, type = "func", source = "reads the ability row and stores the computed hp_change into g_Battle.target_record" }
@@ -142,9 +151,11 @@ Battle_CastBlind = { addr = 0x8009EA30, type = "func", source = "g_BattleItemEff
 Battle_DealHalfWeaponDamage = { addr = 0x8009EA8C, type = "func", source = "target hp_change is the weapon-element damage shifted right by one" }
 Battle_CastSnap = { addr = 0x8009EACC, type = "func", source = "g_BattleItemEffects slot 32, selected by A:SNAP" }
 Battle_CastAirRaid = { addr = 0x8009EB28, type = "func", source = "g_BattleItemEffects slot 33, selected by A:AIR_RAID" }
+Battle_CastShadowwalk = { addr = 0x8009EC48, type = "func", source = "Deals a guaranteed critical hit that ignores the attacker's blindness." }
 Battle_CastCharge = { addr = 0x8009EDB4, type = "func", source = "g_BattleItemEffects slot 35, selected by A:CHARGE" }
 Battle_CastChill = { addr = 0x8009EECC, type = "func", source = "g_BattleItemEffects slot 36, selected by A:CHILL" }
 Battle_ChangeIntelligence = { addr = 0x8009EF08, type = "func", source = "Battle effect 0x25 (g_BattleItemEffects): Battle_ApplyStatChange(3), so the target's intelligence multiplier changes by the action's ability power unless the roll fails." }
+Battle_CastRiskyBlow = { addr = 0x8009EF28, type = "func", source = "Rolls a 25% chance for a critical weapon strike, otherwise misses." }
 Battle_DealActionElementDamage = { addr = 0x8009EFB8, type = "func", source = "target hp_change is the damage for the element mask of the action" }
 Battle_CastMindSword = { addr = 0x8009F010, type = "func", source = "g_BattleItemEffects slot 40, selected by A:MIND_SWORD" }
 Battle_CastFlyingKick = { addr = 0x8009F0A4, type = "func", source = "g_BattleItemEffects slot 41, selected by A:FLYING_KICK" }
@@ -179,6 +190,7 @@ Battle_InflictBlindness = { addr = 0x8009F978, type = "func", source = "Adds STA
 Battle_InflictPoison = { addr = 0x8009F998, type = "func", source = "Adds STATUS_POISONED to the battle action target through Battle_InflictStatus." }
 Battle_CastHowling = { addr = 0x8009F9B8, type = "func", source = "g_BattleItemEffects slot 71, selected by A:HOWLING" }
 Battle_CastRest = { addr = 0x8009F9E0, type = "func", source = "g_BattleItemEffects slot 72, selected by A:REST" }
+Battle_DealMultiHitDamage = { addr = 0x8009FA20, type = "func", source = "Deals weapon damage at 80% attacker power for multi-hit attacks." }
 Battle_CastInfluence = { addr = 0x8009FAE4, type = "func", source = "g_BattleItemEffects slot 74, selected by A:INFLUENCE" }
 Battle_CastWeretiger = { addr = 0x8009FB38, type = "func", source = "g_BattleItemEffects slot 75, selected by A:WERETIGER" }
 Battle_CastSnooze = { addr = 0x8009FE10, type = "func", source = "g_BattleItemEffects slot 76, selected by A:SNOOZE" }
@@ -196,6 +208,7 @@ Battle_CastCharm = { addr = 0x800A0000, type = "func", source = "g_BattleItemEff
 Battle_CastBackhand = { addr = 0x800A0188, type = "func", source = "g_BattleItemEffects slot 88, selected by A:BACKHAND" }
 Battle_CastTsunami = { addr = 0x800A0244, type = "func", source = "g_BattleItemEffects slot 89, selected by A:TSUNAMI" }
 Battle_CastOvum = { addr = 0x800A02E8, type = "func", source = "g_BattleItemEffects slot 90, selected by A:OVUM" }
+Battle_InflictInstantDeath = { addr = 0x800A0378, type = "func", source = "Sets HP change to the target's current HP on a successful instant-death roll." }
 Battle_CastJump = { addr = 0x800A042C, type = "func", source = "g_BattleItemEffects slot 92, selected by A:JUMP" }
 Battle_CastDouse = { addr = 0x800A0564, type = "func", source = "g_BattleItemEffects slot 93, selected by A:DOUSE" }
 Battle_CastTarget = { addr = 0x800A0660, type = "func", source = "g_BattleItemEffects slot 94, selected by A:TARGET" }
@@ -207,6 +220,8 @@ Battle_CastTimedBlow = { addr = 0x800A0A40, type = "func", source = "g_BattleIte
 Battle_CastSacrifice = { addr = 0x800A0B2C, type = "func", source = "g_BattleItemEffects slot 100, selected by A:SACRIFICE" }
 Battle_CastCure = { addr = 0x800A0BF4, type = "func", source = "g_BattleItemEffects slot 101, selected by A:CURE" }
 Battle_CastTransfer = { addr = 0x800A0C44, type = "func", source = "g_BattleItemEffects slot 102, selected by A:TRANSFER" }
+Battle_CastSuperCombo = { addr = 0x800A0C68, type = "func", source = "Sums weighted weapon hits for Super Combo and clamps the total damage." }
+Battle_CastMagicBall = { addr = 0x800A0D64, type = "func", source = "Rolls ability power damage and subtracts target defense, clamped to zero." }
 Battle_CastBoneDance = { addr = 0x800A0E68, type = "func", source = "g_BattleItemEffects slot 105, selected by A:BONE_DANCE" }
 Battle_CastDisembowel = { addr = 0x800A0EC4, type = "func", source = "g_BattleItemEffects slot 106, selected by A:DISEMBOWEL" }
 Battle_GrantReprisal = { addr = 0x800A1414, type = "func", source = "sets the reprisal damage flag on the active battler" }
@@ -218,6 +233,7 @@ Battle_CastTornado = { addr = 0x800A1978, type = "func", source = "g_BattleItemE
 Battle_GrantDamageImmunity = { addr = 0x800A1A30, type = "func", source = "sets the damage-immune damage flag on the active battler" }
 Battle_CastDepress = { addr = 0x800A1AD0, type = "func", source = "g_BattleItemEffects slot 114, selected by A:DEPRESS, A:DEPRESS_SKILL" }
 Battle_CastKyrie = { addr = 0x800A1B38, type = "func", source = "g_BattleItemEffects slot 115, selected by A:KYRIE, A:KYRIE_SKILL" }
+Battle_CastFullHPBreath = { addr = 0x800A1BE4, type = "func", source = "Deals breath damage scaled to the caster's full current HP minus target defense." }
 Battle_CastMonopolize = { addr = 0x800A1CB4, type = "func", source = "g_BattleItemEffects slot 117, selected by A:MONOPOLIZE" }
 Battle_UseMandrake = { addr = 0x800A1D84, type = "func", source = "g_BattleItemEffects slot 118, selected by I:MANDRAKE" }
 Battle_CastLastResort = { addr = 0x800A2120, type = "func", source = "g_BattleItemEffects slot 119, selected by A:LAST_RESORT" }
@@ -226,9 +242,11 @@ Battle_CastBerserk = { addr = 0x800A22CC, type = "func", source = "g_BattleItemE
 Battle_CastVenom = { addr = 0x800A23CC, type = "func", source = "g_BattleItemEffects slot 122, selected by A:VENOM" }
 Battle_CastDeath = { addr = 0x800A2404, type = "func", source = "The Belladonna effect: sets the battle action to the Death ability and applies its damage; the retail description reads Destroy one target." }
 Battle_CastDragonBreath = { addr = 0x800A243C, type = "func", source = "g_BattleItemEffects slot 124, selected by A:DRAGON_BREATH, A:METEOR_STRIKE, A:METEOR_STRIKE_2" }
+Battle_InflictInkBlindness = { addr = 0x800A250C, type = "func", source = "Rolls an element hit check to inflict blindness from squid or octopus ink items." }
 Battle_LeechPowerDrain = { addr = 0x800A2560, type = "func", source = "selects the Leech Power ability and drains AP" }
 Battle_CastDemonbane = { addr = 0x800A2598, type = "func", source = "g_BattleItemEffects slot 127, selected by A:DEMONBANE" }
 Battle_CastParalyzer = { addr = 0x800A2668, type = "func", source = "g_BattleItemEffects slot 128, selected by A:PARALYZER" }
+Battle_CastNoting = { addr = 0x800A26F0, type = "func", source = "Clears the target-focus flag from all other battlers and marks the chosen target." }
 Battle_RollActionDamage = { addr = 0x800A2880, type = "func", source = "the body returns g_Battle.action_id" }
 Battle_SumElementDamage = { addr = 0x800A2AE0, type = "func", source = "Adds up the damage percents of the battler's fire, frost, electric, earth and wind resistances for the elements of the mask." }
 Battle_GetElementResistance = { addr = 0x800A2D70, type = "func", source = "battle routine; role read from the body and its callers" }
@@ -236,6 +254,9 @@ Battle_GetElementDamage = { addr = 0x800A2EF0, type = "func", source = "Gives th
 Battle_GetRuleResistance = { addr = 0x800A3060, type = "func", source = "reads the holy resistance table value for the rule mask" }
 Battle_CalcHeal = { addr = 0x800A30E8, type = "func", source = "Computes the heal an action gives: the ability's power row scaled by the rate byte and the target's holy resistance, returned as a negative hp change." }
 Battle_AddStatus = { addr = 0x800A31E0, type = "func", source = "Adds the status bits of the mask to one battler (players below 3, enemies from 3): each bit goes into g_Battle.pending_status unless the battler already has it or a blocking status, then the merged word is stored back and published." }
+Battle_LacksAccessory = { addr = 0x800A3638, type = "func", source = "Returns true when a player battler does not wear the given accessory." }
+Battle_LacksArmor = { addr = 0x800A3688, type = "func", source = "Returns true when a player battler does not wear the given armor." }
+Battle_LacksHelmet = { addr = 0x800A36BC, type = "func", source = "Returns true when a player battler does not wear the given helmet." }
 Battle_CureStatus = { addr = 0x800A36F0, type = "func", source = "Cures the status bits of the mask on one battler: clears them from its status word, restores a confused battler's position and publishes the new status through the work cell." }
 Battle_AddStatClamped = { addr = 0x800A39B4, type = "func", source = "Adds delta to the stat multiplier stat_index of g_Battle.target_record (the byte after the turn record), clamped to -25..50." }
 Battle_PickAbility = { addr = 0x800A3A10, type = "func", source = "picks an ability for the battler and selection type, using g_Abilities and rand" }
@@ -288,6 +309,7 @@ Battle_GeneRightListQuit = { addr = 0x800A5F80, type = "func", source = "slot 6 
 Battle_UpdateGeneStep6 = { addr = 0x800A5FF0, type = "func", source = "dispatches the table at D_800B4D30 by ui_mode; slot 6 of the gene step table" }
 Battle_GeneEditOpen = { addr = 0x800A602C, type = "func", source = "opens panel task 0x13 and advances the ui mode" }
 Battle_GeneEditWaitSlide = { addr = 0x800A60A8, type = "func", source = "advances once the panel slid to x 0xA3" }
+Battle_GeneEditPickRow = { addr = 0x800A60DC, type = "func", source = "Moves the cursor across the saved dragon-form slots and confirms or cancels." }
 Battle_GeneEditConfirmPrompt = { addr = 0x800A632C, type = "func", source = "toggles the yes/no cursor with message 0x62" }
 Battle_GeneEditCopyRow = { addr = 0x800A6488, type = "func", source = "copies the picked left row into the right list slot" }
 Battle_GeneEditLeftListPick = { addr = 0x800A65BC, type = "func", source = "picks a left list row with message 0x60" }
@@ -298,6 +320,7 @@ Battle_CheckGeneSlotFree = { addr = 0x800A6CF8, type = "func", source = "Reports
 Battle_PickFusionFormation = { addr = 0x800A6D84, type = "func", source = "When a fusion gene is queued with three living members, returns the formation pick." }
 Battle_RebuildFormAffinities = { addr = 0x800A6E14, type = "func", source = "Rebuilds the dragon-form affinities from the queued genes and rescales the active member's stats." }
 Battle_GetAffinityBonus = { addr = 0x800A7648, type = "func", source = "index plus 2 clamped to 0..4 selects the bonus from the affinity bonus table" }
+Battle_ApplyDragonResistances = { addr = 0x800A7694, type = "func", source = "Computes and writes a dragon form's nine elemental and status resistances from five gene affinities." }
 Battle_BuildGeneActionList = { addr = 0x800A78B8, type = "func", source = "Builds the active battler's queued action list from the gene bytes and combo ids." }
 Battle_AppendComboIds = { addr = 0x800A7B40, type = "func", source = "appends the combo ids of one gene combination to the active battler's queued action list, skipping duplicates, and returns the new count" }
 Battle_ApplyFormStats = { addr = 0x800A7C14, type = "func", source = "Rebuilds the stat template from a dragon-form row and applies it to the active member." }
@@ -316,6 +339,9 @@ Battle_JumpAttackStrike = { addr = 0x800A87D4, type = "func", source = "step 3: 
 Battle_JumpAttackReturnStart = { addr = 0x800A8A28, type = "func", source = "step 4: computes the per-frame velocity back to the active member" }
 Battle_JumpAttackReturnArc = { addr = 0x800A8B40, type = "func", source = "step 5: moves along the return arc until the z velocity reaches -0x40" }
 Battle_JumpAttackEnd = { addr = 0x800A8BD0, type = "func", source = "step 6: unhides the active member and ends the effect" }
+Battle_UpdateOverlayActor = { addr = 0x800A8C60, type = "func", source = "Dispatches the overlay actor effect step and queues the actor for drawing." }
+Battle_OverlayActorStart = { addr = 0x800A8CC8, type = "func", source = "Selects the facing overlay script, places the actor on layer 3, and advances mode." }
+Battle_OverlayActorWait = { addr = 0x800A8D3C, type = "func", source = "Advances the overlay actor animation and frees it when the parent battler finishes." }
 Battle_UpdateAfterimage = { addr = 0x800A8D80, type = "func", source = "type 18 battler effect; runs the afterimage step table" }
 Battle_AfterimageStart = { addr = 0x800A8DE8, type = "func", source = "sets semi-transparent and darkens the tint by the param" }
 Effect_ShakeScreen = { addr = 0x800A8EB8, type = "func", source = "Sets the three screen shake offsets (bytes 0x5D to 0x5F) to -16 times the effect ticker (byte 0x0B) and counts the effect timer (byte 0x09) down, clearing the effect at the wrap past zero in the shared battle effects." }
@@ -340,7 +366,10 @@ Battle_ApplyFormationStats = { addr = 0x800AAA74, type = "func", source = "Appli
 Battle_QueueAction = { addr = 0x800AAC88, type = "func", source = "Queues one battler action." }
 Battle_QueueActionEffect = { addr = 0x800AAEBC, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_CommitCommand = { addr = 0x800AB0B8, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_IsReviveAbility = { addr = 0x800AB470, type = "func", source = "Returns true when the battler's queued ability is Raise Dead or Resurrect." }
+Battle_IsReviveItem = { addr = 0x800AB4BC, type = "func", source = "Returns true when the battler's queued item is Ammonia or Ouroboros." }
 Battle_PickEnemyTarget = { addr = 0x800AB4F8, type = "func", source = "sets the target selector to a random party slot or the next target" }
+Battle_PickBerserkTarget = { addr = 0x800AB570, type = "func", source = "Picks a random ally or enemy target based on charge level and commits an Attack command." }
 Battle_PickRandomPartySlot = { addr = 0x800AB68C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_PickRandomTarget = { addr = 0x800AB760, type = "func", source = "Picks a random selectable target for a command." }
 Battle_PlayActionSound = { addr = 0x800AB834, type = "func", source = "battle routine; role read from the body and its callers" }
@@ -371,7 +400,15 @@ Battle_GeneIconRun = { addr = 0x800AD434, type = "func", source = "runs the icon
 Battle_GeneIconPlace = { addr = 0x800AD4D4, type = "func", source = "places the icon at the column of its tick on panel 21" }
 Battle_GeneIconFindSlot = { addr = 0x800AD5C8, type = "func", source = "finds the current gene in g_Battle.genes and puts the icon at its list slot, else steps back" }
 Battle_EndEffect = { addr = 0x800AD67C, type = "func", source = "Effect_Reset only; byte twin of the named bmagic Effect_End routines" }
+Battle_RunAccessionIcon = { addr = 0x800AD69C, type = "func", source = "Dispatches the Dragon Gene accession icon step." }
+Battle_AccessionIconStart = { addr = 0x800AD71C, type = "func", source = "Initializes the accession icon sprite on the gene panel." }
+Battle_AccessionIconRun = { addr = 0x800AD808, type = "func", source = "Updates and draws the accession icon on the gene panel until the panel closes." }
+Battle_AccessionIconIdle = { addr = 0x800AD8D8, type = "func", source = "Displays the unselected accession icon until the cursor leaves the gene grid." }
+Battle_AccessionIconFocus = { addr = 0x800AD930, type = "func", source = "Keeps the accession icon focused until the cursor returns to the gene grid or the panel closes." }
 Battle_EndEffect_800AD9AC = { addr = 0x800AD9AC, type = "func", source = "Effect_Reset only; byte twin of the named bmagic Effect_End routines" }
+Battle_RunGeneListIcon = { addr = 0x800AD9CC, type = "func", source = "Dispatches the saved gene-list row icon step." }
+Battle_GeneListIconStart = { addr = 0x800ADA4C, type = "func", source = "Initializes a gene-list slot icon sprite and loads its gene script." }
+Battle_GeneListIconRun = { addr = 0x800ADB74, type = "func", source = "Positions, animates, and draws a gene-list slot icon until the panel scrolls or closes." }
 Battle_EndEffect_800ADCA4 = { addr = 0x800ADCA4, type = "func", source = "Effect_Reset only; byte twin of the named bmagic Effect_End routines" }
 Battle_RunCommandGridIcon = { addr = 0x800ADCC4, type = "func", source = "runs g_BattleCommandGridIconStepHandlers through Battle_DispatchEffect" }
 Battle_CommandGridIconStart = { addr = 0x800ADD44, type = "func", source = "first step of g_BattleCommandGridIconStepHandlers" }
@@ -384,8 +421,20 @@ Battle_DamageDelayWait = { addr = 0x800AE09C, type = "func", source = "counts th
 Battle_StartActionEffect = { addr = 0x800AE108, type = "func", source = "allocates the mode 2 action effect for the chosen action and its linked mode 1 effect" }
 Battle_LoadSelectionEffect = { addr = 0x800AE1F8, type = "func", source = "Loads the effect module of a battle selection: the row of g_BattleSelections that the action selects gives the EMI slot, which the loader streams in." }
 Battle_AllocActionEffect = { addr = 0x800AE260, type = "func", source = "sets the action id, allocates a battle action effect from the action table and stores its target" }
+Battle_LoadItemSelectionEffect = { addr = 0x800AE2D4, type = "func", source = "Loads the battle magic archive for an item or ability selection ID." }
 Battle_UpdateEffectMode = { addr = 0x800AE34C, type = "func", source = "runs the effect routine of the actor mode" }
 Battle_StartScreenFade_800AE390 = { addr = 0x800AE390, type = "func", source = "same body as emi/battle/battle/03@0x801E6990 Battle_StartScreenFade. Same body as emi/battle/battle/03@0x801E6990 Battle_StartScreenFade." }
+Battle_ScreenFadeOut = { addr = 0x800AE3C0, type = "func", source = "Dims the area palette tint down to -6 and advances the screen fade mode." }
+Battle_ScreenFadeWait = { addr = 0x800AE438, type = "func", source = "Waits for the active battle effect playing flag before advancing screen fade." }
+Battle_ScreenFadeIn = { addr = 0x800AE474, type = "func", source = "Restores the area palette tint back to normal brightness and ends the fade effect." }
+Battle_UpdateStatPopup = { addr = 0x800AE4D0, type = "func", source = "Runs the battler-attached stat change popup mode and draws its label quad." }
+Battle_StatPopupStart = { addr = 0x800AE574, type = "func", source = "Projects the active effect battler's position and launches the stat change popup bounce." }
+Battle_StatPopupRise = { addr = 0x800AE640, type = "func", source = "Expands the stat popup height and applies gravity through its first bounce." }
+Battle_StatPopupBounce = { addr = 0x800AE6C8, type = "func", source = "Applies gravity through the stat popup's second bounce." }
+Battle_StatPopupHold = { addr = 0x800AE728, type = "func", source = "Holds the stat popup on screen until its timer expires, then frees it." }
+Battle_UpdateSlotStatPopup = { addr = 0x800AE788, type = "func", source = "Runs the slot-indexed stat change popup mode and draws its label quad." }
+Battle_SlotStatPopupStart = { addr = 0x800AE82C, type = "func", source = "Projects the target battler slot's position and launches the stat change popup bounce." }
+Battle_DrawStatPopup = { addr = 0x800AE9C4, type = "func", source = "Draws the shadowed and foreground textured quads for a battle stat change popup." }
 Battle_TryStatChange = { addr = 0x800AED5C, type = "func", source = "Changes the battler's stat multiplier stat_index (0 power, 1 defense, 2 agility, 3 intelligence) by the action's ability power: it makes the battler the current target, copies its stats to g_BattleCalcStats and calls Battle_AddAbilityStat, which skips the change when Battle_PickAbility's roll fails; restores the target and returns true when the change lands." }
 Battle_QueueModeEffect = { addr = 0x800AEEC8, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_SelectActiveBattlerScript = { addr = 0x800AEF98, type = "func", source = "Selects the active battler's actor script for a step and payload; a party member's facing offsets the step." }
@@ -398,6 +447,7 @@ Battle_RangeStepToward = { addr = 0x800AF550, type = "func", source = "moves the
 Battle_IsInRangeDepth = { addr = 0x800AF5FC, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_IsInRange = { addr = 0x800AF66C, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_IsPointInRangeDepth = { addr = 0x800AF6B8, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_IsPointInRange = { addr = 0x800AF720, type = "func", source = "Returns true when the current effect lies within the square extent centered at a point." }
 Battle_ProjectRange = { addr = 0x800AF764, type = "func", source = "Projects the battle range to the screen." }
 Battle_FadePoisonedBattler = { addr = 0x800AF814, type = "func", source = "Starts the palette fade of the battler at battler_index when it is poisoned: party members 0 to 2 from g_Game.members, enemies from g_BattleEnemies; does nothing for a blocked slot." }
 Battle_SetCellPaletteStp = { addr = 0x800AF8F0, type = "func", source = "Sets bit 15 (STP) of each palette entry after the first in the palette row of the battle sprite cell." }
@@ -408,6 +458,8 @@ Battle_CopyPalette = { addr = 0x800AFC54, type = "func", source = "battle routin
 Battle_PlayActiveBattlerSE = { addr = 0x800AFC98, type = "func", source = "Plays the active battler's SEs: a party member's two effect SEs, or the enemy SE and selection voice." }
 Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", source = "Centres the battle camera on the living battlers." }
 Battle_SelectStepRule = { addr = 0x800AFF98, type = "func", source = "existing proposal: selects a battle step rule for a player battler" }
+Battle_SelectAltStepRule = { addr = 0x800B0058, type = "func", source = "Returns the active battler's alternate cast timing byte from the player, dragon, or enemy tables." }
+Battle_SetDragonBreathOffset = { addr = 0x800B0118, type = "func", source = "Sets the breath origin velocity offset from the current dragon form and facing direction." }
 Battle_UpdateChoicePanelMode = { addr = 0x800B0180, type = "func", source = "dispatches g_BattleChoicePanelModeHandlers by the panel task mode" }
 Battle_RunAPPanelStep = { addr = 0x800B01F0, type = "func", source = "dispatches the AP panel steps by the panel state" }
 Battle_APPanelOpen = { addr = 0x800B0250, type = "func", source = "sizes the panel and spawns an entry effect per occupied row" }
@@ -460,6 +512,7 @@ Battle_PanelSlideOutOption_800B250C = { addr = 0x800B250C, type = "func", source
 UI_PanelSlideLeft = { addr = 0x800B254C, type = "func", source = "Slides the menu panel to the left." }
 Battle_RunUseEquipPanel = { addr = 0x800B258C, type = "func", source = "slot 5 of D_800B6E08; draws Battle_DrawUseEquipBoxes" }
 Menu_DrawInventoryWindow = { addr = 0x800B25C0, type = "func", source = "Draws the inventory panel of one item category: the item rows with their counts, dimmed when the party member cannot use them and raised on the cursor rows, the category title, the held count against the capacity, the two tab runs and the scroll bar." }
+Battle_DrawAbilityListPanel = { addr = 0x800B2C90, type = "func", source = "Draws the battle ability list window, category title, rows, frame sprites, and scrollbar." }
 Menu_DrawPanelIcon = { addr = 0x800B326C, type = "func", source = "Draws one MenuIconPrim from uv/clut." }
 Battle_DrawEquipCompareWindow = { addr = 0x800B3324, type = "func", source = "battle routine; role read from the body and its callers" }
 Menu_DrawEquipChoiceWindow = { addr = 0x800B3AE8, type = "func", source = "Draws the equip list: gathers the inventory rows of the equipment slot's category (unk_09) that the party member can equip, armor only of the slot's type, into g_MenuEquipChoiceIds and g_MenuEquipChoiceCounts, then draws them with the category title, the choice count and the scroll bar." }
@@ -473,8 +526,11 @@ g_BattleItemTargetSideModeHandlers = { addr = 0x800B446C, type = "Callback", siz
 g_BattleEquipChoiceModeHandlers = { addr = 0x800B447C, type = "Callback", size = 0x10, source = "table Battle_UpdateEquipChoiceMode dispatches by g_Battle.ui_mode" }
 g_BattleEquipItemModeHandlers = { addr = 0x800B448C, type = "Callback", size = 0x14, source = "table Battle_UpdateEquipItemMode dispatches by g_Battle.ui_mode" }
 g_BattleEquipCommandModeHandlers = { addr = 0x800B44A0, type = "Callback", size = 0x10, source = "indexed by ui_mode in Battle_UpdateEquipCommandMode" }
+g_BattleEquipSlotCategories = { addr = 0x800B44B0, type = "u8", size = 0x8, source = "Item category IDs for each of the six equipment slots when equipping." }
+g_BattleUnequipSlotCategories = { addr = 0x800B44B8, type = "u8", size = 0x8, source = "Item category IDs for each of the six equipment slots when unequipping." }
 g_BattleScrollDeltas = { addr = 0x800B44C0, type = "BattleScrollDelta", size = 0x8, source = "The camera scroll step of each scroll direction; the battle scroll routines add one entry indexed by g_Battle.scroll_dir." }
 g_BattleEscapeCommandStepHandlers = { addr = 0x800B44C8, type = "Callback", size = 0xC, source = "table Battle_RunEscapeCommand dispatches by g_Battle.ui_step" }
+g_BattleEscapeFailModeHandlers = { addr = 0x800B44D4, type = "Callback", size = 0x10, source = "Mode handlers for a failed battle escape attempt." }
 g_BattleEscapeScrollModeHandlers = { addr = 0x800B44E4, type = "Callback", size = 0xC, source = "the escape scroll, its success and its end; func_8009B964 dispatches by the UI mode" }
 g_BattleEscapeThresholds = { addr = 0x800B44F0, type = "u8", size = 0x8, source = "Escape chances by party and enemy agility difference." }
 g_BattleAbilityEffectIds = { addr = 0x800B44F8, type = "u8", size = 0xE8, source = "The 232 ability effect IDs defined in battle_escape.c and indexed by action ID." }
@@ -484,6 +540,8 @@ g_BattleArmorEffectIds = { addr = 0x800B469C, type = "u8", size = 0x48, source =
 g_BattleAccessoryEffectIds = { addr = 0x800B46E4, type = "u8", size = 0x28, source = "The battle effect id of each worn accessory: g_BattleCategoryEffectIds[3] reads the row the accessory id selects; every row is zero, so no accessory has a battle effect." }
 g_BattleCategoryEffectIds = { addr = 0x800B470C, size = 0x10, source = "The battle effect id table of each inventory category, by the category byte of the action: items (g_BattleItemEffectIds), weapons, armor and accessories. Battle_ApplyQueuedHit reads the row the item id selects and runs the g_BattleItemEffects handler it names." }
 g_BattleItemEffects = { addr = 0x800B471C, type = "Callback", size = 0x208, source = "The battle item effects, one handler per effect id: the four g_BattleItemEffectIds tables name the row that selects each handler." }
+g_BattleSuperComboWeights = { addr = 0x800B4924, type = "s8", size = 0x8, source = "Per-hit damage weights (in tenths) for Super Combo." }
+g_BattleDamageRates = { addr = 0x800B492C, type = "u16", size = 0x20, source = "Damage variance percentages (0..7) and elemental resistance percentages (8..15)." }
 g_BattleElementHitRates = { addr = 0x800B494C, type = "s16", size = 0x10, source = "Hit percent of a psionic, status or death attack by the target's resistance level; -1 is a sure hit." }
 g_BattleElementDamageRates = { addr = 0x800B495C, type = "s16", size = 0x10, source = "Damage percent of a psionic, status or death attack by the target's resistance level." }
 g_BattleHolyHitRates = { addr = 0x800B496C, type = "s16", size = 0x10, source = "Hit percent of a holy roll such as Kyrie by the target's holy resistance level; -1 is a sure hit." }
@@ -504,16 +562,22 @@ g_BattleGeneLeftListModeHandlers = { addr = 0x800B4CE4, type = "Callback", size 
 g_BattleGeneGridModeHandlers = { addr = 0x800B4D00, type = "Callback", size = 0x14, source = "table Battle_UpdateGeneGrid dispatches by g_Battle.ui_mode" }
 g_BattleGeneRightListModeHandlers = { addr = 0x800B4D14, type = "Callback", size = 0x1C, source = "table Battle_UpdateGeneRightList dispatches by g_Battle.ui_mode" }
 g_BattleGeneStep6ModeHandlers = { addr = 0x800B4D30, type = "Callback", size = 0x1C, source = "table Battle_UpdateGeneStep6 dispatches by its mode, step or sub-step index" }
-D_800B4D7C = { addr = 0x800B4D7C, type = "u8", size = 0xFC, source = "Rows of 14 bytes added to the 14 bytes at D_800B6F60." }
-D_800B4E78 = { addr = 0x800B4E78, type = "u8", size = 0x19, source = "Five rows of five bytes." }
+g_DragonFormPalettes = { addr = 0x800B4D4C, type = "u8", size = 0xB, source = "Companion palette IDs for the 11 predetermined dragon forms." }
+g_DragonFormRecipes = { addr = 0x800B4D58, type = "u8", size = 0x21, source = "Three-gene recipes for the 11 predetermined dragon forms (0xFF wildcard)." }
+g_GeneAffinityRows = { addr = 0x800B4D7C, type = "u8", size = 0xFC, source = "Per-gene signed affinity deltas across the 14 gene affinity columns." }
+g_DragonBaseMultipliers = { addr = 0x800B4E78, type = "u8", size = 0x14, source = "Base stat multipliers in tenths for the four non-predetermined dragon forms." }
+g_GeneAffinityStatBonuses = { addr = 0x800B4E8C, type = "s8", size = 0x5, source = "Signed affinity-level stat bonuses in tenths." }
 s_BattleAffinityLevelBonus = { addr = 0x800B4E94, type = "u8", size = 0xF, source = "Affinity bonus by affinity level." }
+g_DragonBaseAbilities = { addr = 0x800B4EA4, type = "u8", size = 0xC, source = "Base ability IDs for the four non-predetermined dragon forms." }
+g_DragonComboAbilities = { addr = 0x800B4EB0, type = "u8", size = 0x2D, source = "Additional ability IDs granted by each of the 15 gene affinity combinations." }
 g_DragonFormStats = { addr = 0x800B4EE0, type = "DragonFormStats", size = 0x126, source = "Per-form stat multipliers and resistances, 14 bytes a form; the gene menu reads a row by slot." }
 g_BattleFormAbilityIds = { addr = 0x800B5008, type = "u8", size = 0xA8, source = "ability ids per form slot read by Battle_ApplyFormStats" }
 g_BattleJumpAttackModeHandlers = { addr = 0x800B50B0, type = "Callback", size = 0x1C, source = "modes of the type 15 jump attack" }
-D_800B50CC = { addr = 0x800B50CC, type = "Callback", size = 0x8, source = "Mode handlers of queued battle effect handler 0x10: select the facing script, then run the active effect until its mode 5 releases it." }
+g_BattleOverlayActorModeHandlers = { addr = 0x800B50CC, type = "Callback", size = 0x8, source = "Mode handlers for the overlay actor battler effect." }
 g_BattleUpdateAfterimageModeHandlers = { addr = 0x800B50D4, type = "Callback", size = 0x8, source = "table Battle_UpdateAfterimage dispatches by its mode, step or sub-step index" }
-g_BattleLearnOdds = { addr = 0x800B50DC, type = "u8", size = 0x2C, source = "The one-in-n odds of learning an ability by its learn difficulty, the high nibble of Ability.type (44-byte table including Peco's odds at +8 and battle action rows at +0x10)." }
+g_BattleLearnOdds = { addr = 0x800B50DC, type = "u8", size = 0x10, source = "One-in-n odds of learning an ability by learn difficulty (standard at +0, Peco at +8)." }
 g_BattleLearnOddsPeco = { addr = 0x800B50E4, type = "u8", size = 0x8, alias = true, source = "Peco's one-in-n odds of learning an ability by its learn difficulty; interior view of g_BattleLearnOdds + 8." }
+g_BattleAttackSounds = { addr = 0x800B50EC, type = "u16", size = 0x1C, source = "Battle attack sound effect IDs indexed by hit flag and weapon or enemy sound ID." }
 g_BattleLoadScriptedEncounterHandlers = { addr = 0x800B5108, type = "Callback", size = 0xE0, source = "table Battle_LoadScriptedEncounter dispatches by its mode, step or sub-step index" }
 g_BattleEnemyPanelOrigins = { addr = 0x800B51E8, type = "u16", size = 0x10, source = "x and y of the enemy panels per scroll direction in Battle_PlaceEnemyPanels" }
 g_BattleAIActionSlots = { addr = 0x800B51F8, type = "u8", size = 0x24, source = "per enemy choice_ai, four 2-bit action types packed in a byte; the enemy AI picks one with a random 2-bit shift." }
@@ -528,11 +592,13 @@ g_BattlePanelUV = { addr = 0x800B6C04, type = "u8", size = 0x24, source = "Textu
 s_BattleCellRowCount = { addr = 0x800B6C28, type = "u8", size = 0x8, source = "Battle_SetCellPaletteStp, Battle_ClearCellPaletteStp and Battle_CopyCellPalette bound the sprite-cell row copy at this byte times 16" }
 s_BattleCellRowDivisor = { addr = 0x800B6C30, type = "u8", size = 0x8, source = "Battle_SetCellPaletteStp, Battle_ClearCellPaletteStp, Battle_ClearCellPaletteEntry and Battle_CopyCellPalette divide the sprite cell value by this byte" }
 s_BattleCellRowScale = { addr = 0x800B6C38, type = "u8", size = 0x8, source = "Battle_SetCellPaletteStp, Battle_ClearCellPaletteStp, Battle_ClearCellPaletteEntry and Battle_CopyCellPalette scale the cell remainder by this byte for the palette bank offset" }
-D_800B6C40 = { addr = 0x800B6C40, type = "u8", size = 0xC, source = "func_800AFF98 returns this row for a player battler, keyed by D_80145F09[battler][0]" }
-D_800B6C4C = { addr = 0x800B6C4C, type = "u8", size = 0x1C, source = "func_800AFF98 returns this row for a flagged player battler, keyed by g_DragonForm" }
-D_800B6C68 = { addr = 0x800B6C68, type = "u8", size = 0xC, source = "func_800B0058 returns this row for a player battler, keyed by D_80145F09[battler][0]" }
-D_800B6C74 = { addr = 0x800B6C74, type = "u8", size = 0x1C, source = "func_800B0058 returns this row for a flagged player battler, keyed by g_DragonForm" }
-D_800B6D00 = { addr = 0x800B6D00, type = "u8", size = 0x1C, source = "func_800B0118 selects a D_800B6C90 offset pair through this byte, keyed by g_DragonForm" }
+g_BattlePlayerStepRules = { addr = 0x800B6C40, type = "u8", size = 0xC, source = "Per-character cast timing bytes for player battlers." }
+g_BattleDragonStepRules = { addr = 0x800B6C4C, type = "u8", size = 0x1C, source = "Per-dragon-form cast timing bytes." }
+g_BattlePlayerAltStepRules = { addr = 0x800B6C68, type = "u8", size = 0xC, source = "Per-character alternate cast timing bytes for player battlers." }
+g_BattleDragonAltStepRules = { addr = 0x800B6C74, type = "u8", size = 0x1C, source = "Per-dragon-form alternate cast timing bytes." }
+g_BattleDragonBreathOffsets = { addr = 0x800B6C90, type = "BattleLocalOffsets", size = 0x70, source = "Breath origin velocity offsets per dragon breath group and facing." }
+g_BattleDragonBreathGroups = { addr = 0x800B6D00, type = "u8", size = 0x1C, source = "Maps each dragon form ID to its breath origin offset group." }
+g_BattleAPLabel = { addr = 0x800B6D1C, type = "u32", size = 0x4, source = "ASCII AP label drawn in the Dragon Gene AP cost box." }
 g_BattleChoiceBoxMarker = { addr = 0x800B6D20, type = "u16", size = 0x8, source = "sprite run Battle_DrawChoiceBoxes draws on every box that is not fixed" }
 g_BattleChoiceFixedMarker = { addr = 0x800B6D28, type = "u16", size = 0x8, source = "sprite run Battle_DrawChoiceBoxes draws on the box the selection has fixed" }
 g_BattleChoiceLabels = { addr = 0x800B6D30, type = "u8", size = 0x12, source = "the three choice box labels Data, Pick and Best, three words each; read only by Battle_DrawChoiceBoxes" }
@@ -553,14 +619,21 @@ g_BattleAbilityListPanelStepHandlers = { addr = 0x800B6E34, type = "Callback", s
 g_BattleEquipComparePanelStepHandlers = { addr = 0x800B6E40, type = "Callback", size = 0x10, source = "steps of the equip compare panel" }
 g_BattleEquipChoicePanelStepHandlers = { addr = 0x800B6E50, type = "Callback", size = 0x10, source = "table Battle_UpdateEquipChoicePanel dispatches by its mode, step or sub-step index" }
 g_MenuInventoryTitles = { addr = 0x800B6E88, size = 0x14, source = "the inventory panel's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
+g_BattleAbilityTitles = { addr = 0x800B6EC4, type = "char*", size = 0x10, source = "Category header labels (HEAL, ASSIST, ATTACK, SKILL) for the battle ability list." }
+g_BattleDragonTitle = { addr = 0x800B6ED4, type = "char*", size = 0x4, source = "DRAGON header label pointer for the battle ability list." }
 g_MenuEquipTitles = { addr = 0x800B6F28, size = 0x14, source = "the equip list's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
 s_BattlePanelUseLabel = { addr = 0x800B6F3C, type = "char", size = 0x4, source = "Label for the use entry of a battle panel." }
 s_BattlePanelEquipLabel = { addr = 0x800B6F40, type = "char", size = 0x5, source = "Label for the equip entry of a battle panel." }
 s_BattleEquipment = { addr = 0x800B6F50, type = "u8", size = 0x6, source = "The six equipment item ids of the battle panel character: weapon, shield, helmet, armor and two accessories." }
 g_BattleDragonId = { addr = 0x800B6F58, type = "u8", size = 0x1, source = "The dragon form id the gene menu selected for the battle (was BATTLE_DRAGON_ID): Battle_EnterDragonForm stores slot + 4, copies it to g_Battle.dragon_form and packs it with the companion byte at 0x800B6F5C." }
+g_BattleSelectedDragonPalette = { addr = 0x800B6F5C, type = "u8", size = 0x1, source = "Currently selected dragon palette ID during gene evaluation." }
 g_BattleGeneAffinity = { addr = 0x800B6F60, type = "s8", size = 0xE, source = "The signed affinity accumulator of the chosen genes (was BATTLE_GENE_AFFINITY): 14 columns in GeneAffinity order, summed from the gene rows of D_800B4D7C by Battle_RebuildFormAffinities." }
 g_MenuEquipChoiceIds = { addr = 0x800B6F70, type = "u8", size = 0x80, source = "the item ids of the equip list: the inventory rows the party member can equip in the chosen slot, then zeros" }
 g_MenuEquipChoiceCounts = { addr = 0x800B6FF0, type = "u8", size = 0x80, source = "the held counts of the g_MenuEquipChoiceIds rows" }
+g_BattleGeneGrid = { addr = 0x800B7070, type = "u8", size = 0x18, source = "Availability flags for the 18 Dragon Gene slots arranged in a 3x6 grid." }
+g_BattleGeneSlotStates = { addr = 0x800B7088, type = "u8", size = 0x24, source = "Per-gene slot state bytes cleared when the Dragon Gene panel opens." }
+g_BattleGeneListScrollItems = { addr = 0x800B70AC, type = "u8", size = 0xC, source = "Scrollbar occupancy array for the six saved gene-list rows." }
+g_BattleCommandGridScrollItems = { addr = 0x800B70B8, type = "u8", size = 0xC, source = "Scrollbar occupancy array for the twelve command-grid rows." }
 g_BattleBossModule = { addr = 0x800C19A8, alias = true, source = "start of the boss image an archive loads; selection rows now reference func_800C19A8/func_800C19C4 directly." }
 g_BattleEnemyEvents = { addr = 0x800E407C, type = "u8", alias = true, source = "The event packets of each enemy type record of the encounter block, one 0x88-byte record per type; Battle_TriggerEnemyEvents walks them." }
 g_BattleAbilityCursors = { addr = 0x801454F4, type = "u8", size = 0x9, alias = true, field = "g_SaveData.battle_ability_cursors", source = "Saved group, first row and cursor for each of the three party slots." }

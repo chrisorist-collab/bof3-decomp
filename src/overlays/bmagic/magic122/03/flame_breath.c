@@ -101,7 +101,7 @@ MATCH static void BMagic_FlameBreathBeamAim(void) {
         WorldPos_Copy(&work->pos, &battler->pos);
         Battle_ProjectRange();
         if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
-            func_800B0118();
+            Battle_SetDragonBreathOffset();
         } else {
             switch (SELF(PartyMember)->facing) {
                 case 0:

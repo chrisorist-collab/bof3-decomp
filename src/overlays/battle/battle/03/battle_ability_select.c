@@ -258,7 +258,7 @@ MATCH void Battle_TurnItemName(void) {
 MATCH void Battle_TurnItemLoad(void) {
     g_BattleActiveActor->header.mode = 0xC;
     Battle_SetSlotPending(g_Battle.active_battler);
-    func_800AE2D4(g_Battle.action->ability_id);
+    Battle_LoadItemSelectionEffect(g_Battle.action->ability_id);
     g_Battle.ui_step += 1;
 }
 

@@ -10,23 +10,26 @@ static void Battle_DrawAbilityIcon(s16 x, s16 y, u8 ability_type);
 static void Battle_DrawCommandList(void);
 static void Battle_DrawSelectionFrame(s32 x_in, s32 y_in, s32 width, s32 height_in, s32 color_in, s32 mask_in);
 void        Menu_DrawInventoryWindow(MenuPanelTask* task);
-static void func_800B2C90(MenuPanelTask* task);
+static void Battle_DrawAbilityListPanel(MenuPanelTask* task);
 static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, sptr patch, u8 hide_changes, MenuPanelTask* task);
 void        Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
 static void Battle_DrawUseEquipBoxes(s16 x, s16 y, u8 selected);
 
-MATCH u8 func_800B0058(void) {
-    BATTLE_BATTLER_STEP_RULE(D_800B6C74, D_800B6C68, (&ENCOUNTER_ENEMIES[0].script_args[3]));
+/* func_800B0058 */
+MATCH u8 Battle_SelectAltStepRule(void) {
+    BATTLE_BATTLER_STEP_RULE(g_BattleDragonAltStepRules, g_BattlePlayerAltStepRules,
+                             (&ENCOUNTER_ENEMIES[0].script_args[3]));
 }
 
-MATCH void func_800B0118(void) {
+/* func_800B0118 */
+MATCH void Battle_SetDragonBreathOffset(void) {
     BattleRange* work;
     u8           table_index;
 
     work        = SELF(BattleRange);
-    table_index = D_800B6D00[g_Battle.dragon_form];
-    work->vx    = D_800B6C90[table_index].values[work->facing & 0x3][0];
-    work->vy    = D_800B6C90[table_index].values[work->facing & 0x3][1];
+    table_index = g_BattleDragonBreathGroups[g_Battle.dragon_form];
+    work->vx    = g_BattleDragonBreathOffsets[table_index].values[work->facing & 0x3][0];
+    work->vy    = g_BattleDragonBreathOffsets[table_index].values[work->facing & 0x3][1];
 }
 
 /* func_800B0180 */
@@ -54,11 +57,11 @@ MATCH void Battle_APPanelOpen(void) {
     g_UIPanelCurrent->v.gauge.w = 0x18;
     g_UIPanelCurrent->v.gauge.h = 0x11;
     for (i = 0; i < 18; i++) {
-        D_800B7088[i][0] = 0;
+        g_BattleGeneSlotStates[i][0] = 0;
     }
     for (j = 0; j < BATTLE_PARTY_CHARACTERS_COUNT; j++) {
         for (i = 0; i < 6; i++) {
-            if (D_800B7070[j][i] != 0) {
+            if (g_BattleGeneGrid[j][i] != 0) {
                 slot                             = Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 9) & BYTE_MASK;
                 g_BattleEffects[slot].cell_index = i + j * 6;
                 g_BattleEffects[slot].param.vars = i + j * 6;
@@ -137,9 +140,9 @@ MATCH static void Battle_DrawAPPanel(void) {
 
     panel_count = -(g_BattleMessageSlot->chr.ap < D_801463B8[0]) & 0x7;
     UI_TextDrawASCII((u16)(g_UIPanelCurrent->pos.vx + 136u), (u16)(g_UIPanelCurrent->pos.vy + 12u), panel_count,
-                     (u8*)(D_800B6D1C));
+                     (u8*)(g_BattleAPLabel));
 
-    TEXT_Format(g_UITextFormatBuffer, D_80096A04, D_801463B8[0]);
+    TEXT_Format(g_UITextFormatBuffer, g_BattleFormatAPCost, D_801463B8[0]);
 
     UI_TextDrawASCII((u16)(g_UIPanelCurrent->pos.vx + 160u), (u16)(g_UIPanelCurrent->pos.vy + 12u), panel_count,
                      (u8*)(g_UITextFormatBuffer));
@@ -343,9 +346,9 @@ MATCH static void Battle_DrawGeneList(void) {
     Battle_DrawTitledFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.gauge.w,
                            g_UIPanelCurrent->v.gauge.h, 0);
     for (i = 0; (i & BYTE_MASK) < 6U; i++) {
-        D_800B70AC[i & BYTE_MASK] = g_BattleTargetRows[i & BYTE_MASK].gate_03 + 1;
+        g_BattleGeneListScrollItems[i & BYTE_MASK] = g_BattleTargetRows[i & BYTE_MASK].gate_03 + 1;
     }
-    UI_ListDrawScrollbar(D_800B70AC, ((BattlePanelByteCells*)(void*)g_UIPanelCurrent)->scale,
+    UI_ListDrawScrollbar(g_BattleGeneListScrollItems, ((BattlePanelByteCells*)(void*)g_UIPanelCurrent)->scale,
                          (g_UIPanelCurrent->pos.vx + 0x80), (g_UIPanelCurrent->pos.vy + 0x18), 3,
                          ((BattlePanelByteCells*)(void*)g_UIPanelCurrent)->rows, 0x5C);
     for (i = 0; (i & BYTE_MASK) < 3U; i++) {
@@ -498,9 +501,9 @@ MATCH static void Battle_DrawCommandList(void) {
     Battle_DrawTitledFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.gauge.w,
                            g_UIPanelCurrent->v.gauge.h, 1);
     for (i = 0; (i & BYTE_MASK) < 12U; i++) {
-        D_800B70B8[i & BYTE_MASK] = D_80145518[i & BYTE_MASK].gate_03 + 1;
+        g_BattleCommandGridScrollItems[i & BYTE_MASK] = D_80145518[i & BYTE_MASK].gate_03 + 1;
     }
-    UI_ListDrawScrollbar(D_800B70B8, ((BattlePanelByteCells*)(void*)g_UIPanelCurrent)->scale,
+    UI_ListDrawScrollbar(g_BattleCommandGridScrollItems, ((BattlePanelByteCells*)(void*)g_UIPanelCurrent)->scale,
                          (g_UIPanelCurrent->pos.vx + 0x80), (g_UIPanelCurrent->pos.vy + 0x18), 3,
                          ((BattlePanelByteCells*)(void*)g_UIPanelCurrent)->rows, 0x5C);
     for (i = 0; (i & BYTE_MASK) < 3U; i++) {
@@ -577,7 +580,7 @@ MATCH static void Battle_DrawTitledFrame(s16 x, s16 y, s32 unused_a, s32 unused_
         UI_SpriteDraw(x + (i + 1) * 8, y + 120, UI_SPRITE_LIST_BOTTOM_EDGE, UI_SPRITE_ALT_PAGE);
     }
     UI_SpriteDraw(x + 8, y, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw(x + 128, y, 0x33, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(x + 128, y, BATTLE_SPRITE_TITLE_MARK_RIGHT, UI_SPRITE_ALT_PAGE);
 }
 
 /* func_800B1DAC */
@@ -716,7 +719,7 @@ MATCH static void Battle_PanelSlideOutOption(void) {
 /* func_800B2258 */
 MATCH static void Battle_UpdateAbilityListPanel(void) {
     g_BattleAbilityListPanelStepHandlers[g_UIPanelCurrent->state]();
-    func_800B2C90(g_UIPanelCurrent);
+    Battle_DrawAbilityListPanel(g_UIPanelCurrent);
 }
 
 /* func_800B22AC */
@@ -929,7 +932,8 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
 /* Draws the ability panel: the ability icons of every row, their
  * names and the frame behind them.
  */
-MATCH static void func_800B2C90(MenuPanelTask* task) {
+/* func_800B2C90 */
+MATCH static void Battle_DrawAbilityListPanel(MenuPanelTask* task) {
     Ability* ability_obj;
     u8*      types;
     u8       scroll_y;
@@ -983,9 +987,9 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
     UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 3) & HALF_MASK, 153, 20, UI_WINDOW_STYLE_PLAIN,
                   (s32)g_SaveData.window_style);
     if ((s16)task->u.addr.cells[2] != 0) {
-        text_table = D_800B6ED4;
+        text_table = g_BattleDragonTitle;
     } else {
-        text_table = D_800B6EC4[task->v.abilities.ability_type];
+        text_table = g_BattleAbilityTitles[task->v.abilities.ability_type];
     }
     UI_TextDraw((s16)((u16)task->pos.vx + 0x4E - strlen(text_table) * 4), (s16)(task->pos.vy + 7), UI_TEXT_NORMAL,
                 MENU_LABEL_LENGTH, text_table);
@@ -1031,7 +1035,7 @@ MATCH static void func_800B2C90(MenuPanelTask* task) {
     } while (index < 17);
     if ((s16)task->u.addr.cells[2] != 0) {
         UI_SpriteDraw((s16)(task->pos.vx + 8), task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
-        UI_SpriteDraw((s16)(task->pos.vx + 144), task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw((s16)(task->pos.vx + 144), task->pos.vy, BATTLE_SPRITE_TITLE_MARK_RIGHT, UI_SPRITE_ALT_PAGE);
     }
     UI_ListDrawScrollbar(Party_GetAbilities((u32)task->v.abilities.member, (u32)task->v.abilities.ability_type, 1U),
                          (u8)task->u.battle.cursor, (s16)(task->pos.vx + 0x90), (s16)(task->pos.vy + 0x18), 7, 0xA,
@@ -1154,22 +1158,25 @@ MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, sptr pat
     UI_SpriteDrawRun((s16)left, (s16)top, s_BattlePanelValueRun, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 7; i++) {
         UI_SpriteDraw((s16)left, (s16)(top + (i + 3) * 8), UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
-        UI_SpriteDraw((s16)(left + 0x78), (s16)(top + (i + 3) * 8), 8, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw((s16)(left + 0x78), (s16)(top + (i + 3) * 8), BATTLE_SPRITE_COMPARE_RIGHT_EDGE,
+                      UI_SPRITE_ALT_PAGE);
     }
     for (i = 0; i < 9; i++) {
         UI_SpriteDraw((s16)left, (s16)(top + (i + 11) * 8), UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
-        UI_SpriteDraw((s16)(left + 0x78), (s16)(top + (i + 11) * 8), 8, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw((s16)(left + 0x78), (s16)(top + (i + 11) * 8), BATTLE_SPRITE_COMPARE_RIGHT_EDGE,
+                      UI_SPRITE_ALT_PAGE);
     }
     for (i = 0; i < 14; i++) {
-        UI_SpriteDraw((s16)(left + (i + 1) * 8), (s16)(top + 0x50), 0xE, UI_SPRITE_ALT_PAGE);
-        UI_SpriteDraw((s16)(left + (i + 1) * 8), (s16)(top + 0xA0), 0x11, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw((s16)(left + (i + 1) * 8), (s16)(top + 0x50), BATTLE_SPRITE_COMPARE_MID_EDGE, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw((s16)(left + (i + 1) * 8), (s16)(top + 0xA0), BATTLE_SPRITE_COMPARE_BOTTOM_EDGE,
+                      UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw((s16)left, (s16)(top + 0x50), 0xD, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw((s16)(left + 0x78), (s16)(top + 0x50), 0xF, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw((s16)left, (s16)(top + 0xA0), 0x10, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw((s16)left, (s16)(top + 0x50), BATTLE_SPRITE_COMPARE_MID_LEFT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw((s16)(left + 0x78), (s16)(top + 0x50), BATTLE_SPRITE_COMPARE_MID_RIGHT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw((s16)left, (s16)(top + 0xA0), BATTLE_SPRITE_COMPARE_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
     x = left + 0x78;
     y = top + 0xA0;
-    UI_SpriteDraw((s16)x, (s16)y, 0x12, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw((s16)x, (s16)y, BATTLE_SPRITE_COMPARE_BOTTOM_RIGHT, UI_SPRITE_ALT_PAGE);
 }
 
 /* The battle copy of the equip list: seven visible rows and a shorter frame. */
@@ -1285,7 +1292,7 @@ MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
     }
     UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 120, UI_SPRITE_LIST_COUNT_RIGHT, UI_SPRITE_ALT_PAGE);
     UI_SpriteDraw(task->pos.vx + 8, task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw(task->pos.vx + 144, task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(task->pos.vx + 144, task->pos.vy, BATTLE_SPRITE_TITLE_MARK_RIGHT, UI_SPRITE_ALT_PAGE);
 
     UI_ListDrawScrollbar(g_MenuEquipChoiceIds, task->v.equip.first, task->pos.vx + 144, task->pos.vy + 24, 7,
                          INV_SLOTS_PER_CATEGORY, 92);
@@ -1314,10 +1321,14 @@ MATCH static void Battle_DrawUseEquipBoxes(s16 x, s16 y, u8 selected) {
                      UI_SPRITE_ALT_PAGE);
 }
 
-u8 D_800B6C68[12]                = {0x09, 0x19, 0x11, 0x0B, 0x18, 0x01, 0x30, 0x03, 0x25, 0x00, 0x21, 0x00};
-u8 D_800B6C74[28]                = {0x21, 0x16, 0x14, 0x1F, 0x03, 0x16, 0x21, 0x03, 0x03, 0x21, 0x00, 0x16, 0x14, 0x1F,
-                                    0x0D, 0x17, 0x17, 0x11, 0x11, 0x00, 0x00, 0x30, 0x30, 0x12, 0x12, 0x00, 0x00, 0x00};
-BattleLocalOffsets D_800B6C90[7] = {
+/* D_800B6C68 */
+u8 g_BattlePlayerAltStepRules[12] = {0x09, 0x19, 0x11, 0x0B, 0x18, 0x01, 0x30, 0x03, 0x25, 0x00, 0x21, 0x00};
+/* D_800B6C74 */
+u8 g_BattleDragonAltStepRules[28] = {0x21, 0x16, 0x14, 0x1F, 0x03, 0x16, 0x21, 0x03, 0x03, 0x21,
+                                     0x00, 0x16, 0x14, 0x1F, 0x0D, 0x17, 0x17, 0x11, 0x11, 0x00,
+                                     0x00, 0x30, 0x30, 0x12, 0x12, 0x00, 0x00, 0x00};
+/* D_800B6C90 */
+BattleLocalOffsets g_BattleDragonBreathOffsets[7] = {
     {0x0018, 0xFFFF, 0xFFE8, 0xFFFF, 0xFFEF, 0xFFF9, 0x0011, 0xFFF9},
     {0x0033, 0xFFF5, 0xFFCD, 0xFFF5, 0xFFCC, 0xFFEC, 0x0034, 0xFFEC},
     {0xFFFA, 0xFFD0, 0x0006, 0xFFD0, 0x0000, 0xFFD1, 0x0000, 0xFFD1},
@@ -1326,17 +1337,20 @@ BattleLocalOffsets D_800B6C90[7] = {
     {0x0021, 0x000B, 0xFFDF, 0x000B, 0xFFE4, 0xFFF2, 0x001C, 0xFFF2},
     {0x000A, 0x0000, 0xFFF6, 0x0000, 0xFFEE, 0xFFF6, 0x0012, 0xFFF6}
 };
-u8            D_800B6D00[28] = {0x00, 0x01, 0x02, 0x03, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x03,
-                                0x04, 0x00, 0x00, 0x06, 0x06, 0x00, 0x00, 0x05, 0x05, 0x00, 0x00, 0x38, 0x34, 0x66};
-volatile u32  D_800B6D1C[1]  = {0x5041};
+/* D_800B6D00 */
+u8            g_BattleDragonBreathGroups[28] = {0x00, 0x01, 0x02, 0x03, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00,
+                                                0x00, 0x00, 0x02, 0x03, 0x04, 0x00, 0x00, 0x06, 0x06, 0x00,
+                                                0x00, 0x05, 0x05, 0x00, 0x00, 0x38, 0x34, 0x66};
+/* D_800B6D1C */
+volatile u32  g_BattleAPLabel[1]             = {0x5041};
 /* D_800B6D20 */
-volatile u16  g_BattleChoiceBoxMarker[4]   = {0x0000, 0x0031, 0xFF00, 0x0000};
+volatile u16  g_BattleChoiceBoxMarker[4]     = {0x0000, 0x0031, 0xFF00, 0x0000};
 /* D_800B6D28 */
-volatile u16  g_BattleChoiceFixedMarker[4] = {0x0000, 0x0030, 0xFF00, 0x0000};
+volatile u16  g_BattleChoiceFixedMarker[4]   = {0x0000, 0x0030, 0xFF00, 0x0000};
 /* D_800B6D30 */
-u8            g_BattleChoiceLabels[3][6]   = {"Data", "Pick", "Best"};
+u8            g_BattleChoiceLabels[3][6]     = {"Data", "Pick", "Best"};
 /* D_800B6D44 */
-SpriteRunPart s_BattleFrameLeftRun[4]      = {
+SpriteRunPart s_BattleFrameLeftRun[4]        = {
     {0, 0, 11            },
     {1, 0, 20            },
     {2, 0, 12            },
@@ -1361,7 +1375,7 @@ static u8 s_gap_800B6D81_1          = 0x00;
 static u8 s_gap_800B6D81_2          = 0x80;
 
 /* Ability-panel glyph runs: x, y, glyph triples read by UI_SpriteDrawRun and
- * ending in a 0xFF glyph. func_800B2C90 picks the flag variants by
+ * ending in a 0xFF glyph. Battle_DrawAbilityListPanel picks the flag variants by
  * task->v.abilities.tabs. */
 /* D_800B6D84 */
 SpriteRunPart s_BattleAbilityLine1Run[4] = {
@@ -1472,10 +1486,15 @@ static char s_BattleAbilTitleAssist[8] = "ASSIST";
 static char s_BattleAbilTitleAttack[8] = "ATTACK";
 static char s_BattleAbilTitleSkill[8]  = "SKILL";
 static char s_BattleAbilTitleDragon[8] = "DRAGON";
-char*       D_800B6EC4[5]              = {
-    s_BattleAbilTitleHeal,  s_BattleAbilTitleAssist, s_BattleAbilTitleAttack,
-    s_BattleAbilTitleSkill, s_BattleAbilTitleDragon,
+/* D_800B6EC4 */
+char*       g_BattleAbilityTitles[4]   = {
+    s_BattleAbilTitleHeal,
+    s_BattleAbilTitleAssist,
+    s_BattleAbilTitleAttack,
+    s_BattleAbilTitleSkill,
 };
+/* D_800B6ED4 */
+char* g_BattleDragonTitle = s_BattleAbilTitleDragon;
 
 BattlePanelEquipTables s_BattlePanelEquipTables = {
     {

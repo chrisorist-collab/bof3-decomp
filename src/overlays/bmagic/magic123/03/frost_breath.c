@@ -42,7 +42,7 @@ MATCH static void BMagic_FrostBreathStart(void) {
     SELF(PartyMember)->pos.z       = g_BattleEffectBattler->pos.z;
     Battle_ProjectRange();
     if (g_Battle.active_battler < 3) {
-        func_800B0118();
+        Battle_SetDragonBreathOffset();
     } else {
         switch (SELF(PartyMember)->facing) {
             case 0:

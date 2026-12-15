@@ -73,7 +73,8 @@ MATCH void Battle_CastAirRaid(void) {
     }
 }
 
-MATCH void func_8009EC48(void) {
+/* func_8009EC48 */
+MATCH void Battle_CastShadowwalk(void) {
     volatile u16* p_flag;
     u16           flag;
     u16           saved;
@@ -167,7 +168,8 @@ MATCH void Battle_ChangeIntelligence(void) {
  * FAKE: the volatile halfword load keeps the argument load ahead of it, and the
  * plain store lets the halfword write fill the call delay slot.
  */
-MATCH void func_8009EF28(void) {
+/* func_8009EF28 */
+MATCH void Battle_CastRiskyBlow(void) {
     u16 flag_value;
     /* FAKE: pin the halfword address to v0. */
     FAKE_REG(volatile u16*, half, "v0");
@@ -555,7 +557,8 @@ MATCH void Battle_CastRest(void) {
     ptr->ap_change                      = -1;
 }
 
-MATCH void func_8009FA20(void) {
+/* func_8009FA20 */
+MATCH void Battle_DealMultiHitDamage(void) {
     u8  battler;
     u16 value;
     /* FAKE: retail keeps the enemy index in v0 and the scaled row offset in v1. */

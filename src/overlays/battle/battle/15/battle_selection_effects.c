@@ -29,7 +29,8 @@ MATCH void Battle_AllocActionEffect(u16 selection, PartyMember* payload) {
 
 /* Selection record at 0x800B65F8: a u16 id followed by the handler word. */
 
-MATCH void func_800AE2D4(u32 selection) {
+/* func_800AE2D4 */
+MATCH void Battle_LoadItemSelectionEffect(u32 selection) {
     volatile u16* flags;
     u8*           row;
     u16           value;
@@ -57,7 +58,8 @@ MATCH static void Battle_StartScreenFade_800AE390(void) {
     work->header.mode            = (work->header.mode + 1);
 }
 
-MATCH static void func_800AE3C0(void) {
+/* func_800AE3C0 */
+MATCH static void Battle_ScreenFadeOut(void) {
     PartyMember* work;
     s8           counter;
 
@@ -73,7 +75,8 @@ MATCH static void func_800AE3C0(void) {
 /* @increments byte at offset 1 of the scratchpad pointer if g_Battle.flags has bit
  * 2 set. Uses volatile casts for scratchpad access (0x1F80xxxx).
  */
-MATCH static void func_800AE438(void) {
+/* func_800AE438 */
+MATCH static void Battle_ScreenFadeWait(void) {
     volatile u8* sp_byte;
 
     if (g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) {
@@ -82,15 +85,18 @@ MATCH static void func_800AE438(void) {
     }
 }
 
-MATCH static void func_800AE474(void) {
+/* func_800AE474 */
+MATCH static void Battle_ScreenFadeIn(void) {
     EFFECT_DIM_UP();
 }
 
-MATCH void func_800AE4D0(void) {
+/* func_800AE4D0 */
+MATCH void Battle_UpdateStatPopup(void) {
     BattleRunHandlerQuad(&g_BattleSelectionEffectModeHandlers[0]);
 }
 
-MATCH void func_800AE574(void) {
+/* func_800AE574 */
+MATCH void Battle_StatPopupStart(void) {
     /* FAKE: retail keeps the projected-frame pointer in v0. */
     FAKE_REG(PartyMember*, third, "v0");
     PartyMember* first;
@@ -134,7 +140,8 @@ MATCH void func_800AE574(void) {
     last->header.mode = (last->header.mode + 1);
 }
 
-MATCH void func_800AE640(void) {
+/* func_800AE640 */
+MATCH void Battle_StatPopupRise(void) {
     /* FAKE: Pin the battle work pointer to $a0; clean C left
      * the long-lived pointer in $a1 while $a0 stayed free. */
     FAKE_REG(PartyMember*, work, "a0");
@@ -163,7 +170,8 @@ MATCH void func_800AE640(void) {
     }
 }
 
-MATCH void func_800AE6C8(void) {
+/* func_800AE6C8 */
+MATCH void Battle_StatPopupBounce(void) {
     s32          value;
     u8           counter;
     u16          total;
@@ -183,7 +191,8 @@ MATCH void func_800AE6C8(void) {
 
 /* EXE-side pointer to the shared battle state record. */
 
-MATCH void func_800AE728(void) {
+/* func_800AE728 */
+MATCH void Battle_StatPopupHold(void) {
     PartyMember* work;
     u8           next;
 
@@ -196,11 +205,13 @@ MATCH void func_800AE728(void) {
     }
 }
 
-MATCH void func_800AE788(void) {
+/* func_800AE788 */
+MATCH void Battle_UpdateSlotStatPopup(void) {
     BattleRunHandlerQuad(&g_BattleSelectionEffectModeHandlers[1]);
 }
 
-MATCH void func_800AE82C(void) {
+/* func_800AE82C */
+MATCH void Battle_SlotStatPopupStart(void) {
     PartyMember* work;
     PartyMember* member;
     PartyMember* task;
@@ -260,7 +271,8 @@ ASSERT_OFFSET(BattlePanelGeometry, origin, 0x2E);
 #define BATTLE_PANEL_CLUT_Y     (STAGE_PALETTE_Y + 26)
 
 /* Draws the two panel quads at the active battle-work origin, one normal and one dark. */
-MATCH void func_800AE9C4(u8 texture_index) {
+/* func_800AE9C4 */
+MATCH void Battle_DrawStatPopup(u8 texture_index) {
     POLY_FT4*            prim;
     u32                  tex_offset;
     s32                  mode;
@@ -500,8 +512,8 @@ static u8 s_BattleItemSelectionRow3[40] = {
 /* D_800B6BF0 */
 u8       g_BattleStatChangeStats[4]         = {0x01, 0x02, 0x00, 0x03};
 /* D_800B6BF4 */
-Callback g_BattleEffectActorModeHandlers[4] = {Battle_StartScreenFade_800AE390, func_800AE3C0, func_800AE438,
-                                               func_800AE474};
+Callback g_BattleEffectActorModeHandlers[4] = {Battle_StartScreenFade_800AE390, Battle_ScreenFadeOut,
+                                               Battle_ScreenFadeWait, Battle_ScreenFadeIn};
 /* D_800B6C04 */
 u8       g_BattlePanelUV[36]                = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x18, 0x00, 0x40, 0x00,

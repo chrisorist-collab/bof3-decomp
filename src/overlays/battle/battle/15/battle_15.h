@@ -47,23 +47,33 @@ ASSERT_PSX_SIZE(BattleGeneListStepHandlers, 0x14);
  * named in the prototypes below. */
 
 /* The actor's target slot, signed, moved by one step before the wrap helper clamps it. */
-#define ACTOR_TARGET_STEP(delta)  ((s8)g_BattleActorTurn->command.target + (delta))
+#define ACTOR_TARGET_STEP(delta)           ((s8)g_BattleActorTurn->command.target + (delta))
 
 /* Entry table at D_8014688E with its parallel id byte table at D_8014691A:
  * thirty records of stride 0x98, type 7 marks a live entry
  * (Battle_FindActorEntry, Battle_FindActorByEntry). */
 /* Removed BATTLE_ENTRY_STRIDE: use g_Actors[i] directly. */
-#define BATTLE_ENTRY_COUNT        30
+#define BATTLE_ENTRY_COUNT                 30
 /* The type byte of a live entry; the other types are unproven. */
-#define BATTLE_ENTRY_TYPE         7
+#define BATTLE_ENTRY_TYPE                  7
+
+/* Battle menu UI sprite IDs drawn on the alternate sprite page (UI_SpriteDraw). */
+#define BATTLE_SPRITE_COMPARE_RIGHT_EDGE   8
+#define BATTLE_SPRITE_COMPARE_MID_LEFT     0x0D
+#define BATTLE_SPRITE_COMPARE_MID_EDGE     0x0E
+#define BATTLE_SPRITE_COMPARE_MID_RIGHT    0x0F
+#define BATTLE_SPRITE_COMPARE_BOTTOM_LEFT  0x10
+#define BATTLE_SPRITE_COMPARE_BOTTOM_EDGE  0x11
+#define BATTLE_SPRITE_COMPARE_BOTTOM_RIGHT 0x12
+#define BATTLE_SPRITE_TITLE_MARK_RIGHT     0x33
 
 /* The hit-chance formula's quantities, in percentage points: the threshold is
  * the seeded roll's fifth over the base, capped at the max; the rate is the
  * base over the seeded roll's fifth, floored at the min. */
-#define BATTLE_HIT_THRESHOLD_BASE 50
-#define BATTLE_HIT_THRESHOLD_MAX  100
-#define BATTLE_HIT_RATE_BASE      125
-#define BATTLE_HIT_RATE_MIN       50
+#define BATTLE_HIT_THRESHOLD_BASE          50
+#define BATTLE_HIT_THRESHOLD_MAX           100
+#define BATTLE_HIT_RATE_BASE               125
+#define BATTLE_HIT_RATE_MIN                50
 
 /* Pick the battler's step rule entry from the flagged, player and enemy tables.
  * Kept: as an inline the enemy table pointer loads into $a0 before the branch
@@ -134,7 +144,7 @@ ASSERT_SIZE(BattleStatDisplayTemplate, 0x18);
 
 /* Battle-local work record (stride 0x140 at g_Game.members). Offsets 0x24..0x4B
  * are the g_Self stores in Battle_CommandGridIconStart (retail asm byte/half/word
- * widths, matching its exact twin func_800ADA4C). +0x120/+0x124/+0x128 alias
+ * widths, matching its exact twin Battle_GeneListIconStart). +0x120/+0x124/+0x128 alias
  * D_80145FB0 (u8), D_80145FB4[i].flags (u32) and D_80145FB8[i].flags
  * (u32); 0x9F..0xA3 is the element-slot byte run Battle_SumElementDamage reads. */
 /* BattlePlayerDamageStatus lives in include/game/state.h. */
@@ -284,8 +294,10 @@ FAKE_ALIAS_DECL(uptr g_BattleWorkCell);
 
 /* D_80096994 */
 extern BattleEffectStepHandlers g_BattleGeneIconStepHandlers;
-extern BattleEffectStepHandlers D_800969A0;
-extern BattleEffectStepHandlers D_800969AC;
+/* D_800969A0 */
+extern BattleEffectStepHandlers g_BattleAccessionIconStepHandlers;
+/* D_800969AC */
+extern BattleEffectStepHandlers g_BattleGeneListIconStepHandlers;
 /* D_800969B8 */
 extern BattleEffectStepHandlers g_BattleCommandGridIconStepHandlers;
 
@@ -297,7 +309,8 @@ extern BattleSelectionEffectModeHandlers g_BattleSelectionEffectModeHandlers[BAT
 extern BattleChoicePanelModeHandlers g_BattleChoicePanelModeHandlers;
 /* D_800969F8 */
 extern BattleChoicePanelStepHandlers g_BattleAPPanelStepHandlers;
-extern volatile u8                   D_80096A04[4];
+/* D_80096A04 */
+extern volatile u8                   g_BattleFormatAPCost[4];
 /* D_80096A08 */
 extern BattleChoicePanelStepHandlers g_BattleChoiceBoxesStepHandlers;
 /* D_80096A14 */
@@ -331,11 +344,14 @@ extern Callback                      g_BattleEquipItemModeHandlers[5];
 /* D_800B44A0 */
 void                                 Effect_ShakeScreen(void);
 extern Callback                      g_BattleEquipCommandModeHandlers[4];
-extern u8                            D_800B44B0[];
-extern u8                            D_800B44B8[];
+/* D_800B44B0 */
+extern u8                            g_BattleEquipSlotCategories[8];
+/* D_800B44B8 */
+extern u8                            g_BattleUnequipSlotCategories[8];
 /* D_800B44C8 */
 extern Callback                      g_BattleEscapeCommandStepHandlers[3];
-extern Callback                      D_800B44D4[4];
+/* D_800B44D4 */
+extern Callback                      g_BattleEscapeFailModeHandlers[4];
 /* D_800B44E4 */
 extern Callback                      g_BattleEscapeScrollModeHandlers[3];
 /* D_800B44F0 */
@@ -347,8 +363,10 @@ extern u8                            g_BattleAbilityEffectIds[232];
 extern u8*                           g_BattleCategoryEffectIds[4];
 /* D_800B471C */
 extern Callback                      g_BattleItemEffects[130];
-extern s8                            D_800B4924[];
-extern u16                           D_800B492C[16];
+/* D_800B4924 */
+extern s8                            g_BattleSuperComboWeights[];
+/* D_800B492C */
+extern u16                           g_BattleDamageRates[16];
 /* Overlay data and routines the sources use; names are the retail addresses. */
 /* D_800B494C */
 extern s16                           g_BattleElementHitRates[8];
@@ -380,8 +398,10 @@ extern Callback                      g_BattleGeneGridModeHandlers[5];
 extern Callback                      g_BattleGeneRightListModeHandlers[7];
 /* D_800B4D30 */
 extern Callback                      g_BattleGeneStep6ModeHandlers[7];
-extern u8                            D_800B4D7C[18][14];
-extern u8                            D_800B4E78[5][5];
+/* D_800B4D7C */
+extern u8                            g_GeneAffinityRows[GENE_ID_COUNT][GENE_AFFINITY_COUNT];
+/* D_800B4E78 */
+extern u8                            g_DragonBaseMultipliers[4][5];
 /* D_800B4E94 */
 extern u8                            s_BattleAffinityLevelBonus[3][5];
 extern DragonFormStats               g_DragonFormStats[21];
@@ -390,79 +410,90 @@ extern u8                            g_BattleFormAbilityIds[21][8];
 /* D_800B51E8 */
 extern u16                           g_BattleEnemyPanelOrigins[4][2];
 
-extern u8          D_800B70AC[];
+/* D_800B70AC */
+extern u8          g_BattleGeneListScrollItems[12];
 extern PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
 /* D_800B50B0 */
 extern Callback    g_BattleJumpAttackModeHandlers[7];
-extern Callback    D_800B50CC[2];
+/* D_800B50CC */
+extern Callback    g_BattleOverlayActorModeHandlers[2];
 /* D_800B50D4 */
 extern Callback    g_BattleUpdateAfterimageModeHandlers[2];
 /* D_800B50DC */
-extern u8          g_BattleLearnOdds[];
+extern u8          g_BattleLearnOdds[16];
 /* D_800B50E4 */
 extern u8          g_BattleLearnOddsPeco[];
-extern u16         D_800B50EC[][7];
+/* D_800B50EC */
+extern u16         g_BattleAttackSounds[2][7];
 /* D_800B5108 */
 extern Callback    g_BattleLoadScriptedEncounterHandlers[];
 /* D_800B65F8 */
 extern PORT(const) BattleSelection g_BattleSelections[];
-extern BattleSelectionAction D_800B65FC[];
 /* D_800B6BF0 */
-extern u8                    g_BattleStatChangeStats[4];
+extern u8                 g_BattleStatChangeStats[4];
 /* D_800B6BF4 */
-extern Callback              g_BattleEffectActorModeHandlers[4];
+extern Callback           g_BattleEffectActorModeHandlers[4];
 /* D_800B6C04 */
-extern u8                    g_BattlePanelUV[];
+extern u8                 g_BattlePanelUV[];
 /* D_800B6C28 */
-extern u8                    s_BattleCellRowCount[8];
+extern u8                 s_BattleCellRowCount[8];
 /* D_800B6C30 */
-extern u8                    s_BattleCellRowDivisor[8];
+extern u8                 s_BattleCellRowDivisor[8];
 /* D_800B6C38 */
-extern u8                    s_BattleCellRowScale[8];
-extern u8                    D_800B6C40[12];
-extern u8                    D_800B6C4C[28];
-extern u8                    D_800B6C68[12];
-extern u8                    D_800B6C74[28];
-extern BattleLocalOffsets    D_800B6C90[7];
-extern u8                    D_800B6D00[28];
-extern volatile u32          D_800B6D1C[1];
-extern volatile u16          g_BattleChoiceBoxMarker[4];
-extern volatile u16          g_BattleChoiceFixedMarker[4];
-extern u8                    g_BattleChoiceLabels[3][6];
-extern SpriteRunPart         s_BattleFrameLeftRun[4];
-extern SpriteRunPart         s_BattleFrameRightRun[4];
+extern u8                 s_BattleCellRowScale[8];
+/* D_800B6C40 */
+extern u8                 g_BattlePlayerStepRules[12];
+/* D_800B6C4C */
+extern u8                 g_BattleDragonStepRules[28];
+/* D_800B6C68 */
+extern u8                 g_BattlePlayerAltStepRules[12];
+/* D_800B6C74 */
+extern u8                 g_BattleDragonAltStepRules[28];
+/* D_800B6C90 */
+extern BattleLocalOffsets g_BattleDragonBreathOffsets[7];
+/* D_800B6D00 */
+extern u8                 g_BattleDragonBreathGroups[28];
+/* D_800B6D1C */
+extern volatile u32       g_BattleAPLabel[1];
+extern volatile u16       g_BattleChoiceBoxMarker[4];
+extern volatile u16       g_BattleChoiceFixedMarker[4];
+extern u8                 g_BattleChoiceLabels[3][6];
+extern SpriteRunPart      s_BattleFrameLeftRun[4];
+extern SpriteRunPart      s_BattleFrameRightRun[4];
 /* D_800B6D5C */
-extern u8                    s_BattleFrameTitles[2][5];
+extern u8                 s_BattleFrameTitles[2][5];
 /* D_800B6D68 */
-extern u8                    s_BattleAbilityIcon[25];
+extern u8                 s_BattleAbilityIcon[25];
 /* D_800B6D84 */
-extern SpriteRunPart         s_BattleAbilityLine1Run[4];
+extern SpriteRunPart      s_BattleAbilityLine1Run[4];
 /* D_800B6D90 */
-extern SpriteRunPart         s_BattleAbilityLine2Run[4];
+extern SpriteRunPart      s_BattleAbilityLine2Run[4];
 /* D_800B6D9C */
-extern SpriteRunPart         s_BattleAbilityLine1FlagRun[4];
+extern SpriteRunPart      s_BattleAbilityLine1FlagRun[4];
 /* D_800B6DA8 */
-extern SpriteRunPart         s_BattleAbilityLine2FlagRun[4];
+extern SpriteRunPart      s_BattleAbilityLine2FlagRun[4];
 /* The panel slots' palette and sprite blocks; Battle_DrawUseEquipBoxes hands their
  * addresses to func_8014F800 and UI_SpriteDrawRun. */
 /* D_800B6DCC */
-extern SpriteRunPart         s_BattlePanelSelectedMarker[2];
+extern SpriteRunPart      s_BattlePanelSelectedMarker[2];
 /* D_800B6DD4 */
-extern SpriteRunPart         s_BattlePanelUnselectedMarker[2];
+extern SpriteRunPart      s_BattlePanelUnselectedMarker[2];
 /* D_800B6DDC */
-extern SpriteRunPart         s_BattlePanelValueRun[14];
+extern SpriteRunPart      s_BattlePanelValueRun[14];
 /* D_800B6E08 */
-extern Callback              g_BattlePanelModeHandlers[6];
+extern Callback           g_BattlePanelModeHandlers[6];
 /* D_800B6E20 */
-extern Callback              g_BattleInventoryPanelStepHandlers[5];
+extern Callback           g_BattleInventoryPanelStepHandlers[5];
 /* D_800B6E34 */
-extern Callback              g_BattleAbilityListPanelStepHandlers[3];
+extern Callback           g_BattleAbilityListPanelStepHandlers[3];
 /* D_800B6E40 */
-extern Callback              g_BattleEquipComparePanelStepHandlers[4];
+extern Callback           g_BattleEquipComparePanelStepHandlers[4];
 /* D_800B6E50 */
-extern Callback              g_BattleEquipChoicePanelStepHandlers[4];
-extern char*                 D_800B6EC4[];
-extern char*                 D_800B6ED4;
+extern Callback           g_BattleEquipChoicePanelStepHandlers[4];
+/* D_800B6EC4 */
+extern char*              g_BattleAbilityTitles[4];
+/* D_800B6ED4 */
+extern char*              g_BattleDragonTitle;
 
 /* The stat labels, slot icons and slot categories inside the panel data block, then the
  * second label block. */
@@ -482,13 +513,18 @@ extern char                   s_BattlePanelUseLabel[4];
 extern char                   s_BattlePanelEquipLabel[5];
 /* D_800B6F50 */
 extern u8                     s_BattleEquipment[6];
-extern u8                     D_800B6F58;
-extern u8                     D_800B6F5C;
+/* D_800B6F58 */
+extern u8                     g_BattleDragonId;
+/* D_800B6F5C */
+extern u8                     g_BattleSelectedDragonPalette;
 /* D_800B6F60 */
 extern s8                     g_BattleGeneAffinity[GENE_AFFINITY_COUNT];
-extern u8                     D_800B7070[][6]; /* Flag bytes read back by the panel: one u8 per table entry. */
-extern u8                     D_800B7088[][2]; /* Flag bytes cleared at a two-byte stride. */
-extern u8                     D_800B70B8[];
+/* D_800B7070 */
+extern u8                     g_BattleGeneGrid[][6]; /* Flag bytes read back by the panel: one u8 per table entry. */
+/* D_800B7088 */
+extern u8                     g_BattleGeneSlotStates[18][2]; /* Flag bytes cleared at a two-byte stride. */
+/* D_800B70B8 */
+extern u8                     g_BattleCommandGridScrollItems[12];
 /* Playable-character records are byte-addressed; each typed record is 0xA4 bytes. */
 FAKE_ALIAS_DECL(volatile u32 D_80144F60[]);
 FAKE_ALIAS_DECL(u8 D_801454FD); /* plain: Battle_SelectItem stores it outside the volatile order */
@@ -522,7 +558,7 @@ FAKE_ALIAS_DECL(volatile u8 g_MenuSelectValue);
 extern u8                        D_80148656;
 /* Proven game-RAM base for battle state (0x80140000). Battle_ResetPartyStats already
  * references it through a local extern of this exact type. */
-/* Handle ring slot array: one u32 per 8-byte record (func_800A60DC writes
+/* Handle ring slot array: one u32 per 8-byte record (Battle_GeneEditPickRow writes
  * g_BattleMessages[(g_BattleMessageWriteIndex - 1) & 0xF].text). */
 extern u8*                       g_ItemCategoryIds[];
 extern u8*                       g_ItemCategoryCounts[];
@@ -591,14 +627,16 @@ void        Battle_DealHalfWeaponDamage(void);
 void        Battle_CastSnap(void);
 /* func_8009EB28 */
 void        Battle_CastAirRaid(void);
-void        func_8009EC48(void);
+/* func_8009EC48 */
+void        Battle_CastShadowwalk(void);
 /* func_8009EDB4 */
 void        Battle_CastCharge(void);
 /* func_8009EECC */
 void        Battle_CastChill(void);
 /* func_8009EF08 */
 void        Battle_ChangeIntelligence(void);
-void        func_8009EF28(void);
+/* func_8009EF28 */
+void        Battle_CastRiskyBlow(void);
 /* func_8009EFB8 */
 void        Battle_DealActionElementDamage(void);
 /* func_8009F010 */
@@ -667,7 +705,8 @@ void        Battle_InflictPoison(void);
 void        Battle_CastHowling(void);
 /* func_8009F9E0 */
 void        Battle_CastRest(void);
-void        func_8009FA20(void);
+/* func_8009FA20 */
+void        Battle_DealMultiHitDamage(void);
 /* func_8009FAE4 */
 void        Battle_CastInfluence(void);
 /* func_8009FB38 */
@@ -702,7 +741,8 @@ void        Battle_CastBackhand(void);
 void        Battle_CastTsunami(void);
 /* func_800A02E8 */
 void        Battle_CastOvum(void);
-extern void func_800A0378(void);
+/* func_800A0378 */
+extern void Battle_InflictInstantDeath(void);
 /* func_800A042C */
 void        Battle_CastJump(void);
 /* func_800A0564 */
@@ -725,8 +765,10 @@ void        Battle_CastSacrifice(void);
 void        Battle_CastCure(void);
 /* func_800A0C44 */
 void        Battle_CastTransfer(void);
-void        func_800A0C68(void);
-void        func_800A0D64(void);
+/* func_800A0C68 */
+void        Battle_CastSuperCombo(void);
+/* func_800A0D64 */
+void        Battle_CastMagicBall(void);
 /* func_800A0E68 */
 void        Battle_CastBoneDance(void);
 /* func_800A0EC4 */
@@ -746,7 +788,8 @@ void        Battle_GrantDamageImmunity(void);
 void        Battle_CastDepress(void);
 /* func_800A1B38 */
 void        Battle_CastKyrie(void);
-void        func_800A1BE4(void);
+/* func_800A1BE4 */
+void        Battle_CastFullHPBreath(void);
 /* func_800A1CB4 */
 void        Battle_CastMonopolize(void);
 /* func_800A1D84 */
@@ -763,13 +806,15 @@ void        Battle_CastVenom(void);
 void        Battle_CastDeath(void);
 /* func_800A243C */
 void        Battle_CastDragonBreath(void);
-void        func_800A250C(void);
+/* func_800A250C */
+void        Battle_InflictInkBlindness(void);
 void        Battle_LeechPowerDrain(void);
 /* func_800A2598 */
 void        Battle_CastDemonbane(void);
 /* func_800A2668 */
 void        Battle_CastParalyzer(void);
-void        func_800A26F0(void);
+/* func_800A26F0 */
+void        Battle_CastNoting(void);
 s16         Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u8 element_flag);
 /* func_800A30E8 */
 s32         Battle_CalcHeal(u8 unused, u8 battler_index);
@@ -827,7 +872,8 @@ void        Battle_UpdateDamageDelay(void);
 
 /* func_800AE108 */
 void Battle_StartActionEffect(s32 battler_index, PartyMember* work_ptr);
-void func_800AE9C4(u8 texture_index);
+/* func_800AE9C4 */
+void Battle_DrawStatPopup(u8 texture_index);
 
 /* func_800AED5C */
 u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
@@ -877,11 +923,16 @@ void Battle_CommandGridOpen(void);
 void Battle_CommandGridSlideIn(void);
 /* func_800B16D0 */
 void Battle_CommandGridSlideOut(void);
-void func_800AE574(void);
-void func_800AE640(void);
-void func_800AE6C8(void);
-void func_800AE728(void);
-void func_800AE82C(void);
+/* func_800AE574 */
+void Battle_StatPopupStart(void);
+/* func_800AE640 */
+void Battle_StatPopupRise(void);
+/* func_800AE6C8 */
+void Battle_StatPopupBounce(void);
+/* func_800AE728 */
+void Battle_StatPopupHold(void);
+/* func_800AE82C */
+void Battle_SlotStatPopupStart(void);
 void func_800C18FC(void);
 void func_800C1908(void);
 void func_800C1930(void);
@@ -1132,7 +1183,7 @@ static inline void BattleRunHandlerQuad(const BattleSelectionEffectModeHandlers*
     handlers.modes[SELF(PartyMember)->header.mode]();
     work = SELF(PartyMember);
     if ((work->header.flags != 0u) && (work->header.mode != 0u)) {
-        func_800AE9C4(work->pick.battler);
+        Battle_DrawStatPopup(work->pick.battler);
     }
 }
 

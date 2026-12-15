@@ -25,24 +25,12 @@ ModeHandlers4 g_BattleEffectModeHandlers = {
  * slot's effect_type (+0x05) here; 19 handlers, indices 0..0x12. */
 /* D_801D0CD0 */
 BattleBattlerEffectStepHandlers g_BattleBattlerEffectStepHandlers = {
-    Battle_DoNothing_801E5AEC,
-    Battle_UpdateDamageNumber,
-    Battle_UpdateScreenFlash,
-    Battle_UpdatePoseActor,
-    Battle_UpdateScreenFade,
-    Battle_DispatchScreenEffectMode,
-    Battle_UpdateAilmentActor,
-    Battle_UpdateBattlerGhost,
-    func_800C2FF4,
-    Battle_RunGeneIcon,
-    func_800AD69C,
-    Battle_DispatchAilmentMode,
-    Battle_UpdateFormChange,
-    func_800AD9CC,
-    Battle_RunCommandGridIcon,
-    Battle_UpdateJumpAttack,
-    func_800A8C60,
-    Battle_UpdateFormRestore,
+    Battle_DoNothing_801E5AEC, Battle_UpdateDamageNumber, Battle_UpdateScreenFlash,
+    Battle_UpdatePoseActor,    Battle_UpdateScreenFade,   Battle_DispatchScreenEffectMode,
+    Battle_UpdateAilmentActor, Battle_UpdateBattlerGhost, func_800C2FF4,
+    Battle_RunGeneIcon,        Battle_RunAccessionIcon,   Battle_DispatchAilmentMode,
+    Battle_UpdateFormChange,   Battle_RunGeneListIcon,    Battle_RunCommandGridIcon,
+    Battle_UpdateJumpAttack,   Battle_UpdateOverlayActor, Battle_UpdateFormRestore,
     Battle_UpdateAfterimage,
 };
 
@@ -52,7 +40,7 @@ BattleBattlerEffectStepHandlers g_BattleBattlerEffectStepHandlers = {
 BattleMagicEffectStepHandlers g_BattleMagicEffectStepHandlers = {
     Battle_DoNothing_801E5AEC,
     func_801EF2CC,
-    func_800AE788,
+    Battle_UpdateSlotStatPopup,
     func_801EF75C,
     func_801EEF08,
     func_801EF56C,
@@ -122,7 +110,7 @@ BattleMagicEffectStepHandlers g_BattleMagicEffectStepHandlers = {
     func_801EF20C,
     func_801EF8CC,
     func_801EF2D8,
-    func_800AE4D0,
+    Battle_UpdateStatPopup,
     func_801EEFD8,
     func_801EF4C4,
     func_801EEFD4,

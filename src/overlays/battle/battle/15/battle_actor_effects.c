@@ -223,14 +223,16 @@ MATCH static void Battle_JumpAttackEnd(void) {
     Effect_Reset();
 }
 
-MATCH void func_800A8C60(void) {
-    D_800B50CC[SELF(PartyMember)->header.mode]();
+/* func_800A8C60 */
+MATCH void Battle_UpdateOverlayActor(void) {
+    g_BattleOverlayActorModeHandlers[SELF(PartyMember)->header.mode]();
     if (SELF(PartyMember)->header.flags != 0) {
         Area_AddGridActor();
     }
 }
 
-MATCH static void func_800A8CC8(void) {
+/* func_800A8CC8 */
+MATCH static void Battle_OverlayActorStart(void) {
     Script_Select((SELF(PartyMember)->facing + 0x50) & BYTE_MASK);
     Battle_IsPartyMemberBlocked();
     SELF(PartyMember)->draw_layer = 3;
@@ -241,7 +243,8 @@ MATCH static void func_800A8CC8(void) {
 /* Battle-readiness helper lifted with target emi/battle/battle/03. */
 /* EXE-side pointer to the shared battle state record. */
 
-MATCH static void func_800A8D3C(void) {
+/* func_800A8D3C */
+MATCH static void Battle_OverlayActorWait(void) {
     Battle_IsPartyMemberBlocked();
     if (g_BattleEffectBattler->header.mode == 5) {
         Effect_Reset();
@@ -281,12 +284,18 @@ MATCH static void Battle_AfterimageStart(void) {
 Callback g_BattleJumpAttackModeHandlers[7] = {
     Battle_JumpAttackTakeOff,     Battle_JumpAttackWaitTakeOff, Battle_JumpAttackAscend, Battle_JumpAttackStrike,
     Battle_JumpAttackReturnStart, Battle_JumpAttackReturnArc,   Battle_JumpAttackEnd};
-Callback D_800B50CC[2]                           = {func_800A8CC8, func_800A8D3C};
+/* D_800B50CC */
+Callback g_BattleOverlayActorModeHandlers[2]     = {Battle_OverlayActorStart, Battle_OverlayActorWait};
 /* D_800B50D4 */
 Callback g_BattleUpdateAfterimageModeHandlers[2] = {Battle_AfterimageStart, Effect_ShakeScreen};
 /* D_800B50DC */
-u8       g_BattleLearnOdds[44]                   = {
-    0x01, 0x02, 0x04, 0x08, 0x0C, 0x10, 0x18, 0x30, 0x01, 0x02, 0x03, 0x06, 0x08, 0x0C, 0x12,
-    0x24, 0x02, 0x02, 0x00, 0x02, 0x00, 0x02, 0x00, 0x02, 0x02, 0x02, 0x02, 0x02, 0x00, 0x02,
-    0x03, 0x02, 0x01, 0x02, 0x01, 0x02, 0x01, 0x02, 0x03, 0x02, 0x03, 0x02, 0x01, 0x02,
+u8       g_BattleLearnOdds[16]                   = {
+    0x01, 0x02, 0x04, 0x08, 0x0C, 0x10, 0x18, 0x30, 0x01, 0x02, 0x03, 0x06, 0x08, 0x0C, 0x12, 0x24,
+};
+/* D_800B50EC */
+u16 g_BattleAttackSounds[2][7] = {
+    {EMI_SE_ID(2, 2), EMI_SE_ID(2, 0), EMI_SE_ID(2, 0), EMI_SE_ID(2, 0), EMI_SE_ID(2, 2), EMI_SE_ID(2, 2),
+     EMI_SE_ID(2, 0)},
+    {EMI_SE_ID(2, 3), EMI_SE_ID(2, 1), EMI_SE_ID(2, 1), EMI_SE_ID(2, 1), EMI_SE_ID(2, 3), EMI_SE_ID(2, 3),
+     EMI_SE_ID(2, 1)},
 };

@@ -137,7 +137,7 @@ MATCH static void BMagic_WhelpBreathStreamStart(void) {
         Battle_ProjectRange();
         g_ScratchPad.cells.halves[6] = SELF(PartyMember)->screen_x.value;
         g_ScratchPad.cells.halves[7] = SELF(PartyMember)->screen_y.value;
-        func_800B0118();
+        Battle_SetDragonBreathOffset();
         WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
         Battle_ProjectRange();
         SELF(PartyMember)->screen_x.value += SELF(PartyMember)->vars[0];

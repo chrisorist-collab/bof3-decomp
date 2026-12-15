@@ -3,6 +3,7 @@ Battle_ApplyDamageFlags = { addr = 0x800A9610, type = "func", alias = true, sour
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = "Marks the selected battlers as damaged." }
 Battle_ProjectRange = { addr = 0x800AF764, type = "func", alias = true, source = "Projects the battle range to the screen." }
 Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", alias = true, source = "Centres the battle camera on the living battlers." }
+Battle_SetDragonBreathOffset = { addr = 0x800B0118, type = "func", alias = true, source = "Defined in battle/battle/15; sets the breath origin velocity offset from the current dragon form and facing direction." }
 Battle_SlotIsBlocked = { addr = 0x801DB524, type = "func", alias = true, source = "Tells whether a battler slot can not be selected." }
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", source = "Integrates the effect velocity pairs the effect steps read; battle/03 owns the body." }
 Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true, source = "Claims a free battle effect slot." }

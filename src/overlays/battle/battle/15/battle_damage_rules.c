@@ -4,8 +4,8 @@
 
 static s16  Battle_GetElementDamage(u8 battler_index, u16 element_mask);
 static s16  Battle_SumElementDamage(u8 battler_index, u16 element_mask);
-static bool func_800A3638(s32 battler_index, s32 compare_value);
-static u8   func_800A36BC(s32 battler_index, s32 compare_value);
+static bool Battle_LacksAccessory(s32 battler_index, s32 compare_value);
+static u8   Battle_LacksHelmet(s32 battler_index, s32 compare_value);
 
 /* scales an attack's base damage by the battle damage rate and
  * variance percents, applies the active element rule modifier, a random
@@ -43,7 +43,7 @@ MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u
     }
 
     roll   = RANDOM_MASK(7);
-    damage = (damage * D_800B492C[roll]) / 10000;
+    damage = (damage * g_BattleDamageRates[roll]) / 10000;
 
     if ((BATTLER_IS_PLAYER(g_Battle.target)) && (g_SaveData.party.formation == 2) && (damage > 0)) {
         damage -= damage >> 2;
@@ -76,44 +76,44 @@ MATCH static s16 Battle_SumElementDamage(u8 battler_index, u16 element_mask) {
     if (BATTLER_IS_PLAYER(battler_index)) {
         if (element_mask & ELEM_FIRE) {
             element_index = g_Game.members[battler_index].chr.stats.resistances[0];
-            result += (s16)D_800B492C[8u + element_index];
+            result += (s16)g_BattleDamageRates[8u + element_index];
         }
         if (element_mask & ELEM_FROST) {
             element_index = g_Game.members[battler_index].chr.stats.resistances[1];
-            result += (s16)D_800B492C[8u + element_index];
+            result += (s16)g_BattleDamageRates[8u + element_index];
         }
         if (element_mask & ELEM_ELECTRIC) {
             element_index = g_Game.members[battler_index].chr.stats.resistances[2];
-            result += (s16)D_800B492C[8u + element_index];
+            result += (s16)g_BattleDamageRates[8u + element_index];
         }
         if (element_mask & ELEM_EARTH) {
             element_index = g_Game.members[battler_index].chr.stats.resistances[3];
-            result += (s16)D_800B492C[8u + element_index];
+            result += (s16)g_BattleDamageRates[8u + element_index];
         }
         if (element_mask & ELEM_WIND) {
             element_index = g_Game.members[battler_index].chr.stats.resistances[4];
-            result += (s16)D_800B492C[8u + element_index];
+            result += (s16)g_BattleDamageRates[8u + element_index];
         }
     } else {
         if (element_mask & ELEM_FIRE) {
             element_index = ENEMY_COMBATANT(battler_index).stats.resistances[0];
-            result += (s16)D_800B492C[8u + element_index];
+            result += (s16)g_BattleDamageRates[8u + element_index];
         }
         if (element_mask & ELEM_FROST) {
             element_index = ENEMY_COMBATANT(battler_index).stats.resistances[1];
-            result += (s16)D_800B492C[8u + element_index];
+            result += (s16)g_BattleDamageRates[8u + element_index];
         }
         if (element_mask & ELEM_ELECTRIC) {
             element_index = ENEMY_COMBATANT(battler_index).stats.resistances[2];
-            result += (s16)D_800B492C[8u + element_index];
+            result += (s16)g_BattleDamageRates[8u + element_index];
         }
         if (element_mask & ELEM_EARTH) {
             element_index = ENEMY_COMBATANT(battler_index).stats.resistances[3];
-            result += (s16)D_800B492C[8u + element_index];
+            result += (s16)g_BattleDamageRates[8u + element_index];
         }
         if (element_mask & ELEM_WIND) {
             element_index = ENEMY_COMBATANT(battler_index).stats.resistances[4];
-            result += (s16)D_800B492C[8u + element_index];
+            result += (s16)g_BattleDamageRates[8u + element_index];
         }
     }
 
@@ -264,7 +264,7 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
         *acc |= STATUS_UNK_1;
     }
     if (status_mask & STATUS_SLEEPING) {
-        if (func_800A3638(battler_index, 6) & BYTE_MASK) {
+        if (Battle_LacksAccessory(battler_index, 6) & BYTE_MASK) {
             if (!(status & (STATUS_UNK_11 | STATUS_SLEEPING))) {
                 Battle_CureStatus(battler_index, 0x38);
                 acc = &g_Battle.pending_status;
@@ -274,7 +274,7 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
             }
         }
     }
-    if ((status_mask & STATUS_CONFUSED) && (func_800A3638(battler_index, 8) & BYTE_MASK) &&
+    if ((status_mask & STATUS_CONFUSED) && (Battle_LacksAccessory(battler_index, 8) & BYTE_MASK) &&
         !(status & (STATUS_UNK_11 | STATUS_SLEEPING | STATUS_CONFUSED | STATUS_PARALYZED))) {
         acc = &g_Battle.pending_status;
         *acc |= STATUS_CONFUSED;
@@ -289,8 +289,8 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
             ENEMY_COMBATANT(battler_index).turn.damage_flags.value &= ~2;
         }
     }
-    if ((status_mask & STATUS_BLIND) && (func_800A3638(battler_index, 9) & BYTE_MASK) &&
-        (func_800A36BC(battler_index, 0x2B) & BYTE_MASK) &&
+    if ((status_mask & STATUS_BLIND) && (Battle_LacksAccessory(battler_index, 9) & BYTE_MASK) &&
+        (Battle_LacksHelmet(battler_index, 0x2B) & BYTE_MASK) &&
         !(status & (STATUS_UNK_11 | STATUS_BLIND | STATUS_PARALYZED))) {
         acc = &g_Battle.pending_status;
         *acc |= STATUS_BLIND;
@@ -330,7 +330,8 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
 /* @returns whether the bytes at offsets 0x86/0x87 of g_Game.current select
  * compare_value (masked); only checks when (battler_index & 0xFF) < 3.
  */
-MATCH static bool func_800A3638(s32 battler_index, s32 compare_value) {
+/* func_800A3638 */
+MATCH static bool Battle_LacksAccessory(s32 battler_index, s32 compare_value) {
     volatile u8* entry;
     s32          compare_byte;
 
@@ -344,11 +345,13 @@ MATCH static bool func_800A3638(s32 battler_index, s32 compare_value) {
     return true;
 }
 
-MATCH static s32 func_800A3688(s32 battler_index, s32 compare_value) {
+/* func_800A3688 */
+MATCH static s32 Battle_LacksArmor(s32 battler_index, s32 compare_value) {
     return Battle_CompareStatusByte(battler_index, compare_value, 0x85);
 }
 
-MATCH static u8 func_800A36BC(s32 battler_index, s32 compare_value) {
+/* func_800A36BC */
+MATCH static u8 Battle_LacksHelmet(s32 battler_index, s32 compare_value) {
     return Battle_CompareStatusByte(battler_index, compare_value, 0x84);
 }
 
@@ -728,7 +731,8 @@ MATCH void Battle_ResetPartyStats(void) {
     } while (BATTLER_IS_PLAYER(slot));
 }
 
-u16 D_800B492C[16]                = {0x0055, 0x005A, 0x005F, 0x0064, 0x0069, 0x006E, 0x0073, 0x0078,
+/* D_800B492C */
+u16 g_BattleDamageRates[16]       = {0x0055, 0x005A, 0x005F, 0x0064, 0x0069, 0x006E, 0x0073, 0x0078,
                                      0x012C, 0x00C8, 0x0064, 0x004B, 0x0032, 0x0019, 0x0000, 0xFF9C};
 /* D_800B494C */
 s16 g_BattleElementHitRates[8]    = {0xFFFF, 0x0096, 0x0064, 0x004B, 0x0032, 0x0019, 0x0000, 0x0000};

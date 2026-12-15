@@ -5,10 +5,11 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-u8 func_800B0058(void);
+/* func_800B0058 */
+u8 Battle_SelectAltStepRule(void);
 
 /* The timer reloads from the second table. */
-#define EFFECT_TIMER_RELOAD func_800B0058
+#define EFFECT_TIMER_RELOAD Battle_SelectAltStepRule
 
 /* D_801EEC04 */
 extern BMagicEffectStepHandlers g_BMagicOverlayModeHandlers;

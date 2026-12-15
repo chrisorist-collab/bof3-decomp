@@ -7,7 +7,7 @@
 /* Gene slots in the per-gene tables; EMPTY is outside the id range. */
 #define GENE_ID_COUNT           18
 
-/* Runtime dragon state: the selected id, the companion byte copied from D_800B4D4C, and the signed affinity accumulator over GENE_AFFINITY_* columns. */
+/* Runtime dragon state: the selected id, the companion byte copied from g_DragonFormPalettes, and the signed affinity accumulator over GENE_AFFINITY_* columns. */
 #define BATTLE_DRAGON_COMPANION 0x800B6F5Cu
 
 #define GENE_OBJECT_SIZE        0x01
@@ -48,7 +48,7 @@ typedef enum GeneId {
     GENE_EMPTY    = 0xFF,
 } GeneId;
 
-/* Dragon form ids the predetermined gene rows select: D_800B4D58 row + 4. */
+/* Dragon form ids the predetermined gene rows select: g_DragonFormRecipes row + 4. */
 typedef enum DragonForm {
     DRAGON_FORM_TRUE_KAISER    = 4,  /* Infinity, Trance, Radiance */
     DRAGON_FORM_TRYGON         = 5,  /* Flame, Frost, Thunder */
@@ -107,15 +107,20 @@ ASSERT_SIZE(DragonFormStats, DRAGON_FORM_STATS_SIZE);
 /* 0x800B4C7C: per-gene AP cost, 8-bit entries, padded to 0x10 bytes. */
 extern u8 g_GeneAPCosts[GENE_ID_COUNT + 2];
 /* 0x800B4D4C / 0x800B4D58: 11 predetermined forms; 0xFF is a wildcard gene and
- * the dragon id is `row + 4`. D_800B4D58 is read as [selection id][slot]. */
-extern u8 D_800B4D4C[11];
-extern u8 D_800B4D58[11][3];
+ * the dragon id is `row + 4`. g_DragonFormRecipes is read as [selection id][slot]. */
+/* D_800B4D4C */
+extern u8 g_DragonFormPalettes[11];
+/* D_800B4D58 */
+extern u8 g_DragonFormRecipes[11][3];
 /* 0x800B4E8C: affinity-level bonus in ten-point steps, indexed by
  * `clamp(affinity_level + 2, 0, 4)`. */
-extern s8 D_800B4E8C[5];
+/* D_800B4E8C */
+extern s8 g_GeneAffinityStatBonuses[5];
 /* 0x800B4EA4: base ability ids for the four non-predetermined forms. */
-extern u8 D_800B4EA4[4][3];
+/* D_800B4EA4 */
+extern u8 g_DragonBaseAbilities[4][3];
 /* 0x800B4EB0: ability ids per affinity combination, 15 rows of three. */
-extern u8 D_800B4EB0[15][3];
+/* D_800B4EB0 */
+extern u8 g_DragonComboAbilities[15][3];
 
 #endif

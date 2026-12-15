@@ -56,7 +56,7 @@ int main(void) {
     g_BattleEffectBattler = &source;
     source.pos.x.fixed = 123;
     g_Game.members[0].pos.x.fixed = 456;
-    return check(func_800AE4D0, 123) | (check(func_800AE788, 456) << 4);
+    return check(Battle_UpdateStatPopup, 123) | (check(Battle_UpdateSlotStatPopup, 456) << 4);
 }
 """
 

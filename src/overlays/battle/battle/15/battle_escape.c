@@ -66,8 +66,9 @@ MATCH static void Battle_TryEscape(void) {
     }
 }
 
-MATCH static void func_8009B44C(void) {
-    D_800B44D4[g_Battle.ui_mode]();
+/* func_8009B44C */
+MATCH static void Battle_RunEscapeFailMode(void) {
+    g_BattleEscapeFailModeHandlers[g_Battle.ui_mode]();
 }
 
 /* Seeds the battle work rows for the next phase: resets the scratch markers, folds the speed table into the
@@ -206,7 +207,8 @@ MATCH static void Battle_FailEscape(void) {
     }
 }
 
-MATCH static void func_8009B964(void) {
+/* func_8009B964 */
+MATCH static void Battle_RunEscapeSuccessMode(void) {
     g_BattleEscapeScrollModeHandlers[g_Battle.ui_mode]();
 }
 
@@ -286,8 +288,11 @@ BattleScrollDelta g_BattleScrollDeltas[4] = {
     {0,  4 }
 };
 /* D_800B44C8 */
-Callback g_BattleEscapeCommandStepHandlers[3] = {Battle_TryEscape, func_8009B44C, func_8009B964};
-Callback D_800B44D4[4] = {Battle_StartEscapeScroll, Battle_ScrollEscapeOut, Battle_ScrollEscapeBack, Battle_FailEscape};
+Callback g_BattleEscapeCommandStepHandlers[3] = {Battle_TryEscape, Battle_RunEscapeFailMode,
+                                                 Battle_RunEscapeSuccessMode};
+/* D_800B44D4 */
+Callback g_BattleEscapeFailModeHandlers[4] = {Battle_StartEscapeScroll, Battle_ScrollEscapeOut, Battle_ScrollEscapeBack,
+                                              Battle_FailEscape};
 /* D_800B44E4 */
 Callback g_BattleEscapeScrollModeHandlers[3] = {Battle_StartEscapeScroll, Battle_SucceedEscape, Battle_EndEscape};
 /* D_800B44F0 */

@@ -360,7 +360,8 @@ MATCH static void Battle_SetEquipTarget(void) {
     g_Battle.selection_latch = 1;
 }
 
-MATCH static void func_8009A0A4(void) {
+/* func_8009A0A4 */
+MATCH static void Battle_SelectEquipEnemyTarget(void) {
     s32          buttons;
     u16          type_index;
     volatile u8* dest;
@@ -402,7 +403,8 @@ MATCH static void func_8009A0A4(void) {
     }
 }
 
-MATCH static void func_8009A254(void) {
+/* func_8009A254 */
+MATCH static void Battle_SelectEquipPartyTarget(void) {
     u16 slot_data;
     s32 input;
 
@@ -506,7 +508,8 @@ MATCH static void Battle_SetItemCommandTarget(void) {
     g_Battle.selection_latch = 1;
 }
 
-MATCH static void func_8009A664(void) {
+/* func_8009A664 */
+MATCH static void Battle_ToggleEquipTargetSide(void) {
     u16 entry;
 
     entry = g_Game.members[g_BattleMessageSlot->slot].u.turn.command.id;
@@ -551,8 +554,8 @@ MATCH static void Battle_ApplyEquipment(void) {
         slot  = (u8)i;
         value = s_BattleEquipment[slot];
         if (value != 0 && value != *slots[slot]) {
-            Item_Remove(D_800B44B0[slot], value, 1, 0);
-            Item_Add(D_800B44B0[slot], *slots[slot], 1, 0);
+            Item_Remove(g_BattleEquipSlotCategories[slot], value, 1, 0);
+            Item_Add(g_BattleEquipSlotCategories[slot], *slots[slot], 1, 0);
             *slots[slot] = s_BattleEquipment[slot];
         }
     }
@@ -652,7 +655,7 @@ MATCH static bool Battle_Unequip(void) {
     if ((*slots[g_BattleEquipSlot] == 0) || (g_BattleEquipSlot == 0)) {
         return 0;
     }
-    Item_Add(D_800B44B8[g_BattleEquipSlot], *slots[g_BattleEquipSlot], 1, 0);
+    Item_Add(g_BattleUnequipSlotCategories[g_BattleEquipSlot], *slots[g_BattleEquipSlot], 1, 0);
     *slots[g_BattleEquipSlot] = 0;
     Char_RebuildStats((Character*)record);
     {
@@ -823,11 +826,13 @@ MATCH void Battle_ClearMenuPanels(void) {
 }
 
 /* D_800B448C */
-Callback g_BattleEquipItemModeHandlers[5]    = {Battle_SetEquipTarget, func_8009A0A4, func_8009A254,
-                                                Battle_ConfirmEquipItem, Battle_CancelEquipItem};
-/* D_800B44A0 */
-Callback g_BattleEquipCommandModeHandlers[4] = {Battle_SetItemCommandTarget, func_8009A664, Battle_ConfirmEquipItem,
+Callback g_BattleEquipItemModeHandlers[5]    = {Battle_SetEquipTarget, Battle_SelectEquipEnemyTarget,
+                                                Battle_SelectEquipPartyTarget, Battle_ConfirmEquipItem,
                                                 Battle_CancelEquipItem};
-u8       D_800B44B0[16]                      = {
-    0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00, 0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00,
-};
+/* D_800B44A0 */
+Callback g_BattleEquipCommandModeHandlers[4] = {Battle_SetItemCommandTarget, Battle_ToggleEquipTargetSide,
+                                                Battle_ConfirmEquipItem, Battle_CancelEquipItem};
+/* D_800B44B0 */
+u8       g_BattleEquipSlotCategories[8]      = {0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00};
+/* D_800B44B8 */
+u8       g_BattleUnequipSlotCategories[8]    = {0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00};

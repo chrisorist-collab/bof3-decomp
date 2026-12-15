@@ -90,7 +90,8 @@ MATCH void Battle_CastOvum(void) {
     g_Battle.target_record->target_flags = 1;
 }
 
-MATCH void func_800A0378(void) {
+/* func_800A0378 */
+MATCH void Battle_InflictInstantDeath(void) {
     u32 mode;
     u16 base;
     u8  flag;
@@ -337,7 +338,8 @@ MATCH void Battle_CastTransfer(void) {
 /* sums the weighted affinity of each battle slot and stores the
  *           clamped result in the active record's halfword field.
  */
-MATCH void func_800A0C68(void) {
+/* func_800A0C68 */
+MATCH void Battle_CastSuperCombo(void) {
     /* FAKE: retail reserves 8 stack bytes that no statement uses. */
     FAKE_STACK_PADS(u8, 8);
     u8* p;
@@ -356,7 +358,7 @@ MATCH void func_800A0C68(void) {
         do {
             weight = 3;
             if (i < 7) {
-                weight = D_800B4924[i];
+                weight = g_BattleSuperComboWeights[i];
             }
             value = (Battle_CalcDamage(base[0], base[0x20], BATTLE_ELEMENT_FROM_WEAPON) * weight) / 10;
             total += value;
@@ -379,7 +381,8 @@ MATCH void func_800A0C68(void) {
 /* FAKE: _nv weak views avoid the andi and hoist the loads out of the prologue. */
 /* FAKE: a second symbol forces the separate %hi/%lo load retail has. */
 
-MATCH void func_800A0D64(void) {
+/* func_800A0D64 */
+MATCH void Battle_CastMagicBall(void) {
     s32         index;
     u8          base_value;
     u8          battler;
@@ -658,7 +661,8 @@ MATCH void Battle_CastKyrie(void) {
     }
 }
 
-MATCH void func_800A1BE4(void) {
+/* func_800A1BE4 */
+MATCH void Battle_CastFullHPBreath(void) {
     Battle_SelectionDelta(1);
 }
 
@@ -787,7 +791,7 @@ MATCH void Battle_CastVenom(void) {
 MATCH void Battle_CastDeath(void) {
     g_Battle.action_type = BATTLE_ACTION_ABILITY;
     g_Battle.action_id   = ABILITY_DEATH;
-    func_800A0378();
+    Battle_InflictInstantDeath();
 }
 
 /* func_800A243C */
@@ -795,7 +799,8 @@ MATCH void Battle_CastDragonBreath(void) {
     Battle_SelectionDelta(2);
 }
 
-MATCH void func_800A250C(void) {
+/* func_800A250C */
+MATCH void Battle_InflictInkBlindness(void) {
     u8 battler_index;
     u8 selection_type;
 
@@ -863,7 +868,8 @@ MATCH void Battle_CastParalyzer(void) {
  * row (player rows 0-2, enemy rows indexed by slot-3 up to 10), then sets the
  * same flag on the active battler's row.
  */
-MATCH void func_800A26F0(void) {
+/* func_800A26F0 */
+MATCH void Battle_CastNoting(void) {
     u8 slot;
 
     Battle_MarkDamageApplied();

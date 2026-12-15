@@ -10,7 +10,8 @@
 extern BattleEffect g_BMagicThunderBreathEffects[];
 #define BMAGIC_EFFECT_SLOTS g_BMagicThunderBreathEffects
 #define BMAGIC_EFFECT_COUNT 64
-void func_800B0118(void);
+/* func_800B0118 */
+void Battle_SetDragonBreathOffset(void);
 
 void Effect_RequestTargetOnTimerZero(void);
 

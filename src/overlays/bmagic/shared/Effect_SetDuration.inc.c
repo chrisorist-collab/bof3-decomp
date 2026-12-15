@@ -1,6 +1,6 @@
 /* Reloads the effect timer (work byte 0x09) with the value EFFECT_TIMER_RELOAD returns and advances the effect step (work byte 0x02). */
 /* Effect_SetDuration (magic009 through EFFECT_TIMER_RELOAD, magic004, magic008, magic021, magic065, magic154, magic161), Effect_ReloadTimerAndStep2 (magic008). */
-/* The function whose return value reloads the timer; an image header sets it, the default is func_800AFF98 (magic009 uses func_800B0058, the second table). */
+/* The function whose return value reloads the timer; an image header sets it, the default is func_800AFF98 (magic009 uses Battle_SelectAltStepRule, the second table). */
 #ifndef EFFECT_TIMER_RELOAD
 #define EFFECT_TIMER_RELOAD func_800AFF98
 #endif

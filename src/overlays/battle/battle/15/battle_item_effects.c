@@ -154,7 +154,8 @@ MATCH static void Battle_DealNoDamage(void) {
  * type-0xFFFF materialization out of the load-delay path, so it lands in the
  * jal delay slot as retail has it.
  */
-MATCH static void func_8009DAB4(void) {
+/* func_8009DAB4 */
+MATCH static void Battle_CastNueStomp(void) {
     /* FAKE: retail keeps the enemy row index in v0. */
     FAKE_REG(u32, enemy_index, "v0");
     u8  battler;
@@ -590,7 +591,7 @@ u8*       g_BattleCategoryEffectIds[4]   = {g_BattleItemEffectIds, g_BattleWeapo
                                             g_BattleAccessoryEffectIds};
 /* D_800B471C */
 Callback  g_BattleItemEffects[130]       = {Battle_DealNoDamage,
-                                            func_8009DAB4,
+                                            Battle_CastNueStomp,
                                             Battle_CastThunderStrike,
                                             Battle_CastBoneDart,
                                             Battle_ApplyAbilityDamage,
@@ -623,11 +624,11 @@ Callback  g_BattleItemEffects[130]       = {Battle_DealNoDamage,
                                             Battle_DealHalfWeaponDamage,
                                             Battle_CastSnap,
                                             Battle_CastAirRaid,
-                                            func_8009EC48,
+                                            Battle_CastShadowwalk,
                                             Battle_CastCharge,
                                             Battle_CastChill,
                                             Battle_ChangeIntelligence,
-                                            func_8009EF28,
+                                            Battle_CastRiskyBlow,
                                             Battle_DealActionElementDamage,
                                             Battle_CastMindSword,
                                             Battle_CastFlyingKick,
@@ -662,7 +663,7 @@ Callback  g_BattleItemEffects[130]       = {Battle_DealNoDamage,
                                             Battle_InflictPoison,
                                             Battle_CastHowling,
                                             Battle_CastRest,
-                                            func_8009FA20,
+                                            Battle_DealMultiHitDamage,
                                             Battle_CastInfluence,
                                             Battle_CastWeretiger,
                                             Battle_CastSnooze,
@@ -680,7 +681,7 @@ Callback  g_BattleItemEffects[130]       = {Battle_DealNoDamage,
                                             Battle_CastBackhand,
                                             Battle_CastTsunami,
                                             Battle_CastOvum,
-                                            func_800A0378,
+                                            Battle_InflictInstantDeath,
                                             Battle_CastJump,
                                             Battle_CastDouse,
                                             Battle_CastTarget,
@@ -692,8 +693,8 @@ Callback  g_BattleItemEffects[130]       = {Battle_DealNoDamage,
                                             Battle_CastSacrifice,
                                             Battle_CastCure,
                                             Battle_CastTransfer,
-                                            func_800A0C68,
-                                            func_800A0D64,
+                                            Battle_CastSuperCombo,
+                                            Battle_CastMagicBall,
                                             Battle_CastBoneDance,
                                             Battle_CastDisembowel,
                                             Battle_GrantReprisal,
@@ -705,7 +706,7 @@ Callback  g_BattleItemEffects[130]       = {Battle_DealNoDamage,
                                             Battle_GrantDamageImmunity,
                                             Battle_CastDepress,
                                             Battle_CastKyrie,
-                                            func_800A1BE4,
+                                            Battle_CastFullHPBreath,
                                             Battle_CastMonopolize,
                                             Battle_UseMandrake,
                                             Battle_CastLastResort,
@@ -714,11 +715,12 @@ Callback  g_BattleItemEffects[130]       = {Battle_DealNoDamage,
                                             Battle_CastVenom,
                                             Battle_CastDeath,
                                             Battle_CastDragonBreath,
-                                            func_800A250C,
+                                            Battle_InflictInkBlindness,
                                             Battle_LeechPowerDrain,
                                             Battle_CastDemonbane,
                                             Battle_CastParalyzer,
-                                            func_800A26F0};
-s8        D_800B4924[8]                  = {
+                                            Battle_CastNoting};
+/* D_800B4924 */
+s8        g_BattleSuperComboWeights[8]   = {
     0x05, 0x05, 0x05, 0x04, 0x04, 0x04, 0x03, 0x03,
 };

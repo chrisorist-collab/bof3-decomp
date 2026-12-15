@@ -15,7 +15,8 @@
 extern BattleEffect D_801EFA14[];
 #define BMAGIC_EFFECT_SLOTS D_801EFA14
 #define BMAGIC_EFFECT_COUNT 32
-u32 func_800AF720(u32 start, u32 end, u32 value);
+/* func_800AF720 */
+u32 Battle_IsPointInRange(u32 start, u32 end, u32 value);
 
 /* func_800AF3A0 */
 void Battle_StepRangeToward(VECTOR pos, s16 step);

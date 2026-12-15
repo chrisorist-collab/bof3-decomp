@@ -5,6 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-void func_800B0118(void);
+/* func_800B0118 */
+void Battle_SetDragonBreathOffset(void);
 
 #endif

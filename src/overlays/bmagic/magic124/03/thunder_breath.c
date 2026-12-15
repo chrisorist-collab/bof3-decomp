@@ -42,7 +42,7 @@ MATCH static void BMagic_ThunderBreathStart(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     WorldPos_Copy(&SELF(PartyMember)->pos, &g_BattleEffectBattler->pos);
     Battle_ProjectRange();
-    func_800B0118();
+    Battle_SetDragonBreathOffset();
     SELF(PartyMember)->screen_x.value += SELF(PartyMember)->vars[0];
     SELF(PartyMember)->screen_y.value += SELF(PartyMember)->vars[1];
     SELF(PartyMember)->param.timer = 0;

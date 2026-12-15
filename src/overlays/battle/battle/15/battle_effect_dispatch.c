@@ -18,26 +18,30 @@ static void Battle_GeneIconRun(void);
 static void Battle_GeneIconPlace(void);
 static void Battle_GeneIconFindSlot(void);
 static void Battle_EndEffect(void);
-static void func_800AD71C(void);
-static void func_800AD808(void);
-static void func_800AD8D8(void);
-static void func_800AD930(void);
+static void Battle_AccessionIconStart(void);
+static void Battle_AccessionIconRun(void);
+static void Battle_AccessionIconIdle(void);
+static void Battle_AccessionIconFocus(void);
 static void Battle_EndEffect_800AD9AC(void);
-static void func_800ADA4C(void);
-static void func_800ADB74(void);
+static void Battle_GeneListIconStart(void);
+static void Battle_GeneListIconRun(void);
 static void Battle_EndEffect_800ADCA4(void);
 
 /* D_80096994 */
 BattleEffectStepHandlers g_BattleGeneIconStepHandlers = {Battle_GeneIconStart, Battle_GeneIconRun, Battle_EndEffect};
-BattleEffectStepHandlers D_800969A0                   = {func_800AD71C, func_800AD808, Battle_EndEffect_800AD9AC};
-BattleEffectStepHandlers D_800969AC                   = {func_800ADA4C, func_800ADB74, Battle_EndEffect_800ADCA4};
+/* D_800969A0 */
+BattleEffectStepHandlers g_BattleAccessionIconStepHandlers   = {Battle_AccessionIconStart, Battle_AccessionIconRun,
+                                                                Battle_EndEffect_800AD9AC};
+/* D_800969AC */
+BattleEffectStepHandlers g_BattleGeneListIconStepHandlers    = {Battle_GeneListIconStart, Battle_GeneListIconRun,
+                                                                Battle_EndEffect_800ADCA4};
 /* D_800969B8 */
 BattleEffectStepHandlers g_BattleCommandGridIconStepHandlers = {
     Battle_CommandGridIconStart, Battle_CommandGridIconUpdate, Battle_EndEffect_800ADF9C};
 /* D_800969C4 */
 BattleSelectionEffectModeHandlers g_BattleSelectionEffectModeHandlers[BATTLE_SELECTION_EFFECT_GROUP_COUNT] = {
-    {{func_800AE574, func_800AE640, func_800AE6C8, func_800AE728}},
-    {{func_800AE82C, func_800AE640, func_800AE6C8, func_800AE728}},
+    {{Battle_StatPopupStart, Battle_StatPopupRise, Battle_StatPopupBounce, Battle_StatPopupHold}},
+    {{Battle_SlotStatPopupStart, Battle_StatPopupRise, Battle_StatPopupBounce, Battle_StatPopupHold}},
 };
 /* D_800969E4 */
 BattleChoicePanelModeHandlers g_BattleChoicePanelModeHandlers = {Battle_RunAPPanelStep, Battle_RunChoiceBoxesStep,
@@ -46,7 +50,8 @@ BattleChoicePanelModeHandlers g_BattleChoicePanelModeHandlers = {Battle_RunAPPan
 /* D_800969F8 */
 BattleChoicePanelStepHandlers g_BattleAPPanelStepHandlers     = {Battle_APPanelOpen, Battle_APPanelSlideIn,
                                                                  Battle_APPanelSlideOut};
-volatile u8                   D_80096A04[4]                   = "%2d";
+/* D_80096A04 */
+volatile u8                   g_BattleFormatAPCost[4]         = "%2d";
 /* D_80096A08 */
 BattleChoicePanelStepHandlers g_BattleChoiceBoxesStepHandlers = {Battle_ChoiceBoxesOpen, Battle_ChoiceBoxesSlideIn,
                                                                  Battle_ChoiceBoxesSlideOut};
@@ -189,11 +194,13 @@ MATCH static void Battle_EndEffect(void) {
     Effect_Reset();
 }
 
-MATCH void func_800AD69C(void) {
-    Battle_DispatchEffect(&D_800969A0);
+/* func_800AD69C */
+MATCH void Battle_RunAccessionIcon(void) {
+    Battle_DispatchEffect(&g_BattleAccessionIconStepHandlers);
 }
 
-MATCH static void func_800AD71C(void) {
+/* func_800AD71C */
+MATCH static void Battle_AccessionIconStart(void) {
     volatile PartyMember* record;
     s16                   label;
     u8                    count;
@@ -225,9 +232,10 @@ MATCH static void func_800AD71C(void) {
     Area_AddActor();
 }
 
-MATCH static void func_800AD808(void) {
+/* func_800AD808 */
+MATCH static void Battle_AccessionIconRun(void) {
     PartyMember* work;
-    Callback     funcs[2] = {func_800AD8D8, func_800AD930};
+    Callback     funcs[2] = {Battle_AccessionIconIdle, Battle_AccessionIconFocus};
 
     work = SELF(PartyMember);
     funcs[work->header.step]();
@@ -245,7 +253,8 @@ MATCH static void func_800AD808(void) {
     Area_AddActor();
 }
 
-MATCH static void func_800AD8D8(void) {
+/* func_800AD8D8 */
+MATCH static void Battle_AccessionIconIdle(void) {
     PartyMember* work;
     u8           flag;
 
@@ -260,7 +269,8 @@ MATCH static void func_800AD8D8(void) {
     }
 }
 
-MATCH static void func_800AD930(void) {
+/* func_800AD930 */
+MATCH static void Battle_AccessionIconFocus(void) {
     PartyMember* work;
     u8           flag;
 
@@ -280,11 +290,13 @@ MATCH static void Battle_EndEffect_800AD9AC(void) {
     Effect_Reset();
 }
 
-MATCH void func_800AD9CC(void) {
-    Battle_DispatchEffect(&D_800969AC);
+/* func_800AD9CC */
+MATCH void Battle_RunGeneListIcon(void) {
+    Battle_DispatchEffect(&g_BattleGeneListIconStepHandlers);
 }
 
-MATCH static void func_800ADA4C(void) {
+/* func_800ADA4C */
+MATCH static void Battle_GeneListIconStart(void) {
     PartyMember* work;
     /* FAKE: retail holds the armed work pointer in a0. */
     FAKE_REG(PartyMember*, next, "a0");
@@ -322,7 +334,8 @@ MATCH static void func_800ADA4C(void) {
     work->header.mode                  = work->header.mode + 1;
 }
 
-MATCH static void func_800ADB74(void) {
+/* func_800ADB74 */
+MATCH static void Battle_GeneListIconRun(void) {
     PartyMember* work;
     BattleSlot*  entries;
     BattleSlot*  entry;

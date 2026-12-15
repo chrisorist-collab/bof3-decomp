@@ -3,9 +3,9 @@
 
 static u8   Battle_PickRandomPartySlot(u8 excluded_slot);
 static u8   Battle_PickRandomTarget(u8 excluded_slot);
-static void func_800AB570(s32 battler_index);
-static bool func_800AB470(u8 battler_index);
-static bool func_800AB4BC(s32 type_index);
+static void Battle_PickBerserkTarget(s32 battler_index);
+static bool Battle_IsReviveAbility(u8 battler_index);
+static bool Battle_IsReviveItem(s32 type_index);
 
 /* queues one battler action: allocates a queued slot, points it at
  *           the local or enemy work record, stores the signed magnitude and
@@ -137,7 +137,7 @@ MATCH void Battle_CommitCommand(s32 battler) {
     }
 after_retarget:
     if (turn->action_flags.value & BATTLER_ACTION_DRAGON_FORM_QUEUED) {
-        func_800AB570((u8)battler);
+        Battle_PickBerserkTarget((u8)battler);
         return;
     }
     battle_flags = (u8*)&g_Battle.flags;
@@ -162,7 +162,7 @@ after_retarget:
                     if (Battle_SlotIsBlocked(target) == 0) {
                         break;
                     }
-                    if ((u8)func_800AB470((u8)battler) != 0) {
+                    if ((u8)Battle_IsReviveAbility((u8)battler) != 0) {
                         break;
                     }
                     if (turn->command.target >= BATTLE_PARTY_CHARACTERS_COUNT) {
@@ -190,7 +190,7 @@ after_retarget:
             if (Battle_SlotIsBlocked(target) == 0) {
                 break;
             }
-            if ((u8)func_800AB4BC((u8)battler) != 0) {
+            if ((u8)Battle_IsReviveItem((u8)battler) != 0) {
                 break;
             }
             if (turn->command.target < BATTLE_PARTY_CHARACTERS_COUNT) {
@@ -229,7 +229,8 @@ after_retarget:
     } while (0);
 }
 
-MATCH static bool func_800AB470(u8 battler_index) {
+/* func_800AB470 */
+MATCH static bool Battle_IsReviveAbility(u8 battler_index) {
     u16 command_id;
 
     command_id = g_Game.members[battler_index].u.turn.command.id;
@@ -245,7 +246,8 @@ MATCH static bool func_800AB470(u8 battler_index) {
 /* @returns 1 if the value at the type_index row in D_80145FAA equals 0xE or
  * 0x128.
  */
-MATCH static bool func_800AB4BC(s32 type_index) {
+/* func_800AB4BC */
+MATCH static bool Battle_IsReviveItem(s32 type_index) {
     u16 command_id;
 
     command_id = g_Game.members[type_index & BYTE_MASK].u.turn.command.id;
@@ -271,7 +273,8 @@ MATCH static void Battle_PickEnemyTarget(s32 excluded_id) {
     g_Battle.target_selector = result;
 }
 
-MATCH static void func_800AB570(s32 battler_index) {
+/* func_800AB570 */
+MATCH static void Battle_PickBerserkTarget(s32 battler_index) {
     u8 index;
     u8 charge;
     u8 target;
@@ -328,13 +331,14 @@ MATCH void Battle_PlayActionSound(void) {
     row     = LOBU(g_Battle.flags) >> 7;
     battler = LOBU(g_Battle.active_battler);
     if (BATTLER_IS_PLAYER(battler)) {
-        SND_SEPlay(D_800B50EC[LOBU(g_Battle.flags) >> 7][D_801C90ED[g_Game.members[battler].chr.equip.weapon * 0x18]]);
+        SND_SEPlay(g_BattleAttackSounds[LOBU(g_Battle.flags) >> 7]
+                                       [D_801C90ED[g_Game.members[battler].chr.equip.weapon * 0x18]]);
     } else {
         /* FAKE: the out-of-range all-ones mask is an identity, but its overflow flag
          * stops fold from distributing (battler - 3) * 0x118, so the index is
          * subtracted before the multiply as in retail; found by trying rewrites; pure-C
          * best 94.55% (slot local), plain spelling 67.27%. */
-        SND_SEPlay(D_800B50EC[row][ENEMY_COMBATANT(battler).hit_sound_id]);
+        SND_SEPlay(g_BattleAttackSounds[row][ENEMY_COMBATANT(battler).hit_sound_id]);
     }
 }
 

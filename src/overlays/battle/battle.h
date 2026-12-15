@@ -250,7 +250,8 @@ void              Battle_TriggerEnemyEvents(void);
 /* func_800A4688 */
 void              Battle_UpdateGeneStep(void);
 void              Battle_UpdateJumpAttack(void);
-void              func_800A8C60(void);
+/* func_800A8C60 */
+void              Battle_UpdateOverlayActor(void);
 void              Battle_UpdateAfterimage(void);
 /* func_800A94A8 */
 u8                Battle_PickRandomLivingSlot(void);
@@ -264,18 +265,23 @@ s32               Battle_CanUseItemOnTarget(void);
 /* func_800AA8FC */
 s32               Battle_LearnSkill(void);
 void              Battle_PlayActionSound(void);
-void              func_800AD69C(void);
-void              func_800AD9CC(void);
+/* func_800AD69C */
+void              Battle_RunAccessionIcon(void);
+/* func_800AD9CC */
+void              Battle_RunGeneListIcon(void);
 /* func_800ADCC4 */
 void              Battle_RunCommandGridIcon(void);
 void              Battle_RunActionEffect(void);
 void              Battle_LoadSelectionEffect(s32 selection_index);
 void              Battle_AllocActionEffect(u16 selection, PartyMember* payload);
-void              func_800AE2D4(u32 selection);
+/* func_800AE2D4 */
+void              Battle_LoadItemSelectionEffect(u32 selection);
 /* func_800AE34C */
 void              Battle_UpdateEffectMode(void);
-void              func_800AE4D0(void);
-void              func_800AE788(void);
+/* func_800AE4D0 */
+void              Battle_UpdateStatPopup(void);
+/* func_800AE788 */
+void              Battle_UpdateSlotStatPopup(void);
 void              func_800C1814(void);
 void              func_800C1820(void);
 void              func_800C1838(void);
@@ -289,7 +295,8 @@ void              func_800C193C(void);
 void              func_800C1950(void);
 void              func_800C19E4(void);
 void              func_800C19E8(void);
-void              func_800B0118(void);
+/* func_800B0118 */
+void              Battle_SetDragonBreathOffset(void);
 /* func_80164EF8 */
 void              Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
 u8                Battle_TargetPrev(u8 slot);

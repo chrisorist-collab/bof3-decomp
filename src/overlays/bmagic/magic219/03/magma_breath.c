@@ -176,7 +176,7 @@ MATCH static void BMagic_MagmaBreathRecordFly(void) {
     SELF(PartyMember)->vars[4] = SELF(PartyMember)->vars[3];
     SELF(PartyMember)->vars[3] = ratan2(x - SELF(PartyMember)->pos.x.fixed, y - SELF(PartyMember)->pos.y.fixed);
     Battle_StepRangeToward(pos, 0x40);
-    if (func_800AF720(x, y, 0x8000) != 0) {
+    if (Battle_IsPointInRange(x, y, 0x8000) != 0) {
         SELF(PartyMember)->header.step += 1;
     } else {
         diff = (SELF(PartyMember)->vars[4] & ANGLE_MASK) - (SELF(PartyMember)->vars[3] & ANGLE_MASK);
