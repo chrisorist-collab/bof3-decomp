@@ -32,7 +32,7 @@ extern u16 D_801F4854[];
 /* The tile row of each quad shape. */
 extern u8  D_801F4858[];
 
-/* The script index and the mirror flag of each facing pair, read by func_801F3E30. */
+/* The script index and the mirror flag of each facing pair, read by Area_BlockRoomControlCrane. */
 extern u8       D_801F4A6C[];
 extern u8       D_801F4A6D[];
 /* D_801F4AC4 */
@@ -59,6 +59,10 @@ extern Area140Trigger D_801F4A84[AREA140_TRIGGER_COUNT];
 /* The cells a party member's projected position must not touch. */
 extern Vec2U16        D_801F4AB4[];
 
-s32 Area_BlockRoomStepHook(s32 entry_x, s32 entry_y);
+/* func_801F40C0 */
+void Area_BlockRoomRunSceneEvent(void);
+s32  Area_BlockRoomStepHook(s32 entry_x, s32 entry_y);
+/* func_801F4674 */
+void Area_BlockRoomEndCraneMode(void);
 
 #endif

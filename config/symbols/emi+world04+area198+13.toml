@@ -9,9 +9,18 @@ Area_StartPaletteAnimation = { addr = 0x801F2E04, type = "func", source = "frees
 Area_ActorBeginScript = { addr = 0x801F2E5C, type = "func", source = "Starts an actor script from the area table." }
 Area_ActorBeginScriptAtStart = { addr = 0x801F2F04, type = "func", source = "Starts the area script step at the cursor once the task script_pc is 2, otherwise moves the cursor back 2 to repeat the command." }
 Area_ActorFreePalette = { addr = 0x801F2FD4, type = "func", source = "Frees the palette slots owned by the running task g_Self through GFX_PaletteFreeSlotOwner; the same body is Area_ActorFreePalette in area085." }
+Area_MyriaDescendAndFade = { addr = 0x801F2FFC, type = "func", source = "Descends pos.z by -0x10/frame, cycles scripts from D_801F43AC while count < 0x80, darkens tint below -0x280, and increments g_ScriptVars[0] at -0xA00." }
+Area_MyriaSpawnEffectA6Trio = { addr = 0x801F319C, type = "func", source = "Spawns three type 0xA6 effect actors with area_slot 1, 0, and 2 owned by g_CurrentActor." }
+Area_MyriaShakeAndFlash = { addr = 0x801F3388, type = "func", source = "Oscillates actor position by D_801F43B0[counter & 0xF], spawning type 0xAC and flashing tint -0x40 when g_ScriptVars[1] is set." }
+Area_MyriaSlideToX25 = { addr = 0x801F3528, type = "func", source = "Moves the actor right along a route to TO_COORD(25) via Area_MoveActorRoute." }
 Area_PaletteFreeOnChange = { addr = 0x801F35A4, type = "func", source = "Frees the task's palette slot on area change, otherwise rewinds the script cursor to wait." }
+Area_MyriaStepDebrisSpawns = { addr = 0x801F3600, type = "func", source = "Every 8 frames when g_ScriptVars[0] >= 3, plays SE 0 every 8th spawn and spawns 1 or 2 falling debris actors." }
+Area_MyriaSpawnDebrisActor = { addr = 0x801F36B4, type = "func", source = "Spawns a falling debris field actor from D_801F43C0 at a random non-center position and increments param.value." }
+Area_MyriaSpawnEffectA7Above = { addr = 0x801F3854, type = "func", source = "Spawns a type 0xA7 effect actor at +256 Z above the current actor, retrying on the next frame if no slot is free." }
 Area_StartPaletteAnimation_801F39B4 = { addr = 0x801F39B4, type = "func", source = "frees the palette slot and starts a palette animation" }
 Area_RunMode = { addr = 0x801F3A24, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_MyriaPartAttachStart = { addr = 0x801F3A68, type = "func", source = "Initializes an attached sprite part from D_801F43D4[vars[3]] at its owner's position, sets mode 1, and syncs." }
+Area_MyriaPartAttachSync = { addr = 0x801F3B98, type = "func", source = "Copies owner actor draw state to the attached part and offsets screen coordinates by scaled D_801F43D4[vars[3]]." }
 Area_RoundSpriteCoordinate = { addr = 0x801F3DCC, type = "func", source = "Returns pair >> 16, rounded up by 1 when step is not negative and the low halfword of pair is nonzero." }
 Area_RoundSpriteCoordinate_801F3DCC = { addr = 0x801F3DCC, type = "func", alias = true, source = "Link-only name for the area198 copy of Area_RoundSpriteCoordinate; the same body at 0x8014CE48 is visible to the area198 link." }
 g_AreaMyriaFightFadeStepHandlers = { addr = 0x801F3DFC, type = "Callback", size = 0xC, source = "routine table dispatched by Area_MyriaFightFadeUpdate (Step byte)" }

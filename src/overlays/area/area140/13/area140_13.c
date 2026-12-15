@@ -6,7 +6,8 @@ static u8 Area_BlockRoomCellHook(s32 x, s32 y);
 static void Area_BlockRoomDrawGate(void);
 static void Area_BlockRoomDrawLift(s32 facing, s32 height);
 static s32  Area_BlockRoomMemberNear(s32 x, s32 y);
-static bool func_801F4058(s16 x, s16 y);
+/* func_801F4058 */
+static bool Area_BlockRoomIsCellBlocked(s16 x, s16 y);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C34 */
@@ -55,7 +56,8 @@ MATCH static void Area_BlockRoomGateWaitNear(void) {
     Area_BlockRoomDrawGate();
 }
 
-MATCH static void func_801F2E64(void) {
+/* func_801F2E64 */
+MATCH static void Area_BlockRoomGateOpen(void) {
     Actor* work;
 
     work           = SELF(Actor);
@@ -66,7 +68,8 @@ MATCH static void func_801F2E64(void) {
     Area_BlockRoomDrawGate();
 }
 
-MATCH static void func_801F2EC0(void) {
+/* func_801F2EC0 */
+MATCH static void Area_BlockRoomGateWaitAway(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -203,7 +206,8 @@ MATCH static void Area_BlockRoomLiftRaise(void) {
     Area_BlockRoomDrawLift(SELF(Actor)->direction, COORD_INT(SELF(Actor)->pos.z));
 }
 
-MATCH static void func_801F35B0(void) {
+/* func_801F35B0 */
+MATCH static void Area_BlockRoomLiftTileOverlay(void) {
     s32 column;
     s32 row;
     s32 id;
@@ -352,7 +356,8 @@ MATCH static s32 Area_BlockRoomMemberNear(s32 x, s32 y) {
     return -1;
 }
 
-MATCH static void func_801F3D4C(void) {
+/* func_801F3D4C */
+MATCH static void Area_BlockRoomAnswerControl(void) {
     s32 message;
 
     if (g_UIMessageChoice == 0) {
@@ -366,7 +371,8 @@ MATCH static void func_801F3D4C(void) {
     g_UIMessageState.request = message;
 }
 
-MATCH static void func_801F3DAC(void) {
+/* func_801F3DAC */
+MATCH static void Area_BlockRoomUnlockGateByMember(void) {
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if (g_Game.members[0].chr.character_id == CHAR_ID_MOMO || g_Game.members[0].chr.character_id == CHAR_ID_PECO ||
         g_Game.members[0].chr.character_id == CHAR_ID_RYU_ADULT) {
@@ -376,7 +382,8 @@ MATCH static void func_801F3DAC(void) {
     }
 }
 
-MATCH static void func_801F3E30(void) {
+/* func_801F3E30 */
+MATCH static void Area_BlockRoomControlCrane(void) {
     u8  shift_x;
     u8  shift_y;
     u16 x;
@@ -390,7 +397,7 @@ MATCH static void func_801F3E30(void) {
         x                      = COORD_INT(SELF(Actor)->pos.x) + (s8)shift_x;
         y                      = COORD_INT(SELF(Actor)->pos.y) + (s8)shift_y;
         if (g_Game.members[0].arg.count != 0 && g_Game.members[0].u.field.mode.unsigned_value == 1) {
-            if ((func_801F4058(x, y) & BYTE_MASK) == 0) {
+            if ((Area_BlockRoomIsCellBlocked(x, y) & BYTE_MASK) == 0) {
                 if (((u16)(x - 0x44) < 0xD) && ((u16)(y - 6) < 0xB)) {
                     g_ScriptState->steps = 2;
                     Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);
@@ -414,14 +421,16 @@ MATCH static void func_801F3E30(void) {
     }
 }
 
-MATCH static bool func_801F4058(s16 x, s16 y) {
+/* func_801F4058 */
+MATCH static bool Area_BlockRoomIsCellBlocked(s16 x, s16 y) {
     if ((Actor_IsAheadBlocked(g_CurrentActor) != 0) && ((Area_CellGetCode(x, y) & BYTE_MASK) != 0x89)) {
         return 1;
     }
     return 0;
 }
 
-MATCH void func_801F40C0(void) {
+/* func_801F40C0 */
+MATCH void Area_BlockRoomRunSceneEvent(void) {
     s32  active;
     u16  flags;
     u16* held;
@@ -562,7 +571,8 @@ MATCH static u8 Area_BlockRoomCellHook(s32 x, s32 y) {
     return 1;
 }
 
-MATCH void func_801F4674(void) {
+/* func_801F4674 */
+MATCH void Area_BlockRoomEndCraneMode(void) {
     Game_SetScriptActive();
     g_SaveData.scene_event.step = 5;
 }
@@ -604,12 +614,12 @@ MATCH static void Area_BlockRoomCountdownEnd(void) {
     Actor_Clear();
 }
 
-Callback D_801F47C4[6] = {Area_BlockRoomGateStart, Area_BlockRoomGateWaitNear, func_801F2E64,
-                          func_801F2EC0,           Area_BlockRoomGateClose,    Area_BlockRoomGateWaitFlag};
+Callback D_801F47C4[6] = {Area_BlockRoomGateStart,    Area_BlockRoomGateWaitNear, Area_BlockRoomGateOpen,
+                          Area_BlockRoomGateWaitAway, Area_BlockRoomGateClose,    Area_BlockRoomGateWaitFlag};
 
 /* D_801F47DC */
 Callback g_AreaBlockRoomLiftStepHandlers[6] = {Area_BlockRoomLiftStart,        Area_BlockRoomLiftWaitFlag,
-                                               Area_BlockRoomLiftRaise,        func_801F35B0,
+                                               Area_BlockRoomLiftRaise,        Area_BlockRoomLiftTileOverlay,
                                                Area_BlockRoomLiftWaitFlagBack, Area_BlockRoomLiftLower};
 
 SceneTrigger D_801F47F4[3] = {
@@ -674,9 +684,9 @@ u8 g_AreaSetupChain1[16] = {241, 12, 84, 208, 0, 0, 8, 253, 208, 0, 0, 9, 254, 2
 
 u8* g_AreaSetupLists[2] = {g_AreaSetupChain0, g_AreaSetupChain1};
 
-Callback g_AreaAreaScripts[2] = {func_801F3DAC, func_801F3E30};
+Callback g_AreaAreaScripts[2] = {Area_BlockRoomUnlockGateByMember, Area_BlockRoomControlCrane};
 
-Callback g_AreaSteps[1] = {func_801F3D4C};
+Callback g_AreaSteps[1] = {Area_BlockRoomAnswerControl};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

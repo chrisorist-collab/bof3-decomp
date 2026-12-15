@@ -76,7 +76,8 @@ MATCH static void Area_MyriaWorkersCueFlagWaitCue(void) {
     Area_Update();
 }
 
-MATCH static void func_801F38F0(void) {
+/* func_801F38F0 */
+MATCH static void Area_MyriaWorkersCueFlagWaitAway(void) {
     Actor* work;
 
     if (g_AreaSceneMode == 0x20) {
@@ -175,7 +176,8 @@ MATCH void Area_MyriaStationWorkersFallEffectDraw(void) {
     } while (row < 3);
 }
 
-MATCH static void func_801F3CE0(void) {
+/* func_801F3CE0 */
+MATCH static void Area_MyriaWorkersSelectLowerLiftFloor(void) {
     s8 variant;
 
     MESSAGE_REQUEST_CLEAR();
@@ -192,7 +194,8 @@ MATCH static void func_801F3CE0(void) {
     }
 }
 
-MATCH static void func_801F3D54(void) {
+/* func_801F3D54 */
+MATCH static void Area_MyriaWorkersSelectMidLiftFloor(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice != 2) {
         if (g_UIMessageChoice == 0) {
@@ -207,7 +210,8 @@ MATCH static void func_801F3D54(void) {
     }
 }
 
-MATCH static void func_801F3DD4(void) {
+/* func_801F3DD4 */
+MATCH static void Area_MyriaWorkersSelectUpperLiftFloor(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice != 2) {
         if (g_UIMessageChoice == 0) {
@@ -240,7 +244,8 @@ MATCH static void Area_MyriaWorkersSetSceneMode2(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_EndCutscene.inc.c"
 
-MATCH static void func_801F3F58(void) {
+/* func_801F3F58 */
+MATCH static void Area_MyriaWorkersPlaceTwoFloorLift(void) {
     if (g_GameCellType == 2) {
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 76)) {
             SYS_ClearFlag(g_SaveData.scene_event_flags, 76);
@@ -270,7 +275,8 @@ MATCH static void func_801F3F58(void) {
     COORD_INT(SELF(Actor)->pos.z) = 960;
 }
 
-MATCH static void func_801F4080(void) {
+/* func_801F4080 */
+MATCH static void Area_MyriaWorkersRevealTwoFloorLift(void) {
     Actor* work;
 
     work = SELF(Actor);
@@ -289,7 +295,8 @@ MATCH static void Area_MyriaWorkersSkipScriptUnlessFlag75(void) {
     }
 }
 
-MATCH void func_801F4140(void) {
+/* func_801F4140 */
+MATCH void Area_MyriaWorkersPlaceThreeFloorLift(void) {
     if (g_GameCellType == 2) {
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 74)) {
             SYS_ClearFlag(g_SaveData.scene_event_flags, 74);
@@ -329,7 +336,8 @@ MATCH void func_801F4140(void) {
     COORD_INT(SELF(Actor)->pos.z) = 960;
 }
 
-MATCH static void func_801F42C4(void) {
+/* func_801F42C4 */
+MATCH static void Area_MyriaWorkersRevealThreeFloorLift(void) {
     if (COORD_INT(SELF(Actor)->pos.z) != 960) {
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
         if (g_GameCellType == 1) {
@@ -370,7 +378,8 @@ MATCH static void Area_MyriaWorkersSetSceneMode16(void) {
     g_AreaSceneMode = 0x10;
 }
 
-MATCH void func_801F4494(void) {
+/* func_801F4494 */
+MATCH void Area_MyriaWorkersRunSceneEvent(void) {
     u8*  flag;
     u8*  mode;
     u16* countdown;
@@ -554,8 +563,8 @@ u8 D_801F4A9C[4] = {1, 255, 0, 0};
 Callback D_801F4AA0[4] = {Area_MyriaWorkersCueLiftStart, Area_MyriaWorkersCueLiftWaitCue, Area_SlideScreenX,
                           Area_Update};
 
-Callback D_801F4AB0[5] = {Area_MyriaWorkersLiftStart, Area_MyriaWorkersCueFlagWaitCue, Area_SlideScreenX, func_801F38F0,
-                          Area_SlideScreenDown16};
+Callback D_801F4AB0[5] = {Area_MyriaWorkersLiftStart, Area_MyriaWorkersCueFlagWaitCue, Area_SlideScreenX,
+                          Area_MyriaWorkersCueFlagWaitAway, Area_SlideScreenDown16};
 
 u8 D_801F4AC4[2][2] = {
     {0,  115},
@@ -1298,18 +1307,18 @@ u8 g_AreaRoutePoints[56] = {0,   0,   96,  0,   240, 254, 160, 255, 240, 255, 24
                             0,   192, 255, 240, 254, 160, 255, 96,  0,   240, 254, 96,  0,  96, 0,   240, 254, 0,   0,
                             192, 255, 224, 255, 176, 255, 96,  0,   224, 255, 80,  0,   96, 0,  224, 255, 0,   0};
 
-Callback g_AreaSteps[16] = {func_801F3CE0,
-                            func_801F3D54,
-                            func_801F3DD4,
+Callback g_AreaSteps[16] = {Area_MyriaWorkersSelectLowerLiftFloor,
+                            Area_MyriaWorkersSelectMidLiftFloor,
+                            Area_MyriaWorkersSelectUpperLiftFloor,
                             Area_AnswerStartScript,
                             Area_AnswerStartScript_801F3EB4,
                             Area_MyriaWorkersSetSceneMode2,
                             Area_EndCutscene,
-                            func_801F3F58,
-                            func_801F4080,
+                            Area_MyriaWorkersPlaceTwoFloorLift,
+                            Area_MyriaWorkersRevealTwoFloorLift,
                             Area_MyriaWorkersSkipScriptUnlessFlag75,
-                            func_801F4140,
-                            func_801F42C4,
+                            Area_MyriaWorkersPlaceThreeFloorLift,
+                            Area_MyriaWorkersRevealThreeFloorLift,
                             Area_MyriaStationWorkersSkipByCellType,
                             Area_ActorPlaceAtFocus,
                             Area_SetSceneMode1,

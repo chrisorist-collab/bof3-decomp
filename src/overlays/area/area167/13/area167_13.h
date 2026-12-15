@@ -47,6 +47,10 @@ void Area_SlideScreenX(void);
 void Area_ActorAdvanceWhenPartyAway(void);
 void Area_SlideScreenDown16(void);
 
-s32 Area_MyriaStationWorkersStartTrigger(s32 x, s32 y);
+/* func_801F4140 */
+void Area_MyriaWorkersPlaceThreeFloorLift(void);
+/* func_801F4494 */
+void Area_MyriaWorkersRunSceneEvent(void);
+s32  Area_MyriaStationWorkersStartTrigger(s32 x, s32 y);
 
 #endif

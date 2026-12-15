@@ -13,16 +13,25 @@ Area_MyriaWorkersCueLiftStart = { addr = 0x801F3624, type = "func", source = "Pl
 Area_MyriaWorkersCueLiftWaitCue = { addr = 0x801F36FC, type = "func", source = "Waits for scene mode bit 0x10, then plays a sound; port routine as evidence" }
 Area_MyriaWorkersCueFlagUpdate = { addr = 0x801F3764, type = "func", source = "Dispatches the cued flag effect's steps; port routine as evidence" }
 Area_MyriaWorkersCueFlagWaitCue = { addr = 0x801F37A8, type = "func", source = "Waits for scene mode bit 0x20, then plays a sound and sets a flag; port routine as evidence" }
+Area_MyriaWorkersCueFlagWaitAway = { addr = 0x801F38F0, type = "func", source = "Advances the cued flag lift step once g_AreaSceneMode != 0x20 and the party leader moves more than 2 cells away." }
 Area_MyriaStationWorkersFallEffectDraw = { addr = 0x801F39BC, type = "func", source = "Draws the falling effect as three widening quads in area167 (MYRIA_STATION_WORKERS, ident certain)." }
+Area_MyriaWorkersSelectLowerLiftFloor = { addr = 0x801F3CE0, type = "func", source = "Selects destination floor 1 or 2 from the lower lift menu and triggers scene event 0x20 step 0x15." }
+Area_MyriaWorkersSelectMidLiftFloor = { addr = 0x801F3D54, type = "func", source = "Selects destination floor 0 or 2 from the middle lift menu and triggers scene event 0x20 step 0x14." }
+Area_MyriaWorkersSelectUpperLiftFloor = { addr = 0x801F3DD4, type = "func", source = "Selects destination floor 0 or 1 from the upper lift menu and triggers scene event 0x20 step 0x14." }
 Area_AnswerStartScript = { addr = 0x801F3E54, type = "func", source = "AREA167_START_SCRIPT_ON_IDLE" }
 Area_AnswerStartScript_801F3EB4 = { addr = 0x801F3EB4, type = "func", source = "AREA167_START_SCRIPT_ON_IDLE" }
 Area_MyriaWorkersSetSceneMode2 = { addr = 0x801F3F14, type = "func", source = "area167 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_EndCutscene = { addr = 0x801F3F28, type = "func", source = "Clears scene event flag 0x46 (g_SceneEventFlags) and returns g_AreaSceneMode to 0." }
+Area_MyriaWorkersPlaceTwoFloorLift = { addr = 0x801F3F58, type = "func", source = "Positions the two-floor lift from cell type and flags 75/76, or switches to arrival script 4/5." }
+Area_MyriaWorkersRevealTwoFloorLift = { addr = 0x801F4080, type = "func", source = "Unhides the two-floor lift and toggles flag 75 when pos.z != 960, else skips 8 script bytes." }
 Area_MyriaWorkersSkipScriptUnlessFlag75 = { addr = 0x801F40F4, type = "func", source = "area167 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_MyriaWorkersPlaceThreeFloorLift = { addr = 0x801F4140, type = "func", source = "Positions the three-floor lift from cell type and flags 72/73/74, or switches to arrival script 7/8." }
+Area_MyriaWorkersRevealThreeFloorLift = { addr = 0x801F42C4, type = "func", source = "Unhides the three-floor lift and updates flags 72/73 by g_GameCellType when pos.z != 960, else skips 8 bytes." }
 Area_MyriaStationWorkersSkipByCellType = { addr = 0x801F43B8, type = "func", source = "Advances the script cursor by 3 by the cell type and script var 2 in area167." }
 Area_ActorPlaceAtFocus = { addr = 0x801F4434, type = "func", source = "Copies D_80147A8C, g_AreaFocusY and D_80147A94 into the actor position at bytes 0x34, 0x38 and 0x3C." }
 Area_SetSceneMode1 = { addr = 0x801F446C, type = "func", source = "Sets g_AreaSceneMode to 1." }
 Area_MyriaWorkersSetSceneMode16 = { addr = 0x801F4480, type = "func", source = "area167 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_MyriaWorkersRunSceneEvent = { addr = 0x801F4494, type = "func", source = "Runs scene event 0x20 state machine for Caer Xhan lift departure, trigger SE, lift warps, and Main Hall warp." }
 Area_TestEventTrigger = { addr = 0x801F48B4, type = "func", source = "position test that starts a scene event" }
 Area_MyriaStationWorkersStartTrigger = { addr = 0x801F4914, type = "func", source = "Sets the flag bit of the trigger record matching the two cell coordinates and starts scene event 0x20 in area167." }
 Area_MyriaWorkersInit = { addr = 0x801F49F0, type = "func", source = "raises the camera and starts the scene when flag 143 is set and 144 clear" }

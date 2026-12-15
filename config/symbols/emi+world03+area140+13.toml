@@ -4,6 +4,8 @@ jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x30, source = "T
 Area_BlockRoomGateUpdate = { addr = 0x801F2C34, type = "func", source = "Dispatches the gate effect's steps; port routine at the same address as evidence" }
 Area_BlockRoomGateStart = { addr = 0x801F2C78, type = "func", source = "Sets the gate's start state from story flag 0x54; port routine as evidence" }
 Area_BlockRoomGateWaitNear = { addr = 0x801F2D80, type = "func", source = "Waits for the leader near the gate, then plays a sound; port routine as evidence" }
+Area_BlockRoomGateOpen = { addr = 0x801F2E64, type = "func", source = "Slides the gate screen_y by -0x20 per frame until < -0xFF, advancing step and drawing the gate." }
+Area_BlockRoomGateWaitAway = { addr = 0x801F2EC0, type = "func", source = "Advances the gate step once the party leader moves more than 2 cells away, then draws the gate." }
 Area_BlockRoomGateClose = { addr = 0x801F2F7C, type = "func", source = "Moves the gate back and plays a sound at its limit; port routine as evidence" }
 Area_BlockRoomGateWaitFlag = { addr = 0x801F2FEC, type = "func", source = "Waits for story flag 0x54, then plays a sound; port routine as evidence" }
 Area_BlockRoomDrawGate = { addr = 0x801F3050, type = "func", source = "Draws the gate as a textured quad" }
@@ -11,12 +13,19 @@ Area_BlockRoomLiftUpdate = { addr = 0x801F32DC, type = "func", source = "Dispatc
 Area_BlockRoomLiftStart = { addr = 0x801F3320, type = "func", source = "Places the lift at the cell its placement names; port routine as evidence" }
 Area_BlockRoomLiftWaitFlag = { addr = 0x801F33FC, type = "func", source = "Waits for the lift's story flag and a party member near; port routine as evidence" }
 Area_BlockRoomLiftRaise = { addr = 0x801F34F4, type = "func", source = "Raises the lift until its limit; port routine as evidence" }
+Area_BlockRoomLiftTileOverlay = { addr = 0x801F35B0, type = "func", source = "Allocates cell primitive slots and applies tile quads to the two cells adjacent to the raised lift, refreshes camera, and advances step." }
 Area_BlockRoomLiftWaitFlagBack = { addr = 0x801F37C4, type = "func", source = "Waits for the story flag to change back; port routine as evidence" }
 Area_BlockRoomLiftLower = { addr = 0x801F38C4, type = "func", source = "Lowers the lift until its limit; port routine as evidence" }
 Area_BlockRoomDrawLift = { addr = 0x801F3950, type = "func", source = "Draws the six pieces of the lift variant; port routine as evidence" }
 Area_BlockRoomMemberNear = { addr = 0x801F3C44, type = "func", source = "Tells whether a party member is within reach of the lift" }
+Area_BlockRoomAnswerControl = { addr = 0x801F3D4C, type = "func", source = "Handles block-room control menu choice: 0 shows message 4, 1 starts scene event 0x29, else clears message." }
+Area_BlockRoomUnlockGateByMember = { addr = 0x801F3DAC, type = "func", source = "Unlocks the gate (flag 84) and updates cell (2, 7) palette when the party leader is Momo, Peco, or Adult Ryu." }
+Area_BlockRoomControlCrane = { addr = 0x801F3E30, type = "func", source = "Moves the block-room crane actor within bounds along the leader's facing while flag 0x66 is active and triggers Area_BlockRoomCellHook on action press." }
+Area_BlockRoomIsCellBlocked = { addr = 0x801F4058, type = "func", source = "Returns 1 when Actor_IsAheadBlocked is nonzero and the target cell code is not 0x89." }
+Area_BlockRoomRunSceneEvent = { addr = 0x801F40C0, type = "func", source = "Runs scene event 0x29 for crane mode camera zoom, pad direction remapping, exit cleanup, and block warnings." }
 Area_BlockRoomStepHook = { addr = 0x801F42F4, type = "func", source = "starts the scene step 5 when stepping on the marked cell with flag 102 set" }
 Area_BlockRoomCellHook = { addr = 0x801F4380, type = "func", source = "matches the position against the cell entries" }
+Area_BlockRoomEndCraneMode = { addr = 0x801F4674, type = "func", source = "Activates script lock and sets scene_event.step to 5 to exit crane mode." }
 Area_BlockRoomCountdownUpdate = { addr = 0x801F46A0, type = "func", source = "Dispatches the countdown effect's mode routines; port routine as evidence" }
 Area_BlockRoomCountdownStart = { addr = 0x801F46E4, type = "func", source = "Sets the timer to 210 and takes the next mode; port routine as evidence" }
 Area_BlockRoomCountdownTick = { addr = 0x801F4708, type = "func", source = "Counts the timer down, then takes the next mode; port routine as evidence" }

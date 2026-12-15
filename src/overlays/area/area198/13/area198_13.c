@@ -93,7 +93,8 @@ MATCH static void Area_StartPaletteAnimation(void) {
 
 #include "overlays/area/shared/Area_ActorFreePalette.inc.c"
 
-MATCH static void func_801F2FFC(void) {
+/* func_801F2FFC */
+MATCH static void Area_MyriaDescendAndFade(void) {
     Actor* work;
     u8     count;
     s8     tint_a;
@@ -134,7 +135,8 @@ MATCH static void func_801F2FFC(void) {
     }
 }
 
-MATCH static void func_801F319C(void) {
+/* func_801F319C */
+MATCH static void Area_MyriaSpawnEffectA6Trio(void) {
     s32 slot;
 
     slot = Actor_FindFreeSpawned() & BYTE_MASK;
@@ -160,7 +162,8 @@ MATCH static void func_801F319C(void) {
     }
 }
 
-MATCH static void func_801F3388(void) {
+/* func_801F3388 */
+MATCH static void Area_MyriaShakeAndFlash(void) {
     Actor* work;
     Actor* task;
 
@@ -197,7 +200,8 @@ MATCH static void func_801F3388(void) {
     }
 }
 
-MATCH static void func_801F3528(void) {
+/* func_801F3528 */
+MATCH static void Area_MyriaSlideToX25(void) {
     s32 diff;
 
     diff = (TO_COORD(25) - SELF(Actor)->pos.x.fixed) >> 15;
@@ -211,10 +215,13 @@ MATCH static void func_801F3528(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_PaletteFreeOnChange.inc.c"
 
-static void func_801F36B4(void);
-static void func_801F3B98(void);
+/* func_801F36B4 */
+static void Area_MyriaSpawnDebrisActor(void);
+/* func_801F3B98 */
+static void Area_MyriaPartAttachSync(void);
 
-MATCH static void func_801F3600(void) {
+/* func_801F3600 */
+MATCH static void Area_MyriaStepDebrisSpawns(void) {
     /* FAKE: the best unpinned form differs in two instructions; retail reserves eight more frame bytes. */
     FAKE_STACK_PADS(u8, 8);
 
@@ -229,16 +236,17 @@ MATCH static void func_801F3600(void) {
                 FAKE_REG(s32, sound_arg, "a0") = 0;
                 SND_SEPlay(sound_arg);
             }
-            func_801F36B4();
+            Area_MyriaSpawnDebrisActor();
             if (g_ScriptVars[0] >= 4) {
-                func_801F36B4();
+                Area_MyriaSpawnDebrisActor();
             }
         }
     }
     g_ScriptState->cursor -= 2;
 }
 
-MATCH static void func_801F36B4(void) {
+/* func_801F36B4 */
+MATCH static void Area_MyriaSpawnDebrisActor(void) {
     Actor* work;
     s16    slot;
     u8     x;
@@ -265,7 +273,8 @@ MATCH static void func_801F36B4(void) {
     work->param.value += 1;
 }
 
-MATCH static void func_801F3854(void) {
+/* func_801F3854 */
+MATCH static void Area_MyriaSpawnEffectA7Above(void) {
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
     if (SELF(Actor)->param.actor_slot != GAME_NONE) {
         g_SpawnedActors[SELF(Actor)->param.actor_slot].header.flags = ACTOR_FLAG_IN_USE;
@@ -291,7 +300,8 @@ MATCH static void Area_StartPaletteAnimation_801F39B4(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
-MATCH static void func_801F3A68(void) {
+/* func_801F3A68 */
+MATCH static void Area_MyriaPartAttachStart(void) {
     SELF(Actor)->pos.x.fixed = g_Actors[SELF(Actor)->option_flags].pos.x.fixed;
     SELF(Actor)->pos.y.fixed = g_Actors[SELF(Actor)->option_flags].pos.y.fixed;
     SELF(Actor)->pos.z.fixed = g_Actors[SELF(Actor)->option_flags].pos.z.fixed;
@@ -301,10 +311,11 @@ MATCH static void func_801F3A68(void) {
     SELF(Actor)->mirror       = 0;
     Script_Select(D_801F43D4[SELF(Actor)->vars[3]].seed.script);
     SELF(Actor)->header.mode = 1;
-    func_801F3B98();
+    Area_MyriaPartAttachSync();
 }
 
-MATCH static void func_801F3B98(void) {
+/* func_801F3B98 */
+MATCH static void Area_MyriaPartAttachSync(void) {
     Actor* actor;
 
     actor                     = &g_Actors[SELF(Actor)->option_flags];
@@ -439,18 +450,11 @@ u8* g_AreaScripts14[11] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2,
                            g_AreaScript14_4, g_AreaScript14_5, g_AreaScript14_6, g_AreaScript14_7,
                            g_AreaScript14_8, g_AreaScript14_9, g_AreaScript14_10};
 
-Callback g_AreaAreaScripts[12] = {Area_StartPaletteAnimation,
-                                  Area_ActorBeginScript,
-                                  Area_ActorBeginScriptAtStart,
-                                  Area_ActorFreePalette,
-                                  func_801F2FFC,
-                                  func_801F319C,
-                                  func_801F3388,
-                                  func_801F3528,
-                                  Area_PaletteFreeOnChange,
-                                  func_801F3600,
-                                  func_801F3854,
-                                  Area_StartPaletteAnimation_801F39B4};
+Callback g_AreaAreaScripts[12] = {
+    Area_StartPaletteAnimation, Area_ActorBeginScript,        Area_ActorBeginScriptAtStart,
+    Area_ActorFreePalette,      Area_MyriaDescendAndFade,     Area_MyriaSpawnEffectA6Trio,
+    Area_MyriaShakeAndFlash,    Area_MyriaSlideToX25,         Area_PaletteFreeOnChange,
+    Area_MyriaStepDebrisSpawns, Area_MyriaSpawnEffectA7Above, Area_StartPaletteAnimation_801F39B4};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
@@ -499,4 +503,4 @@ SpriteOffset D_801F43D4[3] = {
 };
 
 /* D_801F43EC */
-Callback g_AreaModeHandlers[2] = {func_801F3A68, func_801F3B98};
+Callback g_AreaModeHandlers[2] = {Area_MyriaPartAttachStart, Area_MyriaPartAttachSync};
