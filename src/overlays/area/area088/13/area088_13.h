@@ -63,13 +63,16 @@ void Area_UpdateHUD(void);
 void Area_SlideHUDBannerLeft(void);
 void Area_StepHUDBannerDown(void);
 void Area_WidenActor(void);
-void func_801F3BC4(void);
-void func_801F3C50(void);
+/* func_801F3BC4 */
+void Area_WorldMapMarkerInit(void);
+/* func_801F3C50 */
+void Area_WorldMapSelectKeyScript(void);
 void Area_ActorSpawnFlock(void);
 void Area_ActorStartFlying(void);
 
 void UI_MessageClearOnCancel(void);
-void func_801F5170(void);
+/* func_801F5170 */
+void Area_StartCellActor(void);
 void Area_StepStreamSetDrawMode(void);
 
 extern void* D_801F5A34[];

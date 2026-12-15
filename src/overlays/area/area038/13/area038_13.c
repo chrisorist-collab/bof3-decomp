@@ -6,14 +6,16 @@ MATCH static void Area_ClearCellColumn(void) {
     Area_CellSetColumn(0xC, 0x1E, 0x1C, 0x1D, 0);
 }
 
-MATCH static void func_801F2C4C(void) {
+/* func_801F2C4C */
+MATCH static void Area_BlockCellColumn(void) {
     Area_CellSetColumn(0xC, 0x1E, 0x1C, 0x1D, 0xC0);
 }
 
 /* Shared code, placed here for link order. */
 #include "shared/Actor_SeedPartySlot.inc.c"
 
-MATCH static void func_801F2C94(void) {
+/* func_801F2C94 */
+MATCH static void Area_SeedYoungRyuSlot1(void) {
     if (g_PartyFieldOrder[1] != CHAR_ID_RYU_YOUNG) {
         return;
     }
@@ -23,7 +25,8 @@ MATCH static void func_801F2C94(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Actor_SeedPartySlot.inc.c"
 
-MATCH static void func_801F2E60(void) {
+/* func_801F2E60 */
+MATCH static void Area_SeedYoungRyuSlot2(void) {
     if (g_PartyFieldOrder[2] != CHAR_ID_RYU_YOUNG) {
         return;
     }
@@ -243,7 +246,8 @@ u8 g_AreaScript14_9[4] = {161, 99, 239, 0};
 u8* g_AreaScripts14[10] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2, g_AreaScript14_3, g_AreaScript14_4,
                            g_AreaScript14_5, g_AreaScript14_6, g_AreaScript14_7, g_AreaScript14_8, g_AreaScript14_9};
 
-Callback g_AreaAreaScripts[4] = {Area_ClearCellColumn, func_801F2C4C, func_801F2C94, func_801F2E60};
+Callback g_AreaAreaScripts[4] = {Area_ClearCellColumn, Area_BlockCellColumn, Area_SeedYoungRyuSlot1,
+                                 Area_SeedYoungRyuSlot2};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

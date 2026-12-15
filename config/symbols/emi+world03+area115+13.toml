@@ -1,6 +1,9 @@
 ["emi/world03/area115/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 UI_MessageClearOnCancel = { addr = 0x801F2C04, type = "func", source = "Sets g_SceneEventStep to 2 when the menu selection is idle, and clears the message request." }
+Area_RunCellTypeStep = { addr = 0x801F2EF0, type = "func", source = "Dispatches the Dauna world map marker actor step through g_AreaCellTypeStepHandlers." }
+Area_WorldMapMarkerInit = { addr = 0x801F3064, type = "func", source = "Initializes the Dauna world map marker actor record, draw layer, and tint." }
+Area_WorldMapSelectKeyScript = { addr = 0x801F30F0, type = "func", source = "Selects the Dauna world map script mode matching g_GameEntryAreaId in D_801F4D7C." }
 Area_WidenActor = { addr = 0x801F3228, type = "func", source = "Centres the actor and moves its scale at +0x40 up by 0x2000 each frame while counting byte 0x09 down; at 0 clears byte 0x48 and sets header.mode (byte 0x01) to 3." }
 Area_RequestRestartOnEntryChange = { addr = 0x801F32A4, type = "func", source = "Outside game entry state 1, when the step byte 0x0B no longer matches option_flags, an area change is requested, or a step-1 actor no longer matches g_GameEntryAreaId, arms the restart: byte 0x48 to 2, timer to 8, header.mode to 4." }
 Area_NarrowActorOrClear = { addr = 0x801F3364, type = "func", source = "Centres the actor and moves its scale at +0x40 down by 0x2000 each frame while counting byte 0x09 down; at 0 frees the actor when g_GameRequest is GAME_REQUEST_AREA_CHANGE, else clears byte 0x48 and sets header.mode (byte 0x01) to 1." }
@@ -27,6 +30,7 @@ Area_ActorSpawnFlock = { addr = 0x801F41BC, type = "func", source = "Every 1024 
 Area_ActorStartFlying = { addr = 0x801F42F8, type = "func", source = "Gives each flock member a velocity from its facing and backs it off along it so the flock enters from out of view, members 1 and 2 two cells to either side; selects the script for that facing. Step after Area_ActorSpawnFlock; Area_ActorFly follows." }
 Area_ActorFly = { addr = 0x801F4528, type = "func", source = "Flies the flock member by its velocity each frame and runs the area projection; frees it once header.flags bit 0x80 is set after it was seen clear (it has left the screen)." }
 Area_UpdateMode_801F45CC = { addr = 0x801F45CC, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_StartMapPointActor = { addr = 0x801F4610, type = "func", source = "Starts a Dauna world map point actor from D_801F4D90." }
 Area_StepStreamSetDrawMode = { addr = 0x801F4740, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_WorldMapUpdateClouds = { addr = 0x801F4768, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
 g_AreaLoad = { addr = 0x801F4E4C, type = "AreaLoad", size = 0x44, source = "Area program header." }

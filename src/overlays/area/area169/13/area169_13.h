@@ -30,6 +30,8 @@ extern TriggerBox D_801F3B9C[2];
 
 /* The target's final handler. */
 
+/* func_801F2C48 */
+void Area_HealDoorStart(void);
 void Area_ActorAdvanceWhenPartyNear(void);
 void Area_SlideScreenX(void);
 void Area_ActorAdvanceWhenPartyAway(void);

@@ -25551,9 +25551,9 @@
       "disc_id":"BIN/WORLD01/AREA038.EMI#13",
       "funcs":[
         [2149526532,72,"Area_ClearCellColumn"],
-        [2149526604,72,"func_801F2C4C"],
-        [2149526676,460,"func_801F2C94"],
-        [2149527136,460,"func_801F2E60"]
+        [2149526604,72,"Area_BlockCellColumn"],
+        [2149526676,460,"Area_SeedYoungRyuSlot1"],
+        [2149527136,460,"Area_SeedYoungRyuSlot2"]
       ],
       "id":"emi/world01/area038/13",
       "imports":[],
@@ -25578,11 +25578,11 @@
       "disc_id":"BIN/WORLD01/AREA039.EMI#13",
       "funcs":[
         [2149526532,68,"Area_RunSubStep"],
-        [2149526600,64,"func_801F2C48"],
-        [2149526664,144,"func_801F2C88"],
+        [2149526600,64,"Area_CastleStartShake"],
+        [2149526664,144,"Area_CastleStepShake"],
         [2149526808,32,"Area_SetCameraZOffset"],
         [2149526840,28,"Area_ResetCameraOffsetZ"],
-        [2149526868,144,"func_801F2D54"],
+        [2149526868,144,"Area_CastleSpawnEffectActor"],
         [2149527012,56,"Area_ClearCellCodes"],
         [2149527068,56,"Area_SetCellCodes"],
         [2149527124,56,"Area_SetCellCodes_801F2E54"],
@@ -25593,7 +25593,7 @@
         [2149527276,32,"Area_LockScroll"],
         [2149527308,92,"Area_GivePassport"],
         [2149527400,44,"Area_FadeOutMusic"],
-        [2149527444,52,"func_801F2F94"]
+        [2149527444,52,"Area_CastleCheckLeaderRei"]
       ],
       "id":"emi/world01/area039/13",
       "imports":[],
@@ -27734,9 +27734,9 @@
         [2149529088,356,"GFX_DrawFan"],
         [2149529444,52,"UI_MessageClearOnCancel"],
         [2149529496,696,"Fishing_ShowLocation"],
-        [2149530192,372,"func_801F3A50"],
-        [2149530564,140,"func_801F3BC4"],
-        [2149530704,312,"func_801F3C50"],
+        [2149530192,372,"Area_RunCellTypeStep"],
+        [2149530564,140,"Area_WorldMapMarkerInit"],
+        [2149530704,312,"Area_WorldMapSelectKeyScript"],
         [2149531016,124,"Area_WidenActor"],
         [2149531140,192,"Area_RequestRestartOnEntryChange"],
         [2149531332,160,"Area_ActorZoomOut"],
@@ -27763,7 +27763,7 @@
         [2149535320,560,"Area_ActorStartFlying"],
         [2149535880,164,"Area_ActorFly"],
         [2149536044,68,"Area_DispatchMode"],
-        [2149536112,304,"func_801F5170"],
+        [2149536112,304,"Area_StartCellActor"],
         [2149536416,40,"Area_StepStreamSetDrawMode"],
         [2149536456,1556,"Area_WorldMapUpdateClouds"]
       ],
@@ -29023,9 +29023,9 @@
       "funcs":[
         [2149526532,52,"UI_MessageClearOnCancel"],
         [2149526584,696,"Fishing_ShowLocation"],
-        [2149527280,372,"func_801F2EF0"],
-        [2149527652,140,"func_801F3064"],
-        [2149527792,312,"func_801F30F0"],
+        [2149527280,372,"Area_RunCellTypeStep"],
+        [2149527652,140,"Area_WorldMapMarkerInit"],
+        [2149527792,312,"Area_WorldMapSelectKeyScript"],
         [2149528104,124,"Area_WidenActor"],
         [2149528228,192,"Area_RequestRestartOnEntryChange"],
         [2149528420,160,"Area_NarrowActorOrClear"],
@@ -29052,7 +29052,7 @@
         [2149532408,560,"Area_ActorStartFlying"],
         [2149532968,164,"Area_ActorFly"],
         [2149533132,68,"Area_UpdateMode_801F45CC"],
-        [2149533200,304,"func_801F4610"],
+        [2149533200,304,"Area_StartMapPointActor"],
         [2149533504,40,"Area_StepStreamSetDrawMode"],
         [2149533544,1556,"Area_WorldMapUpdateClouds"]
       ],
@@ -29144,11 +29144,11 @@
         [2149531504,64,"Area_HiddenFactoryStartEvent2CSelection5"],
         [2149531568,64,"UI_MessageClearRequest"],
         [2149531632,88,"Area_AnswerPickMessageScript"],
-        [2149531720,132,"func_801F4048"],
+        [2149531720,132,"Area_AnswerFactoryPanelChoice"],
         [2149531852,68,"UI_MessageClear"],
-        [2149531920,200,"func_801F4110"],
-        [2149532120,860,"func_801F41D8"],
-        [2149532980,240,"func_801F4534"]
+        [2149531920,200,"Area_FindTriggerBox"],
+        [2149532120,860,"Area_SyncTriggerWalk"],
+        [2149532980,240,"Area_ToggleTriggerSwitch"]
       ],
       "id":"emi/world03/area117/13",
       "imports":[],
@@ -31669,7 +31669,7 @@
       "disc_id":"BIN/WORLD04/AREA169.EMI#13",
       "funcs":[
         [2149526532,68,"Area_RunStep"],
-        [2149526600,388,"func_801F2C48"],
+        [2149526600,388,"Area_HealDoorStart"],
         [2149526988,320,"Area_ActorAdvanceWhenPartyNear"],
         [2149527308,92,"Area_SlideScreenX"],
         [2149527400,272,"Area_ActorAdvanceWhenPartyAway"],
@@ -31677,9 +31677,9 @@
         [2149527784,796,"Area_Update"],
         [2149528580,288,"Area_PlantPulseDraw"],
         [2149528868,56,"Area_ClearCellEventFlag"],
-        [2149528924,204,"func_801F355C"],
-        [2149529128,740,"func_801F3628"],
-        [2149529868,284,"func_801F390C"],
+        [2149528924,204,"Area_FindTriggerBox"],
+        [2149529128,740,"Area_SyncTriggerWalk"],
+        [2149529868,284,"Area_RunHealRoomEvent"],
         [2149530152,104,"Area_TestCellEventTrigger"]
       ],
       "id":"emi/world04/area169/13",
@@ -32797,9 +32797,9 @@
       ],
       "disc_id":"BIN/WORLD04/AREA186.EMI#13",
       "funcs":[
-        [2149526532,596,"func_801F2C04"],
-        [2149527128,204,"func_801F2E58"],
-        [2149527332,92,"func_801F2F24"]
+        [2149526532,596,"Area_RunLoopElevatorEvent"],
+        [2149527128,204,"Area_StartLoopElevator"],
+        [2149527332,92,"Area_LoopElevatorCheckTrigger"]
       ],
       "id":"emi/world04/area186/13",
       "imports":[],
@@ -32887,8 +32887,8 @@
         [2149533032,176,"Area_BlackShipDrawLine"],
         [2149533208,88,"Area_AnswerStartEvent"],
         [2149533296,92,"Area_AnswerStartEvent_801F4670"],
-        [2149533388,176,"func_801F46CC"],
-        [2149533564,196,"func_801F477C"],
+        [2149533388,176,"Area_AnswerBlackShipRest"],
+        [2149533564,196,"Area_AnswerBlackShipRoute"],
         [2149533760,160,"Area_ActorWalkWhileWithinLimit"],
         [2149533920,40,"Area_AddCameraOffsetY2"],
         [2149533960,40,"Area_SubCameraOffsetY2"],
@@ -32899,8 +32899,8 @@
         [2149534292,88,"Area_SetCellCodes_801F4A54"],
         [2149534380,120,"Area_ClearCellCodes"],
         [2149534500,92,"Area_BlackShipSpawnLaunch"],
-        [2149534592,520,"func_801F4B80"],
-        [2149535112,104,"func_801F4D88"]
+        [2149534592,520,"Area_RunBlackShipIDGateEvent"],
+        [2149535112,104,"Area_BlackShipUpdateCellScript"]
       ],
       "id":"emi/world04/area188/13",
       "imports":[],

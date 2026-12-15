@@ -1,2 +1,5 @@
 ["emi/world04/area186/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
+Area_RunLoopElevatorEvent = { addr = 0x801F2C04, type = "func", source = "Wraps camera/party coordinates during the Myria Station loop elevator ride and requests warp to AREA_ID_MYRIA_STATION_AFTER_SAMPLES." }
+Area_StartLoopElevator = { addr = 0x801F2E58, type = "func", source = "Configures camera, focus, party script, scroll route, and 150-frame timer to start the loop elevator ride." }
+Area_LoopElevatorCheckTrigger = { addr = 0x801F2F24, type = "func", source = "Starts the loop elevator up or down on cell type 2 or 1 when event flag 88 is set." }

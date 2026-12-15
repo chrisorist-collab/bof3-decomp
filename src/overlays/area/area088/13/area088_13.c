@@ -107,11 +107,13 @@ MATCH void Fishing_ShowLocation(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunCellTypeStep.inc.c"
 
-MATCH void func_801F3A50(void) {
+/* func_801F3A50 */
+MATCH void Area_RunCellTypeStep(void) {
     AREA_RUN_CELL_TYPE_STEP(D_801F61A0);
 }
 
-MATCH void func_801F3BC4(void) {
+/* func_801F3BC4 */
+MATCH void Area_WorldMapMarkerInit(void) {
     SELF(Actor)->active_flags = 0x80;
     Area_SceneSelectRecord(0x157);
     SELF(Actor)->draw_layer = 5;
@@ -128,7 +130,8 @@ static void Area_RunStep(void);
 static void Area_UpdateSubStepByWork0(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
 
-MATCH void func_801F3C50(void) {
+/* func_801F3C50 */
+MATCH void Area_WorldMapSelectKeyScript(void) {
     Actor* scratch;
     s32    i;
     u32    key;

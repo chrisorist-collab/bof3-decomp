@@ -1,6 +1,6 @@
 ["emi/world03/area117/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
-jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x18, source = "The switch table of func_801F4048: 6 jump targets of its jr dispatch." }
+jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x18, source = "The switch table of Area_AnswerFactoryPanelChoice: 6 jump targets of its jr dispatch." }
 Area_FactoryEntranceGateUpdate = { addr = 0x801F2C1C, type = "func", source = "Dispatches the gate effect's steps; port routine at the same address as evidence" }
 Area_FactoryEntranceGateStart = { addr = 0x801F2C60, type = "func", source = "Sets the gate's cells from scene flag 12; port routine as evidence" }
 Area_FactoryEntranceGateWait = { addr = 0x801F2E08, type = "func", source = "Waits for the scene mode and plays a sound; port routine as evidence" }
@@ -24,4 +24,8 @@ Area_ClaimPartySlot2Type2 = { addr = 0x801F3EF0, type = "func", source = "Area_C
 Area_HiddenFactoryStartEvent2CSelection5 = { addr = 0x801F3F70, type = "func", source = "area117 routine; role read from the body, the PC port routine at the same address agrees" }
 UI_MessageClearRequest = { addr = 0x801F3FB0, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_SELECTION." }
 Area_AnswerPickMessageScript = { addr = 0x801F3FF0, type = "func", source = "choice selects the message, script variable and sound" }
+Area_AnswerFactoryPanelChoice = { addr = 0x801F4048, type = "func", source = "Maps Hidden Factory entrance message choices through D_801F55E4 and sets g_ScriptVars[0] and area SE 5." }
 UI_MessageClear = { addr = 0x801F40CC, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 5 and g_SceneEventSelection to 0xFF." }
+Area_FindTriggerBox = { addr = 0x801F4110, type = "func", source = "Returns the trigger box index in D_801F558C containing the given party member." }
+Area_SyncTriggerWalk = { addr = 0x801F41D8, type = "func", source = "Synchronizes flagged party walking inside the Hidden Factory entrance trigger boxes." }
+Area_ToggleTriggerSwitch = { addr = 0x801F4534, type = "func", source = "Toggles the Hidden Factory entrance switch matching the interacted cell coordinates." }

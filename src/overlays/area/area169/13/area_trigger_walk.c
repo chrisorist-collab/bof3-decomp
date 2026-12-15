@@ -11,17 +11,20 @@ MATCH void Area_ClearCellEventFlag(void) {
     }
 }
 
-MATCH static u8 func_801F355C(u8 member) {
+/* func_801F355C */
+MATCH static u8 Area_FindTriggerBox(u8 member) {
     AREA_FIND_TRIGGER_BOX_FOR(member, D_801F3B9C, 2);
 }
 
 #include "overlays/area/shared/Area_TriggerWalkSync.inc.c"
 
-MATCH void func_801F3628(void) {
-    AREA_TRIGGER_WALK_SYNC_DIRECT(func_801F355C, D_801F3B9C);
+/* func_801F3628 */
+MATCH void Area_SyncTriggerWalk(void) {
+    AREA_TRIGGER_WALK_SYNC_DIRECT(Area_FindTriggerBox, D_801F3B9C);
 }
 
-MATCH void func_801F390C(void) {
+/* func_801F390C */
+MATCH void Area_RunHealRoomEvent(void) {
     s8* state;
 
     state = &g_SaveData.scene_event.step;

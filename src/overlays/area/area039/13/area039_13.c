@@ -6,13 +6,15 @@ MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4C10, SELF(Actor)->vars[1]);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Area_CastleStartShake(void) {
     SELF(Actor)->counter = 0x40;
     SELF(Actor)->vars[1] = 1;
     g_CurrentActor->script_cursor -= 2;
 }
 
-MATCH void func_801F2C88(void) {
+/* func_801F2C88 */
+MATCH void Area_CastleStepShake(void) {
     Actor* actor;
 
     actor = SELF(Actor);
@@ -31,7 +33,8 @@ MATCH void func_801F2C88(void) {
 
 #include "overlays/area/shared/Area_ResetCameraOffsetZ.inc.c"
 
-MATCH static void func_801F2D54(void) {
+/* func_801F2D54 */
+MATCH static void Area_CastleSpawnEffectActor(void) {
     s32 slot = Actor_FindFreeSpawned() & BYTE_MASK;
 
     if (slot != GAME_NONE) {
@@ -107,7 +110,8 @@ MATCH static void Area_FadeOutMusic(void) {
     SND_SeqFadeOut(0U, 0, 4, 30);
 }
 
-MATCH static void func_801F2F94(void) {
+/* func_801F2F94 */
+MATCH static void Area_CastleCheckLeaderRei(void) {
     if (g_SaveData.party.order[PARTY_ORDER_FIELD][0] == CHAR_ID_REI) {
         g_ScriptVars[1] = 0;
         return;
@@ -628,7 +632,7 @@ u8 g_AreaRoutePoints[8] = {252, 255, 252, 255, 0, 0, 0, 0};
 Callback g_AreaAreaScripts[15] = {Area_RunSubStep,
                                   Area_SetCameraZOffset,
                                   Area_ResetCameraOffsetZ,
-                                  func_801F2D54,
+                                  Area_CastleSpawnEffectActor,
                                   Area_ClearCellCodes,
                                   Area_SetCellCodes,
                                   Area_SetCellCodes_801F2E54,
@@ -639,7 +643,7 @@ Callback g_AreaAreaScripts[15] = {Area_RunSubStep,
                                   Area_LockScroll,
                                   Area_GivePassport,
                                   Area_FadeOutMusic,
-                                  func_801F2F94};
+                                  Area_CastleCheckLeaderRei};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -662,6 +666,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-Callback D_801F4C10[2] = {func_801F2C48, func_801F2C88};
+Callback D_801F4C10[2] = {Area_CastleStartShake, Area_CastleStepShake};
 
 s8 D_801F4C18[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

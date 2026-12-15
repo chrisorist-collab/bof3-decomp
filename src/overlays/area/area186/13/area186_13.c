@@ -3,7 +3,8 @@
 
 /* area186's code in link order: one translation unit for the whole .text run. */
 
-MATCH void func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH void Area_RunLoopElevatorEvent(void) {
     u16 count;
     s8* step = &g_SaveData.scene_event.step;
 
@@ -77,7 +78,8 @@ MATCH void func_801F2C04(void) {
     }
 }
 
-MATCH static void func_801F2E58(s32 state) {
+/* func_801F2E58 */
+MATCH static void Area_StartLoopElevator(s32 state) {
     s32 mode;
 
     g_AreaCameraAngle.vx = 256;
@@ -101,12 +103,13 @@ MATCH static void func_801F2E58(s32 state) {
     g_SaveData.scene_event.step  = state;
 }
 
-MATCH void func_801F2F24(void) {
+/* func_801F2F24 */
+MATCH void Area_LoopElevatorCheckTrigger(void) {
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 88)) {
         if (g_GameLastCellType == 1) {
-            func_801F2E58(0xA);
+            Area_StartLoopElevator(0xA);
         } else if (g_GameLastCellType == 2) {
-            func_801F2E58(0);
+            Area_StartLoopElevator(0);
         }
     }
 }
@@ -435,4 +438,4 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        NULL,
                        NULL,
-                       func_801F2F24};
+                       Area_LoopElevatorCheckTrigger};

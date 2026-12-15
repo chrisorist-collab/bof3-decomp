@@ -17,6 +17,9 @@ MATH_AverageAngle = { addr = 0x801F35B0, type = "func", source = "Averages two 1
 GFX_DrawFan = { addr = 0x801F3600, type = "func", source = "Draws a fan of eight semi-transparent POLY_G3 triangles from a screen point, the centre corner shaded by the colour byte; one body shared by scena07, scena08 and area088" }
 UI_MessageClearOnCancel = { addr = 0x801F3764, type = "func", source = "Sets g_SceneEventStep to 2 when the menu selection is idle, and clears the message request." }
 Fishing_ShowLocation = { addr = 0x801F3798, type = "func", source = "Prints the fish listed for the player position from g_FishingBestCatch with UI_MessageStartArea, steps D_801448EC from 0 to 1, and clears it when the message closes." }
+Area_RunCellTypeStep = { addr = 0x801F3A50, type = "func", source = "Dispatches the Urkan Tapa world map marker actor step through D_801F61A0." }
+Area_WorldMapMarkerInit = { addr = 0x801F3BC4, type = "func", source = "Initializes the Urkan Tapa world map marker actor record, draw layer, and tint." }
+Area_WorldMapSelectKeyScript = { addr = 0x801F3C50, type = "func", source = "Selects the world map script mode matching g_GameEntryAreaId in D_801F5900." }
 Area_WidenActor = { addr = 0x801F3D88, type = "func", source = "Grows the actor scale at offset 0x40 by 0x2000 each frame and sets header.mode (byte 0x01) to 3 when the timer at byte 0x09 expires." }
 Area_RequestRestartOnEntryChange = { addr = 0x801F3E04, type = "func", source = "same body as emi/world00/area033/13@0x801F31D4 Area_RequestRestartOnEntryChange" }
 Area_ActorZoomOut = { addr = 0x801F3EC4, type = "func", source = "Centres the actor on the screen and shrinks the scale at +0x40 by 0x2000 each frame; when the timer at byte 0x09 reaches 0 it frees the actor if g_GameRequest is GAME_REQUEST_AREA_CHANGE, otherwise it clears byte 0x48 and sets header.mode (byte 0x01) to 1." }
@@ -43,6 +46,7 @@ Area_ActorSpawnFlock = { addr = 0x801F4D1C, type = "func", source = "Every 1024 
 Area_ActorStartFlying = { addr = 0x801F4E58, type = "func", source = "Gives each flock member a velocity from its facing and backs it off along it so the flock enters from out of view, members 1 and 2 two cells to either side; selects the script for that facing. Step after Area_ActorSpawnFlock; Area_ActorFly follows." }
 Area_ActorFly = { addr = 0x801F5088, type = "func", source = "Flies the flock member by its velocity each frame and runs the area projection; frees it once header.flags bit 0x80 is set after it was seen clear (it has left the screen)." }
 Area_DispatchMode = { addr = 0x801F512C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_StartCellActor = { addr = 0x801F5170, type = "func", source = "Starts a Urkan Tapa world map point actor from D_801F591C and D_801F591D." }
 Area_StepStreamSetDrawMode = { addr = 0x801F52A0, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_WorldMapUpdateClouds = { addr = 0x801F52C8, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
 g_AreaModeHandlers = { addr = 0x801F58DC, type = "Callback", size = 0x24, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }

@@ -377,8 +377,8 @@ u8       D_801F6790[20] ALIGNED(4) = {0xC0, 0xFF, 0x60, 0x00, 0xDF, 0xFF, 0x60, 
                                       0xDF, 0xFF, 0x00, 0x00, 0xA0, 0xFF, 0xDF, 0xFF, 0x00, 0x00};
 Callback D_801F67A4[14] ALIGNED(4) = {(Callback)Area_AnswerStartEvent,
                                       (Callback)Area_AnswerStartEvent_801F4670,
-                                      (Callback)func_801F46CC,
-                                      (Callback)func_801F477C,
+                                      (Callback)Area_AnswerBlackShipRest,
+                                      (Callback)Area_AnswerBlackShipRoute,
                                       (Callback)Area_ActorWalkWhileWithinLimit,
                                       (Callback)Area_AddCameraOffsetY2,
                                       (Callback)Area_SubCameraOffsetY2,
@@ -420,7 +420,7 @@ AreaLoad g_AreaLoad = {
     D_801F67A4,
     NULL,
     &D_801F67A4[4],
-    func_801F4D88,
+    Area_BlackShipUpdateCellScript,
 };
 u8            D_801F688C[16] ALIGNED(4) = {0x01, 0x00, 0x04, 0x00, 0x05, 0x00, 0x07, 0x00,
                                            0x09, 0x00, 0x00, 0x00, 0x22, 0x47, 0x0B, 0x00};

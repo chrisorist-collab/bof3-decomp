@@ -15,4 +15,5 @@ FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] ALIGNED(4) = {
     {0x01, 0x01}
 };
 /* D_801F6270 */
-Callback g_AreaDispatchModeHandlers[2] ALIGNED(4) = {(Callback)func_801F5170, (Callback)Area_StepStreamSetDrawMode};
+Callback g_AreaDispatchModeHandlers[2] ALIGNED(4) = {(Callback)Area_StartCellActor,
+                                                     (Callback)Area_StepStreamSetDrawMode};

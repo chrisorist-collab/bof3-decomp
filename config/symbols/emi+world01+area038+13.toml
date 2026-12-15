@@ -1,3 +1,6 @@
 ["emi/world01/area038/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_ClearCellColumn = { addr = 0x801F2C04, type = "func", source = "Calls Area_CellSetColumn to write code 0 over one column of cells; the port's area 38 clears the cells." }
+Area_BlockCellColumn = { addr = 0x801F2C4C, type = "func", source = "Blocks column 0xC rows 0x1E, 0x1C, 0x1D with cell code 0xC0." }
+Area_SeedYoungRyuSlot1 = { addr = 0x801F2C94, type = "func", source = "Seeds party slot 1 with D_801F302C when slot 1 holds Young Ryu." }
+Area_SeedYoungRyuSlot2 = { addr = 0x801F2E60, type = "func", source = "Seeds party slot 2 with D_801F302C when slot 2 holds Young Ryu." }

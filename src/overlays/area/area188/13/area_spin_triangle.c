@@ -53,7 +53,8 @@ MATCH void Area_AnswerStartEvent_801F4670(void) {
     }
 }
 
-MATCH void func_801F46CC(void) {
+/* func_801F46CC */
+MATCH void Area_AnswerBlackShipRest(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_ScenarioState.scenario_id >= SCENARIO_DRAGNIER) {
         if (g_UIMessageChoice == 0) {
@@ -75,7 +76,8 @@ MATCH void func_801F46CC(void) {
 /* Applies the message menu's choice: no request is pending, the two row ids the
  * choice selects go to the script work record, and choice 1 of the first scenes
  * starts the script step. */
-MATCH void func_801F477C(void) {
+/* func_801F477C */
+MATCH void Area_AnswerBlackShipRoute(void) {
     Actor* work;
 
     work                     = g_ScriptActor;
@@ -163,7 +165,8 @@ MATCH void Area_BlackShipSpawnLaunch(void) {
     }
 }
 
-MATCH void func_801F4B80(void) {
+/* func_801F4B80 */
+MATCH void Area_RunBlackShipIDGateEvent(void) {
     u8* state;
 
     switch (g_SaveData.scene_event.step) {
@@ -227,7 +230,8 @@ MATCH void func_801F4B80(void) {
     }
 }
 
-MATCH void func_801F4D88(void) {
+/* func_801F4D88 */
+MATCH void Area_BlackShipUpdateCellScript(void) {
     if (g_GameLastCellType == 1) {
         if (g_GameCellType == 4) {
             g_PartyActors[0].script_index = 0xC;

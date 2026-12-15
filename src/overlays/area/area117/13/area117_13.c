@@ -299,7 +299,8 @@ MATCH static void Area_AnswerPickMessageScript(void) {
     }
 }
 
-MATCH static void func_801F4048(void) {
+/* func_801F4048 */
+MATCH static void Area_AnswerFactoryPanelChoice(void) {
     s8 choice = g_UIMessageChoice;
 
     g_UIMessageState.request = D_801F55E4[choice];
@@ -322,17 +323,20 @@ MATCH static void func_801F4048(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/UI_MessageClear.inc.c"
 
-MATCH static u8 func_801F4110(u8 member) {
+/* func_801F4110 */
+MATCH static u8 Area_FindTriggerBox(u8 member) {
     AREA_FIND_TRIGGER_BOX_DO(member, D_801F558C, 0);
 }
 
 #include "overlays/area/shared/Area_TriggerWalkSync.inc.c"
 
-MATCH void func_801F41D8(void) {
-    AREA_TRIGGER_WALK_SYNC_FLAGGED(func_801F4110, D_801F558C, D_801F5590, D_801F5591);
+/* func_801F41D8 */
+MATCH void Area_SyncTriggerWalk(void) {
+    AREA_TRIGGER_WALK_SYNC_FLAGGED(Area_FindTriggerBox, D_801F558C, D_801F5590, D_801F5591);
 }
 
-MATCH s32 func_801F4534(s32 x, s32 y) {
+/* func_801F4534 */
+MATCH s32 Area_ToggleTriggerSwitch(s32 x, s32 y) {
     AREA_TOGGLE_TRIGGER_SWITCH(x, y, D_801F55F0, D_801F55F1, D_801F55F2, D_801F55F3);
 }
 
@@ -692,7 +696,8 @@ AreaDefRow g_AreaDefRows[1] = {
 Callback g_AreaAreaScripts[4] = {Area_ClaimPartySlot2Type3, Area_ClaimPartySlot2Type4, Area_ClaimPartySlot2Type5,
                                  Area_ClaimPartySlot2Type2};
 
-Callback g_AreaSteps[4] = {UI_MessageClearRequest, Area_AnswerPickMessageScript, func_801F4048, UI_MessageClear};
+Callback g_AreaSteps[4] = {UI_MessageClearRequest, Area_AnswerPickMessageScript, Area_AnswerFactoryPanelChoice,
+                           UI_MessageClear};
 
 u8 D_801F558C[8] = {38, 25, 39, 36, 1, 133, 0, 0};
 

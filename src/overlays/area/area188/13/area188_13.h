@@ -89,8 +89,10 @@ void Area_BlackShipLaunchFlyWait(void);
 void Area_ClearActor(void);
 void Area_AnswerStartEvent(void);
 void Area_AnswerStartEvent_801F4670(void);
-void func_801F46CC(void);
-void func_801F477C(void);
+/* func_801F46CC */
+void Area_AnswerBlackShipRest(void);
+/* func_801F477C */
+void Area_AnswerBlackShipRoute(void);
 void Area_ActorWalkWhileWithinLimit(void);
 void Area_AddCameraOffsetY2(void);
 void Area_SubCameraOffsetY2(void);
@@ -101,6 +103,7 @@ void Area_SetCellCodes_801F49FC(void);
 void Area_SetCellCodes_801F4A54(void);
 void Area_ClearCellCodes(void);
 void Area_BlackShipSpawnLaunch(void);
-void func_801F4D88(void);
+/* func_801F4D88 */
+void Area_BlackShipUpdateCellScript(void);
 
 #endif

@@ -29,7 +29,8 @@ extern u8       D_801F55F1[];
 extern u8       D_801F55F2[];
 extern u8       D_801F55F3[];
 
-s32 func_801F4534(s32 x, s32 y);
+/* func_801F4534 */
+s32 Area_ToggleTriggerSwitch(s32 x, s32 y);
 
 /* The variant byte the cancel path stores in the game-overlay state. */
 #define AREA_RESET_SELECTION 0x1C
