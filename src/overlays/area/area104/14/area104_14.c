@@ -4,7 +4,8 @@
 #define AREA_CELL_CORNERS ((u8*)(AREA_MAP_BUNDLE + 1))
 
 /* The sine wave that ripples through the map's cell heights around the target cell. */
-MATCH void func_801F2C14(void) {
+/* func_801F2C14 */
+MATCH void Area_RippleWaterCells(void) {
     u8* map_width;
     s32 cell_x;
     s32 cell_y;
@@ -70,7 +71,8 @@ MATCH void Area_TidalCavesInit(void) {
 /* Shared code, placed here for link order. */
 #include "shared/UI_MessageRunArea.inc.c"
 
-MATCH void func_801F2FB0(void) {
+/* func_801F2FB0 */
+MATCH void Area_UpdateCellMarker(void) {
     s32    x;
     s32    y;
     s32    scaled;

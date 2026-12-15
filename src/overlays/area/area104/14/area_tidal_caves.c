@@ -6,7 +6,7 @@
 static void Area_UpdateRunGauge(void);
 static void Area_TidalCavesWalkLeaderStep(void);
 static u8   Area_StartTurn(s32 direction, s32 previous);
-static s32  func_801F66D0(s16 cell_x, s16 cell_y);
+static s32  Area_MinimapClassifyCell(s16 cell_x, s16 cell_y);
 static void Area_InteractStep(void);
 static bool Area_TryFreeFacingStep(void);
 static bool Area_GameRequestMenuOnInput(void);
@@ -16,7 +16,8 @@ static void Area_UpdatePanelRun(void);
 
 #include "overlays/area/shared/Area_WorldMapUpdateCloudPair.inc.c"
 
-MATCH void func_801F4238(void) {
+/* func_801F4238 */
+MATCH void Area_UpdateCloudPair(void) {
     AREA_WORLDMAP_UPDATE_CLOUD_PAIR();
 }
 
@@ -32,8 +33,8 @@ MATCH static void Area_UpdateStepGauge(void) {
 #include "overlays/area/shared/Area_WalkByPad.inc.c"
 
 static bool Area_TestViewInput(void);
-static void func_801F6774(void);
-static void func_801F6368(void);
+static void Area_MinimapDrawOverlay(void);
+static void Area_MinimapDrawPlayerPulse(void);
 
 /* func_801F4608 */
 MATCH void Area_TidalCavesWalkLeaderByPad(s32 input) {
@@ -74,7 +75,8 @@ MATCH static u8 Area_TurnToFreeFacing(s32 x, s32 y, s32 dir) {
 
 /* func_801F4D24 */
 
-MATCH void func_801F4DE0(void) {
+/* func_801F4DE0 */
+MATCH void Area_TidalCavesStepLeaderMove(void) {
     u8 count;
 
     g_Game.current->u.field.mode.unsigned_value = 1;
@@ -126,7 +128,8 @@ MATCH static void Area_UpdateMode_801F53D4(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_TorchTurnUpdate.inc.c"
 
-MATCH void func_801F5B24(void) {
+/* func_801F5B24 */
+MATCH void Area_WaitAndDrawRisingQuad(void) {
     Actor* work;
     u8     count;
 
@@ -151,7 +154,8 @@ MATCH void Area_DrawRisingGroundQuad(void) {
     AREA_DRAW_RISING_GROUND_QUAD();
 }
 
-MATCH void func_801F5E4C(void) {
+/* func_801F5E4C */
+MATCH void Area_TidalCavesRunEvent(void) {
     s8* state;
     s8* step;
     s8* flags;
@@ -213,7 +217,8 @@ MATCH void func_801F5E4C(void) {
 }
 
 /* Counts the timer down, changes area at zero and draws the seconds, tenths and a jittering last digit. */
-MATCH void func_801F60C0(void) {
+/* func_801F60C0 */
+MATCH void Area_TidalCavesUpdateTimer(void) {
     s8 digit;
 
     if (g_GameRequest == GAME_REQUEST_AREA_CHANGE) {
@@ -252,12 +257,13 @@ MATCH void func_801F60C0(void) {
     } else {
         UI_TextDrawASCII(142, 48, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     }
-    func_801F6774();
-    func_801F6368();
+    Area_MinimapDrawOverlay();
+    Area_MinimapDrawPlayerPulse();
 }
 
 /* Draws a pulsing fan of 24 translucent red triangles around the leader's screen position. */
-MATCH static void func_801F6368(void) {
+/* func_801F6368 */
+MATCH static void Area_MinimapDrawPlayerPulse(void) {
     POLY_F3* prim;
     s32      angle;
     s32      i;
@@ -314,7 +320,7 @@ MATCH void Area_BuildMinimap(void) {
     cursor += 2;
     for (row = 13; row < 0x52; row++) {
         for (col = 5; col < 0x55; col += 2) {
-            *cursor++ = func_801F66D0(col, row) | (func_801F66D0(col + 1, row) << 4);
+            *cursor++ = Area_MinimapClassifyCell(col, row) | (Area_MinimapClassifyCell(col + 1, row) << 4);
         }
     }
     PORT(if (g_GfxTransferCount < 20)) {
@@ -330,7 +336,8 @@ MATCH void Area_BuildMinimap(void) {
     g_GfxPalettePending++;
 }
 
-MATCH static s32 func_801F66D0(s16 cell_x, s16 cell_y) {
+/* func_801F66D0 */
+MATCH static s32 Area_MinimapClassifyCell(s16 cell_x, s16 cell_y) {
     switch (Area_CellGetCode(cell_x, cell_y) & BYTE_MASK) {
         case 0x00:
         case 0xAF:
@@ -348,7 +355,8 @@ MATCH static s32 func_801F66D0(s16 cell_x, s16 cell_y) {
     }
 }
 
-MATCH static void func_801F6774(void) {
+/* func_801F6774 */
+MATCH static void Area_MinimapDrawOverlay(void) {
     POLY_FT4* prim;
     POLY_F3*  triangle;
     s32       i;

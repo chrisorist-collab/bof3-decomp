@@ -39,8 +39,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        Area_TidalCavesInit};
 
-Callback D_801F6A64[5] = {Area_SceneInitActor, func_801F31B0, Area_WidenActor, Area_RequestRestartOnEntryChange,
-                          Area_ActorZoomOut};
+Callback D_801F6A64[5] = {Area_SceneInitActor, Area_SelectWorldMapKeyScript, Area_WidenActor,
+                          Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
 
 /* D_801F6A78 */
 Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_UpdateHUD};
@@ -66,9 +66,9 @@ WorldMapMarker D_801F6AF8[6] = {
     {4,   18, 0}
 };
 
-Callback D_801F6B10[2] = {(Callback)Area_TidalCavesWalkLeaderByPad, func_801F4DE0};
+Callback D_801F6B10[2] = {(Callback)Area_TidalCavesWalkLeaderByPad, Area_TidalCavesStepLeaderMove};
 
-Callback D_801F6B18[5] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, func_801F5B24,
+Callback D_801F6B18[5] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, Area_WaitAndDrawRisingQuad,
                           Area_DrawRisingGroundQuad};
 
 u16 D_801F6B2C[4][6] = {

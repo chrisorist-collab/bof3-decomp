@@ -11,7 +11,8 @@ MATCH static void Area_UpdateMode_801F2C04(void) {
     SYS_DISPATCH_BYTE(D_801F3FF4, SELF(Actor)->header.mode);
 }
 
-MATCH void func_801F2C48(void) {
+/* func_801F2C48 */
+MATCH void Well_PoseInitTimer(void) {
     Actor* work;
 
     work              = (Actor*)SELF(volatile Actor);
@@ -20,7 +21,8 @@ MATCH void func_801F2C48(void) {
     work->header.mode = 1;
 }
 
-MATCH void func_801F2C6C(void) {
+/* func_801F2C6C */
+MATCH void Well_PoseStartPullAnim(void) {
     Actor* task;
 
     task = SELF(Actor);
@@ -38,7 +40,8 @@ MATCH void func_801F2C6C(void) {
 /* Point the mode record and the work cell at the first party record, then once
  * the two scene flags line up run script 0x6E and hand the previous work row
  * back with its step set to 3. */
-MATCH void func_801F2CF8(void) {
+/* func_801F2CF8 */
+MATCH void Well_PoseStartHoldAnim(void) {
     Actor* actor;
 
     actor       = SELF(Actor);
@@ -52,7 +55,8 @@ MATCH void func_801F2CF8(void) {
     }
 }
 
-MATCH static void func_801F2D88(void) {
+/* func_801F2D88 */
+MATCH static void Well_PoseResetTrigger(void) {
     g_ScriptVars[1]          = 0;
     SELF(Actor)->header.mode = 1;
 }
@@ -190,7 +194,8 @@ MATCH static void Well_ReadSwishInput(void) {
     }
 }
 
-MATCH static void func_801F32CC(void) {
+/* func_801F32CC */
+MATCH static void Well_WaitSwishDelay(void) {
     Actor* work;
     u8     timer;
 
@@ -451,7 +456,8 @@ MATCH void Area_RunSubStep(void) {
     SYS_DISPATCH_BYTE(D_801F4DCC, SELF(Actor)->vars[1]);
 }
 
-MATCH void func_801F3B5C(void) {
+/* func_801F3B5C */
+MATCH void Area_SlideStartSmall(void) {
     SELF(Actor)->counter = 0x10;
     SELF(Actor)->vars[1] = 1;
     g_Game.current->u.field.slide_counter -= 2;
@@ -460,7 +466,8 @@ MATCH void func_801F3B5C(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_SlideActorStep.inc.c"
 
-MATCH void func_801F3B9C(void) {
+/* func_801F3B9C */
+MATCH void Area_SlideStepSmall(void) {
     AREA_SLIDE_ACTOR_STEP(D_801F4DD4);
 }
 
@@ -469,7 +476,8 @@ MATCH static void Area_UpdateSubStep_801F3C2C(void) {
     SYS_DISPATCH_BYTE(D_801F4DE4, SELF(Actor)->vars[1]);
 }
 
-MATCH static void func_801F3C70(void) {
+/* func_801F3C70 */
+MATCH static void Area_SlideStartWide(void) {
     SELF(Actor)->counter = 0x10;
     SELF(Actor)->vars[1] = 1;
     g_Game.current->u.field.slide_counter -= 2;
@@ -479,9 +487,7 @@ MATCH static void func_801F3C70(void) {
 #include "overlays/area/shared/Area_SlideActorStep.inc.c"
 
 /* func_801F3CB0 */
-/* func_801F3CB0 */
-/* func_801F3CB0 */
-MATCH void func_801F3CB0(void) {
+MATCH void Area_SlideStepWide(void) {
     AREA_SLIDE_ACTOR_STEP(D_801F4DEC);
 }
 
@@ -517,7 +523,8 @@ MATCH static void Area_ClaimPartySlot2Type3(void) {
     Area_ClaimPartyActor(2, D_801F406C, 3);
 }
 
-MATCH s32 func_801F3F48(void) {
+/* func_801F3F48 */
+MATCH s32 Area_StartWellMasterEvent(void) {
     /* CLEANUP: the shift-and-subtract run is GCC's exact division of the pointer difference, so
      * the readable form is the actor index g_ScriptActor - g_Actors (the same as in
      * area059 func_801F2F34). */
@@ -551,10 +558,10 @@ MATCH s32 func_801F3F48(void) {
 }
 
 Callback D_801F3FF4[] = {
-    func_801F2C48,
-    func_801F2C6C,
-    func_801F2CF8,
-    func_801F2D88,
+    Well_PoseInitTimer,
+    Well_PoseStartPullAnim,
+    Well_PoseStartHoldAnim,
+    Well_PoseResetTrigger,
 };
 
 /* D_801F4004 */
@@ -571,7 +578,7 @@ Callback g_AreaModeHandlers[] = {
     Area_DoNothing_801F306C,
     Well_EndLowering,
     Well_ReadSwishInput,
-    func_801F32CC,
+    Well_WaitSwishDelay,
     Well_StepSwish,
     Area_DoNothing_801F3530,
     Well_BeginRaise,
@@ -874,11 +881,11 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-Callback D_801F4DCC[2] = {func_801F3B5C, func_801F3B9C};
+Callback D_801F4DCC[2] = {Area_SlideStartSmall, Area_SlideStepSmall};
 
 s8 D_801F4DD4[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 
-Callback D_801F4DE4[2] = {func_801F3C70, func_801F3CB0};
+Callback D_801F4DE4[2] = {Area_SlideStartWide, Area_SlideStepWide};
 
 s8 D_801F4DEC[16] = {-2, 0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0};
 

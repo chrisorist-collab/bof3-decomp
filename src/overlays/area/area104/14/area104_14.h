@@ -71,9 +71,12 @@ void Area_RaiseHUDBanner(void);
 void Area_CountHUDBannerHold(void);
 void Area_StepHUDBannerDown(void);
 void Area_TidalCavesWalkLeaderByPad(s32 input);
-void func_801F31B0(void);
-void func_801F4DE0(void);
-void func_801F5B24(void);
+/* func_801F31B0 */
+void Area_SelectWorldMapKeyScript(void);
+/* func_801F4DE0 */
+void Area_TidalCavesStepLeaderMove(void);
+/* func_801F5B24 */
+void Area_WaitAndDrawRisingQuad(void);
 
 /* func_801F5BB0 */
 void Area_DrawRisingGroundQuad(void);

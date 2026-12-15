@@ -1,9 +1,12 @@
 ["emi/world02/area104/14"]
 g_BGMTracks = { addr = 0x80181EB8, type = "BGMTrack", size = 0x294, source = "Music tracks: the BGM archive slot, SEP package and sequence of each track id." }
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
+Area_RippleWaterCells = { addr = 0x801F2C14, type = "func", source = "applies sine-wave height ripple across 35x35 map cells around camera and resamples leader Z" }
 Area_TidalCavesInit = { addr = 0x801F2E8C, type = "func", source = "locks the menu and starts the entry event unless the sea charts are held" }
 UI_MessageRunArea = { addr = 0x801F2F0C, type = "func", source = "Starts message 4 with UI_MessageStartArea, waits until g_GameRequest leaves 2, then clears the script-active flag and the D_801448EB state." }
+Area_UpdateCellMarker = { addr = 0x801F2FB0, type = "func", source = "samples cell ahead of leader for marker codes 0xA1/0xA0/0xAE or walk transition and dispatches D_801F6A64" }
 Area_SceneInitActor = { addr = 0x801F3124, type = "func", source = "Sets active_flags to 0x80, looks up scene record 0x158, sets byte 0x29 to 5, clears byte 0x2A and the tint bytes and sets header.mode (byte 0x01) to 1." }
+Area_SelectWorldMapKeyScript = { addr = 0x801F31B0, type = "func", source = "selects world-map key script via WORLD_MAP_SELECT_KEY_SCRIPT(D_801F6980)" }
 Area_WidenActor = { addr = 0x801F32E8, type = "func", source = "Grows the actor scale at offset 0x40 by 0x2000 each frame and sets header.mode (byte 0x01) to 3 when the timer at byte 0x09 expires." }
 Area_RequestRestartOnEntryChange = { addr = 0x801F3364, type = "func", source = "Outside game entry state 1, when the step byte 0x0B no longer matches option_flags, an area change is requested, or a step-1 actor no longer matches g_GameEntryAreaId, arms the restart: byte 0x48 to 2, timer to 8, header.mode to 4." }
 Area_ActorZoomOut = { addr = 0x801F3424, type = "func", source = "Centres the actor on the screen and shrinks the scale at +0x40 by 0x2000 each frame; when the timer at byte 0x09 reaches 0 it frees the actor if g_GameRequest is GAME_REQUEST_AREA_CHANGE, otherwise it clears byte 0x48 and sets header.mode (byte 0x01) to 1." }
@@ -25,12 +28,14 @@ Area_DrawHUDSprite = { addr = 0x801F3A9C, type = "func", source = "Draws one spr
 Area_DrawHUD = { addr = 0x801F3BC4, type = "func", source = "Draws the area HUD at (x, y) when a g_AreaDrawFlags draw bit is set: sprite 0, then the button sprite of the WorldMapMarker matching g_InputMasks[FIELD_INPUT_INTERACT] at y + 8 and the one matching g_InputMasks[FIELD_INPUT_PERSONAL_ACTION] at y + 0x10, sprite 3 when the target cell or walk flags block, and Area_DrawGradientDiamond at (x + 0x18, y + 0x18)." }
 Area_DrawGradientDiamond = { addr = 0x801F3F90, type = "func", source = "Builds the diamond (-10,0), (0,-4), (0,4), (10,0), turns it by g_AreaCameraAngle, projects it and queues one POLY_G4 at (x - 0x9E, y - 0x76); Area_DrawHUD calls it with its x and y plus 0x18." }
 Area_DrawHUDBanner = { addr = 0x801F4188, type = "func", source = "Draws the HUD banner when a draw flag is set: banner sprites 4 and 5 at x and x+0x80 and the title text at the offset in the first halfword of the executable text bank." }
+Area_UpdateCloudPair = { addr = 0x801F4238, type = "func", source = "updates world-map cloud pair via AREA_WORLDMAP_UPDATE_CLOUD_PAIR" }
 Area_UpdateStepGauge = { addr = 0x801F45BC, type = "func", source = "runs a step table row then Area_UpdateRunGauge" }
 Area_TidalCavesWalkLeaderByPad = { addr = 0x801F4608, type = "func", source = "area104 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_ActorFacingToward = { addr = 0x801F4A34, type = "func", source = "Returns the eight-way facing code (a g_FacingStepOffsets row) that points from the actor row to the given position: the signs of dx and dy against the row's x and y select 0 to 7, and equal positions give 1 (func_801F4A34 in area104/14, func_801F4F78 in area121/14)." }
 Area_TurnToFreeFacing = { addr = 0x801F4AE4, type = "func", source = "turns the actor to a free facing" }
 Area_InteractStep = { addr = 0x801F4BB0, type = "func", source = "interact step of the facing probe" }
 Area_TryFreeFacingStep = { addr = 0x801F4D24, type = "func", source = "probe step of the facing probe" }
+Area_TidalCavesStepLeaderMove = { addr = 0x801F4DE0, type = "func", source = "ticks leader movement timer before invoking Area_TidalCavesWalkLeaderStep" }
 Area_TidalCavesWalkLeaderStep = { addr = 0x801F4E3C, type = "func", source = "area104 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_GameRequestMenuOnInput = { addr = 0x801F5034, type = "func", source = "When the FIELD_INPUT_MENU button is pressed and GAME_FLAG_MENU_LOCK is clear: plays SE EMI_SE_ID(1, 5), sets g_GameRequest to GAME_REQUEST_MENU, clears the actor step and returns 1; otherwise returns 0." }
 Area_TestViewInput = { addr = 0x801F50A8, type = "func", source = "WORLD_INPUT_VIEW press starts game state 4" }
@@ -47,8 +52,14 @@ Area_SpawnSpinEffect = { addr = 0x801F578C, type = "func", source = "Starts the 
 Area_EndTurn = { addr = 0x801F58E8, type = "func", source = "Stores direction into the last-heading byte D_80145E98 unless a turn to it or to its opposite is refused, then runs the image's step." }
 Area_StartTurn = { addr = 0x801F5988, type = "func", source = "Begins one turning step: when direction is within two steps of the stored direction D_80145E98, moves direction one step toward it, sets the turn velocity at +0x14 to -0x40 or +0x40, the 8-frame timer at +0x09 and state_01 to 2, stores the new direction in D_80145E98, runs Area_UpdateTurn once and returns 1, else returns 0; Area_EndTurn calls it for the direction and for its opposite (direction ^ 4)." }
 Area_UpdateTurn = { addr = 0x801F5AB4, type = "func", source = "Runs one frame of a turning step: adds the velocity at +0x14 to the angle at +0x6C (masked to 0xFFF), counts the timer at +0x09 down and, at zero, sets state_01 to 1 and calls Area_EndTurn, else calls the image's per-frame sync; Area_StartTurn calls it." }
+Area_WaitAndDrawRisingQuad = { addr = 0x801F5B24, type = "func", source = "counts down delay counter, snaps to leader + 128 Z, calls Area_DrawRisingGroundQuad, and advances mode" }
 Area_DrawRisingGroundQuad = { addr = 0x801F5BB0, type = "func", source = "rising ground quad" }
+Area_TidalCavesRunEvent = { addr = 0x801F5E4C, type = "func", source = "runs Tidal Caves entry scene event: returns to world map without Sea Charts or starts countdown timer actor" }
+Area_TidalCavesUpdateTimer = { addr = 0x801F60C0, type = "func", source = "counts down Tidal Caves timer, warps out at zero, and draws timer HUD and minimap" }
+Area_MinimapDrawPlayerPulse = { addr = 0x801F6368, type = "func", source = "draws pulsing 24-triangle translucent red fan at leader position on Tidal Caves minimap" }
 Area_BuildMinimap = { addr = 0x801F656C, type = "func", source = "Builds the 4-bit Tidal Caves minimap at AREA_CODE_BASE from map cells, queues its VRAM transfer to (896, 256) and writes its four-color palette; called when the party holds the Sea Charts." }
+Area_MinimapClassifyCell = { addr = 0x801F66D0, type = "func", source = "maps Tidal Caves cell code to 4-bit minimap palette index 0..3" }
+Area_MinimapDrawOverlay = { addr = 0x801F6774, type = "func", source = "draws rotated Tidal Caves minimap diamond, four border triangles, and blinking palette entry" }
 g_AreaModeHandlers = { addr = 0x801F6A78, type = "Callback", size = 0x8, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
 g_AreaStepHandlers = { addr = 0x801F6A80, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
 g_AreaSubStepHandlers = { addr = 0x801F6A90, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }
