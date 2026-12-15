@@ -1018,8 +1018,8 @@ MATCH static void Shop_PickPricePercent(u16* result_code) {
         }
     }
     if ((Item_VitalHas(VITAL_ITEM_FLIER) & BYTE_MASK) != 0) {
-        /* Unsigned compare matches retail's range test on the narrowed byte. */
-        if ((u32)(D_80148699 - 6) < 2) {
+        /* Flier grants a 30% discount at both Genmel shops (equipment and items). */
+        if ((u32)(D_80148699 - SHOP_GENMEL_EQUIPMENT) < 2) {
             *result_code = 0x46;
         }
     }

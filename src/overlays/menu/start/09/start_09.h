@@ -26,8 +26,6 @@
 #define SAVE_MAGIC_SIZE      2
 #define SAVE_TITLE_SIZE      64
 #define SAVE_RESERVE_SIZE    28
-#define SAVE_ICON_CLUT_SIZE  0x20
-#define SAVE_ICON_SIZE       0x80
 #define SAVE_ICON_COUNT      3
 #define SAVE_HEADER_SIZE     0x200
 
@@ -62,22 +60,6 @@ ASSERT_OFFSET(CardNames, port0_pattern, 0x1C);
 ASSERT_OFFSET(CardNames, port1_pattern, 0x24);
 ASSERT_OFFSET(CardNames, wildcard, 0x2C);
 ASSERT_SIZE(CardNames, CARD_NAME_SIZE);
-
-/* The 16 colours of the save icon, copied as bytes. */
-typedef struct {
-    u8 bytes[SAVE_ICON_CLUT_SIZE];
-} SaveIconClut;
-
-ASSERT_OFFSET(SaveIconClut, bytes, 0x00);
-ASSERT_SIZE(SaveIconClut, SAVE_ICON_CLUT_SIZE);
-
-/* One 16x16 4-bit frame of the save icon, copied as bytes. */
-typedef struct {
-    u8 bytes[SAVE_ICON_SIZE];
-} SaveIcon;
-
-ASSERT_OFFSET(SaveIcon, bytes, 0x00);
-ASSERT_SIZE(SaveIcon, SAVE_ICON_SIZE);
 
 typedef struct {
     u32 magic; /* 0x00 0x10 = TIM magic */
@@ -167,11 +149,8 @@ ASSERT_SIZE(SaveHeader, SAVE_HEADER_SIZE);
 /* Retail-address data symbols, in address order. */
 /* D_8018E990 */
 extern SaveFile g_SaveCardDirectory[];
-/* The asset span asset_save_icons holds three TimIcon records at 0x801EFE54, 0x801EFF14 and 0x801EFFD4. */
-extern u8       D_801EFE68[]; /* icon 0 clut.data */
-extern u8       D_801EFE94[]; /* icon 0 image.data */
-extern u8       D_801EFF54[]; /* icon 1 image.data */
-extern u8       D_801F0014[]; /* icon 2 image.data */
+/* D_801EFE54: three 16x16 4bpp TIM save icons. */
+extern TimIcon  asset_save_icons[SAVE_ICON_COUNT];
 
 /* SDK and cross-unit functions used by this image. */
 

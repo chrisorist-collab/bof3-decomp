@@ -18,10 +18,7 @@ static SaveHeader header;
 #undef g_SaveHeader
 #define g_SaveHeader header
 
-u8 D_801EFE68[TIM_CLUT_BLOCK_SIZE + sizeof(SaveIcon)];
-u8 D_801EFE94[sizeof(SaveIcon)];
-u8 D_801EFF54[sizeof(SaveIcon)];
-u8 D_801F0014[sizeof(SaveIcon)];
+TimIcon asset_save_icons[SAVE_ICON_COUNT];
 
 #include "overlays/menu/start/09/save_card.c"
 

@@ -463,10 +463,9 @@ MATCH void Fairy_RollExploreReward(void) {
             roll -= buf[g_FairyRoomSubtypes[offset * 8]].weights[i - 1];
         }
         i      = (i - 1) * 16;
-        offset = (i + RANDOM_MASK(0xF)) * 2;
-        /* FAKE: retail indexes g_FairyExploreRewardTypes (g_FairyExploreRewards + 1) directly. */
-        high   = (FAKE(g_FairyExploreRewardTypes) PORT(g_FairyExploreRewards + 1))[offset];
-        low    = g_FairyExploreRewards[offset];
+        offset = i + RANDOM_MASK(0xF);
+        high   = g_FairyExploreRewards[offset].item_type;
+        low    = g_FairyExploreRewards[offset].item_index;
         if (!(Item_Add(high, low, HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_FAIRY, high, low), 0) & BYTE_MASK)) {
             UI_MessageStartArea(MSG_AREA175_EXPLORE_ITEMS_FULL);
         } else {

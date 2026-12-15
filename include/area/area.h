@@ -398,22 +398,12 @@ ASSERT_SIZE(AreaScriptSection, 0x4);
  * `@0x8014D6DC` uses it as a script-table directory index and
  * `@0x80167E00` compares it before resolving the record id in a terminated
  * list. `g_SceneActorDefs` publishes the record array at `0x800E3800 + 4`. */
-typedef enum SpriteTextureMode {
-    SPRITE_TEXTURE_MODE_0  = 0,
-    SPRITE_TEXTURE_MODE_1  = 1,
-    SPRITE_TEXTURE_MODE_2  = 2,
-    SPRITE_TEXTURE_MODE_3  = 3,
-    SPRITE_TEXTURE_MODE_4  = 4,
-    SPRITE_TEXTURE_MODE_9  = 9,
-    SPRITE_TEXTURE_MODE_10 = 10,
-} SpriteTextureMode;
-
 typedef struct AreaActorDef {
     u16 id;             /* 0x00 - match key in @0x8014DD3C and @0x80167E00 */
     u16 clut_select;    /* 0x02 - low byte to work+0x27; the u16 is work+0x2C */
     u8  texture_page;   /* 0x04 - to work+0x25 (4 distinct values) */
     u8  texture_v;      /* 0x05 - to work+0x26 (31 distinct values) */
-    u8  texture_mode;   /* 0x06 - to work+0x28; the 9 and 10 cases belong to actor +0x06 */
+    u8  texture_mode;   /* 0x06 - PaletteType copied to work+0x28 */
     u8  script_section; /* 0x07 - copied to work+0x2C; script-table index */
 } AreaActorDef;
 

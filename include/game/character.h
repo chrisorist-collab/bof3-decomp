@@ -302,11 +302,14 @@ typedef struct CharacterRoster {
 ASSERT_OFFSET(CharacterRoster, records, CHARACTER_BLOCK_RECORDS);
 ASSERT_SIZE(CharacterRoster, CHARACTER_BLOCK_RECORDS + 8 * PARTY_RECORD_STRIDE);
 
-typedef struct MasterSkills {
-    u8 skill_levels[MASTER_SKILL_COUNT][2];
-} MasterSkills;
+/* Master skill grant: level threshold and the ability id taught. */
+typedef struct MasterSkill {
+    u8 level;
+    u8 ability;
+} MasterSkill;
 
-ASSERT_SIZE(MasterSkills, MASTER_SKILLS_STRIDE);
+ASSERT_OFFSET(MasterSkill, ability, 0x01);
+ASSERT_SIZE(MasterSkill, MASTER_SKILLS_STRIDE / MASTER_SKILL_COUNT);
 
 typedef struct MasterStats {
     s8 hp_bonus;

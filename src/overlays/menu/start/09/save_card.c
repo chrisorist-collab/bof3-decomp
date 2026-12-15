@@ -266,22 +266,22 @@ MATCH static void SAVE_BuildFileHeader(s8 block_entry, s8 type, char* title) { /
         g_SaveHeader.reserve[i] = 0;
     }
     Psx_CopyCardTitle(g_SaveHeader.title, title, SAVE_TITLE_SIZE);
-    g_SaveHeader.clut = *(SaveIconClut*)D_801EFE68;
+    g_SaveHeader.clut = asset_save_icons[0].clut.data.save_clut;
     switch (type & BYTE_MASK) {
         case 17:
-            g_SaveHeader.icons[0] = *(SaveIcon*)(D_801EFE68 + TIM_CLUT_BLOCK_SIZE);
-            g_SaveHeader.icons[1] = *(SaveIcon*)D_801EFE94;
-            g_SaveHeader.icons[2] = *(SaveIcon*)D_801EFE94;
+            g_SaveHeader.icons[0] = asset_save_icons[0].image.data.save_icon;
+            g_SaveHeader.icons[1] = asset_save_icons[0].image.data.save_icon;
+            g_SaveHeader.icons[2] = asset_save_icons[0].image.data.save_icon;
             break;
         case 18:
-            g_SaveHeader.icons[0] = *(SaveIcon*)(D_801EFE68 + TIM_CLUT_BLOCK_SIZE);
-            g_SaveHeader.icons[1] = *(SaveIcon*)D_801EFF54;
-            g_SaveHeader.icons[2] = *(SaveIcon*)D_801EFF54;
+            g_SaveHeader.icons[0] = asset_save_icons[0].image.data.save_icon;
+            g_SaveHeader.icons[1] = asset_save_icons[1].image.data.save_icon;
+            g_SaveHeader.icons[2] = asset_save_icons[1].image.data.save_icon;
             break;
         case 19:
-            g_SaveHeader.icons[0] = *(SaveIcon*)(D_801EFE68 + TIM_CLUT_BLOCK_SIZE);
-            g_SaveHeader.icons[1] = *(SaveIcon*)D_801EFF54;
-            g_SaveHeader.icons[2] = *(SaveIcon*)D_801F0014;
+            g_SaveHeader.icons[0] = asset_save_icons[0].image.data.save_icon;
+            g_SaveHeader.icons[1] = asset_save_icons[1].image.data.save_icon;
+            g_SaveHeader.icons[2] = asset_save_icons[2].image.data.save_icon;
             break;
     }
 }

@@ -113,7 +113,6 @@ include/game/ability.h:g_Abilities
 include/game/character.h:pad_01
 include/game/character.h:pad_1D
 include/game/character.h:records
-include/game/character.h:skill_levels
 include/game/character.h:unk_8B
 include/game/enemy.h:drops
 include/game/enemy.h:panel_offset
@@ -11254,14 +11253,9 @@ src/overlays/menu/start/08/start_08.h:text
 src/overlays/menu/start/08/start_08.h:text
 src/overlays/menu/start/08/start_08.h:text
 src/overlays/menu/start/08/start_08.h:vitals
-src/overlays/menu/start/09/overlay_data.c:asset_save_icons
 src/overlays/menu/start/09/save_card.c:name
 src/overlays/menu/start/09/save_card.c:path
 src/overlays/menu/start/09/save_card.c:pattern
-src/overlays/menu/start/09/start_09.h:D_801EFE68
-src/overlays/menu/start/09/start_09.h:D_801EFE94
-src/overlays/menu/start/09/start_09.h:D_801EFF54
-src/overlays/menu/start/09/start_09.h:D_801F0014
 src/overlays/menu/start/09/start_09.h:g_SaveCardDirectory
 src/overlays/scenario/sce10eff/00/orbit_effect.c:g_SceneBandEffectStates
 src/overlays/scenario/sce10eff/00/orbit_effect.c:g_SceneBandPart0Steps

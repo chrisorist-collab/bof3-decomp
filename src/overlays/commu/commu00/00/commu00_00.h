@@ -175,41 +175,39 @@ extern Callback g_FairyGiftStepHandlers[FAIRY_GIFT_STEP_COUNT];
 /* D_801F2610 */
 extern Callback g_FairyExploreRewardStepHandlers[FAIRY_EXPLORE_REWARD_STEP_COUNT];
 /* D_801F2618 */
-extern u8       g_FairyExploreRewards[FAIRY_EXPLORE_COUNT * 2];
-/* D_801F2619 */
-FAKE_ALIAS_DECL(u8 g_FairyExploreRewardTypes[FAIRY_EXPLORE_COUNT * 2]);
+extern FairyExploreReward g_FairyExploreRewards[FAIRY_EXPLORE_COUNT];
 /* D_801F2678 */
-extern Callback         g_FairyCommu02StepHandlers[FAIRY_COMMU02_STEP_COUNT];
+extern Callback           g_FairyCommu02StepHandlers[FAIRY_COMMU02_STEP_COUNT];
 /* D_801F268C */
-extern Callback         g_FairyCommu02Events[FAIRY_COMMU02_ENTRY_COUNT];
+extern Callback           g_FairyCommu02Events[FAIRY_COMMU02_ENTRY_COUNT];
 /* D_801F269C */
-extern Callback         g_FairyCommu03StepHandlers[FAIRY_COMMU03_STEP_COUNT];
+extern Callback           g_FairyCommu03StepHandlers[FAIRY_COMMU03_STEP_COUNT];
 /* D_801F26B0 */
-extern Callback         g_FairyCommu04StepHandlers[FAIRY_COMMU04_STEP_COUNT];
+extern Callback           g_FairyCommu04StepHandlers[FAIRY_COMMU04_STEP_COUNT];
 /* D_801F26CC */
-extern FairyCopyOutcome g_FairyCopyOutcomes[FAIRY_COPY_OUTCOME_COUNT];
+extern FairyCopyOutcome   g_FairyCopyOutcomes[FAIRY_COPY_OUTCOME_COUNT];
 /* D_801F26EC */
-extern Callback         g_FairyCommu05StepHandlers[FAIRY_COMMU05_STEP_COUNT];
+extern Callback           g_FairyCommu05StepHandlers[FAIRY_COMMU05_STEP_COUNT];
 /* D_801F2706 */
-extern u8               g_FairyBuildStats[FAIRY_VILLAGE_COUNT][FAIRY_STRIDE];
+extern u8                 g_FairyBuildStats[FAIRY_VILLAGE_COUNT][FAIRY_STRIDE];
 /* D_801F2708 */
-extern u8               g_FairyScholarStats[FAIRY_VILLAGE_COUNT * FAIRY_STRIDE];
+extern u8                 g_FairyScholarStats[FAIRY_VILLAGE_COUNT * FAIRY_STRIDE];
 /* D_801F2928 */
-extern volatile u8      g_FairyRoomTypeCounts[FAIRY_VILLAGE_VARIANT_COUNTER_COUNT];
+extern volatile u8        g_FairyRoomTypeCounts[FAIRY_VILLAGE_VARIANT_COUNTER_COUNT];
 /* Fortune-teller message rows are the three age buckets; each row holds one entry per
  * record variant. */
 /* D_801F2930 */
-extern u16              g_FairyFortuneMessages[FAIRY_VILLAGE_LABEL_ROW_COUNT][FAIRY_VILLAGE_LABEL_FIELD_COUNT];
+extern u16                g_FairyFortuneMessages[FAIRY_VILLAGE_LABEL_ROW_COUNT][FAIRY_VILLAGE_LABEL_FIELD_COUNT];
 /* D_801F2944 */
-extern u8               g_CommuChoicePrimary;
+extern u8                 g_CommuChoicePrimary;
 /* D_801F2945 */
-extern u8               g_CommuChoiceSecondary;
+extern u8                 g_CommuChoiceSecondary;
 /* D_801F294D */
-extern u8               g_CommuSubStep;
+extern u8                 g_CommuSubStep;
 /* D_801F294E */
-extern u8               g_CommuSubSubStep;
+extern u8                 g_CommuSubSubStep;
 /* D_801F294F */
-extern u8               g_CommuExitFlag;
+extern u8                 g_CommuExitFlag;
 
 /* The scratchpad work pointer; each overlay types the pointee for its mode. */
 
