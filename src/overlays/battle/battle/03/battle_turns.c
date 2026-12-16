@@ -36,10 +36,10 @@ MATCH void Battle_TurnSetupBegin(void) {
             continue;
         }
         flags = g_Game.members[slot].u.turn.damage_flags.value;
-        if (!(flags & 0x4000)) {
+        if (!(flags & BATTLER_DAMAGE_UNK_14)) {
             Battle_RestoreItem(g_Game.members[slot].u.turn.choice, rank);
         } else {
-            g_Game.members[slot].u.turn.damage_flags.value = flags & ~0x4000;
+            g_Game.members[slot].u.turn.damage_flags.value = flags & ~BATTLER_DAMAGE_UNK_14;
         }
     }
     half_flags = &g_Battle.flags;

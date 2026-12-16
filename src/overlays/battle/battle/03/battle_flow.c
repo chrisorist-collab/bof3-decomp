@@ -116,9 +116,9 @@ MATCH static void Battle_Reset(void) {
         if (ACTOR_IN_USE(g_Game.members[slot])) {
             g_Game.members[slot].chr.base = g_Game.members[slot].chr.stats;
             if (g_Game.members[slot].chr.hp < (u32)(g_Game.members[slot].chr.stats.max_hp >> 2)) {
-                g_Game.members[slot].chr.status = g_Game.members[slot].chr.status | 0x2000;
+                g_Game.members[slot].chr.status = g_Game.members[slot].chr.status | STATUS_LOW_HP;
             } else {
-                g_Game.members[slot].chr.status = g_Game.members[slot].chr.status & 0xDFFF;
+                g_Game.members[slot].chr.status = g_Game.members[slot].chr.status & ~STATUS_LOW_HP;
             }
             g_Game.members[slot].u.turn.damage_flags.value          = 0;
             g_Game.members[slot].u.turn.action_flags.volatile_value = 0;

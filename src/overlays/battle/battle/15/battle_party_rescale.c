@@ -55,7 +55,7 @@ MATCH void Battle_RescaleStats(u8 slot) {
         g_BattleEnemyBattlers[slot].stats.resistances[RES_INDEX_DEATH] =
             g_BattleEnemyBattlers[slot].base.resistances[RES_INDEX_DEATH];
 
-        if (g_BattleEnemyBattlers[slot].turn.action_flags.value & 0x4000) {
+        if (g_BattleEnemyBattlers[slot].turn.action_flags.value & BATTLER_ACTION_CHARGING) {
             g_BattleEnemyBattlers[slot].stats.power = g_BattleEnemyBattlers[slot].stats.power * 3;
         }
         if (g_BattleEnemyBattlers[slot].turn.action_flags.value & BATTLER_ACTION_SELECTION_BONUS) {
@@ -90,22 +90,22 @@ MATCH static void Battle_RescalePanel(Character* rec, s32 slot) {
 
     party_slot = slot & BYTE_MASK;
 
-    rec->stats.power =
-        Battle_ScaleStat(rec->base.power, ((s8)g_Game.members[party_slot].status.stat_multipliers[0] * 2) + 0x64);
-    rec->stats.defense =
-        Battle_ScaleStat(rec->base.defense, ((s8)g_Game.members[party_slot].status.stat_multipliers[1] * 2) + 0x64);
-    rec->stats.agility =
-        Battle_ScaleStat(rec->base.agility, ((s8)g_Game.members[party_slot].status.stat_multipliers[2] * 2) + 0x64);
-    rec->stats.intelligence = Battle_ScaleStat(rec->base.intelligence,
-                                               ((s8)g_Game.members[party_slot].status.stat_multipliers[3] * 2) + 0x64);
+    rec->stats.power = Battle_ScaleStat(rec->base.power,
+                                        ((s8)g_Game.members[party_slot].status.stat_multipliers[0] * 2) + PERCENT_FULL);
+    rec->stats.defense = Battle_ScaleStat(
+        rec->base.defense, ((s8)g_Game.members[party_slot].status.stat_multipliers[1] * 2) + PERCENT_FULL);
+    rec->stats.agility = Battle_ScaleStat(
+        rec->base.agility, ((s8)g_Game.members[party_slot].status.stat_multipliers[2] * 2) + PERCENT_FULL);
+    rec->stats.intelligence = Battle_ScaleStat(
+        rec->base.intelligence, ((s8)g_Game.members[party_slot].status.stat_multipliers[3] * 2) + PERCENT_FULL);
     rec->stats.reprisal_chance = Battle_ScaleRate(
-        rec->base.reprisal_chance, ((s8)g_Game.members[party_slot].status.stat_multipliers[4] * 2) + 0x64);
+        rec->base.reprisal_chance, ((s8)g_Game.members[party_slot].status.stat_multipliers[4] * 2) + PERCENT_FULL);
     rec->stats.critical_chance = Battle_ScaleRate(
-        rec->base.critical_chance, ((s8)g_Game.members[party_slot].status.stat_multipliers[5] * 2) + 0x64);
-    rec->stats.evasion =
-        Battle_ScaleRate(rec->base.evasion, ((s8)g_Game.members[party_slot].status.stat_multipliers[6] * 2) + 0x64);
-    rec->stats.accuracy =
-        Battle_ScaleRate(rec->base.accuracy, ((s8)g_Game.members[party_slot].status.stat_multipliers[7] * 2) + 0x64);
+        rec->base.critical_chance, ((s8)g_Game.members[party_slot].status.stat_multipliers[5] * 2) + PERCENT_FULL);
+    rec->stats.evasion = Battle_ScaleRate(
+        rec->base.evasion, ((s8)g_Game.members[party_slot].status.stat_multipliers[6] * 2) + PERCENT_FULL);
+    rec->stats.accuracy = Battle_ScaleRate(
+        rec->base.accuracy, ((s8)g_Game.members[party_slot].status.stat_multipliers[7] * 2) + PERCENT_FULL);
 
     rec->stats.resistances[0] = rec->base.resistances[0];
     rec->stats.resistances[1] = rec->base.resistances[1];
@@ -290,15 +290,8 @@ MATCH static bool Battle_RollCantLearn(u8 slot) {
 /* Whether the party has already learned the ability `bit_index` (its bit in g_LearnedAbilities). */
 /* func_800AA874 */
 MATCH static u32 Battle_HasLearnedAbility(u32 bit_index) {
-    u32 word;
-    u32 bit;
-    u32 off;
-
     bit_index &= BYTE_MASK;
-    off  = (bit_index >> 5) * 4U;
-    bit  = 1U << (bit_index & 0x1F);
-    word = *(u32*)((u8*)g_LearnedAbilities + off);
-    return ((word & bit) != 0);
+    return BIT_ARRAY_TEST(g_LearnedAbilities, bit_index) != 0;
 }
 
 /* func_800AA8A4 */
@@ -308,7 +301,7 @@ MATCH static bool Battle_SkillListFull(s32 battler_index) {
 
     index = 0;
     row   = g_Game.members[(battler_index & BYTE_MASK)].chr.abilities.skill;
-    for (; (u32)(index & BYTE_MASK) < 10; index++) {
+    for (; (u32)(index & BYTE_MASK) < CHARACTER_ABILITY_COUNT; index++) {
         if (row[index & BYTE_MASK] == 0) {
             return false;
         }

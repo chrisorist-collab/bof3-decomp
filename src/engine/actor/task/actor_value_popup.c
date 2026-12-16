@@ -19,7 +19,7 @@ MATCH void Actor_ValuePopupStart(void) {
     } else {
         COORD_INT(SELF(Actor)->pos.y) = -0x14;
     }
-    SELF(Actor)->vel.y      = 131072;
+    SELF(Actor)->vel.y      = TO_COORD(2);
     SELF(Actor)->draw_layer = 3;
     SELF(Actor)->timer      = 6;
     SELF(Actor)->header.mode++;

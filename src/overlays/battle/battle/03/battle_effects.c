@@ -47,17 +47,17 @@ MATCH u32 Battle_AllocEffect(BattleEffectMode mode, u32 effect_type) {
 
 /* func_801E5988 */
 MATCH void Effect_Reset(void) {
-    ((u8*)(g_BattleActiveEffect))[0x00] = 0u;
-    ((u8*)(g_BattleActiveEffect))[0x05] = 0u;
-    ((u8*)(g_BattleActiveEffect))[0x06] = 0u;
-    ((u8*)(g_BattleActiveEffect))[0x01] = 0u;
-    ((u8*)(g_BattleActiveEffect))[0x02] = 0u;
-    ((u8*)(g_BattleActiveEffect))[0x03] = 0u;
-    ((u8*)(g_BattleActiveEffect))[0x04] = 0u;
-    ((u8*)(g_BattleActiveEffect))[0x48] = 0u;
-    g_BattleActiveEffect->tint.rgb.r    = 0u;
-    g_BattleActiveEffect->tint.rgb.g    = 0u;
-    g_BattleActiveEffect->tint.rgb.b    = 0u;
+    g_BattleActiveEffect->header.flags = 0u;
+    g_BattleActiveEffect->effect_type  = 0u;
+    g_BattleActiveEffect->slot_mode    = 0u;
+    g_BattleActiveEffect->header.mode  = 0u;
+    g_BattleActiveEffect->header.step  = 0u;
+    g_BattleActiveEffect->sub.vars     = 0u;
+    g_BattleActiveEffect->pick.vars    = 0u;
+    g_BattleActiveEffect->scale_flag   = 0u;
+    g_BattleActiveEffect->tint.rgb.r   = 0u;
+    g_BattleActiveEffect->tint.rgb.g   = 0u;
+    g_BattleActiveEffect->tint.rgb.b   = 0u;
 }
 
 /* Queued-slot entries (stride 0x78) whose key-state bytes are cleared. */

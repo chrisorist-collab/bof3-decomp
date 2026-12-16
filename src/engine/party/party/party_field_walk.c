@@ -728,16 +728,16 @@ MATCH static s32 Party_GetWalkTypeWide(void) {
                 g_ScratchPad.cells.bytes[8] = Party_EvalWalkCells5(4, 5, 0, 0, 0);
             }
             cell_type = g_ScratchPad.cells.bytes[8];
-            if (cell_type == 0xB0) {
+            if (cell_type == AREA_CELL_LADDER) {
                 return 6;
             }
-            if (cell_type == 0x70) {
+            if (cell_type == AREA_CELL_LEDGE) {
                 return 7;
             }
-            if (cell_type == 0x10 || cell_type == 0x20) {
+            if (cell_type == AREA_CELL_SOLID || cell_type == AREA_CELL_SPLIT_LAYER) {
                 return 0;
             }
-            if ((cell_type & 0xF0) == 0xA0) {
+            if ((cell_type & AREA_CELL_TYPE_MASK) == AREA_CELL_EXIT) {
                 return (u8)Party_MapSpecialCellAction(8);
             }
             if (SELF(Actor)->direction & 2) {
@@ -922,23 +922,23 @@ MATCH s32 Party_ClassifyStepCell(s32 x0, s32 y0, s32 x1, s32 y1) {
     FAKE_USE(hy0);
 
     switch (key) {
-        case 0x80:
+        case AREA_CELL_HAZARD:
             if (SELF(Actor)->vars[2] != 0)
-                return 0xFF;
-        case 0x00:
-        case 0x60:
+                return GAME_NONE;
+        case AREA_CELL_OPEN:
+        case AREA_CELL_WALKABLE_60:
         case 0x90:
-        case 0xB0:
-        case 0xC0:
+        case AREA_CELL_LADDER:
+        case AREA_CELL_THRESHOLD:
         case 0xD0:
         case 0xE0:
-            if ((u8)Party_IsLedgeFacingMatch(code2 & 0xFF))
-                return 0xB0;
+            if ((u8)Party_IsLedgeFacingMatch(code2 & BYTE_MASK))
+                return AREA_CELL_LADDER;
             if ((u8)Party_IsStepTooHighRead(hx0, hy0))
-                return 0xFF;
-            return code1 & 0xFF;
-        case 0x10:
-            if ((code1 & 0xFF) == 0x11) {
+                return GAME_NONE;
+            return code1 & BYTE_MASK;
+        case AREA_CELL_SOLID:
+            if ((code1 & BYTE_MASK) == 0x11) {
                 if (g_Self == (void*)&g_Game.indicator)
                     bit = g_Game.indicator.param.value & 1;
                 else
@@ -946,50 +946,50 @@ MATCH s32 Party_ClassifyStepCell(s32 x0, s32 y0, s32 x1, s32 y1) {
                 if (bit != 0)
                     return 0;
             }
-        case 0x30:
-        case 0x40:
-        case 0x50:
-            if ((code1 & 0xFF) == 0x52 && (u8)Party_IsStepTooHighRead(hx0, hy0) == 0)
+        case AREA_CELL_COUNTER:
+        case AREA_CELL_BLOCKED_40:
+        case AREA_CELL_EXAMINE:
+            if ((code1 & BYTE_MASK) == 0x52 && (u8)Party_IsStepTooHighRead(hx0, hy0) == 0)
                 return 0;
-            return 0xFF;
-        case 0x70:
-            if ((code2 & 0xFF) == key && (u8)Party_IsStepTooHighRead(hx0, hy0))
-                return 0x70;
+            return GAME_NONE;
+        case AREA_CELL_LEDGE:
+            if ((code2 & BYTE_MASK) == key && (u8)Party_IsStepTooHighRead(hx0, hy0))
+                return AREA_CELL_LEDGE;
             break;
-        case 0x20:
+        case AREA_CELL_SPLIT_LAYER:
             if ((u8)Party_IsStepTooHighRead(hx0, hy0))
-                return 0xFF;
-            if ((code2 & 0xF0) != key)
+                return GAME_NONE;
+            if ((code2 & AREA_CELL_TYPE_MASK) != key)
                 return code1 & 0xF1;
             if ((code1 & 0xF1) != (code2 & 0xF1))
-                return 0xFF;
+                return GAME_NONE;
             return code1 & 0xF1;
-        case 0xF0:
-            return 0xFF;
+        case AREA_CELL_PROP:
+            return GAME_NONE;
         default:
-            return code1 & 0xFF;
-        case 0xA0:
-            if ((code2 & 0xFF) == 0xC0) {
+            return code1 & BYTE_MASK;
+        case AREA_CELL_EXIT:
+            if ((code2 & BYTE_MASK) == AREA_CELL_THRESHOLD) {
                 if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
-                    if ((code1 & 0xFF) == key || (code1 & 0xFF) == 0xAE)
+                    if ((code1 & BYTE_MASK) == key || (code1 & BYTE_MASK) == 0xAE)
                         return 0;
                 }
-                if ((code1 & 0xFF) == 0xAF)
+                if ((code1 & BYTE_MASK) == 0xAF)
                     return 0xA1;
                 if (SELF(Actor)->vars[2] == 0)
-                    return code1 & 0xFF;
-                return 0xFF;
+                    return code1 & BYTE_MASK;
+                return GAME_NONE;
             }
-            if ((code1 & 0xFF) == 0xA2)
-                return 0xFF;
-            if ((code1 & 0xFF) == 0xA3) {
+            if ((code1 & BYTE_MASK) == 0xA2)
+                return GAME_NONE;
+            if ((code1 & BYTE_MASK) == 0xA3) {
                 /* FAKE: keeps this branch pointed at the shared 0xFF return. */
                 FAKE_ORDER_FENCE();
-                return 0xFF;
+                return GAME_NONE;
             }
             break;
     }
-    return (u8)Party_IsStepTooHighRead(hx0, hy0) ? 0xFF : 0;
+    return (u8)Party_IsStepTooHighRead(hx0, hy0) ? GAME_NONE : 0;
 }
 
 /* func_801BB6F0 */
@@ -997,7 +997,7 @@ MATCH static bool Party_IsLedgeFacingMatch(s32 command) {
     u32 facing_code;
     u8  route;
 
-    if ((command & 0xF0) == 0xB0) {
+    if ((command & AREA_CELL_TYPE_MASK) == AREA_CELL_LADDER) {
         facing_code = command & 0xF;
         if (facing_code < 6U) {
             route = SELF(Actor)->direction;

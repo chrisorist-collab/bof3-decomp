@@ -590,11 +590,11 @@ MATCH void Battle_EnemyUpdateIdle(void) {
     if (g_BattleCurrentEnemy->status & STATUS_CONFUSED) {
         if (g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_UNK_11) {
             if (++g_BattleEffects[SELF(PartyMember)->slot].arg.sway >= 12) {
-                g_BattleCurrentEnemy->turn.damage_flags.value ^= 0x800;
+                g_BattleCurrentEnemy->turn.damage_flags.value ^= BATTLER_DAMAGE_UNK_11;
             }
         } else {
             if (--g_BattleEffects[SELF(PartyMember)->slot].arg.sway < -11) {
-                g_BattleCurrentEnemy->turn.damage_flags.value ^= 0x800;
+                g_BattleCurrentEnemy->turn.damage_flags.value ^= BATTLER_DAMAGE_UNK_11;
             }
         }
         work = SELF(PartyMember);
@@ -826,7 +826,7 @@ MATCH void Battle_EnemyDamageEnd(void) {
             }
             action_type = g_Battle.action_type;
             if ((action_type == BATTLE_ACTION_ABILITY) &&
-                ((LOHU(g_Abilities[g_Battle.action_id].element) & 0x800) != 0) &&
+                ((LOHU(g_Abilities[g_Battle.action_id].element) & BATTLE_ABILITY_ATTACK_POSE) != 0) &&
                 ((Battle_CanEnemyReprisal() & BYTE_MASK) != 0) &&
                 ((g_Abilities[g_Battle.action_id].targeting_flags & ABILITY_TARGET_FLAG_ALL) == 0)) {
                 g_Battle.flags |= BATTLE_STATE_REPRISAL_PENDING;
@@ -835,7 +835,7 @@ MATCH void Battle_EnemyDamageEnd(void) {
         Battle_ClearSlotPending(SELF(PartyMember)->slot);
         enemy = g_BattleCurrentEnemy;
         flags = enemy->turn.damage_flags.value & ~(BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN);
-        enemy->turn.damage_flags.value = flags & ~0x200;
+        enemy->turn.damage_flags.value = flags & ~BATTLER_DAMAGE_ROW_PRESENT;
         SELF(PartyMember)->header.mode = BATTLE_ENEMY_MODE_STANCE;
         SELF(PartyMember)->header.step = 0;
     }
@@ -1134,7 +1134,7 @@ MATCH void Battle_EnemyPayCommandAP(void) {
     }
     g_Battle.flags |= BATTLE_STATE_AP_PAID;
     g_BattleCurrentEnemy->turn.command.type = BATTLE_COMMAND_EXAMINE;
-    if ((g_AbilityTraits[g_Battle.action_id].mask & 0x800u) == 0u) {
+    if ((g_AbilityTraits[g_Battle.action_id].mask & BATTLE_ABILITY_ATTACK_POSE) == 0u) {
         Battle_IsEnemyBlockedOnce();
     }
     SELF(PartyMember)->header.step += 1;
@@ -1142,7 +1142,7 @@ MATCH void Battle_EnemyPayCommandAP(void) {
 
 /* func_801E4ECC */
 MATCH void Battle_EnemyWaitAction(void) {
-    if ((g_AbilityTraits[g_Battle.action_id].mask & 0x800u) == 0u) {
+    if ((g_AbilityTraits[g_Battle.action_id].mask & BATTLE_ABILITY_ATTACK_POSE) == 0u) {
         Battle_IsEnemyBlockedOnce();
     }
     SELF(PartyMember)->arg.count += 1u;

@@ -3,8 +3,7 @@
 #include "game/gene.h"
 
 enum {
-    BATTLE_ABILITY_ATTACK_POSE = 1 << 11,
-    DRAGON_SPRITE_BASE         = 12
+    DRAGON_SPRITE_BASE = 12
 };
 
 static void Battle_DispatchPartyMode(void);

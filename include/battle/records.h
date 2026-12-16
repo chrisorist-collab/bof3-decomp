@@ -758,6 +758,10 @@ typedef enum BattleTargetFlags {
     BATTLE_TARGET_BOTH_SIDES = BATTLE_TARGET_ENEMY_SIDE | BATTLE_TARGET_PARTY_SIDE,
 } BattleTargetFlags;
 
+enum {
+    BATTLE_ABILITY_ATTACK_POSE = 1 << 11,
+};
+
 /* The battle result byte g_BattleResult. */
 typedef enum BattleResultFlags {
     BATTLE_RESULT_DEFEAT  = 1 << 0,

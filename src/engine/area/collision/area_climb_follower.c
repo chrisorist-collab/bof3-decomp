@@ -92,12 +92,10 @@ MATCH bool Area_TryFollowerIdleAction(void) {
 /* func_801BDAB8 */
 MATCH void Area_QueuePartyDraw(void) {
     s32 index;
-    s32 off;
 
     for (index = g_PartySize - 1; index >= 0; index--) {
-        off = index * sizeof(PartyMember);
-        if ((((u8*)g_Game.members)[off] & 0x40) == 0) {
-            SELF_SET(((u8*)g_Game.members + off));
+        if ((g_Game.members[index].header.flags & ACTOR_FLAG_HIDDEN) == 0) {
+            SELF_SET(&g_Game.members[index]);
             if (g_GameRequest == GAME_REQUEST_BATTLE) {
                 Area_SetDrawMode();
             } else {
