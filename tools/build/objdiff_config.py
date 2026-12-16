@@ -978,7 +978,9 @@ def disagreements(root: Path, data: dict[str, Any]) -> list[str]:
             continue
         source = root / SRC / meta["source_path"]
         marked = (
-            set(marked_names(source_text(source), MATCH)) if source.is_file() else set()
+            set(marked_names(source_text(source), MATCH, matching_only=True))
+            if source.is_file()
+            else set()
         )
         scored = {
             fn["name"]

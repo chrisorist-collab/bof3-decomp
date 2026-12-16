@@ -175,8 +175,46 @@ def unit_definitions(path: Path) -> set[str]:
     }
 
 
-def marked_names(text: str, *markers: str) -> list[str]:
+_PP_DIRECTIVE_RE = re.compile(r"^[ \t]*#[ \t]*(if|ifdef|ifndef|elif|else|endif)\b(.*)$")
+_NON_MATCHING_COND_RE = re.compile(
+    r"^\s*(?:HOOK_PROVIDER_ENABLED(?:\s*!=\s*0)?|!\s*MATCHING|MATCHING\s*==\s*0)\s*(?:/\*.*\*/\s*)?$"
+)
+
+
+def _strip_non_matching_branches(text: str) -> str:
+    """Drop `#if HOOK_PROVIDER_ENABLED` / `#if !MATCHING` branches that are excluded from MATCHING=1 builds."""
+    out: list[str] = []
+    # Each stack frame is (skip_this_branch, flip_on_else).
+    stack: list[tuple[bool, bool]] = []
+    for line in text.splitlines(keepends=True):
+        m = _PP_DIRECTIVE_RE.match(line)
+        if m:
+            kind, cond = m.group(1), m.group(2)
+            if kind == "if":
+                non_matching = bool(_NON_MATCHING_COND_RE.match(cond))
+                stack.append((non_matching, non_matching))
+            elif kind in ("ifdef", "ifndef"):
+                stack.append((False, False))
+            elif kind == "elif" and stack:
+                _, had_flip = stack[-1]
+                non_matching = bool(_NON_MATCHING_COND_RE.match(cond))
+                stack[-1] = (non_matching, had_flip or non_matching)
+            elif kind == "else" and stack:
+                skip, flip = stack[-1]
+                stack[-1] = ((not skip) if flip else False, False)
+            elif kind == "endif" and stack:
+                stack.pop()
+            out.append(line)
+            continue
+        if not any(skip for skip, _ in stack):
+            out.append(line)
+    return "".join(out)
+
+
+def marked_names(text: str, *markers: str, matching_only: bool = False) -> list[str]:
     """Names of the functions defined under `markers` (default: both), in source order."""
+    if matching_only:
+        text = _strip_non_matching_branches(text)
     return [
         m[2]
         for m in MARKED_DEF_RE.finditer(text)
