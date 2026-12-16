@@ -17,7 +17,7 @@ MATCH void Menu_InnOpen(void) {
     count              = g_MenuPhaseSubStep;
     g_MenuSelectValue  = 4;
     g_MenuPhaseSubStep = count + 1;
-    D_801E60F0         = 0;
+    g_SaveSlotCursor   = 0;
     g_MenuPhaseState   = 0;
     if (g_GameArea.request_flags == AREA_LOAD_FLAG_SHOP || g_GameArea.area_id == AREA_ID_BLACK_SHIP ||
         g_GameArea.area_id == AREA_ID_BOAT_AFTER_BLACK_SHIP || g_GameArea.area_id == AREA_ID_DESERT_ENTRANCE_CAMP) {
@@ -68,7 +68,7 @@ MATCH void Menu_InnMenuAskStay(void) {
 
     MENU_DRAW_HEADER();
     if (g_MenuFontParam != -1) {
-        TEXT_Format(g_UITextFormatBuffer, D_801D0C1C, g_ShopStockParam * 10);
+        TEXT_Format(g_UITextFormatBuffer, g_InnCostFormat, g_ShopStockParam * 10);
         UI_MessageSetVariable(0, 8, g_UITextFormatBuffer);
         WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA1);
         Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_SaveData.zenny);
@@ -114,25 +114,25 @@ MATCH void Menu_InnMenuChooseStay(void) {
         WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0xA1);
         Menu_DrawZennyWindow(MENU_ZENNY_WINDOW_X, MENU_ZENNY_WINDOW_Y, 0, g_SaveData.zenny);
     }
-    prev = D_801E60F0;
+    prev = g_SaveSlotCursor;
     if (g_PadStates[0].pressed & PADLup) {
-        mode       = prev - 1;
-        D_801E60F0 = mode;
+        mode             = prev - 1;
+        g_SaveSlotCursor = mode;
         if ((s8)mode < 0) {
-            D_801E60F0 = 2;
+            g_SaveSlotCursor = 2;
         }
     } else if (g_PadStates[0].pressed & PADLdown) {
-        mode       = prev + 1;
-        D_801E60F0 = mode;
+        mode             = prev + 1;
+        g_SaveSlotCursor = mode;
         if (mode >= 3) {
-            D_801E60F0 = 0;
+            g_SaveSlotCursor = 0;
         }
     }
-    if (prev != D_801E60F0) {
+    if (prev != g_SaveSlotCursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        mode              = D_801E60F0;
+        mode              = g_SaveSlotCursor;
         g_MenuSelectValue = 0;
         D_801E60F4        = 0;
         if (mode == 0) {
@@ -196,7 +196,7 @@ MATCH void Menu_InnMenuChoiceOut(void) {
             *counter           = 0;
             g_MenuPhaseSubStep = count + 3;
         } else {
-            if (D_801E60F0 == 0) {
+            if (g_SaveSlotCursor == 0) {
                 *counter = 0x2D;
             } else {
                 *counter = 0;
@@ -204,7 +204,7 @@ MATCH void Menu_InnMenuChoiceOut(void) {
             state            = &g_MenuPhaseSubStep;
             g_MenuPhaseState = 0;
             incr             = *state + 1;
-            *state           = D_801E60F0 + incr;
+            *state           = g_SaveSlotCursor + incr;
         }
     }
 }
@@ -235,9 +235,9 @@ MATCH void Menu_InnRestFadeOut(void) {
         g_MenuPhaseState += 1;
         UI_ModeSet(UI_MODE_FADE_OUT);
         for (i = 0; i < 4; i++) {
-            index             = i;
-            value             = SsIsEos(0, index);
-            D_801E6100[index] = value;
+            index                        = i;
+            value                        = SsIsEos(0, index);
+            g_CampPausedSeqTracks[index] = value;
             if (value != 0) {
                 SsSepPause(0, index);
             }
@@ -290,7 +290,7 @@ MATCH void Menu_InnRestAskSave(void) {
             UI_MessageRequest(MSG_SYSTEM_ASK_SAVE_MORNING);
         }
         for (i = 0; i < 4; i++) {
-            if (D_801E6100[i] != 0) {
+            if (g_CampPausedSeqTracks[i] != 0) {
                 SsSepReplay(0, i);
             }
         }
@@ -354,16 +354,16 @@ MATCH void Menu_SaveWaitCardCheck(void) {
     u8* state;
     u8  count;
 
-    D_801E6110 = 0;
-    D_801E60EC = SAVE_WAIT_CARD_CHECK;
+    g_SaveCompleted     = 0;
+    g_SavePromptMessage = SAVE_WAIT_CARD_CHECK;
     MENU_DRAW_HEADER();
-    D_801E6080        = 0;
+    g_SaveSlotsExitFlag = 0;
     /* Pointer form: retail keeps one base register across the counter read and the store, which symbol accesses would re-materialize. */
-    state             = &g_MenuStep.state;
-    count             = *state;
-    *state            = 0x13;
-    g_MenuSelectValue = 2;
-    D_801E6094        = count + 1;
+    state               = &g_MenuStep.state;
+    count               = *state;
+    *state              = 0x13;
+    g_MenuSelectValue   = 2;
+    g_SaveNextState     = count + 1;
 }
 
 /* func_801D47AC */
@@ -373,7 +373,7 @@ MATCH void Menu_SaveCheckCards(void) {
     u8  count;
 
     MENU_DRAW_HEADER();
-    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, D_801E60EC + 0x85);
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, g_SavePromptMessage + 0x85);
     g_SaveCardPort = 0;
     SAVE_AccessFile(0, 0, 0, 0, 0);
     first_status   = g_SaveCardStatus;
@@ -382,25 +382,25 @@ MATCH void Menu_SaveCheckCards(void) {
     second_status = g_SaveCardStatus;
     if (first_status == CARD_EVENT_OK || first_status == CARD_EVENT_NEW) {
         if (second_status == CARD_EVENT_OK || second_status == CARD_EVENT_NEW) {
-            D_801E608C     = 1;
-            g_SaveCardPort = 0;
-            D_801E6088     = 0;
-            D_801E60F8     = 3;
+            g_SaveCardSecondPort = 1;
+            g_SaveCardPort       = 0;
+            g_SaveCardFirstPort  = 0;
+            g_SaveCardPortMask   = 3;
         } else {
-            g_SaveCardPort = 0;
-            D_801E6088     = 0;
-            D_801E608C     = 0;
-            D_801E60F8     = 1;
+            g_SaveCardPort       = 0;
+            g_SaveCardFirstPort  = 0;
+            g_SaveCardSecondPort = 0;
+            g_SaveCardPortMask   = 1;
         }
     } else if (second_status == CARD_EVENT_OK || second_status == CARD_EVENT_NEW) {
-        D_801E6088     = 1;
-        D_801E608C     = 1;
-        g_SaveCardPort = 1;
-        D_801E60F8     = 2;
+        g_SaveCardFirstPort  = 1;
+        g_SaveCardSecondPort = 1;
+        g_SaveCardPort       = 1;
+        g_SaveCardPortMask   = 2;
     } else {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
-        g_MenuPhaseState = 0xC;
-        D_801E60F8       = 0;
+        g_MenuPhaseState   = 0xC;
+        g_SaveCardPortMask = 0;
         return;
     }
     count             = g_MenuPhaseState;
@@ -419,7 +419,7 @@ MATCH void Menu_SavePortTabsIn(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
     MENU_DRAW_HEADER();
-    SAVE_DrawPortTabs(98 - *counter * 48, 76, D_801E60F8, g_SaveCardPort, 1);
+    SAVE_DrawPortTabs(98 - *counter * 48, 76, g_SaveCardPortMask, g_SaveCardPort, 1);
     count = *counter;
     count--;
     *counter = count;
@@ -438,14 +438,14 @@ MATCH void Menu_SaveChoosePort(void) {
 
     MENU_DRAW_HEADER();
     WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x98);
-    SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
+    SAVE_DrawPortTabs(98, 76, g_SaveCardPortMask, g_SaveCardPort, 1);
     prev      = g_SaveCardPort;
     prev_byte = prev;
     if ((g_PadStates[0].pressed & (PADLup | PADLdown)) != 0) {
-        if (prev == D_801E6088) {
-            g_SaveCardPort = D_801E608C;
+        if (prev == g_SaveCardFirstPort) {
+            g_SaveCardPort = g_SaveCardSecondPort;
         } else {
-            g_SaveCardPort = D_801E6088;
+            g_SaveCardPort = g_SaveCardFirstPort;
         }
         if (prev_byte != g_SaveCardPort) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
@@ -453,18 +453,18 @@ MATCH void Menu_SaveChoosePort(void) {
     }
     pad = &g_PadStates[0].pressed;
     if ((*pad & g_InputMasks[MENU_INPUT_CONFIRM]) != 0) {
-        D_801E60EC        = SAVE_WAIT_SCAN;
-        mode              = &g_MenuStep.state;
-        count             = *mode;
-        *mode             = 0x13;
-        g_MenuSelectValue = 2;
-        D_801E6094        = count + 1;
+        g_SavePromptMessage = SAVE_WAIT_SCAN;
+        mode                = &g_MenuStep.state;
+        count               = *mode;
+        *mode               = 0x13;
+        g_MenuSelectValue   = 2;
+        g_SaveNextState     = count + 1;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
     }
     if ((*pad & g_InputMasks[MENU_INPUT_CANCEL]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        D_801E6080       = 1;
-        g_MenuStep.state = 6;
+        g_SaveSlotsExitFlag = 1;
+        g_MenuStep.state    = 6;
     }
 }
 
@@ -475,8 +475,8 @@ MATCH void Menu_SaveScanPort(void) {
     u8  flag;
 
     MENU_DRAW_HEADER();
-    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, D_801E60EC + 0x85);
-    SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, g_SavePromptMessage + 0x85);
+    SAVE_DrawPortTabs(98, 76, g_SaveCardPortMask, g_SaveCardPort, 1);
     SAVE_AccessFile(0, 0, 0, 0, 0);
     if (g_SaveCardStatus == CARD_EVENT_OK) {
         SAVE_ScanCardSlots();
@@ -489,7 +489,7 @@ MATCH void Menu_SaveScanPort(void) {
             *mode           = count + 1;
             return;
         }
-        flag             = D_801E60FC;
+        flag             = g_SaveCardFreeBlocks;
         g_SaveCardStatus = flag ? SAVE_WRITE_STATUS_NO_FILE : CARD_EVENT_CAPACITY;
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
@@ -502,12 +502,12 @@ MATCH void Menu_SavePortTabsOut(void) {
     u8  count;
 
     counter = &g_MenuSelectValue;
-    SAVE_DrawPortTabs(98 + *counter * 48, 76, D_801E60F8, g_SaveCardPort, 1);
+    SAVE_DrawPortTabs(98 + *counter * 48, 76, g_SaveCardPortMask, g_SaveCardPort, 1);
     MENU_DRAW_HEADER();
     count    = *counter + 1;
     *counter = count;
     if (count == 4) {
-        if (D_801E6080 != 0) {
+        if (g_SaveSlotsExitFlag != 0) {
             g_MenuPhaseState = 0x12;
         } else {
             g_MenuPhaseState = g_MenuPhaseState + 1;
@@ -552,12 +552,12 @@ MATCH void Menu_SaveChooseSlot(void) {
         index           = prev - 1;
         g_SaveSlotFirst = index;
         if ((s8)index < 0) {
-            g_SaveSlotFirst = g_SaveSlotCount + (D_801E60FC != 0 && g_SaveSlotCount != 3) - 1;
+            g_SaveSlotFirst = g_SaveSlotCount + (g_SaveCardFreeBlocks != 0 && g_SaveSlotCount != 3) - 1;
         }
     } else if ((buttons & PADLdown) != 0) {
         index           = prev + 1;
         g_SaveSlotFirst = index;
-        if (index > g_SaveSlotCount + (D_801E60FC != 0 && g_SaveSlotCount != 3) - 1) {
+        if (index > g_SaveSlotCount + (g_SaveCardFreeBlocks != 0 && g_SaveSlotCount != 3) - 1) {
             g_SaveSlotFirst = 0;
         }
     }
@@ -567,7 +567,7 @@ MATCH void Menu_SaveChooseSlot(void) {
     if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
         if (g_SaveSlots[g_SaveSlotFirst].bytes.card_index == GAME_NONE) {
-            if (D_801E60FC != 0) {
+            if (g_SaveCardFreeBlocks != 0) {
                 g_MenuYesNoCursor = 0;
                 g_MenuPhaseState  = 0xD;
             } else {
@@ -595,11 +595,11 @@ MATCH void Menu_SaveConfirmOverwrite(void) {
     if ((Menu_ChooseYesNo() & BYTE_MASK) != 0) {
         if (g_MenuYesNoCursor != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-            count             = g_MenuPhaseState;
-            D_801E60EC        = SAVE_WAIT_OVERWRITE;
-            g_MenuPhaseState  = 0x13;
-            g_MenuSelectValue = 2;
-            D_801E6094        = ++count;
+            count               = g_MenuPhaseState;
+            g_SavePromptMessage = SAVE_WAIT_OVERWRITE;
+            g_MenuPhaseState    = 0x13;
+            g_MenuSelectValue   = 2;
+            g_SaveNextState     = ++count;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             g_MenuPhaseState--;
@@ -615,22 +615,22 @@ MATCH void Menu_SaveOverwriteSlot(void) {
 
     name = &g_SaveData.window_style;
     Menu_DrawHeaderBar(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, *name);
-    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, D_801E60EC + 0x85);
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, g_SavePromptMessage + 0x85);
     SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
     SAVE_AccessFile(0, 0, 0, 0, 0);
     if (g_SaveCardStatus == CARD_EVENT_OK) {
-        TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
+        TEXT_Format(g_UITextFormatBuffer, g_SaveCardFileNameFormat, g_SaveSlotFirst);
         if (SAVE_AccessFile(1, g_UITextFormatBuffer, 1, 1, 0) != -1) {
-            TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
-            D_801E6108 = D_80145AE5 + 0xD1;
+            TEXT_Format(g_UITextFormatBuffer, g_SaveCardFileNameFormat, g_SaveSlotFirst);
+            g_SaveSlotDisplayNumber = D_80145AE5 + 0xD1;
             SAVE_BuildSlotImage();
-            TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
+            TEXT_Format(g_UITextFormatBuffer, g_SaveCardFileNameFormat, g_SaveSlotFirst);
             if (SAVE_AccessFile(1, g_UITextFormatBuffer, 2, SAVE_FILE_SIZE, 0) != -1) {
                 Menu_SaveCopySlotRow(g_SaveSlotFirst, name - 0x7A);
                 g_SaveCardStatus  = SAVE_WRITE_STATUS_SAVED;
                 g_MenuStep.state  = 0xC;
                 g_MenuSelectValue = 0x3C;
-                D_801E60F0        = 2;
+                g_SaveSlotCursor  = 2;
                 return;
             }
         }
@@ -650,7 +650,7 @@ MATCH void Menu_SaveSlotsOut(void) {
     step    = *cursor + 1;
     *cursor = step;
     if (step == 4) {
-        if (D_801E6080 == 0) {
+        if (g_SaveSlotsExitFlag == 0) {
             g_MenuStep.state = 1;
         } else {
             g_MenuStep.state = 0x12;
@@ -687,9 +687,9 @@ MATCH void Menu_SaveReportResult(void) {
             MENU_DRAW_HEADER();
             panel_timer = 8;
             UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_NO_SAVE_FILE));
-            SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
+            SAVE_DrawPortTabs(98, 76, g_SaveCardPortMask, g_SaveCardPort, 1);
             g_SaveSlotCount                 = 3;
-            D_801E60FC                      = 0xF;
+            g_SaveCardFreeBlocks            = 0xF;
             g_MenuYesNoCursor               = 0;
             g_SaveSlotFirst                 = 0;
             g_SaveSlots[2].bytes.card_index = GAME_NONE;
@@ -707,16 +707,16 @@ MATCH void Menu_SaveReportResult(void) {
             panel_timer = 11;
             UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_SAVE_COMPLETE));
             SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
-            D_801E6080 = 1;
-            D_801E6110 = 1;
+            g_SaveSlotsExitFlag = 1;
+            g_SaveCompleted     = 1;
             break;
         case SAVE_WRITE_STATUS_FORMATTED:
             MENU_DRAW_HEADER();
             panel_timer = 8;
             UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_INIT_COMPLETE));
-            SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
+            SAVE_DrawPortTabs(98, 76, g_SaveCardPortMask, g_SaveCardPort, 1);
             g_SaveSlotCount                 = 3;
-            D_801E60FC                      = 0xF;
+            g_SaveCardFreeBlocks            = 0xF;
             g_MenuYesNoCursor               = 0;
             g_SaveSlotFirst                 = 0;
             g_SaveSlots[2].bytes.card_index = GAME_NONE;
@@ -728,8 +728,8 @@ MATCH void Menu_SaveReportResult(void) {
             panel_timer = 11;
             UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x96));
             SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
-            D_801E6080 = 1;
-            D_801E6110 = 1;
+            g_SaveSlotsExitFlag = 1;
+            g_SaveCompleted     = 1;
             break;
         case 11:
             MENU_DRAW_HEADER();
@@ -767,11 +767,11 @@ MATCH void Menu_SaveConfirmCreate(void) {
     if (Menu_ChooseYesNo() & BYTE_MASK) {
         if (g_MenuYesNoCursor != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-            prev              = g_MenuPhaseState;
-            D_801E60EC        = SAVE_WAIT_CREATE;
-            g_MenuPhaseState  = 0x13;
-            g_MenuSelectValue = 2;
-            D_801E6094        = prev + 1;
+            prev                = g_MenuPhaseState;
+            g_SavePromptMessage = SAVE_WAIT_CREATE;
+            g_MenuPhaseState    = 0x13;
+            g_MenuSelectValue   = 2;
+            g_SaveNextState     = prev + 1;
             return;
         }
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -788,28 +788,28 @@ MATCH void Menu_SaveCreateSlot(void) {
 
     g_SaveSlotCount = 3;
     MENU_DRAW_HEADER();
-    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, D_801E60EC + 0x85);
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, g_SavePromptMessage + 0x85);
     SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
     SAVE_AccessFile(0, 0, 0, 0, 0);
     if (g_SaveCardStatus == CARD_EVENT_OK) {
-        TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
-        TEXT_Format(g_UITextFormatBuffer, D_801D0C68, g_SaveData.play_clock.hours, g_SaveData.play_clock.minutes,
-                    g_SaveData.play_clock.seconds);
+        TEXT_Format(g_UITextFormatBuffer, g_SaveCardFileNameFormat, g_SaveSlotFirst);
+        TEXT_Format(g_UITextFormatBuffer, g_SaveSlotTitleFormat, g_SaveData.play_clock.hours,
+                    g_SaveData.play_clock.minutes, g_SaveData.play_clock.seconds);
         strcpy(save_name, (char*)g_UITextFormatBuffer);
-        TEXT_Format(g_UITextFormatBuffer, D_801D0C20, g_SaveSlotFirst);
+        TEXT_Format(g_UITextFormatBuffer, g_SaveCardFileNameFormat, g_SaveSlotFirst);
         strcpy(date_label, (char*)g_UITextFormatBuffer);
         if (SAVE_AccessFile(1, date_label, 0x200, 0, 0) != -1) {
-            D_801E6108 = g_SaveSlotFirst + 1;
+            g_SaveSlotDisplayNumber = g_SaveSlotFirst + 1;
             SAVE_BuildSlotImage();
-            if (D_801E60FC != 0) {
-                D_801E60FC -= 1;
-                D_801E610C += 1;
+            if (g_SaveCardFreeBlocks != 0) {
+                g_SaveCardFreeBlocks -= 1;
+                g_SaveFileCount += 1;
             }
             if (SAVE_AccessFile(1, date_label, 2, SAVE_FILE_SIZE, 0) != -1) {
                 g_SaveCardStatus  = SAVE_WRITE_STATUS_CREATED;
                 g_MenuStep.state  = 0xC;
                 g_MenuSelectValue = 0x3C;
-                D_801E60F0        = 2;
+                g_SaveSlotCursor  = 2;
                 return;
             }
         }
@@ -828,7 +828,7 @@ MATCH void Menu_SaveAskFormat(void) {
 
     MENU_DRAW_HEADER();
     WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x91);
-    SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
+    SAVE_DrawPortTabs(98, 76, g_SaveCardPortMask, g_SaveCardPort, 1);
     if ((Menu_ChooseYesNo() & BYTE_MASK) != 0) {
         flag = &g_MenuYesNoCursor;
         if (*flag != 0) {
@@ -850,15 +850,15 @@ MATCH void Menu_SaveConfirmFormat(void) {
 
     MENU_DRAW_HEADER();
     WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x92);
-    SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
+    SAVE_DrawPortTabs(98, 76, g_SaveCardPortMask, g_SaveCardPort, 1);
     if (Menu_ChooseYesNo() & BYTE_MASK) {
         if (g_MenuYesNoCursor != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-            prev              = g_MenuPhaseState;
-            D_801E60EC        = SAVE_WAIT_FORMAT;
-            g_MenuPhaseState  = 0x13;
-            g_MenuSelectValue = 2;
-            D_801E6094        = prev + 1;
+            prev                = g_MenuPhaseState;
+            g_SavePromptMessage = SAVE_WAIT_FORMAT;
+            g_MenuPhaseState    = 0x13;
+            g_MenuSelectValue   = 2;
+            g_SaveNextState     = prev + 1;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             g_MenuPhaseState = 4;
@@ -869,8 +869,8 @@ MATCH void Menu_SaveConfirmFormat(void) {
 /* func_801D5CB0 */
 MATCH void Menu_SaveFormatCard(void) {
     MENU_DRAW_HEADER();
-    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, D_801E60EC + 0x85);
-    SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
+    WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, g_SavePromptMessage + 0x85);
+    SAVE_DrawPortTabs(98, 76, g_SaveCardPortMask, g_SaveCardPort, 1);
     SAVE_AccessFile(0, 0, 0, 0, 0);
     if (g_SaveCardStatus == CARD_EVENT_OK || g_SaveCardStatus == CARD_EVENT_NEW) {
         if (func_801EF200() != 0) {
@@ -893,8 +893,8 @@ MATCH void Menu_SaveAskNext(void) {
     MENU_DRAW_HEADER();
     panel_state  = &g_MenuPhaseState;
     *panel_state = 0;
-    if (D_801E60F0 == 2 || g_MenuFontParam == -2) {
-        if (g_SysThreads[0].tail.game_entry.pad_29[3] != 0 && D_801E6110 == 0) {
+    if (g_SaveSlotCursor == 2 || g_MenuFontParam == -2) {
+        if (g_SysThreads[0].tail.game_entry.pad_29[3] != 0 && g_SaveCompleted == 0) {
             g_InputRepeatButtons = 0;
             g_InputRepeatDelay   = 0;
             g_MenuYesNoCursor    = 0;
@@ -911,6 +911,8 @@ MATCH void Menu_SaveAskNext(void) {
     }
 }
 
-char D_801D0C1C[4]    = "%d";
-char D_801D0C20[0x18] = "BASLUS-00422BOF3%02d";
-char D_801D0C38[4]    = "";
+/* D_801D0C1C */
+char g_InnCostFormat[4]             = "%d";
+/* D_801D0C20 */
+char g_SaveCardFileNameFormat[0x18] = "BASLUS-00422BOF3%02d";
+char D_801D0C38[4]                  = "";

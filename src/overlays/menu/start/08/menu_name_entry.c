@@ -6,12 +6,12 @@
 /* func_801E4670 */
 MATCH void Menu_NameEntryInit(void) {
     Party_InitDefaults();
-    D_801ED7D8      = s_CampMenuState;
-    g_AreaDrawFlags = AREA_DRAW_SORTED_RECORDS;
-    D_801ED7DC      = 0;
-    D_801ED7E4      = 0;
-    D_801ED7E0      = 0;
-    D_801ED7E8      = 2;
+    g_NameEntryBuffer    = s_CampMenuState;
+    g_AreaDrawFlags      = AREA_DRAW_SORTED_RECORDS;
+    g_NameEntryCharIndex = 0;
+    g_NameEntryGridRow   = 0;
+    g_NameEntryGridCol   = 0;
+    g_NameEntryGridPage  = 2;
     Menu_DrawNameEntryScreen();
     UI_ModeSet(UI_MODE_FADE_IN);
     g_MenuCampStep += 1;
@@ -37,67 +37,67 @@ MATCH void Menu_NameEntryPick(void) {
 
     Menu_DrawNameEntryScreen();
     input = INPUT_REPEATED(g_PadStates[0].pressed, (INPUT_DIRECTIONAL | PADL1 | PADL2 | PADR1 | PADR2));
-    cell  = &g_NameEntryGrid[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0];
+    cell  = &g_NameEntryGrid[g_NameEntryGridPage][(s8)g_NameEntryGridRow][(s8)g_NameEntryGridCol];
     if (input & PADLup) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         do {
-            row        = D_801ED7E4 - 1;
-            D_801ED7E4 = row;
+            row                = g_NameEntryGridRow - 1;
+            g_NameEntryGridRow = row;
             if ((s8)row < 0) {
-                D_801ED7E4 = 7;
+                g_NameEntryGridRow = 7;
             }
-        } while (g_NameEntryGrid[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0] == 0);
+        } while (g_NameEntryGrid[g_NameEntryGridPage][(s8)g_NameEntryGridRow][(s8)g_NameEntryGridCol] == 0);
     } else if (input & PADLdown) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         do {
-            row        = D_801ED7E4 + 1;
-            D_801ED7E4 = row;
+            row                = g_NameEntryGridRow + 1;
+            g_NameEntryGridRow = row;
             if ((s8)row >= 8) {
-                D_801ED7E4 = 0;
+                g_NameEntryGridRow = 0;
             }
-        } while (g_NameEntryGrid[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0] == 0);
+        } while (g_NameEntryGrid[g_NameEntryGridPage][(s8)g_NameEntryGridRow][(s8)g_NameEntryGridCol] == 0);
     } else if (input & PADLleft) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         if (*cell != 0 && *cell < 6) {
-            D_801ED7E0 = 9;
+            g_NameEntryGridCol = 9;
         } else {
             do {
-                col        = D_801ED7E0 - 1;
-                D_801ED7E0 = col;
+                col                = g_NameEntryGridCol - 1;
+                g_NameEntryGridCol = col;
                 if ((s8)col < 0) {
-                    D_801ED7E0 = 0xB;
+                    g_NameEntryGridCol = 0xB;
                 }
-            } while (g_NameEntryGrid[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0] == 0);
+            } while (g_NameEntryGrid[g_NameEntryGridPage][(s8)g_NameEntryGridRow][(s8)g_NameEntryGridCol] == 0);
         }
     } else if (input & PADLright) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         if (*cell != 0 && *cell < 6) {
-            D_801ED7E0 = 0;
+            g_NameEntryGridCol = 0;
         } else {
             do {
-                col        = D_801ED7E0 + 1;
-                D_801ED7E0 = col;
+                col                = g_NameEntryGridCol + 1;
+                g_NameEntryGridCol = col;
                 if ((s8)col >= 0xC) {
-                    D_801ED7E0 = 0;
+                    g_NameEntryGridCol = 0;
                 }
-            } while (g_NameEntryGrid[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0] == 0);
+            } while (g_NameEntryGrid[g_NameEntryGridPage][(s8)g_NameEntryGridRow][(s8)g_NameEntryGridCol] == 0);
         }
     }
     if (g_PadStates[0].pressed & PADRdown) {
-        cell = &g_NameEntryGrid[D_801ED7E8][(s8)D_801ED7E4][(s8)D_801ED7E0];
+        cell = &g_NameEntryGrid[g_NameEntryGridPage][(s8)g_NameEntryGridRow][(s8)g_NameEntryGridCol];
         switch (*cell) {
             case NAME_ENTRY_NEXT:
-                if (D_801ED7DC < 4) {
+                if (g_NameEntryCharIndex < 4) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-                    D_801ED7DC += 1;
+                    g_NameEntryCharIndex += 1;
                 } else {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                 }
                 break;
             case NAME_ENTRY_BACK:
-                if (D_801ED7DC != 0) {
+                if (g_NameEntryCharIndex != 0) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-                    D_801ED7DC -= 1;
+                    g_NameEntryCharIndex -= 1;
                 } else {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                 }
@@ -113,42 +113,42 @@ MATCH void Menu_NameEntryPick(void) {
             default:
                 D_801ED105 = 0;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-                s_CampMenuState[D_801ED7DC] = *cell;
-                if (D_801ED7DC < 4) {
-                    D_801ED7DC += 1;
+                s_CampMenuState[g_NameEntryCharIndex] = *cell;
+                if (g_NameEntryCharIndex < 4) {
+                    g_NameEntryCharIndex += 1;
                 }
                 break;
         }
     }
     if ((g_PadStates[0].pressed & PADRright) || (input & (PADR1 | PADR2))) {
-        if (D_801ED7DC < 4) {
+        if (g_NameEntryCharIndex < 4) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-            D_801ED7DC += 1;
+            g_NameEntryCharIndex += 1;
         }
     } else if (g_PadStates[0].pressed & PADRleft) {
-        if (D_801ED7DC != 0) {
+        if (g_NameEntryCharIndex != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-            D_801ED7DC -= 1;
+            g_NameEntryCharIndex -= 1;
         }
     } else if (input & PADL1) {
-        if (D_801ED7DC != 0) {
+        if (g_NameEntryCharIndex != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-            D_801ED7DC -= 1;
+            g_NameEntryCharIndex -= 1;
         }
     } else if (input & PADL2) {
-        if (D_801ED7DC != 0) {
+        if (g_NameEntryCharIndex != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-            D_801ED7DC -= 1;
+            g_NameEntryCharIndex -= 1;
         }
     } else {
         if (g_PadStates[0].pressed & PADRup) {
             D_801ED105 = 0;
-            cell_index = D_801ED7DC & BYTE_MASK;
+            cell_index = g_NameEntryCharIndex & BYTE_MASK;
             if (cell_index != 0 && (s_CampMenuState[cell_index] == 0xFF || s_CampMenuState[cell_index] == 0)) {
-                D_801ED7DC -= 1;
+                g_NameEntryCharIndex -= 1;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-            s_CampMenuState[D_801ED7DC] = 0xFF;
+            s_CampMenuState[g_NameEntryCharIndex] = 0xFF;
             return;
         }
         if (g_PadStates[0].pressed & PADstart) {

@@ -47,7 +47,7 @@ MATCH static void Shisu_UpdateToppingScale(void) {
     } else {
         *blue = 0;
     }
-    Shisu_DrawDishModel(&D_801DA0C0);
+    Shisu_DrawDishModel(&g_ShisuToppingActor);
     g_ShisuToppingR = saved[0];
     g_ShisuToppingG = saved[1];
     g_ShisuToppingB = saved[2];
@@ -55,7 +55,7 @@ MATCH static void Shisu_UpdateToppingScale(void) {
 
 /* func_801D2C0C */
 MATCH void Shisu_UpdateBase(void) {
-    SYS_DISPATCH_BYTE(g_ShisuBaseModeHandlers, D_801DA048.header.mode);
+    SYS_DISPATCH_BYTE(g_ShisuBaseModeHandlers, g_ShisuBaseActor.header.mode);
 }
 
 /* func_801D2C48 */
@@ -108,7 +108,7 @@ MATCH void Shisu_BaseHold(void) {
 
 /* func_801D2DA8 */
 MATCH void Shisu_UpdateTopping(void) {
-    SYS_DISPATCH_BYTE(g_ShisuToppingModeHandlers, D_801DA0C0.header.mode);
+    SYS_DISPATCH_BYTE(g_ShisuToppingModeHandlers, g_ShisuToppingActor.header.mode);
 }
 
 /* func_801D2DE4 */
@@ -289,19 +289,19 @@ MATCH static void Shisu_Task3PanelDraw(MenuPanelTask* task) {
         }
         if (i != task->v.vars[2]) {
             UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)((u32)task->pos.vy + (i * 13 + 26)), shade, 0,
-                               D_801D9798[i], task->item_table[i], flag);
+                               g_ShisuIngredientItemIds[i], task->item_table[i], flag);
         } else {
             if (task->item_table[i] != 0) {
                 UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)((u32)task->pos.vy + (i * 13 + 26)), 7, 0,
-                                   D_801D9798[i], task->item_table[i], 1);
+                                   g_ShisuIngredientItemIds[i], task->item_table[i], 1);
             }
-            UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)(task->pos.vy + i * 13 + 24), shade, 0, D_801D9798[i],
-                               task->item_table[i], flag);
+            UI_ListDrawItemRow((s16)(task->pos.vx + 7), (s16)(task->pos.vy + i * 13 + 24), shade, 0,
+                               g_ShisuIngredientItemIds[i], task->item_table[i], flag);
         }
         i++;
     } while (i < 4);
-    UI_TextDraw((s16)((u16)task->pos.vx + 78 - strlen((char*)D_801D979C) * 4), (s16)(task->pos.vy + 7), UI_TEXT_NORMAL,
-                MENU_LABEL_LENGTH, D_801D979C);
+    UI_TextDraw((s16)((u16)task->pos.vx + 78 - strlen((char*)g_ShisuMenuTitle) * 4), (s16)(task->pos.vy + 7),
+                UI_TEXT_NORMAL, MENU_LABEL_LENGTH, g_ShisuMenuTitle);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_ShisuLine1Run, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_ShisuLine2Run, UI_SPRITE_ALT_PAGE);
     i = 0;

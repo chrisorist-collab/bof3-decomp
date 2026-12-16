@@ -1,9 +1,15 @@
 ["emi/etc/shop/00"]
 g_SaveBuffer = { addr = 0x800C1A00, alias = true, source = "The resident save image, a SaveData at PSX_ARENA_SAVE_IMAGE that code reaches through SAVE_IMAGE." }
 g_InoculationState = { addr = 0x80148656, type = "u8", size = 0x6, alias = true, source = "The inoculation screens' bytes from D_80148656: the member row, then five bytes on to the yes/no toggle g_MenuYesNoCursor that Menu_InoculationDrawCursor reads at state + 5." }
-jtbl_801D0C04 = { addr = 0x801D0C04, type = "Callback", size = 0x38, source = "The switch table of Shop_Equip: the jump targets of its jr dispatch." }
+jtbl_801D0C04 = { addr = 0x801D0C04, type = "Callback", size = 0x18, source = "The switch table of Shop_Equip: the jump targets of its jr dispatch." }
+g_InnCostFormat = { addr = 0x801D0C1C, size = 0x4, source = "Format string '%d' for inn stay cost." }
+g_SaveCardFileNameFormat = { addr = 0x801D0C20, size = 0x18, source = "PS1 memory card filename pattern 'BASLUS-00422BOF3%02d'." }
 jtbl_801D0C3C = { addr = 0x801D0C3C, type = "Callback", size = 0x2C, source = "Menu_SaveReportResult checks 11 entries at 0x801D545C before the indexed jump." }
+g_SaveSlotTitleFormat = { addr = 0x801D0C68, size = 0x14, source = "Save slot clock title pattern 'BOF3-%02d/%02d/%02d'." }
 jtbl_801D0C7C = { addr = 0x801D0C7C, type = "Callback", size = 0x18, source = "Menu_SaveWaitMessage checks 6 entries at 0x801D5E98 before the indexed jump." }
+g_SaveScanWildcard = { addr = 0x801D0C94, size = 0x4, source = "Wildcard string '*' for SAVE_ScanDirectory." }
+g_SaveCardIconTitleFormat = { addr = 0x801D0C98, size = 0x44, source = "Shift-JIS memory card save header title format string." }
+g_InoculationCostFormat = { addr = 0x801D0CDC, size = 0x8, source = "Format string '%3dZ' for inoculation zenny cost." }
 g_MenuStatFormat = { addr = 0x801D0CE4, type = "char", size = 0x4, source = "Format string of the four stat values of the menu: Menu_DrawStatPanel prints power, defense, intelligence and agility through it, and Menu_DrawItemRow prints the HP and AP columns of a party row through it." }
 g_MenuCurrentValueFormat = { addr = 0x801D0CE8, type = "char", size = 0x8, source = "Format of the current value of an HP or AP pair: the character window prints hp or ap through it, then the maximum through g_MenuMaxValueFormat." }
 g_MenuMaxValueFormat = { addr = 0x801D0CF0, type = "char", size = 0x8, source = "Format of the maximum value of an HP or AP pair, printed after the current value (g_MenuCurrentValueFormat)." }
@@ -22,6 +28,15 @@ g_SaveSlotTimeFormat = { addr = 0x801D0E48, type = "char", size = 0xC, source = 
 g_SaveSlotTimeColon = { addr = 0x801D0E54, type = "char", size = 0x4, source = "The colon drawn between the hours and minutes of a save slot row." }
 g_SaveCardPortLabelFirst = { addr = 0x801D0E58, type = "u8", size = 0x4, source = "Label of memory card port 1 in the port tabs." }
 g_SaveCardPortLabelSecond = { addr = 0x801D0E5C, type = "u8", size = 0x4, source = "Label of memory card port 2 in the port tabs." }
+g_PartySlotNumberFormat = { addr = 0x801D0E60, size = 0x4, source = "Format string '%d' for party swap slot numbers." }
+g_MenuLevelFormat = { addr = 0x801D0E64, size = 0x4, source = "Format string '%3d' for character level on party swap cards." }
+g_PartySwapCurrentValueFormat = { addr = 0x801D0E68, size = 0x8, source = "Format string '%3d/   ' for current HP/AP on party swap cards." }
+g_PartySwapMaxValueFormat = { addr = 0x801D0E70, size = 0xC, source = "Format string '   /%3d' for max HP/AP on party swap cards." }
+g_MenuAbilityStockCountFormat = { addr = 0x801D0E7C, size = 0x8, source = "Format string '%3d/%3d' for Skill Notes learned count." }
+g_ShopSkillInkCountFormat = { addr = 0x801D0E84, size = 0x4, source = "Format string '%2d' for remaining Skill Ink count." }
+g_ShopUnitPriceFormat = { addr = 0x801D0E88, size = 0x8, source = "Format string '%6dZ' for single-item shop price." }
+g_ShopTotalPriceFormat = { addr = 0x801D0E90, size = 0x8, source = "Format string '%7dZ' for total buy/sell shop price." }
+g_ShopCountFormat = { addr = 0x801D0E98, size = 0x8, source = "Format string '*%2d' for shop item quantity." }
 Menu_DispatchScreen = { addr = 0x801D0EA0, type = "func", source = "Entry of the shop: dispatches on the menu step byte g_MenuStep.step through the D_801E5144 handlers." }
 Menu_SelectScreen = { addr = 0x801D0EDC, type = "func", source = "Picks the screen: the menu step is the actor's +0x18 plus 2, or D_80148698 plus 2 when a script opened the overlay; clears the low-HP status bit of every character." }
 Menu_ScreenStep1 = { addr = 0x801D1000, type = "func", source = "Step 1 of g_MenuScreenStepHandlers, referenced nowhere else; its role is the index" }
@@ -297,6 +312,8 @@ g_InnMenuStepHandlers = { addr = 0x801E52D8, type = "Callback", size = 0x18, sou
 g_InnRestStepHandlers = { addr = 0x801E52F0, type = "Callback", size = 0x1C, source = "7 handlers of sub-step 2 of step 3 of the shop, called by func_801D41B0 (the sub-step 2 handler of step 3) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_SaveStepHandlers = { addr = 0x801E530C, type = "Callback", size = 0x54, source = "the 21 state handlers of the save screen of the shop overlay, called by SAVE_DispatchState and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_ShopCampRestSubStepHandlers = { addr = 0x801E5360, type = "Callback", size = 0x1C, source = "7 sub-step handlers of step 10 of the shop, called by func_801D6184 (the step 10 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
+g_CampPartySpawnPositions = { addr = 0x801E537C, size = 0x90, source = "Party spawn positions for camp rest areas (adult, boat, desert)." }
+g_SaveCardFullWidthDigits = { addr = 0x801E5434, size = 0x28, source = "Shift-JIS full-width numerals 0-9 for memory card save header titles." }
 g_InoculationSubStepHandlers = { addr = 0x801E545C, type = "Callback", size = 0x20, source = "8 sub-step handlers of step 5 of the shop, called by func_801D7344 (the step 5 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_MenuCharacterFrameSprites = { addr = 0x801E547C, type = "SpriteRunPart", size = 0x8D, source = "Sprite run drawn over the character window by Menu_DrawCharacterWindow." }
 g_MenuStatFrameLeft = { addr = 0x801E550C, type = "SpriteRunPart", size = 0x2A, source = "Sprite run of the left end of the stat panel border, drawn by Menu_DrawStatPanel." }
@@ -321,6 +338,8 @@ g_MenuListTab1OnSprites = { addr = 0x801E5674, type = "SpriteRunPart", size = 0x
 g_MenuExperienceSprites = { addr = 0x801E5680, type = "SpriteRunPart", size = 0x5A, source = "Sprite run drawn over the experience window by the experience window draw." }
 g_MenuEquipStatSprites = { addr = 0x801E56DC, type = "SpriteRunPart", size = 0x5A, source = "Sprite run of the equip stat window frame that Menu_DrawEquipStatWindow draws over the window." }
 g_SaveSlotFrameSprites = { addr = 0x801E5738, type = "SpriteRunPart", size = 0xDB, source = "Sprite run of a save slot row frame." }
+g_MenuLabelPoison = { addr = 0x801E5814, size = 0x8, source = "Short status label 'Pois' in shop character windows." }
+g_MenuLabelConfusion = { addr = 0x801E581C, size = 0x8, source = "Short status label 'Conf' in shop character windows." }
 g_MenuLabelPower = { addr = 0x801E5824, type = "u8", size = 0x4, source = "Text of the power label, drawn by Menu_DrawStatPanel at the left of the first stat row." }
 g_MenuLabelDefense = { addr = 0x801E5828, type = "u8", size = 0x4, source = "Text of the defense label, drawn by Menu_DrawStatPanel at the left of the second stat row." }
 g_MenuLabelIntelligence = { addr = 0x801E582C, type = "u8", size = 0x4, source = "Text of the intelligence label, drawn by Menu_DrawStatPanel at the second column of the first stat row." }
@@ -345,11 +364,14 @@ g_MenuClutStripPalettes = { addr = 0x801E5B1C, type = "u8", size = 0x4, source =
 g_MenuInventoryTitles = { addr = 0x801E5B48, size = 0x14, source = "the inventory panel's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
 g_MenuAbilityListNames = { addr = 0x801E5B7C, size = 0x10, source = "the list names indexed by the ability type, drawn above the ability list" }
 g_MenuEquipTitles = { addr = 0x801E5BB4, size = 0x14, source = "the equip list's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
+g_PartySwapCells = { addr = 0x801E5BC8, size = 0x24, source = "Cursor frame coordinates and size flags for party swap grid." }
 g_PartySwapSubStepHandlers = { addr = 0x801E5BEC, type = "Callback", size = 0x10, source = "4 sub-step handlers of step 6 of the shop, called by func_801DE188 (the step 6 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_PartySwapOpenStepHandlers = { addr = 0x801E5BFC, type = "Callback", size = 0xC, source = "3 handlers of sub-step 0 of step 6 of the shop, called by func_801DE1C4 (the sub-step 0 handler of step 6) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_PartySwapReplaceStepHandlers = { addr = 0x801E5C08, type = "Callback", size = 0x10, source = "4 handlers of sub-step 3 of step 6 of the shop, called by func_801DE850 (the sub-step 3 handler of step 6) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_ShopBoatPartyPositions = { addr = 0x801E5C18, type = "BoatPartyPos", size = 0x30, source = "Where each of the three party members stands on the boat after the Black Ship: x, y and height, read by the field party setup func_801DE944." }
 g_ShopFacingSteps = { addr = 0x801E5C48, type = "Pos2", size = 0x20, source = "The x and y step of each of the eight facings, added to the scroll target by func_801DE944." }
+g_ShopStatusLabelPoison = { addr = 0x801E5C68, size = 0x8, source = "Poison status glyph string drawn on party swap cards." }
+g_ShopStatusLabelConfusion = { addr = 0x801E5C70, size = 0x8, source = "Confusion status glyph string drawn on party swap cards." }
 g_ShopLine1Run = { addr = 0x801E5C78, type = "SpriteRunPart", size = 0xC, source = "Sprite run of the first line of the shop list panels, drawn with the second page." }
 g_ShopLine2Run = { addr = 0x801E5C84, type = "SpriteRunPart", size = 0xC, source = "Sprite run of the second line of the shop list panels." }
 g_ShopLine1FlagRun = { addr = 0x801E5C90, type = "SpriteRunPart", size = 0xC, source = "Sprite run of the first line while its flag is set." }
@@ -362,7 +384,10 @@ g_ShopSkillInkCaptionRight = { addr = 0x801E5CD8, type = "SpriteRunPart", size =
 g_SkillInkSubStepHandlers = { addr = 0x801E5CE8, type = "Callback", size = 0x14, source = "5 sub-step handlers of step 7 of the shop, called by func_801DF978 (the step 7 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_SkillInkSub2StepHandlers = { addr = 0x801E5CFC, type = "Callback", size = 0x14, source = "5 handlers of sub-step 2 of step 7 of the shop, called by func_801DFDB8 (the sub-step 2 handler of step 7) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_SkillInkSub3StepHandlers = { addr = 0x801E5D10, type = "Callback", size = 0xC, source = "3 handlers of sub-step 3 of step 7 of the shop, called by func_801E092C (the sub-step 3 handler of step 7) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
+g_SkillInkNoteTitle = { addr = 0x801E5D1C, size = 0x8, source = "Header title 'NOTE' for Skill Notes panel." }
+g_SkillInkListTitle = { addr = 0x801E5D24, size = 0x8, source = "Header title 'SKILL' for character skill list." }
 g_AbilityStockCommands = { addr = 0x801E5D2C, type = "Callback", size = 0xC, source = "the stock commands of the ability menu, indexed by its cursor row: pack, sort by cost highest first, sort by cost lowest first" }
+g_SkillInkCountLabel = { addr = 0x801E5D38, size = 0x4, source = "Label 'Ink' beside remaining Skill Ink count." }
 g_ShopStep9SubStepHandlers = { addr = 0x801E5D3C, type = "Callback", size = 0xC, source = "3 sub-step handlers of step 9 of the shop, called by func_801E200C (the step 9 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_ShopStep9Sub0StepHandlers = { addr = 0x801E5D48, type = "Callback", size = 0x8, source = "2 handlers of sub-step 0 of step 9 of the shop, called by func_801E2048 (the sub-step 0 handler of step 9) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_ShopStep9Sub1StepHandlers = { addr = 0x801E5D50, type = "Callback", size = 0xC, source = "3 handlers of sub-step 1 of step 9 of the shop, called by func_801E2114 (the sub-step 1 handler of step 9) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
@@ -371,16 +396,21 @@ g_ShopPanelModeHandlers = { addr = 0x801E5D68, type = "Callback", size = 0x4C, s
 g_ShopMessageStepHandlers = { addr = 0x801E5DB4, type = "Callback", size = 0xC, source = "the state handlers of panel mode 0, indexed by the panel task state" }
 g_ShopCommandsStepHandlers = { addr = 0x801E5DC0, type = "Callback", size = 0xC, source = "the state handlers of panel mode 2, indexed by the panel task state" }
 g_ShopZennyStepHandlers = { addr = 0x801E5DCC, type = "Callback", size = 0xC, source = "the state handlers of panel mode 1, indexed by the panel task state" }
+g_ShopCursorFrameWidths = { addr = 0x801E5DD8, size = 0x4, source = "Cursor frame widths indexed by panel mode." }
 g_ShopEquipStatStepHandlers = { addr = 0x801E5DDC, type = "Callback", size = 0x14, source = "the state handlers of panel mode 5, indexed by the panel task state" }
 g_ShopEquipmentStepHandlers = { addr = 0x801E5DF0, type = "Callback", size = 0xC, source = "the state handlers of panel mode 6, indexed by the panel task state" }
 g_ShopItemsStepHandlers = { addr = 0x801E5DFC, type = "Callback", size = 0x10, source = "the state handlers of panel mode 7, indexed by the panel task state" }
+g_ShopBuyListItemIcons = { addr = 0x801E5E0C, size = 0x10, source = "Item icon lookup table for shop buy list." }
+g_ShopBuyCountItemIcons = { addr = 0x801E5E1C, size = 0x10, source = "Item icon lookup table for shop buy count window." }
 g_ShopInventoryStepHandlers = { addr = 0x801E5E2C, type = "Callback", size = 0xC, source = "the state handlers of panel mode 9, indexed by the panel task state" }
+g_ShopSellCountItemIcons = { addr = 0x801E5E38, size = 0x10, source = "Item icon lookup table for shop sell count window." }
 g_ShopAbilityStockStepHandlers = { addr = 0x801E5E48, type = "Callback", size = 0x14, source = "the state handlers of panel mode 11, indexed by the panel task state" }
 g_ShopSkillListStepHandlers = { addr = 0x801E5E5C, type = "Callback", size = 0x14, source = "the state handlers of panel mode 12, indexed by the panel task state" }
 g_ShopCharacterStepHandlers = { addr = 0x801E5E70, type = "Callback", size = 0xC, source = "the state handlers of panel mode 13, indexed by the panel task state" }
 g_MenuSortWindowHeader = { addr = 0x801E5E7C, type = "SpriteRunPart", size = 0x24, source = "Sprite run drawn once at the origin of the sort window." }
 g_MenuSortRowFrame = { addr = 0x801E5EA0, type = "SpriteRunPart", size = 0x9, source = "Sprite run drawn at each of the two tile rows of every sort option." }
 g_MenuSortWindowFooter = { addr = 0x801E5EAC, type = "SpriteRunPart", size = 0x2D, source = "Sprite run drawn below the last sort option." }
+g_ShopSortOptionLabels = { addr = 0x801E5EFC, size = 0x10, source = "Label pointers for shop skill sort options." }
 g_ShopSortLabels = { addr = 0x801E5F0C, type = "ShopSortLabels", size = 0x8, source = "Count and index list of shop sort labels." }
 g_ShopPanel15StepHandlers = { addr = 0x801E5F14, type = "Callback", size = 0x10, source = "the state handlers of panel mode 15, indexed by the panel task state" }
 g_ShopCueStepHandlers = { addr = 0x801E5F24, type = "Callback", size = 0xC, source = "the state handlers of panel mode 16, indexed by the panel task state" }
@@ -388,17 +418,36 @@ g_ShopPanel17StepHandlers = { addr = 0x801E5F30, type = "Callback", size = 0xC, 
 g_ShopSkillInkCountStepHandlers = { addr = 0x801E5F3C, type = "Callback", size = 0xC, source = "the state handlers of panel mode 18, indexed by the panel task state" }
 g_ShopMasterLine1Run = { addr = 0x801E5F48, type = "SpriteRunPart", size = 0xC, source = "Sprite run of the first line of the master panel." }
 g_ShopMasterLine2Run = { addr = 0x801E5F54, type = "SpriteRunPart", size = 0xC, source = "Sprite run of the second line of the master panel." }
+g_ShopMasterListTitle = { addr = 0x801E5F60, size = 0x8, source = "Header title 'MSTR' for Master list panel." }
+g_ShopMasterClearedGlyph = { addr = 0x801E5F68, size = 0x4, source = "Glyph drawn beside a Master whose skills are all learned." }
+g_ShopMasterSkillLists = { addr = 0x801E5FC0, size = 0x44, source = "Per-Master 0xFF-terminated ability ID lists checked in Master list." }
 g_ShopPortraitAtlas = { addr = 0x801E600C, type = "MenuPortraitSprite", size = 0x30, source = "Portrait cells by portrait index, read by func_801E4FC8: u, v and the palette position of each portrait; the same cells as g_MenuPortraitAtlas." }
+g_ShopCommandCursor = { addr = 0x801E6040, size = 0x4, source = "Buy/Sell command cursor (0=Buy, 1=Sell)." }
 g_ShopStockIndex = { addr = 0x801E6044, type = "s8", size = 0x1, source = "Index of the selected row of the shop stock at g_ShopActiveStock (count byte, then category and item pairs); func_801D163C wraps it at the count." }
 g_ShopItemCategory = { addr = 0x801E6048, type = "u8", size = 0x1, source = "Item category of the selected shop row, loaded from the stock row by func_801D163C and passed to Item_Add and Item_GetIcon by func_801D1D60." }
 g_ShopItemId = { addr = 0x801E604C, type = "u8", size = 0x1, source = "Item id of the selected shop row, loaded from the stock row by func_801D163C and passed to Item_Add by func_801D1D60." }
 g_ShopItemCount = { addr = 0x801E6050, type = "u8", size = 0x1, source = "Quantity of the selected shop item: func_801D2D64 steps it with the arrows, and func_801D1D60 passes it to Item_Add and multiplies the price by it." }
+g_ShopAccessorySlotCursor = { addr = 0x801E6054, size = 0x4, source = "Selected accessory slot cursor (0 or 1) when equipping bought accessories." }
+g_ShopHasEquipment = { addr = 0x801E6058, size = 0x4, source = "Nonzero when current shop stock includes equippable gear." }
 g_ShopItemCountMax = { addr = 0x801E605C, type = "s32", size = 0x4, source = "Largest quantity the player can buy: g_Zenny / price capped at 99 minus the held count, set by func_801D163C and used by func_801D2D64 as the clamp." }
 g_ShopItemPrice = { addr = 0x801E6060, type = "s32", size = 0x4, source = "Unit price of the selected shop item: Shop_ApplyPercent(Item_GetPrice(...)) from func_801D163C; func_801D1D60 subtracts price * count from g_Zenny." }
 g_ShopPricePercent = { addr = 0x801E6064, type = "u16", size = 0x2, source = "Price percentage of the shop, the percent argument func_801D163C gives Shop_ApplyPercent." }
+g_ShopSellOnlyMode = { addr = 0x801E606C, size = 0x4, source = "Nonzero when shop is open in sell-only mode." }
 g_SaveSlotFirst = { addr = 0x801E6074, type = "u8", size = 0x1, source = "Index of the first visible row of the shop stock list." }
 g_SaveSlotCount = { addr = 0x801E6078, type = "u8", size = 0x1, source = "Number of visible rows of the shop stock list." }
+g_SaveSlotsExitFlag = { addr = 0x801E6080, size = 0x4, source = "Controls transition out of save slot list (0=port select, 1=exit)." }
+g_SaveCardFirstPort = { addr = 0x801E6088, size = 0x4, source = "First available memory card port index in save screen." }
+g_SaveCardSecondPort = { addr = 0x801E608C, size = 0x4, source = "Second available memory card port index in save screen." }
+g_SaveNextState = { addr = 0x801E6094, size = 0x4, source = "Next menu state restored after timed save message completes." }
 g_SaveSlots = { addr = 0x801E6098, type = "SaveSlotRow", size = 0x54, source = "The three visible rows of the shop stock list." }
+g_SavePromptMessage = { addr = 0x801E60EC, size = 0x4, source = "Current save prompt message offset." }
+g_SaveSlotCursor = { addr = 0x801E60F0, size = 0x4, source = "Highlighted save slot cursor index (0..2)." }
+g_SaveCardPortMask = { addr = 0x801E60F8, size = 0x4, source = "Bitmask of inserted memory card ports in save screen." }
+g_SaveCardFreeBlocks = { addr = 0x801E60FC, size = 0x4, source = "Remaining free memory card blocks on selected card." }
+g_CampPausedSeqTracks = { addr = 0x801E6100, size = 0x8, source = "Per-track SEP EOS states saved when pausing music at camp." }
+g_SaveSlotDisplayNumber = { addr = 0x801E6108, size = 0x4, source = "1-based save slot number formatted into memory card header title." }
+g_SaveFileCount = { addr = 0x801E610C, size = 0x4, source = "Number of existing BoF3 save files found on memory card." }
+g_SaveCompleted = { addr = 0x801E6110, size = 0x4, source = "Nonzero after a save write succeeds." }
 g_MenuFormationArrowTurned = { addr = 0x801E6114, type = "Offset2", size = 0x18, source = "The ground arrow corners turned by the preview angle, x at twice the scale of y." }
 g_MenuFormationSpots = { addr = 0x801E612C, type = "Offset2", size = 0x18, source = "Each party member's formation offset turned by the preview angle; Menu_DrawFormationPreview sorts them back to front with the member order." }
 g_MenuEquipChoiceIds = { addr = 0x801E6144, type = "u8", size = 0x80, source = "One item ID per inventory slot in Menu_DrawEquipChoiceWindow." }

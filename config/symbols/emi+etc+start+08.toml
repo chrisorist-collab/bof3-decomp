@@ -30,6 +30,8 @@ jtbl_801D0D94 = { addr = 0x801D0D94, type = "Callback", size = 0x18, source = "M
 g_SaveSlotLevelFormat = { addr = 0x801D0DAC, type = "char", size = 0x4, source = "Format of the level on a save slot row." }
 g_SaveSlotTimeFormat = { addr = 0x801D0DB0, type = "char", size = 0xC, source = "Format of the play time on a save slot row: hours and minutes." }
 g_SaveSlotTimeColon = { addr = 0x801D0DBC, type = "char", size = 0x4, source = "The colon drawn between the hours and minutes of a save slot row." }
+g_SaveCardPortLabelFirst = { addr = 0x801D0DC0, size = 0x4, source = "Memory card port 1 tab label '1'." }
+g_SaveCardPortLabelSecond = { addr = 0x801D0DC4, size = 0x4, source = "Memory card port 2 tab label '2'." }
 jtbl_801D0DC8 = { addr = 0x801D0DC8, type = "Callback", size = 0x18, source = "Menu_ConfigChooseOption checks 6 entries at 0x801E1CBC before the indexed jump." }
 g_ConfigLabelMsgSpeed = { addr = 0x801D0DE0, type = "char", size = 0xC, source = "Config window label string for message speed." }
 g_ConfigLabelWindowClr = { addr = 0x801D0DEC, type = "char", size = 0xC, source = "Config window label string for window color." }
@@ -399,22 +401,31 @@ Menu_GenePanelSlideLeft = { addr = 0x801EAF58, type = "func", source = "the step
 Menu_DrawGenePanel = { addr = 0x801EAF98, type = "func", source = "lists found_genes bits with a scroll list" }
 g_NewGameCharacters = { addr = 0x801EB514, type = "Character", size = 0x520, source = "The eight base character records a new game starts with (Ryu, Nina, Garr, Teepo, Rei, Momo, Peco and Whelp); Party_InitDefaults copies them into g_Characters." }
 g_NewGameWillpowerCurves = { addr = 0x801EBA34, type = "WillpowerCurve", size = 0x10, source = "Per starting character, the level divisor and base of its starting willpower: Party_InitDefaults computes level * 16 / divisor + base." }
+g_NewGamePresets = { addr = 0x801EBA44, size = 0x730, source = "Twenty new-game / scenario start presets seeded by Menu_StartSeedNewGame." }
+g_NewGameScenarioFlagRows = { addr = 0x801EC174, size = 0xA0, source = "Initial scenario flag rows copied per new-game preset." }
+g_NewGameEventFlags = { addr = 0x801EC214, size = 0x140, source = "Initial event flag bitsets copied per new-game preset." }
 s_CampMenuPanelIds = { addr = 0x801EC354, type = "u8", size = 0x8, source = "Panel ids of the seven start menu panel slots that func_801E9350 draws." }
 g_MenuStartStepHandlers = { addr = 0x801EC35C, type = "Callback", size = 0x24, source = "the 9 step handlers of the start menu, called by Menu_DispatchStep and indexed by the menu step byte g_MenuStep.step" }
 g_MenuStartMainSubStepHandlers = { addr = 0x801EC380, type = "Callback", size = 0xC, source = "table Menu_RunStartMain dispatches by its mode, step or sub-step index" }
+g_CampMenuIconTypes = { addr = 0x801EC38C, size = 0x8, source = "Maps camp menu ring cursor to world-map / camp action types." }
 g_MenuStatsSubStepHandlers = { addr = 0x801EC394, type = "Callback", size = 0x14, source = "5 sub-step handlers of step 6 of the start menu, called by func_801D2410 (the step 6 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_MenuItemsSubStepHandlers = { addr = 0x801EC3A8, type = "Callback", size = 0x2C, source = "11 sub-step handlers of step 2 of the start menu, called by func_801D2DAC (the step 2 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_MenuItemsSortStepHandlers = { addr = 0x801EC3D4, type = "Callback", size = 0xC, source = "table Menu_UpdateItemsSort dispatches by its mode, step or sub-step index" }
+g_StartItemSortRows = { addr = 0x801EC3E0, size = 0x20, source = "Item sort submenu option rows." }
 g_MenuItemSortStepHandlers = { addr = 0x801EC400, type = "Callback", size = 0x1C, source = "table Menu_UpdateStartSortStep dispatches by the step index" }
 g_MenuEquipSubStepHandlers = { addr = 0x801EC41C, type = "Callback", size = 0x24, source = "table Menu_UpdateEquip dispatches by its mode, step or sub-step index" }
 s_EquipSlotCategories = { addr = 0x801EC458, type = "u8", size = 0x8, source = "The category codes passed to Item_Remove and Item_Add for the six equipment slots." }
 g_MenuSkillsStepHandlers = { addr = 0x801EC460, type = "Callback", size = 0x28, source = "table Menu_UpdateSkills dispatches by its mode, step or sub-step index" }
+g_StartSkillCommandMessages = { addr = 0x801EC488, size = 0x10, source = "Description message IDs for the four Skills menu commands." }
 g_MenuSkillsSubStepHandlers = { addr = 0x801EC498, type = "Callback", size = 0xC, source = "table Menu_UpdateSkillsSubStep dispatches by the step state" }
+g_StartSkillSortRows = { addr = 0x801EC4A4, size = 0xC, source = "Skill sort submenu option rows." }
 g_MenuSkillsListStepHandlers = { addr = 0x801EC4B0, type = "Callback", size = 0x14, source = "table Menu_UpdateStartSkillsListStep dispatches by g_MenuStep.state" }
 g_MenuSkillsSortHandlers = { addr = 0x801EC4C4, type = "Callback", size = 0xC, source = "the skill list packing and the two sort orders; the skill sort step picks one by index" }
+g_FormationGridCells = { addr = 0x801EC4D0, size = 0x48, source = "3x3 formation cursor coordinates and frame sizes." }
 g_MenuPartySubStepHandlers = { addr = 0x801EC518, type = "Callback", size = 0x18, source = "6 sub-step handlers of step 5 of the start menu, called by Menu_UpdatePartyScreen (the step 5 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_MenuFormationStepHandlers = { addr = 0x801EC530, type = "Callback", size = 0xC, source = "3 handlers of sub-step 2 of step 5 of the start menu, called by Menu_RunFormation (the sub-step 2 handler of step 5) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_MenuPartyChangeStepHandlers = { addr = 0x801EC53C, type = "Callback", size = 0xC, source = "table Menu_RunPartyChange dispatches by its mode, step or sub-step index" }
+g_PartyChangeCells = { addr = 0x801EC548, size = 0x30, source = "Party-change cursor frame coordinates and sizes." }
 g_MenuStartStep8SubStepHandlers = { addr = 0x801EC578, type = "Callback", size = 0x10, source = "table Menu_StartStep8 dispatches by its mode, step or sub-step index" }
 g_MenuConfigScreenSubStepHandlers = { addr = 0x801EC58C, type = "Callback", size = 0xC, source = "table Menu_UpdateConfig dispatches by its mode, step or sub-step index" }
 g_MenuCharacterFrameSprites = { addr = 0x801EC598, type = "SpriteRunPart", size = 0x8D, source = "Sprite run of the character panel frame, drawn by Menu_DrawCharacterWindow with the experience line." }
@@ -477,7 +488,9 @@ g_NameEntryControlsFrame = { addr = 0x801ED05C, type = "SpriteRunPart", size = 0
 s_CampMenuState = { addr = 0x801ED100, type = "u8", size = 0x8, source = "State bytes of the start menu overlay, kept by func_801E4670, func_801E4744 and func_801E6388." }
 g_MenuCampStepHandlers = { addr = 0x801ED108, type = "Callback", size = 0x14, source = "Five camp steps dispatched by Menu_UpdateCampStep after the eight bytes of s_CampMenuState." }
 g_MenuCampChoiceStepHandlers = { addr = 0x801ED11C, type = "Callback", size = 0x1C, source = "table Menu_UpdateCampChoice dispatches by g_MenuCampStep" }
+g_MenuNameEntryStepHandlers = { addr = 0x801ED138, size = 0x10, source = "Four name-entry screen step callbacks." }
 g_MenuLoadGameStepHandlers = { addr = 0x801ED148, type = "Callback", size = 0x44, source = "table Menu_UpdateLoadGame dispatches by its mode, step or sub-step index" }
+g_SaveLoadResetControls = { addr = 0x801ED18C, size = 0x1, source = "Nonzero when Start is held during load to reset button bindings." }
 g_NameEntryCommandLabels = { addr = 0x801ED1B8, size = 0x1C, source = "the name entry screen's four command labels, OK, Del, Next and Back, that its control window draws" }
 g_NameEntryGridDot = { addr = 0x801ED1D4, size = 0x4, source = "the dot string the name entry control window repeats in its 5x3 grid beside the command labels" }
 s_PanelIconSelectors = { addr = 0x801ED1D8, type = "u8", size = 0x18, source = "func_801E7210 reads the three selector bytes per panel slot from this table" }
@@ -514,7 +527,13 @@ g_MenuGeneBarLeft = { addr = 0x801ED5F0, type = "SpriteRunPart", size = 0xC, sou
 g_MenuGeneBarRight = { addr = 0x801ED5FC, type = "SpriteRunPart", size = 0xC, source = "Sprite run of the right end of the gene panel title bar, drawn by Menu_DrawGenePanel." }
 g_MenuGeneTitle = { addr = 0x801ED608, type = "u8", size = 0x8, source = "Text of the gene panel title, drawn by Menu_DrawGenePanel (the three bytes after its terminator are retail padding)." }
 s_PartyCharacterIds = { addr = 0x801ED610, type = "u8", size = 0x6, source = "The three party character ids that func_801D177C and func_801D21F4 keep." }
+g_StartItemsCommandCursor = { addr = 0x801ED618, size = 0x1, source = "Selected command index in Items menu." }
+g_StartEquipCommandCursor = { addr = 0x801ED620, size = 0x1, source = "Selected command index in Equip menu." }
 g_EquipPreview = { addr = 0x801ED63C, type = "u8", size = 0x6, source = "Six equipment ids of the character being tried on: func_801D6FBC copies them here and replaces the slot being tried, func_801D6E6C commits them." }
+g_StartSkillsCommandCursor = { addr = 0x801ED648, size = 0x1, source = "Selected command index in Skills menu." }
+g_StartSkillsMember = { addr = 0x801ED654, size = 0x1, source = "Selected party member slot in Skills menu." }
+g_FormationSwapColumn = { addr = 0x801ED660, size = 0x1, source = "Source column during formation swap." }
+g_FormationSwapRow = { addr = 0x801ED664, size = 0x1, source = "Source row during formation swap." }
 g_FormationCursorColumn = { addr = 0x801ED668, type = "s8", size = 0x1, source = "formation cursor column: 0 is the member column, 1+ the formation cells (Menu_UpdateFormation)" }
 g_FormationCursorRow = { addr = 0x801ED66C, type = "s8", size = 0x1, source = "formation cursor row (Menu_UpdateFormation)" }
 g_FormationColumn = { addr = 0x801ED670, type = "s8", size = 0x1, source = "current formation column, (g_PartyFormation & 1) + 1 (Menu_OpenFormation)" }
@@ -523,16 +542,36 @@ g_FormationPickColumn = { addr = 0x801ED678, type = "s8", size = 0x1, source = "
 g_FormationPickRow = { addr = 0x801ED67C, type = "s8", size = 0x1, source = "row of the first picked cell, 0x7F until picked (Menu_UpdateFormation)" }
 g_FormationCells = { addr = 0x801ED680, type = "u8", size = 0x9, source = "3x3 formation grid cell flags: column 0 member present, 1..2 cell usable (Menu_OpenFormation)" }
 g_MenuPartyCommand = { addr = 0x801ED68C, type = "u8", size = 0x1, source = "selected party screen command: 0 formation, 1 party change (Menu_ChoosePartyCommand)" }
+g_PartyChangeReserveIds = { addr = 0x801ED690, size = 0x4, source = "Standby character IDs in party-change screen." }
+g_PartyChangeSlotFlags = { addr = 0x801ED694, size = 0x8, source = "Per-slot swap eligibility flags in party-change screen." }
+g_PartyChangeSelectedChar = { addr = 0x801ED69C, size = 0x1, source = "Highlighted character ID in party-change screen." }
+g_StartSavedCampCursor = { addr = 0x801ED6A0, size = 0x4, source = "Saved camp menu ring cursor restored when leaving Party submenu." }
 g_MenuFormationArrowTurned = { addr = 0x801ED6A8, type = "Offset2", size = 0x18, source = "The ground arrow corners turned by the preview angle, x at twice the scale of y." }
 g_MenuFormationSpots = { addr = 0x801ED6C0, type = "Offset2", size = 0x18, source = "Each party member's formation offset turned by the preview angle; Menu_DrawFormationPreview sorts them back to front with the member order." }
 g_MenuEquipChoiceIds = { addr = 0x801ED6D8, type = "u8", size = 0x80, source = "the item ids of the equip list: the inventory rows the party member can equip in the chosen slot, then zeros" }
 g_MenuEquipChoiceCounts = { addr = 0x801ED758, type = "u8", size = 0x80, source = "the held counts of the g_MenuEquipChoiceIds rows" }
+g_NameEntryBuffer = { addr = 0x801ED7D8, size = 0x4, source = "Pointer to the 4-character name entry buffer." }
+g_NameEntryCharIndex = { addr = 0x801ED7DC, size = 0x1, source = "Current character cursor position in name entry field." }
+g_NameEntryGridCol = { addr = 0x801ED7E0, size = 0x1, source = "Current column in g_NameEntryGrid." }
+g_NameEntryGridRow = { addr = 0x801ED7E4, size = 0x1, source = "Current row in g_NameEntryGrid." }
+g_NameEntryGridPage = { addr = 0x801ED7E8, size = 0x1, source = "Current character page (Katakana/Hiragana/ASCII) in g_NameEntryGrid." }
+g_TitleChoiceCursor = { addr = 0x801ED7EC, size = 0x1, source = "Title screen choice cursor (1=New Game, 0=Continue)." }
 g_MenuStartTimer = { addr = 0x801ED7F0, type = "s8", size = 0x1, source = "Slide timer of the start menu: func_801E5BCC counts it up to 4 as the slide offset of SAVE_DrawSlots, func_801E5E30 counts it down to 0 and then restores the step." }
+g_LoadGameFirstPort = { addr = 0x801ED7F4, size = 0x1, source = "First available memory card port in Load Game screen." }
+g_LoadGameSecondPort = { addr = 0x801ED7F8, size = 0x1, source = "Second available memory card port in Load Game screen." }
+g_LoadGamePromptMessage = { addr = 0x801ED7FC, size = 0x1, source = "Prompt message offset during memory card load." }
 g_MenuStartReturnStep = { addr = 0x801ED800, type = "u8", size = 0x1, source = "Step the start menu returns to: func_801E4FFC stores the step plus 1 before jumping to step 14, func_801E5E30 restores it." }
 g_SaveSlotFirst = { addr = 0x801ED804, type = "u8", size = 0x1, source = "Index of the first visible row of the save file list." }
 g_SaveSlotCount = { addr = 0x801ED808, type = "u8", size = 0x1, source = "Number of visible rows of the save file list." }
 g_SaveSlots = { addr = 0x801ED80C, type = "SaveSlotRow", size = 0x54, source = "The three visible rows of the save file list." }
 g_MenuCampStep = { addr = 0x801ED860, type = "u8", size = 0x1, source = "Current step of the start menu; func_801E4024 and func_801E4ED4 dispatch the D_801ED11C and D_801ED148 step tables by it, and each step handler adds 1 to advance." }
+g_TitleChoiceTopBrightness = { addr = 0x801ED864, size = 0x1, source = "Animated RGB brightness for top title choice." }
+g_TitleChoiceBottomBrightness = { addr = 0x801ED868, size = 0x1, source = "Animated RGB brightness for bottom title choice." }
+g_TitleHasSaveFile = { addr = 0x801ED86C, size = 0x1, source = "Nonzero when a valid BoF3 save file exists on either memory card." }
+g_LoadGamePortMask = { addr = 0x801ED870, size = 0x4, source = "Bitmask of inserted memory card ports in Load Game screen." }
+g_StartFoundGenes = { addr = 0x801ED878, size = 0x18, source = "Zero-terminated list of unlocked dragon gene IDs for menu display." }
+g_StartGeneListFirst = { addr = 0x801ED890, size = 0x1, source = "Saved scroll offset for the Dragon Gene list." }
+g_StartGeneListCursor = { addr = 0x801ED891, size = 0x1, source = "Saved cursor index for the Dragon Gene list." }
 s_ChoiceMenuValues = { addr = 0x801ED894, type = "u8", size = 0x8, source = "Value of the choice menu per party slot, saved by func_801D3174." }
 s_ChoiceMenuCursors = { addr = 0x801ED89C, type = "u8", size = 0xC, source = "Cursor of the choice menu per party slot, saved by func_801D3174." }
 s_SkillOrderCursors = { addr = 0x801ED8A8, type = "u8", size = 0x10, source = "Skill order cursor per party slot and column, saved by Menu_ReorderSkills; Menu_SwapPartyMembers swaps the rows." }

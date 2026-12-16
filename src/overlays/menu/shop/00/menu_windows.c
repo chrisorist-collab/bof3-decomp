@@ -2,8 +2,8 @@
 #include "shop_00.h"
 
 /* Shared code, placed here for link order. */
-#define MENU_LABEL_POISON    D_801E5814
-#define MENU_LABEL_CONFUSION D_801E581C
+#define MENU_LABEL_POISON    g_MenuLabelPoison
+#define MENU_LABEL_CONFUSION g_MenuLabelConfusion
 #include "overlays/menu/shared/Menu_DrawCharacterWindow.inc.c"
 
 /* Shared code, placed here for link order. */
@@ -47,9 +47,11 @@ MATCH void Menu_DrawPanelIcon(u16 icon_x, u16 icon_y, s32 icon_u, s32 icon_v, u1
 
 #include "overlays/menu/shared/Menu_DrawEquipCompare.inc.c"
 
-u8 D_801E5814[8] = "Pois" T_END;
+/* D_801E5814 */
+u8 g_MenuLabelPoison[8] = "Pois" T_END;
 
-u8 D_801E581C[8] = "Conf" T_END;
+/* D_801E581C */
+u8 g_MenuLabelConfusion[8] = "Conf" T_END;
 
 /* D_801E5824 */
 u8 g_MenuLabelPower[4] = "Pwr" T_END;

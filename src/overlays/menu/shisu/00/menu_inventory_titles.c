@@ -28,5 +28,7 @@ static u8 s_EquipTitleVital[8]  = "VITAL" T_END;
 u8* g_MenuEquipTitles[ITEM_CATEGORY_COUNT] = {s_EquipTitleItem, s_EquipTitleWeapon, s_EquipTitleArmor,
                                               s_EquipTitleOption, s_EquipTitleVital};
 
-u8 D_801D9EF0[3] = {0};
-u8 D_801D9EF4[3] = {0};
+/* D_801D9EF0 */
+u8 g_ShisuSavedToppingRGB[3] = {0};
+/* D_801D9EF4 */
+u8 g_ShisuSavedBaseRGB[3]    = {0};

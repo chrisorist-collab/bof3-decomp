@@ -239,7 +239,7 @@ MATCH void Shisu_RunIngredientMenu(void) {
                         D_80148364 = 0x2E;
                         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                     } else if (g_ShisuIngredients.used[0] == 0) {
-                        D_801DA0C0.header.mode = 1;
+                        g_ShisuToppingActor.header.mode = 1;
                         g_ShisuIngredients.used[0]++;
                         g_ShisuIngredients.held[0]--;
                         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
@@ -254,7 +254,7 @@ MATCH void Shisu_RunIngredientMenu(void) {
                         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                     } else if (g_ShisuIngredients.used[1] < 20) {
                         if (g_ShisuIngredients.used[1] == 0) {
-                            D_801DA048.header.mode = 1;
+                            g_ShisuBaseActor.header.mode = 1;
                         }
                         g_ShisuIngredients.used[1]++;
                         g_ShisuIngredients.held[1]--;
@@ -331,18 +331,18 @@ MATCH void Menu_SetState(void) {
     u8* count;
     u8  state;
 
-    count                  = &g_MenuStep.state;
-    state                  = *count;
-    D_801DA0C0.header.mode = 2;
-    D_801DA048.header.mode = 2;
-    *count                 = state + 1;
+    count                           = &g_MenuStep.state;
+    state                           = *count;
+    g_ShisuToppingActor.header.mode = 2;
+    g_ShisuBaseActor.header.mode    = 2;
+    *count                          = state + 1;
 }
 
 /* func_801D1910 */
 MATCH void Shisu_WaitModelsReady(void) {
     if ((D_801DA0C6 != 0) && (D_801DA04E != 0)) {
-        D_801DA0C0.header.mode = 3;
-        D_801DA048.header.mode = 3;
+        g_ShisuToppingActor.header.mode = 3;
+        g_ShisuBaseActor.header.mode    = 3;
         {
             u8* step = &g_MenuStep.state;
 
@@ -355,15 +355,15 @@ MATCH void Shisu_WaitModelsReady(void) {
 /* func_801D1964 */
 MATCH void Shisu_StartColorFade(void) {
     if ((D_801DA0C6 != 0) && (D_801DA04E != 0)) {
-        D_801DA0C0.header.mode = 4;
-        D_801DA048.header.mode = 4;
-        g_MenuSelectValue      = 0;
-        D_801D9EF0[0]          = g_ShisuTopping[0];
-        D_801D9EF0[1]          = g_ShisuTopping[1];
-        D_801D9EF0[2]          = g_ShisuTopping[2];
-        D_801D9EF4[0]          = g_ShisuBase[0];
-        D_801D9EF4[1]          = g_ShisuBase[1];
-        D_801D9EF4[2]          = g_ShisuBase[2];
+        g_ShisuToppingActor.header.mode = 4;
+        g_ShisuBaseActor.header.mode    = 4;
+        g_MenuSelectValue               = 0;
+        g_ShisuSavedToppingRGB[0]       = g_ShisuTopping[0];
+        g_ShisuSavedToppingRGB[1]       = g_ShisuTopping[1];
+        g_ShisuSavedToppingRGB[2]       = g_ShisuTopping[2];
+        g_ShisuSavedBaseRGB[0]          = g_ShisuBase[0];
+        g_ShisuSavedBaseRGB[1]          = g_ShisuBase[1];
+        g_ShisuSavedBaseRGB[2]          = g_ShisuBase[2];
         g_MenuPhaseState++;
     }
 }
@@ -382,24 +382,24 @@ MATCH void Shisu_FadeColorsUp(void) {
 
     fade     = &g_MenuSelectValue;
     level    = *fade;
-    topping0 = D_801D9EF0[0];
+    topping0 = g_ShisuSavedToppingRGB[0];
     if (topping0 < level) {
         topping0 = level;
     }
     g_ShisuTopping[0] = topping0;
-    topping1          = D_801D9EF0[1];
+    topping1          = g_ShisuSavedToppingRGB[1];
     CLAMP_MIN(topping1, level);
     g_ShisuTopping[1] = topping1;
-    topping2          = D_801D9EF0[2];
+    topping2          = g_ShisuSavedToppingRGB[2];
     CLAMP_MIN(topping2, level);
     g_ShisuTopping[2] = topping2;
-    base0             = D_801D9EF4[0];
+    base0             = g_ShisuSavedBaseRGB[0];
     CLAMP_MIN(base0, level);
     g_ShisuBase[0] = base0;
-    base1          = D_801D9EF4[1];
+    base1          = g_ShisuSavedBaseRGB[1];
     CLAMP_MIN(base1, level);
     g_ShisuBase[1] = base1;
-    base2          = D_801D9EF4[2];
+    base2          = g_ShisuSavedBaseRGB[2];
     CLAMP_MIN(base2, level);
     g_ShisuBase[2] = base2;
     if (level == 0x80) {
@@ -420,23 +420,23 @@ MATCH void Shisu_StepColorFade(void) {
 
     fade              = &g_MenuSelectValue;
     level             = *fade;
-    g_ShisuTopping[0] = (D_801D9EF0[0] < level) ? level : D_801D9EF0[0];
-    g_ShisuTopping[1] = (D_801D9EF0[1] < level) ? level : D_801D9EF0[1];
-    g_ShisuTopping[2] = (D_801D9EF0[2] < level) ? level : D_801D9EF0[2];
-    g_ShisuBase[0]    = (D_801D9EF4[0] < level) ? level : D_801D9EF4[0];
-    g_ShisuBase[1]    = (D_801D9EF4[1] < level) ? level : D_801D9EF4[1];
-    g_ShisuBase[2]    = (D_801D9EF4[2] < level) ? level : D_801D9EF4[2];
+    g_ShisuTopping[0] = (g_ShisuSavedToppingRGB[0] < level) ? level : g_ShisuSavedToppingRGB[0];
+    g_ShisuTopping[1] = (g_ShisuSavedToppingRGB[1] < level) ? level : g_ShisuSavedToppingRGB[1];
+    g_ShisuTopping[2] = (g_ShisuSavedToppingRGB[2] < level) ? level : g_ShisuSavedToppingRGB[2];
+    g_ShisuBase[0]    = (g_ShisuSavedBaseRGB[0] < level) ? level : g_ShisuSavedBaseRGB[0];
+    g_ShisuBase[1]    = (g_ShisuSavedBaseRGB[1] < level) ? level : g_ShisuSavedBaseRGB[1];
+    g_ShisuBase[2]    = (g_ShisuSavedBaseRGB[2] < level) ? level : g_ShisuSavedBaseRGB[2];
     *fade             = level - 8;
     if (*fade == 0) {
-        D_801DA0C0.header.mode = 5;
-        D_801DA048.header.mode = 1;
-        g_MenuPhaseState       = 0;
-        g_ShisuTopping[0]      = D_801D9EF0[0];
-        g_ShisuTopping[1]      = D_801D9EF0[1];
-        g_ShisuTopping[2]      = D_801D9EF0[2];
-        g_ShisuBase[0]         = D_801D9EF4[0];
-        g_ShisuBase[1]         = D_801D9EF4[1];
-        g_ShisuBase[2]         = D_801D9EF4[2];
+        g_ShisuToppingActor.header.mode = 5;
+        g_ShisuBaseActor.header.mode    = 1;
+        g_MenuPhaseState                = 0;
+        g_ShisuTopping[0]               = g_ShisuSavedToppingRGB[0];
+        g_ShisuTopping[1]               = g_ShisuSavedToppingRGB[1];
+        g_ShisuTopping[2]               = g_ShisuSavedToppingRGB[2];
+        g_ShisuBase[0]                  = g_ShisuSavedBaseRGB[0];
+        g_ShisuBase[1]                  = g_ShisuSavedBaseRGB[1];
+        g_ShisuBase[2]                  = g_ShisuSavedBaseRGB[2];
         g_ShisuIngredients.rounds++;
         g_MenuPhaseSubStep -= 2;
     }
@@ -529,14 +529,14 @@ MATCH static u8 Shisu_ScoreDish(void) {
     denominator = g_ShisuIngredients.topping_size * 4;
     numerator   = (g_ShisuIngredients.used[1] - g_ShisuIngredients.rounds) * 5;
     if (denominator == 0) {
-        D_801DA034 = 0;
+        g_ShisuToppingRatioScore = 0;
     } else if (denominator - numerator > 0) {
-        D_801DA034 = numerator * PERCENT_FULL / denominator;
+        g_ShisuToppingRatioScore = numerator * PERCENT_FULL / denominator;
     } else {
-        D_801DA034 = 200 - numerator * PERCENT_FULL / denominator;
+        g_ShisuToppingRatioScore = 200 - numerator * PERCENT_FULL / denominator;
     }
     {
-        s32* score = &D_801DA034;
+        s32* score = &g_ShisuToppingRatioScore;
         if (*score < 0) {
             *score = 0;
         }
@@ -545,14 +545,14 @@ MATCH static u8 Shisu_ScoreDish(void) {
     denominator = g_ShisuIngredients.used[1];
     numerator   = g_ShisuIngredients.used[2] * 4;
     if (denominator == 0) {
-        D_801DA038 = 0;
+        g_ShisuSeasoningRatioScore = 0;
     } else if (denominator - numerator > 0) {
-        D_801DA038 = numerator * PERCENT_FULL / denominator;
+        g_ShisuSeasoningRatioScore = numerator * PERCENT_FULL / denominator;
     } else {
-        D_801DA038 = 200 - numerator * PERCENT_FULL / denominator;
+        g_ShisuSeasoningRatioScore = 200 - numerator * PERCENT_FULL / denominator;
     }
     {
-        s32* score = &D_801DA038;
+        s32* score = &g_ShisuSeasoningRatioScore;
         if (*score < 0) {
             *score = 0;
         }
@@ -561,12 +561,12 @@ MATCH static u8 Shisu_ScoreDish(void) {
     denominator = 2;
     numerator   = g_ShisuIngredients.rounds;
     if (denominator - numerator > 0) {
-        D_801DA03C = numerator * 25 + 50;
+        g_ShisuRoundScore = numerator * 25 + 50;
     } else {
-        D_801DA03C = 150 - numerator * 25;
+        g_ShisuRoundScore = 150 - numerator * 25;
     }
     {
-        s32* score = &D_801DA03C;
+        s32* score = &g_ShisuRoundScore;
         if (*score < 0) {
             *score = 0;
         }
@@ -575,20 +575,20 @@ MATCH static u8 Shisu_ScoreDish(void) {
     denominator = g_ShisuIngredients.topping_size + g_ShisuIngredients.used[2];
     numerator   = g_ShisuIngredients.used[1] - g_ShisuIngredients.rounds + g_ShisuIngredients.used[3];
     if (denominator == 0) {
-        D_801DA040 = 0;
+        g_ShisuBalanceScore = 0;
     } else if (denominator - numerator > 0) {
-        D_801DA040 = numerator * PERCENT_FULL / denominator;
+        g_ShisuBalanceScore = numerator * PERCENT_FULL / denominator;
     } else {
-        D_801DA040 = 200 - numerator * PERCENT_FULL / denominator;
+        g_ShisuBalanceScore = 200 - numerator * PERCENT_FULL / denominator;
     }
-    score = &D_801DA040;
+    score = &g_ShisuBalanceScore;
     if (*score < 0) {
         *score = 0;
     }
 
     g_ShisuDishScore = 0;
-    g_ShisuDishScore = g_ShisuIngredients.topping_size * 10 * D_801DA034;
-    g_ShisuDishScore += g_ShisuIngredients.used[1] * (D_801DA038 * D_801DA03C / PERCENT_FULL);
+    g_ShisuDishScore = g_ShisuIngredients.topping_size * 10 * g_ShisuToppingRatioScore;
+    g_ShisuDishScore += g_ShisuIngredients.used[1] * (g_ShisuSeasoningRatioScore * g_ShisuRoundScore / PERCENT_FULL);
     g_ShisuDishScore = (g_ShisuDishScore + *score * 16) / 100;
     return g_ShisuDishScore;
 }
@@ -704,38 +704,40 @@ MATCH static void Shisu_InitModels(void) {
     s32*  scroll_y;
     s32** record_cell;
 
-    record_cell            = &D_801F501C;
-    scroll_x               = &g_AreaScrollTargetX;
-    scroll_y               = &g_AreaScrollTargetY;
-    D_801DA09C             = *record_cell;
-    D_801DA098             = D_801DA09C[1];
-    D_801DA048.header.mode = 0;
-    D_801DA048.scale_flag  = 0;
-    D_801DA048.scale.x     = ONE;
-    D_801DA048.angle.x     = 0;
-    D_801DA048.angle.y     = 0;
-    D_801DA048.angle.z     = 0;
-    g_ShisuBase[0]         = -0x80;
-    g_ShisuBase[1]         = -0x80;
-    g_ShisuBase[2]         = -0x80;
-    D_801DA048.pos.x.fixed = *scroll_x;
-    D_801DA048.pos.y.fixed = *scroll_y;
-    D_801DA048.pos.z.fixed = TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)) - SHISU_HEIGHT_BIAS;
+    record_cell                  = &D_801F501C;
+    scroll_x                     = &g_AreaScrollTargetX;
+    scroll_y                     = &g_AreaScrollTargetY;
+    D_801DA09C                   = *record_cell;
+    D_801DA098                   = D_801DA09C[1];
+    g_ShisuBaseActor.header.mode = 0;
+    g_ShisuBaseActor.scale_flag  = 0;
+    g_ShisuBaseActor.scale.x     = ONE;
+    g_ShisuBaseActor.angle.x     = 0;
+    g_ShisuBaseActor.angle.y     = 0;
+    g_ShisuBaseActor.angle.z     = 0;
+    g_ShisuBase[0]               = -0x80;
+    g_ShisuBase[1]               = -0x80;
+    g_ShisuBase[2]               = -0x80;
+    g_ShisuBaseActor.pos.x.fixed = *scroll_x;
+    g_ShisuBaseActor.pos.y.fixed = *scroll_y;
+    g_ShisuBaseActor.pos.z.fixed =
+        TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)) - SHISU_HEIGHT_BIAS;
 
-    D_801DA114             = *record_cell + 2;
-    D_801DA110             = D_801DA114[1];
-    D_801DA0C0.header.mode = 0;
-    D_801DA0C0.scale_flag  = 0;
-    D_801DA0C0.scale.x     = ONE;
-    D_801DA0C0.angle.x     = 0;
-    D_801DA0C0.angle.y     = 0;
-    D_801DA0C0.angle.z     = 0;
-    g_ShisuTopping[0]      = -0x80;
-    g_ShisuTopping[1]      = -0x80;
-    g_ShisuTopping[2]      = -0x80;
-    D_801DA0C0.pos.x.fixed = *scroll_x;
-    D_801DA0C0.pos.y.fixed = *scroll_y;
-    D_801DA0C0.pos.z.fixed = TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)) + SHISU_HEIGHT_BIAS;
+    D_801DA114                      = *record_cell + 2;
+    D_801DA110                      = D_801DA114[1];
+    g_ShisuToppingActor.header.mode = 0;
+    g_ShisuToppingActor.scale_flag  = 0;
+    g_ShisuToppingActor.scale.x     = ONE;
+    g_ShisuToppingActor.angle.x     = 0;
+    g_ShisuToppingActor.angle.y     = 0;
+    g_ShisuToppingActor.angle.z     = 0;
+    g_ShisuTopping[0]               = -0x80;
+    g_ShisuTopping[1]               = -0x80;
+    g_ShisuTopping[2]               = -0x80;
+    g_ShisuToppingActor.pos.x.fixed = *scroll_x;
+    g_ShisuToppingActor.pos.y.fixed = *scroll_y;
+    g_ShisuToppingActor.pos.z.fixed =
+        TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)) + SHISU_HEIGHT_BIAS;
 }
 
 /* Draws the base model with its tint shifted by the vinegar used, then restores the tint. */
@@ -783,7 +785,7 @@ MATCH void Shisu_UpdateBaseScale(void) {
             *blue = 0;
         }
     }
-    Shisu_DrawDishModel(&D_801DA048);
+    Shisu_DrawDishModel(&g_ShisuBaseActor);
     g_ShisuBaseR = saved[0];
     g_ShisuBaseG = saved[1];
     g_ShisuBaseB = saved[2];

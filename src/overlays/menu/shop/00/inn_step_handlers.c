@@ -33,7 +33,8 @@ Callback g_ShopCampRestSubStepHandlers[SHOP_STEP10_COUNT] = {
     Shop_CampRestWaitFade,   Shop_CampRestDone,        Shop_CampRestWaitMessage,
 };
 
-ShopCampSpawnPos D_801E537C[3][3] = {
+/* D_801E537C */
+ShopCampSpawnPos g_CampPartySpawnPositions[3][3] = {
     {
      {0x003D0000, 0x000E0000, 0x01000000, 0},
      {0x003E0000, 0x000C0000, 0x01000000, 0},

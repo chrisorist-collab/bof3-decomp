@@ -5,23 +5,12 @@
 
 #include "shared/etc.h"
 #include "platform/platform.h"
+#include "overlays/menu/shared/menu_formats.h"
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
 extern u8            D_80148656;
 /* g_EmiOverlayHeader */
-extern char          g_MenuStatFormat[];
-/* The value formats Menu_DrawCharacterWindow prints. */
-extern char          g_MenuCurrentValueFormat[];
-extern char          g_MenuMaxValueFormat[];
-/* D_801D0C18 */
-extern char          g_MenuExperienceFormat[];
-/* D_801D0C1C */
-extern char          g_MenuExperienceBlank[];
-extern SpriteRunPart g_MenuCharacterFrameSprites[47];
-extern u8            D_801D9B3C[];
-extern u8            D_801D9B44[];
-extern char          g_MenuZennyFormat[];
 /* D_801D0C2C */
 extern char          g_MenuClockFormat[];
 /* D_801D0D64 */
@@ -34,6 +23,9 @@ extern u8            g_SaveSlotTimeColon[];
 extern u8            g_SaveCardPortLabelFirst[];
 /* D_801D0D7C */
 extern u8            g_SaveCardPortLabelSecond[];
+extern SpriteRunPart g_MenuCharacterFrameSprites[47];
+extern u8            D_801D9B3C[];
+extern u8            D_801D9B44[];
 /* Entries of the handler tables. */
 #define SHISU_STEP_COUNT        5
 #define SHISU_TASK_COUNT        4
@@ -81,8 +73,10 @@ extern u8*                g_ItemCategoryCounts[];
 extern SpriteRunPart      g_ShisuLine1Run[4];
 /* D_801D978C */
 extern SpriteRunPart      g_ShisuLine2Run[4];
-extern u8                 D_801D9798[4];
-extern u8                 D_801D979C[];
+/* D_801D9798 */
+extern u8                 g_ShisuIngredientItemIds[4];
+/* D_801D979C */
+extern u8                 g_ShisuMenuTitle[];
 /* D_801D9960 */
 extern SpriteRunPart      g_MenuListTab2OffSprites[4];
 /* D_801D9978 */
@@ -96,8 +90,10 @@ extern u8                 g_MenuLabelAgility[];
 extern u8                 g_MenuEquipRowIcons[];
 /* D_801D9B64 */
 extern u8                 g_MenuLabelEquip[];
-extern u8                 D_801D9EF0[3];
-extern u8                 D_801D9EF4[3];
+/* D_801D9EF0 */
+extern u8                 g_ShisuSavedToppingRGB[3];
+/* D_801D9EF4 */
+extern u8                 g_ShisuSavedBaseRGB[3];
 extern MenuPortraitSprite g_MenuPortraitAtlas[12];
 extern u8                 g_MenuStatLabels[24];
 extern u8                 g_MenuLabelExp[4];
@@ -159,12 +155,17 @@ FAKE_ALIAS_DECL(u8 D_8014839C);
 extern void             Shisu_DrawDishModel(void* record);
 /* D_801DA028 */
 extern ShisuIngredients g_ShisuIngredients;
-extern s32              D_801DA034;
-extern s32              D_801DA038;
-extern s32              D_801DA03C;
-extern s32              D_801DA040;
+/* D_801DA034 */
+extern s32              g_ShisuToppingRatioScore;
+/* D_801DA038 */
+extern s32              g_ShisuSeasoningRatioScore;
+/* D_801DA03C */
+extern s32              g_ShisuRoundScore;
+/* D_801DA040 */
+extern s32              g_ShisuBalanceScore;
 extern s32              g_ShisuDishScore;
-extern Actor            D_801DA048;
+/* D_801DA048 */
+extern Actor            g_ShisuBaseActor;
 extern u8               D_801DA04E;
 extern s32              D_801DA084;
 /* D_801DA0A5 */
@@ -172,7 +173,8 @@ extern s8               g_ShisuBase[3];
 extern u8               g_ShisuBaseR;
 extern u8               g_ShisuBaseG;
 extern u8               g_ShisuBaseB;
-extern Actor            D_801DA0C0;
+/* D_801DA0C0 */
+extern Actor            g_ShisuToppingActor;
 extern u8               D_801DA0C6;
 /* D_801DA100 */
 extern u32              g_ShisuToppingScale;

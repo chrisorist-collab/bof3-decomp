@@ -32,12 +32,12 @@ MATCH void Menu_CampInit(void) {
     SELF(Actor)->vars[3]             = 4;
     SELF(Actor)->timer               = 0;
     Script_Select((SELF(Actor)->vars[3] + 8) & BYTE_MASK);
-    D_801ED7EC     = 1;
-    *hint          = 0xFF;
-    D_801ED864     = 0x80;
-    D_80148694     = 0;
-    D_801ED868     = 0x40;
-    g_MenuCampStep = 0;
+    g_TitleChoiceCursor           = 1;
+    *hint                         = 0xFF;
+    g_TitleChoiceTopBrightness    = 0x80;
+    D_80148694                    = 0;
+    g_TitleChoiceBottomBrightness = 0x40;
+    g_MenuCampStep                = 0;
     /* FAKE: retail takes the step counter's address before the increment. */
     (*(CampMenuStepCounter*)&g_GameEntrySubstate).rows[0] += 1;
 }
@@ -79,31 +79,31 @@ MATCH void Menu_CampChoiceScanCards(void) {
     packed = Menu_ScanSaveCards();
 
     if ((((u16)packed >> 8) == 0) || ((packed & 0xF) == 0)) {
-        D_801ED86C = 1;
+        g_TitleHasSaveFile = 1;
     } else if ((((u16)packed >> 8) == 2) && ((packed & 0xF) == ((u16)packed >> 8))) {
-        D_801ED86C = 0;
+        g_TitleHasSaveFile = 0;
         UI_MessageRequest(MSG_SYSTEM_NO_MEMORY_CARD);
     } else if ((((((u16)packed >> 8) - 2) < 2U) && ((packed & 0xF) == 3)) ||
                ((((u16)packed >> 8) == 3) && ((packed & 0xF) == 2))) {
-        D_801ED86C = 0;
+        g_TitleHasSaveFile = 0;
         UI_MessageRequest(MSG_SYSTEM_MEMORY_CARD_FULL);
     } else if (((((u16)packed >> 8) == 1) && (((packed & 0xF) == 1) || ((packed & 0xF) != 0))) ||
                ((((u16)packed >> 8) != 0) && ((packed & 0xF) == 1))) {
-        D_801ED86C = 0;
+        g_TitleHasSaveFile = 0;
     }
-    next_state     = g_MenuCampStep + 1;
-    D_801ED7EC     = D_801ED86C - 1;
-    g_MenuCampStep = next_state;
+    next_state          = g_MenuCampStep + 1;
+    g_TitleChoiceCursor = g_TitleHasSaveFile - 1;
+    g_MenuCampStep      = next_state;
 }
 
 /* func_801E4288 */
 MATCH void Menu_CampChoiceSetupSlide(void) {
     u8* state;
 
-    state      = &g_MenuSelectValue;
-    *state     = 0;
-    D_801ED864 = 0;
-    D_801ED868 = 0;
+    state                         = &g_MenuSelectValue;
+    *state                        = 0;
+    g_TitleChoiceTopBrightness    = 0;
+    g_TitleChoiceBottomBrightness = 0;
     Menu_DrawBackdrop();
     WinDrawCueText(70, 190, 0xA8);
     Menu_DrawShadowBand(0xBE, *state);
@@ -121,14 +121,14 @@ MATCH void Menu_CampChoiceSlideIn(void) {
     Menu_DrawShadowBand(0xBE, *step);
     Menu_DrawTitleChoices(1);
     *step += 0x10;
-    D_801ED864 += 8;
-    D_801ED868 += 8;
-    if (D_801ED86C == 0) {
-        if (D_801ED868 >= 0x41) {
-            D_801ED868 = 0x40;
+    g_TitleChoiceTopBrightness += 8;
+    g_TitleChoiceBottomBrightness += 8;
+    if (g_TitleHasSaveFile == 0) {
+        if (g_TitleChoiceBottomBrightness >= 0x41) {
+            g_TitleChoiceBottomBrightness = 0x40;
         }
-    } else if (D_801ED864 >= 0x41) {
-        D_801ED864 = 0x40;
+    } else if (g_TitleChoiceTopBrightness >= 0x41) {
+        g_TitleChoiceTopBrightness = 0x40;
     }
     if (g_MenuSelectValue == 0) {
         g_MenuCampStep += 1;
@@ -140,23 +140,23 @@ MATCH void Menu_CampChoicePick(void) {
     Menu_DrawBackdrop();
     Menu_DrawTitleChoices(0);
     if (g_UIMessageState.flags & FRONTEND_FLAG_CONFIRM) {
-        if ((D_801ED86C != 0) && (g_PadStates[0].pressed & (PADLup | PADLdown))) {
-            D_801ED7EC ^= 1;
+        if ((g_TitleHasSaveFile != 0) && (g_PadStates[0].pressed & (PADLup | PADLdown))) {
+            g_TitleChoiceCursor ^= 1;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
         }
-        if (D_801ED7EC != 0) {
-            D_801ED864 += 8;
-            if (D_801ED864 >= 0x81) {
-                D_801ED864 = 0x80;
+        if (g_TitleChoiceCursor != 0) {
+            g_TitleChoiceTopBrightness += 8;
+            if (g_TitleChoiceTopBrightness >= 0x81) {
+                g_TitleChoiceTopBrightness = 0x80;
             }
-            D_801ED868 -= 8;
-            CLAMP_MIN(D_801ED868, 0x40);
+            g_TitleChoiceBottomBrightness -= 8;
+            CLAMP_MIN(g_TitleChoiceBottomBrightness, 0x40);
         } else {
-            D_801ED864 -= 8;
-            CLAMP_MIN(D_801ED864, 0x40);
-            D_801ED868 += 8;
-            if (D_801ED868 >= 0x81) {
-                D_801ED868 = 0x80;
+            g_TitleChoiceTopBrightness -= 8;
+            CLAMP_MIN(g_TitleChoiceTopBrightness, 0x40);
+            g_TitleChoiceBottomBrightness += 8;
+            if (g_TitleChoiceBottomBrightness >= 0x81) {
+                g_TitleChoiceBottomBrightness = 0x80;
             }
         }
         if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) || (g_PadStates[0].pressed & PADstart)) {
@@ -171,7 +171,7 @@ MATCH void Menu_CampChoicePick(void) {
 MATCH void Menu_CampChoiceEnd(void) {
     if (WINDOW_EFFECT_IDLE()) {
         g_MenuCampStep      = 0;
-        g_GameEntrySubstate = D_801ED7EC ? 2 : 3;
+        g_GameEntrySubstate = g_TitleChoiceCursor ? 2 : 3;
     } else {
         Menu_DrawBackdrop();
         Menu_DrawTitleChoices(0);
@@ -180,6 +180,6 @@ MATCH void Menu_CampChoiceEnd(void) {
 
 /* func_801E462C */
 MATCH void Menu_UpdateCamp(void) {
-    D_801ED138[g_MenuCampStep]();
+    g_MenuNameEntryStepHandlers[g_MenuCampStep]();
     Area_SceneDraw();
 }

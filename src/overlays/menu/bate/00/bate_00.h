@@ -5,6 +5,7 @@
 
 #include "shared/etc.h"
 #include "platform/platform.h"
+#include "overlays/menu/shared/menu_formats.h"
 
 FAKE_ALIAS_DECL(u8 D_8014835F);
 FAKE_ALIAS_DECL(u8 D_80148361);
@@ -15,10 +16,6 @@ FAKE_ALIAS_DECL(u8 g_MenuSelectValue);
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
 FAKE_ALIAS_DECL(char D_80144DE4[5]);
-extern char          g_MenuStatFormat[];
-extern char          g_MenuExperienceFormat[];
-extern char          g_MenuExperienceBlank[];
-extern char          g_MenuZennyFormat[];
 extern u8            D_80148656;
 /* D_801D0C48 */
 extern char          g_MenuClockFormat[];
@@ -27,7 +24,8 @@ extern char          g_MenuClockFormat[];
 extern u8            g_SaveSlotLevelFormat[];
 /* D_801D0D84 */
 extern u8            g_SaveSlotTimeFormat[];
-extern u8*           D_801D8744[4];
+/* D_801D8744 */
+extern u8*           g_BatePreviewStatLabels[4];
 /* The icon of each equipment slot. */
 extern u8            D_801D8754[];
 /* The item category of each equipment slot. */
@@ -114,8 +112,9 @@ extern SpriteRunPart      g_MenuListTab2OnSprites[4];
 extern SpriteRunPart      g_MenuListTab1OffSprites[4];
 /* D_801D8978 */
 extern SpriteRunPart      g_MenuListTab1OnSprites[4];
+/* g_MenuExperienceSprites */
 /* D_801D8984 */
-extern SpriteRunPart      D_801D8984[];
+extern SpriteRunPart      g_MenuExperienceSprites[];
 /* D_801D8E80 */
 extern u8*                g_MenuAbilityListNames[];
 
@@ -138,7 +137,8 @@ FAKE_ALIAS_DECL(s8 g_MenuStateSlot3);
 extern u8        D_801D86F8[];
 extern BateState D_801D8ED4;
 /* The stat tally: the six targets it counts to and the six shown counters. */
-extern s32       D_801D8EE8[6];
+/* D_801D8EE8 */
+extern s32       g_BateTrainingGains[6];
 /* D_801D8F00 */
 extern s32       g_BateTrainingShown[6];
 
@@ -161,22 +161,20 @@ extern char          g_BateEquipUnavailable[];
 extern char          g_BateUnequipped[];
 extern char          g_BateTrainingTallyFormat[];
 extern char          g_BateTrainingGainFormat[];
-extern char          D_801D0C24[];
-extern char          D_801D0C2C[];
 extern SpriteRunPart D_801D8780[];
 extern u8            D_801D8EE0[];
 
-void Menu_BateEquipChooseItem(void);
 void Menu_UpdateBateStep2Sub0(void);
-void Menu_UpdateBateStep2Sub1(void);
-void Menu_RunBateStep2Sub2(void);
 void Menu_StartFadeIn(void);
 /* func_801D0EE4 */
 void Menu_BateOpenEquipPanels(void);
 /* func_801D0F70 */
 void Menu_BateWaitPanelsOpen(void);
+void Menu_UpdateBateStep2Sub1(void);
 /* func_801D1044 */
 void Menu_BateSelectEquipSlot(void);
+void Menu_BateEquipChooseItem(void);
+void Menu_RunBateStep2Sub2(void);
 /* func_80164EF8 */
 void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
 /* func_801D1C90 */

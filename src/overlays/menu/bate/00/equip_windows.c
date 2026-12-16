@@ -170,7 +170,7 @@ MATCH static void Menu_BateDrawEquipPreview(s32 panel_x, s32 panel_y, u8 categor
     for (i = 0; i < EQUIP_PREVIEW_STAT_COUNT; i++) {
         row     = i * 13 + 0x13;
         value_y = top + row;
-        UI_TextDraw((s16)(panel_x + 5), value_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, D_801D8744[i]);
+        UI_TextDraw((s16)(panel_x + 5), value_y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_BatePreviewStatLabels[i]);
         TEXT_Format(g_UITextFormatBuffer, g_BateEquipStatFormat, current[i]);
         row     = i * 13 + 0x15;
         trial_y = top + row;
@@ -399,10 +399,10 @@ MATCH void Menu_BateStatsCount(void) {
         counter = &g_BateTrainingShown[*stat];
         *counter += D_801D8778[*stat];
         shown = &g_BateTrainingShown[*stat];
-        if ((u32)*shown < (u32)D_801D8EE8[*stat] && LOBU(g_PadStates[0].pressed) == 0) {
+        if ((u32)*shown < (u32)g_BateTrainingGains[*stat] && LOBU(g_PadStates[0].pressed) == 0) {
             return;
         }
-        *shown = D_801D8EE8[*stat];
+        *shown = g_BateTrainingGains[*stat];
         (*stat)++;
     } else if (LOBU(g_PadStates[0].pressed) != 0) {
         UI_ModeSet(UI_MODE_FAST_FADE_OUT);
@@ -477,25 +477,25 @@ MATCH static void Menu_BateStatsInit(void) {
         g_BateTrainingShown[i] = 0;
         i++;
     } while (i < 6);
-    D_801D8EE8[0] = D_801FE4EF;
-    D_801D8EE8[1] = D_801FE4E8;
-    D_801D8EE8[2] = D_801FE4F0;
-    D_801D8EE8[3] = D_801FE4EF;
-    D_801D8EE8[4] = D_801FE4E8 / 20;
+    g_BateTrainingGains[0] = D_801FE4EF;
+    g_BateTrainingGains[1] = D_801FE4E8;
+    g_BateTrainingGains[2] = D_801FE4F0;
+    g_BateTrainingGains[3] = D_801FE4EF;
+    g_BateTrainingGains[4] = D_801FE4E8 / 20;
     if (D_801FE4F0 < 50) {
-        D_801D8EE8[5] = 2;
+        g_BateTrainingGains[5] = 2;
     } else if (D_801FE4F0 - 50 < 30) {
-        D_801D8EE8[5] = 4;
+        g_BateTrainingGains[5] = 4;
     } else if (D_801FE4F0 >= 80) {
-        D_801D8EE8[5] = 6;
+        g_BateTrainingGains[5] = 6;
     }
     character = &g_SaveData.characters[MENU_BATE_CHARACTER_RECORD];
-    Char_AddStat(&character->base.defense, (s16)D_801D8EE8[3]);
-    Char_AddStat(&character->stats.defense, (s16)D_801D8EE8[3]);
-    Char_AddCappedStat(&character->base.max_hp, (u16)D_801D8EE8[4]);
-    Char_AddCappedStat(&character->stats.max_hp, (u16)D_801D8EE8[4]);
-    Char_AddStat(&character->base.power, (s16)D_801D8EE8[5]);
-    Char_AddStat(&character->stats.power, (s16)D_801D8EE8[5]);
+    Char_AddStat(&character->base.defense, (s16)g_BateTrainingGains[3]);
+    Char_AddStat(&character->stats.defense, (s16)g_BateTrainingGains[3]);
+    Char_AddCappedStat(&character->base.max_hp, (u16)g_BateTrainingGains[4]);
+    Char_AddCappedStat(&character->stats.max_hp, (u16)g_BateTrainingGains[4]);
+    Char_AddStat(&character->base.power, (s16)g_BateTrainingGains[5]);
+    Char_AddStat(&character->stats.power, (s16)g_BateTrainingGains[5]);
 }
 
 /* func_801D26E0 */
@@ -523,8 +523,8 @@ MATCH static void Menu_BateDrawTick(s16 x, s16 y) {
 /* Shared code, placed here for link order. */
 #define MENU_LABEL_POISON       D_801D8B18
 #define MENU_LABEL_CONFUSION    D_801D8B20
-#define MENU_FMT_CURRENT        D_801D0C24
-#define MENU_FMT_MAX            D_801D0C2C
+#define MENU_FMT_CURRENT        g_MenuCurrentValueFormat
+#define MENU_FMT_MAX            g_MenuMaxValueFormat
 #define MENU_CHAR_FRAME_SPRITES D_801D8780
 #include "overlays/menu/shared/Menu_DrawCharacterWindow.inc.c"
 
@@ -534,8 +534,8 @@ MATCH static void Menu_BateDrawTick(s16 x, s16 y) {
 #include "overlays/menu/shared/Menu_DrawExperienceWindow.inc.c"
 
 /* func_801D31B0 */
-MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index,
-                                     u8 flag){MENU_DRAW_EXPERIENCE_WINDOW(g_MenuLabelExp, g_MenuLabelNext, D_801D8984)}
+MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){
+    MENU_DRAW_EXPERIENCE_WINDOW(g_MenuLabelExp, g_MenuLabelNext, g_MenuExperienceSprites)}
 /* Shared code, placed here for link order. */
 #include "overlays/menu/shared/Menu_DrawCursorFrame.inc.c"
 
@@ -598,8 +598,10 @@ char g_BateTrainingTallyFormat[] = "%7d";
 char g_BateTrainingGainFormat[]  = "%4d";
 /* D_801D0C20 */
 char g_MenuStatFormat[]          = "%3d";
-char D_801D0C24[]                = "%3d/   ";
-char D_801D0C2C[]                = "   /%3d";
+/* D_801D0C24 */
+char g_MenuCurrentValueFormat[]  = "%3d/   ";
+/* D_801D0C2C */
+char g_MenuMaxValueFormat[]      = "   /%3d";
 /* D_801D0C34 */
 char g_MenuExperienceFormat[]    = "%8d";
 /* D_801D0C38 */

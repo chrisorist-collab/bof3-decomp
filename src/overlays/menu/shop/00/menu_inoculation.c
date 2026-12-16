@@ -261,7 +261,7 @@ MATCH static void Menu_DrawInoculationWindow(u8 slot, s32 x, s32 y, s32 style, u
         } else {
             UI_TextDraw(gx, row_y, sel & BYTE_MASK, TEXT_LENGTH_MAX, UI_MessageGetText((i & BYTE_MASK) + 0xDE));
         }
-        TEXT_Format(g_UITextFormatBuffer, D_801D0CDC, value & HALF_MASK);
+        TEXT_Format(g_UITextFormatBuffer, g_InoculationCostFormat, value & HALF_MASK);
         g_UITextFormatBuffer[3] = 0x60;
         UI_TextDrawASCII((xpos + 112), row_y, sel & BYTE_MASK, g_UITextFormatBuffer);
         i++;

@@ -17,7 +17,7 @@ MATCH static void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y) {
                   g_SaveData.window_style);
     Menu_DrawPortrait((base_x + 6) & HALF_MASK, (base_y + 2) & HALF_MASK, 0U, 0U);
     UI_TextDraw((base_x + 59), (base_y + 25), (D_801ED105 != 0) * 2, CHARACTER_NAME_LENGTH, s_CampMenuState);
-    UI_CursorDrawName((s16)(base_x + ((u32)D_801ED7DC * 8 + 59)), (s16)(base_y + 37), 8, 0);
+    UI_CursorDrawName((s16)(base_x + ((u32)g_NameEntryCharIndex * 8 + 59)), (s16)(base_y + 37), 8, 0);
     base_x <<= 0x10;
     base_y <<= 0x10;
     UI_SpriteDrawRun(base_x >> 0x10, base_y >> 0x10, g_MenuCampMemberFrame, 0);
@@ -72,15 +72,15 @@ MATCH static void Menu_DrawNameEntryGrid(u8 page, s16 grid_x, s32 grid_y) {
         }
         y += 0xE;
     }
-    x = (s16)(grid_x + 6) + D_801ED7E0 * 0x14;
-    y = base_y + 8 + D_801ED7E4 * 0xE;
-    if (D_801ED7E0 >= 5) {
+    x = (s16)(grid_x + 6) + g_NameEntryGridCol * 0x14;
+    y = base_y + 8 + g_NameEntryGridRow * 0xE;
+    if (g_NameEntryGridCol >= 5) {
         x += 8;
     }
-    if (D_801ED7E0 >= 10) {
+    if (g_NameEntryGridCol >= 10) {
         x += 8;
     }
-    if (D_801ED7E0 == 11 && D_801ED7E4 >= 3) {
+    if (g_NameEntryGridCol == 11 && g_NameEntryGridRow >= 3) {
         x -= 0x14;
     }
     cursor_x = x;
@@ -218,12 +218,12 @@ static void Menu_DrawTitleChoiceSprite(s16 x, s16 y, s32 row, s32 shade, u8 blen
 
 /* func_801E6D88 */
 MATCH void Menu_DrawTitleChoices(s32 prompt_x) {
-    if (D_801ED86C != 0) {
+    if (g_TitleHasSaveFile != 0) {
         prompt_x &= BYTE_MASK;
-        Menu_DrawTitleChoiceSprite(96, 80, 0, D_801ED864, prompt_x);
-        Menu_DrawTitleChoiceSprite(92, 112, 1, D_801ED868, prompt_x);
+        Menu_DrawTitleChoiceSprite(96, 80, 0, g_TitleChoiceTopBrightness, prompt_x);
+        Menu_DrawTitleChoiceSprite(92, 112, 1, g_TitleChoiceBottomBrightness, prompt_x);
     } else {
-        Menu_DrawTitleChoiceSprite(96, 96, 0, D_801ED864, prompt_x & BYTE_MASK);
+        Menu_DrawTitleChoiceSprite(96, 96, 0, g_TitleChoiceTopBrightness, prompt_x & BYTE_MASK);
     }
 }
 
@@ -273,9 +273,9 @@ MATCH void Menu_DrawNameEntryScreen(void) {
     }
     WinDrawCueText(28, 21, resource);
     Menu_DrawCampMember(0x20, 0x2B);
-    Menu_DrawNameEntryControls(D_801ED7E8, 0xA8, 0x2B);
+    Menu_DrawNameEntryControls(g_NameEntryGridPage, 0xA8, 0x2B);
     Menu_DrawWindowFrame(18, 97, 36, 17);
-    Menu_DrawNameEntryGrid(D_801ED7E8, 0x18, 0x67);
+    Menu_DrawNameEntryGrid(g_NameEntryGridPage, 0x18, 0x67);
     SELF(Actor)->timer = SELF(Actor)->timer + 1;
     if (SELF(Actor)->timer >= 10) {
         SELF(Actor)->timer   = 0;

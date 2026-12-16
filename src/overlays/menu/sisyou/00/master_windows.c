@@ -30,22 +30,22 @@ MATCH void Menu_DrawStatPanel(u16 panel_x, u16 panel_y, u8 palette_index) {
     y8     = panel_y + 8;
     entryp = (Character*)(&g_SaveData.window_style + 22 + palette_index * PARTY_RECORD_STRIDE);
     UI_TextDraw(xb, y8, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_MenuLabelPower);
-    TEXT_Format(g_UITextFormatBuffer, D_801D0C04, entryp->stats.power);
+    TEXT_Format(g_UITextFormatBuffer, g_MenuStatFormat, entryp->stats.power);
     x30 = panel_x + 0x30;
     y10 = panel_y + 0xA;
     UI_TextDrawGlyphString(x30, y10, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     y15 = panel_y + 0x15;
     UI_TextDraw(xb, y15, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_MenuLabelDefense);
-    TEXT_Format(g_UITextFormatBuffer, D_801D0C04, entryp->stats.defense);
+    TEXT_Format(g_UITextFormatBuffer, g_MenuStatFormat, entryp->stats.defense);
     y17 = panel_y + 0x17;
     UI_TextDrawGlyphString(x30, y17, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     x53 = panel_x + 0x53;
     UI_TextDraw(x53, y8, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_MenuLabelIntelligence);
-    TEXT_Format(g_UITextFormatBuffer, D_801D0C04, entryp->stats.intelligence);
+    TEXT_Format(g_UITextFormatBuffer, g_MenuStatFormat, entryp->stats.intelligence);
     x78 = panel_x + 0x78;
     UI_TextDrawGlyphString(x78, y10, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     UI_TextDraw(x53, y15, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_MenuLabelAgility);
-    TEXT_Format(g_UITextFormatBuffer, D_801D0C04, entryp->stats.agility);
+    TEXT_Format(g_UITextFormatBuffer, g_MenuStatFormat, entryp->stats.agility);
     UI_TextDrawGlyphString(x78, y17, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     if (entryp->master_id != GAME_NONE) {
         x30 = entryp->master_id + 0x111;
@@ -76,7 +76,7 @@ MATCH void Menu_DrawMasterPartyRow(u16 x, u16 y, u8 entry, u8 icon) {
     record = (Character*)(&g_SaveData.window_style + 0x16) + entry;
     Menu_DrawPortrait((x + 86), (y + 0x2), record->character_id, ((record->status >> 6) & 2));
     UI_TextDraw((x + 20), (y + 3), UI_TEXT_NORMAL, CHARACTER_NAME_LENGTH, (u8*)record);
-    TEXT_Format(g_UITextFormatBuffer, D_801D0C04, record->level);
+    TEXT_Format(g_UITextFormatBuffer, g_MenuStatFormat, record->level);
     UI_TextDrawGlyphString((x + 22), (y + 23), UI_TEXT_NORMAL, g_UITextFormatBuffer);
 
     /* Retail reads the status halfword and the next one as a word. */

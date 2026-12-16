@@ -14,7 +14,7 @@ static u8 s_gap_801D0C00[4] = {
     0x00,
 };
 
-/* Seeds the save image from one starting point of the D_801EBA44 table. */
+/* Seeds the save image from one starting point of the g_NewGamePresets table. */
 /* func_801D0F2C */
 MATCH void Menu_StartSeedNewGame(u8 start) {
     u8*       stage;
@@ -30,12 +30,12 @@ MATCH void Menu_StartSeedNewGame(u8 start) {
     SaveData* save;
     u8*       row;
 
-    g_SaveData.area_id      = D_801EBA44[start].area;
-    g_SaveData.entry_x      = D_801EBA44[start].entry_x;
+    g_SaveData.area_id      = g_NewGamePresets[start].area;
+    g_SaveData.entry_x      = g_NewGamePresets[start].entry_x;
     stage                   = g_PartyStage;
-    g_SaveData.entry_y      = D_801EBA44[start].entry_y;
-    g_SaveData.entry_facing = D_801EBA44[start].facing;
-    src                     = D_801EBA44[start].party;
+    g_SaveData.entry_y      = g_NewGamePresets[start].entry_y;
+    g_SaveData.entry_facing = g_NewGamePresets[start].facing;
+    src                     = g_NewGamePresets[start].party;
     for (i = 0; i < 3; i++) {
         member = src[i];
         if (member != 0xFF) {
@@ -55,7 +55,7 @@ MATCH void Menu_StartSeedNewGame(u8 start) {
     EMI_PartyLoadArchives(g_ScratchPad.cells.bytes[0], g_ScratchPad.cells.bytes[1], g_ScratchPad.cells.bytes[2],
                           EMI_FAMILY_PL);
     g_PartySize = 0;
-    src         = D_801EBA44[start].party;
+    src         = g_NewGamePresets[start].party;
     for (i = 0; i < 3; i++) {
         member = *src;
         if (member != 0xFF && (member & 0x80) == 0) {
@@ -67,16 +67,16 @@ MATCH void Menu_StartSeedNewGame(u8 start) {
         src++;
     }
     for (i = 0; i < 7; i++) {
-        g_SaveData.characters[i].party_flags |= D_801EBA44[start].party_flags[i];
-        if (D_801EBA44[start].exp[i] != 0) {
-            g_SaveData.characters[i].exp = D_801EBA44[start].exp[i];
+        g_SaveData.characters[i].party_flags |= g_NewGamePresets[start].party_flags[i];
+        if (g_NewGamePresets[start].exp[i] != 0) {
+            g_SaveData.characters[i].exp = g_NewGamePresets[start].exp[i];
         }
         Char_ApplyLevelUps((u8)i);
     }
     Char_RebuildPartyStats();
-    g_SaveData.zenny = D_801EBA44[start].zenny;
+    g_SaveData.zenny = g_NewGamePresets[start].zenny;
     for (i = 0; i < 8; i++) {
-        item     = D_801EBA44[start].items[i];
+        item     = g_NewGamePresets[start].items[i];
         category = item >> 8;
         id       = item & 0xFF;
         if (id != 0xFF) {
@@ -84,27 +84,27 @@ MATCH void Menu_StartSeedNewGame(u8 start) {
         }
     }
     for (i = 0; i < 16; i++) {
-        vital = D_801EBA44[start].vitals[i];
+        vital = g_NewGamePresets[start].vitals[i];
         if (vital != 0xFF) {
             Item_VitalAdd(vital);
         }
     }
     for (i = 0; i < 0x10; i++) {
-        g_SaveData.scene_event_flags[i] = D_801EC214[start][i];
+        g_SaveData.scene_event_flags[i] = g_NewGameEventFlags[start][i];
     }
     save           = &g_SaveData;
     scenario_count = SCENARIO_COUNT;
     for (i = 0; i < scenario_count; i++) {
         row = g_SaveData.scene_flag_rows[i];
         if (i < start) {
-            row[0]                           = D_801EC174[i][0];
-            g_SaveData.scene_flag_rows[i][1] = D_801EC174[i][1];
-            g_SaveData.scene_flag_rows[i][2] = D_801EC174[i][2];
-            g_SaveData.scene_flag_rows[i][3] = D_801EC174[i][3];
-            g_SaveData.scene_flag_rows[i][4] = D_801EC174[i][4];
-            g_SaveData.scene_flag_rows[i][5] = D_801EC174[i][5];
-            g_SaveData.scene_flag_rows[i][6] = D_801EC174[i][6];
-            g_SaveData.scene_flag_rows[i][7] = D_801EC174[i][7];
+            row[0]                           = g_NewGameScenarioFlagRows[i][0];
+            g_SaveData.scene_flag_rows[i][1] = g_NewGameScenarioFlagRows[i][1];
+            g_SaveData.scene_flag_rows[i][2] = g_NewGameScenarioFlagRows[i][2];
+            g_SaveData.scene_flag_rows[i][3] = g_NewGameScenarioFlagRows[i][3];
+            g_SaveData.scene_flag_rows[i][4] = g_NewGameScenarioFlagRows[i][4];
+            g_SaveData.scene_flag_rows[i][5] = g_NewGameScenarioFlagRows[i][5];
+            g_SaveData.scene_flag_rows[i][6] = g_NewGameScenarioFlagRows[i][6];
+            g_SaveData.scene_flag_rows[i][7] = g_NewGameScenarioFlagRows[i][7];
         } else {
             save->scene_flag_rows[i][7] = 0;
             save->scene_flag_rows[i][6] = 0;
@@ -128,8 +128,8 @@ MATCH void Menu_StartSeedNewGame(u8 start) {
             p[j] = 0xFF;
         }
     }
-    g_SaveData.found_genes = D_801EBA44[start].found_genes;
-    if (D_801EBA44[start].found_genes != 0) {
+    g_SaveData.found_genes = g_NewGamePresets[start].found_genes;
+    if (g_NewGamePresets[start].found_genes != 0) {
         Char_AbilityAdd(ABILITY_ACCESSION, D_80181B17, 0, 0);
     }
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
@@ -233,8 +233,8 @@ MATCH void Menu_StartInit(void) {
             row1[j] = 0;
         }
     }
-    D_801ED891 = 0;
-    D_801ED890 = 0;
+    g_StartGeneListCursor = 0;
+    g_StartGeneListFirst  = 0;
     if (g_MenuDirectFormation == 1) {
         g_MenuStep.step     = MENU_START_STEP_PARTY;
         g_MenuStep.sub_step = 5;
@@ -265,7 +265,7 @@ MATCH void Menu_StartChooseCampIcon(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     saved_work                      = SELF(void);
     g_UIPanelTasks[9].v.pick.cursor = (s8)g_MenuSelectRow;
-    type                            = D_801EC38C[(s8)g_MenuSelectRow];
+    type                            = g_CampMenuIconTypes[(s8)g_MenuSelectRow];
     SELF_SET(g_Game.members);
     g_UIPanelTasks[10].u.addr.cells[0] = (s16)type;
     if ((g_SaveData.return_point.pending == 0 &&

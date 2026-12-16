@@ -11,7 +11,7 @@ MATCH void Menu_ExitCamp(void) {
             Menu_RollPanelIcons(i);
             Char_RebuildStats(&g_SaveData.characters[i]);
         }
-        if (D_801ED7EC != 0) {
+        if (g_TitleChoiceCursor != 0) {
             count               = &g_GameMode;
             g_GameEntrySubstate = MENU_CAMP_STEP_INIT;
             (*count)++;

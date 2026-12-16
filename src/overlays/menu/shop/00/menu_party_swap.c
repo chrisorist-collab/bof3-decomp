@@ -415,7 +415,7 @@ MATCH static void Menu_PartySwapSlideRows(void) {
         id      = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][slot]];
         Menu_DrawCharacterWindow((0x11 - (*counter * 40)) & HALF_MASK, (row_y + 0x3E) & 0xFFFE, id,
                                  g_SaveData.characters[id].party_flags & 0x2, 0);
-        TEXT_Format(g_UITextFormatBuffer, D_801D0E60, slot + 1);
+        TEXT_Format(g_UITextFormatBuffer, g_PartySlotNumberFormat, slot + 1);
         row_y += 0x43;
         UI_TextDrawGlyphString(26 - (*counter * 40), row_y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     }
@@ -457,26 +457,26 @@ MATCH static void Menu_PartySwapDrawReserveList(s32 x, s32 y) {
         index = clut & BYTE_MASK;
         UI_TextDraw(base_x + 20, base_y + 1, index, CHARACTER_NAME_LENGTH, record->name);
         Menu_DrawIcon(base_x + 2, base_y + 0x15, 3, D_801D0E78[0]);
-        TEXT_Format(g_UITextFormatBuffer, D_801D0E64, record->level);
+        TEXT_Format(g_UITextFormatBuffer, g_MenuLevelFormat, record->level);
         UI_TextDrawGlyphString(x + 31, base_y + 21, index, g_UITextFormatBuffer);
         if ((LOWU(record->status) & (STATUS_CONFUSED | STATUS_POISONED)) == (STATUS_CONFUSED | STATUS_POISONED)) {
             if (g_FrameCount & 0x20) {
                 label_clut = 1;
                 UI_TextDrawString(label_x = base_x + 48, base_y + 21, label_clut = index != 0 ? index : label_clut,
-                                  MENU_LABEL_LENGTH, D_801E5C68);
+                                  MENU_LABEL_LENGTH, g_ShopStatusLabelPoison);
             } else {
                 label_clut = 1;
                 UI_TextDrawString(label_x = base_x + 48, base_y + 21, label_clut = index != 0 ? index : label_clut,
-                                  MENU_LABEL_LENGTH, D_801E5C70);
+                                  MENU_LABEL_LENGTH, g_ShopStatusLabelConfusion);
             }
         } else if (record->status & STATUS_POISONED) {
             label_clut = 1;
             UI_TextDrawString(label_x = base_x + 48, base_y + 21, label_clut = index != 0 ? index : label_clut,
-                              MENU_LABEL_LENGTH, D_801E5C68);
+                              MENU_LABEL_LENGTH, g_ShopStatusLabelPoison);
         } else if (record->status & STATUS_CONFUSED) {
             label_clut = 1;
             UI_TextDrawString(label_x = base_x + 48, base_y + 21, label_clut = index != 0 ? index : label_clut,
-                              MENU_LABEL_LENGTH, D_801E5C70);
+                              MENU_LABEL_LENGTH, g_ShopStatusLabelConfusion);
         }
         Menu_DrawIcon(base_x + 2, base_y + 0x1D, 0, 0);
         if (!shaded) {
@@ -487,7 +487,7 @@ MATCH static void Menu_PartySwapDrawReserveList(s32 x, s32 y) {
         } else {
             clut = 7;
         }
-        TEXT_Format(g_UITextFormatBuffer, D_801D0E68, record->hp);
+        TEXT_Format(g_UITextFormatBuffer, g_PartySwapCurrentValueFormat, record->hp);
         UI_TextDrawGlyphString(x + 31, base_y + 29, clut, g_UITextFormatBuffer);
         if (!shaded) {
             clut = (record->fatigue != 0) * 4;
@@ -496,7 +496,7 @@ MATCH static void Menu_PartySwapDrawReserveList(s32 x, s32 y) {
             FAKE_BARRIER();
             clut = 7;
         }
-        TEXT_Format(g_UITextFormatBuffer, D_801D0E70, record->stats.max_hp);
+        TEXT_Format(g_UITextFormatBuffer, g_PartySwapMaxValueFormat, record->stats.max_hp);
         UI_TextDrawGlyphString(x + 31, base_y + 29, clut, g_UITextFormatBuffer);
         Menu_DrawIcon(base_x + 2, base_y + 0x25, 1, 0);
         if (!shaded) {
@@ -512,9 +512,9 @@ MATCH static void Menu_PartySwapDrawReserveList(s32 x, s32 y) {
             FAKE_BARRIER();
             clut = 7;
         }
-        TEXT_Format(g_UITextFormatBuffer, D_801D0E68, record->ap);
+        TEXT_Format(g_UITextFormatBuffer, g_PartySwapCurrentValueFormat, record->ap);
         UI_TextDrawGlyphString(x + 31, base_y + 37, clut, g_UITextFormatBuffer);
-        TEXT_Format(g_UITextFormatBuffer, D_801D0E70, record->stats.max_ap);
+        TEXT_Format(g_UITextFormatBuffer, g_PartySwapMaxValueFormat, record->stats.max_ap);
         UI_TextDrawGlyphString(x + 31, base_y + 37, UI_TEXT_NORMAL, g_UITextFormatBuffer);
         base_y += 0x34;
     }
@@ -591,7 +591,7 @@ MATCH static void Menu_PartySwapDrawRows(void) {
             record = g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][slot]];
             Menu_DrawCharacterWindow(0x11, (slot * 0x36 + 0x3E) & 0xFFFE, record,
                                      (g_SaveData.characters[record].party_flags >> 1) & 1, 0);
-            TEXT_Format(g_UITextFormatBuffer, D_801D0E60, slot + 1);
+            TEXT_Format(g_UITextFormatBuffer, g_PartySlotNumberFormat, slot + 1);
             UI_TextDrawGlyphString(26, (s16)(slot * 54 + 67),
                                    -((g_SaveData.characters[record].party_flags & 2) != 0) & 7, g_UITextFormatBuffer);
             slot += 1;
@@ -599,7 +599,7 @@ MATCH static void Menu_PartySwapDrawRows(void) {
     }
     Menu_PartySwapDrawReserveList(0x96, 0x3B);
     if (g_MenuStateSlot4 != 0x7F) {
-        cell = &D_801E5BC8[(s8)g_MenuStateSlot7][g_MenuStateSlot4];
+        cell = &g_PartySwapCells[(s8)g_MenuStateSlot7][g_MenuStateSlot4];
         if (cell->compact != 0) {
             x = 0x7E;
             y = 0x30;
@@ -609,7 +609,7 @@ MATCH static void Menu_PartySwapDrawRows(void) {
         }
         Menu_DrawCursorFrame(cell->x, cell->y, x, y, 0, 6);
     }
-    cell = &D_801E5BC8[g_MenuStateSlot3][g_MenuStateSlot2];
+    cell = &g_PartySwapCells[g_MenuStateSlot3][g_MenuStateSlot2];
     if (cell->compact != 0) {
         x = 0x7E;
         y = 0x30;
@@ -626,7 +626,8 @@ MATCH static void Menu_PartySwapClearScreen(void) {
 }
 
 /* Cells of 6 bytes, two cells per 0xC row: Menu_PartySwapDrawRows reads [row][side]. */
-PartySwapCell D_801E5BC8[3][2] = {
+/* D_801E5BC8 */
+PartySwapCell g_PartySwapCells[3][2] = {
     {{0x0011, 0x003E, 0, 0}, {0x009D, 0x0041, 1, 0}},
     {{0x0011, 0x0074, 0, 0}, {0x009D, 0x0075, 1, 0}},
     {{0x0011, 0x00AA, 0, 0}, {0x009D, 0x00A9, 1, 0}},
@@ -665,9 +666,11 @@ Pos2 g_ShopFacingSteps[8] = {
     {1,  0 },
 };
 
-u8 D_801E5C68[8] = {0xFF, 0xFF, 0xA0, 0x62, 0x00, 0x00, 0x00, 0x00};
+/* D_801E5C68 */
+u8 g_ShopStatusLabelPoison[8] = {0xFF, 0xFF, 0xA0, 0x62, 0x00, 0x00, 0x00, 0x00};
 
-u8 D_801E5C70[8] = {0x64, 0x88, 0x81, 0x88, 0x00, 0x30, 0x31, 0x0B};
+/* D_801E5C70 */
+u8 g_ShopStatusLabelConfusion[8] = {0x64, 0x88, 0x81, 0x88, 0x00, 0x30, 0x31, 0x0B};
 
 /* D_801E5C78 */
 SpriteRunPart g_ShopLine1Run[4] = {
@@ -754,14 +757,17 @@ Callback g_SkillInkSub2StepHandlers[SKILL_INK_SUB2_COUNT] = {Menu_SkillInkSub2St
 Callback g_SkillInkSub3StepHandlers[SKILL_INK_SUB3_COUNT] = {Menu_SkillInkSub3Step0, Menu_SkillInkSub3Step1,
                                                              Menu_SkillInkSub3Step2};
 
-u8 D_801E5D1C[8] = "NOTE";
-u8 D_801E5D24[8] = "SKILL";
+/* D_801E5D1C */
+u8 g_SkillInkNoteTitle[8] = "NOTE";
+/* D_801E5D24 */
+u8 g_SkillInkListTitle[8] = "SKILL";
 
 /* D_801E5D2C */
 Callback g_AbilityStockCommands[3] = {Menu_PackAbilityStock, Menu_SortAbilityStockByCostDescending,
                                       Menu_SortAbilityStockByCostAscending};
 
-u8 D_801E5D38[] = "Ink";
+/* D_801E5D38 */
+u8 g_SkillInkCountLabel[] = "Ink";
 
 /* D_801E5D3C */
 Callback g_ShopStep9SubStepHandlers[SHOP_STEP9_COUNT] = {Shop_UpdateStep9Sub0, Shop_UpdateStep9Sub1,

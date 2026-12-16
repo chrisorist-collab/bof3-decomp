@@ -98,7 +98,7 @@ MATCH void Menu_CursorFramePanel(void) {
     MenuPanelTask* panel = g_UIPanelCurrent;
     u8*            bytes = (u8*)panel;
 
-    Menu_DrawCursorFrame(panel->pos.vx, panel->pos.vy, D_801E5DD8[bytes[0xA]], 52, bytes[0xB], 6);
+    Menu_DrawCursorFrame(panel->pos.vx, panel->pos.vy, g_ShopCursorFrameWidths[bytes[0xA]], 52, bytes[0xB], 6);
 }
 
 /* func_801E2C18 */
@@ -229,11 +229,11 @@ MATCH static void Shop_DrawItems(MenuListPanel* panel) {
             dim   = SHOP_ITEM_ICON_ENABLED;
         }
 
-        TEXT_Format(g_UITextFormatBuffer, D_801D0E88, price);
+        TEXT_Format(g_UITextFormatBuffer, g_ShopUnitPriceFormat, price);
         if (index == panel->cursor) {
             if (color == UI_TEXT_NORMAL) {
                 UI_IconDraw((u16)(panel->pos.x + SHOP_ITEM_LIST_ICON_X), (u16)(y + SHOP_ITEM_LIST_TEXT_DY),
-                            D_801E5E0C[(u8)icon], SHOP_ITEM_ICON_DIMMED);
+                            g_ShopBuyListItemIcons[(u8)icon], SHOP_ITEM_ICON_DIMMED);
                 UI_TextDraw(panel->pos.x + SHOP_ITEM_LIST_NAME_X, y, UI_TEXT_DIM, (u8)Game_ReadCommand(resource),
                             resource);
                 UI_TextDrawGlyphString(panel->pos.x + SHOP_ITEM_LIST_PRICE_X, y + SHOP_ITEM_LIST_TEXT_DY, UI_TEXT_DIM,
@@ -243,7 +243,7 @@ MATCH static void Shop_DrawItems(MenuListPanel* panel) {
         }
 
         UI_IconDraw((u16)(panel->pos.x + SHOP_ITEM_LIST_ICON_X), (u16)(y + SHOP_ITEM_LIST_TEXT_DY),
-                    D_801E5E0C[(u8)icon], dim);
+                    g_ShopBuyListItemIcons[(u8)icon], dim);
         UI_TextDraw(panel->pos.x + SHOP_ITEM_LIST_NAME_X, y, color, (u8)Game_ReadCommand(resource), resource);
         UI_TextDrawGlyphString(panel->pos.x + SHOP_ITEM_LIST_PRICE_X, y + SHOP_ITEM_LIST_TEXT_DY, color,
                                g_UITextFormatBuffer);
@@ -321,29 +321,29 @@ MATCH static void Shop_DrawBuyCountWindow(MenuPanelTask* task) {
                   (task->pos.vy + SHOP_COUNTS_SHADOW_OFFSET) & HALF_MASK, SHOP_COUNTS_WINDOW_WIDTH,
                   SHOP_COUNTS_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     UI_IconDraw(((u16)task->pos.vx + SHOP_COUNTS_ICON_X) & HALF_MASK,
-                ((u16)task->pos.vy + SHOP_COUNTS_ICON_Y) & HALF_MASK, D_801E5E1C[Item_GetIcon(group, key) & BYTE_MASK],
-                0);
+                ((u16)task->pos.vy + SHOP_COUNTS_ICON_Y) & HALF_MASK,
+                g_ShopBuyCountItemIcons[Item_GetIcon(group, key) & BYTE_MASK], 0);
     UI_TextDraw((task->pos.vx + SHOP_COUNTS_NAME_X), (task->pos.vy + SHOP_COUNTS_NAME_Y), UI_TEXT_NORMAL,
                 Game_ReadCommand(icon) & BYTE_MASK, icon);
 
     text = g_UITextFormatBuffer;
-    TEXT_Format(text, D_801D0E90, price * task->v.buy.count);
+    TEXT_Format(text, g_ShopTotalPriceFormat, price * task->v.buy.count);
     UI_TextDrawGlyphString((task->pos.vx + SHOP_COUNTS_TOTAL_X), (task->pos.vy + SHOP_COUNTS_TOTAL_Y), UI_TEXT_NORMAL,
                            text);
 
-    TEXT_Format(text, D_801D0E98, task->v.buy.count);
+    TEXT_Format(text, g_ShopCountFormat, task->v.buy.count);
     UI_TextDrawGlyphString((task->pos.vx + SHOP_COUNTS_NUMBER_X), (task->pos.vy + SHOP_COUNTS_QUANTITY_Y),
                            UI_TEXT_NORMAL, text);
     UI_TextDraw((task->pos.vx + SHOP_COUNTS_NAME_X), (task->pos.vy + SHOP_COUNTS_HELD_LABEL_Y), UI_TEXT_NORMAL,
                 TEXT_LENGTH_MAX, UI_MessageGetText(SHOP_TEXT_HELD_LABEL));
 
-    TEXT_Format(text, D_801D0E98, Item_Count(group, key, ITEM_COUNT_MODE_HELD) & HALF_MASK);
+    TEXT_Format(text, g_ShopCountFormat, Item_Count(group, key, ITEM_COUNT_MODE_HELD) & HALF_MASK);
     UI_TextDrawGlyphString((task->pos.vx + SHOP_COUNTS_NUMBER_X), (task->pos.vy + SHOP_COUNTS_HELD_Y), UI_TEXT_NORMAL,
                            text);
     UI_TextDraw((task->pos.vx + SHOP_COUNTS_NAME_X), (task->pos.vy + SHOP_COUNTS_EQUIPPED_LABEL_Y), UI_TEXT_NORMAL,
                 TEXT_LENGTH_MAX, UI_MessageGetText(SHOP_TEXT_EQUIPPED_LABEL));
 
-    TEXT_Format(text, D_801D0E98, Item_Count(group, key, ITEM_COUNT_MODE_EQUIPPED) & HALF_MASK);
+    TEXT_Format(text, g_ShopCountFormat, Item_Count(group, key, ITEM_COUNT_MODE_EQUIPPED) & HALF_MASK);
     UI_TextDrawGlyphString((task->pos.vx + SHOP_COUNTS_NUMBER_X), (task->pos.vy + SHOP_COUNTS_EQUIPPED_Y),
                            UI_TEXT_NORMAL, text);
 
@@ -430,15 +430,15 @@ MATCH static void Shop_DrawSaleWindow(MenuPanelTask* task) {
                   (task->pos.vy + SHOP_DESC_SHADOW_OFFSET) & HALF_MASK, SHOP_DESC_PANEL_WIDTH, SHOP_DESC_PANEL_HEIGHT,
                   UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
     UI_IconDraw(((u16)task->pos.vx + SHOP_DESC_ICON_X) & HALF_MASK, ((u16)task->pos.vy + SHOP_DESC_ICON_Y) & HALF_MASK,
-                D_801E5E38[Item_GetIcon(category, item_id) & BYTE_MASK], 0);
+                g_ShopSellCountItemIcons[Item_GetIcon(category, item_id) & BYTE_MASK], 0);
     UI_TextDraw(task->pos.vx + SHOP_DESC_NAME_X, task->pos.vy + SHOP_DESC_NAME_Y, UI_TEXT_NORMAL,
                 Game_ReadCommand(record) & BYTE_MASK, record);
     buffer = (char*)g_UITextFormatBuffer;
-    TEXT_Format(buffer, D_801D0E88, price);
+    TEXT_Format(buffer, g_ShopUnitPriceFormat, price);
     UI_TextDrawGlyphString(task->pos.vx + SHOP_DESC_PRICE_X, task->pos.vy + SHOP_DESC_PRICE_Y, UI_TEXT_NORMAL, buffer);
-    TEXT_Format(buffer, D_801D0E90, price * task->v.sale.count);
+    TEXT_Format(buffer, g_ShopTotalPriceFormat, price * task->v.sale.count);
     UI_TextDrawGlyphString(task->pos.vx + SHOP_DESC_TOTAL_X, task->pos.vy + SHOP_DESC_LINE2_Y, UI_TEXT_NORMAL, buffer);
-    TEXT_Format(buffer, D_801D0E98, task->v.sale.count);
+    TEXT_Format(buffer, g_ShopCountFormat, task->v.sale.count);
     UI_TextDrawGlyphString(task->pos.vx + SHOP_DESC_QUANTITY_X, task->pos.vy + SHOP_DESC_LINE2_Y, UI_TEXT_NORMAL,
                            buffer);
     GFX_AddDrawMode(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 896, 256) & HALF_MASK);
@@ -554,12 +554,12 @@ MATCH static void Shop_DrawSortWindow(MenuPanelTask* panel) {
     UI_WindowDraw(((u16)panel->pos.vx + 3), ((u16)panel->pos.vy + 3), 101, *count * 16 + 25, UI_WINDOW_STYLE_PLAIN,
                   g_SaveData.window_style);
     UI_TextDraw(((u16)panel->pos.vx + 39), ((u16)panel->pos.vy + 7), UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                (u8*)D_801E5EFC[0]);
+                (u8*)g_ShopSortOptionLabels[0]);
     UI_SpriteDrawRun((u16)panel->pos.vx, (u16)panel->pos.vy, g_MenuSortWindowHeader, UI_SPRITE_ALT_PAGE);
     i = 0;
     if (*count != 0) {
         do {
-            color = D_801E5EFC[D_801E5F0D[i]];
+            color = g_ShopSortOptionLabels[D_801E5F0D[i]];
             if (i == panel->v.pick.prev) {
                 row = i * 0x10 + 0x1A;
                 UI_TextDraw(((u16)panel->pos.vx + 7), ((u16)panel->pos.vy + row), UI_TEXT_DIM, TEXT_LENGTH_MAX,
@@ -731,7 +731,8 @@ MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
                 if ((enabled & BYTE_MASK) == 0) {
                     UI_IconDraw(((u16)task->pos.vx + 8) & HALF_MASK, ((u16)row_y + 2) & HALF_MASK, 6, 1);
                 } else {
-                    UI_TextDraw(((u16)task->pos.vx + 8), (s16)row_y, UI_TEXT_DIM, TEXT_LENGTH_MAX, (u8*)&D_801E5F68);
+                    UI_TextDraw(((u16)task->pos.vx + 8), (s16)row_y, UI_TEXT_DIM, TEXT_LENGTH_MAX,
+                                (u8*)&g_ShopMasterClearedGlyph);
                 }
                 row_y -= 2;
             }
@@ -740,7 +741,8 @@ MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
             if ((enabled & BYTE_MASK) == 0) {
                 UI_IconDraw(((u16)task->pos.vx + 8) & HALF_MASK, ((u16)row_y + 2) & HALF_MASK, 6, 0);
             } else {
-                UI_TextDraw(((u16)task->pos.vx + 8), (s16)row_y, shade, TEXT_LENGTH_MAX, (u8*)&D_801E5F68);
+                UI_TextDraw(((u16)task->pos.vx + 8), (s16)row_y, shade, TEXT_LENGTH_MAX,
+                            (u8*)&g_ShopMasterClearedGlyph);
             }
             if (first == i) {
                 row_y += 2;
@@ -754,9 +756,9 @@ MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
     UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 0x92) & HALF_MASK, 113, 8,
                   UI_WINDOW_STYLE_PLAIN, g_SaveData.window_style);
 
-    title_x = (Game_ReadCommand((u8*)D_801E5F60) & BYTE_MASK) * 4 - 0x3A;
+    title_x = (Game_ReadCommand((u8*)g_ShopMasterListTitle) & BYTE_MASK) * 4 - 0x3A;
     UI_TextDraw(((u16)task->pos.vx - title_x), ((u16)task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH,
-                (u8*)D_801E5F60);
+                (u8*)g_ShopMasterListTitle);
 
     UI_SpriteDrawRun((u16)task->pos.vx, (u16)task->pos.vy, g_ShopMasterLine1Run, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun((u16)task->pos.vx, (u16)task->pos.vy, g_ShopMasterLine2Run, UI_SPRITE_ALT_PAGE);
@@ -815,7 +817,7 @@ MATCH static s32 Shop_IsTypeEnabled(s32 item_class) {
     return 1;
 
 scan:
-    entry = D_801E5FC0[item_class & BYTE_MASK];
+    entry = g_ShopMasterSkillLists[item_class & BYTE_MASK];
     value = *entry;
     if (value == GAME_NONE) {
         return 1;

@@ -809,11 +809,11 @@ MATCH static void Menu_DrawGenePanel(MenuPanelTask* task) {
     count = 0;
     for (i = 0, flags = &g_SaveData.found_genes; i < 0x12; i++) {
         if (*flags & (1 << i)) {
-            D_801ED878[count++] = i + 1;
+            g_StartFoundGenes[count++] = i + 1;
         }
     }
     while (count < 0x12) {
-        D_801ED878[count] = 0;
+        g_StartFoundGenes[count] = 0;
         count++;
     }
     UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH,
@@ -824,24 +824,24 @@ MATCH static void Menu_DrawGenePanel(MenuPanelTask* task) {
     base_y = (u16)task->pos.vy + 0x1A;
     y      = dy + base_y;
     for (i = first; i < first + (s16)(scroll_rows + 9); i++) {
-        if (D_801ED878[i] == 0) {
+        if (g_StartFoundGenes[i] == 0) {
             break;
         }
         if (task->v.rows.cursor == i) {
             UI_IconDraw(((u16)task->pos.vx + 7) & HALF_MASK, (y + 2) & HALF_MASK, 6, 1);
             UI_TextDraw(((u16)task->pos.vx + 17), (s16)y, UI_TEXT_DIM, TEXT_LENGTH_MAX,
-                        UI_MessageGetText(D_801ED878[i] + 0x4171));
+                        UI_MessageGetText(g_StartFoundGenes[i] + 0x4171));
             y -= 2;
         }
         UI_IconDraw(((u16)task->pos.vx + 7) & HALF_MASK, (y + 2) & HALF_MASK, 6, 0);
         UI_TextDraw(((u16)task->pos.vx + 17), (s16)y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                    UI_MessageGetText(D_801ED878[i] + 0x4171));
+                    UI_MessageGetText(g_StartFoundGenes[i] + 0x4171));
         if (task->v.rows.cursor == i) {
             y += 2;
         }
         y += 0xD;
     }
-    task->v.rows.mark = D_801ED878[task->v.rows.cursor];
+    task->v.rows.mark = g_StartFoundGenes[task->v.rows.cursor];
     /* FAKE: keeps the window-style address in a saved register for both draws, as retail; pure C best 6 hunks. */
     style             = &g_SaveData.window_style;
     UI_WindowDraw(((u16)task->pos.vx + 3) & HALF_MASK, ((u16)task->pos.vy + 3) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH,
@@ -875,6 +875,6 @@ MATCH static void Menu_DrawGenePanel(MenuPanelTask* task) {
     }
     UI_SpriteDraw(((u16)task->pos.vx + 8), (u16)task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
     UI_SpriteDraw(((u16)task->pos.vx + 144), (u16)task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
-    UI_ListDrawScrollbar(D_801ED878, task->v.rows.first, ((u16)task->pos.vx + 144), ((u16)task->pos.vy + 24), 9, 0x12,
-                         0x74);
+    UI_ListDrawScrollbar(g_StartFoundGenes, task->v.rows.first, ((u16)task->pos.vx + 144), ((u16)task->pos.vy + 24), 9,
+                         0x12, 0x74);
 }

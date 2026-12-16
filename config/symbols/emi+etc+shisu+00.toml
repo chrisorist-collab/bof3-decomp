@@ -117,6 +117,8 @@ g_ShisuTask2StepHandlers = { addr = 0x801D9768, type = "Callback", size = 0xC, s
 g_ShisuTask3StepHandlers = { addr = 0x801D9774, type = "Callback", size = 0xC, source = "the state handlers of panel task mode 3, indexed by the panel task state" }
 g_ShisuLine1Run = { addr = 0x801D9780, type = "SpriteRunPart", size = 0xC, source = "Sprite run of the first line of the topping list panel, drawn by the topping panel." }
 g_ShisuLine2Run = { addr = 0x801D978C, type = "SpriteRunPart", size = 0xC, source = "Sprite run of the second line of the topping list panel." }
+g_ShisuIngredientItemIds = { addr = 0x801D9798, size = 0x4, source = "Four item IDs (Mackerel, Shaly Seed, Vinegar, Horseradish) used in Shisu mixing." }
+g_ShisuMenuTitle = { addr = 0x801D979C, size = 0x8, source = "SHISU panel header title string." }
 g_MenuCharacterFrameSprites = { addr = 0x801D97A4, type = "SpriteRunPart", size = 0x8D, source = "Sprite run drawn over the character window by Menu_DrawCharacterWindow." }
 g_MenuStatFrameLeft = { addr = 0x801D9834, type = "SpriteRunPart", size = 0x2A, source = "Sprite run of the left end of the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuStatFrameMiddle = { addr = 0x801D9860, type = "SpriteRunPart", size = 0x9, source = "Sprite run repeated 16 times along the stat panel border, drawn by Menu_DrawStatPanel." }
@@ -166,12 +168,19 @@ g_MenuClutStripPalettes = { addr = 0x801D9E44, type = "u8", size = 0x4, source =
 g_MenuInventoryTitles = { addr = 0x801D9E70, size = 0x14, source = "the inventory panel's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
 g_MenuAbilityListNames = { addr = 0x801D9EA4, size = 0x10, source = "the list names indexed by the ability type, drawn above the ability list" }
 g_MenuEquipTitles = { addr = 0x801D9EDC, size = 0x14, source = "the equip list's category titles, ITEM, WEAPON, ARMOR, OPTION and VITAL, by ItemCategory" }
+g_ShisuSavedToppingRGB = { addr = 0x801D9EF0, size = 0x4, source = "Saved RGB tint bytes for the Shisu topping model across mixing rounds." }
+g_ShisuSavedBaseRGB = { addr = 0x801D9EF4, size = 0x4, source = "Saved RGB tint bytes for the Shisu base model across mixing rounds." }
 g_MenuFormationArrowTurned = { addr = 0x801D9EF8, type = "Offset2", size = 0x18, source = "The ground arrow corners turned by the preview angle, x at twice the scale of y." }
 g_MenuFormationSpots = { addr = 0x801D9F10, type = "Offset2", size = 0x18, source = "Each party member's formation offset turned by the preview angle; Menu_DrawFormationPreview sorts them back to front with the member order." }
 g_MenuEquipChoiceIds = { addr = 0x801D9F28, type = "u8", size = 0x80, source = "the item ids of the equip list: the inventory rows the party member can equip in the chosen slot, then zeros" }
 g_MenuEquipChoiceCounts = { addr = 0x801D9FA8, type = "u8", size = 0x80, source = "the held counts of the g_MenuEquipChoiceIds rows" }
 g_ShisuIngredients = { addr = 0x801DA028, type = "ShisuIngredients", size = 0xC, source = "Item ids the shisu screen counts into held[] (four items) and passes to Item_Remove when one is used." }
+g_ShisuToppingRatioScore = { addr = 0x801DA034, size = 0x4, source = "Topping ratio component score in Shisu_ScoreDish." }
+g_ShisuSeasoningRatioScore = { addr = 0x801DA038, size = 0x4, source = "Seasoning ratio component score in Shisu_ScoreDish." }
+g_ShisuRoundScore = { addr = 0x801DA03C, size = 0x4, source = "Round count component score in Shisu_ScoreDish." }
+g_ShisuBalanceScore = { addr = 0x801DA040, size = 0x4, source = "Ingredient balance component score in Shisu_ScoreDish." }
 g_ShisuDishScore = { addr = 0x801DA044, type = "s32", size = 0x4, source = "Score percent of the finished dish: Shisu_ScoreDish computes it and Shisu_End grades it." }
+g_ShisuBaseActor = { addr = 0x801DA048, size = 0x34, source = "Actor instance for the Shisu base dish model." }
 g_ShisuBaseX = { addr = 0x801DA07C, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.pos.x.fixed of the base model." }
 g_ShisuBaseY = { addr = 0x801DA080, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.pos.y.fixed of the base model." }
 g_ShisuBaseScale = { addr = 0x801DA088, type = "s32", size = 0x4, source = "Scale of the shisu base model, from g_ShisuScales; the topping settles at its height plus scale * 0xA00." }
@@ -185,6 +194,7 @@ g_ShisuBaseB = { addr = 0x801DA0A7, type = "u8", size = 0x1, alias = true, sourc
 g_ShisuBaseAngleX = { addr = 0x801DA0AC, type = "s32", size = 0x4, alias = true, source = "Shisu_InitModels sets Actor.angle.x of the base model." }
 g_ShisuBaseAngleY = { addr = 0x801DA0B0, type = "s32", size = 0x4, alias = true, source = "Shisu_InitModels sets Actor.angle.y of the base model." }
 g_ShisuBaseAngle = { addr = 0x801DA0B4, type = "s32", size = 0x4, source = "12-bit turn angle of the shisu base model: each frame adds 0x20, and a stop snaps it to a multiple of 0x40." }
+g_ShisuToppingActor = { addr = 0x801DA0C0, size = 0x34, source = "Actor instance for the Shisu topping model." }
 g_ShisuToppingX = { addr = 0x801DA0F4, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.pos.x.fixed of the topping model." }
 g_ShisuToppingY = { addr = 0x801DA0F8, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.pos.y.fixed of the topping model." }
 g_ShisuToppingScale = { addr = 0x801DA100, type = "u32", size = 0x4, source = "Scale of the shisu topping model, g_ShisuScales[topping_size]." }

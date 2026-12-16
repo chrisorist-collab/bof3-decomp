@@ -39,48 +39,49 @@ MATCH void Menu_SkillsChooseCommand(void) {
     u8  old;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    g_UIPanelTasks[16].v.abilities.type                       = 0;
-    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = D_801EC488[(s8)D_801ED648];
-    g_UIPanelTasks[MENU_START_PANEL_CURSOR].active            = 1;
+    g_UIPanelTasks[16].v.abilities.type = 0;
+    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id =
+        g_StartSkillCommandMessages[(s8)g_StartSkillsCommandCursor];
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 1;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx =
-        g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vx + (s8)D_801ED648 * 0x30;
+        g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vx + (s8)g_StartSkillsCommandCursor * 0x30;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy = g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vy + 4;
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.selected = GAME_NONE;
     buttons = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (PADLright | PADLleft));
-    old     = D_801ED648;
+    old     = g_StartSkillsCommandCursor;
     if (buttons & PADLleft) {
-        D_801ED648 = old - 1;
+        g_StartSkillsCommandCursor = old - 1;
         if ((s8)(old - 1) < 0) {
-            D_801ED648 = 3;
+            g_StartSkillsCommandCursor = 3;
         }
     }
     if (buttons & PADLright) {
-        D_801ED648 += 1;
-        if ((s8)D_801ED648 >= 4) {
-            D_801ED648 = 0;
+        g_StartSkillsCommandCursor += 1;
+        if ((s8)g_StartSkillsCommandCursor >= 4) {
+            g_StartSkillsCommandCursor = 0;
         }
     }
-    if ((s8)old != (s8)D_801ED648) {
+    if ((s8)old != (s8)g_StartSkillsCommandCursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.selected = D_801ED648;
+        g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.selected = g_StartSkillsCommandCursor;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-        if (D_801ED648 == 1) {
+        if (g_StartSkillsCommandCursor == 1) {
             u8* step = &g_MenuPhaseSubStep;
 
             g_MenuPhaseState = 0;
             *step            = *step + 5;
             return;
         }
-        if (D_801ED648 == 3) {
+        if (g_StartSkillsCommandCursor == 3) {
             g_BattleChoicePhase = 1;
             g_MenuSelectValue   = 7;
             g_MenuPhaseState    = 0;
             g_MenuPhaseSubStep += 7;
             return;
         }
-        if (D_801ED648 == 2) {
+        if (g_StartSkillsCommandCursor == 2) {
             g_UIPanelTasks[16].v.abilities.ability_type = 3;
         }
         {
@@ -119,7 +120,7 @@ MATCH void Menu_SkillOrderPickMember(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     window = g_StartSkillWindow;
     style  = 3;
-    if (D_801ED648 == 0) {
+    if (g_StartSkillsCommandCursor == 0) {
         style         = 1;
         message_state = g_BattleMessageState;
     } else {
@@ -161,7 +162,7 @@ MATCH void Menu_SkillOrderPickMember(void) {
             D_8014857A = 0;
         }
     }
-    if (D_801ED648 != 2) {
+    if (g_StartSkillsCommandCursor != 2) {
         task->u.addr.cells[0] = 0;
         if ((input & PADLleft) != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
@@ -228,7 +229,7 @@ MATCH void Menu_SkillsChooseAbility(void) {
         D_80148624 = 0;
     }
     buttons = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
-    if (D_801ED648 != 2) {
+    if (g_StartSkillsCommandCursor != 2) {
         if (buttons & PADLleft) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
             panel->v.abilities.tabs = 0x32;
@@ -264,7 +265,7 @@ MATCH void Menu_SkillsChooseAbility(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
             return;
         }
-        if (D_801ED648 == 0) {
+        if (g_StartSkillsCommandCursor == 0) {
             if (Char_CanUseAbility(panel->v.abilities.type, panel->v.abilities.member, ability_id) == 0) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                 return;
@@ -275,7 +276,7 @@ MATCH void Menu_SkillsChooseAbility(void) {
                     Party_GetAbilities(panel->v.abilities.member, panel->v.abilities.ability_type,
                                        0)[panel->v.abilities.cursor],
                     0);
-                D_801ED654 = result;
+                g_StartSkillsMember = result;
                 if (result == 1 || result == 5) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 9));
                     return;
@@ -377,12 +378,12 @@ MATCH void Menu_SkillsChooseTarget(void) {
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x30;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         /* D_8014857A stays its own symbol: a g_UIPanelTasks[16] view shifts the base registers */
-        result     = Menu_Ability_Use(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_8014857A]],
-                                      g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][*sel]],
-                                      Party_GetAbilities(D_8014857A, g_UIPanelTasks[16].v.abilities.ability_type,
-                                                         0)[g_UIPanelTasks[16].v.abilities.cursor],
-                                      0);
-        D_801ED654 = result;
+        result = Menu_Ability_Use(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_8014857A]],
+                                  g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][*sel]],
+                                  Party_GetAbilities(D_8014857A, g_UIPanelTasks[16].v.abilities.ability_type,
+                                                     0)[g_UIPanelTasks[16].v.abilities.cursor],
+                                  0);
+        g_StartSkillsMember = result;
         if (result == 1 || result == 5) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 9));
             return;
@@ -566,19 +567,19 @@ MATCH void Menu_SkillsSortChooseMethod(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         g_UIPanelTasks[18].v.commands.selected -= 1;
         if ((s8)g_UIPanelTasks[18].v.commands.selected < 0) {
-            g_UIPanelTasks[18].v.commands.selected = D_801EC4A4[at_end * 6] - 1;
+            g_UIPanelTasks[18].v.commands.selected = g_StartSkillSortRows[at_end * 6] - 1;
         }
     } else if (buttons & PADLdown) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         g_UIPanelTasks[18].v.commands.selected += 1;
-        if ((D_801EC4A4[at_end * 6] - 1) < g_UIPanelTasks[18].v.commands.selected) {
+        if ((g_StartSkillSortRows[at_end * 6] - 1) < g_UIPanelTasks[18].v.commands.selected) {
             g_UIPanelTasks[18].v.commands.selected = 0;
         }
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         row_index = (u8)at_end;
-        rows      = D_801EC4A4;
+        rows      = g_StartSkillSortRows;
         entry     = (rows + row_index * 6 + task->v.vars[3])[1];
         if (entry != 0) {
             Menu_SkillsRunSort(entry);
@@ -711,8 +712,8 @@ MATCH void Menu_SkillsListOpen(void) {
     *counter -= 1;
     if (*counter == 0) {
         Menu_SkillsListOpenPanel();
-        g_BattleListCursor              = D_801ED891;
-        g_UIPanelTasks[17].v.rows.first = D_801ED890;
+        g_BattleListCursor              = g_StartGeneListCursor;
+        g_UIPanelTasks[17].v.rows.first = g_StartGeneListFirst;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
         *counter = 7;
         g_MenuPhaseState += 1;
@@ -805,8 +806,8 @@ MATCH void Menu_SkillsListChoose(void) {
             panel->v.rows.first  = panel->v.rows.first + START_LIST_VISIBLE_ROWS;
         }
     }
-    D_801ED891 = g_BattleListCursor;
-    D_801ED890 = g_UIPanelTasks[17].v.rows.first;
+    g_StartGeneListCursor = g_BattleListCursor;
+    g_StartGeneListFirst  = g_UIPanelTasks[17].v.rows.first;
     if (old != panel->v.rows.cursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }

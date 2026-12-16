@@ -67,7 +67,8 @@ enum MasterMessage {
 /* Retail addresses. */
 
 /* Data, in address order. */
-extern const u8           D_801D0C04[];
+/* D_801D0C04 */
+extern const u8           g_MenuStatFormat[];
 /* D_801D0C08 */
 extern const u8           g_MenuCurrentValueFormat[8];
 /* D_801D0C10 */

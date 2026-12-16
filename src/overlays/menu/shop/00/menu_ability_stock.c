@@ -47,9 +47,10 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
                   MENU_INVENTORY_TOP_HEIGHT, task->v.rows.shaded, g_SaveData.window_style);
     UI_WindowDraw((task->pos.vx + 3) & HALF_MASK, (task->pos.vy + 146) & HALF_MASK, MENU_INVENTORY_WINDOW_WIDTH,
                   MENU_INVENTORY_BOTTOM_HEIGHT, task->v.rows.shaded, g_SaveData.window_style);
-    title_x = (Game_ReadCommand(D_801E5D1C) & BYTE_MASK) * 4 - 0x4E;
-    UI_TextDraw((task->pos.vx - title_x), (task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, D_801E5D1C);
-    TEXT_Format(g_UITextFormatBuffer, D_801D0E7C, Party_CountAbilities(CHAR_INDEX_RYU, 0xFF, 0) & BYTE_MASK, 0x80);
+    title_x = (Game_ReadCommand(g_SkillInkNoteTitle) & BYTE_MASK) * 4 - 0x4E;
+    UI_TextDraw((task->pos.vx - title_x), (task->pos.vy + 7), UI_TEXT_NORMAL, MENU_LABEL_LENGTH, g_SkillInkNoteTitle);
+    TEXT_Format(g_UITextFormatBuffer, g_MenuAbilityStockCountFormat,
+                Party_CountAbilities(CHAR_INDEX_RYU, 0xFF, 0) & BYTE_MASK, 0x80);
     UI_TextDrawGlyphString((task->pos.vx + 85), (task->pos.vy + 146), UI_TEXT_NORMAL, g_UITextFormatBuffer);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_ShopLine1Run, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, g_ShopLine2Run, UI_SPRITE_ALT_PAGE);
@@ -243,9 +244,9 @@ MATCH void Shop_DrawSkillInkCount(s16 panel_x, s16 panel_y) {
     UI_WindowDraw(x + 3, y + 3, MENU_PLAY_TIME_WINDOW_WIDTH, MENU_PLAY_TIME_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN,
                   g_SaveData.window_style);
     y += 4;
-    UI_TextDraw(x + 4, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, D_801E5D38);
+    UI_TextDraw(x + 4, y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, g_SkillInkCountLabel);
     value = Item_Count(ITEM_CATEGORY_ITEM, ITEM_SKILL_INK, 0);
-    TEXT_Format(g_UITextFormatBuffer, D_801D0E84, value & HALF_MASK);
+    TEXT_Format(g_UITextFormatBuffer, g_ShopSkillInkCountFormat, value & HALF_MASK);
     UI_TextDrawASCII(x + 52, y, UI_TEXT_NORMAL, g_UITextFormatBuffer);
     UI_SpriteDrawRun(x, FIX_INT(scaled_y), g_ShopSkillInkCaptionLeft, 0);
     for (i = 0; i < 9; i++) {

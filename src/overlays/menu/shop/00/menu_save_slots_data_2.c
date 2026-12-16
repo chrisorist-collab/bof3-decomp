@@ -20,7 +20,8 @@ static char D_801E542C[4] = "\x82\x57";
 
 static char D_801E5430[4] = "\x82\x58";
 
-const char* D_801E5434[10] = {
+/* D_801E5434 */
+const char* g_SaveCardFullWidthDigits[10] = {
     D_801E540C, D_801E5410, D_801E5414, D_801E5418, D_801E541C,
     D_801E5420, D_801E5424, D_801E5428, D_801E542C, D_801E5430,
 };

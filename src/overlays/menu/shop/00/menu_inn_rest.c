@@ -6,7 +6,7 @@ MATCH void Menu_SaveWaitMessage(void) {
     volatile u8* p;
     u8           val;
 
-    switch (D_801E60EC) {
+    switch (g_SavePromptMessage) {
         case SAVE_WAIT_CARD_CHECK:
             MENU_DRAW_HEADER();
             WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, 0x9C);
@@ -16,14 +16,14 @@ MATCH void Menu_SaveWaitMessage(void) {
         case SAVE_WAIT_CREATE:
         case 24:
             MENU_DRAW_HEADER();
-            WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, D_801E60EC + 0x85);
+            WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, g_SavePromptMessage + 0x85);
             SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
             break;
         case SAVE_WAIT_FORMAT:
         case SAVE_WAIT_SCAN:
             MENU_DRAW_HEADER();
-            WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, D_801E60EC + 0x85);
-            SAVE_DrawPortTabs(98, 76, D_801E60F8, g_SaveCardPort, 1);
+            WinDrawCueText(MENU_PROMPT_X, MENU_PROMPT_Y, g_SavePromptMessage + 0x85);
+            SAVE_DrawPortTabs(98, 76, g_SaveCardPortMask, g_SaveCardPort, 1);
             break;
     }
     /* Pointer form: retail keeps one base register across the count load and the store, which a symbol access would re-materialize. */
@@ -31,7 +31,7 @@ MATCH void Menu_SaveWaitMessage(void) {
     val = *p - 1;
     *p  = val;
     if (val == 0) {
-        g_MenuStep.state = D_801E6094;
+        g_MenuStep.state = g_SaveNextState;
     }
 }
 
@@ -98,8 +98,8 @@ MATCH void Shop_CampRestPauseMusic(void) {
     }
     i = 0;
     do {
-        value         = SsIsEos(0, i);
-        D_801E6100[i] = value;
+        value                    = SsIsEos(0, i);
+        g_CampPausedSeqTracks[i] = value;
         if (value != 0) {
             SsSepPause(0, i);
             /* FAKE: the new block keeps the next-value increment in the cue call's delay slot. */
@@ -132,7 +132,7 @@ MATCH void Shop_CampRestRestoreArea(void) {
         (g_GameAreaId == AREA_ID_DESERT_CAMP_FIRST && g_ScenarioState.scenario_id == SCENARIO_DESERT_OF_DEATH &&
          SYS_TestFlag((u8*)g_SceneFlags, 5) != 0)) {
         for (track = 0; track < 4; track++) {
-            if (D_801E6100[track] != 0) {
+            if (g_CampPausedSeqTracks[track] != 0) {
                 SsSepReplay(0, track);
             }
         }
@@ -156,9 +156,9 @@ MATCH void Shop_CampRestRestoreArea(void) {
                 SELF_SET(&g_Game.members[i]);
                 Party_MemberLoadSprite(g_Game.members[i].chr.character_id, i);
                 Script_Select(SELF(Actor)->direction);
-                SELF(ShopSelection)->x   = D_801E537C[selection][i].x;
-                SELF(ShopSelection)->y   = D_801E537C[selection][i].y;
-                SELF(ShopSelection)->z   = D_801E537C[selection][i].z;
+                SELF(ShopSelection)->x   = g_CampPartySpawnPositions[selection][i].x;
+                SELF(ShopSelection)->y   = g_CampPartySpawnPositions[selection][i].y;
+                SELF(ShopSelection)->z   = g_CampPartySpawnPositions[selection][i].z;
                 SELF(Actor)->header.mode = 0;
                 SELF(Actor)->header.step = 0;
                 SELF(Actor)->vars[0]     = 0;

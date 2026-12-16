@@ -30,10 +30,10 @@ MATCH void Menu_LoadGameHeaderIn(void) {
 MATCH void Menu_LoadGameShowChecking(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
-    g_MenuStartTimer      = 2;
-    D_801ED7FC            = 2;
-    g_MenuStartReturnStep = g_MenuCampStep + 1;
-    g_MenuCampStep        = 0xE;
+    g_MenuStartTimer        = 2;
+    g_LoadGamePromptMessage = 2;
+    g_MenuStartReturnStep   = g_MenuCampStep + 1;
+    g_MenuCampStep          = 0xE;
 }
 
 /* start_08.h declares the card-port cell u8; retail stores it with `sw`, and the etc/start/09 view owns the same cell as an s32. */
@@ -56,26 +56,26 @@ MATCH void Menu_LoadGameScanCards(void) {
     second_status = g_SaveCardStatus;
     if ((first_status == CARD_EVENT_OK) || (first_status == CARD_EVENT_NEW)) {
         if ((second_status == CARD_EVENT_OK) || (second_status == CARD_EVENT_NEW)) {
-            D_801ED7F8     = 1;
-            g_SaveCardPort = 0;
-            D_801ED7F4     = 0;
-            D_801ED870     = 3;
+            g_LoadGameSecondPort = 1;
+            g_SaveCardPort       = 0;
+            g_LoadGameFirstPort  = 0;
+            g_LoadGamePortMask   = 3;
         } else {
-            g_SaveCardPort = 0;
-            D_801ED7F4     = 0;
-            D_801ED7F8     = 0;
-            D_801ED870     = 1;
+            g_SaveCardPort       = 0;
+            g_LoadGameFirstPort  = 0;
+            g_LoadGameSecondPort = 0;
+            g_LoadGamePortMask   = 1;
         }
     } else if ((second_status == CARD_EVENT_OK) || (second_status == CARD_EVENT_NEW)) {
-        D_801ED7F4     = 1;
-        D_801ED7F8     = 1;
-        g_SaveCardPort = port;
-        D_801ED870     = 2;
+        g_LoadGameFirstPort  = 1;
+        g_LoadGameSecondPort = 1;
+        g_SaveCardPort       = port;
+        g_LoadGamePortMask   = 2;
     } else {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
-        g_SaveCardStatus = SAVE_LOAD_STATUS_NO_CARD;
-        g_MenuCampStep   = 0xD;
-        D_801ED870       = 0;
+        g_SaveCardStatus   = SAVE_LOAD_STATUS_NO_CARD;
+        g_MenuCampStep     = 0xD;
+        g_LoadGamePortMask = 0;
         return;
     }
     g_MenuStartTimer = 4;
@@ -91,7 +91,7 @@ MATCH void Menu_LoadGameCardPanelIn(void) {
     }
     Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
-    Menu_DrawCardPanel(0x62 - g_MenuStartTimer * 0x30, 0x4C, D_801ED870, g_SaveCardPort, 0);
+    Menu_DrawCardPanel(0x62 - g_MenuStartTimer * 0x30, 0x4C, g_LoadGamePortMask, g_SaveCardPort, 0);
     count            = g_MenuStartTimer - 1;
     g_MenuStartTimer = count;
     if (count == 0) {
@@ -109,14 +109,14 @@ MATCH void Menu_LoadGameChooseCard(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
     WinDrawCueText(28, 21, 0xAA);
-    Menu_DrawCardPanel(0x62, 0x4C, D_801ED870, g_SaveCardPort, 0);
+    Menu_DrawCardPanel(0x62, 0x4C, g_LoadGamePortMask, g_SaveCardPort, 0);
     prev      = g_SaveCardPort;
     prev_byte = prev;
     if ((g_PadStates[0].pressed & (PADLup | PADLdown)) != 0) {
-        if (prev == D_801ED7F4) {
-            g_SaveCardPort = D_801ED7F8;
+        if (prev == g_LoadGameFirstPort) {
+            g_SaveCardPort = g_LoadGameSecondPort;
         } else {
-            g_SaveCardPort = D_801ED7F4;
+            g_SaveCardPort = g_LoadGameFirstPort;
         }
         if (prev_byte != g_SaveCardPort) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
@@ -125,11 +125,11 @@ MATCH void Menu_LoadGameChooseCard(void) {
     pad = &g_PadStates[0].pressed;
     if ((*pad & g_InputMasks[MENU_INPUT_CONFIRM]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-        g_MenuStartTimer      = 2;
-        D_801ED7FC            = 5;
-        count                 = g_MenuCampStep;
-        g_MenuCampStep        = 0xE;
-        g_MenuStartReturnStep = count + 1;
+        g_MenuStartTimer        = 2;
+        g_LoadGamePromptMessage = 5;
+        count                   = g_MenuCampStep;
+        g_MenuCampStep          = 0xE;
+        g_MenuStartReturnStep   = count + 1;
     } else if ((*pad & g_InputMasks[MENU_INPUT_CANCEL]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_MenuCampStep      = 0;
@@ -141,7 +141,7 @@ MATCH void Menu_LoadGameChooseCard(void) {
 MATCH void Menu_LoadGameReadDirectory(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
-    Menu_DrawCardPanel(0x62, 0x4C, D_801ED870, g_SaveCardPort, 0);
+    Menu_DrawCardPanel(0x62, 0x4C, g_LoadGamePortMask, g_SaveCardPort, 0);
     SAVE_AccessFile(0, 0, 0, 0, 0);
     g_SaveSlotFirst = 0;
     if (g_SaveCardStatus == CARD_EVENT_OK) {
@@ -165,7 +165,7 @@ MATCH void Menu_LoadGameCardPanelOut(void) {
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
-    Menu_DrawCardPanel(0x62 + g_MenuStartTimer * 0x30, 0x4C, D_801ED870, g_SaveCardPort, 0);
+    Menu_DrawCardPanel(0x62 + g_MenuStartTimer * 0x30, 0x4C, g_LoadGamePortMask, g_SaveCardPort, 0);
     count            = g_MenuStartTimer + 1;
     g_MenuStartTimer = count;
     if (count == 4) {
@@ -248,11 +248,11 @@ MATCH void Menu_LoadGameConfirm(void) {
     SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0);
     if ((Menu_ChooseYesNo() & BYTE_MASK) != 0) {
         if (g_MenuYesNoCursor != 0) {
-            count                 = g_MenuCampStep;
-            D_801ED7FC            = 0xA;
-            g_MenuCampStep        = 0xE;
-            g_MenuStartTimer      = 2;
-            g_MenuStartReturnStep = count + 1;
+            count                   = g_MenuCampStep;
+            g_LoadGamePromptMessage = 0xA;
+            g_MenuCampStep          = 0xE;
+            g_MenuStartTimer        = 2;
+            g_MenuStartReturnStep   = count + 1;
             return;
         }
         g_MenuCampStep--;
@@ -332,38 +332,38 @@ MATCH void Menu_LoadGameReportStatus(void) {
     g_MenuStartReturnStep = 2;
     switch (g_SaveCardStatus) {
         case CARD_EVENT_TIMEOUT:
-            D_801ED7FC = 0xC;
+            g_LoadGamePromptMessage = 0xC;
             break;
         case CARD_EVENT_NEW:
-            D_801ED7FC = 0xD;
+            g_LoadGamePromptMessage = 0xD;
             break;
         case CARD_EVENT_ERROR:
-            D_801ED7FC = 0xE;
+            g_LoadGamePromptMessage = 0xE;
             break;
         case CARD_EVENT_CAPACITY:
-            D_801ED7FC = 0xF;
+            g_LoadGamePromptMessage = 0xF;
             break;
         case SAVE_LOAD_STATUS_LOADED:
             SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
-            D_801ED7FC            = 0xB;
-            g_MenuStartReturnStep = 0xF;
+            g_LoadGamePromptMessage = 0xB;
+            g_MenuStartReturnStep   = 0xF;
             break;
         case SAVE_LOAD_STATUS_NO_FILE:
-            D_801ED7FC = 0x11;
+            g_LoadGamePromptMessage = 0x11;
             break;
         case SAVE_LOAD_STATUS_BAD_CHECKSUM:
-            D_801ED7FC = 0x12;
+            g_LoadGamePromptMessage = 0x12;
             break;
         case SAVE_LOAD_STATUS_NO_CARD:
-            D_801ED7FC            = 0xC;
-            g_MenuStartReturnStep = 0;
-            step                  = 1;
+            g_LoadGamePromptMessage = 0xC;
+            g_MenuStartReturnStep   = 0;
+            step                    = 1;
             break;
         default:
-            D_801ED7FC = 0x10;
+            g_LoadGamePromptMessage = 0x10;
             break;
     }
-    UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(D_801ED7FC + 0xA6));
+    UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(g_LoadGamePromptMessage + 0xA6));
     /* The retail code reaches the countdown byte through its address. */
     if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) != 0 ||
         (g_MenuStartReturnStep == 0xF && --*(timer = &g_MenuSelectValue) == 0)) {
@@ -379,17 +379,17 @@ MATCH void Menu_LoadGameReportStatus(void) {
 MATCH void Menu_LoadGameShowMessage(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
-    switch (D_801ED7FC) {
+    switch (g_LoadGamePromptMessage) {
         case 0:
             break;
         case 5:
-            Menu_DrawCardPanel(0x62, 0x4C, D_801ED870, g_SaveCardPort, 0);
+            Menu_DrawCardPanel(0x62, 0x4C, g_LoadGamePortMask, g_SaveCardPort, 0);
             break;
         case 10:
             SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
             break;
     }
-    UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(D_801ED7FC + 0xA6));
+    UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(g_LoadGamePromptMessage + 0xA6));
     g_MenuStartTimer -= 1;
     if (g_MenuStartTimer == 0) {
         g_MenuCampStep = g_MenuStartReturnStep;
@@ -418,7 +418,7 @@ MATCH void SAVE_RunLoadRestore(void) {
         for (i = 0; (i & BYTE_MASK) < 9U; i++) {
             g_InputMasks[i & BYTE_MASK] = D_80145594[i & BYTE_MASK];
         }
-        if (D_801ED18C != 0) {
+        if (g_SaveLoadResetControls != 0) {
             g_InputMasks[INPUT_SLOT_MOVE]    = PADRright;
             g_InputMasks[INPUT_SLOT_SPEAK]   = PADRdown;
             g_InputMasks[INPUT_SLOT_ACTION]  = PADRup;
@@ -461,7 +461,7 @@ MATCH void SAVE_RunLoadRestore(void) {
     }
     if (WINDOW_EFFECT_BUSY()) {
         if (g_PadStates[0].held & PADstart) {
-            D_801ED18C = 1;
+            g_SaveLoadResetControls = 1;
         }
         Menu_DrawClutStrip(g_SaveData.window_clut);
         MENU_DRAW_HEADER();

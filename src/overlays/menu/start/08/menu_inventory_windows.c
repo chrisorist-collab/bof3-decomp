@@ -103,9 +103,9 @@ MATCH void Menu_DrawCardPanel(s32 x, s32 y, u8 flags, u8 row, u8 active) {
     resource = UI_MessageGetText(0x85);
     col      = x + 6;
     UI_TextDraw(col, (y + 25), color, TEXT_LENGTH_MAX, resource);
-    UI_TextDrawASCII((x + 94), (y + 25), color, D_801D0DC0);
+    UI_TextDrawASCII((x + 94), (y + 25), color, g_SaveCardPortLabelFirst);
     color = -((flags & 0x2) == 0) & 0x7;
     UI_TextDraw(col, (y + 41), color, TEXT_LENGTH_MAX, UI_MessageGetText(0x85));
-    UI_TextDrawASCII((x + 94), (y + 41), color, D_801D0DC4);
+    UI_TextDrawASCII((x + 94), (y + 41), color, g_SaveCardPortLabelSecond);
     UI_CursorDraw((x + 8) & HALF_MASK, (((row & BYTE_MASK) * 0x10) + y + 0x1C) & HALF_MASK, 0);
 }

@@ -131,7 +131,7 @@ MATCH void Menu_InnDrawChoiceWindow(s32 strip_x, s32 strip_y) {
         /* The inner u16 cast keeps the sum grouped as the retail code does. */
         WinDrawCueText(x + 28, (u16)((u8)i * 20 + 11 + y), (i & BYTE_MASK) + 0xD2);
     }
-    UI_CursorDraw((x + 0x1C) & HALF_MASK, (y + 0xD + D_801E60F0 * 0x14) & HALF_MASK, 0);
+    UI_CursorDraw((x + 0x1C) & HALF_MASK, (y + 0xD + g_SaveSlotCursor * 0x14) & HALF_MASK, 0);
 }
 
 /* func_801D6E94 */
@@ -161,8 +161,8 @@ MATCH void SAVE_ScanCardSlots(void) {
     s32         offset;
     u32*        count_word;
 
-    g_SaveSlotFirst = SAVE_ScanDirectory((char*)D_801D0C94, 0x10);
-    D_801E610C      = 0;
+    g_SaveSlotFirst = SAVE_ScanDirectory((char*)g_SaveScanWildcard, 0x10);
+    g_SaveFileCount = 0;
     count           = 0;
     i               = 0;
     if (g_SaveSlotFirst != 0) {
@@ -179,15 +179,15 @@ MATCH void SAVE_ScanCardSlots(void) {
                 count = masked + shift;
             }
             record = (ShopFilter*)g_SaveCardDirectory + i;
-            if (TEXT_CompareN(record, D_801D0C20, 0x10) == 0) {
-                ((ShopFilter*)g_SaveCardDirectory)[D_801E610C] = *record;
-                D_801E610C += 1;
+            if (TEXT_CompareN(record, g_SaveCardFileNameFormat, 0x10) == 0) {
+                ((ShopFilter*)g_SaveCardDirectory)[g_SaveFileCount] = *record;
+                g_SaveFileCount += 1;
             }
             i += 1;
         } while (i < g_SaveSlotFirst);
     }
-    D_801E60FC      = 0xF - count;
-    g_SaveSlotCount = D_801E610C;
+    g_SaveCardFreeBlocks = 0xF - count;
+    g_SaveSlotCount      = g_SaveFileCount;
 }
 
 /* func_801D7080 */
@@ -197,11 +197,13 @@ MATCH static void SAVE_FormatSlot(void) {
     for (i = 0; i < 64; i++) {
         g_UITextFormatBuffer[i] = STRING_END;
     }
-    TEXT_Format(g_UITextFormatBuffer, D_801D0C98, D_801E5434[D_801E6108], D_801E5434[g_SaveData.play_clock.hours / 10],
-                D_801E5434[g_SaveData.play_clock.hours % 10], D_801E5434[g_SaveData.play_clock.minutes / 10],
-                D_801E5434[g_SaveData.play_clock.minutes % 10],
-                D_801E5434[g_SaveData.characters[CHAR_INDEX_RYU].level / 10],
-                D_801E5434[g_SaveData.characters[CHAR_INDEX_RYU].level % 10]);
+    TEXT_Format(g_UITextFormatBuffer, g_SaveCardIconTitleFormat, g_SaveCardFullWidthDigits[g_SaveSlotDisplayNumber],
+                g_SaveCardFullWidthDigits[g_SaveData.play_clock.hours / 10],
+                g_SaveCardFullWidthDigits[g_SaveData.play_clock.hours % 10],
+                g_SaveCardFullWidthDigits[g_SaveData.play_clock.minutes / 10],
+                g_SaveCardFullWidthDigits[g_SaveData.play_clock.minutes % 10],
+                g_SaveCardFullWidthDigits[g_SaveData.characters[CHAR_INDEX_RYU].level / 10],
+                g_SaveCardFullWidthDigits[g_SaveData.characters[CHAR_INDEX_RYU].level % 10]);
 }
 
 /* Source record block of the slot copy. */
@@ -236,4 +238,5 @@ MATCH void Menu_ClearSaveSlots(void) {
     }
 }
 
-char D_801D0C68[] = "BOF3-%02d/%02d/%02d";
+/* D_801D0C68 */
+char g_SaveSlotTitleFormat[] = "BOF3-%02d/%02d/%02d";
