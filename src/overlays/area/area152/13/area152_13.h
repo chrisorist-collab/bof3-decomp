@@ -9,9 +9,9 @@
 #include "overlays/area/shared/world_cloud.h"
 
 /* The work origin offset, step and threshold this overlay advances. */
-#define AREA_ORIGIN_OFFSET       0x2E
-#define ACTOR_SCREEN_X_STEP      0x10
-#define ACTOR_SCREEN_X_THRESHOLD 0x10
+#define AREA_ORIGIN_OFFSET            0x2E
+#define ACTOR_SCREEN_X_STEP           0x10
+#define ACTOR_SCREEN_X_THRESHOLD      0x10
 
 /* The scratchpad cell holding this mode's work pointer. */
 
@@ -21,26 +21,31 @@
  * distance halfword, indexed by the row stride the spawn pass allocates. */
 /* The payload's data after the last function; the per-state handler tables
  * start at 0x130. */
-/* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
-extern WorldMapKey g_AreaDragnierWorldMapEntryKeys[3];
-extern u8          D_801F4C48[];
-#define AREA_HUD_SPRITE_CELLS  (D_801F4C48 + 0x14C)
+#define AREA152_ENTRY_KEY_COUNT       3
+#define AREA152_MAP_POINT_COUNT       1
+#define WORLD_MAP_MESSAGE_ROWS        3
+#define AREA152_CELL_TYPE_STEP_COUNT  5
+#define AREA152_MODE_HANDLER_COUNT    2
+#define AREA152_STEP_HANDLER_COUNT    4
+#define AREA152_SUB_STEP_COUNT        4
+#define AREA152_FLOCK_MODE_COUNT      3
+#define AREA152_CELL_ACTOR_MODE_COUNT 2
 
-#define WORLD_MAP_MESSAGE_ROWS 3
+/* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
+extern WorldMapKey        g_AreaDragnierWorldMapEntryKeys[AREA152_ENTRY_KEY_COUNT];
+extern WorldMapPoint      D_801F4C48[AREA152_MAP_POINT_COUNT];
 /* The message rows inside the payload data. */
 extern WorldMapMessageRow g_AreaDragnierWorldMapMessages[WORLD_MAP_MESSAGE_ROWS];
-extern Callback           D_801F4D6C[];
-extern Callback           D_801F4D74[];
-extern Callback           D_801F4D84[];
-/* D_801F4E10 */
-/* D_801F4E20 */
-
-/* The value of area update step in the shared Area_Update body. */
-
-extern WorldMapMarker D_801F4DEC[6];
-extern Callback       g_AreaDragnierWorldMapFlockModeHandlers[];
-extern Callback       g_AreaDragnierWorldMapCellActorModeHandlers[];
-#define AREA_HUD_MASK_TABLE D_801F4DEC
+extern Callback           g_AreaDragnierWorldMapCellTypeStepHandlers[AREA152_CELL_TYPE_STEP_COUNT];
+extern Callback           g_AreaDragnierWorldMapModeHandlers[AREA152_MODE_HANDLER_COUNT];
+extern Callback           g_AreaDragnierWorldMapStepHandlers[AREA152_STEP_HANDLER_COUNT];
+extern Callback           g_AreaDragnierWorldMapSubStepHandlers[AREA152_SUB_STEP_COUNT];
+extern u8                 g_AreaDragnierWorldMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
+#define AREA_HUD_SPRITE_CELLS g_AreaDragnierWorldMapHUDSpriteCells
+extern WorldMapMarker g_AreaDragnierWorldMapHUDMarkers[AREA_HUD_MARKER_COUNT];
+#define AREA_HUD_MASK_TABLE g_AreaDragnierWorldMapHUDMarkers
+extern Callback g_AreaDragnierWorldMapFlockModeHandlers[AREA152_FLOCK_MODE_COUNT];
+extern Callback g_AreaDragnierWorldMapCellActorModeHandlers[AREA152_CELL_ACTOR_MODE_COUNT];
 
 void UI_MessageClearOnCancel(void);
 void Area_Init(void);

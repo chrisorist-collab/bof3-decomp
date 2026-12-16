@@ -19,10 +19,11 @@ extern Callback           g_AreaModeHandlers[2];
 /* D_801F4F74 */
 extern Callback           g_AreaStepHandlers[4];
 extern Callback           g_AreaSubStepHandlers[4];
-extern u8                 D_801F4F84[112]; /* one four-byte sprite cell per id: w, h, u0, v0 */
-#define AREA_HUD_SPRITE_CELLS D_801F4F84
-extern WorldMapMarker D_801F4FDC[6];
-#define AREA_HUD_MASK_TABLE D_801F4FDC
+extern u8
+    g_AreaDaunaWorldMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES]; /* one four-byte sprite cell per id: w, h, u0, v0 */
+#define AREA_HUD_SPRITE_CELLS g_AreaDaunaWorldMapHUDSpriteCells
+extern WorldMapMarker g_AreaDaunaWorldMapHUDMarkers[AREA_HUD_MARKER_COUNT];
+#define AREA_HUD_MASK_TABLE g_AreaDaunaWorldMapHUDMarkers
 extern Callback g_AreaFlockModeHandlers[3];
 extern Callback g_AreaMode2ModeHandlers[2];
 

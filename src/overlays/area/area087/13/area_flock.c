@@ -22,7 +22,7 @@ MATCH static void Area_RunFlockMode(void) {
 
 /* func_801F4640 */
 MATCH void Area_StartCellActor(void) {
-    AREA_START_CELL_ACTOR(D_801F4DD4, D_801F4DD5);
+    AREA_START_MAP_POINT_ACTOR(D_801F4DD4);
 }
 
 #include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"

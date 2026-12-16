@@ -148,14 +148,27 @@ typedef struct WorldMapMarker {
 
 ASSERT_SIZE(WorldMapMarker, 4);
 
+#define AREA_HUD_SPRITE_CELL_BYTES 88
+#define AREA_HUD_MARKER_COUNT      6
+#define FISHING_SPOT_FISH_COUNT_4  4
+#define FISHING_SPOT_FISH_COUNT_5  5
+
 /* One fishing location row: the location type a WorldMapPoint carries, then the five fish ids
  * the location lists on the Fishing_ShowLocation message. */
 typedef struct FishingLocationRow {
-    u8 type;       /* 0x00 */
-    u8 fish_id[5]; /* 0x01 */
+    u8 type;                               /* 0x00 */
+    u8 fish_id[FISHING_SPOT_FISH_COUNT_5]; /* 0x01 */
 } FishingLocationRow;
 
 ASSERT_SIZE(FishingLocationRow, 6);
+
+/* Compact 4-fish fishing location row used on Wyndia and Rhapala world maps. */
+typedef struct FishingLocationRow4 {
+    u8 type;                               /* 0x00 */
+    u8 fish_id[FISHING_SPOT_FISH_COUNT_4]; /* 0x01 */
+} FishingLocationRow4;
+
+ASSERT_SIZE(FishingLocationRow4, 5);
 
 /* One world key row: the key matched against g_GameEntryAreaId and the mode it
  * selects. The area key tables are scanned at a 4-byte stride by

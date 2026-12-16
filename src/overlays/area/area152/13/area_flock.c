@@ -23,7 +23,7 @@ MATCH static void Area_RunMode2(void) {
 
 /* func_801F44D0 */
 MATCH void Area_WorldMapStartCellActor(void) {
-    AREA_START_CELL_ACTOR(D_801F4C48, (D_801F4C48 + 1))
+    AREA_START_MAP_POINT_ACTOR(D_801F4C48);
 }
 
 #include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"

@@ -9,7 +9,9 @@
 
 /* func_801F2C6C */
 MATCH void Area_ShowWorldMapSpot(void) {
-    AREA_SHOW_WORLDMAP_SPOT_STRIDED(D_801F55D8, 10, D_801F4DD4, D_801F5718, D_801F5719, 3, 5, 5, D_801F5728);
+    AREA_SHOW_WORLDMAP_SPOT_RECORDS(g_AreaRhapalaWorldMapSpots, AREA087_SPOT_ROW_COUNT, D_801F4DD4,
+                                    g_AreaRhapalaFishingLocations, AREA087_FISHING_SPOT_COUNT, 5,
+                                    g_AreaRhapalaManilloName);
 }
 
 /* Shared code, placed here for link order. */

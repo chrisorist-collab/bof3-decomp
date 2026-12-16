@@ -7,36 +7,38 @@
 #include "overlays/area/worlds/world02.h"
 #include "overlays/area/shared/world_cloud.h"
 
+#define AREA087_KEY_COUNT          10
+#define AREA087_MAP_POINT_COUNT    3
+#define AREA087_CELL_TYPE_COUNT    5
+#define AREA087_MODE_COUNT         2
+#define AREA087_STEP_COUNT         4
+#define AREA087_SUB_STEP_COUNT     4
+#define AREA087_FLOCK_MODE_COUNT   3
+#define AREA087_SPOT_ROW_COUNT     10
+#define AREA087_SPOT_COL_COUNT     16
+#define AREA087_FISHING_SPOT_COUNT 3
+#define AREA087_MANILLO_NAME_BYTES 12
+#define AREA087_CELL_ACTOR_COUNT   2
+
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
-extern WorldMapKey g_AreaRhapalaWorldMapKeys[10];
-extern u8          D_801F4DD4[2626];
-extern u8          D_801F4DD5[];
-extern Callback    g_AreaRhapalaCellTypeStepHandlers[];
+extern WorldMapKey         g_AreaRhapalaWorldMapKeys[AREA087_KEY_COUNT];
+extern WorldMapPoint       D_801F4DD4[AREA087_MAP_POINT_COUNT];
+extern u16                 g_AreaRhapalaWorldMapSpots[AREA087_SPOT_ROW_COUNT][AREA087_SPOT_COL_COUNT];
+extern FishingLocationRow4 g_AreaRhapalaFishingLocations[AREA087_FISHING_SPOT_COUNT];
+extern u8                  g_AreaRhapalaManilloName[AREA087_MANILLO_NAME_BYTES];
+extern Callback            g_AreaRhapalaCellTypeStepHandlers[AREA087_CELL_TYPE_COUNT];
 /* D_801F5748 */
-extern Callback    g_AreaModeHandlers[];
+extern Callback            g_AreaModeHandlers[AREA087_MODE_COUNT];
 /* D_801F5760 */
-extern Callback    g_AreaSubStepHandlers[];
-extern u8          D_801F5770[];
-#define AREA_HUD_SPRITE_CELLS D_801F5770
-extern Callback g_AreaRhapalaFlockModeHandlers[];
-/* The signed spawn focus offsets, one (x, y) pair per spawn row. */
-/* D_801F57EC */
-/* The script id and tile-mode byte tables indexed by twice the spawn row. */
-/* D_801F57FC */
+extern Callback            g_AreaSubStepHandlers[AREA087_SUB_STEP_COUNT];
+extern u8                  g_AreaRhapalaHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
+#define AREA_HUD_SPRITE_CELLS g_AreaRhapalaHUDSpriteCells
+extern WorldMapMarker g_AreaRhapalaHUDMarkers[AREA_HUD_MARKER_COUNT];
+#define AREA_HUD_MASK_TABLE g_AreaRhapalaHUDMarkers
+extern Callback g_AreaRhapalaFlockModeHandlers[AREA087_FLOCK_MODE_COUNT];
 
 /* func_801F35EC */
 void Area_Update(void);
-/* func_801F3B34 */
-
-/* The value of area update step in the shared Area_Update body. */
-
-extern WorldMapMarker D_801F57C8[6];
-#define AREA_HUD_MASK_TABLE D_801F57C8
-
-extern u16 D_801F55D8[9][16];
-extern u8  D_801F5718[28];
-extern u8  D_801F5719[]; /* the record-selector byte at +1 */
-extern u8  D_801F5728[]; /* the "Manillo" text at +0x10 */
 
 void Area_SetScreenBottom(void);
 void Area_SlideScreenLeft(void);
@@ -67,6 +69,6 @@ void Area_StepStreamSetDrawMode(void);
 extern void* g_AreaRhapalaScripts[];
 
 /* D_801F5804 */
-extern Callback g_AreaRhapalaCellActorModeHandlers[2];
+extern Callback g_AreaRhapalaCellActorModeHandlers[AREA087_CELL_ACTOR_COUNT];
 
 #endif

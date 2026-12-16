@@ -7,25 +7,31 @@
 #include "overlays/area/worlds/world01.h"
 #include "overlays/area/shared/world_cloud.h"
 
-#define AREA_SCENE_RECORD     0x3B
+#define AREA_SCENE_RECORD          0x3B
 
-#define AREA_HUD_SPRITE_CELLS g_AreaWyndiaWorldMapHUDSpriteCells
+#define AREA_HUD_SPRITE_CELLS      g_AreaWyndiaWorldMapHUDSpriteCells
+
+#define AREA045_KEY_COUNT          10
+#define AREA045_MAP_POINT_COUNT    3
+#define AREA045_SPOT_ROW_COUNT     11
+#define AREA045_SPOT_COL_COUNT     16
+#define AREA045_FISHING_SPOT_COUNT 3
+#define AREA045_MANILLO_NAME_BYTES 12
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
-extern WorldMapKey    g_AreaWyndiaWorldMapKeys[10];
-extern u8             D_801F4DA4[548];
-extern u16            g_AreaWyndiaWorldMapSpots[11][16];
-extern u8             g_AreaWyndiaWorldMapSpotSelectors[16];
-extern u8             D_801F531D[];                      /* the record-selector byte at +1 */
-extern u8             g_AreaWyndiaWorldMapManilloName[]; /* the "Manillo" text at +0x10 */
+extern WorldMapKey         g_AreaWyndiaWorldMapKeys[AREA045_KEY_COUNT];
+extern WorldMapPoint       D_801F4DA4[AREA045_MAP_POINT_COUNT];
+extern u16                 g_AreaWyndiaWorldMapSpots[AREA045_SPOT_ROW_COUNT][AREA045_SPOT_COL_COUNT];
+extern FishingLocationRow4 g_AreaWyndiaWorldMapSpotSelectors[AREA045_FISHING_SPOT_COUNT];
+extern u8             g_AreaWyndiaWorldMapManilloName[AREA045_MANILLO_NAME_BYTES]; /* the "Manillo" text at +0x10 */
 /* The spawn step handler table indexed by the record's step byte. */
 /* D_801F5338 */
 extern Callback       g_AreaCellCodeStepHandlers[];
 extern Callback       g_AreaWyndiaWorldMapScreenModeHandlers[];
 extern Callback       g_AreaWyndiaWorldMapStepHandlers[];
 extern Callback       g_AreaWyndiaWorldMapSubStepHandlers[];
-extern u8             g_AreaWyndiaWorldMapHUDSpriteCells[88];
-extern WorldMapMarker g_AreaWyndiaWorldMapHUDMarkers[6];
+extern u8             g_AreaWyndiaWorldMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
+extern WorldMapMarker g_AreaWyndiaWorldMapHUDMarkers[AREA_HUD_MARKER_COUNT];
 /* D_801F53E4 */
 extern Callback       g_AreaModeHandlers[];
 

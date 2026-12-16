@@ -46,5 +46,5 @@ MATCH void Area_WorldMapUpdateCellType(void) {
         SELF(Actor)->param.value = 0;
     }
 
-    ((void (**)(void))(D_801F4C48 + 0x110))[SELF(Actor)->header.mode]();
+    g_AreaDragnierWorldMapCellTypeStepHandlers[SELF(Actor)->header.mode]();
 }
