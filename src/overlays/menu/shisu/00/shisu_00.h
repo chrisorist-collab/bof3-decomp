@@ -12,24 +12,29 @@
 extern u8   D_80148656;
 /* g_EmiOverlayHeader */
 /* D_801D0D64 */
-extern char g_SaveSlotLevelFormat[];
+extern char g_SaveSlotLevelFormat[MENU_FORMAT_SHORT_SIZE];
 /* D_801D0D68 */
-extern char g_SaveSlotTimeFormat[];
+extern char g_SaveSlotTimeFormat[MENU_SAVE_SLOT_TIME_FORMAT_SIZE];
 /* D_801D0D74 */
-extern u8   g_SaveSlotTimeColon[];
+extern u8   g_SaveSlotTimeColon[MENU_FORMAT_SHORT_SIZE];
 /* Entries of the handler tables. */
-#define SHISU_STEP_COUNT        5
-#define SHISU_TASK_COUNT        4
-#define SHISU_STEP1_COUNT       2
-#define SHISU_STEP2_COUNT       3
-#define SHISU_STEP2_SUB2_COUNT  5
-#define SHISU_STEP3_COUNT       2
-#define SHISU_TASK1_STATE_COUNT 3
-#define SHISU_TASK2_STATE_COUNT 3
-#define SHISU_TASK3_STATE_COUNT 3
+#define SHISU_BASE_MODE_COUNT    5
+#define SHISU_TOPPING_MODE_COUNT 6
+#define SHISU_INGREDIENT_COUNT   4
+#define SHISU_SCALE_COUNT        21
+#define SHISU_MENU_TITLE_SIZE    8
+#define SHISU_STEP_COUNT         5
+#define SHISU_TASK_COUNT         4
+#define SHISU_STEP1_COUNT        2
+#define SHISU_STEP2_COUNT        3
+#define SHISU_STEP2_SUB2_COUNT   5
+#define SHISU_STEP3_COUNT        2
+#define SHISU_TASK1_STATE_COUNT  3
+#define SHISU_TASK2_STATE_COUNT  3
+#define SHISU_TASK3_STATE_COUNT  3
 
 /* How far above and below the ground the topping and base models start, in 16.16. */
-#define SHISU_HEIGHT_BIAS       (512 << 16)
+#define SHISU_HEIGHT_BIAS        (512 << 16)
 
 /* The overlay's step and sub-step handler pools; the tables are views into one callback run, selected by the shared menu step byte. */
 /* D_801D96DC */
@@ -43,9 +48,9 @@ extern Callback g_ShisuStep2SubStepHandlers[SHISU_STEP2_COUNT];
 /* D_801D970C */
 extern Callback g_ShisuStep2Sub2StepHandlers[SHISU_STEP2_SUB2_COUNT];
 /* D_801D9720 */
-extern Callback g_ShisuBaseModeHandlers[];
+extern Callback g_ShisuBaseModeHandlers[SHISU_BASE_MODE_COUNT];
 /* D_801D9734 */
-extern Callback g_ShisuToppingModeHandlers[];
+extern Callback g_ShisuToppingModeHandlers[SHISU_TOPPING_MODE_COUNT];
 extern Callback g_ShisuTaskStepHandlers[SHISU_TASK_COUNT];
 /* D_801D975C */
 extern Callback g_ShisuTask1StepHandlers[SHISU_TASK1_STATE_COUNT];
@@ -54,26 +59,24 @@ extern Callback g_ShisuTask2StepHandlers[SHISU_TASK2_STATE_COUNT];
 /* D_801D9774 */
 extern Callback g_ShisuTask3StepHandlers[SHISU_TASK3_STATE_COUNT];
 FAKE_ALIAS_DECL(u8 g_MenuSelectValue);
-extern u8*                g_ItemCategoryIds[];
-extern u8*                g_ItemCategoryCounts[];
 /* D_801D9780 */
-extern SpriteRunPart      g_ShisuLine1Run[4];
+extern SpriteRunPart      g_ShisuLine1Run[MENU_LINE_RUN_PART_COUNT];
 /* D_801D978C */
-extern SpriteRunPart      g_ShisuLine2Run[4];
+extern SpriteRunPart      g_ShisuLine2Run[MENU_LINE_RUN_PART_COUNT];
 /* D_801D9798 */
-extern u8                 g_ShisuIngredientItemIds[4];
+extern u8                 g_ShisuIngredientItemIds[SHISU_INGREDIENT_COUNT];
 /* D_801D979C */
-extern u8                 g_ShisuMenuTitle[];
+extern u8                 g_ShisuMenuTitle[SHISU_MENU_TITLE_SIZE];
 /* D_801D9EF0 */
-extern u8                 g_ShisuSavedToppingRGB[3];
+extern u8                 g_ShisuSavedToppingRGB[PARTY_MEMBER_RGB_COUNT];
 /* D_801D9EF4 */
-extern u8                 g_ShisuSavedBaseRGB[3];
-extern MenuPortraitSprite g_MenuPortraitAtlas[12];
+extern u8                 g_ShisuSavedBaseRGB[PARTY_MEMBER_RGB_COUNT];
+extern MenuPortraitSprite g_MenuPortraitAtlas[MENU_PORTRAIT_ATLAS_COUNT];
 /* D_801D9688 */
-extern u32                g_ShisuScales[];
+extern u32                g_ShisuScales[SHISU_SCALE_COUNT];
 extern s32*               D_801F501C;
 
-extern const char g_MenuInventoryCountFormat[];
+extern const char g_MenuInventoryCountFormat[MENU_INVENTORY_COUNT_FORMAT_SIZE];
 
 void        Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle);
 /* func_801AF930 */
@@ -89,8 +92,8 @@ void        Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_st
 
 /* The item stacks the screen counts and consumes: held[] and used[] follow the same four items. */
 typedef struct ShisuIngredients {
-    /* 0x00 */ u8 held[4];
-    /* 0x04 */ u8 used[4];
+    /* 0x00 */ u8 held[SHISU_INGREDIENT_COUNT];
+    /* 0x04 */ u8 used[SHISU_INGREDIENT_COUNT];
     /* 0x08 */ u8 rounds;       /* mixing rounds done, at most 8; nonzero commits the use */
     /* 0x09 */ u8 command;      /* 0 mixes, 1 leaves: left and right flip it */
     /* 0x0A */ u8 cursor;       /* the ingredient row the list opens on: up picks 3, down 0 */

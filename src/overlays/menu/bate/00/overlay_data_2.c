@@ -1,11 +1,12 @@
 #include "bate_00.h"
 
 /* D_801D8770 */
-Callback      g_MenuBateStep3Sub0StepHandlers[2] ALIGNED(4) = {Menu_BateStartFadeIn, Menu_BateStatsOpen};
+Callback g_MenuBateStep3Sub0StepHandlers[MENU_BATE_STEP3_SUB0_COUNT] ALIGNED(4) = {Menu_BateStartFadeIn,
+                                                                                   Menu_BateStatsOpen};
 /* D_801D8778 */
-u8            g_BateStatCountSteps[8] ALIGNED(4)            = {0x01, 0x03, 0x03, 0x01, 0x01, 0x01, 0x39, 0x66};
+u8       g_BateStatCountSteps[BATE_STAT_COUNT_STEP_BYTES] ALIGNED(4) = {0x01, 0x03, 0x03, 0x01, 0x01, 0x01, 0x39, 0x66};
 /* D_801D8780 */
-SpriteRunPart g_MenuCharacterFrameSprites[47] ALIGNED(4)    = {
+SpriteRunPart g_MenuCharacterFrameSprites[MENU_CHARACTER_FRAME_PART_COUNT] ALIGNED(4) = {
     {0,  0, 0             },
     {0,  2, 2             },
     {3,  0, 1             },
@@ -55,7 +56,7 @@ SpriteRunPart g_MenuCharacterFrameSprites[47] ALIGNED(4)    = {
     {0,  0, SPRITE_RUN_END},
 };
 /* D_801D8810 */
-SpriteRunPart g_MenuStatFrameLeft[14] ALIGNED(4) = {
+SpriteRunPart g_MenuStatFrameLeft[MENU_STAT_FRAME_LEFT_PART_COUNT] ALIGNED(4) = {
     {0, 0, 0x0F},
     {0, 1, 0x10},
     {0, 2, 0x10},
@@ -72,13 +73,13 @@ SpriteRunPart g_MenuStatFrameLeft[14] ALIGNED(4) = {
     {0, 0, 0xFF}
 };
 /* D_801D883C */
-SpriteRunPart g_MenuStatFrameMiddle[3] ALIGNED(4) = {
+SpriteRunPart g_MenuStatFrameMiddle[MENU_STAT_FRAME_MID_PART_COUNT] ALIGNED(4) = {
     {2, 0, 0x0D},
     {2, 5, 0x0E},
     {0, 0, 0xFF}
 };
 /* D_801D8848 */
-SpriteRunPart g_MenuStatFrameRight[8] ALIGNED(4) = {
+SpriteRunPart g_MenuStatFrameRight[MENU_STAT_FRAME_RIGHT_PART_COUNT] ALIGNED(4) = {
     {18, 0, 0x12},
     {18, 1, 0x10},
     {18, 2, 0x10},
@@ -89,27 +90,27 @@ SpriteRunPart g_MenuStatFrameRight[8] ALIGNED(4) = {
     {0,  0, 0xFF}
 };
 /* D_801D8860 */
-SpriteRunPart g_MenuCaptionLeft[4] ALIGNED(4) = {
+SpriteRunPart g_MenuCaptionLeft[MENU_CAPTION_SIDE_PART_COUNT] ALIGNED(4) = {
     {0, 0, 0x28},
     {0, 1, 0x2B},
     {0, 2, 0x2D},
     {0, 0, 0xFF}
 };
 /* D_801D886C */
-SpriteRunPart g_MenuCaptionMiddle[3] ALIGNED(4) = {
+SpriteRunPart g_MenuCaptionMiddle[MENU_CAPTION_MID_PART_COUNT] ALIGNED(4) = {
     {1, 0, 0x29},
     {1, 2, 0x2E},
     {0, 0, 0xFF}
 };
 /* D_801D8878 */
-SpriteRunPart g_MenuCaptionRight[4] ALIGNED(4) = {
+SpriteRunPart g_MenuCaptionRight[MENU_CAPTION_SIDE_PART_COUNT] ALIGNED(4) = {
     {12, 0, 0x2A},
     {12, 1, 0x2C},
     {12, 2, 0x2F},
     {0,  0, 0xFF}
 };
 /* D_801D8884 */
-SpriteRunPart g_MenuClockCaption[6] ALIGNED(4) = {
+SpriteRunPart g_MenuClockCaption[MENU_CLOCK_CAPTION_PART_COUNT] ALIGNED(4) = {
     {0, 0, 0x30},
     {0, 2, 0x2D},
     {1, 2, 0x2E},
@@ -118,7 +119,7 @@ SpriteRunPart g_MenuClockCaption[6] ALIGNED(4) = {
     {0, 0, 0xFF}
 };
 /* D_801D8898 */
-SpriteRunPart g_MenuFormationFrameLeft[11] ALIGNED(4) = {
+SpriteRunPart g_MenuFormationFrameLeft[MENU_FORMATION_FRAME_LEFT_PARTS] ALIGNED(4) = {
     {0, 0, 0x1C},
     {0, 1, 0x1D},
     {0, 2, 0x1D},
@@ -132,13 +133,13 @@ SpriteRunPart g_MenuFormationFrameLeft[11] ALIGNED(4) = {
     {0, 0, 0xFF}
 };
 /* D_801D88BC */
-SpriteRunPart g_MenuFormationFrameMiddle[3] ALIGNED(4) = {
+SpriteRunPart g_MenuFormationFrameMiddle[MENU_FORMATION_FRAME_MID_PARTS] ALIGNED(4) = {
     {2, 0, 0x0D},
     {2, 4, 0x26},
     {0, 0, 0xFF}
 };
 /* D_801D88C8 */
-SpriteRunPart g_MenuFormationFrameRight[7] ALIGNED(4) = {
+SpriteRunPart g_MenuFormationFrameRight[MENU_FORMATION_FRAME_RIGHT_PARTS] ALIGNED(4) = {
     {8, 0, 0x12},
     {8, 1, 0x10},
     {8, 2, 0x10},
@@ -148,7 +149,7 @@ SpriteRunPart g_MenuFormationFrameRight[7] ALIGNED(4) = {
     {0, 0, 0xFF}
 };
 /* D_801D88E0 */
-SpriteRunPart g_MenuCommandFrame[8] ALIGNED(4) = {
+SpriteRunPart g_MenuCommandFrame[MENU_COMMAND_FRAME_PART_COUNT] ALIGNED(4) = {
     {0, 0, 0x32},
     {0, 2, 0x33},
     {1, 2, 0x34},
@@ -159,7 +160,7 @@ SpriteRunPart g_MenuCommandFrame[8] ALIGNED(4) = {
     {0, 0, 0xFF}
 };
 /* D_801D88F8 */
-SpriteRunPart g_MenuCommandFrameSelected[8] ALIGNED(4) = {
+SpriteRunPart g_MenuCommandFrameSelected[MENU_COMMAND_FRAME_PART_COUNT] ALIGNED(4) = {
     {0, 0, 0x36},
     {0, 2, 0x37},
     {1, 2, 0x38},
@@ -170,7 +171,7 @@ SpriteRunPart g_MenuCommandFrameSelected[8] ALIGNED(4) = {
     {0, 0, 0xFF}
 };
 /* D_801D8910 */
-SpriteRunPart g_MenuEquipCompareSprites[14] ALIGNED(4) = {
+SpriteRunPart g_MenuEquipCompareSprites[MENU_EQUIP_COMPARE_SPRITE_COUNT] ALIGNED(4) = {
     {0,  0, 0x0B},
     {1,  0, 0x0C},
     {4,  0, 0x01},
@@ -187,49 +188,49 @@ SpriteRunPart g_MenuEquipCompareSprites[14] ALIGNED(4) = {
     {0,  0, 0xFF}
 };
 /* D_801D893C */
-SpriteRunPart g_MenuListTab2OffSprites[4] ALIGNED(4) = {
+SpriteRunPart g_MenuListTab2OffSprites[MENU_INVENTORY_TAB_SPRITE_COUNT] ALIGNED(4) = {
     {0, 0, 0x0B},
     {1, 0, 0x14},
     {2, 0, 0x0C},
     {0, 0, 0xFF}
 };
 /* D_801D8948 */
-SpriteRunPart g_MenuInventoryTab1OffSprites[4] ALIGNED(4) = {
+SpriteRunPart g_MenuInventoryTab1OffSprites[MENU_INVENTORY_TAB_SPRITE_COUNT] ALIGNED(4) = {
     {15, 0, 0x09},
     {17, 0, 0x0A},
     {18, 0, 0x15},
     {0,  0, 0xFF}
 };
 /* D_801D8954 */
-SpriteRunPart g_MenuListTab2OnSprites[4] ALIGNED(4) = {
+SpriteRunPart g_MenuListTab2OnSprites[MENU_INVENTORY_TAB_SPRITE_COUNT] ALIGNED(4) = {
     {0, 0, 0x0B},
     {1, 0, 0x2D},
     {2, 0, 0x0C},
     {0, 0, 0xFF}
 };
 /* D_801D8960 */
-SpriteRunPart g_MenuInventoryTab1OnSprites[4] ALIGNED(4) = {
+SpriteRunPart g_MenuInventoryTab1OnSprites[MENU_INVENTORY_TAB_SPRITE_COUNT] ALIGNED(4) = {
     {15, 0, 0x09},
     {17, 0, 0x0A},
     {18, 0, 0x2E},
     {0,  0, 0xFF}
 };
 /* D_801D896C */
-SpriteRunPart g_MenuListTab1OffSprites[4] ALIGNED(4) = {
+SpriteRunPart g_MenuListTab1OffSprites[MENU_INVENTORY_TAB_SPRITE_COUNT] ALIGNED(4) = {
     {15, 0, 0x09},
     {17, 0, 0x0A},
     {18, 0, 0x1F},
     {0,  0, 0xFF}
 };
 /* D_801D8978 */
-SpriteRunPart g_MenuListTab1OnSprites[4] ALIGNED(4) = {
+SpriteRunPart g_MenuListTab1OnSprites[MENU_INVENTORY_TAB_SPRITE_COUNT] ALIGNED(4) = {
     {15, 0, 0x09},
     {17, 0, 0x0A},
     {18, 0, 0x2F},
     {0,  0, 0xFF}
 };
 /* D_801D8984 */
-SpriteRunPart g_MenuExperienceSprites[30] = {
+SpriteRunPart g_MenuExperienceSprites[MENU_EXPERIENCE_SPRITE_COUNT] = {
     {0x00, 0x00, 0x0B},
     {0x01, 0x00, 0x0C},
     {0x04, 0x00, 0x01},
@@ -262,7 +263,7 @@ SpriteRunPart g_MenuExperienceSprites[30] = {
     {0x00, 0x00, 0xFF},
 };
 /* D_801D89E0 */
-SpriteRunPart g_MenuEquipStatSprites[30] ALIGNED(4) = {
+SpriteRunPart g_MenuEquipStatSprites[MENU_EQUIP_STAT_SPRITE_COUNT] ALIGNED(4) = {
     {0,  0, 0x17},
     {1,  0, 0x18},
     {2,  0, 0x18},
@@ -295,7 +296,7 @@ SpriteRunPart g_MenuEquipStatSprites[30] ALIGNED(4) = {
     {0,  0, 0xFF}
 };
 /* D_801D8A3C */
-SpriteRunPart g_SaveSlotFrameSprites[73] ALIGNED(4) = {
+SpriteRunPart g_SaveSlotFrameSprites[SAVE_SLOT_FRAME_SPRITE_COUNT] ALIGNED(4) = {
     {0,  0, 0x00},
     {3,  0, 0x01},
     {4,  0, 0x01},
@@ -371,27 +372,27 @@ SpriteRunPart g_SaveSlotFrameSprites[73] ALIGNED(4) = {
     {0,  0, 0xFF}
 };
 /* D_801D8B18 */
-u8                 g_MenuLabelPoison[8]       = "Pois" T_END;
+u8                 g_MenuLabelPoison[MENU_MEDIUM_LABEL_SIZE]       = "Pois" T_END;
 /* D_801D8B20 */
-u8                 g_MenuLabelConfusion[8]    = "Conf" T_END;
+u8                 g_MenuLabelConfusion[MENU_MEDIUM_LABEL_SIZE]    = "Conf" T_END;
 /* D_801D8B28 */
-u8                 g_MenuLabelPower[4]        = "Pwr";
+u8                 g_MenuLabelPower[MENU_SHORT_LABEL_SIZE]         = "Pwr";
 /* D_801D8B2C */
-u8                 g_MenuLabelDefense[4]      = "Def";
+u8                 g_MenuLabelDefense[MENU_SHORT_LABEL_SIZE]       = "Def";
 /* D_801D8B30 */
-u8                 g_MenuLabelIntelligence[4] = "Int";
+u8                 g_MenuLabelIntelligence[MENU_SHORT_LABEL_SIZE]  = "Int";
 /* D_801D8B34 */
-u8                 g_MenuLabelAgility[4]      = "Agl";
+u8                 g_MenuLabelAgility[MENU_SHORT_LABEL_SIZE]       = "Agl";
 /* D_801D8B38 */
-u8                 g_MenuEquipRowIcons[8]     = {0x08, 0x0A, 0x09, 0x0B, 0x0C, 0x0C, 0x00, 0x00};
+u8                 g_MenuEquipRowIcons[MENU_EQUIP_SLOT_ICON_BYTES] = {0x08, 0x0A, 0x09, 0x0B, 0x0C, 0x0C, 0x00, 0x00};
 /* D_801D8B40 */
-u8                 g_MenuLabelEquip[8]        = "EQUIP";
+u8                 g_MenuLabelEquip[MENU_MEDIUM_LABEL_SIZE]        = "EQUIP";
 /* D_801D8B48 */
-u8                 g_MenuLabelExp[4]          = "EXP";
+u8                 g_MenuLabelExp[MENU_SHORT_LABEL_SIZE]           = "EXP";
 /* D_801D8B4C */
-u8                 g_MenuLabelNext[8]         = "NEXT";
+u8                 g_MenuLabelNext[MENU_MEDIUM_LABEL_SIZE]         = "NEXT";
 /* D_801D8B54 */
-MenuPortraitSprite g_MenuPortraitAtlas[12]    = {
+MenuPortraitSprite g_MenuPortraitAtlas[MENU_PORTRAIT_ATLAS_COUNT]  = {
     {120, 0,  176, 2},
     {40,  48, 240, 2},
     {80,  0,  32,  2},
@@ -406,7 +407,7 @@ MenuPortraitSprite g_MenuPortraitAtlas[12]    = {
     {160, 48, 240, 1},
 };
 /* D_801D8B84 */
-u8      g_MenuStatLabels[24]                               = "Pwr" T_END3 "Def" T_END3 "Int" T_END3 "Agl";
+u8      g_MenuStatLabels[MENU_STAT_LABELS_BYTES]           = "Pwr" T_END3 "Def" T_END3 "Int" T_END3 "Agl";
 /* D_801D8B9C */
 Offset2 g_MenuFormationArrow[FORMATION_ARROW_VERTEX_COUNT] = {
     {0,  -12},

@@ -155,7 +155,7 @@ MATCH void Menu_DrawExperienceLine(u16 x, u16 y, u8 char_id, u8 level, u32 exp) 
 MATCH void Menu_DrawSelectionBox(s32 x, s32 y, s32 width, s32 height, u8 color, u8 mask) {
     LINE_F3* line3;
     LINE_F4* line4;
-    u8       rgb[3];
+    u8       rgb[PARTY_MEMBER_RGB_COUNT];
     u32      shade;
     u8       bit;
     u8       i;

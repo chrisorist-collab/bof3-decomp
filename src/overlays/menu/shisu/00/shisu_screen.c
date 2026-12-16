@@ -744,7 +744,7 @@ MATCH static void Shisu_InitModels(void) {
 /* func_801D2978 */
 MATCH void Shisu_UpdateBaseScale(void) {
     s8  amount;
-    u8  saved[3];
+    u8  saved[PARTY_MEMBER_RGB_COUNT];
     s8  shade;
     u8* green;
     u8* blue;

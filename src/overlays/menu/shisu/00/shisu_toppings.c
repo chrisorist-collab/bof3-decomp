@@ -19,7 +19,7 @@ static inline void Menu_SlidePanelUp(void) {
 
 /* func_801D2ADC */
 MATCH static void Shisu_UpdateToppingScale(void) {
-    u8  saved[3];
+    u8  saved[PARTY_MEMBER_RGB_COUNT];
     s8  shade;
     u8* green;
     u8* blue;

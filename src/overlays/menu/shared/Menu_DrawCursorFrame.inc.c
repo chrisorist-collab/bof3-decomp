@@ -1,6 +1,6 @@
 /* func_801D1CC0 (sisyou), func_801D3384 (bate), func_801D432C (shisu), func_801D8E2C (shop), func_801DC324 (start) */
 MATCH void Menu_DrawCursorFrame(u16 x, u16 y, s32 width, s32 height, u8 color, s32 frame_mode) {
-    u8       rgb[3];
+    u8       rgb[PARTY_MEMBER_RGB_COUNT];
     u8       base;
     u8       i;
     s32      width_copy;

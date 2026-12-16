@@ -5,8 +5,8 @@
 /* func_801DE5D4 (start), func_801DB0DC (shop), func_801D5634 (bate), func_801D65DC (shisu) */
 MATCH void Menu_DrawEquipCompareWindow(u8 index, s32 x, s32 y, u8* patch, u8 hide_changes, MenuPanelTask* task) {
     struct {
-        u8  flags[8];
-        u16 values[4];
+        u8  flags[MENU_EQUIP_COMPARE_FLAG_COUNT];
+        u16 values[MENU_EQUIP_COMPARE_STATS];
         u8* names[EQUIP_SLOT_COUNT];
     } compare;
 

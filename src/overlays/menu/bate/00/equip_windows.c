@@ -140,7 +140,7 @@ MATCH static void Menu_BateDrawEquipPreview(s32 panel_x, s32 panel_y, u8 categor
     u16        base[EQUIP_PREVIEW_STAT_COUNT];
     u16        current[EQUIP_PREVIEW_STAT_COUNT];
     u8         change[EQUIP_PREVIEW_STAT_COUNT];
-    u8         equipped[2];
+    u8         equipped[BATE_EQUIP_PREVIEW_PAIR_COUNT];
     s16        value_y;
     s16        trial_y;
     u8         i;
@@ -561,8 +561,8 @@ MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 co
 #include "overlays/menu/shared/Menu_DrawEquipStatWindow.inc.c"
 
 /* D_801D0D5C */
-const char g_MenuInventoryCountFormat[] = "%3d/%3d";
-const u8   D_801D0D64[4]                = {0, 0, 0, 0};
+const char g_MenuInventoryCountFormat[MENU_INVENTORY_COUNT_FORMAT_SIZE] = "%3d/%3d";
+const u8   D_801D0D64[MENU_FORMAT_SHORT_SIZE]                           = {0, 0, 0, 0};
 
 /* Shared code, placed here for link order. */
 #include "overlays/menu/shared/Menu_DrawWindowFrames.inc.c"
@@ -584,28 +584,28 @@ static void SAVE_DrawSlot(u8 index, s32 left, s32 top, SaveSlotRow* slot);
 
 /* The format strings, the ten formation layouts of the party formation menu, and the address runs ahead of the code. */
 /* D_801D0C04 */
-char g_BateEquipStatFormat[8]    = "  %3d";
+char g_BateEquipStatFormat[BATE_EQUIP_STAT_FORMAT_SIZE]   = "  %3d";
 /* D_801D0C0C */
-char g_BateEquipUnavailable[8]   = " ---";
+char g_BateEquipUnavailable[BATE_EQUIP_STAT_FORMAT_SIZE]  = " ---";
 /* D_801D0C14 */
-char g_BateUnequipped[]          = "---";
+char g_BateUnequipped[BATE_UNEQUIPPED_LABEL_SIZE]         = "---";
 /* D_801D0C18 */
-char g_BateTrainingTallyFormat[] = "%7d";
+char g_BateTrainingTallyFormat[BATE_TRAINING_FORMAT_SIZE] = "%7d";
 /* D_801D0C1C */
-char g_BateTrainingGainFormat[]  = "%4d";
+char g_BateTrainingGainFormat[BATE_TRAINING_FORMAT_SIZE]  = "%4d";
 /* D_801D0C20 */
-char g_MenuStatFormat[]          = "%3d";
+char g_MenuStatFormat[MENU_FORMAT_SHORT_SIZE]             = "%3d";
 /* D_801D0C24 */
-char g_MenuCurrentValueFormat[]  = "%3d/   ";
+char g_MenuCurrentValueFormat[MENU_FORMAT_PAIR_SIZE]      = "%3d/   ";
 /* D_801D0C2C */
-char g_MenuMaxValueFormat[]      = "   /%3d";
+char g_MenuMaxValueFormat[MENU_FORMAT_PAIR_SIZE]          = "   /%3d";
 /* D_801D0C34 */
-char g_MenuExperienceFormat[]    = "%8d";
+char g_MenuExperienceFormat[MENU_FORMAT_SHORT_SIZE]       = "%8d";
 /* D_801D0C38 */
-char g_MenuExperienceBlank[12]   = "--------";
+char g_MenuExperienceBlank[MENU_FORMAT_BLANK_SIZE]        = "--------";
 /* D_801D0C44 */
-char g_MenuZennyFormat[]         = "%7d";
+char g_MenuZennyFormat[MENU_FORMAT_SHORT_SIZE]            = "%7d";
 /* D_801D0C48 */
-char g_MenuNextExpBlank[]        = "-------";
+char g_MenuNextExpBlank[MENU_NEXT_EXP_BLANK_SIZE]         = "-------";
 
 #include "overlays/menu/shared/Menu_FormationData.inc.c"

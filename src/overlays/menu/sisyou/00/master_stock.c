@@ -229,11 +229,11 @@ MATCH void Menu_MasterSlideOut(void) {
 }
 
 /* D_801D0C00 */
-static const OverlayHeader s_MasterMenuOverlayHeader   = {0x1F};
+static const OverlayHeader s_MasterMenuOverlayHeader                         = {0x1F};
 /* g_MenuStatFormat */
 /* D_801D0C04 */
-const u8                   g_MenuStatFormat[4]         = "%3d";
+const u8                   g_MenuStatFormat[MASTER_MENU_FMT_A_SIZE]          = "%3d";
 /* D_801D0C08 */
-const u8                   g_MenuCurrentValueFormat[8] = "%3d/   ";
+const u8                   g_MenuCurrentValueFormat[MASTER_MENU_FMT_BC_SIZE] = "%3d/   ";
 /* D_801D0C10 */
-const u8                   g_MenuMaxValueFormat[8]     = "   /%3d";
+const u8                   g_MenuMaxValueFormat[MASTER_MENU_FMT_BC_SIZE]     = "   /%3d";

@@ -7,6 +7,17 @@
 #include "platform/platform.h"
 #include "overlays/menu/shared/menu_formats.h"
 
+#define BATE_EQUIP_PREVIEW_PAIR_COUNT 2
+#define BATE_CHARACTER_NAME_SIZE      8
+#define BATE_PREVIEW_STAT_LABEL_SHORT 4
+#define BATE_PREVIEW_STAT_LABEL_LONG  8
+#define BATE_EQUIP_SLOT_COUNT         8
+#define BATE_STAT_COUNT_STEP_BYTES    8
+#define BATE_EQUIP_STAT_FORMAT_SIZE   8
+#define BATE_UNEQUIPPED_LABEL_SIZE    4
+#define BATE_TRAINING_FORMAT_SIZE     4
+#define BATE_STATE_PAD_BYTES          3
+
 FAKE_ALIAS_DECL(u8 D_8014835F);
 FAKE_ALIAS_DECL(u8 D_80148361);
 FAKE_ALIAS_DECL(s16 D_80148388);
@@ -15,23 +26,23 @@ FAKE_ALIAS_DECL(u8 g_MenuSelectValue);
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
-FAKE_ALIAS_DECL(char D_80144DE4[5]);
+FAKE_ALIAS_DECL(char D_80144DE4[CHARACTER_NAME_LENGTH]);
 extern u8  D_80148656;
 /* g_EmiOverlayHeader */
 /* D_801D0D80 */
-extern u8  g_SaveSlotLevelFormat[];
+extern u8  g_SaveSlotLevelFormat[MENU_FORMAT_SHORT_SIZE];
 /* D_801D0D84 */
-extern u8  g_SaveSlotTimeFormat[];
+extern u8  g_SaveSlotTimeFormat[MENU_SAVE_SLOT_TIME_FORMAT_SIZE];
 /* D_801D0D90 */
-extern u8  g_SaveSlotTimeColon[];
+extern u8  g_SaveSlotTimeColon[MENU_FORMAT_SHORT_SIZE];
 /* D_801D8744 */
-extern u8* g_BatePreviewStatLabels[4];
+extern u8* g_BatePreviewStatLabels[EQUIP_PREVIEW_STAT_COUNT];
 /* The icon of each equipment slot. */
 /* D_801D8754 */
-extern u8  g_BateEquipSlotIcons[8];
+extern u8  g_BateEquipSlotIcons[BATE_EQUIP_SLOT_COUNT];
 /* The item category of each equipment slot. */
 /* D_801D875C */
-extern u8  g_BateEquipSlotCategories[8];
+extern u8  g_BateEquipSlotCategories[BATE_EQUIP_SLOT_COUNT];
 /* D_801D8ECC */
 extern u16 g_BateEquipPreviewStats[EQUIP_PREVIEW_STAT_COUNT];
 
@@ -64,12 +75,10 @@ extern u16 g_BateEquipPreviewStats[EQUIP_PREVIEW_STAT_COUNT];
 /* D_801D86E0 */
 extern Callback           g_MenuBateStepHandlers[MENU_BATE_STEP_COUNT];
 /* D_801D86F0 */
-extern s8                 g_BateWhelpName[8];
-extern MenuPortraitSprite g_MenuPortraitAtlas[12];
+extern s8                 g_BateWhelpName[BATE_CHARACTER_NAME_SIZE];
+extern MenuPortraitSprite g_MenuPortraitAtlas[MENU_PORTRAIT_ATLAS_COUNT];
 /* D_801D8700 */
 extern Callback           g_MenuBateStep2SubStepHandlers[MENU_BATE_STEP2_COUNT];
-extern u8*                g_ItemCategoryIds[];
-extern u8*                g_ItemCategoryCounts[];
 /* D_801D870C */
 extern Callback           g_MenuBateStep2Sub0StepHandlers[MENU_BATE_STEP2_SUB0_COUNT];
 /* D_801D8718 */
@@ -81,17 +90,17 @@ extern Callback           g_MenuBateStep3StepHandlers[MENU_BATE_STEP3_COUNT];
 /* D_801D8770 */
 extern Callback           g_MenuBateStep3Sub0StepHandlers[MENU_BATE_STEP3_SUB0_COUNT];
 /* D_801D8778 */
-extern u8                 g_BateStatCountSteps[8];
+extern u8                 g_BateStatCountSteps[BATE_STAT_COUNT_STEP_BYTES];
 
-extern const char g_MenuInventoryCountFormat[];
+extern const char g_MenuInventoryCountFormat[MENU_INVENTORY_COUNT_FORMAT_SIZE];
 
 typedef struct BateState {
     u8 unk_00;
-    u8 pad_01[3];
+    u8 pad_01[BATE_STATE_PAD_BYTES];
     u8 unk_04;
-    u8 pad_05[3];
+    u8 pad_05[BATE_STATE_PAD_BYTES];
     u8 unk_08;
-    u8 pad_09[3];
+    u8 pad_09[BATE_STATE_PAD_BYTES];
     /* The equipped item in each slot before the change. */
     u8 equipped_items[EQUIP_SLOT_COUNT];
 } BateState;
@@ -102,7 +111,7 @@ FAKE_ALIAS_DECL(s8 g_MenuStateSlot3);
 /* D_801D86F8 */
 #define BATE_TRAINING_STAT_COUNT 6
 
-extern s8        g_BateBeydName[8];
+extern s8        g_BateBeydName[BATE_CHARACTER_NAME_SIZE];
 /* D_801D8ED4 */
 extern BateState g_BateEquipState;
 /* The stat tally: the six targets it counts to and the six shown counters. */
@@ -125,11 +134,11 @@ void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost
 void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height);
 
 /* The stat, empty and blank cell formats. */
-extern char g_BateEquipStatFormat[];
-extern char g_BateEquipUnavailable[];
-extern char g_BateUnequipped[];
-extern char g_BateTrainingTallyFormat[];
-extern char g_BateTrainingGainFormat[];
+extern char g_BateEquipStatFormat[BATE_EQUIP_STAT_FORMAT_SIZE];
+extern char g_BateEquipUnavailable[BATE_EQUIP_STAT_FORMAT_SIZE];
+extern char g_BateUnequipped[BATE_UNEQUIPPED_LABEL_SIZE];
+extern char g_BateTrainingTallyFormat[BATE_TRAINING_FORMAT_SIZE];
+extern char g_BateTrainingGainFormat[BATE_TRAINING_FORMAT_SIZE];
 
 /* func_80164EF8 */
 void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);

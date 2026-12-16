@@ -238,7 +238,7 @@ MATCH static void SAVE_ClearCard(void) { /* func_801EF1C0 */
 /* Formats the save-module name for the selected card port. */
 /* func_801EF200 */
 MATCH s32 SAVE_FormatCard(void) { /* func_801EF200 */
-    char name[16];
+    char name[SAVE_CARD_DEVICE_NAME_SIZE];
 
     if (g_SaveCardPort == 0) {
         memcpy(name, s_CardNames.port0_prefix, 6);
@@ -289,7 +289,7 @@ MATCH void SAVE_BuildFileHeader(s8 block_entry, s8 type, char* title) { /* func_
 /* Opens a card file with up to 120 retries; on failure, reports directory capacity. */
 /* func_801EF96C */
 MATCH static s32 SAVE_OpenFile(u8 port, char* name, s32 mode) { /* func_801EF96C */
-    char path[32];
+    char path[SAVE_CARD_PATH_SIZE];
     s32  total;
     s32  retries;
     s32  fd;
@@ -406,7 +406,7 @@ check:
 /* func_801EFCA8 */
 MATCH s32 SAVE_ScanDirectory(const char* prefix, u8 length) { /* func_801EFCA8 */
     struct DIRENTRY dir;
-    char            pattern[128];
+    char            pattern[SAVE_CARD_PATTERN_SIZE];
     u8              i;
     u8              j;
 

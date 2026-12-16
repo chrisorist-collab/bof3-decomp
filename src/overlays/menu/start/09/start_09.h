@@ -144,11 +144,16 @@ ASSERT_OFFSET(SaveHeader, icons, 0x80);
 ASSERT_SIZE(SaveHeader, SAVE_HEADER_SIZE);
 
 /* The card file header at the start of the save file buffer; the code addresses it as a literal (lui/ori), so it is a fixed-address view, not a linked symbol. */
-#define g_SaveHeader (*MEM_PTR(SaveHeader, SAVE_FILE_ADDR))
+#define g_SaveHeader               (*MEM_PTR(SaveHeader, SAVE_FILE_ADDR))
+
+#define SAVE_CARD_DIR_SLOTS        15
+#define SAVE_CARD_DEVICE_NAME_SIZE 16
+#define SAVE_CARD_PATH_SIZE        32
+#define SAVE_CARD_PATTERN_SIZE     128
 
 /* Retail-address data symbols, in address order. */
 /* D_8018E990 */
-extern SaveFile g_SaveCardDirectory[];
+extern SaveFile g_SaveCardDirectory[SAVE_CARD_DIR_SLOTS];
 /* D_801EFE54: three 16x16 4bpp TIM save icons. */
 extern TimIcon  asset_save_icons[SAVE_ICON_COUNT];
 

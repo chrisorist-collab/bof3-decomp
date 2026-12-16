@@ -21,4 +21,4 @@ FormationOrder g_MenuFormationOrder = {
 };
 
 /* D_801D0D00 (shisu), D_801D0D1C (bate), D_801D0D48 (start/08), D_801D0DE0 (shop) */
-char g_MenuClockFormat[12] = "%02d";
+char g_MenuClockFormat[MENU_CLOCK_FORMAT_SIZE] = "%02d";

@@ -534,7 +534,7 @@ MATCH static void Menu_ApplyMasterMode(void) {
 
 /* Panel sprite frames handed to UI_SpriteDrawRun. */
 /* D_801D3F58 */
-SpriteRunPart g_MenuCharacterFrameSprites[47] = {
+SpriteRunPart g_MenuCharacterFrameSprites[MENU_CHARACTER_FRAME_PART_COUNT] = {
     {0,  0, 0             },
     {0,  2, 2             },
     {3,  0, 1             },
@@ -585,7 +585,7 @@ SpriteRunPart g_MenuCharacterFrameSprites[47] = {
 };
 
 /* D_801D3FE8 */
-SpriteRunPart g_MenuStatFrameLeft[14] = {
+SpriteRunPart g_MenuStatFrameLeft[MENU_STAT_FRAME_LEFT_PART_COUNT] = {
     {0, 0, 15            },
     {0, 1, 16            },
     {0, 2, 16            },
@@ -603,14 +603,14 @@ SpriteRunPart g_MenuStatFrameLeft[14] = {
 };
 
 /* D_801D4014 */
-SpriteRunPart g_MenuStatFrameMiddle[3] = {
+SpriteRunPart g_MenuStatFrameMiddle[MENU_STAT_FRAME_MID_PART_COUNT] = {
     {2, 0, 13            },
     {2, 5, 14            },
     {0, 0, SPRITE_RUN_END},
 };
 
 /* D_801D4020 */
-SpriteRunPart g_MenuStatFrameRight[8] = {
+SpriteRunPart g_MenuStatFrameRight[MENU_STAT_FRAME_RIGHT_PART_COUNT] = {
     {18, 0, 18            },
     {18, 1, 16            },
     {18, 2, 16            },
