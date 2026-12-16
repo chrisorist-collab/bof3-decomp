@@ -81,8 +81,8 @@ int main(int argc, char** argv) {
 }
 """
 UNITS = [
-    "src/engine/cd/lz77/lz77_decode_begin.c",
-    "src/engine/cd/lz77/lz77_decode_step.c",
+    "src/engine/cd/lz77/LZ77_DecodeBegin.c",
+    "src/engine/cd/lz77/LZ77_DecodeStep.c",
     "src/engine/slus/LZ77_CopyBytes.c",
 ]
 

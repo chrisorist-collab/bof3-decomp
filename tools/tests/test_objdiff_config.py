@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import struct
 from pathlib import Path
@@ -187,21 +188,21 @@ def test_report_pairs_only_the_linked_unit_span(
 
 
 @pytest.mark.parametrize(
-    "relative, model, assembly",
+    "relative, model",
     [
-        ("engine/cd/lz77/lz77_decode_begin.c", "LZ77_DecodeBegin", "LZ77_DecodeBegin"),
-        ("engine/cd/lz77/lz77_decode_step.c", "LZ77_DecodeStep", "LZ77_DecodeStep"),
-        ("engine/slus/LZ77_CopyBytes.c", "LZ77_CopyBytes", "func_801642F4"),
+        ("engine/cd/lz77/LZ77_DecodeBegin.c", "LZ77_DecodeBegin"),
+        ("engine/cd/lz77/LZ77_DecodeStep.c", "LZ77_DecodeStep"),
+        ("engine/slus/LZ77_CopyBytes.c", "LZ77_CopyBytes"),
     ],
 )
-def test_hand_lz77_model_uses_retail_split(
-    tmp_path: Path, relative: str, model: str, assembly: str
+def test_hand_lz77_units_use_hand_asm(
+    tmp_path: Path, relative: str, model: str
 ) -> None:
     p = project(tmp_path)
     image = "exe/slus_004_22"
     source = p.root / "src" / relative
     source.parent.mkdir(parents=True)
-    hand = p.root / "asm" / image / "hand" / f"{assembly}.s"
+    hand = p.root / "asm" / image / "hand" / f"{model}.s"
     hand.parent.mkdir(parents=True)
     split = p.root / "build/asm" / image / f"{source.stem}.s"
     split.parent.mkdir(parents=True)
@@ -212,10 +213,81 @@ def test_hand_lz77_model_uses_retail_split(
     )
     assert p.source_asm(image, source) == ([split], "game")
     hand.touch()
-    assert p.source_asm(image, source) == ([split], "hand-asm")
+    assert p.source_asm(image, source) == ([hand], "hand-asm")
 
-    source.write_text(f"INCLUDE_ASM({model});\n")
-    assert p.source_asm(image, source) == ([split], "game")
+
+def test_symbols_mtime_is_scoped_to_target_link_owners(tmp_path: Path) -> None:
+    """Editing an unrelated overlay symbol table does not bump another target's mtime."""
+    objdiff_config._symbols_mtime.cache_clear()
+    (tmp_path / "config/symbols").mkdir(parents=True)
+    (tmp_path / "config/link.toml").write_text(
+        '[links]\n"emi/etc/shop/00" = ["exe/slus_004_22"]\n'
+        '"emi/etc/bate/00" = ["exe/slus_004_22"]\n',
+        encoding="utf-8",
+    )
+    for target in ("emi/etc/shop/00", "emi/etc/bate/00"):
+        splat = tmp_path / "config" / target / "splat.yaml"
+        splat.parent.mkdir(parents=True, exist_ok=True)
+        splat.write_text("segments: []\n", encoding="utf-8")
+    slus = tmp_path / "config/symbols/exe+slus_004_22.toml"
+    shop = tmp_path / "config/symbols/emi+etc+shop+00.toml"
+    bate = tmp_path / "config/symbols/emi+etc+bate+00.toml"
+    for path in (slus, shop, bate):
+        path.write_text("", encoding="utf-8")
+    os.utime(slus, (1000.0, 1000.0))
+    os.utime(shop, (1000.0, 1000.0))
+    os.utime(bate, (2000.0, 2000.0))
+    os.utime(tmp_path / "config/link.toml", (1000.0, 1000.0))
+
+    assert objdiff_config._symbols_mtime(tmp_path, "emi/etc/shop/00") == 1000.0
+    assert objdiff_config._symbols_mtime(tmp_path, "emi/etc/bate/00") == 2000.0
+
+
+def test_assemble_sidecar_skips_rebuild_when_referenced_symbols_unchanged(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A newer symbol table skips reassembly when the unit's referenced symbols keep their addresses."""
+    p = project(tmp_path)
+    src = tmp_path / "unit.s"
+    src.write_text("nop\n", encoding="utf-8")
+    os.utime(src, (1000.0, 1000.0))
+    out = tmp_path / "build/unit.o"
+
+    calls: list[str] = []
+
+    def fake_assemble(self, source: Path, output: Path, definitions=()):
+        calls.append("assemble")
+        output.write_bytes(b"ELF")
+
+    def fake_resolve(self, source: Path, output: Path, readable: dict[str, int]):
+        calls.append("resolve")
+        return {"g_Used": readable.get("g_Used")}
+
+    def fake_strip(self, source: Path, output: Path):
+        calls.append("strip")
+
+    monkeypatch.setattr(objdiff_config.Project, "_assemble", fake_assemble)
+    monkeypatch.setattr(objdiff_config.Project, "_resolve_data", fake_resolve)
+    monkeypatch.setattr(objdiff_config.Project, "_strip", fake_strip)
+
+    p.assemble([src], out, readable={"g_Used": 0x80100000}, symbols_mtime=1500.0)
+    assert calls == ["assemble", "resolve", "strip"]
+    os.utime(out, (1500.0, 1500.0))
+
+    # Newer symbol table, same address for g_Used -> sidecar skips reassembly.
+    calls.clear()
+    p.assemble(
+        [src],
+        out,
+        readable={"g_Used": 0x80100000, "g_Unrelated": 0x80200000},
+        symbols_mtime=2000.0,
+    )
+    assert calls == []
+
+    # Address of g_Used changes -> must reassemble.
+    os.utime(out, (2000.0, 2000.0))
+    p.assemble([src], out, readable={"g_Used": 0x80100004}, symbols_mtime=2500.0)
+    assert calls == ["assemble", "resolve", "strip"]
 
 
 def test_a_match_marker_scored_under_100_is_a_disagreement(tmp_path: Path) -> None:

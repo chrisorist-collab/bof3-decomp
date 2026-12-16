@@ -37,7 +37,7 @@ if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
 from typing import Any
 
-from bof3.adapters.config import symbol_files
+from bof3.adapters.config import table_file
 from bof3.core.paths import ROOT
 from bof3.link import symbols
 from bof3.link.graph import source_object
@@ -106,13 +106,6 @@ REPORT_ALIASES = {
         ("func_801D92F4", "Party_FindJoinedCharacter", 0x801D92F4, 0x54),
     ),
 }
-#: These units link the retail split, which preserves the copy kernel's trap entry.
-HAND_SPLIT_SOURCES = {
-    ("exe/slus_004_22", "engine/cd/lz77/lz77_decode_begin.c"): "LZ77_DecodeBegin.s",
-    ("exe/slus_004_22", "engine/cd/lz77/lz77_decode_step.c"): "LZ77_DecodeStep.s",
-    ("exe/slus_004_22", "engine/slus/LZ77_CopyBytes.c"): "func_801642F4.s",
-}
-
 MAP_TEXT = re.compile(
     r"^ \.text[ \t]+(0x[0-9a-f]+)[ \t]+(0x[0-9a-f]+)[ \t]+(\S+)[ \t]*\n"
     r"((?:[ \t]+0x[0-9a-f]+[ \t]+\S+[ \t]*\n)*)",
@@ -121,9 +114,13 @@ MAP_TEXT = re.compile(
 
 
 @cache
-def _symbols_mtime(root: Path) -> float:
-    """The newest change among the symbol tables, read once."""
-    return max(path.stat().st_mtime for path in symbol_files(root))
+def _symbols_mtime(root: Path, target: str) -> float:
+    """The newest change among the symbol tables `target` links against, read once."""
+    paths = [root / table_file(owner) for owner in symbols.link_owners(root, target)]
+    link_toml = root / "config/link.toml"
+    if link_toml.is_file():
+        paths.append(link_toml)
+    return max((path.stat().st_mtime for path in paths if path.is_file()), default=0.0)
 
 
 @dataclass(frozen=True)
@@ -150,18 +147,35 @@ class Project:
         sources: list[Path],
         output: Path,
         readable: dict[str, int] | None = None,
+        symbols_mtime: float = 0.0,
     ) -> Path:
         """Assemble one unit's split asm, reusing an object that is already current."""
         output.parent.mkdir(parents=True, exist_ok=True)
-        newest = max([source.stat().st_mtime for source in sources], default=0)
-        if not output.is_file() or max(newest, _symbols_mtime(self.root)) > (
-            output.stat().st_mtime
-        ):
-            source = self._combine(sources, output)
-            self._assemble(source, output)
-            self._resolve_data(source, output, readable or {})
-            self._strip(source, output)
-            output.touch()
+        newest = max([source.stat().st_mtime for source in sources], default=0.0)
+        syms_sidecar = output.with_suffix(".syms")
+        if output.is_file():
+            output_mtime = output.stat().st_mtime
+            if max(newest, symbols_mtime) <= output_mtime:
+                return output
+            if (
+                newest <= output_mtime
+                and symbols_mtime > output_mtime
+                and syms_sidecar.is_file()
+            ):
+                recorded = json.loads(syms_sidecar.read_text(encoding="utf-8"))
+                current = {name: (readable or {}).get(name) for name in recorded}
+                if current == recorded:
+                    output.touch()
+                    return output
+        source = self._combine(sources, output)
+        self._assemble(source, output)
+        recorded = self._resolve_data(source, output, readable or {})
+        self._strip(source, output)
+        if symbols_mtime > 0.0:
+            syms_sidecar.write_text(
+                json.dumps(recorded, sort_keys=True), encoding="utf-8"
+            )
+        output.touch()
         return output
 
     def _assemble(
@@ -176,9 +190,10 @@ class Project:
 
     def _resolve_data(
         self, source: Path, output: Path, readable: dict[str, int]
-    ) -> None:
+    ) -> dict[str, int | None]:
         """Resolve data relocations to their addresses so a base constant can match."""
         definitions = []
+        recorded: dict[str, int | None] = {}
         for line in self.command([str(self.root / NM), "-u", str(output)]).splitlines():
             if not line.split():
                 continue
@@ -186,10 +201,14 @@ class Project:
             match = self.data_address.match(name)
             if match is not None:
                 definitions.append(f"--defsym={name}=0x{match.group(1)}")
-            elif name in readable:
-                definitions.append(f"--defsym={name}=0x{readable[name]:08X}")
+            else:
+                addr = readable.get(name)
+                recorded[name] = addr
+                if addr is not None:
+                    definitions.append(f"--defsym={name}=0x{addr:08X}")
         if definitions:
             self._assemble(source, output, tuple(definitions))
+        return recorded
 
     def _strip(self, source: Path, output: Path) -> None:
         """Remove the ``.NON_MATCHING`` alias that would count as a unit symbol."""
@@ -238,20 +257,12 @@ class Project:
         hand = self.root / ASM / target / HAND_DIR / f"{stem}.s"
         if hand.is_file():
             return [hand], HAND_CATEGORY
-        relative = source.relative_to(self.root / SRC)
         directory = self.root / SPLIT / target
         found = [directory / f"{stem}.s"] if (directory / f"{stem}.s").is_file() else []
         data = directory / DATA_DIR
         if data.is_dir():
             found.extend(sorted(data.glob(f"{stem}.*.s")))
         found.extend(sorted(directory.glob(f"{stem}.*.s")))
-        hand_name = HAND_SPLIT_SOURCES.get((target, relative.as_posix()))
-        if (
-            hand_name
-            and (self.root / ASM / target / HAND_DIR / hand_name).is_file()
-            and self.hand_complete(source)
-        ):
-            return _unique(found), HAND_CATEGORY
         return _unique(found), GAME_CATEGORY
 
     def report_base(self, base: Path) -> tuple[Path, bool]:
@@ -519,14 +530,14 @@ def _game_unit(
     hand = category == HAND_CATEGORY
     comparison = None
     unlifted = False
-    unit_key = target_id, relative.as_posix()
-    if not broken and hand:
-        if unit_key in HAND_SPLIT_SOURCES:
-            comparison = base
-    elif not broken:
+    if not broken and not hand:
         comparison, unlifted = project.report_base(base)
+    symbols_mtime = _symbols_mtime(project.root, target_id) if readable else 0.0
     target_object = project.assemble(
-        asm, project.build_dir / "objdiff/target" / relative.with_suffix(".o"), readable
+        asm,
+        project.build_dir / "objdiff/target" / relative.with_suffix(".o"),
+        readable,
+        symbols_mtime=symbols_mtime,
     )
     complete = (
         project.hand_complete(source)

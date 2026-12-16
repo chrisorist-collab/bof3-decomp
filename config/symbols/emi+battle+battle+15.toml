@@ -538,7 +538,7 @@ g_BattleItemEffectIds = { addr = 0x800B45E0, type = "u8", size = 0x60, source = 
 g_BattleWeaponEffectIds = { addr = 0x800B4640, type = "u8", size = 0x5C, source = "The battle effect id of each weapon: g_BattleCategoryEffectIds[1] reads the row the weapon id selects. The Dragon Blade row holds the Fireblast id, the BlessedStaff row the Heal id." }
 g_BattleArmorEffectIds = { addr = 0x800B469C, type = "u8", size = 0x48, source = "The battle effect id of each armor: g_BattleCategoryEffectIds[2] reads the row the armor id selects. The Force row holds the Barrier id, the Mind row the Drain AP id." }
 g_BattleAccessoryEffectIds = { addr = 0x800B46E4, type = "u8", size = 0x28, source = "The battle effect id of each worn accessory: g_BattleCategoryEffectIds[3] reads the row the accessory id selects; every row is zero, so no accessory has a battle effect." }
-g_BattleCategoryEffectIds = { addr = 0x800B470C, size = 0x10, source = "The battle effect id table of each inventory category, by the category byte of the action: items (g_BattleItemEffectIds), weapons, armor and accessories. Battle_ApplyQueuedHit reads the row the item id selects and runs the g_BattleItemEffects handler it names." }
+g_BattleCategoryEffectIds = { addr = 0x800B470C, type = "u8*", size = 0x10, source = "The battle effect id table of each inventory category, by the category byte of the action: items (g_BattleItemEffectIds), weapons, armor and accessories. Battle_ApplyQueuedHit reads the row the item id selects and runs the g_BattleItemEffects handler it names." }
 g_BattleItemEffects = { addr = 0x800B471C, type = "Callback", size = 0x208, source = "The battle item effects, one handler per effect id: the four g_BattleItemEffectIds tables name the row that selects each handler." }
 g_BattleSuperComboWeights = { addr = 0x800B4924, type = "s8", size = 0x8, source = "Per-hit damage weights (in tenths) for Super Combo." }
 g_BattleDamageRates = { addr = 0x800B492C, type = "u16", size = 0x20, source = "Damage variance percentages (0..7) and elemental resistance percentages (8..15)." }
@@ -547,7 +547,7 @@ g_BattleElementDamageRates = { addr = 0x800B495C, type = "s16", size = 0x10, sou
 g_BattleHolyHitRates = { addr = 0x800B496C, type = "s16", size = 0x10, source = "Hit percent of a holy roll such as Kyrie by the target's holy resistance level; -1 is a sure hit." }
 g_BattleHealRates = { addr = 0x800B497C, type = "s16", size = 0x10, source = "Percent of a heal by the target's holy resistance level; a negative entry turns the heal into damage." }
 g_BattleDamageVariance = { addr = 0x800B498C, type = "s16", size = 0x10, source = "Percent the HP damage is scaled by, picked by RANDOM_MASK(7); Battle_RollHPDamage." }
-g_BattleDragonArchives = { addr = 0x800B499C, size = 0xD0, source = "Per dragon form: two rows of EMI archive ids by character, picked by the effect's facing." }
+g_BattleDragonArchives = { addr = 0x800B499C, type = "u16*", size = 0xD0, source = "Per dragon form: two rows of EMI archive ids by character, picked by the effect's facing." }
 g_BattleDragonArchiveRowsA = { addr = 0x800B4A6C, type = "u16", size = 0xF0, source = "Six rows of 20 archive ids by character that g_BattleDragonArchives points to." }
 g_BattleDragonArchiveSoloA = { addr = 0x800B4B5C, type = "u16", size = 0x4, source = "Archive id row of one character that g_BattleDragonArchives points to." }
 g_BattleDragonArchiveRowB = { addr = 0x800B4B60, type = "u16", size = 0x28, source = "Row of 20 archive ids by character that g_BattleDragonArchives points to." }
@@ -585,7 +585,7 @@ s_BattleVoiceLines = { addr = 0x800B521C, type = "BattleVoiceLine", size = 0xF5C
 g_BattleVoiceLists = { addr = 0x800B6178, type = "BattleVoiceLine*", size = 0x398, source = "the voice line list of each table index, null where none; Battle_PlayVoiceLine picks the list by table index." }
 g_BattleActionSelection = { addr = 0x800B6510, type = "u8", size = 0xE8, source = "Battle action row selector: the action id (the ability index, low byte of g_BattleActionId) picks a row of g_BattleSelections." }
 g_BattleSelections = { addr = 0x800B65F8, type = "BattleSelection", size = 0x4B8, source = "Battle selection rows." }
-g_BattleItemSelectionRows = { addr = 0x800B6AB0, size = 0x10, source = "the selection index of an item action: four rows by category, each indexed by the action id." }
+g_BattleItemSelectionRows = { addr = 0x800B6AB0, type = "u8*", size = 0x10, source = "the selection index of an item action: four rows by category, each indexed by the action id." }
 g_BattleStatChangeStats = { addr = 0x800B6BF0, type = "u8", size = 0x4, source = "The stat multiplier each variant of the stat change effect (effect 0x48) changes: variant 0 defense, 1 agility, 2 power, 3 intelligence, as {1, 2, 0, 3}. BMagic_MolassesActionIndex picks variant 0 for Weaken, 1 for Molasses and Slow, 2 for Tarbaby and Blunt, 3 otherwise; Battle_TryStatChange takes the stat it selects." }
 g_BattleEffectActorModeHandlers = { addr = 0x800B6BF4, type = "Callback", size = 0x10, source = "indexed by the effect actor's mode in Battle_UpdateEffectMode" }
 g_BattlePanelUV = { addr = 0x800B6C04, type = "u8", size = 0x24, source = "Texture coordinates of the battle panel quads." }
