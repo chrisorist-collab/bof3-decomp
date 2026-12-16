@@ -51,7 +51,7 @@ static u16 s_gap_80182328 = 0;
 s8 g_SndSEFirstPlayFlag = 0;
 
 /* D_8018232C */
-Callback g_SndSEReaders[SND_BANK_COUNT] = {
+PORT(const) Callback g_SndSEReaders[SND_BANK_COUNT] = {
     SND_SEReadBank0, SND_SEReadBank1, SND_SEReadBank2, SND_SEReadBank3,
     SND_SEReadBank4, SND_SEReadBank5, SND_SEReadBank6,
 };
@@ -199,7 +199,7 @@ u16* g_SndXACues[SND_XA_STREAM_COUNT] = {
 };
 
 /* D_80183248 */
-Callback g_EmiEntryTypes[EMI_ENTRY_TYPE_COUNT] = {
+PORT(const) Callback g_EmiEntryTypes[EMI_ENTRY_TYPE_COUNT] = {
     EMI_LoadToRam, EMI_LoadCompressed, EMI_LoadCompressed,  EMI_LoadToVRAM,
     EMI_ReadToc,   EMI_ReadToc,        EMI_VABLoadHeader,   EMI_VABLoadBody,
     EMI_LoadSE,    EMI_LoadSequence,   EMI_LoadSequence,
@@ -207,7 +207,7 @@ Callback g_EmiEntryTypes[EMI_ENTRY_TYPE_COUNT] = {
 
 /* The handler of each XA state, in XAState order. */
 /* D_80183274 */
-Callback g_SndXAStateHandlers[SND_XA_STATE_COUNT] = {
+PORT(const) Callback g_SndXAStateHandlers[SND_XA_STATE_COUNT] = {
     SND_XAStateIdle,
     SND_XAStateSeek,
     SND_XAStateSeekResult,
@@ -345,7 +345,7 @@ u8* g_CharMasterModifiers[MASTER_COUNT] = {
 };
 
 /* D_80183A60 */
-Callback g_AreaSceneModeHandlers[AREA_SCENE_MODE_COUNT] = {
+PORT(const) Callback g_AreaSceneModeHandlers[AREA_SCENE_MODE_COUNT] = {
     Area_SceneInit,
     Area_SceneCameraUpdate,
     Area_SceneStepTimer,

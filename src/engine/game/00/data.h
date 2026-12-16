@@ -112,16 +112,16 @@ typedef u8 (*ActorStepCallback)(Actor* entity, u8 param, s32 phase);
 typedef void (*AreaActionCallback)(s32 character_id, s32 index);
 
 /* D_801C7B74 */
-extern Step2                s_BattleScrollCellSteps[CAMERA_DIR_COUNT];
-extern WorldMapRegion       g_WorldMapRegions[WORLD_MAP_REGION_COUNT];
+extern Step2          s_BattleScrollCellSteps[CAMERA_DIR_COUNT];
+extern WorldMapRegion g_WorldMapRegions[WORLD_MAP_REGION_COUNT];
 /* D_801C83BC */
-extern ActorStepCallback    g_ActorPaceStepHandlers[ACTOR_PACE_COUNT];
+extern PORT(const) ActorStepCallback g_ActorPaceStepHandlers[ACTOR_PACE_COUNT];
 /* D_801C83D8 */
-extern ActorModeCallback    g_ActorModeHandlers[ACTOR_MODE_COUNT];
-extern ScenarioHandlers*    g_ScenarioHandlers[SCENARIO_COUNT];
-extern AreaHooks            g_AreaHooks;
+extern PORT(const) ActorModeCallback g_ActorModeHandlers[ACTOR_MODE_COUNT];
+extern ScenarioHandlers* g_ScenarioHandlers[SCENARIO_COUNT];
+extern AreaHooks         g_AreaHooks;
 /* D_801C890C */
-extern AreaActionCallback   g_AreaActions[AREA_ACTION_COUNT];
+extern PORT(const) AreaActionCallback g_AreaActions[AREA_ACTION_COUNT];
 extern ShopStock            g_GameShopStock[SHOP_COUNT];
 /* D_801CCE84 */
 extern UvRect               g_UISpriteRects896[UI_SPRITE_896_COUNT];

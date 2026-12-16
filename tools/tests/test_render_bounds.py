@@ -27,8 +27,8 @@ PaletteFade g_PaletteFades[PALETTE_FADE_COUNT];
 static int calls;
 static void Start(void) { calls += 1; }
 static void Update(void) { calls += 2; }
-Callback g_GameFadeWhiteStepHandlers[2] = {Start, Update};
-Callback g_GameFadeBlackStepHandlers[2] = {Start, Update};
+PORT(const) Callback g_GameFadeWhiteStepHandlers[2] = {Start, Update};
+PORT(const) Callback g_GameFadeBlackStepHandlers[2] = {Start, Update};
 
 void GFX_PaletteFreeFade(u8 slot) {
     assert(g_PaletteFades[slot].target == PALETTE_OWNER(&actor));

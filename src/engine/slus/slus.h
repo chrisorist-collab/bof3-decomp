@@ -595,137 +595,137 @@ extern DiscLba                     g_EmiSlotLbas[EMI_SLOT_COUNT + 1];
 extern u32                         g_SndXAStreamSlots[SND_XA_STREAM_COUNT];
 /* D_8018323C */
 extern u16*                        g_SndXACues[SND_XA_STREAM_COUNT];
-extern Callback                    g_EmiEntryTypes[EMI_ENTRY_TYPE_COUNT];
+extern PORT(const) Callback g_EmiEntryTypes[EMI_ENTRY_TYPE_COUNT];
 /* D_80183274 */
-extern Callback                    g_SndXAStateHandlers[SND_XA_STATE_COUNT];
+extern PORT(const) Callback g_SndXAStateHandlers[SND_XA_STATE_COUNT];
 /* D_80183A1C */
-extern u8*                         g_CharMasterModifiers[MASTER_COUNT];
+extern u8* g_CharMasterModifiers[MASTER_COUNT];
 /* D_80183A60 */
-extern Callback                    g_AreaSceneModeHandlers[AREA_SCENE_MODE_COUNT];
+extern PORT(const) Callback g_AreaSceneModeHandlers[AREA_SCENE_MODE_COUNT];
 /* D_80183A70 */
-extern u16                         g_AreaGridActorIds[AREA_GRID_ACTOR_ID_COUNT];
+extern u16             g_AreaGridActorIds[AREA_GRID_ACTOR_ID_COUNT];
 /* D_8018B2B8 */
-extern u32                         g_SysStartupReturn; /* start of the BSS stup2 clears */
+extern u32             g_SysStartupReturn; /* start of the BSS stup2 clears */
 /* The four layers of the SE being played, one 0x28-byte block each: the bank readers fill them and SND_SEPlay keys each on with SsUtKeyOnV. The VAB id of every layer is g_SndSEVABId, in block 0. */
 /* D_8018B308 */
-extern s16                         g_SndSELayer0Program;
+extern s16             g_SndSELayer0Program;
 /* D_8018B30C */
-extern s16                         g_SndSEVABId;
+extern s16             g_SndSEVABId;
 /* D_8018B310 */
-extern s16                         g_SndSELayer0Tone;
+extern s16             g_SndSELayer0Tone;
 /* D_8018B314 */
-extern s16                         g_SndSELayer0Note;
+extern s16             g_SndSELayer0Note;
 /* D_8018B318 */
-extern s16                         g_SndSELayer0SPUVoice;
+extern s16             g_SndSELayer0SPUVoice;
 /* D_8018B31C */
-extern s16                         g_SndSELayer0KeyedVoice;
+extern s16             g_SndSELayer0KeyedVoice;
 /* D_8018B320 */
-extern s16                         g_SndSELayer0Fine;
+extern s16             g_SndSELayer0Fine;
 /* D_8018B324 */
-extern s16                         g_SndSELayer0VolumeL;
+extern s16             g_SndSELayer0VolumeL;
 /* D_8018B328 */
-extern s16                         g_SndSELayer0VolumeR;
+extern s16             g_SndSELayer0VolumeR;
 /* D_8018B32C */
-extern s16                         g_SndSELayer0Pan;
+extern s16             g_SndSELayer0Pan;
 /* D_8018B330 */
-extern s16                         g_SndSELayer1Program;
+extern s16             g_SndSELayer1Program;
 /* D_8018B338 */
-extern s16                         g_SndSELayer1Tone;
+extern s16             g_SndSELayer1Tone;
 /* D_8018B33C */
-extern s16                         g_SndSELayer1Note;
+extern s16             g_SndSELayer1Note;
 /* D_8018B340 */
-extern s16                         g_SndSELayer1SPUVoice;
+extern s16             g_SndSELayer1SPUVoice;
 /* D_8018B344 */
-extern s16                         g_SndSELayer1KeyedVoice;
+extern s16             g_SndSELayer1KeyedVoice;
 /* D_8018B348 */
-extern s16                         g_SndSELayer1Fine;
+extern s16             g_SndSELayer1Fine;
 /* D_8018B34C */
-extern s16                         g_SndSELayer1VolumeL;
+extern s16             g_SndSELayer1VolumeL;
 /* D_8018B350 */
-extern s16                         g_SndSELayer1VolumeR;
+extern s16             g_SndSELayer1VolumeR;
 /* D_8018B354 */
-extern s16                         g_SndSELayer1Pan;
+extern s16             g_SndSELayer1Pan;
 /* D_8018B358 */
-extern s16                         g_SndSELayer2Program;
+extern s16             g_SndSELayer2Program;
 /* D_8018B360 */
-extern s16                         g_SndSELayer2Tone;
+extern s16             g_SndSELayer2Tone;
 /* D_8018B364 */
-extern s16                         g_SndSELayer2Note;
+extern s16             g_SndSELayer2Note;
 /* D_8018B368 */
-extern s16                         g_SndSELayer2SPUVoice;
+extern s16             g_SndSELayer2SPUVoice;
 /* D_8018B36C */
-extern s16                         g_SndSELayer2KeyedVoice;
+extern s16             g_SndSELayer2KeyedVoice;
 /* D_8018B370 */
-extern s16                         g_SndSELayer2Fine;
+extern s16             g_SndSELayer2Fine;
 /* D_8018B374 */
-extern s16                         g_SndSELayer2VolumeL;
+extern s16             g_SndSELayer2VolumeL;
 /* D_8018B378 */
-extern s16                         g_SndSELayer2VolumeR;
+extern s16             g_SndSELayer2VolumeR;
 /* D_8018B37C */
-extern s16                         g_SndSELayer2Pan;
+extern s16             g_SndSELayer2Pan;
 /* D_8018B380 */
-extern s16                         g_SndSELayer3Program;
+extern s16             g_SndSELayer3Program;
 /* D_8018B388 */
-extern s16                         g_SndSELayer3Tone;
+extern s16             g_SndSELayer3Tone;
 /* D_8018B38C */
-extern s16                         g_SndSELayer3Note;
+extern s16             g_SndSELayer3Note;
 /* D_8018B390 */
-extern s16                         g_SndSELayer3SPUVoice;
+extern s16             g_SndSELayer3SPUVoice;
 /* D_8018B394 */
-extern s16                         g_SndSELayer3KeyedVoice;
+extern s16             g_SndSELayer3KeyedVoice;
 /* D_8018B398 */
-extern s16                         g_SndSELayer3Fine;
+extern s16             g_SndSELayer3Fine;
 /* D_8018B39C */
-extern s16                         g_SndSELayer3VolumeL;
+extern s16             g_SndSELayer3VolumeL;
 /* D_8018B3A0 */
-extern s16                         g_SndSELayer3VolumeR;
+extern s16             g_SndSELayer3VolumeR;
 /* D_8018B3A4 */
-extern s16                         g_SndSELayer3Pan;
+extern s16             g_SndSELayer3Pan;
 /* D_8018B3D8 */
-extern s16                         g_SndSEVolumeL;
+extern s16             g_SndSEVolumeL;
 /* D_8018B3DC */
-extern s16                         g_SndSEVolumeR;
+extern s16             g_SndSEVolumeR;
 /* D_8018B3E0 */
-extern s16                         g_SndSEAliasBank;
+extern s16             g_SndSEAliasBank;
 /* D_8018B3E4 */
-extern s16                         g_SndSELayers;
+extern s16             g_SndSELayers;
 /* D_8018B3E8 */
-extern s16                         g_SndSERetrigger;
+extern s16             g_SndSERetrigger;
 /* D_8018B3EC */
-extern s16                         g_SndSELastRetrigger;
+extern s16             g_SndSELastRetrigger;
 /* D_8018B3F0 */
-extern s16                         g_SndSELastVoice;
+extern s16             g_SndSELastVoice;
 /* D_8018B3F4 */
-extern s16                         g_SndSEUseVolume;
+extern s16             g_SndSEUseVolume;
 /* D_8018B404 */
-extern u16                         g_SndSERecord;
+extern u16             g_SndSERecord;
 /* D_8018B408 */
-extern u16                         g_SndSEBank;
+extern u16             g_SndSEBank;
 /* D_8018B40C */
-extern u16                         g_VABToneOffset;
-extern s32                         D_8018B410;
-extern s32                         D_8018B414;
-extern u16                         D_8018B418;
-extern u16                         D_8018B41A;
+extern u16             g_VABToneOffset;
+extern s32             D_8018B410;
+extern s32             D_8018B414;
+extern u16             D_8018B418;
+extern u16             D_8018B41A;
 /* D_8018B450 */
-extern SpuVoiceAttr                g_SndReservedVoiceAttr;
+extern SpuVoiceAttr    g_SndReservedVoiceAttr;
 /* D_8018B490 */
-extern EmiSectorHeader             g_EmiSectorPosition;
+extern EmiSectorHeader g_EmiSectorPosition;
 /* D_8018B4A0 */
-extern u8                          g_EmiVRAMType;
+extern u8              g_EmiVRAMType;
 /* D_8018B4A4 */
-extern u8                          g_EmiVRAMRow;
+extern u8              g_EmiVRAMRow;
 /* D_8018B4A8 */
-extern u8                          g_EmiVRAMEntryCount;
+extern u8              g_EmiVRAMEntryCount;
 /* D_8018B4AC */
-extern u8                          g_EmiVRAMStep;
-extern u32                         D_8018B4B0;
+extern u8              g_EmiVRAMStep;
+extern u32             D_8018B4B0;
 extern void (*D_8018E7D4)(s16 voice);
 extern void (*D_8018E988)(s16 voice);
-extern s8                      D_8018E98C;
-extern u32                     D_80190C60; /* end of the BSS stup2 clears */
+extern s8  D_8018E98C;
+extern u32 D_80190C60; /* end of the BSS stup2 clears */
 /* D_801C83D8 */
-extern ActorModeCallback       g_ActorModeHandlers[ACTOR_MODE_COUNT];
+extern PORT(const) ActorModeCallback g_ActorModeHandlers[ACTOR_MODE_COUNT];
 /* Ability elements and flags share a 16-bit mask in this image. */
 /* Not volatile: 37 matched SLUS readers keep the pointer in a register across a block (SYS_ProjectPanelQuads at +0xBC), and a volatile cell adds a reload there. */
 extern u8                      D_801F2C18;
@@ -1056,7 +1056,7 @@ static inline void Slus_DrawPanelBox(void) {
 
 s32 SYS_LoadExe(const char* path);
 
-extern Callback g_SndSEReaders[SND_BANK_COUNT];
+extern PORT(const) Callback g_SndSEReaders[SND_BANK_COUNT];
 
 void SYS_ShowFileNotFound(void);
 

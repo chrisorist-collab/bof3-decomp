@@ -297,11 +297,11 @@ extern const ScriptOpCallback g_AreaScriptTests[AREA_SCRIPT_TEST_COUNT]; /* 0x80
 /* D_801821C0 */
 extern PORT(const) ScriptVarOpCallback g_ScriptFlowOperandHandlers[SCRIPT_FLOW_OPERAND_HANDLER_COUNT];
 /* D_80195858 */
-extern char                       g_ItemCapacityFormat[ITEM_CAPACITY_FORMAT_SIZE]; /* 0x80195858 */
+extern char g_ItemCapacityFormat[ITEM_CAPACITY_FORMAT_SIZE]; /* 0x80195858 */
 /* D_80195860 */
-extern char                       g_ActorValueDigitsFormat[ACTOR_VALUE_DIGITS_FORMAT_SIZE]; /* 0x80195860 */
+extern char g_ActorValueDigitsFormat[ACTOR_VALUE_DIGITS_FORMAT_SIZE]; /* 0x80195860 */
 /* D_80195ED4 */
-extern AreaActionStepHandlers     g_AreaActionStepHandlers; /* 0x80195ED4 */
+extern PORT(const) AreaActionStepHandlers g_AreaActionStepHandlers; /* 0x80195ED4 */
 /* D_80195F0C */
 extern char                       g_AreaActionFindFormat[AREA_ACTION_FIND_FORMAT_SIZE]; /* 0x80195F0C */
 /* D_80195F10 */

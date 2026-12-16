@@ -247,26 +247,26 @@ FAKE_ALIAS_DECL(u8 g_GamePrevSelection);
 #define AREA_SCROLL_STEP_COUNT           5
 #define ENCOUNTER_PARTY_ORDER_BYTES      4
 
-extern u8       s_FairyConstructionThresholds[FAIRY_AREA_LIMIT_COUNT]; /* 0x80195FE0 */
+extern u8 s_FairyConstructionThresholds[FAIRY_AREA_LIMIT_COUNT]; /* 0x80195FE0 */
 /* Image-local data, in retail address order. */
 /* D_801C7AC0 */
-extern u8       s_PaletteFadeCounts[PALETTE_FADE_TYPE_COUNT];
+extern u8 s_PaletteFadeCounts[PALETTE_FADE_TYPE_COUNT];
 /* D_801C7AC8 */
-extern u8       s_PaletteFadeDivisors[PALETTE_FADE_TYPE_COUNT];
+extern u8 s_PaletteFadeDivisors[PALETTE_FADE_TYPE_COUNT];
 /* D_801C7AD0 */
-extern u8       s_PaletteFadeScales[PALETTE_FADE_TYPE_COUNT];
+extern u8 s_PaletteFadeScales[PALETTE_FADE_TYPE_COUNT];
 /* D_801C7AD8 */
-extern u8       s_PaletteFadeColorCounts[PALETTE_FADE_TYPE_COUNT];
+extern u8 s_PaletteFadeColorCounts[PALETTE_FADE_TYPE_COUNT];
 /* D_801C7AE0 */
-extern u8       s_PaletteFadeRowDivisors[PALETTE_FADE_TYPE_COUNT];
+extern u8 s_PaletteFadeRowDivisors[PALETTE_FADE_TYPE_COUNT];
 /* D_801C7AE8 */
-extern u8       s_PaletteFadeStrides[PALETTE_FADE_STRIDE_COUNT];
+extern u8 s_PaletteFadeStrides[PALETTE_FADE_STRIDE_COUNT];
 /* D_801C7AF8 */
-extern u8       s_PaletteSlotDivisors[PALETTE_FADE_TYPE_COUNT];
+extern u8 s_PaletteSlotDivisors[PALETTE_FADE_TYPE_COUNT];
 /* D_801C7B00 */
-extern u8       s_PaletteSlotStrides[PALETTE_FADE_TYPE_COUNT];
+extern u8 s_PaletteSlotStrides[PALETTE_FADE_TYPE_COUNT];
 /* D_801C7B08 */
-extern Callback g_GameCampMenuLoad[GAME_CAMP_MENU_STEP_COUNT];
+extern PORT(const) Callback g_GameCampMenuLoad[GAME_CAMP_MENU_STEP_COUNT];
 
 /* D_801C7B14 */
 typedef enum GameMode {
@@ -285,23 +285,23 @@ typedef enum GameMode {
     GAME_MODE_COUNT        = 12,
 } GameMode;
 
-extern Callback      g_GameModeHandlers[GAME_MODE_COUNT];
+extern PORT(const) Callback g_GameModeHandlers[GAME_MODE_COUNT];
 /* D_801C7B44 */
-extern Callback      g_GameMenuStepHandlers[GAME_MENU_STEP_COUNT];
+extern PORT(const) Callback g_GameMenuStepHandlers[GAME_MENU_STEP_COUNT];
 /* D_801C7B50 */
-extern u8            s_DirectionJitters[DIRECTION_JITTER_COUNT];
+extern u8 s_DirectionJitters[DIRECTION_JITTER_COUNT];
 /* D_801C7B54 */
-extern Callback      g_GameBattleStepHandlers[GAME_BATTLE_STEP_COUNT];
+extern PORT(const) Callback g_GameBattleStepHandlers[GAME_BATTLE_STEP_COUNT];
 /* D_801C7B7C */
-extern Callback      g_GameShopStepHandlers[GAME_SHOP_STEP_COUNT];
+extern PORT(const) Callback g_GameShopStepHandlers[GAME_SHOP_STEP_COUNT];
 /* D_801C7B88 */
-extern Callback      g_GameFishingStepHandlers[GAME_FISHING_STEP_COUNT];
+extern PORT(const) Callback g_GameFishingStepHandlers[GAME_FISHING_STEP_COUNT];
 /* D_801C7B98 */
-extern Callback      g_MenuAbilityOpen[GAME_ABILITY_MENU_STEP_COUNT];
+extern PORT(const) Callback g_MenuAbilityOpen[GAME_ABILITY_MENU_STEP_COUNT];
 /* D_801C7BA4 */
-extern Callback      g_GameShisuStepHandlers[GAME_SHISU_STEP_COUNT];
+extern PORT(const) Callback g_GameShisuStepHandlers[GAME_SHISU_STEP_COUNT];
 /* D_801C7BB0 */
-extern Callback      g_GameSceneCameraStepHandlers[GAME_SCENE_CAMERA_STEP_COUNT];
+extern PORT(const) Callback g_GameSceneCameraStepHandlers[GAME_SCENE_CAMERA_STEP_COUNT];
 /* D_801C7BBC */
 extern SpriteRunPart s_MenuLine1Run[MENU_LINE_RUN_PART_COUNT];
 /* D_801C7BC8 */
@@ -311,36 +311,36 @@ extern SpriteRunPart s_MenuLine1FlagRun[MENU_LINE_RUN_PART_COUNT];
 /* D_801C7BE0 */
 extern SpriteRunPart s_MenuLine2FlagRun[MENU_LINE_RUN_PART_COUNT];
 /* D_801C7BEC */
-extern Callback      g_UIPanelModeHandlers[UI_PANEL_MODE_COUNT];
+extern PORT(const) Callback g_UIPanelModeHandlers[UI_PANEL_MODE_COUNT];
 /* D_801C7C00 */
-extern Callback      g_UIPanelStepHandlers[UI_PANEL_STEP_COUNT];
+extern PORT(const) Callback g_UIPanelStepHandlers[UI_PANEL_STEP_COUNT];
 /* D_801C7C0C */
-extern Callback      g_MenuOptionStepHandlers[MENU_OPTION_STEP_COUNT];
+extern PORT(const) Callback g_MenuOptionStepHandlers[MENU_OPTION_STEP_COUNT];
 /* D_801C7C18 */
-extern Callback      g_MenuActionStepHandlers[MENU_ACTION_STEP_COUNT];
+extern PORT(const) Callback g_MenuActionStepHandlers[MENU_ACTION_STEP_COUNT];
 /* D_801C7C24 */
-extern Callback      g_UIPanelTaskStepHandlers[UI_PANEL_TASK_STEP_COUNT];
-extern u8*           g_ItemCategoryLabelPointers[ITEM_CATEGORY_COUNT];
+extern PORT(const) Callback g_UIPanelTaskStepHandlers[UI_PANEL_TASK_STEP_COUNT];
+extern u8* g_ItemCategoryLabelPointers[ITEM_CATEGORY_COUNT];
 #define ACTOR_TYPE_COUNT 187
 /* D_801C7C70 */
-extern Callback g_ActorTypes[ACTOR_TYPE_COUNT];
+extern PORT(const) Callback g_ActorTypes[ACTOR_TYPE_COUNT];
 FAKE_ALIAS_DECL(u8 D_801C7F74[WORLD_MAP_REGION_SPAN_BYTES]);
 /* g_ActorScreenSpriteModeHandlers */
-extern Callback g_ActorScreenSpriteModeHandlers[ACTOR_SCREEN_SPRITE_MODE_COUNT];
+extern PORT(const) Callback g_ActorScreenSpriteModeHandlers[ACTOR_SCREEN_SPRITE_MODE_COUNT];
 /* D_801C809C */
-extern u8       s_ActorScreenSpriteScripts[ACTOR_SCREEN_SPRITE_SCRIPT_COUNT];
+extern u8 s_ActorScreenSpriteScripts[ACTOR_SCREEN_SPRITE_SCRIPT_COUNT];
 /* g_ActorScreenSpriteTypeHandlers */
-extern Callback g_ActorScreenSpriteTypeHandlers[ACTOR_SCREEN_SPRITE_TYPE_COUNT];
+extern PORT(const) Callback g_ActorScreenSpriteTypeHandlers[ACTOR_SCREEN_SPRITE_TYPE_COUNT];
 /* g_ActorScreenSpriteDriftModeHandlers */
-extern Callback g_ActorScreenSpriteDriftModeHandlers[ACTOR_SCREEN_SPRITE_MODE_COUNT];
+extern PORT(const) Callback g_ActorScreenSpriteDriftModeHandlers[ACTOR_SCREEN_SPRITE_MODE_COUNT];
 /* g_ActorScreenSpriteDriftTypeHandlers */
-extern Callback g_ActorScreenSpriteDriftTypeHandlers[ACTOR_SCREEN_SPRITE_TYPE_COUNT];
+extern PORT(const) Callback g_ActorScreenSpriteDriftTypeHandlers[ACTOR_SCREEN_SPRITE_TYPE_COUNT];
 /* D_801C80E0 */
-extern Callback g_CameraAnglePanModeHandlers[CAMERA_ANGLE_PAN_MODE_COUNT];
+extern PORT(const) Callback g_CameraAnglePanModeHandlers[CAMERA_ANGLE_PAN_MODE_COUNT];
 /* D_801C80EC */
-extern Callback g_CameraZoomPanModeHandlers[CAMERA_ZOOM_PAN_MODE_COUNT];
+extern PORT(const) Callback g_CameraZoomPanModeHandlers[CAMERA_ZOOM_PAN_MODE_COUNT];
 /* D_801C80F8 */
-extern Callback g_ActorTossModeHandlers[ACTOR_TOSS_MODE_COUNT];
+extern PORT(const) Callback g_ActorTossModeHandlers[ACTOR_TOSS_MODE_COUNT];
 
 /* Launch of a tossed actor: initial vertical speed and the gravity pulling it back, both 16.16. */
 typedef struct ActorToss {
@@ -352,7 +352,7 @@ ASSERT_SIZE(ActorToss, 0x8);
 
 extern ActorToss s_ActorTossArcs[ACTOR_TOSS_ARC_COUNT];
 /* D_801C8120 */
-extern Callback  g_ActorAnimOnceModeHandlers[ACTOR_ANIM_ONCE_MODE_COUNT];
+extern PORT(const) Callback g_ActorAnimOnceModeHandlers[ACTOR_ANIM_ONCE_MODE_COUNT];
 
 /* D_801C812C */
 /* The modes of a rock actor (ACTOR_TYPE_ROCK), selected by header.mode. */
@@ -366,9 +366,9 @@ typedef enum ActorRockMode {
     ACTOR_ROCK_MODE_COUNT
 } ActorRockMode;
 
-extern Callback g_ActorRockModeHandlers[ACTOR_ROCK_MODE_COUNT];
+extern PORT(const) Callback g_ActorRockModeHandlers[ACTOR_ROCK_MODE_COUNT];
 /* D_801C8144 */
-extern Callback g_ActorProjectileModeHandlers[ACTOR_PROJECTILE_MODE_COUNT];
+extern PORT(const) Callback g_ActorProjectileModeHandlers[ACTOR_PROJECTILE_MODE_COUNT];
 
 /* D_801C8154 */
 /* The modes of a block actor (ACTOR_TYPE_BLOCK), selected by header.mode. */
@@ -380,29 +380,29 @@ typedef enum ActorBlockMode {
     ACTOR_BLOCK_MODE_COUNT
 } ActorBlockMode;
 
-extern Callback g_ActorBlockModeHandlers[ACTOR_BLOCK_MODE_COUNT];
+extern PORT(const) Callback g_ActorBlockModeHandlers[ACTOR_BLOCK_MODE_COUNT];
 /* g_ActorDebrisModeHandlers */
-extern Callback g_ActorDebrisModeHandlers[ACTOR_DEBRIS_MODE_COUNT];
+extern PORT(const) Callback g_ActorDebrisModeHandlers[ACTOR_DEBRIS_MODE_COUNT];
 /* g_ActorDebrisBurstStepHandlers */
-extern Callback g_ActorDebrisBurstStepHandlers[ACTOR_DEBRIS_BURST_STEP_COUNT];
+extern PORT(const) Callback g_ActorDebrisBurstStepHandlers[ACTOR_DEBRIS_BURST_STEP_COUNT];
 /* D_801C818C */
-extern u8       s_AreaSEIds[ACTOR_DEBRIS_AREA_COUNT];
+extern u8 s_AreaSEIds[ACTOR_DEBRIS_AREA_COUNT];
 /* g_ActorDebrisHopStepHandlers */
-extern Callback g_ActorDebrisHopStepHandlers[ACTOR_DEBRIS_HOP_STEP_COUNT];
+extern PORT(const) Callback g_ActorDebrisHopStepHandlers[ACTOR_DEBRIS_HOP_STEP_COUNT];
 /* g_ActorDebrisRainStepHandlers */
-extern Callback g_ActorDebrisRainStepHandlers[ACTOR_DEBRIS_RAIN_STEP_COUNT];
+extern PORT(const) Callback g_ActorDebrisRainStepHandlers[ACTOR_DEBRIS_RAIN_STEP_COUNT];
 /* g_ActorDebrisFallStepHandlers */
-extern Callback g_ActorDebrisFallStepHandlers[ACTOR_DEBRIS_FALL_STEP_COUNT];
+extern PORT(const) Callback g_ActorDebrisFallStepHandlers[ACTOR_DEBRIS_FALL_STEP_COUNT];
 /* g_ActorDebrisDriftStepHandlers */
-extern Callback g_ActorDebrisDriftStepHandlers[ACTOR_DEBRIS_DRIFT_STEP_COUNT];
+extern PORT(const) Callback g_ActorDebrisDriftStepHandlers[ACTOR_DEBRIS_DRIFT_STEP_COUNT];
 /* D_801C81C0 */
-extern Callback g_ActorFacingCheckModeHandlers[ACTOR_FACING_CHECK_MODE_COUNT];
+extern PORT(const) Callback g_ActorFacingCheckModeHandlers[ACTOR_FACING_CHECK_MODE_COUNT];
 /* D_801C81CC */
-extern Callback g_ActorValuePopupModeHandlers[ACTOR_VALUE_POPUP_MODE_COUNT];
+extern PORT(const) Callback g_ActorValuePopupModeHandlers[ACTOR_VALUE_POPUP_MODE_COUNT];
 #define TASK_MODE_COUNT 105
-extern Callback g_TaskModeHandlers[TASK_MODE_COUNT];
+extern PORT(const) Callback g_TaskModeHandlers[TASK_MODE_COUNT];
 /* D_801C8380 */
-extern u8       s_EntityModes[GAME_ENTRY_MODE_COUNT];
+extern u8 s_EntityModes[GAME_ENTRY_MODE_COUNT];
 
 typedef struct ScriptSelectorSpec {
     u8 script_id;
@@ -417,27 +417,27 @@ extern u16                g_WorldMapEntryAreaIds[WORLD_MAP_ENTRY_AREA_COUNT];
 extern ScriptSelectorSpec g_ScriptSelectorSpecs[SCRIPT_SELECTOR_SPEC_COUNT];
 /* D_801C8404 */
 #define ENTITY_ROUTE_DIR_COUNT 4
-extern u8       s_EntityRouteIndices[FACING_COUNT][ENTITY_ROUTE_DIR_COUNT];
-extern u16      g_ActorFacingAngles[FACING_COUNT];
+extern u8  s_EntityRouteIndices[FACING_COUNT][ENTITY_ROUTE_DIR_COUNT];
+extern u16 g_ActorFacingAngles[FACING_COUNT];
 /* D_801C8434 */
-extern Callback g_GameFadeWhiteStepHandlers[GAME_FADE_WHITE_STEP_COUNT];
+extern PORT(const) Callback g_GameFadeWhiteStepHandlers[GAME_FADE_WHITE_STEP_COUNT];
 /* D_801C843C */
-extern Callback g_GameFadeBlackStepHandlers[GAME_FADE_BLACK_STEP_COUNT];
+extern PORT(const) Callback g_GameFadeBlackStepHandlers[GAME_FADE_BLACK_STEP_COUNT];
 /* D_801C8444 */
-extern u8       s_ScriptOpcodeLengths[SETUP_SCRIPT_OPCODE_COUNT];
+extern u8 s_ScriptOpcodeLengths[SETUP_SCRIPT_OPCODE_COUNT];
 /* D_801C84A4 */
-extern Callback g_SceneStepHandlers[SCENE_STEP_COUNT];
+extern PORT(const) Callback g_SceneStepHandlers[SCENE_STEP_COUNT];
 /* D_801C84AC */
-extern u8       s_EventFlagsReset[EVENT_FLAGS_RESET_COUNT];
+extern u8 s_EventFlagsReset[EVENT_FLAGS_RESET_COUNT];
 #define SCENE_EVENT_COUNT         64
 #define WORLD_MAP_REGION_COUNT    11
 #define SCENE_ACTOR_HANDLER_COUNT 66
 /* D_801C84BC */
-extern Callback           g_SceneEvents[SCENE_EVENT_COUNT];
+extern PORT(const) Callback g_SceneEvents[SCENE_EVENT_COUNT];
 /* D_801C85BC */
-extern u8                 s_ScenarioStateStepArgs[SCENARIO_STATE_STEP_ARG_COUNT];
+extern u8 s_ScenarioStateStepArgs[SCENARIO_STATE_STEP_ARG_COUNT];
 /* D_801C85C4 */
-extern Callback           g_WorldMapGuides[WORLD_MAP_REGION_COUNT];
+extern PORT(const) Callback g_WorldMapGuides[WORLD_MAP_REGION_COUNT];
 /* D_801C85F0 */
 extern SceneActorCallback g_SceneObjects[SCENE_ACTOR_HANDLER_COUNT];
 
@@ -445,68 +445,68 @@ extern SceneActorCallback g_SceneObjects[SCENE_ACTOR_HANDLER_COUNT];
 #define TALK_MESSAGE_CHAR_COUNT 11
 
 /* D_801C87D8 */
-extern u8       s_TalkMessageIds[TALK_MESSAGE_ROW_COUNT][TALK_MESSAGE_CHAR_COUNT];
+extern u8 s_TalkMessageIds[TALK_MESSAGE_ROW_COUNT][TALK_MESSAGE_CHAR_COUNT];
 /* D_801C87FC */
-extern u8       s_ActorScriptLengths[BYTE_VALUE_COUNT];
+extern u8 s_ActorScriptLengths[BYTE_VALUE_COUNT];
 /* D_801C88FC */
-extern Callback g_ScriptTintLightenStepHandlers[SCRIPT_TINT_STEP_COUNT];
+extern PORT(const) Callback g_ScriptTintLightenStepHandlers[SCRIPT_TINT_STEP_COUNT];
 /* D_801C8904 */
-extern Callback g_ScriptTintDarkenStepHandlers[SCRIPT_TINT_STEP_COUNT];
+extern PORT(const) Callback g_ScriptTintDarkenStepHandlers[SCRIPT_TINT_STEP_COUNT];
 /* D_801C8938 */
-extern u8       g_FindZenny[FIND_ZENNY_COUNT];
+extern u8  g_FindZenny[FIND_ZENNY_COUNT];
 /* D_801C93F8 */
-extern u8*      g_ItemCategoryIds[ITEM_CATEGORY_COUNT];
+extern u8* g_ItemCategoryIds[ITEM_CATEGORY_COUNT];
 /* D_801C9408 */
-extern u8*      g_ItemCategoryCounts[ITEM_CATEGORY_COUNT];
-extern u8       D_801CA624[GAME_ZERO_PAD_BYTES];
+extern u8* g_ItemCategoryCounts[ITEM_CATEGORY_COUNT];
+extern u8  D_801CA624[GAME_ZERO_PAD_BYTES];
 /* D_801CD050 */
-extern u8       s_ItemSpriteIds[ITEM_SPRITE_ID_COUNT];
+extern u8  s_ItemSpriteIds[ITEM_SPRITE_ID_COUNT];
 /* D_801CD060 */
-extern u8       s_ItemIconIds[ITEM_ICON_ID_COUNT];
+extern u8  s_ItemIconIds[ITEM_ICON_ID_COUNT];
 /* D_801CD06C */
-extern u8       s_RouteStepScratch[ROUTE_STEP_SCRATCH_COUNT];
+extern u8  s_RouteStepScratch[ROUTE_STEP_SCRATCH_COUNT];
 /* D_801CD08C */
-extern s8       s_EntityPlacementOffsets[ENTITY_PLACEMENT_OFFSET_COUNT];
+extern s8  s_EntityPlacementOffsets[ENTITY_PLACEMENT_OFFSET_COUNT];
 #define PARTY_LEADER_MODE_COUNT 15
 /* D_801CD0AC */
-extern Callback g_PartyLeaderModeHandlers[PARTY_LEADER_MODE_COUNT];
+extern PORT(const) Callback g_PartyLeaderModeHandlers[PARTY_LEADER_MODE_COUNT];
 /* D_801CD0E8 */
-extern Callback g_PartyLeaderStepHandlers[PARTY_LEADER_STEP_COUNT];
+extern PORT(const) Callback g_PartyLeaderStepHandlers[PARTY_LEADER_STEP_COUNT];
 /* D_801CD0F4 */
-extern u16      g_AreaExitSounds[AREA_EXIT_SOUND_COUNT];
+extern u16 g_AreaExitSounds[AREA_EXIT_SOUND_COUNT];
 /* D_801CD0FC */
-extern Callback g_GameLeaderSwitchStepHandlers[GAME_LEADER_SWITCH_STEP_COUNT];
+extern PORT(const) Callback g_GameLeaderSwitchStepHandlers[GAME_LEADER_SWITCH_STEP_COUNT];
 /* D_801CD110 */
-extern Callback g_GameMenuRunStepHandlers[GAME_MENU_RUN_STEP_COUNT];
+extern PORT(const) Callback g_GameMenuRunStepHandlers[GAME_MENU_RUN_STEP_COUNT];
 /* D_801CD118 */
-extern Callback g_GameBattleGatherStepHandlers[GAME_BATTLE_GATHER_STEP_COUNT];
+extern PORT(const) Callback g_GameBattleGatherStepHandlers[GAME_BATTLE_GATHER_STEP_COUNT];
 /* D_801CD120 */
-extern Callback g_ActorLeaderExamineStepHandlers[ACTOR_LEADER_EXAMINE_STEP_COUNT];
+extern PORT(const) Callback g_ActorLeaderExamineStepHandlers[ACTOR_LEADER_EXAMINE_STEP_COUNT];
 /* D_801CD130 */
-extern Callback g_AreaClimbStepHandlers[AREA_CLIMB_STEP_COUNT];
+extern PORT(const) Callback g_AreaClimbStepHandlers[AREA_CLIMB_STEP_COUNT];
 /* D_801CD140 */
-extern Callback g_AreaClimbMountStepHandlers[AREA_CLIMB_MOUNT_STEP_COUNT];
+extern PORT(const) Callback g_AreaClimbMountStepHandlers[AREA_CLIMB_MOUNT_STEP_COUNT];
 /* D_801CD154 */
-extern Callback g_AreaClimbDismountStepHandlers[AREA_CLIMB_DISMOUNT_STEP_COUNT];
+extern PORT(const) Callback g_AreaClimbDismountStepHandlers[AREA_CLIMB_DISMOUNT_STEP_COUNT];
 #define PERSONAL_ACTION_COUNT 19
 /* D_801CD164 */
-extern Callback g_PersonalActions[PERSONAL_ACTION_COUNT];
+extern PORT(const) Callback g_PersonalActions[PERSONAL_ACTION_COUNT];
 /* D_801CD1B0 */
-extern Callback g_AreaSearchStepHandlers[AREA_SEARCH_STEP_COUNT];
+extern PORT(const) Callback g_AreaSearchStepHandlers[AREA_SEARCH_STEP_COUNT];
 /* D_801CD1B8 */
-extern u8       s_EncounterStepThresholds[ENCOUNTER_STEP_THRESHOLD_COUNT];
+extern u8 s_EncounterStepThresholds[ENCOUNTER_STEP_THRESHOLD_COUNT];
 /* D_801CD1C8 */
-extern u8       s_MenuBattlerTypes[MENU_BATTLER_TYPE_COUNT];
+extern u8 s_MenuBattlerTypes[MENU_BATTLER_TYPE_COUNT];
 /* D_801CD1CC */
-extern u8       s_RouteSlotAlternates[CHAR_ID_SLOT_COUNT];
+extern u8 s_RouteSlotAlternates[CHAR_ID_SLOT_COUNT];
 /* D_801CD1D8 */
-extern Callback g_PersonalActionHandlers[PERSONAL_ACTION_COUNT];
+extern PORT(const) Callback g_PersonalActionHandlers[PERSONAL_ACTION_COUNT];
 /* D_801CD226 */
-extern u8       g_WorldMapBattlefieldContexts[WORLD_MAP_BATTLEFIELD_CONTEXT_BYTES];
+extern u8 g_WorldMapBattlefieldContexts[WORLD_MAP_BATTLEFIELD_CONTEXT_BYTES];
 /* D_801CD29C */
-extern u8       s_AreaScenePositions[AREA_SCENE_POSITION_BYTE_COUNT];
+extern u8 s_AreaScenePositions[AREA_SCENE_POSITION_BYTE_COUNT];
 /* D_801CD2A4 */
-extern u8       s_AreaCellTypes[AREA_CELL_TYPE_COUNT];
+extern u8 s_AreaCellTypes[AREA_CELL_TYPE_COUNT];
 
 /* The steps of mode 2 of the leader and follower (header.step), the rows of g_PartyMoveStepHandlers. */
 typedef enum PartyMoveStep {
@@ -540,48 +540,48 @@ typedef enum PartyLadderTransit {
 } PartyLadderTransit;
 
 /* D_801CD2B0 */
-extern Callback g_PartyMoveStepHandlers[PARTY_MOVE_STEP_COUNT];
+extern PORT(const) Callback g_PartyMoveStepHandlers[PARTY_MOVE_STEP_COUNT];
 /* D_801CD2D4 */
-extern Callback g_PartyScriptWalkStepHandlers[PARTY_SCRIPT_WALK_STEP_COUNT];
+extern PORT(const) Callback g_PartyScriptWalkStepHandlers[PARTY_SCRIPT_WALK_STEP_COUNT];
 /* D_801CD2EC */
-extern Callback g_PartyFadeInStepHandlers[PARTY_FADE_IN_STEP_COUNT];
+extern PORT(const) Callback g_PartyFadeInStepHandlers[PARTY_FADE_IN_STEP_COUNT];
 /* D_801CD2F4 */
-extern Callback g_PartyJumpStepHandlers[PARTY_JUMP_STEP_COUNT];
+extern PORT(const) Callback g_PartyJumpStepHandlers[PARTY_JUMP_STEP_COUNT];
 /* D_801CD308 */
-extern Callback g_PartyLadderTransits[PARTY_LADDER_TRANSIT_COUNT];
+extern PORT(const) Callback g_PartyLadderTransits[PARTY_LADDER_TRANSIT_COUNT];
 /* D_801CD310 */
-extern Callback g_PartyLadderUpStepHandlers[PARTY_LADDER_UP_STEP_COUNT];
+extern PORT(const) Callback g_PartyLadderUpStepHandlers[PARTY_LADDER_UP_STEP_COUNT];
 /* D_801CD330 */
-extern Callback g_PartyLadderDownStepHandlers[PARTY_LADDER_DOWN_STEP_COUNT];
+extern PORT(const) Callback g_PartyLadderDownStepHandlers[PARTY_LADDER_DOWN_STEP_COUNT];
 /* D_801CD358 */
-extern Callback g_PartyWalkTransitStepHandlers[PARTY_WALK_TRANSIT_STEP_COUNT];
+extern PORT(const) Callback g_PartyWalkTransitStepHandlers[PARTY_WALK_TRANSIT_STEP_COUNT];
 /* D_801CD36C */
-extern Callback g_PartyCellWalkStepHandlers[PARTY_CELL_WALK_STEP_COUNT];
+extern PORT(const) Callback g_PartyCellWalkStepHandlers[PARTY_CELL_WALK_STEP_COUNT];
 /* D_801CD374 */
-extern Callback g_PartyFallThroughStepHandlers[PARTY_FALL_THROUGH_STEP_COUNT];
+extern PORT(const) Callback g_PartyFallThroughStepHandlers[PARTY_FALL_THROUGH_STEP_COUNT];
 /* D_801CD37C */
-extern Callback g_PartyFloorDamageStepHandlers[PARTY_FLOOR_DAMAGE_STEP_COUNT];
-extern u8       D_801CD384[ROUTE_STEP_BYTES];
+extern PORT(const) Callback g_PartyFloorDamageStepHandlers[PARTY_FLOOR_DAMAGE_STEP_COUNT];
+extern u8 D_801CD384[ROUTE_STEP_BYTES];
 #define PARTY_FOLLOWER_MODE_COUNT 15
 /* D_801CD404 */
-extern Callback g_PartyFollowerModeHandlers[PARTY_FOLLOWER_MODE_COUNT];
+extern PORT(const) Callback g_PartyFollowerModeHandlers[PARTY_FOLLOWER_MODE_COUNT];
 /* D_801CD440 */
-extern Callback g_PartyFollowerStepHandlers[PARTY_FOLLOWER_STEP_COUNT];
+extern PORT(const) Callback g_PartyFollowerStepHandlers[PARTY_FOLLOWER_STEP_COUNT];
 /* D_801CD448 */
-extern Callback g_AreaClimbFollowerStepHandlers[AREA_CLIMB_FOLLOWER_STEP_COUNT];
+extern PORT(const) Callback g_AreaClimbFollowerStepHandlers[AREA_CLIMB_FOLLOWER_STEP_COUNT];
 /* D_801CD458 */
 /* D_801CD460 */
 #define BATTLE_START_OFFSET_COUNT 12
 #define CAMERA_DIR_COUNT          4
-extern Cell2    s_BattleStartOffsets[BATTLE_START_OFFSET_COUNT];
+extern Cell2   s_BattleStartOffsets[BATTLE_START_OFFSET_COUNT];
 /* D_801CD478 */
-extern u8       s_BattleScrollFacings[CAMERA_DIR_COUNT];
+extern u8      s_BattleScrollFacings[CAMERA_DIR_COUNT];
 /* D_801CD47C */
-extern Vec2S32  g_PartyAnchorOffsets[CAMERA_DIR_COUNT];
+extern Vec2S32 g_PartyAnchorOffsets[CAMERA_DIR_COUNT];
 /* D_801CD480 */
-extern s32      g_PartyAnchorOffsetsY;
+extern s32     g_PartyAnchorOffsetsY;
 /* D_801CD49C */
-extern Callback g_GameGatherModeHandlers[GAME_GATHER_MODE_COUNT];
+extern PORT(const) Callback g_GameGatherModeHandlers[GAME_GATHER_MODE_COUNT];
 #define SCENARIO_COUNT 20 /* SCENA00 to SCENA19 */
 
 /* D_801CD4C0 */
@@ -591,10 +591,10 @@ extern Callback* g_ScenarioDispatchHandlers[SCENARIO_COUNT];
 /* D_801CD560 */
 extern u8        s_AreaProbeCellCodes[AREA_PLACEMENT_CELL_CODE_COUNT];
 /* D_801CD568 */
-extern Callback  g_AreaScrollModeHandlers[AREA_SCROLL_MODE_COUNT];
+extern PORT(const) Callback g_AreaScrollModeHandlers[AREA_SCROLL_MODE_COUNT];
 /* D_801CD570 */
-extern Callback  g_AreaScrollStepHandlers[AREA_SCROLL_STEP_COUNT];
-extern u8        D_801CD584[ROUTE_STEP_ALT_BYTES];
+extern PORT(const) Callback g_AreaScrollStepHandlers[AREA_SCROLL_STEP_COUNT];
+extern u8 D_801CD584[ROUTE_STEP_ALT_BYTES];
 /* D_801CD5BC */
 /* D_801CD770 */
 #define BOSS_ARCHIVE_SLOT_COUNT 42

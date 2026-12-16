@@ -3,8 +3,8 @@
 
 /* func_80198AC4 */
 MATCH void Game_SceneCameraUpdate(void) {
-    Callback* entry;
-    Callback  handler;
+    PORT(const) Callback* entry;
+    Callback              handler;
 
     entry   = &g_GameSceneCameraStepHandlers[g_GameEntrySubstate];
     handler = *entry;
