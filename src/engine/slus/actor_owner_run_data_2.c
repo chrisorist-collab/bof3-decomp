@@ -281,11 +281,9 @@ const WindowTextRow g_UIPresetRowLayouts[UI_PRESET_ROW_LAYOUT_COUNT] = {
     {8, 2, 30},
 };
 
-static const u16 s_gap_8017F972 = 0;
-
 /* Table of 200 pointers into overlay memory (0x801F....), indexed by g_GameAreaId in the emi/etc/game/00 and emi/scenario/scena00/00 consumers. */
 /* D_8017F974 */
-AreaLoad* const g_AreaLoads[AREA_COUNT] = {
+AreaLoad* const g_AreaLoads[AREA_COUNT] ALIGNED(4) = {
     HOOK_AREA_LOAD_REF(0, D_801F3FF8),   HOOK_AREA_LOAD_REF(1, D_801F41D0),   HOOK_AREA_LOAD_REF(2, D_801F3A84),
     HOOK_AREA_LOAD_REF(3, D_801F3340),   HOOK_AREA_LOAD_REF(4, D_801F3988),   HOOK_AREA_LOAD_REF(5, D_801F3A90),
     HOOK_AREA_LOAD_REF(6, D_801F3210),   HOOK_AREA_LOAD_REF(7, D_801F35B0),   HOOK_AREA_LOAD_REF(8, D_801F53AC),

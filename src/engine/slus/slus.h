@@ -257,7 +257,7 @@ ASSERT_SIZE(MessageChoiceMotion, 0x04);
 
 /* Row of the g_UIPresetRowLayouts panel table. */
 typedef struct {
-    s16 col_offset;
+    u16 col_offset;
     s16 row_offset;
     s16 scale;
 } WindowTextRow;
@@ -545,20 +545,14 @@ extern const u16                  g_SpriteCellHeights[SPRITE_CELL_HEIGHT_COUNT];
 extern const u32                  g_AreaCellSideParts[AREA_CELL_SIDE_PART_COUNT];
 /* D_8017F8F0 */
 extern const BundleOpcodeCallback g_BundleOpcodes[BUNDLE_OPCODE_COUNT];
-extern u8                         D_8017F91C;
-extern u8                         D_8017F91D;
 /* D_8017F930 */
 extern const u16                  g_UIMessagePanelOrigins[UI_MESSAGE_PANEL_ORIGIN_HALVES];
 /* D_8017F944 */
 extern const ScreenOrigin         g_UIPresetPanelOrigins[UI_PRESET_PANEL_ORIGIN_COUNT];
-/* D_8017F946 */
-extern u16                        g_UIPresetPanelOriginsY;
 /* D_8017F960 */
 extern const WindowTextRow        g_UIPresetRowLayouts[UI_PRESET_ROW_LAYOUT_COUNT];
 /* D_8017F962 */
 extern PanelRowWindow             g_UIPresetRowOffsets[UI_PRESET_ROW_LAYOUT_COUNT];
-/* D_8017F964 */
-extern s16                        g_UIPresetRowScales;
 extern StoredEncounterZone        g_AreaEncounterZones[MAP_ZONE_COUNT];
 /* D_80181164 */
 extern StoredEncounterZone* const g_EncounterZones[MAP_ZONE_LIST_COUNT];
@@ -1035,10 +1029,9 @@ void        UI_PanelUpdateMode(void);
 FAKE_ALIAS_DECL(
     const BundleOpcodeCallback g_BundleRecordOpcodes
         [BUNDLE_RECORD_OPCODE_COUNT]); /* interior of g_BundleOpcodes (index 3); a separate symbol keeps Area_BundleRunRecords matching */
-extern u8 D_8017F90D;
 /* func_801A17A0 */
-s32       Actor_StartMessage(ScriptState* entry_record);
-void      func_801D0C04(void);
+s32  Actor_StartMessage(ScriptState* entry_record);
+void func_801D0C04(void);
 
 /* Pause or replay the sequence player for the selected sound entry. */
 static inline void Snd_ToggleSequencePlayer(void (*action)(short, short), s32 cue_id) {

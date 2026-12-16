@@ -14,7 +14,6 @@ MATCH void UI_MessageDrawPresetRows(void) {
     PanelRowIndex* rowp;
     u8*            cursor;
     s32            row;
-    s32            table_offset;
     s32            i;
 
     state  = (u8*)&g_UIMessageState.cursor;
@@ -24,15 +23,13 @@ MATCH void UI_MessageDrawPresetRows(void) {
         rowp = (PanelRowIndex*)(state + (DECOMP_OFFSETOF(MessageState, window.panel_index) -
                                          DECOMP_OFFSETOF(MessageState, cursor)));
         do {
-            row          = rowp->row;
-            table_offset = row * 6;
-            panel        = g_UIPanelCurrent;
-            cursor =
-                UI_TextDrawAt((*(u16*)((u8*)&g_UIPresetRowLayouts + table_offset) + (panel->pos.vx >> 4)) & HALF_MASK,
-                              (*(u16*)((u8*)&g_UIPresetRowOffsets + table_offset) + (panel->pos.vy >> 4) +
-                               *(s16*)((u8*)&g_UIPresetRowScales + table_offset) * i) &
-                                  HALF_MASK,
-                              cursor);
+            row    = rowp->row;
+            panel  = g_UIPanelCurrent;
+            cursor = UI_TextDrawAt((g_UIPresetRowLayouts[row].col_offset + (panel->pos.vx >> 4)) & HALF_MASK,
+                                   ((u16)g_UIPresetRowLayouts[row].row_offset + (panel->pos.vy >> 4) +
+                                    g_UIPresetRowLayouts[row].scale * i) &
+                                       HALF_MASK,
+                                   cursor);
             i++;
         } while (rowp->count >= i);
     }

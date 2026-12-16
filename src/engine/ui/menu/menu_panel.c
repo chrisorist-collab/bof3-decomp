@@ -134,14 +134,14 @@ MATCH void UI_MessageOpenPanel(void) {
         g_UIPanelCurrent->v.box.w = 0x78;
         g_UIPanelCurrent->v.box.h = 0x36;
         task                      = g_UIPanelCurrent;
-        task->pos.vx              = (((u8*)&D_8017F91C)[*flags * 2] + 60) * 16;
-        next_y                    = ((u8*)&D_8017F91D)[*flags * 2] + 0x1B;
+        task->pos.vx              = (g_UIPanelOrigins[1][*flags].x + 60) * 16;
+        next_y                    = g_UIPanelOrigins[1][*flags].y + 0x1B;
     } else {
         g_UIPanelCurrent->v.box.w = 0xC8;
         g_UIPanelCurrent->v.box.h = 0x36;
         task                      = g_UIPanelCurrent;
-        task->pos.vx              = (((u8*)&g_UIPanelOrigins)[*flags * 2] + 100) * 16;
-        next_y                    = ((u8*)&D_8017F90D)[*flags * 2] + 0x1B;
+        task->pos.vx              = (g_UIPanelOrigins[0][*flags].x + 100) * 16;
+        next_y                    = g_UIPanelOrigins[0][*flags].y + 0x1B;
     }
     task->pos.vy = next_y * 16;
 
@@ -231,8 +231,7 @@ MATCH void UI_MessageDrawPanel(void) {
     MenuPanelTask* task;
     task = g_UIPanelCurrent;
     if (!(task->flags & 0x1)) {
-        UI_WindowDrawPanelBox(task->pos.vx >> 4, task->pos.vy >> 4, (u8)(task->u.grow.w >> 4),
-                              (u8)(task->u.grow.h >> 4));
+        UI_WindowDrawPanelBox(task->pos.vx >> 4, task->pos.vy >> 4, task->u.grow.w >> 4, task->u.grow.h >> 4);
     }
     UI_MessageUpdateLayout();
 }
@@ -352,7 +351,7 @@ MATCH void UI_MessageUpdatePresetPanel(void) {
     table.steps[g_UIPanelCurrent->state]();
 }
 
-/* Sets the menu panel's position from the g_UIPresetPanelOrigins/g_UIPresetPanelOriginsY lookup keyed by the g_UIPanelPlacement byte, packs the panel's window fields and advances its state byte. */
+/* Sets the menu panel's position from the g_UIPresetPanelOrigins lookup keyed by the g_UIPanelPlacement byte, packs the panel's window fields and advances its state byte. */
 /* func_80159A90 */
 MATCH void UI_MessageOpenPresetPanel(void) {
     /* FAKE: pins panel to v1. */
@@ -364,10 +363,10 @@ MATCH void UI_MessageOpenPresetPanel(void) {
     mode  = &g_UIPanelPlacement;
     panel = g_UIPanelCurrent;
 
-    x             = *(u16*)((u8*)&g_UIPresetPanelOrigins + (*mode * 4));
+    x             = g_UIPresetPanelOrigins[*mode].x;
     panel->pos.vx = ((x + 35) << 4);
 
-    y                          = *(u16*)((u8*)&g_UIPresetPanelOriginsY + (FAKE_VOLATILE(u8, *mode) * 4));
+    y                          = ((ScreenOrigin*)g_UIPresetPanelOrigins)[FAKE_VOLATILE(u8, *mode)].y;
     panel->u.grow.width_delta  = 0xE3;
     panel->u.grow.height_delta = 0x66;
     panel->u.grow.w            = 0;
