@@ -24,16 +24,16 @@ MATCH static void Shisu_UpdateToppingScale(void) {
     u8* green;
     u8* blue;
 
-    g_ShisuToppingScale = g_ShisuScales[g_ShisuIngredients.topping_size];
-    saved[0]            = g_ShisuToppingR;
-    saved[1]            = g_ShisuToppingG;
-    saved[2]            = g_ShisuToppingB;
-    if (g_ShisuToppingR > g_ShisuIngredients.used[3] * 3) {
-        g_ShisuToppingR -= g_ShisuIngredients.used[3] * 3;
+    g_ShisuToppingActor.scale.x = g_ShisuScales[g_ShisuIngredients.topping_size];
+    saved[0]                    = g_ShisuToppingActor.tint.rgb.r;
+    saved[1]                    = g_ShisuToppingActor.tint.rgb.g;
+    saved[2]                    = g_ShisuToppingActor.tint.rgb.b;
+    if (g_ShisuToppingActor.tint.rgb.r > g_ShisuIngredients.used[3] * 3) {
+        g_ShisuToppingActor.tint.rgb.r -= g_ShisuIngredients.used[3] * 3;
     } else {
-        g_ShisuToppingR = 0;
+        g_ShisuToppingActor.tint.rgb.r = 0;
     }
-    green = &g_ShisuToppingG;
+    green = &g_ShisuToppingActor.tint.rgb.g;
     if (0xFF - *green > g_ShisuIngredients.used[3] * 3) {
         shade  = *green + g_ShisuIngredients.used[3] * 3;
         *green = shade;
@@ -41,16 +41,16 @@ MATCH static void Shisu_UpdateToppingScale(void) {
         shade  = -1;
         *green = shade;
     }
-    blue = &g_ShisuToppingB;
+    blue = &g_ShisuToppingActor.tint.rgb.b;
     if (*blue > g_ShisuIngredients.used[3] * 3) {
         *blue -= g_ShisuIngredients.used[3] * 3;
     } else {
         *blue = 0;
     }
     Shisu_DrawDishModel(&g_ShisuToppingActor);
-    g_ShisuToppingR = saved[0];
-    g_ShisuToppingG = saved[1];
-    g_ShisuToppingB = saved[2];
+    g_ShisuToppingActor.tint.rgb.r = saved[0];
+    g_ShisuToppingActor.tint.rgb.g = saved[1];
+    g_ShisuToppingActor.tint.rgb.b = saved[2];
 }
 
 /* func_801D2C0C */
@@ -66,20 +66,20 @@ MATCH void Menu_DoNothing(void) {
 MATCH void Shisu_TurnBaseRight(void) {
     s32* angle;
 
-    angle = &g_ShisuBaseAngle;
+    angle = &g_ShisuBaseActor.angle.z;
     *angle += 0x20;
     Shisu_UpdateBaseScale();
 }
 
 /* func_801D2C84 */
 MATCH void Shisu_TurnBaseStep(void) {
-    s32* angle = &g_ShisuBaseAngle;
+    s32* angle = &g_ShisuBaseActor.angle.z;
 
     if ((*angle & ANGLE_MASK) != 0) {
-        *angle     = (*angle + 0x40) & 0xFC0;
-        D_801DA04E = 0;
+        *angle                   = (*angle + 0x40) & 0xFC0;
+        g_ShisuBaseActor.vars[3] = 0;
     } else {
-        D_801DA04E = 1;
+        g_ShisuBaseActor.vars[3] = 1;
     }
     Shisu_UpdateBaseScale();
 }
@@ -89,14 +89,14 @@ MATCH void Shisu_DropBase(void) {
     s32* p;
     s32  h;
 
-    p = &D_801DA084;
+    p = &g_ShisuBaseActor.pos.z.fixed;
     *p += 0x200000;
     h = Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
     if ((h << 16) < *p) {
-        *p         = TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY));
-        D_801DA04E = 1;
+        *p                       = TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY));
+        g_ShisuBaseActor.vars[3] = 1;
     } else {
-        D_801DA04E = 0;
+        g_ShisuBaseActor.vars[3] = 0;
     }
     Shisu_UpdateBaseScale();
 }
@@ -119,20 +119,20 @@ MATCH void Shisu_ToppingIdle(void) {
 MATCH void Shisu_TurnToppingLeft(void) {
     s32* angle;
 
-    angle = &g_ShisuToppingAngle;
+    angle = &g_ShisuToppingActor.angle.z;
     *angle -= 0x20;
     Shisu_UpdateToppingScale();
 }
 
 /* func_801D2E20 */
 MATCH void Shisu_TurnToppingStep(void) {
-    s32* angle = &g_ShisuToppingAngle;
+    s32* angle = &g_ShisuToppingActor.angle.z;
 
     if ((*angle & ANGLE_MASK) != 0) {
-        *angle     = (*angle - 0x40) & 0xFC0;
-        D_801DA0C6 = 0;
+        *angle                      = (*angle - 0x40) & 0xFC0;
+        g_ShisuToppingActor.vars[3] = 0;
     } else {
-        D_801DA0C6 = 1;
+        g_ShisuToppingActor.vars[3] = 1;
     }
     Shisu_UpdateToppingScale();
 }
@@ -143,15 +143,15 @@ MATCH void Shisu_ToppingFall(void) {
     s32  target;
     s32  delta;
 
-    target = TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)) + g_ShisuBaseScale * 0xA00;
+    target = TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)) + g_ShisuBaseActor.scale.x * 0xA00;
     delta  = TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)) + SHISU_HEIGHT_BIAS - target;
-    follow = &D_801DA0FC;
+    follow = &g_ShisuToppingActor.pos.z.fixed;
     *follow -= delta / 16;
     if (*follow < target) {
-        *follow    = target;
-        D_801DA0C6 = 1;
+        *follow                     = target;
+        g_ShisuToppingActor.vars[3] = 1;
     } else {
-        D_801DA0C6 = 0;
+        g_ShisuToppingActor.vars[3] = 0;
     }
     Shisu_UpdateToppingScale();
 }
@@ -165,7 +165,7 @@ MATCH void Shisu_ToppingHold(void) {
 MATCH void Shisu_TurnToppingRight(void) {
     s32* angle;
 
-    angle = &g_ShisuToppingAngle;
+    angle = &g_ShisuToppingActor.angle.z;
     *angle += 0x20;
     Shisu_UpdateToppingScale();
 }

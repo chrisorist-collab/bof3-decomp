@@ -180,32 +180,30 @@ g_ShisuSeasoningRatioScore = { addr = 0x801DA038, size = 0x4, source = "Seasonin
 g_ShisuRoundScore = { addr = 0x801DA03C, size = 0x4, source = "Round count component score in Shisu_ScoreDish." }
 g_ShisuBalanceScore = { addr = 0x801DA040, size = 0x4, source = "Ingredient balance component score in Shisu_ScoreDish." }
 g_ShisuDishScore = { addr = 0x801DA044, type = "s32", size = 0x4, source = "Score percent of the finished dish: Shisu_ScoreDish computes it and Shisu_End grades it." }
-g_ShisuBaseActor = { addr = 0x801DA048, size = 0x34, source = "Actor instance for the Shisu base dish model." }
-g_ShisuBaseX = { addr = 0x801DA07C, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.pos.x.fixed of the base model." }
-g_ShisuBaseY = { addr = 0x801DA080, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.pos.y.fixed of the base model." }
-g_ShisuBaseScale = { addr = 0x801DA088, type = "s32", size = 0x4, source = "Scale of the shisu base model, from g_ShisuScales; the topping settles at its height plus scale * 0xA00." }
-g_ShisuBaseScaleFlag = { addr = 0x801DA090, type = "u8", size = 0x1, source = "Shisu_InitModels sets Actor.scale_flag of the base model." }
-D_801DA098 = { addr = 0x801DA098, type = "s32", size = 0x4, source = "Scratch word assigned the record value read by func_801D27BC." }
-D_801DA09C = { addr = 0x801DA09C, type = "s32", size = 0x4, source = "Scratch pointer assigned and reloaded by func_801D27BC during the first scroll-height setup." }
-g_ShisuBase = { addr = 0x801DA0A5, type = "s8", size = 0x3, source = "The base model's red, green and blue tint; vinegar used shifts it while drawing." }
-g_ShisuBaseR = { addr = 0x801DA0A5, type = "u8", size = 0x1, alias = true, source = "The base model's red tint as its own global, for func_801D2978; the same byte as g_ShisuBase[0]." }
-g_ShisuBaseG = { addr = 0x801DA0A6, type = "u8", size = 0x1, alias = true, source = "The base model's green tint; the same byte as g_ShisuBase[1]." }
-g_ShisuBaseB = { addr = 0x801DA0A7, type = "u8", size = 0x1, alias = true, source = "The base model's blue tint; the same byte as g_ShisuBase[2]." }
-g_ShisuBaseAngleX = { addr = 0x801DA0AC, type = "s32", size = 0x4, alias = true, source = "Shisu_InitModels sets Actor.angle.x of the base model." }
-g_ShisuBaseAngleY = { addr = 0x801DA0B0, type = "s32", size = 0x4, alias = true, source = "Shisu_InitModels sets Actor.angle.y of the base model." }
-g_ShisuBaseAngle = { addr = 0x801DA0B4, type = "s32", size = 0x4, source = "12-bit turn angle of the shisu base model: each frame adds 0x20, and a stop snaps it to a multiple of 0x40." }
-g_ShisuToppingActor = { addr = 0x801DA0C0, size = 0x34, source = "Actor instance for the Shisu topping model." }
-g_ShisuToppingX = { addr = 0x801DA0F4, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.pos.x.fixed of the topping model." }
-g_ShisuToppingY = { addr = 0x801DA0F8, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.pos.y.fixed of the topping model." }
-g_ShisuToppingScale = { addr = 0x801DA100, type = "u32", size = 0x4, source = "Scale of the shisu topping model, g_ShisuScales[topping_size]." }
-g_ShisuToppingScaleFlag = { addr = 0x801DA108, type = "u8", size = 0x1, source = "Shisu_InitModels sets Actor.scale_flag of the topping model." }
-D_801DA110 = { addr = 0x801DA110, type = "s32", size = 0x4, source = "Scratch word assigned the record value read by func_801D27BC during the second setup." }
-D_801DA114 = { addr = 0x801DA114, type = "s32", size = 0x4, source = "Scratch pointer assigned and reloaded by func_801D27BC during the second scroll-height setup." }
-g_ShisuTopping = { addr = 0x801DA11D, type = "s8", size = 0x3, source = "The topping model's red, green and blue tint; horseradish used shifts it while drawing." }
-g_ShisuToppingR = { addr = 0x801DA11D, type = "u8", size = 0x1, alias = true, source = "The topping model's red tint as its own global, for func_801D2ADC; the same byte as g_ShisuTopping[0]." }
-g_ShisuToppingG = { addr = 0x801DA11E, type = "u8", size = 0x1, alias = true, source = "The topping model's green tint as its own global, for func_801D2ADC; the same byte as g_ShisuTopping[1]." }
-g_ShisuToppingB = { addr = 0x801DA11F, type = "u8", size = 0x1, alias = true, source = "The topping model's blue tint as its own global, for func_801D2ADC; the same byte as g_ShisuTopping[2]." }
-g_ShisuToppingAngleX = { addr = 0x801DA124, type = "s32", size = 0x4, alias = true, source = "Shisu_InitModels sets Actor.angle.x of the topping model." }
-g_ShisuToppingAngleY = { addr = 0x801DA128, type = "s32", size = 0x4, alias = true, source = "Shisu_InitModels sets Actor.angle.y of the topping model." }
-g_ShisuToppingAngle = { addr = 0x801DA12C, type = "s32", size = 0x4, source = "12-bit turn angle of the shisu topping model: each frame adds or subtracts 0x20, and a stop snaps it to a multiple of 0x40." }
+g_ShisuBaseActor = { addr = 0x801DA048, type = "ActorBase", size = 0x74, source = "ActorBase instance for the Shisu base dish model." }
+g_ShisuBaseX = { addr = 0x801DA07C, type = "s32", size = 0x4, alias = true, source = "Alias for g_ShisuBaseActor.pos.x.fixed." }
+g_ShisuBaseY = { addr = 0x801DA080, type = "s32", size = 0x4, alias = true, source = "Alias for g_ShisuBaseActor.pos.y.fixed." }
+g_ShisuBaseScale = { addr = 0x801DA088, type = "s32", size = 0x4, alias = true, source = "Alias for g_ShisuBaseActor.scale.x." }
+g_ShisuBaseScaleFlag = { addr = 0x801DA090, type = "u8", size = 0x1, alias = true, source = "Alias for g_ShisuBaseActor.scale_flag." }
+g_ShisuBaseScript = { addr = 0x801DA098, type = "u8*", size = 0x4, alias = true, source = "Alias for g_ShisuBaseActor.script." }
+g_ShisuBaseRange = { addr = 0x801DA09C, type = "s32*", size = 0x4, alias = true, source = "Alias for g_ShisuBaseActor.range_54." }
+g_ShisuBaseR = { addr = 0x801DA0A5, type = "u8", size = 0x1, alias = true, source = "Alias for g_ShisuBaseActor.tint.rgb.r." }
+g_ShisuBaseG = { addr = 0x801DA0A6, type = "u8", size = 0x1, alias = true, source = "Alias for g_ShisuBaseActor.tint.rgb.g." }
+g_ShisuBaseB = { addr = 0x801DA0A7, type = "u8", size = 0x1, alias = true, source = "Alias for g_ShisuBaseActor.tint.rgb.b." }
+g_ShisuBaseAngleX = { addr = 0x801DA0AC, type = "s32", size = 0x4, alias = true, source = "Alias for g_ShisuBaseActor.angle.x." }
+g_ShisuBaseAngleY = { addr = 0x801DA0B0, type = "s32", size = 0x4, alias = true, source = "Alias for g_ShisuBaseActor.angle.y." }
+g_ShisuBaseAngle = { addr = 0x801DA0B4, type = "s32", size = 0x4, alias = true, source = "Alias for g_ShisuBaseActor.angle.z." }
+g_ShisuToppingActor = { addr = 0x801DA0C0, type = "ActorBase", size = 0x74, source = "ActorBase instance for the Shisu topping model." }
+g_ShisuToppingX = { addr = 0x801DA0F4, type = "s32", size = 0x4, alias = true, source = "Alias for g_ShisuToppingActor.pos.x.fixed." }
+g_ShisuToppingY = { addr = 0x801DA0F8, type = "s32", size = 0x4, alias = true, source = "Alias for g_ShisuToppingActor.pos.y.fixed." }
+g_ShisuToppingScale = { addr = 0x801DA100, type = "u32", size = 0x4, alias = true, source = "Alias for g_ShisuToppingActor.scale.x." }
+g_ShisuToppingScaleFlag = { addr = 0x801DA108, type = "u8", size = 0x1, alias = true, source = "Alias for g_ShisuToppingActor.scale_flag." }
+g_ShisuToppingScript = { addr = 0x801DA110, type = "u8*", size = 0x4, alias = true, source = "Alias for g_ShisuToppingActor.script." }
+g_ShisuToppingRange = { addr = 0x801DA114, type = "s32*", size = 0x4, alias = true, source = "Alias for g_ShisuToppingActor.range_54." }
+g_ShisuToppingR = { addr = 0x801DA11D, type = "u8", size = 0x1, alias = true, source = "Alias for g_ShisuToppingActor.tint.rgb.r." }
+g_ShisuToppingG = { addr = 0x801DA11E, type = "u8", size = 0x1, alias = true, source = "Alias for g_ShisuToppingActor.tint.rgb.g." }
+g_ShisuToppingB = { addr = 0x801DA11F, type = "u8", size = 0x1, alias = true, source = "Alias for g_ShisuToppingActor.tint.rgb.b." }
+g_ShisuToppingAngleX = { addr = 0x801DA124, type = "s32", size = 0x4, alias = true, source = "Alias for g_ShisuToppingActor.angle.x." }
+g_ShisuToppingAngleY = { addr = 0x801DA128, type = "s32", size = 0x4, alias = true, source = "Alias for g_ShisuToppingActor.angle.y." }
+g_ShisuToppingAngle = { addr = 0x801DA12C, type = "s32", size = 0x4, alias = true, source = "Alias for g_ShisuToppingActor.angle.z." }
 D_801F501C = { addr = 0x801F501C, type = "s32", size = 0x4, source = "Pointer cell read by func_801D27BC; its value points to the record whose words 1 and 3 the function reads." }

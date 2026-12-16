@@ -140,7 +140,7 @@ MATCH void Battle_RebuildFormBattler(void) {
             }
         }
         g_UIPanelTasks[1].v.gauge.slot = g_Battle.party_count;
-        g_UIPanelTasks[1].pos.vx       = s_BattleBattlerStepIds[g_Battle.party_count + 0x2B];
+        g_UIPanelTasks[1].pos.vx       = g_BattlePartyGaugePanelX[g_Battle.party_count - 1];
         for (i = 1; i < g_Battle.party_count; i++) {
             g_BattleEffects[(u8)Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 0x11)].target.party = &g_Game.members[i];
         }

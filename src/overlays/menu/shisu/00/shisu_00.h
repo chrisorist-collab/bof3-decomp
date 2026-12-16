@@ -102,19 +102,7 @@ extern u8                 g_MenuClockColon[];
 extern u8*                g_MenuCommandLabels[];
 extern u8                 g_MenuCommandRows[][5];
 extern u8*                g_MenuAbilityListNames[];
-/* D_801DA088 */
-extern s32                g_ShisuBaseScale;
-extern s32                D_801DA098;
-/* The two work pointers retail stores and then re-reads; volatile keeps the reload. */
-extern s32* volatile D_801DA09C;
-/* D_801DA0B4 */
-extern s32 g_ShisuBaseAngle;
-extern s32 D_801DA0FC;
-extern s32 D_801DA110;
-extern s32* volatile D_801DA114;
-/* D_801DA12C */
-extern s32  g_ShisuToppingAngle;
-extern s32* D_801F501C;
+extern s32*               D_801F501C;
 
 extern const char g_MenuInventoryCountFormat[];
 
@@ -162,25 +150,9 @@ extern s32              g_ShisuRoundScore;
 extern s32              g_ShisuBalanceScore;
 extern s32              g_ShisuDishScore;
 /* D_801DA048 */
-extern Actor            g_ShisuBaseActor;
-extern u8               D_801DA04E;
-extern s32              D_801DA084;
-/* D_801DA0A5 */
-extern s8               g_ShisuBase[3];
-extern u8               g_ShisuBaseR;
-extern u8               g_ShisuBaseG;
-extern u8               g_ShisuBaseB;
+extern ActorBase        g_ShisuBaseActor;
 /* D_801DA0C0 */
-extern Actor            g_ShisuToppingActor;
-extern u8               D_801DA0C6;
-/* D_801DA100 */
-extern u32              g_ShisuToppingScale;
-/* kept: Shisu_UpdateToppingScale reads the tint bytes as three globals; one array shares their base register and leaves it eight bytes short. */
-/* D_801DA11D */
-extern s8               g_ShisuTopping[3];
-extern u8               g_ShisuToppingR;
-extern u8               g_ShisuToppingG;
-extern u8               g_ShisuToppingB;
+extern ActorBase        g_ShisuToppingActor;
 
 void Menu_DrawClutStrip(u8 clut_index);
 

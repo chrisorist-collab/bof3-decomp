@@ -16,7 +16,8 @@ MATCH void Battle_UpdateScreenFlash(void) {
 MATCH void Battle_StartScreenFlash(void) {
     BattleEffect* slot;
 
-    Battle_QueueEvent(1, 0, 0, 30, BATTLER_IS_PLAYER(g_Battle.active_battler) ? D_801EB05B : D_801EB068);
+    Battle_QueueEvent(1, 0, 0, 30,
+                      BATTLER_IS_PLAYER(g_Battle.active_battler) ? s_BattleActionNames[7] : s_BattleActionNames[8]);
     slot                 = g_BattleActiveEffect;
     g_BattleMessageState = 1;
     slot->arg.count      = 2;
@@ -94,7 +95,7 @@ MATCH static void Battle_StartPoseActor(void) {
     SELF(PartyMember)->sheet_page   = 0x1D;
     SELF(PartyMember)->sheet_row    = 0;
     SELF(PartyMember)->active_flags = 0x84;
-    SELF(PartyMember)->clut_select  = D_801EB4A4[SELF(PartyMember)->fade.vars] + 0xB0;
+    SELF(PartyMember)->clut_select  = g_BattlePoseActorCluts[SELF(PartyMember)->fade.vars] + 0xB0;
     SELF(PartyMember)->palette_8bit = 0;
     work                            = SELF(PartyMember);
     work->rotation                  = 0;
@@ -111,7 +112,7 @@ MATCH static void Battle_StartPoseActor(void) {
         SELF(PartyMember)->mirror = 0;
     }
     SELF(PartyMember)->header.mode = SELF(PartyMember)->header.mode + 1;
-    table                          = D_801EB4B0 + (SELF(PartyMember)->fade.vars << 1);
+    table                          = g_BattlePoseActorScripts + (SELF(PartyMember)->fade.vars << 1);
     Script_Select(table[SELF(PartyMember)->facing >> 1]);
     Area_AddActor();
 }

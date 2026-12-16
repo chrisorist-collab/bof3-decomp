@@ -252,7 +252,7 @@ MATCH void Battle_PlaceEnemyPanel(void) {
     enemy_slot    = panel->v.gauge.slot - BATTLE_PARTY_CHARACTERS_COUNT;
     base          = g_BattleEnemyBattlers[enemy_slot].screen_x + g_BattleEnemyBattlers[enemy_slot].panel_offset_x;
     type          = g_BattleEnemyBattlers[enemy_slot].facing;
-    adj           = ((type == 0) || (type == 3)) ? D_801EAEA4[0] : D_801EAEA4[2];
+    adj           = ((type == 0) || (type == 3)) ? g_BattlePanelScrollOffsetsX[0] : g_BattlePanelScrollOffsetsX[2];
     panel->pos.vx = base + adj;
     /* FAKE: without the barrier the first address load uses a3 instead of a2. */
     FAKE_BARRIER();
@@ -379,7 +379,7 @@ MATCH void Battle_MovePanel(void) {
     facing        = g_Game.members[index].facing;
     character_id  = g_Game.members[index].chr.character_id;
     panel->pos.vx = g_Game.members[index].screen_x.signed_value + g_BattlePanelOffsets[character_id][facing].x +
-                    (facing == 0 || facing == 3 ? D_801EAEA4[0] : D_801EAEA4[2]);
+                    (facing == 0 || facing == 3 ? g_BattlePanelScrollOffsetsX[0] : g_BattlePanelScrollOffsetsX[2]);
 
     g_UIPanelCurrent->pos.vy = g_Game.members[g_UIPanelCurrent->v.gauge.slot].screen_y.value +
                                g_BattlePanelOffsets[character_id][facing].y + 12;

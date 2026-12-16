@@ -217,7 +217,7 @@ MATCH void Battle_OpenPanels(void) {
             first                                                  = g_Game.members[battler].facing;
             panel_x = g_Game.members[battler].screen_x.value +
                       g_BattlePanelOffsets[g_Game.members[battler].chr.character_id][first].x;
-            panel_x = D_801EAEA4[(g_Battle.scroll_dir & 0xFE) ^ 0x2] + panel_x;
+            panel_x = g_BattlePanelScrollOffsetsX[(g_Battle.scroll_dir & 0xFE) ^ 0x2] + panel_x;
             D_80148332[MENU_PANEL_BATTLER_FIRST + battler].x_02 = panel_x;
             /* The y lookup reloads the row bytes; the x store may have changed them. */
             panel_y = g_Game.members[battler].screen_y.value +

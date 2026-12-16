@@ -180,7 +180,7 @@ MATCH void Battle_ShowMessage(PartyMember* member) {
     table = g_TextVariables[15];
     SYS_CopyString(table, member->chr.name, CHARACTER_NAME_LENGTH);
     if (g_Battle.preemptive_turn_active != 0u) {
-        strcat((char*)table, (char*)D_801EB00D);
+        strcat((char*)table, (char*)s_BattleActionNames[1]);
     }
     Battle_SetSlotEvent(0u, 1u, 1u, 0u, GAME_NONE, table);
 }

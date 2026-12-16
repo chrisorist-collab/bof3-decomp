@@ -1136,7 +1136,7 @@ MATCH void Battle_PartyStartCast(void) {
         if (!(g_AbilityTraits[g_Battle.action_id].mask & BATTLE_ABILITY_ATTACK_POSE)) {
             work = g_Game.current;
             if (work->u.turn.action_flags.value & BATTLER_ACTION_DRAGON_FORM) {
-                SELF(PartyMember)->arg.vars = D_801EB23C[g_Battle.dragon_form];
+                SELF(PartyMember)->arg.vars = g_BattleDragonFormStepIds[g_Battle.dragon_form];
             } else {
                 SELF(PartyMember)->arg.vars = g_BattleCharacterStepIds[work->chr.character_id];
             }

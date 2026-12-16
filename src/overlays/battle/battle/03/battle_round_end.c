@@ -193,7 +193,8 @@ MATCH void Battle_TurnEnd(void) {
                 flags                = g_BattleEnemyBattlers[slot].turn.damage_flags.value;
                 g_BattleCalcStats[1] = g_BattleEnemyBattlers[slot].stats;
             }
-            Battle_QueueEvent(1, 0, 0, 0xF, (flags & BATTLER_DAMAGE_REPRISAL) ? (u8*)&D_801EB08F : (u8*)&D_801EB04E);
+            Battle_QueueEvent(1, 0, 0, 0xF,
+                              (flags & BATTLER_DAMAGE_REPRISAL) ? s_BattleActionNames[11] : s_BattleActionNames[6]);
             g_BattleMessageState    = 1;
             g_Battle.phase.step     = 0;
             g_Battle.phase.sub_step = 1;

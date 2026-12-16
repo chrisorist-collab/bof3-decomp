@@ -552,7 +552,8 @@ g_BattleResultWriteBackSubStepHandlers = { addr = 0x801EAD20, type = "Callback",
 g_BattleFrameBevels = { addr = 0x801EAD30, type = "BattleFrameBevel", size = 0x120, source = "the top and bottom bevel of each window frame, as quad offsets; Battle_DrawFrameBevel reads bevel * 0x10 bytes" }
 g_BattleWindowSizes = { addr = 0x801EAE50, type = "u16", size = 0x44, source = "Width and height pairs for battle window tiles." }
 g_BattleWindowHeights = { addr = 0x801EAE52, type = "u16", alias = true, source = "Interior alias of g_BattleWindowSizes for tile height words." }
-s_BattlePanelOffsets = { addr = 0x801EAE94, type = "Vec2U8", size = 0x1C, source = "Battle panel positions." }
+s_BattlePanelOffsets = { addr = 0x801EAE94, type = "Vec2U8", size = 0x10, source = "Battle panel positions." }
+g_BattlePanelScrollOffsetsX = { addr = 0x801EAEA4, type = "s8", size = 0xC, source = "Horizontal battle panel offsets indexed by facing or scroll direction." }
 g_BattleCommandLabels = { addr = 0x801EAEB0, type = "u32", size = 0x38, source = "Three-letter captions for the seven radial battle command buttons." }
 g_BattleCommandFrames = { addr = 0x801EAEE8, type = "BattlePanelFrame", size = 0x38, source = "Screen origins and frame geometry for the seven battle command buttons." }
 g_BattlePartyPanelX = { addr = 0x801EAF27, type = "u8", size = 0x3, source = "Horizontal origin of the battle party status panel by party count." }
@@ -587,7 +588,8 @@ g_BattlePartyKnockoutStepHandlers = { addr = 0x801EB1F4, type = "Callback", size
 g_BattlePartyKnockoutPhaseHandlers = { addr = 0x801EB210, type = "Callback", size = 0x8, source = "sub-phase table indexed by unk_04 in Battle_PartyRunKnockoutPhase" }
 g_BattlePartyHPChangeStepHandlers = { addr = 0x801EB218, type = "Callback", size = 0xC, source = "phase table indexed by unk_03 in Battle_PartyRunHPChange" }
 g_BattlePartyCastStepHandlers = { addr = 0x801EB224, type = "Callback", size = 0xC, source = "step table indexed by header.step in Battle_PartyRunCast" }
-g_BattleCharacterStepIds = { addr = 0x801EB230, type = "u8", size = 0x28, source = "Step id of each character (0x28 entries) that func_801E16B4 stores in the task byte 0x09 by character_id." }
+g_BattleCharacterStepIds = { addr = 0x801EB230, type = "u8", size = 0xC, source = "Step id of each character stored in task byte 0x09 by character_id." }
+g_BattleDragonFormStepIds = { addr = 0x801EB23C, type = "u8", size = 0x1C, source = "Step id of each dragon form stored in task byte 0x09 by dragon_form." }
 g_BattlePartyActionStepHandlers = { addr = 0x801EB258, type = "Callback", size = 0x14, source = "step table indexed by header.step in Battle_PartyRunAction" }
 g_BattlePartyMode10StepHandlers = { addr = 0x801EB26C, type = "Callback", size = 0x8, source = "step table indexed by header.step in Battle_PartyRunMode10" }
 g_BattlePartyItemStepHandlers = { addr = 0x801EB274, type = "Callback", size = 0x8, source = "step table indexed by header.step in Battle_PartyRunItem" }
@@ -611,7 +613,10 @@ g_BattleEnemyHPChangeStepHandlers = { addr = 0x801EB454, type = "Callback", size
 g_BattleEnemyCastStepHandlers = { addr = 0x801EB460, type = "Callback", size = 0xC, source = "step table indexed by header.step in Battle_EnemyUpdateCast" }
 g_BattleEnemyActionStepHandlers = { addr = 0x801EB46C, type = "Callback", size = 0xC, source = "step table indexed by header.step in Battle_EnemyUpdateAction" }
 g_BattleEnemyEscapeStepHandlers = { addr = 0x801EB478, type = "Callback", size = 0xC, source = "step table indexed by header.step in Battle_EnemyRunEscapeStep" }
-s_BattleBattlerStepIds = { addr = 0x801EB494, type = "u8", size = 0x30, source = "Step ids of the battlers." }
+s_BattleBattlerStepIds = { addr = 0x801EB494, type = "u8", size = 0x10, source = "Step ids of the battlers." }
+g_BattlePoseActorCluts = { addr = 0x801EB4A4, type = "u8", size = 0xC, source = "CLUT offsets added to 0xB0 for battle pose actors." }
+g_BattlePoseActorScripts = { addr = 0x801EB4B0, type = "u8", size = 0x10, source = "Script pairs indexed by battle pose actor slot." }
+g_BattlePartyGaugePanelX = { addr = 0x801EB4C0, type = "u8", size = 0x4, source = "Panel X positions indexed by active party count minus one." }
 g_BattleSavedFormAP = { addr = 0x801EB4C8, type = "u16", size = 0x2, source = "Saved character AP across dragon form rebuild and restore." }
 g_BattleSavedFormStatus = { addr = 0x801EB4CC, size = 0x2, source = "Saved character status across dragon form rebuild and restore." }
 g_BattleSavedFormDamageFlags = { addr = 0x801EB4D0, size = 0x4, source = "Saved battler damage flags across dragon form rebuild and restore." }

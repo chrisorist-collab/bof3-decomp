@@ -21,7 +21,7 @@ MATCH u32 Battle_ApplyDamage(u8 attacker_slot, u8 target_slot) {
     if (BATTLER_IS_PLAYER(target_slot)) {
         if (g_Game.members[target_slot].u.turn.damage_flags.value & BATTLER_DAMAGE_HURT_REACTION) {
             damage = g_Game.members[target_slot].chr.hp;
-            Battle_QueueEvent(1, 0, 0, 30, D_801EB075);
+            Battle_QueueEvent(1, 0, 0, 30, s_BattleActionNames[9]);
             g_BattleMessageState = 1;
             g_Game.members[target_slot].u.turn.damage_flags.value &= ~BATTLER_DAMAGE_HURT_REACTION;
         }
@@ -47,7 +47,7 @@ MATCH u32 Battle_ApplyDamage(u8 attacker_slot, u8 target_slot) {
         if ((ENEMY_COMBATANT(target_slot).turn.damage_flags.value & BATTLER_DAMAGE_HURT_REACTION) &&
             ENEMY_COMBATANT(target_slot).hp <= 32767) {
             damage = ENEMY_COMBATANT(target_slot).hp;
-            Battle_QueueEvent(1, 0, 0, 30, D_801EB075);
+            Battle_QueueEvent(1, 0, 0, 30, s_BattleActionNames[9]);
             g_BattleMessageState = 1;
             ENEMY_COMBATANT(target_slot).turn.damage_flags.value &= ~BATTLER_DAMAGE_HURT_REACTION;
         }
