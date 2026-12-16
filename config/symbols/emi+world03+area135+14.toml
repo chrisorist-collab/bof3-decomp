@@ -3,6 +3,7 @@ D_801448EE = { addr = 0x801448EE, type = "s16", size = 0x2, alias = true, source
 UI_WindowDrawPanelBox = { addr = 0x80159B9C, type = "func", source = "Draws a window panel box at x, y of w by h tiles: a dark translucent tile, the window texture in the current style over it, a grey outline and a darker line outside each edge. The resident image owns the body." }
 UI_WindowDrawBoxOutline = { addr = 0x80159FA0, type = "func", source = "Draws the grey outline of the box at x, y of width by height: a closed line strip one pixel outside it, then its left edge again as a line. The resident image owns the body." }
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
+g_AreaDecimalFormat = { addr = 0x801F2C04, type = "char", size = 0x8, source = "Decimal format string (%d) used by Black Ship panel text." }
 jtbl_801F2C0C = { addr = 0x801F2C0C, type = "Callback", size = 0x80, source = "The switch table of func_801F529C: 32 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2C8C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_BlackShipBeamStart = { addr = 0x801F2CD0, type = "func", source = "Copies g_PartyActors[args[0]].range_54, clears timer, and sets mode 1." }
@@ -77,6 +78,7 @@ Area_BlackShipIsInRange = { addr = 0x801F603C, type = "func", source = "Actor_Is
 Area_BlackShipTestPartyInZone = { addr = 0x801F60E0, type = "func", source = "true when a party member stands in the zone cells" }
 Area_BlackShipSetCameraTarget = { addr = 0x801F6168, type = "func", source = "Sets the camera speed from the low half of value and the scroll target to the party in area135." }
 Area_BlackShipOpenMessage = { addr = 0x801F61A8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
+g_AreaBlackShipBeamModeHandlers = { addr = 0x801F61F8, type = "Callback", size = 0x8, source = "Mode dispatch table for the Black Ship beam effect." }
 g_AreaBlackShipMarkersModeHandlers = { addr = 0x801F6200, type = "Callback", size = 0x10, source = "table Area_BlackShipMarkersUpdate dispatches by its mode, step or sub-step index" }
 g_AreaBlackShipPanelModeHandlers = { addr = 0x801F6218, type = "Callback", size = 0x18, source = "table Area_BlackShipPanelUpdate dispatches by its mode, step or sub-step index" }
 g_AreaBlackShipGateStepHandlers = { addr = 0x801F6258, type = "Callback", size = 0x14, source = "table Area_BlackShipGateUpdate dispatches by its mode, step or sub-step index" }

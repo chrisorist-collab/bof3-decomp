@@ -17,7 +17,7 @@ MATCH static void BMagic_VigorTask(void) {
     for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {
         if (BMAGIC_EFFECT_SLOTS[i].header.flags & BMAGIC_EFFECT_IN_USE) {
             saved                 = g_BattleEffectBattler;
-            D_801F20DC            = &BMAGIC_EFFECT_SLOTS[i];
+            g_BMagicVigorSparkle  = &BMAGIC_EFFECT_SLOTS[i];
             g_BattleEffectBattler = BMAGIC_EFFECT_SLOTS[i].battler;
             BMagic_VigorSlotUpdate();
             g_BattleEffectBattler = saved;

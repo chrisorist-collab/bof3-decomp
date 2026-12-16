@@ -96,7 +96,7 @@ MATCH static BMagicStreakSegment* BMagic_UtmostAttackAllocStreak(void) {
     BMagicStreakSegment* record;
     u8                   index;
 
-    record = D_801EF2A8;
+    record = g_BMagicUtmostAttackStreaks;
     for (index = 0; index < 128; index++, record++) {
         if (record->active == 0) {
             return record;
@@ -110,7 +110,7 @@ MATCH static void BMagic_UtmostAttackClearStreaks(void) {
     BMagicStreakSegment* record;
     u8                   index;
 
-    record = D_801EF2A8;
+    record = g_BMagicUtmostAttackStreaks;
     index  = 0;
     do {
         record->active = 0;
@@ -150,7 +150,7 @@ MATCH static u8 BMagic_UtmostAttackDrawStreaks(void) {
     GFX_ADD_LAYER_DRAW_MODE(BMAGIC_LAYER_OVER_BATTLERS,
                             GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x2C0, 0x100) & HALF_MASK);
     func_801AFE18();
-    for (record = D_801EF2A8, i = 0; i < 128; record++, i++) {
+    for (record = g_BMagicUtmostAttackStreaks, i = 0; i < 128; record++, i++) {
         if (record->active != 0) {
             BMagic_UtmostAttackDrawStreak(record);
             drawn = 1;

@@ -54,9 +54,9 @@ MATCH static void BMagic_MonopolizeStarPlace(void) {
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(*angle_cell), 0x8000);
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
         entry                          = RANDOM_MASK(7) * 3;
-        SELF(PartyMember)->tint.rgb.r  = D_801EF700[entry];
-        SELF(PartyMember)->tint.rgb.g  = D_801EF700[entry + 1];
-        SELF(PartyMember)->tint.rgb.b  = D_801EF700[entry + 2];
+        SELF(PartyMember)->tint.rgb.r  = g_BMagicMonopolizeTintColors[entry];
+        SELF(PartyMember)->tint.rgb.g  = g_BMagicMonopolizeTintColors[entry + 1];
+        SELF(PartyMember)->tint.rgb.b  = g_BMagicMonopolizeTintColors[entry + 2];
         SELF(PartyMember)->vars[2]     = 0x80;
         SELF(PartyMember)->vars[5]     = -8;
         SELF(PartyMember)->arg.count   = 1;

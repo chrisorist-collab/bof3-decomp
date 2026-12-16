@@ -67,7 +67,7 @@ MATCH static void BMagic_DeathUpdateMode(void) {
     BMagicOrbit* work;
 
     work = g_BMagicOrbit;
-    D_801EF9C0[work->header.mode]();
+    g_BMagicDeathModeHandlers[work->header.mode]();
 }
 
 /* func_801EEF24 */

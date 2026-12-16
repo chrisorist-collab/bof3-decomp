@@ -258,7 +258,7 @@ MATCH void BMagic_TsunamiRingsStart(void) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        D_801F00B0[i] = 0;
+        g_BMagicTsunamiRingFrames[i] = 0;
     }
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->header.step += 1;
@@ -308,9 +308,9 @@ MATCH static void BMagic_TsunamiRingsDraw(void) {
             SELF(PartyMember)->param.timer = j;
             SELF(PartyMember)->timer       = slot;
             work                           = SELF(PartyMember);
-            work->pos.x.fixed              = g_BattleEnemyBattlers[i].pos.x.fixed + D_801F008C[j].x;
-            work->pos.y.fixed              = g_BattleEnemyBattlers[i].pos.y.fixed + D_801F008C[j].y;
-            work->pos.z.fixed              = g_BattleEnemyBattlers[i].pos.z.fixed + D_801F008C[j].z;
+            work->pos.x.fixed              = g_BattleEnemyBattlers[i].pos.x.fixed + g_BMagicTsunamiRingOffsets[j].x;
+            work->pos.y.fixed              = g_BattleEnemyBattlers[i].pos.y.fixed + g_BMagicTsunamiRingOffsets[j].y;
+            work->pos.z.fixed              = g_BattleEnemyBattlers[i].pos.z.fixed + g_BMagicTsunamiRingOffsets[j].z;
             BMagic_TsunamiRingSetMatrix();
             BMagic_TsunamiRingDrawQuads();
             PopMatrix();
@@ -324,9 +324,9 @@ MATCH static void BMagic_TsunamiRingsDraw(void) {
             SELF(PartyMember)->param.timer = j;
             SELF(PartyMember)->timer       = i;
             work                           = SELF(PartyMember);
-            work->pos.x.fixed              = g_Game.members[i].pos.x.fixed + D_801F008C[j].x;
-            work->pos.y.fixed              = g_Game.members[i].pos.y.fixed + D_801F008C[j].y;
-            work->pos.z.fixed              = g_Game.members[i].pos.z.fixed + D_801F008C[j].z;
+            work->pos.x.fixed              = g_Game.members[i].pos.x.fixed + g_BMagicTsunamiRingOffsets[j].x;
+            work->pos.y.fixed              = g_Game.members[i].pos.y.fixed + g_BMagicTsunamiRingOffsets[j].y;
+            work->pos.z.fixed              = g_Game.members[i].pos.z.fixed + g_BMagicTsunamiRingOffsets[j].z;
             BMagic_TsunamiRingSetMatrix();
             BMagic_TsunamiRingDrawQuads();
             PopMatrix();
@@ -334,10 +334,10 @@ MATCH static void BMagic_TsunamiRingsDraw(void) {
     }
     for (j = 0; j < 4; j++) {
         if (j * 3 < SELF(PartyMember)->arg.count) {
-            D_801F00B0[j]++;
+            g_BMagicTsunamiRingFrames[j]++;
         }
         if (SELF(PartyMember)->header.step == 1) {
-            D_801F00B0[j] &= 0xF;
+            g_BMagicTsunamiRingFrames[j] &= 0xF;
         }
     }
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
@@ -352,12 +352,12 @@ MATCH static void BMagic_TsunamiRingDrawQuads(void) {
     s32       i;
 
     for (i = 0; i < 4; i++) {
-        if (i * 3 < SELF(PartyMember)->arg.count && D_801F00B0[i] < 16) {
+        if (i * 3 < SELF(PartyMember)->arg.count && g_BMagicTsunamiRingFrames[i] < 16) {
             poly = GFX_CURSOR(POLY_FT4);
             SetPolyFT4(poly);
             PSX_SET_SEMI_TRANSPARENT(poly);
-            g_ScratchPad.cells.halves[0] = D_801F00B0[i] * 4 + 50;
-            g_ScratchPad.cells.halves[2] = D_801F00B0[i] * 15;
+            g_ScratchPad.cells.halves[0] = g_BMagicTsunamiRingFrames[i] * 4 + 50;
+            g_ScratchPad.cells.halves[2] = g_BMagicTsunamiRingFrames[i] * 15;
             g_ScratchPadVectors[0].vx    = FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.halves[0]);
             g_ScratchPadVectors[0].vy    = FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.halves[0]);
             g_ScratchPadVectors[0].vz    = -g_ScratchPad.cells.halves[2];
@@ -370,7 +370,7 @@ MATCH static void BMagic_TsunamiRingDrawQuads(void) {
             poly->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x340, 0x100);
             poly->clut  = GetClut(0, 0x1E2);
             setUVWH(poly, 0, 0, 32, 32);
-            g_ScratchPad.cells.halves[1] = 0x41 - (D_801F00B0[i] >> 1) * 4;
+            g_ScratchPad.cells.halves[1] = 0x41 - (g_BMagicTsunamiRingFrames[i] >> 1) * 4;
             setRGB0(poly, g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1], g_ScratchPad.cells.halves[1]);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
                           &g_ScratchPadVectors[3], (s32*)&poly->x0, (s32*)&poly->x1, (s32*)&poly->x2, (s32*)&poly->x3,

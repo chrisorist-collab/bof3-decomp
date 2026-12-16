@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern void (*D_801EF9C0[])(void);
+extern void (*g_BMagicDeathModeHandlers[])(void);
 extern Callback       g_BMagicDeathSparkStepHandlers[4];
 /* Per blade of the four-blade fan: the two corner radii, the two corner angles and the phase of the height wave. */
 extern s16            g_BMagicDeathWedgeInner[];

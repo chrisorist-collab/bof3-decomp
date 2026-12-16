@@ -44,9 +44,9 @@ MATCH static void BMagic_CharmMoteStart(void) {
         SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + FIXED_MUL(rcos(*angle_cell), 0x8000);
         SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed + TO_COORD(1152);
         entry                          = RANDOM_MASK(7) * 3;
-        SELF(PartyMember)->tint.rgb.r  = D_801EF76C[entry];
-        SELF(PartyMember)->tint.rgb.g  = D_801EF76C[entry + 1];
-        SELF(PartyMember)->tint.rgb.b  = D_801EF76C[entry + 2];
+        SELF(PartyMember)->tint.rgb.r  = g_BMagicCharmTintColors[entry];
+        SELF(PartyMember)->tint.rgb.g  = g_BMagicCharmTintColors[entry + 1];
+        SELF(PartyMember)->tint.rgb.b  = g_BMagicCharmTintColors[entry + 2];
         SELF(PartyMember)->vars[2]     = 0x80;
         SELF(PartyMember)->vars[5]     = -0x10;
         SELF(PartyMember)->arg.count   = 8;

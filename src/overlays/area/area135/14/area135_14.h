@@ -28,11 +28,11 @@
 /* The shared camera-position words the view step copies. */
 /* The camera seed halfword the request step stores. */
 
-extern char D_801F2C04[];
+extern char g_AreaDecimalFormat[];
 /* D_80149340 */
 
 /* The state handler tables the dispatchers index. */
-extern Callback D_801F61F8[];
+extern Callback g_AreaBlackShipBeamModeHandlers[];
 /* D_801F6200 */
 extern Callback g_AreaBlackShipMarkersModeHandlers[];
 

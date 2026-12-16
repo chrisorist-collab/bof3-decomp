@@ -5,6 +5,7 @@
 u32 g_AreaModuleId = 187;
 
 /* Header strings and their alignment bytes. */
-u8 D_801F2C04[8] = {
+/* D_801F2C04 */
+u8 g_AreaDecimalFormat[8] = {
     0x25, 0x64, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };

@@ -7,7 +7,7 @@
 
 /* The angle cell the effect's sine and cosine pair share. */
 /* The tint rows the effect picks from: three bytes (red, green, blue) each. */
-extern u8           D_801EF76C[];
+extern u8           g_BMagicCharmTintColors[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801EF794[];
 #define BMAGIC_EFFECT_SLOTS         D_801EF794

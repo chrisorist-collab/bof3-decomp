@@ -6,8 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The texture corner of each 12-pixel sprite. */
-extern Vec2U16 D_801EF124[];
-extern Vec2U16 D_801EF13C[];
+extern Vec2U16 g_BMagicRecallCellUVs[];
+extern Vec2U16 g_BMagicRecallGlyphUVs[];
 
 /* Draws COUNT 12-pixel sprites in a row from the effect cell, each textured from its CELLS corner on the page at (960, PAGE_Y). */
 #define MAGIC080_DRAW_CELLS(COUNT, CELLS, PAGE_Y)                                                         \

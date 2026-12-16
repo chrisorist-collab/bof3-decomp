@@ -1,9 +1,11 @@
 #include "area168_13.h"
 
 u8       area168_13_payload[12] ALIGNED(4) = {0x80, 0x00, 0x00, 0x00, 0x18, 0x17, 0x15, 0x14, 0x12, 0x11, 0x00, 0x00};
-Callback D_801F4B38[3] ALIGNED(4)          = {(Callback)Area_MainHallBeamBlock, (Callback)Area_MainHallBeamDraw,
-                                              (Callback)Area_MainHallBeamUnblock};
-LineEndpoints D_801F4B44[3] ALIGNED(4)     = {
+/* D_801F4B38 */
+Callback g_AreaMainHallBeamModeHandlers[3] ALIGNED(4) = {
+    (Callback)Area_MainHallBeamBlock, (Callback)Area_MainHallBeamDraw, (Callback)Area_MainHallBeamUnblock};
+/* D_801F4B44 */
+LineEndpoints g_AreaMainHallBeamSpans[3] ALIGNED(4) = {
     {1081344, 1212416},
     {1277952, 1409024},
     {1474560, 1605632}

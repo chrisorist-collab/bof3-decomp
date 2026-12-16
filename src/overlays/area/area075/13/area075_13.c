@@ -533,15 +533,15 @@ MATCH void Area_DealPhase(void) {
         g_Area075Contest.f.idle_frames = 0;
         g_Area075Contest.f.pattern_row = D_801F5870[RANDOM_MASK(0xF)];
         state[0x10] += 1;
-        if (state[0x10] >= D_801F5858[state[0xF]].count) {
+        if (state[0x10] >= g_AreaContestPoseSequences[state[0xF]].count) {
             state[0xF]  = D_801F5880[RANDOM_MASK(0xF)];
             state[0x10] = 0;
         }
         seq                      = state[0xF];
         count                    = state[0x10];
-        step                     = D_801F5858[seq].steps[count * 2] - 1;
+        step                     = g_AreaContestPoseSequences[seq].steps[count * 2] - 1;
         state[0]                 = step;
-        g_Area075Contest.f.timer = D_801F5858[seq].steps[count * 2 + 1];
+        g_Area075Contest.f.timer = g_AreaContestPoseSequences[seq].steps[count * 2 + 1];
         if (D_801F5890[index][step] != 0) {
             SELF_SET(&g_Actors[g_Area075Contest.f.foreman_actor]);
             Script_Request(D_801F5890[index][step]);
@@ -618,12 +618,12 @@ MATCH void Area_ContestPhaseReached(void) {
     }
 }
 
-/* On a hit in the D_801F58A0 timing row: plays the sound, lowers the opponent gauge by 4 or 5 and steps its two actors. */
+/* On a hit in the g_AreaContestPressTimings timing row: plays the sound, lowers the opponent gauge by 4 or 5 and steps its two actors. */
 /* func_801F45A8 */
 MATCH static void Area_ContestPartnerPress(void) {
     Actor* actor;
 
-    if (D_801F58A0[g_Area075Contest.f.pattern_row][g_Area075Contest.f.timer % 15] != 0) {
+    if (g_AreaContestPressTimings[g_Area075Contest.f.pattern_row][g_Area075Contest.f.timer % 15] != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
         g_Area075Contest.f.opponent_dist[0] = g_Area075Contest.f.opponent_dist[0] - (RANDOM_MOD(2) + 4);
         g_SpawnedActors[g_Area075Contest.f.slots[0]].vx -= 1;

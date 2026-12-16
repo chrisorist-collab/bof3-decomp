@@ -43,9 +43,9 @@ extern u8            D_801F4B2C[];
 extern u8            D_801F4B2D[];
 extern u8            D_801F4B2E[];
 extern u8            D_801F4B30[];
-extern Callback      D_801F4B38[];
+extern Callback      g_AreaMainHallBeamModeHandlers[];
 /* The line endpoint table the mode walks. */
-extern LineEndpoints D_801F4B44[];
+extern LineEndpoints g_AreaMainHallBeamSpans[];
 extern u16           g_MainHallLiftHeights[AREA_LIFT_COUNT + 1];
 extern s32           g_MainHallLiftGravities[AREA_LIFT_COUNT];
 extern u8            g_MainHallLiftCoords[AREA_LIFT_COUNT * 2 + 2];

@@ -23,7 +23,7 @@ Effect_FadePaletteIn = { addr = 0x801EF3C0, type = "func", source = "Raises the 
 Effect_NextStepUnderTickLimit = { addr = 0x801EF4D0, type = "func", source = "While the effect ticker (byte 0x0B) is under 5, reloads the effect timer (byte 0x09) with 8 and advances header.step (byte 0x02) in magic074 (Vigor)." }
 Effect_FadePoisonedBattlerPalette = { addr = 0x801EF518, type = "func", source = "Counts the palette fade offsets of the poisoned battler down and, when byte 0x09 reaches zero, updates the battler and advances the step." }
 Effect_EndRecovery = { addr = 0x801EF6A4, type = "func", source = "Finishes the Vigor effect on selected battlers once its ticker reaches zero." }
-BMagic_VigorSlotUpdate = { addr = 0x801EF710, type = "func", source = "Runs the handler that byte 0x01 of D_801F20DC selects from g_BMagicVigorSlotModeHandlers." }
+BMagic_VigorSlotUpdate = { addr = 0x801EF710, type = "func", source = "Runs the handler that byte 0x01 of g_BMagicVigorSparkle selects from g_BMagicVigorSlotModeHandlers." }
 BMagic_VigorSparkleUpdate = { addr = 0x801EF754, type = "func", source = "Runs the sparkle's step handler, then draws its disc and rays in magic074 (Vigor)." }
 Effect_SparkleLaunch = { addr = 0x801EF850, type = "func", source = "Counts the launch delay (byte 0x05) down; at zero places the sparkle at the battler's screen point plus a random launch offset, picks its drift (byte 0x08), sway phase (+0x0C), rise (byte 0x07), resets the delay to 16 and advances header.step (byte 0x02)." }
 BMagic_VigorSparkleSway = { addr = 0x801EFA50, type = "func", source = "Advances the sparkle's sway phase and moves it by the sway wave in magic074 (Vigor)." }
@@ -31,8 +31,14 @@ BMagic_VigorSparkleSwayEnd = { addr = 0x801EFB00, type = "func", source = "Sways
 Effect_SparkleDrawRays = { addr = 0x801EFBE4, type = "func", source = "Draws the four rays of a sparkle from its point out to the radius, tinted at the centre and white at the far end; one body shared with the other bmagic overlays." }
 Effect_SparkleDrawWedges = { addr = 0x801EFE18, type = "func", source = "Draws the four wedges of a sparkle from its point through the half radius to the radius, white at the centre and far points and tinted at the half radius; one body shared with the other bmagic overlays." }
 Effect_SparkleDrawDisc = { addr = 0x801F00B0, type = "func", source = "Draws the disc of the current sparkle as eight POLY_G3 wedges around its screen point: the record's bytes 0x20/0x22 are the point, byte 0x06 plus a random 0-3 is the radius, bytes 0x03 and 0x04 pick the colour row and type, and byte 0x05 scales it; one body shared with the other bmagic overlays" }
-BMagic_AllocEffect = { addr = 0x801F03D4, type = "func", source = "Claims the first free row of the 160 effect slots D_801F055C (bit 0 of header.flags) and returns its index, or 0xFF when every row is in use in magic074 (Vigor)." }
+BMagic_AllocEffect = { addr = 0x801F03D4, type = "func", source = "Claims the first free row of the 160 effect slots g_BMagicVigorSparkles (bit 0 of header.flags) and returns its index, or 0xFF when every row is in use in magic074 (Vigor)." }
 BMagic_VigorEffectClear = { addr = 0x801F0440, type = "func", source = "Zeroes the flags, mode, step and both state bytes of the sparkle effect in magic074 (Vigor)." }
+g_BMagicVigorSparkleOffsets = { addr = 0x801F0490, type = "Pos2", size = 0xA0, source = "40 sparkle launch offsets used by Vigor." }
+g_BMagicVigorSparkleColors = { addr = 0x801F0530, type = "u8", size = 0x18, source = "RGB color table for Vigor sparkle groups." }
+g_BMagicVigorSparkleCounts = { addr = 0x801F0548, type = "u8", size = 0x4, source = "Per-burst sparkle spawn counts for Vigor." }
+g_BMagicVigorSparkleDelays = { addr = 0x801F054C, type = "u8", size = 0x4, source = "Per-group spawn delays for Vigor sparkles." }
+g_BMagicVigorSparkleRises = { addr = 0x801F0550, type = "u8", size = 0x4, source = "Vertical rise speeds for Vigor sparkles." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0554, type = "Callback", size = 0x4, source = "Handlers of magic074 (Vigor), run by header.mode (byte 0x01)." }
 g_BMagicVigorSlotModeHandlers = { addr = 0x801F0558, type = "Callback", size = 0x4, source = "Callback table selected by BMagic_VigorSlotUpdate." }
-D_801F20DC = { addr = 0x801F20DC, type = "BMagicEffect*", size = 0x4, source = "Work record of the magic074 sway effect, which its handlers advance by header.mode (byte 0x01) and clear at the end." }
+g_BMagicVigorSparkles = { addr = 0x801F055C, type = "BMagicEffect", size = 0x1B80, source = "Pool of 160 active sparkle effect slots for Vigor." }
+g_BMagicVigorSparkle = { addr = 0x801F20DC, type = "BMagicEffect*", size = 0x4, source = "Work record of the magic074 sway effect, which its handlers advance by header.mode (byte 0x01) and clear at the end." }

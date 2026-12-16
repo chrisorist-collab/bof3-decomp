@@ -14,5 +14,6 @@ BMagic_CharmMoteDrift = { addr = 0x801EF1C8, type = "func", source = "Drifts a C
 BMagic_CharmMoteSetMatrix = { addr = 0x801EF2F0, type = "func", source = "Same body as its twin in another image, named there." }
 BMagic_CharmMoteDraw = { addr = 0x801EF3EC, type = "func", source = "Charm effect routine: mote draw. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_AllocEffect = { addr = 0x801EF708, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic158 (Charm)." }
+g_BMagicCharmTintColors = { addr = 0x801EF76C, type = "u8", size = 0x18, source = "8 RGB tint triples cycled on the target during Charm." }
 g_BMagicEffectModeHandlers = { addr = 0x801EF784, type = "Callback", size = 0x4, source = "Handlers of magic158 (Charm), run by header.mode (byte 0x01)." }
 s_BMagicCharmMoteStepHandlers = { addr = 0x801EF788, type = "Callback", size = 0xC, source = "Step handlers for Charm heart motes." }

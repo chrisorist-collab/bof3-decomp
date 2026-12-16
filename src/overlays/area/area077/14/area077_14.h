@@ -51,17 +51,17 @@ ASSERT_SIZE(AreaLighthouseTrailWork, 0x1284);
 
 #define AREA_LIGHTHOUSE_TRAIL AREA_WORK_AS(AreaLighthouseTrailWork)
 
-extern Callback D_801F6250[];
-extern Callback D_801F6260[];
-extern Callback D_801F6268[];
-extern Callback D_801F6270[];
+extern Callback g_AreaLighthouseTraceModeHandlers[];
+extern Callback g_AreaLighthouseTrailModeHandlers[];
+extern Callback g_AreaLighthouseScatterModeHandlers[];
+extern Callback g_AreaLighthouseCrackleModeHandlers[];
 extern u8       D_801F6278[];
 extern u8       D_801F627D[];
-extern Callback D_801F6284[];
+extern Callback g_AreaLighthousePaletteStepHandlers[];
 extern u8       D_801F6298[];
 extern u8       D_801F62A0[];
-extern Callback D_801F62A8[];
-extern Callback D_801F62BC[];
+extern Callback g_AreaLighthouseSlideStepHandlers[];
+extern Callback g_AreaLighthouseGlowStepHandlers[];
 /* The two sprite tables the step draws index by the timer's low two bits. */
 extern s32      D_801F62CC[];
 extern s32      D_801F62DC[];
@@ -81,9 +81,12 @@ extern u8       D_801F6B50[];
 extern u8       D_801F6B58[];
 /* The twelve signed offset pairs the script row's entry byte selects. */
 extern Step2    D_801F6B60[];
-extern u8       D_801F6B6C;
-extern u8       D_801F6B70;
-extern u8       D_801F6B74;
+/* D_801F6B6C */
+extern u8       g_AreaLighthousePanelR;
+/* D_801F6B70 */
+extern u8       g_AreaLighthousePanelG;
+/* D_801F6B74 */
+extern u8       g_AreaLighthousePanelB;
 
 /* The spin-step draw reads six arguments from its two callers; the shared area.h cannot carry it
  * because three other images give Area_LighthouseTraceShift no arguments. */

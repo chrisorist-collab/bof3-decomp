@@ -262,7 +262,8 @@ MATCH static void BMagic_ForetellDrawTiles(void) {
             setXY0(prim, g_ScratchPad.cells.words[0], g_ScratchPad.cells.words[1]);
             g_ScratchPad.cells.words[0] += 10;
             setWH(prim, 8, 12);
-            setRGB0(prim, D_801EFCA4[i][0], D_801EFCA4[i][1], D_801EFCA4[i][2]);
+            setRGB0(prim, g_BMagicForetellElementColors[i][0], g_BMagicForetellElementColors[i][1],
+                    g_BMagicForetellElementColors[i][2]);
             GFX_AddPrim(GFX_LAYER_TOP, sizeof(TILE));
         }
     }

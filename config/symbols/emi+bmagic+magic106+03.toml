@@ -17,6 +17,7 @@ Effect_SetOrbitModelMatrix = { addr = 0x801EF52C, type = "func", source = "Sets 
 BMagic_DeathDrawSpark = { addr = 0x801EF5F4, type = "func", source = "Death effect routine: draw spark. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DeathSparkAlloc = { addr = 0x801EF914, type = "func", source = "Death effect routine: spark alloc. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DeathSparkClear = { addr = 0x801EF970, type = "func", source = "Zeroes the flags, mode, step and both state bytes of the orbiting spark in magic106 (Death)." }
+g_BMagicDeathModeHandlers = { addr = 0x801EF9C0, type = "Callback", size = 0x4, source = "Mode dispatch table for the Death spell effect." }
 g_BMagicDeathSparkStepHandlers = { addr = 0x801EF9C4, type = "Callback", size = 0x10, source = "Step handlers for Death orbiting sparks." }
 g_BMagicDeathWedgeInner = { addr = 0x801EF9D4, type = "s16", size = 0x8, source = "Inner radii for the four Death sparkle wedges." }
 g_BMagicDeathWedgeOuter = { addr = 0x801EF9DC, type = "s16", size = 0x8, source = "Outer radii for the four Death sparkle wedges." }

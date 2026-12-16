@@ -12,7 +12,7 @@
 extern u8 g_BMagicAuraBreathRingStarts[];
 /* D_801EF788 */
 extern u8 g_BMagicAuraBreathRingHeights[];
-extern s8 D_801EF790[];
+extern s8 g_BMagicAuraBreathHitFlags[];
 
 /* func_801EEEE4 */
 void BMagic_AuraBreathDomeStart(void);

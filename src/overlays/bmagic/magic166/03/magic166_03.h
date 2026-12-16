@@ -5,7 +5,7 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern u8           D_801EF700[];
+extern u8           g_BMagicMonopolizeTintColors[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect D_801EF724[];
 #define BMAGIC_EFFECT_SLOTS       D_801EF724

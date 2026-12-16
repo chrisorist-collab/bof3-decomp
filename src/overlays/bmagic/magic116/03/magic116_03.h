@@ -12,7 +12,7 @@ extern BMagicCastStepHandlers g_BMagicOverlayModeHandlers;
 
 /* Draws every live streak segment and moves it one frame; returns 1 while any segment is live. */
 
-/* One segment of the streak pool at D_801EF2A8. */
+/* One segment of the streak pool at g_BMagicUtmostAttackStreaks. */
 typedef struct BMagicStreakSegment {
     /* 0x00 */ u8     active;
     /* 0x01 */ u8     unk_01;
@@ -35,7 +35,7 @@ ASSERT_OFFSET(BMagicStreakSegment, head_color, 0x34);
 ASSERT_OFFSET(BMagicStreakSegment, tail_color, 0x38);
 ASSERT_SIZE(BMagicStreakSegment, 0x3C);
 
-extern BMagicStreakSegment D_801EF2A8[];
+extern BMagicStreakSegment g_BMagicUtmostAttackStreaks[];
 
 void func_801AFE18(void);
 

@@ -6,8 +6,8 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801F006C */
-extern Vec3S32 D_801F008C[];
-extern u8      D_801F00B0[];
+extern Vec3S32 g_BMagicTsunamiRingOffsets[];
+extern u8      g_BMagicTsunamiRingFrames[];
 
 void BMagic_TsunamiStart(void);
 void BMagic_TsunamiRings(void);

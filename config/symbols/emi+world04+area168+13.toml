@@ -34,4 +34,6 @@ Area_AnswerNavigatorExplain = { addr = 0x801F49D4, type = "func", source = "Answ
 Area_MainHallRunEvent3B = { addr = 0x801F4A0C, type = "func", source = "Main Hall scene event 0x3B: warps to AREA_ID_MYRIA_STATION_WORKERS or scrolls route 0 and sets flag 145." }
 D_801F4B2D = { addr = 0x801F4B2D, type = "u8", alias = true, source = "D_801F4B2C+0x1" }
 D_801F4B2E = { addr = 0x801F4B2E, type = "u8", alias = true, source = "D_801F4B2C+0x2" }
+g_AreaMainHallBeamModeHandlers = { addr = 0x801F4B38, type = "Callback", size = 0xC, source = "Mode dispatch table for the Main Hall laser beams." }
+g_AreaMainHallBeamSpans = { addr = 0x801F4B44, type = "LineEndpoints", size = 0x18, source = "Start and end coordinates for the 3 Main Hall laser beam segments." }
 g_AreaLoad = { addr = 0x801F4F50, type = "AreaLoad", size = 0x44, source = "Area program header." }

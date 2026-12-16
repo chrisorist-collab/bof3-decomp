@@ -28,11 +28,11 @@ typedef struct Area075PoseSequence {
 
 ASSERT_PSX_SIZE(Area075PoseSequence, 0x8);
 
-extern Area075PoseSequence D_801F5858[3];
+extern Area075PoseSequence g_AreaContestPoseSequences[3];
 extern u8                  D_801F5870[16];
 extern u8                  D_801F5880[16];
 extern u8                  D_801F5890[4][4];
-extern u8                  D_801F58A0[][15];
+extern u8                  g_AreaContestPressTimings[][15];
 
 #define AREA075_CONTEST_PAD_BYTES      2
 #define AREA075_CONTEST_OPPONENT_COUNT 1

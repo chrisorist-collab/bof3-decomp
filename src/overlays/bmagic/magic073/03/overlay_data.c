@@ -1,6 +1,7 @@
 #include "magic073_03.h"
 
-Pos2 D_801F05A4[40] ALIGNED(4) = {
+/* D_801F05A4 */
+Pos2 g_BMagicVitalizeSparkleOffsets[40] ALIGNED(4) = {
     {8,   56},
     {-16, 56},
     {0,   24},
@@ -42,17 +43,23 @@ Pos2 D_801F05A4[40] ALIGNED(4) = {
     {8,   48},
     {16,  24}
 };
-u8 D_801F0644[2][4][3] ALIGNED(4) = {
+/* D_801F0644 */
+u8 g_BMagicVitalizeSparkleColors[2][4][3] ALIGNED(4) = {
     {{0x08, 0x0E, 0x06}, {0x06, 0x0E, 0x08}, {0x03, 0x0E, 0x03}, {0x07, 0x0E, 0x07}},
     {{0x0E, 0x0E, 0x07}, {0x0A, 0x0E, 0x07}, {0x07, 0x0E, 0x07}, {0x0C, 0x0E, 0x07}}
 };
-u8       D_801F065C[4] ALIGNED(4)                 = {0x14, 0x14, 0x00, 0x00};
-u8       D_801F0660[4] ALIGNED(4)                 = {0x05, 0x04, 0x00, 0x00};
-u8       D_801F0664[4] ALIGNED(4)                 = {0x06, 0x0C, 0x00, 0x00};
+/* D_801F065C */
+u8       g_BMagicVitalizeSparkleCounts[4] ALIGNED(4) = {0x14, 0x14, 0x00, 0x00};
+/* D_801F0660 */
+u8       g_BMagicVitalizeSparkleDelays[4] ALIGNED(4) = {0x05, 0x04, 0x00, 0x00};
+/* D_801F0664 */
+u8       g_BMagicVitalizeSparkleRises[4] ALIGNED(4)  = {0x06, 0x0C, 0x00, 0x00};
 /* D_801F0668 */
-Callback g_BMagicEffectModeHandlers[1] ALIGNED(4) = {(Callback)BMagic_VitalizeRunStep};
+Callback g_BMagicEffectModeHandlers[1] ALIGNED(4)    = {(Callback)BMagic_VitalizeRunStep};
 /* D_801F066C */
 Callback g_BMagicVitalizeSlotModeHandlers[BMAGIC_VITALIZE_SLOT_MODE_COUNT] ALIGNED(4) = {
     (Callback)BMagic_VitalizeSparkleUpdate};
-BMagicEffect             D_801F0670[160] ALIGNED(4) = {{0}};
-BMagicEffect* D_801F21F0 ALIGNED(4)                 = NULL;
+/* D_801F0670 */
+BMagicEffect                          g_BMagicVitalizeSparkles[160] ALIGNED(4) = {{0}};
+/* D_801F21F0 */
+BMagicEffect* g_BMagicVitalizeSparkle ALIGNED(4)                               = NULL;

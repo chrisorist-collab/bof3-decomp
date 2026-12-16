@@ -13,5 +13,6 @@ BMagic_MonopolizeStarDrift = { addr = 0x801EF138, type = "func", source = "Drift
 BMagic_MonopolizeStarSetMatrix = { addr = 0x801EF284, type = "func", source = "Sets up the star's GTE matrix in magic166 (Monopolize)." }
 BMagic_MonopolizeStarDraw = { addr = 0x801EF380, type = "func", source = "Draws the star as five flat quads round the effect in magic166 (Monopolize)." }
 BMagic_AllocEffect = { addr = 0x801EF69C, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 64 slots are in use in magic166 (Monopolize)." }
+g_BMagicMonopolizeTintColors = { addr = 0x801EF700, type = "u8", size = 0x18, source = "8 RGB tint triples cycled on the target during Monopolize." }
 g_BMagicEffectModeHandlers = { addr = 0x801EF718, type = "Callback", size = 0x4, source = "Handlers of magic166 (Monopolize), run by header.mode (byte 0x01)." }
 s_BMagicMonopolizeStarStepHandlers = { addr = 0x801EF71C, type = "Callback", size = 0x8, source = "Step handlers for Monopolize stars." }

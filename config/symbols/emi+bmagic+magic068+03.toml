@@ -26,5 +26,6 @@ BMagic_ForetellOrbDraw = { addr = 0x801EFA48, type = "func", source = "Foretell 
 Effect_SetActorMatrix = { addr = 0x801EFBE8, type = "func", source = "Sets the actor's GTE matrix from its coordinates and half its vertical span, times the camera in magic068 (Foretell)." }
 g_BMagicForetellBiases = { addr = 0x801EFC98, type = "s8", size = 0xC, source = "Foretell score adjustments and two trailing zero bytes before the coordinate table." }
 g_BMagicForetellCountBias = { addr = 0x801EFC9F, type = "s8", size = 0x1, alias = true, field = "g_BMagicForetellBiases[7]", source = "Equal numbers of standing party members and enemies select index 7." }
+g_BMagicForetellElementColors = { addr = 0x801EFCA4, type = "u16", size = 0x24, source = "RGB color table for the 6 Foretell element orbs." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFCC8, type = "Callback", size = 0x4, source = "Handlers of magic068 (Foretell), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
 g_BMagicForetellOrbStepHandlers = { addr = 0x801EFCCC, type = "Callback", size = 0x10, source = "Callback table selected by BMagic_ForetellOrbUpdate." }

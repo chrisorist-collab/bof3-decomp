@@ -28,7 +28,7 @@ static void Area_LighthouseDrawPanel(s16 x, s16 y);
 
 /* func_801F2C04 */
 MATCH static void Area_LighthouseTraceUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F6250, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaLighthouseTraceModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */
@@ -155,10 +155,10 @@ MATCH static void Area_LighthouseDrawPanelLine(s16 x0, s16 y0, s16 x1, s16 y1) {
 
     SetLineF2(line);
     PSX_SET_SEMI_TRANSPARENT(line);
-    line->r0 = D_801F6B6C;
-    line->g0 = D_801F6B70;
+    line->r0 = g_AreaLighthousePanelR;
+    line->g0 = g_AreaLighthousePanelG;
     setXY2(line, x0, y0, x1, y1);
-    line->b0 = D_801F6B74;
+    line->b0 = g_AreaLighthousePanelB;
     GFX_AddPrim(GFX_LAYER_UI, sizeof(LINE_F2));
 }
 
@@ -189,23 +189,23 @@ MATCH static void Area_LighthouseDrawPanel(s16 x, s16 y) {
     right  = x + 0x47;
     bottom = y + 0x47;
     Area_AddBlendDrawMode(2);
-    D_801F6B74 = 0x40;
-    D_801F6B70 = 0x40;
-    D_801F6B6C = 0x40;
+    g_AreaLighthousePanelB = 0x40;
+    g_AreaLighthousePanelG = 0x40;
+    g_AreaLighthousePanelR = 0x40;
     Area_LighthouseFillRect(x, y, 0x48, 0x48);
     Area_AddBlendDrawMode(1);
-    D_801F6B70 = 0x40;
-    D_801F6B74 = 0;
-    D_801F6B6C = 0;
+    g_AreaLighthousePanelG = 0x40;
+    g_AreaLighthousePanelB = 0;
+    g_AreaLighthousePanelR = 0;
     Area_LighthouseFillRect(x, y, 0x48, 0x48);
     Area_AddBlendDrawMode(1);
-    D_801F6B70   = 0x40;
-    D_801F6B74   = 0;
-    D_801F6B6C   = 0;
-    inner_left   = x + 3;
-    inner_bottom = y + 0x44;
-    inner_right  = x + 0x44;
-    inner_top    = y + 3;
+    g_AreaLighthousePanelG = 0x40;
+    g_AreaLighthousePanelB = 0;
+    g_AreaLighthousePanelR = 0;
+    inner_left             = x + 3;
+    inner_bottom           = y + 0x44;
+    inner_right            = x + 0x44;
+    inner_top              = y + 3;
     Area_LighthouseDrawPanelLine(left, top, right, top);
     Area_LighthouseDrawPanelLine(left, top, left, bottom);
     Area_LighthouseDrawPanelLine(inner_left, inner_bottom, inner_right, inner_bottom);
@@ -224,17 +224,17 @@ MATCH static void Area_LighthouseDrawPanel(s16 x, s16 y) {
             r = 0;
             g = 0x40;
         }
-        D_801F6B6C = 0;
-        D_801F6B70 = 0x40;
+        g_AreaLighthousePanelR = 0;
+        g_AreaLighthousePanelG = 0x40;
         Area_LighthouseDrawPanelLine(x + 4, y + step, x + 0x44, y + step);
-        D_801F6B6C = r;
-        D_801F6B70 = g;
+        g_AreaLighthousePanelR = r;
+        g_AreaLighthousePanelG = g;
         Area_LighthouseDrawPanelLine(x + step, y + 4, x + step, y + 0x44);
     }
-    D_801F6B6C = 0x80;
-    tint       = SELF(Actor)->tint.rgb.r;
-    D_801F6B74 = tint;
-    D_801F6B70 = tint;
+    g_AreaLighthousePanelR = 0x80;
+    tint                   = SELF(Actor)->tint.rgb.r;
+    g_AreaLighthousePanelB = tint;
+    g_AreaLighthousePanelG = tint;
     Area_LighthouseDrawPanelLine(x + 4, y + 0x24, x + 0xA, y + 0x24);
     Area_LighthouseDrawPanelLine(x + 0x3E, y + 0x24, x + 0x44, y + 0x24);
     Area_LighthouseDrawPanelLine(x + 0x21, y + 0xC, x + 0x27, y + 0xC);
@@ -372,17 +372,17 @@ MATCH static void Area_LighthouseFillRect(s16 x, s16 y, s16 w, s16 h) {
 
     SetTile(tile);
     PSX_SET_SEMI_TRANSPARENT(tile);
-    tile->r0 = D_801F6B6C;
-    tile->g0 = D_801F6B70;
+    tile->r0 = g_AreaLighthousePanelR;
+    tile->g0 = g_AreaLighthousePanelG;
     setXY0(tile, x, y);
     setWH(tile, w, h);
-    tile->b0 = D_801F6B74;
+    tile->b0 = g_AreaLighthousePanelB;
     GFX_AddPrim(GFX_LAYER_UI, sizeof(TILE));
 }
 
 /* func_801F3C74 */
 MATCH static void Area_LighthouseTrailUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F6260, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaLighthouseTrailModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3CB8 */
@@ -418,7 +418,7 @@ MATCH static void Area_LighthouseTrailFollow(void) {
 
 /* func_801F3E04 */
 MATCH static void Area_LighthouseScatterUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F6268, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaLighthouseScatterModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3E48 */
@@ -484,7 +484,7 @@ MATCH static void Area_LighthouseScatterSpread(void) {
 
 /* func_801F4034 */
 MATCH static void Area_DispatchMode(void) {
-    SYS_DISPATCH_BYTE(D_801F6270, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaLighthouseCrackleModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F4078 */
@@ -706,7 +706,7 @@ MATCH static void Area_LighthouseDrawSpark(void) {
 
 /* func_801F4CDC */
 MATCH static void Area_LighthousePaletteUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F6284, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaLighthousePaletteStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F4D20 */
@@ -836,7 +836,7 @@ MATCH static void Area_PaletteCopyRow(s32 src_x, s32 src_y, s32 dest_x, s32 dest
 
 /* func_801F52F8 */
 MATCH static void Area_LighthouseSlideUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F62A8, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaLighthouseSlideStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F533C */
@@ -916,7 +916,7 @@ MATCH static void Area_LighthouseSlideDraw(void) {
 
 /* func_801F5608 */
 MATCH static void Area_LighthouseGlowUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F62BC, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaLighthouseGlowStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F564C */
@@ -1158,27 +1158,36 @@ MATCH static void Area_ActorInitSlot(s32 type) {
     }
 }
 
-Callback D_801F6250[4] = {Area_LighthouseTraceStart, Area_LighthouseTraceTune, Area_LighthouseTraceAim,
-                          Area_LighthouseTraceEnd};
+/* D_801F6250 */
+Callback g_AreaLighthouseTraceModeHandlers[4] = {Area_LighthouseTraceStart, Area_LighthouseTraceTune,
+                                                 Area_LighthouseTraceAim, Area_LighthouseTraceEnd};
 
-Callback D_801F6260[2] = {Area_LighthouseTrailStart, Area_LighthouseTrailFollow};
+/* D_801F6260 */
+Callback g_AreaLighthouseTrailModeHandlers[2] = {Area_LighthouseTrailStart, Area_LighthouseTrailFollow};
 
-Callback D_801F6268[2] = {Area_LighthouseScatterStart, Area_LighthouseScatterSpread};
+/* D_801F6268 */
+Callback g_AreaLighthouseScatterModeHandlers[2] = {Area_LighthouseScatterStart, Area_LighthouseScatterSpread};
 
-Callback D_801F6270[2] = {Area_LighthouseCrackleStart, Area_LighthouseCrackle};
+/* D_801F6270 */
+Callback g_AreaLighthouseCrackleModeHandlers[2] = {Area_LighthouseCrackleStart, Area_LighthouseCrackle};
 
 u8 D_801F6278[12] = {5, 11, 12, 13, 14, 6, 7, 8, 9, 10, 0, 0};
 
-Callback D_801F6284[5] = {Area_LighthousePaletteStart, Area_LighthousePaletteIdle, Area_LighthousePaletteFadeIn,
-                          Area_LighthousePalettePulse, Area_LighthousePaletteFadeOut};
+/* D_801F6284 */
+Callback g_AreaLighthousePaletteStepHandlers[5] = {Area_LighthousePaletteStart, Area_LighthousePaletteIdle,
+                                                   Area_LighthousePaletteFadeIn, Area_LighthousePalettePulse,
+                                                   Area_LighthousePaletteFadeOut};
 
 u8 D_801F6298[16] = {2, 3, 4, 5, 4, 3, 0, 0, 9, 10, 11, 12, 1, 0, 0, 0};
 
-Callback D_801F62A8[5] = {Area_LighthouseSlideStart, Area_LighthouseSlideWaitScene, Area_LighthouseSlideOut,
-                          Area_LighthouseSlideWaitSceneEnd, Area_LighthouseSlideBack};
+/* D_801F62A8 */
+Callback g_AreaLighthouseSlideStepHandlers[5] = {Area_LighthouseSlideStart, Area_LighthouseSlideWaitScene,
+                                                 Area_LighthouseSlideOut, Area_LighthouseSlideWaitSceneEnd,
+                                                 Area_LighthouseSlideBack};
 
-Callback D_801F62BC[4] = {Area_LighthouseGlowStart, Area_LighthouseGlowWait, Area_LighthouseGlowBrighten,
-                          Area_LighthouseGlowCycle};
+/* D_801F62BC */
+Callback g_AreaLighthouseGlowStepHandlers[4] = {Area_LighthouseGlowStart, Area_LighthouseGlowWait,
+                                                Area_LighthouseGlowBrighten, Area_LighthouseGlowCycle};
 
 s32 D_801F62CC[4] = {9, 10, 11, 10};
 

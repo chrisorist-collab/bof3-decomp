@@ -25,7 +25,7 @@ MATCH static void BMagic_AuraBreathStart(void) {
     u32          slot;
 
     for (i = 0; i < 8; i++) {
-        D_801EF790[i] = 0;
+        g_BMagicAuraBreathHitFlags[i] = 0;
     }
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     task                      = SELF(PartyMember);
@@ -83,12 +83,12 @@ MATCH static void BMagic_AuraBreathDomeGrowHit(void) {
     g_ScratchPad.cells.halves[0] = SELF(PartyMember)->arg.count << 4;
     i                            = 0;
     do {
-        if (D_801EF790[i & BYTE_MASK] == 0) {
+        if (g_BMagicAuraBreathHitFlags[i & BYTE_MASK] == 0) {
             slot = (i + BATTLE_PARTY_CHARACTERS_COUNT) & BYTE_MASK;
             if (!(Battle_SlotIsBlocked(slot) & BYTE_MASK)) {
                 if (BMagic_AuraBreathInRadius(&g_BattleEnemyBattlers[i & BYTE_MASK]) != 0) {
                     if (g_Battle.active_battler != (i & BYTE_MASK) + BATTLE_PARTY_CHARACTERS_COUNT) {
-                        D_801EF790[i & BYTE_MASK] = -1;
+                        g_BMagicAuraBreathHitFlags[i & BYTE_MASK] = -1;
                         Battle_ApplyDamageFlags(slot, 0x10);
                     }
                 }

@@ -58,7 +58,7 @@ MATCH static void BMagic_RecallDrawCells(void) {
     POLY_FT4* prim;
     s32       i;
 
-    MAGIC080_DRAW_CELLS(6, D_801EF124, 0x100);
+    MAGIC080_DRAW_CELLS(6, g_BMagicRecallCellUVs, 0x100);
 }
 
 /* func_801EEF5C */
@@ -66,5 +66,5 @@ MATCH static void BMagic_RecallDrawGlyphs(void) {
     POLY_FT4* prim;
     s32       i;
 
-    MAGIC080_DRAW_CELLS(7, D_801EF13C, 0);
+    MAGIC080_DRAW_CELLS(7, g_BMagicRecallGlyphUVs, 0);
 }

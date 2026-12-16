@@ -8,3 +8,5 @@ BMagic_RecallStart = { addr = 0x801EEC5C, type = "func", source = "Recall effect
 BMagic_RecallRun = { addr = 0x801EECE4, type = "func", source = "Recall effect routine: run. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_RecallDrawCells = { addr = 0x801EED94, type = "func", source = "Draws the six textured Recall shimmer cells." }
 BMagic_RecallDrawGlyphs = { addr = 0x801EEF5C, type = "func", source = "Recall effect routine: draw glyphs. Role read from the body, with the port's routine at the same address as evidence." }
+g_BMagicRecallCellUVs = { addr = 0x801EF124, type = "Vec2U16", size = 0x18, source = "6 sprite UV origins for Recall background cells." }
+g_BMagicRecallGlyphUVs = { addr = 0x801EF13C, type = "Vec2U16", size = 0x1C, source = "7 sprite UV origins for Recall glyph tiles." }

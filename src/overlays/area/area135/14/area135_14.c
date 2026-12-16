@@ -24,7 +24,7 @@ static bool Area_BlackShipTestPartyInZone(void);
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C8C */
 MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F61F8, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaBlackShipBeamModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2CD0 */
@@ -496,7 +496,7 @@ MATCH void Area_StartEvent12(void) {
 MATCH void Area_ShowPlatformActivated(void) {
     g_UIMessageState.request         = MSG_AREA135_PLATFORM_ACTIVATED;
     g_SaveData.scene_event.selection = g_UIMessageChoice + 1;
-    TEXT_Format(g_TextVariables[0], D_801F2C04, g_SaveData.scene_event.selection & BYTE_MASK);
+    TEXT_Format(g_TextVariables[0], g_AreaDecimalFormat, g_SaveData.scene_event.selection & BYTE_MASK);
     g_PartyActors[3].script_index = g_UIMessageChoice + 4;
 }
 
@@ -1017,7 +1017,7 @@ MATCH void Area_BlackShipRunSceneEvent(void) {
             break;
         case 10:
             if (SYS_TestFlag(g_SaveData.scene_event_flags, 12)) {
-                TEXT_Format(g_TextVariables[0], D_801F2C04, g_SaveData.scene_event.selection);
+                TEXT_Format(g_TextVariables[0], g_AreaDecimalFormat, g_SaveData.scene_event.selection);
                 UI_MessageStartArea(MSG_AREA135_PLATFORM_ACTIVATED);
             } else {
                 UI_MessageStartArea(MSG_AREA135_PLATFORM_PROGRAM_NOTICE);
