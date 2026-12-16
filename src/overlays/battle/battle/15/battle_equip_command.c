@@ -61,7 +61,7 @@ static bool Battle_Unequip(void);
 MATCH void Battle_SelectEquipSlot(void) {
     /* FAKE: stack_scratch reserves the retail 0x28 frame; no instruction
      * references it — keep the slot so the frame layout matches. */
-    u8            stack_scratch[40];
+    u8            stack_scratch[BATTLE_EQUIP_STACK_SCRATCH_BYTES];
     volatile u16* input;
     u8*           counter;
     u8            cursor_value;
@@ -241,7 +241,7 @@ MATCH void Battle_SelectEquipItem(void) {
     u16* pad_state;
     u16  pressed;
     u16  choice;
-    u8   unused[0x28]; /* 40 bytes of frame the function never touches */
+    u8   unused[BATTLE_EQUIP_FRAME_PAD_BYTES]; /* 40 bytes of frame the function never touches */
 
     if (g_UIPanelTasks[18].state == 0) {
         g_UIPanelTasks[19].active = 1;
@@ -765,13 +765,13 @@ MATCH void Battle_ClearMenuPanels(void) {
 }
 
 /* D_800B448C */
-Callback g_BattleEquipItemModeHandlers[5]    = {Battle_SetEquipTarget, Battle_SelectEquipEnemyTarget,
-                                                Battle_SelectEquipPartyTarget, Battle_ConfirmEquipItem,
-                                                Battle_CancelEquipItem};
+Callback g_BattleEquipItemModeHandlers[BATTLE_EQUIP_ITEM_MODE_COUNT] = {
+    Battle_SetEquipTarget, Battle_SelectEquipEnemyTarget, Battle_SelectEquipPartyTarget, Battle_ConfirmEquipItem,
+    Battle_CancelEquipItem};
 /* D_800B44A0 */
-Callback g_BattleEquipCommandModeHandlers[4] = {Battle_SetItemCommandTarget, Battle_ToggleEquipTargetSide,
-                                                Battle_ConfirmEquipItem, Battle_CancelEquipItem};
+Callback g_BattleEquipCommandModeHandlers[BATTLE_EQUIP_COMMAND_MODE_COUNT] = {
+    Battle_SetItemCommandTarget, Battle_ToggleEquipTargetSide, Battle_ConfirmEquipItem, Battle_CancelEquipItem};
 /* D_800B44B0 */
-u8       g_BattleEquipSlotCategories[8]      = {0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00};
+u8 g_BattleEquipSlotCategories[BATTLE_EQUIP_SLOT_CATEGORY_COUNT]   = {0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00};
 /* D_800B44B8 */
-u8       g_BattleUnequipSlotCategories[8]    = {0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00};
+u8 g_BattleUnequipSlotCategories[BATTLE_EQUIP_SLOT_CATEGORY_COUNT] = {0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00};

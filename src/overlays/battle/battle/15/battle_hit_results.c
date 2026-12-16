@@ -148,7 +148,7 @@ copy_selection:
 
 /* func_800A94A8 */
 MATCH u8 Battle_PickRandomLivingSlot(void) {
-    u8  choices[8];
+    u8  choices[BATTLE_ENEMY_SLOT_COUNT];
     u8  count;
     u8  slot;
     s32 random_value;
@@ -169,7 +169,7 @@ MATCH u8 Battle_PickRandomLivingSlot(void) {
 
 /* func_800A955C */
 MATCH u8 Battle_PickRandomEnemySlot(void) {
-    u8  choices[8];
+    u8  choices[BATTLE_ENEMY_SLOT_COUNT];
     u8  count;
     u8  slot;
     s32 random_value;

@@ -33,7 +33,7 @@ MATCH void Battle_SetEnemyResistance(u8* record, s32 index, s32 new_value) {
 
 /* func_8009CFEC */
 MATCH void Battle_MergeEnemyPanels(void) {
-    PanelOwner entries[8];
+    PanelOwner entries[BATTLE_ENEMY_MESSAGE_MAX];
     u8         count;
     u8         i;
     u8         j;
@@ -65,7 +65,7 @@ MATCH void Battle_MergeEnemyPanels(void) {
     }
 }
 
-static u8 s_gap_80096950[4] = {
+static u8 s_gap_80096950[BATTLE_RODATA_GAP_BYTES] = {
     0x00,
     0x00,
     0x00,

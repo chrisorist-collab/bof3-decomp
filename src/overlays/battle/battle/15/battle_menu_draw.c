@@ -608,7 +608,7 @@ MATCH static void Battle_DrawSelectionFrame(s32 x_in, s32 y_in, s32 width, s32 h
     s16      height = height_in;
     u8       color  = color_in;
     u8       mask   = mask_in;
-    u8       rgb[3];
+    u8       rgb[PARTY_MEMBER_RGB_COUNT];
     u8       base;
     u8       i;
     s32      width_copy;
@@ -1067,9 +1067,9 @@ void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, sptr patch, u8 hide_changes,
                                                 MenuPanelTask* task) {
     struct {
-        u8  pad[32];
-        u8  flags[8];
-        u16 values[4];
+        u8  pad[BATTLE_EQUIP_COMPARE_PAD_BYTES];
+        u8  flags[BATTLE_EQUIP_COMPARE_FLAG_COUNT];
+        u16 values[EQUIP_PREVIEW_STAT_COUNT];
     } compare;
 
     Character* chr;
@@ -1311,11 +1311,12 @@ MATCH static void Battle_DrawUseEquipBoxes(s16 x, s16 y, u8 selected) {
 }
 
 /* D_800B6C68 */
-u8 g_BattlePlayerAltStepRules[12] = {0x09, 0x19, 0x11, 0x0B, 0x18, 0x01, 0x30, 0x03, 0x25, 0x00, 0x21, 0x00};
+u8 g_BattlePlayerAltStepRules[BATTLE_PLAYER_STEP_RULE_COUNT] = {0x09, 0x19, 0x11, 0x0B, 0x18, 0x01,
+                                                                0x30, 0x03, 0x25, 0x00, 0x21, 0x00};
 /* D_800B6C74 */
-u8 g_BattleDragonAltStepRules[28] = {0x21, 0x16, 0x14, 0x1F, 0x03, 0x16, 0x21, 0x03, 0x03, 0x21,
-                                     0x00, 0x16, 0x14, 0x1F, 0x0D, 0x17, 0x17, 0x11, 0x11, 0x00,
-                                     0x00, 0x30, 0x30, 0x12, 0x12, 0x00, 0x00, 0x00};
+u8 g_BattleDragonAltStepRules[BATTLE_DRAGON_STEP_RULE_COUNT] = {
+    0x21, 0x16, 0x14, 0x1F, 0x03, 0x16, 0x21, 0x03, 0x03, 0x21, 0x00, 0x16, 0x14, 0x1F,
+    0x0D, 0x17, 0x17, 0x11, 0x11, 0x00, 0x00, 0x30, 0x30, 0x12, 0x12, 0x00, 0x00, 0x00};
 /* D_800B6C90 */
 BattleLocalOffsets g_BattleDragonBreathOffsets[BATTLE_DRAGON_BREATH_GROUP_COUNT] = {
     {0x0018, 0xFFFF, 0xFFE8, 0xFFFF, 0xFFEF, 0xFFF9, 0x0011, 0xFFF9},
@@ -1327,80 +1328,81 @@ BattleLocalOffsets g_BattleDragonBreathOffsets[BATTLE_DRAGON_BREATH_GROUP_COUNT]
     {0x000A, 0x0000, 0xFFF6, 0x0000, 0xFFEE, 0xFFF6, 0x0012, 0xFFF6}
 };
 /* D_800B6D00 */
-u8            g_BattleDragonBreathGroups[28] = {0x00, 0x01, 0x02, 0x03, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00,
-                                                0x00, 0x00, 0x02, 0x03, 0x04, 0x00, 0x00, 0x06, 0x06, 0x00,
-                                                0x00, 0x05, 0x05, 0x00, 0x00, 0x38, 0x34, 0x66};
+u8 g_BattleDragonBreathGroups[BATTLE_DRAGON_BREATH_FORM_COUNT] = {
+    0x00, 0x01, 0x02, 0x03, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x03,
+    0x04, 0x00, 0x00, 0x06, 0x06, 0x00, 0x00, 0x05, 0x05, 0x00, 0x00, 0x38, 0x34, 0x66};
 /* D_800B6D1C */
-volatile u32  g_BattleAPLabel[1]             = {0x5041};
+volatile u32  g_BattleAPLabel[BATTLE_AP_LABEL_WORD_COUNT]                    = {0x5041};
 /* D_800B6D20 */
-volatile u16  g_BattleChoiceBoxMarker[4]     = {0x0000, 0x0031, 0xFF00, 0x0000};
+volatile u16  g_BattleChoiceBoxMarker[BATTLE_CHOICE_MARKER_HALFWORD_COUNT]   = {0x0000, 0x0031, 0xFF00, 0x0000};
 /* D_800B6D28 */
-volatile u16  g_BattleChoiceFixedMarker[4]   = {0x0000, 0x0030, 0xFF00, 0x0000};
+volatile u16  g_BattleChoiceFixedMarker[BATTLE_CHOICE_MARKER_HALFWORD_COUNT] = {0x0000, 0x0030, 0xFF00, 0x0000};
 /* D_800B6D30 */
-u8            g_BattleChoiceLabels[3][6]     = {"Data", "Pick", "Best"};
+u8            g_BattleChoiceLabels[BATTLE_CHOICE_LABEL_COUNT][BATTLE_CHOICE_LABEL_SIZE] = {"Data", "Pick", "Best"};
 /* D_800B6D44 */
-SpriteRunPart s_BattleFrameLeftRun[4]        = {
+SpriteRunPart s_BattleFrameLeftRun[BATTLE_FRAME_RUN_PART_COUNT]                         = {
     {0, 0, 11            },
     {1, 0, 20            },
     {2, 0, 12            },
     {0, 0, SPRITE_RUN_END}
 };
 /* D_800B6D50 */
-SpriteRunPart s_BattleFrameRightRun[4] = {
+SpriteRunPart s_BattleFrameRightRun[BATTLE_FRAME_RUN_PART_COUNT] = {
     {13, 0, 9             },
     {15, 0, 10            },
     {16, 0, 21            },
     {0,  0, SPRITE_RUN_END}
 };
 /* D_800B6D5C */
-u8        s_BattleFrameTitles[2][5] = {"DATA", "BEST"};
+u8        s_BattleFrameTitles[BATTLE_FRAME_TITLE_COUNT][BATTLE_FRAME_TITLE_SIZE] = {"DATA", "BEST"};
 /* Ability-panel icon indices, one per ability type: Battle_DrawAbilityIcon derives the
  * CLUT and the 6-column sprite cell from the value. */
 /* D_800B6D68 */
-u8        s_BattleAbilityIcon[25]   = {0x02, 0x05, 0x07, 0x08, 0x03, 0x0A, 0x00, 0x0B, 0x0C, 0x02, 0x0D, 0x06, 0x01,
-                                       0x09, 0x04, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D};
-static u8 s_gap_800B6D81_0          = 0x00;
-static u8 s_gap_800B6D81_1          = 0x00;
-static u8 s_gap_800B6D81_2          = 0x80;
+u8        s_BattleAbilityIcon[BATTLE_ABILITY_ICON_COUNT] = {0x02, 0x05, 0x07, 0x08, 0x03, 0x0A, 0x00, 0x0B, 0x0C,
+                                                            0x02, 0x0D, 0x06, 0x01, 0x09, 0x04, 0x0D, 0x0D, 0x0D,
+                                                            0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D, 0x0D};
+static u8 s_gap_800B6D81_0                               = 0x00;
+static u8 s_gap_800B6D81_1                               = 0x00;
+static u8 s_gap_800B6D81_2                               = 0x80;
 
 /* Ability-panel glyph runs: x, y, glyph triples read by UI_SpriteDrawRun and
  * ending in a 0xFF glyph. Battle_DrawAbilityListPanel picks the flag variants by
  * task->v.abilities.tabs. */
 /* D_800B6D84 */
-SpriteRunPart s_BattleAbilityLine1Run[4] = {
+SpriteRunPart s_BattleAbilityLine1Run[BATTLE_ABILITY_LINE_RUN_PART_COUNT] = {
     {0, 0, 11            },
     {1, 0, 20            },
     {2, 0, 12            },
     {0, 0, SPRITE_RUN_END},
 };
 /* D_800B6D90 */
-SpriteRunPart s_BattleAbilityLine2Run[4] = {
+SpriteRunPart s_BattleAbilityLine2Run[BATTLE_ABILITY_LINE_RUN_PART_COUNT] = {
     {15, 0, 9             },
     {17, 0, 10            },
     {18, 0, 21            },
     {0,  0, SPRITE_RUN_END},
 };
 /* D_800B6D9C */
-SpriteRunPart s_BattleAbilityLine1FlagRun[4] = {
+SpriteRunPart s_BattleAbilityLine1FlagRun[BATTLE_ABILITY_LINE_RUN_PART_COUNT] = {
     {0, 0, 11            },
     {1, 0, 45            },
     {2, 0, 12            },
     {0, 0, SPRITE_RUN_END},
 };
 /* D_800B6DA8 */
-SpriteRunPart s_BattleAbilityLine2FlagRun[4] = {
+SpriteRunPart s_BattleAbilityLine2FlagRun[BATTLE_ABILITY_LINE_RUN_PART_COUNT] = {
     {15, 0, 9             },
     {17, 0, 10            },
     {18, 0, 46            },
     {0,  0, SPRITE_RUN_END},
 };
-static SpriteRunPart s_BattleAbilityLine3Run[4] = {
+static SpriteRunPart s_BattleAbilityLine3Run[BATTLE_ABILITY_LINE_RUN_PART_COUNT] = {
     {15, 0, 9             },
     {17, 0, 10            },
     {18, 0, 31            },
     {0,  0, SPRITE_RUN_END},
 };
-static SpriteRunPart s_BattleAbilityLine3FlagRun[4] = {
+static SpriteRunPart s_BattleAbilityLine3FlagRun[BATTLE_ABILITY_LINE_RUN_PART_COUNT] = {
     {15, 0, 9             },
     {17, 0, 10            },
     {18, 0, 47            },
@@ -1408,22 +1410,22 @@ static SpriteRunPart s_BattleAbilityLine3FlagRun[4] = {
 };
 /* Panel-slot glyph runs for the selected (1) and unselected (0) slot labels. */
 /* D_800B6DCC */
-SpriteRunPart s_BattlePanelSelectedMarker[2] = {
+SpriteRunPart s_BattlePanelSelectedMarker[BATTLE_PANEL_MARKER_PART_COUNT] = {
     {0, 0, 49            },
     {0, 0, SPRITE_RUN_END},
 };
-static u8     s_gap_800B6DD2_0                 = 0x00;
-static u8     s_gap_800B6DD2_1                 = 0x00;
+static u8     s_gap_800B6DD2_0                                              = 0x00;
+static u8     s_gap_800B6DD2_1                                              = 0x00;
 /* D_800B6DD4 */
-SpriteRunPart s_BattlePanelUnselectedMarker[2] = {
+SpriteRunPart s_BattlePanelUnselectedMarker[BATTLE_PANEL_MARKER_PART_COUNT] = {
     {0, 0, 48            },
     {0, 0, SPRITE_RUN_END},
 };
-static u8     s_gap_800B6DDA_0          = 0x00;
-static u8     s_gap_800B6DDA_1          = 0x00;
+static u8     s_gap_800B6DDA_0                                         = 0x00;
+static u8     s_gap_800B6DDA_1                                         = 0x00;
 /* Panel value glyph run passed to UI_SpriteDrawRun by Battle_DrawEquipCompareWindow. */
 /* D_800B6DDC */
-SpriteRunPart s_BattlePanelValueRun[14] = {
+SpriteRunPart s_BattlePanelValueRun[BATTLE_PANEL_VALUE_RUN_PART_COUNT] = {
     {0,  0, 11            },
     {1,  0, 12            },
     {4,  0, 1             },
@@ -1439,44 +1441,44 @@ SpriteRunPart s_BattlePanelValueRun[14] = {
     {15, 0, 3             },
     {0,  0, SPRITE_RUN_END},
 };
-static u8 s_gap_800B6E06_0                        = 0x00;
-static u8 s_gap_800B6E06_1                        = 0x00;
+static u8 s_gap_800B6E06_0                                                      = 0x00;
+static u8 s_gap_800B6E06_1                                                      = 0x00;
 /* D_800B6E08 */
-Callback  g_BattlePanelModeHandlers[6]            = {UI_CursorDrawPanel,
-                                                     Battle_DrawInventoryPanel,
-                                                     Battle_UpdateAbilityListPanel,
-                                                     Battle_UpdateEquipComparePanel,
-                                                     Battle_UpdateEquipChoicePanel,
-                                                     Battle_RunUseEquipPanel};
+Callback  g_BattlePanelModeHandlers[BATTLE_PANEL_MODE_COUNT]                    = {UI_CursorDrawPanel,
+                                                                                   Battle_DrawInventoryPanel,
+                                                                                   Battle_UpdateAbilityListPanel,
+                                                                                   Battle_UpdateEquipComparePanel,
+                                                                                   Battle_UpdateEquipChoicePanel,
+                                                                                   Battle_RunUseEquipPanel};
 /* D_800B6E20 */
-Callback  g_BattleInventoryPanelStepHandlers[5]   = {Battle_MenuPanelIdle, Battle_PanelSlideLeft,
-                                                     Battle_InventoryPanelSlideRight, Battle_InventoryPanelSlideSettle,
-                                                     Battle_PanelSlideOutOption};
+Callback  g_BattleInventoryPanelStepHandlers[BATTLE_INVENTORY_PANEL_STEP_COUNT] = {
+    Battle_MenuPanelIdle, Battle_PanelSlideLeft, Battle_InventoryPanelSlideRight, Battle_InventoryPanelSlideSettle,
+    Battle_PanelSlideOutOption};
 /* D_800B6E34 */
-Callback  g_BattleAbilityListPanelStepHandlers[3] = {Battle_MenuPanelIdle, Battle_AbilityListPanelSlideOut,
-                                                     Battle_AbilityListPanelSlideIn};
+Callback g_BattleAbilityListPanelStepHandlers[BATTLE_ABILITY_LIST_PANEL_STEP_COUNT] = {
+    Battle_MenuPanelIdle, Battle_AbilityListPanelSlideOut, Battle_AbilityListPanelSlideIn};
 /* D_800B6E40 */
-Callback g_BattleEquipComparePanelStepHandlers[4] = {Battle_MenuPanelIdle, Battle_PanelSlideOutMenu,
-                                                     Battle_EquipComparePanelSlideToX, Battle_EquipComparePanelSlideIn};
+Callback g_BattleEquipComparePanelStepHandlers[BATTLE_EQUIP_COMPARE_PANEL_STEP_COUNT] = {
+    Battle_MenuPanelIdle, Battle_PanelSlideOutMenu, Battle_EquipComparePanelSlideToX, Battle_EquipComparePanelSlideIn};
 /* D_800B6E50 */
-Callback g_BattleEquipChoicePanelStepHandlers[4]  = {Battle_MenuPanelIdle, Battle_EquipChoicePanelSlideIn,
-                                                     Battle_EquipChoicePanelSlideOut, UI_PanelSlideLeft};
-static u8 s_BattleInvTitleItem[8]                 = "ITEM";
-static u8 s_BattleInvTitleWeapon[8]               = "WEAPON";
-static u8 s_BattleInvTitleArmor[8]                = "ARMOR";
-static u8 s_BattleInvTitleOption[8]               = "OPTION";
-static u8 s_BattleInvTitleVital[8]                = "VITAL";
+Callback g_BattleEquipChoicePanelStepHandlers[BATTLE_EQUIP_CHOICE_PANEL_STEP_COUNT] = {
+    Battle_MenuPanelIdle, Battle_EquipChoicePanelSlideIn, Battle_EquipChoicePanelSlideOut, UI_PanelSlideLeft};
+static u8 s_BattleInvTitleItem[BATTLE_MENU_TITLE_SIZE]   = "ITEM";
+static u8 s_BattleInvTitleWeapon[BATTLE_MENU_TITLE_SIZE] = "WEAPON";
+static u8 s_BattleInvTitleArmor[BATTLE_MENU_TITLE_SIZE]  = "ARMOR";
+static u8 s_BattleInvTitleOption[BATTLE_MENU_TITLE_SIZE] = "OPTION";
+static u8 s_BattleInvTitleVital[BATTLE_MENU_TITLE_SIZE]  = "VITAL";
 /* D_800B6E88 */
-u8*       g_MenuInventoryTitles[ITEM_CATEGORY_COUNT] = {
+u8*       g_MenuInventoryTitles[ITEM_CATEGORY_COUNT]     = {
     s_BattleInvTitleItem, s_BattleInvTitleWeapon, s_BattleInvTitleArmor, s_BattleInvTitleOption, s_BattleInvTitleVital,
 };
-static char s_BattleAbilTitleHeal[8]   = "HEAL";
-static char s_BattleAbilTitleAssist[8] = "ASSIST";
-static char s_BattleAbilTitleAttack[8] = "ATTACK";
-static char s_BattleAbilTitleSkill[8]  = "SKILL";
-static char s_BattleAbilTitleDragon[8] = "DRAGON";
+static char s_BattleAbilTitleHeal[BATTLE_MENU_TITLE_SIZE]     = "HEAL";
+static char s_BattleAbilTitleAssist[BATTLE_MENU_TITLE_SIZE]   = "ASSIST";
+static char s_BattleAbilTitleAttack[BATTLE_MENU_TITLE_SIZE]   = "ATTACK";
+static char s_BattleAbilTitleSkill[BATTLE_MENU_TITLE_SIZE]    = "SKILL";
+static char s_BattleAbilTitleDragon[BATTLE_MENU_TITLE_SIZE]   = "DRAGON";
 /* D_800B6EC4 */
-char*       g_BattleAbilityTitles[4]   = {
+char*       g_BattleAbilityTitles[BATTLE_ABILITY_TITLE_COUNT] = {
     s_BattleAbilTitleHeal,
     s_BattleAbilTitleAssist,
     s_BattleAbilTitleAttack,
@@ -1494,28 +1496,28 @@ BattlePanelEquipTables s_BattlePanelEquipTables = {
     {0x01, 0x02, 0x02, 0x02, 0x03, 0x03},
     {0x00, 0x00},
 };
-static u8 s_BattleEquipTitleItem[8]              = "ITEM";
-static u8 s_BattleEquipTitleWeapon[8]            = "WEAPON";
-static u8 s_BattleEquipTitleArmor[8]             = "ARMOR";
-static u8 s_BattleEquipTitleOption[8]            = "OPTION";
-static u8 s_BattleEquipTitleVital[8]             = "VITAL";
+static u8 s_BattleEquipTitleItem[BATTLE_MENU_TITLE_SIZE]   = "ITEM";
+static u8 s_BattleEquipTitleWeapon[BATTLE_MENU_TITLE_SIZE] = "WEAPON";
+static u8 s_BattleEquipTitleArmor[BATTLE_MENU_TITLE_SIZE]  = "ARMOR";
+static u8 s_BattleEquipTitleOption[BATTLE_MENU_TITLE_SIZE] = "OPTION";
+static u8 s_BattleEquipTitleVital[BATTLE_MENU_TITLE_SIZE]  = "VITAL";
 /* D_800B6F28 */
-u8*       g_MenuEquipTitles[ITEM_CATEGORY_COUNT] = {
+u8*       g_MenuEquipTitles[ITEM_CATEGORY_COUNT]           = {
     s_BattleEquipTitleItem,   s_BattleEquipTitleWeapon, s_BattleEquipTitleArmor,
     s_BattleEquipTitleOption, s_BattleEquipTitleVital,
 };
 /* D_800B6F3C */
-char      s_BattlePanelUseLabel[]   = "Use";
+char      s_BattlePanelUseLabel[BATTLE_PANEL_USE_LABEL_SIZE]     = "Use";
 /* D_800B6F40 */
-char      s_BattlePanelEquipLabel[] = "Eqip";
-static u8 s_gap_800B6F45_0          = 0x8C;
-static u8 s_gap_800B6F45_1          = 0x1B;
-static u8 s_gap_800B6F45_2          = 0x1D;
-static u8 s_gap_800B6F45_3          = 0x00;
-static u8 s_gap_800B6F45_4          = 0x00;
-static u8 s_gap_800B6F45_5          = 0x00;
-static u8 s_gap_800B6F45_6          = 0x00;
-static u8 s_gap_800B6F45_7          = 0x00;
-static u8 s_gap_800B6F45_8          = 0x00;
-static u8 s_gap_800B6F45_9          = 0x00;
-static u8 s_gap_800B6F45_10         = 0x00;
+char      s_BattlePanelEquipLabel[BATTLE_PANEL_EQUIP_LABEL_SIZE] = "Eqip";
+static u8 s_gap_800B6F45_0                                       = 0x8C;
+static u8 s_gap_800B6F45_1                                       = 0x1B;
+static u8 s_gap_800B6F45_2                                       = 0x1D;
+static u8 s_gap_800B6F45_3                                       = 0x00;
+static u8 s_gap_800B6F45_4                                       = 0x00;
+static u8 s_gap_800B6F45_5                                       = 0x00;
+static u8 s_gap_800B6F45_6                                       = 0x00;
+static u8 s_gap_800B6F45_7                                       = 0x00;
+static u8 s_gap_800B6F45_8                                       = 0x00;
+static u8 s_gap_800B6F45_9                                       = 0x00;
+static u8 s_gap_800B6F45_10                                      = 0x00;

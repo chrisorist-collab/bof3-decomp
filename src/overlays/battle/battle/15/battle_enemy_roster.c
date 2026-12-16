@@ -216,7 +216,7 @@ typedef struct BattleEnemyGroup {
  * placed enemy down the column the battle's scroll direction selects. */
 /* func_800AC964 */
 MATCH void Battle_PlaceEnemyPanels(void) {
-    BattleEnemyGroup groups[8];
+    BattleEnemyGroup groups[BATTLE_ENEMY_SLOT_COUNT];
     BattleEnemyGroup swap;
     u8               i;
     u8               j;

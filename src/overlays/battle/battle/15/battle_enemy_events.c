@@ -282,7 +282,7 @@ MATCH static u8 Battle_ActionHasElement(u16 required_mask) {
     return false;
 }
 
-static u8 s_gap_80096800[4] = {
+static u8 s_gap_80096800[BATTLE_RODATA_GAP_BYTES] = {
     0x11,
     0x00,
     0x00,

@@ -316,20 +316,21 @@ MATCH static void Battle_GrantQueuedItems(void) {
 }
 
 /* D_801F0C98 */
-Callback g_BattleVictoryStepHandlers[3]        = {Battle_DispatchVictoryExp, Battle_DispatchVictoryLevelUp,
-                                                  Battle_DispatchVictoryRewards};
+Callback g_BattleVictoryStepHandlers[BATTLE_VICTORY_STEP_COUNT] = {
+    Battle_DispatchVictoryExp, Battle_DispatchVictoryLevelUp, Battle_DispatchVictoryRewards};
 /* D_801F0CA4 */
-Callback g_BattleVictoryExpModeHandlers[5]     = {Battle_VictoryExpSplit, Battle_VictoryExpPanel,
-                                                  Battle_AdvanceUIModeOnPress, Battle_VictoryExpGive,
-                                                  Battle_WaitVictoryLoad};
+Callback g_BattleVictoryExpModeHandlers[BATTLE_VICTORY_EXP_MODE_COUNT] = {
+    Battle_VictoryExpSplit, Battle_VictoryExpPanel, Battle_AdvanceUIModeOnPress, Battle_VictoryExpGive,
+    Battle_WaitVictoryLoad};
 /* D_801F0CB8 */
-Callback g_BattleVictoryLevelUpModeHandlers[2] = {Battle_NextLevelUpMember, Battle_OpenLevelUpPanel};
+Callback g_BattleVictoryLevelUpModeHandlers[BATTLE_VICTORY_LEVELUP_MODES] = {Battle_NextLevelUpMember,
+                                                                             Battle_OpenLevelUpPanel};
 /* D_801F0CC0 */
-Callback g_BattleVictoryRewardsModeHandlers[4] = {Battle_EndVictoryScreen, Battle_VictoryRewardsWait,
-                                                  Battle_PayRewardZenny, Battle_GrantQueuedItems};
+Callback g_BattleVictoryRewardsModeHandlers[BATTLE_VICTORY_REWARDS_MODES] = {
+    Battle_EndVictoryScreen, Battle_VictoryRewardsWait, Battle_PayRewardZenny, Battle_GrantQueuedItems};
 
 /* D_801F0CD0 */
-char g_BattleZennyUnitText[4] = "`";
+char g_BattleZennyUnitText[BATTLE_ZENNY_UNIT_TEXT_SIZE] = "`";
 
 /* D_801F0CD4 */
-u8 g_BattleItemIconTextures[12] = {6, 8, 10, 9, 11, 12, 6, 6, 6, 6, 20, 21};
+u8 g_BattleItemIconTextures[BATTLE_ITEM_ICON_TEXTURE_COUNT] = {6, 8, 10, 9, 11, 12, 6, 6, 6, 6, 20, 21};

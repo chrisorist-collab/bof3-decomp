@@ -30,7 +30,7 @@ MATCH static void Battle_ChoicePanelOpen(void) {
 
 /* func_800A83F8 */
 MATCH void Battle_UpdateMemberActEffect(void) {
-    Callback handlers[2] = {Battle_EffectActivateMember, Battle_EffectWaitPending};
+    Callback handlers[BATTLE_MEMBER_ACT_MODE_COUNT] = {Battle_EffectActivateMember, Battle_EffectWaitPending};
 
     handlers[SELF(Actor)->header.mode]();
 }
@@ -281,19 +281,21 @@ MATCH static void Battle_AfterimageStart(void) {
 }
 
 /* D_800B50B0 */
-Callback g_BattleJumpAttackModeHandlers[7] = {
+Callback g_BattleJumpAttackModeHandlers[BATTLE_JUMP_ATTACK_MODE_COUNT] = {
     Battle_JumpAttackTakeOff,     Battle_JumpAttackWaitTakeOff, Battle_JumpAttackAscend, Battle_JumpAttackStrike,
     Battle_JumpAttackReturnStart, Battle_JumpAttackReturnArc,   Battle_JumpAttackEnd};
 /* D_800B50CC */
-Callback g_BattleOverlayActorModeHandlers[2]     = {Battle_OverlayActorStart, Battle_OverlayActorWait};
+Callback g_BattleOverlayActorModeHandlers[BATTLE_OVERLAY_ACTOR_MODE_COUNT]  = {Battle_OverlayActorStart,
+                                                                               Battle_OverlayActorWait};
 /* D_800B50D4 */
-Callback g_BattleUpdateAfterimageModeHandlers[2] = {Battle_AfterimageStart, Effect_ShakeScreen};
+Callback g_BattleUpdateAfterimageModeHandlers[BATTLE_AFTERIMAGE_MODE_COUNT] = {Battle_AfterimageStart,
+                                                                               Effect_ShakeScreen};
 /* D_800B50DC */
-u8       g_BattleLearnOdds[16]                   = {
+u8       g_BattleLearnOdds[BATTLE_LEARN_ODDS_COUNT]                         = {
     0x01, 0x02, 0x04, 0x08, 0x0C, 0x10, 0x18, 0x30, 0x01, 0x02, 0x03, 0x06, 0x08, 0x0C, 0x12, 0x24,
 };
 /* D_800B50EC */
-u16 g_BattleAttackSounds[2][7] = {
+u16 g_BattleAttackSounds[BATTLE_ATTACK_SOUND_HIT_STATE_COUNT][BATTLE_ATTACK_SOUND_ID_COUNT] = {
     {EMI_SE_ID(2, 2), EMI_SE_ID(2, 0), EMI_SE_ID(2, 0), EMI_SE_ID(2, 0), EMI_SE_ID(2, 2), EMI_SE_ID(2, 2),
      EMI_SE_ID(2, 0)},
     {EMI_SE_ID(2, 3), EMI_SE_ID(2, 1), EMI_SE_ID(2, 1), EMI_SE_ID(2, 1), EMI_SE_ID(2, 3), EMI_SE_ID(2, 3),

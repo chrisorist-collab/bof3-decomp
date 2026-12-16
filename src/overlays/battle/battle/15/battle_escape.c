@@ -289,19 +289,20 @@ BattleScrollDelta g_BattleScrollDeltas[BATTLE_SCROLL_DIR_COUNT] = {
     {0,  4 }
 };
 /* D_800B44C8 */
-Callback g_BattleEscapeCommandStepHandlers[3] = {Battle_TryEscape, Battle_RunEscapeFailMode,
-                                                 Battle_RunEscapeSuccessMode};
+Callback g_BattleEscapeCommandStepHandlers[BATTLE_ESCAPE_COMMAND_STEP_COUNT] = {
+    Battle_TryEscape, Battle_RunEscapeFailMode, Battle_RunEscapeSuccessMode};
 /* D_800B44D4 */
-Callback g_BattleEscapeFailModeHandlers[4] = {Battle_StartEscapeScroll, Battle_ScrollEscapeOut, Battle_ScrollEscapeBack,
-                                              Battle_FailEscape};
+Callback g_BattleEscapeFailModeHandlers[BATTLE_ESCAPE_FAIL_MODE_COUNT] = {
+    Battle_StartEscapeScroll, Battle_ScrollEscapeOut, Battle_ScrollEscapeBack, Battle_FailEscape};
 /* D_800B44E4 */
-Callback g_BattleEscapeScrollModeHandlers[3] = {Battle_StartEscapeScroll, Battle_SucceedEscape, Battle_EndEscape};
+Callback g_BattleEscapeScrollModeHandlers[BATTLE_ESCAPE_SCROLL_MODE_COUNT] = {Battle_StartEscapeScroll,
+                                                                              Battle_SucceedEscape, Battle_EndEscape};
 /* D_800B44F0 */
-u8       g_BattleEscapeThresholds[8]         = {
+u8       g_BattleEscapeThresholds[BATTLE_ESCAPE_THRESHOLD_COUNT]           = {
     0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x00, 0x00,
 };
 /* D_800B44F8 */
-u8 g_BattleAbilityEffectIds[232] = {
+u8 g_BattleAbilityEffectIds[BATTLE_ACTION_SELECTION_COUNT] = {
     0x00, 0x01, 0x26, 0x67, 0x02, 0x27, 0x28, 0x1F, 0x1E, 0x12, 0x00, 0x1F, 0x1F, 0x20, 0x29, 0x23, 0x21, 0x22,
     0x1F, 0x2A, 0x6A, 0x3E, 0x3F, 0x00, 0x00, 0x81, 0x6B, 0x1B, 0x16, 0x27, 0x00, 0x00, 0x07, 0x07, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x6C, 0x00, 0x79, 0x6E, 0x62, 0x43, 0x03, 0x40, 0x40, 0x1A, 0x44, 0x45, 0x46, 0x5A, 0x04,

@@ -296,7 +296,7 @@ MATCH static void Battle_PickBerserkTarget(s32 battler_index) {
 
 /* func_800AB68C */
 MATCH static u8 Battle_PickRandomPartySlot(u8 excluded_slot) {
-    u8  choices[8];
+    u8  choices[BATTLE_ENEMY_SLOT_COUNT];
     u8  count;
     u8  slot;
     s32 random_value;

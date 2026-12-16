@@ -368,17 +368,18 @@ MATCH static void Battle_UpdateEquipChoiceMode(void) {
 }
 
 /* D_800B4428 */
-Callback g_BattleItemCommandStepHandlers[12] = {
+Callback g_BattleItemCommandStepHandlers[BATTLE_ITEM_COMMAND_STEP_COUNT] = {
     Battle_UpdateItemCommandMode,  Battle_SelectItem,           Battle_ResetItemSelection,
     Battle_RouteItemTarget,        Battle_UpdateItemTargetMode, Battle_UpdateItemTargetSideMode,
     Battle_UpdateEquipChoiceMode,  Battle_RouteEquipItem,       Battle_UpdateEquipItemMode,
     Battle_UpdateEquipCommandMode, Battle_ShowItemMessage,      Battle_StartItemCommand};
 /* D_800B4458 */
-Callback g_BattleItemTargetModeHandlers[5]     = {Battle_StartItemTarget, Battle_SelectItemEnemyTarget,
-                                                  Battle_SelectItemPartyTarget, Battle_ConfirmItem, Battle_CancelItem};
+Callback g_BattleItemTargetModeHandlers[BATTLE_ITEM_TARGET_MODE_COUNT] = {
+    Battle_StartItemTarget, Battle_SelectItemEnemyTarget, Battle_SelectItemPartyTarget, Battle_ConfirmItem,
+    Battle_CancelItem};
 /* D_800B446C */
-Callback g_BattleItemTargetSideModeHandlers[4] = {Battle_SetItemTargetSide, Battle_ToggleItemTargetSide,
-                                                  Battle_ConfirmItem, Battle_CancelItem};
+Callback g_BattleItemTargetSideModeHandlers[BATTLE_ITEM_TARGET_SIDE_MODE_COUNT] = {
+    Battle_SetItemTargetSide, Battle_ToggleItemTargetSide, Battle_ConfirmItem, Battle_CancelItem};
 /* D_800B447C */
-Callback g_BattleEquipChoiceModeHandlers[4]    = {Battle_ChooseEquipAction, Battle_SelectEquipSlot,
-                                                  Battle_SelectEquipChoice, Battle_SelectEquipItem};
+Callback g_BattleEquipChoiceModeHandlers[BATTLE_EQUIP_CHOICE_MODE_COUNT] = {
+    Battle_ChooseEquipAction, Battle_SelectEquipSlot, Battle_SelectEquipChoice, Battle_SelectEquipItem};

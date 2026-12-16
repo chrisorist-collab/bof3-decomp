@@ -105,8 +105,9 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
 
 /* func_801EFD98 */
 MATCH void Battle_UpdateLevelUpPanelMode(void) {
-    Callback handlers[6] = {Battle_UpdateLevelUpRowsState, Battle_DrawResultDrops,     NULL, NULL,
-                            Battle_UpdateResultPanelState, Battle_DispatchVictoryZenny};
+    Callback handlers[BATTLE_RESULT_PANEL_MODE_COUNT] = {
+        Battle_UpdateLevelUpRowsState, Battle_DrawResultDrops,     NULL, NULL,
+        Battle_UpdateResultPanelState, Battle_DispatchVictoryZenny};
 
     /* Native builds skip the reserved panel modes instead of calling through NULL. */
     PORT(if (handlers[g_UIPanelCurrent->mode] == NULL) return;)
@@ -115,7 +116,7 @@ MATCH void Battle_UpdateLevelUpPanelMode(void) {
 
 /* func_801EFE10 */
 MATCH static void Battle_UpdateLevelUpRowsState(void) {
-    Callback handlers[2];
+    Callback handlers[BATTLE_RESULT_SUB_HANDLER_COUNT];
 
     handlers[0] = Battle_DrawLevelUpRows;
     handlers[BATTLE_PANEL_TASK->state]();
@@ -264,7 +265,7 @@ MATCH static void Battle_DrawResultDrops(void) {
 
 /* func_801F0768 */
 MATCH static void Battle_UpdateResultPanelState(void) {
-    Callback table[2] = {Battle_ResultPanelAdvance, Battle_DrawResultText};
+    Callback table[BATTLE_RESULT_SUB_HANDLER_COUNT] = {Battle_ResultPanelAdvance, Battle_DrawResultText};
 
     table[BATTLE_PANEL_TASK->state]();
 }
@@ -308,7 +309,7 @@ MATCH static void Battle_DrawResultText(void) {
 
 /* func_801F097C */
 MATCH static void Battle_DispatchVictoryZenny(void) {
-    Callback table[2] = {Battle_AdvanceVictoryZenny, Battle_DrawVictoryZenny};
+    Callback table[BATTLE_RESULT_SUB_HANDLER_COUNT] = {Battle_AdvanceVictoryZenny, Battle_DrawVictoryZenny};
 
     table[BATTLE_PANEL_TASK->state]();
 }

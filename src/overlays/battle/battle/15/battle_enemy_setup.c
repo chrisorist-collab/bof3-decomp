@@ -32,7 +32,7 @@ MATCH void Battle_InitEnemies(void) {
 }
 
 /* D_800B5108 */
-Callback g_BattleLoadScriptedEncounterHandlers[56] = {
+Callback g_BattleLoadScriptedEncounterHandlers[BATTLE_ENC_COUNT] = {
     Battle_ScriptedEncounterNoOp,
     Boss_InstallMoguHooks,
     func_800C1D50,

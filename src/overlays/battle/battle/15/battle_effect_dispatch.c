@@ -51,7 +51,7 @@ BattleChoicePanelModeHandlers g_BattleChoicePanelModeHandlers = {Battle_RunAPPan
 BattleChoicePanelStepHandlers g_BattleAPPanelStepHandlers     = {Battle_APPanelOpen, Battle_APPanelSlideIn,
                                                                  Battle_APPanelSlideOut};
 /* D_80096A04 */
-volatile u8                   g_BattleFormatAPCost[4]         = "%2d";
+volatile u8                   g_BattleFormatAPCost[BATTLE_FORMAT_SHORT_SIZE] = "%2d";
 /* D_80096A08 */
 BattleChoicePanelStepHandlers g_BattleChoiceBoxesStepHandlers = {Battle_ChoiceBoxesOpen, Battle_ChoiceBoxesSlideIn,
                                                                  Battle_ChoiceBoxesSlideOut};
@@ -60,9 +60,9 @@ BattleGeneListStepHandlers    g_BattleGeneListStepHandlers    = {Battle_GeneList
                                                                  Battle_GeneListSlideOut, Battle_GeneListSlideLeft,
                                                                  Battle_GeneListSlideRight};
 /* D_80096A28 */
-char                          g_BattleFormatCount[4]          = "%d";
+char                          g_BattleFormatCount[BATTLE_FORMAT_SHORT_SIZE] = "%d";
 /* D_80096A2C */
-char                          g_BattleFormatAP[8]             = "AP%2d";
+char                          g_BattleFormatAP[BATTLE_FORMAT_LONG_SIZE]     = "AP%2d";
 /* D_80096A34 */
 BattleChoicePanelStepHandlers g_BattleCommandListStepHandlers = {Battle_CommandListOpen, Battle_CommandListSlideIn,
                                                                  Battle_CommandListSlideOut};
@@ -70,9 +70,9 @@ BattleChoicePanelStepHandlers g_BattleCommandListStepHandlers = {Battle_CommandL
 BattleChoicePanelStepHandlers g_BattleCommandGridStepHandlers = {Battle_CommandGridOpen, Battle_CommandGridSlideIn,
                                                                  Battle_CommandGridSlideOut};
 /* D_80096A4C */
-char                          g_MenuInventoryCountFormat[8]   = "%3d/%3d";
+char                          g_MenuInventoryCountFormat[BATTLE_FORMAT_LONG_SIZE] = "%3d/%3d";
 /* D_80096A54 */
-char                          g_BattleFormatValue[8]          = "%3d";
+char                          g_BattleFormatValue[BATTLE_FORMAT_LONG_SIZE]        = "%3d";
 
 /* func_800AD26C */
 MATCH void Battle_RunGeneIcon(void) {
@@ -123,7 +123,7 @@ MATCH static void Battle_GeneIconStart(void) {
 /* func_800AD434 */
 MATCH static void Battle_GeneIconRun(void) {
     PartyMember* work;
-    Callback     funcs[2] = {Battle_GeneIconPlace, Battle_GeneIconFindSlot};
+    Callback     funcs[BATTLE_GENE_ICON_STEP_COUNT] = {Battle_GeneIconPlace, Battle_GeneIconFindSlot};
     u8           two;
 
     work = SELF(PartyMember);
@@ -232,7 +232,7 @@ MATCH static void Battle_AccessionIconStart(void) {
 /* func_800AD808 */
 MATCH static void Battle_AccessionIconRun(void) {
     PartyMember* work;
-    Callback     funcs[2] = {Battle_AccessionIconIdle, Battle_AccessionIconFocus};
+    Callback     funcs[BATTLE_GENE_ICON_STEP_COUNT] = {Battle_AccessionIconIdle, Battle_AccessionIconFocus};
 
     work = SELF(PartyMember);
     funcs[work->header.step]();

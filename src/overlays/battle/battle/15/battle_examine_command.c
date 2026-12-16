@@ -61,5 +61,5 @@ MATCH static void Battle_CancelExamine(void) {
 }
 
 /* D_800B4418 */
-Callback g_BattleExamineStepHandlers[4] = {Battle_StartExamineTarget, Battle_SelectExamineEnemyTarget,
-                                           Battle_ConfirmExamine, Battle_CancelExamine};
+Callback g_BattleExamineStepHandlers[BATTLE_EXAMINE_STEP_COUNT] = {
+    Battle_StartExamineTarget, Battle_SelectExamineEnemyTarget, Battle_ConfirmExamine, Battle_CancelExamine};

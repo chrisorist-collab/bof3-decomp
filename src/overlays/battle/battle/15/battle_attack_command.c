@@ -87,10 +87,10 @@ MATCH static void Battle_CancelAttack(void) {
 }
 
 /* D_800B43B8 */
-Callback g_BattleAttackCommandStepHandlers[7] = {Battle_ShowAttackName,
-                                                 Battle_UpdateAttackCommandMode,
-                                                 Battle_StartAttackTarget,
-                                                 Battle_SelectAttackEnemyTarget,
-                                                 Battle_SelectAttackPartyTarget,
-                                                 Battle_ConfirmAttack,
-                                                 Battle_CancelAttack};
+Callback g_BattleAttackCommandStepHandlers[BATTLE_ATTACK_COMMAND_STEP_COUNT] = {Battle_ShowAttackName,
+                                                                                Battle_UpdateAttackCommandMode,
+                                                                                Battle_StartAttackTarget,
+                                                                                Battle_SelectAttackEnemyTarget,
+                                                                                Battle_SelectAttackPartyTarget,
+                                                                                Battle_ConfirmAttack,
+                                                                                Battle_CancelAttack};

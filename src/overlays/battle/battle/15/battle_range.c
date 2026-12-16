@@ -195,8 +195,8 @@ MATCH void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 c
 MATCH void Battle_MoveRangeToward(BattleRange* target, s32 step) {
     BattleRange* work;
     BattleRange* store;
-    s16          out[4];
-    s32          vec[8];
+    s16          out[BATTLE_SVECTOR_HALFWORD_COUNT];
+    s32          vec[BATTLE_RANGE_VECTOR_WORDS];
     s32          amount;
 
     work   = SELF(BattleRange);
@@ -216,7 +216,7 @@ MATCH void Battle_StepRangeToward(VECTOR pos, s16 step) {
     BattleRange* work;
     BattleRange* store;
     SVECTOR      normal;
-    s32          vec[3];
+    s32          vec[BATTLE_AXIS_COUNT];
 
     work   = SELF(BattleRange);
     vec[0] = (work->range_x >> 9) - AREA_CELL_ORIGIN;
@@ -334,7 +334,7 @@ MATCH u32 Battle_IsPointInRange(u32 start, u32 end, u32 value) {
 /* func_800AF764 */
 MATCH void Battle_ProjectRange(void) {
     SVECTOR      vec;
-    s32          flags[2];
+    s32          flags[BATTLE_GTE_FLAG_COUNT];
     TILE_1*      prim;
     BattleRange* work;
     BattleRange* store;
@@ -596,13 +596,15 @@ MATCH u8 Battle_SelectStepRule(void) {
 }
 
 /* D_800B6C28 */
-u8 s_BattleCellRowCount[8]     = {0x01, 0x10, 0x02, 0x04, 0x08, 0x00, 0x00, 0x00};
+u8 s_BattleCellRowCount[BATTLE_CELL_PALETTE_TYPE_COUNT]   = {0x01, 0x10, 0x02, 0x04, 0x08, 0x00, 0x00, 0x00};
 /* D_800B6C30 */
-u8 s_BattleCellRowDivisor[8]   = {0x10, 0x01, 0x08, 0x04, 0x02, 0x00, 0x00, 0x00};
+u8 s_BattleCellRowDivisor[BATTLE_CELL_PALETTE_TYPE_COUNT] = {0x10, 0x01, 0x08, 0x04, 0x02, 0x00, 0x00, 0x00};
 /* D_800B6C38 */
-u8 s_BattleCellRowScale[8]     = {0x10, 0x00, 0x20, 0x40, 0x80, 0x00, 0x00, 0x00};
+u8 s_BattleCellRowScale[BATTLE_CELL_PALETTE_TYPE_COUNT]   = {0x10, 0x00, 0x20, 0x40, 0x80, 0x00, 0x00, 0x00};
 /* D_800B6C40 */
-u8 g_BattlePlayerStepRules[12] = {0x0D, 0x26, 0x19, 0x0A, 0x0A, 0x04, 0x23, 0x12, 0x0B, 0x0A, 0x20, 0x00};
+u8 g_BattlePlayerStepRules[BATTLE_PLAYER_STEP_RULE_COUNT] = {0x0D, 0x26, 0x19, 0x0A, 0x0A, 0x04,
+                                                             0x23, 0x12, 0x0B, 0x0A, 0x20, 0x00};
 /* D_800B6C4C */
-u8 g_BattleDragonStepRules[28] = {0x21, 0x16, 0x10, 0x2A, 0x12, 0x16, 0x21, 0x12, 0x12, 0x21, 0x00, 0x08, 0x10, 0x2A,
-                                  0x11, 0x0D, 0x0D, 0x11, 0x11, 0x00, 0x00, 0x0F, 0x0F, 0x0C, 0x0C, 0x00, 0x00, 0x00};
+u8 g_BattleDragonStepRules[BATTLE_DRAGON_STEP_RULE_COUNT] = {0x21, 0x16, 0x10, 0x2A, 0x12, 0x16, 0x21, 0x12, 0x12, 0x21,
+                                                             0x00, 0x08, 0x10, 0x2A, 0x11, 0x0D, 0x0D, 0x11, 0x11, 0x00,
+                                                             0x00, 0x0F, 0x0F, 0x0C, 0x0C, 0x00, 0x00, 0x00};

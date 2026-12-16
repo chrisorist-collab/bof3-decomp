@@ -249,9 +249,9 @@ MATCH void Battle_SlotStatPopupStart(void) {
 /* The panel geometry the draw code reads: the origin x and y place the quad
  * on screen and the height is the quad's row count. */
 typedef struct BattlePanelGeometry {
-    u8      pad_00[0x0A];
+    u8      pad_00[BATTLE_PANEL_GEOMETRY_PAD_00_BYTES];
     u8      height;
-    u8      pad_0B[0x23];
+    u8      pad_0B[BATTLE_PANEL_GEOMETRY_PAD_0B_BYTES];
     Vec2U16 origin;
 } BattlePanelGeometry;
 
