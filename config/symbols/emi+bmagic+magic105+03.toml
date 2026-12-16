@@ -29,6 +29,8 @@ BMagic_KyrieMoteDraw = { addr = 0x801EFCF0, type = "func", source = "Draws the m
 g_BMagicEffectModeHandlers = { addr = 0x801F0048, type = "Callback", size = 0x4, source = "Handlers of magic105 (Kyrie), run by header.mode (byte 0x01)." }
 g_BMagicKyrieWaveEdges = { addr = 0x801F004C, type = "s16", size = 0x10, source = "BMagic_KyrieOrbPlace reads adjacent pairs of offsets for seven orbs." }
 g_BMagicKyrieWaveOffsets = { addr = 0x801F004E, type = "s16", size = 0xE, alias = true, field = "g_BMagicKyrieWaveEdges[1]", source = "The second through eighth entries of the wave edge table." }
+g_BMagicKyrieOrbColors = { addr = 0x801F005C, type = "u8", size = 0x18, source = "RGB gradient rows for the 7 Kyrie orbs in BMagic_KyrieDrawOrb." }
 g_BMagicKyrieSlotModeHandlers = { addr = 0x801F0074, type = "Callback", size = 0x4, source = "Callback table selected by BMagic_KyrieSlotUpdate." }
 s_BMagicKyrieMoteStepHandlers = { addr = 0x801F0078, type = "Callback", size = 0x8, source = "table BMagic_KyrieMoteUpdate dispatches by its mode, step or sub-step index" }
 g_BMagicKyrieSpriteSizes = { addr = 0x801F0080, type = "Size2U8", size = 0x20, source = "Width and height pairs for Kyrie light sprites." }
+g_BMagicKyrieEffects = { addr = 0x801F00A0, type = "BattleEffect", size = 0x1E00, source = "BattleEffect slot pool for Kyrie (64 slots)." }

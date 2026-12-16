@@ -5,9 +5,9 @@
 
 #include "overlays/bmagic/bmagic.h"
 
-extern Pos2 D_801EFC74[][2];
-extern Pos2 D_801EFCCC[][2];
-extern u8   D_801EFD24[];
+extern Pos2 g_BMagicEnlightenCharacterOffsets[][2];
+extern Pos2 g_BMagicEnlightenFormOffsets[][2];
+extern u8   g_BMagicEnlightenFormTypes[];
 
 void Effect_HoldWaveStep(void);
 void Effect_CountUpTimersAndStep(void);

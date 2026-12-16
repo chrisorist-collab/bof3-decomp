@@ -44,7 +44,7 @@ MATCH void BMagic_FocusStart(void) {
         g_BattleEffects[slot].target.party = work;
         g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant - 2;
         g_BattleEffects[slot].param.timer  = i;
-        g_BattleEffects[slot].arg.count    = D_801F041C[i] + 9;
+        g_BattleEffects[slot].arg.count    = g_BMagicFocusMoteStartDelays[i] + 9;
         SELF(PartyMember)->param.timer += 1;
     }
     BMAGIC_POINT_AT_PALETTE_ROW(dest, src, i);

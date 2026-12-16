@@ -12,7 +12,7 @@ MATCH static void BMagic_NotingRun(void) {
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801EF9F4, BMagic_NotingQuadUpdate);
+    BMAGIC_RUN_EFFECT_SLOTS(g_BMagicNotingTargetEffects, BMagic_NotingQuadUpdate);
 }
 
 /* func_801EED18 */
@@ -136,12 +136,12 @@ MATCH void BMagic_NotingQuadPlace(void) {
         battler                   = g_BattleEffectBattler;
         member                    = SELF(PartyMember);
         WorldPos_Copy(&member->pos, &battler->pos);
-        member->vars[0] = D_801EF9D0[member->param.timer].x;
-        member->vars[1] = D_801EF9D0[member->param.timer].y;
+        member->vars[0] = g_BMagicNotingTargetQuadOffsets[member->param.timer].x;
+        member->vars[1] = g_BMagicNotingTargetQuadOffsets[member->param.timer].y;
         Effect_RotatePosition(member);
         SELF(PartyMember)->pos.x.fixed += SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.y.fixed += SELF(PartyMember)->vars[1];
-        SELF(PartyMember)->pos.z.fixed += D_801EF9D0[SELF(PartyMember)->param.timer].z;
+        SELF(PartyMember)->pos.z.fixed += g_BMagicNotingTargetQuadOffsets[SELF(PartyMember)->param.timer].z;
         Battle_ProjectRange();
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->timer     = 0;

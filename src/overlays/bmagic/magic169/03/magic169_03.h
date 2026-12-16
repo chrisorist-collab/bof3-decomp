@@ -23,8 +23,8 @@ void                                         func_800AF764(void);
 /* D_801F0420 */
 extern Callback                              g_BMagicBenedictionMemberModeHandlers[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect                          D_801F0424[];
-#define BMAGIC_EFFECT_SLOTS D_801F0424
+extern BattleEffect                          g_BMagicBenedictionEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicBenedictionEffects
 #define BMAGIC_EFFECT_COUNT 80
 
 void BMagic_BenedictionStart(void);

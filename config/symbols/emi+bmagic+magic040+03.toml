@@ -26,3 +26,6 @@ BMagic_EnlightenRaysDrawLines = { addr = 0x801EF600, type = "func", source = "En
 BMagic_EnlightenRaysDrawDisc = { addr = 0x801EF7FC, type = "func", source = "Enlighten effect routine: rays draw disc. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DrawShrinkingRing = { addr = 0x801EFA3C, type = "func", size = 0x230, source = "Draws 32 additive LINE_F2 segments in the shrinking gray ring around the effect in magic040 (Enlighten)." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFC6C, type = "Callback", size = 0x8, source = "Handlers of magic040 (Enlighten), run by header.mode (byte 0x01)." }
+g_BMagicEnlightenCharacterOffsets = { addr = 0x801EFC74, type = "Pos2", size = 0x58, source = "Per-character anchor offsets for Enlighten in BMagic_EnlightenAnchorToActor." }
+g_BMagicEnlightenFormOffsets = { addr = 0x801EFCCC, type = "Pos2", size = 0x58, source = "Per-dragon-form anchor offsets for Enlighten in BMagic_EnlightenAnchorToActor." }
+g_BMagicEnlightenFormTypes = { addr = 0x801EFD24, type = "u8", size = 0x18, source = "Dragon form to anchor-row map for Enlighten in BMagic_EnlightenAnchorToActor." }

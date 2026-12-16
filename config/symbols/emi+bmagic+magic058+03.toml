@@ -32,4 +32,5 @@ BMagic_SanctuaryInRadius = { addr = 0x801EFDD4, type = "func", source = "Checks 
 BMagic_AllocEffect = { addr = 0x801EFE38, type = "func", source = "Claims the first free slot of the effect table (bit 0 of header.flags) and returns its index, or 0xFF when all 36 slots are in use in magic058 (Sanctuary)." }
 Actor_Clear = { addr = 0x801EFE9C, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFEEC, type = "Callback", size = 0x8, source = "Handlers of magic058 (Sanctuary), run by header.mode (byte 0x01)." }
+g_BMagicSanctuaryEffects = { addr = 0x801EFEF4, type = "BattleEffect", size = 0x10E0, source = "BattleEffect slot pool for Sanctuary (36 slots)." }
 g_BMagicSanctuaryHitFlags = { addr = 0x801F0FD4, type = "s8", size = 0xC, source = "Per-battler flags tracking which battlers the Sanctuary wave has touched." }

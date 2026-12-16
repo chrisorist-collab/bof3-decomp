@@ -125,12 +125,13 @@ MATCH static void BMagic_ChlorineCloudStart(void) {
         actor                     = g_BattleSelectedActor;
         SELF(PartyMember)->facing = actor->facing;
         member                    = SELF(PartyMember);
-        member->vars[0]           = D_801EF8B0[member->param.timer].x;
-        member->vars[1]           = D_801EF8B0[member->param.timer].y;
+        member->vars[0]           = g_BMagicChlorineCloudOffsets[member->param.timer].x;
+        member->vars[1]           = g_BMagicChlorineCloudOffsets[member->param.timer].y;
         Effect_RotatePosition(member);
         SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed + SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed + SELF(PartyMember)->vars[1];
-        SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed + D_801EF8B0[SELF(PartyMember)->param.timer].z;
+        SELF(PartyMember)->pos.z.fixed =
+            actor->pos.z.fixed + g_BMagicChlorineCloudOffsets[SELF(PartyMember)->param.timer].z;
         Battle_ProjectRange();
         SELF(PartyMember)->timer = 0;
         SELF(PartyMember)->header.step += 1;

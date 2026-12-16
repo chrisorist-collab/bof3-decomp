@@ -421,7 +421,7 @@ MATCH static void BMagic_SuperComboHitImageStart(void) {
         work->rotation                  = 0;
         work->script_section.value      = 0;
         SELF(PartyMember)->palette_8bit = 0;
-        SELF(PartyMember)->clut_select  = D_801F0B04[SELF(PartyMember)->param.timer] + 0xB0;
+        SELF(PartyMember)->clut_select  = g_BMagicSuperComboHitCluts[SELF(PartyMember)->param.timer] + 0xB0;
         if (SELF(PartyMember)->pick.vars & 1) {
             SELF(PartyMember)->mirror = 1;
         } else {

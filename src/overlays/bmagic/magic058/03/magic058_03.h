@@ -19,8 +19,8 @@ extern const BMagicSanctuaryStepHandlers g_BMagicSanctuaryWaveStepHandlers;
 /* D_801EEC1C */
 extern const BMagicSanctuaryStepHandlers g_BMagicSanctuaryRippleStepHandlers;
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect                      D_801EFEF4[];
-#define BMAGIC_EFFECT_SLOTS D_801EFEF4
+extern BattleEffect                      g_BMagicSanctuaryEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicSanctuaryEffects
 #define BMAGIC_EFFECT_COUNT 36
 
 void func_801DE8C0(s32 index, s32 record_type, u8* text);

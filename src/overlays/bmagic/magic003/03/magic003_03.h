@@ -38,7 +38,7 @@ extern u8       g_BMagicSuperComboLabels[][13];
 extern u8       g_BMagicSuperComboButtonCluts[];
 /* D_801F0AD8 */
 extern Callback g_BMagicSuperComboModeHandlers[];
-extern u8       D_801F0B04[];
+extern u8       g_BMagicSuperComboHitCluts[];
 
 /* The boxes by index: the four label backdrops, then the button glyph's; each the corner and the size. */
 /* D_801F0B10 */

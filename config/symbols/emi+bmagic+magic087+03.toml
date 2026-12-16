@@ -37,3 +37,4 @@ g_BMagicSilenceSlotModeHandlers = { addr = 0x801F0520, type = "Callback", size =
 s_BMagicSilenceOrbitStepHandlers = { addr = 0x801F0530, type = "Callback", size = 0x10, source = "table BMagic_SilenceOrbitUpdate dispatches by its mode, step or sub-step index" }
 s_BMagicSilenceRiseStepHandlers = { addr = 0x801F0540, type = "Callback", size = 0x8, source = "Step handlers for rising Silence triangles." }
 g_BMagicSilenceRadiusScales = { addr = 0x801F0548, type = "u8", size = 0x4, source = "Radius expansion scales for the four Silence triangle layers." }
+g_BMagicSilenceEffects = { addr = 0x801F054C, type = "BattleEffect", size = 0x2580, source = "BattleEffect slot pool for Silence (80 slots)." }

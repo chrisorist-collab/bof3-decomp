@@ -58,5 +58,6 @@ g_BMagicSuperComboLabels = { addr = 0x801F0AA0, type = "u8", size = 0x34, source
 g_BMagicSuperComboButtonCluts = { addr = 0x801F0AD4, type = "u8", size = 0x4, source = "The clut column of each button glyph." }
 g_BMagicSuperComboModeHandlers = { addr = 0x801F0AD8, type = "Callback", size = 0x28, source = "The mode routines of the combo, run by header.mode." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0B00, type = "Callback", size = 0x4, source = "Handlers of magic003 (Super Combo), run by header.mode (byte 0x01)." }
+g_BMagicSuperComboHitCluts = { addr = 0x801F0B04, type = "u8", size = 0xC, source = "CLUT offsets per hit image in BMagic_SuperComboHitImageStart." }
 g_BMagicSuperComboBoxes = { addr = 0x801F0B10, type = "RectU16", size = 0x28, source = "The box each label is drawn in." }
 g_BMagicSuperComboEffects = { addr = 0x801F0B38, type = "BattleEffect", size = 0xF00, source = "Effect slot table of the magic003 effect, scanned by BMagic_AllocEffect and cleared by a loop over its 0x78-byte records." }

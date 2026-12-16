@@ -37,3 +37,4 @@ BMagic_AllocEffect = { addr = 0x801F0368, type = "func", source = "Claims the fi
 Actor_Clear = { addr = 0x801F03CC, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeHandlers = { addr = 0x801F041C, type = "Callback", size = 0x4, source = "Handlers of magic169 (Benediction), run by header.mode (byte 0x01)." }
 g_BMagicBenedictionMemberModeHandlers = { addr = 0x801F0420, type = "Callback", size = 0x4, source = "Handlers that BMagic_BenedictionMemberUpdate runs by the mode byte (header.mode) in magic169." }
+g_BMagicBenedictionEffects = { addr = 0x801F0424, type = "BattleEffect", size = 0x2580, source = "BattleEffect slot pool for Benediction (80 slots)." }

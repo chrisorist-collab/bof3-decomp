@@ -8,8 +8,8 @@
 /* D_801EFE08 */
 extern Callback     g_BMagicBonebreakMoteHandlers[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801EFE14[];
-#define BMAGIC_EFFECT_SLOTS D_801EFE14
+extern BattleEffect g_BMagicBonebreakEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicBonebreakEffects
 #define BMAGIC_EFFECT_COUNT 64
 
 typedef StepHandlers3 BMagicBonebreakStepHandlers;

@@ -520,9 +520,9 @@ MATCH void BMagic_ChargeImageRejoin(void) {
 
     if (SELF(PartyMember)->param.timer != 0) {
         if ((s8)SELF(PartyMember)->tint.rgb.r != -0x80) {
-            SELF(PartyMember)->tint.rgb.r -= D_801F1640[SELF(PartyMember)->param.timer - 1].r;
-            SELF(PartyMember)->tint.rgb.g -= D_801F1640[SELF(PartyMember)->param.timer - 1].gb;
-            SELF(PartyMember)->tint.rgb.b -= D_801F1640[SELF(PartyMember)->param.timer - 1].gb;
+            SELF(PartyMember)->tint.rgb.r -= g_BMagicChargeImageTintSteps[SELF(PartyMember)->param.timer - 1].r;
+            SELF(PartyMember)->tint.rgb.g -= g_BMagicChargeImageTintSteps[SELF(PartyMember)->param.timer - 1].gb;
+            SELF(PartyMember)->tint.rgb.b -= g_BMagicChargeImageTintSteps[SELF(PartyMember)->param.timer - 1].gb;
         }
     } else {
         if ((s8)SELF(PartyMember)->tint.rgb.r != 0) {

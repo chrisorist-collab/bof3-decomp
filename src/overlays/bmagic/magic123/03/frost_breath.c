@@ -187,12 +187,12 @@ MATCH static void BMagic_FrostBreathMoteDrawHex(void) {
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, g_ScratchPad.cells.halves[3], g_ScratchPad.cells.halves[4]);
-        phase                        = (D_801EFD6C[i] + SELF(PartyMember)->arg.count) & 0x3F;
+        phase                        = (g_BMagicFrostBreathHexPhases[i] + SELF(PartyMember)->arg.count) & 0x3F;
         g_ScratchPad.cells.halves[2] = phase << 6;
         prim->x1 = g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[0]);
         prim->y1 =
             g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        phase                        = (D_801EFD6C[i + 1] + SELF(PartyMember)->arg.count) & 0x3F;
+        phase                        = (g_BMagicFrostBreathHexPhases[i + 1] + SELF(PartyMember)->arg.count) & 0x3F;
         g_ScratchPad.cells.halves[2] = phase << 6;
         prim->x2 = g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[0]);
         prim->y2 =
@@ -217,7 +217,7 @@ MATCH static void BMagic_FrostBreathMoteDrawRing(void) {
         prim = GFX_CURSOR(POLY_G4);
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
-        phase                        = (D_801EFD6C[i] + SELF(PartyMember)->arg.count) & 0x3F;
+        phase                        = (g_BMagicFrostBreathHexPhases[i] + SELF(PartyMember)->arg.count) & 0x3F;
         g_ScratchPad.cells.halves[2] = phase << 6;
         setXY0(prim, g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[7]),
                g_ScratchPad.cells.halves[4] +
@@ -226,7 +226,7 @@ MATCH static void BMagic_FrostBreathMoteDrawRing(void) {
             g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         prim->y2 =
             g_ScratchPad.cells.halves[4] + FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
-        phase                        = (D_801EFD6C[i + 1] + SELF(PartyMember)->arg.count) & 0x3F;
+        phase                        = (g_BMagicFrostBreathHexPhases[i + 1] + SELF(PartyMember)->arg.count) & 0x3F;
         g_ScratchPad.cells.halves[2] = phase << 6;
         prim->x1 = g_ScratchPad.cells.halves[3] + FIXED_MUL(rsin(phase << 6), g_ScratchPad.cells.halves[7]);
         prim->y1 =

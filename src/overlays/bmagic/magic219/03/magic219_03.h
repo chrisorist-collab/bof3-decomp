@@ -12,8 +12,8 @@
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 /* D_801EFA04 */
-extern BattleEffect D_801EFA14[];
-#define BMAGIC_EFFECT_SLOTS D_801EFA14
+extern BattleEffect g_BMagicMagmaBreathEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicMagmaBreathEffects
 #define BMAGIC_EFFECT_COUNT 32
 /* func_800AF720 */
 u32 Battle_IsPointInRange(u32 start, u32 end, u32 value);

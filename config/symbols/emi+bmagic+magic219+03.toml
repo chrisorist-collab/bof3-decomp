@@ -27,3 +27,4 @@ Actor_Clear = { addr = 0x801EF998, type = "func", source = "Clears the effect wo
 s_BMagicMagmaBreathDelays = { addr = 0x801EF9E8, type = "u8", size = 0x18, source = "Stagger launch delays for the 24 Magma Breath fireballs." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFA00, type = "Callback", size = 0x4, source = "Handlers of magic219 (Magma Breath), run by header.mode (byte 0x01)." }
 s_BMagicMagmaBreathRecordStepHandlers = { addr = 0x801EFA04, type = "Callback", size = 0x10, source = "table BMagic_MagmaBreathRecordRun dispatches by its mode, step or sub-step index" }
+g_BMagicMagmaBreathEffects = { addr = 0x801EFA14, type = "BattleEffect", size = 0xF00, source = "BattleEffect slot pool for Magma Breath (32 slots)." }

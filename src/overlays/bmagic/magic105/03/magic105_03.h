@@ -21,12 +21,12 @@ enum {
 
 extern s16          g_BMagicKyrieWaveEdges[KYRIE_ORB_COUNT + 1];
 /* The ray colours the work counter picks: red, green and blue per row. */
-extern u8           D_801F005C[][3];
+extern u8           g_BMagicKyrieOrbColors[][3];
 /* The step handlers the bank-swap runner dispatches. */
 /* D_801F0078 */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801F00A0[];
-#define BMAGIC_EFFECT_SLOTS D_801F00A0
+extern BattleEffect g_BMagicKyrieEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicKyrieEffects
 #define BMAGIC_EFFECT_COUNT 64
 
 /* The sprite cell sizes the cell record picks with its low nibble: width and height. */

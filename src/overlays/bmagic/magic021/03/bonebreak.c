@@ -13,7 +13,7 @@ MATCH static void BMagic_BonebreakTask(void) {
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801EFE14, BMagic_DispatchSlotMode);
+    BMAGIC_RUN_EFFECT_SLOTS(g_BMagicBonebreakEffects, BMagic_DispatchSlotMode);
 }
 
 /* func_801EED30 */

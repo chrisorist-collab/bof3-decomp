@@ -19,7 +19,7 @@ MATCH static void BMagic_MagmaBreathTask(void) {
 
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801EFA14, BMagic_DispatchEffectMode);
+    BMAGIC_RUN_EFFECT_SLOTS(g_BMagicMagmaBreathEffects, BMagic_DispatchEffectMode);
 }
 
 /* Clears the effect slots, centers the camera and reloads palette rows 2 and 26 of the work copy with the STP bit set. */
@@ -58,11 +58,11 @@ MATCH static void BMagic_MagmaBreathSpawn(void) {
     for (i = 0; i < 24; i++) {
         slot = BMagic_AllocEffect();
         if (slot != GAME_NONE) {
-            volatile void* task           = g_Self;
-            D_801EFA14[slot].header.mode  = 0;
-            D_801EFA14[slot].param.timer  = i;
-            D_801EFA14[slot].target.party = (PartyMember*)task;
-            D_801EFA14[slot].arg.count    = s_BMagicMagmaBreathDelays[i] + (RANDOM_MASK(0x1)) + 1;
+            volatile void* task                           = g_Self;
+            g_BMagicMagmaBreathEffects[slot].header.mode  = 0;
+            g_BMagicMagmaBreathEffects[slot].param.timer  = i;
+            g_BMagicMagmaBreathEffects[slot].target.party = (PartyMember*)task;
+            g_BMagicMagmaBreathEffects[slot].arg.count    = s_BMagicMagmaBreathDelays[i] + (RANDOM_MASK(0x1)) + 1;
             SELF(PartyMember)->param.timer++;
         }
     }

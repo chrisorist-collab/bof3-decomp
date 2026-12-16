@@ -20,3 +20,4 @@ Effect_CountDownTimer = { addr = 0x801EF0A0, type = "func", source = "Raises the
 Effect_DrawTexturedQuad = { addr = 0x801EF118, type = "func", source = "Draws the effect's textured quad as four diamond corners around its screen point: the radius is twice the effect phase byte (0x09), the colour eight times the timer (byte 0x0A); one body shared by magic145 and magic146" }
 g_BMagicEffectModeHandlers = { addr = 0x801EF414, type = "Callback", size = 0x4, source = "Handlers of magic145 (Noting), run by header.mode (byte 0x01)." }
 g_BMagicNotingQuadStepHandlers = { addr = 0x801EF418, type = "Callback", size = 0xC, source = "Handlers that BMagic_NotingQuadUpdate runs by the step byte (header.step) in magic145." }
+g_BMagicNotingCasterQuadOffsets = { addr = 0x801EF424, type = "Vec3S32", size = 0x24, source = "Three rotated quad offsets anchored to the caster in magic145 BMagic_NotingQuadPlace." }

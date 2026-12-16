@@ -32,3 +32,5 @@ g_BMagicEffectModeHandlers = { addr = 0x801EF9B4, type = "Callback", size = 0x4,
 g_BMagicNotingTargetStepHandlers = { addr = 0x801EF9B8, type = "Callback", size = 0x8, source = "Handlers that BMagic_NotingTargetUpdate runs by the step byte (header.step) in magic146." }
 g_BMagicNotingQuadModeHandlers = { addr = 0x801EF9C0, type = "Callback", size = 0x4, source = "Handlers that BMagic_NotingQuadUpdate runs by the mode byte (header.mode) in magic146." }
 g_BMagicNotingQuadStepHandlers = { addr = 0x801EF9C4, type = "Callback", size = 0xC, source = "Handlers that BMagic_NotingQuadDraw runs by the step byte (header.step) in magic146." }
+g_BMagicNotingTargetQuadOffsets = { addr = 0x801EF9D0, type = "Vec3S32", size = 0x24, source = "Three rotated quad offsets anchored to the target in magic146 BMagic_NotingQuadPlace." }
+g_BMagicNotingTargetEffects = { addr = 0x801EF9F4, type = "BattleEffect", size = 0x1E00, source = "BattleEffect slot pool for magic146 Noting (64 slots)." }

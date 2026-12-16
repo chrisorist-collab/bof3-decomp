@@ -1,3 +1,4 @@
 #include "magic087_03.h"
 
-BattleEffect D_801F054C[80] ALIGNED(4) = {{0}};
+/* D_801F054C */
+BattleEffect g_BMagicSilenceEffects[80] ALIGNED(4) = {{0}};

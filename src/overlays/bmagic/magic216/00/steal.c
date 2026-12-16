@@ -69,7 +69,7 @@ MATCH static void BMagic_StealRoll(void) {
         scale = 4;
     }
     value = g_BattleEnemyBattlers[slot - 3].drops[0].rate;
-    value = D_801EF078[value] * scale;
+    value = g_BMagicStealOddsScale[value] * scale;
     if (RANDOM_MASK(0xFF) < value) {
         value = g_BattleEnemyBattlers[g_BattleTargetSelector - 3].drops[0].item;
         if (value != 0) {

@@ -48,7 +48,7 @@ typedef struct FlyingKickTintStep {
 ASSERT_OFFSET(FlyingKickTintStep, gb, 0x01);
 ASSERT_SIZE(FlyingKickTintStep, 0x02);
 
-extern FlyingKickTintStep D_801F1640[2];
+extern FlyingKickTintStep g_BMagicChargeImageTintSteps[2];
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */
 /* func_800AFB48 */
 u32                       Battle_CopyCellPalette(PartyMember* record);

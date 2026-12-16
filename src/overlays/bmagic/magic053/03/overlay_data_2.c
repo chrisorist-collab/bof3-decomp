@@ -1,3 +1,4 @@
 #include "magic053_03.h"
 
-BattleEffect D_801F0578[32] ALIGNED(4) = {{0}};
+/* D_801F0578 */
+BattleEffect g_BMagicLavaburstEffects[32] ALIGNED(4) = {{0}};

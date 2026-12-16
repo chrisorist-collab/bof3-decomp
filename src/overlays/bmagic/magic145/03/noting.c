@@ -61,12 +61,13 @@ MATCH static void BMagic_NotingQuadPlace(void) {
         actor                     = g_Battle.selected_actor;
         SELF(PartyMember)->facing = actor->facing;
         member                    = SELF(PartyMember);
-        member->vars[0]           = D_801EF424[member->param.timer].x;
-        member->vars[1]           = D_801EF424[member->param.timer].y;
+        member->vars[0]           = g_BMagicNotingCasterQuadOffsets[member->param.timer].x;
+        member->vars[1]           = g_BMagicNotingCasterQuadOffsets[member->param.timer].y;
         Effect_RotatePosition(member);
         SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed + SELF(PartyMember)->vars[0];
         SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed + SELF(PartyMember)->vars[1];
-        SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed + D_801EF424[SELF(PartyMember)->param.timer].z;
+        SELF(PartyMember)->pos.z.fixed =
+            actor->pos.z.fixed + g_BMagicNotingCasterQuadOffsets[SELF(PartyMember)->param.timer].z;
         Battle_ProjectRange();
         SELF(PartyMember)->arg.count = 0;
         SELF(PartyMember)->timer     = 0;

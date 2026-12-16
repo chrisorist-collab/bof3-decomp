@@ -6,4 +6,5 @@ Callback g_BMagicEffectModeHandlers[2] ALIGNED(4)    = {(Callback)BMagic_Bonebre
 /* D_801EFE08 */
 Callback g_BMagicBonebreakMoteHandlers[3] ALIGNED(4) = {
     (Callback)BMagic_BonebreakMoteLaunch, (Callback)Effect_CountUpByTwoAndStep, (Callback)BMagic_BonebreakEffectEnd};
-BattleEffect D_801EFE14[64] ALIGNED(4) = {{0}};
+/* D_801EFE14 */
+BattleEffect g_BMagicBonebreakEffects[64] ALIGNED(4) = {{0}};

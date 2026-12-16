@@ -6,11 +6,11 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801EFD74[];
-#define BMAGIC_EFFECT_SLOTS D_801EFD74
+extern BattleEffect g_BMagicFrostBreathEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicFrostBreathEffects
 #define BMAGIC_EFFECT_COUNT 90
 
-extern u8 D_801EFD6C[];
+extern u8 g_BMagicFrostBreathHexPhases[];
 
 /* func_801EF108 */
 void BMagic_FrostBreathSlotUpdate(void);

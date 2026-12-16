@@ -34,4 +34,5 @@ BMagic_FocusAuraDrawDisc = { addr = 0x801F0054, type = "func", source = "Focus e
 g_BMagicFocusAuraDiscColors = { addr = 0x801F0404, type = "u8", size = 0x6, source = "red, green and blue of each aura disc colour row, indexed by the effect variant" }
 g_BMagicFocusMoteColors = { addr = 0x801F040C, type = "u8", size = 0x6, source = "red, green and blue of each mote colour row, indexed by the effect variant" }
 g_BMagicFocusAuraRingColors = { addr = 0x801F0414, type = "u8", size = 0x6, source = "red, green and blue of each aura ring colour row, indexed by the effect variant" }
+g_BMagicFocusMoteStartDelays = { addr = 0x801F041C, type = "u8", size = 0x8, source = "Per-mote start delays for the 8 motes in BMagic_FocusStart." }
 g_BMagicEffectModeHandlers = { addr = 0x801F0424, type = "Callback", size = 0x8, source = "Handlers of magic039 (Focus, Meditation), run by header.mode (byte 0x01)." }

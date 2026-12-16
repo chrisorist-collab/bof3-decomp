@@ -36,3 +36,4 @@ BMagic_AllocEffect = { addr = 0x801EFD4C, type = "func", source = "Claims the fi
 Actor_Clear = { addr = 0x801EFDB0, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFE00, type = "Callback", size = 0x8, source = "Handlers of magic021 (Bonebreak), run by header.mode (byte 0x01)." }
 g_BMagicBonebreakMoteHandlers = { addr = 0x801EFE08, type = "Callback", size = 0xC, source = "table BMagic_BonebreakMoteUpdate dispatches by its mode, step or sub-step index" }
+g_BMagicBonebreakEffects = { addr = 0x801EFE14, type = "BattleEffect", size = 0x1E00, source = "BattleEffect slot pool for Bonebreak (64 slots)." }

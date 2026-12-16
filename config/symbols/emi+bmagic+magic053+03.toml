@@ -38,3 +38,4 @@ g_BMagicEffectModeHandlers = { addr = 0x801F0550, type = "Callback", size = 0x4,
 g_BMagicLavaburstChildStepHandlers = { addr = 0x801F0554, type = "Callback", size = 0x14, source = "table BMagic_LavaburstChildUpdate dispatches by its mode, step or sub-step index" }
 g_BMagicLavaburstSlotModeHandlers = { addr = 0x801F0568, type = "Callback", size = 0x4, source = "Callback table selected by BMagic_LavaburstSlotUpdate." }
 g_BMagicLavaburstSparkStepHandlers = { addr = 0x801F056C, type = "Callback", size = 0xC, source = "Step handlers for Lavaburst sparks." }
+g_BMagicLavaburstEffects = { addr = 0x801F0578, type = "BattleEffect", size = 0xF00, source = "BattleEffect slot pool for Lavaburst (32 slots)." }

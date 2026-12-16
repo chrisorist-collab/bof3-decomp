@@ -32,3 +32,4 @@ BMagic_ChlorineCopyHold = { addr = 0x801EF814, type = "func", source = "Holds th
 Effect_End = { addr = 0x801EF87C, type = "func", source = "same body as emi/bmagic/magic057/03@0x801EFABC Effect_End" }
 g_BMagicEffectModeHandlers = { addr = 0x801EF89C, type = "Callback", size = 0x8, source = "Handlers of magic009 (Chlorine), run by header.mode (byte 0x01)." }
 s_BMagicChlorineCloudStepHandlers = { addr = 0x801EF8A4, type = "Callback", size = 0xC, source = "Step handlers of magic009 (Chlorine), run by header.step (byte 0x02) from func_801EF120." }
+g_BMagicChlorineCloudOffsets = { addr = 0x801EF8B0, type = "Vec3S32", size = 0x24, source = "Three cloud spawn offsets rotated onto the target in BMagic_ChlorineCloudStart." }

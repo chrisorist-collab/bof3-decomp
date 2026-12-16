@@ -70,3 +70,4 @@ BMagic_PushGroundMatrix = { addr = 0x801F1250, type = "func", source = "Pushes t
 BMagic_PushTargetMatrix = { addr = 0x801F131C, type = "func", source = "Pushes the model matrix at the selected actor." }
 BMagic_DrawShadow = { addr = 0x801F13D4, type = "func", source = "Draws the shadow as a disc of eight subtractive triangles." }
 g_BMagicEffectModeHandlers = { addr = 0x801F1630, type = "Callback", size = 0x10, source = "Handlers of magic015 (Flying Kick, Charge), run by header.mode (byte 0x01)." }
+g_BMagicChargeImageTintSteps = { addr = 0x801F1640, type = "FlyingKickTintStep", size = 0x4, source = "RGB tint decay steps per charge afterimage in BMagic_ChargeImageRejoin." }

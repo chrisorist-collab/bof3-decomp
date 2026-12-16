@@ -9,3 +9,4 @@ BMagic_StealStart = { addr = 0x801EEC70, type = "func", source = "Copies the act
 BMagic_StealRoll = { addr = 0x801EECDC, type = "func", source = "Steal effect routine: roll. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_StealEndWhenIdle = { addr = 0x801EEF58, type = "func", source = "same body as emi/bmagic/magic065/00@0x801EF1CC BMagic_StealEndWhenIdle" }
 BMagic_SetTextItemName = { addr = 0x801EEF98, type = "func", source = "same body as emi/bmagic/magic065/00@0x801EF428 BMagic_SetTextItemName" }
+g_BMagicStealOddsScale = { addr = 0x801EF078, type = "s8", size = 0x8, source = "Per-drop-rate steal odds scale table in BMagic_StealRoll." }

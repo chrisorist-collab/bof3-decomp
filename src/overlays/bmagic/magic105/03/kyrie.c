@@ -171,12 +171,15 @@ MATCH static void BMagic_KyrieDrawOrb(void) {
 
     work                         = SELF(PartyMember);
     row                          = work->pick.variant;
-    g_ScratchPad.cells.halves[2] = D_801F005C[row][0] - (D_801F005C[row][0] >> 6) * work->timer;
-    g_ScratchPad.cells.halves[3] = D_801F005C[row][1] - (D_801F005C[row][1] >> 6) * work->timer;
-    g_ScratchPad.cells.halves[4] = D_801F005C[row][2] - (D_801F005C[row][2] >> 6) * work->timer;
-    g_ScratchPad.cells.halves[5] = D_801F005C[row + 1][0] - (D_801F005C[row + 1][0] >> 6) * work->timer;
-    g_ScratchPad.cells.halves[6] = D_801F005C[row + 1][1] - (D_801F005C[row + 1][1] >> 6) * work->timer;
-    g_ScratchPad.cells.halves[7] = D_801F005C[row + 1][2] - (D_801F005C[row + 1][2] >> 6) * work->timer;
+    g_ScratchPad.cells.halves[2] = g_BMagicKyrieOrbColors[row][0] - (g_BMagicKyrieOrbColors[row][0] >> 6) * work->timer;
+    g_ScratchPad.cells.halves[3] = g_BMagicKyrieOrbColors[row][1] - (g_BMagicKyrieOrbColors[row][1] >> 6) * work->timer;
+    g_ScratchPad.cells.halves[4] = g_BMagicKyrieOrbColors[row][2] - (g_BMagicKyrieOrbColors[row][2] >> 6) * work->timer;
+    g_ScratchPad.cells.halves[5] =
+        g_BMagicKyrieOrbColors[row + 1][0] - (g_BMagicKyrieOrbColors[row + 1][0] >> 6) * work->timer;
+    g_ScratchPad.cells.halves[6] =
+        g_BMagicKyrieOrbColors[row + 1][1] - (g_BMagicKyrieOrbColors[row + 1][1] >> 6) * work->timer;
+    g_ScratchPad.cells.halves[7] =
+        g_BMagicKyrieOrbColors[row + 1][2] - (g_BMagicKyrieOrbColors[row + 1][2] >> 6) * work->timer;
     setVector(&g_ScratchPadVectors[0], (u32)rsin(SELF(PartyMember)->vars[0]) >> 6,
               (u32)rcos(SELF(PartyMember)->vars[0]) >> 6, 0);
     setVector(&g_ScratchPadVectors[1], (u32)rsin(SELF(PartyMember)->vars[1]) >> 6,

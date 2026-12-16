@@ -21,5 +21,7 @@ BMagic_PollenMoteFade = { addr = 0x801EF138, type = "func", source = "Counts dow
 BMagic_PollenMoteDrawFan = { addr = 0x801EF1B0, type = "func", source = "Pollen effect routine: mote draw fan. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_PollenMoteDrawRing = { addr = 0x801EF4C4, type = "func", source = "Pollen effect routine: mote draw ring. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_PollenMoteDrawSparks = { addr = 0x801EF898, type = "func", source = "Pollen effect routine: mote draw sparks. Role read from the body, with the port's routine at the same address as evidence." }
+g_BMagicPollenMoteDelays = { addr = 0x801EFA90, type = "u8", size = 0xC, source = "Start delays for the 10 pollen motes in BMagic_PollenStart." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFA9C, type = "Callback", size = 0x4, source = "Handlers of magic050 (Pollen, Venom Breath), run by header.mode (byte 0x01)." }
+g_BMagicPollenMoteOffsets = { addr = 0x801EFAA0, type = "Offset2", size = 0x50, source = "Rotated spawn offsets for the 10 pollen motes in BMagic_PollenMoteStart." }
 s_BMagicPollenMoteStepHandlers = { addr = 0x801EFAF0, type = "Callback", size = 0xC, source = "table BMagic_PollenMoteUpdate dispatches by its mode, step or sub-step index" }

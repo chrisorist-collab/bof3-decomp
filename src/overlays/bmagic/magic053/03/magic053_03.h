@@ -9,8 +9,8 @@ FAKE_ALIAS_DECL(u16 D_1F80000A);
 extern Callback     g_BMagicLavaburstSparkStepHandlers[];
 extern u8           g_BMagicLavaburstSlotDelays[];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801F0578[];
-#define BMAGIC_EFFECT_SLOTS D_801F0578
+extern BattleEffect g_BMagicLavaburstEffects[];
+#define BMAGIC_EFFECT_SLOTS g_BMagicLavaburstEffects
 #define BMAGIC_EFFECT_COUNT 32
 /* func_801EFD50 */
 void BMagic_LavaburstSlotUpdate(void);

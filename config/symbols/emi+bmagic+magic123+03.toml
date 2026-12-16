@@ -22,3 +22,5 @@ BMagic_AllocEffect = { addr = 0x801EFCA0, type = "func", source = "Claims the fi
 Actor_Clear = { addr = 0x801EFD04, type = "func", source = "Clears the effect work record: header flags, mode (byte 0x01), step (byte 0x02) and bytes 0x03 and 0x04." }
 g_BMagicEffectModeHandlers = { addr = 0x801EFD54, type = "Callback", size = 0x8, source = "Handlers of magic123 (Frost Breath), run by header.mode (byte 0x01) and by header.step (byte 0x02) in its sub-effects." }
 g_BMagicFrostBreathSlotStepHandlers = { addr = 0x801EFD5C, type = "Callback", size = 0x10, source = "Callback table selected by BMagic_FrostBreathSlotUpdate." }
+g_BMagicFrostBreathHexPhases = { addr = 0x801EFD6C, type = "u8", size = 0x8, source = "Six-bit circle phase angles for hex/ring vertices in BMagic_FrostBreathMoteDrawHex." }
+g_BMagicFrostBreathEffects = { addr = 0x801EFD74, type = "BattleEffect", size = 0x2A30, source = "BattleEffect slot pool for Frost Breath (90 slots)." }

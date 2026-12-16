@@ -16,7 +16,7 @@ extern BMagicEffectStepHandlers g_BMagicOverlayModeHandlers;
 
 /* D_801EEC18 */
 /* The per-ticker position offset BMagic_ChlorineCloudStart adds to the selected actor. */
-extern Vec3S32 D_801EF8B0[];
+extern Vec3S32 g_BMagicChlorineCloudOffsets[];
 
 void Effect_SetDuration(void);
 void Effect_CountUpTimersByTwoNextStep(void);

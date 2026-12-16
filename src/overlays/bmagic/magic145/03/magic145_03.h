@@ -6,7 +6,7 @@
 #include "overlays/bmagic/bmagic.h"
 
 /* The per-ticker position offset BMagic_NotingQuadPlace adds to the selected actor. */
-extern Vec3S32 D_801EF424[];
+extern Vec3S32 g_BMagicNotingCasterQuadOffsets[];
 
 void BMagic_NotingStart(void);
 void Effect_NextStepOnZeroTick(void);

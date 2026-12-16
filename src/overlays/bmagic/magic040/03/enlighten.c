@@ -170,7 +170,8 @@ MATCH static void BMagic_EnlightenAnchorToActor(void* task) {
     u32          slot;
     u8           type;
 
-    EFFECT_OFFSET_BY_TARGET_POSE(D_801EFD24, D_801EFCCC, D_801EFC74);
+    EFFECT_OFFSET_BY_TARGET_POSE(g_BMagicEnlightenFormTypes, g_BMagicEnlightenFormOffsets,
+                                 g_BMagicEnlightenCharacterOffsets);
 }
 
 #include "overlays/bmagic/shared/BMagic_DrawSpokeLines.inc.c"

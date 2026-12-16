@@ -27,7 +27,7 @@ MATCH void BMagic_PollenStart(void) {
         g_BattleEffects[slot].header.mode  = 0;
         g_BattleEffects[slot].param.timer  = i;
         g_BattleEffects[slot].target.party = work;
-        g_BattleEffects[slot].arg.count    = D_801EFA90[i] + 1;
+        g_BattleEffects[slot].arg.count    = g_BMagicPollenMoteDelays[i] + 1;
         g_BattleEffects[slot].facing       = SELF(PartyMember)->facing;
         g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
         g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
@@ -103,8 +103,8 @@ MATCH static void BMagic_PollenMoteStart(void) {
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
         next          = SELF(PartyMember);
-        next->vars[0] = D_801EFAA0[next->param.timer].x;
-        next->vars[1] = D_801EFAA0[next->param.timer].y;
+        next->vars[0] = g_BMagicPollenMoteOffsets[next->param.timer].x;
+        next->vars[1] = g_BMagicPollenMoteOffsets[next->param.timer].y;
         Effect_RotatePosition(next);
         member              = SELF(PartyMember);
         member->pos.x.fixed = g_AreaScrollTargetX + member->vars[0];

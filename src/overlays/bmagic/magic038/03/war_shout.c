@@ -141,7 +141,7 @@ MATCH void BMagic_WarShoutMoteAppear(void) {
         work                              = SELF(PartyMember);
         work->rotation                    = 0;
         work->script_section.value        = 0;
-        Script_Select(D_801EF9C0[SELF(PartyMember)->param.timer]);
+        Script_Select(g_BMagicWarShoutMoteScripts[SELF(PartyMember)->param.timer]);
         SELF(PartyMember)->header.step += 1;
     }
 }

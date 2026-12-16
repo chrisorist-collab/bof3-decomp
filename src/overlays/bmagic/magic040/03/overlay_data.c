@@ -1,6 +1,7 @@
 #include "magic040_03.h"
 
-Pos2 D_801EFC74[11][2] ALIGNED(4) = {
+/* D_801EFC74 */
+Pos2 g_BMagicEnlightenCharacterOffsets[11][2] ALIGNED(4) = {
     {{0, -20},  {1, -23} },
     {{-7, -28}, {2, -26} },
     {{9, -43},  {-7, -40}},
@@ -13,7 +14,8 @@ Pos2 D_801EFC74[11][2] ALIGNED(4) = {
     {{0, 0},    {0, 0}   },
     {{0, 0},    {0, 0}   }
 };
-Pos2 D_801EFCCC[11][2] ALIGNED(4) = {
+/* D_801EFCCC */
+Pos2 g_BMagicEnlightenFormOffsets[11][2] ALIGNED(4) = {
     {{22, -6},  {12, -12} },
     {{51, -15}, {54, -26} },
     {{-8, -52}, {-12, -55}},
@@ -26,5 +28,6 @@ Pos2 D_801EFCCC[11][2] ALIGNED(4) = {
     {{14, -37}, {11, -36} },
     {{-3, -26}, {9, -20}  }
 };
-u8 D_801EFD24[24] ALIGNED(4) = {0x00, 0x01, 0x02, 0x03, 0x0A, 0x01, 0x00, 0x0A, 0x0A, 0x00, 0x00, 0x08,
-                                0x02, 0x03, 0x04, 0x09, 0x09, 0x06, 0x06, 0x00, 0x00, 0x05, 0x05, 0x07};
+/* D_801EFD24 */
+u8 g_BMagicEnlightenFormTypes[24] ALIGNED(4) = {0x00, 0x01, 0x02, 0x03, 0x0A, 0x01, 0x00, 0x0A, 0x0A, 0x00, 0x00, 0x08,
+                                                0x02, 0x03, 0x04, 0x09, 0x09, 0x06, 0x06, 0x00, 0x00, 0x05, 0x05, 0x07};
