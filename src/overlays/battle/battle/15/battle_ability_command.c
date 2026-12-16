@@ -295,10 +295,7 @@ MATCH static void Battle_SelectAbilityPartyTarget(void) {
     if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) !=
             0u &&
         (trigger & (PADLup | PADLdown)) != 0) {
-        g_BattleActorTurn->command.target = Battle_TargetNext(3);
-        g_Battle.ui_mode -= 1u;
-        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-        return;
+        BATTLE_SWITCH_TARGET_TO_ENEMY();
     }
     BATTLE_STEP_PARTY_TARGET_COND(trigger, Battle_AbilityAllowsAnyTarget() != 0u);
 }

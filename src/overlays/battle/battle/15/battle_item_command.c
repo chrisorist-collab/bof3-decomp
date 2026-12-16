@@ -280,10 +280,7 @@ MATCH static void Battle_SelectItemPartyTarget(void) {
         if ((Item_GetFlags(g_UIPanelTasks[16].v.items.group,
                            g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) &
              ITEM_USABLE_MENU) != 0u) {
-            g_BattleActorTurn->command.target = Battle_TargetNext(3);
-            g_Battle.ui_mode -= 1u;
-            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-            return;
+            BATTLE_SWITCH_TARGET_TO_ENEMY();
         }
     }
     BATTLE_STEP_PARTY_TARGET_COND(trigger, (Battle_ReturnTrue() & BYTE_MASK) != 0u);

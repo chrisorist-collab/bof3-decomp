@@ -380,49 +380,53 @@ MATCH void Menu_SkillInkSub2Step4(void) {
     D_8014862A = cursor_y + D_801483C6;
     pad        = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown | PADL1 | PADR1));
     old        = D_801483CB;
-    if (pad & PADLup) {
-        if (old != 0) {
-            D_801483CB -= 1;
-        }
-        if ((u8)D_801483CB < (u8)D_801483CA) {
-            D_801483CD = 0xF0;
-        }
-    } else if (pad & PADLdown) {
-        if (old < 0x7FU) {
-            D_801483CB += 1;
-        }
-        if ((s32)D_801483CB >= (D_801483CA + 9)) {
-            D_801483CD = 0x10;
-        }
-    } else if (pad & 4) {
-        scroll = D_801483CA & BYTE_MASK;
-        if (scroll == 0) {
-            D_801483CB = 0;
-        } else if (scroll < 9U) {
-            D_801483CB -= D_801483CA;
-            D_801483CA = 0;
-        } else {
-            D_801483CB -= 9;
-            new_scroll = D_801483CA - 9;
-            goto next_step;
-        }
-    } else if (pad & 8) {
-        scroll_hi = D_801483CA & BYTE_MASK;
-        if (scroll_hi == 0x77) {
-            D_801483CB = 0x7F;
-        } else {
-            if (scroll_hi >= 0x6FU) {
-                scroll     = D_801483CB + 0x77;
-                D_801483CB = scroll - D_801483CA;
-                new_scroll = 0x77;
-            } else {
-                D_801483CB += 9;
-                new_scroll = D_801483CA + 9;
-            }
-        next_step:
-            D_801483CA = new_scroll;
-        }
+/* Steps cursor and page-scroll state for the 128-entry Skill Ink note list. */
+#define MENU_SKILL_INK_LIST_SCROLL()               \
+    if (pad & PADLup) {                            \
+        if (old != 0) {                            \
+            D_801483CB -= 1;                       \
+        }                                          \
+        if ((u8)D_801483CB < (u8)D_801483CA) {     \
+            D_801483CD = 0xF0;                     \
+        }                                          \
+    } else if (pad & PADLdown) {                   \
+        if (old < 0x7FU) {                         \
+            D_801483CB += 1;                       \
+        }                                          \
+        if ((s32)D_801483CB >= (D_801483CA + 9)) { \
+            D_801483CD = 0x10;                     \
+        }                                          \
+    } else if (pad & PADL1) {                      \
+        scroll = D_801483CA & BYTE_MASK;           \
+        if (scroll == 0) {                         \
+            D_801483CB = 0;                        \
+        } else if (scroll < 9U) {                  \
+            D_801483CB -= D_801483CA;              \
+            D_801483CA = 0;                        \
+        } else {                                   \
+            D_801483CB -= 9;                       \
+            new_scroll = D_801483CA - 9;           \
+            goto next_step;                        \
+        }                                          \
+    } else if (pad & PADR1) {                      \
+        scroll_hi = D_801483CA & BYTE_MASK;        \
+        if (scroll_hi == 0x77) {                   \
+            D_801483CB = 0x7F;                     \
+        } else {                                   \
+            if (scroll_hi >= 0x6FU) {              \
+                scroll     = D_801483CB + 0x77;    \
+                D_801483CB = scroll - D_801483CA;  \
+                new_scroll = 0x77;                 \
+            } else {                               \
+                D_801483CB += 9;                   \
+                new_scroll = D_801483CA + 9;       \
+            }                                      \
+        next_step:                                 \
+            D_801483CA = new_scroll;               \
+        }                                          \
     }
+
+    MENU_SKILL_INK_LIST_SCROLL();
     cursor_ptr = &D_801483CB;
     if (old != *cursor_ptr) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -554,49 +558,7 @@ MATCH void Menu_SkillInkSub3Step2(void) {
     D_8014862A = cursor_y + D_801483C6;
     pad        = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown | PADL1 | PADR1));
     old        = D_801483CB;
-    if (pad & PADLup) {
-        if (old != 0) {
-            D_801483CB -= 1;
-        }
-        if ((u8)D_801483CB < (u8)D_801483CA) {
-            D_801483CD = 0xF0;
-        }
-    } else if (pad & PADLdown) {
-        if (old < 0x7FU) {
-            D_801483CB += 1;
-        }
-        if ((s32)D_801483CB >= (D_801483CA + 9)) {
-            D_801483CD = 0x10;
-        }
-    } else if (pad & PADL1) {
-        scroll = D_801483CA & BYTE_MASK;
-        if (scroll == 0) {
-            D_801483CB = 0;
-        } else if (scroll < 9U) {
-            D_801483CB -= D_801483CA;
-            D_801483CA = 0;
-        } else {
-            D_801483CB -= 9;
-            new_scroll = D_801483CA - 9;
-            goto next_step; /* shared scroll join */
-        }
-    } else if (pad & PADR1) {
-        scroll_hi = D_801483CA & BYTE_MASK;
-        if (scroll_hi == 0x77) {
-            D_801483CB = 0x7F;
-        } else {
-            if (scroll_hi >= 0x6FU) {
-                scroll     = D_801483CB + 0x77;
-                D_801483CB = scroll - D_801483CA;
-                new_scroll = 0x77;
-            } else {
-                D_801483CB += 9;
-                new_scroll = D_801483CA + 9;
-            }
-        next_step:
-            D_801483CA = new_scroll;
-        }
-    }
+    MENU_SKILL_INK_LIST_SCROLL();
     if (old != g_UIPanelTasks[4].v.skills.cursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }

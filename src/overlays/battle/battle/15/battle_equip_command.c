@@ -499,6 +499,41 @@ MATCH static void Battle_ToggleEquipTargetSide(void) {
     }
 }
 
+/* Copies equipped item slots from a saved character record into a battle party member. */
+static inline void Battle_CopyEquipSlots(Character* dst, const Character* src) {
+    dst->equip.weapon         = src->equip.weapon;
+    dst->equip.shield         = src->equip.shield;
+    dst->equip.helmet         = src->equip.helmet;
+    dst->equip.armor          = src->equip.armor;
+    dst->equip.accessories[0] = src->equip.accessories[0];
+    dst->equip.accessories[1] = src->equip.accessories[1];
+}
+
+/* Reapplies formation stats, copies base stats to active stats for live party members, and rescales battle stats. */
+#define BATTLE_REBUILD_PARTY_STATS_TAIL()                                                                             \
+    Battle_ApplyFormationStats();                                                                                     \
+    {                                                                                                                 \
+        u8* dest_base = (u8*)&g_Game.members[0].chr.stats;                                                            \
+        u8* src_base  = dest_base + sizeof(Stats);                                                                    \
+                                                                                                                      \
+        i = 0;                                                                                                        \
+        do {                                                                                                          \
+            member_offset = (u8)i * sizeof(PartyMember);                                                              \
+            if (ACTOR_IN_USE(g_Game.members[(u8)i])) {                                                                \
+                memcpy((u8*)(member_offset + (uptr)dest_base), (u8*)(member_offset + (uptr)src_base), sizeof(Stats)); \
+            }                                                                                                         \
+            i++;                                                                                                      \
+        } while ((u8)i < PARTY_SLOT_COUNT);                                                                           \
+    }                                                                                                                 \
+    i = 0;                                                                                                            \
+    Battle_ResetPartyStats();                                                                                         \
+    if (g_BattlePartyCount != 0) {                                                                                    \
+        do {                                                                                                          \
+            Battle_RescaleStats((u8)i);                                                                               \
+            i++;                                                                                                      \
+        } while ((u8)i < g_BattlePartyCount);                                                                         \
+    }
+
 /* Applies the equipment chosen in the item list: moves the six slots through Item_Remove and Item_Add and rebuilds the stats. */
 /* func_8009A744 */
 MATCH static void Battle_ApplyEquipment(void) {
@@ -537,16 +572,11 @@ MATCH static void Battle_ApplyEquipment(void) {
         i = 0;
         if (*count != 0) {
             do {
-                party_slot                                 = (u8)i;
-                record                                     = (u8*)&g_Game.members[party_slot].chr;
-                character_index                            = g_Game.members[party_slot].character_index;
-                cell                                       = (u8*)&g_SaveData.characters[character_index];
-                ((Character*)record)->equip.weapon         = ((Character*)cell)->equip.weapon;
-                ((Character*)record)->equip.shield         = ((Character*)cell)->equip.shield;
-                ((Character*)record)->equip.helmet         = ((Character*)cell)->equip.helmet;
-                ((Character*)record)->equip.armor          = ((Character*)cell)->equip.armor;
-                ((Character*)record)->equip.accessories[0] = ((Character*)cell)->equip.accessories[0];
-                ((Character*)record)->equip.accessories[1] = ((Character*)cell)->equip.accessories[1];
+                party_slot      = (u8)i;
+                record          = (u8*)&g_Game.members[party_slot].chr;
+                character_index = g_Game.members[party_slot].character_index;
+                cell            = (u8*)&g_SaveData.characters[character_index];
+                Battle_CopyEquipSlots((Character*)record, (Character*)cell);
                 memcpy(record + DECOMP_OFFSETOF(Character, base), cell + DECOMP_OFFSETOF(Character, stats), 0x10);
                 memcpy(record + DECOMP_OFFSETOF(Character, base) + 0x10,
                        cell + DECOMP_OFFSETOF(Character, stats) + 0x10, 0x10);
@@ -554,28 +584,7 @@ MATCH static void Battle_ApplyEquipment(void) {
             } while ((u8)i < *count);
         }
     }
-    Battle_ApplyFormationStats();
-    {
-        u8* dest_base = (u8*)&g_Game.members[0].chr.stats;
-        u8* src_base  = dest_base + sizeof(Stats);
-
-        i = 0;
-        do {
-            member_offset = (u8)i * sizeof(PartyMember);
-            if (ACTOR_IN_USE(g_Game.members[(u8)i])) {
-                memcpy((u8*)(member_offset + (uptr)dest_base), (u8*)(member_offset + (uptr)src_base), sizeof(Stats));
-            }
-            i++;
-        } while ((u8)i < PARTY_SLOT_COUNT);
-    }
-    i = 0;
-    Battle_ResetPartyStats();
-    if (g_BattlePartyCount != 0) {
-        do {
-            Battle_RescaleStats((u8)i);
-            i++;
-        } while ((u8)i < g_BattlePartyCount);
-    }
+    BATTLE_REBUILD_PARTY_STATS_TAIL();
 }
 
 /* func_8009AAE8 */
@@ -636,44 +645,18 @@ MATCH static bool Battle_Unequip(void) {
         i = 0;
         if (*count != 0) {
             do {
-                party_slot                                 = (u8)i;
-                record                                     = (u8*)&g_Game.members[party_slot].chr;
-                character_index                            = g_Game.members[party_slot].character_index;
-                cell                                       = (u8*)&g_SaveData.characters[character_index];
-                ((Character*)record)->equip.weapon         = ((Character*)cell)->equip.weapon;
-                ((Character*)record)->equip.shield         = ((Character*)cell)->equip.shield;
-                ((Character*)record)->equip.helmet         = ((Character*)cell)->equip.helmet;
-                ((Character*)record)->equip.armor          = ((Character*)cell)->equip.armor;
-                ((Character*)record)->equip.accessories[0] = ((Character*)cell)->equip.accessories[0];
-                ((Character*)record)->equip.accessories[1] = ((Character*)cell)->equip.accessories[1];
+                party_slot      = (u8)i;
+                record          = (u8*)&g_Game.members[party_slot].chr;
+                character_index = g_Game.members[party_slot].character_index;
+                cell            = (u8*)&g_SaveData.characters[character_index];
+                Battle_CopyEquipSlots((Character*)record, (Character*)cell);
                 memcpy(record + DECOMP_OFFSETOF(Character, base), cell + DECOMP_OFFSETOF(Character, stats),
                        sizeof(Stats));
                 i++;
             } while ((u8)i < *count);
         }
     }
-    Battle_ApplyFormationStats();
-    {
-        u8* dest_base = (u8*)&g_Game.members[0].chr.stats;
-        u8* src_base  = dest_base + sizeof(Stats);
-
-        i = 0;
-        do {
-            member_offset = (u8)i * sizeof(PartyMember);
-            if (ACTOR_IN_USE(g_Game.members[(u8)i])) {
-                memcpy((u8*)(member_offset + (uptr)dest_base), (u8*)(member_offset + (uptr)src_base), sizeof(Stats));
-            }
-            i++;
-        } while ((u8)i < PARTY_SLOT_COUNT);
-    }
-    i = 0;
-    Battle_ResetPartyStats();
-    if (g_BattlePartyCount != 0) {
-        do {
-            Battle_RescaleStats((u8)i);
-            i++;
-        } while ((u8)i < g_BattlePartyCount);
-    }
+    BATTLE_REBUILD_PARTY_STATS_TAIL();
     return 1;
 }
 

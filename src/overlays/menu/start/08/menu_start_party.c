@@ -490,13 +490,7 @@ MATCH void Menu_ClosePartyScreen(void) {
         for (; i < Party_CountOrder(PARTY_ORDER_FIELD); i++) {
             g_UIPanelTasks[i + 4].state = value;
         }
-        g_UIPanelTasks[7].state  = 2;
-        g_UIPanelTasks[8].state  = 2;
-        g_UIPanelTasks[9].state  = 2;
-        g_UIPanelTasks[10].state = 2;
-        g_MenuSelectValue        = 5;
-        g_MenuStep.step          = MENU_START_STEP_MAIN;
-        g_MenuStep.sub_step      = 0;
+        Menu_StartReturnToMain(5);
     }
 }
 
@@ -837,13 +831,7 @@ MATCH void Menu_ConfigScreenClose(void) {
         g_UIPanelTasks[i + 4].state  = value;
         g_UIPanelTasks[i + 4].pos.vx = offset;
     }
-    g_UIPanelTasks[7].state  = 2;
-    g_UIPanelTasks[8].state  = 2;
-    g_UIPanelTasks[9].state  = 2;
-    g_UIPanelTasks[10].state = 2;
-    g_MenuSelectValue        = 0;
-    g_MenuStep.step          = MENU_START_STEP_MAIN;
-    g_MenuStep.sub_step      = 0;
-    g_MenuStep.state         = 0;
-    g_MenuSelectRow          = g_StartSavedCampCursor;
+    Menu_StartReturnToMain(0);
+    g_MenuStep.state = 0;
+    g_MenuSelectRow  = g_StartSavedCampCursor;
 }

@@ -1265,4 +1265,19 @@ static inline void Battle_ResetCommandPhase(void) {
     g_Battle.ui_mode        = 0;
 }
 
+/* Switches party targeting back to the enemy group and plays the cursor move sound. */
+#define BATTLE_SWITCH_TARGET_TO_ENEMY()                       \
+    g_BattleActorTurn->command.target = Battle_TargetNext(3); \
+    g_Battle.ui_mode -= 1u;                                   \
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));                \
+    return
+
+/* Initializes the shared sheet page, row, active flags, and CLUT for battle grid/gene icon actors. */
+static inline void Battle_InitCommandGridSprite(void) {
+    SELF(PartyMember)->sheet_page   = 0x1E;
+    SELF(PartyMember)->sheet_row    = 0;
+    SELF(PartyMember)->active_flags = 0x80;
+    SELF(PartyMember)->clut_select  = 0x1B;
+}
+
 #endif

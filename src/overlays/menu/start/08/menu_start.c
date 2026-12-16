@@ -641,13 +641,7 @@ MATCH void Menu_StatsClose(void) {
             g_UIPanelTasks[i + 4].state = 4;
             i++;
         }
-        g_UIPanelTasks[7].state  = 2;
-        g_UIPanelTasks[8].state  = 2;
-        g_UIPanelTasks[9].state  = 2;
-        g_UIPanelTasks[10].state = 2;
-        g_MenuSelectValue        = 0;
-        g_MenuStep.step          = MENU_START_STEP_MAIN;
-        g_MenuStep.sub_step      = 0;
+        Menu_StartReturnToMain(0);
     }
 }
 
@@ -675,11 +669,8 @@ MATCH static void Menu_StartOpenStatsPanels(void) {
         panel->v.member.order = i;
         i += 1;
     }
-    panel                                               = &g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION];
-    panel->panel                                        = 6;
-    panel->mode                                         = MENU_START_MODE_MESSAGE;
-    panel->state                                        = 2;
-    panel->active                                       = 1;
+    panel = &g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION];
+    Menu_StartInitDescriptionPanel(panel);
     panel->pos.vx                                       = 20;
     g_UIPanelTasks[11].pos.vy                           = -0x14;
     panel->u.addr.cells[0]                              = 0;

@@ -1,6 +1,15 @@
 /* The ability stock: its list screen and the sort by cost. */
 #include "shop_00.h"
 
+/* Draws one ability row, adding a drop-shadow lift when the row is selected or marked. */
+#define SHOP_DRAW_ABILITY_LIST_ROW(x, y, shade, level, name, cost, highlighted)                 \
+    if (highlighted) {                                                                          \
+        UI_ListDrawAbilityRow((x), (s16)((y) + 0x1A), UI_TEXT_DIM, (level), (name), (cost), 1); \
+        UI_ListDrawAbilityRow((x), (s16)((y) + 0x18), (shade), (level), (name), (cost), 0);     \
+    } else {                                                                                    \
+        UI_ListDrawAbilityRow((x), (s16)((y) + 0x1A), 0, (level), (name), (cost), 0);           \
+    }
+
 /* Draws the ability stock panel. */
 /* func_801E112C */
 MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
@@ -29,16 +38,9 @@ MATCH void Shop_DrawAbilityStock(MenuPanelTask* task) {
             offset  = count & mask;
             level   = Char_AbilityGetElement(*types);
             shade   = (task->v.rows.first + i == task->v.rows.mark + offset) * 2;
-            if (task->v.rows.first + i == task->v.rows.cursor + offset ||
-                task->v.rows.first + i == task->v.rows.mark + offset) {
-                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, ability->name,
-                                      ability->cost, 1);
-                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x18), shade, level, ability->name,
-                                      ability->cost, 0);
-            } else {
-                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), 0, level, ability->name, ability->cost,
-                                      0);
-            }
+            SHOP_DRAW_ABILITY_LIST_ROW((s16)(task->pos.vx + 7), y, shade, level, ability->name, ability->cost,
+                                       task->v.rows.first + i == task->v.rows.cursor + offset ||
+                                           task->v.rows.first + i == task->v.rows.mark + offset);
         }
         types++;
         y += 13;
@@ -101,15 +103,8 @@ MATCH void Shop_DrawSkillList(MenuPanelTask* task) {
             level   = Char_AbilityGetElement(*list);
             shade   = (n == task->v.skills.mark) * 2;
             ability = (Ability*)&g_Abilities[*list];
-            if (n == task->v.skills.cursor || n == task->v.skills.mark) {
-                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, ability->name,
-                                      ability->cost, 1);
-                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x18), shade, level, ability->name,
-                                      ability->cost, 0);
-            } else {
-                UI_ListDrawAbilityRow((s16)(task->pos.vx + 7), (s16)(y + 0x1A), 0, level, ability->name, ability->cost,
-                                      0);
-            }
+            SHOP_DRAW_ABILITY_LIST_ROW((s16)(task->pos.vx + 7), y, shade, level, ability->name, ability->cost,
+                                       n == task->v.skills.cursor || n == task->v.skills.mark);
         }
         n++;
         y += 13;

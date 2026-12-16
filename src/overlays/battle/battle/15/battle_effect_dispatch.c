@@ -205,12 +205,9 @@ MATCH static void Battle_AccessionIconStart(void) {
     s16                   label;
     u8                    count;
 
-    SELF(Actor)->draw_layer         = 1;
-    SELF(PartyMember)->sheet_page   = 0x1E;
-    SELF(PartyMember)->sheet_row    = 0;
-    SELF(PartyMember)->active_flags = 0x80;
-    SELF(PartyMember)->clut_select  = 0x1B;
-    SELF(Actor)->palette_8bit       = 1;
+    SELF(Actor)->draw_layer = 1;
+    Battle_InitCommandGridSprite();
+    SELF(Actor)->palette_8bit = 1;
     {
         PartyMember* record;
         PartyMember* other;
@@ -307,11 +304,8 @@ MATCH static void Battle_GeneListIconStart(void) {
     u8*  row;
     u8   slot;
 
-    SELF(Actor)->draw_layer           = 1;
-    SELF(PartyMember)->sheet_page     = 0x1E;
-    SELF(PartyMember)->sheet_row      = 0;
-    SELF(PartyMember)->active_flags   = 0x80;
-    SELF(PartyMember)->clut_select    = 0x1B;
+    SELF(Actor)->draw_layer = 1;
+    Battle_InitCommandGridSprite();
     SELF(Actor)->palette_8bit         = 1;
     work                              = SELF(PartyMember);
     work->rotation                    = 0;

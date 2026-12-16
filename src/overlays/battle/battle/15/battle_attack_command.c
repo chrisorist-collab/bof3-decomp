@@ -52,10 +52,7 @@ MATCH static void Battle_SelectAttackPartyTarget(void) {
     BATTLE_CHECK_TARGET_CONFIRM_CANCEL(held, ui_mode, 4u, 3u);
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
     if ((trigger & (PADLup | PADLdown)) != 0) {
-        g_BattleActorTurn->command.target = Battle_TargetNext(3);
-        g_Battle.ui_mode -= 1u;
-        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-        return;
+        BATTLE_SWITCH_TARGET_TO_ENEMY();
     }
     if ((trigger & PADLright) != 0) {
         g_BattleActorTurn->command.target =

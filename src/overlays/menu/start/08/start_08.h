@@ -1194,4 +1194,23 @@ void Menu_DrawCursorFrame(u16 x, u16 y, s32 width, s32 height, u8 color, s32 fra
 void Menu_DrawFilledPanel(s16 x, s16 y, s16 width, s32 height);
 void SAVE_DrawSlots(s16 panel_x, s16 panel_y, u8 slot_cursor);
 
+/* Resets the start-menu sub-panels and returns the menu state machine to the main command ring. */
+static inline void Menu_StartReturnToMain(u8 select_value) {
+    g_UIPanelTasks[7].state  = 2;
+    g_UIPanelTasks[8].state  = 2;
+    g_UIPanelTasks[9].state  = 2;
+    g_UIPanelTasks[10].state = 2;
+    g_MenuSelectValue        = select_value;
+    g_MenuStep.step          = MENU_START_STEP_MAIN;
+    g_MenuStep.sub_step      = 0;
+}
+
+/* Activates the shared start-menu message description panel in its sliding-in state. */
+static inline void Menu_StartInitDescriptionPanel(MenuPanelTask* panel) {
+    panel->panel  = 6;
+    panel->mode   = MENU_START_MODE_MESSAGE;
+    panel->state  = 2;
+    panel->active = 1;
+}
+
 #endif
