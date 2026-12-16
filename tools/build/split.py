@@ -65,10 +65,12 @@ WORKERS = 8
 GRAPH_CONFIG = frozenset({"splat.yaml", "target.toml", "link.toml"})
 
 #: Bump when the cache schema or the meaning of a key component changes; a mismatch is a miss.
-CACHE_FORMAT = 1
+CACHE_FORMAT = 2
 CACHE_PATH = f"{BUILD}/split-cache.json"
-#: Tool trees whose Python decides the graph. Tests and sibling tools are not imported here.
-_TOOL_DIRS = ("tools/bof3", "tools/harness", "tools/build")
+#: Tool trees whose Python decides the graph. Only ``tools/build/split.py`` itself from ``tools/build/`` runs here;
+#: sibling tools (native, objdiff, disc, port_manifest, etc.) do not affect the split graph.
+_TOOL_DIRS = ("tools/bof3", "tools/harness")
+_TOOL_FILES = ("tools/build/split.py",)
 
 #: A cached relative path: plain repository filenames only, never ``..`` or a leading ``/``.
 #: Stricter than the paths this tool writes, so a foreign cache entry simply misses.
@@ -264,6 +266,8 @@ def _global_key(root: Path, digests: _Digests) -> str:
         for path in sorted(directory.rglob("*.py")):
             rel = path.relative_to(root).as_posix()
             _feed(digest, rel, digests.get(root, rel))
+    for rel in _TOOL_FILES:
+        _feed(digest, rel, digests.get(root, rel))
     _feed(digest, "uv.lock", digests.get(root, "uv.lock"))
     _feed(digest, "config/link.toml", digests.get(root, "config/link.toml"))
     headers: set[str] = set()

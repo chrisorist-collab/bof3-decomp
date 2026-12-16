@@ -272,10 +272,7 @@ if(HAVE_GAME)
   # Parse split-graph.tsv into units and build rules.
   file(STRINGS "${BLD}/split-graph.tsv" GRAPH_LINES)
 
-  set(ALL_OBJS "")
   set(UNIT_IMAGES "")
-  set(SYMS_OUTPUTS "")
-  set(SYMS_DEP_SET "")
   set(CDB_ENTRIES "")
 
   set(_cur_image "")
@@ -297,17 +294,6 @@ if(HAVE_GAME)
       set("UNIT_DISCS_${_cur_image}" "${_cur_discs}")
       set("UNIT_SYMMAPS_${_cur_image}" "${_cur_sym_maps}")
       set("UNIT_OBJS_${_cur_image}" "${_cur_objs}")
-
-      list(APPEND SYMS_OUTPUTS "${BLD}/${_cur_flat}.syms.ld")
-      foreach(_dep IN LISTS _cur_sym_maps)
-        list(APPEND SYMS_DEP_SET "${_dep}")
-      endforeach()
-      list(APPEND SYMS_DEP_SET
-        "${ROOT}/${_cur_script}"
-        "${ROOT}/build/asm/${_cur_image}/undefined_syms_auto.txt"
-        "${ROOT}/build/asm/${_cur_image}/undefined_funcs_auto.txt"
-        "${ROOT}/config/${_cur_image}/splat.yaml"
-      )
     endif()
   endmacro()
 
@@ -347,7 +333,6 @@ if(HAVE_GAME)
         VERBATIM
       )
       list(APPEND _cur_objs "${BLD}/${obj_name}")
-      list(APPEND ALL_OBJS "${BLD}/${obj_name}")
       list(APPEND CDB_ENTRIES
         "{\"directory\": \"${CDB_ROOT}\", \"arguments\": [\"clang\", ${CDB_FLAGS_STR}, \"-DASM_DIR=\\\"${asm_dir_val}\\\"\", \"-I${inc_dir}\", ${CDB_OPT_JSON}, \"-c\", \"${src_path}\"], \"file\": \"${src_path}\", \"output\": \"${obj_name}\"}"
       )
@@ -366,7 +351,6 @@ if(HAVE_GAME)
         VERBATIM
       )
       list(APPEND _cur_objs "${BLD}/${obj_name}")
-      list(APPEND ALL_OBJS "${BLD}/${obj_name}")
     elseif(kind STREQUAL "b")
       list(GET row 1 obj_name)
       list(GET row 2 src_path)
@@ -379,7 +363,6 @@ if(HAVE_GAME)
         VERBATIM
       )
       list(APPEND _cur_objs "${BLD}/${obj_name}")
-      list(APPEND ALL_OBJS "${BLD}/${obj_name}")
     endif()
   endforeach()
   _flush_unit()
@@ -388,22 +371,11 @@ if(HAVE_GAME)
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CONFIGURE_DEPS})
   endif()
 
-  list(REMOVE_DUPLICATES SYMS_DEP_SET)
-  list(APPEND SYMS_DEP_SET
+  set(SYMS_TOOL_DEPS
     "${ROOT}/config/link.toml"
     "${TOOLS}/build/link_symbols.py"
     "${TOOLS}/bof3/link/symbols.py"
     "${TOOLS}/bof3/link/inputs.py"
-  )
-
-  # One step gives every image's undefined names their addresses (tools/build/link_symbols.py --all).
-  add_custom_command(
-    OUTPUT ${SYMS_OUTPUTS}
-    COMMAND "${VENV_PYTHON}" "${TOOLS}/build/link_symbols.py" --root "${ROOT}" --build-dir "${BLD}"
-            --all ${UNIT_IMAGES}
-    DEPENDS ${ALL_OBJS} ${SYMS_DEP_SET}
-    WORKING_DIRECTORY "${ROOT}"
-    VERBATIM
   )
 
   set(IMAGE_BINS "")
@@ -417,11 +389,23 @@ if(HAVE_GAME)
     set(retail_sha1 "${UNIT_SHA1_${image}}")
     set(script "${UNIT_SCRIPT_${image}}")
     set(objs "${UNIT_OBJS_${image}}")
+    set(sym_maps "${UNIT_SYMMAPS_${image}}")
 
     set(link_inputs
       "${ROOT}/${script}"
       "${ROOT}/build/asm/${image}/undefined_syms_auto.txt"
       "${ROOT}/build/asm/${image}/undefined_funcs_auto.txt"
+    )
+    add_custom_command(
+      OUTPUT "${BLD}/${flat}.syms.ld"
+      COMMAND "${VENV_PYTHON}" "${TOOLS}/build/link_symbols.py" --root "${ROOT}" --build-dir "${BLD}"
+              --target "${image}" --output "${BLD}/${flat}.syms.ld"
+      DEPENDS ${objs} ${sym_maps} ${link_inputs}
+              "${ROOT}/build/ld/${flat}.maps"
+              "${ROOT}/config/${image}/splat.yaml"
+              ${SYMS_TOOL_DEPS}
+      WORKING_DIRECTORY "${ROOT}"
+      VERBATIM
     )
     set(ld_args "")
     foreach(inp IN LISTS link_inputs)
