@@ -132,8 +132,8 @@ g_SceneFrameHandlers = { addr = 0x801FE964, type = "Callback", size = 0xC, sourc
 g_SceneStateHandlers = { addr = 0x801FE970, type = "Callback", size = 0x30, source = "table of Scene_ModeRun" }
 g_SceneReunionRecords = { addr = 0x801FE9A0, type = "u8", size = 0x20, source = "two sixteen-byte party actor spawn records for the Cedar Woods reunion" }
 g_SceneActorDispatch = { addr = 0x801FE9C0, type = "SceneActorCallback", size = 0xC, source = "scenario actor dispatch table" }
-g_Scenario08RunHandlers = { addr = 0x801FE9CC, type = "Callback", size = 0x1C, source = "The 7-entry run callback table of scenario 08: D_801CD4C0[8] points at it." }
-g_Scenario08DispatchHandlers = { addr = 0x801FE9E8, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 08: D_801CD510[8] points at it." }
+g_Scenario08RunHandlers = { addr = 0x801FE9CC, type = "Callback", size = 0x1C, source = "The 7-entry run callback table of scenario 08: g_ScenarioRunHandlers[8] points at it." }
+g_Scenario08DispatchHandlers = { addr = 0x801FE9E8, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 08: g_ScenarioDispatchHandlers[8] points at it." }
 g_SceneRippleWaves = { addr = 0x801FE9EC, type = "u16", size = 0x80, source = "sixty-five-entry wave ring buffer for the refractive ripple orb" }
 g_SceneActiveCamSlot = { addr = 0x801FEA6C, type = "u8", size = 0x1, source = "spawned actor slot index tracked by camera pan steps" }
 g_SceneSavedFacing = { addr = 0x801FEA70, type = "u8", size = 0x1, source = "saved player facing or actor slot index during the Cedar Woods house scene" }

@@ -195,7 +195,8 @@ extern const ScriptList g_AreaMusicChoices[15]; /* 0x80181E40 */
 extern s16      g_EncounterSteps;
 /* D_80145E44 */
 extern u8       g_FairyDeathCount;
-extern const u8 D_80181B34[20][3];
+/* D_80181B34 */
+extern const u8 g_PartyArchiveMembers[20][3];
 /* D_801F294C */
 extern u8       g_CommuStep;
 /* D_801F294D */

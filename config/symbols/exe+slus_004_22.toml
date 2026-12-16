@@ -18,6 +18,7 @@ D_1F800024 = { addr = 0x1F800024, type = "SVECTOR", alias = true, field = "g_Scr
 D_1F80002C = { addr = 0x1F80002C, type = "SVECTOR", size = 0x4, alias = true, field = "g_ScratchPad.vectors[3]", source = "ScratchPad.vectors[3]: the fourth corner vector RotTransPers4 projects, written on its own by the tile-ring draw (Area_CellDrawRing)." }
 g_Self = { addr = 0x1F800044, size = 0x4, field = "g_ScratchPad.self", source = "ScratchPad.task: the work record the current overlay runs; each header types it with a g_Self view." }
 g_TextArenaOffsets = { addr = 0x80010000, type = "u16", alias = true, source = "Loaded area/UI text offset table at PSX_ARENA_TEXT (0x80010000)." }
+g_LZ77DecodeContext = { addr = 0x800327A0, alias = true, source = "LZ77 streaming decompression context used by LZ77_DecodeBegin and LZ77_DecodeStep." }
 jtbl_800327B0 = { addr = 0x800327B0, type = "Callback", alias = true, source = "The switch table of LZ77_DecodeStep: the jump targets of its jr dispatch." }
 D_80033A08 = { addr = 0x80033A08, type = "u16", alias = true, source = "Window colors, 0x40 bytes per window style." }
 g_AreaMapBundle = { addr = 0x80104000, type = "AreaMapBundle", size = 0x30, alias = true, source = "Header of the area map bundle." }
@@ -225,8 +226,8 @@ g_BattleGeneCount = { addr = 0x801463C7, type = "u8", alias = true, field = "g_B
 g_DragonForm = { addr = 0x801463C9, type = "u8", alias = true, field = "g_Battle.dragon_form", source = "Selected dragon form; the dragon_form member of g_Battle." }
 g_BattleActionLock = { addr = 0x801463CE, type = "u8", alias = true, field = "g_Battle.action_lock", source = "Frames during which the battle actions are locked; the action_lock member of g_Battle." }
 g_BattlePendingStatus = { addr = 0x801463D8, type = "u16", alias = true, field = "g_Battle.pending_status", source = "Status effects to apply to a battler; the pending_status member of g_Battle." }
-D_801463DC = { addr = 0x801463DC, type = "EncounterEnemy", size = 0x60, source = "Staged battle encounter enemies (8 entries, exports.h)." }
-s_gap_8014643C = { addr = 0x8014643C, type = "u8", size = 0x14, source = "Unreferenced retail BSS padding between D_801463DC and g_EmiStream." }
+g_EncounterEnemies = { addr = 0x801463DC, type = "EncounterEnemy", size = 0x60, source = "Active encounter enemy slots populated by Area_EncounterBuild and read by battle setup." }
+s_gap_8014643C = { addr = 0x8014643C, type = "u8", size = 0x14, source = "Unreferenced retail BSS padding between g_EncounterEnemies and g_EmiStream." }
 g_EmiStream = { addr = 0x80146450, type = "EMIStream", size = 0x32C, source = "The CD/EMI stream: the entry being transferred, the sector ring cursor, ring states/handlers/sizes, slot sectors, CD seek target, CD callback state and last sync result." }
 g_EmiStartSector = { addr = 0x80146450, type = "u32", size = 0x4, alias = true, source = "EMI_NextEntry loads it from g_EmiSlotSectors[slot]; CD_OnReady checks it against g_EmiSectorCursor on the first sector" }
 g_EmiBytesLeft = { addr = 0x80146454, type = "u32", size = 0x4, alias = true, source = "Bytes left to load from the EMI archive." }
@@ -307,7 +308,7 @@ g_SndXAFilterFile = { addr = 0x80146834, type = "u8", alias = true, field = "g_S
 g_SndXAFilterChannel = { addr = 0x80146835, type = "u8", alias = true, field = "g_SndXA.filter_channel", source = "The filter_channel member of g_SndXA." }
 g_SndCDMix = { addr = 0x8014683C, type = "CdlATV", size = 0x4, alias = true, field = "g_SndXA.cd_mix", source = "The cd_mix member of g_SndXA." }
 g_EmiStreamMode = { addr = 0x80146840, type = "u8", size = 0x1, source = "EMI_Update runs EMI_UpdateStream for 1 and SND_XAUpdate for 2" }
-D_80146844 = { addr = 0x80146844, type = "OverlaySlotCursor", size = 0x4, source = "EMI overlay slot cursor (slus.h)." }
+g_EmiTocCursor = { addr = 0x80146844, type = "OverlaySlotCursor", size = 0x4, source = "Active EMI archive TOC slot cursor set by EMI_ReadToc and stepped by EMI_NextEntry." }
 g_EmiHeaderEntryCount = { addr = 0x80146848, type = "u32*", size = 0x4, source = "EMI_ReadToc points it at the active archive header's entry count; EMI_NextEntry reads it, and retail calls it before the first header is read" }
 g_EmiUploadRect = { addr = 0x8014684C, type = "RECT", size = 0x8, source = "The LoadImage rectangle EMI_SectorUploadImage builds for the current stream slot: the entry's texture page offsets x and y, then 32 by 32." }
 g_EmiStreamFlags = { addr = 0x80146854, type = "u8", size = 0x1, source = "Flags of the EMI stream." }
@@ -335,8 +336,9 @@ g_PartyActors = { addr = 0x80147A58, type = "Actor", size = 0x260, alias = true,
 g_AreaFocus = { addr = 0x80147A8C, type = "Coord3", size = 0xC, alias = true, field = "g_Actors[30].pos", source = "The area's focus point in 16.16; the area placement and scene camera code copy it to actors and scroll targets." }
 g_AreaFocusY = { addr = 0x80147A90, alias = true, source = "Y focus of the area." }
 g_ActorTurnRamps = { addr = 0x80147CB8, type = "ActorTurnRamp", size = 0x50, source = "The turn ramps of the four party slots and one non-party slot: the steps and frame counts that turn an actor's angle words over several frames." }
-D_80147D08 = { addr = 0x80147D08, type = "PanelSortItem", size = 0x4B0, source = "Depth-sorted panel draw list (100 entries, slus.h)." }
-D_801481B8 = { addr = 0x801481B8, type = "MATRIX", size = 0x20, source = "Camera orbit rotation matrix (slus.h)." }
+g_PanelSortItems = { addr = 0x80147D08, type = "PanelSortItem", size = 0x4B0, source = "Depth-sorted scene sprite/primitive queue populated by Area_DrawGridActors." }
+g_PanelSortDepths = { addr = 0x80147D0C, alias = true, source = "Depth halfword alias (+4 of g_PanelSortItems) for PanelSort_GetDepth/SetDepth." }
+g_SysLightMatrix = { addr = 0x801481B8, type = "MATRIX", size = 0x20, source = "Light matrix transformed and loaded by SYS_ProjectPanelQuads." }
 D_801481D8 = { addr = 0x801481D8, type = "CameraAngle", size = 0x8, source = "Camera orbit angle (exports.h)." }
 g_AreaCameraBias = { addr = 0x801481E0, type = "SVECTOR", size = 0x8, source = "Per-area camera rotation bias: Camera_StepX, Camera_StepY and Camera_StepZ add its x, y and z to the camera target to form the view angle D_801481D8; the area change copies it from the area load record as one 8-byte block." }
 D_801481E8 = { addr = 0x801481E8, type = "Vec3S32", size = 0xC, source = "Camera orbit origin/step angle vector (exports.h; z aliases g_CameraAngleStepValue)." }
@@ -390,7 +392,7 @@ D_80148664 = { addr = 0x80148664, type = "s8", size = 0x1, source = "Menu/UI cur
 D_80148665 = { addr = 0x80148665, type = "u8", size = 0x1, source = "Menu/UI cursor state byte (slus.h)." }
 s_gap_80148666 = { addr = 0x80148666, type = "u8", size = 0x2, source = "Unreferenced retail BSS padding between D_80148665 and D_80148668." }
 D_80148668 = { addr = 0x80148668, type = "s8", size = 0x3, source = "Party slot scratch array (3 bytes, slus.h)." }
-D_8014866C = { addr = 0x8014866C, type = "u8", size = 0x28, source = "Menu scratch buffer (40 bytes, slus.h)." }
+g_CharStatBonuses = { addr = 0x8014866C, type = "u8", size = 0x28, source = "Per-character 5-byte secondary stat bonus rows read by Char_RebuildStats." }
 D_80148694 = { addr = 0x80148694, type = "u8", size = 0x1, source = "Menu scratch byte (slus.h)." }
 s_gap_80148695 = { addr = 0x80148695, type = "u8", size = 0x3, source = "Unreferenced retail BSS padding between D_80148694 and D_80148698." }
 D_80148698 = { addr = 0x80148698, type = "u8", size = 0x1, source = "Menu scratch byte (slus.h)." }
@@ -474,18 +476,18 @@ g_AreaCameraHeightDelta = { addr = 0x80149330, type = "s16", size = 0x2, source 
 g_AreaCameraMoving = { addr = 0x80149332, type = "u8", size = 0x1, source = "Tells whether the area camera is moving." }
 g_AreaCameraRefreshCount = { addr = 0x80149333, type = "u8", size = 0x1, source = "Frames the area camera keeps refreshing." }
 g_AreaCellPrimFreeIndex = { addr = 0x80149334, type = "u16", size = 0x2, source = "Area_CellAllocPrimSlot advances it past the popped slot and Area_CellFreePrimSlot steps it back before storing; 0 means no slot is left" }
-D_80149336 = { addr = 0x80149336, type = "u16", size = 0x2, source = "Area tile draw state halfword (slus.h)." }
+g_AreaTileRemainderX = { addr = 0x80149336, type = "u16", size = 0x2, source = "Sub-tile X scroll remainder paired with g_AreaTileRemainderY in Camera_Update." }
 g_AreaTileRemainderY = { addr = 0x80149338, type = "u16", size = 0x2, source = "Y remainder of the area tiles." }
 D_8014933A = { addr = 0x8014933A, type = "u8", size = 0x1, source = "Area scene draw flag byte (slus.h)." }
 g_AreaSceneMode = { addr = 0x8014933B, type = "u8", size = 0x1, source = "Mode of the area scene." }
 g_AreaSceneScriptActive = { addr = 0x8014933C, type = "u8", size = 0x1, source = "Mirrors g_ScenarioState.flags_01 & 1 during area bundle opcode/palette evaluation." }
 g_AreaCellPacketCount = { addr = 0x8014933D, type = "u8", size = 0x1, source = "Number of words in the cell packet list." }
 g_AreaDrawMode = { addr = 0x8014933E, type = "u8", size = 0x1, source = "Draw mode of the area." }
-D_8014933F = { addr = 0x8014933F, type = "u8", size = 0x1, source = "Area scene draw flag byte (slus.h)." }
+g_AreaBattleSortX = { addr = 0x8014933F, type = "u8", size = 0x1, source = "Sort-by-X flag set from g_Battle.scroll_dir & 1 during battle sprite projection." }
 g_AreaHeightOffsetEnabled = { addr = 0x80149340, type = "u8", size = 0x1, source = "Enables the height offset of the area." }
-D_80149341 = { addr = 0x80149341, type = "u8", size = 0x1, source = "Area height offset state byte (slus.h)." }
+g_AreaRingInset = { addr = 0x80149341, type = "u8", size = 0x1, source = "Ring inset column offset stored by Area_CellDrawRing and read by Area_CellDrawLayer." }
 g_LogoExePath = { addr = 0x80149800, type = "char", size = 0x14, source = "SYS_StartLogo passes this LOGO executable path to SYS_LoadExe" }
-D_80149814 = { addr = 0x80149814, type = "char", size = 0x17C, source = "The 51 name cells of the executable's export strings, starting at 0x80149814; g_ExceptionNames holds their pointers." }
+g_ExceptionStrings = { addr = 0x80149814, type = "char", size = 0x17C, source = "Packed diagnostic strings referenced by g_ExceptionTitle/Names/CauseNames." }
 g_ExceptionHexFormat = { addr = 0x80149990, type = "char", size = 0x8, source = "The %08X format SYS_ShowException passes to TEXT_Format for the saved registers and the faulting PC." }
 jtbl_80149998 = { addr = 0x80149998, type = "Callback", size = 0x14, source = "Area_BuildClut checks 5 entries at 0x8014CEA4 before the indexed jump." }
 g_UIModeLocals = { addr = 0x801499AC, type = "UIModeLocalHandlers", size = 0x54, alias = true, source = "Local UI mode handlers." }
@@ -498,6 +500,7 @@ g_UIMessageWindowStepHandlers = { addr = 0x80149B3C, type = "StepHandlers5", siz
 g_UIMessageChoiceStepHandlers = { addr = 0x80149B50, type = "StepHandlers5", size = 0x14, source = "Steps of the answer list panel: open, grow, draw, shrink, release." }
 g_UIMessagePresetStepHandlers = { addr = 0x80149B64, type = "StepHandlers5", size = 0x14, source = "Steps of the preset answer list panel: open, grow, draw, shrink, release." }
 jtbl_80149B78 = { addr = 0x80149B78, type = "Callback", size = 0x28, source = "UI_TextDrawAt checks 10 entries at 0x8015A394 before the indexed jump." }
+g_SysZeroVector = { addr = 0x80149BF0, size = 0x10, source = "Zero VECTOR constant copied by SYS_ProjectPanelQuads and SYS_TransformLightVector." }
 jtbl_80149C00 = { addr = 0x80149C00, type = "Callback", size = 0x3C, source = "Script_ReadValue indexes 15 targets before g_CDStateHandlers at 0x80149C3C." }
 g_CDStateHandlers = { addr = 0x80149C3C, type = "Callback", size = 0x24, alias = true, source = "The nine CD loader state handlers, in CDState order: CD_Idle, CD_SetSpeed, CD_Seek, CD_OnSeek, CD_Read, CD_OnRead, CD_Pause, CD_OnPause and CD_Idle again." }
 g_EmiRingSteps = { addr = 0x80149C60, type = "EmiRingSteps", size = 0x18, alias = true, source = "EMI_UpdateStream copies it" }
@@ -512,6 +515,8 @@ jtbl_80149F40 = { addr = 0x80149F40, type = "Callback", size = 0x14, source = "I
 jtbl_80149F58 = { addr = 0x80149F58, type = "Callback", size = 0x14, source = "Item_GetFlags checks 5 entries at 0x80165F6C before the indexed jump." }
 jtbl_80149F70 = { addr = 0x80149F70, type = "Callback", size = 0x14, source = "Item_GetDescription checks 5 entries at 0x801666CC before the indexed jump." }
 jtbl_80149F88 = { addr = 0x80149F88, type = "Callback", size = 0x14, source = "Item_CanEquip checks 5 entries at 0x80166944 before the indexed jump." }
+g_SysMissingFileText = { addr = 0x80149F9C, size = 0x10, source = "FILE NOT FOUND error string drawn by SYS_ShowFileNotFound." }
+g_SysFileIdFormat = { addr = 0x80149FAC, size = 0x14, source = "ID %02X/%02X/%02X format string drawn by SYS_ShowFileNotFound." }
 jtbl_8014A008 = { addr = 0x8014A008, type = "Callback", size = 0x20, source = "_SpuSetVoiceAttr checks 8 entries at 0x801693B4 before the indexed jump." }
 jtbl_8014A028 = { addr = 0x8014A028, type = "Callback", size = 0x20, source = "_SpuSetVoiceAttr checks 8 entries at 0x80169484 before the indexed jump." }
 jtbl_8014A084 = { addr = 0x8014A084, type = "Callback", size = 0x20, source = "SpuSetCommonAttr checks 8 entries at 0x8016BD64 before the indexed jump." }
@@ -1525,10 +1530,15 @@ g_SpriteCellRotations = { addr = 0x8017F55C, type = "s8", size = 0x10, source = 
 s_DefaultInputMasks = { addr = 0x8017F56C, type = "u16", size = 0x14, source = "The ten default button masks SYS_StartFrontend copies into the first nine g_InputMasks slots on entry to the frontend." }
 g_NumberRowShades = { addr = 0x8017F580, type = "u8", size = 0x20, source = "Shades of the number font rows." }
 g_TextRowShades = { addr = 0x8017F5A0, type = "u8", size = 0x14, source = "Shades of the window font rows." }
+g_UIMessageSpeedDelays = { addr = 0x8017F5B4, size = 0x4, source = "Per-speed frame delay table indexed by g_SaveData.message_speed." }
+g_UIMessageChoiceMotions = { addr = 0x8017F5B8, size = 0x68, source = "STRING_STYLE choice motion table read by UI_MessageRunScript." }
 g_TextRowOffsets = { addr = 0x8017F620, type = "u8", size = 0x8, source = "UI_TextDrawGlyph takes the per-row pixel offset of the window text" }
 g_AnswerMessages = { addr = 0x8017F628, type = "u16", size = 0x40, source = "Messages that answer menu choices." }
 g_AreaCellDrawHandlers = { addr = 0x8017F668, type = "CellDrawCallback", size = 0x134, source = "Area_CellDrawLayer calls entry record[3] with the record and the cell" }
 g_SpriteCellPartCounts = { addr = 0x8017F79C, type = "u8", size = 0xC, source = "Sprite part counts by cell." }
+g_SpriteCellCornerX = { addr = 0x8017F7A8, size = 0x6C, source = "Cell sprite corner X offsets indexed by cell shape and part in Area_DrawCellSpritePairs." }
+g_SpriteCellCornerY = { addr = 0x8017F814, size = 0x6C, source = "Cell sprite corner Y offsets indexed by cell shape and part in Area_DrawCellSpritePairs." }
+g_SpriteCellHeights = { addr = 0x8017F880, size = 0x14, source = "Cell sprite top-edge Z heights subtracted in Area_DrawCellSpritePairs." }
 g_SpriteCellTopV = { addr = 0x8017F894, type = "u8", size = 0x14, source = "Top texture coordinates of the sprite cells." }
 g_SpriteCellBottomV = { addr = 0x8017F8A8, type = "u8", size = 0x14, source = "Bottom texture coordinates of the sprite cells." }
 g_SpriteCellLeftU = { addr = 0x8017F8BC, type = "u8", size = 0xC, source = "Left texture coordinates of the sprite cells." }
@@ -1538,6 +1548,12 @@ g_AreaCellSideParts = { addr = 0x8017F8E0, type = "u32", size = 0x10, source = "
 g_BundleOpcodes = { addr = 0x8017F8F0, type = "BundleOpcodeCallback", size = 0x1C, source = "Handlers of the area bundle opcodes." }
 g_BundleRecordOpcodes = { addr = 0x8017F8FC, type = "BundleOpcodeCallback", size = 0x10, alias = true, field = "g_BundleOpcodes[3]", source = "Four record handlers starting at opcode 3 of g_BundleOpcodes." }
 g_UIPanelOrigins = { addr = 0x8017F90C, type = "Vec2U8", size = 0x20, source = "Origins of the menu panels." }
+g_UIMessagePanelOrigins = { addr = 0x8017F930, size = 0x14, source = "Message panel origin coordinates read by UI_MessageShrinkPanel." }
+g_UIPresetPanelOrigins = { addr = 0x8017F944, size = 0x1C, source = "Preset panel screen origins indexed by g_UIPanelPlacement." }
+g_UIPresetPanelOriginsY = { addr = 0x8017F946, alias = true, source = "Y-component alias (+2 of g_UIPresetPanelOrigins)." }
+g_UIPresetRowLayouts = { addr = 0x8017F960, size = 0x12, source = "Preset message row layouts indexed by g_UIMessageWindow.panel_index." }
+g_UIPresetRowOffsets = { addr = 0x8017F962, alias = true, source = "Row offset alias (+2 of g_UIPresetRowLayouts)." }
+g_UIPresetRowScales = { addr = 0x8017F964, alias = true, source = "Row scale alias (+4 of g_UIPresetRowLayouts)." }
 g_AreaLoads = { addr = 0x8017F974, type = "AreaLoad*", size = 0x320, source = "Pointers to the 200 AreaLoad records, indexed by area id." }
 g_AreaEncounterZones = { addr = 0x8017FC94, type = "EncounterZone", size = 0x14D0, source = "The area encounter zones." }
 g_EncounterZones = { addr = 0x80181164, type = "EncounterZone*", size = 0x320, source = "Encounter zone lists, one per map." }
@@ -1546,16 +1562,23 @@ g_FacingOffsets = { addr = 0x80181AC0, type = "Offset2", size = 0x40, source = "
 g_FacingCellSteps = { addr = 0x80181B00, type = "Step2", size = 0x10, source = "8-direction (dx, dy) grid cell step table." }
 g_FacingCellStepsY = { addr = 0x80181B01, type = "s8", size = 0xF, alias = true, field = "g_FacingCellSteps[0].y", source = "Y-column alias of g_FacingCellSteps, read flat by Actor_FindExamineRecord." }
 g_CharSlot = { addr = 0x80181B10, type = "u8", size = 0xC, source = "Character slot map." }
+g_CharFootprintFlags = { addr = 0x80181B1C, size = 0xC, source = "Per-character wide footprint flags read by Party_MemberLoadSprite and Area_EncounterCanStart." }
+g_CharIndicatorHeights = { addr = 0x80181B28, size = 0xC, source = "Per-character overhead indicator heights passed to Actor_SpawnAt." }
+g_PartyArchiveMembers = { addr = 0x80181B34, size = 0x3C, source = "PLP archive index to 3-character member ID table used by EMI_PartyFindArchive." }
 g_AreaClimbHeightOffsets = { addr = 0x80181B70, type = "s16", size = 0x18, source = "Per character id: how far the climbing actor's z sits from the ground height at the ladder; Area_ClimbMountLower holds that z and Area_ClimbUp ends the climb there." }
 g_AreaClimbRiseSteps = { addr = 0x80181B88, type = "u8", size = 0xC, source = "Per character id: the z step per frame of the ladder mount and dismount rise." }
 g_FacingStepOffsets = { addr = 0x80181B94, type = "Offset2", size = 0x40, source = "8 facing steps, PlChar_CheckFacingCell adds step x and y to a position" }
 g_FacingStepY = { addr = 0x80181B98, type = "s32", size = 0x3C, alias = true, field = "g_FacingStepOffsets[0].y", source = "The Y component of each of eight Offset2 records, from byte 4 through the end of g_FacingStepOffsets." }
 g_RouteSpeedScale = { addr = 0x80181BD4, type = "u8", size = 0x8, source = "8 speed scales the route walkers multiply a step by" }
+s_CharScripts = { addr = 0x80181BDC, size = 0xA0, source = "Flat ScriptEntry table referenced by the per-character script pointer table." }
+g_CharScriptLists = { addr = 0x80181C7C, size = 0x2C, source = "Per-character ScriptEntry pointer table indexed by Script_Begin." }
+g_FormationPartyOffsets = { addr = 0x80181CA8, size = 0xF0, source = "Formation party member offset table used by battle start and encounter placement." }
 s_LoaderSceneBytes = { addr = 0x80181D98, type = "u8", size = 0x18, source = "Record list bytes of the loader." }
 g_AreaMusicChoices = { addr = 0x80181E40, type = "ScriptList", size = 0x78, source = "Fifteen lists of conditional BGM choices indexed by EncounterZone.seed." }
 g_BGMTracks = { addr = 0x80181EB8, type = "BGMTrack", size = 0x294, source = "Music tracks: the BGM archive slot, SEP package and sequence of each track id." }
 g_SelectionSepSlots = { addr = 0x80181EBA, type = "u8", size = 0x1, alias = true, field = "g_BGMTracks[0].sep_slot", source = "The sep_slot byte of a BGMTrack. Track IDs advance by BGM_TRACK_SIZE." }
 g_SelectionSequences = { addr = 0x80181EBB, type = "u8", size = 0x1, alias = true, field = "g_BGMTracks[0].sequence", source = "The sequence byte of a BGMTrack. Track IDs advance by BGM_TRACK_SIZE." }
+g_AreaDefaultColorMatrix = { addr = 0x8018214C, size = 0x20, source = "Default color matrix loaded by Game_EnterArea when an area specifies none." }
 s_ScriptCopyBlock = { addr = 0x8018216C, type = "u8", size = 0x10, source = "Copy block of the script interpreter." }
 g_AreaScriptTests = { addr = 0x8018217C, type = "ScriptOpCallback", size = 0x44, source = "Condition tests of the area setup stream." }
 g_ScriptFlowOperandHandlers = { addr = 0x801821C0, type = "ScriptVarOpCallback", size = 0x10, source = "Script_OpsUpdateFlow calls the entry of opcode & 3 for the operand length" }
@@ -1572,6 +1595,10 @@ g_SndXAStreamSlots = { addr = 0x80183230, type = "u32", size = 0xC, source = "Sl
 g_SndXACues = { addr = 0x8018323C, size = 0xC, source = "Cue tables of the XA stream groups." }
 g_EmiEntryTypes = { addr = 0x80183248, size = 0x2C, source = "Handlers of the EMI entry types." }
 g_SndXAStateHandlers = { addr = 0x80183274, type = "Callback", size = 0x24, source = "Handlers of the XA audio states." }
+s_CharMasterModScripts = { addr = 0x801839EC, size = 0x30, source = "Bytecode buffer referenced by the per-master modifier pointer table." }
+g_CharMasterModifiers = { addr = 0x80183A1C, size = 0x44, source = "Per-master level-up stat modifier script pointers executed by Char_ApplyMaster." }
+g_AreaSceneModeHandlers = { addr = 0x80183A60, size = 0x10, source = "Area scene mode dispatch table indexed in Area_SceneDispatch." }
+g_AreaGridActorIds = { addr = 0x80183A70, size = 0x40, source = "0xFFFF-terminated actor ID list added to the grid draw layer by Area_AssignDrawLayers." }
 _spu_RXX = { addr = 0x80183AB0, type = "u32", size = 0x4, source = "LIBSPU spu.o .data+0x00 holds the PSX address of the first voice register (0x1F801C00)." }
 g_SpuDmaAddressRegister = { addr = 0x80183AB4, type = "u32", size = 0x4, source = "LIBSPU spu.o .data+0x04 holds the PSX address of DMA4_MADR (0x1F8010C0)." }
 g_SpuDmaBlockControlRegister = { addr = 0x80183AB8, type = "u32", size = 0x4, source = "LIBSPU spu.o .data+0x08 holds the PSX address of DMA4_BCR (0x1F8010C4)." }
@@ -1693,7 +1720,7 @@ g_SndSEUseVolume = { addr = 0x8018B3F4, type = "s16", size = 0x2, source = "The 
 s_gap_8018B3F8 = { addr = 0x8018B3F8, type = "u8", size = 0xC, source = "Unreferenced retail COMMON padding between g_SndSEUseVolume and g_SndSERecord." }
 g_SndSERecord = { addr = 0x8018B404, type = "u16", size = 0x2, source = "The record index of the SE being played, written by SND_SEPlay and multiplied by 4 by the bank readers." }
 g_SndSEBank = { addr = 0x8018B408, type = "u16", size = 0x2, source = "The bank of the SE being played, written by SND_SEPlay before it calls g_SndSEReaders." }
-D_8018B40C = { addr = 0x8018B40C, type = "u16", size = 0x2, source = "Sound SE tone table byte offset (slus.h)." }
+g_VABToneOffset = { addr = 0x8018B40C, type = "u16", size = 0x2, source = "Active VAB tone table byte offset computed by SLUS_READ_BANK_SE_HEAD and read by SE_TONE." }
 D_8018B410 = { addr = 0x8018B410, type = "s32", size = 0x4, source = "Sound init state word (slus.h)." }
 D_8018B414 = { addr = 0x8018B414, type = "s32", size = 0x4, source = "Sound init state word (slus.h)." }
 D_8018B418 = { addr = 0x8018B418, type = "u16", size = 0x2, source = "Sound init state halfword (slus.h)." }
@@ -1729,6 +1756,7 @@ _svm_vh = { addr = 0x8018E258, alias = true, source = "PsyQ 3.7 LIBSND data symb
 _svm_tn = { addr = 0x8018E25C, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 g_SaveCardPort = { addr = 0x8018E260, type = "s32", size = 0x4, source = "Memory card port in use." }
 _SsVmMaxVoice = { addr = 0x8018E264, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
+g_ShopActiveStock = { addr = 0x8018E7CC, type = "u8*", size = 0x4, source = "Pointer to the active shop stock entry set by Menu_SelectScreen." }
 _snd_openflag = { addr = 0x8018E7D0, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _svm_cur = { addr = 0x8018E7D8, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _svm_vab_used = { addr = 0x8018E7F8, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }

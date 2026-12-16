@@ -105,7 +105,7 @@ g_SceneDockCharIds = { addr = 0x801FE970, type = "u8", size = 0x3, source = "Par
 g_SceneDockMessages = { addr = 0x801FE974, type = "u16", size = 0x6, source = "Area message ids paired with each party member at the Machine Guild dock." }
 g_SceneActorDispatch = { addr = 0x801FE97C, type = "SceneActorCallback", size = 0x28, source = "scenario actor dispatch table" }
 g_Scenario10TriggerHandlers = { addr = 0x801FE9A8, type = "Callback", size = 0x8, source = "Two-entry trigger callback table holding Scene_BeginCaveTrigger and Scene_BeginGaistTalk." }
-g_Scenario10RunHandlers = { addr = 0x801FE9B0, type = "Callback", size = 0x18, source = "The 6-entry run callback table of scenario 10: D_801CD4C0[10] points at it." }
-g_Scenario10DispatchHandlers = { addr = 0x801FE9C8, type = "Callback", size = 0x10, source = "The 4-entry dispatch callback table of scenario 10: D_801CD510[10] points at it." }
+g_Scenario10RunHandlers = { addr = 0x801FE9B0, type = "Callback", size = 0x18, source = "The 6-entry run callback table of scenario 10: g_ScenarioRunHandlers[10] points at it." }
+g_Scenario10DispatchHandlers = { addr = 0x801FE9C8, type = "Callback", size = 0x10, source = "The 4-entry dispatch callback table of scenario 10: g_ScenarioDispatchHandlers[10] points at it." }
 g_SceneCameraActorSlot = { addr = 0x801FE9D8, type = "u8", size = 0x1, source = "Active spawned actor slot for Scenario 10 camera and UI sequences." }
 g_SceneCameraShaking = { addr = 0x801FE9DC, type = "u8", size = 0x1, source = "Flag enabling vertical camera shake during boat and cave cutscenes." }

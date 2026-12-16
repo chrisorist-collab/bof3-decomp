@@ -9,7 +9,7 @@
  * are read through the same members and not through two look-alikes.
  *
  *   g_Battle.action   BattleAction *        battle family header (src/overlays/battle/battle.h)
- *   D_801463DC   EncounterEnemy[]   battle/battle/15 image header, etc/game/00 image header
+ *   g_EncounterEnemies   EncounterEnemy[]   battle/battle/15 image header, etc/game/00 image header
  *   D_801ED9B0   PanelOwner[]  battle family header (src/overlays/battle/battle.h)
  *   g_AbilityTraits   BattleSelectionType[]    battle family header (src/overlays/battle/battle.h)
  *
@@ -889,7 +889,7 @@ typedef struct BattleState {
     /* 0xF6 */ u8  super_combo_hits;
     /* 0xF7 */ u8  enemy_event_selector;
     /* 0xF8 */ u16 pending_status;
-    /* 0xFA */ s16 wake_cure_flags; /* D_801463DA; EncounterEnemy D_801463DC[8] starts at +0xFC */
+    /* 0xFA */ s16 wake_cure_flags; /* D_801463DA; EncounterEnemy g_EncounterEnemies[8] starts at +0xFC */
 } BattleState;
 
 ASSERT_OFFSET(BattleState, phase, 0x00);

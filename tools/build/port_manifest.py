@@ -76,7 +76,7 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_SceneFlags": ("u32*", 4, "exe/slus_004_22"),
     "g_CurrentActor": ("Actor*", 4, "exe/slus_004_22"),
     "g_Actors": ("Actor[34]", 34 * 0x98, "exe/slus_004_22"),
-    "D_80147D08": ("PanelSortItem[100]", 100 * 0x0C, "exe/slus_004_22"),
+    "g_PanelSortItems": ("PanelSortItem[100]", 100 * 0x0C, "exe/slus_004_22"),
     "g_ScriptActor": ("Actor*", 4, "exe/slus_004_22"),
     "g_ScriptState": ("ScriptState*", 4, "exe/slus_004_22"),
     "g_AreaDrawActors": ("Actor*[30]", 30 * 4, "exe/slus_004_22"),
@@ -92,13 +92,13 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_AreaMusicChoices": ("ScriptList[15]", 15 * 8, "exe/slus_004_22"),
     "g_ItemCategoryLabelPointers": ("u8*[5]", 5 * 4, "emi/etc/game/00"),
     "g_ScenarioHandlers": ("ScenarioHandlers*[20]", 20 * 4, "emi/etc/game/00"),
-    "D_801CD4C0": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),
-    "D_801CD510": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),
+    "g_ScenarioRunHandlers": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),
+    "g_ScenarioDispatchHandlers": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),
     "g_SceneObjects": ("SceneActorCallback[66]", 66 * 4, "emi/etc/game/00"),
-    "D_801CD8D0": ("ActorBase", 0x74, "emi/etc/game/00"),
+    "g_EncounterBuildActor": ("ActorBase", 0x74, "emi/etc/game/00"),
     "D_80148A50": ("u8[2 * 4 * SS_SEQ_TABSIZ]", 1376, "exe/slus_004_22"),
     "D_8018E268": ("u8[2 * 4 * SS_SEQ_TABSIZ]", 1376, "exe/slus_004_22"),
-    "D_8018E7CC": ("u8*", 4, "emi/etc/shop/00"),
+    "g_ShopActiveStock": ("u8*", 4, "emi/etc/shop/00"),
     "D_801DA048": ("Actor", 0x78, "emi/etc/shisu/00"),
     "D_801DA0C0": ("Actor", 0x78, "emi/etc/shisu/00"),
     "D_801F2948": ("u8*", 4, "emi/etc/commu00/00"),
@@ -115,7 +115,7 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
 _GROWN_FIXED_ADDRS: dict[str, int] = {
     "D_80148A50": 0x80148A50,
     "D_8018E268": 0x8018E268,
-    "D_8018E7CC": 0x8018E7CC,
+    "g_ShopActiveStock": 0x8018E7CC,
     "D_801DA048": 0x801DA048,
     "D_801DA0C0": 0x801DA0C0,
     "D_801EB4DC": 0x801EB4DC,
@@ -454,12 +454,12 @@ _GROWN_ELEM_OFFSETS: dict[str, dict[int, str]] = {
     },
     "g_Battle": _BATTLE_STATE_OFFSETS,
     "g_Actors": {**_ACTOR_BASE_OFFSETS, **_ACTOR_TAIL_OFFSETS},
-    "D_80147D08": {0x00: "primitive", 0x04: "z", 0x06: "tagged_z", 0x08: "work"},
+    "g_PanelSortItems": {0x00: "primitive", 0x04: "z", 0x06: "tagged_z", 0x08: "work"},
     "g_UIPanelTasks": _PANEL_TASK_OFFSETS,
     "g_UIMessageState": _MESSAGE_STATE_OFFSETS,
     "g_AreaMap": _AREA_MAP_OFFSETS,
     "g_AreaMusicChoices": {0x00: "list", 0x04: "count"},
-    "D_801CD8D0": _ACTOR_BASE_OFFSETS,
+    "g_EncounterBuildActor": _ACTOR_BASE_OFFSETS,
 }
 
 _ARRAY_DIM_RE = re.compile(r"\[([^\]]+)\]")
@@ -718,17 +718,17 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
         if member is not None:
             return "g_Actors", f"g_Actors[{idx}].{member}", None
         return "g_Actors", f"((u8*)&g_Actors[{idx}])[{sub}]", None
-    # D_80147D08 PanelSortItem[100] (0x80147D08..0x801481B8, stops before D_801481B8 MATRIX)
+    # g_PanelSortItems PanelSortItem[100] (0x80147D08..0x801481B8, stops before D_801481B8 MATRIX)
     if 0x80147D08 <= addr < 0x801481B8:
         idx, sub = divmod(addr - 0x80147D08, 0x0C)
         if sub == 0:
-            return "D_80147D08", f"D_80147D08[{idx}]", None
+            return "g_PanelSortItems", f"g_PanelSortItems[{idx}]", None
         if sub == 4:
-            return "D_80147D08", f"D_80147D08[{idx}].z", None
+            return "g_PanelSortItems", f"g_PanelSortItems[{idx}].z", None
         if sub == 6:
-            return "D_80147D08", f"D_80147D08[{idx}].tagged_z", None
+            return "g_PanelSortItems", f"g_PanelSortItems[{idx}].tagged_z", None
         if sub == 8:
-            return "D_80147D08", f"D_80147D08[{idx}].work", None
+            return "g_PanelSortItems", f"g_PanelSortItems[{idx}].work", None
     # g_UIPanelTasks[22] (0x80148330..0x80148648)
     if 0x80148330 <= addr < 0x80148648:
         idx, sub = divmod(addr - 0x80148330, 0x24)
@@ -775,13 +775,13 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
             return "g_AreaMusicChoices", f"g_AreaMusicChoices[{idx}].list", None
         if sub == 4:
             return "g_AreaMusicChoices", f"g_AreaMusicChoices[{idx}].count", None
-    # D_801CD8D0 ActorBase (0x801CD8D0..0x801CD944)
+    # g_EncounterBuildActor ActorBase (0x801CD8D0..0x801CD944)
     if 0x801CD8D0 <= addr < 0x801CD944:
         sub = addr - 0x801CD8D0
         member = _ACTOR_BASE_OFFSETS.get(sub)
         if member is not None:
-            return "D_801CD8D0", f"D_801CD8D0.{member}", None
-        return "D_801CD8D0", f"((u8*)&D_801CD8D0)[{sub}]", None
+            return "g_EncounterBuildActor", f"g_EncounterBuildActor.{member}", None
+        return "g_EncounterBuildActor", f"((u8*)&g_EncounterBuildActor)[{sub}]", None
     return None
 
 
@@ -808,7 +808,7 @@ def _aliases(root: Path, tables: dict) -> dict[str, dict[str, object]]:
                 "parent": parent,
                 "symbol": e.name,
             }
-    # 2. Named resident symbols inside grown spans (e.g. g_BundleRecordOpcodes, D_80147D08, D_801459E8).
+    # 2. Named resident symbols inside grown spans (e.g. g_BundleRecordOpcodes, g_PanelSortItems, D_801459E8).
     for target in ("exe/slus_004_22", "emi/etc/game/00"):
         for e in tables.get(target, ()):
             if e.type == "func" or e.name in _GROWN_GLOBAL_SPECS:

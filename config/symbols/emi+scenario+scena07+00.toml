@@ -140,8 +140,8 @@ g_SceneRubbleDelays = { addr = 0x801FDF7C, type = "u8", size = 0x10, source = "i
 g_SceneActorDispatch = { addr = 0x801FDF8C, type = "SceneActorCallback", size = 0x14, source = "scenario actor dispatch table" }
 g_ScenePositions = { addr = 0x801FDFA0, type = "u8", size = 0x8, source = "scene position lookup table" }
 g_ScenePositionDispatch = { addr = 0x801FDFA8, type = "Callback", size = 0x4, source = "scene position dispatch handlers" }
-g_Scenario07RunHandlers = { addr = 0x801FDFAC, type = "Callback", size = 0x8, source = "The 2-entry run callback table of scenario 07: D_801CD4C0[7] points at it." }
-g_Scenario07DispatchHandlers = { addr = 0x801FDFB4, type = "Callback", size = 0x8, source = "The 2-entry dispatch callback table of scenario 07: D_801CD510[7] points at it." }
+g_Scenario07RunHandlers = { addr = 0x801FDFAC, type = "Callback", size = 0x8, source = "The 2-entry run callback table of scenario 07: g_ScenarioRunHandlers[7] points at it." }
+g_Scenario07DispatchHandlers = { addr = 0x801FDFB4, type = "Callback", size = 0x8, source = "The 2-entry dispatch callback table of scenario 07: g_ScenarioDispatchHandlers[7] points at it." }
 g_SceneBurstRecord = { addr = 0x801FDFBC, type = "Scena07Burst*", size = 0x4, source = "pointer to the active burst-column world position and size record" }
 g_SceneBurstBuffer = { addr = 0x801FDFC0, type = "Scena07BurstBuffer*", size = 0x4, source = "pointer to the active eight-row burst-rings projection buffer" }
 g_SceneSparkGlowPlayed = { addr = 0x801FDFC4, type = "u8", size = 0x1, source = "one-shot flag tracking whether the spark glow sound effect has played" }

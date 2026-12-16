@@ -2,7 +2,8 @@
 const char g_LogoExePath[0x14] = "\\LOGO\\LOGO.EXE;1\0\0\0\0";
 
 /* Exception monitor labels and diagnostics. */
-const char D_80149814[0x17C] =
+/* D_80149814 */
+const char g_ExceptionStrings[0x17C] =
     /* 0x000 */ "EXCEPTION\0\0\0"
                 /* 0x00C */ "CAUS\0\0\0\0"
                 /* 0x014 */ "SR\0\0"

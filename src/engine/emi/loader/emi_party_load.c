@@ -76,7 +76,7 @@ MATCH static u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c) {
             member = *party;
             if (member != GAME_NONE) {
                 current = &g_SaveData.emi_loaded_character_index;
-                archive = D_80181B34[*current & EMI_LOADED_INDEX_MASK];
+                archive = g_PartyArchiveMembers[*current & EMI_LOADED_INDEX_MASK];
                 for (j = 0; j < 3; j++, archive++) {
                     if (member == *archive) {
                         break;
@@ -116,14 +116,14 @@ MATCH static u8 EMI_PartyFindArchive(u8 member_a, u8 member_b, u8 member_c) {
     i     = 0;
     do {
         for (j = (u8)first; j < (u8)last; j++) {
-            if (g_ScratchPad.cells.bytes[slot] == D_80181B34[j][i]) {
+            if (g_ScratchPad.cells.bytes[slot] == g_PartyArchiveMembers[j][i]) {
                 if (slot == (u8)count - 1) {
                     found = j;
                     break;
                 }
                 first = j;
                 for (; j < 19; j++) {
-                    if (g_ScratchPad.cells.bytes[slot] != D_80181B34[j][i]) {
+                    if (g_ScratchPad.cells.bytes[slot] != g_PartyArchiveMembers[j][i]) {
                         break;
                     }
                 }

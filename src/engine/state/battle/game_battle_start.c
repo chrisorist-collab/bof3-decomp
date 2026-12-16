@@ -277,15 +277,15 @@ MATCH static void Game_BattleSetEncounterSpot(s32 x, s32 y, s32 party_slot) {
         s32    slot  = party_slot & BYTE_MASK;
         s32    row   = (base * 3) + slot;
 
-        actor->pos.x.fixed = x + D_80181CA8[row].x * (s_CameraScrollDeltas[g_Battle.scroll_dir].x / 4);
-        actor->pos.y.fixed = y + D_80181CA8[row].y * (s_CameraScrollDeltas[g_Battle.scroll_dir].x / 4);
+        actor->pos.x.fixed = x + g_FormationPartyOffsets[row].x * (s_CameraScrollDeltas[g_Battle.scroll_dir].x / 4);
+        actor->pos.y.fixed = y + g_FormationPartyOffsets[row].y * (s_CameraScrollDeltas[g_Battle.scroll_dir].x / 4);
     } else {
         s32    slot  = party_slot & BYTE_MASK;
         s32    row   = (base * 3) + slot;
         Actor* actor = SELF(Actor);
 
-        actor->pos.x.fixed = x - D_80181CA8[row].y * (s_CameraScrollDeltas[g_Battle.scroll_dir].y / 4);
-        actor->pos.y.fixed = y + D_80181CA8[row].x * (s_CameraScrollDeltas[g_Battle.scroll_dir].y / 4);
+        actor->pos.x.fixed = x - g_FormationPartyOffsets[row].y * (s_CameraScrollDeltas[g_Battle.scroll_dir].y / 4);
+        actor->pos.y.fixed = y + g_FormationPartyOffsets[row].x * (s_CameraScrollDeltas[g_Battle.scroll_dir].y / 4);
     }
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightRead(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
 }
@@ -730,11 +730,11 @@ MATCH static void Game_PlaceParty(s32 x, s32 y, u8 type) {
             g_Game.members[count].pos.x.fixed = x;
             g_Game.members[count].pos.y.fixed = y;
         } else if ((g_Game.walk_flags & 0x4000) == 0) {
-            g_Game.members[count].pos.x.fixed = x + D_801CD47C[type >> 1].x;
-            g_Game.members[count].pos.y.fixed = y + D_801CD47C[type >> 1].y;
+            g_Game.members[count].pos.x.fixed = x + g_PartyAnchorOffsets[type >> 1].x;
+            g_Game.members[count].pos.y.fixed = y + g_PartyAnchorOffsets[type >> 1].y;
         } else {
-            g_Game.members[count].pos.x.fixed = x - D_801CD47C[type >> 1].x;
-            g_Game.members[count].pos.y.fixed = y - D_801CD47C[type >> 1].y;
+            g_Game.members[count].pos.x.fixed = x - g_PartyAnchorOffsets[type >> 1].x;
+            g_Game.members[count].pos.y.fixed = y - g_PartyAnchorOffsets[type >> 1].y;
         }
         g_Game.members[count].facing = type;
         COORD_INT(g_Game.members[count].pos.z) =
@@ -760,13 +760,13 @@ MATCH static void Game_PlaceLeaderAtAnchor(s32 anchor_x, s32 anchor_y, s32 ancho
     count = g_Game.party_size;
     if (count >= 2U) {
         x_ptr                         = &D_80145EC4;
-        x                             = anchor_x + D_801CD47C[(anchor_index & BYTE_MASK) >> 1].x * 2;
+        x                             = anchor_x + g_PartyAnchorOffsets[(anchor_index & BYTE_MASK) >> 1].x * 2;
         *x_ptr                        = x;
-        y                             = anchor_y + D_801CD47C[(anchor_index & BYTE_MASK) >> 1].y * 2;
+        y                             = anchor_y + g_PartyAnchorOffsets[(anchor_index & BYTE_MASK) >> 1].y * 2;
         g_Game.members[0].pos.y.fixed = y;
         if (g_Game.members[0].speed != 0) {
-            *x_ptr                        = x + D_801CD47C[(anchor_index & BYTE_MASK) >> 1].x;
-            g_Game.members[0].pos.y.fixed = y + D_801CD47C[(anchor_index & BYTE_MASK) >> 1].y;
+            *x_ptr                        = x + g_PartyAnchorOffsets[(anchor_index & BYTE_MASK) >> 1].x;
+            g_Game.members[0].pos.y.fixed = y + g_PartyAnchorOffsets[(anchor_index & BYTE_MASK) >> 1].y;
         }
         g_Game.members[0].facing = anchor_index;
         for (i = 1, off = sizeof(PartyMember); i < count; i++, off += sizeof(PartyMember)) {
@@ -774,8 +774,8 @@ MATCH static void Game_PlaceLeaderAtAnchor(s32 anchor_x, s32 anchor_y, s32 ancho
             y = off;
             if ((&g_Game.members[0].speed)[y] != 0) {
                 p = &g_Game.members[0].pos.x.fixed;
-                *p += D_801CD47C[(anchor_index & BYTE_MASK) >> 1].x;
-                D_80145EC8 += D_801CD47C[(anchor_index & BYTE_MASK) >> 1].y;
+                *p += g_PartyAnchorOffsets[(anchor_index & BYTE_MASK) >> 1].x;
+                D_80145EC8 += g_PartyAnchorOffsets[(anchor_index & BYTE_MASK) >> 1].y;
                 break;
             }
         }
@@ -789,7 +789,7 @@ MATCH static void Game_PlaceLeaderAtAnchor(s32 anchor_x, s32 anchor_y, s32 ancho
 /* func_801C0A68 */
 MATCH void Game_GatherUpdate(void) {
     if (g_Game.gather.active != 0) {
-        D_801CD49C[g_Game.gather.mode]();
+        g_GameGatherModeHandlers[g_Game.gather.mode]();
     }
 }
 
@@ -987,10 +987,10 @@ scan_slot:
 
         if (((g_Game.flags >> *cursor) & 0x1) == 0) {
             g_Game.members[*cursor].header.flags &= ~ACTOR_FLAG_HIDDEN;
-            g_Game.members[*cursor].header.mode  = D_801CD4AC[source_row].unk_00;
-            g_Game.members[*cursor].header.step  = D_801CD4AC[source_row].unk_01;
-            g_Game.members[*cursor].sub.sub_step = D_801CD4AC[source_row].unk_02;
-            g_Game.members[*cursor].pick.vars    = D_801CD4AC[source_row].unk_03;
+            g_Game.members[*cursor].header.mode  = g_GameGatherMemberStates[source_row].mode;
+            g_Game.members[*cursor].header.step  = g_GameGatherMemberStates[source_row].step;
+            g_Game.members[*cursor].sub.sub_step = g_GameGatherMemberStates[source_row].sub_step;
+            g_Game.members[*cursor].pick.vars    = g_GameGatherMemberStates[source_row].vars;
             g_Game.members[*cursor].status.field.flags.unsigned_value &= 0xFD;
         }
         (*cursor)++;

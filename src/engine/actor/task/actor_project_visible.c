@@ -41,7 +41,7 @@ MATCH void Actor_ProjectVisible(void) {
     key             = (actor->sort_key + (s8)actor->range_54.table[1]) << 8;
     actor->sort_key = key;
     if (g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) {
-        if (D_8014933F != 0) {
+        if (g_AreaBattleSortX != 0) {
             actor->sort_key = key | ((actor->pos.x.fixed >> 15) & BYTE_MASK);
         } else {
             actor->sort_key = key | ((actor->pos.y.fixed >> 15) & BYTE_MASK);

@@ -96,7 +96,7 @@ SEAM_HELPER static inline int DecompWs_MarginRecord(s32 index, s32 offset, s32 r
           CellDrawCallback draw_ = g_AreaCellDrawHandlers[(data)[3]];                                          \
           int              margin_ =                                                                           \
               draw_ == Area_DrawCellPlume &&                                                                   \
-              DecompWs_MarginRecord((index), (offset), D_80149341,                                             \
+              DecompWs_MarginRecord((index), (offset), g_AreaRingInset,                                        \
                                     g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP, AREA_CELL_GRID_COLS); \
           draw_(margin_ ? NULL : (data), (x), (y));                                                            \
       } while (0)

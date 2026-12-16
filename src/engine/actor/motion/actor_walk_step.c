@@ -62,7 +62,7 @@ MATCH u8 Actor_StepWalk(void) {
                         if (Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x),
                                                 COORD_INT(g_Game.members[0].pos.y)) &
                             BYTE_MASK) {
-                            SND_SEPlay(D_801CD0F4[g_ScratchPad.cells.bytes[1]]);
+                            SND_SEPlay(g_AreaExitSounds[g_ScratchPad.cells.bytes[1]]);
                             Script_Request((SELF(Actor)->direction >> 1) + 0x10);
                         } else {
                             Script_Request(SELF(Actor)->direction);

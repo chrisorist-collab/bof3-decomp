@@ -33,7 +33,7 @@
 #define MAP_ZONE_COUNT        666                 /* records in g_AreaEncounterZones */
 #define MAP_ZONE_LIST_COUNT   200                 /* lists in g_EncounterZones, one per map index */
 /* The tone a record reader looked up last. */
-#define SE_TONE(vab_header)   MEM_PTR(VagAtr, D_8018B40C + (vab_header))
+#define SE_TONE(vab_header)   MEM_PTR(VagAtr, g_VABToneOffset + (vab_header))
 #define g_SceneRecord         (*(RecordKey*)&g_ScenarioState)
 
 /* Kept: as an inline the row literal folds into `addiu` where retail shifts first (instruction 4 differs in 4 of 4 members); the member also returns from inside. */
@@ -94,7 +94,7 @@
     tone                  = (se_records)[record + 2] >> 4;                                                           \
     g_SndSELayer0Tone     = tone;                                                                                    \
     g_SndSERetrigger      = (se_records)[record + 2] & EMI_SE_COMPARE_MASK;                                          \
-    D_8018B40C            = VAB_PROGRAM_OFFSET(program) + VAB_TONE_TABLE + g_VABToneOffsets[tone];                   \
+    g_VABToneOffset       = VAB_PROGRAM_OFFSET(program) + VAB_TONE_TABLE + g_VABToneOffsets[tone];                   \
     g_SndSELayer0Note     = SE_TONE((tones))->min;                                                                   \
     g_SndSELayer0Fine     = SE_TONE((tones))->shift;                                                                 \
     g_SndSELayer0Pan      = SE_TONE((tones))->pan;                                                                   \
@@ -111,7 +111,7 @@
                 g_SndSELayer3Tone    = g_SndSELayer0Tone + g_SndSELayers;                                            \
                 g_SndSELayer3Note    = g_SndSELayer0Note;                                                            \
                 g_SndSELayer3Fine    = g_SndSELayer0Fine;                                                            \
-                D_8018B40C =                                                                                         \
+                g_VABToneOffset =                                                                                    \
                     VAB_PROGRAM_OFFSET(g_SndSELayer3Program) + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer3Tone]; \
                 g_SndSELayer3VolumeL  = SE_TONE((tones))->vol;                                                       \
                 g_SndSELayer3VolumeR  = SE_TONE((tones))->vol;                                                       \
@@ -125,7 +125,7 @@
                 g_SndSELayer2Tone    = g_SndSELayer0Tone + g_SndSELayers;                                            \
                 g_SndSELayer2Note    = g_SndSELayer0Note;                                                            \
                 g_SndSELayer2Fine    = g_SndSELayer0Fine;                                                            \
-                D_8018B40C =                                                                                         \
+                g_VABToneOffset =                                                                                    \
                     VAB_PROGRAM_OFFSET(g_SndSELayer2Program) + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer2Tone]; \
                 g_SndSELayer2VolumeL  = SE_TONE((tones))->vol;                                                       \
                 g_SndSELayer2VolumeR  = SE_TONE((tones))->vol;                                                       \
@@ -139,7 +139,7 @@
                 g_SndSELayer1Tone    = g_SndSELayer0Tone + g_SndSELayers;                                            \
                 g_SndSELayer1Note    = g_SndSELayer0Note;                                                            \
                 g_SndSELayer1Fine    = g_SndSELayer0Fine;                                                            \
-                D_8018B40C =                                                                                         \
+                g_VABToneOffset =                                                                                    \
                     VAB_PROGRAM_OFFSET(g_SndSELayer1Program) + VAB_TONE_TABLE + g_VABToneOffsets[g_SndSELayer1Tone]; \
                 g_SndSELayer1VolumeL  = SE_TONE((tones))->vol;                                                       \
                 g_SndSELayer1VolumeR  = SE_TONE((tones))->vol;                                                       \
@@ -203,7 +203,7 @@ ASSERT_PSX_SIZE(EmiRingSteps, 0x18);
 typedef void (*BundleOpcodeCallback)(void* record);
 typedef void (*CellDrawCallback)(u8* record, s32 cell_x, s32 cell_y);
 
-/* Motion preset of the D_8017F5B8 message-choice table, read by UI_MessageRunScript opcode 0x0F. */
+/* Motion preset of the g_UIMessageChoiceMotions message-choice table, read by UI_MessageRunScript opcode 0x0F. */
 typedef struct MessageChoiceMotion {
     u8  mode;         /* 0x00; choice_mode (1..5), indexes g_UIMessageChoiceModeHandlers */
     u8  scroll_delta; /* 0x01; sign-extended into MessageState.scroll */
@@ -215,7 +215,7 @@ ASSERT_OFFSET(MessageChoiceMotion, scroll_delta, 0x01);
 ASSERT_OFFSET(MessageChoiceMotion, timer, 0x02);
 ASSERT_SIZE(MessageChoiceMotion, 0x04);
 
-/* Row of the D_8017F960 panel table. */
+/* Row of the g_UIPresetRowLayouts panel table. */
 typedef struct {
     s16 col_offset;
     s16 row_offset;
@@ -266,7 +266,7 @@ typedef s8 (*ActorMovementCallback)(void* entry, s8 dir_x, s8 dir_y, s16 vz_star
 /* Data. */
 
 /* Scratchpad and low-RAM arena aliases live in sys/scratchpad.h, slus/exports.h, and area/area.h. */
-FAKE_ALIAS_DECL(EMIDecodeContext D_800327A0[]);
+FAKE_ALIAS_DECL(EMIDecodeContext g_LZ77DecodeContext[]);
 
 /* D_80143740 */
 extern u32           g_AreaCellPackets[];
@@ -335,7 +335,8 @@ FAKE_ALIAS_DECL(s8 D_8014682F);
 FAKE_ALIAS_DECL(s8 D_80146832);
 /* D_80146840 */
 extern u8                g_EmiStreamMode;
-extern OverlaySlotCursor D_80146844;
+/* D_80146844 */
+extern OverlaySlotCursor g_EmiTocCursor;
 /* D_80146848 */
 extern u32*              g_EmiHeaderEntryCount;
 /* D_8014684C */
@@ -377,21 +378,24 @@ FAKE_ALIAS_DECL(s32 g_SndBank4Sequence);
 FAKE_ALIAS_DECL(s32 g_SndBank5Sequence);
 /* D_80148A4C */
 FAKE_ALIAS_DECL(s32 g_SndBank6Sequence);
-extern PanelSortItem  D_80147D08[100];
+/* D_80147D08 */
+extern PanelSortItem  g_PanelSortItems[100];
 /* Only the PS1 linker supplies the word alias at z, even when native rows have the same stride. */
-extern PanelSortDepth D_80147D0C[];
+/* D_80147D0C */
+extern PanelSortDepth g_PanelSortDepths[];
 
 static inline s32 PanelSort_GetDepth(s32 row) {
-    FAKE(return D_80147D0C[row].depth;)
-    PORT(return (s32)(D_80147D08[row].z | ((u32)D_80147D08[row].tagged_z << 16));)
+    FAKE(return g_PanelSortDepths[row].depth;)
+    PORT(return (s32)(g_PanelSortItems[row].z | ((u32)g_PanelSortItems[row].tagged_z << 16));)
 }
 
 static inline void PanelSort_SetDepth(s32 row, s32 depth) {
-    FAKE(D_80147D0C[row].depth = depth;)
-    PORT(D_80147D08[row].z = (u16)depth; D_80147D08[row].tagged_z = (u16)((u32)depth >> 16);)
+    FAKE(g_PanelSortDepths[row].depth = depth;)
+    PORT(g_PanelSortItems[row].z = (u16)depth; g_PanelSortItems[row].tagged_z = (u16)((u32)depth >> 16);)
 }
 
-extern MATRIX D_801481B8;
+/* D_801481B8 */
+extern MATRIX g_SysLightMatrix;
 /* D_801481F0 */
 FAKE_ALIAS_DECL(s32 g_CameraAngleStepValue);
 /* D_801481F4 */
@@ -439,11 +443,13 @@ FAKE_ALIAS_DECL(u8 g_UIPanelPlacement);
 extern s32        D_801492FC;
 extern s32        D_80149300;
 extern s32        D_80149304;
-extern u16        D_80149336;
+/* D_80149336 */
+extern u16        g_AreaTileRemainderX;
 /* D_8014933D */
 extern u8         g_AreaCellPacketCount;
 /* D_80149340 */
-extern u8         D_80149341;
+/* D_80149341 */
+extern u8         g_AreaRingInset;
 extern const char g_ExceptionHexFormat[];
 
 /* The local UI modes (screen fades and wipes) UI_ModeDispatchLocal copies and runs, by local mode. */
@@ -467,11 +473,14 @@ extern const StepHandlers5         g_UIMessageWindowStepHandlers;
 extern const StepHandlers5         g_UIMessageChoiceStepHandlers;
 /* D_80149B64 */
 extern const StepHandlers5         g_UIMessagePresetStepHandlers;
-extern const VECTOR                D_80149BF0;
+/* D_80149BF0 */
+extern const VECTOR                g_SysZeroVector;
 extern const Callback              g_CDStateHandlers[CD_STATE_COUNT];
 extern const EmiRingSteps          g_EmiRingSteps;
-extern const char                  D_80149F9C[];
-extern const char                  D_80149FAC[];
+/* D_80149F9C */
+extern const char                  g_SysMissingFileText[];
+/* D_80149FAC */
+extern const char                  g_SysFileIdFormat[];
 extern const u32                   D_8014AAB8[4];
 extern u8                          D_8016432C;
 /* D_8017F44C */
@@ -479,15 +488,20 @@ extern const char                  D_8017F44C[];
 extern const void* const           g_ExceptionNames[];
 /* Retail data D_80170000-D_8017FFFF (one declaration each). */
 extern const u16                   s_DefaultInputMasks[10];
-extern const u8                    D_8017F5B4[4];
-extern const MessageChoiceMotion   D_8017F5B8[26];
+/* D_8017F5B4 */
+extern const u8                    g_UIMessageSpeedDelays[4];
+/* D_8017F5B8 */
+extern const MessageChoiceMotion   g_UIMessageChoiceMotions[26];
 /* D_8017F628 */
 extern const u16                   g_AnswerMessages[32];
 /* D_8017F668 */
 extern const CellDrawCallback      g_AreaCellDrawHandlers[77];
-extern const s16                   D_8017F7A8[54];
-extern const s16                   D_8017F814[54];
-extern const u16                   D_8017F880[10];
+/* D_8017F7A8 */
+extern const s16                   g_SpriteCellCornerX[54];
+/* D_8017F814 */
+extern const s16                   g_SpriteCellCornerY[54];
+/* D_8017F880 */
+extern const u16                   g_SpriteCellHeights[10];
 /* D_8017F8E0 */
 extern const u32                   g_AreaCellSideParts[4];
 /* D_8017F8F0 */
@@ -495,19 +509,26 @@ extern const BundleOpcodeCallback  g_BundleOpcodes[7];
 extern u8                          D_8017F91C;
 extern u8                          D_8017F91D;
 extern const u16                   D_8017F92C[2];
-extern const u16                   D_8017F930[10];
-extern const ScreenOrigin          D_8017F944[7];
-extern u16                         D_8017F946;
-extern const WindowTextRow         D_8017F960[3];
-extern PanelRowWindow              D_8017F962[];
-extern s16                         D_8017F964;
+/* D_8017F930 */
+extern const u16                   g_UIMessagePanelOrigins[10];
+/* D_8017F944 */
+extern const ScreenOrigin          g_UIPresetPanelOrigins[7];
+/* D_8017F946 */
+extern u16                         g_UIPresetPanelOriginsY;
+/* D_8017F960 */
+extern const WindowTextRow         g_UIPresetRowLayouts[3];
+/* D_8017F962 */
+extern PanelRowWindow              g_UIPresetRowOffsets[];
+/* D_8017F964 */
+extern s16                         g_UIPresetRowScales;
 extern const u16                   D_8017F972;
 extern StoredEncounterZone         g_AreaEncounterZones[MAP_ZONE_COUNT];
 /* D_80181164 */
 extern StoredEncounterZone* const  g_EncounterZones[MAP_ZONE_LIST_COUNT];
 /* D_80181484 */
 extern const SceneFlagPair         g_SceneFlagPairs[SCENE_FLAG_COUNT];
-extern const ScriptEntry* const    D_80181C7C[11];
+/* D_80181C7C */
+extern const ScriptEntry* const    g_CharScriptLists[11];
 extern u8                          D_80182174;
 extern u8                          D_80182175;
 extern u8                          D_80182176;
@@ -533,9 +554,12 @@ extern uptr                        g_SndXACues[SND_XA_STREAM_COUNT];
 extern uptr                        g_EmiEntryTypes[11];
 /* D_80183274 */
 extern Callback                    g_SndXAStateHandlers[SND_XA_STATE_COUNT];
-extern uptr                        D_80183A1C[17];
-extern Callback                    D_80183A60[4];
-extern u16                         D_80183A70[];
+/* D_80183A1C */
+extern uptr                        g_CharMasterModifiers[17];
+/* D_80183A60 */
+extern Callback                    g_AreaSceneModeHandlers[4];
+/* D_80183A70 */
+extern u16                         g_AreaGridActorIds[];
 /* D_8018B2B8 */
 extern u32                         g_SysStartupReturn; /* start of the BSS stup2 clears */
 /* The four layers of the SE being played, one 0x28-byte block each: the bank readers fill them and SND_SEPlay keys each on with SsUtKeyOnV. The VAB id of every layer is g_SndSEVABId, in block 0. */
@@ -633,7 +657,8 @@ extern s16                         g_SndSEUseVolume;
 extern u16                         g_SndSERecord;
 /* D_8018B408 */
 extern u16                         g_SndSEBank;
-extern u16                         D_8018B40C;
+/* D_8018B40C */
+extern u16                         g_VABToneOffset;
 extern s32                         D_8018B410;
 extern s32                         D_8018B414;
 extern u16                         D_8018B418;

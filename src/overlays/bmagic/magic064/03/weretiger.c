@@ -714,7 +714,7 @@ MATCH static void BMagic_WeretigerRebuildMap(void) {
     } else {
         g_AreaTileRemainderY = -g_AreaCameraHeight * 2;
     }
-    D_80149336 = 0;
+    g_AreaTileRemainderX = 0;
     while ((s16)g_AreaTileRemainderY >= 0x200) {
         Area_CellLoadRowsNext();
         g_AreaTileRemainderY -= 0x200;

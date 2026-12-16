@@ -72,5 +72,5 @@ def test_native_panel_depth_uses_the_row_even_with_psx_stride(tmp_path: Path) ->
         text=True,
         check=True,
     ).stdout
-    assert "D_80147D08" in assembly
-    assert "D_80147D0C" not in assembly
+    assert "g_PanelSortItems" in assembly
+    assert "g_PanelSortDepths" not in assembly

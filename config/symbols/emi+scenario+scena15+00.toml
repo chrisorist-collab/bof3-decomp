@@ -106,8 +106,8 @@ g_MyriaPartySpawns = { addr = 0x801FE6C8, type = "u8", size = 0x20, source = "Th
 g_SceneShakeOffsets = { addr = 0x801FE6E8, type = "s8", size = 0x4, source = "The four signed camera shake offsets in scene_frame_handlers.c." }
 g_SceneActorDispatch = { addr = 0x801FE6EC, type = "SceneActorCallback", size = 0x30, source = "scenario actor dispatch table" }
 g_CampCharacterIds = { addr = 0x801FE71C, type = "u8", size = 0x8, source = "Character IDs indexed by actor callback_index for desert camp companion dialogue." }
-g_Scenario15RunHandlers = { addr = 0x801FE724, type = "Callback", size = 0x10, source = "The 4-entry run callback table of scenario 15: D_801CD4C0[15] points at it." }
-g_Scenario15DispatchHandlers = { addr = 0x801FE734, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 15: D_801CD510[15] points at it." }
+g_Scenario15RunHandlers = { addr = 0x801FE724, type = "Callback", size = 0x10, source = "The 4-entry run callback table of scenario 15: g_ScenarioRunHandlers[15] points at it." }
+g_Scenario15DispatchHandlers = { addr = 0x801FE734, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 15: g_ScenarioDispatchHandlers[15] points at it." }
 g_SceneBandVelocity = { addr = 0x801FE738, type = "Vec3S32", size = 0xC, source = "Active energy barrier band sweep velocity vector." }
 g_SceneActorSlot = { addr = 0x801FE748, type = "u8", size = 0x1, source = "Active spawned actor slot index tracked across scena15 cutscenes." }
 g_ScenePulseTimer = { addr = 0x801FE74C, type = "u8", size = 0x1, source = "Countdown timer for collapse flash pulses and saved character archive index during swap." }

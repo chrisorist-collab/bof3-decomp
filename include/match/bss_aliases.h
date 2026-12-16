@@ -298,8 +298,8 @@
   #define g_TextArenaOffsets        (MEM_PTR(u16, PSX_ARENA_TEXT))
   #define D_80010004                (MEM(s32, PSX_ARENA_TEXT + 0x04u))
   #define D_80010008                (MEM(u16, PSX_ARENA_TEXT + 0x08u))
-  #ifndef D_800327A0
-    #define D_800327A0 (MEM_PTR(EMIDecodeContext, PSX_ARENA_AREA_HEIGHT + 0x7A0u))
+  #ifndef g_LZ77DecodeContext
+    #define g_LZ77DecodeContext (MEM_PTR(EMIDecodeContext, PSX_ARENA_AREA_HEIGHT + 0x7A0u))
   #endif
   #define D_80033A08                     (MEM_PTR(u16, PSX_ARENA_PALETTE + 0x208u))
   #define D_80033C00                     (MEM_PTR(u16, PSX_ARENA_PALETTE + 0x400u))

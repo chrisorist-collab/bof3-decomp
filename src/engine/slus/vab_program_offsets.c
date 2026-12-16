@@ -301,26 +301,30 @@ static u16 g_SndXACueStream0[20] = {
     0x005A, 0x8000, 0x13BC, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
 };
 
-/* Script bytes of the XA master cues, read through D_80183A1C. */
-static u32 D_801839EC[12] = {
+/* Per-master level-up stat modifier scripts executed by Char_ApplyMaster (op, s8 delta pairs ending at MASTER_MOD_END). */
+/* D_801839EC */
+static u32 s_CharMasterModScripts[12] = {
     0xFE0C0509, 0x0000000E, 0x000EFF00, 0x050C0A09, 0x000E050D, 0x000EFB0C,
     0x02080105, 0x0000000E, 0x000E030B, 0x01070300, 0x000E0108, 0x000E0A0C,
 };
 
-uptr D_80183A1C[17] = {
-    0x00000000, (uptr)D_801839EC,     (uptr)&D_801839EC[2], (uptr)&D_801839EC[3], (uptr)&D_801839EC[5], 0x00000000,
-    0x00000000, (uptr)&D_801839EC[6], 0x00000000,           0x00000000,           (uptr)&D_801839EC[8], 0x00000000,
-    0x00000000, 0x00000000,           0x00000000,           (uptr)&D_801839EC[9], (uptr)&D_801839EC[11],
+/* D_80183A1C */
+uptr g_CharMasterModifiers[17] = {
+    0x00000000, (uptr)s_CharMasterModScripts,     (uptr)&s_CharMasterModScripts[2], (uptr)&s_CharMasterModScripts[3], (uptr)&s_CharMasterModScripts[5], 0x00000000,
+    0x00000000, (uptr)&s_CharMasterModScripts[6], 0x00000000,           0x00000000,           (uptr)&s_CharMasterModScripts[8], 0x00000000,
+    0x00000000, 0x00000000,           0x00000000,           (uptr)&s_CharMasterModScripts[9], (uptr)&s_CharMasterModScripts[11],
 };
 
-Callback D_80183A60[4] = {
+/* D_80183A60 */
+Callback g_AreaSceneModeHandlers[4] = {
     Area_SceneInit,
     Area_SceneCameraUpdate,
     Area_SceneStepTimer,
     Area_HeightSyncScroll,
 };
 
-u16 D_80183A70[32] = {
+/* D_80183A70 */
+u16 g_AreaGridActorIds[32] = {
     0x0003, 0x001F, 0x0022, 0x002A, 0x002C, 0x0034, 0x0035, 0x0036, 0x004A, 0x004B, 0x004C,
     0x004D, 0x004E, 0x004F, 0x0051, 0x0054, 0x0055, 0x005F, 0x0066, 0x00B7, 0x00DD, 0x00FA,
     0x0102, 0x012F, 0x016A, 0x01EA, 0x0260, 0x0279, 0x02A5, 0x02BB, 0xFFFF, 0x0000,

@@ -18,7 +18,7 @@ MATCH void Scene_RunGisshanBattle(void) {
                 g_SpawnedActors[g_Game.members[0].param.vars].area_slot = 1;
                 g_SpawnedActors[g_Game.members[0].param.vars].vx        = 0;
                 g_SpawnedActors[g_Game.members[0].param.vars].selection =
-                    D_80181B28[g_Game.members[0].chr.character_id];
+                    g_CharIndicatorHeights[g_Game.members[0].chr.character_id];
                 g_SpawnedActors[g_Game.members[0].param.vars].screen_x = g_Game.members[0].screen_x.value;
                 g_SpawnedActors[g_Game.members[0].param.vars].screen_y = g_Game.members[0].screen_y.value;
                 g_ScenarioState.sub_step                               = 1;

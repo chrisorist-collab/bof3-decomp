@@ -1297,7 +1297,7 @@ MATCH void Scene_RunAnglerFight(void) {
             if (g_AreaCameraOffsetZ == -0x280) {
                 SND_SeqStop(g_BGMTracks[g_SaveData.snd_bgm_id].sep_slot, g_BGMTracks[g_SaveData.snd_bgm_id].sequence);
                 g_AreaDrawMode           = GFX_LAYER_BATTLE_SCENE;
-                D_8014933F               = 0;
+                g_AreaBattleSortX        = 0;
                 g_AreaCameraRefreshCount = 2;
                 g_ScenarioState.sub_step = 2;
             }
@@ -2263,7 +2263,7 @@ MATCH void Scene_RunGaistDuel(void) {
         case 18:
             if (--g_ScenarioState.timer == 0) {
                 g_AreaDrawMode           = GFX_LAYER_BATTLE_SCENE;
-                D_8014933F               = 0;
+                g_AreaBattleSortX        = 0;
                 g_AreaCameraRefreshCount = 2;
                 g_ScenarioState.sub_step = 19;
                 g_ScriptVars[0]++;

@@ -4,7 +4,7 @@
 #if USE_ASM
 INCLUDE_ASM(LZ77_DecodeStep);
 #else
-/* C model, run by tools/tests/test_lz77_model.py. In: the context D_800327A0 and the scratchpad window [src, limit). Out: the decoded bytes at ctx->dest, 0 when the window ran out with the resume state saved in the context, 15 at the 0xFF control byte; `$s0`-`$s7` are saved and restored through the context. */
+/* C model, run by tools/tests/test_lz77_model.py. In: the context g_LZ77DecodeContext and the scratchpad window [src, limit). Out: the decoded bytes at ctx->dest, 0 when the window ran out with the resume state saved in the context, 15 at the 0xFF control byte; `$s0`-`$s7` are saved and restored through the context. */
 /* Resume states; the original stores state * 4 as a byte offset into the absolute case-address table at 0x801640C0. */
 typedef enum Lz77DecoderState {
     LZ77_DECODER_MAIN           = 0,  /* read a fresh control byte */
@@ -26,7 +26,7 @@ s32 LZ77_DecodeStep(void) {
     u32               ctrl;
     u32               len;
 
-    ctx   = D_800327A0;
+    ctx   = g_LZ77DecodeContext;
     dest  = PSX_UNPACK_ADDR(u8, ctx->dest);
     src   = PSX_UNPACK_ADDR(u8, ctx->src);
     limit = PSX_UNPACK_ADDR(u8, ctx->limit);

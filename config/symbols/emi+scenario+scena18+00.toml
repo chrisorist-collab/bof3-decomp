@@ -15,5 +15,5 @@ g_Scenario18Handlers = { addr = 0x801F6D58, type = "ScenarioHandlers", size = 0x
 g_SceneFrameHandlers = { addr = 0x801F6D6C, type = "Callback", size = 0xC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801F6D78, type = "Callback", size = 0x4, source = "table of Scene_ModeRun" }
 g_SceneActorDispatch = { addr = 0x801F6D7C, type = "SceneActorCallback", size = 0x4, source = "scenario actor dispatch table" }
-g_Scenario18RunHandlers = { addr = 0x801F6D80, type = "Callback", size = 0x4, source = "The 1-entry run callback table of scenario 18: D_801CD4C0[18] points at it." }
-g_Scenario18DispatchHandlers = { addr = 0x801F6D84, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 18: D_801CD510[18] points at it." }
+g_Scenario18RunHandlers = { addr = 0x801F6D80, type = "Callback", size = 0x4, source = "The 1-entry run callback table of scenario 18: g_ScenarioRunHandlers[18] points at it." }
+g_Scenario18DispatchHandlers = { addr = 0x801F6D84, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 18: g_ScenarioDispatchHandlers[18] points at it." }

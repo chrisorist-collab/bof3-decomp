@@ -36,15 +36,18 @@ const u8 g_CharSlot[12] = {
     0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x00, 0x01, 0x00, 0x07, 0x00,
 };
 
-const u8 D_80181B1C[12] = {
+/* D_80181B1C */
+const u8 g_CharFootprintFlags[12] = {
     0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
-const u8 D_80181B28[12] = {
+/* D_80181B28 */
+const u8 g_CharIndicatorHeights[12] = {
     0x1C, 0x1C, 0x30, 0x1C, 0x30, 0x28, 0x14, 0x2D, 0x2D, 0x1C, 0x1E, 0x00,
 };
 
-const u8 D_80181B34[20][3] = {
+/* D_80181B34 */
+const u8 g_PartyArchiveMembers[20][3] = {
     {0, 1, 2 },
     {0, 1, 5 },
     {0, 1, 6 },
@@ -94,7 +97,8 @@ const u8 g_RouteSpeedScale[8] = {
     0x00, 0x01, 0x02, 0x04, 0x08, 0x10, 0x00, 0x00,
 };
 
-static const ScriptEntry D_80181BDC[40] = {
+/* D_80181BDC */
+static const ScriptEntry s_CharScripts[40] = {
     {0x0040, 0x00, 0x00},
     {0x0040, 0x01, 0x01},
     {0x0040, 0x02, 0x00},
@@ -139,16 +143,19 @@ static const ScriptEntry D_80181BDC[40] = {
 
 /* The 0x80181BDC table is declared by the image header; this data unit needs only the record type, so it names the base table it points into. */
 
-/* Start of each list inside D_80181BDC; Script_Begin selects an entry by the scratchpad work index. */
+/* Start of each list inside s_CharScripts; Script_Begin selects an entry by the scratchpad work index. */
 
-const ScriptEntry* const D_80181C7C[11] = {
-    &D_80181BDC[0],  &D_80181BDC[10], &D_80181BDC[15], &D_80181BDC[20], &D_80181BDC[21], &D_80181BDC[29],
-    &D_80181BDC[30], &D_80181BDC[31], &D_80181BDC[34], &D_80181BDC[35], &D_80181BDC[39],
+/* D_80181C7C */
+const ScriptEntry* const g_CharScriptLists[11] = {
+    &s_CharScripts[0],  &s_CharScripts[10], &s_CharScripts[15], &s_CharScripts[20],
+    &s_CharScripts[21], &s_CharScripts[29], &s_CharScripts[30], &s_CharScripts[31],
+    &s_CharScripts[34], &s_CharScripts[35], &s_CharScripts[39],
 };
 
 /* Formation offsets, byte records and the {list, count} index into the byte records, read by the emi/etc/game/00 consumers. */
 
-const Offset2 D_80181CA8[30] = {
+/* D_80181CA8 */
+const Offset2 g_FormationPartyOffsets[30] = {
     {0,        0       },
     {0,        0       },
     {0,        0       },

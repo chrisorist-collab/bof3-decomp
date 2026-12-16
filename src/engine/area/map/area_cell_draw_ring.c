@@ -85,10 +85,10 @@ MATCH void Area_CellDrawRing(void) {
     if (g_AreaSceneMode == 0x23) {
         RING_INSET = 0;
     }
-    map_width_ptr = &AREA_MAP_BUNDLE->width;
-    grid_row      = g_AreaGridRowCursor;
+    map_width_ptr   = &AREA_MAP_BUNDLE->width;
+    grid_row        = g_AreaGridRowCursor;
     /* The record pass needs the original bounds to preserve the gameplay RNG sequence. */
-    D_80149341    = RING_INSET;
+    g_AreaRingInset = RING_INSET;
     DECOMP_WS_EXPAND_RING(RING_INSET);
     min_corner_height = g_ScratchPad.cells.bytes;
     do {

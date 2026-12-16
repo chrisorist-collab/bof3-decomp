@@ -11,7 +11,7 @@ MATCH void Char_ApplyMaster(Character* character) {
     if (character->master_id == GAME_NONE) {
         return;
     }
-    pc = (u8*)D_80183A1C[character->master_id];
+    pc = (u8*)g_CharMasterModifiers[character->master_id];
     if (pc == NULL) {
         return;
     }
@@ -126,7 +126,7 @@ MATCH void Char_RebuildStats(Character* record) {
 
     for (index = 0; index < CHAR_INDEX_COUNT; index++) {
         if (record == &g_SaveData.characters[index]) {
-            entry = D_8014866C + index * 5;
+            entry = g_CharStatBonuses + index * 5;
             if (record->stats.surprise_chance != 0) {
                 Char_AddPercent(&record->stats.surprise_chance, entry[0]);
             }

@@ -58,7 +58,7 @@ MATCH void Menu_SelectScreen(void) {
     g_MenuStep.state    = 0;
     g_MenuSelectValue   = 6;
     g_MenuStateSlot4    = 0;
-    D_8018E7CC          = (u8*)&g_GameShopStock[D_80148699];
+    g_ShopActiveStock   = (u8*)&g_GameShopStock[D_80148699];
 }
 
 /* ACTOR_SIZE-byte work-area slots; the full record type belongs to emi/etc/game/00. */
@@ -112,10 +112,11 @@ MATCH void Shop_OpenSlideIn(void) {
     g_MenuSelectValue = 6;
     D_801E6058        = 0;
     g_MenuPhaseState += 1;
-    for (index = 0; index < D_8018E7CC[0]; index++) {
+    for (index = 0; index < g_ShopActiveStock[0]; index++) {
         offset = index * 2;
-        result = Item_GetIcon(*(D_8018E7CC + offset + 1), *(D_8018E7CC + offset + 2)) - ITEM_TYPE_FISHING_LURE;
-        if ((*(D_8018E7CC + offset + 1) != 0) && ((result & BYTE_MASK) >= ITEM_FISHING_GEAR_COUNT)) {
+        result =
+            Item_GetIcon(*(g_ShopActiveStock + offset + 1), *(g_ShopActiveStock + offset + 2)) - ITEM_TYPE_FISHING_LURE;
+        if ((*(g_ShopActiveStock + offset + 1) != 0) && ((result & BYTE_MASK) >= ITEM_FISHING_GEAR_COUNT)) {
             D_801E6058 = 1;
             break;
         }
@@ -225,7 +226,7 @@ MATCH void Shop_BuyOpen(void) {
     g_UIPanelTasks[8].v.stock.dimmed        = 0;
     g_ShopStockIndex                        = 0;
     g_UIPanelTasks[8].v.stock.price_percent = g_ShopPricePercent;
-    D_80148470                              = D_8018E7CC;
+    D_80148470                              = g_ShopActiveStock;
     step                                    = &g_MenuStep.state;
     (*step)++;
 }
@@ -242,7 +243,7 @@ MATCH void Shop_BuyChooseItem(void) {
     MenuPanelTask* panel;
     MenuPanelTask* panels;
 
-    entry                            = D_8018E7CC + g_ShopStockIndex * 2;
+    entry                            = g_ShopActiveStock + g_ShopStockIndex * 2;
     g_ShopItemCategory               = entry[1];
     i                                = 0;
     choice                           = entry[2];
@@ -262,16 +263,16 @@ MATCH void Shop_BuyChooseItem(void) {
         g_UIPanelTasks[21].active = 1;
         g_UIPanelTasks[21].pos.vx = (u16)g_UIPanelTasks[8].pos.vx + 4;
         g_UIPanelTasks[21].pos.vy = (u16)g_UIPanelTasks[8].pos.vy + g_ShopStockIndex * 0xD + 0xA;
-        D_80148644                = D_8018E7CC;
+        D_80148644                = g_ShopActiveStock;
     }
     input = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown));
     old   = g_ShopStockIndex;
     if (input & PADLup) {
         if ((g_ShopStockIndex = old - 1) < 0) {
-            g_ShopStockIndex = *D_8018E7CC - 1;
+            g_ShopStockIndex = *g_ShopActiveStock - 1;
         }
     } else if (input & PADLdown) {
-        if ((g_ShopStockIndex = old + 1) > (s8)*D_8018E7CC - 1) {
+        if ((g_ShopStockIndex = old + 1) > (s8)*g_ShopActiveStock - 1) {
             g_ShopStockIndex = 0;
         }
     }
@@ -280,7 +281,7 @@ MATCH void Shop_BuyChooseItem(void) {
     }
     g_UIPanelTasks[8].v.stock.cursor = g_ShopStockIndex;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        pick               = D_8018E7CC + g_ShopStockIndex * 2;
+        pick               = g_ShopActiveStock + g_ShopStockIndex * 2;
         g_ShopItemCategory = pick[1];
         g_ShopItemId       = pick[2];
         g_ShopItemCount    = 1;
@@ -337,7 +338,7 @@ MATCH void Shop_BuyChooseCount(void) {
     value                            = panel[-1].pos.vx;
     g_UIPanelTasks[9].pos.vx         = value;
     D_80148480                       = g_ShopItemCount;
-    D_80148494                       = D_8018E7CC;
+    D_80148494                       = g_ShopActiveStock;
     g_UIPanelTasks[9].mode           = 8;
     g_UIPanelTasks[8].v.stock.dimmed = 1;
     y                                = panel[-1].pos.vy;

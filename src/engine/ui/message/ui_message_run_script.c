@@ -141,12 +141,12 @@ MATCH void UI_MessageRunScript(void) {
                 entry_cursor                                           = MS_CURSOR_AT(s3, choice_mode);
                 MS_CURSOR_AT(s3, choice_mode)                          = entry_cursor + 1;
                 p                                                      = g_UIMessageState.cursor;
-                entry                                                  = D_8017F5B8[entry_cursor[1]].mode;
+                entry                                                  = g_UIMessageChoiceMotions[entry_cursor[1]].mode;
                 s3[MS_DELTA(choice_mode, choice_step)]                 = 0;
                 s3[MS_DELTA(choice_mode, step)]                        = 0;
                 s3[0]                                                  = entry;
-                HALF_AT(s3, MS_DELTA(choice_mode, choice_timer))       = D_8017F5B8[*p].timer;
-                HALF_AT(s3, MS_DELTA(choice_mode, window.cue_counter)) = (s8)D_8017F5B8[*p].scroll_delta;
+                HALF_AT(s3, MS_DELTA(choice_mode, choice_timer))       = g_UIMessageChoiceMotions[*p].timer;
+                HALF_AT(s3, MS_DELTA(choice_mode, window.cue_counter)) = (s8)g_UIMessageChoiceMotions[*p].scroll_delta;
                 break;
             case STRING_COLOR:
             case STRING_BOX:
@@ -181,9 +181,9 @@ MATCH void UI_MessageRunScript(void) {
             default:
                 if (!(CHAN_FLAGS(chan) & FRONTEND_FLAG_NO_INPUT_WAIT)) {
                     if (g_PadStates[0].held & g_InputMasks[MESSAGE_INPUT_SPEED_UP]) {
-                        chan[MS_DELTA(flags, count)] = D_8017F5B4[g_SaveData.message_speed];
+                        chan[MS_DELTA(flags, count)] = g_UIMessageSpeedDelays[g_SaveData.message_speed];
                     } else {
-                        chan[MS_DELTA(flags, count)] = D_8017F5B4[g_SaveData.message_speed + 1];
+                        chan[MS_DELTA(flags, count)] = g_UIMessageSpeedDelays[g_SaveData.message_speed + 1];
                     }
                     if (CHAN_FLAGS(chan) & FRONTEND_FLAG_FORCE_STEP) {
                         chan[MS_DELTA(flags, count)] = 3;

@@ -49,7 +49,8 @@ ASSERT_SIZE(Magic064Ring, 0x1C);
 /* The 0xC0 rings; BMagic_WeretigerBurstUpdate runs each live one through D_801F28B4. */
 #define MAGIC064_RING_COUNT 0xC0
 
-extern u16 D_80149336;
+/* D_80149336 */
+extern u16 g_AreaTileRemainderX;
 /* D_8014933D */
 extern u8  g_AreaCellPacketCount;
 

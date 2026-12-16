@@ -373,10 +373,10 @@ MATCH void Area_FollowerSurpriseUpdate(void) {
                 tail                                                        = SELF(Actor);
                 member                                                      = g_Game.current;
                 g_SpawnedActors[tail->param.actor_slot].vx                  = 0;
-                g_SpawnedActors[tail->param.actor_slot].selection           = D_80181B28[member->chr.character_id];
-                g_SpawnedActors[tail->param.actor_slot].screen_x            = tail->screen_x;
-                g_SpawnedActors[tail->param.actor_slot].screen_y            = tail->screen_y;
-                tail->header.step                                           = 2;
+                g_SpawnedActors[tail->param.actor_slot].selection = g_CharIndicatorHeights[member->chr.character_id];
+                g_SpawnedActors[tail->param.actor_slot].screen_x  = tail->screen_x;
+                g_SpawnedActors[tail->param.actor_slot].screen_y  = tail->screen_y;
+                tail->header.step                                 = 2;
             } else {
                 ACTOR_CLEAR_STEP();
             }

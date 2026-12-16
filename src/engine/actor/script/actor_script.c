@@ -69,13 +69,13 @@ MATCH void Script_Begin(s32 script_index, s32 position) {
     code     = position;
     if (script_index & 0x80) {
         if (!(SELF(Actor)->active_flags & 0x2)) {
-            modes                = (u8(*)[3])D_80181B34;
+            modes                = (u8(*)[3])g_PartyArchiveMembers;
             hint                 = g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK;
             SELF(Actor)->angle.x = modes[hint][SELF(Actor)->script_section];
             SELF(Actor)->angle.y = SELF(Actor)->sheet_row;
             SELF(Actor)->active_flags ^= 3;
         }
-        entry = D_80181C7C[SELF(Actor)->angle.x];
+        entry = g_CharScriptLists[SELF(Actor)->angle.x];
         entry = (const ScriptEntry*)((sptr)entry + (script_index & 0x7F) * 4);
         Area_SceneSelectRecord(entry->scene_id);
         SELF(Actor)->script_record = entry->script_record;

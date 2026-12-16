@@ -108,5 +108,5 @@ g_SceneFastTremorSteps = { addr = 0x801FD008, type = "s8", size = 0x2, source = 
 g_SceneActorDispatch = { addr = 0x801FD00C, type = "SceneActorCallback", size = 0x24, source = "scenario actor dispatch table" }
 g_SceneWyndiaCellTriggers = { addr = 0x801FD030, type = "u8", size = 0x8, source = "cell coordinate trigger entry for the Wyndia chapter" }
 g_SceneWyndiaCellHandlers = { addr = 0x801FD038, type = "Callback", size = 0x4, source = "callback table for Wyndia chapter cell triggers" }
-g_Scenario03RunHandlers = { addr = 0x801FD03C, type = "Callback", size = 0x8, source = "The 2-entry run callback table of scenario 03: D_801CD4C0[3] points at it." }
-g_Scenario03DispatchHandlers = { addr = 0x801FD044, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 03: D_801CD510[3] points at it." }
+g_Scenario03RunHandlers = { addr = 0x801FD03C, type = "Callback", size = 0x8, source = "The 2-entry run callback table of scenario 03: g_ScenarioRunHandlers[3] points at it." }
+g_Scenario03DispatchHandlers = { addr = 0x801FD044, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 03: g_ScenarioDispatchHandlers[3] points at it." }

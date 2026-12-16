@@ -3,8 +3,8 @@
 /* Build tag text in the loader tail; no reader. */
 const char D_8017F44C[] = "CAPCOMMar 26 199809:43:00CAPCOM0000";
 
-/* Pointer table of the 51 name cells in the D_80149814 string block (exception names, then register names); SYS_ShowException indexes it. */
-#define S(off) ((const void*)(D_80149814 + ((off) - 0x14)))
+/* Pointer table of the 51 name cells in the g_ExceptionStrings string block (exception names, then register names); SYS_ShowException indexes it. */
+#define S(off) ((const void*)(g_ExceptionStrings + ((off) - 0x14)))
 
 const void* const g_ExceptionNames[37] = {
     S(0xBC), S(0xB8), S(0xB4), S(0xB0), S(0xAC), S(0xA8), S(0xA4), S(0xA0), S(0x9C), S(0x98), S(0x94), S(0x90), S(0x8C),

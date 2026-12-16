@@ -46,7 +46,7 @@ MATCH s8 SYS_ProjectPanelQuads(PanelSortItem* sort_list) {
     u16            otz;
     s32            i;
 
-    vec = D_80149BF0;
+    vec = g_SysZeroVector;
     PushMatrix();
     count = SELF(Actor)->range_54.table[0];
     Actor_BuildTransformMatrix(&m);
@@ -57,9 +57,9 @@ MATCH s8 SYS_ProjectPanelQuads(PanelSortItem* sort_list) {
         ScaleMatrix(&m, &normal);
     }
     light = m;
-    SYS_TransformLightVector(D_801481B8.m[0], &SELF(Actor)->angle.x);
+    SYS_TransformLightVector(g_SysLightMatrix.m[0], &SELF(Actor)->angle.x);
     Camera_ApplyMatrix(&light);
-    SetLightMatrix(&D_801481B8);
+    SetLightMatrix(&g_SysLightMatrix);
 
     abr = SELF(Actor)->range_54.table[3];
     if ((abr & 0x40) == 0) {
@@ -155,7 +155,7 @@ MATCH void SYS_TransformLightVector(s16* out, s32* in) {
     SVECTOR rot;
     s32     flag;
 
-    vec = D_80149BF0;
+    vec = g_SysZeroVector;
     setVector(&D_801481D8, g_AreaCameraBias.vx, g_AreaCameraBias.vy, g_AreaCameraBias.vz);
     PushMatrix();
     RotMatrix(&D_801481D8, &matrix);

@@ -779,7 +779,7 @@ MATCH void Scene_RunTeepoFight(void) {
                 break;
             }
             g_AreaDrawMode           = 4;
-            D_8014933F               = 0;
+            g_AreaBattleSortX        = 0;
             g_AreaCameraRefreshCount = 2;
             Scene_SetupParty(0xA);
             Game_BattleStartEncounter(TO_COORD_HALF(37), TO_COORD_HALF(39), 0x22);

@@ -339,7 +339,8 @@ extern s8                 s_EntityPlacementOffsets[32];
 extern Callback           g_PartyLeaderModeHandlers[15];
 /* D_801CD0E8 */
 extern Callback           g_PartyLeaderStepHandlers[3];
-extern u16                D_801CD0F4[4];
+/* D_801CD0F4 */
+extern u16                g_AreaExitSounds[4];
 /* D_801CD0FC */
 extern Callback           g_GameLeaderSwitchStepHandlers[5];
 /* D_801CD110 */
@@ -366,7 +367,8 @@ extern u8                 s_MenuBattlerTypes[4];
 extern u8                 s_RouteSlotAlternates[12];
 /* D_801CD1D8 */
 extern Callback           g_PersonalActionHandlers[19];
-extern u8                 D_801CD226[];
+/* D_801CD226 */
+extern u8                 g_WorldMapBattlefieldContexts[];
 /* D_801CD29C */
 extern u8                 s_AreaScenePositions[8];
 /* D_801CD2A4 */
@@ -438,11 +440,16 @@ extern Callback g_AreaClimbFollowerStepHandlers[4];
 extern Cell2      s_BattleStartOffsets[BATTLE_START_OFFSET_COUNT];
 /* D_801CD478 */
 extern u8         s_BattleScrollFacings[4];
-extern Vec2S32    D_801CD47C[4];
-extern s32        D_801CD480;
-extern Callback   D_801CD49C[4];
-extern Callback*  D_801CD4C0[20];
-extern Callback*  D_801CD510[20];
+/* D_801CD47C */
+extern Vec2S32    g_PartyAnchorOffsets[4];
+/* D_801CD480 */
+extern s32        g_PartyAnchorOffsetsY;
+/* D_801CD49C */
+extern Callback   g_GameGatherModeHandlers[4];
+/* D_801CD4C0 */
+extern Callback*  g_ScenarioRunHandlers[20];
+/* D_801CD510 */
+extern Callback*  g_ScenarioDispatchHandlers[20];
 /* D_801CD560 */
 extern u8         s_AreaProbeCellCodes[8];
 /* D_801CD568 */
@@ -454,14 +461,20 @@ extern u8         D_801CD584[56];
 /* D_801CD770 */
 extern u8         s_EncounterSpawnChances[8];
 extern u16        g_BossArchiveSlots[42];
-extern u8         D_801CD8C0;
-extern u8         D_801CD8C4;
-extern u8         D_801CD8C8;
-extern PsxAddress D_801CD8CC;
-extern ActorBase  D_801CD8D0;
+/* D_801CD8C0 */
+extern u8         g_EncounterRolledEnemyCount;
+/* D_801CD8C4 */
+extern u8         g_EncounterPlacedEnemyCount;
+/* D_801CD8C8 */
+extern u8         g_EncounterScrollDir;
+/* D_801CD8CC */
+extern PsxAddress g_EncounterFormation;
+/* D_801CD8D0 */
+extern ActorBase  g_EncounterBuildActor;
 /* D_801CD950 */
 extern u8         s_PartySlotOrder[4];
-extern s32        D_801CD954;
+/* D_801CD954 */
+extern s32        g_EncounterAverageHeight;
 
 /* The game system: the records, text and script formats the frontend and every overlay read. */
 

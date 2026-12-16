@@ -108,6 +108,6 @@ g_SceneShakeOffsets = { addr = 0x801FE430, type = "u8", size = 0x4, source = "Ve
 g_SceneActorDispatch = { addr = 0x801FE434, type = "SceneActorCallback", size = 0x40, source = "scenario actor dispatch table" }
 g_SceneTriggerCells = { addr = 0x801FE474, type = "u8", size = 0x48, source = "Area cell trigger coordinates checked by Scenario 9." }
 g_SceneTriggerHandlers = { addr = 0x801FE4BC, size = 0x38, source = "Cell trigger callbacks matched to the Scenario 9 cell table." }
-g_Scenario09RunHandlers = { addr = 0x801FE4F4, type = "Callback", size = 0x38, source = "The 14-entry run callback table of scenario 09: D_801CD4C0[9] points at it." }
-g_Scenario09DispatchHandlers = { addr = 0x801FE52C, type = "Callback", size = 0x28, source = "The 10-entry dispatch callback table of scenario 09: D_801CD510[9] points at it." }
+g_Scenario09RunHandlers = { addr = 0x801FE4F4, type = "Callback", size = 0x38, source = "The 14-entry run callback table of scenario 09: g_ScenarioRunHandlers[9] points at it." }
+g_Scenario09DispatchHandlers = { addr = 0x801FE52C, type = "Callback", size = 0x28, source = "The 10-entry dispatch callback table of scenario 09: g_ScenarioDispatchHandlers[9] points at it." }
 g_SceneCameraActorSlot = { addr = 0x801FE554, type = "u8", size = 0x1, source = "Active spawned actor slot for the Angel Tower camera sequence." }

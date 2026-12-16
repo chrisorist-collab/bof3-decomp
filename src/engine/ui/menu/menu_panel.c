@@ -181,7 +181,7 @@ MATCH void UI_MessageGrowPanel(void) {
                 panel->pos.vx = panel->u.grow.target_x * 16;
                 break;
             default:
-                g_UIPanelCurrent->pos.vx = D_8017F944[g_UIPanelPlacement].x * 16;
+                g_UIPanelCurrent->pos.vx = g_UIPresetPanelOrigins[g_UIPanelPlacement].x * 16;
                 break;
         }
         advanced++;
@@ -207,7 +207,7 @@ MATCH void UI_MessageGrowPanel(void) {
                 panel->pos.vy = panel->u.grow.target_y * 16;
                 break;
             default:
-                g_UIPanelCurrent->pos.vy = D_8017F944[g_UIPanelPlacement].y * 16;
+                g_UIPanelCurrent->pos.vy = g_UIPresetPanelOrigins[g_UIPanelPlacement].y * 16;
                 break;
         }
         advanced++;
@@ -257,10 +257,12 @@ MATCH void UI_MessageShrinkPanel(void) {
                 }
                 break;
             case 1:
-                task->pos.vx = ((D_8017F930[g_UIMessageWindow.panel_index * 4] + (task->v.box.w >> 1)) << 4);
+                task->pos.vx =
+                    ((g_UIMessagePanelOrigins[g_UIMessageWindow.panel_index * 4] + (task->v.box.w >> 1)) << 4);
                 break;
             default:
-                g_UIPanelCurrent->pos.vx = ((D_8017F944[g_UIPanelPlacement].x + (g_UIPanelCurrent->v.box.w >> 1)) << 4);
+                g_UIPanelCurrent->pos.vx =
+                    ((g_UIPresetPanelOrigins[g_UIPanelPlacement].x + (g_UIPanelCurrent->v.box.w >> 1)) << 4);
                 break;
         }
         count++;
@@ -279,10 +281,12 @@ MATCH void UI_MessageShrinkPanel(void) {
                 }
                 break;
             case 1:
-                task->pos.vy = ((D_8017F930[1 + g_UIMessageWindow.panel_index * 4] + (task->v.box.h >> 1)) << 4);
+                task->pos.vy =
+                    ((g_UIMessagePanelOrigins[1 + g_UIMessageWindow.panel_index * 4] + (task->v.box.h >> 1)) << 4);
                 break;
             default:
-                g_UIPanelCurrent->pos.vy = ((D_8017F944[g_UIPanelPlacement].y + (g_UIPanelCurrent->v.box.h >> 1)) << 4);
+                g_UIPanelCurrent->pos.vy =
+                    ((g_UIPresetPanelOrigins[g_UIPanelPlacement].y + (g_UIPanelCurrent->v.box.h >> 1)) << 4);
                 break;
         }
         count++;
@@ -348,7 +352,7 @@ MATCH void UI_MessageUpdatePresetPanel(void) {
     table.steps[g_UIPanelCurrent->state]();
 }
 
-/* Sets the menu panel's position from the D_8017F944/D_8017F946 lookup keyed by the g_UIPanelPlacement byte, packs the panel's window fields and advances its state byte. */
+/* Sets the menu panel's position from the g_UIPresetPanelOrigins/g_UIPresetPanelOriginsY lookup keyed by the g_UIPanelPlacement byte, packs the panel's window fields and advances its state byte. */
 /* func_80159A90 */
 MATCH void UI_MessageOpenPresetPanel(void) {
     /* FAKE: pins panel to v1. */
@@ -360,10 +364,10 @@ MATCH void UI_MessageOpenPresetPanel(void) {
     mode  = &g_UIPanelPlacement;
     panel = g_UIPanelCurrent;
 
-    x             = *(u16*)((u8*)&D_8017F944 + (*mode * 4));
+    x             = *(u16*)((u8*)&g_UIPresetPanelOrigins + (*mode * 4));
     panel->pos.vx = ((x + 35) << 4);
 
-    y                          = *(u16*)((u8*)&D_8017F946 + (FAKE_VOLATILE(u8, *mode) * 4));
+    y                          = *(u16*)((u8*)&g_UIPresetPanelOriginsY + (FAKE_VOLATILE(u8, *mode) * 4));
     panel->u.grow.width_delta  = 0xE3;
     panel->u.grow.height_delta = 0x66;
     panel->u.grow.w            = 0;

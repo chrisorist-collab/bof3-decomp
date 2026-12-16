@@ -1,13 +1,13 @@
 /* The scene dispatch, init and step timer. */
 #include "engine/slus/slus.h"
 
-/* Installs the mode work area and dispatches through the D_80183A60 table. */
+/* Installs the mode work area and dispatches through the g_AreaSceneModeHandlers table. */
 /* func_80167344 */
 MATCH void Area_SceneDispatch(void) {
     SELF_SET(&D_8014626C);
     g_GameState = g_Game.members;
     D_8014625C  = g_PadStates[0].held;
-    D_80183A60[D_8014626D]();
+    g_AreaSceneModeHandlers[D_8014626D]();
 }
 
 /* Seeds the scratch work area for the incoming scene: clears work byte 0x5, copies D_80145FBC to byte 0xB, sets byte 0x11C of the local-work block, stores g_Game.members[0].pos.x.fixed/8/C at +0x34/+0x38/+0x3C and advances the work byte at 0x1. */

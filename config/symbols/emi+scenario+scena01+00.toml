@@ -98,5 +98,5 @@ g_SceneStateHandlers = { addr = 0x801FE2A8, type = "Callback", size = 0x60, sour
 g_SceneWoodsActorHandlers = { addr = 0x801FE308, type = "SceneActorCallback", size = 0x48, source = "actor callback table for interacted Cedar Woods scenario actors" }
 g_SceneWoodsCellTriggers = { addr = 0x801FE350, type = "u8", size = 0xC, source = "cell coordinate trigger list for Cedar Woods scenario events" }
 g_SceneWoodsCellHandlers = { addr = 0x801FE35C, size = 0x8, source = "callback table for Cedar Woods cell coordinate triggers" }
-g_Scenario01RunHandlers = { addr = 0x801FE364, type = "Callback", size = 0xC, source = "The 3-entry run callback table of scenario 01: D_801CD4C0[1] points at it." }
-g_Scenario01DispatchHandlers = { addr = 0x801FE370, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 01: D_801CD510[1] points at it." }
+g_Scenario01RunHandlers = { addr = 0x801FE364, type = "Callback", size = 0xC, source = "The 3-entry run callback table of scenario 01: g_ScenarioRunHandlers[1] points at it." }
+g_Scenario01DispatchHandlers = { addr = 0x801FE370, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 01: g_ScenarioDispatchHandlers[1] points at it." }

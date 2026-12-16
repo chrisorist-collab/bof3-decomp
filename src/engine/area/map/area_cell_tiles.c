@@ -407,7 +407,7 @@ MATCH void Area_CellDrawLayer(s32 layer) {
     row  = g_AreaMap.grid_row + next;
     row  = (row >= AREA_CELL_GRID_ROWS) ? (row - AREA_CELL_GRID_ROWS) : row;
 
-    col_offset = DECOMP_WS_RING_INSET(D_80149341);
+    col_offset = DECOMP_WS_RING_INSET(g_AreaRingInset);
     if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
         col_offset = (col_offset < 2) ? 0 : col_offset - 2;
     }
@@ -660,7 +660,7 @@ MATCH void Area_DrawCellSpritePairs(u8* obj, s32 x, s32 y) {
     g_ScratchPad.cells.words[2] = z;
     g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = vx;
     g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy = vy;
-    depth_delta                                           = *(u16*)((u8*)D_8017F880 + depth_offset);
+    depth_delta                                           = *(u16*)((u8*)g_SpriteCellHeights + depth_offset);
     /* FAKE: keeps the vz pairs behind the vx and vy stores; pure C lifts them to the top of the block. */
     FAKE_BARRIER();
     g_ScratchPadVectors[1].vz = g_ScratchPadVectors[3].vz = z;
@@ -709,12 +709,12 @@ MATCH void Area_DrawCellSpritePairs(u8* obj, s32 x, s32 y) {
                 cell = g_ScratchPad.cells.words;
                 /* FAKE: the two fences keep the scratchpad base, the first row and the column base in source order. */
                 FAKE_ORDER_FENCE();
-                table      = (const u8*)D_8017F7A8;
+                table      = (const u8*)g_SpriteCellCornerX;
                 row_offset = (base + index) * 4;
                 row_x      = (const u16*)(row_offset + table);
                 FAKE_ORDER_FENCE();
                 column_base = part * 2;
-                table       = (const u8*)D_8017F814;
+                table       = (const u8*)g_SpriteCellCornerY;
                 row_y       = (const u16*)(row_offset + table);
                 /* FAKE: a later use of base keeps the row offset in the part loop. */
                 z           = base;

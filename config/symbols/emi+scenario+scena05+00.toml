@@ -112,5 +112,5 @@ g_SceneStateHandlers = { addr = 0x801FD5E8, type = "Callback", size = 0x5C, sour
 g_SceneActorDispatch = { addr = 0x801FD644, type = "SceneActorCallback", size = 0x24, source = "scenario actor dispatch table" }
 g_SceneDumpCellTriggers = { addr = 0x801FD668, type = "u8", size = 0xC, source = "cell coordinate trigger list for Dump lever and gate switches" }
 g_SceneDumpCellHandlers = { addr = 0x801FD674, size = 0x8, source = "callback table for Dump cell coordinate triggers" }
-g_Scenario05RunHandlers = { addr = 0x801FD67C, type = "Callback", size = 0x2C, source = "The 11-entry run callback table of scenario 05: D_801CD4C0[5] points at it." }
-g_Scenario05DispatchHandlers = { addr = 0x801FD6A8, type = "Callback", size = 0x14, source = "The 5-entry dispatch callback table of scenario 05: D_801CD510[5] points at it." }
+g_Scenario05RunHandlers = { addr = 0x801FD67C, type = "Callback", size = 0x2C, source = "The 11-entry run callback table of scenario 05: g_ScenarioRunHandlers[5] points at it." }
+g_Scenario05DispatchHandlers = { addr = 0x801FD6A8, type = "Callback", size = 0x14, source = "The 5-entry dispatch callback table of scenario 05: g_ScenarioDispatchHandlers[5] points at it." }

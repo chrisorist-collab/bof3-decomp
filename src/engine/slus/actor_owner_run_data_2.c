@@ -47,9 +47,11 @@ const u8 g_TextRowShades[TEXT_SMALL_SHADE_BYTES] = {
     0x00, 0x00, 0x02, 0x02, 0x04, 0x04, 0x06, 0x06, 0x08, 0x08,
 };
 
-const u8 D_8017F5B4[4] = {0, 0, 1, 2};
+/* D_8017F5B4 */
+const u8 g_UIMessageSpeedDelays[4] = {0, 0, 1, 2};
 
-const MessageChoiceMotion D_8017F5B8[26] = {
+/* D_8017F5B8 */
+const MessageChoiceMotion g_UIMessageChoiceMotions[26] = {
     {1, 0,   60  },
     {1, 0,   120 },
     {1, 0,   -1  },
@@ -178,19 +180,22 @@ const u8 g_SpriteCellPartCounts[12] = {
     0x03, 0x02, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x00, 0x00, 0x00,
 };
 
-const s16 D_8017F7A8[54] = {
+/* D_8017F7A8 */
+const s16 g_SpriteCellCornerX[54] = {
     -247, -66, 181, -181, 66, 247, -256, 0,   0,   256,  0,  0,   -123, -33, 90, -90, 33, 123,
     -123, -33, 90,  -90,  33, 123, -247, -66, 181, -181, 66, 247, -123, -33, 90, -90, 33, 123,
     -247, -66, 181, -181, 66, 247, -247, -66, 181, -181, 66, 247, -123, -33, 90, -90, 33, 123,
 };
 
-const s16 D_8017F814[54] = {
+/* D_8017F814 */
+const s16 g_SpriteCellCornerY[54] = {
     -66, -247, -181, 181, 247, 66, 0,   -256, 256,  0,   0,   0,  -33, -123, -90, 90, 123, 33,
     -33, -123, -90,  90,  123, 33, -66, -247, -181, 181, 247, 66, -33, -123, -90, 90, 123, 33,
     -66, -247, -181, 181, 247, 66, -66, -247, -181, 181, 247, 66, -33, -123, -90, 90, 123, 33,
 };
 
-const u16 D_8017F880[10] = {
+/* D_8017F880 */
+const u16 g_SpriteCellHeights[10] = {
     0x0200, 0x0200, 0x0100, 0x0080, 0x0280, 0x0100, 0x0200, 0x0200, 0x0100, 0x0000,
 };
 
@@ -251,11 +256,13 @@ const u16 D_8017F92C[2] = {
     0x0000,
 };
 
-const u16 D_8017F930[10] = {
+/* D_8017F930 */
+const u16 g_UIMessagePanelOrigins[10] = {
     0x0036, 0x002C, 0x0030, 0x0052, 0x00DC, 0x0044, 0x0030, 0x0018, 0x00DC, 0x00C0,
 };
 
-const ScreenOrigin D_8017F944[7] = {
+/* D_8017F944 */
+const ScreenOrigin g_UIPresetPanelOrigins[7] = {
     {0x00BC, 0x0082},
     {0x00BC, 0x009E},
     {0x00BC, 0x0056},
@@ -265,7 +272,8 @@ const ScreenOrigin D_8017F944[7] = {
     {0x00E2, 0x0082},
 };
 
-const WindowTextRow D_8017F960[3] = {
+/* D_8017F960 */
+const WindowTextRow g_UIPresetRowLayouts[3] = {
     {8, 2, 16},
     {8, 2, 30},
     {8, 2, 30},

@@ -27,10 +27,10 @@ ASSERT_SIZE(WorldMapDestination, 0x8);
 
 /* One of five source slots; Game_GatherSelectMember reads the four bytes. */
 typedef struct SlotSource {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
+    u8 mode;
+    u8 step;
+    u8 sub_step;
+    u8 vars;
 } SlotSource;
 
 ASSERT_SIZE(SlotSource, 0x4);
@@ -120,7 +120,8 @@ extern UvRect               g_UISpriteRects832[53];
 extern WorldMapBattlefields g_WorldMapBattlefields;
 #define WORLD_MAP_DESTINATION_COUNT 10
 extern WorldMapDestination D_801CD24C[WORLD_MAP_DESTINATION_COUNT];
-extern SlotSource          D_801CD4AC[5];
+/* D_801CD4AC */
+extern SlotSource          g_GameGatherMemberStates[5];
 extern Step2               s_CameraScrollDeltas[CAMERA_DIR_COUNT];
 extern Step2               s_EncounterSpawnOffsets[ENCOUNTER_SPAWN_OFFSET_COUNT];
 /* D_801CD620 */
@@ -129,7 +130,8 @@ extern Offset2             s_EncounterEnemyOffsets[36];
 extern Offset2             s_EncounterOriginNudges[6];
 /* D_801CD778 */
 extern Pos2                g_CameraEncounterOffsets[5];
-extern PartySlot           D_801CD944[3];
+/* D_801CD944 */
+extern PartySlot           g_EncounterPartySlots[3];
 
 /* func_801A17A0 */
 /* func_801ACE9C */

@@ -389,7 +389,7 @@ g_ShopSkillInkCountStepHandlers = { addr = 0x801E5F3C, type = "Callback", size =
 g_ShopMasterLine1Run = { addr = 0x801E5F48, type = "SpriteRunPart", size = 0xC, source = "Sprite run of the first line of the master panel." }
 g_ShopMasterLine2Run = { addr = 0x801E5F54, type = "SpriteRunPart", size = 0xC, source = "Sprite run of the second line of the master panel." }
 g_ShopPortraitAtlas = { addr = 0x801E600C, type = "MenuPortraitSprite", size = 0x30, source = "Portrait cells by portrait index, read by func_801E4FC8: u, v and the palette position of each portrait; the same cells as g_MenuPortraitAtlas." }
-g_ShopStockIndex = { addr = 0x801E6044, type = "s8", size = 0x1, source = "Index of the selected row of the shop stock at D_8018E7CC (count byte, then category and item pairs); func_801D163C wraps it at the count." }
+g_ShopStockIndex = { addr = 0x801E6044, type = "s8", size = 0x1, source = "Index of the selected row of the shop stock at g_ShopActiveStock (count byte, then category and item pairs); func_801D163C wraps it at the count." }
 g_ShopItemCategory = { addr = 0x801E6048, type = "u8", size = 0x1, source = "Item category of the selected shop row, loaded from the stock row by func_801D163C and passed to Item_Add and Item_GetIcon by func_801D1D60." }
 g_ShopItemId = { addr = 0x801E604C, type = "u8", size = 0x1, source = "Item id of the selected shop row, loaded from the stock row by func_801D163C and passed to Item_Add by func_801D1D60." }
 g_ShopItemCount = { addr = 0x801E6050, type = "u8", size = 0x1, source = "Quantity of the selected shop item: func_801D2D64 steps it with the arrows, and func_801D1D60 passes it to Item_Add and multiplies the price by it." }

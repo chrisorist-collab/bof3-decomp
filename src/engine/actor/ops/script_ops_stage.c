@@ -110,7 +110,7 @@ MATCH u8 Script_OpsRunStage(ScriptState* state, ScriptStream table, u8 value) {
             flag = SCRIPT_ARG8(table, state, 1);
             slot = g_GameState->chr.character_id;
             SELF(Actor)->param.value =
-                Actor_SpawnAt(flag - 0x90, -((flag ^ 0x94) == 0) & 0xA, D_80181B28[g_CharSlot[slot]],
+                Actor_SpawnAt(flag - 0x90, -((flag ^ 0x94) == 0) & 0xA, g_CharIndicatorHeights[g_CharSlot[slot]],
                               SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, SELF(Actor)->pos.z.fixed);
             state->cursor += 1;
             break;

@@ -27,11 +27,12 @@ MATCH void UI_MessageDrawPresetRows(void) {
             row          = rowp->row;
             table_offset = row * 6;
             panel        = g_UIPanelCurrent;
-            cursor       = UI_TextDrawAt((*(u16*)((u8*)&D_8017F960 + table_offset) + (panel->pos.vx >> 4)) & HALF_MASK,
-                                         (*(u16*)((u8*)&D_8017F962 + table_offset) + (panel->pos.vy >> 4) +
-                                          *(s16*)((u8*)&D_8017F964 + table_offset) * i) &
-                                             HALF_MASK,
-                                         cursor);
+            cursor =
+                UI_TextDrawAt((*(u16*)((u8*)&g_UIPresetRowLayouts + table_offset) + (panel->pos.vx >> 4)) & HALF_MASK,
+                              (*(u16*)((u8*)&g_UIPresetRowOffsets + table_offset) + (panel->pos.vy >> 4) +
+                               *(s16*)((u8*)&g_UIPresetRowScales + table_offset) * i) &
+                                  HALF_MASK,
+                              cursor);
             i++;
         } while (rowp->count >= i);
     }
@@ -57,11 +58,11 @@ MATCH void UI_MessageDrawPresetCursor(void) {
     s32            row_offset;
 
     index      = g_UIMessageWindow.panel_index;
-    row_offset = D_8017F962[index].scale * g_UIMessageWindow.selection_index;
+    row_offset = g_UIPresetRowOffsets[index].scale * g_UIMessageWindow.selection_index;
     panel      = g_UIPanelCurrent;
     /* Masking the coordinates replaces the nop at +0x30 with move a2,zero. */
     FAKE_NO_PROTO(UI_CursorDraw)((panel->pos.vx >> 4) + 4,
-                                 (panel->pos.vy >> 4) + D_8017F962[index].row_offset + row_offset, 0);
+                                 (panel->pos.vy >> 4) + g_UIPresetRowOffsets[index].row_offset + row_offset, 0);
 }
 
 /* func_8015A264 */

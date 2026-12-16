@@ -629,7 +629,7 @@ Game_SpawnParty = { addr = 0x801BFF9C, type = "func", source = "Builds the field
 Game_UpdatePartyMembers = { addr = 0x801C05AC, type = "func", source = "Updates active party leader and followers on the field or unhides them during map load." }
 Game_PlaceParty = { addr = 0x801C0758, type = "func", source = "Places the party members at an entry point, or one facing offset from it, turned to the facing and set on the ground." }
 Game_PlaceLeaderAtAnchor = { addr = 0x801C090C, type = "func", source = "Places party leader at anchor position offset by facing vector." }
-Game_GatherUpdate = { addr = 0x801C0A68, type = "func", source = "Dispatches the active party gather handler in D_801CD49C." }
+Game_GatherUpdate = { addr = 0x801C0A68, type = "func", source = "Dispatches the active party gather handler in g_GameGatherModeHandlers." }
 Game_GatherStepFollow = { addr = 0x801C0AB4, type = "func", source = "Wakes leader then followers during party gather once leader moves one cell." }
 Game_GatherStepByFacing = { addr = 0x801C0CDC, type = "func", source = "Advances party gather member selection with mode 2 or 3 based on facing." }
 Game_GatherStepMode4 = { addr = 0x801C0D34, type = "func", source = "Advances party gather member selection with mode 4." }
@@ -643,7 +643,7 @@ Char_RebuildPartyStats = { addr = 0x801C16B8, type = "func", source = "reads g_C
 Char_ClearBattleAbilityCursors = { addr = 0x801C1840, type = "func", source = "Zeroes g_SaveData.battle_ability_cursors[3][3]." }
 Party_MemberJoin = { addr = 0x801C187C, type = "func", source = "Appends char_id to the party order at D_80144F5A and D_80144F5D at index g_Game.party_size and fills its g_Game.members row; with a full party it sets g_GameRequest to 6 and returns 1." }
 Party_MemberRemove = { addr = 0x801C1ABC, type = "func", source = "Scene_RemoveGarr/Peco/Nina/Rei and scena08 pass a CHAR_ID_* to it; the body clears the id from the walking and battle orders, compacts the battler rows and shrinks g_Game.party_size" }
-Scene_RunScenario = { addr = 0x801C1DF0, type = "func", source = "indexes D_801CD4C0 by g_ScenarioState.scenario_id and calls the handler at the requested index" }
+Scene_RunScenario = { addr = 0x801C1DF0, type = "func", source = "indexes g_ScenarioRunHandlers by g_ScenarioState.scenario_id and calls the handler at the requested index" }
 Game_ScenarioDispatch = { addr = 0x801C1E3C, type = "func", source = "calls the scenario handler selected by scenario id and index" }
 Game_CountEmptyFairyRooms = { addr = 0x801C1E88, type = "func", source = "Increments counter if no fairies are assigned to matching fairy rooms." }
 Game_TickEmptyFairyRoomTimers = { addr = 0x801C1F4C, type = "func", source = "Increments timers for empty fairy rooms matching key." }
@@ -829,7 +829,7 @@ s_EntityPlacementOffsets = { addr = 0x801CD08C, type = "s8", size = 0x20, source
 D_801CD08D = { addr = 0x801CD08D, size = 0x1, alias = true, source = "The first byte of s_EntityPlacementOffsets, which Game_LeaderSwitchGather and Game_LeaderSwitchPlaceMembers read as an array by entity index." }
 g_PartyLeaderModeHandlers = { addr = 0x801CD0AC, type = "Callback", size = 0x3C, source = "The 15 field task mode handlers of the leader; Party_UpdateLeader runs the one header.mode selects." }
 g_PartyLeaderStepHandlers = { addr = 0x801CD0E8, type = "Callback", size = 0xC, source = "wait, walk by pad, walk end steps of the leader" }
-D_801CD0F4 = { addr = 0x801CD0F4, type = "u16", size = 0x8, source = "The four sound SE Actor_StepWalk plays by the route byte: 0x103, 0x109, 0x10A and the silent 0." }
+g_AreaExitSounds = { addr = 0x801CD0F4, type = "u16", size = 0x8, source = "Exit step sound effect IDs indexed by entry facing flags in Actor_StepWalk." }
 g_GameLeaderSwitchStepHandlers = { addr = 0x801CD0FC, type = "Callback", size = 0x14, source = "The five steps of the leader switch; Game_LeaderSwitchUpdate runs the one header.step selects." }
 g_GameMenuRunStepHandlers = { addr = 0x801CD110, type = "Callback", size = 0x8, source = "Game_MenuRun calls the entry of the actor's header.step" }
 g_GameBattleGatherStepHandlers = { addr = 0x801CD118, type = "Callback", size = 0x8, source = "start, wait steps" }
@@ -845,7 +845,7 @@ s_MenuBattlerTypes = { addr = 0x801CD1C8, type = "u8", size = 0x4, source = "The
 s_RouteSlotAlternates = { addr = 0x801CD1CC, type = "u8", size = 0xC, source = "Game_StartInteract selects the alternate route step for a slot with this flag" }
 g_PersonalActionHandlers = { addr = 0x801CD1D8, type = "Callback", size = 0x4C, source = "19 character personal-action handlers indexed by emi_loaded_character_index." }
 g_WorldMapBattlefields = { addr = 0x801CD224, type = "WorldMapBattlefields", size = 0x28, source = "Game_SetBattlefieldEntry compares the world id with its words" }
-D_801CD226 = { addr = 0x801CD226, type = "u8", size = 0x1, alias = true, source = "The second half of g_WorldMapBattlefields, read as a byte array by Game_SetBattlefieldEntry for the context seed of the world." }
+g_WorldMapBattlefieldContexts = { addr = 0x801CD226, type = "u8", size = 0x1, alias = true, source = "World map battlefield context halfword alias (+2 of g_WorldMapBattlefields)." }
 D_801CD24C = { addr = 0x801CD24C, type = "WorldMapDestination", size = 0x50, source = "The ten world-map destinations (area id, map id, entry position) Game_TryWorldMapExit selects by the world id." }
 s_AreaScenePositions = { addr = 0x801CD29C, type = "u8", size = 0x8, source = "Map id and x, y pair per scene, read by Game_TryWorldMapExit." }
 D_801CD29D = { addr = 0x801CD29D, size = 0x1, alias = true, source = "View of a record member; the row names the address the link reads, not a second object." }
@@ -871,12 +871,12 @@ D_801CD459 = { addr = 0x801CD459, alias = true, source = "s_CameraScrollDeltas +
 s_BattleStartOffsets = { addr = 0x801CD460, type = "Cell2", size = 0x18, source = "x, y pair per battle record row id, stored by Party_RollPreemptiveBattle." }
 D_801CD461 = { addr = 0x801CD461, size = 0x1, alias = true, source = "View of a record member; the row names the address the link reads, not a second object." }
 s_BattleScrollFacings = { addr = 0x801CD478, type = "u8", size = 0x4, source = "Battler route step per g_BattleScrollDir, read by func_801BFE34." }
-D_801CD47C = { addr = 0x801CD47C, type = "Vec2S32", size = 0x20, source = "The eight x offsets Game_PlaceParty and Game_PlaceLeaderAtAnchor add to the party position, one per walk anchor; two are -0x8000." }
-D_801CD480 = { addr = 0x801CD480, type = "s32", size = 0x1, alias = true, source = "The eight y offsets Game_PlaceParty and Game_PlaceLeaderAtAnchor add to the party position; Game_PlaceLeaderAtAnchor reaches them through a s32 base with FIELD." }
-D_801CD49C = { addr = 0x801CD49C, type = "Callback", size = 0x10, source = "The four handlers Game_GatherUpdate runs by D_80146261." }
-D_801CD4AC = { addr = 0x801CD4AC, type = "SlotSource", size = 0x14, source = "The five slot source rows Game_GatherSelectMember copies into a party member's header." }
-D_801CD4C0 = { addr = 0x801CD4C0, type = "Callback*", size = 0x50, source = "The 20 scene handler pointers per scenario id that Scene_RunScenario runs by handler index." }
-D_801CD510 = { addr = 0x801CD510, type = "Callback*", size = 0x50, source = "The 20 scene handler pointers per scenario id that func_801C1E3C runs by handler index." }
+g_PartyAnchorOffsets = { addr = 0x801CD47C, type = "Vec2S32", size = 0x20, source = "Half-cell party anchor (x, y) offsets indexed by facing >> 1." }
+g_PartyAnchorOffsetsY = { addr = 0x801CD480, type = "s32", size = 0x1, alias = true, source = "Y-component alias of g_PartyAnchorOffsets." }
+g_GameGatherModeHandlers = { addr = 0x801CD49C, type = "Callback", size = 0x10, source = "Dispatch table for Game_GatherUpdate by gather mode." }
+g_GameGatherMemberStates = { addr = 0x801CD4AC, type = "SlotSource", size = 0x14, source = "Initial gather member mode/step/sub_step/vars table read by Game_GatherSelectMember." }
+g_ScenarioRunHandlers = { addr = 0x801CD4C0, type = "Callback*", size = 0x50, source = "Per-scenario run handler table indexed by scenario_id in Scene_RunScenario." }
+g_ScenarioDispatchHandlers = { addr = 0x801CD510, type = "Callback*", size = 0x50, source = "Per-scenario dispatch handler table indexed by scenario_id in Game_ScenarioDispatch." }
 s_AreaProbeCellCodes = { addr = 0x801CD560, type = "u8", size = 0x8, source = "0xFF-terminated list of map cell codes probed around a point by Area_CellTestCorners, Area_CellCornersLackCode and Area_CellNeighborhoodClear." }
 g_AreaScrollModeHandlers = { addr = 0x801CD568, type = "Callback", size = 0x8, source = "the two handlers Actor_UpdateScrollMode dispatches by the scroll mode byte" }
 g_AreaScrollStepHandlers = { addr = 0x801CD570, type = "Callback", size = 0x14, source = "the five handlers Actor_UpdateScrollStep dispatches by the scroll step byte" }
@@ -892,14 +892,14 @@ s_BattleEncounters = { addr = 0x801CD78C, type = "BattleEncounter", size = 0xE0,
 D_801CD78D = { addr = 0x801CD78D, size = 0x1, alias = true, source = "A column of s_BattleEncounters: func_801BFE34 reads every fourth byte as the work mode." }
 D_801CD78F = { addr = 0x801CD78F, size = 0x1, alias = true, source = "A column of s_BattleEncounters: Game_BattleLoadArchive reads every fourth byte as a g_BossArchiveSlots index." }
 g_BossArchiveSlots = { addr = 0x801CD86C, type = "u16", size = 0x54, source = "The 42 archive slots Game_BattleLoadArchive selects through g_Battle.encounter." }
-D_801CD8C0 = { addr = 0x801CD8C0, type = "u8", size = 0x4, source = "The number of enemies Area_EncounterBuild rolled for the current battle; Area_EncounterPlaceEnemies spaces that many." }
-D_801CD8C4 = { addr = 0x801CD8C4, type = "u8", size = 0x4, source = "The index of the next enemy slot Area_EncounterPlaceEnemies fills." }
-D_801CD8C8 = { addr = 0x801CD8C8, type = "u8", size = 0x4, source = "The scroll direction of the current battle, which Area_EncounterBuild stores in g_Battle.scroll_dir." }
-D_801CD8CC = { addr = 0x801CD8CC, type = "PsxAddress", size = 0x4, source = "The encounter formation Area_EncounterBuild rolled." }
-D_801CD8D0 = { addr = 0x801CD8D0, type = "ActorBase", size = 0x74, source = "The ActorBase task block Area_EncounterBuild passes to SELF_SET." }
-D_801CD944 = { addr = 0x801CD944, type = "PartySlot", size = 0xC, source = "The three party slot records (key and active) Area_EncounterPlaceParty sorts and Area_EncounterPlaceEnemies fills." }
+g_EncounterRolledEnemyCount = { addr = 0x801CD8C0, type = "u8", size = 0x4, source = "Enemy count rolled by Area_EncounterRollEnemies in Area_EncounterBuild." }
+g_EncounterPlacedEnemyCount = { addr = 0x801CD8C4, type = "u8", size = 0x4, source = "Placed/reachable enemy count tracked by Area_EncounterPlaceEnemies." }
+g_EncounterScrollDir = { addr = 0x801CD8C8, type = "u8", size = 0x4, source = "Scroll direction chosen for the active encounter in Area_EncounterBuild." }
+g_EncounterFormation = { addr = 0x801CD8CC, type = "PsxAddress", size = 0x4, source = "Packed PS1 address of the picked EncounterFormation in Area_EncounterBuild." }
+g_EncounterBuildActor = { addr = 0x801CD8D0, type = "ActorBase", size = 0x74, source = "Scratch ActorBase used as SELF during Area_EncounterBuild reachability checks." }
+g_EncounterPartySlots = { addr = 0x801CD944, type = "PartySlot", size = 0xC, source = "Battle party slot placement and reach state built by Area_EncounterPlaceParty." }
 s_PartySlotOrder = { addr = 0x801CD950, type = "u8", size = 0x4, source = "Order Area_EncounterPlaceParty uses to shuffle the three party slots." }
-D_801CD954 = { addr = 0x801CD954, type = "s32", size = 0x4, source = "The average height Camera_SetEncounter computes for the encounter camera." }
+g_EncounterAverageHeight = { addr = 0x801CD954, type = "s32", size = 0x4, source = "Average terrain height of placed encounter actors computed by Camera_SetEncounter." }
 Shop_DispatchStep = { addr = 0x801D0EA0, type = "func", alias = true, source = "Runs the shop step handler selected by the menu step byte g_MenuStep.step from D_801E5144." }
 Menu_DispatchStep = { addr = 0x801D1740, type = "func", source = "Runs the menu step handler selected by the menu step byte g_MenuStep.step from D_801EC35C." }
 Fishing_ActorUpdate = { addr = 0x801D2978, type = "func", source = "Runs the fishing actor's init and update states." }
@@ -919,61 +919,61 @@ Fishing_ShowLocation = { addr = 0x801F2C38, type = "func", alias = true, source 
 # boundary or a sized data-table label.
 # .data tables of the GAME.EMI entry-0 overlay.
 g_Scenario18Handlers = { addr = 0x801F6D58, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 18: g_ScenarioHandlers[18] points at it." }
-g_Scenario18RunHandlers = { addr = 0x801F6D80, type = "Callback", size = 0x4, alias = true, source = "The 1-entry run callback table of scenario 18: D_801CD4C0[18] points at it." }
-g_Scenario18DispatchHandlers = { addr = 0x801F6D84, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 18: D_801CD510[18] points at it." }
+g_Scenario18RunHandlers = { addr = 0x801F6D80, type = "Callback", size = 0x4, alias = true, source = "The 1-entry run callback table of scenario 18: g_ScenarioRunHandlers[18] points at it." }
+g_Scenario18DispatchHandlers = { addr = 0x801F6D84, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 18: g_ScenarioDispatchHandlers[18] points at it." }
 g_Scenario19Handlers = { addr = 0x801F6DBC, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 19: g_ScenarioHandlers[19] points at it." }
-g_Scenario19RunHandlers = { addr = 0x801F6DE4, type = "Callback", size = 0x4, alias = true, source = "The 1-entry run callback table of scenario 19: D_801CD4C0[19] points at it." }
-g_Scenario19DispatchHandlers = { addr = 0x801F6DE8, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 19: D_801CD510[19] points at it." }
+g_Scenario19RunHandlers = { addr = 0x801F6DE4, type = "Callback", size = 0x4, alias = true, source = "The 1-entry run callback table of scenario 19: g_ScenarioRunHandlers[19] points at it." }
+g_Scenario19DispatchHandlers = { addr = 0x801F6DE8, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 19: g_ScenarioDispatchHandlers[19] points at it." }
 g_Scenario16Handlers = { addr = 0x801F8538, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 16: g_ScenarioHandlers[16] points at it." }
-g_Scenario16RunHandlers = { addr = 0x801F8570, type = "Callback", size = 0x4, alias = true, source = "The 1-entry run callback table of scenario 16: D_801CD4C0[16] points at it." }
-g_Scenario16DispatchHandlers = { addr = 0x801F8574, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 16: D_801CD510[16] points at it." }
+g_Scenario16RunHandlers = { addr = 0x801F8570, type = "Callback", size = 0x4, alias = true, source = "The 1-entry run callback table of scenario 16: g_ScenarioRunHandlers[16] points at it." }
+g_Scenario16DispatchHandlers = { addr = 0x801F8574, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 16: g_ScenarioDispatchHandlers[16] points at it." }
 g_Scenario17Handlers = { addr = 0x801F9728, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 17: g_ScenarioHandlers[17] points at it." }
-g_Scenario17RunHandlers = { addr = 0x801F9DC8, type = "Callback", size = 0x4, alias = true, source = "The 1-entry run callback table of scenario 17: D_801CD4C0[17] points at it." }
-g_Scenario17DispatchHandlers = { addr = 0x801F9DCC, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 17: D_801CD510[17] points at it." }
+g_Scenario17RunHandlers = { addr = 0x801F9DC8, type = "Callback", size = 0x4, alias = true, source = "The 1-entry run callback table of scenario 17: g_ScenarioRunHandlers[17] points at it." }
+g_Scenario17DispatchHandlers = { addr = 0x801F9DCC, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 17: g_ScenarioDispatchHandlers[17] points at it." }
 g_Scenario04Handlers = { addr = 0x801FA1F0, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 04: g_ScenarioHandlers[4] points at it." }
-g_Scenario04RunHandlers = { addr = 0x801FA234, type = "Callback", size = 0x8, alias = true, source = "The 2-entry run callback table of scenario 04: D_801CD4C0[4] points at it." }
-g_Scenario04DispatchHandlers = { addr = 0x801FA23C, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 04: D_801CD510[4] points at it." }
+g_Scenario04RunHandlers = { addr = 0x801FA234, type = "Callback", size = 0x8, alias = true, source = "The 2-entry run callback table of scenario 04: g_ScenarioRunHandlers[4] points at it." }
+g_Scenario04DispatchHandlers = { addr = 0x801FA23C, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 04: g_ScenarioDispatchHandlers[4] points at it." }
 g_Scenario11Handlers = { addr = 0x801FAEDC, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 11: g_ScenarioHandlers[11] points at it." }
-g_Scenario11RunHandlers = { addr = 0x801FAF60, type = "Callback", size = 0x24, alias = true, source = "The 9-entry run callback table of scenario 11: D_801CD4C0[11] points at it." }
-g_Scenario11DispatchHandlers = { addr = 0x801FAF84, type = "Callback", size = 0x14, alias = true, source = "The 5-entry dispatch callback table of scenario 11: D_801CD510[11] points at it." }
+g_Scenario11RunHandlers = { addr = 0x801FAF60, type = "Callback", size = 0x24, alias = true, source = "The 9-entry run callback table of scenario 11: g_ScenarioRunHandlers[11] points at it." }
+g_Scenario11DispatchHandlers = { addr = 0x801FAF84, type = "Callback", size = 0x14, alias = true, source = "The 5-entry dispatch callback table of scenario 11: g_ScenarioDispatchHandlers[11] points at it." }
 g_Scenario13Handlers = { addr = 0x801FBF34, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 13: g_ScenarioHandlers[13] points at it." }
-g_Scenario13RunHandlers = { addr = 0x801FBFC8, type = "Callback", size = 0x20, alias = true, source = "The 8-entry run callback table of scenario 13: D_801CD4C0[13] points at it." }
-g_Scenario13DispatchHandlers = { addr = 0x801FBFE8, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 13: D_801CD510[13] points at it." }
+g_Scenario13RunHandlers = { addr = 0x801FBFC8, type = "Callback", size = 0x20, alias = true, source = "The 8-entry run callback table of scenario 13: g_ScenarioRunHandlers[13] points at it." }
+g_Scenario13DispatchHandlers = { addr = 0x801FBFE8, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 13: g_ScenarioDispatchHandlers[13] points at it." }
 g_Scenario14Handlers = { addr = 0x801FC404, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 14: g_ScenarioHandlers[14] points at it." }
-g_Scenario14RunHandlers = { addr = 0x801FC488, type = "Callback", size = 0x34, alias = true, source = "The 13-entry run callback table of scenario 14: D_801CD4C0[14] points at it." }
-g_Scenario14DispatchHandlers = { addr = 0x801FC4BC, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 14: D_801CD510[14] points at it." }
+g_Scenario14RunHandlers = { addr = 0x801FC488, type = "Callback", size = 0x34, alias = true, source = "The 13-entry run callback table of scenario 14: g_ScenarioRunHandlers[14] points at it." }
+g_Scenario14DispatchHandlers = { addr = 0x801FC4BC, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 14: g_ScenarioDispatchHandlers[14] points at it." }
 g_Scenario00Handlers = { addr = 0x801FC9FC, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 00: g_ScenarioHandlers[0] points at it." }
-g_Scenario00RunHandlers = { addr = 0x801FCA88, type = "Callback", size = 0x4, alias = true, source = "The 1-entry run callback table of scenario 00: D_801CD4C0[0] points at it." }
+g_Scenario00RunHandlers = { addr = 0x801FCA88, type = "Callback", size = 0x4, alias = true, source = "The 1-entry run callback table of scenario 00: g_ScenarioRunHandlers[0] points at it." }
 g_Scenario03Handlers = { addr = 0x801FCFC0, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 03: g_ScenarioHandlers[3] points at it." }
-g_Scenario03RunHandlers = { addr = 0x801FD03C, type = "Callback", size = 0x8, alias = true, source = "The 2-entry run callback table of scenario 03: D_801CD4C0[3] points at it." }
-g_Scenario03DispatchHandlers = { addr = 0x801FD044, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 03: D_801CD510[3] points at it." }
+g_Scenario03RunHandlers = { addr = 0x801FD03C, type = "Callback", size = 0x8, alias = true, source = "The 2-entry run callback table of scenario 03: g_ScenarioRunHandlers[3] points at it." }
+g_Scenario03DispatchHandlers = { addr = 0x801FD044, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 03: g_ScenarioDispatchHandlers[3] points at it." }
 g_Scenario12Handlers = { addr = 0x801FD1A4, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 12: g_ScenarioHandlers[12] points at it." }
-g_Scenario12RunHandlers = { addr = 0x801FD24C, type = "Callback", size = 0x28, alias = true, source = "The 10-entry run callback table of scenario 12: D_801CD4C0[12] points at it." }
-g_Scenario12DispatchHandlers = { addr = 0x801FD274, type = "Callback", size = 0x14, alias = true, source = "The 5-entry dispatch callback table of scenario 12: D_801CD510[12] points at it." }
+g_Scenario12RunHandlers = { addr = 0x801FD24C, type = "Callback", size = 0x28, alias = true, source = "The 10-entry run callback table of scenario 12: g_ScenarioRunHandlers[12] points at it." }
+g_Scenario12DispatchHandlers = { addr = 0x801FD274, type = "Callback", size = 0x14, alias = true, source = "The 5-entry dispatch callback table of scenario 12: g_ScenarioDispatchHandlers[12] points at it." }
 g_Scenario05Handlers = { addr = 0x801FD5C8, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 05: g_ScenarioHandlers[5] points at it." }
-g_Scenario05RunHandlers = { addr = 0x801FD67C, type = "Callback", size = 0x2C, alias = true, source = "The 11-entry run callback table of scenario 05: D_801CD4C0[5] points at it." }
-g_Scenario05DispatchHandlers = { addr = 0x801FD6A8, type = "Callback", size = 0x14, alias = true, source = "The 5-entry dispatch callback table of scenario 05: D_801CD510[5] points at it." }
+g_Scenario05RunHandlers = { addr = 0x801FD67C, type = "Callback", size = 0x2C, alias = true, source = "The 11-entry run callback table of scenario 05: g_ScenarioRunHandlers[5] points at it." }
+g_Scenario05DispatchHandlers = { addr = 0x801FD6A8, type = "Callback", size = 0x14, alias = true, source = "The 5-entry dispatch callback table of scenario 05: g_ScenarioDispatchHandlers[5] points at it." }
 g_Scenario07Handlers = { addr = 0x801FDDFC, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 07: g_ScenarioHandlers[7] points at it." }
-g_Scenario07RunHandlers = { addr = 0x801FDFAC, type = "Callback", size = 0x8, alias = true, source = "The 2-entry run callback table of scenario 07: D_801CD4C0[7] points at it." }
-g_Scenario07DispatchHandlers = { addr = 0x801FDFB4, type = "Callback", size = 0x8, alias = true, source = "The 2-entry dispatch callback table of scenario 07: D_801CD510[7] points at it." }
+g_Scenario07RunHandlers = { addr = 0x801FDFAC, type = "Callback", size = 0x8, alias = true, source = "The 2-entry run callback table of scenario 07: g_ScenarioRunHandlers[7] points at it." }
+g_Scenario07DispatchHandlers = { addr = 0x801FDFB4, type = "Callback", size = 0x8, alias = true, source = "The 2-entry dispatch callback table of scenario 07: g_ScenarioDispatchHandlers[7] points at it." }
 g_Scenario02Handlers = { addr = 0x801FE274, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 02: g_ScenarioHandlers[2] points at it." }
 g_Scenario01Handlers = { addr = 0x801FE288, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 01: g_ScenarioHandlers[1] points at it." }
-g_Scenario01RunHandlers = { addr = 0x801FE364, type = "Callback", size = 0xC, alias = true, source = "The 3-entry run callback table of scenario 01: D_801CD4C0[1] points at it." }
-g_Scenario01DispatchHandlers = { addr = 0x801FE370, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 01: D_801CD510[1] points at it." }
-g_Scenario02RunHandlers = { addr = 0x801FE370, type = "Callback", size = 0x4, alias = true, source = "The 1-entry run callback table of scenario 02: D_801CD4C0[2] points at it." }
-g_Scenario02DispatchHandlers = { addr = 0x801FE374, type = "Callback", size = 0x8, alias = true, source = "The 2-entry dispatch callback table of scenario 02: D_801CD510[2] points at it." }
+g_Scenario01RunHandlers = { addr = 0x801FE364, type = "Callback", size = 0xC, alias = true, source = "The 3-entry run callback table of scenario 01: g_ScenarioRunHandlers[1] points at it." }
+g_Scenario01DispatchHandlers = { addr = 0x801FE370, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 01: g_ScenarioDispatchHandlers[1] points at it." }
+g_Scenario02RunHandlers = { addr = 0x801FE370, type = "Callback", size = 0x4, alias = true, source = "The 1-entry run callback table of scenario 02: g_ScenarioRunHandlers[2] points at it." }
+g_Scenario02DispatchHandlers = { addr = 0x801FE374, type = "Callback", size = 0x8, alias = true, source = "The 2-entry dispatch callback table of scenario 02: g_ScenarioDispatchHandlers[2] points at it." }
 g_Scenario06Handlers = { addr = 0x801FE3C4, type = "ScenarioHandlers", size = 0x14, alias = true, source = "The ScenarioHandlers record of scenario 06: g_ScenarioHandlers[6] points at it." }
 g_Scenario09Handlers = { addr = 0x801FE3CC, type = "ScenarioHandlers", size = 0x14, alias = true, source = "The ScenarioHandlers record of scenario 09: g_ScenarioHandlers[9] points at it." }
-g_Scenario06RunHandlers = { addr = 0x801FE49C, type = "Callback", size = 0x28, alias = true, source = "The 10-entry run callback table of scenario 06: D_801CD4C0[6] points at it." }
-g_Scenario06DispatchHandlers = { addr = 0x801FE4C4, type = "Callback", size = 0x20, alias = true, source = "The 8-entry dispatch callback table of scenario 06: D_801CD510[6] points at it." }
-g_Scenario09RunHandlers = { addr = 0x801FE4F4, type = "Callback", size = 0x38, alias = true, source = "The 14-entry run callback table of scenario 09: D_801CD4C0[9] points at it." }
-g_Scenario09DispatchHandlers = { addr = 0x801FE52C, type = "Callback", size = 0x28, alias = true, source = "The 10-entry dispatch callback table of scenario 09: D_801CD510[9] points at it." }
+g_Scenario06RunHandlers = { addr = 0x801FE49C, type = "Callback", size = 0x28, alias = true, source = "The 10-entry run callback table of scenario 06: g_ScenarioRunHandlers[6] points at it." }
+g_Scenario06DispatchHandlers = { addr = 0x801FE4C4, type = "Callback", size = 0x20, alias = true, source = "The 8-entry dispatch callback table of scenario 06: g_ScenarioDispatchHandlers[6] points at it." }
+g_Scenario09RunHandlers = { addr = 0x801FE4F4, type = "Callback", size = 0x38, alias = true, source = "The 14-entry run callback table of scenario 09: g_ScenarioRunHandlers[9] points at it." }
+g_Scenario09DispatchHandlers = { addr = 0x801FE52C, type = "Callback", size = 0x28, alias = true, source = "The 10-entry dispatch callback table of scenario 09: g_ScenarioDispatchHandlers[9] points at it." }
 g_Scenario15Handlers = { addr = 0x801FE5F4, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 15: g_ScenarioHandlers[15] points at it." }
-g_Scenario15RunHandlers = { addr = 0x801FE724, type = "Callback", size = 0x10, alias = true, source = "The 4-entry run callback table of scenario 15: D_801CD4C0[15] points at it." }
-g_Scenario15DispatchHandlers = { addr = 0x801FE734, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 15: D_801CD510[15] points at it." }
+g_Scenario15RunHandlers = { addr = 0x801FE724, type = "Callback", size = 0x10, alias = true, source = "The 4-entry run callback table of scenario 15: g_ScenarioRunHandlers[15] points at it." }
+g_Scenario15DispatchHandlers = { addr = 0x801FE734, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 15: g_ScenarioDispatchHandlers[15] points at it." }
 g_Scenario10Handlers = { addr = 0x801FE880, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 10: g_ScenarioHandlers[10] points at it." }
 g_Scenario08Handlers = { addr = 0x801FE950, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 08: g_ScenarioHandlers[8] points at it." }
-g_Scenario10RunHandlers = { addr = 0x801FE9B0, type = "Callback", size = 0x18, alias = true, source = "The 6-entry run callback table of scenario 10: D_801CD4C0[10] points at it." }
-g_Scenario10DispatchHandlers = { addr = 0x801FE9C8, type = "Callback", size = 0x10, alias = true, source = "The 4-entry dispatch callback table of scenario 10: D_801CD510[10] points at it." }
-g_Scenario08RunHandlers = { addr = 0x801FE9CC, type = "Callback", size = 0x1C, alias = true, source = "The 7-entry run callback table of scenario 08: D_801CD4C0[8] points at it." }
-g_Scenario08DispatchHandlers = { addr = 0x801FE9E8, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 08: D_801CD510[8] points at it." }
+g_Scenario10RunHandlers = { addr = 0x801FE9B0, type = "Callback", size = 0x18, alias = true, source = "The 6-entry run callback table of scenario 10: g_ScenarioRunHandlers[10] points at it." }
+g_Scenario10DispatchHandlers = { addr = 0x801FE9C8, type = "Callback", size = 0x10, alias = true, source = "The 4-entry dispatch callback table of scenario 10: g_ScenarioDispatchHandlers[10] points at it." }
+g_Scenario08RunHandlers = { addr = 0x801FE9CC, type = "Callback", size = 0x1C, alias = true, source = "The 7-entry run callback table of scenario 08: g_ScenarioRunHandlers[8] points at it." }
+g_Scenario08DispatchHandlers = { addr = 0x801FE9E8, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 08: g_ScenarioDispatchHandlers[8] points at it." }

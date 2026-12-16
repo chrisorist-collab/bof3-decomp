@@ -31,9 +31,9 @@ static void projected(void *out) {s16 xy[2];xy[0]=sx;xy[1]=sy;memcpy(out,xy,size
 u8 *g_GfxPrimCursor;
 u8 g_AreaDrawMode;
 u32 g_FrameCount;
-const u16 D_8017F880[10]={0};
-const s16 D_8017F7A8[54]={0};
-const s16 D_8017F814[54]={0};
+const u16 g_SpriteCellHeights[10]={0};
+const s16 g_SpriteCellCornerX[54]={0};
+const s16 g_SpriteCellCornerY[54]={0};
 const u8 g_SpriteCellPartCounts[12]={1};
 const u8 g_SpriteCellTopV[20]={0},g_SpriteCellBottomV[20]={0};
 const u8 g_SpriteCellLeftU[12]={0},g_SpriteCellRightU[12]={0},g_SpriteCellCluts[12]={0};

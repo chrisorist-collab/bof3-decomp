@@ -31,7 +31,7 @@ MATCH void Camera_Update(void) {
             }
             step_x        = dir * g_AreaCameraSpeed;
             g_AreaCameraX = value + step_x;
-            D_80149336 -= step_x;
+            g_AreaTileRemainderX -= step_x;
             g_AreaTileRemainderY -= step_x;
         }
     } while (0);
@@ -44,7 +44,7 @@ MATCH void Camera_Update(void) {
         }
         step_y = dir * g_AreaCameraSpeed;
         g_AreaCameraY += step_y;
-        D_80149336 += step_y;
+        g_AreaTileRemainderX += step_y;
         g_AreaTileRemainderY -= step_y;
     }
     if (g_AreaCameraMoving != 0) {
@@ -59,17 +59,17 @@ MATCH void Camera_Update(void) {
             g_AreaCameraMoving = 0;
         }
     }
-    if ((s16)D_80149336 >= 0x200) {
+    if ((s16)g_AreaTileRemainderX >= 0x200) {
         Area_CellLoadColumnNext();
         refilled                 = 1;
         g_AreaCameraRefreshCount = 2;
-        D_80149336 -= 0x200;
+        g_AreaTileRemainderX -= 0x200;
     }
-    if ((s16)D_80149336 < -0x1FF) {
+    if ((s16)g_AreaTileRemainderX < -0x1FF) {
         Area_CellLoadColumnPrev();
         refilled                 = 1;
         g_AreaCameraRefreshCount = 2;
-        D_80149336 += 0x200;
+        g_AreaTileRemainderX += 0x200;
     }
     if ((s16)g_AreaTileRemainderY >= 0x200) {
         Area_CellLoadRowsNext();

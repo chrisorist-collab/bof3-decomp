@@ -2988,7 +2988,8 @@ Callback g_PartyLeaderModeHandlers[15] = {
 /* D_801CD0E8 */
 Callback g_PartyLeaderStepHandlers[3] = {Party_LeaderIdle, Party_LeaderWalk, Party_LeaderMoveTimer};
 
-u16 D_801CD0F4[4] = {0x0103, 0x0109, 0x010A, 0x0000};
+/* D_801CD0F4 */
+u16 g_AreaExitSounds[4] = {0x0103, 0x0109, 0x010A, 0x0000};
 
 /* D_801CD0FC */
 Callback g_GameLeaderSwitchStepHandlers[5] = {Game_LeaderSwitchGather, Game_LeaderSwitchSpinDarken,
@@ -3207,16 +3208,19 @@ Cell2 s_BattleStartOffsets[BATTLE_START_OFFSET_COUNT] = {
 /* D_801CD478 */
 u8 s_BattleScrollFacings[4] = {0x03, 0x05, 0x07, 0x01};
 
-Vec2S32 D_801CD47C[4] = {
+/* D_801CD47C */
+Vec2S32 g_PartyAnchorOffsets[4] = {
     {0,                -32768          },
     {(s32)0x00008000u, 0               },
     {0,                (s32)0x00008000u},
     {-32768,           0               }
 };
 
-Callback D_801CD49C[4] = {Game_GatherStepFollow, Game_GatherStepByFacing, Game_GatherStepMode4, Game_GatherDropMember};
+/* D_801CD49C */
+Callback g_GameGatherModeHandlers[4] = {Game_GatherStepFollow, Game_GatherStepByFacing, Game_GatherStepMode4, Game_GatherDropMember};
 
-SlotSource D_801CD4AC[5] = {
+/* D_801CD4AC */
+SlotSource g_GameGatherMemberStates[5] = {
     {0x00, 0x00, 0x00, 0x00},
     {0x02, 0x02, 0x00, 0x00},
     {0x02, 0x04, 0x01, 0x06},
@@ -3224,14 +3228,16 @@ SlotSource D_801CD4AC[5] = {
     {0x02, 0x05, 0x02, 0x00}
 };
 
-Callback* D_801CD4C0[20] = {
+/* D_801CD4C0 */
+Callback* g_ScenarioRunHandlers[20] = {
     g_Scenario00RunHandlers, g_Scenario01RunHandlers, g_Scenario02RunHandlers, g_Scenario03RunHandlers,
     g_Scenario04RunHandlers, g_Scenario05RunHandlers, g_Scenario06RunHandlers, g_Scenario07RunHandlers,
     g_Scenario08RunHandlers, g_Scenario09RunHandlers, g_Scenario10RunHandlers, g_Scenario11RunHandlers,
     g_Scenario12RunHandlers, g_Scenario13RunHandlers, g_Scenario14RunHandlers, g_Scenario15RunHandlers,
     g_Scenario16RunHandlers, g_Scenario17RunHandlers, g_Scenario18RunHandlers, g_Scenario19RunHandlers};
 
-Callback* D_801CD510[20] = {(Callback*)0,
+/* D_801CD510 */
+Callback* g_ScenarioDispatchHandlers[20] = {(Callback*)0,
                             g_Scenario01DispatchHandlers,
                             g_Scenario02DispatchHandlers,
                             g_Scenario03DispatchHandlers,
@@ -3451,27 +3457,33 @@ u16 g_BossArchiveSlots[42] = {0x0006, 0x01B4, 0x01B5, 0x01B6, 0x01B3, 0x01B7, 0x
                               0x01C8, 0x01C9, 0x01CA, 0x01CB, 0x01CC, 0x01CD, 0x01CE, 0x01CF, 0x01D0, 0x01D1, 0x01D5,
                               0x01D6, 0x01D7, 0x01D8, 0x01D9, 0x01DA, 0x01D2, 0x01D3, 0x01D4, 0xFFFF};
 
-u8        D_801CD8C0     = 0x00;
+/* D_801CD8C0 */
+u8        g_EncounterRolledEnemyCount     = 0x00;
 static u8 s_gap_801CD8C1 = 0x00;
 static u8 s_gap_801CD8C2 = 0x00;
 static u8 s_gap_801CD8C3 = 0x00;
 
-u8        D_801CD8C4     = 0x00;
+/* D_801CD8C4 */
+u8        g_EncounterPlacedEnemyCount     = 0x00;
 static u8 s_gap_801CD8C5 = 0x00;
 static u8 s_gap_801CD8C6 = 0x00;
 static u8 s_gap_801CD8C7 = 0x00;
 
-u8        D_801CD8C8     = 0x00;
+/* D_801CD8C8 */
+u8        g_EncounterScrollDir     = 0x00;
 static u8 s_gap_801CD8C9 = 0x00;
 static u8 s_gap_801CD8CA = 0x00;
 static u8 s_gap_801CD8CB = 0x00;
 
-PsxAddress D_801CD8CC = 0;
+/* D_801CD8CC */
+PsxAddress g_EncounterFormation = 0;
 
 /* The ActorBase work block Area_EncounterBuild points g_Self at. */
-ActorBase D_801CD8D0 = {{0}};
+/* D_801CD8D0 */
+ActorBase g_EncounterBuildActor = {{0}};
 
-PartySlot D_801CD944[3] = {
+/* D_801CD944 */
+PartySlot g_EncounterPartySlots[3] = {
     {0, 0},
     {0, 0},
     {0, 0},
@@ -3480,4 +3492,5 @@ PartySlot D_801CD944[3] = {
 /* D_801CD950 */
 u8 s_PartySlotOrder[4] = {0x00, 0x00, 0x00, 0x00};
 
-s32 D_801CD954 = 0;
+/* D_801CD954 */
+s32 g_EncounterAverageHeight = 0;

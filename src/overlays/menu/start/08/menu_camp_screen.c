@@ -32,7 +32,7 @@ MATCH void Menu_RollPanelIcons(u32 panel_index) {
 
     panel_index &= BYTE_MASK;
     src     = &s_PanelIconSelectors[panel_index * 3];
-    dest    = &D_8014866C[panel_index * 5];
+    dest    = &g_CharStatBonuses[panel_index * 5];
     a       = src[0];
     b       = src[1];
     c       = src[2];

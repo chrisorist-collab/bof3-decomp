@@ -128,7 +128,7 @@ MATCH void Area_DrawIndicator(void) {
     PopMatrix();
 }
 
-/* Steps the 30 field actor slots: when the selected slot is live it refreshes its state byte and runs the type-10 step, or looks its scene up in the loaded scene table and D_80183A70 and runs the type step only on a listed scene. */
+/* Steps the 30 field actor slots: when the selected slot is live it refreshes its state byte and runs the type-10 step, or looks its scene up in the loaded scene table and g_AreaGridActorIds and runs the type step only on a listed scene. */
 #define SCENE_SLOTS g_SceneActorDefs
 
 /* func_80167E00 */
@@ -160,8 +160,8 @@ MATCH void Area_AssignDrawLayers(void) {
                 break;
             }
         }
-        for (j = 0; D_80183A70[j] != 0xFFFF; j++) {
-            if (SCENE_SLOTS[slot].id == D_80183A70[j]) {
+        for (j = 0; g_AreaGridActorIds[j] != 0xFFFF; j++) {
+            if (SCENE_SLOTS[slot].id == g_AreaGridActorIds[j]) {
                 Area_AddGridActor();
                 break;
             }

@@ -14,11 +14,11 @@ MATCH void Camera_SetEncounter(s32 mode) {
     s32             offset_x;
     s32             offset_y;
 
-    mode_index = mode;
-    count      = 0;
-    entry      = D_801463DC;
-    index      = 0;
-    D_801CD954 = 0;
+    mode_index               = mode;
+    count                    = 0;
+    entry                    = g_EncounterEnemies;
+    index                    = 0;
+    g_EncounterAverageHeight = 0;
     do {
         if (entry->active != 0) {
             count += 1;
@@ -26,7 +26,7 @@ MATCH void Camera_SetEncounter(s32 mode) {
                 Coord sample_x = {entry->pos.x};
                 Coord sample_y = {entry->pos.y};
 
-                D_801CD954 += Area_HeightSample(sample_x.fixed, sample_y.fixed);
+                g_EncounterAverageHeight += Area_HeightSample(sample_x.fixed, sample_y.fixed);
             }
         }
         entry++;
@@ -36,16 +36,16 @@ MATCH void Camera_SetEncounter(s32 mode) {
     index = 0;
     while ((u8)index < (Party_CountOrder(PARTY_ORDER_BATTLE) & BYTE_MASK)) {
         count += 1;
-        D_801CD954 += Area_HeightSample(g_AreaEncounterPlacement.party[(u8)index].x.fixed,
-                                        g_AreaEncounterPlacement.party[(u8)index].y.fixed);
+        g_EncounterAverageHeight += Area_HeightSample(g_AreaEncounterPlacement.party[(u8)index].x.fixed,
+                                                      g_AreaEncounterPlacement.party[(u8)index].y.fixed);
         index += 1;
     }
-    rot        = &g_AreaCamera.angle;
-    D_801CD954 = ((D_801CD954 / count) >> 5) << 5;
+    rot                      = &g_AreaCamera.angle;
+    g_EncounterAverageHeight = ((g_EncounterAverageHeight / count) >> 5) << 5;
     RotMatrix(rot, &matrix);
     offset_x = g_CameraEncounterOffsets[mode_index & BYTE_MASK].vx;
     offset_y = g_CameraEncounterOffsets[mode_index & BYTE_MASK].vy;
-    angle.vz = (D_801CD954 >> 1);
+    angle.vz = (g_EncounterAverageHeight >> 1);
     angle.vx = 16384 - ((g_AreaEncounterPlacement.origin.x.fixed + (offset_x << 0x10)) >> 9);
     angle.vy = 16384 - ((g_AreaEncounterPlacement.origin.y.fixed + (offset_y << 0x10)) >> 9);
     ApplyMatrix(&matrix, &angle, &vec);

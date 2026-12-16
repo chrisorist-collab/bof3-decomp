@@ -151,7 +151,7 @@ MATCH void Game_SetBattlefieldEntry(void) {
     offset   = 0;
 loop:
     if (world_id == *(u16*)(&g_WorldMapBattlefields.bytes[offset])) {
-        g_GameEntryAreaId = *(u16*)(&D_801CD226[offset]);
+        g_GameEntryAreaId = *(u16*)(&g_WorldMapBattlefieldContexts[offset]);
         goto end; /* the routing table entry matched */
     }
     offset += 4;

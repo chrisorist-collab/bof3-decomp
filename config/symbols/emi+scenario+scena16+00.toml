@@ -24,5 +24,5 @@ Scene_RestorePalette = { addr = 0x801F845C, type = "func", source = "same body a
 Scene_ClearParty = { addr = 0x801F84AC, type = "func", source = "Resets the party to Whelp: streams the Whelp EMI family, sets the field and battle orders to 0xFF and g_Game.party_size to 0, sets the low three bits of the menu flags and joins CHAR_ID_WHELP with Party_MemberJoin." }
 Scene_DispatchIdle = { addr = 0x801F8530, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_Scenario16Handlers = { addr = 0x801F8538, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 16: g_ScenarioHandlers[16] points at it." }
-g_Scenario16RunHandlers = { addr = 0x801F8570, type = "Callback", size = 0x4, source = "The 1-entry run callback table of scenario 16: D_801CD4C0[16] points at it." }
-g_Scenario16DispatchHandlers = { addr = 0x801F8574, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 16: D_801CD510[16] points at it." }
+g_Scenario16RunHandlers = { addr = 0x801F8570, type = "Callback", size = 0x4, source = "The 1-entry run callback table of scenario 16: g_ScenarioRunHandlers[16] points at it." }
+g_Scenario16DispatchHandlers = { addr = 0x801F8574, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 16: g_ScenarioDispatchHandlers[16] points at it." }

@@ -53,7 +53,7 @@ MATCH void Area_InitMapRenderer(void) {
     } else {
         g_AreaTileRemainderY = -g_AreaCameraHeight * 2;
     }
-    D_80149336                = 0;
+    g_AreaTileRemainderX      = 0;
     g_AreaCameraSpeed         = 0;
     g_AreaCameraHeightDelta   = 0;
     g_AreaHeightOffsetEnabled = 0;

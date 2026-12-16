@@ -22,7 +22,7 @@ MATCH void Party_MemberLoadSprite(s32 character_id, s32 party_slot) {
     index = 0;
     key   = character_id & BYTE_MASK;
     hint  = g_EmiLoadedCharacterIndex;
-    base  = D_80181B34[0];
+    base  = g_PartyArchiveMembers[0];
     entry = base + (hint & 0x7F) * 3;
     do {
         if (entry[index & BYTE_MASK] == key) {
@@ -46,7 +46,7 @@ found:
     SELF(Actor)->palette_8bit   = PALETTE_TYPE_CELLS_2;
     SELF(Actor)->sheet_page     = 5;
     SELF(Actor)->sheet_row      = (slot * 0x50);
-    SELF(Actor)->rotation       = D_80181B1C[key];
+    SELF(Actor)->rotation       = g_CharFootprintFlags[key];
     work                        = SELF(Actor);
     work->draw_layer            = g_AreaDrawMode;
     value                       = work->voice_flags.raw & ~0xFF;

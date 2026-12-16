@@ -60,8 +60,8 @@ g_SceneRocketTremors = { addr = 0x801FA220, type = "s8", size = 0x4, source = "F
 g_SceneActorDispatch = { addr = 0x801FA224, type = "SceneActorCallback", size = 0x4, source = "scenario actor dispatch table" }
 g_ScenePositions = { addr = 0x801FA228, type = "u8", size = 0x8, source = "scene position lookup table" }
 g_ScenePositionDispatch = { addr = 0x801FA230, type = "Callback", size = 0x4, source = "scene position dispatch handlers" }
-g_Scenario04RunHandlers = { addr = 0x801FA234, type = "Callback", size = 0x8, source = "The 2-entry run callback table of scenario 04: D_801CD4C0[4] points at it." }
-g_Scenario04DispatchHandlers = { addr = 0x801FA23C, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 04: D_801CD510[4] points at it." }
+g_Scenario04RunHandlers = { addr = 0x801FA234, type = "Callback", size = 0x8, source = "The 2-entry run callback table of scenario 04: g_ScenarioRunHandlers[4] points at it." }
+g_Scenario04DispatchHandlers = { addr = 0x801FA23C, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 04: g_ScenarioDispatchHandlers[4] points at it." }
 g_SceneLaserCorners = { addr = 0x801FA240, type = "ScenePathPoint", size = 0x80, source = "eight projected corner points of the tower laser beam box" }
 g_SceneLaserRays = { addr = 0x801FA2C0, type = "SceneLaserRay", size = 0xA0, source = "five start-and-end 3D segment keys for the tower laser rays" }
 g_SceneRayFirstStartY = { addr = 0x801FA2C4, type = "s32", size = 0x4, alias = true, source = "first tower laser ray start y member of g_SceneLaserRays[0]" }

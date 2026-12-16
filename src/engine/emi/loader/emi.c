@@ -151,7 +151,7 @@ MATCH void EMI_ReadToc(void) {
     tag_count             = 7;
     header                = MEM_PTR(u8, header_address);
     g_EmiHeaderEntryCount = (u32*)header;
-    D_80146844.bytes      = header;
+    g_EmiTocCursor.bytes  = header;
 
     do {
         tag = header + tag_index;
@@ -173,7 +173,7 @@ MATCH void EMI_ReadToc(void) {
         return;
     }
 
-    entry   = (u32*)(D_80146844.bytes + 0x20);
+    entry   = (u32*)(g_EmiTocCursor.bytes + 0x20);
     offsets = sector_offsets + 2;
     do {
         next_offset += (entry[-4] + 0x7FFu) >> 11;
@@ -371,7 +371,7 @@ MATCH s32 EMI_NextEntry(u8 slot) {
         return 0;
     }
 #endif
-    if (((g_EmiStreamFlags & 0x20u) != 0) && (D_80146844.slots[slot].type < EMI_ENTRY_VAB_HEADER)) {
+    if (((g_EmiStreamFlags & 0x20u) != 0) && (g_EmiTocCursor.slots[slot].type < EMI_ENTRY_VAB_HEADER)) {
         return 0;
     }
 
@@ -387,7 +387,7 @@ MATCH s32 EMI_NextEntry(u8 slot) {
         g_EmiStartSector = first_sector;
     } else {
         g_EmiStartSector = g_EmiSlotSectors[slot];
-        toc_entry        = D_80146844.slots - -slot;
+        toc_entry        = g_EmiTocCursor.slots - -slot;
         g_EmiBytesLeft   = toc_entry->size;
         g_EmiLoadArg     = toc_entry->load_arg;
         g_EmiFirstWord   = toc_entry->first_word;

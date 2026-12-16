@@ -96,6 +96,6 @@ g_SceneStateHandlers = { addr = 0x801FD1C4, type = "Callback", size = 0x28, sour
 g_SceneActorDispatch = { addr = 0x801FD1EC, type = "SceneActorCallback", size = 0x3C, source = "scenario actor dispatch table" }
 g_SceneTriggerCells = { addr = 0x801FD228, type = "u8", size = 0x14, source = "Area cell trigger coordinates checked by Scenario 12." }
 g_SceneTriggerHandlers = { addr = 0x801FD23C, size = 0x10, source = "Cell trigger callbacks matched to the Scenario 12 cell table." }
-g_Scenario12RunHandlers = { addr = 0x801FD24C, type = "Callback", size = 0x28, source = "The 10-entry run callback table of scenario 12: D_801CD4C0[12] points at it." }
-g_Scenario12DispatchHandlers = { addr = 0x801FD274, type = "Callback", size = 0x14, source = "The 5-entry dispatch callback table of scenario 12: D_801CD510[12] points at it." }
+g_Scenario12RunHandlers = { addr = 0x801FD24C, type = "Callback", size = 0x28, source = "The 10-entry run callback table of scenario 12: g_ScenarioRunHandlers[12] points at it." }
+g_Scenario12DispatchHandlers = { addr = 0x801FD274, type = "Callback", size = 0x14, source = "The 5-entry dispatch callback table of scenario 12: g_ScenarioDispatchHandlers[12] points at it." }
 g_SceneBoostCounter = { addr = 0x801FD288, type = "u16", size = 0x2, source = "Black Ship boost counter state holding tick rate, sub-frames, and count." }

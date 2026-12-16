@@ -164,7 +164,7 @@ MATCH s32 Area_EncounterCanStart(void) {
             for (i = 0; i < g_Game.party_size; i++) {
                 ok = Area_CellTestCorners(g_AreaEncounterPlacement.party[i].x.fixed,
                                           g_AreaEncounterPlacement.party[i].y.fixed,
-                                          D_80181B1C[g_SaveData.party.order[PARTY_ORDER_BATTLE][i]], 0x10, 1);
+                                          g_CharFootprintFlags[g_SaveData.party.order[PARTY_ORDER_BATTLE][i]], 0x10, 1);
                 if (ok == 0) {
                     break;
                 }

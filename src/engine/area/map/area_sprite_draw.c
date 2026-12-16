@@ -325,7 +325,7 @@ MATCH void Area_AddGridActor(void) {
     sort           = (u16)task->sort_key << 8;
     task->sort_key = sort;
     if (g_AreaDrawMode == GFX_LAYER_BATTLE_SCENE) {
-        if (D_8014933F != 0) {
+        if (g_AreaBattleSortX != 0) {
             sort |= (task->pos.x.fixed >> 15) & BYTE_MASK;
         } else {
             sort |= (task->pos.y.fixed >> 15) & BYTE_MASK;

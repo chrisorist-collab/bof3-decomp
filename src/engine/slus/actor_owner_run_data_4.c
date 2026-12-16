@@ -2,7 +2,8 @@
 
 /* Colour matrix, 16-byte copy block and the script handler table of the resident executable; the emi/etc/game/00 script interpreter indexes the handlers and its tail (g_ScriptFlowOperandHandlers). */
 
-const MATRIX D_8018214C = {
+/* D_8018214C */
+const MATRIX g_AreaDefaultColorMatrix = {
     {{3096, 0, 0}, {3096, 0, 0}, {3096, 0, 0}},
     {0,            0,            0           },
 };

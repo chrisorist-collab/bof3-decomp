@@ -70,8 +70,8 @@ g_SceneActorDispatch = { addr = 0x801F97D8, type = "SceneActorCallback", size = 
 g_EndingGlyphWidth = { addr = 0x801F97DC, type = "u8", size = 0x40, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: advance width per glyph" }
 g_EndingRollText = { addr = 0x801F981C, size = 0x5A0, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: line text table, -1 ends it" }
 g_SceneSaveMenuStepHandlers = { addr = 0x801F9DBC, type = "Callback", size = 0xC, source = "table Scene_RunSaveMenu dispatches by its mode, step or sub-step index" }
-g_Scenario17RunHandlers = { addr = 0x801F9DC8, type = "Callback", size = 0x4, source = "The 1-entry run callback table of scenario 17: D_801CD4C0[17] points at it." }
-g_Scenario17DispatchHandlers = { addr = 0x801F9DCC, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 17: D_801CD510[17] points at it." }
+g_Scenario17RunHandlers = { addr = 0x801F9DC8, type = "Callback", size = 0x4, source = "The 1-entry run callback table of scenario 17: g_ScenarioRunHandlers[17] points at it." }
+g_Scenario17DispatchHandlers = { addr = 0x801F9DCC, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 17: g_ScenarioDispatchHandlers[17] points at it." }
 g_EndingRollLine = { addr = 0x801F9DD0, type = "u16", size = 0x2, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: first visible line" }
 g_EndingRollScroll = { addr = 0x801F9DD4, type = "u8", size = 0x1, source = "ending roll lines set up by Scene_StartEndingXA and drawn as scrolling text: pixel offset within the line" }
 g_EndingInputPressed = { addr = 0x801F9DD8, type = "u8", size = 0x1, source = "Set when the player presses confirm during the epilogue emblem hold." }
