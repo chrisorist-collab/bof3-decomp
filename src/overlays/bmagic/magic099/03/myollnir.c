@@ -19,11 +19,9 @@ MATCH void BMagic_MyollnirStart(void) {
     u32          slot;
     u32          i;
 
-    actor                          = g_Battle.selected_actor;
-    SELF(PartyMember)->facing      = actor->facing;
-    SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
+    actor                     = g_Battle.selected_actor;
+    SELF(PartyMember)->facing = actor->facing;
+    COORD3_COPY(SELF(PartyMember)->pos, actor->pos);
     GFX_PaletteFreeFadeTarget(actor);
     SELF(PartyMember)->timer           = GFX_PaletteAllocFade(actor, 0, 0, 0, 1);
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 12) & BYTE_MASK;
@@ -108,9 +106,7 @@ MATCH static void BMagic_MyollnirBoltStart(void) {
     SELF(PartyMember)->param.timer = RANDOM_MASK(0xF);
     SELF(PartyMember)->arg.count   = 0;
     SELF(PartyMember)->timer       = 0;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
     SELF(PartyMember)->header.step += 1;
 }
 

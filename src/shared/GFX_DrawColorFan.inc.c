@@ -17,16 +17,15 @@ MATCH void GFX_DrawColorFan(s32* pos, s16 origin, s32 flags) {
     size.vx = size.vy = origin;
     Game_ProjectWorldPoint(pos, &size, &scale);
     scale.vx += g_FrameCount & 1;
-    point.vx = screen.vx + scale.vx;
-    point.vy = screen.vy;
-    angle    = 0;
-    i        = 0;
+    setVector2(&point, screen.vx + scale.vx, screen.vy);
+    angle = 0;
+    i     = 0;
     do {
         prim = GFX_BeginPolyG3(1);
         setXY2(prim, screen.vx, screen.vy, point.vx, point.vy);
         angle += 128;
-        point.vx = screen.vx + FIXED_MUL((s16)scale.vx, rcos((u16)angle));
-        point.vy = screen.vy + FIXED_MUL((s16)scale.vx, rsin((u16)angle));
+        setVector2(&point, screen.vx + FIXED_MUL((s16)scale.vx, rcos((u16)angle)),
+                   screen.vy + FIXED_MUL((s16)scale.vx, rsin((u16)angle)));
         prim->x2 = point.vx;
         prim->y2 = point.vy;
         setRGB0(prim, (flags & 4) << 5, (flags & 2) << 6, (flags & 1) << 7);

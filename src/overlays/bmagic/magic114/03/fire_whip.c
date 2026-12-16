@@ -47,10 +47,8 @@ MATCH void BMagic_FireWhipStart(void) {
     SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
     work                      = SELF(PartyMember);
     battler                   = g_BattleEffectBattler;
-    work->pos.x.fixed         = battler->pos.x.fixed;
-    work->pos.y.fixed         = battler->pos.y.fixed;
-    work->pos.z.fixed         = battler->pos.z.fixed;
-    work->timer               = 0;
+    COORD3_COPY(work->pos, battler->pos);
+    work->timer = 0;
     SELF(PartyMember)->header.mode += 1;
 }
 

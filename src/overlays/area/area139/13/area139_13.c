@@ -126,8 +126,8 @@ MATCH static void Area_LineEffectPushParty(s32 mode) {
         table = g_AreaFactoryOutsideDoorRows;
         do {
             SELF(Actor)->pos.x.fixed = 0x5C0000;
-            SELF(Actor)->pos.y.fixed = TO_COORD((s32)table[(u8)i]);
-            index                    = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
+            COORD_SET_INT(SELF(Actor)->pos.y, (s32)table[(u8)i]);
+            index = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
             if (index != GAME_NONE &&
                 (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 &&
                 g_GameRequest == GAME_REQUEST_IDLE) {
@@ -144,7 +144,7 @@ MATCH static void Area_LineEffectPushParty(s32 mode) {
         i     = 0;
         table = g_AreaFactoryOutsideDoorColumns;
         do {
-            SELF(Actor)->pos.x.fixed = TO_COORD((s32)table[(u8)i]);
+            COORD_SET_INT(SELF(Actor)->pos.x, (s32)table[(u8)i]);
             SELF(Actor)->pos.y.fixed = 0x440000;
             index                    = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
             if (index != GAME_NONE &&

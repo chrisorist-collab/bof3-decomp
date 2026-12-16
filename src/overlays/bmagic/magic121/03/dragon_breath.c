@@ -23,12 +23,10 @@ MATCH static void BMagic_DragonBreathStart(void) {
     u16*         dest;
     u16*         src;
 
-    SELF(PartyMember)->facing          = g_BattleEffectBattler->facing;
-    battler                            = g_BattleEffectBattler;
-    task                               = SELF(PartyMember);
-    task->pos.x.fixed                  = battler->pos.x.fixed;
-    task->pos.y.fixed                  = battler->pos.y.fixed;
-    task->pos.z.fixed                  = battler->pos.z.fixed;
+    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+    battler                   = g_BattleEffectBattler;
+    task                      = SELF(PartyMember);
+    COORD3_COPY(task->pos, battler->pos);
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 90) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
@@ -101,11 +99,9 @@ MATCH static void BMagic_DragonBreathBeamAim(void) {
         g_ScratchPad.cells.halves[6] = SELF(PartyMember)->screen_x.value;
         g_ScratchPad.cells.halves[7] = SELF(PartyMember)->screen_y.value;
         Battle_SetDragonBreathOffset();
-        battler           = g_BattleEffectBattler;
-        task              = SELF(PartyMember);
-        task->pos.x.fixed = battler->pos.x.fixed;
-        task->pos.y.fixed = battler->pos.y.fixed;
-        task->pos.z.fixed = battler->pos.z.fixed;
+        battler = g_BattleEffectBattler;
+        task    = SELF(PartyMember);
+        COORD3_COPY(task->pos, battler->pos);
         Battle_ProjectRange();
         SELF(PartyMember)->screen_x.value += SELF(PartyMember)->vars[0];
         SELF(PartyMember)->screen_y.value += SELF(PartyMember)->vars[1];

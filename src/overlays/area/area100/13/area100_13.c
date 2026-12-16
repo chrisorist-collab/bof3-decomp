@@ -32,8 +32,8 @@ MATCH static void Area_RunBeamMode(void) {
 MATCH static void Area_WyndiaBasementBeamStart(void) {
     s32 ground_z;
 
-    SELF(Actor)->pos.x.fixed = TO_COORD(10);
-    SELF(Actor)->pos.y.fixed = TO_COORD(99);
+    COORD_SET_INT(SELF(Actor)->pos.x, 10);
+    COORD_SET_INT(SELF(Actor)->pos.y, 99);
     ground_z                 = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed));
     SELF(Actor)->pos.z.fixed = ground_z;
     SELF(Actor)->header.mode++;
@@ -199,11 +199,11 @@ MATCH static void Area_WyndiaBasementPillarSpawn(void) {
     Area_CellSetPalette(74, 47);
     slot = Actor_FindFreeSpawned() & BYTE_MASK;
     if (slot != GAME_NONE) {
-        actor               = &g_SpawnedActors[slot];
-        actor->type         = 0x9B;
-        actor->pos.x.fixed  = TO_COORD(70);
+        actor       = &g_SpawnedActors[slot];
+        actor->type = 0x9B;
+        COORD_SET_INT(actor->pos.x, 70);
         actor->header.flags = ACTOR_FLAG_IN_USE;
-        actor->pos.y.fixed  = TO_COORD(52);
+        COORD_SET_INT(actor->pos.y, 52);
     }
 }
 
@@ -216,11 +216,11 @@ MATCH static void Area_SpawnActorB7(void) {
     Area_CellSetPalette(74, 47);
     slot = Actor_FindFreeSpawned() & BYTE_MASK;
     if (slot != GAME_NONE) {
-        actor               = &g_SpawnedActors[slot];
-        actor->type         = 0xB7;
-        actor->pos.x.fixed  = TO_COORD(70);
+        actor       = &g_SpawnedActors[slot];
+        actor->type = 0xB7;
+        COORD_SET_INT(actor->pos.x, 70);
         actor->header.flags = ACTOR_FLAG_IN_USE;
-        actor->pos.y.fixed  = TO_COORD(52);
+        COORD_SET_INT(actor->pos.y, 52);
     }
 }
 

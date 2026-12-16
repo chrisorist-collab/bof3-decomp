@@ -584,9 +584,9 @@ MATCH static u8 Area_BlockRoomCellHook(s32 x, s32 y) {
         if (actor_slot != GAME_NONE) {
             g_SpawnedActors[actor_slot].type         = 0x71;
             g_SpawnedActors[actor_slot].header.flags = ACTOR_FLAG_IN_USE;
-            g_SpawnedActors[actor_slot].pos.x.fixed  = TO_COORD(g_AreaBlockRoomTriggers[i].x);
-            g_SpawnedActors[actor_slot].pos.y.fixed  = TO_COORD(g_AreaBlockRoomTriggers[i].y);
-            g_SpawnedActors[actor_slot].link         = g_AreaBlockRoomTriggers[i].flag;
+            COORD_SET_INT(g_SpawnedActors[actor_slot].pos.x, g_AreaBlockRoomTriggers[i].x);
+            COORD_SET_INT(g_SpawnedActors[actor_slot].pos.y, g_AreaBlockRoomTriggers[i].y);
+            g_SpawnedActors[actor_slot].link = g_AreaBlockRoomTriggers[i].flag;
         }
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));

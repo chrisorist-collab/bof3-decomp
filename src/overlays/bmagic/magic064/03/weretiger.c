@@ -522,9 +522,9 @@ MATCH static void BMagic_WeretigerStreakUpdate(void) {
 /* Start the magic064 ring at the active battler. */
 /* func_801F04A0 */
 MATCH static void BMagic_WeretigerStreakStart(void) {
-    g_BMagicWeretigerActiveRing->angle       = RANDOM_MASK(0xFFF);
-    g_BMagicWeretigerActiveRing->inner.fixed = TO_COORD(SELF(PartyMember)->param.timer);
-    g_BMagicWeretigerActiveRing->outer.fixed = TO_COORD(SELF(PartyMember)->param.timer);
+    g_BMagicWeretigerActiveRing->angle = RANDOM_MASK(0xFFF);
+    COORD_SET_INT(g_BMagicWeretigerActiveRing->inner, SELF(PartyMember)->param.timer);
+    COORD_SET_INT(g_BMagicWeretigerActiveRing->outer, SELF(PartyMember)->param.timer);
     g_BMagicWeretigerActiveRing->inner_speed = 0x32000;
     g_BMagicWeretigerActiveRing->outer_speed = 0x19800;
     g_BMagicWeretigerActiveRing->x =

@@ -543,8 +543,8 @@ MATCH static void Area_DumpSpawnBurstSmall(void) {
     slot               = &g_SpawnedActors[actor_slot];
     slot->header.flags = ACTOR_FLAG_IN_USE;
     slot->type         = 0x48;
-    slot->pos.x.fixed  = TO_COORD(136);
-    slot->pos.y.fixed  = TO_COORD(17);
+    COORD_SET_INT(slot->pos.x, 136);
+    COORD_SET_INT(slot->pos.y, 17);
     /* A halfword extension moves the branch target at +0x18 by four bytes. */
     {
         Coord sample_x = {slot->pos.x.fixed};
@@ -566,9 +566,9 @@ MATCH static void Area_DumpSpawnBurstLarge(void) {
     }
     slot               = &g_SpawnedActors[actor_slot];
     slot->header.flags = ACTOR_FLAG_IN_USE;
-    slot->pos.x.fixed  = TO_COORD(137);
-    slot->type         = 0x48;
-    slot->pos.y.fixed  = TO_COORD(17) + COORD_HALF;
+    COORD_SET_INT(slot->pos.x, 137);
+    slot->type        = 0x48;
+    slot->pos.y.fixed = TO_COORD(17) + COORD_HALF;
     /* A halfword extension moves the branch target at +0x18 by four bytes. */
     {
         Coord sample_x = {slot->pos.x.fixed};

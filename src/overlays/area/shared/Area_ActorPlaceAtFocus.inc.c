@@ -3,8 +3,6 @@
 MATCH void Area_ActorPlaceAtFocus(void) {
     Actor* work;
 
-    work              = SELF(Actor);
-    work->pos.x.fixed = g_AreaFocus.x.fixed;
-    work->pos.y.fixed = g_AreaFocus.y.fixed;
-    work->pos.z.fixed = g_AreaFocus.z.fixed;
+    work = SELF(Actor);
+    COORD3_COPY(work->pos, g_AreaFocus);
 }

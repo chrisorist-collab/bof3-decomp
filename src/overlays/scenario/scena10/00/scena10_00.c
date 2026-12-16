@@ -668,7 +668,7 @@ MATCH void Scene_RunDeisMeeting(void) {
                     actor->header.mode  = 0;
                     actor->pos.x.fixed  = TO_COORD_HALF(5);
                     actor->pos.y.fixed  = TO_COORD_HALF(5);
-                    actor->pos.z.fixed  = TO_COORD(0x200);
+                    COORD_SET_INT(actor->pos.z, 0x200);
                 }
                 g_ScenarioState.timer    = 90;
                 g_ScenarioState.sub_step = 4;
@@ -748,9 +748,9 @@ MATCH void Scene_RunDeisMeeting(void) {
 
                     actor->header.flags = ACTOR_FLAG_IN_USE;
                     actor->type         = 0x62;
-                    actor->pos.x.fixed  = TO_COORD(56);
-                    actor->pos.y.fixed  = TO_COORD(38);
-                    actor->pos.z.fixed  = TO_COORD(0x280);
+                    COORD_SET_INT(actor->pos.x, 56);
+                    COORD_SET_INT(actor->pos.y, 38);
+                    COORD_SET_INT(actor->pos.z, 0x280);
                 }
                 g_ScenarioState.timer    = 200;
                 g_ScenarioState.sub_step = 11;

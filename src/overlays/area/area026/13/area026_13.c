@@ -200,9 +200,9 @@ MATCH void Area_SpawnSpinEffect(void) {
     slot               = &g_SpawnedActors[actor_slot];
     slot->header.flags = ACTOR_FLAG_IN_USE;
     slot->type         = 0x33;
-    slot->pos.x.fixed  = TO_COORD(7);
-    slot->pos.y.fixed  = TO_COORD(6) + COORD_HALF;
-    slot->pos.z.fixed  = (Area_HeightSample(slot->pos.x.fixed, TO_COORD(6) + COORD_HALF) << 0x10);
+    COORD_SET_INT(slot->pos.x, 7);
+    slot->pos.y.fixed = TO_COORD(6) + COORD_HALF;
+    slot->pos.z.fixed = (Area_HeightSample(slot->pos.x.fixed, TO_COORD(6) + COORD_HALF) << 0x10);
 }
 
 /* Dispatch handlers, indexed by work byte +0x01. */

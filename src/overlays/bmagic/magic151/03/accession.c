@@ -597,9 +597,7 @@ MATCH void BMagic_AccessionRayStart(void) {
     PartyMember* member;
     s32          value;
 
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
     value                          = RANDOM_MASK(0x1F);
     member                         = SELF(PartyMember);
     member->tint.rgb.r             = 0x10;
@@ -705,9 +703,7 @@ MATCH void BMagic_AccessionBandStart(void) {
     count                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+        COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
         SELF(PartyMember)->param.timer = RANDOM_MASK(0xF);
         SELF(PartyMember)->arg.count   = 0;
         SELF(PartyMember)->timer       = 0;

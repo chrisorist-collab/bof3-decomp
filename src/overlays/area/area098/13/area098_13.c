@@ -34,13 +34,11 @@ MATCH void Area_DeisDissolveStart(void) {
         actor->header.mode  = 2;
         actor->header.step  = 0;
         actor->vars[2]      = ACTOR_TYPE_FACING_CHECK;
-        actor->pos.x.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.x.fixed;
-        actor->pos.y.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.y.fixed;
-        actor->pos.z.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.z.fixed;
-        actor->screen_x     = g_DeisRoomCaptureRects[g_DeisRoomDissolvePartySlot].box.x;
-        actor->screen_y     = g_DeisRoomCaptureRects[g_DeisRoomDissolvePartySlot].box.y;
-        actor->sheet_page   = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x340, 0x100);
-        actor->sheet_row    = 0x80;
+        COORD3_COPY(actor->pos, g_Game.members[SELF(Actor)->option_flags].pos);
+        actor->screen_x   = g_DeisRoomCaptureRects[g_DeisRoomDissolvePartySlot].box.x;
+        actor->screen_y   = g_DeisRoomCaptureRects[g_DeisRoomDissolvePartySlot].box.y;
+        actor->sheet_page = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x340, 0x100);
+        actor->sheet_row  = 0x80;
         actor->active_flags |= 0x88;
         parent = SELF(Actor);
         SELF_SET(actor);

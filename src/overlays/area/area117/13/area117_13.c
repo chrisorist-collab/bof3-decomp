@@ -202,8 +202,8 @@ MATCH static void Area_FactoryEntrancePanelUpdate(void) {
 /* func_801F33F8 */
 MATCH static void Area_FactoryEntrancePanelStart(void) {
     SELF(Actor)->param.value = COORD_INT(SELF(Actor)->pos.x);
-    SELF(Actor)->pos.x.fixed = TO_COORD(g_AreaHiddenFactoryPanelCells[SELF(Actor)->param.value].x);
-    SELF(Actor)->pos.y.fixed = TO_COORD(g_AreaHiddenFactoryPanelCells[SELF(Actor)->param.value].y);
+    COORD_SET_INT(SELF(Actor)->pos.x, g_AreaHiddenFactoryPanelCells[SELF(Actor)->param.value].x);
+    COORD_SET_INT(SELF(Actor)->pos.y, g_AreaHiddenFactoryPanelCells[SELF(Actor)->param.value].y);
     if (SYS_TestFlag(g_Scenario9Flags, g_AreaHiddenFactoryPanelShowFlags[SELF(Actor)->param.value])) {
         SELF(Actor)->header.step++;
         Area_FactoryEntrancePanelShown();

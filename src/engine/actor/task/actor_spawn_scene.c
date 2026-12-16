@@ -17,9 +17,7 @@ MATCH void Actor_SpawnSceneActor(s8 actor_slot) {
         g_SpawnedActors[SELF(Actor)->param.actor_slot].vx           = 0;
         offset                                                      = Actor_ScaleScreenYOffset();
         g_SpawnedActors[SELF(Actor)->param.actor_slot].selection    = offset + 0x28;
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.x.fixed  = SELF(Actor)->pos.x.fixed;
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.y.fixed  = SELF(Actor)->pos.y.fixed;
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.z.fixed  = SELF(Actor)->pos.z.fixed;
+        COORD3_COPY(g_SpawnedActors[SELF(Actor)->param.actor_slot].pos, SELF(Actor)->pos);
     }
 }
 

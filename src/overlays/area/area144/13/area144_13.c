@@ -440,10 +440,8 @@ MATCH void Area_DragnierSnapPartyAndScroll(void) {
     Actor* work;
     u8     mode;
 
-    work                                 = SELF(Actor);
-    g_PartyPos.x.fixed                   = work->pos.x.fixed;
-    g_PartyPos.y.fixed                   = work->pos.y.fixed;
-    g_PartyPos.z.fixed                   = work->pos.z.fixed;
+    work = SELF(Actor);
+    COORD3_COPY(g_PartyPos, work->pos);
     mode                                 = g_ScriptState->move_mode;
     g_ScrollActor.script_state.steps     = 1;
     g_ScrollActor.script_state.move_mode = mode;

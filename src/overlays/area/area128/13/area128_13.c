@@ -78,7 +78,7 @@ MATCH void Area_MachineDockPlaceActor(void) {
     if (member->chr.character_id == CHAR_ID_GARR) {
         work->pos.y.fixed = TO_COORD_HALF(8);
     } else {
-        work->pos.y.fixed = TO_COORD(8);
+        COORD_SET_INT(work->pos.y, 8);
     }
     SELF(Actor)->direction = FACING_UP;
 }

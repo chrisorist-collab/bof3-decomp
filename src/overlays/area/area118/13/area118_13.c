@@ -450,8 +450,8 @@ MATCH static void Area_FactoryWallStart(void) {
     s16 distance;
     s32 y;
 
-    SELF(Actor)->param.value      = COORD_INT(SELF(Actor)->pos.x);
-    SELF(Actor)->pos.x.fixed      = TO_COORD((s32)g_AreaFactoryWallCells[SELF(Actor)->param.value].x);
+    SELF(Actor)->param.value = COORD_INT(SELF(Actor)->pos.x);
+    COORD_SET_INT(SELF(Actor)->pos.x, (s32)g_AreaFactoryWallCells[SELF(Actor)->param.value].x);
     y                             = (s32)g_AreaFactoryWallCells[SELF(Actor)->param.value].y << 16;
     SELF(Actor)->pos.y.fixed      = y;
     distance                      = Area_HeightSample(SELF(Actor)->pos.x.fixed, y);

@@ -19,10 +19,8 @@ MATCH void BMagic_PilferStart(void) {
     u32      slot;
     s32      item;
 
-    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+    COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0x1E;
     SELF(PartyMember)->header.mode += 1;

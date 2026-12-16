@@ -209,13 +209,11 @@ MATCH void Party_AttachRun(void) {
 
     if (SELF(Actor)->timer == 0) {
         SELF(Actor)->active_flags |= 0x20;
-        work              = SELF(Actor);
-        work->pos.x.fixed = g_PartyActors[work->args[0]].pos.x.fixed;
-        work->pos.y.fixed = g_PartyActors[work->args[0]].pos.y.fixed;
-        work->pos.z.fixed = g_PartyActors[work->args[0]].pos.z.fixed;
-        work->angle.x     = g_PartyActors[work->args[0]].angle.x;
-        work->angle.y     = g_PartyActors[work->args[0]].angle.y;
-        work->angle.z     = g_PartyActors[work->args[0]].angle.z;
+        work = SELF(Actor);
+        COORD3_COPY(work->pos, g_PartyActors[work->args[0]].pos);
+        work->angle.x = g_PartyActors[work->args[0]].angle.x;
+        work->angle.y = g_PartyActors[work->args[0]].angle.y;
+        work->angle.z = g_PartyActors[work->args[0]].angle.z;
         Area_GetRoutePointOffset(delta, LOBU(SELF(Actor)->args[1]));
         work = SELF(Actor);
         work->pos.x.fixed += delta[0];

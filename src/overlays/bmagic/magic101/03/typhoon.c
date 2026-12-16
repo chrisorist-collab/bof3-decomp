@@ -112,8 +112,7 @@ MATCH static void BMagic_TyphoonDrawFan(void) {
         prim                      = GFX_BeginPolyG3(1);
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = 0;
-        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
-        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
+        copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[2]);
         setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
                   FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;

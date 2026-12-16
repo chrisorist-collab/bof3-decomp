@@ -17,11 +17,9 @@ MATCH void BMagic_BarrierStart(void) {
     PartyMember* task;
     u8           slot;
 
-    actor                                  = g_Battle.selected_actor;
-    task                                   = SELF(PartyMember);
-    task->pos.x.fixed                      = actor->pos.x.fixed;
-    task->pos.y.fixed                      = actor->pos.y.fixed;
-    task->pos.z.fixed                      = actor->pos.z.fixed;
+    actor = g_Battle.selected_actor;
+    task  = SELF(PartyMember);
+    COORD3_COPY(task->pos, actor->pos);
     slot                                   = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 29);
     g_BattleEffects[slot].target.party     = SELF(PartyMember);
     g_BattleEffects[slot].header.mode      = 0;
@@ -153,8 +151,7 @@ MATCH static void BMagic_BarrierDiscDraw(void) {
     for (i = 1; i <= 32; i++) {
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = 0;
-        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
-        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
+        copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[2]);
         setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 7), SPAD_WORDS[0]),
                   FIXED_MUL(rcos(i << 7), SPAD_WORDS[0]), 0);
         g_ScratchPadVectors[1].vz = 0;

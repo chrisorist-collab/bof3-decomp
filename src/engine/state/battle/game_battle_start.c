@@ -675,8 +675,8 @@ MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
         g_AreaScrollTargetY = g_Game.members[0].pos.y.fixed;
         return;
     }
-    c41                           = TO_COORD(65);
-    g_Game.members[0].pos.x.fixed = TO_COORD(15);
+    c41 = TO_COORD(65);
+    COORD_SET_INT(g_Game.members[0].pos.x, 15);
     g_AreaScrollTargetX           = TO_COORD(15);
     g_Game.members[0].pos.y.fixed = c41;
     g_AreaScrollTargetY           = TO_COORD(60);

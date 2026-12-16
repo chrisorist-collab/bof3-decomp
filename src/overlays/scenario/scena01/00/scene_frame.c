@@ -55,16 +55,16 @@ MATCH void Scene_InitDragonBeam(void) {
     Actor* work;
     s32    height;
 
-    work              = SELF(Actor);
-    work->pos.x.fixed = TO_COORD(96);
-    work->pos.y.fixed = TO_COORD(17);
-    height            = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
+    work = SELF(Actor);
+    COORD_SET_INT(work->pos.x, 96);
+    COORD_SET_INT(work->pos.y, 17);
+    height = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
 
-    work              = SELF(Actor);
-    work->pos.z.fixed = TO_COORD(height);
-    work->screen_x    = 0x180;
-    work->screen_y    = 0x500;
-    work->timer       = 0;
+    work = SELF(Actor);
+    COORD_SET_INT(work->pos.z, height);
+    work->screen_x = 0x180;
+    work->screen_y = 0x500;
+    work->timer    = 0;
     Area_ClearWorkColumn();
 
     SELF(Actor)->header.mode += 1;

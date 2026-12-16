@@ -12,10 +12,8 @@ MATCH void BMagic_PurifyStart(void) {
     u16*         dest;
     u16*         src;
 
-    actor                          = g_Battle.selected_actor;
-    SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
+    actor = g_Battle.selected_actor;
+    COORD3_COPY(SELF(PartyMember)->pos, actor->pos);
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
     i = 0;

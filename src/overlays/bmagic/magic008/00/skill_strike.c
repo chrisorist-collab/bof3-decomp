@@ -258,12 +258,10 @@ MATCH void BMagic_SkillStrikeInit(void) {
     u16*          src;
     PartyMember*  actor;
 
-    SELF(PartyMember)->facing       = g_BattleEffectBattler->facing;
-    actor                           = g_BattleEffectBattler;
-    work                            = SELF(PartyMember);
-    work->pos.x.fixed               = actor->pos.x.fixed;
-    work->pos.y.fixed               = actor->pos.y.fixed;
-    work->pos.z.fixed               = actor->pos.z.fixed;
+    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+    actor                     = g_BattleEffectBattler;
+    work                      = SELF(PartyMember);
+    COORD3_COPY(work->pos, actor->pos);
     SELF(PartyMember)->pick.variant = BMagic_SkillStrikeFollowUp();
     SELF(PartyMember)->param.timer  = 0;
     SELF(PartyMember)->header.mode += 1;
@@ -295,10 +293,8 @@ MATCH void BMagic_SkillStrikeSpawnFollowUp(void) {
         return;
     }
     if (SELF(PartyMember)->pick.variant != BMAGIC_SKILL_STRIKE_FOLLOW_UP_NONE) {
-        actor                          = g_Battle.selected_actor;
-        SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
+        actor = g_Battle.selected_actor;
+        COORD3_COPY(SELF(PartyMember)->pos, actor->pos);
         if (Battle_TryStatChange(g_BattleStatChangeStats[SELF(PartyMember)->pick.variant & 3],
                                  g_Battle.target_selector) &
             BYTE_MASK) {
@@ -568,11 +564,9 @@ MATCH void BMagic_SkillStrikeDashStart(void) {
     SELF(PartyMember)->tint.rgb.b     = tint;
     SELF(PartyMember)->clut_select    = g_BattleEffectBattler->clut_select;
     SELF(PartyMember)->facing         = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed    = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed    = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed    = g_BattleEffectBattler->pos.z.fixed;
-    SELF(PartyMember)->vars[0]        = g_BMagicSkillStrikeDashOffsets[SELF(PartyMember)->param.timer].x;
-    SELF(PartyMember)->vars[1]        = g_BMagicSkillStrikeDashOffsets[SELF(PartyMember)->param.timer].y;
+    COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
+    SELF(PartyMember)->vars[0] = g_BMagicSkillStrikeDashOffsets[SELF(PartyMember)->param.timer].x;
+    SELF(PartyMember)->vars[1] = g_BMagicSkillStrikeDashOffsets[SELF(PartyMember)->param.timer].y;
     Effect_RotatePosition(SELF(PartyMember));
     SELF(PartyMember)->arg.vars = Battle_SelectStepRule();
     SELF(PartyMember)->header.step += 1;

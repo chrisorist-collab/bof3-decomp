@@ -173,10 +173,8 @@ MATCH static void Battle_CopyBattlerGhost(void) {
     SELF(PartyMember)->palette_8bit = g_BattleEffectBattler->palette_8bit;
     SELF(PartyMember)->mirror       = g_BattleEffectBattler->mirror;
 
-    work              = SELF(PartyMember);
-    work->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-    work->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    work->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    work = SELF(PartyMember);
+    COORD3_COPY(work->pos, g_BattleEffectBattler->pos);
 
     Area_AddGridActor();
     if (!ACTOR_IN_USE(*g_BattleEffectBattler)) {

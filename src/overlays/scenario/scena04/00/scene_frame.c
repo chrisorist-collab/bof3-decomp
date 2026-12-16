@@ -32,7 +32,7 @@ MATCH static void Scene_InitLaserBox(void) {
     box->far.pos.vx   = 5668864;
     box->far.pos.vy   = 1212416;
     work->pos.x.fixed = 0x4000;
-    work->pos.y.fixed = TO_COORD(544);
+    COORD_SET_INT(work->pos.y, 544);
     Scene_SeedLaserRays();
     SELF(Actor)->timer = 8;
     SELF(Actor)->header.mode += 1;

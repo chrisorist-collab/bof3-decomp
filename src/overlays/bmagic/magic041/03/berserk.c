@@ -17,10 +17,8 @@ MATCH void BMagic_BerserkStart(void) {
     u8           slot;
     u8           count;
 
-    battler                        = g_BattleEffectBattler;
-    SELF(PartyMember)->pos.x.fixed = battler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = battler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = battler->pos.z.fixed;
+    battler = g_BattleEffectBattler;
+    COORD3_COPY(SELF(PartyMember)->pos, battler->pos);
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0xA;
     SELF(PartyMember)->timer       = 0;

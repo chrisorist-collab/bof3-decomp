@@ -16,10 +16,8 @@ MATCH void BMagic_MolassesStart(void) {
     u16*         src;
     u16*         dest;
 
-    actor                           = g_Battle.selected_actor;
-    SELF(PartyMember)->pos.x.fixed  = actor->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed  = actor->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed  = actor->pos.z.fixed;
+    actor = g_Battle.selected_actor;
+    COORD3_COPY(SELF(PartyMember)->pos, actor->pos);
     SELF(PartyMember)->pick.variant = BMagic_MolassesActionIndex();
     SELF(PartyMember)->param.timer  = 0;
     SELF(PartyMember)->arg.count    = 16;
@@ -29,9 +27,7 @@ MATCH void BMagic_MolassesStart(void) {
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].arg.count    = 0;
     g_BattleEffects[slot].timer        = 0;
-    g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
-    g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
-    g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
+    COORD3_COPY(g_BattleEffects[slot].pos, SELF(PartyMember)->pos);
     SELF(PartyMember)->param.timer += 1;
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 32);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
@@ -39,9 +35,7 @@ MATCH void BMagic_MolassesStart(void) {
     g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
     g_BattleEffects[slot].arg.count    = SELF(PartyMember)->arg.count;
     g_BattleEffects[slot].timer        = 16;
-    g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
-    g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
-    g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
+    COORD3_COPY(g_BattleEffects[slot].pos, SELF(PartyMember)->pos);
     SELF(PartyMember)->param.timer += 1;
     for (i = 0, dest = g_AreaPaletteCopy[AREA_PALETTE_BATL_OVR_ROW],
         src = g_AreaPaletteArena[AREA_PALETTE_BATL_OVR_ROW];
@@ -200,8 +194,7 @@ MATCH static void BMagic_MolassesDrawFan(void) {
     for (i = 1; i <= 16; i++) {
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = 0;
-        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
-        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
+        copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[2]);
         setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[0]),
                   FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;

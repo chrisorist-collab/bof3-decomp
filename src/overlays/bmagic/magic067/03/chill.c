@@ -116,9 +116,7 @@ MATCH static void BMagic_ChillSpawnMarks(void) {
                     g_BattleEffects[slot].header.mode  = 2;
                     g_BattleEffects[slot].sub.vars     = i;
                     g_BattleEffects[slot].pick.vars    = 5;
-                    g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;
-                    g_BattleEffects[slot].pos.y.fixed  = g_BattleEnemyBattlers[i].pos.y.fixed;
-                    g_BattleEffects[slot].pos.z.fixed  = g_BattleEnemyBattlers[i].pos.z.fixed;
+                    COORD3_COPY(g_BattleEffects[slot].pos, g_BattleEnemyBattlers[i].pos);
                     SELF(PartyMember)->param.timer += 1;
                 }
             }
@@ -130,9 +128,7 @@ MATCH static void BMagic_ChillSpawnMarks(void) {
                     g_BattleEffects[slot].header.mode  = 2;
                     g_BattleEffects[slot].pick.vars    = 5;
                     g_BattleEffects[slot].sub.vars     = i;
-                    g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;
-                    g_BattleEffects[slot].pos.y.fixed  = g_Game.members[i].pos.y.fixed;
-                    g_BattleEffects[slot].pos.z.fixed  = g_Game.members[i].pos.z.fixed;
+                    COORD3_COPY(g_BattleEffects[slot].pos, g_Game.members[i].pos);
                     SELF(PartyMember)->param.timer += 1;
                 }
             }

@@ -347,9 +347,9 @@ MATCH static void Area_ZubloSceneUpdate(void) {
 MATCH static void Area_ZubloSceneStart(void) {
     Actor* work = SELF(Actor);
 
-    work->timer              = 0;
-    work->pos.x.fixed        = TO_COORD(87);
-    work->pos.y.fixed        = TO_COORD(20);
+    work->timer = 0;
+    COORD_SET_INT(work->pos.x, 87);
+    COORD_SET_INT(work->pos.y, 20);
     COORD_INT(work->pos.z)   = -0x100;
     work->sort_key           = 0;
     SELF(Actor)->param.value = 0;
@@ -492,8 +492,8 @@ MATCH static void Area_ZubloSceneEnd(void) {
 
 /* func_801F4374 */
 MATCH static void Area_ZubloBeatStart(void) {
-    SELF(Actor)->pos.x.fixed      = TO_COORD(67);
-    SELF(Actor)->pos.y.fixed      = TO_COORD(26);
+    COORD_SET_INT(SELF(Actor)->pos.x, 67);
+    COORD_SET_INT(SELF(Actor)->pos.y, 26);
     COORD_INT(SELF(Actor)->pos.z) = -0x100;
     SELF(Actor)->sort_key         = 0x80;
     SELF(Actor)->timer            = 0;
@@ -951,9 +951,7 @@ MATCH static void Area_SpawnType4DAtActor(void) {
     if (slot != GAME_NONE) {
         g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0x4D;
-        g_SpawnedActors[slot].pos.x.fixed  = SELF(Actor)->pos.x.fixed;
-        g_SpawnedActors[slot].pos.y.fixed  = SELF(Actor)->pos.y.fixed;
-        g_SpawnedActors[slot].pos.z.fixed  = SELF(Actor)->pos.z.fixed;
+        COORD3_COPY(g_SpawnedActors[slot].pos, SELF(Actor)->pos);
     } else {
         g_ScriptState->cursor -= 2;
     }

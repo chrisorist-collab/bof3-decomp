@@ -223,15 +223,13 @@ MATCH static void Area_InitEffectSlot(u8* effect) {
     Actor*         work = SELF(Actor);
     AreaSpawnSlot* slot = (AreaSpawnSlot*)effect;
 
-    slot->pos.x.fixed = work->pos.x.fixed;
-    slot->pos.y.fixed = work->pos.y.fixed;
-    slot->pos.z.fixed = work->pos.z.fixed;
-    slot->active      = 1;
-    slot->radius      = 128;
-    slot->shade       = 64;
-    slot->core_shade  = 7;
-    slot->unk_01      = 0;
-    slot->life        = 32;
+    COORD3_COPY(slot->pos, work->pos);
+    slot->active     = 1;
+    slot->radius     = 128;
+    slot->shade      = 64;
+    slot->core_shade = 7;
+    slot->unk_01     = 0;
+    slot->life       = 32;
 }
 
 /* func_801F3800 */
@@ -315,10 +313,10 @@ MATCH void Area_SpawnType73(void) {
         actor               = &g_SpawnedActors[slot];
         actor->header.flags = ACTOR_FLAG_IN_USE;
         actor->type         = 0x73;
-        actor->pos.x.fixed  = TO_COORD(42);
-        actor->header.mode  = 0;
-        actor->pos.y.fixed  = TO_COORD(29);
-        actor->pos.z.fixed  = Area_HeightSample(actor->pos.x.fixed, TO_COORD(29)) << 0x10;
+        COORD_SET_INT(actor->pos.x, 42);
+        actor->header.mode = 0;
+        COORD_SET_INT(actor->pos.y, 29);
+        actor->pos.z.fixed = Area_HeightSample(actor->pos.x.fixed, TO_COORD(29)) << 0x10;
     }
 }
 
@@ -331,12 +329,12 @@ MATCH void Area_SpawnType73Pair(void) {
     if (slot != GAME_NONE) {
         actor               = &g_SpawnedActors[slot];
         actor->header.flags = ACTOR_FLAG_IN_USE;
-        actor->pos.x.fixed  = TO_COORD(46);
-        actor->type         = 0x73;
-        actor->header.mode  = 1;
-        actor->link         = 1;
-        actor->pos.y.fixed  = TO_COORD(28);
-        actor->pos.z.fixed  = TO_COORD(Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed)) + TO_COORD(512);
+        COORD_SET_INT(actor->pos.x, 46);
+        actor->type        = 0x73;
+        actor->header.mode = 1;
+        actor->link        = 1;
+        COORD_SET_INT(actor->pos.y, 28);
+        actor->pos.z.fixed = TO_COORD(Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed)) + TO_COORD(512);
         actor->pos.x.fixed -= COORD_HALF;
     }
 
@@ -344,12 +342,12 @@ MATCH void Area_SpawnType73Pair(void) {
     if (slot != GAME_NONE) {
         actor               = &g_SpawnedActors[slot];
         actor->header.flags = ACTOR_FLAG_IN_USE;
-        actor->pos.x.fixed  = TO_COORD(47);
-        actor->type         = 0x73;
-        actor->header.mode  = 1;
-        actor->link         = 0;
-        actor->pos.y.fixed  = TO_COORD(28);
-        actor->pos.z.fixed  = TO_COORD(Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed)) + TO_COORD(512);
+        COORD_SET_INT(actor->pos.x, 47);
+        actor->type        = 0x73;
+        actor->header.mode = 1;
+        actor->link        = 0;
+        COORD_SET_INT(actor->pos.y, 28);
+        actor->pos.z.fixed = TO_COORD(Area_HeightSample(actor->pos.x.fixed, actor->pos.y.fixed)) + TO_COORD(512);
         actor->pos.x.fixed -= COORD_HALF;
     }
 }
@@ -366,9 +364,9 @@ MATCH void Area_SpawnType74(void) {
     slot               = &g_SpawnedActors[actor_slot];
     slot->header.flags = ACTOR_FLAG_IN_USE;
     slot->type         = 0x74;
-    slot->pos.x.fixed  = TO_COORD(43);
-    slot->pos.y.fixed  = TO_COORD(40);
-    slot->pos.z.fixed  = TO_COORD(Area_HeightSample(slot->pos.x.fixed, TO_COORD(40)));
+    COORD_SET_INT(slot->pos.x, 43);
+    COORD_SET_INT(slot->pos.y, 40);
+    slot->pos.z.fixed = TO_COORD(Area_HeightSample(slot->pos.x.fixed, TO_COORD(40)));
 }
 
 /* func_801F3CA0 */

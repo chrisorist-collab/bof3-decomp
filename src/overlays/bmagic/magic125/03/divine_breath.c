@@ -125,8 +125,7 @@ MATCH static void BMagic_DivineBreathBeamDrawDisc(void) {
     for (i = 1; i <= 16; i++) {
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = 0;
-        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
-        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
+        copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[2]);
         setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 8), g_ScratchPad.cells.halves[0]),
                   FIXED_MUL(rcos(i << 8), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;
@@ -205,16 +204,14 @@ MATCH static void BMagic_DivineBreathBurstWait(void) {
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-        SELF(PartyMember)->tint.rgb.r  = 0xF;
-        SELF(PartyMember)->tint.rgb.g  = 0xF;
-        SELF(PartyMember)->tint.rgb.b  = 0xF;
-        SELF(PartyMember)->vars[2]     = 0x100;
-        SELF(PartyMember)->vars[5]     = 0x21;
-        SELF(PartyMember)->arg.count   = 0x10;
-        SELF(PartyMember)->timer       = 30;
+        COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
+        SELF(PartyMember)->tint.rgb.r = 0xF;
+        SELF(PartyMember)->tint.rgb.g = 0xF;
+        SELF(PartyMember)->tint.rgb.b = 0xF;
+        SELF(PartyMember)->vars[2]    = 0x100;
+        SELF(PartyMember)->vars[5]    = 0x21;
+        SELF(PartyMember)->arg.count  = 0x10;
+        SELF(PartyMember)->timer      = 30;
         SELF(PartyMember)->header.step += 1;
     }
 }

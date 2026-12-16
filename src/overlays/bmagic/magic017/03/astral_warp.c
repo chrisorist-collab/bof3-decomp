@@ -246,10 +246,8 @@ MATCH static void BMagic_AstralWarpImageDim(void) {
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
     if (timer == 0) {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-        SELF(PartyMember)->arg.count   = 8;
+        COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
+        SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.step++;
     }
 }

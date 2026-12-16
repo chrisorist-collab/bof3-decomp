@@ -87,9 +87,7 @@ MATCH static void BMagic_NotingTargetStart(void) {
     } else {
         battler = &g_Game.members[SELF(PartyMember)->pick.battler];
     }
-    SELF(PartyMember)->pos.x.fixed = battler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = battler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = battler->pos.z.fixed;
+    COORD3_COPY(SELF(PartyMember)->pos, battler->pos);
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0x10;
     SELF(PartyMember)->timer       = 0;

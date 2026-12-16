@@ -312,7 +312,7 @@ MATCH static void Area_ContestSparksStep(void) {
 
                 height = Area_HeightSample(sample_x.fixed, sample_y.fixed);
             }
-            s_AreaContestSparkCursor->pos.z.fixed = TO_COORD(height);
+            COORD_SET_INT(s_AreaContestSparkCursor->pos.z, height);
             Area_DrawSpark(s_AreaContestSparkCursor);
             if (--s_AreaContestSparkCursor->life == 0) {
                 s_AreaContestSparkCursor->active = 0;

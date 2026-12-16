@@ -4396,8 +4396,8 @@ MATCH void Fishing_WaitInput(void) {
 /* func_801DAE3C */
 MATCH void Fishing_WaitCameraBack(void) {
     if (g_AreaCameraMoving == 0) {
-        g_AreaCameraSpeed              = 0x40;
-        g_AreaScrollTargetCoordY.fixed = TO_COORD(60);
+        g_AreaCameraSpeed = 0x40;
+        COORD_SET_INT(g_AreaScrollTargetCoordY, 60);
         SELF(Actor)->vars[0] += 1;
     }
 }
@@ -5055,8 +5055,8 @@ MATCH void Fishing_ResetRun(void) {
 MATCH void Fishing_EntryStart(void) {
     if (WINDOW_EFFECT_IDLE()) {
         SYS_ThreadWait(1);
-        g_AreaCamera.scroll_x.fixed = TO_COORD(15);
-        g_AreaCamera.scroll_y.fixed = TO_COORD(60);
+        COORD_SET_INT(g_AreaCamera.scroll_x, 15);
+        COORD_SET_INT(g_AreaCamera.scroll_y, 60);
         Area_InitMapRenderer();
         Fishing_ActorsReset();
         UI_ModeSet(UI_MODE_FAST_FADE_IN);
@@ -5477,7 +5477,7 @@ MATCH void Fishing_MenuRecordPage(void) {
 
     if ((g_PadStates[0].pressed & PADLright) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-        index                                = g_SpawnedActors[6].pos.z.part.integer + 1;
+        index                                = COORD_INT(g_SpawnedActors[6].pos.z) + 1;
         COORD_FRAC(g_SpawnedActors[6].pos.z) = index;
         if ((index & HALF_MASK) >= 0x17) {
             COORD_FRAC(g_SpawnedActors[6].pos.z) = 0;
@@ -5489,7 +5489,7 @@ MATCH void Fishing_MenuRecordPage(void) {
 
     if ((g_PadStates[0].pressed & PADLleft) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-        index                                = g_SpawnedActors[6].pos.z.part.integer - 1;
+        index                                = COORD_INT(g_SpawnedActors[6].pos.z) - 1;
         COORD_FRAC(g_SpawnedActors[6].pos.z) = index;
         if ((s16)index < 0) {
             COORD_FRAC(g_SpawnedActors[6].pos.z) = 0x16;
@@ -5579,9 +5579,9 @@ MATCH void Fishing_SurveyPond(void) {
     if (g_AreaCameraMoving == 0) {
         if (((PADRup & g_PadStates[0].held) || (g_AreaScrollTargetCoordY.fixed == TO_COORD(21))) &&
             (g_SpawnedActors[3].header.mode == 0)) {
-            g_AreaCameraSpeed              = 0x40;
-            g_AreaScrollTargetCoordY.fixed = TO_COORD(60);
-            SELF(FishingState)->sub_index  = 1;
+            g_AreaCameraSpeed = 0x40;
+            COORD_SET_INT(g_AreaScrollTargetCoordY, 60);
+            SELF(FishingState)->sub_index = 1;
         } else {
             g_AreaCameraSpeed = 0x20;
             g_AreaScrollTargetCoordY.fixed -= COORD_HALF;

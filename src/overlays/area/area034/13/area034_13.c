@@ -77,9 +77,9 @@ MATCH static void Area_MineSpawnEffectActor(void) {
         slot->header.flags = ACTOR_FLAG_IN_USE;
         slot->type         = 0x51;
         slot->header.mode  = 6;
-        slot->pos.x.fixed  = TO_COORD(54);
-        slot->pos.y.fixed  = TO_COORD(66);
-        slot->pos.z.fixed  = Area_HeightSample(slot->pos.x.fixed, TO_COORD(66)) << 0x10;
+        COORD_SET_INT(slot->pos.x, 54);
+        COORD_SET_INT(slot->pos.y, 66);
+        slot->pos.z.fixed = Area_HeightSample(slot->pos.x.fixed, TO_COORD(66)) << 0x10;
     }
 }
 

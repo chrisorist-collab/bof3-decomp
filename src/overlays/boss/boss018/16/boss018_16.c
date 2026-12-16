@@ -197,7 +197,7 @@ MATCH static void Boss_CollapseDodai(void) {
     } else {
         Boss_SetDodaiTiles(0, 2);
     }
-    g_BattleEnemyBattlers[0].pos.z.part.integer =
+    COORD_INT(g_BattleEnemyBattlers[0].pos.z) =
         Area_HeightSample(g_BattleEnemyBattlers[0].pos.x.fixed, g_BattleEnemyBattlers[0].pos.y.fixed);
     COORD_INT(g_Game.members[0].pos.z) =
         Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed);
@@ -472,7 +472,7 @@ MATCH static void Boss_SyncDodaiTiles(void) {
             Boss_SetDodaiTiles(0, 0);
         }
     }
-    g_BattleEnemyBattlers[0].pos.z.part.integer =
+    COORD_INT(g_BattleEnemyBattlers[0].pos.z) =
         Area_HeightSample(g_BattleEnemyBattlers[0].pos.x.fixed, g_BattleEnemyBattlers[0].pos.y.fixed);
     COORD_INT(g_Game.members[0].pos.z) =
         Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed);

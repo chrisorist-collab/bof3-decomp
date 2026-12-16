@@ -31,12 +31,10 @@ MATCH static void BMagic_FirebreathStart(void) {
     u8           slot;
 
     BMAGIC_CLEAR_EFFECTS(i);
-    SELF(PartyMember)->facing          = g_BattleEffectBattler->facing;
-    battler                            = g_BattleEffectBattler;
-    task                               = SELF(PartyMember);
-    task->pos.x.fixed                  = battler->pos.x.fixed;
-    task->pos.y.fixed                  = battler->pos.y.fixed;
-    task->pos.z.fixed                  = battler->pos.z.fixed;
+    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+    battler                   = g_BattleEffectBattler;
+    task                      = SELF(PartyMember);
+    COORD3_COPY(task->pos, battler->pos);
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 50);
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
@@ -308,8 +306,7 @@ MATCH static void BMagic_FirebreathMoteDrawFlare(void) {
         prim                      = GFX_BeginPolyG3(1);
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = 0;
-        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
-        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
+        copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[2]);
         setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
                   FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;

@@ -220,7 +220,7 @@ MATCH void Scene_RunRadioTuning(void) {
                 g_SpawnedActors[index].type         = 0x7F;
                 g_SpawnedActors[index].pos.x.fixed  = 0x98000;
                 g_SpawnedActors[index].pos.y.fixed  = 0x68000;
-                g_SpawnedActors[index].pos.z.fixed  = TO_COORD(3840);
+                COORD_SET_INT(g_SpawnedActors[index].pos.z, 3840);
             }
             g_ScenarioState.timer    = 40;
             g_ScenarioState.sub_step = 0xD;

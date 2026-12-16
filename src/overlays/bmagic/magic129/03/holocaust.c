@@ -81,13 +81,9 @@ MATCH static void BMagic_HolocaustBeamAim(void) {
     SELF(PartyMember)->arg.count = count;
     if (!(count & BYTE_MASK)) {
         if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-            SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->pick.battler].pos.x.fixed;
-            SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->pick.battler].pos.y.fixed;
-            SELF(PartyMember)->pos.z.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->pick.battler].pos.z.fixed;
+            COORD3_COPY(SELF(PartyMember)->pos, g_BattleEnemyBattlers[SELF(PartyMember)->pick.battler].pos);
         } else {
-            SELF(PartyMember)->pos.x.fixed = g_Game.members[SELF(PartyMember)->pick.battler].pos.x.fixed;
-            SELF(PartyMember)->pos.y.fixed = g_Game.members[SELF(PartyMember)->pick.battler].pos.y.fixed;
-            SELF(PartyMember)->pos.z.fixed = g_Game.members[SELF(PartyMember)->pick.battler].pos.z.fixed;
+            COORD3_COPY(SELF(PartyMember)->pos, g_Game.members[SELF(PartyMember)->pick.battler].pos);
         }
         SELF(PartyMember)->pos.x.fixed += TO_COORD(1);
         Battle_ProjectRange();

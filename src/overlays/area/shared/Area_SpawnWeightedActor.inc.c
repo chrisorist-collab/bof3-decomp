@@ -32,8 +32,8 @@ pick_weight:
         }
     }
     if (count < 8) {
-        pick                             = rand();
-        g_Actors[count].pos.x.fixed      = TO_COORD(g_AreaSpawnPositions[pick & 7].x);
+        pick = rand();
+        COORD_SET_INT(g_Actors[count].pos.x, g_AreaSpawnPositions[pick & 7].x);
         y                                = g_AreaSpawnPositions[pick & 7].y << 16;
         g_Actors[count].pos.y.fixed      = y;
         COORD_INT(g_Actors[count].pos.z) = Area_HeightSample(g_Actors[count].pos.x.fixed, y);

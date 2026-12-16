@@ -146,10 +146,8 @@ MATCH void BMagic_TempestGustLaunch(void) {
     s32  phase;
 
     if (--SELF(PartyMember)->arg.count == 0) {
-        SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+        SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+        COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
         Battle_ProjectRange();
         angle_cell  = &g_ScratchPad.cells.words[1];
         phase       = (SELF(PartyMember)->param.timer & 7) << 8;

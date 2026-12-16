@@ -337,10 +337,10 @@ MATCH void Area_BalconyDrawBanner(void) {
 
 /* func_801F38F4 */
 MATCH static void Area_PlaceAtStart(void) {
-    SELF(Actor)->pos.x.fixed    = TO_COORD(18);
-    g_AreaCamera.scroll_x.fixed = TO_COORD(18);
-    SELF(Actor)->pos.y.fixed    = TO_COORD(36);
-    g_AreaCamera.scroll_y.fixed = TO_COORD(36);
+    COORD_SET_INT(SELF(Actor)->pos.x, 18);
+    COORD_SET_INT(g_AreaCamera.scroll_x, 18);
+    COORD_SET_INT(SELF(Actor)->pos.y, 36);
+    COORD_SET_INT(g_AreaCamera.scroll_y, 36);
     Area_InitMapRenderer();
     COORD_INT(SELF(Actor)->pos.z) = 0x1220;
     Area_ScrollAdvance(4640);

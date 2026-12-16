@@ -19,10 +19,8 @@ MATCH void Area_SceneInit(void) {
     SELF(Actor)->param.value               = g_Game.members[0].status.field.flags.unsigned_value;
     LOBU(g_Game.current->u.turn.hp_change) = 3; /* FAKE: retail stores the byte. */
     work                                   = SELF(Actor);
-    work->pos.x.fixed                      = g_Game.members[0].pos.x.fixed;
-    work->pos.y.fixed                      = g_Game.members[0].pos.y.fixed;
-    work->pos.z.fixed                      = g_Game.members[0].pos.z.fixed;
-    work->header.mode                      = work->header.mode + 1;
+    COORD3_COPY(work->pos, g_Game.members[0].pos);
+    work->header.mode = work->header.mode + 1;
 }
 
 /* func_80167428 */

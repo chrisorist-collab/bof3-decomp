@@ -264,9 +264,7 @@ MATCH void Actor_DebrisBurstStart(void) {
             g_SpawnedActors[index].header.step  = 2;
             g_SpawnedActors[index].area_slot    = i;
             work                                = SELF(Actor);
-            g_SpawnedActors[index].pos.x.fixed  = work->pos.x.fixed;
-            g_SpawnedActors[index].pos.y.fixed  = work->pos.y.fixed;
-            g_SpawnedActors[index].pos.z.fixed  = work->pos.z.fixed;
+            COORD3_COPY(g_SpawnedActors[index].pos, work->pos);
         }
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 12));
@@ -468,9 +466,7 @@ MATCH void Actor_DebrisRainSpawn(void) {
             g_SpawnedActors[index].header.mode  = 2;
             g_SpawnedActors[index].header.step  = 2;
             work                                = SELF(Actor);
-            g_SpawnedActors[index].pos.x.fixed  = work->pos.x.fixed;
-            g_SpawnedActors[index].pos.y.fixed  = work->pos.y.fixed;
-            g_SpawnedActors[index].pos.z.fixed  = work->pos.z.fixed;
+            COORD3_COPY(g_SpawnedActors[index].pos, work->pos);
         }
         SELF(Actor)->counter -= 1;
         if (SELF(Actor)->counter == 0) {

@@ -58,9 +58,9 @@ MATCH static void Area_BeamBarrierHurtParty(void) {
     u8 i;
 
     for (i = 0; i < 8; i++) {
-        SELF(Actor)->pos.x.fixed = TO_COORD(g_AreaMomoTowerOutsideBarrierXs[i]);
-        SELF(Actor)->pos.y.fixed = TO_COORD(16);
-        code                     = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, TO_COORD(16), 0);
+        COORD_SET_INT(SELF(Actor)->pos.x, g_AreaMomoTowerOutsideBarrierXs[i]);
+        COORD_SET_INT(SELF(Actor)->pos.y, 16);
+        code = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, TO_COORD(16), 0);
         if (code != 0xFF && (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 &&
             g_GameRequest == GAME_REQUEST_IDLE) {
             Actor_StartMemberFloorDamage(code, 2);

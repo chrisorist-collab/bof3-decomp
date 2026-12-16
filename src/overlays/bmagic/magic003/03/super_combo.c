@@ -158,10 +158,8 @@ MATCH void BMagic_SuperComboShowHitCount(void) {
 
 /* func_801EF12C */
 MATCH void BMagic_SuperComboStartAttack(void) {
-    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+    COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(0xC, 2);
@@ -407,11 +405,9 @@ MATCH static void BMagic_SuperComboHitImageStart(void) {
     timer                        = SELF(PartyMember)->arg.count - 1;
     SELF(PartyMember)->arg.count = timer;
     if (!(timer & BYTE_MASK)) {
-        actor                          = g_BattleSelectedActor;
-        SELF(PartyMember)->facing      = actor->facing;
-        SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
+        actor                     = g_BattleSelectedActor;
+        SELF(PartyMember)->facing = actor->facing;
+        COORD3_COPY(SELF(PartyMember)->pos, actor->pos);
         Battle_ProjectRange();
         SELF(PartyMember)->draw_layer   = 0;
         SELF(PartyMember)->sheet_page   = 0x1D;

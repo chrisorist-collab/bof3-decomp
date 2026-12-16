@@ -99,13 +99,9 @@ MATCH void BMagic_HowlingChildUpdate(void){
 /* func_801EF238 */
 MATCH void BMagic_HowlingChildStart(void) {
     if (g_Battle.target_selector & BATTLE_TARGET_ENEMY_SIDE) {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->param.timer].pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->param.timer].pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed = g_BattleEnemyBattlers[SELF(PartyMember)->param.timer].pos.z.fixed;
+        COORD3_COPY(SELF(PartyMember)->pos, g_BattleEnemyBattlers[SELF(PartyMember)->param.timer].pos);
     } else {
-        SELF(PartyMember)->pos.x.fixed = g_Game.members[SELF(PartyMember)->param.timer].pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed = g_Game.members[SELF(PartyMember)->param.timer].pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed = g_Game.members[SELF(PartyMember)->param.timer].pos.z.fixed;
+        COORD3_COPY(SELF(PartyMember)->pos, g_Game.members[SELF(PartyMember)->param.timer].pos);
     }
     SELF(PartyMember)->scale.x    = COORD_ONE;
     SELF(PartyMember)->scale.y    = COORD_ONE;

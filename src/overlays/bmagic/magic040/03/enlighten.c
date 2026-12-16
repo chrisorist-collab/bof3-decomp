@@ -103,10 +103,8 @@ MATCH static void BMagic_EnlightenRaysUpdate(void) {
 
 /* func_801EF074 */
 MATCH static void BMagic_EnlightenRaysPlace(void) {
-    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+    COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
     BMagic_EnlightenAnchorToActor(g_Self);
     SELF(PartyMember)->arg.count = 0;
     SELF(PartyMember)->timer     = 0;
@@ -139,10 +137,8 @@ MATCH static void BMagic_EnlightenRingUpdate(void) {
 
 /* func_801EF2D8 */
 MATCH static void BMagic_EnlightenRingStart(void) {
-    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+    COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
     BMagic_EnlightenAnchorToActor(g_Self);
     SELF(PartyMember)->param.timer = 11;
     SELF(PartyMember)->arg.count   = 0;

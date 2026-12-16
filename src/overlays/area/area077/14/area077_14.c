@@ -460,9 +460,7 @@ MATCH static void Area_LighthouseTrailFollow(void) {
         g_AreaLighthouseTrailSpinActive = 1;
     }
     if (task->vel.x >= 0x5B) {
-        task->pos.x.fixed = g_ActorSlot1Pos.x.fixed;
-        task->pos.y.fixed = g_ActorSlot1Pos.y.fixed;
-        task->pos.z.fixed = g_ActorSlot1Pos.z.fixed;
+        COORD3_COPY(task->pos, g_ActorSlot1Pos);
     }
     Area_LighthouseTrailPush();
     Area_LighthouseDrawTrail();
@@ -546,8 +544,8 @@ MATCH static void Area_DispatchMode(void) {
 
 /* func_801F4078 */
 MATCH static void Area_LighthouseCrackleStart(void) {
-    SELF(Actor)->pos.x.fixed = TO_COORD(116);
-    SELF(Actor)->pos.y.fixed = TO_COORD(6);
+    COORD_SET_INT(SELF(Actor)->pos.x, 116);
+    COORD_SET_INT(SELF(Actor)->pos.y, 6);
     {
         Coord sample_x = {SELF(Actor)->pos.x.fixed};
         Coord sample_y = {SELF(Actor)->pos.y.fixed};

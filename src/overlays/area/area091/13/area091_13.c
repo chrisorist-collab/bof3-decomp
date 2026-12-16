@@ -142,7 +142,7 @@ MATCH void Area_ShrineExpandLightAndPan(void) {
         }
         Scene_SetupParty(value);
         g_AreaCamera.scroll_x.fixed = TO_COORD(31) + COORD_HALF;
-        g_AreaCamera.scroll_y.fixed = TO_COORD(26);
+        COORD_SET_INT(g_AreaCamera.scroll_y, 26);
         SELF_SET(actor);
         g_AreaCameraSpeed = 0x20;
         actor->vars[1] += 1;
@@ -161,10 +161,10 @@ MATCH void Area_ShrineClearPaletteAndReveal(void) {
     u16*   colors;
 
     if (g_AreaCameraMoving == 0) {
-        task                   = SELF(Actor);
-        task->pos.x.fixed      = TO_COORD_HALF(31);
-        task->voice_flags.raw  = 0;
-        task->pos.y.fixed      = TO_COORD(26);
+        task                  = SELF(Actor);
+        task->pos.x.fixed     = TO_COORD_HALF(31);
+        task->voice_flags.raw = 0;
+        COORD_SET_INT(task->pos.y, 26);
         COORD_INT(task->pos.z) = -0x100;
         task->header.flags &= ~ACTOR_FLAG_HIDDEN;
         SELF(Actor)->vars[1]++;

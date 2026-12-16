@@ -27,10 +27,10 @@ MATCH void Scene_CharacterSwapRun(void) {
                     actor->type         = 0x88;
                     actor->area_slot    = 1;
                     actor->pos.y.fixed  = 0x220000;
-                    actor->pos.z.fixed  = TO_COORD(0x800);
-                    actor->vx           = 0x3F8000;
-                    actor->selection    = 0x220000;
-                    actor->vz           = TO_COORD(0x600);
+                    COORD_SET_INT(actor->pos.z, 0x800);
+                    actor->vx        = 0x3F8000;
+                    actor->selection = 0x220000;
+                    actor->vz        = TO_COORD(0x600);
                 }
                 g_ScenarioState.timer    = 32;
                 g_ScenarioState.sub_step = 2;

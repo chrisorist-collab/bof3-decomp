@@ -194,9 +194,7 @@ MATCH void BMagic_ChargeLeadStart(void) {
     }
     SELF(PartyMember)->clut_select = g_BattleEffectBattler->clut_select;
     SELF(PartyMember)->rotation    = 1;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
 }
 
 /* func_801EFB90 */
@@ -273,10 +271,8 @@ MATCH void BMagic_ChargeLeadStretch(void) {
     COORD_INT(SELF(PartyMember)->pos.z) = (u16)COORD_INT(SELF(PartyMember)->pos.z) + 0x20;
     SELF(PartyMember)->arg.count        = timer;
     if (timer == 0) {
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
-        SELF(PartyMember)->arg.count   = 8;
+        COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
+        SELF(PartyMember)->arg.count = 8;
         SELF(PartyMember)->header.step += 1;
     }
 }
@@ -324,9 +320,7 @@ MATCH void BMagic_ChargeTrailStart(void) {
         } else {
             SELF(PartyMember)->header.step += 2;
         }
-        SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-        SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-        SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+        COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
     }
 }
 
@@ -743,8 +737,7 @@ MATCH static void BMagic_DrawShadow(void) {
         prim                      = GFX_BeginPolyG3(1);
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = 0;
-        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
-        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
+        copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[2]);
         setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 9), g_ScratchPad.cells.halves[0]),
                   FIXED_MUL(rcos(i << 9), g_ScratchPad.cells.halves[0]), 0);
         g_ScratchPadVectors[1].vz = 0;

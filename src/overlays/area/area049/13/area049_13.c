@@ -19,7 +19,7 @@ MATCH void Area_SparkUpdateMode(void) {
 MATCH static void Area_SparkStart(void) {
     SELF(Actor)->pos.x.fixed = TO_COORD(11) + COORD_HALF;
     SELF(Actor)->pos.y.fixed = TO_COORD(84) + COORD_HALF;
-    SELF(Actor)->pos.z.fixed = TO_COORD(256);
+    COORD_SET_INT(SELF(Actor)->pos.z, 256);
     Area_SparkScatter();
     SELF(Actor)->header.mode += 1;
 }
@@ -357,7 +357,7 @@ MATCH static void Area_SpawnShardsOnFlag(void) {
             g_SpawnedActors[slot].type         = 0x6E;
             g_SpawnedActors[slot].pos.x.fixed  = g_AreaPlantShardSpawnOffsets[COORD_INT(SELF(Actor)->pos.x)].x;
             g_SpawnedActors[slot].pos.y.fixed  = g_AreaPlantShardSpawnOffsets[COORD_INT(SELF(Actor)->pos.x)].y;
-            g_SpawnedActors[slot].pos.z.fixed  = TO_COORD(1920);
+            COORD_SET_INT(g_SpawnedActors[slot].pos.z, 1920);
         }
         slot = Actor_FindFreeSpawned() & BYTE_MASK;
         if (slot != GAME_NONE) {

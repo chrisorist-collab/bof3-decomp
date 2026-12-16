@@ -18,10 +18,8 @@ static u8   Scene_UpdateScanBars(s32 y);
 MATCH void Scene_Scenario15SparksStart(void) {
     Actor* work;
 
-    work              = SELF(Actor);
-    work->pos.x.fixed = g_Game.members[0].pos.x.fixed;
-    work->pos.y.fixed = g_Game.members[0].pos.y.fixed;
-    work->pos.z.fixed = g_Game.members[0].pos.z.fixed;
+    work = SELF(Actor);
+    COORD3_COPY(work->pos, g_Game.members[0].pos);
     Scene_Scenario15SparksClear();
     Scene_Scenario15SparksSeed();
     work        = SELF(Actor);
@@ -134,7 +132,7 @@ MATCH static void Scene_Scenario15BeamStart(void) {
     MATRIX  camera;
 
     SELF(Actor)->pos.x.fixed = TO_COORD(24) + COORD_HALF;
-    SELF(Actor)->pos.y.fixed = TO_COORD(18);
+    COORD_SET_INT(SELF(Actor)->pos.y, 18);
     SELF(Actor)->pos.z.fixed =
         TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed)) + TO_COORD(0x800);
     SELF(Actor)->screen_x = 0x80;

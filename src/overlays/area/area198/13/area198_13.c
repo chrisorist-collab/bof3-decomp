@@ -299,8 +299,8 @@ MATCH static void Area_MyriaSpawnDebrisActor(void) {
             x = RANDOM_MOD(14) + 0x10;
             y = RANDOM_MOD(25) + 0xB;
         } while (x - 0x15 < 5 && y - 0x10 < 5);
-        SELF(Actor)->pos.x.fixed = TO_COORD(x);
-        SELF(Actor)->pos.y.fixed = TO_COORD(y);
+        COORD_SET_INT(SELF(Actor)->pos.x, x);
+        COORD_SET_INT(SELF(Actor)->pos.y, y);
     }
     SELF_SET(work);
     work->param.value += 1;
@@ -335,9 +335,7 @@ MATCH static void Area_StartPaletteAlt(void) {
 
 /* func_801F3A68 */
 MATCH static void Area_MyriaPartAttachStart(void) {
-    SELF(Actor)->pos.x.fixed = g_Actors[SELF(Actor)->option_flags].pos.x.fixed;
-    SELF(Actor)->pos.y.fixed = g_Actors[SELF(Actor)->option_flags].pos.y.fixed;
-    SELF(Actor)->pos.z.fixed = g_Actors[SELF(Actor)->option_flags].pos.z.fixed;
+    COORD3_COPY(SELF(Actor)->pos, g_Actors[SELF(Actor)->option_flags].pos);
     Area_SceneSelectRecord(g_AreaMyriaFightPartOffsets[SELF(Actor)->vars[3]].seed.scene_id);
     SELF(Actor)->scale_flag   = 1;
     SELF(Actor)->active_flags = 0;

@@ -106,13 +106,13 @@ MATCH static void Area_StartLoopElevator(s32 state) {
     g_AreaCameraAngle.vy = 0;
     mode                 = 1;
     if ((u8)state == 0) {
-        g_PartyActors[0].pos.x.fixed  = TO_COORD(4) + COORD_HALF;
-        g_AreaFocus.y.fixed           = TO_COORD(10);
+        g_PartyActors[0].pos.x.fixed = TO_COORD(4) + COORD_HALF;
+        COORD_SET_INT(g_AreaFocus.y, 10);
         g_PartyActors[0].script_index = 1;
         mode                          = 0;
     } else {
-        g_PartyActors[0].pos.x.fixed  = TO_COORD(4) + COORD_HALF;
-        g_AreaFocus.y.fixed           = TO_COORD(100);
+        g_PartyActors[0].pos.x.fixed = TO_COORD(4) + COORD_HALF;
+        COORD_SET_INT(g_AreaFocus.y, 100);
         g_PartyActors[0].script_index = 2;
     }
     Area_ScrollStartRoute(mode);

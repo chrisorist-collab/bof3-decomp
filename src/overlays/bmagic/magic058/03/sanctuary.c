@@ -164,13 +164,9 @@ MATCH void BMagic_SanctuaryMoteWait(void) {
         work = SELF(PartyMember);
         /* kept: retail reloads the battler row at each access; a PartyMember* local changes the bytes. */
         if (BATTLER_IS_PLAYER(work->param.timer)) {
-            work->pos.x.fixed = g_Game.members[work->param.timer].pos.x.fixed;
-            work->pos.y.fixed = g_Game.members[work->param.timer].pos.y.fixed;
-            work->pos.z.fixed = g_Game.members[work->param.timer].pos.z.fixed;
+            COORD3_COPY(work->pos, g_Game.members[work->param.timer].pos);
         } else {
-            work->pos.x.fixed = ENEMY_COMBATANT(work->param.timer).pos.x.fixed;
-            work->pos.y.fixed = ENEMY_COMBATANT(work->param.timer).pos.y.fixed;
-            work->pos.z.fixed = ENEMY_COMBATANT(work->param.timer).pos.z.fixed;
+            COORD3_COPY(work->pos, ENEMY_COMBATANT(work->param.timer).pos);
         }
         SELF(PartyMember)->vars[0] = 16;
         SELF(PartyMember)->vars[3] = 16;

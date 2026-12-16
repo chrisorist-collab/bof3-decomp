@@ -655,12 +655,12 @@ MATCH void Scene_RunColonyPortal(void) {
         case 12:
             state = &g_GameRequest;
             if (*state != GAME_REQUEST_MESSAGE) {
-                g_AreaScrollTargetX     = TO_COORD(10);
-                x                       = g_AreaScrollTargetX;
-                g_AreaScrollTargetY     = TO_COORD(98);
-                y                       = g_AreaScrollTargetY;
-                g_PartyPos.x.fixed      = TO_COORD(10);
-                g_PartyPos.y.fixed      = TO_COORD(98);
+                g_AreaScrollTargetX = TO_COORD(10);
+                x                   = g_AreaScrollTargetX;
+                g_AreaScrollTargetY = TO_COORD(98);
+                y                   = g_AreaScrollTargetY;
+                COORD_SET_INT(g_PartyPos.x, 10);
+                COORD_SET_INT(g_PartyPos.y, 98);
                 COORD_INT(g_PartyPos.z) = Area_HeightSample(x, y);
                 Area_InitMapRenderer();
                 UI_MessageStartArea(MSG_SCENA13_025);

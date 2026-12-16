@@ -23,19 +23,15 @@ MATCH static void BMagic_FrostStart(void) {
     PartyMember* actor;
     u32          effect_slot;
 
-    actor                                     = g_Battle.selected_actor;
-    SELF(PartyMember)->pos.x.fixed            = actor->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed            = actor->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed            = actor->pos.z.fixed;
+    actor = g_Battle.selected_actor;
+    COORD3_COPY(SELF(PartyMember)->pos, actor->pos);
     SELF(PartyMember)->screen_x.value         = actor->screen_x.value;
     SELF(PartyMember)->screen_y.value         = actor->screen_y.value - 16;
     effect_slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 21) & BYTE_MASK;
     g_BattleEffects[effect_slot].target.party = SELF(PartyMember);
     g_BattleEffects[effect_slot].facing       = actor->facing;
-    g_BattleEffects[effect_slot].pos.x.fixed  = actor->pos.x.fixed;
-    g_BattleEffects[effect_slot].pos.y.fixed  = actor->pos.y.fixed;
-    g_BattleEffects[effect_slot].pos.z.fixed  = actor->pos.z.fixed;
-    SELF(PartyMember)->param.timer            = 0;
+    COORD3_COPY(g_BattleEffects[effect_slot].pos, actor->pos);
+    SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode++;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
 }

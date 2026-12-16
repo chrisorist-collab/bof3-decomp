@@ -31,9 +31,7 @@ MATCH void BMagic_PollenStart(void) {
         g_BattleEffects[slot].target.party = work;
         g_BattleEffects[slot].arg.count    = g_BMagicPollenMoteDelays[i] + 1;
         g_BattleEffects[slot].facing       = SELF(PartyMember)->facing;
-        g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
-        g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
-        g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
+        COORD3_COPY(g_BattleEffects[slot].pos, SELF(PartyMember)->pos);
         SELF(PartyMember)->param.timer += 1;
         i++;
     } while (i < 10);

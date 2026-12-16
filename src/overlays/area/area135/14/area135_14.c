@@ -59,9 +59,7 @@ MATCH void Area_BlackShipBeamDraw(void) {
     work    = SELF(Actor);
     adopted = &g_PartyActors[work->args[0]];
 
-    work->pos.x.fixed = adopted->pos.x.fixed;
-    work->pos.y.fixed = adopted->pos.y.fixed;
-    work->pos.z.fixed = adopted->pos.z.fixed;
+    COORD3_COPY(work->pos, adopted->pos);
     SELF_SET(adopted);
     if (adopted->timer != 0) {
         if (adopted->vel.z < 0) {
@@ -637,9 +635,7 @@ MATCH void Area_BlackShipRouteFromMarker(void) {
 /* func_801F4464 */
 MATCH void Area_BlackShipFollowMarker(void) {
     if (SELF(ScrollActor) != &g_ScrollActor) {
-        SELF(Actor)->pos.x.fixed = g_PartyActors[3].pos.x.fixed;
-        SELF(Actor)->pos.y.fixed = g_PartyActors[3].pos.y.fixed;
-        SELF(Actor)->pos.z.fixed = g_PartyActors[3].pos.z.fixed;
+        COORD3_COPY(SELF(Actor)->pos, g_PartyActors[3].pos);
     } else {
         g_AreaCameraSpeed   = 0x20;
         g_AreaScrollTargetX = g_PartyActors[3].pos.x.fixed;
@@ -900,10 +896,8 @@ MATCH void Area_BlackShipSpawnSearchSpot(void) {
     Area_BlackShipFreeCells();
     work = SELF(Actor);
     Actor_SpawnSearchSpot(g_BlackShipEarlySearchSpotSpawns[g_SaveData.scene_event.selection]);
-    next              = SELF(Actor);
-    next->pos.x.fixed = work->pos.x.fixed;
-    next->pos.y.fixed = work->pos.y.fixed;
-    next->pos.z.fixed = work->pos.z.fixed;
+    next = SELF(Actor);
+    COORD3_COPY(next->pos, work->pos);
     SELF_SET(work);
     Actor_ShatterStart();
     SELF(Actor)->counter = SELF(Actor)->timer;

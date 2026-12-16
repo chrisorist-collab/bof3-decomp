@@ -42,9 +42,7 @@ MATCH static void Boss_EndMinerForemanBattle(void) {
     Script_Select(1);
     SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[1].script_pc;
     SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[1].frame_cells;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEnemyBattlers[1].pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = g_BattleEnemyBattlers[1].pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEnemyBattlers[1].pos.z.fixed;
+    COORD3_COPY(SELF(PartyMember)->pos, g_BattleEnemyBattlers[1].pos);
 }
 
 /* D_800C2720 */

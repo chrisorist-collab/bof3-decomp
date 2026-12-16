@@ -97,8 +97,8 @@ MATCH void Scene_RunBoumoreBurst(void) {
                     staged_index                              = *staged_slot;
                     g_SpawnedActors[staged_index].pos.y.fixed = 0x4F0000;
                     FAKE_BARRIER(); /* FAKE: retain the staged slot reload after y. */
-                    staged_index                              = *staged_slot;
-                    g_SpawnedActors[staged_index].pos.z.fixed = TO_COORD(0x480);
+                    staged_index = *staged_slot;
+                    COORD_SET_INT(g_SpawnedActors[staged_index].pos.z, 0x480);
                 }
                 g_ScenarioState.sub_step = 7;
             }

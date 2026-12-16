@@ -1203,8 +1203,8 @@ MATCH static void Scene_EnterMineWorker(void) {
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x40;
             }
             Party_BattlersHide();
-            g_Game.members[0].pos.x.fixed = TO_COORD(51);
-            g_Game.members[0].pos.y.fixed = TO_COORD(64);
+            COORD_SET_INT(g_Game.members[0].pos.x, 51);
+            COORD_SET_INT(g_Game.members[0].pos.y, 64);
             SYS_SetFlag(g_SceneFlags, 2U);
             return;
         }

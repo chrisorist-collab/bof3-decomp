@@ -13,8 +13,7 @@ static inline void GFX_DrawRingFan(Vec3S32* pos, s16 radius_a, s16 radius_b, u16
 
     Camera_SetMatrix(&camera);
     Camera_ProjectPoint((s32*)pos, &screen);
-    size.vx = radius_a;
-    size.vy = radius_b;
+    setVector2(&size, radius_a, radius_b);
     Game_ProjectWorldPoint(pos, &size, &scale);
     phase = g_FrameCount & 1;
     scale.vx += phase;
@@ -26,13 +25,11 @@ static inline void GFX_DrawRingFan(Vec3S32* pos, s16 radius_a, s16 radius_b, u16
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         setXY0(prim, screen.vx, screen.vy);
-        rot.vx   = FIXED_MUL(scale.vx, rcos(angle));
-        rot.vy   = FIXED_MUL(scale.vy, rsin(angle));
+        setVector2(&rot, FIXED_MUL(scale.vx, rcos(angle)), FIXED_MUL(scale.vy, rsin(angle)));
         prim->x1 = screen.vx + ((rot.vx * rcos(angle_b) - rot.vy * rsin(angle_b)) >> 12);
         prim->y1 = screen.vy + ((rot.vx * rsin(angle_b) + rot.vy * rcos(angle_b)) >> 12);
         angle += ONE / 16;
-        rot.vx   = FIXED_MUL(scale.vx, rcos(angle));
-        rot.vy   = FIXED_MUL(scale.vy, rsin(angle));
+        setVector2(&rot, FIXED_MUL(scale.vx, rcos(angle)), FIXED_MUL(scale.vy, rsin(angle)));
         prim->x2 = screen.vx + ((rot.vx * rcos(angle_b) - rot.vy * rsin(angle_b)) >> 12);
         prim->y2 = screen.vy + ((rot.vx * rsin(angle_b) + rot.vy * rcos(angle_b)) >> 12);
         setRGB0(prim, shade_a, shade_a, phase ? shade_a : 0);

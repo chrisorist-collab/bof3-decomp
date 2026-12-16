@@ -34,12 +34,12 @@ MATCH void Scene_RunWhelpCapture(void) {
                 g_ScriptVarsReq.byte = 0x1E;
                 g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(UI_MODE_FAST_FADE_IN);
-                g_PartyPos.x.fixed             = TO_COORD(47);
-                g_AreaScrollTargetX            = TO_COORD(47);
-                g_PartyPos.y.fixed             = TO_COORD(29);
-                g_AreaScrollTargetCoordY.fixed = TO_COORD(29);
+                COORD_SET_INT(g_PartyPos.x, 47);
+                g_AreaScrollTargetX = TO_COORD(47);
+                COORD_SET_INT(g_PartyPos.y, 29);
+                COORD_SET_INT(g_AreaScrollTargetCoordY, 29);
                 Area_InitMapRenderer();
-                g_PartyPos.z.fixed = TO_COORD(1408);
+                COORD_SET_INT(g_PartyPos.z, 1408);
                 Area_ScrollAdvance(1408);
                 g_AreaCameraAngle.vx     = -778;
                 g_AreaCameraAngle.vz     = 384;
@@ -56,7 +56,7 @@ MATCH void Scene_RunWhelpCapture(void) {
                 countdown = &g_ScenarioState.timer;
                 if (TIMER_EXPIRED(*countdown)) {
                     Area_ScrollStartRoute(2);
-                    g_PartyPos.z.fixed = TO_COORD(1408);
+                    COORD_SET_INT(g_PartyPos.z, 1408);
                     Area_ScrollAdvance(COORD_INT(g_PartyPos.z));
                     slot                        = Actor_FindFreeSpawned();
                     g_ScratchPad.cells.bytes[0] = slot;

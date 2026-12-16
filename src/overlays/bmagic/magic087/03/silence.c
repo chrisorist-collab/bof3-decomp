@@ -340,9 +340,7 @@ MATCH void BMagic_SilenceTriangleRun(void) {
 
 /* func_801EFE04 */
 MATCH static void BMagic_SilenceRiseStart(void) {
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
     if (SELF(PartyMember)->header.mode == 2) {
         SELF(PartyMember)->param.timer = 0;
     } else {

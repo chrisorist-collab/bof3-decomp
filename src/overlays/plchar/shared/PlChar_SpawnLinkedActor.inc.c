@@ -8,8 +8,8 @@ MATCH static void PlChar_SpawnLinkedActor(u8 type, s32 x, s32 y, s32 cell_code) 
         g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
         g_SpawnedActors[slot].type         = 0x34;
         g_SpawnedActors[slot].header.mode  = type;
-        g_SpawnedActors[slot].pos.x.fixed  = TO_COORD(x);
-        g_SpawnedActors[slot].pos.y.fixed  = TO_COORD(y);
+        COORD_SET_INT(g_SpawnedActors[slot].pos.x, x);
+        COORD_SET_INT(g_SpawnedActors[slot].pos.y, y);
         COORD_INT(g_SpawnedActors[slot].pos.z) =
             Area_HeightSample(g_SpawnedActors[slot].pos.x.fixed, g_SpawnedActors[slot].pos.y.fixed) + 0x200;
         g_SpawnedActors[slot].link = 1;

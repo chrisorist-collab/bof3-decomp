@@ -36,11 +36,9 @@ MATCH static void BMagic_WardOfLightStart(void) {
     u8           i;
 
     BMAGIC_CLEAR_EFFECTS(i);
-    actor                          = g_BattleSelectedActor;
-    SELF(PartyMember)->facing      = actor->facing;
-    SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
+    actor                     = g_BattleSelectedActor;
+    SELF(PartyMember)->facing = actor->facing;
+    COORD3_COPY(SELF(PartyMember)->pos, actor->pos);
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 9;
     SELF(PartyMember)->header.mode += 1;

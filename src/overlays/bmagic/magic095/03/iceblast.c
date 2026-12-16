@@ -31,10 +31,8 @@ MATCH void BMagic_IceblastStart(void) {
     actor                             = g_Battle.selected_actor;
     SELF(PartyMember)->screen_x.value = actor->screen_x.value;
     SELF(PartyMember)->screen_y.value = actor->screen_y.value;
-    SELF(PartyMember)->pos.x.fixed    = actor->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed    = actor->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed    = actor->pos.z.fixed;
-    jitter                            = g_BMagicIceblastVertexJitter;
+    COORD3_COPY(SELF(PartyMember)->pos, actor->pos);
+    jitter = g_BMagicIceblastVertexJitter;
     do {
         if RANDOM_MASK (1) {
             *jitter = -RANDOM_MASK(0xF);
@@ -47,12 +45,10 @@ MATCH void BMagic_IceblastStart(void) {
         slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 23);
         g_BattleEffects[slot].target.party = SELF(PartyMember);
         g_BattleEffects[slot].facing       = actor->facing;
-        g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
-        g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
-        g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
-        g_BattleEffects[slot].arg.count    = 48 - i * 4;
-        g_BattleEffects[slot].param.timer  = i;
-        g_BattleEffects[slot].timer        = 0;
+        COORD3_COPY(g_BattleEffects[slot].pos, SELF(PartyMember)->pos);
+        g_BattleEffects[slot].arg.count   = 48 - i * 4;
+        g_BattleEffects[slot].param.timer = i;
+        g_BattleEffects[slot].timer       = 0;
     }
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->arg.count = 0;

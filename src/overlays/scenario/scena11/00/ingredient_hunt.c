@@ -22,11 +22,11 @@ MATCH void Scene_IngredientHuntRun(void) {
             if (index == 0xFF) {
                 break;
             }
-            g_SpawnedActors[index].header.flags                      = ACTOR_FLAG_IN_USE;
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type        = 0x34;
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.x.fixed = TO_COORD(37);
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.y.fixed = TO_COORD(11);
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.z.fixed = TO_COORD(1280);
+            g_SpawnedActors[index].header.flags               = ACTOR_FLAG_IN_USE;
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type = 0x34;
+            COORD_SET_INT(g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.x, 37);
+            COORD_SET_INT(g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.y, 11);
+            COORD_SET_INT(g_SpawnedActors[g_ScratchPad.cells.bytes[0]].pos.z, 1280);
             roll                                                     = RANDOM_MASK(0xF);
             g_SpawnedActors[g_ScratchPad.cells.bytes[0]].header.mode = g_SceneTreeDropModes[roll];
             switch (g_SceneTreeDropModes[roll]) {

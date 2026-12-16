@@ -21,10 +21,8 @@ MATCH static void BMagic_ThunderClapStart(void) {
     task                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     g_BattleEffects[slot].target.party = task;
-    g_BattleEffects[slot].pos.x.fixed  = src->pos.x.fixed;
-    g_BattleEffects[slot].pos.y.fixed  = src->pos.y.fixed;
-    g_BattleEffects[slot].pos.z.fixed  = src->pos.z.fixed;
-    SELF(PartyMember)->param.timer     = 1;
+    COORD3_COPY(g_BattleEffects[slot].pos, src->pos);
+    SELF(PartyMember)->param.timer = 1;
     SND_SEQueueSelection(EMI_SE_ID(SND_BANK_COMMON, 0));
     SELF(PartyMember)->header.mode += 1;
 }

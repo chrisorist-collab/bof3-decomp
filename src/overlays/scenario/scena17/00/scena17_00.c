@@ -837,7 +837,7 @@ MATCH void Scene_EnterSaveMenu(void) {
     Char_RebuildPartyStats();
     g_GameArea.area_id = AREA_ID_DRAGNIER_SURFACE;
     Game_ClearScriptActive();
-    g_Game.members[0].pos.x.fixed             = TO_COORD(15);
+    COORD_SET_INT(g_Game.members[0].pos.x, 15);
     g_Game.members[0].facing                  = FACING_RIGHT;
     g_SaveData.snd_bgm_id                     = 0x6F;
     g_ScenarioState.scenario_id               = SCENARIO_MYRIA_STATION;

@@ -293,25 +293,21 @@ MATCH static void Boss_DrawSpinningSprite(s32 angle) {
     poly->tpage = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 832, 256);
     PSX_SET_NEUTRAL_RGB(poly);
 
-    vec.vx = -(SELF(PartyMember)->vars[0] / 2);
-    vec.vy = -(SELF(PartyMember)->vars[1] / 2);
+    setVector2(&vec, -(SELF(PartyMember)->vars[0] / 2), -(SELF(PartyMember)->vars[1] / 2));
     RotTrans(&vec, &out, &flag);
     setXY0(poly, SELF(PartyMember)->vars[3] + out.vx, SELF(PartyMember)->vars[4] + (out.vy - lift));
 
-    vec.vx = SELF(PartyMember)->vars[0] / 2;
-    vec.vy = -(SELF(PartyMember)->vars[1] / 2);
+    setVector2(&vec, SELF(PartyMember)->vars[0] / 2, -(SELF(PartyMember)->vars[1] / 2));
     RotTrans(&vec, &out, &flag);
     poly->x1 = SELF(PartyMember)->vars[3] + out.vx;
     poly->y1 = SELF(PartyMember)->vars[4] + (out.vy - lift);
 
-    vec.vx = -(SELF(PartyMember)->vars[0] / 2);
-    vec.vy = SELF(PartyMember)->vars[1] / 2;
+    setVector2(&vec, -(SELF(PartyMember)->vars[0] / 2), SELF(PartyMember)->vars[1] / 2);
     RotTrans(&vec, &out, &flag);
     poly->x2 = SELF(PartyMember)->vars[3] + out.vx;
     poly->y2 = SELF(PartyMember)->vars[4] + (out.vy - lift);
 
-    vec.vx = SELF(PartyMember)->vars[0] / 2;
-    vec.vy = SELF(PartyMember)->vars[1] / 2;
+    setVector2(&vec, SELF(PartyMember)->vars[0] / 2, SELF(PartyMember)->vars[1] / 2);
     RotTrans(&vec, &out, &flag);
     poly->x3 = SELF(PartyMember)->vars[3] + out.vx;
     poly->y3 = SELF(PartyMember)->vars[4] + (out.vy - lift);

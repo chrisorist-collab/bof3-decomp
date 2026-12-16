@@ -80,10 +80,12 @@ typedef Coord3 WorldPos;
 
 /* Move `dest` to where `src` stands, one axis at a time. */
 static inline void WorldPos_Copy(WorldPos* dest, WorldPos* src) {
-    dest->x.fixed = src->x.fixed;
-    dest->y.fixed = src->y.fixed;
-    dest->z.fixed = src->z.fixed;
+    COORD3_COPY(*dest, *src);
 }
+
+/* Sets/copies 2D vector components (DVECTOR/SVECTOR/VECTOR/Pos2) without touching pad. */
+#define setVector2(v, _x, _y) ((v)->vx = (_x), (v)->vy = (_y))
+#define copyVector2(v0, v1)   ((v0)->vx = (v1)->vx, (v0)->vy = (v1)->vy)
 
 /* A sprite's horizontal and vertical size, 16.16; 0x10000 is full size. */
 typedef Offset2 SpriteScale;

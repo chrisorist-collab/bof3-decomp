@@ -246,7 +246,7 @@ MATCH static void Area_ZombieDragonDiscUpdate(void) {
 MATCH void Area_ZombieDragonDiscStart(void) {
     Actor* work;
 
-    SELF(Actor)->pos.x.fixed      = TO_COORD(36);
+    COORD_SET_INT(SELF(Actor)->pos.x, 36);
     SELF(Actor)->pos.y.fixed      = TO_COORD(65) + COORD_HALF;
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(SELF(Actor)->pos.x.fixed, TO_COORD(65) + COORD_HALF);
     SELF(Actor)->args[0]          = 0;

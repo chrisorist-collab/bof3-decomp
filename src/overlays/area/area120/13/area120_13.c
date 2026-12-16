@@ -82,11 +82,9 @@ MATCH void Area_GaistTilesCapture(void) {
         GFX_ClearRect(832, 256, 128, 256);
         *slot              = *(SpawnedActor*)&g_Actors[2];
         slot->header.flags = ACTOR_FLAG_IN_USE;
-        slot->pos.x.fixed  = g_Actors[2].pos.x.fixed;
-        slot->pos.y.fixed  = g_Actors[2].pos.y.fixed;
-        slot->pos.z.fixed  = g_Actors[2].pos.z.fixed;
-        slot->screen_x     = g_AreaCliffGaistImageRect.signed_box.x;
-        slot->screen_y     = g_AreaCliffGaistImageRect.signed_box.y;
+        COORD3_COPY(slot->pos, g_Actors[2].pos);
+        slot->screen_x = g_AreaCliffGaistImageRect.signed_box.x;
+        slot->screen_y = g_AreaCliffGaistImageRect.signed_box.y;
         slot->active_flags |= 0x88;
         previous = SELF(Actor);
         SELF_SET(slot);
@@ -258,7 +256,7 @@ MATCH static void Area_GaistInitSparks(void) {
     u8* p;
     u16 i;
 
-    SELF(Actor)->pos.x.fixed = TO_COORD(37);
+    COORD_SET_INT(SELF(Actor)->pos.x, 37);
     SELF(Actor)->pos.y.fixed = TO_COORD(116) + COORD_HALF;
     SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, TO_COORD(116) + COORD_HALF));
     p                        = (u8*)AREA_GAIST_SPARKS;
@@ -363,9 +361,9 @@ MATCH static void Area_GaistPulseUpdate(void) {
 MATCH void Area_GaistPulsePlace(void) {
     s16 index;
 
-    index                    = COORD_INT(SELF(Actor)->pos.x);
-    SELF(Actor)->pos.x.fixed = TO_COORD(g_AreaCliffGaistPulseCells[index].x);
-    SELF(Actor)->pos.y.fixed = TO_COORD(g_AreaCliffGaistPulseCells[index].y);
+    index = COORD_INT(SELF(Actor)->pos.x);
+    COORD_SET_INT(SELF(Actor)->pos.x, g_AreaCliffGaistPulseCells[index].x);
+    COORD_SET_INT(SELF(Actor)->pos.y, g_AreaCliffGaistPulseCells[index].y);
     if (sizeof(void*) == 4) {
         SELF(Actor)->vel.x = (sptr)(D_801EB748 + index * sizeof(EnemyBattler));
     } else {

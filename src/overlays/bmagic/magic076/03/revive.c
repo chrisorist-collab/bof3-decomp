@@ -22,12 +22,10 @@ MATCH void BMagic_ReviveStart(void) {
     u8           slot;
 
     BMAGIC_CLEAR_EFFECTS(i);
-    SELF(PartyMember)->pick.vars   = BMagic_ActionIsNotRaiseDead();
-    actor                          = g_Battle.selected_actor;
-    SELF(PartyMember)->facing      = actor->facing;
-    SELF(PartyMember)->pos.x.fixed = actor->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = actor->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = actor->pos.z.fixed;
+    SELF(PartyMember)->pick.vars = BMagic_ActionIsNotRaiseDead();
+    actor                        = g_Battle.selected_actor;
+    SELF(PartyMember)->facing    = actor->facing;
+    COORD3_COPY(SELF(PartyMember)->pos, actor->pos);
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 60;
     SELF(PartyMember)->timer       = 0;

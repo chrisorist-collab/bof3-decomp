@@ -35,12 +35,18 @@ typedef s8*  MAY_ALIAS s8_cursor_alias;
  * names storage instead and always uses the original field offsets.
  * GCC and Clang classify integer expressions as 1. */
 #if !TARGET_PSX && defined(__BYTE_ORDER__) && defined(__ORDER_BIG_ENDIAN__) && (__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)
+  #define FIXED_16_16_PART_FIELDS \
+      s16 integer;                \
+      u16 fraction;
   #define SCALAR_OFFSET(x, width, fallback)                                                          \
       ((__builtin_classify_type(x) == 1 && sizeof(x) >= (width)) ? sizeof(x) - (width) : (fallback))
   #define LOW_PART(type, x) (*(type*)((u8*)&(x) + SCALAR_OFFSET(x, sizeof(type), 0U)))
   #define HIGH_HALF(x)      (*(s16_alias*)((u8*)&(x) + SCALAR_OFFSET(x, sizeof(u32), sizeof(u16))))
   #define HIGH_HALF_U(x)    (*(u16_alias*)((u8*)&(x) + SCALAR_OFFSET(x, sizeof(u32), sizeof(u16))))
 #else
+  #define FIXED_16_16_PART_FIELDS \
+      u16 fraction;               \
+      s16 integer;
   #define LOW_PART(type, x) (*(type*)&(x))
   #define HIGH_HALF(x)      (((s16_alias*)&(x))[1])
   #define HIGH_HALF_U(x)    (((u16_alias*)&(x))[1])

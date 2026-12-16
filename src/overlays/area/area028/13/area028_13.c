@@ -576,7 +576,7 @@ MATCH static void Area_SpawnRingEffect(void) {
     slot               = &g_SpawnedActors[actor_slot];
     slot->header.flags = ACTOR_FLAG_IN_USE;
     slot->type         = 0x40;
-    slot->pos.x.fixed  = TO_COORD(21);
-    slot->pos.y.fixed  = TO_COORD(91);
-    slot->pos.z.fixed  = TO_COORD(Area_HeightSample(slot->pos.x.fixed, TO_COORD(91)));
+    COORD_SET_INT(slot->pos.x, 21);
+    COORD_SET_INT(slot->pos.y, 91);
+    slot->pos.z.fixed = TO_COORD(Area_HeightSample(slot->pos.x.fixed, TO_COORD(91)));
 }

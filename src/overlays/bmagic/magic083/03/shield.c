@@ -40,9 +40,7 @@ MATCH static void BMagic_ShieldStart(void) {
                 g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
                 g_BattleEffects[slot].param.timer  = count;
                 g_BattleEffects[slot].arg.count    = (count * 16) + 1;
-                g_BattleEffects[slot].pos.x.fixed  = g_BattleEnemyBattlers[i].pos.x.fixed;
-                g_BattleEffects[slot].pos.y.fixed  = g_BattleEnemyBattlers[i].pos.y.fixed;
-                g_BattleEffects[slot].pos.z.fixed  = g_BattleEnemyBattlers[i].pos.z.fixed;
+                COORD3_COPY(g_BattleEffects[slot].pos, g_BattleEnemyBattlers[i].pos);
                 SELF(PartyMember)->param.timer++;
                 count++;
             }
@@ -58,9 +56,7 @@ MATCH static void BMagic_ShieldStart(void) {
                 g_BattleEffects[slot].pick.variant = SELF(PartyMember)->pick.variant;
                 g_BattleEffects[slot].param.timer  = count;
                 g_BattleEffects[slot].arg.count    = (count * 16) + 1;
-                g_BattleEffects[slot].pos.x.fixed  = g_Game.members[i].pos.x.fixed;
-                g_BattleEffects[slot].pos.y.fixed  = g_Game.members[i].pos.y.fixed;
-                g_BattleEffects[slot].pos.z.fixed  = g_Game.members[i].pos.z.fixed;
+                COORD3_COPY(g_BattleEffects[slot].pos, g_Game.members[i].pos);
                 SELF(PartyMember)->param.timer++;
                 count++;
             }

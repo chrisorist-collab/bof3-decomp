@@ -192,8 +192,7 @@ MATCH static void BMagic_NotingDrawShadow(void) {
         prim                      = GFX_BeginPolyG3(1);
         g_ScratchPadVectors[0].vx = 0;
         g_ScratchPadVectors[0].vy = 0;
-        g_ScratchPadVectors[1].vx = g_ScratchPadVectors[2].vx;
-        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy;
+        copyVector2(&g_ScratchPadVectors[1], &g_ScratchPadVectors[2]);
         setVector(&g_ScratchPadVectors[2], FIXED_MUL(rsin(i << 7), s_BMagicNotingRadius),
                   FIXED_MUL(rcos(i << 7), s_BMagicNotingRadius), 0);
         g_ScratchPadVectors[1].vz = 0;

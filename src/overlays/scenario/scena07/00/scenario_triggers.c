@@ -158,13 +158,13 @@ MATCH void Scene_RunAngelTower(void) {
                 actor->area_slot   = 0;
                 actor->pos.x.fixed = 0x170000;
                 actor->pos.y.fixed = 0x3F0000;
-                actor->pos.z.fixed = TO_COORD(0x5C0);
-                actor->vx          = 0x10000;
-                actor->vz          = -0x200000;
-                actor->counter_18  = 0x2D0000;
-                actor->selection   = 0;
-                actor->counter_1C  = 0x3F0000;
-                actor->gravity     = TO_COORD(0x300);
+                COORD_SET_INT(actor->pos.z, 0x5C0);
+                actor->vx         = 0x10000;
+                actor->vz         = -0x200000;
+                actor->counter_18 = 0x2D0000;
+                actor->selection  = 0;
+                actor->counter_1C = 0x3F0000;
+                actor->gravity    = TO_COORD(0x300);
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
                 g_ScenarioState.timer    = 120;
@@ -175,11 +175,11 @@ MATCH void Scene_RunAngelTower(void) {
         case 23: {
             SpawnedActor* actor;
             if (g_ScenarioState.timer == 0) {
-                actor                    = Scene_SpawnTowerEffect(9);
-                actor->area_slot         = 1;
-                actor->pos.x.fixed       = 0x2D0000;
-                actor->pos.y.fixed       = 0x410000;
-                actor->pos.z.fixed       = TO_COORD(0x300);
+                actor              = Scene_SpawnTowerEffect(9);
+                actor->area_slot   = 1;
+                actor->pos.x.fixed = 0x2D0000;
+                actor->pos.y.fixed = 0x410000;
+                COORD_SET_INT(actor->pos.z, 0x300);
                 actor->vx                = -0x10000;
                 actor->selection         = 0;
                 actor->vz                = 0;

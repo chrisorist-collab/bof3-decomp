@@ -19,10 +19,8 @@ static void Area_SparksInit(void);
 MATCH void Area_SparksStart(void) {
     Actor* work;
 
-    work              = SELF(Actor);
-    work->pos.x.fixed = g_Game.members[0].pos.x.fixed;
-    work->pos.y.fixed = g_Game.members[0].pos.y.fixed;
-    work->pos.z.fixed = g_Game.members[0].pos.z.fixed;
+    work = SELF(Actor);
+    COORD3_COPY(work->pos, g_Game.members[0].pos);
     Area_SparksInit();
     Area_SparkEmittersSeed();
     work = SELF(Actor);

@@ -240,8 +240,8 @@ MATCH static void Area_GarrFightBeginWalk(void) {
     g_AreaCameraHeightDelta = 0;
     SELF(Actor)->vel.z      = 0;
     g_ScriptState->flags |= 0x40;
-    g_AreaScrollTargetY      = TO_COORD(62);
-    SELF(Actor)->pos.y.fixed = TO_COORD(62);
+    g_AreaScrollTargetY = TO_COORD(62);
+    COORD_SET_INT(SELF(Actor)->pos.y, 62);
 }
 
 /* func_801F37C0 */
@@ -257,10 +257,8 @@ MATCH static void Area_GarrFightFollowGarr(void) {
     }
     for (i = 0; i < g_PartySize; i++) {
         if (g_Game.members[i].chr.character_id == CHAR_ID_GARR) {
-            work              = SELF(Actor);
-            work->pos.x.fixed = g_Game.members[i].pos.x.fixed;
-            work->pos.y.fixed = g_Game.members[i].pos.y.fixed;
-            work->pos.z.fixed = g_Game.members[i].pos.z.fixed;
+            work = SELF(Actor);
+            COORD3_COPY(work->pos, g_Game.members[i].pos);
         }
     }
     g_ScriptState->cursor -= 2;

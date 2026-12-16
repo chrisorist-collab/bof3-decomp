@@ -10,10 +10,8 @@ MATCH void BMagic_ForetellStart(void) {
     u32          slot;
     PartyMember* task;
 
-    SELF(PartyMember)->facing          = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed     = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed     = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed     = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+    COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 28) & BYTE_MASK;
     task                               = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;

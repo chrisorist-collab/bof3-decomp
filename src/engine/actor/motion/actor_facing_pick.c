@@ -221,10 +221,8 @@ MATCH void Actor_RunAttach(void* work_index) {
     actor = SELF(Actor);
     if (actor->timer == 0) {
         actor->active_flags |= 0x20;
-        actor              = SELF(Actor);
-        actor->pos.x.fixed = g_Actors[index].pos.x.fixed;
-        actor->pos.y.fixed = g_Actors[index].pos.y.fixed;
-        actor->pos.z.fixed = g_Actors[index].pos.z.fixed;
+        actor = SELF(Actor);
+        COORD3_COPY(actor->pos, g_Actors[index].pos);
         if (actor->vars[3] != 0xA) {
             actor->angle.x = g_Actors[index].angle.x;
             actor->angle.y = g_Actors[index].angle.y;

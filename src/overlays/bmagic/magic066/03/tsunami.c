@@ -16,11 +16,9 @@ MATCH void BMagic_TsunamiStart(void) {
     u16*         src;
     u16*         dest;
 
-    battler                            = g_BattleEffectBattler;
-    task                               = SELF(PartyMember);
-    task->pos.x.fixed                  = battler->pos.x.fixed;
-    task->pos.y.fixed                  = battler->pos.y.fixed;
-    task->pos.z.fixed                  = battler->pos.z.fixed;
+    battler = g_BattleEffectBattler;
+    task    = SELF(PartyMember);
+    COORD3_COPY(task->pos, battler->pos);
     slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 17) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;

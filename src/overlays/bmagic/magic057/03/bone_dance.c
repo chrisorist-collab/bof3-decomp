@@ -20,9 +20,7 @@ static void BMagic_BoneDanceShakeUp(void);
 /* Places the task at the active battler, copies palette 26 and advances the task mode. */
 /* func_801EECB0 */
 MATCH void BMagic_BoneDanceInit(void) {
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
     GFX_PaletteCopy(26);
     g_GfxPalettePending += 1;
     SELF(PartyMember)->header.mode += 1;

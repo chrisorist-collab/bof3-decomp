@@ -20,10 +20,8 @@ MATCH static void BMagic_CounterUpdate(void) {
 MATCH static void BMagic_CounterInit(void) {
     u32 slot;
 
-    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+    COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->header.mode += 1;
     slot = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, BMAGIC_EFFECT_COUNTER) & BYTE_MASK;
@@ -56,10 +54,8 @@ MATCH static void BMagic_CounterFlareUpdate(void) {
 
 /* func_801EEF08 */
 MATCH static void BMagic_CounterFlareStart(void) {
-    SELF(PartyMember)->facing      = g_BattleEffectBattler->facing;
-    SELF(PartyMember)->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed;
-    SELF(PartyMember)->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed;
-    SELF(PartyMember)->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
+    SELF(PartyMember)->facing = g_BattleEffectBattler->facing;
+    COORD3_COPY(SELF(PartyMember)->pos, g_BattleEffectBattler->pos);
     BMagic_CounterFlareOffset();
     SELF(PartyMember)->param.timer = 0;
     SELF(PartyMember)->arg.count   = 0;

@@ -242,9 +242,9 @@ MATCH static void Area_FairyVillageDolphinShakeDuringMessage(void) {
         SELF(Actor)->pos.y.fixed -= g_AreaFairyDolphinFloatOffsets[g_FrameCount & 0xF] << 11;
         g_CurrentActor->script_cursor -= 2;
     } else {
-        SELF(Actor)->pos.x.fixed = TO_COORD(44);
-        SELF(Actor)->pos.y.fixed = TO_COORD(92);
-        SELF(Actor)->vars[1]     = 0;
+        COORD_SET_INT(SELF(Actor)->pos.x, 44);
+        COORD_SET_INT(SELF(Actor)->pos.y, 92);
+        SELF(Actor)->vars[1] = 0;
     }
 }
 
@@ -255,11 +255,11 @@ MATCH void Area_FairyVillageDolphinSpawnSpins(void) {
     SELF(Actor)->param.actor_slot = Actor_FindFreeSpawned();
     slot                          = SELF(Actor)->param.actor_slot;
     if (slot != GAME_NONE) {
-        g_SpawnedActors[slot].header.flags                         = ACTOR_FLAG_IN_USE;
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].type        = 0x1F;
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.x.fixed = TO_COORD(46);
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.y.fixed = TO_COORD(92);
-        g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.z.fixed = TO_COORD(416);
+        g_SpawnedActors[slot].header.flags                  = ACTOR_FLAG_IN_USE;
+        g_SpawnedActors[SELF(Actor)->param.actor_slot].type = 0x1F;
+        COORD_SET_INT(g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.x, 46);
+        COORD_SET_INT(g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.y, 92);
+        COORD_SET_INT(g_SpawnedActors[SELF(Actor)->param.actor_slot].pos.z, 416);
         return;
     }
     g_CurrentActor->script_cursor -= 2;

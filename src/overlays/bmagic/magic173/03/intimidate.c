@@ -175,9 +175,7 @@ MATCH static void BMagic_IntimidateStreakFly(void) {
         battler = g_BattleEffectBattler;
         g_BattleEffects[slot].header.mode  = 1;
         g_BattleEffects[slot].target.party = battler;
-        g_BattleEffects[slot].pos.x.fixed  = SELF(PartyMember)->pos.x.fixed;
-        g_BattleEffects[slot].pos.y.fixed  = SELF(PartyMember)->pos.y.fixed;
-        g_BattleEffects[slot].pos.z.fixed  = SELF(PartyMember)->pos.z.fixed;
+        COORD3_COPY(g_BattleEffects[slot].pos, SELF(PartyMember)->pos);
         g_BattleEffectBattler->param.timer++;
     }
 }

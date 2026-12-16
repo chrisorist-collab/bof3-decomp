@@ -33,10 +33,8 @@ MATCH static void BMagic_WallOfFireInit(void) {
     task  = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = BMAGIC_WALL_OF_FIRE_EFFECT_TARGET;
     g_BattleEffects[slot].target.party = task;
-    g_BattleEffects[slot].pos.x.fixed  = actor->pos.x.fixed;
-    g_BattleEffects[slot].pos.y.fixed  = actor->pos.y.fixed;
-    g_BattleEffects[slot].pos.z.fixed  = actor->pos.z.fixed;
-    SELF(PartyMember)->param.timer     = 1;
+    COORD3_COPY(g_BattleEffects[slot].pos, actor->pos);
+    SELF(PartyMember)->param.timer = 1;
     for (; i < 16; i++) {
         *dest++ = *src++ | PSX_COLOR_STP_BIT;
     }

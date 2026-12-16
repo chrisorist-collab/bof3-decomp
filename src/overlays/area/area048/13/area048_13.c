@@ -25,7 +25,7 @@ MATCH void Area_BeamBarrierStart(void) {
     }
     work->header.mode = step;
     work              = SELF(Actor);
-    work->pos.z.fixed = TO_COORD(256);
+    COORD_SET_INT(work->pos.z, 256);
 }
 
 /* func_801F2CA4 */
@@ -91,8 +91,8 @@ MATCH static void Area_BeamBarrierHurtParty(void) {
 
     for (i = 0; i < 10u; i++) {
         SELF(Actor)->pos.x.fixed = TO_COORD(i + 97) | COORD_HALF;
-        SELF(Actor)->pos.y.fixed = TO_COORD(g_AreaMomoTowerBeamHazards[SELF(Actor)->vars[3]].cell_y);
-        index                    = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
+        COORD_SET_INT(SELF(Actor)->pos.y, g_AreaMomoTowerBeamHazards[SELF(Actor)->vars[3]].cell_y);
+        index = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
         if (index == GAME_NONE) {
             continue;
         }

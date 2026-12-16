@@ -492,10 +492,10 @@ MATCH void Scene_RunMikbaFight(void) {
             if (g_ScriptVars[0] != 1) {
                 break;
             }
-            g_AreaScrollTargetX      = TO_COORD(23);
-            g_PartyPos.x.fixed       = TO_COORD(23);
-            g_AreaScrollTargetY      = TO_COORD(15);
-            g_PartyPos.y.fixed       = TO_COORD(15);
+            g_AreaScrollTargetX = TO_COORD(23);
+            COORD_SET_INT(g_PartyPos.x, 23);
+            g_AreaScrollTargetY = TO_COORD(15);
+            COORD_SET_INT(g_PartyPos.y, 15);
             g_ScenarioState.sub_step = 2;
             g_AreaCameraSpeed        = g_RouteSpeedScale[5] * 8;
             break;
