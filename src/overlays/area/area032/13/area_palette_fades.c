@@ -23,8 +23,8 @@ void        Area_SpawnEffect4E(void);
 /* func_801F3DCC */
 static void Area_SpawnEffect50Layer60(void);
 
-static const Callback g_AreaSubStepHandlers[2];
-static const Callback s_AreaDaunaMineGhostFadeInHandlers[2];
+static const Callback g_AreaSubStepHandlers[AREA032_SUB_STEP_COUNT];
+static const Callback s_AreaDaunaMineGhostFadeInHandlers[AREA032_GHOST_FADE_STEP_COUNT];
 
 /* Shared code, placed here for link order. */
 #include "shared/Actor_FreePaletteFades.inc.c"
@@ -214,13 +214,13 @@ MATCH static void Area_SpawnEffect50Layer60(void) {
 }
 
 /* The area actor's mode handlers; the records of the area032_13 script block point at it. */
-static const Callback s_AreaActorModeHandlers[8] = {
+static const Callback s_AreaActorModeHandlers[AREA032_ACTOR_MODE_COUNT] = {
     Area_AnswerTriggerLeaderScript80, UI_MessageClear,          Area_RunSubStep,    Area_RunFadeIn,
     Area_SpawnEffect50Layer120,       Area_SpawnEffect4FLinked, Area_SpawnEffect4E, Area_SpawnEffect50Layer60,
 };
 /* D_801F48BC */
 const AreaLoad g_AreaLoad = {
-    (void*)(g_AreaDaunaMineExitsSetupStream + 0x80),
+    (void*)g_AreaDaunaMineSetupStream,
     NULL,
     (void*)g_AreaDefRows,
     NULL,
@@ -228,7 +228,7 @@ const AreaLoad g_AreaLoad = {
     (u8**)g_AreaDaunaMineScripts14,
     (void*)&g_AreaDaunaMineScripts14[4],
     (u8**)g_AreaDaunaMineCameraScripts,
-    (u8*)(g_AreaDaunaMineExitsSetupStream + 0x14),
+    (u8*)g_AreaDaunaMineExits,
     NULL,
     NULL,
     NULL,
@@ -244,11 +244,11 @@ const AreaLoad g_AreaLoad = {
 
 /* Handlers selected by work byte +0x04. */
 /* D_801F4900 */
-static const Callback g_AreaSubStepHandlers[2] = {
+static const Callback g_AreaSubStepHandlers[AREA032_SUB_STEP_COUNT] = {
     Area_GhostFadeOutStart,
     Area_GhostFadeOutStep,
 };
-static const Callback s_AreaDaunaMineGhostFadeInHandlers[2] = {
+static const Callback s_AreaDaunaMineGhostFadeInHandlers[AREA032_GHOST_FADE_STEP_COUNT] = {
     Area_GhostFadeInStart,
     Area_GhostFadeInStep,
 };

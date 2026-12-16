@@ -72,7 +72,7 @@ MATCH static void Area_BeamBarrierHurtParty(void) {
 
 /* func_801F2E78 */
 MATCH static void Area_BeamBarrierDrawLine(s32* first, s32* second) {
-    AREA_DRAW_BEAM_BARRIER(D_801F52C4, D_801F52C5, D_801F52C6);
+    AREA_DRAW_BEAM_BARRIER_RGB(g_AreaMomoTowerOutsideBeamColors);
 }
 
 /* func_801F30C0 */
@@ -80,7 +80,7 @@ MATCH void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle) {
     POLY_G3* prim;
     u8       i;
 
-    AREA_DRAW_TRIANGLE_FAN(x, y, radius, angle, D_801F52C4, D_801F52C5, D_801F52C6);
+    AREA_DRAW_TRIANGLE_FAN_RGB(x, y, radius, angle, g_AreaMomoTowerOutsideBeamColors);
 }
 
 /* Draws the two-quad ring segment between two circles in the task colour row. */
@@ -94,10 +94,12 @@ MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 ang
     PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)),
            x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)), y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
-    setRGB0(prim, D_801F52C4[3 * SELF(Actor)->vars[3]], D_801F52C5[3 * SELF(Actor)->vars[3]],
-            D_801F52C6[3 * SELF(Actor)->vars[3]]);
-    setRGB1(prim, D_801F52C4[(s16)(3 * SELF(Actor)->vars[3])], D_801F52C5[(s16)(3 * SELF(Actor)->vars[3])],
-            D_801F52C6[(s16)(3 * SELF(Actor)->vars[3])]);
+    setRGB0(prim, g_AreaMomoTowerOutsideBeamColors[SELF(Actor)->vars[3]].r,
+            g_AreaMomoTowerOutsideBeamColors[SELF(Actor)->vars[3]].g,
+            g_AreaMomoTowerOutsideBeamColors[SELF(Actor)->vars[3]].b);
+    setRGB1(prim, g_AreaMomoTowerOutsideBeamColors[SELF(Actor)->vars[3]].r,
+            g_AreaMomoTowerOutsideBeamColors[SELF(Actor)->vars[3]].g,
+            g_AreaMomoTowerOutsideBeamColors[SELF(Actor)->vars[3]].b);
     setRGB2(prim, 0, 0, 0);
     setRGB3(prim, 0, 0, 0);
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G4));
@@ -529,20 +531,26 @@ MATCH static void Area_TowerInit(void) {
     }
 }
 
-u8 D_801F52C4[12] = {0, 0, 128, 128, 0, 128, 128, 0, 0, 0, 0, 0};
+RGBU8 g_AreaMomoTowerOutsideBeamColors[AREA042_BEAM_COLOR_COUNT] = {
+    {0,   0, 128},
+    {128, 0, 128},
+    {128, 0, 0  },
+    {0,   0, 0  }
+};
 
 /* D_801F52D0 */
-Callback g_AreaModeHandlers[4] = {Area_BeamBarrierStart, Area_BeamBarrierWaitFlag, Area_BeamBarrierRun,
-                                  Area_ClearActor};
+Callback g_AreaModeHandlers[AREA042_MODE_HANDLERS_COUNT] = {Area_BeamBarrierStart, Area_BeamBarrierWaitFlag,
+                                                            Area_BeamBarrierRun, Area_ClearActor};
 
 /* D_801F52E0 */
-u8 g_AreaMomoTowerOutsideBarrierXs[8] = {66, 67, 68, 69, 74, 75, 76, 77};
+u8 g_AreaMomoTowerOutsideBarrierXs[AREA042_BARRIER_XS_COUNT] = {66, 67, 68, 69, 74, 75, 76, 77};
 
 /* D_801F52E8 */
-Callback g_AreaStepHandlers[3] = {Area_TowerBridgeWaitFlag, Area_TowerBridgeRise, Area_TowerBridgeFadeOut};
+Callback g_AreaStepHandlers[AREA042_STEP_HANDLERS_COUNT] = {Area_TowerBridgeWaitFlag, Area_TowerBridgeRise,
+                                                            Area_TowerBridgeFadeOut};
 
 /* D_801F52F4 */
-AreaQuadCell g_AreaMomoTowerOutsideQuadCells[18] = {
+AreaQuadCell g_AreaMomoTowerOutsideQuadCells[AREA_PAYLOAD_QUAD_COUNT] = {
     {21, 18, 0},
     {23, 18, 0},
     {21, 20, 0},
@@ -564,33 +572,35 @@ AreaQuadCell g_AreaMomoTowerOutsideQuadCells[18] = {
 };
 
 /* D_801F532C */
-u8 g_AreaMomoTowerOutsideColumnFlags[8] = {18, 19, 20, 21, 11, 0, 0, 0};
+u8 g_AreaMomoTowerOutsideColumnFlags[AREA042_COLUMN_FLAGS_COUNT] = {18, 19, 20, 21, 11, 0, 0, 0};
 
 /* D_801F5334 */
-Callback g_AreaMomoTowerOutsideColumnStepHandlers[6] = {Area_LightColumnStart,   Area_LightColumnWaitLit,
-                                                        Area_LightColumnLightUp, Area_LightColumnLit,
-                                                        Area_LightColumnDimOut,  Area_LightColumnFlicker};
+Callback g_AreaMomoTowerOutsideColumnStepHandlers[AREA042_COLUMN_STEP_HANDLERS_COUNT] = {
+    Area_LightColumnStart, Area_LightColumnWaitLit, Area_LightColumnLightUp,
+    Area_LightColumnLit,   Area_LightColumnDimOut,  Area_LightColumnFlicker};
 
 /* D_801F534C */
-u8 g_AreaMomoTowerOutsideLightUpFrames[4] ALIGNED(4)     = {1, 2, 3, 0};
+u8 g_AreaMomoTowerOutsideLightUpFrames[AREA042_LIGHT_FRAME_COUNT] ALIGNED(4)             = {1, 2, 3, 0};
 /* D_801F5350 */
-u8 g_AreaMomoTowerOutsideDimOutFrames[4] ALIGNED(4)      = {1, 0, 0, 0};
+u8 g_AreaMomoTowerOutsideDimOutFrames[AREA042_LIGHT_FRAME_COUNT] ALIGNED(4)              = {1, 0, 0, 0};
 /* D_801F5354 */
-u8 g_AreaMomoTowerOutsideFlickerFrames[4] ALIGNED(4)     = {4, 5, 6, 3};
+u8 g_AreaMomoTowerOutsideFlickerFrames[AREA042_LIGHT_FRAME_COUNT] ALIGNED(4)             = {4, 5, 6, 3};
 /* D_801F5358 */
-u8 g_AreaMomoTowerOutsideColumnCopyOffsets[8] ALIGNED(4) = {0, 64, 72, 80, 88, 96, 11, 67};
+u8 g_AreaMomoTowerOutsideColumnCopyOffsets[AREA042_COLUMN_COPY_OFFSETS_COUNT] ALIGNED(4) = {0,  64, 72, 80,
+                                                                                            88, 96, 11, 67};
 
-u8 g_AreaExits[168] = {29,  55, 65, 0, 0,   47, 0,   38, 0, 3, 4, 0, 16,  16, 42, 0, 128, 67,  0,   32, 0, 2, 1, 0,
-                       67,  33, 42, 0, 128, 16, 0,   17, 0, 2, 5, 0, 21,  16, 42, 0, 128, 71,  0,   32, 0, 2, 1, 0,
-                       71,  33, 42, 0, 128, 21, 0,   17, 0, 2, 5, 0, 26,  16, 42, 0, 128, 75,  0,   32, 0, 2, 1, 0,
-                       75,  33, 42, 0, 128, 26, 0,   17, 0, 2, 5, 0, 20,  4,  42, 0, 128, 109, 0,   57, 0, 2, 1, 0,
-                       108, 58, 42, 0, 128, 20, 0,   5,  0, 4, 5, 0, 97,  49, 42, 0, 0,   64,  128, 2,  1, 2, 3, 0,
-                       63,  2,  42, 0, 0,   96, 128, 49, 1, 2, 7, 0, 78,  4,  42, 0, 0,   65,  128, 54, 1, 2, 3, 0,
-                       64,  54, 42, 0, 0,   77, 128, 4,  1, 2, 7, 0, 123, 48, 40, 0, 0,   32,  0,   36, 0, 2, 1, 0};
+u8 g_AreaExits[AREA042_EXITS_BYTES] = {
+    29,  55, 65, 0, 0,   47, 0,   38, 0, 3, 4, 0, 16,  16, 42, 0, 128, 67,  0,   32, 0, 2, 1, 0,
+    67,  33, 42, 0, 128, 16, 0,   17, 0, 2, 5, 0, 21,  16, 42, 0, 128, 71,  0,   32, 0, 2, 1, 0,
+    71,  33, 42, 0, 128, 21, 0,   17, 0, 2, 5, 0, 26,  16, 42, 0, 128, 75,  0,   32, 0, 2, 1, 0,
+    75,  33, 42, 0, 128, 26, 0,   17, 0, 2, 5, 0, 20,  4,  42, 0, 128, 109, 0,   57, 0, 2, 1, 0,
+    108, 58, 42, 0, 128, 20, 0,   5,  0, 4, 5, 0, 97,  49, 42, 0, 0,   64,  128, 2,  1, 2, 3, 0,
+    63,  2,  42, 0, 0,   96, 128, 49, 1, 2, 7, 0, 78,  4,  42, 0, 0,   65,  128, 54, 1, 2, 3, 0,
+    64,  54, 42, 0, 0,   77, 128, 4,  1, 2, 7, 0, 123, 48, 40, 0, 0,   32,  0,   36, 0, 2, 1, 0};
 
-u8 g_AreaUnk2C[16] = {21, 30, 1, 2, 8, 128, 1, 0, 109, 50, 1, 1, 9, 128, 1, 0};
+u8 g_AreaUnk2C[AREA042_TILE_RUNS_BYTES] = {21, 30, 1, 2, 8, 128, 1, 0, 109, 50, 1, 1, 9, 128, 1, 0};
 
-u8 g_AreaSetupStream[372] = {
+u8 g_AreaSetupStream[AREA042_SETUP_STREAM_BYTES] = {
     240, 0,  4,  240, 2,   3,   241, 2,   4,   16,  0,   33,  0,   3,   3,   0,   30,  0,  36,  6,   0,   0,   24,  0,
     0,   0,  1,  40,  0,   3,   3,   0,   31,  0,   40,  4,   2,   0,   72,  0,   0,   1,  17,  1,   39,  0,   3,   3,
     0,   30, 0,  38,  6,   0,   0,   72,  0,   0,   253, 80,  0,   33,  3,   3,   0,   30, 0,   36,  6,   0,   0,   24,
@@ -608,42 +618,46 @@ u8 g_AreaSetupStream[372] = {
     0,   71, 0,  7,   6,   0,   0,   1,   255, 255, 0,   224, 24,  0,   4,   0,   0,   12, 248, 245, 144, 0,   79,  0,
     0,   34, 0,  12,  168, 5,   1,   0,   1,   255, 0,   0};
 
-u8 g_AreaScript0[4] = {255, 0, 0, 0};
+u8 g_AreaScript0[AREA042_SCRIPT0_BYTES] = {255, 0, 0, 0};
 
-u8 g_AreaScript1[20] = {12, 0, 218, 227, 5, 95, 95, 95, 95, 227, 6, 95, 14, 1, 0, 0, 253, 162, 255, 0};
+u8 g_AreaScript1[AREA042_SCRIPT1_BYTES] = {12, 0,  218, 227, 5, 95, 95,  95,  95,  227,
+                                           6,  95, 14,  1,   0, 0,  253, 162, 255, 0};
 
-u8 g_AreaScript2[12] = {202, 2, 10, 0, 255, 95, 87, 3, 1, 1, 64, 0};
+u8 g_AreaScript2[AREA042_SCRIPT2_BYTES] = {202, 2, 10, 0, 255, 95, 87, 3, 1, 1, 64, 0};
 
-u8 g_AreaScript3[12] = {202, 3, 10, 0, 255, 95, 87, 3, 1, 1, 64, 0};
+u8 g_AreaScript3[AREA042_SCRIPT3_BYTES] = {202, 3, 10, 0, 255, 95, 87, 3, 1, 1, 64, 0};
 
-u8 g_AreaScript4[12] = {202, 4, 10, 0, 255, 95, 87, 3, 1, 1, 64, 0};
+u8 g_AreaScript4[AREA042_SCRIPT4_BYTES] = {202, 4, 10, 0, 255, 95, 87, 3, 1, 1, 64, 0};
 
-u8 g_AreaScript5[12] = {202, 5, 10, 0, 255, 95, 87, 3, 1, 1, 64, 0};
+u8 g_AreaScript5[AREA042_SCRIPT5_BYTES] = {202, 5, 10, 0, 255, 95, 87, 3, 1, 1, 64, 0};
 
-u8* g_AreaScripts[6] = {g_AreaScript0, g_AreaScript1, g_AreaScript2, g_AreaScript3, g_AreaScript4, g_AreaScript5};
+u8* g_AreaScripts[AREA042_SCRIPTS_COUNT] = {g_AreaScript0, g_AreaScript1, g_AreaScript2,
+                                            g_AreaScript3, g_AreaScript4, g_AreaScript5};
 
-u8 g_AreaScript14_0[8] = {50, 1, 0, 0, 1, 0, 0, 0};
+u8 g_AreaScript14_0[AREA042_SCRIPT14_0_BYTES] = {50, 1, 0, 0, 1, 0, 0, 0};
 
-u8 g_AreaScript14_1[36] = {13, 0,  0, 0, 0,   24, 130, 13, 30,  0,  55,  128, 131, 162, 28, 162, 28, 31,
-                           14, 21, 0, 0, 227, 1,  200, 5,  130, 95, 227, 2,   162, 161, 4,  160, 0,  216};
+u8 g_AreaScript14_1[AREA042_SCRIPT14_1_BYTES] = {13,  0,   0,   0,   0,   24, 130, 13,  30, 0,   55,  128,
+                                                 131, 162, 28,  162, 28,  31, 14,  21,  0,  0,   227, 1,
+                                                 200, 5,   130, 95,  227, 2,  162, 161, 4,  160, 0,   216};
 
-u8 g_AreaScript14_2[24] = {13, 0,   0,   0,  0,   24, 130, 161, 2,  13,  30,  0,
-                           55, 128, 131, 29, 161, 3,  147, 0,   30, 159, 162, 239};
+u8 g_AreaScript14_2[AREA042_SCRIPT14_2_BYTES] = {13, 0,   0,   0,  0,   24, 130, 161, 2,  13,  30,  0,
+                                                 55, 128, 131, 29, 161, 3,  147, 0,   30, 159, 162, 239};
 
-u8* g_AreaScripts14[3] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2};
+u8* g_AreaScripts14[AREA042_SCRIPTS14_COUNT] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2};
 
-u8 g_AreaCameraScript0[12] = {13, 30, 0, 55, 128, 161, 1, 242, 1, 15, 239, 0};
+u8 g_AreaCameraScript0[AREA042_CAMERA_SCRIPT0_BYTES] = {13, 30, 0, 55, 128, 161, 1, 242, 1, 15, 239, 0};
 
-u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
+u8* g_AreaCameraScripts[AREA042_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0};
 
-u8 g_AreaSetupChain0[20] = {241, 2, 0, 208, 0, 0, 3, 208, 8, 128, 0, 253, 208, 0, 0, 4, 254, 255, 0, 0};
+u8 g_AreaSetupChain0[AREA042_SETUP_CHAIN0_COUNT] = {241, 2,   0,   208, 0, 0, 3,   208, 8, 128,
+                                                    0,   253, 208, 0,   0, 4, 254, 255, 0, 0};
 
-u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
+u8* g_AreaSetupLists[AREA042_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
-Callback g_AreaAreaScripts[6] = {Area_StartTimer,    Area_ClearMemberFlag, Area_PressSwitch18,
-                                 Area_PressSwitch19, Area_PressSwitch20,   Area_PressSwitch21};
+Callback g_AreaAreaScripts[AREA042_AREA_SCRIPTS_COUNT] = {Area_StartTimer,    Area_ClearMemberFlag, Area_PressSwitch18,
+                                                          Area_PressSwitch19, Area_PressSwitch20,   Area_PressSwitch21};
 
-Callback g_AreaSteps[1] = {UI_MessageAnswerSetFromAnswerMessages};
+Callback g_AreaSteps[AREA042_STEPS_COUNT] = {UI_MessageAnswerSetFromAnswerMessages};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -667,7 +681,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        Area_TowerInit};
 
 /* D_801F56C4 */
-u16 g_AreaAnswerMessages[6] = {11, 12, 13, 14, 15, 16};
+u16 g_AreaAnswerMessages[AREA042_ANSWER_MESSAGES_COUNT] = {11, 12, 13, 14, 15, 16};
 
 /* D_801F56D0 */
 u8 g_SearchSpotRecords[SEARCH_SPOT_PHASES * SEARCH_SPOT_RECORD_SIZE] = {144, 0, 75, 0, 1, 21, 0, 25, 92, 5,  0, 0, 0,

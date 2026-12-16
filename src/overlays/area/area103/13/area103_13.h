@@ -6,22 +6,54 @@
 
 #include "overlays/area/worlds/world02.h"
 
+enum {
+    AREA103_CAMERA_SCRIPTS_COUNT        = 1,
+    AREA103_SETUP_LISTS_COUNT           = 1,
+    AREA103_RING_MODE_HANDLERS_COUNT    = 3,
+    AREA103_PT_COUNT                    = 4,
+    AREA103_RING_SOUND_BANK_FLAGS_COUNT = 4,
+    AREA103_SCRIPT0_BYTES               = 4,
+    AREA103_SCRIPT14_0_BYTES            = 4,
+    AREA103_SCRIPT14_1_BYTES            = 4,
+    AREA103_SCRIPT14_5_BYTES            = 4,
+    AREA103_SPIRAL_MODE_HANDLERS_COUNT  = 4,
+    AREA103_STEP_HANDLERS_COUNT         = 4,
+    AREA103_SCRIPTS_COUNT               = 5,
+    AREA103_AREA_SCRIPTS_COUNT          = 6,
+    AREA103_SCRIPTS14_COUNT             = 6,
+    AREA103_SCRIPT4_BYTES               = 8,
+    AREA103_LIGHT_PILLAR_QUADS_COUNT    = 16,
+    AREA103_SCENE_STEP_HANDLERS_COUNT   = 16,
+    AREA103_SCRIPT2_BYTES               = 28,
+    AREA103_SCRIPT3_BYTES               = 28,
+    AREA103_CAMERA_COUNT                = 32,
+    AREA103_SETUP_CHAIN0_COUNT          = 32,
+    AREA103_CAMERA_SCRIPT0_BYTES        = 48,
+    AREA103_EXITS_BYTES                 = 48,
+    AREA103_SCRIPT14_3_BYTES            = 56,
+    AREA103_SCRIPT14_4_BYTES            = 56,
+    AREA103_SCRIPT14_2_BYTES            = 60,
+    AREA103_SCRIPT1_BYTES               = 128,
+    AREA103_SETUP_STREAM_BYTES          = 160,
+    AREA103_SPIN_EFFECT_PAD_BYTES       = 0x4BC - 0x16,
+};
+
 /* The projected cell, read unsigned: the primitives take it as a screen pixel. */
 /* D_1F800034 viewed unsigned via SPAD_SCREEN_U16 in sys/scratchpad.h. */
 
 /* One light-pillar quad: the four corner depth scales, the texture-page bit and the two phase
  * tiles. */
 typedef struct LightPillarQuad {
-    u8 shade[4];
+    u8 shade[QUAD_VERTEX_COUNT];
     u8 page;
-    u8 tile[2];
+    u8 tile[VEC2_AXIS_COUNT];
     u8 pad;
 } LightPillarQuad;
 
 ASSERT_SIZE(LightPillarQuad, 8);
 
 /* The sixteen quad records Area_ZubloSceneDrawPatch draws around the actor. */
-extern LightPillarQuad g_AreaZubloLightPillarQuads[];
+extern LightPillarQuad g_AreaZubloLightPillarQuads[AREA103_LIGHT_PILLAR_QUADS_COUNT];
 
 /* Area_ZubloSceneScrollTexture */
 /* Area_ZubloSceneScrollTexture */
@@ -41,16 +73,19 @@ void Area_ZubloSceneCopyFrame(s32 frame);
 /* The bit-flag word the area step reads: bit 0x4000 lets it advance the task's
  * step. */
 
-extern Callback g_AreaZubloSpiralModeHandlers[];
-extern u8       g_AreaZubloRingSoundBankFlags[];
+extern Callback g_AreaZubloSpiralModeHandlers[AREA103_SPIRAL_MODE_HANDLERS_COUNT];
+extern u8       g_AreaZubloRingSoundBankFlags[AREA103_RING_SOUND_BANK_FLAGS_COUNT];
 /* D_801F5948 */
-extern Callback g_AreaZubloRingModeHandlers[];
+extern Callback g_AreaZubloRingModeHandlers[AREA103_RING_MODE_HANDLERS_COUNT];
 /* D_801F5954 */
-extern Callback g_AreaZubloSceneStepHandlers[];
-extern u8       D_801F5A14[];
-extern u8       D_801F5A15[];
-extern u8       D_801F5D64[];
-extern s8       D_801F5D68[];
+extern Callback g_AreaZubloSceneStepHandlers[AREA103_SCENE_STEP_HANDLERS_COUNT];
+#define AREA103_SCENE_FRAME_COUNT  10
+#define AREA103_TAGGED_CHAR_COUNT  4
+#define AREA103_CAMERA_SHAKE_COUNT 8
+
+extern Vec2U8 g_AreaZubloSceneFrameOrigins[AREA103_SCENE_FRAME_COUNT];
+extern u8     g_AreaZubloTaggedCharacterIds[AREA103_TAGGED_CHAR_COUNT];
+extern s8     g_AreaZubloCameraShakeOffsets[AREA103_CAMERA_SHAKE_COUNT];
 
 /* One of the three spinning effects the area program keeps at the work window;
  * they are 0x4BC bytes apart and Area_ZubloInitSpirals seeds the first 0x16 bytes. */
@@ -60,7 +95,7 @@ typedef struct AreaSpinEffect {
     s16     angle;  /* 0x10 - row index * 0x1000 / 3 */
     s16     scale;  /* 0x12 */
     s16     shade;  /* 0x14 */
-    u8      pad_16[0x4BC - 0x16];
+    u8      pad_16[AREA103_SPIN_EFFECT_PAD_BYTES];
 } AreaSpinEffect;
 
 ASSERT_SIZE(AreaSpinEffect, 0x4BC);

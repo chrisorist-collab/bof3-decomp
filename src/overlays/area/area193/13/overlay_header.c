@@ -12,4 +12,4 @@ DesertRoutes g_DesertRoutes = {
      {0xFFFF, CAMP_STAY},
      }
 };
-static u8 s_gap_801F2C10[4] = {0};
+static u8 s_gap_801F2C10[AREA193_HEADER_GAP_BYTES] = {0};

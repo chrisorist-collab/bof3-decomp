@@ -285,10 +285,10 @@ MATCH static void Area_ZubloRingFade(void) {
 /* func_801F38DC */
 MATCH static void Area_ZubloDrawRing(void) {
     VECTOR    org;
-    s32       pt[4];
+    s32       pt[AREA103_PT_COUNT];
     DVECTOR   a;
     DVECTOR   b;
-    u8        camera[32];
+    u8        camera[AREA103_CAMERA_COUNT];
     POLY_FT4* prim;
     u16       angle;
 
@@ -709,10 +709,8 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
 /* func_801F4E70 */
 MATCH void Area_ZubloSceneCopyFrame(s32 frame) {
     RECT rect;
-    s32  index;
 
-    index = frame * 2;
-    setRECT(&rect, D_801F5A14[index] + 576, D_801F5A15[index] + 256, 32, 64);
+    setRECT(&rect, g_AreaZubloSceneFrameOrigins[frame].x + 576, g_AreaZubloSceneFrameOrigins[frame].y + 256, 32, 64);
     SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, SELF(Actor)->param.value * 48 + 576, 256);
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(DR_MOVE));
 }
@@ -903,7 +901,7 @@ MATCH static u8 Area_FindTaggedPartySlot(void) {
 
     for (slot = 0; slot < 3; slot++) {
         for (member = 0; member < g_Game.party_size; member++) {
-            if (D_801F5D64[slot] == g_Game.members[member].chr.character_id) {
+            if (g_AreaZubloTaggedCharacterIds[slot] == g_Game.members[member].chr.character_id) {
                 return slot;
             }
         }
@@ -931,7 +929,7 @@ MATCH static void Area_CountYoungRyuLeader(void) {
 
 /* func_801F57B4 */
 MATCH static void Area_ZubloShakeCameraHeight(void) {
-    s32 offset = D_801F5D68[g_FrameCount & 0x3];
+    s32 offset = g_AreaZubloCameraShakeOffsets[g_FrameCount & 0x3];
 
     g_AreaCameraRefreshCount = 2;
     g_AreaCameraHeight += offset * 8;
@@ -968,24 +966,25 @@ MATCH static void Area_ZubloStartEvent2CSelection8(void) {
 }
 
 /* D_801F5934 */
-Callback g_AreaZubloSpiralModeHandlers[4] = {Area_ZubloSpiralStart, Area_ZubloSpiralRise, Area_ZubloSpiralFade,
-                                             Area_ClearActor};
+Callback g_AreaZubloSpiralModeHandlers[AREA103_SPIRAL_MODE_HANDLERS_COUNT] = {
+    Area_ZubloSpiralStart, Area_ZubloSpiralRise, Area_ZubloSpiralFade, Area_ClearActor};
 
 /* D_801F5944 */
-u8 g_AreaZubloRingSoundBankFlags[4] = {0, 0, 0, 0};
+u8 g_AreaZubloRingSoundBankFlags[AREA103_RING_SOUND_BANK_FLAGS_COUNT] = {0, 0, 0, 0};
 
 /* D_801F5948 */
-Callback g_AreaZubloRingModeHandlers[3] = {Area_ZubloRingStart, Area_ZubloRingGrow, Area_ZubloRingFade};
+Callback g_AreaZubloRingModeHandlers[AREA103_RING_MODE_HANDLERS_COUNT] = {Area_ZubloRingStart, Area_ZubloRingGrow,
+                                                                          Area_ZubloRingFade};
 
 /* D_801F5954 */
-Callback g_AreaZubloSceneStepHandlers[16] = {
+Callback g_AreaZubloSceneStepHandlers[AREA103_SCENE_STEP_HANDLERS_COUNT] = {
     Area_ZubloSceneStart,         Area_ZubloSceneWaitCue,   Area_ZubloSceneRaise, Area_ZubloSceneMoveSouth,
     Area_ZubloSceneMoveSouthWest, Area_ZubloSceneMoveWest,  Area_ZubloSceneCount, Area_ZubloSceneWaitBattle,
     Area_ZubloSceneSettle,        Area_ZubloSceneEnd,       Area_ZubloBeatStart,  Area_ZubloBeatWaitCue,
     Area_ZubloBeatCount,          Area_ZubloBeatWaitBattle, Area_ZubloBeatSettle, Area_ZubloSceneClose};
 
 /* D_801F5994 */
-LightPillarQuad g_AreaZubloLightPillarQuads[16] = {
+LightPillarQuad g_AreaZubloLightPillarQuads[AREA103_LIGHT_PILLAR_QUADS_COUNT] = {
     {{0, 0, 0, 64},    1, {4, 0},   6 },
     {{0, 0, 64, 64},   0, {5, 1},   7 },
     {{0, 0, 64, 64},   0, {4, 2},   8 },
@@ -1004,15 +1003,28 @@ LightPillarQuad g_AreaZubloLightPillarQuads[16] = {
     {{64, 0, 0, 0},    1, {21, 51}, 57},
 };
 
-u8 D_801F5A14[20] = {0, 64, 32, 64, 64, 64, 96, 64, 0, 128, 32, 128, 64, 128, 96, 128, 0, 192, 32, 192};
+Vec2U8 g_AreaZubloSceneFrameOrigins[AREA103_SCENE_FRAME_COUNT] = {
+    {0,  64 },
+    {32, 64 },
+    {64, 64 },
+    {96, 64 },
+    {0,  128},
+    {32, 128},
+    {64, 128},
+    {96, 128},
+    {0,  192},
+    {32, 192}
+};
 
 /* D_801F5A28 */
-Callback g_AreaStepHandlers[4] = {Area_ColumnGrow, Area_ColumnHold, Area_ColumnShrink, Area_ColumnWaitEnd};
+Callback g_AreaStepHandlers[AREA103_STEP_HANDLERS_COUNT] = {Area_ColumnGrow, Area_ColumnHold, Area_ColumnShrink,
+                                                            Area_ColumnWaitEnd};
 
-u8 g_AreaExits[48] = {28, 68, 102, 0, 128, 28, 0, 5,  0, 2, 5, 0, 5, 25, 103, 0, 128, 76, 0, 13, 0, 2, 5, 0,
-                      76, 12, 103, 0, 128, 5,  0, 24, 0, 2, 1, 0, 7, 6,  88,  0, 0,   55, 0, 56, 0, 2, 4, 0};
+u8 g_AreaExits[AREA103_EXITS_BYTES] = {28,  68, 102, 0,  128, 28, 0,  5, 0,  2,  5,   0,  5,   25, 103, 0,
+                                       128, 76, 0,   13, 0,   2,  5,  0, 76, 12, 103, 0,  128, 5,  0,   24,
+                                       0,   2,  1,   0,  7,   6,  88, 0, 0,  55, 0,   56, 0,   2,  4,   0};
 
-u8 g_AreaSetupStream[160] = {
+u8 g_AreaSetupStream[AREA103_SETUP_STREAM_BYTES] = {
     240, 0,   7,   240, 8,   0,   241, 2,   3, 112, 1,   115, 3,   3,  0,   75, 0,   14,  4,  1,  0,   24,  255,
     255, 1,   2,   112, 1,   131, 3,   3,   1, 80,  1,   29,  4,   2,  0,   25, 255, 255, 2,  0,  112, 1,   131,
     3,   3,   1,   68,  1,   27,  4,   2,   0, 89,  255, 255, 3,   1,  224, 24, 0,   0,   0,  0,  23,  254, 254,
@@ -1021,61 +1033,65 @@ u8 g_AreaSetupStream[160] = {
     192, 0,   0,   254, 144, 0,   75,  0,   0, 59,  0,   42,  58,  58, 1,   0,  0,   144, 0,  75, 0,   0,   9,
     0,   10,  59,  25,  0,   0,   0,   144, 0, 75,  0,   0,   64,  0,  61,  90, 8,   0,   0,  0,  255, 0};
 
-u8 g_AreaScript0[4] = {255, 0, 0, 0};
+u8 g_AreaScript0[AREA103_SCRIPT0_BYTES] = {255, 0, 0, 0};
 
-u8 g_AreaScript1[128] = {160, 0,   161, 1,   14, 1,  1,  1,   60,  60,  14,  0,   1,   1,   161, 2,   149, 0,   25,
-                         159, 236, 162, 227, 1,  14, 1,  1,   1,   242, 5,   20,  14,  0,   1,   1,   217, 236, 162,
-                         161, 5,   14,  2,   1,  1,  95, 95,  95,  95,  162, 95,  95,  227, 5,   88,  149, 0,   25,
-                         159, 178, 1,   14,  3,  1,  1,  227, 6,   228, 88,  14,  2,   1,   0,   253, 227, 7,   162,
-                         161, 8,   14,  0,   1,  1,  14, 4,   1,   0,   253, 162, 236, 227, 8,   10,  0,   222, 3,
-                         4,   15,  3,   64,  1,  64, 0,  10,  1,   236, 161, 17,  14,  0,   1,   0,   14,  2,   1,
-                         1,   227, 9,   14,  5,  1,  1,  162, 161, 19,  230, 255, 0,   0};
+u8 g_AreaScript1[AREA103_SCRIPT1_BYTES] = {
+    160, 0,   161, 1,  14,  1,   1,   1,   60, 60,  14,  0,   1,   1,   161, 2,   149, 0,   25, 159, 236, 162,
+    227, 1,   14,  1,  1,   1,   242, 5,   20, 14,  0,   1,   1,   217, 236, 162, 161, 5,   14, 2,   1,   1,
+    95,  95,  95,  95, 162, 95,  95,  227, 5,  88,  149, 0,   25,  159, 178, 1,   14,  3,   1,  1,   227, 6,
+    228, 88,  14,  2,  1,   0,   253, 227, 7,  162, 161, 8,   14,  0,   1,   1,   14,  4,   1,  0,   253, 162,
+    236, 227, 8,   10, 0,   222, 3,   4,   15, 3,   64,  1,   64,  0,   10,  1,   236, 161, 17, 14,  0,   1,
+    0,   14,  2,   1,  1,   227, 9,   14,  5,  1,   1,   162, 161, 19,  230, 255, 0,   0};
 
-u8 g_AreaScript2[28] = {244, 255, 128, 0,   161, 15, 178, 6, 222, 5,   87, 235, 87,  14,
-                        1,   0,   0,   253, 14,  0,  0,   1, 162, 161, 19, 230, 255, 0};
+u8 g_AreaScript2[AREA103_SCRIPT2_BYTES] = {244, 255, 128, 0,   161, 15, 178, 6, 222, 5,   87, 235, 87,  14,
+                                           1,   0,   0,   253, 14,  0,  0,   1, 162, 161, 19, 230, 255, 0};
 
-u8 g_AreaScript3[28] = {244, 255, 128, 0,   161, 16, 178, 7, 222, 5,   87, 235, 87,  14,
-                        1,   0,   0,   253, 14,  0,  0,   1, 162, 161, 19, 230, 255, 0};
+u8 g_AreaScript3[AREA103_SCRIPT3_BYTES] = {244, 255, 128, 0,   161, 16, 178, 7, 222, 5,   87, 235, 87,  14,
+                                           1,   0,   0,   253, 14,  0,  0,   1, 162, 161, 19, 230, 255, 0};
 
-u8 g_AreaScript4[8] = {222, 4, 2, 254, 60, 230, 0, 0};
+u8 g_AreaScript4[AREA103_SCRIPT4_BYTES] = {222, 4, 2, 254, 60, 230, 0, 0};
 
-u8* g_AreaScripts[5] = {g_AreaScript0, g_AreaScript1, g_AreaScript2, g_AreaScript3, g_AreaScript4};
+u8* g_AreaScripts[AREA103_SCRIPTS_COUNT] = {g_AreaScript0, g_AreaScript1, g_AreaScript2, g_AreaScript3, g_AreaScript4};
 
-u8 g_AreaScript14_0[4] = {195, 0, 1, 2};
+u8 g_AreaScript14_0[AREA103_SCRIPT14_0_BYTES] = {195, 0, 1, 2};
 
-u8 g_AreaScript14_1[4] = {195, 3, 3, 3};
+u8 g_AreaScript14_1[AREA103_SCRIPT14_1_BYTES] = {195, 3, 3, 3};
 
-u8 g_AreaScript14_2[60] = {24,  161, 4,   140, 146, 159, 222, 0,   162, 161, 6,   140, 147, 159, 161,
-                           7,   222, 1,   14,  37,  0,   0,   82,  14,  1,   0,   0,   82,  14,  45,
-                           0,   0,   82,  14,  1,   0,   0,   82,  2,   236, 2,   222, 2,   161, 9,
-                           140, 147, 159, 161, 15,  140, 145, 159, 161, 19,  133, 239, 0,   0,   0};
+u8 g_AreaScript14_2[AREA103_SCRIPT14_2_BYTES] = {
+    24, 161, 4,  140, 146, 159, 222, 0,   162, 161, 6,   140, 147, 159, 161, 7,   222, 1,  14, 37,
+    0,  0,   82, 14,  1,   0,   0,   82,  14,  45,  0,   0,   82,  14,  1,   0,   0,   82, 2,  236,
+    2,  222, 2,  161, 9,   140, 147, 159, 161, 15,  140, 145, 159, 161, 19,  133, 239, 0,  0,  0};
 
-u8 g_AreaScript14_3[56] = {24,  161, 4,   140, 146, 159, 161, 6,   140, 147, 159, 161, 7,   222, 1,   14, 37, 0,   0,
-                           82,  14,  1,   0,   0,   82,  14,  45,  0,   0,   82,  14,  1,   0,   0,   82, 2,  236, 2,
-                           222, 2,   161, 9,   140, 147, 159, 161, 15,  140, 145, 159, 161, 19,  239, 0,  0,  0};
+u8 g_AreaScript14_3[AREA103_SCRIPT14_3_BYTES] = {24,  161, 4,   140, 146, 159, 161, 6,   140, 147, 159, 161, 7,   222,
+                                                 1,   14,  37,  0,   0,   82,  14,  1,   0,   0,   82,  14,  45,  0,
+                                                 0,   82,  14,  1,   0,   0,   82,  2,   236, 2,   222, 2,   161, 9,
+                                                 140, 147, 159, 161, 15,  140, 145, 159, 161, 19,  239, 0,   0,   0};
 
-u8 g_AreaScript14_4[56] = {24,  161, 4,   140, 146, 159, 161, 6,   140, 147, 159, 161, 7,   222, 1,   14, 37, 0,   0,
-                           82,  14,  1,   0,   0,   82,  14,  45,  0,   0,   82,  14,  1,   0,   0,   82, 2,  236, 2,
-                           222, 2,   161, 9,   140, 147, 159, 161, 15,  140, 145, 159, 161, 19,  239, 0,  0,  0};
+u8 g_AreaScript14_4[AREA103_SCRIPT14_4_BYTES] = {24,  161, 4,   140, 146, 159, 161, 6,   140, 147, 159, 161, 7,   222,
+                                                 1,   14,  37,  0,   0,   82,  14,  1,   0,   0,   82,  14,  45,  0,
+                                                 0,   82,  14,  1,   0,   0,   82,  2,   236, 2,   222, 2,   161, 9,
+                                                 140, 147, 159, 161, 15,  140, 145, 159, 161, 19,  239, 0,   0,   0};
 
-u8 g_AreaScript14_5[4] = {255, 0, 0, 0};
+u8 g_AreaScript14_5[AREA103_SCRIPT14_5_BYTES] = {255, 0, 0, 0};
 
-u8* g_AreaScripts14[6] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2,
-                          g_AreaScript14_3, g_AreaScript14_4, g_AreaScript14_5};
+u8* g_AreaScripts14[AREA103_SCRIPTS14_COUNT] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2,
+                                                g_AreaScript14_3, g_AreaScript14_4, g_AreaScript14_5};
 
-u8 g_AreaCameraScript0[48] = {232, 3, 242, 1,   30,  162, 161, 3, 242, 5,   28, 161, 9,   13, 75,  0,
-                              28,  0, 131, 162, 161, 11,  243, 2, 20,  255, 0,  162, 161, 13, 232, 2,
-                              250, 5, 26,  255, 0,   162, 243, 7, 18,  1,   0,  162, 239, 0,  0,   0};
+u8 g_AreaCameraScript0[AREA103_CAMERA_SCRIPT0_BYTES] = {
+    232, 3,   242, 1,   30,  162, 161, 3, 242, 5, 28, 161, 9, 13,  75,  0, 28, 0, 131, 162, 161, 11, 243, 2,
+    20,  255, 0,   162, 161, 13,  232, 2, 250, 5, 26, 255, 0, 162, 243, 7, 18, 1, 0,   162, 239, 0,  0,   0};
 
-u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
+u8* g_AreaCameraScripts[AREA103_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0};
 
-u8 g_AreaSetupChain0[32] = {241, 11,  7,  241, 11,  0,   208, 0,  32,  248, 253, 208, 0,  32,  249, 208,
-                            8,   128, 35, 254, 253, 208, 0,   32, 249, 208, 8,   128, 35, 254, 255, 0};
+u8 g_AreaSetupChain0[AREA103_SETUP_CHAIN0_COUNT] = {241, 11, 7,   241, 11,  0,   208, 0,   32,  248, 253,
+                                                    208, 0,  32,  249, 208, 8,   128, 35,  254, 253, 208,
+                                                    0,   32, 249, 208, 8,   128, 35,  254, 255, 0};
 
-u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
+u8* g_AreaSetupLists[AREA103_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
-Callback g_AreaAreaScripts[6] = {Area_StartTaggedMemberMessage, Area_SkipScriptUnlessRyuYoung, Area_CountYoungRyuLeader,
-                                 Area_ZubloShakeCameraHeight,   Area_ActorSetGroundHeight,     Area_SpawnType4DAtActor};
+Callback g_AreaAreaScripts[AREA103_AREA_SCRIPTS_COUNT] = {Area_StartTaggedMemberMessage, Area_SkipScriptUnlessRyuYoung,
+                                                          Area_CountYoungRyuLeader,      Area_ZubloShakeCameraHeight,
+                                                          Area_ActorSetGroundHeight,     Area_SpawnType4DAtActor};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -1098,4 +1114,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u8 D_801F5D64[12] = {5, 1, 2, 0, 0, 1, 0, 255, 0, 0, 0, 0};
+u8 g_AreaZubloTaggedCharacterIds[AREA103_TAGGED_CHAR_COUNT]  = {5, 1, 2, 0};
+s8 g_AreaZubloCameraShakeOffsets[AREA103_CAMERA_SHAKE_COUNT] = {0, 1, 0, -1, 0, 0, 0, 0};

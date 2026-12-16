@@ -91,7 +91,7 @@ MATCH static void Area_BeamBarrierHurtParty(void) {
 
     for (i = 0; i < 10u; i++) {
         SELF(Actor)->pos.x.fixed = TO_COORD(i + 97) | COORD_HALF;
-        SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4D78[SELF(Actor)->vars[3] * 2]);
+        SELF(Actor)->pos.y.fixed = TO_COORD(g_AreaMomoTowerBeamHazards[SELF(Actor)->vars[3]].cell_y);
         index                    = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0);
         if (index == GAME_NONE) {
             continue;
@@ -108,7 +108,7 @@ MATCH static void Area_BeamBarrierHurtParty(void) {
             g_Game.members[index].facing = FACING_DOWN;
         }
         if (g_Game.members[index].header.mode == 1) {
-            Actor_StartMemberFloorDamage(index, D_801F4D79[SELF(Actor)->vars[3] * 2]);
+            Actor_StartMemberFloorDamage(index, g_AreaMomoTowerBeamHazards[SELF(Actor)->vars[3]].damage);
         }
     }
 }
