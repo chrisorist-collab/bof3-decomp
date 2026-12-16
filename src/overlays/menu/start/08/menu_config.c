@@ -323,14 +323,14 @@ MATCH void Menu_ConfigChooseButtons(void) {
             buttons &= ~(1 << i);
         }
         for (i = 0; i < 6; i++) {
-            if (g_InputMasks[D_801ECD14[i]] & buttons) {
+            if (g_InputMasks[g_MenuConfigInputSlots[i]] & buttons) {
                 break;
             }
         }
         if (i != 6) {
-            g_InputMasks[D_801ECD14[i]] = g_InputMasks[D_801ECD0C[(s8)g_MenuSelectRow]];
+            g_InputMasks[g_MenuConfigInputSlots[i]] = g_InputMasks[g_MenuConfigInputSlots[(s8)g_MenuSelectRow - 8]];
         }
-        g_InputMasks[D_801ECD0C[(s8)g_MenuSelectRow]] = buttons;
+        g_InputMasks[g_MenuConfigInputSlots[(s8)g_MenuSelectRow - 8]] = buttons;
         g_InputMasks[INPUT_SLOT_SPEAK] |= PADL2 | PADR2;
         g_InputMasks[INPUT_SLOT_CONFIRM] |= PADL2 | PADR2;
     }

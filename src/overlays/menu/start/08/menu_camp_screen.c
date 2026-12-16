@@ -66,7 +66,7 @@ MATCH s32 Menu_ScanSaveCards(void) {
     for (g_SaveCardPort = 0; g_SaveCardPort < 2; g_SaveCardPort++) {
         SAVE_AccessFile(0, 0, 0, 0, 0);
         if (g_SaveCardStatus == CARD_EVENT_OK || g_SaveCardStatus == CARD_EVENT_NEW) {
-            count   = SAVE_ScanDirectory(g_NameEntryFormats, 0x10);
+            count   = SAVE_ScanDirectory(g_SaveScanPattern, 0x10);
             matched = 0;
             total   = 0;
             /* Each 0x18-byte save row holds a name and its packed count word at 0x14. */
@@ -100,21 +100,19 @@ MATCH s32 Menu_ScanSaveCards(void) {
 }
 
 /* Icon geometry: five u16 fields per icon, a 10-byte stride. */
-#define START08_ICON_STRIDE 10u
-
 /* func_801E7514 */
 MATCH static void Menu_DrawIconSprite(s32 x, s32 y, s32 icon, s32 palette) {
     SPRT* sprite;
-    u32   geom;
+    u8    index;
 
     sprite = GFX_CURSOR(SPRT);
     SetSprt(sprite);
     setRGB0(sprite, 32, 32, 32);
-    geom = (u8)icon * START08_ICON_STRIDE;
+    index = icon;
     setXY0(sprite, x, y);
-    setUV0(sprite, *(u16*)((u8*)D_801ED1FC + geom), *(u16*)((u8*)D_801ED1FE + geom));
-    setWH(sprite, *(u16*)((u8*)D_801ED200 + geom), *(u16*)((u8*)D_801ED202 + geom));
-    sprite->clut = getClut(0, *(u16*)((u8*)D_801ED204 + geom));
+    setUV0(sprite, g_MenuBackdropSprites[index].u, g_MenuBackdropSprites[index].v);
+    setWH(sprite, g_MenuBackdropSprites[index].w, g_MenuBackdropSprites[index].h);
+    sprite->clut = getClut(0, g_MenuBackdropSprites[index].clut);
     GFX_AddPrim((u8)palette, sizeof(SPRT));
 }
 

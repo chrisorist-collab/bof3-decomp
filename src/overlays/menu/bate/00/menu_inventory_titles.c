@@ -29,6 +29,10 @@ u8* g_MenuEquipTitles[ITEM_CATEGORY_COUNT] = {s_EquipTitleItem, s_EquipTitleWeap
                                               s_EquipTitleOption, s_EquipTitleVital};
 
 /* D_801D8ECC */
-u16 g_BateEquipPreviewStats[26] = {0};
+u16       g_BateEquipPreviewStats[EQUIP_PREVIEW_STAT_COUNT] = {0};
+/* D_801D8ED4 */
+BateState g_BateEquipState                                  = {0};
+/* D_801D8EE8 */
+s32       g_BateTrainingGains[BATE_TRAINING_STAT_COUNT]     = {0};
 /* D_801D8F00 */
-s32 g_BateTrainingShown[6]      = {0};
+s32       g_BateTrainingShown[BATE_TRAINING_STAT_COUNT]     = {0};

@@ -6,7 +6,7 @@
 /* func_801E4670 */
 MATCH void Menu_NameEntryInit(void) {
     Party_InitDefaults();
-    g_NameEntryBuffer    = s_CampMenuState;
+    g_NameEntryBuffer    = g_NameEntryDraft;
     g_AreaDrawFlags      = AREA_DRAW_SORTED_RECORDS;
     g_NameEntryCharIndex = 0;
     g_NameEntryGridRow   = 0;
@@ -111,9 +111,9 @@ MATCH void Menu_NameEntryPick(void) {
                 g_PadStates[0].pressed |= PADstart;
                 break;
             default:
-                D_801ED105 = 0;
+                g_NameEntryDimmed = 0;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-                s_CampMenuState[g_NameEntryCharIndex] = *cell;
+                g_NameEntryDraft[g_NameEntryCharIndex] = *cell;
                 if (g_NameEntryCharIndex < 4) {
                     g_NameEntryCharIndex += 1;
                 }
@@ -142,38 +142,38 @@ MATCH void Menu_NameEntryPick(void) {
         }
     } else {
         if (g_PadStates[0].pressed & PADRup) {
-            D_801ED105 = 0;
-            cell_index = g_NameEntryCharIndex & BYTE_MASK;
-            if (cell_index != 0 && (s_CampMenuState[cell_index] == 0xFF || s_CampMenuState[cell_index] == 0)) {
+            g_NameEntryDimmed = 0;
+            cell_index        = g_NameEntryCharIndex & BYTE_MASK;
+            if (cell_index != 0 && (g_NameEntryDraft[cell_index] == 0xFF || g_NameEntryDraft[cell_index] == 0)) {
                 g_NameEntryCharIndex -= 1;
             }
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-            s_CampMenuState[g_NameEntryCharIndex] = 0xFF;
+            g_NameEntryDraft[g_NameEntryCharIndex] = 0xFF;
             return;
         }
         if (g_PadStates[0].pressed & PADstart) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 5));
             count = 5;
             for (slot = 4; slot >= 0; slot--) {
-                if (s_CampMenuState[slot] != 0xFF) {
+                if (g_NameEntryDraft[slot] != 0xFF) {
                     break;
                 }
                 count--;
             }
             if (count == 0) {
                 for (slot = 0; slot < 5; slot++) {
-                    s_CampMenuState[slot] = g_SaveData.characters[0].name[slot];
+                    g_NameEntryDraft[slot] = g_SaveData.characters[0].name[slot];
                 }
             } else if (count < 5) {
                 for (slot = 4; slot >= 0; slot--) {
-                    if (s_CampMenuState[slot] != 0xFF) {
+                    if (g_NameEntryDraft[slot] != 0xFF) {
                         break;
                     }
-                    s_CampMenuState[slot] = 0;
+                    g_NameEntryDraft[slot] = 0;
                 }
             }
             for (slot = 0; slot < 5; slot++) {
-                g_SaveData.characters[0].name[slot] = s_CampMenuState[slot];
+                g_SaveData.characters[0].name[slot] = g_NameEntryDraft[slot];
             }
             UI_ModeSet(UI_MODE_FADE_OUT);
             g_MenuCampStep += 1;

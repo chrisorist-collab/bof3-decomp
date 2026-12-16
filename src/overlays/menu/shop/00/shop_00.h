@@ -361,14 +361,15 @@ extern SpriteRunPart g_MenuSortWindowFooter[15];
 /* D_801E5EFC */
 extern uptr          g_ShopSortOptionLabels[];
 
+#define SHOP_SORT_LABEL_MAX 7
+
 typedef struct ShopSortLabels {
     u8 count;
-    u8 indices[7];
+    u8 indices[SHOP_SORT_LABEL_MAX];
 } ShopSortLabels;
 
 /* D_801E5F0C */
 extern ShopSortLabels     g_ShopSortLabels;
-extern u8                 D_801E5F0D[];
 /* D_801E5F14 */
 extern Callback           g_ShopPanel15StepHandlers[SHOP_PANEL15_STATE_COUNT];
 /* D_801E5F24 */

@@ -3,10 +3,15 @@
 
 /* Start-overlay state bytes and the prompt bank this unit walks. */
 
-static NameEntryLabels s_NameEntryLabels      = {"Next", "Back", "Quit", "Start"};
+static NameEntryLabels s_NameEntryLabels                                  = {"Next", "Back", "Quit", "Start"};
 /* D_801D0F14 */
-char                   g_NameEntryFormats[24] = "*" T_END "$\x01"
-                                                "%3d" T_END "%3d/   " T_END "   /%3d";
+char                   g_SaveScanPattern[SAVE_SCAN_PATTERN_SIZE]          = {'*', '\0', '$', 0x01};
+/* D_801D0F18 */
+char                   g_StartLevelFormat[START_LEVEL_FORMAT_SIZE]        = "%3d";
+/* D_801D0F1C */
+char                   g_StartRatioCurrentFormat[START_RATIO_FORMAT_SIZE] = "%3d/   ";
+/* D_801D0F24 */
+char                   g_StartRatioMaxFormat[START_RATIO_FORMAT_SIZE]     = "   /%3d";
 
 /* func_801E6388 */
 MATCH static void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y) {
@@ -16,7 +21,7 @@ MATCH static void Menu_DrawCampMember(s32 overlay_x, s32 overlay_y) {
     UI_WindowDraw((base_x + 3) & HALF_MASK, (base_y + 3) & HALF_MASK, 125, 47, UI_WINDOW_STYLE_PLAIN,
                   g_SaveData.window_style);
     Menu_DrawPortrait((base_x + 6) & HALF_MASK, (base_y + 2) & HALF_MASK, 0U, 0U);
-    UI_TextDraw((base_x + 59), (base_y + 25), (D_801ED105 != 0) * 2, CHARACTER_NAME_LENGTH, s_CampMenuState);
+    UI_TextDraw((base_x + 59), (base_y + 25), (g_NameEntryDimmed != 0) * 2, CHARACTER_NAME_LENGTH, g_NameEntryDraft);
     UI_CursorDrawName((s16)(base_x + ((u32)g_NameEntryCharIndex * 8 + 59)), (s16)(base_y + 37), 8, 0);
     base_x <<= 0x10;
     base_y <<= 0x10;

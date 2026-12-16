@@ -272,7 +272,7 @@ MATCH void Menu_BateInitEquipPanels(void) {
     g_UIPanelTasks[0].v.equip.category     = ITEM_CATEGORY_ITEM;
     g_UIPanelTasks[0].flags                = 0;
     g_UIPanelTasks[0].u.addr.cells[0]      = 0;
-    g_UIPanelTasks[0].item_table           = D_801D8EE0;
+    g_UIPanelTasks[0].item_table           = g_BateEquipState.equipped_items;
     g_UIPanelTasks[1].panel                = 2;
     g_UIPanelTasks[1].mode                 = 3;
     g_UIPanelTasks[1].state                = 2;
@@ -283,7 +283,7 @@ MATCH void Menu_BateInitEquipPanels(void) {
     g_UIPanelTasks[1].v.selection.member   = 7;
     g_UIPanelTasks[1].v.selection.selected = GAME_NONE;
     g_UIPanelTasks[1].flags                = 1;
-    g_UIPanelTasks[1].item_table           = D_801D8EE0;
+    g_UIPanelTasks[1].item_table           = g_BateEquipState.equipped_items;
     g_UIPanelTasks[2].panel                = 2;
     g_UIPanelTasks[2].mode                 = 4;
     g_UIPanelTasks[2].state                = 2;
@@ -320,7 +320,7 @@ MATCH static void Menu_ApplyEquipment(void) {
     slots[EQUIP_SLOT_ACCESSORY_2] = &g_SaveData.characters[MENU_BATE_CHARACTER_RECORD].equip.accessories[1];
 
     for (slot = 0; slot < EQUIP_SLOT_COUNT; slot++) {
-        item = D_801D8ED4.equipped_items[slot];
+        item = g_BateEquipState.equipped_items[slot];
         if (item == 0) {
             continue;
         }
@@ -329,7 +329,7 @@ MATCH static void Menu_ApplyEquipment(void) {
         }
         Item_Remove(g_BateEquipSlotCategories[slot], item, 1, 0);
         Item_Add(g_BateEquipSlotCategories[slot], *slots[slot], 1, 0);
-        *slots[slot] = D_801D8ED4.equipped_items[slot];
+        *slots[slot] = g_BateEquipState.equipped_items[slot];
     }
     Char_RebuildStats(&g_SaveData.characters[MENU_BATE_CHARACTER_RECORD]);
 }
@@ -344,14 +344,14 @@ MATCH static void Menu_BateSetEquipability(void) {
     } else {
         g_UIPanelTasks[13].flags = 1;
     }
-    D_801D8ED4.equipped_items[0]                                    = g_SaveData.characters[7].equip.weapon;
-    D_801D8ED4.equipped_items[1]                                    = g_SaveData.characters[7].equip.shield;
-    D_801D8ED4.equipped_items[2]                                    = g_SaveData.characters[7].equip.helmet;
-    D_801D8ED4.equipped_items[3]                                    = g_SaveData.characters[7].equip.armor;
-    D_801D8ED4.equipped_items[4]                                    = g_SaveData.characters[7].equip.accessories[0];
+    g_BateEquipState.equipped_items[0] = g_SaveData.characters[7].equip.weapon;
+    g_BateEquipState.equipped_items[1] = g_SaveData.characters[7].equip.shield;
+    g_BateEquipState.equipped_items[2] = g_SaveData.characters[7].equip.helmet;
+    g_BateEquipState.equipped_items[3] = g_SaveData.characters[7].equip.armor;
+    g_BateEquipState.equipped_items[4] = g_SaveData.characters[7].equip.accessories[0];
     /* @bug The trial set stores both accessories to the first accessory slot, so the second keeps its old value. */
-    D_801D8ED4.equipped_items[4]                                    = g_SaveData.characters[7].equip.accessories[1];
-    D_801D8ED4.equipped_items[g_UIPanelTasks[1].v.selection.cursor] = slot;
+    g_BateEquipState.equipped_items[4] = g_SaveData.characters[7].equip.accessories[1];
+    g_BateEquipState.equipped_items[g_UIPanelTasks[1].v.selection.cursor] = slot;
 }
 
 /* func_801D2070 */

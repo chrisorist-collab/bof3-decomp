@@ -559,7 +559,7 @@ MATCH static void Shop_DrawSortWindow(MenuPanelTask* panel) {
     i = 0;
     if (*count != 0) {
         do {
-            color = g_ShopSortOptionLabels[D_801E5F0D[i]];
+            color = g_ShopSortOptionLabels[g_ShopSortLabels.indices[i]];
             if (i == panel->v.pick.prev) {
                 row = i * 0x10 + 0x1A;
                 UI_TextDraw(((u16)panel->pos.vx + 7), ((u16)panel->pos.vy + row), UI_TEXT_DIM, TEXT_LENGTH_MAX,

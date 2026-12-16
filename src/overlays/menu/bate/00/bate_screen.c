@@ -62,11 +62,11 @@ MATCH void Menu_BateWaitPanelsOpen(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     timer = &g_MenuSelectValue;
     if (TIMER_EXPIRED(*timer)) {
-        D_801D8ED4.unk_00 = 0;
-        D_801D8ED4.unk_04 = 1;
-        D_801D8ED4.unk_08 = 0;
-        g_MenuStep.state  = 0;
-        g_MenuStateSlot3  = 0;
+        g_BateEquipState.unk_00 = 0;
+        g_BateEquipState.unk_04 = 1;
+        g_BateEquipState.unk_08 = 0;
+        g_MenuStep.state        = 0;
+        g_MenuStateSlot3        = 0;
         g_MenuStep.sub_step += 1;
     }
 }

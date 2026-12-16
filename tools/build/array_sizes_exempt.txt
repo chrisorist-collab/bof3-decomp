@@ -9220,9 +9220,7 @@ src/overlays/commu/commu04/06/fairy_scene.c:g_Commu04StepHandlers
 src/overlays/commu/commu05/07/commu05_07.h:pages
 src/overlays/commu/commu05/07/fairy_group_lists.c:g_Commu05StepHandlers
 src/overlays/menu/bate/00/bate_00.h:D_80144DE4
-src/overlays/menu/bate/00/bate_00.h:D_801D8EE0
 src/overlays/menu/bate/00/bate_00.h:g_BateBeydName
-src/overlays/menu/bate/00/bate_00.h:g_BateEquipPreviewStats
 src/overlays/menu/bate/00/bate_00.h:g_BateEquipSlotCategories
 src/overlays/menu/bate/00/bate_00.h:g_BateEquipSlotIcons
 src/overlays/menu/bate/00/bate_00.h:g_BateEquipStatFormat
@@ -9230,8 +9228,6 @@ src/overlays/menu/bate/00/bate_00.h:g_BateEquipUnavailable
 src/overlays/menu/bate/00/bate_00.h:g_BatePreviewStatLabels
 src/overlays/menu/bate/00/bate_00.h:g_BateStatCountSteps
 src/overlays/menu/bate/00/bate_00.h:g_BateTrainingGainFormat
-src/overlays/menu/bate/00/bate_00.h:g_BateTrainingGains
-src/overlays/menu/bate/00/bate_00.h:g_BateTrainingShown
 src/overlays/menu/bate/00/bate_00.h:g_BateTrainingTallyFormat
 src/overlays/menu/bate/00/bate_00.h:g_BateUnequipped
 src/overlays/menu/bate/00/bate_00.h:g_BateWhelpName
@@ -9316,8 +9312,6 @@ src/overlays/menu/bate/00/menu_command_labels.c:s_CommandSort
 src/overlays/menu/bate/00/menu_command_labels.c:s_CommandType
 src/overlays/menu/bate/00/menu_command_labels.c:s_CommandUse
 src/overlays/menu/bate/00/menu_command_labels.c:s_CommandVital
-src/overlays/menu/bate/00/menu_inventory_titles.c:g_BateEquipPreviewStats
-src/overlays/menu/bate/00/menu_inventory_titles.c:g_BateTrainingShown
 src/overlays/menu/bate/00/menu_inventory_titles.c:g_MenuAbilityListNames
 src/overlays/menu/bate/00/menu_inventory_titles.c:s_AbilityTitleAssist
 src/overlays/menu/bate/00/menu_inventory_titles.c:s_AbilityTitleAttack
@@ -9722,7 +9716,6 @@ src/overlays/menu/shop/00/save_slot_level_format.c:g_ShopTotalPriceFormat
 src/overlays/menu/shop/00/save_slot_level_format.c:g_ShopUnitPriceFormat
 src/overlays/menu/shop/00/shop_00.h:D_801D0E78
 src/overlays/menu/shop/00/shop_00.h:D_801E51E8
-src/overlays/menu/shop/00/shop_00.h:D_801E5F0D
 src/overlays/menu/shop/00/shop_00.h:g_AbilityStockCommands
 src/overlays/menu/shop/00/shop_00.h:g_CampPartySpawnPositions
 src/overlays/menu/shop/00/shop_00.h:g_CampPartySpawnPositions
@@ -9806,7 +9799,6 @@ src/overlays/menu/shop/00/shop_00.h:g_ShopUnitPriceFormat
 src/overlays/menu/shop/00/shop_00.h:g_SkillInkCountLabel
 src/overlays/menu/shop/00/shop_00.h:g_SkillInkMemberIds
 src/overlays/menu/shop/00/shop_00.h:g_SkillInkNoteTitle
-src/overlays/menu/shop/00/shop_00.h:indices
 src/overlays/menu/shop/00/shop_00.h:pad_00
 src/overlays/menu/shop/00/shop_category_labels.c:g_MenuAbilityListNames
 src/overlays/menu/shop/00/shop_category_labels.c:s_AbilityTitleAssist
@@ -9898,7 +9890,6 @@ src/overlays/menu/start/08/menu_config_window.c:words
 src/overlays/menu/start/08/menu_inventory_count_format.c:g_MenuInventoryCountFormat
 src/overlays/menu/start/08/menu_inventory_count_format.c:s_gap_801D0D90
 src/overlays/menu/start/08/menu_load_game.c:g_SaveFileNameFormat
-src/overlays/menu/start/08/menu_name_entry_screen.c:g_NameEntryFormats
 src/overlays/menu/start/08/menu_name_entry_screen.c:widths
 src/overlays/menu/start/08/menu_start.c:s_gap_801D0C00
 src/overlays/menu/start/08/menu_start.c:saved
@@ -10028,7 +10019,6 @@ src/overlays/menu/start/08/new_game_characters.c:s_AbilityTitleAttack
 src/overlays/menu/start/08/new_game_characters.c:s_AbilityTitleHeal
 src/overlays/menu/start/08/new_game_characters.c:s_AbilityTitleSkill
 src/overlays/menu/start/08/new_game_characters.c:s_CampMenuPanelIds
-src/overlays/menu/start/08/new_game_characters.c:s_CampMenuState
 src/overlays/menu/start/08/new_game_characters.c:s_ChoiceMenuCursors
 src/overlays/menu/start/08/new_game_characters.c:s_ChoiceMenuValues
 src/overlays/menu/start/08/new_game_characters.c:s_CommandAbility
@@ -10074,7 +10064,6 @@ src/overlays/menu/start/08/new_game_characters.c:s_NameEntryLabelEmpty2
 src/overlays/menu/start/08/new_game_characters.c:s_NameEntryLabelNext
 src/overlays/menu/start/08/new_game_characters.c:s_NameEntryLabelOK
 src/overlays/menu/start/08/new_game_characters.c:s_PanelIconSelectors
-src/overlays/menu/start/08/new_game_characters.c:s_PanelIconValues
 src/overlays/menu/start/08/new_game_characters.c:s_PartyCharacterIds
 src/overlays/menu/start/08/new_game_characters.c:s_PartyCharacterIds
 src/overlays/menu/start/08/new_game_characters.c:s_SaveSlotFrameSpritesCopy
@@ -10096,7 +10085,6 @@ src/overlays/menu/start/08/new_game_characters.c:s_SortPower
 src/overlays/menu/start/08/new_game_characters.c:s_SortTitle
 src/overlays/menu/start/08/new_game_characters.c:s_SortType
 src/overlays/menu/start/08/new_game_characters.c:s_gap_801EC588
-src/overlays/menu/start/08/new_game_characters.c:s_gap_801ECD04
 src/overlays/menu/start/08/new_game_characters.c:s_gap_801ED624
 src/overlays/menu/start/08/new_game_characters.c:s_gap_801ED64C
 src/overlays/menu/start/08/new_game_characters.c:s_gap_801ED65C
@@ -10106,16 +10094,6 @@ src/overlays/menu/start/08/save_slot_level_format.c:g_SaveSlotLevelFormat
 src/overlays/menu/start/08/save_slot_level_format.c:g_SaveSlotTimeColon
 src/overlays/menu/start/08/save_slot_level_format.c:g_SaveSlotTimeFormat
 src/overlays/menu/start/08/start_08.h:D_80145594
-src/overlays/menu/start/08/start_08.h:D_801D0F18
-src/overlays/menu/start/08/start_08.h:D_801D0F1C
-src/overlays/menu/start/08/start_08.h:D_801D0F24
-src/overlays/menu/start/08/start_08.h:D_801ECD0C
-src/overlays/menu/start/08/start_08.h:D_801ECD14
-src/overlays/menu/start/08/start_08.h:D_801ED1FC
-src/overlays/menu/start/08/start_08.h:D_801ED1FE
-src/overlays/menu/start/08/start_08.h:D_801ED200
-src/overlays/menu/start/08/start_08.h:D_801ED202
-src/overlays/menu/start/08/start_08.h:D_801ED204
 src/overlays/menu/start/08/start_08.h:back
 src/overlays/menu/start/08/start_08.h:bytes
 src/overlays/menu/start/08/start_08.h:exp
@@ -10202,7 +10180,6 @@ src/overlays/menu/start/08/start_08.h:g_MenuStatLabels
 src/overlays/menu/start/08/start_08.h:g_MenuZennyFormat
 src/overlays/menu/start/08/start_08.h:g_NameEntryCommandLabels
 src/overlays/menu/start/08/start_08.h:g_NameEntryControlsFrame
-src/overlays/menu/start/08/start_08.h:g_NameEntryFormats
 src/overlays/menu/start/08/start_08.h:g_NameEntryGrid
 src/overlays/menu/start/08/start_08.h:g_NameEntryGrid
 src/overlays/menu/start/08/start_08.h:g_NameEntryGrid
@@ -10243,12 +10220,10 @@ src/overlays/menu/start/08/start_08.h:rows
 src/overlays/menu/start/08/start_08.h:rows
 src/overlays/menu/start/08/start_08.h:rows
 src/overlays/menu/start/08/start_08.h:s_CampMenuPanelIds
-src/overlays/menu/start/08/start_08.h:s_CampMenuState
 src/overlays/menu/start/08/start_08.h:s_ChoiceMenuCursors
 src/overlays/menu/start/08/start_08.h:s_ChoiceMenuValues
 src/overlays/menu/start/08/start_08.h:s_EquipSlotCategories
 src/overlays/menu/start/08/start_08.h:s_PanelIconSelectors
-src/overlays/menu/start/08/start_08.h:s_PanelIconValues
 src/overlays/menu/start/08/start_08.h:s_PartyCharacterIds
 src/overlays/menu/start/08/start_08.h:s_PartyCharacterIds
 src/overlays/menu/start/08/start_08.h:s_SkillOrderCursors

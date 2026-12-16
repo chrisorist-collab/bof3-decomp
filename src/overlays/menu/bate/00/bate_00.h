@@ -33,7 +33,7 @@ extern u8            g_BateEquipSlotIcons[8];
 /* D_801D875C */
 extern u8            g_BateEquipSlotCategories[8];
 /* D_801D8ECC */
-extern u16           g_BateEquipPreviewStats[];
+extern u16           g_BateEquipPreviewStats[EQUIP_PREVIEW_STAT_COUNT];
 extern SpriteRunPart g_MenuCaptionRight[4];
 extern SpriteRunPart g_MenuClockCaption[6];
 extern SpriteRunPart g_MenuCommandFrame[8];
@@ -137,13 +137,16 @@ ASSERT_SIZE(BateState, 0x12);
 
 FAKE_ALIAS_DECL(s8 g_MenuStateSlot3);
 /* D_801D86F8 */
+#define BATE_TRAINING_STAT_COUNT 6
+
 extern s8        g_BateBeydName[8];
-extern BateState D_801D8ED4;
+/* D_801D8ED4 */
+extern BateState g_BateEquipState;
 /* The stat tally: the six targets it counts to and the six shown counters. */
 /* D_801D8EE8 */
-extern s32       g_BateTrainingGains[6];
+extern s32       g_BateTrainingGains[BATE_TRAINING_STAT_COUNT];
 /* D_801D8F00 */
-extern s32       g_BateTrainingShown[6];
+extern s32       g_BateTrainingShown[BATE_TRAINING_STAT_COUNT];
 
 void Menu_DrawPortrait(s32 sprite_x, s32 sprite_y, s32 atlas_index, s32 shade_mode);
 void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 shade_mode);
@@ -164,7 +167,6 @@ extern char g_BateEquipUnavailable[];
 extern char g_BateUnequipped[];
 extern char g_BateTrainingTallyFormat[];
 extern char g_BateTrainingGainFormat[];
-extern u8   D_801D8EE0[];
 
 void Menu_UpdateBateStep2Sub0(void);
 void Menu_StartFadeIn(void);

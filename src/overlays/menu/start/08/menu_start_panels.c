@@ -714,7 +714,7 @@ MATCH static void Menu_DrawPartyListPanel(MenuPanelTask* task) {
         text_color = color;
         UI_TextDraw((s16)(x + 20), (s16)(y + 1), text_color, CHARACTER_NAME_LENGTH, (u8*)character);
         Menu_DrawIcon((x + 2) & HALF_MASK, (y + 0x15) & HALF_MASK, 3, shaded);
-        TEXT_Format(g_UITextFormatBuffer, D_801D0F18, character->level);
+        TEXT_Format(g_UITextFormatBuffer, g_StartLevelFormat, character->level);
         UI_TextDrawGlyphString(stat_x, (s16)(y + 21), text_color, g_UITextFormatBuffer);
         if ((LOWU(character->status) & (STATUS_CONFUSED | STATUS_POISONED)) == (STATUS_CONFUSED | STATUS_POISONED)) {
             if (g_FrameCount & 0x20) {
@@ -742,14 +742,14 @@ MATCH static void Menu_DrawPartyListPanel(MenuPanelTask* task) {
         } else {
             color = UI_TEXT_DIM;
         }
-        TEXT_Format(g_UITextFormatBuffer, D_801D0F1C, character->hp);
+        TEXT_Format(g_UITextFormatBuffer, g_StartRatioCurrentFormat, character->hp);
         UI_TextDrawGlyphString(stat_x, (s16)(y + 29), color, g_UITextFormatBuffer);
         if (shaded == 0) {
             color = (character->fatigue != 0) * 4;
         } else {
             color = UI_TEXT_DIM;
         }
-        TEXT_Format(g_UITextFormatBuffer, D_801D0F24, character->stats.max_hp);
+        TEXT_Format(g_UITextFormatBuffer, g_StartRatioMaxFormat, character->stats.max_hp);
         UI_TextDrawGlyphString(stat_x, (s16)(y + 29), color, g_UITextFormatBuffer);
         Menu_DrawIcon((x + 2) & HALF_MASK, (y + 0x25) & HALF_MASK, 1, shaded);
         color = shaded ? UI_TEXT_DIM : 0;
@@ -764,11 +764,11 @@ MATCH static void Menu_DrawPartyListPanel(MenuPanelTask* task) {
             color = UI_TEXT_DIM;
         }
         item++;
-        TEXT_Format(g_UITextFormatBuffer, D_801D0F1C, character->ap);
+        TEXT_Format(g_UITextFormatBuffer, g_StartRatioCurrentFormat, character->ap);
         count++;
         UI_TextDrawGlyphString(stat_x, (s16)(y + 37), color, g_UITextFormatBuffer);
         color = shaded ? UI_TEXT_DIM : 0;
-        TEXT_Format(g_UITextFormatBuffer, D_801D0F24, character->stats.max_ap);
+        TEXT_Format(g_UITextFormatBuffer, g_StartRatioMaxFormat, character->stats.max_ap);
         UI_TextDrawGlyphString(stat_x, (s16)(y + 37), color, g_UITextFormatBuffer);
         y += 0x34;
     } while (count < task->v.vars[2]);

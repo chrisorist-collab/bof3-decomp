@@ -246,8 +246,35 @@ extern u8   g_SaveCardPortLabelFirst[4];
 /* D_801D0DC4 */
 extern u8   g_SaveCardPortLabelSecond[4];
 extern char g_SaveFileNameFormat[];
+
 /* D_801D0F14 */
-extern char g_NameEntryFormats[];
+enum {
+    SAVE_SCAN_PATTERN_SIZE       = 4,
+    START_LEVEL_FORMAT_SIZE      = 4,
+    START_RATIO_FORMAT_SIZE      = 8,
+    MENU_CONFIG_BUTTON_SLOTS     = 6,
+    START_PANEL_ICON_VALUE_COUNT = 12,
+    MENU_BACKDROP_SPRITE_COUNT   = 4
+};
+
+typedef struct MenuBackdropSprite {
+    u16 u;
+    u16 v;
+    u16 w;
+    u16 h;
+    u16 clut;
+} MenuBackdropSprite;
+
+ASSERT_SIZE(MenuBackdropSprite, 0x0A);
+
+/* D_801D0F14 */
+extern char g_SaveScanPattern[SAVE_SCAN_PATTERN_SIZE];
+/* D_801D0F18 */
+extern char g_StartLevelFormat[START_LEVEL_FORMAT_SIZE];
+/* D_801D0F1C */
+extern char g_StartRatioCurrentFormat[START_RATIO_FORMAT_SIZE];
+/* D_801D0F24 */
+extern char g_StartRatioMaxFormat[START_RATIO_FORMAT_SIZE];
 
 /* The party records the New Game screen starts from. */
 typedef struct WillpowerCurve {
@@ -366,7 +393,10 @@ extern u8*                 g_MenuAbilityListNames[];
 extern Callback            g_MenuConfigOpenStepHandlers[3];
 /* D_801ECD1C */
 extern Callback            g_MenuConfigCloseStepHandlers[2];
-extern u8                  s_CampMenuState[8];
+/* D_801ED100 */
+extern u8                  g_NameEntryDraft[CHARACTER_NAME_LENGTH];
+/* D_801ED105 */
+extern u8                  g_NameEntryDimmed;
 /* D_801ED11C */
 extern Callback            g_MenuCampChoiceStepHandlers[7];
 /* D_801ED138 */
@@ -376,7 +406,9 @@ extern Callback            g_MenuLoadGameStepHandlers[17];
 /* D_801ED18C */
 extern u8                  g_SaveLoadResetControls;
 extern u8                  s_PanelIconSelectors[24];
-extern u8                  s_PanelIconValues[52];
+extern u8                  s_PanelIconValues[START_PANEL_ICON_VALUE_COUNT];
+/* D_801ED1FC */
+extern MenuBackdropSprite  g_MenuBackdropSprites[MENU_BACKDROP_SPRITE_COUNT];
 /* D_801ED224 */
 extern MenuAbilityCallback g_MenuAbilityUseHandlers[10];
 /* D_801ED24C */
@@ -888,9 +920,6 @@ typedef struct MenuPanelTail {
 
 ASSERT_SIZE(MenuPanelTail, 0x07);
 
-extern char D_801D0F18[];
-extern char D_801D0F1C[];
-extern char D_801D0F24[];
 void        Party_InitDefaults(void);
 /* func_801D2C7C */
 extern void Menu_StartCardsHighlight(void);
@@ -925,17 +954,11 @@ extern u8              g_MenuClockColon[];
 extern u8*             g_MenuCommandLabels[];   /* label id -> button text */
 extern u8              g_MenuCommandRows[9][5]; /* button count, then four label ids */
 /* D_801485B8 declared in menu/panel.h. */
-extern u8              D_801ECD0C[];
-extern u8              D_801ECD14[];
+/* D_801ECD14 */
+extern u8              g_MenuConfigInputSlots[MENU_CONFIG_BUTTON_SLOTS];
 extern u8              g_MenuConfigGroupFirstLabels[8];
 extern u8              g_MenuConfigGroupLabelCounts[8];
 extern SpriteRunPart   g_MenuCampMemberFrame[54];
-extern u8              D_801ED105;
-extern u16             D_801ED1FC[];
-extern u16             D_801ED1FE[];
-extern u16             D_801ED200[];
-extern u16             D_801ED202[];
-extern u16             D_801ED204[];
 /* The poison and confusion labels the character rows draw. */
 /* D_801ED5D4 */
 extern u8              g_StartStatusLabelPoison[8];
