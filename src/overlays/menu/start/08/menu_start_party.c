@@ -806,7 +806,7 @@ MATCH void Menu_ConfigScreenOpen(void) {
     pending                = g_MenuSelectRow;
     g_MenuSelectValue      = 5;
     g_MenuPhaseState       = 0;
-    D_80148653             = 2;
+    g_MenuConfigStep       = 2;
     g_MenuSelectRow        = 0;
     g_MenuPhaseSubStep     = state + 1;
     g_StartSavedCampCursor = pending;

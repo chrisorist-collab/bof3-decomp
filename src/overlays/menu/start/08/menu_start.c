@@ -173,14 +173,14 @@ MATCH void Menu_StartInit(void) {
     s8         j;
     Character* chr;
 
-    g_MenuSelectRow = 0;
-    D_80148662      = 0;
-    D_80148663      = 0;
-    D_80148664      = 0;
-    D_8014866A      = 0;
-    D_80148669      = 0;
-    D_80148668[0]   = 0;
-    D_80148665      = 0;
+    g_MenuSelectRow         = 0;
+    D_80148662              = 0;
+    D_80148663              = 0;
+    D_80148664              = 0;
+    D_8014866A              = 0;
+    D_80148669              = 0;
+    D_80148668[0]           = 0;
+    g_MenuSkillsPartyCursor = 0;
     for (i = 0; i < BATTLE_PARTY_CHARACTERS_COUNT; i++) {
         D_80148668[i] = 0;
     }
@@ -197,9 +197,9 @@ MATCH void Menu_StartInit(void) {
         s_PartyCharacterIds[0][i] = 0xFF;
         s_PartyCharacterIds[1][i] = 0xFF;
     }
-    D_80148661 = 0;
-    i          = 0;
-    chr        = g_SaveData.characters;
+    g_MenuPartyChanged = 0;
+    i                  = 0;
+    chr                = g_SaveData.characters;
     for (; i < 8; i++) {
         if (chr->hp < (chr->stats.max_hp >> 2)) {
             chr->status |= STATUS_LOW_HP;
@@ -309,7 +309,7 @@ MATCH void Menu_StartChooseCampIcon(void) {
         if (*selection == 6) {
             if (g_UIPanelTasks[9].v.pick.disabled == 0) {
                 Menu_StartSyncPartyChange();
-                D_8014869C = 1;
+                g_MenuCampRequest = 1;
                 /* FAKE: retail takes the step counter's address before the increment. */
                 (*(CampMenuStepCounter*)&g_GameEntrySubstate).value++;
                 g_MenuPhaseSubStep++;
@@ -354,7 +354,7 @@ MATCH void Menu_StartEnterCommand(void) {
         *timer              = 5;
         g_MenuStep.sub_step = 0;
         g_MenuStep.state    = 0;
-        D_80148653          = 0;
+        g_MenuConfigStep    = 0;
         g_MenuStep.step     = g_MenuSelectRow + 2;
     }
 }
@@ -467,7 +467,7 @@ MATCH static void Menu_StartSyncPartyChange(void) {
         }
     }
     if (count != 0)
-        D_80148661 = 1;
+        g_MenuPartyChanged = 1;
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
         for (j = 0; j < 3; j++)
             saved[i][j] = g_SaveData.battle_ability_cursors[i][j];

@@ -117,7 +117,8 @@ FAKE_ALIAS_DECL(u8 g_InoculationCursor);
 FAKE_ALIAS_DECL(u8 g_CasinoPayoutSet);
 FAKE_ALIAS_DECL(s8 g_MenuStateSlot2);
 FAKE_ALIAS_DECL(s8 g_MenuYesNoCursor);
-extern u8         D_80148698;
+/* D_80148698 */
+extern u8         g_ShopScreenType;
 /* D_801492D8 */
 extern AreaCamera g_AreaCamera;
 /* D_801492E8 */
@@ -178,7 +179,8 @@ FAKE_ALIAS_DECL(s16 g_AreaCameraHeightDelta);
 FAKE_ALIAS_DECL(u8 g_AreaCameraMoving);
 /* D_80149333 */
 FAKE_ALIAS_DECL(u8 g_AreaCameraRefreshCount);
-extern u8              D_8014933A;
+/* D_8014933A */
+extern u8              g_AreaBackdropFlags;
 /* D_8014933B */
 extern u8              g_AreaSceneMode;
 /* D_8014933C */

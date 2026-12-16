@@ -220,8 +220,8 @@ typedef enum AreaSetupControl {
     AREA_SETUP_CONTROL_CHAIN_ELSE_IF        = 0xF6, /* next test of an if chain */
     AREA_SETUP_CONTROL_CHAIN_ELSE           = 0xF7, /* default branch of an if chain */
     AREA_SETUP_CONTROL_CHAIN_BRANCH_END     = 0xF8, /* ends one branch of an if chain */
-    AREA_SETUP_CONTROL_SET_SCENARIO_ID_BYTE = 0xF9, /* args: [id]; set D_8014820C to the byte */
-    AREA_SETUP_CONTROL_SET_SCENARIO_ID      = 0xFA, /* set D_8014820C to the scenario id */
+    AREA_SETUP_CONTROL_SET_SCENARIO_ID_BYTE = 0xF9, /* args: [id]; set g_ScriptScenarioId to the byte */
+    AREA_SETUP_CONTROL_SET_SCENARIO_ID      = 0xFA, /* set g_ScriptScenarioId to the scenario id */
     AREA_SETUP_CONTROL_BLOCK_ELSE           = 0xFD, /* switches an if block between running and skipping its records */
     AREA_SETUP_CONTROL_BLOCK_END            = 0xFE, /* ends an if block */
     AREA_SETUP_CONTROL_STREAM_END           = 0xFF, /* ends the stream */

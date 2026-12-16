@@ -656,7 +656,7 @@ MATCH void Area_DrawGouraudQuad(u32* record) {
     POLY_G4*              prim;
 
     src = (AreaBundleRecordWord*)record;
-    if (D_8014933A != 0) {
+    if (g_AreaBackdropFlags != 0) {
         src += 1;
         x_limit = (u32)(0x7FFF - g_AreaCamera.x) >> 8;
         y_limit = (0x8000 - g_AreaCamera.y) >> 8;

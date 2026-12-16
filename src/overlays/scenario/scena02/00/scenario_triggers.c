@@ -268,7 +268,7 @@ MATCH void Scene_RunManorRest(void) {
             if ((g_UIMessageState.flags & 2) != 0) {
                 if (g_ScriptVars[0] == 0x5C) {
                     g_MenuFontParam          = -2;
-                    D_80148698               = 1;
+                    g_ShopScreenType         = 1;
                     g_GameMode               = GAME_MODE_SHOP;
                     g_MenuStep.step          = 0;
                     g_ShopStockParam         = 0;
@@ -291,7 +291,7 @@ MATCH void Scene_RunManorRest(void) {
             if (g_GameRequest != GAME_REQUEST_MESSAGE) {
                 if (g_ScriptVars[0] == 0x5C) {
                     g_MenuFontParam          = -2;
-                    D_80148698               = 1;
+                    g_ShopScreenType         = 1;
                     g_GameMode               = GAME_MODE_SHOP;
                     g_MenuStep.step          = 0;
                     g_ShopStockParam         = 0;

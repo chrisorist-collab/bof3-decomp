@@ -81,7 +81,7 @@ void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle);
  * Area_StartMoveDown and Area_StartMoveUp. */
 static inline void Area_StartScriptedMove(u8 facing) {
     SELF(Actor)->direction = facing;
-    g_ScriptState->steps   = D_8014686B * 4;
+    g_ScriptState->steps   = g_AreaTowerLightCount * 4;
     if (g_ScriptState->steps != 0) {
         if (Actor_GetOwner() != 2) {
             Area_MoveActorRoute(g_ScriptState, SELF(Actor)->direction);

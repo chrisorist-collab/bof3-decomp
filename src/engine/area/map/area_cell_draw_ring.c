@@ -59,7 +59,7 @@ MATCH void Area_CellDrawRing(void) {
     value                 = g_AreaTileOriginX;
     wrapped_col           = g_AreaTileOriginY;
     g_AreaCellPacketCount = 0;
-    D_8014933A &= 0xFE;
+    g_AreaBackdropFlags &= 0xFE;
     angle_inset     = (0x160 - tilt) / 50;
     RING_INSET      = angle_inset;
     depth_threshold = (g_AreaTargetCellX - value) + (g_AreaTargetCellY - wrapped_col) + 8;
@@ -114,7 +114,7 @@ MATCH void Area_CellDrawRing(void) {
             cell     = &g_AreaCells[grid_row][grid_col];
             if ((cell->tile_x == 0) || (cell->tile_y == 0)) {
                 Area_CellReleasePrims(cell);
-                D_8014933A |= 1;
+                g_AreaBackdropFlags |= 1;
             } else {
                 g_ScratchPadVectors[0].vx = (cell->tile_x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
                 g_ScratchPadVectors[0].vy = (cell->tile_y << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);

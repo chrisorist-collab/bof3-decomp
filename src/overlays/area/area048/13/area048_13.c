@@ -279,7 +279,7 @@ MATCH void Area_LightColumnStart(void) {
 /* func_801F3E38 */
 MATCH void Area_LightColumnWaitLit(void) {
     if (((COORD_INT(SELF(Actor)->pos.x) == 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 13) != 0)) ||
-        ((COORD_INT(SELF(Actor)->pos.x) != 0) && (D_8014686B != 0))) {
+        ((COORD_INT(SELF(Actor)->pos.x) != 0) && (g_AreaTowerLightCount != 0))) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x0D));
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
@@ -300,7 +300,7 @@ MATCH void Area_LightColumnLightUp(void) {
 /* func_801F3F98 */
 MATCH void Area_LightColumnLit(void) {
     if (((COORD_INT(SELF(Actor)->pos.x) == 0) && (SYS_TestFlag(g_SaveData.scene_event_flags, 13) == 0)) ||
-        ((COORD_INT(SELF(Actor)->pos.x) != 0) && (D_8014686B == 0))) {
+        ((COORD_INT(SELF(Actor)->pos.x) != 0) && (g_AreaTowerLightCount == 0))) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
     }
@@ -413,8 +413,8 @@ MATCH static void Area_LightColumnDrawGlow(s32 mode) {
             prim->y2 = g_ScratchPadVectors[(i + 1) & 3].vy;
             ;
         } while (0);
-        prim->r0 = (((D_8014686B << 4) + 0x10) * mode) | (mode == 0 ? 0x50 : 0);
-        prim->g0 = ((D_8014686B << 4) + 0x10) * mode;
+        prim->r0 = (((g_AreaTowerLightCount << 4) + 0x10) * mode) | (mode == 0 ? 0x50 : 0);
+        prim->g0 = ((g_AreaTowerLightCount << 4) + 0x10) * mode;
         prim->b0 = (mode == 0 ? 0x50 : 0);
         /* Retail clears each remaining G3 color triplet from b to r. */
         prim->b2 = 0;
@@ -457,7 +457,7 @@ MATCH void Area_LightCountBump(void) {
 
     g_CurrentActor->interaction_flags &= ~ACTOR_INTERACTION_PENDING;
     if (g_CharSlot[g_Game.members[0].chr.character_id] == 1) {
-        counter = &D_8014686B;
+        counter = &g_AreaTowerLightCount;
         if (*counter < 8U) {
             *counter += 1;
         }
@@ -477,7 +477,7 @@ MATCH void Area_StartMoveUp(void) {
 
 /* func_801F4AB4 */
 MATCH void Area_PoseByLightCount(void) {
-    switch (D_8014686B) {
+    switch (g_AreaTowerLightCount) {
         case 8:
             g_CurrentActor->script_index = 8;
             break;
@@ -499,10 +499,10 @@ MATCH void Area_LightCountReset(void) {
     u8* flags;
     u8  current;
 
-    flags      = &g_ActorTurnRamps[1].flags;
-    current    = *flags;
-    D_8014686B = 0;
-    *flags     = current | 0x1;
+    flags                 = &g_ActorTurnRamps[1].flags;
+    current               = *flags;
+    g_AreaTowerLightCount = 0;
+    *flags                = current | 0x1;
 }
 
 /* func_801F4B60 */
@@ -512,7 +512,7 @@ MATCH void Area_TowerRunLightEvent(void) {
 
     selector = &g_SaveData.scene_event.selection;
     if (*selector == 1) {
-        switch (D_8014686B) {
+        switch (g_AreaTowerLightCount) {
             case 8:
                 cue = 1;
                 break;

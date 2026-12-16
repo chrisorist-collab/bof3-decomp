@@ -41,8 +41,8 @@ MATCH void Area_RunOasisDesertEvent(void) {
                 g_SaveData.desert.reserve      = 0xF0;
                 g_SaveData.desert.clock        = 0;
                 g_SaveData.desert.days         = 0;
-                D_80146880                     = 0;
-                D_80146881                     = 0;
+                g_AreaDesertThirstSteps        = 0;
+                g_AreaDesertDrainCounter       = 0;
                 g_SaveData.scene_event.mode    = 0;
                 g_SaveData.scene_event.step    = 0;
                 g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;

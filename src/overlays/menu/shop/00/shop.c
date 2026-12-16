@@ -31,7 +31,7 @@ MATCH void Menu_SelectScreen(void) {
 
     index = g_MenuFontParam;
     if (index < 0) {
-        g_MenuStep.step = D_80148698 + 2;
+        g_MenuStep.step = g_ShopScreenType + 2;
     } else {
         pond             = &g_Actors[index];
         g_MenuStep.step  = pond->args[0] + 2;

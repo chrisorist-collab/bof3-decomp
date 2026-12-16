@@ -32,7 +32,7 @@ Area_StartMoveDown = { addr = 0x801F48DC, type = "func", source = "starts the sc
 Area_StartMoveUp = { addr = 0x801F49C8, type = "func", source = "starts the scripted move facing up" }
 Area_PoseByLightCount = { addr = 0x801F4AB4, type = "func", source = "sets the actor pose from the lamp count" }
 Area_LightCountReset = { addr = 0x801F4B40, type = "func", source = "zeroes the lamp count" }
-Area_TowerRunLightEvent = { addr = 0x801F4B60, type = "func", source = "Dispatches Momo's Tower party setup cues by selection and lamp count D_8014686B, then resets the event." }
+Area_TowerRunLightEvent = { addr = 0x801F4B60, type = "func", source = "Dispatches Momo's Tower party setup cues by selection and lamp count g_AreaTowerLightCount, then resets the event." }
 Area_TestArriveTrigger = { addr = 0x801F4C28, type = "func", source = "sets scene event mode 3 on three arrival cells" }
 Area_PlayCellTypeSound = { addr = 0x801F4D2C, type = "func", source = "plays SE 12 on cell type 5" }
 g_AreaMomoTowerBeamColors = { addr = 0x801F4D5C, type = "RGBU8", size = 0xC, source = "RGB color triples for Momo's Tower beam barrier effects." }

@@ -323,13 +323,13 @@ g_EmiMaxLba = { addr = 0x8014685C, type = "u32", size = 0x4, source = "EMI max s
 s_gap_80146860 = { addr = 0x80146860, type = "u8", size = 0x4, source = "Unreferenced retail BSS padding between g_EmiMaxLba and g_ScriptVars." }
 g_ScriptVars = { addr = 0x80146864, type = "u8", size = 0x4, source = "Script variables." }
 g_ScriptVarsWord = { addr = 0x80146864, type = "u32", size = 0x4, alias = true, source = "The four script variable bytes of g_ScriptVars read and cleared as one word." }
-s_gap_80146868 = { addr = 0x80146868, type = "u8", size = 0x3, source = "Unreferenced retail BSS padding between g_ScriptVars and D_8014686B." }
-D_8014686B = { addr = 0x8014686B, type = "u8", size = 0x1, source = "Area script counter byte (exports.h)." }
+s_gap_80146868 = { addr = 0x80146868, type = "u8", size = 0x3, source = "Unreferenced retail BSS padding between g_ScriptVars and g_AreaTowerLightCount." }
+g_AreaTowerLightCount = { addr = 0x8014686B, type = "u8", size = 0x1, source = "Momo's Tower light puzzle counter (0..8) in area048/13." }
 g_SceneFlags = { addr = 0x8014686C, type = "u32*", size = 0x4, source = "Flags of the current scenario." }
 g_ScenarioState = { addr = 0x80146870, type = "ScenarioState", size = 0x10, source = "The scene state." }
 g_ScenarioMode = { addr = 0x80146872, type = "u8", size = 0x1, alias = true, field = "g_ScenarioState.mode", source = "Scenario frame handler state index (alias of g_ScenarioState.mode)." }
-D_80146880 = { addr = 0x80146880, type = "u8", size = 0x1, source = "Scenario flag byte (slus.h)." }
-D_80146881 = { addr = 0x80146881, type = "u8", size = 0x1, source = "Scenario flag byte (slus.h)." }
+g_AreaDesertThirstSteps = { addr = 0x80146880, type = "u8", size = 0x1, source = "Desert of Death dehydration step counter while water reserve is empty (area189/13)." }
+g_AreaDesertDrainCounter = { addr = 0x80146881, type = "u8", size = 0x1, source = "Desert of Death HP-drain strike counter (0..4 before fatigue) paired with g_AreaDesertThirstSteps." }
 g_CurrentActor = { addr = 0x80146884, type = "Actor*", size = 0x4, source = "The current actor." }
 g_Actors = { addr = 0x80146888, type = "Actor", size = 0x1430, source = "The 34 contiguous resident actors (30 field actors followed immediately by 4 party actors)." }
 D_80146904 = { addr = 0x80146904, size = 0x11D0, alias = true, field = "g_Actors[0].message_id", source = "The Actor.unk_7C halfword (byte 0x7C) seen as a column of g_Actors" }
@@ -352,7 +352,7 @@ g_CameraOrbitStep = { addr = 0x801481F8, type = "Vec3S32", size = 0xC, source = 
 g_CameraAngleStepDelta = { addr = 0x80148200, type = "s32", size = 0x4, alias = true, field = "g_CameraOrbitStep.z", source = "Camera_StepAngle: the per-frame delta added to the value; the z member of g_CameraOrbitStep." }
 s_gap_80148204 = { addr = 0x80148204, type = "u8", size = 0x4, source = "Unreferenced retail BSS padding (CameraOrbitState.pad_4C) between g_CameraOrbitStep and g_ScriptActor." }
 g_ScriptActor = { addr = 0x80148208, type = "Actor*", size = 0x4, source = "The script work record." }
-D_8014820C = { addr = 0x8014820C, type = "s16", size = 0x2, source = "Script actor halfword state (slus.h)." }
+g_ScriptScenarioId = { addr = 0x8014820C, type = "s16", size = 0x2, source = "Active scenario ID used by area setup scripts for scene-flag-row checks." }
 g_ScriptState = { addr = 0x80148210, type = "ScriptState*", size = 0x4, source = "The script state." }
 g_AreaDrawActors = { addr = 0x80148214, type = "Actor*", size = 0x78, source = "Area_AddActor queues up to 30 actor pointers." }
 g_AreaGridActors = { addr = 0x8014828C, type = "sptr", size = 0xA0, source = "Area_AddGridActor and Actor_ProjectVisible queue up to 40 grid actor pointers." }
@@ -374,7 +374,7 @@ g_MenuStep = { addr = 0x80148650, type = "MenuPhase", size = 0x3, source = "The 
 g_MenuPhaseStep = { addr = 0x80148650, type = "u8", size = 0x1, alias = true, field = "g_MenuStep.step", source = "Separate retail byte access to MenuPhase.step." }
 g_MenuPhaseSubStep = { addr = 0x80148651, type = "u8", size = 0x1, alias = true, field = "g_MenuStep.sub_step", source = "Separate retail byte access to MenuPhase.sub_step." }
 g_MenuPhaseState = { addr = 0x80148652, type = "u8", size = 0x1, alias = true, field = "g_MenuStep.state", source = "Separate retail byte access to MenuPhase.state." }
-D_80148653 = { addr = 0x80148653, type = "u8", size = 0x1, source = "Menu phase auxiliary byte (slus.h)." }
+g_MenuConfigStep = { addr = 0x80148653, type = "u8", size = 0x1, source = "Config submenu open/close step index dispatched in menu/start/08." }
 g_ConfigSelect = { addr = 0x80148654, type = "u8", size = 0x2, source = "The config screen's selection: byte 0 the selected value, byte 1 the selected row plus two." }
 g_MenuSelectValue = { addr = 0x80148654, type = "u8", size = 0x1, alias = true, field = "g_ConfigSelect[0]", source = "Shared menu/config selection value byte (alias of g_ConfigSelect[0])." }
 g_MenuSelectRow = { addr = 0x80148655, type = "u8", size = 0x1, alias = true, field = "g_ConfigSelect[1]", source = "Shared menu/config selection row byte (alias of g_ConfigSelect[1])." }
@@ -390,21 +390,21 @@ g_MenuStateSlot7 = { addr = 0x8014865D, type = "u8", size = 0x1, alias = true, f
 s_gap_8014865E = { addr = 0x8014865E, type = "u8", size = 0x1, source = "Unreferenced retail BSS padding between g_InoculationState and D_8014865F." }
 D_8014865F = { addr = 0x8014865F, type = "u8", size = 0x1, source = "Menu/UI cursor state byte (slus.h)." }
 g_MenuDirectFormation = { addr = 0x80148660, type = "u8", size = 0x1, source = "Nonzero when scenario opens the party formation submenu directly." }
-D_80148661 = { addr = 0x80148661, type = "u8", size = 0x1, source = "Menu/UI cursor state byte (slus.h)." }
+g_MenuPartyChanged = { addr = 0x80148661, type = "u8", size = 0x1, source = "Nonzero when Start menu formation changed the party, triggering archive reload in Game_MenuReturn." }
 D_80148662 = { addr = 0x80148662, type = "s8", size = 0x1, source = "Menu/UI cursor state byte (slus.h)." }
 D_80148663 = { addr = 0x80148663, type = "u8", size = 0x1, source = "Menu/UI cursor state byte (slus.h)." }
 D_80148664 = { addr = 0x80148664, type = "s8", size = 0x1, source = "Menu/UI cursor state byte (slus.h)." }
-D_80148665 = { addr = 0x80148665, type = "u8", size = 0x1, source = "Menu/UI cursor state byte (slus.h)." }
-s_gap_80148666 = { addr = 0x80148666, type = "u8", size = 0x2, source = "Unreferenced retail BSS padding between D_80148665 and D_80148668." }
+g_MenuSkillsPartyCursor = { addr = 0x80148665, type = "u8", size = 0x1, source = "Saved party cursor slot restored when reopening the Skills submenu." }
+s_gap_80148666 = { addr = 0x80148666, type = "u8", size = 0x2, source = "Unreferenced retail BSS padding between g_MenuSkillsPartyCursor and D_80148668." }
 D_80148668 = { addr = 0x80148668, type = "s8", size = 0x3, source = "Party slot scratch array (3 bytes, slus.h)." }
 g_CharStatBonuses = { addr = 0x8014866C, type = "u8", size = 0x28, source = "Per-character 5-byte secondary stat bonus rows read by Char_RebuildStats." }
 D_80148694 = { addr = 0x80148694, type = "u8", size = 0x1, source = "Menu scratch byte (slus.h)." }
-s_gap_80148695 = { addr = 0x80148695, type = "u8", size = 0x3, source = "Unreferenced retail BSS padding between D_80148694 and D_80148698." }
-D_80148698 = { addr = 0x80148698, type = "u8", size = 0x1, source = "Menu scratch byte (slus.h)." }
+s_gap_80148695 = { addr = 0x80148695, type = "u8", size = 0x3, source = "Unreferenced retail BSS padding between D_80148694 and g_ShopScreenType." }
+g_ShopScreenType = { addr = 0x80148698, type = "u8", size = 0x1, source = "Script-launched shop/inn screen type read by Menu_SelectScreen when g_MenuFontParam < 0." }
 g_ShopStockParam = { addr = 0x80148699, type = "u8", size = 0x1, source = "Shop stock index or inn fee multiplier passed to shop/00." }
-s_gap_8014869A = { addr = 0x8014869A, type = "u8", size = 0x2, source = "Unreferenced retail BSS padding between g_ShopStockParam and D_8014869C." }
-D_8014869C = { addr = 0x8014869C, type = "u8", size = 0x1, source = "Menu scratch byte (slus.h)." }
-D_8014869D = { addr = 0x8014869D, type = "u8", size = 0x1, source = "Menu scratch byte (slus.h)." }
+s_gap_8014869A = { addr = 0x8014869A, type = "u8", size = 0x2, source = "Unreferenced retail BSS padding between g_ShopStockParam and g_MenuCampRequest." }
+g_MenuCampRequest = { addr = 0x8014869C, type = "u8", size = 0x1, source = "Nonzero when the player selects Camp in Start menu, consumed by Game_MenuReturn." }
+g_MenuWarpAreaId = { addr = 0x8014869D, type = "u8", size = 0x1, source = "Target Fairy Village area ID written by Faerie Tiara and consumed by Game_MenuReturn." }
 g_SndBankSE = { addr = 0x801486A0, type = "u8", size = 0x364, source = "The SE tables of the seven sound banks, 124 bytes each; the SE readers of SND_SEReadBank0 to SND_SEReadBank6 read them." }
 g_SndBGMVolumeA = { addr = 0x80148A04, type = "u16", size = 0x2, source = "Sound BGM volume A (slus.h)." }
 g_SndBGMVolumeB = { addr = 0x80148A06, type = "u16", size = 0x2, source = "Sound BGM volume B (slus.h)." }
@@ -484,7 +484,7 @@ g_AreaCameraRefreshCount = { addr = 0x80149333, type = "u8", size = 0x1, alias =
 g_AreaCellPrimFreeIndex = { addr = 0x80149334, type = "u16", size = 0x2, source = "Area_CellAllocPrimSlot advances it past the popped slot and Area_CellFreePrimSlot steps it back before storing; 0 means no slot is left" }
 g_AreaTileRemainderX = { addr = 0x80149336, type = "u16", size = 0x2, source = "Sub-tile X scroll remainder paired with g_AreaTileRemainderY in Camera_Update." }
 g_AreaTileRemainderY = { addr = 0x80149338, type = "u16", size = 0x2, source = "Y remainder of the area tiles." }
-D_8014933A = { addr = 0x8014933A, type = "u8", size = 0x1, source = "Area scene draw flag byte (slus.h)." }
+g_AreaBackdropFlags = { addr = 0x8014933A, type = "u8", size = 0x1, source = "Bitflags enabling the full-screen backdrop quad in Area_DrawGouraudQuad (0x80 on world map, bit 0 on tile-0 cells)." }
 g_AreaSceneMode = { addr = 0x8014933B, type = "u8", size = 0x1, source = "Mode of the area scene." }
 g_AreaSceneScriptActive = { addr = 0x8014933C, type = "u8", size = 0x1, source = "Mirrors g_ScenarioState.flags_01 & 1 during area bundle opcode/palette evaluation." }
 g_AreaCellPacketCount = { addr = 0x8014933D, type = "u8", size = 0x1, source = "Number of words in the cell packet list." }

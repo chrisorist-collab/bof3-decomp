@@ -847,7 +847,7 @@ MATCH void Scene_EnterSaveMenu(void) {
     g_ScenarioState.step                      = 0;
     g_ScenarioState.sub_step                  = 0;
     g_MenuStep.step                           = 0;
-    D_80148698                                = 1;
+    g_ShopScreenType                          = 1;
     g_ShopStockParam                          = 0;
     g_SysThreads[0].tail.game_entry.pad_29[3] = 1;
     EMI_ArchiveLoad(EMI_SLOT_SHOP);

@@ -40,7 +40,7 @@ g_ShopUnitPriceFormat = { addr = 0x801D0E88, size = 0x8, source = "Format string
 g_ShopTotalPriceFormat = { addr = 0x801D0E90, size = 0x8, source = "Format string '%7dZ' for total buy/sell shop price." }
 g_ShopCountFormat = { addr = 0x801D0E98, size = 0x8, source = "Format string '*%2d' for shop item quantity." }
 Menu_DispatchScreen = { addr = 0x801D0EA0, type = "func", source = "Entry of the shop: dispatches on the menu step byte g_MenuStep.step through the D_801E5144 handlers." }
-Menu_SelectScreen = { addr = 0x801D0EDC, type = "func", source = "Picks the screen: the menu step is the actor's +0x18 plus 2, or D_80148698 plus 2 when a script opened the overlay; clears the low-HP status bit of every character." }
+Menu_SelectScreen = { addr = 0x801D0EDC, type = "func", source = "Picks the screen: the menu step is the actor's +0x18 plus 2, or g_ShopScreenType plus 2 when a script opened the overlay; clears the low-HP status bit of every character." }
 Menu_ScreenStep1 = { addr = 0x801D1000, type = "func", source = "Step 1 of g_MenuScreenStepHandlers, referenced nowhere else; its role is the index" }
 Shop_RunScreen = { addr = 0x801D10E4, type = "func", source = "step 2 of g_MenuScreenStepHandlers: runs the g_ShopScreenStepHandlers step the sub-step byte selects" }
 Shop_RunOpen = { addr = 0x801D1120, type = "func", source = "step 0 of g_ShopScreenStepHandlers: runs the g_ShopOpenStepHandlers step the sub-step byte selects" }

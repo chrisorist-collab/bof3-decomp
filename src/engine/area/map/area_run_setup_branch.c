@@ -19,12 +19,12 @@ MATCH u8* Area_RunSetupBranch(u8* script) {
         case AREA_SETUP_CONTROL_SET_SCENARIO_ID_BYTE:
             scenario_id = script[1];
             script += 2;
-            (LOH(D_8014820C)) = scenario_id;
+            (LOH(g_ScriptScenarioId)) = scenario_id;
             break;
         case AREA_SETUP_CONTROL_SET_SCENARIO_ID:
             scenario_id = g_ScenarioState.scenario_id;
             script += 1;
-            (LOH(D_8014820C)) = (s8)scenario_id;
+            (LOH(g_ScriptScenarioId)) = (s8)scenario_id;
             break;
     }
     return script;

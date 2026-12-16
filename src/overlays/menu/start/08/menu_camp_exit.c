@@ -19,7 +19,7 @@ MATCH void Menu_ExitCamp(void) {
             SYS_ThreadReplace(Game_UpdateMain);
         }
         g_MenuStep.state = 0;
-        D_80148653       = 0;
+        g_MenuConfigStep = 0;
         g_MenuSelectRow  = 0;
     }
 }

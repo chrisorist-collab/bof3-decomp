@@ -44,7 +44,7 @@ MATCH void Scene_RunInn(void) {
             break;
         case SCENE_INN_SAVE_OPEN:
             g_MenuFontParam             = -2;
-            D_80148698                  = 1;
+            g_ShopScreenType            = 1;
             g_GameMode                  = GAME_MODE_SHOP;
             g_MenuStep.step             = 0;
             g_ShopStockParam            = 0;
@@ -101,7 +101,7 @@ MATCH void Scene_RunInn(void) {
                 break;
             }
             g_MenuFontParam             = -2;
-            D_80148698                  = 1;
+            g_ShopScreenType            = 1;
             g_GameMode                  = GAME_MODE_SHOP;
             g_MenuStep.step             = 0;
             g_ShopStockParam            = 0;

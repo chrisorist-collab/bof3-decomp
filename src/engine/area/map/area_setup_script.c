@@ -35,8 +35,8 @@ MATCH void Area_RunSetupRecords(u8* script) {
 
     /* Native builds skip the setup chains retail leaves NULL instead of reading address 0. */
     PORT(if (script == NULL) return;)
-    D_8014820C = (s8)g_ScenarioState.scenario_id;
-    op         = *script;
+    g_ScriptScenarioId = (s8)g_ScenarioState.scenario_id;
+    op                 = *script;
     while ((u8)op != AREA_SETUP_CONTROL_STREAM_END) {
         if (op < AREA_SETUP_CONTROL_IF) {
             script = Area_RunSetupRecord(script);

@@ -27,10 +27,10 @@ MATCH u8 Game_IsAreaEqual(u8** cursor) {
     return result;
 }
 
-/* Reports bit **cursor of the g_SaveData.scene_flag_rows flag row selected by D_8014820C. */
+/* Reports bit **cursor of the g_SaveData.scene_flag_rows flag row selected by g_ScriptScenarioId. */
 /* func_8015B66C */
 MATCH u8 Game_TestSceneFlag(u8** cursor) {
-    return SYS_TestFlag(g_SaveData.scene_flag_rows[LOBU(D_8014820C)], **cursor) & BYTE_MASK;
+    return SYS_TestFlag(g_SaveData.scene_flag_rows[LOBU(g_ScriptScenarioId)], **cursor) & BYTE_MASK;
 }
 
 /* Returns 1 when the first byte of the record at cursor equals g_ScenarioState.state_04. */

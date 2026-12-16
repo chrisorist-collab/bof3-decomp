@@ -87,14 +87,14 @@ MATCH void Area_BreakCampEvent(void) {
                 SYS_SetFlag(g_SaveData.scene_event_flags, 0x82);
                 g_SaveData.desert.clock = 0x1E0;
                 flag                    = &g_ScenarioState.flags_01;
-                D_80146880              = 0;
+                g_AreaDesertThirstSteps = 0;
                 {
                     s32 write_value;
 
-                    write_value = 0;
-                    D_80146881  = write_value;
-                    write_value = *flag;
-                    flag_value  = write_value;
+                    write_value              = 0;
+                    g_AreaDesertDrainCounter = write_value;
+                    write_value              = *flag;
+                    flag_value               = write_value;
                 }
                 g_SaveData.scene_event.step = 0xA;
                 flag_value &= ~1;
@@ -229,11 +229,11 @@ MATCH void Area_DesertCampResetClockOnFlag(void) {
     u8* flag;
 
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 119)) {
-        flag                    = &g_ScenarioState.flags_01;
-        g_SaveData.desert.clock = 0x1E0;
-        D_80146880              = 0;
-        D_80146881              = 0;
-        *flag                   = *flag & 0xFE;
+        flag                     = &g_ScenarioState.flags_01;
+        g_SaveData.desert.clock  = 0x1E0;
+        g_AreaDesertThirstSteps  = 0;
+        g_AreaDesertDrainCounter = 0;
+        *flag                    = *flag & 0xFE;
         Actor_Clear();
     }
 }

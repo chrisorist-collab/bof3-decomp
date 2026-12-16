@@ -8,14 +8,14 @@ MATCH void Menu_RunConfigStep(void) {
 
 /* func_801E16BC */
 MATCH void Menu_ConfigOpen(void) {
-    SYS_DISPATCH_BYTE(g_MenuConfigOpenStepHandlers, D_80148653);
+    SYS_DISPATCH_BYTE(g_MenuConfigOpenStepHandlers, g_MenuConfigStep);
 }
 
 /* func_801E16F8 */
 MATCH void Menu_ConfigFadeIn(void) {
     UI_ModeSet(UI_MODE_FADE_IN);
     g_MenuSelectRow = 0;
-    D_80148653 += 1;
+    g_MenuConfigStep += 1;
 }
 
 /* func_801E1734 */
@@ -26,7 +26,7 @@ MATCH void Menu_ConfigShow(void) {
     Menu_DrawConfigCommandRow(0xFF, 0x70, 0x26);
     if (WINDOW_EFFECT_IDLE()) {
         g_MenuSelectValue = 0;
-        D_80148653        = 0;
+        g_MenuConfigStep  = 0;
         g_MenuPhaseState += 1;
     }
 }
@@ -48,7 +48,7 @@ MATCH void Menu_ConfigSlideIn(void) {
     g_MenuSelectValue = next;
     if (next == 0) {
         g_MenuSelectValue = 0;
-        D_80148653        = 0;
+        g_MenuConfigStep  = 0;
         g_MenuPhaseState += 1;
     }
 }
@@ -94,7 +94,7 @@ MATCH void Menu_ConfigChooseHeader(void) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
             }
-            D_80148653        = 0;
+            g_MenuConfigStep  = 0;
             g_MenuSelectValue = 0;
             g_MenuPhaseState += 3;
             return;
@@ -131,7 +131,7 @@ advance:
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
     }
     g_MenuSelectValue = 0;
-    D_80148653        = 0;
+    g_MenuConfigStep  = 0;
     g_MenuPhaseState += 3;
 }
 
@@ -365,7 +365,7 @@ MATCH void Menu_ConfigChooseButtons(void) {
 
 /* func_801E2408 */
 MATCH void Menu_ConfigClose(void) {
-    SYS_DISPATCH_BYTE(g_MenuConfigCloseStepHandlers, D_80148653);
+    SYS_DISPATCH_BYTE(g_MenuConfigCloseStepHandlers, g_MenuConfigStep);
 }
 
 /* func_801E2444 */
@@ -380,7 +380,7 @@ MATCH void Menu_ConfigSlideOut(void) {
         Menu_DrawConfigCommandRow(0, 0x70, 0x26);
         UI_ModeSet(UI_MODE_FADE_OUT);
         D_8014865F = 0x1E;
-        D_80148653 += 1;
+        g_MenuConfigStep += 1;
         return;
     }
     level = &g_MenuSelectValue;

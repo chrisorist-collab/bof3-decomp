@@ -277,17 +277,17 @@ MATCH void Area_BreakCampEvent(void) {
                 do {
                     g_SaveData.scene_event.step = 0xA;
                 } while (0);
-                counter    = D_80144F56;
-                flag       = &g_ScenarioState.flags_01;
-                D_80144F54 = 0;
-                D_80146880 = 0;
+                counter                 = D_80144F56;
+                flag                    = &g_ScenarioState.flags_01;
+                D_80144F54              = 0;
+                g_AreaDesertThirstSteps = 0;
                 {
                     s32 write_value;
 
-                    write_value = 0;
-                    D_80146881  = write_value;
-                    write_value = *flag;
-                    flag_value  = write_value;
+                    write_value              = 0;
+                    g_AreaDesertDrainCounter = write_value;
+                    write_value              = *flag;
+                    flag_value               = write_value;
                 }
                 counter++;
                 flag_value |= 1;
@@ -432,13 +432,13 @@ MATCH void Area_DesertCampAdvanceDayOnFlag(void) {
         /* FAKE: Retail keeps the scene flag byte in a0 through the delay slot. */
         FAKE_REG(u8, flag_value, "a0");
 
-        counter    = D_80144F56;
-        flag       = &g_ScenarioState.flags_01;
-        D_80144F54 = 0;
-        D_80146880 = 0;
-        D_80146881 = 0;
-        flag_value = *flag;
-        counter    = counter + 1;
+        counter                  = D_80144F56;
+        flag                     = &g_ScenarioState.flags_01;
+        D_80144F54               = 0;
+        g_AreaDesertThirstSteps  = 0;
+        g_AreaDesertDrainCounter = 0;
+        flag_value               = *flag;
+        counter                  = counter + 1;
         flag_value |= 1;
         D_80144F56 = counter;
         *flag      = flag_value;

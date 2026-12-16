@@ -899,27 +899,27 @@ MATCH static void Area_DesertMapStepArrive(void) {
                 g_SaveData.desert.reserve--;
             }
         }
-        D_80146880 = 0;
-        D_80146881 = 0;
+        g_AreaDesertThirstSteps  = 0;
+        g_AreaDesertDrainCounter = 0;
         if (g_SaveData.desert.reserve == 0) {
             MESSAGE_START_WAIT(1);
         }
     } else {
-        if (LOBU(D_80146880) >= RANDOM_MASK(7) + g_AreaSceneScriptActive * 20 + 7) {
-            D_80146880 = 0;
-            if (LOBU(D_80146881) >= 4) {
+        if (LOBU(g_AreaDesertThirstSteps) >= RANDOM_MASK(7) + g_AreaSceneScriptActive * 20 + 7) {
+            g_AreaDesertThirstSteps = 0;
+            if (LOBU(g_AreaDesertDrainCounter) >= 4) {
                 Char_AddFatigue();
                 g_AreaSceneMode = 2;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0xB));
-                D_80146881 = 0;
+                g_AreaDesertDrainCounter = 0;
             } else {
                 Area_DesertMapDrainHP();
                 g_AreaSceneMode = 1;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 8));
-                D_80146881 = D_80146881 + 1;
+                g_AreaDesertDrainCounter = g_AreaDesertDrainCounter + 1;
             }
         } else {
-            D_80146880 = D_80146880 + 1;
+            g_AreaDesertThirstSteps = g_AreaDesertThirstSteps + 1;
         }
     }
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {

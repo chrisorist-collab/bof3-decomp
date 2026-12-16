@@ -38,7 +38,7 @@ Area_AngelTowerSkyWaitDim = { addr = 0x801F4A90, type = "func", source = "Waits 
 Area_AngelTowerSkyUndim = { addr = 0x801F4AFC, type = "func", source = "Restores the palette's shade; port routine as evidence" }
 Area_AngelTowerSkyWarm = { addr = 0x801F4B3C, type = "func", source = "Draws the warming sky gradient from the timer; port routine as evidence" }
 Area_DrawGradientWait = { addr = 0x801F4C34, type = "func", source = "draws the gradient until the script variable reaches its value" }
-Area_AngelTowerSkyCool = { addr = 0x801F4C90, type = "func", source = "Steps the cooling sky gradient for 121 frames and restores D_8014933A at the end." }
+Area_AngelTowerSkyCool = { addr = 0x801F4C90, type = "func", source = "Steps the cooling sky gradient for 121 frames and restores g_AreaBackdropFlags at the end." }
 Area_AngelTowerSkyWaitSound = { addr = 0x801F4D6C, type = "func", source = "Waits for script variable 0x32, then plays a sound; port routine as evidence" }
 Area_AngelTowerSkyDim = { addr = 0x801F4DC8, type = "func", source = "Draws the sky gradient with a shade that falls with the timer; port routine as evidence" }
 Area_AngelTowerSkyWaitTrail = { addr = 0x801F4F28, type = "func", source = "draws the gradient until the script variable reaches its value" }

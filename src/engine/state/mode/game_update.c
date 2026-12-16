@@ -84,8 +84,8 @@ MATCH void Game_NewGame(void) {
     g_ScrollActor.base.vars[0] = 0u;
     g_Battle.outcome.options   = 0u;
     g_Battle.encounter         = BATTLE_ENC_RANDOM;
-    D_80146880                 = 0u;
-    D_80146881                 = 0u;
+    g_AreaDesertThirstSteps    = 0u;
+    g_AreaDesertDrainCounter   = 0u;
     g_Game.walk_flags          = world_flags | (0x4000u | AREA_WALK_ENTRY_PENDING);
     Game_RequestAreaChange(area_id, entry_x, entry_y, entry_facing);
 
@@ -289,12 +289,12 @@ MATCH void Game_MenuReturn(void) {
     UI_ModeSet(UI_MODE_FAST_FADE_OUT);
     UI_WindowWaitEffect(0u);
     SYS_ThreadWait(1u);
-    if (D_80148661 != 0u) {
+    if (g_MenuPartyChanged != 0u) {
         EMI_PartyLoadArchives(g_PartyFieldOrder[0], g_PartyFieldOrder[1], g_PartyFieldOrder[2], EMI_FAMILY_PL);
         while (EMI_IsReady() == 0) {
             SYS_ThreadWait(1u);
         }
-        D_80148661 = 0u;
+        g_MenuPartyChanged = 0u;
     }
     g_EmiStreamFlags = 0x20;
     EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
@@ -313,7 +313,7 @@ MATCH void Game_MenuReturn(void) {
     if ((g_SndBGMCueLevel == BGM_CUE_LEVEL_BOOST) && !(SND_VoiceTestEffectsBusy(&sep_index, &seq_index) & BYTE_MASK)) {
         SND_SeqFadeIn(sep_index, seq_index, 0x14, 0x10);
     }
-    request = &D_8014869C;
+    request = &g_MenuCampRequest;
     if (*request != 0u) {
         pending  = &g_SaveData.return_point.pending;
         *request = 0u;
@@ -331,9 +331,9 @@ MATCH void Game_MenuReturn(void) {
             Game_RequestAreaChange(g_SaveData.return_point.area_id, g_SaveData.return_point.x,
                                    g_SaveData.return_point.y, FACING_DOWN_RIGHT);
         }
-    } else if (D_8014869D != 0u) {
-        Game_RequestAreaChange(D_8014869D, TO_COORD(67), TO_COORD(22), FACING_DOWN_RIGHT);
-        D_8014869D = 0u;
+    } else if (g_MenuWarpAreaId != 0u) {
+        Game_RequestAreaChange(g_MenuWarpAreaId, TO_COORD(67), TO_COORD(22), FACING_DOWN_RIGHT);
+        g_MenuWarpAreaId = 0u;
     } else {
         g_GameRequest = GAME_REQUEST_IDLE;
     }

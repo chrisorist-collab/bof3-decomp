@@ -13,7 +13,7 @@ MATCH void Menu_StartCursorReset(void) {
     /* Volatile on the timer and the latched byte keeps the retail store order: plain loads are hoisted above the timer store. */
     g_MenuSelectValue          = 5;
     state                      = g_MenuPhaseSubStep;
-    pending                    = D_80148665;
+    pending                    = g_MenuSkillsPartyCursor;
     g_StartSkillsCommandCursor = 0;
     g_PartyCursor              = pending;
     g_MenuPhaseSubStep         = state + 1;

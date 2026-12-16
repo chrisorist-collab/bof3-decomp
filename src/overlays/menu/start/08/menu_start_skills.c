@@ -691,7 +691,7 @@ MATCH void Menu_SkillsClose(void) {
             off += sizeof(MenuPanelTask);
         }
         Menu_StartReturnToMain(0);
-        D_80148665 = g_PartyCursor;
+        g_MenuSkillsPartyCursor = g_PartyCursor;
     }
 }
 

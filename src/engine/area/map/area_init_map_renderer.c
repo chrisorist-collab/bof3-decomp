@@ -43,9 +43,9 @@ MATCH void Area_InitMapRenderer(void) {
         g_AreaCameraHeight = (s32)Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY);
     }
     if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
-        D_8014933A = 0x80;
+        g_AreaBackdropFlags = 0x80;
     } else {
-        D_8014933A = 0;
+        g_AreaBackdropFlags = 0;
     }
     g_AreaCellPacketCount = 0;
     if (g_AreaMapBundle.scroll != 0) {

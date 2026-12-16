@@ -300,7 +300,7 @@ MATCH s32 Menu_Item_UseFaerieTiara(s32 unused_character, s32 unused_record) {
     Item_Add(ITEM_CATEGORY_ITEM, ITEM_FAERIE_TIARA, 1, 0);
     bit_index       = GAME_NONE;
     bitset          = g_SaveData.scene_event_flags;
-    counter_address = &D_8014869D;
+    counter_address = &g_MenuWarpAreaId;
     /* FAKE: keep pointer in register. */
     FAKE_BARRIER();
     counter_byte = counter_address;

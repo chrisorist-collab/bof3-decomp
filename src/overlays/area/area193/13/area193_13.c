@@ -72,8 +72,8 @@ MATCH void Area_RunDesertCampEvent(void) {
                 g_AreaWalkFlags |= AREA_WALK_ENTRY_PENDING;
                 g_SaveData.desert.clock     = 0;
                 g_SaveData.desert.days      = 0;
-                D_80146880                  = 0;
-                D_80146881                  = 0;
+                g_AreaDesertThirstSteps     = 0;
+                g_AreaDesertDrainCounter    = 0;
                 g_SaveData.scene_event.mode = SCENE_EVENT_NONE;
                 g_SaveData.scene_event.step = CAMP_IDLE;
                 flag                        = &g_ScenarioState.flags_01;

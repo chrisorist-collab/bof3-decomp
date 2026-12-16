@@ -951,7 +951,7 @@ MATCH void Scene_RunTowerVisit(void) {
                 break;
             }
             g_MenuFontParam          = -2;
-            D_80148698               = 1;
+            g_ShopScreenType         = 1;
             g_GameMode               = GAME_MODE_SHOP;
             g_MenuStep.step          = 0;
             g_ShopStockParam         = 0;
