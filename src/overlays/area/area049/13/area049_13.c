@@ -34,7 +34,7 @@ MATCH static void Area_SparkRun(void) {
 /* func_801170D8 */
 MATCH static void Area_SparkDraw(AreaSprite* sprite) {
     DVECTOR   screen;
-    u16       size[2];
+    u16       size[AREA049_SPARK_SIZE_AXES];
     s32*      object;
     POLY_FT4* prim;
     u8        flags;
@@ -87,32 +87,32 @@ MATCH static void Area_SparkScatter(void) {
     s32         speed;
     u16         angle;
 
-    D_801181DC = AREA_SPRITES;
-    i          = 0;
+    g_AreaPlantActiveSprite = AREA_SPRITES;
+    i                       = 0;
     do {
-        actor                  = SELF(Actor);
-        work                   = D_801181DC;
-        work->origin.x         = actor->pos.x.fixed;
-        work->origin.y         = actor->pos.y.fixed;
-        work->origin.z         = actor->pos.z.fixed;
-        speed                  = RANDOM_MASK(0x7F);
-        angle                  = RANDOM_MASK(ANGLE_90 - 1) + ANGLE_45;
-        D_801181DC->normal.vx  = ((speed << 2) * rcos(angle)) >> 7;
-        D_801181DC->normal.vy  = ((speed << 2) * rsin(angle)) >> 7;
-        D_801181DC->flags      = 1;
-        D_801181DC->stage      = 0;
-        D_801181DC->half_size  = 0;
-        D_801181DC->timer      = 64;
-        D_801181DC->color_mask = 7;
-        D_801181DC->count      = 4;
+        actor                               = SELF(Actor);
+        work                                = g_AreaPlantActiveSprite;
+        work->origin.x                      = actor->pos.x.fixed;
+        work->origin.y                      = actor->pos.y.fixed;
+        work->origin.z                      = actor->pos.z.fixed;
+        speed                               = RANDOM_MASK(0x7F);
+        angle                               = RANDOM_MASK(ANGLE_90 - 1) + ANGLE_45;
+        g_AreaPlantActiveSprite->normal.vx  = ((speed << 2) * rcos(angle)) >> 7;
+        g_AreaPlantActiveSprite->normal.vy  = ((speed << 2) * rsin(angle)) >> 7;
+        g_AreaPlantActiveSprite->flags      = 1;
+        g_AreaPlantActiveSprite->stage      = 0;
+        g_AreaPlantActiveSprite->half_size  = 0;
+        g_AreaPlantActiveSprite->timer      = 64;
+        g_AreaPlantActiveSprite->color_mask = 7;
+        g_AreaPlantActiveSprite->count      = 4;
         i++;
-        D_801181DC++;
+        g_AreaPlantActiveSprite++;
     } while (i < 16);
 }
 
 /* func_80117410 */
 MATCH static u8 Area_SparksDraw(void) {
-    u8  scratch[32];
+    u8  scratch[AREA049_CAMERA_SCRATCH_BYTES];
     u8  i;
     s32 result;
 
@@ -120,17 +120,17 @@ MATCH static u8 Area_SparksDraw(void) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT,
                             GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
 
-    result     = 0;
-    D_801181DC = AREA_SPRITES;
-    i          = 0;
+    result                  = 0;
+    g_AreaPlantActiveSprite = AREA_SPRITES;
+    i                       = 0;
 
     do {
-        if (D_801181DC->flags != 0) {
-            g_AreaPlantSparkStageHandlers[D_801181DC->stage]();
-            Area_SparkDraw(D_801181DC);
+        if (g_AreaPlantActiveSprite->flags != 0) {
+            g_AreaPlantSparkStageHandlers[g_AreaPlantActiveSprite->stage]();
+            Area_SparkDraw(g_AreaPlantActiveSprite);
             result = 1;
         }
-        D_801181DC++;
+        g_AreaPlantActiveSprite++;
         i++;
     } while (i < 16);
 
@@ -139,7 +139,7 @@ MATCH static u8 Area_SparksDraw(void) {
 
 /* func_80117514 */
 MATCH static void Area_SparkFly(void) {
-    AreaSprite* work = D_801181DC;
+    AreaSprite* work = g_AreaPlantActiveSprite;
     u8          count;
 
     count = work->count - 1;
@@ -148,22 +148,22 @@ MATCH static void Area_SparkFly(void) {
     work->count = count;
     work->half_size += 0x80;
     if (!(count & BYTE_MASK)) {
-        ((AreaSprite*)D_801181DC)->count = 0x40;
-        ((AreaSprite*)D_801181DC)->stage++;
+        ((AreaSprite*)g_AreaPlantActiveSprite)->count = 0x40;
+        ((AreaSprite*)g_AreaPlantActiveSprite)->stage++;
     }
 }
 
 /* func_8011759C */
 MATCH static void Area_SparkDrift(void) {
-    AreaSprite* work = D_801181DC;
+    AreaSprite* work = g_AreaPlantActiveSprite;
     u8          count;
 
     work->origin.x += work->normal.vx;
     work->timer--;
     work->origin.y += work->normal.vy;
-    count = --((AreaSprite*)D_801181DC)->count;
+    count = --((AreaSprite*)g_AreaPlantActiveSprite)->count;
     if (!(count & BYTE_MASK)) {
-        ((AreaSprite*)D_801181DC)->flags = 0;
+        ((AreaSprite*)g_AreaPlantActiveSprite)->flags = 0;
     }
 }
 
@@ -187,10 +187,10 @@ MATCH static void Area_ShardsEmit(void) {
     Actor* task;
 
     if (!(g_FrameCount & 3)) {
-        D_801181DC = (AreaSprite*)Area_FindFreeWorkRow();
-        if (D_801181DC != 0) {
-            Area_ShardInit(D_801181DC);
-            D_801181DC->normal.vz = TO_COORD(32);
+        g_AreaPlantActiveSprite = (AreaSprite*)Area_FindFreeWorkRow();
+        if (g_AreaPlantActiveSprite != 0) {
+            Area_ShardInit(g_AreaPlantActiveSprite);
+            g_AreaPlantActiveSprite->normal.vz = TO_COORD(32);
         }
     }
     timer              = SELF(Actor)->timer - 1;
@@ -208,11 +208,11 @@ MATCH static void Area_ShardsEmitSlower(void) {
     u8 timer;
 
     if (!(g_FrameCount & 3)) {
-        D_801181DC = (AreaSprite*)Area_FindFreeWorkRow();
-        if (D_801181DC != 0) {
-            Area_ShardInit(D_801181DC);
+        g_AreaPlantActiveSprite = (AreaSprite*)Area_FindFreeWorkRow();
+        if (g_AreaPlantActiveSprite != 0) {
+            Area_ShardInit(g_AreaPlantActiveSprite);
             SELF(Actor)->vel.x -= TO_COORD(1);
-            D_801181DC->normal.vz = SELF(Actor)->vel.x;
+            g_AreaPlantActiveSprite->normal.vz = SELF(Actor)->vel.x;
         }
     }
     timer              = SELF(Actor)->timer - 1;
@@ -254,7 +254,7 @@ MATCH static void Area_ShardInit(void* shard) {
 
 /* func_80117900 */
 MATCH static u8 Area_ShardsDraw(void) {
-    u8          scratch[32];
+    u8          scratch[AREA049_CAMERA_SCRATCH_BYTES];
     u8          i;
     u8          count;
     s32         result;
@@ -264,24 +264,24 @@ MATCH static u8 Area_ShardsDraw(void) {
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_EFFECT_FRONT,
                             GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
 
-    result     = 0;
-    D_801181DC = AREA_SPRITES;
-    i          = 0;
+    result                  = 0;
+    g_AreaPlantActiveSprite = AREA_SPRITES;
+    i                       = 0;
 
     do {
-        work = D_801181DC;
+        work = g_AreaPlantActiveSprite;
         if (work->flags != 0) {
             work->origin.z += work->normal.vz;
             work->timer -= 6;
             work->half_size += 8;
-            count = --D_801181DC->count;
+            count = --g_AreaPlantActiveSprite->count;
             if (!(count & BYTE_MASK)) {
-                D_801181DC->flags = 0;
+                g_AreaPlantActiveSprite->flags = 0;
             }
-            Area_SparkDraw(D_801181DC);
+            Area_SparkDraw(g_AreaPlantActiveSprite);
             result = 1;
         }
-        D_801181DC++;
+        g_AreaPlantActiveSprite++;
         i++;
     } while (i < 16);
 
@@ -349,14 +349,14 @@ MATCH void Area_AdvanceActorStepOp(void) {
 MATCH static void Area_SpawnShardsOnFlag(void) {
     u32 slot;
 
-    if (SYS_TestFlag(D_80144ED0, D_801181D0[COORD_INT(SELF(Actor)->pos.x)]) != 0) {
+    if (SYS_TestFlag(D_80144ED0, g_AreaPlantShardFlags[COORD_INT(SELF(Actor)->pos.x)]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
         slot = Actor_FindFreeSpawned() & BYTE_MASK;
         if (slot != GAME_NONE) {
             g_SpawnedActors[slot].header.flags = ACTOR_FLAG_IN_USE;
             g_SpawnedActors[slot].type         = 0x6E;
-            g_SpawnedActors[slot].pos.x.fixed  = D_801181C0[COORD_INT(SELF(Actor)->pos.x)].x;
-            g_SpawnedActors[slot].pos.y.fixed  = D_801181C0[COORD_INT(SELF(Actor)->pos.x)].y;
+            g_SpawnedActors[slot].pos.x.fixed  = g_AreaPlantShardSpawnOffsets[COORD_INT(SELF(Actor)->pos.x)].x;
+            g_SpawnedActors[slot].pos.y.fixed  = g_AreaPlantShardSpawnOffsets[COORD_INT(SELF(Actor)->pos.x)].y;
             g_SpawnedActors[slot].pos.z.fixed  = TO_COORD(1920);
         }
         slot = Actor_FindFreeSpawned() & BYTE_MASK;
@@ -392,18 +392,18 @@ MATCH static void Area_GlowDraw(s32 brightness, s32 unused) {
     s32       half;
     s32       sum;
     /* FAKE: only the first two words of the 24-byte projection frame area are used. */
-    s32       projection[6];
+    s32       projection[AREA049_PROJECTION_WORDS];
 
     actor = SELF(Actor);
-    row   = D_801181D4[COORD_INT(actor->pos.x)][1];
-    if (row >= D_801181D4[COORD_INT(actor->pos.x)][3]) {
+    row   = g_AreaPlantGlowBounds[COORD_INT(actor->pos.x)][1];
+    if (row >= g_AreaPlantGlowBounds[COORD_INT(actor->pos.x)][3]) {
         return;
     }
 
     corner = g_ScratchPadVectors;
     do {
-        col = D_801181D4[COORD_INT(actor->pos.x)][0];
-        if (col < D_801181D4[COORD_INT(actor->pos.x)][2]) {
+        col = g_AreaPlantGlowBounds[COORD_INT(actor->pos.x)][0];
+        if (col < g_AreaPlantGlowBounds[COORD_INT(actor->pos.x)][2]) {
             do {
                 /* FAKE: compute projection Y from the current row on each selected tile. */
                 FAKE_OPAQUE(row);
@@ -433,21 +433,23 @@ MATCH static void Area_GlowDraw(s32 brightness, s32 unused) {
                         Area_CellAddPrim(tile_x, tile_y, 1, sizeof(POLY_FT4));
                     }
                 }
-            } while (++col < D_801181D4[COORD_INT(SELF(Actor)->pos.x)][2]);
+            } while (++col < g_AreaPlantGlowBounds[COORD_INT(SELF(Actor)->pos.x)][2]);
         }
         actor = SELF(Actor);
-    } while (++row < D_801181D4[COORD_INT(actor->pos.x)][3]);
+    } while (++row < g_AreaPlantGlowBounds[COORD_INT(actor->pos.x)][3]);
 }
 
 /* D_8011818C */
-Callback g_AreaPlantSparkModeHandlers[2]  = {Area_SparkStart, Area_SparkRun};
+Callback g_AreaPlantSparkModeHandlers[AREA049_SPARK_MODE_COUNT]   = {Area_SparkStart, Area_SparkRun};
 /* D_80118194 */
-Callback g_AreaPlantSparkStageHandlers[2] = {Area_SparkFly, Area_SparkDrift};
+Callback g_AreaPlantSparkStageHandlers[AREA049_SPARK_STAGE_COUNT] = {Area_SparkFly, Area_SparkDrift};
 /* D_8011819C */
-Callback g_AreaPlantShardsModeHandlers[4] = {Area_ShardsStart, Area_ShardsEmit, Area_ShardsEmitSlower, Area_ShardsFade};
+Callback g_AreaPlantShardsModeHandlers[AREA049_SHARDS_MODE_COUNT] = {Area_ShardsStart, Area_ShardsEmit,
+                                                                     Area_ShardsEmitSlower, Area_ShardsFade};
 
 /* D_801181AC */
-Callback g_AreaStepHandlers[2] = {Area_DimPaletteStart, Area_DimPaletteFade};
+Callback g_AreaStepHandlers[AREA049_STEP_COUNT] = {Area_DimPaletteStart, Area_DimPaletteFade};
 
 /* D_801181B4 */
-Callback g_AreaStep2StepHandlers[3] = {Area_AdvanceActorStepOp, Area_SpawnShardsOnFlag, Area_GlowFadeOut};
+Callback g_AreaStep2StepHandlers[AREA049_STEP2_COUNT] = {Area_AdvanceActorStepOp, Area_SpawnShardsOnFlag,
+                                                         Area_GlowFadeOut};

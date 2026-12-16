@@ -22,7 +22,7 @@ MATCH static void Area_RunMode2(void) {
 
 /* func_801F4624 */
 MATCH void Area_StartCellActor(void) {
-    AREA_START_CELL_ACTOR(g_AreaSteelBeachMapCellActors, D_801F64E9);
+    AREA_START_MAP_POINT_ACTOR(g_AreaSteelBeachMapCellActors);
 }
 
 /* Shared code, placed here for link order. */

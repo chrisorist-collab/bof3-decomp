@@ -32,3 +32,7 @@ g_AreaPlantSparkStageHandlers = { addr = 0x80118194, type = "Callback", size = 0
 g_AreaPlantShardsModeHandlers = { addr = 0x8011819C, type = "Callback", size = 0x10, source = "Mode handlers dispatched for shard effects in area049/13." }
 g_AreaStepHandlers = { addr = 0x801181AC, type = "Callback", size = 0x8, source = "table of Area_RunStep" }
 g_AreaStep2StepHandlers = { addr = 0x801181B4, type = "Callback", size = 0xC, source = "table Area_UpdateStep2 dispatches by its mode, step or sub-step index" }
+g_AreaPlantShardSpawnOffsets = { addr = 0x801181C0, type = "Offset2", size = 0x10, source = "Shard spawn x/y positions indexed by cell column in area049/13." }
+g_AreaPlantShardFlags = { addr = 0x801181D0, type = "u8", size = 0x4, source = "Scenario flag indices gating shard spawning per cell column in area049/13." }
+g_AreaPlantGlowBounds = { addr = 0x801181D4, type = "u8", size = 0x8, source = "Visible tile-glow bounding rectangles (col0, row0, col1, row1) per column in area049/13." }
+g_AreaPlantActiveSprite = { addr = 0x801181DC, type = "AreaSprite*", size = 0x4, source = "Cursor into AREA_SPRITES during spark and shard update passes in area049/13." }

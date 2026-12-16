@@ -49,7 +49,7 @@ MATCH static void Area_RopeEffectDraw(s32 phase, s32 semi_trans) {
     POLY_FT4* prim;
     s16*      rect;
     s16*      next;
-    s32       corner[3];
+    s32       corner[AREA075_CORNER_AXES];
     s32       origin;
     s32       height;
 
@@ -499,7 +499,7 @@ MATCH static void Area_ContestReset(void) {
 
 /* func_801F4080 */
 MATCH static void Area_ContestRunPhase(void) {
-    D_801F5820[g_Area075Contest.f.phase]();
+    g_SteelShoreContestPhaseHandlers[g_Area075Contest.f.phase + 2]();
     Area_ContestDrawCounters();
 }
 
@@ -716,13 +716,13 @@ MATCH void Area_ContestDoNothing(void) {
 }
 
 /* D_801F4FD4 */
-Callback g_AreaModeHandlers[] = {
+Callback g_AreaModeHandlers[AREA075_MODE_HANDLER_COUNT] = {
     Area_RopeEffectInit,
     Area_RopeEffectUpdate,
     Area_RopeEffectFadeOut,
 };
 
 /* D_801F2C94 */
-const u8 g_AreaContestDistanceFormat[12] = {
+const u8 g_AreaContestDistanceFormat[AREA075_DISTANCE_FORMAT_SIZE] = {
     0x25, 0x30, 0x32, 0x64, 0x2E, 0x25, 0x30, 0x32, 0x64, 0x4D, 0x00, 0xEF,
 };

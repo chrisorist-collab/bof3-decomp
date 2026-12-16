@@ -273,7 +273,7 @@ MATCH static u8 Area_DragnierStepPanes(void) {
     active = 0;
     Camera_SetMatrix(&world);
     for (i = 0; i < 14; i++) {
-        Camera_ProjectPoint((s32*)&D_801F3D80[i], g_LightPoints + i);
+        Camera_ProjectPoint((s32*)&g_DragnierPanePoints[i], g_LightPoints + i);
     }
     Camera_SetMatrix(&screen);
     record = g_LightRows;
@@ -285,7 +285,7 @@ MATCH static u8 Area_DragnierStepPanes(void) {
         switch (record->step) {
             case 0:
                 if (record->timer == 0) {
-                    SND_SEPlay(D_801F3E60[g_DragnierElderPaneSoundIndex]);
+                    SND_SEPlay(g_DragnierPaneSounds[g_DragnierElderPaneSoundIndex]);
                     g_DragnierElderPaneSoundIndex++;
                     if (g_DragnierElderPaneSoundIndex >= 3) {
                         g_DragnierElderPaneSoundIndex = 0;
@@ -332,9 +332,9 @@ MATCH static u8 Area_DragnierStepPanes(void) {
 
 /* func_801F376C */
 MATCH static void Area_DragnierMidpoint(u8 from, u8 to, u8 dest) {
-    D_801F3D80[dest].vx = (D_801F3D80[from].vx + D_801F3D80[to].vx) >> 1;
-    D_801F3D80[dest].vy = (D_801F3D80[from].vy + D_801F3D80[to].vy) >> 1;
-    D_801F3D80[dest].vz = (D_801F3D80[from].vz + D_801F3D80[to].vz) >> 1;
+    g_DragnierPanePoints[dest].vx = (g_DragnierPanePoints[from].vx + g_DragnierPanePoints[to].vx) >> 1;
+    g_DragnierPanePoints[dest].vy = (g_DragnierPanePoints[from].vy + g_DragnierPanePoints[to].vy) >> 1;
+    g_DragnierPanePoints[dest].vz = (g_DragnierPanePoints[from].vz + g_DragnierPanePoints[to].vz) >> 1;
 }
 
 /* Area_PickSceneScript */

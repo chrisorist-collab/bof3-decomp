@@ -8,10 +8,24 @@
 
 /* The scratchpad work pointer; the dispatch entry bytes select a handler. */
 
+#define AREA144_PANES_MODE_COUNT      9
+#define AREA144_LIGHT_POINT_COUNT     5
+#define AREA144_PANE_POINT_COUNT      14
+#define AREA144_PANE_SOUND_SLOTS      4
+#define AREA144_EXITS_STREAM_BYTES    1096
+#define AREA144_SCRIPT_COUNT          15
+#define AREA144_SCRIPT14_STREAM_BYTES 1304
+#define AREA144_SCRIPT14_COUNT        30
+#define AREA144_CAMERA_SCRIPT_BYTES   44
+#define AREA144_CAMERA_SCRIPT_COUNT   2
+#define AREA144_SETUP_CHAIN0_BYTES    32
+#define AREA144_SETUP_LIST_COUNT      1
+#define AREA144_AREA_SCRIPT_COUNT     9
+
 /* The flag that gates the camera step. */
 /* The state handler tables the dispatchers index. */
 /* D_801F3E68 */
-extern Callback g_AreaDragnierPanesModeHandlers[];
+extern Callback g_AreaDragnierPanesModeHandlers[AREA144_PANES_MODE_COUNT];
 /* The palette-dirty byte the setup step clears. */
 extern u8       g_DragnierElderPaneSoundIndex;
 
@@ -23,7 +37,7 @@ extern u8       g_DragnierElderPaneSoundIndex;
 
 /* One of the six rising light records at AREA_WORK: five projected points, a colour and its step state. */
 typedef struct LightRow {
-    /* 0x00 */ DVECTOR* points[5];
+    /* 0x00 */ DVECTOR* points[AREA144_LIGHT_POINT_COUNT];
     /* 0x14 */ RGBU8    color;
     /* 0x17 */ u8       step;
     /* 0x18 */ u8       active;
@@ -38,13 +52,13 @@ ASSERT_PSX_SIZE(LightRow, 0x1C);
 #define LIGHT_ROW_COUNT 6
 
 #define g_LightRows     AREA_WORK_AS(LightRow)
-/* The 14 projected points of D_801F3D80, after the six rows. */
+/* The 14 projected points of g_DragnierPanePoints, after the six rows. */
 #define g_LightPoints   ((DVECTOR*)(AREA_WORK_AS(u8) + LIGHT_ROW_COUNT * sizeof(LightRow)))
 
-/* The 16-byte point rows. */
-extern VECTOR D_801F3D80[];
-/* The sound effect ids the rising records play in turn, after the 14 points of D_801F3D80. */
-extern u16    D_801F3E60[];
+/* The 14 3D pane corners and midpoints projected each frame into g_LightPoints. */
+extern VECTOR g_DragnierPanePoints[AREA144_PANE_POINT_COUNT];
+/* The sound effect ids the rising light panes play in turn. */
+extern u16    g_DragnierPaneSounds[AREA144_PANE_SOUND_SLOTS];
 
 void Area_DragnierStart(void);
 void Area_DragnierFadeWhenSettled(void);

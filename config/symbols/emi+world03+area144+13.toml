@@ -24,7 +24,8 @@ Area_DragnierSpawnEffect85 = { addr = 0x801F3BAC, type = "func", source = "Spawn
 Area_DragnierSnapPartyAndScroll = { addr = 0x801F3C78, type = "func", source = "Copies actor position to g_PartyPos, configures g_ScrollActor, and calls Area_SetFacingOffsetX(3)." }
 Area_AnswerPickScript = { addr = 0x801F3CE4, type = "func", source = "armed selection picks the script variable value" }
 Area_AnswerDropIn = { addr = 0x801F3D14, type = "func", source = "answer starts the drop-in party setup and the scenario step" }
-D_801F3E60 = { addr = 0x801F3E60, type = "u16", alias = true, source = "Sound effect ids func_801F34FC plays in turn; inside the D_801F3D80 table." }
+g_DragnierPanePoints = { addr = 0x801F3D80, type = "VECTOR", size = 0xE0, source = "Eight 3D pane corners plus six midpoint slots projected into g_LightPoints by Area_DragnierStepPanes." }
+g_DragnierPaneSounds = { addr = 0x801F3E60, type = "u16", size = 0x8, source = "Sound effect ids Area_DragnierStepPanes plays in turn (3 SE ids + 2-byte zero pad)." }
 g_AreaDragnierPanesModeHandlers = { addr = 0x801F3E68, type = "Callback", size = 0x24, source = "table Area_DragnierPanesUpdate dispatches by its mode, step or sub-step index" }
 g_DragnierElderExits = { addr = 0x801F3E8C, type = "u8", size = 0x448, source = "AreaLoad.exits, tile_runs, setup_stream, and scripts bytecode for Dragnier Elder Fight." }
 g_DragnierElderScripts = { addr = 0x801F42D4, type = "void*", size = 0x3C, source = "AreaLoad.scripts for Dragnier Elder Fight." }

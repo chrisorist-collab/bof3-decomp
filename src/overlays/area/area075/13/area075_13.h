@@ -7,32 +7,60 @@
 #include "overlays/area/worlds/world01.h"
 #include "platform/platform.h"
 
+#define AREA075_DISTANCE_FORMAT_SIZE  12
+#define AREA075_MODE_HANDLER_COUNT    3
+#define AREA075_EXIT_BYTES            48
+#define AREA075_SETUP_STREAM_BYTES    524
+#define AREA075_SCRIPT_STREAM_BYTES   412
+#define AREA075_SCRIPT_COUNT          15
+#define AREA075_SCRIPT14_STREAM_BYTES 516
+#define AREA075_SCRIPT14_COUNT        28
+#define AREA075_CAMERA_SCRIPT_BYTES   20
+#define AREA075_CAMERA_SCRIPT_COUNT   1
+#define AREA075_SETUP_CHAINS_BYTES    152
+#define AREA075_SETUP_LIST_COUNT      6
+#define AREA075_STEP_COUNT            10
+#define AREA075_PART_SCRIPT_COUNT     2
+#define AREA075_CONTEST_SCRIPT_COUNT  3
+#define AREA075_SCRAP_SPAWN_COUNT     5
+#define AREA075_SCRAP_SPAWN_BYTES     0x11
+#define AREA075_SUB_STEP_COUNT        2
+#define AREA075_RISE_SPEED_COUNT      8
+#define AREA075_CONTEST_PHASE_COUNT   7
+#define AREA075_POSE_STEPS_BYTES      36
+#define AREA075_POSE_SEQ_COUNT        3
+#define AREA075_POSE_SEQ_PAD_BYTES    3
+#define AREA075_PATTERN_PICK_COUNT    16
+#define AREA075_POSE_SCRIPT_DIM       4
+#define AREA075_PRESS_TIMING_ROWS     2
+#define AREA075_PRESS_TIMING_COLS     15
+#define AREA075_CORNER_AXES           3
+
 FAKE_ALIAS_DECL(s32 D_80144ED8);
 /* D_801F2C94 */
-extern const u8 g_AreaContestDistanceFormat[];
+extern const u8 g_AreaContestDistanceFormat[AREA075_DISTANCE_FORMAT_SIZE];
 /* D_801F4FD4 */
-extern Callback g_AreaModeHandlers[];
-extern u8       g_SteelShoreScrapActorSpawns[][0x11];
+extern Callback g_AreaModeHandlers[AREA075_MODE_HANDLER_COUNT];
+extern u8       g_SteelShoreScrapActorSpawns[AREA075_SCRAP_SPAWN_COUNT][AREA075_SCRAP_SPAWN_BYTES];
 /* D_801F5808 */
-extern Callback g_AreaSubStepHandlers[];
-extern u8       g_SteelShoreScrapRiseSpeeds[];
-extern Callback g_SteelShoreContestPhaseHandlers[];
-extern Callback D_801F5820[];
+extern Callback g_AreaSubStepHandlers[AREA075_SUB_STEP_COUNT];
+extern u8       g_SteelShoreScrapRiseSpeeds[AREA075_RISE_SPEED_COUNT];
+extern Callback g_SteelShoreContestPhaseHandlers[AREA075_CONTEST_PHASE_COUNT];
 
 /* A pose sequence: step and duration pairs, and how many the sequence holds. */
 typedef struct Area075PoseSequence {
     u8* steps; /* 0x0 */
     u8  count; /* 0x4 */
-    u8  pad_05[3];
+    u8  pad_05[AREA075_POSE_SEQ_PAD_BYTES];
 } Area075PoseSequence;
 
 ASSERT_PSX_SIZE(Area075PoseSequence, 0x8);
 
-extern Area075PoseSequence g_AreaContestPoseSequences[3];
-extern u8                  g_SteelShoreContestPatternPicks[16];
-extern u8                  g_SteelShoreContestSequencePicks[16];
-extern u8                  g_SteelShoreContestPoseScripts[4][4];
-extern u8                  g_AreaContestPressTimings[][15];
+extern Area075PoseSequence g_AreaContestPoseSequences[AREA075_POSE_SEQ_COUNT];
+extern u8                  g_SteelShoreContestPatternPicks[AREA075_PATTERN_PICK_COUNT];
+extern u8                  g_SteelShoreContestSequencePicks[AREA075_PATTERN_PICK_COUNT];
+extern u8                  g_SteelShoreContestPoseScripts[AREA075_POSE_SCRIPT_DIM][AREA075_POSE_SCRIPT_DIM];
+extern u8                  g_AreaContestPressTimings[AREA075_PRESS_TIMING_ROWS][AREA075_PRESS_TIMING_COLS];
 
 #define AREA075_CONTEST_PAD_BYTES      2
 #define AREA075_CONTEST_OPPONENT_COUNT 1
