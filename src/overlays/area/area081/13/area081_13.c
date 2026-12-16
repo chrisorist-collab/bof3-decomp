@@ -98,15 +98,7 @@ MATCH static void Area_AnswerPickScript(void) {
 
 /* func_801F2C44 */
 MATCH static void Area_AnswerPickMessageScript(void) {
-    g_UIMessageState.request = g_AreaAnswerScriptMessages[g_UIMessageChoice];
-    switch (g_UIMessageChoice) {
-        case 0:
-            g_ScriptVars[0] = 3;
-            break;
-        case 1:
-            g_ScriptVars[0] = 4;
-            break;
-    }
+    AREA_ANSWER_PICK_MESSAGE_SCRIPT_DIRECT2(g_AreaAnswerScriptMessages, 3, 4);
 }
 
 /* func_801F2C94 */

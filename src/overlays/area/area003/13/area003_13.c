@@ -59,10 +59,7 @@ MATCH static void Area_AnswerComeBackStronger(void) {
 
 /* func_801F2D88 */
 MATCH static void Area_SetCellCodes(void) {
-    Area_CellSetCode(85, 28, 0xC0);
-    Area_CellSetCode(85, 29, 0xC0);
-    Area_CellSetCode(84, 28, 0xA1);
-    Area_CellSetCode(84, 29, 0xA1);
+    Area_CellSetRect2x2Col(85, 84, 28, 0xC0, 0xA1);
 }
 
 /* func_801F2DE0 */

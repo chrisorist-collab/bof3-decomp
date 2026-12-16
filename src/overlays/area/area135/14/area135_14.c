@@ -932,23 +932,7 @@ MATCH void Area_BlackShipShatterStep(void) {
 
 /* func_801F50B0 */
 MATCH void Area_BlackShipSpawnAtLeader(void) {
-    Actor* work;
-    u8     index;
-    s16    y;
-    s16    x;
-    u8     selection;
-    s32    result;
-
-    SELF_SET((u8*)g_Game.members);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
-    y         = g_Game.members[0].screen_y.signed_value;
-    x         = g_Game.members[0].screen_x.signed_value;
-    selection = g_BlackShipEarlySpawnExits[index];
-    result    = Actor_ClaimSlot(1, 0, selection, x, y);
-    if ((u8)result != 0xFF) {
-        work              = SELF(Actor);
-        work->param.value = result;
-    }
+    Area_ClaimPartyActorForOrder(0, 1, g_BlackShipEarlySpawnExits, 1);
 }
 
 /* func_801F5130 */

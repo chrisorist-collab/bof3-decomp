@@ -225,4 +225,16 @@ static inline void Area_InitZubloRingWork(void* work, s32 active_word) {
     ((s32*)work)[9]  = active_word;
 }
 
+/* Clears the screen-fade actor's RGB tint, arms its fade timer for `duration` frames, and enters active mode 1. */
+static inline void Actor_InitScreenFade(u8 duration) {
+    Actor* work;
+
+    work                     = SELF(Actor);
+    work->tint.rgb.b         = 0;
+    work->tint.rgb.g         = 0;
+    work->tint.rgb.r         = 0;
+    SELF(Actor)->timer       = duration;
+    SELF(Actor)->header.mode = 1;
+}
+
 #endif

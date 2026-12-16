@@ -14,20 +14,7 @@ static void Scene_MonologueDrawPair(void);
 
 /* func_801F6EE8 */
 MATCH static void Scene_DarkenInit(void) {
-    Actor* first;
-    Actor* second;
-    Actor* third;
-
-    first             = SELF(Actor);
-    first->tint.rgb.b = 0;
-    first->tint.rgb.g = 0;
-    first->tint.rgb.r = 0;
-
-    second        = SELF(Actor);
-    second->timer = 15;
-
-    third              = SELF(Actor);
-    third->header.mode = 1;
+    Actor_InitScreenFade(15);
 }
 
 /* func_801F6F24 */

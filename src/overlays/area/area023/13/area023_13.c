@@ -70,18 +70,12 @@
 
 /* func_801F2C88 */
 MATCH static void Area_ClearCellCodes(void) {
-    Area_CellSetCode(72, 11, 0);
-    Area_CellSetCode(73, 11, 0);
-    Area_CellSetCode(72, 12, 0);
-    Area_CellSetCode(73, 12, 0);
+    Area_CellSetRect2x2Row(72, 11, 12, 0, 0);
 }
 
 /* func_801F2CE0 */
 MATCH static void Area_SetCellCodes(void) {
-    Area_CellSetCode(72, 11, 0xC0);
-    Area_CellSetCode(73, 11, 0xC0);
-    Area_CellSetCode(72, 12, 0xA1);
-    Area_CellSetCode(73, 12, 0xA1);
+    Area_CellSetRect2x2Row(72, 11, 12, 0xC0, 0xA1);
 }
 
 /* func_801F2D38 */

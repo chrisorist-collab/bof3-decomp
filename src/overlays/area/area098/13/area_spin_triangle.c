@@ -106,34 +106,5 @@ MATCH void Area_ChangeAreaEvent(void) {
 
 /* func_801F5EBC */
 MATCH s32 Area_DeisStartMasterEvent(void) {
-    /* FAKE: the product needs the retail temporary registers. */
-    FAKE_REG(s32, step, "v1");
-    FAKE_REG(s32, part, "a0");
-    s32    request;
-    Actor* record1;
-    Actor* record2;
-    /* FAKE: pin carries the record row in a1 so the difference recycles
-     * into it (subu a1,a1,v1). */
-    FAKE_REG(Actor*, record, "a1");
-    /* FAKE: pin carries the g_Actors row in v1; unpinned the address
-     * materialization sinks and the schedule breaks. */
-    FAKE_REG(sptr, base, "v1");
-
-    Game_SetScriptActive();
-    record1               = g_ScriptActor;
-    request               = 4;
-    record1->header.mode  = request;
-    record2               = g_ScriptActor;
-    base                  = (sptr)g_Actors;
-    record2->script_index = 0;
-    /* FAKE: a block boundary keeps the g_Actors row materialized before the unk_77
-     * store. */
-    FAKE_ORDER_FENCE();
-    record                = g_ScriptActor;
-    record->script_cursor = 0;
-    AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);
-    step                             = 9;
-    g_SaveData.scene_event.mode      = request;
-    g_SaveData.scene_event.selection = step;
-    return 0;
+    AREA_START_SCRIPT_MASTER_EVENT(9);
 }

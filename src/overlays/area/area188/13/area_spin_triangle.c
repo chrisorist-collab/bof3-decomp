@@ -112,18 +112,12 @@ MATCH void Area_ActorWalkWhileWithinLimit(void) {
 
 /* func_801F494C */
 MATCH void Area_SetCellCodes(void) {
-    Area_CellSetCode(15, 60, 0);
-    Area_CellSetCode(16, 60, 0);
-    Area_CellSetCode(15, 59, 0x51);
-    Area_CellSetCode(16, 59, 0x51);
+    Area_CellSetRect2x2Row(15, 60, 59, 0, 0x51);
 }
 
 /* func_801F49A4 */
 MATCH void Area_BlackShipSetCells1(void) {
-    Area_CellSetCode(15, 60, 0xC0);
-    Area_CellSetCode(16, 60, 0xC0);
-    Area_CellSetCode(15, 59, 0xA1);
-    Area_CellSetCode(16, 59, 0xA1);
+    Area_CellSetRect2x2Row(15, 60, 59, 0xC0, 0xA1);
 }
 
 /* func_801F49FC */

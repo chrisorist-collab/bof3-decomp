@@ -112,10 +112,7 @@ MATCH static void Area_AnswerPickValue(void) {
 
 /* func_801F2CC4 */
 MATCH static void Area_ClearCellCodes(void) {
-    Area_CellSetCode(3, 7, 0);
-    Area_CellSetCode(3, 8, 0);
-    Area_CellSetCode(4, 7, 0);
-    Area_CellSetCode(4, 8, 0);
+    Area_CellSetRect2x2Col(3, 4, 7, 0, 0);
 }
 
 u8 g_AreaExits[AREA022_EXITS_BYTES] = {

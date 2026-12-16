@@ -20,21 +20,10 @@ MATCH void Area_AnswerStartEvent(void) {
 }
 
 /* func_801F2CF0 */
-MATCH void Area_AnswerPickMessageScript(void) {
-    g_UIMessageState.request = g_AreaAnswerScriptMessages[g_UIMessageChoice];
-    if (MENU_SELECTION_IDLE()) {
-        g_ScriptVars[0] = 6;
-    }
-}
+MATCH void Area_AnswerPickMessageScript(void){AREA_ANSWER_PICK_MESSAGE_IDLE(g_AreaAnswerScriptMessages, 6)}
 
 /* func_801F2D2C */
-MATCH void Area_BoostAnswerMessage(void) {
-    g_UIMessageState.request = g_AreaBoostCounterChoiceMessages[g_UIMessageChoice];
-    if (MENU_SELECTION_IDLE()) {
-        g_ScriptVars[0] = 6;
-    }
-}
-
+MATCH void Area_BoostAnswerMessage(void){AREA_ANSWER_PICK_MESSAGE_IDLE(g_AreaBoostCounterChoiceMessages, 6)}
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_ActorWalkWhileWithinLimit.inc.c"
 
@@ -45,79 +34,27 @@ MATCH void Area_ActorWalkWhileWithinLimit(void) {
 
 /* func_801F2E08 */
 MATCH void Area_BoostCounterSetCellCode51(void) {
-    Area_CellSetCode(9, 89, 0x51);
-    Area_CellSetCode(9, 90, 0x51);
-    Area_CellSetCode(9, 91, 0x51);
+    Area_CellSetColumn(9, 89, 90, 91, 0x51);
 }
 
 /* func_801F2E50 */
 MATCH void Area_SpawnMember1Effect2(void) {
-    PartyMember* work;
-    u8           index;
-    s16          y;
-    s16          x;
-    u8           selection;
-    s32          result;
-
-    SELF_SET((u8*)&g_Game.members[1]);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
-    y         = g_Game.members[1].screen_y.signed_value;
-    x         = g_Game.members[1].screen_x.signed_value;
-    selection = g_AreaBoostCounterActorSelections[index];
-    result    = Actor_ClaimSlot(2, 0, selection, x, y);
-    if ((u8)result != 0xFF) {
-        work              = SELF(PartyMember);
-        work->param.timer = result;
-    }
+    Area_ClaimPartyActor(1, g_AreaBoostCounterActorSelections, 2);
 }
 
 /* func_801F2ED0 */
 MATCH void Area_SpawnMember2Effect2(void) {
-    PartyMember* work;
-    u8           index;
-    s16          y;
-    s16          x;
-    u8           selection;
-    s32          result;
-
-    SELF_SET((u8*)&g_Game.members[2]);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][2];
-    y         = g_Game.members[2].screen_y.signed_value;
-    x         = g_Game.members[2].screen_x.signed_value;
-    selection = g_AreaBoostCounterActorSelections[index];
-    result    = Actor_ClaimSlot(2, 0, selection, x, y);
-    if ((u8)result != 0xFF) {
-        work              = SELF(PartyMember);
-        work->param.timer = result;
-    }
+    Area_ClaimPartyActor(2, g_AreaBoostCounterActorSelections, 2);
 }
 
 /* func_801F2F50 */
 MATCH void Area_SpawnMember1Effect1(void) {
-    PartyMember* work;
-    u8           index;
-    s16          y;
-    s16          x;
-    u8           selection;
-    s32          result;
-
-    SELF_SET((u8*)&g_Game.members[1]);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
-    y         = g_Game.members[1].screen_y.signed_value;
-    x         = g_Game.members[1].screen_x.signed_value;
-    selection = g_AreaBoostCounterActorSelections[0xCu + index];
-    result    = Actor_ClaimSlot(1, 0, selection, x, y);
-    if ((u8)result != 0xFF) {
-        work              = SELF(PartyMember);
-        work->param.timer = result;
-    }
+    Area_ClaimPartyActor(1, g_AreaBoostCounterActorSelections + 0xCu, 1);
 }
 
 /* func_801F2FD0 */
 MATCH void Area_BoostCounterSetCellCode10(void) {
-    Area_CellSetCode(9, 89, 0x10);
-    Area_CellSetCode(9, 90, 0x10);
-    Area_CellSetCode(9, 91, 0x10);
+    Area_CellSetColumn(9, 89, 90, 91, 0x10);
 }
 
 /* func_801F3018 */
@@ -134,44 +71,12 @@ MATCH void Area_BoostCounterCheckRange(void) {
 
 /* func_801F3048 */
 MATCH void Area_SpawnMember1Effect3(void) {
-    PartyMember* work;
-    u8           index;
-    s16          y;
-    s16          x;
-    u8           selection;
-    s32          result;
-
-    SELF_SET((u8*)&g_Game.members[1]);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
-    y         = g_Game.members[1].screen_y.signed_value;
-    x         = g_Game.members[1].screen_x.signed_value;
-    selection = g_AreaBoostCounterActorSelections[0xCu + index];
-    result    = Actor_ClaimSlot(3, 0, selection, x, y);
-    if ((u8)result != 0xFF) {
-        work              = SELF(PartyMember);
-        work->param.timer = result;
-    }
+    Area_ClaimPartyActor(1, g_AreaBoostCounterActorSelections + 0xCu, 3);
 }
 
 /* func_801F30C8 */
 MATCH void Area_SpawnLeaderEffect1(void) {
-    PartyMember* work;
-    u8           index;
-    s16          y;
-    s16          x;
-    u8           selection;
-    s32          result;
-
-    SELF_SET((u8*)g_Game.members);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
-    y         = g_Game.members[0].screen_y.signed_value;
-    x         = g_Game.members[0].screen_x.signed_value;
-    selection = g_AreaBoostCounterActorSelections[0xCu + index];
-    result    = Actor_ClaimSlot(1, 0, selection, x, y);
-    if ((u8)result != 0xFF) {
-        work              = SELF(PartyMember);
-        work->param.timer = result;
-    }
+    Area_ClaimPartyActorForOrder(0, 1, g_AreaBoostCounterActorSelections + 0xCu, 1);
 }
 
 /* Shared code, placed here for link order. */

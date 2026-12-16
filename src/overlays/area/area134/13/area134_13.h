@@ -97,21 +97,6 @@ static inline void Area_EnterMode1(void) {
     }                                                 \
     work->header.mode = (next_mode)
 
-/* Claims an actor slot of the given type for party member `member`, at its screen position, and stores the
- * claimed slot in the task's byte 0x0B unless none is free. A statement macro: the member declares u8* work,
- * u8 index, s16 y, s16 x, u8 selection and s32 result. */
-#define AREA_CLAIM_MEMBER_SLOT(member, type)                          \
-    *(void**)&g_Self = &g_Game.members[member];                       \
-    index            = g_PartyFieldOrder[member];                     \
-    y                = g_Game.members[member].screen_y.signed_value;  \
-    x                = g_Game.members[member].screen_x.signed_value;  \
-    selection        = g_AreaBlackShipAmmoniteActorSelections[index]; \
-    result           = Actor_ClaimSlot(type, 0, selection, x, y);     \
-    if ((u8)result != 0xFF) {                                         \
-        work      = SELF(u8);                                         \
-        work[0xB] = result;                                           \
-    }
-
 /* Counts the work byte 0x09 down and takes the given mode when it reaches zero.
  * The member declares work and timer. */
 #define AREA_TICK_MODE_CHANGE(next_mode)        \

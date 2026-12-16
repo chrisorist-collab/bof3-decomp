@@ -5,14 +5,8 @@
 
 /* func_801F2C38 */
 MATCH void Area_ClearBridgeCellCodes(void) {
-    Area_CellSetCode(58, 28, 0);
-    Area_CellSetCode(59, 28, 0);
-    Area_CellSetCode(58, 29, 0);
-    Area_CellSetCode(59, 29, 0);
-    Area_CellSetCode(58, 31, 0);
-    Area_CellSetCode(59, 31, 0);
-    Area_CellSetCode(58, 32, 0);
-    Area_CellSetCode(59, 32, 0);
+    Area_CellSetRect2x2Row(58, 28, 29, 0, 0);
+    Area_CellSetRect2x2Row(58, 31, 32, 0, 0);
 }
 
 /* func_801F2CD0 */

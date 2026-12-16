@@ -281,22 +281,12 @@ MATCH static void Area_SetSceneFlag63(void) {
 
 /* func_801F32B0 */
 MATCH static void Area_ClearCellCodes(void) {
-    Area_CellSetCode(41, 91, 0);
-    Area_CellSetCode(42, 91, 0);
-    Area_CellSetCode(43, 91, 0);
-    Area_CellSetCode(41, 92, 0);
-    Area_CellSetCode(42, 92, 0);
-    Area_CellSetCode(43, 92, 0);
+    Area_CellSetRect3x2Row(41, 91, 92, 0, 0);
 }
 
 /* func_801F3328 */
 MATCH static void Area_SetCellCodes(void) {
-    Area_CellSetCode(41, 91, 192);
-    Area_CellSetCode(42, 91, 192);
-    Area_CellSetCode(43, 91, 192);
-    Area_CellSetCode(41, 92, 161);
-    Area_CellSetCode(42, 92, 161);
-    Area_CellSetCode(43, 92, 161);
+    Area_CellSetRect3x2Row(41, 91, 92, 192, 161);
 }
 
 /* func_801F33A0 */
@@ -343,8 +333,7 @@ MATCH static void Area_ClaimPartySlot2Type4(void) {
 
 /* func_801F35D4 */
 MATCH static void Area_ClearMomoCells(void) {
-    Area_CellSetCode(11, 85, 0);
-    Area_CellSetCode(12, 85, 0);
+    Area_CellSetRow2(11, 85, 0);
 }
 
 /* func_801F360C */

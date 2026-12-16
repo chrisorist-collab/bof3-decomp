@@ -227,8 +227,8 @@ s32       Actor_StartMessage(ScriptState* entry_record);
 void      Area_DrawHUDSprite(s32 x, s32 y, u32 sprite_id);
 void      Area_DrawHUDBanner(s16 x, s16 y);
 
-/* Ask Actor_ClaimSlot what the party battler in `slot` finds at its position: aim the task at the battler, look the party slot's selection up in `table`, run the probe of `type`, and store a found result in the battler's unk_0B. */
-static inline void Area_ClaimPartyActor(s32 slot, const u8* table, s32 type) {
+/* Ask Actor_ClaimSlot what the party battler in `member_slot` finds at its position using `order_slot`'s field party index in `table`, run the probe of `type`, and store a found result in the battler's unk_0B. */
+static inline void Area_ClaimPartyActorForOrder(s32 member_slot, s32 order_slot, const u8* table, s32 type) {
     PartyMember* battler;
     u8           index;
     s16          y;
@@ -236,16 +236,60 @@ static inline void Area_ClaimPartyActor(s32 slot, const u8* table, s32 type) {
     u8           selection;
     s32          result;
 
-    SELF_SET(&g_Game.members[slot]);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][slot];
-    y         = g_Game.members[slot].screen_y.signed_value;
-    x         = g_Game.members[slot].screen_x.signed_value;
+    SELF_SET(&g_Game.members[member_slot]);
+    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][order_slot];
+    y         = g_Game.members[member_slot].screen_y.signed_value;
+    x         = g_Game.members[member_slot].screen_x.signed_value;
     selection = table[index];
     result    = Actor_ClaimSlot(type, 0, selection, x, y);
     if ((u8)result != GAME_NONE) {
         battler             = SELF(PartyMember);
         battler->param.vars = (u8)result;
     }
+}
+
+/* Ask Actor_ClaimSlot what the party battler in `slot` finds at its position: aim the task at the battler, look the party slot's selection up in `table`, run the probe of `type`, and store a found result in the battler's unk_0B. */
+static inline void Area_ClaimPartyActor(s32 slot, const u8* table, s32 type) {
+    Area_ClaimPartyActorForOrder(slot, slot, table, type);
+}
+
+/* Set two horizontally adjacent map cells in one row to the same code. */
+static inline void Area_CellSetRow2(s32 col, s32 row, s32 code) {
+    Area_CellSetCode(col, row, code);
+    Area_CellSetCode(col + 1, row, code);
+}
+
+/* Set three map cells in one column to the same code. */
+static inline void Area_CellSetColumn(s32 col, s32 row0, s32 row1, s32 row2, s32 code) {
+    Area_CellSetCode(col, row0, code);
+    Area_CellSetCode(col, row1, code);
+    Area_CellSetCode(col, row2, code);
+}
+
+/* Set a 2x2 block of map cells in row-major order, applying `code0` to `row0` and `code1` to `row1`. */
+static inline void Area_CellSetRect2x2Row(s32 col, s32 row0, s32 row1, s32 code0, s32 code1) {
+    Area_CellSetCode(col, row0, code0);
+    Area_CellSetCode(col + 1, row0, code0);
+    Area_CellSetCode(col, row1, code1);
+    Area_CellSetCode(col + 1, row1, code1);
+}
+
+/* Set a 2x2 block of map cells in column-major order, applying `code0` to `col0` and `code1` to `col1`. */
+static inline void Area_CellSetRect2x2Col(s32 col0, s32 col1, s32 row, s32 code0, s32 code1) {
+    Area_CellSetCode(col0, row, code0);
+    Area_CellSetCode(col0, row + 1, code0);
+    Area_CellSetCode(col1, row, code1);
+    Area_CellSetCode(col1, row + 1, code1);
+}
+
+/* Set a 3x2 block of map cells in row-major order, applying `code0` to `row0` and `code1` to `row1`. */
+static inline void Area_CellSetRect3x2Row(s32 col, s32 row0, s32 row1, s32 code0, s32 code1) {
+    Area_CellSetCode(col, row0, code0);
+    Area_CellSetCode(col + 1, row0, code0);
+    Area_CellSetCode(col + 2, row0, code0);
+    Area_CellSetCode(col, row1, code1);
+    Area_CellSetCode(col + 1, row1, code1);
+    Area_CellSetCode(col + 2, row1, code1);
 }
 
 /* Walk the map bundle's object list g_AreaMapBundle.object_list_28 through Area_ApplyCellPatches until its zero
@@ -357,6 +401,40 @@ static inline s32 Area_StepIntoTrigger(s32 x, s32 y, s32 first_row) {
              (step) = -((step) + (part)); (step) >>= 3; g_ScriptVars[3] = (s8)(step);)                        \
         PORT((void)(part); (void)(step); g_ScriptVars[3] = (s8)((record) - (const Actor*)(base));)            \
     } while (0)
+
+/* Starts a master-apprentice scene event for the active script actor with `selection_val` as the master selection.
+ * Plain-block statement macro so the pinned register temps and order fence match retail scheduling. */
+#define AREA_START_SCRIPT_MASTER_EVENT(selection_val)                       \
+    /* FAKE: the product needs the retail temporary registers. */           \
+    FAKE_REG(s32, step, "v1");                                              \
+    FAKE_REG(s32, part, "a0");                                              \
+    s32    request;                                                         \
+    Actor* record1;                                                         \
+    Actor* record2;                                                         \
+    /* FAKE: pin carries the record row in a1 so the difference recycles */ \
+    /* into it (subu a1,a1,v1). */                                          \
+    FAKE_REG(Actor*, record, "a1");                                         \
+    /* FAKE: pin carries the g_Actors row in v1; unpinned the address */    \
+    /* materialization sinks and the schedule breaks. */                    \
+    FAKE_REG(sptr, base, "v1");                                             \
+                                                                            \
+    Game_SetScriptActive();                                                 \
+    record1               = g_ScriptActor;                                  \
+    request               = 4;                                              \
+    record1->header.mode  = request;                                        \
+    record2               = g_ScriptActor;                                  \
+    base                  = (sptr)g_Actors;                                 \
+    record2->script_index = 0;                                              \
+    /* FAKE: a block boundary keeps the g_Actors row materialized before */ \
+    /* the unk_77 store. */                                                 \
+    FAKE_ORDER_FENCE();                                                     \
+    record                = g_ScriptActor;                                  \
+    record->script_cursor = 0;                                              \
+    AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);               \
+    step                             = (selection_val);                     \
+    g_SaveData.scene_event.mode      = request;                             \
+    g_SaveData.scene_event.selection = step;                                \
+    return 0
 
 /* Sets `switch_flag` in the 4-switch puzzle (flags 109..112) and sets completion flag 113 once all four are active. */
 #define AREA_SWITCH_PUZZLE_FIRST    109
@@ -513,5 +591,45 @@ bool Game_WorldMapRequest(void);
 
 #define AREA_ANSWER_INN_OR_PICK_SPEC(table)                                                               \
     AREA_ANSWER_INN_OR_PICK_EXPR((table)[g_UIMessageChoice].script_id, (table)[g_UIMessageChoice].mirror)
+
+/* Requests the message for the player's current answer choice and stores `choice0` or `choice1` in script var 0. */
+#define AREA_ANSWER_PICK_MESSAGE_SCRIPT2(messages, choice0, choice1) \
+    do {                                                             \
+        s8 state;                                                    \
+                                                                     \
+        state                    = g_UIMessageChoice;                \
+        g_UIMessageState.request = (messages)[state];                \
+        switch (state) {                                             \
+            case 0:                                                  \
+                g_ScriptVars[0] = (choice0);                         \
+                break;                                               \
+            case 1:                                                  \
+                g_ScriptVars[0] = (choice1);                         \
+                break;                                               \
+            default:                                                 \
+                return;                                              \
+        }                                                            \
+    } while (0)
+
+/* Variant of AREA_ANSWER_PICK_MESSAGE_SCRIPT2 that reloads g_UIMessageChoice for the branch (retail schedule). */
+#define AREA_ANSWER_PICK_MESSAGE_SCRIPT_DIRECT2(messages, choice0, choice1) \
+    do {                                                                    \
+        g_UIMessageState.request = (messages)[g_UIMessageChoice];           \
+        switch (g_UIMessageChoice) {                                        \
+            case 0:                                                         \
+                g_ScriptVars[0] = (choice0);                                \
+                break;                                                      \
+            case 1:                                                         \
+                g_ScriptVars[0] = (choice1);                                \
+                break;                                                      \
+        }                                                                   \
+    } while (0)
+
+/* Requests the message for the player's choice and sets script var 0 to `idle_value` when no option is selected. */
+#define AREA_ANSWER_PICK_MESSAGE_IDLE(messages, idle_value)   \
+    g_UIMessageState.request = (messages)[g_UIMessageChoice]; \
+    if (MENU_SELECTION_IDLE()) {                              \
+        g_ScriptVars[0] = (idle_value);                       \
+    }
 
 #endif

@@ -240,20 +240,7 @@ MATCH static void Scene_ChapterFadeDraw(s32 chapter_id) {
 
 /* func_801F7264 */
 MATCH static void Scene_ChapterFadeStart(void) {
-    Actor* first;
-    Actor* second;
-    Actor* third;
-
-    first             = SELF(Actor);
-    first->tint.rgb.b = 0;
-    first->tint.rgb.g = 0;
-    first->tint.rgb.r = 0;
-
-    second        = SELF(Actor);
-    second->timer = 240;
-
-    third              = SELF(Actor);
-    third->header.mode = 1;
+    Actor_InitScreenFade(240);
 }
 
 /* func_801F72A0 */

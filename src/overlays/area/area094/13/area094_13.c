@@ -117,30 +117,12 @@ MATCH void Area_ClaimPartySlot2Type3(void) {
 
 /* func_801F3050 */
 MATCH void Area_DockSpawnLeaderEffect(void) {
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
-    u8* work;
-
-    SELF_SET((u8*)g_Game.members);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][0];
-    y         = g_Game.members[0].screen_y.signed_value;
-    x         = g_Game.members[0].screen_x.signed_value;
-    selection = (g_AreaRhapalaDockActorSelections + 8)[index];
-    result    = Actor_ClaimSlot(4, 0, selection, x, y);
-    if ((u8)result != GAME_NONE) {
-        work      = SELF(u8);
-        work[0xB] = result;
-    }
+    Area_ClaimPartyActor(0, g_AreaRhapalaDockActorSelections + 8, 4);
 }
 
 /* func_801F30D0 */
 MATCH void Area_RhapalaClearCells(void) {
-    Area_CellSetCode(82, 50, 0);
-    Area_CellSetCode(82, 51, 0);
-    Area_CellSetCode(82, 52, 0);
+    Area_CellSetColumn(82, 50, 51, 52, 0);
 }
 
 /* func_801F3118 */

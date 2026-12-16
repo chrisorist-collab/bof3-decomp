@@ -106,20 +106,7 @@ MATCH static void Area_DrawSpinRing(s32* center, s32 radius) {
 
 /* func_801F300C */
 MATCH void Area_AnswerPickMessageScript(void) {
-    s8 state;
-
-    state                    = g_UIMessageChoice;
-    g_UIMessageState.request = g_AreaAnswerScriptMessages[state];
-    switch (state) {
-        case 0:
-            g_ScriptVars[0] = 0xBE;
-            break;
-        case 1:
-            g_ScriptVars[0] = 0xBF;
-            break;
-        default:
-            return;
-    }
+    AREA_ANSWER_PICK_MESSAGE_SCRIPT2(g_AreaAnswerScriptMessages, 0xBE, 0xBF);
 }
 
 /* func_801F305C */
@@ -188,26 +175,9 @@ MATCH void Area_ResetCameraBGM(void) {
     SND_SeqStop(0u, 0);
 }
 
-/* Slot re-read per site so each emits its own address load. */
 /* func_801F32B8 */
 MATCH void Area_SpawnEmotionIcon(void) {
-    Actor* work;
-    u8     index;
-    s16    y;
-    s16    x;
-    u8     selection;
-    s32    result;
-
-    SELF_SET((Actor*)g_Game.members);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][0];
-    y         = g_Game.members[0].screen_y.signed_value;
-    x         = g_Game.members[0].screen_x.signed_value;
-    selection = s_AreaEmotionHeights[index];
-    result    = Actor_ClaimSlot(1, 0, selection, x, y);
-    if ((u8)result != GAME_NONE) {
-        work              = SELF(Actor);
-        work->param.value = result;
-    }
+    Area_ClaimPartyActor(0, s_AreaEmotionHeights, 1);
 }
 
 /* func_801F3338 */

@@ -65,22 +65,12 @@ MATCH static void Area_AnswerFarewell(void) {
 
 /* func_801F2D90 */
 MATCH static void Area_ClearCellCodes(void) {
-    Area_CellSetCode(71, 8, 0);
-    Area_CellSetCode(72, 8, 0);
-    Area_CellSetCode(73, 8, 0);
-    Area_CellSetCode(71, 9, 0);
-    Area_CellSetCode(72, 9, 0);
-    Area_CellSetCode(73, 9, 0);
+    Area_CellSetRect3x2Row(71, 8, 9, 0, 0);
 }
 
 /* func_801F2E08 */
 MATCH static void Area_SetCellCodes(void) {
-    Area_CellSetCode(71, 8, 192);
-    Area_CellSetCode(72, 8, 192);
-    Area_CellSetCode(73, 8, 192);
-    Area_CellSetCode(71, 9, 161);
-    Area_CellSetCode(72, 9, 161);
-    Area_CellSetCode(73, 9, 161);
+    Area_CellSetRect3x2Row(71, 8, 9, 192, 161);
 }
 
 /* func_801F2E80 */
@@ -90,36 +80,7 @@ MATCH static s32 Area_TestStepTrigger(s32 x, s32 y) {
 
 /* func_801F2F34 */
 MATCH s32 Area_StartDurandalMasterEvent(void) {
-    /* FAKE: the product needs the retail temporary registers. */
-    FAKE_REG(s32, step, "v1");
-    FAKE_REG(s32, part, "a0");
-    s32    request;
-    Actor* record1;
-    Actor* record2;
-    /* FAKE: pin carries the record row in a1 so the difference recycles
-     * into it (subu a1,a1,v1). */
-    FAKE_REG(Actor*, record, "a1");
-    /* FAKE: pin carries the g_Actors row in v1; unpinned the address
-     * materialization sinks and the schedule breaks. */
-    FAKE_REG(sptr, base, "v1");
-
-    Game_SetScriptActive();
-    record1               = g_ScriptActor;
-    request               = 4;
-    record1->header.mode  = request;
-    record2               = g_ScriptActor;
-    base                  = (sptr)g_Actors;
-    record2->script_index = 0;
-    /* FAKE: a block boundary keeps the g_Actors row materialized before the unk_77
-     * store. */
-    FAKE_ORDER_FENCE();
-    record                = g_ScriptActor;
-    record->script_cursor = 0;
-    AREA_WRITE_SCRIPT_RECORD_INDEX(record, base, part, step);
-    step                             = 5;
-    g_SaveData.scene_event.mode      = request;
-    g_SaveData.scene_event.selection = step;
-    return 0;
+    AREA_START_SCRIPT_MASTER_EVENT(5);
 }
 
 /* func_801F2FD0 */

@@ -53,28 +53,12 @@
 
 /* func_801F2C04 */
 MATCH static void Area_AnswerPickMessageScript(void) {
-    s8 state;
-
-    state                    = g_UIMessageChoice;
-    g_UIMessageState.request = g_AreaAnswerMessages[state];
-    switch (state) {
-        case 0:
-            g_ScriptVars[0] = 0x0A;
-            break;
-        case 1:
-            g_ScriptVars[0] = 0x14;
-            break;
-        default:
-            return;
-    }
+    AREA_ANSWER_PICK_MESSAGE_SCRIPT2(g_AreaAnswerMessages, 0x0A, 0x14);
 }
 
 /* func_801F2C54 */
 MATCH static void Area_ClearCellCodes(void) {
-    Area_CellSetCode(57, 3, 0);
-    Area_CellSetCode(58, 3, 0);
-    Area_CellSetCode(57, 2, 0);
-    Area_CellSetCode(58, 2, 0);
+    Area_CellSetRect2x2Row(57, 3, 2, 0, 0);
 }
 
 /* func_801F2CAC */

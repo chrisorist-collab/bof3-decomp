@@ -391,41 +391,17 @@ MATCH static void* Area_FindFreeSpark(void) {
 
 /* func_801F3BF4 */
 MATCH static void Area_AnswerPickMessageScript(void) {
-    g_UIMessageState.request = g_AreaAnswerScriptMessages[g_UIMessageChoice];
-    switch (g_UIMessageChoice) {
-        case 0:
-            g_ScriptVars[0] = 1;
-            break;
-        case 1:
-            g_ScriptVars[0] = 0xA;
-            break;
-    }
+    AREA_ANSWER_PICK_MESSAGE_SCRIPT_DIRECT2(g_AreaAnswerScriptMessages, 1, 0xA);
 }
 
 /* func_801F3C44 */
 MATCH static void Area_AnswerPickScript2(void) {
-    g_UIMessageState.request = g_AreaContestGarrChoiceMessages[g_UIMessageChoice];
-    switch (g_UIMessageChoice) {
-        case 0:
-            g_ScriptVars[0] = 1;
-            break;
-        case 1:
-            g_ScriptVars[0] = 0xA;
-            break;
-    }
+    AREA_ANSWER_PICK_MESSAGE_SCRIPT_DIRECT2(g_AreaContestGarrChoiceMessages, 1, 0xA);
 }
 
 /* func_801F3C94 */
 MATCH static void Area_AnswerPickScript3(void) {
-    g_UIMessageState.request = s_AreaContestGarrChoiceMessages2[g_UIMessageChoice];
-    switch (g_UIMessageChoice) {
-        case 0:
-            g_ScriptVars[0] = 1;
-            break;
-        case 1:
-            g_ScriptVars[0] = 0xA;
-            break;
-    }
+    AREA_ANSWER_PICK_MESSAGE_SCRIPT_DIRECT2(s_AreaContestGarrChoiceMessages2, 1, 0xA);
 }
 
 #include "overlays/area/shared/Area_SubCameraOffsetY20.inc.c"

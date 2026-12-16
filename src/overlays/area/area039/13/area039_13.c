@@ -145,20 +145,17 @@ MATCH static void Area_CastleSpawnEffectActor(void) {
 
 /* func_801F2DE4 */
 MATCH static void Area_ClearCellCodes(void) {
-    Area_CellSetCode(67, 54, 0);
-    Area_CellSetCode(68, 54, 0);
+    Area_CellSetRow2(67, 54, 0);
 }
 
 /* func_801F2E1C */
 MATCH static void Area_SetCellCodes(void) {
-    Area_CellSetCode(88, 13, 0x51);
-    Area_CellSetCode(89, 13, 0x51);
+    Area_CellSetRow2(88, 13, 0x51);
 }
 
 /* func_801F2E54 */
 MATCH static void Area_BlockCellCodes(void) {
-    Area_CellSetCode(88, 13, 0x50);
-    Area_CellSetCode(89, 13, 0x50);
+    Area_CellSetRow2(88, 13, 0x50);
 }
 
 /* func_801F2E8C */

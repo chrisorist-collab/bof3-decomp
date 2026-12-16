@@ -46,21 +46,7 @@ MATCH static void Area_StepCameraDistance(void) {
 
 /* func_801F2C44 */
 MATCH static void Area_SpawnEmotionIcon(void) {
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
-
-    SELF_SET(g_Game.members);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][2];
-    y         = g_Game.members[0].screen_y.signed_value;
-    x         = g_Game.members[0].screen_x.signed_value;
-    selection = g_AreaEmotionHeights[index];
-    result    = Actor_ClaimSlot(1, 0, selection, x, y);
-    if ((u8)result != GAME_NONE) {
-        SELF(Actor)->param.value = result;
-    }
+    Area_ClaimPartyActorForOrder(0, 2, g_AreaEmotionHeights, 1);
 }
 
 /* func_801F2CC4 */

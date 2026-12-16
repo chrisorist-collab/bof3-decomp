@@ -106,20 +106,7 @@ MATCH static void Area_TeepoFlashUpdate(void) {
 
 /* func_801F2C48 */
 MATCH void Area_TeepoFlashStart(void) {
-    Actor* first;
-    Actor* second;
-    Actor* third;
-
-    first             = SELF(Actor);
-    first->tint.rgb.b = 0;
-    first->tint.rgb.g = 0;
-    first->tint.rgb.r = 0;
-
-    second        = SELF(Actor);
-    second->timer = 90;
-
-    third              = SELF(Actor);
-    third->header.mode = 1;
+    Actor_InitScreenFade(90);
 }
 
 /* func_801F2C84 */

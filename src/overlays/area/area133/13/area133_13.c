@@ -82,21 +82,7 @@ MATCH void Area_AnswerBoatRoute(void) {
 
 /* func_801F2CEC */
 MATCH static void Area_BoatSpawnLeaderEffect(void) {
-    u8  index;
-    s16 y;
-    s16 x;
-    u8  selection;
-    s32 result;
-
-    SELF_SET((u8*)g_Game.members);
-    index     = g_SaveData.party.order[PARTY_ORDER_FIELD][0];
-    y         = g_Game.members[0].screen_y.signed_value;
-    x         = g_Game.members[0].screen_x.signed_value;
-    selection = g_AreaBoatActorSelections[index];
-    result    = Actor_ClaimSlot(3, 0, selection, x, y);
-    if ((u8)result != 0xFF) {
-        SELF(Actor)->param.value = result;
-    }
+    Area_ClaimPartyActor(0, g_AreaBoatActorSelections, 3);
 }
 
 #include "overlays/area/shared/Area_SubCameraOffsetY4.inc.c"
