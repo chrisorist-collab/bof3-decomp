@@ -4,7 +4,7 @@ static void Area_TimerDrawTime(void);
 static void Area_TimerDrawCount(void);
 
 /* func_801F2C18 */
-MATCH static void Area_UpdateMode_801F2C18(void) {
+MATCH static void Area_RunTrialMode(void) {
     SYS_DISPATCH_BYTE(g_AreaModeHandlers, SELF(Actor)->header.mode);
 }
 
@@ -154,7 +154,7 @@ MATCH static void Area_TrialWaitSwing(void) {
 }
 
 /* func_801F317C */
-MATCH static void Area_DrawSelectMode_801F317C(void) {
+MATCH static void Area_RedrawSelectMode(void) {
     Area_FieldSelectDrawMode();
 }
 
@@ -305,7 +305,7 @@ MATCH static void Area_TargetResetSplit(void) {
 }
 
 /* func_801F37B4 */
-MATCH static void Area_DoNothing_801F37B4(void) {
+MATCH static void Area_DoNothing9(void) {
 }
 
 /* func_801F37BC */
@@ -351,7 +351,7 @@ MATCH static void Area_TargetResetRecoil(void) {
 }
 
 /* func_801F39B4 */
-MATCH static void Area_DoNothing_801F39B4(void) {
+MATCH static void Area_DoNothing13(void) {
 }
 
 /* func_801F39BC */
@@ -429,7 +429,7 @@ MATCH static void Area_TimerDrawTime(void) {
 
     scratch = (Actor*)WORLD00_AREA008_SCRATCH_PTR;
     buf     = (char*)g_UITextFormatBuffer;
-    TEXT_Format(buf, WORLD00_AREA008_D_801F2C04, scratch->tint.delta.g, (scratch->tint.delta.r * 100) / 30);
+    TEXT_Format(buf, g_AreaTimeFormat, scratch->tint.delta.g, (scratch->tint.delta.r * 100) / 30);
 
     UI_TextDrawASCII(134, 59, UI_TEXT_NORMAL, buf);
 
@@ -449,7 +449,7 @@ MATCH static void Area_TimerDrawCount(void) {
     buffer = (char*)g_UITextFormatBuffer;
     Menu_DrawHeaderBar(200, 160, 34, 20, 1u);
     count = g_ScriptVars[3];
-    fmt   = WORLD00_AREA008_D_801F2C10;
+    fmt   = g_AreaCountFormat;
     TEXT_Format(buffer, fmt, count);
     UI_TextDrawASCII(209, 163, UI_TEXT_NORMAL, buffer);
 }
@@ -458,14 +458,14 @@ MATCH static void Area_TimerDrawCount(void) {
 #include "shared/Menu_DrawHeaderBar.inc.c"
 
 Callback g_AreaModeHandlers[10] = {
-    Area_TrialStart,    Area_TrialBegin, Area_TrialWaitReady, Area_TrialCountdown,          Area_DrawSelectMode,
-    Area_TrialCooldown, Area_TrialHit,   Area_TrialWaitSwing, Area_DrawSelectMode_801F317C, Area_TrialEnd,
+    Area_TrialStart,    Area_TrialBegin, Area_TrialWaitReady, Area_TrialCountdown,   Area_DrawSelectMode,
+    Area_TrialCooldown, Area_TrialHit,   Area_TrialWaitSwing, Area_RedrawSelectMode, Area_TrialEnd,
 };
 /* D_801F46B0 */
 Callback g_AreaTargetModeHandlers[15] = {
-    Area_TargetStart,  Area_TargetArm,        Area_TargetCue,         Area_TargetStrike,       Area_TargetWaitMiss,
-    Area_TargetRearm,  Area_DoNothing,        Area_TargetWaitSplit,   Area_TargetResetSplit,   Area_DoNothing_801F37B4,
-    Area_TargetRecoil, Area_TargetWaitRecoil, Area_TargetResetRecoil, Area_DoNothing_801F39B4, Area_TargetEnd,
+    Area_TargetStart,  Area_TargetArm,        Area_TargetCue,         Area_TargetStrike,     Area_TargetWaitMiss,
+    Area_TargetRearm,  Area_DoNothing,        Area_TargetWaitSplit,   Area_TargetResetSplit, Area_DoNothing9,
+    Area_TargetRecoil, Area_TargetWaitRecoil, Area_TargetResetRecoil, Area_DoNothing13,      Area_TargetEnd,
 };
 /* D_801F46EC */
 Callback g_AreaMode2ModeHandlers[3] = {

@@ -61,17 +61,17 @@ MATCH void Area_AdvanceMode(void) {
 }
 
 /* func_801F2D90 */
-MATCH void Area_AdvanceMode_801F2D90(void) {
+MATCH void Area_DragnierAdvanceMode5(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2DB0 */
-MATCH void Area_AdvanceMode_801F2DB0(void) {
+MATCH void Area_DragnierAdvanceMode6(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2DD0 */
-MATCH void Area_AdvanceMode_801F2DD0(void) {
+MATCH void Area_DragnierAdvanceMode7(void) {
     SELF(Actor)->header.mode += 1;
 }
 

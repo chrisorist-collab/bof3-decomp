@@ -1,6 +1,6 @@
 ["emi/world00/area022/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_AnswerSelectValue = { addr = 0x801F2C04, type = "func", source = "Area_WorldMapSelectAnswerValue of the menu choice" }
-Area_AnswerSelectValue_801F2C44 = { addr = 0x801F2C44, type = "func", source = "Area_WorldMapSelectAnswerValue of the menu choice" }
-Area_AnswerSelectValue_801F2C84 = { addr = 0x801F2C84, type = "func", source = "Area_WorldMapSelectAnswerValue of the menu choice" }
+Area_AnswerValueAlt = { addr = 0x801F2C44, type = "func", source = "Area_WorldMapSelectAnswerValue of the menu choice" }
+Area_AnswerPickValue = { addr = 0x801F2C84, type = "func", source = "Area_WorldMapSelectAnswerValue of the menu choice" }
 Area_ClearCellCodes = { addr = 0x801F2CC4, type = "func", source = "a run of Area_CellSetCode calls" }

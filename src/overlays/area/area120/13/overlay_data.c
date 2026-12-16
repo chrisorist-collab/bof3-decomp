@@ -171,7 +171,7 @@ u8* D_801F4EB8[2]             = {(u8*)D_801F4E98, (u8*)D_801F4E98 + 0x10};
 u8  D_801F4EC0[28] ALIGNED(4) = {0xF0, 0x0B, 0x02, 0xD0, 0x00, 0x00, 0x0B, 0xFD, 0xD0, 0x00, 0x00, 0x05, 0xFE, 0xFF,
                                  0x00, 0x00, 0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x0C, 0xFF, 0x00, 0x00, 0x00};
 u8* D_801F4EDC[2]             = {(u8*)D_801F4EC0, (u8*)D_801F4EC0 + 0x10};
-Callback D_801F4EE4[3] ALIGNED(4) = {(Callback)Area_AnswerPickScript, (Callback)Area_AnswerPickScript_801F4320,
+Callback D_801F4EE4[3] ALIGNED(4) = {(Callback)Area_AnswerPickScript, (Callback)Area_AnswerGaistScript,
                                      (Callback)Area_AnswerTakeYourTime};
 /* D_801F4EF0 */
 AreaLoad g_AreaLoad               = {

@@ -19,7 +19,7 @@ Area_MyriaWorkersSelectLowerLiftFloor = { addr = 0x801F3CE0, type = "func", sour
 Area_MyriaWorkersSelectMidLiftFloor = { addr = 0x801F3D54, type = "func", source = "Selects destination floor 0 or 2 from the middle lift menu and triggers scene event 0x20 step 0x14." }
 Area_MyriaWorkersSelectUpperLiftFloor = { addr = 0x801F3DD4, type = "func", source = "Selects destination floor 0 or 1 from the upper lift menu and triggers scene event 0x20 step 0x14." }
 Area_AnswerStartScript = { addr = 0x801F3E54, type = "func", source = "AREA167_START_SCRIPT_ON_IDLE" }
-Area_AnswerStartScript_801F3EB4 = { addr = 0x801F3EB4, type = "func", source = "AREA167_START_SCRIPT_ON_IDLE" }
+Area_AnswerStartScript2 = { addr = 0x801F3EB4, type = "func", source = "AREA167_START_SCRIPT_ON_IDLE" }
 Area_MyriaWorkersSetSceneMode2 = { addr = 0x801F3F14, type = "func", source = "area167 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_EndCutscene = { addr = 0x801F3F28, type = "func", source = "Clears scene event flag 0x46 (g_SceneEventFlags) and returns g_AreaSceneMode to 0." }
 Area_MyriaWorkersPlaceTwoFloorLift = { addr = 0x801F3F58, type = "func", source = "Positions the two-floor lift from cell type and flags 75/76, or switches to arrival script 4/5." }

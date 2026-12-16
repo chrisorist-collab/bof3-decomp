@@ -31,7 +31,7 @@ Area_InitSpin = { addr = 0x801F4394, type = "func", source = "Starts one spin-ef
 Area_BlackShipDrawSlots = { addr = 0x801F44B4, type = "func", source = "Draws the sixteen spark records" }
 Area_BlackShipDrawLine = { addr = 0x801F4568, type = "func", source = "Draws a semi-transparent line between two projected points" }
 Area_AnswerStartEvent = { addr = 0x801F4618, type = "func", source = "idle selection starts a scene event" }
-Area_AnswerStartEvent_801F4670 = { addr = 0x801F4670, type = "func", source = "idle selection starts a scene event" }
+Area_BlackShipStartEvent1 = { addr = 0x801F4670, type = "func", source = "idle selection starts a scene event" }
 Area_AnswerBlackShipRest = { addr = 0x801F46CC, type = "func", source = "Handles the Black Ship rest/choice prompt, starting SCENE_EVENT_INN after Dragnier or setting g_ScriptVars[0]." }
 Area_AnswerBlackShipRoute = { addr = 0x801F477C, type = "func", source = "Writes the Black Ship choice pair into g_ScriptActor args and triggers the pre-Dragnier scenario step on choice 1." }
 Area_ActorWalkWhileWithinLimit = { addr = 0x801F4840, type = "func", source = "While the actor y plus the y step of its facing is at most the scene limit table entry for g_SceneEventSelection << 16, sets script unk_07 to 1, starts the script walk toward facing 5 with Area_MoveActorRoute and backs the script cursor up by 2." }
@@ -39,9 +39,9 @@ Area_AddCameraOffsetY2 = { addr = 0x801F48E0, type = "func", source = "Adds 2 to
 Area_SubCameraOffsetY2 = { addr = 0x801F4908, type = "func", source = "Subtracts 2 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetY = { addr = 0x801F4930, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_SetCellCodes = { addr = 0x801F494C, type = "func", source = "a run of Area_CellSetCode calls" }
-Area_SetCellCodes_801F49A4 = { addr = 0x801F49A4, type = "func", source = "a run of Area_CellSetCode calls" }
-Area_SetCellCodes_801F49FC = { addr = 0x801F49FC, type = "func", source = "a run of Area_CellSetCode calls" }
-Area_SetCellCodes_801F4A54 = { addr = 0x801F4A54, type = "func", source = "a run of Area_CellSetCode calls" }
+Area_BlackShipSetCells1 = { addr = 0x801F49A4, type = "func", source = "a run of Area_CellSetCode calls" }
+Area_BlackShipClearCells2 = { addr = 0x801F49FC, type = "func", source = "a run of Area_CellSetCode calls" }
+Area_BlackShipSetCells2 = { addr = 0x801F4A54, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_ClearCellCodes = { addr = 0x801F4AAC, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_BlackShipSpawnLaunch = { addr = 0x801F4B24, type = "func", source = "Claims a spawned actor and sets it to the launch effect; port routine as evidence" }
 Area_RunBlackShipIDGateEvent = { addr = 0x801F4B80, type = "func", source = "Black Ship ID card gate event checking VITAL_ITEM_ID_CARD, toggling flag 0x69, and requesting the destination warp." }

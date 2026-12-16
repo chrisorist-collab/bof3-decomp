@@ -6,7 +6,7 @@ Area_FenceArcInit = { addr = 0x801F2CD4, type = "func", source = "sets electric 
 Area_FenceArcUpdate = { addr = 0x801F2D44, type = "func", source = "draws all four electric fence spans via Area_FenceArcDrawSpan and dispatches step handler" }
 Area_FenceArcWaitIdle = { addr = 0x801F2E2C, type = "func", source = "advances electric fence step to 1 once g_GameRequest leaves GAME_REQUEST_AREA_CHANGE" }
 Area_PlaySEOnAreaChange = { addr = 0x801F2E58, type = "func", source = "SE when the area changes" }
-Area_UpdateMode_801F2E88 = { addr = 0x801F2E88, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunBeamBarrier = { addr = 0x801F2E88, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_BeamBarrierStart = { addr = 0x801F2ECC, type = "func", source = "sets the beam ends" }
 Area_ClearActor = { addr = 0x801F2F10, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_FenceArcDrawSpan = { addr = 0x801F2F30, type = "func", source = "projects 16 jittered LINE_F2 electric arc segments between two endpoints with glow strips" }
@@ -14,7 +14,7 @@ Area_FenceArcDrawGlow = { addr = 0x801F311C, type = "func", source = "emits two 
 Area_BeamBarrierDraw = { addr = 0x801F332C, type = "func", source = "projects both beam endpoints and renders end fans plus connecting barrier sides" }
 Area_BeamBarrierDrawEnd = { addr = 0x801F34C8, type = "func", source = "triangle fan at a beam end" }
 Area_BeamBarrierDrawSides = { addr = 0x801F3618, type = "func", source = "two quads along the beam" }
-Area_UpdateMode_801F389C = { addr = 0x801F389C, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunLightPillar = { addr = 0x801F389C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_LightPillarInit = { addr = 0x801F38E0, type = "func", source = "positions the light pillar actor at cell (10, 99) on sampled terrain height and advances mode" }
 Area_DrawActorLightPillar = { addr = 0x801F3938, type = "func", source = "Area_DrawMatrixLightPillar at the actor position" }
 Area_DrawMatrixLightPillar = { addr = 0x801F3980, type = "func", source = "Draws a pillar of light at pos like Area_DrawLightPillar, with the camera matrix in a local of its own; one body shared by area100 and area145." }

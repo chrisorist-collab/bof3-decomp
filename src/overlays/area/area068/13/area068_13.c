@@ -7,7 +7,7 @@ u8 g_WellTimeLimits[WELL_TIME_LIMIT_COUNT] = {
 };
 
 /* func_801F2C04 */
-MATCH static void Area_UpdateMode_801F2C04(void) {
+MATCH static void Well_RunPoseMode(void) {
     SYS_DISPATCH_BYTE(D_801F3FF4, SELF(Actor)->header.mode);
 }
 
@@ -114,23 +114,23 @@ MATCH static void Well_LowerRepeat(void) {
 }
 
 /* func_801F304C */
-MATCH static void Area_DoNothing_801F304C(void) {
+MATCH static void Area_DoNothing5(void) {
 }
 
 /* func_801F3054 */
-MATCH static void Area_DoNothing_801F3054(void) {
+MATCH static void Area_DoNothing6(void) {
 }
 
 /* func_801F305C */
-MATCH static void Area_DoNothing_801F305C(void) {
+MATCH static void Area_DoNothing7(void) {
 }
 
 /* func_801F3064 */
-MATCH static void Area_DoNothing_801F3064(void) {
+MATCH static void Area_DoNothing8(void) {
 }
 
 /* func_801F306C */
-MATCH static void Area_DoNothing_801F306C(void) {
+MATCH static void Area_DoNothing9(void) {
 }
 
 /* func_801F3074 */
@@ -261,7 +261,7 @@ MATCH static void Well_StepSwish(void) {
 }
 
 /* func_801F3530 */
-MATCH static void Area_DoNothing_801F3530(void) {
+MATCH static void Area_DoNothing14(void) {
 }
 
 /* func_801F3538 */
@@ -329,7 +329,7 @@ MATCH static void Well_RaiseRepeat(void) {
 }
 
 /* func_801F375C */
-MATCH static void Area_DoNothing_801F375C(void) {
+MATCH static void Area_DoNothing19(void) {
 }
 
 /* func_801F3764 */
@@ -379,7 +379,7 @@ MATCH static void Area_AnswerPickMessageScript(void) {
 }
 
 /* func_801F386C */
-MATCH static void Area_AnswerPickMessageScript_801F386C(void) {
+MATCH static void Area_AnswerPickScript2(void) {
     s32 sel;
     u8  value;
 
@@ -433,7 +433,7 @@ MATCH static void Area_AnswerMasterFarewell(void) {
 }
 
 /* func_801F39D4 */
-MATCH static void Area_AnswerMasterFarewell_801F39D4(void) {
+MATCH static void Area_AnswerFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA068_MASTER_FAREWELL);
 }
 
@@ -472,7 +472,7 @@ MATCH void Area_SlideStepSmall(void) {
 }
 
 /* func_801F3C2C */
-MATCH static void Area_UpdateSubStep_801F3C2C(void) {
+MATCH static void Area_RunWideSlide(void) {
     SYS_DISPATCH_BYTE(D_801F4DE4, SELF(Actor)->vars[1]);
 }
 
@@ -506,7 +506,7 @@ MATCH static void Area_ClaimPartySlot2Type1(void) {
 }
 
 /* func_801F3E40 */
-MATCH static void Area_DoNothing_801F3E40(void) {
+MATCH static void Area_DoNothing2(void) {
 }
 
 /* Area_ClaimPartySlot1Type3 */
@@ -566,29 +566,10 @@ Callback D_801F3FF4[] = {
 
 /* D_801F4004 */
 Callback g_AreaModeHandlers[] = {
-    Well_Begin,
-    Well_LowerReady,
-    Area_DoNothing,
-    Well_LowerCount,
-    Well_LowerRepeat,
-    Area_DoNothing_801F304C,
-    Area_DoNothing_801F3054,
-    Area_DoNothing_801F305C,
-    Area_DoNothing_801F3064,
-    Area_DoNothing_801F306C,
-    Well_EndLowering,
-    Well_ReadSwishInput,
-    Well_WaitSwishDelay,
-    Well_StepSwish,
-    Area_DoNothing_801F3530,
-    Well_BeginRaise,
-    Well_RaiseReady,
-    Well_RaiseCount,
-    Well_RaiseRepeat,
-    Area_DoNothing_801F375C,
-    Well_TestRaiseCount,
-    Well_EndPass,
-    Well_EndFail,
+    Well_Begin,          Well_LowerReady,  Area_DoNothing,      Well_LowerCount, Well_LowerRepeat, Area_DoNothing5,
+    Area_DoNothing6,     Area_DoNothing7,  Area_DoNothing8,     Area_DoNothing9, Well_EndLowering, Well_ReadSwishInput,
+    Well_WaitSwishDelay, Well_StepSwish,   Area_DoNothing14,    Well_BeginRaise, Well_RaiseReady,  Well_RaiseCount,
+    Well_RaiseRepeat,    Area_DoNothing19, Well_TestRaiseCount, Well_EndPass,    Well_EndFail,
 };
 
 u8 D_801F4060[24] = {0, 0, 40, 0, 40, 38, 18, 32, 32, 0, 0, 0, 0, 0, 40, 0, 48, 40, 20, 40, 40, 0, 0, 0};
@@ -848,17 +829,16 @@ AreaDefRow g_AreaDefRows[1] = {
     {{8, 0, 0, 0}, g_AreaDefTarget0}
 };
 
-Callback g_AreaAreaScripts[9] = {Area_ClaimPartySlot1Type4,   Area_ClaimPartySlot2Type4, Area_RunSubStep,
-                                 Area_UpdateSubStep_801F3C2C, Area_ClaimPartySlot1Type1, Area_ClaimPartySlot2Type1,
-                                 Area_DoNothing_801F3E40,     Area_ClaimPartySlot1Type3, Area_ClaimPartySlot2Type3};
+Callback g_AreaAreaScripts[9] = {Area_ClaimPartySlot1Type4, Area_ClaimPartySlot2Type4, Area_RunSubStep,
+                                 Area_RunWideSlide,         Area_ClaimPartySlot1Type1, Area_ClaimPartySlot2Type1,
+                                 Area_DoNothing2,           Area_ClaimPartySlot1Type3, Area_ClaimPartySlot2Type3};
 
 /* D_801F4D64 */
 u16 g_AreaAnswerScriptMessages[4] = {39, 0xFFFF, 0xFFFF, 49};
 
-Callback g_AreaSteps[7] = {Area_AnswerPickMessageScript,      Area_AnswerPickMessageScript_801F386C,
-                           Area_AnswerMasterApprentice,       Area_AnswerMasterSubStep3,
-                           Area_AnswerMasterSubStep5,         Area_AnswerMasterFarewell,
-                           Area_AnswerMasterFarewell_801F39D4};
+Callback g_AreaSteps[7] = {Area_AnswerPickMessageScript, Area_AnswerPickScript2,    Area_AnswerMasterApprentice,
+                           Area_AnswerMasterSubStep3,    Area_AnswerMasterSubStep5, Area_AnswerMasterFarewell,
+                           Area_AnswerFarewell};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

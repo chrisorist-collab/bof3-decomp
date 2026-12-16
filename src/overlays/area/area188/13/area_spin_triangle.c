@@ -45,7 +45,7 @@ MATCH void Area_AnswerStartEvent(void) {
 }
 
 /* func_801F4670 */
-MATCH void Area_AnswerStartEvent_801F4670(void) {
+MATCH void Area_BlackShipStartEvent1(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x2B, 0);
@@ -119,7 +119,7 @@ MATCH void Area_SetCellCodes(void) {
 }
 
 /* func_801F49A4 */
-MATCH void Area_SetCellCodes_801F49A4(void) {
+MATCH void Area_BlackShipSetCells1(void) {
     Area_CellSetCode(15, 60, 0xC0);
     Area_CellSetCode(16, 60, 0xC0);
     Area_CellSetCode(15, 59, 0xA1);
@@ -127,7 +127,7 @@ MATCH void Area_SetCellCodes_801F49A4(void) {
 }
 
 /* func_801F49FC */
-MATCH void Area_SetCellCodes_801F49FC(void) {
+MATCH void Area_BlackShipClearCells2(void) {
     Area_CellSetCode(28, 3, 0);
     Area_CellSetCode(29, 3, 0);
     Area_CellSetCode(31, 21, 0x50);
@@ -135,7 +135,7 @@ MATCH void Area_SetCellCodes_801F49FC(void) {
 }
 
 /* func_801F4A54 */
-MATCH void Area_SetCellCodes_801F4A54(void) {
+MATCH void Area_BlackShipSetCells2(void) {
     Area_CellSetCode(28, 3, 0xC0);
     Area_CellSetCode(29, 3, 0xC0);
     Area_CellSetCode(32, 21, 0xA1);

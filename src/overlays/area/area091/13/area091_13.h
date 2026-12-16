@@ -16,7 +16,7 @@ void Area_AnswerMasterFlowerJewel(void);
 void Area_AnswerMasterSubStep3(void);
 void Area_AnswerMasterSubStep5(void);
 void Area_AnswerMasterFarewell(void);
-void Area_AnswerMasterFarewell_801F2D28(void);
+void Area_AnswerMeryleepFarewell(void);
 void Area_RunSubStep(void);
 /* func_801F2DB0 */
 void Area_ShrineCheckLeaderAndTiara(void);

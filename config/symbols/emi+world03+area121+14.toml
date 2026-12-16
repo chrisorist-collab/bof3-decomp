@@ -31,11 +31,11 @@ Area_DrawHUDSprite = { addr = 0x801F39F0, type = "func", source = "Draws one spr
 Area_DrawHUD = { addr = 0x801F3B18, type = "func", source = "Draws the area HUD at (x, y) when a g_AreaDrawFlags draw bit is set: sprite 0, then the button sprite of the WorldMapMarker matching g_InputMasks[FIELD_INPUT_INTERACT] at y + 8 and the one matching g_InputMasks[FIELD_INPUT_PERSONAL_ACTION] at y + 0x10, sprite 3 when the target cell or walk flags block, and Area_DrawGradientDiamond at (x + 0x18, y + 0x18)." }
 Area_DrawGradientDiamond = { addr = 0x801F3EE4, type = "func", source = "Builds the diamond (-10,0), (0,-4), (0,4), (10,0), turns it by g_AreaCameraAngle, projects it and queues one POLY_G4 at (x - 0x9E, y - 0x76); Area_DrawHUD calls it with its x and y plus 0x18." }
 Area_DrawHUDBanner = { addr = 0x801F40DC, type = "func", source = "Draws the HUD banner when a draw flag is set: banner sprites 4 and 5 at x and x+0x80 and the title text at the offset in the first halfword of the executable text bank." }
-Area_UpdateMode_801F418C = { addr = 0x801F418C, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunFlockMode = { addr = 0x801F418C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ActorSpawnFlock = { addr = 0x801F41D0, type = "func", source = "Every 1024 frames, spawns a flock of up to three actors (type 0x16) at the focus point, 0x400 above the ground, with one random facing of four." }
 Area_ActorStartFlying = { addr = 0x801F430C, type = "func", source = "Gives each flock member a velocity from its facing and backs it off along it so the flock enters from out of view, members 1 and 2 two cells to either side; selects the script for that facing. Step after Area_ActorSpawnFlock; Area_ActorFly follows." }
 Area_ActorFly = { addr = 0x801F453C, type = "func", source = "Flies the flock member by its velocity each frame and runs the area projection; frees it once header.flags bit 0x80 is set after it was seen clear (it has left the screen)." }
-Area_UpdateMode_801F45E0 = { addr = 0x801F45E0, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunMode2 = { addr = 0x801F45E0, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_StartCellActor = { addr = 0x801F4624, type = "func", source = "AREA_START_CELL_ACTOR wrapper reading D_801F64E8 and D_801F64E9." }
 Area_StepStreamSetDrawMode = { addr = 0x801F4754, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_UpdateCloudPair = { addr = 0x801F477C, type = "func", source = "AREA_WORLDMAP_UPDATE_CLOUD_PAIR wrapper." }
@@ -48,12 +48,12 @@ Area_TryFreeFacingStep = { addr = 0x801F5268, type = "func", source = "runs the 
 Area_SteelBeachStepLeaderMove = { addr = 0x801F5324, type = "func", source = "Steps the move timer with Actor_MovementUpdate and calls Area_SteelBeachWalkLeaderStep when it reaches zero." }
 Area_SteelBeachWalkLeaderStep = { addr = 0x801F5380, type = "func", source = "area121 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_GameRequestMenuOnInput = { addr = 0x801F5578, type = "func", source = "When the FIELD_INPUT_MENU button is pressed and GAME_FLAG_MENU_LOCK is clear: plays SE EMI_SE_ID(1, 5), sets g_GameRequest to GAME_REQUEST_MENU, clears the actor step and returns 1; otherwise returns 0." }
-Area_TestViewInput_801F55EC = { addr = 0x801F55EC, type = "func", source = "WORLD_INPUT_VIEW press starts game state 4" }
+Area_TestViewInput = { addr = 0x801F55EC, type = "func", source = "WORLD_INPUT_VIEW press starts game state 4" }
 Area_ActorStopMoving = { addr = 0x801F564C, type = "func", source = "Zeroes the actor velocity vx, vy and vz and g_AreaCameraSpeed and g_AreaCameraHeightDelta, and sets g_Game.current u.field.counter_11C to 3." }
 Area_ActorTurnByPad = { addr = 0x801F5684, type = "func", source = "Turns the task facing by the held pad direction: down reverses it, right steps it forward, left steps it back; returns 0 when no direction is held." }
 Area_UpdatePanelRun = { addr = 0x801F5734, type = "func", source = "Sets the panel step counter (g_Game.current u.field.counter_11C) to 4 while the run button (WORLD_INPUT_RUN) is held and the actor's byte 0x0B is under 0x40, and to 3 otherwise." }
 Area_UpdateRunGauge = { addr = 0x801F5798, type = "func", source = "Steps the run gauge (byte 0x0B of g_Self, 0 to 0x40) once the re-arm timer at byte 0x0A is spent: while g_InputMasks[WORLD_INPUT_RUN] is held in g_PadStates[0].held it adds 1 per frame and at 0x40 re-arms the timer to 0x1E; on release it lowers the gauge by 3, 2 or 1 for levels from 0x31, from 0x21 and below, halved when header.step (byte 0x02) is nonzero." }
-Area_UpdateMode_801F5918 = { addr = 0x801F5918, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunTorchMode = { addr = 0x801F5918, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_TorchGaugeDrawBar = { addr = 0x801F595C, type = "func", source = "the bar quad the gauge update calls" }
 Area_TorchGaugeDrawSprite = { addr = 0x801F5AA0, type = "func", source = "the gauge sprite the update calls" }
 Area_TorchGaugeUpdate = { addr = 0x801F5B90, type = "func", source = "AREA_UPDATE_TORCH_GAUGE with the two draw routines" }

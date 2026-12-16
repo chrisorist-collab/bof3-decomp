@@ -125,7 +125,7 @@ MATCH void Area_MarkActorSlot(void) {
 }
 
 /* func_801F321C */
-MATCH void Area_MarkActorSlot_801F321C(void) {
+MATCH void Area_MarkPartnerActor(void) {
     g_Area075Contest.f.partner_actor = g_CurrentActor - g_Actors;
 }
 
@@ -214,7 +214,7 @@ MATCH void Area_ScrollBothRopes(void) {
 }
 
 /* func_801F35F4 */
-MATCH void Area_RunSubStep_801F35F4(void) {
+MATCH void Area_RunContestPhase(void) {
     SYS_DISPATCH_BYTE(D_801F5818, SELF(Actor)->vars[1]);
 }
 
@@ -712,7 +712,7 @@ MATCH static void Area_ContestDrawCounters(void) {
 #include "overlays/area/shared/UI_WindowDrawPanel.inc.c"
 
 /* func_801F4FCC */
-MATCH void Area_DoNothing_801F4FCC(void) {
+MATCH void Area_ContestDoNothing(void) {
 }
 
 /* D_801F4FD4 */

@@ -10,7 +10,7 @@ Area_DrawScreenTint = { addr = 0x801F2E34, type = "func", source = "Draws a semi
 Area_AnswerSelectMessage = { addr = 0x801F2F18, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
 Area_SceneResumeAfterMessage = { addr = 0x801F2F40, type = "func", source = "Clears the message request; when the menu selection is idle sets the script-active flag, g_ScenarioState.state_04 to 1 and step_05 to 0x14." }
 Area_AnswerPickRecordPair = { addr = 0x801F2F94, type = "func", source = "choice selects two record bytes" }
-Area_AnswerSelectMessage_801F2FEC = { addr = 0x801F2FEC, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
+Area_AnswerCampMessage = { addr = 0x801F2FEC, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
 Area_RunSelectEventStep = { addr = 0x801F3014, type = "func", source = "calls Area_WorldMapSelectEventStep" }
 Area_AnswerBreakCamp = { addr = 0x801F3054, type = "func", source = "answer picks the camp event or the scenario step" }
 Area_CloseTalk = { addr = 0x801F30DC, type = "func", source = "Reactivates the script (Game_SetScriptActive), clears the current actor's ACTOR_FLAG_INTERACTION_PENDING bit and advances its counter at 0x7E." }

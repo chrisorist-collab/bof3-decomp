@@ -10,10 +10,10 @@ Callback g_AreaAngelTowerSkyStepHandlers[16] ALIGNED(4) = {
     (Callback)Area_AngelTowerSkyUndim,        (Callback)Area_AngelTowerSkyWarm,
     (Callback)Area_DrawGradientWait,          (Callback)Area_AngelTowerSkyCool,
     (Callback)Area_AngelTowerSkyWaitSound,    (Callback)Area_AngelTowerSkyDim,
-    (Callback)Area_DrawGradientWait_801F4F28, (Callback)Area_AngelTowerSkyTrail,
-    (Callback)Area_DrawGradientWait_801F5068, (Callback)Area_AngelTowerSkyFlash,
+    (Callback)Area_AngelTowerSkyWaitTrail,    (Callback)Area_AngelTowerSkyTrail,
+    (Callback)Area_AngelTowerSkyWaitFlash,    (Callback)Area_AngelTowerSkyFlash,
     (Callback)Area_AngelTowerSkySpin,         (Callback)Area_AngelTowerSkySpinFade,
-    (Callback)Area_DrawGradientWait_801F527C, (Callback)Area_AngelTowerSkyWhiteOut};
+    (Callback)Area_AngelTowerSkyWaitWhiteOut, (Callback)Area_AngelTowerSkyWhiteOut};
 u8 D_801F5810[1060] ALIGNED(4) = {
     0x46, 0x23, 0x52, 0x00, 0x00, 0x45, 0x80, 0x56, 0x01, 0x02, 0x03, 0x00, 0x44, 0x56, 0x52, 0x00, 0x00, 0x45, 0x80,
     0x23, 0x01, 0x02, 0x07, 0x00, 0x27, 0x23, 0x54, 0x00, 0x00, 0x3F, 0x80, 0x5A, 0x01, 0x02, 0x07, 0x00, 0x22, 0x48,

@@ -30,7 +30,7 @@ Area_CellPaletteFlash = { addr = 0x801F3F34, type = "func", source = "sets the c
 Area_RunStep = { addr = 0x801F3FF8, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_AdvanceActorStepOp = { addr = 0x801F403C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ExpandQuadRun = { addr = 0x801F405C, type = "func", source = "grows the quad for 108 frames while script var is 0xE" }
-Area_AdvanceActorStepOp_801F4108 = { addr = 0x801F4108, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_ExpandQuadAdvance = { addr = 0x801F4108, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ExpandQuadEnd = { addr = 0x801F4128, type = "func", source = "Clears g_AreaSceneMode and frees the expand-quad actor once g_ScriptVars[0] reaches 0x1C." }
 Area_DrawExpandQuad = { addr = 0x801F4160, type = "func", source = "draws a screen quad grown by the step" }
 Area_ChoiceSetStoryFlag = { addr = 0x801F4298, type = "func", source = "sets story flag 0x1E or 0x1F by the message answer" }
@@ -42,7 +42,7 @@ Area_ClearScriptVar1Pair2 = { addr = 0x801F43DC, type = "func", source = "Clears
 Area_ClearScriptVar1Pair3 = { addr = 0x801F43F8, type = "func", source = "Clears bits 6 and 7 of script variable 1; port routine as evidence" }
 Area_ZombieDragonPlaceScene = { addr = 0x801F4414, type = "func", source = "places the scene members and arms the placement event" }
 Area_PlaceActor = { addr = 0x801F4918, type = "func", source = "AREA_PLACE_ACTOR macro" }
-Area_PlaceActor_801F4998 = { addr = 0x801F4998, type = "func", source = "AREA_PLACE_ACTOR macro" }
+Area_ZombieDragonPlaceActor = { addr = 0x801F4998, type = "func", source = "AREA_PLACE_ACTOR macro" }
 Area_PickScriptByFlags = { addr = 0x801F4A18, type = "func", source = "picks the member script from flags 30 and 31" }
 Area_SetFlagForSlot5Leader = { addr = 0x801F4A98, type = "func", source = "sets flag 48 when the leader is character slot 5" }
 Area_RunSubStep = { addr = 0x801F4B14, type = "func", source = "dispatch table indexed by the actor unk_04" }

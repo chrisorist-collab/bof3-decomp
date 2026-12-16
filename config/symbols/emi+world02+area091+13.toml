@@ -6,7 +6,7 @@ Area_AnswerMasterFlowerJewel = { addr = 0x801F2C04, type = "func", source = "Ans
 Area_AnswerMasterSubStep3 = { addr = 0x801F2C84, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F2CB4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterFarewell = { addr = 0x801F2CE4, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA091_MASTER_FAREWELL and arms the master panel step, else clears the request." }
-Area_AnswerMasterFarewell_801F2D28 = { addr = 0x801F2D28, type = "func", source = "Second copy of the answer callback for MSG_AREA091_MASTER_FAREWELL." }
+Area_AnswerMeryleepFarewell = { addr = 0x801F2D28, type = "func", source = "Second copy of the answer callback for MSG_AREA091_MASTER_FAREWELL." }
 Area_RunSubStep = { addr = 0x801F2D6C, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_ShrineCheckLeaderAndTiara = { addr = 0x801F2DB0, type = "func", source = "Requires Peco or Teepo leader and Faerie Tiara, triggering ripple mode without the tiara or advancing vars[1] with it." }
 Area_ShrineWaitLeaderStop = { addr = 0x801F2E6C, type = "func", source = "Waits for leader field mode 0, plays area SE 0, resets counter/param, and advances vars[1]." }

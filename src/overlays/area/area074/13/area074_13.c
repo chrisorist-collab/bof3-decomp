@@ -38,7 +38,7 @@ MATCH static void Area_AnswerMasterFarewell(void) {
 }
 
 /* func_801F2D04 */
-MATCH static void Area_AnswerMasterFarewell_801F2D04(void) {
+MATCH static void Area_AnswerFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA074_MASTER_FAREWELL);
 }
 
@@ -353,7 +353,7 @@ AreaDefRow g_AreaDefRows[1] = {
 Callback g_AreaAreaScripts[2] = {Area_UrkanTapaPushBlock, Area_ClearInteractionPending};
 
 Callback g_AreaSteps[5] = {Area_AnswerMasterApprentice, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
-                           Area_AnswerMasterFarewell, Area_AnswerMasterFarewell_801F2D04};
+                           Area_AnswerMasterFarewell, Area_AnswerFarewell};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

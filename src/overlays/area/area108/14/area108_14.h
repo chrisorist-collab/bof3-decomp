@@ -103,7 +103,7 @@ void Area_ZombieDragonDiscStart(void);
 
 void Area_AdvanceActorStepOp(void);
 void Area_ExpandQuadRun(void);
-void Area_AdvanceActorStepOp_801F4108(void);
+void Area_ExpandQuadAdvance(void);
 /* func_801F4128 */
 void Area_ExpandQuadEnd(void);
 void Area_ChoiceSetStoryFlag(void);
@@ -115,7 +115,7 @@ void Area_ClearScriptVar1Pair2(void);
 void Area_ClearScriptVar1Pair3(void);
 void Area_ZombieDragonPlaceScene(void);
 void Area_PlaceActor(void);
-void Area_PlaceActor_801F4998(void);
+void Area_ZombieDragonPlaceActor(void);
 void Area_PickScriptByFlags(void);
 void Area_SetFlagForSlot5Leader(void);
 void Area_RunSubStep(void);

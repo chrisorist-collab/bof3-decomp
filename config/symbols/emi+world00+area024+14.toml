@@ -14,7 +14,7 @@ Area_DebrisShardsDraw = { addr = 0x801F30EC, type = "func", source = "draws ever
 Area_ExpandSpriteStep = { addr = 0x801F31B4, type = "func", source = "AREA_SPRITE_EXPAND_STEP macro" }
 Area_DriftSpriteStep = { addr = 0x801F3250, type = "func", source = "AREA_SPRITE_DRIFT_STEP macro" }
 Area_AdvanceSpriteStage = { addr = 0x801F32D4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_AdvanceSpriteStage_801F32F4 = { addr = 0x801F32F4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_AdvanceShardStage = { addr = 0x801F32F4, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_DebrisInitMesh = { addr = 0x801F3314, type = "func", source = "Copies crystal mesh quads, centers each around its centroid and computes outward normals." }
 Area_DebrisStepMesh = { addr = 0x801F362C, type = "func", source = "Advances falling crystal quad velocities and updates their rotated vertices." }
 Area_DebrisRotateQuad = { addr = 0x801F3708, type = "func", source = "Applies a random rotation matrix and translation to a four-vertex debris quad." }
@@ -25,7 +25,7 @@ Area_DebrisPiecesDraw = { addr = 0x801F3D5C, type = "func", source = "draws ever
 Area_DebrisDrawModel = { addr = 0x801F3E48, type = "func", source = "draws the model at the given shade" }
 Area_TriangleCross = { addr = 0x801F4158, type = "func", source = "cross product of two edges of a triangle" }
 Area_ClearMessage = { addr = 0x801F41D8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_ClearMessage_801F41EC = { addr = 0x801F41EC, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_ClearMessage2 = { addr = 0x801F41EC, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 g_AreaModeHandlers = { addr = 0x801F4200, type = "Callback", size = 0x24, source = "table Area_RunMode dispatches by the scenario state" }
 g_AreaShardStepHandlers = { addr = 0x801F4214, type = "Callback", alias = true, source = "Slice of g_AreaModeHandlers for shard sprite update stages." }
 g_AreaExits = { addr = 0x801F4224, type = "u8", size = 0x6C, source = "Exit records of the area program, 12 bytes each, read by Area_RequestLinkAtCell through AreaLoad.exits." }

@@ -7,7 +7,7 @@
 static void Area_ParchRingDraw(s16 x, s16 y, s16 radius_x, s16 radius_y);
 
 /* func_801F31E8 */
-MATCH static void Area_UpdateMode_801F31E8(void) {
+MATCH static void Area_RunParchRing(void) {
     SYS_DISPATCH_BYTE(D_801F3EE4, SELF(Actor)->header.mode);
 }
 

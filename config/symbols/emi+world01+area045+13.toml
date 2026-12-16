@@ -8,7 +8,7 @@ Area_WidenActor = { addr = 0x801F3224, type = "func", source = "same body as emi
 Area_RequestRestartOnEntryChange = { addr = 0x801F32A0, type = "func", source = "same body as emi/world00/area033/13@0x801F31D4 Area_RequestRestartOnEntryChange" }
 Area_ActorZoomOut = { addr = 0x801F3360, type = "func", source = "Centres the actor on the screen and shrinks the scale at +0x40 by 0x2000 each frame; when the timer at byte 0x09 reaches 0 it frees the actor if g_GameRequest is GAME_REQUEST_AREA_CHANGE, otherwise it clears byte 0x48 and sets header.mode (byte 0x01) to 1." }
 Area_SetScreenOrigin = { addr = 0x801F3400, type = "func", source = "Sets the actor screen_x to 0xA0 and screen_y to 0x50." }
-Area_UpdateMode_801F341C = { addr = 0x801F341C, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunScreenMode = { addr = 0x801F341C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ActorNextStep = { addr = 0x801F3460, type = "func", source = "Zeroes the work bytes 0x09 and 0x0B and adds 1 to header.mode (byte 0x01)." }
 Area_RunStepAndSubStep = { addr = 0x801F34A0, type = "func", source = "Runs Area_RunStep followed by Area_UpdateSubStepByWork0." }
 Area_RunStep = { addr = 0x801F34C8, type = "func", source = "dispatch table indexed by the actor header.step" }

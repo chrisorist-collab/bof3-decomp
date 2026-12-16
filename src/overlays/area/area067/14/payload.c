@@ -280,7 +280,7 @@ u8 g_AreaSetupChain5[32] = {241, 11,  7,  241, 11,  0,   208, 0,  32,  248, 253,
 u8* g_AreaSetupLists[6] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2,
                            g_AreaSetupChain3, g_AreaSetupChain4, g_AreaSetupChain5};
 
-Callback g_AreaSteps[3] = {Area_AnswerPickMessageScript, UI_MessageAnswerSet, Area_AnswerPickMessageScript_801F3E7C};
+Callback g_AreaSteps[3] = {Area_AnswerPickMessageScript, UI_MessageAnswerSet, Area_AnswerGorgeScript5};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

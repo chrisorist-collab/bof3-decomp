@@ -5,7 +5,7 @@ static void Area_LiftBeamDraw(s32 mode, s32 value);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F35D8 */
-MATCH static void Area_UpdateStep_801F35D8(void) {
+MATCH static void Area_RunLiftBeam(void) {
     SYS_DISPATCH_BYTE(g_AreaStepHandlers, SELF(Actor)->header.step);
 }
 

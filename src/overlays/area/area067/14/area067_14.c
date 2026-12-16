@@ -468,7 +468,7 @@ MATCH void UI_MessageAnswerSet(void) {
 }
 
 /* func_801F3E7C */
-MATCH void Area_AnswerPickMessageScript_801F3E7C(void) {
+MATCH void Area_AnswerGorgeScript5(void) {
     s8 sel;
 
     sel                      = g_UIMessageChoice;

@@ -51,9 +51,9 @@ void Area_DragnierFadeWhenSettled(void);
 void Area_DragnierWaitPanes(void);
 void Area_DragnierRestoreDrawFlags(void);
 void Area_AdvanceMode(void);
-void Area_AdvanceMode_801F2D90(void);
-void Area_AdvanceMode_801F2DB0(void);
-void Area_AdvanceMode_801F2DD0(void);
+void Area_DragnierAdvanceMode5(void);
+void Area_DragnierAdvanceMode6(void);
+void Area_DragnierAdvanceMode7(void);
 /* func_801F2DF0 */
 void Area_DragnierEndPanes(void);
 void Area_PickSceneScript(void);

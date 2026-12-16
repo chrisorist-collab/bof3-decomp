@@ -2,7 +2,7 @@
 #include "area136_13.h"
 
 /* func_801F2C3C */
-MATCH void Area_AnswerStartEvent_801F2C3C(void) {
+MATCH void Area_BoostAnswerEvent0(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
         Scene_StartEvent(0x13, 0);
@@ -28,7 +28,7 @@ MATCH void Area_AnswerPickMessageScript(void) {
 }
 
 /* func_801F2D2C */
-MATCH void Area_AnswerPickMessageScript_801F2D2C(void) {
+MATCH void Area_BoostAnswerMessage(void) {
     g_UIMessageState.request = D_801F43FC[g_UIMessageChoice];
     if (MENU_SELECTION_IDLE()) {
         g_ScriptVars[0] = 6;

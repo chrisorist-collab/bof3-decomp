@@ -14,7 +14,7 @@ Area_BlockCellsUnderActor = { addr = 0x801F3280, type = "func", source = "Saves 
 Area_BlockShiftZ = { addr = 0x801F3414, type = "func", source = "shifts the block along z" }
 Area_BlockWrapConveyor = { addr = 0x801F35A0, type = "func", source = "Restores the 2x2 block at (17, 41), wraps the block back to row 7, and re-blocks the 2x2 cells there." }
 Area_StepPartyToBridge = { addr = 0x801F37A8, type = "func", source = "AREA_STEP_PARTY_TO_BRIDGE macro" }
-Area_StepPartyToBridge_801F3894 = { addr = 0x801F3894, type = "func", source = "AREA_STEP_PARTY_TO_BRIDGE macro" }
+Area_StepBridge102 = { addr = 0x801F3894, type = "func", source = "AREA_STEP_PARTY_TO_BRIDGE macro" }
 Area_GetCursor = { addr = 0x801F3980, type = "func", source = "the body returns g_ScriptState->cursor" }
 Area_BlockShiftX = { addr = 0x801F3A14, type = "func", source = "shifts the block along x" }
 Area_BlockDropColumn = { addr = 0x801F3BA0, type = "func", source = "drops the block column" }

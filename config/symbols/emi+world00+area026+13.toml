@@ -4,7 +4,7 @@ Area_UpdateSpinEffect = { addr = 0x801F2C04, type = "func", source = "Dispatches
 Area_StartSpinEffect = { addr = 0x801F2C48, type = "func", source = "Starts the spin effect: sets the timer to 10, zeroes the turn angle and advances the mode; the port's effect type 33 start." }
 Area_TurnSpinEffect = { addr = 0x801F2C94, type = "func", source = "Turns the spin effect by 0x1199 a frame until the timer ends, then plays area SE 13 and advances the mode; the port's effect type 33 grow." }
 Area_ClearActor = { addr = 0x801F2D1C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Area_ClearActor_801F2D3C = { addr = 0x801F2D3C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_SpinClearActor = { addr = 0x801F2D3C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_DrawSpinRing = { addr = 0x801F2D5C, type = "func", source = "Draws all four segments of the spin ring around the actor." }
 Area_ZubloRingDrawSegment = { addr = 0x801F2E04, type = "func", source = "same body as emi/world03/area134/13@0x801F4F0C Area_ZubloRingDrawSegment" }
 Area_AnswerPickMessageScript = { addr = 0x801F300C, type = "func", source = "choice selects the message and script variable" }

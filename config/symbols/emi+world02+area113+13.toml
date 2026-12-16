@@ -6,6 +6,6 @@ Area_AnswerGiottoFishingRank = { addr = 0x801F2C04, type = "func", source = "Che
 Area_AnswerMasterSubStep3 = { addr = 0x801F2C60, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F2C90, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterFarewell = { addr = 0x801F2CC0, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA113_MASTER_FAREWELL and arms the master panel step, else clears the request." }
-Area_AnswerMasterFarewell_801F2D04 = { addr = 0x801F2D04, type = "func", source = "Second copy of the answer callback for MSG_AREA113_MASTER_FAREWELL." }
+Area_AnswerFarewell = { addr = 0x801F2D04, type = "func", source = "Second copy of the answer callback for MSG_AREA113_MASTER_FAREWELL." }
 Area_StartMasterEvent = { addr = 0x801F2D48, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
 g_AreaLoad = { addr = 0x801F2DCC, type = "AreaLoad", size = 0x44, source = "Area program header." }

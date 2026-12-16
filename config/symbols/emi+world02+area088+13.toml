@@ -7,9 +7,9 @@ Area_TrailRise = { addr = 0x801F2CE4, type = "func", source = "steps the trail a
 Area_TrailHold = { addr = 0x801F2D80, type = "func", source = "steps the trail and counts the timer down" }
 Area_TrailFade = { addr = 0x801F2E04, type = "func", source = "steps the trail and counts the timer down to the next mode" }
 Area_AdvanceMode = { addr = 0x801F2E88, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_AdvanceMode_801F2EA8 = { addr = 0x801F2EA8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_AdvanceMode_801F2EC8 = { addr = 0x801F2EC8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_AdvanceMode_801F2EE8 = { addr = 0x801F2EE8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_AdvanceMode5 = { addr = 0x801F2EA8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_AdvanceMode6 = { addr = 0x801F2EC8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_AdvanceMode7 = { addr = 0x801F2EE8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ClearActor = { addr = 0x801F2F08, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_TrailUpdate = { addr = 0x801F2F28, type = "func", source = "Pushes the task position onto a chain of 32 points, projects every point to the screen with its width, and sets each point's angle from the headings to its neighbours." }
 Area_TrailDraw = { addr = 0x801F3258, type = "func", source = "Draws the trail as a ribbon: a fan at each end and two shaded POLY_G4 quads between each pair of points that differ on screen; one body shared by scena07, scena08 and area088." }
@@ -24,7 +24,7 @@ Area_WidenActor = { addr = 0x801F3D88, type = "func", source = "Grows the actor 
 Area_RequestRestartOnEntryChange = { addr = 0x801F3E04, type = "func", source = "same body as emi/world00/area033/13@0x801F31D4 Area_RequestRestartOnEntryChange" }
 Area_ActorZoomOut = { addr = 0x801F3EC4, type = "func", source = "Centres the actor on the screen and shrinks the scale at +0x40 by 0x2000 each frame; when the timer at byte 0x09 reaches 0 it frees the actor if g_GameRequest is GAME_REQUEST_AREA_CHANGE, otherwise it clears byte 0x48 and sets header.mode (byte 0x01) to 1." }
 Area_SetScreenOrigin = { addr = 0x801F3F64, type = "func", source = "Sets the actor screen_x to 0xA0 and screen_y to 0x50." }
-Area_UpdateMode_801F3F80 = { addr = 0x801F3F80, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunScreenMode = { addr = 0x801F3F80, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ActorNextStep = { addr = 0x801F3FC4, type = "func", source = "Zeroes the work bytes 0x09 and 0x0B and adds 1 to header.mode (byte 0x01)." }
 Area_UpdateHUD = { addr = 0x801F4004, type = "func", source = "runs the step and the sub-step tables in turn" }
 Area_RunStep = { addr = 0x801F402C, type = "func", source = "dispatch table indexed by the actor header.step" }
@@ -41,7 +41,7 @@ Area_DrawHUDSprite = { addr = 0x801F453C, type = "func", source = "Draws one spr
 Area_DrawHUD = { addr = 0x801F4664, type = "func", source = "Draws the area HUD at (x, y) when a g_AreaDrawFlags draw bit is set: sprite 0, then the button sprite of the WorldMapMarker matching g_InputMasks[FIELD_INPUT_INTERACT] at y + 8 and the one matching g_InputMasks[FIELD_INPUT_PERSONAL_ACTION] at y + 0x10, sprite 3 when the target cell or walk flags block, and Area_DrawGradientDiamond at (x + 0x18, y + 0x18)." }
 Area_DrawGradientDiamond = { addr = 0x801F4A30, type = "func", source = "Builds the diamond (-10,0), (0,-4), (0,4), (10,0), turns it by g_AreaCameraAngle, projects it and queues one POLY_G4 at (x - 0x9E, y - 0x76); Area_DrawHUD calls it with its x and y plus 0x18." }
 Area_DrawHUDBanner = { addr = 0x801F4C28, type = "func", source = "Draws the HUD banner when a draw flag is set: banner sprites 4 and 5 at x and x+0x80 and the title text at the offset in the first halfword of the executable text bank." }
-Area_UpdateMode_801F4CD8 = { addr = 0x801F4CD8, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunFlockMode = { addr = 0x801F4CD8, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ActorSpawnFlock = { addr = 0x801F4D1C, type = "func", source = "Every 1024 frames, spawns a flock of up to three actors (type 0x16) at the focus point, 0x400 above the ground, with one random facing of four." }
 Area_ActorStartFlying = { addr = 0x801F4E58, type = "func", source = "Gives each flock member a velocity from its facing and backs it off along it so the flock enters from out of view, members 1 and 2 two cells to either side; selects the script for that facing. Step after Area_ActorSpawnFlock; Area_ActorFly follows." }
 Area_ActorFly = { addr = 0x801F5088, type = "func", source = "Flies the flock member by its velocity each frame and runs the area projection; frees it once header.flags bit 0x80 is set after it was seen clear (it has left the screen)." }

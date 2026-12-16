@@ -3,11 +3,11 @@ g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EM
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x18, source = "The switch table of Area_AnswerPickScript: 6 jump targets of its jr dispatch." }
 jtbl_801F2C1C = { addr = 0x801F2C1C, type = "Callback", size = 0x18, source = "The switch table of Area_AnswerContestPickRow: 6 jump targets of its jr dispatch." }
 Area_AnswerSetChoiceResult = { addr = 0x801F2C34, type = "func", source = "AREA_SET_MESSAGE_CHOICE_RESULT macro" }
-Area_AnswerSetChoiceResult_801F2C74 = { addr = 0x801F2C74, type = "func", source = "AREA_SET_MESSAGE_CHOICE_RESULT macro" }
+Area_AnswerChoiceResultAlt = { addr = 0x801F2C74, type = "func", source = "AREA_SET_MESSAGE_CHOICE_RESULT macro" }
 Area_AnswerPickScript = { addr = 0x801F2CB4, type = "func", source = "choice selects the script variable value" }
 Area_AnswerContestPickRow = { addr = 0x801F2D20, type = "func", source = "Sets the message request from D_801F4C70 and sets g_ScriptVars[3] to 11..16 by choice." }
-Area_AnswerPickScript_801F2DA4 = { addr = 0x801F2DA4, type = "func", source = "choice selects the script variable value" }
-Area_AnswerPickScript_801F2DE4 = { addr = 0x801F2DE4, type = "func", source = "choice selects the script variable value" }
+Area_AnswerPickScript8 = { addr = 0x801F2DA4, type = "func", source = "choice selects the script variable value" }
+Area_AnswerPickScript5 = { addr = 0x801F2DE4, type = "func", source = "choice selects the script variable value" }
 Area_RunSubStep = { addr = 0x801F2E24, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_ContestStartShake = { addr = 0x801F2E68, type = "func", source = "Starts the 64-frame diagonal shake sub-step in Contest First Fight." }
 Area_ContestStepShake = { addr = 0x801F2EA8, type = "func", source = "Applies per-frame diagonal shake offsets from D_801F4C84 until counter reaches 0." }

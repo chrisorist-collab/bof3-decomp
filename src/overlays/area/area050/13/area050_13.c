@@ -36,7 +36,7 @@ MATCH static void Area_AnswerComeBackAnytime(void) {
 }
 
 /* func_801F2D04 */
-MATCH static void Area_AnswerComeBackAnytime_801F2D04(void) {
+MATCH static void Area_AnswerComeAnytime(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA050_COME_BACK_ANYTIME);
 }
 
@@ -301,7 +301,7 @@ u8* g_AreaSetupLists[8] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChai
                            g_AreaSetupChain4, g_AreaSetupChain5, g_AreaSetupChain6, g_AreaSetupChain7};
 
 Callback g_AreaSteps[5] = {Area_AnswerMasterBattleStreak, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
-                           Area_AnswerComeBackAnytime, Area_AnswerComeBackAnytime_801F2D04};
+                           Area_AnswerComeBackAnytime, Area_AnswerComeAnytime};
 
 PanelPiece g_AreaDefTarget0[11] = {
     {9,

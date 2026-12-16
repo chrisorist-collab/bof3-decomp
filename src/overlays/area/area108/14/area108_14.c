@@ -443,7 +443,7 @@ MATCH void Area_ExpandQuadRun(void) {
 }
 
 /* func_801F4108 */
-MATCH void Area_AdvanceActorStepOp_801F4108(void) {
+MATCH void Area_ExpandQuadAdvance(void) {
     Actor* actor;
 
     actor = SELF(Actor);
@@ -670,10 +670,10 @@ MATCH void Area_PlaceActor(void) {
     AREA_PLACE_ACTOR(D_801F637C);
 }
 
-/* Area_PlaceActor_801F4998 */
-/* Area_PlaceActor_801F4998 */
+/* Area_ZombieDragonPlaceActor */
+/* Area_ZombieDragonPlaceActor */
 /* func_801F4998 */
-MATCH void Area_PlaceActor_801F4998(void) {
+MATCH void Area_ZombieDragonPlaceActor(void) {
     AREA_PLACE_ACTOR(D_801F63A0);
 }
 

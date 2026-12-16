@@ -6,7 +6,7 @@ UI_MessageAnswerOpen = { addr = 0x801F2C04, type = "func", source = "Arms the an
 Area_AnswerMasterSubStep3 = { addr = 0x801F2C48, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F2C78, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterComeBackStronger = { addr = 0x801F2CA8, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA003_MASTER_COME_BACK_STRONGER and arms the master panel step, else clears the request." }
-Area_AnswerMasterComeBackStronger_801F2CEC = { addr = 0x801F2CEC, type = "func", source = "Second copy of the answer callback for MSG_AREA003_MASTER_COME_BACK_STRONGER." }
+Area_AnswerComeBackStronger = { addr = 0x801F2CEC, type = "func", source = "Second copy of the answer callback for MSG_AREA003_MASTER_COME_BACK_STRONGER." }
 Area_ClearCellCodes = { addr = 0x801F2D30, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_SetCellCodes = { addr = 0x801F2D88, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_StartMasterEvent = { addr = 0x801F2DE0, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }

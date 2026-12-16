@@ -265,10 +265,10 @@ MATCH static void Area_StepPartyToBridge(void) {
     AREA_STEP_PARTY_TO_BRIDGE(TO_COORD_HALF(104));
 }
 
-/* Area_StepPartyToBridge_801F3894 */
-/* Area_StepPartyToBridge_801F3894 */
+/* Area_StepBridge102 */
+/* Area_StepBridge102 */
 /* func_801F3894 */
-MATCH static void Area_StepPartyToBridge_801F3894(void) {
+MATCH static void Area_StepBridge102(void) {
     AREA_STEP_PARTY_TO_BRIDGE(TO_COORD_HALF(102));
 }
 
@@ -871,15 +871,9 @@ AreaDefRow g_AreaDefRows[2] = {
     {{6, 1, 1, 128},   g_AreaDefTarget1}
 };
 
-Callback g_AreaAreaScripts[9] = {Area_BlockCellsUnderActor,
-                                 Area_BlockShiftZ,
-                                 Area_BlockWrapConveyor,
-                                 Area_StepPartyToBridge,
-                                 Area_StepPartyToBridge_801F3894,
-                                 Area_ClearSceneFlag37,
-                                 Area_DumpSpawnBurstSmall,
-                                 Area_DumpSpawnBurstLarge,
-                                 Area_BlockShiftXBack};
+Callback g_AreaAreaScripts[9] = {Area_BlockCellsUnderActor, Area_BlockShiftZ,         Area_BlockWrapConveyor,
+                                 Area_StepPartyToBridge,    Area_StepBridge102,       Area_ClearSceneFlag37,
+                                 Area_DumpSpawnBurstSmall,  Area_DumpSpawnBurstLarge, Area_BlockShiftXBack};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

@@ -398,7 +398,7 @@ MATCH static void Area_AnswerPickMessageScript(void) {
 }
 
 /* func_801F3C44 */
-MATCH static void Area_AnswerPickMessageScript_801F3C44(void) {
+MATCH static void Area_AnswerPickScript2(void) {
     g_UIMessageState.request = D_801F4498[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
@@ -411,7 +411,7 @@ MATCH static void Area_AnswerPickMessageScript_801F3C44(void) {
 }
 
 /* func_801F3C94 */
-MATCH static void Area_AnswerPickMessageScript_801F3C94(void) {
+MATCH static void Area_AnswerPickScript3(void) {
     g_UIMessageState.request = D_801F449C[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
@@ -580,13 +580,9 @@ u8 g_AreaCameraScript0[48] = {232, 4,  45, 45, 45,  45, 160, 3,   161, 4,  79,  
 
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
-Callback g_AreaSteps[7] = {Area_AnswerPickMessageScript,
-                           Area_AnswerPickMessageScript_801F3C44,
-                           Area_AnswerPickMessageScript_801F3C94,
-                           Area_SubCameraOffsetY20,
-                           Area_AddCameraOffsetY20,
-                           Area_ResetCameraOffsetY,
-                           Area_ActorSpawn};
+Callback g_AreaSteps[7] = {
+    Area_AnswerPickMessageScript, Area_AnswerPickScript2,  Area_AnswerPickScript3, Area_SubCameraOffsetY20,
+    Area_AddCameraOffsetY20,      Area_ResetCameraOffsetY, Area_ActorSpawn};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

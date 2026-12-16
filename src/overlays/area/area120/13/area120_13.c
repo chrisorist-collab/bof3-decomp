@@ -549,7 +549,7 @@ MATCH void Area_AnswerPickScript(void) {
 }
 
 /* func_801F4320 */
-MATCH void Area_AnswerPickScript_801F4320(void) {
+MATCH void Area_AnswerGaistScript(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_ARMED()) {
         g_ScriptVars[0] = 0x1E;

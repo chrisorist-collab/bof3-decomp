@@ -6,7 +6,7 @@ MATCH static void Area_AnswerSelectValue(void) {
 
 /* Shared by 2 units; verify every image after a change. */
 /* func_801F2C44 */
-MATCH static void Area_AnswerSelectValue_801F2C44(void) {
+MATCH static void Area_AnswerValueAlt(void) {
     Area_WorldMapSelectAnswerValue(0xFFFF, 0xC8, 0xC9);
 }
 

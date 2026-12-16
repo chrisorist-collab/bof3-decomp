@@ -1206,15 +1206,15 @@ src/overlays/area/area008/13/area008_13.c:g_AreaModeHandlers
 src/overlays/area/area008/13/area008_13.c:g_AreaTargetModeHandlers
 src/overlays/area/area008/13/area008_13.h:D_80146876
 src/overlays/area/area008/13/area008_13.h:D_801F46F8
-src/overlays/area/area008/13/area008_13.h:WORLD00_AREA008_D_801F2C04
-src/overlays/area/area008/13/area008_13.h:WORLD00_AREA008_D_801F2C10
 src/overlays/area/area008/13/area008_13.h:g_AreaAnswerScriptMessages
 src/overlays/area/area008/13/area008_13.h:g_AreaCooldownDelays
+src/overlays/area/area008/13/area008_13.h:g_AreaCountFormat
 src/overlays/area/area008/13/area008_13.h:g_AreaCueDelays
 src/overlays/area/area008/13/area008_13.h:g_AreaMode2ModeHandlers
 src/overlays/area/area008/13/area008_13.h:g_AreaModeHandlers
 src/overlays/area/area008/13/area008_13.h:g_AreaScoreFormat
 src/overlays/area/area008/13/area008_13.h:g_AreaTargetModeHandlers
+src/overlays/area/area008/13/area008_13.h:g_AreaTimeFormat
 src/overlays/area/area008/13/area_camera.c:g_AreaCameraScript0
 src/overlays/area/area008/13/area_camera.c:g_AreaCameraScript1
 src/overlays/area/area008/13/area_camera.c:g_AreaCameraScript2
@@ -1268,9 +1268,9 @@ src/overlays/area/area008/13/area_camera.c:g_AreaSetupLists
 src/overlays/area/area008/13/area_camera.c:g_AreaSetupStream
 src/overlays/area/area008/13/area_camera.c:g_AreaSteps
 src/overlays/area/area008/13/area_camera.c:g_AreaUnk2C
-src/overlays/area/area008/13/payload.c:WORLD00_AREA008_D_801F2C04
-src/overlays/area/area008/13/payload.c:WORLD00_AREA008_D_801F2C10
+src/overlays/area/area008/13/payload.c:g_AreaCountFormat
 src/overlays/area/area008/13/payload.c:g_AreaScoreFormat
+src/overlays/area/area008/13/payload.c:g_AreaTimeFormat
 src/overlays/area/area008/13/world_reload_tables.c:g_AreaCooldownDelays
 src/overlays/area/area008/13/world_reload_tables.c:g_AreaCueDelays
 src/overlays/area/area008/13/world_request_slots.c:g_AreaAnswerScriptMessages
@@ -6713,7 +6713,6 @@ src/overlays/area/area147/13/overlay_data.c:g_AreaScripts
 src/overlays/area/area148/13/area148_13.h:D_801F4FC4
 src/overlays/area/area148/13/area148_13.h:D_801F4FD8
 src/overlays/area/area148/13/area148_13.h:D_801F5018
-src/overlays/area/area148/13/area148_13.h:D_801F5018_U8
 src/overlays/area/area148/13/area148_13.h:D_801F5034
 src/overlays/area/area148/13/area148_13.h:D_801F5038
 src/overlays/area/area148/13/area148_13.h:D_801F5038
@@ -6727,6 +6726,7 @@ src/overlays/area/area148/13/area148_13.h:D_801F5504
 src/overlays/area/area148/13/area148_13.h:D_801F6138
 src/overlays/area/area148/13/area148_13.h:D_801F6138
 src/overlays/area/area148/13/area148_13.h:D_801F615C
+src/overlays/area/area148/13/area148_13.h:g_AreaFloorPartScales
 src/overlays/area/area148/13/area148_13.h:g_AreaLiftBeamModeHandlers
 src/overlays/area/area148/13/area148_13.h:g_FacingOffsets
 src/overlays/area/area148/13/area148_13.h:g_PartyMemberMessages

@@ -216,14 +216,14 @@ MATCH void Area_MainHallAnswerInnOrPick(void) {
 #include "overlays/area/shared/UI_MessageClearRequest.inc.c"
 
 /* func_801F4848 */
-MATCH void Area_AnswerTestKeyCard_801F4848(void) {
+MATCH void Area_MainHallTestKeyCardA(void) {
     u16 message;
 
     AREA168_TEST_KEY_CARD();
 }
 
 /* func_801F48B4 */
-MATCH void Area_AnswerTestKeyCard_801F48B4(void) {
+MATCH void Area_MainHallTestKeyCardB(void) {
     u16 message;
 
     if (g_UIMessageChoice == 0) {

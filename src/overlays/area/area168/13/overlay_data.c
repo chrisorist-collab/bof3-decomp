@@ -73,13 +73,12 @@ u8    D_801F4F08[32] ALIGNED(4)   = {0xF1, 0x0C, 0x8F, 0xD0, 0x00, 0x00, 0x0E, 0
                                      0x03, 0xFE, 0xFF, 0x00, 0x00, 0xF1, 0x0C, 0x91, 0xD0, 0x00, 0x00,
                                      0x0F, 0xFD, 0xD0, 0x00, 0x00, 0x02, 0xFE, 0xFF, 0x00, 0x00};
 u8*   D_801F4F28[2]               = {(u8*)D_801F4F08, (u8*)D_801F4F08 + 0x10};
-Callback D_801F4F30[8] ALIGNED(4) = {
-    (Callback)Area_AnswerTestKeyCard,          (Callback)Area_MainHallAnswerInnOrPick,
-    (Callback)UI_MessageClearRequest,          (Callback)Area_AnswerTestKeyCard_801F4848,
-    (Callback)Area_AnswerTestKeyCard_801F48B4, (Callback)Area_MainHallAnswerStartEvent3B,
-    (Callback)Area_StartEvent3BStepA,          (Callback)Area_AnswerNavigatorExplain};
+Callback D_801F4F30[8] ALIGNED(4) = {(Callback)Area_AnswerTestKeyCard,    (Callback)Area_MainHallAnswerInnOrPick,
+                                     (Callback)UI_MessageClearRequest,    (Callback)Area_MainHallTestKeyCardA,
+                                     (Callback)Area_MainHallTestKeyCardB, (Callback)Area_MainHallAnswerStartEvent3B,
+                                     (Callback)Area_StartEvent3BStepA,    (Callback)Area_AnswerNavigatorExplain};
 /* D_801F4F50 */
-AreaLoad g_AreaLoad = {
+AreaLoad g_AreaLoad               = {
     g_MainHallCondLifts + 0x1B4,
     D_801F4F28,
     D_801F4F30,

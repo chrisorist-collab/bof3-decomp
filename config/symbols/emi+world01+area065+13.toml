@@ -26,7 +26,7 @@ Area_DrawHUDSprite = { addr = 0x801F3A10, type = "func", source = "Draws one spr
 Area_DrawHUD = { addr = 0x801F3B38, type = "func", source = "Draws the area HUD at (x, y) while a draw flag in g_AreaDrawFlags is set: the base sprite, the interact and personal-action button sprites each showing the pad mask held in g_InputMasks (FIELD_INPUT_INTERACT, FIELD_INPUT_PERSONAL_ACTION), a fourth sprite when the target cell is blocked or in transition, then the gradient diamond at (x + 0x18, y + 0x18)." }
 Area_DrawGradientDiamond = { addr = 0x801F3F04, type = "func", source = "Builds the diamond (-10,0), (0,-4), (0,4), (10,0), turns it by g_AreaCameraAngle, projects it and queues one POLY_G4 at (x - 0x9E, y - 0x76); Area_DrawHUD calls it with its x and y plus 0x18." }
 Area_DrawHUDValue = { addr = 0x801F40FC, type = "func", source = "Draws HUD sprites 4 and 5 side by side at x, y and x + 0x80 with Area_DrawHUDSprite and the value text at their corner, when any g_AreaDrawFlags bit of the sorted, negative depth or appended primitives is set." }
-Area_UpdateMode_801F41B0 = { addr = 0x801F41B0, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunFlockMode = { addr = 0x801F41B0, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ActorSpawnFlock = { addr = 0x801F41F4, type = "func", source = "Every 1024 frames, spawns a flock of up to three actors (type 0x16) at the focus point, 0x400 above the ground, with one random facing of four." }
 Area_ActorStartFlying = { addr = 0x801F4330, type = "func", source = "Gives each flock member a velocity from its facing and backs it off along it so the flock enters from out of view, members 1 and 2 two cells to either side; selects the script for that facing. Step after Area_ActorSpawnFlock; Area_ActorFly follows." }
 Area_ActorFly = { addr = 0x801F4560, type = "func", source = "Flies the flock member by its velocity each frame and runs the area projection; frees it once header.flags bit 0x80 is set after it was seen clear (it has left the screen)." }
@@ -39,7 +39,7 @@ g_AreaCellTypeStepHandlers = { addr = 0x801F5274, type = "Callback", size = 0x14
 g_AreaModeHandlers = { addr = 0x801F5288, type = "Callback", size = 0x8, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
 g_AreaStepHandlers = { addr = 0x801F5290, type = "Callback", size = 0x10, source = "table Area_RunStep dispatches by the header step" }
 g_AreaSubStepHandlers = { addr = 0x801F52A0, type = "Callback", size = 0x10, source = "table Area_RunSubStep dispatches by work byte 0" }
-g_AreaFlockModeHandlers = { addr = 0x801F5320, type = "Callback", size = 0xC, source = "table Area_UpdateMode_801F41B0 dispatches by the header mode" }
+g_AreaFlockModeHandlers = { addr = 0x801F5320, type = "Callback", size = 0xC, source = "table Area_RunFlockMode dispatches by the header mode" }
 g_FlockVelocity = { addr = 0x801F532C, type = "Vec2U16", size = 0x10, source = "Velocity per facing of the world map flock (x, y), read by Area_ActorStartFlying." }
 g_FlockScript = { addr = 0x801F533C, type = "FlockFacingScript", size = 0x8, source = "Script and script slot per facing of the world map flock, two bytes each; read by Area_ActorStartFlying." }
 g_AreaMode2ModeHandlers = { addr = 0x801F5344, type = "Callback", size = 0x8, source = "table Area_UpdateMode2 dispatches by the header mode" }

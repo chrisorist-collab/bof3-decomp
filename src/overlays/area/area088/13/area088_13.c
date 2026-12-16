@@ -71,17 +71,17 @@ MATCH static void Area_AdvanceMode(void) {
 }
 
 /* func_801F2EA8 */
-MATCH static void Area_AdvanceMode_801F2EA8(void) {
+MATCH static void Area_AdvanceMode5(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2EC8 */
-MATCH static void Area_AdvanceMode_801F2EC8(void) {
+MATCH static void Area_AdvanceMode6(void) {
     SELF(Actor)->header.mode += 1;
 }
 
 /* func_801F2EE8 */
-MATCH static void Area_AdvanceMode_801F2EE8(void) {
+MATCH static void Area_AdvanceMode7(void) {
     SELF(Actor)->header.mode += 1;
 }
 
@@ -151,7 +151,7 @@ MATCH void Area_WorldMapSelectKeyScript(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3F80 */
-MATCH static void Area_UpdateMode_801F3F80(void) {
+MATCH static void Area_RunScreenMode(void) {
     SYS_DISPATCH_BYTE(D_801F61B4, SELF(Actor)->header.mode);
 }
 
@@ -188,15 +188,8 @@ MATCH static void Area_UpdateMode_801F3F80(void) {
 
 /* D_801F58DC */
 Callback g_AreaModeHandlers[9] = {
-    Area_TrailStart,
-    Area_TrailRise,
-    Area_TrailHold,
-    Area_TrailFade,
-    Area_AdvanceMode,
-    Area_AdvanceMode_801F2EA8,
-    Area_AdvanceMode_801F2EC8,
-    Area_AdvanceMode_801F2EE8,
-    Area_ClearActor,
+    Area_TrailStart,   Area_TrailRise,    Area_TrailHold,    Area_TrailFade,  Area_AdvanceMode,
+    Area_AdvanceMode5, Area_AdvanceMode6, Area_AdvanceMode7, Area_ClearActor,
 };
 
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */

@@ -224,21 +224,14 @@ u8       D_801F5258[36] ALIGNED(4) = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 
                                       0xD0, 0x00, 0xFF, 0xFF, 0xF0, 0x0B, 0x07, 0xD0, 0x08, 0x80, 0x32, 0xFD,
                                       0xF0, 0x0B, 0x00, 0xD0, 0x08, 0x80, 0x32, 0xFE, 0xFE, 0xFF, 0x00, 0x00};
 u8*      D_801F527C[2]             = {(u8*)D_801F5258, (u8*)D_801F5258 + 0xC};
-Callback D_801F5284[13] ALIGNED(4) = {(Callback)Area_AnswerMasterTeachReady,
-                                      (Callback)Area_AnswerMasterSubStep3,
-                                      (Callback)Area_AnswerMasterSubStep5,
-                                      (Callback)Area_AnswerMasterFarewell,
-                                      (Callback)Area_AnswerMasterFarewell_801F3A88,
-                                      (Callback)UI_MessageAnswerSelect,
-                                      (Callback)Area_AnswerDragnierPortal,
-                                      (Callback)UI_MessageClearRequest,
-                                      (Callback)UI_MessageClear,
-                                      (Callback)Area_EnterRelayPointPortal,
-                                      (Callback)Area_ActorRunAreaStep,
-                                      (Callback)UI_MessageShowParty,
-                                      (Callback)Area_SkipScriptIfAdultRyu};
+Callback D_801F5284[13] ALIGNED(4) = {
+    (Callback)Area_AnswerMasterTeachReady, (Callback)Area_AnswerMasterSubStep3,   (Callback)Area_AnswerMasterSubStep5,
+    (Callback)Area_AnswerMasterFarewell,   (Callback)Area_AnswerDragnierFarewell, (Callback)UI_MessageAnswerSelect,
+    (Callback)Area_AnswerDragnierPortal,   (Callback)UI_MessageClearRequest,      (Callback)UI_MessageClear,
+    (Callback)Area_EnterRelayPointPortal,  (Callback)Area_ActorRunAreaStep,       (Callback)UI_MessageShowParty,
+    (Callback)Area_SkipScriptIfAdultRyu};
 /* D_801F52B8 */
-AreaLoad g_AreaLoad                = {
+AreaLoad g_AreaLoad = {
     D_801F4324 + 0xB0,
     D_801F527C,
     D_801F5284,

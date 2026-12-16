@@ -8,9 +8,9 @@ Area_ResetCameraOffsetZ = { addr = 0x801F2D38, type = "func", source = "Zeroes g
 Area_CastleSpawnEffectActor = { addr = 0x801F2D54, type = "func", source = "Spawns a type 0x36 effect actor in Wyndia Castle or rewinds the script cursor if no slot is free." }
 Area_ClearCellCodes = { addr = 0x801F2DE4, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_SetCellCodes = { addr = 0x801F2E1C, type = "func", source = "a run of Area_CellSetCode calls" }
-Area_SetCellCodes_801F2E54 = { addr = 0x801F2E54, type = "func", source = "a run of Area_CellSetCode calls" }
+Area_BlockCellCodes = { addr = 0x801F2E54, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_DoNothing = { addr = 0x801F2E8C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_DoNothing_801F2E94 = { addr = 0x801F2E94, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DoNothing2 = { addr = 0x801F2E94, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_PauseBGM = { addr = 0x801F2E9C, type = "func", source = "Pauses the BGM of g_SndBGMId through SND_BGMPause; the same body is Area_PauseBGM in area057, area108 and area145." }
 Area_PlayMusic = { addr = 0x801F2EC4, type = "func", source = "SND_BGMPlay" }
 Area_LockScroll = { addr = 0x801F2EEC, type = "func", source = "sets GAME_FLAG_SCROLL_LOCK" }

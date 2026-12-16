@@ -25,7 +25,7 @@ MATCH static void Area_RefillWaterJugs(void) {
 }
 
 /* func_801F2D70 */
-MATCH static void Area_AnswerPickRecordPair_801F2D70(void) {
+MATCH static void Area_AnswerPickRecordPair(void) {
     AREA_ANSWER_PICK_RECORD_PAIR(D_801F3A18, D_801F3A19);
 }
 
@@ -348,8 +348,12 @@ AreaDefRow g_AreaDefRows[2] = {
     {{7, 1, 1, 0},    g_AreaDefTarget1}
 };
 
-Callback g_AreaSteps[6] = {UI_MessageAnswerSetFromAnswerMessages, Area_StartCampScript,   Area_RefillWaterJugs,
-                           Area_AnswerPickRecordPair_801F2D70,    Area_SelectDesertRoute, Area_CheckAdultRyu};
+Callback g_AreaSteps[6] = {UI_MessageAnswerSetFromAnswerMessages,
+                           Area_StartCampScript,
+                           Area_RefillWaterJugs,
+                           Area_AnswerPickRecordPair,
+                           Area_SelectDesertRoute,
+                           Area_CheckAdultRyu};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

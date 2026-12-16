@@ -232,7 +232,7 @@ MATCH static void Area_AnswerStartScript(void) {
 }
 
 /* func_801F3EB4 */
-MATCH static void Area_AnswerStartScript_801F3EB4(void) {
+MATCH static void Area_AnswerStartScript2(void) {
     AREA167_START_SCRIPT_ON_IDLE();
 }
 
@@ -1311,7 +1311,7 @@ Callback g_AreaSteps[16] = {Area_MyriaWorkersSelectLowerLiftFloor,
                             Area_MyriaWorkersSelectMidLiftFloor,
                             Area_MyriaWorkersSelectUpperLiftFloor,
                             Area_AnswerStartScript,
-                            Area_AnswerStartScript_801F3EB4,
+                            Area_AnswerStartScript2,
                             Area_MyriaWorkersSetSceneMode2,
                             Area_EndCutscene,
                             Area_MyriaWorkersPlaceTwoFloorLift,

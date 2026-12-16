@@ -17,7 +17,7 @@ Area_PaletteFreeOnChange = { addr = 0x801F35A4, type = "func", source = "Frees t
 Area_MyriaStepDebrisSpawns = { addr = 0x801F3600, type = "func", source = "Every 8 frames when g_ScriptVars[0] >= 3, plays SE 0 every 8th spawn and spawns 1 or 2 falling debris actors." }
 Area_MyriaSpawnDebrisActor = { addr = 0x801F36B4, type = "func", source = "Spawns a falling debris field actor from D_801F43C0 at a random non-center position and increments param.value." }
 Area_MyriaSpawnEffectA7Above = { addr = 0x801F3854, type = "func", source = "Spawns a type 0xA7 effect actor at +256 Z above the current actor, retrying on the next frame if no slot is free." }
-Area_StartPaletteAnimation_801F39B4 = { addr = 0x801F39B4, type = "func", source = "frees the palette slot and starts a palette animation" }
+Area_StartPaletteAlt = { addr = 0x801F39B4, type = "func", source = "frees the palette slot and starts a palette animation" }
 Area_RunMode = { addr = 0x801F3A24, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_MyriaPartAttachStart = { addr = 0x801F3A68, type = "func", source = "Initializes an attached sprite part from D_801F43D4[vars[3]] at its owner's position, sets mode 1, and syncs." }
 Area_MyriaPartAttachSync = { addr = 0x801F3B98, type = "func", source = "Copies owner actor draw state to the attached part and offsets screen coordinates by scaled D_801F43D4[vars[3]]." }

@@ -5,7 +5,7 @@
 #include "overlays/area/shared/Area_UpdateFloorQuad.inc.c"
 
 /* func_801F3418 */
-MATCH static void Area_UpdateStep_801F3418(void) {
+MATCH static void Area_RunSampleGate(void) {
     SYS_DISPATCH_BYTE(D_801F35B0, SELF(Actor)->header.step);
 }
 

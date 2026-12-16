@@ -22,11 +22,11 @@ MATCH static void Area_UpdateStepGauge(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_WalkByPad.inc.c"
 
-static bool Area_TestViewInput_801F55EC(void);
+static bool Area_TestViewInput(void);
 
 /* func_801F4B4C */
 MATCH void Area_SteelBeachWalkLeaderByPad(s32 input) {
-    AREA_WALK_BY_PAD(Area_TryFreeFacingStep, Area_TestViewInput_801F55EC, Area_InteractStep);
+    AREA_WALK_BY_PAD(Area_TryFreeFacingStep, Area_TestViewInput, Area_InteractStep);
 }
 
 /* Shared code, placed here for link order. */
@@ -90,7 +90,7 @@ MATCH static void Area_SteelBeachWalkLeaderStep(void) {
 #include "overlays/area/shared/Area_GameRequestMenuOnInput.inc.c"
 
 /* func_801F55EC */
-MATCH static bool Area_TestViewInput_801F55EC(void) {
+MATCH static bool Area_TestViewInput(void) {
     if (g_Game.flags & 0x2000) {
         return 0;
     }
@@ -106,7 +106,7 @@ MATCH static bool Area_TestViewInput_801F55EC(void) {
 #include "overlays/area/shared/Area_RunGauge.inc.c"
 
 /* func_801F5918 */
-MATCH static void Area_UpdateMode_801F5918(void) {
+MATCH static void Area_RunTorchMode(void) {
     SYS_DISPATCH_BYTE(D_801F68A4, SELF(Actor)->header.mode);
 }
 

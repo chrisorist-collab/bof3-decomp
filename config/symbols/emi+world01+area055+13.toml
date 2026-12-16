@@ -6,5 +6,5 @@ Area_AnswerMasterWisdomFruit = { addr = 0x801F2C04, type = "func", source = "Ans
 Area_AnswerMasterSubStep3 = { addr = 0x801F2C88, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F2CB8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterFarewell = { addr = 0x801F2CE8, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA055_MASTER_FAREWELL and arms the master panel step, else clears the request." }
-Area_AnswerMasterFarewell_801F2D2C = { addr = 0x801F2D2C, type = "func", source = "Second copy of the answer callback for MSG_AREA055_MASTER_FAREWELL." }
+Area_AnswerFarewell = { addr = 0x801F2D2C, type = "func", source = "Second copy of the answer callback for MSG_AREA055_MASTER_FAREWELL." }
 Area_StartMasterEvent = { addr = 0x801F2D70, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }

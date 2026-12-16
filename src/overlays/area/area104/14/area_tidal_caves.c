@@ -117,7 +117,7 @@ MATCH static bool Area_TestViewInput(void) {
 #include "overlays/area/shared/Area_RunGauge.inc.c"
 
 /* func_801F53D4 */
-MATCH static void Area_UpdateMode_801F53D4(void) {
+MATCH static void Area_RunTorchMode(void) {
     SYS_DISPATCH_BYTE(D_801F6B18, SELF(Actor)->header.mode);
 }
 

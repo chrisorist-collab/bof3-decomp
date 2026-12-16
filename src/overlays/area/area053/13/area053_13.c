@@ -8,7 +8,7 @@ MATCH static void Area_DoNothing(void) {
 }
 
 /* func_801F2C64 */
-MATCH static void Area_DoNothing_801F2C64(void) {
+MATCH static void Area_DoNothing2(void) {
 }
 
 u8 g_AreaExits[24] = {19, 19, 53, 0, 0, 62, 0, 16, 0, 2, 1, 0, 61, 17, 53, 0, 128, 19, 0, 20, 0, 3, 5, 0};
@@ -192,7 +192,7 @@ u8 g_AreaCameraScript3[12] = {161, 6, 244, 9, 0, 140, 162, 244, 12, 128, 60, 239
 
 u8* g_AreaCameraScripts[4] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2, g_AreaCameraScript3};
 
-Callback g_AreaSteps[2] = {Area_SetChoiceScriptArgs, Area_DoNothing_801F2C64};
+Callback g_AreaSteps[2] = {Area_SetChoiceScriptArgs, Area_DoNothing2};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

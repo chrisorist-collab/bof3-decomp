@@ -40,7 +40,7 @@ MATCH void Area_DoNothing(void) {
 }
 
 /* func_801F2DB0 */
-MATCH static void Area_UpdateMode_801F2DB0(void) {
+MATCH static void Area_RunEffectMode(void) {
     SYS_DISPATCH_BYTE(D_801F3DE4, SELF(Actor)->header.mode);
 }
 
@@ -83,7 +83,7 @@ MATCH void Area_EffectStreamDrain(void) {
 }
 
 /* func_801F2F54 */
-MATCH static void Area_UpdateStep_801F2F54(void) {
+MATCH static void Area_RunEffectBurst(void) {
     SYS_DISPATCH_BYTE(D_801F3DF8, SELF(Actor)->header.step);
 }
 
@@ -117,7 +117,7 @@ MATCH static void Area_EffectBurstDrain(void) {
 }
 
 /* func_801F307C */
-MATCH static void Area_UpdateMode_801F307C(void) {
+MATCH static void Area_RunZubloRing(void) {
     SYS_DISPATCH_BYTE(D_801F3E00, SELF(Actor)->header.mode);
 }
 
@@ -398,7 +398,7 @@ MATCH static void Area_ColonyDrawGradient(void) {
 
 /* D_801F3DD8 */
 Callback g_AreaModeHandlers[3] = {Area_EffectStart, Area_SpawnPeriodicEffect, Area_DoNothing};
-Callback D_801F3DE4[2]         = {Area_RunStep, Area_UpdateStep_801F2F54};
+Callback D_801F3DE4[2]         = {Area_RunStep, Area_RunEffectBurst};
 /* D_801F3DEC */
 Callback g_AreaStepHandlers[3] = {Area_EffectStreamStart, Area_EffectStreamStep, Area_EffectStreamDrain};
 Callback D_801F3DF8[2]         = {Area_EffectBurstStart, Area_EffectBurstDrain};

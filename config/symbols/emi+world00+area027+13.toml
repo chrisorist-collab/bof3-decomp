@@ -17,8 +17,8 @@ Area_DrawDoorPanel = { addr = 0x801F3480, type = "func", source = "Projects and 
 Area_AnswerDropEast = { addr = 0x801F35E0, type = "func", source = "Starts the east manor drop-in scene event when confirmed." }
 Area_AnswerDropWest = { addr = 0x801F3618, type = "func", source = "Starts the west manor drop-in scene event when confirmed." }
 Area_AnswerPickScript = { addr = 0x801F3650, type = "func", source = "choice selects the script variable value" }
-Area_AnswerPickScript_801F3690 = { addr = 0x801F3690, type = "func", source = "choice selects the script variable value" }
-Area_AnswerPickScript_801F36D0 = { addr = 0x801F36D0, type = "func", source = "choice selects the script variable value" }
+Area_AnswerPickScript2 = { addr = 0x801F3690, type = "func", source = "choice selects the script variable value" }
+Area_AnswerPickScript3 = { addr = 0x801F36D0, type = "func", source = "choice selects the script variable value" }
 Area_SpawnWallTrail = { addr = 0x801F3710, type = "func", source = "Spawns the wall trail effect actor in McNeil Manor." }
 Area_ClearCellCodes = { addr = 0x801F376C, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_RunEastDropIn = { addr = 0x801F37E4, type = "func", source = "Runs the east room drop-in transition into McNeil Manor." }

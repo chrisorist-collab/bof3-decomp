@@ -7,7 +7,7 @@ Area_UpdateSpin = { addr = 0x801F2CDC, type = "func", source = "same body as emi
 Area_ClearActor = { addr = 0x801F2E10, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_DrawSpinTriangle = { addr = 0x801F2E30, type = "func", source = "Draws one spin-effect triangle: a gradient POLY_G3 from the record origin and its two rotated vertex offsets, shaded by the record fade; the sibling of Area_InitSpin." }
 Area_InitSpin = { addr = 0x801F30D0, type = "func", source = "Starts one spin-effect record: copies the actor position to the origin, rotates two opposite unit vertices by a random rotation and picks the scale; the retail sprite pass reads these fields." }
-Area_UpdateMode_801F31E8 = { addr = 0x801F31E8, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunParchRing = { addr = 0x801F31E8, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ParchRingStart = { addr = 0x801F322C, type = "func", source = "starts the ring from the record 2 value" }
 Area_ParchRingGrow = { addr = 0x801F3284, type = "func", source = "grows the ring radii and draws it" }
 Area_ParchRingSpin = { addr = 0x801F333C, type = "func", source = "Spins g_Actors[2].sort_key and draws the Parch ring while counting down its timer." }

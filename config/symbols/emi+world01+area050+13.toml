@@ -6,6 +6,6 @@ Area_AnswerMasterBattleStreak = { addr = 0x801F2C04, type = "func", source = "Ch
 Area_AnswerMasterSubStep3 = { addr = 0x801F2C60, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F2C90, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerComeBackAnytime = { addr = 0x801F2CC0, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA050_COME_BACK_ANYTIME and arms the master panel step, else clears the request." }
-Area_AnswerComeBackAnytime_801F2D04 = { addr = 0x801F2D04, type = "func", source = "Second copy of the answer callback for MSG_AREA050_COME_BACK_ANYTIME." }
+Area_AnswerComeAnytime = { addr = 0x801F2D04, type = "func", source = "Second copy of the answer callback for MSG_AREA050_COME_BACK_ANYTIME." }
 Area_SetCellCodes = { addr = 0x801F2D48, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_StartMasterEvent = { addr = 0x801F2DA0, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }

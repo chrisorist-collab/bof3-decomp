@@ -100,27 +100,27 @@ MATCH static void Area_AnswerSelectMessage(void) {
 }
 
 /* func_801F30CC */
-MATCH static void Area_AnswerSelectMessage_801F30CC(void) {
+MATCH static void Area_AnswerMessage10(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0xA);
 }
 
 /* func_801F30F4 */
-MATCH static void Area_AnswerSelectMessage_801F30F4(void) {
+MATCH static void Area_AnswerMessage11(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0xB);
 }
 
 /* func_801F311C */
-MATCH static void Area_AnswerSelectMessage_801F311C(void) {
+MATCH static void Area_AnswerMessage12(void) {
     WORLD_SELECT_ANSWER_MESSAGE_ON_VALUE(2, 0xC);
 }
 
 /* func_801F3144 */
-MATCH static void Area_AnswerSelectMessage_801F3144(void) {
+MATCH static void Area_AnswerMessage13(void) {
     WORLD_SELECT_ANSWER_MESSAGE_ON_VALUE(1, 0xD);
 }
 
 /* func_801F316C */
-MATCH static void Area_AnswerSelectMessage_801F316C(void) {
+MATCH static void Area_AnswerMessage14(void) {
     WORLD_SELECT_ANSWER_MESSAGE_ON_VALUE(1, 0xE);
 }
 
@@ -274,22 +274,11 @@ u8 g_AreaScript14_2[48] = {14, 59, 0,  1,  222, 0,   14,  57,  0,   0,   162, 25
 
 u8* g_AreaScripts14[3] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2};
 
-Callback g_AreaSteps[16] = {Area_ChoiceSetFlag8,
-                            Area_ChoiceSetFlag9,
-                            Area_ChoiceSetFlag10,
-                            Area_ChoiceSetFlag11,
-                            Area_ChoiceSetFlag12,
-                            Area_ChoiceSetFlag13,
-                            Area_ChoiceSetFlag14,
-                            Area_AnswerSelectMessage,
-                            Area_AnswerSelectMessage_801F30CC,
-                            Area_AnswerSelectMessage_801F30F4,
-                            Area_AnswerSelectMessage_801F311C,
-                            Area_AnswerSelectMessage_801F3144,
-                            Area_AnswerSelectMessage_801F316C,
-                            Area_AnswerSetCellPalette,
-                            Area_AnswerConfirmAllFlags,
-                            Area_RunSubStep};
+Callback g_AreaSteps[16] = {
+    Area_ChoiceSetFlag8,  Area_ChoiceSetFlag9,       Area_ChoiceSetFlag10,       Area_ChoiceSetFlag11,
+    Area_ChoiceSetFlag12, Area_ChoiceSetFlag13,      Area_ChoiceSetFlag14,       Area_AnswerSelectMessage,
+    Area_AnswerMessage10, Area_AnswerMessage11,      Area_AnswerMessage12,       Area_AnswerMessage13,
+    Area_AnswerMessage14, Area_AnswerSetCellPalette, Area_AnswerConfirmAllFlags, Area_RunSubStep};
 
 u8 g_AreaSetupChain0[12] = {208, 0, 0, 22, 208, 8, 128, 52, 255, 0, 0, 0};
 

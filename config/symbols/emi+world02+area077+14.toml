@@ -68,9 +68,9 @@ Area_AddCameraOffsetY20 = { addr = 0x801F5DC0, type = "func", source = "Adds 0x1
 Area_ResetCameraOffsetY = { addr = 0x801F5DE8, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_LighthouseSpawnType4AtMember1 = { addr = 0x801F5E04, type = "func", source = "area077 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_LighthouseSpawnType4AtMember2 = { addr = 0x801F5E84, type = "func", source = "area077 routine; role read from the body, the PC port routine at the same address agrees" }
-Area_LighthouseSpawnType4AtMember0_801F5F04 = { addr = 0x801F5F04, type = "func", source = "area077 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_LighthouseSpawnType4AtMember0Alt = { addr = 0x801F5F04, type = "func", source = "area077 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_LighthouseSpawnType1AtMember0 = { addr = 0x801F5F84, type = "func", source = "area077 routine; role read from the body, the PC port routine at the same address agrees" }
-Area_LighthouseSpawnType3AtMember0_801F6004 = { addr = 0x801F6004, type = "func", source = "area077 routine; role read from the body, the PC port routine at the same address agrees" }
+Area_LighthouseSpawnType3AtMember0Alt = { addr = 0x801F6004, type = "func", source = "area077 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_LighthouseInitActor4A = { addr = 0x801F6084, type = "func", source = "area077 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_LighthouseInitActor4C = { addr = 0x801F60A4, type = "func", source = "area077 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_LighthouseStepJump = { addr = 0x801F60C4, type = "func", source = "Steps a lighthouse scripted jump using D_801F6B60 offsets and resets ground height on landing." }

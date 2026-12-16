@@ -24,7 +24,7 @@ MATCH static void Area_AnswerMasterComeBackStronger(void) {
 }
 
 /* func_801F2CEC */
-MATCH static void Area_AnswerMasterComeBackStronger_801F2CEC(void) {
+MATCH static void Area_AnswerComeBackStronger(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA003_MASTER_COME_BACK_STRONGER);
 }
 
@@ -141,7 +141,7 @@ u8* g_AreaSetupLists[4] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChai
 Callback g_AreaAreaScripts[2] = {Area_ClearCellCodes, Area_SetCellCodes};
 
 Callback g_AreaSteps[5] = {UI_MessageAnswerOpen, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
-                           Area_AnswerMasterComeBackStronger, Area_AnswerMasterComeBackStronger_801F2CEC};
+                           Area_AnswerMasterComeBackStronger, Area_AnswerComeBackStronger};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

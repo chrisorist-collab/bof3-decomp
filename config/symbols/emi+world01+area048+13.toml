@@ -16,7 +16,7 @@ Area_DoorPairHold = { addr = 0x801F3944, type = "func", source = "leaves held 5 
 Area_DoorPairSlide = { addr = 0x801F39E0, type = "func", source = "leaves slide apart" }
 Area_DoorPairOpen = { addr = 0x801F3AA4, type = "func", source = "leaves at the open positions" }
 Area_DoorPairDrawLeaf = { addr = 0x801F3AE4, type = "func", source = "draws one door leaf at an angle and position" }
-Area_UpdateStep_801F3D60 = { addr = 0x801F3D60, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_RunLightColumn = { addr = 0x801F3D60, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_LightColumnStart = { addr = 0x801F3DA4, type = "func", source = "picks the first frame and step by column and flag 13" }
 Area_LightColumnWaitLit = { addr = 0x801F3E38, type = "func", source = "waits for flag 13 or the lamp count, plays the SE" }
 Area_LightColumnLightUp = { addr = 0x801F3EE4, type = "func", source = "plays the light-up frames and draws the glow" }

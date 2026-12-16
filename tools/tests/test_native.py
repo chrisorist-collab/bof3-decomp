@@ -461,18 +461,11 @@ def test_comma_separated_globals_are_native_state() -> None:
     source = repo_layout().root / "src/overlays/area/area030/05/area030_05.c"
     names = {v.name for v in parse_mutable_globals(source.read_text(encoding="utf-8"))}
     for sym in (
-        "pad_800F723D",
-        "pad_800F723E",
-        "pad_800F723F",
-        "pad_800F7241",
-        "pad_800F7242",
-        "pad_800F7243",
-        "pad_800F7245",
-        "pad_800F7246",
-        "pad_800F7247",
-        "pad_800F7249",
-        "pad_800F724A",
-        "pad_800F724B",
+        "s_ListCursor",
+        "s_ShopItemCount",
+        "s_ListItemId",
+        "s_ShopDeclined",
+        "s_ShopMode",
     ):
         assert sym in names
 

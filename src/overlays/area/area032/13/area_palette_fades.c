@@ -13,7 +13,7 @@ static void Area_GhostFadeInStep(void);
 static void Area_AnswerTriggerLeaderScript80(void);
 static void UI_MessageClear(void);
 static void Area_RunSubStep(void);
-static void Area_RunSubStep_801F3800(void);
+static void Area_RunFadeIn(void);
 /* func_801F3A78 */
 void        Area_SpawnEffect50Layer120(void);
 /* func_801F3C18 */
@@ -85,7 +85,7 @@ MATCH static void Area_GhostFadeOutStep(void) {
 }
 
 /* func_801F3800 */
-MATCH static void Area_RunSubStep_801F3800(void) {
+MATCH static void Area_RunFadeIn(void) {
     SYS_DISPATCH_BYTE(D_801F4908, SELF(Actor)->vars[1]);
 }
 
@@ -215,7 +215,7 @@ MATCH static void Area_SpawnEffect50Layer60(void) {
 
 /* The area actor's mode handlers; the records of the area032_13 script block point at it. */
 static const Callback s_AreaActorModeHandlers[8] = {
-    Area_AnswerTriggerLeaderScript80, UI_MessageClear,          Area_RunSubStep,    Area_RunSubStep_801F3800,
+    Area_AnswerTriggerLeaderScript80, UI_MessageClear,          Area_RunSubStep,    Area_RunFadeIn,
     Area_SpawnEffect50Layer120,       Area_SpawnEffect4FLinked, Area_SpawnEffect4E, Area_SpawnEffect50Layer60,
 };
 /* D_801F48BC */

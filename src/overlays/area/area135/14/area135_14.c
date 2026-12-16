@@ -290,7 +290,7 @@ MATCH void Area_DrawBlackShipPanel(void) {
 }
 
 /* func_801F3604 */
-MATCH void Area_DrawBlackShipPanel_801F3604(void) {
+MATCH void Area_BlackShipPanelDrawAlt(void) {
     if (SELF(Actor)->vars[3] != 0) {
         UI_WindowDrawPanelBox(D_801F6210, D_801F6212, D_801F6214, D_801F6216);
         Area_BlackShipPanelMessage();

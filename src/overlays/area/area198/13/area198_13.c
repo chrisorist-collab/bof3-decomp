@@ -288,7 +288,7 @@ MATCH static void Area_MyriaSpawnEffectA7Above(void) {
 }
 
 /* func_801F39B4 */
-MATCH static void Area_StartPaletteAnimation_801F39B4(void) {
+MATCH static void Area_StartPaletteAlt(void) {
     GFX_PaletteFreeSlotOwner(g_Self);
     GFX_PaletteStartAnimation(SELF(u8), (u8*)D_801F4368);
     SELF(Actor)->mirror = 1;
@@ -451,10 +451,9 @@ u8* g_AreaScripts14[11] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2,
                            g_AreaScript14_8, g_AreaScript14_9, g_AreaScript14_10};
 
 Callback g_AreaAreaScripts[12] = {
-    Area_StartPaletteAnimation, Area_ActorBeginScript,        Area_ActorBeginScriptAtStart,
-    Area_ActorFreePalette,      Area_MyriaDescendAndFade,     Area_MyriaSpawnEffectA6Trio,
-    Area_MyriaShakeAndFlash,    Area_MyriaSlideToX25,         Area_PaletteFreeOnChange,
-    Area_MyriaStepDebrisSpawns, Area_MyriaSpawnEffectA7Above, Area_StartPaletteAnimation_801F39B4};
+    Area_StartPaletteAnimation, Area_ActorBeginScript,       Area_ActorBeginScriptAtStart, Area_ActorFreePalette,
+    Area_MyriaDescendAndFade,   Area_MyriaSpawnEffectA6Trio, Area_MyriaShakeAndFlash,      Area_MyriaSlideToX25,
+    Area_PaletteFreeOnChange,   Area_MyriaStepDebrisSpawns,  Area_MyriaSpawnEffectA7Above, Area_StartPaletteAlt};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

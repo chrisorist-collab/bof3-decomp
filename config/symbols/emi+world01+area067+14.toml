@@ -20,7 +20,7 @@ Area_RippleDrawCurtain = { addr = 0x801F3AD8, type = "func", source = "curtain b
 Area_DropLaunch = { addr = 0x801F3D54, type = "func", source = "sets a drop moving at a random angle" }
 Area_AnswerPickMessageScript = { addr = 0x801F3E04, type = "func", source = "choice selects the message and script variable" }
 UI_MessageAnswerSet = { addr = 0x801F3E50, type = "func", source = "Stores the message id the answer table D_801F5390 holds for the menu choice g_UIMessageChoice in g_UIMessageRequest." }
-Area_AnswerPickMessageScript_801F3E7C = { addr = 0x801F3E7C, type = "func", source = "choice selects the message and script variable" }
+Area_AnswerGorgeScript5 = { addr = 0x801F3E7C, type = "func", source = "choice selects the message and script variable" }
 Area_PinActorDrawLayer = { addr = 0x801F3EC4, type = "func", source = "Sets active_flags bit 0x10 so the actor stays pinned to draw layer 4." }
 Area_Actor0StepRight = { addr = 0x801F3EE4, type = "func", source = "actor 0 x + 0x800" }
 Area_SpawnType2DAtFocus = { addr = 0x801F3F00, type = "func", source = "spawns actor type 2D" }

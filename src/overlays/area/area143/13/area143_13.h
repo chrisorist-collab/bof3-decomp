@@ -62,7 +62,7 @@ void Area_AnswerMasterTeachReady(void);
 void Area_AnswerMasterSubStep3(void);
 void Area_AnswerMasterSubStep5(void);
 void Area_AnswerMasterFarewell(void);
-void Area_AnswerMasterFarewell_801F3A88(void);
+void Area_AnswerDragnierFarewell(void);
 void UI_MessageAnswerSelect(void);
 /* func_801F3AF4 */
 void Area_AnswerDragnierPortal(void);

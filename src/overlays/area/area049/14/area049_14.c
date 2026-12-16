@@ -226,7 +226,7 @@ MATCH static void Area_ClaimPartySlot2Type4(void) {
 }
 
 /* func_801F35D4 */
-MATCH static void Area_ClearCellCodes_801F35D4(void) {
+MATCH static void Area_ClearMomoCells(void) {
     Area_CellSetCode(11, 85, 0);
     Area_CellSetCode(12, 85, 0);
 }
@@ -267,7 +267,7 @@ MATCH static void Area_DoNothing(void) {
 #include "overlays/area/shared/Area_ResetCameraOffsetYStatements.inc.c"
 
 /* func_801F3750 */
-MATCH static void Area_ResetCameraOffsetY_801F3750(void) {
+MATCH static void Area_ResetCameraAlt(void) {
     AREA_RESET_CAMERA_OFFSET_Y();
 }
 
@@ -297,10 +297,10 @@ MATCH static void Area_ConfirmInteract(void) {
     AREA_INTERACT_CONFIRM(5);
 }
 
-/* Area_ConfirmInteract_801F3908 */
-/* Area_ConfirmInteract_801F3908 */
+/* Area_ConfirmInteract6 */
+/* Area_ConfirmInteract6 */
 /* func_801F3908 */
-MATCH static void Area_ConfirmInteract_801F3908(void) {
+MATCH static void Area_ConfirmInteract6(void) {
     AREA_INTERACT_CONFIRM(6);
 }
 
@@ -1065,16 +1065,16 @@ Callback g_AreaSteps[23] = {Area_AnswerPickMessageFlag59,
                             Area_ClaimPartySlot0Type4,
                             Area_ClaimPartySlot1Type4,
                             Area_ClaimPartySlot2Type4,
-                            Area_ClearCellCodes_801F35D4,
+                            Area_ClearMomoCells,
                             Area_SpawnSparksForMomo,
                             Area_DoNothing,
                             Area_SubCameraOffsetY4,
                             Area_AddCameraOffsetY4,
-                            Area_ResetCameraOffsetY_801F3750,
+                            Area_ResetCameraAlt,
                             Area_ClaimPartySlot2Type3,
                             Area_ClearCellCodeBlock,
                             Area_ConfirmInteract,
-                            Area_ConfirmInteract_801F3908};
+                            Area_ConfirmInteract6};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

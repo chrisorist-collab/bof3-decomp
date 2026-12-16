@@ -26,8 +26,8 @@ Area_MainHallCondLiftWait = { addr = 0x801F4634, type = "func", source = "Waits 
 Area_AnswerTestKeyCard = { addr = 0x801F46F8, type = "func", source = "AREA168_TEST_KEY_CARD" }
 Area_MainHallAnswerInnOrPick = { addr = 0x801F4764, type = "func", source = "Handles Main Hall inn or choice pair dispatch via D_801F4F94/D_801F4F95." }
 UI_MessageClearRequest = { addr = 0x801F4808, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_SELECTION." }
-Area_AnswerTestKeyCard_801F4848 = { addr = 0x801F4848, type = "func", source = "AREA168_TEST_KEY_CARD" }
-Area_AnswerTestKeyCard_801F48B4 = { addr = 0x801F48B4, type = "func", source = "VITAL_ITEM_CARD_KEY_B check" }
+Area_MainHallTestKeyCardA = { addr = 0x801F4848, type = "func", source = "AREA168_TEST_KEY_CARD" }
+Area_MainHallTestKeyCardB = { addr = 0x801F48B4, type = "func", source = "VITAL_ITEM_CARD_KEY_B check" }
 Area_MainHallAnswerStartEvent3B = { addr = 0x801F4920, type = "func", source = "Sets flag 143 and starts scene event 0x3B step 0 on choice 0." }
 Area_StartEvent3BStepA = { addr = 0x801F4980, type = "func", source = "Clears the message request, then starts scene event 0x3B at step 0xA once the menu selection is idle." }
 Area_AnswerNavigatorExplain = { addr = 0x801F49D4, type = "func", source = "Answer callback: picks MSG_AREA168_NAVIGATOR_EXPLAIN or MSG_AREA168_NAVIGATOR_ALREADY_HAVE by the choice." }

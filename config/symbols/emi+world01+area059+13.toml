@@ -6,7 +6,7 @@ UI_MessageAnswerOpen = { addr = 0x801F2C04, type = "func", source = "Sets g_UIMe
 Area_AnswerMasterSubStep3 = { addr = 0x801F2C48, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F2C78, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterFarewell = { addr = 0x801F2CA8, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA059_MASTER_FAREWELL and arms the master panel step, else clears the request." }
-Area_AnswerMasterFarewell_801F2CEC = { addr = 0x801F2CEC, type = "func", source = "Second copy of the answer callback for MSG_AREA059_MASTER_FAREWELL." }
+Area_AnswerFarewell = { addr = 0x801F2CEC, type = "func", source = "Second copy of the answer callback for MSG_AREA059_MASTER_FAREWELL." }
 Area_EnterWyndiaTeleporter = { addr = 0x801F2D30, type = "func", source = "same body as Area_EnterWyndiaTeleporter (emi/world00/area036/13@0x801F2C04)" }
 Area_ActorRunAreaStep = { addr = 0x801F2D5C, type = "func", source = "Clears the work byte 0x48 and frees the palette fade target of the current g_Self." }
 Area_ClearCellCodes = { addr = 0x801F2D90, type = "func", source = "a run of Area_CellSetCode calls" }

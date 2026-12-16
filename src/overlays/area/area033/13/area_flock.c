@@ -13,7 +13,7 @@ MATCH void Area_WorldMapDrawHUD(s16 x, s16 y) {
 }
 
 /* func_801F40AC */
-MATCH static void Area_UpdateMode_801F40AC(void) {
+MATCH static void Area_RunFlockMode(void) {
     SYS_DISPATCH_BYTE(D_801F5010, SELF(Actor)->header.mode);
 }
 

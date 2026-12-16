@@ -117,11 +117,11 @@ u8*      D_801F5718[6]             = {(u8*)D_801F5680,        (u8*)D_801F5680 + 
                                       (u8*)D_801F5680 + 0x38, (u8*)D_801F5680 + 0x6C, (u8*)D_801F5680 + 0x78};
 Callback D_801F5730[10] ALIGNED(4) = {(Callback)Area_AnswerForemanStartTest, (Callback)Area_AnswerForemanReady,
                                       (Callback)Area_SetupPartyLeader,       (Callback)Area_StartEvent30,
-                                      (Callback)Area_MarkActorSlot,          (Callback)Area_MarkActorSlot_801F321C,
+                                      (Callback)Area_MarkActorSlot,          (Callback)Area_MarkPartnerActor,
                                       (Callback)Area_ShowSlotEffects,        (Callback)Area_StartForemanCutscene,
                                       (Callback)Area_SpawnFiveActors,        (Callback)Area_RunSubStep};
 Callback D_801F5758[2] ALIGNED(4)  = {(Callback)func_801FD734, (Callback)func_801FD814};
-Callback D_801F5760[3] ALIGNED(4)  = {(Callback)Area_ScrollBothRopes, (Callback)Area_RunSubStep_801F35F4,
+Callback D_801F5760[3] ALIGNED(4)  = {(Callback)Area_ScrollBothRopes, (Callback)Area_RunContestPhase,
                                       (Callback)Area_TrackScrollYUntilAreaChange};
 /* D_801F576C */
 AreaLoad g_AreaLoad                = {
@@ -144,7 +144,7 @@ AreaLoad g_AreaLoad                = {
     D_801F5730,
     NULL,
     &D_801F5730[2],
-    Area_DoNothing_801F4FCC,
+    Area_ContestDoNothing,
 };
 u8 D_801F57B0[5][0x11] ALIGNED(4) = {
     {0x00, 0x00, 0x67, 0x81, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00, 0x04, 0x03, 0x00, 0x89, 0xFF, 0xFF, 0x08},

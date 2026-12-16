@@ -27,7 +27,7 @@ MATCH static void Area_DoNothing(void) {
 }
 
 /* func_801F2C70 */
-MATCH static void Area_DoNothing_801F2C70(void) {
+MATCH static void Area_DoNothing2(void) {
 }
 
 /* func_801F2C78 */
@@ -41,12 +41,12 @@ MATCH static void Area_AnswerContestChoiceAlt(void) {
 }
 
 /* func_801F2CF8 */
-MATCH static void Area_AnswerSetChoiceResult_801F2CF8(void) {
+MATCH static void Area_AnswerContestResult(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(0xA, 2);
 }
 
 /* func_801F2D38 */
-MATCH static void Area_AnswerSetChoiceResult_801F2D38(void) {
+MATCH static void Area_AnswerContestResultAlt(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(0xA, 2);
 }
 
@@ -470,11 +470,11 @@ u8* g_AreaSetupLists[19] = {g_AreaSetupChain0,  g_AreaSetupChain1,  g_AreaSetupC
 
 Callback g_AreaSteps[9] = {Area_AnswerContestBracket,
                            Area_DoNothing,
-                           Area_DoNothing_801F2C70,
+                           Area_DoNothing2,
                            Area_AnswerSetChoiceResult,
                            Area_AnswerContestChoiceAlt,
-                           Area_AnswerSetChoiceResult_801F2CF8,
-                           Area_AnswerSetChoiceResult_801F2D38,
+                           Area_AnswerContestResult,
+                           Area_AnswerContestResultAlt,
                            Area_AnswerContestEnter,
                            Area_ActorSpawn};
 

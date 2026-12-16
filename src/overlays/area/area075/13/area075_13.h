@@ -83,7 +83,7 @@ void Area_RopeEffectInit(void);
 void Area_SetupPartyLeader(void);
 void Area_StartEvent30(void);
 void Area_MarkActorSlot(void);
-void Area_MarkActorSlot_801F321C(void);
+void Area_MarkPartnerActor(void);
 void Area_ShowSlotEffects(void);
 /* func_801F32C8 */
 void Area_StartForemanCutscene(void);
@@ -91,10 +91,10 @@ void Area_SpawnFiveActors(void);
 void Area_RunSubStep(void);
 /* func_801F3530 */
 void Area_ScrollBothRopes(void);
-void Area_RunSubStep_801F35F4(void);
+void Area_RunContestPhase(void);
 /* func_801F36DC */
 void Area_TrackScrollYUntilAreaChange(void);
-void Area_DoNothing_801F4FCC(void);
+void Area_ContestDoNothing(void);
 /* func_801F3414 */
 void Area_DebrisInitRise(void);
 /* func_801F346C */

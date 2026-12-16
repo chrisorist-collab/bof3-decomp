@@ -2,7 +2,7 @@
 g_MenuMasterStep = { addr = 0x801D4285, type = "u8", size = 0x1, source = "Current step of the master menu (retail text Master), indexing the step handlers." }
 g_MenuMasterSubStep = { addr = 0x801D4286, type = "u8", size = 0x1, source = "Current sub-step of the master menu that the step handlers advance." }
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-Area_UpdateMode_801F2C04 = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Well_RunPoseMode = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Well_PoseInitTimer = { addr = 0x801F2C48, type = "func", source = "sets well pose actor timer to 180 and advances mode to 1" }
 Well_PoseStartPullAnim = { addr = 0x801F2C6C, type = "func", source = "starts leader well pull script 0x6F when g_ScriptVars[1] is nonzero" }
 Well_PoseStartHoldAnim = { addr = 0x801F2CF8, type = "func", source = "transitions leader from pull script to hold script 0x6E at script_pc 0xC" }
@@ -13,42 +13,42 @@ Well_LowerReady = { addr = 0x801F2E68, type = "func", source = "lowering phase, 
 Area_DoNothing = { addr = 0x801F2F1C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Well_LowerCount = { addr = 0x801F2F24, type = "func", source = "lowering phase, mode WELL_MODE_LOWER_COUNT: counts a Triangle press and sets WELL_MODE_LOWER_REPEAT, or WELL_MODE_FAIL after WELL_IDLE_FRAMES_MAX idle frames" }
 Well_LowerRepeat = { addr = 0x801F2F98, type = "func", source = "lowering phase, mode WELL_MODE_LOWER_REPEAT: ticks g_WellLowerTimer; a Triangle press counts and sets WELL_MODE_LOWER_READY, running out plays WELL_CUE_LOWER_END_REPEAT, stores the count in g_WellLowerCount and sets WELL_MODE_LOWER_DONE" }
-Area_DoNothing_801F304C = { addr = 0x801F304C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_DoNothing_801F3054 = { addr = 0x801F3054, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_DoNothing_801F305C = { addr = 0x801F305C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_DoNothing_801F3064 = { addr = 0x801F3064, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_DoNothing_801F306C = { addr = 0x801F306C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DoNothing5 = { addr = 0x801F304C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DoNothing6 = { addr = 0x801F3054, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DoNothing7 = { addr = 0x801F305C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DoNothing8 = { addr = 0x801F3064, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DoNothing9 = { addr = 0x801F306C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Well_EndLowering = { addr = 0x801F3074, type = "func", source = "mode WELL_MODE_LOWER_DONE: sets WELL_MODE_FAIL when no press was counted, else clears g_WellIdleFrames and sets WELL_MODE_SWISH_INPUT" }
 Well_ReadSwishInput = { addr = 0x801F30B0, type = "func", source = "mode WELL_MODE_SWISH_INPUT: reads a directional press for the bucket swish, plays WELL_CUE_SWISH, nudges the camera and sets WELL_MODE_SWISH_DELAY with a WELL_SWISH_DELAY_FRAMES timer" }
 Well_WaitSwishDelay = { addr = 0x801F32CC, type = "func", source = "mode WELL_MODE_SWISH_DELAY: counts down actor timer and transitions to WELL_MODE_SWISH_STEP" }
 Well_StepSwish = { addr = 0x801F3304, type = "func", source = "mode WELL_MODE_SWISH_STEP: moves the camera back along the swish; after WELL_SWISH_STEPS steps it snaps the camera and sets WELL_MODE_RAISE_BEGIN, otherwise waits for the next press in WELL_MODE_SWISH_INPUT" }
-Area_DoNothing_801F3530 = { addr = 0x801F3530, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DoNothing14 = { addr = 0x801F3530, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Well_BeginRaise = { addr = 0x801F3538, type = "func", source = "mode WELL_MODE_RAISE_BEGIN: counts the first X press of the raising phase and sets WELL_MODE_RAISE_READY" }
 Well_RaiseReady = { addr = 0x801F3578, type = "func", source = "raising phase, mode WELL_MODE_RAISE_READY: ticks g_WellRaiseTimer; an X press counts and sets WELL_MODE_RAISE_COUNT, WELL_IDLE_FRAMES_MAX idle frames set WELL_MODE_FAIL, running out sets WELL_MODE_RAISE_CHECK" }
 Well_RaiseCount = { addr = 0x801F3658, type = "func", source = "raising phase, mode WELL_MODE_RAISE_COUNT: counts an X press and sets WELL_MODE_RAISE_REPEAT, or WELL_MODE_FAIL after WELL_IDLE_FRAMES_MAX idle frames" }
 Well_RaiseRepeat = { addr = 0x801F36CC, type = "func", source = "raising phase, mode WELL_MODE_RAISE_REPEAT: ticks g_WellRaiseTimer; an X press counts and sets WELL_MODE_RAISE_READY, otherwise WELL_MODE_RAISE_COUNT, running out sets WELL_MODE_RAISE_CHECK" }
-Area_DoNothing_801F375C = { addr = 0x801F375C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DoNothing19 = { addr = 0x801F375C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Well_TestRaiseCount = { addr = 0x801F3764, type = "func", source = "mode WELL_MODE_RAISE_CHECK: sets WELL_MODE_SUCCESS when g_WellPressCount is within one of g_WellLowerCount, else WELL_MODE_FAIL" }
 Well_EndPass = { addr = 0x801F37BC, type = "func", source = "clears the script var, sets the scenario step to 15 and ends the actor" }
 Well_EndFail = { addr = 0x801F37F0, type = "func", source = "sets the scenario step to 8 and ends the actor" }
 Area_AnswerPickMessageScript = { addr = 0x801F381C, type = "func", source = "choice selects the message and script variable" }
-Area_AnswerPickMessageScript_801F386C = { addr = 0x801F386C, type = "func", source = "choice selects the message and script variable" }
+Area_AnswerPickScript2 = { addr = 0x801F386C, type = "func", source = "choice selects the message and script variable" }
 Area_AnswerMasterApprentice = { addr = 0x801F38C8, type = "func", source = "yes with 15 or more of item 1 accepts the apprentice, otherwise asks for the item" }
 Area_AnswerMasterSubStep3 = { addr = 0x801F3930, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F3960, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterFarewell = { addr = 0x801F3990, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA068_MASTER_FAREWELL and arms the master panel step, else clears the request." }
-Area_AnswerMasterFarewell_801F39D4 = { addr = 0x801F39D4, type = "func", source = "Second copy of the answer callback for MSG_AREA068_MASTER_FAREWELL." }
+Area_AnswerFarewell = { addr = 0x801F39D4, type = "func", source = "Second copy of the answer callback for MSG_AREA068_MASTER_FAREWELL." }
 Area_ClaimPartySlot1Type4 = { addr = 0x801F3A18, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_ClaimPartySlot2Type4 = { addr = 0x801F3A98, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_RunSubStep = { addr = 0x801F3B18, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_SlideStartSmall = { addr = 0x801F3B5C, type = "func", source = "seeds 16-frame actor shake counter for small slide D_801F4DD4 and advances sub-step 1" }
 Area_SlideStepSmall = { addr = 0x801F3B9C, type = "func", source = "AREA_SLIDE_ACTOR_STEP over small slide offsets D_801F4DD4" }
-Area_UpdateSubStep_801F3C2C = { addr = 0x801F3C2C, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_RunWideSlide = { addr = 0x801F3C2C, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_SlideStartWide = { addr = 0x801F3C70, type = "func", source = "seeds 16-frame actor shake counter for wide slide D_801F4DEC and advances sub-step 1" }
 Area_SlideStepWide = { addr = 0x801F3CB0, type = "func", source = "AREA_SLIDE_ACTOR_STEP over wide slide offsets D_801F4DEC" }
 Area_ClaimPartySlot1Type1 = { addr = 0x801F3D40, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_ClaimPartySlot2Type1 = { addr = 0x801F3DC0, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
-Area_DoNothing_801F3E40 = { addr = 0x801F3E40, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DoNothing2 = { addr = 0x801F3E40, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ClaimPartySlot1Type3 = { addr = 0x801F3E48, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_ClaimPartySlot2Type3 = { addr = 0x801F3EC8, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_StartWellMasterEvent = { addr = 0x801F3F48, type = "func", source = "starts scene event mode 4 selection 3 on g_ScriptActor with script 5" }

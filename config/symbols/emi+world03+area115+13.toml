@@ -25,11 +25,11 @@ Area_DrawHUDSprite = { addr = 0x801F39DC, type = "func", source = "Draws one spr
 Area_DrawHUD = { addr = 0x801F3B04, type = "func", source = "Draws the area HUD at (x, y) when a g_AreaDrawFlags draw bit is set: sprite 0, then the button sprite of the WorldMapMarker matching g_InputMasks[FIELD_INPUT_INTERACT] at y + 8 and the one matching g_InputMasks[FIELD_INPUT_PERSONAL_ACTION] at y + 0x10, sprite 3 when the target cell or walk flags block, and Area_DrawGradientDiamond at (x + 0x18, y + 0x18)." }
 Area_DrawGradientDiamond = { addr = 0x801F3ED0, type = "func", source = "Builds the diamond (-10,0), (0,-4), (0,4), (10,0), turns it by g_AreaCameraAngle, projects it and queues one POLY_G4 at (x - 0x9E, y - 0x76); Area_DrawHUD calls it with its x and y plus 0x18." }
 Area_DrawHUDBanner = { addr = 0x801F40C8, type = "func", source = "Draws the HUD banner when a draw flag is set: banner sprites 4 and 5 at x and x+0x80 and the title text at the offset in the first halfword of the executable text bank." }
-Area_UpdateMode_801F4178 = { addr = 0x801F4178, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunFlockMode = { addr = 0x801F4178, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ActorSpawnFlock = { addr = 0x801F41BC, type = "func", source = "Every 1024 frames, spawns a flock of up to three actors (type 0x16) at the focus point, 0x400 above the ground, with one random facing of four." }
 Area_ActorStartFlying = { addr = 0x801F42F8, type = "func", source = "Gives each flock member a velocity from its facing and backs it off along it so the flock enters from out of view, members 1 and 2 two cells to either side; selects the script for that facing. Step after Area_ActorSpawnFlock; Area_ActorFly follows." }
 Area_ActorFly = { addr = 0x801F4528, type = "func", source = "Flies the flock member by its velocity each frame and runs the area projection; frees it once header.flags bit 0x80 is set after it was seen clear (it has left the screen)." }
-Area_UpdateMode_801F45CC = { addr = 0x801F45CC, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunMode2 = { addr = 0x801F45CC, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_StartMapPointActor = { addr = 0x801F4610, type = "func", source = "Starts a Dauna world map point actor from D_801F4D90." }
 Area_StepStreamSetDrawMode = { addr = 0x801F4740, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_WorldMapUpdateClouds = { addr = 0x801F4768, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
@@ -38,8 +38,8 @@ g_AreaCellTypeStepHandlers = { addr = 0x801F4F48, type = "Callback", size = 0x14
 g_AreaModeHandlers = { addr = 0x801F4F5C, type = "Callback", size = 0x8, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
 g_AreaStepHandlers = { addr = 0x801F4F64, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
 g_AreaSubStepHandlers = { addr = 0x801F4F74, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }
-g_AreaFlockModeHandlers = { addr = 0x801F4FF4, type = "Callback", size = 0xC, source = "table Area_UpdateMode_801F4178 dispatches by the header mode" }
+g_AreaFlockModeHandlers = { addr = 0x801F4FF4, type = "Callback", size = 0xC, source = "table Area_RunFlockMode dispatches by the header mode" }
 g_FlockVelocity = { addr = 0x801F5000, type = "Vec2U16", size = 0x10, source = "Velocity per facing of the world map flock (x, y), read by Area_ActorStartFlying." }
 g_FlockScript = { addr = 0x801F5010, type = "FlockFacingScript", size = 0x8, source = "Script and script slot per facing of the world map flock, two bytes each; read by Area_ActorStartFlying." }
-g_AreaMode2ModeHandlers = { addr = 0x801F5018, type = "Callback", size = 0x8, source = "table Area_UpdateMode_801F45CC dispatches by the header mode" }
+g_AreaMode2ModeHandlers = { addr = 0x801F5018, type = "Callback", size = 0x8, source = "table Area_RunMode2 dispatches by the header mode" }
 g_WorldMapCloudTexture = { addr = 0x801F5020, type = "WorldCloudTexture", size = 0xA, source = "Texture window of the cloud layer per layer width: u origins, v origins, then cell sizes, 4 bytes each; read by Area_WorldMapUpdateClouds." }

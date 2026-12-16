@@ -37,7 +37,7 @@ MATCH void Area_AnswerMasterFarewell(void) {
 }
 
 /* func_801F2D28 */
-MATCH void Area_AnswerMasterFarewell_801F2D28(void) {
+MATCH void Area_AnswerMeryleepFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA091_MASTER_FAREWELL);
 }
 

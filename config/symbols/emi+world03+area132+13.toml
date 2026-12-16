@@ -4,15 +4,15 @@ Area_RunMode = { addr = 0x801F2C04, type = "func", source = "dispatch table inde
 Area_EffectStart = { addr = 0x801F2C48, type = "func", source = "timer 0, mode 1" }
 Area_SpawnPeriodicEffect = { addr = 0x801F2C6C, type = "func", source = "byte clone of the named routine" }
 Area_DoNothing = { addr = 0x801F2DA8, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_UpdateMode_801F2DB0 = { addr = 0x801F2DB0, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunEffectMode = { addr = 0x801F2DB0, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_RunStep = { addr = 0x801F2DF4, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_EffectStreamStart = { addr = 0x801F2E38, type = "func", source = "Clears effect rows, sets timer to 64, plays area SE 12, and advances step." }
 Area_EffectStreamStep = { addr = 0x801F2E88, type = "func", source = "Spawns an effect slot every 4 frames while ticking active slots and counting down timer." }
 Area_EffectStreamDrain = { addr = 0x801F2F20, type = "func", source = "Steps active effect slots and clears the actor once none remain." }
-Area_UpdateStep_801F2F54 = { addr = 0x801F2F54, type = "func", source = "dispatch table indexed by the actor header.step" }
+Area_RunEffectBurst = { addr = 0x801F2F54, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_EffectBurstStart = { addr = 0x801F2F98, type = "func", source = "Spawns 16 radial effect slots with radius 0x80, plays area SE 6, and advances step." }
 Area_EffectBurstDrain = { addr = 0x801F3048, type = "func", source = "Steps radial burst effect slots and clears the actor once none remain." }
-Area_UpdateMode_801F307C = { addr = 0x801F307C, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunZubloRing = { addr = 0x801F307C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ZubloRingStart = { addr = 0x801F30C0, type = "func", source = "ring effect start" }
 Area_ZubloRingGrow = { addr = 0x801F312C, type = "func", source = "ring radius grows" }
 Area_ZubloRingFade = { addr = 0x801F31EC, type = "func", source = "counts down, then clears or draws the ring" }

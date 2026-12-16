@@ -29,8 +29,8 @@ extern volatile u8 g_AreaTrialDelay;
 extern u8          D_801F53F5;
 extern u8          D_801F53F6;
 extern u8          D_801F53F7;
-extern char        WORLD00_AREA008_D_801F2C04[];
-extern char        WORLD00_AREA008_D_801F2C10[];
+extern char        g_AreaTimeFormat[];
+extern char        g_AreaCountFormat[];
 extern Callback    g_AreaModeHandlers[10];
 
 /* func_801F3654 */

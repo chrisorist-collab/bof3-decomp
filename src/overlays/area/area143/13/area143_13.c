@@ -387,7 +387,7 @@ MATCH void Area_AnswerMasterFarewell(void) {
 }
 
 /* func_801F3A88 */
-MATCH void Area_AnswerMasterFarewell_801F3A88(void) {
+MATCH void Area_AnswerDragnierFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA143_MASTER_FAREWELL);
 }
 
@@ -503,7 +503,7 @@ MATCH void Area_DragnierDimPalettes(s32 shift) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3F04 */
-MATCH static void Area_UpdateMode_801F3F04(void) {
+MATCH static void Area_RunPillarMode(void) {
     SYS_DISPATCH_BYTE(D_801F5308, SELF(Actor)->header.mode);
 }
 

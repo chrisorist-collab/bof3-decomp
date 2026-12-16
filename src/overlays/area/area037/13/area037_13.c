@@ -170,7 +170,7 @@ MATCH static void Area_AnswerDeclinedComeBack(void) {
 }
 
 /* func_801F354C */
-MATCH static void Area_AnswerDeclinedComeBack_801F354C(void) {
+MATCH static void Area_AnswerComeBack(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_COME_BACK);
 }
 
@@ -185,7 +185,7 @@ MATCH static void Area_AnswerDeclinedLetMeKnow(void) {
 }
 
 /* func_801F3618 */
-MATCH static void Area_AnswerDeclinedLetMeKnow_801F3618(void) {
+MATCH static void Area_AnswerLetMeKnow(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_LET_ME_KNOW);
 }
 
@@ -200,7 +200,7 @@ MATCH static void Area_AnswerDeclinedSeeYou(void) {
 }
 
 /* func_801F36E4 */
-MATCH static void Area_AnswerDeclinedSeeYou_801F36E4(void) {
+MATCH static void Area_AnswerSeeYou(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_SEE_YOU);
 }
 
@@ -215,7 +215,7 @@ MATCH static void Area_AnswerDeclinedSeeAround(void) {
 }
 
 /* func_801F37B0 */
-MATCH static void Area_AnswerDeclinedSeeAround_801F37B0(void) {
+MATCH static void Area_AnswerSeeAround(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA037_DECLINED_SEE_AROUND);
 }
 
@@ -301,7 +301,7 @@ MATCH static s32 Area_StartMasterEvent(void) {
 }
 
 /* func_801F3A6C */
-MATCH static s32 Area_StartMasterEvent_801F3A6C(void) {
+MATCH static s32 Area_StartMasterLang(void) {
     Game_SetScriptActive();
     g_SaveData.scene_event.mode      = 4;
     g_SaveData.scene_event.selection = 12;
@@ -309,7 +309,7 @@ MATCH static s32 Area_StartMasterEvent_801F3A6C(void) {
 }
 
 /* func_801F3AA4 */
-MATCH static s32 Area_StartMasterEvent_801F3AA4(void) {
+MATCH static s32 Area_StartMasterWynn(void) {
     Game_SetScriptActive();
     g_SaveData.scene_event.mode      = 4;
     g_SaveData.scene_event.selection = 14;
@@ -317,7 +317,7 @@ MATCH static s32 Area_StartMasterEvent_801F3AA4(void) {
 }
 
 /* func_801F3ADC */
-MATCH static s32 Area_StartMasterEvent_801F3ADC(void) {
+MATCH static s32 Area_StartMasterLee(void) {
     Game_SetScriptActive();
     g_SaveData.scene_event.mode      = 4;
     g_SaveData.scene_event.selection = 13;
@@ -606,27 +606,13 @@ u8* g_AreaSetupLists[31] = {g_AreaSetupChain0,  g_AreaSetupChain1,  g_AreaSetupC
                             g_AreaSetupChain24, g_AreaSetupChain25, g_AreaSetupChain26, g_AreaSetupChain27,
                             g_AreaSetupChain28, g_AreaSetupChain29, g_AreaSetupChain30};
 
-Callback g_AreaSteps[22] = {Area_AnswerFollowMe,
-                            Area_AnswerMasterSubStep3,
-                            Area_AnswerMasterSubStep5,
-                            Area_AnswerDeclinedComeBack,
-                            Area_AnswerDeclinedComeBack_801F354C,
-                            Area_AnswerAskSure,
-                            Area_AnswerMasterSubStep3,
-                            Area_AnswerMasterSubStep5,
-                            Area_AnswerDeclinedLetMeKnow,
-                            Area_AnswerDeclinedLetMeKnow_801F3618,
-                            Area_AnswerThanksGoodLuck,
-                            Area_AnswerMasterSubStep3,
-                            Area_AnswerMasterSubStep5,
-                            Area_AnswerDeclinedSeeYou,
-                            Area_AnswerDeclinedSeeYou_801F36E4,
-                            Area_AnswerAcceptedGoodLuck,
-                            Area_AnswerMasterSubStep3,
-                            Area_AnswerMasterSubStep5,
-                            Area_AnswerDeclinedSeeAround,
-                            Area_AnswerDeclinedSeeAround_801F37B0,
-                            Area_AnswerGameInvitation,
+Callback g_AreaSteps[22] = {Area_AnswerFollowMe,          Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
+                            Area_AnswerDeclinedComeBack,  Area_AnswerComeBack,       Area_AnswerAskSure,
+                            Area_AnswerMasterSubStep3,    Area_AnswerMasterSubStep5, Area_AnswerDeclinedLetMeKnow,
+                            Area_AnswerLetMeKnow,         Area_AnswerThanksGoodLuck, Area_AnswerMasterSubStep3,
+                            Area_AnswerMasterSubStep5,    Area_AnswerDeclinedSeeYou, Area_AnswerSeeYou,
+                            Area_AnswerAcceptedGoodLuck,  Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
+                            Area_AnswerDeclinedSeeAround, Area_AnswerSeeAround,      Area_AnswerGameInvitation,
                             Area_AnswerHideSeekChoice};
 
 u8 g_AreaCameraScript0[12] = {13, 32, 0, 57, 0, 131, 160, 1, 239, 0, 0, 0};

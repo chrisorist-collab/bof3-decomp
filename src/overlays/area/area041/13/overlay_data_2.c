@@ -270,23 +270,14 @@ u8* D_801F5594[25] = {
     (u8*)D_801F53BC + 0x130, (u8*)D_801F53BC + 0x148, (u8*)D_801F53BC + 0x160, (u8*)D_801F53BC + 0x174,
     (u8*)D_801F53BC + 0x188, (u8*)D_801F53BC + 0x198, (u8*)D_801F53BC + 0x1A8, (u8*)D_801F53BC + 0x1B8,
     (u8*)D_801F53BC + 0x1C8};
-Callback D_801F55F8[15] ALIGNED(4) = {(Callback)Area_AnswerSetupParty,
-                                      (Callback)Area_AnswerSetupParty_801F3AA0,
-                                      (Callback)UI_MessageClearRequest,
-                                      (Callback)Area_AnswerGiveCheese,
-                                      (Callback)Area_AnswerTradeItems,
-                                      (Callback)Area_AnswerMasterSubStep3,
-                                      (Callback)Area_AnswerMasterSubStep5,
-                                      (Callback)Area_AnswerComeAgain,
-                                      (Callback)Area_AnswerComeAgain_801F3D78,
-                                      (Callback)UI_MessageClear,
-                                      (Callback)Area_SetCameraZOffset,
-                                      (Callback)Area_ResetCameraOffsetZ,
-                                      (Callback)Area_RunSubStep,
-                                      (Callback)Area_ClearCellCodes,
-                                      (Callback)Area_StartScrollRoute};
+Callback D_801F55F8[15] ALIGNED(4) = {
+    (Callback)Area_AnswerSetupParty,     (Callback)Area_AnswerPartyAlt,   (Callback)UI_MessageClearRequest,
+    (Callback)Area_AnswerGiveCheese,     (Callback)Area_AnswerTradeItems, (Callback)Area_AnswerMasterSubStep3,
+    (Callback)Area_AnswerMasterSubStep5, (Callback)Area_AnswerComeAgain,  (Callback)Area_AnswerComeAgainAlt,
+    (Callback)UI_MessageClear,           (Callback)Area_SetCameraZOffset, (Callback)Area_ResetCameraOffsetZ,
+    (Callback)Area_RunSubStep,           (Callback)Area_ClearCellCodes,   (Callback)Area_StartScrollRoute};
 /* D_801F5634 */
-AreaLoad g_AreaLoad                = {
+AreaLoad g_AreaLoad = {
     D_801F4370 + 0xD4,
     D_801F5594,
     D_801F55F8,

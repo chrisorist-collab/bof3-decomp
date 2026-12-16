@@ -7,7 +7,7 @@ MATCH static void Area_AnswerSetChoiceResult(void) {
 }
 
 /* func_801F2C74 */
-MATCH static void Area_AnswerSetChoiceResult_801F2C74(void) {
+MATCH static void Area_AnswerChoiceResultAlt(void) {
     AREA_SET_MESSAGE_CHOICE_RESULT(1, 0x14);
 }
 
@@ -63,7 +63,7 @@ MATCH static void Area_AnswerContestPickRow(void) {
 }
 
 /* func_801F2DA4 */
-MATCH static void Area_AnswerPickScript_801F2DA4(void) {
+MATCH static void Area_AnswerPickScript8(void) {
     MESSAGE_REQUEST_CLEAR();
     switch (g_UIMessageChoice) {
         case 0:
@@ -76,7 +76,7 @@ MATCH static void Area_AnswerPickScript_801F2DA4(void) {
 }
 
 /* func_801F2DE4 */
-MATCH static void Area_AnswerPickScript_801F2DE4(void) {
+MATCH static void Area_AnswerPickScript5(void) {
     MESSAGE_REQUEST_CLEAR();
     switch (g_UIMessageChoice) {
         case 0:
@@ -798,9 +798,8 @@ u8 g_AreaCameraScript2[24] = {232, 2, 244, 5,  0,   120, 178, 10, 227, 69, 95, 9
 
 u8* g_AreaCameraScripts[3] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2};
 
-Callback g_AreaSteps[6] = {Area_AnswerSetChoiceResult,     Area_AnswerSetChoiceResult_801F2C74,
-                           Area_AnswerPickScript,          Area_AnswerContestPickRow,
-                           Area_AnswerPickScript_801F2DA4, Area_AnswerPickScript_801F2DE4};
+Callback g_AreaSteps[6] = {Area_AnswerSetChoiceResult, Area_AnswerChoiceResultAlt, Area_AnswerPickScript,
+                           Area_AnswerContestPickRow,  Area_AnswerPickScript8,     Area_AnswerPickScript5};
 
 u8 g_AreaSetupChain0[12] = {208, 0, 0, 35, 208, 8, 128, 5, 255, 0, 0, 0};
 

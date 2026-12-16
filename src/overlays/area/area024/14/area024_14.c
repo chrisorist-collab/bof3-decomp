@@ -2,7 +2,7 @@
 #include "area024_14.h"
 
 static void Area_AdvanceSpriteStage(void);
-static void Area_AdvanceSpriteStage_801F32F4(void);
+static void Area_AdvanceShardStage(void);
 static void Area_ClearActor(void);
 static void Area_DebrisBurst(void);
 static void Area_DebrisGlow(void);
@@ -20,14 +20,13 @@ static s32  Area_DebrisShardsDraw(void);
 static void Area_DebrisRotateQuad(void* vertices, const void* rotated, s16* transform);
 static s16  Area_TriangleCross(DVECTOR* a, DVECTOR* b, DVECTOR* c);
 static void Area_ClearMessage(void);
-static void Area_ClearMessage_801F41EC(void);
+static void Area_ClearMessage2(void);
 
 /* Dispatch handlers, indexed by the scratch dispatch byte. */
 /* D_801F4200 */
 static Callback g_AreaModeHandlers[9] = {
-    Area_DebrisStart,      Area_DebrisGlow,         Area_DebrisBurst,
-    Area_DebrisHideLeader, Area_ClearActor,         Area_ExpandSpriteStep,
-    Area_DriftSpriteStep,  Area_AdvanceSpriteStage, Area_AdvanceSpriteStage_801F32F4,
+    Area_DebrisStart,      Area_DebrisGlow,      Area_DebrisBurst,        Area_DebrisHideLeader,  Area_ClearActor,
+    Area_ExpandSpriteStep, Area_DriftSpriteStep, Area_AdvanceSpriteStage, Area_AdvanceShardStage,
 };
 
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
@@ -507,7 +506,7 @@ static u8 g_AreaRoutePoints[56] = {0x00, 0x01, 0x80, 0xFF, 0xF0, 0xFF, 0xB8, 0x0
                                    0xF0, 0xFF, 0x45, 0xFF, 0x45, 0xFF, 0xF0, 0xFF, 0x00, 0xFF, 0x80, 0xFF, 0xF0, 0xFF,
                                    0x00, 0xFF, 0x00, 0x00, 0xF8, 0xFF, 0x00, 0xFF, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_801F5AB4 */
-static Callback g_AreaSteps[2]  = {Area_ClearMessage, Area_ClearMessage_801F41EC};
+static Callback g_AreaSteps[2]  = {Area_ClearMessage, Area_ClearMessage2};
 /* D_801F5ABC */
 AreaLoad        g_AreaLoad      = {
     g_AreaSetupStream,
@@ -667,7 +666,7 @@ MATCH static void Area_AdvanceSpriteStage(void) {
 }
 
 /* func_801F32F4 */
-MATCH static void Area_AdvanceSpriteStage_801F32F4(void) {
+MATCH static void Area_AdvanceShardStage(void) {
     ((AreaSprite*)s_AreaCurrentShard)->stage++;
 }
 
@@ -1020,6 +1019,6 @@ MATCH static void Area_ClearMessage(void) {
 }
 
 /* func_801F41EC */
-MATCH static void Area_ClearMessage_801F41EC(void) {
+MATCH static void Area_ClearMessage2(void) {
     MESSAGE_REQUEST_CLEAR();
 }

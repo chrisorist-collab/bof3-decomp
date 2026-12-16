@@ -19,13 +19,13 @@ Area_DolphinFadeStart = { addr = 0x801F3228, type = "func", source = "Sets the f
 Area_DolphinFadeIn = { addr = 0x801F3264, type = "func", source = "Steps the fade in while the timer runs down; port routine as evidence" }
 Area_DolphinFadeWaitMessage = { addr = 0x801F3324, type = "func", source = "Waits for the message request to end; port routine as evidence" }
 Area_FadeOutScreenTint = { addr = 0x801F3374, type = "func", source = "Counts the task timer down, lowering the three tint bytes by 6 each tick, sets mode 4 when the timer reaches 0 and draws the screen tint through Area_DrawScreenTint." }
-Area_ClearActor_801F3418 = { addr = 0x801F3418, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_DolphinEndFade = { addr = 0x801F3418, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_DrawScreenTint = { addr = 0x801F3438, type = "func", source = "Draws a semi-transparent tile over the whole screen in the colour of the task tint." }
-Area_UpdateMode_801F352C = { addr = 0x801F352C, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunDolphinDisc = { addr = 0x801F352C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_DolphinDiscStart = { addr = 0x801F3570, type = "func", source = "Clears the timer, takes the next mode and plays a sound; port routine as evidence" }
 Area_DolphinDiscGrow = { addr = 0x801F35B4, type = "func", source = "draws the disc with the timer rising to 30 then mode up" }
 Area_DolphinDiscShrink = { addr = 0x801F3644, type = "func", source = "draws the disc while the timer counts down then mode up" }
-Area_ClearActor_801F36BC = { addr = 0x801F36BC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_DolphinDiscEnd = { addr = 0x801F36BC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_DolphinDrawDisc = { addr = 0x801F36DC, type = "func", source = "Draws the disc as gradient triangles; port routine as evidence" }
 Fairy_AnswerWaitForNightfall = { addr = 0x801F386C, type = "func", source = "the answer to the beach question do you wait for nightfall (message 0x11): clears the request and sets the scene step_05 to 2 for the second choice, 3 for the first" }
 Fairy_AnswerReplayScene = { addr = 0x801F389C, type = "func", source = "the answer to do you want to replay the scene (message 0x1F): clears the request, then for the first choice sets script variable 0 to 0x28 and step_05 to 0x15, for the second 0x32 and 0x19" }

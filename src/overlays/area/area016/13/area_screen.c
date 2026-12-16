@@ -15,7 +15,7 @@ static void Area_UpdateSubStepByWork0(void);
 #include "overlays/area/shared/Area_SetScreenOrigin.inc.c"
 
 /* func_801F341C */
-MATCH static void Area_UpdateMode_801F341C(void) {
+MATCH static void Area_RunScreenMode(void) {
     SYS_DISPATCH_BYTE(g_AreaScreenModeHandlers, SELF(Actor)->header.mode);
 }
 

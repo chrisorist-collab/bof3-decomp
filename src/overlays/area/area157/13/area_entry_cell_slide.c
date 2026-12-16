@@ -2,7 +2,7 @@
 #include "area157_13.h"
 
 /* func_801F3440 */
-MATCH static void Area_UpdateStep_801F3440(void) {
+MATCH static void Area_RunLockTrigger(void) {
     SYS_DISPATCH_BYTE(D_801F3924, SELF(Actor)->header.step);
 }
 

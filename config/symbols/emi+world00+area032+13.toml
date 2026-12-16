@@ -16,7 +16,7 @@ UI_MessageClear = { addr = 0x801F36A0, type = "func", source = "Clears the messa
 Area_RunSubStep = { addr = 0x801F36E4, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_GhostFadeOutStart = { addr = 0x801F3728, type = "func", source = "Marks the actor semi-transparent with tint active, sets vars[1] to 1, and steps X by vel.x while holding slide_counter." }
 Area_GhostFadeOutStep = { addr = 0x801F378C, type = "func", source = "Steps Area_StepFadeOut(8) while sliding X by vel.x and clears vars[1] once faded out." }
-Area_RunSubStep_801F3800 = { addr = 0x801F3800, type = "func", source = "dispatch table indexed by the actor unk_04" }
+Area_RunFadeIn = { addr = 0x801F3800, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_GhostFadeInStart = { addr = 0x801F3844, type = "func", source = "Allocates a palette fade, unhides the semi-transparent actor at tint -0x80 with vel.x = 0x2000, sets vars[1] to 1, and holds script_cursor." }
 Area_GhostFadeInStep = { addr = 0x801F3920, type = "func", source = "Ramps tint deltas +4/frame to -0x40 while advancing X, then frees the palette fade and clears semi-transparency." }
 Area_SpawnEffect50Layer120 = { addr = 0x801F3A78, type = "func", source = "Spawns a type 0x50 effect actor offset by (+0x4000 Y, +0x01000000 Z) on layer 0x78." }

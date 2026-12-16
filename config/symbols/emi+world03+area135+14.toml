@@ -19,7 +19,7 @@ Area_BlackShipPanelUpdate = { addr = 0x801F344C, type = "func", source = "black 
 Area_BlackShipPanelStart = { addr = 0x801F3490, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipPanelOpen = { addr = 0x801F34BC, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_DrawBlackShipPanel = { addr = 0x801F358C, type = "func", source = "panel box, message and two Area_BlackShipPanelDrawPiece calls" }
-Area_DrawBlackShipPanel_801F3604 = { addr = 0x801F3604, type = "func", source = "panel box, message and two Area_BlackShipPanelDrawPiece calls" }
+Area_BlackShipPanelDrawAlt = { addr = 0x801F3604, type = "func", source = "panel box, message and two Area_BlackShipPanelDrawPiece calls" }
 Area_BlackShipPanelDraw = { addr = 0x801F367C, type = "func", source = "Draws the panel box and message when work 3 is set, then its three pieces in area135." }
 Area_BlackShipPanelClose = { addr = 0x801F3700, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BlackShipPanelMessage = { addr = 0x801F37C4, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }

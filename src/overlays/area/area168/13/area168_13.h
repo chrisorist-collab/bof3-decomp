@@ -101,8 +101,8 @@ void Area_AnswerTestKeyCard(void);
 /* func_801F4764 */
 void Area_MainHallAnswerInnOrPick(void);
 void UI_MessageClearRequest(void);
-void Area_AnswerTestKeyCard_801F4848(void);
-void Area_AnswerTestKeyCard_801F48B4(void);
+void Area_MainHallTestKeyCardA(void);
+void Area_MainHallTestKeyCardB(void);
 /* func_801F4920 */
 void Area_MainHallAnswerStartEvent3B(void);
 void Area_StartEvent3BStepA(void);

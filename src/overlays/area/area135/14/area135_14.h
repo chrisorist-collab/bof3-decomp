@@ -129,7 +129,7 @@ void Area_BlackShipPanelDraw(void);
 void Area_BlackShipPanelOpen(void);
 void Area_BlackShipPanelStart(void);
 void Area_DrawBlackShipPanel(void);
-void Area_DrawBlackShipPanel_801F3604(void);
+void Area_BlackShipPanelDrawAlt(void);
 void Area_BlackShipGateLower(void);
 void Area_BlackShipGateRaise(void);
 void Area_BlackShipGateStart(void);

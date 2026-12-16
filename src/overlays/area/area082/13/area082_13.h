@@ -44,13 +44,13 @@ void Area_DrawGradientWait(void);
 void Area_AngelTowerSkyCool(void);
 void Area_AngelTowerSkyWaitSound(void);
 void Area_AngelTowerSkyDim(void);
-void Area_DrawGradientWait_801F4F28(void);
+void Area_AngelTowerSkyWaitTrail(void);
 void Area_AngelTowerSkyTrail(void);
-void Area_DrawGradientWait_801F5068(void);
+void Area_AngelTowerSkyWaitFlash(void);
 void Area_AngelTowerSkyFlash(void);
 void Area_AngelTowerSkySpin(void);
 void Area_AngelTowerSkySpinFade(void);
-void Area_DrawGradientWait_801F527C(void);
+void Area_AngelTowerSkyWaitWhiteOut(void);
 void Area_AngelTowerSkyWhiteOut(void);
 /* func_801F5594 */
 void Area_AngelTowerBranchByChar(void);

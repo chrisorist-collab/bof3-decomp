@@ -323,7 +323,7 @@ MATCH static void Area_AnswerPickScript(void) {
 }
 
 /* func_801F3690 */
-MATCH static void Area_AnswerPickScript_801F3690(void) {
+MATCH static void Area_AnswerPickScript2(void) {
     u8 script_id;
 
     g_UIMessageState.request = RESET_SENTINEL;
@@ -341,7 +341,7 @@ MATCH static void Area_AnswerPickScript_801F3690(void) {
 }
 
 /* func_801F36D0 */
-MATCH static void Area_AnswerPickScript_801F36D0(void) {
+MATCH static void Area_AnswerPickScript3(void) {
     u8 script_id;
 
     g_UIMessageState.request = RESET_SENTINEL;
@@ -881,13 +881,8 @@ AreaDefRow g_AreaDefRows[1] = {
 u8 g_AreaRoutePoints[24] = {160, 255, 227, 255, 223, 255, 60, 0, 227, 255, 223, 255,
                             0,   0,   84,  0,   223, 255, 0,  0, 0,   0,   192, 253};
 
-Callback g_AreaSteps[7] = {Area_AnswerDropEast,
-                           Area_AnswerDropWest,
-                           Area_AnswerPickScript,
-                           Area_AnswerPickScript_801F3690,
-                           Area_AnswerPickScript_801F36D0,
-                           Area_SpawnWallTrail,
-                           Area_ClearCellCodes};
+Callback g_AreaSteps[7] = {Area_AnswerDropEast,    Area_AnswerDropWest, Area_AnswerPickScript, Area_AnswerPickScript2,
+                           Area_AnswerPickScript3, Area_SpawnWallTrail, Area_ClearCellCodes};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

@@ -36,7 +36,7 @@ Area_AddCameraOffsetY2 = { addr = 0x801F41B8, type = "func", source = "Adds 2 to
 Area_SubCameraOffsetY2 = { addr = 0x801F41E0, type = "func", source = "Subtracts 2 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetY = { addr = 0x801F4208, type = "func", source = "Zeroes g_AreaCameraOffsetY, the Y shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ClaimPartySlot0Type4 = { addr = 0x801F4224, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
-Area_ClaimPartySlot0Type1_801F42A4 = { addr = 0x801F42A4, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
+Area_ClaimSlot0Alt = { addr = 0x801F42A4, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_ClaimPartySlot1Type1 = { addr = 0x801F4324, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_ClaimPartySlot2Type1 = { addr = 0x801F43A4, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_ClaimPartySlot2Type3 = { addr = 0x801F4424, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }

@@ -375,21 +375,13 @@ AreaDefRow g_AreaDefRows[1] = {
 };
 u8       D_801F6790[20] ALIGNED(4) = {0xC0, 0xFF, 0x60, 0x00, 0xDF, 0xFF, 0x60, 0x00, 0x60, 0x00,
                                       0xDF, 0xFF, 0x00, 0x00, 0xA0, 0xFF, 0xDF, 0xFF, 0x00, 0x00};
-Callback D_801F67A4[14] ALIGNED(4) = {(Callback)Area_AnswerStartEvent,
-                                      (Callback)Area_AnswerStartEvent_801F4670,
-                                      (Callback)Area_AnswerBlackShipRest,
-                                      (Callback)Area_AnswerBlackShipRoute,
-                                      (Callback)Area_ActorWalkWhileWithinLimit,
-                                      (Callback)Area_AddCameraOffsetY2,
-                                      (Callback)Area_SubCameraOffsetY2,
-                                      (Callback)Area_ResetCameraOffsetY,
-                                      (Callback)Area_SetCellCodes,
-                                      (Callback)Area_SetCellCodes_801F49A4,
-                                      (Callback)Area_SetCellCodes_801F49FC,
-                                      (Callback)Area_SetCellCodes_801F4A54,
-                                      (Callback)Area_ClearCellCodes,
-                                      (Callback)Area_BlackShipSpawnLaunch};
-u8       D_801F67DC[88] ALIGNED(4) = {
+Callback D_801F67A4[14] ALIGNED(4) = {
+    (Callback)Area_AnswerStartEvent,     (Callback)Area_BlackShipStartEvent1,      (Callback)Area_AnswerBlackShipRest,
+    (Callback)Area_AnswerBlackShipRoute, (Callback)Area_ActorWalkWhileWithinLimit, (Callback)Area_AddCameraOffsetY2,
+    (Callback)Area_SubCameraOffsetY2,    (Callback)Area_ResetCameraOffsetY,        (Callback)Area_SetCellCodes,
+    (Callback)Area_BlackShipSetCells1,   (Callback)Area_BlackShipClearCells2,      (Callback)Area_BlackShipSetCells2,
+    (Callback)Area_ClearCellCodes,       (Callback)Area_BlackShipSpawnLaunch};
+u8 D_801F67DC[88] ALIGNED(4) = {
     0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x0C, 0xFF, 0x00, 0x00, 0x00, 0xD0, 0x00, 0x00, 0x21, 0xFF, 0x00,
     0x00, 0x00, 0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x0D, 0xFF, 0x00, 0x00, 0x00, 0xF4, 0x0B, 0xF6, 0x02,
     0xF6, 0x07, 0xF6, 0x04, 0xF6, 0x06, 0xD0, 0x00, 0x00, 0x19, 0xF8, 0xF6, 0x08, 0xF6, 0x05, 0xD0, 0x00, 0x00,

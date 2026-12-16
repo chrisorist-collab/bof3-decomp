@@ -4,9 +4,9 @@ jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "T
 jtbl_801F2C1C = { addr = 0x801F2C1C, type = "Callback", size = 0x14, source = "The switch table of func_801F38D8: 5 jump targets of its jr dispatch." }
 Area_DispatchMode = { addr = 0x801F2C30, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_DoNothing = { addr = 0x801F2C74, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_DispatchMode_801F2C7C = { addr = 0x801F2C7C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_RunBeamMode = { addr = 0x801F2C7C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_WyndiaBasementBeamStart = { addr = 0x801F2CC0, type = "func", source = "places the beam actor at the teleporter cell and advances its mode" }
-Area_DrawActorLightPillar_801F2D18 = { addr = 0x801F2D18, type = "func", source = "Area_DrawMatrixLightPillar at the actor position" }
+Area_DrawMatrixPillar = { addr = 0x801F2D18, type = "func", source = "Area_DrawMatrixLightPillar at the actor position" }
 Area_DrawMatrixLightPillar = { addr = 0x801F2D60, type = "func", source = "Draws a pillar of light at pos like Area_DrawLightPillar, with the camera matrix in a local of its own; one body shared by area100 and area145." }
 Area_RunMode = { addr = 0x801F3070, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_WyndiaBasementBeamPlace = { addr = 0x801F30B4, type = "func", source = "sets the beam's height from the ground and clears its velocity" }
@@ -28,7 +28,7 @@ Area_TriggerSetFlag69 = { addr = 0x801F3B20, type = "func", source = "object tri
 Area_TriggerSetFlag64 = { addr = 0x801F3B9C, type = "func", source = "object trigger that sets story flag 64" }
 Area_WyndiaBasementStartEvent2CSelection2 = { addr = 0x801F3BEC, type = "func", source = "area100 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_WyndiaBasementInitCells = { addr = 0x801F3C2C, type = "func", source = "blocks the four doorway cells until flag 69 is set" }
-Area_UpdateMode_801F3C98 = { addr = 0x801F3C98, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunPillarMode = { addr = 0x801F3C98, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ActorSnapToGround = { addr = 0x801F3CDC, type = "func", source = "Stores the ground height Area_HeightSample returns at the actor position, shifted left 16, at byte 0x3C and adds 1 to header.mode (byte 0x01)." }
 Area_DrawActorLightPillar = { addr = 0x801F3D28, type = "func", source = "draws a light pillar at the actor's position" }
 Area_DrawLightPillar = { addr = 0x801F3D70, type = "func", source = "Draws a pillar of light at pos: sixteen semi-transparent Gouraud quads from a ring of radius 32 at pos to the same ring 0x800 units higher, shaded 0x20 or 0x24 by the frame parity and stepped by 4 per segment." }

@@ -25,9 +25,9 @@ Area_ChaserRetry = { addr = 0x801F33C0, type = "func", source = "mode 23 on a fa
 Area_ClearActor = { addr = 0x801F3420, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_ChaserResolveEscape = { addr = 0x801F3440, type = "func", source = "Checks whether party member 2 passed x > 0x33FFFF to set escape or fail sub-step, then clears the chaser actor." }
 Area_Row0CaughtLeader = { addr = 0x801F34DC, type = "func", source = "Records horizontal gap between party leader and row 0 chaser, sets fail sub-step 0x1E, and clears the actor." }
-Area_UpdateMode_801F3560 = { addr = 0x801F3560, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_Row1RunMode = { addr = 0x801F3560, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_BlackShipAmmoniteRow1EnterMode1 = { addr = 0x801F35A4, type = "func", source = "Calls Area_EnterMode1 for row 1 in area134." }
-Area_StepSceneModes_801F35D4 = { addr = 0x801F35D4, type = "func", source = "AREA_STEP_SCENE_MODES macro" }
+Area_Row1StepSceneModes = { addr = 0x801F35D4, type = "func", source = "AREA_STEP_SCENE_MODES macro" }
 Area_Row1AdvanceMode3 = { addr = 0x801F36F0, type = "func", source = "moves chaser row 1 on and sets mode 3" }
 Area_Row1TestCaughtMode4 = { addr = 0x801F3744, type = "func", source = "mode 13 once row 1 reaches the leader, else mode 4" }
 Area_Row1AdvanceMode5 = { addr = 0x801F37C4, type = "func", source = "moves chaser row 1 on and sets mode 5" }
@@ -45,31 +45,31 @@ Area_BlackShipAmmoniteRow1StepUpToMode16 = { addr = 0x801F3BB4, type = "func", s
 Area_Row1HoldThenMode17 = { addr = 0x801F3C0C, type = "func", source = "counts the timer down then mode 17" }
 Area_BlackShipAmmoniteRow1StepDownToMode18 = { addr = 0x801F3C44, type = "func", source = "Moves actor 1 down two steps and sets work mode 18 (0x12) in area134." }
 Area_Row1CountSteps = { addr = 0x801F3C98, type = "func", source = "counts steps, mode 13 past 15" }
-Area_DoNothing_801F3D38 = { addr = 0x801F3D38, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_DoNothing_801F3D40 = { addr = 0x801F3D40, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_ClearActor_801F3D48 = { addr = 0x801F3D48, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Area_ClearActor_801F3D68 = { addr = 0x801F3D68, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_Row1DoNothing = { addr = 0x801F3D38, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_Row1DoNothing2 = { addr = 0x801F3D40, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_Row1ClearActor = { addr = 0x801F3D48, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_Row1ClearActor2 = { addr = 0x801F3D68, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_Row1CaughtLeader = { addr = 0x801F3D88, type = "func", source = "Records horizontal gap between party leader and row 1 chaser, sets fail sub-step 0x1E, and clears the actor." }
 Area_DispatchMode = { addr = 0x801F3E0C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_WaitPressRight = { addr = 0x801F3E50, type = "func", source = "mode 1 when the pad holds right" }
 Area_ChaserRollWatch = { addr = 0x801F3E8C, type = "func", source = "Checks escape/fail and rolls the watch step budget from D_801F5724 into g_ScriptVars[1]." }
 Area_ChaserWatchInput = { addr = 0x801F3F78, type = "func", source = "Monitors right-pad movement during watch phase and trips caught state 0x80 if held past 16 frames." }
 Area_ChaserPauseWait = { addr = 0x801F40C8, type = "func", source = "Counts down the pause timer between watch cycles and returns to mode 1." }
-Area_ClearActor_801F41B0 = { addr = 0x801F41B0, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Area_UpdateMode_801F41D0 = { addr = 0x801F41D0, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_ChaserClearActor = { addr = 0x801F41B0, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_RunQuadEmitter = { addr = 0x801F41D0, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_QuadEmitterInit = { addr = 0x801F4214, type = "func", source = "clears the work column on first use, sets timer 128 and counts the emitter" }
 Area_QuadEmitterRun = { addr = 0x801F4288, type = "func", source = "every 4th frame starts a quad sprite until the timer ends" }
 Area_QuadEmitterEnd = { addr = 0x801F4310, type = "func", source = "clears the actor once no quad sprite is left" }
-Area_UpdateMode_801F4344 = { addr = 0x801F4344, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunZubloRing = { addr = 0x801F4344, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_ZubloRingStart = { addr = 0x801F4388, type = "func", source = "ring effect start; clone of the named ring start" }
 Area_ZubloRingGrow = { addr = 0x801F4400, type = "func", source = "ring radius grows to a limit" }
 Area_ZubloRingFade = { addr = 0x801F44C0, type = "func", source = "counts down then clears the actor, else draws the ring" }
-Area_ClearActor_801F453C = { addr = 0x801F453C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Area_UpdateMode_801F455C = { addr = 0x801F455C, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_ZubloRingClearActor = { addr = 0x801F453C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_RunAmmoniteSpin = { addr = 0x801F455C, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_BlackShipAmmoniteSeedVelocity = { addr = 0x801F45A0, type = "func", source = "Seeds the velocity from the actor position and its height sample, sets a 10 tick timer in area134." }
 Area_TurnSpinEffect = { addr = 0x801F4624, type = "func", source = "byte clone of the named routine" }
-Area_ClearActor_801F46AC = { addr = 0x801F46AC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Area_ClearActor_801F46CC = { addr = 0x801F46CC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_AmmoniteClearActor = { addr = 0x801F46AC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Area_AmmoniteClearActor2 = { addr = 0x801F46CC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Area_QuadSpriteDraw = { addr = 0x801F46EC, type = "func", source = "projects one quad sprite and draws it as a semi-transparent POLY_FT4" }
 Area_QuadSpriteStart = { addr = 0x801F48B0, type = "func", source = "takes a free effect row and fills it as a quad sprite" }
 Area_FindFreeEffectRow = { addr = 0x801F4938, type = "func", source = "first work row whose in-use byte is zero" }

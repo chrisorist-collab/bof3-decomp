@@ -502,10 +502,10 @@ MATCH static void Area_ClaimPartySlot0Type4(void) {
     Area_ClaimPartyActor(0, D_801F4644, 4);
 }
 
-/* Area_ClaimPartySlot0Type1_801F42A4 */
-/* Area_ClaimPartySlot0Type1_801F42A4 */
+/* Area_ClaimSlot0Alt */
+/* Area_ClaimSlot0Alt */
 /* func_801F42A4 */
-MATCH static void Area_ClaimPartySlot0Type1_801F42A4(void) {
+MATCH static void Area_ClaimSlot0Alt(void) {
     Area_ClaimPartyActor(0, D_801F4644 + 12, 1);
 }
 
@@ -858,18 +858,10 @@ u8 g_AreaSetupChain2[12] = {208, 0, 0, 32, 208, 8, 128, 9, 255, 0, 0, 0};
 
 u8* g_AreaSetupLists[3] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2};
 
-Callback g_AreaSteps[13] = {Area_AnswerPickScript,
-                            Area_ClaimPartySlot0Type1,
-                            Area_AddCameraOffsetY2,
-                            Area_SubCameraOffsetY2,
-                            Area_ResetCameraOffsetY,
-                            Area_ClaimPartySlot0Type4,
-                            Area_ClaimPartySlot0Type1_801F42A4,
-                            Area_ClaimPartySlot1Type1,
-                            Area_ClaimPartySlot2Type1,
-                            Area_ClaimPartySlot2Type3,
-                            Area_ClaimPartySlot2Type4,
-                            Area_HugeSlugSetSceneFlag60,
+Callback g_AreaSteps[13] = {Area_AnswerPickScript,        Area_ClaimPartySlot0Type1, Area_AddCameraOffsetY2,
+                            Area_SubCameraOffsetY2,       Area_ResetCameraOffsetY,   Area_ClaimPartySlot0Type4,
+                            Area_ClaimSlot0Alt,           Area_ClaimPartySlot1Type1, Area_ClaimPartySlot2Type1,
+                            Area_ClaimPartySlot2Type3,    Area_ClaimPartySlot2Type4, Area_HugeSlugSetSceneFlag60,
                             Area_HugeSlugClearSceneFlag60};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,

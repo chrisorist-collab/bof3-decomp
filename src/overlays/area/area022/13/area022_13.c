@@ -7,12 +7,12 @@ MATCH static void Area_AnswerSelectValue(void) {
 }
 
 /* func_801F2C44 */
-MATCH static void Area_AnswerSelectValue_801F2C44(void) {
+MATCH static void Area_AnswerValueAlt(void) {
     Area_WorldMapSelectAnswerValue(0xFFFFu, 60, 70);
 }
 
 /* func_801F2C84 */
-MATCH static void Area_AnswerSelectValue_801F2C84(void) {
+MATCH static void Area_AnswerPickValue(void) {
     Area_WorldMapSelectAnswerValue(0xFFFFu, 11, 20);
 }
 
@@ -287,7 +287,7 @@ u8 g_AreaCameraScript1[8] = {13, 67, 0, 11, 0, 131, 239, 0};
 
 u8* g_AreaCameraScripts[2] = {g_AreaCameraScript0, g_AreaCameraScript1};
 
-Callback g_AreaSteps[3] = {Area_AnswerSelectValue, Area_AnswerSelectValue_801F2C44, Area_AnswerSelectValue_801F2C84};
+Callback g_AreaSteps[3] = {Area_AnswerSelectValue, Area_AnswerValueAlt, Area_AnswerPickValue};
 
 u8 g_AreaSetupChain0[12] = {208, 0, 0, 21, 208, 8, 128, 1, 255, 0, 0, 0};
 

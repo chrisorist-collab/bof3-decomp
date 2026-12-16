@@ -107,7 +107,7 @@ void Area_GaistPulseStep(void);
 /* func_801F3E7C */
 void Area_GaistPulseRecoil(void);
 void Area_AnswerPickScript(void);
-void Area_AnswerPickScript_801F4320(void);
+void Area_AnswerGaistScript(void);
 void Area_AnswerTakeYourTime(void);
 
 #endif

@@ -59,7 +59,7 @@ MATCH static void Area_GuardLookWait(void) {
 }
 
 /* func_801F2EE8 */
-MATCH static void Area_UpdateSubStep_801F2EE8(void) {
+MATCH static void Area_RunPatrolStep(void) {
     SYS_DISPATCH_BYTE(g_AreaPatrolStepHandlers, SELF(Actor)->vars[1]);
 }
 
@@ -424,7 +424,7 @@ u8* g_AreaSetupLists[19] = {g_AreaSetupChain0,  g_AreaSetupChain1,  g_AreaSetupC
                             g_AreaSetupChain16, g_AreaSetupChain17, g_AreaSetupChain18};
 
 Callback g_AreaAreaScripts[6] = {Area_EnableAllDrawFlags, Area_SubCameraOffsetY20, Area_AddCameraOffsetY20,
-                                 Area_ResetCameraOffsetY, Area_RunSubStep,         Area_UpdateSubStep_801F2EE8};
+                                 Area_ResetCameraOffsetY, Area_RunSubStep,         Area_RunPatrolStep};
 
 Callback g_AreaSteps[1] = {UI_MessageAnswerSelectValue};
 

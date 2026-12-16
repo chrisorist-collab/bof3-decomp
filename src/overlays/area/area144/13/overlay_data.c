@@ -18,8 +18,8 @@ u8 area144_13_payload[232] ALIGNED(4) = {
 Callback g_AreaDragnierPanesModeHandlers[9] ALIGNED(4) = {
     (Callback)Area_DragnierStart,        (Callback)Area_DragnierFadeWhenSettled,
     (Callback)Area_DragnierWaitPanes,    (Callback)Area_DragnierRestoreDrawFlags,
-    (Callback)Area_AdvanceMode,          (Callback)Area_AdvanceMode_801F2D90,
-    (Callback)Area_AdvanceMode_801F2DB0, (Callback)Area_AdvanceMode_801F2DD0,
+    (Callback)Area_AdvanceMode,          (Callback)Area_DragnierAdvanceMode5,
+    (Callback)Area_DragnierAdvanceMode6, (Callback)Area_DragnierAdvanceMode7,
     (Callback)Area_DragnierEndPanes};
 u8 D_801F3E8C[1096] ALIGNED(4) = {
     0x18, 0x38, 0x8F, 0x00, 0x80, 0x2A, 0x00, 0x1E, 0x00, 0x02, 0x01, 0x00, 0x0A, 0x41, 0x90, 0x00, 0x00, 0x05, 0x80,

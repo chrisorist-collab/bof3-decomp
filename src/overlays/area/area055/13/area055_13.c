@@ -34,7 +34,7 @@ MATCH static void Area_AnswerMasterFarewell(void) {
 }
 
 /* func_801F2D2C */
-MATCH static void Area_AnswerMasterFarewell_801F2D2C(void) {
+MATCH static void Area_AnswerFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA055_MASTER_FAREWELL);
 }
 
@@ -511,7 +511,7 @@ u8 g_AreaSetupChain0[20] = {241, 11, 6, 208, 0, 0, 21, 253, 208, 0, 255, 255, 20
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
 Callback g_AreaSteps[5] = {Area_AnswerMasterWisdomFruit, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
-                           Area_AnswerMasterFarewell, Area_AnswerMasterFarewell_801F2D2C};
+                           Area_AnswerMasterFarewell, Area_AnswerFarewell};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

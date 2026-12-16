@@ -57,7 +57,7 @@ MATCH static void Area_FadeOutScreenTint(void) {
 }
 
 /* func_801F3418 */
-MATCH static void Area_ClearActor_801F3418(void) {
+MATCH static void Area_DolphinEndFade(void) {
     Actor_Clear();
 }
 
@@ -72,7 +72,7 @@ MATCH void Area_DrawScreenTint(void) {
 }
 
 /* func_801F352C */
-MATCH static void Area_UpdateMode_801F352C(void) {
+MATCH static void Area_RunDolphinDisc(void) {
     SYS_DISPATCH_BYTE(D_801F460C, SELF(Actor)->header.mode);
 }
 
@@ -105,7 +105,7 @@ MATCH static void Area_DolphinDiscShrink(void) {
 }
 
 /* func_801F36BC */
-MATCH static void Area_ClearActor_801F36BC(void) {
+MATCH static void Area_DolphinDiscEnd(void) {
     Actor_Clear();
 }
 
@@ -322,10 +322,9 @@ MATCH void Area_FairyVillageDolphinSetupScene(Actor* actor) {
 Callback D_801F45EC[3] = {Area_FairyVillageDolphinInitSpins, Area_UpdateSpin, Area_ClearActor};
 
 Callback D_801F45F8[5] = {Area_DolphinFadeStart, Area_DolphinFadeIn, Area_DolphinFadeWaitMessage,
-                          Area_FadeOutScreenTint, Area_ClearActor_801F3418};
+                          Area_FadeOutScreenTint, Area_DolphinEndFade};
 
-Callback D_801F460C[4] = {Area_DolphinDiscStart, Area_DolphinDiscGrow, Area_DolphinDiscShrink,
-                          Area_ClearActor_801F36BC};
+Callback D_801F460C[4] = {Area_DolphinDiscStart, Area_DolphinDiscGrow, Area_DolphinDiscShrink, Area_DolphinDiscEnd};
 
 u8 g_AreaExits[36] = {52, 10, 175, 0, 128, 45, 0,  96, 0,  2, 1, 0,  45, 97, 175, 0, 128, 52,
                       0,  11, 0,   2, 5,   0,  63, 25, 87, 0, 0, 38, 0,  38, 0,   2, 4,   0};

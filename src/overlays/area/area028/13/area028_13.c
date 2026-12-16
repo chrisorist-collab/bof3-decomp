@@ -11,7 +11,7 @@ static void Area_ClearRingSlots(void);
 static void Area_RingUpdateDots(void);
 static void Area_RingDrawFan(s16 radius);
 static void Area_DoNothing(void);
-static void Area_DoNothing_801F341C(void);
+static void Area_DoNothing2(void);
 static void Area_SpawnRingEffect(void);
 
 /* Dispatch handlers, indexed by work byte +0x01. */
@@ -241,7 +241,7 @@ static u8       g_AreaSetupChain0[12]   = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0
 /* D_801F3DAC */
 static u8*      g_AreaSetupLists[1]     = {g_AreaSetupChain0};
 /* D_801F3DB0 */
-static Callback g_AreaAreaScripts[3]    = {Area_DoNothing, Area_DoNothing_801F341C, Area_SpawnRingEffect};
+static Callback g_AreaAreaScripts[3]    = {Area_DoNothing, Area_DoNothing2, Area_SpawnRingEffect};
 /* D_801F3DBC */
 AreaLoad        g_AreaLoad              = {
     g_AreaSetupStream,
@@ -496,7 +496,7 @@ MATCH static void Area_DoNothing(void) {
 }
 
 /* func_801F341C */
-MATCH static void Area_DoNothing_801F341C(void) {
+MATCH static void Area_DoNothing2(void) {
 }
 
 /* Original sets no mode argument (etc/game/00 revision ignores it); declared

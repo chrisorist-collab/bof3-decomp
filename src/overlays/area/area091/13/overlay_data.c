@@ -25,7 +25,7 @@ u8    D_801F3B20[12] ALIGNED(4) = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x3
 u8*   D_801F3B2C[1]             = {(u8*)D_801F3B20};
 Callback D_801F3B30[5] ALIGNED(4) = {(Callback)Area_AnswerMasterFlowerJewel, (Callback)Area_AnswerMasterSubStep3,
                                      (Callback)Area_AnswerMasterSubStep5, (Callback)Area_AnswerMasterFarewell,
-                                     (Callback)Area_AnswerMasterFarewell_801F2D28};
+                                     (Callback)Area_AnswerMeryleepFarewell};
 /* D_801F3B44 */
 Callback g_AreaSubStepHandlers[7] ALIGNED(4) = {(Callback)Area_ShrineCheckLeaderAndTiara,
                                                 (Callback)Area_ShrineWaitLeaderStop,

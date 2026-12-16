@@ -70,7 +70,7 @@ MATCH static void Area_AnswerPickRecordPair(void) {
 }
 
 /* func_801F2FEC */
-MATCH static void Area_AnswerSelectMessage_801F2FEC(void) {
+MATCH static void Area_AnswerCampMessage(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0x6C);
 }
 
@@ -534,15 +534,9 @@ u8 g_AreaSetupChain6[16] = {249, 14, 241, 2, 10, 208, 0, 0, 103, 253, 208, 0, 0,
 u8* g_AreaSetupLists[7] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2, g_AreaSetupChain3,
                            g_AreaSetupChain4, g_AreaSetupChain5, g_AreaSetupChain6};
 
-Callback g_AreaSteps[9] = {Area_AnswerSelectMessage,
-                           Area_SceneResumeAfterMessage,
-                           Area_AnswerPickRecordPair,
-                           Area_AnswerSelectMessage_801F2FEC,
-                           Area_RunSelectEventStep,
-                           Area_AnswerBreakCamp,
-                           Area_CloseTalk,
-                           Area_DesertCampTriggerStep2,
-                           Area_RunSubStep};
+Callback g_AreaSteps[9] = {Area_AnswerSelectMessage, Area_SceneResumeAfterMessage, Area_AnswerPickRecordPair,
+                           Area_AnswerCampMessage,   Area_RunSelectEventStep,      Area_AnswerBreakCamp,
+                           Area_CloseTalk,           Area_DesertCampTriggerStep2,  Area_RunSubStep};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

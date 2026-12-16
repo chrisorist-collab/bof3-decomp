@@ -1,10 +1,10 @@
 ["emi/world03/area136/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x38, source = "The switch table of func_801F3198: 14 jump targets of its jr dispatch." }
-Area_AnswerStartEvent_801F2C3C = { addr = 0x801F2C3C, type = "func", source = "idle selection starts a scene event" }
+Area_BoostAnswerEvent0 = { addr = 0x801F2C3C, type = "func", source = "idle selection starts a scene event" }
 Area_AnswerStartEvent = { addr = 0x801F2C94, type = "func", source = "Starts scene event 0x13 when the answer is idle and selects 1; the port's area 136 tails choice 19." }
 Area_AnswerPickMessageScript = { addr = 0x801F2CF0, type = "func", source = "choice selects the message and script variable" }
-Area_AnswerPickMessageScript_801F2D2C = { addr = 0x801F2D2C, type = "func", source = "choice selects the message and script variable" }
+Area_BoostAnswerMessage = { addr = 0x801F2D2C, type = "func", source = "choice selects the message and script variable" }
 Area_ActorWalkWhileWithinLimit = { addr = 0x801F2D68, type = "func", source = "While the actor y plus the y step of its facing is at most the scene limit table entry for g_SceneEventSelection << 16, sets script unk_07 to 1, starts the script walk toward facing 5 with Area_MoveActorRoute and backs the script cursor up by 2." }
 Area_BoostCounterSetCellCode51 = { addr = 0x801F2E08, type = "func", source = "area136 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_SpawnMember1Effect2 = { addr = 0x801F2E50, type = "func", source = "spawns effect 2 at party member 1" }

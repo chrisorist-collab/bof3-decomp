@@ -41,13 +41,13 @@ Area_DrawGradientWait = { addr = 0x801F4C34, type = "func", source = "draws the 
 Area_AngelTowerSkyCool = { addr = 0x801F4C90, type = "func", source = "Steps the cooling sky gradient for 121 frames and restores D_8014933A at the end." }
 Area_AngelTowerSkyWaitSound = { addr = 0x801F4D6C, type = "func", source = "Waits for script variable 0x32, then plays a sound; port routine as evidence" }
 Area_AngelTowerSkyDim = { addr = 0x801F4DC8, type = "func", source = "Draws the sky gradient with a shade that falls with the timer; port routine as evidence" }
-Area_DrawGradientWait_801F4F28 = { addr = 0x801F4F28, type = "func", source = "draws the gradient until the script variable reaches its value" }
+Area_AngelTowerSkyWaitTrail = { addr = 0x801F4F28, type = "func", source = "draws the gradient until the script variable reaches its value" }
 Area_AngelTowerSkyTrail = { addr = 0x801F4F88, type = "func", source = "Draws the sky and the closing trail; port routine as evidence" }
-Area_DrawGradientWait_801F5068 = { addr = 0x801F5068, type = "func", source = "draws the gradient until the script variable reaches its value" }
+Area_AngelTowerSkyWaitFlash = { addr = 0x801F5068, type = "func", source = "draws the gradient until the script variable reaches its value" }
 Area_AngelTowerSkyFlash = { addr = 0x801F50C4, type = "func", source = "Draws a white sky and plays two sounds; port routine as evidence" }
 Area_AngelTowerSkySpin = { addr = 0x801F5124, type = "func", source = "Holds the sky while the image turns; port routine as evidence" }
 Area_AngelTowerSkySpinFade = { addr = 0x801F51BC, type = "func", source = "Holds the sky while the image turns and fades; port routine as evidence" }
-Area_DrawGradientWait_801F527C = { addr = 0x801F527C, type = "func", source = "draws the gradient until the script variable reaches its value" }
+Area_AngelTowerSkyWaitWhiteOut = { addr = 0x801F527C, type = "func", source = "draws the gradient until the script variable reaches its value" }
 Area_AngelTowerSkyWhiteOut = { addr = 0x801F52D8, type = "func", source = "Draws an opaque white full-screen quad and plays a sound; port routine as evidence" }
 Area_AngelTowerShadePalette = { addr = 0x801F5388, type = "func", source = "Scales the 16-bit palette work area by a shade factor" }
 Area_DrawGradient = { addr = 0x801F5428, type = "func", source = "Draws a full-screen two-tone colour gradient quad." }

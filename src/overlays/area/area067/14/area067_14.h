@@ -43,7 +43,7 @@ void Area_Actor0StepRight(void);
 void Area_Actor1StepLeft(void);
 void Area_Actor1StepRight(void);
 void Area_AnswerPickMessageScript(void);
-void Area_AnswerPickMessageScript_801F3E7C(void);
+void Area_AnswerGorgeScript5(void);
 void Area_ClaimPartySlot0Type1(void);
 void Area_ClaimPartySlot0Type3(void);
 void Area_ClaimPartySlot0Type4(void);

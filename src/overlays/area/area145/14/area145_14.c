@@ -62,7 +62,7 @@ MATCH void Area_PlaySEOnAreaChange(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2E88 */
-MATCH static void Area_UpdateMode_801F2E88(void) {
+MATCH static void Area_RunBeamBarrier(void) {
     SYS_DISPATCH_BYTE(D_801F5454, SELF(Actor)->header.mode);
 }
 
@@ -242,7 +242,7 @@ MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 ang
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F389C */
-MATCH static void Area_UpdateMode_801F389C(void) {
+MATCH static void Area_RunLightPillar(void) {
     SYS_DISPATCH_BYTE(D_801F545C, SELF(Actor)->header.mode);
 }
 

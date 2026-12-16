@@ -15,7 +15,7 @@ MATCH static void Area_DoNothing(void) {
 }
 
 /* func_801F2C7C */
-MATCH static void Area_DispatchMode_801F2C7C(void) {
+MATCH static void Area_RunBeamMode(void) {
     SYS_DISPATCH_BYTE(D_801F407C, SELF(Actor)->header.mode);
 }
 
@@ -31,7 +31,7 @@ MATCH static void Area_WyndiaBasementBeamStart(void) {
 }
 
 /* func_801F2D18 */
-MATCH static void Area_DrawActorLightPillar_801F2D18(void) {
+MATCH static void Area_DrawMatrixPillar(void) {
     s32    pos[3];
     Actor* work = SELF(Actor);
 
@@ -253,7 +253,7 @@ MATCH static void Area_WyndiaBasementChoiceDestination(void) {
     }
 }
 
-Callback D_801F407C[2] = {Area_WyndiaBasementBeamStart, Area_DrawActorLightPillar_801F2D18};
+Callback D_801F407C[2] = {Area_WyndiaBasementBeamStart, Area_DrawMatrixPillar};
 
 /* D_801F4084 */
 Callback g_AreaModeHandlers[3] = {Area_WyndiaBasementBeamPlace, Area_WyndiaBasementBeamRise,

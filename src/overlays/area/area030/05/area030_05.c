@@ -52,22 +52,18 @@ static u8 s_ShopItemIcons[16] = {
 /* The work block: the four cells the handlers write and the two dispatch
  * indexes. Each cell is its own symbol at a 4-byte stride; every other byte is
  * unread padding. */
-static u8 s_ListCursor = 0;
-static u8 pad_800F723D = 0, pad_800F723E = 0, pad_800F723F = 0;
+static u8 s_ListCursor    ALIGNED(4)        = 0;
 /* D_800F7240 */
-static u8 s_ShopItemCount = 0;
-static u8 pad_800F7241 = 0, pad_800F7242 = 0, pad_800F7243 = 0;
-static u8 s_ListItemId = 0;
-static u8 pad_800F7245 = 0, pad_800F7246 = 0, pad_800F7247 = 0;
+static u8 s_ShopItemCount ALIGNED(4)        = 0;
+static u8 s_ListItemId    ALIGNED(4)        = 0;
 /* D_800F7248 */
-static u8 s_ShopDeclined = 0;
-static u8 pad_800F7249 = 0, pad_800F724A = 0, pad_800F724B = 0;
+static u8 s_ShopDeclined  ALIGNED(4)        = 0;
 /* D_800F724C */
-u8        s_ShopMode        = 0;
+u8 s_ShopMode             ALIGNED(4)        = 0;
 /* D_800F724D */
-u8        g_FishingShopStep = 0;
-u8        D_800F724E        = 0;
-u8        D_800F724F        = 0;
+u8                        g_FishingShopStep = 0;
+u8                        D_800F724E        = 0;
+u8                        D_800F724F        = 0;
 
 #define FISHING_SELECTED_TRADE g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor]]
 

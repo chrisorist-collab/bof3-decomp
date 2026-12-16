@@ -238,8 +238,7 @@ u8 g_AreaCameraScript1[4] = {239, 0, 0, 0};
 
 u8* g_AreaCameraScripts[2] = {g_AreaCameraScript0, g_AreaCameraScript1};
 
-Callback g_AreaSteps[4] = {Area_AnswerSelectValue, Area_AnswerSelectValue_801F2C44, Area_AnswerPickMessage,
-                           Area_AnswerPickReply};
+Callback g_AreaSteps[4] = {Area_AnswerSelectValue, Area_AnswerValueAlt, Area_AnswerPickMessage, Area_AnswerPickReply};
 
 u8 g_AreaSetupChain0[12] = {208, 0, 0, 17, 208, 8, 128, 15, 255, 0, 0, 0};
 

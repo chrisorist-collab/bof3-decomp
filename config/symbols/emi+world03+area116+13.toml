@@ -6,7 +6,7 @@ Area_AnswerEmitaiFee = { addr = 0x801F2C04, type = "func", source = "Checks g_Sa
 Area_AnswerMasterSubStep3 = { addr = 0x801F2C6C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerMasterSubStep5 = { addr = 0x801F2C9C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_AnswerDeclineLater = { addr = 0x801F2CCC, type = "func", source = "Answer callback: when the menu selection is armed shows MSG_AREA116_DECLINE_LATER and arms the master panel step, else clears the request." }
-Area_AnswerDeclineLater_801F2D10 = { addr = 0x801F2D10, type = "func", source = "Second copy of the answer callback for MSG_AREA116_DECLINE_LATER." }
+Area_AnswerDeclineLaterAlt = { addr = 0x801F2D10, type = "func", source = "Second copy of the answer callback for MSG_AREA116_DECLINE_LATER." }
 Area_EnterWyndiaTeleporter = { addr = 0x801F2D54, type = "func", source = "warps to the Wyndia basement teleporter" }
 Area_ActorRunAreaStep = { addr = 0x801F2D80, type = "func", source = "Clears the work byte 0x48 and frees the palette fade target of the current g_Self." }
 Area_TestStepTrigger = { addr = 0x801F2DB4, type = "func", source = "Returns 1 and runs script entry 0 when the party leader steps into the trigger band: x tile 70 to 72, y tile from AREA_STEP_TRIGGER_ROW for 3 rows, facing up-left or direction 6 or 7, with scene flag 0x33 set and g_GameCellType equal to 2; clears g_ScriptVars[0] first." }

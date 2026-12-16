@@ -3,8 +3,8 @@ g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EM
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x7C, source = "The switch table of Area_BreakCampEvent: 31 jump targets of its jr dispatch." }
 Area_AnswerSelectMessage = { addr = 0x801F2C80, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
 Area_SceneResumeAfterMessage = { addr = 0x801F2CA8, type = "func", source = "Clears the message request; when the menu selection is idle sets the script-active flag, g_ScenarioState.state_04 to 1 and step_05 to 0x14." }
-Area_AnswerPickRecordPair_801F2CFC = { addr = 0x801F2CFC, type = "func", source = "choice selects two record bytes" }
-Area_AnswerSelectMessage_801F2D54 = { addr = 0x801F2D54, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
+Area_AnswerPickRecordPair = { addr = 0x801F2CFC, type = "func", source = "choice selects two record bytes" }
+Area_AnswerCampMessage = { addr = 0x801F2D54, type = "func", source = "WORLD_SELECT_ANSWER_MESSAGE macro" }
 Area_RunSelectEventStep = { addr = 0x801F2D7C, type = "func", source = "calls Area_WorldMapSelectEventStep" }
 Area_AnswerBreakCamp = { addr = 0x801F2DBC, type = "func", source = "Answer callback for breaking desert camp: choice 1 starts event 0x36 step 0x1E (return to Oasis); choice 2 resumes scenario step 1." }
 Area_CloseTalk = { addr = 0x801F2E44, type = "func", source = "Reactivates the script (Game_SetScriptActive), clears the current actor's ACTOR_FLAG_INTERACTION_PENDING bit and advances its counter at 0x7E." }

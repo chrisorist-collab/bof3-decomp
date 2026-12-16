@@ -6,9 +6,9 @@ Area_DragnierFadeWhenSettled = { addr = 0x801F2CA4, type = "func", source = "whe
 Area_DragnierWaitPanes = { addr = 0x801F2CFC, type = "func", source = "waits for the panes to stop stepping" }
 Area_DragnierRestoreDrawFlags = { addr = 0x801F2D44, type = "func", source = "puts the saved draw flags back" }
 Area_AdvanceMode = { addr = 0x801F2D70, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_AdvanceMode_801F2D90 = { addr = 0x801F2D90, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_AdvanceMode_801F2DB0 = { addr = 0x801F2DB0, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_AdvanceMode_801F2DD0 = { addr = 0x801F2DD0, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DragnierAdvanceMode5 = { addr = 0x801F2D90, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DragnierAdvanceMode6 = { addr = 0x801F2DB0, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DragnierAdvanceMode7 = { addr = 0x801F2DD0, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_DragnierEndPanes = { addr = 0x801F2DF0, type = "func", source = "Clears the pane effect actor and resets g_ScenarioState.timer to 0." }
 Area_DragnierInitPanes = { addr = 0x801F2E18, type = "func", source = "Seeds the six g_LightRows, assigns their five projected points, and computes the six star midpoints." }
 Area_DragnierFadePanes = { addr = 0x801F30CC, type = "func", source = "Sets the six live panes to the fading case; port routine as evidence" }

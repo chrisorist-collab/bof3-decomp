@@ -68,7 +68,7 @@ MATCH static void Area_ClearActor(void) {
 }
 
 /* func_801F2D3C */
-MATCH static void Area_ClearActor_801F2D3C(void) {
+MATCH static void Area_SpinClearActor(void) {
     Actor_Clear();
 }
 
@@ -233,7 +233,7 @@ static const Callback s_SpinEffectModeHandlers[4] = {
     Area_StartSpinEffect,
     Area_TurnSpinEffect,
     Area_ClearActor,
-    Area_ClearActor_801F2D3C,
+    Area_SpinClearActor,
 };
 
 /* Per-effect signed deltas passed to Area_ZubloRingDrawSegment. */

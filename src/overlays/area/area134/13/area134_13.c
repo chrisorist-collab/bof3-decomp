@@ -274,7 +274,7 @@ MATCH static void Area_Row0CaughtLeader(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3560 */
-MATCH static void Area_UpdateMode_801F3560(void) {
+MATCH static void Area_Row1RunMode(void) {
     SYS_DISPATCH_BYTE(D_801F57A4, SELF(Actor)->header.mode);
 }
 
@@ -283,10 +283,10 @@ MATCH static void Area_BlackShipAmmoniteRow1EnterMode1(void) {
     Area_EnterMode1();
 }
 
-/* Area_StepSceneModes_801F35D4 */
-/* Area_StepSceneModes_801F35D4 */
+/* Area_Row1StepSceneModes */
+/* Area_Row1StepSceneModes */
 /* func_801F35D4 */
-MATCH static void Area_StepSceneModes_801F35D4(void) {
+MATCH static void Area_Row1StepSceneModes(void) {
     Actor* work;
 
     AREA_STEP_SCENE_MODES(work);
@@ -472,20 +472,20 @@ MATCH static void Area_Row1CountSteps(void) {
 }
 
 /* func_801F3D38 */
-MATCH static void Area_DoNothing_801F3D38(void) {
+MATCH static void Area_Row1DoNothing(void) {
 }
 
 /* func_801F3D40 */
-MATCH static void Area_DoNothing_801F3D40(void) {
+MATCH static void Area_Row1DoNothing2(void) {
 }
 
 /* func_801F3D48 */
-MATCH static void Area_ClearActor_801F3D48(void) {
+MATCH static void Area_Row1ClearActor(void) {
     Actor_Clear();
 }
 
 /* func_801F3D68 */
-MATCH static void Area_ClearActor_801F3D68(void) {
+MATCH static void Area_Row1ClearActor2(void) {
     Actor_Clear();
 }
 
@@ -620,13 +620,13 @@ MATCH static void Area_ChaserPauseWait(void) {
 }
 
 /* func_801F41B0 */
-MATCH static void Area_ClearActor_801F41B0(void) {
+MATCH static void Area_ChaserClearActor(void) {
     Actor_Clear();
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F41D0 */
-MATCH static void Area_UpdateMode_801F41D0(void) {
+MATCH static void Area_RunQuadEmitter(void) {
     SYS_DISPATCH_BYTE(D_801F581C, SELF(Actor)->header.mode);
 }
 
@@ -667,7 +667,7 @@ MATCH static void Area_QuadEmitterEnd(void) {
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F4344 */
-MATCH static void Area_UpdateMode_801F4344(void) {
+MATCH static void Area_RunZubloRing(void) {
     SYS_DISPATCH_BYTE(D_801F5828, SELF(Actor)->header.mode);
 }
 
@@ -707,13 +707,13 @@ MATCH void Area_ZubloRingFade(void) {
 }
 
 /* func_801F453C */
-MATCH static void Area_ClearActor_801F453C(void) {
+MATCH static void Area_ZubloRingClearActor(void) {
     Actor_Clear();
 }
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F455C */
-MATCH static void Area_UpdateMode_801F455C(void) {
+MATCH static void Area_RunAmmoniteSpin(void) {
     SYS_DISPATCH_BYTE(D_801F5838, SELF(Actor)->header.mode);
 }
 
@@ -758,12 +758,12 @@ MATCH void Area_TurnSpinEffect(void) {
 }
 
 /* func_801F46AC */
-MATCH static void Area_ClearActor_801F46AC(void) {
+MATCH static void Area_AmmoniteClearActor(void) {
     Actor_Clear();
 }
 
 /* func_801F46CC */
-MATCH static void Area_ClearActor_801F46CC(void) {
+MATCH static void Area_AmmoniteClearActor2(void) {
     Actor_Clear();
 }
 
@@ -955,7 +955,7 @@ Callback g_AreaModeHandlers[24] = {Area_BlackShipAmmoniteEnterMode1,
                                    Area_ChaserResolveEscape,
                                    Area_Row0CaughtLeader};
 Callback D_801F57A4[24]         = {Area_BlackShipAmmoniteRow1EnterMode1,
-                                   Area_StepSceneModes_801F35D4,
+                                   Area_Row1StepSceneModes,
                                    Area_Row1AdvanceMode3,
                                    Area_Row1TestCaughtMode4,
                                    Area_Row1AdvanceMode5,
@@ -973,17 +973,17 @@ Callback D_801F57A4[24]         = {Area_BlackShipAmmoniteRow1EnterMode1,
                                    Area_Row1HoldThenMode17,
                                    Area_BlackShipAmmoniteRow1StepDownToMode18,
                                    Area_Row1CountSteps,
-                                   Area_DoNothing_801F3D38,
-                                   Area_DoNothing_801F3D40,
-                                   Area_ClearActor_801F3D48,
-                                   Area_ClearActor_801F3D68,
+                                   Area_Row1DoNothing,
+                                   Area_Row1DoNothing2,
+                                   Area_Row1ClearActor,
+                                   Area_Row1ClearActor2,
                                    Area_Row1CaughtLeader};
 Callback D_801F5804[5] = {Area_WaitPressRight, Area_ChaserRollWatch, Area_ChaserWatchInput, Area_ChaserPauseWait,
-                          Area_ClearActor_801F41B0};
+                          Area_ChaserClearActor};
 
 s32 D_801F5818 = 0;
 
 Callback D_801F581C[3] = {Area_QuadEmitterInit, Area_QuadEmitterRun, Area_QuadEmitterEnd};
-Callback D_801F5828[4] = {Area_ZubloRingStart, Area_ZubloRingGrow, Area_ZubloRingFade, Area_ClearActor_801F453C};
-Callback D_801F5838[4] = {Area_BlackShipAmmoniteSeedVelocity, Area_TurnSpinEffect, Area_ClearActor_801F46AC,
-                          Area_ClearActor_801F46CC};
+Callback D_801F5828[4] = {Area_ZubloRingStart, Area_ZubloRingGrow, Area_ZubloRingFade, Area_ZubloRingClearActor};
+Callback D_801F5838[4] = {Area_BlackShipAmmoniteSeedVelocity, Area_TurnSpinEffect, Area_AmmoniteClearActor,
+                          Area_AmmoniteClearActor2};

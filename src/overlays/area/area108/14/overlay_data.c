@@ -2,7 +2,7 @@
 
 /* D_801F5718 */
 Callback g_AreaStepHandlers[4] ALIGNED(4) = {(Callback)Area_AdvanceActorStepOp, (Callback)Area_ExpandQuadRun,
-                                             (Callback)Area_AdvanceActorStepOp_801F4108, (Callback)Area_ExpandQuadEnd};
+                                             (Callback)Area_ExpandQuadAdvance, (Callback)Area_ExpandQuadEnd};
 u8       D_801F5728[1728] ALIGNED(4)      = {
     0x12, 0x32, 0x6C, 0x00, 0x00, 0x0B, 0x80, 0x0C, 0x01, 0x02, 0x07, 0x00, 0x0C, 0x0C, 0x6C, 0x00, 0x00, 0x13, 0x80,
     0x32, 0x01, 0x02, 0x03, 0x00, 0x01, 0x0B, 0x6C, 0x00, 0x00, 0x4C, 0x80, 0x06, 0x01, 0x02, 0x07, 0x00, 0x4D, 0x06,
@@ -186,7 +186,7 @@ Callback  D_801F62DC[19] ALIGNED(4) = {(Callback)Area_ChoiceSetStoryFlag,
                                        (Callback)Area_ClearScriptVar1Pair3,
                                        (Callback)Area_ZombieDragonPlaceScene,
                                        (Callback)Area_PlaceActor,
-                                       (Callback)Area_PlaceActor_801F4998,
+                                       (Callback)Area_ZombieDragonPlaceActor,
                                        (Callback)Area_PickScriptByFlags,
                                        (Callback)Area_SetFlagForSlot5Leader,
                                        (Callback)Area_RunSubStep,

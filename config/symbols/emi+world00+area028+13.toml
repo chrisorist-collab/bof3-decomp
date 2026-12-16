@@ -12,7 +12,7 @@ Area_FindFreeRingSlot = { addr = 0x801F3004, type = "func", source = "first work
 Area_RingUpdateDots = { addr = 0x801F3060, type = "func", source = "Shrinks and draws active roof ring particles and spawns replacements." }
 Area_RingDrawFan = { addr = 0x801F318C, type = "func", source = "Projects the 32-vertex Gouraud triangle fan for the manor roof ring." }
 Area_DoNothing = { addr = 0x801F3414, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
-Area_DoNothing_801F341C = { addr = 0x801F341C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+Area_DoNothing2 = { addr = 0x801F341C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_SpawnRingEffect = { addr = 0x801F3424, type = "func", source = "Spawns the McNeil Manor roof ring effect actor at the rooftop point." }
 g_AreaExits = { addr = 0x801F34B4, type = "u8", size = 0x3C, source = "Exit records of the area program, 12 bytes each, read by Area_RequestLinkAtCell through AreaLoad.exits." }
 g_AreaUnk2C = { addr = 0x801F34F0, type = "u8", size = 0x78, source = "AreaLoad.unk_2C records for McNeil Manor Roof." }

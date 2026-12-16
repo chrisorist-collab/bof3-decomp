@@ -1083,7 +1083,7 @@ MATCH static void Area_LighthouseSpawnType4AtMember2(void) {
 }
 
 /* func_801F5F04 */
-MATCH static void Area_LighthouseSpawnType4AtMember0_801F5F04(void) {
+MATCH static void Area_LighthouseSpawnType4AtMember0Alt(void) {
     Area_ClaimPartyActor(0, D_801F62EC, 4);
 }
 
@@ -1093,7 +1093,7 @@ MATCH static void Area_LighthouseSpawnType1AtMember0(void) {
 }
 
 /* func_801F6004 */
-MATCH static void Area_LighthouseSpawnType3AtMember0_801F6004(void) {
+MATCH static void Area_LighthouseSpawnType3AtMember0Alt(void) {
     Area_ClaimPartyActor(0, D_801F6B58, 3);
 }
 
@@ -1379,9 +1379,9 @@ Callback g_AreaSteps[23] = {UI_MessageAnswerSetFromAnswerMessages,
                             Area_ResetCameraOffsetY,
                             Area_LighthouseSpawnType4AtMember1,
                             Area_LighthouseSpawnType4AtMember2,
-                            Area_LighthouseSpawnType4AtMember0_801F5F04,
+                            Area_LighthouseSpawnType4AtMember0Alt,
                             Area_LighthouseSpawnType1AtMember0,
-                            Area_LighthouseSpawnType3AtMember0_801F6004,
+                            Area_LighthouseSpawnType3AtMember0Alt,
                             Area_LighthouseInitActor4A,
                             Area_LighthouseInitActor4C,
                             Area_LighthouseStepJump,

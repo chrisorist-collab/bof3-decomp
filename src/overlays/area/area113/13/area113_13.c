@@ -38,7 +38,7 @@ MATCH static void Area_AnswerMasterFarewell(void) {
 }
 
 /* func_801F2D04 */
-MATCH static void Area_AnswerMasterFarewell_801F2D04(void) {
+MATCH static void Area_AnswerFarewell(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA113_MASTER_FAREWELL);
 }
 
@@ -79,7 +79,7 @@ Callback g_AreaSteps[5] = {
     Area_AnswerMasterSubStep3,
     Area_AnswerMasterSubStep5,
     Area_AnswerMasterFarewell,
-    Area_AnswerMasterFarewell_801F2D04,
+    Area_AnswerFarewell,
 };
 
 /* D_801F2DCC */

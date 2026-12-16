@@ -42,7 +42,7 @@ MATCH static void Area_AnswerDeclineLater(void) {
 }
 
 /* func_801F2D10 */
-MATCH static void Area_AnswerDeclineLater_801F2D10(void) {
+MATCH static void Area_AnswerDeclineLaterAlt(void) {
     WORLD_ARM_ANSWER_MESSAGE(MSG_AREA116_DECLINE_LATER);
 }
 
@@ -127,7 +127,7 @@ u8 g_AreaSetupChain0[12] = {208, 0, 255, 255, 208, 8, 128, 26, 255, 0, 0, 0};
 u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
 
 Callback g_AreaSteps[5] = {Area_AnswerEmitaiFee, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
-                           Area_AnswerDeclineLater, Area_AnswerDeclineLater_801F2D10};
+                           Area_AnswerDeclineLater, Area_AnswerDeclineLaterAlt};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

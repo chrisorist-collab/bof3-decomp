@@ -43,7 +43,7 @@ Area_ActorStopMoving = { addr = 0x801F5108, type = "func", source = "Zeroes the 
 Area_ActorTurnByPad = { addr = 0x801F5140, type = "func", source = "Turns the task facing by the held pad direction: down reverses it, right steps it forward, left steps it back; returns 0 when no direction is held." }
 Area_UpdatePanelRun = { addr = 0x801F51F0, type = "func", source = "Sets the panel step counter (g_Game.current u.field.counter_11C) to 4 while the run button (WORLD_INPUT_RUN) is held and the actor's byte 0x0B is under 0x40, and to 3 otherwise." }
 Area_UpdateRunGauge = { addr = 0x801F5254, type = "func", source = "Steps the run gauge (byte 0x0B of g_Self, 0 to 0x40) once the re-arm timer at byte 0x0A is spent: while g_InputMasks[WORLD_INPUT_RUN] is held in g_PadStates[0].held it adds 1 per frame and at 0x40 re-arms the timer to 0x1E; on release it lowers the gauge by 3, 2 or 1 for levels from 0x31, from 0x21 and below, halved when header.step (byte 0x02) is nonzero." }
-Area_UpdateMode_801F53D4 = { addr = 0x801F53D4, type = "func", source = "dispatch table indexed by the actor header.mode" }
+Area_RunTorchMode = { addr = 0x801F53D4, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_TorchGaugeDrawBar = { addr = 0x801F5418, type = "func", source = "torch gauge bar quad" }
 Area_TorchGaugeDrawSprite = { addr = 0x801F555C, type = "func", source = "torch gauge sprite" }
 Area_TorchGaugeUpdate = { addr = 0x801F564C, type = "func", source = "updates the gauge while the script is idle" }

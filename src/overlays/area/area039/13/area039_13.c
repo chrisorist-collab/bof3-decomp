@@ -59,7 +59,7 @@ MATCH static void Area_SetCellCodes(void) {
 }
 
 /* func_801F2E54 */
-MATCH static void Area_SetCellCodes_801F2E54(void) {
+MATCH static void Area_BlockCellCodes(void) {
     Area_CellSetCode(88, 13, 0x50);
     Area_CellSetCode(89, 13, 0x50);
 }
@@ -69,7 +69,7 @@ MATCH static void Area_DoNothing(void) {
 }
 
 /* func_801F2E94 */
-MATCH static void Area_DoNothing_801F2E94(void) {
+MATCH static void Area_DoNothing2(void) {
 }
 
 /* func_801F2E9C */
@@ -629,21 +629,11 @@ AreaDefRow g_AreaDefRows[3] = {
 
 u8 g_AreaRoutePoints[8] = {252, 255, 252, 255, 0, 0, 0, 0};
 
-Callback g_AreaAreaScripts[15] = {Area_RunSubStep,
-                                  Area_SetCameraZOffset,
-                                  Area_ResetCameraOffsetZ,
-                                  Area_CastleSpawnEffectActor,
-                                  Area_ClearCellCodes,
-                                  Area_SetCellCodes,
-                                  Area_SetCellCodes_801F2E54,
-                                  Area_DoNothing,
-                                  Area_DoNothing_801F2E94,
-                                  Area_PauseBGM,
-                                  Area_PlayMusic,
-                                  Area_LockScroll,
-                                  Area_GivePassport,
-                                  Area_FadeOutMusic,
-                                  Area_CastleCheckLeaderRei};
+Callback g_AreaAreaScripts[15] = {
+    Area_RunSubStep,     Area_SetCameraZOffset, Area_ResetCameraOffsetZ,  Area_CastleSpawnEffectActor,
+    Area_ClearCellCodes, Area_SetCellCodes,     Area_BlockCellCodes,      Area_DoNothing,
+    Area_DoNothing2,     Area_PauseBGM,         Area_PlayMusic,           Area_LockScroll,
+    Area_GivePassport,   Area_FadeOutMusic,     Area_CastleCheckLeaderRei};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

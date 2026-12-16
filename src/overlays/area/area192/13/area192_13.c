@@ -5,12 +5,12 @@
 #include "overlays/area/shared/Area_AnswerMessage.inc.c"
 
 /* func_801F2CFC */
-MATCH static void Area_AnswerPickRecordPair_801F2CFC(void) {
+MATCH static void Area_AnswerPickRecordPair(void) {
     AREA_ANSWER_PICK_RECORD_PAIR(D_801F380C, D_801F380D);
 }
 
 /* func_801F2D54 */
-MATCH static void Area_AnswerSelectMessage_801F2D54(void) {
+MATCH static void Area_AnswerCampMessage(void) {
     WORLD_SELECT_ANSWER_MESSAGE(0xFFFF, 0x6C);
 }
 
@@ -253,8 +253,8 @@ u8* g_AreaSetupLists[7] = {g_AreaSetupChain0,     g_AreaSetupChain1, g_AreaSetup
 
 Callback g_AreaSteps[7] = {Area_AnswerSelectMessage,
                            Area_SceneResumeAfterMessage,
-                           Area_AnswerPickRecordPair_801F2CFC,
-                           Area_AnswerSelectMessage_801F2D54,
+                           Area_AnswerPickRecordPair,
+                           Area_AnswerCampMessage,
                            Area_RunSelectEventStep,
                            Area_AnswerBreakCamp,
                            Area_CloseTalk};
