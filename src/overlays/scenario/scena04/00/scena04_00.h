@@ -158,7 +158,6 @@ extern s32           g_SceneRayFifthEndX;
 extern s32           g_SceneRayFifthEndY;
 /* D_801FA358 */
 extern s32           g_SceneRayFifthEndZ;
-FAKE_ALIAS_DECL(u8 g_PartyFieldOrder);
 FAKE_ALIAS_DECL(u8 D_80144F5B);
 FAKE_ALIAS_DECL(u8 D_80144F5C);
 FAKE_ALIAS_DECL(u8 D_80144F5F);

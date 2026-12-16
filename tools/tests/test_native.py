@@ -1051,3 +1051,70 @@ def test_interior_offset_macros_do_not_clobber_header_macros(tmp_path) -> None:
             f"#undef NATIVE_DATA_MACRO_{sym}\n"
             f"#endif\n"
         ) in wrapper
+
+
+def test_bss_alias_widths_match_fake_alias_decls(tmp_path) -> None:
+    import re
+    import subprocess
+
+    from build.native import emit_host_psyq_headers
+
+    root = repo_layout().root
+    bss = (root / "include/match/bss_aliases.h").read_text(encoding="utf-8")
+    aliases = {
+        m.group(1): m.group(2).strip()
+        for m in re.finditer(r"^\s*#\s*define\s+([A-Za-z_]\w*)\s+(.+)$", bss, re.M)
+        if m.group(1) != "MATCH_BSS_ALIASES_H"
+    }
+    decls: dict[str, set[str]] = {}
+    for path in list(root.glob("src/**/*.[ch]")) + list(root.glob("include/**/*.h")):
+        if "psyq/" in path.as_posix():
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for m in re.finditer(r"FAKE_ALIAS_DECL\(\s*([^)]+)\)", text):
+            inner = " ".join(m.group(1).split())
+            dm = re.match(
+                r"^(?:const\s+|volatile\s+)*([A-Za-z_][\w\s\*]*?)\s*\b([A-Za-z_]\w*)\s*(\[[^\]]*\])?$",
+                inner,
+            )
+            if dm and not dm.group(3) and dm.group(2) in aliases:
+                decls.setdefault(dm.group(2), set()).add(dm.group(1).strip())
+
+    assert decls, "expected scalar FAKE_ALIAS_DECL entries matching bss_aliases.h"
+    psyq = tmp_path / "psyq"
+    emit_host_psyq_headers(root, psyq)
+    lines = [
+        '#include "game.h"',
+        '#include "engine/slus/slus.h"',
+        '#include "engine/game/00/game_00.h"',
+        '#include "match/bss_aliases.h"',
+        "extern u8 g_SaveCardDirectory[256];",
+    ]
+    idx = 0
+    for name in sorted(decls):
+        for typ in sorted(decls[name]):
+            lines.append(
+                f"typedef char check_{idx}_{name}[(sizeof({typ}) == sizeof({name})) ? 1 : -1];"
+            )
+            idx += 1
+    src = tmp_path / "check_bss_widths.c"
+    src.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    res = subprocess.run(
+        [
+            "cc",
+            "-std=gnu90",
+            "-DTARGET_PSX=0",
+            "-D_LANGUAGE_C",
+            "-DLANGUAGE_C",
+            f"-I{root / 'include'}",
+            f"-I{root / 'src'}",
+            "-isystem",
+            str(psyq),
+            "-fsyntax-only",
+            str(src),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert res.returncode == 0, res.stderr

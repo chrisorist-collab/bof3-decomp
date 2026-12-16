@@ -315,7 +315,7 @@ extern u32           g_AreaCellPackets[BYTE_VALUE_COUNT];
 /* D_80143E70 */
 extern struct XF_HDR g_LogoHeader;
 FAKE_ALIAS_DECL(s16 g_ScrollHeight[SCROLL_HEIGHT_SLOTS]); /* low half (+2) of the big-endian 0x80143F84 scroll word */
-FAKE_ALIAS_DECL(s32 D_80144967);
+FAKE_ALIAS_DECL(u8 D_80144967);
 /* Retail data D_80145000-D_80146FFF (one declaration each). */
 FAKE_ALIAS_DECL(s32 D_80145030);
 /* D_80145990 */

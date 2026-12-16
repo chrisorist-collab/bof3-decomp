@@ -279,7 +279,7 @@
     /* g_Battle */
   #define D_801462E7                    (g_Battle.cursor.gene.column)
   #define D_801462E8                    (g_Battle.flags)
-  #define D_801462EC                    (g_Battle.scroll_dir)
+  #define D_801462EC                    (*(u32_alias*)&g_Battle.scroll_dir)
   #define D_801463B2                    (g_Battle.level)
   #define D_801463B4                    (g_Battle.level_shown)
   #define D_801463BA                    (g_Battle.preemptive_turn_active)
@@ -298,9 +298,9 @@
   #define D_80146260                    (g_Game.gather.active)
   #define D_80146261                    (g_Game.gather.mode)
   #define D_80146262                    (g_Game.gather.member_index)
-  #define D_80146264                    (g_Game.gather.origin_x.part.fraction)
+  #define D_80146264                    (g_Game.gather.origin_x.fixed)
   #define D_80146266                    (g_Game.gather.origin_x.part.integer)
-  #define D_80146268                    (g_Game.gather.origin_y.part.fraction)
+  #define D_80146268                    (g_Game.gather.origin_y.fixed)
   #define D_8014626A                    (g_Game.gather.origin_y.part.integer)
     /* g_ScratchPad */
   #define g_ScratchEntryWord            (g_ScratchPad.cells.halves[1])

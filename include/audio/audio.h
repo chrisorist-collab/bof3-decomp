@@ -48,7 +48,8 @@ typedef struct SndXAState {
     u8     play_status;                      /* 0x23 - D_8014682F */
     u8     cd_volume;                        /* 0x24 - g_SndCDVolume */
     u8     pad_25;                           /* 0x25 */
-    u16    seek_done;                        /* 0x26 - D_80146832 */
+    s8     seek_done;                        /* 0x26 - D_80146832 */
+    u8     pad_27;                           /* 0x27 */
     u8     filter_file;                      /* 0x28 - g_SndXAFilterFile */
     u8     filter_channel;                   /* 0x29 - g_SndXAFilterChannel */
     u8     pad_2A[SND_XA_PAD_2A_BYTES];      /* 0x2A */
