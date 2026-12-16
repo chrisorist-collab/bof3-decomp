@@ -1953,8 +1953,6 @@
     "0x80146908":{"addr":2148821256,"field":"g_Actors[0].walk_dest_x","parent":"g_Actors","symbol":"g_ActorWalkDestX"},
     "0x8014690C":{"addr":2148821260,"field":"g_Actors[0].walk_dest_y","parent":"g_Actors","symbol":"g_ActorWalkDestY"},
     "0x80146910":{"addr":2148821264,"field":"g_Actors[0].best_dist_sq","parent":"g_Actors","symbol":"D_80146910"},
-    "0x80146914":{"addr":2148821268,"field":"g_Actors[0].ext.bounds.half_width","parent":"g_Actors","symbol":"D_80146914"},
-    "0x80146916":{"addr":2148821270,"field":"g_Actors[0].ext.bounds.half_height","parent":"g_Actors","symbol":"D_80146916"},
     "0x80146918":{"addr":2148821272,"field":"g_Actors[0].roll_90","parent":"g_Actors","symbol":"D_80146918"},
     "0x8014691A":{"addr":2148821274,"field":"g_Actors[0].fish_row","parent":"g_Actors","symbol":"D_8014691A"},
     "0x80146920":{"addr":2148821280,"field":"g_Actors[1]","parent":"g_Actors","symbol":"D_80146920"},

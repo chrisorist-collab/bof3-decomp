@@ -232,6 +232,56 @@ MATCH static void Battle_GeneLeftListOpen(void) {
     }
 }
 
+/* Battle gene list cursor bounds: three visible rows per page, ten pages on the right list. */
+#define CURSOR_INDEX_MAX 2
+#define CURSOR_PAGE_MAX  9
+#define CURSOR_PAGE_STEP 3
+#define CURSOR_TOTAL_MAX 10
+
+/* Steps a 3-row-per-page gene-list cursor (col_lval/row_lval) on D-pad/L1/R1 and plays the move cue if it moved. */
+#define BATTLE_STEP_GENE_PAGE_CURSOR(col_lval, row_lval, col_var, row_var, sum_var, input, page_max, check_sum_expr) \
+    (col_var) = (col_lval);                                                                                          \
+    (row_var) = (row_lval);                                                                                          \
+    (sum_var) = (col_var) + (row_var);                                                                               \
+    if ((input) & PADLup) {                                                                                          \
+        if ((col_var) + (row_var) > 0) {                                                                             \
+            if ((col_var) == 0) {                                                                                    \
+                (row_lval) = (row_var) - 1;                                                                          \
+            }                                                                                                        \
+            if ((col_var) > 0) {                                                                                     \
+                (col_lval) = (col_var) - 1;                                                                          \
+            }                                                                                                        \
+        }                                                                                                            \
+    } else if ((input) & PADL1) {                                                                                    \
+        if ((row_var) >= CURSOR_PAGE_STEP) {                                                                         \
+            (row_lval) = (row_var) - CURSOR_PAGE_STEP;                                                               \
+        } else if ((row_var) == 0) {                                                                                 \
+            (col_lval) = 0;                                                                                          \
+        } else {                                                                                                     \
+            (row_lval) = 0;                                                                                          \
+        }                                                                                                            \
+    } else if ((input) & PADLdown) {                                                                                 \
+        if ((col_var) + (row_var) < (page_max) + 2) {                                                                \
+            if ((col_var) == CURSOR_INDEX_MAX) {                                                                     \
+                (row_lval) = (row_var) + 1;                                                                          \
+            }                                                                                                        \
+            if ((col_var) < CURSOR_INDEX_MAX) {                                                                      \
+                (col_lval) = (col_var) + 1;                                                                          \
+            }                                                                                                        \
+        }                                                                                                            \
+    } else if ((input) & PADR1) {                                                                                    \
+        if ((row_var) == (page_max)) {                                                                               \
+            (col_lval) = CURSOR_INDEX_MAX;                                                                           \
+        } else if ((row_var) + (col_var) + CURSOR_PAGE_STEP < (page_max) + 1) {                                      \
+            (row_lval) = (row_var) + CURSOR_PAGE_STEP;                                                               \
+        } else {                                                                                                     \
+            (row_lval) = (page_max);                                                                                 \
+        }                                                                                                            \
+    }                                                                                                                \
+    if ((check_sum_expr) != (sum_var)) {                                                                             \
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));                                                                   \
+    }
+
 /* func_800A4D3C */
 MATCH static void Battle_GeneLeftListPick(void) {
     /* FAKE: retail keeps the cursor pair base in a2 for every access; cse folds the +2 word into
@@ -277,48 +327,8 @@ MATCH static void Battle_GeneLeftListPick(void) {
     cursor_words = (u16*)&g_UIPanelTasks[18].u.battle;
     /* FAKE: hides the constant base from cse so the row word stays 2(a2). */
     FAKE_OPAQUE(cursor_words);
-    cursor_col   = cursor_words[0];
-    cursor_row   = cursor_words[1];
-    cursor_total = cursor_col + cursor_row;
-
-    if (input & PADLup) {
-        if (cursor_col + cursor_row > 0) {
-            if (cursor_col == 0) {
-                cursor_words[1] = cursor_row - 1;
-            }
-            if (cursor_col > 0) {
-                cursor_words[0] = cursor_col - 1;
-            }
-        }
-    } else if (input & PADL1) {
-        if (cursor_row >= 3) {
-            cursor_words[1] = cursor_row - 3;
-        } else if (cursor_row == 0) {
-            cursor_words[0] = 0;
-        } else {
-            cursor_words[1] = 0;
-        }
-    } else if (input & PADLdown) {
-        if (cursor_col + cursor_row < 5) {
-            if (cursor_col == 2) {
-                cursor_words[1] = cursor_row + 1;
-            }
-            if (cursor_col < 2) {
-                cursor_words[0] = cursor_col + 1;
-            }
-        }
-    } else if (input & PADR1) {
-        if (cursor_row == 3) {
-            cursor_words[0] = 2;
-        } else if (cursor_row + cursor_col + 3 < 4) {
-            cursor_words[1] = cursor_row + 3;
-        } else {
-            cursor_words[1] = 3;
-        }
-    }
-    if (LOH(g_BattleTargetCursorCol) + D_801485CA != cursor_total) {
-        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-    }
+    BATTLE_STEP_GENE_PAGE_CURSOR(cursor_words[0], cursor_words[1], cursor_col, cursor_row, cursor_total, input, 3,
+                                 LOH(g_BattleTargetCursorCol) + D_801485CA);
 }
 
 /* Four-byte battle slot entries: the gate byte at +0x03 skips the entry, the three
@@ -653,13 +663,6 @@ MATCH static void Battle_GeneRightListOpen(void) {
     }
 }
 
-/* Battle menu cursor bounds: the index runs over the three rows of a page and the page over ten pages of three rows;
- * the target's own header declares none of them under these names. */
-#define CURSOR_INDEX_MAX 2
-#define CURSOR_PAGE_MAX  9
-#define CURSOR_PAGE_STEP 3
-#define CURSOR_TOTAL_MAX 10
-
 /* func_800A5AE4 */
 MATCH static void Battle_GeneRightListPick(void) {
     s16 cursor_index;
@@ -699,47 +702,8 @@ MATCH static void Battle_GeneRightListPick(void) {
     cursor = &g_UIPanelTasks[19].u.battle;
     /* FAKE: hides the constant base from cse; with the pin it keeps 2(a2) (pure-C best 72.73%). */
     FAKE_OPAQUE(cursor);
-    cursor_index = cursor->cursor;
-    cursor_page  = cursor->row_base;
-    cursor_sum   = cursor_index + cursor_page;
-    if (input & PADLup) {
-        if (cursor_index + cursor_page > 0) {
-            if (cursor_index == 0) {
-                cursor->row_base = cursor_page - 1;
-            }
-            if (cursor_index > 0) {
-                cursor->cursor = cursor_index - 1;
-            }
-        }
-    } else if (input & PADL1) {
-        if (cursor_page >= CURSOR_PAGE_STEP) {
-            cursor->row_base = cursor_page - CURSOR_PAGE_STEP;
-        } else if (cursor_page == 0) {
-            cursor->cursor = 0;
-        } else {
-            cursor->row_base = 0;
-        }
-    } else if (input & PADLdown) {
-        if (cursor_index + cursor_page < CURSOR_TOTAL_MAX + 1) {
-            if (cursor_index == CURSOR_INDEX_MAX) {
-                cursor->row_base = cursor_page + 1;
-            }
-            if (cursor_index < CURSOR_INDEX_MAX) {
-                cursor->cursor = cursor_index + 1;
-            }
-        }
-    } else if (input & PADR1) {
-        if (cursor_page == CURSOR_PAGE_MAX) {
-            cursor->cursor = CURSOR_INDEX_MAX;
-        } else if (cursor_page + cursor_index + CURSOR_PAGE_STEP < CURSOR_TOTAL_MAX) {
-            cursor->row_base = cursor_page + CURSOR_PAGE_STEP;
-        } else {
-            cursor->row_base = CURSOR_PAGE_MAX;
-        }
-    }
-    if (LOH(D_801485EC) + D_801485EE != cursor_sum) {
-        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-    }
+    BATTLE_STEP_GENE_PAGE_CURSOR(cursor->cursor, cursor->row_base, cursor_index, cursor_page, cursor_sum, input,
+                                 CURSOR_PAGE_MAX, LOH(D_801485EC) + D_801485EE);
 }
 
 /* Four-byte battle slot entries: the gate byte at +0x03 skips the entry, the three
@@ -917,49 +881,8 @@ MATCH static void Battle_GeneEditPickRow(void) {
     cursor_words = (u16*)&g_UIPanelTasks[19].u.battle;
     /* FAKE: hides the constant base from cse so the row word stays 2(a2), pure-C best 76.28%. */
     FAKE_OPAQUE(cursor_words);
-    cursor_col   = cursor_words[0];
-    cursor_row   = cursor_words[1];
-    cursor_total = cursor_col + cursor_row;
-
-    if (input & PADLup) {
-        if (cursor_col + cursor_row > 0) {
-            if (cursor_col == 0) {
-                cursor_words[1] = cursor_row - 1;
-            }
-            if (cursor_col > 0) {
-                cursor_words[0] = cursor_col - 1;
-            }
-        }
-    } else if (input & PADL1) {
-        if (cursor_row >= 3) {
-            cursor_words[1] = cursor_row - 3;
-        } else if (cursor_row == 0) {
-            cursor_words[0] = 0;
-        } else {
-            cursor_words[1] = 0;
-        }
-    } else if (input & PADLdown) {
-        if (cursor_col + cursor_row < 11) {
-            if (cursor_col == 2) {
-                cursor_words[1] = cursor_row + 1;
-            }
-            if (cursor_col < 2) {
-                cursor_words[0] = cursor_col + 1;
-            }
-        }
-    } else if (input & PADR1) {
-        if (cursor_row == 9) {
-            cursor_words[0] = 2;
-        } else if (cursor_row + cursor_col + 3 < 0xA) {
-            cursor_words[1] = cursor_row + 3;
-        } else {
-            cursor_words[1] = 9;
-        }
-    }
-
-    if (LOH(D_801485EC) + D_801485EE != cursor_total) {
-        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-    }
+    BATTLE_STEP_GENE_PAGE_CURSOR(cursor_words[0], cursor_words[1], cursor_col, cursor_row, cursor_total, input,
+                                 CURSOR_PAGE_MAX, LOH(D_801485EC) + D_801485EE);
 }
 
 /* func_800A632C */
@@ -1057,49 +980,8 @@ MATCH static void Battle_GeneEditLeftListPick(void) {
     cursor_words = (u16*)&g_UIPanelTasks[18].u.battle;
     /* FAKE: hides the constant base from cse so the row word stays 2(a2). */
     FAKE_OPAQUE(cursor_words);
-    cursor_col   = cursor_words[0];
-    cursor_row   = cursor_words[1];
-    cursor_total = cursor_col + cursor_row;
-
-    if (input & PADLup) {
-        if (cursor_col + cursor_row > 0) {
-            if (cursor_col == 0) {
-                cursor_words[1] = cursor_row - 1;
-            }
-            if (cursor_col > 0) {
-                cursor_words[0] = cursor_col - 1;
-            }
-        }
-    } else if (input & PADL1) {
-        if (cursor_row >= 3) {
-            cursor_words[1] = cursor_row - 3;
-        } else if (cursor_row == 0) {
-            cursor_words[0] = 0;
-        } else {
-            cursor_words[1] = 0;
-        }
-    } else if (input & PADLdown) {
-        if (cursor_col + cursor_row < 5) {
-            if (cursor_col == 2) {
-                cursor_words[1] = cursor_row + 1;
-            }
-            if (cursor_col < 2) {
-                cursor_words[0] = cursor_col + 1;
-            }
-        }
-    } else if (input & PADR1) {
-        if (cursor_row == 3) {
-            cursor_words[0] = 2;
-        } else if (cursor_row + cursor_col + 3 < 4) {
-            cursor_words[1] = cursor_row + 3;
-        } else {
-            cursor_words[1] = 3;
-        }
-    }
-
-    if (LOH(g_BattleTargetCursorCol) + D_801485CA != cursor_total) {
-        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-    }
+    BATTLE_STEP_GENE_PAGE_CURSOR(cursor_words[0], cursor_words[1], cursor_col, cursor_row, cursor_total, input, 3,
+                                 LOH(g_BattleTargetCursorCol) + D_801485CA);
 }
 
 /* Sets g_BattlePanelMode to 4, g_UIPanelTasks[19].state to 2, g_Battle.ui_step to 3 and g_Battle.ui_mode to 2. */

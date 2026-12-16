@@ -57,11 +57,7 @@ MATCH void Party_LadderUpEnter(void) {
         Script_Request(0x3D);
     }
     if (SELF(Actor)->vars[2] != 0) {
-        Actor_SetSemiTransparent();
-        SELF(Actor)->tint.delta.r   = -0x80;
-        SELF(Actor)->tint.delta.g   = -0x80;
-        SELF(Actor)->tint.delta.b   = -0x80;
-        SELF(Actor)->tint.rgb.flags = 1;
+        ACTOR_BEGIN_FADE_IN();
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
         SELF(Actor)->vars[1] = PARTY_LADDER_UP_STEP_WAIT_FADE_IN;
     } else {
@@ -185,11 +181,7 @@ MATCH void Party_LadderDownEnter(void) {
     }
     Script_Request(script_id);
     if (SELF(Actor)->vars[2] != 0) {
-        Actor_SetSemiTransparent();
-        SELF(Actor)->tint.delta.r   = -0x80;
-        SELF(Actor)->tint.delta.g   = -0x80;
-        SELF(Actor)->tint.delta.b   = -0x80;
-        SELF(Actor)->tint.rgb.flags = 1;
+        ACTOR_BEGIN_FADE_IN();
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
         SELF(Actor)->vars[1] = PARTY_LADDER_DOWN_STEP_WAIT_FADE_IN;
     } else {

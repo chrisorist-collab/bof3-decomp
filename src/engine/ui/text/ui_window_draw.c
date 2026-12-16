@@ -20,7 +20,7 @@ MATCH void UI_WindowDraw(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u
 
     texture_window    = GFX_CURSOR(RECT);
     g_GfxPrimCursor   = (u8*)(texture_window + 1);
-    texture_window->y = 240;
+    texture_window->y = UI_TEXWIN_Y;
     texture_window->x = 0;
     setWH(texture_window, 16, 16);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y),
@@ -31,7 +31,7 @@ MATCH void UI_WindowDraw(u16 x, u16 y, u16 width, u16 height, s32 frame_flags, u
     SetPolyFT4(prim);
     if (style == 2) {
         clut_x = (palette << 5) | 0x10;
-        clut_y = 0x1E1;
+        clut_y = STAGE_PALETTE_Y + 1;
         PSX_SET_SEMI_TRANSPARENT(prim);
     } else {
         clut_x = palette << 5;

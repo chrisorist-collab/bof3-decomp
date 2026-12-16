@@ -30,6 +30,7 @@
 /* The record's size, its stride in the table and the table's row count. */
 #define ACTOR_SIZE            sizeof(Actor)
 #define ACTOR_COUNT           30
+#define ACTOR_ACTION_NONE     0x7F
 #define ACTOR_VAR_COUNT       4
 #define ACTOR_ARG_COUNT       2
 

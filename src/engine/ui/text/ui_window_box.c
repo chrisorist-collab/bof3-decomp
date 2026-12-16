@@ -29,7 +29,7 @@ MATCH void UI_WindowDrawPanelBox(s16 x, s16 y, u8 w, u8 h) {
 
     rect = GFX_CURSOR(RECT);
     g_GfxPrimCursor += 8;
-    rect->y = 240;
+    rect->y = UI_TEXWIN_Y;
     rect->x = 0;
     rect->w = rect->h = 16;
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y),
@@ -51,7 +51,7 @@ MATCH void UI_WindowDrawPanelBox(s16 x, s16 y, u8 w, u8 h) {
     rect->y = 0;
     rect->x = 0;
     rect->w = rect->h = 256;
-    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 0), rect);
+    SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, AREA_TPAGE_X, 0), rect);
     GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
 
     line = GFX_CURSOR(LINE_F4);

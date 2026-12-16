@@ -57,11 +57,7 @@ MATCH void Party_WalkEnterBegin(void) {
     g_Game.current->u.field.counter.unsigned_value = 2;
     Script_Request(SELF(Actor)->direction + 8);
     if (SELF(Actor)->vars[2] != 0) {
-        Actor_SetSemiTransparent();
-        SELF(Actor)->tint.delta.r   = -0x80;
-        SELF(Actor)->tint.delta.g   = -0x80;
-        SELF(Actor)->tint.delta.b   = -0x80;
-        SELF(Actor)->tint.rgb.flags = 1;
+        ACTOR_BEGIN_FADE_IN();
         SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
         SELF(Actor)->vars[0] = PARTY_WALK_TRANSIT_STEP_ENTER_FADE_WAIT;
     } else {

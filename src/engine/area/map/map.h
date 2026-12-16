@@ -233,6 +233,14 @@ void Area_AssignDrawLayers(void);
 /* func_8015A7E8 */
 void Area_StepPartyActors(void);
 
+/* Tests a scene-part visibility condition and converts cell coordinates into centered 128-unit world offsets. */
+#define AREA_CHECK_PARTS_ORIGIN(parts, ox, oy)               \
+    if ((Area_TestCondition((parts)->head.id) << 24) == 0) { \
+        return;                                              \
+    }                                                        \
+    (ox) = ((ox) - 0x80) << 7;                               \
+    (oy) = ((oy) - 0x80) << 7
+
 /* func_80167910 */
 void       Area_DrawIndicator(void);
 extern s32 Area_CellAllocPrimSlot(void);

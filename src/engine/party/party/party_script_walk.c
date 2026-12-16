@@ -232,15 +232,10 @@ MATCH void Party_FadeInUpdate(void) {
     g_PartyFadeInStepHandlers[SELF(Actor)->vars[0]]();
 }
 
-/* func_801B72B0 */
 /* Shows the actor at the faded-out tint and begins fading it in. */
 /* func_801B72B0 */
 MATCH void Party_FadeInStart(void) {
-    Actor_SetSemiTransparent();
-    SELF(Actor)->tint.delta.r                   = -0x80;
-    SELF(Actor)->tint.delta.g                   = -0x80;
-    SELF(Actor)->tint.delta.b                   = -0x80;
-    SELF(Actor)->tint.rgb.flags                 = 1;
+    ACTOR_BEGIN_FADE_IN();
     g_Game.current->u.field.mode.unsigned_value = 7;
     SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
     SELF(Actor)->vars[0] = PARTY_FADE_IN_STEP_WAIT;

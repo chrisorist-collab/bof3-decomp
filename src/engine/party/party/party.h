@@ -3,6 +3,14 @@
 
 #include "types.h"
 
+/* Arms the current actor for a semi-transparent fade-in from black (paired with Area_StepFadeIn). */
+#define ACTOR_BEGIN_FADE_IN()            \
+    Actor_SetSemiTransparent();          \
+    SELF(Actor)->tint.delta.r   = -0x80; \
+    SELF(Actor)->tint.delta.g   = -0x80; \
+    SELF(Actor)->tint.delta.b   = -0x80; \
+    SELF(Actor)->tint.rgb.flags = 1
+
 /* func_801BDB7C */
 u8          Party_CountOrder(u8 order);
 /* The executable's character, item and party functions, in address order. */

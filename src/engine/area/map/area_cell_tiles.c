@@ -4,6 +4,71 @@
 #include "hooks/runtime.h"
 #include "hooks/viewport.h"
 
+/* Maps a map cell (x, y) through the rotated isometric cell grid into (row, col), returning early if out of bounds. */
+#define AREA_CELL_GRID_COORDS(x, y, x_origin, dx, dy, row, col, next, one, ret_stmt) \
+    (dx)  = (x) - (x_origin);                                                        \
+    (dy)  = (y) - g_AreaMap.tile_origin_y;                                           \
+    (row) = (dx) + (dy);                                                             \
+    if ((u32)(row) >= AREA_CELL_GRID_ROWS) {                                         \
+        ret_stmt;                                                                    \
+    }                                                                                \
+    (next) = (row) + 1;                                                              \
+    (row)  = g_AreaMap.grid_row + (next);                                            \
+    (row)  = ((row) >= AREA_CELL_GRID_ROWS) ? ((row) - AREA_CELL_GRID_ROWS) : (row); \
+    (col)  = (dx) - (dy);                                                            \
+    (one)  = 1;                                                                      \
+    if ((u32)(col) >= AREA_CELL_GRID_ROWS) {                                         \
+        ret_stmt;                                                                    \
+    }                                                                                \
+    (col) = g_AreaMap.grid_column + ((col) / 2 + (one));                             \
+    (col) = ((col) >= AREA_CELL_GRID_COLS) ? ((col) - AREA_CELL_GRID_COLS) : (col)
+
+/* Walks a map cell's quad commands, switching 0x23 commands to 0x24 and toggling bit 0 on matching palette objects. */
+#define AREA_CELL_TOGGLE_PALETTE(x, y, expected_val, new_val_expr)                                                 \
+    dx      = (x) - g_AreaMap.tile_origin_x;                                                                       \
+    dy      = (y) - g_AreaMap.tile_origin_y;                                                                       \
+    changed = 0;                                                                                                   \
+    row     = dx + dy;                                                                                             \
+    if ((u32)row >= AREA_CELL_GRID_ROWS) {                                                                         \
+        return 0;                                                                                                  \
+    }                                                                                                              \
+    next = row + 1;                                                                                                \
+    row  = g_AreaMap.grid_row + next;                                                                              \
+    row  = (row >= AREA_CELL_GRID_ROWS) ? (row - AREA_CELL_GRID_ROWS) : row;                                       \
+    col  = dx - dy;                                                                                                \
+    one  = 1;                                                                                                      \
+    if ((u32)col >= AREA_CELL_GRID_ROWS) {                                                                         \
+        return 0;                                                                                                  \
+    }                                                                                                              \
+    col  = g_AreaMap.grid_column + (col / 2 + one);                                                                \
+    col  = (col >= AREA_CELL_GRID_COLS) ? (col - AREA_CELL_GRID_COLS) : col;                                       \
+    cell = g_AreaCellGrid[row][col];                                                                               \
+    if (cell == 0) {                                                                                               \
+        return 0;                                                                                                  \
+    }                                                                                                              \
+    map   = AREA_MAP_BYTES;                                                                                        \
+    entry = (u8*)(g_AreaMapBundle.cell_record_offset * 4 + (uptr)(map + cell * 4));                                \
+    end   = entry + (*(u16*)(entry - 2) * 4 - 4);                                                                  \
+    if (entry != end) {                                                                                            \
+        do {                                                                                                       \
+            word = *(s32*)entry;                                                                                   \
+            if ((word & 0xFF000000) == 0x23000000) {                                                               \
+                command      = (word & 0xFFFFFF) | 0x24000000;                                                     \
+                *(s32*)entry = command;                                                                            \
+                object =                                                                                           \
+                    (s32*)((*MEM_PTR(u16, MAP_BUNDLE_BASE + DECOMP_OFFSETOF(AreaMapBundle, object_list_28)) * 4) + \
+                           AREA_MAP_BYTES + (command & HALF_MASK) * 4);                                            \
+                value = *object;                                                                                   \
+                if ((value & 0xF001) == (expected_val)) {                                                          \
+                    *object = (new_val_expr);                                                                      \
+                    changed = 1;                                                                                   \
+                }                                                                                                  \
+            }                                                                                                      \
+            entry += entry[2] * 4;                                                                                 \
+        } while (entry != end);                                                                                    \
+    }                                                                                                              \
+    return changed
+
 /* Probes the bundle cell grid. */
 /* func_8015507C */
 MATCH s32 Area_CellSetPalette(s32 x, s32 y) {
@@ -22,49 +87,8 @@ MATCH s32 Area_CellSetPalette(s32 x, s32 y) {
     s32  value;
     s32  changed;
     s32* object;
-    dx      = x - g_AreaMap.tile_origin_x;
-    dy      = y - g_AreaMap.tile_origin_y;
-    changed = 0;
-    row     = dx + dy;
-    if (((u32)row) >= AREA_CELL_GRID_ROWS) {
-        return 0;
-    }
-    next = row + 1;
-    row  = g_AreaMap.grid_row + next;
-    row  = (row >= AREA_CELL_GRID_ROWS) ? (row - AREA_CELL_GRID_ROWS) : (row);
-    col  = dx - dy;
-    one  = 1;
-    if (((u32)col) >= AREA_CELL_GRID_ROWS) {
-        return 0;
-    }
-    col  = g_AreaMap.grid_column + ((col / 2) + one);
-    col  = (col >= AREA_CELL_GRID_COLS) ? (col - AREA_CELL_GRID_COLS) : (col);
-    cell = g_AreaCellGrid[row][col];
-    if (cell == 0) {
-        return 0;
-    }
-    map   = AREA_MAP_BYTES;
-    entry = (u8*)(g_AreaMapBundle.cell_record_offset * 4 + (uptr)(map + cell * 4));
-    end   = entry + (((*((u16*)(entry - 2))) * 4) - 4);
-    if (entry != end) {
-        do {
-            word = *((s32*)entry);
-            if ((word & 0xFF000000) == 0x23000000) {
-                command        = (word & 0xFFFFFF) | 0x24000000;
-                *((s32*)entry) = command;
-                /* kept: the folded constant address keeps retail's own base load; the member form shares the register of map. */
-                object = (s32*)((*MEM_PTR(u16, MAP_BUNDLE_BASE + DECOMP_OFFSETOF(AreaMapBundle, object_list_28)) * 4) +
-                                AREA_MAP_BYTES + (command & HALF_MASK) * 4);
-                value  = *object;
-                if ((value & 0xF001) == 0x8000) {
-                    *object = value | 0x1;
-                    changed = 1;
-                }
-            }
-            entry += entry[2] * 4;
-        } while (entry != end);
-    }
-    return changed;
+
+    AREA_CELL_TOGGLE_PALETTE(x, y, 0x8000, value | 0x1);
 }
 
 /* Probes the bundle cell grid. */
@@ -86,49 +110,7 @@ MATCH u8 Area_CellClearPalette(s32 x, s32 y) {
     s32* object;
     u16  cell;
 
-    dx      = (x - g_AreaMap.tile_origin_x);
-    dy      = (y - g_AreaMap.tile_origin_y);
-    changed = 0;
-    row     = dx + dy;
-    if ((u32)row >= AREA_CELL_GRID_ROWS) {
-        return 0;
-    }
-    next = row + 1;
-    row  = g_AreaMap.grid_row + next;
-    row  = (row >= AREA_CELL_GRID_ROWS) ? (row - AREA_CELL_GRID_ROWS) : row;
-    col  = dx - dy;
-    one  = 1;
-    if ((u32)col >= AREA_CELL_GRID_ROWS) {
-        return 0;
-    }
-    col  = g_AreaMap.grid_column + (col / 2 + one);
-    col  = (col >= AREA_CELL_GRID_COLS) ? (col - AREA_CELL_GRID_COLS) : col;
-    cell = g_AreaCellGrid[row][col];
-    if (cell == 0) {
-        return 0;
-    }
-    map   = AREA_MAP_BYTES;
-    entry = (u8*)(g_AreaMapBundle.cell_record_offset * 4 + (uptr)(map + cell * 4));
-    end   = entry + (*(u16*)(entry - 2) * 4 - 4);
-    if (entry != end) {
-        do {
-            word = *(s32*)entry;
-            if ((word & 0xFF000000) == 0x23000000) {
-                command      = (word & 0xFFFFFF) | 0x24000000;
-                *(s32*)entry = command;
-                /* kept: the folded constant address keeps retail's own base load; the member form shares the register of map. */
-                object = (s32*)((*MEM_PTR(u16, MAP_BUNDLE_BASE + DECOMP_OFFSETOF(AreaMapBundle, object_list_28)) * 4) +
-                                AREA_MAP_BYTES + (command & HALF_MASK) * 4);
-                value  = *object;
-                if ((value & 0xF001) == 0x8001) {
-                    *object = value & (~1);
-                    changed = 1;
-                }
-            }
-            entry += entry[2] * 4;
-        } while (entry != end);
-    }
-    return changed;
+    AREA_CELL_TOGGLE_PALETTE(x, y, 0x8001, value & (~1));
 }
 
 /* Clears the cell byte in the map's byte-code table, maps the cell through the grid table g_AreaCellGrid, then walks the cell's primitive list and rewrites the render code of every quad command to 0x30. */
@@ -266,7 +248,7 @@ MATCH void Area_ApplyTileToQuad(u32 part_word, POLY_FT4* prim, s32 mode) {
     if (!flag) {
         clut |= pal;
     }
-    tpage = getTPage(flag, (s32)part_word >> 12, (sel << 7) + SCREEN_WIDTH, 256);
+    tpage = getTPage(flag, (s32)part_word >> 12, (sel << 7) + AREA_TPAGE_X, AREA_TPAGE_Y);
     for (i = 0; i < mode; i++) {
         poly = &prim[i];
         SetSemiTrans(poly, ((s32)part_word >> 15) & 1);
@@ -288,22 +270,7 @@ MATCH s32 Area_CellGetId(s32 x, s32 y) {
     s32 one; /* FAKE: the addend must live in its own local; inlining the 1 measures 97.87. */
     s32 next;
 
-    dx  = x - g_AreaMap.tile_origin_x;
-    dy  = y - g_AreaMap.tile_origin_y;
-    row = dx + dy;
-    if ((u32)row >= AREA_CELL_GRID_ROWS) {
-        return 0;
-    }
-    next = row + 1;
-    row  = g_AreaMap.grid_row + next;
-    row  = (row >= AREA_CELL_GRID_ROWS) ? (row - AREA_CELL_GRID_ROWS) : row;
-    col  = dx - dy;
-    one  = 1;
-    if ((u32)col >= AREA_CELL_GRID_ROWS) {
-        return 0;
-    }
-    col = g_AreaMap.grid_column + (col / 2 + one);
-    col = (col >= AREA_CELL_GRID_COLS) ? (col - AREA_CELL_GRID_COLS) : col;
+    AREA_CELL_GRID_COORDS(x, y, g_AreaMap.tile_origin_x, dx, dy, row, col, next, one, return 0);
     return g_AreaCells[row][col].prim_slot & AREA_CELL_PRIM_MASK;
 }
 
@@ -450,7 +417,7 @@ MATCH void Area_SceneAddPrim(s32 scene) {
     P_TAG*   entry;
     s32      mode;
 
-    mode = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
+    mode = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, AREA_TPAGE_X, AREA_TPAGE_Y);
     GFX_ADD_LAYER_DRAW_MODE(GFX_LAYER_FIELD_SCENE, mode);
     entry = g_AreaCellPacketLists[scene][g_GfxBufferIndex + 2].head;
     if (entry != NULL) {
@@ -514,11 +481,7 @@ MATCH void Area_DrawPartQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
     u32        mask;
     u8         ot;
 
-    if ((Area_TestCondition(parts->head.id) << 24) == 0) {
-        return;
-    }
-    shift_x = (shift_x - 0x80) << 7;
-    shift_y = (shift_y - 0x80) << 7;
+    AREA_CHECK_PARTS_ORIGIN(parts, shift_x, shift_y);
     for (n = 1; n != parts->head.count; n += 5) {
         setVector(&verts[0], shift_x + parts[n].vertex.x * 2, shift_y + parts[n].vertex.y * 2, parts[n].raw);
         gte_ldv0(&verts[0]);
@@ -538,13 +501,13 @@ MATCH void Area_DrawPartQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
             if (parts[n + 4].raw & 0x4000) {
                 /* Per-arm: keeps the constant's load inside the loop. */
                 mask = 0x40000000;
-                ot   = 4;
+                ot   = GFX_LAYER_BATTLE_SCENE;
                 if (parts[n + 4].raw & mask) {
-                    ot = 7;
+                    ot = GFX_LAYER_BACKDROP;
                 }
             } else {
                 mask = 0x40000000;
-                ot   = 6;
+                ot   = GFX_LAYER_FIELD_SCENE;
                 if (!(parts[n + 4].raw & mask)) {
                     ot = g_AreaDrawMode;
                 }
@@ -564,12 +527,8 @@ MATCH void Area_DrawQuad(ScenePart* parts, s32 origin_x, s32 origin_y) {
     s32        i;
     s32        n;
 
-    if ((Area_TestCondition(parts->head.id) << 24) == 0) {
-        return;
-    }
-    origin_x = (origin_x - 0x80) << 7;
-    origin_y = (origin_y - 0x80) << 7;
-    n        = 1;
+    AREA_CHECK_PARTS_ORIGIN(parts, origin_x, origin_y);
+    n = 1;
     if (parts->head.count != 1) {
         do {
             rec = &parts[n];
@@ -587,7 +546,7 @@ MATCH void Area_DrawQuad(ScenePart* parts, s32 origin_x, s32 origin_y) {
                 gte_ldv3c(&verts[1]);
                 Area_ApplyTileToQuad(rec[4].raw, prim, 1);
                 gte_rtpt();
-                GFX_AddPrim((rec[4].raw & 0x40000000) ? 7 : 4, sizeof(POLY_FT4));
+                GFX_AddPrim((rec[4].raw & 0x40000000) ? GFX_LAYER_BACKDROP : GFX_LAYER_BATTLE_SCENE, sizeof(POLY_FT4));
                 gte_stsxy3(&prim->x1, &prim->x2, &prim->x3);
             }
             n += 5;
@@ -639,7 +598,7 @@ MATCH void Area_DrawCellSpritePairs(u8* obj, s32 x, s32 y) {
     SVECTOR*  vector_0;
 
     if ((*(u32*)obj >> 28) != 0) {
-        order = 6;
+        order = GFX_LAYER_FIELD_SCENE;
     } else {
         order = g_AreaDrawMode;
     }
@@ -849,12 +808,8 @@ MATCH void Area_DrawPartAnimation(ScenePart* parts, s32 origin_x, s32 origin_y) 
     s32        n;
     u32        skip;
 
-    if ((Area_TestCondition(parts->head.id) << 24) == 0) {
-        return;
-    }
-    origin_x = (origin_x - 0x80) << 7;
-    origin_y = (origin_y - 0x80) << 7;
-    n        = 1;
+    AREA_CHECK_PARTS_ORIGIN(parts, origin_x, origin_y);
+    n = 1;
     if (parts->head.count != 1) {
         do {
             prim = GFX_CURSOR(POLY_FT4);
@@ -894,22 +849,7 @@ MATCH void Area_CellDrawAtPoint(u8* unit, s32 x, s32 y) {
     s32 next;
     s32 cell;
 
-    dx  = x - g_AreaMap.tile_origin_x;
-    dy  = y - g_AreaMap.tile_origin_y;
-    row = dx + dy;
-    if ((u32)row >= AREA_CELL_GRID_ROWS) {
-        return;
-    }
-    next = row + 1;
-    row  = g_AreaMap.grid_row + next;
-    row  = (row >= AREA_CELL_GRID_ROWS) ? (row - AREA_CELL_GRID_ROWS) : row;
-    col  = dx - dy;
-    one  = 1;
-    if ((u32)col >= AREA_CELL_GRID_ROWS) {
-        return;
-    }
-    col  = g_AreaMap.grid_column + (col / 2 + one);
-    col  = (col >= AREA_CELL_GRID_COLS) ? (col - AREA_CELL_GRID_COLS) : col;
+    AREA_CELL_GRID_COORDS(x, y, g_AreaMap.tile_origin_x, dx, dy, row, col, next, one, return);
     cell = g_AreaCells[row][col].prim_slot & AREA_CELL_PRIM_MASK;
     if (cell != 0) {
         Area_CellDrawQuad(unit[3] - 0x10, cell);
@@ -965,17 +905,13 @@ MATCH void Area_DrawGouraudQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
     s32        i;
     s32        mode;
 
-    if ((Area_TestCondition(parts->head.id) << 24) == 0) {
-        return;
-    }
-    shift_x = (shift_x - 0x80) << 7;
-    shift_y = (shift_y - 0x80) << 7;
-    n       = 1;
+    AREA_CHECK_PARTS_ORIGIN(parts, shift_x, shift_y);
+    n = 1;
     if (parts->head.count != 1) {
         v   = verts;
         rec = &parts[1];
         do {
-            mode = getTPage(TPAGE_DEPTH_8BIT, rec[4].color.tpage, 320, 256);
+            mode = getTPage(TPAGE_DEPTH_8BIT, rec[4].color.tpage, AREA_TPAGE_X, AREA_TPAGE_Y);
             GFX_ADD_DITHERED_DRAW_MODE(g_AreaDrawMode, mode);
             prim = GFX_CURSOR(POLY_G4);
             SetPolyG4(prim);
@@ -997,6 +933,6 @@ MATCH void Area_DrawGouraudQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
             GFX_AddPrim(g_AreaDrawMode, sizeof(POLY_G4));
         } while (n != parts->head.count);
     }
-    mode = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256);
+    mode = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, AREA_TPAGE_X, AREA_TPAGE_Y);
     GFX_ADD_LAYER_DRAW_MODE(g_AreaDrawMode, mode);
 }

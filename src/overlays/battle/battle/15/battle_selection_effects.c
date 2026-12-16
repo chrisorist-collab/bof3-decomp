@@ -280,7 +280,7 @@ MATCH void Battle_DrawStatPopup(u8 texture_index) {
     /* The second quad reads the work record again, the way the retail code does. */
     BattlePanelGeometry* panel2;
 
-    mode = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 320, 256);
+    mode = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, AREA_TPAGE_X, AREA_TPAGE_Y);
     GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT, mode);
     prim = (POLY_FT4*)g_GfxPrimCursor;
     SetPolyFT4(prim);
