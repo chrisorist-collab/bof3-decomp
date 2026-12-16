@@ -346,7 +346,7 @@ FAKE_ALIAS_DECL(u8 D_801483A9);
 FAKE_ALIAS_DECL(volatile u8 g_BattleMessageState);
 FAKE_ALIAS_DECL(u16 D_801483C4);
 FAKE_ALIAS_DECL(u16 D_801483C6);
-FAKE_ALIAS_DECL(u8 D_801483CA);
+FAKE_ALIAS_DECL(u8 g_ShopSkillListFirst);
 FAKE_ALIAS_DECL(u8 D_801483CD);
 /* The SPU has 24 voices; the sound system has 7 SEP/VAB slots. */
 #define SND_VOICE_COUNT 24

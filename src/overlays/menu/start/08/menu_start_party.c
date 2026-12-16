@@ -184,9 +184,9 @@ MATCH void Menu_UpdateFormation(void) {
     } else {
         message = 0x3B;
     }
-    D_801484CC = message;
+    g_StartDescriptionMessageId = message;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        D_801485DC = 0;
+        g_UICursorFrameActive = 0;
         if (g_FormationCursorColumn != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             g_FormationPickColumn = 0x7F;
@@ -377,7 +377,7 @@ MATCH void Menu_UpdatePartyChange(void) {
         g_UIPanelTasks[20].v.frame.color = 0;
     }
     if (g_PartyChangeSelectedChar == GAME_NONE) {
-        D_801484CC = 0x60;
+        g_StartDescriptionMessageId = 0x60;
     } else {
         s32 offset;
         u8* name;
@@ -385,7 +385,7 @@ MATCH void Menu_UpdatePartyChange(void) {
         offset = g_CharSlot[g_PartyChangeSelectedChar] * PARTY_RECORD_STRIDE;
         name   = clut + 0x15;
         UI_MessageSetVariable(0, 5, name + offset);
-        D_801484CC = 0x61;
+        g_StartDescriptionMessageId = 0x61;
     }
     input    = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
     count    = Party_CountOrder(PARTY_ORDER_FIELD);
@@ -762,7 +762,7 @@ MATCH static u8 Menu_SwapPartyMembers(void) {
 /* func_801DB510 */
 MATCH static void Menu_StartCloseFormationPanels(void) {
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].active = 0;
-    D_80148504.active                                = 0;
+    g_StartItemPanel.active                          = 0;
     g_UIPanelTasks[14].active                        = 0;
     D_8014854C                                       = 0;
     g_UIPanelTasks[16].active                        = 0;

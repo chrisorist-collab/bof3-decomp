@@ -105,7 +105,6 @@ ASSERT_SIZE(ShisuIngredients, 12);
 FAKE_ALIAS_DECL(s8 D_80144E5E);
 
 FAKE_ALIAS_DECL(u8 D_80144FF9);
-FAKE_ALIAS_DECL(s16 D_80148364);
 FAKE_ALIAS_DECL(u8 D_8014839C);
 /* func_801D2308 */
 extern void             Shisu_DrawDishModel(void* record);

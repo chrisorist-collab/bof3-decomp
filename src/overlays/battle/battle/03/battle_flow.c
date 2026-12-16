@@ -197,14 +197,14 @@ MATCH void Battle_OpenPanels(void) {
     s16 panel_x;
     s16 panel_y;
 
-    g_BattleMessageReadIndex  = 0;
-    g_BattleMessageWriteIndex = 0;
-    slot                      = UI_PanelOpenTask(0x14, 3) & BYTE_MASK;
-    D_80148332[slot].mode_00  = 7;
-    D_80148332[slot].x_02     = 0x14;
-    D_80148332[slot].state    = 0;
-    D_80148332[slot].y_04     = -0x16;
-    group                     = &g_Battle.outcome.surprise;
+    g_BattleMessageReadIndex     = 0;
+    g_BattleMessageWriteIndex    = 0;
+    slot                         = UI_PanelOpenTask(0x14, 3) & BYTE_MASK;
+    g_BattlePanels[slot].mode_00 = 7;
+    g_BattlePanels[slot].x_02    = 0x14;
+    g_BattlePanels[slot].state   = 0;
+    g_BattlePanels[slot].y_04    = -0x16;
+    group                        = &g_Battle.outcome.surprise;
     if (*group == 1) {
         Battle_AddMessage(2, 0x30, UI_MessageGetText(BATTLE_TEXT_INITIATIVE_PARTY));
     }
@@ -214,21 +214,21 @@ MATCH void Battle_OpenPanels(void) {
     for (battler = 0; battler < BATTLE_PARTY_CHARACTERS_COUNT; battler++) {
         if (ACTOR_IN_USE(g_Game.members[battler])) {
             UI_PanelOpenTask((battler + MENU_PANEL_BATTLER_FIRST) & BYTE_MASK, 3);
-            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].mode_00 = 5;
-            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].state   = 0;
-            first                                                  = g_Game.members[battler].facing;
+            g_BattlePanels[MENU_PANEL_BATTLER_FIRST + battler].mode_00 = 5;
+            g_BattlePanels[MENU_PANEL_BATTLER_FIRST + battler].state   = 0;
+            first                                                      = g_Game.members[battler].facing;
             panel_x = g_Game.members[battler].screen_x.value +
                       g_BattlePanelOffsets[g_Game.members[battler].chr.character_id][first].x;
             panel_x = g_BattlePanelScrollOffsetsX[(g_Battle.scroll_dir & 0xFE) ^ 0x2] + panel_x;
-            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].x_02 = panel_x;
+            g_BattlePanels[MENU_PANEL_BATTLER_FIRST + battler].x_02 = panel_x;
             /* The y lookup reloads the row bytes; the x store may have changed them. */
             panel_y = g_Game.members[battler].screen_y.value +
                       g_BattlePanelOffsets[g_Game.members[battler].chr.character_id][g_Game.members[battler].facing].y +
                       0xC;
-            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].battler = battler;
-            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].w       = 0;
-            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].h       = 0;
-            D_80148332[MENU_PANEL_BATTLER_FIRST + battler].y_04    = panel_y;
+            g_BattlePanels[MENU_PANEL_BATTLER_FIRST + battler].battler = battler;
+            g_BattlePanels[MENU_PANEL_BATTLER_FIRST + battler].w       = 0;
+            g_BattlePanels[MENU_PANEL_BATTLER_FIRST + battler].h       = 0;
+            g_BattlePanels[MENU_PANEL_BATTLER_FIRST + battler].y_04    = panel_y;
         }
     }
     Battle_OpenPartyPanel(0);

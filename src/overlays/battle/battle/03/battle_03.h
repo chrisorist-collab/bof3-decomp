@@ -246,12 +246,12 @@ extern u16* g_BattleDragonArchives[DRAGON_ARCHIVE_FORM_COUNT][DRAGON_ARCHIVE_FAC
  * enemy records (stride 0x118), each anchored at the field the retail symbol
  * names. */
 /* FAKE: Battle_RoundEndStartRound and Battle_GetActionLock only match with the flags cell as its own volatile word. */
-/* D_80145FB8 and D_80148332 are declared in game/state.h and battle/records.h. */
+/* D_80145FB8 and g_BattlePanels are declared in game/state.h and battle/records.h. */
 /* The active record's 0x118 result cells. */
 FAKE_ALIAS_DECL(volatile u8 D_801463BA);
 FAKE_ALIAS_DECL(u32 D_801463D0);
 /* The units that must reload the cell after every store read it volatile. */
-/* D_80148332 declared in battle/records.h. */
+/* g_BattlePanels declared in battle/records.h. */
 /* UI state byte of the 0x8014837A bundle the entrance sequence writes; the
  * battle/battle/15 and etc/shop/00 targets declare their own. */
 /* D_801D0C04 */

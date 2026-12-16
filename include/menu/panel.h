@@ -620,9 +620,22 @@ ASSERT_SIZE(BattleChoicePanel, MENU_PANEL_TASK_SIZE);
 /* D_80148330 */
 extern MenuPanelTask g_UIPanelTasks[MENU_PANEL_COUNT];
 FAKE_ALIAS_DECL(MenuChoicePanel g_Commu04ItemPanel);
+/* D_80148340 */
+FAKE_ALIAS_DECL(s16 g_ShopHeaderMessageId);
+/* D_80148364 */
+FAKE_ALIAS_DECL(s16 g_ShisuHeaderMessageId);
 FAKE_ALIAS_DECL(u8 D_80148378[MENU_PANEL_TAIL_SPAN_BYTES]);
+/* D_801483CB */
+FAKE_ALIAS_DECL(u8 g_ShopSkillListCursor);
 FAKE_ALIAS_DECL(s8 D_80148480);
-FAKE_ALIAS_DECL(MenuChoicePanel D_80148504);
+/* D_801484CC */
+FAKE_ALIAS_DECL(s16 g_StartDescriptionMessageId);
+/* D_80148504 */
+FAKE_ALIAS_DECL(MenuChoicePanel g_StartItemPanel);
+/* D_80148532 */
+FAKE_ALIAS_DECL(u8 g_StartEquipListFirst);
+/* D_80148533 */
+FAKE_ALIAS_DECL(u8 g_StartEquipListCursor);
 FAKE_ALIAS_DECL(BattleChoicePanel g_BattleChoicePanel);
 FAKE_ALIAS_DECL(u8 D_80148594);
 FAKE_ALIAS_DECL(s16 D_80148598);
@@ -632,8 +645,16 @@ FAKE_ALIAS_DECL(u8 D_801485B9);
 FAKE_ALIAS_DECL(u8 D_801485BA);
 FAKE_ALIAS_DECL(s16 D_801485BC);
 FAKE_ALIAS_DECL(s16 D_801485BE);
-FAKE_ALIAS_DECL(s16 D_80148628);
-FAKE_ALIAS_DECL(u16 D_8014862A);
+/* D_801485CA */
+FAKE_ALIAS_DECL(s16 g_BattleGeneRowBase);
+/* D_801485EC */
+FAKE_ALIAS_DECL(volatile u16 g_BattleGeneComboCursor);
+/* D_801485EE */
+FAKE_ALIAS_DECL(s16 g_BattleGeneComboRowBase);
+/* D_80148628 */
+FAKE_ALIAS_DECL(s16 g_UICursorPanelX);
+/* D_8014862A */
+FAKE_ALIAS_DECL(u16 g_UICursorPanelY);
 /* Panel-task block bytes 0x80148648..0x80148652; read by etc/game/00 and etc/shop/00. */
 /* D_80148648 */
 extern MenuPanelTask* g_UIPanelCurrent;

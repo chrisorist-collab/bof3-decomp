@@ -53,7 +53,7 @@ MATCH void Shop_Step9Sub1Step0(void) {
     u8  next;
     u8  row;
 
-    D_80148340                       = 0x32;
+    g_ShopHeaderMessageId            = 0x32;
     g_UIPanelTasks[21].active        = 1;
     g_UIPanelTasks[8].v.stock.dimmed = 0;
     g_UIPanelTasks[21].pos.vx        = g_UIPanelTasks[1].pos.vx + 4;
@@ -129,7 +129,7 @@ MATCH void Shop_Step9Sub1Step1(void) {
     u8* counter;
     u8  count;
 
-    D_80148340                    = g_UIPanelTasks[1].flags + 0x122;
+    g_ShopHeaderMessageId         = g_UIPanelTasks[1].flags + 0x122;
     g_UIPanelTasks[1].v.rows.mark = g_UIPanelTasks[1].v.rows.cursor;
 
     counter = &g_MenuSelectValue;
@@ -200,12 +200,12 @@ MATCH static void Shop_InitStep9MainPanels(void) {
     g_UIPanelTasks[0].mode  = 0;
     g_UIPanelTasks[0].state = 2;
     panel[0]                = 1;
-    D_80148334              = 0x14;
+    g_MenuHeaderPanelX      = 0x14;
     /* FAKE: retail reads D_80148336 as s16. */
     (LOH(D_80148336))       = -0x14;
-    D_80148626              = 3;
-    D_80148340              = 0;
-    D_80148625              = 7;
+    g_UICursorPanelMode     = 3;
+    g_ShopHeaderMessageId   = 0;
+    g_UICursorPanelId       = 7;
     offset                  = 20 * sizeof(MenuPanelTask);
     panel                   = panel + 21 * sizeof(MenuPanelTask);
     panel[0]                = 0;
@@ -231,8 +231,8 @@ MATCH static void Shop_InitStep9DetailPanels(void) {
     g_UIPanelTasks[2].panel     = 7;
     g_UIPanelTasks[2].mode      = 0x10;
     g_UIPanelTasks[2].state     = 2;
-    D_8014837C                  = SCREEN_WIDTH;
-    D_8014837E                  = 0x3F;
+    g_MenuCommandPanelX         = SCREEN_WIDTH;
+    g_MenuCommandPanelY         = 0x3F;
     g_UIPanelTasks[2].v.vars[2] = g_UIPanelTasks[1].flags;
     *flags                      = 1;
     g_UIPanelTasks[3].mode      = 0x11;

@@ -41,7 +41,7 @@ ASSERT_SIZE(AccessionRayAngles, 0x02);
 #define BMAGIC_PANEL_FACING_OFFSET_BYTES (COMBATANT_COUNT * BATTLE_SCROLL_DIR_COUNT * sizeof(Offset2S8))
 
 /* The palette row the battle load copies. */
-/* D_80148332 declared in battle/records.h. */
+/* g_BattlePanels declared in battle/records.h. */
 /* The panel x offsets by scroll direction. */
 extern s8  D_801EAEA4[BMAGIC_PANEL_SCROLL_OFFSET_BYTES];
 /* The panel x and y offsets of each battler facing, two bytes a facing. */

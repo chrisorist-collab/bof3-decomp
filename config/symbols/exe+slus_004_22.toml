@@ -361,13 +361,38 @@ g_AreaDrawActorCount = { addr = 0x8014832C, type = "u8", size = 0x1, source = "A
 g_AreaGridActorCount = { addr = 0x8014832D, type = "u8", size = 0x1, source = "Number of grid actors in the queue." }
 g_AreaDrawFlags = { addr = 0x8014832E, type = "u8", size = 0x1, source = "Flags that select the area draw passes." }
 g_UIPanelTasks = { addr = 0x80148330, type = "MenuPanelTask", size = 0x318, source = "The menu panel tasks." }
+g_BattlePanels = { addr = 0x80148332, type = "BattlePanel", size = 0x318, alias = true, field = "g_UIPanelTasks[0].mode", source = "BattlePanel array view shifted +2 bytes into g_UIPanelTasks." }
+g_MenuHeaderPanelX = { addr = 0x80148334, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[0].pos.vx", source = "X coordinate of menu panel slot 0 (shop header bar / shisu cursor)." }
+g_ShopHeaderMessageId = { addr = 0x80148340, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[0].u.message.id", source = "Header message ID of shop panel slot 0." }
+g_ShisuHeaderMessageId = { addr = 0x80148364, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[1].u.message.id", source = "Header message ID of shisu panel slot 1." }
+g_MenuCommandPanelX = { addr = 0x8014837C, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[2].pos.vx", source = "X coordinate of the command panel (slot 2)." }
+g_MenuCommandPanelY = { addr = 0x8014837E, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[2].pos.vy", source = "Y coordinate of the command panel (slot 2)." }
 g_BattleMessageState = { addr = 0x801483C3, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[4].state", source = "State of the battle message window." }
+g_ShopSkillListFirst = { addr = 0x801483CA, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[4].v.vars[2]", source = "First visible row index of the shop Skill Ink list (slot 4)." }
+g_ShopSkillListCursor = { addr = 0x801483CB, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[4].v.vars[3]", source = "Cursor row index of the shop Skill Ink list (slot 4)." }
+g_StartDescriptionMessageId = { addr = 0x801484CC, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[11].u.message.id", source = "Description message ID of Start menu panel slot 11." }
+g_StartItemPanel = { addr = 0x80148504, type = "MenuChoicePanel", size = 0x24, alias = true, field = "g_UIPanelTasks[13]", source = "Start menu item choice list panel (slot 13)." }
+g_StartEquipListFirst = { addr = 0x80148532, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[14].v.vars[2]", source = "First visible row index of the Start menu equip list (slot 14)." }
+g_StartEquipListCursor = { addr = 0x80148533, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[14].v.vars[3]", source = "Cursor row index of the Start menu equip list (slot 14)." }
 g_BattleChoicePanel = { addr = 0x80148570, type = "BattleChoicePanel", size = 0x24, alias = true, field = "g_UIPanelTasks[16]", source = "The battle choice panel." }
 g_BattleChoicePhase = { addr = 0x80148573, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[16].state", source = "Phase of the battle choice panel." }
-g_BattleListCursor = { addr = 0x8014859F, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[17].flags", source = "Cursor row of the battle list." }
+g_UIChoicePanelGroup = { addr = 0x8014857A, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[16].v.vars[2]", source = "Active group or member index of UI choice panel slot 16." }
+g_StartAbilityType = { addr = 0x8014857B, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[16].v.vars[3]", source = "Ability category index in Start menu Skills panel (slot 16)." }
+g_StartAbilityCursor = { addr = 0x8014857C, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[16].v.vars[4]", source = "Cursor index in Start menu Skills panel (slot 16)." }
+g_StartAbilityMark = { addr = 0x8014857D, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[16].flags", source = "Marked-slot flags in Start menu Skills panel (slot 16)." }
+g_BattleListCursor = { addr = 0x8014859F, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[17].v.vars[3]", source = "Cursor row of the battle list." }
 g_BattlePanelMode = { addr = 0x801485BB, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[18].state", source = "Current battle panel mode." }
 g_BattleEquipSlot = { addr = 0x801485C2, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[18].v.vars[2]", source = "Selected equipment slot of the battle item panel, 0..5." }
-g_BattleTargetCursorCol = { addr = 0x801485C8, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[18].u.addr.cells[0]", source = "Target cursor column of the battle." }
+g_BattleTargetCursorCol = { addr = 0x801485C8, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[18].u.message.id", source = "Target cursor column of the battle." }
+g_BattleGeneRowBase = { addr = 0x801485CA, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[18].u.battle.row_base", source = "Scroll row base of the battle gene list (slot 18)." }
+g_UICursorFrameActive = { addr = 0x801485DC, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[19].active", source = "Active flag of the UI cursor frame panel (slot 19)." }
+g_BattleGeneComboCursor = { addr = 0x801485EC, type = "u16", size = 0x2, alias = true, field = "g_UIPanelTasks[19].u.battle.cursor", source = "Selected cursor index in the battle gene combo panel (slot 19)." }
+g_BattleGeneComboRowBase = { addr = 0x801485EE, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[19].u.battle.row_base", source = "Scroll row base of the battle gene combo panel (slot 19)." }
+g_UICursorPanelActive = { addr = 0x80148624, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[21].active", source = "Active flag of the pointing-hand cursor panel (slot 21)." }
+g_UICursorPanelId = { addr = 0x80148625, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[21].panel", source = "Panel handler ID of the pointing-hand cursor panel (slot 21)." }
+g_UICursorPanelMode = { addr = 0x80148626, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[21].mode", source = "Mode of the pointing-hand cursor panel (slot 21)." }
+g_UICursorPanelX = { addr = 0x80148628, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[21].pos.vx", source = "X coordinate of the pointing-hand cursor panel (slot 21)." }
+g_UICursorPanelY = { addr = 0x8014862A, type = "u16", size = 0x2, alias = true, field = "g_UIPanelTasks[21].pos.vy", source = "Y coordinate of the pointing-hand cursor panel (slot 21)." }
 g_UIPanelCurrent = { addr = 0x80148648, type = "MenuPanelTask*", size = 0x4, source = "The current menu panel." }
 g_UIPanelMode = { addr = 0x8014864C, type = "u8", size = 0x1, source = "Mode of the menu panel tasks." }
 g_MenuStep = { addr = 0x80148650, type = "MenuPhase", size = 0x3, source = "The menu step record: step, sub-step and state bytes that the menu, shop and start overlays dispatch on." }

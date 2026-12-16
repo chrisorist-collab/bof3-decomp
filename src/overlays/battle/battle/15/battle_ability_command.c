@@ -66,10 +66,10 @@ MATCH static void Battle_ChooseAbility(void) {
     if (*phase != 0) {
         return;
     }
-    pressed    = g_PadStates[0].pressed;
-    sel        = (BattleAbilityPanel*)(phase - DECOMP_OFFSETOF(BattleAbilityPanel, state));
-    D_801485DC = 1u;
-    D_801485E0 = g_UIPanelTasks[16].pos.vx + 7u;
+    pressed               = g_PadStates[0].pressed;
+    sel                   = (BattleAbilityPanel*)(phase - DECOMP_OFFSETOF(BattleAbilityPanel, state));
+    g_UICursorFrameActive = 1u;
+    D_801485E0            = g_UIPanelTasks[16].pos.vx + 7u;
     D_801485E2 = g_UIPanelTasks[16].pos.vy + ((g_UIPanelTasks[16].v.abilities.cursor - sel->first_row) * 13 + 0x1A);
     /* FAKE: keep the button mask in the call's delay slot, after the position stores. */
     FAKE_OPAQUE(pressed);
@@ -149,7 +149,7 @@ MATCH static void Battle_ChooseAbility(void) {
     }
     if ((g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {
         g_BattleChoicePhase                                                         = 1u;
-        D_801485DC                                                                  = 0u;
+        g_UICursorFrameActive                                                       = 0u;
         g_BattleMessages[ring_index].record_type                                    = 1u;
         g_SaveData.battle_ability_cursors[g_UIPanelTasks[16].v.abilities.member][0] = group->index;
         g_SaveData.battle_ability_cursors[g_UIPanelTasks[16].v.abilities.member][1] =

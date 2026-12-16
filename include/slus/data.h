@@ -91,7 +91,7 @@ FAKE_ALIAS_DECL(s32 D_80147A8C);
 /* Per-slot effect work arrays at a 0x30-byte stride. */
 /* D_80148208 */
 extern struct Actor* g_ScriptActor;
-FAKE_ALIAS_DECL(s16 D_80148334);
+FAKE_ALIAS_DECL(s16 g_MenuHeaderPanelX);
 FAKE_ALIAS_DECL(u16 D_80148336);
 FAKE_ALIAS_DECL(u8 D_8014837B);
 FAKE_ALIAS_DECL(u8 D_8014839F);
@@ -99,9 +99,9 @@ FAKE_ALIAS_DECL(s8 D_801484EA);
 /* D_80148573 */
 FAKE_ALIAS_DECL(u8 g_BattleChoicePhase);
 FAKE_ALIAS_DECL(volatile u8 D_80148597);
-FAKE_ALIAS_DECL(u8 D_80148624);
-FAKE_ALIAS_DECL(u8 D_80148625);
-FAKE_ALIAS_DECL(u8 D_80148626);
+FAKE_ALIAS_DECL(u8 g_UICursorPanelActive);
+FAKE_ALIAS_DECL(u8 g_UICursorPanelId);
+FAKE_ALIAS_DECL(u8 g_UICursorPanelMode);
 FAKE_ALIAS_DECL(volatile u8 D_80148627);
 /* g_MenuSelectValue */
 /* D_80148654 */

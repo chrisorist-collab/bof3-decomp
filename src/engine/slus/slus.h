@@ -453,7 +453,7 @@ enum {
 extern Actor* g_AreaDrawActors[AREA_DRAW_ACTOR_CAPACITY];
 /* D_8014828C */
 extern sptr   g_AreaGridActors[AREA_GRID_ACTOR_CAPACITY];
-/* D_80148332 declared in battle/records.h. */
+/* g_BattlePanels declared in battle/records.h. */
 /* D_801486A0 */
 extern u8     g_SndBankSE[SND_BANK_COUNT][SND_SE_BANK_BYTES];
 /* D_80148A04 */

@@ -655,11 +655,8 @@ FAKE_ALIAS_DECL(volatile u8 g_BattleTarget);
 FAKE_ALIAS_DECL(u8 g_BattleTarget_nv);
 FAKE_ALIAS_DECL(u16 D_801463B4);
 /* D_801463D8 */
-/* g_BattleChoicePanel and D_80148594..D_801485BE live in include/menu/panel.h. */
-FAKE_ALIAS_DECL(s16 D_801485CA);
+/* g_BattleChoicePanel, g_BattleGeneRowBase, g_BattleGeneComboCursor, g_BattleGeneComboRowBase, and D_80148594..D_801485BE live in include/menu/panel.h. */
 FAKE_ALIAS_DECL(u8* D_801485D8);
-FAKE_ALIAS_DECL(volatile u16 D_801485EC);
-FAKE_ALIAS_DECL(s16 D_801485EE);
 FAKE_ALIAS_DECL(volatile u8 g_MenuSelectValue);
 /* Proven game-RAM base for battle state (0x80140000). Battle_ResetPartyStats already
  * references it through a local extern of this exact type. */

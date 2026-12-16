@@ -18,7 +18,7 @@ static bool Menu_EquipClearSelectedSlot(void);
 /* func_801D2D74 */
 MATCH void Menu_StatsClosePanels(void) {
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].active = 0;
-    D_80148504.active                                = 0;
+    g_StartItemPanel.active                          = 0;
     g_UIPanelTasks[14].active                        = 0;
     D_8014854C                                       = 0;
     g_UIPanelTasks[16].active                        = 0;
@@ -61,8 +61,8 @@ MATCH void Menu_ItemsChooseCommand(void) {
     u8  cursor;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    D_80148504.type                                               = 0;
-    D_80148504.group_cursor                                       = 0xFF;
+    g_StartItemPanel.type                                         = 0;
+    g_StartItemPanel.group_cursor                                 = 0xFF;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active                = 1;
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].v.commands.selected = GAME_NONE;
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id     = g_StartItemsCommandCursor + 0x13;
@@ -99,25 +99,25 @@ MATCH void Menu_ItemsChooseCommand(void) {
         if (g_StartItemsCommandCursor == 3) {
             u8* step = &g_MenuPhaseSubStep;
 
-            D_80148504.group        = 4;
-            D_80148504.group_first  = s_ChoiceMenuValues[4];
-            D_80148504.group_cursor = s_ChoiceMenuCursors[4];
+            g_StartItemPanel.group        = 4;
+            g_StartItemPanel.group_first  = s_ChoiceMenuValues[4];
+            g_StartItemPanel.group_cursor = s_ChoiceMenuCursors[4];
             *step += 7;
             return;
         }
         {
             u8* step  = &g_MenuPhaseSubStep;
-            s32 group = D_80148504.group;
+            s32 group = g_StartItemPanel.group;
             s32 group_cursor;
             u8  next;
 
-            next                   = *step;
-            D_80148504.group_first = s_ChoiceMenuValues[group];
-            group_cursor           = s_ChoiceMenuCursors[group];
+            next                         = *step;
+            g_StartItemPanel.group_first = s_ChoiceMenuValues[group];
+            group_cursor                 = s_ChoiceMenuCursors[group];
             next += 1;
-            D_80148504.drawn_cursor = GAME_NONE;
-            *step                   = next;
-            D_80148504.group_cursor = group_cursor;
+            g_StartItemPanel.drawn_cursor = GAME_NONE;
+            *step                         = next;
+            g_StartItemPanel.group_cursor = group_cursor;
             return;
         }
     }
@@ -511,7 +511,7 @@ MATCH void Menu_ItemsSortReorder(void) {
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx = (u16)g_UIPanelTasks[MENU_START_PANEL_ITEMS].pos.vx + 7;
     span = (g_UIPanelTasks[13].v.items.cursor - g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.first) * 0xD + 0x1A;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy = (u16)g_UIPanelTasks[MENU_START_PANEL_ITEMS].pos.vy + span;
-    panel                                          = &D_80148504;
+    panel                                          = &g_StartItemPanel;
     pressed = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (PADLup | PADLdown | PADL1 | PADR1));
     cursor  = g_UIPanelTasks[13].v.items.cursor;
     MENU_START_ITEM_LIST_STEP(0x7FU, 0x77, 0x6F);
@@ -563,7 +563,7 @@ MATCH void Menu_ItemsConfirmDiscard(void) {
     Menu_DrawClutStrip(g_SaveData.window_clut);
     slot = &g_StartPanels[10];
     UI_MessageSetVariable(0, 0xC, Item_GetRecord(D_8014850E, g_ItemCategoryIds[D_8014850E][D_80148510]));
-    D_801484CC                                     = 0x1A;
+    g_StartDescriptionMessageId                    = 0x1A;
     toggle                                         = (s8*)&g_MenuYesNoCursor;
     slot->active                                   = 1;
     sel                                            = 1 - *toggle;
@@ -592,7 +592,7 @@ MATCH void Menu_ItemsConfirmDiscard(void) {
     }
     if (pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        D_80148504.drawn_cursor = GAME_NONE;
+        g_StartItemPanel.drawn_cursor = GAME_NONE;
         g_MenuPhaseSubStep -= 3;
     }
 }
@@ -682,7 +682,7 @@ MATCH void Menu_ItemsBrowseVital(void) {
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx = (u16)g_UIPanelTasks[MENU_START_PANEL_ITEMS].pos.vx + 7;
     span = (g_UIPanelTasks[13].v.items.cursor - g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.first) * 0xD + 0x1A;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy = (u16)g_UIPanelTasks[MENU_START_PANEL_ITEMS].pos.vy + span;
-    panel                                          = &D_80148504;
+    panel                                          = &g_StartItemPanel;
     pressed = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & (PADLup | PADLdown | PADL1 | PADR1));
     cursor  = g_UIPanelTasks[13].v.items.cursor;
     MENU_START_ITEM_LIST_STEP(0x1FU, 0x17, 0xF);
@@ -985,7 +985,7 @@ MATCH void Menu_ItemSortEquippableFirst(void) {
     u8* right;
 
     Menu_ItemSortPack();
-    type = D_80148504.group;
+    type = g_StartItemPanel.group;
     mask = 1 << g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_PartyCursor]];
     for (i = 0; i < INV_SLOTS_PER_CATEGORY - 1; i++) {
         left  = g_ItemCategoryIds[type];
@@ -1005,7 +1005,7 @@ MATCH void Menu_ItemSortEquippableFirst(void) {
 /* func_801D528C */
 MATCH static void Menu_ItemsClosePanels(void) {
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].active = 0;
-    D_80148504.active                                = 0;
+    g_StartItemPanel.active                          = 0;
     g_UIPanelTasks[14].active                        = 0;
 }
 
@@ -1329,64 +1329,64 @@ MATCH void Menu_EquipChooseGear(void) {
     clut  = g_SaveData.window_clut;
     panel = &g_UIPanelTasks[14];
     Menu_DrawClutStrip(clut);
-    frame         = panel + 7;
-    frame->active = 1;
-    D_80148628    = g_UIPanelTasks[14].pos.vx + 7;
-    D_8014862A    = g_UIPanelTasks[14].pos.vy +
-                    ((g_UIPanelTasks[14].v.equip.cursor - g_UIPanelTasks[14].v.equip.first) * 13 + 0x1A);
+    frame            = panel + 7;
+    frame->active    = 1;
+    g_UICursorPanelX = g_UIPanelTasks[14].pos.vx + 7;
+    g_UICursorPanelY = g_UIPanelTasks[14].pos.vy +
+                       ((g_UIPanelTasks[14].v.equip.cursor - g_UIPanelTasks[14].v.equip.first) * 13 + 0x1A);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id =
         Item_GetDescription(g_UIPanelTasks[14].v.equip.category, g_UIPanelTasks[14].flags);
     panel = frame;
     panel -= 7;
     buttons = INPUT_REPEATED(g_PadStates[0].pressed, (INPUT_DIRECTIONAL | PADL1 | PADR1));
     Menu_EquipLoadPreview();
-    old = D_80148533;
+    old = g_StartEquipListCursor;
     if (buttons & PADLup) {
         if (old != 0) {
-            D_80148533 = old - 1;
+            g_StartEquipListCursor = old - 1;
         }
-        if (D_80148533 < D_80148532) {
+        if (g_StartEquipListCursor < g_StartEquipListFirst) {
             g_UIPanelTasks[14].u.addr.cells[0] = 240;
         }
     } else if (buttons & PADLdown) {
         if (old < 127) {
-            D_80148533 = old + 1;
+            g_StartEquipListCursor = old + 1;
         }
-        if (D_80148533 >= D_80148532 + 9) {
+        if (g_StartEquipListCursor >= g_StartEquipListFirst + 9) {
             g_UIPanelTasks[14].u.addr.cells[0] = 16;
         }
     } else if (buttons & PADL1) {
-        first_row = D_80148532;
+        first_row = g_StartEquipListFirst;
         if (first_row == 0) {
-            D_80148533 = 0;
+            g_StartEquipListCursor = 0;
         } else if (first_row < 9) {
-            D_80148533 = old - first_row;
-            D_80148532 = 0;
+            g_StartEquipListCursor = old - first_row;
+            g_StartEquipListFirst  = 0;
         } else {
-            D_80148533 = old - 9;
-            D_80148532 = first_row - 9;
+            g_StartEquipListCursor = old - 9;
+            g_StartEquipListFirst  = first_row - 9;
         }
     } else if (buttons & PADR1) {
-        last_row = D_80148532;
+        last_row = g_StartEquipListFirst;
         if (last_row == 119) {
-            D_80148533 = 127;
+            g_StartEquipListCursor = 127;
         } else if (old >= 111) {
-            next       = old + 119;
-            D_80148533 = next - last_row;
-            D_80148532 = 119;
+            next                   = old + 119;
+            g_StartEquipListCursor = next - last_row;
+            g_StartEquipListFirst  = 119;
         } else {
-            D_80148533 = old + 9;
-            D_80148532 = last_row + 9;
+            g_StartEquipListCursor = old + 9;
+            g_StartEquipListFirst  = last_row + 9;
         }
     }
     if (g_UIPanelTasks[13].v.items.group < 4) {
-        s_SkillOrderGroups[g_UIPanelTasks[13].v.items.cursor][g_UIPanelTasks[13].v.items.group] = D_80148532;
-        s_SkillOrderTypes[g_UIPanelTasks[13].v.items.cursor][g_UIPanelTasks[13].v.items.group]  = D_80148533;
+        s_SkillOrderGroups[g_UIPanelTasks[13].v.items.cursor][g_UIPanelTasks[13].v.items.group] = g_StartEquipListFirst;
+        s_SkillOrderTypes[g_UIPanelTasks[13].v.items.cursor][g_UIPanelTasks[13].v.items.group] = g_StartEquipListCursor;
     } else {
         s_SkillOrderGroups[g_UIPanelTasks[13].v.items.cursor][4] =
-            s_SkillOrderGroups[g_UIPanelTasks[13].v.items.cursor][5] = D_80148532;
+            s_SkillOrderGroups[g_UIPanelTasks[13].v.items.cursor][5] = g_StartEquipListFirst;
         s_SkillOrderTypes[g_UIPanelTasks[13].v.items.cursor][4] =
-            s_SkillOrderTypes[g_UIPanelTasks[13].v.items.cursor][5] = D_80148533;
+            s_SkillOrderTypes[g_UIPanelTasks[13].v.items.cursor][5] = g_StartEquipListCursor;
     }
     if (old != (*panel).v.equip.cursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
@@ -1556,21 +1556,21 @@ MATCH static void Menu_EquipOpenPanels(void) {
     panel->state  = 2;
     panel->active = 1;
     panel += 6;
-    D_80148504.pos.vx       = SCREEN_WIDTH;
-    D_80148504.pos.vy       = 62;
-    D_80148524              = g_EquipPreview;
-    panel->mode             = MENU_START_MODE_CURSOR_FRAME;
-    D_80148504.group_cursor = 0;
-    D_80148504.group        = 0xFF;
-    D_80148504.group_first  = 0xFF;
-    D_80148504.drawn_cursor = 1;
-    panel->panel            = 6;
-    panel->active           = 0;
-    panel->v.frame.size     = 1;
-    panel->v.frame.color    = 1;
-    D_80148625              = 6;
-    D_80148626              = 0xE;
-    D_80148627              = 0;
+    g_StartItemPanel.pos.vx       = SCREEN_WIDTH;
+    g_StartItemPanel.pos.vy       = 62;
+    D_80148524                    = g_EquipPreview;
+    panel->mode                   = MENU_START_MODE_CURSOR_FRAME;
+    g_StartItemPanel.group_cursor = 0;
+    g_StartItemPanel.group        = 0xFF;
+    g_StartItemPanel.group_first  = 0xFF;
+    g_StartItemPanel.drawn_cursor = 1;
+    panel->panel                  = 6;
+    panel->active                 = 0;
+    panel->v.frame.size           = 1;
+    panel->v.frame.color          = 1;
+    g_UICursorPanelId             = 6;
+    g_UICursorPanelMode           = 0xE;
+    D_80148627                    = 0;
     panel += 2;
     panel->active = 0;
 }
@@ -1763,7 +1763,7 @@ MATCH static bool Menu_EquipClearSelectedSlot(void) {
 
 /* func_801D71EC */
 MATCH static void Menu_EquipClosePanels(void) {
-    D_80148504.active         = 0;
+    g_StartItemPanel.active   = 0;
     g_UIPanelTasks[14].active = 0;
 }
 

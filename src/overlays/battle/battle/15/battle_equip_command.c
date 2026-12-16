@@ -72,11 +72,11 @@ MATCH void Battle_SelectEquipSlot(void) {
 
     (void)stack_scratch;
     if (g_BattlePanelMode == 0) {
-        D_801485DC = 1;
-        D_801485E0 = D_801485BC + 6;
-        D_801485E2 = D_801485BE + (g_BattleEquipSlot * 13 + 0x57);
+        g_UICursorFrameActive = 1;
+        D_801485E0            = D_801485BC + 6;
+        D_801485E2            = D_801485BE + (g_BattleEquipSlot * 13 + 0x57);
     } else {
-        D_801485DC = 0;
+        g_UICursorFrameActive = 0;
     }
     g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].text =
         UI_MessageGetText(D_8014862E == 0 ? BATTLE_TEXT_CHOOSE_ITEM_EQUIP : BATTLE_TEXT_CHOOSE_ITEM_CHANGE);
@@ -91,7 +91,7 @@ MATCH void Battle_SelectEquipSlot(void) {
         D_80148594                       = 0;
         g_UIPanelTasks[21].active        = 0;
         g_UIPanelTasks[4].active         = 1;
-        D_801485DC                       = 0;
+        g_UICursorFrameActive            = 0;
         g_Battle.ui_step                 = 1;
         g_Battle.ui_mode                 = 0;
         g_UIPanelTasks[16].pos.vx        = D_80148598;

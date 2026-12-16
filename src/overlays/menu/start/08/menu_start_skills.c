@@ -129,40 +129,40 @@ MATCH void Menu_SkillOrderPickMember(void) {
     } else {
         message_state = g_BattleMessageState;
     }
-    window[0]  = style;
-    D_80148624 = 0;
+    window[0]             = style;
+    g_UICursorPanelActive = 0;
     if (message_state == 0) {
         window[3 * sizeof(MenuPanelTask) - DECOMP_OFFSETOF(MenuPanelTask, v)] = 1;
         D_801485E7                                                            = 1;
         g_UIPanelTasks[19].pos.vx                                             = D_801483C4;
-        g_UIPanelTasks[19].pos.vy                                             = D_801483C6 + D_8014857A * 0x36;
+        g_UIPanelTasks[19].pos.vy = D_801483C6 + g_UIChoicePanelGroup * 0x36;
     } else {
         window[3 * sizeof(MenuPanelTask) - DECOMP_OFFSETOF(MenuPanelTask, v)] = 0;
     }
     UI_MessageSetVariable(
-        0, 5, (u8*)&g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_8014857A]]]);
-    D_801484CC = 0x2F;
-    input      = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & INPUT_DIRECTIONAL);
-    D_8014857C = 0xFF;
-    D_8014857D = 0xFF;
-    task       = &g_UIPanelTasks[16];
-    count      = Party_CountOrder(PARTY_ORDER_FIELD);
-    previous   = D_8014857A;
+        0, 5, (u8*)&g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_UIChoicePanelGroup]]]);
+    g_StartDescriptionMessageId = 0x2F;
+    input                       = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & INPUT_DIRECTIONAL);
+    g_StartAbilityCursor        = 0xFF;
+    g_StartAbilityMark          = 0xFF;
+    task                        = &g_UIPanelTasks[16];
+    count                       = Party_CountOrder(PARTY_ORDER_FIELD);
+    previous                    = g_UIChoicePanelGroup;
     if ((input & PADLup) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        slot       = D_8014857A - 1;
-        D_8014857A = slot;
+        slot                 = g_UIChoicePanelGroup - 1;
+        g_UIChoicePanelGroup = slot;
         if (slot < 0) {
-            D_8014857A = count - 1;
+            g_UIChoicePanelGroup = count - 1;
         }
     } else if ((input & PADLdown) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
         limit = (u8)count;
         limit--;
-        slot       = D_8014857A + 1;
-        D_8014857A = slot;
+        slot                 = g_UIChoicePanelGroup + 1;
+        g_UIChoicePanelGroup = slot;
         if (limit < (u8)slot) {
-            D_8014857A = 0;
+            g_UIChoicePanelGroup = 0;
         }
     }
     if (g_StartSkillsCommandCursor != 2) {
@@ -190,7 +190,7 @@ MATCH void Menu_SkillOrderPickMember(void) {
     *chosen = task->v.abilities.member;
     if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-        D_8014857C = s_SkillOrderCursors[*chosen][D_8014857B];
+        g_StartAbilityCursor = s_SkillOrderCursors[*chosen][g_StartAbilityType];
         g_MenuPhaseSubStep++;
     } else if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -216,20 +216,20 @@ MATCH void Menu_SkillsChooseAbility(void) {
         panel->active             = 1;
         D_801485E7                = 0;
         g_UIPanelTasks[19].pos.vx = D_801483C4;
-        g_UIPanelTasks[19].pos.vy = D_801483C6 + D_8014857A * 54;
+        g_UIPanelTasks[19].pos.vy = D_801483C6 + g_UIChoicePanelGroup * 54;
     } else {
         panel->active = 0;
     }
-    abilities  = Party_GetAbilities(D_8014857A, D_8014857B, 0);
-    ability_id = abilities[D_8014857C];
-    panel      = &g_UIPanelTasks[16];
-    D_801484CC = g_Abilities[ability_id].description;
+    abilities                   = Party_GetAbilities(g_UIChoicePanelGroup, g_StartAbilityType, 0);
+    ability_id                  = abilities[g_StartAbilityCursor];
+    panel                       = &g_UIPanelTasks[16];
+    g_StartDescriptionMessageId = g_Abilities[ability_id].description;
     if (g_BattleChoicePhase == 0) {
-        D_80148624 = 1;
-        D_80148628 = D_80148574 + 7;
-        D_8014862A = D_80148576 + (D_8014857C * 13 + 26);
+        g_UICursorPanelActive = 1;
+        g_UICursorPanelX      = D_80148574 + 7;
+        g_UICursorPanelY      = D_80148576 + (g_StartAbilityCursor * 13 + 26);
     } else {
-        D_80148624 = 0;
+        g_UICursorPanelActive = 0;
     }
     buttons = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
     if (g_StartSkillsCommandCursor != 2) {
@@ -239,14 +239,14 @@ MATCH void Menu_SkillsChooseAbility(void) {
             if ((s8)--panel->v.abilities.ability_type < 0) {
                 panel->v.abilities.ability_type = 3;
             }
-            D_8014857C = s_SkillOrderCursors[g_PartyCursor][D_8014857B];
+            g_StartAbilityCursor = s_SkillOrderCursors[g_PartyCursor][g_StartAbilityType];
         } else if (buttons & PADLright) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
             panel->v.abilities.tabs = 0x31;
             if (++panel->v.abilities.ability_type >= 4) {
                 panel->v.abilities.ability_type = 0;
             }
-            D_8014857C = s_SkillOrderCursors[g_PartyCursor][D_8014857B];
+            g_StartAbilityCursor = s_SkillOrderCursors[g_PartyCursor][g_StartAbilityType];
         }
     }
     old_cursor = panel->v.abilities.cursor;
@@ -260,7 +260,7 @@ MATCH void Menu_SkillsChooseAbility(void) {
     if (old_cursor != panel->v.abilities.cursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
-    s_SkillOrderCursors[g_PartyCursor][D_8014857B] = D_8014857C;
+    s_SkillOrderCursors[g_PartyCursor][g_StartAbilityType] = g_StartAbilityCursor;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         ability_id = Party_GetAbilities(panel->v.abilities.member, panel->v.abilities.ability_type,
                                         0)[panel->v.abilities.cursor];
@@ -302,14 +302,14 @@ MATCH void Menu_SkillsChooseAbility(void) {
                 g_UIPanelTasks[i + 4].state = 7;
             }
             g_BattleChoicePhase       = 4;
-            D_80148624                = 1;
+            g_UICursorPanelActive     = 1;
             g_UIPanelTasks[19].active = 0;
             g_MenuStateSlot2          = 0;
-            D_8014857D                = D_8014857C;
+            g_StartAbilityMark        = g_StartAbilityCursor;
             g_MenuPhaseSubStep++;
         } else if (Char_CanUseAbility(panel->v.abilities.type, panel->v.abilities.member, ability_id) != 0) {
-            g_MenuYesNoCursor = 0;
-            D_8014857D        = D_8014857C;
+            g_MenuYesNoCursor  = 0;
+            g_StartAbilityMark = g_StartAbilityCursor;
             g_MenuPhaseSubStep += 2;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
@@ -317,8 +317,8 @@ MATCH void Menu_SkillsChooseAbility(void) {
         }
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        D_8014857C = 0xFF;
-        D_8014857D = 0xFF;
+        g_StartAbilityCursor = 0xFF;
+        g_StartAbilityMark   = 0xFF;
         g_MenuPhaseSubStep--;
     } else {
         return;
@@ -380,10 +380,10 @@ MATCH void Menu_SkillsChooseTarget(void) {
                                                                      0)[g_UIPanelTasks[16].v.abilities.cursor]]);
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0x30;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        /* D_8014857A stays its own symbol: a g_UIPanelTasks[16] view shifts the base registers */
-        result = Menu_Ability_Use(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_8014857A]],
+        /* g_UIChoicePanelGroup stays its own symbol: a g_UIPanelTasks[16] view shifts the base registers */
+        result = Menu_Ability_Use(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_UIChoicePanelGroup]],
                                   g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][*sel]],
-                                  Party_GetAbilities(D_8014857A, g_UIPanelTasks[16].v.abilities.ability_type,
+                                  Party_GetAbilities(g_UIChoicePanelGroup, g_UIPanelTasks[16].v.abilities.ability_type,
                                                      0)[g_UIPanelTasks[16].v.abilities.cursor],
                                   0);
         g_StartSkillsMember = result;
@@ -482,8 +482,8 @@ MATCH void Menu_SkillsSortChooseCategory(void) {
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active              = 1;
     frame->pos.vx                                               = g_UIPanelTasks[4].pos.vx;
     frame->pos.vy            = g_UIPanelTasks[4].pos.vy + g_UIPanelTasks[16].v.abilities.member * 0x36;
-    D_80148628               = D_80148574 + 0x2A;
-    D_8014862A               = D_80148576 + 7;
+    g_UICursorPanelX         = D_80148574 + 0x2A;
+    g_UICursorPanelY         = D_80148576 + 7;
     list                     = &g_UIPanelTasks[16];
     pad                      = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & INPUT_DIRECTIONAL);
     g_UIPanelTasks[16].flags = 0xFF;
@@ -874,10 +874,10 @@ MATCH void Menu_SkillsOpenPanels(void) {
     D_80148574           = 0x140;
     D_80148576           = 0x3E;
     panel->mode          = MENU_START_MODE_CURSOR_FRAME;
-    D_8014857B           = 0;
-    D_8014857A           = 0;
-    D_8014857C           = 0xFF;
-    D_8014857D           = 0xFF;
+    g_StartAbilityType   = 0;
+    g_UIChoicePanelGroup = 0;
+    g_StartAbilityCursor = 0xFF;
+    g_StartAbilityMark   = 0xFF;
     D_80148578           = 0;
     D_80148579           = 0;
     D_80148580           = 0;
@@ -885,8 +885,8 @@ MATCH void Menu_SkillsOpenPanels(void) {
     panel->active        = 0;
     panel->v.frame.size  = 1;
     panel->v.frame.color = 1;
-    D_80148625           = 6;
-    D_80148626           = 0xE;
+    g_UICursorPanelId    = 6;
+    g_UICursorPanelMode  = 0xE;
     D_80148627           = 0;
     panel += 2;
     panel->active = 0;
@@ -1046,7 +1046,7 @@ MATCH static void Menu_SkillsListOpenPanel(void) {
 
 /* func_801D96D4 */
 MATCH static void Menu_SkillsClosePanels(void) {
-    D_80148504.active         = 0;
+    g_StartItemPanel.active   = 0;
     g_UIPanelTasks[14].active = 0;
     D_8014854C                = 0;
     g_UIPanelTasks[16].active = 0;
