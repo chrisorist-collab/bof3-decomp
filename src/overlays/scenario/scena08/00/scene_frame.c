@@ -396,44 +396,44 @@ MATCH static s32 Scene_BillboardsRun(void) {
     drawn     = 1;
     billboard = SCENE_BILLBOARDS;
     for (i = 0; i < 0x40; billboard++, i++) {
-        if (billboard->unk_00[0] != 0) {
+        if (billboard->active != 0) {
             drawn = 0;
-            switch (billboard->unk_00[2]) {
+            switch (billboard->stage) {
                 case 0:
-                    billboard->unk_00[1] = 8;
-                    billboard->shade     = 0;
-                    billboard->size      = 0;
-                    billboard->unk_00[2]++;
+                    billboard->timer = 8;
+                    billboard->shade = 0;
+                    billboard->size  = 0;
+                    billboard->stage++;
                     break;
                 case 1:
                     billboard->shade += 8;
-                    if (billboard->unk_00[1] == 0) {
-                        billboard->unk_00[1] = 0x10;
-                        billboard->unk_00[2]++;
+                    if (billboard->timer == 0) {
+                        billboard->timer = 16;
+                        billboard->stage++;
                     }
                     break;
                 case 2:
-                    if (billboard->unk_00[1] == 0) {
-                        billboard->unk_00[1] = 8;
-                        billboard->unk_00[2]++;
+                    if (billboard->timer == 0) {
+                        billboard->timer = 8;
+                        billboard->stage++;
                     }
                     break;
                 case 3:
                     billboard->shade -= 8;
-                    if (billboard->unk_00[1] == 0) {
-                        billboard->unk_00[0] = 0;
+                    if (billboard->timer == 0) {
+                        billboard->active = 0;
                     }
                     break;
             }
             pos = billboard->pos;
             pos.vz <<= 8;
             Scene_DrawRedBillboard(billboard);
-            billboard->pos.vx += ((VECTOR*)billboard->unk_14)->vx;
-            billboard->pos.vy += ((VECTOR*)billboard->unk_14)->vy;
-            billboard->pos.vz += ((VECTOR*)billboard->unk_14)->vz;
-            ((VECTOR*)billboard->unk_14)->vz += 0x200;
+            billboard->pos.vx += billboard->vel.vx;
+            billboard->pos.vy += billboard->vel.vy;
+            billboard->pos.vz += billboard->vel.vz;
+            billboard->vel.vz += 0x200;
             billboard->size += 0x200;
-            billboard->unk_00[1]--;
+            billboard->timer--;
         }
     }
     return drawn;

@@ -33,21 +33,21 @@ extern void (*g_SceneSparkCallbacks[])(FallingSpark* spark);
 
 /* One 32-byte row of SceneSphereWork.effects; a row is free while active is 0. */
 typedef struct SceneEffectRow {
-    u8  active; /* +0x00 */
-    u8  unk_1;  /* +0x01 */
-    u8  unk_2;  /* +0x02 */
-    u8  unk_3;  /* +0x03 */
-    s32 x;      /* +0x04 */
-    s32 y;      /* +0x08 */
-    s32 unk_C;  /* +0x0C */
-    s32 unk_10; /* +0x10 */
-    s32 unk_14; /* +0x14 */
-    s32 unk_18; /* +0x18 */
-    s32 unk_1C; /* +0x1C */
+    u8  active;      /* +0x00 */
+    u8  unk_1;       /* +0x01 */
+    u8  life;        /* +0x02 */
+    u8  unk_3;       /* +0x03 */
+    s32 x;           /* +0x04 */
+    s32 y;           /* +0x08 */
+    s32 z;           /* +0x0C */
+    s32 unk_10;      /* +0x10 */
+    s32 half_height; /* +0x14 */
+    s32 vz;          /* +0x18 */
+    s32 floor_z;     /* +0x1C */
 } SceneEffectRow;
 
 ASSERT_OFFSET(SceneEffectRow, x, 0x04);
-ASSERT_OFFSET(SceneEffectRow, unk_1C, 0x1C);
+ASSERT_OFFSET(SceneEffectRow, floor_z, 0x1C);
 ASSERT_SIZE(SceneEffectRow, 0x20);
 
 /* The spawn rows func_801FC094 reads. */
@@ -83,7 +83,7 @@ extern u8              g_SceneSparkGlowPlayed;
 /* The record D_801FDFBC points at: a world position the burst draws around and its size. */
 typedef struct Scena07Burst {
     VECTOR pos;
-    u16    unk_10;
+    u16    shade;
     u8     pad_12[2];
 } Scena07Burst;
 

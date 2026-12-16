@@ -14,8 +14,8 @@ MATCH static void BMagic_DeathSparkConverge(void) {
     g_BMagicOrbit->pos.y.fixed =
         g_BattleEffectBattler->pos.y.fixed + rcos((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius;
     g_BMagicOrbit->wedge_phase++;
-    if (g_BMagicOrbit->unk_09 < 16) {
-        g_BMagicOrbit->unk_09 += 2;
+    if (g_BMagicOrbit->fade_level < 16) {
+        g_BMagicOrbit->fade_level += 2;
     }
     threshold = ((g_BMagicOrbit->orbit_index >> 5) * 8) + 0x20;
     if (g_BMagicOrbit->radius <= threshold) {
@@ -52,9 +52,9 @@ MATCH void BMagic_DeathDrawSpark(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, tpage, NULL);
     Area_CellAddPrim(g_BMagicOrbit->pos.x.fixed, g_BMagicOrbit->pos.y.fixed, 2, sizeof(DR_MODE));
-    g_ScratchPad.cells.halves[5] = g_BMagicOrbit->timer_05 * g_BMagicOrbit->unk_09;
-    g_ScratchPad.cells.halves[6] = g_BMagicOrbit->timer_06 * g_BMagicOrbit->unk_09;
-    g_ScratchPad.cells.halves[7] = g_BMagicOrbit->timer_07 * g_BMagicOrbit->unk_09;
+    g_ScratchPad.cells.halves[5] = g_BMagicOrbit->timer_05 * g_BMagicOrbit->fade_level;
+    g_ScratchPad.cells.halves[6] = g_BMagicOrbit->timer_06 * g_BMagicOrbit->fade_level;
+    g_ScratchPad.cells.halves[7] = g_BMagicOrbit->timer_07 * g_BMagicOrbit->fade_level;
     /* FAKE: retail stores vz and vy of the first corner through the scratch view, and only vx through g_ScratchPadVectors. */
     g_ScratchPad.vectors[0].vz   = 0;
     g_ScratchPad.vectors[0].vy   = 0;

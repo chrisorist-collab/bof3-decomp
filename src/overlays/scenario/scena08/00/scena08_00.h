@@ -20,11 +20,13 @@ extern Callback g_SceneSweepTrailSteps[];
 
 /* A billboard row of the sprite work table: the world point it stands on, its shade and its size word. */
 typedef struct Scena08Billboard {
-    u8     unk_00[3];    /* +0x00 */
-    u8     shade;        /* +0x03 */
-    VECTOR pos;          /* +0x04 */
-    u8     unk_14[0x10]; /* +0x14 */
-    u32    size;         /* +0x24 */
+    u8     active; /* +0x00 */
+    u8     timer;  /* +0x01 */
+    u8     stage;  /* +0x02 */
+    u8     shade;  /* +0x03 */
+    VECTOR pos;    /* +0x04 */
+    VECTOR vel;    /* +0x14 */
+    u32    size;   /* +0x24 */
 } Scena08Billboard;
 
 ASSERT_OFFSET(Scena08Billboard, size, 0x24);

@@ -370,8 +370,8 @@ MATCH static void Area_ClearRingSlots(void) {
     s_AreaRingSlot = AREA_WORK_AS(AreaSlotWork);
     i              = 0u;
     do {
-        s_AreaRingSlot->unk_00[0] = 0u;
-        s_AreaRingSlot            = (AreaSlotWork*)((u8*)s_AreaRingSlot + WORLD_WORK_SLOT_STRIDE);
+        s_AreaRingSlot->active = 0u;
+        s_AreaRingSlot         = (AreaSlotWork*)((u8*)s_AreaRingSlot + WORLD_WORK_SLOT_STRIDE);
         i += 1u;
     } while (i < WORLD_WORK_SLOT_COUNT);
 }
@@ -381,7 +381,7 @@ MATCH static void Area_InitRingSlot(void* slot) {
     AreaSlotWork* work;
 
     work            = slot;
-    work->unk_00[0] = 1u;
+    work->active    = 1u;
     work->offset.vx = (RANDOM_MASK(0xFF) - 0x80);
     work->offset.vy = (RANDOM_MASK(0xFF) - 0x80);
     work->scale     = 0x280;
@@ -394,7 +394,7 @@ MATCH static AreaSlotWork* Area_FindFreeRingSlot(void) {
     s_AreaRingSlot = AREA_WORK_AS(AreaSlotWork);
     i              = 0u;
     do {
-        if (s_AreaRingSlot->unk_00[0] != 0u) {
+        if (s_AreaRingSlot->active != 0u) {
             s_AreaRingSlot++;
             i += 1u;
         } else {
@@ -417,11 +417,11 @@ MATCH static void Area_RingUpdateDots(void) {
     s_AreaRingSlot = AREA_WORK_AS(AreaSlotWork);
     i              = 0u;
     do {
-        if (s_AreaRingSlot->unk_00[0] != 0u) {
+        if (s_AreaRingSlot->active != 0u) {
             scale                 = (s_AreaRingSlot->scale - 0x20);
             s_AreaRingSlot->scale = scale;
             if (scale < 0x80) {
-                s_AreaRingSlot->unk_00[0] = 0u;
+                s_AreaRingSlot->active = 0u;
             }
             Area_RingDrawDot();
         }

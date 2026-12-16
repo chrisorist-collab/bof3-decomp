@@ -59,7 +59,7 @@ typedef struct AreaSpinEffect {
     s32     unk_0C; /* 0x0C */
     s16     angle;  /* 0x10 - row index * 0x1000 / 3 */
     s16     scale;  /* 0x12 */
-    s16     unk_14; /* 0x14 */
+    s16     shade;  /* 0x14 */
     u8      pad_16[0x4BC - 0x16];
 } AreaSpinEffect;
 

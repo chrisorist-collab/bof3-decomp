@@ -161,10 +161,10 @@ MATCH static void Area_DesertBattlefieldQuadSpriteSpawn(s32 slot) {
     index  = slot;
     sprite = (AreaQuadSprite*)Area_FindFreeWorkRow();
     if (sprite != NULL) {
-        sprite->unk_00[0] = 1;
+        sprite->active    = 1;
         sprite->shade     = 0x20;
-        sprite->unk_00[1] = 0;
-        sprite->unk_00[2] = 0;
+        sprite->stage     = 0;
+        sprite->count     = 0;
         sprite->half_size = 0x80;
         x                 = D_801F364C[index].vx << 8;
         sprite->origin.x  = x;
@@ -221,21 +221,21 @@ MATCH static s32 Area_DesertBattlefieldQuadSpritesRun(void) {
     sprite  = AREA_QUAD_SPRITES;
     i       = 0;
     do {
-        if (sprite->unk_00[0] != 0) {
+        if (sprite->active != 0) {
             handled = 1;
-            switch (sprite->unk_00[1]) {
+            switch (sprite->stage) {
                 case 0:
                     sprite->shade += 4;
-                    count = sprite->unk_00[2] += 1;
+                    count = sprite->count += 1;
                     if (count == 0x10) {
-                        sprite->unk_00[1] += 1;
+                        sprite->stage += 1;
                     }
                     break;
                 case 1:
                     sprite->shade -= 4;
-                    count = sprite->unk_00[2] += 1;
+                    count = sprite->count += 1;
                     if (count == 0x20) {
-                        sprite->unk_00[0] = 0;
+                        sprite->active = 0;
                     }
                     break;
             }

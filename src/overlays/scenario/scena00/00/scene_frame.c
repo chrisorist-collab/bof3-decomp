@@ -130,8 +130,8 @@ MATCH static void Scene_InitHoistCable(void) {
     index = work->channel_18;
     value = g_PartyActors[index].range_54.table;
 
-    work->step         = 1;
-    work->unk_54.table = value;
+    work->step           = 1;
+    work->range_54.table = value;
 }
 
 /* func_801F6E48 */

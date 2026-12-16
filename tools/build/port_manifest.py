@@ -170,7 +170,7 @@ _ACTOR_BASE_OFFSETS: dict[int, str] = {
 _ACTOR_TAIL_OFFSETS: dict[int, str] = {
     0x74: "interaction_flags",
     0x75: "timer_75",
-    0x76: "pad_76",
+    0x76: "script_count",
     0x77: "script_index",
     0x78: "move_mode",
     0x79: "target_direction",

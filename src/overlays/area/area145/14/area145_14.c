@@ -723,13 +723,13 @@ MATCH static u8 Area_LaserTraceMirror1(s32 t, u32 stage) {
     if (elapsed < step->duration) {
         return 1;
     }
-    if (step->unk_2 == 0) {
+    if (step->next_stage == 0) {
         return 1;
     }
     if (elapsed == step->duration) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
     }
-    return Area_LaserTraceMirror2(elapsed, step->unk_2);
+    return Area_LaserTraceMirror2(elapsed, step->next_stage);
 }
 
 /* The second leg of Area_LaserTraceMirror1's reflection: traces the final laser beam leg from frame 10
@@ -774,7 +774,7 @@ MATCH static u8 Area_LaserTraceMirror2(s32 t, u32 stage) {
     if (elapsed < step->duration) {
         return 1;
     }
-    return step->unk_2;
+    return step->next_stage;
 }
 
 /* func_801F5190 */

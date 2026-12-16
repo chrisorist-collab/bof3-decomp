@@ -58,7 +58,7 @@ MATCH void Area_SceneCameraUpdate(void) {
             g_AreaCameraHeightDelta = 0;
         }
         g_Game.current->u.field.counter.unsigned_value = 3;
-        SELF(Actor)->header.flags |= 0x40;
+        SELF(Actor)->header.flags |= ACTOR_FLAG_HIDDEN;
         SELF(Actor)->header.mode = 3;
         return;
     }

@@ -13,14 +13,14 @@ typedef struct AreaSprite {
     u8      unk_10[4];
     VECTOR  normal;
     u16     half_size;
-    u8      unk_26;
+    u8      color_mask;
     u8      pad_27;
 } AreaSprite;
 
 ASSERT_OFFSET(AreaSprite, origin, 0x04);
 ASSERT_OFFSET(AreaSprite, normal, 0x14);
 ASSERT_OFFSET(AreaSprite, half_size, 0x24);
-ASSERT_OFFSET(AreaSprite, unk_26, 0x26);
+ASSERT_OFFSET(AreaSprite, color_mask, 0x26);
 ASSERT_SIZE(AreaSprite, 0x28);
 
 /* The sprite rows the world00 to world02 programs keep in the area work memory. */

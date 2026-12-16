@@ -400,7 +400,7 @@ MATCH static void BMagic_ShadowBreathOrbBurst(void) {
             slot                                        = BMagic_AllocEffect();
             g_BMagicShadowBreathMotes[slot].battler     = g_BattleEffectBattler;
             g_BMagicShadowBreathMotes[slot].header.mode = 0;
-            g_BMagicShadowBreathMotes[slot].unk_04      = i;
+            g_BMagicShadowBreathMotes[slot].spawn_index = i;
             g_BMagicShadowBreathMotes[slot].half_width  = ((i & 1) << 4) + RANDOM_MASK(0xF) + 24;
             g_BattleEffectBattler->param.timer += 1;
         }

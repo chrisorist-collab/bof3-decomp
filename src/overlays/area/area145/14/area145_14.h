@@ -53,7 +53,7 @@ extern u8                  D_801F5CDE[];
 typedef struct {
     u8 heading;
     u8 duration;
-    u8 unk_2;
+    u8 next_stage;
     u8 unk_3;
 } Area145Step;
 

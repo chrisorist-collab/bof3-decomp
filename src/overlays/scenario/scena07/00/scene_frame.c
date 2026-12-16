@@ -182,7 +182,7 @@ MATCH void Scene_EffectEmitterRun(void) {
     u8* effect;
 
     if ((SELF(Actor)->vel.x & g_SceneStreakMasks[SELF(Actor)->timer]) == 0) {
-        g_SceneBurstRecord->unk_10 += g_SceneStreakCounts[SELF(Actor)->timer];
+        g_SceneBurstRecord->shade += g_SceneStreakCounts[SELF(Actor)->timer];
         for (i = 0; i < g_SceneStreakCounts[SELF(Actor)->timer]; i++) {
             effect = Scene_EffectRowFindFree();
             if (effect != NULL) {
@@ -226,7 +226,7 @@ MATCH void Scene_BurstColumnStart(void) {
     g_SceneBurstRecord = burst;
     burst->pos.vy      = SELF(Actor)->pos.y.fixed;
     burst->pos.vz      = SELF(Actor)->pos.z.fixed;
-    burst->unk_10      = 0;
+    burst->shade       = 0;
     SELF(Actor)->timer = 0;
     SELF(Actor)->vel.x = 95;
     SELF(Actor)->header.step++;
@@ -235,7 +235,7 @@ MATCH void Scene_BurstColumnStart(void) {
 /* func_801F76D0 */
 MATCH void Scene_BurstColumnRise(void) {
     if ((SELF(Actor)->vel.x & g_SceneColumnMasks[SELF(Actor)->timer]) == 0) {
-        g_SceneBurstRecord->unk_10 += g_SceneColumnDeltas[SELF(Actor)->timer];
+        g_SceneBurstRecord->shade += g_SceneColumnDeltas[SELF(Actor)->timer];
     }
     if ((SELF(Actor)->vel.x & 0xF) == 0) {
         SELF(Actor)->timer++;
@@ -249,7 +249,7 @@ MATCH void Scene_BurstColumnRise(void) {
 
 /* func_801F77AC */
 MATCH void Scene_BurstColumnGrow(void) {
-    g_SceneBurstRecord->unk_10 += 4;
+    g_SceneBurstRecord->shade += 4;
     Scene_DrawBurstColumn(g_SceneBurstRecord);
     if (--SELF(Actor)->vel.x == 0) {
         SELF(Actor)->header.step += 1;
@@ -737,7 +737,7 @@ MATCH static void Scene_DrawBurstColumn(Scena07Burst* burst) {
     Camera_ProjectPoint(&point.vx, &low);
     point.vz = burst->pos.vz + TO_COORD(0x700);
     Camera_ProjectPoint(&point.vx, &high);
-    level = burst->unk_10;
+    level = burst->shade;
     shade = 0x80;
     if (level >= 0x100) {
         level = 0xFF;
@@ -765,7 +765,7 @@ MATCH static void Scene_DrawBurstColumn(Scena07Burst* burst) {
         } else {
             shade -= 4;
         }
-        level = (u16)(shade * burst->unk_10) >> 7;
+        level = (u16)(shade * burst->shade) >> 7;
         if (level >= 0x100) {
             level = 0xFF;
         }
@@ -787,15 +787,15 @@ MATCH static s32 Scene_DrawLightStreak(SceneEffectRow* effect) {
     PSX_SET_SEMI_TRANSPARENT(poly);
     point[0] = effect->x;
     point[1] = effect->y;
-    point[2] = effect->unk_C + (effect->unk_14 << 8);
+    point[2] = effect->z + (effect->half_height << 8);
     Camera_ProjectPoint(point, &screen);
     setXY2(poly, screen.vx - 1, screen.vy, screen.vx + 1, screen.vy);
     point[0] = effect->x;
     point[1] = effect->y;
-    point[2] = effect->unk_C - (effect->unk_14 << 8);
+    point[2] = effect->z - (effect->half_height << 8);
     landed   = 0;
-    if (point[2] < effect->unk_1C) {
-        point[2] = effect->unk_1C;
+    if (point[2] < effect->floor_z) {
+        point[2] = effect->floor_z;
         landed   = 1;
     }
     Camera_ProjectPoint(point, &screen);
@@ -923,10 +923,10 @@ MATCH static u8 Scene_EffectRowsRun(void) {
             if (Scene_DrawLightStreak(effect) & BYTE_MASK) {
                 Scene_DrawGroundRing(effect);
             }
-            effect->unk_14 += 0x2000;
-            effect->unk_18 += 0x100000;
-            effect->unk_C += effect->unk_18;
-            if (--effect->unk_2 == 0) {
+            effect->half_height += 0x2000;
+            effect->vz += 0x100000;
+            effect->z += effect->vz;
+            if (--effect->life == 0) {
                 effect->active = 0;
             }
             ran = 1;

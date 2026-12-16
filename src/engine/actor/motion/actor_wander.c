@@ -273,7 +273,7 @@ MATCH void Actor_RunRoute(void* entity) {
     rec         = (Actor*)entity;
     saved_route = SELF(Actor)->direction;
     saved_state = rec->script_cursor;
-    saved_flag  = rec->pad_76;
+    saved_flag  = rec->script_count;
     if (SELF(Actor)->timer != 0) {
         goto only_update;
     }
@@ -303,8 +303,8 @@ MATCH void Actor_RunRoute(void* entity) {
                 if (((SELF(Actor)->option_flags & ACTOR_OPT_NO_TARGET) == 0) &&
                     ((Actor_IsAheadOccupied(rec) << 0x18) != 0)) {
                     SELF(Actor)->direction &= 7;
-                    rec->pad_76     = saved_flag;
-                    rec->move_timer = 0;
+                    rec->script_count = saved_flag;
+                    rec->move_timer   = 0;
                     rec->interaction_flags |= ACTOR_INTERACTION_MOVING | ACTOR_INTERACTION_SCRIPT_REQUEST;
                     spad               = SELF(Actor);
                     rec->script_cursor = saved_state;

@@ -29,7 +29,7 @@ MATCH void Area_SetXFixed(Actor* entity) {
                         SELF(Actor)->direction &= 7;
                         entity->interaction_flags |= ACTOR_INTERACTION_MOVING;
                     }
-                    if (!(entity->interaction_flags & 0x40)) {
+                    if (!(entity->interaction_flags & ACTOR_INTERACTION_SCRIPT_RUNNING)) {
                         state = (SELF(Actor)->script_pc < 8) ? 6 : 0;
                     } else {
                         state = 0xFF;

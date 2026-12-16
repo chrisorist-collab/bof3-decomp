@@ -70,7 +70,7 @@ typedef struct SceneEffect {
     u8             pad_40[0x0C];
     void*          sprite_section;
     u8*            script;
-    ActorRange     unk_54;
+    ActorRange     range_54;
     u8             pad_58[0x5];
     RGBU8          color;     /* +0x5D..0x5F: setRGB0 source, Scene_ChapterFadeDraw and func_801F8BCC */
     /* 0x60 */ s32 projected; /* RotTransPers depth result */
@@ -82,13 +82,13 @@ ASSERT_OFFSET(SceneEffect, channel_18, 0x18);
 ASSERT_OFFSET(SceneEffect, pos, 0x34);
 ASSERT_PSX_SIZE(SceneEffect, 0x70);
 DECOMP_STATIC_ASSERT(SceneEffect_pos_z, DECOMP_OFFSETOF(SceneEffect, pos.z) == 0x3C);
-ASSERT_PSX_OFFSET(SceneEffect, unk_54, 0x54);
+ASSERT_PSX_OFFSET(SceneEffect, range_54, 0x54);
 ASSERT_PSX_OFFSET(SceneEffect, color, 0x5D);
 ASSERT_PSX_OFFSET(SceneEffect, projected, 0x60);
 ASSERT_PSX_OFFSET(SceneEffect, angle, 0x64);
 DECOMP_STATIC_ASSERT(SceneEffect_script_parity, DECOMP_OFFSETOF(SceneEffect, script) == DECOMP_OFFSETOF(Actor, script));
-DECOMP_STATIC_ASSERT(SceneEffect_unk_54_parity,
-                     DECOMP_OFFSETOF(SceneEffect, unk_54) == DECOMP_OFFSETOF(Actor, range_54));
+DECOMP_STATIC_ASSERT(SceneEffect_range_54_parity,
+                     DECOMP_OFFSETOF(SceneEffect, range_54) == DECOMP_OFFSETOF(Actor, range_54));
 DECOMP_STATIC_ASSERT(SceneEffect_color_parity,
                      DECOMP_OFFSETOF(SceneEffect, color) == DECOMP_OFFSETOF(Actor, tint.rgb.r));
 DECOMP_STATIC_ASSERT(SceneEffect_angle_parity, DECOMP_OFFSETOF(SceneEffect, angle) == DECOMP_OFFSETOF(Actor, angle));

@@ -140,7 +140,7 @@ MATCH static void Area_WarpFollowerCloser(s32 target_x, s32 target_y) {
     s16 here;
     s16 height;
 
-    if (!(SELF(Actor)->header.flags & 0x80)) {
+    if (!(SELF(Actor)->header.flags & ACTOR_FLAG_OFFSCREEN)) {
         return;
     }
     if ((g_GameFlags | g_AreaWalkFlags) & 1) {

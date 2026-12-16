@@ -106,12 +106,12 @@ MATCH static void Scene_PlacePartyMembers(s32 count, u8* ids) {
 
 /* func_801BE710 */
 MATCH void Scene_ClearMemberState(GameReset* record) {
-    record->unk_0A = 0;
-    record->unk_07 = 0;
-    record->unk_02 = 0;
-    record->unk_05 = 0;
-    record->unk_00 = 0;
-    record->unk_01 = 0;
-    record->unk_03 = 0;
-    record->unk_04 = 3;
+    record->cursor       = 0;
+    record->wait         = 0;
+    record->count        = 0;
+    record->direction    = 0;
+    record->flags        = 0;
+    record->countdown    = 0;
+    record->script_index = 0;
+    record->move_mode    = 3;
 }

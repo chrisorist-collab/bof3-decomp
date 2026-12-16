@@ -50,7 +50,7 @@ MATCH static void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy
                 SELF(EnemyBattler)->tint.rgb.g = SELF(EnemyBattler)->tint.rgb.b = 0;
         SELF(EnemyBattler)->tint.rgb.flags                                      = 0;
         SELF(EnemyBattler)->unk_06                                              = 0;
-        SELF(EnemyBattler)->unk_07                                              = 0;
+        SELF(EnemyBattler)->fade_slot                                           = 0;
         SELF(EnemyBattler)->rotation                                            = 0;
         SELF(EnemyBattler)->facing                                              = g_Battle.scroll_dir ^ 2;
         SELF(EnemyBattler)->scale_flag                                          = 0;

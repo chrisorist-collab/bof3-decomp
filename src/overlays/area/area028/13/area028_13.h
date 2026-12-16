@@ -11,7 +11,8 @@
  * `0x800E4800` (`@0x801F2F5C`, `@0x801F3004`, `@0x801F3060` walk them with
  * that stride) and the ring projection reads the active one. */
 typedef struct AreaSlotWork {
-    u8               unk_00[4];
+    u8               active;
+    u8               pad_01[3];
     Pos2             offset;
     s16              scale; /* 0x08 - the projection scale */
     s16              unk_0A;

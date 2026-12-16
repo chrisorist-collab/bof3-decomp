@@ -20,7 +20,7 @@ typedef enum BMagicShadowBreathEffectMode {
 typedef struct ShadowBreathMote {
     TaskHeader   header; /* 0x00 */
     u8           unk_03;
-    u8           unk_04; /* +0x04 spawn index; the angle is its low four bits */
+    u8           spawn_index; /* +0x04 spawn index; the angle is its low four bits */
     u8           half_width;
     u8           fade_frame;
     u8           pad_07;
@@ -33,7 +33,7 @@ typedef struct ShadowBreathMote {
     PartyMember* battler; /* +0x1C */
 } ShadowBreathMote;
 
-ASSERT_OFFSET(ShadowBreathMote, unk_04, 0x04);
+ASSERT_OFFSET(ShadowBreathMote, spawn_index, 0x04);
 ASSERT_OFFSET(ShadowBreathMote, vz, 0x08);
 ASSERT_OFFSET(ShadowBreathMote, screen_x, 0x0C);
 ASSERT_OFFSET(ShadowBreathMote, screen_y, 0x0E);

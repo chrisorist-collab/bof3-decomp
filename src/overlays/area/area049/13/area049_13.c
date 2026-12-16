@@ -62,7 +62,7 @@ MATCH static void Area_SparkDraw(AreaSprite* sprite) {
     setUV4(prim, 224, 48, 255, 48, 224, 79, 255, 79);
     setClut(prim, 80, STAGE_PALETTE_Y + 3);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
-    flags       = sprite->unk_26;
+    flags       = sprite->color_mask;
     red         = 0;
     if (flags & 4) {
         red = sprite->timer;
@@ -90,21 +90,21 @@ MATCH static void Area_SparkScatter(void) {
     D_801181DC = AREA_SPRITES;
     i          = 0;
     do {
-        actor                 = SELF(Actor);
-        work                  = D_801181DC;
-        work->origin.x        = actor->pos.x.fixed;
-        work->origin.y        = actor->pos.y.fixed;
-        work->origin.z        = actor->pos.z.fixed;
-        speed                 = RANDOM_MASK(0x7F);
-        angle                 = RANDOM_MASK(ANGLE_90 - 1) + ANGLE_45;
-        D_801181DC->normal.vx = ((speed << 2) * rcos(angle)) >> 7;
-        D_801181DC->normal.vy = ((speed << 2) * rsin(angle)) >> 7;
-        D_801181DC->flags     = 1;
-        D_801181DC->stage     = 0;
-        D_801181DC->half_size = 0;
-        D_801181DC->timer     = 64;
-        D_801181DC->unk_26    = 7;
-        D_801181DC->count     = 4;
+        actor                  = SELF(Actor);
+        work                   = D_801181DC;
+        work->origin.x         = actor->pos.x.fixed;
+        work->origin.y         = actor->pos.y.fixed;
+        work->origin.z         = actor->pos.z.fixed;
+        speed                  = RANDOM_MASK(0x7F);
+        angle                  = RANDOM_MASK(ANGLE_90 - 1) + ANGLE_45;
+        D_801181DC->normal.vx  = ((speed << 2) * rcos(angle)) >> 7;
+        D_801181DC->normal.vy  = ((speed << 2) * rsin(angle)) >> 7;
+        D_801181DC->flags      = 1;
+        D_801181DC->stage      = 0;
+        D_801181DC->half_size  = 0;
+        D_801181DC->timer      = 64;
+        D_801181DC->color_mask = 7;
+        D_801181DC->count      = 4;
         i++;
         D_801181DC++;
     } while (i < 16);
@@ -232,35 +232,21 @@ MATCH static void Area_ShardsFade(void) {
 
 /* func_80117864 */
 MATCH static void Area_ShardInit(void* shard) {
-    struct {
-        u8  unk_00;
-        u8  unk_01;
-        u8  unk_02;
-        u8  unk_03;
-        s32 unk_04;
-        s32 unk_08;
-        s32 unk_0C;
-        u8  pad_10[0xC];
-        s32 unk_1C;
-        u8  pad_20[4];
-        u16 unk_24;
-        u8  unk_26;
-    }* p = shard;
+    AreaSprite* p = shard;
+    Actor*      a = SELF(Actor);
+    s32         v;
 
-    Actor* a = SELF(Actor);
-    s32    v;
-
-    p->unk_04 = a->pos.x.fixed;
-    p->unk_08 = a->pos.y.fixed;
-    v         = a->pos.z.fixed;
-    p->unk_00 = 1;
-    p->unk_24 = 0x80;
-    p->unk_03 = 0xC0;
-    p->unk_26 = 2;
-    p->unk_1C = 0;
-    p->unk_01 = 0;
-    p->unk_02 = 0x20;
-    p->unk_0C = v;
+    p->origin.x   = a->pos.x.fixed;
+    p->origin.y   = a->pos.y.fixed;
+    v             = a->pos.z.fixed;
+    p->flags      = 1;
+    p->half_size  = 0x80;
+    p->timer      = 192;
+    p->color_mask = 2;
+    p->normal.vz  = 0;
+    p->stage      = 0;
+    p->count      = 0x20;
+    p->origin.z   = v;
 }
 
 /* Shared code, placed here for link order. */

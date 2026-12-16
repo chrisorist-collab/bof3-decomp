@@ -107,16 +107,16 @@ typedef enum GameCursorFlags {
 } GameCursorFlags;
 
 typedef struct GameReset {
-    u8  unk_00;
-    u8  unk_01;
-    u8  unk_02;
-    u8  unk_03;
-    u8  unk_04;
-    u8  unk_05;
-    u8  unk_06;
-    u8  unk_07;
-    u8  unk_08[2];
-    s16 unk_0A;
+    u8  flags;
+    u8  countdown;
+    u8  count;
+    u8  script_index;
+    u8  move_mode;
+    u8  direction;
+    u8  callback_index;
+    u8  wait;
+    u16 value;
+    s16 cursor;
 } GameReset;
 
 ASSERT_SIZE(GameReset, 0xc);

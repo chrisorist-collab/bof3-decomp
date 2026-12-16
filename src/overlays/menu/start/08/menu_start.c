@@ -45,11 +45,11 @@ MATCH void Menu_StartSeedNewGame(u8 start) {
         }
     }
     if (start >= 9) {
-        g_SaveData.characters[g_CharSlotView[7]].character_id         = 7;
+        g_SaveData.characters[g_CharSlotView[7]].character_id         = CHAR_ID_RYU_ADULT;
         g_SaveData.characters[g_CharSlotView[7]].base.surprise_chance = 0x37;
         g_SaveData.characters[g_CharSlotView[7]].base.evasion         = 8;
         g_SaveData.characters[g_CharSlotView[7]].base.accuracy        = 0x64;
-        g_SaveData.characters[D_80181B18].character_id                = 8;
+        g_SaveData.characters[D_80181B18].character_id                = CHAR_ID_NINA_ADULT;
         g_SaveData.characters[D_80181B18].base.evasion                = 0xC;
     }
     EMI_PartyLoadArchives(g_ScratchPad.cells.bytes[0], g_ScratchPad.cells.bytes[1], g_ScratchPad.cells.bytes[2],

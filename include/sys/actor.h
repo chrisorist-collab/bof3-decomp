@@ -235,7 +235,7 @@ typedef struct Actor {
     ActorVoiceFlags voice_flags;       /* 0x70 - see ActorVoiceFlags */
     u8              interaction_flags; /* 0x74 - ActorInteractionFlags */
     u8              timer_75;          /* 0x75 */
-    u8              pad_76;            /* 0x76 */
+    u8              script_count;      /* 0x76 */
     u8              script_index;      /* 0x77 */
     u8              move_mode;         /* 0x78 - commu00 names this variant_state, area008 its
                                 *        state_78 */

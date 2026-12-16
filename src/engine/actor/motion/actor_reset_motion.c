@@ -22,7 +22,7 @@ MATCH void Actor_ResetMotion(void) {
     /* 0x74 is a flag byte and 0x75 a byte timer (Actor.interaction_flags / timer_75); every access in the module is byte-wide, so both stores are byte-wide. */
     animation->interaction_flags     = 0;
     g_CurrentActor->timer_75         = 0;
-    g_CurrentActor->pad_76           = 0;
+    g_CurrentActor->script_count     = 0;
     g_CurrentActor->target_direction = 0;
     g_CurrentActor->callback_index   = GAME_NONE;
     g_CurrentActor->move_timer       = 0;

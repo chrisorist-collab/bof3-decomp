@@ -402,7 +402,7 @@ typedef struct BMagicOrbit {
     /* 0x06 */ u8         timer_06;
     /* 0x07 */ u8         timer_07;
     /* 0x08 */ u8         frames_left;
-    /* 0x09 */ u8         unk_09;
+    /* 0x09 */ u8         fade_level;
     /* 0x0A */ u8         unk_0A;
     /* 0x0B */ u8         wedge_phase;
     /* 0x0C */ s16        radius;
@@ -439,7 +439,7 @@ extern BMagicOrbit* g_BMagicOrbit;
     COORD_INT(g_BMagicOrbit->pos.z) += g_BMagicOrbit->unk_0A;                                         \
     g_BMagicOrbit->wedge_phase++;                                                                     \
     if (g_FrameCount & 0x1) {                                                                         \
-        if (--g_BMagicOrbit->unk_09 == 0) {                                                           \
+        if (--g_BMagicOrbit->fade_level == 0) {                                                       \
             g_BattleEffectBattler->param.timer--;                                                     \
             CLEAR();                                                                                  \
         }                                                                                             \

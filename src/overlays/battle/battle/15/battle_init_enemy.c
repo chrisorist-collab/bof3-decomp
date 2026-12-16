@@ -44,7 +44,7 @@ MATCH void Battle_InitEnemy(u8 enemy_slot, u16 enemy_index, s32 x, s32 y) {
     motion->screen_x                     = 0;
     SELF(EnemyBattler)->tint.rgb.flags   = 0;
     SELF(EnemyBattler)->unk_06           = 0;
-    SELF(EnemyBattler)->unk_07           = 0;
+    SELF(EnemyBattler)->fade_slot        = 0;
     SELF(EnemyBattler)->facing           = g_Battle.scroll_dir ^ 2;
     SELF(EnemyBattler)->scale_flag       = 0;
     SELF(EnemyBattler)->script_record    = 0xFF;

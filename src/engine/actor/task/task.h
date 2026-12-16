@@ -120,7 +120,8 @@ void Actor_SpawnToss(u8 source_slot);
 /* One of the 24 shards of a broken model, + n * 0x38. */
 typedef struct ShatterShard {
     Vec3S16 pos;
-    u8      unk_06[0x0A];
+    u16     pad_06;
+    SVECTOR vel;
     SVECTOR rotation; /* 0x10 */
     SVECTOR corners[4];
 } ShatterShard;

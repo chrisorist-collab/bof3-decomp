@@ -20,7 +20,9 @@
  * same cells (func_801F46EC). The AreaSprite in AreaSprite.h is another view
  * of the window, used by world00 to world02: it names +0x04 as its origin. */
 typedef struct AreaQuadSprite {
-    u8      unk_00[3];
+    u8      active;
+    u8      stage;
+    u8      count;
     u8      shade;     /* the shade of the sprite */
     u16     half_size; /* the projected half-size */
     u8      unk_06[2];

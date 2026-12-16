@@ -809,9 +809,9 @@ MATCH static void Area_QuadSpriteStart(void) {
     if (record == NULL) {
         return;
     }
-    record->unk_00[0] = SELF(Actor)->vars[3];
-    record->unk_00[1] = 0;
-    record->unk_00[2] = 0;
+    record->active    = SELF(Actor)->vars[3];
+    record->stage     = 0;
+    record->count     = 0;
     record->shade     = 0x80;
     record->half_size = 0x80;
     record->origin.x  = SELF(Actor)->pos.x.fixed;
@@ -853,33 +853,33 @@ MATCH static s32 Area_QuadSpritesRun(void) {
     work  = AREA_QUAD_SPRITES;
     i     = 0;
     do {
-        if (work->unk_00[0] != SELF(Actor)->vars[3]) {
+        if (work->active != SELF(Actor)->vars[3]) {
             goto next;
         }
         found = 1;
-        switch (work->unk_00[1]) {
+        switch (work->stage) {
             case 0:
                 work->half_size += 4;
-                if ((work->unk_00[2] += 1) == 8) {
-                    work->unk_00[1] += 1;
+                if ((work->count += 1) == 8) {
+                    work->stage += 1;
                 }
                 break;
             case 1:
                 work->shade -= 8;
-                if ((work->unk_00[2] += 1) == 16) {
-                    work->unk_00[1] += 1;
+                if ((work->count += 1) == 16) {
+                    work->stage += 1;
                 }
                 break;
             case 2:
                 work->half_size -= 16;
-                if ((work->unk_00[2] += 1) == 24) {
-                    work->unk_00[1] += 1;
+                if ((work->count += 1) == 24) {
+                    work->stage += 1;
                 }
                 break;
             case 3:
                 work->half_size -= 16;
-                if ((work->unk_00[2] += 1) == 32) {
-                    work->unk_00[0] = 0;
+                if ((work->count += 1) == 32) {
+                    work->active = 0;
                 }
                 break;
         }

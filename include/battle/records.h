@@ -307,10 +307,10 @@ typedef struct EnemyBattler {
     TaskHeader header; /* 0x00 */
     u8         sub_step;
     u8         pick;
-    u8         slot;   /* +0x05 battler slot; Battle_InitEnemy stores slot + 3 here */
-    u8         unk_06; /* +0x06 cleared when the slot is armed */
-    u8         unk_07; /* +0x07 cleared when the slot is armed */
-    u8         facing; /* +0x08 the battle index with its low bit flipped */
+    u8         slot;      /* +0x05 battler slot; Battle_InitEnemy stores slot + 3 here */
+    u8         unk_06;    /* +0x06 cleared when the slot is armed */
+    u8         fade_slot; /* +0x07 cleared when the slot is armed */
+    u8         facing;    /* +0x08 the battle index with its low bit flipped */
     u8         pad_09[0x3];
     s32        vx;                    /* +0x0C cleared when the slot is armed */
     s32        vy;                    /* +0x10 cleared when the slot is armed */

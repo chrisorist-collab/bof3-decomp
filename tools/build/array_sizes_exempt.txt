@@ -331,7 +331,6 @@ src/engine/actor/task/actor_turn_step.c:pad_00
 src/engine/actor/task/task.h:corners
 src/engine/actor/task/task.h:puffs
 src/engine/actor/task/task.h:shards
-src/engine/actor/task/task.h:unk_06
 src/engine/area/action/area_action_react.c:handlers
 src/engine/area/collision/area_height_sample.c:corner
 src/engine/area/collision/area_height_sample.c:corner
@@ -566,7 +565,6 @@ src/engine/game/00/game_00.h:g_UIListAbilityRowFormat
 src/engine/game/00/game_00.h:g_UIListCountFormat
 src/engine/game/00/game_00.h:s_ScriptCopyBlock
 src/engine/game/00/game_00.h:unk_04
-src/engine/game/00/game_00.h:unk_08
 src/engine/game/00/game_reward_zenny_format.c:g_GameRewardZennyFormat
 src/engine/game/00/s_FairyConstructionThresholds.c:s_FairyConstructionThresholds
 src/engine/input/pad/pad.h:g_PadStates
@@ -2225,7 +2223,7 @@ src/overlays/area/area028/13/area028_13.c:pos
 src/overlays/area/area028/13/area028_13.c:s_PositionRingModeHandlers
 src/overlays/area/area028/13/area028_13.c:scratch
 src/overlays/area/area028/13/area028_13.c:scratch
-src/overlays/area/area028/13/area028_13.h:unk_00
+src/overlays/area/area028/13/area028_13.h:pad_01
 src/overlays/area/area029/13/area029_13.c:g_AreaScripts
 src/overlays/area/area029/13/area029_13.c:g_AreaSetupStream
 src/overlays/area/area029/13/area029_13.c:g_AreaSpawnPositions
@@ -3077,8 +3075,6 @@ src/overlays/area/area049/13/area049_13.c:D_80118194
 src/overlays/area/area049/13/area049_13.c:D_8011819C
 src/overlays/area/area049/13/area049_13.c:g_AreaStep2StepHandlers
 src/overlays/area/area049/13/area049_13.c:g_AreaStepHandlers
-src/overlays/area/area049/13/area049_13.c:pad_10
-src/overlays/area/area049/13/area049_13.c:pad_20
 src/overlays/area/area049/13/area049_13.c:projection
 src/overlays/area/area049/13/area049_13.c:scratch
 src/overlays/area/area049/13/area049_13.c:scratch
@@ -8090,7 +8086,6 @@ src/overlays/area/shared/g_AreaStepHandlers.inc.c:g_AreaStepHandlers
 src/overlays/area/shared/world_cloud.h:cell_size
 src/overlays/area/shared/world_cloud.h:u_origin
 src/overlays/area/shared/world_cloud.h:v_origin
-src/overlays/area/worlds/world03.h:unk_00
 src/overlays/area/worlds/world03.h:unk_06
 src/overlays/area/worlds/world04.h:D_801F3418
 src/overlays/area/worlds/world04.h:D_801F342C
@@ -11433,8 +11428,6 @@ src/overlays/scenario/scena08/00/scena08_00.h:g_SceneShadowLeapModes
 src/overlays/scenario/scena08/00/scena08_00.h:g_SceneSlashLineModes
 src/overlays/scenario/scena08/00/scena08_00.h:g_SceneSweepTrailSteps
 src/overlays/scenario/scena08/00/scena08_00.h:g_SceneVignetteModes
-src/overlays/scenario/scena08/00/scena08_00.h:unk_00
-src/overlays/scenario/scena08/00/scena08_00.h:unk_14
 src/overlays/scenario/scena08/00/scena08_00_fill.c:D_801F6C88
 src/overlays/scenario/scena08/00/scena08_00_fill_2.c:D_801F6CE0
 src/overlays/scenario/scena08/00/scene_frame.c:buffer

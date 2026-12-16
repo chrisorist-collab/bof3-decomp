@@ -42,7 +42,7 @@ MATCH void Area_DrawIndicator(void) {
     s32       mode;
 
     SELF_SET(&g_Game.indicator);
-    if (g_Game.indicator.header.flags & 0x40) {
+    if (g_Game.indicator.header.flags & ACTOR_FLAG_HIDDEN) {
         return;
     }
     setVector(&pos, (s16)((g_Game.indicator.pos.x.fixed >> 9) - AREA_CELL_ORIGIN),

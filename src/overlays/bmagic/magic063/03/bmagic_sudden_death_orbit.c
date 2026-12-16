@@ -23,7 +23,7 @@ MATCH static void BMagic_SuddenDeathOrbitStart(void) {
     g_BMagicOrbit->timer_07    = RANDOM_MASK(7) + 5;
     g_BMagicOrbit->angle       = 0;
     g_BMagicOrbit->roll_step   = 7;
-    g_BMagicOrbit->unk_09      = 0;
+    g_BMagicOrbit->fade_level  = 0;
     g_BMagicOrbit->unk_0A      = 0x40;
     g_BMagicOrbit->wedge_phase = rand();
     g_BMagicOrbit->header.step += 1;
@@ -34,9 +34,9 @@ MATCH static void BMagic_SuddenDeathOrbitBrighten(void) {
     g_BMagicOrbit->angle       = (g_BMagicOrbit->angle + 0x20) & ANGLE_MASK;
     g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin((s16)g_BMagicOrbit->angle) << 5);
     g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos((s16)g_BMagicOrbit->angle) << 5);
-    g_BMagicOrbit->unk_09 += 2;
+    g_BMagicOrbit->fade_level += 2;
     g_BMagicOrbit->wedge_phase++;
-    if (g_BMagicOrbit->unk_09 == 0x10) {
+    if (g_BMagicOrbit->fade_level == 0x10) {
         g_BMagicOrbit->header.step++;
     }
 }
@@ -84,7 +84,7 @@ MATCH static void BMagic_SuddenDeathOrbitFade(void) {
     }
     g_BMagicOrbit->pos.x.fixed = g_BattleEffectBattler->pos.x.fixed + (rsin((s16)g_BMagicOrbit->angle) << 5);
     g_BMagicOrbit->pos.y.fixed = g_BattleEffectBattler->pos.y.fixed + (rcos((s16)g_BMagicOrbit->angle) << 5);
-    if (--g_BMagicOrbit->unk_09 == 0) {
+    if (--g_BMagicOrbit->fade_level == 0) {
         g_BattleEffectBattler->param.timer--;
         BMagic_SuddenDeathOrbitClear();
     }

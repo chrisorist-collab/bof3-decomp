@@ -45,11 +45,11 @@ MATCH static void Area_ZubloSpiralRise(void) {
     effect = AREA_WORK_AS(AreaSpinEffect);
     for (i = 0; i < 3; i++) {
         Area_ZubloDrawSpiral(effect);
-        effect->unk_14 += 4;
+        effect->shade += 4;
         SELF(Actor)->counter++;
         if (SELF(Actor)->counter > 32) {
             SELF(Actor)->counter = 32;
-            effect->unk_14       = 0x80;
+            effect->shade        = 0x80;
         }
         effect->pos.z -= 0x70000;
         effect->angle += 64;
@@ -82,7 +82,7 @@ MATCH static void Area_ZubloSpiralFade(void) {
     for (i = 0; i < 3; i++) {
         Area_ZubloDrawSpiral(effect);
         effect->angle += 0x40;
-        effect->unk_14 -= 8;
+        effect->shade -= 8;
         effect++;
     }
     ACTOR_COUNT_DOWN(SELF(Actor), timer, timer);
@@ -116,7 +116,7 @@ MATCH static void Area_ZubloDrawSpiral(AreaSpinEffect* effect) {
 
     angle = effect->angle;
     scale = effect->scale;
-    shade = effect->unk_14;
+    shade = effect->shade;
     setVector(&point, effect->pos.x + ((scale * rcos(angle)) >> 4), effect->pos.y + ((scale * rsin(angle)) >> 4),
               effect->pos.z);
     Camera_ProjectPoint((s32*)&point, &screen);
@@ -180,12 +180,12 @@ MATCH static void Area_ZubloInitSpirals(void) {
     FAKE_STACK_PADS(u8, 16);
 
     for (i = 0; i < 3; i++) {
-        effect->pos.x  = SELF(Actor)->pos.x.fixed;
-        effect->pos.y  = SELF(Actor)->pos.y.fixed;
-        effect->pos.z  = SELF(Actor)->pos.z.fixed + 0x03800000;
-        effect->angle  = (i << 12) / 3;
-        effect->scale  = 0xC00;
-        effect->unk_14 = 0;
+        effect->pos.x = SELF(Actor)->pos.x.fixed;
+        effect->pos.y = SELF(Actor)->pos.y.fixed;
+        effect->pos.z = SELF(Actor)->pos.z.fixed + 0x03800000;
+        effect->angle = (i << 12) / 3;
+        effect->scale = 0xC00;
+        effect->shade = 0;
         effect++;
     }
 }

@@ -65,8 +65,8 @@ typedef struct AreaShot {
     u8       unk_04;
     u8       timer;
     u16      angle;
-    s16      unk_08;
-    s16      unk_0A;
+    s16      radius_x;
+    s16      radius_y;
     WorldPos pos;
     u8       pad_18[4];
     Vec3S32  velocity;
