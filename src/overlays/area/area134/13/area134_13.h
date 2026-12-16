@@ -134,4 +134,6 @@ void Area_SpawnType99AtFocus(void);
 /* D_801F5804 */
 extern PORT(const) Callback g_AreaBlackShipAmmoniteChaserModeHandlers[AREA134_CHASER_MODE_HANDLER_COUNT];
 
+u8* Area_FindFreeEffectRow(void);
+
 #endif

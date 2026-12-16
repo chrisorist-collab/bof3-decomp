@@ -167,4 +167,6 @@ void Menu_BateFadeOutEnd(void);
 void Menu_BateStartFadeIn(void);
 void Menu_BateStatsOpen(void);
 
+s32 Char_GetExpForLevel(s32 character, s32 level);
+
 #endif

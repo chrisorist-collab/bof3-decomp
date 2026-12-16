@@ -269,16 +269,6 @@ MATCH static void Fairy_SetupCopyItemPanel(void) {
     g_UIPanelTasks[1].active = 0;
 }
 
-void Fairy_EndCommuScene(void);
-void Fairy_UpdateCopyShopSteps(void);
-void Fairy_AskCopyItem(void);
-void Fairy_OpenCopyItemPanel(void);
-void Fairy_PickCopyItem(void);
-void Fairy_CloseCopyItemPanel(void);
-void Fairy_ConfirmCopyItem(void);
-void Fairy_StartCopyJob(void);
-void Fairy_AskChooseOtherItem(void);
-
 /* D_801D1750 */
 PORT(const) Callback g_Commu04StepHandlers[COMMU04_STEP_COUNT] = {Fairy_UpdateCopyShopSteps, Fairy_EndCommuScene};
 /* D_801D1758 */

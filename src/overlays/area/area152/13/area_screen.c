@@ -5,7 +5,6 @@
 
 static void Area_SetScreenOrigin(void);
 static void Area_RunStep(void);
-void        Area_RunSubStep(void);
 static void Area_DrawGradientDiamond(s16 x, s16 y);
 
 /* func_801F2FB0 */

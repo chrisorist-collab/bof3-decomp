@@ -15,11 +15,9 @@ static void UI_MessageClear(void);
 static void Area_RunSubStep(void);
 static void Area_RunFadeIn(void);
 /* func_801F3A78 */
-void        Area_SpawnEffect50Layer120(void);
 /* func_801F3C18 */
 static void Area_SpawnEffect4FLinked(void);
 /* func_801F3D28 */
-void        Area_SpawnEffect4E(void);
 /* func_801F3DCC */
 static void Area_SpawnEffect50Layer60(void);
 

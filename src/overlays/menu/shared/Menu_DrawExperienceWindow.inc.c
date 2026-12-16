@@ -1,5 +1,3 @@
-s32 Char_GetExpForLevel(s32 character, s32 level);
-
 /* Every change must verify every member. */
 /* Menu_DrawExpWindow in bate (func_801D31B0), shop (func_801D8C58), start (func_801DC150) */
 #define MENU_DRAW_EXPERIENCE_WINDOW(exp_caption, next_caption, sprites)                                          \

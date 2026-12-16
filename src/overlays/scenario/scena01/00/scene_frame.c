@@ -9,7 +9,6 @@
 static void Scene_DrawDragonBeam(s32 shade_arg);
 static void Scene_DrawSunsetSky(s32 red, s32 green, s32 blue);
 static void Scene_DrawSunsetGlow(void);
-u8          Area_StepSparks(void);
 
 /* func_801F71C0 */
 MATCH void Scene_DrawForestShadow(void) {

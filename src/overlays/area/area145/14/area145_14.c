@@ -7,8 +7,6 @@
 #define AREA145_SCALE_COUNT  2
 #define AREA145_POS_COUNT    3
 
-void Area_BeamBarrierDrawEnd(s16 x, s16 y, s16 radius, u16 angle);
-
 static void Area_FenceArcDrawSpan(s32* first, s32* second);
 static void Area_BeamBarrierDraw(s32* first, s32* second);
 static void Area_FenceArcDrawGlow(s16 x0, s16 y0, s16 x1, s16 y1);

@@ -1,5 +1,7 @@
 /* scena15: scene modes. */
 #include "scena15_00.h"
+
+static void Scene_GlowFollow(void);
 #include "menu/save_data.h"
 #include "overlays/scenario/shared/Scene_AdvanceBandMotion.h"
 
@@ -256,8 +258,6 @@ MATCH static void Scene_DrawDarkenLayer(void) {
 MATCH static void Scene_UpdateGlowMode(void) {
     SYS_DISPATCH_TASK(g_GlowModeHandlers, mode, g_Self);
 }
-
-void Scene_GlowFollow(void);
 
 /* func_801F7AEC */
 MATCH static void Scene_GlowStart(void) {
@@ -993,7 +993,6 @@ MATCH static void Scene_BandDrawGlow(WorldPos* pos, s32* vx) {
 #include "overlays/scenario/shared/Scene_RunFrame.inc.c"
 
 /* func_801FA6BC */
-void Scene_BeginSampleFight(u8 point);
 
 /* func_801F9CE8 */
 MATCH void Scene_ModeStart(void) {

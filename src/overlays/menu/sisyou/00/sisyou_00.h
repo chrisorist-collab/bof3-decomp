@@ -134,4 +134,7 @@ typedef enum MasterGreetingStep {
 
 void Menu_DrawExperienceLine(u16 x, u16 y, u8 char_id, u8 level, u32 exp);
 
+void Menu_DrawPortrait(u16 x, u16 y, u8 sprite_id, u8 shade);
+s32  Char_GetExpForLevel(s32 character, s32 level);
+
 #endif

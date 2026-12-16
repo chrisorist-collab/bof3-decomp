@@ -134,4 +134,6 @@ enum {
     AREA188_AREASETUPLISTS_SIZE              = 5,
 };
 
+void GFX_DrawColorFan(void* position, s32 radius, s32 colors);
+
 #endif

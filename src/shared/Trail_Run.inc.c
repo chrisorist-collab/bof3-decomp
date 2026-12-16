@@ -1,9 +1,5 @@
 #include "area/effects.h"
 
-void GFX_DrawFan(Pos2* point, s16 radius, u16 angle, u8 color);
-
-u32 MATH_AverageAngle(u16 a, u16 b);
-
 /* Link headings follow the points; the shifted offset keeps the trail pointer first in the add. */
 #define TRAIL_HEADING(trail, i) (*(u16*)((u8*)(trail) + ((i) << 1) + sizeof((trail)->point)))
 

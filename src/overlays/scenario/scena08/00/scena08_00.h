@@ -223,4 +223,7 @@ extern PORT(const) Callback g_Scenario08RunHandlers[SCENARIO_08_RUN_HANDLER_COUN
 /* D_801FE9E8 */
 extern PORT(const) Callback g_Scenario08DispatchHandlers[SCENARIO_08_DISPATCH_HANDLER_COUNT];
 
+void GFX_DrawFan(Pos2* point, s16 radius, u16 angle, u8 color);
+u32  MATH_AverageAngle(u16 a, u16 b);
+
 #endif

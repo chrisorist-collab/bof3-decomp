@@ -14,7 +14,6 @@
 /* func_801D8C58 */
 MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){
     MENU_DRAW_EXPERIENCE_WINDOW(g_MenuLabelExp, g_MenuLabelNext, g_MenuExperienceSprites)}
-
 /* Shared code, placed here for link order. */
 #include "overlays/menu/shared/Menu_DrawCursorFrame.inc.c"
 
@@ -22,8 +21,6 @@ MATCH static void Menu_DrawExpWindow(s16 x, s16 y, u8 index, u8 flag){
 #include "shared/Menu_DrawPortrait.inc.c"
 
 #include "overlays/menu/shared/Menu_DrawPortraitLine.inc.c"
-
-s32 Char_GetExpForLevel(s32 character, s32 level);
 
 /* func_801D98C0 */
 /* Shared code, placed here for link order. */

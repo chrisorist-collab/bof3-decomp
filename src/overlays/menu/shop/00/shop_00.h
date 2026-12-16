@@ -857,4 +857,6 @@ static inline void Menu_ClearScreenTile(void) {
         g_MenuPhaseState += 1;         \
     }
 
+s32 Char_GetExpForLevel(s32 character, s32 level);
+
 #endif

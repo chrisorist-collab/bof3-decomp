@@ -60,4 +60,7 @@ extern const u8* const  g_AreaDaunaMineCameraScripts[AREA032_CAMERA_SCRIPT_COUNT
 extern const u8         g_AreaDaunaMineDefQuads[AREA032_DEF_QUAD_BYTES];
 extern const AreaDefRow g_AreaDefRows[AREA032_DEF_ROW_COUNT];
 
+void Area_SpawnEffect50Layer120(void);
+void Area_SpawnEffect4E(void);
+
 #endif

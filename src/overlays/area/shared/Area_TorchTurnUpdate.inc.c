@@ -1,5 +1,3 @@
-void Area_UpdateTurn(void);
-
 /* Shared by 2 units; verify every image after a change. */
 /* func_801F564C (area104), func_801F5B90 (area121) */
 MATCH static void Area_TorchGaugeUpdate(void) {

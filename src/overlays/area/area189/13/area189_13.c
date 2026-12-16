@@ -6,7 +6,6 @@
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(189);
 
-void        Area_DesertMapDrawCells(void);
 static void Area_CellSetTexture(s32 texture, POLY_FT4* prim);
 static void Area_DesertMapSkyFollow(void);
 static void Area_DesertMapSkyDraw(void);

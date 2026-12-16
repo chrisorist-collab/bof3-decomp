@@ -1360,4 +1360,7 @@ static inline void Battle_InitCommandGridSprite(void) {
     SELF(PartyMember)->clut_select  = 0x1B;
 }
 
+void Menu_DrawInventoryWindow(MenuPanelTask* task);
+void Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
+
 #endif

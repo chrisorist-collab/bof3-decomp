@@ -103,4 +103,6 @@ void Area_PauseBGM(void);
 void Area_ResumeBGM(void);
 void Area_DoNothing(void);
 
+void Area_BeamBarrierDrawEnd(s16 x, s16 y, s16 radius, u16 angle);
+
 #endif

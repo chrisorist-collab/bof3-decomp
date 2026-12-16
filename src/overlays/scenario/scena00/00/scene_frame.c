@@ -1,5 +1,7 @@
 /* scena00: scene modes. */
 #include "scena00_00.h"
+
+static void Scene_TraceGreyLineDraw(void);
 #include "menu/save_data.h"
 
 static void Scene_TraceGreyLineDraw(void);
@@ -15,7 +17,6 @@ static void Scene_ChapterFadeOut(void);
 static void Scene_InitFuseLine(void);
 static void Scene_ClearActor(void);
 static void Scene_TraceLinesDraw(void);
-void        Scene_TraceGreyLineDraw(void);
 static void Scene_InitCrystalBlades(void);
 static void Scene_ExpandFirstRay(void);
 static void Scene_ExpandSecondRay(void);

@@ -173,4 +173,8 @@ void Shisu_Task3PanelSlideOut(void);
 void SYS_TransformLightVector(s16* out, s32* in);
 /* func_80164EF8 */
 void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
+
+void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 shade_mode);
+s32  Char_GetExpForLevel(s32 character, s32 level);
+
 #endif

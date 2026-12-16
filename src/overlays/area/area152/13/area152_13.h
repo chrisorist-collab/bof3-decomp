@@ -73,4 +73,6 @@ void Area_StepStreamSetDrawMode(void);
 
 extern void* g_AreaDragnierWorldMapScripts[AREA152_DRAGNIER_WORLD_MAP_SCRIPTS_COUNT];
 
+void Area_RunSubStep(void);
+
 #endif

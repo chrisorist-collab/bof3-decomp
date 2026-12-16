@@ -103,4 +103,7 @@ extern void* g_UrkanTapaMapScripts[AREA088_SCRIPT_COUNT];
 
 extern PORT(const) Callback g_AreaStepHandlers[AREA088_STEP_HANDLER_COUNT];
 
+void GFX_DrawFan(Pos2* point, s16 radius, u16 angle, u8 color);
+u32  MATH_AverageAngle(u16 a, u16 b);
+
 #endif

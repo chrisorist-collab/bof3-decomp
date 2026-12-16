@@ -110,4 +110,6 @@ extern PORT(const) Callback g_Scenario01RunHandlers[SCENARIO_01_RUN_HANDLER_COUN
 /* D_801FE370 */
 extern PORT(const) Callback g_Scenario01DispatchHandlers[SCENARIO_01_DISPATCH_HANDLER_COUNT];
 
+u8 Area_StepSparks(void);
+
 #endif

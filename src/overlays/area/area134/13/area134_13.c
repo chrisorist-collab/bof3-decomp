@@ -8,7 +8,6 @@ static void Area_QuadSpriteStart(void);
 static s32  Area_QuadSpritesRun(void);
 static void Area_ZubloRingDrawColumn(void);
 static void Area_ZubloRingDrawSegment(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);
-u8*         Area_FindFreeEffectRow(void);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C04 */

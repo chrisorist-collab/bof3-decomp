@@ -382,4 +382,6 @@ void Fairy_NameMemberEntrySlideOut(void);
 void Fairy_NameMemberWaitLike(void);
 void Fairy_NameMemberApplyEntered(void);
 
+s32 Fairy_CountFairies(void);
+
 #endif

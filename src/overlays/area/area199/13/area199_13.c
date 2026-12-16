@@ -12,7 +12,6 @@ static void Area_DrawLightPillar(void);
 static void Area_DrawRisingGlow(void);
 static void Area_DrawShadedRing(s32 x, s32 y, s32 radius, s32 shade);
 static void Area_EndSaveDiscDraw(s32 x, s32 y, s32 radius, s32 shade_in);
-void        Area_EndSaveClearTrails(void);
 
 /* func_801F2C04 */
 MATCH static void Area_RunSceneMode(void) {

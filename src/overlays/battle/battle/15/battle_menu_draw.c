@@ -9,10 +9,8 @@ static void Battle_DrawTitledFrame(s16 x, s16 y, s32 unused_a, s32 unused_b, u8 
 static void Battle_DrawAbilityIcon(s16 x, s16 y, u8 ability_type);
 static void Battle_DrawCommandList(void);
 static void Battle_DrawSelectionFrame(s32 x_in, s32 y_in, s32 width, s32 height_in, s32 color_in, s32 mask_in);
-void        Menu_DrawInventoryWindow(MenuPanelTask* task);
 static void Battle_DrawAbilityListPanel(MenuPanelTask* task);
 static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, sptr patch, u8 hide_changes, MenuPanelTask* task);
-void        Menu_DrawEquipChoiceWindow(MenuPanelTask* task);
 static void Battle_DrawUseEquipBoxes(s16 x, s16 y, u8 selected);
 
 /* func_800B0058 */
@@ -1057,7 +1055,6 @@ MATCH static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 co
 }
 
 /* Char_PreviewEquipStats and Menu_DrawPanelIcon are not declared by the shared headers. */
-void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
 
 /* Battle_DrawEquipCompareWindow */
 /* The equipped-item compare window: the member's name and four stats, the four stats the

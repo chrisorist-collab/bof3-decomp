@@ -459,14 +459,10 @@ MATCH void Battle_AddStatClamped(s16 delta, u8 stat_index) {
     } while (0);
 }
 
-s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask);
-
 /* func_800A3A10 */
 MATCH u8 Battle_PickAbility(u8 battler_index, u8 selection_type) {
     return Battle_RollHitForSelection(selection_type, Battle_GetElementResistance);
 }
-
-s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask);
 
 /* func_800A3B6C */
 MATCH u8 Battle_RollElementHit(u8 battler_index, u8 selection_type, u16 input_mask) {
@@ -493,14 +489,10 @@ MATCH u8 Battle_RollElementHit(u8 battler_index, u8 selection_type, u16 input_ma
     return ret;
 }
 
-s16 Battle_GetRuleResistance(u8 battler_index, u16 rule_mask);
-
 /* func_800A3C9C */
 MATCH u8 Battle_RollKyrieHit(u8 battler_index, u8 selection_type) {
     return Battle_RollHitForSelection(selection_type, Battle_GetRuleResistance);
 }
-
-s16 Battle_GetElementResistance(u8 battler_index, u16 element_mask);
 
 /* func_800A3DF8 */
 MATCH u8 Battle_RollStatusHit(u8 battler_index, u8 selection_type) {

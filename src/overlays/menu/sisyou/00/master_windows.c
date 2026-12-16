@@ -1,9 +1,7 @@
 /* The stat, party, experience and portrait windows the master menu shares with the other menu overlays. */
 #include "sisyou_00.h"
 
-void        Menu_DrawPortrait(u16 x, u16 y, u8 sprite_id, u8 shade);
 static void Menu_DrawPanelIcon(u16 x, u16 y, s32 u, s32 v, u16 clut, u8 color);
-s32         Char_GetExpForLevel(s32 character, s32 level);
 
 /* "%3d" format and the stat-label strings in this overlay. */
 
@@ -119,8 +117,6 @@ MATCH void Menu_DrawMasterPartyRow(u16 x, u16 y, u8 entry, u8 icon) {
     GFX_AddDrawMode(getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y));
     Menu_DrawPanelIcon((x + 9), (y + 5), (u8)(icon + 3), 30, GetClut(16, STAGE_PALETTE_Y), 128);
 }
-
-s32 Char_GetExpForLevel(s32 character, s32 level);
 
 /* Draws the experience line for character `char_id` at `level`, from the cumulative experience: the sum of the `exp` halfwords of the first `level` 8-byte LevelGrowth rows for that character in the level-growth table (0x318-byte character stride). */
 

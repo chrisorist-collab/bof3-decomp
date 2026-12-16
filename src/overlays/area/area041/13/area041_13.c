@@ -4,7 +4,6 @@
 /* D_801F2C00 */
 const EMIModuleId g_AreaModuleId = AREA_MODULE_ID(41);
 
-void        Area_SlideDraw(void);
 static void Area_SlideDrawTop(void);
 static void Area_ToppleDrawTilted(s32 angle);
 static void Area_TintUp(void);

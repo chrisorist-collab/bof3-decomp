@@ -4,8 +4,6 @@
 #define AREA188_BLACK_SHIP_PULSE_MODE_HANDLERS_COUNT         2
 #define AREA188_BLACK_SHIP_PULSE_RELEASE_MODE_HANDLERS_COUNT 2
 
-void GFX_DrawColorFan(void* position, s32 radius, s32 colors);
-
 /* func_801F2C3C */
 MATCH static void Area_BlackShipDrawShadeSub(void) {
     POLY_G4* prim;

@@ -103,4 +103,6 @@ void Area_DesertMapInit(void);
 
 extern void* g_AreaScripts[AREA189_SCRIPT_COUNT];
 
+void Area_DesertMapDrawCells(void);
+
 #endif
