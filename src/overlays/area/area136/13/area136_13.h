@@ -9,12 +9,12 @@
 /* The per-scene y limit bytes the walk step reads, in 16.16 units. */
 /* The field step bytes the palette path tests. */
 /* The request value blob the selection handlers index. */
-extern u8  D_801F3424[];
+extern u8  g_AreaBoostCounterActorSelections[];
 /* The request value tables indexed by the selection byte. */
 extern u16 g_AreaAnswerScriptMessages[2];
 
-extern u16 D_801F43FC[];
-extern u8  D_801F4400[];
+extern u16 g_AreaBoostCounterChoiceMessages[];
+extern u8  g_AreaBoostCounterWalkLimits[];
 /* The world slot counter and its active-step byte. */
 /* The request selector and the bytes the cancel path sets. */
 /* The area type byte the request selector reads. */

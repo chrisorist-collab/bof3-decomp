@@ -19,7 +19,9 @@ Area_TidalCavesInnerStepHook = { addr = 0x801F3CD4, type = "func", source = "sta
 Area_TidalCavesInnerStartEvent = { addr = 0x801F3E54, type = "func", source = "starts event tail 36 with the given state" }
 g_AreaStepHandlers = { addr = 0x801F3EAC, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
 g_AreaTidalCavesInnerScripts = { addr = 0x801F40D0, type = "void*", size = 0x24, source = "g_AreaLoad.scripts pointer table for Tidal Caves Inner." }
+g_AreaTidalCavesInnerScripts14Stream = { addr = 0x801F40F4, type = "u8", size = 0x1A4, source = "Script bytecode referenced by g_AreaTidalCavesInnerScripts14." }
 g_AreaTidalCavesInnerScripts14 = { addr = 0x801F4310, type = "u8*", size = 0x60, source = "g_AreaLoad.scripts_14 and actor_indices for Tidal Caves Inner." }
+g_AreaTidalCavesInnerCameraScriptStream = { addr = 0x801F4370, type = "u8", size = 0x4C, source = "Camera script bytecode referenced by g_AreaTidalCavesInnerCameraScripts." }
 g_AreaTidalCavesInnerCameraScripts = { addr = 0x801F43BC, type = "u8*", size = 0x18, source = "g_AreaLoad.camera_scripts pointer table for Tidal Caves Inner." }
 g_AreaTidalCavesInnerDefTarget0 = { addr = 0x801F43D4, type = "u8", size = 0x410, source = "Quad target referenced by g_AreaDefRows[0].quads in Tidal Caves Inner." }
 g_AreaTidalCavesInnerRoutePoints = { addr = 0x801F47EC, type = "u8", size = 0x14, source = "g_AreaLoad.route_points for Tidal Caves Inner." }

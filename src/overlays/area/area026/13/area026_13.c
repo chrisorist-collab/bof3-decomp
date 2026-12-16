@@ -251,4 +251,5 @@ static u16 g_AreaAnswerScriptMessages[2] = {0x0031, 0xFFFF};
 static u8  s_AreaEmotionHeights[4]       = {0x1C, 0x00, 0x00, 0x1C};
 
 /* Last payload byte; no reader in this target. */
-u8 D_801F4CE4 = 0x30;
+/* D_801F4CE4 */
+u8 g_AreaMcNeilCourtyardTailByte = 0x30;

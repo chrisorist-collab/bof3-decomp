@@ -15,11 +15,11 @@ extern Callback g_AreaWyndiaPortalPillarModeHandlers[];
 void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);
 
-extern u8  D_801F4090[];
+extern u8  g_AreaWyndiaPortalSetupStream[];
 extern u8* g_AreaWyndiaPortalScripts[];
-extern u8  D_801F4394[];
+extern u8  g_AreaWyndiaPortalScripts14Stream[];
 extern u8* g_AreaWyndiaPortalScripts14[];
-extern u8  D_801F47E0[];
+extern u8  g_AreaWyndiaPortalCameraScriptStream[];
 extern u8* g_AreaWyndiaPortalSetupLists[];
 extern u8  g_AreaWyndiaPortalDefQuads[];
 s32        Area_WyndiaBasementStepTrigger(s32 x, s32 y);

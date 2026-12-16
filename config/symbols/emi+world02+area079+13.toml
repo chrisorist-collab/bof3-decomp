@@ -5,10 +5,12 @@ jtbl_801F2C1C = { addr = 0x801F2C1C, type = "Callback", size = 0x18, source = "T
 Area_AnswerSetChoiceResult = { addr = 0x801F2C34, type = "func", source = "AREA_SET_MESSAGE_CHOICE_RESULT macro" }
 Area_AnswerChoiceResultAlt = { addr = 0x801F2C74, type = "func", source = "AREA_SET_MESSAGE_CHOICE_RESULT macro" }
 Area_AnswerPickScript = { addr = 0x801F2CB4, type = "func", source = "choice selects the script variable value" }
-Area_AnswerContestPickRow = { addr = 0x801F2D20, type = "func", source = "Sets the message request from D_801F4C70 and sets g_ScriptVars[3] to 11..16 by choice." }
+Area_AnswerContestPickRow = { addr = 0x801F2D20, type = "func", source = "Sets the message request from g_AreaContestRowPickMessages and sets g_ScriptVars[3] to 11..16 by choice." }
 Area_AnswerPickScript8 = { addr = 0x801F2DA4, type = "func", source = "choice selects the script variable value" }
 Area_AnswerPickScript5 = { addr = 0x801F2DE4, type = "func", source = "choice selects the script variable value" }
 Area_RunSubStep = { addr = 0x801F2E24, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_ContestStartShake = { addr = 0x801F2E68, type = "func", source = "Starts the 64-frame diagonal shake sub-step in Contest First Fight." }
-Area_ContestStepShake = { addr = 0x801F2EA8, type = "func", source = "Applies per-frame diagonal shake offsets from D_801F4C84 until counter reaches 0." }
+Area_ContestStepShake = { addr = 0x801F2EA8, type = "func", source = "Applies per-frame diagonal shake offsets from g_AreaContestShakeOffsets until counter reaches 0." }
+g_AreaContestRowPickMessages = { addr = 0x801F4C70, type = "u16", size = 0xC, source = "Message IDs indexed by g_UIMessageChoice in Area_AnswerContestPickRow." }
 g_AreaSubStepHandlers = { addr = 0x801F4C7C, type = "Callback", size = 0x8, source = "table of Area_RunSubStep" }
+g_AreaContestShakeOffsets = { addr = 0x801F4C84, type = "s8", size = 0x10, source = "Signed screen-shake X/Y step offsets indexed by work->counter & 0xF in Area_ContestStepShake." }

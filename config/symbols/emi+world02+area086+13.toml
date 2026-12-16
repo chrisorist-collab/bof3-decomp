@@ -15,8 +15,11 @@ D_801F367C = { addr = 0x801F367C, type = "RangeU8", alias = true, source = "The 
 D_801F3684 = { addr = 0x801F3684, type = "s8", alias = true, source = "The corner offsets of each quad shape Area_FreighterDrawGate reads; inside D_801F364C." }
 D_801F36C0 = { addr = 0x801F36C0, type = "AreaQuadPart", alias = true, source = "The part table Area_FreighterDrawGate draws: cell word and tile word per quad; inside D_801F364C." }
 g_AreaFreighterScripts = { addr = 0x801F3A74, type = "void*", size = 0x1C, source = "AreaLoad.scripts table for Steel Beach Freighter." }
+g_AreaFreighterScripts14Stream = { addr = 0x801F3A90, type = "u8", size = 0x1C8, source = "Script bytecode referenced by g_AreaFreighterScripts14." }
 g_AreaFreighterScripts14 = { addr = 0x801F3C58, type = "u8*", size = 0x20, source = "AreaLoad.scripts_14 and actor_indices table for Steel Beach Freighter." }
+g_AreaFreighterCameraScriptStream = { addr = 0x801F3C78, type = "u8", size = 0x14, source = "Camera script bytecode referenced by g_AreaFreighterCameraScripts." }
 g_AreaFreighterCameraScripts = { addr = 0x801F3C8C, type = "u8*", size = 0x4, source = "AreaLoad.camera_scripts table for Steel Beach Freighter." }
+g_AreaFreighterSetupChain = { addr = 0x801F3C90, type = "u8", size = 0xC, source = "Setup chain bytecode referenced by g_AreaFreighterSetupLists." }
 g_AreaFreighterSetupLists = { addr = 0x801F3C9C, type = "u8*", size = 0x4, source = "AreaLoad.setup_lists table for Steel Beach Freighter." }
 g_AreaFreighterAreaScripts = { addr = 0x801F3CA0, type = "Callback", size = 0x8, source = "AreaLoad.area_scripts table for Steel Beach Freighter." }
 g_AreaLoad = { addr = 0x801F3CA8, type = "AreaLoad", size = 0x44, source = "Area program header." }

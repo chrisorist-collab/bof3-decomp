@@ -2,7 +2,7 @@
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunSubStep = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_CastleStartShake = { addr = 0x801F2C48, type = "func", source = "Starts the 64-frame diagonal shake sub-step for a Wyndia Castle actor." }
-Area_CastleStepShake = { addr = 0x801F2C88, type = "func", source = "Applies per-frame diagonal shake offsets from D_801F4C18 until counter reaches 0." }
+Area_CastleStepShake = { addr = 0x801F2C88, type = "func", source = "Applies per-frame diagonal shake offsets from g_AreaWyndiaCastleShakeOffsets until counter reaches 0." }
 Area_SetCameraZOffset = { addr = 0x801F2D18, type = "func", source = "Sets g_AreaCameraOffsetZ to -0x100, the Z shift of the camera, and g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_ResetCameraOffsetZ = { addr = 0x801F2D38, type = "func", source = "Zeroes g_AreaCameraOffsetZ, the Z shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_CastleSpawnEffectActor = { addr = 0x801F2D54, type = "func", source = "Spawns a type 0x36 effect actor in Wyndia Castle or rewinds the script cursor if no slot is free." }
@@ -17,3 +17,5 @@ Area_LockScroll = { addr = 0x801F2EEC, type = "func", source = "sets GAME_FLAG_S
 Area_GivePassport = { addr = 0x801F2F0C, type = "func", source = "Item_VitalAdd(VITAL_ITEM_PASSPORT)" }
 Area_FadeOutMusic = { addr = 0x801F2F68, type = "func", source = "SND_SeqFadeOut" }
 Area_CastleCheckLeaderRei = { addr = 0x801F2F94, type = "func", source = "Sets g_ScriptVars[1] to 0 when Rei is the field leader, else 1." }
+g_AreaWyndiaCastleShakeModeHandlers = { addr = 0x801F4C10, type = "Callback", size = 0x8, source = "Mode handlers dispatched for screen-shake steps in Wyndia Castle." }
+g_AreaWyndiaCastleShakeOffsets = { addr = 0x801F4C18, type = "s8", size = 0x10, source = "Signed screen-shake X/Y step offsets indexed by actor->counter & 0xF in Area_CastleStepShake." }

@@ -575,6 +575,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
 /* D_801F4AFC */
 u16 g_AreaAnswerMessages[6] = {45, 46, 47, 48, 49, 50};
 
-u8 D_801F4B08[8] = {28, 28, 48, 28, 48, 40, 20, 0};
+/* D_801F4B08 */
+u8 g_AreaRhapalaEntranceActorSlot0Selections[8] = {28, 28, 48, 28, 48, 40, 20, 0};
 
-u8 D_801F4B10[7] = {20, 20, 40, 20, 40, 38, 18};
+/* D_801F4B10 */
+u8 g_AreaRhapalaEntranceActorSlot0AltSelections[7] = {20, 20, 40, 20, 40, 38, 18};

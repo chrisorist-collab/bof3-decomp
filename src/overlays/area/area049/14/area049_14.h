@@ -6,7 +6,7 @@
 
 #include "overlays/area/worlds/world01.h"
 
-extern u8 D_801F398C[];
+extern u8 g_AreaPlantActorSelections[];
 
 extern u8 D_801F5C08[];
 
@@ -14,7 +14,7 @@ extern u8 D_801F5C08[];
 extern u8 D_801F5C0C[];
 extern u8 D_801F5C0D[];
 
-extern u16 D_801F5CD4[2];
+extern u16 g_AreaPlantChoiceMessages[2];
 
 /* The cell pair, facing and cue id of the nine trigger slots; each row starts at a multiple of 4. */
 extern u8 D_801F5CDC[];

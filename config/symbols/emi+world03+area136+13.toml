@@ -18,4 +18,7 @@ Area_SubCameraOffsetY2 = { addr = 0x801F3148, type = "func", source = "Subtracts
 Area_AddCameraOffsetY2 = { addr = 0x801F3170, type = "func", source = "Adds 2 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_BoostCounterEvent = { addr = 0x801F3198, type = "func", source = "event tail with the boost counter steps" }
 Area_BoostCounterUpdateCellScript = { addr = 0x801F33BC, type = "func", source = "Selects party leader script 2 or 4 on Black Ship Boost Counter cell transitions between 1 and 4." }
+g_AreaBoostCounterActorSelections = { addr = 0x801F3424, type = "u8", size = 0x18, source = "Party actor appearance selection rows indexed in Black Ship Boost Counter." }
 g_AreaAnswerScriptMessages = { addr = 0x801F43F8, type = "u16", size = 0x4, source = "2 message IDs indexed by the choice before the next answer pair." }
+g_AreaBoostCounterChoiceMessages = { addr = 0x801F43FC, type = "u16", size = 0x4, source = "Message IDs indexed by g_UIMessageChoice in Black Ship Boost Counter." }
+g_AreaBoostCounterWalkLimits = { addr = 0x801F4400, type = "u8", size = 0x2, source = "Walk target bounds passed to Area_WalkWhileWithinLimit in Black Ship Boost Counter." }

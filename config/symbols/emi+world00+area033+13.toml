@@ -3,10 +3,10 @@ g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source =
 UI_MessageClearOnCancel = { addr = 0x801F2C04, type = "func", source = "Sets g_SceneEventStep to 2 when the menu selection is idle, and clears the message request." }
 Area_ClearBridgeCellCodes = { addr = 0x801F2C38, type = "func", source = "Clears eight bridge cell codes (58..59, 28..29 and 31..32) to 0." }
 Area_ClearCellCodes = { addr = 0x801F2CD0, type = "func", source = "a run of Area_CellSetCode calls" }
-Area_WorldMapShowMessage = { addr = 0x801F2D18, type = "func", source = "Shows the matching world map location message from D_801F4EA4 via WORLD_MAP_SHOW_MESSAGE." }
+Area_WorldMapShowMessage = { addr = 0x801F2D18, type = "func", source = "Shows the matching world map location message from g_AreaYraalBeforeNueWorldMapMessages via WORLD_MAP_SHOW_MESSAGE." }
 Area_StepWorldMapCell = { addr = 0x801F2E20, type = "func", source = "Runs world map cell mode step dispatch via AREA_STEP_WORLDMAP_CELL." }
 Area_SceneInitActor = { addr = 0x801F2F94, type = "func", source = "Initializes world map scene actor record 0xF on draw layer 5 with cleared tint and mode 1." }
-Area_SelectWorldMapKeyScript = { addr = 0x801F3020, type = "func", source = "Selects the world map key script from D_801F4CB0 via WORLD_MAP_SELECT_KEY_SCRIPT." }
+Area_SelectWorldMapKeyScript = { addr = 0x801F3020, type = "func", source = "Selects the world map key script from g_AreaYraalBeforeNueWorldMapKeys via WORLD_MAP_SELECT_KEY_SCRIPT." }
 Area_WidenActor = { addr = 0x801F3158, type = "func", source = "Centres the actor, grows the scale at offset 0x40 by 0x2000 each frame and counts the timer at byte 0x09 down; when it reaches 0 it clears byte 0x48 and sets header.mode (byte 0x01) to 3." }
 Area_RequestRestartOnEntryChange = { addr = 0x801F31D4, type = "func", source = "Outside game entry state 1, when the step byte 0x0B no longer matches option_flags, an area change is requested, or a step-1 actor no longer matches g_GameEntryAreaId, arms the restart: byte 0x48 to 2, timer to 8, header.mode to 4." }
 Area_ActorZoomOut = { addr = 0x801F3294, type = "func", source = "Centres the actor on the screen and shrinks the scale at +0x40 by 0x2000 each frame; when the timer at byte 0x09 reaches 0 it frees the actor if g_GameRequest is GAME_REQUEST_AREA_CHANGE, otherwise it clears byte 0x48 and sets header.mode (byte 0x01) to 1." }
@@ -36,10 +36,13 @@ Area_UpdateMode2 = { addr = 0x801F4500, type = "func", source = "body runs the t
 Area_StartCellActor = { addr = 0x801F4544, type = "func", source = "Starts a world map cell actor from D_801F4CC8 via AREA_START_CELL_ACTOR." }
 Area_StepStreamSetDrawMode = { addr = 0x801F4674, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_WorldMapUpdateClouds = { addr = 0x801F469C, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
+g_AreaYraalBeforeNueWorldMapKeys = { addr = 0x801F4CB0, type = "WorldMapKey", size = 0x18, source = "World map entry keys scanned by Area_SelectWorldMapKeyScript in Yraall World Map (before Nue)." }
 g_AreaLoad = { addr = 0x801F4E60, type = "AreaLoad", size = 0x44, source = "Area program header." }
+g_AreaYraalBeforeNueWorldMapMessages = { addr = 0x801F4EA4, type = "WorldMapMessageRow", size = 0xC0, source = "World map message rows passed to WORLD_MAP_SHOW_MESSAGE in Yraall World Map (before Nue)." }
 g_AreaModeHandlers = { addr = 0x801F4F78, type = "Callback", size = 0x8, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
 g_AreaStepHandlers = { addr = 0x801F4F80, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
 g_AreaSubStepHandlers = { addr = 0x801F4F90, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }
+g_AreaFlockModeHandlers = { addr = 0x801F5010, type = "Callback", size = 0xC, source = "Mode handlers dispatched by Area_RunFlockMode in Yraall World Map (before Nue)." }
 g_FlockVelocity = { addr = 0x801F501C, type = "Vec2U16", size = 0x10, source = "Velocity per facing of the world map flock (x, y), read by Area_ActorStartFlying." }
 g_FlockScript = { addr = 0x801F502C, type = "FlockFacingScript", size = 0x8, source = "Script and script slot per facing of the world map flock, two bytes each; read by Area_ActorStartFlying." }
 g_AreaMode2ModeHandlers = { addr = 0x801F5034, size = 0x8, source = "table Area_UpdateMode2 dispatches by its mode, step or sub-step index" }

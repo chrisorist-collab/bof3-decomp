@@ -8,7 +8,7 @@
 #include "overlays/area/worlds/world00.h"
 
 extern u8 D_801F341C[6336];
-extern u8 D_801F4CE4;
+extern u8 g_AreaMcNeilCourtyardTailByte;
 
 /* func_801F300C */
 void Area_AnswerPickMessageScript(void);

@@ -7,7 +7,7 @@ MATCH static void Area_AnswerPickMessageFlag59(void) {
     s8 sel;
 
     sel                      = g_UIMessageChoice;
-    g_UIMessageState.request = D_801F5CD4[sel];
+    g_UIMessageState.request = g_AreaPlantChoiceMessages[sel];
     if (sel == 0) {
         SYS_SetFlag(g_SceneFlags, 59);
     }
@@ -208,21 +208,21 @@ MATCH static void Area_PlantCheckSlot2Rei(void) {
 /* Area_ClaimPartySlot0Type4 */
 /* func_801F3454 */
 MATCH static void Area_ClaimPartySlot0Type4(void) {
-    Area_ClaimPartyActor(0, D_801F398C, 4);
+    Area_ClaimPartyActor(0, g_AreaPlantActorSelections, 4);
 }
 
 /* Area_ClaimPartySlot1Type4 */
 /* Area_ClaimPartySlot1Type4 */
 /* func_801F34D4 */
 MATCH static void Area_ClaimPartySlot1Type4(void) {
-    Area_ClaimPartyActor(1, D_801F398C, 4);
+    Area_ClaimPartyActor(1, g_AreaPlantActorSelections, 4);
 }
 
 /* Area_ClaimPartySlot2Type4 */
 /* Area_ClaimPartySlot2Type4 */
 /* func_801F3554 */
 MATCH static void Area_ClaimPartySlot2Type4(void) {
-    Area_ClaimPartyActor(2, D_801F398C, 4);
+    Area_ClaimPartyActor(2, g_AreaPlantActorSelections, 4);
 }
 
 /* func_801F35D4 */
@@ -275,7 +275,7 @@ MATCH static void Area_ResetCameraAlt(void) {
 /* Area_ClaimPartySlot2Type3 */
 /* func_801F376C */
 MATCH static void Area_ClaimPartySlot2Type3(void) {
-    Area_ClaimPartyActor(2, D_801F398C, 3);
+    Area_ClaimPartyActor(2, g_AreaPlantActorSelections, 3);
 }
 
 /* func_801F37EC */
@@ -304,7 +304,8 @@ MATCH static void Area_ConfirmInteract6(void) {
     AREA_INTERACT_CONFIRM(6);
 }
 
-u8 D_801F398C[12] = {0, 0, 40, 0, 40, 38, 18, 32, 32, 0, 0, 0};
+/* D_801F398C */
+u8 g_AreaPlantActorSelections[12] = {0, 0, 40, 0, 40, 38, 18, 32, 32, 0, 0, 0};
 
 u8 g_AreaExits[96] = {78, 34, 65, 0, 0,   40, 0, 49, 1, 4, 4, 0, 38, 41, 49,  0, 0,   12, 0, 93, 0, 2, 17, 0,
                       11, 94, 49, 0, 128, 38, 0, 42, 0, 3, 5, 0, 63, 19, 49,  0, 0,   42, 0, 91, 0, 2, 17, 0,
@@ -1097,7 +1098,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[2],
                        NULL};
 
-u16 D_801F5CD4[2] = {179, 180};
+/* D_801F5CD4 */
+u16 g_AreaPlantChoiceMessages[2] = {179, 180};
 
 /* D_801F5CD8 */
 u16 g_AreaAnswerMessages[2] = {181, 182};

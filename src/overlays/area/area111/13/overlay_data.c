@@ -4,7 +4,8 @@
 Callback g_AreaRelayPlatformSlideStepHandlers[3] ALIGNED(4) = {(Callback)Area_RelayPlatformSlideStart,
                                                                (Callback)Area_RelayPlatformSlideWaitFlag,
                                                                (Callback)Area_RelayPlatformSlideMove};
-u8       D_801F48A8[408] ALIGNED(4)                         = {
+/* D_801F48A8 */
+u8       g_AreaRelayPlatformSetupStream[408] ALIGNED(4)     = {
     0x0F, 0x06, 0x6F, 0x00, 0x00, 0x10, 0x80, 0x5E, 0x01, 0x02, 0x17, 0x00, 0x11, 0x5E, 0x6F, 0x00, 0x00, 0x10, 0x80,
     0x06, 0x01, 0x02, 0x03, 0x00, 0x10, 0x0C, 0x6F, 0x00, 0x00, 0x10, 0x80, 0x69, 0x01, 0x02, 0x17, 0x00, 0x11, 0x69,
     0x6F, 0x00, 0x00, 0x11, 0x80, 0x0C, 0x01, 0x02, 0x03, 0x00, 0x13, 0x06, 0x6F, 0x00, 0x00, 0x1C, 0x80, 0x33, 0x01,
@@ -28,9 +29,11 @@ u8       D_801F48A8[408] ALIGNED(4)                         = {
     0x01, 0x0A, 0x00, 0xDE, 0x00, 0x01, 0x40, 0x00, 0xAC, 0x00, 0xD6, 0xF4, 0xFA, 0x40, 0x00, 0x0A, 0x00, 0xDE, 0x04,
     0xDE, 0x01, 0xDE, 0x05, 0xAC, 0x80, 0x01, 0x40, 0x00};
 /* D_801F4A40 */
-void* g_AreaRelayPlatformScripts[4] ALIGNED(4) = {(void*)((u8*)D_801F48A8 + 0x170), (void*)((u8*)D_801F48A8 + 0x174),
-                                                  (void*)((u8*)D_801F48A8 + 0x178), (void*)((u8*)D_801F48A8 + 0x184)};
-u8    D_801F4A50[128] ALIGNED(4)               = {
+void* g_AreaRelayPlatformScripts[4] ALIGNED(4) = {
+    (void*)((u8*)g_AreaRelayPlatformSetupStream + 0x170), (void*)((u8*)g_AreaRelayPlatformSetupStream + 0x174),
+    (void*)((u8*)g_AreaRelayPlatformSetupStream + 0x178), (void*)((u8*)g_AreaRelayPlatformSetupStream + 0x184)};
+/* D_801F4A50 */
+u8 g_AreaRelayPlatformScripts14Stream[128] ALIGNED(4) = {
     0xF3, 0x00, 0x01, 0x02, 0x00, 0x00, 0x00, 0x00, 0xC3, 0x03, 0x04, 0x04, 0xF3, 0x05, 0x04, 0x04, 0x01, 0x00, 0x00,
     0x00, 0xDE, 0x02, 0xAC, 0x08, 0x5F, 0x5F, 0xDE, 0x03, 0xAD, 0x80, 0xDE, 0x06, 0xAC, 0x00, 0xF8, 0x04, 0xDE, 0x08,
     0xDB, 0x85, 0xEF, 0x00, 0x00, 0x00, 0x82, 0xDE, 0x02, 0x83, 0x50, 0x50, 0xAD, 0x80, 0xDE, 0x06, 0xF8, 0x04, 0xDE,
@@ -39,10 +42,13 @@ u8    D_801F4A50[128] ALIGNED(4)               = {
     0x8C, 0x91, 0x9F, 0xA2, 0xA1, 0x05, 0x85, 0xA0, 0x00, 0xD8, 0x00, 0x00, 0x00, 0xE8, 0x02, 0xAD, 0x08, 0x5F, 0x5F,
     0xDE, 0x07, 0xD8, 0x00, 0x00, 0x00, 0x0D, 0x0A, 0x80, 0x06, 0x80, 0x83, 0xA2, 0xEF};
 /* D_801F4AD0 */
-u8* g_AreaRelayPlatformScripts14[11] = {(u8*)D_801F4A50 + 0x6C, (u8*)D_801F4A50 + 0x78, (u8*)D_801F4A50,
-                                        (u8*)D_801F4A50 + 0x8,  (u8*)D_801F4A50 + 0xC,  (u8*)D_801F4A50 + 0x14,
-                                        (u8*)D_801F4A50 + 0x2C, (u8*)D_801F4A50 + 0x3C, (u8*)D_801F4A50 + 0x4C,
-                                        (u8*)D_801F4A50 + 0x54, (u8*)D_801F4A50 + 0x58};
+u8* g_AreaRelayPlatformScripts14[11] = {
+    (u8*)g_AreaRelayPlatformScripts14Stream + 0x6C, (u8*)g_AreaRelayPlatformScripts14Stream + 0x78,
+    (u8*)g_AreaRelayPlatformScripts14Stream,        (u8*)g_AreaRelayPlatformScripts14Stream + 0x8,
+    (u8*)g_AreaRelayPlatformScripts14Stream + 0xC,  (u8*)g_AreaRelayPlatformScripts14Stream + 0x14,
+    (u8*)g_AreaRelayPlatformScripts14Stream + 0x2C, (u8*)g_AreaRelayPlatformScripts14Stream + 0x3C,
+    (u8*)g_AreaRelayPlatformScripts14Stream + 0x4C, (u8*)g_AreaRelayPlatformScripts14Stream + 0x54,
+    (u8*)g_AreaRelayPlatformScripts14Stream + 0x58};
 /* D_801F4AFC */
 u8  g_AreaRelayPlatformSetupChain0[16] ALIGNED(4) = {0xF9, 0x0D, 0xF1, 0x02, 0x10, 0xD0, 0x00, 0x00,
                                                      0x01, 0xFD, 0xD0, 0x00, 0x00, 0x06, 0xFE, 0xFF};
@@ -293,7 +299,7 @@ Callback g_AreaRelayPlatformStepHandlers[11] ALIGNED(4) = {(Callback)UI_MessageA
                                                            (Callback)Area_RelayPlatformSlideToTarget};
 /* D_801F5B84 */
 AreaLoad g_AreaLoad                                     = {
-    D_801F48A8 + 0xE4,
+    g_AreaRelayPlatformSetupStream + 0xE4,
     g_AreaRelayPlatformSetupLists,
     g_AreaDefRows,
     g_AreaRelayPlatformRoutePoints,
@@ -301,10 +307,10 @@ AreaLoad g_AreaLoad                                     = {
     &g_AreaRelayPlatformScripts14[2],
     &g_AreaRelayPlatformScripts14[5],
     g_AreaRelayPlatformScripts14,
-    D_801F48A8,
+    g_AreaRelayPlatformSetupStream,
     NULL,
     NULL,
-    D_801F48A8 + 0xCC,
+    g_AreaRelayPlatformSetupStream + 0xCC,
     16,
     2,
     0,

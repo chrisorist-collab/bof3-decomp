@@ -12,12 +12,12 @@
 /* The map step: 9 runs the area entry instead of the reset. */
 /* The party focus point: the camera-scroll targets, x then y, in 16.16. */
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
-extern WorldMapKey D_801F4CB0[6];
+extern WorldMapKey g_AreaYraalBeforeNueWorldMapKeys[6];
 /* The tile map scan: four byte records per work row, the map offset and code. */
 extern u8          D_801F4CC8[];
 
 #define WORLD_MAP_MESSAGE_ROWS 6
-extern WorldMapMessageRow D_801F4EA4[WORLD_MAP_MESSAGE_ROWS];
+extern WorldMapMessageRow g_AreaYraalBeforeNueWorldMapMessages[WORLD_MAP_MESSAGE_ROWS];
 
 /* The work-step handler table indexed by the record's step byte. */
 /* Step tables the step bytes select. */
@@ -33,7 +33,7 @@ extern u8       D_801F4FA0[];
 #define AREA_HUD_SPRITE_CELLS D_801F4FA0
 /* The world map marker rows the step handler selects by a controller mask. */
 extern WorldMapMarker D_801F4FF8[6];
-extern void (*D_801F5010[])(void);
+extern void (*g_AreaFlockModeHandlers[])(void);
 /* D_801F501C */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
 /* D_801F502C */

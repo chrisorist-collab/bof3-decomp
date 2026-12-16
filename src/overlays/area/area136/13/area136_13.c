@@ -29,7 +29,7 @@ MATCH void Area_AnswerPickMessageScript(void) {
 
 /* func_801F2D2C */
 MATCH void Area_BoostAnswerMessage(void) {
-    g_UIMessageState.request = D_801F43FC[g_UIMessageChoice];
+    g_UIMessageState.request = g_AreaBoostCounterChoiceMessages[g_UIMessageChoice];
     if (MENU_SELECTION_IDLE()) {
         g_ScriptVars[0] = 6;
     }
@@ -40,7 +40,7 @@ MATCH void Area_BoostAnswerMessage(void) {
 
 /* func_801F2D68 */
 MATCH void Area_ActorWalkWhileWithinLimit(void) {
-    Area_WalkWhileWithinLimit(D_801F4400);
+    Area_WalkWhileWithinLimit(g_AreaBoostCounterWalkLimits);
 }
 
 /* func_801F2E08 */
@@ -63,7 +63,7 @@ MATCH void Area_SpawnMember1Effect2(void) {
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
     y         = g_Game.members[1].screen_y.signed_value;
     x         = g_Game.members[1].screen_x.signed_value;
-    selection = D_801F3424[index];
+    selection = g_AreaBoostCounterActorSelections[index];
     result    = Actor_ClaimSlot(2, 0, selection, x, y);
     if ((u8)result != 0xFF) {
         work              = SELF(PartyMember);
@@ -84,7 +84,7 @@ MATCH void Area_SpawnMember2Effect2(void) {
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][2];
     y         = g_Game.members[2].screen_y.signed_value;
     x         = g_Game.members[2].screen_x.signed_value;
-    selection = D_801F3424[index];
+    selection = g_AreaBoostCounterActorSelections[index];
     result    = Actor_ClaimSlot(2, 0, selection, x, y);
     if ((u8)result != 0xFF) {
         work              = SELF(PartyMember);
@@ -105,7 +105,7 @@ MATCH void Area_SpawnMember1Effect1(void) {
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
     y         = g_Game.members[1].screen_y.signed_value;
     x         = g_Game.members[1].screen_x.signed_value;
-    selection = D_801F3424[0xCu + index];
+    selection = g_AreaBoostCounterActorSelections[0xCu + index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
         work              = SELF(PartyMember);
@@ -145,7 +145,7 @@ MATCH void Area_SpawnMember1Effect3(void) {
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
     y         = g_Game.members[1].screen_y.signed_value;
     x         = g_Game.members[1].screen_x.signed_value;
-    selection = D_801F3424[0xCu + index];
+    selection = g_AreaBoostCounterActorSelections[0xCu + index];
     result    = Actor_ClaimSlot(3, 0, selection, x, y);
     if ((u8)result != 0xFF) {
         work              = SELF(PartyMember);
@@ -166,7 +166,7 @@ MATCH void Area_SpawnLeaderEffect1(void) {
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
     y         = g_Game.members[0].screen_y.signed_value;
     x         = g_Game.members[0].screen_x.signed_value;
-    selection = D_801F3424[0xCu + index];
+    selection = g_AreaBoostCounterActorSelections[0xCu + index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
         work              = SELF(PartyMember);

@@ -27,3 +27,5 @@ Area_StartMasterLang = { addr = 0x801F3A6C, type = "func", source = "Scene event
 Area_StartMasterWynn = { addr = 0x801F3AA4, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
 Area_StartMasterLee = { addr = 0x801F3ADC, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
 Area_ToggleScrollLock = { addr = 0x801F3B14, type = "func", source = "toggles GAME_FLAG_SCROLL_LOCK" }
+g_AreaWyndiaLowerSetupStream1 = { addr = 0x801F3DC4, type = "u8", size = 0x8C, source = "Secondary setup bytecode stream in Wyndia Lower." }
+g_AreaWyndiaLowerSetupStream2 = { addr = 0x801F3E50, type = "u8", size = 0x3EC, source = "Tertiary setup bytecode stream in Wyndia Lower." }

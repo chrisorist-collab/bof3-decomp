@@ -21,7 +21,7 @@ typedef struct LightPillarQuad {
 ASSERT_SIZE(LightPillarQuad, 8);
 
 /* The sixteen quad records Area_ZubloSceneDrawPatch draws around the actor. */
-extern LightPillarQuad D_801F5994[];
+extern LightPillarQuad g_AreaZubloLightPillarQuads[];
 
 /* Area_ZubloSceneScrollTexture */
 /* Area_ZubloSceneScrollTexture */
@@ -41,8 +41,8 @@ void Area_ZubloSceneCopyFrame(s32 frame);
 /* The bit-flag word the area step reads: bit 0x4000 lets it advance the task's
  * step. */
 
-extern Callback D_801F5934[];
-extern u8       D_801F5944[];
+extern Callback g_AreaZubloSpiralModeHandlers[];
+extern u8       g_AreaZubloRingSoundBankFlags[];
 /* D_801F5948 */
 extern Callback g_AreaZubloRingModeHandlers[];
 /* D_801F5954 */

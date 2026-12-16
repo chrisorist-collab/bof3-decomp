@@ -62,8 +62,11 @@ g_AreaZombieDragonShardsModeHandlers = { addr = 0x801F56E8, type = "Callback", s
 g_AreaZombieDragonShardStepHandlers = { addr = 0x801F56F4, type = "Callback", size = 0x8, source = "Shard draw step handlers dispatched by Area_ZombieDragonDrawShards." }
 g_AreaZombieDragonDiscModeHandlers = { addr = 0x801F56FC, type = "Callback", size = 0x1C, source = "routine table dispatched by Area_ZombieDragonDiscUpdate (Mode byte)" }
 g_AreaStepHandlers = { addr = 0x801F5718, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
+g_AreaZombieDragonSetupStream = { addr = 0x801F5728, type = "u8", size = 0x6C0, source = "Exits, setup, and script bytecode backing g_AreaLoad and g_AreaZombieDragonScripts." }
 g_AreaZombieDragonScripts = { addr = 0x801F5DE8, type = "void*", size = 0x70, source = "g_AreaLoad.scripts pointer table for Dauna Mine Zombie Dragon." }
+g_AreaZombieDragonCameraScriptStream = { addr = 0x801F5E58, type = "u8", size = 0xCC, source = "Camera script bytecode referenced by g_AreaZombieDragonCameraScripts." }
 g_AreaZombieDragonCameraScripts = { addr = 0x801F5F24, type = "u8*", size = 0x28, source = "g_AreaLoad.camera_scripts pointer table for Dauna Mine Zombie Dragon." }
+g_AreaZombieDragonScripts14Stream = { addr = 0x801F5F4C, type = "u8", size = 0x2F8, source = "Script bytecode referenced by g_AreaZombieDragonScripts14." }
 g_AreaZombieDragonScripts14 = { addr = 0x801F6244, type = "u8*", size = 0x54, source = "g_AreaLoad.scripts_14 and actor_indices for Dauna Mine Zombie Dragon." }
 g_AreaZombieDragonShatterSamples = { addr = 0x801F6298, type = "SceneSampleSet", size = 0x18, source = "g_AreaLoad.def_rows shatter sample sets stepped by Area_ZombieDragonPlaceEvent." }
 g_AreaZombieDragonSteps = { addr = 0x801F62DC, type = "Callback", size = 0x4C, source = "g_AreaLoad.steps and area_scripts for Dauna Mine Zombie Dragon." }

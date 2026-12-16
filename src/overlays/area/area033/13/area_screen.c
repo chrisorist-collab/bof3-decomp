@@ -17,7 +17,7 @@ MATCH void Area_SelectWorldMapKeyScript(void) {
     u8     next_step;
     s32    full_scale;
 
-    WORLD_MAP_SELECT_KEY_SCRIPT(D_801F4CB0);
+    WORLD_MAP_SELECT_KEY_SCRIPT(g_AreaYraalBeforeNueWorldMapKeys);
 }
 
 /* Shared code, placed here for link order. */

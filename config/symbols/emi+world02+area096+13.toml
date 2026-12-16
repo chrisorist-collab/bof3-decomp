@@ -16,4 +16,7 @@ Area_FlipStoredActorFacingX = { addr = 0x801F3580, type = "func", source = "Sets
 Area_UpdateCameraHeight = { addr = 0x801F35A8, type = "func", source = "Stores the ground height at the party position D_80145EC4/D_80145EC8 in g_AreaCameraHeight, 0x20 lower when the camera already sits at that height, and advances g_AreaCameraRefreshCount by 2 (func_801F3618 in area095/13, func_801F35A8 in area096/13)." }
 g_AreaStepHandlers = { addr = 0x801F3614, type = "Callback", size = 0x10, source = "routine table dispatched by Area_RunStep (Step byte)" }
 g_AreaFloorTileCells = { addr = 0x801F3624, type = "AreaQuadCell", size = 0x30, source = "the cell each of the fifteen floor tile quads is drawn at" }
+g_AreaBeforeMountGlausBeforeNueScriptsStream = { addr = 0x801F3730, type = "u8", size = 0x4C, source = "Script bytecode referenced by g_AreaScripts in Before Mount Glaus (before Nue)." }
+g_AreaBeforeMountGlausBeforeNueScripts14Stream = { addr = 0x801F378C, type = "u8", size = 0x1C, source = "Script bytecode referenced by g_AreaScripts14 in Before Mount Glaus (before Nue)." }
+g_AreaBeforeMountGlausBeforeNueDefQuads = { addr = 0x801F37B4, type = "u8", size = 0x5F0, source = "PanelPiece quad buffer referenced by g_AreaDefRows in Before Mount Glaus (before Nue)." }
 g_AreaLoad = { addr = 0x801F3DCC, type = "AreaLoad", size = 0x44, source = "Area program header." }

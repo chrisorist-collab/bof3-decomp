@@ -41,8 +41,11 @@ g_AreaModeHandlers = { addr = 0x801F4308, type = "Callback", size = 0xC, source 
 g_AreaStepHandlers = { addr = 0x801F4314, type = "Callback", size = 0xC, source = "table of Area_RunStep" }
 g_AreaDragnierSurfaceRingTexOrigins = { addr = 0x801F4320, type = "Vec2U8", size = 0x4, source = "Ring texture UV origins read by Area_DragnierSurfaceDrawRing." }
 g_AreaDragnierSurfaceScripts = { addr = 0x801F4ABC, type = "void*", size = 0x3C, source = "g_AreaLoad.scripts pointer table for Dragnier Surface." }
+g_AreaDragnierSurfaceScripts14Stream = { addr = 0x801F4AF8, type = "u8", size = 0x67C, source = "Script bytecode referenced by g_AreaDragnierSurfaceScripts14." }
 g_AreaDragnierSurfaceScripts14 = { addr = 0x801F5174, type = "u8*", size = 0x8C, source = "g_AreaLoad.scripts_14 and actor_indices for Dragnier Surface." }
+g_AreaDragnierSurfaceCameraScriptStream = { addr = 0x801F5200, type = "u8", size = 0x48, source = "Camera script bytecode referenced by g_AreaDragnierSurfaceCameraScripts." }
 g_AreaDragnierSurfaceCameraScripts = { addr = 0x801F5248, type = "u8*", size = 0x10, source = "g_AreaLoad.camera_scripts pointer table for Dragnier Surface." }
+g_AreaDragnierSurfaceSetupChain = { addr = 0x801F5258, type = "u8", size = 0x24, source = "Setup chain bytecode referenced by g_AreaDragnierSurfaceSetupLists." }
 g_AreaDragnierSurfaceSetupLists = { addr = 0x801F527C, type = "u8*", size = 0x8, source = "g_AreaLoad.setup_lists pointer table for Dragnier Surface." }
 g_AreaDragnierSurfaceStepHandlers = { addr = 0x801F5284, type = "Callback", size = 0x34, source = "g_AreaLoad.steps and area_scripts for Dragnier Surface." }
 g_AreaLoad = { addr = 0x801F52B8, type = "AreaLoad", size = 0x44, source = "Area program header." }

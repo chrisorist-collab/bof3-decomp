@@ -3,7 +3,7 @@
 
 /* func_801F2C04 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4C10, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE(g_AreaWyndiaCastleShakeModeHandlers, SELF(Actor)->vars[1]);
 }
 
 /* func_801F2C48 */
@@ -19,8 +19,8 @@ MATCH void Area_CastleStepShake(void) {
 
     actor = SELF(Actor);
     if (actor->counter != 0) {
-        actor->pos.x.fixed += D_801F4C18[actor->counter & 0xF] << 11;
-        actor->pos.y.fixed -= D_801F4C18[actor->counter & 0xF] << 11;
+        actor->pos.x.fixed += g_AreaWyndiaCastleShakeOffsets[actor->counter & 0xF] << 11;
+        actor->pos.y.fixed -= g_AreaWyndiaCastleShakeOffsets[actor->counter & 0xF] << 11;
         actor->counter -= 1;
         g_CurrentActor->script_cursor -= 2;
     } else {
@@ -656,6 +656,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-Callback D_801F4C10[2] = {Area_CastleStartShake, Area_CastleStepShake};
+/* D_801F4C10 */
+Callback g_AreaWyndiaCastleShakeModeHandlers[2] = {Area_CastleStartShake, Area_CastleStepShake};
 
-s8 D_801F4C18[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
+/* D_801F4C18 */
+s8 g_AreaWyndiaCastleShakeOffsets[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

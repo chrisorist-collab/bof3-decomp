@@ -1,5 +1,7 @@
 ["emi/world01/area069/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-Area_UpdateGlideStep = { addr = 0x801F2C04, type = "func", source = "Dispatches the actor's step byte through D_801F3DF0; the port's area 69 runs the glide." }
+Area_UpdateGlideStep = { addr = 0x801F2C04, type = "func", source = "Dispatches the actor's step byte through g_AreaEygnockRoadGlideModeHandlers; the port's area 69 runs the glide." }
 Area_GlideStart = { addr = 0x801F2C48, type = "func", source = "Starts the 64-frame slide-back glide step in Eygnock Road." }
-Area_GlideStep = { addr = 0x801F2C88, type = "func", source = "Steps the actor glide offsets from D_801F3DF8 until counter reaches 0." }
+Area_GlideStep = { addr = 0x801F2C88, type = "func", source = "Steps the actor glide offsets from g_AreaEygnockRoadGlideStepOffsets until counter reaches 0." }
+g_AreaEygnockRoadGlideModeHandlers = { addr = 0x801F3DF0, type = "Callback", size = 0x8, source = "Mode handlers dispatched for actor glide steps in Eygnock Road." }
+g_AreaEygnockRoadGlideStepOffsets = { addr = 0x801F3DF8, type = "s8", size = 0x10, source = "Signed actor slide step offsets passed to AREA_SLIDE_ACTOR_STEP in Area_GlideStep." }

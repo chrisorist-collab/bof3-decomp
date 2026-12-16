@@ -42,8 +42,11 @@ Area_SetTriggerFlag = { addr = 0x801F4288, type = "func", source = "sets the sce
 g_AreaWyndiaBasementSlideStepHandlers = { addr = 0x801F42DC, type = "Callback", size = 0x10, source = "Sliding pillar step callbacks in Area_RunSlideStep." }
 g_AreaStepHandlers = { addr = 0x801F42EC, type = "Callback", size = 0x1C, source = "same reads as g_AreaStepHandlers in emi/world01/area042/13" }
 g_AreaWyndiaBasementScripts = { addr = 0x801F4DAC, type = "void*", size = 0x3C, source = "AreaLoad.scripts table for Wyndia Castle Basement." }
+g_AreaWyndiaBasementCameraScriptStream = { addr = 0x801F4DE8, type = "u8", size = 0xBC, source = "Camera script bytecode referenced by g_AreaWyndiaBasementCameraScripts." }
 g_AreaWyndiaBasementCameraScripts = { addr = 0x801F4EA4, type = "u8*", size = 0x24, source = "AreaLoad.camera_scripts for Wyndia Castle Basement." }
+g_AreaWyndiaBasementScripts14Stream = { addr = 0x801F4EC8, type = "u8", size = 0x480, source = "Script bytecode referenced by g_AreaWyndiaBasementScripts14." }
 g_AreaWyndiaBasementScripts14 = { addr = 0x801F5348, type = "u8*", size = 0x74, source = "AreaLoad.scripts_14 and actor_indices for Wyndia Castle Basement." }
+g_AreaWyndiaBasementSetupChain = { addr = 0x801F53BC, type = "u8", size = 0x1D8, source = "Setup chain bytecode referenced by g_AreaWyndiaBasementSetupLists." }
 g_AreaWyndiaBasementSetupLists = { addr = 0x801F5594, type = "u8*", size = 0x64, source = "AreaLoad.setup_lists for Wyndia Castle Basement." }
 g_AreaWyndiaBasementStepHandlers = { addr = 0x801F55F8, type = "Callback", size = 0x3C, source = "AreaLoad.steps and area_scripts for Wyndia Castle Basement." }
 g_AreaLoad = { addr = 0x801F5634, type = "AreaLoad", size = 0x44, source = "Area program header." }

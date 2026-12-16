@@ -152,7 +152,8 @@ void* g_AreaWyndiaBasementScripts[15] ALIGNED(4) = {
     (void*)((u8*)D_801F4308 + 0x990), (void*)((u8*)D_801F4308 + 0x9F4), (void*)((u8*)D_801F4308 + 0xA34),
     (void*)((u8*)D_801F4308 + 0xA50), (void*)((u8*)D_801F4308 + 0xA58), (void*)((u8*)D_801F4308 + 0xA78),
     (void*)((u8*)D_801F4308 + 0xA84), (void*)((u8*)D_801F4308 + 0xA8C), (void*)((u8*)D_801F4308 + 0xA9C)};
-u8 D_801F4DE8[188] ALIGNED(4) = {
+/* D_801F4DE8 */
+u8 g_AreaWyndiaBasementCameraScriptStream[188] ALIGNED(4) = {
     0xE8, 0x02, 0xA1, 0x01, 0xF2, 0x01, 0x14, 0xA2, 0xF2, 0x01, 0x10, 0xA2, 0xA1, 0x04, 0xE8, 0x03, 0xF2, 0x01, 0x0E,
     0xA2, 0xE8, 0x02, 0xA1, 0x06, 0x3C, 0xA2, 0xFA, 0x05, 0x0A, 0x01, 0x00, 0xB2, 0x01, 0xA2, 0xF2, 0x05, 0x24, 0xA2,
     0xE8, 0x03, 0xA1, 0x0A, 0x5F, 0xF2, 0x03, 0x0A, 0xF2, 0x01, 0x1F, 0xA1, 0x0D, 0xF2, 0x01, 0x13, 0xA1, 0x23, 0xE8,
@@ -164,10 +165,14 @@ u8 D_801F4DE8[188] ALIGNED(4) = {
     0xEF, 0x00, 0x00, 0x00, 0xA1, 0x02, 0x2C, 0xA1, 0x05, 0xE8, 0x04, 0xFA, 0x05, 0x22, 0x02, 0x00, 0xA1, 0x06, 0xE8,
     0x04, 0xFA, 0x01, 0x22, 0x02, 0x00, 0xA2, 0xEF, 0x00, 0xF4, 0x01, 0x00, 0x80, 0xEF, 0x00, 0x00, 0x00};
 /* D_801F4EA4 */
-u8* g_AreaWyndiaBasementCameraScripts[9] = {(u8*)D_801F4DE8,        (u8*)D_801F4DE8 + 0x44, (u8*)D_801F4DE8 + 0x5C,
-                                            (u8*)D_801F4DE8 + 0x60, (u8*)D_801F4DE8 + 0x78, (u8*)D_801F4DE8 + 0x7C,
-                                            (u8*)D_801F4DE8 + 0x88, (u8*)D_801F4DE8 + 0x9C, (u8*)D_801F4DE8 + 0xB4};
-u8  D_801F4EC8[1152] ALIGNED(4)          = {
+u8* g_AreaWyndiaBasementCameraScripts[9] = {
+    (u8*)g_AreaWyndiaBasementCameraScriptStream,        (u8*)g_AreaWyndiaBasementCameraScriptStream + 0x44,
+    (u8*)g_AreaWyndiaBasementCameraScriptStream + 0x5C, (u8*)g_AreaWyndiaBasementCameraScriptStream + 0x60,
+    (u8*)g_AreaWyndiaBasementCameraScriptStream + 0x78, (u8*)g_AreaWyndiaBasementCameraScriptStream + 0x7C,
+    (u8*)g_AreaWyndiaBasementCameraScriptStream + 0x88, (u8*)g_AreaWyndiaBasementCameraScriptStream + 0x9C,
+    (u8*)g_AreaWyndiaBasementCameraScriptStream + 0xB4};
+/* D_801F4EC8 */
+u8 g_AreaWyndiaBasementScripts14Stream[1152] ALIGNED(4) = {
     0x31, 0x00, 0x00, 0x00, 0x31, 0x00, 0x01, 0x01, 0x31, 0x00, 0x02, 0x02, 0x31, 0x00, 0x03, 0x03, 0x31, 0x00, 0x04,
     0x04, 0x31, 0x00, 0x05, 0x05, 0x22, 0x01, 0x00, 0x08, 0x06, 0x00, 0x00, 0x00, 0x22, 0x01, 0x00, 0x09, 0x07, 0x00,
     0x00, 0x00, 0x01, 0x01, 0x0A, 0x00, 0x02, 0x04, 0x08, 0x0B, 0x0C, 0x00, 0x00, 0x00, 0x02, 0x04, 0x08, 0x0D, 0x0E,
@@ -231,15 +236,23 @@ u8  D_801F4EC8[1152] ALIGNED(4)          = {
     0x00, 0x54, 0x0E, 0x03, 0x00, 0x00, 0x58, 0xA0, 0x08, 0xA1, 0x08, 0xEF};
 /* D_801F5348 */
 u8* g_AreaWyndiaBasementScripts14[29] = {
-    (u8*)D_801F4EC8,         (u8*)D_801F4EC8 + 0x4,   (u8*)D_801F4EC8 + 0x8,   (u8*)D_801F4EC8 + 0xC,
-    (u8*)D_801F4EC8 + 0x10,  (u8*)D_801F4EC8 + 0x14,  (u8*)D_801F4EC8 + 0x18,  (u8*)D_801F4EC8 + 0x20,
-    (u8*)D_801F4EC8 + 0x28,  (u8*)D_801F4EC8 + 0x2C,  (u8*)D_801F4EC8 + 0x34,  (u8*)D_801F4EC8 + 0x3C,
-    (u8*)D_801F4EC8 + 0x44,  (u8*)D_801F4EC8 + 0x94,  (u8*)D_801F4EC8 + 0xAC,  (u8*)D_801F4EC8 + 0xCC,
-    (u8*)D_801F4EC8 + 0xE4,  (u8*)D_801F4EC8 + 0x138, (u8*)D_801F4EC8 + 0x14C, (u8*)D_801F4EC8 + 0x1A0,
-    (u8*)D_801F4EC8 + 0x1E4, (u8*)D_801F4EC8 + 0x234, (u8*)D_801F4EC8 + 0x278, (u8*)D_801F4EC8 + 0x288,
-    (u8*)D_801F4EC8 + 0x31C, (u8*)D_801F4EC8 + 0x3BC, (u8*)D_801F4EC8 + 0x3E4, (u8*)D_801F4EC8 + 0x400,
-    (u8*)D_801F4EC8 + 0x430};
-u8 D_801F53BC[472] ALIGNED(4) = {
+    (u8*)g_AreaWyndiaBasementScripts14Stream,         (u8*)g_AreaWyndiaBasementScripts14Stream + 0x4,
+    (u8*)g_AreaWyndiaBasementScripts14Stream + 0x8,   (u8*)g_AreaWyndiaBasementScripts14Stream + 0xC,
+    (u8*)g_AreaWyndiaBasementScripts14Stream + 0x10,  (u8*)g_AreaWyndiaBasementScripts14Stream + 0x14,
+    (u8*)g_AreaWyndiaBasementScripts14Stream + 0x18,  (u8*)g_AreaWyndiaBasementScripts14Stream + 0x20,
+    (u8*)g_AreaWyndiaBasementScripts14Stream + 0x28,  (u8*)g_AreaWyndiaBasementScripts14Stream + 0x2C,
+    (u8*)g_AreaWyndiaBasementScripts14Stream + 0x34,  (u8*)g_AreaWyndiaBasementScripts14Stream + 0x3C,
+    (u8*)g_AreaWyndiaBasementScripts14Stream + 0x44,  (u8*)g_AreaWyndiaBasementScripts14Stream + 0x94,
+    (u8*)g_AreaWyndiaBasementScripts14Stream + 0xAC,  (u8*)g_AreaWyndiaBasementScripts14Stream + 0xCC,
+    (u8*)g_AreaWyndiaBasementScripts14Stream + 0xE4,  (u8*)g_AreaWyndiaBasementScripts14Stream + 0x138,
+    (u8*)g_AreaWyndiaBasementScripts14Stream + 0x14C, (u8*)g_AreaWyndiaBasementScripts14Stream + 0x1A0,
+    (u8*)g_AreaWyndiaBasementScripts14Stream + 0x1E4, (u8*)g_AreaWyndiaBasementScripts14Stream + 0x234,
+    (u8*)g_AreaWyndiaBasementScripts14Stream + 0x278, (u8*)g_AreaWyndiaBasementScripts14Stream + 0x288,
+    (u8*)g_AreaWyndiaBasementScripts14Stream + 0x31C, (u8*)g_AreaWyndiaBasementScripts14Stream + 0x3BC,
+    (u8*)g_AreaWyndiaBasementScripts14Stream + 0x3E4, (u8*)g_AreaWyndiaBasementScripts14Stream + 0x400,
+    (u8*)g_AreaWyndiaBasementScripts14Stream + 0x430};
+/* D_801F53BC */
+u8 g_AreaWyndiaBasementSetupChain[472] ALIGNED(4) = {
     0xF0, 0x02, 0x05, 0xD0, 0x00, 0x00, 0x19, 0xFD, 0xD0, 0x00, 0x00, 0x15, 0xFE, 0xFF, 0x00, 0x00, 0xF0, 0x02, 0x07,
     0xD0, 0x00, 0x00, 0x3B, 0xFD, 0xD0, 0x00, 0x00, 0x3A, 0xFE, 0xFF, 0x00, 0x00, 0xF1, 0x02, 0x04, 0xD0, 0x00, 0x00,
     0x44, 0xFD, 0xD0, 0x00, 0x00, 0x55, 0xFE, 0xFF, 0x00, 0x00, 0xF1, 0x02, 0x04, 0xD0, 0x00, 0x00, 0x46, 0xFD, 0xD0,
@@ -267,13 +280,19 @@ u8 D_801F53BC[472] ALIGNED(4) = {
     0xF1, 0x02, 0x23, 0xD0, 0x00, 0x00, 0x86, 0xFD, 0xD0, 0x00, 0x00, 0xA4, 0xFE, 0xFF, 0x00, 0x00};
 /* D_801F5594 */
 u8* g_AreaWyndiaBasementSetupLists[25] = {
-    (u8*)D_801F53BC,         (u8*)D_801F53BC + 0x10,  (u8*)D_801F53BC + 0x20,  (u8*)D_801F53BC + 0x30,
-    (u8*)D_801F53BC + 0x40,  (u8*)D_801F53BC + 0x50,  (u8*)D_801F53BC + 0x60,  (u8*)D_801F53BC + 0x70,
-    (u8*)D_801F53BC + 0x7C,  (u8*)D_801F53BC + 0x88,  (u8*)D_801F53BC + 0xA0,  (u8*)D_801F53BC + 0xB8,
-    (u8*)D_801F53BC + 0xD0,  (u8*)D_801F53BC + 0xE8,  (u8*)D_801F53BC + 0x100, (u8*)D_801F53BC + 0x118,
-    (u8*)D_801F53BC + 0x130, (u8*)D_801F53BC + 0x148, (u8*)D_801F53BC + 0x160, (u8*)D_801F53BC + 0x174,
-    (u8*)D_801F53BC + 0x188, (u8*)D_801F53BC + 0x198, (u8*)D_801F53BC + 0x1A8, (u8*)D_801F53BC + 0x1B8,
-    (u8*)D_801F53BC + 0x1C8};
+    (u8*)g_AreaWyndiaBasementSetupChain,         (u8*)g_AreaWyndiaBasementSetupChain + 0x10,
+    (u8*)g_AreaWyndiaBasementSetupChain + 0x20,  (u8*)g_AreaWyndiaBasementSetupChain + 0x30,
+    (u8*)g_AreaWyndiaBasementSetupChain + 0x40,  (u8*)g_AreaWyndiaBasementSetupChain + 0x50,
+    (u8*)g_AreaWyndiaBasementSetupChain + 0x60,  (u8*)g_AreaWyndiaBasementSetupChain + 0x70,
+    (u8*)g_AreaWyndiaBasementSetupChain + 0x7C,  (u8*)g_AreaWyndiaBasementSetupChain + 0x88,
+    (u8*)g_AreaWyndiaBasementSetupChain + 0xA0,  (u8*)g_AreaWyndiaBasementSetupChain + 0xB8,
+    (u8*)g_AreaWyndiaBasementSetupChain + 0xD0,  (u8*)g_AreaWyndiaBasementSetupChain + 0xE8,
+    (u8*)g_AreaWyndiaBasementSetupChain + 0x100, (u8*)g_AreaWyndiaBasementSetupChain + 0x118,
+    (u8*)g_AreaWyndiaBasementSetupChain + 0x130, (u8*)g_AreaWyndiaBasementSetupChain + 0x148,
+    (u8*)g_AreaWyndiaBasementSetupChain + 0x160, (u8*)g_AreaWyndiaBasementSetupChain + 0x174,
+    (u8*)g_AreaWyndiaBasementSetupChain + 0x188, (u8*)g_AreaWyndiaBasementSetupChain + 0x198,
+    (u8*)g_AreaWyndiaBasementSetupChain + 0x1A8, (u8*)g_AreaWyndiaBasementSetupChain + 0x1B8,
+    (u8*)g_AreaWyndiaBasementSetupChain + 0x1C8};
 /* D_801F55F8 */
 Callback g_AreaWyndiaBasementStepHandlers[15] ALIGNED(4) = {
     (Callback)Area_AnswerSetupParty,     (Callback)Area_AnswerPartyAlt,   (Callback)UI_MessageClearRequest,

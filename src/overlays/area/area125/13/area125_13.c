@@ -13,7 +13,7 @@ static void Area_DesertBattlefieldQuadSpritesSpawnRandom(u8 count);
 
 /* func_801F2C04 */
 MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F36CC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaDesertBattlefieldQuadSpriteModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */
@@ -85,20 +85,20 @@ MATCH void Area_DesertBattlefieldQuadSpritesSpawnLoop(void) {
     screen_x = SELF(Actor)->screen_x;
     if (screen_x < 420) {
         if (screen_x < 60) {
-            D_801F3834 = 0;
+            g_AreaDesertBattlefieldQuadSpriteWave = 0;
         } else if (screen_x < 180) {
-            D_801F3834 = 1;
+            g_AreaDesertBattlefieldQuadSpriteWave = 1;
         } else if (screen_x < 300) {
-            D_801F3834 = 2;
+            g_AreaDesertBattlefieldQuadSpriteWave = 2;
         } else if (screen_x < 360) {
-            D_801F3834 = 3;
+            g_AreaDesertBattlefieldQuadSpriteWave = 3;
         } else {
-            D_801F3834 = 4;
+            g_AreaDesertBattlefieldQuadSpriteWave = 4;
         }
         screen_y = SELF(Actor)->screen_y;
         if (screen_y == 0) {
-            Area_DesertBattlefieldQuadSpritesSpawnRandom(D_801F36F0[D_801F3834]);
-            SELF(Actor)->screen_y = D_801F36F8[D_801F3834];
+            Area_DesertBattlefieldQuadSpritesSpawnRandom(D_801F36F0[g_AreaDesertBattlefieldQuadSpriteWave]);
+            SELF(Actor)->screen_y = D_801F36F8[g_AreaDesertBattlefieldQuadSpriteWave];
         } else {
             SELF(Actor)->screen_y = screen_y - 1;
         }

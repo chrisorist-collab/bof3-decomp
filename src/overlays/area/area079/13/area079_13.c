@@ -39,7 +39,7 @@ MATCH static void Area_AnswerPickScript(void) {
 MATCH static void Area_AnswerContestPickRow(void) {
     s8 choice = g_UIMessageChoice;
 
-    g_UIMessageState.request = D_801F4C70[choice];
+    g_UIMessageState.request = g_AreaContestRowPickMessages[choice];
     switch (choice) {
         case 0:
             g_ScriptVars[3] = 11;
@@ -104,8 +104,8 @@ MATCH static void Area_ContestStepShake(void) {
 
     work = SELF(Actor);
     if (work->counter != 0) {
-        work->pos.x.fixed += D_801F4C84[work->counter & 0xF] << 11;
-        work->pos.y.fixed -= D_801F4C84[work->counter & 0xF] << 11;
+        work->pos.x.fixed += g_AreaContestShakeOffsets[work->counter & 0xF] << 11;
+        work->pos.y.fixed -= g_AreaContestShakeOffsets[work->counter & 0xF] << 11;
         work->counter -= 1;
         g_GameState->u.field.slide_counter -= 2;
     } else {
@@ -828,9 +828,11 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u16 D_801F4C70[6] = {65535, 65535, 65535, 65535, 65535, 65535};
+/* D_801F4C70 */
+u16 g_AreaContestRowPickMessages[6] = {65535, 65535, 65535, 65535, 65535, 65535};
 
 /* D_801F4C7C */
 Callback g_AreaSubStepHandlers[2] = {Area_ContestStartShake, Area_ContestStepShake};
 
-s8 D_801F4C84[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
+/* D_801F4C84 */
+s8 g_AreaContestShakeOffsets[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

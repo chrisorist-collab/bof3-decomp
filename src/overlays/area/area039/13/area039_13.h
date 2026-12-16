@@ -6,7 +6,7 @@
 
 #include "overlays/area/worlds/world01.h"
 
-extern Callback D_801F4C10[];
-extern s8       D_801F4C18[];
+extern Callback g_AreaWyndiaCastleShakeModeHandlers[];
+extern s8       g_AreaWyndiaCastleShakeOffsets[];
 
 #endif

@@ -3,7 +3,7 @@
 
 /* func_801F2C04 */
 MATCH static void Area_UpdateGlideStep(void) {
-    SYS_DISPATCH_BYTE(D_801F3DF0, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE(g_AreaEygnockRoadGlideModeHandlers, SELF(Actor)->vars[1]);
 }
 
 /* func_801F2C48 */
@@ -16,7 +16,7 @@ MATCH void Area_GlideStart(void) {
 
 /* func_801F2C88 */
 MATCH void Area_GlideStep(void) {
-    AREA_SLIDE_ACTOR_STEP(D_801F3DF8);
+    AREA_SLIDE_ACTOR_STEP(g_AreaEygnockRoadGlideStepOffsets);
 }
 
 u8 g_AreaExits[72] = {31, 2,  45, 0, 0, 42, 0,   30, 0, 2, 4, 0, 1,  27, 45, 0, 0, 40, 0,   31, 1, 2, 4, 0,
@@ -451,6 +451,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-Callback D_801F3DF0[2] = {Area_GlideStart, Area_GlideStep};
+/* D_801F3DF0 */
+Callback g_AreaEygnockRoadGlideModeHandlers[2] = {Area_GlideStart, Area_GlideStep};
 
-s8 D_801F3DF8[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
+/* D_801F3DF8 */
+s8 g_AreaEygnockRoadGlideStepOffsets[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

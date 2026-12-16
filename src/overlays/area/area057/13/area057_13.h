@@ -6,8 +6,8 @@
 
 #include "overlays/area/worlds/world01.h"
 
-extern u8 D_801F4B08[];
-extern u8 D_801F4B10[];
+extern u8 g_AreaRhapalaEntranceActorSlot0Selections[];
+extern u8 g_AreaRhapalaEntranceActorSlot0AltSelections[];
 
 void Area_ClaimPartySlot0Type2(void);
 void Area_ClaimPartySlot0Type4(void);

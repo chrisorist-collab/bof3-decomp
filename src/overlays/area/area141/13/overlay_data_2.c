@@ -1,6 +1,7 @@
 #include "area141_13.h"
 
-s8 D_801F47F4[796] ALIGNED(4) = {
+/* D_801F47F4 */
+s8 g_AreaRyuDreamSetupStream[796] ALIGNED(4) = {
     1,    -1,   1,    48,  61,   9,    -115, 0,    -128, 95,  -128, 50,   1,    4,    4,    0,   40,   9,    -115, 0,
     0,    73,   -128, 10,  1,    4,    7,    0,    33,   49,  -114, 0,    0,    86,   -128, 39,  0,    4,    7,    0,
     33,   50,   -114, 0,   0,    86,   -128, 39,   0,    4,   7,    0,    33,   51,   -114, 0,   0,    86,   -128, 39,
@@ -42,12 +43,14 @@ s8 D_801F47F4[796] ALIGNED(4) = {
     -94,  -95,  2,    14,  3,    0,    0,    83,   14,   2,   0,    0,    83,   14,   4,    0,   0,    83,   14,   2,
     0,    0,    83,   2,   -20,  1,    -29,  30,   -120, -51, -96,  0,    -26,  0,    0,    0};
 /* D_801F4B10 */
-void* g_AreaRyuDreamScripts[10] ALIGNED(4) = {(void*)((u8*)D_801F47F4 + 0x198), (void*)((u8*)D_801F47F4 + 0x19C),
-                                              (void*)((u8*)D_801F47F4 + 0x1D4), (void*)((u8*)D_801F47F4 + 0x208),
-                                              (void*)((u8*)D_801F47F4 + 0x218), (void*)((u8*)D_801F47F4 + 0x240),
-                                              (void*)((u8*)D_801F47F4 + 0x274), (void*)((u8*)D_801F47F4 + 0x2A8),
-                                              (void*)((u8*)D_801F47F4 + 0x2CC), (void*)((u8*)D_801F47F4 + 0x2EC)};
-u8    D_801F4B38[308] ALIGNED(4)           = {
+void* g_AreaRyuDreamScripts[10] ALIGNED(4) = {
+    (void*)((u8*)g_AreaRyuDreamSetupStream + 0x198), (void*)((u8*)g_AreaRyuDreamSetupStream + 0x19C),
+    (void*)((u8*)g_AreaRyuDreamSetupStream + 0x1D4), (void*)((u8*)g_AreaRyuDreamSetupStream + 0x208),
+    (void*)((u8*)g_AreaRyuDreamSetupStream + 0x218), (void*)((u8*)g_AreaRyuDreamSetupStream + 0x240),
+    (void*)((u8*)g_AreaRyuDreamSetupStream + 0x274), (void*)((u8*)g_AreaRyuDreamSetupStream + 0x2A8),
+    (void*)((u8*)g_AreaRyuDreamSetupStream + 0x2CC), (void*)((u8*)g_AreaRyuDreamSetupStream + 0x2EC)};
+/* D_801F4B38 */
+u8 g_AreaRyuDreamScripts14Stream[308] ALIGNED(4) = {
     0x01, 0x07, 0x00, 0x00, 0x01, 0x07, 0x01, 0x00, 0x31, 0x07, 0x02, 0x00, 0x01, 0x07, 0x03, 0x00, 0x01, 0x07, 0x04,
     0x00, 0x01, 0x07, 0x05, 0x00, 0x01, 0x07, 0x06, 0x00, 0x01, 0x07, 0x07, 0x00, 0xA0, 0x00, 0xEB, 0x0D, 0x5F, 0x80,
     0x0A, 0x80, 0x0E, 0x4B, 0x00, 0x00, 0xC0, 0x00, 0x00, 0x00, 0x01, 0xC6, 0x80, 0x80, 0x80, 0xC5, 0x81, 0xEB, 0xA1,
@@ -67,25 +70,32 @@ u8    D_801F4B38[308] ALIGNED(4)           = {
     0xA1, 0x00, 0xEF, 0x00};
 /* D_801F4C6C */
 u8* g_AreaRyuDreamScripts14[16] = {
-    (u8*)D_801F4B38,        (u8*)D_801F4B38 + 0x4,   (u8*)D_801F4B38 + 0x8,   (u8*)D_801F4B38 + 0xC,
-    (u8*)D_801F4B38 + 0x10, (u8*)D_801F4B38 + 0x14,  (u8*)D_801F4B38 + 0x18,  (u8*)D_801F4B38 + 0x1C,
-    (u8*)D_801F4B38 + 0x20, (u8*)D_801F4B38 + 0x80,  (u8*)D_801F4B38 + 0x88,  (u8*)D_801F4B38 + 0xB4,
-    (u8*)D_801F4B38 + 0xC0, (u8*)D_801F4B38 + 0x100, (u8*)D_801F4B38 + 0x11C, (u8*)D_801F4B38 + 0x128};
-u8       D_801F4CAC[48] ALIGNED(4)      = {0xE8, 0x02, 0xA1, 0x01, 0xDE, 0x01, 0xE3, 0x0F, 0xA2, 0xEF, 0x00, 0x00,
-                                           0xEF, 0x00, 0x00, 0x00, 0xA0, 0x00, 0xE8, 0x04, 0x0D, 0x34, 0x00, 0x32,
-                                           0x80, 0x83, 0xA2, 0xD8, 0xA0, 0x00, 0xE8, 0x04, 0xF2, 0x05, 0x18, 0xA2,
-                                           0xA1, 0x02, 0xF2, 0x01, 0x18, 0xA0, 0x00, 0xF0, 0xD8, 0x00, 0x00, 0x00};
+    (u8*)g_AreaRyuDreamScripts14Stream,         (u8*)g_AreaRyuDreamScripts14Stream + 0x4,
+    (u8*)g_AreaRyuDreamScripts14Stream + 0x8,   (u8*)g_AreaRyuDreamScripts14Stream + 0xC,
+    (u8*)g_AreaRyuDreamScripts14Stream + 0x10,  (u8*)g_AreaRyuDreamScripts14Stream + 0x14,
+    (u8*)g_AreaRyuDreamScripts14Stream + 0x18,  (u8*)g_AreaRyuDreamScripts14Stream + 0x1C,
+    (u8*)g_AreaRyuDreamScripts14Stream + 0x20,  (u8*)g_AreaRyuDreamScripts14Stream + 0x80,
+    (u8*)g_AreaRyuDreamScripts14Stream + 0x88,  (u8*)g_AreaRyuDreamScripts14Stream + 0xB4,
+    (u8*)g_AreaRyuDreamScripts14Stream + 0xC0,  (u8*)g_AreaRyuDreamScripts14Stream + 0x100,
+    (u8*)g_AreaRyuDreamScripts14Stream + 0x11C, (u8*)g_AreaRyuDreamScripts14Stream + 0x128};
+/* D_801F4CAC */
+u8 g_AreaRyuDreamCameraScriptStream[48] ALIGNED(4) = {
+    0xE8, 0x02, 0xA1, 0x01, 0xDE, 0x01, 0xE3, 0x0F, 0xA2, 0xEF, 0x00, 0x00, 0xEF, 0x00, 0x00, 0x00,
+    0xA0, 0x00, 0xE8, 0x04, 0x0D, 0x34, 0x00, 0x32, 0x80, 0x83, 0xA2, 0xD8, 0xA0, 0x00, 0xE8, 0x04,
+    0xF2, 0x05, 0x18, 0xA2, 0xA1, 0x02, 0xF2, 0x01, 0x18, 0xA0, 0x00, 0xF0, 0xD8, 0x00, 0x00, 0x00};
 /* D_801F4CDC */
-u8*      g_AreaRyuDreamCameraScripts[4] = {(u8*)D_801F4CAC, (u8*)D_801F4CAC + 0xC, (u8*)D_801F4CAC + 0x10,
-                                           (u8*)D_801F4CAC + 0x1C};
-u8       D_801F4CEC[60] ALIGNED(4)      = {0xD0, 0x00, 0x00, 0x00, 0xD0, 0x08, 0x80, 0x39, 0xFF, 0x00, 0x00, 0x00,
-                                           0xD0, 0x00, 0x00, 0x01, 0xD0, 0x08, 0x80, 0x39, 0xFF, 0x00, 0x00, 0x00,
-                                           0xF1, 0x0C, 0x7A, 0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x39, 0xFD,
-                                           0xD0, 0x00, 0x00, 0x04, 0xFE, 0xFF, 0x00, 0x00, 0xF1, 0x0C, 0x7D, 0xD0,
-                                           0x00, 0x00, 0x02, 0xFD, 0xD0, 0x00, 0x00, 0x07, 0xFE, 0xFF, 0x00, 0x00};
+u8* g_AreaRyuDreamCameraScripts[4] = {
+    (u8*)g_AreaRyuDreamCameraScriptStream, (u8*)g_AreaRyuDreamCameraScriptStream + 0xC,
+    (u8*)g_AreaRyuDreamCameraScriptStream + 0x10, (u8*)g_AreaRyuDreamCameraScriptStream + 0x1C};
+/* D_801F4CEC */
+u8  g_AreaRyuDreamSetupChain[60] ALIGNED(4) = {0xD0, 0x00, 0x00, 0x00, 0xD0, 0x08, 0x80, 0x39, 0xFF, 0x00, 0x00, 0x00,
+                                               0xD0, 0x00, 0x00, 0x01, 0xD0, 0x08, 0x80, 0x39, 0xFF, 0x00, 0x00, 0x00,
+                                               0xF1, 0x0C, 0x7A, 0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x39, 0xFD,
+                                               0xD0, 0x00, 0x00, 0x04, 0xFE, 0xFF, 0x00, 0x00, 0xF1, 0x0C, 0x7D, 0xD0,
+                                               0x00, 0x00, 0x02, 0xFD, 0xD0, 0x00, 0x00, 0x07, 0xFE, 0xFF, 0x00, 0x00};
 /* D_801F4D28 */
-u8*      g_AreaRyuDreamSetupLists[4]    = {(u8*)D_801F4CEC, (u8*)D_801F4CEC + 0xC, (u8*)D_801F4CEC + 0x18,
-                                           (u8*)D_801F4CEC + 0x2C};
+u8* g_AreaRyuDreamSetupLists[4] = {(u8*)g_AreaRyuDreamSetupChain, (u8*)g_AreaRyuDreamSetupChain + 0xC,
+                                   (u8*)g_AreaRyuDreamSetupChain + 0x18, (u8*)g_AreaRyuDreamSetupChain + 0x2C};
 /* D_801F4D38 */
 Callback g_AreaRyuDreamStepHandlers[6] ALIGNED(4) = {
     (Callback)Area_RyuDreamAnswerRoute,     (Callback)UI_MessageClear,
@@ -93,7 +103,7 @@ Callback g_AreaRyuDreamStepHandlers[6] ALIGNED(4) = {
     (Callback)Area_RyuDreamUpdateShadeDown, (Callback)Area_RyuDreamUpdateShadeUp};
 /* D_801F4D50 */
 AreaLoad g_AreaLoad = {
-    D_801F47F4 + 0xC4,
+    g_AreaRyuDreamSetupStream + 0xC4,
     g_AreaRyuDreamSetupLists,
     g_AreaRyuDreamStepHandlers,
     NULL,
@@ -101,7 +111,7 @@ AreaLoad g_AreaLoad = {
     g_AreaRyuDreamScripts14,
     &g_AreaRyuDreamScripts14[8],
     g_AreaRyuDreamCameraScripts,
-    D_801F47F4 + 0x4,
+    g_AreaRyuDreamSetupStream + 0x4,
     NULL,
     NULL,
     NULL,

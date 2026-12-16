@@ -6,7 +6,7 @@ static void Area_ReservePrimBytes(u8 size);
 
 /* func_801F2C04 */
 MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F3330, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaBridgeBackdropStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F2C48 */
@@ -88,7 +88,7 @@ MATCH void Area_BridgeDrawBackdrop(void) {
     Area_ReservePrimBytes(sizeof(DR_MODE));
 
     /* The step table's payload: the band's x stops and its top and bottom rows. */
-    x_stops     = D_801F3338;
+    x_stops     = g_AreaBridgeBackdropStopsX;
     band_offset = -((g_AreaScrollTargetX - 0x2D0000) >> 15);
     x_next      = x_stops + 1;
     quads       = GFX_CURSOR(POLY_G4);
@@ -97,8 +97,8 @@ MATCH void Area_BridgeDrawBackdrop(void) {
         SetPolyG4(quad);
         PSX_SET_SEMI_TRANSPARENT(quad);
         setXY4(quad, DECOMP_WS_LEFT_IF(i == 0, x_stops[i]), 0x40, DECOMP_WS_RIGHT_IF(i == 3, x_next[i]), 0x40,
-               DECOMP_WS_LEFT_IF(i == 0, x_stops[i]), D_801F3344[i] + band_offset,
-               DECOMP_WS_RIGHT_IF(i == 3, x_next[i]), D_801F3344[1 + i] + band_offset);
+               DECOMP_WS_LEFT_IF(i == 0, x_stops[i]), g_AreaBridgeBackdropStopsY[i] + band_offset,
+               DECOMP_WS_RIGHT_IF(i == 3, x_next[i]), g_AreaBridgeBackdropStopsY[1 + i] + band_offset);
         setRGB0(quad, 0xFF, 0xFF, 0xFF);
         setRGB1(quad, 0xFF, 0xFF, 0xFF);
         setRGB2(quad, 0, 0, 0);
@@ -139,11 +139,14 @@ MATCH static void Area_BridgeSetWalkFlag(void) {
     g_GameFlags |= 0x2000;
 }
 
-Callback D_801F3330[2] = {Area_BridgeBackdropStart, Area_BridgeDrawBackdrop};
+/* D_801F3330 */
+Callback g_AreaBridgeBackdropStepHandlers[2] = {Area_BridgeBackdropStart, Area_BridgeDrawBackdrop};
 
-u16 D_801F3338[6] = {0, 60, 160, 260, 320, 0};
+/* D_801F3338 */
+u16 g_AreaBridgeBackdropStopsX[6] = {0, 60, 160, 260, 320, 0};
 
-u8 D_801F3344[8] = {90, 87, 85, 87, 90, 0, 0, 5};
+/* D_801F3344 */
+u8 g_AreaBridgeBackdropStopsY[8] = {90, 87, 85, 87, 90, 0, 0, 5};
 
 u8 g_AreaExits[24] = {45, 71, 65, 0, 0, 28, 0, 25, 0, 4, 4, 0, 45, 36, 87, 0, 0, 34, 0, 57, 0, 4, 4, 0};
 

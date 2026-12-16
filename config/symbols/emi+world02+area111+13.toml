@@ -31,7 +31,9 @@ Area_RelayPlatformSetCellBlock = { addr = 0x801F4604, type = "func", source = "W
 Area_RelayPlatformInit = { addr = 0x801F46A8, type = "func", source = "marks the grid cells on entry by cell type" }
 g_AreaModeHandlers = { addr = 0x801F4890, type = "Callback", size = 0xC, source = "routine table dispatched by Area_RunMode (Mode byte)" }
 g_AreaRelayPlatformSlideStepHandlers = { addr = 0x801F489C, type = "Callback", size = 0xC, source = "routine table dispatched by Area_RelayPlatformSlideUpdate (Step byte)" }
+g_AreaRelayPlatformSetupStream = { addr = 0x801F48A8, type = "u8", size = 0x198, source = "Exits, setup, and script bytecode backing g_AreaLoad and g_AreaRelayPlatformScripts." }
 g_AreaRelayPlatformScripts = { addr = 0x801F4A40, type = "void*", size = 0x10, source = "g_AreaLoad.scripts pointer table for Relay Point A Platform." }
+g_AreaRelayPlatformScripts14Stream = { addr = 0x801F4A50, type = "u8", size = 0x80, source = "Script bytecode referenced by g_AreaRelayPlatformScripts14." }
 g_AreaRelayPlatformScripts14 = { addr = 0x801F4AD0, type = "u8*", size = 0x2C, source = "g_AreaLoad.camera_scripts, scripts_14, and actor_indices for Relay Point A Platform." }
 g_AreaRelayPlatformSetupChain0 = { addr = 0x801F4AFC, type = "u8", size = 0x10, source = "Sole setup chain referenced by g_AreaRelayPlatformSetupLists[0]." }
 g_AreaRelayPlatformSetupLists = { addr = 0x801F4B0C, type = "u8*", size = 0x4, source = "g_AreaLoad.setup_lists pointer table for Relay Point A Platform." }

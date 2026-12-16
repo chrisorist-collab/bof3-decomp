@@ -18,6 +18,9 @@ Area_ClearWorkColumn = { addr = 0x801F3384, type = "func", source = "Zeroes byte
 Area_DesertBattlefieldQuadSpritesRun = { addr = 0x801F33B0, type = "func", source = "Steps and draws every quad sprite and returns whether any is active in area125." }
 Area_SpawnWeightedActor = { addr = 0x801F3504, type = "func", source = "Rolls rand() & 0x3F against eight weights to pick one of eight actor slots, clears header.flags of the others, places the picked actor at one of eight random coordinates with its height from Area_HeightSample, and sets g_EncounterSteps to D_80145FB8 - 5." }
 Area_BattlefieldSpawnWeightedActor = { addr = 0x801F362C, type = "func", source = "Calls Area_SpawnWeightedActor; the same body is in area020 and area124." }
+g_AreaDesertBattlefieldQuadSpriteModeHandlers = { addr = 0x801F36CC, type = "Callback", size = 0x24, source = "Mode handlers dispatched for quad sprite effects in Desert Battlefield." }
+g_AreaDesertBattlefieldScripts = { addr = 0x801F37D4, type = "void*", size = 0x4, source = "AreaLoad.scripts pointer table for Desert Battlefield." }
 g_AreaSpawnPositions = { addr = 0x801F37D8, type = "Cell2", size = 0x10, source = "Positions for weighted actor spawns." }
 g_AreaSpawnWeights = { addr = 0x801F37E8, type = "u8", size = 0x8, source = "Weights for actor spawns." }
 g_AreaLoad = { addr = 0x801F37F0, type = "AreaLoad", size = 0x44, source = "Area program header." }
+g_AreaDesertBattlefieldQuadSpriteWave = { addr = 0x801F3834, type = "u8", size = 0x1, source = "Active quad sprite spawn wave index (0..4) selected by screen X in Desert Battlefield." }

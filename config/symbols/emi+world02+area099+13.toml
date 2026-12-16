@@ -1,5 +1,6 @@
 ["emi/world02/area099/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
+g_AreaMountBoumoreHeaderEntryBytes = { addr = 0x801F2C04, type = "u8", size = 0x4, source = "Four-byte overlay header entry prefix referenced as g_AreaMountBoumoreAreaScripts[0]." }
 Area_RefreshCameraOffsetZ = { addr = 0x801F2C08, type = "func", source = "Writes g_AreaCameraOffsetZ and arms g_AreaCameraRefreshCount for 2 frames." }
 Area_ResetCameraOffsetZ = { addr = 0x801F2C24, type = "func", source = "Zeroes g_AreaCameraOffsetZ, the Z shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_StartTurnScript = { addr = 0x801F2C40, type = "func", source = "turns by direction with a sound effect" }
@@ -12,9 +13,11 @@ Area_HopStep = { addr = 0x801F2FD4, type = "func", source = "Moves the actor alo
 Area_BoumoreToggleSceneFlag31 = { addr = 0x801F30A8, type = "func", source = "area099 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_SetCellCodeFromFlags = { addr = 0x801F30D0, type = "func", source = "sets the cell code at one cell to one of two values from two scene flags" }
 g_AreaMountBoumoreScripts = { addr = 0x801F3528, type = "void*", size = 0x38, source = "g_AreaLoad.scripts pointer table for Mount Boumore." }
+g_AreaMountBoumoreScripts14Stream = { addr = 0x801F3560, type = "u8", size = 0x460, source = "Script bytecode referenced by g_AreaMountBoumoreScripts14." }
 g_AreaMountBoumoreScripts14 = { addr = 0x801F39C0, type = "u8*", size = 0x48, source = "g_AreaLoad.scripts_14 and actor_indices for Mount Boumore." }
 g_AreaMountBoumoreCameraScript0 = { addr = 0x801F3A08, type = "u8", size = 0x7C, source = "Sole camera script target of g_AreaMountBoumoreCameraScripts[0]." }
 g_AreaMountBoumoreCameraScripts = { addr = 0x801F3A84, type = "u8*", size = 0x4, source = "g_AreaLoad.camera_scripts pointer table for Mount Boumore." }
+g_AreaMountBoumoreSetupChain = { addr = 0x801F3A88, type = "u8", size = 0x20, source = "Setup chain bytecode referenced by g_AreaMountBoumoreSetupLists." }
 g_AreaMountBoumoreSetupLists = { addr = 0x801F3AA8, type = "u8*", size = 0x8, source = "g_AreaLoad.setup_lists pointer table for Mount Boumore." }
 g_AreaMountBoumoreDefQuads = { addr = 0x801F3AB0, type = "u8", size = 0xE38, source = "Panel quads backing g_AreaDefRows[0].quads in Mount Boumore." }
 g_AreaMountBoumoreRoutePoints = { addr = 0x801F48F0, type = "u8", size = 0x3C, source = "g_AreaLoad.route_points for Mount Boumore." }

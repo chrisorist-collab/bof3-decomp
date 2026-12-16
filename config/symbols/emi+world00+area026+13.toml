@@ -25,5 +25,8 @@ Area_DisableGateWatch = { addr = 0x801F3338, type = "func", source = "Marks the 
 Area_SpawnSpinEffect = { addr = 0x801F3360, type = "func", source = "Spawns the courtyard spin ring effect at the altar position." }
 s_AreaRingSignsX = { addr = 0x801F33FC, type = "s32", size = 0x10, source = "X quadrant signs for the four spin ring segments." }
 s_AreaRingSignsY = { addr = 0x801F340C, type = "s32", size = 0x10, source = "Y quadrant signs for the four spin ring segments." }
+g_AreaMcNeilCourtyardSetupStream1 = { addr = 0x801F3600, type = "u8", size = 0x204, source = "Secondary setup bytecode stream in McNeil Manor Courtyard payload." }
+g_AreaMcNeilCourtyardSetupStream2 = { addr = 0x801F3804, type = "u8", size = 0x110, source = "Tertiary setup bytecode stream in McNeil Manor Courtyard payload." }
 g_AreaAnswerScriptMessages = { addr = 0x801F4CDC, type = "u16", size = 0x4, source = "message id chosen by state in Area_AnswerPickMessageScript" }
 s_AreaEmotionHeights = { addr = 0x801F4CE0, type = "u8", size = 0x4, source = "Vertical screen offsets for emotion icons indexed by party leader." }
+g_AreaMcNeilCourtyardTailByte = { addr = 0x801F4CE4, type = "u8", size = 0x1, source = "Trailing overlay payload byte in McNeil Manor Courtyard." }

@@ -51,6 +51,9 @@ Area_ZubloShakeCameraHeight = { addr = 0x801F57B4, type = "func", source = "area
 Area_ActorSetGroundHeight = { addr = 0x801F57FC, type = "func", source = "Stores the ground height Area_HeightSample returns at the task position in its Z; unlike Area_ActorSnapToGround it does not advance the mode. No C caller, it is reached through the area103 tables." }
 Area_SpawnType4DAtActor = { addr = 0x801F5834, type = "func", source = "spawns actor type 4D at the actor" }
 Area_ZubloStartEvent2CSelection8 = { addr = 0x801F58F4, type = "func", source = "area103 routine; role read from the body, the PC port routine at the same address agrees" }
+g_AreaZubloSpiralModeHandlers = { addr = 0x801F5934, type = "Callback", size = 0x10, source = "Mode handlers dispatched for spiral effects in Mount Zublo (Gisshan)." }
+g_AreaZubloRingSoundBankFlags = { addr = 0x801F5944, type = "u8", size = 0x4, source = "Sound-effect selector bytes tested when starting a Zublo ring effect." }
 g_AreaZubloRingModeHandlers = { addr = 0x801F5948, type = "Callback", size = 0xC, source = "routine table dispatched by Area_ZubloRingUpdate (Mode byte)" }
 g_AreaZubloSceneStepHandlers = { addr = 0x801F5954, type = "Callback", size = 0x40, source = "routine table dispatched by Area_ZubloSceneUpdate (Step byte)" }
+g_AreaZubloLightPillarQuads = { addr = 0x801F5994, type = "LightPillarQuad", size = 0x80, source = "Light pillar quad descriptors drawn in Mount Zublo (Gisshan)." }
 g_AreaStepHandlers = { addr = 0x801F5A28, type = "Callback", size = 0x10, source = "table of Area_RunStep" }

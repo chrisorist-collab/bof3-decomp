@@ -6,9 +6,9 @@
 
 #include "overlays/area/worlds/world02.h"
 
-extern u16      D_801F4C70[];
+extern u16      g_AreaContestRowPickMessages[];
 /* D_801F4C7C */
 extern Callback g_AreaSubStepHandlers[];
-extern s8       D_801F4C84[];
+extern s8       g_AreaContestShakeOffsets[];
 
 #endif

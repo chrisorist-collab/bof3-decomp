@@ -6,7 +6,7 @@
 
 #include "overlays/area/worlds/world01.h"
 
-extern Callback D_801F3DF0[];
-extern s8       D_801F3DF8[];
+extern Callback g_AreaEygnockRoadGlideModeHandlers[];
+extern s8       g_AreaEygnockRoadGlideStepOffsets[];
 
 #endif

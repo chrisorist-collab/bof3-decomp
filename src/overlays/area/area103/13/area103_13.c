@@ -16,7 +16,7 @@ static u8   Area_FindTaggedPartySlot(void);
 
 /* func_801F2C04 */
 MATCH static void Area_ZubloSpiralUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F5934, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaZubloSpiralModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */
@@ -251,7 +251,7 @@ MATCH static void Area_ZubloRingStart(void) {
     work->vel.z   = z;
     work->args[1] = z;
     work2->header.mode++;
-    SND_SEPlay(D_801F5944[0] == 0 ? 0x208 : 0x209);
+    SND_SEPlay(g_AreaZubloRingSoundBankFlags[0] == 0 ? 0x208 : 0x209);
 }
 
 /* func_801F37A0 */
@@ -658,7 +658,8 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
         g_ScratchPadVectors[0].vx = x;
         g_ScratchPadVectors[0].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
-        g_ScratchPadVectors[0].vz = (-height / 2) - (D_801F5994[i].shade[0] * SELF(Actor)->sort_key) / 128;
+        g_ScratchPadVectors[0].vz =
+            (-height / 2) - (g_AreaZubloLightPillarQuads[i].shade[0] * SELF(Actor)->sort_key) / 128;
 
         x                         = SPAD_SCREEN_U16[0] + cell_x * 128 + 0x40;
         y                         = SPAD_SCREEN_U16[1] + cell_y * 128 - 0x40;
@@ -666,23 +667,26 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
         g_ScratchPadVectors[1].vx = x;
         g_ScratchPadVectors[1].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
-        g_ScratchPadVectors[1].vz = (-height / 2) - (D_801F5994[i].shade[1] * SELF(Actor)->sort_key) / 128;
+        g_ScratchPadVectors[1].vz =
+            (-height / 2) - (g_AreaZubloLightPillarQuads[i].shade[1] * SELF(Actor)->sort_key) / 128;
 
         x                         = SPAD_SCREEN_U16[0] + cell_x * 128 - 0x40;
         y                         = SPAD_SCREEN_U16[1] + cell_y * 128 + 0x40;
         g_ScratchPadVectors[2].vx = x;
         g_ScratchPadVectors[2].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
-        g_ScratchPadVectors[2].vz = (-height / 2) - (D_801F5994[i].shade[2] * SELF(Actor)->sort_key) / 128;
+        g_ScratchPadVectors[2].vz =
+            (-height / 2) - (g_AreaZubloLightPillarQuads[i].shade[2] * SELF(Actor)->sort_key) / 128;
 
         x                         = SPAD_SCREEN_U16[0] + cell_x * 128 + 0x40;
         y                         = SPAD_SCREEN_U16[1] + row_step + 0x40;
         g_ScratchPadVectors[3].vx = x;
         g_ScratchPadVectors[3].vy = y;
         height                    = Area_HeightSample((x + 0x4000) << 9, (y + 0x4000) << 9);
-        g_ScratchPadVectors[3].vz = (-height / 2) - (D_801F5994[i].shade[3] * SELF(Actor)->sort_key) / 128;
+        g_ScratchPadVectors[3].vz =
+            (-height / 2) - (g_AreaZubloLightPillarQuads[i].shade[3] * SELF(Actor)->sort_key) / 128;
 
-        if (D_801F5994[i].page != 0) {
+        if (g_AreaZubloLightPillarQuads[i].page != 0) {
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
                           &g_ScratchPadVectors[3], (s32*)&prim->x1, (s32*)&prim->x0, (s32*)&prim->x3, (s32*)&prim->x2,
                           &depth, &flag);
@@ -691,9 +695,9 @@ MATCH void Area_ZubloSceneDrawPatch(s32 phase) {
                           &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                           &depth, &flag);
         }
-        quad = &D_801F5994[i];
+        quad = &g_AreaZubloLightPillarQuads[i];
         tile = quad->tile[phase];
-        page = D_801F5994[i].page;
+        page = g_AreaZubloLightPillarQuads[i].page;
         Area_ApplyTileToQuad(((page | (phase ? 0x2580 : 0x2180)) << 16) | tile, prim, 1);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)((i >> 2) + (i & 3) - 1),
                          sizeof(POLY_FT4));
@@ -963,9 +967,12 @@ MATCH static void Area_ZubloStartEvent2CSelection8(void) {
     g_SaveData.scene_event.selection = 8;
 }
 
-Callback D_801F5934[4] = {Area_ZubloSpiralStart, Area_ZubloSpiralRise, Area_ZubloSpiralFade, Area_ClearActor};
+/* D_801F5934 */
+Callback g_AreaZubloSpiralModeHandlers[4] = {Area_ZubloSpiralStart, Area_ZubloSpiralRise, Area_ZubloSpiralFade,
+                                             Area_ClearActor};
 
-u8 D_801F5944[4] = {0, 0, 0, 0};
+/* D_801F5944 */
+u8 g_AreaZubloRingSoundBankFlags[4] = {0, 0, 0, 0};
 
 /* D_801F5948 */
 Callback g_AreaZubloRingModeHandlers[3] = {Area_ZubloRingStart, Area_ZubloRingGrow, Area_ZubloRingFade};
@@ -977,7 +984,8 @@ Callback g_AreaZubloSceneStepHandlers[16] = {
     Area_ZubloSceneSettle,        Area_ZubloSceneEnd,       Area_ZubloBeatStart,  Area_ZubloBeatWaitCue,
     Area_ZubloBeatCount,          Area_ZubloBeatWaitBattle, Area_ZubloBeatSettle, Area_ZubloSceneClose};
 
-LightPillarQuad D_801F5994[16] = {
+/* D_801F5994 */
+LightPillarQuad g_AreaZubloLightPillarQuads[16] = {
     {{0, 0, 0, 64},    1, {4, 0},   6 },
     {{0, 0, 64, 64},   0, {5, 1},   7 },
     {{0, 0, 64, 64},   0, {4, 2},   8 },

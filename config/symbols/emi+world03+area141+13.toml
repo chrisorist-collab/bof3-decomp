@@ -28,11 +28,16 @@ Area_SpawnPair = { addr = 0x801F4584, type = "func", source = "spawns two field 
 Area_SpawnPairFromRecord = { addr = 0x801F4674, type = "func", source = "Spawns two field actors from D_801F4E2C and D_801F4E2C + 0x11 via Actor_SpawnFromRecord." }
 Area_SpawnOne = { addr = 0x801F4764, type = "func", source = "spawns one field actor from its record" }
 g_AreaRyuDreamTilesStepHandlers = { addr = 0x801F47E8, type = "Callback", size = 0xC, source = "table Area_RyuDreamTilesUpdate dispatches by its mode, step or sub-step index" }
+g_AreaRyuDreamSetupStream = { addr = 0x801F47F4, type = "s8", size = 0x31C, source = "Spark ring rotation directions (bytes 0..1), exits (+0x4), setup (+0xC4), and script bytecode (+0x198..) for Ryu's Dream." }
 g_AreaRyuDreamScripts = { addr = 0x801F4B10, type = "void*", size = 0x28, source = "AreaLoad.scripts table for Ryu's Dream." }
+g_AreaRyuDreamScripts14Stream = { addr = 0x801F4B38, type = "u8", size = 0x134, source = "Script bytecode referenced by g_AreaRyuDreamScripts14." }
 g_AreaRyuDreamScripts14 = { addr = 0x801F4C6C, type = "u8*", size = 0x40, source = "AreaLoad.scripts_14 and actor_indices for Ryu's Dream." }
+g_AreaRyuDreamCameraScriptStream = { addr = 0x801F4CAC, type = "u8", size = 0x30, source = "Camera script bytecode referenced by g_AreaRyuDreamCameraScripts." }
 g_AreaRyuDreamCameraScripts = { addr = 0x801F4CDC, type = "u8*", size = 0x10, source = "AreaLoad.camera_scripts for Ryu's Dream." }
+g_AreaRyuDreamSetupChain = { addr = 0x801F4CEC, type = "u8", size = 0x3C, source = "Setup chain bytecode referenced by g_AreaRyuDreamSetupLists." }
 g_AreaRyuDreamSetupLists = { addr = 0x801F4D28, type = "u8*", size = 0x10, source = "AreaLoad.setup_lists for Ryu's Dream." }
 g_AreaRyuDreamStepHandlers = { addr = 0x801F4D38, type = "Callback", size = 0x18, source = "AreaLoad.steps and area_scripts for Ryu's Dream." }
 g_AreaLoad = { addr = 0x801F4D50, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaRyuDreamShadeDownHandlers = { addr = 0x801F4DC4, type = "Callback", size = 0x8, source = "table Area_RyuDreamUpdateShadeDown dispatches by its mode, step or sub-step index" }
 g_AreaRyuDreamShadeUpHandlers = { addr = 0x801F4DCC, type = "Callback", size = 0x8, source = "table Area_RyuDreamUpdateShadeUp dispatches by its mode, step or sub-step index" }
+g_AreaRyuDreamTailByte = { addr = 0x801F4E60, type = "u8", size = 0x1, source = "Trailing overlay payload byte in Ryu's Dream." }

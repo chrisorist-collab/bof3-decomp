@@ -41,7 +41,8 @@ void* g_AreaTidalCavesInnerScripts[9] ALIGNED(4) = {
     (void*)((u8*)D_801F3EBC + 0x184), (void*)((u8*)D_801F3EBC + 0x188), (void*)((u8*)D_801F3EBC + 0x190),
     (void*)((u8*)D_801F3EBC + 0x1A4), (void*)((u8*)D_801F3EBC + 0x1B8), (void*)((u8*)D_801F3EBC + 0x1C4),
     (void*)((u8*)D_801F3EBC + 0x1D8), (void*)((u8*)D_801F3EBC + 0x1EC), (void*)((u8*)D_801F3EBC + 0x200)};
-u8 D_801F40F4[420] ALIGNED(4) = {
+/* D_801F40F4 */
+u8 g_AreaTidalCavesInnerScripts14Stream[420] ALIGNED(4) = {
     0xF3, 0x00, 0x01, 0x02, 0x00, 0x00, 0x00, 0x00, 0xF3, 0x03, 0x04, 0x05, 0x01, 0x00, 0x00, 0x00, 0xF3, 0x06, 0x07,
     0x08, 0x02, 0x00, 0x00, 0x00, 0xF3, 0x09, 0x0A, 0x0B, 0x03, 0x00, 0x00, 0x00, 0xF3, 0x0C, 0x0D, 0x0E, 0x04, 0x00,
     0x00, 0x00, 0xF3, 0x0F, 0x10, 0x11, 0x05, 0x00, 0x00, 0x00, 0xF8, 0x07, 0x00, 0x00, 0x20, 0x18, 0xAC, 0x08, 0x5F,
@@ -74,40 +75,43 @@ u8 area106_13_payload_2[120] ALIGNED(4) = {
     0x20, 0x07, 0xDB, 0x83, 0xEF, 0x00, 0x82, 0xF8, 0x07, 0x01, 0x02, 0x01, 0x18, 0xAD, 0x08, 0xAD, 0x18, 0xF8,
     0x04, 0xF7, 0x17, 0x80, 0x15, 0x80, 0x20, 0x07, 0xDB, 0x83, 0xEF, 0x00};
 /* D_801F4310 */
-u8* g_AreaTidalCavesInnerScripts14[24] = {(u8*)D_801F40F4,
-                                          (u8*)D_801F40F4 + 0x8,
-                                          (u8*)D_801F40F4 + 0x10,
-                                          (u8*)D_801F40F4 + 0x18,
-                                          (u8*)D_801F40F4 + 0x20,
-                                          (u8*)D_801F40F4 + 0x28,
-                                          (u8*)D_801F40F4 + 0x30,
-                                          (u8*)D_801F40F4 + 0x54,
-                                          (u8*)D_801F40F4 + 0x70,
-                                          (u8*)D_801F40F4 + 0x8C,
-                                          (u8*)D_801F40F4 + 0xAC,
-                                          (u8*)D_801F40F4 + 0xC4,
-                                          (u8*)D_801F40F4 + 0xDC,
-                                          (u8*)D_801F40F4 + 0xFC,
-                                          (u8*)D_801F40F4 + 0x114,
-                                          (u8*)D_801F40F4 + 0x12C,
-                                          (u8*)D_801F40F4 + 0x14C,
-                                          (u8*)D_801F40F4 + 0x164,
-                                          (u8*)D_801F40F4 + 0x17C,
-                                          (u8*)D_801F40F4 + 0x19C,
-                                          (u8*)area106_13_payload_2 + 0x10,
-                                          (u8*)area106_13_payload_2 + 0x28,
-                                          (u8*)area106_13_payload_2 + 0x48,
-                                          (u8*)area106_13_payload_2 + 0x60};
-u8  D_801F4370[76] ALIGNED(4)          = {
+u8* g_AreaTidalCavesInnerScripts14[24]                     = {(u8*)g_AreaTidalCavesInnerScripts14Stream,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0x8,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0x10,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0x18,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0x20,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0x28,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0x30,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0x54,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0x70,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0x8C,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0xAC,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0xC4,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0xDC,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0xFC,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0x114,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0x12C,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0x14C,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0x164,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0x17C,
+                                                              (u8*)g_AreaTidalCavesInnerScripts14Stream + 0x19C,
+                                                              (u8*)area106_13_payload_2 + 0x10,
+                                                              (u8*)area106_13_payload_2 + 0x28,
+                                                              (u8*)area106_13_payload_2 + 0x48,
+                                                              (u8*)area106_13_payload_2 + 0x60};
+/* D_801F4370 */
+u8  g_AreaTidalCavesInnerCameraScriptStream[76] ALIGNED(4) = {
     0xE8, 0x03, 0x5F, 0x5F, 0xFA, 0x01, 0x36, 0x09, 0x00, 0xEF, 0x00, 0x00, 0xE8, 0x03, 0x5F, 0xFA, 0x05, 0x36, 0x09,
     0x00, 0xEF, 0x00, 0x00, 0x00, 0xE8, 0x03, 0x5F, 0x5E, 0xFA, 0x04, 0x04, 0x03, 0x00, 0xFA, 0x05, 0x1C, 0x03, 0x00,
     0xEF, 0x00, 0xE8, 0x03, 0x5F, 0x5E, 0xFA, 0x03, 0x18, 0x03, 0x00, 0xEF, 0x00, 0x00, 0xE8, 0x03, 0x5F, 0x5E, 0xFA,
     0x07, 0x18, 0x03, 0x00, 0xEF, 0x00, 0x00, 0xE8, 0x03, 0x5F, 0x5E, 0xFA, 0x01, 0x20, 0x03, 0x00, 0xEF, 0x00, 0x00};
 /* D_801F43BC */
-u8* g_AreaTidalCavesInnerCameraScripts[6] = {(u8*)D_801F4370,        (u8*)D_801F4370 + 0xC,  (u8*)D_801F4370 + 0x18,
-                                             (u8*)D_801F4370 + 0x28, (u8*)D_801F4370 + 0x34, (u8*)D_801F4370 + 0x40};
+u8* g_AreaTidalCavesInnerCameraScripts[6] = {
+    (u8*)g_AreaTidalCavesInnerCameraScriptStream,        (u8*)g_AreaTidalCavesInnerCameraScriptStream + 0xC,
+    (u8*)g_AreaTidalCavesInnerCameraScriptStream + 0x18, (u8*)g_AreaTidalCavesInnerCameraScriptStream + 0x28,
+    (u8*)g_AreaTidalCavesInnerCameraScriptStream + 0x34, (u8*)g_AreaTidalCavesInnerCameraScriptStream + 0x40};
 /* D_801F43D4 */
-u8  g_AreaTidalCavesInnerDefTarget0[1040] = {
+u8 g_AreaTidalCavesInnerDefTarget0[1040] = {
     0x09, 0x00, 0x80, 0xFF, 0x80, 0x00, 0x00, 0x00, 0x80, 0xFF, 0x80, 0xFF, 0x00, 0x00, 0x80, 0xFF, 0x80, 0x00, 0xF0,
     0xFF, 0x80, 0xFF, 0x80, 0xFF, 0xF0, 0xFF, 0x00, 0xF0, 0x00, 0x00, 0x00, 0x00, 0x96, 0xB7, 0x59, 0xB7, 0x96, 0xB0,
     0x59, 0xB0, 0x09, 0x00, 0x80, 0x00, 0x80, 0x00, 0x00, 0x00, 0x80, 0x00, 0x80, 0x00, 0xF0, 0xFF, 0x80, 0x00, 0x80,
