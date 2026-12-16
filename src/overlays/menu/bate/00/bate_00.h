@@ -27,9 +27,11 @@ extern u8            g_SaveSlotTimeFormat[];
 /* D_801D8744 */
 extern u8*           g_BatePreviewStatLabels[4];
 /* The icon of each equipment slot. */
-extern u8            D_801D8754[];
+/* D_801D8754 */
+extern u8            g_BateEquipSlotIcons[8];
 /* The item category of each equipment slot. */
-extern u8            D_801D875C[];
+/* D_801D875C */
+extern u8            g_BateEquipSlotCategories[8];
 /* D_801D8ECC */
 extern u16           g_BateEquipPreviewStats[];
 extern SpriteRunPart g_MenuCaptionRight[4];
@@ -71,10 +73,9 @@ extern u8            g_SaveCardPortLabelSecond[];
 /* The overlay's step and sub-step handler pools; the tables are views into one callback run, selected by the shared menu step bytes. */
 /* D_801D86E0 */
 extern Callback           g_MenuBateStepHandlers[MENU_BATE_STEP_COUNT];
-extern s8                 D_801D86F0[];
+/* D_801D86F0 */
+extern s8                 g_BateWhelpName[8];
 extern u8                 g_MenuLabelAgility[];
-extern u8                 D_801D8B18[];
-extern u8                 D_801D8B20[];
 /* D_801D8B38 */
 extern u8                 g_MenuEquipRowIcons[];
 /* D_801D8B40 */
@@ -103,7 +104,8 @@ extern Callback           g_MenuBateStep2Sub2StepHandlers[MENU_BATE_STEP2_SUB2_C
 extern Callback           g_MenuBateStep3StepHandlers[MENU_BATE_STEP3_COUNT];
 /* D_801D8770 */
 extern Callback           g_MenuBateStep3Sub0StepHandlers[MENU_BATE_STEP3_SUB0_COUNT];
-extern u8                 D_801D8778[];
+/* D_801D8778 */
+extern u8                 g_BateStatCountSteps[8];
 /* D_801D893C */
 extern SpriteRunPart      g_MenuListTab2OffSprites[4];
 /* D_801D8954 */
@@ -134,7 +136,8 @@ typedef struct BateState {
 ASSERT_SIZE(BateState, 0x12);
 
 FAKE_ALIAS_DECL(s8 g_MenuStateSlot3);
-extern u8        D_801D86F8[];
+/* D_801D86F8 */
+extern s8        g_BateBeydName[8];
 extern BateState D_801D8ED4;
 /* The stat tally: the six targets it counts to and the six shown counters. */
 /* D_801D8EE8 */
@@ -156,13 +159,12 @@ void UI_ListDrawAbilityRow(s32 x, s32 y, u8 shade, u8 element, u8* name, u8 cost
 void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height);
 
 /* The stat, empty and blank cell formats. */
-extern char          g_BateEquipStatFormat[];
-extern char          g_BateEquipUnavailable[];
-extern char          g_BateUnequipped[];
-extern char          g_BateTrainingTallyFormat[];
-extern char          g_BateTrainingGainFormat[];
-extern SpriteRunPart D_801D8780[];
-extern u8            D_801D8EE0[];
+extern char g_BateEquipStatFormat[];
+extern char g_BateEquipUnavailable[];
+extern char g_BateUnequipped[];
+extern char g_BateTrainingTallyFormat[];
+extern char g_BateTrainingGainFormat[];
+extern u8   D_801D8EE0[];
 
 void Menu_UpdateBateStep2Sub0(void);
 void Menu_StartFadeIn(void);

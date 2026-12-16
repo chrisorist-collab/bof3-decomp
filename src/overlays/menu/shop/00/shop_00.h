@@ -241,7 +241,6 @@ extern ShopCampSpawnPos g_CampPartySpawnPositions[3][3];
 extern const char*      g_SaveCardFullWidthDigits[];
 /* D_801E545C */
 extern Callback         g_InoculationSubStepHandlers[INOCULATION_STEP_COUNT];
-extern SpriteRunPart    g_MenuCharacterFrameSprites[47];
 extern SpriteRunPart    g_MenuCaptionRight[4];
 extern SpriteRunPart    g_MenuClockCaption[6];
 extern SpriteRunPart    g_MenuCommandFrame[8];
@@ -256,10 +255,6 @@ extern SpriteRunPart    g_MenuListTab1OffSprites[4];
 /* D_801E5674 */
 extern SpriteRunPart    g_MenuListTab1OnSprites[4];
 extern SpriteRunPart    g_MenuExperienceSprites[30];
-/* D_801E5814 */
-extern u8               g_MenuLabelPoison[];
-/* D_801E581C */
-extern u8               g_MenuLabelConfusion[];
 extern u8               g_MenuLabelAgility[];
 /* D_801E5834 */
 extern u8               g_MenuEquipRowIcons[];
@@ -441,8 +436,8 @@ extern u8                 g_SaveFileCount;
 /* D_801E6110 */
 extern u8                 g_SaveCompleted;
 extern u8                 g_PartyStandby[];
-extern u8                 D_801E6248[];
-extern u8                 D_801E6249[];
+/* D_801E6248 */
+extern PartySwapSlotFlags g_PartySwapSlotFlags[4];
 extern u8                 g_PartySwapStandbyCount;
 extern u8                 g_PartySwapLockedCharacter;
 extern u8                 g_SkillInkMemberCount;

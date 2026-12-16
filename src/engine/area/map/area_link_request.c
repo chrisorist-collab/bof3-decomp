@@ -64,7 +64,7 @@ MATCH void Area_PickEntryRequestType(void) {
 
     seed = (u16*)&g_GameEntryAreaId;
     for (i = 0; i < 11; i++) {
-        if (*seed == D_801C8384[i]) {
+        if (*seed == g_WorldMapEntryAreaIds[i]) {
             g_GameRequestType = 11;
             return;
         }

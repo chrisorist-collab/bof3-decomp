@@ -20,6 +20,14 @@
 #include "common/facing.h"
 #include "platform/platform.h"
 
+typedef struct PartySwapSlotFlags {
+    u8 active;
+    u8 reserve;
+} PartySwapSlotFlags;
+
+ASSERT_OFFSET(PartySwapSlotFlags, reserve, 0x01);
+ASSERT_SIZE(PartySwapSlotFlags, 0x02);
+
 FAKE_ALIAS_DECL(s8 D_801448EA[1]);
 /* The game state the overlay tests. */
 FAKE_ALIAS_DECL(u32 D_80145034); /* 0x80145034 */
@@ -45,6 +53,8 @@ FAKE_ALIAS_DECL(s8 D_80148600);
 FAKE_ALIAS_DECL(u8 D_8014860A);
 FAKE_ALIAS_DECL(u8 D_8014860B);
 FAKE_ALIAS_DECL(u8 g_MenuSelectRow);
+/* D_801D3F58 (sisyou), D_801D8780 (bate), D_801D97A4 (shisu), D_801E547C (shop), D_801EC598 (start) */
+extern SpriteRunPart g_MenuCharacterFrameSprites[47];
 /* D_801EC628 */
 extern SpriteRunPart g_MenuStatFrameLeft[14];
 /* D_801EC654 */
@@ -55,6 +65,10 @@ extern SpriteRunPart g_MenuStatFrameRight[8];
 extern SpriteRunPart g_MenuCaptionLeft[4];
 /* D_801EC684 */
 extern SpriteRunPart g_MenuCaptionMiddle[3];
+/* D_801D4048 (sisyou), D_801D8B18 (bate), D_801D9B3C (shisu), D_801E5814 (shop), D_801EC930 (start) */
+extern u8            g_MenuLabelPoison[8];
+/* D_801D4050 (sisyou), D_801D8B20 (bate), D_801D9B44 (shisu), D_801E581C (shop), D_801EC938 (start) */
+extern u8            g_MenuLabelConfusion[8];
 /* D_801EC940 */
 extern u8            g_MenuLabelPower[4];
 /* D_801EC944 */

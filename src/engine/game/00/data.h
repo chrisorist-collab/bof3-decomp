@@ -117,7 +117,8 @@ extern UvRect               g_UISpriteRects832[53];
 /* D_801CD224 */
 extern WorldMapBattlefields g_WorldMapBattlefields;
 #define WORLD_MAP_DESTINATION_COUNT 10
-extern WorldMapDestination D_801CD24C[WORLD_MAP_DESTINATION_COUNT];
+/* D_801CD24C */
+extern WorldMapDestination g_WorldMapDestinations[WORLD_MAP_DESTINATION_COUNT];
 /* D_801CD4AC */
 extern SlotSource          g_GameGatherMemberStates[5];
 extern Step2               s_CameraScrollDeltas[CAMERA_DIR_COUNT];

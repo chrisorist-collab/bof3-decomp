@@ -57,8 +57,8 @@ g_MenuLabelPower = { addr = 0x801D4038, type = "u8", size = 0x4, source = "Text 
 g_MenuLabelDefense = { addr = 0x801D403C, type = "u8", size = 0x4, source = "Text of the defense label, drawn by Menu_DrawStatPanel at the left of the second stat row." }
 g_MenuLabelIntelligence = { addr = 0x801D4040, type = "u8", size = 0x4, source = "Text of the intelligence label, drawn by Menu_DrawStatPanel at the second column of the first stat row." }
 g_MenuLabelAgility = { addr = 0x801D4044, type = "u8", size = 0x4, source = "Text of the agility label, drawn by Menu_DrawStatPanel at the second column of the second stat row." }
-g_MenuLabelPoison = { addr = 0x801D4048, type = "char", size = 0x8, source = "Menu_DrawMasterPartyRow draws it for STATUS_POISONED; its text is Pois" }
-g_MenuLabelConfusion = { addr = 0x801D4050, type = "char", size = 0x8, source = "Menu_DrawMasterPartyRow draws it for STATUS_CONFUSED; its text is Conf" }
+g_MenuLabelPoison = { addr = 0x801D4048, type = "u8", size = 0x8, source = "Menu_DrawMasterPartyRow draws it for STATUS_POISONED; its text is Pois" }
+g_MenuLabelConfusion = { addr = 0x801D4050, type = "u8", size = 0x8, source = "Menu_DrawMasterPartyRow draws it for STATUS_CONFUSED; its text is Conf" }
 g_MenuPortraitAtlas = { addr = 0x801D4058, type = "MenuPortraitSprite", size = 0x30, source = "4-byte portrait atlas records read by Menu_DrawPortrait by portrait index." }
 s_MenuMasterSkills = { addr = 0x801D4088, type = "MasterSkill", size = 0xCC, source = "Ability rows each master teaches: func_801D3A24 compares the level of each row of the current master and teaches the ability." }
 s_MenuMasterStats = { addr = 0x801D4154, type = "MasterStats", size = 0x66, source = "Stat growth row of each master; func_801D2CA4 copies the row of the current master into the character level_up_modifiers." }

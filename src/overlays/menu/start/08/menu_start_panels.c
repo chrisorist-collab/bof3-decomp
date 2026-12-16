@@ -719,15 +719,17 @@ MATCH static void Menu_DrawPartyListPanel(MenuPanelTask* task) {
         if ((LOWU(character->status) & (STATUS_CONFUSED | STATUS_POISONED)) == (STATUS_CONFUSED | STATUS_POISONED)) {
             if (g_FrameCount & 0x20) {
                 UI_TextDrawString(label_x, (s16)(y + 21), text_color != 0 ? text_color : 1, MENU_LABEL_LENGTH,
-                                  D_801ED5D4);
+                                  g_StartStatusLabelPoison);
             } else {
                 UI_TextDrawString(label_x, (s16)(y + 21), text_color != 0 ? text_color : 1, MENU_LABEL_LENGTH,
-                                  D_801ED5DC);
+                                  g_StartStatusLabelConfusion);
             }
         } else if (character->status & STATUS_POISONED) {
-            UI_TextDrawString(label_x, (s16)(y + 21), text_color != 0 ? text_color : 1, MENU_LABEL_LENGTH, D_801ED5D4);
+            UI_TextDrawString(label_x, (s16)(y + 21), text_color != 0 ? text_color : 1, MENU_LABEL_LENGTH,
+                              g_StartStatusLabelPoison);
         } else if (character->status & STATUS_CONFUSED) {
-            UI_TextDrawString(label_x, (s16)(y + 21), text_color != 0 ? text_color : 1, MENU_LABEL_LENGTH, D_801ED5DC);
+            UI_TextDrawString(label_x, (s16)(y + 21), text_color != 0 ? text_color : 1, MENU_LABEL_LENGTH,
+                              g_StartStatusLabelConfusion);
         }
         Menu_DrawIcon((x + 2) & HALF_MASK, (y + 0x1D) & HALF_MASK, 0, shaded);
         if (shaded == 0) {

@@ -6,7 +6,10 @@
 Callback g_MenuBateStepHandlers[MENU_BATE_STEP_COUNT] = {Menu_BateStep0, Menu_ResetPanels, Menu_UpdateBateStep2,
                                                          Menu_RunBateStep3};
 
-s8 D_801D86F0[16] = {87, 104, 101, 108, 112, 0, 0, 0, 66, 101, 121, 100, 0, 0, 0, 0};
+/* D_801D86F0 */
+s8 g_BateWhelpName[8] = "Whelp";
+/* D_801D86F8 */
+s8 g_BateBeydName[8]  = "Beyd";
 
 /* D_801D8700 */
 Callback g_MenuBateStep2SubStepHandlers[3]  = {Menu_UpdateBateStep2Sub0, Menu_UpdateBateStep2Sub1,

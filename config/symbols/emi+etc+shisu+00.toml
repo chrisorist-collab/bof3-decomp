@@ -142,8 +142,8 @@ g_MenuListTab1OnSprites = { addr = 0x801D999C, type = "SpriteRunPart", size = 0x
 g_MenuExperienceSprites = { addr = 0x801D99A8, type = "SpriteRunPart", size = 0x5A, source = "Sprite run drawn over the experience window by the experience window draw." }
 g_MenuEquipStatSprites = { addr = 0x801D9A04, type = "SpriteRunPart", size = 0x5A, source = "Sprite run of the equip stat window frame that Menu_DrawEquipStatWindow draws over the window." }
 g_SaveSlotFrameSprites = { addr = 0x801D9A60, type = "SpriteRunPart", size = 0xDB, source = "Sprite run of a save slot row frame." }
-D_801D9B3C = { addr = 0x801D9B3C, type = "u8", size = 0x10, alias = true, source = "The poison label text, drawn by Menu_DrawCharacterWindow beside the name of a poisoned character; the same label the shop overlay owns as D_801E5814." }
-D_801D9B44 = { addr = 0x801D9B44, type = "u8", alias = true, source = "The confusion label text, drawn by Menu_DrawCharacterWindow beside the name of a confused character; the same label the shop overlay owns as D_801E581C." }
+g_MenuLabelPoison = { addr = 0x801D9B3C, type = "u8", size = 0x8, source = "Short status label 'Pois' drawn by Menu_DrawCharacterWindow." }
+g_MenuLabelConfusion = { addr = 0x801D9B44, type = "u8", size = 0x8, source = "Short status label 'Conf' drawn by Menu_DrawCharacterWindow." }
 g_MenuLabelPower = { addr = 0x801D9B4C, type = "u8", size = 0x4, source = "Text of the power label, drawn by Menu_DrawStatPanel at the left of the first stat row." }
 g_MenuLabelDefense = { addr = 0x801D9B50, type = "u8", size = 0x4, source = "Text of the defense label, drawn by Menu_DrawStatPanel at the left of the second stat row." }
 g_MenuLabelIntelligence = { addr = 0x801D9B54, type = "u8", size = 0x4, source = "Text of the intelligence label, drawn by Menu_DrawStatPanel at the second column of the first stat row." }

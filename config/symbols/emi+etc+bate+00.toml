@@ -86,6 +86,8 @@ Menu_DrawEquipChoiceWindow = { addr = 0x801D7AD0, type = "func", source = "Draws
 SAVE_DrawSlot = { addr = 0x801D8208, type = "func", source = "Draws the save slot window, party icons, name, level, time and experience." }
 SAVE_DrawPortTabs = { addr = 0x801D8508, type = "func", source = "Draws the memory card port panel: the title, the two port tabs and the cursor at the selected port." }
 g_MenuBateStepHandlers = { addr = 0x801D86E0, type = "Callback", size = 0x10, source = "the bate overlay step handlers, indexed by the menu step byte" }
+g_BateWhelpName = { addr = 0x801D86F0, type = "s8", size = 0x8, source = "Default name 'Whelp' copied to Ryu when Bate initialization finishes." }
+g_BateBeydName = { addr = 0x801D86F8, type = "s8", size = 0x8, source = "Name 'Beyd' copied into the Beyd character record." }
 g_MenuBateStep2SubStepHandlers = { addr = 0x801D8700, type = "Callback", size = 0xC, source = "3 sub-step handlers of step 2 of the Bate menu, called by func_801D0E38 (the step 2 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_MenuBateStep2Sub0StepHandlers = { addr = 0x801D870C, type = "Callback", size = 0xC, source = "3 handlers of sub-step 0 of step 2 of the Bate menu, called by func_801D0E74 (the sub-step 0 handler of step 2) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
 g_MenuBateStep2Sub1StepHandlers = { addr = 0x801D8718, type = "Callback", size = 0x8, source = "2 handlers of sub-step 1 of step 2 of the Bate menu, called by func_801D0FF8 (the sub-step 1 handler of step 2) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
@@ -95,8 +97,12 @@ g_BatePreviewLabelDefense = { addr = 0x801D8730, size = 0x8, source = "Defense s
 g_BatePreviewLabelIntelligence = { addr = 0x801D8738, size = 0x4, source = "Intelligence stat label in Beyd equipment preview." }
 g_BatePreviewLabelAgility = { addr = 0x801D873C, size = 0x8, source = "Agility stat label in Beyd equipment preview." }
 g_BatePreviewStatLabels = { addr = 0x801D8744, size = 0x10, source = "Four stat label pointers for Beyd equipment preview." }
+g_BateEquipSlotIcons = { addr = 0x801D8754, type = "u8", size = 0x8, source = "Icon index for each of the six equipment slots in Beyd's equip preview." }
+g_BateEquipSlotCategories = { addr = 0x801D875C, type = "u8", size = 0x8, source = "Inventory category codes for each of the six equipment slots in Beyd's equip menu." }
 g_MenuBateStep3StepHandlers = { addr = 0x801D8764, type = "Callback", size = 0xC, source = "3 sub-step handlers of step 3 of the Bate menu, called by func_801D2070 (the step 3 handler) and indexed by the menu sub-step byte g_MenuStep.sub_step" }
 g_MenuBateStep3Sub0StepHandlers = { addr = 0x801D8770, type = "Callback", size = 0x8, source = "2 handlers of sub-step 0 of step 3 of the Bate menu, called by func_801D20AC (the sub-step 0 handler of step 3) and indexed by the menu sub-sub-step byte g_MenuStep.state" }
+g_BateStatCountSteps = { addr = 0x801D8778, type = "u8", size = 0x8, source = "Per-frame increment steps for the six stat counters in Menu_BateStatsCount." }
+g_MenuCharacterFrameSprites = { addr = 0x801D8780, type = "SpriteRunPart", size = 0x8D, source = "Sprite run drawn over the character window by Menu_DrawCharacterWindow." }
 g_MenuStatFrameLeft = { addr = 0x801D8810, type = "SpriteRunPart", size = 0x2A, source = "Sprite run of the left end of the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuStatFrameMiddle = { addr = 0x801D883C, type = "SpriteRunPart", size = 0x9, source = "Sprite run repeated 16 times along the stat panel border, drawn by Menu_DrawStatPanel." }
 g_MenuStatFrameRight = { addr = 0x801D8848, type = "SpriteRunPart", size = 0x18, source = "Sprite run of the right end of the stat panel border, drawn by Menu_DrawStatPanel." }
@@ -119,6 +125,8 @@ g_MenuListTab1OnSprites = { addr = 0x801D8978, type = "SpriteRunPart", size = 0x
 g_MenuExperienceSprites = { addr = 0x801D8984, size = 0x5C, source = "Sprite parts for the experience window in Beyd training menu." }
 g_MenuEquipStatSprites = { addr = 0x801D89E0, type = "SpriteRunPart", size = 0x5A, source = "Sprite run of the equip stat window frame that Menu_DrawEquipStatWindow draws over the window." }
 g_SaveSlotFrameSprites = { addr = 0x801D8A3C, type = "SpriteRunPart", size = 0xDB, source = "Sprite run of a save slot row frame." }
+g_MenuLabelPoison = { addr = 0x801D8B18, type = "u8", size = 0x8, source = "Short status label 'Pois' drawn by Menu_DrawCharacterWindow." }
+g_MenuLabelConfusion = { addr = 0x801D8B20, type = "u8", size = 0x8, source = "Short status label 'Conf' drawn by Menu_DrawCharacterWindow." }
 g_MenuLabelPower = { addr = 0x801D8B28, type = "u8", size = 0x4, source = "Text of the power label, drawn by Menu_DrawStatPanel at the left of the first stat row." }
 g_MenuLabelDefense = { addr = 0x801D8B2C, type = "u8", size = 0x4, source = "Text of the defense label, drawn by Menu_DrawStatPanel at the left of the second stat row." }
 g_MenuLabelIntelligence = { addr = 0x801D8B30, type = "u8", size = 0x4, source = "Text of the intelligence label, drawn by Menu_DrawStatPanel at the second column of the first stat row." }

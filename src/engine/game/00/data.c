@@ -590,9 +590,14 @@ Callback g_TaskModeHandlers[105] = {Actor_SelectModeFromParam,
 /* D_801C8380 */
 u8 s_EntityModes[4] = {0x00, 0x03, 0x02, 0x06};
 
-u16 D_801C8384[28] = {0x0010, 0x0021, 0x002D, 0x0041, 0x0057, 0x0058, 0x0068, 0x0073, 0x0079, 0x0097,
-                      0x0098, 0x0000, 0x0004, 0x0003, 0x0002, 0x0001, 0x0000, 0x0101, 0x0102, 0x0103,
-                      0x0004, 0x0006, 0x0002, 0x0005, 0x0000, 0x0105, 0x0102, 0x0106};
+/* D_801C8384 */
+u16                g_WorldMapEntryAreaIds[12] = {0x0010, 0x0021, 0x002D, 0x0041, 0x0057, 0x0058,
+                                                 0x0068, 0x0073, 0x0079, 0x0097, 0x0098, 0x0000};
+/* D_801C839C */
+ScriptSelectorSpec g_ScriptSelectorSpecs[16]  = {
+    {4, 0}, {3, 0}, {2, 0}, {1, 0}, {0, 0}, {1, 1}, {2, 1}, {3, 1},
+    {4, 0}, {6, 0}, {2, 0}, {5, 0}, {0, 0}, {5, 1}, {2, 1}, {6, 1},
+};
 
 /* Move pace handlers by ActorPace, called by the Actor_DispatchMovement handlers with header.step; 7 rows. */
 /* D_801C83BC */
@@ -3060,7 +3065,8 @@ WorldMapBattlefields g_WorldMapBattlefields = {
      {AREA_ID_DRAGNIER_WORLD_MAP, AREA_ID_DESERT_BATTLEFIELD}}
 };
 
-WorldMapDestination D_801CD24C[WORLD_MAP_DESTINATION_COUNT] = {
+/* D_801CD24C */
+WorldMapDestination g_WorldMapDestinations[WORLD_MAP_DESTINATION_COUNT] = {
     {AREA_ID_YRAAL_WORLD_MAP,            AREA_ID_CAMP_ANGEL_TOWER, {0x13, 0x16}},
     {AREA_ID_YRAAL_WORLD_MAP_BEFORE_NUE, AREA_ID_CAMP_ANGEL_TOWER, {0x13, 0x16}},
     {AREA_ID_WYNDIA_WORLD_MAP,           AREA_ID_CAMP_ANGEL_TOWER, {0x13, 0x16}},

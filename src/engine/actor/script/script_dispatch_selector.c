@@ -13,12 +13,12 @@ MATCH void Script_DispatchSelector(u8 selector) {
     actor = SELF(Actor);
     if (actor->vars[3] < 8U) {
         if (actor->vars[3] != 6) {
-            actor->mirror = D_801C839D[selector * 2];
+            actor->mirror = g_ScriptSelectorSpecs[selector].mirror;
             context       = g_CurrentActor->selector_context;
-            index         = selector * 2;
+            index         = selector;
             if (context != GAME_NONE) {
                 frame      = SELF(Actor);
-                table_byte = D_801C839C[index];
+                table_byte = g_ScriptSelectorSpecs[index].script_id;
                 if (frame->script_record != table_byte) {
                     table_word = table_byte;
                     if ((u32)(table_word - 5) < 2) {
@@ -28,7 +28,7 @@ MATCH void Script_DispatchSelector(u8 selector) {
                     }
                 }
             } else {
-                Script_Request(D_801C839C[index]);
+                Script_Request(g_ScriptSelectorSpecs[index].script_id);
             }
         } else {
             Script_Request(selector);

@@ -39,7 +39,9 @@ u16 g_SndVolumeLevels[80] = {
     0x007F, 0x006F, 0x005F, 0x004F, 0x003F, 0x002F, 0x001F, 0x000F,
 };
 
-u32 D_80182328 = 0;
+static u16 s_gap_80182328 = 0;
+/* D_8018232A */
+s8 g_SndSEFirstPlayFlag = 0;
 
 /* D_8018232C */
 uptr g_SndSEReaders[SND_BANK_COUNT] = {

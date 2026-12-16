@@ -9,23 +9,20 @@
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
-extern u8            D_80148656;
+extern u8   D_80148656;
 /* g_EmiOverlayHeader */
 /* D_801D0C2C */
-extern char          g_MenuClockFormat[];
+extern char g_MenuClockFormat[];
 /* D_801D0D64 */
-extern char          g_SaveSlotLevelFormat[];
+extern char g_SaveSlotLevelFormat[];
 /* D_801D0D68 */
-extern char          g_SaveSlotTimeFormat[];
+extern char g_SaveSlotTimeFormat[];
 /* D_801D0D74 */
-extern u8            g_SaveSlotTimeColon[];
+extern u8   g_SaveSlotTimeColon[];
 /* D_801D0D78 */
-extern u8            g_SaveCardPortLabelFirst[];
+extern u8   g_SaveCardPortLabelFirst[];
 /* D_801D0D7C */
-extern u8            g_SaveCardPortLabelSecond[];
-extern SpriteRunPart g_MenuCharacterFrameSprites[47];
-extern u8            D_801D9B3C[];
-extern u8            D_801D9B44[];
+extern u8   g_SaveCardPortLabelSecond[];
 /* Entries of the handler tables. */
 #define SHISU_STEP_COUNT        5
 #define SHISU_TASK_COUNT        4

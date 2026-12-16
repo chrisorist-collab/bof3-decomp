@@ -118,7 +118,12 @@ u8 g_StartItemSortRows[32] = {
 Callback g_MenuItemSortStepHandlers[7] = {Menu_ItemSortPack, Menu_ItemSortAllTargetsFirst, Menu_ItemSortSelectableFirst, Menu_ItemSortWeaponsByPower, Menu_ItemSortArmorsByPower, Menu_ItemSortAccessoriesByIcon, Menu_ItemSortEquippableFirst};
 /* D_801EC41C */
 Callback g_MenuEquipSubStepHandlers[9] = {Menu_EquipOpen, Menu_EquipOpenWait, Menu_EquipChooseCommand, Menu_StartChooseMember, Menu_EquipWaitSlide, Menu_EquipChooseSlot, Menu_EquipChooseGear, Menu_EquipClose, Menu_EquipCycleSlot};
-u16 D_801EC440[12] = {0x0022, 0x0023, 0x0029, 0x002a, 0x0024, 0x0025, 0x002b, 0x001e, 0x0001, 0x0000, 0x0000, 0x0001};
+/* D_801EC440 */
+u16 g_StartEquipCommandMessages[4]   = {0x0022, 0x0023, 0x0029, 0x002a};
+/* D_801EC448 */
+u16 g_StartEquipTargetMessages[4]    = {0x0024, 0x0025, 0x002b, 0x001e};
+/* D_801EC450 */
+u16 g_StartEquipCommandPanelFlags[4] = {0x0001, 0x0000, 0x0000, 0x0001};
 /* D_801EC458 */
 u8 s_EquipSlotCategories[8] = {0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x46, 0x5F};
 /* D_801EC460 */
@@ -979,11 +984,12 @@ Callback g_MenuEquipChoiceStepHandlers[MENU_START_PANEL18_STATE_COUNT] = {
 /* D_801ED5C8 */
 Callback g_MenuPartyListStepHandlers[MENU_START_PANEL19_STATE_COUNT] = {Menu_PanelIdle, Menu_PartyListPanelSlideOut,
                                                                         Menu_PartyListPanelSlideLeft};
-u8       D_801ED5D4[16]                                              = {
-    0xFF, 0xFF, 0xA0, 0x62, 0x00, 0x00, 0x00, 0x00, 0x64, 0x88, 0x81, 0x88, 0x00, 0x00, 0x00, 0x00,
-};
+/* D_801ED5D4 */
+u8       g_StartStatusLabelPoison[8]                                 = {0xFF, 0xFF, 0xA0, 0x62, 0x00, 0x00, 0x00, 0x00};
+/* D_801ED5DC */
+u8       g_StartStatusLabelConfusion[8]                              = {0x64, 0x88, 0x81, 0x88, 0x00, 0x00, 0x00, 0x00};
 /* D_801ED5E4 */
-Callback      g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT] = {Menu_PanelIdle, Menu_GenePanelSlideOut,
+Callback g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT]      = {Menu_PanelIdle, Menu_GenePanelSlideOut,
                                                                         Menu_GenePanelSlideLeft};
 /* D_801ED5F0 */
 SpriteRunPart g_MenuGeneBarLeft[4]                                   = {

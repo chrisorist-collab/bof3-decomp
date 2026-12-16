@@ -251,7 +251,7 @@ const Vec2U8 g_UIPanelOrigins[UI_PANEL_ORIGIN_BANKS][UI_PANEL_ORIGIN_COUNT] = {
     {{0x64, 0xAA}, {0x64, 0x5D}, {0x64, 0x18}, {0x10, 0x18}, {0xB8, 0x18}, {0x10, 0xAA}, {0xB8, 0xAA}, {0x00, 0x00}},
 };
 
-const u16 D_8017F92C[2] = {
+static const u16 s_gap_8017F92C[2] = {
     0x0000,
     0x0000,
 };
@@ -279,7 +279,7 @@ const WindowTextRow g_UIPresetRowLayouts[3] = {
     {8, 2, 30},
 };
 
-const u16 D_8017F972 = 0;
+static const u16 s_gap_8017F972 = 0;
 
 /* Table of 200 pointers into overlay memory (0x801F....), indexed by g_GameAreaId in the emi/etc/game/00 and emi/scenario/scena00/00 consumers. */
 /* D_8017F974 */

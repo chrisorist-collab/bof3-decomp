@@ -183,11 +183,11 @@ MATCH bool Game_TryWorldMapExit(s32 unused) {
             }
             world_id = g_GameAreaId;
             for (i = 0; i < WORLD_MAP_DESTINATION_COUNT; i++) {
-                if (world_id == D_801CD24C[i].area_id) {
+                if (world_id == g_WorldMapDestinations[i].area_id) {
                     g_GameEntryFacing = 4;
-                    g_GameEntryAreaId = D_801CD24C[i].map_id;
-                    g_GameEntryPosX   = D_801CD24C[i].pos.x << 16;
-                    g_GameEntryPosY   = D_801CD24C[i].pos.y << 16;
+                    g_GameEntryAreaId = g_WorldMapDestinations[i].map_id;
+                    g_GameEntryPosX   = g_WorldMapDestinations[i].pos.x << 16;
+                    g_GameEntryPosY   = g_WorldMapDestinations[i].pos.y << 16;
                     return 1;
                 }
             }

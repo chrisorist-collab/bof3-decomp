@@ -785,7 +785,8 @@ g_ActorFacingCheckModeHandlers = { addr = 0x801C81C0, type = "Callback", size = 
 g_ActorValuePopupModeHandlers = { addr = 0x801C81CC, type = "Callback", size = 0x10, source = "The four mode handlers Actor_ValuePopupStart, Actor_ValuePopupHold, Actor_ValuePopupFall and Actor_ValuePopupBounce that Actor_ValuePopupRun runs by g_Self->header.mode." }
 g_TaskModeHandlers = { addr = 0x801C81DC, type = "Callback", size = 0x1A4, source = "callbacks selected by the current task mode" }
 s_EntityModes = { addr = 0x801C8380, type = "u8", size = 0x4, source = "Entity mode byte by scene entry mode, read by Game_SetAreaEntry." }
-D_801C8384 = { addr = 0x801C8384, type = "u16", size = 0x38, source = "The 28 entity seed values Area_PickEntryRequestType compares against the entity's seed byte." }
+g_WorldMapEntryAreaIds = { addr = 0x801C8384, type = "u16", size = 0x18, source = "Eleven world-map area ids (plus zero terminator) checked by Area_PickEntryRequestType." }
+g_ScriptSelectorSpecs = { addr = 0x801C839C, type = "ScriptSelectorSpec", size = 0x20, source = "Sixteen {script_id, mirror} pairs indexed by selector in Script_DispatchSelector." }
 g_ActorPaceStepHandlers = { addr = 0x801C83BC, type = "ActorStepCallback", size = 0x1C, source = "The pace handlers the mode handlers call with header.step before each move; rows 0 to 3 share Actor_PaceFree; one row per ActorPace." }
 g_ActorModeHandlers = { addr = 0x801C83D8, type = "ActorModeCallback", size = 0x2C, source = "The mode handlers of the field actor rows, run by header.mode: Actor_RunInteractions for g_Actors, Area_StepPartyActors for g_PartyActors, and Actor_DispatchMode for the script op SELECT_ROUTE; one row per ActorMode." }
 s_EntityRouteIndices = { addr = 0x801C8404, type = "u8", size = 0x20, source = "The four route indices of each direction that Actor_TryStepAside walks." }
@@ -847,7 +848,7 @@ s_RouteSlotAlternates = { addr = 0x801CD1CC, type = "u8", size = 0xC, source = "
 g_PersonalActionHandlers = { addr = 0x801CD1D8, type = "Callback", size = 0x4C, source = "19 character personal-action handlers indexed by emi_loaded_character_index." }
 g_WorldMapBattlefields = { addr = 0x801CD224, type = "WorldMapBattlefields", size = 0x28, source = "Game_SetBattlefieldEntry compares the world id with its words" }
 g_WorldMapBattlefieldContexts = { addr = 0x801CD226, type = "u8", size = 0x1, alias = true, source = "World map battlefield context halfword alias (+2 of g_WorldMapBattlefields)." }
-D_801CD24C = { addr = 0x801CD24C, type = "WorldMapDestination", size = 0x50, source = "The ten world-map destinations (area id, map id, entry position) Game_TryWorldMapExit selects by the world id." }
+g_WorldMapDestinations = { addr = 0x801CD24C, type = "WorldMapDestination", size = 0x50, source = "The ten world-map destinations (area id, map id, entry position) Game_TryWorldMapExit selects by the world id." }
 s_AreaScenePositions = { addr = 0x801CD29C, type = "u8", size = 0x8, source = "Map id and x, y pair per scene, read by Game_TryWorldMapExit." }
 D_801CD29D = { addr = 0x801CD29D, size = 0x1, alias = true, source = "View of a record member; the row names the address the link reads, not a second object." }
 D_801CD29E = { addr = 0x801CD29E, size = 0x1, alias = true, source = "View of a record member; the row names the address the link reads, not a second object." }
@@ -915,10 +916,6 @@ Fairy_RunCommu03Scene = { addr = 0x801F1F9C, type = "func", source = "Runs the c
 Fairy_RunCommu04Scene = { addr = 0x801F2020, type = "func", source = "Runs the commu04 scene's steps: g_FairyCommu04StepHandlers indexed by g_SceneEventStep. Entry 25 of g_SceneEvents; the definition is in emi/etc/commu00/00." }
 Fairy_RunCommu05Scene = { addr = 0x801F228C, type = "func", source = "Runs the commu05 scene's steps: g_FairyCommu05StepHandlers indexed by g_SceneEventStep. Entry 26 of g_SceneEvents; the definition is in emi/etc/commu00/00." }
 Fishing_ShowLocation = { addr = 0x801F2C38, type = "func", alias = true, source = "Prints the fish listed for the player position from g_FishingBestCatch with UI_MessageStartArea, steps D_801448EC from 0 to 1, and clears it when the message closes (area overlay entry)." }
-# Readable names live in the owning headers
-# (src/engine/game/00/game_00.h); a row exists only for a type:func
-# boundary or a sized data-table label.
-# .data tables of the GAME.EMI entry-0 overlay.
 g_Scenario18Handlers = { addr = 0x801F6D58, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 18: g_ScenarioHandlers[18] points at it." }
 g_Scenario18RunHandlers = { addr = 0x801F6D80, type = "Callback", size = 0x4, alias = true, source = "The 1-entry run callback table of scenario 18: g_ScenarioRunHandlers[18] points at it." }
 g_Scenario18DispatchHandlers = { addr = 0x801F6D84, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 18: g_ScenarioDispatchHandlers[18] points at it." }
@@ -978,3 +975,7 @@ g_Scenario10RunHandlers = { addr = 0x801FE9B0, type = "Callback", size = 0x18, a
 g_Scenario10DispatchHandlers = { addr = 0x801FE9C8, type = "Callback", size = 0x10, alias = true, source = "The 4-entry dispatch callback table of scenario 10: g_ScenarioDispatchHandlers[10] points at it." }
 g_Scenario08RunHandlers = { addr = 0x801FE9CC, type = "Callback", size = 0x1C, alias = true, source = "The 7-entry run callback table of scenario 08: g_ScenarioRunHandlers[8] points at it." }
 g_Scenario08DispatchHandlers = { addr = 0x801FE9E8, type = "Callback", size = 0x4, alias = true, source = "The 1-entry dispatch callback table of scenario 08: g_ScenarioDispatchHandlers[8] points at it." }
+# Readable names live in the owning headers
+# (src/engine/game/00/game_00.h); a row exists only for a type:func
+# boundary or a sized data-table label.
+# .data tables of the GAME.EMI entry-0 overlay.

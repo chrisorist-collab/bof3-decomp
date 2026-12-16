@@ -4,8 +4,6 @@
 void Menu_DrawCharacterPortrait(u16 sprite_x, u16 sprite_y, u8 atlas_index, u8 shade_mode);
 
 /* Shared code, placed here for link order. */
-#define MENU_LABEL_POISON    D_801D9B3C
-#define MENU_LABEL_CONFUSION D_801D9B44
 #include "overlays/menu/shared/Menu_DrawCharacterWindow.inc.c"
 
 /* Shared code, placed here for link order. */

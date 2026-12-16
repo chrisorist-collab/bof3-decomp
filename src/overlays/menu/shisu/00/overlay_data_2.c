@@ -384,7 +384,10 @@ SpriteRunPart g_SaveSlotFrameSprites[73] ALIGNED(4) = {
     {25, 5, 0x13},
     {0,  0, 0xFF}
 };
-u8                 D_801D9B3C[16]             = "Pois\0\0\0\0Conf";
+/* D_801D9B3C */
+u8                 g_MenuLabelPoison[8]       = "Pois" T_END;
+/* D_801D9B44 */
+u8                 g_MenuLabelConfusion[8]    = "Conf" T_END;
 /* D_801D9B4C */
 u8                 g_MenuLabelPower[4]        = "Pwr";
 /* D_801D9B50 */

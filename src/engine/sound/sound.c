@@ -405,7 +405,7 @@ MATCH void SND_SEPlay(u16 se_id) {
         }
     }
 
-    if (D_8018232A == 0) {
+    if (g_SndSEFirstPlayFlag == 0) {
         if (g_SndSELayers == 1) {
             goto initial_mode1;
         } else if (g_SndSELayers < 2) {
@@ -445,7 +445,7 @@ MATCH void SND_SEPlay(u16 se_id) {
         if (g_SndSEUseVolume == 0x80) {
             SsUtSetDetVVol(g_SndSELayer0KeyedVoice, g_SndSEVolumeL, g_SndSEVolumeR);
         }
-        D_8018232A           = -1;
+        g_SndSEFirstPlayFlag = -1;
         g_SndSELastVoice     = g_SndSELayer0SPUVoice;
         g_SndSELastRetrigger = g_SndSERetrigger;
         goto queue_done;

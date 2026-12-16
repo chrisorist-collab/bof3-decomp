@@ -1067,8 +1067,9 @@ MATCH void Menu_EquipChooseCommand(void) {
     u8  old;
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
-    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = D_801EC440[(s8)g_StartEquipCommandCursor];
-    g_UIPanelTasks[MENU_START_PANEL_CURSOR].active            = 1;
+    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id =
+        g_StartEquipCommandMessages[(s8)g_StartEquipCommandCursor];
+    g_UIPanelTasks[MENU_START_PANEL_CURSOR].active = 1;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx =
         (u16)g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vx + (s8)g_StartEquipCommandCursor * 0x30;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy = (u16)g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vy + 4;
@@ -1161,8 +1162,9 @@ MATCH void Menu_StartChooseMember(void) {
             .characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD]
                                                          [g_UIPanelTasks[MENU_START_PANEL_ITEMS].v.items.cursor]]]
             .name);
-    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = D_801EC448[(s8)g_StartEquipCommandCursor];
-    g_UIPanelTasks[MENU_START_PANEL_ITEMS].flags              = (u8)D_801EC450[(s8)g_StartEquipCommandCursor];
+    g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id =
+        g_StartEquipTargetMessages[(s8)g_StartEquipCommandCursor];
+    g_UIPanelTasks[MENU_START_PANEL_ITEMS].flags = (u8)g_StartEquipCommandPanelFlags[(s8)g_StartEquipCommandCursor];
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         if (LOB(g_StartEquipCommandCursor) == 0) {

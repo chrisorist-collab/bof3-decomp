@@ -52,7 +52,7 @@ MATCH void Menu_BateOpenEquipPanels(void) {
     Menu_BateInitEquipPanels();
     g_MenuSelectValue = 4;
     g_MenuPhaseState++;
-    strncpy((char*)g_SaveData.characters[CHAR_INDEX_WHELP].name, (char*)D_801D86F8, 5);
+    strncpy((char*)g_SaveData.characters[CHAR_INDEX_WHELP].name, (char*)g_BateBeydName, 5);
 }
 
 /* func_801D0F70 */

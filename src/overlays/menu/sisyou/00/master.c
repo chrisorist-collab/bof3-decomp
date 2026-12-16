@@ -623,17 +623,17 @@ SpriteRunPart g_MenuStatFrameRight[8] = {
 
 /* Panel stat labels. */
 /* D_801D4038 */
-u8   g_MenuLabelPower[MASTER_MENU_LABEL_SIZE]          = "Pwr";
+u8 g_MenuLabelPower[MASTER_MENU_LABEL_SIZE]          = "Pwr";
 /* D_801D403C */
-u8   g_MenuLabelDefense[MASTER_MENU_LABEL_SIZE]        = "Def";
+u8 g_MenuLabelDefense[MASTER_MENU_LABEL_SIZE]        = "Def";
 /* D_801D4040 */
-u8   g_MenuLabelIntelligence[MASTER_MENU_LABEL_SIZE]   = "Int";
+u8 g_MenuLabelIntelligence[MASTER_MENU_LABEL_SIZE]   = "Int";
 /* D_801D4044 */
-u8   g_MenuLabelAgility[MASTER_MENU_LABEL_SIZE]        = "Agl";
+u8 g_MenuLabelAgility[MASTER_MENU_LABEL_SIZE]        = "Agl";
 /* D_801D4048 */
-char g_MenuLabelPoison[MASTER_MENU_LABEL_LONG_SIZE]    = "Pois";
+u8 g_MenuLabelPoison[MASTER_MENU_LABEL_LONG_SIZE]    = "Pois";
 /* D_801D4050 */
-char g_MenuLabelConfusion[MASTER_MENU_LABEL_LONG_SIZE] = "Conf";
+u8 g_MenuLabelConfusion[MASTER_MENU_LABEL_LONG_SIZE] = "Conf";
 
 /* Panel atlas records. */
 /* clang-format off */

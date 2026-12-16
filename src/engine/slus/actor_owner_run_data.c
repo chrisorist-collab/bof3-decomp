@@ -1,7 +1,8 @@
 #include "engine/slus/slus.h"
 
 /* Build tag text in the loader tail; no reader. */
-const char D_8017F44C[] = "CAPCOMMar 26 199809:43:00CAPCOM0000";
+/* D_8017F44C */
+const char g_SlusBuildStamp[] = "CAPCOMMar 26 199809:43:00CAPCOM0000";
 
 /* Pointer table of the 51 name cells in the g_ExceptionStrings string block (exception names, then register names); SYS_ShowException indexes it. */
 #define S(off) ((const void*)(g_ExceptionStrings + ((off) - 0x14)))

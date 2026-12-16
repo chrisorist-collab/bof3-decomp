@@ -1524,7 +1524,8 @@ SysEnqIntRP = { addr = 0x8017F39C, type = "func", source = "LIBAPI.LIB 16 bytes"
 SysDeqIntRP = { addr = 0x8017F3AC, type = "func", source = "LIBAPI.LIB 16 bytes" }
 EnablePAD = { addr = 0x8017F3BC, type = "func", size = 0x14, source = "LIBAPI patch.o EnablePAD - tail-dispatches the saved BIOS PAD entry" }
 DesablePAD = { addr = 0x8017F3D0, type = "func", source = "LIBAPI patch.o DesablePAD, words equal retail" }
-_patch_pad = { addr = 0x8017F3E4, type = "func", size = 0x90, source = "PsyQ LIBAPI library routine." }
+_patch_pad = { addr = 0x8017F3E4, type = "func", size = 0x68, source = "PsyQ LIBAPI library routine." }
+g_SlusBuildStamp = { addr = 0x8017F44C, type = "char", size = 0x24, source = "Build date and CAPCOM tag in SLUS_004.22." }
 g_ExceptionNames = { addr = 0x8017F470, size = 0x94, alias = true, source = "The 37 register name pointers of the executable's exception strings, read by SYS_ShowException." }
 g_ExceptionTitle = { addr = 0x8017F504, size = 0x4, source = "The EXCEPTION text pointer SYS_ShowException draws as its header." }
 g_ExceptionCauseNames = { addr = 0x8017F508, size = 0x34, source = "The 13 exception cause string pointers in actor_owner_run_data.c." }
@@ -1588,6 +1589,7 @@ g_ScriptFlowOperandHandlers = { addr = 0x801821C0, type = "ScriptVarOpCallback",
 g_ActorMovementHandlers = { addr = 0x801821D0, type = "ActorModeCallback", size = 0x10, source = "Actor_DispatchMovement calls the entry of work[1] as an ActorMovementCallback" }
 g_VABProgramOffsets = { addr = 0x801821E0, type = "u16", size = 0x8, source = "Program block offsets of the sound banks." }
 g_VABToneOffsets = { addr = 0x801821E8, type = "u16", size = 0xA0, source = "Tone offsets of the sound banks." }
+g_SndSEFirstPlayFlag = { addr = 0x8018232A, type = "s8", size = 0x1, source = "Zero until SND_SEPlay's first key-on, when it latches -1." }
 g_SndSEReaders = { addr = 0x8018232C, size = 0x1C, source = "Handlers that read a sound SE." }
 g_SndBankSPUAddress = { addr = 0x80182348, type = "u32", size = 0x54, source = "SPU start address of each sound bank." }
 g_SndBankHeaderSize = { addr = 0x8018239C, type = "u32", size = 0x54, source = "Header size of each sound bank." }
@@ -1768,8 +1770,6 @@ _svm_cur = { addr = 0x8018E7D8, alias = true, source = "PsyQ 3.7 LIBSND data sym
 _svm_vab_used = { addr = 0x8018E7F8, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _svm_sreg_buf = { addr = 0x8018E808, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 g_SaveCardDirectory = { addr = 0x8018E990, type = "u8", size = 0x168, source = "The memory card directory." }
-# Boot and frame state read by the reviewed boot code.
-
 VBLANK_MINUS = { addr = 0x80190300, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _ss_score = { addr = 0x80190308, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _SsMarkCallback = { addr = 0x80190388, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
@@ -1785,3 +1785,4 @@ g_ActorFacingCheckModeHandlers = { addr = 0x801C81C0, type = "Callback", size = 
 g_ActorValuePopupModeHandlers = { addr = 0x801C81CC, type = "Callback", size = 0x10, alias = true, source = "routine table dispatched by Actor_ValuePopupRun (Mode byte, owned by emi/etc/game/00)" }
 g_GameFadeWhiteStepHandlers = { addr = 0x801C8434, type = "Callback", size = 0x8, alias = true, source = "routine table dispatched by Game_FadeDispatchWhite (Step byte, owned by emi/etc/game/00)" }
 g_GameFadeBlackStepHandlers = { addr = 0x801C843C, type = "Callback", size = 0x8, alias = true, source = "routine table dispatched by Game_FadeDispatchBlack (Step byte, owned by emi/etc/game/00)" }
+# Boot and frame state read by the reviewed boot code.

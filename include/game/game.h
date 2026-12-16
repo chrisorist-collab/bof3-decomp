@@ -297,7 +297,18 @@ extern Callback g_ActorValuePopupModeHandlers[4];
 extern Callback g_TaskModeHandlers[TASK_MODE_COUNT];
 /* D_801C8380 */
 extern u8       s_EntityModes[4];
-extern u16      D_801C8384[28];
+
+typedef struct ScriptSelectorSpec {
+    u8 script_id;
+    u8 mirror;
+} ScriptSelectorSpec;
+
+ASSERT_SIZE(ScriptSelectorSpec, 0x02);
+
+/* D_801C8384 */
+extern u16                g_WorldMapEntryAreaIds[12];
+/* D_801C839C */
+extern ScriptSelectorSpec g_ScriptSelectorSpecs[16];
 /* D_801C8404 */
 #define ENTITY_ROUTE_DIR_COUNT 4
 extern u8       s_EntityRouteIndices[FACING_COUNT][ENTITY_ROUTE_DIR_COUNT];

@@ -126,7 +126,7 @@ MATCH void Menu_BateFadeOutEnd(void) {
         g_MenuPhaseStep    = 1;
         g_MenuPhaseSubStep = 0;
         g_MenuPhaseState   = 0;
-        strncpy(D_80144DE4, D_801D86F0, 5);
+        strncpy(D_80144DE4, g_BateWhelpName, 5);
         return;
     }
     Menu_DrawClutStrip(g_SaveData.window_clut);
@@ -187,7 +187,7 @@ MATCH static void Menu_BateDrawEquipPreview(s32 panel_x, s32 panel_y, u8 categor
                          UI_WINDOW_OUTLINE_OPEN_ALL | UI_WINDOW_OUTLINE_BLEND);
     TEXT_FormatLiteral(g_UITextFormatBuffer, g_BateUnequipped);
     for (i = 0, icon_y = top + 0x51; i < EQUIP_SLOT_COUNT; i++) {
-        UI_IconDraw((u16)(left + 6), (u16)(icon_y + i * 13), D_801D8754[i], 0);
+        UI_IconDraw((u16)(left + 6), (u16)(icon_y + i * 13), g_BateEquipSlotIcons[i], 0);
         if (i != EQUIP_SLOT_WEAPON && i != EQUIP_SLOT_ARMOR) {
             row = i * 13 + 0x4F;
             UI_TextDrawASCII((s16)(left + 17), (s16)(top + row), UI_TEXT_NORMAL, g_UITextFormatBuffer);
@@ -327,8 +327,8 @@ MATCH static void Menu_ApplyEquipment(void) {
         if (item == *slots[slot]) {
             continue;
         }
-        Item_Remove(D_801D875C[slot], item, 1, 0);
-        Item_Add(D_801D875C[slot], *slots[slot], 1, 0);
+        Item_Remove(g_BateEquipSlotCategories[slot], item, 1, 0);
+        Item_Add(g_BateEquipSlotCategories[slot], *slots[slot], 1, 0);
         *slots[slot] = D_801D8ED4.equipped_items[slot];
     }
     Char_RebuildStats(&g_SaveData.characters[MENU_BATE_CHARACTER_RECORD]);
@@ -397,7 +397,7 @@ MATCH void Menu_BateStatsCount(void) {
     stat = &g_MenuStateSlot2;
     if (*stat < 6) {
         counter = &g_BateTrainingShown[*stat];
-        *counter += D_801D8778[*stat];
+        *counter += g_BateStatCountSteps[*stat];
         shown = &g_BateTrainingShown[*stat];
         if ((u32)*shown < (u32)g_BateTrainingGains[*stat] && LOBU(g_PadStates[0].pressed) == 0) {
             return;
@@ -521,11 +521,8 @@ MATCH static void Menu_BateDrawTick(s16 x, s16 y) {
 }
 
 /* Shared code, placed here for link order. */
-#define MENU_LABEL_POISON       D_801D8B18
-#define MENU_LABEL_CONFUSION    D_801D8B20
-#define MENU_FMT_CURRENT        g_MenuCurrentValueFormat
-#define MENU_FMT_MAX            g_MenuMaxValueFormat
-#define MENU_CHAR_FRAME_SPRITES D_801D8780
+#define MENU_FMT_CURRENT g_MenuCurrentValueFormat
+#define MENU_FMT_MAX     g_MenuMaxValueFormat
 #include "overlays/menu/shared/Menu_DrawCharacterWindow.inc.c"
 
 /* Shared code, placed here for link order. */

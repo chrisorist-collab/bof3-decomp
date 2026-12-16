@@ -77,17 +77,17 @@ MATCH static void Menu_PartySwapOpenInit(void) {
         flag_value = 1;
         flag_index = 0;
         do {
-            D_801E6248[flag_index] = flag_value;
+            g_PartySwapSlotFlags[flag_index].active = flag_value;
             marked += 1;
-            flag_index += 2;
+            flag_index += 1;
         } while (marked < party_count);
     }
     if (marked < 3) {
-        clear_index = marked * 2;
+        clear_index = marked;
         do {
-            D_801E6248[clear_index] = 0;
-            clear_index += 2;
-        } while (clear_index < 6);
+            g_PartySwapSlotFlags[clear_index].active = 0;
+            clear_index += 1;
+        } while (clear_index < 3);
     }
     standby_count = 0;
     total         = g_PartySwapStandbyCount;
@@ -95,8 +95,8 @@ MATCH static void Menu_PartySwapOpenInit(void) {
         standby_value = 1;
         standby_index = 0;
         do {
-            D_801E6249[standby_index] = standby_value;
-            standby_index += 2;
+            g_PartySwapSlotFlags[standby_index].reserve = standby_value;
+            standby_index += 1;
         } while (++standby_count < g_PartySwapStandbyCount);
     }
     g_MenuStateSlot4           = 0x7F;

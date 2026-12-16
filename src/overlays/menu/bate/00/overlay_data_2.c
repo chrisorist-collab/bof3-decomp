@@ -1,16 +1,59 @@
 #include "bate_00.h"
 
 /* D_801D8770 */
-Callback g_MenuBateStep3Sub0StepHandlers[2] ALIGNED(4) = {Menu_BateStartFadeIn, Menu_BateStatsOpen};
-u8       D_801D8778[152] ALIGNED(4)                    = {
-    0x01, 0x03, 0x03, 0x01, 0x01, 0x01, 0x39, 0x66, 0x00, 0x00, 0x00, 0x00, 0x02, 0x02, 0x03, 0x00, 0x01, 0x03, 0x02,
-    0x03, 0x03, 0x05, 0x04, 0x04, 0x00, 0x01, 0x04, 0x02, 0x03, 0x04, 0x05, 0x04, 0x05, 0x00, 0x01, 0x05, 0x02, 0x03,
-    0x05, 0x05, 0x04, 0x06, 0x00, 0x01, 0x06, 0x02, 0x03, 0x06, 0x05, 0x04, 0x07, 0x00, 0x01, 0x07, 0x02, 0x03, 0x07,
-    0x05, 0x04, 0x08, 0x00, 0x01, 0x08, 0x02, 0x03, 0x08, 0x05, 0x04, 0x09, 0x00, 0x01, 0x09, 0x02, 0x05, 0x09, 0x03,
-    0x06, 0x09, 0x04, 0x06, 0x09, 0x05, 0x07, 0x0A, 0x00, 0x08, 0x0B, 0x00, 0x09, 0x0B, 0x01, 0x0A, 0x0B, 0x02, 0x0A,
-    0x0B, 0x03, 0x0A, 0x0B, 0x04, 0x0A, 0x0B, 0x05, 0x0B, 0x0B, 0x06, 0x0C, 0x0C, 0x00, 0x0D, 0x0C, 0x05, 0x0E, 0x0D,
-    0x00, 0x0D, 0x0D, 0x05, 0x0E, 0x0E, 0x00, 0x0D, 0x0E, 0x05, 0x0E, 0x0F, 0x00, 0x12, 0x0F, 0x01, 0x10, 0x0F, 0x02,
-    0x10, 0x0F, 0x03, 0x10, 0x0F, 0x04, 0x10, 0x0F, 0x05, 0x13, 0x10, 0x00, 0x31, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00};
+Callback      g_MenuBateStep3Sub0StepHandlers[2] ALIGNED(4) = {Menu_BateStartFadeIn, Menu_BateStatsOpen};
+/* D_801D8778 */
+u8            g_BateStatCountSteps[8] ALIGNED(4)            = {0x01, 0x03, 0x03, 0x01, 0x01, 0x01, 0x39, 0x66};
+/* D_801D8780 */
+SpriteRunPart g_MenuCharacterFrameSprites[47] ALIGNED(4)    = {
+    {0,  0, 0             },
+    {0,  2, 2             },
+    {3,  0, 1             },
+    {3,  2, 3             },
+    {3,  5, 4             },
+    {4,  0, 1             },
+    {4,  2, 3             },
+    {4,  5, 4             },
+    {5,  0, 1             },
+    {5,  2, 3             },
+    {5,  5, 4             },
+    {6,  0, 1             },
+    {6,  2, 3             },
+    {6,  5, 4             },
+    {7,  0, 1             },
+    {7,  2, 3             },
+    {7,  5, 4             },
+    {8,  0, 1             },
+    {8,  2, 3             },
+    {8,  5, 4             },
+    {9,  0, 1             },
+    {9,  2, 5             },
+    {9,  3, 6             },
+    {9,  4, 6             },
+    {9,  5, 7             },
+    {10, 0, 8             },
+    {11, 0, 9             },
+    {11, 1, 10            },
+    {11, 2, 10            },
+    {11, 3, 10            },
+    {11, 4, 10            },
+    {11, 5, 11            },
+    {11, 6, 12            },
+    {12, 0, 13            },
+    {12, 5, 14            },
+    {13, 0, 13            },
+    {13, 5, 14            },
+    {14, 0, 13            },
+    {14, 5, 14            },
+    {15, 0, 18            },
+    {15, 1, 16            },
+    {15, 2, 16            },
+    {15, 3, 16            },
+    {15, 4, 16            },
+    {15, 5, 19            },
+    {16, 0, 49            },
+    {0,  0, SPRITE_RUN_END},
+};
 /* D_801D8810 */
 SpriteRunPart g_MenuStatFrameLeft[14] ALIGNED(4) = {
     {0, 0, 0x0F},
@@ -327,7 +370,10 @@ SpriteRunPart g_SaveSlotFrameSprites[73] ALIGNED(4) = {
     {25, 5, 0x13},
     {0,  0, 0xFF}
 };
-u8                 D_801D8B18[16]             = "Pois\0\0\0\0Conf";
+/* D_801D8B18 */
+u8                 g_MenuLabelPoison[8]       = "Pois" T_END;
+/* D_801D8B20 */
+u8                 g_MenuLabelConfusion[8]    = "Conf" T_END;
 /* D_801D8B28 */
 u8                 g_MenuLabelPower[4]        = "Pwr";
 /* D_801D8B2C */

@@ -414,6 +414,9 @@ g_MenuItemsSortStepHandlers = { addr = 0x801EC3D4, type = "Callback", size = 0xC
 g_StartItemSortRows = { addr = 0x801EC3E0, size = 0x20, source = "Item sort submenu option rows." }
 g_MenuItemSortStepHandlers = { addr = 0x801EC400, type = "Callback", size = 0x1C, source = "table Menu_UpdateStartSortStep dispatches by the step index" }
 g_MenuEquipSubStepHandlers = { addr = 0x801EC41C, type = "Callback", size = 0x24, source = "table Menu_UpdateEquip dispatches by its mode, step or sub-step index" }
+g_StartEquipCommandMessages = { addr = 0x801EC440, type = "u16", size = 0x8, source = "Description message IDs for the four Equip menu commands." }
+g_StartEquipTargetMessages = { addr = 0x801EC448, type = "u16", size = 0x8, source = "Description message IDs while choosing a party member for an Equip command." }
+g_StartEquipCommandPanelFlags = { addr = 0x801EC450, type = "u16", size = 0x8, source = "Initial item panel flags per Equip menu command." }
 s_EquipSlotCategories = { addr = 0x801EC458, type = "u8", size = 0x8, source = "The category codes passed to Item_Remove and Item_Add for the six equipment slots." }
 g_MenuSkillsStepHandlers = { addr = 0x801EC460, type = "Callback", size = 0x28, source = "table Menu_UpdateSkills dispatches by its mode, step or sub-step index" }
 g_StartSkillCommandMessages = { addr = 0x801EC488, size = 0x10, source = "Description message IDs for the four Skills menu commands." }
@@ -522,6 +525,8 @@ g_MenuStartEquipCompareStepHandlers = { addr = 0x801ED58C, type = "Callback", si
 g_MenuStartAbilitiesStepHandlers = { addr = 0x801ED5A0, type = "Callback", size = 0x14, source = "the state handlers of panel mode 17, indexed by the panel task state" }
 g_MenuEquipChoiceStepHandlers = { addr = 0x801ED5B4, type = "Callback", size = 0x14, source = "the state handlers of panel mode 18, indexed by the panel task state" }
 g_MenuPartyListStepHandlers = { addr = 0x801ED5C8, type = "Callback", size = 0xC, source = "the state handlers of panel mode 19, indexed by the panel task state" }
+g_StartStatusLabelPoison = { addr = 0x801ED5D4, type = "u8", size = 0x8, source = "Short status label 'Pois' drawn by Menu_StartDrawCharacterPanel." }
+g_StartStatusLabelConfusion = { addr = 0x801ED5DC, type = "u8", size = 0x8, source = "Short status label 'Conf' drawn by Menu_StartDrawCharacterPanel." }
 g_MenuGeneStepHandlers = { addr = 0x801ED5E4, type = "Callback", size = 0xC, source = "the state handlers of panel mode 20, indexed by the panel task state" }
 g_MenuGeneBarLeft = { addr = 0x801ED5F0, type = "SpriteRunPart", size = 0xC, source = "Sprite run of the left end of the gene panel title bar, drawn by Menu_DrawGenePanel." }
 g_MenuGeneBarRight = { addr = 0x801ED5FC, type = "SpriteRunPart", size = 0xC, source = "Sprite run of the right end of the gene panel title bar, drawn by Menu_DrawGenePanel." }
