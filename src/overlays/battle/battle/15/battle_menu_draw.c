@@ -818,6 +818,32 @@ MATCH static void Battle_RunUseEquipPanel(void) {
     Battle_DrawUseEquipBoxes(task->pos.vx, task->pos.vy, task->v.selection.selected);
 }
 
+/* Draws the outer sprite border of a battle inventory or equipment-choice list panel. */
+#define BATTLE_DRAW_LIST_WINDOW_FRAME(task, i)                                                                        \
+    for ((i) = 0; (i) < 10; (i)++) {                                                                                  \
+        UI_SpriteDraw((task)->pos.vx + ((i) + 5) * 8, (task)->pos.vy, UI_SPRITE_FRAME_TOP_EDGE, UI_SPRITE_ALT_PAGE);  \
+    }                                                                                                                 \
+    for ((i) = 0; (i) < 12; (i)++) {                                                                                  \
+        UI_SpriteDraw((task)->pos.vx, (task)->pos.vy + ((i) + 3) * 8, UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE); \
+    }                                                                                                                 \
+    UI_SpriteDraw((task)->pos.vx + 144, (task)->pos.vy + 24, UI_SPRITE_LIST_RIGHT_TOP, UI_SPRITE_ALT_PAGE);           \
+    for ((i) = 0; (i) < 9; (i)++) {                                                                                   \
+        UI_SpriteDraw((task)->pos.vx + 144, (task)->pos.vy + ((i) + 5) * 8, UI_SPRITE_LIST_RIGHT_EDGE,                \
+                      UI_SPRITE_ALT_PAGE);                                                                            \
+    }                                                                                                                 \
+    UI_SpriteDraw((task)->pos.vx + 144, (task)->pos.vy + 112, UI_SPRITE_LIST_BOTTOM_RIGHT, UI_SPRITE_ALT_PAGE);       \
+    UI_SpriteDraw((task)->pos.vx, (task)->pos.vy + 120, UI_SPRITE_LIST_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);              \
+    for ((i) = 0; (i) < 9; (i)++) {                                                                                   \
+        UI_SpriteDraw((task)->pos.vx + ((i) + 1) * 8, (task)->pos.vy + 120, UI_SPRITE_LIST_BOTTOM_EDGE,               \
+                      UI_SPRITE_ALT_PAGE);                                                                            \
+    }                                                                                                                 \
+    UI_SpriteDraw((task)->pos.vx + 80, (task)->pos.vy + 120, UI_SPRITE_LIST_BOTTOM_JOIN, UI_SPRITE_ALT_PAGE);         \
+    for ((i) = 0; (i) < 6; (i)++) {                                                                                   \
+        UI_SpriteDraw((task)->pos.vx + ((i) + 11) * 8, (task)->pos.vy + 120, UI_SPRITE_LIST_COUNT_EDGE,               \
+                      UI_SPRITE_ALT_PAGE);                                                                            \
+    }                                                                                                                 \
+    UI_SpriteDraw((task)->pos.vx + 136, (task)->pos.vy + 120, UI_SPRITE_LIST_COUNT_RIGHT, UI_SPRITE_ALT_PAGE)
+
 /* The battle copy of the menu inventory panel: seven visible lines and a shorter frame, without the vital-tab marks. */
 /* func_800B25C0 */
 MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
@@ -907,26 +933,7 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
         task->u.list.tabs = tabs - MENU_LIST_FRAME_STEP;
     }
 
-    for (i = 0; i < 10; i++) {
-        UI_SpriteDraw(task->pos.vx + (i + 5) * 8, task->pos.vy, UI_SPRITE_FRAME_TOP_EDGE, UI_SPRITE_ALT_PAGE);
-    }
-    for (i = 0; i < 12; i++) {
-        UI_SpriteDraw(task->pos.vx, task->pos.vy + (i + 3) * 8, UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
-    }
-    UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + 24, UI_SPRITE_LIST_RIGHT_TOP, UI_SPRITE_ALT_PAGE);
-    for (i = 0; i < 9; i++) {
-        UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + (i + 5) * 8, UI_SPRITE_LIST_RIGHT_EDGE, UI_SPRITE_ALT_PAGE);
-    }
-    UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + 112, UI_SPRITE_LIST_BOTTOM_RIGHT, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw(task->pos.vx, task->pos.vy + 120, UI_SPRITE_LIST_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
-    for (i = 0; i < 9; i++) {
-        UI_SpriteDraw(task->pos.vx + (i + 1) * 8, task->pos.vy + 120, UI_SPRITE_LIST_BOTTOM_EDGE, UI_SPRITE_ALT_PAGE);
-    }
-    UI_SpriteDraw(task->pos.vx + 80, task->pos.vy + 120, UI_SPRITE_LIST_BOTTOM_JOIN, UI_SPRITE_ALT_PAGE);
-    for (i = 0; i < 6; i++) {
-        UI_SpriteDraw(task->pos.vx + (i + 11) * 8, task->pos.vy + 120, UI_SPRITE_LIST_COUNT_EDGE, UI_SPRITE_ALT_PAGE);
-    }
-    UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 120, UI_SPRITE_LIST_COUNT_RIGHT, UI_SPRITE_ALT_PAGE);
+    BATTLE_DRAW_LIST_WINDOW_FRAME(task, i);
 
     UI_ListDrawScrollbar(g_ItemCategoryIds[task->v.items.group], task->v.items.first, task->pos.vx + 144,
                          task->pos.vy + 24, 7, INV_SLOTS_PER_CATEGORY, 92);
@@ -1272,26 +1279,7 @@ MATCH void Menu_DrawEquipChoiceWindow(MenuPanelTask* task) {
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, s_BattleAbilityLine1Run, UI_SPRITE_ALT_PAGE);
     UI_SpriteDrawRun(task->pos.vx, task->pos.vy, s_BattleAbilityLine2Run, UI_SPRITE_ALT_PAGE);
 
-    for (i = 0; i < 10; i++) {
-        UI_SpriteDraw(task->pos.vx + (i + 5) * 8, task->pos.vy, UI_SPRITE_FRAME_TOP_EDGE, UI_SPRITE_ALT_PAGE);
-    }
-    for (i = 0; i < 12; i++) {
-        UI_SpriteDraw(task->pos.vx, task->pos.vy + (i + 3) * 8, UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
-    }
-    UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + 24, UI_SPRITE_LIST_RIGHT_TOP, UI_SPRITE_ALT_PAGE);
-    for (i = 0; i < 9; i++) {
-        UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + (i + 5) * 8, UI_SPRITE_LIST_RIGHT_EDGE, UI_SPRITE_ALT_PAGE);
-    }
-    UI_SpriteDraw(task->pos.vx + 144, task->pos.vy + 112, UI_SPRITE_LIST_BOTTOM_RIGHT, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw(task->pos.vx, task->pos.vy + 120, UI_SPRITE_LIST_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
-    for (i = 0; i < 9; i++) {
-        UI_SpriteDraw(task->pos.vx + (i + 1) * 8, task->pos.vy + 120, UI_SPRITE_LIST_BOTTOM_EDGE, UI_SPRITE_ALT_PAGE);
-    }
-    UI_SpriteDraw(task->pos.vx + 80, task->pos.vy + 120, UI_SPRITE_LIST_BOTTOM_JOIN, UI_SPRITE_ALT_PAGE);
-    for (i = 0; i < 6; i++) {
-        UI_SpriteDraw(task->pos.vx + (i + 11) * 8, task->pos.vy + 120, UI_SPRITE_LIST_COUNT_EDGE, UI_SPRITE_ALT_PAGE);
-    }
-    UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 120, UI_SPRITE_LIST_COUNT_RIGHT, UI_SPRITE_ALT_PAGE);
+    BATTLE_DRAW_LIST_WINDOW_FRAME(task, i);
     UI_SpriteDraw(task->pos.vx + 8, task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
     UI_SpriteDraw(task->pos.vx + 144, task->pos.vy, BATTLE_SPRITE_TITLE_MARK_RIGHT, UI_SPRITE_ALT_PAGE);
 

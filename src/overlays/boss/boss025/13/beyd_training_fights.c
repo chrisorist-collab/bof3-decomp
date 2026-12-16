@@ -418,7 +418,7 @@ MATCH static void Boss_EndTraining1Battle(void) {
 }
 
 /* func_800C2710 */
-MATCH static void Boss_InstallTraining2Hooks(void) {
+MATCH void Boss_InstallTraining2Hooks(void) {
     g_Battle.choose_ending_hook = Boss_ChooseTraining2Ending;
     g_Battle.end_hook           = Boss_EndTraining2Battle;
     g_Battle.boss_event_hook    = Boss_RunTraining2Event;
@@ -504,7 +504,7 @@ MATCH static void Boss_EndTraining2Battle(void) {
 }
 
 /* func_800C2B60 */
-MATCH static void Boss_InstallZigDuelHooks(void) {
+MATCH void Boss_InstallZigDuelHooks(void) {
     BOSS_INSTALL_HOOKS(Boss_ChooseZigDuelEnding, Boss_EndZigDuelBattle, Boss_RunZigDuelEvent);
 }
 

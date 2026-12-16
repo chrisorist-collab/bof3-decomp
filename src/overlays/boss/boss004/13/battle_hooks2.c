@@ -5,7 +5,7 @@ static void Boss_ChooseEngineerForemanEnding(void);
 static void Boss_EndEngineerForemanBattle(void);
 
 /* func_800C1FB0 */
-MATCH static void Boss_InstallEngineerForemanHooks(void) {
+MATCH void Boss_InstallEngineerForemanHooks(void) {
     BOSS_INSTALL_HOOKS(Boss_ChooseEngineerForemanEnding, Boss_EndEngineerForemanBattle, Boss_RunEngineerForemanEvent);
 }
 

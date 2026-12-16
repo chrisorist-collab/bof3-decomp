@@ -21,7 +21,7 @@ Boss_EnemyScriptMode = { addr = 0x800C1CA4, type = "func", source = "same body a
 Boss_TriggerRetreat = { addr = 0x800C1CDC, type = "func", source = "Switches the boss action to escape when marked to retreat." }
 Boss_CheckRetreatHP = { addr = 0x800C1D14, type = "func", source = "Flags retreat when remaining HP drops to a quarter of max HP." }
 Boss_EnemyScriptIdle2 = { addr = 0x800C1D68, type = "func", source = "empty body" }
-Boss_InstallBattleHooks = { addr = 0x800C1D70, type = "func", source = "Installs the boss battle hooks of boss033: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
+Boss_InstallBoss033Hooks = { addr = 0x800C1D70, type = "func", source = "Installs the boss battle hooks of boss033: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
 Boss_RunBattleEvent = { addr = 0x800C1DA8, type = "func", source = "Handles the boss battle events of boss033: ignores every event mode and returns 0." }
 Boss_ChooseBattleEnding = { addr = 0x800C1DB0, type = "func", source = "Chooses how the boss battle of boss033 ends (g_BattleChooseEndingHook). When a result bit in mask 6 is set runs func_800AC934(0), sets D_80146875 to 8, copies D_80145EC4 and D_80145EC8 into g_AreaScrollTargetX and g_AreaScrollTargetY and runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
 Boss_EndBattle = { addr = 0x800C1E24, type = "func", source = "Ends the boss battle of boss033: the battle-end hook (g_BattleEndHook) of this set, which does nothing." }

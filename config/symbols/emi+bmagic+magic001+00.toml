@@ -19,7 +19,7 @@ g_BMagicModule = { addr = 0x801EEC00, type = "MagicModule", size = 0x10, source 
 s_BMagicNueStompChildStepHandlers = { addr = 0x801EEC10, type = "Magic001StepHandlers", size = 0x2C, source = "Eleven step handlers of magic001, copied to the stack and run by header.step (byte 0x02) from func_801EF01C." }
 s_BMagicNueStompJumpStepHandlers = { addr = 0x801EEC3C, type = "BMagicNueStompJumpStepHandlers", size = 0xC, source = "table of BMagic_NueStompJumpTask: the routine its step byte selects" }
 s_BMagicNueStompJumpChildStepHandlers = { addr = 0x801EEC48, type = "Callback", size = 0x1C, source = "Step handlers for the secondary Nue Stomp jump animation." }
-BMagic_DispatchMode = { addr = 0x801EEC64, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic001 (Nue Stomp, Jump)." }
+BMagic_NueStompTask = { addr = 0x801EEC64, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the module head's three callbacks in magic001 (Nue Stomp, Jump)." }
 BMagic_NueStompStart = { addr = 0x801EECC4, type = "func", source = "NueStomp effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_NueStompEndWhenChildDone = { addr = 0x801EEF34, type = "func", source = "NueStomp effect routine: end when child done. Role read from the body, with the port's routine at the same address as evidence." }
 Effect_StartPlaying = { addr = 0x801EEFA4, type = "func", source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic001 (Nue Stomp, Jump)." }

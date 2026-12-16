@@ -184,7 +184,7 @@ MATCH static void Boss_EndMtGlausBattle(void) {
 }
 
 /* func_800C1E3C */
-MATCH static void Boss_InstallNueCaveHooks(void) {
+MATCH void Boss_InstallNueCaveHooks(void) {
     BOSS_INSTALL_HOOKS(Boss_ChooseNueCaveEnding, Boss_EndNueCaveBattle, Boss_RunNueCaveEvent);
 }
 
@@ -211,7 +211,7 @@ MATCH static void Boss_EndNueCaveBattle(void) {
 }
 
 /* func_800C1F08 */
-MATCH static void Boss_InstallSample1Hooks(void) {
+MATCH void Boss_InstallSample1Hooks(void) {
     BOSS_INSTALL_HOOKS(Boss_ChooseSample1Ending, Boss_EndSample1Battle, Boss_RunSample1Event);
 }
 

@@ -142,7 +142,7 @@ MATCH static void Boss_EndGaistBattle(void) {
 }
 
 /* func_800C1C70 */
-MATCH static void Boss_InstallSample9Hooks(void) {
+MATCH void Boss_InstallSample9Hooks(void) {
     BOSS_INSTALL_HOOKS(Boss_ChooseSample9Ending, Boss_EndSample9Battle, Boss_RunSample9Event);
 }
 

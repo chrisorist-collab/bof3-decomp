@@ -2,7 +2,7 @@
 #include "magic008_00.h"
 
 /* func_801EECF0 */
-MATCH static void BMagic_SkillStrikeGrowUpdate(void) {
+MATCH void BMagic_SkillStrikeGrowUpdate(void) {
     BMagicSkillStrikeStepHandlers handlers;
 
     handlers = g_BMagicSkillStrikeGrowModeHandlers;
@@ -194,7 +194,7 @@ MATCH void BMagic_SkillStrikeTwoBlowsStartPlay(void) {
 }
 
 /* func_801EFA74 */
-MATCH static void BMagic_SkillStrikeThreeBlowsUpdate(void) {
+MATCH void BMagic_SkillStrikeThreeBlowsUpdate(void) {
     BMagicSkillStrikeModeHandlers handlers;
 
     handlers = g_BMagicSkillStrikeThreeBlowsStepHandlers;

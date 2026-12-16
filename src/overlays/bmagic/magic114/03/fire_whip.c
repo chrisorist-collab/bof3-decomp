@@ -4,7 +4,7 @@
 static void BMagic_FireWhipDrawRing(void);
 
 /* func_801EEC44 */
-MATCH static void BMagic_FireWhipTask(void) {
+MATCH void BMagic_FireWhipTask(void) {
     Callback handlers[7];
     s32      tpage;
 

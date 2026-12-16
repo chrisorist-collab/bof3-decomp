@@ -12,7 +12,7 @@ Boss_EnemyScriptMode = { addr = 0x800C1B18, type = "func", source = "same body a
 Boss_DoNothing = { addr = 0x800C1B50, type = "func", source = "empty body" }
 Boss_AmalgamScriptIdle1 = { addr = 0x800C1B58, type = "func", source = "empty body" }
 Boss_AmalgamScriptIdle2 = { addr = 0x800C1B60, type = "func", source = "empty body" }
-Boss_InstallBattleHooks = { addr = 0x800C1B68, type = "func", source = "Installs the boss battle hooks of boss012: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
+Boss_InstallAmalgamHooks = { addr = 0x800C1B68, type = "func", source = "Installs the boss battle hooks of boss012: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
 Boss_RunBattleEvent = { addr = 0x800C1BA0, type = "func", source = "Handles the boss battle events of boss012: ignores every event mode and returns 0." }
 Boss_ChooseBattleEnding = { addr = 0x800C1BA8, type = "func", source = "Chooses how the boss battle of boss012 ends (g_BattleChooseEndingHook). On victory sets script variable 0 to 0x23, sets BATTLE_RESULT_NO_BGM in g_BattleResult and runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }
 Boss_EndBattle = { addr = 0x800C1C00, type = "func", source = "Ends the boss battle of boss012: the battle-end hook (g_BattleEndHook) of this set, which does nothing." }

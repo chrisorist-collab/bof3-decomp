@@ -332,16 +332,10 @@ MATCH static void Battle_UpdateItemTargetSideMode(void) {
 
 /* func_800991B4 */
 MATCH static void Battle_SetItemTargetSide(void) {
-    if (Item_GetFlags(g_UIPanelTasks[16].v.items.group,
+    BATTLE_INIT_TARGET_SIDE(
+        Item_GetFlags(g_UIPanelTasks[16].v.items.group,
                       g_ItemCategoryIds[g_UIPanelTasks[16].v.items.group][g_UIPanelTasks[16].v.items.cursor]) &
-        ITEM_SHOW_NAME) {
-        g_BattleActorTurn->command.target = BATTLE_TARGET_ENEMY_SIDE;
-    } else {
-        g_BattleActorTurn->command.target = BATTLE_TARGET_PARTY_SIDE;
-    }
-    g_Battle.ui_mode         = 1;
-    g_InputRepeatButtons     = 0;
-    g_Battle.selection_latch = 1;
+        ITEM_SHOW_NAME);
 }
 
 /* func_80099248 */

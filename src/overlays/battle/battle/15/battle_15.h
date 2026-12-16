@@ -933,10 +933,8 @@ void Battle_StatPopupHold(void);
 /* func_800AE82C */
 void Battle_SlotStatPopupStart(void);
 void func_800C18FC(void);
-void func_800C1908(void);
 void func_800C1930(void);
 void func_800C1984(void);
-void func_800C19A8(void);
 void func_800C19C4(void);
 void func_800C19C8(void);
 void func_800C19DC(void);
@@ -946,39 +944,17 @@ void func_800C1A0C(void);
 void func_800C1A14(void);
 void func_800C1A34(void);
 void func_800C1A88(void);
-void func_800C1A94(void);
-void func_800C1AB0(void);
 void func_800C1AD0(void);
-void func_800C1B0C(void);
 void func_800C1B40(void);
 void func_800C1B4C(void);
-void func_800C1B68(void);
 void func_800C1B7C(void);
-void func_800C1C0C(void);
-void func_800C1C70(void);
 void func_800C1D50(void);
-void func_800C1D70(void);
 void func_800C1D78(void);
 void func_800C1E0C(void);
-void func_800C1E3C(void);
-void func_800C1E50(void);
 void func_800C1EA8(void);
-void func_800C1F08(void);
-void func_800C1F9C(void);
-void func_800C1FB0(void);
-void func_800C200C(void);
-void func_800C2088(void);
-void func_800C20D8(void);
 void func_800C2114(void);
 void func_800C2184(void);
-void func_800C2280(void);
 void func_800C2340(void);
-void func_800C234C(void);
-void func_800C23F8(void);
-void func_800C24A0(void);
-void func_800C26DC(void);
-void func_800C2710(void);
-void func_800C2B60(void);
 /* func_801DB5CC */
 u32  Battle_TargetNext(u32 start_slot);
 /* func_801DB6F4 */
@@ -1013,23 +989,15 @@ void func_801EEC1C(void);
 void func_801EEC20(void);
 void func_801EEC24(void);
 void func_801EEC28(void);
-void func_801EEC2C(void);
-void func_801EEC30(void);
 void func_801EEC34(void);
 void func_801EEC38(void);
-void func_801EEC44(void);
-void func_801EEC48(void);
 void func_801EEC50(void);
-void func_801EEC64(void);
 void func_801EEC7C(void);
-void func_801EECA0(void);
-void func_801EECF0(void);
 void func_801EF058(void);
 void func_801EF248(void);
 void func_801EF384(void);
 void func_801EF644(void);
 void func_801EF72C(void);
-void func_801EFA74(void);
 void func_801EFD30(void);
 /* func_801AF494 */
 /* func_801AF930 */
@@ -1046,6 +1014,39 @@ static inline void Battle_ApplyHalfDamageAnim(s32 anim) {
     if (half != 0) {
         Battle_TryAddStatus(anim);
     }
+}
+
+/* Sets initial side targeting (enemy vs party) and latches the target-selection UI. */
+#define BATTLE_INIT_TARGET_SIDE(is_enemy)                             \
+    if (is_enemy) {                                                   \
+        g_BattleActorTurn->command.target = BATTLE_TARGET_ENEMY_SIDE; \
+    } else {                                                          \
+        g_BattleActorTurn->command.target = BATTLE_TARGET_PARTY_SIDE; \
+    }                                                                 \
+    g_Battle.ui_mode         = 1;                                     \
+    g_InputRepeatButtons     = 0;                                     \
+    g_Battle.selection_latch = 1
+
+/* Plays the cancel sound, dismisses target panels, and returns to the command menu. */
+static inline void Battle_CancelCommandTarget(void) {
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
+    g_UIPanelTasks[3].state = 1u;
+    g_UIPanelTasks[2].state = 1u;
+    Battle_ShowMessage(g_BattleMessageSlot);
+    g_Battle.selection_latch = 0u;
+    g_Battle.phase.step      = 2u;
+    g_Battle.phase.sub_step  = 0u;
+    g_Battle.ui_step         = 0u;
+}
+
+/* Copies equipped item slots from a saved character record into a battle party member. */
+static inline void Battle_CopyEquipSlots(Character* dst, const Character* src) {
+    dst->equip.weapon         = src->equip.weapon;
+    dst->equip.shield         = src->equip.shield;
+    dst->equip.helmet         = src->equip.helmet;
+    dst->equip.armor          = src->equip.armor;
+    dst->equip.accessories[0] = src->equip.accessories[0];
+    dst->equip.accessories[1] = src->equip.accessories[1];
 }
 
 /* Fill the 3x3 slot grid from the queued-slot allocator, then raise the panel.

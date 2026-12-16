@@ -12,7 +12,7 @@ static const BMagicRottenBreathCloudStepHandlers s_BMagicRottenBreathCloudStepHa
 static const BMagicRottenBreathStepHandlers      s_BMagicRottenBreathMoteStepHandlers;
 
 /* func_801EEC30 */
-MATCH static void BMagic_UpdateRottenBreath(void) {
+MATCH void BMagic_UpdateRottenBreath(void) {
     BMagicRottenBreathStepHandlers handlers = s_BMagicRottenBreathStepHandlers;
     PartyMember*                   saved_task;
     PartyMember*                   saved_battler;

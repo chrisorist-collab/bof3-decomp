@@ -72,7 +72,10 @@ MATCH static void Boss_SpawnCastOverlay(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
+/* func_800C1B0C */
+MATCH void Boss_InstallBoss052Hooks(void) {
+    BOSS_INSTALL_HOOKS(Boss_ChooseBattleEnding, Boss_EndBattle, Boss_RunBattleEvent);
+}
 
 /* func_800C1B44 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {

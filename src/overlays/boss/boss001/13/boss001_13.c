@@ -157,7 +157,10 @@ MATCH static void Boss_MoguScriptIdle2(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
+/* func_800C1E50 */
+MATCH void Boss_InstallMoguHooks(void) {
+    BOSS_INSTALL_HOOKS(Boss_ChooseBattleEnding, Boss_EndBattle, Boss_RunBattleEvent);
+}
 
 /* func_800C1E88 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {

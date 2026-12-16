@@ -18,7 +18,7 @@ g_BMagicModule = { addr = 0x801EEC00, type = "EMIModuleId", size = 0x4, source =
 g_BMagicOverlayModeHandlers = { addr = 0x801EEC04, type = "BMagicSequenceModeHandlers", size = 0x18, source = "Overlay top-level mode handler table immediately following g_BMagicModule." }
 s_BMagicDisembowelLeadStepHandlers = { addr = 0x801EEC1C, type = "Magic020StepHandlers", size = 0x20, source = "table of BMagic_DisembowelLeadUpdate: the routine its step byte selects" }
 s_BMagicDisembowelShadowStepHandlers = { addr = 0x801EEC3C, type = "BMagicDisembowelShadowStepHandlers", size = 0xC, source = "table of BMagic_DisembowelShadowUpdate: the routine its step byte selects" }
-Effect_DispatchMode = { addr = 0x801EEC48, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the six-handler table at the module head in magic020 (Disembowel)." }
+BMagic_DisembowelTask = { addr = 0x801EEC48, type = "func", source = "Runs the handler that header.mode (byte 0x01) selects from the six-handler table at the module head in magic020 (Disembowel)." }
 BMagic_DisembowelStart = { addr = 0x801EECC0, type = "func", source = "Disembowel effect routine: start. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DisembowelDarken = { addr = 0x801EF0F8, type = "func", source = "Disembowel effect routine: darken. Role read from the body, with the port's routine at the same address as evidence." }
 BMagic_DisembowelFlashFade = { addr = 0x801EF234, type = "func", source = "Draws and fades out the Disembowel screen flash after all slashes finish." }

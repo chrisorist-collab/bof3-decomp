@@ -242,7 +242,7 @@ MATCH static void Boss_NinaScriptIdle2(void) {
 }
 
 /* func_800C200C */
-MATCH static void Boss_InstallCaptureHooks(void) {
+MATCH void Boss_InstallCaptureHooks(void) {
     BOSS_INSTALL_HOOKS(Boss_ChooseCaptureEnding, Boss_EndCaptureBattle, Boss_RunCaptureEvent);
 }
 
@@ -270,7 +270,7 @@ MATCH static void Boss_EndCaptureBattle(void) {
 }
 
 /* func_800C20D8 */
-MATCH static void Boss_InstallRescueHooks(void) {
+MATCH void Boss_InstallRescueHooks(void) {
     g_Battle.choose_ending_hook = Boss_ChooseRescueEnding;
     g_Battle.end_hook           = Boss_EndRescueBattle;
     g_Battle.boss_event_hook    = Boss_RunRescueEvent;

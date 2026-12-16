@@ -41,7 +41,7 @@ Boss_EnemyScriptIdle1 = { addr = 0x800C2330, type = "func", source = "empty body
 Boss_EnemyScriptIdle2 = { addr = 0x800C2338, type = "func", source = "empty body" }
 Boss_StartEffectAction = { addr = 0x800C2340, type = "func", source = "spawns the enemy effect, then sets the effect script flag and g_Battle.unk_DE" }
 Boss_SpawnEnemyEffect = { addr = 0x800C238C, type = "func", source = "allocates an effect slot and copies the enemy battler record into it" }
-Boss_InstallBattleHooks = { addr = 0x800C24A0, type = "func", source = "Installs the boss battle hooks of boss055: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
+Boss_InstallBoss055Hooks = { addr = 0x800C24A0, type = "func", source = "Installs the boss battle hooks of boss055: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
 Boss_RunBattleEvent = { addr = 0x800C24D8, type = "func", source = "Handles the boss battle events of boss055: ignores every event mode and returns 0." }
 Boss_ChooseBattleEnding = { addr = 0x800C24E0, type = "func", source = "Chooses how the boss battle of boss055 ends: g_BattleChooseEndingHook runs it from Battle_LoadEndOverlay once the battle result is set; the body is not decompiled." }
 Boss_EndBattle = { addr = 0x800C26B4, type = "func", source = "Ends the boss battle of boss055 (g_BattleEndHook): runs Battle_ShowActorEntry(0)." }

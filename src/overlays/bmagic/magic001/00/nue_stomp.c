@@ -44,7 +44,15 @@ static const Callback s_BMagicNueStompJumpChildStepHandlers[7] = {
     BMagic_NueStompJumpChildReturn, Effect_PrimeTintOnScriptReady, BMagic_NueStompJumpChildDim,
     BMagic_NueStompJumpChildFade};
 
-#include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
+#include "overlays/bmagic/shared/module.h"
+
+/* func_801EEC64 */
+MATCH void BMagic_NueStompTask(void) {
+    MagicModuleStepHandlers handlers;
+
+    handlers = g_BMagicModule.steps;
+    handlers.steps[SELF(PartyMember)->header.mode]();
+}
 
 /* func_801EECC4 */
 MATCH void BMagic_NueStompStart(void) {

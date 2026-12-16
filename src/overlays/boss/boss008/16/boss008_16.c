@@ -231,7 +231,7 @@ MATCH static void Boss_DoksenScriptIdle2(void) {
 }
 
 /* func_800C1F9C */
-MATCH static void Boss_InstallTorastHooks(void) {
+MATCH void Boss_InstallTorastHooks(void) {
     BOSS_INSTALL_HOOKS(Boss_ChooseTorastEnding, Boss_EndTorastBattle, Boss_RunTorastEvent);
 }
 
@@ -257,7 +257,7 @@ MATCH static void Boss_EndTorastBattle(void) {
 }
 
 /* func_800C2088 */
-MATCH static void Boss_InstallKassenHooks(void) {
+MATCH void Boss_InstallKassenHooks(void) {
     BOSS_INSTALL_HOOKS(Boss_ChooseKassenEnding, Boss_EndKassenBattle, Boss_RunKassenEvent);
 }
 
@@ -311,7 +311,7 @@ MATCH static void Boss_EndGaltelBattle(void) {
 }
 
 /* func_800C2280 */
-MATCH static void Boss_InstallDoksenHooks(void) {
+MATCH void Boss_InstallDoksenHooks(void) {
     g_Battle.choose_ending_hook = Boss_ChooseDoksenEnding;
     g_Battle.end_hook           = Boss_EndDoksenBattle;
     g_Battle.boss_event_hook    = Boss_RunDoksenEvent;

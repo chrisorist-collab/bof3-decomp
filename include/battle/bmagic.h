@@ -22,7 +22,21 @@ ASSERT_PSX_SIZE(MagicModule, 0x10);
 
 /* The effect-module entry points, in address order: battle/battle/03 runs a module through these steps. */
 void func_801EEC04(void);
+/* func_801EEC2C */
+void BMagic_HowlingTask(void);
+/* func_801EEC30 */
+void BMagic_UpdateRottenBreath(void);
+/* func_801EEC44 */
+void BMagic_FireWhipTask(void);
+/* func_801EEC48 */
+void BMagic_DisembowelTask(void);
 void func_801EEC58(void);
+/* func_801EEC64 */
+void BMagic_NueStompTask(void);
+/* func_801EECA0 */
+void BMagic_ChargeUpdate(void);
+/* func_801EECF0 */
+void BMagic_SkillStrikeGrowUpdate(void);
 void func_801EED70(void);
 void func_801EED7C(void);
 void func_801EED98(void);
@@ -118,6 +132,8 @@ void func_801EF78C(void);
 void func_801EF8CC(void);
 void func_801EF9E4(void);
 void func_801EF9F0(void);
+/* func_801EFA74 */
+void BMagic_SkillStrikeThreeBlowsUpdate(void);
 void func_801EFAB8(void);
 void func_801EFF44(void);
 void func_801F0018(void);

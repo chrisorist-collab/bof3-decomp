@@ -75,6 +75,55 @@ u8          Battle_SlotIsBlocked(u32 slot);
 void        Battle_CenterCamera(void);
 /* func_800AFF98 */
 u8          Battle_SelectStepRule(void);
+/* Single-owner boss overlay hooks called from battle/battle/15. */
+/* func_800C1908 */
+void        Boss_InstallBoss050Hooks(void);
+/* func_800C19A8 */
+void        Boss_RunAttackEffect(void);
+/* func_800C1A94 */
+void        Boss_InstallSample8Hooks(void);
+/* func_800C1AB0 */
+void        Boss_InstallSample10Hooks(void);
+/* func_800C1B0C */
+void        Boss_InstallBoss052Hooks(void);
+/* func_800C1B68 */
+void        Boss_InstallAmalgamHooks(void);
+/* func_800C1C0C */
+void        Boss_InstallMinerEngineerHooks(void);
+/* func_800C1C70 */
+void        Boss_InstallSample9Hooks(void);
+/* func_800C1D70 */
+void        Boss_InstallBoss033Hooks(void);
+/* func_800C1E3C */
+void        Boss_InstallNueCaveHooks(void);
+/* func_800C1E50 */
+void        Boss_InstallMoguHooks(void);
+/* func_800C1F08 */
+void        Boss_InstallSample1Hooks(void);
+/* func_800C1F9C */
+void        Boss_InstallTorastHooks(void);
+/* func_800C1FB0 */
+void        Boss_InstallEngineerForemanHooks(void);
+/* func_800C200C */
+void        Boss_InstallCaptureHooks(void);
+/* func_800C2088 */
+void        Boss_InstallKassenHooks(void);
+/* func_800C20D8 */
+void        Boss_InstallRescueHooks(void);
+/* func_800C2280 */
+void        Boss_InstallDoksenHooks(void);
+/* func_800C234C */
+void        Boss_InstallMinerForemanHooks(void);
+/* func_800C23F8 */
+void        Boss_InstallCawerHooks(void);
+/* func_800C24A0 */
+void        Boss_InstallBoss055Hooks(void);
+/* func_800C26DC */
+void        Boss_InstallPatrioHooks(void);
+/* func_800C2710 */
+void        Boss_InstallTraining2Hooks(void);
+/* func_800C2B60 */
+void        Boss_InstallZigDuelHooks(void);
 /* func_801D1014 */
 void        Battle_Update(void);
 /* func_801D8270 */

@@ -9,7 +9,12 @@ typedef StepHandlers3 BMagicDisembowelShadowStepHandlers;
 static const BMagicDisembowelLeadStepHandlers   s_BMagicDisembowelLeadStepHandlers;
 static const BMagicDisembowelShadowStepHandlers s_BMagicDisembowelShadowStepHandlers;
 
-#include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
+/* func_801EEC48 */
+MATCH void BMagic_DisembowelTask(void) {
+    BMagicSequenceModeHandlers handlers;
+
+    BMAGIC_DISPATCH_STEP_HANDLERS(g_BMagicOverlayModeHandlers, header.mode);
+}
 
 #include "overlays/bmagic/shared/Effect_CopyActiveBattlerToSlot.inc.c"
 

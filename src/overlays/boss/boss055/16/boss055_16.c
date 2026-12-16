@@ -316,7 +316,10 @@ MATCH static void Boss_SpawnEnemyEffect(u8 mode, u8 index) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
+/* func_800C24A0 */
+MATCH void Boss_InstallBoss055Hooks(void) {
+    BOSS_INSTALL_HOOKS(Boss_ChooseBattleEnding, Boss_EndBattle, Boss_RunBattleEvent);
+}
 
 /* func_800C24D8 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {

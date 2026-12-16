@@ -32,7 +32,10 @@ MATCH static void Boss_EnemyScriptIdle2(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/boss/shared/Boss_InstallBattleHooks.inc.c"
+/* func_800C1908 */
+MATCH void Boss_InstallBoss050Hooks(void) {
+    BOSS_INSTALL_HOOKS(Boss_ChooseBattleEnding, Boss_EndBattle, Boss_RunBattleEvent);
+}
 
 /* func_800C1940 */
 MATCH static u8 Boss_RunBattleEvent(u32 mode) {
@@ -55,7 +58,7 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* func_800C19A8 */
-MATCH static void Boss_RunAttackEffect(void) {
+MATCH void Boss_RunAttackEffect(void) {
     Callback steps[3];
 
     memcpy(steps, g_BossAttackEffectStepHandlers, sizeof(steps));

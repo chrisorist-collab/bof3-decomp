@@ -11,7 +11,7 @@ Boss_EnemyScriptMode = { addr = 0x800C1984, type = "func", source = "enemy scrip
 Boss_DoNothing = { addr = 0x800C19BC, type = "func", source = "empty body" }
 Boss_EnemyScriptIdle1 = { addr = 0x800C19C4, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Boss_SpawnCastOverlay = { addr = 0x800C19CC, type = "func", source = "Allocates a cast overlay copying the active enemy during spell windup." }
-Boss_InstallBattleHooks = { addr = 0x800C1B0C, type = "func", source = "Installs the boss battle hooks of boss052: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
+Boss_InstallBoss052Hooks = { addr = 0x800C1B0C, type = "func", source = "Installs the boss battle hooks of boss052: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
 Boss_RunBattleEvent = { addr = 0x800C1B44, type = "func", source = "Handles the boss battle events of boss052: ignores every event mode and returns 0." }
 Boss_ChooseBattleEnding = { addr = 0x800C1B4C, type = "func", source = "Chooses how the boss battle of boss052 ends: g_BattleChooseEndingHook runs it from Battle_LoadEndOverlay once the battle result is set; the body is not decompiled." }
 Boss_EndBattle = { addr = 0x800C1D14, type = "func", source = "Ends the boss battle of boss052 (g_BattleEndHook): runs Battle_ShowActorEntry(0), takes the actor func_800AC754(0) returns and selects its script 5." }

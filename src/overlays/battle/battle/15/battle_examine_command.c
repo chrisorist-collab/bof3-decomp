@@ -57,15 +57,7 @@ MATCH static void Battle_ConfirmExamine(void) {
 
 /* func_800982E4 */
 MATCH static void Battle_CancelExamine(void) {
-    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-    g_UIPanelTasks[3].state = 1u;
-    g_UIPanelTasks[2].state = 1u;
-    Battle_ShowMessage(g_BattleMessageSlot);
-    g_Battle.selection_latch = 0u;
-
-    g_Battle.phase.step     = 2u;
-    g_Battle.phase.sub_step = 0u;
-    g_Battle.ui_step        = 0u;
+    Battle_CancelCommandTarget();
 }
 
 /* D_800B4418 */

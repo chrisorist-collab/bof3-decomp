@@ -433,15 +433,10 @@ MATCH void Battle_CastDisembowel(void) {
         }
         Char_RebuildStats(&g_SaveData.characters[g_Game.members[g_Battle.active_battler].character_index]);
         for (i = 0; i < g_Battle.party_count; i++) {
-            member_chr                       = &g_Game.members[i].chr;
-            cell                             = &g_SaveData.characters[g_Game.members[i].character_index];
-            member_chr->equip.weapon         = cell->equip.weapon;
-            member_chr->equip.shield         = cell->equip.shield;
-            member_chr->equip.helmet         = cell->equip.helmet;
-            member_chr->equip.armor          = cell->equip.armor;
-            member_chr->equip.accessories[0] = cell->equip.accessories[0];
-            member_chr->equip.accessories[1] = cell->equip.accessories[1];
-            member_chr->base                 = cell->stats;
+            member_chr = &g_Game.members[i].chr;
+            cell       = &g_SaveData.characters[g_Game.members[i].character_index];
+            Battle_CopyEquipSlots(member_chr, cell);
+            member_chr->base = cell->stats;
         }
         Battle_ApplyFormationStats();
         for (i = 0; i < g_Battle.party_count; i++) {
@@ -716,15 +711,10 @@ MATCH void Battle_UseMandrake(void) {
         }
         Char_RebuildStats(&g_SaveData.characters[g_Game.members[g_Battle.target].character_index]);
         for (i = 0; i < g_Battle.party_count; i++) {
-            member_chr                       = &g_Game.members[i].chr;
-            cell                             = &g_SaveData.characters[g_Game.members[i].character_index];
-            member_chr->equip.weapon         = cell->equip.weapon;
-            member_chr->equip.shield         = cell->equip.shield;
-            member_chr->equip.helmet         = cell->equip.helmet;
-            member_chr->equip.armor          = cell->equip.armor;
-            member_chr->equip.accessories[0] = cell->equip.accessories[0];
-            member_chr->equip.accessories[1] = cell->equip.accessories[1];
-            member_chr->base                 = cell->stats;
+            member_chr = &g_Game.members[i].chr;
+            cell       = &g_SaveData.characters[g_Game.members[i].character_index];
+            Battle_CopyEquipSlots(member_chr, cell);
+            member_chr->base = cell->stats;
         }
         Battle_ApplyFormationStats();
         for (i = 0; i < g_Battle.party_count; i++) {

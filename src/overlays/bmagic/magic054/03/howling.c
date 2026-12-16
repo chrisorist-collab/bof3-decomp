@@ -2,7 +2,7 @@
 #include "magic054_03.h"
 
 /* func_801EEC2C */
-MATCH static void BMagic_HowlingTask(void) {
+MATCH void BMagic_HowlingTask(void) {
     BMagicHowlingStepHandlers table;
 
     table = g_BMagicHowlingStepHandlers;

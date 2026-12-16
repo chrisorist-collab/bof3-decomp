@@ -469,14 +469,7 @@ MATCH static void Battle_SetItemCommandTarget(void) {
 
     packed = g_Game.members[g_BattleMessageSlot->slot].u.turn.command.id;
     flags  = Item_GetFlags(packed >> 8, packed & BYTE_MASK);
-    if ((flags & ITEM_SHOW_NAME) != 0) {
-        g_BattleActorTurn->command.target = BATTLE_TARGET_ENEMY_SIDE;
-    } else {
-        g_BattleActorTurn->command.target = BATTLE_TARGET_PARTY_SIDE;
-    }
-    g_Battle.ui_mode         = 1;
-    g_InputRepeatButtons     = 0;
-    g_Battle.selection_latch = 1;
+    BATTLE_INIT_TARGET_SIDE((flags & ITEM_SHOW_NAME) != 0);
 }
 
 /* func_8009A664 */
@@ -497,16 +490,6 @@ MATCH static void Battle_ToggleEquipTargetSide(void) {
         g_BattleActorTurn->command.target ^= BATTLE_TARGET_BOTH_SIDES;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
-}
-
-/* Copies equipped item slots from a saved character record into a battle party member. */
-static inline void Battle_CopyEquipSlots(Character* dst, const Character* src) {
-    dst->equip.weapon         = src->equip.weapon;
-    dst->equip.shield         = src->equip.shield;
-    dst->equip.helmet         = src->equip.helmet;
-    dst->equip.armor          = src->equip.armor;
-    dst->equip.accessories[0] = src->equip.accessories[0];
-    dst->equip.accessories[1] = src->equip.accessories[1];
 }
 
 /* Reapplies formation stats, copies base stats to active stats for live party members, and rescales battle stats. */

@@ -333,7 +333,7 @@ MATCH static void Boss_EndClawBattle(void) {
 }
 
 /* func_800C23F8 */
-MATCH static void Boss_InstallCawerHooks(void) {
+MATCH void Boss_InstallCawerHooks(void) {
     BOSS_INSTALL_HOOKS(Boss_ChooseCawerEnding, Boss_EndCawerBattle, Boss_RunCawerEvent);
 }
 
@@ -406,7 +406,7 @@ MATCH static void Boss_EndCawerBattle(void) {
 }
 
 /* func_800C26DC */
-MATCH static void Boss_InstallPatrioHooks(void) {
+MATCH void Boss_InstallPatrioHooks(void) {
     BOSS_INSTALL_HOOKS(Boss_ChoosePatrioEnding, Boss_EndPatrioBattle, Boss_RunPatrioEvent);
 }
 

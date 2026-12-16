@@ -84,7 +84,7 @@ MATCH static void Boss_EnemyScriptIdle2(void) {
 }
 
 /* func_800C1C0C */
-MATCH static void Boss_InstallMinerEngineerHooks(void) {
+MATCH void Boss_InstallMinerEngineerHooks(void) {
     BOSS_INSTALL_HOOKS(Boss_ChooseMinerEngineerEnding, Boss_EndMinerEngineerBattle, Boss_RunMinerEngineerEvent);
 }
 

@@ -634,7 +634,31 @@ g_BattleGeneGrid = { addr = 0x800B7070, type = "u8", size = 0x18, source = "Avai
 g_BattleGeneSlotStates = { addr = 0x800B7088, type = "BattleGeneSlotState", size = 0x24, source = "Per-gene slot state bytes cleared when the Dragon Gene panel opens." }
 g_BattleGeneListScrollItems = { addr = 0x800B70AC, type = "u8", size = 0xC, source = "Scrollbar occupancy array for the six saved gene-list rows." }
 g_BattleCommandGridScrollItems = { addr = 0x800B70B8, type = "u8", size = 0xC, source = "Scrollbar occupancy array for the twelve command-grid rows." }
+Boss_InstallBoss050Hooks = { addr = 0x800C1908, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss050/16." }
 g_BattleBossModule = { addr = 0x800C19A8, alias = true, source = "start of the boss image an archive loads; selection rows now reference func_800C19A8/func_800C19C4 directly." }
+Boss_RunAttackEffect = { addr = 0x800C19A8, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss050/16." }
+Boss_InstallSample8Hooks = { addr = 0x800C1A94, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss014/16." }
+Boss_InstallSample10Hooks = { addr = 0x800C1AB0, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss024/16." }
+Boss_InstallBoss052Hooks = { addr = 0x800C1B0C, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss052/16." }
+Boss_InstallAmalgamHooks = { addr = 0x800C1B68, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss012/16." }
+Boss_InstallMinerEngineerHooks = { addr = 0x800C1C0C, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss004/13." }
+Boss_InstallSample9Hooks = { addr = 0x800C1C70, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss035/16." }
+Boss_InstallBoss033Hooks = { addr = 0x800C1D70, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss033/16." }
+Boss_InstallNueCaveHooks = { addr = 0x800C1E3C, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss002/16." }
+Boss_InstallMoguHooks = { addr = 0x800C1E50, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss001/13." }
+Boss_InstallSample1Hooks = { addr = 0x800C1F08, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss002/16." }
+Boss_InstallTorastHooks = { addr = 0x800C1F9C, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss008/16." }
+Boss_InstallEngineerForemanHooks = { addr = 0x800C1FB0, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss004/13." }
+Boss_InstallCaptureHooks = { addr = 0x800C200C, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss013/16." }
+Boss_InstallKassenHooks = { addr = 0x800C2088, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss008/16." }
+Boss_InstallRescueHooks = { addr = 0x800C20D8, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss013/16." }
+Boss_InstallDoksenHooks = { addr = 0x800C2280, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss008/16." }
+Boss_InstallMinerForemanHooks = { addr = 0x800C234C, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss004/13." }
+Boss_InstallCawerHooks = { addr = 0x800C23F8, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss018/16." }
+Boss_InstallBoss055Hooks = { addr = 0x800C24A0, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss055/16." }
+Boss_InstallPatrioHooks = { addr = 0x800C26DC, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss018/16." }
+Boss_InstallTraining2Hooks = { addr = 0x800C2710, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss025/13." }
+Boss_InstallZigDuelHooks = { addr = 0x800C2B60, type = "func", alias = true, source = "Cross-overlay call into emi/boss/boss025/13." }
 g_BattleEnemyEvents = { addr = 0x800E407C, type = "u8", alias = true, source = "The event packets of each enemy type record of the encounter block, one 0x88-byte record per type; Battle_TriggerEnemyEvents walks them." }
 g_BattleAbilityCursors = { addr = 0x801454F4, type = "u8", size = 0x9, alias = true, field = "g_SaveData.battle_ability_cursors", source = "Saved group, first row and cursor for each of the three party slots." }
 D_80145F04 = { addr = 0x80145F04, type = "u8", alias = true, field = "g_Game.members[0].chr", source = "The battle panel records, stride 0x140, one per party slot: Battle_RescaleStats and the battle overlays read a member's stats, name and command state from a row." }
@@ -669,3 +693,11 @@ s_BattleBattlerTemplates = { addr = 0x801EBF20, type = "PartyMember", size = 0x3
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", alias = true }
 g_BattleEffectOrigin = { addr = 0x801EC364, type = "WorldPos", size = 0xC, alias = true, field = "g_BattleEffects[0].pos", source = "Battle_CureStatus restores the battler position from the effect in the same slot." }
 g_BattleEffectModule = { addr = 0x801EEC00, type = "PartyMember*", alias = true, source = "start of the effect module an archive loads; selection rows now reference func_801EE.../func_801EF... directly." }
+BMagic_HowlingTask = { addr = 0x801EEC2C, type = "func", alias = true, source = "Cross-overlay call into emi/bmagic/magic054/03." }
+BMagic_UpdateRottenBreath = { addr = 0x801EEC30, type = "func", alias = true, source = "Cross-overlay call into emi/bmagic/magic081/03." }
+BMagic_FireWhipTask = { addr = 0x801EEC44, type = "func", alias = true, source = "Cross-overlay call into emi/bmagic/magic114/03." }
+BMagic_DisembowelTask = { addr = 0x801EEC48, type = "func", alias = true, source = "Cross-overlay call into emi/bmagic/magic020/03." }
+BMagic_NueStompTask = { addr = 0x801EEC64, type = "func", alias = true, source = "Cross-overlay call into emi/bmagic/magic001/00." }
+BMagic_ChargeUpdate = { addr = 0x801EECA0, type = "func", alias = true, source = "Cross-overlay call into emi/bmagic/magic015/00." }
+BMagic_SkillStrikeGrowUpdate = { addr = 0x801EECF0, type = "func", alias = true, source = "Cross-overlay call into emi/bmagic/magic008/00." }
+BMagic_SkillStrikeThreeBlowsUpdate = { addr = 0x801EFA74, type = "func", alias = true, source = "Cross-overlay call into emi/bmagic/magic008/00." }
