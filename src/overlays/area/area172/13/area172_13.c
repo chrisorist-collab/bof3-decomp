@@ -104,9 +104,11 @@ MATCH static void Area_TeepoFlashUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaTeepoFlashModeHandlers, SELF(Actor)->header.mode);
 }
 
+#define AREA_TEEPO_FLASH_IN_TICKS 90
+
 /* func_801F2C48 */
 MATCH void Area_TeepoFlashStart(void) {
-    ACTOR_INIT_SCREEN_FADE(90);
+    ACTOR_INIT_SCREEN_FADE(AREA_TEEPO_FLASH_IN_TICKS);
 }
 
 /* func_801F2C84 */
@@ -119,7 +121,7 @@ MATCH static void Area_TeepoFlashIn(void) {
     work = SELF(Actor);
     step = work->timer;
     if (step != 0) {
-        shade            = ~(step * 255 / 90);
+        shade            = ~(step * 255 / AREA_TEEPO_FLASH_IN_TICKS);
         work->tint.rgb.b = shade;
         work->tint.rgb.g = shade;
         work->tint.rgb.r = shade;

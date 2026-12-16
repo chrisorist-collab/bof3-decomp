@@ -12,9 +12,11 @@ static void Scene_DarkenDrawActors(void);
 /* func_801F7568 */
 static void Scene_MonologueDrawPair(void);
 
+#define SCENE_DARKEN_FADE_TICKS 15
+
 /* func_801F6EE8 */
 MATCH static void Scene_DarkenInit(void) {
-    ACTOR_INIT_SCREEN_FADE(15);
+    ACTOR_INIT_SCREEN_FADE(SCENE_DARKEN_FADE_TICKS);
 }
 
 /* func_801F6F24 */

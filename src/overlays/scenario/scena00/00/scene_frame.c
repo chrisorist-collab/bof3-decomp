@@ -245,9 +245,12 @@ MATCH static void Scene_ChapterFadeDraw(s32 chapter_id) {
     GFX_AddPrim(SELF(Actor)->draw_layer, sizeof(SPRT));
 }
 
+#define SCENE_CHAPTER_FADE_INIT_TICKS 240 /* overwritten with HOLD_TICKS once color.r reaches 0x80 */
+#define SCENE_CHAPTER_FADE_HOLD_TICKS 255
+
 /* func_801F7264 */
 MATCH static void Scene_ChapterFadeStart(void) {
-    ACTOR_INIT_SCREEN_FADE(240);
+    ACTOR_INIT_SCREEN_FADE(SCENE_CHAPTER_FADE_INIT_TICKS);
 }
 
 /* func_801F72A0 */
@@ -264,7 +267,7 @@ MATCH static void Scene_ChapterFadeIn(void) {
     if (work->color.r == 0x80) {
         g_ScriptVarsReq.byte = 0x14;
         work->step           = 2;
-        SELF(Actor)->timer   = 255;
+        SELF(Actor)->timer   = SCENE_CHAPTER_FADE_HOLD_TICKS;
     }
 }
 

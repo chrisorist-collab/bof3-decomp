@@ -225,19 +225,18 @@ static inline void Area_InitZubloRingWork(void* work, s32 active_word) {
     ((s32*)work)[9]  = active_word;
 }
 
-/* Clears the screen-fade actor's RGB tint, arms its fade timer for `duration` frames, and enters active mode 1.
- * Macro (matching ACTOR_CLEAR_TINT) so include/area/effects.h stays self-contained under TARGET_PSX=0 without
- * requiring sys/actor.h or sys/scratchpad.h to be included first. */
-#define ACTOR_INIT_SCREEN_FADE(duration)        \
-    do {                                        \
-        Actor* work;                            \
-                                                \
-        work                     = SELF(Actor); \
-        work->tint.rgb.b         = 0;           \
-        work->tint.rgb.g         = 0;           \
-        work->tint.rgb.r         = 0;           \
-        SELF(Actor)->timer       = (duration);  \
-        SELF(Actor)->header.mode = 1;           \
+/* Clears screen-fade RGB tint, sets Actor.timer (30 Hz VSync(2) ticks), and enters mode 1.
+ * Macro so include/area/effects.h stays self-contained under TARGET_PSX=0. */
+#define ACTOR_INIT_SCREEN_FADE(duration_ticks)       \
+    do {                                             \
+        Actor* work;                                 \
+                                                     \
+        work                     = SELF(Actor);      \
+        work->tint.rgb.b         = 0;                \
+        work->tint.rgb.g         = 0;                \
+        work->tint.rgb.r         = 0;                \
+        SELF(Actor)->timer       = (duration_ticks); \
+        SELF(Actor)->header.mode = 1;                \
     } while (0)
 
 #endif

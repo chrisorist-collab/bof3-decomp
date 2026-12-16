@@ -46,9 +46,11 @@ MATCH static void Area_DesertCampTintUpdate(void) {
     SYS_DISPATCH_BYTE(g_AreaDesertCampTintModeHandlers, SELF(Actor)->header.mode);
 }
 
+#define AREA_DESERT_CAMP_TINT_TICKS 60
+
 /* func_801F2CC4 */
 MATCH static void Area_DesertCampTintStart(void) {
-    ACTOR_INIT_SCREEN_FADE(60);
+    ACTOR_INIT_SCREEN_FADE(AREA_DESERT_CAMP_TINT_TICKS);
 }
 
 /* func_801F2D00 */
