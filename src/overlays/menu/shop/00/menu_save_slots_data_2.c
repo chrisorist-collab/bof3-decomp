@@ -1,29 +1,29 @@
 #include "shop_00.h"
 
-static char D_801E540C[4] = "\x82\x4F";
+static char s_SaveCardDigit0[4] = "\x82\x4F";
 
-static char D_801E5410[4] = "\x82\x50";
+static char s_SaveCardDigit1[4] = "\x82\x50";
 
-static char D_801E5414[4] = "\x82\x51";
+static char s_SaveCardDigit2[4] = "\x82\x51";
 
-static char D_801E5418[4] = "\x82\x52";
+static char s_SaveCardDigit3[4] = "\x82\x52";
 
-static char D_801E541C[4] = "\x82\x53";
+static char s_SaveCardDigit4[4] = "\x82\x53";
 
-static char D_801E5420[4] = "\x82\x54";
+static char s_SaveCardDigit5[4] = "\x82\x54";
 
-static char D_801E5424[4] = "\x82\x55";
+static char s_SaveCardDigit6[4] = "\x82\x55";
 
-static char D_801E5428[4] = "\x82\x56";
+static char s_SaveCardDigit7[4] = "\x82\x56";
 
-static char D_801E542C[4] = "\x82\x57";
+static char s_SaveCardDigit8[4] = "\x82\x57";
 
-static char D_801E5430[4] = "\x82\x58";
+static char s_SaveCardDigit9[4] = "\x82\x58";
 
 /* D_801E5434 */
 const char* g_SaveCardFullWidthDigits[10] = {
-    D_801E540C, D_801E5410, D_801E5414, D_801E5418, D_801E541C,
-    D_801E5420, D_801E5424, D_801E5428, D_801E542C, D_801E5430,
+    s_SaveCardDigit0, s_SaveCardDigit1, s_SaveCardDigit2, s_SaveCardDigit3, s_SaveCardDigit4,
+    s_SaveCardDigit5, s_SaveCardDigit6, s_SaveCardDigit7, s_SaveCardDigit8, s_SaveCardDigit9,
 };
 
 /* D_801E545C */

@@ -427,7 +427,7 @@ extern u8                 g_SaveNextState;
 extern u8                 g_SavePromptMessage;
 /* D_801E60F0 */
 extern u8                 g_SaveSlotCursor;
-extern u8                 D_801E60F4;
+extern u8                 g_InnCancelled;
 /* D_801E60F8 */
 extern u8                 g_SaveCardPortMask;
 /* D_801E60FC */
@@ -440,15 +440,15 @@ extern u8                 g_SaveSlotDisplayNumber;
 extern u8                 g_SaveFileCount;
 /* D_801E6110 */
 extern u8                 g_SaveCompleted;
-extern u8                 D_801E6244[];
+extern u8                 g_PartyStandby[];
 extern u8                 D_801E6248[];
 extern u8                 D_801E6249[];
-extern u8                 D_801E6250;
-extern u8                 D_801E6254;
-extern u8                 D_801E6258;
-extern u8                 D_801E625C;
-extern volatile u8        D_801E6260;
-extern u8                 D_801E6264[];
+extern u8                 g_PartySwapStandbyCount;
+extern u8                 g_PartySwapLockedCharacter;
+extern u8                 g_SkillInkMemberCount;
+extern u8                 g_SkillInkMemberIndex;
+extern volatile u8        g_SkillInkCommandCursor;
+extern u8                 g_SkillInkMemberIds[];
 
 void Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle);
 /* func_801AF494 */

@@ -16,10 +16,10 @@ MATCH void Menu_SkillInkOpen(void) {
     u8  count;
 
     Menu_SkillInkInitPanels();
-    counter    = &g_MenuStep.sub_step;
-    count      = *counter;
-    D_801E6260 = 0;
-    *counter   = count + 1;
+    counter                 = &g_MenuStep.sub_step;
+    count                   = *counter;
+    g_SkillInkCommandCursor = 0;
+    *counter                = count + 1;
 }
 
 /* func_801DF9EC */
@@ -32,7 +32,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
     /* FAKE: reuse a1 for the panel number and member byte instead of a3. */
     FAKE_REG(u8, panel_value, "a1");
 
-    selected                               = D_801E6260;
+    selected                               = g_SkillInkCommandCursor;
     g_UIPanelTasks[1].v.selection.selected = 0xFF;
     g_UIPanelTasks[0].u.addr.cells[0]      = selected + 0x73;
     if (g_UIPanelTasks[1].state == 0) {
@@ -47,10 +47,10 @@ MATCH void Menu_SkillInkChooseCommand(void) {
     input   = INPUT_GetRepeatedButtons(*pressed & (PADLleft | PADLright));
     if (input & (PADLleft | PADLright)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-        D_801E6260 ^= 1;
+        g_SkillInkCommandCursor ^= 1;
     }
     if (*pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-        if (*(s8*)&D_801E6260 != 0) {
+        if (*(s8*)&g_SkillInkCommandCursor != 0) {
             has_item = Item_VitalHas(VITAL_ITEM_FOUNTAIN_PEN);
             if (has_item == 0) {
                 item_count = Item_Count(ITEM_CATEGORY_ITEM, ITEM_SKILL_INK, 0);
@@ -71,7 +71,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
                 confirm_sound = EMI_SE_ID(SND_BANK_COMMON, 3);
                 /* FAKE: load the sound argument before the panel number. */
                 FAKE_BARRIER();
-                D_801E625C                        = 0;
+                g_SkillInkMemberIndex             = 0;
                 g_UIPanelTasks[2].mode            = 13;
                 g_UIPanelTasks[2].state           = 2;
                 panel_value                       = 7;
@@ -85,7 +85,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
                 g_UIPanelTasks[3].mode            = 12;
                 g_UIPanelTasks[3].v.skills.mark   = 0xFF;
                 g_UIPanelTasks[3].panel           = panel_value;
-                panel_value                       = D_801E6264[0];
+                panel_value                       = g_SkillInkMemberIds[0];
                 g_UIPanelTasks[2].v.skills.member = panel_value;
                 g_UIPanelTasks[3].flags           = 0;
                 g_UIPanelTasks[3].v.skills.member = panel_value;
@@ -94,7 +94,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
                 g_MenuPhaseState                  = 1;
                 g_MenuStep.sub_step++;
                 SND_SEPlay(confirm_sound);
-                g_UIPanelTasks[1].v.selection.selected = D_801E6260;
+                g_UIPanelTasks[1].v.selection.selected = g_SkillInkCommandCursor;
                 g_MenuSelectValue                      = 5;
                 return;
             }
@@ -113,7 +113,7 @@ MATCH void Menu_SkillInkChooseCommand(void) {
             g_UIPanelTasks[4].pos.vy          = 62;
             g_MenuStep.sub_step += 2;
         }
-        g_UIPanelTasks[1].v.selection.selected = D_801E6260;
+        g_UIPanelTasks[1].v.selection.selected = g_SkillInkCommandCursor;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         g_MenuSelectValue = 5;
         g_MenuPhaseState  = 0;
@@ -163,14 +163,14 @@ MATCH void Menu_SkillInkSub2Step0(void) {
         if (*toggle != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
-            D_801E625C = 0;
+            g_SkillInkMemberIndex = 0;
             Item_Remove(ITEM_CATEGORY_ITEM, ITEM_SKILL_INK, 1, 0);
             two         = 2;
             D_80148379  = 7;
             D_8014837A  = 0xD;
             D_8014837B  = two;
             *D_80148378 = 1;
-            tbl         = D_801E6264[D_801E625C];
+            tbl         = g_SkillInkMemberIds[g_SkillInkMemberIndex];
             D_8014839F  = two;
             /* FAKE: the block steers regalloc */
             do {
@@ -186,7 +186,7 @@ MATCH void Menu_SkillInkSub2Step0(void) {
                 D_8014839C = 1;
                 D_80148382 = tbl;
             } while (0);
-            tbl2 = D_801E6264[D_801E625C];
+            tbl2 = g_SkillInkMemberIds[g_SkillInkMemberIndex];
             /* FAKE: the block steers the tail block's scheduling. */
             do {
                 count++;
@@ -224,7 +224,7 @@ MATCH void Menu_SkillInkSub2Step2(void) {
     /* FAKE: pin keeps the shared 0xFF constant in a0, so its load schedules before the other constants. */
     FAKE_REG(s32, ff, "a0");
 
-    UI_MessageSetVariable(0, 5, g_SaveData.characters[D_801E6264[D_801E625C]].name);
+    UI_MessageSetVariable(0, 5, g_SaveData.characters[g_SkillInkMemberIds[g_SkillInkMemberIndex]].name);
     D_80148340 = 0x75;
     if (g_UIPanelTasks[3].state == 0) {
         g_UIPanelTasks[21].active = 1;
@@ -238,20 +238,20 @@ MATCH void Menu_SkillInkSub2Step2(void) {
     if (input & PADLleft) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
         g_UIPanelTasks[3].flags = 0x32;
-        D_801E625C              = D_801E625C - 1;
-        if (((s8)D_801E625C) < 0) {
-            D_801E625C = D_801E6258 - 1;
+        g_SkillInkMemberIndex   = g_SkillInkMemberIndex - 1;
+        if (((s8)g_SkillInkMemberIndex) < 0) {
+            g_SkillInkMemberIndex = g_SkillInkMemberCount - 1;
         }
     } else if (input & PADLright) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
         g_UIPanelTasks[3].flags = 0x31;
-        D_801E625C += 1;
-        if ((D_801E625C) > (D_801E6258 - 1)) {
-            D_801E625C = 0;
+        g_SkillInkMemberIndex += 1;
+        if ((g_SkillInkMemberIndex) > (g_SkillInkMemberCount - 1)) {
+            g_SkillInkMemberIndex = 0;
         }
     }
-    g_UIPanelTasks[2].v.skills.member = D_801E6264[D_801E625C];
-    g_UIPanelTasks[3].v.skills.member = D_801E6264[D_801E625C];
+    g_UIPanelTasks[2].v.skills.member = g_SkillInkMemberIds[g_SkillInkMemberIndex];
+    g_UIPanelTasks[3].v.skills.member = g_SkillInkMemberIds[g_SkillInkMemberIndex];
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
@@ -640,10 +640,10 @@ MATCH void Menu_SkillInkWaitClose(void) {
 MATCH static void Menu_SkillInkInitPanels(void) {
     u8 count;
 
-    D_801E6258 = 0;
+    g_SkillInkMemberCount = 0;
     for (count = 0; count < CHAR_INDEX_COUNT; count++) {
         if (g_SaveData.characters[count].party_flags & PARTY_FLAG_JOINED) {
-            D_801E6264[D_801E6258++] = count;
+            g_SkillInkMemberIds[g_SkillInkMemberCount++] = count;
         }
     }
 

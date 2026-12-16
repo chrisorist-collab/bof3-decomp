@@ -44,11 +44,11 @@ MATCH static void Menu_PartySwapOpenInit(void) {
     u8  standby_value;
     s32 total;
 
-    count         = Party_CountOrder(PARTY_ORDER_FIELD);
-    search_limit  = count;
-    record        = &g_SaveData.characters[0].character_id;
-    record_offset = 0;
-    D_801E6250    = 0;
+    count                   = Party_CountOrder(PARTY_ORDER_FIELD);
+    search_limit            = count;
+    record                  = &g_SaveData.characters[0].character_id;
+    record_offset           = 0;
+    g_PartySwapStandbyCount = 0;
     do {
         order_index = 0;
         if (((u8*)&g_SaveData.characters[0].party_flags)[record_offset] & 0x1) {
@@ -63,9 +63,9 @@ MATCH static void Menu_PartySwapOpenInit(void) {
                 }
             }
             if (order_index == search_limit) {
-                standby_total                         = D_801E6250;
-                D_801E6250                            = standby_total + 1;
-                D_801E6244[standby_total & BYTE_MASK] = *record;
+                standby_total                             = g_PartySwapStandbyCount;
+                g_PartySwapStandbyCount                   = standby_total + 1;
+                g_PartyStandby[standby_total & BYTE_MASK] = *record;
             }
         }
         record += PARTY_RECORD_STRIDE;
@@ -90,21 +90,21 @@ MATCH static void Menu_PartySwapOpenInit(void) {
         } while (clear_index < 6);
     }
     standby_count = 0;
-    total         = D_801E6250;
+    total         = g_PartySwapStandbyCount;
     if (total > 0) {
         standby_value = 1;
         standby_index = 0;
         do {
             D_801E6249[standby_index] = standby_value;
             standby_index += 2;
-        } while (++standby_count < D_801E6250);
+        } while (++standby_count < g_PartySwapStandbyCount);
     }
-    g_MenuStateSlot4  = 0x7F;
-    g_MenuStateSlot7  = 0x7F;
-    D_801E6254        = 0xFF;
-    g_MenuStateSlot2  = 0;
-    g_MenuStateSlot3  = 0;
-    g_MenuSelectValue = 3;
+    g_MenuStateSlot4           = 0x7F;
+    g_MenuStateSlot7           = 0x7F;
+    g_PartySwapLockedCharacter = 0xFF;
+    g_MenuStateSlot2           = 0;
+    g_MenuStateSlot3           = 0;
+    g_MenuSelectValue          = 3;
     g_MenuPhaseState += 1;
     UI_ModeSet(UI_MODE_FAST_FADE_OUT);
 }
@@ -163,10 +163,10 @@ MATCH static void Menu_PickPartyMember(void) {
     u8  result;
 
     Menu_PartySwapDrawRows();
-    if (D_801E6254 == GAME_NONE) {
+    if (g_PartySwapLockedCharacter == GAME_NONE) {
         UI_TextDraw(26, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_AREA175_PICK_ITEM));
     } else {
-        UI_MessageSetVariable(0, 5, g_SaveData.characters[g_CharSlot[D_801E6254]].name);
+        UI_MessageSetVariable(0, 5, g_SaveData.characters[g_CharSlot[g_PartySwapLockedCharacter]].name);
         UI_TextDraw(26, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(MSG_AREA175_CONFIRM_ITEM));
     }
     buttons    = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
@@ -174,7 +174,7 @@ MATCH static void Menu_PickPartyMember(void) {
     side       = (u8*)&g_MenuStateSlot2;
     prev_side  = *side;
     prev_index = g_MenuStateSlot3;
-    if ((buttons & (PADLright | PADLleft)) && D_801E6250 != 0) {
+    if ((buttons & (PADLright | PADLleft)) && g_PartySwapStandbyCount != 0) {
         *side ^= 1;
     }
     if (g_MenuStateSlot2 == 0) {
@@ -182,8 +182,8 @@ MATCH static void Menu_PickPartyMember(void) {
             g_MenuStateSlot3 = count - 1;
         }
     } else {
-        if (D_801E6250 - 1 < g_MenuStateSlot3) {
-            g_MenuStateSlot3 = D_801E6250 - 1;
+        if (g_PartySwapStandbyCount - 1 < g_MenuStateSlot3) {
+            g_MenuStateSlot3 = g_PartySwapStandbyCount - 1;
         }
     }
     if (buttons & PADLup) {
@@ -191,7 +191,7 @@ MATCH static void Menu_PickPartyMember(void) {
 
         index = (u8*)&g_MenuStateSlot3;
         if ((s8)(*index -= 1) < 0) {
-            *index = (g_MenuStateSlot2 == 0) ? count - 1 : D_801E6250 - 1;
+            *index = (g_MenuStateSlot2 == 0) ? count - 1 : g_PartySwapStandbyCount - 1;
         }
     } else if (buttons & PADLdown) {
         u8* index;
@@ -203,7 +203,7 @@ MATCH static void Menu_PickPartyMember(void) {
             if (count - 1 < value) {
                 goto wrap_index;
             }
-        } else if (D_801E6250 - 1 < value) {
+        } else if (g_PartySwapStandbyCount - 1 < value) {
             goto wrap_index;
         }
         /* The jump keeps the two compare arms apart; gcc merges them into one otherwise. */
@@ -229,8 +229,8 @@ MATCH static void Menu_PickPartyMember(void) {
             g_MenuStateSlot7 = chosen_index;
             return;
         }
-        result     = Menu_PartySwapApply();
-        D_801E6254 = result;
+        result                     = Menu_PartySwapApply();
+        g_PartySwapLockedCharacter = result;
         SND_SEPlay(result == GAME_NONE ? EMI_SE_ID(SND_BANK_COMMON, 3) : EMI_SE_ID(SND_BANK_COMMON, 7));
         g_MenuStateSlot4 = 0x7F;
         g_MenuStateSlot7 = 0x7F;
@@ -445,12 +445,12 @@ MATCH static void Menu_PartySwapDrawReserveList(s32 x, s32 y) {
     FAKE_ORDER_FENCE();
     base_y = y + 6;
     shaded = 0;
-    for (row = 0; row < D_801E6250; row++) {
+    for (row = 0; row < g_PartySwapStandbyCount; row++) {
         clut = 0;
         /* FAKE: hides the reset so the first shade test loads its own zero; pure C leaves 216 rows. */
         FAKE_OPAQUE(clut);
         party  = g_SaveData.characters;
-        record = &party[g_CharSlot[D_801E6244[row]]];
+        record = &party[g_CharSlot[g_PartyStandby[row]]];
         UI_WindowDraw(base_x, base_y, MENU_CHARACTER_WINDOW_WIDTH, MENU_CHARACTER_WINDOW_HEIGHT,
                       UI_WINDOW_OPEN_TOP_LEFT, g_SaveData.window_style);
         Menu_DrawCharacterPortrait(x + 0x5D, base_y, record->character_id, shaded ? 1 : (record->status >> 6) & 2);
@@ -537,16 +537,16 @@ MATCH static s32 Menu_PartySwapApply(void) {
             Shop_SwapPartyBytes(&g_SaveData.party.order[PARTY_ORDER_FIELD][g_MenuStateSlot3],
                                 &g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)g_MenuStateSlot7]);
         } else {
-            Shop_SwapPartyBytes(&D_801E6244[g_MenuStateSlot3], &D_801E6244[(s8)g_MenuStateSlot7]);
+            Shop_SwapPartyBytes(&g_PartyStandby[g_MenuStateSlot3], &g_PartyStandby[(s8)g_MenuStateSlot7]);
         }
         return 0xFF;
     }
     if (g_MenuStateSlot2 == 0) {
         field_id   = g_SaveData.party.order[PARTY_ORDER_FIELD][g_MenuStateSlot3];
-        standby_id = D_801E6244[(s8)g_MenuStateSlot7];
+        standby_id = g_PartyStandby[(s8)g_MenuStateSlot7];
     } else {
         field_id   = g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)g_MenuStateSlot7];
-        standby_id = D_801E6244[g_MenuStateSlot3];
+        standby_id = g_PartyStandby[g_MenuStateSlot3];
     }
     record_offset = g_CharSlot[field_id] * PARTY_RECORD_STRIDE;
     if (((u8*)&g_SaveData.characters[0].party_flags)[record_offset] & 0x2) {
@@ -565,9 +565,9 @@ MATCH static s32 Menu_PartySwapApply(void) {
             g_SaveData.party.order[PARTY_ORDER_BATTLE][slot] = standby_id;
         }
     }
-    for (slot = 0; slot < D_801E6250; slot++) {
-        if (D_801E6244[slot] == standby_id) {
-            D_801E6244[slot] = field_id;
+    for (slot = 0; slot < g_PartySwapStandbyCount; slot++) {
+        if (g_PartyStandby[slot] == standby_id) {
+            g_PartyStandby[slot] = field_id;
         }
     }
     return 0xFF;

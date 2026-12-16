@@ -119,20 +119,20 @@ SpriteRunPart g_MenuSortWindowFooter[15] = {
     {12, 0, 6}, {13, 0, 7}, {0, 0, SPRITE_RUN_END},
 };
 
-static char D_801E5EDC[] = "SORT";
+static char s_ShopSortTitle[] = "SORT";
 
-static char D_801E5EE4[] = "LOOK";
+static char s_ShopSortOptionLook[] = "LOOK";
 
-static char D_801E5EEC[] = "High" T_SP "AP";
+static char s_ShopSortOptionHighAP[] = "High" T_SP "AP";
 
-static char D_801E5EF4[] = "Low" T_SP "AP";
+static char s_ShopSortOptionLowAP[] = "Low" T_SP "AP";
 
 /* D_801E5EFC */
 uptr g_ShopSortOptionLabels[4] = {
-    (uptr)&D_801E5EDC[0],
-    (uptr)&D_801E5EE4[0],
-    (uptr)&D_801E5EEC[0],
-    (uptr)&D_801E5EF4[0],
+    (uptr)&s_ShopSortTitle[0],
+    (uptr)&s_ShopSortOptionLook[0],
+    (uptr)&s_ShopSortOptionHighAP[0],
+    (uptr)&s_ShopSortOptionLowAP[0],
 };
 
 /* D_801E5F0C */
@@ -186,93 +186,93 @@ char g_ShopMasterListTitle[] = "MSTR";
 /* D_801E5F68 */
 u32 g_ShopMasterClearedGlyph = 132;
 
-static u8 D_801E5F6C[0x8] = {
+static u8 s_MasterSkillsBunyan[0x8] = {
     0xAA, 0x27, 0x03, 0x14, 0xFF, 0x00, 0x00, 0x00,
 };
 
-static u8 D_801E5F74[0x8] = {
+static u8 s_MasterSkillsMygas[0x8] = {
     0xC4, 0xA3, 0xAC, 0xCB, 0xFF, 0x00, 0x00, 0x00,
 };
 
-static u8 D_801E5F7C[0x4] = {
+static u8 s_MasterSkillsYggdrasil[0x4] = {
     0x3A, 0x24, 0xB9, 0xFF,
 };
 
-static u8 D_801E5F80[0x4] = {
+static u8 s_MasterSkillsDlonzo[0x4] = {
     0xA6, 0xAD, 0xD8, 0xFF,
 };
 
-static u8 D_801E5F84[0x4] = {
+static u8 s_MasterSkillsFahl[0x4] = {
     0x0F, 0x1A, 0x99, 0xFF,
 };
 
-static u8 D_801E5F88[0x4] = {
+static u8 s_MasterSkillsDurandal[0x4] = {
     0x0A, 0xA4, 0xA5, 0xFF,
 };
 
-static u8 D_801E5F8C[0x4] = {
+static u8 s_MasterSkillsGiotto[0x4] = {
     0x8C, 0x29, 0x3F, 0xFF,
 };
 
-static u8 D_801E5F90[0x4] = {
+static u8 s_MasterSkillsHondara[0x4] = {
     0xB3, 0xCF, 0xA9, 0xFF,
 };
 
-static u8 D_801E5F94[0x4] = {
+static u8 s_MasterSkillsEmitai[0x4] = {
     0xBC, 0x06, 0x28, 0xFF,
 };
 
-static u8 D_801E5F98[0x8] = {
+static u8 s_MasterSkillsDeis[0x8] = {
     0xC3, 0xC6, 0xC9, 0xCE, 0x3E, 0xFF, 0x00, 0x00,
 };
 
-static u8 D_801E5FA0[0x4] = {
+static u8 s_MasterSkillsHachio[0x4] = {
     0x9A, 0x9D, 0xFF, 0x00,
 };
 
-static u8 D_801E5FA4[0x4] = {
+static u8 s_MasterSkillsBais[0x4] = {
     0xFF, 0x00, 0x00, 0x00,
 };
 
-static u8 D_801E5FA8[0x4] = {
+static u8 s_MasterSkillsLang[0x4] = {
     0xFF, 0x00, 0x00, 0x00,
 };
 
-static u8 D_801E5FAC[0x4] = {
+static u8 s_MasterSkillsLee[0x4] = {
     0xFF, 0x00, 0x00, 0x00,
 };
 
-static u8 D_801E5FB0[0x4] = {
+static u8 s_MasterSkillsWynn[0x4] = {
     0xFF, 0x00, 0x00, 0x00,
 };
 
-static u8 D_801E5FB4[0x8] = {
+static u8 s_MasterSkillsLadon[0x8] = {
     0x2A, 0x9C, 0x2B, 0x13, 0xFF, 0x00, 0x00, 0x00,
 };
 
-static u8 D_801E5FBC[0x4] = {
+static u8 s_MasterSkillsMeryleep[0x4] = {
     0x9E, 0xAB, 0x26, 0xFF,
 };
 
 /* D_801E5FC0 */
 u8 *g_ShopMasterSkillLists[17] = {
-    D_801E5F6C,
-    D_801E5F74,
-    D_801E5F7C,
-    D_801E5F80,
-    D_801E5F84,
-    D_801E5F88,
-    D_801E5F8C,
-    D_801E5F90,
-    D_801E5F94,
-    D_801E5F98,
-    D_801E5FA0,
-    D_801E5FA4,
-    D_801E5FA8,
-    D_801E5FAC,
-    D_801E5FB0,
-    D_801E5FB4,
-    D_801E5FBC,
+    s_MasterSkillsBunyan,
+    s_MasterSkillsMygas,
+    s_MasterSkillsYggdrasil,
+    s_MasterSkillsDlonzo,
+    s_MasterSkillsFahl,
+    s_MasterSkillsDurandal,
+    s_MasterSkillsGiotto,
+    s_MasterSkillsHondara,
+    s_MasterSkillsEmitai,
+    s_MasterSkillsDeis,
+    s_MasterSkillsHachio,
+    s_MasterSkillsBais,
+    s_MasterSkillsLang,
+    s_MasterSkillsLee,
+    s_MasterSkillsWynn,
+    s_MasterSkillsLadon,
+    s_MasterSkillsMeryleep,
 };
 
 u32 g_ShopUnusedLabel[2] = { 0xA4120A13, 0x00000000 };
@@ -332,7 +332,8 @@ SaveSlotRow g_SaveSlots[3] = {0};
 u8  g_SavePromptMessage ALIGNED(4) = 0;
 /* D_801E60F0 */
 u8  g_SaveSlotCursor ALIGNED(4) = 0;
-u8  D_801E60F4 ALIGNED(4) = 0;
+/* D_801E60F4 */
+u8  g_InnCancelled ALIGNED(4) = 0;
 /* D_801E60F8 */
 u8  g_SaveCardPortMask ALIGNED(4) = 0;
 /* D_801E60FC */

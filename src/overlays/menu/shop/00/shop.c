@@ -7,7 +7,8 @@ static void Shop_InitMainPanels(void);
 static void Shop_PickPricePercent(u16* result_code);
 static void Shop_Equip(u8 character_id, u8 slot, u8 item_id);
 
-u32 D_801D0C00 = 19;
+/* D_801D0C00 */
+u32 g_EmiOverlayHeader = 19;
 
 /* Step table dispatched by the shop state counter. */
 
