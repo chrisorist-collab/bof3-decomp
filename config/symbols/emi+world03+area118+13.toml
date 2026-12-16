@@ -31,3 +31,10 @@ Area_ClaimPartySlot0Type1 = { addr = 0x801F4B88, type = "func", source = "Area_C
 Area_FactoryFindTriggerBox = { addr = 0x801F4C08, type = "func", source = "Finds the trigger box containing a party member using AREA_FIND_TRIGGER_BOX_DO." }
 Area_FactoryTriggerWalkSync = { addr = 0x801F4CD0, type = "func", source = "Synchronizes party walking inside flagged trigger boxes using AREA_TRIGGER_WALK_SYNC_FLAGGED." }
 Area_FactorySwitchHook = { addr = 0x801F502C, type = "func", source = "Area interact hook toggling the Factory trigger switch via AREA_TOGGLE_TRIGGER_SWITCH." }
+g_AreaFactoryPulseShades = { addr = 0x801F511C, type = "u8", size = 0x8, source = "POLY_G4 pulse shade table for Hidden Factory." }
+g_AreaFactoryClockModeHandlers = { addr = 0x801F5124, type = "Callback", size = 0xC, source = "Clock mode callbacks dispatched by Area_FactoryClockUpdate." }
+g_AreaFactoryPulseModeHandlers = { addr = 0x801F5130, type = "Callback", size = 0x8, source = "Pulse mode callbacks dispatched by Area_FactoryPulseUpdate." }
+g_AreaFactoryGateStepHandlers = { addr = 0x801F516C, type = "Callback", size = 0x18, source = "Gate step callbacks dispatched by Area_FactoryGateUpdate." }
+g_AreaFactoryMirrorGateStepHandlers = { addr = 0x801F5184, type = "Callback", size = 0x14, source = "Mirrored gate step callbacks dispatched by Area_FactoryMirrorGateUpdate." }
+g_AreaFactoryWallFlags = { addr = 0x801F5198, type = "u8", size = 0x4, source = "Scene flags gating Hidden Factory walls." }
+g_AreaFactoryWallStepHandlers = { addr = 0x801F519C, type = "Callback", size = 0x14, source = "Wall step callbacks dispatched by Area_FactoryWallUpdate." }

@@ -12,10 +12,10 @@ extern Callback g_AreaModeHandlers[];
 /* func_801F2EE4 */
 
 extern const u8         D_801F3F8C[280];
-extern const u8* const  D_801F419C[10];
-extern const u8* const  D_801F4400[9];
-extern const u8* const  D_801F4454[2];
-extern const u8         D_801F445C[1080];
+extern const u8* const  g_AreaDaunaMineScripts[10];
+extern const u8* const  g_AreaDaunaMineScripts14[9];
+extern const u8* const  g_AreaDaunaMineCameraScripts[2];
+extern const u8         g_AreaDaunaMineDefQuads[1080];
 extern const AreaDefRow g_AreaDefRows[1];
 
 #endif

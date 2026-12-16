@@ -17,7 +17,7 @@ MATCH void Area_ShowWorldMapSpot(void) {
 
 /* func_801F2F20 */
 MATCH void Area_RunCellTypeStep(void) {
-    AREA_RUN_CELL_TYPE_STEP(D_801F5734);
+    AREA_RUN_CELL_TYPE_STEP(g_AreaRhapalaCellTypeStepHandlers);
 }
 
 /* func_801F3094 */
@@ -47,7 +47,7 @@ MATCH void Area_SelectWorldMapKeyScript(void) {
     u8     next_step;
     s32    full_scale;
 
-    WORLD_MAP_SELECT_KEY_SCRIPT(D_801F4DAC);
+    WORLD_MAP_SELECT_KEY_SCRIPT(g_AreaRhapalaWorldMapKeys);
 }
 
 /* Shared code, placed here for link order. */

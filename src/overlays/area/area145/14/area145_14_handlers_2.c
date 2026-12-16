@@ -1,4 +1,6 @@
 #include "area145_14.h"
 
-Callback D_801F544C[2] = {Area_FenceArcWaitIdle, Area_PlaySEOnAreaChange};
-Callback D_801F5454[2] = {Area_BeamBarrierStart, Area_ClearActor};
+/* D_801F544C */
+Callback g_AreaColonyFenceArcStepHandlers[2]    = {Area_FenceArcWaitIdle, Area_PlaySEOnAreaChange};
+/* D_801F5454 */
+Callback g_AreaColonyBeamBarrierModeHandlers[2] = {Area_BeamBarrierStart, Area_ClearActor};

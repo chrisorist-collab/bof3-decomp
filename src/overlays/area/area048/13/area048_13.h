@@ -14,15 +14,15 @@ extern u8       D_801F4D5E[];
 extern Callback g_AreaModeHandlers[];
 extern u8       D_801F4D78[];
 extern u8       D_801F4D79[];
-extern Callback D_801F4D80[];
+extern Callback g_AreaMomoTowerDoorStepHandlers[];
 /* The vertex triplets the curtain projects: x, y and z bytes, four per quad. */
-extern s8       D_801F4D94[8][4][3];
+extern s8       g_AreaMomoTowerDoorQuadCorners[8][4][3];
 /* The quad table the curtain walks: eight entries per variant, a word each. */
-extern u32      D_801F4DF4[8][2];
+extern u32      g_AreaMomoTowerDoorQuadTiles[8][2];
 
-extern s8 D_801F4E34[8][2][2];
+extern s8 g_AreaMomoTowerDoorQuadLayers[8][2][2];
 
-extern Callback D_801F4E54[];
+extern Callback g_AreaMomoTowerLightColumnStepHandlers[];
 extern u8       D_801F4E6C[];
 extern u8       D_801F4E70[];
 extern u8       D_801F4E74[];

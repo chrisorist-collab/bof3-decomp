@@ -1,9 +1,10 @@
 #include "area087_13.h"
 
-Callback D_801F5734[5]            = {Area_SceneInitActor, Area_SelectWorldMapKeyScript, Area_WidenActor,
-                                     Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
+/* D_801F5734 */
+Callback g_AreaRhapalaCellTypeStepHandlers[5] = {Area_SceneInitActor, Area_SelectWorldMapKeyScript, Area_WidenActor,
+                                                 Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
 /* D_801F5748 */
-Callback g_AreaModeHandlers[2]    = {Area_ActorNextStep, Area_UpdateHUD};
+Callback g_AreaModeHandlers[2]                = {Area_ActorNextStep, Area_UpdateHUD};
 /* D_801F5750 */
 Callback g_AreaStepHandlers[4]    = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
 /* D_801F5760 */
@@ -18,4 +19,5 @@ u8 D_801F5770[112] = {0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08
                       0x08, 0x08, 0x50, 0x68, 0x08, 0x08, 0x58, 0x68, 0x10, 0x00, 0x06, 0x00, 0x80, 0x00, 0x08, 0x00,
                       0x20, 0x00, 0x0A, 0x00, 0x40, 0x00, 0x0C, 0x00, 0x08, 0x00, 0x0E, 0x00, 0x04, 0x00, 0x12, 0x00};
 
-Callback D_801F57E0[3] = {Area_ActorSpawnFlock, Area_ActorStartFlying, Area_ActorFly};
+/* D_801F57E0 */
+Callback g_AreaRhapalaFlockModeHandlers[3] = {Area_ActorSpawnFlock, Area_ActorStartFlying, Area_ActorFly};

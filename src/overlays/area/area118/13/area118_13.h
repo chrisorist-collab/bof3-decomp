@@ -7,18 +7,18 @@
 #include "overlays/area/worlds/world03.h"
 
 FAKE_ALIAS_DECL(u8 D_80144ED0[]);
-extern u8       D_801F511C[];
-extern Callback D_801F5124[];
-extern Callback D_801F5130[];
+extern u8       g_AreaFactoryPulseShades[];
+extern Callback g_AreaFactoryClockModeHandlers[];
+extern Callback g_AreaFactoryPulseModeHandlers[];
 extern u8       D_801F5138[];
 extern u16      D_801F513C[];
 extern u16      D_801F514C[];
 extern u8       D_801F515C[];
 extern u8       D_801F515D[];
-extern Callback D_801F516C[];
-extern Callback D_801F5184[];
-extern u8       D_801F5198[];
-extern Callback D_801F519C[];
+extern Callback g_AreaFactoryGateStepHandlers[];
+extern Callback g_AreaFactoryMirrorGateStepHandlers[];
+extern u8       g_AreaFactoryWallFlags[];
+extern Callback g_AreaFactoryWallStepHandlers[];
 /* The cell coordinate byte pairs and the half distances of the slots the seed
  * step indexes: the pair at D_801F51B0[slot * 2], the half distance at D_801F51B4[slot]. */
 extern u8       D_801F51B0[];

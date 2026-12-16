@@ -5,10 +5,12 @@ u8       area048_13_payload[12] ALIGNED(4) = {0x00, 0x00, 0x80, 0x80, 0x00, 0x80
 Callback g_AreaModeHandlers[4] ALIGNED(4)  = {(Callback)Area_BeamBarrierStart, (Callback)Area_BeamBarrierOneBeam,
                                               (Callback)Area_BeamBarrierTwoBeams, (Callback)Area_ClearActor};
 u8       D_801F4D78[8] ALIGNED(4)          = {0x0D, 0x07, 0x11, 0x04, 0x15, 0x02, 0x80, 0x96};
-Callback D_801F4D80[5] ALIGNED(4)          = {(Callback)Area_DoorPairShut, (Callback)Area_DoorPairSwing,
-                                              (Callback)Area_DoorPairHold, (Callback)Area_DoorPairSlide,
-                                              (Callback)Area_DoorPairOpen};
-s8       D_801F4D94[8][4][3] ALIGNED(4)    = {
+/* D_801F4D80 */
+Callback g_AreaMomoTowerDoorStepHandlers[5] ALIGNED(4) = {(Callback)Area_DoorPairShut, (Callback)Area_DoorPairSwing,
+                                                          (Callback)Area_DoorPairHold, (Callback)Area_DoorPairSlide,
+                                                          (Callback)Area_DoorPairOpen};
+/* D_801F4D94 */
+s8       g_AreaMomoTowerDoorQuadCorners[8][4][3] ALIGNED(4) = {
     {{1, 0, 1}, {0, 0, 1}, {1, 0, 0}, {0, 0, 0}},
     {{0, 1, 1}, {1, 1, 1}, {0, 1, 0}, {1, 1, 0}},
     {{0, 0, 1}, {0, 1, 1}, {0, 0, 0}, {0, 1, 0}},
@@ -18,7 +20,8 @@ s8       D_801F4D94[8][4][3] ALIGNED(4)    = {
     {{2, 1, 1}, {2, 0, 1}, {2, 1, 0}, {2, 0, 0}},
     {{1, 0, 1}, {2, 0, 1}, {1, 1, 1}, {2, 1, 1}},
 };
-u32 D_801F4DF4[8][2] ALIGNED(4) = {
+/* D_801F4DF4 */
+u32 g_AreaMomoTowerDoorQuadTiles[8][2] ALIGNED(4) = {
     {0x13500113u, 0x13780113u},
     {0x13790103u, 0x13510103u},
     {0x00000000u, 0x13000100u},
@@ -28,7 +31,8 @@ u32 D_801F4DF4[8][2] ALIGNED(4) = {
     {0x13010100u, 0x00000000u},
     {0x13800051u, 0x13830040u},
 };
-s8 D_801F4E34[8][2][2] ALIGNED(4) = {
+/* D_801F4E34 */
+s8 g_AreaMomoTowerDoorQuadLayers[8][2][2] ALIGNED(4) = {
     {{1, 0},  {-1, -1}},
     {{1, -1}, {-1, 0} },
     {{1, 0},  {-1, 0} },
@@ -38,10 +42,11 @@ s8 D_801F4E34[8][2][2] ALIGNED(4) = {
     {{2, 1},  {-2, -1}},
     {{4, 3},  {0, 1}  },
 };
-Callback D_801F4E54[6] ALIGNED(4)   = {(Callback)Area_LightColumnStart,   (Callback)Area_LightColumnWaitLit,
-                                       (Callback)Area_LightColumnLightUp, (Callback)Area_LightColumnLit,
-                                       (Callback)Area_LightColumnDimOut,  (Callback)Area_LightColumnFlicker};
-u8       D_801F4E6C[812] ALIGNED(4) = {
+/* D_801F4E54 */
+Callback g_AreaMomoTowerLightColumnStepHandlers[6] ALIGNED(4) = {
+    (Callback)Area_LightColumnStart, (Callback)Area_LightColumnWaitLit, (Callback)Area_LightColumnLightUp,
+    (Callback)Area_LightColumnLit,   (Callback)Area_LightColumnDimOut,  (Callback)Area_LightColumnFlicker};
+u8 D_801F4E6C[812] ALIGNED(4) = {
     0x01, 0x02, 0x03, 0x00, 0x01, 0x00, 0x00, 0x00, 0x04, 0x05, 0x06, 0x03, 0x66, 0x08, 0x00, 0x00, 0x14, 0x02, 0x00,
     0x00, 0x20, 0x64, 0x00, 0x00, 0x19, 0x20, 0x00, 0x00, 0x03, 0x19, 0x30, 0x00, 0x00, 0x47, 0x00, 0x2B, 0x01, 0x03,
     0x07, 0x00, 0x48, 0x2A, 0x30, 0x00, 0x00, 0x04, 0x00, 0x1A, 0x01, 0x03, 0x03, 0x00, 0x4F, 0x1D, 0x30, 0x00, 0x00,
@@ -85,12 +90,13 @@ u8       D_801F4E6C[812] ALIGNED(4) = {
     0xB2, 0x02, 0xAC, 0x00, 0x86, 0x01, 0x00, 0x00, 0xB2, 0x01, 0xFA, 0x05, 0x20, 0x04, 0x80, 0xB2, 0x02, 0xAC, 0x38,
     0xAD, 0x3A, 0xB2, 0x01, 0xFA, 0x01, 0x20, 0x04, 0x80, 0xB2, 0x02, 0xAC, 0x00, 0x86, 0x01, 0x00, 0x00, 0xB2, 0x01,
     0xDE, 0x02, 0xDE, 0x03, 0xB2, 0x02, 0xAC, 0x38, 0xAD, 0x3A, 0xAC, 0x00, 0x86, 0x01};
-void* D_801F5198[10] ALIGNED(4)   = {(void*)((u8*)D_801F4E6C + 0x214), (void*)((u8*)D_801F4E6C + 0x238),
-                                     (void*)((u8*)D_801F4E6C + 0x248), (void*)((u8*)D_801F4E6C + 0x26C),
-                                     (void*)((u8*)D_801F4E6C + 0x2B4), (void*)((u8*)D_801F4E6C + 0x2C0),
-                                     (void*)((u8*)D_801F4E6C + 0x2C8), (void*)((u8*)D_801F4E6C + 0x2E4),
-                                     (void*)((u8*)D_801F4E6C + 0x300), (void*)((u8*)D_801F4E6C + 0x31C)};
-u8    D_801F51C0[1252] ALIGNED(4) = {
+/* D_801F5198 */
+void* g_AreaMomoTowerScripts[10] ALIGNED(4) = {(void*)((u8*)D_801F4E6C + 0x214), (void*)((u8*)D_801F4E6C + 0x238),
+                                               (void*)((u8*)D_801F4E6C + 0x248), (void*)((u8*)D_801F4E6C + 0x26C),
+                                               (void*)((u8*)D_801F4E6C + 0x2B4), (void*)((u8*)D_801F4E6C + 0x2C0),
+                                               (void*)((u8*)D_801F4E6C + 0x2C8), (void*)((u8*)D_801F4E6C + 0x2E4),
+                                               (void*)((u8*)D_801F4E6C + 0x300), (void*)((u8*)D_801F4E6C + 0x31C)};
+u8    D_801F51C0[1252] ALIGNED(4)           = {
     0xAD, 0x10, 0xFA, 0x07, 0x1C, 0x03, 0x00, 0xD8, 0xAD, 0x30, 0xFA, 0x05, 0x26, 0x05, 0x00, 0xD8, 0xAD, 0x50, 0xFA,
     0x05, 0x16, 0x03, 0x00, 0xD8, 0x0A, 0x00, 0x50, 0x04, 0x05, 0x03, 0x40, 0x00, 0x40, 0x01, 0x0A, 0x01, 0x06, 0x0A,
     0x03, 0x40, 0x03, 0x40, 0x02, 0x0A, 0x02, 0xA1, 0x0E, 0x3D, 0x3D, 0xA2, 0xEF, 0x0A, 0x03, 0xA0, 0x00, 0xEF, 0xA1,
@@ -157,7 +163,8 @@ u8    D_801F51C0[1252] ALIGNED(4) = {
     0x20, 0x01, 0xAC, 0x3A, 0x85, 0xDB, 0xEF, 0x82, 0xF8, 0x07, 0x01, 0x01, 0x10, 0x38, 0xAD, 0x08, 0x83, 0xAD, 0x38,
     0xF8, 0x04, 0xF7, 0x0C, 0x80, 0x04, 0x80, 0x20, 0x01, 0xDB, 0xEF, 0x00, 0x82, 0xF8, 0x07, 0x01, 0x02, 0x10, 0x38,
     0xAD, 0x08, 0x83, 0xAD, 0x38, 0xF8, 0x04, 0xF7, 0x0C, 0x80, 0x04, 0x80, 0x20, 0x01, 0xDB, 0xEF, 0x00};
-u8* D_801F56A4[44] = {
+/* D_801F56A4 */
+u8* g_AreaMomoTowerScripts14[44] = {
     (u8*)D_801F51C0,         (u8*)D_801F51C0 + 0x8,   (u8*)D_801F51C0 + 0x10,  (u8*)D_801F51C0 + 0x18,
     (u8*)D_801F51C0 + 0x38,  (u8*)D_801F51C0 + 0x48,  (u8*)D_801F51C0 + 0x50,  (u8*)D_801F51C0 + 0x58,
     (u8*)D_801F51C0 + 0x60,  (u8*)D_801F51C0 + 0x68,  (u8*)D_801F51C0 + 0x70,  (u8*)D_801F51C0 + 0x78,
@@ -169,7 +176,8 @@ u8* D_801F56A4[44] = {
     (u8*)D_801F51C0 + 0x2B8, (u8*)D_801F51C0 + 0x308, (u8*)D_801F51C0 + 0x37C, (u8*)D_801F51C0 + 0x400,
     (u8*)D_801F51C0 + 0x41C, (u8*)D_801F51C0 + 0x434, (u8*)D_801F51C0 + 0x44C, (u8*)D_801F51C0 + 0x468,
     (u8*)D_801F51C0 + 0x480, (u8*)D_801F51C0 + 0x498, (u8*)D_801F51C0 + 0x4B4, (u8*)D_801F51C0 + 0x4CC};
-u8 D_801F5754[3080] = {
+/* D_801F5754 */
+u8 g_AreaMomoTowerDefQuads[3080] = {
     0x03, 0x00, 0x80, 0xFF, 0x80, 0xFF, 0x00, 0x00, 0x80, 0x00, 0x80, 0xFF, 0x00, 0x00, 0x80, 0xFF, 0x80, 0xFF, 0xC0,
     0xFF, 0x80, 0x00, 0x80, 0xFF, 0xC0, 0xFF, 0x00, 0x00, 0x00, 0xF0, 0x00, 0x00, 0x9F, 0xF7, 0x81, 0xF7, 0x9F, 0xF0,
     0x81, 0xF0, 0x03, 0x00, 0x80, 0x00, 0x80, 0x00, 0x00, 0x00, 0x80, 0xFF, 0x80, 0x00, 0x00, 0x00, 0x80, 0x00, 0x80,
@@ -336,28 +344,30 @@ u8 D_801F5754[3080] = {
 };
 
 AreaDefRow g_AreaDefRows[3] = {
-    {{0x05, 0xFF, 0x02, 0xA0}, (PanelPiece*)D_801F5754          },
-    {{0x05, 0xFF, 0x02, 0xA0}, (PanelPiece*)(D_801F5754 + 0xC8) },
-    {{0x43, 0xFF, 0x00, 0x00}, (PanelPiece*)(D_801F5754 + 0x190)}
+    {{0x05, 0xFF, 0x02, 0xA0}, (PanelPiece*)g_AreaMomoTowerDefQuads          },
+    {{0x05, 0xFF, 0x02, 0xA0}, (PanelPiece*)(g_AreaMomoTowerDefQuads + 0xC8) },
+    {{0x43, 0xFF, 0x00, 0x00}, (PanelPiece*)(g_AreaMomoTowerDefQuads + 0x190)}
 };
 
-u8       D_801F6374[36] ALIGNED(4) = {0x00, 0x00, 0x40, 0x00, 0xBF, 0xFF, 0xC0, 0xFF, 0xE0, 0xFF, 0xBF, 0xFF,
-                                      0x40, 0x00, 0xE0, 0xFF, 0xBF, 0xFF, 0x50, 0x00, 0x20, 0x00, 0x50, 0xFF,
-                                      0xB0, 0xFF, 0x20, 0x00, 0x50, 0xFF, 0x00, 0x00, 0x50, 0x00, 0x50, 0xFF};
-Callback D_801F6398[7] ALIGNED(4)  = {(Callback)Area_TowerAnswerConsole, (Callback)Area_ToggleLightFlag,
-                                      (Callback)Area_LightCountBump,     (Callback)Area_StartMoveDown,
-                                      (Callback)Area_StartMoveUp,        (Callback)Area_PoseByLightCount,
-                                      (Callback)Area_LightCountReset};
+/* D_801F6374 */
+u8 g_AreaMomoTowerRoutePoints[36] ALIGNED(4) = {0x00, 0x00, 0x40, 0x00, 0xBF, 0xFF, 0xC0, 0xFF, 0xE0, 0xFF, 0xBF, 0xFF,
+                                                0x40, 0x00, 0xE0, 0xFF, 0xBF, 0xFF, 0x50, 0x00, 0x20, 0x00, 0x50, 0xFF,
+                                                0xB0, 0xFF, 0x20, 0x00, 0x50, 0xFF, 0x00, 0x00, 0x50, 0x00, 0x50, 0xFF};
+/* D_801F6398 */
+Callback g_AreaMomoTowerStepHandlers[7] ALIGNED(4) = {
+    (Callback)Area_TowerAnswerConsole, (Callback)Area_ToggleLightFlag, (Callback)Area_LightCountBump,
+    (Callback)Area_StartMoveDown,      (Callback)Area_StartMoveUp,     (Callback)Area_PoseByLightCount,
+    (Callback)Area_LightCountReset};
 /* D_801F63B4 */
-AreaLoad g_AreaLoad                = {
+AreaLoad g_AreaLoad = {
     D_801F4E84 + 0xF8,
     NULL,
     g_AreaDefRows,
-    D_801F6374,
-    D_801F5198,
-    &D_801F56A4[8],
-    &D_801F56A4[17],
-    D_801F56A4,
+    g_AreaMomoTowerRoutePoints,
+    g_AreaMomoTowerScripts,
+    &g_AreaMomoTowerScripts14[8],
+    &g_AreaMomoTowerScripts14[17],
+    g_AreaMomoTowerScripts14,
     D_801F4E84 + 0x4,
     NULL,
     NULL,
@@ -366,8 +376,8 @@ AreaLoad g_AreaLoad                = {
     13,
     0,
     0,
-    D_801F6398,
+    g_AreaMomoTowerStepHandlers,
     NULL,
-    &D_801F6398[1],
+    &g_AreaMomoTowerStepHandlers[1],
     Area_PlayCellTypeSound,
 };

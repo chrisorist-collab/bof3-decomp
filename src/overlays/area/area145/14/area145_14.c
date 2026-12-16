@@ -35,13 +35,13 @@ MATCH void Area_FenceArcUpdate(void) {
     u8 i;
 
     for (i = 0; i < 4; i++) {
-        SELF(Actor)->vel.x   = (D_801F543C[i].x0 << 16) | 0x8000;
-        SELF(Actor)->vel.y   = (D_801F543C[i].y0 << 16) | 0x8000;
-        SELF(Actor)->args[0] = (D_801F543C[i].x_end << 16) | 0x8000;
-        SELF(Actor)->args[1] = (D_801F543C[i].y_end << 16) | 0x8000;
+        SELF(Actor)->vel.x   = (g_AreaColonyFenceArcSpans[i].x0 << 16) | 0x8000;
+        SELF(Actor)->vel.y   = (g_AreaColonyFenceArcSpans[i].y0 << 16) | 0x8000;
+        SELF(Actor)->args[0] = (g_AreaColonyFenceArcSpans[i].x_end << 16) | 0x8000;
+        SELF(Actor)->args[1] = (g_AreaColonyFenceArcSpans[i].y_end << 16) | 0x8000;
         Area_FenceArcDrawSpan(&SELF(Actor)->vel.x, &SELF(Actor)->args[0]);
     }
-    D_801F544C[SELF(Actor)->header.step]();
+    g_AreaColonyFenceArcStepHandlers[SELF(Actor)->header.step]();
 }
 
 /* func_801F2E2C */
@@ -63,7 +63,7 @@ MATCH void Area_PlaySEOnAreaChange(void) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2E88 */
 MATCH static void Area_RunBeamBarrier(void) {
-    SYS_DISPATCH_BYTE(D_801F5454, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaColonyBeamBarrierModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Area_BeamBarrierStart */
@@ -243,7 +243,7 @@ MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 ang
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F389C */
 MATCH static void Area_RunLightPillar(void) {
-    SYS_DISPATCH_BYTE(D_801F545C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaColonyLightPillarModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F38E0 */

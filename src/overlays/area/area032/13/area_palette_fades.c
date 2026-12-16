@@ -24,7 +24,7 @@ void        Area_SpawnEffect4E(void);
 static void Area_SpawnEffect50Layer60(void);
 
 static const Callback g_AreaSubStepHandlers[2];
-static const Callback D_801F4908[2];
+static const Callback s_AreaDaunaMineGhostFadeInHandlers[2];
 
 /* Shared code, placed here for link order. */
 #include "shared/Actor_FreePaletteFades.inc.c"
@@ -86,7 +86,7 @@ MATCH static void Area_GhostFadeOutStep(void) {
 
 /* func_801F3800 */
 MATCH static void Area_RunFadeIn(void) {
-    SYS_DISPATCH_BYTE(D_801F4908, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE(s_AreaDaunaMineGhostFadeInHandlers, SELF(Actor)->vars[1]);
 }
 
 /* func_801F3844 */
@@ -224,10 +224,10 @@ const AreaLoad g_AreaLoad = {
     NULL,
     (void*)g_AreaDefRows,
     NULL,
-    (void*)D_801F419C,
-    (u8**)D_801F4400,
-    (void*)&D_801F4400[4],
-    (u8**)D_801F4454,
+    (void*)g_AreaDaunaMineScripts,
+    (u8**)g_AreaDaunaMineScripts14,
+    (void*)&g_AreaDaunaMineScripts14[4],
+    (u8**)g_AreaDaunaMineCameraScripts,
     (u8*)(D_801F3F8C + 0x14),
     NULL,
     NULL,
@@ -248,7 +248,7 @@ static const Callback g_AreaSubStepHandlers[2] = {
     Area_GhostFadeOutStart,
     Area_GhostFadeOutStep,
 };
-static const Callback D_801F4908[2] = {
+static const Callback s_AreaDaunaMineGhostFadeInHandlers[2] = {
     Area_GhostFadeInStart,
     Area_GhostFadeInStep,
 };

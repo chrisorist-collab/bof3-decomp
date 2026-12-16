@@ -18,8 +18,8 @@ FAKE_ALIAS_DECL(u8 D_80144EF0[]);
 /* The state handler tables the dispatchers index. */
 /* D_801F5434 */
 extern Callback     g_AreaModeHandlers[];
-extern AreaCellSpan D_801F543C[4];
-extern Callback     D_801F544C[];
+extern AreaCellSpan g_AreaColonyFenceArcSpans[4];
+extern Callback     g_AreaColonyFenceArcStepHandlers[];
 
 /* The selected win entry and the cue wrappers that act on it. */
 
@@ -35,8 +35,8 @@ extern Callback     D_801F544C[];
 
 /* Claims an actor slot of type 0x3F, seeds its two points and returns 1 when no slot is free. */
 
-extern Callback            D_801F5454[];
-extern Callback            D_801F545C[];
+extern Callback            g_AreaColonyBeamBarrierModeHandlers[];
+extern Callback            g_AreaColonyLightPillarModeHandlers[];
 /* D_801F5C94 */
 extern Callback            g_AreaSubStepHandlers[];
 /* D_801F5C9C */

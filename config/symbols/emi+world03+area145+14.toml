@@ -44,6 +44,17 @@ Area_ColonySpawnTrail = { addr = 0x801F5190, type = "func", source = "Claims a s
 Area_DoNothing = { addr = 0x801F5324, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ColonyDrawGradient = { addr = 0x801F532C, type = "func", source = "Draws a full-screen gradient quad once the scene mode is set; port routine as evidence" }
 g_AreaModeHandlers = { addr = 0x801F5434, type = "Callback", size = 0x8, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
+g_AreaColonyFenceArcSpans = { addr = 0x801F543C, type = "AreaCellSpan", size = 0x10, source = "Electric fence arc cell spans in Area_FenceArcUpdate." }
+g_AreaColonyFenceArcStepHandlers = { addr = 0x801F544C, type = "Callback", size = 0x8, source = "Fence arc step callbacks in Area_FenceArcUpdate." }
+g_AreaColonyBeamBarrierModeHandlers = { addr = 0x801F5454, type = "Callback", size = 0x8, source = "Beam barrier mode callbacks in Area_RunBeamBarrier." }
+g_AreaColonyLightPillarModeHandlers = { addr = 0x801F545C, type = "Callback", size = 0x8, source = "Light pillar mode callbacks in Area_RunLightPillar." }
+g_AreaColonyScripts = { addr = 0x801F5694, type = "void*", size = 0x1C, source = "AreaLoad.scripts table for Colony Outside." }
+g_AreaColonyScripts14 = { addr = 0x801F5AC4, type = "u8*", size = 0x84, source = "AreaLoad.scripts_14 and actor_indices for Colony Outside." }
+g_AreaColonyCameraScripts = { addr = 0x801F5B98, type = "u8*", size = 0xC, source = "AreaLoad.camera_scripts for Colony Outside." }
+g_AreaColonySetupLists = { addr = 0x801F5BF4, type = "u8*", size = 0xC, source = "AreaLoad.setup_lists for Colony Outside." }
+g_AreaColonyDefRows = { addr = 0x801F5C00, type = "SceneSampleSet", size = 0x18, source = "AreaLoad.def_rows for Colony Outside." }
+g_AreaColonyRoutePoints = { addr = 0x801F5C18, type = "u8", size = 0x8, source = "AreaLoad.route_points for Colony Outside." }
+g_AreaColonyStepHandlers = { addr = 0x801F5C20, type = "Callback", size = 0x30, source = "AreaLoad.steps and area_scripts for Colony Outside." }
 g_AreaLoad = { addr = 0x801F5C50, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaSubStepHandlers = { addr = 0x801F5C94, type = "Callback", size = 0x8, source = "table of Area_RunSubStep" }
 g_PartyMemberMessages = { addr = 0x801F5C9C, type = "PartyMemberMessages", size = 0x24, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }

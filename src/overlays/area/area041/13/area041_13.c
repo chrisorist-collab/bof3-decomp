@@ -11,7 +11,7 @@ static void Area_TintUp(void);
 
 /* func_801F2C04 */
 MATCH static void Area_RunSlideStep(void) {
-    SYS_DISPATCH_BYTE(D_801F42DC, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaWyndiaBasementSlideStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Area_SlideStart */
@@ -373,7 +373,7 @@ MATCH void Area_AnswerGiveCheese(void) {
     s32 choice;
 
     choice                   = g_UIMessageChoice;
-    g_UIMessageState.request = D_801F5678[choice];
+    g_UIMessageState.request = g_AreaWyndiaBasementCheeseMessages[choice];
     if (choice == 0) {
         if (SYS_TestFlag(g_SceneFlags, 6) == 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -537,6 +537,6 @@ MATCH static s32 Area_StartMasterEvent(void) {
 /* Area_SetTriggerFlag */
 /* func_801F4288 */
 MATCH static void Area_SetTriggerFlag(u8* actor) {
-    SYS_SetFlag(g_SaveData.scene_event_flags, D_801F568C[((Actor*)actor)->callback_index - 0x3B]);
+    SYS_SetFlag(g_SaveData.scene_event_flags, g_AreaWyndiaBasementTriggerFlags[((Actor*)actor)->callback_index - 0x3B]);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
 }

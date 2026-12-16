@@ -8,17 +8,17 @@
 #include "overlays/area/shared/world_cloud.h"
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
-extern WorldMapKey D_801F4DAC[10];
+extern WorldMapKey g_AreaRhapalaWorldMapKeys[10];
 extern u8          D_801F4DD4[2626];
 extern u8          D_801F4DD5[];
-extern Callback    D_801F5734[];
+extern Callback    g_AreaRhapalaCellTypeStepHandlers[];
 /* D_801F5748 */
 extern Callback    g_AreaModeHandlers[];
 /* D_801F5760 */
 extern Callback    g_AreaSubStepHandlers[];
 extern u8          D_801F5770[];
 #define AREA_HUD_SPRITE_CELLS D_801F5770
-extern Callback D_801F57E0[];
+extern Callback g_AreaRhapalaFlockModeHandlers[];
 /* The signed spawn focus offsets, one (x, y) pair per spawn row. */
 /* D_801F57EC */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
@@ -64,6 +64,6 @@ void Area_RunCellTypeStep(void);
 void Area_StartCellActor(void);
 void Area_StepStreamSetDrawMode(void);
 
-extern void* D_801F4F88[];
+extern void* g_AreaRhapalaScripts[];
 
 #endif

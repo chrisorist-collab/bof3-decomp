@@ -157,7 +157,7 @@ MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 ang
 
 /* func_801F37B0 */
 MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4D80, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaMomoTowerDoorStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F37F4 */
@@ -238,21 +238,22 @@ MATCH static void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        if (D_801F4DF4[i][variant & 1] != 0) {
+        if (g_AreaMomoTowerDoorQuadTiles[i][variant & 1] != 0) {
             for (j = 0; j < 4; j++) {
-                g_ScratchPadVectors[j].vx = D_801F4D94[i][j][0] * 128;
-                g_ScratchPadVectors[j].vy = D_801F4D94[i][j][1] * 128;
-                g_ScratchPadVectors[j].vz = -(D_801F4D94[i][j][2] * 320);
+                g_ScratchPadVectors[j].vx = g_AreaMomoTowerDoorQuadCorners[i][j][0] * 128;
+                g_ScratchPadVectors[j].vy = g_AreaMomoTowerDoorQuadCorners[i][j][1] * 128;
+                g_ScratchPadVectors[j].vz = -(g_AreaMomoTowerDoorQuadCorners[i][j][2] * 320);
             }
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
                           &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                           &depth, &flag);
-            word = D_801F4DF4[i][variant & 1];
+            word = g_AreaMomoTowerDoorQuadTiles[i][variant & 1];
             if ((word & 0xF80000) == 0) {
                 word |= (((angle >> 5) & 0x38) + 0x50) << 16;
             }
             Area_ApplyTileToQuad(word, prim, 1);
-            Area_CellAddPrim(pos, 0xB8000, D_801F4E34[i][variant & 1][variant >> 4], sizeof(POLY_FT4));
+            Area_CellAddPrim(pos, 0xB8000, g_AreaMomoTowerDoorQuadLayers[i][variant & 1][variant >> 4],
+                             sizeof(POLY_FT4));
         }
     }
     PopMatrix();
@@ -260,7 +261,7 @@ MATCH static void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant) {
 
 /* func_801F3D60 */
 MATCH static void Area_RunLightColumn(void) {
-    SYS_DISPATCH_BYTE(D_801F4E54, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaMomoTowerLightColumnStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3DA4 */

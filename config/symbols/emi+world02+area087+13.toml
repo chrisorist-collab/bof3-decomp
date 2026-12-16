@@ -34,10 +34,20 @@ Area_DispatchMode = { addr = 0x801F45FC, type = "func", source = "Area body shar
 Area_StartCellActor = { addr = 0x801F4640, type = "func", source = "Starts a world map cell actor from D_801F4DD4 via AREA_START_CELL_ACTOR." }
 Area_StepStreamSetDrawMode = { addr = 0x801F4770, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_WorldMapUpdateClouds = { addr = 0x801F4798, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
+g_AreaRhapalaWorldMapKeys = { addr = 0x801F4DAC, type = "WorldMapKey", size = 0x28, source = "World map key scripts for Rhapala World Map." }
+g_AreaRhapalaExitLists = { addr = 0x801F4ED0, type = "u8*", size = 0x4, source = "AreaLoad.exit_lists for Rhapala World Map." }
+g_AreaRhapalaSetupStream = { addr = 0x801F4ED4, type = "u8", size = 0xB4, source = "AreaLoad.setup_stream for Rhapala World Map." }
+g_AreaRhapalaScripts = { addr = 0x801F4F88, type = "void*", size = 0x4, source = "AreaLoad.scripts for Rhapala World Map." }
+g_AreaRhapalaScripts14 = { addr = 0x801F4FC8, type = "u8*", size = 0x10, source = "AreaLoad.scripts_14 and actor_indices for Rhapala World Map." }
+g_AreaRhapalaCameraScripts = { addr = 0x801F4FDC, type = "u8*", size = 0x4, source = "AreaLoad.camera_scripts for Rhapala World Map." }
+g_AreaRhapalaDefQuads = { addr = 0x801F4FE0, type = "u8", size = 0x5A0, source = "PanelPiece quad buffer for Rhapala World Map def rows." }
 g_AreaLoad = { addr = 0x801F5594, type = "AreaLoad", size = 0x44, source = "Area program header." }
+g_AreaRhapalaCellTypeStepHandlers = { addr = 0x801F5734, type = "Callback", size = 0x14, source = "Cell-type step callbacks dispatched by Area_RunCellTypeStep." }
 g_AreaModeHandlers = { addr = 0x801F5748, type = "Callback", size = 0x8, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
 g_AreaStepHandlers = { addr = 0x801F5750, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
 g_AreaSubStepHandlers = { addr = 0x801F5760, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }
+g_AreaRhapalaFlockModeHandlers = { addr = 0x801F57E0, type = "Callback", size = 0xC, source = "Flock mode callbacks dispatched by Area_RunFlockMode." }
 g_FlockVelocity = { addr = 0x801F57EC, type = "Vec2U16", size = 0x10, source = "Velocity per facing of the world map flock (x, y), read by Area_ActorStartFlying." }
 g_FlockScript = { addr = 0x801F57FC, type = "FlockFacingScript", size = 0x8, source = "Script and script slot per facing of the world map flock, two bytes each; read by Area_ActorStartFlying." }
+g_AreaRhapalaCellActorModeHandlers = { addr = 0x801F5804, type = "Callback", size = 0x8, source = "Cell-actor mode callbacks dispatched by Area_DispatchMode." }
 g_WorldMapCloudTexture = { addr = 0x801F580C, type = "WorldCloudTexture", size = 0xA, source = "Texture window of the cloud layer per layer width: u origins, v origins, then cell sizes, 4 bytes each; read by Area_WorldMapUpdateClouds." }

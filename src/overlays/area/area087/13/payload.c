@@ -1,7 +1,8 @@
 #include "area087_13.h"
 
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */
-WorldMapKey D_801F4DAC[10] = {
+/* D_801F4DAC */
+WorldMapKey g_AreaRhapalaWorldMapKeys[10] = {
     {0x003C, 0x02, 0x00},
     {0x0039, 0x04, 0x00},
     {0x005E, 0x08, 0x00},
