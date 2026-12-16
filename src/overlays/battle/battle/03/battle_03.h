@@ -313,61 +313,61 @@ extern StepHandlers3                   g_BattleEventMessageStepHandlers;
 /* The panel's four state handlers; Battle_UpdateEnemyPanel copies them to the stack
  * before the indexed call. */
 /* D_801D0FD0 */
-extern Callback                        g_BattleEnemyPanelStepHandlers[BATTLE_ENEMY_PANEL_STEP_COUNT];
+extern PORT(const) Callback g_BattleEnemyPanelStepHandlers[BATTLE_ENEMY_PANEL_STEP_COUNT];
 /* D_801D0FE0 */
-extern StepHandlers3                   g_BattleMemberPanelStepHandlers;
+extern StepHandlers3               g_BattleMemberPanelStepHandlers;
 /* D_801D0FEC */
-extern BattlePanelTaskStepHandlers     g_BattlePanelTaskForwarders;
+extern BattlePanelTaskStepHandlers g_BattlePanelTaskForwarders;
 /* D_801D0FF8 */
-extern StepHandlers3                   g_BattleEventPanelStepHandlers;
+extern StepHandlers3               g_BattleEventPanelStepHandlers;
 /* D_801D1004 */
-extern StepHandlers4                   g_BattleMessagePanelStepHandlers;
+extern StepHandlers4               g_BattleMessagePanelStepHandlers;
 /* D_801EABB8 */
-extern Callback                        g_BattleCommandStepHandlers[BATTLE_COMMAND_STEP_COUNT];
+extern PORT(const) Callback g_BattleCommandStepHandlers[BATTLE_COMMAND_STEP_COUNT];
 /* D_801EABCC */
-extern u16                             g_BattleCommandButtons[BATTLE_COMMAND_BUTTON_COUNT];
+extern u16 g_BattleCommandButtons[BATTLE_COMMAND_BUTTON_COUNT];
 /* D_801EABD8 */
-extern Callback                        g_BattleCommandPanelSubStepHandlers[BATTLE_COMMAND_PANEL_SUBSTEP_COUNT];
+extern PORT(const) Callback g_BattleCommandPanelSubStepHandlers[BATTLE_COMMAND_PANEL_SUBSTEP_COUNT];
 /* D_801EABE4 */
-extern Callback                        g_BattleRunCommandSubStepHandlers[BATTLE_RUN_COMMAND_SUBSTEP_COUNT];
+extern PORT(const) Callback g_BattleRunCommandSubStepHandlers[BATTLE_RUN_COMMAND_SUBSTEP_COUNT];
 /* D_801EAC04 */
-extern Callback                        g_BattleTurnSetupStepHandlers[BATTLE_TURN_SETUP_STEP_COUNT];
+extern PORT(const) Callback g_BattleTurnSetupStepHandlers[BATTLE_TURN_SETUP_STEP_COUNT];
 /* D_801EAC10 */
-extern Callback                        g_BattleTurnsStepHandlers[BATTLE_TURNS_STEP_COUNT];
+extern PORT(const) Callback g_BattleTurnsStepHandlers[BATTLE_TURNS_STEP_COUNT];
 /* D_801EAC24 */
-extern Callback                        g_BattleTurnNextSubStepHandlers[BATTLE_TURN_NEXT_SUBSTEP_COUNT];
+extern PORT(const) Callback g_BattleTurnNextSubStepHandlers[BATTLE_TURN_NEXT_SUBSTEP_COUNT];
 /* D_801EAC2C */
-extern Callback                        g_BattleTurnActionSubStepHandlers[BATTLE_TURN_ACTION_SUBSTEP_COUNT];
+extern PORT(const) Callback g_BattleTurnActionSubStepHandlers[BATTLE_TURN_ACTION_SUBSTEP_COUNT];
 /* D_801EAC44 */
-extern Callback                        g_BattleTurnEscapeStepHandlers[BATTLE_TURN_ESCAPE_STEP_COUNT];
+extern PORT(const) Callback g_BattleTurnEscapeStepHandlers[BATTLE_TURN_ESCAPE_STEP_COUNT];
 /* D_801EAC4C */
-extern Callback                        g_BattleTurnAbilityStepHandlers[BATTLE_TURN_ABILITY_STEP_COUNT];
+extern PORT(const) Callback g_BattleTurnAbilityStepHandlers[BATTLE_TURN_ABILITY_STEP_COUNT];
 /* D_801EAC58 */
-extern volatile u8                     g_BattleRecallAbilities[BATTLE_RANDOM_ABILITY_COUNT];
+extern volatile u8 g_BattleRecallAbilities[BATTLE_RANDOM_ABILITY_COUNT];
 /* D_801EAC78 */
-extern volatile u8                     g_BattleMagicShuffleAbilities[BATTLE_RANDOM_ABILITY_COUNT];
+extern volatile u8 g_BattleMagicShuffleAbilities[BATTLE_RANDOM_ABILITY_COUNT];
 /* D_801EAC98 */
-extern Callback                        g_BattleTurnItemStepHandlers[BATTLE_TURN_ITEM_STEP_COUNT];
+extern PORT(const) Callback g_BattleTurnItemStepHandlers[BATTLE_TURN_ITEM_STEP_COUNT];
 /* D_801EACA4 */
-extern Callback                        g_BattleTurnEffectSubStepHandlers[BATTLE_TURN_EFFECT_SUBSTEP_COUNT];
+extern PORT(const) Callback g_BattleTurnEffectSubStepHandlers[BATTLE_TURN_EFFECT_SUBSTEP_COUNT];
 /* D_801EACB0 */
-extern Callback                        g_BattleTurnLearnSubStepHandlers[BATTLE_TURN_LEARN_SUBSTEP_COUNT];
+extern PORT(const) Callback g_BattleTurnLearnSubStepHandlers[BATTLE_TURN_LEARN_SUBSTEP_COUNT];
 /* D_801EACBC */
-extern Callback                        g_BattleRoundEndStepHandlers[BATTLE_ROUND_END_STEP_COUNT];
+extern PORT(const) Callback g_BattleRoundEndStepHandlers[BATTLE_ROUND_END_STEP_COUNT];
 /* D_801EACC8 */
-extern Callback                        g_BattleRoundEndBeginSubStepHandlers[BATTLE_ROUND_END_BEGIN_SUBSTEP_COUNT];
+extern PORT(const) Callback g_BattleRoundEndBeginSubStepHandlers[BATTLE_ROUND_END_BEGIN_SUBSTEP_COUNT];
 /* D_801EACD4 */
-extern Callback                        g_BattleResultStepHandlers[BATTLE_RESULT_STEP_COUNT];
+extern PORT(const) Callback g_BattleResultStepHandlers[BATTLE_RESULT_STEP_COUNT];
 /* D_801EACE8 */
-extern Callback                        g_BattleResultFormEndSubStepHandlers[BATTLE_RESULT_FORM_END_SUBSTEP_COUNT];
+extern PORT(const) Callback g_BattleResultFormEndSubStepHandlers[BATTLE_RESULT_FORM_END_SUBSTEP_COUNT];
 /* D_801EACF4 */
-extern Callback                        g_BattleResultVictorySubStepHandlers[BATTLE_RESULT_VICTORY_SUBSTEP_COUNT];
+extern PORT(const) Callback g_BattleResultVictorySubStepHandlers[BATTLE_RESULT_VICTORY_SUBSTEP_COUNT];
 /* D_801EAD00 */
-extern Callback                        g_BattleResultDefeatSubStepHandlers[BATTLE_RESULT_DEFEAT_SUBSTEP_COUNT];
+extern PORT(const) Callback g_BattleResultDefeatSubStepHandlers[BATTLE_RESULT_DEFEAT_SUBSTEP_COUNT];
 /* D_801EAD0C */
-extern Callback                        g_BattleResultReloadSubStepHandlers[BATTLE_RESULT_RELOAD_SUBSTEP_COUNT];
+extern PORT(const) Callback g_BattleResultReloadSubStepHandlers[BATTLE_RESULT_RELOAD_SUBSTEP_COUNT];
 /* D_801EAD20 */
-extern Callback                        g_BattleResultWriteBackSubStepHandlers[BATTLE_RESULT_WRITE_BACK_SUBSTEP_COUNT];
+extern PORT(const) Callback g_BattleResultWriteBackSubStepHandlers[BATTLE_RESULT_WRITE_BACK_SUBSTEP_COUNT];
 extern BattleFrameBevel g_BattleFrameBevels[BATTLE_BEVEL_COUNT / BATTLE_BEVEL_SIDE_COUNT][BATTLE_BEVEL_SIDE_COUNT];
 /* D_801EAE50 */
 extern u16              g_BattleWindowSizes[BATTLE_WINDOW_SIZE_WORDS];
@@ -416,53 +416,53 @@ extern volatile u16
                            [BATTLE_EVENT_MESSAGE_ID_COUNT]; /* Event-script records (10 halfwords each) in high RAM. */
 /* g_BattlePanelOffsets + 1: Battle_TurnAbilityLoad only, the sum changes its bytes */
 /* D_801EB0B1 */
-extern s8       g_BattlePanelOffsetsY[COMBATANT_COUNT * BATTLE_SCROLL_DIR_COUNT * sizeof(Offset2S8) - 1];
+extern s8 g_BattlePanelOffsetsY[COMBATANT_COUNT * BATTLE_SCROLL_DIR_COUNT * sizeof(Offset2S8) - 1];
 /* D_801EB108 */
-extern u8       s_BattlePanelYOffsets[BATTLE_PANEL_Y_OFFSET_COUNT];
+extern u8 s_BattlePanelYOffsets[BATTLE_PANEL_Y_OFFSET_COUNT];
 /* D_801EB120 */
-extern Callback g_BattlePartyModeHandlers[BATTLE_PARTY_MODE_COUNT];
-extern Callback g_BattlePartyMode3StepHandlers[BATTLE_PARTY_IDLE_STEP_COUNT];
+extern PORT(const) Callback g_BattlePartyModeHandlers[BATTLE_PARTY_MODE_COUNT];
+extern PORT(const) Callback g_BattlePartyMode3StepHandlers[BATTLE_PARTY_IDLE_STEP_COUNT];
 /* D_801EB15C */
-extern Callback g_BattlePartyCharacterStepHandlers
+extern PORT(const) Callback g_BattlePartyCharacterStepHandlers
     [BATTLE_PARTY_CHARACTER_STEP_COUNT]; /* Local-state dispatch tables in high RAM. */
 /* D_801EB188 */
-extern Callback g_BattlePartyDragonFormCharacterHandlers[BATTLE_PARTY_DRAGON_FORM_CHAR_COUNT];
+extern PORT(const) Callback g_BattlePartyDragonFormCharacterHandlers[BATTLE_PARTY_DRAGON_FORM_CHAR_COUNT];
 /* D_801EB18C */
-extern u8       s_BattleCharacterSprites[BATTLE_CHARACTER_SPRITE_COUNT];
+extern u8 s_BattleCharacterSprites[BATTLE_CHARACTER_SPRITE_COUNT];
 /* D_801EB1B4 */
-extern Callback g_BattleTaskStepHandlers[BATTLE_TASK_STEP_COUNT];
+extern PORT(const) Callback g_BattleTaskStepHandlers[BATTLE_TASK_STEP_COUNT];
 /* D_801EB1BC */
-extern Callback g_BattlePartyHitStepHandlers[BATTLE_PARTY_HIT_STEP_COUNT];
+extern PORT(const) Callback g_BattlePartyHitStepHandlers[BATTLE_PARTY_HIT_STEP_COUNT];
 /* D_801EB1D4 */
-extern Callback g_BattlePartyDamageStepHandlers[BATTLE_PARTY_DAMAGE_STEP_COUNT];
+extern PORT(const) Callback g_BattlePartyDamageStepHandlers[BATTLE_PARTY_DAMAGE_STEP_COUNT];
 /* D_801EB1E0 */
-extern Callback g_BattlePartyRecoilStepHandlers[BATTLE_PARTY_RECOIL_STEP_COUNT];
+extern PORT(const) Callback g_BattlePartyRecoilStepHandlers[BATTLE_PARTY_RECOIL_STEP_COUNT];
 /* D_801EB1F4 */
-extern Callback g_BattlePartyKnockoutStepHandlers[BATTLE_PARTY_KNOCKOUT_STEP_COUNT];
+extern PORT(const) Callback g_BattlePartyKnockoutStepHandlers[BATTLE_PARTY_KNOCKOUT_STEP_COUNT];
 /* D_801EB210 */
-extern Callback g_BattlePartyKnockoutPhaseHandlers[BATTLE_PARTY_KNOCKOUT_PHASE_COUNT];
+extern PORT(const) Callback g_BattlePartyKnockoutPhaseHandlers[BATTLE_PARTY_KNOCKOUT_PHASE_COUNT];
 /* D_801EB218 */
-extern Callback g_BattlePartyHPChangeStepHandlers[BATTLE_PARTY_HP_CHANGE_STEP_COUNT];
+extern PORT(const) Callback g_BattlePartyHPChangeStepHandlers[BATTLE_PARTY_HP_CHANGE_STEP_COUNT];
 /* D_801EB224 */
-extern Callback g_BattlePartyCastStepHandlers[BATTLE_PARTY_CAST_STEP_COUNT];
+extern PORT(const) Callback g_BattlePartyCastStepHandlers[BATTLE_PARTY_CAST_STEP_COUNT];
 /* D_801EB230 */
-extern u8       g_BattleCharacterStepIds[BATTLE_CHARACTER_STEP_COUNT];
+extern u8 g_BattleCharacterStepIds[BATTLE_CHARACTER_STEP_COUNT];
 /* D_801EB23C */
-extern u8       g_BattleDragonFormStepIds[BATTLE_DRAGON_FORM_STEP_COUNT];
+extern u8 g_BattleDragonFormStepIds[BATTLE_DRAGON_FORM_STEP_COUNT];
 /* D_801EB258 */
-extern Callback g_BattlePartyActionStepHandlers[BATTLE_PARTY_ACTION_STEP_COUNT];
+extern PORT(const) Callback g_BattlePartyActionStepHandlers[BATTLE_PARTY_ACTION_STEP_COUNT];
 /* D_801EB26C */
-extern Callback g_BattlePartyMode10StepHandlers[BATTLE_PARTY_MODE10_STEP_COUNT];
+extern PORT(const) Callback g_BattlePartyMode10StepHandlers[BATTLE_PARTY_MODE10_STEP_COUNT];
 /* D_801EB274 */
-extern Callback g_BattlePartyItemStepHandlers[BATTLE_PARTY_ITEM_STEP_COUNT];
+extern PORT(const) Callback g_BattlePartyItemStepHandlers[BATTLE_PARTY_ITEM_STEP_COUNT];
 /* D_801EB27C */
-extern Callback g_BattlePartyDragonFormStepHandlers[BATTLE_PARTY_DRAGON_FORM_STEP_COUNT];
+extern PORT(const) Callback g_BattlePartyDragonFormStepHandlers[BATTLE_PARTY_DRAGON_FORM_STEP_COUNT];
 /* D_801EB288 */
-extern u8       g_BattleDesertScript[BATTLE_DESERT_SCRIPT_BYTES];
+extern u8 g_BattleDesertScript[BATTLE_DESERT_SCRIPT_BYTES];
 /* D_801EB294 */
-extern Callback g_BattleUpdateEnemiesHandlers[BATTLE_UPDATE_ENEMIES_COUNT];
+extern PORT(const) Callback g_BattleUpdateEnemiesHandlers[BATTLE_UPDATE_ENEMIES_COUNT];
 /* D_801EB298 */
-extern Callback g_BattleEnemyAIHandlers[BATTLE_ENEMY_AI_HANDLER_COUNT];
+extern PORT(const) Callback g_BattleEnemyAIHandlers[BATTLE_ENEMY_AI_HANDLER_COUNT];
 #define BATTLE_PARTIAL_FORMATION_COUNT 3
 #define BATTLE_TWO_TARGET_COUNT        2
 
@@ -478,35 +478,35 @@ ASSERT_SIZE(BattlePartialTargetWeights, BATTLE_TWO_TARGET_COUNT);
 /* D_801EB394 */
 extern BattlePartialTargetWeights s_BattlePartialPartyTargetWeights[BATTLE_PARTIAL_FORMATION_COUNT];
 /* D_801EB39C */
-extern u8               s_BattleFullPartyTargetWeights[BATTLE_FULL_FORMATION_COUNT][BATTLE_PARTY_CHARACTERS_COUNT];
+extern u8 s_BattleFullPartyTargetWeights[BATTLE_FULL_FORMATION_COUNT][BATTLE_PARTY_CHARACTERS_COUNT];
 /* D_801EB3B0 */
-extern Callback         g_BattleEnemyModeHandlers[BATTLE_ENEMY_MODE_COUNT];
+extern PORT(const) Callback g_BattleEnemyModeHandlers[BATTLE_ENEMY_MODE_COUNT];
 /* D_801EB3E4 */
-extern Callback         g_BattleEnemyEntranceStepHandlers[BATTLE_ENEMY_ENTRANCE_STEP_COUNT];
+extern PORT(const) Callback g_BattleEnemyEntranceStepHandlers[BATTLE_ENEMY_ENTRANCE_STEP_COUNT];
 /* D_801EB3EC */
-extern Callback         g_BattleEnemyAppearStepHandlers[BATTLE_ENEMY_APPEAR_STEP_COUNT];
+extern PORT(const) Callback g_BattleEnemyAppearStepHandlers[BATTLE_ENEMY_APPEAR_STEP_COUNT];
 /* D_801EB3F4 */
-extern Callback         g_BattleEnemyEntryMoveStepHandlers[BATTLE_ENEMY_ENTRY_MOVE_STEP_COUNT];
+extern PORT(const) Callback g_BattleEnemyEntryMoveStepHandlers[BATTLE_ENEMY_ENTRY_MOVE_STEP_COUNT];
 /* D_801EB3FC */
-extern Callback         g_BattleEnemyMode3StepHandlers[BATTLE_ENEMY_IDLE_STEP_COUNT];
+extern PORT(const) Callback g_BattleEnemyMode3StepHandlers[BATTLE_ENEMY_IDLE_STEP_COUNT];
 /* D_801EB404 */
-extern Callback         g_BattleEnemyStrikeStepHandlers[BATTLE_ENEMY_STRIKE_STEP_COUNT];
+extern PORT(const) Callback g_BattleEnemyStrikeStepHandlers[BATTLE_ENEMY_STRIKE_STEP_COUNT];
 /* D_801EB40C */
-extern Callback         g_BattleEnemyHitStepHandlers[BATTLE_ENEMY_HIT_STEP_COUNT];
+extern PORT(const) Callback g_BattleEnemyHitStepHandlers[BATTLE_ENEMY_HIT_STEP_COUNT];
 /* D_801EB424 */
-extern Callback         g_BattleEnemyDamageStepHandlers[BATTLE_ENEMY_DAMAGE_STEP_COUNT];
+extern PORT(const) Callback g_BattleEnemyDamageStepHandlers[BATTLE_ENEMY_DAMAGE_STEP_COUNT];
 /* D_801EB430 */
-extern Callback         g_BattleEnemyRecoilStepHandlers[BATTLE_ENEMY_RECOIL_STEP_COUNT];
+extern PORT(const) Callback g_BattleEnemyRecoilStepHandlers[BATTLE_ENEMY_RECOIL_STEP_COUNT];
 /* D_801EB444 */
-extern Callback         g_BattleEnemyDefeatStepHandlers[BATTLE_ENEMY_DEFEAT_STEP_COUNT];
+extern PORT(const) Callback g_BattleEnemyDefeatStepHandlers[BATTLE_ENEMY_DEFEAT_STEP_COUNT];
 /* D_801EB454 */
-extern Callback         g_BattleEnemyHPChangeStepHandlers[BATTLE_ENEMY_HP_CHANGE_STEP_COUNT];
+extern PORT(const) Callback g_BattleEnemyHPChangeStepHandlers[BATTLE_ENEMY_HP_CHANGE_STEP_COUNT];
 /* D_801EB460 */
-extern Callback         g_BattleEnemyCastStepHandlers[BATTLE_ENEMY_CAST_STEP_COUNT];
+extern PORT(const) Callback g_BattleEnemyCastStepHandlers[BATTLE_ENEMY_CAST_STEP_COUNT];
 /* D_801EB46C */
-extern Callback         g_BattleEnemyActionStepHandlers[BATTLE_ENEMY_ACTION_STEP_COUNT];
+extern PORT(const) Callback g_BattleEnemyActionStepHandlers[BATTLE_ENEMY_ACTION_STEP_COUNT];
 /* D_801EB478 */
-extern Callback         g_BattleEnemyEscapeStepHandlers[BATTLE_ENEMY_ESCAPE_STEP_COUNT];
+extern PORT(const) Callback g_BattleEnemyEscapeStepHandlers[BATTLE_ENEMY_ESCAPE_STEP_COUNT];
 /* D_801EB494 */
 extern u8               s_BattleBattlerStepIds[BATTLE_BATTLER_STEP_COUNT];
 /* Effect-type tables: the offset the effect starts at, and the cue byte per

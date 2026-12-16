@@ -221,32 +221,32 @@ extern char      g_ShopCountFormat[MENU_FORMAT_PAIR_SIZE];
 #define SHOP_PANEL18_STATE_COUNT 3
 
 /* D_801E5144 */
-extern Callback g_MenuScreenStepHandlers[MENU_SCREEN_COUNT];
+extern PORT(const) Callback g_MenuScreenStepHandlers[MENU_SCREEN_COUNT];
 /* D_801E5170 */
-extern Callback g_ShopScreenStepHandlers[SHOP_STEP2_COUNT];
+extern PORT(const) Callback g_ShopScreenStepHandlers[SHOP_STEP2_COUNT];
 /* D_801E5184 */
-extern Callback g_ShopOpenStepHandlers[SHOP_STEP2_SUB0_COUNT];
+extern PORT(const) Callback g_ShopOpenStepHandlers[SHOP_STEP2_SUB0_COUNT];
 /* D_801E518C */
-extern Callback g_ShopCommandChoiceStepHandlers[SHOP_STEP2_SUB1_COUNT];
+extern PORT(const) Callback g_ShopCommandChoiceStepHandlers[SHOP_STEP2_SUB1_COUNT];
 /* D_801E5190 */
-extern Callback g_ShopBuyStepHandlers[SHOP_STEP2_SUB2_COUNT];
+extern PORT(const) Callback g_ShopBuyStepHandlers[SHOP_STEP2_SUB2_COUNT];
 /* D_801E51B0 */
-extern Callback g_ShopSellStepHandlers[SHOP_STEP2_SUB3_COUNT];
+extern PORT(const) Callback g_ShopSellStepHandlers[SHOP_STEP2_SUB3_COUNT];
 /* D_801E51C4 */
-extern Callback g_ShopSellOnlyStepHandlers[SHOP_STEP8_COUNT];
+extern PORT(const) Callback g_ShopSellOnlyStepHandlers[SHOP_STEP8_COUNT];
 /* D_801E51D4 */
-extern Callback g_ShopSellOnlySellStepHandlers[SHOP_STEP8_SUB2_COUNT];
-extern u8       D_801E51E8[SHOP_STOCK_GAP_BYTES];
+extern PORT(const) Callback g_ShopSellOnlySellStepHandlers[SHOP_STEP8_SUB2_COUNT];
+extern u8 D_801E51E8[SHOP_STOCK_GAP_BYTES];
 /* D_801E52C4 */
-extern Callback g_InnSubStepHandlers[INN_STEP_COUNT];
+extern PORT(const) Callback g_InnSubStepHandlers[INN_STEP_COUNT];
 /* D_801E52D8 */
-extern Callback g_InnMenuStepHandlers[INN_MENU_STATE_COUNT];
+extern PORT(const) Callback g_InnMenuStepHandlers[INN_MENU_STATE_COUNT];
 /* D_801E52F0 */
-extern Callback g_InnRestStepHandlers[INN_REST_STATE_COUNT];
+extern PORT(const) Callback g_InnRestStepHandlers[INN_REST_STATE_COUNT];
 /* D_801E530C */
-extern Callback g_SaveStepHandlers[SAVE_STATE_COUNT];
+extern PORT(const) Callback g_SaveStepHandlers[SAVE_STATE_COUNT];
 /* D_801E5360 */
-extern Callback g_ShopCampRestSubStepHandlers[SHOP_STEP10_COUNT];
+extern PORT(const) Callback g_ShopCampRestSubStepHandlers[SHOP_STEP10_COUNT];
 
 typedef struct ShopCampSpawnPos {
     s32 x;
@@ -262,9 +262,9 @@ extern ShopCampSpawnPos g_CampPartySpawnPositions[SHOP_CAMP_SPAWN_GROUP_COUNT][S
 /* D_801E5434 */
 extern const char*      g_SaveCardFullWidthDigits[SAVE_CARD_DIGIT_COUNT];
 /* D_801E545C */
-extern Callback         g_InoculationSubStepHandlers[INOCULATION_STEP_COUNT];
-extern char             g_MenuInventoryCountFormat[MENU_INVENTORY_COUNT_FORMAT_SIZE];
-extern u8               g_MenuPortraitAtlas[MENU_PORTRAIT_ATLAS_BYTES];
+extern PORT(const) Callback g_InoculationSubStepHandlers[INOCULATION_STEP_COUNT];
+extern char g_MenuInventoryCountFormat[MENU_INVENTORY_COUNT_FORMAT_SIZE];
+extern u8   g_MenuPortraitAtlas[MENU_PORTRAIT_ATLAS_BYTES];
 
 typedef struct PartySwapCell {
     u16 x;
@@ -276,11 +276,11 @@ typedef struct PartySwapCell {
 /* D_801E5BC8 */
 extern PartySwapCell g_PartySwapCells[PARTY_SLOT_COUNT][SHOP_PARTY_SWAP_SIDE_COUNT];
 /* D_801E5BEC */
-extern Callback      g_PartySwapSubStepHandlers[PARTY_SWAP_STEP_COUNT];
+extern PORT(const) Callback g_PartySwapSubStepHandlers[PARTY_SWAP_STEP_COUNT];
 /* D_801E5BFC */
-extern Callback      g_PartySwapOpenStepHandlers[PARTY_SWAP_SUB0_COUNT];
+extern PORT(const) Callback g_PartySwapOpenStepHandlers[PARTY_SWAP_SUB0_COUNT];
 /* D_801E5C08 */
-extern Callback      g_PartySwapReplaceStepHandlers[PARTY_SWAP_SUB3_COUNT];
+extern PORT(const) Callback g_PartySwapReplaceStepHandlers[PARTY_SWAP_SUB3_COUNT];
 
 typedef VECTOR BoatPartyPos;
 
@@ -299,56 +299,56 @@ extern SpriteRunPart g_ShopSkillInkCaptionLeft[SHOP_SKILL_INK_CAPTION_SIDE_PARTS
 extern SpriteRunPart g_ShopSkillInkCaptionMiddle[SHOP_SKILL_INK_CAPTION_MID_PARTS];
 extern SpriteRunPart g_ShopSkillInkCaptionRight[SHOP_SKILL_INK_CAPTION_SIDE_PARTS];
 /* D_801E5CE8 */
-extern Callback      g_SkillInkSubStepHandlers[SKILL_INK_STEP_COUNT];
+extern PORT(const) Callback g_SkillInkSubStepHandlers[SKILL_INK_STEP_COUNT];
 /* D_801E5CFC */
-extern Callback      g_SkillInkSub2StepHandlers[SKILL_INK_SUB2_COUNT];
+extern PORT(const) Callback g_SkillInkSub2StepHandlers[SKILL_INK_SUB2_COUNT];
 /* D_801E5D10 */
-extern Callback      g_SkillInkSub3StepHandlers[SKILL_INK_SUB3_COUNT];
+extern PORT(const) Callback g_SkillInkSub3StepHandlers[SKILL_INK_SUB3_COUNT];
 /* D_801E5D1C */
-extern u8            g_SkillInkNoteTitle[MENU_MEDIUM_LABEL_SIZE];
+extern u8 g_SkillInkNoteTitle[MENU_MEDIUM_LABEL_SIZE];
 /* D_801E5D2C */
-extern Callback      g_AbilityStockCommands[SHOP_ABILITY_STOCK_CMD_COUNT];
+extern PORT(const) Callback g_AbilityStockCommands[SHOP_ABILITY_STOCK_CMD_COUNT];
 /* D_801E5D38 */
-extern u8            g_SkillInkCountLabel[SHOP_SKILL_INK_COUNT_LABEL_SIZE];
+extern u8 g_SkillInkCountLabel[SHOP_SKILL_INK_COUNT_LABEL_SIZE];
 /* D_801E5D3C */
-extern Callback      g_ShopStep9SubStepHandlers[SHOP_STEP9_COUNT];
+extern PORT(const) Callback g_ShopStep9SubStepHandlers[SHOP_STEP9_COUNT];
 /* D_801E5D48 */
-extern Callback      g_ShopStep9Sub0StepHandlers[SHOP_STEP9_SUB0_COUNT];
+extern PORT(const) Callback g_ShopStep9Sub0StepHandlers[SHOP_STEP9_SUB0_COUNT];
 /* D_801E5D50 */
-extern Callback      g_ShopStep9Sub1StepHandlers[SHOP_STEP9_SUB1_COUNT];
+extern PORT(const) Callback g_ShopStep9Sub1StepHandlers[SHOP_STEP9_SUB1_COUNT];
 /* D_801E5D5C */
-extern Callback      g_ShopStep9Sub2StepHandlers[SHOP_STEP9_SUB2_COUNT];
+extern PORT(const) Callback g_ShopStep9Sub2StepHandlers[SHOP_STEP9_SUB2_COUNT];
 /* D_801E5D68 */
-extern Callback      g_ShopPanelModeHandlers[SHOP_MODE_COUNT];
-extern Callback      g_ShopMessageStepHandlers[SHOP_PANEL0_STATE_COUNT];
+extern PORT(const) Callback g_ShopPanelModeHandlers[SHOP_MODE_COUNT];
+extern PORT(const) Callback g_ShopMessageStepHandlers[SHOP_PANEL0_STATE_COUNT];
 /* D_801E5DC0 */
-extern Callback      g_ShopCommandsStepHandlers[SHOP_PANEL2_STATE_COUNT];
+extern PORT(const) Callback g_ShopCommandsStepHandlers[SHOP_PANEL2_STATE_COUNT];
 /* D_801E5DCC */
-extern Callback      g_ShopZennyStepHandlers[SHOP_PANEL1_STATE_COUNT];
+extern PORT(const) Callback g_ShopZennyStepHandlers[SHOP_PANEL1_STATE_COUNT];
 /* D_801E5DD8 */
-extern u16           g_ShopCursorFrameWidths[SHOP_CURSOR_FRAME_WIDTH_COUNT];
+extern u16 g_ShopCursorFrameWidths[SHOP_CURSOR_FRAME_WIDTH_COUNT];
 /* D_801E5DDC */
-extern Callback      g_ShopEquipStatStepHandlers[SHOP_PANEL5_STATE_COUNT];
+extern PORT(const) Callback g_ShopEquipStatStepHandlers[SHOP_PANEL5_STATE_COUNT];
 /* D_801E5DF0 */
-extern Callback      g_ShopEquipmentStepHandlers[SHOP_PANEL6_STATE_COUNT];
+extern PORT(const) Callback g_ShopEquipmentStepHandlers[SHOP_PANEL6_STATE_COUNT];
 /* D_801E5DFC */
-extern Callback      g_ShopItemsStepHandlers[SHOP_PANEL7_STATE_COUNT];
+extern PORT(const) Callback g_ShopItemsStepHandlers[SHOP_PANEL7_STATE_COUNT];
 /* D_801E5E0C */
-extern u8            g_ShopBuyListItemIcons[SHOP_ITEM_ICON_BYTES];
+extern u8 g_ShopBuyListItemIcons[SHOP_ITEM_ICON_BYTES];
 /* D_801E5E1C */
-extern u8            g_ShopBuyCountItemIcons[SHOP_ITEM_ICON_BYTES];
+extern u8 g_ShopBuyCountItemIcons[SHOP_ITEM_ICON_BYTES];
 /* D_801E5E2C */
-extern Callback      g_ShopInventoryStepHandlers[SHOP_PANEL9_STATE_COUNT];
+extern PORT(const) Callback g_ShopInventoryStepHandlers[SHOP_PANEL9_STATE_COUNT];
 /* D_801E5E38 */
-extern u8            g_ShopSellCountItemIcons[SHOP_ITEM_ICON_BYTES];
+extern u8 g_ShopSellCountItemIcons[SHOP_ITEM_ICON_BYTES];
 /* D_801E5E48 */
-extern Callback      g_ShopAbilityStockStepHandlers[SHOP_PANEL11_STATE_COUNT];
+extern PORT(const) Callback g_ShopAbilityStockStepHandlers[SHOP_PANEL11_STATE_COUNT];
 /* D_801E5E5C */
-extern Callback      g_ShopSkillListStepHandlers[SHOP_PANEL12_STATE_COUNT];
+extern PORT(const) Callback g_ShopSkillListStepHandlers[SHOP_PANEL12_STATE_COUNT];
 /* D_801E5E70 */
-extern Callback      g_ShopCharacterStepHandlers[SHOP_PANEL13_STATE_COUNT];
+extern PORT(const) Callback g_ShopCharacterStepHandlers[SHOP_PANEL13_STATE_COUNT];
 /* D_801E5EFC */
-extern uptr          g_ShopSortOptionLabels[SHOP_SORT_OPTION_COUNT];
+extern uptr g_ShopSortOptionLabels[SHOP_SORT_OPTION_COUNT];
 
 #define SHOP_SORT_LABEL_MAX 7
 
@@ -358,15 +358,15 @@ typedef struct ShopSortLabels {
 } ShopSortLabels;
 
 /* D_801E5F0C */
-extern ShopSortLabels     g_ShopSortLabels;
+extern ShopSortLabels g_ShopSortLabels;
 /* D_801E5F14 */
-extern Callback           g_ShopPanel15StepHandlers[SHOP_PANEL15_STATE_COUNT];
+extern PORT(const) Callback g_ShopPanel15StepHandlers[SHOP_PANEL15_STATE_COUNT];
 /* D_801E5F24 */
-extern Callback           g_ShopCueStepHandlers[SHOP_PANEL16_STATE_COUNT];
+extern PORT(const) Callback g_ShopCueStepHandlers[SHOP_PANEL16_STATE_COUNT];
 /* D_801E5F30 */
-extern Callback           g_ShopPanel17StepHandlers[SHOP_PANEL17_STATE_COUNT];
+extern PORT(const) Callback g_ShopPanel17StepHandlers[SHOP_PANEL17_STATE_COUNT];
 /* D_801E5F3C */
-extern Callback           g_ShopSkillInkCountStepHandlers[SHOP_PANEL18_STATE_COUNT];
+extern PORT(const) Callback g_ShopSkillInkCountStepHandlers[SHOP_PANEL18_STATE_COUNT];
 extern SpriteRunPart      g_ShopMasterLine1Run[SHOP_MASTER_LINE_PART_COUNT];
 extern SpriteRunPart      g_ShopMasterLine2Run[SHOP_MASTER_LINE_PART_COUNT];
 /* D_801E5F60 */

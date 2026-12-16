@@ -79,23 +79,23 @@ ASSERT_OFFSET(CommuTypeRows, count, 0x1);
 ASSERT_SIZE(CommuTypeRows, 0x2);
 
 /* D_801D0C04 */
-extern u8              g_FairyChannelColors[FAIRY_CHANNEL_COLOR_COUNT];
+extern u8   g_FairyChannelColors[FAIRY_CHANNEL_COLOR_COUNT];
 /* D_801D0C10 */
-extern char            g_FairyFoodCountFormat[FAIRY_FORMAT_LENGTH];
+extern char g_FairyFoodCountFormat[FAIRY_FORMAT_LENGTH];
 /* D_801D0C14 */
-extern char            g_FairyCultureFormat[FAIRY_FORMAT_LENGTH];
+extern char g_FairyCultureFormat[FAIRY_FORMAT_LENGTH];
 /* D_801D0C18 */
-extern u16             g_FairyRoomTypeMessages[FAIRY_ROOM_TYPE_MSG_COUNT];
+extern u16  g_FairyRoomTypeMessages[FAIRY_ROOM_TYPE_MSG_COUNT];
 /* D_801D4BB8 */
-extern u16             g_FairyListMessages[FAIRY_ROOM_TYPE_MSG_COUNT];
+extern u16  g_FairyListMessages[FAIRY_ROOM_TYPE_MSG_COUNT];
 /* D_801D4BCC */
-extern Callback        g_Commu01StepHandlers[COMMU01_STEP_COUNT];
+extern PORT(const) Callback g_Commu01StepHandlers[COMMU01_STEP_COUNT];
 /* D_801D4BD8 */
-extern Callback        g_Commu01Step2StepHandlers[COMMU01_STEP2_COUNT];
+extern PORT(const) Callback g_Commu01Step2StepHandlers[COMMU01_STEP2_COUNT];
 /* D_801D4BE4 */
-extern Callback        g_Commu01MoveStepHandlers[COMMU01_MOVE_STEP_COUNT];
+extern PORT(const) Callback g_Commu01MoveStepHandlers[COMMU01_MOVE_STEP_COUNT];
 /* D_801D4BEC */
-extern Callback        g_Commu01Step2Sub1StepHandlers[COMMU01_STEP2_SUB1_COUNT];
+extern PORT(const) Callback g_Commu01Step2Sub1StepHandlers[COMMU01_STEP2_SUB1_COUNT];
 /* D_801D4C04 */
 extern u8              g_FairyListOptionTypes[FAIRY_ROOM_ICON_COUNT];
 /* D_801D4C10 */

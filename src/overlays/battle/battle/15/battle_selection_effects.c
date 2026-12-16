@@ -515,8 +515,9 @@ static u8 s_BattleItemSelectionRow3[BATTLE_ITEM_SEL_ROW3_COUNT] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 /* D_800B6BF0 */
-u8       g_BattleStatChangeStats[BATTLE_STAT_CHANGE_COUNT]               = {0x01, 0x02, 0x00, 0x03};
+u8 g_BattleStatChangeStats[BATTLE_STAT_CHANGE_COUNT] = {0x01, 0x02, 0x00, 0x03};
 /* D_800B6BF4 */
+PORT(const)
 Callback g_BattleEffectActorModeHandlers[BATTLE_EFFECT_ACTOR_MODE_COUNT] = {
     Battle_EffectActorStartFade, Battle_ScreenFadeOut, Battle_ScreenFadeWait, Battle_ScreenFadeIn};
 /* D_800B6C04 */

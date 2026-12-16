@@ -288,12 +288,15 @@ BattleScrollDelta g_BattleScrollDeltas[BATTLE_SCROLL_DIR_COUNT] = {
     {0,  4 }
 };
 /* D_800B44C8 */
+PORT(const)
 Callback g_BattleEscapeCommandStepHandlers[BATTLE_ESCAPE_COMMAND_STEP_COUNT] = {
     Battle_TryEscape, Battle_RunEscapeFailMode, Battle_RunEscapeSuccessMode};
 /* D_800B44D4 */
+PORT(const)
 Callback g_BattleEscapeFailModeHandlers[BATTLE_ESCAPE_FAIL_MODE_COUNT] = {
     Battle_StartEscapeScroll, Battle_ScrollEscapeOut, Battle_ScrollEscapeBack, Battle_FailEscape};
 /* D_800B44E4 */
+PORT(const)
 Callback g_BattleEscapeScrollModeHandlers[BATTLE_ESCAPE_SCROLL_MODE_COUNT] = {Battle_StartEscapeScroll,
                                                                               Battle_SucceedEscape, Battle_EndEscape};
 /* D_800B44F0 */

@@ -1438,23 +1438,27 @@ SpriteRunPart s_BattlePanelValueRun[BATTLE_PANEL_VALUE_RUN_PART_COUNT] ALIGNED(4
     {0,  0, SPRITE_RUN_END},
 };
 /* D_800B6E08 */
-Callback g_BattlePanelModeHandlers[BATTLE_PANEL_MODE_COUNT] ALIGNED(4)         = {UI_CursorDrawPanel,
-                                                                                  Battle_DrawInventoryPanel,
-                                                                                  Battle_UpdateAbilityListPanel,
-                                                                                  Battle_UpdateEquipComparePanel,
-                                                                                  Battle_UpdateEquipChoicePanel,
-                                                                                  Battle_RunUseEquipPanel};
+Callback g_BattlePanelModeHandlers[BATTLE_PANEL_MODE_COUNT] ALIGNED(4) = {UI_CursorDrawPanel,
+                                                                          Battle_DrawInventoryPanel,
+                                                                          Battle_UpdateAbilityListPanel,
+                                                                          Battle_UpdateEquipComparePanel,
+                                                                          Battle_UpdateEquipChoicePanel,
+                                                                          Battle_RunUseEquipPanel};
 /* D_800B6E20 */
+PORT(const)
 Callback g_BattleInventoryPanelStepHandlers[BATTLE_INVENTORY_PANEL_STEP_COUNT] = {
     Battle_MenuPanelIdle, Battle_PanelSlideLeft, Battle_InventoryPanelSlideRight, Battle_InventoryPanelSlideSettle,
     Battle_PanelSlideOutOption};
 /* D_800B6E34 */
+PORT(const)
 Callback g_BattleAbilityListPanelStepHandlers[BATTLE_ABILITY_LIST_PANEL_STEP_COUNT] = {
     Battle_MenuPanelIdle, Battle_AbilityListPanelSlideOut, Battle_AbilityListPanelSlideIn};
 /* D_800B6E40 */
+PORT(const)
 Callback g_BattleEquipComparePanelStepHandlers[BATTLE_EQUIP_COMPARE_PANEL_STEP_COUNT] = {
     Battle_MenuPanelIdle, Battle_PanelSlideOutMenu, Battle_EquipComparePanelSlideToX, Battle_EquipComparePanelSlideIn};
 /* D_800B6E50 */
+PORT(const)
 Callback g_BattleEquipChoicePanelStepHandlers[BATTLE_EQUIP_CHOICE_PANEL_STEP_COUNT] = {
     Battle_MenuPanelIdle, Battle_EquipChoicePanelSlideIn, Battle_EquipChoicePanelSlideOut, UI_PanelSlideLeft};
 static u8 s_BattleInvTitleItem[BATTLE_MENU_TITLE_SIZE]   = "ITEM";

@@ -440,6 +440,7 @@ MATCH void Battle_OpenChoicePanel(void) {
 }
 
 /* D_800B43D4 */
+PORT(const)
 Callback g_BattleAbilityCommandStepHandlers[BATTLE_ABILITY_COMMAND_STEP_COUNT] = {Battle_UpdateAbilityCommandMode,
                                                                                   Battle_ChooseAbility,
                                                                                   Battle_ResetAbilitySelection,

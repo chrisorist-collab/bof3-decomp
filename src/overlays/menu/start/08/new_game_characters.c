@@ -103,28 +103,28 @@ u8 g_NewGameEventFlags[SCENARIO_COUNT][NEW_GAME_EVENT_FLAG_BYTES] = {
 /* D_801EC354 */
 u8 s_CampMenuPanelIds[CAMP_MENU_PANEL_COUNT] = {0x02, 0x01, 0x00, 0x0A, 0x08, 0x13, 0x09, 0x00};
 /* D_801EC35C */
-Callback g_MenuStartStepHandlers[MENU_START_STEP_COUNT] = {Menu_StartInit, Menu_RunStartMain, Menu_UpdateItems, Menu_UpdateSkills, Menu_UpdateEquip, Menu_UpdatePartyScreen, Menu_RunStats, Menu_UpdateConfig, Menu_StartStep8};
+PORT(const) Callback g_MenuStartStepHandlers[MENU_START_STEP_COUNT] = {Menu_StartInit, Menu_RunStartMain, Menu_UpdateItems, Menu_UpdateSkills, Menu_UpdateEquip, Menu_UpdatePartyScreen, Menu_RunStats, Menu_UpdateConfig, Menu_StartStep8};
 /* D_801EC380 */
-Callback g_MenuStartMainSubStepHandlers[MENU_START_MAIN_SUBSTEP_COUNT] = {Menu_StartChooseCampIcon, Menu_StartEnterCommand, Menu_StartDrawClutStrip};
+PORT(const) Callback g_MenuStartMainSubStepHandlers[MENU_START_MAIN_SUBSTEP_COUNT] = {Menu_StartChooseCampIcon, Menu_StartEnterCommand, Menu_StartDrawClutStrip};
 /* D_801EC38C */
 u8 g_CampMenuIconTypes[CAMP_MENU_ICON_COUNT] = {
     0x09, 0x0B, 0x0A, 0x0C, 0x08, 0x0D, 0x0E, 0x00,
 };
 /* D_801EC394 */
-Callback g_MenuStatsSubStepHandlers[MENU_START_STEP6_COUNT] = {Menu_StatsOpen, Menu_StatsOpenWait, Menu_StatsChooseMember, Menu_StatsShowMember, Menu_StatsClose};
+PORT(const) Callback g_MenuStatsSubStepHandlers[MENU_START_STEP6_COUNT] = {Menu_StatsOpen, Menu_StatsOpenWait, Menu_StatsChooseMember, Menu_StatsShowMember, Menu_StatsClose};
 /* D_801EC3A8 */
-Callback g_MenuItemsSubStepHandlers[MENU_START_STEP2_COUNT] = {Menu_ItemsOpen, Menu_ItemsOpenWait, Menu_ItemsChooseCommand, Menu_ItemsChooseItem, Menu_ItemsClose, Menu_UpdateItemsSort, Menu_ItemsConfirmDiscard, Menu_ItemsChooseTarget, Menu_ItemsIdle, Menu_ItemsBrowseVital, Menu_ItemsWaitUse};
+PORT(const) Callback g_MenuItemsSubStepHandlers[MENU_START_STEP2_COUNT] = {Menu_ItemsOpen, Menu_ItemsOpenWait, Menu_ItemsChooseCommand, Menu_ItemsChooseItem, Menu_ItemsClose, Menu_UpdateItemsSort, Menu_ItemsConfirmDiscard, Menu_ItemsChooseTarget, Menu_ItemsIdle, Menu_ItemsBrowseVital, Menu_ItemsWaitUse};
 /* D_801EC3D4 */
-Callback g_MenuItemsSortStepHandlers[MENU_ITEMS_SORT_STEP_COUNT] = {Menu_ItemsSortChooseCategory, Menu_ItemsSortChooseMethod, Menu_ItemsSortReorder};
+PORT(const) Callback g_MenuItemsSortStepHandlers[MENU_ITEMS_SORT_STEP_COUNT] = {Menu_ItemsSortChooseCategory, Menu_ItemsSortChooseMethod, Menu_ItemsSortReorder};
 /* D_801EC3E0 */
 u8 g_StartItemSortRows[START_ITEM_SORT_ROW_BYTES] = {
     0x03, 0x00, 0x01, 0x02, 0x00, 0x00, 0x02, 0x00, 0x03, 0x00, 0x00, 0x00, 0x03, 0x00, 0x04, 0x05,
     0x00, 0x00, 0x02, 0x00, 0x05, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 /* D_801EC400 */
-Callback g_MenuItemSortStepHandlers[MENU_ITEM_SORT_STEP_COUNT] = {Menu_ItemSortPack, Menu_ItemSortAllTargetsFirst, Menu_ItemSortSelectableFirst, Menu_ItemSortWeaponsByPower, Menu_ItemSortArmorsByPower, Menu_ItemSortAccessoriesByIcon, Menu_ItemSortEquippableFirst};
+PORT(const) Callback g_MenuItemSortStepHandlers[MENU_ITEM_SORT_STEP_COUNT] = {Menu_ItemSortPack, Menu_ItemSortAllTargetsFirst, Menu_ItemSortSelectableFirst, Menu_ItemSortWeaponsByPower, Menu_ItemSortArmorsByPower, Menu_ItemSortAccessoriesByIcon, Menu_ItemSortEquippableFirst};
 /* D_801EC41C */
-Callback g_MenuEquipSubStepHandlers[MENU_EQUIP_SUBSTEP_COUNT] = {Menu_EquipOpen, Menu_EquipOpenWait, Menu_EquipChooseCommand, Menu_StartChooseMember, Menu_EquipWaitSlide, Menu_EquipChooseSlot, Menu_EquipChooseGear, Menu_EquipClose, Menu_EquipCycleSlot};
+PORT(const) Callback g_MenuEquipSubStepHandlers[MENU_EQUIP_SUBSTEP_COUNT] = {Menu_EquipOpen, Menu_EquipOpenWait, Menu_EquipChooseCommand, Menu_StartChooseMember, Menu_EquipWaitSlide, Menu_EquipChooseSlot, Menu_EquipChooseGear, Menu_EquipClose, Menu_EquipCycleSlot};
 /* D_801EC440 */
 u16 g_StartEquipCommandMessages[START_EQUIP_COMMAND_COUNT]   = {0x0022, 0x0023, 0x0029, 0x002a};
 /* D_801EC448 */
@@ -134,19 +134,19 @@ u16 g_StartEquipCommandPanelFlags[START_EQUIP_COMMAND_COUNT] = {0x0001, 0x0000, 
 /* D_801EC458 */
 u8 s_EquipSlotCategories[START_EQUIP_SLOT_CAT_BYTES] = {0x01, 0x02, 0x02, 0x02, 0x03, 0x03, 0x46, 0x5F};
 /* D_801EC460 */
-Callback g_MenuSkillsStepHandlers[MENU_SKILLS_STEP_COUNT] = {Menu_StartCursorReset, Menu_SkillsOpenWait, Menu_SkillsChooseCommand, Menu_SkillOrderPickMember, Menu_SkillsChooseAbility, Menu_SkillsChooseTarget, Menu_SkillsConfirmAction, Menu_UpdateSkillsSubStep, Menu_SkillsClose, Menu_UpdateStartSkillsListStep};
+PORT(const) Callback g_MenuSkillsStepHandlers[MENU_SKILLS_STEP_COUNT] = {Menu_StartCursorReset, Menu_SkillsOpenWait, Menu_SkillsChooseCommand, Menu_SkillOrderPickMember, Menu_SkillsChooseAbility, Menu_SkillsChooseTarget, Menu_SkillsConfirmAction, Menu_UpdateSkillsSubStep, Menu_SkillsClose, Menu_UpdateStartSkillsListStep};
 /* D_801EC488 */
 s32        g_StartSkillCommandMessages[SKILLS_COMMAND_COUNT] = {44, 45, 46, 38};
 /* D_801EC498 */
-Callback g_MenuSkillsSubStepHandlers[MENU_SKILLS_SUBSTEP_COUNT] = {Menu_SkillsSortChooseCategory, Menu_SkillsSortChooseMethod, Menu_ReorderSkills};
+PORT(const) Callback g_MenuSkillsSubStepHandlers[MENU_SKILLS_SUBSTEP_COUNT] = {Menu_SkillsSortChooseCategory, Menu_SkillsSortChooseMethod, Menu_ReorderSkills};
 /* D_801EC4A4 */
 u8 g_StartSkillSortRows[START_SKILL_SORT_ROW_BYTES] = {
     0x03, 0x00, 0x01, 0x02, 0x00, 0x00, 0x03, 0x00, 0x01, 0x02, 0x00, 0x00,
 };
 /* D_801EC4B0 */
-Callback g_MenuSkillsListStepHandlers[MENU_SKILLS_LIST_STEP_COUNT] = {Menu_SkillsListOpen, Menu_SkillsListSlideIn, Menu_SkillsListChoose, Menu_SkillsListSlideOut, Menu_SkillsListClose};
+PORT(const) Callback g_MenuSkillsListStepHandlers[MENU_SKILLS_LIST_STEP_COUNT] = {Menu_SkillsListOpen, Menu_SkillsListSlideIn, Menu_SkillsListChoose, Menu_SkillsListSlideOut, Menu_SkillsListClose};
 /* D_801EC4C4 */
-Callback g_MenuSkillsSortHandlers[MENU_SKILLS_SORT_COUNT] = {Menu_PackSkills, Menu_SortSkillsDescending, Menu_SortSkillsAscending};
+PORT(const) Callback g_MenuSkillsSortHandlers[MENU_SKILLS_SORT_COUNT] = {Menu_PackSkills, Menu_SortSkillsDescending, Menu_SortSkillsAscending};
 /* D_801EC4D0 */
 Start08Rotation g_FormationGridCells[FORMATION_GRID_CELL_COUNT] = {
     {0x0011, 0x003e, 0},
@@ -160,11 +160,11 @@ Start08Rotation g_FormationGridCells[FORMATION_GRID_CELL_COUNT] = {
     {0x00e5, 0x00aa, 1},
 };
 /* D_801EC518 */
-Callback g_MenuPartySubStepHandlers[MENU_PARTY_STEP_COUNT] = {Menu_OpenPartyScreen, Menu_ChoosePartyCommand, Menu_RunFormation, Menu_RunPartyChange, Menu_ClosePartyScreen, Menu_OpenFormationScreen};
+PORT(const) Callback g_MenuPartySubStepHandlers[MENU_PARTY_STEP_COUNT] = {Menu_OpenPartyScreen, Menu_ChoosePartyCommand, Menu_RunFormation, Menu_RunPartyChange, Menu_ClosePartyScreen, Menu_OpenFormationScreen};
 /* D_801EC530 */
-Callback g_MenuFormationStepHandlers[MENU_FORMATION_STEP_COUNT] = {Menu_FormationOpen, Menu_UpdateFormation, Menu_FormationClose};
+PORT(const) Callback g_MenuFormationStepHandlers[MENU_FORMATION_STEP_COUNT] = {Menu_FormationOpen, Menu_UpdateFormation, Menu_FormationClose};
 /* D_801EC53C */
-Callback g_MenuPartyChangeStepHandlers[MENU_PARTY_CHANGE_STEP_COUNT] = {Menu_PartyChangeOpen, Menu_UpdatePartyChange, Menu_PartyChangeClose};
+PORT(const) Callback g_MenuPartyChangeStepHandlers[MENU_PARTY_CHANGE_STEP_COUNT] = {Menu_PartyChangeOpen, Menu_UpdatePartyChange, Menu_PartyChangeClose};
 /* D_801EC548 */
 PartyChangeCell g_PartyChangeCells[PARTY_SLOT_COUNT][PARTY_CHANGE_SIDE_COUNT] = {
     {{17, 62, 1}, {157, 65, 3}},
@@ -172,12 +172,12 @@ PartyChangeCell g_PartyChangeCells[PARTY_SLOT_COUNT][PARTY_CHANGE_SIDE_COUNT] = 
     {{17, 170, 1}, {157, 169, 3}},
 };
 /* D_801EC578 */
-Callback g_MenuStartStep8SubStepHandlers[MENU_START_STEP8_SUBSTEP_COUNT] = {Menu_DoNothing, Menu_StartStep8Idle1, Menu_StartStep8Idle2, Menu_StartStep8Idle3};
+PORT(const) Callback g_MenuStartStep8SubStepHandlers[MENU_START_STEP8_SUBSTEP_COUNT] = {Menu_DoNothing, Menu_StartStep8Idle1, Menu_StartStep8Idle2, Menu_StartStep8Idle3};
 static u8 s_gap_801EC588[START_GAP_STEP8_BYTES] = {
     0x0A, 0x0B, 0x00, 0x00,
 };
 /* D_801EC58C */
-Callback g_MenuConfigScreenSubStepHandlers[MENU_CONFIG_SCREEN_SUBSTEP_COUNT] = {Menu_ConfigScreenOpen, Menu_ConfigScreenUpdate, Menu_ConfigScreenClose};
+PORT(const) Callback g_MenuConfigScreenSubStepHandlers[MENU_CONFIG_SCREEN_SUBSTEP_COUNT] = {Menu_ConfigScreenOpen, Menu_ConfigScreenUpdate, Menu_ConfigScreenClose};
 /* D_801EC598 */
 SpriteRunPart g_MenuCharacterFrameSprites[MENU_CHARACTER_FRAME_PART_COUNT] = {
     {0, 0, 0}, {0, 2, 2}, {3, 0, 1}, {3, 2, 3},
@@ -489,9 +489,11 @@ static u8 s_EquipTitleVital[MENU_MEDIUM_LABEL_SIZE]  = "VITAL" T_END;
 /* D_801ECCD0 */
 u8*       g_MenuEquipTitles[ITEM_CATEGORY_COUNT]     = {s_EquipTitleItem, s_EquipTitleWeapon, s_EquipTitleArmor,
                                                         s_EquipTitleOption, s_EquipTitleVital};
-Callback  g_MenuConfigStepHandlers[MENU_CONFIG_STEP_COUNT] = {
+PORT(const)
+Callback g_MenuConfigStepHandlers[MENU_CONFIG_STEP_COUNT] = {
     Menu_ConfigOpen, Menu_ConfigChooseHeader, Menu_ConfigChooseOption, Menu_ConfigChooseButtons, Menu_ConfigClose};
 /* D_801ECCF8 */
+PORT(const)
 Callback g_MenuConfigOpenStepHandlers[MENU_CONFIG_OPEN_STEP_COUNT] = {Menu_ConfigFadeIn, Menu_ConfigShow,
                                                                       Menu_ConfigSlideIn};
 #define START_CONFIG_PAD_BYTES 16
@@ -500,8 +502,9 @@ static u8 s_gap_801ECD04[START_CONFIG_PAD_BYTES] = {
     0xBE, 0x00, 0x00, 0x00, 0xC7, 0x00, 0x00, 0x00, 0xBD, 0x00, 0x00, 0x00, 0xBC, 0x00, 0x00, 0x00,
 };
 /* D_801ECD14 */
-u8         g_MenuConfigInputSlots[MENU_CONFIG_BUTTON_SLOTS]            = {0, 1, 6, 2, 3, 4};
+u8 g_MenuConfigInputSlots[MENU_CONFIG_BUTTON_SLOTS] = {0, 1, 6, 2, 3, 4};
 /* D_801ECD1C */
+PORT(const)
 Callback   g_MenuConfigCloseStepHandlers[MENU_CONFIG_CLOSE_STEP_COUNT] = {Menu_ConfigSlideOut, Menu_StartNewGame};
 /* D_801ECD24 */
 StartLabel g_MenuConfigLabels[MENU_CONFIG_LABEL_COUNT]                 = {
@@ -751,20 +754,24 @@ SpriteRunPart g_NameEntryControlsFrame[NAME_ENTRY_CONTROLS_FRAME_PARTS] = {
     {0,  0, SPRITE_RUN_END},
 };
 /* D_801ED100 */
-u8       g_NameEntryDraft[CHARACTER_NAME_LENGTH]      = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
+u8 g_NameEntryDraft[CHARACTER_NAME_LENGTH] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
 /* D_801ED105 */
-u8       g_NameEntryDimmed                            = 0x00;
+u8 g_NameEntryDimmed                       = 0x00;
 /* D_801ED108 */
+PORT(const)
 Callback g_MenuCampStepHandlers[MENU_CAMP_STEP_COUNT] = {Menu_CampInit, Menu_UpdateCampChoice, Menu_UpdateCamp,
                                                          Menu_UpdateLoadGame, Menu_ExitCamp};
 /* D_801ED11C */
+PORT(const)
 Callback g_MenuCampChoiceStepHandlers[MENU_CAMP_CHOICE_STEP_COUNT] = {
     Menu_CampChoiceBegin,   Menu_CampChoiceDelay, Menu_CampChoiceScanCards, Menu_CampChoiceSetupSlide,
     Menu_CampChoiceSlideIn, Menu_CampChoicePick,  Menu_CampChoiceEnd};
 /* D_801ED138 */
-Callback g_MenuNameEntryStepHandlers[NAME_ENTRY_STEP_COUNT]    = {Menu_NameEntryInit, Menu_NameEntryFadeIn,
-                                                                  Menu_NameEntryPick, Menu_NameEntryEnd};
+PORT(const)
+Callback g_MenuNameEntryStepHandlers[NAME_ENTRY_STEP_COUNT] = {Menu_NameEntryInit, Menu_NameEntryFadeIn,
+                                                               Menu_NameEntryPick, Menu_NameEntryEnd};
 /* D_801ED148 */
+PORT(const)
 Callback g_MenuLoadGameStepHandlers[MENU_LOAD_GAME_STEP_COUNT] = {
     Menu_LoadGameFadeIn,      Menu_LoadGameHeaderIn,     Menu_LoadGameShowChecking,  Menu_LoadGameScanCards,
     Menu_LoadGameCardPanelIn, Menu_LoadGameChooseCard,   Menu_LoadGameReadDirectory, Menu_LoadGameCardPanelOut,
@@ -858,6 +865,7 @@ u8                  g_SaveRecordTypeCommands[SAVE_RECORD_TYPE_COMMAND_BYTES] = {
     0x01, 0x00, 0x02, 0x1E, 0x00, 0x19, 0x00, 0x1A, 0x1B, 0x17, 0x01, 0x1C, 0x1E, 0x19, 0x06, 0x00, 0x00, 0x00, 0x1B,
     0x0E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1F, 0x20, 0x00, 0x00, 0x03, 0x21};
 /* D_801ED330 */
+PORT(const)
 Callback g_MenuStartPanelModeHandlers[MENU_START_MODE_COUNT] = {
     Menu_CharacterPanel,   Menu_ZennyPanel,        Menu_PlayTimePanel,   Menu_CampIconsPanel,      Menu_TitlePanel,
     Menu_StatsPanel,       Menu_EquipmentPanel,    Menu_ExperiencePanel, Menu_ExperienceNextPanel, Menu_MessagePanel,
@@ -865,6 +873,7 @@ Callback g_MenuStartPanelModeHandlers[MENU_START_MODE_COUNT] = {
     Menu_SortPanel,        Menu_EquipComparePanel, Menu_AbilitiesPanel,  Menu_EquipChoicePanel,    Menu_PartyListPanel,
     Menu_GenePanel};
 /* D_801ED384 */
+PORT(const)
 Callback g_MenuStartCharacterStepHandlers[MENU_START_PANEL0_STATE_COUNT] = {Menu_PanelIdle,
                                                                             Menu_CharacterPanelSlideRight,
                                                                             Menu_CharacterPanelSlideEdge,
@@ -877,31 +886,40 @@ Callback g_MenuStartCharacterStepHandlers[MENU_START_PANEL0_STATE_COUNT] = {Menu
                                                                             Menu_CharacterPanelSlideOutRight,
                                                                             Menu_CharacterPanelSlideLeft2};
 /* D_801ED3B0 */
-Callback g_MenuStartZennyStepHandlers[MENU_START_PANEL1_STATE_COUNT]     = {Menu_PanelIdle, Menu_ZennyPanelSlideOut,
-                                                                            Menu_ZennyPanelSlideLeft};
+PORT(const)
+Callback g_MenuStartZennyStepHandlers[MENU_START_PANEL1_STATE_COUNT] = {Menu_PanelIdle, Menu_ZennyPanelSlideOut,
+                                                                        Menu_ZennyPanelSlideLeft};
 /* D_801ED3BC */
-Callback g_MenuStartPlayTimeStepHandlers[MENU_START_PANEL2_STATE_COUNT]  = {Menu_PanelIdle, Menu_PlayTimePanelSlideOut,
-                                                                            Menu_PlayTimePanelClamp};
+PORT(const)
+Callback g_MenuStartPlayTimeStepHandlers[MENU_START_PANEL2_STATE_COUNT] = {Menu_PanelIdle, Menu_PlayTimePanelSlideOut,
+                                                                           Menu_PlayTimePanelClamp};
 /* D_801ED3C8 */
+PORT(const)
 Callback g_MenuStartCampIconsStepHandlers[MENU_START_PANEL3_STATE_COUNT] = {Menu_PanelIdle, Menu_CampIconsPanelSlideOut,
                                                                             Menu_CampIconsPanelSlideDown};
 /* D_801ED3D4 */
-Callback g_MenuStartTitleStepHandlers[MENU_START_PANEL4_STATE_COUNT]     = {Menu_PanelIdle, Menu_TitlePanelSlideOut,
-                                                                            Menu_TitlePanelSlideIn};
+PORT(const)
+Callback g_MenuStartTitleStepHandlers[MENU_START_PANEL4_STATE_COUNT] = {Menu_PanelIdle, Menu_TitlePanelSlideOut,
+                                                                        Menu_TitlePanelSlideIn};
 /* D_801ED3E0 */
-Callback g_MenuStartStatsStepHandlers[MENU_START_PANEL5_STATE_COUNT]     = {
+PORT(const)
+Callback g_MenuStartStatsStepHandlers[MENU_START_PANEL5_STATE_COUNT] = {
     Menu_PanelIdle,          Menu_StatsPanelSlideOut,  Menu_StatsPanelSlideToCard, Menu_StatsPanelSlideUp,
     Menu_StatsPanelAdvanceY, Menu_StatsPanelSlideLeft, Menu_StatsPanelSlideRight};
 /* D_801ED3FC */
+PORT(const)
 Callback g_MenuStartEquipmentStepHandlers[MENU_START_PANEL6_STATE_COUNT] = {Menu_PanelIdle, Menu_EquipmentPanelSlideOut,
                                                                             Menu_EquipmentPanelSlideLeft};
 /* D_801ED408 */
+PORT(const)
 Callback g_MenuExperienceStepHandlers[MENU_START_PANEL7_STATE_COUNT] = {Menu_PanelIdle, Menu_ExperiencePanelSlideLeft,
                                                                         Menu_ExperiencePanelSlideRight};
 /* D_801ED414 */
+PORT(const)
 Callback g_MenuExperienceNextStepHandlers[MENU_START_PANEL8_STATE_COUNT] = {
     Menu_PanelIdle, Menu_ExperienceNextPanelSlideOut, Menu_ExperienceNextPanelSlideRight};
 /* D_801ED420 */
+PORT(const)
 Callback g_MenuStartMessageStepHandlers[MENU_START_PANEL9_STATE_COUNT] = {Menu_PanelIdle, Menu_MessagePanelSlideOut,
                                                                           Menu_MessagePanelSlideIn};
 /* The width and height of the frame the cursor-frame panel draws, by its frame type (panel task byte 0x0A). */
@@ -913,13 +931,16 @@ Vec2U16  g_MenuStartCursorFrames[MENU_START_CURSOR_FRAME_COUNT]        = {
     {0x80,   0x30}
 };
 /* D_801ED43C */
+PORT(const)
 Callback g_MenuFormationPanelStepHandlers[MENU_START_PANEL11_STATE_COUNT] = {
     Menu_PanelIdle, Menu_FormationPanelSlideOut, Menu_FormationPanelSlideIn};
 /* D_801ED448 */
+PORT(const)
 Callback g_MenuStartInventoryStepHandlers[MENU_START_PANEL12_STATE_COUNT] = {
     Menu_PanelIdle, Menu_InventoryPanelSlideOut, Menu_InventoryPanelSlideRight, Menu_InventoryPanelSlideOutRight,
     UI_PanelSlideLeft};
 /* D_801ED45C */
+PORT(const)
 Callback g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_COUNT] = {Menu_PanelIdle, Menu_CommandsPanelSlideOut,
                                                                             Menu_AdvancePanelY};
 /* D_801ED468 */
@@ -987,18 +1008,22 @@ u8  g_MenuSortLists[MENU_SORT_LIST_COUNT][MENU_SORT_LIST_COLS] = {
     {3, 1, 7, 8, 0, 0},
 };
 /* D_801ED58C */
+PORT(const)
 Callback g_MenuStartEquipCompareStepHandlers[MENU_START_PANEL16_STATE_COUNT] = {
     Menu_PanelIdle, Menu_EquipComparePanelSlideOut, Menu_EquipComparePanelSlideLeft, Menu_EquipComparePanelSlideEdge,
     Menu_EquipComparePanelSlideRight};
 /* D_801ED5A0 */
+PORT(const)
 Callback g_MenuStartAbilitiesStepHandlers[MENU_START_PANEL17_STATE_COUNT] = {
     Menu_PanelIdle, Menu_AbilitiesPanelSlideOut, Menu_AbilitiesPanelSlideLeft, Menu_AbilitiesPanelSlideRight,
     Menu_AbilitiesPanelSlideEdge};
 /* D_801ED5B4 */
+PORT(const)
 Callback g_MenuEquipChoiceStepHandlers[MENU_START_PANEL18_STATE_COUNT] = {
     Menu_PanelIdle, Menu_EquipChoicePanelSlideOut, Menu_EquipChoicePanelSlideRight, Menu_EquipChoicePanelSlideOutRight,
     Menu_MasterPanelSlideLeft};
 /* D_801ED5C8 */
+PORT(const)
 Callback g_MenuPartyListStepHandlers[MENU_START_PANEL19_STATE_COUNT] = {Menu_PanelIdle, Menu_PartyListPanelSlideOut,
                                                                         Menu_PartyListPanelSlideLeft};
 /* D_801ED5D4 */
@@ -1006,7 +1031,8 @@ u8       g_StartStatusLabelPoison[MENU_MEDIUM_LABEL_SIZE]            = {0xFF, 0x
 /* D_801ED5DC */
 u8       g_StartStatusLabelConfusion[MENU_MEDIUM_LABEL_SIZE]         = {0x64, 0x88, 0x81, 0x88, 0x00, 0x00, 0x00, 0x00};
 /* D_801ED5E4 */
-Callback g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT]      = {Menu_PanelIdle, Menu_GenePanelSlideOut,
+PORT(const)
+Callback      g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT] = {Menu_PanelIdle, Menu_GenePanelSlideOut,
                                                                         Menu_GenePanelSlideLeft};
 /* D_801ED5F0 */
 SpriteRunPart g_MenuGeneBarLeft[MENU_GENE_BAR_PART_COUNT]            = {

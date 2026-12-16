@@ -107,6 +107,7 @@ MATCH void Fairy_DrawReportFrame(u16 x, u16 y) {
 }
 
 /* D_801D1950 */
+PORT(const)
 Callback g_Commu05StepHandlers[COMMU05_STEP_COUNT]            = {Fairy_CountReportPages, Fairy_BrowseReport,
                                                                  Fairy_EndVillageReport};
 /* D_801D195C */

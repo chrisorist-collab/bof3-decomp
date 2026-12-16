@@ -2,21 +2,21 @@
 
 /* clang-format off */
 /* D_801E5DB4 */
-Callback g_ShopMessageStepHandlers[SHOP_PANEL0_STATE_COUNT] = {
+PORT(const) Callback g_ShopMessageStepHandlers[SHOP_PANEL0_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_MessagePanelSlideOut,
     Shop_MessagePanelSlideIn,
 };
 
 /* D_801E5DC0 */
-Callback g_ShopCommandsStepHandlers[SHOP_PANEL2_STATE_COUNT] = {
+PORT(const) Callback g_ShopCommandsStepHandlers[SHOP_PANEL2_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_CommandsPanelSlideOut,
     Menu_AdvancePanelY,
 };
 
 /* D_801E5DCC */
-Callback g_ShopZennyStepHandlers[SHOP_PANEL1_STATE_COUNT] = {
+PORT(const) Callback g_ShopZennyStepHandlers[SHOP_PANEL1_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_ZennyPanelSlideOut,
     Shop_ZennyPanelAdvanceY,
@@ -26,7 +26,7 @@ Callback g_ShopZennyStepHandlers[SHOP_PANEL1_STATE_COUNT] = {
 u16 g_ShopCursorFrameWidths[SHOP_CURSOR_FRAME_WIDTH_COUNT] = { 0x0070, 0x0000 };
 
 /* D_801E5DDC */
-Callback g_ShopEquipStatStepHandlers[SHOP_PANEL5_STATE_COUNT] = {
+PORT(const) Callback g_ShopEquipStatStepHandlers[SHOP_PANEL5_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_EquipStatPanelRetreatX,
     Shop_EquipStatPanelSlideRight,
@@ -35,14 +35,14 @@ Callback g_ShopEquipStatStepHandlers[SHOP_PANEL5_STATE_COUNT] = {
 };
 
 /* D_801E5DF0 */
-Callback g_ShopEquipmentStepHandlers[SHOP_PANEL6_STATE_COUNT] = {
+PORT(const) Callback g_ShopEquipmentStepHandlers[SHOP_PANEL6_STATE_COUNT] = {
     Menu_IdleStep,
     Menu_RetreatPanelX,
     Shop_EquipmentPanelSlideRight,
 };
 
 /* D_801E5DFC */
-Callback g_ShopItemsStepHandlers[SHOP_PANEL7_STATE_COUNT] = {
+PORT(const) Callback g_ShopItemsStepHandlers[SHOP_PANEL7_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_ItemsPanelSlideOut,
     Shop_ItemsPanelSlideLeft,
@@ -62,7 +62,7 @@ u8 g_ShopBuyCountItemIcons[SHOP_ITEM_ICON_BYTES] = {
 };
 
 /* D_801E5E2C */
-Callback g_ShopInventoryStepHandlers[SHOP_PANEL9_STATE_COUNT] = {
+PORT(const) Callback g_ShopInventoryStepHandlers[SHOP_PANEL9_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_InventoryPanelSlideOut,
     Shop_InventoryPanelSlideLeft,
@@ -75,7 +75,7 @@ u8 g_ShopSellCountItemIcons[SHOP_ITEM_ICON_BYTES] = {
 };
 
 /* D_801E5E48 */
-Callback g_ShopAbilityStockStepHandlers[SHOP_PANEL11_STATE_COUNT] = {
+PORT(const) Callback g_ShopAbilityStockStepHandlers[SHOP_PANEL11_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_AbilityStockPanelSlideOut,
     Shop_AbilityStockPanelSlideLeft,
@@ -84,7 +84,7 @@ Callback g_ShopAbilityStockStepHandlers[SHOP_PANEL11_STATE_COUNT] = {
 };
 
 /* D_801E5E5C */
-Callback g_ShopSkillListStepHandlers[SHOP_PANEL12_STATE_COUNT] = {
+PORT(const) Callback g_ShopSkillListStepHandlers[SHOP_PANEL12_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_SkillListPanelSlideOut,
     Shop_SkillListPanelSlideLeft,
@@ -93,7 +93,7 @@ Callback g_ShopSkillListStepHandlers[SHOP_PANEL12_STATE_COUNT] = {
 };
 
 /* D_801E5E70 */
-Callback g_ShopCharacterStepHandlers[SHOP_PANEL13_STATE_COUNT] = {
+PORT(const) Callback g_ShopCharacterStepHandlers[SHOP_PANEL13_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_CharacterPanelRetreatX,
     Shop_CharacterPanelSlideRight,
@@ -142,7 +142,7 @@ ShopSortLabels g_ShopSortLabels = {
 };
 
 /* D_801E5F14 */
-Callback g_ShopPanel15StepHandlers[SHOP_PANEL15_STATE_COUNT] = {
+PORT(const) Callback g_ShopPanel15StepHandlers[SHOP_PANEL15_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_Panel15Step1,
     Shop_Panel15SlideRight,
@@ -150,21 +150,21 @@ Callback g_ShopPanel15StepHandlers[SHOP_PANEL15_STATE_COUNT] = {
 };
 
 /* D_801E5F24 */
-Callback g_ShopCueStepHandlers[SHOP_PANEL16_STATE_COUNT] = {
+PORT(const) Callback g_ShopCueStepHandlers[SHOP_PANEL16_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_CuePanelSlideOut,
     Shop_CuePanelSlideLeft,
 };
 
 /* D_801E5F30 */
-Callback g_ShopPanel17StepHandlers[SHOP_PANEL17_STATE_COUNT] = {
+PORT(const) Callback g_ShopPanel17StepHandlers[SHOP_PANEL17_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_Panel17SlideDown,
     Shop_Panel17Step2,
 };
 
 /* D_801E5F3C */
-Callback g_ShopSkillInkCountStepHandlers[SHOP_PANEL18_STATE_COUNT] = {
+PORT(const) Callback g_ShopSkillInkCountStepHandlers[SHOP_PANEL18_STATE_COUNT] = {
     Menu_IdleStep,
     Shop_SkillInkCountPanelSlideOut,
     Shop_SkillInkCountPanelSlideLeft,

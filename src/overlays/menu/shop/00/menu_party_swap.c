@@ -634,14 +634,17 @@ PartySwapCell g_PartySwapCells[PARTY_SLOT_COUNT][SHOP_PARTY_SWAP_SIDE_COUNT] = {
 };
 
 /* D_801E5BEC */
+PORT(const)
 Callback g_PartySwapSubStepHandlers[PARTY_SWAP_STEP_COUNT] = {Menu_UpdatePartySwapOpen, Menu_PartySwapSlideIn,
                                                               Menu_PickPartyMember, Menu_UpdatePartySwapReplace};
 
 /* D_801E5BFC */
+PORT(const)
 Callback g_PartySwapOpenStepHandlers[PARTY_SWAP_SUB0_COUNT] = {Menu_PartySwapOpenInit, Menu_StartFadeIn,
                                                                Menu_PartySwapOpenWait};
 
 /* D_801E5C08 */
+PORT(const)
 Callback g_PartySwapReplaceStepHandlers[PARTY_SWAP_SUB3_COUNT] = {
     Menu_PartySwapReplaceOpen, Menu_PartySwapReplaceWait, Menu_PartySwapReplaceChoose, Menu_PartySwapReplaceEnd};
 
@@ -744,16 +747,19 @@ SpriteRunPart g_ShopSkillInkCaptionRight[SHOP_SKILL_INK_CAPTION_SIDE_PARTS] = {
 static u8 s_gap_801E5CE4[SHOP_SKILL_INK_GAP_BYTES] = {0x12, 0x11, 0x07, 0x00};
 
 /* D_801E5CE8 */
+PORT(const)
 Callback g_SkillInkSubStepHandlers[SKILL_INK_STEP_COUNT] = {Menu_SkillInkOpen, Menu_SkillInkChooseCommand,
                                                             Menu_UpdateSkillInkSub2, Menu_UpdateSkillInkSub3,
                                                             Menu_SkillInkWaitClose};
 
 /* D_801E5CFC */
+PORT(const)
 Callback g_SkillInkSub2StepHandlers[SKILL_INK_SUB2_COUNT] = {Menu_SkillInkSub2Step0, Menu_SkillInkSub2Step1,
                                                              Menu_SkillInkSub2Step2, Menu_SkillInkSub2Step3,
                                                              Menu_SkillInkSub2Step4};
 
 /* D_801E5D10 */
+PORT(const)
 Callback g_SkillInkSub3StepHandlers[SKILL_INK_SUB3_COUNT] = {Menu_SkillInkSub3Step0, Menu_SkillInkSub3Step1,
                                                              Menu_SkillInkSub3Step2};
 
@@ -763,6 +769,7 @@ u8 g_SkillInkNoteTitle[MENU_MEDIUM_LABEL_SIZE] = "NOTE";
 u8 g_SkillInkListTitle[MENU_MEDIUM_LABEL_SIZE] = "SKILL";
 
 /* D_801E5D2C */
+PORT(const)
 Callback g_AbilityStockCommands[SHOP_ABILITY_STOCK_CMD_COUNT] = {
     Menu_PackAbilityStock, Menu_SortAbilityStockByCostDescending, Menu_SortAbilityStockByCostAscending};
 
@@ -770,23 +777,26 @@ Callback g_AbilityStockCommands[SHOP_ABILITY_STOCK_CMD_COUNT] = {
 u8 g_SkillInkCountLabel[SHOP_SKILL_INK_COUNT_LABEL_SIZE] = "Ink";
 
 /* D_801E5D3C */
+PORT(const)
 Callback g_ShopStep9SubStepHandlers[SHOP_STEP9_COUNT] = {Shop_UpdateStep9Sub0, Shop_UpdateStep9Sub1,
                                                          Shop_UpdateStep9Sub2};
 
 /* D_801E5D48 */
-Callback g_ShopStep9Sub0StepHandlers[SHOP_STEP9_SUB0_COUNT] = {Shop_Step9Sub0Step0, Shop_Step9Sub0Step1};
+PORT(const) Callback g_ShopStep9Sub0StepHandlers[SHOP_STEP9_SUB0_COUNT] = {Shop_Step9Sub0Step0, Shop_Step9Sub0Step1};
 
 /* D_801E5D50 */
+PORT(const)
 Callback g_ShopStep9Sub1StepHandlers[SHOP_STEP9_SUB1_COUNT] = {Shop_Step9Sub1Step0, Shop_Step9Sub1Step1,
                                                                Shop_Step9Sub1Step2};
 
 /* D_801E5D5C */
+PORT(const)
 Callback g_ShopStep9Sub2StepHandlers[SHOP_STEP9_SUB2_COUNT] = {Shop_Step9Sub2Step0, Shop_Step9Sub2Step1,
                                                                Shop_Step9Sub2Step2};
 
 /* clang-format off */
 /* D_801E5D68 */
-Callback g_ShopPanelModeHandlers[SHOP_MODE_COUNT] = {
+PORT(const) Callback g_ShopPanelModeHandlers[SHOP_MODE_COUNT] = {
     Menu_MessagePanel,
     Menu_ZennyPanel,
     Menu_CommandsPanel,

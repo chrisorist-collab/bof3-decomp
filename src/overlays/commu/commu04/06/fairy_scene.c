@@ -280,8 +280,9 @@ void Fairy_StartCopyJob(void);
 void Fairy_AskChooseOtherItem(void);
 
 /* D_801D1750 */
-Callback g_Commu04StepHandlers[COMMU04_STEP_COUNT]       = {Fairy_UpdateCopyShopSteps, Fairy_EndCommuScene};
+PORT(const) Callback g_Commu04StepHandlers[COMMU04_STEP_COUNT] = {Fairy_UpdateCopyShopSteps, Fairy_EndCommuScene};
 /* D_801D1758 */
+PORT(const)
 Callback g_Commu04Step0StepHandlers[COMMU04_STEP0_COUNT] = {
     Fairy_AskCopyItem,     Fairy_OpenCopyItemPanel, Fairy_PickCopyItem,      Fairy_CloseCopyItemPanel,
     Fairy_ConfirmCopyItem, Fairy_StartCopyJob,      Fairy_AskChooseOtherItem};

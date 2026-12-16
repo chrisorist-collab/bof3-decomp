@@ -45,17 +45,17 @@ u8 g_FairyWorkerSpawnSpots[FAIRY_VILLAGE_VARIANT_ROW_COUNT][FAIRY_VILLAGE_VARIAN
 };
 
 /* D_801F25EC */
-Callback g_FairyCommu01StepHandlers[FAIRY_COMMU01_STEP_COUNT] = {
+PORT(const) Callback g_FairyCommu01StepHandlers[FAIRY_COMMU01_STEP_COUNT] = {
     Fairy_AskHelpTopic, Fairy_LoadCommu01, Fairy_EndEventLoad, Fairy_Commu01Update, Fairy_ReloadPartySprites, Fairy_EndCommu01,
 };
 
 /* D_801F2604 */
-Callback g_FairyGiftStepHandlers[FAIRY_GIFT_STEP_COUNT] = {
+PORT(const) Callback g_FairyGiftStepHandlers[FAIRY_GIFT_STEP_COUNT] = {
     Fairy_GrantGift, Fairy_EndGiftScene, Fairy_WarnGiftItemsFull,
 };
 
 /* D_801F2610 */
-Callback g_FairyExploreRewardStepHandlers[FAIRY_EXPLORE_REWARD_STEP_COUNT] = {
+PORT(const) Callback g_FairyExploreRewardStepHandlers[FAIRY_EXPLORE_REWARD_STEP_COUNT] = {
     Fairy_RollExploreReward, Fairy_EndGiftScene,
 };
 
@@ -112,22 +112,22 @@ FairyExploreReward g_FairyExploreRewards[FAIRY_EXPLORE_COUNT] = {
 };
 
 /* D_801F2678 */
-Callback g_FairyCommu02StepHandlers[FAIRY_COMMU02_STEP_COUNT] = {
+PORT(const) Callback g_FairyCommu02StepHandlers[FAIRY_COMMU02_STEP_COUNT] = {
     Fairy_LoadCommu02, Fairy_EndEventLoad, Fairy_UpdateCommu02Events, Fairy_ReloadPartySprites, Fairy_EndCommu02Load,
 };
 
 /* D_801F268C */
-Callback g_FairyCommu02Events[FAIRY_COMMU02_ENTRY_COUNT] = {
+PORT(const) Callback g_FairyCommu02Events[FAIRY_COMMU02_ENTRY_COUNT] = {
     FairyCasino_UpdateHighLow, FairyCasino_UpdateNumbers, Fairy_UpdateWordPhraseEvent, Fairy_UpdateNickname,
 };
 
 /* D_801F269C */
-Callback g_FairyCommu03StepHandlers[FAIRY_COMMU03_STEP_COUNT] = {
+PORT(const) Callback g_FairyCommu03StepHandlers[FAIRY_COMMU03_STEP_COUNT] = {
     Fairy_LoadCommu03, Fairy_EndEventLoad, Fairy_RunMusicRoom, Fairy_ReloadPartySprites, Fairy_EndCommu02Load,
 };
 
 /* D_801F26B0 */
-Callback g_FairyCommu04StepHandlers[FAIRY_COMMU04_STEP_COUNT] = {
+PORT(const) Callback g_FairyCommu04StepHandlers[FAIRY_COMMU04_STEP_COUNT] = {
     Fairy_GrantCopyResult, Fairy_EndGiftScene, Fairy_LoadCommu04, Fairy_EndEventLoad, Fairy_UpdateCopyShop, Fairy_ReloadPartySprites, Fairy_EndCommu02Load,
 };
 
@@ -141,7 +141,7 @@ FairyCopyOutcome g_FairyCopyOutcomes[FAIRY_COPY_OUTCOME_COUNT] = {
 };
 
 /* D_801F26EC */
-Callback g_FairyCommu05StepHandlers[FAIRY_COMMU05_STEP_COUNT] = {
+PORT(const) Callback g_FairyCommu05StepHandlers[FAIRY_COMMU05_STEP_COUNT] = {
     Fairy_LoadCommu05, Fairy_EndEventLoad, Fairy_UpdateVillageReport, Fairy_ReloadPartySprites, Fairy_EndCommu05Load,
 };
 

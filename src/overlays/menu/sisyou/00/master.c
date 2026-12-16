@@ -5,12 +5,12 @@
 static MasterSkill s_MenuMasterSkills[MASTER_COUNT][MASTER_SKILL_COUNT];
 static MasterStats s_MenuMasterStats[MASTER_COUNT];
 static s16         s_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT];
-static Callback    g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT];
-static Callback    s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT];
-static Callback    s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT];
-static Callback    s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT];
-static Callback    s_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT];
-static u8          s_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT];
+static PORT(const) Callback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT];
+static PORT(const) Callback s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT];
+static PORT(const) Callback s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT];
+static PORT(const) Callback s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT];
+static PORT(const) Callback s_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT];
+static u8 s_MenuMasterActorModes[MASTER_ACTOR_MODE_COUNT];
 
 /* Request the active master's panel message once, then latch the UI state. */
 static inline void Master_RunActivePanelMessage(u8* state) {
@@ -794,36 +794,37 @@ static s16 s_MenuMasterMessageIds[MASTER_MENU_MESSAGE_ID_COUNT] = {
 };
 
 /* Step and sub-step handlers. */
+PORT(const)
 Callback g_MasterMenuStepHandlers[MASTER_MENU_STEP_COUNT] = {
     Master_Start,      Master_UpdateGreeting, Master_UpdateOffer,   Master_UpdateEnroll,
     Master_UpdateQuit, Master_UpdateLesson,   Menu_ApplyMasterMode,
 };
 
-static Callback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT] = {
+static PORT(const) Callback g_MasterGreetingStepHandlers[MASTER_MENU_SUBSTEP_COUNT] = {
     Master_GreetingStart,
     Master_GreetingEnd,
 };
 
 /* D_801D4204 */
-static Callback s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT] = {
+static PORT(const) Callback s_MasterOfferSubStepHandlers[SISYOU_SUB2_HANDLER_COUNT] = {
     Master_StartOffer,           Master_WaitOfferReply, Master_TestAllEnrolled,
     Master_WaitAllEnrolledReply, Master_TestPupils,     Master_StartFarewell,
 };
 
 /* D_801D421C */
-static Callback s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT] = {
+static PORT(const) Callback s_MasterEnrollSubStepHandlers[SISYOU_SUB3_HANDLER_COUNT] = {
     Master_PartyListOpen, Master_PartyListSlideIn, Master_PickApprentice, Master_ConfirmEnroll,     Menu_MasterSlideOut,
     Master_Enroll,        Master_WaitEnrollReply,  Master_NextEnroll,     Master_WaitEnrollMessage,
 };
 
 /* D_801D4240 */
-static Callback s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT] = {
+static PORT(const) Callback s_MasterQuitSubStepHandlers[SISYOU_SUB4_HANDLER_COUNT] = {
     Master_PartyListOpen, Master_PartyListSlideIn, Master_PickQuitter, Master_ConfirmQuit,     Menu_MasterSlideOut,
     Master_Quit,          Master_WaitQuitReply,    Master_NextQuit,    Master_WaitQuitMessage,
 };
 
 /* D_801D4264 */
-static Callback s_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT] = {
+static PORT(const) Callback s_MasterLessonSubStepHandlers[SISYOU_SUB5_HANDLER_COUNT] = {
     Master_LessonStart,
     Master_LessonGrant,
     Master_LessonNext,

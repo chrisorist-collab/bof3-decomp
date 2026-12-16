@@ -88,15 +88,15 @@ extern Callback g_Commu02Event1Step1StepHandlers[COMMU02_EVENT1_STEP1_COUNT];
 /* D_801DACF8 */
 extern Callback g_Commu02Event1Step1Sub0StepHandlers[COMMU02_EVENT1_STEP1_SUB0_COUNT];
 /* D_801DAD68 */
-extern Callback g_Commu02Event2StepHandlers[COMMU02_EVENT2_STEP_COUNT];
+extern PORT(const) Callback g_Commu02Event2StepHandlers[COMMU02_EVENT2_STEP_COUNT];
 /* D_801DAD74 */
-extern Callback g_Commu02Event2Step0StepHandlers[COMMU02_EVENT2_STEP0_COUNT];
+extern PORT(const) Callback g_Commu02Event2Step0StepHandlers[COMMU02_EVENT2_STEP0_COUNT];
 /* D_801DAD7C */
-extern Callback g_Commu02Event2Step1StepHandlers[COMMU02_EVENT2_STEP1_COUNT];
+extern PORT(const) Callback g_Commu02Event2Step1StepHandlers[COMMU02_EVENT2_STEP1_COUNT];
 /* D_801DADEC */
-extern Callback g_Commu02Event3StepHandlers[COMMU02_EVENT3_STEP_COUNT];
+extern PORT(const) Callback g_Commu02Event3StepHandlers[COMMU02_EVENT3_STEP_COUNT];
 /* D_801DAE00 */
-extern Callback g_Commu02Event3Step1StepHandlers[COMMU02_EVENT3_STEP1_COUNT];
+extern PORT(const) Callback g_Commu02Event3Step1StepHandlers[COMMU02_EVENT3_STEP1_COUNT];
 /* D_801DAE24 */
 extern Callback g_Commu02Event3Step1Sub6StepHandlers[COMMU02_EVENT3_STEP1_SUB6_COUNT];
 /* D_801DAE30 */

@@ -398,60 +398,60 @@ typedef enum MenuStartStep {
 #define MENU_START_PANEL20_STATE_COUNT 3
 
 /* D_801EC35C */
-extern Callback            g_MenuStartStepHandlers[MENU_START_STEP_COUNT];
+extern PORT(const) Callback g_MenuStartStepHandlers[MENU_START_STEP_COUNT];
 /* D_801EC380 */
-extern Callback            g_MenuStartMainSubStepHandlers[MENU_START_MAIN_SUBSTEP_COUNT];
+extern PORT(const) Callback g_MenuStartMainSubStepHandlers[MENU_START_MAIN_SUBSTEP_COUNT];
 /* D_801EC38C */
-extern u8                  g_CampMenuIconTypes[CAMP_MENU_ICON_COUNT];
+extern u8 g_CampMenuIconTypes[CAMP_MENU_ICON_COUNT];
 /* D_801EC394 */
-extern Callback            g_MenuStatsSubStepHandlers[MENU_START_STEP6_COUNT];
+extern PORT(const) Callback g_MenuStatsSubStepHandlers[MENU_START_STEP6_COUNT];
 /* D_801EC3A8 */
-extern Callback            g_MenuItemsSubStepHandlers[MENU_START_STEP2_COUNT];
+extern PORT(const) Callback g_MenuItemsSubStepHandlers[MENU_START_STEP2_COUNT];
 /* D_801EC3D4 */
-extern Callback            g_MenuItemsSortStepHandlers[MENU_ITEMS_SORT_STEP_COUNT];
+extern PORT(const) Callback g_MenuItemsSortStepHandlers[MENU_ITEMS_SORT_STEP_COUNT];
 /* D_801EC400 */
-extern Callback            g_MenuItemSortStepHandlers[MENU_ITEM_SORT_STEP_COUNT];
+extern PORT(const) Callback g_MenuItemSortStepHandlers[MENU_ITEM_SORT_STEP_COUNT];
 /* D_801EC41C */
-extern Callback            g_MenuEquipSubStepHandlers[MENU_EQUIP_SUBSTEP_COUNT];
+extern PORT(const) Callback g_MenuEquipSubStepHandlers[MENU_EQUIP_SUBSTEP_COUNT];
 /* D_801EC440 */
-extern u16                 g_StartEquipCommandMessages[START_EQUIP_COMMAND_COUNT];
+extern u16 g_StartEquipCommandMessages[START_EQUIP_COMMAND_COUNT];
 /* D_801EC448 */
-extern u16                 g_StartEquipTargetMessages[START_EQUIP_COMMAND_COUNT];
+extern u16 g_StartEquipTargetMessages[START_EQUIP_COMMAND_COUNT];
 /* D_801EC450 */
-extern u16                 g_StartEquipCommandPanelFlags[START_EQUIP_COMMAND_COUNT];
-extern u8                  s_EquipSlotCategories[START_EQUIP_SLOT_CAT_BYTES];
+extern u16 g_StartEquipCommandPanelFlags[START_EQUIP_COMMAND_COUNT];
+extern u8  s_EquipSlotCategories[START_EQUIP_SLOT_CAT_BYTES];
 /* D_801EC460 */
-extern Callback            g_MenuSkillsStepHandlers[MENU_SKILLS_STEP_COUNT];
-extern Callback            g_MenuSkillsSubStepHandlers[MENU_SKILLS_SUBSTEP_COUNT];
+extern PORT(const) Callback g_MenuSkillsStepHandlers[MENU_SKILLS_STEP_COUNT];
+extern PORT(const) Callback g_MenuSkillsSubStepHandlers[MENU_SKILLS_SUBSTEP_COUNT];
 /* D_801EC4B0 */
-extern Callback            g_MenuSkillsListStepHandlers[MENU_SKILLS_LIST_STEP_COUNT];
-extern Callback            g_MenuSkillsSortHandlers[MENU_SKILLS_SORT_COUNT];
+extern PORT(const) Callback g_MenuSkillsListStepHandlers[MENU_SKILLS_LIST_STEP_COUNT];
+extern PORT(const) Callback g_MenuSkillsSortHandlers[MENU_SKILLS_SORT_COUNT];
 /* D_801EC518 */
-extern Callback            g_MenuPartySubStepHandlers[MENU_PARTY_STEP_COUNT];
+extern PORT(const) Callback g_MenuPartySubStepHandlers[MENU_PARTY_STEP_COUNT];
 /* D_801EC530 */
-extern Callback            g_MenuFormationStepHandlers[MENU_FORMATION_STEP_COUNT];
+extern PORT(const) Callback g_MenuFormationStepHandlers[MENU_FORMATION_STEP_COUNT];
 /* D_801EC53C */
-extern Callback            g_MenuPartyChangeStepHandlers[MENU_PARTY_CHANGE_STEP_COUNT];
+extern PORT(const) Callback g_MenuPartyChangeStepHandlers[MENU_PARTY_CHANGE_STEP_COUNT];
 /* D_801EC578 */
-extern Callback            g_MenuStartStep8SubStepHandlers[MENU_START_STEP8_SUBSTEP_COUNT];
+extern PORT(const) Callback g_MenuStartStep8SubStepHandlers[MENU_START_STEP8_SUBSTEP_COUNT];
 /* D_801EC58C */
-extern Callback            g_MenuConfigScreenSubStepHandlers[MENU_CONFIG_SCREEN_SUBSTEP_COUNT];
-extern char                g_MenuInventoryCountFormat[MENU_INVENTORY_COUNT_FORMAT_SIZE];
-extern u8                  g_MenuPortraitAtlas[MENU_PORTRAIT_ATLAS_BYTES];
+extern PORT(const) Callback g_MenuConfigScreenSubStepHandlers[MENU_CONFIG_SCREEN_SUBSTEP_COUNT];
+extern char g_MenuInventoryCountFormat[MENU_INVENTORY_COUNT_FORMAT_SIZE];
+extern u8   g_MenuPortraitAtlas[MENU_PORTRAIT_ATLAS_BYTES];
 /* D_801ECCF8 */
-extern Callback            g_MenuConfigOpenStepHandlers[MENU_CONFIG_OPEN_STEP_COUNT];
+extern PORT(const) Callback g_MenuConfigOpenStepHandlers[MENU_CONFIG_OPEN_STEP_COUNT];
 /* D_801ECD1C */
-extern Callback            g_MenuConfigCloseStepHandlers[MENU_CONFIG_CLOSE_STEP_COUNT];
+extern PORT(const) Callback g_MenuConfigCloseStepHandlers[MENU_CONFIG_CLOSE_STEP_COUNT];
 /* D_801ED100 */
-extern u8                  g_NameEntryDraft[CHARACTER_NAME_LENGTH];
+extern u8 g_NameEntryDraft[CHARACTER_NAME_LENGTH];
 /* D_801ED105 */
-extern u8                  g_NameEntryDimmed;
+extern u8 g_NameEntryDimmed;
 /* D_801ED11C */
-extern Callback            g_MenuCampChoiceStepHandlers[MENU_CAMP_CHOICE_STEP_COUNT];
+extern PORT(const) Callback g_MenuCampChoiceStepHandlers[MENU_CAMP_CHOICE_STEP_COUNT];
 /* D_801ED138 */
-extern Callback            g_MenuNameEntryStepHandlers[NAME_ENTRY_STEP_COUNT];
+extern PORT(const) Callback g_MenuNameEntryStepHandlers[NAME_ENTRY_STEP_COUNT];
 /* D_801ED148 */
-extern Callback            g_MenuLoadGameStepHandlers[MENU_LOAD_GAME_STEP_COUNT];
+extern PORT(const) Callback g_MenuLoadGameStepHandlers[MENU_LOAD_GAME_STEP_COUNT];
 /* D_801ED18C */
 extern u8                  g_SaveLoadResetControls;
 extern u8                  s_PanelIconSelectors[START_PANEL_ICON_SELECTOR_BYTES];
@@ -464,27 +464,27 @@ extern MenuAbilityCallback g_MenuAbilityUseHandlers[MENU_ABILITY_USE_COUNT];
 extern MenuItemCallback    g_MenuItemUseHandlers[MENU_ITEM_USE_COUNT];
 extern u8                  g_SaveRecordTypeCommands[SAVE_RECORD_TYPE_COMMAND_BYTES];
 /* D_801ED330 */
-extern Callback            g_MenuStartPanelModeHandlers[MENU_START_MODE_COUNT];
+extern PORT(const) Callback g_MenuStartPanelModeHandlers[MENU_START_MODE_COUNT];
 /* D_801ED384 */
-extern Callback            g_MenuStartCharacterStepHandlers[MENU_START_PANEL0_STATE_COUNT];
+extern PORT(const) Callback g_MenuStartCharacterStepHandlers[MENU_START_PANEL0_STATE_COUNT];
 /* D_801ED3B0 */
-extern Callback            g_MenuStartZennyStepHandlers[MENU_START_PANEL1_STATE_COUNT];
+extern PORT(const) Callback g_MenuStartZennyStepHandlers[MENU_START_PANEL1_STATE_COUNT];
 /* D_801ED3BC */
-extern Callback            g_MenuStartPlayTimeStepHandlers[MENU_START_PANEL2_STATE_COUNT];
+extern PORT(const) Callback g_MenuStartPlayTimeStepHandlers[MENU_START_PANEL2_STATE_COUNT];
 /* D_801ED3C8 */
-extern Callback            g_MenuStartCampIconsStepHandlers[MENU_START_PANEL3_STATE_COUNT];
+extern PORT(const) Callback g_MenuStartCampIconsStepHandlers[MENU_START_PANEL3_STATE_COUNT];
 /* D_801ED3D4 */
-extern Callback            g_MenuStartTitleStepHandlers[MENU_START_PANEL4_STATE_COUNT];
+extern PORT(const) Callback g_MenuStartTitleStepHandlers[MENU_START_PANEL4_STATE_COUNT];
 /* D_801ED3E0 */
-extern Callback            g_MenuStartStatsStepHandlers[MENU_START_PANEL5_STATE_COUNT];
+extern PORT(const) Callback g_MenuStartStatsStepHandlers[MENU_START_PANEL5_STATE_COUNT];
 /* D_801ED3FC */
-extern Callback            g_MenuStartEquipmentStepHandlers[MENU_START_PANEL6_STATE_COUNT];
+extern PORT(const) Callback g_MenuStartEquipmentStepHandlers[MENU_START_PANEL6_STATE_COUNT];
 /* D_801ED408 */
-extern Callback            g_MenuExperienceStepHandlers[MENU_START_PANEL7_STATE_COUNT];
+extern PORT(const) Callback g_MenuExperienceStepHandlers[MENU_START_PANEL7_STATE_COUNT];
 /* D_801ED414 */
-extern Callback            g_MenuExperienceNextStepHandlers[MENU_START_PANEL8_STATE_COUNT];
+extern PORT(const) Callback g_MenuExperienceNextStepHandlers[MENU_START_PANEL8_STATE_COUNT];
 /* D_801ED420 */
-extern Callback            g_MenuStartMessageStepHandlers[MENU_START_PANEL9_STATE_COUNT];
+extern PORT(const) Callback g_MenuStartMessageStepHandlers[MENU_START_PANEL9_STATE_COUNT];
 
 typedef struct PartyChangeCell {
     u16 x;     /* 0x00 */
@@ -494,34 +494,34 @@ typedef struct PartyChangeCell {
 
 ASSERT_SIZE(PartyChangeCell, 8);
 
-extern Vec2U16  g_MenuStartCursorFrames[MENU_START_CURSOR_FRAME_COUNT];
+extern Vec2U16 g_MenuStartCursorFrames[MENU_START_CURSOR_FRAME_COUNT];
 /* D_801ED43C */
-extern Callback g_MenuFormationPanelStepHandlers[MENU_START_PANEL11_STATE_COUNT];
+extern PORT(const) Callback g_MenuFormationPanelStepHandlers[MENU_START_PANEL11_STATE_COUNT];
 /* D_801ED448 */
-extern Callback g_MenuStartInventoryStepHandlers[MENU_START_PANEL12_STATE_COUNT];
+extern PORT(const) Callback g_MenuStartInventoryStepHandlers[MENU_START_PANEL12_STATE_COUNT];
 /* D_801ED45C */
-extern Callback g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_COUNT];
-extern u8*      g_MenuSortLabels[MENU_SORT_LABEL_COUNT];
-extern u8       g_MenuSortLists[MENU_SORT_LIST_COUNT][MENU_SORT_LIST_COLS];
+extern PORT(const) Callback g_MenuStartCommandsStepHandlers[MENU_START_PANEL13_STATE_COUNT];
+extern u8* g_MenuSortLabels[MENU_SORT_LABEL_COUNT];
+extern u8  g_MenuSortLists[MENU_SORT_LIST_COUNT][MENU_SORT_LIST_COLS];
 /* D_801ED58C */
-extern Callback g_MenuStartEquipCompareStepHandlers[MENU_START_PANEL16_STATE_COUNT];
+extern PORT(const) Callback g_MenuStartEquipCompareStepHandlers[MENU_START_PANEL16_STATE_COUNT];
 /* D_801ED5A0 */
-extern Callback g_MenuStartAbilitiesStepHandlers[MENU_START_PANEL17_STATE_COUNT];
+extern PORT(const) Callback g_MenuStartAbilitiesStepHandlers[MENU_START_PANEL17_STATE_COUNT];
 /* D_801ED5B4 */
-extern Callback g_MenuEquipChoiceStepHandlers[MENU_START_PANEL18_STATE_COUNT];
+extern PORT(const) Callback g_MenuEquipChoiceStepHandlers[MENU_START_PANEL18_STATE_COUNT];
 /* D_801ED5C8 */
-extern Callback g_MenuPartyListStepHandlers[MENU_START_PANEL19_STATE_COUNT];
+extern PORT(const) Callback g_MenuPartyListStepHandlers[MENU_START_PANEL19_STATE_COUNT];
 /* D_801ED5E4 */
-extern Callback g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT];
-extern u8       s_PartyCharacterIds[START_PARTY_ORDER_GROUP_COUNT][PARTY_SLOT_COUNT];
+extern PORT(const) Callback g_MenuGeneStepHandlers[MENU_START_PANEL20_STATE_COUNT];
+extern u8 s_PartyCharacterIds[START_PARTY_ORDER_GROUP_COUNT][PARTY_SLOT_COUNT];
 /* D_801ED618 */
-extern s8       g_StartItemsCommandCursor;
+extern s8 g_StartItemsCommandCursor;
 /* D_801ED620 */
-extern u8       g_StartEquipCommandCursor;
+extern u8 g_StartEquipCommandCursor;
 /* D_801ED63C */
-extern u8       g_EquipPreview[EQUIP_SLOT_COUNT];
+extern u8 g_EquipPreview[EQUIP_SLOT_COUNT];
 /* D_801ED648 */
-extern s8       g_StartSkillsCommandCursor;
+extern s8 g_StartSkillsCommandCursor;
 /* The start overlay's slot rows (three bytes per slot) and its byte table; every reader indexes or walks them as bytes. */
 /* D_801ED680 */
 extern u8
@@ -573,11 +573,11 @@ extern u8                 s_ChoiceMenuValues[START_CHOICE_VALUE_COUNT];
 extern u8                 s_ChoiceMenuCursors[START_CHOICE_CURSOR_COUNT];
 /* The g_SndMono byte under a plain view of its own (an alias row); the settings step reads and writes it through one pointer. */
 FAKE_ALIAS_DECL(u8 g_SndMono_nv);
-extern u8            s_SkillOrderCursors[SKILL_ORDER_GROUP_COUNT][SKILL_ORDER_CURSOR_COUNT];
-extern u8            s_SkillOrderGroups[SKILL_ORDER_GROUP_COUNT][SKILL_ORDER_ITEM_COUNT];
-extern u8            s_SkillOrderTypes[SKILL_ORDER_TYPE_COUNT][SKILL_ORDER_ITEM_COUNT];
-extern Callback      g_MenuConfigStepHandlers[MENU_CONFIG_STEP_COUNT];
-extern Callback      g_MenuCampStepHandlers[MENU_CAMP_STEP_COUNT];
+extern u8 s_SkillOrderCursors[SKILL_ORDER_GROUP_COUNT][SKILL_ORDER_CURSOR_COUNT];
+extern u8 s_SkillOrderGroups[SKILL_ORDER_GROUP_COUNT][SKILL_ORDER_ITEM_COUNT];
+extern u8 s_SkillOrderTypes[SKILL_ORDER_TYPE_COUNT][SKILL_ORDER_ITEM_COUNT];
+extern PORT(const) Callback g_MenuConfigStepHandlers[MENU_CONFIG_STEP_COUNT];
+extern PORT(const) Callback g_MenuCampStepHandlers[MENU_CAMP_STEP_COUNT];
 /* D_801ED05C */
 extern SpriteRunPart g_NameEntryControlsFrame[NAME_ENTRY_CONTROLS_FRAME_PARTS];
 

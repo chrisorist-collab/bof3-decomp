@@ -2,7 +2,7 @@
 
 /* clang-format off */
 /* D_801E51D4 */
-Callback g_ShopSellOnlySellStepHandlers[SHOP_STEP8_SUB2_COUNT] = {
+PORT(const) Callback g_ShopSellOnlySellStepHandlers[SHOP_STEP8_SUB2_COUNT] = {
     Shop_SellOpen,
     Shop_SellChooseItem,
     Shop_SellChooseCount,

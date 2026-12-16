@@ -257,6 +257,7 @@ MATCH static void Battle_DrawGameOverWipe(s32 x) {
 }
 
 /* D_801EF5F8 */
+PORT(const)
 Callback g_BattleGameOverStepHandlers[BATTLE_GAME_OVER_STEP_COUNT] = {
     Battle_StartGameOver, Battle_PlaceGameOverParty, Battle_WaitGameOverFade,
     Battle_RunDefeatFade, Battle_UpdateGameOver,

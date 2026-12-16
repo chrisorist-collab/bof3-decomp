@@ -40,33 +40,33 @@ enum {
 /* g_FairyRooms + 3: the selected room's cue count. */
 
 /* D_801D18C8 */
-extern Callback g_Commu03StepHandlers[COMMU03_STEP_COUNT];
+extern PORT(const) Callback g_Commu03StepHandlers[COMMU03_STEP_COUNT];
 /* D_801D18D4 */
-extern Callback g_Commu03Step0StepHandlers[COMMU03_STEP0_COUNT];
+extern PORT(const) Callback g_Commu03Step0StepHandlers[COMMU03_STEP0_COUNT];
 /* D_801D18DC */
-extern Callback g_Commu03Step1StepHandlers[COMMU03_STEP1_COUNT];
+extern PORT(const) Callback g_Commu03Step1StepHandlers[COMMU03_STEP1_COUNT];
 /* D_801D18E4 */
-extern Callback g_Commu03Step2StepHandlers[COMMU03_STEP2_COUNT];
+extern PORT(const) Callback g_Commu03Step2StepHandlers[COMMU03_STEP2_COUNT];
 /* D_801D18F4 */
-extern u8       g_FairyMusicArrowLabel[FAIRY_MUSIC_GLYPH_LENGTH];
+extern u8  g_FairyMusicArrowLabel[FAIRY_MUSIC_GLYPH_LENGTH];
 /* D_801D18F8 */
-extern u8       g_FairyMusicPlayGlyph[FAIRY_MUSIC_GLYPH_LENGTH];
+extern u8  g_FairyMusicPlayGlyph[FAIRY_MUSIC_GLYPH_LENGTH];
 /* D_801D18FC */
-extern u8       g_FairyMusicExitGlyph[FAIRY_MUSIC_GLYPH_LENGTH];
+extern u8  g_FairyMusicExitGlyph[FAIRY_MUSIC_GLYPH_LENGTH];
 /* D_801D1904 */
-extern u8*      g_FairyMusicStereoLabel;
+extern u8* g_FairyMusicStereoLabel;
 /* D_801D1908 */
-extern u8*      g_FairyMusicMonoLabel;
+extern u8* g_FairyMusicMonoLabel;
 /* D_801D190C */
-extern u8*      g_FairyMusicControlsLabel;
+extern u8* g_FairyMusicControlsLabel;
 /* D_801D1918 */
-extern u8       g_FairyMusicTrackIds[FAIRY_MUSIC_TRACK_COUNT];
+extern u8  g_FairyMusicTrackIds[FAIRY_MUSIC_TRACK_COUNT];
 /* D_801D1940 */
-extern s16      g_FairyMusicTrackIndex;
+extern s16 g_FairyMusicTrackIndex;
 /* D_801D1944 */
-extern u8       g_FairyMusicSavedBGM;
+extern u8  g_FairyMusicSavedBGM;
 /* D_801D1948 */
-extern u8       g_FairyMusicSlideTimer;
+extern u8  g_FairyMusicSlideTimer;
 
 /* func_801D0C80 */
 void Fairy_RunMusicRoomOpen(void);

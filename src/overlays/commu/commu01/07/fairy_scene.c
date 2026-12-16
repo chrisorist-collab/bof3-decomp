@@ -1367,14 +1367,18 @@ MATCH static void Fairy_AskConfirm(void) {
 }
 
 /* D_801D4BCC */
-Callback g_Commu01StepHandlers[COMMU01_STEP_COUNT]          = {Fairy_Commu01Start, Fairy_Commu01PickCell,
-                                                               Fairy_Commu01DispatchMode};
+PORT(const)
+Callback g_Commu01StepHandlers[COMMU01_STEP_COUNT] = {Fairy_Commu01Start, Fairy_Commu01PickCell,
+                                                      Fairy_Commu01DispatchMode};
 /* D_801D4BD8 */
-Callback g_Commu01Step2StepHandlers[COMMU01_STEP2_COUNT]    = {Fairy_Commu01DispatchMove, Fairy_Commu01DispatchRoom,
-                                                               Fairy_Commu01DispatchMove};
+PORT(const)
+Callback g_Commu01Step2StepHandlers[COMMU01_STEP2_COUNT] = {Fairy_Commu01DispatchMove, Fairy_Commu01DispatchRoom,
+                                                            Fairy_Commu01DispatchMove};
 /* D_801D4BE4 */
+PORT(const)
 Callback g_Commu01MoveStepHandlers[COMMU01_MOVE_STEP_COUNT] = {Fairy_Commu01PickJob, Fairy_Commu01PickTarget};
 /* D_801D4BEC */
+PORT(const)
 Callback g_Commu01Step2Sub1StepHandlers[COMMU01_STEP2_SUB1_COUNT] = {
     Fairy_Commu01PickRoomJob,  Fairy_Commu01PickRoomTarget, Fairy_Commu01PickRoomType,
     Fairy_Commu01PickRoomLine, Fairy_Commu01PickRoomPair,   Fairy_Commu01ConfirmRoom};

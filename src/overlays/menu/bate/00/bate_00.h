@@ -72,24 +72,24 @@ extern u16 g_BateEquipPreviewStats[EQUIP_PREVIEW_STAT_COUNT];
 
 /* The overlay's step and sub-step handler pools; the tables are views into one callback run, selected by the shared menu step bytes. */
 /* D_801D86E0 */
-extern Callback           g_MenuBateStepHandlers[MENU_BATE_STEP_COUNT];
+extern PORT(const) Callback g_MenuBateStepHandlers[MENU_BATE_STEP_COUNT];
 /* D_801D86F0 */
 extern s8                 g_BateWhelpName[BATE_CHARACTER_NAME_SIZE];
 extern MenuPortraitSprite g_MenuPortraitAtlas[MENU_PORTRAIT_ATLAS_COUNT];
 /* D_801D8700 */
-extern Callback           g_MenuBateStep2SubStepHandlers[MENU_BATE_STEP2_COUNT];
+extern PORT(const) Callback g_MenuBateStep2SubStepHandlers[MENU_BATE_STEP2_COUNT];
 /* D_801D870C */
-extern Callback           g_MenuBateStep2Sub0StepHandlers[MENU_BATE_STEP2_SUB0_COUNT];
+extern PORT(const) Callback g_MenuBateStep2Sub0StepHandlers[MENU_BATE_STEP2_SUB0_COUNT];
 /* D_801D8718 */
-extern Callback           g_MenuBateStep2Sub1StepHandlers[MENU_BATE_STEP2_SUB1_COUNT];
+extern PORT(const) Callback g_MenuBateStep2Sub1StepHandlers[MENU_BATE_STEP2_SUB1_COUNT];
 /* D_801D8720 */
-extern Callback           g_MenuBateStep2Sub2StepHandlers[MENU_BATE_STEP2_SUB2_COUNT];
+extern Callback g_MenuBateStep2Sub2StepHandlers[MENU_BATE_STEP2_SUB2_COUNT];
 /* D_801D8764 */
-extern Callback           g_MenuBateStep3StepHandlers[MENU_BATE_STEP3_COUNT];
+extern PORT(const) Callback g_MenuBateStep3StepHandlers[MENU_BATE_STEP3_COUNT];
 /* D_801D8770 */
-extern Callback           g_MenuBateStep3Sub0StepHandlers[MENU_BATE_STEP3_SUB0_COUNT];
+extern Callback g_MenuBateStep3Sub0StepHandlers[MENU_BATE_STEP3_SUB0_COUNT];
 /* D_801D8778 */
-extern u8                 g_BateStatCountSteps[BATE_STAT_COUNT_STEP_BYTES];
+extern u8       g_BateStatCountSteps[BATE_STAT_COUNT_STEP_BYTES];
 
 extern const char g_MenuInventoryCountFormat[MENU_INVENTORY_COUNT_FORMAT_SIZE];
 

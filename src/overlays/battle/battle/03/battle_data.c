@@ -18,6 +18,7 @@
 
 /* 0x801EABB8 */
 /* D_801EABB8 */
+PORT(const)
 Callback g_BattleCommandStepHandlers[BATTLE_COMMAND_STEP_COUNT] = {
     Battle_StartCommands,      Battle_NextCommandMember, Battle_ReadCommandMenu,
     Battle_UpdateCommandPanel, Battle_RunCommand,
@@ -31,6 +32,7 @@ u16 g_BattleCommandButtons[BATTLE_COMMAND_BUTTON_COUNT] = {
 
 /* 0x801EABD8 */
 /* D_801EABD8 */
+PORT(const)
 Callback g_BattleCommandPanelSubStepHandlers[BATTLE_COMMAND_PANEL_SUBSTEP_COUNT] = {
     Battle_ShrinkCommandPanel,
     Battle_DrawEntrances,
@@ -39,6 +41,7 @@ Callback g_BattleCommandPanelSubStepHandlers[BATTLE_COMMAND_PANEL_SUBSTEP_COUNT]
 
 /* 0x801EABE4 */
 /* D_801EABE4 */
+PORT(const)
 Callback g_BattleRunCommandSubStepHandlers[BATTLE_RUN_COMMAND_SUBSTEP_COUNT] = {
     Battle_UpdateAttackCommand, Battle_UpdateAbilityCommand, Battle_UpdateItemCommand, Battle_UpdateExamineCommand,
     Battle_StartDefend,         Battle_ArmCommands,          Battle_RunEscapeCommand,  Battle_UpdateGeneStep,
@@ -46,6 +49,7 @@ Callback g_BattleRunCommandSubStepHandlers[BATTLE_RUN_COMMAND_SUBSTEP_COUNT] = {
 
 /* 0x801EAC04 */
 /* D_801EAC04 */
+PORT(const)
 Callback g_BattleTurnSetupStepHandlers[BATTLE_TURN_SETUP_STEP_COUNT] = {
     Battle_TurnSetupBegin,
     Battle_TurnSetupEnemyMessages,
@@ -54,12 +58,14 @@ Callback g_BattleTurnSetupStepHandlers[BATTLE_TURN_SETUP_STEP_COUNT] = {
 
 /* 0x801EAC10 */
 /* D_801EAC10 */
+PORT(const)
 Callback g_BattleTurnsStepHandlers[BATTLE_TURNS_STEP_COUNT] = {
     Battle_RunTurnNext, Battle_RunTurnAction, Battle_RunTurnEffect, Battle_RunTurnLearn, Battle_TurnEnd,
 };
 
 /* 0x801EAC24 */
 /* D_801EAC24 */
+PORT(const)
 Callback g_BattleTurnNextSubStepHandlers[BATTLE_TURN_NEXT_SUBSTEP_COUNT] = {
     Battle_TurnNextPick,
     Battle_TurnNextStart,
@@ -67,6 +73,7 @@ Callback g_BattleTurnNextSubStepHandlers[BATTLE_TURN_NEXT_SUBSTEP_COUNT] = {
 
 /* 0x801EAC2C */
 /* D_801EAC2C */
+PORT(const)
 Callback g_BattleTurnActionSubStepHandlers[BATTLE_TURN_ACTION_SUBSTEP_COUNT] = {
     Battle_TurnActionPass,      Battle_TurnActionAttack,     Battle_TurnActionPass,
     Battle_RunTurnActionEscape, Battle_RunTurnActionAbility, Battle_RunTurnActionItem,
@@ -74,6 +81,7 @@ Callback g_BattleTurnActionSubStepHandlers[BATTLE_TURN_ACTION_SUBSTEP_COUNT] = {
 
 /* 0x801EAC44 */
 /* D_801EAC44 */
+PORT(const)
 Callback g_BattleTurnEscapeStepHandlers[BATTLE_TURN_ESCAPE_STEP_COUNT] = {
     Battle_TurnEscapeStart,
     Battle_TurnEscapeWait,
@@ -81,6 +89,7 @@ Callback g_BattleTurnEscapeStepHandlers[BATTLE_TURN_ESCAPE_STEP_COUNT] = {
 
 /* 0x801EAC4C */
 /* D_801EAC4C */
+PORT(const)
 Callback g_BattleTurnAbilityStepHandlers[BATTLE_TURN_ABILITY_STEP_COUNT] = {
     Battle_SelectAbility,
     Battle_TurnAbilityLoad,
@@ -117,6 +126,7 @@ volatile u8 g_BattleMagicShuffleAbilities[BATTLE_RANDOM_ABILITY_COUNT] = {
 
 /* 0x801EAC98 */
 /* D_801EAC98 */
+PORT(const)
 Callback g_BattleTurnItemStepHandlers[BATTLE_TURN_ITEM_STEP_COUNT] = {
     Battle_TurnItemName,
     Battle_TurnItemLoad,
@@ -125,6 +135,7 @@ Callback g_BattleTurnItemStepHandlers[BATTLE_TURN_ITEM_STEP_COUNT] = {
 
 /* 0x801EACA4 */
 /* D_801EACA4 */
+PORT(const)
 Callback g_BattleTurnEffectSubStepHandlers[BATTLE_TURN_EFFECT_SUBSTEP_COUNT] = {
     Battle_TurnEffectPlay,
     Battle_TurnEffectKeyOff,
@@ -133,6 +144,7 @@ Callback g_BattleTurnEffectSubStepHandlers[BATTLE_TURN_EFFECT_SUBSTEP_COUNT] = {
 
 /* 0x801EACB0 */
 /* D_801EACB0 */
+PORT(const)
 Callback g_BattleTurnLearnSubStepHandlers[BATTLE_TURN_LEARN_SUBSTEP_COUNT] = {
     Battle_TurnLearnTest,
     Battle_TurnLearnMessage,
@@ -141,6 +153,7 @@ Callback g_BattleTurnLearnSubStepHandlers[BATTLE_TURN_LEARN_SUBSTEP_COUNT] = {
 
 /* 0x801EACBC */
 /* D_801EACBC */
+PORT(const)
 Callback g_BattleRoundEndStepHandlers[BATTLE_ROUND_END_STEP_COUNT] = {
     Battle_RunRoundEndBegin,
     Battle_RoundEndStatuses,
@@ -149,6 +162,7 @@ Callback g_BattleRoundEndStepHandlers[BATTLE_ROUND_END_STEP_COUNT] = {
 
 /* 0x801EACC8 */
 /* D_801EACC8 */
+PORT(const)
 Callback g_BattleRoundEndBeginSubStepHandlers[BATTLE_ROUND_END_BEGIN_SUBSTEP_COUNT] = {
     Battle_RoundEndStartRound,
     Battle_RoundEndAdvance,
@@ -157,6 +171,7 @@ Callback g_BattleRoundEndBeginSubStepHandlers[BATTLE_ROUND_END_BEGIN_SUBSTEP_COU
 
 /* 0x801EACD4 */
 /* D_801EACD4 */
+PORT(const)
 Callback g_BattleResultStepHandlers[BATTLE_RESULT_STEP_COUNT] = {
     Battle_RunResultFormEnd, Battle_RunResultVictory,   Battle_RunResultDefeat,
     Battle_RunResultReload,  Battle_RunResultWriteBack,
@@ -164,6 +179,7 @@ Callback g_BattleResultStepHandlers[BATTLE_RESULT_STEP_COUNT] = {
 
 /* 0x801EACE8 */
 /* D_801EACE8 */
+PORT(const)
 Callback g_BattleResultFormEndSubStepHandlers[BATTLE_RESULT_FORM_END_SUBSTEP_COUNT] = {
     Battle_ResultFormEndBegin,
     Battle_ResultFormEndSpawn,
@@ -172,6 +188,7 @@ Callback g_BattleResultFormEndSubStepHandlers[BATTLE_RESULT_FORM_END_SUBSTEP_COU
 
 /* 0x801EACF4 */
 /* D_801EACF4 */
+PORT(const)
 Callback g_BattleResultVictorySubStepHandlers[BATTLE_RESULT_VICTORY_SUBSTEP_COUNT] = {
     Battle_ResultVictoryStart,
     Battle_ResultVictoryWait,
@@ -180,6 +197,7 @@ Callback g_BattleResultVictorySubStepHandlers[BATTLE_RESULT_VICTORY_SUBSTEP_COUN
 
 /* 0x801EAD00 */
 /* D_801EAD00 */
+PORT(const)
 Callback g_BattleResultDefeatSubStepHandlers[BATTLE_RESULT_DEFEAT_SUBSTEP_COUNT] = {
     Battle_ResultDefeatStart,
     Battle_ResultDefeatWait,
@@ -188,6 +206,7 @@ Callback g_BattleResultDefeatSubStepHandlers[BATTLE_RESULT_DEFEAT_SUBSTEP_COUNT]
 
 /* 0x801EAD0C */
 /* D_801EAD0C */
+PORT(const)
 Callback g_BattleResultReloadSubStepHandlers[BATTLE_RESULT_RELOAD_SUBSTEP_COUNT] = {
     Battle_ResultFormEndBegin, Battle_ResultFormEndSpawn, Battle_ReloadPartySprites,
     Battle_ReloadAreaAudio,    Battle_WaitAreaReload,
@@ -195,6 +214,7 @@ Callback g_BattleResultReloadSubStepHandlers[BATTLE_RESULT_RELOAD_SUBSTEP_COUNT]
 
 /* 0x801EAD20 */
 /* D_801EAD20 */
+PORT(const)
 Callback g_BattleResultWriteBackSubStepHandlers[BATTLE_RESULT_WRITE_BACK_SUBSTEP_COUNT] = {
     Battle_ReloadFieldText,
     Battle_ReloadMusicBank,
@@ -386,6 +406,7 @@ static u8 s_gap_801EB11C[BATTLE_ALIGN_PAD_BYTES] = {0};
 
 /* 0x801EB120 */
 /* D_801EB120 */
+PORT(const)
 Callback g_BattlePartyModeHandlers[BATTLE_PARTY_MODE_COUNT] = {
     Battle_PartyModeInit,         Battle_PartyDoNothing,   Battle_PartyStartStance, Battle_PartyRunIdle,
     Battle_PartyRunCharacterStep, Battle_PartyRunTaskStep, Battle_PartyRunHit,      Battle_PartyRunCast,
@@ -394,6 +415,7 @@ Callback g_BattlePartyModeHandlers[BATTLE_PARTY_MODE_COUNT] = {
 };
 
 /* D_801EB154 */
+PORT(const)
 Callback g_BattlePartyMode3StepHandlers[BATTLE_PARTY_IDLE_STEP_COUNT] = {
     Battle_PartyStartTargetFlash,
     Battle_PartyRunTargetFlash,
@@ -401,6 +423,7 @@ Callback g_BattlePartyMode3StepHandlers[BATTLE_PARTY_IDLE_STEP_COUNT] = {
 
 /* 0x801EB15C */
 /* D_801EB15C */
+PORT(const)
 Callback g_BattlePartyCharacterStepHandlers[BATTLE_PARTY_CHARACTER_STEP_COUNT] = {
     Battle_PartyStartCharacterAnim, Battle_PartyStartCharacterAnim, Battle_PartyStartCharacterAnim,
     Battle_PartyStartCharacterAnim, Battle_PartyStartCharacterAnim, Battle_PartyStartCharacterAnim,
@@ -410,6 +433,7 @@ Callback g_BattlePartyCharacterStepHandlers[BATTLE_PARTY_CHARACTER_STEP_COUNT] =
 
 /* 0x801EB188 */
 /* D_801EB188 */
+PORT(const)
 Callback g_BattlePartyDragonFormCharacterHandlers[BATTLE_PARTY_DRAGON_FORM_CHAR_COUNT] = {
     Battle_PartyRunDragonFormStep,
 };
@@ -424,6 +448,7 @@ u8 s_BattleCharacterSprites[BATTLE_CHARACTER_SPRITE_COUNT] = {
 
 /* 0x801EB1B4 */
 /* D_801EB1B4 */
+PORT(const)
 Callback g_BattleTaskStepHandlers[BATTLE_TASK_STEP_COUNT] = {
     Battle_PartyPlayStrikeSEAfterAnim,
     Battle_PartyEndStrike,
@@ -431,6 +456,7 @@ Callback g_BattleTaskStepHandlers[BATTLE_TASK_STEP_COUNT] = {
 
 /* 0x801EB1BC */
 /* D_801EB1BC */
+PORT(const)
 Callback g_BattlePartyHitStepHandlers[BATTLE_PARTY_HIT_STEP_COUNT] = {
     Battle_PartyEnterHitStep, Battle_PartyRunDamage,   Battle_PartyEnterHitStep,
     Battle_PartyRunRecoil,    Battle_PartyRunKnockout, Battle_PartyRunHPChange,
@@ -438,6 +464,7 @@ Callback g_BattlePartyHitStepHandlers[BATTLE_PARTY_HIT_STEP_COUNT] = {
 
 /* 0x801EB1D4 */
 /* D_801EB1D4 */
+PORT(const)
 Callback g_BattlePartyDamageStepHandlers[BATTLE_PARTY_DAMAGE_STEP_COUNT] = {
     Battle_PartyDamageStart,
     Battle_PartyWaitHitAnim,
@@ -446,6 +473,7 @@ Callback g_BattlePartyDamageStepHandlers[BATTLE_PARTY_DAMAGE_STEP_COUNT] = {
 
 /* 0x801EB1E0 */
 /* D_801EB1E0 */
+PORT(const)
 Callback g_BattlePartyRecoilStepHandlers[BATTLE_PARTY_RECOIL_STEP_COUNT] = {
     Battle_PartyRecoilStart,    Battle_PartyRecoilSlide, Battle_PartyRecoilApply,
     Battle_PartyRecoilWaitAnim, Battle_PartyDamageEnd,
@@ -453,6 +481,7 @@ Callback g_BattlePartyRecoilStepHandlers[BATTLE_PARTY_RECOIL_STEP_COUNT] = {
 
 /* 0x801EB1F4 */
 /* D_801EB1F4 */
+PORT(const)
 Callback g_BattlePartyKnockoutStepHandlers[BATTLE_PARTY_KNOCKOUT_STEP_COUNT] = {
     Battle_PartyKnockoutStart,     Battle_PartySurviveWithOneHP, Battle_PartyEnterMode3,
     Battle_PartyKnockoutBreakGear, Battle_PartyRunKnockoutPhase, Battle_PartyKnockoutBreakGear,
@@ -461,6 +490,7 @@ Callback g_BattlePartyKnockoutStepHandlers[BATTLE_PARTY_KNOCKOUT_STEP_COUNT] = {
 
 /* 0x801EB210 */
 /* D_801EB210 */
+PORT(const)
 Callback g_BattlePartyKnockoutPhaseHandlers[BATTLE_PARTY_KNOCKOUT_PHASE_COUNT] = {
     Battle_PartyKnockoutFormEnd,
     Battle_PartyKnockoutRelease,
@@ -468,6 +498,7 @@ Callback g_BattlePartyKnockoutPhaseHandlers[BATTLE_PARTY_KNOCKOUT_PHASE_COUNT] =
 
 /* 0x801EB218 */
 /* D_801EB218 */
+PORT(const)
 Callback g_BattlePartyHPChangeStepHandlers[BATTLE_PARTY_HP_CHANGE_STEP_COUNT] = {
     Battle_PartyApplyHPChange,
     Battle_PartyWaitHitAnim,
@@ -476,6 +507,7 @@ Callback g_BattlePartyHPChangeStepHandlers[BATTLE_PARTY_HP_CHANGE_STEP_COUNT] = 
 
 /* 0x801EB224 */
 /* D_801EB224 */
+PORT(const)
 Callback g_BattlePartyCastStepHandlers[BATTLE_PARTY_CAST_STEP_COUNT] = {
     Battle_PartyStartCast,
     Battle_PartyPlayCastSE,
@@ -496,6 +528,7 @@ u8 g_BattleDragonFormStepIds[BATTLE_DRAGON_FORM_STEP_COUNT] = {
 
 /* 0x801EB258 */
 /* D_801EB258 */
+PORT(const)
 Callback g_BattlePartyActionStepHandlers[BATTLE_PARTY_ACTION_STEP_COUNT] = {
     Battle_PartyWaitAnimNextStep, Battle_PartyPayCommandAP, Battle_PartyActionIdle,
     Battle_PartyStepAnim,         Battle_PartySetBlocked,
@@ -503,6 +536,7 @@ Callback g_BattlePartyActionStepHandlers[BATTLE_PARTY_ACTION_STEP_COUNT] = {
 
 /* 0x801EB26C */
 /* D_801EB26C */
+PORT(const)
 Callback g_BattlePartyMode10StepHandlers[BATTLE_PARTY_MODE10_STEP_COUNT] = {
     Battle_PartySpawnBattlerEffect,
     Battle_PartyEnterMode2,
@@ -510,6 +544,7 @@ Callback g_BattlePartyMode10StepHandlers[BATTLE_PARTY_MODE10_STEP_COUNT] = {
 
 /* 0x801EB274 */
 /* D_801EB274 */
+PORT(const)
 Callback g_BattlePartyItemStepHandlers[BATTLE_PARTY_ITEM_STEP_COUNT] = {
     Battle_PartyStartItemAnim,
     Battle_PartyEnterAction,
@@ -517,6 +552,7 @@ Callback g_BattlePartyItemStepHandlers[BATTLE_PARTY_ITEM_STEP_COUNT] = {
 
 /* 0x801EB27C */
 /* D_801EB27C */
+PORT(const)
 Callback g_BattlePartyDragonFormStepHandlers[BATTLE_PARTY_DRAGON_FORM_STEP_COUNT] = {
     Battle_PartyStartFormEffect,
     Battle_PartyPlayStrikeSE,
@@ -530,12 +566,14 @@ u8 g_BattleDesertScript[BATTLE_DESERT_SCRIPT_BYTES] = {
 
 /* 0x801EB294 */
 /* D_801EB294 */
+PORT(const)
 Callback g_BattleUpdateEnemiesHandlers[BATTLE_UPDATE_ENEMIES_COUNT] = {
     Battle_DispatchEnemyMode,
 };
 
 /* 0x801EB298 */
 /* D_801EB298 */
+PORT(const)
 Callback g_BattleEnemyAIHandlers[BATTLE_ENEMY_AI_HANDLER_COUNT] = {
     0,
     func_800C1804,
@@ -623,6 +661,7 @@ u8 s_BattleFullPartyTargetWeights[BATTLE_FULL_FORMATION_COUNT][BATTLE_PARTY_CHAR
 
 /* 0x801EB3B0 */
 /* D_801EB3B0 */
+PORT(const)
 Callback g_BattleEnemyModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Battle_EnemyModeInit,        Battle_EnemyRunEntrance,   Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
@@ -634,6 +673,7 @@ static u8 s_gap_801EB3E0[BATTLE_ALIGN_PAD_BYTES] = {0};
 
 /* 0x801EB3E4 */
 /* D_801EB3E4 */
+PORT(const)
 Callback g_BattleEnemyEntranceStepHandlers[BATTLE_ENEMY_ENTRANCE_STEP_COUNT] = {
     Battle_EnemyRunAppear,
     Battle_EnemyRunEntryStep,
@@ -641,6 +681,7 @@ Callback g_BattleEnemyEntranceStepHandlers[BATTLE_ENEMY_ENTRANCE_STEP_COUNT] = {
 
 /* 0x801EB3EC */
 /* D_801EB3EC */
+PORT(const)
 Callback g_BattleEnemyAppearStepHandlers[BATTLE_ENEMY_APPEAR_STEP_COUNT] = {
     Battle_EnemyStartAppear,
     Battle_EnemyGrowIn,
@@ -648,6 +689,7 @@ Callback g_BattleEnemyAppearStepHandlers[BATTLE_ENEMY_APPEAR_STEP_COUNT] = {
 
 /* 0x801EB3F4 */
 /* D_801EB3F4 */
+PORT(const)
 Callback g_BattleEnemyEntryMoveStepHandlers[BATTLE_ENEMY_ENTRY_MOVE_STEP_COUNT] = {
     Battle_EnemyStartEntryMove,
     Battle_EnemyRunEntryMove,
@@ -655,6 +697,7 @@ Callback g_BattleEnemyEntryMoveStepHandlers[BATTLE_ENEMY_ENTRY_MOVE_STEP_COUNT] 
 
 /* 0x801EB3FC */
 /* D_801EB3FC */
+PORT(const)
 Callback g_BattleEnemyMode3StepHandlers[BATTLE_ENEMY_IDLE_STEP_COUNT] = {
     Battle_EnemyStartTargetFlash,
     Battle_EnemyRunTargetFlash,
@@ -662,6 +705,7 @@ Callback g_BattleEnemyMode3StepHandlers[BATTLE_ENEMY_IDLE_STEP_COUNT] = {
 
 /* 0x801EB404 */
 /* D_801EB404 */
+PORT(const)
 Callback g_BattleEnemyStrikeStepHandlers[BATTLE_ENEMY_STRIKE_STEP_COUNT] = {
     Battle_EnemyPlayStrikeSEAfterAnim,
     Battle_EnemyEndStrike,
@@ -669,6 +713,7 @@ Callback g_BattleEnemyStrikeStepHandlers[BATTLE_ENEMY_STRIKE_STEP_COUNT] = {
 
 /* 0x801EB40C */
 /* D_801EB40C */
+PORT(const)
 Callback g_BattleEnemyHitStepHandlers[BATTLE_ENEMY_HIT_STEP_COUNT] = {
     Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
     Battle_EnemyUpdateRecoil, Battle_EnemyRunDefeat,    Battle_EnemyRunHPChange,
@@ -676,6 +721,7 @@ Callback g_BattleEnemyHitStepHandlers[BATTLE_ENEMY_HIT_STEP_COUNT] = {
 
 /* 0x801EB424 */
 /* D_801EB424 */
+PORT(const)
 Callback g_BattleEnemyDamageStepHandlers[BATTLE_ENEMY_DAMAGE_STEP_COUNT] = {
     Battle_EnemyDamageStart,
     Battle_EnemyNextSubStepAfterAnim,
@@ -684,6 +730,7 @@ Callback g_BattleEnemyDamageStepHandlers[BATTLE_ENEMY_DAMAGE_STEP_COUNT] = {
 
 /* 0x801EB430 */
 /* D_801EB430 */
+PORT(const)
 Callback g_BattleEnemyRecoilStepHandlers[BATTLE_ENEMY_RECOIL_STEP_COUNT] = {
     Battle_EnemyRecoilStart,    Battle_EnemyRecoilSlide, Battle_EnemyRecoilApply,
     Battle_EnemyRecoilWaitAnim, Battle_EnemyDamageEnd,
@@ -691,6 +738,7 @@ Callback g_BattleEnemyRecoilStepHandlers[BATTLE_ENEMY_RECOIL_STEP_COUNT] = {
 
 /* 0x801EB444 */
 /* D_801EB444 */
+PORT(const)
 Callback g_BattleEnemyDefeatStepHandlers[BATTLE_ENEMY_DEFEAT_STEP_COUNT] = {
     Battle_EnemyStartDefeatEffect,
     Battle_EnemyGrowDefeat,
@@ -700,6 +748,7 @@ Callback g_BattleEnemyDefeatStepHandlers[BATTLE_ENEMY_DEFEAT_STEP_COUNT] = {
 
 /* 0x801EB454 */
 /* D_801EB454 */
+PORT(const)
 Callback g_BattleEnemyHPChangeStepHandlers[BATTLE_ENEMY_HP_CHANGE_STEP_COUNT] = {
     Battle_EnemyApplyHPChange,
     Battle_EnemyNextSubStepAfterAnim,
@@ -708,6 +757,7 @@ Callback g_BattleEnemyHPChangeStepHandlers[BATTLE_ENEMY_HP_CHANGE_STEP_COUNT] = 
 
 /* 0x801EB460 */
 /* D_801EB460 */
+PORT(const)
 Callback g_BattleEnemyCastStepHandlers[BATTLE_ENEMY_CAST_STEP_COUNT] = {
     Battle_EnemyStartCast,
     Battle_EnemyPlayCastSE,
@@ -716,6 +766,7 @@ Callback g_BattleEnemyCastStepHandlers[BATTLE_ENEMY_CAST_STEP_COUNT] = {
 
 /* 0x801EB46C */
 /* D_801EB46C */
+PORT(const)
 Callback g_BattleEnemyActionStepHandlers[BATTLE_ENEMY_ACTION_STEP_COUNT] = {
     Battle_EnemyWaitAnimNextStep,
     Battle_EnemyPayCommandAP,
@@ -724,6 +775,7 @@ Callback g_BattleEnemyActionStepHandlers[BATTLE_ENEMY_ACTION_STEP_COUNT] = {
 
 /* 0x801EB478 */
 /* D_801EB478 */
+PORT(const)
 Callback g_BattleEnemyEscapeStepHandlers[BATTLE_ENEMY_ESCAPE_STEP_COUNT] = {
     Battle_EnemyStartEscape,
     Battle_EnemyRunEscape,

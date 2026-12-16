@@ -32,6 +32,7 @@ MATCH void Battle_InitEnemies(void) {
 }
 
 /* D_800B5108 */
+PORT(const)
 Callback g_BattleLoadScriptedEncounterHandlers[BATTLE_ENC_COUNT] = {
     Battle_ScriptedEncounterNoOp,
     Boss_InstallMoguHooks,

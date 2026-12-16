@@ -293,13 +293,15 @@ static const char s_FairyMusicTitleText[FAIRY_MUSIC_SHORT_LABEL_BYTES]   = "TITL
 void Fairy_EndCommuScene(void);
 
 /* D_801D18C8 */
-Callback   g_Commu03StepHandlers[COMMU03_STEP_COUNT]        = {Fairy_RunMusicRoomOpen, Fairy_RunMusicRoomSelect,
-                                                               Fairy_RunMusicRoomClose};
+PORT(const)
+Callback g_Commu03StepHandlers[COMMU03_STEP_COUNT] = {Fairy_RunMusicRoomOpen, Fairy_RunMusicRoomSelect,
+                                                      Fairy_RunMusicRoomClose};
 /* D_801D18D4 */
-Callback   g_Commu03Step0StepHandlers[COMMU03_STEP0_COUNT]  = {Fairy_InitMusicRoom, Fairy_SlideInMusicRoom};
+PORT(const) Callback g_Commu03Step0StepHandlers[COMMU03_STEP0_COUNT] = {Fairy_InitMusicRoom, Fairy_SlideInMusicRoom};
 /* D_801D18DC */
-Callback   g_Commu03Step1StepHandlers[COMMU03_STEP1_COUNT]  = {Fairy_SelectMusicTrack, Fairy_PlayMusicTrack};
+PORT(const) Callback g_Commu03Step1StepHandlers[COMMU03_STEP1_COUNT] = {Fairy_SelectMusicTrack, Fairy_PlayMusicTrack};
 /* D_801D18E4 */
+PORT(const)
 Callback   g_Commu03Step2StepHandlers[COMMU03_STEP2_COUNT]  = {Fairy_RestoreMusicRoomBGM, Fairy_PlayRestoredBGM,
                                                                Fairy_SlideOutMusicRoom, Fairy_EndCommuScene};
 /* D_801D18F4 */

@@ -27,6 +27,7 @@ const char* g_SaveCardFullWidthDigits[SAVE_CARD_DIGIT_COUNT] = {
 };
 
 /* D_801E545C */
+PORT(const)
 Callback g_InoculationSubStepHandlers[INOCULATION_STEP_COUNT] = {
     Menu_InoculationSlideIn,  Menu_InoculationChooseMember, Menu_InoculationChooseType,  Menu_InoculationConfirm,
     Menu_InoculationSlideOut, Menu_InoculationDoneMessage,  Menu_InoculationQuitMessage, Menu_InoculationRefuseMessage,

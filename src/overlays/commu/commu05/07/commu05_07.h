@@ -52,23 +52,23 @@ extern u8   g_FairyReportCountFormat[FAIRY_REPORT_COUNT_FMT_LENGTH];
 
 /* g_EmiOverlayHeader */
 /* D_801D1950 */
-extern Callback g_Commu05StepHandlers[COMMU05_STEP_COUNT];
+extern PORT(const) Callback g_Commu05StepHandlers[COMMU05_STEP_COUNT];
 /* D_801D195C */
-extern u8       g_FairyDeathPluralLabel[FAIRY_REPORT_LABEL_LENGTH];
+extern u8  g_FairyDeathPluralLabel[FAIRY_REPORT_LABEL_LENGTH];
 /* D_801D1964 */
-extern u8       g_FairyDeathSingularLabel[FAIRY_REPORT_LABEL_LENGTH];
+extern u8  g_FairyDeathSingularLabel[FAIRY_REPORT_LABEL_LENGTH];
 /* D_801D196C */
-extern u8       g_FairyBirthPluralLabel[FAIRY_REPORT_LABEL_LENGTH];
+extern u8  g_FairyBirthPluralLabel[FAIRY_REPORT_LABEL_LENGTH];
 /* D_801D1974 */
-extern u8       g_FairyBirthSingularLabel[FAIRY_REPORT_LABEL_LENGTH];
+extern u8  g_FairyBirthSingularLabel[FAIRY_REPORT_LABEL_LENGTH];
 /* D_801D197C */
-extern u16      g_FairyUpdateMessages[FAIRY_UPDATE_MSG_COUNT][FAIRY_UPDATE_MSG_FIELDS];
+extern u16 g_FairyUpdateMessages[FAIRY_UPDATE_MSG_COUNT][FAIRY_UPDATE_MSG_FIELDS];
 /* D_801D199C */
-extern u8       g_FairyReportTopTiles[FAIRY_REPORT_EDGE_TILE_COUNT][FAIRY_REPORT_TILE_COORDS];
+extern u8  g_FairyReportTopTiles[FAIRY_REPORT_EDGE_TILE_COUNT][FAIRY_REPORT_TILE_COORDS];
 /* D_801D19BC */
-extern u8       g_FairyReportBottomTiles[FAIRY_REPORT_EDGE_TILE_COUNT][FAIRY_REPORT_TILE_COORDS];
+extern u8  g_FairyReportBottomTiles[FAIRY_REPORT_EDGE_TILE_COUNT][FAIRY_REPORT_TILE_COORDS];
 /* D_801D19DC */
-extern u8       g_FairyReportBodyTiles[FAIRY_REPORT_BODY_TILE_COUNT][FAIRY_REPORT_TILE_COORDS];
+extern u8  g_FairyReportBodyTiles[FAIRY_REPORT_BODY_TILE_COUNT][FAIRY_REPORT_TILE_COORDS];
 
 /* func_801D0C4C */
 void Fairy_CountReportPages(void);

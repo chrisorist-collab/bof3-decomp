@@ -765,10 +765,12 @@ MATCH void Battle_ClearMenuPanels(void) {
 }
 
 /* D_800B448C */
+PORT(const)
 Callback g_BattleEquipItemModeHandlers[BATTLE_EQUIP_ITEM_MODE_COUNT] = {
     Battle_SetEquipTarget, Battle_SelectEquipEnemyTarget, Battle_SelectEquipPartyTarget, Battle_ConfirmEquipItem,
     Battle_CancelEquipItem};
 /* D_800B44A0 */
+PORT(const)
 Callback g_BattleEquipCommandModeHandlers[BATTLE_EQUIP_COMMAND_MODE_COUNT] = {
     Battle_SetItemCommandTarget, Battle_ToggleEquipTargetSide, Battle_ConfirmEquipItem, Battle_CancelEquipItem};
 /* D_800B44B0 */

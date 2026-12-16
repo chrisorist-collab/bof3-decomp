@@ -139,16 +139,19 @@ u8 g_CasinoNumbersPrizes[CASINO_PRIZE_ENTRY_COUNT][CASINO_PRIZE_FIELD_COUNT] ALI
     {0x09, 0x00}
 };
 /* D_801DAD60 */
-u8       g_CasinoBlankGuess[CASINO_LABEL_LENGTH]                = {0x5C, 0x5C, 0x5C, 0x00};
+u8 g_CasinoBlankGuess[CASINO_LABEL_LENGTH] = {0x5C, 0x5C, 0x5C, 0x00};
 /* D_801DAD64 */
-u8       g_CasinoBlankScore[CASINO_LABEL_LENGTH]                = {0x5C, 0x00, 0x00, 0x00};
+u8 g_CasinoBlankScore[CASINO_LABEL_LENGTH] = {0x5C, 0x00, 0x00, 0x00};
 /* D_801DAD68 */
+PORT(const)
 Callback g_Commu02Event2StepHandlers[COMMU02_EVENT2_STEP_COUNT] = {Fairy_UpdateWordPhraseStart,
                                                                    Fairy_UpdateWordPhraseShow, Fairy_EndCommuScene};
 /* D_801DAD74 */
+PORT(const)
 Callback g_Commu02Event2Step0StepHandlers[COMMU02_EVENT2_STEP0_COUNT] = {Fairy_FadeOutForWordPhrase,
                                                                          Fairy_StartWordPhraseBGM};
 /* D_801DAD7C */
+PORT(const)
 Callback g_Commu02Event2Step1StepHandlers[COMMU02_EVENT2_STEP1_COUNT] = {
     Fairy_RollWordPhrase, Fairy_RevealWordPhrase, Fairy_WaitWordPhraseKey, Fairy_RestoreWordPhraseBGM,
     Fairy_EndWordPhraseMessage};
@@ -178,10 +181,12 @@ u8 g_WordPhrasePatterns[WORD_PHRASE_PATTERN_COUNT][WORD_PHRASE_PATTERN_FIELDS] =
     {0x03, 0x01, 0xFF},
 };
 /* D_801DADEC */
-Callback g_Commu02Event3StepHandlers[COMMU02_EVENT3_STEP_COUNT]       = {Fairy_StartEventMessage, Fairy_UpdateNameFairy,
-                                                                         Fairy_UpdateNameMember, Fairy_StartEndMessage,
-                                                                         Fairy_EndNicknameScene};
+PORT(const)
+Callback g_Commu02Event3StepHandlers[COMMU02_EVENT3_STEP_COUNT] = {Fairy_StartEventMessage, Fairy_UpdateNameFairy,
+                                                                   Fairy_UpdateNameMember, Fairy_StartEndMessage,
+                                                                   Fairy_EndNicknameScene};
 /* D_801DAE00 */
+PORT(const)
 Callback g_Commu02Event3Step1StepHandlers[COMMU02_EVENT3_STEP1_COUNT] = {
     Fairy_Confirm,           Fairy_NameFairySlideIn,        Fairy_NameFairyPick,          Fairy_NameFairyAsk,
     Fairy_NameFairySlideOut, Fairy_NameFairyWaitPickAnswer, Fairy_UpdateNameFairyConfirm, Fairy_UpdateNameFairyEntry,

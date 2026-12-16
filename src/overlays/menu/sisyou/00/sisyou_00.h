@@ -90,7 +90,7 @@ extern u8                 g_MenuMasterPanelLock;
 extern u8                 D_801D4288;
 extern u8                 g_MenuMasterScrollOffset;
 extern u8                 g_MenuMasterCursor;
-extern Callback           g_MasterMenuStepHandlers[MASTER_MENU_STEP_COUNT];
+extern PORT(const) Callback g_MasterMenuStepHandlers[MASTER_MENU_STEP_COUNT];
 
 /* func_801D0C48 */
 void Master_PartyListOpen(void);

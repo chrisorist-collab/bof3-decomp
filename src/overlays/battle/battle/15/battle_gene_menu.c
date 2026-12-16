@@ -1774,27 +1774,34 @@ u8 g_DragonFormMessageIds[DRAGON_FORM_MESSAGE_COUNT] = {0x67, 0x6D, 0x6E, 0x6F, 
                                                         0x6C, 0x68, 0x69, 0x6A, 0x6B, 0x6C, 0x6C, 0x6C, 0x6C, 0x6C,
                                                         0x6C, 0x6C, 0x6C, 0x6C, 0x6C, 0x00, 0x00, 0x00};
 /* D_800B4CAC */
+PORT(const)
 Callback g_BattleGeneStepHandlers[BATTLE_GENE_STEP_COUNT] = {Battle_UpdateGeneLoad,   Battle_OpenMenu,
                                                              Battle_UpdateGeneChoice, Battle_UpdateGeneLeftList,
                                                              Battle_UpdateGeneGrid,   Battle_UpdateGeneRightList,
                                                              Battle_UpdateGeneStep6};
 /* D_800B4CC8 */
-Callback g_BattleGeneLoadModeHandlers[BATTLE_GENE_LOAD_MODE_COUNT]     = {Battle_LoadDraArchive, Battle_EndDraLoad};
+PORT(const)
+Callback g_BattleGeneLoadModeHandlers[BATTLE_GENE_LOAD_MODE_COUNT] = {Battle_LoadDraArchive, Battle_EndDraLoad};
 /* D_800B4CD0 */
+PORT(const)
 Callback g_BattleGeneChoiceModeHandlers[BATTLE_GENE_CHOICE_MODE_COUNT] = {
     Battle_GeneChoicePick, Battle_GeneChoiceEnter, Battle_GeneChoiceClose, Battle_LoadRe2Archive, Battle_EndRe2Load};
 /* D_800B4CE4 */
+PORT(const)
 Callback g_BattleGeneLeftListModeHandlers[BATTLE_GENE_LEFT_LIST_MODE_COUNT] = {
     Battle_GeneLeftListBegin,  Battle_GeneLeftListOpen,  Battle_GeneLeftListPick, Battle_GeneLeftListOpenConfirm,
     Battle_GeneLeftListReturn, Battle_GeneLeftListApply, Battle_GeneLeftListQuit};
 /* D_800B4D00 */
+PORT(const)
 Callback g_BattleGeneGridModeHandlers[BATTLE_GENE_GRID_MODE_COUNT] = {
     Battle_GeneGridBegin, Battle_GeneGridPick, Battle_StartAbilityPose, Battle_GeneGridQuit, Battle_GeneGridEnd};
 /* D_800B4D14 */
+PORT(const)
 Callback g_BattleGeneRightListModeHandlers[BATTLE_GENE_RIGHT_LIST_MODE_COUNT] = {
     Battle_GeneRightListBegin,  Battle_GeneRightListOpen,  Battle_GeneRightListPick, Battle_GeneRightListOpenConfirm,
     Battle_GeneRightListReturn, Battle_GeneRightListApply, Battle_GeneRightListQuit};
 /* D_800B4D30 */
+PORT(const)
 Callback g_BattleGeneStep6ModeHandlers[BATTLE_GENE_EDIT_MODE_COUNT] = {
     Battle_GeneEditOpen,    Battle_GeneEditWaitSlide,    Battle_GeneEditPickRow, Battle_GeneEditConfirmPrompt,
     Battle_GeneEditCopyRow, Battle_GeneEditLeftListPick, Battle_GeneEditClose};

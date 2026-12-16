@@ -34,11 +34,11 @@ u16               Battle_GetLevelUpGain(s32 id, s32 flag);
 void              Battle_AdvanceUIModeOnPress(void);
 void              Battle_NextLevelUpMember(void);
 void              Battle_DrawBlendedLine(s16 x0, s16 y0, s16 x1, s16 y1, u8 r, u8 g, u8 b);
-extern Callback   g_BattleVictoryStepHandlers[BATTLE_VICTORY_STEP_COUNT];
-extern Callback   g_BattleVictoryExpModeHandlers[BATTLE_VICTORY_EXP_MODE_COUNT];
-extern Callback   g_BattleVictoryLevelUpModeHandlers[BATTLE_VICTORY_LEVELUP_MODES];
-extern Callback   g_BattleVictoryRewardsModeHandlers[BATTLE_VICTORY_REWARDS_MODES];
-extern char       g_BattleZennyUnitText[BATTLE_ZENNY_UNIT_TEXT_SIZE];
+extern PORT(const) Callback g_BattleVictoryStepHandlers[BATTLE_VICTORY_STEP_COUNT];
+extern PORT(const) Callback g_BattleVictoryExpModeHandlers[BATTLE_VICTORY_EXP_MODE_COUNT];
+extern PORT(const) Callback g_BattleVictoryLevelUpModeHandlers[BATTLE_VICTORY_LEVELUP_MODES];
+extern PORT(const) Callback g_BattleVictoryRewardsModeHandlers[BATTLE_VICTORY_REWARDS_MODES];
+extern char g_BattleZennyUnitText[BATTLE_ZENNY_UNIT_TEXT_SIZE];
 extern u8
     g_BattleItemIconTextures[BATTLE_ITEM_ICON_TEXTURE_COUNT]; /* item icon texture index, by Item_GetIcon result */
 
