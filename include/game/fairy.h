@@ -8,6 +8,7 @@
 #define FAIRY_JOB_COUNT            60
 #define FAIRY_JOB_STRIDE           0x8
 #define FAIRY_NAME_LENGTH          5
+#define FAIRY_STAT_COUNT           4
 #define FAIRY_ROOM_BYTES           0x40
 #define FAIRY_ROSTER_LIST_SIZE     0x14
 #define FAIRY_VILLAGE_UPDATE_COUNT 24
@@ -23,8 +24,8 @@
  * `COMMU02.EMI` at `0x2D900`; its runtime load mapping is unverified. */
 
 typedef struct Fairy {
-    u8 name[5];
-    u8 stats[4]; /* four stat bytes; the roles are unknown */
+    u8 name[FAIRY_NAME_LENGTH];
+    u8 stats[FAIRY_STAT_COUNT]; /* four stat bytes; the roles are unknown */
 } Fairy;
 
 ASSERT_SIZE(Fairy, FAIRY_STRIDE);

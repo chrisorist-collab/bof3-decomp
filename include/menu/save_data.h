@@ -12,7 +12,24 @@
 #include "scenario/state.h"
 
 /* The persistent block: 4,272 bytes. */
-#define SAVE_BLOCK_SIZE 0x10B0u
+#define SAVE_BLOCK_SIZE            0x10B0u
+#define SCRIPT_VAR_COUNT           4
+#define SCENE_EVENT_FLAG_BYTES     40
+#define BESTIARY_FLAG_WORDS        8
+#define ABILITY_FLAG_WORDS         8
+#define SEARCH_SPOT_FLAG_BYTES     0x20
+#define CHEST_FLAG_BYTES           0x20
+#define BATTLE_ABILITY_CURSOR_COLS 3
+#define BATTLE_TARGET_ROW_COUNT    6
+#define BATTLE_TARGET_COL_COUNT    4
+#define GENE_COMBO_BYTES           0x30
+#define MASTER_FLAG_BYTES          3
+#define SAVE_INPUT_MASK_COUNT      9
+#define FAIRY_GROUP_TIMER_COUNT    6
+#define FAIRY_ROOM_COUNT           16
+#define FAIRY_ROOM_SLOT_COUNT      4
+#define FAIRY_NAME_SLOT_COUNT      20
+#define FAIRY_NAME_STRIDE          6
 
 /* The Desert of Death crossing: area150 resets it on the way in, area189 runs it on every step. */
 typedef struct DesertCrossing {
@@ -73,8 +90,8 @@ typedef struct SaveData {
     /* 0x018 */ u8              unk_18[2];
     /* 0x01A */ u8              casino_payout_set; /* g_CasinoPayoutSet */
     /* 0x01B */ u8              unk_1B[5];
-    /* 0x020 */ u8              script_vars[4]; /* a copy of g_ScriptVars[0..3] */
-    /* 0x024 */ u16             area_id;        /* the area the save resumes in */
+    /* 0x020 */ u8              script_vars[SCRIPT_VAR_COUNT]; /* a copy of g_ScriptVars[0..3] */
+    /* 0x024 */ u16             area_id;                       /* the area the save resumes in */
     /* 0x026 */ u8              unk_26;
     /* 0x027 */ u8              entry_facing;
     /* 0x028 */ u32             entry_x; /* the party position in the area, 16.16 */
@@ -94,17 +111,17 @@ typedef struct SaveData {
     /* 0x07F */ u8              unk_7F[0x11];
     /* 0x090 */ Character       characters[CHAR_INDEX_COUNT];
     /* 0x5B0 */ u8  scene_flag_rows[SCENARIO_COUNT][SCENE_FLAG_ROW_BYTES]; /* the flag bits of each scenario */
-    /* 0x650 */ u8  scene_event_flags[40];
+    /* 0x650 */ u8  scene_event_flags[SCENE_EVENT_FLAG_BYTES];
     /* 0x678 */ u32 zenny;
     /* 0x67C */ DesertCrossing   desert;
     /* 0x680 */ PartyOrders      party;
-    /* 0x688 */ u32              encountered_enemies[8]; /* D_80144F60 */
-    /* 0x6A8 */ u32              learned_abilities[8];
-    /* 0x6C8 */ u32              identified_enemies[8];
+    /* 0x688 */ u32              encountered_enemies[BESTIARY_FLAG_WORDS]; /* D_80144F60 */
+    /* 0x6A8 */ u32              learned_abilities[ABILITY_FLAG_WORDS];
+    /* 0x6C8 */ u32              identified_enemies[BESTIARY_FLAG_WORDS];
     /* 0x6E8 */ GameClock        play_clock;
-    /* 0x6EC */ u8               search_spot_flags[0x20]; /* D_80144FC4 */
+    /* 0x6EC */ u8               search_spot_flags[SEARCH_SPOT_FLAG_BYTES]; /* D_80144FC4 */
     /* 0x70C */ u8               fish_best_catch[FISHING_RECORD_COUNT];
-    /* 0x72C */ u8               chest_flags[0x20]; /* D_80145004 */
+    /* 0x72C */ u8               chest_flags[CHEST_FLAG_BYTES]; /* D_80145004 */
     /* 0x74C */ u8               emi_loaded_character_index;
     /* 0x74D */ u8               game_flags; /* D_80145025 */
     /* 0x74E */ FishingEquipment fishing_equipment;
@@ -125,34 +142,34 @@ typedef struct SaveData {
     /* 0xC15 */ u8              unk_C15[5];
     /* 0xC1A */ u8              world_banner_state;   /* D_801454F2 */
     /* 0xC1B */ u8              master_battle_streak; /* Fahl's 30-battle streak without resting at an inn */
-    /* 0xC1C */ u8              battle_ability_cursors[PARTY_SLOT_COUNT][3]; /* D_801454F4 */
-    /* 0xC25 */ u8              battle_item_category;                        /* D_801454FD */
-    /* 0xC26 */ u8              battle_item_page;                            /* D_801454FE */
-    /* 0xC27 */ u8              battle_item_cursor;                          /* D_801454FF */
-    /* 0xC28 */ u8              battle_target_rows[6][4];
-    /* 0xC40 */ u8              gene_combos[0x30]; /* D_80145518 */
-    /* 0xC70 */ u32             found_genes;       /* bit n set: the dragon gene of picker cell n is found (18 genes) */
-    /* 0xC74 */ u8              masters_met[3];    /* D_8014554C */
-    /* 0xC77 */ u8              masters_apprenticed[3]; /* D_8014554F */
+    /* 0xC1C */ u8              battle_ability_cursors[PARTY_SLOT_COUNT][BATTLE_ABILITY_CURSOR_COLS]; /* D_801454F4 */
+    /* 0xC25 */ u8              battle_item_category;                                                 /* D_801454FD */
+    /* 0xC26 */ u8              battle_item_page;                                                     /* D_801454FE */
+    /* 0xC27 */ u8              battle_item_cursor;                                                   /* D_801454FF */
+    /* 0xC28 */ u8              battle_target_rows[BATTLE_TARGET_ROW_COUNT][BATTLE_TARGET_COL_COUNT];
+    /* 0xC40 */ u8              gene_combos[GENE_COMBO_BYTES]; /* D_80145518 */
+    /* 0xC70 */ u32             found_genes; /* bit n set: the dragon gene of picker cell n is found (18 genes) */
+    /* 0xC74 */ u8              masters_met[MASTER_FLAG_BYTES];         /* D_8014554C */
+    /* 0xC77 */ u8              masters_apprenticed[MASTER_FLAG_BYTES]; /* D_8014554F */
     /* 0xC7A */ u8              unk_C7A[2];
     /* 0xC7C */ GameClock       celerity_timer;
     /* 0xC80 */ GameClock       bonebreak_timer;
     /* 0xC84 */ u8              unk_C84[0x1C];
     /* 0xCA0 */ SaveSlotSummary summary;
-    /* 0xCBC */ u16             input_masks[9];
+    /* 0xCBC */ u16             input_masks[SAVE_INPUT_MASK_COUNT];
     /* 0xCCE */ u8              unk_CCE[2];
-    /* 0xCD0 */ u32             fairy_group_timers[6]; /* D_801455A8..D_801455BC */
-    /* 0xCE8 */ u16             fairy_visited_area_id; /* D_801455C0 */
-    /* 0xCEA */ s8              fairy_count;           /* fairies living in the village */
-    /* 0xCEB */ u8              fairy_job_progress;    /* the village job step; the copy shop opens at 0xA */
+    /* 0xCD0 */ u32             fairy_group_timers[FAIRY_GROUP_TIMER_COUNT]; /* D_801455A8..D_801455BC */
+    /* 0xCE8 */ u16             fairy_visited_area_id;                       /* D_801455C0 */
+    /* 0xCEA */ s8              fairy_count;                                 /* fairies living in the village */
+    /* 0xCEB */ u8              fairy_job_progress; /* the village job step; the copy shop opens at 0xA */
     /* 0xCEC */ u8              fairy_culture;      /* the village culture level; the fairy code tests it against 7 */
     /* 0xCED */ u8              fairy_job_sum;      /* D_801455C5 */
     /* 0xCEE */ u8              fairy_job_target;   /* D_801455C6 */
     /* 0xCEF */ u8              fairy_return_armed; /* D_801455C7 */
     /* 0xCF0 */ FairyJob        fairy_jobs[FAIRY_JOB_COUNT];
-    /* 0xED0 */ u8              fairy_rooms[16][4];
+    /* 0xED0 */ u8              fairy_rooms[FAIRY_ROOM_COUNT][FAIRY_ROOM_SLOT_COUNT];
     /* 0xF10 */ u8              unk_F10[4];
-    /* 0xF14 */ u8              fairy_names[20][6]; /* D_801457EC */
+    /* 0xF14 */ u8              fairy_names[FAIRY_NAME_SLOT_COUNT][FAIRY_NAME_STRIDE]; /* D_801457EC */
     /* 0xF8C */ u8              unk_F8C[0x124];
 } SaveData;
 

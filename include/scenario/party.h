@@ -12,8 +12,8 @@
 #define PARTY_FIELD_ORDER_BASE       0x80144F5Au
 #define PARTY_BATTLE_ORDER_BASE      0x80144F5Du
 
-#define PARTY_SLOT_COUNT             3
 #define FORMATION_COUNT              10
+#define FORMATION_NAME_LENGTH        7
 #define FORMATION_ARROW_VERTEX_COUNT 3
 
 /*
@@ -40,7 +40,7 @@ static inline void Menu_SwapEntries(u8* first, u8* second) {
 /* One party formation: its name as the formation menu prints it (the length is what centres it) and the screen
  * offset of each party member from the formation origin. */
 typedef struct FormationLayout {
-    char name[7];
+    char name[FORMATION_NAME_LENGTH];
     u8   name_length;
     Pos2 offsets[PARTY_SLOT_COUNT];
 } FormationLayout;

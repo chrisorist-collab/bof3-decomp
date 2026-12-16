@@ -18,7 +18,7 @@ GameState g_Game;
 BattleState g_Battle;
 SaveData g_SaveData;
 Stats g_BattleCalcStats[2];
-EnemyBattler g_BattleEnemyBattlers[1];
+EnemyBattler g_BattleEnemyBattlers[BATTLE_ENEMY_SLOT_COUNT];
 const u8 g_CharSlot[12];
 
 u8 Battle_SlotIsBlocked(u32 slot) { return slot == 1; }

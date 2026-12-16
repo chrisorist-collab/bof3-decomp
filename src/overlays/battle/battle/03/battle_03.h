@@ -29,7 +29,7 @@
 #define BATTLE_AGILITY_TIER_COUNT       4
 #define BATTLE_AGILITY_ROLL_COUNT       16
 #define BATTLE_MESSAGE_QUEUE_COUNT      16
-#define BATTLE_ENEMY_SLOT_COUNT         8
+/* BATTLE_ENEMY_SLOT_COUNT lives in include/battle/records.h. */
 #define BATTLE_TURN_RANK_MAX            22
 #define BATTLE_ENEMY_AI_HANDLER_COUNT   63
 #define BATTLE_CORNER_TILE_UV_BYTES     16

@@ -237,7 +237,7 @@ extern u8              g_BattleMessageWriteIndex;
 void Battle_ShowMessage(PartyMember* member);
 
 /* Queued-slot records at g_BattleEffects (stride 0x78). */
-#define BATTLE_EFFECT_COUNT 48
+/* BATTLE_EFFECT_COUNT lives in include/battle/records.h. */
 
 /* D_801ED9B0 */
 extern PanelOwner g_BattleEnemyMessages[BATTLE_ENEMY_MESSAGE_MAX];

@@ -158,6 +158,9 @@ typedef union PartyMemberArg {
 
 ASSERT_SIZE(PartyMemberArg, 1);
 
+#define BATTLER_VAR_COUNT             6
+#define BATTLER_STAT_MULTIPLIER_COUNT 8
+
 /* The shared 0x74-byte visual and task prefix of PartyMember, EnemyBattler and BattleEffect. */
 typedef struct Battler {
     TaskHeader          header; /* 0x00 */
@@ -170,7 +173,7 @@ typedef struct Battler {
     PartyMemberArg      arg;    /* +0x09 */
     u8                  timer;  /* +0x0A */
     BattlerParam        param;  /* +0x0B */
-    s32                 vars[6];
+    s32                 vars[BATTLER_VAR_COUNT];
     u8                  active_flags;
     u8                  sheet_page;
     u8                  sheet_row;
@@ -220,15 +223,16 @@ typedef struct PartyMember {
     PartyMemberArg     arg;    /* +0x09 */
     u8                 timer;  /* +0x0A frame counter */
     BattlerParam       param;
-    s32 vars[6]; /* +0x0C the cells of the routine that owns the task; each routine uses them for its own purpose */
-    u8  active_flags;
-    u8  sheet_page;
-    u8  sheet_row;
-    u8  clut_select;
-    u8  palette_8bit;
-    s8  draw_layer;                     /* +0x29 the byte both overlays read */
-    s8  mirror;                         /* +0x2A the byte both overlays read */
-    s8  rotation;                       /* +0x2B the byte both overlays read */
+    s32                vars
+        [BATTLER_VAR_COUNT]; /* +0x0C the cells of the routine that owns the task; each routine uses them for its own purpose */
+    u8                  active_flags;
+    u8                  sheet_page;
+    u8                  sheet_row;
+    u8                  clut_select;
+    u8                  palette_8bit;
+    s8                  draw_layer;     /* +0x29 the byte both overlays read */
+    s8                  mirror;         /* +0x2A the byte both overlays read */
+    s8                  rotation;       /* +0x2B the byte both overlays read */
     ScreenCoord         script_section; /* +0x2C the halfword both overlays read */
     ScreenCoord         screen_x;       /* +0x2E the field overlays read it signed */
     ScreenCoord         screen_y;       /* +0x30 the field overlays read it signed */
@@ -261,7 +265,7 @@ typedef struct PartyMember {
 
     /* +0x12C battle clears all eight cells when the battler falls; the field names two of them */
     union {
-        u8             stat_multipliers[8];
+        u8             stat_multipliers[BATTLER_STAT_MULTIPLIER_COUNT];
         FieldEntryGate field;
     } status;
 
@@ -328,7 +332,7 @@ ASSERT_SIZE(PartyGatherState, 0x0C);
 /* The game's party state (D_80145E90): the three party members, the one the running mode points at, the party
  * size and order, the game and walk flags, the party-gather state and the indicator base position. */
 typedef struct GameState {
-    /* 0x000 */ PartyMember  members[3];
+    /* 0x000 */ PartyMember  members[PARTY_SLOT_COUNT];
     /* 0x3C0 */ PartyMember* current; /* field and battle code point it at one of members */
     /* 0x3C4 */ u8           party_size;
     /* 0x3C5 */ u8           battle_order;    /* party order command list applied when play resumes */
@@ -367,7 +371,7 @@ ASSERT_PSX_SIZE(BattlePlayerDamageStatus, 0x140);
 
 /* FAKE: the members of g_Game as globals of their own. A function that touches one of them beside other globals
  * matches only when the compiler sees a separate symbol for it, and some sites read it through another width. */
-FAKE_ALIAS_DECL(PartyMember g_BattlePartyBattlers[3]);
+FAKE_ALIAS_DECL(PartyMember g_BattlePartyBattlers[PARTY_SLOT_COUNT]);
 FAKE_ALIAS_DECL(PartyMember* g_GameState);
 FAKE_ALIAS_DECL(u8 g_PartySize);
 FAKE_ALIAS_DECL(u16 g_GameFlags);

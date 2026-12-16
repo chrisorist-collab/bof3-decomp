@@ -363,6 +363,6 @@ typedef enum AbilityId {
 } AbilityId;
 
 /* D_801CA70C */
-extern volatile Ability g_Abilities[];
+extern volatile Ability g_Abilities[ABILITY_COUNT];
 
 #endif

@@ -29,10 +29,10 @@ u8 Battle_SlotIsBlocked(u32 slot) {
 }
 
 GameState g_Game;
-volatile Ability g_Abilities[16];
+volatile Ability g_Abilities[ABILITY_COUNT];
 BattleState g_Battle;
 SaveData g_SaveData;
-EnemyBattler g_BattleEnemyBattlers[6];
+EnemyBattler g_BattleEnemyBattlers[BATTLE_ENEMY_SLOT_COUNT];
 u8 g_BattleAIActionSlots[36];
 EnemyBattler* g_BattleCurrentEnemy;
 u8 Battle_CheckInfluenceTarget(u8 slot) { (void)slot; return 1; }

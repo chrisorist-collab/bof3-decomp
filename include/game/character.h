@@ -296,11 +296,11 @@ DECOMP_STATIC_ASSERT(Character_base_reprisal_chance, DECOMP_OFFSETOF(Character, 
 typedef struct CharacterRoster {
     u8 window_style; /* 0x00: the last argument of UI_WindowDraw */
     u8 pad_01[0x15];
-    u8 records[8][PARTY_RECORD_STRIDE]; /* 0x16: the Character rows */
+    u8 records[CHAR_INDEX_COUNT][PARTY_RECORD_STRIDE]; /* 0x16: the Character rows */
 } CharacterRoster;
 
 ASSERT_OFFSET(CharacterRoster, records, CHARACTER_BLOCK_RECORDS);
-ASSERT_SIZE(CharacterRoster, CHARACTER_BLOCK_RECORDS + 8 * PARTY_RECORD_STRIDE);
+ASSERT_SIZE(CharacterRoster, CHARACTER_BLOCK_RECORDS + CHAR_INDEX_COUNT * PARTY_RECORD_STRIDE);
 
 /* Master skill grant: level threshold and the ability id taught. */
 typedef struct MasterSkill {

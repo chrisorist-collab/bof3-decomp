@@ -30,7 +30,7 @@ u8 Battle_SlotIsBlocked(u32 slot) {
 
 BattleState g_Battle;
 GameState g_Game;
-volatile Ability g_Abilities[32];
+volatile Ability g_Abilities[ABILITY_COUNT];
 u16 D_800B50EC[2][7];
 u8 D_801C90ED[256];
 
@@ -106,7 +106,7 @@ u8 Battle_SlotIsBlocked(u32 slot) { return (u8)((s_blocked_mask & (1u << slot)) 
 BattleState g_Battle;
 GameState g_Game;
 EnemyBattler g_BattleEnemyBattlers[8];
-volatile Ability g_Abilities[32];
+volatile Ability g_Abilities[ABILITY_COUNT];
 volatile u8 g_BattleRecallAbilities[32];
 volatile u8 g_BattleMagicShuffleAbilities[32];
 BattleAction s_action;

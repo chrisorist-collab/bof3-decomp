@@ -29,10 +29,13 @@ typedef enum ThreadState {
 
 /* The bytes SYS_ClearCurrentThread clears before a registered entry runs: eight halfwords ending at
  * 0x18 + 0xE and the 16-byte run at 0x28 of the work area. */
+#define THREAD_CLEAR_HALFWORD_COUNT 8
+#define THREAD_CLEAR_BYTE_COUNT     0x10
+
 typedef struct ThreadClear {
     u8             pad_00[0x18];
-    /* 0x18 */ u16 halfword[8];
-    /* 0x28 */ u8  byte[0x10];
+    /* 0x18 */ u16 halfword[THREAD_CLEAR_HALFWORD_COUNT];
+    /* 0x28 */ u8  byte[THREAD_CLEAR_BYTE_COUNT];
 } ThreadClear;
 
 ASSERT_OFFSET(ThreadClear, halfword, 0x18);
@@ -130,6 +133,6 @@ ASSERT_PSX_OFFSET(Thread, tail, 0x48);
 ASSERT_PSX_SIZE(Thread, SYS_THREAD_SIZE);
 
 /* D_80143B40 */
-extern Thread g_SysThreads[]; /* four threads, 0x80 bytes each */
+extern Thread g_SysThreads[SYS_THREAD_COUNT]; /* four threads, 0x80 bytes each */
 
 #endif

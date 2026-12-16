@@ -30,6 +30,8 @@
 /* The record's size, its stride in the table and the table's row count. */
 #define ACTOR_SIZE            sizeof(Actor)
 #define ACTOR_COUNT           30
+#define ACTOR_VAR_COUNT       4
+#define ACTOR_ARG_COUNT       2
 
 /* Ask whether a work row is live: the update walks only rows with the in-use bit set. */
 #define ACTOR_IN_USE(actor)   (((actor).header.flags & ACTOR_FLAG_IN_USE) != 0)
@@ -188,24 +190,24 @@ ASSERT_SIZE(ActorRole, 1);
 typedef struct Actor {
     TaskHeader header; /* 0x00 */
     /* The scratch of the routine that owns the actor; each routine uses it for its own purpose. */
-    u8         vars[4];      /* 0x03 */
-    u8         option_flags; /* 0x07 - ActorOptionFlags */
-    u8         direction;    /* 0x08 - the 1-based direction the actor faces; walk and draw scripts index by it */
-    u8         timer;        /* 0x09 - counted up or down by the area step handlers */
-    u8         counter;      /* 0x0A */
-    ActorRole  param;        /* 0x0B */
-    Vec3S32    vel;          /* 0x0C added to x, y and z each step; z is the signed vertical speed */
+    u8         vars[ACTOR_VAR_COUNT]; /* 0x03 */
+    u8         option_flags;          /* 0x07 - ActorOptionFlags */
+    u8         direction; /* 0x08 - the 1-based direction the actor faces; walk and draw scripts index by it */
+    u8         timer;     /* 0x09 - counted up or down by the area step handlers */
+    u8         counter;   /* 0x0A */
+    ActorRole  param;     /* 0x0B */
+    Vec3S32    vel;       /* 0x0C added to x, y and z each step; z is the signed vertical speed */
     /* The two arguments the spawner gives the routine that owns the actor, beside the scratch cells vars[4] (commu00: the party actor to sit on and the offset row). */
-    s32        args[2];      /* 0x18 */
-    s32        gravity;      /* 0x20 added to vz each step */
-    u8         active_flags; /* 0x24 - ActorActiveFlags; bit 0x40 marks a usable row */
-    u8         sheet_page;   /* 0x25 - sprite: texture page of the sheet (Party_MemberLoadSprite) */
-    u8         sheet_row;    /* 0x26 - sprite: sheet row in the page; Party_MemberRemove stores other values */
-    u8         clut_select;  /* 0x27 - sprite: CLUT selector (Area_BuildClut); battle number actors keep the
+    s32        args[ACTOR_ARG_COUNT]; /* 0x18 */
+    s32        gravity;               /* 0x20 added to vz each step */
+    u8         active_flags;          /* 0x24 - ActorActiveFlags; bit 0x40 marks a usable row */
+    u8         sheet_page;            /* 0x25 - sprite: texture page of the sheet (Party_MemberLoadSprite) */
+    u8         sheet_row;             /* 0x26 - sprite: sheet row in the page; Party_MemberRemove stores other values */
+    u8         clut_select;           /* 0x27 - sprite: CLUT selector (Area_BuildClut); battle number actors keep the
                                 *        value they draw here */
-    u8         palette_8bit; /* 0x28 - sprite: palette type, nonzero draws 8-bit (Area_BuildClut) */
-    u8         draw_layer;   /* 0x29 - the ordering-table layer GFX_AddPrim files its primitives in */
-    u8         mirror;       /* 0x2A - sprite: mirror flag, 0 or 1 (Area_DrawObjectSprite) */
+    u8         palette_8bit;          /* 0x28 - sprite: palette type, nonzero draws 8-bit (Area_BuildClut) */
+    u8         draw_layer;            /* 0x29 - the ordering-table layer GFX_AddPrim files its primitives in */
+    u8         mirror;                /* 0x2A - sprite: mirror flag, 0 or 1 (Area_DrawObjectSprite) */
     u8 rotation; /* 0x2B - sprite: row of g_SpriteCellRotations that Area_AddGridActor reads (3 entries per row) */
     u16 script_section; /* 0x2C - the section of g_Scripts the actor's script_record is looked up in; AreaActorDef.script_section is copied here */
     u16 screen_x;       /* 0x2E - HUD banner and marker screen x */
@@ -280,43 +282,43 @@ ASSERT_PSX_SIZE(Actor, 0x98);
 
 /* The shared 0x74-byte actor prefix used by Actor and ScrollActor. */
 typedef struct ActorBase {
-    TaskHeader      header;            /* 0x00 */
-    u8              vars[4];           /* 0x03 */
-    u8              option_flags;      /* 0x07 */
-    u8              direction;         /* 0x08 */
-    u8              timer;             /* 0x09 */
-    u8              counter;           /* 0x0A */
-    ActorRole       param;             /* 0x0B */
-    Vec3S32         vel;               /* 0x0C */
-    s32             args[2];           /* 0x18 */
-    s32             gravity;           /* 0x20 */
-    u8              active_flags;      /* 0x24 */
-    u8              sheet_page;        /* 0x25 */
-    u8              sheet_row;         /* 0x26 */
-    u8              clut_select;       /* 0x27 */
-    u8              palette_8bit;      /* 0x28 */
-    u8              draw_layer;        /* 0x29 */
-    u8              mirror;            /* 0x2A */
-    u8              rotation;          /* 0x2B */
-    u16             script_section;    /* 0x2C */
-    u16             screen_x;          /* 0x2E */
-    s16             screen_y;          /* 0x30 */
-    s16             sort_key;          /* 0x32 */
-    WorldPos        pos;               /* 0x34 */
-    SpriteScale     scale;             /* 0x40 */
-    u8              scale_flag;        /* 0x48 */
-    u8              script_step_count; /* 0x49 */
-    u8              anim_delay;        /* 0x4A */
-    u8              script_record;     /* 0x4B */
-    void*           sprite_section;    /* 0x4C */
-    u8*             script;            /* 0x50 */
-    ActorRange      range_54;          /* 0x54 */
-    u16             script_pc;         /* 0x58 */
-    u16             frame_cells;       /* 0x5A */
-    ActorTint       tint;              /* 0x5C */
-    s32             screen_depth;      /* 0x60 */
-    Angle3          angle;             /* 0x64 */
-    ActorVoiceFlags voice_flags;       /* 0x70 */
+    TaskHeader      header;                /* 0x00 */
+    u8              vars[ACTOR_VAR_COUNT]; /* 0x03 */
+    u8              option_flags;          /* 0x07 */
+    u8              direction;             /* 0x08 */
+    u8              timer;                 /* 0x09 */
+    u8              counter;               /* 0x0A */
+    ActorRole       param;                 /* 0x0B */
+    Vec3S32         vel;                   /* 0x0C */
+    s32             args[ACTOR_ARG_COUNT]; /* 0x18 */
+    s32             gravity;               /* 0x20 */
+    u8              active_flags;          /* 0x24 */
+    u8              sheet_page;            /* 0x25 */
+    u8              sheet_row;             /* 0x26 */
+    u8              clut_select;           /* 0x27 */
+    u8              palette_8bit;          /* 0x28 */
+    u8              draw_layer;            /* 0x29 */
+    u8              mirror;                /* 0x2A */
+    u8              rotation;              /* 0x2B */
+    u16             script_section;        /* 0x2C */
+    u16             screen_x;              /* 0x2E */
+    s16             screen_y;              /* 0x30 */
+    s16             sort_key;              /* 0x32 */
+    WorldPos        pos;                   /* 0x34 */
+    SpriteScale     scale;                 /* 0x40 */
+    u8              scale_flag;            /* 0x48 */
+    u8              script_step_count;     /* 0x49 */
+    u8              anim_delay;            /* 0x4A */
+    u8              script_record;         /* 0x4B */
+    void*           sprite_section;        /* 0x4C */
+    u8*             script;                /* 0x50 */
+    ActorRange      range_54;              /* 0x54 */
+    u16             script_pc;             /* 0x58 */
+    u16             frame_cells;           /* 0x5A */
+    ActorTint       tint;                  /* 0x5C */
+    s32             screen_depth;          /* 0x60 */
+    Angle3          angle;                 /* 0x64 */
+    ActorVoiceFlags voice_flags;           /* 0x70 */
 } ActorBase;
 
 ASSERT_OFFSET(ActorBase, direction, 0x08);

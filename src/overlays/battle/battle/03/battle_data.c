@@ -286,7 +286,7 @@ volatile s8 g_BattleEnemyAgilityRolls[BATTLE_AGILITY_TIER_COUNT][BATTLE_AGILITY_
 
 /* 0x801EAF88 */
 /* D_801EAF88 */
-volatile u8 g_BattleLevelThresholds[12] = {
+volatile u8 g_BattleLevelThresholds[BATTLE_SIDE_COUNT * BATTLE_LEVEL_THRESHOLD_COUNT] = {
     0x10, 0x24, 0x40, 0x63, 0x63, 0x63, 0x08, 0x10, 0x20, 0x30, 0x63, 0x63,
 };
 

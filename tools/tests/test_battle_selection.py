@@ -18,7 +18,7 @@ static ScratchPad g_ScratchPad;
 #include "overlays/battle/battle/15/battle_selection_effects.c"
 
 GameState g_Game;
-EnemyBattler g_BattleEnemyBattlers[1];
+EnemyBattler g_BattleEnemyBattlers[BATTLE_ENEMY_SLOT_COUNT];
 PartyMember* g_BattleEffectBattler;
 u8* g_GfxPrimCursor;
 void Battle_ProjectRange(void) {}

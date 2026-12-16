@@ -24,6 +24,7 @@
 #define ACTOR_SLOT_COUNT               20
 
 /* Lengths of the arrays inside the records. */
+#define PARTY_SLOT_COUNT               3
 #define CHARACTER_NAME_LENGTH          5
 #define ITEM_NAME_LENGTH               12
 #define ABILITY_NAME_LENGTH            12
