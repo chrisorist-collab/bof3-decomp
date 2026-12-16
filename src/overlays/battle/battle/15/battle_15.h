@@ -554,7 +554,6 @@ FAKE_ALIAS_DECL(u8 D_801454FD); /* plain: Battle_SelectItem stores it outside th
 FAKE_ALIAS_DECL(volatile u8 D_801454FE);
 FAKE_ALIAS_DECL(volatile u8 D_801454FF);
 /* D_80145500 */
-FAKE_ALIAS_DECL(u8 D_8014551B);
 /* D_80145FB4 and D_80145FB8 live in include/game/state.h. */
 /* FAKE: g_Battle.ui_step as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(volatile u8 g_BattleUIStep);
@@ -576,36 +575,21 @@ FAKE_ALIAS_DECL(s16 D_801485CA);
 FAKE_ALIAS_DECL(u8* D_801485D8);
 FAKE_ALIAS_DECL(volatile u16 D_801485EC);
 FAKE_ALIAS_DECL(s16 D_801485EE);
-FAKE_ALIAS_DECL(volatile u8 D_8014862F);
 FAKE_ALIAS_DECL(volatile u8 g_MenuSelectValue);
-extern u8                        D_80148656;
+extern u8   D_80148656;
 /* Proven game-RAM base for battle state (0x80140000). Battle_ResetPartyStats already
  * references it through a local extern of this exact type. */
 /* Handle ring slot array: one u32 per 8-byte record (Battle_GeneEditPickRow writes
  * g_BattleMessages[(g_BattleMessageWriteIndex - 1) & 0xF].text). */
-extern u8*                       g_ItemCategoryIds[];
-extern u8*                       g_ItemCategoryCounts[];
-extern char                      g_MenuInventoryCountFormat[];
-extern u8                        D_801C90ED[];
-extern u8                        D_801CAF13;
-extern u32                       D_801EB082;
+extern u8*  g_ItemCategoryIds[];
+extern u8*  g_ItemCategoryCounts[];
+extern char g_MenuInventoryCountFormat[];
+/* D_801CAF13: g_Abilities[ABILITY_QUAKE].power as a direct symbol for Battle_UseAngler. */
+FAKE_ALIAS_DECL(u8 g_QuakeAbilityPower);
 /* D_801EBEF0 */
 extern BattleStatDisplayTemplate g_BattleStatDisplayTemplate;
-/* Battler base halfwords, one u16 per 0x118-byte enemy record. */
-extern u8                        D_801EBEFA; /* Nine-slot affinity mirror in the high battle block. */
-extern u8                        D_801EBEFB;
-extern u8                        D_801EBEFC;
-extern u8                        D_801EBEFD;
-extern u8                        D_801EBEFE;
-extern u8                        D_801EBEFF;
-extern u8                        D_801EBF00;
-extern u8                        D_801EBF01;
-extern u8                        D_801EBF02;
-/* The status words paired with the alternate local work entries (stride 0x140). */
-extern volatile s16              D_801EC2EE;
-extern volatile u16              D_801EC2F2;
-extern volatile u16              D_801EC30C;
-extern volatile u16              D_801EC312;
+/* D_801EC30C: volatile direct-address view of g_BattleCalcStats[1].power. */
+FAKE_ALIAS_DECL(volatile u16 g_BattleCalcAttackerPower);
 
 /* The battle program's handler tables call these functions. */
 /* func_80097FE8 */

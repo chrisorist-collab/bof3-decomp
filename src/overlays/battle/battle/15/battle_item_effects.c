@@ -20,7 +20,7 @@ MATCH void Battle_ApplyQueuedHit(void) {
         if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
             if (g_Game.members[g_Battle.active_battler].u.turn.action_flags.value & BATTLER_ACTION_MEDITATION) {
                 {
-                    volatile u16* p = &D_801EC312;
+                    volatile u16* p = &g_BattleCalcStats[1].intelligence;
                     *p              = *p * (g_Game.members[g_Battle.active_battler].meditation_counter + 1);
                 }
                 g_Game.members[g_Battle.active_battler].meditation_counter = 0;
@@ -28,7 +28,7 @@ MATCH void Battle_ApplyQueuedHit(void) {
             }
         } else if (ENEMY_COMBATANT(g_Battle.active_battler).turn.action_flags.value & BATTLER_ACTION_MEDITATION) {
             {
-                volatile u16* p = &D_801EC312;
+                volatile u16* p = &g_BattleCalcStats[1].intelligence;
                 *p              = *p * (ENEMY_COMBATANT(g_Battle.active_battler).meditation_counter + 1);
             }
             ENEMY_COMBATANT(g_Battle.active_battler).meditation_counter = 0;
@@ -171,16 +171,16 @@ MATCH static void Battle_CastNueStomp(void) {
         enemy_index = battler - 3u;
         value       = g_BattleEnemyBattlers[enemy_index].stats.power;
     }
-    D_801EC30C = value;
+    g_BattleCalcAttackerPower = value;
     switch
         RANDOM_MASK(3) {
             case 0: {
-                u16* cell = (u16*)&D_801EC30C;
+                u16* cell = (u16*)&g_BattleCalcAttackerPower;
                 *cell     = (*cell >> 1);
                 break;
             }
             case 3: {
-                volatile u16* cell = &D_801EC30C;
+                volatile u16* cell = &g_BattleCalcAttackerPower;
                 u16           half = *cell;
                 *cell              = half + (half >> 1);
                 break;

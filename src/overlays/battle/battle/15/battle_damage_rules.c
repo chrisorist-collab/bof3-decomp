@@ -22,11 +22,11 @@ MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u
     s32 rule_mask;
     s16 element_mod;
     u32 roll;
-    rate_scale = D_801EC312;
+    rate_scale = g_BattleCalcStats[1].intelligence;
     scale      = (rate_scale + 100) * 100;
     damage     = (base_value * scale) / 100u;
 
-    rate_variance = D_801EC2F2;
+    rate_variance = g_BattleCalcStats[0].intelligence;
     multiplier    = PERCENT_FULL - (rate_variance / 5);
     if (multiplier < 50) {
         multiplier = 50;
@@ -220,7 +220,7 @@ MATCH s32 Battle_CalcHeal(u8 unused, u8 battler_index) {
     s32 scale;
     s32 damage;
 
-    rate   = D_801EC312 + 100;
+    rate   = g_BattleCalcStats[1].intelligence + 100;
     power  = g_Abilities[g_Battle.action_id].power;
     scale  = rate * 100;
     damage = (power * scale) / 100u;
@@ -481,12 +481,12 @@ MATCH u8 Battle_RollElementHit(u8 battler_index, u8 selection_type, u16 input_ma
     s16 temp;
     u8  ret;
 
-    roll_seed = LOHU(D_801EC312);
+    roll_seed = LOHU(g_BattleCalcStats[1].intelligence);
     threshold = (roll_seed / 5) + BATTLE_HIT_THRESHOLD_BASE;
     if (threshold >= BATTLE_HIT_THRESHOLD_MAX + 1) {
         threshold = BATTLE_HIT_THRESHOLD_MAX;
     }
-    rate = LOHU(D_801EC2F2);
+    rate = LOHU(g_BattleCalcStats[0].intelligence);
     rate = BATTLE_HIT_RATE_BASE - (rate / 5);
     CLAMP_MIN(rate, BATTLE_HIT_RATE_MIN);
     temp = Battle_GetElementResistance((selection_type & BYTE_MASK), (input_mask & ELEM_ALL));
@@ -515,12 +515,12 @@ MATCH u8 Battle_RollStatusHit(u8 battler_index, u8 selection_type) {
     s16 temp;
     u8  ret;
 
-    roll_seed = LOHU(D_801EC312);
+    roll_seed = LOHU(g_BattleCalcStats[1].intelligence);
     threshold = (roll_seed / 5) + BATTLE_HIT_THRESHOLD_BASE;
     if (threshold >= BATTLE_HIT_THRESHOLD_MAX + 1) {
         threshold = BATTLE_HIT_THRESHOLD_MAX;
     }
-    rate = LOHU(D_801EC2F2);
+    rate = LOHU(g_BattleCalcStats[0].intelligence);
     rate = BATTLE_HIT_RATE_BASE - (rate / 5);
     CLAMP_MIN(rate, BATTLE_HIT_RATE_MIN);
     temp = Battle_GetElementResistance((selection_type & BYTE_MASK), ELEM_STATUS);

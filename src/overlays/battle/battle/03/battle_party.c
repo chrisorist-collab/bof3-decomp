@@ -489,7 +489,7 @@ MATCH void Battle_PartyDamageStart(void) {
     g_BattleCalcStats[0]                 = g_Game.current->chr.stats;
     stats_work                           = g_Game.current;
     if (HAS_STATUS(*stats_work, STATUS_EGG)) {
-        D_801EC2EE = 1;
+        g_BattleCalcStats[0].defense = 1;
     }
     if (stats_work->u.turn.damage_flags.value & BATTLER_DAMAGE_EXAMINING) {
         D_801EC303 = (D_801EC303 + 25 >= 100) ? 100 : D_801EC303 + 25;

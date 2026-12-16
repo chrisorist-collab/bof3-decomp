@@ -331,8 +331,8 @@ MATCH void Battle_PlayActionSound(void) {
     row     = LOBU(g_Battle.flags) >> 7;
     battler = LOBU(g_Battle.active_battler);
     if (BATTLER_IS_PLAYER(battler)) {
-        SND_SEPlay(g_BattleAttackSounds[LOBU(g_Battle.flags) >> 7]
-                                       [D_801C90ED[g_Game.members[battler].chr.equip.weapon * 0x18]]);
+        SND_SEPlay(
+            g_BattleAttackSounds[LOBU(g_Battle.flags) >> 7][g_Weapons[g_Game.members[battler].chr.equip.weapon].sound]);
     } else {
         /* FAKE: the out-of-range all-ones mask is an identity, but its overflow flag
          * stops fold from distributing (battler - 3) * 0x118, so the index is

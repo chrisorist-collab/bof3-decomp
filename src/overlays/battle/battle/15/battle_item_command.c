@@ -122,15 +122,15 @@ MATCH static void Battle_SelectItem(void) {
     }
     if ((trigger & PADLup) != 0 && old_cursor == 0u) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
-        D_80148625       = 8u;
-        D_80148626       = 5u;
-        D_80148624       = 1u;
-        D_8014862F       = 0xFFu;
-        g_Battle.ui_step = 6u;
-        D_8014862E       = 0u;
-        D_801483C0       = 0u;
-        D_80148628       = (g_UIPanelTasks[16].pos.vx + 0x20);
-        D_8014862A       = (g_UIPanelTasks[16].pos.vy - 0x16);
+        D_80148625                   = 8u;
+        D_80148626                   = 5u;
+        D_80148624                   = 1u;
+        g_UIPanelTasks[21].v.vars[3] = 0xFFu;
+        g_Battle.ui_step             = 6u;
+        D_8014862E                   = 0u;
+        D_801483C0                   = 0u;
+        D_80148628                   = (g_UIPanelTasks[16].pos.vx + 0x20);
+        D_8014862A                   = (g_UIPanelTasks[16].pos.vy - 0x16);
         return;
     }
     if ((g_PadStates[0].pressed & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {

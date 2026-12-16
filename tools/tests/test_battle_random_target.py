@@ -32,7 +32,7 @@ BattleState g_Battle;
 GameState g_Game;
 volatile Ability g_Abilities[ABILITY_COUNT];
 u16 D_800B50EC[2][7];
-u8 D_801C90ED[256];
+Weapon g_Weapons[WEAPON_COUNT];
 
 u32 Battle_TargetNext(u32 slot) { return slot; }
 void Battle_PickTopLevelEnemy(void) {}

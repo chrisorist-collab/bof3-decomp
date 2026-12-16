@@ -87,7 +87,7 @@ MATCH static void Battle_StartEscapeScroll(void) {
 
     index                        = 2;
     g_BattleEventSlots[0].active = 0;
-    func_801DE560(1, 0, 0, 60, (u8*)&D_801EB082);
+    func_801DE560(1, 0, 0, 60, s_BattleActionNames[10]);
     g_BattleMessageState = 1;
     speed_offset         = g_Battle.scroll_dir * index;
     g_AreaCameraSpeed    = 0x20;

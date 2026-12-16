@@ -257,7 +257,7 @@ MATCH void Battle_RunTurnActionEscape(void) {
 /* func_801D31FC */
 MATCH void Battle_TurnEscapeStart(void) {
     Battle_ResetFocusCounter();
-    Battle_QueueEvent(1, 0, 0, 30, D_801EB082);
+    Battle_QueueEvent(1, 0, 0, 30, s_BattleActionNames[10]);
     g_BattleMessageState = 1;
     Battle_SetSlotPending(g_Battle.active_battler);
     g_BattleActiveActor->header.mode = 9;

@@ -312,4 +312,7 @@ void              Battle_SetTextActionName(u32 action_index, s8 queue_type);
     memcpy(&((u8*)&g_Game.members[0].chr.stats)[(index) * sizeof(PartyMember)],                                \
            &((u8*)&g_Game.members[0].chr.stats)[(index) * sizeof(PartyMember) + sizeof(Stats)], sizeof(Stats))
 
+/* D_801EB000 */
+extern u8 s_BattleActionNames[12][13];
+
 #endif

@@ -126,20 +126,20 @@ MATCH void Battle_CastJump(void) {
         enemy_index = battler - 3u;
         value       = g_BattleEnemyBattlers[enemy_index].stats.power;
     }
-    D_801EC30C = value;
+    g_BattleCalcAttackerPower = value;
     switch
         RANDOM_MASK(3) {
             case 0:
-                LOHU(D_801EC30C) >>= 1;
+                LOHU(g_BattleCalcAttackerPower) >>= 1;
                 break;
             case 1:
-                LOHU(D_801EC30C) = LOHU(D_801EC30C);
+                LOHU(g_BattleCalcAttackerPower) = LOHU(g_BattleCalcAttackerPower);
                 break;
             case 2:
-                LOHU(D_801EC30C) += LOHU(D_801EC30C) >> 1;
+                LOHU(g_BattleCalcAttackerPower) += LOHU(g_BattleCalcAttackerPower) >> 1;
                 break;
             default:
-                LOHU(D_801EC30C) *= 2;
+                LOHU(g_BattleCalcAttackerPower) *= 2;
                 break;
         }
     battler_index                     = g_Battle.active_battler;
