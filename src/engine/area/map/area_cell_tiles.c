@@ -127,11 +127,11 @@ MATCH void Area_CellClear(s32 x, s32 y) {
     s32            one;
     u16            cell;
 
-    map                                                         = AREA_MAP_BUNDLE;
-    *(u8*)((u8*)g_AreaCellCodes + (s16)y * map->width + (s16)x) = 0;
-    dx                                                          = (x - ((u16)g_AreaMap.tile_origin_x - 1));
-    dy                                                          = (y - g_AreaMap.tile_origin_y);
-    row                                                         = dx + dy;
+    map                                             = AREA_MAP_BUNDLE;
+    (g_AreaCellCodes + (s16)y * map->width)[(s16)x] = 0;
+    dx                                              = (x - ((u16)g_AreaMap.tile_origin_x - 1));
+    dy                                              = (y - g_AreaMap.tile_origin_y);
+    row                                             = dx + dy;
     if ((u32)row >= AREA_CELL_GRID_ROWS)
         return;
     next = row + 1;
@@ -602,13 +602,13 @@ MATCH void Area_DrawCellSpritePairs(u8* obj, s32 x, s32 y) {
     } else {
         order = g_AreaDrawMode;
     }
-    index                             = (obj[3] & 0xF) - 1;
-    *(s32*)(g_ScratchPad.cells.bytes) = (x - 0x81) << 7;
-    g_ScratchPad.cells.words[1]       = (y - 0x80) << 7;
-    sampled_z                         = -((s16)Area_HeightSample((x - 1) << 0x10, y << 0x10) / 2);
-    vector_2                          = &g_ScratchPadVectors[2];
-    vector_3                          = vector_2 + 1;
-    vector_0                          = vector_2 - 2;
+    index                       = (obj[3] & 0xF) - 1;
+    g_ScratchPad.cells.words[0] = (x - 0x81) << 7;
+    g_ScratchPad.cells.words[1] = (y - 0x80) << 7;
+    sampled_z                   = -((s16)Area_HeightSample((x - 1) << 0x10, y << 0x10) / 2);
+    vector_2                    = &g_ScratchPadVectors[2];
+    vector_3                    = vector_2 + 1;
+    vector_0                    = vector_2 - 2;
     /* FAKE: finishes the three argument addresses before narrowing the sampled Z. */
     FAKE_ORDER_FENCE();
     screen                      = D_1F800034;
@@ -637,7 +637,7 @@ MATCH void Area_DrawCellSpritePairs(u8* obj, s32 x, s32 y) {
                 j       = 0;
                 tops    = (u8*)g_SpriteCellTopV;
                 base    = index * 2;
-                bottom  = &((u8*)g_SpriteCellBottomV)[base];
+                bottom  = (u8*)&g_SpriteCellBottomV[base];
                 prim    = (POLY_FT4*)g_GfxPrimCursor;
                 top     = (u8*)(base + tops);
                 for (p = prim; j < 2; p++, bottom++, top++, j++) {
@@ -649,6 +649,7 @@ MATCH void Area_DrawCellSpritePairs(u8* obj, s32 x, s32 y) {
                     p->y2 = scr[1];
                     p->x3 = scr[2];
                     p->y3 = scr[3];
+                    /* Non-const casts keep GCC 2.7.2 from hoisting these .rodata loads out of the pair loop. */
                     value = ((u8*)g_SpriteCellLeftU)[index];
                     p->u0 = p->u2 = value;
                     value         = ((u8*)g_SpriteCellRightU)[index];

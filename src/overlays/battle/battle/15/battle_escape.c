@@ -89,10 +89,9 @@ MATCH static void Battle_StartEscapeScroll(void) {
     g_BattleEventSlots[0].active = 0;
     Battle_QueueEvent(1, 0, 0, 60, s_BattleActionNames[10]);
     g_BattleMessageState = 1;
-    speed_offset         = g_Battle.scroll_dir * index;
     g_AreaCameraSpeed    = 0x20;
-    LOHU(COORD_INT(g_AreaScrollTargetCoordX)) += (s8)((u8*)g_BattleScrollDeltas)[speed_offset];
-    value = ((u8*)g_BattleScrollDeltas)[speed_offset + 1];
+    LOHU(COORD_INT(g_AreaScrollTargetCoordX)) += g_BattleScrollDeltas[g_Battle.scroll_dir].x;
+    value = g_BattleScrollDeltas[g_Battle.scroll_dir].y;
     LOHU(COORD_INT(g_AreaScrollTargetCoordY)) += (s8)value;
     if (g_Battle.ui_step == 2) {
         g_AreaCameraHeightDelta = (TO_COORD((FAKE_CALL_WORD2(Area_HeightSample)(g_AreaScrollTargetCoordX.fixed,

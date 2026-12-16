@@ -39,9 +39,11 @@ typedef s8*  MAY_ALIAS s8_cursor_alias;
       ((__builtin_classify_type(x) == 1 && sizeof(x) >= (width)) ? sizeof(x) - (width) : (fallback))
   #define LOW_PART(type, x) (*(type*)((u8*)&(x) + SCALAR_OFFSET(x, sizeof(type), 0U)))
   #define HIGH_HALF(x)      (*(s16_alias*)((u8*)&(x) + SCALAR_OFFSET(x, sizeof(u32), sizeof(u16))))
+  #define HIGH_HALF_U(x)    (*(u16_alias*)((u8*)&(x) + SCALAR_OFFSET(x, sizeof(u32), sizeof(u16))))
 #else
   #define LOW_PART(type, x) (*(type*)&(x))
   #define HIGH_HALF(x)      (((s16_alias*)&(x))[1])
+  #define HIGH_HALF_U(x)    (((u16_alias*)&(x))[1])
 #endif
 
 DECOMP_STATIC_ASSERT(s8_width, sizeof(s8) == 1);

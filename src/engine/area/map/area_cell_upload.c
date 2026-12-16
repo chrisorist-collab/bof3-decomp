@@ -38,35 +38,41 @@ MATCH void Area_CellGet(s32 px, s32 py, AreaCell* out) {
 /* Resolves the bundle cell at (column, row) and uploads its word list plus the pad2 and pad1 linked rows to the g_AreaCellPrims row context for display buffer slot. */
 /* func_80154294 */
 MATCH s32 Area_CellUpload(s32 column, s32 row, POLY_FT4* context, s32 slot) {
-    u8* entry;
-    s32 tile_word;
-    s32 flags;
-    s32 cell;
-    s32 size;
-    u16 id;
+    u32* entry;
+    s32  tile_word;
+    s32  flags;
+    s32  cell;
+    s32  size;
+    u16  id;
 
     cell = AREA_MAP_GRID_ROW(row)[column];
     if (cell == 0) {
         return 0;
     }
-    entry     = (u8*)&AREA_MAP_TILES[cell];
-    tile_word = *(u32*)entry;
+    entry     = &AREA_MAP_TILES[cell];
+    tile_word = *entry;
     flags     = ((tile_word & 0x40000000) >> 15) | (tile_word & 0x4000);
     Area_ApplyTileToQuad(tile_word, &context[slot], 1);
-    entry += 4;
+    entry++;
     id = context[1].pad2;
     if (id != 0) {
-        tile_word = *(u32*)entry;
+        s32 next_word;
+
+        tile_word = *entry;
         Area_ApplyTileToQuad(tile_word, &g_AreaCellPrims[id][slot], 1);
-        flags |= (*(s32*)entry & 0x40000000) >> 18;
-        entry += 4;
+        next_word = *entry;
+        flags |= (next_word & 0x40000000) >> 18;
+        entry++;
     }
     size = context[1].pad1;
     if (size != 0) {
-        tile_word = *(u32*)entry;
+        tile_word = *entry;
         if (tile_word != 0) {
+            s32 next_word;
+
             Area_ApplyTileToQuad(tile_word, &g_AreaCellPrims[size][slot], 1);
-            flags |= (*(s32*)entry & 0x40000000) >> 17;
+            next_word = *entry;
+            flags |= (next_word & 0x40000000) >> 17;
         } else {
             Area_CellFreePrimSlot(size);
             context[1].pad1 = 0;

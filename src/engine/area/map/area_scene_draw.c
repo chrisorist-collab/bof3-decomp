@@ -224,7 +224,7 @@ MATCH void Area_DrawGridActors(void) {
             packet      = packet_index;
             packet_slot = &g_AreaCellPackets[packet];
             rows        = 0;
-            before      = actor_key < *(u16*)((u8*)packet_slot + 2);
+            before      = actor_key < HIHU(*packet_slot);
             while (before || (packet == g_AreaCellPacketCount))
 #endif
             {
@@ -260,7 +260,7 @@ MATCH void Area_DrawGridActors(void) {
                 /* Retail reads OBJ_KEY(actor) and g_AreaCellPackets[packet] unconditionally after stepping actor. */
 #else
                 FAKE_USE(actor); /* FAKE: raises actor over the row-sort bound so actor keeps s4; 17 rows without it. */
-                before = *(u16*)((u8*)packet_slot + 2) > OBJ_KEY(actor);
+                before = HIHU(*packet_slot) > OBJ_KEY(actor);
 #endif
             }
             for (row = 0; row < (rows - 1); row++) {

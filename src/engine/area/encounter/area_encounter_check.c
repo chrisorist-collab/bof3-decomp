@@ -429,14 +429,14 @@ MATCH static u8 Area_CheckAdjacentCellCode(u8 mode, u8 code) {
         do {
             count = 0;
         } while (0);
-        cells = (s16*)g_ScratchPad.cells.bytes;
+        cells = g_ScratchPad.cells.halves;
         want  = code;
         do {
             if ((Area_CellGetCode(cells[0], cells[1]) & BYTE_MASK) == want) {
                 SELF(Actor)->direction = mode;
                 return true;
             }
-            ((u16*)cells)[0] = ((u16*)cells)[0] + 1;
+            cells[0] = cells[0] + 1;
             do {
                 count += 1;
             } while (0);
@@ -447,14 +447,14 @@ MATCH static u8 Area_CheckAdjacentCellCode(u8 mode, u8 code) {
         do {
             count = 0;
         } while (0);
-        cells = (s16*)g_ScratchPad.cells.bytes;
+        cells = g_ScratchPad.cells.halves;
         want  = code;
         do {
             if ((Area_CellGetCode(cells[0], cells[1]) & BYTE_MASK) == want) {
                 SELF(Actor)->direction = mode;
                 return true;
             }
-            ((u16*)cells)[1] = ((u16*)cells)[1] + 1;
+            cells[1] = cells[1] + 1;
             do {
                 count += 1;
             } while (0);

@@ -105,17 +105,17 @@ MATCH static void Battle_GeneIconStart(void) {
         record->script_section.signed_value = 2;
         other->mirror                       = 0;
     }
-    record                      = SELF(PartyMember);
-    first                       = *(volatile u8*)&record->param.vars;
-    remainder                   = (u8)first % 6;
-    *(s32*)&record->pos.z.fixed = 0;
-    second                      = record->param.vars;
-    record->screen_x.value      = g_UIPanelTasks[21].pos.vx + (remainder * 0x1E + 0x13);
-    count                       = record->header.mode;
-    label                       = g_UIPanelTasks[21].pos.vy;
-    record->header.mode         = count + 1;
-    ptr                         = SELF(PartyMember);
-    record->screen_y.value      = (second / 3 * 0x10 & 0x1FE0) + (0x30 + label);
+    record                 = SELF(PartyMember);
+    first                  = *(volatile u8*)&record->param.vars;
+    remainder              = (u8)first % 6;
+    record->pos.z.fixed    = 0;
+    second                 = record->param.vars;
+    record->screen_x.value = g_UIPanelTasks[21].pos.vx + (remainder * 0x1E + 0x13);
+    count                  = record->header.mode;
+    label                  = g_UIPanelTasks[21].pos.vy;
+    record->header.mode    = count + 1;
+    ptr                    = SELF(PartyMember);
+    record->screen_y.value = (second / 3 * 0x10 & 0x1FE0) + (0x30 + label);
     Script_Select(ptr->script_record);
     Area_AddActor();
 }

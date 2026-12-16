@@ -95,16 +95,16 @@ MATCH static void Battle_JumpAttackAscend(void) {
         member->pos.z.fixed = member->pos.z.fixed + 0x01000000;
     } else {
         if (g_Battle.target_selector >= 3u) {
-            member->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + ((s8*)g_BattleScrollDeltas)[g_Battle.scroll_dir * 2];
-            offset              = g_Battle.scroll_dir * 2;
+            member->pos.x.fixed = g_AreaScrollTargetCoordX.fixed + g_BattleScrollDeltas[g_Battle.scroll_dir].x;
+            offset              = g_Battle.scroll_dir;
         } else {
             member->facing ^= 2u;
-            value  = g_AreaScrollTargetCoordX.fixed + ((s8*)g_BattleScrollDeltas)[(g_Battle.scroll_dir ^ 0x2) * 2];
-            member = SELF(PartyMember);
+            value               = g_AreaScrollTargetCoordX.fixed + g_BattleScrollDeltas[g_Battle.scroll_dir ^ 0x2].x;
+            member              = SELF(PartyMember);
             member->pos.x.fixed = value;
-            offset              = (g_Battle.scroll_dir ^ 0x2) * 2;
+            offset              = g_Battle.scroll_dir ^ 0x2;
         }
-        LOW(member->pos.y.fixed) = g_AreaScrollTargetCoordY.fixed + ((s8*)g_BattleScrollDeltas)[offset + 1];
+        LOW(member->pos.y.fixed) = g_AreaScrollTargetCoordY.fixed + g_BattleScrollDeltas[offset].y;
         Script_Select((SELF(PartyMember)->facing + 0x40) & BYTE_MASK);
         SELF(PartyMember)->header.mode++;
     }

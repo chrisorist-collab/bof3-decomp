@@ -53,6 +53,7 @@
 #define LOH(x)                   LOW_PART(s16_alias, x)
 #define LOHU(x)                  LOW_PART(u16_alias, x)
 #define HIH(x)                   HIGH_HALF(x)
+#define HIHU(x)                  HIGH_HALF_U(x)
 #define LOW(x)                   LOW_PART(s32_alias, x)
 #define LOWU(x)                  LOW_PART(u32_alias, x)
 
