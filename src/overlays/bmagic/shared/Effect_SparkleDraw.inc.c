@@ -5,8 +5,8 @@ MATCH static void Effect_SparkleDrawRays(u16 angle, u16 radius) {
     s32      tpage;
     s32      i;
 
-    g_ScratchPad.cells.ray.x = EFFECT_SPARKLE_TASK->unk_20;
-    g_ScratchPad.cells.ray.y = EFFECT_SPARKLE_TASK->unk_22;
+    g_ScratchPad.cells.ray.x = EFFECT_SPARKLE_TASK->screen_x;
+    g_ScratchPad.cells.ray.y = EFFECT_SPARKLE_TASK->screen_y;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, NULL);
@@ -38,8 +38,8 @@ MATCH static void Effect_SparkleDrawWedges(u16 angle, u16 radius) {
     s32      tpage;
     s32      i;
 
-    g_ScratchPad.cells.ray.x = EFFECT_SPARKLE_TASK->unk_20;
-    g_ScratchPad.cells.ray.y = EFFECT_SPARKLE_TASK->unk_22;
+    g_ScratchPad.cells.ray.x = EFFECT_SPARKLE_TASK->screen_x;
+    g_ScratchPad.cells.ray.y = EFFECT_SPARKLE_TASK->screen_y;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, tpage, NULL);
@@ -77,14 +77,17 @@ MATCH static void Effect_SparkleDrawDisc(void) {
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 1, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(EFFECT_SPARKLE_TASK->pos.x.fixed, EFFECT_SPARKLE_TASK->pos.y.fixed, 2, sizeof(DR_MODE));
     g_ScratchPad.cells.halves[2] = EFFECT_SPARKLE_TASK->unk_06 + RANDOM_MASK(3);
-    g_ScratchPad.cells.halves[0] = EFFECT_SPARKLE_TASK->unk_20;
-    g_ScratchPad.cells.halves[1] = EFFECT_SPARKLE_TASK->unk_22;
-    g_ScratchPad.cells.halves[4] = EFFECT_SPARKLE_COLORS[EFFECT_SPARKLE_TASK->unk_04][EFFECT_SPARKLE_TASK->unk_03][0] *
-                                   EFFECT_SPARKLE_TASK->timer_05;
-    g_ScratchPad.cells.halves[5] = EFFECT_SPARKLE_COLORS[EFFECT_SPARKLE_TASK->unk_04][EFFECT_SPARKLE_TASK->unk_03][1] *
-                                   EFFECT_SPARKLE_TASK->timer_05;
-    g_ScratchPad.cells.halves[6] = EFFECT_SPARKLE_COLORS[EFFECT_SPARKLE_TASK->unk_04][EFFECT_SPARKLE_TASK->unk_03][2] *
-                                   EFFECT_SPARKLE_TASK->timer_05;
+    g_ScratchPad.cells.halves[0] = EFFECT_SPARKLE_TASK->screen_x;
+    g_ScratchPad.cells.halves[1] = EFFECT_SPARKLE_TASK->screen_y;
+    g_ScratchPad.cells.halves[4] =
+        EFFECT_SPARKLE_COLORS[EFFECT_SPARKLE_TASK->sparkle_type][EFFECT_SPARKLE_TASK->color_index][0] *
+        EFFECT_SPARKLE_TASK->timer_05;
+    g_ScratchPad.cells.halves[5] =
+        EFFECT_SPARKLE_COLORS[EFFECT_SPARKLE_TASK->sparkle_type][EFFECT_SPARKLE_TASK->color_index][1] *
+        EFFECT_SPARKLE_TASK->timer_05;
+    g_ScratchPad.cells.halves[6] =
+        EFFECT_SPARKLE_COLORS[EFFECT_SPARKLE_TASK->sparkle_type][EFFECT_SPARKLE_TASK->color_index][2] *
+        EFFECT_SPARKLE_TASK->timer_05;
     g_ScratchPad.cells.halves[7] = EFFECT_SPARKLE_TASK->timer_05;
     for (i = 0; i < 8; i++) {
         prim = GFX_BeginPolyG3(1);

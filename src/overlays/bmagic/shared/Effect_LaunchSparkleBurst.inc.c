@@ -23,12 +23,12 @@
         for (i = 0; i < EFFECT_SPARKLE_COUNTS[g_BattleEffectBattler->pick.variant]; i++) {     \
             slot = BMagic_AllocEffect();                                                       \
             if (slot != 0xFF) {                                                                \
-                BMAGIC_EFFECT_SLOTS[slot].battler     = SELF(PartyMember);                     \
-                BMAGIC_EFFECT_SLOTS[slot].header.mode = 0;                                     \
-                BMAGIC_EFFECT_SLOTS[slot].header.step = 0;                                     \
-                BMAGIC_EFFECT_SLOTS[slot].unk_03      = rand() & 3;                            \
-                BMAGIC_EFFECT_SLOTS[slot].unk_04      = g_BattleEffectBattler->pick.variant;   \
-                BMAGIC_EFFECT_SLOTS[slot].unk_07      = i;                                     \
+                BMAGIC_EFFECT_SLOTS[slot].battler      = SELF(PartyMember);                    \
+                BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;                                    \
+                BMAGIC_EFFECT_SLOTS[slot].header.step  = 0;                                    \
+                BMAGIC_EFFECT_SLOTS[slot].color_index  = rand() & 3;                           \
+                BMAGIC_EFFECT_SLOTS[slot].sparkle_type = g_BattleEffectBattler->pick.variant;  \
+                BMAGIC_EFFECT_SLOTS[slot].unk_07       = i;                                    \
                 BMAGIC_EFFECT_SLOTS[slot].timer_05 =                                           \
                     EFFECT_SPARKLE_DELAYS[g_BattleEffectBattler->pick.variant] * (i >> 2) + 1; \
                 SELF(PartyMember)->param.timer += 1;                                           \

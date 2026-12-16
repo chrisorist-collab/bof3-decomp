@@ -21,7 +21,6 @@ enum {
 /* The shadow-quad renderer the step pairs call; func_801F4158 in the retail
  * symbol map. */
 /* The cell-code write, taking the three values as full words (this image passes the table words unnarrowed). */
-void func_801A4BC0(s32 column, s32 row, s32 code);
 
 /* The two endpoint y words of each line the mode draws, from the payload's pair table. */
 typedef struct LineEndpoints {

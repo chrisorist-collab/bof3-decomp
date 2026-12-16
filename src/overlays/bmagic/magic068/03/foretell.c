@@ -167,19 +167,19 @@ MATCH void BMagic_ForetellRead(void) {
             score = 100;
         }
         if (score > 90 && score <= 100) {
-            func_801DE8C0(1, 60, UI_MessageGetText(0x3C));
+            Battle_AddMessage(1, 60, UI_MessageGetText(0x3C));
         }
         if (score > 70 && score <= 90) {
-            func_801DE8C0(1, 60, UI_MessageGetText(0x3D));
+            Battle_AddMessage(1, 60, UI_MessageGetText(0x3D));
         }
         if (score > 50 && score <= 70) {
-            func_801DE8C0(1, 60, UI_MessageGetText(0x3E));
+            Battle_AddMessage(1, 60, UI_MessageGetText(0x3E));
         }
         if (score > 30 && score <= 50) {
-            func_801DE8C0(1, 60, UI_MessageGetText(0x3F));
+            Battle_AddMessage(1, 60, UI_MessageGetText(0x3F));
         }
         if (score <= 30) {
-            func_801DE8C0(1, 60, UI_MessageGetText(0x40));
+            Battle_AddMessage(1, 60, UI_MessageGetText(0x40));
         }
         for (i = 0; i < 8; i++) {
             if (Battle_SlotIsBlocked((u8)(i + 3)) == 0) {

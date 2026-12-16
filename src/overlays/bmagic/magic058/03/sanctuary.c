@@ -52,7 +52,7 @@ MATCH void BMagic_SanctuaryStart(void) {
 /* func_801EEE78 */
 MATCH void BMagic_SanctuaryMessage(void) {
     if (SELF(PartyMember)->param.timer == 0) {
-        func_801DE8C0(1, 0x3C, UI_MessageGetText(0x14U));
+        Battle_AddMessage(1, 0x3C, UI_MessageGetText(0x14U));
         SELF(PartyMember)->header.mode += 1;
     }
 }

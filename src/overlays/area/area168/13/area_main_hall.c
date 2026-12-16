@@ -176,8 +176,8 @@ MATCH void Area_MainHallCondLiftPlace(void) {
     SELF(Actor)->param.value = AREA_PAYLOAD_FIELD(g_MainHallCondLifts, s32, 0, quad);
 
     code = &AREA_PAYLOAD_FIELD(g_MainHallCondLifts, s32, 0x14, quad);
-    func_801A4BC0(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), *code);
-    func_801A4BC0(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y) + 1, *code);
+    Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), *code);
+    Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y) + 1, *code);
     SELF(Actor)->header.step += 1;
     Area_Update();
 }
@@ -189,8 +189,8 @@ MATCH void Area_MainHallCondLiftWait(void) {
     if (g_AreaSceneMode & SELF(Actor)->param.value) {
         state = &g_GameRequest;
         if (*state != 2) {
-            func_801A4BC0(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0xA1);
-            func_801A4BC0(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y) + 1, 0xA1);
+            Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y), 0xA1);
+            Area_CellSetCode(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.y) + 1, 0xA1);
             if (*state == 0) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
             }

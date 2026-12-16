@@ -4,7 +4,10 @@ Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = 
 Battle_ProjectRange = { addr = 0x800AF764, type = "func", source = "Projects the battle range to the screen." }
 g_BattleDragonArchives = { addr = 0x800B499C, size = 0xD0, alias = true, source = "Per dragon form: two rows of EMI archive ids by character." }
 g_DragonFormMessageIds = { addr = 0x800B4C90, type = "u8", alias = true, source = "UI message id of the dragon form name." }
+Battle_CancelTurn = { addr = 0x801DD14C, type = "func", alias = true, source = "Cancels the battler's queued turn." }
 Battle_StartStatusFade = { addr = 0x801DDAB4, type = "func", alias = true }
+Battle_RestoreQueuedItem = { addr = 0x801DDFEC, type = "func", alias = true, source = "Restores the battler's queued item to inventory." }
+Battle_QueueEvent = { addr = 0x801DE560, type = "func", alias = true, source = "Appends an event to the battle event ring." }
 Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }

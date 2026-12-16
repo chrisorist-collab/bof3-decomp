@@ -14,6 +14,5 @@ FAKE_ALIAS_DECL(volatile u8 g_BattleActiveBattler);
 extern s8 g_BMagicStealOddsScale[];
 
 /* Battle_AddMessage */
-void func_801DE8C0(s32 index, s32 record_type, u8* text);
 
 #endif

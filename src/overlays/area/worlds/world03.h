@@ -25,10 +25,10 @@ typedef struct AreaQuadSprite {
     u16     half_size; /* the projected half-size */
     u8      unk_06[2];
     Offset2 origin;
-    s32     unk_10;
+    s32     origin_z;
     s32     unk_14;
-    s32     unk_18;
-    s32     unk_1C;
+    s32     vx;
+    s32     vy;
     s32     unk_20;
     s32     unk_24;
 } AreaQuadSprite;

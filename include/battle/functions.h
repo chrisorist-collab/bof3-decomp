@@ -92,17 +92,14 @@ void        Battle_LoadEnemyBattler(u8 slot, u8 enemy_index);
 /* One hit's damage, defined by the battle/battle/03 overlay at this address. */
 /* func_801DC044 */
 s16  Battle_CalcDamage(u8 attacker_slot, u8 target_slot, u16 element_id);
-void func_801DD14C(u8 battler_index);
 void Battle_PlayEffectSE(u32 effect_index);
 /* func_801DDAB4 */
 void Battle_StartStatusFade(u32 status);
 /* func_801DDF50 */
 u8   Battle_PlayVoiceLine(u16 entry_id, u32 table_index);
-void func_801DDFEC(u32 battler_index);
 /* func_801DE0AC */
 s16  Battle_ScaleStat(s32 stat, s32 percent);
 void Battle_SetSlotPending(u32 slot);
-void func_801DE560(u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 void Battle_EnemyRequestStance(void);
 void Battle_EnemyUpdateIdle(void);
 void Battle_EnemyModeStartAction(void);
@@ -134,5 +131,14 @@ u32         Battle_AllocEffect(BattleEffectMode mode, u32 effect_type);
 void        Effect_Reset(void);
 /* func_801E5A38 */
 extern void Battle_ClearEffectSlots(void);
+
+/* func_801DD14C */
+void Battle_CancelTurn(u8 battler_index);
+/* func_801DDFEC */
+void Battle_RestoreQueuedItem(u32 battler_index);
+/* func_801DE560 */
+void Battle_QueueEvent(u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
+/* func_801DE8C0 */
+void Battle_AddMessage(u8 index, u8 record_type, u8* text);
 
 #endif

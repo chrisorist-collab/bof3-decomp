@@ -13,7 +13,7 @@ MATCH static void BMagic_DeathSparkConverge(void) {
         g_BattleEffectBattler->pos.x.fixed + rsin((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius;
     g_BMagicOrbit->pos.y.fixed =
         g_BattleEffectBattler->pos.y.fixed + rcos((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius;
-    g_BMagicOrbit->unk_0B++;
+    g_BMagicOrbit->wedge_phase++;
     if (g_BMagicOrbit->unk_09 < 16) {
         g_BMagicOrbit->unk_09 += 2;
     }
@@ -64,7 +64,7 @@ MATCH void BMagic_DeathDrawSpark(void) {
         g_ScratchPad.cells.halves[1] = g_BMagicDeathWedgeOuter[i];
         g_ScratchPad.cells.halves[2] = g_BMagicDeathWedgeStartAngles[i];
         g_ScratchPad.cells.halves[3] = g_BMagicDeathWedgeEndAngles[i];
-        g_ScratchPad.cells.halves[4] = ((g_BMagicOrbit->unk_0B + g_BMagicDeathWedgePhases[i]) & 0xF) << 8;
+        g_ScratchPad.cells.halves[4] = ((g_BMagicOrbit->wedge_phase + g_BMagicDeathWedgePhases[i]) & 0xF) << 8;
         prim                         = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);

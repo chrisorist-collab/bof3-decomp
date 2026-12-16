@@ -269,8 +269,8 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
                 Battle_CureStatus(battler_index, 0x38);
                 acc = &g_Battle.pending_status;
                 *acc |= STATUS_SLEEPING;
-                func_801DDFEC(battler_index);
-                func_801DD14C(battler_index);
+                Battle_RestoreQueuedItem(battler_index);
+                Battle_CancelTurn(battler_index);
             }
         }
     }
@@ -278,7 +278,7 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
         !(status & (STATUS_EGG | STATUS_SLEEPING | STATUS_CONFUSED | STATUS_PARALYZED))) {
         acc = &g_Battle.pending_status;
         *acc |= STATUS_CONFUSED;
-        func_801DDFEC(battler_index);
+        Battle_RestoreQueuedItem(battler_index);
         g_BattleEffects[battler_index].arg.sway = 0;
         if (battler_index < 3) {
             g_Game.members[battler_index].u.turn.command.type = BATTLE_COMMAND_EXAMINE;
@@ -303,15 +303,15 @@ MATCH void Battle_AddStatus(u8 battler_index, u16 status_mask) {
         Battle_CureStatus(battler_index, 0x38);
         acc = &g_Battle.pending_status;
         *acc |= STATUS_PARALYZED;
-        func_801DDFEC(battler_index);
-        func_801DD14C(battler_index);
+        Battle_RestoreQueuedItem(battler_index);
+        Battle_CancelTurn(battler_index);
     }
     if ((status_mask & STATUS_EGG) && !(status & STATUS_EGG)) {
         Battle_CureStatus(battler_index, 0x7E);
         acc = &g_Battle.pending_status;
         *acc |= STATUS_EGG;
-        func_801DDFEC(battler_index);
-        func_801DD14C(battler_index);
+        Battle_RestoreQueuedItem(battler_index);
+        Battle_CancelTurn(battler_index);
     }
     slot = battler_index;
     if (BATTLER_IS_PLAYER(slot)) {

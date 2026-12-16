@@ -50,7 +50,7 @@ const StepHandlers16 g_UIMessageStepHandlers = {
 const CallbackHandlers9 g_UIPanels = {
     {
      UI_MessageUpdatePanel, func_801D2F9C,
-     func_80199558, func_801E9074,
+     UI_PanelUpdateMode, func_801E9074,
      func_801EFD98, func_800B0180,
      func_801E8D14, func_801E27BC,
      func_800B2088, }

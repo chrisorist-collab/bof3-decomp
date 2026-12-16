@@ -401,7 +401,7 @@ MATCH static void BMagic_ShadowBreathOrbBurst(void) {
             g_BMagicShadowBreathMotes[slot].battler     = g_BattleEffectBattler;
             g_BMagicShadowBreathMotes[slot].header.mode = 0;
             g_BMagicShadowBreathMotes[slot].unk_04      = i;
-            g_BMagicShadowBreathMotes[slot].unk_05      = ((i & 1) << 4) + RANDOM_MASK(0xF) + 24;
+            g_BMagicShadowBreathMotes[slot].half_width  = ((i & 1) << 4) + RANDOM_MASK(0xF) + 24;
             g_BattleEffectBattler->param.timer += 1;
         }
         Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
@@ -481,9 +481,9 @@ MATCH static void BMagic_ShadowBreathMoteStart(void) {
     g_BMagicShadowBreathMote->vars[1] = g_BattleEffectBattler->pos.x.fixed + rsin(*angle_cell) * g_ScratchPadHalves;
     g_BMagicShadowBreathMote->vars[2] = g_BattleEffectBattler->pos.y.fixed + rcos(*angle_cell) * g_ScratchPadHalves;
     g_BMagicShadowBreathMote->vars[3] = g_BattleEffectBattler->pos.z.fixed + 0x800000;
-    MAGIC126_MOTE->unk_08 = g_BMagicShadowBreathMote->slot = 0;
-    g_BMagicShadowBreathMote->pad_06                       = 0;
-    g_BMagicShadowBreathMote->fade.vars                    = (u16)g_ScratchPadHalves;
+    MAGIC126_MOTE->vz = g_BMagicShadowBreathMote->slot = 0;
+    g_BMagicShadowBreathMote->pad_06                   = 0;
+    g_BMagicShadowBreathMote->fade.vars                = (u16)g_ScratchPadHalves;
     g_BMagicShadowBreathMote->header.step += 1;
 }
 
@@ -564,13 +564,13 @@ MATCH static void BMagic_ShadowBreathMoteEnd(void) {
 MATCH static void BMagic_DrawMote(void) {
     POLY_FT4* prim;
 
-    g_ScratchPad.cells.halves[0] = MAGIC126_MOTE->unk_05;
-    g_ScratchPad.cells.halves[1] = MAGIC126_MOTE->unk_05 * 4;
-    g_ScratchPad.cells.halves[2] = MAGIC126_MOTE->unk_06 * 6;
-    g_ScratchPad.cells.halves[6] = MAGIC126_MOTE->unk_0C;
-    g_ScratchPad.cells.halves[7] = MAGIC126_MOTE->unk_0E;
+    g_ScratchPad.cells.halves[0] = MAGIC126_MOTE->half_width;
+    g_ScratchPad.cells.halves[1] = MAGIC126_MOTE->half_width * 4;
+    g_ScratchPad.cells.halves[2] = MAGIC126_MOTE->fade_frame * 6;
+    g_ScratchPad.cells.halves[6] = MAGIC126_MOTE->screen_x;
+    g_ScratchPad.cells.halves[7] = MAGIC126_MOTE->screen_y;
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
-    Area_CellAddPrim(MAGIC126_MOTE->unk_10, MAGIC126_MOTE->unk_14, 2, sizeof(DR_MODE));
+    Area_CellAddPrim(MAGIC126_MOTE->world_x, MAGIC126_MOTE->world_y, 2, sizeof(DR_MODE));
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
@@ -584,7 +584,7 @@ MATCH static void BMagic_DrawMote(void) {
     setClut(prim, 0, 506);
     setUVWH(prim, 88, 8, 16, 64);
     setRGB0(prim, g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2], g_ScratchPad.cells.halves[2]);
-    Area_CellAddPrim(MAGIC126_MOTE->unk_10, MAGIC126_MOTE->unk_14, 2, sizeof(POLY_FT4));
+    Area_CellAddPrim(MAGIC126_MOTE->world_x, MAGIC126_MOTE->world_y, 2, sizeof(POLY_FT4));
 }
 
 /* func_801F1110 */

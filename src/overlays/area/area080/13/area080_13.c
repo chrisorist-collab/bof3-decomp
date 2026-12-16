@@ -32,9 +32,9 @@ MATCH void Area_ContestRingStart(void) {
     D_801F44A0 = ring;
     setVector(&ring->base, work->pos.x.fixed, work->pos.y.fixed, work->pos.z.fixed + TO_COORD(2048));
     setVector(&ring->center, work->pos.x.fixed, work->pos.y.fixed, work->pos.z.fixed);
-    ring->unk_22 = 32;
-    ring->unk_23 = 0;
-    ring->radius = 0;
+    ring->cone_shade = 32;
+    ring->band_shade = 0;
+    ring->radius     = 0;
 
     Area_ClearSparks();
 
@@ -46,7 +46,7 @@ MATCH void Area_ContestRingStart(void) {
 MATCH static void Area_ContestRingFadeIn(void) {
     u8 remaining;
 
-    D_801F44A0->unk_23 += 3;
+    D_801F44A0->band_shade += 3;
     Area_ProjectRing(D_801F44A0);
     Area_ContestRingDraw(D_801F44A0);
     ACTOR_COUNT_DOWN(SELF(Actor), remaining, timer);
@@ -114,7 +114,7 @@ MATCH static void Area_ContestRingFollow(void) {
 MATCH static void Area_ContestRingFadeOut(void) {
     u8 remaining;
 
-    D_801F44A0->unk_23 -= 3;
+    D_801F44A0->band_shade -= 3;
     Area_ProjectRing(D_801F44A0);
     Area_ContestRingDraw(D_801F44A0);
     Area_ContestRingDrawCone(D_801F44A0);
@@ -167,7 +167,7 @@ MATCH static void Area_ContestRingDraw(AreaRing* ring) {
             poly->x3 = HOOK_VIEWPORT_LEFT();
             poly->x1 = HOOK_VIEWPORT_LEFT();
         }
-        shade    = ring->unk_23;
+        shade    = ring->band_shade;
         poly->b0 = shade;
         poly->g0 = shade;
         poly->r0 = shade;
@@ -180,7 +180,7 @@ MATCH static void Area_ContestRingDraw(AreaRing* ring) {
     PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, HOOK_VIEWPORT_LEFT(), 0);
     setWH(tile, HOOK_VIEWPORT_WIDTH(), bottom);
-    shade    = ring->unk_23;
+    shade    = ring->band_shade;
     tile->b0 = shade;
     tile->g0 = shade;
     tile->r0 = shade;
@@ -191,7 +191,7 @@ MATCH static void Area_ContestRingDraw(AreaRing* ring) {
     PSX_SET_SEMI_TRANSPARENT(tile);
     setXY0(tile, HOOK_VIEWPORT_LEFT(), top);
     setWH(tile, HOOK_VIEWPORT_WIDTH(), 0xF0 - top);
-    shade    = ring->unk_23;
+    shade    = ring->band_shade;
     tile->b0 = shade;
     tile->g0 = shade;
     tile->r0 = shade;
@@ -216,7 +216,7 @@ MATCH static void Area_ContestRingDrawCone(AreaRing* ring) {
             PSX_SET_SEMI_TRANSPARENT(poly);
             setXY3(poly, ring->screen_base.vx, ring->screen_base.vy, ring->screen[i].vx, ring->screen[i].vy,
                    ring->screen[j].vx, ring->screen[j].vy);
-            shade    = ring->unk_22;
+            shade    = ring->cone_shade;
             poly->b0 = shade;
             poly->g0 = shade;
             poly->r0 = shade;

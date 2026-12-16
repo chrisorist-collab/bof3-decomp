@@ -24,7 +24,7 @@ MATCH void Fairy_DrawMemberWindow(s32 x, s32 y, s32 character, s32 frame_mode) {
         text = g_Commu02Scratch.bytes;
     }
     UI_TextDraw((s16)(x + 59), (s16)(y + 25), UI_TEXT_NORMAL, 5, text);
-    func_801AF390((s16)frame_x, (s16)frame_y, g_MenuPortraitAtlas + 0x24, 0);
+    UI_SpriteDrawRun((s16)frame_x, (s16)frame_y, (const SpriteRunPart*)(g_MenuPortraitAtlas + 0x24), 0);
 }
 
 /* func_801D9210 */
@@ -225,7 +225,7 @@ MATCH void Fairy_DrawStatLegend(s32 unused, s32 x, s32 y) {
     Menu_DrawPanelIcon((s16)(left + 0x0A), (s16)(top + 0x26), 4, 2, clut, 0x7F);
     clut = GetClut(0, 0x1E0);
     Menu_DrawPanelIcon((s16)(left + 0x12), (s16)(top + 0x26), 5, 2, clut, 0x7F);
-    func_801AF390((s16)left, (s16)top, g_MenuPortraitAtlas + 0xC8, 0);
+    UI_SpriteDrawRun((s16)left, (s16)top, (const SpriteRunPart*)(g_MenuPortraitAtlas + 0xC8), 0);
 }
 
 /* func_801D9AC8 */

@@ -8,7 +8,7 @@ MATCH static void Effect_StepOrbit(void) {
         g_BattleEffectBattler->pos.x.fixed + rsin(g_BMagicOrbit->angle) * g_BMagicOrbit->radius;
     g_BMagicOrbit->pos.y.fixed =
         g_BattleEffectBattler->pos.y.fixed + rcos((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius;
-    g_BMagicOrbit->unk_0B++;
+    g_BMagicOrbit->wedge_phase++;
     if (g_BMagicOrbit->timer_05 < 12) {
         g_BMagicOrbit->timer_05++;
     }
@@ -18,8 +18,8 @@ MATCH static void Effect_StepOrbit(void) {
     if (g_BMagicOrbit->timer_07 >= 5) {
         g_BMagicOrbit->timer_07--;
     }
-    if (g_BMagicOrbit->unk_03 < 7) {
-        g_BMagicOrbit->unk_03++;
+    if (g_BMagicOrbit->roll_step < 7) {
+        g_BMagicOrbit->roll_step++;
     }
     timer                      = g_BMagicOrbit->frames_left - 1;
     g_BMagicOrbit->frames_left = timer;

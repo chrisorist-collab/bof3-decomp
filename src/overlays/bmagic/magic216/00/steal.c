@@ -77,19 +77,19 @@ MATCH static void BMagic_StealRoll(void) {
             if (Item_Add(category, value & BYTE_MASK,
                          HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_STEAL, category, value & BYTE_MASK), 0)) {
                 BMagic_SetTextItemName(value & BYTE_MASK, category & BYTE_MASK);
-                func_801DE8C0(1, 0xFF, UI_MessageGetText(0x38));
+                Battle_AddMessage(1, 0xFF, UI_MessageGetText(0x38));
                 g_BattleEnemyBattlers[g_BattleTargetSelector - 3].drops[0].rate = 0;
                 g_BattleEnemyBattlers[g_BattleTargetSelector - 3].drops[0].item = 0;
             } else {
-                func_801DE8C0(1, 0xFF, UI_MessageGetText(0x39));
+                Battle_AddMessage(1, 0xFF, UI_MessageGetText(0x39));
             }
         } else {
-            func_801DE8C0(1, 0xFF, UI_MessageGetText(0x3A));
+            Battle_AddMessage(1, 0xFF, UI_MessageGetText(0x3A));
         }
     } else if (g_BattleEnemyBattlers[g_BattleTargetSelector - 3].drops[0].rate != 0) {
-        func_801DE8C0(1, 0xFF, UI_MessageGetText(0x39));
+        Battle_AddMessage(1, 0xFF, UI_MessageGetText(0x39));
     } else {
-        func_801DE8C0(1, 0xFF, UI_MessageGetText(0x3A));
+        Battle_AddMessage(1, 0xFF, UI_MessageGetText(0x3A));
     }
     SELF(PartyMember)->header.mode += 1;
 }

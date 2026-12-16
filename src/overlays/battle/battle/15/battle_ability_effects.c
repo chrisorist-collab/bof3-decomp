@@ -220,8 +220,8 @@ MATCH void Battle_CastIntimidate(void) {
     ((BattleTurn*)g_Battle.target_record)->hp_change = 0;
     if (Battle_PickAbility(g_Battle.active_battler, g_Battle.target) == 0) {
         Battle_MarkDamageApplied();
-        func_801DDFEC(g_Battle.target);
-        func_801DD14C(g_Battle.target);
+        Battle_RestoreQueuedItem(g_Battle.target);
+        Battle_CancelTurn(g_Battle.target);
         return;
     }
     /* FAKE: volatile-drop cell read keeps the constant load ahead of
@@ -233,7 +233,7 @@ MATCH void Battle_CastIntimidate(void) {
 /* sets flag bit 0x10 on the player row named by g_Battle.target, marks
  * the battle sub-state byte 4, then walks selection slots from
  * g_Battle.turn_cursor-1 up to g_Battle.turn_count: each slot byte that is not
- * 0xFF is sent to func_801DDFEC and marked 0xFF.
+ * 0xFF is sent to Battle_RestoreQueuedItem and marked 0xFF.
  */
 /* func_800A0920 */
 MATCH void Battle_StopTurns(void) {
@@ -248,7 +248,7 @@ MATCH void Battle_StopTurns(void) {
     if (g_Battle.turn_count >= slot) {
         do {
             if (g_Battle.turn_order[slot] != GAME_NONE) {
-                func_801DDFEC(slot);
+                Battle_RestoreQueuedItem(slot);
                 g_Battle.turn_order[slot] = GAME_NONE;
             }
             base += 1;

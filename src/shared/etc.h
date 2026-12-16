@@ -96,7 +96,6 @@ void func_801D0D80(void);
 void func_801D0D9C(void);
 /* func_801DA1D8 */
 void Menu_DrawExperienceLine(u16 x, u16 y, u8 char_id, u8 level, u32 exp);
-void func_801D12FC(void);
 void func_801D2B64(void);
 /* func_801DA2F4 */
 void Menu_DrawZennyWindow(s32 panel_x, s32 panel_y, s32 panel_type, s32 caption_value);
@@ -112,11 +111,9 @@ void SAVE_DrawSlots(s16 panel_x, s16 panel_y, u8 slot_cursor);
 void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height);
 /* func_801DBD24 */
 void Menu_DrawClutStrip(u8 clut_index);
-void func_801D3310(void);
 void Master_PickQuitter(void);
 void func_801E1680(void);
 void Menu_RunConfigStep(void);
-void func_801D9110(void);
 s32  SAVE_ScanDirectory(const char* prefix, u8 length);
 void func_801F03D0(void);
 /* func_801F16BC */

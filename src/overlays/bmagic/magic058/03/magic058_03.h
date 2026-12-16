@@ -23,8 +23,6 @@ extern BattleEffect                      g_BMagicSanctuaryEffects[];
 #define BMAGIC_EFFECT_SLOTS g_BMagicSanctuaryEffects
 #define BMAGIC_EFFECT_COUNT 36
 
-void func_801DE8C0(s32 index, s32 record_type, u8* text);
-
 /* One claim byte per battler slot: set to -1 once the slot has drawn its effects. */
 /* D_801F0FD4 */
 extern s8 g_BMagicSanctuaryHitFlags[];

@@ -18,8 +18,6 @@ enum {
 extern s8  g_BMagicForetellBiases[FORETELL_BIAS_COUNT];
 extern u16 g_BMagicForetellElementColors[][3];
 
-void func_801DE8C0(s8 index, s8 record_type, u8* text);
-
 void BMagic_ForetellStart(void);
 void BMagic_ForetellRead(void);
 void BMagic_ForetellReadWait(void);

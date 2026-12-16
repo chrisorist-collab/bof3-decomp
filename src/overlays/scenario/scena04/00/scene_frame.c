@@ -294,9 +294,9 @@ MATCH static void Scene_PathSpawnParticles(void) {
                 particle->velocity.vy      = (work->points[i].vy - work->focus.vy) >> 4;
                 particle->velocity.vz      = (work->points[i].vz - work->focus.vz) >> 4;
                 VectorNormal(&particle->velocity, &particle->velocity);
-                particle->unk_24 = 0x80;
-                particle->unk_20 = 0x1000;
-                particle->life   = 0x80;
+                particle->shade = 0x80;
+                particle->scale = 0x1000;
+                particle->life  = 0x80;
             }
             i++;
         } while (i < 8);
@@ -343,8 +343,8 @@ MATCH static void Scene_EmitRocketSmoke(void) {
             particle->velocity.vx = 0;
             particle->velocity.vy = 0;
             particle->velocity.vz = 0;
-            particle->unk_24      = 0x80;
-            particle->unk_20      = 0x800;
+            particle->shade       = 0x80;
+            particle->scale       = 0x800;
             particle->life        = 0x80;
             particle->pos.vz      = height >> 8;
         }
@@ -374,8 +374,8 @@ MATCH void Scene_BurstRocketSmoke(void) {
             particle->velocity.vx = rsin(angle) >> 2;
             particle->velocity.vy = rcos(angle) >> 2;
             particle->velocity.vz = 0;
-            particle->unk_24      = 0x40;
-            particle->unk_20      = 0x800;
+            particle->shade       = 0x40;
+            particle->scale       = 0x800;
             particle->life        = 0x40;
         }
     }
@@ -410,7 +410,7 @@ MATCH static void Scene_ParticleDraw(SceneParticle* particle) {
     prim = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
-    screen.vx = (u32)particle->unk_20 >> 6;
+    screen.vx = (u32)particle->scale >> 6;
     pos       = particle->pos;
     pos.vz <<= 8;
     Game_ProjectWorldPoint(&pos, &screen, &scale);
@@ -422,7 +422,7 @@ MATCH static void Scene_ParticleDraw(SceneParticle* particle) {
     setClut(prim, 160, STAGE_PALETTE_Y + 3);
     prim->tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
     setUVWH(prim, 224, 48, 31, 31);
-    setRGB0(prim, particle->unk_24, particle->unk_24, particle->unk_24);
+    setRGB0(prim, particle->shade, particle->shade, particle->shade);
     {
         Coord cell_x = {particle->pos.vx};
         Coord cell_y = {particle->pos.vy};
@@ -452,8 +452,8 @@ MATCH static void Scene_ParticlesDrawAll() {
                 particle->velocity.vz = 0;
                 VectorNormal(&particle->velocity, &particle->velocity);
             }
-            particle->unk_24--;
-            particle->unk_20 += 4;
+            particle->shade--;
+            particle->scale += 4;
             particle->life--;
         }
     }

@@ -9,8 +9,8 @@
 typedef struct SceneParticle {
     VECTOR pos;      /* +0x00 */
     VECTOR velocity; /* +0x10 */
-    s32    unk_20;   /* +0x20 */
-    u8     unk_24;   /* +0x24 */
+    s32    scale;    /* +0x20 */
+    u8     shade;    /* +0x24 */
     u8     life;     /* +0x25 */
     u8     pad[2];   /* +0x26 */
 } SceneParticle;

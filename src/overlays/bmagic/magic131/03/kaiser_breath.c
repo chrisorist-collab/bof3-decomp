@@ -433,7 +433,7 @@ MATCH static void BMagic_KaiserBreathDragonBreathe(void) {
         g_BMagicKaiserBreathParticles[slot].header.step = 0;
         g_BMagicKaiserBreathParticles[slot].unk_07      = i;
         g_BMagicKaiserBreathParticles[slot].battler     = spark_battler;
-        g_BMagicKaiserBreathParticles[slot].unk_26      = (i < 16) ? ((i & 0xF) >> 1) + 1 : (i & 0xF) + 1;
+        g_BMagicKaiserBreathParticles[slot].delay_timer = (i < 16) ? ((i & 0xF) >> 1) + 1 : (i & 0xF) + 1;
         g_BattleEffectBattler->param.timer += 1;
     }
     SELF(PartyMember)->header.step++;
@@ -812,9 +812,9 @@ MATCH void BMagic_KaiserBreathUpdateSpark(void) {
     s16 timer;
 
     SYS_DISPATCH_BYTE(g_BMagicKaiserBreathSparkStepHandlers, g_BMagicKaiserBreathParticle->header.step);
-    timer = g_BMagicKaiserBreathParticle->unk_26;
+    timer = g_BMagicKaiserBreathParticle->delay_timer;
     if (timer != 0) {
-        g_BMagicKaiserBreathParticle->unk_26 = timer - 1;
+        g_BMagicKaiserBreathParticle->delay_timer = timer - 1;
         return;
     }
     if (g_BMagicKaiserBreathParticle->header.flags != 0 && g_BMagicKaiserBreathParticle->header.step != 0) {
@@ -871,8 +871,8 @@ MATCH static void BMagic_KaiserBreathDrawGlow(void) {
     } else {
         shade = g_BMagicKaiserBreathParticle->timer_05 * 14;
     }
-    g_ScratchPad.cells.halves[6] = g_BMagicKaiserBreathParticle->unk_20;
-    g_ScratchPad.cells.halves[7] = g_BMagicKaiserBreathParticle->unk_22;
+    g_ScratchPad.cells.halves[6] = g_BMagicKaiserBreathParticle->screen_x;
+    g_ScratchPad.cells.halves[7] = g_BMagicKaiserBreathParticle->screen_y;
     for (i = 0; i < 8; i++) {
         prim = GFX_CURSOR(POLY_G3);
         SetPolyG3(prim);
@@ -913,8 +913,8 @@ MATCH static void BMagic_KaiserBreathFreeParticle(void) {
     g_BMagicKaiserBreathParticle->header.flags = 0;
     g_BMagicKaiserBreathParticle->header.mode  = 0;
     g_BMagicKaiserBreathParticle->header.step  = 0;
-    g_BMagicKaiserBreathParticle->unk_03       = 0;
-    g_BMagicKaiserBreathParticle->unk_04       = 0;
+    g_BMagicKaiserBreathParticle->color_index  = 0;
+    g_BMagicKaiserBreathParticle->sparkle_type = 0;
 }
 
 /* func_801F1B14 */
@@ -930,8 +930,8 @@ MATCH static void BMagic_KaiserBreathProjectParticle(void) {
     vec[2] = -(COORD_INT(work->pos.z) / 2);
     SetTile1(prim);
     RotTransPers((SVECTOR*)vec, (s32*)&prim->x0, (s32*)vec, (s32*)&vec[2]);
-    g_BMagicKaiserBreathParticle->unk_20 = prim->x0;
-    g_BMagicKaiserBreathParticle->unk_22 = prim->y0;
+    g_BMagicKaiserBreathParticle->screen_x = prim->x0;
+    g_BMagicKaiserBreathParticle->screen_y = prim->y0;
 }
 
 /* D_801EEC04 */

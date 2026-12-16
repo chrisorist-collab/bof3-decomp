@@ -16,8 +16,8 @@ typedef struct AreaRing {
     VECTOR  base;                     /* 0x00 */
     VECTOR  center;                   /* 0x10 - the ring centre */
     s16     radius;                   /* 0x20 */
-    u8      unk_22;                   /* 0x22 */
-    u8      unk_23;                   /* 0x23 */
+    u8      cone_shade;               /* 0x22 */
+    u8      band_shade;               /* 0x23 */
     DVECTOR screen_base;              /* 0x24 */
     DVECTOR screen_center;            /* 0x28 */
     DVECTOR screen[AREA_RING_POINTS]; /* 0x2C - one screen position per ring point */
@@ -177,12 +177,10 @@ void            func_801F2D18(void);
 /* D_801D4285 */
 extern u8       g_MenuMasterStep;
 void            func_801F2E1C(void);
-void            func_801F2ED8(void);
 void            func_801F2EEC(void);
 void            func_801F2F24(void);
 void            func_801F309C(void);
 void            func_801F3120(void);
-void            func_801F314C(void);
 void            func_801F31EC(void);
 void            func_801F3244(void);
 void            func_801F3264(void);
@@ -191,13 +189,9 @@ void            Area_ActorZoomOut(void);
 s32             Actor_StartMessage(ScriptState* entry_record);
 void            func_801F34E0(void);
 void            func_801F35FC(void);
-void            func_801F3690(void);
 void            func_801F36A4(void);
-void            func_801F3750(void);
-void            func_801F385C(void);
 void            func_801F38DC(void);
 void            func_801F39BC(void);
-void            func_801F39D8(s32 x, s32 y, u32 sprite_id);
 void            Area_DrawHUDSprite(s32 x, s32 y, u32 sprite_id);
 void            func_801F3A64(void);
 void            func_801F3A78(void);
@@ -208,8 +202,6 @@ void            func_801F41D8(void);
 void            func_801F455C(void);
 void            func_801F45CC(void);
 void            func_801F4768(void);
-void            func_801F34C8(void);
-void            func_801F368C(void);
 extern Callback D_801F4F64[];
 
 extern Callback D_801F5804[];

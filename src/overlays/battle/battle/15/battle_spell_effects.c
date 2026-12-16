@@ -68,8 +68,8 @@ MATCH void Battle_CastAirRaid(void) {
     value                             = Battle_CalcDamage(battler_check, selection, BATTLE_ELEMENT_FROM_WEAPON);
     g_Battle.target_record->hp_change = value;
     if (value != 0 && (Battle_PickAbility(*battlerp, g_Battle.target) & BYTE_MASK) == 0) {
-        func_801DDFEC(g_Battle.target);
-        func_801DD14C(g_Battle.target);
+        Battle_RestoreQueuedItem(g_Battle.target);
+        Battle_CancelTurn(g_Battle.target);
     }
 }
 

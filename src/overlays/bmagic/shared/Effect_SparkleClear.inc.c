@@ -4,6 +4,6 @@ MATCH void Effect_SparkleClear(void) {
     g_BMagicSparkle->header.flags = 0;
     g_BMagicSparkle->header.mode  = 0;
     g_BMagicSparkle->header.step  = 0;
-    g_BMagicSparkle->unk_03       = 0;
-    g_BMagicSparkle->unk_04       = 0;
+    g_BMagicSparkle->color_index  = 0;
+    g_BMagicSparkle->sparkle_type = 0;
 }

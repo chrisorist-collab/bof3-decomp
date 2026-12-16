@@ -816,9 +816,9 @@ MATCH static void Area_QuadSpriteStart(void) {
     record->half_size = 0x80;
     record->origin.x  = SELF(Actor)->pos.x.fixed;
     record->origin.y  = SELF(Actor)->pos.y.fixed;
-    record->unk_10    = 0;
-    record->unk_18    = 0x1800;
-    record->unk_1C    = 0;
+    record->origin_z  = 0;
+    record->vx        = 0x1800;
+    record->vy        = 0;
     record->unk_20    = 0;
 }
 
@@ -883,14 +883,14 @@ MATCH static s32 Area_QuadSpritesRun(void) {
                 }
                 break;
         }
-        work->origin.x += work->unk_18;
+        work->origin.x += work->vx;
         work->half_size += 8;
-        work->origin.y += work->unk_1C;
+        work->origin.y += work->vy;
         {
             Coord sample_x = {work->origin.x};
             Coord sample_y = {work->origin.y};
 
-            work->unk_10 = TO_COORD(Area_HeightSample(sample_x.fixed, sample_y.fixed));
+            work->origin_z = TO_COORD(Area_HeightSample(sample_x.fixed, sample_y.fixed));
         }
         Area_QuadSpriteDraw(work);
     next:

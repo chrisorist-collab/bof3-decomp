@@ -12,7 +12,7 @@ MATCH static void BMagic_SuddenDeathBurstClose(void) {
         g_BattleEffectBattler->pos.x.fixed + (rsin((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius);
     g_BMagicOrbit->pos.y.fixed =
         g_BattleEffectBattler->pos.y.fixed + (rcos((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius);
-    g_BMagicOrbit->unk_0B++;
+    g_BMagicOrbit->wedge_phase++;
     if (g_BMagicOrbit->unk_09 < 0x10) {
         g_BMagicOrbit->unk_09 += 2;
     }
@@ -62,7 +62,7 @@ MATCH void BMagic_SuddenDeathMoteDraw(void) {
         g_ScratchPad.cells.halves[1] = g_BMagicSuddenDeathWedgeOuter[i];
         g_ScratchPad.cells.halves[2] = g_BMagicSuddenDeathWedgeStartAngles[i];
         g_ScratchPad.cells.halves[3] = g_BMagicSuddenDeathWedgeEndAngles[i];
-        g_ScratchPad.cells.halves[4] = ((g_BMagicOrbit->unk_0B + g_BMagicSuddenDeathWedgePhases[i]) & 0xF) << 8;
+        g_ScratchPad.cells.halves[4] = ((g_BMagicOrbit->wedge_phase + g_BMagicSuddenDeathWedgePhases[i]) & 0xF) << 8;
         prim                         = GFX_BeginPolyG3(1);
         g_ScratchPadVectors[1].vx    = FIXED_MUL(rsin(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);
         g_ScratchPadVectors[1].vy    = FIXED_MUL(rcos(g_ScratchPad.cells.halves[2]), g_ScratchPad.cells.halves[0]);

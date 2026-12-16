@@ -87,7 +87,7 @@ MATCH static void Battle_StartEscapeScroll(void) {
 
     index                        = 2;
     g_BattleEventSlots[0].active = 0;
-    func_801DE560(1, 0, 0, 60, s_BattleActionNames[10]);
+    Battle_QueueEvent(1, 0, 0, 60, s_BattleActionNames[10]);
     g_BattleMessageState = 1;
     speed_offset         = g_Battle.scroll_dir * index;
     g_AreaCameraSpeed    = 0x20;
@@ -192,13 +192,13 @@ MATCH static void Battle_FailEscape(void) {
                 flags                         = g_Game.members[i].facing;
                 g_Game.members[i].header.mode = 2;
                 g_Game.members[i].facing      = flags ^ 0x2;
-                func_801DDFEC(i);
-                func_801DD14C(i);
+                Battle_RestoreQueuedItem(i);
+                Battle_CancelTurn(i);
             }
             i++;
         }
         Battle_OpenPanel();
-        func_801DE560(2, 0, 0, 45, UI_MessageGetText(0xF));
+        Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(0xF));
         g_BattleMode    = BATTLE_MODE_TURNS;
         g_BattleStep    = 0;
         g_BattleSubStep = 0;
@@ -229,7 +229,7 @@ MATCH static void Battle_SucceedEscape(void) {
         } while ((count & BYTE_MASK) < 8U);
         Battle_ClearEnemyBattlers();
         Battle_OpenPanel();
-        func_801DE560(2u, 0u, 0u, 45u, UI_MessageGetText(0x10));
+        Battle_QueueEvent(2u, 0u, 0u, 45u, UI_MessageGetText(0x10));
         cell = &g_Battle.ui_mode;
         cell[0] += 1;
     }

@@ -169,13 +169,13 @@ MATCH static void Area_DesertBattlefieldQuadSpriteSpawn(s32 slot) {
         x                 = D_801F364C[index].vx << 8;
         sprite->origin.x  = x;
         y                 = D_801F364C[index].vy << 8;
-        sprite->unk_10    = 0;
+        sprite->origin_z  = 0;
         sprite->origin.y  = y;
         z                 = D_801F368C[index].vx << 5;
-        sprite->unk_18    = z;
+        sprite->vx        = z;
         w                 = D_801F368C[index].vy << 5;
         sprite->unk_20    = 0;
-        sprite->unk_1C    = w;
+        sprite->vy        = w;
     }
 }
 
@@ -239,11 +239,11 @@ MATCH static s32 Area_DesertBattlefieldQuadSpritesRun(void) {
                     }
                     break;
             }
-            sprite->origin.x += sprite->unk_18;
+            sprite->origin.x += sprite->vx;
             sprite->half_size += 8;
-            y                = sprite->origin.y + sprite->unk_1C;
+            y                = sprite->origin.y + sprite->vy;
             sprite->origin.y = y;
-            sprite->unk_10   = TO_COORD(Area_HeightSample(sprite->origin.x, y));
+            sprite->origin_z = TO_COORD(Area_HeightSample(sprite->origin.x, y));
             Area_DesertBattlefieldQuadSpriteDraw(sprite);
         }
         sprite++;

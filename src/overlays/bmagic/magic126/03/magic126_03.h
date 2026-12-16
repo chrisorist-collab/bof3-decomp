@@ -21,24 +21,24 @@ typedef struct ShadowBreathMote {
     TaskHeader   header; /* 0x00 */
     u8           unk_03;
     u8           unk_04; /* +0x04 spawn index; the angle is its low four bits */
-    u8           unk_05;
-    u8           unk_06;
+    u8           half_width;
+    u8           fade_frame;
     u8           pad_07;
-    s32          unk_08;
-    u16          unk_0C;
-    u16          unk_0E;
-    s32          unk_10;
-    s32          unk_14;
+    s32          vz;
+    u16          screen_x;
+    u16          screen_y;
+    s32          world_x;
+    s32          world_y;
     u8           pad_18[4];
     PartyMember* battler; /* +0x1C */
 } ShadowBreathMote;
 
 ASSERT_OFFSET(ShadowBreathMote, unk_04, 0x04);
-ASSERT_OFFSET(ShadowBreathMote, unk_08, 0x08);
-ASSERT_OFFSET(ShadowBreathMote, unk_0C, 0x0C);
-ASSERT_OFFSET(ShadowBreathMote, unk_0E, 0x0E);
-ASSERT_OFFSET(ShadowBreathMote, unk_10, 0x10);
-ASSERT_OFFSET(ShadowBreathMote, unk_14, 0x14);
+ASSERT_OFFSET(ShadowBreathMote, vz, 0x08);
+ASSERT_OFFSET(ShadowBreathMote, screen_x, 0x0C);
+ASSERT_OFFSET(ShadowBreathMote, screen_y, 0x0E);
+ASSERT_OFFSET(ShadowBreathMote, world_x, 0x10);
+ASSERT_OFFSET(ShadowBreathMote, world_y, 0x14);
 ASSERT_PSX_OFFSET(ShadowBreathMote, battler, 0x1C);
 ASSERT_PSX_SIZE(ShadowBreathMote, 0x20);
 

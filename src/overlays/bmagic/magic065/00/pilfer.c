@@ -115,7 +115,7 @@ MATCH void BMagic_PilferReport(void) {
             item = SELF(PartyMember)->script_section.value;
             BMagic_SetTextItemName(item & BYTE_MASK, item >> 8);
         }
-        func_801DE8C0(1, 0x1E, UI_MessageGetText(SELF(PartyMember)->timer));
+        Battle_AddMessage(1, 0x1E, UI_MessageGetText(SELF(PartyMember)->timer));
         SELF(PartyMember)->header.mode += 1;
     }
 }

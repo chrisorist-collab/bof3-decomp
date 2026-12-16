@@ -588,8 +588,6 @@ void func_801F4D80(void);
 void func_801F512C(void);
 void func_801F52F8(void);
 void Area_ActorNextStep(void);
-void func_801F3608(void);
-void func_801F37B4(void);
 void Area_ActorFly(void);
 void func_801F45E4(void);
 void Area_DrawScreenTint(void);

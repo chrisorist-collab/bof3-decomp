@@ -141,35 +141,35 @@
     Effect_Reset()
 
 /* The sway step of the effect work record WORK points to: phase_0C advances and its low six bits set the wave (also stored in the scratchpad halfword at 0x1F800006), which moves unk_20 around unk_08 by 0x18 * sin. */
-#define BMAGIC_SWAY_EFFECT_WORK(WORK, CLEAR)                                                          \
-    phase                        = (WORK)->phase_0C + 1;                                              \
-    (WORK)->phase_0C             = phase;                                                             \
-    phase                        = phase & BMAGIC_PHASE_MASK;                                         \
-    g_ScratchPad.cells.halves[3] = BMAGIC_PHASE_ANGLE(phase);                                         \
-    (WORK)->unk_20               = (WORK)->unk_08 + FIXED_MUL(rsin(BMAGIC_PHASE_ANGLE(phase)), 0x18); \
-    (WORK)->unk_22               = (WORK)->unk_22 + (WORK)->unk_0A;                                   \
-    if ((g_FrameCount & 3) == 0) {                                                                    \
-        (WORK)->unk_06 = (WORK)->unk_06 - 1;                                                          \
-    }                                                                                                 \
-    timer            = (WORK)->timer_05 - 1;                                                          \
-    (WORK)->timer_05 = timer;                                                                         \
-    if (timer == 0) {                                                                                 \
-        g_BattleEffectBattler->param.timer -= 1;                                                      \
-        CLEAR();                                                                                      \
+#define BMAGIC_SWAY_EFFECT_WORK(WORK, CLEAR)                                                                 \
+    phase                        = (WORK)->phase_0C + 1;                                                     \
+    (WORK)->phase_0C             = phase;                                                                    \
+    phase                        = phase & BMAGIC_PHASE_MASK;                                                \
+    g_ScratchPad.cells.halves[3] = BMAGIC_PHASE_ANGLE(phase);                                                \
+    (WORK)->screen_x             = (WORK)->base_screen_x + FIXED_MUL(rsin(BMAGIC_PHASE_ANGLE(phase)), 0x18); \
+    (WORK)->screen_y             = (WORK)->screen_y + (WORK)->unk_0A;                                        \
+    if ((g_FrameCount & 3) == 0) {                                                                           \
+        (WORK)->unk_06 = (WORK)->unk_06 - 1;                                                                 \
+    }                                                                                                        \
+    timer            = (WORK)->timer_05 - 1;                                                                 \
+    (WORK)->timer_05 = timer;                                                                                \
+    if (timer == 0) {                                                                                        \
+        g_BattleEffectBattler->param.timer -= 1;                                                             \
+        CLEAR();                                                                                             \
     }
 
 /* The sway-advance step of the effect work record WORK points to: phase_0C advances and its low six bits set the wave (also stored in the scratchpad halfword at 0x1F800006), which moves unk_20 around unk_08 by 0x18 * sin. */
-#define BMAGIC_SWAY_ADVANCE_WORK(WORK)                                                                         \
-    phase                        = (WORK)->phase_0C + 1;                                                       \
-    (WORK)->phase_0C             = phase;                                                                      \
-    wave                         = phase & BMAGIC_PHASE_MASK;                                                  \
-    g_ScratchPad.cells.halves[3] = (s16)BMAGIC_PHASE_ANGLE(wave);                                              \
-    (WORK)->unk_20               = (WORK)->unk_08 + FIXED_MUL((s32)rsin((s16)BMAGIC_PHASE_ANGLE(wave)), 0x18); \
-    tick                         = (WORK)->unk_06 + 1;                                                         \
-    (WORK)->unk_22               = (WORK)->unk_22 + (WORK)->unk_0A;                                            \
-    (WORK)->unk_06               = tick;                                                                       \
-    if ((tick & BYTE_MASK) == (WORK)->unk_07) {                                                                \
-        (WORK)->header.step += 1;                                                                              \
+#define BMAGIC_SWAY_ADVANCE_WORK(WORK)                                                                                \
+    phase                        = (WORK)->phase_0C + 1;                                                              \
+    (WORK)->phase_0C             = phase;                                                                             \
+    wave                         = phase & BMAGIC_PHASE_MASK;                                                         \
+    g_ScratchPad.cells.halves[3] = (s16)BMAGIC_PHASE_ANGLE(wave);                                                     \
+    (WORK)->screen_x             = (WORK)->base_screen_x + FIXED_MUL((s32)rsin((s16)BMAGIC_PHASE_ANGLE(wave)), 0x18); \
+    tick                         = (WORK)->unk_06 + 1;                                                                \
+    (WORK)->screen_y             = (WORK)->screen_y + (WORK)->unk_0A;                                                 \
+    (WORK)->unk_06               = tick;                                                                              \
+    if ((tick & BYTE_MASK) == (WORK)->unk_07) {                                                                       \
+        (WORK)->header.step += 1;                                                                                     \
     }
 
 /* One remembered position of an effect's trail. */
@@ -348,39 +348,39 @@ extern BMagicDrawRingsStepHandlers BMagic_EffectStepHandlers;
 /* The effect work record D_801F17B4 points to: func_801F006C clears bytes 0-4, func_801EF33C dispatches on mode. magic070-072 keep a pool of them, one record per sparkle; magic131 keeps a pool of 48. */
 typedef struct BMagicEffect {
     /* 0x00 */ TaskHeader   header;
-    /* 0x03 */ u8           unk_03;
-    /* 0x04 */ u8           unk_04;
+    /* 0x03 */ u8           color_index;
+    /* 0x04 */ u8           sparkle_type;
     /* 0x05 */ u8           timer_05;
     /* 0x06 */ u8           unk_06;
     /* 0x07 */ u8           unk_07;
-    /* 0x08 */ u16          unk_08;
+    /* 0x08 */ u16          base_screen_x;
     /* 0x0A */ u16          unk_0A;
     /* 0x0C */ u16          phase_0C;
     /* 0x0E */ u8           pad_0E[6];
     /* 0x14 */ WorldPos     pos;
-    /* 0x20 */ s16          unk_20;
-    /* 0x22 */ u16          unk_22;
+    /* 0x20 */ s16          screen_x;
+    /* 0x22 */ u16          screen_y;
     /* 0x24 */ u8           pad_24[2];
-    /* 0x26 */ s16          unk_26;
+    /* 0x26 */ s16          delay_timer;
     /* 0x28 */ PartyMember* battler;
 } BMagicEffect;
 
 /* header.flags bit of a BMagicEffect slot that is running. */
 #define BMAGIC_EFFECT_IN_USE 0x01
 
-ASSERT_OFFSET(BMagicEffect, unk_03, 0x03);
+ASSERT_OFFSET(BMagicEffect, color_index, 0x03);
 
-ASSERT_OFFSET(BMagicEffect, unk_04, 0x04);
+ASSERT_OFFSET(BMagicEffect, sparkle_type, 0x04);
 ASSERT_OFFSET(BMagicEffect, timer_05, 0x05);
 ASSERT_OFFSET(BMagicEffect, unk_06, 0x06);
 ASSERT_OFFSET(BMagicEffect, unk_07, 0x07);
-ASSERT_OFFSET(BMagicEffect, unk_08, 0x08);
+ASSERT_OFFSET(BMagicEffect, base_screen_x, 0x08);
 ASSERT_OFFSET(BMagicEffect, unk_0A, 0x0A);
 ASSERT_OFFSET(BMagicEffect, phase_0C, 0x0C);
 ASSERT_OFFSET(BMagicEffect, pos, 0x14);
-ASSERT_OFFSET(BMagicEffect, unk_20, 0x20);
-ASSERT_OFFSET(BMagicEffect, unk_22, 0x22);
-ASSERT_OFFSET(BMagicEffect, unk_26, 0x26);
+ASSERT_OFFSET(BMagicEffect, screen_x, 0x20);
+ASSERT_OFFSET(BMagicEffect, screen_y, 0x22);
+ASSERT_OFFSET(BMagicEffect, delay_timer, 0x26);
 ASSERT_OFFSET(BMagicEffect, battler, 0x28);
 ASSERT_PSX_SIZE(BMagicEffect, 0x2C);
 
@@ -396,7 +396,7 @@ typedef enum BMagicSparkleType {
 /* The record of an effect that orbits its battler: the angle advances every frame and the radius scales sin and cos. */
 typedef struct BMagicOrbit {
     /* 0x00 */ TaskHeader header;
-    /* 0x03 */ u8         unk_03;
+    /* 0x03 */ u8         roll_step;
     /* 0x04 */ u8         orbit_index;
     /* 0x05 */ u8         timer_05;
     /* 0x06 */ u8         timer_06;
@@ -404,7 +404,7 @@ typedef struct BMagicOrbit {
     /* 0x08 */ u8         frames_left;
     /* 0x09 */ u8         unk_09;
     /* 0x0A */ u8         unk_0A;
-    /* 0x0B */ u8         unk_0B;
+    /* 0x0B */ u8         wedge_phase;
     /* 0x0C */ s16        radius;
     /* 0x0E */ u16        angle;
     /* 0x10 */ WorldPos   pos;
@@ -437,7 +437,7 @@ extern BMagicOrbit* g_BMagicOrbit;
     g_BMagicOrbit->pos.y.fixed =                                                                      \
         g_BattleEffectBattler->pos.y.fixed + rcos((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius; \
     COORD_INT(g_BMagicOrbit->pos.z) += g_BMagicOrbit->unk_0A;                                         \
-    g_BMagicOrbit->unk_0B++;                                                                          \
+    g_BMagicOrbit->wedge_phase++;                                                                     \
     if (g_FrameCount & 0x1) {                                                                         \
         if (--g_BMagicOrbit->unk_09 == 0) {                                                           \
             g_BattleEffectBattler->param.timer--;                                                     \
@@ -531,8 +531,8 @@ void Effect_SparkleClear(void);
         (rec)->header.flags = 0;       \
         (rec)->header.mode  = 0;       \
         (rec)->header.step  = 0;       \
-        (rec)->unk_03       = 0;       \
-        (rec)->unk_04       = 0;       \
+        (rec)->color_index  = 0;       \
+        (rec)->sparkle_type = 0;       \
     } while (0)
 
 #define BMAGIC_CLEAR_ORBIT(rec)  \
@@ -540,7 +540,7 @@ void Effect_SparkleClear(void);
         (rec)->header.flags = 0; \
         (rec)->header.mode  = 0; \
         (rec)->header.step  = 0; \
-        (rec)->unk_03       = 0; \
+        (rec)->roll_step    = 0; \
         (rec)->orbit_index  = 0; \
     } while (0)
 

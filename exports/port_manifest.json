@@ -2016,7 +2016,6 @@
     [2148192372,"func_800AD074"],
     [2148201140,"func_800AF2B4"],
     [2148202168,"func_800AF6B8"],
-    [2148202340,"func_800AF764"],
     [2148203604,"func_800AFC54"],
     [2148204928,"func_800B0180"],
     [2148212872,"func_800B2088"],
@@ -2108,9 +2107,6 @@
     [2148627984,"func_80117610"],
     [2148629040,"func_80117A30"],
     [2148629492,"func_80117BF4"],
-    [2149160280,"func_80199558"],
-    [2149206976,"func_801A4BC0"],
-    [2149249936,"func_801AF390"],
     [2149252632,"func_801AFE18"],
     [2149381476,"func_801CF564"],
     [2149381544,"func_801CF5A8"],
@@ -2185,13 +2181,9 @@
     [2149415632,"func_801D7AD0"],
     [2149423892,"func_801D9B14"],
     [2149430564,"func_801DB524"],
-    [2149437772,"func_801DD14C"],
-    [2149441516,"func_801DDFEC"],
     [2149441936,"func_801DE190"],
     [2149441968,"func_801DE1B0"],
     [2149441984,"func_801DE1C0"],
-    [2149442912,"func_801DE560"],
-    [2149443776,"func_801DE8C0"],
     [2149455488,"func_801E1680"],
     [2149459900,"func_801E27BC"],
     [2149465736,"func_801E3E88"],
@@ -4471,10 +4463,6 @@
         [2148280028,"func_800C26DC",["emi/boss/boss018/16"]],
         [2148280080,"func_800C2710",["emi/boss/boss025/13"]],
         [2148281184,"func_800C2B60",["emi/boss/boss025/13"]],
-        [2149249936,"func_801AF390",["emi/etc/game/00"]],
-        [2149437772,"func_801DD14C",["emi/battle/battle/03"]],
-        [2149441516,"func_801DDFEC",["emi/battle/battle/03","emi/etc/start/08"]],
-        [2149442912,"func_801DE560",["emi/battle/battle/03"]],
         [2149510148,"func_801EEC04",["emi/battle/batl_ovr/00","emi/bmagic/magic012/00","emi/bmagic/magic044/03","emi/bmagic/magic045/00","emi/bmagic/magic059/03","emi/bmagic/magic069/03","emi/bmagic/magic078/03","emi/bmagic/magic079/03","emi/bmagic/magic080/00","emi/bmagic/magic083/03","emi/bmagic/magic087/03","emi/bmagic/magic092/03","emi/bmagic/magic093/03","emi/bmagic/magic094/03","emi/bmagic/magic097/03","emi/bmagic/magic098/03","emi/bmagic/magic106/03","emi/bmagic/magic107/03","emi/bmagic/magic108/03","emi/bmagic/magic121/03","emi/bmagic/magic122/03","emi/bmagic/magic123/03","emi/bmagic/magic125/03","emi/bmagic/magic126/03","emi/bmagic/magic143/03","emi/bmagic/magic144/03","emi/bmagic/magic158/03","emi/bmagic/magic159/03","emi/bmagic/magic166/03","emi/bmagic/magic172/03","emi/bmagic/magic173/03","emi/bmagic/magic213/03","emi/bmagic/magic218/03"]],
         [2149510160,"func_801EEC10",["emi/bmagic/magic038/03","emi/bmagic/magic048/03","emi/bmagic/magic050/03","emi/bmagic/magic053/03","emi/bmagic/magic055/03","emi/bmagic/magic066/03","emi/bmagic/magic075/03","emi/bmagic/magic091/03","emi/bmagic/magic100/03","emi/bmagic/magic103/03","emi/bmagic/magic120/03","emi/bmagic/magic129/03","emi/bmagic/magic130/03","emi/bmagic/magic145/03","emi/bmagic/magic146/03","emi/bmagic/magic216/00","emi/bmagic/magic220/03","emi/bmagic/magic222/03","emi/bmagic/magic223/03","emi/bmagic/magic226/03"]],
         [2149510164,"func_801EEC14",["emi/bmagic/magic010/00","emi/bmagic/magic013/03","emi/bmagic/magic102/03","emi/bmagic/magic104/03","emi/bmagic/magic105/03","emi/bmagic/magic109/03","emi/bmagic/magic115/03","emi/bmagic/magic116/03","emi/bmagic/magic124/03","emi/bmagic/magic219/03","emi/bmagic/magic225/03"]],
@@ -6302,9 +6290,7 @@
         [2149514908,80,"Actor_Clear"]
       ],
       "id":"emi/bmagic/magic058/03",
-      "imports":[
-        [2149443776,"func_801DE8C0",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":355,
       "ptr_aliases":[],
@@ -6723,7 +6709,6 @@
       ],
       "id":"emi/bmagic/magic065/00",
       "imports":[
-        [2149443776,"func_801DE8C0",["emi/battle/battle/03"]],
         [2149472524,"func_801E590C",["emi/battle/battle/03","emi/etc/start/08"]]
       ],
       "load":2149510144,
@@ -6885,9 +6870,7 @@
         [2149514216,176,"Effect_SetActorMatrix"]
       ],
       "id":"emi/bmagic/magic068/03",
-      "imports":[
-        [2149443776,"func_801DE8C0",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":364,
       "ptr_aliases":[],
@@ -10259,11 +10242,8 @@
       ],
       "id":"emi/bmagic/magic151/03",
       "imports":[
-        [2149437772,"func_801DD14C",["emi/battle/battle/03"]],
-        [2149441516,"func_801DDFEC",["emi/battle/battle/03","emi/etc/start/08"]],
         [2149441936,"func_801DE190",["emi/battle/battle/03"]],
-        [2149441968,"func_801DE1B0",["emi/battle/battle/03"]],
-        [2149442912,"func_801DE560",["emi/battle/battle/03"]]
+        [2149441968,"func_801DE1B0",["emi/battle/battle/03"]]
       ],
       "load":2149510144,
       "module_id":426,
@@ -10709,9 +10689,7 @@
         [2149516236,80,"Actor_Clear"]
       ],
       "id":"emi/bmagic/magic169/03",
-      "imports":[
-        [2148202340,"func_800AF764",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":435,
       "ptr_aliases":[],
@@ -10895,9 +10873,7 @@
         [2149511064,224,"BMagic_SetTextItemName"]
       ],
       "id":"emi/bmagic/magic216/00",
-      "imports":[
-        [2149443776,"func_801DE8C0",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":439,
       "ptr_aliases":[],
@@ -11545,9 +11521,7 @@
         [2148277584,40,"Boss_EndBattle"]
       ],
       "id":"emi/boss/boss007/16",
-      "imports":[
-        [2149442912,"func_801DE560",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":289,
       "ptr_aliases":[],
@@ -11751,8 +11725,7 @@
       ],
       "id":"emi/boss/boss013/16",
       "imports":[
-        [2148190036,"func_800AC754",["emi/battle/battle/15"]],
-        [2149442912,"func_801DE560",["emi/battle/battle/03"]]
+        [2148190036,"func_800AC754",["emi/battle/battle/15"]]
       ],
       "load":2148276224,
       "module_id":292,
@@ -13961,9 +13934,7 @@
         [2149427432,448,"Fairy_ApplyFairyName"]
       ],
       "id":"emi/etc/commu02/08",
-      "imports":[
-        [2149249936,"func_801AF390",["emi/etc/game/00"]]
-      ],
+      "imports":[],
       "load":2149387264,
       "module_id":26,
       "ptr_aliases":[],
@@ -31592,7 +31563,6 @@
       ],
       "id":"emi/world04/area168/13",
       "imports":[
-        [2149206976,"func_801A4BC0",["emi/etc/game/00"]],
         [2149526600,"func_801F2C48",["emi/world00/area001/13","emi/world00/area003/13","emi/world00/area023/13","emi/world00/area026/13","emi/world00/area028/13","emi/world00/area032/13","emi/world01/area039/13","emi/world01/area041/13","emi/world01/area043/13","emi/world01/area047/13","emi/world01/area048/13","emi/world01/area059/13","emi/world01/area060/13","emi/world01/area067/14","emi/world01/area068/13","emi/world01/area069/13","emi/world02/area077/14","emi/world02/area080/13","emi/world02/area085/13","emi/world02/area086/13","emi/world02/area088/13","emi/world02/area095/13","emi/world02/area096/13","emi/world02/area098/13","emi/world02/area102/13","emi/world02/area103/13","emi/world02/area105/13","emi/world02/area106/13","emi/world02/area107/13","emi/world03/area118/13","emi/world03/area119/13","emi/world03/area125/13","emi/world03/area132/13","emi/world03/area134/13","emi/world03/area139/13","emi/world03/area143/13","emi/world03/area144/13","emi/world03/area147/13","emi/world03/area149/13","emi/world04/area157/13","emi/world04/area158/13","emi/world04/area160/13","emi/world04/area161/13","emi/world04/area162/13","emi/world04/area163/13","emi/world04/area164/13","emi/world04/area165/13","emi/world04/area166/13","emi/world04/area169/13","emi/world04/area172/13","emi/world04/area173/14","emi/world04/area174/13","emi/world04/area176/13","emi/world04/area177/13","emi/world04/area178/13","emi/world04/area179/13","emi/world04/area180/13","emi/world04/area181/13","emi/world04/area182/13","emi/world04/area183/13","emi/world04/area184/13","emi/world04/area185/13","emi/world04/area196/13","emi/world04/area197/13","emi/world04/area198/13"]]
       ],
       "load":2149526528,
@@ -35176,7 +35146,6 @@
         [2149053324,"PAD_init2"],
         [2149053340,"SysEnqIntRP"],
         [2149053356,"SysDeqIntRP"],
-        [2149160280,"func_80199558",["emi/etc/game/00"]],
         [2149387268,"func_801D0C04",["emi/etc/commu04/06","emi/etc/game/01","emi/scenario/sce15ef0/00","emi/scenario/sce15ef1/00","emi/scenario/sce15ef2/00","emi/scenario/sce15ef3/00"]],
         [2149396380,"func_801D2F9C",["emi/etc/shisu/00"]],
         [2149459900,"func_801E27BC",["emi/etc/shop/00"]],

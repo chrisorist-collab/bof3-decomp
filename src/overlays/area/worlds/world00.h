@@ -21,6 +21,5 @@ void  Fishing_SetDrawMode(s32 graphic, s32 layer);
 SPRT* Fishing_DrawSprite(s32 icon_index, s32 layer, s16 sprite_x, s16 sprite_y);
 /* func_801F3060 */
 void  Area_InitSceneSpriteActor(void);
-void  func_801F36D0(void);
 
 #endif

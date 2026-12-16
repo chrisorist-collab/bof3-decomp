@@ -996,11 +996,12 @@ extern u8  D_8017F90D;
 s32        Actor_StartMessage(ScriptState* entry_record);
 void       func_800B0180(void);
 void       func_800B2088(void);
-void       func_80199558(void);
 void       func_801D0C04(void);
 void       func_801D2F9C(void);
 void       func_801E27BC(void);
 void       func_801E8D14(void);
+/* func_80199558 */
+void       UI_PanelUpdateMode(void);
 void       func_801E9074(void);
 void       func_801EFD98(void);
 void       func_801EFEFC(void);

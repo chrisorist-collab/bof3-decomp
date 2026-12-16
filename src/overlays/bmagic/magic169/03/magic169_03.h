@@ -18,7 +18,6 @@ extern BMagicBenedictionStepHandlers         g_BMagicBenedictionStepHandlers;
 /* g_BMagicBenedictionRunStepHandlers */
 /* D_801EEC14 */
 extern BMagicBenedictionSequenceStepHandlers g_BMagicBenedictionRunStepHandlers;
-void                                         func_800AF764(void);
 /* g_BMagicBenedictionMemberModeHandlers */
 /* D_801F0420 */
 extern Callback                              g_BMagicBenedictionMemberModeHandlers[];

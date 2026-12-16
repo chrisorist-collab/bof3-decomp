@@ -22,13 +22,13 @@ extern AreaDefRow g_AreaDefRows[AREA052_DEF_ROW_COUNT];
 /* One of the sixteen effect rows at the area work window: a rising, fading
  * textured quad. */
 typedef struct AreaEffectRow {
-    WorldPos pos;    /* 0x00 */
-    s32      unk_0C; /* 0x0C */
-    u32      unk_10; /* 0x10 */
-    u8       unk_14; /* 0x14 */
-    u8       active; /* 0x15 nonzero while the row is in use */
-    u8       unk_16; /* 0x16 */
-    u8       unk_17; /* 0x17 */
+    WorldPos pos;     /* 0x00 */
+    s32      unk_0C;  /* 0x0C */
+    u32      z_depth; /* 0x10 */
+    u8       shade;   /* 0x14 */
+    u8       active;  /* 0x15 nonzero while the row is in use */
+    u8       life;    /* 0x16 */
+    u8       unk_17;  /* 0x17 */
 } AreaEffectRow;
 
 ASSERT_OFFSET(AreaEffectRow, pos, 0x00);

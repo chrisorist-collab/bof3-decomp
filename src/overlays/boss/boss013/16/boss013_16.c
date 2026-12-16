@@ -227,7 +227,7 @@ MATCH static void Boss_RevealNinaSprite(void) {
 
     Battle_OpenPanel();
     SYS_CopyString(*g_TextVariables, g_SaveData.characters[D_80181B11].name, 8);
-    func_801DE560(2, 0, 0, 45, UI_MessageGetText(0x25U));
+    Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(0x25U));
     g_BossNinaEscapeTurns = 0;
     Party_MemberLoadSprite(CHAR_ID_NINA_YOUNG, 1);
     SELF(PartyMember)->draw_layer = 4;
@@ -302,7 +302,7 @@ MATCH static u8 Boss_RunRescueEvent(u32 mode) {
             }
             Battle_OpenPanel();
             SYS_CopyString(*g_TextVariables, g_SaveData.characters[D_80181B11].name, 8);
-            func_801DE560(2, 0, 0, 0x2D, UI_MessageGetText(0x25U));
+            Battle_QueueEvent(2, 0, 0, 0x2D, UI_MessageGetText(0x25U));
             g_BossNinaEscapeTurns = 0;
             SELF_SET(&g_BattleEnemyBattlers[2]);
             g_BattleCurrentEnemy = &g_BattleEnemyBattlers[2];

@@ -94,7 +94,7 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
             g_BattleResult |= 4;
             g_Game.members[0].u.turn.action_flags.value &= ~BATTLER_ACTION_DRAGON_FORM;
             SYS_CopyString(text, (u8*)&g_Abilities[ABILITY_WHELP_BREATH], 0xC);
-            func_801DE560(1, 1, 0, 0x1E, text);
+            Battle_QueueEvent(1, 1, 0, 0x1E, text);
             message_state  = (u8*)&g_BattleMessageState;
             *message_state = 1;
             SELF_SET(&g_Game.members[0]);

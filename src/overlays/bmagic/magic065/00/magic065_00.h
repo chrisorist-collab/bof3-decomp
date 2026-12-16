@@ -12,8 +12,7 @@ extern BMagicRingStepHandlers g_BMagicOverlayModeHandlers;
 /* The drop chance of each rate index. */
 extern s8                     g_BMagicPilferOddsScale[];
 
-void func_801DE8C0(s32 index, s32 record_type, u8* text);
-u32  func_801E590C(u32 mode, u32 effect_type);
+u32 func_801E590C(u32 mode, u32 effect_type);
 
 void Effect_SetDuration(void);
 

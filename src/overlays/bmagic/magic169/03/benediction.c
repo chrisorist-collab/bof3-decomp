@@ -16,7 +16,7 @@ MATCH static void BMagic_BenedictionTask(void) {
     handlers = g_BMagicBenedictionStepHandlers;
     SYS_DISPATCH_BYTE(handlers.steps, SELF(PartyMember)->header.mode);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.mode != 0) {
-        func_800AF764();
+        Battle_ProjectRange();
         BMagic_BenedictionDrawHalo();
     }
     BMAGIC_RUN_EFFECT_SLOTS(BMAGIC_EFFECT_SLOTS, BMagic_BenedictionMemberUpdate);

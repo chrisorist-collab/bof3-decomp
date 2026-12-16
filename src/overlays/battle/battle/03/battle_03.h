@@ -711,7 +711,6 @@ u32         Battle_ApplyDamage(u8 attacker_slot, u8 target_slot);
 void        Battle_SetPoisonDamage(u32 battler_index);
 /* func_801DD08C */
 void        Battle_CopyCharactersToMembers(void);
-void        Battle_CancelTurn(u8 battler_index);
 /* func_801DD29C */
 void        Battle_QueueAttackCommands(void);
 /* func_801DD3CC */
@@ -725,12 +724,10 @@ void        Battle_SpawnActorEffects(void);
 /* func_801DDCB4 */
 u8          Battle_RollStatusRecovery(u32 battler_index);
 u8          Battle_RestoreItem(u32 counter_index, u32 packed_value);
-void        Battle_RestoreQueuedItem(u32 battler_index);
 /* func_801DE1D4 */
 void        Battle_StartBattlerGhosts(void);
 /* func_801DE43C */
 void        Battle_UpdateEvents(void);
-void        Battle_QueueEvent(u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 /* func_801DE60C */
 void        Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 /* func_801DE690 */
@@ -744,7 +741,6 @@ void        Battle_EventEndNoOp(void);
 /* func_801DE804 */
 void        Battle_ClearEventSlots(void);
 /* func_801DE8C0 */
-void        Battle_AddMessage(u8 index, u8 record_type, u8* text);
 /* func_801DE92C */
 u8          Battle_HasPendingMessages(void);
 void        Battle_SetTextEnemyName(u32 enemy_index);

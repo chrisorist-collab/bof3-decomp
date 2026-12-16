@@ -16,10 +16,10 @@ MATCH static void Effect_StartOrbit(void) {
         g_BMagicOrbit->timer_05    = RANDOM_MASK(7) + 5;
         g_BMagicOrbit->timer_06    = RANDOM_MASK(7) + 5;
         g_BMagicOrbit->timer_07    = RANDOM_MASK(7) + 5;
-        g_BMagicOrbit->unk_03      = 0;
+        g_BMagicOrbit->roll_step   = 0;
         g_BMagicOrbit->unk_09      = 0;
         g_BMagicOrbit->unk_0A      = RANDOM_MASK(3) << 3;
-        g_BMagicOrbit->unk_0B      = rand();
+        g_BMagicOrbit->wedge_phase = rand();
         g_BMagicOrbit->radius      = g_ScratchPad.cells.halves[0];
         g_BMagicOrbit->header.step++;
     }
