@@ -35,11 +35,11 @@ typedef struct SceneEffectRow {
     u8  active;      /* +0x00 */
     u8  unk_1;       /* +0x01 */
     u8  life;        /* +0x02 */
-    u8  unk_3;       /* +0x03 */
+    u8  pad_03;      /* +0x03 */
     s32 x;           /* +0x04 */
     s32 y;           /* +0x08 */
     s32 z;           /* +0x0C */
-    s32 unk_10;      /* +0x10 */
+    s32 pad_10;      /* +0x10 */
     s32 half_height; /* +0x14 */
     s32 vz;          /* +0x18 */
     s32 floor_z;     /* +0x1C */

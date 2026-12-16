@@ -20,7 +20,7 @@ extern Callback g_AreaModeHandlers[];
  * as the grey. */
 typedef struct AreaRingEffect {
     WorldPos pos;        /* 0x00 */
-    s32      unk_0C;     /* 0x0C */
+    s32      pad_0C;     /* 0x0C */
     s16      size;       /* 0x10 the size both ring passes project from */
     s16      size_delta; /* 0x12 what the second ring pass takes off the size */
     u8       active;     /* 0x14 nonzero while the ring is in use */

@@ -419,7 +419,7 @@ MATCH static void BMagic_KaiserBreathDragonBreathe(void) {
         ring_battler                                    = g_BattleEffectBattler;
         g_BMagicKaiserBreathParticles[slot].header.mode = BMAGIC_KAISER_BREATH_PARTICLE_ORB;
         g_BMagicKaiserBreathParticles[slot].header.step = 0;
-        g_BMagicKaiserBreathParticles[slot].unk_07      = i;
+        g_BMagicKaiserBreathParticles[slot].index       = i;
         g_BMagicKaiserBreathParticles[slot].battler     = ring_battler;
         g_BattleEffectBattler->param.timer += 1;
     }
@@ -431,7 +431,7 @@ MATCH static void BMagic_KaiserBreathDragonBreathe(void) {
         spark_battler                                   = g_BattleEffectBattler;
         g_BMagicKaiserBreathParticles[slot].header.mode = BMAGIC_KAISER_BREATH_PARTICLE_SPARK;
         g_BMagicKaiserBreathParticles[slot].header.step = 0;
-        g_BMagicKaiserBreathParticles[slot].unk_07      = i;
+        g_BMagicKaiserBreathParticles[slot].index       = i;
         g_BMagicKaiserBreathParticles[slot].battler     = spark_battler;
         g_BMagicKaiserBreathParticles[slot].delay_timer = (i < 16) ? ((i & 0xF) >> 1) + 1 : (i & 0xF) + 1;
         g_BattleEffectBattler->param.timer += 1;
@@ -777,7 +777,7 @@ MATCH void BMagic_KaiserBreathOrbStart(void) {
     s32  z;
     u8   phase;
 
-    phase                                     = g_BMagicKaiserBreathOrbPhases[g_BMagicKaiserBreathParticle->unk_07];
+    phase                                     = g_BMagicKaiserBreathOrbPhases[g_BMagicKaiserBreathParticle->index];
     angle_cell                                = &g_ScratchPad.cells.halves[3];
     *angle_cell                               = phase << 7;
     g_BMagicKaiserBreathParticle->pos.x.fixed = g_AreaScrollTargetX + ((rsin(phase << 7) << 6) >> 3);
@@ -828,14 +828,14 @@ MATCH void BMagic_KaiserBreathSparkStart(void) {
     s16* angle_cell;
     u8   phase;
 
-    phase                                     = g_BMagicKaiserBreathSparkPhases[g_BMagicKaiserBreathParticle->unk_07];
+    phase                                     = g_BMagicKaiserBreathSparkPhases[g_BMagicKaiserBreathParticle->index];
     angle_cell                                = &g_ScratchPad.cells.halves[3];
     *angle_cell                               = phase << 6;
     g_BMagicKaiserBreathParticle->pos.x.fixed = g_AreaScrollTargetX + ((rsin(phase << 6) << 6) >> 3);
     g_BMagicKaiserBreathParticle->pos.y.fixed = g_AreaScrollTargetY + ((rcos(*angle_cell) << 6) >> 3);
     g_BMagicKaiserBreathParticle->pos.z.fixed = g_BattleEffectBattler->pos.z.fixed;
     COORD_INT(g_BMagicKaiserBreathParticle->pos.z) +=
-        g_BMagicKaiserBreathSparkDepths[g_BMagicKaiserBreathParticle->unk_07] << 6;
+        g_BMagicKaiserBreathSparkDepths[g_BMagicKaiserBreathParticle->index] << 6;
     g_BMagicKaiserBreathParticle->phase_0C = 0x40;
     g_BMagicKaiserBreathParticle->timer_05 = 16;
     g_BMagicKaiserBreathParticle->radius   = 8;

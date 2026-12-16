@@ -24,19 +24,22 @@ typedef enum FishingShopMessageId {
 } FishingShopMessageId;
 
 /* The most of one item the player can hold. */
-#define FISHING_SHOP_STACK_MAX     99
+#define FISHING_SHOP_STACK_MAX         99
 /* The shop's list cursor: the row in the low bits, the flags above. CHOSEN while the quantity prompt is open,
  * LOCKED while the too-greedy notice or the confirm-all question holds the list. */
-#define FISHING_SHOP_CURSOR_ROW    0x0F
-#define FISHING_SHOP_CURSOR_CHOSEN 0x40
-#define FISHING_SHOP_CURSOR_LOCKED 0x80
+#define FISHING_SHOP_CURSOR_ROW        0x0F
+#define FISHING_SHOP_CURSOR_CHOSEN     0x40
+#define FISHING_SHOP_CURSOR_LOCKED     0x80
+
+#define FISHING_SHOP_FORMAT_BYTES      5
+#define FISHING_SHOP_HEADER_TAIL_BYTES 3
 
 /* Payload prologue: the loader-verified module id and the "*%2d" format the
  * cost printers pass to sprintf. */
 typedef struct FishingShopOverlayHeader {
-    OverlayHeader overlay;   /* 0x00 */
-    char          format[5]; /* 0x04 "*%2d" */
-    u8            unk_09[3];
+    OverlayHeader overlay;                           /* 0x00 */
+    char          format[FISHING_SHOP_FORMAT_BYTES]; /* 0x04 "*%2d" */
+    u8            pad_09[FISHING_SHOP_HEADER_TAIL_BYTES];
 } FishingShopOverlayHeader;
 
 ASSERT_SIZE(FishingShopOverlayHeader, 0xc);

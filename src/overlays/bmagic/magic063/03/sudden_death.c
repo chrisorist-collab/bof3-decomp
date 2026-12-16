@@ -152,7 +152,7 @@ MATCH void BMagic_SuddenDeathBurstSpawn(void) {
             g_BMagicSuddenDeathOrbits[slot].orbit.orbit_index = i;
             g_BMagicSuddenDeathOrbits[slot].owner             = task;
             val                                               = ((i >> 1) & 0x70) + (RANDOM_MASK(0xF)) + 1;
-            g_BMagicSuddenDeathOrbits[slot].orbit.unk_0A      = val;
+            g_BMagicSuddenDeathOrbits[slot].orbit.step.delay  = val;
             g_BMagicSuddenDeathOrbits[slot].orbit.frames_left = 64 - val;
             SELF(PartyMember)->param.timer++;
         }

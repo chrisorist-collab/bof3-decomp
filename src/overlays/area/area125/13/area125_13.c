@@ -174,7 +174,7 @@ MATCH static void Area_DesertBattlefieldQuadSpriteSpawn(s32 slot) {
         z                 = D_801F368C[index].vx << 5;
         sprite->vx        = z;
         w                 = D_801F368C[index].vy << 5;
-        sprite->unk_20    = 0;
+        sprite->vz        = 0;
         sprite->vy        = w;
     }
 }

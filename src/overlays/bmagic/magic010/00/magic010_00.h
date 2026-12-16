@@ -10,7 +10,7 @@ typedef struct Magic010Task {
     TaskHeader header;
     u8         pad_03[6];
     u8         count;
-    u8         unk_0A;
+    u8         pad_0A;
     u8         timer;
 } Magic010Task;
 

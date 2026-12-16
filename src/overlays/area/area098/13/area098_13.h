@@ -38,11 +38,11 @@ typedef struct AreaStreakSlot {
     u8     life;       /* 0x02 */
     u8     head_shade; /* 0x03 - shade at the first point */
     u8     tail_shade; /* 0x04 - shade at the second point */
-    u8     unk_05[3];
+    u8     pad_05[3];
     VECTOR head;   /* 0x08 */
     VECTOR tail;   /* 0x18 */
     s32    vel[3]; /* 0x28 */
-    s32    unk_34;
+    s32    pad_34;
 } AreaStreakSlot;
 
 ASSERT_SIZE(AreaStreakSlot, 0x38);

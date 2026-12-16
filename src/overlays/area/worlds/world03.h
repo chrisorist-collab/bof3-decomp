@@ -25,14 +25,14 @@ typedef struct AreaQuadSprite {
     u8      count;
     u8      shade;     /* the shade of the sprite */
     u16     half_size; /* the projected half-size */
-    u8      unk_06[2];
+    u16     pad_06;
     Offset2 origin;
     s32     origin_z;
-    s32     unk_14;
+    s32     pad_14;
     s32     vx;
     s32     vy;
-    s32     unk_20;
-    s32     unk_24;
+    s32     vz;
+    s32     pad_24;
 } AreaQuadSprite;
 
 ASSERT_OFFSET(AreaQuadSprite, shade, 0x03);

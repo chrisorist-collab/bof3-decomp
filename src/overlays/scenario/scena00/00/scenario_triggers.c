@@ -262,9 +262,10 @@ MATCH static void Scene_SeedShatterSamples(void) {
 }
 
 typedef struct SceneLife {
-    u8  unk_00[2];
+    u8  pad_00[SCENE_SAMPLE_PAD_00_BYTES];
     u16 lifetime[SCENE_EFFECT_CELL_COUNT];
-    u8  unk_1A[0x0E];
+    s16 weight[SCENE_SAMPLE_WEIGHT_COUNT];
+    u8  pad_20[SCENE_SAMPLE_PAD_20_BYTES];
 } SceneLife;
 
 /* func_801FC3A0 */

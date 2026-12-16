@@ -23,13 +23,15 @@ extern u8 g_AreaMyriaStationTileCodeTables[];
 
 /* The scratchpad cell holding this mode's work pointer. */
 
+#define AREA_PART_PAD_BYTES      2
+
 /* A part row: the base cell and the four corner cell offsets around it. */
 typedef struct AreaPart {
-    u8  x;           /* 0x00 */
-    u8  y;           /* 0x01 */
-    u8  cells[4][3]; /* 0x02 */
-    u8  unk_0E[2];   /* 0x0E */
-    u32 cell;        /* 0x10 */
+    u8  x;                           /* 0x00 */
+    u8  y;                           /* 0x01 */
+    u8  cells[4][3];                 /* 0x02 */
+    u8  pad_0E[AREA_PART_PAD_BYTES]; /* 0x0E */
+    u32 cell;                        /* 0x10 */
 } AreaPart;
 
 ASSERT_OFFSET(AreaPart, cells, 0x02);

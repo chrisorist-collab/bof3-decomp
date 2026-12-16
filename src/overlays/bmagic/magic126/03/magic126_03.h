@@ -19,7 +19,7 @@ typedef enum BMagicShadowBreathEffectMode {
 /* One of the 128 records BMagic_AllocEffect claims. */
 typedef struct ShadowBreathMote {
     TaskHeader   header; /* 0x00 */
-    u8           unk_03;
+    u8           pad_03;
     u8           spawn_index; /* +0x04 spawn index; the angle is its low four bits */
     u8           half_width;
     u8           fade_frame;

@@ -10,7 +10,7 @@ typedef struct AreaSprite {
     u8      count;
     u8      timer;
     Vec3S32 origin;
-    u8      unk_10[4];
+    s32     pad_10; /* 0x10 VECTOR 4th word */
     VECTOR  normal;
     u16     half_size;
     u8      color_mask;

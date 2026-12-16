@@ -139,13 +139,11 @@ MATCH void Shop_ClearScreenTile(void) {
     Menu_ClearScreenTile();
 }
 
-/* One 0x18-byte shop filter record: the 0x10-byte key and the packed count word. */
+#define SHOP_FILTER_NAME_WORDS 5
+
+/* One 0x18-byte save-card directory record viewed as 32-bit words for aligned copy. */
 typedef struct ShopFilter {
-    u32 unk_00;
-    u32 unk_04;
-    u32 unk_08;
-    u32 unk_0C;
-    u32 unk_10;
+    u32 name_words[SHOP_FILTER_NAME_WORDS];
     u32 count;
 } ShopFilter;
 

@@ -28,7 +28,7 @@
                 BMAGIC_EFFECT_SLOTS[slot].header.step  = 0;                                    \
                 BMAGIC_EFFECT_SLOTS[slot].color_index  = rand() & 3;                           \
                 BMAGIC_EFFECT_SLOTS[slot].sparkle_type = g_BattleEffectBattler->pick.variant;  \
-                BMAGIC_EFFECT_SLOTS[slot].unk_07       = i;                                    \
+                BMAGIC_EFFECT_SLOTS[slot].index        = i;                                    \
                 BMAGIC_EFFECT_SLOTS[slot].timer_05 =                                           \
                     EFFECT_SPARKLE_DELAYS[g_BattleEffectBattler->pick.variant] * (i >> 2) + 1; \
                 SELF(PartyMember)->param.timer += 1;                                           \

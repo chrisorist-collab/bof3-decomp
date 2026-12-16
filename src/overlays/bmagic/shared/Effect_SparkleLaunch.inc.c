@@ -1,6 +1,6 @@
 /* The launch offset row of the sparkle record being updated: the table has 32 rows, selected by the sparkle index. */
 #define EFFECT_SPARKLE_ROW_MASK 0x1F
-#define EFFECT_SPARKLE_OFFSET() (EFFECT_SPARKLE_OFFSETS[EFFECT_SPARKLE_TASK->unk_07 & EFFECT_SPARKLE_ROW_MASK])
+#define EFFECT_SPARKLE_OFFSET() (EFFECT_SPARKLE_OFFSETS[EFFECT_SPARKLE_TASK->index & EFFECT_SPARKLE_ROW_MASK])
 
 /* Waits out the launch delay of the current sparkle. */
 /* Effect_SparkleLaunch (magic070, magic071, magic072, magic073, magic074, magic162, magic168) */
@@ -26,7 +26,7 @@ MATCH void Effect_SparkleLaunch(void) {
         EFFECT_SPARKLE_TASK->base_screen_x = EFFECT_SPARKLE_TASK->screen_x;
         EFFECT_SPARKLE_TASK->screen_y_step = RANDOM_MASK(1);
         EFFECT_SPARKLE_TASK->phase_0C      = rand();
-        EFFECT_SPARKLE_TASK->unk_07        = EFFECT_SPARKLE_RISE[EFFECT_SPARKLE_TASK->sparkle_type] + RANDOM_MASK(6);
+        EFFECT_SPARKLE_TASK->index         = EFFECT_SPARKLE_RISE[EFFECT_SPARKLE_TASK->sparkle_type] + RANDOM_MASK(6);
         EFFECT_SPARKLE_TASK->timer_05      = 16;
         EFFECT_SPARKLE_TASK->radius        = 0;
         EFFECT_SPARKLE_TASK->header.step++;

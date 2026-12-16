@@ -85,8 +85,8 @@ ASSERT_SIZE(WorldMapBattlefields, 0x28);
 typedef struct PartySlot {
     u8 active;
     u8 key;
-    u8 unk_02;
-    u8 unk_03;
+    u8 pad_02;
+    u8 pad_03;
 } PartySlot;
 
 ASSERT_OFFSET(PartySlot, active, 0x0);

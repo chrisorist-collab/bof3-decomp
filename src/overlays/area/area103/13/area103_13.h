@@ -56,7 +56,7 @@ extern s8       D_801F5D68[];
  * they are 0x4BC bytes apart and Area_ZubloInitSpirals seeds the first 0x16 bytes. */
 typedef struct AreaSpinEffect {
     Vec3S32 pos;    /* 0x00 - actor position, z plus 0x03800000 */
-    s32     unk_0C; /* 0x0C */
+    s32     pad_0C; /* 0x0C */
     s16     angle;  /* 0x10 - row index * 0x1000 / 3 */
     s16     scale;  /* 0x12 */
     s16     shade;  /* 0x14 */

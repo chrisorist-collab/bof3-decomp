@@ -1,9 +1,7 @@
 src/overlays/area/area.h:bytes
 src/overlays/area/area.h:g_AreaAnswerMessages
 src/overlays/area/area.h:g_AreaStepHandlers
-src/overlays/area/area.h:points
 src/overlays/area/area.h:rows
-src/overlays/area/area.h:unk_1A
 src/overlays/area/area.h:word
 src/overlays/area/area000/13/mcneil.c:g_AreaAreaScripts
 src/overlays/area/area000/13/mcneil.c:g_AreaCameraScript0
@@ -1662,8 +1660,6 @@ src/overlays/area/area030/04/fishing_formats.c:g_FishingTwoDigitFormat
 src/overlays/area/area030/05/area030_05.c:D_800F721C
 src/overlays/area/area030/05/area030_05.c:s_ShopItemIcons
 src/overlays/area/area030/05/area030_05.c:s_ShopStepHandlers
-src/overlays/area/area030/05/area030_05.h:format
-src/overlays/area/area030/05/area030_05.h:unk_09
 src/overlays/area/area031/13/payload.c:g_AreaCameraScript0
 src/overlays/area/area031/13/payload.c:g_AreaCameraScripts
 src/overlays/area/area031/13/payload.c:g_AreaDefRows
@@ -4275,7 +4271,7 @@ src/overlays/area/area098/13/area098_13.h:g_AreaDeisDissolveModeHandlers
 src/overlays/area/area098/13/area098_13.h:g_AreaDeisMoteModeHandlers
 src/overlays/area/area098/13/area098_13.h:g_AreaDeisRayModeHandlers
 src/overlays/area/area098/13/area098_13.h:g_DeisRoomMoteTypeHandlers
-src/overlays/area/area098/13/area098_13.h:unk_05
+src/overlays/area/area098/13/area098_13.h:pad_05
 src/overlays/area/area098/13/area098_13.h:vel
 src/overlays/area/area098/13/area_deis_motes.c:buffer
 src/overlays/area/area098/13/area_deis_motes.c:point
@@ -4829,7 +4825,6 @@ src/overlays/area/area120/13/area120_13.c:scratch
 src/overlays/area/area120/13/area120_13.c:scratch
 src/overlays/area/area120/13/area120_13.c:screen
 src/overlays/area/area120/13/area120_13.h:D_801EB748
-src/overlays/area/area120/13/area120_13.h:unk_18
 src/overlays/area/area121/14/area121_14.h:D_801F64E9
 src/overlays/area/area121/14/area121_14.h:g_AreaModeHandlers
 src/overlays/area/area121/14/area121_14.h:g_AreaSteelBeachMapCameraStepHandlers
@@ -6114,7 +6109,6 @@ src/overlays/area/area173/14/area173_14.h:g_AreaMyriaStationTileCodeTables
 src/overlays/area/area173/14/area173_14.h:g_AreaMyriaStationTileCycleY
 src/overlays/area/area173/14/area173_14.h:g_AreaMyriaStationTileStepHandlers
 src/overlays/area/area173/14/area173_14.h:g_PartyMemberMessages
-src/overlays/area/area173/14/area173_14.h:unk_0E
 src/overlays/area/area173/14/overlay_header.c:g_AreaMyriaStationTileCodeTables
 src/overlays/area/area173/14/payload.c:g_AreaAreaScripts
 src/overlays/area/area173/14/payload.c:g_AreaCameraScript0
@@ -6875,7 +6869,6 @@ src/overlays/area/shared/g_AreaStepHandlers.inc.c:g_AreaStepHandlers
 src/overlays/area/shared/world_cloud.h:cell_size
 src/overlays/area/shared/world_cloud.h:u_origin
 src/overlays/area/shared/world_cloud.h:v_origin
-src/overlays/area/worlds/world03.h:unk_06
 src/overlays/battle/batl_end/00/batl_end_00.h:g_BattleDropFormat
 src/overlays/battle/batl_end/00/batl_end_00.h:g_BattleExpFormat
 src/overlays/battle/batl_end/00/batl_end_00.h:g_BattleGainFormat
@@ -9655,8 +9648,6 @@ src/overlays/scenario/scena00/00/scena00_00.h:pad_32
 src/overlays/scenario/scena00/00/scena00_00.h:pad_40
 src/overlays/scenario/scena00/00/scena00_00.h:pad_58
 src/overlays/scenario/scena00/00/scenario_triggers.c:s_SceneActorDispatch
-src/overlays/scenario/scena00/00/scenario_triggers.c:unk_00
-src/overlays/scenario/scena00/00/scenario_triggers.c:unk_1A
 src/overlays/scenario/scena00/00/scene_frame.c:deltas
 src/overlays/scenario/scena00/00/scene_frame.c:g_SceneActorModeHandlers
 src/overlays/scenario/scena00/00/scene_frame.c:g_SceneActorStepHandlers
@@ -10131,7 +10122,6 @@ src/overlays/scenario/scenario.h:g_SceneStateHandlers
 src/overlays/scenario/shared/Scene_StashPartyExceptRyuAdult.inc.c:ids
 src/overlays/title/game/01/frontend.c:s_TitleStepHandlers
 src/overlays/title/game/01/game_01.h:reserved
-src/shared/AreaSprite.h:unk_10
 src/shared/Area_DrawSparkCell.inc.c:unused
 src/shared/Area_DrawSpawnSlot.inc.c:scale
 src/shared/Area_DrawSpawnSlot.inc.c:size

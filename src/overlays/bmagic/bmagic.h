@@ -168,7 +168,7 @@
     tick                         = (WORK)->radius + 1;                                                                \
     (WORK)->screen_y             = (WORK)->screen_y + (WORK)->screen_y_step;                                          \
     (WORK)->radius               = tick;                                                                              \
-    if ((tick & BYTE_MASK) == (WORK)->unk_07) {                                                                       \
+    if ((tick & BYTE_MASK) == (WORK)->index) {                                                                        \
         (WORK)->header.step += 1;                                                                                     \
     }
 
@@ -352,7 +352,7 @@ typedef struct BMagicEffect {
     /* 0x04 */ u8           sparkle_type;
     /* 0x05 */ u8           timer_05;
     /* 0x06 */ u8           radius;
-    /* 0x07 */ u8           unk_07;
+    /* 0x07 */ u8           index;
     /* 0x08 */ u16          base_screen_x;
     /* 0x0A */ u16          screen_y_step;
     /* 0x0C */ u16          phase_0C;
@@ -373,7 +373,7 @@ ASSERT_OFFSET(BMagicEffect, color_index, 0x03);
 ASSERT_OFFSET(BMagicEffect, sparkle_type, 0x04);
 ASSERT_OFFSET(BMagicEffect, timer_05, 0x05);
 ASSERT_OFFSET(BMagicEffect, radius, 0x06);
-ASSERT_OFFSET(BMagicEffect, unk_07, 0x07);
+ASSERT_OFFSET(BMagicEffect, index, 0x07);
 ASSERT_OFFSET(BMagicEffect, base_screen_x, 0x08);
 ASSERT_OFFSET(BMagicEffect, screen_y_step, 0x0A);
 ASSERT_OFFSET(BMagicEffect, phase_0C, 0x0C);
@@ -403,11 +403,15 @@ typedef struct BMagicOrbit {
     /* 0x07 */ u8         timer_07;
     /* 0x08 */ u8         frames_left;
     /* 0x09 */ u8         fade_level;
-    /* 0x0A */ u8         unk_0A;
-    /* 0x0B */ u8         wedge_phase;
-    /* 0x0C */ s16        radius;
-    /* 0x0E */ u16        angle;
-    /* 0x10 */ WorldPos   pos;
+    /* 0x0A */ union {
+        u8 delay;
+        u8 z_step;
+    } step;
+
+    /* 0x0B */ u8       wedge_phase;
+    /* 0x0C */ s16      radius;
+    /* 0x0E */ u16      angle;
+    /* 0x10 */ WorldPos pos;
 } BMagicOrbit;
 
 ASSERT_OFFSET(BMagicOrbit, radius, 0x0C);
@@ -429,14 +433,14 @@ ASSERT_PSX_SIZE(BMagicOrbitRow, 0x20);
 /* D_801F05F8 (magic106), D_801F1054 (magic063) */
 extern BMagicOrbit* g_BMagicOrbit;
 
-/* Steps the orbit work around its battler: the angle advances and the position follows it at the work's radius, the vertical span grows by unk_0A, and every other frame the effect timer drops. */
+/* Steps the orbit work around its battler: the angle advances and the position follows it at the work's radius, the vertical span grows by step.z_step, and every other frame the effect timer drops. */
 #define BMAGIC_ORBIT_BATTLER_AND_CLEAR(CLEAR)                                                         \
     g_BMagicOrbit->angle = (g_BMagicOrbit->angle + 0x40) & 0xFFF;                                     \
     g_BMagicOrbit->pos.x.fixed =                                                                      \
         g_BattleEffectBattler->pos.x.fixed + rsin(g_BMagicOrbit->angle) * g_BMagicOrbit->radius;      \
     g_BMagicOrbit->pos.y.fixed =                                                                      \
         g_BattleEffectBattler->pos.y.fixed + rcos((s16)g_BMagicOrbit->angle) * g_BMagicOrbit->radius; \
-    COORD_INT(g_BMagicOrbit->pos.z) += g_BMagicOrbit->unk_0A;                                         \
+    COORD_INT(g_BMagicOrbit->pos.z) += g_BMagicOrbit->step.z_step;                                    \
     g_BMagicOrbit->wedge_phase++;                                                                     \
     if (g_FrameCount & 0x1) {                                                                         \
         if (--g_BMagicOrbit->fade_level == 0) {                                                       \

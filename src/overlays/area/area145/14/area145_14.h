@@ -51,7 +51,7 @@ typedef struct {
     u8 heading;
     u8 duration;
     u8 next_stage;
-    u8 unk_3;
+    u8 pad_03;
 } Area145Step;
 
 ASSERT_SIZE(Area145Step, 0x04);

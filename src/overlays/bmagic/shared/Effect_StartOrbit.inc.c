@@ -3,7 +3,7 @@
 MATCH static void Effect_StartOrbit(void) {
     u8 phase;
 
-    if (--g_BMagicOrbit->unk_0A == 0) {
+    if (--g_BMagicOrbit->step.delay == 0) {
         g_ScratchPad.cells.halves[0] = (g_BMagicOrbit->orbit_index >> 5) * 16 + 0x60;
         phase                        = g_BMagicOrbit->orbit_index & 0x1F;
         g_ScratchPad.cells.halves[2] = phase << 7;
@@ -18,7 +18,7 @@ MATCH static void Effect_StartOrbit(void) {
         g_BMagicOrbit->timer_07    = RANDOM_MASK(7) + 5;
         g_BMagicOrbit->roll_step   = 0;
         g_BMagicOrbit->fade_level  = 0;
-        g_BMagicOrbit->unk_0A      = RANDOM_MASK(3) << 3;
+        g_BMagicOrbit->step.z_step = RANDOM_MASK(3) << 3;
         g_BMagicOrbit->wedge_phase = rand();
         g_BMagicOrbit->radius      = g_ScratchPad.cells.halves[0];
         g_BMagicOrbit->header.step++;

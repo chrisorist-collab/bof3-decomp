@@ -51,7 +51,7 @@ MATCH static void BMagic_DeathStart(void) {
         g_BMagicDeathOrbits[slot].orbit.header.mode = 0;
         g_BMagicDeathOrbits[slot].orbit.orbit_index = i;
         growth                                      = ((i >> 1) & 0x70) + RANDOM_MASK(0xF) + 1;
-        g_BMagicDeathOrbits[slot].orbit.unk_0A      = growth;
+        g_BMagicDeathOrbits[slot].orbit.step.delay  = growth;
         g_BMagicDeathOrbits[slot].orbit.frames_left = 64 - growth;
         SELF(PartyMember)->param.timer += 1;
     }

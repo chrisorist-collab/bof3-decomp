@@ -11,7 +11,7 @@ static void Menu_SaveRetryClearCard(void);
 
 /* Card-name strings and patterns used by the save-card directory scan. */
 static const CardNames s_CardNames = {
-    0x00000141, "bu00:", "bu10:", "BASLUS", "bu00:*", "bu10:*", "*",
+    {0x00000141}, "bu00:", "bu10:", "BASLUS", "bu00:*", "bu10:*", "*",
 };
 
 /* func_801EEC30 */

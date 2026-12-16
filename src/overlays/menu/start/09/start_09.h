@@ -43,16 +43,16 @@ ASSERT_OFFSET(SaveFile, size, 0x14);
 ASSERT_SIZE(SaveFile, SAVE_DIR_SIZE);
 
 typedef struct {
-    u32  unk_00;                       /* 0x00 0x141; no reader */
-    char port0_prefix[CARD_NAME_MAX];  /* 0x04 "bu00:" */
-    char port1_prefix[CARD_NAME_MAX];  /* 0x0C "bu10:" */
-    char game_id[CARD_NAME_MAX];       /* 0x14 "BASLUS" */
-    char port0_pattern[CARD_NAME_MAX]; /* 0x1C "bu00:*" */
-    char port1_pattern[CARD_NAME_MAX]; /* 0x24 "bu10:*" */
-    char wildcard[CARD_WILDCARD_MAX];  /* 0x2C "*" */
+    OverlayHeader overlay;                      /* 0x00 0x141 module header word */
+    char          port0_prefix[CARD_NAME_MAX];  /* 0x04 "bu00:" */
+    char          port1_prefix[CARD_NAME_MAX];  /* 0x0C "bu10:" */
+    char          game_id[CARD_NAME_MAX];       /* 0x14 "BASLUS" */
+    char          port0_pattern[CARD_NAME_MAX]; /* 0x1C "bu00:*" */
+    char          port1_pattern[CARD_NAME_MAX]; /* 0x24 "bu10:*" */
+    char          wildcard[CARD_WILDCARD_MAX];  /* 0x2C "*" */
 } CardNames;
 
-ASSERT_OFFSET(CardNames, unk_00, 0x00);
+ASSERT_OFFSET(CardNames, overlay, 0x00);
 ASSERT_OFFSET(CardNames, port0_prefix, 0x04);
 ASSERT_OFFSET(CardNames, port1_prefix, 0x0C);
 ASSERT_OFFSET(CardNames, game_id, 0x14);

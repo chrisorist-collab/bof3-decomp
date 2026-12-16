@@ -15,7 +15,7 @@ typedef struct AreaSlotWork {
     u8               pad_01[3];
     Pos2             offset;
     s16              scale; /* 0x08 - the projection scale */
-    s16              unk_0A;
+    s16              pad_0A;
     volatile Vec2U16 screen;
 } AreaSlotWork;
 

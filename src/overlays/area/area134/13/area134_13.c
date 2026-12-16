@@ -820,7 +820,7 @@ MATCH static void Area_QuadSpriteStart(void) {
     record->origin_z  = 0;
     record->vx        = 0x1800;
     record->vy        = 0;
-    record->unk_20    = 0;
+    record->vz        = 0;
 }
 
 /* func_801F4938 */

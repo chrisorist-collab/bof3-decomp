@@ -687,7 +687,7 @@ typedef union MoveEntry {
     u32 control;
 
     struct {
-        u16 unk_00;
+        u16 src_xy;
         u16 flags;
     } wide;
 

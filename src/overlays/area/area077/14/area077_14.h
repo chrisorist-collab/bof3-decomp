@@ -26,7 +26,7 @@ FAKE_ALIAS_DECL(u8 D_80144EB8[]);
  * ribbon edges and the rotation angle. */
 typedef struct AreaSlot {
     Vec3S32 pos;      /* 0x00 - the trail centre */
-    s32     unk_0C;   /* 0x0C */
+    s32     pad_0C;   /* 0x0C */
     VECTOR  edges[2]; /* 0x10, 0x20 - the ribbon's two edges */
     u16     angle;    /* 0x30 */
     u16     pad_32;   /* 0x32 */

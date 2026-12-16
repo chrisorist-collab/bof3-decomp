@@ -747,8 +747,8 @@ MATCH static void Scene_BladesDraw(void) {
 
 /* Scene_DrawTriangle saves the active effect's rotation across a triangle draw; Actor_BuildTransformMatrix passes the three angles to RotMatrix. */
 typedef struct SceneRotation {
-    Angle3 angle;
-    s32    unk_0C; /* 0x0C */
+    Angle3          angle;
+    ActorVoiceFlags voice_flags; /* 0x0C */
 } SceneRotation;
 
 ASSERT_SIZE(SceneRotation, 0x10);

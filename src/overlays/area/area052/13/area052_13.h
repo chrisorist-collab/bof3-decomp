@@ -23,12 +23,12 @@ extern AreaDefRow g_AreaDefRows[AREA052_DEF_ROW_COUNT];
  * textured quad. */
 typedef struct AreaEffectRow {
     WorldPos pos;     /* 0x00 */
-    s32      unk_0C;  /* 0x0C */
+    s32      pad_0C;  /* 0x0C */
     u32      z_depth; /* 0x10 */
     u8       shade;   /* 0x14 */
     u8       active;  /* 0x15 nonzero while the row is in use */
     u8       life;    /* 0x16 */
-    u8       unk_17;  /* 0x17 */
+    u8       pad_17;  /* 0x17 */
 } AreaEffectRow;
 
 ASSERT_OFFSET(AreaEffectRow, pos, 0x00);

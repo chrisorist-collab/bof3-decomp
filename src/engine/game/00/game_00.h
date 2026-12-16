@@ -150,7 +150,6 @@ typedef struct {
 
 ASSERT_SIZE(GameLocaleChoice, 0x0A);
 
-#define TILE_RUN_UNK_BYTES              4
 #define PALETTE_COLOR_COUNT             4
 #define ITEM_CAPACITY_FORMAT_SIZE       8
 #define ACTOR_VALUE_DIGITS_FORMAT_SIZE  4
@@ -164,7 +163,12 @@ typedef struct TileRun {
     u8 y;
     u8 flags; /* TileRunFlags */
     u8 length;
-    u8 unk_04[TILE_RUN_UNK_BYTES];
+
+    union {
+        Chest chest;
+        u16   raw;
+        s16   signed_raw;
+    } key;
 } TileRun;
 
 ASSERT_SIZE(TileRun, TILE_RUN_SIZE);

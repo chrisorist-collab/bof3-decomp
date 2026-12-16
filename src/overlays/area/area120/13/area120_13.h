@@ -51,17 +51,17 @@ extern u16 g_AreaCliffGaistRiseTileCount;
 /* One field effect record the steps animate: its active, timer and
  * state bytes, then the 16.16 position the steps move. */
 typedef struct AreaEffect {
-    u8  active;    /* 0x00 nonzero while the record is in use */
-    u8  timer;     /* 0x01 counts down to the next state */
-    u8  state;     /* 0x02 step index */
-    u8  side;      /* 0x03 selects the direction */
-    s32 speed;     /* 0x04 16.16 speed */
-    u16 angle;     /* 0x08 direction, 0x1000 per turn */
-    u16 unk_0A;    /* 0x0A */
-    s32 x;         /* 0x0C 16.16 x */
-    s32 z;         /* 0x10 16.16 z */
-    s32 y;         /* 0x14 16.16 y */
-    u8  unk_18[4]; /* 0x18 */
+    u8  active; /* 0x00 nonzero while the record is in use */
+    u8  timer;  /* 0x01 counts down to the next state */
+    u8  state;  /* 0x02 step index */
+    u8  side;   /* 0x03 selects the direction */
+    s32 speed;  /* 0x04 16.16 speed */
+    u16 angle;  /* 0x08 direction, 0x1000 per turn */
+    u16 pad_0A; /* 0x0A */
+    s32 x;      /* 0x0C 16.16 x */
+    s32 z;      /* 0x10 16.16 z */
+    s32 y;      /* 0x14 16.16 y */
+    s32 pad_18; /* 0x18 */
 } AreaEffect;
 
 ASSERT_OFFSET(AreaEffect, active, 0x00);

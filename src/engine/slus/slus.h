@@ -208,7 +208,7 @@ enum {
 /* The spill offsets and the 0x40 extent are retail reads: the decoder stores s0-s7 with `sw s0..s7, 0x20..0x3C($t0)` on the context base. */
 typedef struct EMIDecodeContext {
     PsxAddress dest;                        /* 0x00 decompressed output cursor */
-    u32        unk_04;                      /* 0x04 not referenced by the decoder */
+    u32        pad_04;                      /* 0x04 not referenced by the decoder */
     PsxAddress src;                         /* 0x08 input cursor; match source while state is 12 */
     u32        unk_0C;                      /* 0x0C cleared by the initialiser, never read */
     u32        state;                       /* 0x10 resume state, stored as state * 4 (table offset) */
@@ -266,11 +266,12 @@ ASSERT_SIZE(WindowTextRow, 0x06);
 
 /* The bank records at g_EmiBanks seen from its second symbol, 0x80146780 (EMIBank + 4): EMI_VABLoadHeader and SND_SetBankLayout reach it through this symbol and a typed EMIBank access moves their register allocation. */
 typedef struct EMIAudioLink {
-    u32 word;
-    u8  unk_04[sizeof(PsxAddress) + 4];
-    u16 index;
-    u16 state;
-    u8  unk_10[EMI_AUDIO_LINK_PAD_BYTES];
+    u32        word;
+    PsxAddress se_records;
+    u32        sequence_buffer;
+    u16        index;
+    u16        state;
+    u8         pad_10[EMI_AUDIO_LINK_PAD_BYTES];
 } EMIAudioLink;
 
 ASSERT_GUEST_SIZE(EMIAudioLink, 0x14);

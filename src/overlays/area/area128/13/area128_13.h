@@ -10,7 +10,7 @@
 typedef struct AreaGlowPoint {
     Vec3S16 pos;
     u8      shade;
-    u8      unk_07;
+    u8      pad_07;
 } AreaGlowPoint;
 
 ASSERT_OFFSET(AreaGlowPoint, shade, 0x06);

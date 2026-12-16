@@ -33,9 +33,10 @@ ASSERT_SIZE(AreaRing, 0x6C);
  * 0x28-byte rows (`emi/world00/area024/14@0x801F3314`) and advances both
  * buffers by 0x28 (`@0x801F362C`). */
 typedef struct AreaVertex {
-    u16     unk_00;
-    Vec3S16 points[4]; /* 0x02 */
-    u8      unk_1A[0x0E];
+    s16     clut;
+    Vec3S16 points[QUAD_VERTEX_COUNT]; /* 0x02 */
+    s16     normal[VEC3_AXIS_COUNT];   /* 0x1A */
+    u16     uv[QUAD_VERTEX_COUNT];     /* 0x20 */
 } AreaVertex;
 
 ASSERT_OFFSET(AreaVertex, points, 0x02);
@@ -185,7 +186,7 @@ ASSERT_SIZE(FishingLocationRow11, 12);
 typedef struct WorldMapKey {
     u16 key;    /* 0x00 */
     u8  mode;   /* 0x02 */
-    u8  unk_03; /* 0x03 */
+    u8  pad_03; /* 0x03 */
 } WorldMapKey;
 
 ASSERT_SIZE(WorldMapKey, 4);
