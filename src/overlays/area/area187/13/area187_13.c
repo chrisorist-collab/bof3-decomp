@@ -1,6 +1,17 @@
 /* area187: one source file; the bytes show no boundary inside this image. */
 #include "area187_13.h"
 
+#define AREA187_EXITS_BYTES        72
+#define AREA187_SETUP_STREAM_BYTES 1880
+#define AREA187_SCRIPT0_BYTES      4
+#define AREA187_SCRIPT1_BYTES      8
+#define AREA187_SCRIPT2_BYTES      8
+#define AREA187_SCRIPT3_BYTES      24
+#define AREA187_SCRIPT_COUNT       4
+#define AREA187_SETUP_CHAIN_BYTES  12
+#define AREA187_SETUP_LIST_COUNT   1
+#define AREA187_STEP_COUNT         2
+
 /* area187's code in link order: one translation unit for the whole .text run. */
 #include "overlays/area/shared/Area_SetChoiceScriptArgs.inc.c"
 
@@ -44,11 +55,12 @@ MATCH void Area_RunAdultCampLeaveEvent(void) {
     }
 }
 
-u8 g_AreaExits[72] = {44, 43, 187, 0, 0,   39, 128, 91, 1, 2, 23, 0, 40, 91, 187, 0, 0,   45, 128, 43, 1, 2, 3, 0,
-                      8,  93, 187, 0, 0,   36, 128, 93, 1, 2, 3,  0, 35, 93, 187, 0, 0,   7,  128, 93, 1, 2, 7, 0,
-                      28, 94, 187, 0, 128, 58, 0,   93, 0, 2, 5,  0, 58, 92, 187, 0, 128, 28, 0,   93, 0, 2, 1, 0};
+u8 g_AreaExits[AREA187_EXITS_BYTES] = {44,  43, 187, 0, 0, 39, 128, 91, 1,   2, 23,  0,  40,  91, 187, 0, 0,   45,
+                                       128, 43, 1,   2, 3, 0,  8,   93, 187, 0, 0,   36, 128, 93, 1,   2, 3,   0,
+                                       35,  93, 187, 0, 0, 7,  128, 93, 1,   2, 7,   0,  28,  94, 187, 0, 128, 58,
+                                       0,   93, 0,   2, 5, 0,  58,  92, 187, 0, 128, 28, 0,   93, 0,   2, 1,   0};
 
-u8 g_AreaSetupStream[1880] = {
+u8 g_AreaSetupStream[AREA187_SETUP_STREAM_BYTES] = {
     85,  0,   2,   3,   3,   0,   32,  0,   95,  4,   2,   0,   65,  0,   1,   1,   1,   0,   1,   1,   214, 0,   3,
     3,   0,   5,   0,   93,  4,   2,   0,   8,   192, 0,   0,   244, 0,   246, 12,  244, 8,   246, 1,   241, 2,   20,
     0,   2,   61,  0,   1,   1,   5,   6,   0,   91,  4,   2,   0,   72,  0,   57,  0,   254, 248, 246, 0,   248, 246,
@@ -132,23 +144,32 @@ u8 g_AreaSetupStream[1880] = {
     0,   199, 0,   0,   2,   65,  0,   1,   1,   0,   59,  5,   95,  4,   2,   0,   72,  0,   200, 0,   0,   2,   64,
     0,   1,   1,   5,   46,  5,   45,  4,   2,   0,   88,  0,   201, 0,   248, 245, 255};
 
-u8 g_AreaScript0[4] = {255, 0, 0, 0};
+u8 g_AreaScript0[AREA187_SCRIPT0_BYTES] = {255, 0, 0, 0};
 
-u8 g_AreaScript1[8] = {244, 1, 0, 0, 255, 0, 0, 0};
+u8 g_AreaScript1[AREA187_SCRIPT1_BYTES] = {244, 1, 0, 0, 255, 0, 0, 0};
 
-u8 g_AreaScript2[8] = {244, 1, 0, 0, 255, 0, 0, 0};
+u8 g_AreaScript2[AREA187_SCRIPT2_BYTES] = {244, 1, 0, 0, 255, 0, 0, 0};
 
-u8 g_AreaScript3[24] = {253, 95, 95, 95, 10, 0, 14, 1, 0, 0, 253, 14, 0, 0, 0, 253, 95, 95, 95, 1, 64, 0, 0, 0};
+u8 g_AreaScript3[AREA187_SCRIPT3_BYTES] = {253, 95, 95, 95,  10, 0,  14, 1, 0,  0, 253, 14,
+                                           0,   0,  0,  253, 95, 95, 95, 1, 64, 0, 0,   0};
 
-u8* g_AreaScripts[4] = {g_AreaScript0, g_AreaScript1, g_AreaScript2, g_AreaScript3};
+u8* g_AreaScripts[AREA187_SCRIPT_COUNT] = {g_AreaScript0, g_AreaScript1, g_AreaScript2, g_AreaScript3};
 
-u8 g_AreaSetupChain0[12] = {208, 0, 255, 255, 208, 8, 128, 14, 255, 0, 0, 0};
+u8 g_AreaSetupChain0[AREA187_SETUP_CHAIN_BYTES] = {208, 0, 255, 255, 208, 8, 128, 14, 255, 0, 0, 0};
 
-u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
+u8* g_AreaSetupLists[AREA187_SETUP_LIST_COUNT] = {g_AreaSetupChain0};
 
-u8 D_801F35CC[12] = {8, 0, 1, 0, 4, 0, 5, 0, 7, 0, 9, 0};
+/* D_801F35CC */
+ScriptSelectorSpec g_AreaChoiceSelectors[AREA187_CHOICE_COUNT] = {
+    {8, 0},
+    {1, 0},
+    {4, 0},
+    {5, 0},
+    {7, 0},
+    {9, 0}
+};
 
-Callback g_AreaSteps[2] = {Area_SetChoiceScriptArgs, UI_MessageClearOnCancel};
+Callback g_AreaSteps[AREA187_STEP_COUNT] = {Area_SetChoiceScriptArgs, UI_MessageClearOnCancel};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

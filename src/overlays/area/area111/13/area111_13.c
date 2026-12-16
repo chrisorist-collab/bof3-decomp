@@ -212,9 +212,9 @@ MATCH void Area_RelayPlatformMarkCell(void) {
             goto done;
         }
         if (x & 1) {
-            value = D_801F5C18[y][x / 2] & 0xF;
+            value = g_AreaRelayPlatformLiveGridNibbles[y][x / 2] & 0xF;
         } else {
-            value = D_801F5C18[y][x / 2] >> 4;
+            value = g_AreaRelayPlatformLiveGridNibbles[y][x / 2] >> 4;
         }
         if (value != 0) {
             goto done;
@@ -244,9 +244,9 @@ MATCH void Area_RelayPlatformAttachAtLeader(void) {
     col = (COORD_INT(g_Game.members[0].pos.x) - 11) / 2;
     row = (COORD_INT(g_Game.members[0].pos.y) - 177) / 2;
     if ((col & 1) != 0) {
-        cell = D_801F5C18[row][col / 2] & 0xF;
+        cell = g_AreaRelayPlatformLiveGridNibbles[row][col / 2] & 0xF;
     } else {
-        cell = D_801F5C18[row][col / 2] >> 4;
+        cell = g_AreaRelayPlatformLiveGridNibbles[row][col / 2] >> 4;
     }
     actor_index = cell - 1;
     if (actor_index != 0xFF) {
@@ -292,17 +292,17 @@ MATCH void Area_RelayPlatformPlaceMember(void) {
     Area_RelayPlatformSetCellBlock(x, y, 0);
     for (row = 0; row < 7; row++) {
         for (col = 0; col < 7; col++) {
-            if ((D_801F5C18[row][col / 2] & 0xF) == index) {
-                D_801F5C18[row][col / 2] &= 0xF0;
-            } else if ((D_801F5C18[row][col / 2] >> 4) == index) {
-                D_801F5C18[row][col / 2] &= 0xF;
+            if ((g_AreaRelayPlatformLiveGridNibbles[row][col / 2] & 0xF) == index) {
+                g_AreaRelayPlatformLiveGridNibbles[row][col / 2] &= 0xF0;
+            } else if ((g_AreaRelayPlatformLiveGridNibbles[row][col / 2] >> 4) == index) {
+                g_AreaRelayPlatformLiveGridNibbles[row][col / 2] &= 0xF;
             }
         }
     }
     if (x & 1) {
-        D_801F5C18[y][x / 2] |= index;
+        g_AreaRelayPlatformLiveGridNibbles[y][x / 2] |= index;
     } else {
-        D_801F5C18[y][x / 2] |= index << 4;
+        g_AreaRelayPlatformLiveGridNibbles[y][x / 2] |= index << 4;
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
 }
@@ -328,9 +328,9 @@ MATCH void Area_RelayPlatformAttachAhead(void) {
         return;
     }
     if (x & 1) {
-        selection = D_801F5C18[y][x >> 1] & 0xF;
+        selection = g_AreaRelayPlatformLiveGridNibbles[y][x >> 1] & 0xF;
     } else {
-        selection = D_801F5C18[y][x >> 1] >> 4;
+        selection = g_AreaRelayPlatformLiveGridNibbles[y][x >> 1] >> 4;
     }
     selection -= 1;
     if (selection >= 4) {
@@ -347,9 +347,9 @@ MATCH void Area_RelayPlatformAttachAhead(void) {
 /* Reads the grid cell at a column and row: two cells a byte, the even column in the high nibble. */
 static inline s8 Area_SlideCell(s8 x, s8 y) {
     if (x & 1) {
-        return D_801F5C18[y][x / 2] & 0xF;
+        return g_AreaRelayPlatformLiveGridNibbles[y][x / 2] & 0xF;
     }
-    return D_801F5C18[y][x / 2] >> 4;
+    return g_AreaRelayPlatformLiveGridNibbles[y][x / 2] >> 4;
 }
 
 /* Walks the cell grid from the actor along its facing up to a wall cell and starts the slide over the cells crossed. */
@@ -554,9 +554,9 @@ MATCH static void Area_RelayPlatformArmEvent(s32 direction) {
     column = (COORD_INT(g_Game.members[0].pos.x) - 11) / 2;
 
     if ((column & 1) != 0) {
-        selection = D_801F5C18[row][column >> 1] & 0xF;
+        selection = g_AreaRelayPlatformLiveGridNibbles[row][column >> 1] & 0xF;
     } else {
-        selection = D_801F5C18[row][column >> 1] >> 4;
+        selection = g_AreaRelayPlatformLiveGridNibbles[row][column >> 1] >> 4;
     }
 
     selection -= 1;
@@ -605,7 +605,7 @@ MATCH void Area_RelayPlatformInit(void) {
             }
         }
         for (j = 0; j < 7; j++) {
-            LOW(D_801F5C18[j]) = LOW(g_AreaRelayPlatformGridNibbles[j]);
+            LOW(g_AreaRelayPlatformLiveGridNibbles[j]) = LOW(g_AreaRelayPlatformGridNibbles[j]);
         }
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x28) == 0) {
             Area_CellSetCode(0x11, 0xAD, 0x50);
@@ -626,4 +626,4 @@ MATCH void Area_RelayPlatformInit(void) {
 }
 
 /* D_801F4890 */
-Callback g_AreaModeHandlers[3] = {Area_RingGrowStart, Area_RingGrowRun, Area_ClearActor};
+Callback g_AreaModeHandlers[AREA111_MODE_HANDLER_COUNT] = {Area_RingGrowStart, Area_RingGrowRun, Area_ClearActor};

@@ -6,10 +6,9 @@
 
 #include "overlays/area/worlds/world04.h"
 
-#define AREA_SELECTION_FIRST  D_801F35CC
-#define AREA_SELECTION_SECOND D_801F35CD
+#define AREA187_CHOICE_COUNT 6
+#define AREA_SELECTION_SPEC  g_AreaChoiceSelectors
 
-/* The record the selection step writes and its two tables. */
-extern u8 D_801F35CC[];
-extern u8 D_801F35CD[];
+/* D_801F35CC */
+extern ScriptSelectorSpec g_AreaChoiceSelectors[AREA187_CHOICE_COUNT];
 #endif

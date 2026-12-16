@@ -1,6 +1,12 @@
 /* area153: one source file; the bytes show no boundary inside this image. */
 #include "area153_13.h"
 
+#define AREA153_EXITS_BYTES        24
+#define AREA153_SETUP_STREAM_BYTES 3884
+#define AREA153_SCRIPT0_BYTES      4
+#define AREA153_SCRIPT_COUNT       1
+#define AREA153_STEP_COUNT         1
+
 /* area153's code in link order: one translation unit for the whole .text run. */
 #include "overlays/area/shared/Area_SetChoiceScriptArgs.inc.c"
 
@@ -8,9 +14,10 @@
 MATCH static void Area_DoNothing(void) {
 }
 
-u8 g_AreaExits[24] = {19, 19, 153, 0, 0, 62, 0, 16, 0, 2, 1, 0, 61, 17, 153, 0, 128, 19, 0, 20, 0, 3, 5, 0};
+u8 g_AreaExits[AREA153_EXITS_BYTES] = {19, 19, 153, 0, 0,   62, 0, 16, 0, 2, 1, 0,
+                                       61, 17, 153, 0, 128, 19, 0, 20, 0, 3, 5, 0};
 
-u8 g_AreaSetupStream[3884] = {
+u8 g_AreaSetupStream[AREA153_SETUP_STREAM_BYTES] = {
     80,  2,   87,  3,   3,   0,   64,  1,   13,  6,   0,   0,   73,  0,   240, 0,   1,   0,   241, 12,  119, 244, 0,
     246, 7,   240, 2,   3,   4,   2,   87,  0,   1,   1,   0,   18,  5,   26,  4,   2,   0,   72,  0,   59,  0,   2,
     2,   89,  0,   1,   1,   5,   21,  5,   23,  4,   2,   0,   72,  0,   60,  0,   0,   2,   90,  0,   1,   1,   5,
@@ -181,11 +188,11 @@ u8 g_AreaSetupStream[3884] = {
     241, 2,   0,   8,   2,   198, 0,   2,   2,   5,   14,  5,   25,  4,   2,   0,   8,   0,   224, 0,   1,   2,   209,
     0,   2,   2,   5,   14,  5,   22,  4,   2,   0,   24,  0,   225, 0,   254, 254, 255, 0,   0,   0};
 
-u8 g_AreaScript0[4] = {255, 0, 0, 0};
+u8 g_AreaScript0[AREA153_SCRIPT0_BYTES] = {255, 0, 0, 0};
 
-u8* g_AreaScripts[1] = {g_AreaScript0};
+u8* g_AreaScripts[AREA153_SCRIPT_COUNT] = {g_AreaScript0};
 
-Callback g_AreaSteps[1] = {Area_SetChoiceScriptArgs};
+Callback g_AreaSteps[AREA153_STEP_COUNT] = {Area_SetChoiceScriptArgs};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
@@ -208,4 +215,12 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        Area_DoNothing};
 
-u8 D_801F3BF8[12] = {8, 0, 1, 0, 4, 0, 5, 0, 7, 0, 9, 0};
+/* D_801F3BF8 */
+ScriptSelectorSpec g_AreaChoiceSelectors[AREA153_CHOICE_COUNT] = {
+    {8, 0},
+    {1, 0},
+    {4, 0},
+    {5, 0},
+    {7, 0},
+    {9, 0}
+};

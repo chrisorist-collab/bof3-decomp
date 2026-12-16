@@ -1,6 +1,14 @@
 /* area090: one source file; the bytes show no boundary inside this image. */
 #include "area090_13.h"
 
+#define AREA090_EXITS_BYTES        24
+#define AREA090_SETUP_STREAM_BYTES 5164
+#define AREA090_SCRIPT0_BYTES      4
+#define AREA090_SCRIPT1_BYTES      24
+#define AREA090_SCRIPT2_BYTES      24
+#define AREA090_SCRIPT_COUNT       3
+#define AREA090_STEP_COUNT         1
+
 /* area090's code in link order: one translation unit for the whole .text run. */
 #include "overlays/area/shared/Area_SetChoiceScriptArgs.inc.c"
 
@@ -8,9 +16,10 @@
 MATCH static void Area_DoNothing(void) {
 }
 
-u8 g_AreaExits[24] = {19, 19, 90, 0, 0, 62, 0, 16, 0, 2, 1, 0, 61, 17, 90, 0, 128, 19, 0, 20, 0, 3, 5, 0};
+u8 g_AreaExits[AREA090_EXITS_BYTES] = {19, 19, 90, 0, 0,   62, 0, 16, 0, 2, 1, 0,
+                                       61, 17, 90, 0, 128, 19, 0, 20, 0, 3, 5, 0};
 
-u8 g_AreaSetupStream[5164] = {
+u8 g_AreaSetupStream[AREA090_SETUP_STREAM_BYTES] = {
     85,  0,   2,   3,   3,   0,   64,  1,   13,  6,   0,   0,   65,  0,   240, 0,   1,   0,   241, 12,  119, 244, 0,
     246, 1,   240, 2,   62,  2,   2,   85,  0,   1,   1,   0,   19,  0,   23,  4,   2,   0,   72,  0,   8,   1,   1,
     2,   86,  0,   1,   1,   0,   58,  0,   12,  4,   2,   0,   88,  0,   9,   0,   253, 240, 2,   58,  1,   2,   85,
@@ -237,15 +246,17 @@ u8 g_AreaSetupStream[5164] = {
     0,   21,  0,   24,  4,   2,   0,   72,  0,   200, 0,   1,   2,   90,  0,   1,   1,   5,   59,  5,   12,  4,   2,
     0,   88,  0,   201, 0,   248, 245, 254, 255, 0,   0,   0};
 
-u8 g_AreaScript0[4] = {201, 1, 255, 0};
+u8 g_AreaScript0[AREA090_SCRIPT0_BYTES] = {201, 1, 255, 0};
 
-u8 g_AreaScript1[24] = {253, 95, 95, 95, 10, 0, 14, 0, 0, 0, 253, 14, 2, 0, 0, 253, 95, 95, 95, 1, 64, 0, 0, 0};
+u8 g_AreaScript1[AREA090_SCRIPT1_BYTES] = {253, 95, 95, 95,  10, 0,  14, 0, 0,  0, 253, 14,
+                                           2,   0,  0,  253, 95, 95, 95, 1, 64, 0, 0,   0};
 
-u8 g_AreaScript2[24] = {253, 95, 95, 95, 10, 0, 14, 1, 0, 0, 253, 14, 4, 0, 0, 253, 95, 95, 95, 1, 64, 0, 0, 0};
+u8 g_AreaScript2[AREA090_SCRIPT2_BYTES] = {253, 95, 95, 95,  10, 0,  14, 1, 0,  0, 253, 14,
+                                           4,   0,  0,  253, 95, 95, 95, 1, 64, 0, 0,   0};
 
-u8* g_AreaScripts[3] = {g_AreaScript0, g_AreaScript1, g_AreaScript2};
+u8* g_AreaScripts[AREA090_SCRIPT_COUNT] = {g_AreaScript0, g_AreaScript1, g_AreaScript2};
 
-Callback g_AreaSteps[1] = {Area_SetChoiceScriptArgs};
+Callback g_AreaSteps[AREA090_STEP_COUNT] = {Area_SetChoiceScriptArgs};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
@@ -268,4 +279,12 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        Area_DoNothing};
 
-u8 D_801F4130[12] = {8, 0, 1, 0, 4, 0, 5, 0, 7, 0, 9, 0};
+/* D_801F4130 */
+ScriptSelectorSpec g_AreaChoiceSelectors[AREA090_CHOICE_COUNT] = {
+    {8, 0},
+    {1, 0},
+    {4, 0},
+    {5, 0},
+    {7, 0},
+    {9, 0}
+};

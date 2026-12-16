@@ -6,10 +6,10 @@
 
 #include "overlays/area/worlds/world02.h"
 
-#define AREA_SELECTION_FIRST  D_801F4130
-#define AREA_SELECTION_SECOND D_801F4131
+#define AREA090_CHOICE_COUNT 6
+#define AREA_SELECTION_SPEC  g_AreaChoiceSelectors
 
-extern u8 D_801F4130[];
-extern u8 D_801F4131[];
+/* D_801F4130 */
+extern ScriptSelectorSpec g_AreaChoiceSelectors[AREA090_CHOICE_COUNT];
 
 #endif

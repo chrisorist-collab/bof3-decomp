@@ -27,8 +27,10 @@ extern u8 g_AreaTidalCavesInnerWaterDepths[AREA106_WATER_DEPTH_COUNT];
 /* D_801F3ED8 */
 extern u8 g_AreaTidalCavesInnerWaterHeights[AREA106_WATER_HEIGHT_COUNT];
 
+#define AREA106_FLAG_CELL_COUNT 4
+
 /* The cell the scene-flag pair selects. */
-extern Cell2 g_AreaTidalCavesInnerFlagCells[];
+extern Cell2 g_AreaTidalCavesInnerFlagCells[AREA106_FLAG_CELL_COUNT];
 
 /* The four corner vectors RotTransPers4 projects; g_ScratchPadVectors forwards. */
 

@@ -6,11 +6,14 @@
 
 #include "overlays/area/worlds/world02.h"
 
+#define AREA091_SUB_STEP_COUNT        7
+#define AREA091_SHRINE_RING_DIR_COUNT 3
+
 /* D_801F3B44 */
-extern Callback g_AreaSubStepHandlers[];
+extern Callback g_AreaSubStepHandlers[AREA091_SUB_STEP_COUNT];
 
 /* The spiral's signed rotation step of each of the three rings. */
-extern s8 g_AreaScramasaxShrineRingDirections[];
+extern s8 g_AreaScramasaxShrineRingDirections[AREA091_SHRINE_RING_DIR_COUNT];
 
 void Area_AnswerMasterFlowerJewel(void);
 void Area_AnswerMasterSubStep3(void);

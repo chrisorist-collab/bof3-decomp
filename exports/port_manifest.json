@@ -468,8 +468,6 @@
     [2149527804,"D_801F30FC"],
     [2149527856,"D_801F3130"],
     [2149527948,"D_801F318C"],
-    [2149528016,"D_801F31D0"],
-    [2149528017,"D_801F31D1"],
     [2149528080,"D_801F3210"],
     [2149528100,"D_801F3224"],
     [2149528124,"D_801F323C"],
@@ -490,8 +488,6 @@
     [2149528872,"D_801F3528"],
     [2149528888,"D_801F3538"],
     [2149529008,"D_801F35B0"],
-    [2149529036,"D_801F35CC"],
-    [2149529037,"D_801F35CD"],
     [2149529056,"D_801F35E0"],
     [2149529064,"D_801F35E8"],
     [2149529080,"D_801F35F8"],
@@ -531,8 +527,6 @@
     [2149530464,"D_801F3B60"],
     [2149530544,"D_801F3BB0"],
     [2149530548,"D_801F3BB4"],
-    [2149530616,"D_801F3BF8"],
-    [2149530617,"D_801F3BF9"],
     [2149530672,"D_801F3C30"],
     [2149530696,"D_801F3C48"],
     [2149530792,"D_801F3CA8"],
@@ -550,8 +544,6 @@
     [2149531640,"D_801F3FF8"],
     [2149531820,"D_801F40AC"],
     [2149531884,"D_801F40EC"],
-    [2149531952,"D_801F4130"],
-    [2149531953,"D_801F4131"],
     [2149531968,"D_801F4140"],
     [2149531972,"D_801F4144"],
     [2149532012,"D_801F416C"],
@@ -621,7 +613,6 @@
     [2149538204,"D_801F599C"],
     [2149538492,"D_801F5ABC"],
     [2149538692,"D_801F5B84"],
-    [2149538840,"D_801F5C18"],
     [2149538896,"D_801F5C50"],
     [2149538960,"D_801F5C90"],
     [2149539104,"D_801F5D20"],
@@ -26809,7 +26800,8 @@
     {
       "code":[2149526528,2149531964],
       "data":[
-        [2149526528,"g_AreaModuleId",4]
+        [2149526528,"g_AreaModuleId",4],
+        [2149531952,"g_AreaChoiceSelectors",12]
       ],
       "disc_id":"BIN/WORLD02/AREA090.EMI#13",
       "funcs":[
@@ -27711,7 +27703,7 @@
         [2149531440,"g_AreaTidalCavesInnerTileDepthScales",4],
         [2149531444,"g_AreaTidalCavesInnerWaterCorners",36],
         [2149531856,"g_AreaTidalCavesInnerScripts",36],
-        [2149531892,"g_AreaTidalCavesInnerScripts14Stream",420],
+        [2149531892,"g_AreaTidalCavesInnerScripts14Stream",540],
         [2149532432,"g_AreaTidalCavesInnerScripts14",96],
         [2149532528,"g_AreaTidalCavesInnerCameraScriptStream",76],
         [2149532604,"g_AreaTidalCavesInnerCameraScripts",24],
@@ -27970,7 +27962,8 @@
         [2149538648,"g_AreaRelayPlatformStepHandlers",44],
         [2149538692,"g_AreaLoad",68],
         [2149538760,"g_AreaRelayPlatformCellCodes",49],
-        [2149538812,"g_AreaRelayPlatformGridNibbles",56]
+        [2149538812,"g_AreaRelayPlatformGridNibbles",28],
+        [2149538840,"g_AreaRelayPlatformLiveGridNibbles",28]
       ],
       "disc_id":"BIN/WORLD02/AREA111.EMI#13",
       "funcs":[
@@ -30496,8 +30489,8 @@
       "code":[2149526528,2149530628],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149530616,"D_801F3BF8",12],
-        [2149530617,"D_801F3BF9",11]
+        [2149530616,"g_AreaChoiceSelectors",12],
+        [2149530617,"D_801F3BF9",1]
       ],
       "disc_id":"BIN/WORLD04/AREA153.EMI#13",
       "funcs":[
@@ -30523,8 +30516,8 @@
       "code":[2149526528,2149528028],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149528016,"D_801F31D0",12],
-        [2149528017,"D_801F31D1",11]
+        [2149528016,"g_AreaChoiceSelectors",12],
+        [2149528017,"D_801F31D1",1]
       ],
       "disc_id":"BIN/WORLD04/AREA154.EMI#13",
       "funcs":[
@@ -32373,7 +32366,8 @@
     {
       "code":[2149526528,2149529124],
       "data":[
-        [2149526528,"g_AreaModuleId",4]
+        [2149526528,"g_AreaModuleId",4],
+        [2149529036,"g_AreaChoiceSelectors",12]
       ],
       "disc_id":"BIN/WORLD04/AREA187.EMI#13",
       "funcs":[
