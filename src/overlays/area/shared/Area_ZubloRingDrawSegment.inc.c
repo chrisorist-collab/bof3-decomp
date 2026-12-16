@@ -1,12 +1,14 @@
+#define AREA_ZUBLO_RING_SCRATCH_BYTES 32
+
 /* Draws one ring segment: four semi-transparent triangles fanned from the centre, 0x100 of angle apart. */
 /* func_801F4F0C (area134), func_801F2E04 (area026) */
 MATCH static void Area_ZubloRingDrawSegment(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y) {
-    s32      point[3];
+    s32      point[VEC3_AXIS_COUNT];
     DVECTOR  screen0;
     DVECTOR  screen1;
     POLY_F3* packet;
     s32      i;
-    u8       scratch[32]; /* FAKE: unreferenced local pads frame to 0x80. */
+    u8       scratch[AREA_ZUBLO_RING_SCRATCH_BYTES]; /* FAKE: unreferenced local pads frame to 0x80. */
 
     Camera_ProjectPoint(center, &screen0);
     point[0] = center[0] + FIXED_MUL(radius, rcos(angle));

@@ -144,4 +144,4 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F33B4 */
-u16 g_AreaAnswerMessages[5] = {18, 19, 20, 21, 22};
+u16 g_AreaAnswerMessages[AREA021_ANSWER_MESSAGE_COUNT] = {18, 19, 20, 21, 22};

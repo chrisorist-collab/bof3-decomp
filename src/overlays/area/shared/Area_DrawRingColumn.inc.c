@@ -1,6 +1,8 @@
+#define AREA_RING_DEPTH_OFFSET 0x24
+
 /* The scratchpad row read as the column's depth window: the word at 0x24 is how far below the column's z the strip's lower end reaches. */
 typedef struct AreaRingDepthView {
-    u8  pad_00[0x24];
+    u8  pad_00[AREA_RING_DEPTH_OFFSET];
     s32 depth; /* 0x24 */
 } AreaRingDepthView;
 

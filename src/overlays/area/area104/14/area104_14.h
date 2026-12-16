@@ -12,12 +12,11 @@ extern TorchGaugeCells g_AreaTorchGaugeCells;
 extern u8              g_AreaTidalCavesTimerFormat[];
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey     g_AreaTidalCavesWorldMapKeys[1];
-extern u8              D_801F6984[];
 extern Callback        g_AreaTidalCavesScreenModeHandlers[];
 /* D_801F6A78 */
 extern Callback        g_AreaModeHandlers[];
 /* D_801F6A80 */
-extern Callback        g_AreaStepHandlers[];
+extern Callback        g_AreaStepHandlers[AREA_WORLD_STEP_HANDLER_COUNT];
 /* D_801F6A90 */
 extern Callback        g_AreaSubStepHandlers[];
 

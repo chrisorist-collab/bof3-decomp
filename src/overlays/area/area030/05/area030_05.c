@@ -31,21 +31,25 @@ static void Fishing_ShopDrawListWindow(u16 x, u16 y, u8 color);
 static void Fishing_ShopDrawNeededWindow(u16 x, u16 y);
 static void Fishing_ShopDrawQuantityWindow(u16 x, u16 y);
 
+#define FISHING_SHOP_STEP_HANDLER_COUNT 11
+#define FISHING_SHOP_TAIL_BLOCK_BYTES   16
+#define FISHING_SHOP_ITEM_ICON_COUNT    16
+
 /* D_800F71F0 */
-static Callback s_ShopStepHandlers[11] = {
+static Callback s_ShopStepHandlers[FISHING_SHOP_STEP_HANDLER_COUNT] = {
     Fishing_ShopOpen,      Fishing_ShopChooseTrade,     Fishing_ShopConfirmAll,     Fishing_ShopInit,
     Fishing_ShopWaitOpen,  Fishing_ShopChooseItem,      Fishing_ShopChooseQuantity, Fishing_ShopConfirm,
     Fishing_ShopTooGreedy, Fishing_ShopConfirmAllInput, Fishing_ShopExit,
 };
 
 /* The 16-byte table after the dispatch pointers; no reader in this image. */
-static u8 D_800F721C[16] = {
+static u8 D_800F721C[FISHING_SHOP_TAIL_BLOCK_BYTES] = {
     0x13, 0x13, 0x80, 0x5D, 0x6F, 0x65, 0x60, 0x6F, 0x12, 0x05, 0x8E, 0x6D, 0x5C, 0x83, 0x13, 0xA1,
 };
 
 /* Sprite id by item icon, read through Item_GetIcon in Fishing_ShopDrawItemIcon. */
 /* D_800F722C */
-static u8 s_ShopItemIcons[16] = {
+static u8 s_ShopItemIcons[FISHING_SHOP_ITEM_ICON_COUNT] = {
     0x06, 0x08, 0x0A, 0x09, 0x0B, 0x0C, 0x06, 0x06, 0x06, 0x06, 0x14, 0x15, 0x16, 0x00, 0x00, 0x00,
 };
 

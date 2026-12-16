@@ -3,7 +3,7 @@
  * area146 0x801F2E20) */
 /* func_801F2E20 (area146), func_801F2F30 (area116), func_801F3D28 (area100), func_801F3EA4 (area112), func_801F3F94 (area143) */
 MATCH void Area_DrawActorLightPillar(void) {
-    s32    pos[3];
+    s32    pos[VEC3_AXIS_COUNT];
     Actor* work = SELF(Actor);
 
     pos[0] = work->pos.x.fixed;

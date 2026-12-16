@@ -102,4 +102,6 @@ void Area_StepStreamSetDrawMode(void);
 
 extern void* g_UrkanTapaMapScripts[AREA088_SCRIPT_COUNT];
 
+extern Callback g_AreaStepHandlers[AREA088_STEP_HANDLER_COUNT];
+
 #endif

@@ -3,8 +3,8 @@ ASSERT_OFFSET(Cell2, y, 1);
 ASSERT_SIZE(Cell2, 2);
 
 /* D_80145FB8 declared in game/state.h. */
-extern Cell2 g_AreaSpawnPositions[];
-extern u8    g_AreaSpawnWeights[];
+extern Cell2 g_AreaSpawnPositions[AREA_SPAWN_SLOT_COUNT];
+extern u8    g_AreaSpawnWeights[AREA_SPAWN_SLOT_COUNT];
 
 /* func_801F2C04 (area020, area029, area063, area064, area072, area073, area110, area124), func_801F3504 (area125) */
 MATCH static void Area_SpawnWeightedActor(void) {

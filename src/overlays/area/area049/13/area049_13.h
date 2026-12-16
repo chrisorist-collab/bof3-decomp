@@ -45,4 +45,6 @@ FAKE_ALIAS_DECL(u8 D_80144ED0[SCENE_FLAG_ROW_BYTES]);
 void Area_SparkUpdateMode(void);
 void Area_AdvanceActorStepOp(void);
 
+extern Callback g_AreaStepHandlers[AREA049_STEP_COUNT];
+
 #endif

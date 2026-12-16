@@ -37,4 +37,7 @@ void Area_SpawnType73Pair(void);
 void Area_SpawnType74(void);
 void Area_JunkBoatDisableSceneMode(void);
 
+#define AREA132_STEP_HANDLER_COUNT 3
+extern Callback g_AreaStepHandlers[AREA132_STEP_HANDLER_COUNT];
+
 #endif

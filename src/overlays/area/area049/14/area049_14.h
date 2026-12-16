@@ -36,4 +36,6 @@ extern AreaSwitchTrigger g_AreaPlantSwitchTriggers[AREA049_SWITCH_COUNT];
 
 /* The area-change flag handover; the trigger box containing a party member, or 0xFF. */
 
+extern u16 g_AreaAnswerMessages[AREA049_CHOICE_MSG_COUNT];
+
 #endif

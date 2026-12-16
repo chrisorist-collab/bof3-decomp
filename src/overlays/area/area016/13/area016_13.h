@@ -45,7 +45,7 @@ extern u8            g_AreaHUDSpriteCells[88];
 extern WorldMapMarker g_AreaHUDMarkers[6];
 #define AREA_HUD_MASK_TABLE g_AreaHUDMarkers
 /* D_801F51AC */
-extern Callback g_AreaFlockModeHandlers[3];
+extern Callback g_AreaStepHandlers[AREA_WORLD_STEP_HANDLER_COUNT];
 /* D_801F51B8 */
 /* D_801F51C8 */
 /* D_801F51D0 */

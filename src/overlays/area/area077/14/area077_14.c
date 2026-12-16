@@ -1444,7 +1444,7 @@ AreaSwitchTrigger g_LighthouseInsideSwitchTriggers[AREA077_SWITCH_TRIGGER_COUNT]
 };
 
 /* D_801F6B1C */
-u16 g_AreaAnswerMessages[6] = {2, 3, 4, 5, 6, 0xFFFF};
+u16 g_AreaAnswerMessages[AREA077_ANSWER_MESSAGE_COUNT] = {2, 3, 4, 5, 6, 0xFFFF};
 
 /* D_801F6B28 */
 u8    g_LighthouseInsideMemberSpawns[AREA077_SPAWN_SIZE] ALIGNED(4)       = {28, 28, 58, 28, 44, 48, 20, 0};

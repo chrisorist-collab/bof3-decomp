@@ -71,4 +71,6 @@ extern void* g_AreaRhapalaScripts[];
 /* D_801F5804 */
 extern Callback g_AreaRhapalaCellActorModeHandlers[AREA087_CELL_ACTOR_COUNT];
 
+extern Callback g_AreaStepHandlers[AREA087_STEP_COUNT];
+
 #endif

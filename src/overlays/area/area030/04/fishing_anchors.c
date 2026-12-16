@@ -11,7 +11,7 @@ FishingAnchors g_FishingCatchAnchors = {
 
 /* The format that prints a catch row's count and score. */
 /* D_801D0C38 */
-char g_FishingCatchRowFormat[] = "%3d";
+char g_FishingCatchRowFormat[FISHING_CATCH_ROW_FORMAT_BYTES] = "%3d";
 
 /* The roster panel icon rows, read by Fishing_DrawRank: icon id, x offset and the two marker flags, 13 rows. */
 /* D_801D0C3C */
@@ -41,4 +41,4 @@ FishingThreshold g_FishingRankThresholds = {
 };
 
 /* D_801D0C8C */
-char g_FishingPointsFormat[4] = "%4d";
+char g_FishingPointsFormat[FISHING_POINTS_FORMAT_BYTES] = "%4d";

@@ -21,7 +21,6 @@ extern u8          g_AreaCooldownDelays[8];
 extern Callback    g_AreaTargetModeHandlers[15];
 /* D_801F46EC */
 extern Callback    g_AreaMode2ModeHandlers[3];
-extern u8          D_801F46F8[3320];
 /* D_801F53F0 */
 extern u16         g_AreaAnswerScriptMessages[2];
 /* D_801F53F4 */

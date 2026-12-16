@@ -1,7 +1,9 @@
+#define AREA_SPIN_MATRIX_BYTES 0x20
+
 /* Updates the area spin effect. */
 /* func_801F2CDC (area130), func_801F2CD8 (area175) */
 MATCH void Area_UpdateSpin(void) {
-    u8          scratch[0x20];
+    u8          scratch[AREA_SPIN_MATRIX_BYTES];
     SpinEffect* spin;
     u8          index;
     u8          timer;

@@ -6,6 +6,9 @@
 
 #include "overlays/area/worlds/world02.h"
 
+#define AREA105_STEP_HANDLER_COUNT 4
+extern Callback g_AreaStepHandlers[AREA105_STEP_HANDLER_COUNT];
+
 /* A cell row Area_TideDrawQuads draws: its first cell and its size, in cells. */
 extern AreaCellRect g_Area105CellRows[3]; /* g_AreaStepHandlers + 0x10 */
 

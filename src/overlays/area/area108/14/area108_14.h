@@ -136,4 +136,7 @@ void Area_ResumeBGM(void);
 void Area_ScriptWaitLowerCells(void);
 void Area_DoNothing(void);
 
+#define AREA108_STEP_HANDLER_COUNT 4
+extern Callback g_AreaStepHandlers[AREA108_STEP_HANDLER_COUNT];
+
 #endif

@@ -2,8 +2,10 @@
  * starts the message of the row that answers the context seed, then waits for the message to close and clears the
  * scene event. Every change must verify every member. */
 /* func_801F2D18 (area033), func_801F2CA8 (area152) */
+#define WORLD_MAP_SCENARIO_MESSAGE_COUNT 16
+
 typedef union WorldMapMessageRow {
-    s16 messages[16];
+    s16 messages[WORLD_MAP_SCENARIO_MESSAGE_COUNT];
     u16 seed;
 } WorldMapMessageRow;
 

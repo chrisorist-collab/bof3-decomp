@@ -14,13 +14,12 @@ extern WorldMapKey g_AreaMomoTowerWorldMapKeys[11];
 extern Callback       g_AreaCellTypeStepHandlers[5];
 /* D_801F5288 */
 extern Callback       g_AreaModeHandlers[2];
-extern Callback       g_AreaStepHandlers[4];
+extern Callback       g_AreaStepHandlers[AREA_WORLD_STEP_HANDLER_COUNT];
 extern Callback       g_AreaSubStepHandlers[4];
 /* D_801F52B0 */
 extern u8             g_AreaMomoTowerWorldMapHUDSpriteCells[88];
 /* D_801F5308 */
 extern WorldMapMarker g_AreaMomoTowerWorldMapHUDMarkers[6];
-extern Callback       g_AreaFlockModeHandlers[3];
 
 /* The value of area update step in the shared Area_Update body. */
 

@@ -14,4 +14,7 @@ void UI_MessageAnswerSetFromAnswerMessages(void);
 /* func_801F2C38 */
 void Area_RefillWaterJugs(void);
 
+#define AREA150_ANSWER_MESSAGE_COUNT 3
+extern u16 g_AreaAnswerMessages[AREA150_ANSWER_MESSAGE_COUNT];
+
 #endif

@@ -81,4 +81,7 @@ void Area_RunSubStep(void);
 void Area_ClearCellCodes(void);
 void Area_StartScrollRoute(void);
 
+#define AREA041_STEP_HANDLER_COUNT 7
+extern Callback g_AreaStepHandlers[AREA041_STEP_HANDLER_COUNT];
+
 #endif

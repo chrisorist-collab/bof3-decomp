@@ -181,4 +181,4 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
 u16 g_WaterJugMessages[2] = {39, 40};
 
 /* D_801F3808 */
-u16 g_AreaAnswerMessages[3] = {42, 43, 44};
+u16 g_AreaAnswerMessages[AREA150_ANSWER_MESSAGE_COUNT] = {42, 43, 44};

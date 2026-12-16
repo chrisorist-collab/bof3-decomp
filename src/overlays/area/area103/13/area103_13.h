@@ -118,4 +118,6 @@ static inline void Area_StepSceneFrame(void) {
 /* Area_ColumnDrawRing */
 /* Area_ColumnDrawRing */
 
+extern Callback g_AreaStepHandlers[AREA103_STEP_HANDLERS_COUNT];
+
 #endif

@@ -1,6 +1,5 @@
 #include "area106_13.h"
 
-#define AREA106_STEP_HANDLER_COUNT  4
 #define AREA106_SCRIPT_COUNT        9
 #define AREA106_SCRIPTS14_BYTES     540
 #define AREA106_SCRIPTS14_COUNT     24

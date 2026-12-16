@@ -9,4 +9,7 @@
 /* D_801F3634 */
 extern u16 g_AreaAnswerReplies[];
 
+#define AREA010_ANSWER_MESSAGE_COUNT 4
+extern u16 g_AreaAnswerMessages[AREA010_ANSWER_MESSAGE_COUNT];
+
 #endif

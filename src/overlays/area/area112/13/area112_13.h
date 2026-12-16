@@ -83,4 +83,7 @@ extern Callback g_AreaRelayPortalAreaScripts[];
 s32             Area_RelayStepTrigger(s32 entry_x, s32 entry_y);
 u8              Area_RelayCellHook(u8 x, u8 y);
 
+#define AREA112_STEP_HANDLER_COUNT 5
+extern Callback g_AreaStepHandlers[AREA112_STEP_HANDLER_COUNT];
+
 #endif

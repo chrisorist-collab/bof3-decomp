@@ -79,4 +79,6 @@ extern u16                g_CampScriptMessages[DESERT_CAMP_SCRIPT_MSG_COUNT];
 extern u16                g_WaterJugMessages[DESERT_WATER_JUG_MSG_COUNT];
 extern ScriptSelectorSpec g_AreaDesertCampAnswerArgs[DESERT_CAMP_ANSWER_ARG_COUNT];
 
+extern u16 g_AreaAnswerMessages[AREA193_ANSWER_MESSAGES_COUNT];
+
 #endif

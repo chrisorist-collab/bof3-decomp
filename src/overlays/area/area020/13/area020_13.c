@@ -18,11 +18,11 @@ u8 g_AreaSetupStream[108] = {
     0x28, 0xFF, 0x32, 0x02, 0x00, 0x01, 0x90, 0x00, 0x4F, 0x00, 0x00, 0x51, 0x00, 0x28, 0xFF, 0x04, 0x00, 0x00,
     0x01, 0x90, 0x00, 0x4F, 0x00, 0x00, 0x51, 0x00, 0x28, 0xFF, 0x29, 0x03, 0x00, 0x01, 0xFF, 0x00, 0x00, 0x00};
 /* D_801F2DB8 */
-u8    g_AreaScript0[4]        = {0xFF, 0x00, 0x00, 0x00};
+u8    g_AreaScript0[4]                            = {0xFF, 0x00, 0x00, 0x00};
 /* D_801F2DBC */
-u8*   g_AreaScripts[1]        = {g_AreaScript0};
+u8*   g_AreaScripts[1]                            = {g_AreaScript0};
 /* D_801F2DC0 */
-Cell2 g_AreaSpawnPositions[8] = {
+Cell2 g_AreaSpawnPositions[AREA_SPAWN_SLOT_COUNT] = {
     {0x15, 0x10},
     {0x23, 0x13},
     {0x1F, 0x20},
@@ -33,25 +33,25 @@ Cell2 g_AreaSpawnPositions[8] = {
     {0x23, 0x23}
 };
 /* D_801F2DD0 */
-u8       g_AreaSpawnWeights[8] = {0x10, 0x0C, 0x0C, 0x08, 0x08, 0x04, 0x02, 0x02};
+u8       g_AreaSpawnWeights[AREA_SPAWN_SLOT_COUNT] = {0x10, 0x0C, 0x0C, 0x08, 0x08, 0x04, 0x02, 0x02};
 /* D_801F2DD8 */
-AreaLoad g_AreaLoad            = {g_AreaSetupStream,
-                                  NULL,
-                                  g_AreaSpawnPositions,
-                                  NULL,
-                                  (u8*)g_AreaScripts,
-                                  NULL,
-                                  NULL,
-                                  NULL,
-                                  NULL,
-                                  NULL,
-                                  NULL,
-                                  NULL,
-                                  0,
-                                  0,
-                                  0x06,
-                                  0,
-                                  NULL,
-                                  NULL,
-                                  NULL,
-                                  Area_BattlefieldSpawnWeightedActor};
+AreaLoad g_AreaLoad                                = {g_AreaSetupStream,
+                                                      NULL,
+                                                      g_AreaSpawnPositions,
+                                                      NULL,
+                                                      (u8*)g_AreaScripts,
+                                                      NULL,
+                                                      NULL,
+                                                      NULL,
+                                                      NULL,
+                                                      NULL,
+                                                      NULL,
+                                                      NULL,
+                                                      0,
+                                                      0,
+                                                      0x06,
+                                                      0,
+                                                      NULL,
+                                                      NULL,
+                                                      NULL,
+                                                      Area_BattlefieldSpawnWeightedActor};

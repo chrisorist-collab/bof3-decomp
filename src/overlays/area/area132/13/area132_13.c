@@ -399,10 +399,11 @@ MATCH static void Area_ColonyDrawGradient(void) {
 }
 
 /* D_801F3DD8 */
-Callback g_AreaModeHandlers[3]               = {Area_EffectStart, Area_SpawnPeriodicEffect, Area_DoNothing};
+Callback g_AreaModeHandlers[3]                          = {Area_EffectStart, Area_SpawnPeriodicEffect, Area_DoNothing};
 /* D_801F3DE4 */
-Callback g_AreaJunkBoatEffectModeHandlers[2] = {Area_RunStep, Area_RunEffectBurst};
+Callback g_AreaJunkBoatEffectModeHandlers[2]            = {Area_RunStep, Area_RunEffectBurst};
 /* D_801F3DEC */
-Callback g_AreaStepHandlers[3]               = {Area_EffectStreamStart, Area_EffectStreamStep, Area_EffectStreamDrain};
+Callback g_AreaStepHandlers[AREA132_STEP_HANDLER_COUNT] = {Area_EffectStreamStart, Area_EffectStreamStep,
+                                                           Area_EffectStreamDrain};
 /* D_801F3DF8 */
-Callback g_AreaJunkBoatEffectBurstStepHandlers[2] = {Area_EffectBurstStart, Area_EffectBurstDrain};
+Callback g_AreaJunkBoatEffectBurstStepHandlers[2]       = {Area_EffectBurstStart, Area_EffectBurstDrain};

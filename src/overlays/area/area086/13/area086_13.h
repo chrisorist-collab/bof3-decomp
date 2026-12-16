@@ -50,4 +50,6 @@ s32  Area_FreighterTryTriggerSwitch(s32 x, s32 y);
 /* func_801F3604 */
 void Area_FreighterOnLoad(void);
 
+extern Callback g_AreaStepHandlers[AREA086_STEP_HANDLER_COUNT];
+
 #endif

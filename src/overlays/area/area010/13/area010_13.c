@@ -250,6 +250,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F362C */
-u16 g_AreaAnswerMessages[4] = {59, 60, 61, 62};
+u16 g_AreaAnswerMessages[AREA010_ANSWER_MESSAGE_COUNT] = {59, 60, 61, 62};
 /* D_801F3634 */
-u16 g_AreaAnswerReplies[4]  = {68, 69, 70, 71};
+u16 g_AreaAnswerReplies[4]                             = {68, 69, 70, 71};

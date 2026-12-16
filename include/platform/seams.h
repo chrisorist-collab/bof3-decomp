@@ -16,6 +16,7 @@
  */
 #if MATCHING
 
+  #define PORT_EXPR(matching_expr, port_expr)                       (matching_expr)
   #define Psx_ClampU8(value, max_value)                             ((void)0)
   #define Psx_EnemyBattlerIndex(slot, party_count)                  (slot)
   #define Psx_SafeShopCountMax(zenny, price, stack_max)             ((zenny) / (u32)(price))
@@ -200,6 +201,7 @@ PORT_HELPER static inline int Psx_IsPartyMemberMissing(s32 party_size, s32 slot_
     return 1;
 }
 
+  #define PORT_EXPR(matching_expr, port_expr)           (port_expr)
   #define Psx_ClampU8(value, max_value)                 Psx_ClampU8Value((value), (max_value))
   #define Psx_EnemyBattlerIndex(slot, party_count)      ((slot) - (party_count))
   #define Psx_SafeShopCountMax(zenny, price, stack_max) Psx_SafeShopCountMaxValue((zenny), (price), (stack_max))

@@ -114,4 +114,7 @@ extern u8                         g_AreaLighthousePanelB;
 /* func_801F5880 */
 s32 Area_LighthouseToggleSwitch(s32 x, s32 y);
 
+#define AREA077_ANSWER_MESSAGE_COUNT 6
+extern u16 g_AreaAnswerMessages[AREA077_ANSWER_MESSAGE_COUNT];
+
 #endif

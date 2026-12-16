@@ -27,4 +27,7 @@ void Area_RunEastDropIn(void);
 /* func_801F394C */
 void Area_RunWestDropIn(void);
 
+#define AREA027_STEP_HANDLER_COUNT 4
+extern Callback g_AreaStepHandlers[AREA027_STEP_HANDLER_COUNT];
+
 #endif

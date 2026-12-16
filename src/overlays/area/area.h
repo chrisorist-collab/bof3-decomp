@@ -74,12 +74,15 @@ typedef struct AreaCellDepthPair {
 
 ASSERT_SIZE(AreaCellDepthPair, 2);
 
+/* Byte count of the packed cell word in AreaQuadPart. */
+#define AREA_QUAD_CELL_BYTE_COUNT 4
+
 /* One quad of an area part table: the packed cell word (bytes: depth row, shape, cell y,
  * cell x) and the tile word Area_ApplyTileToQuad reads. */
 typedef struct AreaQuadPart {
     union {
         u32 packed;
-        u8  bytes[4];
+        u8  bytes[AREA_QUAD_CELL_BYTE_COUNT];
     } cell;
 
     u32 tile;
@@ -119,6 +122,9 @@ typedef struct FlaggedTriggerBox {
 
 ASSERT_SIZE(FlaggedTriggerBox, 6);
 
+/* Halfword count of an SVECTOR normal slot (vx, vy, vz, pad). */
+#define AREA_NORMAL_HALFWORD_COUNT 4
+
 /* The per-sprite transform state at 0x800E4940 (0x18-byte stride): the halfword translation base,
  * the normal and the rotation angles. */
 typedef struct AreaTransform {
@@ -128,7 +134,7 @@ typedef struct AreaTransform {
     /* 0x06 */ u16 pad_06;
     /* 0x08 */ union {
         SVECTOR vec;
-        u16     word[4];
+        u16     word[AREA_NORMAL_HALFWORD_COUNT];
     } normal;
 
     /* 0x10 */ SVECTOR rotation;
@@ -198,9 +204,12 @@ typedef struct TorchGaugeCell {
     u8 u;    /* 0x01 */
 } TorchGaugeCell;
 
+/* State count of a torch gauge cell table (two gauge states). */
+#define TORCH_GAUGE_STATE_COUNT 2
+
 /* The torch gauge cells, one per gauge state. */
 typedef struct TorchGaugeCells {
-    TorchGaugeCell rows[2]; /* 0x00 */
+    TorchGaugeCell rows[TORCH_GAUGE_STATE_COUNT]; /* 0x00 */
 } TorchGaugeCells;
 
 ASSERT_SIZE(TorchGaugeCell, 0x02);
@@ -360,12 +369,15 @@ void Area_ClaimSpawnSlot(void);
 s32  Area_UpdateSpawnSlots(void);
 void Area_DrawSpawnSlot(AreaSpawnSlot* slot);
 
-void            Area_EncounterRollThreshold(u32 keep_armed);
-s8              Area_FindOverlappingActor(void);
-u8              Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas);
-extern Callback g_AreaStepHandlers[];
-/* D_801F33B4 (area021), D_801F362C (area010), D_801F3808 (area150), D_801F39FC (area193), D_801F3AD4 (area005), D_801F4AFC (area057), D_801F533C (area094), D_801F56C4 (area042), D_801F5CD8 (area049/14), D_801F6B1C (area077) */
-extern u16      g_AreaAnswerMessages[];
+/* Standard step/mode handler counts shared by world-map and flock overlays. */
+#define AREA_WORLD_STEP_HANDLER_COUNT 4
+#define AREA_FLOCK_MODE_COUNT         3
+
+extern Callback g_AreaFlockModeHandlers[AREA_FLOCK_MODE_COUNT];
+
+void Area_EncounterRollThreshold(u32 keep_armed);
+s8   Area_FindOverlappingActor(void);
+u8   Area_StartActorWalkTo(s32 pos_x, s32 pos_y, s32 step_count, ScriptState* deltas);
 
 bool Game_RequestInteract(void);
 

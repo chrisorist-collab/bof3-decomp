@@ -32,4 +32,7 @@ s32 Area_IsPillarOnScreen(void);
 
 void Area_DrawTimedStep(void);
 
+#define AREA102_STEP_HANDLER_COUNT 5
+extern Callback g_AreaStepHandlers[AREA102_STEP_HANDLER_COUNT];
+
 #endif

@@ -88,4 +88,6 @@ void UI_MessageClearOnCancel(void);
 void Area_WorldMapStartCellActor(void);
 void Area_StepStreamSetDrawMode(void);
 
+extern Callback g_AreaStepHandlers[AREA151_STEP_HANDLER_COUNT];
+
 #endif

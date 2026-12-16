@@ -120,4 +120,6 @@ void Area_SlideScreenToEdge(void);
 void Area_ActorAdvanceOutsidePartyCell(void);
 void Area_AdvanceCountdown(void);
 
+extern Callback g_AreaStepHandlers[AREA148_STEP_HANDLER_COUNT];
+
 #endif

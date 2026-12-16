@@ -573,7 +573,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F4AFC */
-u16 g_AreaAnswerMessages[6] = {45, 46, 47, 48, 49, 50};
+u16 g_AreaAnswerMessages[AREA057_ANSWER_MESSAGE_COUNT] = {45, 46, 47, 48, 49, 50};
 
 /* D_801F4B08 */
 u8 g_AreaRhapalaEntranceActorSlot0Selections[8] = {28, 28, 48, 28, 48, 40, 20, 0};

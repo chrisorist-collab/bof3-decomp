@@ -90,4 +90,6 @@ void Area_StepWorldMapCell(void);
 void Area_StartCellActor(void);
 void Area_StepStreamSetDrawMode(void);
 
+extern Callback g_AreaStepHandlers[AREA033_STEP_HANDLER_COUNT];
+
 #endif

@@ -48,7 +48,8 @@ Callback g_AreaTidalCavesScreenModeHandlers[5] = {Area_SceneInitActor, Area_Sele
 Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_UpdateHUD};
 
 /* D_801F6A80 */
-Callback g_AreaStepHandlers[4] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
+Callback g_AreaStepHandlers[AREA_WORLD_STEP_HANDLER_COUNT] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update,
+                                                              Area_SlideHUDBannerLeft};
 
 /* D_801F6A90 */
 Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_RaiseHUDBanner, Area_CountHUDBannerHold,

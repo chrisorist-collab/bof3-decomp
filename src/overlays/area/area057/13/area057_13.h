@@ -15,4 +15,7 @@ void Area_PauseBGM(void);
 void Area_ResumeBGM(void);
 void UI_MessageAnswerSetFromAnswerMessages(void);
 
+#define AREA057_ANSWER_MESSAGE_COUNT 6
+extern u16 g_AreaAnswerMessages[AREA057_ANSWER_MESSAGE_COUNT];
+
 #endif

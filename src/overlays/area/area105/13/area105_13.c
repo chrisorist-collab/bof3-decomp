@@ -164,5 +164,5 @@ MATCH void Area_TideInitEntryFlag(void) {
 }
 
 /* D_801F3320 */
-Callback g_AreaStepHandlers[4] = {Area_TideWaitScenarioProgress, Area_TideWaitSceneMode1, Area_TideWaitSceneMode2,
-                                  Area_TideAnimateAndClear};
+Callback g_AreaStepHandlers[AREA105_STEP_HANDLER_COUNT] = {Area_TideWaitScenarioProgress, Area_TideWaitSceneMode1,
+                                                           Area_TideWaitSceneMode2, Area_TideAnimateAndClear};

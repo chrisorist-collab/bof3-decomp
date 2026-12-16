@@ -3,7 +3,7 @@
 /* func_801F2DA8 (area036), func_801F3060 (area059) */
 MATCH static void Area_DrawLinkedLightPillar(void) {
     Actor* work;
-    s32    pos[3];
+    s32    pos[VEC3_AXIS_COUNT];
 
     work   = SELF(Actor);
     pos[0] = work->pos.x.fixed;

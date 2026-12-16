@@ -19,4 +19,7 @@ void UI_MessageAnswerSetFromAnswerMessages(void);
 /* func_801F2C98 */
 void Area_AnswerSellHerb(void);
 
+#define AREA021_ANSWER_MESSAGE_COUNT 5
+extern u16 g_AreaAnswerMessages[AREA021_ANSWER_MESSAGE_COUNT];
+
 #endif

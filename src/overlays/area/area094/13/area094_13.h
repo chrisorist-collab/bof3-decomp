@@ -37,4 +37,7 @@ void Area_SaveLeaderFacing(void);
 /* func_801F3050 */
 void Area_DockSpawnLeaderEffect(void);
 
+#define AREA094_ANSWER_MESSAGE_COUNT 6
+extern u16 g_AreaAnswerMessages[AREA094_ANSWER_MESSAGE_COUNT];
+
 #endif

@@ -3197,7 +3197,7 @@ MATCH static void Fishing_DrawPageNumber(void) {
 /* Draws the three shop columns from x, lit by the bits of flags (all lit when none is set), and their captions. */
 /* func_801D7C10 */
 MATCH void Fishing_DrawTabs(s32 x, s32 y, s32 flags) {
-    u8  slots[3];
+    u8  slots[FISHING_MENU_TAB_COUNT];
     s32 mask;
     s32 i;
     s32 seven;
@@ -5564,7 +5564,7 @@ MATCH void Fishing_SurveyRun(void) {
 /* func_801DD9A0 */
 MATCH void Fishing_SurveyPond(void) {
     SVECTOR  pos;
-    s16      sxy[4];
+    s16      sxy[FISHING_SURVEY_COORD_COUNT];
     s32      depth;
     s32      flag;
     s32*     flag_out;
@@ -6367,7 +6367,8 @@ MATCH void Fishing_FishFight(void) {
     span   = g_FishingRodRow->reel_cursor_size * 4;
     lower  = center - span - 0xC;
     upper  = center + span + 0xC;
-    odds   = &g_FishingPullPatterns[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)];
+    odds   = PORT_EXPR(&g_FishingPullPatterns[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)],
+                       Fishing_GetPullOdds(SELF(FishingState)->cue_index));
     if (SELF(FishingState)->y_38.pos_y <= 0x8000) {
         g_SpawnedActors[5].selection   = -7;
         g_SpawnedActors[0].header.mode = 0;

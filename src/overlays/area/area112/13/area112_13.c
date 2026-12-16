@@ -354,8 +354,8 @@ MATCH static bool Area_IsMemberNearBoxes(void) {
 #include "overlays/area/shared/Area_DrawLightPillar.inc.c"
 
 /* D_801F41F8 */
-Callback g_AreaStepHandlers[5] = {Area_RelayGateInit, Area_RelayGateMove, Area_RelayGateWaitClose, Area_RelayGateMove,
-                                  Area_RelayGateWaitOpen};
+Callback g_AreaStepHandlers[AREA112_STEP_HANDLER_COUNT] = {
+    Area_RelayGateInit, Area_RelayGateMove, Area_RelayGateWaitClose, Area_RelayGateMove, Area_RelayGateWaitOpen};
 
 /* g_AreaRelayPortalGateFlags */
 /* D_801F420C */

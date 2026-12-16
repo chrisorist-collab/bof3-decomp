@@ -11,7 +11,7 @@ MATCH void Area_ActorSpawnFlock(void) {
     s16  distance;
     /* FAKE: address-taken 8-byte local reserves retail's unused vars
      * slot; the pointer itself is never dereferenced. */
-    s32  coords[2];
+    s32  coords[VEC2_AXIS_COUNT];
     s32* cp;
 
     if (g_ScenarioState.flags_01 & 1) {

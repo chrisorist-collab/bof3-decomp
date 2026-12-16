@@ -90,4 +90,8 @@ extern u8 g_SearchSpotPhase;
 /* func_801F30C0 */
 void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle);
 
+extern Callback g_AreaStepHandlers[AREA042_STEP_HANDLERS_COUNT];
+
+extern u16 g_AreaAnswerMessages[AREA042_ANSWER_MESSAGES_COUNT];
+
 #endif

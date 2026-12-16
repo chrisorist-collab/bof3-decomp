@@ -1,9 +1,11 @@
+#define AREA_SHARD_SCRATCH_WORDS 8
+
 /* Draws and initializes a projected debris/shard AreaSprite quad. */
 /* func_801F2DF8/2FD4 (area024), func_801F2D40/2F1C (area108) */
 static inline void Area_DrawShardQuad(AreaSprite* work, s32 abr) {
     DVECTOR   screen;
-    u16       size[2];
-    s16       buf[8];
+    u16       size[SCREEN_AXIS_COUNT];
+    s16       buf[AREA_SHARD_SCRATCH_WORDS];
     s32*      object;
     POLY_FT4* prim;
 

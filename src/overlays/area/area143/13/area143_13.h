@@ -93,4 +93,6 @@ void Area_ActorRunAreaStep(void);
 void UI_MessageShowParty(void);
 void Area_SkipScriptIfAdultRyu(void);
 
+extern Callback g_AreaStepHandlers[AREA143_STEP_HANDLER_COUNT];
+
 #endif

@@ -291,8 +291,8 @@ loop:
 }
 
 /* D_801F3930 */
-Callback g_AreaStepHandlers[5] = {Area_PillarStart, Area_TickTaskTimer, Area_PillarRise, Area_PillarHold,
-                                  Area_PillarSink};
+Callback g_AreaStepHandlers[AREA102_STEP_HANDLER_COUNT] = {Area_PillarStart, Area_TickTaskTimer, Area_PillarRise,
+                                                           Area_PillarHold, Area_PillarSink};
 
 /* D_801F3944 */
 u8 g_AreaMountZubloPillarDelays[4] = {0x55, 0x2D, 0x3C, 0x1E};

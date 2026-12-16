@@ -2,7 +2,7 @@
 static inline void Area_DrawSpinTriangleOn(const SpinEffect* spin, u32 order) {
     SpinEffect* work;
     POLY_G3*    prim;
-    s32         point[3];
+    s32         point[VEC3_AXIS_COUNT];
     s16         fade;
     s16         temp;
     s16         shade;

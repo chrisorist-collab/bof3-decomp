@@ -607,7 +607,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        Area_InitFromLastArea};
 
 /* D_801F533C */
-u16 g_AreaAnswerMessages[6] = {35, 36, 37, 38, 39, 40};
+u16 g_AreaAnswerMessages[AREA094_ANSWER_MESSAGE_COUNT] = {35, 36, 37, 38, 39, 40};
 
 /* D_801F5348 */
 u16 g_AreaRhapalaDockPickMessages[6] = {44, 45, 46, 47, 48, 49};
