@@ -90,7 +90,7 @@ g_LighthouseInsideGlowBank3Rows = { addr = 0x801F62CC, type = "s32", size = 0x10
 g_LighthouseInsideGlowBank7Rows = { addr = 0x801F62DC, type = "s32", size = 0x10, source = "Bank-7 glow cycle rows in Area_LighthouseGlowCycle." }
 g_LighthouseInsideMember4Spawn = { addr = 0x801F62EC, type = "u8", size = 0x8, source = "Party member spawn record used in Area_LighthouseSpawnType4AtMember*." }
 g_LighthouseInsideModelDefs = { addr = 0x801F65C0, type = "AreaDefRow", size = 0x18, source = "AreaLoad.def_rows for Lighthouse Inside." }
-g_LighthouseInsideSwitchTriggers = { addr = 0x801F6B14, type = "AreaLighthouseSwitchTrigger", size = 0x8, source = "Switch trigger records checked in Area_LighthouseToggleSwitch." }
+g_LighthouseInsideSwitchTriggers = { addr = 0x801F6B14, type = "AreaSwitchTrigger", size = 0x8, source = "Switch trigger records checked in Area_LighthouseToggleSwitch." }
 g_AreaAnswerMessages = { addr = 0x801F6B1C, type = "u16", size = 0xC, source = "6 message IDs indexed by the choice before party actor records." }
 g_LighthouseInsideMemberSpawns = { addr = 0x801F6B28, type = "u8", size = 0x8, source = "Party member type-3 spawn record for slot 0 in Lighthouse Inside." }
 g_LighthouseInsideMember4Slot0Spawns = { addr = 0x801F6B30, type = "u8", size = 0x8, source = "Party member type-4 spawn record for slot 0 in Lighthouse Inside." }

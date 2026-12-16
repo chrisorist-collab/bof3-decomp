@@ -30,4 +30,14 @@ Area_FindTriggerBox = { addr = 0x801F4110, type = "func", source = "Returns the 
 Area_SyncTriggerWalk = { addr = 0x801F41D8, type = "func", source = "Synchronizes flagged party walking inside the Hidden Factory entrance trigger boxes." }
 Area_ToggleTriggerSwitch = { addr = 0x801F4534, type = "func", source = "Toggles the Hidden Factory entrance switch matching the interacted cell coordinates." }
 g_AreaHiddenFactoryEntranceGateStepHandlers = { addr = 0x801F4624, type = "Callback", size = 0x18, source = "Step handlers dispatched by Area_FactoryEntranceGateUpdate." }
+g_AreaHiddenFactoryPanelShowFlags = { addr = 0x801F463C, type = "u8", size = 0x4, source = "Scene event flags controlling visibility of the four Hidden Factory entrance panels." }
+g_AreaHiddenFactoryPanelStateFlags = { addr = 0x801F4640, type = "u8", size = 0x4, source = "Scene event flags selecting the lit tile variant for the four Hidden Factory entrance panels." }
 g_AreaHiddenFactoryEntrancePanelStepHandlers = { addr = 0x801F4644, type = "Callback", size = 0x14, source = "Step handlers dispatched by Area_FactoryEntrancePanelUpdate." }
+g_AreaHiddenFactoryPanelCells = { addr = 0x801F4658, type = "Cell2", size = 0x8, source = "Map cell coordinates of the four Hidden Factory entrance panels." }
+g_AreaHiddenFactoryPartySpawnType3 = { addr = 0x801F4660, type = "u8", size = 0xC, source = "Party spawn record passed to Area_ClaimPartyActor for type 3." }
+g_AreaHiddenFactoryPartySpawnType45 = { addr = 0x801F466C, type = "u8", size = 0xC, source = "Party spawn record passed to Area_ClaimPartyActor for types 4 and 5." }
+g_AreaHiddenFactoryPartySpawnType2 = { addr = 0x801F4678, type = "u8", size = 0xC, source = "Party spawn record passed to Area_ClaimPartyActor for type 2." }
+g_AreaHiddenFactoryTriggerBoxes = { addr = 0x801F558C, type = "FlaggedTriggerBox", size = 0x6, source = "Flagged walk-sync trigger box for Hidden Factory entrance." }
+g_AreaHiddenFactoryAnswerMessages = { addr = 0x801F55D8, type = "u16", size = 0xC, source = "Message request IDs mapped from player choice by Area_AnswerPickMessageScript." }
+g_AreaHiddenFactoryPanelChoices = { addr = 0x801F55E4, type = "u16", size = 0xC, source = "Message request IDs mapped from panel choice by Area_AnswerFactoryPanelChoice." }
+g_AreaHiddenFactorySwitchTriggers = { addr = 0x801F55F0, type = "AreaSwitchTrigger", size = 0x4, source = "Switch trigger cell, facing, and flag toggled by Area_ToggleTriggerSwitch." }

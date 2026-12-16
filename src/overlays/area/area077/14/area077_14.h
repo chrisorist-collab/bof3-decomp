@@ -72,50 +72,41 @@ typedef struct AreaLighthousePaletteBanks {
 
 ASSERT_SIZE(AreaLighthousePaletteBanks, 0x0C);
 
-typedef struct AreaLighthouseSwitchTrigger {
-    u8 x;
-    u8 y;
-    u8 facing;
-    u8 flag;
-} AreaLighthouseSwitchTrigger;
-
-ASSERT_SIZE(AreaLighthouseSwitchTrigger, 0x04);
-
-extern AreaLighthousePaletteBanks  g_LighthouseInsidePaletteBanks;
-extern Callback                    g_AreaLighthousePaletteStepHandlers[];
-extern u8                          g_LighthouseInsidePaletteRows[AREA077_PALETTE_ROW_COUNT];
+extern AreaLighthousePaletteBanks g_LighthouseInsidePaletteBanks;
+extern Callback                   g_AreaLighthousePaletteStepHandlers[];
+extern u8                         g_LighthouseInsidePaletteRows[AREA077_PALETTE_ROW_COUNT];
 /* D_801F62A0 */
-extern u8                          g_LighthouseInsideFadeOutRows[AREA077_PALETTE_ROW_COUNT];
-extern Callback                    g_AreaLighthouseSlideStepHandlers[];
-extern Callback                    g_AreaLighthouseGlowStepHandlers[];
+extern u8                         g_LighthouseInsideFadeOutRows[AREA077_PALETTE_ROW_COUNT];
+extern Callback                   g_AreaLighthouseSlideStepHandlers[];
+extern Callback                   g_AreaLighthouseGlowStepHandlers[];
 /* The two sprite tables the step draws index by the timer's low two bits. */
-extern s32                         g_LighthouseInsideGlowBank3Rows[];
-extern s32                         g_LighthouseInsideGlowBank7Rows[];
-extern u8                          g_LighthouseInsideMember4Spawn[];
+extern s32                        g_LighthouseInsideGlowBank3Rows[];
+extern s32                        g_LighthouseInsideGlowBank7Rows[];
+extern u8                         g_LighthouseInsideMember4Spawn[];
 /* The two 4-byte trigger records: cell x/y, facing, and flag id to toggle. */
-extern AreaLighthouseSwitchTrigger g_LighthouseInsideSwitchTriggers[AREA077_SWITCH_TRIGGER_COUNT];
-extern u8                          g_LighthouseInsideMemberSpawns[AREA077_SPAWN_SIZE];
+extern AreaSwitchTrigger          g_LighthouseInsideSwitchTriggers[AREA077_SWITCH_TRIGGER_COUNT];
+extern u8                         g_LighthouseInsideMemberSpawns[AREA077_SPAWN_SIZE];
 /* D_801F6B30 */
-extern u8                          g_LighthouseInsideMember4Slot0Spawns[AREA077_SPAWN_SIZE];
+extern u8                         g_LighthouseInsideMember4Slot0Spawns[AREA077_SPAWN_SIZE];
 /* D_801F6B38 */
-extern u8                          g_LighthouseInsideMember2Spawns[AREA077_SPAWN_SIZE];
+extern u8                         g_LighthouseInsideMember2Spawns[AREA077_SPAWN_SIZE];
 /* D_801F6B40 */
-extern u8                          g_LighthouseInsideMember3Slot1Spawns[AREA077_SPAWN_SIZE];
+extern u8                         g_LighthouseInsideMember3Slot1Spawns[AREA077_SPAWN_SIZE];
 /* D_801F6B48 */
-extern u8                          g_LighthouseInsideMember3Slot2Spawns[AREA077_SPAWN_SIZE];
+extern u8                         g_LighthouseInsideMember3Slot2Spawns[AREA077_SPAWN_SIZE];
 /* D_801F6B50 */
-extern u8                          g_LighthouseInsideMember1Spawns[AREA077_SPAWN_SIZE];
+extern u8                         g_LighthouseInsideMember1Spawns[AREA077_SPAWN_SIZE];
 /* D_801F6B58 */
-extern u8                          g_LighthouseInsideMember3AltSpawns[AREA077_SPAWN_SIZE];
+extern u8                         g_LighthouseInsideMember3AltSpawns[AREA077_SPAWN_SIZE];
 /* The six signed offset pairs the script row's entry byte selects. */
 /* D_801F6B60 */
-extern Step2                       g_LighthouseInsideJumpSteps[AREA077_JUMP_STEP_COUNT];
+extern Step2                      g_LighthouseInsideJumpSteps[AREA077_JUMP_STEP_COUNT];
 /* D_801F6B6C */
-extern u8                          g_AreaLighthousePanelR;
+extern u8                         g_AreaLighthousePanelR;
 /* D_801F6B70 */
-extern u8                          g_AreaLighthousePanelG;
+extern u8                         g_AreaLighthousePanelG;
 /* D_801F6B74 */
-extern u8                          g_AreaLighthousePanelB;
+extern u8                         g_AreaLighthousePanelB;
 
 /* The spin-step draw reads six arguments from its two callers; the shared area.h cannot carry it
  * because three other images give Area_LighthouseTraceShift no arguments. */

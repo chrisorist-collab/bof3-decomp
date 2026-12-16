@@ -230,6 +230,16 @@ static inline void Area_RunBundleObjects(void) {
     }
 }
 
+/* A cell and facing that toggles a scene event flag when activated. */
+typedef struct AreaSwitchTrigger {
+    u8 x;
+    u8 y;
+    u8 facing;
+    u8 flag;
+} AreaSwitchTrigger;
+
+ASSERT_SIZE(AreaSwitchTrigger, 0x4);
+
 /* A cell and facing that starts a scene event at the given step. */
 typedef struct SceneTrigger {
     u8 x;
@@ -388,6 +398,29 @@ bool Game_WorldMapRequest(void);
     SYS_ToggleFlag(g_SaveData.scene_event_flags, (t3)[i * 4]);            \
     Scene_StartToggleLock(0xF);                                           \
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));                              \
+    return 1
+
+#define AREA_TOGGLE_SWITCH_TRIGGER(x, y, table)                                         \
+    s32 i;                                                                              \
+    u8* mode;                                                                           \
+    i    = 0;                                                                           \
+    (x)  = (x) & BYTE_MASK;                                                             \
+    (y)  = (y) & BYTE_MASK;                                                             \
+    mode = &g_Game.members[0].facing;                                                   \
+    for (; i <= 0; i++) {                                                               \
+        if ((x) == (table)[i].x && (y) == (table)[i].y && (table)[i].facing == *mode) { \
+            break;                                                                      \
+        }                                                                               \
+    }                                                                                   \
+    if (i == 1) {                                                                       \
+        return 0;                                                                       \
+    }                                                                                   \
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {                        \
+        return 0;                                                                       \
+    }                                                                                   \
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, (table)[i].flag);                      \
+    Scene_StartToggleLock(0xF);                                                         \
+    SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));                                            \
     return 1
 
 #define AREA_ANSWER_PICK_RECORD_PAIR(t0, t1)                            \

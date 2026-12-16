@@ -1438,7 +1438,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F6B14 */
-AreaLighthouseSwitchTrigger g_LighthouseInsideSwitchTriggers[AREA077_SWITCH_TRIGGER_COUNT] ALIGNED(4) = {
+AreaSwitchTrigger g_LighthouseInsideSwitchTriggers[AREA077_SWITCH_TRIGGER_COUNT] ALIGNED(4) = {
     {51, 29, 7, 5},
     {25, 29, 7, 6},
 };

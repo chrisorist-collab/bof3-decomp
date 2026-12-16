@@ -123,9 +123,9 @@ MATCH static void Area_FactoryEntrancePanelUpdate(void) {
 /* func_801F33F8 */
 MATCH static void Area_FactoryEntrancePanelStart(void) {
     SELF(Actor)->param.value = COORD_INT(SELF(Actor)->pos.x);
-    SELF(Actor)->pos.x.fixed = TO_COORD(D_801F4658[SELF(Actor)->param.value * 2]);
-    SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4659[SELF(Actor)->param.value * 2]);
-    if (SYS_TestFlag(D_80144ED0, D_801F463C[SELF(Actor)->param.value])) {
+    SELF(Actor)->pos.x.fixed = TO_COORD(g_AreaHiddenFactoryPanelCells[SELF(Actor)->param.value].x);
+    SELF(Actor)->pos.y.fixed = TO_COORD(g_AreaHiddenFactoryPanelCells[SELF(Actor)->param.value].y);
+    if (SYS_TestFlag(D_80144ED0, g_AreaHiddenFactoryPanelShowFlags[SELF(Actor)->param.value])) {
         SELF(Actor)->header.step++;
         Area_FactoryEntrancePanelShown();
     } else {
@@ -139,12 +139,14 @@ MATCH static void Area_FactoryEntrancePanelShown(void) {
     u8* flags;
 
     flags = D_80144ED0;
-    if (!SYS_TestFlag(flags, D_801F463C[SELF(Actor)->param.value])) {
+    if (!SYS_TestFlag(flags, g_AreaHiddenFactoryPanelShowFlags[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 9;
         SELF(Actor)->header.step++;
     }
     Area_FactoryEntranceDrawPanel(
-        SELF(Actor)->param.value + SYS_TestFlag(flags, D_801F4640[SELF(Actor)->param.value]) * 4 + 1, 0x40);
+        SELF(Actor)->param.value +
+            SYS_TestFlag(flags, g_AreaHiddenFactoryPanelStateFlags[SELF(Actor)->param.value]) * 4 + 1,
+        0x40);
     Area_FactoryEntranceDrawPanelLine();
 }
 
@@ -155,15 +157,16 @@ MATCH static void Area_FactoryEntrancePanelFall(void) {
         SELF(Actor)->header.step++;
     }
     Area_FactoryEntranceDrawPanel(0, 0x40);
-    Area_FactoryEntranceDrawPanel(SELF(Actor)->param.value +
-                                      SYS_TestFlag(D_80144ED0, D_801F4640[SELF(Actor)->param.value]) * 4 + 1,
-                                  SELF(Actor)->timer << 3);
+    Area_FactoryEntranceDrawPanel(
+        SELF(Actor)->param.value +
+            SYS_TestFlag(D_80144ED0, g_AreaHiddenFactoryPanelStateFlags[SELF(Actor)->param.value]) * 4 + 1,
+        SELF(Actor)->timer << 3);
     Area_FactoryEntranceDrawPanelLine();
 }
 
 /* func_801F364C */
 MATCH static void Area_FactoryEntrancePanelHidden(void) {
-    if (SYS_TestFlag(D_80144ED0, D_801F463C[SELF(Actor)->param.value])) {
+    if (SYS_TestFlag(D_80144ED0, g_AreaHiddenFactoryPanelShowFlags[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 9;
         SELF(Actor)->header.step++;
     }
@@ -175,7 +178,8 @@ MATCH static void Area_FactoryEntrancePanelHidden(void) {
 
 /* func_801F36CC */
 MATCH static void Area_FactoryEntrancePanelRise(void) {
-    AREA_FADING_CELL_STEP(D_801F4640, Area_FactoryEntranceDrawPanel, Area_FactoryEntranceDrawPanelLine);
+    AREA_FADING_CELL_STEP(g_AreaHiddenFactoryPanelStateFlags, Area_FactoryEntranceDrawPanel,
+                          Area_FactoryEntranceDrawPanelLine);
 }
 
 /* Lays the textured quad over the neighbouring cells at the actor's position. */
@@ -248,32 +252,24 @@ MATCH static void Area_FactoryEntranceDrawPanelLine(void) {
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));
 }
 
-/* Area_ClaimPartySlot2Type3 */
-/* Area_ClaimPartySlot2Type3 */
 /* func_801F3D70 */
 MATCH static void Area_ClaimPartySlot2Type3(void) {
-    Area_ClaimPartyActor(2, (D_801F4658 + 0x8u), 3);
+    Area_ClaimPartyActor(2, g_AreaHiddenFactoryPartySpawnType3, 3);
 }
 
-/* Area_ClaimPartySlot2Type4 */
-/* Area_ClaimPartySlot2Type4 */
 /* func_801F3DF0 */
 MATCH static void Area_ClaimPartySlot2Type4(void) {
-    Area_ClaimPartyActor(2, (D_801F4658 + 0x14u), 4);
+    Area_ClaimPartyActor(2, g_AreaHiddenFactoryPartySpawnType45, 4);
 }
 
-/* Area_ClaimPartySlot2Type5 */
-/* Area_ClaimPartySlot2Type5 */
 /* func_801F3E70 */
 MATCH static void Area_ClaimPartySlot2Type5(void) {
-    Area_ClaimPartyActor(2, (D_801F4658 + 0x14u), 5);
+    Area_ClaimPartyActor(2, g_AreaHiddenFactoryPartySpawnType45, 5);
 }
 
-/* Area_ClaimPartySlot2Type2 */
-/* Area_ClaimPartySlot2Type2 */
 /* func_801F3EF0 */
 MATCH static void Area_ClaimPartySlot2Type2(void) {
-    Area_ClaimPartyActor(2, (D_801F4658 + 0x20u), 2);
+    Area_ClaimPartyActor(2, g_AreaHiddenFactoryPartySpawnType2, 2);
 }
 
 /* func_801F3F70 */
@@ -290,7 +286,7 @@ MATCH static void Area_AnswerPickMessageScript(void) {
     s8 choice;
 
     choice                   = g_UIMessageChoice;
-    g_UIMessageState.request = D_801F55D8[choice];
+    g_UIMessageState.request = g_AreaHiddenFactoryAnswerMessages[choice];
     if (choice >= 0) {
         if (choice < 5) {
             g_ScriptVars[0] = 10;
@@ -303,7 +299,7 @@ MATCH static void Area_AnswerPickMessageScript(void) {
 MATCH static void Area_AnswerFactoryPanelChoice(void) {
     s8 choice = g_UIMessageChoice;
 
-    g_UIMessageState.request = D_801F55E4[choice];
+    g_UIMessageState.request = g_AreaHiddenFactoryPanelChoices[choice];
     switch (choice) {
         case 0:
         case 1:
@@ -325,35 +321,55 @@ MATCH static void Area_AnswerFactoryPanelChoice(void) {
 
 /* func_801F4110 */
 MATCH static u8 Area_FindTriggerBox(u8 member) {
-    AREA_FIND_TRIGGER_BOX_DO(member, D_801F558C, 0);
+    AREA_FIND_FLAGGED_TRIGGER_BOX_DO(member, g_AreaHiddenFactoryTriggerBoxes, 0);
 }
 
 #include "overlays/area/shared/Area_TriggerWalkSync.inc.c"
 
 /* func_801F41D8 */
 MATCH void Area_SyncTriggerWalk(void) {
-    AREA_TRIGGER_WALK_SYNC_FLAGGED(Area_FindTriggerBox, D_801F558C, D_801F5590, D_801F5591);
+    AREA_TRIGGER_WALK_SYNC_FLAGGED_BOX(Area_FindTriggerBox, g_AreaHiddenFactoryTriggerBoxes);
 }
 
 /* func_801F4534 */
 MATCH s32 Area_ToggleTriggerSwitch(s32 x, s32 y) {
-    AREA_TOGGLE_TRIGGER_SWITCH(x, y, D_801F55F0, D_801F55F1, D_801F55F2, D_801F55F3);
+    AREA_TOGGLE_SWITCH_TRIGGER(x, y, g_AreaHiddenFactorySwitchTriggers);
 }
 
 /* D_801F4624 */
-Callback g_AreaHiddenFactoryEntranceGateStepHandlers[6] = {
+Callback g_AreaHiddenFactoryEntranceGateStepHandlers[AREA117_GATE_STEP_COUNT] = {
     Area_FactoryEntranceGateStart, Area_FactoryEntranceGateWait,  Area_FactoryEntranceGateSlideOut,
     Area_FactoryEntranceGateOpen,  Area_FactoryEntranceGateRaise, Area_FactoryEntranceGateClosed};
 
-u8 D_801F463C[8] = {0, 12, 13, 15, 12, 13, 15, 17};
+/* D_801F463C */
+u8 g_AreaHiddenFactoryPanelShowFlags[AREA117_PANEL_COUNT] ALIGNED(4)  = {0, 12, 13, 15};
+/* D_801F4640 */
+u8 g_AreaHiddenFactoryPanelStateFlags[AREA117_PANEL_COUNT] ALIGNED(4) = {12, 13, 15, 17};
 
 /* D_801F4644 */
-Callback g_AreaHiddenFactoryEntrancePanelStepHandlers[5] = {
+Callback g_AreaHiddenFactoryEntrancePanelStepHandlers[AREA117_PANEL_STEP_COUNT] = {
     Area_FactoryEntrancePanelStart, Area_FactoryEntrancePanelShown, Area_FactoryEntrancePanelFall,
     Area_FactoryEntrancePanelHidden, Area_FactoryEntrancePanelRise};
 
-u8 D_801F4658[44] = {84, 46, 84, 43, 81, 48, 81, 41, 0, 0, 40, 0, 40, 48, 28, 38, 38, 0,  0,  0, 0, 0,
-                     40, 0,  38, 38, 18, 38, 38, 0,  0, 0, 0,  0, 40, 0,  38, 38, 18, 38, 38, 0, 0, 0};
+/* D_801F4658 */
+Cell2 g_AreaHiddenFactoryPanelCells[AREA117_PANEL_COUNT] ALIGNED(4) = {
+    {84, 46},
+    {84, 43},
+    {81, 48},
+    {81, 41},
+};
+
+/* D_801F4660 */
+u8 g_AreaHiddenFactoryPartySpawnType3[AREA117_PARTY_SPAWN_BYTES] ALIGNED(4) = {0,  0,  40, 0, 40, 48,
+                                                                               28, 38, 38, 0, 0,  0};
+
+/* D_801F466C */
+u8 g_AreaHiddenFactoryPartySpawnType45[AREA117_PARTY_SPAWN_BYTES] ALIGNED(4) = {0,  0,  40, 0, 38, 38,
+                                                                                18, 38, 38, 0, 0,  0};
+
+/* D_801F4678 */
+u8 g_AreaHiddenFactoryPartySpawnType2[AREA117_PARTY_SPAWN_BYTES] ALIGNED(4) = {0,  0,  40, 0, 38, 38,
+                                                                               18, 38, 38, 0, 0,  0};
 
 u8 g_AreaExits[180] = {64, 9,  49,  0, 128, 11, 0,   85, 0, 2, 5,  0, 64, 5,  117, 0, 0,   14, 128, 20, 1, 2, 3,  0,
                        13, 20, 117, 0, 0,   63, 128, 5,  1, 2, 7,  0, 1,  21, 118, 0, 0,   14, 128, 8,  1, 2, 7,  0,
@@ -702,7 +718,10 @@ Callback g_AreaAreaScripts[4] = {Area_ClaimPartySlot2Type3, Area_ClaimPartySlot2
 Callback g_AreaSteps[4] = {UI_MessageClearRequest, Area_AnswerPickMessageScript, Area_AnswerFactoryPanelChoice,
                            UI_MessageClear};
 
-u8 D_801F558C[8] = {38, 25, 39, 36, 1, 133, 0, 0};
+/* D_801F558C */
+FlaggedTriggerBox g_AreaHiddenFactoryTriggerBoxes[AREA117_TRIGGER_BOX_COUNT] ALIGNED(4) = {
+    {38, 25, 39, 36, 1, 133},
+};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -725,4 +744,13 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u16 D_801F55D8[14] = {65535, 65535, 65535, 65535, 65535, 44, 65535, 65535, 65535, 65535, 65535, 43, 8738, 34055};
+/* D_801F55D8 */
+u16 g_AreaHiddenFactoryAnswerMessages[AREA117_ANSWER_COUNT] ALIGNED(4) = {65535, 65535, 65535, 65535, 65535, 44};
+
+/* D_801F55E4 */
+u16 g_AreaHiddenFactoryPanelChoices[AREA117_ANSWER_COUNT] ALIGNED(4) = {65535, 65535, 65535, 65535, 65535, 43};
+
+/* D_801F55F0 */
+AreaSwitchTrigger g_AreaHiddenFactorySwitchTriggers[AREA117_SWITCH_COUNT] ALIGNED(4) = {
+    {34, 34, 7, 133},
+};
