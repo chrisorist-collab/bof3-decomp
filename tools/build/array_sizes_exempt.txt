@@ -2303,10 +2303,7 @@ src/overlays/area/area030/03/payload.c:g_AreaScripts
 src/overlays/area/area030/03/payload.c:g_AreaSetupStream
 src/overlays/area/area030/04/area030_04.c:slots
 src/overlays/area/area030/04/area030_04.c:sxy
-src/overlays/area/area030/04/area030_04.h:align
 src/overlays/area/area030/04/area030_04.h:anchor
-src/overlays/area/area030/04/area030_04.h:cells
-src/overlays/area/area030/04/area030_04.h:cells
 src/overlays/area/area030/04/area030_04.h:g_FacingOffsets
 src/overlays/area/area030/04/area030_04.h:g_FishingActorRunHandlers
 src/overlays/area/area030/04/area030_04.h:g_FishingCastGaugeStepHandlers
@@ -2368,7 +2365,6 @@ src/overlays/area/area030/04/area030_04.h:g_FishingStepHandlers
 src/overlays/area/area030/04/area030_04.h:g_FishingSubStepHandlers
 src/overlays/area/area030/04/area030_04.h:g_FishingSurveyHandlers
 src/overlays/area/area030/04/area030_04.h:g_FishingTechGlyphs
-src/overlays/area/area030/04/area030_04.h:g_FishingTrades
 src/overlays/area/area030/04/area030_04.h:g_FishingTwoDigitFormat
 src/overlays/area/area030/04/area030_04.h:g_FishingUnknownLabel
 src/overlays/area/area030/04/area030_04.h:g_FishingWaitStepHandlers
@@ -2439,7 +2435,6 @@ src/overlays/area/area030/04/data.c:g_FishingStepHandlers
 src/overlays/area/area030/04/data.c:g_FishingSubStepHandlers
 src/overlays/area/area030/04/data.c:g_FishingSurveyHandlers
 src/overlays/area/area030/04/data.c:g_FishingTechGlyphs
-src/overlays/area/area030/04/data.c:g_FishingTrades
 src/overlays/area/area030/04/data.c:g_FishingUnknownLabel
 src/overlays/area/area030/04/data.c:g_FishingWaitStepHandlers
 src/overlays/area/area030/04/data.c:g_FishingWindowFills
@@ -2470,8 +2465,6 @@ src/overlays/area/area030/05/area030_05.c:D_800F721C
 src/overlays/area/area030/05/area030_05.c:s_ShopItemIcons
 src/overlays/area/area030/05/area030_05.c:s_ShopStepHandlers
 src/overlays/area/area030/05/area030_05.h:format
-src/overlays/area/area030/05/area030_05.h:g_FishingShopStock
-src/overlays/area/area030/05/area030_05.h:g_FishingTrades
 src/overlays/area/area030/05/area030_05.h:unk_09
 src/overlays/area/area031/13/payload.c:g_AreaCameraScript0
 src/overlays/area/area031/13/payload.c:g_AreaCameraScripts

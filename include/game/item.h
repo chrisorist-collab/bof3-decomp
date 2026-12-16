@@ -298,6 +298,10 @@ typedef struct ManilloStock {
 
 ASSERT_SIZE(ManilloStock, MANILLO_STOCK_STRIDE);
 
+/* The trades of every pond, indexed by the ids of g_FishingShopStock; area030/04 owns them. */
+/* D_801E2F7C */
+extern ManilloTrade g_FishingTrades[MANILLO_TRADE_ROW_COUNT];
+
 /* The item table ids (category ITEM_CATEGORY_ITEM). Names from the GAME.EMI record tables. */
 typedef enum ItemId {
     ITEM_NOTHING       = 0,

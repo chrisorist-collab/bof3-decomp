@@ -129,10 +129,8 @@ MATCH static void Fishing_ShopChooseItem(void) {
     }
     if ((g_PadStates[0].pressed & g_InputMasks[FISHING_INPUT_CAST]) != 0) {
         if (Fishing_ShopTradeBlocked(s_ListCursor, 1) == 0) {
-            total = Item_Count(FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_CATEGORY],
-                               FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_ID], 0) +
-                    Item_Count(FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_CATEGORY],
-                               FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_ID], 1);
+            total = Item_Count(FISHING_SELECTED_TRADE.item_type, FISHING_SELECTED_TRADE.item_index, 0) +
+                    Item_Count(FISHING_SELECTED_TRADE.item_type, FISHING_SELECTED_TRADE.item_index, 1);
             if (total >= FISHING_SHOP_STACK_MAX) {
                 s_ListCursor |= FISHING_SHOP_CURSOR_LOCKED;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
@@ -158,8 +156,7 @@ tail:
     Fishing_DrawWindowFrame(MENU_HEADER_X, MENU_HEADER_Y, MENU_HEADER_WIDTH, MENU_HEADER_HEIGHT, 0);
     if (((s8)s_ListCursor & (FISHING_SHOP_CURSOR_CHOSEN | FISHING_SHOP_CURSOR_LOCKED)) == 0) {
         WinDrawCueText(24, 20,
-                       Item_GetDescription(FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_CATEGORY],
-                                           FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_ID]) &
+                       Item_GetDescription(FISHING_SELECTED_TRADE.item_type, FISHING_SELECTED_TRADE.item_index) &
                            HALF_MASK);
     }
     Fishing_ShopDrawTradeList(0);
@@ -203,10 +200,10 @@ MATCH static void Fishing_ShopChooseQuantity(void) {
     while (Fishing_ShopTradeBlocked(slot, s_ListItemId) != 0) {
         s_ListItemId = s_ListItemId - 1;
     }
-    held = Item_Count(g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].give[FISHING_TRADE_GIVE_CATEGORY],
-                      g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].give[FISHING_TRADE_GIVE_ID], 0) +
-           Item_Count(g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].give[FISHING_TRADE_GIVE_CATEGORY],
-                      g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].give[FISHING_TRADE_GIVE_ID], 1);
+    held = Item_Count(g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].item_type,
+                      g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].item_index, 0) +
+           Item_Count(g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].item_type,
+                      g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].item_index, 1);
     held &= BYTE_MASK;
     while (1) {
         if (held + (s8)s_ListItemId <= FISHING_SHOP_STACK_MAX) {
@@ -255,11 +252,9 @@ MATCH static void Fishing_ShopConfirm(void) {
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 5));
             s_ListCursor &= ~FISHING_SHOP_CURSOR_CHOSEN;
-            Item_Add(FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_CATEGORY],
-                     FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_ID],
-                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, s_ListItemId, SOURCE_FISHING,
-                                FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_CATEGORY],
-                                FISHING_SELECTED_TRADE.give[FISHING_TRADE_GIVE_ID]),
+            Item_Add(FISHING_SELECTED_TRADE.item_type, FISHING_SELECTED_TRADE.item_index,
+                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, s_ListItemId, SOURCE_FISHING, FISHING_SELECTED_TRADE.item_type,
+                                FISHING_SELECTED_TRADE.item_index),
                      0);
             Fishing_ShopTakeTradeItems();
             s_ListItemId      = 1;
@@ -271,10 +266,8 @@ MATCH static void Fishing_ShopConfirm(void) {
 
     if (g_FishingShopStep == 2) {
         src = Item_GetRecord(
-            g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][s_ListCursor & FISHING_SHOP_CURSOR_ROW]]
-                .give[FISHING_TRADE_GIVE_CATEGORY],
-            g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][s_ListCursor & FISHING_SHOP_CURSOR_ROW]]
-                .give[FISHING_TRADE_GIVE_ID]);
+            g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][s_ListCursor & FISHING_SHOP_CURSOR_ROW]].item_type,
+            g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][s_ListCursor & FISHING_SHOP_CURSOR_ROW]].item_index);
         for (i = 0; i < 12; i++) {
             g_TextVariables[0][i] = src[i];
         }
@@ -433,37 +426,30 @@ MATCH static void Fishing_ShopDrawTradeList(s32 draw_all) {
     UI_TextDraw(54, 62, (u8)(n * 7), TEXT_LENGTH_MAX,
                 MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_SHOP_MESSAGE_TRADE_ITEM_LABEL));
     for (i = 0; i < s_ShopItemCount; i++) {
-        name =
-            Item_GetRecord(g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].give[FISHING_TRADE_GIVE_CATEGORY],
-                           g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].give[FISHING_TRADE_GIVE_ID]);
+        name    = Item_GetRecord(g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].item_type,
+                                 g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].item_index);
         blocked = Fishing_ShopTradeBlocked(i & BYTE_MASK, 1);
         if ((draw_all & BYTE_MASK) != 0) {
             UI_TextDraw(37, (81 + (i * 13)), UI_TEXT_DIM, Game_ReadCommand(name) & BYTE_MASK, name);
-            Fishing_ShopDrawItemIcon(
-                28, (s16)(0x54 + (i * 13)),
-                g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].give[FISHING_TRADE_GIVE_ID],
-                g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].give[FISHING_TRADE_GIVE_CATEGORY], 1);
+            Fishing_ShopDrawItemIcon(28, (s16)(0x54 + (i * 13)),
+                                     g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].item_index,
+                                     g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].item_type, 1);
         } else if (i == ((s8)s_ListCursor)) {
             if ((blocked & BYTE_MASK) == 0) {
                 UI_TextDraw(37, (81 + (i * 13)), UI_TEXT_DIM, Game_ReadCommand(name) & BYTE_MASK, name);
-                Fishing_ShopDrawItemIcon(
-                    28, (s16)(0x54 + (i * 13)),
-                    g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].give[FISHING_TRADE_GIVE_ID],
-                    g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].give[FISHING_TRADE_GIVE_CATEGORY], 1);
+                Fishing_ShopDrawItemIcon(28, (s16)(0x54 + (i * 13)),
+                                         g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].item_index,
+                                         g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].item_type, 1);
             }
             UI_TextDraw(37, (79 + (i * 13)), (u8)(blocked * 7), Game_ReadCommand(name) & BYTE_MASK, name);
             Fishing_ShopDrawItemIcon(
-                28, (s16)(0x52 + (i * 13)),
-                g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].give[FISHING_TRADE_GIVE_ID],
-                g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].give[FISHING_TRADE_GIVE_CATEGORY],
-                blocked & BYTE_MASK);
+                28, (s16)(0x52 + (i * 13)), g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].item_index,
+                g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].item_type, blocked & BYTE_MASK);
         } else {
             UI_TextDraw(37, (81 + (i * 13)), (u8)(blocked * 7), Game_ReadCommand(name) & BYTE_MASK, name);
             Fishing_ShopDrawItemIcon(
-                28, (s16)(0x54 + (i * 13)),
-                g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].give[FISHING_TRADE_GIVE_ID],
-                g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].give[FISHING_TRADE_GIVE_CATEGORY],
-                blocked & BYTE_MASK);
+                28, (s16)(0x54 + (i * 13)), g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].item_index,
+                g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][i]].item_type, blocked & BYTE_MASK);
         }
     }
 }
@@ -509,15 +495,14 @@ MATCH static u8 Fishing_ShopTradeBlocked(s32 slot, s32 amount) {
     s32 i;
     u8  need_item;
 
-    for (i = 0; i < FISHING_TRADE_FISH_COUNT; i++) {
-        need_item =
-            g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot & BYTE_MASK]].need[FISHING_TRADE_NEED_FISH][i];
+    for (i = 0; i < MANILLO_FISH_COUNT; i++) {
+        need_item = g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot & BYTE_MASK]].fish_indexes[i];
         if (need_item == GAME_NONE) {
             return false;
         }
         need_item += ITEM_JELLYFISH;
         if ((Item_Count(ITEM_CATEGORY_ITEM, need_item, 0) & HALF_MASK) <
-            g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot & BYTE_MASK]].need[FISHING_TRADE_NEED_COUNT][i] *
+            g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot & BYTE_MASK]].fish_quantities[i] *
                 (amount & BYTE_MASK)) {
             return true;
         }
@@ -554,28 +539,23 @@ MATCH static void Fishing_ShopDrawNeeded(void) {
     if ((s8)s_ListCursor & FISHING_SHOP_CURSOR_LOCKED) {
         return;
     }
-    for (i = 0; i < FISHING_TRADE_FISH_COUNT; i++) {
-        if (g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].need[FISHING_TRADE_NEED_FISH][i] ==
-            GAME_NONE) {
+    for (i = 0; i < MANILLO_FISH_COUNT; i++) {
+        if (g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].fish_indexes[i] == GAME_NONE) {
             break;
         }
         value = Item_GetRecord(
             ITEM_CATEGORY_ITEM,
-            (u8)((g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].need[FISHING_TRADE_NEED_FISH][i] +
-                  ITEM_JELLYFISH) &
+            (u8)((g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].fish_indexes[i] + ITEM_JELLYFISH) &
                  BYTE_MASK));
         UI_TextDraw(173, (88 + i * 13), UI_TEXT_NORMAL, Game_ReadCommand((u8*)value) & BYTE_MASK, (u8*)value);
         TEXT_Format(g_UITextFormatBuffer, g_FishingShopHeader.format,
-                    g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].need[FISHING_TRADE_NEED_COUNT][i] *
-                        (s8)s_ListItemId);
+                    g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].fish_quantities[i] * (s8)s_ListItemId);
         UI_TextDrawGlyphString(272, (92 + i * 13), UI_TEXT_NORMAL, g_UITextFormatBuffer);
-        cost =
-            Item_Count(ITEM_CATEGORY_ITEM,
-                       (g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].need[FISHING_TRADE_NEED_FISH][i] +
-                        ITEM_JELLYFISH) &
-                           BYTE_MASK,
-                       0);
-        if (cost < g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].need[FISHING_TRADE_NEED_COUNT][i]) {
+        cost = Item_Count(
+            ITEM_CATEGORY_ITEM,
+            (g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].fish_indexes[i] + ITEM_JELLYFISH) & BYTE_MASK,
+            0);
+        if (cost < g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][slot]].fish_quantities[i]) {
             UI_TextDraw(173, (164 + i * 13), UI_TEXT_DIM, Game_ReadCommand((u8*)value) & BYTE_MASK, (u8*)value);
             TEXT_Format(g_UITextFormatBuffer, g_FishingShopHeader.format, cost);
             UI_TextDrawGlyphString(272, (168 + i * 13), UI_TEXT_DIM, g_UITextFormatBuffer);
@@ -637,25 +617,21 @@ MATCH static void Fishing_ShopDrawQuantity(void) {
     Fishing_ShopDrawQuantityWindow(20, 100);
 
     entry = g_FishingShopStock[g_GameEntryFacing][slot];
-    value = Item_GetRecord(g_FishingTrades[entry].give[FISHING_TRADE_GIVE_CATEGORY],
-                           g_FishingTrades[entry].give[FISHING_TRADE_GIVE_ID]);
+    value = Item_GetRecord(g_FishingTrades[entry].item_type, g_FishingTrades[entry].item_index);
     UI_TextDraw(33, 104, UI_TEXT_NORMAL, Game_ReadCommand((u8*)value) & BYTE_MASK, (u8*)value);
 
     TEXT_Format(g_UITextFormatBuffer, g_FishingShopHeader.format, (s8)s_ListItemId);
     UI_TextDrawGlyphString(132, 108, UI_TEXT_NORMAL, g_UITextFormatBuffer);
 
     entry = g_FishingShopStock[g_GameEntryFacing][slot];
-    Fishing_ShopDrawItemIcon(24, 108, g_FishingTrades[entry].give[FISHING_TRADE_GIVE_ID],
-                             g_FishingTrades[entry].give[FISHING_TRADE_GIVE_CATEGORY], 0);
+    Fishing_ShopDrawItemIcon(24, 108, g_FishingTrades[entry].item_index, g_FishingTrades[entry].item_type, 0);
 
     UI_TextDraw(33, 124, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                 MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_SHOP_MESSAGE_NONE_OWNED));
 
     entry = g_FishingShopStock[g_GameEntryFacing][slot];
     TEXT_Format(g_UITextFormatBuffer, g_FishingShopHeader.format,
-                Item_Count(g_FishingTrades[entry].give[FISHING_TRADE_GIVE_CATEGORY],
-                           g_FishingTrades[entry].give[FISHING_TRADE_GIVE_ID], 0) &
-                    HALF_MASK);
+                Item_Count(g_FishingTrades[entry].item_type, g_FishingTrades[entry].item_index, 0) & HALF_MASK);
     UI_TextDrawGlyphString(132, 128, UI_TEXT_NORMAL, g_UITextFormatBuffer);
 
     UI_TextDraw(33, 136, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
@@ -663,9 +639,7 @@ MATCH static void Fishing_ShopDrawQuantity(void) {
 
     entry = g_FishingShopStock[g_GameEntryFacing][slot];
     TEXT_Format(g_UITextFormatBuffer, g_FishingShopHeader.format,
-                Item_Count(g_FishingTrades[entry].give[FISHING_TRADE_GIVE_CATEGORY],
-                           g_FishingTrades[entry].give[FISHING_TRADE_GIVE_ID], 1) &
-                    HALF_MASK);
+                Item_Count(g_FishingTrades[entry].item_type, g_FishingTrades[entry].item_index, 1) & HALF_MASK);
     UI_TextDrawGlyphString(132, 140, UI_TEXT_NORMAL, g_UITextFormatBuffer);
 }
 
@@ -713,15 +687,15 @@ MATCH static void Fishing_ShopTakeTradeItems(void) {
     s32 i;
     s32 trade_id;
     u8  count;
-    for (i = 0; i < FISHING_TRADE_FISH_COUNT; i++) {
+    for (i = 0; i < MANILLO_FISH_COUNT; i++) {
         trade_id = g_FishingShopStock[g_GameEntryFacing][(s8)s_ListCursor];
-        if (g_FishingTrades[trade_id].need[FISHING_TRADE_NEED_FISH][i] == GAME_NONE) {
+        if (g_FishingTrades[trade_id].fish_indexes[i] == GAME_NONE) {
             break;
         }
-        count = g_FishingTrades[trade_id].need[FISHING_TRADE_NEED_COUNT][i] * ((s8)s_ListItemId);
+        count = g_FishingTrades[trade_id].fish_quantities[i] * ((s8)s_ListItemId);
         Item_Remove(ITEM_CATEGORY_ITEM,
                     (g_FishingTrades[g_FishingShopStock[g_GameEntryFacing][s_ListCursor & FISHING_SHOP_CURSOR_ROW]]
-                         .need[FISHING_TRADE_NEED_FISH][i] +
+                         .fish_indexes[i] +
                      ITEM_JELLYFISH) &
                         BYTE_MASK,
                     count & BYTE_MASK, 0);

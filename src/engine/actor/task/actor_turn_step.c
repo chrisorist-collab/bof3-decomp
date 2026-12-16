@@ -36,21 +36,16 @@ MATCH void Actor_LeaderExamineRun(void) {
     Script_AnimStepLoop();
 }
 
-/* Active selector record Actor_FindExamineRecord returns; the item key at 0x4 is read as a halfword so its high byte arrives in one load. */
+/* Active selector record Actor_FindExamineRecord returns: four header bytes followed by a Chest
+ * record (also read as a 16-bit key halfword for area/message examine records). */
 typedef struct GameSelection {
     u8 pad_00[4];
 
     union {
-        struct {
-            u8 index; /* bit index into the D_80145004 marks */
-            u8 id;
-        } parts;
-
-        u16 raw;
-        s16 signed_raw;
+        Chest chest;
+        u16   raw;
+        s16   signed_raw;
     } key;
-
-    u8 category; /* ITEM_CATEGORY_* of the selected record */
 } GameSelection;
 
 /* func_801B2DDC */
@@ -76,7 +71,7 @@ MATCH void Actor_LeaderExamineStart(void) {
     Psx_ActorExamineNullOrContinue(sel, MSG_SYSTEM_000, &g_GameRequest, GAME_REQUEST_MESSAGE, &SELF(Actor)->header.step,
                                    -1, UI_MessageRequest);
     value = sel->key.signed_raw;
-    if (((value & 0x8000) != 0) && ((type = sel->category) != GAME_NONE)) {
+    if (((value & 0x8000) != 0) && ((type = sel->key.chest.item_type) != GAME_NONE)) {
         switch (type) {
             case 0:
                 UI_MessageRequest(value & 0xFFF);
@@ -122,28 +117,30 @@ MATCH void Actor_LeaderExamineChest(void) {
         Psx_ActorExamineNullOrContinue(sel, 1, &g_GameRequest, GAME_REQUEST_MESSAGE, &SELF(Actor)->header.step, 2,
                                        UI_MessageRequest);
         marks    = (u8*)&D_80145004;
-        marked   = SYS_TestFlag(marks, sel->key.parts.index);
+        marked   = SYS_TestFlag(marks, sel->key.chest.memory);
         resource = 1;
         if (marked == 0) {
-            if (sel->category == GAME_NONE) {
+            if (sel->key.chest.item_type == GAME_NONE) {
                 D_80145034 += 1;
-                if (sel->key.parts.index != GAME_NONE) {
-                    SYS_SetFlag(marks, sel->key.parts.index);
+                if (sel->key.chest.memory != GAME_NONE) {
+                    SYS_SetFlag(marks, sel->key.chest.memory);
                 }
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 Game_RewardZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, (sel->key.raw >> 8) * 0x28, SOURCE_CHEST));
                 goto state;
             }
-            item = Item_GetRecord(sel->category, sel->key.raw >> 8);
+            item = Item_GetRecord(sel->key.chest.item_type, sel->key.raw >> 8);
             for (i = 0; i < 12; i++) {
                 g_TextVariables[0][i] = item[i];
             }
             D_801490E4[0] = 0;
-            if (Item_Add(sel->category, sel->key.raw >> 8,
-                         HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_CHEST, sel->category, sel->key.raw >> 8), 0) &
+            if (Item_Add(
+                    sel->key.chest.item_type, sel->key.raw >> 8,
+                    HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_CHEST, sel->key.chest.item_type, sel->key.raw >> 8),
+                    0) &
                 BYTE_MASK) {
-                if (sel->key.parts.index != GAME_NONE) {
-                    SYS_SetFlag(D_80145004, sel->key.parts.index);
+                if (sel->key.chest.memory != GAME_NONE) {
+                    SYS_SetFlag(D_80145004, sel->key.chest.memory);
                     D_80145034 += 1;
                 }
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));

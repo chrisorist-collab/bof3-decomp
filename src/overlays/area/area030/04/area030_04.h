@@ -368,15 +368,6 @@ typedef struct FishingAnchors {
 
 ASSERT_SIZE(FishingAnchors, 6);
 
-/* 17 rows of ten companion-overlay index bytes and the two zero bytes that
- * align D_801E31E0. */
-typedef struct FishingCompanionCells {
-    u8 cells[17][10];
-    u8 align[2];
-} FishingCompanionCells;
-
-ASSERT_SIZE(FishingCompanionCells, 0xAC);
-
 typedef struct FishingIcon {
     u8 icon;
     u8 offset;
@@ -676,49 +667,47 @@ typedef struct FishingSpeciesScore {
 ASSERT_SIZE(FishingSpeciesScore, sizeof(FishingSceneCue));
 
 /* D_801E2AC8 */
-extern FishingSpecies        g_FishingSpecies;
+extern FishingSpecies      g_FishingSpecies;
 /* D_801E2ACC */
-extern u8                    g_FishingSpeciesLurePrefs[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];
+extern u8                  g_FishingSpeciesLurePrefs[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];
 /* D_801E2AD2 */
-extern u8                    g_FishingSpeciesMinRows[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];
+extern u8                  g_FishingSpeciesMinRows[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];
 /* D_801E2AD4 */
-extern u8                    g_FishingSpeciesBiteChances[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];
+extern u8                  g_FishingSpeciesBiteChances[FISHING_SPECIES_TOTAL_COUNT][sizeof(FishingSceneCue)];
 /* D_801E2AD6 */
-extern u8                    g_FishingSpeciesStamina[FISHING_SPECIES_STAMINA_SPAN];
+extern u8                  g_FishingSpeciesStamina[FISHING_SPECIES_STAMINA_SPAN];
 /* D_801E2AD7 */
-extern u8                    g_FishingSpeciesCatchLimits[FISHING_SPECIES_LIMIT_SPAN];
+extern u8                  g_FishingSpeciesCatchLimits[FISHING_SPECIES_LIMIT_SPAN];
 /* D_801E2ADA */
-extern FishingSpeciesScore   g_FishingSpeciesCatchScores[FISHING_SPECIES_TOTAL_COUNT];
+extern FishingSpeciesScore g_FishingSpeciesCatchScores[FISHING_SPECIES_TOTAL_COUNT];
 /* D_801E2DF4 */
-extern s8                    g_FishingSpawnCounts[];
-/* D_801E2F7C */
-extern FishingTrade          g_FishingTrades[55];
-extern FishingCompanionCells g_FishingShopStock;
+extern s8                  g_FishingSpawnCounts[];
+extern ManilloStock        g_FishingShopStock[MANILLO_SHOP_COUNT];
 /* D_801E31E0 */
-extern u8                    g_FishingTechSteps[FISHING_TECH_STEP_COUNT];
+extern u8                  g_FishingTechSteps[FISHING_TECH_STEP_COUNT];
 /* D_801E31E4 */
-extern u8                    g_FishingTechTimers[FISHING_TECH_TIMER_COUNT];
+extern u8                  g_FishingTechTimers[FISHING_TECH_TIMER_COUNT];
 /* D_801E31F0 */
-extern u8                    g_FishingTechPressed;
+extern u8                  g_FishingTechPressed;
 /* D_801E31F4 */
-extern u8                    g_FishingTechPrevPressed;
+extern u8                  g_FishingTechPrevPressed;
 /* D_801E31F8 */
-extern u8                    g_FishingReelState;
+extern u8                  g_FishingReelState;
 /* D_801E31FC */
-extern u8                    g_FishingReelPrevState;
+extern u8                  g_FishingReelPrevState;
 /* D_801E3200 */
-extern u8                    g_FishingSplashActive;
+extern u8                  g_FishingSplashActive;
 /* D_801E3204 */
-extern u8                    g_FishingFullNoticeShown;
+extern u8                  g_FishingFullNoticeShown;
 /* D_801E3208 */
-extern u8                    g_FishingHookedFish;
+extern u8                  g_FishingHookedFish;
 /* The equipped rod's row. */
 /* D_801E320C */
-extern FishingRod*           g_FishingRodRow;
+extern FishingRod*         g_FishingRodRow;
 /* D_801E3210 */
-extern FishingTarget*        g_FishingLureRow;
+extern FishingTarget*      g_FishingLureRow;
 /* D_801E3214 */
-extern u8                    g_FishingNewRecord;
+extern u8                  g_FishingNewRecord;
 
 /* func_800F7094 */
 s32  Fishing_ShopDrawItemIcon(s32 x, s32 y, s32 item_id, s32 category, u8 selected);

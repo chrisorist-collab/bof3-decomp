@@ -22,7 +22,4 @@ unused-type:include/area/area.h:AreaScripts
 unused-type:include/area/area.h:AreaTileRect
 unused-type:include/game/character.h:CharacterSprites
 unused-type:include/game/character.h:CharacterSpritesSection
-unused-type:include/game/item.h:Chest
-unused-type:include/game/item.h:ManilloStock
-unused-type:include/game/item.h:ManilloTrade
 unused-type:include/sys/intr.h:IntrDispatch
