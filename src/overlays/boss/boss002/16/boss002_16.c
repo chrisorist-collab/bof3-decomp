@@ -245,6 +245,7 @@ u16 g_BossNueSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0x0600, 0xFFFF, 0x0601}
 u16 g_BossSample1SoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0x0600, 0xFFFF, 0xFFFF};
 
 /* D_800C1FBC */
+PORT(const)
 Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitEnemyScript,   Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
     Battle_EnemyUpdateIdle, Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
@@ -252,32 +253,38 @@ Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_RunStep,           Battle_EnemyDoNothing,       Battle_EnemyReact};
 
 /* D_800C1FEC */
-Callback g_BossStepHandlers[BOSS_STEP_COUNT]                   = {Boss_StartFleeAnim, Boss_EndFleeAnim};
+PORT(const) Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Boss_StartFleeAnim, Boss_EndFleeAnim};
 /* D_800C1FF4 */
+PORT(const)
 Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_TriggerRetreat, Boss_CheckRetreatHP,
                                                                   Boss_MtGlausNueScriptIdle2};
 
 /* D_800C2000 */
+PORT(const)
 Callback g_BossNueCaveModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitNueCaveScript,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunNueCaveHitStep,    Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2030 */
+PORT(const)
 Callback g_BossNueCaveHitStepHandlers[BOSS_HIT_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
                                                               Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
                                                               Boss_EndDefeat,         Battle_EnemyRunHPChange};
 
 /* D_800C2048 */
+PORT(const)
 Callback g_BossNueCaveScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_NueCaveScriptIdle1,
                                                                 Boss_NueCaveScriptIdle2};
 
 /* D_800C2054 */
+PORT(const)
 Callback g_BossSample1ModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitSample1Script,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2084 */
+PORT(const)
 Callback g_BossSample1ScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_Sample1ScriptIdle0, Boss_Sample1ScriptIdle1,
                                                                 Boss_Sample1ScriptIdle2};

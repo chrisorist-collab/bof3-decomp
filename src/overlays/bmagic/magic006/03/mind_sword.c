@@ -517,6 +517,7 @@ static const BMagicMindSwordFlashStepHandlers s_BMagicMindSwordFlashStepHandlers
 };
 
 /* D_801F0A24 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
     BMagic_MindSwordBladeUpdate, BMagic_MindSwordSparkUpdate, BMagic_MindSwordFlashUpdate};
 

@@ -302,6 +302,7 @@ static const BMagicRottenBreathStepHandlers s_BMagicRottenBreathMoteStepHandlers
 };
 
 /* D_801EFA84 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_RottenBreathCloudUpdate,
                                                                  BMagic_RottenBreathAimRun};
 

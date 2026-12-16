@@ -1,6 +1,7 @@
 #include "scena03_00.h"
 
 /* D_801FCFE0 */
+PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_ModeIdle,        (Callback)Scene_RunMyrnegAwakening, (Callback)Scene_RunMyrnegEntry,
     (Callback)Scene_RunCastlePrison, (Callback)Scene_WyndiaLowerRun,     (Callback)Scene_RunGenmelArrival,

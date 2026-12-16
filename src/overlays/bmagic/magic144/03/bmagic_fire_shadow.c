@@ -5,9 +5,9 @@
 #define BMAGIC_WALL_OF_FIRE_FLAME_STEP_COUNT 4
 #define BMAGIC_WALL_OF_FIRE_GLOW_STEP_COUNT  4
 
-static Callback s_BMagicWallOfFireSlotModeHandlers[BMAGIC_WALL_OF_FIRE_SLOT_MODE_COUNT];
-static Callback s_BMagicWallOfFireFlameStepHandlers[BMAGIC_WALL_OF_FIRE_FLAME_STEP_COUNT];
-static Callback s_BMagicWallOfFireGlowStepHandlers[BMAGIC_WALL_OF_FIRE_GLOW_STEP_COUNT];
+static PORT(const) Callback s_BMagicWallOfFireSlotModeHandlers[BMAGIC_WALL_OF_FIRE_SLOT_MODE_COUNT];
+static PORT(const) Callback s_BMagicWallOfFireFlameStepHandlers[BMAGIC_WALL_OF_FIRE_FLAME_STEP_COUNT];
+static PORT(const) Callback s_BMagicWallOfFireGlowStepHandlers[BMAGIC_WALL_OF_FIRE_GLOW_STEP_COUNT];
 
 static void Effect_DrawFlameColumn(void);
 static void BMagic_WallOfFireDrawGlow(void);
@@ -140,19 +140,20 @@ MATCH static void BMagic_WallOfFireDrawGlow(void) {
 /* func_801F046C */
 
 /* D_801F04D4 */
+PORT(const)
 Callback g_BMagicWallOfFireTargetStepHandlers[BMAGIC_WALL_OF_FIRE_TARGET_STEP_COUNT] = {
     BMagic_WallOfFireTargetSpawn, BMagic_WallOfFireTargetHit, Effect_StepOnOwnTickFlag, BMagic_WallOfFireTargetEnd};
 
 /* D_801F04E4 */
-static Callback s_BMagicWallOfFireSlotModeHandlers[BMAGIC_WALL_OF_FIRE_SLOT_MODE_COUNT] = {BMagic_WallOfFireFlameUpdate,
-                                                                                           BMagic_WallOfFireGlowUpdate};
+static PORT(const) Callback s_BMagicWallOfFireSlotModeHandlers[BMAGIC_WALL_OF_FIRE_SLOT_MODE_COUNT] = {
+    BMagic_WallOfFireFlameUpdate, BMagic_WallOfFireGlowUpdate};
 
 /* D_801F04EC */
-static Callback s_BMagicWallOfFireFlameStepHandlers[BMAGIC_WALL_OF_FIRE_FLAME_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicWallOfFireFlameStepHandlers[BMAGIC_WALL_OF_FIRE_FLAME_STEP_COUNT] = {
     Effect_StartAtTarget, BMagic_WallOfFireFlameGrow, Effect_FlameColumnRise, Effect_CountDownByTwoEndAtOne};
 
 /* D_801F04FC */
-static Callback s_BMagicWallOfFireGlowStepHandlers[BMAGIC_WALL_OF_FIRE_GLOW_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicWallOfFireGlowStepHandlers[BMAGIC_WALL_OF_FIRE_GLOW_STEP_COUNT] = {
     Effect_AppearAtTarget, BMagic_WallOfFireGlowGrow, Effect_StepOnTickFlag, Effect_TickCounter};
 
 /* D_801F050C */

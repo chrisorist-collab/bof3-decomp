@@ -41,29 +41,37 @@ MATCH void PlChar_RunGarrFieldTask(void) {
 /* func_801CFD3C */
 
 /* D_801CFD80 */
+PORT(const)
 Callback g_PlCharRyuRouteModeStepHandlers[PLCHAR_ROUTE_STEPS] = {PlChar_StartTurnRyu, PlChar_RunStepScriptRyu,
                                                                  Actor_EndRoute};
 
 /* D_801CFD8C */
+PORT(const)
 Callback g_PlCharWalkInteractStepHandlers[PLCHAR_WALK_INTERACT_STEPS] = {
     PlChar_StartFacingInteract, PlChar_RunFacingInteract, PlChar_AdvanceScript};
 
 /* D_801CFD98 */
+PORT(const)
 Callback g_PlCharNinaRouteStepHandlers[PLCHAR_ROUTE_STEPS] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
 
 /* D_801CFDA4 */
+PORT(const)
 Callback g_PlCharSpawnedActorTurnStepHandlers[PLCHAR_SPAWN_TURN_STEPS] = {PlChar_StartSpawnedActorTurn,
                                                                           PlChar_ClearModeIfSlotFree};
 
 /* D_801CFDAC */
+PORT(const)
 Callback g_PlCharGarrRouteStepHandlers[PLCHAR_ROUTE_STEPS] = {PlChar_StartTurnGarr, PlChar_RunStepScriptGarr,
                                                               Actor_EndRoute};
 
 /* D_801CFDB8 */
+PORT(const)
 Callback g_PlCharGarrFieldTaskStepHandlers[PLCHAR_GARR_FIELD_STEPS] = {PlChar_RunGarrFieldTask, PlChar_TickPauseTimer};
 /* D_801CFDC0 */
-Callback g_PlCharRouteModeHandlers[PLCHAR_ROUTE_MODES]         = {PlChar_UpdateRyuRouteMode, PlChar_UpdateNinaRouteMode,
-                                                                  PlChar_UpdateGarrRouteMode};
+PORT(const)
+Callback g_PlCharRouteModeHandlers[PLCHAR_ROUTE_MODES] = {PlChar_UpdateRyuRouteMode, PlChar_UpdateNinaRouteMode,
+                                                          PlChar_UpdateGarrRouteMode};
 /* D_801CFDCC */
+PORT(const)
 Callback g_PlCharCharacterModeHandlers[PLCHAR_CHARACTER_MODES] = {
     PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode, PlChar_UpdateGarrFieldTaskMode};

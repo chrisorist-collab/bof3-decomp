@@ -37,19 +37,19 @@ enum {
     BOSS055_MAGIC_STEP_COUNT         = 5,
 };
 
-extern Callback         g_BossHolocaustStepHandlers[BOSS_SUB_STEP_COUNT];
+extern PORT(const) Callback g_BossHolocaustStepHandlers[BOSS_SUB_STEP_COUNT];
 extern Boss055ScriptIds g_BossHolocaustOverlayScripts;
 extern Pos2             g_BossEffectOffsets[BOSS055_EFFECT_OFFSET_COUNT];
 extern u8               g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT];
 extern u16              g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT];
 extern u8*              g_BossPaletteAnimFrames[BOSS055_PALETTE_ANIM_FRAME_COUNT];
 /* D_800C35A4 */
-extern Callback         g_BossStrikeSubStepHandlers[BOSS_PAIR_STEP_COUNT];
-extern Callback         g_BossStrikeStepHandlers[BOSS055_STRIKE_STEP_COUNT];
-extern Callback         g_BossCastStepHandlers[BOSS055_CAST_STEP_COUNT];
-extern Callback         g_BossMagicStepHandlers[BOSS055_MAGIC_STEP_COUNT];
+extern PORT(const) Callback g_BossStrikeSubStepHandlers[BOSS_PAIR_STEP_COUNT];
+extern PORT(const) Callback g_BossStrikeStepHandlers[BOSS055_STRIKE_STEP_COUNT];
+extern PORT(const) Callback g_BossCastStepHandlers[BOSS055_CAST_STEP_COUNT];
+extern PORT(const) Callback g_BossMagicStepHandlers[BOSS055_MAGIC_STEP_COUNT];
 /* D_800C35F8 */
-extern Callback         g_BossEffectModeHandlers[BOSS055_EFFECT_MODE_COUNT];
+extern PORT(const) Callback g_BossEffectModeHandlers[BOSS055_EFFECT_MODE_COUNT];
 /* D_801EB630 */
 
 u8 Battle_IsEnemyBlocked(void);

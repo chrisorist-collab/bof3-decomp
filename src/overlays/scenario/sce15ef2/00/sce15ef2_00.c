@@ -268,15 +268,19 @@ MATCH static void Scene_Scenario15EllipseDraw(s16 half_width, s16 half_height, u
 #include "overlays/scenario/shared/Scene_DrawRedGradient.inc.c"
 
 /* D_801D1B1C */
+PORT(const)
 Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] = {Scene_Scenario15GlowStart, Scene_Scenario15GlowGrow,
                                                                Scene_Scenario15GlowHold, Scene_Scenario15GlowShrink};
 /* D_801D1B2C */
+PORT(const)
 Callback g_SceneScenario15ScanModeHandlers[SCE15EF2_SCENARIO15_SCAN_MODE_HANDLERS_COUNT] = {
     Scene_EndScan, Scene_Scenario15ScanSpawn, Scene_Scenario15ScanDrain};
 /* D_801D1B38 */
+PORT(const)
 Callback g_SceneScenario15EllipseModeHandlers[SCE15EF2_SCENARIO15_ELLIPSE_MODE_HANDLERS_COUNT] = {
     Scene_Scenario15EllipseStart, Scene_Scenario15EllipseGrow, Scene_Scenario15EllipseHold,
     Scene_Scenario15EllipseShrink};
 /* D_801D1B48 */
+PORT(const)
 Callback g_SceneScenario15RedGradientModeHandlers[SCE15EF2_SCENARIO15_RED_GRADIENT_MODE_HANDLERS_COUNT] = {
     Scene_Scenario15RedGradientStart, Scene_Scenario15RedGradientFadeIn, Scene_Scenario15RedGradientFadeOut};

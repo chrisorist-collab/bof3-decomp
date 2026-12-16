@@ -61,5 +61,6 @@ MATCH void Scene_DispatchIdle(void) {
 }
 
 /* D_801F6DD0 */
+PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_SelectFrameHandler1, Scene_ModeEnterArea,
                                                             Scene_ModeRun};

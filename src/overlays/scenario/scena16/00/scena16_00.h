@@ -22,8 +22,8 @@ enum {
 /* Functions, in address order. */
 extern ScenarioHandlers g_Scenario16Handlers;
 /* D_801F8570 */
-extern Callback         g_Scenario16RunHandlers[SCENARIO_16_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario16RunHandlers[SCENARIO_16_RUN_HANDLER_COUNT];
 /* D_801F8574 */
-extern Callback         g_Scenario16DispatchHandlers[SCENARIO_16_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario16DispatchHandlers[SCENARIO_16_DISPATCH_HANDLER_COUNT];
 
 #endif

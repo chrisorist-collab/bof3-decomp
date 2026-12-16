@@ -333,6 +333,7 @@ static SceneActorCallback s_SceneActorDispatch[SCENA00_ACTOR_DISPATCH_COUNT] = {
 };
 
 /* D_801FCA88 */
+PORT(const)
 Callback g_Scenario00RunHandlers[SCENARIO_00_RUN_HANDLER_COUNT] = {
     Scene_ClearParty,
 };

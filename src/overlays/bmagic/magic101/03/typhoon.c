@@ -10,7 +10,7 @@ typedef StepHandlers5 BMagicTyphoonStepHandlers;
 static const BMagicTyphoonStepHandlers s_BMagicTyphoonStepHandlers;
 static u16                             s_BMagicTyphoonRingSeeds[BMAGIC_TYPHOON_RING_SEED_COUNT];
 static u16                             s_BMagicTyphoonFacingPhases[BMAGIC_TYPHOON_FACING_PHASE_COUNT];
-static Callback                        s_BMagicTyphoonSpiralStepHandlers[BMAGIC_TYPHOON_SPIRAL_STEP_COUNT];
+static PORT(const) Callback s_BMagicTyphoonSpiralStepHandlers[BMAGIC_TYPHOON_SPIRAL_STEP_COUNT];
 
 static void BMagic_TyphoonDrawFan(void);
 static void BMagic_TyphoonSpiralDraw(void);
@@ -328,7 +328,7 @@ static const BMagicTyphoonStepHandlers s_BMagicTyphoonStepHandlers = {
 };
 
 /* D_801EFCBC */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_TyphoonSpiralRun};
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_TyphoonSpiralRun};
 
 /* D_801EFCC0 */
 static u16 s_BMagicTyphoonRingSeeds[BMAGIC_TYPHOON_RING_SEED_COUNT] = {0x0002, 0x0006, 0x000D, 0x000B, 0x0000, 0x0008,
@@ -339,6 +339,6 @@ static u16 s_BMagicTyphoonRingSeeds[BMAGIC_TYPHOON_RING_SEED_COUNT] = {0x0002, 0
 static u16 s_BMagicTyphoonFacingPhases[BMAGIC_TYPHOON_FACING_PHASE_COUNT] = {0x000F, 0x0000, 0x001F, 0x002F};
 
 /* D_801EFCE8 */
-static Callback s_BMagicTyphoonSpiralStepHandlers[BMAGIC_TYPHOON_SPIRAL_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicTyphoonSpiralStepHandlers[BMAGIC_TYPHOON_SPIRAL_STEP_COUNT] = {
     BMagic_TyphoonSpiralStart, BMagic_TyphoonSpiralGrow, BMagic_TyphoonSpiralHold, BMagic_TyphoonSpiralSpin,
     BMagic_TyphoonSpiralFade};

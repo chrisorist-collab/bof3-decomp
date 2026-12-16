@@ -76,13 +76,13 @@ ASSERT_SIZE(SceneBandEffect, 0x40);
 /* Data, in address order. */
 /* D_1F800004 declared in sys/scratchpad.h. */
 /* D_801D2708 */
-extern Callback         g_SceneBandEffectStates[SCN_EFFECT_STATE_STEP_COUNT];
+extern PORT(const) Callback g_SceneBandEffectStates[SCN_EFFECT_STATE_STEP_COUNT];
 /* D_801D2714 */
-extern Callback         g_SceneBandPart0Steps[SCE10EFF_BAND_PART0_STEPS_COUNT];
+extern PORT(const) Callback g_SceneBandPart0Steps[SCE10EFF_BAND_PART0_STEPS_COUNT];
 /* D_801D2724 */
-extern Callback         g_SceneBandPart1Steps[SCE10EFF_BAND_PART1_STEPS_COUNT];
+extern PORT(const) Callback g_SceneBandPart1Steps[SCE10EFF_BAND_PART1_STEPS_COUNT];
 /* D_801D2734 */
-extern Callback         g_SceneBandPart2Steps[SCE10EFF_BAND_PART2_STEPS_COUNT];
+extern PORT(const) Callback g_SceneBandPart2Steps[SCE10EFF_BAND_PART2_STEPS_COUNT];
 /* D_801D2744 */
 extern SceneBandEffect* g_SceneBandParent;
 

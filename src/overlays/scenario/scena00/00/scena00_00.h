@@ -152,13 +152,13 @@ ASSERT_SIZE(SceneSampleEffect, 0x10E0);
 #define GENE_COMBO_ROWS ((u8(*)[4])D_80145518)
 /* D_801468A4 and D_80147B28 declared in sys/actor.h. */
 /* D_801F6C04 */
-extern const RGBU8       g_SceneFuseLineColor;
+extern const RGBU8 g_SceneFuseLineColor;
 /* D_801FC99C */
-extern Callback          g_SceneFuseStepHandlers[SCENA00_FUSE_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_SceneFuseStepHandlers[SCENA00_FUSE_STEP_HANDLERS_COUNT];
 /* D_801FC9AC */
-extern Callback          g_SceneBladesStepHandlers[SCENA00_BLADES_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_SceneBladesStepHandlers[SCENA00_BLADES_STEP_HANDLERS_COUNT];
 /* D_801FC9D4 */
-extern Callback          g_SceneSteamModeHandlers[SCENA00_STEAM_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_SceneSteamModeHandlers[SCENA00_STEAM_MODE_HANDLERS_COUNT];
 /* D_801FC9E8 */
 extern s8                g_SceneSteamOffset[SCENA00_STEAM_OFFSET_COUNT];
 /* D_801FC9EC */
@@ -198,6 +198,6 @@ s8   Scene_SkipMineTrigger(s32 x, s32 y);
 extern ScenarioHandlers g_Scenario00Handlers;
 
 /* D_801FCA88 */
-extern Callback g_Scenario00RunHandlers[SCENARIO_00_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario00RunHandlers[SCENARIO_00_RUN_HANDLER_COUNT];
 
 #endif

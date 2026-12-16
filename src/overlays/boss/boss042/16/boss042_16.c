@@ -44,11 +44,12 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* D_800C1990 */
-u8       g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]  = {0x00, 0x80, 0x01, 0x81, 0x04, 0x84,
-                                                        0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
+u8  g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]  = {0x00, 0x80, 0x01, 0x81, 0x04, 0x84,
+                                                   0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
 /* D_800C199C */
-u16      g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT] = {0x0600, 0x0600, 0x0601, 0xFFFF};
+u16 g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT] = {0x0600, 0x0600, 0x0601, 0xFFFF};
 /* D_800C19A4 */
+PORT(const)
 Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitEnemy,
                                                         Battle_EnemyDoNothing,
                                                         Battle_EnemyRequestStance,
@@ -63,5 +64,6 @@ Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitEnemy,
                                                         Battle_EnemyReact};
 
 /* D_800C19D4 */
+PORT(const)
 Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_EnemyScriptIdle1,
                                                                   Boss_EnemyScriptIdle2};

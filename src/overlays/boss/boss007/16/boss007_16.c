@@ -171,21 +171,25 @@ u16 g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT] = {0x0600, 0xFFFF, 0xFFFF, 0xFFF
 u16 g_BossOperatorSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1DA0 */
+PORT(const)
 Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitWorkerScript,       Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1DD0 */
+PORT(const)
 Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_WorkerScriptIdle1,
                                                                   Boss_WorkerScriptIdle2};
 
 /* D_800C1DDC */
+PORT(const)
 Callback g_BossOperatorModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitOperatorScript,     Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1E0C */
+PORT(const)
 Callback g_BossOperatorScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_OperatorScriptIdle0, Boss_ClearHitDamage,
                                                                  Boss_OperatorScriptIdle2};

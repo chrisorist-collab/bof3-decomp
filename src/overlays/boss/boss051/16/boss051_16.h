@@ -12,11 +12,11 @@ enum {
     BOSS051_STRIKE_EFFECT_STEP_COUNT = 4
 };
 
-extern Callback g_BossStrikeEffectStepHandlers[BOSS051_STRIKE_EFFECT_STEP_COUNT];
+extern PORT(const) Callback g_BossStrikeEffectStepHandlers[BOSS051_STRIKE_EFFECT_STEP_COUNT];
 /* D_800C1DB0 */
-extern u8       g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT];
+extern u8  g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT];
 /* D_800C1DBC */
-extern u16      g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT];
+extern u16 g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT];
 
 void Boss_EndStrikeEffect(void);
 void Boss_InitStrikeEffect(void);

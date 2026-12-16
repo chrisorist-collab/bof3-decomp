@@ -84,14 +84,14 @@ extern Callback         g_SceneDiscHandlers[SCENA03_DISC_HANDLERS_COUNT];
 extern ScenarioHandlers g_Scenario03Handlers;
 
 /* D_801FD004 */
-extern s8       g_SceneSlowTremorSteps[SCENA03_SLOW_TREMOR_STEPS_COUNT];
+extern s8 g_SceneSlowTremorSteps[SCENA03_SLOW_TREMOR_STEPS_COUNT];
 /* D_801FD008 */
-extern s8       g_SceneFastTremorSteps[SCENA03_FAST_TREMOR_STEPS_COUNT];
+extern s8 g_SceneFastTremorSteps[SCENA03_FAST_TREMOR_STEPS_COUNT];
 /* D_801FD00C */
 /* D_801FD030 */
-extern u8       g_SceneWyndiaCellTriggers[SCENA03_WYNDIA_CELL_TRIGGERS_COUNT];
+extern u8 g_SceneWyndiaCellTriggers[SCENA03_WYNDIA_CELL_TRIGGERS_COUNT];
 /* D_801FD038 */
-extern Callback g_SceneWyndiaCellHandlers[SCENA03_WYNDIA_CELL_HANDLERS_COUNT];
+extern PORT(const) Callback g_SceneWyndiaCellHandlers[SCENA03_WYNDIA_CELL_HANDLERS_COUNT];
 
 /* The camera nudges of 270.c: step the scroll words by the table entry picked with the low bits of the facing counter. They differ only in table and mask. */
 #define SCENA03_NUDGE_SCROLL(table, mask)                   \
@@ -162,8 +162,8 @@ s32  Scene_BeginBoumoreClimb(void);
 s32  Scene_BeginBoumoreBurst(void);
 
 /* D_801FD03C */
-extern Callback g_Scenario03RunHandlers[SCENARIO_03_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario03RunHandlers[SCENARIO_03_RUN_HANDLER_COUNT];
 /* D_801FD044 */
-extern Callback g_Scenario03DispatchHandlers[SCENARIO_03_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario03DispatchHandlers[SCENARIO_03_DISPATCH_HANDLER_COUNT];
 
 #endif

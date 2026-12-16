@@ -3,7 +3,7 @@
 
 #define BMAGIC_POLLEN_MOTE_STEP_COUNT 3
 
-static Callback s_BMagicPollenMoteStepHandlers[BMAGIC_POLLEN_MOTE_STEP_COUNT];
+static PORT(const) Callback s_BMagicPollenMoteStepHandlers[BMAGIC_POLLEN_MOTE_STEP_COUNT];
 
 /* func_801EEC10 */
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
@@ -251,5 +251,5 @@ MATCH static void BMagic_PollenMoteDrawSparks(void) {
 }
 
 /* D_801EFAF0 */
-static Callback s_BMagicPollenMoteStepHandlers[BMAGIC_POLLEN_MOTE_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicPollenMoteStepHandlers[BMAGIC_POLLEN_MOTE_STEP_COUNT] = {
     BMagic_PollenMoteStart, Effect_CountUpTimerByTwoAndStep, BMagic_PollenMoteFade};

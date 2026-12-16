@@ -56,7 +56,8 @@ u8 g_BMagicVitalizeSparkleDelays[BMAGIC_VITALIZE_SPARKLE_DELAY_COUNT] ALIGNED(4)
 /* D_801F0664 */
 u8 g_BMagicVitalizeSparkleRises[BMAGIC_VITALIZE_SPARKLE_RIS_COUNT] ALIGNED(4)    = {0x06, 0x0C, 0x00, 0x00};
 /* D_801F0668 */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4)         = {(Callback)BMagic_VitalizeRunStep};
+PORT(const)
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_VitalizeRunStep};
 /* D_801F066C */
 Callback g_BMagicVitalizeSlotModeHandlers[BMAGIC_VITALIZE_SLOT_MODE_COUNT] ALIGNED(4) = {
     (Callback)BMagic_VitalizeSparkleUpdate};

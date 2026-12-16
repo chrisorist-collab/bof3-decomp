@@ -253,5 +253,6 @@ static const BMagicMainCannonStepHandlers s_BMagicMainCannonBlastStepHandlers = 
 };
 
 /* D_801EF72C */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_MainCannonShellUpdate,
                                                                  BMagic_MainCannonBlastUpdate};

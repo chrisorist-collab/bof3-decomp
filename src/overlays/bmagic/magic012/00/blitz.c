@@ -276,6 +276,7 @@ MATCH static void BMagic_BlitzBoltDraw(u8 unused, s32 semi) {
 }
 
 /* D_801EFBB0 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
     BMagic_BlitzBoltUpdate, BMagic_BlitzBoltStart,  BMagic_BlitzBoltSeek,   BMagic_BlitzBoltBounce,
     BMagic_BlitzBoltNext,   BMagic_BlitzBoltSeek,   BMagic_BlitzBoltBounce, BMagic_BlitzBoltNext,

@@ -14,12 +14,12 @@
 #define BMAGIC_NOTING_TARGET_STEP_COUNT        2
 
 /* D_801EF9B8 */
-extern Callback     g_BMagicNotingTargetStepHandlers[BMAGIC_NOTING_TARGET_STEP_COUNT];
+extern PORT(const) Callback g_BMagicNotingTargetStepHandlers[BMAGIC_NOTING_TARGET_STEP_COUNT];
 /* D_801EF9C0 */
-extern Callback     g_BMagicNotingQuadModeHandlers[BMAGIC_NOTING_QUAD_MODE_COUNT];
+extern Callback g_BMagicNotingQuadModeHandlers[BMAGIC_NOTING_QUAD_MODE_COUNT];
 /* g_BMagicNotingQuadStepHandlers */
 /* D_801EF9C4 */
-extern Callback     g_BMagicNotingQuadStepHandlers[BMAGIC_NOTING_QUAD_STEP_COUNT];
+extern PORT(const) Callback g_BMagicNotingQuadStepHandlers[BMAGIC_NOTING_QUAD_STEP_COUNT];
 extern Vec3S32      g_BMagicNotingTargetQuadOffsets[BMAGIC_NOTING_TARGET_QUAD_OFFSET_COUNT];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect g_BMagicNotingTargetEffects[BMAGIC_NOTING_TARGET_EFFECT_COUNT];

@@ -16,8 +16,8 @@
 /* D_8003AC00 */
 
 /* The facing lookup that seeds the actor's effect timer. */
-extern u32      g_BMagicTornadoFacingPhases[BMAGIC_TORNADO_FACING_PHASE_COUNT];
-extern Callback g_BMagicTornadoFunnelStepHandlers[BMAGIC_TORNADO_FUNNEL_STEP_COUNT];
+extern u32 g_BMagicTornadoFacingPhases[BMAGIC_TORNADO_FACING_PHASE_COUNT];
+extern PORT(const) Callback g_BMagicTornadoFunnelStepHandlers[BMAGIC_TORNADO_FUNNEL_STEP_COUNT];
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect g_BMagicTornadoEffects[BMAGIC_TORNADO_EFFECT_COUNT];

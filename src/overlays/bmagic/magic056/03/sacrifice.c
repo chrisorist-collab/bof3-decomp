@@ -8,8 +8,8 @@
 typedef StepHandlers9 BMagicSacrificeCloneStepHandlers;
 
 static const BMagicSacrificeCloneStepHandlers s_BMagicSacrificeCloneStepHandlers;
-static Callback                               s_BMagicSacrificeDomeStepHandlers[BMAGIC_SACRIFICE_DOME_STEP_COUNT];
-static Callback                               s_BMagicSacrificeShadowStepHandlers[BMAGIC_SACRIFICE_SHADOW_STEP_COUNT];
+static PORT(const) Callback s_BMagicSacrificeDomeStepHandlers[BMAGIC_SACRIFICE_DOME_STEP_COUNT];
+static PORT(const) Callback s_BMagicSacrificeShadowStepHandlers[BMAGIC_SACRIFICE_SHADOW_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -285,13 +285,14 @@ static const BMagicSacrificeCloneStepHandlers s_BMagicSacrificeCloneStepHandlers
 };
 
 /* D_801F0744 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
     BMagic_SacrificeDomeUpdate, BMagic_SacrificeDomeUpdate, BMagic_SacrificeShadowUpdate, BMagic_SacrificeCloneUpdate};
 
 /* D_801F0754 */
-static Callback s_BMagicSacrificeDomeStepHandlers[BMAGIC_SACRIFICE_DOME_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicSacrificeDomeStepHandlers[BMAGIC_SACRIFICE_DOME_STEP_COUNT] = {
     Effect_CopyBattlerCoords, BMagic_SacrificeDomeExpand, BMagic_SacrificeDomeEnd};
 
 /* D_801F0760 */
-static Callback s_BMagicSacrificeShadowStepHandlers[BMAGIC_SACRIFICE_SHADOW_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicSacrificeShadowStepHandlers[BMAGIC_SACRIFICE_SHADOW_STEP_COUNT] = {
     BMagic_SacrificeCopyCoords, BMagic_SacrificeShadowGrow, Effect_HoldShadowStep, Effect_CountDownTimerCapped};

@@ -20,7 +20,7 @@ ASSERT_PSX_SIZE(BMagicSuddenDeathStepHandlers, 0x14);
 
 /* D_801EEC04 */
 extern BMagicSuddenDeathStepHandlers g_BMagicSuddenDeathStepHandlers;
-extern Callback                      g_BMagicSuddenDeathBurstStepHandlers[BMAGIC_SUDDEN_DEATH_BURST_STEP_COUNT];
+extern PORT(const) Callback g_BMagicSuddenDeathBurstStepHandlers[BMAGIC_SUDDEN_DEATH_BURST_STEP_COUNT];
 
 extern BMagicOrbitRow g_BMagicSuddenDeathOrbits[BMAGIC_ORBIT_ROW_COUNT];
 

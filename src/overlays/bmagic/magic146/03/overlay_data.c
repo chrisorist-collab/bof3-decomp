@@ -1,13 +1,16 @@
 #include "magic146_03.h"
 
 /* D_801EF9B4 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_NotingTargetUpdate};
 /* D_801EF9B8 */
+PORT(const)
 Callback g_BMagicNotingTargetStepHandlers[BMAGIC_NOTING_TARGET_STEP_COUNT] ALIGNED(4) = {
     (Callback)BMagic_NotingTargetStart, (Callback)Effect_EndOnZeroTick};
 /* D_801EF9C0 */
 Callback g_BMagicNotingQuadModeHandlers[BMAGIC_NOTING_QUAD_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_NotingQuadDraw};
 /* D_801EF9C4 */
+PORT(const)
 Callback g_BMagicNotingQuadStepHandlers[BMAGIC_NOTING_QUAD_STEP_COUNT] ALIGNED(4) = {
     (Callback)BMagic_NotingQuadPlace, (Callback)Effect_CountUpTimersByTwoNextStep, (Callback)BMagic_NotingQuadEnd};
 /* D_801EF9D0 */

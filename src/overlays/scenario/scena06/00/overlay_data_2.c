@@ -34,12 +34,14 @@ s8 (*g_SceneRhapalaHooks[SCENA06_RHAPALA_HOOKS_COUNT])(void) ALIGNED(4) = {
 };
 
 /* D_801FE49C */
+PORT(const)
 Callback g_Scenario06RunHandlers[SCENARIO_06_RUN_HANDLER_COUNT] = {
     Party_LoadRyuMomo, Party_LoadMomo, Party_LoadNinaYoung, Party_LoadNinaMomo,  Party_JoinMomo,
     Party_JoinPeco,    Scene_JoinNina, Party_LoadGarr,      Scene_JoinNinaSlot8, Party_LoadNinaGarr,
 };
 
 /* D_801FE4C4 */
+PORT(const)
 Callback g_Scenario06DispatchHandlers[SCENARIO_06_DISPATCH_HANDLER_COUNT] = {
     Scene_RemoveRyuGarr, Scene_RemoveRyuMomo,  Scene_RemoveRyuPeco, Scene_RemoveGarr,
     Scene_RemovePeco,    Scene_RemovePecoGarr, Scene_RemoveMomo,    Scene_RemoveMomoPeco,

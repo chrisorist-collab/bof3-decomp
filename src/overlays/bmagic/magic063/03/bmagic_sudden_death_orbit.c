@@ -3,7 +3,7 @@
 
 #define BMAGIC_SUDDEN_DEATH_ORBIT_STEP_COUNT 5
 
-static Callback s_BMagicSuddenDeathOrbitStepHandlers[BMAGIC_SUDDEN_DEATH_ORBIT_STEP_COUNT];
+static PORT(const) Callback s_BMagicSuddenDeathOrbitStepHandlers[BMAGIC_SUDDEN_DEATH_ORBIT_STEP_COUNT];
 
 /* func_801EFD7C */
 MATCH void BMagic_SuddenDeathOrbitUpdate(void) {
@@ -111,7 +111,7 @@ MATCH void BMagic_SuddenDeathOrbitClear(void) {
 }
 
 /* D_801F0440 */
-static Callback s_BMagicSuddenDeathOrbitStepHandlers[BMAGIC_SUDDEN_DEATH_ORBIT_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicSuddenDeathOrbitStepHandlers[BMAGIC_SUDDEN_DEATH_ORBIT_STEP_COUNT] = {
     BMagic_SuddenDeathOrbitStart, BMagic_SuddenDeathOrbitBrighten, BMagic_SuddenDeathOrbitCircle,
     BMagic_SuddenDeathOrbitSpin, BMagic_SuddenDeathOrbitFade};
 

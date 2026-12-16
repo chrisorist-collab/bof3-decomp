@@ -15,7 +15,7 @@
 /* D_801EEC04 */
 extern BMagicSequenceModeHandlers g_BMagicOverlayModeHandlers;
 
-extern Callback g_BMagicLastResortBeamStepHandlers[BMAGIC_LAST_RESORT_BEAM_STEP_COUNT];
+extern PORT(const) Callback g_BMagicLastResortBeamStepHandlers[BMAGIC_LAST_RESORT_BEAM_STEP_COUNT];
 
 void BMagic_LastResortStart(void);
 void Effect_PreparePalette(void);

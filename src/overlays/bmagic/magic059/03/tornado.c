@@ -3,8 +3,8 @@
 
 #define BMAGIC_TORNADO_MOTE_TASK_STEP_COUNT 4
 
-static void     BMagic_TornadoStart(void);
-static Callback s_BMagicTornadoMoteTaskStepHandlers[BMAGIC_TORNADO_MOTE_TASK_STEP_COUNT];
+static void BMagic_TornadoStart(void);
+static PORT(const) Callback s_BMagicTornadoMoteTaskStepHandlers[BMAGIC_TORNADO_MOTE_TASK_STEP_COUNT];
 
 /* func_801EF118 */
 static void BMagic_TornadoOrbitWait(void);
@@ -445,15 +445,16 @@ MATCH static void BMagic_TornadoMeanZ(void) {
 u32 g_BMagicTornadoFacingPhases[BMAGIC_TORNADO_FACING_PHASE_COUNT] = {128, 64, 0, 192};
 
 /* D_801F066C */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_TornadoFunnelUpdate};
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_TornadoFunnelUpdate};
 
 /* D_801F0670 */
+PORT(const)
 Callback g_BMagicTornadoFunnelStepHandlers[BMAGIC_TORNADO_FUNNEL_STEP_COUNT] = {
     BMagic_TornadoFunnelStart, BMagic_TornadoFunnelGrow, BMagic_TornadoFunnelHold, Effect_CountDownTimer,
     BMagic_TornadoMoteTask};
 
 /* D_801F0684 */
-static Callback s_BMagicTornadoMoteTaskStepHandlers[BMAGIC_TORNADO_MOTE_TASK_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicTornadoMoteTaskStepHandlers[BMAGIC_TORNADO_MOTE_TASK_STEP_COUNT] = {
     BMagic_TornadoMoteStart, BMagic_TornadoMoteRise, BMagic_TornadoHold, BMagic_TornadoMoteFade};
 
 /* D_801F0694 */

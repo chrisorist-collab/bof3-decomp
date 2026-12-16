@@ -12,5 +12,6 @@ Offset2 g_BMagicSiroccoTargetOffsets[SIROCCO_TARGET_COUNT] ALIGNED(4) = {
     {-0x10000, 0x18000 }
 };
 /* D_801F08E8 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_SiroccoWhirl,
                                                                             (Callback)BMagic_SiroccoBurst};

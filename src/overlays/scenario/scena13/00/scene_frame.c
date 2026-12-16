@@ -738,12 +738,15 @@ MATCH void Scene_RunColonyPortal(void) {
 }
 
 /* D_801FBEF0 */
+PORT(const)
 Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] = {Scene_DarkenInit, Scene_DarkenFade, Scene_DarkenHold};
 
 /* D_801FBEFC */
+PORT(const)
 Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] = {
     Scene_MonologueInit, Scene_MonologueWait, Scene_MonologueFade, Scene_MonologueNext, Scene_MonologueHold};
 /* D_801FBF10 */
+PORT(const)
 Callback g_SceneSpiritModeHandlers[SCENA13_SPIRIT_MODE_HANDLERS_COUNT] = {Scene_SpiritSpawn, Scene_SpiritMerge,
                                                                           Scene_SpiritFlash, Scene_ReleaseActors};
 
@@ -757,9 +760,11 @@ ScenarioHandlers g_Scenario13Handlers = {
 };
 
 /* D_801FBF48 */
+PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
 
 /* D_801FBF54 */
+PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {
     Scene_ModeIdle,           Scene_RunKombinatArrival,  Scene_RunKombinatCamp,
     Scene_RunColonyPortal,    Scene_RunFreighterArrival, Scene_RunRadioTuning,

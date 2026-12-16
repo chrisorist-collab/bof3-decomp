@@ -19,13 +19,13 @@ extern Callback g_BMagicOverlayModeHandlers[BMAGIC_BATTLER_MODE_COUNT];
 
 /* The red, green and blue weight of each of the six bands, one table per effect index (byte 0x04). */
 /* D_801EFFE0 */
-extern u8       g_BMagicMolassesWaveBandColors[BMAGIC_MOLASSES_WAVE_BAND_COLOR_SET_COUNT]
-                                              [BMAGIC_MOLASSES_WAVE_BAND_COLOR_STOP_COUNT][BMAGIC_RGB_CHANNELS];
+extern u8 g_BMagicMolassesWaveBandColors[BMAGIC_MOLASSES_WAVE_BAND_COLOR_SET_COUNT]
+                                        [BMAGIC_MOLASSES_WAVE_BAND_COLOR_STOP_COUNT][BMAGIC_RGB_CHANNELS];
 /* D_801F0030 */
-extern Callback g_BMagicMolassesFanStepHandlers[BMAGIC_MOLASSES_FAN_STEP_COUNT];
-extern s32      g_BMagicMolassesBandPhases[BMAGIC_MOLASSES_BAND_PHASE_COUNT];
+extern PORT(const) Callback g_BMagicMolassesFanStepHandlers[BMAGIC_MOLASSES_FAN_STEP_COUNT];
+extern s32 g_BMagicMolassesBandPhases[BMAGIC_MOLASSES_BAND_PHASE_COUNT];
 /* D_801F005C */
-extern Callback g_BMagicMolassesWaveStepHandlers[BMAGIC_MOLASSES_WAVE_STEP_COUNT];
+extern PORT(const) Callback g_BMagicMolassesWaveStepHandlers[BMAGIC_MOLASSES_WAVE_STEP_COUNT];
 
 void Effect_CountUpAndStep(void);
 void Effect_StepWhileTickUnderTwo(void);

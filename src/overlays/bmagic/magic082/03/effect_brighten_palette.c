@@ -3,7 +3,7 @@
 
 #define BMAGIC_STEROIDS_RING_STEP_COUNT 3
 
-static Callback s_BMagicSteroidsRingStepHandlers[BMAGIC_STEROIDS_RING_STEP_COUNT];
+static PORT(const) Callback s_BMagicSteroidsRingStepHandlers[BMAGIC_STEROIDS_RING_STEP_COUNT];
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
@@ -242,7 +242,8 @@ MATCH void BMagic_SteroidsSpikeBounce(void) {
 }
 
 /* D_801F0D14 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_SteroidsRingUpdate, BMagic_SteroidsSpikeUpdate};
 /* D_801F0D1C */
-static Callback s_BMagicSteroidsRingStepHandlers[BMAGIC_STEROIDS_RING_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicSteroidsRingStepHandlers[BMAGIC_STEROIDS_RING_STEP_COUNT] = {
     Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};

@@ -13,9 +13,9 @@
 #define BMAGIC_TEMPEST_GUST_STEP_COUNT    3
 
 /* D_801EFC40 */
-extern Callback g_BMagicTempestGustModeHandlers[BMAGIC_TEMPEST_GUST_MODE_COUNT];
+extern PORT(const) Callback g_BMagicTempestGustModeHandlers[BMAGIC_TEMPEST_GUST_MODE_COUNT];
 /* D_801EFC44 */
-extern Callback g_BMagicTempestGustStepHandlers[BMAGIC_TEMPEST_GUST_STEP_COUNT];
+extern PORT(const) Callback g_BMagicTempestGustStepHandlers[BMAGIC_TEMPEST_GUST_STEP_COUNT];
 
 /* The four facing angle offsets the wind sway adds to the phase. */
 extern s32          g_BMagicTempestFacingAngles[BMAGIC_TEMPEST_FACING_ANGLE_COUNT];

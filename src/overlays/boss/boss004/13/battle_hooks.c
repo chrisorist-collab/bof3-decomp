@@ -102,23 +102,27 @@ MATCH static void Boss_EndMinerEngineerBattle(void) {
 }
 
 /* D_800C272C */
-u8       g_BossCharredScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x01, 0x81, 0x01, 0x81, 0x01, 0x81,
-                                                          0x01, 0x81, 0x01, 0x81, 0x00, 0x00};
+u8  g_BossCharredScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x01, 0x81, 0x01, 0x81, 0x01, 0x81,
+                                                     0x01, 0x81, 0x01, 0x81, 0x00, 0x00};
 /* D_800C2738 */
-u16      g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT]   = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT]   = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 /* D_800C2740 */
-Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT]   = {
+PORT(const)
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitEnemyScript,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunHitStep,           Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Boss_RunStep};
 /* D_800C2770 */
-Callback g_BossHitStepHandlers[BOSS_HIT_STEP_COUNT]            = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
-                                                                  Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
-                                                                  Boss_EndDefeat,         Battle_EnemyRunHPChange};
+PORT(const)
+Callback g_BossHitStepHandlers[BOSS_HIT_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
+                                                       Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
+                                                       Boss_EndDefeat,         Battle_EnemyRunHPChange};
 /* D_800C2788 */
-Callback g_BossStepHandlers[BOSS_STEP_COUNT]                   = {Boss_StartCollapseTimer, Boss_DropCharredBody,
-                                                                  Boss_StepScriptAnimation};
+PORT(const)
+Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Boss_StartCollapseTimer, Boss_DropCharredBody,
+                                                Boss_StepScriptAnimation};
 /* D_800C2794 */
+PORT(const)
 Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_EnemyScriptIdle1,
                                                                   Boss_EnemyScriptIdle2};
 

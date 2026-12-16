@@ -3,7 +3,7 @@
 
 #define BMAGIC_SLEEP_CHILD_MODE_COUNT 4
 
-static Callback s_BMagicSleepChildModeHandlers[BMAGIC_SLEEP_CHILD_MODE_COUNT];
+static PORT(const) Callback s_BMagicSleepChildModeHandlers[BMAGIC_SLEEP_CHILD_MODE_COUNT];
 
 static void BMagic_SleepStart(void);
 
@@ -402,5 +402,5 @@ MATCH static void BMagic_SleepDrawShadowFan(void) {
 }
 
 /* D_801F048C */
-static Callback s_BMagicSleepChildModeHandlers[BMAGIC_SLEEP_CHILD_MODE_COUNT] = {
+static PORT(const) Callback s_BMagicSleepChildModeHandlers[BMAGIC_SLEEP_CHILD_MODE_COUNT] = {
     BMagic_SleepChildStart, BMagic_SleepChildGrow, Effect_AdvanceOnTick, BMagic_SleepChildFade};

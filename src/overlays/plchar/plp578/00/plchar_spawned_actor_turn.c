@@ -21,31 +21,39 @@ MATCH void PlChar_RunSpawnedActorTurnMode(void) {
 /* func_801CFA74 */
 
 /* D_801CFAB8 */
+PORT(const)
 Callback g_PlCharMomoRouteStepHandlers[PLCHAR_ROUTE_STEPS] = {PlChar_StartTurnMomo, PlChar_RunStepScriptMomo,
                                                               Actor_EndRoute};
 
 /* D_801CFAC4 */
+PORT(const)
 Callback g_PlCharLinkSlotStepHandlers[PLCHAR_LINK_SLOT_STEPS] = {PlChar_StartFreeFacing, PlChar_ClaimLinkSlot,
                                                                  PlChar_PollScriptRequest};
 
 /* D_801CFAD0 */
+PORT(const)
 Callback g_PlCharRyuAdultRouteStepHandlers[PLCHAR_ROUTE_STEPS] = {PlChar_StartFacingTurn, PlChar_RunStepScript,
                                                                   Actor_EndRoute};
 
 /* D_801CFADC */
+PORT(const)
 Callback g_PlCharWalkInteractStepHandlers[PLCHAR_WALK_INTERACT_STEPS] = {PlChar_WalkStep, PlChar_RunFacingInteract,
                                                                          PlChar_AdvanceScript};
 
 /* D_801CFAE8 */
+PORT(const)
 Callback g_PlCharNinaAdultRouteStepHandlers[PLCHAR_ROUTE_STEPS] = {PlChar_StartTurn, PlChar_RunStepScriptNinaAdult,
                                                                    Actor_EndRoute};
 
 /* D_801CFAF4 */
+PORT(const)
 Callback g_PlCharSpawnedActorTurnStepHandlers[PLCHAR_SPAWN_TURN_STEPS] = {PlChar_StartSpawnedActorTurn,
                                                                           PlChar_ClearModeIfSlotFree};
 /* D_801CFAFC */
+PORT(const)
 Callback g_PlCharRouteModeHandlers[PLCHAR_ROUTE_MODES] = {PlChar_UpdateMomoRouteMode, PlChar_UpdateRyuAdultRouteMode,
                                                           PlChar_UpdateNinaAdultRouteMode};
 /* D_801CFB08 */
+PORT(const)
 Callback g_PlCharCharacterModeHandlers[PLCHAR_CHARACTER_MODES] = {PlChar_UpdateLinkSlotMode, PlChar_RunWalkInteractMode,
                                                                   PlChar_RunSpawnedActorTurnMode};

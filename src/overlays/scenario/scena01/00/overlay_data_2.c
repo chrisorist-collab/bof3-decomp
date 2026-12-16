@@ -1,6 +1,7 @@
 #include "scena01_00.h"
 
 /* D_801FE2A8 */
+PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_ModeIdle,          (Callback)Scene_RunWoodsArrival,  (Callback)Scene_RunWakingCabin,
     (Callback)Scene_RunYraallAmbush,   (Callback)Scene_ModeIdleSlot4,    (Callback)Scene_BunyanPlateRun,
@@ -39,6 +40,7 @@ s8 (*g_SceneWoodsCellHandlers[SCENA01_WOODS_CELL_HANDLERS_COUNT])(void) ALIGNED(
 };
 
 /* D_801FE364 */
+PORT(const)
 Callback g_Scenario01RunHandlers[SCENARIO_01_RUN_HANDLER_COUNT] = {
     Scene_InitOpeningParty,
     Scene_SetPartyRyuTeepoRei,
@@ -46,6 +48,7 @@ Callback g_Scenario01RunHandlers[SCENARIO_01_RUN_HANDLER_COUNT] = {
 };
 
 /* D_801FE370 */
+PORT(const)
 Callback g_Scenario01DispatchHandlers[SCENARIO_01_DISPATCH_HANDLER_COUNT] = {
     Scene_RemoveRei,
 };

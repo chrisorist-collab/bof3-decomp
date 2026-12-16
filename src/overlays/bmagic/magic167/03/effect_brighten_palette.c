@@ -3,7 +3,7 @@
 
 #define BMAGIC_LAST_RESORT_RING_STEP_COUNT 3
 
-static Callback s_BMagicLastResortRingStepHandlers[BMAGIC_LAST_RESORT_RING_STEP_COUNT];
+static PORT(const) Callback s_BMagicLastResortRingStepHandlers[BMAGIC_LAST_RESORT_RING_STEP_COUNT];
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
@@ -425,12 +425,14 @@ MATCH static void BMagic_LastResortBeamDrawSparks(s32 step) {
 }
 
 /* D_801F08B0 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_LastResortRingUpdate,
                                                                  BMagic_LastResortBeamUpdate};
 
 /* D_801F08B8 */
-static Callback s_BMagicLastResortRingStepHandlers[BMAGIC_LAST_RESORT_RING_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicLastResortRingStepHandlers[BMAGIC_LAST_RESORT_RING_STEP_COUNT] = {
     Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
 /* D_801F08C4 */
+PORT(const)
 Callback g_BMagicLastResortBeamStepHandlers[BMAGIC_LAST_RESORT_BEAM_STEP_COUNT] = {
     BMagic_LastResortBeamWait, BMagic_LastResortBeamRise, BMagic_LastResortBeamShrink, BMagic_LastResortBeamEnd};

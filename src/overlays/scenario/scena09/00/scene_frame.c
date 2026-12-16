@@ -453,4 +453,5 @@ MATCH void Scene_RunEygnockRoad(void) {
 }
 
 /* D_801FE3E0 */
+PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};

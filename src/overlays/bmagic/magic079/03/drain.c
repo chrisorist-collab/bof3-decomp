@@ -9,13 +9,13 @@
 #define BMAGIC_DRAIN_ORB_DISC_STEP_COUNT    4
 #define BMAGIC_DRAIN_DISC_SHADE_COUNT       16
 
-static Callback s_BMagicDrainOrbAStepHandlers[BMAGIC_DRAIN_ORB_A_STEP_COUNT];
-static Callback s_BMagicDrainOrbBStepHandlers[BMAGIC_DRAIN_ORB_B_STEP_COUNT];
-static s32      s_BMagicDrainOrbBrightPulse[BMAGIC_DRAIN_ORB_BRIGHT_PULSE_COUNT];
-static s32      s_BMagicDrainOrbDimPulse[BMAGIC_DRAIN_ORB_DIM_PULSE_COUNT];
-static Callback s_BMagicDrainOrbCStepHandlers[BMAGIC_DRAIN_ORB_C_STEP_COUNT];
-static Callback s_BMagicDrainOrbDiscStepHandlers[BMAGIC_DRAIN_ORB_DISC_STEP_COUNT];
-static s32      s_BMagicDrainDiscShades[BMAGIC_DRAIN_DISC_SHADE_COUNT];
+static PORT(const) Callback s_BMagicDrainOrbAStepHandlers[BMAGIC_DRAIN_ORB_A_STEP_COUNT];
+static PORT(const) Callback s_BMagicDrainOrbBStepHandlers[BMAGIC_DRAIN_ORB_B_STEP_COUNT];
+static s32 s_BMagicDrainOrbBrightPulse[BMAGIC_DRAIN_ORB_BRIGHT_PULSE_COUNT];
+static s32 s_BMagicDrainOrbDimPulse[BMAGIC_DRAIN_ORB_DIM_PULSE_COUNT];
+static PORT(const) Callback s_BMagicDrainOrbCStepHandlers[BMAGIC_DRAIN_ORB_C_STEP_COUNT];
+static PORT(const) Callback s_BMagicDrainOrbDiscStepHandlers[BMAGIC_DRAIN_ORB_DISC_STEP_COUNT];
+static s32 s_BMagicDrainDiscShades[BMAGIC_DRAIN_DISC_SHADE_COUNT];
 
 static void BMagic_DrainStart(void);
 
@@ -477,15 +477,16 @@ MATCH static void BMagic_DrainOrbDrawDisc(void) {
 }
 
 /* D_801F02A4 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_DrainOrbATask, BMagic_DrainOrbRun,
                                                                  BMagic_DrainOrbDiscRun, BMagic_DrainOrbDiscUpdate};
 
 /* D_801F02B4 */
-static Callback s_BMagicDrainOrbAStepHandlers[BMAGIC_DRAIN_ORB_A_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicDrainOrbAStepHandlers[BMAGIC_DRAIN_ORB_A_STEP_COUNT] = {
     BMagic_DrainOrbAPlace, BMagic_DrainOrbASink, BMagic_DrainOrbARun, BMagic_DrainOrbASignal, BMagic_DrainOrbAEnd};
 
 /* D_801F02C8 */
-static Callback s_BMagicDrainOrbBStepHandlers[BMAGIC_DRAIN_ORB_B_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicDrainOrbBStepHandlers[BMAGIC_DRAIN_ORB_B_STEP_COUNT] = {
     BMagic_DrainOrbBPlace, BMagic_DrainOrbBDrop, BMagic_DrainOrbBRun, BMagic_DrainOrbBWait, BMagic_DrainOrbBEnd};
 
 /* D_801F02DC */
@@ -497,11 +498,11 @@ static s32 s_BMagicDrainOrbDimPulse[BMAGIC_DRAIN_ORB_DIM_PULSE_COUNT] = {64, 32,
                                                                          64, 32, 16, 8, 8, 16, 32, 64};
 
 /* D_801F035C */
-static Callback s_BMagicDrainOrbCStepHandlers[BMAGIC_DRAIN_ORB_C_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicDrainOrbCStepHandlers[BMAGIC_DRAIN_ORB_C_STEP_COUNT] = {
     BMagic_DrainOrbCPlace, Effect_CountUpAndStep, BMagic_DrainOrbCWait, BMagic_DrainOrbCEnd};
 
 /* D_801F036C */
-static Callback s_BMagicDrainOrbDiscStepHandlers[BMAGIC_DRAIN_ORB_DISC_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicDrainOrbDiscStepHandlers[BMAGIC_DRAIN_ORB_DISC_STEP_COUNT] = {
     BMagic_DrainOrbDiscPlace, BMagic_DrainOrbCountUp, BMagic_DrainOrbDiscWait, BMagic_DrainOrbDiscEnd};
 
 /* D_801F037C */

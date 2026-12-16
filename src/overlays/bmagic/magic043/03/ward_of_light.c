@@ -7,8 +7,8 @@
 typedef StepHandlers5 BMagicWardOfLightStepHandlers;
 
 static const BMagicWardOfLightStepHandlers s_BMagicWardOfLightStepHandlers;
-static Callback                            s_BMagicWardOfLightMoteStepHandlers[BMAGIC_WARD_OF_LIGHT_MOTE_STEP_COUNT];
-static u16                                 s_BMagicWardOfLightAngles[BMAGIC_WARD_OF_LIGHT_ANGLE_COUNT];
+static PORT(const) Callback s_BMagicWardOfLightMoteStepHandlers[BMAGIC_WARD_OF_LIGHT_MOTE_STEP_COUNT];
+static u16 s_BMagicWardOfLightAngles[BMAGIC_WARD_OF_LIGHT_ANGLE_COUNT];
 
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_WardOfLightMoteDraw(void);
@@ -292,10 +292,10 @@ static const BMagicWardOfLightStepHandlers s_BMagicWardOfLightStepHandlers = {
 };
 
 /* D_801EFC88 */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_WardOfLightMoteRun};
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_WardOfLightMoteRun};
 
 /* D_801EFC8C */
-static Callback s_BMagicWardOfLightMoteStepHandlers[BMAGIC_WARD_OF_LIGHT_MOTE_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicWardOfLightMoteStepHandlers[BMAGIC_WARD_OF_LIGHT_MOTE_STEP_COUNT] = {
     BMagic_WardOfLightMoteLaunch, BMagic_WardOfLightMoteGrow, BMagic_WardOfLightMoteFly, BMagic_WardOfLightMoteFade};
 
 /* D_801EFC9C */

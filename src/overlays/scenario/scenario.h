@@ -116,19 +116,19 @@ FAKE_ALIAS_DECL(s8 g_ScenarioMode);
 extern SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT];
 #endif
 #ifdef SCENE_ENTITY_DISPATCH_COUNT
-extern Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT];
+extern PORT(const) Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT];
 #endif
 #ifdef SCENE_ACTOR_MODE_HANDLER_COUNT
-extern Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT];
+extern PORT(const) Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT];
 #endif
 #ifdef SCENE_ACTOR_STEP_HANDLER_COUNT
-extern Callback g_SceneActorStepHandlers[SCENE_ACTOR_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_SceneActorStepHandlers[SCENE_ACTOR_STEP_HANDLER_COUNT];
 #endif
 #ifdef SCENE_FRAME_HANDLER_COUNT
-extern Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT];
+extern PORT(const) Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT];
 #endif
 #ifdef SCENE_STATE_HANDLER_COUNT
-extern Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT];
+extern PORT(const) Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT];
 #endif
 
 void Game_ScenarioDispatch(s32 handler_index);

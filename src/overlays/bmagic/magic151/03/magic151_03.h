@@ -59,16 +59,16 @@ void Battle_EnterDragonForm(void);
 void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask);
 
 /* D_801F24B8 */
-extern Callback           g_BMagicAccessionDomeStepHandlers[BMAGIC_ACCESSION_DOME_STEP_COUNT];
+extern PORT(const) Callback g_BMagicAccessionDomeStepHandlers[BMAGIC_ACCESSION_DOME_STEP_COUNT];
 /* The azimuth and polar angle of each ray by ray index. */
 /* D_801F24D0 */
 extern AccessionRayAngles g_BMagicAccessionRayAngles[BMAGIC_ACCESSION_RAY_COUNT];
 /* D_801F24F0 */
-extern Callback           g_BMagicAccessionRayStepHandlers[BMAGIC_ACCESSION_RAY_STEP_COUNT];
+extern PORT(const) Callback g_BMagicAccessionRayStepHandlers[BMAGIC_ACCESSION_RAY_STEP_COUNT];
 /* D_801F24FC */
-extern Callback           g_BMagicAccessionBandStepHandlers[BMAGIC_ACCESSION_BAND_STEP_COUNT];
+extern PORT(const) Callback g_BMagicAccessionBandStepHandlers[BMAGIC_ACCESSION_BAND_STEP_COUNT];
 /* D_801F250C */
-extern Callback           g_BMagicAccessionGlowStepHandlers[BMAGIC_ACCESSION_GLOW_STEP_COUNT];
+extern PORT(const) Callback g_BMagicAccessionGlowStepHandlers[BMAGIC_ACCESSION_GLOW_STEP_COUNT];
 
 void BMagic_AccessionDomeDim(void);
 void BMagic_AccessionDomeEnd(void);

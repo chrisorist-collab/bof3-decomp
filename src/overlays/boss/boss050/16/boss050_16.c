@@ -90,12 +90,13 @@ MATCH void Boss_StepAttackEffect(void) {
 }
 
 /* D_800C1B34 */
-u8       g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]     = {0x00, 0x00, 0x01, 0x01, 0x04, 0x04,
-                                                           0x03, 0x03, 0x00, 0x00, 0x00, 0x00};
+u8  g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]     = {0x00, 0x00, 0x01, 0x01, 0x04, 0x04,
+                                                      0x03, 0x03, 0x00, 0x00, 0x00, 0x00};
 /* D_800C1B40 */
-u16      g_BossEnemyActions[BOSS050_ENEMY_ACTION_COUNT] = {0x0600, 0x0600, 0x0602, 0xFFFF, 0x0601, 0};
+u16 g_BossEnemyActions[BOSS050_ENEMY_ACTION_COUNT] = {0x0600, 0x0600, 0x0602, 0xFFFF, 0x0601, 0};
 /* D_800C1B4C */
-Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT]    = {
+PORT(const)
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitEnemyAction,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
@@ -104,5 +105,6 @@ Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT]    = {
 #include "shared/Effect_PlayOnce.inc.c"
 
 /* D_800C1B7C */
+PORT(const)
 Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_EnemyScriptIdle0, Boss_DoNothing,
                                                                   Boss_EnemyScriptIdle2};

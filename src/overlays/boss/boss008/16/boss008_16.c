@@ -364,6 +364,7 @@ u8 g_BossElementalScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x00, 0x01, 0x02, 0x03, 0x
 u16 g_BossElementalSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0x0600, 0xFFFF, 0xFFFF};
 
 /* D_800C2660 */
+PORT(const)
 Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitTorastScript,
                                                         Battle_EnemyDoNothing,
                                                         Battle_EnemyRequestStance,
@@ -378,20 +379,25 @@ Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitTorastScript,
                                                         Battle_EnemyReact};
 
 /* D_800C2690 */
+PORT(const)
 Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
                                                 Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
                                                 Boss_RunDefeatSubStep,  Battle_EnemyRunHPChange};
 
 /* D_800C26A8 */
-Callback g_BossDefeatSubStepHandlers[BOSS_PAIR_STEP_COUNT]       = {Boss_RunDissolveStep, Boss_StepScriptAnimation};
+PORT(const)
+Callback g_BossDefeatSubStepHandlers[BOSS_PAIR_STEP_COUNT] = {Boss_RunDissolveStep, Boss_StepScriptAnimation};
 /* D_800C26B0 */
+PORT(const)
 Callback g_BossDissolveStepHandlers[BOSS008_DISSOLVE_STEP_COUNT] = {Boss_StartDissolveFlash, Boss_FlashDissolveTint,
                                                                     Boss_ExpandGlowRing, Boss_ShrinkDefeatBody};
 /* D_800C26C0 */
-Callback g_BossTorastScriptHandlers[BOSS_SCRIPT_MODE_COUNT]      = {Boss_DoNothing, Boss_TorastScriptIdle1,
-                                                                    Boss_TorastScriptIdle2};
+PORT(const)
+Callback g_BossTorastScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_TorastScriptIdle1,
+                                                               Boss_TorastScriptIdle2};
 
 /* D_800C26CC */
+PORT(const)
 Callback g_BossKassenModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitKassenScript,
                                                               Battle_EnemyDoNothing,
                                                               Battle_EnemyRequestStance,
@@ -406,10 +412,12 @@ Callback g_BossKassenModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitKassenScr
                                                               Battle_EnemyReact};
 
 /* D_800C26FC */
+PORT(const)
 Callback g_BossKassenScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_KassenScriptIdle0, Boss_KassenScriptIdle1,
                                                                Boss_KassenScriptIdle2};
 
 /* D_800C2708 */
+PORT(const)
 Callback g_BossGaltelModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitGaltelScript,
                                                               Battle_EnemyDoNothing,
                                                               Battle_EnemyRequestStance,
@@ -424,10 +432,12 @@ Callback g_BossGaltelModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitGaltelScr
                                                               Battle_EnemyReact};
 
 /* D_800C2738 */
+PORT(const)
 Callback g_BossGaltelScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_GaltelScriptIdle0, Boss_GaltelScriptIdle1,
                                                                Boss_GaltelScriptIdle2};
 
 /* D_800C2744 */
+PORT(const)
 Callback g_BossDoksenModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitDoksenScript,
                                                               Battle_EnemyDoNothing,
                                                               Battle_EnemyRequestStance,
@@ -442,5 +452,6 @@ Callback g_BossDoksenModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitDoksenScr
                                                               Battle_EnemyReact};
 
 /* D_800C2774 */
+PORT(const)
 Callback g_BossDoksenScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoksenScriptIdle0, Boss_DoksenScriptIdle1,
                                                                Boss_DoksenScriptIdle2};

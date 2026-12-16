@@ -5,10 +5,10 @@
 #define BMAGIC_MYOLLNIR_ORB_STEP_COUNT  4
 #define BMAGIC_MYOLLNIR_RING_STEP_COUNT 4
 
-static void     BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask);
-static Callback s_BMagicMyollnirBoltStepHandlers[BMAGIC_MYOLLNIR_BOLT_STEP_COUNT];
-static Callback s_BMagicMyollnirOrbStepHandlers[BMAGIC_MYOLLNIR_ORB_STEP_COUNT];
-static Callback s_BMagicMyollnirRingStepHandlers[BMAGIC_MYOLLNIR_RING_STEP_COUNT];
+static void BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask);
+static PORT(const) Callback s_BMagicMyollnirBoltStepHandlers[BMAGIC_MYOLLNIR_BOLT_STEP_COUNT];
+static PORT(const) Callback s_BMagicMyollnirOrbStepHandlers[BMAGIC_MYOLLNIR_ORB_STEP_COUNT];
+static PORT(const) Callback s_BMagicMyollnirRingStepHandlers[BMAGIC_MYOLLNIR_RING_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_UpdateTaskSteps.inc.c"
 
@@ -477,15 +477,16 @@ MATCH static void BMagic_MyollnirDrawFlash(void) {
 }
 
 /* D_801F0994 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_MyollnirBoltUpdate, BMagic_MyollnirOrbUpdate,
                                                                  BMagic_MyollnirRingUpdate};
 
 /* D_801F09A0 */
-static Callback s_BMagicMyollnirBoltStepHandlers[BMAGIC_MYOLLNIR_BOLT_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicMyollnirBoltStepHandlers[BMAGIC_MYOLLNIR_BOLT_STEP_COUNT] = {
     BMagic_MyollnirBoltStart, BMagic_MyollnirGrowHold, Effect_Wait, BMagic_MyollnirBoltEnd};
 /* D_801F09B0 */
-static Callback s_BMagicMyollnirOrbStepHandlers[BMAGIC_MYOLLNIR_ORB_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicMyollnirOrbStepHandlers[BMAGIC_MYOLLNIR_ORB_STEP_COUNT] = {
     BMagic_MyollnirOrbStart, BMagic_MyollnirOrbWait, BMagic_MyollnirOrbCircle, BMagic_MyollnirOrbEnd};
 /* D_801F09C0 */
-static Callback s_BMagicMyollnirRingStepHandlers[BMAGIC_MYOLLNIR_RING_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicMyollnirRingStepHandlers[BMAGIC_MYOLLNIR_RING_STEP_COUNT] = {
     BMagic_MyollnirRingStart, BMagic_MyollnirRingGrow, BMagic_MyollnirRingCircle, BMagic_MyollnirRingEnd};

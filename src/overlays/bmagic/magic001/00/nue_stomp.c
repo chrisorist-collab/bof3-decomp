@@ -526,4 +526,5 @@ MATCH static void BMagic_NueStompJumpChildDrawShadow(void) {
 }
 
 /* D_801F04B4 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_NueStompChildRun, BMagic_NueStompJumpChildRun};

@@ -27,6 +27,7 @@ Boss055ScriptIds g_BossReactOverlayScripts ALIGNED(4) = {
     {0, 0, 0, 0, 4, 0, 0, 2, 0, 3}
 };
 /* D_800C184C */
+PORT(const)
 Callback g_BossHolocaustStepHandlers[BOSS_SUB_STEP_COUNT] = {Boss_InitHolocaustOverlay, Boss_WaitHolocaustOverlay,
                                                              Boss_EndHolocaustOverlay};
 /* D_800C1858 */

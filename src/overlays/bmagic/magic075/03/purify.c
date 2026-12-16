@@ -176,5 +176,6 @@ MATCH static void BMagic_PurifyDrawRing(s32 outer, s32 inner) {
 }
 
 /* D_801EF7A0 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_PurifyMoteTask, BMagic_PurifyMotePlace,
                                                                  BMagic_PurifyMoteEnd};

@@ -1,6 +1,7 @@
 #include "magic064_03.h"
 
 /* D_801F1394 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {Effect_ClearTimerNextStep, BMagic_WeretigerDimDown,
                                                                  BMagic_WeretigerDimWaitOwner, BMagic_WeretigerDimUp};
 

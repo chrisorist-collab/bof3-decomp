@@ -1,6 +1,7 @@
 #include "magic003_03.h"
 
 /* D_801F0B00 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_SuperComboHitImageUpdate};
 /* D_801F0B04 */
 u8      g_BMagicSuperComboHitCluts[BMAGIC_SUPER_COMBO_HIT_CLUT_COUNT] ALIGNED(4) = {0x00, 0x01, 0x01, 0x02, 0x03, 0x04,

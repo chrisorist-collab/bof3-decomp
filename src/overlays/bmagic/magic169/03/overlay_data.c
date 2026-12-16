@@ -1,6 +1,7 @@
 #include "magic169_03.h"
 
 /* D_801F041C */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_BenedictionRunStep};
 /* D_801F0420 */
 Callback g_BMagicBenedictionMemberModeHandlers[BMAGIC_BENEDICTION_MEMBER_MODE_COUNT] ALIGNED(4) = {

@@ -212,6 +212,7 @@ u8 g_BossLungeScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x00, 0x00, 0x04, 0x04, 0x03, 
 u16 g_BossLungeSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0x0601, 0xFFFF, 0xFFFF};
 
 /* D_800C2034 */
+PORT(const)
 Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitAnglerScript,     Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
     Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_RunLungeRetreatStep,
@@ -219,14 +220,17 @@ Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  Battle_EnemyReact};
 
 /* D_800C2064 */
-Callback g_BossStepHandlers[BOSS_STEP_COUNT]                   = {Boss_StartLungeAttack, Boss_StepLungeAttack};
+PORT(const) Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Boss_StartLungeAttack, Boss_StepLungeAttack};
 /* D_800C206C */
-Callback g_BossLungeRetreatStepHandlers[BOSS_PAIR_STEP_COUNT]  = {Boss_RetreatFromLunge, Boss_EndLungeAttack};
+PORT(const)
+Callback g_BossLungeRetreatStepHandlers[BOSS_PAIR_STEP_COUNT] = {Boss_RetreatFromLunge, Boss_EndLungeAttack};
 /* D_800C2074 */
+PORT(const)
 Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_EnemyScriptIdle1,
                                                                   Boss_SpawnCastOverlay};
 
 /* D_800C2080 */
+PORT(const)
 Callback g_BossSample5ModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitSample5Script,    Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
     Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_RunLungeRetreatStep,
@@ -234,8 +238,9 @@ Callback g_BossSample5ModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  Battle_EnemyReact};
 
 /* D_800C20B0 */
+PORT(const)
 Callback g_BossSample5ScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_EnemyScriptIdle1,
                                                                 Boss_SpawnCastOverlay};
 
 /* D_800C20BC */
-Callback g_BossCastOverlayModeHandlers[BOSS_SINGLE_STEP_COUNT] = {Boss_UpdateSubStep};
+PORT(const) Callback g_BossCastOverlayModeHandlers[BOSS_SINGLE_STEP_COUNT] = {Boss_UpdateSubStep};

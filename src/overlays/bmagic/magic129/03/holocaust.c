@@ -6,7 +6,7 @@
 typedef StepHandlers3 BMagicHolocaustStepHandlers;
 
 static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers;
-static Callback                          s_BMagicHolocaustBeamStepHandlers[BMAGIC_HOLOCAUST_BEAM_STEP_COUNT];
+static PORT(const) Callback s_BMagicHolocaustBeamStepHandlers[BMAGIC_HOLOCAUST_BEAM_STEP_COUNT];
 
 static void BMagic_HolocaustSlotUpdate(void);
 static void BMagic_HolocaustSparkDraw(void);
@@ -426,10 +426,10 @@ static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers = {
 };
 
 /* D_801F05B4 */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_HolocaustBeamUpdate};
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_HolocaustBeamUpdate};
 
 /* D_801F05B8 */
-static Callback s_BMagicHolocaustBeamStepHandlers[BMAGIC_HOLOCAUST_BEAM_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicHolocaustBeamStepHandlers[BMAGIC_HOLOCAUST_BEAM_STEP_COUNT] = {
     BMagic_HolocaustBeamAim,   Effect_CountUpTimerByTwoAndStep, BMagic_HolocaustBeamSpawnSparks,
     BMagic_HolocaustBeamEnd,   BMagic_HolocaustSparkUpdate,     BMagic_HolocaustSparkPlace,
     BMagic_HolocaustSparkRise, BMagic_HolocaustSparkEnd};

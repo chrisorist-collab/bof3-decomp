@@ -80,6 +80,7 @@ MATCH static void BMagic_LightningBoltRise(void) {
 #include "overlays/bmagic/shared/Effect_ReleaseTarget.inc.c"
 
 /* D_801F0340 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
     BMagic_LightningBoltUpdate, Effect_CountDownAndPickRandom, BMagic_LightningBoltRise, Effect_ReleaseTarget,
     Effect_CountDownByTwoAndEnd};

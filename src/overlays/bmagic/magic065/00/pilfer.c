@@ -196,4 +196,4 @@ static const BMagicPilferCloneStepHandlers s_BMagicPilferCloneStepHandlers = {
 s8 g_BMagicPilferOddsScale[BMAGIC_PILFER_ODDS_SCALE_COUNT] = {0, 1, 3, 6, 12, 16, 32, 32};
 
 /* D_801EF510 */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_PilferCloneTask};
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_PilferCloneTask};

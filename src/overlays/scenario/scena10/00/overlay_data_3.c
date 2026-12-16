@@ -20,6 +20,7 @@ Callback g_Scenario10TriggerHandlers[SCENARIO10_TRIGGER_HANDLER_COUNT] ALIGNED(4
 };
 
 /* D_801FE9B0 */
+PORT(const)
 Callback g_Scenario10RunHandlers[SCENARIO_10_RUN_HANDLER_COUNT] = {
     Scene_JoinPartyRyuAdultGarrNinaAdult,
     Party_LoadRyuMomo,
@@ -30,6 +31,7 @@ Callback g_Scenario10RunHandlers[SCENARIO_10_RUN_HANDLER_COUNT] = {
 };
 
 /* D_801FE9C8 */
+PORT(const)
 Callback g_Scenario10DispatchHandlers[SCENARIO_10_DISPATCH_HANDLER_COUNT] = {
     Party_RemoveMomo,
     Scene_RemoveMomo,

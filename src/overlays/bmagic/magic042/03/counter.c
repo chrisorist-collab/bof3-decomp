@@ -215,4 +215,4 @@ static const BMagicCounterFlareStepHandlers s_BMagicCounterFlareStepHandlers = {
 };
 
 /* D_801EFB70 */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_CounterFlareUpdate};
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_CounterFlareUpdate};

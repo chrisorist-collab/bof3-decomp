@@ -31,4 +31,5 @@ RGBU8 g_BMagicShieldRingTints[BMAGIC_SHIELD_RING_TINT_COUNT] ALIGNED(4) = {
     {5, 5, 1}
 };
 /* D_801F0EEC */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_ShieldBattlerUpdate};

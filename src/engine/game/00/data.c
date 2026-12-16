@@ -3270,7 +3270,7 @@ SlotSource g_GameGatherMemberStates[GAME_GATHER_MEMBER_STATE_COUNT] = {
 };
 
 /* D_801CD4C0 */
-Callback* g_ScenarioRunHandlers[SCENARIO_COUNT] = {
+PORT(const) Callback* PORT(const) g_ScenarioRunHandlers[SCENARIO_COUNT] = {
     g_Scenario00RunHandlers, g_Scenario01RunHandlers, g_Scenario02RunHandlers, g_Scenario03RunHandlers,
     g_Scenario04RunHandlers, g_Scenario05RunHandlers, g_Scenario06RunHandlers, g_Scenario07RunHandlers,
     g_Scenario08RunHandlers, g_Scenario09RunHandlers, g_Scenario10RunHandlers, g_Scenario11RunHandlers,
@@ -3278,7 +3278,7 @@ Callback* g_ScenarioRunHandlers[SCENARIO_COUNT] = {
     g_Scenario16RunHandlers, g_Scenario17RunHandlers, g_Scenario18RunHandlers, g_Scenario19RunHandlers};
 
 /* D_801CD510 */
-Callback* g_ScenarioDispatchHandlers[SCENARIO_COUNT] = {(Callback*)0,
+PORT(const) Callback* PORT(const) g_ScenarioDispatchHandlers[SCENARIO_COUNT] = {(PORT(const) Callback*)0,
                                                         g_Scenario01DispatchHandlers,
                                                         g_Scenario02DispatchHandlers,
                                                         g_Scenario03DispatchHandlers,

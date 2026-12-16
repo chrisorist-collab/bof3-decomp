@@ -15,10 +15,10 @@ typedef StepHandlers6 BMagicReviveStepHandlers;
 ASSERT_PSX_SIZE(BMagicReviveStepHandlers, 0x18);
 
 extern BMagicReviveStepHandlers g_BMagicReviveModeHandlers;
-extern Callback                 g_BMagicRevivePillarStepHandlers[BMAGIC_REVIVE_PILLAR_STEP_COUNT];
+extern PORT(const) Callback g_BMagicRevivePillarStepHandlers[BMAGIC_REVIVE_PILLAR_STEP_COUNT];
 /* The number of effects each type spawns. */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect             g_BMagicReviveEffects[BMAGIC_REVIVE_EFFECT_COUNT];
+extern BattleEffect g_BMagicReviveEffects[BMAGIC_REVIVE_EFFECT_COUNT];
 #define BMAGIC_EFFECT_SLOTS g_BMagicReviveEffects
 #define BMAGIC_EFFECT_COUNT 64
 

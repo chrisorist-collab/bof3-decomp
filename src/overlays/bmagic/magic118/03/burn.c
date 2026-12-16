@@ -6,7 +6,7 @@
 typedef StepHandlers5 BMagicBurnStepHandlers;
 
 static const BMagicBurnStepHandlers s_BMagicBurnStepHandlers;
-static Callback                     s_BMagicUpdateBurnSpritesModeHandlers[BMAGIC_UPDATE_BURN_SPRITES_MODE_COUNT];
+static PORT(const) Callback s_BMagicUpdateBurnSpritesModeHandlers[BMAGIC_UPDATE_BURN_SPRITES_MODE_COUNT];
 
 static void BMagic_DrawBurnFlameQuads(void);
 static void BMagic_DrawBurnFlameTris(void);
@@ -290,5 +290,5 @@ static const BMagicBurnStepHandlers s_BMagicBurnStepHandlers = {
 };
 
 /* D_801EFCD4 */
-static Callback s_BMagicUpdateBurnSpritesModeHandlers[BMAGIC_UPDATE_BURN_SPRITES_MODE_COUNT] = {
+static PORT(const) Callback s_BMagicUpdateBurnSpritesModeHandlers[BMAGIC_UPDATE_BURN_SPRITES_MODE_COUNT] = {
     BMagic_BurnFlameStart, BMagic_BurnFlameRise, BMagic_BurnFlameFade};

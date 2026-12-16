@@ -131,6 +131,7 @@ u16 g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFF
 u16 g_BossGolemSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1CD8 */
+PORT(const)
 Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitEnemyScript,
                                                         Battle_EnemyDoNothing,
                                                         Battle_EnemyRequestStance,
@@ -145,20 +146,24 @@ Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitEnemyScript,
                                                         Battle_EnemyReact};
 
 /* D_800C1D08 */
+PORT(const)
 Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
                                                 Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
                                                 Boss_StartDeath,        Battle_EnemyRunHPChange};
 
 /* D_800C1D20 */
+PORT(const)
 Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_EmitaiClearAction, Boss_DoNothing,
                                                                   Boss_EmitaiScriptIdle2};
 
 /* D_800C1D2C */
+PORT(const)
 Callback g_BossGolemModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitGolemScript,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1D5C */
+PORT(const)
 Callback g_BossGolemScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_GolemScriptIdle0, Boss_GolemScriptIdle1,
                                                               Boss_GolemScriptIdle2};

@@ -5,9 +5,9 @@
 #define BMAGIC_GEO_BREATH_RECORD_MODE_COUNT 1
 #define BMAGIC_GEO_BREATH_SPIRAL_STEP_COUNT 3
 
-static Callback s_BMagicGeoBreathChildStepHandlers[BMAGIC_GEO_BREATH_CHILD_STEP_COUNT];
-static Callback s_BMagicGeoBreathRecordModeHandlers[BMAGIC_GEO_BREATH_RECORD_MODE_COUNT];
-static Callback s_BMagicGeoBreathSpiralStepHandlers[BMAGIC_GEO_BREATH_SPIRAL_STEP_COUNT];
+static PORT(const) Callback s_BMagicGeoBreathChildStepHandlers[BMAGIC_GEO_BREATH_CHILD_STEP_COUNT];
+static PORT(const) Callback s_BMagicGeoBreathRecordModeHandlers[BMAGIC_GEO_BREATH_RECORD_MODE_COUNT];
+static PORT(const) Callback s_BMagicGeoBreathSpiralStepHandlers[BMAGIC_GEO_BREATH_SPIRAL_STEP_COUNT];
 
 #include "overlays/bmagic/shared/Effect_RunSlots.inc.c"
 
@@ -380,18 +380,19 @@ MATCH static void BMagic_GeoBreathRecordDraw(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801F06DC */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_GeoBreathChildUpdate};
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_GeoBreathChildUpdate};
 
 /* D_801F06E0 */
-static Callback s_BMagicGeoBreathChildStepHandlers[BMAGIC_GEO_BREATH_CHILD_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicGeoBreathChildStepHandlers[BMAGIC_GEO_BREATH_CHILD_STEP_COUNT] = {
     BMagic_GeoBreathChildStart, BMagic_GeoBreathChildSwirl,  BMagic_GeoBreathChildBurst,     BMagic_GeoBreathChildJolt,
     BMagic_GeoBreathChildQuake, BMagic_GeoBreathChildSettle, Effect_StepWhileTickUnderThree, BMagic_GeoBreathChildEnd};
 
 /* D_801F0700 */
-static Callback s_BMagicGeoBreathRecordModeHandlers[BMAGIC_GEO_BREATH_RECORD_MODE_COUNT] = {BMagic_GeoBreathRecordRun};
+static PORT(const) Callback s_BMagicGeoBreathRecordModeHandlers[BMAGIC_GEO_BREATH_RECORD_MODE_COUNT] = {
+    BMagic_GeoBreathRecordRun};
 
 /* D_801F0704 */
-static Callback s_BMagicGeoBreathSpiralStepHandlers[BMAGIC_GEO_BREATH_SPIRAL_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicGeoBreathSpiralStepHandlers[BMAGIC_GEO_BREATH_SPIRAL_STEP_COUNT] = {
     BMagic_GeoBreathRecordStart, BMagic_GeoBreathRecordSpiralFast, BMagic_GeoBreathRecordSpiralSlow};
 
 /* D_801F0710 */

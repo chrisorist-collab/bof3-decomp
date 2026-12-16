@@ -5,12 +5,14 @@ static void Scene_BandPart2OrbitFade(void);
 
 /* The state table Scene_UpdateEffectState dispatches through; the step tables follow, then the work pointer Scene_EffectBegin publishes. */
 /* D_801D2708 */
+PORT(const)
 Callback g_SceneBandEffectStates[SCE10EFF_BAND_EFFECT_STATES_COUNT] = {
     Scene_BandPart0Update,
     Scene_BandPart1Update,
     Scene_BandPart2Update,
 };
 /* D_801D2714 */
+PORT(const)
 Callback g_SceneBandPart0Steps[SCE10EFF_BAND_PART0_STEPS_COUNT] = {
     Scene_BandPart0Place,
     Scene_BandPart0Grow,
@@ -18,6 +20,7 @@ Callback g_SceneBandPart0Steps[SCE10EFF_BAND_PART0_STEPS_COUNT] = {
     Scene_BandPart0Fade,
 };
 /* D_801D2724 */
+PORT(const)
 Callback g_SceneBandPart1Steps[SCE10EFF_BAND_PART1_STEPS_COUNT] = {
     Scene_BandPart1Place,
     Scene_BandPart1Grow,
@@ -25,6 +28,7 @@ Callback g_SceneBandPart1Steps[SCE10EFF_BAND_PART1_STEPS_COUNT] = {
     Scene_BandPart1OrbitFade,
 };
 /* D_801D2734 */
+PORT(const)
 Callback g_SceneBandPart2Steps[SCE10EFF_BAND_PART2_STEPS_COUNT] = {
     Scene_BandPart2Place,
     Scene_BandPart2Grow,

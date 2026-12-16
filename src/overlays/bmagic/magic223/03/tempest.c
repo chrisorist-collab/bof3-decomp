@@ -248,6 +248,7 @@ MATCH static void BMagic_TempestGustDraw(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801EFC2C */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_TempestFlashUpdate, Effect_ArmCounterNextStep,
                                                                  Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo,
                                                                  Effect_TickOnTimerZero};

@@ -4,8 +4,8 @@
 #define BMAGIC_MAGIC_BALL_CORE_STEP_COUNT  5
 #define BMAGIC_MAGIC_BALL_TRAIL_STEP_COUNT 3
 
-static Callback s_BMagicMagicBallCoreStepHandlers[BMAGIC_MAGIC_BALL_CORE_STEP_COUNT];
-static Callback s_BMagicMagicBallTrailStepHandlers[BMAGIC_MAGIC_BALL_TRAIL_STEP_COUNT];
+static PORT(const) Callback s_BMagicMagicBallCoreStepHandlers[BMAGIC_MAGIC_BALL_CORE_STEP_COUNT];
+static PORT(const) Callback s_BMagicMagicBallTrailStepHandlers[BMAGIC_MAGIC_BALL_TRAIL_STEP_COUNT];
 
 static void BMagic_MagicBallInit(void);
 static void BMagic_MagicBallDrawBoltWide(s32 angle, s32 spread);
@@ -467,15 +467,16 @@ MATCH static void BMagic_MagicBallDrawTrail(void) {
 }
 
 /* D_801F0B74 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_MagicBallCoreUpdate,
                                                                  BMagic_MagicBallTrailUpdate};
 
 /* D_801F0B7C */
-static Callback s_BMagicMagicBallCoreStepHandlers[BMAGIC_MAGIC_BALL_CORE_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicMagicBallCoreStepHandlers[BMAGIC_MAGIC_BALL_CORE_STEP_COUNT] = {
     BMagic_MagicBallCorePlace, BMagic_MagicBallCoreFly, BMagic_MagicBallCoreBurst, BMagic_MagicBallCoreFade,
     Effect_TickOnTimerZero};
 /* D_801F0B90 */
-static Callback s_BMagicMagicBallTrailStepHandlers[BMAGIC_MAGIC_BALL_TRAIL_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicMagicBallTrailStepHandlers[BMAGIC_MAGIC_BALL_TRAIL_STEP_COUNT] = {
     BMagic_MagicBallTrailPlace, BMagic_MagicBallTrailFly, Effect_TickOnTimerNegative};
 
 /* D_801F0B9C */

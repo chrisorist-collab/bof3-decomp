@@ -4,8 +4,8 @@
 #define BMAGIC_SILENCE_ORBIT_STEP_COUNT 4
 #define BMAGIC_SILENCE_RISE_STEP_COUNT  2
 
-static Callback s_BMagicSilenceOrbitStepHandlers[BMAGIC_SILENCE_ORBIT_STEP_COUNT];
-static Callback s_BMagicSilenceRiseStepHandlers[BMAGIC_SILENCE_RISE_STEP_COUNT];
+static PORT(const) Callback s_BMagicSilenceOrbitStepHandlers[BMAGIC_SILENCE_ORBIT_STEP_COUNT];
+static PORT(const) Callback s_BMagicSilenceRiseStepHandlers[BMAGIC_SILENCE_RISE_STEP_COUNT];
 
 static void BMagic_SilenceDrawColumn(s32 phase);
 /* func_801EFF50 */
@@ -447,11 +447,11 @@ MATCH static void BMagic_SilenceDrawTriangle(void) {
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
 /* D_801F0530 */
-static Callback s_BMagicSilenceOrbitStepHandlers[BMAGIC_SILENCE_ORBIT_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicSilenceOrbitStepHandlers[BMAGIC_SILENCE_ORBIT_STEP_COUNT] = {
     BMagic_SilenceOrbitStart, BMagic_SilenceOrbitSpin, BMagic_SilenceOrbitWait, BMagic_SilenceOrbitEnd};
 /* D_801F0540 */
-static Callback s_BMagicSilenceRiseStepHandlers[BMAGIC_SILENCE_RISE_STEP_COUNT] = {BMagic_SilenceRiseStart,
-                                                                                   BMagic_SilenceTriangleRise};
+static PORT(const) Callback s_BMagicSilenceRiseStepHandlers[BMAGIC_SILENCE_RISE_STEP_COUNT] = {
+    BMagic_SilenceRiseStart, BMagic_SilenceTriangleRise};
 
 /* D_801F0548 */
 u8 g_BMagicSilenceRadiusScales[BMAGIC_SILENCE_RADIUS_SCALE_COUNT] = {6, 4, 3, 2};

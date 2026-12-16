@@ -1,6 +1,7 @@
 #include "scena08_00.h"
 
 /* D_801FE970 */
+PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_ModeIdle,      (Callback)Scene_RunAdultAwakening, (Callback)Scene_EnterDaunaMine,
     (Callback)Scene_RunMineDragon, (Callback)Scene_RunMineWages,      (Callback)Scene_RunMineDeparture,
@@ -18,6 +19,7 @@ SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) =
 };
 
 /* D_801FE9CC */
+PORT(const)
 Callback g_Scenario08RunHandlers[SCENARIO_08_RUN_HANDLER_COUNT] = {
     Scene_SetPartyWhelp,
     Scene_SetPartyRyuAdult,
@@ -29,6 +31,7 @@ Callback g_Scenario08RunHandlers[SCENARIO_08_RUN_HANDLER_COUNT] = {
 };
 
 /* D_801FE9E8 */
+PORT(const)
 Callback g_Scenario08DispatchHandlers[SCENARIO_08_DISPATCH_HANDLER_COUNT] = {
     Party_RemoveGarr,
 };

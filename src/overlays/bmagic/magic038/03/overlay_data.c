@@ -1,6 +1,7 @@
 #include "magic038_03.h"
 
 /* D_801EF9A4 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_WAR_SHOUT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_WarShoutMoteUpdate,
                                                                                (Callback)BMagic_WarShoutSlotUpdate};
 /* D_801EF9AC */

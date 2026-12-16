@@ -3,7 +3,7 @@
 
 #define BMAGIC_NOTING_QUAD_STEP_COUNT 3
 
-static Callback g_BMagicNotingQuadStepHandlers[BMAGIC_NOTING_QUAD_STEP_COUNT];
+static PORT(const) Callback g_BMagicNotingQuadStepHandlers[BMAGIC_NOTING_QUAD_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -86,5 +86,5 @@ MATCH static void Effect_CountDownTimer(void) {
 }
 
 /* D_801EF418 */
-static Callback g_BMagicNotingQuadStepHandlers[BMAGIC_NOTING_QUAD_STEP_COUNT] = {
+static PORT(const) Callback g_BMagicNotingQuadStepHandlers[BMAGIC_NOTING_QUAD_STEP_COUNT] = {
     BMagic_NotingQuadPlace, Effect_CountUpTimersByTwoNextStep, Effect_CountDownTimer};

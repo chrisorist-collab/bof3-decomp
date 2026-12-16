@@ -1,9 +1,10 @@
 #include "magic223_03.h"
 
 /* D_801EFC40 */
-Callback g_BMagicTempestGustModeHandlers[BMAGIC_TEMPEST_GUST_MODE_COUNT] = {BMagic_TempestGustStep};
+PORT(const) Callback g_BMagicTempestGustModeHandlers[BMAGIC_TEMPEST_GUST_MODE_COUNT] = {BMagic_TempestGustStep};
 
 /* D_801EFC44 */
+PORT(const)
 Callback g_BMagicTempestGustStepHandlers[BMAGIC_TEMPEST_GUST_STEP_COUNT] = {
     BMagic_TempestGustLaunch, BMagic_TempestGustDrift, BMagic_TempestGustSweep};
 

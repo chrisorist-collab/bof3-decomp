@@ -1,9 +1,11 @@
 #include "scena15_00.h"
 
 /* D_801FE66C */
+PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
 
 /* D_801FE678 */
+PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {
     Scene_ModeIdle,         Scene_RunDesertGuide,      Scene_RunSampleFight, Scene_RunStationVisions,
     Scene_CharacterSwapRun, Scene_TeepoMyriaFightsRun, Scene_RunMyriaBattle};

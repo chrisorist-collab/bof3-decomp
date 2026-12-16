@@ -8,7 +8,7 @@ static void BMagic_FrostRingDraw(void);
 /* func_801EF710 */
 static void BMagic_FrostDrawStarburst(void);
 
-static Callback s_BMagicFrostRingTaskModeHandlers[BMAGIC_FROST_RING_TASK_MODE_COUNT];
+static PORT(const) Callback s_BMagicFrostRingTaskModeHandlers[BMAGIC_FROST_RING_TASK_MODE_COUNT];
 
 static void BMagic_FrostWait(void);
 static void BMagic_FrostStart(void);
@@ -264,5 +264,5 @@ MATCH static void BMagic_FrostDrawStarburst(void) {
 }
 
 /* D_801EF988 */
-static Callback s_BMagicFrostRingTaskModeHandlers[BMAGIC_FROST_RING_TASK_MODE_COUNT] = {
+static PORT(const) Callback s_BMagicFrostRingTaskModeHandlers[BMAGIC_FROST_RING_TASK_MODE_COUNT] = {
     BMagic_FrostRingHit, BMagic_FrostRingGrow, BMagic_FrostRingSpin, BMagic_FrostRingFade};

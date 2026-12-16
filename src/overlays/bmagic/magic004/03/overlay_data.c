@@ -22,9 +22,11 @@ u8 g_BMagicElementalStrikePlaceStepHandlers[BMAGIC_ELEMENTAL_STRIKE_PLACE_STEP_C
 u16 g_BMagicElementalStrikeHitCues[BMAGIC_ELEMENTAL_STRIKE_HIT_CUE_COUNT] ALIGNED(4) = {
     0x0101, 0x0101, 0x0000, 0x0101, 0x0102, 0x0101, 0x0101, 0x0102, 0x0000, 0x0000, 0x0000, 0x0000};
 /* D_801EFE58 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_ElementalStrikeCopyUpdate,
                                                                             (Callback)BMagic_UpdateStep};
 /* D_801EFE60 */
+PORT(const)
 Callback BMagic_StepHandlers[BMAGIC_STEP_COUNT] ALIGNED(4) = {(Callback)Effect_StepWhileTickUnderTwo,
                                                               (Callback)BMagic_ElementalStrikePlaceAtActor,
                                                               (Callback)BMagic_ElementalStrikeBurst};

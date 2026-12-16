@@ -1,6 +1,7 @@
 #include "scena09_00.h"
 
 /* D_801FE3EC */
+PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_ModeIdle,           (Callback)Scene_RunEygnockRoad,   (Callback)Scene_RunPlantArrival,
     (Callback)Scene_RunYggdrasilMeet,   (Callback)Scene_RunPlantSwitches, (Callback)Scene_RunPlantTalk,
@@ -45,6 +46,7 @@ s8 (*g_SceneTriggerHandlers[SCENA09_TRIGGER_HANDLERS_COUNT])(void) ALIGNED(4) = 
 };
 
 /* D_801FE4F4 */
+PORT(const)
 Callback g_Scenario09RunHandlers[SCENARIO_09_RUN_HANDLER_COUNT] = {
     Scene_JoinAdultNinaWithGarr, Scene_JoinGarrWithAdultNina,
     Scene_JoinAdultNinaMomo,     Scene_JoinMomo,
@@ -56,6 +58,7 @@ Callback g_Scenario09RunHandlers[SCENARIO_09_RUN_HANDLER_COUNT] = {
 };
 
 /* D_801FE52C */
+PORT(const)
 Callback g_Scenario09DispatchHandlers[SCENARIO_09_DISPATCH_HANDLER_COUNT] = {
     Scene_RemoveRei,
     Scene_RemoveReiGarr,

@@ -632,6 +632,7 @@ u16 g_BossBeydEnemyActions[BOSS_ENEMY_ACTION_COUNT] = {0x0600, 0x0600, 0x0601, 0
 u16 g_BossZigSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0602, 0x0602, 0x0603, 0x0603};
 
 /* D_800C319C */
+PORT(const)
 Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitEnemyScript,
                                                         Battle_EnemyDoNothing,
                                                         Battle_EnemyRequestStance,
@@ -646,47 +647,56 @@ Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitEnemyScript,
                                                         Battle_EnemyReact};
 
 /* D_800C31CC */
+PORT(const)
 Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
                                                 Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
                                                 Boss_StartDeath,        Battle_EnemyRunHPChange};
 
 /* D_800C31E4 */
+PORT(const)
 Callback g_BossBeydEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_BeydForceAttack, Boss_DoNothing,
                                                                       Boss_BeydShowActorEntry};
 
 /* D_800C31F0 */
+PORT(const)
 Callback g_BossBeydDuelModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitBeydDuelScript,     Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunBeydDuelHitStep,   Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C3220 */
+PORT(const)
 Callback g_BossBeydDuelHitStepHandlers[BOSS_HIT_STEP_COUNT] = {Battle_EnemyEnterStep1,  Battle_EnemyUpdateDamage,
                                                                Battle_EnemyEnterStep1,  Battle_EnemyUpdateRecoil,
                                                                Boss_StartBeydDuelDeath, Battle_EnemyRunHPChange};
 
 /* D_800C3238 */
+PORT(const)
 Callback g_BossBeydDuelScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_BeydSelectTarget, Boss_BeydDuelScriptIdle1,
                                                                  Boss_BeydDuelScriptIdle2};
 
 /* D_800C3244 */
+PORT(const)
 Callback g_BossZigModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitZigScript,          Battle_EnemyDoNothing,     Boss_ZigPickEnemyScript, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Boss_RunZigStrikeStep,     Boss_RunZigHitStep,      Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,   Battle_EnemyReact};
 
 /* D_800C3274 */
-Callback g_BossZigStrikeStepHandlers[BOSS_PAIR_STEP_COUNT] = {Boss_ZigWaitAttackSE, Boss_ZigApplyHit};
+PORT(const) Callback g_BossZigStrikeStepHandlers[BOSS_PAIR_STEP_COUNT] = {Boss_ZigWaitAttackSE, Boss_ZigApplyHit};
 
 /* D_800C327C */
+PORT(const)
 Callback g_BossZigHitStepHandlers[BOSS_HIT_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
                                                           Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
                                                           Boss_StartZigDeath,     Battle_EnemyRunHPChange};
 
 /* D_800C3294 */
-Callback g_BossZigScriptHandlers[BOSS_SCRIPT_MODE_COUNT]     = {Boss_ZigSelectTarget, Boss_MarkZigStruck,
-                                                                Boss_ZigScriptIdle2};
+PORT(const)
+Callback g_BossZigScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_ZigSelectTarget, Boss_MarkZigStruck,
+                                                            Boss_ZigScriptIdle2};
 /* D_800C32A0 */
+PORT(const)
 Callback g_BossTurnCounterModeHandlers[BOSS_PAIR_STEP_COUNT] = {Boss_BeydWaitPanel, Boss_BeydDrawTurnCounter};
 
 /* D_800C32A8 */

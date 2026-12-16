@@ -21,7 +21,7 @@ void Effect_CountDownTimerStep(void);
 void Effect_StepWhileTickUnderThree(void);
 void Effect_TickOnTimerZero(void);
 
-extern Callback g_BMagicRagnarokRingStepHandlers[BMAGIC_RAGNAROK_RING_STEP_COUNT];
+extern PORT(const) Callback g_BMagicRagnarokRingStepHandlers[BMAGIC_RAGNAROK_RING_STEP_COUNT];
 
 void BMagic_RagnarokStart(void);
 void BMagic_RagnarokWaitChildren(void);

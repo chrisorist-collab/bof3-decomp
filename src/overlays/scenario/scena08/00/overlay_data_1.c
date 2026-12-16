@@ -1,9 +1,11 @@
 #include "scena08_00.h"
 
 /* D_801FE894 */
+PORT(const)
 Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] ALIGNED(4) = {
     (Callback)Scene_BillboardEmitterInit, (Callback)Scene_BillboardEmitterRun, (Callback)Scene_BillboardEmitterEnd};
 /* D_801FE8A0 */
+PORT(const)
 Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_SparkleStart,       (Callback)Scene_SparkleGrow,
     (Callback)Scene_SparkleWait,        (Callback)Scene_SparkleShrink,
@@ -12,9 +14,10 @@ Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_SmallSparkleWait,   (Callback)Scene_SmallSparkleRingTighten,
     (Callback)Scene_StartRippleDisc,    (Callback)Scene_SparkleRingShrink};
 /* D_801FE8D0 */
-Callback g_SceneBillboardModes[SCENA08_BILLBOARD_MODES_COUNT] ALIGNED(4)     = {(Callback)Scene_RunActorStep,
-                                                                                (Callback)Scene_StepSweepTrail};
+Callback g_SceneBillboardModes[SCENA08_BILLBOARD_MODES_COUNT] ALIGNED(4) = {(Callback)Scene_RunActorStep,
+                                                                            (Callback)Scene_StepSweepTrail};
 /* D_801FE8D8 */
+PORT(const)
 Callback g_SceneActorStepHandlers[SCENE_ACTOR_STEP_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_SparkEmitterInit, (Callback)Scene_SparkEmitterRun, (Callback)Scene_SparkEmitterEnd};
 /* D_801FE8E4 */

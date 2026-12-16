@@ -432,9 +432,11 @@ MATCH static void Scene_ModeIdleSlot12(void) {
 }
 
 /* D_801FD5DC */
+PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_InitContestChapter, Scene_ModeEnterArea,
                                                             Scene_ModeRun};
 /* D_801FD5E8 */
+PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {
     Scene_ModeIdle,         Scene_RunCafeVisit,         Scene_ModeIdleSlot2,
     Scene_ModeIdleSlot3,    Scene_RunDumpBattle,        Scene_RunPecoBirth,

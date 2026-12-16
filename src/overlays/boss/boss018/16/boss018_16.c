@@ -522,36 +522,43 @@ u16 g_BossPatrioSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0602, 0x0602, 0xFFFF, 0xFF
 u16 g_BossDodaiSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C2CAC */
+PORT(const)
 Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitClawScript,         Boss_EndEntrance,          Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2CDC */
+PORT(const)
 Callback g_BossClawScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_RedirectClawTarget, Boss_DoNothing,
                                                              Boss_ClawScriptIdle2};
 
 /* D_800C2CE8 */
+PORT(const)
 Callback g_BossCawerModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitCawerScript,        Boss_EndCawerEntrance,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2D18 */
+PORT(const)
 Callback g_BossCawerScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_RedirectCawerTarget, Boss_CawerScriptIdle1,
                                                               Boss_CawerScriptIdle2};
 
 /* D_800C2D24 */
+PORT(const)
 Callback g_BossPatrioModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitPatrioScript,       Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2D54 */
+PORT(const)
 Callback g_BossPatrioScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_RedirectPatrioTarget, Boss_PatrioScriptIdle1,
                                                                Boss_PatrioScriptIdle2};
 
 /* D_800C2D60 */
+PORT(const)
 Callback g_BossDodaiModeHandlers[BOSS018_DODAI_MODE_COUNT] = {
     Boss_InitDodaiScript,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunDodaiHitStep,      Battle_EnemyUpdateCast,
@@ -559,14 +566,17 @@ Callback g_BossDodaiModeHandlers[BOSS018_DODAI_MODE_COUNT] = {
     Boss_RunDodaiShakeStep};
 
 /* D_800C2D94 */
+PORT(const)
 Callback g_BossDodaiHitStepHandlers[BOSS_HIT_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
                                                             Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
                                                             Boss_CollapseDodai,     Battle_EnemyRunHPChange};
 
 /* D_800C2DAC */
+PORT(const)
 Callback g_BossDodaiShakeStepHandlers[BOSS_SUB_STEP_COUNT] = {Boss_ShakeDodai, Boss_DodaiShakeStepIdle1,
                                                               Boss_DodaiShakeStepIdle2};
 /* D_800C2DB8 */
+PORT(const)
 Callback g_BossDodaiScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_ClearAction, Boss_PlayDodaiHitSE,
                                                               Boss_DodaiScriptIdle2};
 

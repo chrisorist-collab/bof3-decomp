@@ -25,7 +25,7 @@ extern u8    g_BMagicElementalStrikePlaceStepHandlers[BMAGIC_ELEMENTAL_STRIKE_PL
 extern u16   g_BMagicElementalStrikeHitCues[BMAGIC_ELEMENTAL_STRIKE_HIT_CUE_COUNT];
 
 /* D_801EFE60 */
-extern Callback BMagic_StepHandlers[BMAGIC_STEP_COUNT];
+extern PORT(const) Callback BMagic_StepHandlers[BMAGIC_STEP_COUNT];
 
 void Effect_LowerTickerStepOnReady(void);
 void Effect_SetDuration(void);

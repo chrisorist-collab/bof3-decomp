@@ -255,6 +255,7 @@ MATCH void Scene_ModeIdle(void) {
 }
 
 /* D_801FAEC0 */
+PORT(const)
 Callback g_SceneEntityTypeHandlers[SCENA11_ENTITY_TYPE_HANDLERS_COUNT] = {Scene_BoatSwayInit, Scene_BoatSwayRight,
                                                                           Scene_BoatSwayLeft};
 
@@ -272,8 +273,10 @@ ScenarioHandlers g_Scenario11Handlers = {
 };
 
 /* D_801FAEF0 */
+PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
 /* D_801FAEFC */
+PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {
     Scene_ModeIdle, Scene_RunBoatVoyage, Scene_RunBoatArrival, Scene_ShisuIngredientsRun, Scene_IngredientHuntRun,
     Scene_CafeRun,  Scene_RunParchShisu, Scene_ModeIdleSlot7,  Scene_RunMarinerVoyage,    Scene_RunVoyageEnd};

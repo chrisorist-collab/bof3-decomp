@@ -1,6 +1,7 @@
 #include "scena07_00.h"
 
 /* D_801FDE1C */
+PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_ModeIdle,         (Callback)Scene_RunDolphinIntro,
     (Callback)Scene_RunDolphinBattle, (Callback)Scene_FairyVillageDolphinRun,
@@ -57,12 +58,14 @@ Callback g_ScenePositionDispatch[SCENA07_POSITION_DISPATCH_COUNT] ALIGNED(4) = {
 };
 
 /* D_801FDFAC */
+PORT(const)
 Callback g_Scenario07RunHandlers[SCENARIO_07_RUN_HANDLER_COUNT] = {
     Scene_SetPartyRyuYoungNinaYoungMomo,
     Scene_SetPartyRyuYoungNinaYoungGarr,
 };
 
 /* D_801FDFB4 */
+PORT(const)
 Callback g_Scenario07DispatchHandlers[SCENARIO_07_DISPATCH_HANDLER_COUNT] = {
     Party_RemoveThirdMember,
     Party_RemoveCompanions,

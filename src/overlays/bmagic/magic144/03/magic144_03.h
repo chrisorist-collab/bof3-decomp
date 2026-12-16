@@ -26,7 +26,7 @@ typedef enum BMagicWallOfFireSlotMode {
 } BMagicWallOfFireSlotMode;
 
 /* D_801F04D4 */
-extern Callback g_BMagicWallOfFireTargetStepHandlers[BMAGIC_WALL_OF_FIRE_TARGET_STEP_COUNT];
+extern PORT(const) Callback g_BMagicWallOfFireTargetStepHandlers[BMAGIC_WALL_OF_FIRE_TARGET_STEP_COUNT];
 
 /* D_801F04FC */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */

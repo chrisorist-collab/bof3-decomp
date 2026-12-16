@@ -191,6 +191,7 @@ u8* g_BossAmalgamPaletteAnimation[BOSS012_PALETTE_ANIM_COUNT] = {
     (u8*)&g_BossAmalgamEnemyActions[4], (u8*)&g_BossAmalgamEnemyActions[22], (u8*)&g_BossAmalgamEnemyActions[4],
     (u8*)&g_BossAmalgamEnemyActions[22]};
 /* D_800C1E74 */
+PORT(const)
 Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_AmalgamInitEnemyScript,
                                                         Battle_EnemyDoNothing,
                                                         Battle_EnemyRequestStance,
@@ -204,12 +205,15 @@ Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_AmalgamInitEnemyScr
                                                         Battle_EnemyDoNothing,
                                                         Battle_EnemyReact};
 /* D_800C1EA4 */
-Callback g_BossStepHandlers[BOSS_STEP_COUNT]         = {Battle_EnemyEnterStep1,      Battle_EnemyUpdateDamage,
-                                                        Battle_EnemyEnterStep1,      Battle_EnemyUpdateRecoil,
-                                                        Boss_AmalgamUpdateDeathStep, Battle_EnemyRunHPChange};
+PORT(const)
+Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Battle_EnemyEnterStep1,      Battle_EnemyUpdateDamage,
+                                                Battle_EnemyEnterStep1,      Battle_EnemyUpdateRecoil,
+                                                Boss_AmalgamUpdateDeathStep, Battle_EnemyRunHPChange};
 /* D_800C1EBC */
+PORT(const)
 Callback g_BossAmalgamDeathStepHandlers[BOSS012_DEATH_STEP_COUNT] = {Boss_AmalgamDeathWait, Boss_AmalgamDeathStart,
                                                                      Boss_AmalgamDeathWipe, Boss_AmalgamDeathEnd};
 /* D_800C1ECC */
-Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT]    = {Boss_DoNothing, Boss_AmalgamScriptIdle1,
-                                                                     Boss_AmalgamScriptIdle2};
+PORT(const)
+Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_AmalgamScriptIdle1,
+                                                                  Boss_AmalgamScriptIdle2};

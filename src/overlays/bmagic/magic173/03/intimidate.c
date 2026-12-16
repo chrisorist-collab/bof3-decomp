@@ -4,8 +4,8 @@
 #define BMAGIC_INTIMIDATE_STREAK_STEP_COUNT 4
 #define BMAGIC_INTIMIDATE_IMPACT_STEP_COUNT 4
 
-static Callback s_BMagicIntimidateStreakStepHandlers[BMAGIC_INTIMIDATE_STREAK_STEP_COUNT];
-static Callback s_BMagicIntimidateImpactStepHandlers[BMAGIC_INTIMIDATE_IMPACT_STEP_COUNT];
+static PORT(const) Callback s_BMagicIntimidateStreakStepHandlers[BMAGIC_INTIMIDATE_STREAK_STEP_COUNT];
+static PORT(const) Callback s_BMagicIntimidateImpactStepHandlers[BMAGIC_INTIMIDATE_IMPACT_STEP_COUNT];
 
 static void BMagic_IntimidateInit(void);
 static void BMagic_IntimidateDrawStreakNarrow(void);
@@ -463,10 +463,10 @@ MATCH static void BMagic_IntimidateDrawImpactBurst(void) {
 }
 
 /* D_801F0990 */
-static Callback s_BMagicIntimidateStreakStepHandlers[BMAGIC_INTIMIDATE_STREAK_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicIntimidateStreakStepHandlers[BMAGIC_INTIMIDATE_STREAK_STEP_COUNT] = {
     BMagic_IntimidateStreakPlace, BMagic_IntimidateStreakFly, BMagic_IntimidateStreakSlide, Effect_EndTrail};
 /* D_801F09A0 */
-static Callback s_BMagicIntimidateImpactStepHandlers[BMAGIC_INTIMIDATE_IMPACT_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicIntimidateImpactStepHandlers[BMAGIC_INTIMIDATE_IMPACT_STEP_COUNT] = {
     BMagic_IntimidateImpactPlace, BMagic_IntimidateImpactRise, BMagic_IntimidateImpactPlay, Effect_TickOnTimerZero};
 
 /* D_801F09B0 */

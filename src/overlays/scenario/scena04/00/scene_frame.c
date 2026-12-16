@@ -972,11 +972,13 @@ MATCH void Scene_RunTowerVisit(void) {
 }
 
 /* D_801FA180 */
+PORT(const)
 Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] = {Scene_InitLaserBox,   Scene_ExpandLaserBox,
                                                                Scene_HoldLaserBox,   Scene_FadeLaserBox,
                                                                Scene_LingerLaserBox, Scene_ClearActor};
 
 /* D_801FA198 */
+PORT(const)
 Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] = {Scene_InitPlumePath, Scene_PathSpawnParticles,
                                                                      Scene_ClearPlumePath};
 
@@ -986,6 +988,7 @@ s32 g_ScenePlumeOffsetsX[SCENA04_PLUME_OFFSETS_X_COUNT] = {65536, -65536, 0, 0, 
 s32 g_ScenePlumeOffsetsY[SCENA04_PLUME_OFFSETS_Y_COUNT] = {0, 0, 65536, -65536, 65536, 65536, -65536, -65536};
 
 /* D_801FA1E4 */
+PORT(const)
 Callback g_SceneSmokeHandlers[SCENA04_SMOKE_HANDLERS_COUNT] = {Scene_InitRocketSmoke, Scene_EmitRocketSmoke,
                                                                Scene_BurstRocketSmoke};
 
@@ -995,10 +998,12 @@ ScenarioHandlers g_Scenario04Handlers = {
 };
 
 /* D_801FA204 */
+PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_InitTowerChapter, Scene_MomoTowerHandOver,
                                                             Scene_ModeRun};
 
 /* D_801FA210 */
+PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {Scene_ModeIdle, Scene_RunTowerVisit, Scene_RunRocketLaunch};
 
 /* D_801FA21C */

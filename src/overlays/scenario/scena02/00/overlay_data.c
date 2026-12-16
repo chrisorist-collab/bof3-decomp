@@ -11,6 +11,7 @@ ScenarioHandlers g_Scenario02Handlers ALIGNED(4)                       = {
 Callback g_SceneManorFrameHandlers[SCENA02_MANOR_FRAME_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Scene_InitManorChapter, (Callback)Scene_ModeEnterArea, (Callback)Scene_ModeRun};
 /* D_801FE294 */
+PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_CheckCourtyardGuards, (Callback)Scene_ModeIdle,
     (Callback)Scene_RunManorApproach,     (Callback)Scene_ModeIdleSlot3,
@@ -45,11 +46,13 @@ SceneActorCallback g_SceneManorActorHandlers[SCENA02_MANOR_ACTOR_HANDLERS_COUNT]
 };
 
 /* D_801FE370 */
+PORT(const)
 Callback g_Scenario02RunHandlers[SCENARIO_02_RUN_HANDLER_COUNT] = {
     Party_JoinRei,
 };
 
 /* D_801FE374 */
+PORT(const)
 Callback g_Scenario02DispatchHandlers[SCENARIO_02_DISPATCH_HANDLER_COUNT] = {
     Scene_RemoveRei,
     Scene_RemoveReiTeepo,

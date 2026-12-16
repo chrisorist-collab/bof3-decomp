@@ -376,6 +376,7 @@ MATCH static void BMagic_DragonBreathDrawRightBolt(u8 count) {
 }
 
 /* D_801F0C38 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
     BMagic_UpdateDragonBreath,   BMagic_DragonBreathBeamAim,    BMagic_DragonBreathBeamWiden,
     BMagic_DragonBreathBeamHit,  Effect_CountUpWorkByteAndStep, BMagic_DragonBreathBeamHold,

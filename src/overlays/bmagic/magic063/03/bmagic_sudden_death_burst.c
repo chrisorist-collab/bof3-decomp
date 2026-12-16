@@ -79,6 +79,7 @@ MATCH void BMagic_SuddenDeathMoteDraw(void) {
 }
 
 /* D_801F040C */
+PORT(const)
 Callback g_BMagicSuddenDeathBurstStepHandlers[BMAGIC_SUDDEN_DEATH_BURST_STEP_COUNT] = {
     Effect_StartOrbit, BMagic_SuddenDeathBurstClose, Effect_StepOrbit, BMagic_SuddenDeathBurstEnd};
 

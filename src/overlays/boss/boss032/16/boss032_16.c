@@ -79,11 +79,12 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* D_800C1C2C */
-u8       g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]  = {0x00, 0x80, 0x02, 0x82, 0x04, 0x84,
-                                                        0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
+u8  g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]  = {0x00, 0x80, 0x02, 0x82, 0x04, 0x84,
+                                                   0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
 /* D_800C1C38 */
-u16      g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 /* D_800C1C40 */
+PORT(const)
 Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitEnemyAction,
                                                         Battle_EnemyDoNothing,
                                                         Battle_EnemyRequestStance,
@@ -97,10 +98,12 @@ Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitEnemyAction,
                                                         Battle_EnemyDoNothing,
                                                         Battle_EnemyReact};
 /* D_800C1C70 */
-Callback g_BossStepHandlers[BOSS_STEP_COUNT]         = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
-                                                        Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
-                                                        Boss_StartDeath,        Battle_EnemyRunHPChange};
+PORT(const)
+Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
+                                                Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
+                                                Boss_StartDeath,        Battle_EnemyRunHPChange};
 
 /* D_800C1C88 */
+PORT(const)
 Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_EnemyScriptIdle1,
                                                                   Boss_EnemyScriptIdle2};

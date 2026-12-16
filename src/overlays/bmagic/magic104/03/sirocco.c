@@ -4,8 +4,8 @@
 #define BMAGIC_SIROCCO_WHIRL_STEP_COUNT 4
 #define BMAGIC_SIROCCO_BURST_STEP_COUNT 2
 
-static Callback s_BMagicSiroccoWhirlStepHandlers[BMAGIC_SIROCCO_WHIRL_STEP_COUNT];
-static Callback s_BMagicSiroccoBurstStepHandlers[BMAGIC_SIROCCO_BURST_STEP_COUNT];
+static PORT(const) Callback s_BMagicSiroccoWhirlStepHandlers[BMAGIC_SIROCCO_WHIRL_STEP_COUNT];
+static PORT(const) Callback s_BMagicSiroccoBurstStepHandlers[BMAGIC_SIROCCO_BURST_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 
@@ -471,8 +471,8 @@ MATCH static void BMagic_SiroccoDrawSphere(void) {
 }
 
 /* D_801F08F0 */
-static Callback s_BMagicSiroccoWhirlStepHandlers[BMAGIC_SIROCCO_WHIRL_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicSiroccoWhirlStepHandlers[BMAGIC_SIROCCO_WHIRL_STEP_COUNT] = {
     BMagic_SiroccoWhirlWait, BMagic_SiroccoWhirlGrow, BMagic_SiroccoWhirlSpin, BMagic_SiroccoWhirlEnd};
 /* D_801F0900 */
-static Callback s_BMagicSiroccoBurstStepHandlers[BMAGIC_SIROCCO_BURST_STEP_COUNT] = {BMagic_SiroccoBurstDelay,
-                                                                                     BMagic_SiroccoBurstDrop};
+static PORT(const) Callback s_BMagicSiroccoBurstStepHandlers[BMAGIC_SIROCCO_BURST_STEP_COUNT] = {
+    BMagic_SiroccoBurstDelay, BMagic_SiroccoBurstDrop};

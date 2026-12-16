@@ -585,11 +585,11 @@ extern PORT(const) Callback g_GameGatherModeHandlers[GAME_GATHER_MODE_COUNT];
 #define SCENARIO_COUNT 20 /* SCENA00 to SCENA19 */
 
 /* D_801CD4C0 */
-extern Callback* g_ScenarioRunHandlers[SCENARIO_COUNT];
+extern PORT(const) Callback* PORT(const) g_ScenarioRunHandlers[SCENARIO_COUNT];
 /* D_801CD510 */
-extern Callback* g_ScenarioDispatchHandlers[SCENARIO_COUNT];
+extern PORT(const) Callback* PORT(const) g_ScenarioDispatchHandlers[SCENARIO_COUNT];
 /* D_801CD560 */
-extern u8        s_AreaProbeCellCodes[AREA_PLACEMENT_CELL_CODE_COUNT];
+extern u8 s_AreaProbeCellCodes[AREA_PLACEMENT_CELL_CODE_COUNT];
 /* D_801CD568 */
 extern PORT(const) Callback g_AreaScrollModeHandlers[AREA_SCROLL_MODE_COUNT];
 /* D_801CD570 */

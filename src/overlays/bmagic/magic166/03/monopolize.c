@@ -3,7 +3,7 @@
 
 #define BMAGIC_MONOPOLIZE_STAR_STEP_COUNT 2
 
-static Callback s_BMagicMonopolizeStarStepHandlers[BMAGIC_MONOPOLIZE_STAR_STEP_COUNT];
+static PORT(const) Callback s_BMagicMonopolizeStarStepHandlers[BMAGIC_MONOPOLIZE_STAR_STEP_COUNT];
 
 /* func_801EED04 */
 static void BMagic_SpawnHiddenEffects(void);
@@ -111,5 +111,5 @@ MATCH static void BMagic_MonopolizeStarDraw(void) {
 /* func_801EF69C */
 
 /* D_801EF71C */
-static Callback s_BMagicMonopolizeStarStepHandlers[BMAGIC_MONOPOLIZE_STAR_STEP_COUNT] = {BMagic_MonopolizeStarPlace,
-                                                                                         BMagic_MonopolizeStarDrift};
+static PORT(const) Callback s_BMagicMonopolizeStarStepHandlers[BMAGIC_MONOPOLIZE_STAR_STEP_COUNT] = {
+    BMagic_MonopolizeStarPlace, BMagic_MonopolizeStarDrift};

@@ -1,6 +1,7 @@
 #include "sce15ef1_00.h"
 
 /* D_801D3918 */
+PORT(const)
 Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] ALIGNED(4) = {
     (Callback)Scene_Scenario15OrbStart, (Callback)Scene_Scenario15OrbGrow,    (Callback)Scene_Scenario15OrbHold,
     (Callback)Scene_Scenario15OrbRise,  (Callback)Scene_Scenario15OrbSparkle, (Callback)Scene_Scenario15OrbLaunch,

@@ -43,7 +43,7 @@ extern u8 g_BMagicWhelpBreathPuffAges[BMAGIC_WHELP_BREATH_PUFF_AGE_COUNT];
 void Battle_SetDragonBreathOffset(void);
 
 /* D_801F0CC4 */
-extern Callback BMagic_StepHandlers[BMAGIC_STEP_COUNT];
+extern PORT(const) Callback BMagic_StepHandlers[BMAGIC_STEP_COUNT];
 
 void BMagic_WhelpBreathInit(void);
 void BMagic_WhelpBreathWaitGrown(void);

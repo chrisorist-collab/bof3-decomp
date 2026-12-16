@@ -231,5 +231,6 @@ static const BMagicEnlightenRaysStepHandlers s_BMagicEnlightenRayStepHandlers = 
 };
 
 /* D_801EFC6C */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_EnlightenRaysUpdate,
                                                                  BMagic_EnlightenRingUpdate};

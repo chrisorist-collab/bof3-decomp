@@ -13,7 +13,7 @@
 #define BMAGIC_LAVABURST_SPARK_STEP_COUNT 3
 
 FAKE_ALIAS_DECL(u16 D_1F80000A);
-extern Callback     g_BMagicLavaburstSparkStepHandlers[BMAGIC_LAVABURST_SPARK_STEP_COUNT];
+extern PORT(const) Callback g_BMagicLavaburstSparkStepHandlers[BMAGIC_LAVABURST_SPARK_STEP_COUNT];
 extern u8           g_BMagicLavaburstSlotDelays[BMAGIC_LAVABURST_SLOT_DELAY_COUNT];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect g_BMagicLavaburstEffects[BMAGIC_LAVABURST_EFFECT_COUNT];
@@ -25,7 +25,7 @@ void BMagic_LavaburstSlotUpdate(void);
 void BMagic_LavaburstRecordDraw(void);
 
 /* D_801F0554 */
-extern Callback g_BMagicLavaburstChildStepHandlers[BMAGIC_LAVABURST_CHILD_STEP_COUNT];
+extern PORT(const) Callback g_BMagicLavaburstChildStepHandlers[BMAGIC_LAVABURST_CHILD_STEP_COUNT];
 
 void Effect_RequestTargetOnTimerZero(void);
 void BMagic_LavaburstChildEnd(void);

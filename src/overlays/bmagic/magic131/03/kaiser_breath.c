@@ -8,9 +8,9 @@
 #define BMAGIC_MAGIC131_MODE_COUNT             8
 
 static const Callback s_BMagicKaiserBreathModeHandlers[BMAGIC_KAISER_BREATH_MODE_COUNT];
-static Callback       s_BMagicKaiserBreathDragonStepHandlers[BMAGIC_KAISER_BREATH_DRAGON_STEP_COUNT];
-static Callback       s_BMagicKaiserBreathFlashStepHandlers[BMAGIC_KAISER_BREATH_FLASH_STEP_COUNT];
-static Callback       s_BMagicKaiserBreathRingsStepHandlers[BMAGIC_KAISER_BREATH_RINGS_STEP_COUNT];
+static PORT(const) Callback s_BMagicKaiserBreathDragonStepHandlers[BMAGIC_KAISER_BREATH_DRAGON_STEP_COUNT];
+static PORT(const) Callback s_BMagicKaiserBreathFlashStepHandlers[BMAGIC_KAISER_BREATH_FLASH_STEP_COUNT];
+static PORT(const) Callback s_BMagicKaiserBreathRingsStepHandlers[BMAGIC_KAISER_BREATH_RINGS_STEP_COUNT];
 
 static void BMagic_KaiserBreathUpdateParticle(void);
 static u8   BMagic_KaiserBreathAllocParticle(void);
@@ -947,21 +947,22 @@ static const Callback s_BMagicKaiserBreathModeHandlers[BMAGIC_KAISER_BREATH_MODE
     BMagic_KaiserBreathShowParty,     Effect_StartOnZeroTick};
 
 /* D_801F1BC4 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
     BMagic_KaiserBreathUpdateDragon, BMagic_KaiserBreathUpdateFlash, BMagic_KaiserBreathRunRings,
     BMagic_KaiserBreathRunBeam};
 
 /* D_801F1BD4 */
-static Callback s_BMagicKaiserBreathDragonStepHandlers[BMAGIC_KAISER_BREATH_DRAGON_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicKaiserBreathDragonStepHandlers[BMAGIC_KAISER_BREATH_DRAGON_STEP_COUNT] = {
     BMagic_KaiserBreathDragonStart, BMagic_KaiserBreathDragonFlyIn,   BMagic_KaiserBreathDragonSettle,
     BMagic_KaiserBreathDragonHover, BMagic_KaiserBreathDragonBreathe, BMagic_KaiserBreathDragonBreatheEnd,
     BMagic_KaiserBreathDragonLeave, BMagic_KaiserBreathDragonEnd};
 
 /* D_801F1BF4 */
-static Callback s_BMagicKaiserBreathFlashStepHandlers[BMAGIC_KAISER_BREATH_FLASH_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicKaiserBreathFlashStepHandlers[BMAGIC_KAISER_BREATH_FLASH_STEP_COUNT] = {
     Effect_ClearTimerNextStep, Effect_CountUpByTwoAndStep, BMagic_KaiserBreathFlashHold, Effect_CountDownAndStep,
     Effect_TickOnTimerZero};
 
 /* D_801F1C08 */
-static Callback s_BMagicKaiserBreathRingsStepHandlers[BMAGIC_KAISER_BREATH_RINGS_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicKaiserBreathRingsStepHandlers[BMAGIC_KAISER_BREATH_RINGS_STEP_COUNT] = {
     BMagic_KaiserBreathRingsStart, BMagic_KaiserBreathRingsGrow, BMagic_KaiserBreathRingsEnd};

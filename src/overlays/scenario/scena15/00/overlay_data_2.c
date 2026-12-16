@@ -17,7 +17,8 @@ SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) =
 /* D_801FE71C */
 u8 g_CampCharacterIds[SCENA15_CAMP_CHARACTER_IDS_COUNT] ALIGNED(4) = {0x08, 0x04, 0x02, 0x05, 0x06, 0x0A, 0x0A, 0x0A};
 /* D_801FE724 */
-Callback g_Scenario15RunHandlers[SCENARIO_15_RUN_HANDLER_COUNT]    = {
+PORT(const)
+Callback g_Scenario15RunHandlers[SCENARIO_15_RUN_HANDLER_COUNT] = {
     Party_ReplaceWithRyuReiGarr,
     Party_JoinReiGarr,
     Scene_SetPartyRyuAdultNinaAdultGarr,
@@ -25,6 +26,7 @@ Callback g_Scenario15RunHandlers[SCENARIO_15_RUN_HANDLER_COUNT]    = {
 };
 
 /* D_801FE734 */
+PORT(const)
 Callback g_Scenario15DispatchHandlers[SCENARIO_15_DISPATCH_HANDLER_COUNT] = {
     Scene_DispatchIdle,
 };

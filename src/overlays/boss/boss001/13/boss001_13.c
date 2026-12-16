@@ -262,6 +262,7 @@ u16 g_BossGarySoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF
 u16 g_BossMoguSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C21BC */
+PORT(const)
 Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitGaryScript,
                                                         Battle_EnemyDoNothing,
                                                         Battle_EnemyRequestStance,
@@ -276,31 +277,38 @@ Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitGaryScript,
                                                         Boss_RunGaryCollapse};
 
 /* D_800C21EC */
+PORT(const)
 Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
                                                 Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
                                                 Boss_EndGaryDefeat,     Battle_EnemyRunHPChange};
 
 /* D_800C2204 */
+PORT(const)
 Callback g_BossGaryCollapseStepHandlers[BOSS_SUB_STEP_COUNT] = {Boss_StartCharCollapse, Boss_DropCharredBody,
                                                                 Boss_StepScriptAnimation};
 /* D_800C2210 */
-Callback g_BossGaryScriptHandlers[BOSS_SCRIPT_MODE_COUNT]    = {Boss_DoNothing, Boss_GaryScriptIdle1,
-                                                                Boss_GaryScriptIdle2};
+PORT(const)
+Callback g_BossGaryScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_GaryScriptIdle1,
+                                                             Boss_GaryScriptIdle2};
 
 /* D_800C221C */
+PORT(const)
 Callback g_BossMoguModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitMoguScript,         Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunMoguHitStep,       Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Boss_RunMoguCollapse};
 
 /* D_800C224C */
+PORT(const)
 Callback g_BossMoguHitStepHandlers[BOSS_HIT_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
                                                            Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
                                                            Boss_EndMoguDefeat,     Battle_EnemyRunHPChange};
 
 /* D_800C2264 */
+PORT(const)
 Callback g_BossMoguCollapseStepHandlers[BOSS_SUB_STEP_COUNT] = {Boss_StartCharTimer, Boss_DropMoguBody,
                                                                 Boss_LoopMoguAnim};
 /* D_800C2270 */
-Callback g_BossMoguScriptHandlers[BOSS_SCRIPT_MODE_COUNT]    = {Boss_MoguScriptIdle0, Boss_MoguScriptIdle1,
-                                                                Boss_MoguScriptIdle2};
+PORT(const)
+Callback g_BossMoguScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_MoguScriptIdle0, Boss_MoguScriptIdle1,
+                                                             Boss_MoguScriptIdle2};

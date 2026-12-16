@@ -17,7 +17,7 @@ void BMagic_CombustionSetSparkMatrix(void);
 void BMagic_CombustionDrawSpark(void);
 
 /* D_801F0D98 */
-extern Callback g_BMagicCombustionWaveStepHandlers[BMAGIC_COMBUSTION_WAVE_STEP_COUNT];
+extern PORT(const) Callback g_BMagicCombustionWaveStepHandlers[BMAGIC_COMBUSTION_WAVE_STEP_COUNT];
 
 void Effect_StartTint(void);
 void Effect_CountDownAndStep(void);

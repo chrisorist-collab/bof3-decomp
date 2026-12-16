@@ -5,9 +5,9 @@
 #define BMAGIC_COMBUSTION_SHADOW_STEP_COUNT 4
 #define BMAGIC_COMBUSTION_SPARK_STEP_COUNT  3
 
-static Callback s_BMagicCombustionActorStepHandlers[BMAGIC_COMBUSTION_ACTOR_STEP_COUNT];
-static Callback s_BMagicCombustionShadowStepHandlers[BMAGIC_COMBUSTION_SHADOW_STEP_COUNT];
-static Callback s_BMagicCombustionSparkStepHandlers[BMAGIC_COMBUSTION_SPARK_STEP_COUNT];
+static PORT(const) Callback s_BMagicCombustionActorStepHandlers[BMAGIC_COMBUSTION_ACTOR_STEP_COUNT];
+static PORT(const) Callback s_BMagicCombustionShadowStepHandlers[BMAGIC_COMBUSTION_SHADOW_STEP_COUNT];
+static PORT(const) Callback s_BMagicCombustionSparkStepHandlers[BMAGIC_COMBUSTION_SPARK_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -247,19 +247,20 @@ MATCH void BMagic_CombustionSparkUpdate(void) {
 }
 
 /* D_801F0D64 */
-static Callback s_BMagicCombustionActorStepHandlers[BMAGIC_COMBUSTION_ACTOR_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicCombustionActorStepHandlers[BMAGIC_COMBUSTION_ACTOR_STEP_COUNT] = {
     BMagic_CombustionActorPlace,     BMagic_CombustionActorFall, Effect_SwingCameraAngle,
     BMagic_CombustionActorSpawnWave, Effect_StartTint,           BMagic_CombustionActorFade};
 
 /* D_801F0D7C */
-static Callback s_BMagicCombustionShadowStepHandlers[BMAGIC_COMBUSTION_SHADOW_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicCombustionShadowStepHandlers[BMAGIC_COMBUSTION_SHADOW_STEP_COUNT] = {
     BMagic_CombustionShadowPlace, BMagic_CombustionShadowGrow, Effect_CountDownAndStep, Effect_TickOnTimerZero};
 
 /* D_801F0D8C */
-static Callback s_BMagicCombustionSparkStepHandlers[BMAGIC_COMBUSTION_SPARK_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicCombustionSparkStepHandlers[BMAGIC_COMBUSTION_SPARK_STEP_COUNT] = {
     BMagic_FireSparkPlace, BMagic_CombustionSparkFly, BMagic_CombustionSparkEnd};
 
 /* D_801F0D98 */
+PORT(const)
 Callback g_BMagicCombustionWaveStepHandlers[BMAGIC_COMBUSTION_WAVE_STEP_COUNT] = {
     BMagic_CombustionWavePlace, Effect_CountUpByTwoAndStep, BMagic_CombustionWaveWait, BMagic_CombustionWaveRise,
     BMagic_CombustionWaveEnd};

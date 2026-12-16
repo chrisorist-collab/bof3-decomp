@@ -21,11 +21,11 @@ enum {
 #define AREA_SPIN_FADE       0x40
 
 /* D_801D3954 */
-extern Callback g_Scenario15DissolveModes[SCE15EF1_SCENARIO15_DISSOLVE_MODES_COUNT];
+extern PORT(const) Callback g_Scenario15DissolveModes[SCE15EF1_SCENARIO15_DISSOLVE_MODES_COUNT];
 /* D_801D396C */
-extern Callback g_Scenario15RingModes[SCE15EF1_SCENARIO15_RING_MODES_COUNT];
+extern PORT(const) Callback g_Scenario15RingModes[SCE15EF1_SCENARIO15_RING_MODES_COUNT];
 /* D_801D397C */
-extern Callback g_Scenario15ReformModes[SCE15EF1_SCENARIO15_REFORM_MODES_COUNT];
+extern PORT(const) Callback g_Scenario15ReformModes[SCE15EF1_SCENARIO15_REFORM_MODES_COUNT];
 
 /* One of the sixteen effect slots in g_Scenario15EffectSlots. */
 #define EFFECT_SLOT_COUNT             16

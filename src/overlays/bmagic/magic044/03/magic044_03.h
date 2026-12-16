@@ -12,7 +12,7 @@
 #define BMAGIC_EVIL_EYE_SPARK_STEP_COUNT 3
 
 /* D_801F0A2C */
-extern Callback         g_BMagicEvilEyeSparkStepHandlers[BMAGIC_EVIL_EYE_SPARK_STEP_COUNT];
+extern PORT(const) Callback g_BMagicEvilEyeSparkStepHandlers[BMAGIC_EVIL_EYE_SPARK_STEP_COUNT];
 /* D_801F0A38 */
 extern BMagicTrailPoint BMagic_Trail[BMAGIC_TRAIL_ROW_COUNT][BMAGIC_TRAIL_COL_COUNT];
 

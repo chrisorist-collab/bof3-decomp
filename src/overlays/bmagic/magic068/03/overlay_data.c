@@ -12,6 +12,7 @@ u16 g_BMagicForetellElementColors[BMAGIC_FORETELL_ELEMENT_COLOR_COUNT][BMAGIC_RG
     {0x00C0, 0x00C0, 0x00C0}
 };
 /* D_801EFCC8 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_ForetellOrbUpdate};
 /* D_801EFCCC */
 Callback g_BMagicForetellOrbStepHandlers[BMAGIC_FORETELL_ORB_STEP_COUNT] ALIGNED(4) = {

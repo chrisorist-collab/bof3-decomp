@@ -108,8 +108,8 @@ void Scene_RemoveMomoPeco(void);
 void Scene_ModeRun(void);
 
 /* D_801FE49C */
-extern Callback g_Scenario06RunHandlers[SCENARIO_06_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario06RunHandlers[SCENARIO_06_RUN_HANDLER_COUNT];
 /* D_801FE4C4 */
-extern Callback g_Scenario06DispatchHandlers[SCENARIO_06_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario06DispatchHandlers[SCENARIO_06_DISPATCH_HANDLER_COUNT];
 
 #endif

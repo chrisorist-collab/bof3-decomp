@@ -4,8 +4,8 @@
 #define BMAGIC_IDENTIFY_DIM_STEP_COUNT    4
 #define BMAGIC_IDENTIFY_SQUARE_STEP_COUNT 4
 
-static Callback s_BMagicIdentifyDimStepHandlers[BMAGIC_IDENTIFY_DIM_STEP_COUNT];
-static Callback s_BMagicIdentifySquareStepHandlers[BMAGIC_IDENTIFY_SQUARE_STEP_COUNT];
+static PORT(const) Callback s_BMagicIdentifyDimStepHandlers[BMAGIC_IDENTIFY_DIM_STEP_COUNT];
+static PORT(const) Callback s_BMagicIdentifySquareStepHandlers[BMAGIC_IDENTIFY_SQUARE_STEP_COUNT];
 
 /* func_801EFF44 */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
@@ -180,11 +180,12 @@ MATCH void BMagic_IdentifyFadeDown(void) {
 }
 
 /* D_801F0BB0 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_IdentifyDimUpdate, BMagic_IdentifySquareUpdate,
                                                                  BMagic_IdentifyFadeUpdate};
 /* D_801F0BBC */
-static Callback s_BMagicIdentifyDimStepHandlers[BMAGIC_IDENTIFY_DIM_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicIdentifyDimStepHandlers[BMAGIC_IDENTIFY_DIM_STEP_COUNT] = {
     Effect_ClearTimerNextStep, BMagic_IdentifyDimIn, BMagic_IdentifyDimHold, Effect_TickOnTimerZero};
 /* D_801F0BCC */
-static Callback s_BMagicIdentifySquareStepHandlers[BMAGIC_IDENTIFY_SQUARE_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicIdentifySquareStepHandlers[BMAGIC_IDENTIFY_SQUARE_STEP_COUNT] = {
     BMagic_IdentifySquareWait, BMagic_IdentifySquareSpin, BMagic_IdentifySquareHold, BMagic_IdentifyEffectEnd};

@@ -15,8 +15,8 @@ typedef StepHandlers3 BMagicGridActorStepHandlers;
 static const BMagicGridActorStepHandlers s_BMagicPrismActorStepHandlers = {
     {BMagic_PrismActorShow, BMagic_PrismActorWait, Effect_End}
 };
-static Callback s_BMagicPrismWaveStepHandlers[BMAGIC_PRISM_WAVE_STEP_COUNT];
-static Callback s_BMagicPrismFlashStepHandlers[BMAGIC_PRISM_FLASH_STEP_COUNT];
+static PORT(const) Callback s_BMagicPrismWaveStepHandlers[BMAGIC_PRISM_WAVE_STEP_COUNT];
+static PORT(const) Callback s_BMagicPrismFlashStepHandlers[BMAGIC_PRISM_FLASH_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -216,12 +216,13 @@ MATCH static void BMagic_PrismDrawFlash(void) {
 }
 
 /* D_801EFA9C */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_PrismActorUpdate, BMagic_PrismWaveUpdate,
                                                                  BMagic_PrismFlashUpdate};
 
 /* D_801EFAA8 */
-static Callback s_BMagicPrismWaveStepHandlers[BMAGIC_PRISM_WAVE_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicPrismWaveStepHandlers[BMAGIC_PRISM_WAVE_STEP_COUNT] = {
     BMagic_PrismWaveStart, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};
 /* D_801EFAB8 */
-static Callback s_BMagicPrismFlashStepHandlers[BMAGIC_PRISM_FLASH_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicPrismFlashStepHandlers[BMAGIC_PRISM_FLASH_STEP_COUNT] = {
     BMagic_PrismFlashWait, Effect_CountUpByTwoAndStep, BMagic_PrismFlashHold};

@@ -21,17 +21,17 @@ enum {
 
 FAKE_ALIAS_DECL(s8 D_80146873);
 /* D_801F973C */
-extern Callback g_SceneEndingStartHandlers[SCENA17_ENDING_START_HANDLERS_COUNT];
+extern PORT(const) Callback g_SceneEndingStartHandlers[SCENA17_ENDING_START_HANDLERS_COUNT];
 /* D_801F9748 */
-extern Callback g_SceneEndingStageHandlers[SCENA17_ENDING_STAGE_HANDLERS_COUNT];
+extern PORT(const) Callback g_SceneEndingStageHandlers[SCENA17_ENDING_STAGE_HANDLERS_COUNT];
 /* D_801F9758 */
-extern Callback g_EndingFlyoverSteps[SCENA17_ENDING_FLYOVER_STEPS_COUNT];
+extern PORT(const) Callback g_EndingFlyoverSteps[SCENA17_ENDING_FLYOVER_STEPS_COUNT];
 /* D_801F9798 */
-extern Callback g_EndingCreditsSteps[SCENA17_ENDING_CREDITS_STEPS_COUNT];
+extern PORT(const) Callback g_EndingCreditsSteps[SCENA17_ENDING_CREDITS_STEPS_COUNT];
 
 /* D_801F97D8 */
 /* D_801F9DBC */
-extern Callback g_SceneSaveMenuStepHandlers[SCENA17_SAVE_MENU_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_SceneSaveMenuStepHandlers[SCENA17_SAVE_MENU_STEP_HANDLERS_COUNT];
 
 /* D_801F97DC */
 extern u8  g_EndingGlyphWidth[SCENA17_ENDING_GLYPH_WIDTH_COUNT];
@@ -127,8 +127,8 @@ s32                     Scene_CheckNever(void);
 extern u8 g_CreditsText[SCENA17_CREDITS_TEXT_BYTES];
 
 /* D_801F9DC8 */
-extern Callback g_Scenario17RunHandlers[SCENARIO_17_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario17RunHandlers[SCENARIO_17_RUN_HANDLER_COUNT];
 /* D_801F9DCC */
-extern Callback g_Scenario17DispatchHandlers[SCENARIO_17_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario17DispatchHandlers[SCENARIO_17_DISPATCH_HANDLER_COUNT];
 
 #endif

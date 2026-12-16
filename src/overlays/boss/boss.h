@@ -102,11 +102,11 @@ void Battle_EnemyRunHPChange(void);
   #define BOSS_STEP_COUNT BOSS_HIT_STEP_COUNT
 #endif
 
-extern Callback      g_BossStepHandlers[BOSS_STEP_COUNT];
-extern Callback      g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT];
+extern PORT(const) Callback g_BossStepHandlers[BOSS_STEP_COUNT];
+extern PORT(const) Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT];
 extern BattleEffect* g_BattleActiveEffect;
-extern Callback      g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT];
-extern Callback      g_BossHitStepHandlers[BOSS_HIT_STEP_COUNT];
-extern Callback      g_BossSubStepHandlers[BOSS_SUB_STEP_COUNT];
+extern PORT(const) Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT];
+extern PORT(const) Callback g_BossHitStepHandlers[BOSS_HIT_STEP_COUNT];
+extern PORT(const) Callback g_BossSubStepHandlers[BOSS_SUB_STEP_COUNT];
 
 #endif

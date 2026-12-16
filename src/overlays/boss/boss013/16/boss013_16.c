@@ -398,36 +398,43 @@ u16 g_BossSunderSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0x0600, 0x0603, 0xFF
 u16 g_BossNinaSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0601, 0x0601, 0x0400, 0xFFFF};
 
 /* D_800C2620 */
+PORT(const)
 Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitBalioScript,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2650 */
+PORT(const)
 Callback g_BossBalioScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_SpeakBalioLines, Boss_KeepBalioAlive,
                                                               Boss_DoNothing};
 
 /* D_800C265C */
+PORT(const)
 Callback g_BossSunderModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitSunderScript,       Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C268C */
+PORT(const)
 Callback g_BossSunderScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_SpeakSunderLines, Boss_ClampSunderHP,
                                                                Boss_SunderScriptIdle2};
 
 /* D_800C2698 */
+PORT(const)
 Callback g_BossNinaModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitNinaScript,         Battle_EnemyDoNothing,    Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike, Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Boss_RunNinaFleeStep,     Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C26C8 */
+PORT(const)
 Callback g_BossNinaFleeStepHandlers[BOSS_SUB_STEP_COUNT] = {Boss_StartNinaFlee, Boss_MoveNinaFlee,
                                                             Battle_EnemyEndEscape};
 
 /* D_800C26D4 */
+PORT(const)
 Callback g_BossNinaScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_UpdateNinaTurn, Boss_RevealNinaSprite,
                                                              Boss_NinaScriptIdle2};
 

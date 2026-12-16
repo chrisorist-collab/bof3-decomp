@@ -202,23 +202,23 @@ s32 PlChar_PickUpCell(s16 x, s16 y);
         return 0;                                                                                               \
     }
 
-extern Callback g_PlCharRyuRouteModeStepHandlers[PLCHAR_ROUTE_STEPS];
-extern Callback g_PlCharWalkInteractStepHandlers[PLCHAR_WALK_INTERACT_STEPS];
-extern Callback g_PlCharNinaRouteStepHandlers[PLCHAR_ROUTE_STEPS];
-extern Callback g_PlCharSpawnedActorTurnStepHandlers[PLCHAR_SPAWN_TURN_STEPS];
-extern Callback g_PlCharGarrRouteStepHandlers[PLCHAR_ROUTE_STEPS];
-extern Callback g_PlCharGarrFieldTaskStepHandlers[PLCHAR_GARR_FIELD_STEPS];
-extern Callback g_PlCharRouteModeHandlers[PLCHAR_ROUTE_MODES];
-extern Callback g_PlCharCharacterModeHandlers[PLCHAR_CHARACTER_MODES];
-extern Callback g_PlCharMomoRouteStepHandlers[PLCHAR_ROUTE_STEPS];
-extern Callback g_PlCharLinkSlotStepHandlers[PLCHAR_LINK_SLOT_STEPS];
-extern Callback g_PlCharPecoRouteStepHandlers[PLCHAR_ROUTE_STEPS];
-extern Callback g_PlCharPersonalActionStepHandlers[PLCHAR_PERSONAL_ACTION_STEPS];
-extern Callback g_PlCharPersonalActionSubStepHandlers[PLCHAR_PERSONAL_ACTION_SUBSTEPS];
-extern Callback g_PlCharFacingTurnSubStepHandlers[PLCHAR_FACING_TURN_SUBSTEPS];
-extern Callback g_PlCharReiRouteStepHandlers[PLCHAR_ROUTE_STEPS];
-extern Callback g_PlCharRyuAdultRouteStepHandlers[PLCHAR_ROUTE_STEPS];
-extern Callback g_PlCharNinaAdultRouteStepHandlers[PLCHAR_ROUTE_STEPS];
+extern PORT(const) Callback g_PlCharRyuRouteModeStepHandlers[PLCHAR_ROUTE_STEPS];
+extern PORT(const) Callback g_PlCharWalkInteractStepHandlers[PLCHAR_WALK_INTERACT_STEPS];
+extern PORT(const) Callback g_PlCharNinaRouteStepHandlers[PLCHAR_ROUTE_STEPS];
+extern PORT(const) Callback g_PlCharSpawnedActorTurnStepHandlers[PLCHAR_SPAWN_TURN_STEPS];
+extern PORT(const) Callback g_PlCharGarrRouteStepHandlers[PLCHAR_ROUTE_STEPS];
+extern PORT(const) Callback g_PlCharGarrFieldTaskStepHandlers[PLCHAR_GARR_FIELD_STEPS];
+extern PORT(const) Callback g_PlCharRouteModeHandlers[PLCHAR_ROUTE_MODES];
+extern PORT(const) Callback g_PlCharCharacterModeHandlers[PLCHAR_CHARACTER_MODES];
+extern PORT(const) Callback g_PlCharMomoRouteStepHandlers[PLCHAR_ROUTE_STEPS];
+extern PORT(const) Callback g_PlCharLinkSlotStepHandlers[PLCHAR_LINK_SLOT_STEPS];
+extern PORT(const) Callback g_PlCharPecoRouteStepHandlers[PLCHAR_ROUTE_STEPS];
+extern PORT(const) Callback g_PlCharPersonalActionStepHandlers[PLCHAR_PERSONAL_ACTION_STEPS];
+extern PORT(const) Callback g_PlCharPersonalActionSubStepHandlers[PLCHAR_PERSONAL_ACTION_SUBSTEPS];
+extern PORT(const) Callback g_PlCharFacingTurnSubStepHandlers[PLCHAR_FACING_TURN_SUBSTEPS];
+extern PORT(const) Callback g_PlCharReiRouteStepHandlers[PLCHAR_ROUTE_STEPS];
+extern PORT(const) Callback g_PlCharRyuAdultRouteStepHandlers[PLCHAR_ROUTE_STEPS];
+extern PORT(const) Callback g_PlCharNinaAdultRouteStepHandlers[PLCHAR_ROUTE_STEPS];
 
 /* The retail caller passes the cue word unmasked (the delay slot holds the add, not a zero-extend), so this unit sees the resident dispatcher's argument as a full word. */
 

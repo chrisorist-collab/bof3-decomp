@@ -199,16 +199,18 @@ MATCH void Boss_HitDropProjectile(void) {
 }
 
 /* D_800C2078 */
-u8       g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]     = {0x00, 0x00, 0x01, 0x01, 0x04, 0x04,
-                                                           0x01, 0x01, 0x00, 0x00, 0x00, 0x00};
+u8  g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]     = {0x00, 0x00, 0x01, 0x01, 0x04, 0x04,
+                                                      0x01, 0x01, 0x00, 0x00, 0x00, 0x00};
 /* D_800C2084 */
-u16      g_BossEnemyActions[BOSS054_ENEMY_ACTION_COUNT] = {0x0600, 0x0600, 0x0602, 0xFFFF, 0x0601, 0x0000};
+u16 g_BossEnemyActions[BOSS054_ENEMY_ACTION_COUNT] = {0x0600, 0x0600, 0x0602, 0xFFFF, 0x0601, 0x0000};
 /* D_800C2090 */
-Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT]    = {
+PORT(const)
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitEnemyAction,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C20C0 */
+PORT(const)
 Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_EnemyScriptIdle1,
                                                                   Boss_EnemyScriptIdle2};

@@ -192,8 +192,8 @@ void Scene_RemoveRei(void);
 void Scene_RemoveReiTeepo(void);
 
 /* D_801FE370 */
-extern Callback g_Scenario02RunHandlers[SCENARIO_02_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario02RunHandlers[SCENARIO_02_RUN_HANDLER_COUNT];
 /* D_801FE374 */
-extern Callback g_Scenario02DispatchHandlers[SCENARIO_02_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario02DispatchHandlers[SCENARIO_02_DISPATCH_HANDLER_COUNT];
 
 #endif

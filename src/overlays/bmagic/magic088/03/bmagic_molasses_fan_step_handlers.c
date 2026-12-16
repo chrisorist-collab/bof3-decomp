@@ -10,9 +10,11 @@ u8 g_BMagicMolassesWaveBandColors[BMAGIC_MOLASSES_WAVE_BAND_COLOR_SET_COUNT][BMA
 };
 
 /* D_801F0028 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_MolassesFanUpdate, BMagic_MolassesWaveUpdate};
 
 /* D_801F0030 */
+PORT(const)
 Callback g_BMagicMolassesFanStepHandlers[BMAGIC_MOLASSES_FAN_STEP_COUNT] = {
     Effect_CountUpAndStep, Effect_StepWhileTickUnderTwo, Effect_TickOnTimerZero};
 
@@ -20,5 +22,6 @@ Callback g_BMagicMolassesFanStepHandlers[BMAGIC_MOLASSES_FAN_STEP_COUNT] = {
 s32 g_BMagicMolassesBandPhases[BMAGIC_MOLASSES_BAND_PHASE_COUNT] = {0, 0, 8, 8, 16, 16, 0, 0};
 
 /* D_801F005C */
+PORT(const)
 Callback g_BMagicMolassesWaveStepHandlers[BMAGIC_MOLASSES_WAVE_STEP_COUNT] = {
     Effect_CountDownTimerStep, Effect_HoldWaveStep, BMagic_MolassesWaveWait, BMagic_MolassesWaveEnd};

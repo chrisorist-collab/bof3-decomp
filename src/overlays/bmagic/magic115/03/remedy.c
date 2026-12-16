@@ -1,8 +1,8 @@
 /* magic115: one source file; the bytes show no boundary inside this image. */
 #include "magic115_03.h"
 
-static Callback s_BMagicRemedyOrbitHandlers[BMAGIC_REMEDY_STEP_COUNT];
-static Callback s_BMagicRemedyMoteHandlers[BMAGIC_REMEDY_STEP_COUNT];
+static PORT(const) Callback s_BMagicRemedyOrbitHandlers[BMAGIC_REMEDY_STEP_COUNT];
+static PORT(const) Callback s_BMagicRemedyMoteHandlers[BMAGIC_REMEDY_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 
@@ -212,11 +212,12 @@ MATCH static void BMagic_RemedyMoteFadeOut(void) {
 }
 
 /* D_801EF8BC */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_REMEDY_MODE_COUNT] = {BMagic_RemedyOrbitUpdate, BMagic_RemedyMoteUpdate};
 
 /* D_801EF8C4 */
-static Callback s_BMagicRemedyOrbitHandlers[BMAGIC_REMEDY_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicRemedyOrbitHandlers[BMAGIC_REMEDY_STEP_COUNT] = {
     BMagic_RemedyOrbitStart, BMagic_RemedyOrbit, BMagic_RemedyOrbitFade, Effect_TickDownAndClear};
 /* D_801EF8D4 */
-static Callback s_BMagicRemedyMoteHandlers[BMAGIC_REMEDY_STEP_COUNT] = {BMagic_RemedyMoteStart, BMagic_RemedyMoteTick,
-                                                                        BMagic_RemedyMoteDim, BMagic_RemedyMoteFadeOut};
+static PORT(const) Callback s_BMagicRemedyMoteHandlers[BMAGIC_REMEDY_STEP_COUNT] = {
+    BMagic_RemedyMoteStart, BMagic_RemedyMoteTick, BMagic_RemedyMoteDim, BMagic_RemedyMoteFadeOut};

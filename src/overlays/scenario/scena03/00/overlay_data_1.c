@@ -1,6 +1,7 @@
 #include "scena03_00.h"
 
 /* D_801FCF24 */
+PORT(const)
 Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] ALIGNED(4) = {
     (Callback)Scene_SpawnAfterimages, (Callback)Scene_StepAfterimages, (Callback)Actor_FreePaletteFades};
 /* D_801FCF30 */
@@ -14,6 +15,7 @@ DVECTOR g_SceneGlyphBlits[SCENE_GLYPH_BLIT_COUNT] ALIGNED(4)         = {
     {128, 112}
 };
 /* D_801FCF50 */
+PORT(const)
 Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_FadePairStart, (Callback)Actor_Reveal, (Callback)Scene_FreePaletteFades};
 /* D_801FCF5C */

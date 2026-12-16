@@ -363,6 +363,7 @@ static const BMagicDisembowelShadowStepHandlers s_BMagicDisembowelShadowStepHand
 };
 
 /* D_801EFEB8 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
     BMagic_DisembowelLeadUpdate, BMagic_DisembowelShadowUpdate, BMagic_DisembowelSlashRun};
 

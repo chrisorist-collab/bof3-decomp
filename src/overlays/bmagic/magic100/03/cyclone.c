@@ -3,7 +3,7 @@
 
 #define BMAGIC_CYCLONE_FUNNEL_TASK_STEP_COUNT 4
 
-static Callback s_BMagicCycloneFunnelTaskStepHandlers[BMAGIC_CYCLONE_FUNNEL_TASK_STEP_COUNT];
+static PORT(const) Callback s_BMagicCycloneFunnelTaskStepHandlers[BMAGIC_CYCLONE_FUNNEL_TASK_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -335,8 +335,8 @@ MATCH static void BMagic_CycloneFunnelDrawGround(void) {
 }
 
 /* D_801EFDCC */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_CycloneFunnelTask};
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_CycloneFunnelTask};
 
 /* D_801EFDD0 */
-static Callback s_BMagicCycloneFunnelTaskStepHandlers[BMAGIC_CYCLONE_FUNNEL_TASK_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicCycloneFunnelTaskStepHandlers[BMAGIC_CYCLONE_FUNNEL_TASK_STEP_COUNT] = {
     BMagic_CycloneFunnelWait, BMagic_CycloneFunnelApproach, BMagic_CycloneFunnelOrbit, BMagic_CycloneFunnelRise};

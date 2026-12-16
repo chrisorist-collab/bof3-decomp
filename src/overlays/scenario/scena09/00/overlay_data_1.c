@@ -1,6 +1,7 @@
 #include "scena09_00.h"
 
 /* D_801FE384 */
+PORT(const)
 Callback       g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] ALIGNED(4) = {(Callback)Scene_SparkInit,
                                                                                 (Callback)Scene_SparkUpdate};
 /* D_801FE38C */

@@ -13,7 +13,7 @@
 #define CHAR_SPAWN_CUE_SCALE         10
 
 /* D_801D030C */
-extern Callback g_PlCharTeepoRouteStepHandlers[PLCHAR_ROUTE_STEPS];
+extern PORT(const) Callback g_PlCharTeepoRouteStepHandlers[PLCHAR_ROUTE_STEPS];
 
 /* func_801CF940 */
 s32 PlChar_SpawnLinkedFromCell(s16 x, s16 y);

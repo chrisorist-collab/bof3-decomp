@@ -3,8 +3,8 @@
 
 #define BMAGIC_CELERITY_AURA_STEP_COUNT 9
 
-static void     BMagic_CelerityAddStat(s32 stat);
-static Callback s_BMagicCelerityAuraStepHandlers[BMAGIC_CELERITY_AURA_STEP_COUNT];
+static void BMagic_CelerityAddStat(s32 stat);
+static PORT(const) Callback s_BMagicCelerityAuraStepHandlers[BMAGIC_CELERITY_AURA_STEP_COUNT];
 
 /* func_801EEF68 */
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
@@ -206,9 +206,10 @@ MATCH static void BMagic_CeleritySpikeBounce(void) {
 }
 
 /* D_801F0C10 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_CelerityAuraUpdate, BMagic_CeleritySpikeUpdate};
 /* D_801F0C18 */
-static Callback s_BMagicCelerityAuraStepHandlers[BMAGIC_CELERITY_AURA_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicCelerityAuraStepHandlers[BMAGIC_CELERITY_AURA_STEP_COUNT] = {
     Effect_CountUpAndStep,      Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero,
     Effect_CountDownAndStep,    Effect_LaunchFromRing,          BMagic_CeleritySpikeDrop,
     BMagic_CeleritySpikeBounce, BMagic_BuffSpikeSpin,           BMagic_BuffSpikeOrbit};

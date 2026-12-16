@@ -366,7 +366,8 @@ BossEnemyScriptByte g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]     = {0x80, 0x00
 /* D_800C2750 */
 u16                 g_BossEnemyActions[BOSS033_ENEMY_ACTION_COUNT] = {0x0602, 0x0605, 0x0600, 0x0601, 0x0604, 0};
 /* D_800C275C */
-Callback            g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT]    = {
+PORT(const)
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitEnemyScript,      Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
     Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_DoNothing,
     Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
@@ -376,17 +377,21 @@ Callback            g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT]    = {
 #include "shared/Effect_ShakeScreen.inc.c"
 
 /* D_800C278C */
+PORT(const)
 Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Boss_SpawnDiveEffect, Boss_PlayDiveSounds, Boss_EndDiveAttack};
 /* D_800C2798 */
-Callback g_BossRetreatStepHandlers[BOSS_PAIR_STEP_COUNT]       = {Boss_StartFleeAnim, Boss_EndFleeAnim};
+PORT(const) Callback g_BossRetreatStepHandlers[BOSS_PAIR_STEP_COUNT] = {Boss_StartFleeAnim, Boss_EndFleeAnim};
 /* D_800C27A0 */
+PORT(const)
 Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_TriggerRetreat, Boss_CheckRetreatHP,
                                                                   Boss_EnemyScriptIdle2};
 /* D_800C27AC */
-Callback g_BossDiveEffectModeHandlers[BOSS_PAIR_STEP_COUNT]    = {Boss_UpdateDiveEffect, Boss_UpdateAfterimage};
+PORT(const)
+Callback g_BossDiveEffectModeHandlers[BOSS_PAIR_STEP_COUNT] = {Boss_UpdateDiveEffect, Boss_UpdateAfterimage};
 /* D_800C27B4 */
-Callback g_BossDiveStepHandlers[BOSS033_DIVE_STEP_COUNT]       = {
+PORT(const)
+Callback g_BossDiveStepHandlers[BOSS033_DIVE_STEP_COUNT] = {
     Boss_InitDiveEffect,  Boss_WaitDiveWindup, Boss_AscendDiveEffect, Boss_StepDiveCharge,
     Boss_StartDiveReturn, Boss_ArcDiveReturn,  Boss_EndDiveEffect};
 /* D_800C27D0 */
-Callback g_BossAfterimageStepHandlers[BOSS_PAIR_STEP_COUNT] = {Boss_InitAfterimage, Effect_ShakeScreen};
+PORT(const) Callback g_BossAfterimageStepHandlers[BOSS_PAIR_STEP_COUNT] = {Boss_InitAfterimage, Effect_ShakeScreen};

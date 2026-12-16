@@ -50,13 +50,13 @@ u8 g_BMagicVigorSparkleColors[BMAGIC_VIGOR_SPARKLE_COLOR_SET_COUNT][BMAGIC_VIGOR
                                  {{0x0E, 0x0E, 0x07}, {0x0A, 0x0E, 0x07}, {0x07, 0x0E, 0x07}, {0x0C, 0x0E, 0x07}}
 };
 /* D_801F0548 */
-u8 g_BMagicVigorSparkleCounts[BMAGIC_VIGOR_SPARKLE_COUNT_COUNT] ALIGNED(4)      = {0x14, 0x14, 0x00, 0x00};
+u8 g_BMagicVigorSparkleCounts[BMAGIC_VIGOR_SPARKLE_COUNT_COUNT] ALIGNED(4)           = {0x14, 0x14, 0x00, 0x00};
 /* D_801F054C */
-u8 g_BMagicVigorSparkleDelays[BMAGIC_VIGOR_SPARKLE_DELAY_COUNT] ALIGNED(4)      = {0x05, 0x04, 0x00, 0x00};
+u8 g_BMagicVigorSparkleDelays[BMAGIC_VIGOR_SPARKLE_DELAY_COUNT] ALIGNED(4)           = {0x05, 0x04, 0x00, 0x00};
 /* D_801F0550 */
-u8 g_BMagicVigorSparkleRises[BMAGIC_VIGOR_SPARKLE_RIS_COUNT] ALIGNED(4)         = {0x06, 0x0C, 0x00, 0x00};
+u8 g_BMagicVigorSparkleRises[BMAGIC_VIGOR_SPARKLE_RIS_COUNT] ALIGNED(4)              = {0x06, 0x0C, 0x00, 0x00};
 /* D_801F0554 */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4)        = {(Callback)BMagic_VigorRunStep};
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_VigorRunStep};
 /* D_801F0558 */
 Callback g_BMagicVigorSlotModeHandlers[BMAGIC_VIGOR_SLOT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_VigorSparkleUpdate};
 /* D_801F055C */

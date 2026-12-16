@@ -333,8 +333,8 @@ void                    Scene_SparkEmitterEnd(void);
 void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario07Handlers;
 /* D_801FDFAC */
-extern Callback         g_Scenario07RunHandlers[SCENARIO_07_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario07RunHandlers[SCENARIO_07_RUN_HANDLER_COUNT];
 /* D_801FDFB4 */
-extern Callback         g_Scenario07DispatchHandlers[SCENARIO_07_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario07DispatchHandlers[SCENARIO_07_DISPATCH_HANDLER_COUNT];
 
 #endif

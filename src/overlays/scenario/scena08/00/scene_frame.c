@@ -1410,4 +1410,5 @@ MATCH void Scene_EnterDaunaMine(void) {
 }
 
 /* D_801FE964 */
+PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};

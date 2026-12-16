@@ -836,5 +836,6 @@ MATCH void Scene_ModeIdleSlot4(void) {
 }
 
 /* D_801FE29C */
+PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_EnterCedarWoods, Scene_EnterCedarRegion,
                                                             Scene_ModeRun};

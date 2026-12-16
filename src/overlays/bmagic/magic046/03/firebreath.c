@@ -336,6 +336,7 @@ static const BMagicFirebreathMoteStepHandlers s_BMagicFirebreathMoteStepHandlers
 };
 
 /* D_801EFF34 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_FirebreathUpdate, Effect_DispatchStep};
 
 /* D_801EFF3C */

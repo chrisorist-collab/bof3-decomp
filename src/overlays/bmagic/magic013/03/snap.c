@@ -7,7 +7,7 @@
 typedef StepHandlers4 BMagicSnapStepHandlers;
 
 static const BMagicSnapStepHandlers s_BMagicSnapStepHandlers;
-static Callback                     s_BMagicSnapWaveStepHandlers[BMAGIC_SNAP_WAVE_STEP_COUNT];
+static PORT(const) Callback s_BMagicSnapWaveStepHandlers[BMAGIC_SNAP_WAVE_STEP_COUNT];
 
 static void BMagic_SnapSlotUpdate(void);
 /* func_801EF4F0 */
@@ -281,7 +281,7 @@ MATCH static void BMagic_SnapWaveDrawRingB(void) {
     MAGIC013_DRAW_WAVE_BAND(80);
 }
 
-static Callback s_BMagicSnapSlotModeHandlers[BMAGIC_SNAP_SLOT_MODE_COUNT];
+static PORT(const) Callback s_BMagicSnapSlotModeHandlers[BMAGIC_SNAP_SLOT_MODE_COUNT];
 
 /* func_801EFDB4 */
 MATCH static void BMagic_SnapSlotUpdate(void) {
@@ -385,10 +385,10 @@ static const BMagicSnapStepHandlers s_BMagicSnapStepHandlers = {
 };
 
 /* D_801F03BC */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_SnapWaveUpdate};
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_SnapWaveUpdate};
 
 /* D_801F03C0 */
-static Callback s_BMagicSnapWaveStepHandlers[BMAGIC_SNAP_WAVE_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicSnapWaveStepHandlers[BMAGIC_SNAP_WAVE_STEP_COUNT] = {
     BMagic_SnapWaveStart, Effect_CountUpWorkByteAndStep, BMagic_SnapWaveBurst, BMagic_SnapWaveSwing,
     BMagic_SnapWaveEnd};
 
@@ -396,4 +396,4 @@ static Callback s_BMagicSnapWaveStepHandlers[BMAGIC_SNAP_WAVE_STEP_COUNT] = {
 u8 g_BMagicSnapWaveAngles[BMAGIC_SNAP_WAVE_ANGLE_COUNT] = {16, 8, 0, 24};
 
 /* D_801F03D8 */
-static Callback s_BMagicSnapSlotModeHandlers[BMAGIC_SNAP_SLOT_MODE_COUNT] = {BMagic_SnapSparkUpdate};
+static PORT(const) Callback s_BMagicSnapSlotModeHandlers[BMAGIC_SNAP_SLOT_MODE_COUNT] = {BMagic_SnapSparkUpdate};

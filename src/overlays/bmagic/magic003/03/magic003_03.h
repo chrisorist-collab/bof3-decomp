@@ -38,21 +38,21 @@ typedef enum BMagicSuperComboMode {
 
 /* A palette fade colour per row: the signed red, green and blue steps. */
 /* D_801F0A78 */
-extern RGBS8    g_BMagicSuperComboAfterimageTints[BMAGIC_SUPER_COMBO_AFTERIMAGE_TINT_COUNT];
+extern RGBS8 g_BMagicSuperComboAfterimageTints[BMAGIC_SUPER_COMBO_AFTERIMAGE_TINT_COUNT];
 /* D_801F0A84 */
-extern u8       g_BMagicSuperComboPressTimes[BMAGIC_SUPER_COMBO_PRESS_TIME_COUNT];
+extern u8    g_BMagicSuperComboPressTimes[BMAGIC_SUPER_COMBO_PRESS_TIME_COUNT];
 /* D_801F0A98 */
-extern u8       g_BMagicSuperComboButtonMasks[BMAGIC_SUPER_COMBO_BUTTON_MASK_COUNT];
+extern u8    g_BMagicSuperComboButtonMasks[BMAGIC_SUPER_COMBO_BUTTON_MASK_COUNT];
 /* The letter count of each label, which centres it, and its glyph codes, 0 at the end and 0xFF for a space. */
 /* D_801F0A9C */
-extern u8       g_BMagicSuperComboLabelLengths[BMAGIC_SUPER_COMBO_LABEL_LENGTH_COUNT];
+extern u8    g_BMagicSuperComboLabelLengths[BMAGIC_SUPER_COMBO_LABEL_LENGTH_COUNT];
 /* D_801F0AA0 */
-extern u8       g_BMagicSuperComboLabels[BMAGIC_SUPER_COMBO_LABEL_ROW_COUNT][BMAGIC_SUPER_COMBO_LABEL_COL_COUNT];
+extern u8    g_BMagicSuperComboLabels[BMAGIC_SUPER_COMBO_LABEL_ROW_COUNT][BMAGIC_SUPER_COMBO_LABEL_COL_COUNT];
 /* D_801F0AD4 */
-extern u8       g_BMagicSuperComboButtonCluts[BMAGIC_SUPER_COMBO_BUTTON_CLUT_COUNT];
+extern u8    g_BMagicSuperComboButtonCluts[BMAGIC_SUPER_COMBO_BUTTON_CLUT_COUNT];
 /* D_801F0AD8 */
-extern Callback g_BMagicSuperComboModeHandlers[BMAGIC_SUPER_COMBO_MODE_COUNT];
-extern u8       g_BMagicSuperComboHitCluts[BMAGIC_SUPER_COMBO_HIT_CLUT_COUNT];
+extern PORT(const) Callback g_BMagicSuperComboModeHandlers[BMAGIC_SUPER_COMBO_MODE_COUNT];
+extern u8 g_BMagicSuperComboHitCluts[BMAGIC_SUPER_COMBO_HIT_CLUT_COUNT];
 
 /* The boxes by index: the four label backdrops, then the button glyph's; each the corner and the size. */
 /* D_801F0B10 */

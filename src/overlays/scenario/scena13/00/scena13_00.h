@@ -25,7 +25,7 @@ FAKE_ALIAS_DECL(u8 D_8014490B[PARTY_SLOT_COUNT]);
 /* D_801FBEF0 */
 
 /* D_801FBF10 */
-extern Callback g_SceneSpiritModeHandlers[SCENA13_SPIRIT_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_SceneSpiritModeHandlers[SCENA13_SPIRIT_MODE_HANDLERS_COUNT];
 
 /* D_801FBF20 */
 extern u8               g_SceneSpiritSpawn[SCENA13_SPIRIT_SPAWN_COUNT];
@@ -83,26 +83,26 @@ void Scene_RunElderFight(void);
 void Scene_RunDragnierExit(void);
 void Scene_ModeIdle(void);
 
-s8              Scene_Scenario13TestArriveTrigger(s32 x, s32 y);
-s8              Scene_Scenario13TestStepTrigger(s32 x, s32 y);
-void            Scene_DispatchActor(Actor* entity);
-void            Scene_AdvanceActor(Actor* entity);
-void            Scene_BeginColonyTalk(void);
-void            Scene_BeginDragnierReunion(void);
-void            Scene_BeginElderEvent(void);
-void            Scene_JoinPartyRyuAdultPecoMomo(void);
-void            Party_SwapToRyuReiNina(void);
-void            Scene_LoadPartyRyuAdult(void);
-void            Party_RestoreSavedParty(void);
-void            Scene_SetPartyRyuAdultMomoNinaAdult(void);
-void            Party_ReplaceWithRyuReiGarr(void);
-void            Scene_JoinRei(void);
-void            Scene_JoinGarr(void);
-void            Scene_DispatchIdle(void);
+s8   Scene_Scenario13TestArriveTrigger(s32 x, s32 y);
+s8   Scene_Scenario13TestStepTrigger(s32 x, s32 y);
+void Scene_DispatchActor(Actor* entity);
+void Scene_AdvanceActor(Actor* entity);
+void Scene_BeginColonyTalk(void);
+void Scene_BeginDragnierReunion(void);
+void Scene_BeginElderEvent(void);
+void Scene_JoinPartyRyuAdultPecoMomo(void);
+void Party_SwapToRyuReiNina(void);
+void Scene_LoadPartyRyuAdult(void);
+void Party_RestoreSavedParty(void);
+void Scene_SetPartyRyuAdultMomoNinaAdult(void);
+void Party_ReplaceWithRyuReiGarr(void);
+void Scene_JoinRei(void);
+void Scene_JoinGarr(void);
+void Scene_DispatchIdle(void);
 /* D_801FBFC8 */
-extern Callback g_Scenario13RunHandlers[SCENARIO_13_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario13RunHandlers[SCENARIO_13_RUN_HANDLER_COUNT];
 /* D_801FBFE8 */
-extern Callback g_Scenario13DispatchHandlers[SCENARIO_13_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario13DispatchHandlers[SCENARIO_13_DISPATCH_HANDLER_COUNT];
 
 #endif
 

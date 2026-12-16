@@ -22,10 +22,10 @@ typedef enum BMagicSimoonEffectMode {
 extern Vec3S32 g_BMagicSimoonGlowOffsets[BMAGIC_SIMOON_GLOW_OFFSET_COUNT];
 
 /* D_801F07C4 */
-extern Callback g_BMagicSimoonGlowStepHandlers[BMAGIC_SIMOON_GLOW_STEP_COUNT];
+extern PORT(const) Callback g_BMagicSimoonGlowStepHandlers[BMAGIC_SIMOON_GLOW_STEP_COUNT];
 
 /* D_801F07D4 */
-extern Callback g_BMagicSimoonShadowStepHandlers[BMAGIC_SIMOON_SHADOW_STEP_COUNT];
+extern PORT(const) Callback g_BMagicSimoonShadowStepHandlers[BMAGIC_SIMOON_SHADOW_STEP_COUNT];
 
 void BMagic_SimoonGlowEnd(void);
 void BMagic_SimoonGlowGrow(void);

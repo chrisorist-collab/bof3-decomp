@@ -18,26 +18,26 @@ extern u8       g_BossZigScripts[BOSS_ENEMY_SCRIPT_COUNT];
 extern u16      g_BossBeydEnemyActions[BOSS_ENEMY_ACTION_COUNT];
 /* D_800C3194 */
 extern u16      g_BossZigSoundIds[BOSS_ENEMY_SOUND_COUNT];
-extern Callback g_BossBeydEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT];
+extern PORT(const) Callback g_BossBeydEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT];
 /* D_800C31F0 */
-extern Callback g_BossBeydDuelModeHandlers[BATTLE_ENEMY_MODE_COUNT];
+extern PORT(const) Callback g_BossBeydDuelModeHandlers[BATTLE_ENEMY_MODE_COUNT];
 /* D_800C3220 */
-extern Callback g_BossBeydDuelHitStepHandlers[BOSS_HIT_STEP_COUNT];
+extern PORT(const) Callback g_BossBeydDuelHitStepHandlers[BOSS_HIT_STEP_COUNT];
 /* D_800C3238 */
-extern Callback g_BossBeydDuelScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
+extern PORT(const) Callback g_BossBeydDuelScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
 /* D_800C3244 */
-extern Callback g_BossZigModeHandlers[BATTLE_ENEMY_MODE_COUNT];
+extern PORT(const) Callback g_BossZigModeHandlers[BATTLE_ENEMY_MODE_COUNT];
 /* D_800C3274 */
-extern Callback g_BossZigStrikeStepHandlers[BOSS_PAIR_STEP_COUNT];
-extern Callback g_BossZigHitStepHandlers[BOSS_HIT_STEP_COUNT];
+extern PORT(const) Callback g_BossZigStrikeStepHandlers[BOSS_PAIR_STEP_COUNT];
+extern PORT(const) Callback g_BossZigHitStepHandlers[BOSS_HIT_STEP_COUNT];
 /* D_800C3294 */
-extern Callback g_BossZigScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
+extern PORT(const) Callback g_BossZigScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
 /* D_800C32A0 */
-extern Callback g_BossTurnCounterModeHandlers[BOSS_PAIR_STEP_COUNT];
+extern PORT(const) Callback g_BossTurnCounterModeHandlers[BOSS_PAIR_STEP_COUNT];
 /* D_800C32A8 */
-extern u8       g_BossTurnsLeftText[BOSS025_TURNS_LEFT_TEXT_BYTES];
-extern u8       g_BossSavedTrainingHP;
-extern u8       g_BossSavedTrainingAP;
+extern u8 g_BossTurnsLeftText[BOSS025_TURNS_LEFT_TEXT_BYTES];
+extern u8 g_BossSavedTrainingHP;
+extern u8 g_BossSavedTrainingAP;
 /* The word at g_Battle.scroll_dir: its bytes are the scroll direction, g_Battle.boss_flags, D_801462EE and g_Battle.selection_latch. Boss_ZigPickEnemyScript tests the boss flag bits 3 and 5 together through it. */
 FAKE_ALIAS_DECL(u16 D_801462E8);
 FAKE_ALIAS_DECL(u32 D_801462EC);

@@ -3,7 +3,7 @@
 
 #define BMAGIC_GLOOM_FLARE_STEP_COUNT 4
 
-static Callback s_BMagicGloomFlareStepHandlers[BMAGIC_GLOOM_FLARE_STEP_COUNT];
+static PORT(const) Callback s_BMagicGloomFlareStepHandlers[BMAGIC_GLOOM_FLARE_STEP_COUNT];
 
 static void BMagic_GloomInit(void);
 
@@ -153,8 +153,8 @@ MATCH static void BMagic_GloomDrawFlare(void) {
 }
 
 /* D_801EF420 */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_GloomFlareUpdate};
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_GloomFlareUpdate};
 
 /* D_801EF424 */
-static Callback s_BMagicGloomFlareStepHandlers[BMAGIC_GLOOM_FLARE_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicGloomFlareStepHandlers[BMAGIC_GLOOM_FLARE_STEP_COUNT] = {
     BMagic_GloomFlareWait, BMagic_GloomFlareGrow, BMagic_GloomFlareHold, BMagic_GloomFlareEnd};

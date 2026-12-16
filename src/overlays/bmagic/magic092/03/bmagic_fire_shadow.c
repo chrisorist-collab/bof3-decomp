@@ -5,9 +5,9 @@
 #define BMAGIC_FIREBLAST_FLAME_STEP_COUNT 4
 #define BMAGIC_FIREBLAST_GLOW_STEP_COUNT  4
 
-static Callback s_BMagicFireblastSlotModeHandlers[BMAGIC_FIREBLAST_SLOT_MODE_COUNT];
-static Callback s_BMagicFireblastFlameStepHandlers[BMAGIC_FIREBLAST_FLAME_STEP_COUNT];
-static Callback s_BMagicFireblastGlowStepHandlers[BMAGIC_FIREBLAST_GLOW_STEP_COUNT];
+static PORT(const) Callback s_BMagicFireblastSlotModeHandlers[BMAGIC_FIREBLAST_SLOT_MODE_COUNT];
+static PORT(const) Callback s_BMagicFireblastFlameStepHandlers[BMAGIC_FIREBLAST_FLAME_STEP_COUNT];
+static PORT(const) Callback s_BMagicFireblastGlowStepHandlers[BMAGIC_FIREBLAST_GLOW_STEP_COUNT];
 
 static void Effect_DrawFlameColumn(void);
 static void BMagic_FireblastDrawGlow(void);
@@ -142,19 +142,20 @@ MATCH static void BMagic_FireblastDrawGlow(void) {
 /* func_801F0758 */
 
 /* D_801F07C0 */
+PORT(const)
 Callback g_BMagicFireblastTargetStepHandlers[BMAGIC_FIREBLAST_TARGET_STEP_COUNT] = {
     BMagic_FireblastTargetSpawn, BMagic_FireblastTargetHit, Effect_StepOnOwnTickFlag, BMagic_FireblastTargetEnd};
 
 /* D_801F07D0 */
-static Callback s_BMagicFireblastSlotModeHandlers[BMAGIC_FIREBLAST_SLOT_MODE_COUNT] = {BMagic_FireblastFlameUpdate,
-                                                                                       BMagic_FireblastGlowUpdate};
+static PORT(const) Callback s_BMagicFireblastSlotModeHandlers[BMAGIC_FIREBLAST_SLOT_MODE_COUNT] = {
+    BMagic_FireblastFlameUpdate, BMagic_FireblastGlowUpdate};
 
 /* D_801F07D8 */
-static Callback s_BMagicFireblastFlameStepHandlers[BMAGIC_FIREBLAST_FLAME_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicFireblastFlameStepHandlers[BMAGIC_FIREBLAST_FLAME_STEP_COUNT] = {
     Effect_StartAtTarget, BMagic_FireblastFlameGrow, Effect_FlameColumnRise, Effect_CountDownByTwoEndAtOne};
 
 /* D_801F07E8 */
-static Callback s_BMagicFireblastGlowStepHandlers[BMAGIC_FIREBLAST_GLOW_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicFireblastGlowStepHandlers[BMAGIC_FIREBLAST_GLOW_STEP_COUNT] = {
     Effect_AppearAtTarget, BMagic_FireblastGlowGrow, Effect_StepOnTickFlag, Effect_TickCounter};
 
 /* D_801F07F8 */

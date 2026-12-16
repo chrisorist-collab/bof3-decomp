@@ -20,12 +20,14 @@ s8 (*g_SceneDumpCellHandlers[SCENA05_DUMP_CELL_HANDLERS_COUNT])(void) ALIGNED(4)
 };
 
 /* D_801FD67C */
+PORT(const)
 Callback g_Scenario05RunHandlers[SCENARIO_05_RUN_HANDLER_COUNT] = {
     Scene_JoinMomoNinaPeco, Party_JoinNinaYoung, Party_JoinMomo, Party_JoinPeco, Party_JoinRyuYoung,   Party_LoadMomo,
     Scene_JoinNinaYoung,    Party_LoadPeco,      Party_JoinGarr, Scene_JoinNina, Scene_JoinNinaSlot10,
 };
 
 /* D_801FD6A8 */
+PORT(const)
 Callback g_Scenario05DispatchHandlers[SCENARIO_05_DISPATCH_HANDLER_COUNT] = {
     Scene_RemoveMomoNina, Scene_RemoveNina, Scene_RemoveMomo, Scene_RemovePeco, Scene_RemoveRyuYoung,
 };

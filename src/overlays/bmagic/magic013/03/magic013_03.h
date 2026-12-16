@@ -12,8 +12,8 @@
 #define BMAGIC_SNAP_WAVE_ANGLE_COUNT 4
 
 /* D_801F03C0 */
-extern u8           g_BMagicSnapWaveAngles[BMAGIC_SNAP_WAVE_ANGLE_COUNT];
-extern Callback     g_BMagicSnapSparkStepHandlers[BMAGIC_SNAP_SPARK_STEP_COUNT];
+extern u8 g_BMagicSnapWaveAngles[BMAGIC_SNAP_WAVE_ANGLE_COUNT];
+extern PORT(const) Callback g_BMagicSnapSparkStepHandlers[BMAGIC_SNAP_SPARK_STEP_COUNT];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern BattleEffect g_BMagicSnapEffects[BMAGIC_SNAP_EFFECT_COUNT];
 #define BMAGIC_EFFECT_SLOTS g_BMagicSnapEffects

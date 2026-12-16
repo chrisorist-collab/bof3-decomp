@@ -16,8 +16,9 @@ u8 g_BMagicFocusAuraRingColors[BMAGIC_FOCUS_AURA_RING_COLOR_COUNT][BMAGIC_RGB_CH
     {0x0C, 0x0C, 0x03}
 };
 /* D_801F041C */
-u8       g_BMagicFocusMoteStartDelays[BMAGIC_FOCUS_MOTE_START_DELAY_COUNT] ALIGNED(4) = {0x00, 0x0C, 0x03, 0x0F,
-                                                                                         0x06, 0x12, 0x09, 0x15};
+u8 g_BMagicFocusMoteStartDelays[BMAGIC_FOCUS_MOTE_START_DELAY_COUNT] ALIGNED(4) = {0x00, 0x0C, 0x03, 0x0F,
+                                                                                   0x06, 0x12, 0x09, 0x15};
 /* D_801F0424 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_FocusAuraUpdate,
                                                                             (Callback)BMagic_FocusMoteUpdate};

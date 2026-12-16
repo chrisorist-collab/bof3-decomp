@@ -253,6 +253,7 @@ MATCH static void BMagic_ThunderClapBoltDrawFlash(void) {
 }
 
 /* D_801EFEE8 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
     BMagic_ThunderClapBoltUpdate, BMagic_ThunderClapBoltStart, BMagic_ThunderClapBoltRise, BMagic_ThunderClapBoltFade,
     Effect_CountDownByTwoAndEnd};

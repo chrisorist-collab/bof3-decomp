@@ -8,7 +8,7 @@ typedef StepHandlers4 BMagicMagmaBreathStepHandlers;
 
 static const BMagicMagmaBreathStepHandlers s_BMagicMagmaBreathStepHandlers;
 static u8                                  s_BMagicMagmaBreathDelays[BMAGIC_MAGMA_BREATH_DELAY_COUNT];
-static Callback                            s_BMagicMagmaBreathRecordStepHandlers[BMAGIC_MAGMA_BREATH_RECORD_STEP_COUNT];
+static PORT(const) Callback s_BMagicMagmaBreathRecordStepHandlers[BMAGIC_MAGMA_BREATH_RECORD_STEP_COUNT];
 
 static void BMagic_DispatchEffectMode(void);
 static void Effect_SetActiveActorMatrix(void);
@@ -276,9 +276,9 @@ static u8 s_BMagicMagmaBreathDelays[BMAGIC_MAGMA_BREATH_DELAY_COUNT] = {0x00, 0x
                                                                         0x14, 0x18, 0x14, 0x18, 0x14, 0x18, 0x14, 0x18};
 
 /* D_801EFA00 */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_MagmaBreathRecordRun};
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_MagmaBreathRecordRun};
 
 /* D_801EFA04 */
-static Callback s_BMagicMagmaBreathRecordStepHandlers[BMAGIC_MAGMA_BREATH_RECORD_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicMagmaBreathRecordStepHandlers[BMAGIC_MAGMA_BREATH_RECORD_STEP_COUNT] = {
     BMagic_MagmaBreathRecordLaunch, BMagic_MagmaBreathRecordFly, BMagic_MagmaBreathRecordLand,
     BMagic_MagmaBreathFlareFade};

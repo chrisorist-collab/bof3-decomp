@@ -16,11 +16,12 @@ enum {
 
 /* D_801D1B1C */
 /* D_801D1B2C */
-extern Callback g_SceneScenario15ScanModeHandlers[SCE15EF2_SCENARIO15_SCAN_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_SceneScenario15ScanModeHandlers[SCE15EF2_SCENARIO15_SCAN_MODE_HANDLERS_COUNT];
 /* D_801D1B38 */
-extern Callback g_SceneScenario15EllipseModeHandlers[SCE15EF2_SCENARIO15_ELLIPSE_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_SceneScenario15EllipseModeHandlers[SCE15EF2_SCENARIO15_ELLIPSE_MODE_HANDLERS_COUNT];
 /* D_801D1B48 */
-extern Callback g_SceneScenario15RedGradientModeHandlers[SCE15EF2_SCENARIO15_RED_GRADIENT_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback
+    g_SceneScenario15RedGradientModeHandlers[SCE15EF2_SCENARIO15_RED_GRADIENT_MODE_HANDLERS_COUNT];
 
 void Scene_EndScan(void);
 void Scene_Scenario15EllipseGrow(void);

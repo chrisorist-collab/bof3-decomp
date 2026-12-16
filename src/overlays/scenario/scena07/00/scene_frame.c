@@ -1411,4 +1411,5 @@ MATCH void Scene_RunDolphinBattle(void) {
 }
 
 /* D_801FDE10 */
+PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_InitAngelChapter, Scene_ModeEnterArea, Scene_ModeRun};

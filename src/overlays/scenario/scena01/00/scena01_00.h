@@ -106,8 +106,8 @@ void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario01Handlers;
 
 /* D_801FE364 */
-extern Callback g_Scenario01RunHandlers[SCENARIO_01_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario01RunHandlers[SCENARIO_01_RUN_HANDLER_COUNT];
 /* D_801FE370 */
-extern Callback g_Scenario01DispatchHandlers[SCENARIO_01_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario01DispatchHandlers[SCENARIO_01_DISPATCH_HANDLER_COUNT];
 
 #endif

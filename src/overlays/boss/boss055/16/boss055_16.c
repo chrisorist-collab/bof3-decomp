@@ -600,30 +600,38 @@ u8* g_BossPaletteAnimFrames[BOSS055_PALETTE_ANIM_FRAME_COUNT] = {
     (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20],
     (u8*)&g_BossSoundAndPaletteWords[20]};
 /* D_800C356C */
+PORT(const)
 Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitEnemyScript,  Battle_EnemyDoNothing,     Boss_RunStep,          Battle_EnemyUpdateIdle,
     Boss_RunStrikeSubStep, Boss_RunStrikeStep,        Boss_RunHitStep,       Boss_RunCastStep,
     Boss_RunMagicAction,   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, Battle_EnemyReact};
 /* D_800C359C */
-Callback g_BossStepHandlers[BOSS_STEP_COUNT]                 = {Boss_StartStance, Boss_EnterIdleMode};
+PORT(const) Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Boss_StartStance, Boss_EnterIdleMode};
 /* D_800C35A4 */
-Callback g_BossStrikeSubStepHandlers[BOSS_PAIR_STEP_COUNT]   = {Boss_StartStrikeOverlay, Boss_TickStrikeSound};
+PORT(const)
+Callback g_BossStrikeSubStepHandlers[BOSS_PAIR_STEP_COUNT] = {Boss_StartStrikeOverlay, Boss_TickStrikeSound};
 /* D_800C35AC */
+PORT(const)
 Callback g_BossStrikeStepHandlers[BOSS055_STRIKE_STEP_COUNT] = {Boss_MarkStrikeTarget, Boss_RaiseEffectPlaying};
 /* D_800C35B4 */
-Callback g_BossHitStepHandlers[BOSS_HIT_STEP_COUNT]          = {Boss_StartHitReact,     Battle_EnemyUpdateDamage,
-                                                                Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
-                                                                Boss_StartDeath,        Battle_EnemyRunHPChange};
+PORT(const)
+Callback g_BossHitStepHandlers[BOSS_HIT_STEP_COUNT] = {Boss_StartHitReact,     Battle_EnemyUpdateDamage,
+                                                       Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
+                                                       Boss_StartDeath,        Battle_EnemyRunHPChange};
 /* D_800C35CC */
-Callback g_BossCastStepHandlers[BOSS055_CAST_STEP_COUNT]     = {Boss_StartCastAction, Boss_TickCastSound,
-                                                                Boss_WaitCastAnim};
+PORT(const)
+Callback g_BossCastStepHandlers[BOSS055_CAST_STEP_COUNT] = {Boss_StartCastAction, Boss_TickCastSound,
+                                                            Boss_WaitCastAnim};
 /* D_800C35D8 */
-Callback g_BossMagicStepHandlers[BOSS055_MAGIC_STEP_COUNT]   = {
+PORT(const)
+Callback g_BossMagicStepHandlers[BOSS055_MAGIC_STEP_COUNT] = {
     Boss_StepMagicAnim, Boss_ConsumeMagicAP, Boss_WaitMagicEffect, Boss_ClearPartSync, Boss_EndHolocaustAction};
 /* D_800C35EC */
+PORT(const)
 Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_EnemyScriptIdle1,
                                                                   Boss_EnemyScriptIdle2};
 /* D_800C35F8 */
-Callback g_BossEffectModeHandlers[BOSS055_EFFECT_MODE_COUNT]   = {
+PORT(const)
+Callback g_BossEffectModeHandlers[BOSS055_EFFECT_MODE_COUNT] = {
     Boss_RunLowerLayer,    Boss_RunUpperLayer,   Boss_RunCoreLayer,       Boss_RunCastOverlay,
     Boss_RunStrikeOverlay, Boss_RunReactOverlay, Boss_RunHolocaustOverlay};

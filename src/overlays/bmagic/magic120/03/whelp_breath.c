@@ -3,7 +3,7 @@
 
 #define BMAGIC_WHELP_BREATH_STREAM_STEP_COUNT 5
 
-static Callback s_BMagicWhelpBreathStreamStepHandlers[BMAGIC_WHELP_BREATH_STREAM_STEP_COUNT];
+static PORT(const) Callback s_BMagicWhelpBreathStreamStepHandlers[BMAGIC_WHELP_BREATH_STREAM_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -580,11 +580,12 @@ MATCH static void BMagic_WhelpBreathDrawShadeWedge(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* D_801F0CB0 */
-static Callback s_BMagicWhelpBreathStreamStepHandlers[BMAGIC_WHELP_BREATH_STREAM_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicWhelpBreathStreamStepHandlers[BMAGIC_WHELP_BREATH_STREAM_STEP_COUNT] = {
     BMagic_WhelpBreathStreamStart, BMagic_WhelpBreathStreamGrow, Effect_CountUpTimerCallSelector,
     Effect_HoldBreathStream, Effect_FadeBreathStream};
 
 /* D_801F0CC4 */
+PORT(const)
 Callback BMagic_StepHandlers[BMAGIC_STEP_COUNT] = {BMagic_WhelpBreathActorStart, BMagic_WhelpBreathActorPlay,
                                                    BMagic_WhelpBreathActorLoop,  BMagic_WhelpBreathPuffsLoop,
                                                    BMagic_WhelpBreathPuffsEnd,   BMagic_WhelpBreathShadeFadeIn,

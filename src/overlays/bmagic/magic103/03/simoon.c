@@ -4,7 +4,7 @@
 
 #define BMAGIC_SIMOON_DOME_STEP_COUNT 3
 
-static Callback s_BMagicSimoonDomeStepHandlers[BMAGIC_SIMOON_DOME_STEP_COUNT];
+static PORT(const) Callback s_BMagicSimoonDomeStepHandlers[BMAGIC_SIMOON_DOME_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -266,12 +266,12 @@ MATCH void BMagic_SimoonShadowGrow(void){BMAGIC_STEP_SHADOW_GROW(8)}
 MATCH static void BMagic_SimoonDrawShadow(void){BMAGIC_DRAW_SHADOW_DISC(0x160)}
 
 /* D_801F0794 */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
     BMagic_SimoonDomeUpdate,
     BMagic_SimoonGlowUpdate,
     BMagic_SimoonShadowUpdate
 };
 
 /* D_801F07A0 */
-static Callback s_BMagicSimoonDomeStepHandlers[BMAGIC_SIMOON_DOME_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicSimoonDomeStepHandlers[BMAGIC_SIMOON_DOME_STEP_COUNT] = {
     BMagic_SimoonDomePlace, BMagic_SimoonDomeGrow, BMagic_SimoonDomeEnd};

@@ -3,7 +3,7 @@
 
 #define BMAGIC_TSUNAMI_WAVE_STEP_COUNT 5
 
-static Callback s_BMagicTsunamiWaveStepHandlers[BMAGIC_TSUNAMI_WAVE_STEP_COUNT];
+static PORT(const) Callback s_BMagicTsunamiWaveStepHandlers[BMAGIC_TSUNAMI_WAVE_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -395,8 +395,9 @@ MATCH static void BMagic_TsunamiRingSetMatrix(void) {
 }
 
 /* D_801F0064 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_TsunamiWaveUpdate, BMagic_TsunamiRingsUpdate};
 /* D_801F006C */
-static Callback s_BMagicTsunamiWaveStepHandlers[BMAGIC_TSUNAMI_WAVE_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicTsunamiWaveStepHandlers[BMAGIC_TSUNAMI_WAVE_STEP_COUNT] = {
     BMagic_TsunamiWaveStart, BMagic_TsunamiWaveRise, BMagic_TsunamiWaveGrow, BMagic_TsunamiWaveShrink,
     BMagic_TsunamiWaveEnd};

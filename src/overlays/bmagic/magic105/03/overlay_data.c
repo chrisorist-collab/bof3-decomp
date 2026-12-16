@@ -1,6 +1,7 @@
 #include "magic105_03.h"
 
 /* D_801F0048 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_KyrieOrbUpdate};
 /* D_801F004C */
 s16      g_BMagicKyrieWaveEdges[KYRIE_ORB_COUNT + 1] ALIGNED(4)          = {-288, -192, -128, -64, 0, 64, 128, 224};

@@ -1,8 +1,8 @@
 /* magic045: one source file; the bytes show no boundary inside this image. */
 #include "magic045_00.h"
 
-static Callback s_BMagicBoneDartShaftHandlers[BMAGIC_BONE_DART_STEP_COUNT];
-static Callback s_BMagicBoneDartShadowHandlers[BMAGIC_BONE_DART_STEP_COUNT];
+static PORT(const) Callback s_BMagicBoneDartShaftHandlers[BMAGIC_BONE_DART_STEP_COUNT];
+static PORT(const) Callback s_BMagicBoneDartShadowHandlers[BMAGIC_BONE_DART_STEP_COUNT];
 
 static void BMagic_BoneDartStart(void);
 
@@ -231,12 +231,13 @@ MATCH static void BMagic_BoneDartShadowClear(void) {
 }
 
 /* D_801EF8D8 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_BONE_DART_MODE_COUNT] = {BMagic_BoneDartShaftUpdate,
                                                                     BMagic_BoneDartShadowUpdate};
 
 /* D_801EF8E0 */
-static Callback s_BMagicBoneDartShaftHandlers[BMAGIC_BONE_DART_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicBoneDartShaftHandlers[BMAGIC_BONE_DART_STEP_COUNT] = {
     BMagic_BoneDartShaftStart, BMagic_BoneDartShaftFly, BMagic_BoneDartShaftBounce, Effect_TickDownAndClear};
 /* D_801EF8F0 */
-static Callback s_BMagicBoneDartShadowHandlers[BMAGIC_BONE_DART_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicBoneDartShadowHandlers[BMAGIC_BONE_DART_STEP_COUNT] = {
     BMagic_BoneDartShadowStart, BMagic_BoneDartShadowFollow, BMagic_BoneDartShadowFade, BMagic_BoneDartShadowClear};

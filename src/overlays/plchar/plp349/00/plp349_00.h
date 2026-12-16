@@ -10,7 +10,7 @@
 #define CHAR_PERSONAL_ACTION_HAS_CUE 0
 
 /* D_801CF5EC */
-extern Callback g_PlCharTeepoRouteStepHandlers[PLCHAR_ROUTE_STEPS];
+extern PORT(const) Callback g_PlCharTeepoRouteStepHandlers[PLCHAR_ROUTE_STEPS];
 
 /* func_801CEC18 */
 s32 PlChar_SpawnLinkedFromCell(s16 x, s16 y);

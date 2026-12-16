@@ -1,9 +1,11 @@
 #include "scena10_00.h"
 
 /* D_801FE8F4 */
+PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
 
 /* D_801FE900 */
+PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {Scene_ModeIdle,
                                                             Scene_RunGarrFlashback,
                                                             Scene_RunDeisMeeting,

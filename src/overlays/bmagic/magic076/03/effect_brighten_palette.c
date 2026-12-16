@@ -4,8 +4,8 @@
 #define BMAGIC_REVIVE_SPARK_COUNT_COUNT 4
 #define BMAGIC_REVIVE_SLOT_MODE_COUNT   1
 
-static u8       s_BMagicReviveSparkCounts[BMAGIC_REVIVE_SPARK_COUNT_COUNT];
-static Callback s_BMagicReviveSlotModeHandlers[BMAGIC_REVIVE_SLOT_MODE_COUNT];
+static u8 s_BMagicReviveSparkCounts[BMAGIC_REVIVE_SPARK_COUNT_COUNT];
+static PORT(const) Callback s_BMagicReviveSlotModeHandlers[BMAGIC_REVIVE_SLOT_MODE_COUNT];
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
@@ -190,9 +190,10 @@ MATCH void BMagic_ReviveSparkLaunch(void) {
 /* func_801EFD60 */
 
 /* D_801F0488 */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_RevivePillarUpdate};
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_RevivePillarUpdate};
 
 /* D_801F048C */
+PORT(const)
 Callback g_BMagicRevivePillarStepHandlers[BMAGIC_REVIVE_PILLAR_STEP_COUNT] = {
     BMagic_RevivePillarPlace, BMagic_RevivePillarSpawnSparks, Effect_CountDownAndStep, Effect_TickOnTimerZero};
 
@@ -200,7 +201,7 @@ Callback g_BMagicRevivePillarStepHandlers[BMAGIC_REVIVE_PILLAR_STEP_COUNT] = {
 static u8 s_BMagicReviveSparkCounts[BMAGIC_REVIVE_SPARK_COUNT_COUNT] = {0x10, 0x18, 0x00, 0x00};
 
 /* D_801F04A0 */
-static Callback s_BMagicReviveSlotModeHandlers[BMAGIC_REVIVE_SLOT_MODE_COUNT] = {Effect_DrawRings};
+static PORT(const) Callback s_BMagicReviveSlotModeHandlers[BMAGIC_REVIVE_SLOT_MODE_COUNT] = {Effect_DrawRings};
 
 /* D_801F04A4 */
 BattleEffect g_BMagicReviveEffects[BMAGIC_REVIVE_EFFECT_COUNT] = {0};

@@ -17,9 +17,9 @@ extern u16 g_BossEnemyActions[BOSS014_ENEMY_ACTION_COUNT];
 /* The enemy-work mode dispatch each installer publishes at script_handler. */
 
 /* D_800C1B80 */
-extern Callback g_BossSample8ModeHandlers[BATTLE_ENEMY_MODE_COUNT];
+extern PORT(const) Callback g_BossSample8ModeHandlers[BATTLE_ENEMY_MODE_COUNT];
 /* D_800C1BB0 */
-extern Callback g_BossSample8ScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
+extern PORT(const) Callback g_BossSample8ScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
 
 void Boss_DoNothing(void);
 

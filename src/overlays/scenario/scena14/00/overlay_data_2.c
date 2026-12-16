@@ -13,6 +13,7 @@ SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) =
 };
 
 /* D_801FC488 */
+PORT(const)
 Callback g_Scenario14RunHandlers[SCENARIO_14_RUN_HANDLER_COUNT] = {
     Scene_JoinPartyRyuAdultReiNinaAdult,
     Scene_SetPartyRyuAdultReiPeco,
@@ -30,6 +31,7 @@ Callback g_Scenario14RunHandlers[SCENARIO_14_RUN_HANDLER_COUNT] = {
 };
 
 /* D_801FC4BC */
+PORT(const)
 Callback g_Scenario14DispatchHandlers[SCENARIO_14_DISPATCH_HANDLER_COUNT] = {
     Party_KeepOnlyRyuAdult,
 };

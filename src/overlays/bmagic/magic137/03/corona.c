@@ -4,7 +4,7 @@
 
 #define BMAGIC_CORONA_RAY_STEP_COUNT 8
 
-static Callback s_BMagicCoronaRayStepHandlers[BMAGIC_CORONA_RAY_STEP_COUNT];
+static PORT(const) Callback s_BMagicCoronaRayStepHandlers[BMAGIC_CORONA_RAY_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -294,9 +294,10 @@ MATCH void Effect_End(void) {
 }
 
 /* D_801F00F8 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_CoronaRayUpdate, BMagic_CoronaFlashUpdate,
                                                                  Effect_DispatchStep};
 /* D_801F0104 */
-static Callback s_BMagicCoronaRayStepHandlers[BMAGIC_CORONA_RAY_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicCoronaRayStepHandlers[BMAGIC_CORONA_RAY_STEP_COUNT] = {
     BMagic_CoronaRayStart,     BMagic_CoronaRayGrow,  BMagic_CoronaRayHold,    Effect_Drift,
     Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_CountDownAndStep, Effect_TickOnTimerZero};

@@ -4,7 +4,7 @@
 #define BMAGIC_ICEBLAST_SHARD_MODE_COUNT 2
 #define BMAGIC_MAGIC095_MODE_COUNT       5
 
-static Callback s_BMagicIceblastShardModeHandlers[BMAGIC_ICEBLAST_SHARD_MODE_COUNT];
+static PORT(const) Callback s_BMagicIceblastShardModeHandlers[BMAGIC_ICEBLAST_SHARD_MODE_COUNT];
 
 static void BMagic_IceblastDrawDisc(void);
 static void BMagic_IceblastDrawSpires(void);
@@ -449,8 +449,8 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
 }
 
 /* D_801F0654 */
-static Callback s_BMagicIceblastShardModeHandlers[BMAGIC_ICEBLAST_SHARD_MODE_COUNT] = {BMagic_IceblastShardWait,
-                                                                                       BMagic_IceblastIceShardRun};
+static PORT(const) Callback s_BMagicIceblastShardModeHandlers[BMAGIC_ICEBLAST_SHARD_MODE_COUNT] = {
+    BMagic_IceblastShardWait, BMagic_IceblastIceShardRun};
 
 /* D_801F065C */
 s8 g_BMagicIceblastVertexJitter[BMAGIC_ICEBLAST_VERTEX_JITTER_COUNT] = {0};

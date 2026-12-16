@@ -24,30 +24,38 @@ MATCH void PlChar_StartFreeFacing(void) {
 /* func_801CFB40 */
 
 /* D_801CFB84 */
+PORT(const)
 Callback g_PlCharRyuRouteModeStepHandlers[PLCHAR_ROUTE_STEPS] = {PlChar_StartTurnRyu, PlChar_RunStepScriptRyu,
                                                                  Actor_EndRoute};
 
 /* D_801CFB90 */
+PORT(const)
 Callback g_PlCharWalkInteractStepHandlers[PLCHAR_WALK_INTERACT_STEPS] = {
     PlChar_StartFacingInteract, PlChar_RunFacingInteract, PlChar_AdvanceScript};
 
 /* D_801CFB9C */
+PORT(const)
 Callback g_PlCharNinaRouteStepHandlers[PLCHAR_ROUTE_STEPS] = {PlChar_StartTurn, PlChar_RunStepScript, Actor_EndRoute};
 
 /* D_801CFBA8 */
+PORT(const)
 Callback g_PlCharSpawnedActorTurnStepHandlers[PLCHAR_SPAWN_TURN_STEPS] = {PlChar_StartSpawnedActorTurn,
                                                                           PlChar_ClearModeIfSlotFree};
 
 /* D_801CFBB0 */
+PORT(const)
 Callback g_PlCharMomoRouteStepHandlers[PLCHAR_ROUTE_STEPS] = {PlChar_StartTurnMomo, PlChar_AdvanceFacingTurn,
                                                               Actor_EndRoute};
 
 /* D_801CFBBC */
-Callback g_PlCharLinkSlotStepHandlers[PLCHAR_LINK_SLOT_STEPS]  = {PlChar_StartFreeFacing, PlChar_ClaimLinkSlot,
-                                                                  PlChar_PollScriptRequest};
+PORT(const)
+Callback g_PlCharLinkSlotStepHandlers[PLCHAR_LINK_SLOT_STEPS] = {PlChar_StartFreeFacing, PlChar_ClaimLinkSlot,
+                                                                 PlChar_PollScriptRequest};
 /* D_801CFBC8 */
-Callback g_PlCharRouteModeHandlers[PLCHAR_ROUTE_MODES]         = {PlChar_UpdateRyuRouteMode, PlChar_UpdateNinaRouteMode,
-                                                                  PlChar_UpdateMomoRouteMode};
+PORT(const)
+Callback g_PlCharRouteModeHandlers[PLCHAR_ROUTE_MODES] = {PlChar_UpdateRyuRouteMode, PlChar_UpdateNinaRouteMode,
+                                                          PlChar_UpdateMomoRouteMode};
 /* D_801CFBD4 */
+PORT(const)
 Callback g_PlCharCharacterModeHandlers[PLCHAR_CHARACTER_MODES] = {
     PlChar_RunWalkInteractMode, PlChar_RunSpawnedActorTurnMode, PlChar_UpdateLinkSlotMode};

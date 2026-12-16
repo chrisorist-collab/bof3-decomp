@@ -3,7 +3,7 @@
 
 #define BMAGIC_EVIL_EYE_BEAM_STEP_COUNT 4
 
-static Callback s_BMagicEvilEyeBeamStepHandlers[BMAGIC_EVIL_EYE_BEAM_STEP_COUNT];
+static PORT(const) Callback s_BMagicEvilEyeBeamStepHandlers[BMAGIC_EVIL_EYE_BEAM_STEP_COUNT];
 
 static void BMagic_EvilEyeStart(void);
 static void Effect_RecordTrail(void);
@@ -374,10 +374,11 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
 /* func_801F0390 */
 
 /* D_801F0A1C */
-static Callback s_BMagicEvilEyeBeamStepHandlers[BMAGIC_EVIL_EYE_BEAM_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicEvilEyeBeamStepHandlers[BMAGIC_EVIL_EYE_BEAM_STEP_COUNT] = {
     BMagic_EvilEyeBeamAim, BMagic_EvilEyeBeamSeek, BMagic_EvilEyeBeamTrail, Effect_EndTrail};
 
 /* D_801F0A2C */
+PORT(const)
 Callback g_BMagicEvilEyeSparkStepHandlers[BMAGIC_EVIL_EYE_SPARK_STEP_COUNT] = {
     BMagic_EvilEyeSparkStart, BMagic_EvilEyeSparkGrow, BMagic_EvilEyeSparkFade};
 

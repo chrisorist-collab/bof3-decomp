@@ -472,19 +472,24 @@ MATCH static void Scene_DrawRedFade(u8 red) {
 #include "overlays/scenario/shared/Scene_ScanBars.inc.c"
 
 /* D_801D27CC */
+PORT(const)
 Callback g_SceneScenario15RedGradientModeHandlers[SCE15EF3_SCENARIO15_RED_GRADIENT_MODE_HANDLERS_COUNT] = {
     Scene_Scenario15RedGradientStart, Scene_Scenario15RedGradientFadeIn, Scene_Scenario15RedGradientFadeOut};
 /* D_801D27D8 */
+PORT(const)
 Callback g_SceneScenario15PillarModeHandlers[SCE15EF3_SCENARIO15_PILLAR_MODE_HANDLERS_COUNT] = {
     Scene_Scenario15PillarStart, Scene_Scenario15PillarRise, Scene_StepAdvanceActorMode,
     Scene_Scenario15PillarAdvanceMode, Scene_Scenario15PillarClear};
 /* D_801D27EC */
+PORT(const)
 Callback g_SceneScenario15BeamModeHandlers[SCE15EF3_SCENARIO15_BEAM_MODE_HANDLERS_COUNT] = {
     Scene_Scenario15BeamStart, Scene_Scenario15BeamDrop, Scene_Scenario15BeamOpen, Scene_Scenario15BeamClose,
     Scene_Scenario15BeamShrink};
 /* D_801D2800 */
+PORT(const)
 Callback g_SceneScenario15RedFadeModeHandlers[SCE15EF3_SCENARIO15_RED_FADE_MODE_HANDLERS_COUNT] = {
     Scene_Scenario15RedFadeStart, Scene_Scenario15RedFadeIn, Scene_Scenario15RedFadeOut};
 /* D_801D280C */
+PORT(const)
 Callback g_SceneScenario15ScanModeHandlers[SCE15EF3_SCENARIO15_SCAN_MODE_HANDLERS_COUNT] = {
     Scene_EndScan, Scene_Scenario15ScanSpawn, Scene_Scenario15ScanClear};

@@ -1,12 +1,14 @@
 #include "scena07_00.h"
 
 /* D_801FDD14 */
+PORT(const)
 Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] ALIGNED(4) = {
     (Callback)Scene_RunActorStep,    (Callback)Scene_StepAreaTint,   (Callback)Scene_UpdateDropTrail,
     (Callback)Scene_UpdateStreak,    (Callback)Scene_UpdateColumn,   (Callback)Scene_UpdateRightRing,
     (Callback)Scene_UpdateRingSpark, (Callback)Scene_UpdateLeftRing, (Callback)Scene_UpdateSphere,
     (Callback)Scene_UpdateGlideTrail};
 /* D_801FDD3C */
+PORT(const)
 Callback g_SceneActorStepHandlers[SCENE_ACTOR_STEP_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_SparkEmitterInit, (Callback)Scene_SparkEmitterRun, (Callback)Scene_SparkEmitterEnd};
 /* D_801FDD48 */

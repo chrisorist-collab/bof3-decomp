@@ -1,6 +1,7 @@
 #include "magic087_03.h"
 
 /* D_801F0508 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_SilenceChildPhase};
 /* D_801F050C */
 Callback g_BMagicSilenceChildStepHandlers[BMAGIC_SILENCE_CHILD_STEP_COUNT] ALIGNED(4) = {

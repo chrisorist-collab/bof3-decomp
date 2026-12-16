@@ -40,11 +40,11 @@ s32  Scene_BandSpawn(s32 x, s32 y, s32 area_slot, s32 owner_slot, u8 link);
 
 /* D_801FE57C */
 /* D_801FE5A0 */
-extern Callback g_GlowModeHandlers[SCENA15_GLOW_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_GlowModeHandlers[SCENA15_GLOW_MODE_HANDLERS_COUNT];
 /* D_801FE5B0 */
-extern Callback g_PartyDarkenHandlers[SCENA15_PARTY_DARKEN_HANDLERS_COUNT];
+extern PORT(const) Callback g_PartyDarkenHandlers[SCENA15_PARTY_DARKEN_HANDLERS_COUNT];
 /* D_801FE5C0 */
-extern Callback g_MyriaDarkenHandlers[SCENA15_MYRIA_DARKEN_HANDLERS_COUNT];
+extern PORT(const) Callback g_MyriaDarkenHandlers[SCENA15_MYRIA_DARKEN_HANDLERS_COUNT];
 
 /* One textured cell of the scene's sprite sheet. */
 typedef struct Scena15SpriteCell {
@@ -70,11 +70,11 @@ FAKE_ALIAS_DECL(u8 g_AreaScrollMode);
 FAKE_ALIAS_DECL(s16 D_801492DA);
 FAKE_ALIAS_DECL(s16 D_801492DC);
 /* D_801FE5CC */
-extern Callback g_BandModeHandlers[SCENA15_BAND_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_BandModeHandlers[SCENA15_BAND_MODE_HANDLERS_COUNT];
 /* D_801FE608 */
-extern u8       g_SampleEncounters[SCENA15_SAMPLE_ENCOUNTERS_COUNT];
+extern u8 g_SampleEncounters[SCENA15_SAMPLE_ENCOUNTERS_COUNT];
 /* D_801FE694 */
-extern u8       g_MyriaActorSpawns[SCENA15_MYRIA_ACTOR_SPAWNS_COUNT];
+extern u8 g_MyriaActorSpawns[SCENA15_MYRIA_ACTOR_SPAWNS_COUNT];
 
 /* D_801FE6C8 */
 extern u8      g_MyriaPartySpawns[SCENA15_MYRIA_PARTY_SPAWNS_COUNT];
@@ -141,8 +141,8 @@ void Scene_DispatchIdle(void);
 void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario15Handlers;
 /* D_801FE724 */
-extern Callback         g_Scenario15RunHandlers[SCENARIO_15_RUN_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario15RunHandlers[SCENARIO_15_RUN_HANDLER_COUNT];
 /* D_801FE734 */
-extern Callback         g_Scenario15DispatchHandlers[SCENARIO_15_DISPATCH_HANDLER_COUNT];
+extern PORT(const) Callback g_Scenario15DispatchHandlers[SCENARIO_15_DISPATCH_HANDLER_COUNT];
 
 #endif

@@ -223,11 +223,12 @@ MATCH static void Boss_ResetEffect(void) {
 }
 
 /* D_800C2140 */
-u8       g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]  = {0x00, 0x80, 0x01, 0x81, 0x03, 0x83,
-                                                        0x00, 0x80, 0x00, 0x80, 0x00, 0x00};
+u8  g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]  = {0x00, 0x80, 0x01, 0x81, 0x03, 0x83,
+                                                   0x00, 0x80, 0x00, 0x80, 0x00, 0x00};
 /* D_800C214C */
-u16      g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT] = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT] = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
 /* D_800C2154 */
+PORT(const)
 Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitEnemyScript,      Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
     Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_RunDropHitStep,
@@ -235,19 +236,24 @@ Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  Battle_EnemyReact};
 
 /* D_800C2184 */
+PORT(const)
 Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Boss_StartDropAttack, Boss_SpawnDropEffect, Boss_DropStepIdle2};
 /* D_800C2190 */
-Callback g_BossDropHitStepHandlers[BOSS_PAIR_STEP_COUNT]       = {Boss_ApplyPartyHit, Boss_RaiseEffectPlaying};
+PORT(const) Callback g_BossDropHitStepHandlers[BOSS_PAIR_STEP_COUNT] = {Boss_ApplyPartyHit, Boss_RaiseEffectPlaying};
 /* D_800C2198 */
+PORT(const)
 Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_EnemyScriptIdle1,
                                                                   Boss_EnemyScriptIdle2};
 
 /* D_800C21A4 */
+PORT(const)
 Callback g_BossDropEffectModeHandlers[BOSS_PAIR_STEP_COUNT] = {Boss_UpdateDropEffect, Boss_UpdateDropShadow};
 
 /* D_800C21AC */
+PORT(const)
 Callback g_BossDropStepHandlers[BOSS028_DROP_STEP_COUNT] = {Boss_InitDropEffect, Boss_FallDropEffect,
                                                             Boss_BounceDropEffect, Boss_RiseDropEffect};
 
 /* D_800C21BC */
+PORT(const)
 Callback g_BossShadowStepHandlers[BOSS_SUB_STEP_COUNT] = {Boss_InitDropShadow, Boss_LoopDropShadow, Boss_ResetEffect};

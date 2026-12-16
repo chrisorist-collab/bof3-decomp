@@ -43,24 +43,24 @@ extern u16* g_BattleDragonArchives[DRAGON_ARCHIVE_FORM_COUNT][DRAGON_ARCHIVE_FAC
 /* D_801F1BF4 */
 /* The ring UV rows held in the table's first words, read by the ring draw. */
 /* D_801F1C14 */
-extern u8            g_BMagicRingUvRows[BMAGIC_RING_UV_ROW_COUNT];
+extern u8 g_BMagicRingUvRows[BMAGIC_RING_UV_ROW_COUNT];
 /* D_801F1C24 */
-extern Callback      g_BMagicKaiserBreathBeamStepHandlers[BMAGIC_KAISER_BREATH_BEAM_STEP_COUNT];
+extern PORT(const) Callback g_BMagicKaiserBreathBeamStepHandlers[BMAGIC_KAISER_BREATH_BEAM_STEP_COUNT];
 /* D_801F1C30 */
-extern Callback      g_BMagicKaiserBreathParticleModeHandlers[BMAGIC_KAISER_BREATH_PARTICLE_MODE_COUNT];
+extern PORT(const) Callback g_BMagicKaiserBreathParticleModeHandlers[BMAGIC_KAISER_BREATH_PARTICLE_MODE_COUNT];
 /* The orbit phase of each orb, by its index; the angle is the phase shifted left by 7. */
 /* D_801F1C38 */
-extern u8            g_BMagicKaiserBreathOrbPhases[BMAGIC_KAISER_BREATH_ORB_PHASE_COUNT];
+extern u8 g_BMagicKaiserBreathOrbPhases[BMAGIC_KAISER_BREATH_ORB_PHASE_COUNT];
 /* D_801F1C48 */
-extern Callback      g_BMagicKaiserBreathOrbStepHandlers[BMAGIC_KAISER_BREATH_ORB_STEP_COUNT];
+extern PORT(const) Callback g_BMagicKaiserBreathOrbStepHandlers[BMAGIC_KAISER_BREATH_ORB_STEP_COUNT];
 /* The orbit phase of each spark, by its index; the angle is the phase shifted left by 6. */
 /* D_801F1C54 */
-extern u8            g_BMagicKaiserBreathSparkPhases[BMAGIC_KAISER_BREATH_SPARK_PHASE_COUNT];
+extern u8 g_BMagicKaiserBreathSparkPhases[BMAGIC_KAISER_BREATH_SPARK_PHASE_COUNT];
 /* The depth of each spark in the 0x40 units its position adds. */
 /* D_801F1C74 */
-extern u8            g_BMagicKaiserBreathSparkDepths[BMAGIC_KAISER_BREATH_SPARK_DEPTH_COUNT];
+extern u8 g_BMagicKaiserBreathSparkDepths[BMAGIC_KAISER_BREATH_SPARK_DEPTH_COUNT];
 /* D_801F1C94 */
-extern Callback      g_BMagicKaiserBreathSparkStepHandlers[BMAGIC_KAISER_BREATH_SPARK_STEP_COUNT];
+extern PORT(const) Callback g_BMagicKaiserBreathSparkStepHandlers[BMAGIC_KAISER_BREATH_SPARK_STEP_COUNT];
 /* D_801F1CA0 */
 extern BMagicEffect  g_BMagicKaiserBreathParticles[BMAGIC_KAISER_BREATH_PARTICLE_COUNT];
 /* D_801F24E0 */

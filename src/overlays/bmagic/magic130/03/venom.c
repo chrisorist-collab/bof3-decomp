@@ -4,8 +4,8 @@
 #define BMAGIC_VENOM_SPRITE_STEP_COUNT 4
 #define BMAGIC_VENOM_RING_STEP_COUNT   4
 
-static Callback s_BMagicVenomSpriteStepHandlers[BMAGIC_VENOM_SPRITE_STEP_COUNT];
-static Callback s_BMagicVenomRingStepHandlers[BMAGIC_VENOM_RING_STEP_COUNT];
+static PORT(const) Callback s_BMagicVenomSpriteStepHandlers[BMAGIC_VENOM_SPRITE_STEP_COUNT];
+static PORT(const) Callback s_BMagicVenomRingStepHandlers[BMAGIC_VENOM_RING_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -235,13 +235,14 @@ MATCH static void BMagic_VenomRingDrawBand(void) {
 }
 
 /* D_801EFA44 */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_VenomSpriteUpdate, BMagic_VenomRingUpdate};
 
 /* D_801EFA4C */
-static Callback s_BMagicVenomSpriteStepHandlers[BMAGIC_VENOM_SPRITE_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicVenomSpriteStepHandlers[BMAGIC_VENOM_SPRITE_STEP_COUNT] = {
     BMagic_VenomSpriteStart, BMagic_VenomSpriteShadeUp, Effect_CountDownTimerStep, BMagic_VenomSpriteFade};
 /* D_801EFA5C */
-static Callback s_BMagicVenomRingStepHandlers[BMAGIC_VENOM_RING_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicVenomRingStepHandlers[BMAGIC_VENOM_RING_STEP_COUNT] = {
     BMagic_VenomRingStart, BMagic_VenomRingGrow, BMagic_VenomRingHold, Effect_WaitThenEnd};
 
 /* D_801EFA6C */

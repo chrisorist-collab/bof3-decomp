@@ -482,7 +482,7 @@ extern BMagicOrbit* g_BMagicOrbit;
 #ifndef BMAGIC_EFFECT_MODE_COUNT
   #define BMAGIC_EFFECT_MODE_COUNT 1
 #endif
-extern Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT];
+extern PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT];
 
 /* The red and blue weight of one ring shade; the green follows the effect timer alone. */
 typedef struct BMagicTint {

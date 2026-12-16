@@ -14,7 +14,7 @@
 void BMagic_FireblastSlotUpdate(void);
 
 /* D_801F07C0 */
-extern Callback g_BMagicFireblastTargetStepHandlers[BMAGIC_FIREBLAST_TARGET_STEP_COUNT];
+extern PORT(const) Callback g_BMagicFireblastTargetStepHandlers[BMAGIC_FIREBLAST_TARGET_STEP_COUNT];
 
 /* The effects of the record table: header.mode picks the handler of s_BMagicFireblastSlotModeHandlers. */
 typedef enum BMagicFireblastSlotMode {

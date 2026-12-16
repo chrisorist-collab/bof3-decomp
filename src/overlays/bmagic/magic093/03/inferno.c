@@ -495,12 +495,14 @@ MATCH static void BMagic_InfernoTargetCenter(void) {
 }
 
 /* D_801F089C */
+PORT(const)
 Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
     BMagic_InfernoScorchUpdate,     BMagic_InfernoScorchStart,       BMagic_InfernoScorchHit,
     BMagic_InfernoScorchEnd,        BMagic_InfernoFlameColumnUpdate, BMagic_InfernoFlameSparkTask,
     BMagic_InfernoFlameColumnStart, BMagic_InfernoFlameColumnPlace,  BMagic_InfernoFlameColumnHold,
     BMagic_InfernoFlameColumnEnd};
 /* D_801F08C4 */
+PORT(const)
 Callback g_BMagicInfernoSparkStepHandlers[BMAGIC_INFERNO_SPARK_STEP_COUNT] = {
     BMagic_InfernoFlameSparkStart, BMagic_InfernoFlameSparkGrow, BMagic_InfernoFlameSparkStretch,
     BMagic_InfernoFlameSparkEnd};

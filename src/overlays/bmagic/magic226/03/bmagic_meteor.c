@@ -6,10 +6,10 @@
 #define BMAGIC_METEOR_STRIKE_FRAGMENT_STEP_COUNT       3
 #define BMAGIC_METEOR_STRIKE_RING_STEP_COUNT           3
 
-static Callback s_BMagicMeteorStrikeSlotModeHandlers[BMAGIC_METEOR_STRIKE_SLOT_MODE_COUNT];
-static s32      s_BMagicMeteorStrikeFragmentRiseSpeeds[BMAGIC_METEOR_STRIKE_FRAGMENT_RISE_SPEED_COUNT];
-static Callback s_BMagicMeteorStrikeFragmentStepHandlers[BMAGIC_METEOR_STRIKE_FRAGMENT_STEP_COUNT];
-static Callback s_BMagicMeteorStrikeRingStepHandlers[BMAGIC_METEOR_STRIKE_RING_STEP_COUNT];
+static PORT(const) Callback s_BMagicMeteorStrikeSlotModeHandlers[BMAGIC_METEOR_STRIKE_SLOT_MODE_COUNT];
+static s32 s_BMagicMeteorStrikeFragmentRiseSpeeds[BMAGIC_METEOR_STRIKE_FRAGMENT_RISE_SPEED_COUNT];
+static PORT(const) Callback s_BMagicMeteorStrikeFragmentStepHandlers[BMAGIC_METEOR_STRIKE_FRAGMENT_STEP_COUNT];
+static PORT(const) Callback s_BMagicMeteorStrikeRingStepHandlers[BMAGIC_METEOR_STRIKE_RING_STEP_COUNT];
 
 /* func_801EF814 */
 #include "overlays/bmagic/shared/BMagic_DrawDiscs.inc.c"
@@ -248,9 +248,10 @@ MATCH static void BMagic_MeteorStrikeDrawRing(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801F0C40 */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_MeteorStrikeUpdate};
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_MeteorStrikeUpdate};
 
 /* D_801F0C44 */
+PORT(const)
 Callback g_BMagicMeteorStrikeStepHandlers[BMAGIC_METEOR_STRIKE_STEP_COUNT] = {
     BMagic_MeteorStrikeStart, BMagic_MeteorStrikeFall, Effect_SwingCameraAngle, Effect_StartTint,
     BMagic_MeteorStrikeEnd};
@@ -262,7 +263,7 @@ u8 g_BMagicMeteorStrikeFragmentTints[BMAGIC_METEOR_STRIKE_FRAGMENT_TINT_COUNT] =
 u8 g_BMagicMeteorWaveTimers[BMAGIC_METEOR_WAVE_TIMER_COUNT] = {0x20, 0x24, 0x28, 0x2C};
 
 /* D_801F0C60 */
-static Callback s_BMagicMeteorStrikeSlotModeHandlers[BMAGIC_METEOR_STRIKE_SLOT_MODE_COUNT] = {
+static PORT(const) Callback s_BMagicMeteorStrikeSlotModeHandlers[BMAGIC_METEOR_STRIKE_SLOT_MODE_COUNT] = {
     BMagic_MeteorStrikeFragmentUpdate, BMagic_MeteorStrikeRingUpdate};
 
 /* D_801F0C68 */
@@ -270,9 +271,9 @@ static s32 s_BMagicMeteorStrikeFragmentRiseSpeeds[BMAGIC_METEOR_STRIKE_FRAGMENT_
                                                                                                      2097152, 5242880};
 
 /* D_801F0C78 */
-static Callback s_BMagicMeteorStrikeFragmentStepHandlers[BMAGIC_METEOR_STRIKE_FRAGMENT_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicMeteorStrikeFragmentStepHandlers[BMAGIC_METEOR_STRIKE_FRAGMENT_STEP_COUNT] = {
     BMagic_MeteorStrikeFragmentLaunch, BMagic_MeteorStrikeFragmentRise, BMagic_MeteorStrikeFragmentFall};
 
 /* D_801F0C84 */
-static Callback s_BMagicMeteorStrikeRingStepHandlers[BMAGIC_METEOR_STRIKE_RING_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicMeteorStrikeRingStepHandlers[BMAGIC_METEOR_STRIKE_RING_STEP_COUNT] = {
     BMagic_MeteorStrikeRingPlace, BMagic_MeteorStrikeRingRise, BMagic_MeteorStrikeRingFade};

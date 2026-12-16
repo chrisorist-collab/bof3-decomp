@@ -7,7 +7,7 @@
 
 #define BOSS050_ENEMY_ACTION_COUNT 6
 
-extern Callback g_BossAttackEffectStepHandlers[BOSS_SUB_STEP_COUNT];
+extern PORT(const) Callback g_BossAttackEffectStepHandlers[BOSS_SUB_STEP_COUNT];
 
 /* D_801EC2E0 */
 extern u8  g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT];

@@ -3,7 +3,7 @@
 
 #define BMAGIC_HYPNOTIZE_CHILD_MODE_COUNT 6
 
-static Callback s_BMagicHypnotizeChildModeHandlers[BMAGIC_HYPNOTIZE_CHILD_MODE_COUNT];
+static PORT(const) Callback s_BMagicHypnotizeChildModeHandlers[BMAGIC_HYPNOTIZE_CHILD_MODE_COUNT];
 
 /* func_801EEC5C */
 static void BMagic_HypnotizeStart(void);
@@ -315,6 +315,6 @@ MATCH static void BMagic_HypnotizeDrawQuads(void) {
 }
 
 /* D_801EFC9C */
-static Callback s_BMagicHypnotizeChildModeHandlers[BMAGIC_HYPNOTIZE_CHILD_MODE_COUNT] = {
+static PORT(const) Callback s_BMagicHypnotizeChildModeHandlers[BMAGIC_HYPNOTIZE_CHILD_MODE_COUNT] = {
     BMagic_HypnotizeChildInit, BMagic_HypnotizeChildFly,  BMagic_HypnotizeChildChime,
     Effect_AdvanceOnTick,      BMagic_HypnotizeChildHold, BMagic_HypnotizeChildEnd};

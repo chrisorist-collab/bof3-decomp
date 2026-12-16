@@ -3,7 +3,7 @@
 
 #define BMAGIC_FLAME_BREATH_BEAM_STEP_COUNT 5
 
-static Callback s_BMagicFlameBreathBeamStepHandlers[BMAGIC_FLAME_BREATH_BEAM_STEP_COUNT];
+static PORT(const) Callback s_BMagicFlameBreathBeamStepHandlers[BMAGIC_FLAME_BREATH_BEAM_STEP_COUNT];
 
 static void BMagic_FlameBreathBeamDrawTextured(void);
 static void BMagic_FlameBreathStart(void);
@@ -346,9 +346,9 @@ MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
 }
 
 /* D_801F02CC */
-Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_FlameBreathBeamUpdate};
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_FlameBreathBeamUpdate};
 
 /* D_801F02D0 */
-static Callback s_BMagicFlameBreathBeamStepHandlers[BMAGIC_FLAME_BREATH_BEAM_STEP_COUNT] = {
+static PORT(const) Callback s_BMagicFlameBreathBeamStepHandlers[BMAGIC_FLAME_BREATH_BEAM_STEP_COUNT] = {
     BMagic_FlameBreathBeamAim, BMagic_FlameBreathBeamWiden, Effect_CountUpTimerCallSelector, Effect_HoldBreathStream,
     Effect_FadeBreathStream};

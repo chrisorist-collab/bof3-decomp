@@ -11,13 +11,13 @@
 #include "overlays/battle/battle.h"
 
 /* D_800C2798 */
-extern Callback            g_BossRetreatStepHandlers[BOSS_PAIR_STEP_COUNT];
+extern PORT(const) Callback g_BossRetreatStepHandlers[BOSS_PAIR_STEP_COUNT];
 /* D_800C27AC */
-extern Callback            g_BossDiveEffectModeHandlers[BOSS_PAIR_STEP_COUNT];
+extern PORT(const) Callback g_BossDiveEffectModeHandlers[BOSS_PAIR_STEP_COUNT];
 /* D_800C27B4 */
-extern Callback            g_BossDiveStepHandlers[BOSS033_DIVE_STEP_COUNT];
+extern PORT(const) Callback g_BossDiveStepHandlers[BOSS033_DIVE_STEP_COUNT];
 /* D_800C27D0 */
-extern Callback            g_BossAfterimageStepHandlers[BOSS_PAIR_STEP_COUNT];
+extern PORT(const) Callback g_BossAfterimageStepHandlers[BOSS_PAIR_STEP_COUNT];
 extern u16                 g_BossEnemyActions[BOSS033_ENEMY_ACTION_COUNT];
 extern BossEnemyScriptByte g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT];
 
