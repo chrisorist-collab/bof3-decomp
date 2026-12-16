@@ -22,13 +22,7 @@ MATCH static void Boss_InitEnemyAction(void) {
 /* func_800C18F0 */
 MATCH void Boss_StartDeath(void) {
     Script_Request(0);
-    Script_AnimStepOnce();
-    Battle_DefeatEnemy();
-    g_BattleCurrentEnemy->turn.damage_flags.value |= BATTLER_DAMAGE_SKIP_ACTION_STEP;
-    SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    ACTOR_SET_MODE(BATTLE_ENEMY_MODE_IDLE);
-    SELF(PartyMember)->header.step  = 0;
-    SELF(PartyMember)->sub.sub_step = 0;
+    BOSS_END_DEFEAT();
 }
 
 /* func_800C1978 */

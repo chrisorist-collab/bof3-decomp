@@ -37,14 +37,7 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 }
 
 /* func_800C193C */
-MATCH static void Boss_ChooseBattleEnding(void) {
-    if BATTLE_IS_VICTORY () {
-        g_ScenarioState.sub_step = 28;
-        Battle_EndVictory();
-    } else {
-        Battle_EndDefeat();
-    }
-}
+MATCH static void Boss_ChooseBattleEnding(void){BOSS_CHOOSE_SCENARIO_ENDING(28)}
 
 /* func_800C1988 */
 MATCH static void Boss_EndBattle(void) {

@@ -14,20 +14,25 @@ static u8   Boss_RunRescueEvent(u32 mode);
 /* func_800C181C */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
 
-/* func_800C1860 */
-MATCH void Boss_InitBalioScript(void) {
-    g_BattleCurrentEnemy->script         = g_BossBalioScripts;
-    g_BattleCurrentEnemy->script_handler = Boss_RunBalioScript;
-    g_BattleCurrentEnemy->sound_ids      = g_BossBalioSoundIds;
+/* Initializes Balio or Sunder's battle script and locks HP to 65535 during the capture encounter. */
+static inline void Boss_InitHorsemanScript(u8* scripts, EnemyScriptCallback handler, u16* sound_ids, s32 record_id) {
+    g_BattleCurrentEnemy->script         = scripts;
+    g_BattleCurrentEnemy->script_handler = handler;
+    g_BattleCurrentEnemy->sound_ids      = sound_ids;
     SELF(PartyMember)->header.mode       = BATTLE_ENEMY_MODE_STANCE;
     if (g_Battle.encounter == BATTLE_ENC_BALIO_SUNDER_CAPTURE) {
         g_BattleCurrentEnemy->base.max_hp  = 0xFFFF;
         g_BattleCurrentEnemy->stats.max_hp = 0xFFFF;
         g_BattleCurrentEnemy->hp           = 65535;
     }
-    Area_SceneSelectRecord(0xEE);
+    Area_SceneSelectRecord(record_id);
     Script_Select(0U);
     SELF(PartyMember)->mirror = 1;
+}
+
+/* func_800C1860 */
+MATCH void Boss_InitBalioScript(void) {
+    Boss_InitHorsemanScript(g_BossBalioScripts, Boss_RunBalioScript, g_BossBalioSoundIds, 0xEE);
 }
 
 /* func_800C18FC */
@@ -82,18 +87,7 @@ MATCH static void Boss_RunSunderMode(void) {
 
 /* func_800C1A78 */
 MATCH static void Boss_InitSunderScript(void) {
-    g_BattleCurrentEnemy->script         = g_BossSunderScripts;
-    g_BattleCurrentEnemy->script_handler = Boss_RunSunderScript;
-    g_BattleCurrentEnemy->sound_ids      = g_BossSunderSoundIds;
-    SELF(PartyMember)->header.mode       = BATTLE_ENEMY_MODE_STANCE;
-    if (g_Battle.encounter == BATTLE_ENC_BALIO_SUNDER_CAPTURE) {
-        g_BattleCurrentEnemy->base.max_hp  = 0xFFFF;
-        g_BattleCurrentEnemy->stats.max_hp = 0xFFFF;
-        g_BattleCurrentEnemy->hp           = 65535;
-    }
-    Area_SceneSelectRecord(0xEF);
-    Script_Select(0U);
-    SELF(PartyMember)->mirror = 1;
+    Boss_InitHorsemanScript(g_BossSunderScripts, Boss_RunSunderScript, g_BossSunderSoundIds, 0xEF);
 }
 
 /* func_800C1B14 */

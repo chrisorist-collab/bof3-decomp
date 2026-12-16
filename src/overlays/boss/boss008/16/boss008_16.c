@@ -241,14 +241,7 @@ MATCH static u8 Boss_RunTorastEvent(u32 mode) {
 }
 
 /* func_800C1FDC */
-MATCH static void Boss_ChooseTorastEnding(void) {
-    if BATTLE_IS_VICTORY () {
-        g_ScriptVars[0] = 0x11;
-        Battle_EndVictory();
-    } else {
-        Battle_EndDefeat();
-    }
-}
+MATCH static void Boss_ChooseTorastEnding(void){BOSS_CHOOSE_SCRIPT_ENDING(0x11)}
 
 /* func_800C2028 */
 MATCH static void Boss_EndTorastBattle(void) {
@@ -267,14 +260,7 @@ MATCH static u8 Boss_RunKassenEvent(u32 mode) {
 }
 
 /* func_800C20C8 */
-MATCH static void Boss_ChooseKassenEnding(void) {
-    if BATTLE_IS_VICTORY () {
-        g_ScriptVars[0] = 0x20;
-        Battle_EndVictory();
-    } else {
-        Battle_EndDefeat();
-    }
-}
+MATCH static void Boss_ChooseKassenEnding(void){BOSS_CHOOSE_SCRIPT_ENDING(0x20)}
 
 /* func_800C2114 */
 MATCH static void Boss_EndKassenBattle(void) {
@@ -294,14 +280,7 @@ MATCH static u8 Boss_RunGaltelEvent(u32 mode) {
 }
 
 /* func_800C21C4 */
-MATCH static void Boss_ChooseGaltelEnding(void) {
-    if BATTLE_IS_VICTORY () {
-        g_ScriptVars[0] = 0x30;
-        Battle_EndVictory();
-    } else {
-        Battle_EndDefeat();
-    }
-}
+MATCH static void Boss_ChooseGaltelEnding(void){BOSS_CHOOSE_SCRIPT_ENDING(0x30)}
 
 /* func_800C2210 */
 MATCH static void Boss_EndGaltelBattle(void) {
@@ -323,14 +302,7 @@ MATCH static u8 Boss_RunDoksenEvent(u32 mode) {
 }
 
 /* func_800C22C0 */
-MATCH static void Boss_ChooseDoksenEnding(void) {
-    if BATTLE_IS_VICTORY () {
-        g_ScriptVars[0] = 0x44;
-        Battle_EndVictory();
-    } else {
-        Battle_EndDefeat();
-    }
-}
+MATCH static void Boss_ChooseDoksenEnding(void){BOSS_CHOOSE_SCRIPT_ENDING(0x44)}
 
 /* func_800C230C */
 MATCH static void Boss_EndDoksenBattle(void) {

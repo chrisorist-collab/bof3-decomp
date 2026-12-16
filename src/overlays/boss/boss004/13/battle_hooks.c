@@ -98,29 +98,7 @@ MATCH static void Boss_ChooseMinerEngineerEnding(void){BOSS_CHOOSE_MINER_ENDING(
 
 /* func_800C1E64 */
 MATCH static void Boss_EndMinerEngineerBattle(void) {
-    if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
-        Battle_ShowActorEntry(0);
-        Battle_ShowActorEntry(1);
-        return;
-    }
-    Battle_ShowActorEntry(0);
-    Battle_CopyActorEntry(0, (PartyMember*)g_BattleEnemyBattlers, 1);
-    SELF_SET(Battle_FindActorEntry(0));
-    Area_SceneSelectRecord(0x5F);
-    SELF(PartyMember)->scale_flag = 0;
-    SELF(PartyMember)->mirror     = 1;
-    Script_Select(1);
-    SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[0].script_pc;
-    SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[0].frame_cells;
-    Battle_ShowActorEntry(1);
-    Battle_CopyActorEntry(1, (PartyMember*)&g_BattleEnemyBattlers[1], 1);
-    SELF_SET(Battle_FindActorEntry(1));
-    Area_SceneSelectRecord(0x5F);
-    SELF(PartyMember)->scale_flag = 0;
-    SELF(PartyMember)->mirror     = 1;
-    Script_Select(1);
-    SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[1].script_pc;
-    SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[1].frame_cells;
+    BOSS_END_PAIR_BATTLE(0, 1, 1);
 }
 
 /* D_800C272C */

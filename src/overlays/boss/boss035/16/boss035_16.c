@@ -124,15 +124,7 @@ MATCH static u8 Boss_RunGaistEvent(u32 mode) {
 }
 
 /* func_800C1BF0 */
-MATCH static void Boss_ChooseGaistEnding(void) {
-    if BATTLE_IS_VICTORY () {
-        g_ScenarioState.sub_step = 21;
-        Battle_EndVictory();
-    } else {
-        Battle_EndDefeat();
-    }
-}
-
+MATCH static void Boss_ChooseGaistEnding(void){BOSS_CHOOSE_SCENARIO_ENDING(21)}
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_SetEndWindowBody.inc.c"
 

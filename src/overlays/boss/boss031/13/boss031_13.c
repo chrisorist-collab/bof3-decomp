@@ -20,18 +20,9 @@ MATCH static void Boss_InitEnemyScript(void) {
 
 /* func_800C18E4 */
 MATCH static void Boss_StartDeath(void) {
-    EnemyBattler* work;
-
     Script_Request(1);
     SELF(Actor)->mirror = 1;
-    Script_AnimStepOnce();
-    Battle_DefeatEnemy();
-    work = g_BattleCurrentEnemy;
-    work->turn.damage_flags.value |= BATTLER_DAMAGE_SKIP_ACTION_STEP;
-    SELF(Actor)->header.flags &= ~ACTOR_FLAG_HIDDEN;
-    ACTOR_SET_MODE(BATTLE_ENEMY_MODE_IDLE);
-    SELF(Actor)->header.step = 0;
-    SELF(Actor)->vars[0]     = 0;
+    BOSS_END_DEFEAT();
 }
 
 /* func_800C1978 */

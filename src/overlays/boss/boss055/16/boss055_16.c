@@ -351,117 +351,100 @@ MATCH static void Boss_UpdateEffectMode(void) {
     g_BossEffectModeHandlers[SELF(PartyMember)->header.mode]();
 }
 
+/* Dispatches a 2-step layer/overlay callback table from the current effect step. */
+#define BOSS055_RUN_STEP_PAIR(on_init, on_step)                    \
+    Callback steps[BOSS_PAIR_STEP_COUNT] = {(on_init), (on_step)}; \
+    steps[SELF(PartyMember)->header.step]()
+
+/* Initializes a multi-part boss layer actor with `record_id`, syncs its pose once, and enters the loop step. */
+#define BOSS055_INIT_LAYER(record_id, on_sync) \
+    Area_SceneSelectRecord(record_id);         \
+    SELF(Actor)->scale_flag   = 0;             \
+    SELF(Actor)->active_flags = 0;             \
+    SELF(Actor)->pos.z.fixed  = 0;             \
+    on_sync();                                 \
+    SELF(PartyMember)->header.step++
+
+/* Updates a multi-part boss layer actor's animation from `script_ids` and tracks the main body transform. */
+#define BOSS055_SYNC_LAYER(script_ids)              \
+    Boss055ScriptIds scripts;                       \
+                                                    \
+    scripts = (script_ids);                         \
+    if (g_BattleEffectBattler->param.timer != 0) {  \
+        Script_Select(scripts.byte[g_Battle.work]); \
+    }                                               \
+    Battle_IsEnemyBlocked();                        \
+    Area_AddActor();                                \
+    Boss_CopyEffectTransform()
+
+/* Initializes an attack overlay actor with `script_ids`, `record_id`, and `check_block`. */
+#define BOSS055_INIT_OVERLAY(script_ids, record_id, check_block) \
+    Boss055ScriptIds scripts;                                    \
+                                                                 \
+    scripts = (script_ids);                                      \
+    Area_SceneSelectRecord(record_id);                           \
+    SELF(PartyMember)->scale_flag   = 0;                         \
+    SELF(PartyMember)->active_flags = 0;                         \
+    SELF(PartyMember)->pos.z.fixed  = 0;                         \
+    Script_Select(scripts.byte[g_Battle.work]);                  \
+    check_block();                                               \
+    Area_AddActor();                                             \
+    Boss_CopyEffectTransform();                                  \
+    SELF(PartyMember)->header.step++
+
 /* func_800C2728 */
 MATCH static void Boss_RunLowerLayer(void) {
-    Callback steps[BOSS_PAIR_STEP_COUNT] = {Boss_InitLowerLayer, Boss_SyncLowerLayer};
-
-    steps[SELF(PartyMember)->header.step]();
+    BOSS055_RUN_STEP_PAIR(Boss_InitLowerLayer, Boss_SyncLowerLayer);
 }
 
 /* func_800C2780 */
 MATCH static void Boss_InitLowerLayer(void) {
-    Area_SceneSelectRecord(0x30D);
-    SELF(Actor)->scale_flag   = 0;
-    SELF(Actor)->active_flags = 0;
-    SELF(Actor)->pos.z.fixed  = 0;
-    Boss_SyncLowerLayer();
-    SELF(PartyMember)->header.step++;
+    BOSS055_INIT_LAYER(0x30D, Boss_SyncLowerLayer);
 }
 
 /* func_800C27E8 */
 MATCH static void Boss_SyncLowerLayer(void) {
-    Boss055ScriptIds scripts;
-
-    scripts = g_BossLowerLayerScripts;
-    if (g_BattleEffectBattler->param.timer != 0) {
-        Script_Select(scripts.byte[g_Battle.work]);
-    }
-    Battle_IsEnemyBlocked();
-    Area_AddActor();
-    Boss_CopyEffectTransform();
+    BOSS055_SYNC_LAYER(g_BossLowerLayerScripts);
 }
 
 /* func_800C2888 */
 MATCH static void Boss_RunUpperLayer(void) {
-    Callback steps[BOSS_PAIR_STEP_COUNT] = {Boss_InitUpperLayer, Boss_SyncUpperLayer};
-
-    steps[SELF(PartyMember)->header.step]();
+    BOSS055_RUN_STEP_PAIR(Boss_InitUpperLayer, Boss_SyncUpperLayer);
 }
 
 /* func_800C28E0 */
 MATCH static void Boss_InitUpperLayer(void) {
-    Area_SceneSelectRecord(0x30C);
-    SELF(Actor)->scale_flag   = 0;
-    SELF(Actor)->active_flags = 0;
-    SELF(Actor)->pos.z.fixed  = 0;
-    Boss_SyncUpperLayer();
-    SELF(PartyMember)->header.step++;
+    BOSS055_INIT_LAYER(0x30C, Boss_SyncUpperLayer);
 }
 
 /* func_800C2948 */
 MATCH static void Boss_SyncUpperLayer(void) {
-    Boss055ScriptIds scripts;
-
-    scripts = g_BossUpperLayerScripts;
-    if (g_BattleEffectBattler->param.timer != 0) {
-        Script_Select(scripts.byte[g_Battle.work]);
-    }
-    Battle_IsEnemyBlocked();
-    Area_AddActor();
-    Boss_CopyEffectTransform();
+    BOSS055_SYNC_LAYER(g_BossUpperLayerScripts);
 }
 
 /* func_800C29E8 */
 MATCH static void Boss_RunCoreLayer(void) {
-    Callback steps[BOSS_PAIR_STEP_COUNT] = {Boss_InitCoreLayer, Boss_SyncCoreLayer};
-
-    steps[SELF(PartyMember)->header.step]();
+    BOSS055_RUN_STEP_PAIR(Boss_InitCoreLayer, Boss_SyncCoreLayer);
 }
 
 /* func_800C2A40 */
 MATCH static void Boss_InitCoreLayer(void) {
-    Area_SceneSelectRecord(0x30C);
-    SELF(Actor)->scale_flag   = 0;
-    SELF(Actor)->active_flags = 0;
-    SELF(Actor)->pos.z.fixed  = 0;
-    Boss_SyncCoreLayer();
-    SELF(PartyMember)->header.step++;
+    BOSS055_INIT_LAYER(0x30C, Boss_SyncCoreLayer);
 }
 
 /* func_800C2AA8 */
 MATCH static void Boss_SyncCoreLayer(void) {
-    Boss055ScriptIds scripts;
-
-    scripts = g_BossCoreLayerScripts;
-    if (g_BattleEffectBattler->param.timer != 0) {
-        Script_Select(scripts.byte[g_Battle.work]);
-    }
-    Battle_IsEnemyBlocked();
-    Area_AddActor();
-    Boss_CopyEffectTransform();
+    BOSS055_SYNC_LAYER(g_BossCoreLayerScripts);
 }
 
 /* func_800C2B48 */
 MATCH static void Boss_RunCastOverlay(void) {
-    Callback steps[BOSS_PAIR_STEP_COUNT] = {Boss_InitCastOverlay, Boss_StepCastOverlay};
-
-    steps[SELF(PartyMember)->header.step]();
+    BOSS055_RUN_STEP_PAIR(Boss_InitCastOverlay, Boss_StepCastOverlay);
 }
 
 /* func_800C2BA0 */
 MATCH static void Boss_InitCastOverlay(void) {
-    Boss055ScriptIds scripts;
-
-    scripts = g_BossCastOverlayScripts;
-    Area_SceneSelectRecord(0x30D);
-    SELF(PartyMember)->scale_flag   = 0;
-    SELF(PartyMember)->active_flags = 0;
-    SELF(PartyMember)->pos.z.fixed  = 0;
-    Script_Select(scripts.byte[g_Battle.work]);
-    Battle_IsEnemyBlockedOnce();
-    Area_AddActor();
-    Boss_CopyEffectTransform();
-    SELF(PartyMember)->header.step++;
+    BOSS055_INIT_OVERLAY(g_BossCastOverlayScripts, 0x30D, Battle_IsEnemyBlockedOnce);
 }
 
 /* func_800C2C78 */
@@ -477,25 +460,12 @@ MATCH static void Boss_StepCastOverlay(void) {
 
 /* func_800C2CD4 */
 MATCH static void Boss_RunStrikeOverlay(void) {
-    Callback steps[BOSS_PAIR_STEP_COUNT] = {Boss_InitStrikeOverlay, Boss_StepStrikeOverlay};
-
-    steps[SELF(PartyMember)->header.step]();
+    BOSS055_RUN_STEP_PAIR(Boss_InitStrikeOverlay, Boss_StepStrikeOverlay);
 }
 
 /* func_800C2D2C */
 MATCH static void Boss_InitStrikeOverlay(void) {
-    Boss055ScriptIds scripts;
-
-    scripts = g_BossStrikeOverlayScripts;
-    Area_SceneSelectRecord(0x318);
-    SELF(PartyMember)->scale_flag   = 0;
-    SELF(PartyMember)->active_flags = 0;
-    SELF(PartyMember)->pos.z.fixed  = 0;
-    Script_Select(scripts.byte[g_Battle.work]);
-    Battle_IsEnemyBlockedOnce();
-    Area_AddActor();
-    Boss_CopyEffectTransform();
-    SELF(PartyMember)->header.step++;
+    BOSS055_INIT_OVERLAY(g_BossStrikeOverlayScripts, 0x318, Battle_IsEnemyBlockedOnce);
 }
 
 /* func_800C2E04 */
@@ -512,25 +482,12 @@ MATCH static void Boss_StepStrikeOverlay(void) {
 
 /* func_800C2E74 */
 MATCH static void Boss_RunReactOverlay(void) {
-    Callback steps[BOSS_PAIR_STEP_COUNT] = {Boss_InitReactOverlay, Boss_StepReactOverlay};
-
-    steps[SELF(PartyMember)->header.step]();
+    BOSS055_RUN_STEP_PAIR(Boss_InitReactOverlay, Boss_StepReactOverlay);
 }
 
 /* func_800C2ECC */
 MATCH static void Boss_InitReactOverlay(void) {
-    Boss055ScriptIds scripts;
-
-    scripts = g_BossReactOverlayScripts;
-    Area_SceneSelectRecord(0x318);
-    SELF(PartyMember)->scale_flag   = 0;
-    SELF(PartyMember)->active_flags = 0;
-    SELF(PartyMember)->pos.z.fixed  = 0;
-    Script_Select(scripts.byte[g_Battle.work]);
-    Battle_IsEnemyBlocked();
-    Area_AddActor();
-    Boss_CopyEffectTransform();
-    SELF(PartyMember)->header.step++;
+    BOSS055_INIT_OVERLAY(g_BossReactOverlayScripts, 0x318, Battle_IsEnemyBlocked);
 }
 
 /* func_800C2FA4 */
@@ -554,18 +511,7 @@ MATCH static void Boss_RunHolocaustOverlay(void) {
 
 /* func_800C305C */
 MATCH void Boss_InitHolocaustOverlay(void) {
-    Boss055ScriptIds scripts;
-
-    scripts = g_BossHolocaustOverlayScripts;
-    Area_SceneSelectRecord(0x318);
-    SELF(PartyMember)->scale_flag   = 0;
-    SELF(PartyMember)->active_flags = 0;
-    SELF(PartyMember)->pos.z.fixed  = 0;
-    Script_Select(scripts.byte[g_Battle.work]);
-    Battle_IsEnemyBlocked();
-    Area_AddActor();
-    Boss_CopyEffectTransform();
-    SELF(PartyMember)->header.step++;
+    BOSS055_INIT_OVERLAY(g_BossHolocaustOverlayScripts, 0x318, Battle_IsEnemyBlocked);
 }
 
 /* func_800C3134 */

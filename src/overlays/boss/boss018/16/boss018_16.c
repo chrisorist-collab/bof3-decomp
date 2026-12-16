@@ -21,21 +21,32 @@ static void Boss_SetCharacterId(void);
 /* func_800C184C */
 #include "overlays/boss/shared/Boss_RunMode.inc.c"
 
+/* Initializes a contest boss entrance script, restoring saved HP/AP if its scene flag is already set. */
+#define BOSS018_INIT_CONTEST_SCRIPT(flag_bit, scripts, handler, sound_ids) \
+    EnemyBattler* work;                                                    \
+                                                                           \
+    if (SYS_TestFlag(g_SceneFlags, (flag_bit)) != 0) {                     \
+        g_BattleCurrentEnemy->hp = g_SceneSavedContestBossHP;              \
+        g_BattleCurrentEnemy->ap = g_SceneSavedContestBossAP;              \
+    } else {                                                               \
+        SYS_SetFlag(g_SceneFlags, (flag_bit));                             \
+    }                                                                      \
+    work = g_BattleCurrentEnemy;                                           \
+    EnemyBattler_SetScript(work, (scripts), (handler), (sound_ids));       \
+    ACTOR_SET_MODE(BATTLE_ENEMY_MODE_ENTRANCE);                            \
+    Script_Request(2);                                                     \
+    Script_AnimStepLoop()
+
+/* Redirects a party leader attack aimed at slot 4 onto target selector 5 (contest boss dodge). */
+static inline void Boss_RedirectContestTarget(void) {
+    if (g_Game.members[0].u.turn.command.target == 4) {
+        g_Battle.target_selector = 5;
+    }
+}
+
 /* func_800C1890 */
 MATCH static void Boss_InitClawScript(void) {
-    EnemyBattler* work;
-
-    if (SYS_TestFlag(g_SceneFlags, 53) != 0) {
-        g_BattleCurrentEnemy->hp = g_SceneSavedContestBossHP;
-        g_BattleCurrentEnemy->ap = g_SceneSavedContestBossAP;
-    } else {
-        SYS_SetFlag(g_SceneFlags, 53);
-    }
-    work = g_BattleCurrentEnemy;
-    EnemyBattler_SetScript(work, g_BossClawScripts, Boss_RunClawScript, g_BossClawSoundIds);
-    ACTOR_SET_MODE(BATTLE_ENEMY_MODE_ENTRANCE);
-    Script_Request(2);
-    Script_AnimStepLoop();
+    BOSS018_INIT_CONTEST_SCRIPT(53, g_BossClawScripts, Boss_RunClawScript, g_BossClawSoundIds);
 }
 
 /* func_800C1940 */
@@ -49,9 +60,7 @@ MATCH static void Boss_RunClawScript(s32 mode) {
 
 /* func_800C19B4 */
 MATCH void Boss_RedirectClawTarget(void) {
-    if (g_Game.members[0].u.turn.command.target == 4) {
-        g_Battle.target_selector = 5;
-    }
+    Boss_RedirectContestTarget();
 }
 
 /* func_800C19D8 */
@@ -69,19 +78,7 @@ MATCH void Boss_RunCawerMode(void) {
 
 /* func_800C1A2C */
 MATCH static void Boss_InitCawerScript(void) {
-    EnemyBattler* work;
-
-    if (SYS_TestFlag(g_SceneFlags, 54) != 0) {
-        g_BattleCurrentEnemy->hp = g_SceneSavedContestBossHP;
-        g_BattleCurrentEnemy->ap = g_SceneSavedContestBossAP;
-    } else {
-        SYS_SetFlag(g_SceneFlags, 54);
-    }
-    work = g_BattleCurrentEnemy;
-    EnemyBattler_SetScript(work, g_BossCawerScripts, Boss_RunCawerScript, g_BossCawerSoundIds);
-    ACTOR_SET_MODE(BATTLE_ENEMY_MODE_ENTRANCE);
-    Script_Request(2);
-    Script_AnimStepLoop();
+    BOSS018_INIT_CONTEST_SCRIPT(54, g_BossCawerScripts, Boss_RunCawerScript, g_BossCawerSoundIds);
 }
 
 /* func_800C1ADC */
@@ -98,9 +95,7 @@ MATCH static void Boss_RunCawerScript(s32 mode) {
 
 /* func_800C1B50 */
 MATCH static void Boss_RedirectCawerTarget(void) {
-    if (g_Game.members[0].u.turn.command.target == 4) {
-        g_Battle.target_selector = 5;
-    }
+    Boss_RedirectContestTarget();
 }
 
 /* func_800C1B74 */
@@ -138,9 +133,7 @@ MATCH static void Boss_RunPatrioScript(s32 mode) {
 
 /* func_800C1CA4 */
 MATCH static void Boss_RedirectPatrioTarget(void) {
-    if (g_Game.members[0].u.turn.command.target == 4) {
-        g_Battle.target_selector = 5;
-    }
+    Boss_RedirectContestTarget();
 }
 
 /* func_800C1CC8 */
@@ -269,67 +262,76 @@ MATCH static u8 Boss_RunClawEvent(u32 mode) {
     BOSS_RUN_BATTLE_EVENT_BODY(mode);
 }
 
+/* Selects the contest ending step (Claw/Cawer) and saves remaining Dodai and boss HP/AP into scene state. */
+#define BOSS018_CHOOSE_CONTEST_ENDING(victory_step)           \
+    s8 next_step;                                             \
+                                                              \
+    if (!(g_Battle.outcome.result & BATTLE_RESULT_VICTORY)) { \
+        goto next_step;                                       \
+    }                                                         \
+    if (g_Battle.boss_flags & 0x2) {                          \
+        g_ScenarioState.sub_step = 0x1A;                      \
+    } else {                                                  \
+        g_ScenarioState.sub_step = (victory_step);            \
+    }                                                         \
+    Battle_EndVictory();                                      \
+    goto fallback_step;                                       \
+    next_step:                                                \
+    if (g_Battle.boss_flags & 0x1) {                          \
+        goto after_check;                                     \
+    }                                                         \
+    if (SYS_TestFlag(g_SceneFlags, 35) == 0) {                \
+        goto done_step;                                       \
+    }                                                         \
+    if (SYS_TestFlag(g_SceneFlags, 36) == 0) {                \
+        goto end_step;                                        \
+    }                                                         \
+    after_check:                                              \
+    Battle_EndDefeat();                                       \
+    goto fallback_step;                                       \
+    end_step:                                                 \
+    Boss_SetCharacterId();                                    \
+    next_step = 0x3A;                                         \
+    goto alt_branch;                                          \
+    done_step:                                                \
+    Boss_SetCharacterId();                                    \
+    next_step = 0x1C;                                         \
+    alt_branch:                                               \
+    g_ScenarioState.sub_step = next_step;                     \
+    Battle_EndToArea();                                       \
+    fallback_step:                                            \
+    g_SceneSavedRightDodaiHP  = g_BattleEnemyBattlers[1].hp;  \
+    g_SceneSavedLeftDodaiHP   = g_BattleEnemyBattlers[2].hp;  \
+    g_SceneSavedContestBossHP = g_BattleEnemyBattlers[0].hp;  \
+    g_SceneSavedContestBossAP = g_BattleEnemyBattlers[0].ap;  \
+    return
+
+/* Restores the contest boss actor `entry_id` (if still alive) plus the two Dodai actors (entries 3 and 4). */
+#define BOSS018_END_CONTEST_BATTLE(entry_id)                                                                          \
+    u16* row;                                                                                                         \
+                                                                                                                      \
+    row = &g_BattleEnemyBattlers[0].status;                                                                           \
+    if ((*row & 0x4000) == 0) {                                                                                       \
+        Battle_CopyActorEntry((entry_id),                                                                             \
+                              (PartyMember*)(row - (DECOMP_OFFSETOF(EnemyBattler, status) / sizeof(*row))), 1);       \
+        Battle_ShowActorEntry(entry_id);                                                                              \
+    }                                                                                                                 \
+    Battle_CopyActorEntry(                                                                                            \
+        3, (PartyMember*)(row + ((sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))), 0); \
+    Battle_ShowActorEntry(3);                                                                                         \
+    Battle_CopyActorEntry(                                                                                            \
+        4, (PartyMember*)(row + ((2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))), \
+        0);                                                                                                           \
+    Battle_ShowActorEntry(4)
+
 /* func_800C2258 */
 MATCH static void Boss_ChooseClawEnding(void) {
-    s8 next_step;
-
-    if (!(g_Battle.outcome.result & BATTLE_RESULT_VICTORY)) {
-        goto next_step;
-    }
-    if (g_Battle.boss_flags & 0x2) {
-        g_ScenarioState.sub_step = 0x1A;
-    } else {
-        g_ScenarioState.sub_step = 0x1B;
-    }
-    Battle_EndVictory();
-    goto fallback_step;
-next_step:
-    if (g_Battle.boss_flags & 0x1) {
-        goto after_check;
-    }
-    if (SYS_TestFlag(g_SceneFlags, 35) == 0) {
-        goto done_step;
-    }
-    if (SYS_TestFlag(g_SceneFlags, 36) == 0) {
-        goto end_step;
-    }
-after_check:
-    Battle_EndDefeat();
-    goto fallback_step;
-end_step:
-    Boss_SetCharacterId();
-    next_step = 0x3A;
-    goto alt_branch;
-done_step:
-    Boss_SetCharacterId();
-    next_step = 0x1C;
-alt_branch:
-    g_ScenarioState.sub_step = next_step;
-    Battle_EndToArea();
-fallback_step:
-    g_SceneSavedRightDodaiHP  = g_BattleEnemyBattlers[1].hp;
-    g_SceneSavedLeftDodaiHP   = g_BattleEnemyBattlers[2].hp;
-    g_SceneSavedContestBossHP = g_BattleEnemyBattlers[0].hp;
-    g_SceneSavedContestBossAP = g_BattleEnemyBattlers[0].ap;
-    return;
+    BOSS018_CHOOSE_CONTEST_ENDING(0x1B);
 }
 
 /* func_800C2378 */
 MATCH static void Boss_EndClawBattle(void) {
-    u16* row;
-
-    row = &g_BattleEnemyBattlers[0].status;
-    if ((*row & 0x4000) == 0) {
-        Battle_CopyActorEntry(0, (PartyMember*)(row - (DECOMP_OFFSETOF(EnemyBattler, status) / sizeof(*row))), 1);
-        Battle_ShowActorEntry(0);
-    }
-    Battle_CopyActorEntry(
-        3, (PartyMember*)(row + ((sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))), 0);
-    Battle_ShowActorEntry(3);
-    Battle_CopyActorEntry(
-        4, (PartyMember*)(row + ((2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))),
-        0);
-    Battle_ShowActorEntry(4);
+    BOSS018_END_CONTEST_BATTLE(0);
 }
 
 /* func_800C23F8 */
@@ -344,65 +346,12 @@ MATCH static u8 Boss_RunCawerEvent(u32 mode) {
 
 /* func_800C253C */
 MATCH static void Boss_ChooseCawerEnding(void) {
-    s8 next_step;
-
-    if (!(g_Battle.outcome.result & BATTLE_RESULT_VICTORY)) {
-        goto next_step;
-    }
-    if (g_Battle.boss_flags & 0x2) {
-        g_ScenarioState.sub_step = 0x1A;
-    } else {
-        g_ScenarioState.sub_step = 0x23;
-    }
-    Battle_EndVictory();
-    goto fallback_step;
-next_step:
-    if (g_Battle.boss_flags & 0x1) {
-        goto after_check;
-    }
-    if (SYS_TestFlag(g_SceneFlags, 35) == 0) {
-        goto done_step;
-    }
-    if (SYS_TestFlag(g_SceneFlags, 36) == 0) {
-        goto end_step;
-    }
-after_check:
-    Battle_EndDefeat();
-    goto fallback_step;
-end_step:
-    Boss_SetCharacterId();
-    next_step = 0x3A;
-    goto alt_branch;
-done_step:
-    Boss_SetCharacterId();
-    next_step = 0x1C;
-alt_branch:
-    g_ScenarioState.sub_step = next_step;
-    Battle_EndToArea();
-fallback_step:
-    g_SceneSavedRightDodaiHP  = g_BattleEnemyBattlers[1].hp;
-    g_SceneSavedLeftDodaiHP   = g_BattleEnemyBattlers[2].hp;
-    g_SceneSavedContestBossHP = g_BattleEnemyBattlers[0].hp;
-    g_SceneSavedContestBossAP = g_BattleEnemyBattlers[0].ap;
-    return;
+    BOSS018_CHOOSE_CONTEST_ENDING(0x23);
 }
 
 /* func_800C265C */
 MATCH static void Boss_EndCawerBattle(void) {
-    u16* row;
-
-    row = &g_BattleEnemyBattlers[0].status;
-    if ((*row & 0x4000) == 0) {
-        Battle_CopyActorEntry(1, (PartyMember*)(row - (DECOMP_OFFSETOF(EnemyBattler, status) / sizeof(*row))), 1);
-        Battle_ShowActorEntry(1);
-    }
-    Battle_CopyActorEntry(
-        3, (PartyMember*)(row + ((sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))), 0);
-    Battle_ShowActorEntry(3);
-    Battle_CopyActorEntry(
-        4, (PartyMember*)(row + ((2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))),
-        0);
-    Battle_ShowActorEntry(4);
+    BOSS018_END_CONTEST_BATTLE(1);
 }
 
 /* func_800C26DC */
@@ -460,20 +409,7 @@ fallback_step:
 
 /* func_800C292C */
 MATCH static void Boss_EndPatrioBattle(void) {
-    u16* row;
-
-    row = &g_BattleEnemyBattlers[0].status;
-    if ((*row & 0x4000) == 0) {
-        Battle_CopyActorEntry(2, (PartyMember*)(row - (DECOMP_OFFSETOF(EnemyBattler, status) / sizeof(*row))), 1);
-        Battle_ShowActorEntry(2);
-    }
-    Battle_CopyActorEntry(
-        3, (PartyMember*)(row + ((sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))), 0);
-    Battle_ShowActorEntry(3);
-    Battle_CopyActorEntry(
-        4, (PartyMember*)(row + ((2 * sizeof(EnemyBattler) - DECOMP_OFFSETOF(EnemyBattler, status)) / sizeof(*row))),
-        0);
-    Battle_ShowActorEntry(4);
+    BOSS018_END_CONTEST_BATTLE(2);
 }
 
 /* func_800C29AC */

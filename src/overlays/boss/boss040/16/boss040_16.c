@@ -92,14 +92,7 @@ MATCH static u8 Boss_RunHugeSlugEvent(u32 mode) {
 }
 
 /* func_800C1AC8 */
-MATCH static void Boss_ChooseHugeSlugEnding(void) {
-    if BATTLE_IS_VICTORY () {
-        g_ScenarioState.sub_step = 38;
-        Battle_EndVictory();
-    } else {
-        Battle_EndDefeat();
-    }
-}
+MATCH static void Boss_ChooseHugeSlugEnding(void){BOSS_CHOOSE_SCENARIO_ENDING(38)}
 
 /* func_800C1B14 */
 MATCH static void Boss_EndHugeSlugBattle(void) {

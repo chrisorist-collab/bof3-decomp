@@ -61,14 +61,7 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
 }
 
 /* func_800C1A04 */
-MATCH static void Boss_ChooseBattleEnding(void) {
-    if BATTLE_IS_VICTORY () {
-        g_ScriptVars[0] = 0x14;
-        Battle_EndVictory();
-    } else {
-        Battle_EndDefeat();
-    }
-}
+MATCH static void Boss_ChooseBattleEnding(void){BOSS_CHOOSE_SCRIPT_ENDING(0x14)}
 
 /* func_800C1A50 */
 MATCH static void Boss_EndBattle(void) {

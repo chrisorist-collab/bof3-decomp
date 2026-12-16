@@ -72,14 +72,7 @@ MATCH static u8 Boss_RunRockyEvent(u32 mode) {
 }
 
 /* func_800C1A28 */
-MATCH static void Boss_ChooseRockyEnding(void) {
-    if BATTLE_IS_VICTORY () {
-        g_ScriptVars[0] = 0x0C;
-        Battle_EndVictory();
-    } else {
-        Battle_EndDefeat();
-    }
-}
+MATCH static void Boss_ChooseRockyEnding(void){BOSS_CHOOSE_SCRIPT_ENDING(0x0C)}
 
 /* func_800C1A74 */
 MATCH static void Boss_EndRockyBattle(void) {

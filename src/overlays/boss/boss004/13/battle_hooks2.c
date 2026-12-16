@@ -32,29 +32,7 @@ MATCH static void Boss_ChooseEngineerForemanEnding(void) {
 
 /* func_800C2208 */
 MATCH static void Boss_EndEngineerForemanBattle(void) {
-    if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
-        Battle_ShowActorEntry(2);
-        Battle_ShowActorEntry(3);
-        return;
-    }
-    Battle_ShowActorEntry(2);
-    Battle_CopyActorEntry(2, (PartyMember*)g_BattleEnemyBattlers, 1);
-    SELF_SET(Battle_FindActorEntry(2));
-    Area_SceneSelectRecord(0x5F);
-    SELF(PartyMember)->scale_flag = 0;
-    SELF(PartyMember)->mirror     = 0;
-    Script_Select(1);
-    SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[0].script_pc;
-    SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[0].frame_cells;
-    Battle_ShowActorEntry(3);
-    Battle_CopyActorEntry(3, (PartyMember*)&g_BattleEnemyBattlers[1], 1);
-    SELF_SET(Battle_FindActorEntry(3));
-    Area_SceneSelectRecord(0x5F);
-    SELF(PartyMember)->scale_flag = 0;
-    SELF(PartyMember)->mirror     = 0;
-    Script_Select(1);
-    SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[1].script_pc;
-    SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[1].frame_cells;
+    BOSS_END_PAIR_BATTLE(2, 3, 0);
 }
 
 /* The 4 bytes from 0x800C1840 to 0x800C1844. */

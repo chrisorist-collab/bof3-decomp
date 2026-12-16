@@ -148,14 +148,7 @@ MATCH static u8 Boss_RunAnglerEvent(u32 mode) {
 }
 
 /* func_800C1DB8 */
-MATCH static void Boss_ChooseAnglerEnding(void) {
-    if BATTLE_IS_VICTORY () {
-        g_ScenarioState.sub_step = 8;
-        Battle_EndVictory();
-    } else {
-        Battle_EndDefeat();
-    }
-}
+MATCH static void Boss_ChooseAnglerEnding(void){BOSS_CHOOSE_SCENARIO_ENDING(8)}
 
 /* func_800C1E04 */
 MATCH static void Boss_EndAnglerBattle(void) {

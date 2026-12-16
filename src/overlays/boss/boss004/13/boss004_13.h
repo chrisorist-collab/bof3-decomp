@@ -81,4 +81,30 @@ extern u8  g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT];
         Battle_EndToArea();                                     \
     }
 
+/* Restores a pair of miner boss field actors (`entry0`, `entry1`) from enemy slots 0 and 1 with `mirror` facing. */
+#define BOSS_END_PAIR_BATTLE(entry0, entry1, mirror_val)                       \
+    if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {                      \
+        Battle_ShowActorEntry(entry0);                                         \
+        Battle_ShowActorEntry(entry1);                                         \
+        return;                                                                \
+    }                                                                          \
+    Battle_ShowActorEntry(entry0);                                             \
+    Battle_CopyActorEntry(entry0, (PartyMember*)g_BattleEnemyBattlers, 1);     \
+    SELF_SET(Battle_FindActorEntry(entry0));                                   \
+    Area_SceneSelectRecord(0x5F);                                              \
+    SELF(PartyMember)->scale_flag = 0;                                         \
+    SELF(PartyMember)->mirror     = (mirror_val);                              \
+    Script_Select(1);                                                          \
+    SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[0].script_pc;       \
+    SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[0].frame_cells;     \
+    Battle_ShowActorEntry(entry1);                                             \
+    Battle_CopyActorEntry(entry1, (PartyMember*)&g_BattleEnemyBattlers[1], 1); \
+    SELF_SET(Battle_FindActorEntry(entry1));                                   \
+    Area_SceneSelectRecord(0x5F);                                              \
+    SELF(PartyMember)->scale_flag = 0;                                         \
+    SELF(PartyMember)->mirror     = (mirror_val);                              \
+    Script_Select(1);                                                          \
+    SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[1].script_pc;       \
+    SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[1].frame_cells
+
 #endif

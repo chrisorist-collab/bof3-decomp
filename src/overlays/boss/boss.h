@@ -60,6 +60,15 @@ static inline void Boss_StartEnemyScriptAction(u8* script, EnemyScriptCallback h
         Battle_EndDefeat();                                \
     }
 
+/* Choose a boss battle ending that stores `next_script_val` in g_ScriptVars[0] on victory. */
+#define BOSS_CHOOSE_SCRIPT_ENDING(next_script_val)         \
+    if (g_Battle.outcome.result & BATTLE_RESULT_VICTORY) { \
+        g_ScriptVars[0] = (next_script_val);               \
+        Battle_EndVictory();                               \
+    } else {                                               \
+        Battle_EndDefeat();                                \
+    }
+
 /* The ending hooks of both sets send each live party battler into its ending pose. */
 #define BOSS_SEND_PARTY_TO_ENDING_POSE(n)                                                             \
     if (g_Game.members[n].header.flags & 1) {                                                         \
