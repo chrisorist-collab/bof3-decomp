@@ -13,14 +13,14 @@ MATCH void Area_ClearCellEventFlag(void) {
 
 /* func_801F355C */
 MATCH static u8 Area_FindTriggerBox(u8 member) {
-    AREA_FIND_TRIGGER_BOX_FOR(member, D_801F3B9C, 2);
+    AREA_FIND_TRIGGER_BOX_FOR(member, g_AreaHealRoomTriggerBoxes, 2);
 }
 
 #include "overlays/area/shared/Area_TriggerWalkSync.inc.c"
 
 /* func_801F3628 */
 MATCH void Area_SyncTriggerWalk(void) {
-    AREA_TRIGGER_WALK_SYNC_DIRECT(Area_FindTriggerBox, D_801F3B9C);
+    AREA_TRIGGER_WALK_SYNC_DIRECT(Area_FindTriggerBox, g_AreaHealRoomTriggerBoxes);
 }
 
 /* func_801F390C */

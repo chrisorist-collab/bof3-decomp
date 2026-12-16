@@ -526,7 +526,8 @@ u8 g_AreaRelayPortalScriptStream[AREA_RELAY_SCRIPT_STREAM_BYTES] ALIGNED(4) = {0
 /* D_801F46D0 */
 u8* g_AreaRelayPortalScripts[2] = {g_AreaRelayPortalScriptStream, &g_AreaRelayPortalScriptStream[4]};
 
-u8 D_801F46D8[388] = {
+/* D_801F46D8 */
+u8 g_AreaRelayPortalScripts14Stream[388] = {
     0xC3, 0x00, 0x01, 0x02, 0xC3, 0x03, 0x04, 0x05, 0xC3, 0x06, 0x07, 0x08, 0x82, 0x28, 0x0D, 0x0C, 0x80, 0x58, 0x00,
     0x83, 0x5F, 0x5F, 0x5F, 0xC0, 0x00, 0x00, 0x00, 0x01, 0xC1, 0x02, 0x02, 0x02, 0x02, 0xFC, 0x0F, 0xC4, 0x02, 0x00,
     0x20, 0x00, 0x00, 0x02, 0xFA, 0x04, 0xC3, 0x02, 0x00, 0x00, 0x00, 0x20, 0x02, 0xFA, 0x04, 0xB2, 0x05, 0xB2, 0x06,
@@ -550,9 +551,12 @@ u8 D_801F46D8[388] = {
     0x00, 0x33, 0x80, 0x83, 0xEF, 0x00, 0x00, 0x00};
 
 /* D_801F485C */
-u8* g_AreaRelayPortalScripts14[12] = {D_801F46D8,       &D_801F46D8[4],   &D_801F46D8[8],   &D_801F46D8[12],
-                                      &D_801F46D8[68],  &D_801F46D8[116], &D_801F46D8[164], &D_801F46D8[220],
-                                      &D_801F46D8[272], &D_801F46D8[324], &D_801F46D8[352], &D_801F46D8[368]};
+u8* g_AreaRelayPortalScripts14[12] = {g_AreaRelayPortalScripts14Stream,       &g_AreaRelayPortalScripts14Stream[4],
+                                      &g_AreaRelayPortalScripts14Stream[8],   &g_AreaRelayPortalScripts14Stream[12],
+                                      &g_AreaRelayPortalScripts14Stream[68],  &g_AreaRelayPortalScripts14Stream[116],
+                                      &g_AreaRelayPortalScripts14Stream[164], &g_AreaRelayPortalScripts14Stream[220],
+                                      &g_AreaRelayPortalScripts14Stream[272], &g_AreaRelayPortalScripts14Stream[324],
+                                      &g_AreaRelayPortalScripts14Stream[352], &g_AreaRelayPortalScripts14Stream[368]};
 
 /* D_801F488C */
 u8 g_AreaRelayPortalSetupChain0[16] = {
@@ -603,7 +607,8 @@ AnswerCell g_AreaRelayPortalAnswerCells[4] = {
     {0x1B, 0x15, 0xA1, 0x3B},
 };
 
-u8 D_801F4918[16] = {
+/* D_801F4918 */
+u8 g_AreaRelayPortalGateBounds[16] = {
     0x0C, 0x12, 0x0D, 0x19, 0x15, 0x1F, 0x20, 0x20, 0x13, 0x0B, 0x1E, 0x0C, 0x21, 0x11, 0x22, 0x1C,
 };
 

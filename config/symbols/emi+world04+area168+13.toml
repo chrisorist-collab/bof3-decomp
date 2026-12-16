@@ -49,3 +49,4 @@ g_MyriaMainHallSetupLists = { addr = 0x801F4F28, type = "u8*", size = 0x8, sourc
 g_MyriaMainHallSteps = { addr = 0x801F4F30, type = "Callback", size = 0x20, source = "AreaLoad.steps for Myria Station Main Hall." }
 g_AreaLoad = { addr = 0x801F4F50, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_MyriaMainHallAnswerArgs = { addr = 0x801F4F94, type = "u8", size = 0x8, source = "Choice arg pairs in Area_MainHallAnswerInnOrPick." }
+g_MyriaMainHallAnswerArgsTail = { addr = 0x801F4F9C, type = "u8", size = 0x2, source = "Trailing 2-byte answer argument pair after g_MyriaMainHallAnswerArgs in Myria Main Hall." }

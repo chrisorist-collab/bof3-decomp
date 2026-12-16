@@ -9,8 +9,10 @@ Area_SlideScreenDown16 = { addr = 0x801F3078, type = "func", source = "Subtracts
 Area_Update = { addr = 0x801F30E8, type = "func", source = "Sets header.step (byte 0x02) to 3 when D_801454F2 is 2, then draws the area HUD at the actor screen_x with Area_DrawHUD." }
 Area_PlantPulseDraw = { addr = 0x801F3404, type = "func", source = "full-screen semi-transparent blue quad shaded by the step" }
 Area_ClearCellEventFlag = { addr = 0x801F3524, type = "func", source = "clears the trigger flag when the cell type differs" }
-Area_FindTriggerBox = { addr = 0x801F355C, type = "func", source = "Returns the trigger box index in D_801F3B9C containing the given party member." }
+Area_FindTriggerBox = { addr = 0x801F355C, type = "func", source = "Returns the trigger box index in g_AreaHealRoomTriggerBoxes containing the given party member." }
 Area_SyncTriggerWalk = { addr = 0x801F3628, type = "func", source = "Synchronizes party walking inside the area169 trigger boxes." }
 Area_RunHealRoomEvent = { addr = 0x801F390C, type = "func", source = "White-out healing room event: rebuilds party stats, shows MSG_AREA169_PARTY_HEALED, and sets flag 116." }
 Area_TestCellEventTrigger = { addr = 0x801F3A28, type = "func", source = "cell type and flag test that starts a scene event" }
+g_AreaHealDoorStepHandlers = { addr = 0x801F3A90, type = "Callback", size = 0x14, source = "Step handlers dispatched by Area_RunStep in Myria Station Heal Room." }
 g_AreaPlantPulseShades = { addr = 0x801F3AB0, type = "u8", size = 0x4, source = "Four intensity steps of Area_PlantPulseDraw before the exit records." }
+g_AreaHealRoomTriggerBoxes = { addr = 0x801F3B9C, type = "TriggerBox", size = 0xA, source = "Trigger boxes scanned by Area_FindTriggerBox in Myria Station Heal Room." }

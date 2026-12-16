@@ -24,7 +24,9 @@ Area_DesertCampFirstStartEntryEvent35 = { addr = 0x801F3658, type = "func", sour
 Area_CampTalkMessage = { addr = 0x801F37AC, type = "func", source = "returns the camp talk message for a character" }
 Area_SelectIndexedEntry = { addr = 0x801F3924, type = "func", source = "AREA_INDEXED_ENTRY" }
 Area_CampInit = { addr = 0x801F3964, type = "func", source = "sets the camp scenes up from the scenario and flags on entry" }
-Area_DesertCampSpawnParty = { addr = 0x801F39AC, type = "func", source = "AREA_DESERT_CAMP_SPAWN_BODY(D_801F43D8) wrapper spawning desert camp party members." }
+Area_DesertCampSpawnParty = { addr = 0x801F39AC, type = "func", source = "AREA_DESERT_CAMP_SPAWN_BODY(g_AreaDesertCampSpawnRows) wrapper spawning desert camp party members." }
 Area_DesertCampHealAndSyncParty = { addr = 0x801F3AB0, type = "func", source = "Restores HP, AP, and status for all recruited characters and syncs active field party slots." }
 Area_DesertCampAdvanceDayOnFlag = { addr = 0x801F3BE0, type = "func", source = "When scene event flag 119 is set, resets camp counters, increments day counter D_80144F56, sets flags_01 bit 0, and clears actor." }
 g_AreaDesertCampTintModeHandlers = { addr = 0x801F3C54, type = "Callback", size = 0x10, source = "routine table dispatched by Area_DesertCampTintUpdate (Mode byte)" }
+g_AreaDesertCampPulseStepHandlers = { addr = 0x801F41DC, type = "Callback", size = 0xC, source = "Pulse step handlers dispatched by vars[1] in Area_RunSubStep." }
+g_AreaDesertCampSpawnRows = { addr = 0x801F43D8, type = "u8*", size = 0xC, source = "Party spawn row pointers passed to AREA_DESERT_CAMP_SPAWN_BODY in Desert Camp 1." }

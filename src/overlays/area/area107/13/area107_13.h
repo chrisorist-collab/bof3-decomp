@@ -8,6 +8,6 @@
 
 /* D_801F2E44 */
 extern Callback g_AreaModeHandlers[5];
-extern u8       D_801F2E58[4];
+extern u8       g_AreaTidalQuakeShakeOffsets[4];
 
 #endif

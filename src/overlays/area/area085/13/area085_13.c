@@ -380,7 +380,8 @@ Area085ScriptPick g_AreaGarrFightScriptPicks[5] = {
     {101, 2, 10}
 };
 
-u8 D_801F3D80[4] = {0, 0, 120, 101};
+/* D_801F3D80 */
+u8 g_AreaGarrFightScriptPickPadding[4] = {0, 0, 120, 101};
 
 u8 g_AreaExits[12] = {37, 28, 83, 0, 128, 56, 0, 51, 0, 2, 1, 0};
 

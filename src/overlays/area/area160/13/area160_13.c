@@ -7,5 +7,5 @@
 
 /* func_801F2C48 */
 MATCH void Area_SampleDoorStart(void) {
-    AREA_START_WORK_AT_ENTRY_CELL_BODY(D_801F342C, 256);
+    AREA_START_WORK_AT_ENTRY_CELL_BODY(g_AreaSample3DoorCells, 256);
 }

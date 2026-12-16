@@ -55,7 +55,7 @@ MATCH void Area_AnswerContestEnter(void) {
     s8 choice;
 
     choice                   = g_UIMessageChoice;
-    g_UIMessageState.request = D_801F4184[choice];
+    g_UIMessageState.request = g_AreaContestOuterChoiceMessages[choice];
     switch (choice) {
         case 0:
             Game_SetScriptActive();
@@ -499,4 +499,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[8],
                        NULL};
 
-u16 D_801F4184[2] = {65535, 34};
+/* D_801F4184 */
+u16 g_AreaContestOuterChoiceMessages[2] = {65535, 34};

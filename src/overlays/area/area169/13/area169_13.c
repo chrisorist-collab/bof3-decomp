@@ -3,7 +3,7 @@
 
 /* func_801F2C04 */
 MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F3A90, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaHealDoorStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */

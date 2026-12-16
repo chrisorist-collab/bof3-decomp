@@ -13,6 +13,7 @@ Area_DesertCampSecondStartEntryEvent36 = { addr = 0x801F3118, type = "func", sou
 Area_CampTalkMessage = { addr = 0x801F326C, type = "func", source = "Selects the desert camp party member talk message id via AREA_CAMP_TALK_MESSAGE_BODY." }
 Area_SelectIndexedEntry = { addr = 0x801F33E4, type = "func", source = "AREA_INDEXED_ENTRY" }
 Area_CampInit = { addr = 0x801F3424, type = "func", source = "Area load callback spawning the desert camp party actors." }
-Area_DesertCampSpawnParty = { addr = 0x801F3444, type = "func", source = "Spawns the desert camp party member actors from D_801F3A08." }
+Area_DesertCampSpawnParty = { addr = 0x801F3444, type = "func", source = "Spawns the desert camp party member actors from g_AreaDesertCamp2SpawnRows." }
 Area_DesertCampHealAndSyncParty = { addr = 0x801F3548, type = "func", source = "Restores HP, AP, and status for all party characters and syncs field party member records." }
 Area_DesertCampResetClockOnFlag = { addr = 0x801F3678, type = "func", source = "Resets desert clock and night flags and clears the actor when scene event flag 119 is set." }
+g_AreaDesertCamp2SpawnRows = { addr = 0x801F3A08, type = "u8*", size = 0xC, source = "Party spawn row pointers passed to AREA_DESERT_CAMP_SPAWN_BODY in Desert Camp 2." }

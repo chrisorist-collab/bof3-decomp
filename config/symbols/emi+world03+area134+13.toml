@@ -103,7 +103,9 @@ g_AreaBlackShipAmmoniteQuadEmitterModeHandlers = { addr = 0x801F581C, type = "Ca
 g_AreaBlackShipAmmoniteRingModeHandlers = { addr = 0x801F5828, type = "Callback", size = 0x10, source = "Mode handlers dispatched by Area_RunZubloRing." }
 g_AreaBlackShipAmmoniteSpinModeHandlers = { addr = 0x801F5838, type = "Callback", size = 0x10, source = "Mode handlers dispatched by Area_RunAmmoniteSpin." }
 g_AreaBlackShipAmmoniteScripts = { addr = 0x801F59FC, type = "void*", size = 0x14, source = "g_AreaLoad.scripts pointer table for Black Ship Ammonite." }
+g_AreaBlackShipAmmoniteScripts14Stream = { addr = 0x801F5A10, type = "u8", size = 0x1E8, source = "Script bytecode backing g_AreaBlackShipAmmoniteScripts14 in Black Ship Ammonite." }
 g_AreaBlackShipAmmoniteScripts14 = { addr = 0x801F5BF8, type = "u8*", size = 0x90, source = "g_AreaLoad.scripts_14 and actor_indices for Black Ship Ammonite." }
+g_AreaBlackShipAmmoniteCameraScriptStream = { addr = 0x801F5C88, type = "u8", size = 0x78, source = "Camera script bytecode backing g_AreaBlackShipAmmoniteCameraScripts in Black Ship Ammonite." }
 g_AreaBlackShipAmmoniteCameraScripts = { addr = 0x801F5D00, type = "u8*", size = 0x14, source = "g_AreaLoad.camera_scripts pointer table for Black Ship Ammonite." }
 g_AreaBlackShipAmmoniteQuadTarget0 = { addr = 0x801F5D14, type = "u8", size = 0x618, source = "Quad target referenced by g_AreaDefRows[0].quads in Black Ship Ammonite." }
 g_AreaBlackShipAmmoniteAreaScripts = { addr = 0x801F6334, type = "Callback", size = 0x40, source = "g_AreaLoad.area_scripts callback table for Black Ship Ammonite." }

@@ -431,7 +431,8 @@ MATCH void Area_RunEastDropIn(void) {
 }
 
 /* Alignment bytes between the two state tables; no reader. */
-const u8 D_801F2C18[4] = {0, 0, 0, 0};
+/* D_801F2C18 */
+const u8 g_AreaWallTrailRodataPadding[4] = {0, 0, 0, 0};
 
 u8 g_AreaExits[240] = {27, 28, 27, 0, 128, 63, 0,   27, 0, 2, 1, 0, 27, 48, 27, 0, 128, 63, 0,   49, 0, 2, 5, 0,
                        14, 35, 27, 0, 0,   50, 128, 35, 1, 2, 7, 0, 14, 40, 27, 0, 0,   50, 128, 40, 1, 2, 7, 0,

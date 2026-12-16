@@ -11,7 +11,7 @@ extern Callback g_AreaModeHandlers[];
 
 /* func_801F2EE4 */
 
-extern const u8         D_801F3F8C[280];
+extern const u8         g_AreaDaunaMineExitsSetupStream[280];
 extern const u8* const  g_AreaDaunaMineScripts[10];
 extern const u8* const  g_AreaDaunaMineScripts14[9];
 extern const u8* const  g_AreaDaunaMineCameraScripts[2];

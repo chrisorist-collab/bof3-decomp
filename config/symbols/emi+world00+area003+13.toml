@@ -10,3 +10,4 @@ Area_AnswerComeBackStronger = { addr = 0x801F2CEC, type = "func", source = "Seco
 Area_ClearCellCodes = { addr = 0x801F2D30, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_SetCellCodes = { addr = 0x801F2D88, type = "func", source = "a run of Area_CellSetCode calls" }
 Area_StartMasterEvent = { addr = 0x801F2DE0, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
+g_AreaMasterAcceptSetupStreamTail = { addr = 0x801F2FE0, type = "u8", size = 0x174, source = "Trailing setup-stream bytecode after g_AreaSetupStream in area003." }

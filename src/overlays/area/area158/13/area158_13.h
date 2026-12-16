@@ -10,8 +10,8 @@
 
 /* The party position in 16.16 fixed point. */
 /* The payload's per-state handler table and its entry coordinate pairs. */
-extern Callback D_801F3420[];
-extern u8       D_801F3434[];
+extern Callback g_AreaSample1DoorStepHandlers[];
+extern u8       g_AreaSample1DoorCells[];
 
 /* func_801F2C48 */
 void Area_SampleDoorStart(void);

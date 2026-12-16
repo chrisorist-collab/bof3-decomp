@@ -163,7 +163,7 @@ MATCH static void Area_CampInit(void) {
 
 /* func_801F3444 */
 MATCH static void Area_DesertCampSpawnParty(void) {
-    AREA_DESERT_CAMP_SPAWN_BODY(D_801F3A08);
+    AREA_DESERT_CAMP_SPAWN_BODY(g_AreaDesertCamp2SpawnRows);
 }
 
 /* func_801F3548 */
@@ -305,4 +305,5 @@ u8 D_801F380C[508] = {
     2,   0,   72,  128, 4,   0,   5,   2,   209, 0,   3,   3,   0,   25,  0,   21,  4,   2,   0,   66,  128, 6,   1,
     0,   0};
 
-u8* D_801F3A08[3] = {&D_801F380C[0xC4], &D_801F380C[0x12C], &D_801F380C[0x194]};
+/* D_801F3A08 */
+u8* g_AreaDesertCamp2SpawnRows[3] = {&D_801F380C[0xC4], &D_801F380C[0x12C], &D_801F380C[0x194]};

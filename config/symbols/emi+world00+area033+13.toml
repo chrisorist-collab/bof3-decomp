@@ -39,6 +39,7 @@ Area_WorldMapUpdateClouds = { addr = 0x801F469C, type = "func", source = "Drifts
 g_AreaYraalBeforeNueWorldMapKeys = { addr = 0x801F4CB0, type = "WorldMapKey", size = 0x18, source = "World map entry keys scanned by Area_SelectWorldMapKeyScript in Yraall World Map (before Nue)." }
 g_AreaLoad = { addr = 0x801F4E60, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaYraalBeforeNueWorldMapMessages = { addr = 0x801F4EA4, type = "WorldMapMessageRow", size = 0xC0, source = "World map message rows passed to WORLD_MAP_SHOW_MESSAGE in Yraall World Map (before Nue)." }
+g_AreaYraalBeforeNueCellStepHandlers = { addr = 0x801F4F64, type = "Callback", size = 0x14, source = "World-map cell step handlers passed to AREA_STEP_WORLDMAP_CELL in Yraall World Map (before Nue)." }
 g_AreaModeHandlers = { addr = 0x801F4F78, type = "Callback", size = 0x8, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
 g_AreaStepHandlers = { addr = 0x801F4F80, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
 g_AreaSubStepHandlers = { addr = 0x801F4F90, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }

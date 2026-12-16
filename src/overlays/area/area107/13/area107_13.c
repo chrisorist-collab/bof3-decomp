@@ -50,7 +50,7 @@ MATCH static void Area_TidalQuakeStep(void) {
         g_GameRequest     = GAME_REQUEST_MESSAGE;
         work->header.mode = 4;
     } else {
-        step                     = D_801F2E58[SELF(Actor)->timer & 0x3];
+        step                     = g_AreaTidalQuakeShakeOffsets[SELF(Actor)->timer & 0x3];
         g_AreaCameraRefreshCount = 2;
         g_AreaCameraOffsetY += step * 4;
     }
@@ -69,7 +69,8 @@ MATCH static void Area_EndMessage(void) {
 Callback g_AreaModeHandlers[5] = {Area_WaitForBattle, Area_CheckBattleCount, Area_WaitInputToggleTide,
                                   Area_TidalQuakeStep, Area_EndMessage};
 
-u8       D_801F2E58[4]   = {0x00, 0x01, 0x00, 0xFF};
+/* D_801F2E58 */
+u8       g_AreaTidalQuakeShakeOffsets[4] = {0x00, 0x01, 0x00, 0xFF};
 /* D_801F2E5C */
 u8       g_AreaExits[60] = {0x36, 0x26, 0x6A, 0x00, 0x80, 0x12, 0x00, 0x06, 0x00, 0x02, 0x05, 0x00, 0x2A, 0x2C, 0x6A,
                             0x00, 0x00, 0x06, 0x80, 0x0C, 0x01, 0x02, 0x03, 0x00, 0x27, 0x3D, 0x6A, 0x00, 0x00, 0x05,

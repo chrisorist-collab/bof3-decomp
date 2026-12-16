@@ -37,12 +37,14 @@ g_AreaRelayPortalTileRuns = { addr = 0x801F4634, type = "u8", size = 0x30, sourc
 g_AreaRelayPortalSetupStream = { addr = 0x801F4664, type = "u8", size = 0x60, source = "Setup bytecode referenced by g_AreaLoad.setup in Relay Point B Portal." }
 g_AreaRelayPortalScriptStream = { addr = 0x801F46C4, type = "u8", size = 0xC, source = "Script bytecode referenced by g_AreaRelayPortalScripts." }
 g_AreaRelayPortalScripts = { addr = 0x801F46D0, type = "u8*", size = 0x8, source = "g_AreaLoad.scripts pointer table for Relay Point A Portal." }
+g_AreaRelayPortalScripts14Stream = { addr = 0x801F46D8, type = "u8", size = 0x184, source = "Script bytecode backing g_AreaRelayPortalScripts14 in Relay Point." }
 g_AreaRelayPortalScripts14 = { addr = 0x801F485C, type = "u8*", size = 0x30, source = "g_AreaLoad.scripts_14 and actor_indices for Relay Point A Portal." }
 g_AreaRelayPortalSetupChain0 = { addr = 0x801F488C, type = "u8", size = 0x10, source = "Sole target of g_AreaScripts[0] (AreaLoad.setup_lists[0]) for Relay Point A Portal." }
 g_AreaRelayPortalAreaScripts = { addr = 0x801F48A0, type = "Callback", size = 0x18, source = "g_AreaLoad.area_scripts and steps for Relay Point A Portal." }
 g_AreaLoad = { addr = 0x801F48B8, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_PartyMemberMessages = { addr = 0x801F48FC, type = "PartyMemberMessages", size = 0xC, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }
 g_AreaRelayPortalAnswerCells = { addr = 0x801F4908, type = "AnswerCell", size = 0x10, source = "Answer cells scanned by Area_RelayCellHook." }
+g_AreaRelayPortalGateBounds = { addr = 0x801F4918, type = "u8", size = 0x10, source = "Min/max cell bounds (x0, y0, x1, y1) for the four gates in Relay Point." }
 g_AreaRelayPortalDirectionFlags = { addr = 0x801F4928, type = "u8", size = 0x4, source = "Direction scene flags cleared/set by Area_RelayCellHook." }
 g_AreaRelayPortalGateBoxes = { addr = 0x801F492C, type = "AreaCellRect", size = 0x10, source = "Gate collision boxes tested by Area_IsMemberNearBoxes." }
 g_AreaModeHandlers = { addr = 0x801F493C, type = "Callback", size = 0x8, source = "table of Area_RunMode" }

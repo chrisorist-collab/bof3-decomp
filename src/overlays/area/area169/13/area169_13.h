@@ -16,7 +16,7 @@
 /* The mode byte the handler tests and the overlay's flag word. */
 /* The party position in 16.16 fixed point. */
 /* The payload's first words: the per-state handler pointers. */
-extern Callback D_801F3A90[];
+extern Callback g_AreaHealDoorStepHandlers[];
 extern u8       D_801F3AA4[];
 
 /* The screen spread of the quad's far edge: a signed byte a sprite row. */
@@ -26,7 +26,7 @@ extern volatile u8 D_801F3AAC[];
 /* D_801F3AB0 */
 extern u8 g_AreaPlantPulseShades[4];
 
-extern TriggerBox D_801F3B9C[2];
+extern TriggerBox g_AreaHealRoomTriggerBoxes[2];
 
 /* The target's final handler. */
 

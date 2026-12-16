@@ -19,7 +19,7 @@ MATCH static void Area_SeedYoungRyuSlot1(void) {
     if (g_PartyFieldOrder[1] != CHAR_ID_RYU_YOUNG) {
         return;
     }
-    ACTOR_SEED_PARTY_SLOT(1, D_801F302C, 6, 3)
+    ACTOR_SEED_PARTY_SLOT(1, g_AreaYoungRyuPartySelections, 6, 3)
 }
 
 /* Shared code, placed here for link order. */
@@ -30,10 +30,11 @@ MATCH static void Area_SeedYoungRyuSlot2(void) {
     if (g_PartyFieldOrder[2] != CHAR_ID_RYU_YOUNG) {
         return;
     }
-    ACTOR_SEED_PARTY_SLOT(2, D_801F302C, 6, 3)
+    ACTOR_SEED_PARTY_SLOT(2, g_AreaYoungRyuPartySelections, 6, 3)
 }
 
-u8 D_801F302C[8] = {28, 28, 48, 28, 48, 40, 20, 0};
+/* D_801F302C */
+u8 g_AreaYoungRyuPartySelections[8] = {28, 28, 48, 28, 48, 40, 20, 0};
 
 u8 g_AreaExits[240] = {50,  43, 37, 0, 0,   2,   128, 47, 1, 4, 3, 0, 38,  41, 38, 0, 0,   127, 128, 49, 1, 3, 7, 0,
                        128, 48, 38, 0, 0,   39,  0,   42, 1, 4, 3, 0, 118, 44, 38, 0, 0,   87,  128, 46, 1, 2, 7, 0,

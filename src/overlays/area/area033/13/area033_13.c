@@ -29,5 +29,5 @@ MATCH void Area_WorldMapShowMessage(void){
 
 /* func_801F2E20 */
 MATCH void Area_StepWorldMapCell(void) {
-    AREA_STEP_WORLDMAP_CELL(D_801F4F64);
+    AREA_STEP_WORLDMAP_CELL(g_AreaYraalBeforeNueCellStepHandlers);
 }

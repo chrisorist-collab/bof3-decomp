@@ -26,6 +26,8 @@ enum {
     WORLD_MAP_HUD_STEP_COUNT = 4
 };
 
+#define WORLD_MAP_CELL_STEP_COUNT 5
+extern Callback g_AreaYraalBeforeNueCellStepHandlers[WORLD_MAP_CELL_STEP_COUNT];
 extern Callback g_AreaModeHandlers[WORLD_MAP_MODE_COUNT];
 extern Callback g_AreaSubStepHandlers[WORLD_MAP_HUD_STEP_COUNT];
 /* The map arrow sprite's width, height, u and v per sprite id. */

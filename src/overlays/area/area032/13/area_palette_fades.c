@@ -220,7 +220,7 @@ static const Callback s_AreaActorModeHandlers[8] = {
 };
 /* D_801F48BC */
 const AreaLoad g_AreaLoad = {
-    (void*)(D_801F3F8C + 0x80),
+    (void*)(g_AreaDaunaMineExitsSetupStream + 0x80),
     NULL,
     (void*)g_AreaDefRows,
     NULL,
@@ -228,7 +228,7 @@ const AreaLoad g_AreaLoad = {
     (u8**)g_AreaDaunaMineScripts14,
     (void*)&g_AreaDaunaMineScripts14[4],
     (u8**)g_AreaDaunaMineCameraScripts,
-    (u8*)(D_801F3F8C + 0x14),
+    (u8*)(g_AreaDaunaMineExitsSetupStream + 0x14),
     NULL,
     NULL,
     NULL,

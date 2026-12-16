@@ -7,9 +7,9 @@ MATCH void Area_AnswerBoatRoute(void) {
 
     work                     = g_ScriptActor;
     g_UIMessageState.request = MESSAGE_NONE;
-    work->args[0]            = D_801F3DF0[g_UIMessageChoice].route_id;
+    work->args[0]            = g_AreaBoatRouteChoices[g_UIMessageChoice].route_id;
     FAKE_BARRIER(); /* FAKE: re-reads the choice for the second byte. */
-    work->args[1] = D_801F3DF0[g_UIMessageChoice].route_flag;
+    work->args[1] = g_AreaBoatRouteChoices[g_UIMessageChoice].route_flag;
     FAKE_BARRIER(); /* FAKE: re-reads the choice for the dispatch. */
     switch (g_UIMessageChoice) {
         case 0:
@@ -41,7 +41,7 @@ MATCH static void Area_BoatSpawnLeaderEffect(void) {
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][0];
     y         = g_Game.members[0].screen_y.signed_value;
     x         = g_Game.members[0].screen_x.signed_value;
-    selection = D_801F2DD4[index];
+    selection = g_AreaBoatActorSelections[index];
     result    = Actor_ClaimSlot(3, 0, selection, x, y);
     if ((u8)result != 0xFF) {
         SELF(Actor)->param.value = result;
@@ -55,7 +55,8 @@ MATCH static void Area_BoatSpawnLeaderEffect(void) {
 /* func_801F2DBC */
 #include "overlays/area/shared/Area_SaveLeaderFacing.inc.c"
 
-u8 D_801F2DD4[12] = {0, 0, 44, 0, 42, 44, 18, 38, 38, 0, 0, 0};
+/* D_801F2DD4 */
+u8 g_AreaBoatActorSelections[12] = {0, 0, 44, 0, 42, 44, 18, 38, 38, 0, 0, 0};
 
 u8 g_AreaExits[108] = {59, 43, 133, 0,  0,   39, 128, 91, 1,   2,  23,  0,  40,  91, 133, 0,  0,   60, 128, 43, 1,   2,
                        3,  0,  8,   93, 133, 0,  0,   36, 128, 93, 1,   2,  3,   0,  35,  93, 133, 0,  0,   7,  128, 93,
@@ -411,7 +412,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-MessageChoiceEntry D_801F3DF0[6] = {
+/* D_801F3DF0 */
+MessageChoiceEntry g_AreaBoatRouteChoices[6] = {
     {8, 0},
     {1, 0},
     {4, 0},

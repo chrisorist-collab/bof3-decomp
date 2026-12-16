@@ -1,6 +1,7 @@
 ["emi/world00/area027/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
-jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x18, source = "The switch table of func_801F37E4: 6 jump targets of its jr dispatch." }
+jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x14, source = "The switch table of func_801F37E4: 5 jump targets of its jr dispatch." }
+g_AreaWallTrailRodataPadding = { addr = 0x801F2C18, type = "u8", size = 0x4, source = "Four zero alignment bytes between the two switch jump tables in wall_trail.c." }
 jtbl_801F2C1C = { addr = 0x801F2C1C, type = "Callback", size = 0x14, source = "The switch table of func_801F394C: 5 jump targets of its jr dispatch." }
 Area_RunMode = { addr = 0x801F2C30, type = "func", source = "dispatch table indexed by the actor header.mode" }
 Area_WallTrailStart = { addr = 0x801F2C74, type = "func", source = "seeds the three trail rings" }

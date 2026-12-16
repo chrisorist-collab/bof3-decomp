@@ -6,6 +6,6 @@
 
 #include "overlays/area/worlds/world02.h"
 
-extern u16 D_801F4184[];
+extern u16 g_AreaContestOuterChoiceMessages[];
 
 #endif

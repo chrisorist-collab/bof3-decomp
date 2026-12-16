@@ -53,6 +53,7 @@ g_AreaMomoTowerExits = { addr = 0x801F4E88, type = "u8", size = 0x84, source = "
 g_AreaMomoTowerTileRuns = { addr = 0x801F4F0C, type = "u8", size = 0x70, source = "Tile run records referenced by g_AreaLoad.tile_runs in Momo's Tower." }
 g_AreaMomoTowerSetupStream = { addr = 0x801F4F7C, type = "u8", size = 0x21C, source = "Setup and script bytecode referenced by g_AreaLoad and g_AreaMomoTowerScripts." }
 g_AreaMomoTowerScripts = { addr = 0x801F5198, type = "void*", size = 0x28, source = "AreaLoad.scripts table for Momo's Tower Top." }
+g_AreaMomoTowerScripts14Stream = { addr = 0x801F51C0, type = "u8", size = 0x4E4, source = "Script bytecode backing g_AreaMomoTowerScripts14 in Momo Tower." }
 g_AreaMomoTowerScripts14 = { addr = 0x801F56A4, type = "u8*", size = 0xB0, source = "AreaLoad.camera_scripts, scripts_14, and actor_indices for Momo's Tower Top." }
 g_AreaMomoTowerDefQuads = { addr = 0x801F5754, type = "u8", size = 0xC08, source = "PanelPiece quad buffer for Momo's Tower Top def rows." }
 g_AreaMomoTowerRoutePoints = { addr = 0x801F6374, type = "u8", size = 0x24, source = "AreaLoad.route_points for Momo's Tower Top." }

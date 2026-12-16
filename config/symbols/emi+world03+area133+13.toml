@@ -2,7 +2,9 @@
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
 jtbl_801F2C04 = { addr = 0x801F2C04, type = "Callback", size = 0x18, source = "The switch table of Area_AnswerBoatRoute: 6 jump targets of its jr dispatch." }
 Area_AnswerBoatRoute = { addr = 0x801F2C1C, type = "func", source = "Writes the boat route choice pair into g_ScriptActor args and triggers scenario step 4 sub_step 0x1E on choice 2." }
-Area_BoatSpawnLeaderEffect = { addr = 0x801F2CEC, type = "func", source = "Claims an effect actor at party slot 0 screen coordinates using D_801F2DD4." }
+Area_BoatSpawnLeaderEffect = { addr = 0x801F2CEC, type = "func", source = "Claims an effect actor at party slot 0 screen coordinates using g_AreaBoatActorSelections." }
 Area_SubCameraOffsetY4 = { addr = 0x801F2D6C, type = "func", source = "Subtracts 4 from g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_AddCameraOffsetY4 = { addr = 0x801F2D94, type = "func", source = "Adds 4 to g_AreaCameraOffsetY, the Y shift Camera_SetMatrix adds to the projected camera translation, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_SaveLeaderFacing = { addr = 0x801F2DBC, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
+g_AreaBoatActorSelections = { addr = 0x801F2DD4, type = "u8", size = 0xC, source = "Party actor appearance selections passed to Actor_ClaimSlot in Area_BoatSpawnLeaderEffect." }
+g_AreaBoatRouteChoices = { addr = 0x801F3DF0, type = "MessageChoiceEntry", size = 0xC, source = "Route ID and flag pairs indexed by g_UIMessageChoice in Area_AnswerBoatRoute." }

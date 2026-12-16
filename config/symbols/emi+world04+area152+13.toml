@@ -37,6 +37,7 @@ Area_StepStreamSetDrawMode = { addr = 0x801F4600, type = "func", source = "Calls
 Area_WorldMapUpdateClouds = { addr = 0x801F4628, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
 g_AreaDragnierWorldMapEntryKeys = { addr = 0x801F4C3C, type = "WorldMapKey", size = 0xC, source = "Entry keys scanned by WORLD_MAP_SELECT_KEY_SCRIPT." }
 g_AreaDragnierWorldMapScripts = { addr = 0x801F4C88, type = "void*", size = 0x4, source = "g_AreaLoad.scripts pointer table for Dragnier World Map." }
+g_AreaDragnierWorldMapScripts14Stream = { addr = 0x801F4C8C, type = "u8", size = 0x18, source = "Script bytecode backing g_AreaDragnierWorldMapScripts14 in Dragnier World Map." }
 g_AreaDragnierWorldMapScripts14 = { addr = 0x801F4CA4, type = "u8*", size = 0xC, source = "g_AreaLoad.scripts_14, actor_indices, and camera_scripts for Dragnier World Map." }
 g_AreaLoad = { addr = 0x801F4CB4, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaDragnierWorldMapMessages = { addr = 0x801F4CF8, type = "WorldMapMessageRow", size = 0x60, source = "World map message rows passed to WORLD_MAP_SHOW_MESSAGE." }

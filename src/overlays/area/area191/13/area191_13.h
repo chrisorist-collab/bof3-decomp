@@ -16,7 +16,7 @@ extern Callback g_AreaDesertCampTintModeHandlers[];
 /* The selection record and its two step tables. */
 extern u8       D_801F41D0[];
 extern u8       D_801F41D1[];
-extern Callback D_801F41DC[];
+extern Callback g_AreaDesertCampPulseStepHandlers[];
 
 /* Area_CampTalkMessage: the table of character ids has five entries; each message table
  * holds a row of nine entries per character, one per area column 0 to 8. */
@@ -37,7 +37,7 @@ extern u8  D_801F4260[];
 /* The neighbour tables the cell lookup reads. */
 extern u8  D_801F4290[];
 /* The spawn-row table the selection pass walks, one row set per mode. */
-extern u8* D_801F43D8[];
+extern u8* g_AreaDesertCampSpawnRows[];
 
 /* The published field work row and the state byte the reset writes. */
 

@@ -426,7 +426,8 @@ u8* g_AreaSetupLists[10] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupCha
                             g_AreaSetupChain4, g_AreaSetupChain5, g_AreaSetupChain6, g_AreaSetupChain7,
                             g_AreaSetupChain8, g_AreaSetupChain9};
 
-u8 D_801F46F8[4] = {0, 0, 0, 0};
+/* D_801F46F8 */
+u8 g_AreaParchSetupListsPadding[4] = {0, 0, 0, 0};
 
 u8 g_AreaScript14_0[4] = {131, 0, 1, 1};
 

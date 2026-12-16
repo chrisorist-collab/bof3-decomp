@@ -14,7 +14,7 @@ typedef struct MessageChoiceEntry {
 
 ASSERT_SIZE(MessageChoiceEntry, 2);
 
-extern u8                 D_801F2DD4[];
-extern MessageChoiceEntry D_801F3DF0[];
+extern u8                 g_AreaBoatActorSelections[];
+extern MessageChoiceEntry g_AreaBoatRouteChoices[];
 
 #endif

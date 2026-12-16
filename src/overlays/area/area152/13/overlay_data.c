@@ -6,12 +6,16 @@ u8    area152_13_payload[64] ALIGNED(4) = {0x20, 0x2B, 0x1E, 0x00, 0x1F, 0x1D, 0
                                            0x00, 0xE0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xE0, 0x58, 0x00, 0x00, 0x00,
                                            0x00, 0x00, 0xE0, 0x18, 0x00, 0x23, 0x00, 0x1E, 0x03, 0xFF, 0x00, 0x00};
 /* D_801F4C88 */
-void* g_AreaDragnierWorldMapScripts[1] ALIGNED(4) = {(void*)g_AreaDragnierWorldMapScripts};
-u8    D_801F4C8C[24] ALIGNED(4) = {0x31, 0x07, 0x00, 0x00, 0xEB, 0xDA, 0xE3, 0x05, 0xA1, 0x0E, 0xA0, 0x00,
-                                   0xFF, 0x00, 0x00, 0x00, 0xE8, 0x02, 0xF2, 0x01, 0x22, 0xA2, 0xEF, 0x00};
+void* g_AreaDragnierWorldMapScripts[1] ALIGNED(4)          = {(void*)g_AreaDragnierWorldMapScripts};
+/* D_801F4C8C */
+u8    g_AreaDragnierWorldMapScripts14Stream[24] ALIGNED(4) = {0x31, 0x07, 0x00, 0x00, 0xEB, 0xDA, 0xE3, 0x05,
+                                                              0xA1, 0x0E, 0xA0, 0x00, 0xFF, 0x00, 0x00, 0x00,
+                                                              0xE8, 0x02, 0xF2, 0x01, 0x22, 0xA2, 0xEF, 0x00};
 /* D_801F4CA4 */
-u8*   g_AreaDragnierWorldMapScripts14[3] ALIGNED(4) = {D_801F4C8C, D_801F4C8C + 0x4, D_801F4C8C + 0x10};
-Callback g_AreaSteps[1]                             = {UI_MessageClearOnCancel};
+u8*   g_AreaDragnierWorldMapScripts14[3] ALIGNED(4)        = {g_AreaDragnierWorldMapScripts14Stream,
+                                                              g_AreaDragnierWorldMapScripts14Stream + 0x4,
+                                                              g_AreaDragnierWorldMapScripts14Stream + 0x10};
+Callback g_AreaSteps[1]                                    = {UI_MessageClearOnCancel};
 
 /* D_801F4CB4 */
 AreaLoad g_AreaLoad = {

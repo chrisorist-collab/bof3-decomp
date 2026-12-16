@@ -7,6 +7,7 @@ Area_StartFishermanRankEvent = { addr = 0x801F2CA8, type = "func", source = "Sta
 Area_RunFishermanRankEvent = { addr = 0x801F2CF0, type = "func", source = "Scene event state machine handling Master Fisherman rank messages, SE, and XA fanfare." }
 Area_GrantFishermanRankReward = { addr = 0x801F2E48, type = "func", source = "Grants Ding Frog, Master's Rod, and Fountain Pen rewards for fishing ranks 10..12." }
 g_AreaExits = { addr = 0x801F3020, type = "u8", size = 0x24, source = "Exit records of the area program, 12 bytes each, read by Area_RequestLinkAtCell through AreaLoad.exits." }
+g_AreaFishermanRankTileRuns = { addr = 0x801F3044, type = "u8", size = 0x8, source = "AreaLoad.tile_runs (8-byte TileRun row) in area114." }
 g_AreaSetupStream = { addr = 0x801F304C, type = "u8", size = 0x28, source = "Setup stream of the area program, run by Area_RunSetupStream when the area loads." }
 g_AreaScript0 = { addr = 0x801F3074, type = "u8", size = 0x4, source = "Actor script 0, run by Script_Run through AreaLoad.scripts." }
 g_AreaScripts = { addr = 0x801F3078, size = 0x4, source = "Table of the area actor scripts, indexed by ScriptState.script_index." }

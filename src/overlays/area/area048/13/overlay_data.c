@@ -116,7 +116,8 @@ void* g_AreaMomoTowerScripts[10] ALIGNED(4) = {
     (void*)((u8*)g_AreaMomoTowerSetupStream + 0x1A4), (void*)((u8*)g_AreaMomoTowerSetupStream + 0x1B0),
     (void*)((u8*)g_AreaMomoTowerSetupStream + 0x1B8), (void*)((u8*)g_AreaMomoTowerSetupStream + 0x1D4),
     (void*)((u8*)g_AreaMomoTowerSetupStream + 0x1F0), (void*)((u8*)g_AreaMomoTowerSetupStream + 0x20C)};
-u8 D_801F51C0[1252] ALIGNED(4) = {
+/* D_801F51C0 */
+u8 g_AreaMomoTowerScripts14Stream[1252] ALIGNED(4) = {
     0xAD, 0x10, 0xFA, 0x07, 0x1C, 0x03, 0x00, 0xD8, 0xAD, 0x30, 0xFA, 0x05, 0x26, 0x05, 0x00, 0xD8, 0xAD, 0x50, 0xFA,
     0x05, 0x16, 0x03, 0x00, 0xD8, 0x0A, 0x00, 0x50, 0x04, 0x05, 0x03, 0x40, 0x00, 0x40, 0x01, 0x0A, 0x01, 0x06, 0x0A,
     0x03, 0x40, 0x03, 0x40, 0x02, 0x0A, 0x02, 0xA1, 0x0E, 0x3D, 0x3D, 0xA2, 0xEF, 0x0A, 0x03, 0xA0, 0x00, 0xEF, 0xA1,
@@ -185,17 +186,28 @@ u8 D_801F51C0[1252] ALIGNED(4) = {
     0xAD, 0x08, 0x83, 0xAD, 0x38, 0xF8, 0x04, 0xF7, 0x0C, 0x80, 0x04, 0x80, 0x20, 0x01, 0xDB, 0xEF, 0x00};
 /* D_801F56A4 */
 u8* g_AreaMomoTowerScripts14[44] = {
-    (u8*)D_801F51C0,         (u8*)D_801F51C0 + 0x8,   (u8*)D_801F51C0 + 0x10,  (u8*)D_801F51C0 + 0x18,
-    (u8*)D_801F51C0 + 0x38,  (u8*)D_801F51C0 + 0x48,  (u8*)D_801F51C0 + 0x50,  (u8*)D_801F51C0 + 0x58,
-    (u8*)D_801F51C0 + 0x60,  (u8*)D_801F51C0 + 0x68,  (u8*)D_801F51C0 + 0x70,  (u8*)D_801F51C0 + 0x78,
-    (u8*)D_801F51C0 + 0x80,  (u8*)D_801F51C0 + 0x88,  (u8*)D_801F51C0 + 0x90,  (u8*)D_801F51C0 + 0x98,
-    (u8*)D_801F51C0 + 0xA0,  (u8*)D_801F51C0 + 0xA8,  (u8*)D_801F51C0 + 0xC4,  (u8*)D_801F51C0 + 0xDC,
-    (u8*)D_801F51C0 + 0xF4,  (u8*)D_801F51C0 + 0x110, (u8*)D_801F51C0 + 0x128, (u8*)D_801F51C0 + 0x140,
-    (u8*)D_801F51C0 + 0x15C, (u8*)D_801F51C0 + 0x174, (u8*)D_801F51C0 + 0x18C, (u8*)D_801F51C0 + 0x1C4,
-    (u8*)D_801F51C0 + 0x204, (u8*)D_801F51C0 + 0x248, (u8*)D_801F51C0 + 0x270, (u8*)D_801F51C0 + 0x294,
-    (u8*)D_801F51C0 + 0x2B8, (u8*)D_801F51C0 + 0x308, (u8*)D_801F51C0 + 0x37C, (u8*)D_801F51C0 + 0x400,
-    (u8*)D_801F51C0 + 0x41C, (u8*)D_801F51C0 + 0x434, (u8*)D_801F51C0 + 0x44C, (u8*)D_801F51C0 + 0x468,
-    (u8*)D_801F51C0 + 0x480, (u8*)D_801F51C0 + 0x498, (u8*)D_801F51C0 + 0x4B4, (u8*)D_801F51C0 + 0x4CC};
+    (u8*)g_AreaMomoTowerScripts14Stream,         (u8*)g_AreaMomoTowerScripts14Stream + 0x8,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x10,  (u8*)g_AreaMomoTowerScripts14Stream + 0x18,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x38,  (u8*)g_AreaMomoTowerScripts14Stream + 0x48,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x50,  (u8*)g_AreaMomoTowerScripts14Stream + 0x58,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x60,  (u8*)g_AreaMomoTowerScripts14Stream + 0x68,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x70,  (u8*)g_AreaMomoTowerScripts14Stream + 0x78,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x80,  (u8*)g_AreaMomoTowerScripts14Stream + 0x88,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x90,  (u8*)g_AreaMomoTowerScripts14Stream + 0x98,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0xA0,  (u8*)g_AreaMomoTowerScripts14Stream + 0xA8,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0xC4,  (u8*)g_AreaMomoTowerScripts14Stream + 0xDC,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0xF4,  (u8*)g_AreaMomoTowerScripts14Stream + 0x110,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x128, (u8*)g_AreaMomoTowerScripts14Stream + 0x140,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x15C, (u8*)g_AreaMomoTowerScripts14Stream + 0x174,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x18C, (u8*)g_AreaMomoTowerScripts14Stream + 0x1C4,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x204, (u8*)g_AreaMomoTowerScripts14Stream + 0x248,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x270, (u8*)g_AreaMomoTowerScripts14Stream + 0x294,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x2B8, (u8*)g_AreaMomoTowerScripts14Stream + 0x308,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x37C, (u8*)g_AreaMomoTowerScripts14Stream + 0x400,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x41C, (u8*)g_AreaMomoTowerScripts14Stream + 0x434,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x44C, (u8*)g_AreaMomoTowerScripts14Stream + 0x468,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x480, (u8*)g_AreaMomoTowerScripts14Stream + 0x498,
+    (u8*)g_AreaMomoTowerScripts14Stream + 0x4B4, (u8*)g_AreaMomoTowerScripts14Stream + 0x4CC};
 /* D_801F5754 */
 u8 g_AreaMomoTowerDefQuads[3080] = {
     0x03, 0x00, 0x80, 0xFF, 0x80, 0xFF, 0x00, 0x00, 0x80, 0x00, 0x80, 0xFF, 0x00, 0x00, 0x80, 0xFF, 0x80, 0xFF, 0xC0,

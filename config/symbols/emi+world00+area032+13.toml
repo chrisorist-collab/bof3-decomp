@@ -26,6 +26,7 @@ Area_SpawnEffect4E = { addr = 0x801F3D28, type = "func", source = "Spawns a type
 Area_SpawnEffect50Layer60 = { addr = 0x801F3DCC, type = "func", source = "Spawns a type 0x50 effect actor offset by (+COORD_HALF Y, +0x01000000 Z) on layer 0x3C." }
 s_MarkerModeHandlers = { addr = 0x801F3F6C, type = "Callback", size = 0x20, source = "The 8 mode callbacks indexed by the actor mode." }
 g_AreaModeHandlers = { addr = 0x801F3F80, type = "Callback", size = 0xC, alias = true, source = "The last 3 entries of s_MarkerModeHandlers, beginning at index 5." }
+g_AreaDaunaMineExitsSetupStream = { addr = 0x801F3F8C, type = "u8", size = 0x118, source = "Fade-pair header, exits (+0x14), and setup stream (+0x80) backing g_AreaLoad in Dauna Mine." }
 g_AreaDaunaMineScripts = { addr = 0x801F419C, type = "void*", size = 0x28, source = "AreaLoad.scripts table for Dauna Mine." }
 g_AreaDaunaMineScripts14 = { addr = 0x801F4400, type = "u8*", size = 0x24, source = "AreaLoad.scripts_14 and actor_indices table for Dauna Mine." }
 g_AreaDaunaMineCameraScripts = { addr = 0x801F4454, type = "u8*", size = 0x8, source = "AreaLoad.camera_scripts table for Dauna Mine." }

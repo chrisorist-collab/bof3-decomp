@@ -6,12 +6,12 @@
 
 #include "overlays/area/worlds/world02.h"
 
-extern u8 D_801F2E90[];
+extern u8 g_AreaSwitchPatternRows[];
 
 /* The ground height and scene mode of each of the eight variants the three
  * scene flags select, after the flag ids. */
-#define g_AreaStepHeights ((u16*)(D_801F2E90 + 2))
-#define g_AreaStepModes   (D_801F2E90 + 0xF)
+#define g_AreaStepHeights ((u16*)(g_AreaSwitchPatternRows + 2))
+#define g_AreaStepModes   (g_AreaSwitchPatternRows + 0xF)
 
 s32 Area_SwitchHook(s32 cell_x, s32 cell_y);
 

@@ -20,14 +20,11 @@ FAKE_ALIAS_DECL(u8 D_801455C7);
 /* The battle record rows whose first byte is a slot tag. */
 /* The global state bytes the Fairy Village answer callbacks write. */
 /* D_801F2944 */
-extern u8       g_CommuChoicePrimary;
+extern u8 g_CommuChoicePrimary;
 /* D_801F2945 */
-extern u8       g_CommuChoiceSecondary;
+extern u8 g_CommuChoiceSecondary;
 /* D_801F294F */
-extern u8       g_CommuExitFlag;
-/* The payload's handler pointers, then its entry coordinate pairs. */
-extern Callback D_801F3418[];
-extern u8       D_801F342C[];
+extern u8 g_CommuExitFlag;
 
 /* The scenario state byte the request writes. */
 

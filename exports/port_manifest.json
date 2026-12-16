@@ -414,7 +414,6 @@
     [2149361188,"D_801CA624"],
     [2149372804,"D_801CD384"],
     [2149373316,"D_801CD584"],
-    [2149387288,"D_801D0C18"],
     [2149387320,"D_801D0C38"],
     [2149387592,"D_801D0D48"],
     [2149387620,"D_801D0D64"],
@@ -485,7 +484,6 @@
     [2149526551,"D_801F2C17"],
     [2149526552,"D_801F2C18"],
     [2149526588,"D_801F2C3C"],
-    [2149526616,"D_801F2C58"],
     [2149526628,"D_801F2C64"],
     [2149526676,"D_801F2C94"],
     [2149526684,"D_801F2C9C"],
@@ -494,7 +492,6 @@
     [2149526736,"D_801F2CD0"],
     [2149526800,"D_801F2D10"],
     [2149526816,"D_801F2D20"],
-    [2149526944,"D_801F2DA0"],
     [2149526988,"D_801F2DCC"],
     [2149526996,"D_801F2DD4"],
     [2149527000,"D_801F2DD8"],
@@ -502,17 +499,12 @@
     [2149527052,"D_801F2E0C"],
     [2149527076,"D_801F2E24"],
     [2149527124,"D_801F2E54"],
-    [2149527128,"D_801F2E58"],
-    [2149527184,"D_801F2E90"],
     [2149527236,"D_801F2EC4"],
     [2149527240,"D_801F2EC8"],
     [2149527416,"D_801F2F78"],
     [2149527420,"D_801F2F7C"],
     [2149527456,"D_801F2FA0"],
-    [2149527520,"D_801F2FE0"],
     [2149527548,"D_801F2FFC"],
-    [2149527596,"D_801F302C"],
-    [2149527620,"D_801F3044"],
     [2149527624,"D_801F3048"],
     [2149527640,"D_801F3058"],
     [2149527724,"D_801F30AC"],
@@ -521,7 +513,6 @@
     [2149527784,"D_801F30E8"],
     [2149527804,"D_801F30FC"],
     [2149527856,"D_801F3130"],
-    [2149527928,"D_801F3178"],
     [2149527948,"D_801F318C"],
     [2149528016,"D_801F31D0"],
     [2149528017,"D_801F31D1"],
@@ -535,13 +526,8 @@
     [2149528396,"D_801F334C"],
     [2149528432,"D_801F3370"],
     [2149528504,"D_801F33B8"],
-    [2149528600,"D_801F3418"],
     [2149528604,"D_801F341C"],
-    [2149528608,"D_801F3420"],
-    [2149528612,"D_801F3424"],
     [2149528620,"D_801F342C"],
-    [2149528628,"D_801F3434"],
-    [2149528632,"D_801F3438"],
     [2149528644,"D_801F3444"],
     [2149528692,"D_801F3474"],
     [2149528740,"D_801F34A4"],
@@ -602,7 +588,6 @@
     [2149529992,"D_801F3988"],
     [2149529996,"D_801F398C"],
     [2149530040,"D_801F39B8"],
-    [2149530120,"D_801F3A08"],
     [2149530136,"D_801F3A18"],
     [2149530137,"D_801F3A19"],
     [2149530180,"D_801F3A44"],
@@ -620,7 +605,6 @@
     [2149530428,"D_801F3B3C"],
     [2149530456,"D_801F3B58"],
     [2149530464,"D_801F3B60"],
-    [2149530524,"D_801F3B9C"],
     [2149530544,"D_801F3BB0"],
     [2149530548,"D_801F3BB4"],
     [2149530616,"D_801F3BF8"],
@@ -643,7 +627,6 @@
     [2149531052,"D_801F3DAC"],
     [2149531068,"D_801F3DBC"],
     [2149531084,"D_801F3DCC"],
-    [2149531120,"D_801F3DF0"],
     [2149531224,"D_801F3E58"],
     [2149531232,"D_801F3E60"],
     [2149531236,"D_801F3E64"],
@@ -656,7 +639,6 @@
     [2149531440,"D_801F3F30"],
     [2149531444,"D_801F3F34"],
     [2149531504,"D_801F3F70"],
-    [2149531532,"D_801F3F8C"],
     [2149531572,"D_801F3FB4"],
     [2149531580,"D_801F3FBC"],
     [2149531588,"D_801F3FC4"],
@@ -686,7 +668,6 @@
     [2149531996,"D_801F415C"],
     [2149532008,"D_801F4168"],
     [2149532012,"D_801F416C"],
-    [2149532036,"D_801F4184"],
     [2149532044,"D_801F418C"],
     [2149532048,"D_801F4190"],
     [2149532052,"D_801F4194"],
@@ -696,7 +677,6 @@
     [2149532112,"D_801F41D0"],
     [2149532113,"D_801F41D1"],
     [2149532120,"D_801F41D8"],
-    [2149532124,"D_801F41DC"],
     [2149532136,"D_801F41E8"],
     [2149532184,"D_801F4218"],
     [2149532232,"D_801F4248"],
@@ -715,7 +695,6 @@
     [2149532600,"D_801F43B8"],
     [2149532608,"D_801F43C0"],
     [2149532624,"D_801F43D0"],
-    [2149532632,"D_801F43D8"],
     [2149532676,"D_801F4404"],
     [2149532677,"D_801F4405"],
     [2149532708,"D_801F4424"],
@@ -738,13 +717,11 @@
     [2149533248,"D_801F4640"],
     [2149533272,"D_801F4658"],
     [2149533273,"D_801F4659"],
-    [2149533400,"D_801F46D8"],
     [2149533432,"D_801F46F8"],
     [2149533652,"D_801F47D4"],
     [2149533708,"D_801F480C"],
     [2149533880,"D_801F48B8"],
     [2149533884,"D_801F48BC"],
-    [2149533976,"D_801F4918"],
     [2149533980,"D_801F491C"],
     [2149534020,"D_801F4944"],
     [2149534184,"D_801F49E8"],
@@ -759,7 +736,6 @@
     [2149534668,"D_801F4BCC"],
     [2149534764,"D_801F4C2C"],
     [2149534792,"D_801F4C48"],
-    [2149534860,"D_801F4C8C"],
     [2149534872,"D_801F4C98"],
     [2149534900,"D_801F4CB4"],
     [2149534920,"D_801F4CC8"],
@@ -798,11 +774,9 @@
     [2149535512,"D_801F4F18"],
     [2149535540,"D_801F4F34"],
     [2149535568,"D_801F4F50"],
-    [2149535588,"D_801F4F64"],
     [2149535616,"D_801F4F80"],
     [2149535620,"D_801F4F84"],
     [2149535637,"D_801F4F95"],
-    [2149535644,"D_801F4F9C"],
     [2149535648,"D_801F4FA0"],
     [2149535700,"D_801F4FD4"],
     [2149535708,"D_801F4FDC"],
@@ -818,7 +792,6 @@
     [2149536012,"D_801F510C"],
     [2149536020,"D_801F5114"],
     [2149536120,"D_801F5178"],
-    [2149536192,"D_801F51C0"],
     [2149536440,"D_801F52B8"],
     [2149536452,"D_801F52C4"],
     [2149536453,"D_801F52C5"],
@@ -864,7 +837,6 @@
     [2149538076,"D_801F591C"],
     [2149538077,"D_801F591D"],
     [2149538204,"D_801F599C"],
-    [2149538320,"D_801F5A10"],
     [2149538324,"D_801F5A14"],
     [2149538325,"D_801F5A15"],
     [2149538492,"D_801F5ABC"],
@@ -874,7 +846,6 @@
     [2149538829,"D_801F5C0D"],
     [2149538840,"D_801F5C18"],
     [2149538896,"D_801F5C50"],
-    [2149538952,"D_801F5C88"],
     [2149538960,"D_801F5C90"],
     [2149539036,"D_801F5CDC"],
     [2149539037,"D_801F5CDD"],
@@ -911,7 +882,6 @@
     [2149540744,"D_801F6388"],
     [2149540745,"D_801F6389"],
     [2149540746,"D_801F638A"],
-    [2149540748,"D_801F638C"],
     [2149540768,"D_801F63A0"],
     [2149540788,"D_801F63B4"],
     [2149540812,"D_801F63CC"],
@@ -22795,7 +22765,8 @@
       "data":[
         [2149401221,"g_MenuMasterStep",1],
         [2149401222,"g_MenuMasterSubStep",1],
-        [2149526528,"g_AreaModuleId",4]
+        [2149526528,"g_AreaModuleId",4],
+        [2149527520,"g_AreaMasterAcceptSetupStreamTail",372]
       ],
       "disc_id":"BIN/WORLD00/AREA003.EMI#13",
       "funcs":[
@@ -23761,7 +23732,8 @@
       "code":[2149526528,2149535076],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149526532,"jtbl_801F2C04",24],
+        [2149526532,"jtbl_801F2C04",20],
+        [2149526552,"g_AreaWallTrailRodataPadding",4],
         [2149526556,"jtbl_801F2C1C",20],
         [2149530292,"s_WallTrailModeHandlers",24],
         [2149530300,"g_AreaStepHandlers",16]
@@ -23964,6 +23936,7 @@
         [2149387272,"g_FishingGuidePageFormat",8],
         [2149387280,"g_FishingSpeciesCountText",4],
         [2149387284,"g_FishingCountFormat",4],
+        [2149387288,"g_FishingFormatsTailPadding",4],
         [2149387292,"jtbl_801D0C1C",20],
         [2149387312,"g_FishingCatchAnchors",6],
         [2149387320,"g_FishingCatchRowFormat",4],
@@ -24422,6 +24395,7 @@
         [2149526528,"g_AreaModuleId",4],
         [2149531500,"s_MarkerModeHandlers",32],
         [2149531520,"g_AreaModeHandlers",12],
+        [2149531532,"g_AreaDaunaMineExitsSetupStream",280],
         [2149532060,"g_AreaDaunaMineScripts",40],
         [2149532672,"g_AreaDaunaMineScripts14",36],
         [2149532756,"g_AreaDaunaMineCameraScripts",8],
@@ -24481,6 +24455,7 @@
         [2149534896,"g_AreaYraalBeforeNueWorldMapKeys",24],
         [2149535328,"g_AreaLoad",68],
         [2149535396,"g_AreaYraalBeforeNueWorldMapMessages",192],
+        [2149535588,"g_AreaYraalBeforeNueCellStepHandlers",20],
         [2149535608,"g_AreaModeHandlers",8],
         [2149535616,"g_AreaStepHandlers",16],
         [2149535632,"g_AreaSubStepHandlers",16],
@@ -24699,7 +24674,8 @@
     {
       "code":[2149526528,2149531020],
       "data":[
-        [2149526528,"g_AreaModuleId",4]
+        [2149526528,"g_AreaModuleId",4],
+        [2149527596,"g_AreaYoungRyuPartySelections",8]
       ],
       "disc_id":"BIN/WORLD01/AREA038.EMI#13",
       "funcs":[
@@ -25015,6 +24991,7 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",84],
+        [2149526616,"g_AreaMomoTowerRodataPadding",4],
         [2149526620,"jtbl_801F2C5C",84]
       ],
       "disc_id":"BIN/WORLD01/AREA044.EMI#13",
@@ -25213,6 +25190,7 @@
         [2149535500,"g_AreaMomoTowerTileRuns",112],
         [2149535612,"g_AreaMomoTowerSetupStream",540],
         [2149536152,"g_AreaMomoTowerScripts",40],
+        [2149536192,"g_AreaMomoTowerScripts14Stream",1252],
         [2149537444,"g_AreaMomoTowerScripts14",176],
         [2149537620,"g_AreaMomoTowerDefQuads",3080],
         [2149540724,"g_AreaMomoTowerRoutePoints",36],
@@ -25391,7 +25369,8 @@
       "data":[
         [2149401221,"g_MenuMasterStep",1],
         [2149401222,"g_MenuMasterSubStep",1],
-        [2149526528,"g_AreaModuleId",4]
+        [2149526528,"g_AreaModuleId",4],
+        [2149527928,"g_AreaGenmelSetupStreamTail",1780]
       ],
       "disc_id":"BIN/WORLD01/AREA050.EMI#13",
       "funcs":[
@@ -26552,7 +26531,8 @@
     {
       "code":[2149526528,2149532040],
       "data":[
-        [2149526528,"g_AreaModuleId",4]
+        [2149526528,"g_AreaModuleId",4],
+        [2149532036,"g_AreaContestOuterChoiceMessages",4]
       ],
       "disc_id":"BIN/WORLD02/AREA078.EMI#13",
       "funcs":[
@@ -26850,6 +26830,7 @@
         [2149530944,"g_AreaGarrFightBlinkModeHandlers",12],
         [2149530956,"g_AreaGarrFightActorSpawns",36],
         [2149530992,"g_AreaGarrFightScriptPicks",15],
+        [2149531008,"g_AreaGarrFightScriptPickPadding",4],
         [2149532424,"g_AreaGarrFightPaletteScript",40],
         [2149532464,"g_AreaGarrFightPaletteFrames",12]
       ],
@@ -28101,6 +28082,7 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149527108,"g_AreaModeHandlers",20],
+        [2149527128,"g_AreaTidalQuakeShakeOffsets",4],
         [2149527132,"g_AreaExits",60],
         [2149527192,"g_AreaSetupStream",40],
         [2149527232,"g_AreaScripts",4]
@@ -28232,7 +28214,8 @@
     {
       "code":[2149526528,2149527488],
       "data":[
-        [2149526528,"g_AreaModuleId",4]
+        [2149526528,"g_AreaModuleId",4],
+        [2149527184,"g_AreaSwitchPatternRows",24]
       ],
       "disc_id":"BIN/WORLD02/AREA109.EMI#13",
       "funcs":[
@@ -28372,12 +28355,14 @@
         [2149533284,"g_AreaRelayPortalSetupStream",96],
         [2149533380,"g_AreaRelayPortalScriptStream",12],
         [2149533392,"g_AreaRelayPortalScripts",8],
+        [2149533400,"g_AreaRelayPortalScripts14Stream",388],
         [2149533788,"g_AreaRelayPortalScripts14",48],
         [2149533836,"g_AreaRelayPortalSetupChain0",16],
         [2149533856,"g_AreaRelayPortalAreaScripts",24],
         [2149533880,"g_AreaLoad",68],
         [2149533948,"g_PartyMemberMessages",12],
         [2149533960,"g_AreaRelayPortalAnswerCells",16],
+        [2149533976,"g_AreaRelayPortalGateBounds",16],
         [2149533992,"g_AreaRelayPortalDirectionFlags",4],
         [2149533996,"g_AreaRelayPortalGateBoxes",16],
         [2149534012,"g_AreaModeHandlers",8]
@@ -28428,6 +28413,7 @@
         [2149401221,"g_MenuMasterStep",1],
         [2149401222,"g_MenuMasterSubStep",1],
         [2149526528,"g_AreaModuleId",4],
+        [2149526944,"g_AreaGiottoScript0",4],
         [2149526988,"g_AreaLoad",68]
       ],
       "disc_id":"BIN/WORLD02/AREA113.EMI#13",
@@ -28461,6 +28447,7 @@
         [2149526532,"jtbl_801F2C04",48],
         [2149526580,"jtbl_801F2C34",52],
         [2149527584,"g_AreaExits",36],
+        [2149527620,"g_AreaFishermanRankTileRuns",8],
         [2149527628,"g_AreaSetupStream",40],
         [2149527668,"g_AreaScript0",4],
         [2149527672,"g_AreaScripts",4],
@@ -29258,6 +29245,7 @@
         [2149531352,"g_AreaParchSpinModeHandlers",12],
         [2149531364,"g_AreaParchRingModeHandlers",16],
         [2149531380,"g_AreaParchActorSelections",36],
+        [2149533432,"g_AreaParchSetupListsPadding",4],
         [2149535832,"g_AreaParchChoiceMessages",4]
       ],
       "disc_id":"BIN/WORLD03/AREA130.EMI#13",
@@ -29427,7 +29415,9 @@
       "code":[2149526528,2149531132],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149526532,"jtbl_801F2C04",24]
+        [2149526532,"jtbl_801F2C04",24],
+        [2149526996,"g_AreaBoatActorSelections",12],
+        [2149531120,"g_AreaBoatRouteChoices",12]
       ],
       "disc_id":"BIN/WORLD03/AREA133.EMI#13",
       "funcs":[
@@ -29466,7 +29456,9 @@
         [2149537832,"g_AreaBlackShipAmmoniteRingModeHandlers",16],
         [2149537848,"g_AreaBlackShipAmmoniteSpinModeHandlers",16],
         [2149538300,"g_AreaBlackShipAmmoniteScripts",20],
+        [2149538320,"g_AreaBlackShipAmmoniteScripts14Stream",488],
         [2149538808,"g_AreaBlackShipAmmoniteScripts14",144],
+        [2149538952,"g_AreaBlackShipAmmoniteCameraScriptStream",120],
         [2149539072,"g_AreaBlackShipAmmoniteCameraScripts",20],
         [2149539092,"g_AreaBlackShipAmmoniteQuadTarget0",1560],
         [2149540660,"g_AreaBlackShipAmmoniteAreaScripts",64],
@@ -30682,6 +30674,7 @@
         [2149526528,"g_AreaModuleId",4],
         [2149534780,"g_AreaDragnierWorldMapEntryKeys",12],
         [2149534856,"g_AreaDragnierWorldMapScripts",4],
+        [2149534860,"g_AreaDragnierWorldMapScripts14Stream",24],
         [2149534884,"g_AreaDragnierWorldMapScripts14",12],
         [2149534900,"g_AreaLoad",68],
         [2149534968,"g_AreaDragnierWorldMapMessages",96],
@@ -30906,7 +30899,9 @@
     {
       "code":[2149526528,2149528940],
       "data":[
-        [2149526528,"g_AreaModuleId",4]
+        [2149526528,"g_AreaModuleId",4],
+        [2149528608,"g_AreaSample1DoorStepHandlers",20],
+        [2149528628,"g_AreaSample1DoorCells",12]
       ],
       "disc_id":"BIN/WORLD04/AREA158.EMI#13",
       "funcs":[
@@ -30971,7 +30966,9 @@
     {
       "code":[2149526528,2149528864],
       "data":[
-        [2149526528,"g_AreaModuleId",4]
+        [2149526528,"g_AreaModuleId",4],
+        [2149528600,"g_AreaSample3DoorStepHandlers",20],
+        [2149528620,"g_AreaSample3DoorCells",8]
       ],
       "disc_id":"BIN/WORLD04/AREA160.EMI#13",
       "funcs":[
@@ -31008,7 +31005,9 @@
     {
       "code":[2149526528,2149528884],
       "data":[
-        [2149526528,"g_AreaModuleId",4]
+        [2149526528,"g_AreaModuleId",4],
+        [2149528612,"g_AreaSample4DoorStepHandlers",20],
+        [2149528632,"g_AreaSample4DoorCells",8]
       ],
       "disc_id":"BIN/WORLD04/AREA161.EMI#13",
       "funcs":[
@@ -31043,7 +31042,9 @@
     {
       "code":[2149526528,2149528908],
       "data":[
-        [2149526528,"g_AreaModuleId",4]
+        [2149526528,"g_AreaModuleId",4],
+        [2149528600,"g_AreaSample5DoorStepHandlers",20],
+        [2149528620,"g_AreaSample5DoorCells",8]
       ],
       "disc_id":"BIN/WORLD04/AREA162.EMI#13",
       "funcs":[
@@ -31080,7 +31081,9 @@
     {
       "code":[2149526528,2149528860],
       "data":[
-        [2149526528,"g_AreaModuleId",4]
+        [2149526528,"g_AreaModuleId",4],
+        [2149528600,"g_AreaSample6DoorStepHandlers",20],
+        [2149528620,"g_AreaSample6DoorCells",8]
       ],
       "disc_id":"BIN/WORLD04/AREA163.EMI#13",
       "funcs":[
@@ -31117,7 +31120,9 @@
     {
       "code":[2149526528,2149528936],
       "data":[
-        [2149526528,"g_AreaModuleId",4]
+        [2149526528,"g_AreaModuleId",4],
+        [2149528600,"g_AreaSample7DoorStepHandlers",20],
+        [2149528620,"g_AreaSample7DoorCells",4]
       ],
       "disc_id":"BIN/WORLD04/AREA164.EMI#13",
       "funcs":[
@@ -31338,7 +31343,8 @@
         [2149535528,"g_MyriaMainHallSetupLists",8],
         [2149535536,"g_MyriaMainHallSteps",32],
         [2149535568,"g_AreaLoad",68],
-        [2149535636,"g_MyriaMainHallAnswerArgs",8]
+        [2149535636,"g_MyriaMainHallAnswerArgs",8],
+        [2149535644,"g_MyriaMainHallAnswerArgsTail",2]
       ],
       "disc_id":"BIN/WORLD04/AREA168.EMI#13",
       "funcs":[
@@ -31406,7 +31412,9 @@
       "code":[2149526528,2149530534],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149530288,"g_AreaPlantPulseShades",4]
+        [2149530256,"g_AreaHealDoorStepHandlers",20],
+        [2149530288,"g_AreaPlantPulseShades",4],
+        [2149530524,"g_AreaHealRoomTriggerBoxes",10]
       ],
       "disc_id":"BIN/WORLD04/AREA169.EMI#13",
       "funcs":[
@@ -32751,7 +32759,8 @@
         [2149540524,"g_AreaLoad",68],
         [2149540592,"g_AreaReturnFacingJitters",4],
         [2149540596,"g_AreaDesertMapLeaderStepHandlers",20],
-        [2149540616,"g_AreaDirectionOffsets",128]
+        [2149540616,"g_AreaDirectionOffsets",128],
+        [2149540748,"g_AreaDesertMapCampExitCoords",2]
       ],
       "disc_id":"BIN/WORLD04/AREA189.EMI#13",
       "funcs":[
@@ -32844,7 +32853,9 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149526532,"jtbl_801F2C04",124],
-        [2149530708,"g_AreaDesertCampTintModeHandlers",16]
+        [2149530708,"g_AreaDesertCampTintModeHandlers",16],
+        [2149532124,"g_AreaDesertCampPulseStepHandlers",12],
+        [2149532632,"g_AreaDesertCampSpawnRows",12]
       ],
       "disc_id":"BIN/WORLD04/AREA191.EMI#13",
       "funcs":[
@@ -32895,7 +32906,8 @@
       "code":[2149526528,2149530132],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149526532,"jtbl_801F2C04",124]
+        [2149526532,"jtbl_801F2C04",124],
+        [2149530120,"g_AreaDesertCamp2SpawnRows",12]
       ],
       "disc_id":"BIN/WORLD04/AREA192.EMI#13",
       "funcs":[

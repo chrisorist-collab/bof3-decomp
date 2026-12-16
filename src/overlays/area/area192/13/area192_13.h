@@ -25,7 +25,7 @@ extern u8 D_801F3848[];
 extern u8  D_801F3878[];
 extern u8  D_801F3880[];
 /* The spawn-row table the selection pass walks, one row set per mode. */
-extern u8* D_801F3A08[];
+extern u8* g_AreaDesertCamp2SpawnRows[];
 
 /* The area flag word, the cue timer and the three scene bytes. */
 

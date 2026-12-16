@@ -7,5 +7,6 @@ Area_AnswerSetChoiceResult = { addr = 0x801F2C78, type = "func", source = "AREA_
 Area_AnswerContestChoiceAlt = { addr = 0x801F2CB8, type = "func", source = "AREA_SET_MESSAGE_CHOICE_RESULT macro" }
 Area_AnswerContestResult = { addr = 0x801F2CF8, type = "func", source = "AREA_SET_MESSAGE_CHOICE_RESULT macro" }
 Area_AnswerContestResultAlt = { addr = 0x801F2D38, type = "func", source = "AREA_SET_MESSAGE_CHOICE_RESULT macro" }
-Area_AnswerContestEnter = { addr = 0x801F2D78, type = "func", source = "Selects Contest Outer entry message from D_801F4184 and starts scenario step 14 on choice 0." }
+Area_AnswerContestEnter = { addr = 0x801F2D78, type = "func", source = "Selects Contest Outer entry message from g_AreaContestOuterChoiceMessages and starts scenario step 14 on choice 0." }
 Area_ActorSpawn = { addr = 0x801F2E1C, type = "func", source = "Claims a free g_SpawnedActors entry, sets header.flags to 1 and type to 0x44; does nothing when no slot is free." }
+g_AreaContestOuterChoiceMessages = { addr = 0x801F4184, type = "u16", size = 0x4, source = "Message IDs indexed by g_UIMessageChoice in Area_AnswerContestEnter for Contest Outer." }

@@ -1,7 +1,8 @@
 #include "area169_13.h"
 
-Callback D_801F3A90[5] = {Area_HealDoorStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
-                          Area_ActorAdvanceWhenPartyAway, Area_SlideScreenDown16};
+/* D_801F3A90 */
+Callback g_AreaHealDoorStepHandlers[5] = {Area_HealDoorStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
+                                          Area_ActorAdvanceWhenPartyAway, Area_SlideScreenDown16};
 
 u8 D_801F3AA4[12]            = {128, 255, 128, 255, 5, 28, 1, 31, 1, 255, 0, 0};
 /* D_801F3AB0 */
@@ -40,7 +41,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        Area_ClearCellEventFlag};
 
-TriggerBox D_801F3B9C[2] = {
+/* D_801F3B9C */
+TriggerBox g_AreaHealRoomTriggerBoxes[2] = {
     {7, 3, 26, 4, 7},
     {7, 7, 26, 8, 3}
 };

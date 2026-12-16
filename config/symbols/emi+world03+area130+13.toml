@@ -35,4 +35,5 @@ Area_ParchGiveItemEvent = { addr = 0x801F3CD0, type = "func", source = "event ta
 g_AreaParchSpinModeHandlers = { addr = 0x801F3ED8, type = "Callback", size = 0xC, source = "Mode handlers dispatched for spin effects in Parch." }
 g_AreaParchRingModeHandlers = { addr = 0x801F3EE4, type = "Callback", size = 0x10, source = "Mode handlers dispatched for ring effects in Parch." }
 g_AreaParchActorSelections = { addr = 0x801F3EF4, type = "u8", size = 0x24, source = "Party actor appearance selection rows passed to Area_ClaimPartyActor in Parch." }
+g_AreaParchSetupListsPadding = { addr = 0x801F46F8, type = "u8", size = 0x4, source = "Four zero alignment bytes between g_AreaSetupLists and g_AreaScript14_0 in Parch." }
 g_AreaParchChoiceMessages = { addr = 0x801F5058, type = "u16", size = 0x4, source = "Message IDs indexed by g_UIMessageChoice in Parch." }

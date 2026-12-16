@@ -1,9 +1,11 @@
 ["emi/world04/area158/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunStep = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
-Area_SampleDoorStart = { addr = 0x801F2C48, type = "func", source = "Places the Sample 1 sliding door actor from D_801F3434 and advances step." }
+Area_SampleDoorStart = { addr = 0x801F2C48, type = "func", source = "Places the Sample 1 sliding door actor from g_AreaSample1DoorCells and advances step." }
 Area_ActorAdvanceWhenPartyNear = { addr = 0x801F2DB8, type = "func", source = "Runs Area_Update after Area_WorldMapAdvanceWhenPartyNear, which adds 1 to header.step (byte 0x02) and plays SE EMI_SE_ID(2, 0) when g_GameRequest is 0, once the party is within half a cell of the work cell along one axis and within a cell of it along the other (axes by direction)." }
 Area_SlideScreenOffBottom = { addr = 0x801F2EF8, type = "func", source = "Subtracts 0x20 from the actor screen_y and adds 1 to header.step (byte 0x02) once it is below -0xFF; then runs Area_Update." }
 Area_ActorAdvanceWhenPartyAway = { addr = 0x801F2F54, type = "func", source = "Adds 1 to header.step (byte 0x02) when the party position (D_80145EC4, D_80145EC8) is more than two cells from the work cell along one axis, or from both of its halves along the other (axes by direction); then runs Area_Update." }
 Area_SlideScreenUp = { addr = 0x801F3064, type = "func", source = "Adds 0x20 to the actor screen_y; at 0 or above sets header.step (byte 0x02) to 1 and plays SE EMI_SE_ID(2, 1) when g_GameRequest is GAME_REQUEST_IDLE; then runs Area_Update." }
 Area_Update = { addr = 0x801F30D4, type = "func", source = "Sets header.step (byte 0x02) to 3 when D_801454F2 is 2, then draws the area HUD at the actor screen_x with Area_DrawHUD." }
+g_AreaSample1DoorStepHandlers = { addr = 0x801F3420, type = "Callback", size = 0x14, source = "Step handlers dispatched by Area_RunStep in Sample 1." }
+g_AreaSample1DoorCells = { addr = 0x801F3434, type = "u8", size = 0xC, source = "Door cell coordinates passed to AREA_START_WORK_AT_ENTRY_CELL_BODY in Sample 1." }

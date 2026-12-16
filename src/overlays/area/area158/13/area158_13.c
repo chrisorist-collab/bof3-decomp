@@ -3,7 +3,7 @@
 
 /* func_801F2C04 */
 MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F3420, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaSample1DoorStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */
@@ -11,5 +11,5 @@ MATCH static void Area_RunStep(void) {
 
 /* func_801F2C48 */
 MATCH void Area_SampleDoorStart(void) {
-    AREA_START_WORK_AT_ENTRY_CELL_BODY(D_801F3434, -256);
+    AREA_START_WORK_AT_ENTRY_CELL_BODY(g_AreaSample1DoorCells, -256);
 }

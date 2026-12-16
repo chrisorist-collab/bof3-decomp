@@ -39,7 +39,7 @@ MATCH static s32 Area_SwitchPatternState(void) {
     flags = 0;
     i     = 0;
     do {
-        if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F2E90[i]) != 0) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, g_AreaSwitchPatternRows[i]) != 0) {
             flags |= 1 << i;
         }
         i++;
@@ -64,7 +64,7 @@ MATCH s32 Area_SwitchHook(s32 cell_x, s32 cell_y) {
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {
         return 0;
     }
-    flag_id = D_801F2E90;
+    flag_id = g_AreaSwitchPatternRows;
     roll    = Area_SwitchPatternState() % 6;
     do {
         SYS_ClearFlag(g_SaveData.scene_event_flags, *flag_id);
@@ -73,7 +73,7 @@ MATCH s32 Area_SwitchHook(s32 cell_x, s32 cell_y) {
         }
         flag_id += 1;
         roll >>= 1;
-    } while ((sptr)flag_id < (sptr)(D_801F2E90 + 3));
+    } while ((sptr)flag_id < (sptr)(g_AreaSwitchPatternRows + 3));
     Scene_StartToggleLock(15);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x06));
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x02));

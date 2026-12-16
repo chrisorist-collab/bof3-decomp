@@ -118,7 +118,7 @@ MATCH static void Area_DesertCampTriggerStep2(void) {
 
 /* func_801F31A0 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F41DC, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE(g_AreaDesertCampPulseStepHandlers, SELF(Actor)->vars[1]);
 }
 
 /* func_801F31E4 */
@@ -345,7 +345,7 @@ MATCH static void Area_CampInit(void) {
 
 /* func_801F39AC */
 MATCH static void Area_DesertCampSpawnParty(void) {
-    AREA_DESERT_CAMP_SPAWN_BODY(D_801F43D8);
+    AREA_DESERT_CAMP_SPAWN_BODY(g_AreaDesertCampSpawnRows);
 }
 
 /* func_801F3AB0 */
@@ -561,7 +561,9 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
 
 u8 D_801F41D0[12] = {8, 0, 1, 0, 4, 0, 5, 0, 7, 0, 9, 0};
 
-Callback D_801F41DC[3] = {Area_DesertCampPulseStart, Area_DesertCampPulseGrow, Area_DesertCampPulseShrink};
+/* D_801F41DC */
+Callback g_AreaDesertCampPulseStepHandlers[3] = {Area_DesertCampPulseStart, Area_DesertCampPulseGrow,
+                                                 Area_DesertCampPulseShrink};
 
 u8 D_801F41E8[496] = {
     1,   9,   14,  22,  27,  33,  38,  42,  47,  3,   10,  16,  23,  29,  34,  39,  43,  48,  4,   12,  17,  25,  30,
@@ -587,4 +589,5 @@ u8 D_801F41E8[496] = {
     3,   2,   180, 0,   3,   3,   5,   25,  5,   23,  4,   2,   0,   72,  128, 4,   0,   5,   2,   209, 0,   3,   3,
     0,   35,  0,   21,  4,   2,   0,   66,  128, 6,   1,   0,   0};
 
-u8* D_801F43D8[3] = {&D_801F41E8[0xB8], &D_801F41E8[0x120], &D_801F41E8[0x188]};
+/* D_801F43D8 */
+u8* g_AreaDesertCampSpawnRows[3] = {&D_801F41E8[0xB8], &D_801F41E8[0x120], &D_801F41E8[0x188]};

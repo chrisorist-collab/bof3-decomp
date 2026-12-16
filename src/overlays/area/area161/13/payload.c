@@ -1,10 +1,13 @@
 #include "area/map.h"
 #include "area161_13.h"
 
-Callback D_801F3424[5] = {Area_SampleDoorStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenOffBottom,
-                          Area_ActorAdvanceWhenPartyAway, Area_SlideScreenUp};
+/* D_801F3424 */
+Callback g_AreaSample4DoorStepHandlers[5] = {Area_SampleDoorStart, Area_ActorAdvanceWhenPartyNear,
+                                             Area_SlideScreenOffBottom, Area_ActorAdvanceWhenPartyAway,
+                                             Area_SlideScreenUp};
 
-u8 D_801F3438[8] = {4, 14, 30, 4, 1, 255, 0, 0};
+/* D_801F3438 */
+u8 g_AreaSample4DoorCells[8] = {4, 14, 30, 4, 1, 255, 0, 0};
 
 u8 g_AreaExits[48] = {4,  14, 157, 0, 128, 16, 0,   50, 0, 2, 1, 0, 15, 16, 157, 0, 0,   25, 128, 52, 1, 2, 3, 0,
                       30, 4,  157, 0, 0,   24, 128, 42, 1, 2, 7, 0, 35, 15, 157, 0, 128, 28, 0,   51, 0, 2, 5, 0};

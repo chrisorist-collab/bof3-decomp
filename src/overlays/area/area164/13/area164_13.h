@@ -7,9 +7,15 @@
 #include "overlays/area/worlds/world04.h"
 
 /* The work origin offset, step and threshold this overlay advances. */
-#define AREA_ORIGIN_OFFSET       0x30
-#define ACTOR_SCREEN_X_STEP      0x20
-#define ACTOR_SCREEN_X_THRESHOLD 0x100
+#define AREA_ORIGIN_OFFSET           0x30
+#define ACTOR_SCREEN_X_STEP          0x20
+#define ACTOR_SCREEN_X_THRESHOLD     0x100
+
+#define AREA_SAMPLE7_DOOR_STEP_COUNT 5
+#define AREA_SAMPLE7_DOOR_CELL_BYTES 4
+extern Callback g_AreaSample7DoorStepHandlers[AREA_SAMPLE7_DOOR_STEP_COUNT];
+extern u8       g_AreaSample7DoorCells[AREA_SAMPLE7_DOOR_CELL_BYTES];
+#define AREA_EVENT_STEP_HANDLERS g_AreaSample7DoorStepHandlers
 
 /* The overlay's frame handler. */
 /* func_801F2C48 */
