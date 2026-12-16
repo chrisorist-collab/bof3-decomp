@@ -5,7 +5,7 @@
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C5C */
 MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4FC4, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_CaerXhanLiftDoorStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */
@@ -24,12 +24,12 @@ MATCH void Area_LiftDoorStart(void) {
     pair                   = entry * 2;
     work->direction        = COORD_INT(work->pos.y) == 0;
     cell                   = SELF(Actor);
-    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(D_801F4FD8, u8, 0x2C, pair);
-    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(D_801F4FD8, u8, 0x2D, pair);
-    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(D_801F4FD8, u16, 0x0, pair);
-    cell->gravity          = AREA_PAYLOAD_FIELD(D_801F4FD8, s32, 0x18, entry * 4);
-    cell->screen_x         = AREA_PAYLOAD_FIELD(D_801F4FD8, u16, 0xC, pair);
-    cell->sort_key         = AREA_PAYLOAD_FIELD(D_801F4FD8, u8, 0x38, entry);
+    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(g_CaerXhanLiftDoorSpawns, u8, 0x2C, pair);
+    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(g_CaerXhanLiftDoorSpawns, u8, 0x2D, pair);
+    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(g_CaerXhanLiftDoorSpawns, u16, 0x0, pair);
+    cell->gravity          = AREA_PAYLOAD_FIELD(g_CaerXhanLiftDoorSpawns, s32, 0x18, entry * 4);
+    cell->screen_x         = AREA_PAYLOAD_FIELD(g_CaerXhanLiftDoorSpawns, u16, 0xC, pair);
+    cell->sort_key         = AREA_PAYLOAD_FIELD(g_CaerXhanLiftDoorSpawns, u8, 0x38, entry);
     cell->header.step += 1;
     cell->screen_y = 0;
     AREA_ENTRY_CELL_AWAY_STEP(128, 1)

@@ -10,7 +10,8 @@
 
 /* func_801F3914 */
 MATCH void Area_Update(void) {
-    AREA_UPDATE_TERRAIN_PAIR(
-        D_801F4B9C, g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = (u16)COORD_INT(SELF(Actor)->pos.z) - 0x180;
-        g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz = (u16)COORD_INT(SELF(Actor)->pos.z));
+    AREA_UPDATE_TERRAIN_PAIR(g_MyriaMainHallTerrainScales, g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz =
+                                                               (u16)COORD_INT(SELF(Actor)->pos.z) - 0x180;
+                             g_ScratchPadVectors[2].vz = g_ScratchPadVectors[3].vz =
+                                 (u16)COORD_INT(SELF(Actor)->pos.z));
 }

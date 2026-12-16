@@ -55,24 +55,24 @@ extern Callback g_AreaLighthouseTraceModeHandlers[];
 extern Callback g_AreaLighthouseTrailModeHandlers[];
 extern Callback g_AreaLighthouseScatterModeHandlers[];
 extern Callback g_AreaLighthouseCrackleModeHandlers[];
-extern u8       D_801F6278[];
+extern u8       g_LighthouseInsidePaletteBanks[];
 extern u8       D_801F627D[];
 extern Callback g_AreaLighthousePaletteStepHandlers[];
-extern u8       D_801F6298[];
+extern u8       g_LighthouseInsidePaletteRows[];
 extern u8       D_801F62A0[];
 extern Callback g_AreaLighthouseSlideStepHandlers[];
 extern Callback g_AreaLighthouseGlowStepHandlers[];
 /* The two sprite tables the step draws index by the timer's low two bits. */
-extern s32      D_801F62CC[];
-extern s32      D_801F62DC[];
-extern u8       D_801F62EC[];
+extern s32      g_LighthouseInsideGlowBank3Rows[];
+extern s32      g_LighthouseInsideGlowBank7Rows[];
+extern u8       g_LighthouseInsideMember4Spawn[];
 /* The two 4-byte trigger records, one byte view per field so each read keeps its
  * own address pair: the cell x and y, the scene mode byte and the flag id to toggle. */
-extern u8       D_801F6B14[];
+extern u8       g_LighthouseInsideSwitchTriggers[];
 extern u8       D_801F6B15[];
 extern u8       D_801F6B16[];
 extern u8       D_801F6B17[];
-extern u8       D_801F6B28[];
+extern u8       g_LighthouseInsideMemberSpawns[];
 extern u8       D_801F6B30[];
 extern u8       D_801F6B38[];
 extern u8       D_801F6B40[];

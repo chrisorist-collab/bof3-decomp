@@ -1,6 +1,7 @@
 #include "area135_14.h"
 
-RECT D_801F6230[5] ALIGNED(4) = {
+/* D_801F6230 */
+RECT g_BlackShipEarlyPanelPieceRects[5] ALIGNED(4) = {
     {268,    180,   40,     40   },
     {273,    160,   32,     32   },
     {273,    170,   32,     32   },

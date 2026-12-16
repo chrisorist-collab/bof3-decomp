@@ -26,4 +26,14 @@ Area_AnswerPickScript = { addr = 0x801F3CE4, type = "func", source = "armed sele
 Area_AnswerDropIn = { addr = 0x801F3D14, type = "func", source = "answer starts the drop-in party setup and the scenario step" }
 D_801F3E60 = { addr = 0x801F3E60, type = "u16", alias = true, source = "Sound effect ids func_801F34FC plays in turn; inside the D_801F3D80 table." }
 g_AreaDragnierPanesModeHandlers = { addr = 0x801F3E68, type = "Callback", size = 0x24, source = "table Area_DragnierPanesUpdate dispatches by its mode, step or sub-step index" }
+g_DragnierElderExits = { addr = 0x801F3E8C, type = "u8", size = 0x448, source = "AreaLoad.exits, tile_runs, setup_stream, and scripts bytecode for Dragnier Elder Fight." }
+g_DragnierElderScripts = { addr = 0x801F42D4, type = "void*", size = 0x3C, source = "AreaLoad.scripts for Dragnier Elder Fight." }
+g_DragnierElderScript14Stream = { addr = 0x801F4310, type = "u8", size = 0x518, source = "Script bytecode referenced by g_DragnierElderScripts14." }
+g_DragnierElderScripts14 = { addr = 0x801F4828, type = "u8*", size = 0x78, source = "AreaLoad.scripts_14 and actor_indices for Dragnier Elder Fight." }
+g_DragnierElderCameraScriptStream = { addr = 0x801F48A0, type = "u8", size = 0x2C, source = "Camera script bytecode for Dragnier Elder Fight." }
+g_DragnierElderCameraScripts = { addr = 0x801F48CC, type = "u8*", size = 0x8, source = "AreaLoad.camera_scripts for Dragnier Elder Fight." }
+g_DragnierElderSetupChain0 = { addr = 0x801F48D4, type = "u8", size = 0x20, source = "Setup chain 0 referenced by g_DragnierElderSetupLists." }
+g_DragnierElderSetupLists = { addr = 0x801F48F4, type = "u8*", size = 0x4, source = "AreaLoad.setup_lists for Dragnier Elder Fight." }
+g_DragnierElderAreaScripts = { addr = 0x801F48F8, type = "Callback", size = 0x24, source = "AreaLoad.area_scripts and steps for Dragnier Elder Fight." }
 g_AreaLoad = { addr = 0x801F491C, type = "AreaLoad", size = 0x44, source = "Area program header." }
+g_DragnierElderPaneSoundIndex = { addr = 0x801F4960, type = "u8", size = 0x1, source = "Pane sound index cycled in Area_DragnierStepPanes." }

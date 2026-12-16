@@ -10,16 +10,16 @@
 /* D_801F58DC */
 extern Callback    g_AreaModeHandlers[9];
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
-extern WorldMapKey D_801F5900[7];
+extern WorldMapKey g_UrkanTapaMapKeys[7];
 extern u8          D_801F591C[];
 extern u8          D_801F591D[];
-extern Callback    D_801F61A0[];
-extern Callback    D_801F61B4[];
+extern Callback    g_UrkanTapaMapCellStepHandlers[];
+extern Callback    g_UrkanTapaMapScreenModeHandlers[];
 /* D_801F61CC */
 extern Callback    g_AreaSubStepHandlers[];
-extern u8          D_801F61DC[];
-#define AREA_HUD_SPRITE_CELLS D_801F61DC
-extern Callback D_801F624C[];
+extern u8          g_UrkanTapaMapHUDSpriteCells[];
+#define AREA_HUD_SPRITE_CELLS g_UrkanTapaMapHUDSpriteCells
+extern Callback g_UrkanTapaMapFlockModeHandlers[];
 /* The signed spawn focus offsets, one (x, y) pair per spawn row. */
 /* D_801F6258 */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
@@ -41,10 +41,10 @@ extern WorldMapMarker D_801F6234[6];
 FAKE_ALIAS_DECL(u8 g_SceneEventStep_u8[]);
 /* Key rows: column 0 is matched against g_GameEntryAreaId; column g_ScenarioState is the message Fishing_ShowLocation
  * starts. */
-extern u16 D_801F6090[7][16];
+extern u16 g_UrkanTapaMapRegionMessages[7][16];
 /* Three fishing spots of 12 bytes: the spot id, then the 11 fish ids its board lists (0xFF ends the list). */
-extern u8  D_801F6170[36];
-extern u8  D_801F6194[]; /* the "Manillo" text at +0x10 */
+extern u8  g_UrkanTapaMapFishingSpots[36];
+extern u8  g_UrkanTapaMapManilloName[]; /* the "Manillo" text at +0x10 */
 
 /* func_801F2F28 */
 void Area_TrailUpdate(Trail* trail);
@@ -75,6 +75,6 @@ void UI_MessageClearOnCancel(void);
 void Area_StartCellActor(void);
 void Area_StepStreamSetDrawMode(void);
 
-extern void* D_801F5A34[];
+extern void* g_UrkanTapaMapScripts[];
 
 #endif

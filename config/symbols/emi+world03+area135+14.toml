@@ -80,13 +80,29 @@ Area_BlackShipSetCameraTarget = { addr = 0x801F6168, type = "func", source = "Se
 Area_BlackShipOpenMessage = { addr = 0x801F61A8, type = "func", source = "black ship early routine; role read from the body, the PC port routine at the same address agrees" }
 g_AreaBlackShipBeamModeHandlers = { addr = 0x801F61F8, type = "Callback", size = 0x8, source = "Mode dispatch table for the Black Ship beam effect." }
 g_AreaBlackShipMarkersModeHandlers = { addr = 0x801F6200, type = "Callback", size = 0x10, source = "table Area_BlackShipMarkersUpdate dispatches by its mode, step or sub-step index" }
+g_BlackShipEarlyPanelBox = { addr = 0x801F6210, type = "BlackShipPanelBox", size = 0x8, source = "Panel window bounds passed to UI_WindowDrawPanelBox and UI_WindowDrawBoxOutline." }
 g_AreaBlackShipPanelModeHandlers = { addr = 0x801F6218, type = "Callback", size = 0x18, source = "table Area_BlackShipPanelUpdate dispatches by its mode, step or sub-step index" }
+g_BlackShipEarlyPanelPieceRects = { addr = 0x801F6230, type = "RECT", size = 0x28, source = "Panel piece screen rects and UV quads in Area_BlackShipPanelDrawPiece." }
 g_AreaBlackShipGateStepHandlers = { addr = 0x801F6258, type = "Callback", size = 0x14, source = "table Area_BlackShipGateUpdate dispatches by its mode, step or sub-step index" }
-D_801F69AF = { addr = 0x801F69AF, type = "u8", size = 0x1, source = "The flag byte the scene event sets during the selection animation." }
+g_BlackShipEarlySpawnExits = { addr = 0x801F626C, type = "u8", size = 0x178, source = "Actor spawn table, AreaLoad.exits, and exit_counts for Black Ship (early)." }
+g_BlackShipEarlyExitLists = { addr = 0x801F63E4, type = "void*", size = 0xC, source = "AreaLoad.exit_lists for Black Ship (early)." }
+g_BlackShipEarlyTileRunStream = { addr = 0x801F63F0, type = "u8", size = 0x498, source = "AreaLoad.tile_runs, setup_stream, and script bytecode for Black Ship (early)." }
+g_BlackShipEarlyScripts = { addr = 0x801F6888, type = "void*", size = 0x30, source = "AreaLoad.scripts table for Black Ship (early)." }
+g_BlackShipEarlyCameraScriptStream = { addr = 0x801F68B8, type = "u8", size = 0x9C, source = "Camera and actor script bytecode for Black Ship (early)." }
+g_BlackShipEarlyCameraScripts = { addr = 0x801F6954, type = "u8*", size = 0x30, source = "AreaLoad.camera_scripts, scripts_14, and actor_indices for Black Ship (early)." }
+g_BlackShipEarlySetupChains = { addr = 0x801F6984, type = "u8", size = 0x20, source = "Setup chains referenced by g_BlackShipEarlySetupLists." }
+g_BlackShipEarlySetupLists = { addr = 0x801F69A4, type = "u8*", size = 0x8, source = "AreaLoad.setup_lists for Black Ship (early)." }
+g_BlackShipEarlyDefRows = { addr = 0x801F69AC, type = "SceneSampleSet", size = 0x30, source = "AreaLoad.def_rows for Black Ship (early)." }
+D_801F69AF = { addr = 0x801F69AF, type = "u8", size = 0x1, alias = true, source = "The flag byte the scene event sets during the selection animation." }
+g_BlackShipEarlyRoutePoints = { addr = 0x801F69DC, type = "u8", size = 0x2C, source = "AreaLoad.route_points for Black Ship (early)." }
+g_BlackShipEarlySteps = { addr = 0x801F6A08, type = "Callback", size = 0x60, source = "AreaLoad.steps and area_scripts for Black Ship (early)." }
 g_AreaLoad = { addr = 0x801F6A68, type = "AreaLoad", size = 0x44, source = "Area program header." }
+g_BlackShipEarlyEntryCells = { addr = 0x801F6AAC, type = "u8", size = 0x88, source = "Exit entry cells, camera pan rows, and occupied cells for Black Ship (early)." }
 g_AreaBlackShipQueueHandlers = { addr = 0x801F6B34, type = "Callback", size = 0x8, source = "table Area_BlackShipQueueUpdate dispatches by its mode, step or sub-step index" }
+g_BlackShipEarlyQueueTargetXs = { addr = 0x801F6B3C, type = "u8", size = 0x4, source = "Target X cells in Area_BlackShipQueueMoveX." }
 g_AreaBlackShipWalkHandlers = { addr = 0x801F6B40, type = "Callback", size = 0x8, source = "table Area_BlackShipWalkUpdate dispatches by its mode, step or sub-step index" }
 g_AreaBlackShipLiftHandlers = { addr = 0x801F6B48, type = "Callback", size = 0x24, source = "table Area_BlackShipLiftUpdate dispatches by its mode, step or sub-step index" }
 g_AreaBlackShipSpawnHandlers = { addr = 0x801F6B6C, type = "Callback", size = 0x8, source = "table Area_BlackShipSpawnUpdate dispatches by its mode, step or sub-step index" }
-g_AreaBlackShipMarkerSpawn = { addr = 0x801F6BB0, type = "u8", size = 0x10, source = "The party spawn record Area_BlackShipInit places party actor 3 (the marker) from when the party arrives from zone 1." }
+g_BlackShipEarlySearchSpotSpawns = { addr = 0x801F6B74, type = "u8", size = 0x41, source = "Search spot spawn rows and scene trigger for Black Ship (early)." }
+g_AreaBlackShipMarkerSpawn = { addr = 0x801F6BB0, type = "u8", size = 0x10, alias = true, source = "The party spawn record Area_BlackShipInit places party actor 3 (the marker) from when the party arrives from zone 1." }
 g_SceneActorSlot = { addr = 0x801F6BC0, type = "u8", size = 0x1, source = "The spawned actor slot the scene event fills and steps." }

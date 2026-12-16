@@ -13,7 +13,7 @@
 /* D_801F3E68 */
 extern Callback g_AreaDragnierPanesModeHandlers[];
 /* The palette-dirty byte the setup step clears. */
-extern u8       D_801F4960;
+extern u8       g_DragnierElderPaneSoundIndex;
 
 /* The palette row clear the setup step enters. */
 

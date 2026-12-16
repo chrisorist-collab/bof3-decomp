@@ -9,7 +9,7 @@
 #include "shared/Area_DrawDimQuad.inc.c"
 
 /* The two bytes of the answer pair table, one entry per choice. */
-extern u8 D_801F688C[];
+extern u8 g_BlackShipRouteChoiceArgs[];
 extern u8 D_801F688D[];
 /* The per-scene y limit bytes the walk step reads, in 16.16 units. */
 extern u8 D_801F6898[];
@@ -37,8 +37,8 @@ extern Callback g_AreaBlackShipPulseReleaseModeHandlers[];
 /* D_801F4E04 */
 extern Callback g_AreaBlackShipLaunchHandlers[];
 /* The fade ramp index and the fade colour it selects. */
-extern u8       D_801F689C;
-extern u8       D_801F68A0;
+extern u8       g_BlackShipDimRampIndex;
+extern u8       g_BlackShipDimShade;
 
 #define AREA_SPAWN_SLOT_LIFE        0x10
 #define AREA_SPAWN_SLOT_RADIUS      0x100
@@ -61,22 +61,22 @@ static inline void Area_DrawFadeQuad(void) {
     POLY_G4* prim;
 
     if (SELF(Actor)->timer++ >= 16) {
-        D_801F68A0         = area188_13_payload[D_801F689C];
-        SELF(Actor)->timer = 0;
-        if (D_801F689C++ != 0) {
-            D_801F689C = 0;
+        g_BlackShipDimShade = area188_13_payload[g_BlackShipDimRampIndex];
+        SELF(Actor)->timer  = 0;
+        if (g_BlackShipDimRampIndex++ != 0) {
+            g_BlackShipDimRampIndex = 0;
         }
     }
 
-    AREA_DRAW_DIM_QUAD(2, D_801F68A0);
+    AREA_DRAW_DIM_QUAD(2, g_BlackShipDimShade);
 }
 
 /* Restarts the area task at mode 1 and resets the fade colour and its ramp index. */
 #define AREA_RESET_TASK_TO_MODE1()  \
     SELF(Actor)->timer       = 0;   \
     SELF(Actor)->header.mode = 1;   \
-    D_801F68A0               = 0xF; \
-    D_801F689C               = 0;
+    g_BlackShipDimShade      = 0xF; \
+    g_BlackShipDimRampIndex  = 0;
 
 void Area_BlackShipLaunchStart(void);
 void Area_BlackShipLaunchGrow(void);

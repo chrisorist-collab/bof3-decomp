@@ -80,10 +80,18 @@ g_AreaLighthouseTraceModeHandlers = { addr = 0x801F6250, type = "Callback", size
 g_AreaLighthouseTrailModeHandlers = { addr = 0x801F6260, type = "Callback", size = 0x8, source = "Mode dispatch table for the Lighthouse beam trail." }
 g_AreaLighthouseScatterModeHandlers = { addr = 0x801F6268, type = "Callback", size = 0x8, source = "Mode dispatch table for Lighthouse scatter sparks." }
 g_AreaLighthouseCrackleModeHandlers = { addr = 0x801F6270, type = "Callback", size = 0x8, source = "Mode dispatch table for Lighthouse crackle sparks." }
+g_LighthouseInsidePaletteBanks = { addr = 0x801F6278, type = "u8", size = 0xC, source = "Palette bank X indices copied in Area_LighthousePalette*." }
 g_AreaLighthousePaletteStepHandlers = { addr = 0x801F6284, type = "Callback", size = 0x14, source = "Step dispatch table for Lighthouse palette fades." }
+g_LighthouseInsidePaletteRows = { addr = 0x801F6298, type = "u8", size = 0x10, source = "Palette pulse and fade-out row indices in Area_LighthousePalettePulse." }
 g_AreaLighthouseSlideStepHandlers = { addr = 0x801F62A8, type = "Callback", size = 0x14, source = "Step dispatch table for Lighthouse panel slides." }
 g_AreaLighthouseGlowStepHandlers = { addr = 0x801F62BC, type = "Callback", size = 0x10, source = "Step dispatch table for Lighthouse glow cycles." }
+g_LighthouseInsideGlowBank3Rows = { addr = 0x801F62CC, type = "s32", size = 0x10, source = "Bank-3 glow cycle rows in Area_LighthouseGlowCycle." }
+g_LighthouseInsideGlowBank7Rows = { addr = 0x801F62DC, type = "s32", size = 0x10, source = "Bank-7 glow cycle rows in Area_LighthouseGlowCycle." }
+g_LighthouseInsideMember4Spawn = { addr = 0x801F62EC, type = "u8", size = 0x8, source = "Party member spawn record used in Area_LighthouseSpawnType4AtMember*." }
+g_LighthouseInsideModelDefs = { addr = 0x801F65C0, type = "AreaDefRow", size = 0x18, source = "AreaLoad.def_rows for Lighthouse Inside." }
+g_LighthouseInsideSwitchTriggers = { addr = 0x801F6B14, type = "u8", size = 0x8, source = "Switch trigger records checked in Area_LighthouseToggleSwitch." }
 g_AreaAnswerMessages = { addr = 0x801F6B1C, type = "u16", size = 0xC, source = "6 message IDs indexed by the choice before party actor records." }
-g_AreaLighthousePanelR = { addr = 0x801F6B6C, type = "u8", size = 0x1, source = "Red color channel for the Lighthouse scope panel lines." }
-g_AreaLighthousePanelG = { addr = 0x801F6B70, type = "u8", size = 0x1, source = "Green color channel for the Lighthouse scope panel lines." }
-g_AreaLighthousePanelB = { addr = 0x801F6B74, type = "u8", size = 0x1, source = "Blue color channel for the Lighthouse scope panel lines and fill." }
+g_LighthouseInsideMemberSpawns = { addr = 0x801F6B28, type = "u8", size = 0x50, source = "Party member spawn records and jump offsets for Lighthouse Inside." }
+g_AreaLighthousePanelR = { addr = 0x801F6B6C, type = "u8", size = 0x1, alias = true, source = "Red color channel for the Lighthouse scope panel lines." }
+g_AreaLighthousePanelG = { addr = 0x801F6B70, type = "u8", size = 0x1, alias = true, source = "Green color channel for the Lighthouse scope panel lines." }
+g_AreaLighthousePanelB = { addr = 0x801F6B74, type = "u8", size = 0x1, alias = true, source = "Blue color channel for the Lighthouse scope panel lines and fill." }

@@ -6,7 +6,7 @@
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F4CD8 */
 MATCH static void Area_RunFlockMode(void) {
-    SYS_DISPATCH_BYTE(D_801F624C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_UrkanTapaMapFlockModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */

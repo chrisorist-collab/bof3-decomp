@@ -36,4 +36,16 @@ D_801F4B2D = { addr = 0x801F4B2D, type = "u8", alias = true, source = "D_801F4B2
 D_801F4B2E = { addr = 0x801F4B2E, type = "u8", alias = true, source = "D_801F4B2C+0x2" }
 g_AreaMainHallBeamModeHandlers = { addr = 0x801F4B38, type = "Callback", size = 0xC, source = "Mode dispatch table for the Main Hall laser beams." }
 g_AreaMainHallBeamSpans = { addr = 0x801F4B44, type = "LineEndpoints", size = 0x18, source = "Start and end coordinates for the 3 Main Hall laser beam segments." }
+g_MyriaMainHallCellLiftStepHandlers = { addr = 0x801F4B88, type = "Callback", size = 0x14, source = "Cell lift step callbacks dispatched in Area_MainHallCellLiftUpdate." }
+g_MyriaMainHallTerrainScales = { addr = 0x801F4B9C, type = "u8", size = 0x4, source = "Per-row quad scale bytes in Area_Update." }
+g_MyriaMainHallPanelStepHandlers = { addr = 0x801F4BA0, type = "Callback", size = 0x14, source = "Panel step callbacks dispatched in Area_MainHallPanelUpdate." }
+g_MyriaMainHallPanelSlideDirections = { addr = 0x801F4BB4, type = "u8", size = 0x4, source = "Slide offset signs read in Area_MainHallPanelDraw." }
+g_MyriaMainHallCondLiftStepHandlers = { addr = 0x801F4BB8, type = "Callback", size = 0x10, source = "Conditional lift step callbacks dispatched in Area_MainHallCondLiftUpdate." }
+g_MyriaMainHallScripts = { addr = 0x801F4EEC, type = "void*", size = 0x8, source = "AreaLoad.scripts for Myria Station Main Hall." }
+g_MyriaMainHallCameraScript0 = { addr = 0x801F4EF4, type = "u8", size = 0x10, source = "Camera script bytecode for Myria Station Main Hall." }
+g_MyriaMainHallCameraScripts = { addr = 0x801F4F04, type = "u8*", size = 0x4, source = "AreaLoad.camera_scripts for Myria Station Main Hall." }
+g_MyriaMainHallSetupChains = { addr = 0x801F4F08, type = "u8", size = 0x20, source = "Setup chains referenced by g_MyriaMainHallSetupLists." }
+g_MyriaMainHallSetupLists = { addr = 0x801F4F28, type = "u8*", size = 0x8, source = "AreaLoad.setup_lists for Myria Station Main Hall." }
+g_MyriaMainHallSteps = { addr = 0x801F4F30, type = "Callback", size = 0x20, source = "AreaLoad.steps for Myria Station Main Hall." }
 g_AreaLoad = { addr = 0x801F4F50, type = "AreaLoad", size = 0x44, source = "Area program header." }
+g_MyriaMainHallAnswerArgs = { addr = 0x801F4F94, type = "u8", size = 0x8, source = "Choice arg pairs in Area_MainHallAnswerInnOrPick." }

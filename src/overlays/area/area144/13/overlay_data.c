@@ -21,7 +21,8 @@ Callback g_AreaDragnierPanesModeHandlers[9] ALIGNED(4) = {
     (Callback)Area_AdvanceMode,          (Callback)Area_DragnierAdvanceMode5,
     (Callback)Area_DragnierAdvanceMode6, (Callback)Area_DragnierAdvanceMode7,
     (Callback)Area_DragnierEndPanes};
-u8 D_801F3E8C[1096] ALIGNED(4) = {
+/* D_801F3E8C */
+u8 g_DragnierElderExits[1096] ALIGNED(4) = {
     0x18, 0x38, 0x8F, 0x00, 0x80, 0x2A, 0x00, 0x1E, 0x00, 0x02, 0x01, 0x00, 0x0A, 0x41, 0x90, 0x00, 0x00, 0x05, 0x80,
     0x26, 0x01, 0x02, 0x07, 0x00, 0x06, 0x26, 0x90, 0x00, 0x00, 0x0B, 0x80, 0x41, 0x01, 0x02, 0x03, 0x00, 0x03, 0x01,
     0x90, 0x00, 0x80, 0x24, 0x00, 0x05, 0x00, 0x02, 0x01, 0x00, 0x24, 0x06, 0x90, 0x00, 0x80, 0x03, 0x00, 0x02, 0x00,
@@ -80,13 +81,18 @@ u8 D_801F3E8C[1096] ALIGNED(4) = {
     0x02, 0xFC, 0x1F, 0xE3, 0x45, 0xA2, 0xA1, 0x46, 0x0E, 0x01, 0x00, 0x01, 0xC6, 0xFF, 0xFF, 0xFF, 0x02, 0xFC, 0x3F,
     0xE6, 0x00, 0x00, 0x00, 0xC0, 0x00, 0x00, 0x00, 0x01, 0xC5, 0x81, 0xC6, 0x80, 0x80, 0x80, 0xA1, 0x46, 0xEB, 0xB2,
     0x01, 0xC6, 0x08, 0x08, 0x08, 0x02, 0xFC, 0x0F, 0xC5, 0x02, 0xCD, 0xA2, 0xFF};
-void* D_801F42D4[15] ALIGNED(4) = {
-    (void*)((u8*)D_801F3E8C + 0x114), (void*)((u8*)D_801F3E8C + 0x118), (void*)((u8*)D_801F3E8C + 0x128),
-    (void*)((u8*)D_801F3E8C + 0x184), (void*)((u8*)D_801F3E8C + 0x190), (void*)((u8*)D_801F3E8C + 0x1F0),
-    (void*)((u8*)D_801F3E8C + 0x210), (void*)((u8*)D_801F3E8C + 0x230), (void*)((u8*)D_801F3E8C + 0x2E4),
-    (void*)((u8*)D_801F3E8C + 0x300), (void*)((u8*)D_801F3E8C + 0x314), (void*)((u8*)D_801F3E8C + 0x384),
-    (void*)((u8*)D_801F3E8C + 0x38C), (void*)((u8*)D_801F3E8C + 0x3A8), (void*)((u8*)D_801F3E8C + 0x42C)};
-u8 D_801F4310[1304] ALIGNED(4) = {
+/* D_801F42D4 */
+void* g_DragnierElderScripts[15] ALIGNED(4) = {
+    (void*)((u8*)g_DragnierElderExits + 0x114), (void*)((u8*)g_DragnierElderExits + 0x118),
+    (void*)((u8*)g_DragnierElderExits + 0x128), (void*)((u8*)g_DragnierElderExits + 0x184),
+    (void*)((u8*)g_DragnierElderExits + 0x190), (void*)((u8*)g_DragnierElderExits + 0x1F0),
+    (void*)((u8*)g_DragnierElderExits + 0x210), (void*)((u8*)g_DragnierElderExits + 0x230),
+    (void*)((u8*)g_DragnierElderExits + 0x2E4), (void*)((u8*)g_DragnierElderExits + 0x300),
+    (void*)((u8*)g_DragnierElderExits + 0x314), (void*)((u8*)g_DragnierElderExits + 0x384),
+    (void*)((u8*)g_DragnierElderExits + 0x38C), (void*)((u8*)g_DragnierElderExits + 0x3A8),
+    (void*)((u8*)g_DragnierElderExits + 0x42C)};
+/* D_801F4310 */
+u8 g_DragnierElderScript14Stream[1304] ALIGNED(4) = {
     0x33, 0x07, 0x80, 0x80, 0x00, 0x01, 0x02, 0x00, 0x03, 0x02, 0x80, 0x80, 0x04, 0x03, 0x03, 0x00, 0x03, 0x80, 0x80,
     0x80, 0x05, 0x03, 0x03, 0x00, 0x03, 0x05, 0x07, 0x80, 0x06, 0x07, 0x08, 0x00, 0x03, 0x08, 0x07, 0x80, 0x09, 0x0A,
     0x0B, 0x00, 0x03, 0x80, 0x80, 0x80, 0x0C, 0x03, 0x03, 0x00, 0x03, 0x07, 0x80, 0x80, 0x0D, 0x0E, 0x0E, 0x00, 0x03,
@@ -156,55 +162,70 @@ u8 D_801F4310[1304] ALIGNED(4) = {
     0xA2, 0xA1, 0x0E, 0x94, 0x05, 0x23, 0x9F, 0xA0, 0x46, 0xA1, 0x47, 0x91, 0x00, 0x1E, 0xE3, 0x46, 0xE4, 0x0E, 0x23,
     0x00, 0x00, 0x52, 0x0E, 0x07, 0x00, 0x00, 0x52, 0xA0, 0x00, 0xF0, 0xEF, 0x00, 0x00, 0x00, 0xC8, 0x07, 0x82, 0xA1,
     0x08, 0x8C, 0x94, 0x9F, 0xA1, 0x00, 0xEF, 0x00, 0xFF, 0x00, 0x00, 0x00};
-u8* D_801F4828[30] = {
-    (u8*)D_801F4310,         (u8*)D_801F4310 + 0x8,   (u8*)D_801F4310 + 0x10,  (u8*)D_801F4310 + 0x18,
-    (u8*)D_801F4310 + 0x20,  (u8*)D_801F4310 + 0x28,  (u8*)D_801F4310 + 0x30,  (u8*)D_801F4310 + 0x38,
-    (u8*)D_801F4310 + 0x40,  (u8*)D_801F4310 + 0x48,  (u8*)D_801F4310 + 0x50,  (u8*)D_801F4310 + 0xCC,
-    (u8*)D_801F4310 + 0xE8,  (u8*)D_801F4310 + 0x108, (u8*)D_801F4310 + 0x10C, (u8*)D_801F4310 + 0x19C,
-    (u8*)D_801F4310 + 0x1A4, (u8*)D_801F4310 + 0x1C0, (u8*)D_801F4310 + 0x1CC, (u8*)D_801F4310 + 0x1E4,
-    (u8*)D_801F4310 + 0x31C, (u8*)D_801F4310 + 0x3A4, (u8*)D_801F4310 + 0x3CC, (u8*)D_801F4310 + 0x3D4,
-    (u8*)D_801F4310 + 0x458, (u8*)D_801F4310 + 0x460, (u8*)D_801F4310 + 0x478, (u8*)D_801F4310 + 0x484,
-    (u8*)D_801F4310 + 0x508, (u8*)D_801F4310 + 0x514};
-u8       D_801F48A0[44] ALIGNED(4) = {0xE8, 0x02, 0xA1, 0x01, 0x17, 0x17, 0xA2, 0xA1, 0x0C, 0x0D, 0x04,
-                                      0x00, 0x25, 0x00, 0xF4, 0x03, 0x80, 0x00, 0xE8, 0x01, 0xA1, 0x0D,
-                                      0xFA, 0x01, 0x3A, 0x03, 0x80, 0xA2, 0xA1, 0x0F, 0x0D, 0x24, 0x00,
-                                      0x1D, 0x80, 0xA1, 0x15, 0xD8, 0x00, 0x00, 0xEF, 0x00, 0x00, 0x00};
-u8*      D_801F48CC[2]             = {(u8*)D_801F48A0, (u8*)D_801F48A0 + 0x28};
-u8       D_801F48D4[32] ALIGNED(4) = {0xF1, 0x0B, 0x07, 0xF1, 0x0B, 0x00, 0xD0, 0x00, 0x00, 0x47, 0xFD,
-                                      0xD0, 0x00, 0x00, 0x48, 0xD0, 0x08, 0x80, 0x03, 0xFE, 0xFD, 0xD0,
-                                      0x00, 0x00, 0x48, 0xD0, 0x08, 0x80, 0x03, 0xFE, 0xFF, 0x00};
-u8*      D_801F48F4[1]             = {(u8*)D_801F48D4};
-Callback D_801F48F8[9] ALIGNED(4)  = {(Callback)Area_PickSceneScript,
-                                      (Callback)Area_DragnierWalkToY29Half,
-                                      (Callback)Area_DragnierSkipIfThirdIsRei,
-                                      (Callback)Area_DragnierSkipIfThirdIsGarr,
-                                      (Callback)Area_DragnierWalkToY28LockScroll,
-                                      (Callback)Area_DragnierSpawnEffect85,
-                                      (Callback)Area_DragnierSnapPartyAndScroll,
-                                      (Callback)Area_AnswerPickScript,
-                                      (Callback)Area_AnswerDropIn};
+/* D_801F4828 */
+u8* g_DragnierElderScripts14[30] = {
+    (u8*)g_DragnierElderScript14Stream,         (u8*)g_DragnierElderScript14Stream + 0x8,
+    (u8*)g_DragnierElderScript14Stream + 0x10,  (u8*)g_DragnierElderScript14Stream + 0x18,
+    (u8*)g_DragnierElderScript14Stream + 0x20,  (u8*)g_DragnierElderScript14Stream + 0x28,
+    (u8*)g_DragnierElderScript14Stream + 0x30,  (u8*)g_DragnierElderScript14Stream + 0x38,
+    (u8*)g_DragnierElderScript14Stream + 0x40,  (u8*)g_DragnierElderScript14Stream + 0x48,
+    (u8*)g_DragnierElderScript14Stream + 0x50,  (u8*)g_DragnierElderScript14Stream + 0xCC,
+    (u8*)g_DragnierElderScript14Stream + 0xE8,  (u8*)g_DragnierElderScript14Stream + 0x108,
+    (u8*)g_DragnierElderScript14Stream + 0x10C, (u8*)g_DragnierElderScript14Stream + 0x19C,
+    (u8*)g_DragnierElderScript14Stream + 0x1A4, (u8*)g_DragnierElderScript14Stream + 0x1C0,
+    (u8*)g_DragnierElderScript14Stream + 0x1CC, (u8*)g_DragnierElderScript14Stream + 0x1E4,
+    (u8*)g_DragnierElderScript14Stream + 0x31C, (u8*)g_DragnierElderScript14Stream + 0x3A4,
+    (u8*)g_DragnierElderScript14Stream + 0x3CC, (u8*)g_DragnierElderScript14Stream + 0x3D4,
+    (u8*)g_DragnierElderScript14Stream + 0x458, (u8*)g_DragnierElderScript14Stream + 0x460,
+    (u8*)g_DragnierElderScript14Stream + 0x478, (u8*)g_DragnierElderScript14Stream + 0x484,
+    (u8*)g_DragnierElderScript14Stream + 0x508, (u8*)g_DragnierElderScript14Stream + 0x514};
+/* D_801F48A0 */
+u8 g_DragnierElderCameraScriptStream[44] ALIGNED(4) = {
+    0xE8, 0x02, 0xA1, 0x01, 0x17, 0x17, 0xA2, 0xA1, 0x0C, 0x0D, 0x04, 0x00, 0x25, 0x00, 0xF4,
+    0x03, 0x80, 0x00, 0xE8, 0x01, 0xA1, 0x0D, 0xFA, 0x01, 0x3A, 0x03, 0x80, 0xA2, 0xA1, 0x0F,
+    0x0D, 0x24, 0x00, 0x1D, 0x80, 0xA1, 0x15, 0xD8, 0x00, 0x00, 0xEF, 0x00, 0x00, 0x00};
+/* D_801F48CC */
+u8*      g_DragnierElderCameraScripts[2]           = {(u8*)g_DragnierElderCameraScriptStream,
+                                                      (u8*)g_DragnierElderCameraScriptStream + 0x28};
+/* D_801F48D4 */
+u8       g_DragnierElderSetupChain0[32] ALIGNED(4) = {0xF1, 0x0B, 0x07, 0xF1, 0x0B, 0x00, 0xD0, 0x00, 0x00, 0x47, 0xFD,
+                                                      0xD0, 0x00, 0x00, 0x48, 0xD0, 0x08, 0x80, 0x03, 0xFE, 0xFD, 0xD0,
+                                                      0x00, 0x00, 0x48, 0xD0, 0x08, 0x80, 0x03, 0xFE, 0xFF, 0x00};
+/* D_801F48F4 */
+u8*      g_DragnierElderSetupLists[1]              = {(u8*)g_DragnierElderSetupChain0};
+/* D_801F48F8 */
+Callback g_DragnierElderAreaScripts[9] ALIGNED(4)  = {(Callback)Area_PickSceneScript,
+                                                      (Callback)Area_DragnierWalkToY29Half,
+                                                      (Callback)Area_DragnierSkipIfThirdIsRei,
+                                                      (Callback)Area_DragnierSkipIfThirdIsGarr,
+                                                      (Callback)Area_DragnierWalkToY28LockScroll,
+                                                      (Callback)Area_DragnierSpawnEffect85,
+                                                      (Callback)Area_DragnierSnapPartyAndScroll,
+                                                      (Callback)Area_AnswerPickScript,
+                                                      (Callback)Area_AnswerDropIn};
 /* D_801F491C */
-AreaLoad g_AreaLoad                = {
-    D_801F3E8C + 0x94,
-    D_801F48F4,
-    D_801F48F8,
+AreaLoad g_AreaLoad                                = {
+    g_DragnierElderExits + 0x94,
+    g_DragnierElderSetupLists,
+    g_DragnierElderAreaScripts,
     NULL,
-    D_801F42D4,
-    D_801F4828,
-    &D_801F4828[10],
-    D_801F48CC,
-    D_801F3E8C,
+    g_DragnierElderScripts,
+    g_DragnierElderScripts14,
+    &g_DragnierElderScripts14[10],
+    g_DragnierElderCameraScripts,
+    g_DragnierElderExits,
     NULL,
     NULL,
-    D_801F3E8C + 0x84,
+    g_DragnierElderExits + 0x84,
     10,
     1,
     0,
     0,
-    &D_801F48F8[7],
+    &g_DragnierElderAreaScripts[7],
     NULL,
-    D_801F48F8,
+    g_DragnierElderAreaScripts,
     NULL,
 };
 
-u8 D_801F4960 = 0x00;
+/* D_801F4960 */
+u8 g_DragnierElderPaneSoundIndex = 0x00;

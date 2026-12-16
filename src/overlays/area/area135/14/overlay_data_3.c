@@ -1,6 +1,7 @@
 #include "area135_14.h"
 
-u8 D_801F626C[376] ALIGNED(4) = {
+/* D_801F626C */
+u8 g_BlackShipEarlySpawnExits[376] ALIGNED(4) = {
     0x00, 0x00, 0x2C, 0x00, 0x2A, 0x2C, 0x12, 0x26, 0x26, 0x00, 0x00, 0x00, 0x2E, 0x06, 0x87, 0x00, 0x00, 0x27, 0x80,
     0x2D, 0x01, 0x02, 0x03, 0x00, 0x26, 0x2D, 0x87, 0x00, 0x00, 0x2D, 0x80, 0x06, 0x01, 0x02, 0x17, 0x00, 0x2E, 0x14,
     0x87, 0x00, 0x00, 0x27, 0x80, 0x39, 0x01, 0x02, 0x03, 0x00, 0x26, 0x39, 0x87, 0x00, 0x00, 0x2D, 0x80, 0x14, 0x01,
@@ -21,9 +22,12 @@ u8 D_801F626C[376] ALIGNED(4) = {
     0x20, 0x0C, 0x2C, 0x03, 0x00, 0x85, 0x00, 0x00, 0x2B, 0x80, 0x1D, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x7E, 0x00,
     0x00, 0x59, 0x80, 0x22, 0x0C, 0x3F, 0x03, 0x00, 0x86, 0x00, 0x00, 0x59, 0x80, 0x2A, 0x0C, 0x2C, 0x03, 0x00, 0x85,
     0x00, 0x00, 0x2B, 0x80, 0x27, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x01, 0x02, 0x02, 0x00};
-void* D_801F63E4[3] ALIGNED(4)    = {(void*)((u8*)D_801F626C + 0x120), (void*)((u8*)D_801F626C + 0x134),
-                                     (void*)((u8*)D_801F626C + 0x154)};
-u8    D_801F63F0[1176] ALIGNED(4) = {
+/* D_801F63E4 */
+void* g_BlackShipEarlyExitLists[3] ALIGNED(4)        = {(void*)((u8*)g_BlackShipEarlySpawnExits + 0x120),
+                                                        (void*)((u8*)g_BlackShipEarlySpawnExits + 0x134),
+                                                        (void*)((u8*)g_BlackShipEarlySpawnExits + 0x154)};
+/* D_801F63F0 */
+u8    g_BlackShipEarlyTileRunStream[1176] ALIGNED(4) = {
     0x03, 0x9A, 0x01, 0x01, 0x00, 0x80, 0x02, 0x00, 0x1E, 0x12, 0x07, 0x01, 0x01, 0x80, 0x02, 0x00, 0x24, 0x8B, 0x01,
     0x04, 0x89, 0x80, 0x01, 0x00, 0x2C, 0x4F, 0x01, 0x02, 0x00, 0x80, 0x00, 0x00, 0x2A, 0x51, 0x01, 0x01, 0x90, 0x80,
     0x01, 0x00, 0xF4, 0x08, 0xF6, 0x00, 0xB1, 0x01, 0x1C, 0x01, 0x14, 0x04, 0x03, 0x00, 0x80, 0x00, 0x01, 0x00, 0xFF,
@@ -86,12 +90,16 @@ u8    D_801F63F0[1176] ALIGNED(4) = {
     0xAD, 0x08, 0xB2, 0x00, 0xFA, 0x03, 0x0C, 0x01, 0x00, 0xB2, 0x01, 0xAC, 0x10, 0xDE, 0x00, 0x86, 0x00, 0x00, 0x00,
     0xDE, 0x05, 0x0B, 0x00, 0xDE, 0x0B, 0xDE, 0x0D, 0xFF, 0xB2, 0x07, 0xDE, 0x0C, 0xFF, 0xE9, 0x00, 0x00, 0x00, 0x00,
     0xF8, 0x00, 0xFF, 0x00, 0xB2, 0x08, 0xAE, 0xDE, 0x11, 0x0B, 0xB1, 0x0E, 0xDE, 0x12, 0xE6, 0x00, 0x00};
-void* D_801F6888[12] ALIGNED(4) = {
-    (void*)((u8*)D_801F63F0 + 0xD0),  (void*)((u8*)D_801F63F0 + 0xD4),  (void*)((u8*)D_801F63F0 + 0x15C),
-    (void*)((u8*)D_801F63F0 + 0x1A8), (void*)((u8*)D_801F63F0 + 0x1F0), (void*)((u8*)D_801F63F0 + 0x224),
-    (void*)((u8*)D_801F63F0 + 0x26C), (void*)((u8*)D_801F63F0 + 0x2DC), (void*)((u8*)D_801F63F0 + 0x360),
-    (void*)((u8*)D_801F63F0 + 0x3FC), (void*)((u8*)D_801F63F0 + 0x474), (void*)((u8*)D_801F63F0 + 0x478)};
-u8 D_801F68B8[156] ALIGNED(4) = {
+/* D_801F6888 */
+void* g_BlackShipEarlyScripts[12] ALIGNED(4) = {
+    (void*)((u8*)g_BlackShipEarlyTileRunStream + 0xD0),  (void*)((u8*)g_BlackShipEarlyTileRunStream + 0xD4),
+    (void*)((u8*)g_BlackShipEarlyTileRunStream + 0x15C), (void*)((u8*)g_BlackShipEarlyTileRunStream + 0x1A8),
+    (void*)((u8*)g_BlackShipEarlyTileRunStream + 0x1F0), (void*)((u8*)g_BlackShipEarlyTileRunStream + 0x224),
+    (void*)((u8*)g_BlackShipEarlyTileRunStream + 0x26C), (void*)((u8*)g_BlackShipEarlyTileRunStream + 0x2DC),
+    (void*)((u8*)g_BlackShipEarlyTileRunStream + 0x360), (void*)((u8*)g_BlackShipEarlyTileRunStream + 0x3FC),
+    (void*)((u8*)g_BlackShipEarlyTileRunStream + 0x474), (void*)((u8*)g_BlackShipEarlyTileRunStream + 0x478)};
+/* D_801F68B8 */
+u8 g_BlackShipEarlyCameraScriptStream[156] ALIGNED(4) = {
     0xE8, 0x03, 0x0A, 0x00, 0xDE, 0x05, 0x04, 0x10, 0x06, 0x40, 0x01, 0x40, 0x00, 0x0A, 0x01, 0xD8, 0xF3, 0x00,
     0x01, 0x02, 0x00, 0x00, 0x00, 0x00, 0xE3, 0x03, 0x04, 0x05, 0x82, 0x06, 0x07, 0x00, 0xF8, 0x07, 0x03, 0x02,
     0x10, 0xAC, 0x04, 0x5F, 0x5F, 0xAC, 0x08, 0xAD, 0x10, 0xDE, 0x04, 0xAC, 0x00, 0x85, 0xDB, 0xEF, 0x82, 0xF8,
@@ -101,14 +109,22 @@ u8 D_801F68B8[156] ALIGNED(4) = {
     0xF8, 0x07, 0x03, 0x03, 0x00, 0xAD, 0x10, 0xDE, 0x04, 0xDB, 0xEF, 0x00, 0xF8, 0x07, 0x03, 0x04, 0x00, 0xAD,
     0x10, 0xDE, 0x04, 0xDB, 0xEF, 0x00, 0xB2, 0x0A, 0x50, 0xB2, 0x0A, 0x50, 0xB2, 0x0A, 0x50, 0xDE, 0x00, 0xE3,
     0x7F, 0xA0, 0x28, 0xA1, 0x63, 0xEF, 0x00, 0x00, 0xA1, 0x63, 0xEF, 0x00};
-u8* D_801F6954[12] = {(u8*)D_801F68B8,        (u8*)D_801F68B8 + 0x10, (u8*)D_801F68B8 + 0x18, (u8*)D_801F68B8 + 0x1C,
-                      (u8*)D_801F68B8 + 0x20, (u8*)D_801F68B8 + 0x34, (u8*)D_801F68B8 + 0x48, (u8*)D_801F68B8 + 0x5C,
-                      (u8*)D_801F68B8 + 0x6C, (u8*)D_801F68B8 + 0x78, (u8*)D_801F68B8 + 0x84, (u8*)D_801F68B8 + 0x98};
-u8  D_801F6984[32] ALIGNED(4) = {0xF1, 0x0D, 0x06, 0xD0, 0x00, 0x00, 0x80, 0xFD, 0xD0, 0x00, 0x00,
-                                 0x82, 0xFE, 0xFF, 0x00, 0x00, 0xF0, 0x0C, 0x37, 0xD0, 0x00, 0x00,
-                                 0x85, 0xFD, 0xD0, 0x00, 0x00, 0x8A, 0xFE, 0xFF, 0x00, 0x00};
-u8* D_801F69A4[2]             = {(u8*)D_801F6984, (u8*)D_801F6984 + 0x10};
-SceneSampleSet D_801F69AC[6]  = {
+/* D_801F6954 */
+u8* g_BlackShipEarlyCameraScripts[12] = {
+    (u8*)g_BlackShipEarlyCameraScriptStream,        (u8*)g_BlackShipEarlyCameraScriptStream + 0x10,
+    (u8*)g_BlackShipEarlyCameraScriptStream + 0x18, (u8*)g_BlackShipEarlyCameraScriptStream + 0x1C,
+    (u8*)g_BlackShipEarlyCameraScriptStream + 0x20, (u8*)g_BlackShipEarlyCameraScriptStream + 0x34,
+    (u8*)g_BlackShipEarlyCameraScriptStream + 0x48, (u8*)g_BlackShipEarlyCameraScriptStream + 0x5C,
+    (u8*)g_BlackShipEarlyCameraScriptStream + 0x6C, (u8*)g_BlackShipEarlyCameraScriptStream + 0x78,
+    (u8*)g_BlackShipEarlyCameraScriptStream + 0x84, (u8*)g_BlackShipEarlyCameraScriptStream + 0x98};
+/* D_801F6984 */
+u8  g_BlackShipEarlySetupChains[32] ALIGNED(4) = {0xF1, 0x0D, 0x06, 0xD0, 0x00, 0x00, 0x80, 0xFD, 0xD0, 0x00, 0x00,
+                                                  0x82, 0xFE, 0xFF, 0x00, 0x00, 0xF0, 0x0C, 0x37, 0xD0, 0x00, 0x00,
+                                                  0x85, 0xFD, 0xD0, 0x00, 0x00, 0x8A, 0xFE, 0xFF, 0x00, 0x00};
+/* D_801F69A4 */
+u8* g_BlackShipEarlySetupLists[2]         = {(u8*)g_BlackShipEarlySetupChains, (u8*)g_BlackShipEarlySetupChains + 0x10};
+/* D_801F69AC */
+SceneSampleSet g_BlackShipEarlyDefRows[6] = {
     {21, {0x00, 0x00}, 0x80, (SceneSample*)AREA_PANEL_BASE          },
     {13, {0x00, 0x00}, 0x80, (SceneSample*)(AREA_PANEL_BASE + 0x348)},
     {13, {0x00, 0x00}, 0x80, (SceneSample*)(AREA_PANEL_BASE + 0x550)},
@@ -117,59 +133,62 @@ SceneSampleSet D_801F69AC[6]  = {
     {3,  {0x02, 0x00}, 0xB0, (SceneSample*)(AREA_PANEL_BASE + 0xF50)}
 };
 
-u8 D_801F69DC[44] = {
+/* D_801F69DC */
+u8 g_BlackShipEarlyRoutePoints[44] = {
     0xC0, 0xFF, 0x00, 0x00, 0xE0, 0xFF, 0x40, 0x00, 0x00, 0x00, 0xE0, 0xFF, 0x00, 0x00, 0xC0,
     0xFF, 0x80, 0xFF, 0xC0, 0xFF, 0x40, 0x00, 0x80, 0xFF, 0x40, 0x00, 0x40, 0x00, 0x80, 0xFF,
     0x00, 0x00, 0x00, 0x00, 0x40, 0x01, 0x00, 0x00, 0x00, 0x00, 0x20, 0xFF, 0x00, 0x00,
 };
-Callback D_801F6A08[24] ALIGNED(4) = {(Callback)Area_StartEvent12,
-                                      (Callback)Area_ShowPlatformActivated,
-                                      (Callback)Area_BlackShipAnswerChoice,
-                                      (Callback)Area_BlackShipFlagFromMenu,
-                                      (Callback)Area_BlackShipResetSelection,
-                                      (Callback)Area_BlackShipRiseInZone,
-                                      (Callback)Area_BlackShipRiseOutsideZone,
-                                      (Callback)Area_BlackShipTakeExit,
-                                      (Callback)Area_BlackShipRouteFromMarker,
-                                      (Callback)Area_BlackShipFollowMarker,
-                                      (Callback)Area_BlackShipFaceLeader,
-                                      (Callback)Area_BlackShipHeldMoveUp,
-                                      (Callback)Area_BlackShipHeldMoveLeft,
-                                      (Callback)Area_BlackShipFallToFloor,
-                                      (Callback)Area_BlackShipFallDeep,
-                                      (Callback)Area_BlackShipBlockCellsOp,
-                                      (Callback)Area_BlackShipFreeCellsOp,
-                                      (Callback)Area_BlackShipFreeCellsOnLeave,
-                                      (Callback)Area_BlackShipBranchOnOccupied,
-                                      (Callback)Area_BlackShipQueueUpdate,
-                                      (Callback)Area_BlackShipWalkUpdate,
-                                      (Callback)Area_BlackShipLiftUpdate,
-                                      (Callback)Area_BlackShipSpawnUpdate,
-                                      (Callback)Area_BlackShipSpawnAtLeader};
+/* D_801F6A08 */
+Callback g_BlackShipEarlySteps[24] ALIGNED(4) = {(Callback)Area_StartEvent12,
+                                                 (Callback)Area_ShowPlatformActivated,
+                                                 (Callback)Area_BlackShipAnswerChoice,
+                                                 (Callback)Area_BlackShipFlagFromMenu,
+                                                 (Callback)Area_BlackShipResetSelection,
+                                                 (Callback)Area_BlackShipRiseInZone,
+                                                 (Callback)Area_BlackShipRiseOutsideZone,
+                                                 (Callback)Area_BlackShipTakeExit,
+                                                 (Callback)Area_BlackShipRouteFromMarker,
+                                                 (Callback)Area_BlackShipFollowMarker,
+                                                 (Callback)Area_BlackShipFaceLeader,
+                                                 (Callback)Area_BlackShipHeldMoveUp,
+                                                 (Callback)Area_BlackShipHeldMoveLeft,
+                                                 (Callback)Area_BlackShipFallToFloor,
+                                                 (Callback)Area_BlackShipFallDeep,
+                                                 (Callback)Area_BlackShipBlockCellsOp,
+                                                 (Callback)Area_BlackShipFreeCellsOp,
+                                                 (Callback)Area_BlackShipFreeCellsOnLeave,
+                                                 (Callback)Area_BlackShipBranchOnOccupied,
+                                                 (Callback)Area_BlackShipQueueUpdate,
+                                                 (Callback)Area_BlackShipWalkUpdate,
+                                                 (Callback)Area_BlackShipLiftUpdate,
+                                                 (Callback)Area_BlackShipSpawnUpdate,
+                                                 (Callback)Area_BlackShipSpawnAtLeader};
 /* D_801F6A68 */
-AreaLoad g_AreaLoad                = {
-    D_801F63F0 + 0x28,
-    D_801F69A4,
-    D_801F69AC,
-    D_801F69DC,
-    D_801F6888,
-    &D_801F6954[1],
-    &D_801F6954[4],
-    D_801F6954,
-    D_801F626C + 0xC,
-    (u8*)D_801F63E4,
-    D_801F626C + 0x174,
-    D_801F63F0,
+AreaLoad g_AreaLoad                           = {
+    g_BlackShipEarlyTileRunStream + 0x28,
+    g_BlackShipEarlySetupLists,
+    g_BlackShipEarlyDefRows,
+    g_BlackShipEarlyRoutePoints,
+    g_BlackShipEarlyScripts,
+    &g_BlackShipEarlyCameraScripts[1],
+    &g_BlackShipEarlyCameraScripts[4],
+    g_BlackShipEarlyCameraScripts,
+    g_BlackShipEarlySpawnExits + 0xC,
+    (u8*)g_BlackShipEarlyExitLists,
+    g_BlackShipEarlySpawnExits + 0x174,
+    g_BlackShipEarlyTileRunStream,
     22,
     4,
     0,
     0,
-    D_801F6A08,
+    g_BlackShipEarlySteps,
     NULL,
-    &D_801F6A08[4],
+    &g_BlackShipEarlySteps[4],
     Area_BlackShipInit,
 };
-u8 D_801F6AAC[136] ALIGNED(4) = {
+/* D_801F6AAC */
+u8 g_BlackShipEarlyEntryCells[136] ALIGNED(4) = {
     0x10, 0x72, 0x06, 0x7A, 0x2B, 0x6E, 0x00, 0x00, 0x0B, 0x52, 0x03, 0x5B, 0x03, 0x52, 0x00, 0x00, 0x03,
     0x4F, 0x05, 0x03, 0x05, 0x51, 0x05, 0x2B, 0x6B, 0x05, 0x2B, 0x05, 0x6D, 0x05, 0x06, 0x5B, 0x05, 0x03,
     0x05, 0x5B, 0x07, 0x03, 0x7A, 0x05, 0x05, 0x00, 0x7A, 0x03, 0x06, 0x4F, 0x05, 0x06, 0x05, 0x4C, 0x01,

@@ -48,14 +48,14 @@ extern LineEndpoints g_AreaMainHallBeamSpans[];
 extern u16           g_MainHallLiftHeights[AREA_LIFT_COUNT + 1];
 extern s32           g_MainHallLiftGravities[AREA_LIFT_COUNT];
 extern u8            g_MainHallLiftCoords[AREA_LIFT_COUNT * 2 + 2];
-extern Callback      D_801F4B88[];
-extern Callback      D_801F4BA0[];
+extern Callback      g_MyriaMainHallCellLiftStepHandlers[];
+extern Callback      g_MyriaMainHallPanelStepHandlers[];
 /* The shadow spread multiplier this pass indexes by the step code. */
-extern volatile u8   D_801F4BB4[];
-extern Callback      D_801F4BB8[];
+extern volatile u8   g_MyriaMainHallPanelSlideDirections[];
+extern Callback      g_MyriaMainHallCondLiftStepHandlers[];
 extern u8            g_MainHallCondLifts[AREA_COND_LIFT_BYTES];
 /* The two step tables this pass indexes by the menu selection. */
-extern u8            D_801F4F94[];
+extern u8            g_MyriaMainHallAnswerArgs[];
 extern u8            D_801F4F95[];
 
 /* The per-sprite-row screen scale of the quad's far edge: a signed byte a row. */
@@ -63,7 +63,7 @@ enum {
     AREA_ROW_SCALE_BYTES = 4
 };
 
-extern u8 D_801F4B9C[AREA_ROW_SCALE_BYTES];
+extern u8 g_MyriaMainHallTerrainScales[AREA_ROW_SCALE_BYTES];
 
 /* Request the card-key door's message for the current menu choice: passed opens the door, failed or
  * none is the message request. A statement macro: the member declares u16 message. */

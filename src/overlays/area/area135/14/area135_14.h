@@ -36,11 +36,17 @@ extern Callback g_AreaBlackShipBeamModeHandlers[];
 /* D_801F6200 */
 extern Callback g_AreaBlackShipMarkersModeHandlers[];
 
-/* The panel box words UI_WindowDrawPanelBox draws: x, y, width and height. */
-extern u16 D_801F6210;
-extern u16 D_801F6212;
-extern u16 D_801F6214;
-extern u16 D_801F6216;
+/* Panel window bounds passed to UI_WindowDrawPanelBox and UI_WindowDrawBoxOutline. */
+typedef struct BlackShipPanelBox {
+    u16 x; /* 0x00 */
+    u16 y; /* 0x02 */
+    u16 w; /* 0x04 */
+    u16 h; /* 0x06 */
+} BlackShipPanelBox;
+
+ASSERT_SIZE(BlackShipPanelBox, 0x8);
+
+extern BlackShipPanelBox g_BlackShipEarlyPanelBox;
 
 /* Places the task at the area focus point and reads the height there. */
 /* Draws the cross of lines at a world point, tinted by the task red. */
@@ -48,12 +54,12 @@ extern u16 D_801F6216;
 
 /* D_801F6218 */
 extern Callback g_AreaBlackShipPanelModeHandlers[];
-extern RECT     D_801F6230[];
+extern RECT     g_BlackShipEarlyPanelPieceRects[];
 extern u8       D_801F6248[][4];
 
 /* D_801F6258 */
 extern Callback g_AreaBlackShipGateStepHandlers[];
-extern u8       D_801F626C[];
+extern u8       g_BlackShipEarlySpawnExits[];
 extern u8       D_801F69AF;
 /* D_801F6BC0 */
 extern u8       g_SceneActorSlot;
@@ -63,7 +69,7 @@ extern u8       g_SceneActorSlot;
 #define AREA135_WALL_PART_WORD  ((0x2380u << 16) | 0x0126u)
 
 /* The x and y entry coordinates the request step indexes. */
-extern u8 D_801F6AAC[];
+extern u8 g_BlackShipEarlyEntryCells[];
 extern u8 D_801F6AAD[];
 extern u8 D_801F6AB4[];
 extern u8 D_801F6AB5[];
@@ -91,7 +97,7 @@ extern Area135CameraPan D_801F6ABC[];
 
 /* D_801F6B34 */
 extern Callback g_AreaBlackShipQueueHandlers[];
-extern u8       D_801F6B3C[];
+extern u8       g_BlackShipEarlyQueueTargetXs[];
 /* The overlay's companion steps the wrappers enter. */
 
 /* D_801F6B40 */
@@ -100,7 +106,7 @@ extern Callback g_AreaBlackShipWalkHandlers[];
 extern Callback g_AreaBlackShipLiftHandlers[];
 /* D_801F6B6C */
 extern Callback g_AreaBlackShipSpawnHandlers[];
-extern u8       D_801F6B74[][13];
+extern u8       g_BlackShipEarlySearchSpotSpawns[][13];
 
 /* func_80159B9C */
 /* No prototype: the retail callers pass the words unnarrowed. */

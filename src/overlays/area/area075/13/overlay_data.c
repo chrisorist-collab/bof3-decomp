@@ -56,15 +56,18 @@ u8 area075_13_payload[984] ALIGNED(4) = {
     0x00, 0x02, 0x0B, 0x00, 0x00, 0xA0, 0x00, 0xA1, 0x0A, 0x91, 0x00, 0x28, 0x9F, 0xA2, 0xE3, 0x03, 0xA1, 0x0C, 0x94,
     0x00, 0x28, 0x9F, 0xE3, 0x04, 0xA2, 0xFF, 0x00, 0x00, 0x00, 0xDE, 0x08, 0xFF, 0xEB, 0xDE, 0x09, 0x9F, 0xE2, 0xFF,
     0xFF, 0xF0, 0xE6, 0xDE, 0x0B, 0x0A, 0x00, 0xDE, 0x0C, 0x01, 0x40, 0x00, 0x00, 0x00, 0x00};
-void* D_801F53B8[15] ALIGNED(4)  = {(void*)((u8*)area075_13_payload + 0x23C), (void*)((u8*)area075_13_payload + 0x240),
-                                    (void*)((u8*)area075_13_payload + 0x254), (void*)((u8*)area075_13_payload + 0x29C),
-                                    (void*)((u8*)area075_13_payload + 0x2EC), (void*)((u8*)area075_13_payload + 0x2FC),
-                                    (void*)((u8*)area075_13_payload + 0x314), (void*)((u8*)area075_13_payload + 0x36C),
-                                    (void*)((u8*)area075_13_payload + 0x380), (void*)((u8*)area075_13_payload + 0x388),
-                                    (void*)((u8*)area075_13_payload + 0x390), (void*)((u8*)area075_13_payload + 0x398),
-                                    (void*)((u8*)area075_13_payload + 0x3A8), (void*)((u8*)area075_13_payload + 0x3C0),
-                                    (void*)((u8*)area075_13_payload + 0x3CC)};
-u8    D_801F53F4[516] ALIGNED(4) = {
+/* D_801F53B8 */
+void* g_SteelShoreScripts[15] ALIGNED(4) = {
+    (void*)((u8*)area075_13_payload + 0x23C), (void*)((u8*)area075_13_payload + 0x240),
+    (void*)((u8*)area075_13_payload + 0x254), (void*)((u8*)area075_13_payload + 0x29C),
+    (void*)((u8*)area075_13_payload + 0x2EC), (void*)((u8*)area075_13_payload + 0x2FC),
+    (void*)((u8*)area075_13_payload + 0x314), (void*)((u8*)area075_13_payload + 0x36C),
+    (void*)((u8*)area075_13_payload + 0x380), (void*)((u8*)area075_13_payload + 0x388),
+    (void*)((u8*)area075_13_payload + 0x390), (void*)((u8*)area075_13_payload + 0x398),
+    (void*)((u8*)area075_13_payload + 0x3A8), (void*)((u8*)area075_13_payload + 0x3C0),
+    (void*)((u8*)area075_13_payload + 0x3CC)};
+/* D_801F53F4 */
+u8 g_SteelShoreScript14Stream[516] ALIGNED(4) = {
     0xC3, 0x00, 0x01, 0x01, 0x03, 0x02, 0x80, 0x80, 0x02, 0x03, 0x03, 0x00, 0x03, 0x02, 0x80, 0x80, 0x04, 0x05, 0x06,
     0x00, 0x03, 0x02, 0x80, 0x80, 0x07, 0x08, 0x09, 0x00, 0x03, 0x02, 0x80, 0x80, 0x0A, 0x0B, 0x0B, 0x00, 0x33, 0x02,
     0x80, 0x80, 0x0C, 0x0D, 0x0D, 0x00, 0x03, 0x02, 0x80, 0x80, 0x0E, 0x0F, 0x10, 0x00, 0xC3, 0x11, 0x01, 0x01, 0xC3,
@@ -93,18 +96,28 @@ u8    D_801F53F4[516] ALIGNED(4) = {
     0xF6, 0x01, 0xA1, 0x00, 0xEF, 0xA0, 0x0A, 0xA1, 0x00, 0x8C, 0x93, 0x9F, 0xEF, 0xA0, 0x0A, 0xA1, 0x0B, 0xC8, 0x01,
     0x82, 0xD9, 0x62, 0x52, 0xE4, 0x52, 0x02, 0xFC, 0x01, 0xA2, 0xA1, 0x0D, 0x62, 0x52, 0xE4, 0x52, 0xC8, 0x07, 0x02,
     0xA2, 0x4A, 0xFF};
-u8* D_801F55F8[28] = {
-    (u8*)D_801F53F4,         (u8*)D_801F53F4 + 0x4,   (u8*)D_801F53F4 + 0xC,   (u8*)D_801F53F4 + 0x14,
-    (u8*)D_801F53F4 + 0x1C,  (u8*)D_801F53F4 + 0x24,  (u8*)D_801F53F4 + 0x2C,  (u8*)D_801F53F4 + 0x34,
-    (u8*)D_801F53F4 + 0x38,  (u8*)D_801F53F4 + 0x3C,  (u8*)D_801F53F4 + 0x4C,  (u8*)D_801F53F4 + 0x50,
-    (u8*)D_801F53F4 + 0x68,  (u8*)D_801F53F4 + 0x70,  (u8*)D_801F53F4 + 0xB8,  (u8*)D_801F53F4 + 0xEC,
-    (u8*)D_801F53F4 + 0x11C, (u8*)D_801F53F4 + 0x12C, (u8*)D_801F53F4 + 0x13C, (u8*)D_801F53F4 + 0x148,
-    (u8*)D_801F53F4 + 0x150, (u8*)D_801F53F4 + 0x154, (u8*)D_801F53F4 + 0x16C, (u8*)D_801F53F4 + 0x174,
-    (u8*)D_801F53F4 + 0x1AC, (u8*)D_801F53F4 + 0x1C8, (u8*)D_801F53F4 + 0x1E0, (u8*)D_801F53F4 + 0x1E8};
-u8  D_801F5668[20] ALIGNED(4)  = {0xE8, 0x02, 0xA1, 0x1F, 0xF2, 0x07, 0x10, 0xA2, 0xA1, 0x21,
-                                  0xE8, 0x03, 0xF2, 0x03, 0x1E, 0xA2, 0xEF, 0x00, 0x00, 0x00};
-u8* D_801F567C[1]              = {(u8*)D_801F5668};
-u8  D_801F5680[152] ALIGNED(4) = {
+/* D_801F55F8 */
+u8* g_SteelShoreScripts14[28] = {(u8*)g_SteelShoreScript14Stream,         (u8*)g_SteelShoreScript14Stream + 0x4,
+                                 (u8*)g_SteelShoreScript14Stream + 0xC,   (u8*)g_SteelShoreScript14Stream + 0x14,
+                                 (u8*)g_SteelShoreScript14Stream + 0x1C,  (u8*)g_SteelShoreScript14Stream + 0x24,
+                                 (u8*)g_SteelShoreScript14Stream + 0x2C,  (u8*)g_SteelShoreScript14Stream + 0x34,
+                                 (u8*)g_SteelShoreScript14Stream + 0x38,  (u8*)g_SteelShoreScript14Stream + 0x3C,
+                                 (u8*)g_SteelShoreScript14Stream + 0x4C,  (u8*)g_SteelShoreScript14Stream + 0x50,
+                                 (u8*)g_SteelShoreScript14Stream + 0x68,  (u8*)g_SteelShoreScript14Stream + 0x70,
+                                 (u8*)g_SteelShoreScript14Stream + 0xB8,  (u8*)g_SteelShoreScript14Stream + 0xEC,
+                                 (u8*)g_SteelShoreScript14Stream + 0x11C, (u8*)g_SteelShoreScript14Stream + 0x12C,
+                                 (u8*)g_SteelShoreScript14Stream + 0x13C, (u8*)g_SteelShoreScript14Stream + 0x148,
+                                 (u8*)g_SteelShoreScript14Stream + 0x150, (u8*)g_SteelShoreScript14Stream + 0x154,
+                                 (u8*)g_SteelShoreScript14Stream + 0x16C, (u8*)g_SteelShoreScript14Stream + 0x174,
+                                 (u8*)g_SteelShoreScript14Stream + 0x1AC, (u8*)g_SteelShoreScript14Stream + 0x1C8,
+                                 (u8*)g_SteelShoreScript14Stream + 0x1E0, (u8*)g_SteelShoreScript14Stream + 0x1E8};
+/* D_801F5668 */
+u8  g_SteelShoreCameraScript0[20] ALIGNED(4) = {0xE8, 0x02, 0xA1, 0x1F, 0xF2, 0x07, 0x10, 0xA2, 0xA1, 0x21,
+                                                0xE8, 0x03, 0xF2, 0x03, 0x1E, 0xA2, 0xEF, 0x00, 0x00, 0x00};
+/* D_801F567C */
+u8* g_SteelShoreCameraScripts[1]             = {(u8*)g_SteelShoreCameraScript0};
+/* D_801F5680 */
+u8  g_SteelShoreSetupChains[152] ALIGNED(4)  = {
     0xF0, 0x00, 0x0A, 0xF1, 0x02, 0x02, 0xD0, 0x00, 0x00, 0x05, 0xFD, 0xD0, 0x00, 0x00, 0x2B, 0xFE, 0xFD, 0xD0, 0x00,
     0x00, 0x2D, 0xFE, 0xFF, 0x00, 0xF1, 0x02, 0x02, 0xD0, 0x00, 0x00, 0x09, 0xFD, 0xD0, 0x00, 0x00, 0x2C, 0xFE, 0xFF,
     0x00, 0x00, 0xF1, 0x02, 0x02, 0xD0, 0x00, 0x00, 0x0A, 0xFD, 0xD0, 0x00, 0x00, 0x2A, 0xFE, 0xFF, 0x00, 0x00, 0xF9,
@@ -113,26 +126,31 @@ u8  D_801F5680[152] ALIGNED(4) = {
     0x08, 0x80, 0x01, 0xFE, 0xFE, 0xFD, 0xD0, 0x00, 0x00, 0x29, 0xFE, 0xFF, 0x00, 0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08,
     0x80, 0x05, 0xFF, 0x00, 0x00, 0x00, 0xF1, 0x0B, 0x07, 0xF1, 0x0B, 0x00, 0xD0, 0x00, 0x20, 0xF8, 0xFD, 0xD0, 0x00,
     0x20, 0xF9, 0xD0, 0x08, 0x80, 0x29, 0xFE, 0xFD, 0xD0, 0x00, 0x20, 0xF9, 0xD0, 0x08, 0x80, 0x29, 0xFE, 0xFF, 0x00};
-u8*      D_801F5718[6]             = {(u8*)D_801F5680,        (u8*)D_801F5680 + 0x18, (u8*)D_801F5680 + 0x28,
-                                      (u8*)D_801F5680 + 0x38, (u8*)D_801F5680 + 0x6C, (u8*)D_801F5680 + 0x78};
-Callback D_801F5730[10] ALIGNED(4) = {(Callback)Area_AnswerForemanStartTest, (Callback)Area_AnswerForemanReady,
-                                      (Callback)Area_SetupPartyLeader,       (Callback)Area_StartEvent30,
-                                      (Callback)Area_MarkActorSlot,          (Callback)Area_MarkPartnerActor,
-                                      (Callback)Area_ShowSlotEffects,        (Callback)Area_StartForemanCutscene,
-                                      (Callback)Area_SpawnFiveActors,        (Callback)Area_RunSubStep};
-Callback D_801F5758[2] ALIGNED(4)  = {(Callback)func_801FD734, (Callback)func_801FD814};
-Callback D_801F5760[3] ALIGNED(4)  = {(Callback)Area_ScrollBothRopes, (Callback)Area_RunContestPhase,
-                                      (Callback)Area_TrackScrollYUntilAreaChange};
+/* D_801F5718 */
+u8*      g_SteelShoreSetupLists[6]        = {(u8*)g_SteelShoreSetupChains,        (u8*)g_SteelShoreSetupChains + 0x18,
+                                             (u8*)g_SteelShoreSetupChains + 0x28, (u8*)g_SteelShoreSetupChains + 0x38,
+                                             (u8*)g_SteelShoreSetupChains + 0x6C, (u8*)g_SteelShoreSetupChains + 0x78};
+/* D_801F5730 */
+Callback g_SteelShoreSteps[10] ALIGNED(4) = {(Callback)Area_AnswerForemanStartTest, (Callback)Area_AnswerForemanReady,
+                                             (Callback)Area_SetupPartyLeader,       (Callback)Area_StartEvent30,
+                                             (Callback)Area_MarkActorSlot,          (Callback)Area_MarkPartnerActor,
+                                             (Callback)Area_ShowSlotEffects,        (Callback)Area_StartForemanCutscene,
+                                             (Callback)Area_SpawnFiveActors,        (Callback)Area_RunSubStep};
+/* D_801F5758 */
+Callback g_SteelShorePartAreaScripts[2] ALIGNED(4)    = {(Callback)func_801FD734, (Callback)func_801FD814};
+/* D_801F5760 */
+Callback g_SteelShoreContestAreaScripts[3] ALIGNED(4) = {(Callback)Area_ScrollBothRopes, (Callback)Area_RunContestPhase,
+                                                         (Callback)Area_TrackScrollYUntilAreaChange};
 /* D_801F576C */
-AreaLoad g_AreaLoad                = {
+AreaLoad g_AreaLoad                                   = {
     area075_13_payload + 0x30,
-    D_801F5718,
-    D_801F5730,
+    g_SteelShoreSetupLists,
+    g_SteelShoreSteps,
     NULL,
-    D_801F53B8,
-    D_801F55F8,
-    &D_801F55F8[9],
-    D_801F567C,
+    g_SteelShoreScripts,
+    g_SteelShoreScripts14,
+    &g_SteelShoreScripts14[9],
+    g_SteelShoreCameraScripts,
     area075_13_payload,
     NULL,
     NULL,
@@ -141,12 +159,13 @@ AreaLoad g_AreaLoad                = {
     0,
     0,
     0,
-    D_801F5730,
+    g_SteelShoreSteps,
     NULL,
-    &D_801F5730[2],
+    &g_SteelShoreSteps[2],
     Area_ContestDoNothing,
 };
-u8 D_801F57B0[5][0x11] ALIGNED(4) = {
+/* D_801F57B0 */
+u8 g_SteelShoreScrapActorSpawns[5][0x11] ALIGNED(4) = {
     {0x00, 0x00, 0x67, 0x81, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00, 0x04, 0x03, 0x00, 0x89, 0xFF, 0xFF, 0x08},
     {0x00, 0x00, 0x67, 0x81, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00, 0x04, 0x03, 0x00, 0x89, 0xFF, 0xFF, 0x09},
     {0x00, 0x00, 0x67, 0x81, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00, 0x04, 0x03, 0x00, 0x89, 0xFF, 0xFF, 0x0A},
@@ -154,28 +173,34 @@ u8 D_801F57B0[5][0x11] ALIGNED(4) = {
     {0x00, 0x00, 0x67, 0x81, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00, 0x04, 0x03, 0x00, 0x89, 0xFF, 0xFF, 0x0A}
 };
 /* D_801F5808 */
-Callback g_AreaSubStepHandlers[2] ALIGNED(4) = {(Callback)Area_DebrisInitRise, (Callback)Area_DebrisFadeAndMove};
-u8       D_801F5810[8] ALIGNED(4)            = {0x12, 0x12, 0x12, 0x00, 0x00, 0x00, 0x00, 0x00};
-Callback D_801F5818[7] ALIGNED(4)            = {(Callback)Area_PlayAreaSE0AndHold, (Callback)Area_TrackScrollYWhileBusy,
-                                                (Callback)Area_DoNothing,          (Callback)Area_DealPhase,
-                                                (Callback)Area_ContestPhasePlay,   (Callback)Area_ContestPhaseMissed,
-                                                (Callback)Area_ContestPhaseReached};
-u8       D_801F5834[36] ALIGNED(4)           = {0x01, 0x78, 0x04, 0x1E, 0x02, 0x78, 0x04, 0x1E, 0x02, 0x78, 0x04, 0x1E,
-                                                0x01, 0xF0, 0x04, 0x10, 0x02, 0x50, 0x04, 0x1E, 0x03, 0x78, 0x04, 0x10,
-                                                0x01, 0x50, 0x04, 0x10, 0x01, 0x50, 0x04, 0x10, 0x02, 0x78, 0x04, 0x1E};
+Callback g_AreaSubStepHandlers[2] ALIGNED(4)       = {(Callback)Area_DebrisInitRise, (Callback)Area_DebrisFadeAndMove};
+/* D_801F5810 */
+u8       g_SteelShoreScrapRiseSpeeds[8] ALIGNED(4) = {0x12, 0x12, 0x12, 0x00, 0x00, 0x00, 0x00, 0x00};
+/* D_801F5818 */
+Callback g_SteelShoreContestPhaseHandlers[7] ALIGNED(4) = {
+    (Callback)Area_PlayAreaSE0AndHold, (Callback)Area_TrackScrollYWhileBusy, (Callback)Area_DoNothing,
+    (Callback)Area_DealPhase,          (Callback)Area_ContestPhasePlay,      (Callback)Area_ContestPhaseMissed,
+    (Callback)Area_ContestPhaseReached};
+/* D_801F5834 */
+u8 g_SteelShoreContestPoseSteps[36] ALIGNED(4) = {
+    0x01, 0x78, 0x04, 0x1E, 0x02, 0x78, 0x04, 0x1E, 0x02, 0x78, 0x04, 0x1E, 0x01, 0xF0, 0x04, 0x10, 0x02, 0x50,
+    0x04, 0x1E, 0x03, 0x78, 0x04, 0x10, 0x01, 0x50, 0x04, 0x10, 0x01, 0x50, 0x04, 0x10, 0x02, 0x78, 0x04, 0x1E};
 /* D_801F5858 */
 Area075PoseSequence g_AreaContestPoseSequences[3] ALIGNED(4) = {
-    {(u8*)D_801F57B0 + 0x84, 4, {0, 0, 0}},
-    {(u8*)D_801F57B0 + 0x8C, 8, {0, 0, 0}},
-    {(u8*)D_801F57B0 + 0x9C, 6, {0, 0, 0}}
+    {(u8*)g_SteelShoreScrapActorSpawns + 0x84, 4, {0, 0, 0}},
+    {(u8*)g_SteelShoreScrapActorSpawns + 0x8C, 8, {0, 0, 0}},
+    {(u8*)g_SteelShoreScrapActorSpawns + 0x9C, 6, {0, 0, 0}}
 };
-u8 D_801F5870[16] = {
+/* D_801F5870 */
+u8 g_SteelShoreContestPatternPicks[16] = {
     0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x01, 0x01, 0x01, 0x00,
 };
-u8 D_801F5880[16] = {
+/* D_801F5880 */
+u8 g_SteelShoreContestSequencePicks[16] = {
     0x00, 0x01, 0x01, 0x02, 0x00, 0x01, 0x02, 0x01, 0x00, 0x02, 0x00, 0x01, 0x00, 0x02, 0x01, 0x01,
 };
-u8 D_801F5890[4][4] = {
+/* D_801F5890 */
+u8 g_SteelShoreContestPoseScripts[4][4] = {
     {0x00, 0x00, 0x04, 0x03},
     {0x00, 0x00, 0x08, 0x07},
     {0x09, 0x05, 0x00, 0x0B},

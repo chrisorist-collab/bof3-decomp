@@ -116,7 +116,7 @@ MATCH static void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 a
 
 /* func_801F33E0 */
 MATCH static void Area_MainHallCellLiftUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4B88, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_MyriaMainHallCellLiftStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */

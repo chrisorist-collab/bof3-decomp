@@ -5,7 +5,7 @@ static void Area_MainHallPanelDraw(s32 index, s32 row);
 
 /* func_801F3D6C */
 MATCH static void Area_MainHallPanelUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4BA0, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_MyriaMainHallPanelStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3DB0 */
@@ -123,10 +123,10 @@ MATCH static void Area_MainHallPanelDraw(s32 index, s32 row) {
     s32       layer;
 
     layer                     = row; /* row arrives as the draw layer and is then reused */
-    h                         = SELF(Actor)->screen_y * (s8)D_801F4BB4[index] + 0x40;
+    h                         = SELF(Actor)->screen_y * (s8)g_MyriaMainHallPanelSlideDirections[index] + 0x40;
     row                       = index - 0x80;
     g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) + row) << 7) - h;
-    h                                                     = SELF(Actor)->screen_y * (s8)D_801F4BB4[index] - 0x40;
+    h                         = SELF(Actor)->screen_y * (s8)g_MyriaMainHallPanelSlideDirections[index] - 0x40;
     g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx = ((FIX_INT(SELF(Actor)->pos.x.fixed) + row) << 7) - h;
     g_ScratchPadVectors[0].vy = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[2].vy = g_ScratchPadVectors[3].vy =
         (FIX_INT(SELF(Actor)->pos.y.fixed) - 0x80) << 7;
@@ -152,7 +152,7 @@ MATCH static void Area_MainHallPanelDraw(s32 index, s32 row) {
 
 /* func_801F44B0 */
 MATCH static void Area_MainHallCondLiftUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4BB8, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_MyriaMainHallCondLiftStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F44F4 */
@@ -209,7 +209,7 @@ MATCH void Area_AnswerTestKeyCard(void) {
 
 /* func_801F4764 */
 MATCH void Area_MainHallAnswerInnOrPick(void) {
-    AREA_ANSWER_INN_OR_PICK_PAIR(D_801F4F94, D_801F4F95);
+    AREA_ANSWER_INN_OR_PICK_PAIR(g_MyriaMainHallAnswerArgs, D_801F4F95);
 }
 
 /* Shared code, placed here for link order. */

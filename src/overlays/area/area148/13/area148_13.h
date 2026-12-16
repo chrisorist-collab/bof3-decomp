@@ -22,8 +22,8 @@ void Area_Update(s32 arg);
 /* D_80181AC0 */
 extern Offset2  g_FacingOffsets[];
 /* The state handler tables the dispatchers index. */
-extern Callback D_801F4FC4[];
-extern u8       D_801F4FD8[];
+extern Callback g_CaerXhanLiftDoorStepHandlers[];
+extern u8       g_CaerXhanLiftDoorSpawns[];
 
 /* The part words Area_Update passes to Area_ApplyTileToQuad, one per unk_32 row;
  * the two low bytes of the first word scale the two floor-part quads it draws. */
@@ -32,18 +32,18 @@ extern u8  g_AreaFloorPartScales[];
 
 /* The three part quads Area_LiftBeamDraw draws: their vertex offsets, the scroll
  * factors of each direction, and the texture word of each mode. */
-extern u8                  D_801F5034[];
+extern u8                  g_CaerXhanLiftBeamDirections[];
 extern u16                 D_801F5038[3][4][3];
 extern u32                 D_801F5080[3][3];
-extern u8*                 D_801F52BC[];
-extern u8                  D_801F52D4[];
-extern u8*                 D_801F54B4[];
-extern u8                  D_801F5504[];
+extern u8*                 g_CaerXhanLiftScripts[];
+extern u8                  g_CaerXhanLiftScript14Stream[];
+extern u8*                 g_CaerXhanLiftScripts14[];
+extern u8                  g_CaerXhanLiftSetupChain0[];
 /* The red, green and blue bytes of each task colour. */
-extern u8                  D_801F6138[][3];
+extern u8                  g_CaerXhanLiftBeamColors[][3];
 /* D_801F6144 */
 extern PartyMemberMessages g_PartyMemberMessages[2];
-extern SceneTrigger        D_801F615C[];
+extern SceneTrigger        g_CaerXhanLiftSceneTriggers[];
 /* D_801F6160 */
 extern Callback            g_AreaLiftBeamModeHandlers[];
 #define PARTY_TRAIL_PHASE_COUNT  10
