@@ -14,7 +14,7 @@ MATCH s32 Area_ClearMode5Event(void) {
     if (*state == 5) {
         *state                      = 0;
         g_SaveData.scene_event.step = 0;
-        D_801448E9                  = 0;
+        g_SaveData.unk_10[1]        = 0;
     }
     return 0;
 }

@@ -286,13 +286,13 @@ MATCH void SAVE_RunLoadVerify(void) {
             SAVE_IMAGE.checksum = 0;
             sum                 = 0;
             src                 = (u8*)&SAVE_IMAGE;
-            dest                = &D_801448D8;
+            dest                = &g_SaveBlockBytes;
             for (i = 0; i < SAVE_CHECKSUM_LENGTH; i++) {
                 *dest = *src;
                 sum += *src++;
                 dest++;
             }
-            g_Game.flags = D_80145025;
+            g_Game.flags = g_SaveGameFlags;
             if ((sum & SAVE_CHECKSUM_MASK) != stored) {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
                 g_SaveCardStatus = SAVE_LOAD_STATUS_BAD_CHECKSUM;
@@ -418,7 +418,7 @@ MATCH void SAVE_RunLoadRestore(void) {
     g_MenuStartTimer = countdown - 1;
     if (countdown == 0) {
         for (i = 0; (i & BYTE_MASK) < 9U; i++) {
-            g_InputMasks[i & BYTE_MASK] = D_80145594[i & BYTE_MASK];
+            g_InputMasks[i & BYTE_MASK] = g_SaveInputMasks[i & BYTE_MASK];
         }
         if (g_SaveLoadResetControls != 0) {
             g_InputMasks[INPUT_SLOT_MOVE]    = PADRright;

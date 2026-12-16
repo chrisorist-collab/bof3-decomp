@@ -93,7 +93,7 @@ MATCH static void Area_FactoryEntranceGateStart(void) {
     s16 screen_y;
 
     SELF(Actor)->screen_y = 0;
-    if (!SYS_TestFlag(D_80144ED0, 0xC)) {
+    if (!SYS_TestFlag(g_Scenario9Flags, 0xC)) {
         g_AreaCellCodes[AREA_MAP_BUNDLE->width * 21 + 1] = 0x50;
         g_AreaCellCodes[AREA_MAP_BUNDLE->width * 22 + 1] = 0x50;
         SELF(Actor)->header.step                         = 5;
@@ -178,7 +178,7 @@ MATCH static void Area_FactoryEntranceGateRaise(void) {
 
 /* func_801F30AC */
 MATCH static void Area_FactoryEntranceGateClosed(void) {
-    if (SYS_TestFlag(D_80144ED0, 12) != 0) {
+    if (SYS_TestFlag(g_Scenario9Flags, 12) != 0) {
         /* The map bundle's width byte, include/area/area.h. */
         *(g_AreaCellCodes + AREA_MAP_BUNDLE->width * 21 + 1) = 0xA1;
         *(g_AreaCellCodes + AREA_MAP_BUNDLE->width * 22 + 1) = 0xA1;
@@ -204,7 +204,7 @@ MATCH static void Area_FactoryEntrancePanelStart(void) {
     SELF(Actor)->param.value = COORD_INT(SELF(Actor)->pos.x);
     SELF(Actor)->pos.x.fixed = TO_COORD(g_AreaHiddenFactoryPanelCells[SELF(Actor)->param.value].x);
     SELF(Actor)->pos.y.fixed = TO_COORD(g_AreaHiddenFactoryPanelCells[SELF(Actor)->param.value].y);
-    if (SYS_TestFlag(D_80144ED0, g_AreaHiddenFactoryPanelShowFlags[SELF(Actor)->param.value])) {
+    if (SYS_TestFlag(g_Scenario9Flags, g_AreaHiddenFactoryPanelShowFlags[SELF(Actor)->param.value])) {
         SELF(Actor)->header.step++;
         Area_FactoryEntrancePanelShown();
     } else {
@@ -217,7 +217,7 @@ MATCH static void Area_FactoryEntrancePanelStart(void) {
 MATCH static void Area_FactoryEntrancePanelShown(void) {
     u8* flags;
 
-    flags = D_80144ED0;
+    flags = g_Scenario9Flags;
     if (!SYS_TestFlag(flags, g_AreaHiddenFactoryPanelShowFlags[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 9;
         SELF(Actor)->header.step++;
@@ -238,14 +238,14 @@ MATCH static void Area_FactoryEntrancePanelFall(void) {
     Area_FactoryEntranceDrawPanel(0, 0x40);
     Area_FactoryEntranceDrawPanel(
         SELF(Actor)->param.value +
-            SYS_TestFlag(D_80144ED0, g_AreaHiddenFactoryPanelStateFlags[SELF(Actor)->param.value]) * 4 + 1,
+            SYS_TestFlag(g_Scenario9Flags, g_AreaHiddenFactoryPanelStateFlags[SELF(Actor)->param.value]) * 4 + 1,
         SELF(Actor)->timer << 3);
     Area_FactoryEntranceDrawPanelLine();
 }
 
 /* func_801F364C */
 MATCH static void Area_FactoryEntrancePanelHidden(void) {
-    if (SYS_TestFlag(D_80144ED0, g_AreaHiddenFactoryPanelShowFlags[SELF(Actor)->param.value])) {
+    if (SYS_TestFlag(g_Scenario9Flags, g_AreaHiddenFactoryPanelShowFlags[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 9;
         SELF(Actor)->header.step++;
     }

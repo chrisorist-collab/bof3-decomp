@@ -8,13 +8,13 @@ MATCH void Scene_ResetEventState(void) {
     u8  value;
 
     i                                = 0;
-    D_801448E8                       = 0;
-    D_801448EA[0]                    = SCENE_STEP_UPDATE_EVENT;
+    g_SaveData.unk_10[0]             = 0;
+    g_SceneStep[0]                   = SCENE_STEP_UPDATE_EVENT;
     g_SaveData.scene_event.mode      = SCENE_EVENT_NONE;
     g_SaveData.scene_event.step      = 0;
     g_SaveData.scene_event_timer     = 0;
     g_SaveData.scene_event.selection = 0;
-    D_801448E9                       = 0;
+    g_SaveData.unk_10[1]             = 0;
     D_801448F0                       = 0;
     do {
         index = i & BYTE_MASK;

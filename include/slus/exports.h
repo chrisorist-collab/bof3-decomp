@@ -131,8 +131,7 @@ extern u16 g_SndBGMCueLevel;
 
 /* D_80143F44 */
 extern u8 g_SysResetHoldFrames;
-FAKE_ALIAS_DECL(u8 D_801448D8);
-FAKE_ALIAS_DECL(s8 D_801448E9);
+FAKE_ALIAS_DECL(u8 g_SaveBlockBytes);
 /* D_801448EB */
 FAKE_ALIAS_DECL(s8 g_SceneEventMode);
 /* D_801448EC */
@@ -143,12 +142,12 @@ FAKE_ALIAS_DECL(u8 g_SceneEventSelection);
 FAKE_ALIAS_DECL(volatile u8 g_SndMono);
 /* D_80144952 */
 FAKE_ALIAS_DECL(u8 g_WindowStyle);
-FAKE_ALIAS_DECL(u8 D_80144955);
+FAKE_ALIAS_DECL(u8 g_BattlePanelOff);
 /* D_80144E98 */
 FAKE_ALIAS_DECL(u8 g_Scenario2Flags[SCENE_FLAG_ROW_BYTES]);
 /* 0x80145xxx: pad state, shared text buffer and field words. */
 /* g_SaveData.return_point.area_id as a scalar. */
-FAKE_ALIAS_DECL(u8 D_801454F2);
+FAKE_ALIAS_DECL(u8 g_WorldBannerState);
 struct AreaActorDef;
 /* D_801459F4 */
 FAKE_ALIAS_DECL(struct AreaActorDef* g_SceneActorDefs);
@@ -171,10 +170,10 @@ FAKE_ALIAS_DECL(s32 g_SysCardSoftwareIoEvent);
 FAKE_ALIAS_DECL(s32 g_SysCardSoftwareTimeoutEvent);
 /* D_80145E1C */
 FAKE_ALIAS_DECL(s32 g_SysCardSoftwareNewEvent);
-FAKE_ALIAS_DECL(u8 D_80144EA0[SCENE_FLAG_ROW_BYTES]);
-FAKE_ALIAS_DECL(u8 D_80144EA8[SCENE_FLAG_ROW_BYTES]);
-FAKE_ALIAS_DECL(u8 D_80144F5E);
-FAKE_ALIAS_DECL(u8 D_801454EC);
+FAKE_ALIAS_DECL(u8 g_Scenario3Flags[SCENE_FLAG_ROW_BYTES]);
+FAKE_ALIAS_DECL(u8 g_Scenario4Flags[SCENE_FLAG_ROW_BYTES]);
+FAKE_ALIAS_DECL(u8 g_PartyBattleOrderSlot1);
+FAKE_ALIAS_DECL(u8 g_FishingRank);
 /* D_801455C0 */
 FAKE_ALIAS_DECL(u16 g_FairyVisitedAreaId);
 /* D_801457A9 */
@@ -183,7 +182,6 @@ FAKE_ALIAS_DECL(u8 g_FairyRoomSubtypes[FAIRY_ROOM_BYTES]);
 FAKE_ALIAS_DECL(u8 g_FairyRoomStyles[FAIRY_ROOM_BYTES]);
 /* D_801457AB */
 FAKE_ALIAS_DECL(u8 g_FairyRoomLevels[FAIRY_ROOM_BYTES]);
-FAKE_ALIAS_DECL(u8 D_801457AB[FAIRY_ROOM_BYTES]);
 /* D_801457AC */
 FAKE_ALIAS_DECL(s32 g_FairyRoomTimers);
 /* D_801457E8 */

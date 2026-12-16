@@ -82,7 +82,7 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                 p++;
                 saved = p;
                 count = CHARACTER_NAME_LENGTH;
-                p     = (u8*)&D_80144967 + *p * PARTY_RECORD_STRIDE;
+                p     = (u8*)&g_CharNameStreamBase + *p * PARTY_RECORD_STRIDE;
                 HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY, *saved);
                 break;
             case STRING_COLOR:

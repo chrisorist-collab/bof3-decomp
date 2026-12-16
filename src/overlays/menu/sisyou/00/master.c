@@ -46,7 +46,7 @@ MATCH void Menu_UpdateMaster(void) {
 MATCH static void Master_Start(void) {
     s32 step;
 
-    if (SYS_TestFlag(D_8014554F, g_SceneEventSelection) != 0) {
+    if (SYS_TestFlag(g_MastersApprenticed, g_SceneEventSelection) != 0) {
         step = MASTER_STEP_LESSON;
     } else if (g_SceneEventSelection == MASTER_DEIS) {
         MESSAGE_START_WAIT(MASTER_MESSAGE_DEIS_UNAVAILABLE);
@@ -71,7 +71,7 @@ MATCH static void Master_UpdateGreeting(void) {
 /* FAKE: retail materializes the byte address at each read; the record member reuses one. */
 /* func_801D26C4 */
 MATCH static void Master_GreetingStart(void) {
-    SYS_SetFlag(D_8014554C, g_SceneEventSelection);
+    SYS_SetFlag(g_MastersMet, g_SceneEventSelection);
     MESSAGE_START_WAIT(s_MenuMasterMessageIds[g_SceneEventSelection]);
     g_MenuMasterSubStep++;
 }
@@ -83,7 +83,7 @@ MATCH static void Master_GreetingEnd(void) {
     if (g_GameRequest == GAME_REQUEST_MESSAGE) {
         return;
     }
-    SYS_SetFlag(D_8014554F, g_SceneEventState.selection);
+    SYS_SetFlag(g_MastersApprenticed, g_SceneEventState.selection);
     g_MenuMasterStep    = MASTER_STEP_ENROLL;
     g_MenuMasterSubStep = MASTER_GREETING_STEP_START;
 }

@@ -103,9 +103,9 @@ MATCH void Game_FishingUpdate(void) {
 /* func_801984E8 */
 MATCH void Game_FishingEnd(void) {
     RECT rect;
-    s32* ptr_503C = &D_8014503C;
+    u32* fishing_sessions = &g_FishingSessions;
 
-    *ptr_503C = *ptr_503C + 1;
+    *fishing_sessions = *fishing_sessions + 1;
     Fishing_SpawnFish();
     UI_ModeSet(UI_MODE_FADE_IN);
     Camera_Update();

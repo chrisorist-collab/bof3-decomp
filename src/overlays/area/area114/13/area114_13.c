@@ -79,7 +79,7 @@ MATCH static s32 Area_GrantFishermanRankReward(void) {
     s32 message;
     s32 result;
 
-    switch (D_801454EC) {
+    switch (g_FishingRank) {
         case 0:
         case 1:
         case 2:

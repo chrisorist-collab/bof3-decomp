@@ -661,11 +661,11 @@ MATCH void Battle_InitItemPanel(void) {
     panel->drawn_cursor = GAME_NONE;
     panel->type         = 2;
     panel->pos.vx       = -0xAA;
-    panel->group        = D_801454FD;
+    panel->group        = g_BattleItemCategory;
     panel->message_id   = 0;
     panel->pos.vy       = 0x3F;
-    panel->group_first  = D_801454FE;
-    panel->group_cursor = D_801454FF;
+    panel->group_first  = g_BattleItemPage;
+    panel->group_cursor = g_BattleItemCursor;
     panel += 3;
     panel->active = 0;
     panel->panel  = 8;

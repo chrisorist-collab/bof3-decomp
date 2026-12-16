@@ -51,7 +51,7 @@ MATCH void Area_SetCellCodeFromFlags(void) {
     u8* flags;
 
     if (g_GameArea.cell_type == 1) {
-        flags = D_80144EA0;
+        flags = g_Scenario3Flags;
         if (SYS_TestFlag(flags, 28) && !SYS_TestFlag(flags, 29)) {
             Area_CellSetCode(35, 79, 0x51);
         } else {

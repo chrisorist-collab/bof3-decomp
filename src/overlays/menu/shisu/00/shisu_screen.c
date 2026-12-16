@@ -106,17 +106,17 @@ MATCH void Shisu_End(void) {
         if (g_ShisuDishScore >= 0x33) {
             g_ScriptVars[3] = 2;
             if (g_ShisuDishScore < 0x5A) {
-                D_80144E5E = 0;
+                g_ShisuDishRank = 0;
             } else if (g_ShisuDishScore < 0x78) {
-                D_80144E5E = 1;
+                g_ShisuDishRank = 1;
             } else if (g_ShisuDishScore < 0x96) {
-                D_80144E5E = 2;
+                g_ShisuDishRank = 2;
             } else if (g_ShisuDishScore < 0xAA) {
-                D_80144E5E = 3;
+                g_ShisuDishRank = 3;
             } else if (g_ShisuDishScore < 0xB4) {
-                D_80144E5E = 4;
+                g_ShisuDishRank = 4;
             } else {
-                D_80144E5E = 5;
+                g_ShisuDishRank = 5;
             }
         } else {
             g_ScriptVars[3] = 1;
@@ -493,7 +493,7 @@ MATCH static void Shisu_ClosePanels(void) {
 
 /* func_801D1E60 */
 MATCH static s32 Shisu_GetToppingSize(void) {
-    u32 value = D_80144FF9;
+    u32 value = g_MackerelBestCatch;
 
     if (value < 0x26) {
         return 9;

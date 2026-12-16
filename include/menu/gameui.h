@@ -309,7 +309,7 @@ FAKE_ALIAS_DECL(u8 g_GameEntryMode);
 /* D_80145024 */
 /* D_80145024 */
 FAKE_ALIAS_DECL(u8 g_EmiLoadedCharacterIndex);
-FAKE_ALIAS_DECL(u8 D_80145025);
+FAKE_ALIAS_DECL(u8 g_SaveGameFlags);
 /* D_80145A54 */
 extern u16 g_GfxTransferDestParams[GFX_TRANSFER_PARAM_COUNT];
 FAKE_ALIAS_DECL(u16 D_80145A7C);

@@ -125,7 +125,7 @@ MATCH void UI_MessageRunScript(void) {
                 idx                                 = g_CharSlot[g_Game.members[0].chr.character_id];
                 loop                                = 0;
                 chan[MS_DELTA(flags, return_count)] = CHARACTER_NAME_LENGTH + 1;
-                CHAN_CURSOR(chan)                   = (u8*)&D_80144967 + idx * PARTY_RECORD_STRIDE;
+                CHAN_CURSOR(chan)                   = (u8*)&g_CharNameStreamBase + idx * PARTY_RECORD_STRIDE;
                 break;
             case STRING_INSERT:
                 loop              = 0;
@@ -135,7 +135,7 @@ MATCH void UI_MessageRunScript(void) {
                 CHAN_RETURN(chan)                   = next4;
                 idx                                 = *g_UIMessageState.cursor;
                 chan[MS_DELTA(flags, return_count)] = CHARACTER_NAME_LENGTH + 1;
-                CHAN_CURSOR(chan)                   = (u8*)&D_80144967 + idx * PARTY_RECORD_STRIDE;
+                CHAN_CURSOR(chan)                   = (u8*)&g_CharNameStreamBase + idx * PARTY_RECORD_STRIDE;
                 break;
             case STRING_STYLE:
                 entry_cursor                                           = MS_CURSOR_AT(s3, choice_mode);

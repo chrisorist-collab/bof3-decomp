@@ -18,8 +18,6 @@
 #define AREA_SPIN_SCALE_BASE                   8
 #define AREA_SPIN_FADE                         0
 
-FAKE_ALIAS_DECL(u8 D_80144F5B);
-FAKE_ALIAS_DECL(u8 D_80144F5C);
 FAKE_ALIAS_DECL(u8 D_80146110);
 extern PORT(const) Callback g_AreaParchSpinModeHandlers[AREA130_PARCH_SPIN_MODE_HANDLERS_COUNT];
 extern PORT(const) Callback g_AreaParchRingModeHandlers[AREA130_PARCH_RING_MODE_HANDLERS_COUNT];

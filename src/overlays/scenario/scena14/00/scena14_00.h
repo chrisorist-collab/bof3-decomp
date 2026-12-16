@@ -15,9 +15,9 @@ enum {
     SCENA14_EDEN_REPLY_ORDER_COUNT    = 4,
 };
 
-FAKE_ALIAS_DECL(u8 D_80144908[PARTY_SLOT_COUNT]);
+FAKE_ALIAS_DECL(u8 g_StashedPartyIds[PARTY_SLOT_COUNT]);
 
-FAKE_ALIAS_DECL(u8 D_80144F5F);
+FAKE_ALIAS_DECL(u8 g_PartyBattleOrderSlot2);
 
 /* kept: written as g_ScenarioState.flags_01, Scene_BeginManmoFight changes size and the image symbols move. */
 FAKE_ALIAS_DECL(u8 D_80146871);

@@ -500,7 +500,7 @@ MATCH void Scene_FindFourthKid(void* entity, void* flags) {
 
 /* func_801FC5A4 */
 MATCH static s32 Scene_EndHideSeek(void) {
-    if ((D_80144EA2 & 0xF) == 0xF) {
+    if ((g_Scenario3FlagByte2 & 0xF) == 0xF) {
         Game_SetScriptActive();
         g_ScenarioState.sub_step = 6;
         g_ScenarioState.timer    = 30;
@@ -757,11 +757,11 @@ MATCH void Scene_PromptBoumoreBurst(void) {
 MATCH void Party_ResetToRyuYoung(void) {
     EMI_PartyLoadArchives(CHAR_ID_RYU_YOUNG, CHAR_ID_NINA_YOUNG, CHAR_ID_GARR, EMI_FAMILY_PL);
     g_SaveData.party.order[PARTY_ORDER_FIELD][0]  = GAME_NONE;
-    D_80144F5B                                    = 255;
-    D_80144F5C                                    = 255;
+    g_PartyFieldOrderSlot1                        = 255;
+    g_PartyFieldOrderSlot2                        = 255;
     g_SaveData.party.order[PARTY_ORDER_BATTLE][0] = GAME_NONE;
-    D_80144F5E                                    = 255;
-    D_80144F5F                                    = 255;
+    g_PartyBattleOrderSlot1                       = 255;
+    g_PartyBattleOrderSlot2                       = 255;
     g_Game.party_size                             = 0;
     Party_MemberJoin(CHAR_ID_RYU_YOUNG);
 }

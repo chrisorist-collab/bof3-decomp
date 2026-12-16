@@ -152,7 +152,7 @@ MATCH void Area_SearchGive(void) {
     u8     actor_slot;
     u32*   spawn_count;
 
-    if (SYS_TestFlag(D_80144FC4, g_Actors[g_Game.current->status.field.slot].vars[2]) != 0) {
+    if (SYS_TestFlag(g_SearchSpotFlags, g_Actors[g_Game.current->status.field.slot].vars[2]) != 0) {
         UI_MessageRequest(MSG_SYSTEM_NOTHING_FOUND);
     } else {
         packed   = g_Actors[g_Game.current->status.field.slot].args[0];
@@ -163,9 +163,9 @@ MATCH void Area_SearchGive(void) {
             Game_RewardZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, (high & BYTE_MASK) * 0x28, SOURCE_SEARCH));
             current_type = g_Actors[g_Game.current->status.field.slot].vars[2];
             if (current_type != low) {
-                SYS_SetFlag(D_80144FC4, current_type);
+                SYS_SetFlag(g_SearchSpotFlags, current_type);
             }
-            D_80145038 += 1;
+            g_SearchSpotsFound += 1;
         } else {
             item  = Item_GetRecord(low, high & BYTE_MASK);
             index = 0;
@@ -180,12 +180,12 @@ MATCH void Area_SearchGive(void) {
                 BYTE_MASK) {
                 type = g_Actors[g_Game.current->status.field.slot].vars[2];
                 if (type != GAME_NONE) {
-                    SYS_SetFlag(D_80144FC4, type);
+                    SYS_SetFlag(g_SearchSpotFlags, type);
                 }
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 UI_MessageRequest(GAME_TEXT_SEARCH_FOUND);
                 /* Retail increments through a pointer here; a plain `+= 1` merges with the tail above. */
-                spawn_count = &D_80145038;
+                spawn_count = &g_SearchSpotsFound;
                 *spawn_count += 1;
             } else {
                 UI_MessageRequest(GAME_TEXT_SEARCH_NO_ROOM);

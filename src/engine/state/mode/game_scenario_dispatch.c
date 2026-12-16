@@ -58,7 +58,7 @@ MATCH static void Game_TickEmptyFairyRoomTimers(s32 key) {
     step    = 0;
     do {
         total = 0;
-        if ((g_FairyRooms[step] == key) && (D_801457AB[step] != 0)) {
+        if ((g_FairyRooms[step] == key) && (g_FairyRoomLevels[step] != 0)) {
             next  = outer + 1;
             inner = 0;
             do {
@@ -68,7 +68,7 @@ MATCH static void Game_TickEmptyFairyRoomTimers(s32 key) {
                 inner += FAIRY_JOB_STRIDE;
             } while (inner < FAIRY_JOB_COUNT * FAIRY_JOB_STRIDE);
             if (!(total & BYTE_MASK)) {
-                *(s32*)(counter + 0xED4) = *(s32*)((u8*)&D_801457AC + step) + 1;
+                *(s32*)(counter + 0xED4) = *(s32*)((u8*)&g_FairyRoomTimers + step) + 1;
             }
         }
         counter += 8;
@@ -95,7 +95,7 @@ MATCH void Game_UpdatePostBattleProgress(void) {
     u8* gate_byte_ptr;
 
     memcpy(selector_thresholds, s_FairyConstructionThresholds, sizeof(selector_thresholds));
-    input_bits  = D_8014554C;
+    input_bits  = g_MastersMet;
     party_state = PARTY_FAIRY_EVENT_BASE();
     if ((SYS_TestFlag(input_bits, 4U) != 0) && (SYS_TestFlag(input_bits + 3, 4U) == 0) &&
         (PARTY_FAIRY_EVENT_COUNTER(party_state) < 30U)) {
@@ -129,7 +129,7 @@ MATCH void Game_UpdatePostBattleProgress(void) {
                 if ((u8)selected_record_count != 0) {
                     *(u32*)counter_word = (*(u32*)counter_word + 1);
                     if ((bit_index == 246) || (bit_index == 249) || (bit_index == 252)) {
-                        counter_threshold = (s8)selector_thresholds[bit_index - 0xF6u] - D_801455C5;
+                        counter_threshold = (s8)selector_thresholds[bit_index - 0xF6u] - g_FairyJobSum;
                     } else {
                         counter_threshold = (s8)selector_thresholds[bit_index - 0xF6u] - counter_word[0x1E];
                     }
@@ -156,7 +156,7 @@ MATCH void Game_UpdatePostBattleProgress(void) {
             Game_TickEmptyFairyRoomTimers(0xB);
         }
     }
-    if ((SYS_TestFlag(g_SaveData.scene_event_flags, 245U) == 0) && (D_801455C4 >= 4U)) {
+    if ((SYS_TestFlag(g_SaveData.scene_event_flags, 245U) == 0) && (g_FairyCulture >= 4U)) {
         SYS_SetFlag(g_SaveData.scene_event_flags, 245U);
     }
 }

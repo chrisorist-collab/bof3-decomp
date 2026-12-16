@@ -1030,7 +1030,7 @@ MATCH s32 Area_LighthouseToggleSwitch(s32 x, s32 y) {
     u32 id1;
     u8* mode;
 
-    if (SYS_TestFlag(D_80144EB8, 0x2C) != 0) {
+    if (SYS_TestFlag(g_Scenario6Flags, 0x2C) != 0) {
         return 0;
     }
     i    = 0;

@@ -14,7 +14,7 @@
 #define AREA119_HUGE_SLUG_SPAWN_COORDS_COUNT         8
 #define AREA119_HUGE_SLUG_COLUMN_STEP_HANDLERS_COUNT 4
 
-FAKE_ALIAS_DECL(u8 D_80144ED0[SCENE_FLAG_ROW_BYTES]);
+FAKE_ALIAS_DECL(u8 g_Scenario9Flags[SCENE_FLAG_ROW_BYTES]);
 /* The per-cell byte-code table the map bundle publishes. */
 /* The area camera position words the route tests. */
 /* D_80146920 declared in sys/actor.h. */

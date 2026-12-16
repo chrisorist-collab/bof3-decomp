@@ -699,7 +699,7 @@ MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
     current = 0x7F;
     packed  = 0;
     for (i = 0; i < 0x11; i++) {
-        if (((D_8014554F[i >> 3] >> (i & 7)) & 1) != 0) {
+        if (((g_MastersApprenticed[i >> 3] >> (i & 7)) & 1) != 0) {
             if (task->v.rows.cursor == packed) {
                 first       = packed;
                 task->flags = i;

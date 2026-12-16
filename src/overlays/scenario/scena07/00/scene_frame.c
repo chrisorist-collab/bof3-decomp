@@ -1075,8 +1075,8 @@ MATCH static void Scene_DrawLightSphere(void) {
 
 /* func_801FA698 */
 MATCH void Scene_InitAngelChapter(void) {
-    D_80144EC0     = 0;
-    g_ScenarioMode = 1;
+    g_SaveData.scene_flag_rows[SCENARIO_ANGEL_TOWER][0] = 0;
+    g_ScenarioMode                                      = 1;
 }
 
 /* Sets up the scena07 areas on entry: scroll, tiles and the scene script each area starts with. */

@@ -102,9 +102,9 @@ typedef struct ShisuIngredients {
 ASSERT_OFFSET(ShisuIngredients, used, 0x04);
 ASSERT_SIZE(ShisuIngredients, 12);
 
-FAKE_ALIAS_DECL(s8 D_80144E5E);
+FAKE_ALIAS_DECL(s8 g_ShisuDishRank);
 
-FAKE_ALIAS_DECL(u8 D_80144FF9);
+FAKE_ALIAS_DECL(u8 g_MackerelBestCatch);
 FAKE_ALIAS_DECL(u8 D_8014839C);
 /* func_801D2308 */
 extern void             Shisu_DrawDishModel(void* record);

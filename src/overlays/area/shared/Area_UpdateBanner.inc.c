@@ -4,7 +4,7 @@
 MATCH void Area_Update(void) {
     Actor* work;
 
-    if (D_801454F2 == 2) {
+    if (g_WorldBannerState == 2) {
         SELF(Actor)->header.step = 3;
     }
 
@@ -31,7 +31,7 @@ MATCH void Area_SlideHUDBannerLeft(void) {
         work->header.step = 0;
     }
 
-    if (D_801454F2 != 2) {
+    if (g_WorldBannerState != 2) {
         mode              = 1;
         work              = SELF(Actor);
         work->header.step = mode;

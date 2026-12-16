@@ -8,7 +8,7 @@
 
 #define AREA056_SUB_STEP_HANDLERS_COUNT 3
 
-FAKE_ALIAS_DECL(u8 D_80144EA1);
+FAKE_ALIAS_DECL(u8 g_Scenario3FlagByte1);
 /* D_801F3898 */
 extern PORT(const) Callback g_AreaSubStepHandlers[AREA056_SUB_STEP_HANDLERS_COUNT];
 

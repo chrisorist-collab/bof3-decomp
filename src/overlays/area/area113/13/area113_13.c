@@ -17,7 +17,7 @@ MATCH void Area_AnswerGiottoFishingRank(void) {
 
     if (MENU_SELECTION_ARMED()) {
         request = 4;
-    } else if (D_801454EC < 6) {
+    } else if (g_FishingRank < 6) {
         request = 3;
     } else {
         request                  = 2;

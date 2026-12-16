@@ -18,7 +18,7 @@
 
 /* The game-overlay state bytes the cancel path resets. */
 
-FAKE_ALIAS_DECL(u8 D_80144EA9);
+FAKE_ALIAS_DECL(u8 g_Scenario4FlagByte1);
 
 /* The 4x4 cell palette Area_IsPuzzleSolved tests each cell's value against. */
 extern u8 g_AreaMomoTowerPuzzleGrid[AREA040_MOMO_TOWER_PUZZLE_GRID_ROWS][AREA040_MOMO_TOWER_PUZZLE_GRID_BYTES];

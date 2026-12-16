@@ -87,6 +87,8 @@ g_PartyY = { addr = 0x80143F80, type = "s32", size = 0x4, alias = true, field = 
 g_ScrollHeight = { addr = 0x80143F86, type = "s16", size = 0x2, alias = true, field = "g_ScrollActor.base.pos.z.part.integer", source = "Ground height under the party." }
 g_SpawnedActors = { addr = 0x80143FC8, type = "SpawnedActor", size = 0x910, source = "The actor slots." }
 g_SaveData = { addr = 0x801448D8, type = "SaveData", size = 0x10B0, source = "The save data." }
+g_SaveBlockBytes = { addr = 0x801448D8, type = "u8", alias = true, field = "g_SaveData", source = "Byte-pointer alias at the start of g_SaveData." }
+g_SceneStep = { addr = 0x801448EA, type = "s8", size = 0x1, alias = true, field = "g_SaveData.scene_step", source = "Alias of g_SaveData.scene_step." }
 g_SceneEventMode = { addr = 0x801448EB, type = "s8", size = 0x1, alias = true, field = "g_SaveData.scene_event.mode", source = "Current scene event." }
 g_SceneEventState = { addr = 0x801448EB, type = "SceneEventState", size = 0x3, alias = true, field = "g_SaveData.scene_event", source = "g_SceneEventMode at 0x801448EB as the live scene event: mode selects the g_SceneEvents handler, step advances inside it and selection is the entry it works on." }
 g_SceneEventStep = { addr = 0x801448EC, type = "s8", size = 0x1, alias = true, field = "g_SaveData.scene_event.step", source = "Fairy_EndCommuScene adds one to it, Fishing_ShowLocation steps it from 0 to 1, Scene_ClearEventState clears it" }
@@ -96,41 +98,85 @@ g_SaveAreaId = { addr = 0x801448FC, type = "u16", size = 0x2, alias = true, fiel
 g_SaveEntryFacing = { addr = 0x801448FF, type = "u8", size = 0x1, alias = true, field = "g_SaveData.entry_facing", source = "Facing of the party leader where the game was saved, restored by Game_NewGame." }
 g_SaveEntryX = { addr = 0x80144900, type = "u32", size = 0x4, alias = true, field = "g_SaveData.entry_x", source = "X position of the party where the game was saved, restored by Game_NewGame." }
 g_SaveEntryY = { addr = 0x80144904, type = "u32", size = 0x4, alias = true, field = "g_SaveData.entry_y", source = "Y position of the party where the game was saved, restored by Game_NewGame." }
+g_StashedPartyIds = { addr = 0x80144908, type = "u8", size = 0x3, alias = true, field = "g_SaveData.stashed_party_ids", source = "Alias of g_SaveData.stashed_party_ids." }
+g_StashedBattleIds = { addr = 0x8014490B, type = "u8", size = 0x3, alias = true, field = "g_SaveData.stashed_battle_ids", source = "Alias of g_SaveData.stashed_battle_ids." }
 g_MessageSpeed = { addr = 0x80144950, type = "s8", size = 0x1, alias = true, field = "g_SaveData.message_speed", source = "The message speed setting: UI_MessageRunScript indexes STEP_TABLE by it, and the settings screen cycles it through three speeds." }
 g_SndMono = { addr = 0x80144951, type = "u8", size = 0x1, alias = true, field = "g_SaveData.snd_mono", source = "SAVE_RunLoadVerify selects SsSetStereo for 0 and SsSetMono otherwise; SND_SetCDVolume halves the CD mix for nonzero" }
 g_WindowStyle = { addr = 0x80144952, type = "u8", size = 0x1, alias = true, field = "g_SaveData.window_style", source = "The last argument of UI_WindowDraw and Menu_DrawHeaderBar in the menu and battle overlays; SYS_StartFrontend zeroes it at boot; the head of the CharacterRoster view." }
 g_WindowClut = { addr = 0x80144953, type = "u8", size = 0x1, alias = true, field = "g_SaveData.window_clut", source = "The window colour setting: the menu screens pass it to Menu_DrawClutStrip, and the settings screen cycles it through four strips." }
+g_SndBGMMuted = { addr = 0x80144954, type = "u8", size = 0x1, alias = true, field = "g_SaveData.bgm_muted", source = "Alias of g_SaveData.bgm_muted." }
+g_BattlePanelOff = { addr = 0x80144955, type = "u8", size = 0x1, alias = true, field = "g_SaveData.battle_panel_off", source = "Alias of g_SaveData.battle_panel_off." }
 g_AutoRun = { addr = 0x80144956, type = "u8", size = 0x1, alias = true, field = "g_SaveData.auto_run", source = "Auto Run option: 1 walks by default and runs while the run button is held, 0 the reverse (Party_UpdateWalkSpeed, Area_SceneCameraUpdate; the option panel of func_801E26A8 lists it)" }
+g_CharNameStreamBase = { addr = 0x80144967, type = "u8", size = 0x1, alias = true, field = "g_SaveData.unk_7F[0x10]", source = "One-before-name cursor base for character name streams." }
 g_Characters = { addr = 0x80144968, type = "Character", size = 0x520, alias = true, field = "g_SaveData.characters", source = "The characters." }
+g_ShisuDishRank = { addr = 0x80144E5E, type = "s8", size = 0x1, alias = true, field = "g_SaveData.characters[7].abilities.skill[0]", source = "Shisu sushi dish rank stored in Whelp's first skill byte." }
 g_SceneFlagRows = { addr = 0x80144E88, type = "u8", size = 0xA0, alias = true, field = "g_SaveData.scene_flag_rows", source = "The scene flag rows of the save block (g_SaveData.scene_flag_rows): eight bytes of flag bits per scenario." }
+g_Scenario1Flags = { addr = 0x80144E90, type = "u8", size = 0x8, alias = true, field = "g_SaveData.scene_flag_rows[1]", source = "Scene flag row of scenario 1." }
 g_Scenario2Flags = { addr = 0x80144E98, type = "u8", size = 0x8, alias = true, field = "g_SaveData.scene_flag_rows[2]", source = "Scene flag words of scenario 2." }
+g_Scenario3Flags = { addr = 0x80144EA0, type = "u8", size = 0x8, alias = true, field = "g_SaveData.scene_flag_rows[3]", source = "Scene flag row of scenario 3." }
+g_Scenario3FlagByte1 = { addr = 0x80144EA1, type = "u8", size = 0x1, alias = true, field = "g_SaveData.scene_flag_rows[3][1]", source = "Byte 1 of scenario 3 scene flags." }
+g_Scenario3FlagByte2 = { addr = 0x80144EA2, type = "u8", size = 0x1, alias = true, field = "g_SaveData.scene_flag_rows[3][2]", source = "Byte 2 of scenario 3 scene flags." }
+g_Scenario4Flags = { addr = 0x80144EA8, type = "u8", size = 0x8, alias = true, field = "g_SaveData.scene_flag_rows[4]", source = "Scene flag row of scenario 4." }
+g_Scenario4FlagByte1 = { addr = 0x80144EA9, type = "u8", size = 0x1, alias = true, field = "g_SaveData.scene_flag_rows[4][1]", source = "Byte 1 of scenario 4 scene flags." }
+g_Scenario6Flags = { addr = 0x80144EB8, type = "u8", size = 0x8, alias = true, field = "g_SaveData.scene_flag_rows[6]", source = "Scene flag row of scenario 6." }
+g_Scenario9Flags = { addr = 0x80144ED0, type = "u8", size = 0x8, alias = true, field = "g_SaveData.scene_flag_rows[9]", source = "Scene flag row of scenario 9." }
+g_Scenario10FlagsWord = { addr = 0x80144ED8, type = "s32", alias = true, field = "g_SaveData.scene_flag_rows[10][0]", source = "Word alias of scenario 10 scene flags." }
+g_Scenario13Flags = { addr = 0x80144EF0, type = "u8", size = 0x8, alias = true, field = "g_SaveData.scene_flag_rows[13]", source = "Scene flag row of scenario 13." }
 g_SceneEventFlags = { addr = 0x80144F28, type = "u8", size = 0x28, alias = true, field = "g_SaveData.scene_event_flags", source = "Scene event flags." }
 g_Zenny = { addr = 0x80144F50, size = 0x4, alias = true, field = "g_SaveData.zenny", source = "Party_SpendZenny subtracts from it when the balance covers the price, Party_AddZenny adds to it and clamps it at 9999999, and every shop panel prints it as the money held" }
+g_DesertClock = { addr = 0x80144F54, type = "u16", size = 0x2, alias = true, field = "g_SaveData.desert.clock", source = "Alias of g_SaveData.desert.clock." }
+g_DesertDays = { addr = 0x80144F56, type = "u8", size = 0x1, alias = true, field = "g_SaveData.desert.days", source = "Alias of g_SaveData.desert.days." }
 g_PartyFormation = { addr = 0x80144F58, type = "u8", size = 0x1, alias = true, field = "g_SaveData.party.formation", source = "Party formation." }
 g_PartyMenuFlags = { addr = 0x80144F59, size = 0x1, alias = true, field = "g_SaveData.party.menu_flags", source = "Menu flags of the party: the master menu (emi/etc/sisyou/00 func_801D3A24) sets bit 3, 4 or 5 (1 << the character index of Teepo, Rei, Momo) with the first reward of the special master; the shop tests the same bits to enable the item classes 11, 13 and 14." }
 g_PartyFieldOrder = { addr = 0x80144F5A, type = "u8", size = 0x3, alias = true, field = "g_SaveData.party.order[0]", source = "Party order in the field." }
 g_PartyOrders = { addr = 0x80144F5A, type = "u8", size = 0x6, alias = true, field = "g_SaveData.party.order", source = "The field and battle party order rows, indexed by PartyOrder; each row holds character ids or FORMATION_SLOT_EMPTY." }
+g_PartyFieldOrderSlot1 = { addr = 0x80144F5B, type = "u8", size = 0x1, alias = true, field = "g_SaveData.party.order[0][1]", source = "Alias of g_SaveData.party.order[0][1]." }
+g_PartyFieldOrderSlot2 = { addr = 0x80144F5C, type = "u8", size = 0x1, alias = true, field = "g_SaveData.party.order[0][2]", source = "Alias of g_SaveData.party.order[0][2]." }
 g_PartyBattleOrder = { addr = 0x80144F5D, type = "u8", size = 0x3, alias = true, field = "g_SaveData.party.order[1]", source = "Party order in battle." }
+g_PartyBattleOrderSlot1 = { addr = 0x80144F5E, type = "u8", size = 0x1, alias = true, field = "g_SaveData.party.order[1][1]", source = "Alias of g_SaveData.party.order[1][1]." }
+g_PartyBattleOrderSlot2 = { addr = 0x80144F5F, type = "u8", size = 0x1, alias = true, field = "g_SaveData.party.order[1][2]", source = "Alias of g_SaveData.party.order[1][2]." }
+g_EncounteredEnemies = { addr = 0x80144F60, type = "u32", size = 0x20, alias = true, field = "g_SaveData.encountered_enemies", source = "Alias of g_SaveData.encountered_enemies." }
 g_LearnedAbilities = { addr = 0x80144F80, type = "u32", size = 0x20, alias = true, field = "g_SaveData.learned_abilities", source = "One bit per ability id, set once the party has learned it: the sisyou master lesson tests and sets it before Char_AbilityAdd, and battle/15 sets it when a party member learns an enemy skill." }
+g_LearnedAbilitiesWord5 = { addr = 0x80144F94, type = "u32", size = 0x4, alias = true, field = "g_SaveData.learned_abilities[5]", source = "Alias of g_SaveData.learned_abilities[5]." }
 g_IdentifiedEnemies = { addr = 0x80144FA0, size = 0x20, alias = true, field = "g_SaveData.identified_enemies", source = "One bit per enemy type byte (256 bits): Identify sets the bit of the targeted enemy and the identified test reads it." }
 g_PlayClock = { addr = 0x80144FC0, type = "GameClock", size = 0x4, alias = true, field = "g_SaveData.play_clock", source = "Play time." }
+g_SearchSpotFlags = { addr = 0x80144FC4, type = "u8", size = 0x20, alias = true, field = "g_SaveData.search_spot_flags", source = "Alias of g_SaveData.search_spot_flags." }
 g_FishingBestCatch = { addr = 0x80144FE4, size = 0x20, alias = true, field = "g_SaveData.fish_best_catch", source = "Best catch of each fish." }
+g_MackerelBestCatch = { addr = 0x80144FF9, type = "u8", size = 0x1, alias = true, field = "g_SaveData.fish_best_catch[21]", source = "Alias of g_SaveData.fish_best_catch[21]." }
+g_ChestFlags = { addr = 0x80145004, type = "u8", size = 0x20, alias = true, field = "g_SaveData.chest_flags", source = "Alias of g_SaveData.chest_flags." }
 g_EmiLoadedCharacterIndex = { addr = 0x80145024, type = "u8", size = 0x1, alias = true, field = "g_SaveData.emi_loaded_character_index", source = "Index of the last loaded EMI character." }
+g_SaveGameFlags = { addr = 0x80145025, type = "u8", size = 0x1, alias = true, field = "g_SaveData.game_flags", source = "Alias of g_SaveData.game_flags." }
 g_FishingEquipment = { addr = 0x80145026, type = "FishingEquipment", size = 0x3, alias = true, field = "g_SaveData.fishing_equipment", source = "The equipped lure, the lures held and the equipped rod; Item_Count counts them with the held accessories." }
 g_FishingLureQty = { addr = 0x80145027, alias = true, field = "g_SaveData.fishing_equipment.lure_count", source = "g_FishingEquipment.lure_count: the lures held." }
 g_FishingRod = { addr = 0x80145028, alias = true, field = "g_SaveData.fishing_equipment.rod_id", source = "g_FishingEquipment.rod_id: the equipped rod's accessory id." }
 g_SndBGMId = { addr = 0x80145029, type = "u8", size = 0x1, alias = true, field = "g_SaveData.snd_bgm_id", source = "Id of the background music being played." }
 g_BattleCount = { addr = 0x8014502C, type = "u32", size = 0x4, alias = true, field = "g_SaveData.battle_count", source = "Number of battles fought." }
+g_TotalZennyEarned = { addr = 0x80145030, type = "u32", size = 0x4, alias = true, field = "g_SaveData.total_zenny_earned", source = "Alias of g_SaveData.total_zenny_earned." }
+g_ChestsOpened = { addr = 0x80145034, type = "u32", size = 0x4, alias = true, field = "g_SaveData.chests_opened", source = "Alias of g_SaveData.chests_opened." }
+g_SearchSpotsFound = { addr = 0x80145038, type = "u32", size = 0x4, alias = true, field = "g_SaveData.search_spots_found", source = "Alias of g_SaveData.search_spots_found." }
+g_FishingSessions = { addr = 0x8014503C, type = "u32", size = 0x4, alias = true, field = "g_SaveData.fishing_sessions", source = "Alias of g_SaveData.fishing_sessions." }
 g_InventoryIds = { addr = 0x8014504C, size = 0x200, alias = true, field = "g_SaveData.inventory_ids", source = "Item ids of each inventory category." }
 g_InventoryCounts = { addr = 0x8014524C, size = 0x200, alias = true, field = "g_SaveData.inventory_counts", source = "Item counts of each inventory category." }
 g_VitalItemIds = { addr = 0x8014544C, size = 0x20, alias = true, field = "g_SaveData.vital_item_ids", source = "Item_VitalHas scans it for an id, Item_VitalAdd stores an id in a free entry and returns 0 when the table is full (32 entries)" }
 D_8014546C = { addr = 0x8014546C, type = "u8", size = 0x80, alias = true, field = "g_SaveData.ability_stock", source = "Ability stock slots, one byte each (SaveData.ability_stock, ABILITY_STOCK_SLOT_COUNT 128)." }
+g_FishingRank = { addr = 0x801454EC, type = "u8", size = 0x1, alias = true, field = "g_SaveData.fishing_rank", source = "Alias of g_SaveData.fishing_rank." }
+g_WorldBannerState = { addr = 0x801454F2, type = "u8", size = 0x1, alias = true, field = "g_SaveData.world_banner_state", source = "Alias of g_SaveData.world_banner_state." }
 g_MasterBattleStreak = { addr = 0x801454F3, type = "u8", size = 0x1, alias = true, field = "g_SaveData.master_battle_streak", source = "Alias of g_SaveData.master_battle_streak (Fahl 30-battle streak without inn rest)." }
+g_BattleItemCategory = { addr = 0x801454FD, type = "u8", size = 0x1, alias = true, field = "g_SaveData.battle_item_category", source = "Alias of g_SaveData.battle_item_category." }
+g_BattleItemPage = { addr = 0x801454FE, type = "u8", size = 0x1, alias = true, field = "g_SaveData.battle_item_page", source = "Alias of g_SaveData.battle_item_page." }
+g_BattleItemCursor = { addr = 0x801454FF, type = "u8", size = 0x1, alias = true, field = "g_SaveData.battle_item_cursor", source = "Alias of g_SaveData.battle_item_cursor." }
 g_BattleTargetRows = { addr = 0x80145500, type = "u8", size = 0x18, alias = true, field = "g_SaveData.battle_target_rows", source = "Gene selection rows of the battle." }
+g_GeneCombos = { addr = 0x80145518, type = "BattleSlot", size = 0x30, alias = true, field = "g_SaveData.gene_combos", source = "Alias of g_SaveData.gene_combos as 12 BattleSlot records." }
+g_MastersMet = { addr = 0x8014554C, type = "u8", size = 0x3, alias = true, field = "g_SaveData.masters_met", source = "Alias of g_SaveData.masters_met." }
+g_MastersApprenticed = { addr = 0x8014554F, type = "u8", size = 0x3, alias = true, field = "g_SaveData.masters_apprenticed", source = "Alias of g_SaveData.masters_apprenticed." }
 g_GameCelerityTimer = { addr = 0x80145554, size = 0x4, alias = true, field = "g_SaveData.celerity_timer", source = "Time during which celerity can not be used again." }
 g_GameBonebreakTimer = { addr = 0x80145558, size = 0x4, alias = true, field = "g_SaveData.bonebreak_timer", source = "Time during which bonebreak can not be used again." }
+g_SaveInputMasks = { addr = 0x80145594, type = "u16", size = 0x12, alias = true, field = "g_SaveData.input_masks", source = "Alias of g_SaveData.input_masks." }
 g_FairyVisitedAreaId = { addr = 0x801455C0, type = "u16", size = 0x2, alias = true, field = "g_SaveData.fairy_visited_area_id", source = "Highest fairy village area id already processed by Fairy_AddRooms." }
+g_FairyCulture = { addr = 0x801455C4, type = "u8", size = 0x1, alias = true, field = "g_SaveData.fairy_culture", source = "Alias of g_SaveData.fairy_culture." }
+g_FairyJobSum = { addr = 0x801455C5, type = "u8", size = 0x1, alias = true, field = "g_SaveData.fairy_job_sum", source = "Alias of g_SaveData.fairy_job_sum." }
 g_FairyBuildPowerTotal = { addr = 0x801455C6, type = "u8", size = 0x1, alias = true, field = "g_SaveData.fairy_job_target", source = "Summed build-job power written by Fairy_SumClearBuildPower." }
+g_FairyReturnArmed = { addr = 0x801455C7, type = "u8", size = 0x1, alias = true, field = "g_SaveData.fairy_return_armed", source = "Alias of g_SaveData.fairy_return_armed." }
 g_FairyJobs = { addr = 0x801455C8, type = "FairyJob", size = 0x1E0, alias = true, field = "g_SaveData.fairy_jobs", source = "Fairy village jobs." }
 g_FairyRooms = { addr = 0x801457A8, type = "u8", size = 0x40, alias = true, field = "g_SaveData.fairy_rooms", source = "Fairy village rooms." }
 g_FairyRoomSubtypes = { addr = 0x801457A9, type = "u8", alias = true, field = "g_SaveData.fairy_rooms[0][1]", source = "Subtype of each fairy village room." }

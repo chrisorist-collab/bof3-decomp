@@ -158,9 +158,9 @@ extern s32           g_SceneRayFifthEndX;
 extern s32           g_SceneRayFifthEndY;
 /* D_801FA358 */
 extern s32           g_SceneRayFifthEndZ;
-FAKE_ALIAS_DECL(u8 D_80144F5B);
-FAKE_ALIAS_DECL(u8 D_80144F5C);
-FAKE_ALIAS_DECL(u8 D_80144F5F);
+FAKE_ALIAS_DECL(u8 g_PartyFieldOrderSlot1);
+FAKE_ALIAS_DECL(u8 g_PartyFieldOrderSlot2);
+FAKE_ALIAS_DECL(u8 g_PartyBattleOrderSlot2);
 
 /* The spawned-actor row fields Scene_MomoTowerHandOver stamps: the flag byte, the type byte, the camera angle and the layer, one record each 0x74 bytes apart. */
 FAKE_ALIAS_DECL(u8 D_80143FC8[SCENA04_SPAWNED_ACTOR_BYTES]);

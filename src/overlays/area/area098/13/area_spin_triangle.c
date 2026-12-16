@@ -21,7 +21,7 @@ MATCH void Area_DeisBurstDrawShards(void) {
 /* func_801F59F4 */
 MATCH void Area_AnswerSetFlag9(void) {
     MESSAGE_REQUEST_CLEAR();
-    SYS_SetFlag(D_8014554C, 9);
+    SYS_SetFlag(g_MastersMet, 9);
     if (MENU_SELECTION_IDLE()) {
         g_ScriptVars[1] = 0;
     } else {

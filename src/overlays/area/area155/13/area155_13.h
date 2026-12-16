@@ -6,6 +6,6 @@
 
 #include "overlays/area/worlds/world04.h"
 
-FAKE_ALIAS_DECL(u8 D_80144EF0[SCENE_FLAG_ROW_BYTES]);
+FAKE_ALIAS_DECL(u8 g_Scenario13Flags[SCENE_FLAG_ROW_BYTES]);
 
 #endif

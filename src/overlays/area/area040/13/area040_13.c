@@ -99,7 +99,7 @@ MATCH static void Area_ChoiceSetGateFlag5(void) {
 MATCH static void Area_ChoiceSetGateFlag11(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
-        SYS_SetFlag(D_80144EA8, 11);
+        SYS_SetFlag(g_Scenario4Flags, 11);
         Area_GateUpdateCells();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
     }
@@ -109,7 +109,7 @@ MATCH static void Area_ChoiceSetGateFlag11(void) {
 MATCH static void Area_ChoiceSetGateFlag10(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
-        SYS_SetFlag(D_80144EA8, 10);
+        SYS_SetFlag(g_Scenario4Flags, 10);
         Area_GateUpdateCells();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
     }
@@ -119,7 +119,7 @@ MATCH static void Area_ChoiceSetGateFlag10(void) {
 MATCH static void Area_ChoiceSetGateFlag9(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
-        SYS_SetFlag(D_80144EA8, 9);
+        SYS_SetFlag(g_Scenario4Flags, 9);
         Area_GateUpdateCells();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
     }
@@ -129,7 +129,7 @@ MATCH static void Area_ChoiceSetGateFlag9(void) {
 MATCH static void Area_ChoiceSetGateFlag8(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
-        SYS_SetFlag(D_80144EA8, 8);
+        SYS_SetFlag(g_Scenario4Flags, 8);
         Area_GateUpdateCells();
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
     }
@@ -142,7 +142,7 @@ MATCH static s32 Area_GateUpdateCells(void) {
     s32 i;
     s32 j;
 
-    if ((D_80144EA9 & 0xF) == 5) {
+    if ((g_Scenario4FlagByte1 & 0xF) == 5) {
         i = 0;
         do {
             value = (i & BYTE_MASK) + 3;
@@ -467,7 +467,7 @@ MATCH static void Area_PuzzleInitCells(void) {
     u8  y;
     u8  x;
 
-    mode = &D_80144EA9;
+    mode = &g_Scenario4FlagByte1;
     if (g_GameCellType != 1) {
         *mode &= 0xF0;
         for (y = 0; y < 7; y++) {

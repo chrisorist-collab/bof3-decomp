@@ -78,7 +78,8 @@ MATCH void UI_MessageDrawScript(void) {
                     flags |= TEXT_STREAM_IN_SUB;
                     saved = p;
                     count = CHARACTER_NAME_LENGTH + 1;
-                    p     = (u8*)&D_80144967 + g_CharSlot[g_Game.members[0].chr.character_id] * PARTY_RECORD_STRIDE;
+                    p     = (u8*)&g_CharNameStreamBase +
+                            g_CharSlot[g_Game.members[0].chr.character_id] * PARTY_RECORD_STRIDE;
                     HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY,
                                      g_CharSlot[g_Game.members[0].chr.character_id]);
                     break;
@@ -87,7 +88,7 @@ MATCH void UI_MessageDrawScript(void) {
                     p++;
                     saved = p;
                     count = CHARACTER_NAME_LENGTH + 1;
-                    p     = (u8*)&D_80144967 + *p * PARTY_RECORD_STRIDE;
+                    p     = (u8*)&g_CharNameStreamBase + *p * PARTY_RECORD_STRIDE;
                     HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY, *saved);
                     break;
                 case STRING_COLOR:

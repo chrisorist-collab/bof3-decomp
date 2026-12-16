@@ -1977,7 +1977,7 @@ MATCH void Scene_RunZigVoyage(void) {
             if (g_ScriptVars[0] == 2) {
                 UI_ModeSet(UI_MODE_FADE_OUT);
                 for (i = 0; i < g_PartySize; i++) {
-                    D_80144908[i] = g_Game.members[i].chr.character_id;
+                    g_StashedPartyIds[i] = g_Game.members[i].chr.character_id;
                 }
                 g_ScenarioState.sub_step = 2;
             }
@@ -2073,7 +2073,7 @@ MATCH void Scene_RunZigVoyage(void) {
             g_GameEntryMode = GAME_NONE;
             Game_ClearScriptActive();
             if (SYS_TestFlag(g_SceneFlags, 0x1A)) {
-                SYS_SetFlag(D_8014554F, 9);
+                SYS_SetFlag(g_MastersApprenticed, 9);
             }
             Scene_RequestChapterAdvance();
             g_ScenarioState.step     = 0;
@@ -2638,7 +2638,7 @@ MATCH void Party_RestoreSavedMembers(void) {
     u8 slot;
 
     for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
-        ids[slot] = D_80144908[slot];
+        ids[slot] = g_StashedPartyIds[slot];
     }
     EMI_PartyLoadArchives(ids[0], ids[1], ids[2], EMI_FAMILY_PL);
     for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {

@@ -491,11 +491,11 @@ MATCH void Party_SwapToRyuReiNina(void) {
     u8 slot;
 
     for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
-        D_80144908[slot] = g_SaveData.party.order[PARTY_ORDER_FIELD][slot];
-        D_8014490B[slot] = g_SaveData.party.order[PARTY_ORDER_BATTLE][slot];
+        g_StashedPartyIds[slot]  = g_SaveData.party.order[PARTY_ORDER_FIELD][slot];
+        g_StashedBattleIds[slot] = g_SaveData.party.order[PARTY_ORDER_BATTLE][slot];
     }
     for (slot = 0; slot < 3; slot++) {
-        Party_MemberRemove(D_80144908[slot]);
+        Party_MemberRemove(g_StashedPartyIds[slot]);
     }
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, CHAR_ID_NINA_ADULT, EMI_FAMILY_PL);
     g_Game.party_size = 0;
@@ -516,7 +516,7 @@ MATCH void Party_RestoreSavedParty(void) {
     u8 slot;
 
     for (slot = 0; slot < 3; slot++) {
-        ids[slot] = D_80144908[slot];
+        ids[slot] = g_StashedPartyIds[slot];
     }
     EMI_PartyLoadArchives(ids[0], ids[1], ids[2], EMI_FAMILY_PL);
     g_Game.party_size = 0;

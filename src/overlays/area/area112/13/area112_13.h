@@ -28,7 +28,7 @@
 #define AREA_RELAY_SCRIPT_STREAM_BYTES             12
 
 /* The scenario flag byte the answer path tests. */
-FAKE_ALIAS_DECL(u8 D_80144EF0[SCENE_FLAG_ROW_BYTES]);
+FAKE_ALIAS_DECL(u8 g_Scenario13Flags[SCENE_FLAG_ROW_BYTES]);
 
 /* The battle record rows whose first byte is the slot tag. */
 

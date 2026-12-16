@@ -65,7 +65,7 @@ extern u8 g_AreaMomoTowerOutsideColumnFlags[AREA042_COLUMN_FLAGS_COUNT];
 void Area_LightColumnCopyFrame(s32 column);
 
 /* One bit per spawn-gate flag byte. */
-FAKE_ALIAS_DECL(u8 D_80144FC4[AREA042_SPAWN_GATE_FLAG_BYTES]);
+FAKE_ALIAS_DECL(u8 g_SearchSpotFlags[AREA042_SPAWN_GATE_FLAG_BYTES]);
 extern PORT(const) Callback g_AreaMomoTowerOutsideColumnStepHandlers[AREA042_COLUMN_STEP_HANDLERS_COUNT];
 /* D_801F534C */
 extern u8 g_AreaMomoTowerOutsideLightUpFrames[AREA042_LIGHT_FRAME_COUNT];

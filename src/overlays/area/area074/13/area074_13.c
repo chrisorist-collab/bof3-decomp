@@ -64,7 +64,7 @@ MATCH static void Area_AnswerMasterApprentice(void) {
 
     sel = g_UIMessageChoice;
     if (sel == 0) {
-        if (D_80144F94 & 0x20) {
+        if (g_LearnedAbilitiesWord5 & 0x20) {
             g_UIMessageState.request = MSG_AREA074_MASTER_ACCEPT_APPRENTICE;
             return;
         }

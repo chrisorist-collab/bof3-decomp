@@ -141,7 +141,7 @@ MATCH static void Area_SlideDrawTop(void) {
 /* Area_ToppleStart */
 /* func_801F31F0 */
 MATCH void Area_ToppleStart(void) {
-    if (SYS_TestFlag(D_80144EA0, 6)) {
+    if (SYS_TestFlag(g_Scenario3Flags, 6)) {
         SELF(Actor)->header.step = 6;
         SELF(Actor)->pos.x.fixed = -0x2940;
     } else {
@@ -158,7 +158,7 @@ MATCH void Area_ToppleStart(void) {
 /* Area_ToppleWait */
 /* func_801F3290 */
 MATCH void Area_ToppleWait(void) {
-    if (SYS_TestFlag(D_80144EA0, 5)) {
+    if (SYS_TestFlag(g_Scenario3Flags, 5)) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
     }
@@ -185,7 +185,7 @@ MATCH void Area_ToppleShake(void) {
 /* Area_ToppleWaitPush */
 /* func_801F338C */
 MATCH void Area_ToppleWaitPush(void) {
-    if (SYS_TestFlag(D_80144EA0, 6)) {
+    if (SYS_TestFlag(g_Scenario3Flags, 6)) {
         Actor* a = SELF(Actor);
         s32    x = a->pos.x.fixed;
 

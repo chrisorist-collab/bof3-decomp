@@ -1069,7 +1069,7 @@ MATCH void Party_SwapToWhelp(void) {
     for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
         if (g_Game.members[slot].chr.character_id != CHAR_ID_RYU_ADULT &&
             g_Game.members[slot].chr.character_id != CHAR_ID_REI) {
-            D_80144908[0] = g_Game.members[slot].chr.character_id;
+            g_StashedPartyIds[0] = g_Game.members[slot].chr.character_id;
         }
         ids[slot] = g_Game.members[slot].chr.character_id;
     }
@@ -1102,8 +1102,8 @@ MATCH void Party_JoinRyuNinaMomoYoung(void) {
     Party_MemberJoin(CHAR_ID_MOMO);
     Party_LoadPalettes();
     g_SaveData.party.order[PARTY_ORDER_BATTLE][0] = 7;
-    D_80144F5E                                    = 8;
-    D_80144F5F                                    = 5;
+    g_PartyBattleOrderSlot1                       = 8;
+    g_PartyBattleOrderSlot2                       = 5;
 }
 
 /* func_801FC020 */
@@ -1116,11 +1116,11 @@ MATCH void Scene_SetPartyRyuAdultGarrPeco(void) {
 
 /* func_801FC0C8 */
 MATCH void Party_JoinRyuReiSaved(void) {
-    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, *D_80144908, EMI_FAMILY_PL);
+    EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_REI, *g_StashedPartyIds, EMI_FAMILY_PL);
     g_Game.party_size = 0;
     Party_MemberJoin(CHAR_ID_RYU_ADULT);
     Party_MemberJoin(CHAR_ID_REI);
-    Party_MemberJoin(*D_80144908);
+    Party_MemberJoin(*g_StashedPartyIds);
     Party_LoadPalettes();
 }
 
@@ -1131,10 +1131,10 @@ MATCH void Party_SwapToRyuNinaRei(void) {
     FAKE_STACK_PADS(u8, 8);
 
     for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {
-        D_80144908[slot] = g_Game.members[slot].chr.character_id;
+        g_StashedPartyIds[slot] = g_Game.members[slot].chr.character_id;
     }
     for (slot = 0; slot < 3; slot++) {
-        Party_MemberRemove(D_80144908[slot]);
+        Party_MemberRemove(g_StashedPartyIds[slot]);
     }
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_NINA_ADULT, CHAR_ID_REI, EMI_FAMILY_PL);
     g_Game.party_size = 0;
@@ -1159,7 +1159,7 @@ MATCH void Party_JoinRyuReiSavedCompanion(void) {
     u8 character;
 
     for (slot = 0; slot < 3; slot++) {
-        character = D_80144908[slot];
+        character = g_StashedPartyIds[slot];
         if (character != CHAR_ID_RYU_ADULT && character != CHAR_ID_REI) {
             break;
         }

@@ -33,7 +33,7 @@
 /* D_800E4800, D_800E5500, D_800E5502 declared in area/area.h. */
 /* Main-RAM flag bank whose bit 0x2C gates the trigger search, and the scene mode byte
  * the trigger records are matched against. */
-FAKE_ALIAS_DECL(u8 D_80144EB8[SCENE_FLAG_ROW_BYTES]);
+FAKE_ALIAS_DECL(u8 g_Scenario6Flags[SCENE_FLAG_ROW_BYTES]);
 /* D_80146954 declared in sys/actor.h. */
 
 /* One of the 64 slots of AreaLighthouseTrailWork, 0x34 bytes each: the trail centre, its two

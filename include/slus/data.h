@@ -44,7 +44,7 @@ FAKE_ALIAS_DECL(u8 g_SaveEntryFacing);
 FAKE_ALIAS_DECL(u32 g_SaveEntryX);
 /* D_80144904 */
 FAKE_ALIAS_DECL(u32 g_SaveEntryY);
-FAKE_ALIAS_DECL(u8 D_80144954);
+FAKE_ALIAS_DECL(u8 g_SndBGMMuted);
 /* D_80144F28 */
 FAKE_ALIAS_DECL(u8 g_SceneEventFlags[SCENE_EVENT_FLAG_BYTES]);
 /* The battle order: one character id per party slot, FORMATION_SLOT_EMPTY for an empty one. */
@@ -52,8 +52,8 @@ FAKE_ALIAS_DECL(u8 g_SceneEventFlags[SCENE_EVENT_FLAG_BYTES]);
 FAKE_ALIAS_DECL(u8 g_PartyBattleOrder[PARTY_SLOT_COUNT]);
 /* One bit per ability id: set once a party member has learned the ability, from a master or by watching an enemy. */
 FAKE_ALIAS_DECL(u32 g_LearnedAbilities[BIT_ARRAY_WORDS(BYTE_VALUE_COUNT)]);
-FAKE_ALIAS_DECL(u8 D_8014554C[MASTER_FLAG_BYTES]);
-FAKE_ALIAS_DECL(u8 D_8014554F[MASTER_FLAG_BYTES]);
+FAKE_ALIAS_DECL(u8 g_MastersMet[MASTER_FLAG_BYTES]);
+FAKE_ALIAS_DECL(u8 g_MastersApprenticed[MASTER_FLAG_BYTES]);
 /* A unit that must re-read the cell after every store (etc/game/00) defines FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE before its first include. */
 #ifdef FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
 /* D_80145988 */

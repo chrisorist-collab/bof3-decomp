@@ -69,13 +69,12 @@ ASSERT_SIZE(PartySwapSlotFlags, 0x02);
 #define MENU_INVENTORY_COUNT_FORMAT_SIZE 8
 #define ETC_ALIAS_BYTE_SLOTS             1
 
-FAKE_ALIAS_DECL(s8 D_801448EA[ETC_ALIAS_BYTE_SLOTS]);
+FAKE_ALIAS_DECL(s8 g_SceneStep[ETC_ALIAS_BYTE_SLOTS]);
 /* The game state the overlay tests. */
-FAKE_ALIAS_DECL(u32 D_80145034); /* 0x80145034 */
-FAKE_ALIAS_DECL(u32 D_80145038);
-FAKE_ALIAS_DECL(u8 D_801455C3);
-FAKE_ALIAS_DECL(u8 D_801455C4);
-FAKE_ALIAS_DECL(u8 D_801455C5);
+FAKE_ALIAS_DECL(u32 g_ChestsOpened); /* 0x80145034 */
+FAKE_ALIAS_DECL(u32 g_SearchSpotsFound);
+FAKE_ALIAS_DECL(u8 g_FairyCulture);
+FAKE_ALIAS_DECL(u8 g_FairyJobSum);
 /* The fairy village rooms, eight bytes each. */
 /* D_801457A8 */
 FAKE_ALIAS_DECL(const u8 g_FairyRooms[FAIRY_ROOM_STRIDE_BYTES]);
@@ -231,8 +230,6 @@ void Fairy_RunCommu03Scene(void);
 void Fairy_RunCommu04Scene(void);
 /* func_801F228C */
 void Fairy_RunCommu05Scene(void);
-
-FAKE_ALIAS_DECL(s32 D_801457AC);
 
 FAKE_ALIAS_DECL(u8 D_8018E9A1);
 

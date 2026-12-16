@@ -378,7 +378,7 @@ MATCH u32 Battle_IsEnemyDefeated(u32 bit_index) {
     byte_offset = bit_index >> 5;
     byte_offset <<= 2;
     bit_mask = 1U << (bit_index & 0x1F);
-    flags    = *(u32*)(((u8*)D_80144F60 + byte_offset));
+    flags    = *(u32*)(((u8*)g_EncounteredEnemies + byte_offset));
     return (flags & bit_mask) != 0;
 }
 
@@ -390,7 +390,7 @@ MATCH void Battle_SetEnemyDefeated(u32 bit_index) {
 
     bit_index &= HALF_MASK;
     word_index = bit_index >> 5;
-    bit_words  = (u32*)D_80144F60;
+    bit_words  = (u32*)g_EncounteredEnemies;
     bit_words[word_index] |= (1U << (bit_index & 0x1F));
 }
 

@@ -160,7 +160,7 @@ MATCH void Scene_SeedLeadActor(s32 script_id){ACTOR_SEED_PARTY_SLOT(0, g_ScenePa
 
 /* func_801FD444 */
 MATCH void Scene_DispatchWoodsActor(Actor* record) {
-    g_SceneWoodsActorHandlers[record->callback_index](record, &D_80144E90);
+    g_SceneWoodsActorHandlers[record->callback_index](record, &g_Scenario1Flags);
 }
 
 /* func_801FD484 */

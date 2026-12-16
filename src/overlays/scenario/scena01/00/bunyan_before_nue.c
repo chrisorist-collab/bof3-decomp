@@ -13,7 +13,7 @@ MATCH void Scene_RunBunyanRaid(void) {
 
     switch (g_ScenarioState.sub_step) {
         case 0:
-            if (g_UIMessageState.request == 2 && (g_UIMessageState.flags & 2) && SYS_TestFlag(D_80145004, 4)) {
+            if (g_UIMessageState.request == 2 && (g_UIMessageState.flags & 2) && SYS_TestFlag(g_ChestFlags, 4)) {
                 Game_SetScriptActive();
                 g_ScriptVars[0]          = 5;
                 g_ScenarioState.sub_step = 1;

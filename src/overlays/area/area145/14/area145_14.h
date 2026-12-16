@@ -15,7 +15,7 @@
 #define AREA145_SUB_STEP_HANDLERS_COUNT                 2
 #define AREA145_PARTY_MEMBER_MESSAGES_COUNT             3
 #define AREA145_TRIGGERS_COUNT                          7
-FAKE_ALIAS_DECL(u8 D_80144EF0[SCENE_FLAG_ROW_BYTES]);
+FAKE_ALIAS_DECL(u8 g_Scenario13Flags[SCENE_FLAG_ROW_BYTES]);
 
 /* The actor row table and the per-actor 16-byte turn records. */
 

@@ -126,7 +126,7 @@ MATCH void Menu_BateFadeOutEnd(void) {
         g_MenuPhaseStep    = 1;
         g_MenuPhaseSubStep = 0;
         g_MenuPhaseState   = 0;
-        strncpy(D_80144DE4, g_BateWhelpName, 5);
+        strncpy((char*)g_SaveData.characters[CHAR_INDEX_WHELP].name, g_BateWhelpName, 5);
         return;
     }
     Menu_DrawClutStrip(g_SaveData.window_clut);

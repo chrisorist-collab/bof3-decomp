@@ -8,11 +8,11 @@ MATCH void Scene_RebuildRyuGarrParty(void) {
     slot      = 0;
     character = CHAR_ID_NINA_ADULT;
     for (; (u32)(slot & BYTE_MASK) < 3U; slot++) {
-        id = D_80144908[slot & BYTE_MASK];
+        id = g_StashedPartyIds[slot & BYTE_MASK];
         if (id != CHAR_ID_RYU_ADULT && id != CHAR_ID_GARR) {
             character = id;
         }
-        D_80144908[slot & BYTE_MASK] = 0;
+        g_StashedPartyIds[slot & BYTE_MASK] = 0;
     }
     EMI_PartyLoadArchives(CHAR_ID_RYU_ADULT, CHAR_ID_GARR, character & BYTE_MASK, EMI_FAMILY_PL);
     g_Game.party_size = 0;

@@ -180,7 +180,6 @@ extern NewGameStart g_NewGamePresets[SCENARIO_COUNT];
 extern u8           g_NewGameScenarioFlagRows[SCENARIO_COUNT][SCENE_FLAG_ROW_BYTES];
 /* D_801EC214 */
 extern u8           g_NewGameEventFlags[SCENARIO_COUNT][NEW_GAME_EVENT_FLAG_BYTES];
-FAKE_ALIAS_DECL(u8 D_801454FF);
 
 /* The start overlay's step counter at 0x80143B92. Menu_CampInit takes its address before the increment (lui/addiu of the base, then lhu/shu through it), so that unit needs the one-element table view. */
 typedef union CampMenuStepCounter {
@@ -275,7 +274,7 @@ typedef struct NameEntryLabels {
 
 ASSERT_SIZE(NameEntryLabels, 0x14);
 
-FAKE_ALIAS_DECL(u16 D_80145594[START_FAKE_ALIAS_SLOTS]);
+FAKE_ALIAS_DECL(u16 g_SaveInputMasks[START_FAKE_ALIAS_SLOTS]);
 
 FAKE_ALIAS_DECL(u8 D_8014849B);
 FAKE_ALIAS_DECL(s16 D_801484C0);

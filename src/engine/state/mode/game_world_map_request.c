@@ -30,7 +30,7 @@ MATCH bool Game_WorldMapRequest(void) {
         return 1;
     }
     if (pressed & PADselect) {
-        u8* counter = &D_801454F2;
+        u8* counter = &g_WorldBannerState;
 
         *counter += 1;
         if ((u8)*counter >= 3) {

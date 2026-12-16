@@ -23,7 +23,7 @@ MATCH u16 Area_FairyVillageDolphinReturnFromCell(s32 entry_x, s32 entry_y) {
     u8* flag;
 
     if ((u32)(FIX_INT(entry_x) - 65) < 4 && (u32)(FIX_INT(entry_y) - 20) < 4) {
-        flag = &D_801455C7;
+        flag = &g_FairyReturnArmed;
         if (*flag != 0) {
             *flag = 0;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 12));
@@ -31,7 +31,7 @@ MATCH u16 Area_FairyVillageDolphinReturnFromCell(s32 entry_x, s32 entry_y) {
                                    g_SaveData.return_point.y, FACING_DOWN_RIGHT);
         }
     } else {
-        D_801455C7 = 1;
+        g_FairyReturnArmed = 1;
     }
     return 0;
 }

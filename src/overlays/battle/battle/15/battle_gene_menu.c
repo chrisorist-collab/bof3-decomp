@@ -716,15 +716,15 @@ MATCH static bool Battle_CanPayRightGeneRow(void) {
     /* battle_15.h types the pair as volatile u16; the signed non-volatile view is
      * required (a volatile 16-bit load is not emitted as lh). */
     entry_index = LOH(g_UIPanelTasks[19].u.battle.cursor) + LOH(g_UIPanelTasks[19].u.battle.row_base);
-    if (D_80145518[entry_index].gate_03 == GAME_NONE) {
+    if (g_GeneCombos[entry_index].gate_03 == GAME_NONE) {
         return 0;
     }
-    sum     = g_GeneAPCosts[D_80145518[entry_index].slot_00];
-    slot_01 = D_80145518[entry_index].slot_01;
+    sum     = g_GeneAPCosts[g_GeneCombos[entry_index].slot_00];
+    slot_01 = g_GeneCombos[entry_index].slot_01;
     if (slot_01 != GAME_NONE) {
         sum += g_GeneAPCosts[slot_01];
     }
-    slot_02 = D_80145518[entry_index].slot_02;
+    slot_02 = g_GeneCombos[entry_index].slot_02;
     if (slot_02 != GAME_NONE) {
         sum += g_GeneAPCosts[slot_02];
     }
@@ -772,7 +772,7 @@ MATCH static void Battle_GeneRightListApply(void) {
     i                   = 0;
     do {
         entry_index = LOH(g_UIPanelTasks[19].u.battle.cursor) + g_UIPanelTasks[19].u.battle.row_base;
-        entry       = (u8*)&D_80145518[entry_index];
+        entry       = (u8*)&g_GeneCombos[entry_index];
         value       = entry[i & BYTE_MASK];
         if (value != GAME_NONE) {
             g_Battle.genes[i & BYTE_MASK] = value;
@@ -865,7 +865,7 @@ MATCH static void Battle_GeneEditPickRow(void) {
         return;
     }
     if (pad & g_InputMasks[BATTLE_INPUT_CONFIRM]) {
-        if (D_80145518[LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase].gate_03 == GAME_NONE) {
+        if (g_GeneCombos[LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase].gate_03 == GAME_NONE) {
             state = 4;
         } else {
             D_801463B4 = 0;
@@ -927,13 +927,13 @@ MATCH static void Battle_GeneEditConfirmPrompt(void) {
 MATCH static void Battle_GeneEditCopyRow(void) {
     u8* counter = &g_Battle.ui_mode;
 
-    D_80145518[LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase].slot_00 =
+    g_GeneCombos[LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase].slot_00 =
         g_BattleTargetRows[g_BattleTargetCursorCol + g_BattleGeneRowBase].slot_00;
-    D_80145518[LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase].slot_01 =
+    g_GeneCombos[LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase].slot_01 =
         g_BattleTargetRows[g_BattleTargetCursorCol + g_BattleGeneRowBase].slot_01;
-    D_80145518[LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase].slot_02 =
+    g_GeneCombos[LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase].slot_02 =
         g_BattleTargetRows[g_BattleTargetCursorCol + g_BattleGeneRowBase].slot_02;
-    D_80145518[LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase].gate_03 =
+    g_GeneCombos[LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase].gate_03 =
         g_BattleTargetRows[g_BattleTargetCursorCol + g_BattleGeneRowBase].gate_03;
     *counter = *counter + 1;
 }

@@ -21,7 +21,7 @@
 #define AREA_FACTORY_TRIGGER_BOX_COUNT                  1
 #define AREA_FACTORY_SWITCH_TRIGGER_BYTES               4
 
-FAKE_ALIAS_DECL(u8 D_80144ED0[SCENE_FLAG_ROW_BYTES]);
+FAKE_ALIAS_DECL(u8 g_Scenario9Flags[SCENE_FLAG_ROW_BYTES]);
 extern u8 g_AreaFactoryPulseShades[AREA118_FACTORY_PULSE_SHADES_BYTES];
 extern PORT(const) Callback g_AreaFactoryClockModeHandlers[AREA118_FACTORY_CLOCK_MODE_HANDLERS_COUNT];
 extern PORT(const) Callback g_AreaFactoryPulseModeHandlers[AREA118_FACTORY_PULSE_MODE_HANDLERS_COUNT];

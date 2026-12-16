@@ -66,5 +66,5 @@ MATCH s8 Game_FindAreaTrigger(u8* entry, u8 count, u16 x, u16 y) {
 
 /* func_801A7BF0 */
 MATCH void Game_UpdateScene(void) {
-    SYS_DISPATCH_BYTE(g_SceneStepHandlers, D_801448EA[0]);
+    SYS_DISPATCH_BYTE(g_SceneStepHandlers, g_SceneStep[0]);
 }

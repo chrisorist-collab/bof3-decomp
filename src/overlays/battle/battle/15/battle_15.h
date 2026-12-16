@@ -634,10 +634,10 @@ extern BattleGeneSlotState g_BattleGeneSlotStates[GENE_ID_COUNT]; /* Flag bytes 
 /* D_800B70B8 */
 extern u8                  g_BattleCommandGridScrollItems[BATTLE_COMMAND_GRID_SCROLL_COUNT];
 /* Playable-character records are byte-addressed; each typed record is 0xA4 bytes. */
-FAKE_ALIAS_DECL(volatile u32 D_80144F60[BESTIARY_FLAG_WORDS]);
-FAKE_ALIAS_DECL(u8 D_801454FD); /* plain: Battle_SelectItem stores it outside the volatile order */
-FAKE_ALIAS_DECL(volatile u8 D_801454FE);
-FAKE_ALIAS_DECL(volatile u8 D_801454FF);
+FAKE_ALIAS_DECL(volatile u32 g_EncounteredEnemies[BESTIARY_FLAG_WORDS]);
+FAKE_ALIAS_DECL(u8 g_BattleItemCategory); /* plain: Battle_SelectItem stores it outside the volatile order */
+FAKE_ALIAS_DECL(volatile u8 g_BattleItemPage);
+FAKE_ALIAS_DECL(volatile u8 g_BattleItemCursor);
 /* D_80145500 */
 /* D_80145FB4 and D_80145FB8 live in include/game/state.h. */
 /* FAKE: g_Battle.ui_step as a global of its own; the sites that use it match only with a separate symbol. */

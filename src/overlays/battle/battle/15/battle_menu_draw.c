@@ -504,7 +504,7 @@ MATCH static void Battle_DrawCommandList(void) {
     Battle_DrawTitledFrame(g_UIPanelCurrent->pos.vx, g_UIPanelCurrent->pos.vy, g_UIPanelCurrent->v.gauge.w,
                            g_UIPanelCurrent->v.gauge.h, 1);
     for (i = 0; (i & BYTE_MASK) < 12U; i++) {
-        g_BattleCommandGridScrollItems[i & BYTE_MASK] = D_80145518[i & BYTE_MASK].gate_03 + 1;
+        g_BattleCommandGridScrollItems[i & BYTE_MASK] = g_GeneCombos[i & BYTE_MASK].gate_03 + 1;
     }
     UI_ListDrawScrollbar(g_BattleCommandGridScrollItems, ((BattlePanelByteCells*)(void*)g_UIPanelCurrent)->scale,
                          (g_UIPanelCurrent->pos.vx + 128), (g_UIPanelCurrent->pos.vy + 24), 3,
@@ -512,14 +512,14 @@ MATCH static void Battle_DrawCommandList(void) {
     for (i = 0; (i & BYTE_MASK) < 3U; i++) {
         line   = i & BYTE_MASK;
         entry  = g_UIPanelCurrent->u.battle.row_base + line;
-        slot_a = D_80145518[entry].gate_03;
+        slot_a = g_GeneCombos[entry].gate_03;
         if (slot_a != GAME_NONE) {
-            slot_b = D_80145518[entry].slot_01;
-            sum    = g_GeneAPCosts[D_80145518[entry].slot_00];
+            slot_b = g_GeneCombos[entry].slot_01;
+            sum    = g_GeneAPCosts[g_GeneCombos[entry].slot_00];
             if (slot_b != GAME_NONE) {
                 sum += g_GeneAPCosts[slot_b];
             }
-            slot_c = D_80145518[entry].slot_02;
+            slot_c = g_GeneCombos[entry].slot_02;
             if (slot_c != GAME_NONE) {
                 sum += g_GeneAPCosts[slot_c];
             }
@@ -534,7 +534,7 @@ MATCH static void Battle_DrawCommandList(void) {
             UI_TextDrawString(
                 (g_UIPanelCurrent->pos.vx + 16), (g_UIPanelCurrent->pos.vy + line_y), clut, TEXT_LENGTH_MAX,
                 UI_MessageGetText(
-                    ((u8*)&g_DragonFormMessageIds)[D_80145518[g_UIPanelCurrent->u.battle.row_base + line].gate_03 &
+                    ((u8*)&g_DragonFormMessageIds)[g_GeneCombos[g_UIPanelCurrent->u.battle.row_base + line].gate_03 &
                                                    0x1F]));
             TEXT_Format(g_UITextFormatBuffer, g_BattleFormatAP, sum & BYTE_MASK);
             UI_TextDrawGlyphString((g_UIPanelCurrent->pos.vx + 88), (g_UIPanelCurrent->pos.vy + line_y), clut,

@@ -340,7 +340,7 @@ MATCH static s32 Area_EventBegin(void) {
         }
         for (i = 0; i < ACTOR_COUNT; i++) {
             if ((g_Actors[i].header.flags & ACTOR_FLAG_IN_USE) && g_Actors[i].vars[3] == 9 &&
-                (u8)(g_Actors[i].vars[2] - 0x5C) < 3 && SYS_TestFlag(D_80144FC4, g_SearchSpotPhase + 0x5C)) {
+                (u8)(g_Actors[i].vars[2] - 0x5C) < 3 && SYS_TestFlag(g_SearchSpotFlags, g_SearchSpotPhase + 0x5C)) {
                 SELF_SET(&g_Actors[i]);
                 Script_Select(1);
                 SELF_SET(g_CurrentActor);
@@ -501,7 +501,7 @@ MATCH static void Area_TowerInit(void) {
     if (g_GameArea.cell_type == 0) {
         if (!SYS_TestFlag(g_SaveData.scene_event_flags, 0x11)) {
             for (i = 0; i < 3; i++) {
-                if (!SYS_TestFlag(D_80144FC4, i + 0x5C)) {
+                if (!SYS_TestFlag(g_SearchSpotFlags, i + 0x5C)) {
                     g_SearchSpotPhase = i;
                     break;
                 }

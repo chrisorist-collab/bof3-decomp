@@ -26,7 +26,7 @@ MATCH void Battle_CommandGridIconStart(void) {
     slotp                             = SELF(PartyMember);
     work->pos.z.fixed                 = 0;
     pair                              = &g_UIPanelTasks[19].u.battle.row_base;
-    base                              = (u8*)D_80145518;
+    base                              = (u8*)g_GeneCombos;
     row                               = base + ((*pair + slotp->arg.count) * 4);
     slot                              = row[slotp->timer];
     if (slot != GAME_NONE) {

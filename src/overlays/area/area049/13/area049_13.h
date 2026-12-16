@@ -39,7 +39,7 @@ extern u8      g_AreaPlantShardFlags[AREA049_SHARD_FLAG_BYTES];
 /* The visible cell window per column: first row, first column, last row, last column. */
 extern u8          g_AreaPlantGlowBounds[AREA049_GLOW_SET_COUNT][AREA049_GLOW_BOUND_COUNT];
 extern AreaSprite* g_AreaPlantActiveSprite;
-FAKE_ALIAS_DECL(u8 D_80144ED0[SCENE_FLAG_ROW_BYTES]);
+FAKE_ALIAS_DECL(u8 g_Scenario9Flags[SCENE_FLAG_ROW_BYTES]);
 /* D_1F800034 viewed unsigned via SPAD_SCREEN_U16 in sys/scratchpad.h. */
 
 void Area_SparkUpdateMode(void);

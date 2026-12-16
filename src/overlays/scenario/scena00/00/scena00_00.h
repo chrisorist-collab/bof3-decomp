@@ -149,7 +149,7 @@ ASSERT_SIZE(SceneSampleEffect, 0x10E0);
 /* D_801448FF */
 /* D_80144900 */
 /* D_80144904 */
-#define GENE_COMBO_ROWS ((u8(*)[4])D_80145518)
+#define GENE_COMBO_ROWS ((u8(*)[4])g_GeneCombos)
 /* D_801468A4 and D_80147B28 declared in sys/actor.h. */
 /* D_801F6C04 */
 extern const RGBU8 g_SceneFuseLineColor;

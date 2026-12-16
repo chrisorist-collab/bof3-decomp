@@ -77,7 +77,7 @@ MATCH void Actor_SpawnSearchSpot(const volatile u8* data) {
     SELF(Actor)->mirror      = (SELF(Actor)->option_flags >> ACTOR_OPT_NO_SCRIPT_START) & 0x1;
 
     mode = SELF(Actor)->vars[2];
-    if ((D_80144FC4[mode >> 3] >> (mode & 0x7)) & 0x1) {
+    if ((g_SearchSpotFlags[mode >> 3] >> (mode & 0x7)) & 0x1) {
         if (data[0xC] & 0x1) {
             SELF(Actor)->header.flags = 0;
             return;

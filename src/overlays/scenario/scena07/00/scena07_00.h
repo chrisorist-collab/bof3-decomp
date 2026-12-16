@@ -49,7 +49,6 @@ enum {
 };
 
 /* D_800E4C1E declared in area/area.h. */
-FAKE_ALIAS_DECL(s8 D_80144EC0);
 /* D_801FDD48 */
 extern Callback g_SceneAreaTintSteps[SCENA07_AREA_TINT_STEPS_COUNT];
 /* D_801FDD50 */
@@ -243,7 +242,7 @@ extern u8 g_SceneSparkRisePlayed;
 
 /* D_801FDD14 */
 
-FAKE_ALIAS_DECL(u8 D_80144EB8[SCENA07_FLAG_ALIAS_BYTES]);
+FAKE_ALIAS_DECL(u8 g_Scenario6Flags[SCENA07_FLAG_ALIAS_BYTES]);
 FAKE_ALIAS_DECL(u16 D_80146258);
 /* D_801FDFA0 */
 extern u8       g_ScenePositions[SCENA07_POSITIONS_COUNT];

@@ -294,7 +294,7 @@ MATCH static u8 Area_ShardsDraw(void) {
 
 /* func_80117A74 */
 MATCH static void Area_DimPaletteStart(void) {
-    if (SYS_TestFlag(D_80144ED0, 62) != 0) {
+    if (SYS_TestFlag(g_Scenario9Flags, 62) != 0) {
         Area_DimPalette(0x40);
         Actor_Clear();
     }
@@ -303,7 +303,7 @@ MATCH static void Area_DimPaletteStart(void) {
 
 /* func_80117ACC */
 MATCH static void Area_DimPaletteFade(void) {
-    if (SYS_TestFlag(D_80144ED0, 62) != 0) {
+    if (SYS_TestFlag(g_Scenario9Flags, 62) != 0) {
         SELF(Actor)->timer++;
         Area_DimPalette(0x80 - (SELF(Actor)->timer >> 1));
         if (SELF(Actor)->timer >= 128) {
@@ -349,7 +349,7 @@ MATCH void Area_AdvanceActorStepOp(void) {
 MATCH static void Area_SpawnShardsOnFlag(void) {
     u32 slot;
 
-    if (SYS_TestFlag(D_80144ED0, g_AreaPlantShardFlags[COORD_INT(SELF(Actor)->pos.x)]) != 0) {
+    if (SYS_TestFlag(g_Scenario9Flags, g_AreaPlantShardFlags[COORD_INT(SELF(Actor)->pos.x)]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 10));
         slot = Actor_FindFreeSpawned() & BYTE_MASK;
         if (slot != GAME_NONE) {

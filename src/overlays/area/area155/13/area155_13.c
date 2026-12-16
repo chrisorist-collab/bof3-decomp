@@ -33,7 +33,7 @@ MATCH void Area_AnswerKombinatRobotGift(void) {
     } else {
         g_UIMessageState.request = MSG_AREA155_010;
     }
-    SYS_SetFlag(D_80144EF0, 1);
+    SYS_SetFlag(g_Scenario13Flags, 1);
 }
 
 u8 g_AreaExits[AREA155_EXITS_BYTES] = {

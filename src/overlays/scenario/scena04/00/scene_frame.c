@@ -541,7 +541,7 @@ MATCH void Scene_RunFrame(void) {
 
 /* func_801F8160 */
 MATCH static void Scene_InitTowerChapter(void) {
-    SCENE_INIT_CHAPTER_FLAGS(D_80144EA8[0]);
+    SCENE_INIT_CHAPTER_FLAGS(g_Scenario4Flags[0]);
 }
 
 /* Momo Tower First Floor: run the scene hand-over for area 0x28, then the area 0x2A, 0x30, 0x36 and 0x41 tail. */

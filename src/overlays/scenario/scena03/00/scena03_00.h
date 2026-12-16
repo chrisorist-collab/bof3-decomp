@@ -58,10 +58,10 @@ ASSERT_OFFSET(Scena03Quad, angle, 0x4C);
 ASSERT_OFFSET(Scena03Quad, length, 0x52);
 ASSERT_SIZE(Scena03Quad, 0x54);
 
-FAKE_ALIAS_DECL(u8 D_80144EA2);
-FAKE_ALIAS_DECL(u8 D_80144F5B);
-FAKE_ALIAS_DECL(u8 D_80144F5C);
-FAKE_ALIAS_DECL(u8 D_80144F5F);
+FAKE_ALIAS_DECL(u8 g_Scenario3FlagByte2);
+FAKE_ALIAS_DECL(u8 g_PartyFieldOrderSlot1);
+FAKE_ALIAS_DECL(u8 g_PartyFieldOrderSlot2);
+FAKE_ALIAS_DECL(u8 g_PartyBattleOrderSlot2);
 /* D_8014600E and D_801468E4 declared in game/state.h and sys/actor.h. */
 FAKE_ALIAS_DECL(s16 D_801492DA);
 /* D_801FCF24 */

@@ -6,6 +6,6 @@
 
 #include "overlays/area/worlds/world01.h"
 
-FAKE_ALIAS_DECL(u32 D_80144F94);
+FAKE_ALIAS_DECL(u32 g_LearnedAbilitiesWord5);
 
 #endif

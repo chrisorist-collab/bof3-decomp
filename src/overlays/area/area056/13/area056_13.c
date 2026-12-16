@@ -22,7 +22,7 @@ static inline void Area_ChoiceSetFlag(u32 flag_bit) {
         Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
     if (g_UIMessageChoice == 1) {
-        SYS_SetFlag(D_80144EA0, flag_bit);
+        SYS_SetFlag(g_Scenario3Flags, flag_bit);
     }
     if (g_UIMessageChoice != 2) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
@@ -56,7 +56,7 @@ MATCH static void Area_ChoiceSetFlag11(void) {
         Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
     if (g_UIMessageChoice == 0) {
-        SYS_SetFlag(D_80144EA0, 11);
+        SYS_SetFlag(g_Scenario3Flags, 11);
     }
     if (g_UIMessageChoice != 2) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
@@ -80,7 +80,7 @@ MATCH static void Area_ChoiceSetFlag13(void) {
         Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
     if (g_UIMessageChoice == 0) {
-        SYS_SetFlag(D_80144EA0, 13);
+        SYS_SetFlag(g_Scenario3Flags, 13);
     }
     if (g_UIMessageChoice != 2) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
@@ -99,7 +99,7 @@ MATCH static void Area_ChoiceSetFlag14(void) {
         Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
     if (g_UIMessageChoice == 1) {
-        SYS_SetFlag(D_80144EA0, 14);
+        SYS_SetFlag(g_Scenario3Flags, 14);
     }
     if (g_UIMessageChoice != 2) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x08));
@@ -160,7 +160,7 @@ MATCH static void Area_AnswerConfirmAllFlags(void) {
     }
 
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 8));
-    if ((D_80144EA1 & 0x7F) != 0x7F) {
+    if ((g_Scenario3FlagByte1 & 0x7F) != 0x7F) {
         return;
     }
 

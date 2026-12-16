@@ -826,7 +826,7 @@ typedef struct BattleSlot {
 ASSERT_SIZE(BattleSlot, 0x4);
 
 FAKE_ALIAS_DECL(BattleSlot g_BattleTargetRows[BATTLE_TARGET_SLOT_COUNT]);
-FAKE_ALIAS_DECL(BattleSlot D_80145518[GENE_COMBO_SLOT_COUNT]);
+FAKE_ALIAS_DECL(BattleSlot g_GeneCombos[GENE_COMBO_SLOT_COUNT]);
 FAKE_ALIAS_DECL(uptr D_801459E8);
 /* Pointer to the active animation-stream bank (area, battle or battle magic). */
 /* D_801459F0 */

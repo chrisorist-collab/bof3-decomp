@@ -14,9 +14,9 @@
 #define SCRATCH_COLUMN_STRIDE 0x18
 
 /* g_SaveData.desert.clock and .days, and g_SaveData.return_point.pending and .facing, as scalars. */
-FAKE_ALIAS_DECL(u16 D_80144F54);
-FAKE_ALIAS_DECL(u8 D_80144F56);
-FAKE_ALIAS_DECL(u8 D_801455C7);
+FAKE_ALIAS_DECL(u16 g_DesertClock);
+FAKE_ALIAS_DECL(u8 g_DesertDays);
+FAKE_ALIAS_DECL(u8 g_FairyReturnArmed);
 /* The battle record rows whose first byte is a slot tag. */
 /* The global state bytes the Fairy Village answer callbacks write. */
 /* D_801F2944 */

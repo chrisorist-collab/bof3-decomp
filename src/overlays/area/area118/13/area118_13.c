@@ -174,7 +174,7 @@ MATCH static void Area_FactoryGateStart(void) {
     SELF(Actor)->sort_key         = g_AreaFactoryGateHeights[entry];
     SELF(Actor)->screen_x         = g_AreaFactoryGateTileOffsets[entry];
     SELF(Actor)->screen_y         = 0;
-    if (!SYS_TestFlag(D_80144ED0, SELF(Actor)->param.value)) {
+    if (!SYS_TestFlag(g_Scenario9Flags, SELF(Actor)->param.value)) {
         (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] =
             0x52;
         (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + (SELF(Actor)->direction == FACING_UP_LEFT)) *
@@ -292,7 +292,7 @@ MATCH static void Area_FactoryGateRaise(void) {
 
 /* func_801F3748 */
 MATCH static void Area_FactoryGateClosed(void) {
-    if (SYS_TestFlag(D_80144ED0, SELF(Actor)->param.value)) {
+    if (SYS_TestFlag(g_Scenario9Flags, SELF(Actor)->param.value)) {
         (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] =
             0xA1;
         (g_AreaCellCodes + (COORD_INT(SELF(Actor)->pos.y) + (SELF(Actor)->direction == FACING_UP_LEFT)) *
@@ -457,7 +457,7 @@ MATCH static void Area_FactoryWallStart(void) {
     distance                      = Area_HeightSample(SELF(Actor)->pos.x.fixed, y);
     COORD_INT(SELF(Actor)->pos.z) = -distance / 2 - g_AreaFactoryWallHeights[SELF(Actor)->param.value];
     SELF(Actor)->param.value++;
-    if (SYS_TestFlag(D_80144ED0, g_AreaFactoryWallFlags[SELF(Actor)->param.value]) != 0) {
+    if (SYS_TestFlag(g_Scenario9Flags, g_AreaFactoryWallFlags[SELF(Actor)->param.value]) != 0) {
         SELF(Actor)->header.step++;
         Area_FactoryWallShine();
     } else {
@@ -470,7 +470,7 @@ MATCH static void Area_FactoryWallStart(void) {
 MATCH static void Area_FactoryWallShine(void) {
     u8* flags;
 
-    flags = D_80144ED0;
+    flags = g_Scenario9Flags;
     if (!SYS_TestFlag(flags, g_AreaFactoryWallFlags[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 9;
         SELF(Actor)->header.step++;
@@ -488,14 +488,14 @@ MATCH static void Area_FactoryWallSink(void) {
     }
     Area_FactoryDrawWall(0, 0x40);
     Area_FactoryDrawWall(SELF(Actor)->param.value +
-                             SYS_TestFlag(D_80144ED0, g_AreaFactoryGateFlags[SELF(Actor)->param.value]) * 4 + 1,
+                             SYS_TestFlag(g_Scenario9Flags, g_AreaFactoryGateFlags[SELF(Actor)->param.value]) * 4 + 1,
                          SELF(Actor)->timer << 3);
     Area_FactoryDrawWallLine();
 }
 
 /* func_801F43FC */
 MATCH static void Area_FactoryWallWaitSet(void) {
-    if (SYS_TestFlag(D_80144ED0, g_AreaFactoryWallFlags[SELF(Actor)->param.value])) {
+    if (SYS_TestFlag(g_Scenario9Flags, g_AreaFactoryWallFlags[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 9;
         SELF(Actor)->header.step++;
     }

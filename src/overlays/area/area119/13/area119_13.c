@@ -220,7 +220,7 @@ MATCH static void Area_HugeSlugSlideStart(void) {
     s16 screen_y_offset;
 
     SELF(Actor)->screen_y = 0;
-    if (SYS_TestFlag(D_80144ED0, 0x0F) == 0) {
+    if (SYS_TestFlag(g_Scenario9Flags, 0x0F) == 0) {
         bundle                                 = (u8*)AREA_MAP_BUNDLE;
         g_AreaCellCodes[bundle[0] * 62 + 0x41] = 0x52;
         g_AreaCellCodes[bundle[0] * 63 + 0x41] = 0x52;

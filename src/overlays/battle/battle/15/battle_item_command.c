@@ -137,9 +137,9 @@ MATCH static void Battle_SelectItem(void) {
         g_BattleChoicePhase                                                   = 1u;
         g_UICursorFrameActive                                                 = 0u;
         g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].record_type = 1u;
-        D_801454FD                                                            = g_UIPanelTasks[16].v.items.group;
-        D_801454FE                                                            = g_UIPanelTasks[16].v.items.first;
-        D_801454FF                                                            = g_UIPanelTasks[16].v.items.cursor;
+        g_BattleItemCategory                                                  = g_UIPanelTasks[16].v.items.group;
+        g_BattleItemPage                                                      = g_UIPanelTasks[16].v.items.first;
+        g_BattleItemCursor                                                    = g_UIPanelTasks[16].v.items.cursor;
         g_BattleMessageSlot->u.turn.command.type                              = BATTLE_COMMAND_EXAMINE;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_Battle.ui_step += 1u;
@@ -155,9 +155,9 @@ MATCH static void Battle_SelectItem(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
             return;
         }
-        D_801454FD = g_UIChoicePanelGroup;
-        D_801454FE = g_UIPanelTasks[16].v.items.first;
-        D_801454FF = g_UIPanelTasks[16].v.items.cursor;
+        g_BattleItemCategory = g_UIChoicePanelGroup;
+        g_BattleItemPage     = g_UIPanelTasks[16].v.items.first;
+        g_BattleItemCursor   = g_UIPanelTasks[16].v.items.cursor;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
         g_BattleChoicePhase   = 1u;
         g_UICursorFrameActive = 0u;

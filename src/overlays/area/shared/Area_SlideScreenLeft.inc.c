@@ -6,7 +6,7 @@ MATCH void Area_SlideScreenLeft(void) {
     Actor* work;
     s16    origin;
 
-    if (D_801454F2 != 2 && GAME_SCRIPT_ACTIVE() == 0) {
+    if (g_WorldBannerState != 2 && GAME_SCRIPT_ACTIVE() == 0) {
         work           = SELF(Actor);
         origin         = -0x30;
         work->screen_x = origin;

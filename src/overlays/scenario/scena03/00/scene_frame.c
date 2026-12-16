@@ -453,7 +453,7 @@ MATCH static void Scene_RayDrawLine(Scena03Line* line) {
 
 /* func_801F8DE4 */
 MATCH void Scene_InitWyndiaChapter(void) {
-    SCENE_INIT_CHAPTER_FLAGS(D_80144EA0[0]);
+    SCENE_INIT_CHAPTER_FLAGS(g_Scenario3Flags[0]);
 }
 
 /* func_801F8E00 */

@@ -11,7 +11,7 @@
     }                                                                                                                 \
     SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);          \
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 1, sizeof(DR_MODE));                         \
-    SET_CORNERS(SELF(Actor)->param.value + SYS_TestFlag(D_80144ED0, FLAGS[SELF(Actor)->param.value]) * 4 + 1,         \
+    SET_CORNERS(SELF(Actor)->param.value + SYS_TestFlag(g_Scenario9Flags, FLAGS[SELF(Actor)->param.value]) * 4 + 1,   \
                 AREA_CELL_HALF);                                                                                      \
     primitive = (POLY_F4*)g_GfxPrimCursor;                                                                            \
     SetPolyF4(primitive);                                                                                             \

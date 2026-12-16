@@ -40,8 +40,8 @@ MATCH void SYS_StartFrontend(void) {
     g_SndMono                             = 0;
     g_SaveData.window_style               = 0;
     g_SaveData.window_clut                = 0;
-    D_80144954                            = 0;
-    D_80144955                            = 0;
+    g_SndBGMMuted                         = 0;
+    g_BattlePanelOff                      = 0;
     g_SaveData.auto_run                   = 0;
     for (; i < 9U; i++) {
         word = *src;

@@ -258,11 +258,10 @@ extern volatile u8 D_80143F4B; /* 0x80143F4B */
 extern s8          D_80143F4E; /* 0x80143F4E */
 /* D_80143F86 */
 FAKE_ALIAS_DECL(s16 g_ScrollHeight); /* the exe declares it as an array; the scalar keeps these bytes */
-FAKE_ALIAS_DECL(s8 D_801448E8);      /* 0x801448E8 */
 FAKE_ALIAS_DECL(s16 D_801448F0);     /* 0x801448F0 */
-FAKE_ALIAS_DECL(u8 D_80144FC4[SEARCH_SPOT_FLAG_BYTES]); /* 0x80144FC4; per-slot spawn-gate flag bytes */
-FAKE_ALIAS_DECL(u8 D_80145004[CHEST_FLAG_BYTES]);       /* 0x80145004 */
-FAKE_ALIAS_DECL(s32 D_8014503C);                        /* 0x8014503C */
+FAKE_ALIAS_DECL(u8 g_SearchSpotFlags[SEARCH_SPOT_FLAG_BYTES]); /* 0x80144FC4; per-slot spawn-gate flag bytes */
+FAKE_ALIAS_DECL(u8 g_ChestFlags[CHEST_FLAG_BYTES]);            /* 0x80145004 */
+FAKE_ALIAS_DECL(u32 g_FishingSessions);                        /* 0x8014503C */
 /* D_80145E9B declared in game/state.h. */
 FAKE_ALIAS_DECL(u8 D_80145F00); /* 0x80145F00 */
 /* D_80145FB8 declared in game/state.h. */

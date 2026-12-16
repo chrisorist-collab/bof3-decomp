@@ -136,7 +136,7 @@ MATCH void Battle_UpdateCommandLabelPanel(void) {
 
 /* func_801E949C */
 MATCH void Battle_DrawCommandLabelPanel(void) {
-    if (D_80144955 == 0) {
+    if (g_BattlePanelOff == 0) {
         Battle_DrawCommandLabel(g_Battle.panel_slot);
     }
 }

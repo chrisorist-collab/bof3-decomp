@@ -118,12 +118,12 @@ MATCH void Actor_LeaderExamineChest(void) {
         sel = Actor_FindExamineRecord();
         Psx_ActorExamineNullOrContinue(sel, 1, &g_GameRequest, GAME_REQUEST_MESSAGE, &SELF(Actor)->header.step, 2,
                                        UI_MessageRequest);
-        marks    = (u8*)&D_80145004;
+        marks    = (u8*)&g_ChestFlags;
         marked   = SYS_TestFlag(marks, sel->key.chest.memory);
         resource = 1;
         if (marked == 0) {
             if (sel->key.chest.item_type == GAME_NONE) {
-                D_80145034 += 1;
+                g_ChestsOpened += 1;
                 if (sel->key.chest.memory != GAME_NONE) {
                     SYS_SetFlag(marks, sel->key.chest.memory);
                 }
@@ -142,8 +142,8 @@ MATCH void Actor_LeaderExamineChest(void) {
                     0) &
                 BYTE_MASK) {
                 if (sel->key.chest.memory != GAME_NONE) {
-                    SYS_SetFlag(D_80145004, sel->key.chest.memory);
-                    D_80145034 += 1;
+                    SYS_SetFlag(g_ChestFlags, sel->key.chest.memory);
+                    g_ChestsOpened += 1;
                 }
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
                 resource = 2;

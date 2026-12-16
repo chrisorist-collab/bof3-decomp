@@ -195,7 +195,7 @@ MATCH void SND_SeqPlay(u16 sep_slot, s32 sequence, s32 left_volume, s32 right_vo
 
     seq = sequence;
     SsSepStop(g_SelectionEffectVoices[sep_slot], seq);
-    if (D_80144954 == 0u) {
+    if (g_SndBGMMuted == 0u) {
         D_8018B418 = 0x1FFF;
         D_8018B41A = 0x1FFF;
         SsSepSetVol(g_SelectionEffectVoices[sep_slot], seq, left_volume, right_volume);
@@ -227,7 +227,7 @@ MATCH void SND_SeqSetVolume(s32 group, s16 sequence, s16 left_volume, s16 right_
 /* Starts the effect group's crescendo: while D_80144954 is clear it pins the SsSepVol pair to 0x7FF and forwards the group's s8 separator id with the caller's cue arguments to SsSepSetCrescendo. */
 /* func_8015D49C */
 MATCH void SND_SeqFadeIn(s32 group, s16 sequence, s16 volume, s32 time) {
-    if (D_80144954 != 0) {
+    if (g_SndBGMMuted != 0) {
         return;
     }
     D_8018B418 = 0x7FF;
@@ -238,7 +238,7 @@ MATCH void SND_SeqFadeIn(s32 group, s16 sequence, s16 volume, s32 time) {
 /* Starts the effect group's decrescendo: while D_80144954 is clear it pins the SsSepVol pair to 0x3FF and forwards the group's s8 separator id with the caller's cue arguments to SsSepSetDecrescendo. */
 /* func_8015D4F8 */
 MATCH void SND_StartDecrescendo(s32 group, s16 sequence, s16 volume, s32 time) {
-    if (D_80144954 != 0) {
+    if (g_SndBGMMuted != 0) {
         return;
     }
     D_8018B418 = 0x3FF;
@@ -249,7 +249,7 @@ MATCH void SND_StartDecrescendo(s32 group, s16 sequence, s16 volume, s32 time) {
 /* Ducks the selection effect. */
 /* func_8015D554 */
 MATCH void SND_SeqFadeOut(u32 effect_group, s32 effect_id, s32 cue_level, s32 cue_shape) {
-    if (D_80144954 == 0) {
+    if (g_SndBGMMuted == 0) {
         D_8018B418 = 0x1F;
         D_8018B41A = 0x1F;
         SsSepSetDecrescendo(g_SelectionEffectVoices[effect_group & HALF_MASK], effect_id, cue_level, cue_shape);

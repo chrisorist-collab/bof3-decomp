@@ -123,7 +123,7 @@ MATCH void Menu_StartSeedNewGame(u8 start) {
         }
     }
     for (i = 0; i < 0xC; i++) {
-        u8* p = &D_80145518[i].slot_00;
+        u8* p = &g_GeneCombos[i].slot_00;
         for (j = 0; j < 4; j++) {
             p[j] = 0xFF;
         }

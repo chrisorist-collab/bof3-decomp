@@ -26,7 +26,6 @@ FAKE_ALIAS_DECL(u8 g_MenuSelectValue);
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
-FAKE_ALIAS_DECL(char D_80144DE4[CHARACTER_NAME_LENGTH]);
 /* g_EmiOverlayHeader */
 /* D_801D0D80 */
 extern u8  g_SaveSlotLevelFormat[MENU_FORMAT_SHORT_SIZE];

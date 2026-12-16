@@ -453,7 +453,7 @@ MATCH void Scene_BeginLoanWeapon(void) {
     g_ScriptVars[1] = 0;
     g_ScriptVars[2] = 0;
     g_ScriptVars[3] = 0;
-    if (SYS_TestFlag(D_80144EB8, 34) == 0) {
+    if (SYS_TestFlag(g_Scenario6Flags, 34) == 0) {
         g_ScenarioState.sub_step = 0;
     } else {
         g_ScenarioState.sub_step = 0x14;
@@ -468,7 +468,7 @@ MATCH void Scene_BeginLoanArmor(void) {
     g_ScriptVars[1] = 0;
     g_ScriptVars[2] = 0;
     g_ScriptVars[3] = 0;
-    if (SYS_TestFlag(D_80144EB8, 35)) {
+    if (SYS_TestFlag(g_Scenario6Flags, 35)) {
         g_ScenarioState.sub_step = 0x14;
     } else {
         g_ScenarioState.sub_step = 0xA;

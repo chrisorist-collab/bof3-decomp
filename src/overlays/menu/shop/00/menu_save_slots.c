@@ -97,7 +97,7 @@ MATCH void SAVE_BuildSlotImage(void) {
     sum                   = 0;
     dest                  = (u8*)&SAVE_IMAGE;
     src                   = (u8*)&g_SaveData;
-    D_80145025            = (u8)g_Game.flags;
+    g_SaveGameFlags       = (u8)g_Game.flags;
     for (i = 0; i < SAVE_BLOCK_SIZE; i++) {
         *dest++ = *src;
         sum += *src++;

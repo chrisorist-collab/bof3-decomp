@@ -36,7 +36,7 @@
 #define AREA075_PRESS_TIMING_COLS     15
 #define AREA075_CORNER_AXES           3
 
-FAKE_ALIAS_DECL(s32 D_80144ED8);
+FAKE_ALIAS_DECL(s32 g_Scenario10FlagsWord);
 /* D_801F2C94 */
 extern const u8 g_AreaContestDistanceFormat[AREA075_DISTANCE_FORMAT_SIZE];
 /* D_801F4FD4 */
