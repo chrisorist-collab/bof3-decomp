@@ -1,6 +1,9 @@
 /* area088: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area088_13.h"
 
+#define AREA088_MODE_HANDLERS_COUNT       9
+#define AREA088_URKAN_TAPA_MAP_KEYS_COUNT 7
+
 /* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.inc.c"
 
@@ -189,14 +192,14 @@ MATCH static void Area_RunScreenMode(void) {
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"
 
 /* D_801F58DC */
-Callback g_AreaModeHandlers[9] = {
+Callback g_AreaModeHandlers[AREA088_MODE_HANDLERS_COUNT] = {
     Area_TrailStart,   Area_TrailRise,    Area_TrailHold,    Area_TrailFade,  Area_AdvanceMode,
     Area_AdvanceMode5, Area_AdvanceMode6, Area_AdvanceMode7, Area_ClearActor,
 };
 
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */
 /* D_801F5900 */
-WorldMapKey g_UrkanTapaMapKeys[7] = {
+WorldMapKey g_UrkanTapaMapKeys[AREA088_URKAN_TAPA_MAP_KEYS_COUNT] = {
     {0x0067, 0x04, 0x00},
     {0x004A, 0x05, 0x00},
     {0x0052, 0x0A, 0x00},

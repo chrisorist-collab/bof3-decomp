@@ -6,15 +6,23 @@
 
 #include "overlays/area/worlds/world02.h"
 
-extern u8  g_AreaRhapalaDockActorSelections[];
-extern u16 g_AreaRhapalaDockPickMessages[];
-extern u16 g_AreaRhapalaDockPromptMessages[];
-extern u16 g_AreaRhapalaDockFlag22Messages[];
+#define AREA094_RHAPALA_DOCK_ACTOR_SELECTIONS_BYTES         24
+#define AREA094_RHAPALA_DOCK_PICK_MESSAGES_COUNT            6
+#define AREA094_RHAPALA_DOCK_PROMPT_MESSAGES_COUNT          2
+#define AREA094_RHAPALA_DOCK_FLAG_22_MESSAGES_COUNT         2
+#define AREA094_RHAPALA_DOCK_FLAG_32_MESSAGES_COUNT         4
+#define AREA094_RHAPALA_DOCK_SLOT_0_TYPE_3_SELECTIONS_BYTES 8
+#define AREA094_RHAPALA_DOCK_SLOT_0_TYPE_4_SELECTIONS_BYTES 9
+
+extern u8  g_AreaRhapalaDockActorSelections[AREA094_RHAPALA_DOCK_ACTOR_SELECTIONS_BYTES];
+extern u16 g_AreaRhapalaDockPickMessages[AREA094_RHAPALA_DOCK_PICK_MESSAGES_COUNT];
+extern u16 g_AreaRhapalaDockPromptMessages[AREA094_RHAPALA_DOCK_PROMPT_MESSAGES_COUNT];
+extern u16 g_AreaRhapalaDockFlag22Messages[AREA094_RHAPALA_DOCK_FLAG_22_MESSAGES_COUNT];
 /* D_801F535C */
-extern u16 g_AreaRhapalaDockFlag32Messages[4];
+extern u16 g_AreaRhapalaDockFlag32Messages[AREA094_RHAPALA_DOCK_FLAG_32_MESSAGES_COUNT];
 /* D_801F5364 */
-extern u8  g_AreaRhapalaDockSlot0Type3Selections[8];
-extern u8  g_AreaRhapalaDockSlot0Type4Selections[];
+extern u8  g_AreaRhapalaDockSlot0Type3Selections[AREA094_RHAPALA_DOCK_SLOT_0_TYPE_3_SELECTIONS_BYTES];
+extern u8  g_AreaRhapalaDockSlot0Type4Selections[AREA094_RHAPALA_DOCK_SLOT_0_TYPE_4_SELECTIONS_BYTES];
 
 void Area_AnswerPickMessage(void);
 void Area_AnswerRhapalaPickMessage(void);

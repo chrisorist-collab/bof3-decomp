@@ -1,6 +1,15 @@
 /* area061: one source file; the bytes show no boundary inside this image. */
 #include "area061_13.h"
 
+#define AREA061_EXITS_BYTES         12
+#define AREA061_SETUP_STREAM_BYTES  32
+#define AREA061_SCRIPTS_COUNT       1
+#define AREA061_DEF_TARGET_0_COUNT  14
+#define AREA061_DEF_ROWS_COUNT      1
+#define AREA061_SETUP_CHAIN_0_BYTES 12
+#define AREA061_SETUP_LISTS_COUNT   1
+#define AREA061_STEPS_COUNT         5
+
 /* func_801F2C04 */
 MATCH static void Area_AnswerMasterApprenticeOffer(void) {
     s8 sel;
@@ -45,14 +54,14 @@ MATCH static s32 Area_StartMasterEvent(void) {
     return 0;
 }
 
-u8 g_AreaExits[12] = {45, 17, 16, 0, 0, 37, 0, 39, 1, 5, 4, 0};
+u8 g_AreaExits[AREA061_EXITS_BYTES] = {45, 17, 16, 0, 0, 37, 0, 39, 1, 5, 4, 0};
 
-u8 g_AreaSetupStream[32] = {183, 1, 16, 1, 18, 6,  0, 0,  0, 0, 0, 0, 255, 255, 16,  2,
-                            71,  0, 3,  3, 0,  18, 1, 16, 6, 0, 0, 8, 192, 0,   255, 0};
+u8 g_AreaSetupStream[AREA061_SETUP_STREAM_BYTES] = {183, 1, 16, 1, 18, 6,  0, 0,  0, 0, 0, 0, 255, 255, 16,  2,
+                                                    71,  0, 3,  3, 0,  18, 1, 16, 6, 0, 0, 8, 192, 0,   255, 0};
 
-void* g_AreaScripts[1] = {g_AreaScripts};
+void* g_AreaScripts[AREA061_SCRIPTS_COUNT] = {g_AreaScripts};
 
-PanelPiece g_AreaDefTarget0[14] = {
+PanelPiece g_AreaDefTarget0[AREA061_DEF_TARGET_0_COUNT] = {
     {3,
      {{-32, 112, -80}, {-32, -128, -80}, {32, 112, -80}, {32, -128, -80}},
      {0, 0, -ONE},
@@ -108,16 +117,17 @@ PanelPiece g_AreaDefTarget0[14] = {
      {0x6777, 0x6768, 0x5477, 0x5468}                                                                                    },
 };
 
-AreaDefRow g_AreaDefRows[1] = {
+AreaDefRow g_AreaDefRows[AREA061_DEF_ROWS_COUNT] = {
     {{14, 0, 1, 0}, g_AreaDefTarget0}
 };
 
-u8 g_AreaSetupChain0[12] = {208, 0, 255, 255, 208, 8, 128, 21, 255, 0, 0, 0};
+u8 g_AreaSetupChain0[AREA061_SETUP_CHAIN_0_BYTES] = {208, 0, 255, 255, 208, 8, 128, 21, 255, 0, 0, 0};
 
-u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
+u8* g_AreaSetupLists[AREA061_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
-Callback g_AreaSteps[5] = {Area_AnswerMasterApprenticeOffer, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
-                           Area_AnswerMasterComeBackStronger, Area_AnswerComeBackStronger};
+Callback g_AreaSteps[AREA061_STEPS_COUNT] = {Area_AnswerMasterApprenticeOffer, Area_AnswerMasterSubStep3,
+                                             Area_AnswerMasterSubStep5, Area_AnswerMasterComeBackStronger,
+                                             Area_AnswerComeBackStronger};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

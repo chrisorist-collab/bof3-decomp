@@ -1,8 +1,11 @@
+#define AREA080_POINT_COUNT  3
+#define AREA080_CAMERA_BYTES 32
+
 /* Projects the ring points around ring->center onto the screen. */
 /* func_801F30B0 (area080) */
 MATCH static void Area_ProjectRing(AreaRing* ring) {
-    s32 point[3];
-    u8  camera[32];
+    s32 point[AREA080_POINT_COUNT];
+    u8  camera[AREA080_CAMERA_BYTES];
     s32 angle;
     u8  i;
 

@@ -6,7 +6,10 @@
 
 #include "overlays/area/worlds/world01.h"
 
-extern Callback g_AreaEygnockRoadGlideModeHandlers[];
-extern s8       g_AreaEygnockRoadGlideStepOffsets[];
+#define AREA069_EYGNOCK_ROAD_GLIDE_MODE_HANDLERS_COUNT 2
+#define AREA069_EYGNOCK_ROAD_GLIDE_STEP_OFFSETS_BYTES  16
+
+extern Callback g_AreaEygnockRoadGlideModeHandlers[AREA069_EYGNOCK_ROAD_GLIDE_MODE_HANDLERS_COUNT];
+extern s8       g_AreaEygnockRoadGlideStepOffsets[AREA069_EYGNOCK_ROAD_GLIDE_STEP_OFFSETS_BYTES];
 
 #endif

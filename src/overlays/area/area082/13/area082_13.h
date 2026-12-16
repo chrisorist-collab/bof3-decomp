@@ -6,23 +6,29 @@
 
 #include "overlays/area/worlds/world02.h"
 
+#define AREA082_ANGEL_TOWER_RING_MODE_HANDLERS_COUNT  7
+#define AREA082_ANGEL_TOWER_SPARK_MODE_HANDLERS_COUNT 5
+#define AREA082_ANGEL_TOWER_SPIN_CORNERS_COUNT        4
+#define AREA082_ANGEL_TOWER_TRAIL_PROFILE_BYTES       68
+#define AREA082_ANGEL_TOWER_SKY_STEP_HANDLERS_COUNT   16
+
 /* The work-window byte offset, row stride and row count this overlay clears. */
-#define SCRATCH_COLUMN_OFFSET 0
-#define SCRATCH_COLUMN_STRIDE 0x14
-#define SCRATCH_COLUMN_COUNT  0x80
+#define SCRATCH_COLUMN_OFFSET                         0
+#define SCRATCH_COLUMN_STRIDE                         0x14
+#define SCRATCH_COLUMN_COUNT                          0x80
 
 /* D_801F5734 */
-extern Callback g_AreaAngelTowerRingModeHandlers[];
+extern Callback g_AreaAngelTowerRingModeHandlers[AREA082_ANGEL_TOWER_RING_MODE_HANDLERS_COUNT];
 /* D_801F5750 */
-extern Callback g_AreaAngelTowerSparkModeHandlers[];
+extern Callback g_AreaAngelTowerSparkModeHandlers[AREA082_ANGEL_TOWER_SPARK_MODE_HANDLERS_COUNT];
 
 /* One ring point: the x and y byte offsets from the effect origin. */
-extern Vec2S8 g_AreaAngelTowerSpinCorners[];
+extern Vec2S8 g_AreaAngelTowerSpinCorners[AREA082_ANGEL_TOWER_SPIN_CORNERS_COUNT];
 /* D_801F576C */
 #define AREA_ANGEL_TOWER_SPIN_STEP_COUNT 8
 extern Callback g_AreaAngelTowerSpinStepHandlers[AREA_ANGEL_TOWER_SPIN_STEP_COUNT];
 /* The same ring table's byte base: the spark effect reads its rows as s8 pairs. */
-extern s8       g_AreaAngelTowerTrailProfile[];
+extern s8       g_AreaAngelTowerTrailProfile[AREA082_ANGEL_TOWER_TRAIL_PROFILE_BYTES];
 
 u8 Area_StepSparks(void);
 
@@ -31,7 +37,7 @@ u8 Area_StepSparks(void);
 /* Set while the ramp reaches its end colour. */
 
 /* D_801F57D0 */
-extern Callback g_AreaAngelTowerSkyStepHandlers[];
+extern Callback g_AreaAngelTowerSkyStepHandlers[AREA082_ANGEL_TOWER_SKY_STEP_HANDLERS_COUNT];
 
 /* func_801F393C */
 void Area_AddSpark(void);

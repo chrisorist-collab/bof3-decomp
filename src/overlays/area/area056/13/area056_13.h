@@ -6,9 +6,11 @@
 
 #include "overlays/area/worlds/world01.h"
 
+#define AREA056_SUB_STEP_HANDLERS_COUNT 3
+
 FAKE_ALIAS_DECL(u8 D_80144EA1);
 /* D_801F3898 */
-extern Callback g_AreaSubStepHandlers[];
+extern Callback g_AreaSubStepHandlers[AREA056_SUB_STEP_HANDLERS_COUNT];
 
 void Area_AnswerSetCellPalette(void);
 void Area_CatacombsDropLand(void);

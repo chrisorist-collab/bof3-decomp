@@ -6,6 +6,8 @@
 
 #include "overlays/area/worlds/world02.h"
 
-extern u16 g_AreaContestOuterChoiceMessages[];
+#define AREA078_CONTEST_OUTER_CHOICE_MESSAGES_COUNT 2
+
+extern u16 g_AreaContestOuterChoiceMessages[AREA078_CONTEST_OUTER_CHOICE_MESSAGES_COUNT];
 
 #endif

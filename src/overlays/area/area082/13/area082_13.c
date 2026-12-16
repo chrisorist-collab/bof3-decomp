@@ -2,6 +2,12 @@
 #include "hooks/viewport.h"
 #include "area082_13.h"
 
+#define AREA082_FROM_COUNT   2
+#define AREA082_TO_COUNT     2
+#define AREA082_POS_COUNT    3
+#define AREA082_POINT_COUNT  3
+#define AREA082_CAMERA_BYTES 48
+
 static void Area_AngelTowerRingDraw(void);
 
 static void Area_AngelTowerSparkDraw(void);
@@ -90,9 +96,9 @@ MATCH static void Area_AngelTowerRingShrink(void) {
 
 /* func_801F2DE4 */
 MATCH static void Area_AngelTowerRingAim(void) {
-    DVECTOR from[2];
-    DVECTOR to[2];
-    s32     pos[3];
+    DVECTOR from[AREA082_FROM_COUNT];
+    DVECTOR to[AREA082_TO_COUNT];
+    s32     pos[AREA082_POS_COUNT];
     MATRIX  matrix;
 
     SELF(Actor)->script_section -= 1;
@@ -229,9 +235,9 @@ MATCH static void Area_AngelTowerSparkDraw(void) {
     DVECTOR  last_outer;
     DVECTOR  inner;
     DVECTOR  outer;
-    s32      point[3];
+    s32      point[AREA082_POINT_COUNT];
     MATRIX   matrix;
-    u8       camera[48];
+    u8       camera[AREA082_CAMERA_BYTES];
     POLY_G4* prim;
     s32      angle;
     s32      shade;
@@ -978,16 +984,16 @@ MATCH void Area_ShowEntryDenied(void) {
 }
 
 /* D_801F5734 */
-Callback g_AreaAngelTowerRingModeHandlers[7] = {
+Callback g_AreaAngelTowerRingModeHandlers[AREA082_ANGEL_TOWER_RING_MODE_HANDLERS_COUNT] = {
     Area_AngelTowerRingStart,  Area_AngelTowerRingGrow, Area_AngelTowerRingWait, Area_AngelTowerRingRise,
     Area_AngelTowerRingShrink, Area_AngelTowerRingAim,  Area_AngelTowerRingFall};
 /* D_801F5750 */
-Callback g_AreaAngelTowerSparkModeHandlers[5] = {Area_AngelTowerSparkStart, Area_AngelTowerSparkRise,
-                                                 Area_AngelTowerSparkEmit, Area_AngelTowerSparkSettle,
-                                                 Area_AngelTowerSparkShrink};
+Callback g_AreaAngelTowerSparkModeHandlers[AREA082_ANGEL_TOWER_SPARK_MODE_HANDLERS_COUNT] = {
+    Area_AngelTowerSparkStart, Area_AngelTowerSparkRise, Area_AngelTowerSparkEmit, Area_AngelTowerSparkSettle,
+    Area_AngelTowerSparkShrink};
 
 /* D_801F5764 */
-Vec2S8 g_AreaAngelTowerSpinCorners[4] = {
+Vec2S8 g_AreaAngelTowerSpinCorners[AREA082_ANGEL_TOWER_SPIN_CORNERS_COUNT] = {
     {-1, -1},
     {1,  -1},
     {1,  1 },

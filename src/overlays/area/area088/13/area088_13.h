@@ -65,7 +65,6 @@ extern WorldMapMarker g_UrkanTapaMapHUDMarkers[AREA_HUD_MARKER_COUNT];
 
 /* D_800E4B3E declared in area/area.h. */
 /* g_SceneEventState.step read unsigned: Fishing_ShowLocation steps it with a byte load. */
-FAKE_ALIAS_DECL(u8 g_SceneEventStep_u8[]);
 /* Key rows: column 0 is matched against g_GameEntryAreaId; column g_ScenarioState is the message Fishing_ShowLocation
  * starts. */
 extern u16                  g_UrkanTapaMapRegionMessages[AREA088_REGION_ROW_COUNT][AREA088_REGION_COL_COUNT];

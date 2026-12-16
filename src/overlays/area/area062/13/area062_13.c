@@ -2,6 +2,15 @@
 #include "area062_13.h"
 #include "hooks/mods.h"
 
+#define AREA062_EXITS_BYTES        36
+#define AREA062_UNK_2_C_BYTES      8
+#define AREA062_SETUP_STREAM_BYTES 96
+#define AREA062_SCRIPT_0_BYTES     4
+#define AREA062_SCRIPT_1_BYTES     36
+#define AREA062_SCRIPT_2_BYTES     20
+#define AREA062_SCRIPTS_COUNT      3
+#define AREA062_AREA_SCRIPTS_COUNT 1
+
 /* func_801F2C04 */
 MATCH static void Area_StartPecoEvent(void) {
     Actor* actor;
@@ -64,27 +73,27 @@ MATCH void Area_RunFlowerJewelEvent(void) {
     }
 }
 
-u8 g_AreaExits[36] = {29,  20, 62, 0, 0, 76, 128, 7,  1,  2, 7, 0,  77, 6,  62, 0, 0, 30,
-                      128, 20, 1,  4, 3, 0,  27,  42, 45, 0, 0, 49, 0,  55, 0,  6, 4, 0};
+u8 g_AreaExits[AREA062_EXITS_BYTES] = {29,  20, 62, 0, 0, 76, 128, 7,  1,  2, 7, 0,  77, 6,  62, 0, 0, 30,
+                                       128, 20, 1,  4, 3, 0,  27,  42, 45, 0, 0, 49, 0,  55, 0,  6, 4, 0};
 
-u8 g_AreaUnk2C[8] = {65, 3, 135, 2, 103, 8, 0, 0};
+u8 g_AreaUnk2C[AREA062_UNK_2_C_BYTES] = {65, 3, 135, 2, 103, 8, 0, 0};
 
-u8 g_AreaSetupStream[96] = {240, 8,   0,   241, 12, 104, 0, 2,  208, 0, 1,  1, 0,  25,  0,   27, 4,  2,   0,   73,
-                            255, 255, 1,   3,   2,  201, 0, 1,  1,   0, 25, 0, 27, 4,   2,   0,  72, 255, 255, 2,
-                            254, 254, 240, 8,   1,  17,  1, 80, 0,   1, 1,  0, 66, 0,   13,  6,  0,  0,   88,  0,
-                            0,   17,  1,   81,  0,  1,   1, 0,  71,  5, 4,  6, 0,  0,   88,  0,  1,  18,  1,   78,
-                            0,   1,   1,   0,   72, 0,   3, 6,  0,   0, 72, 0, 2,  254, 255, 0};
+u8 g_AreaSetupStream[AREA062_SETUP_STREAM_BYTES] = {
+    240, 8,   0,  241, 12, 104, 0,  2,  208, 0, 1,  1, 0,  25,  0,   27, 4,   2,   0,   73, 255, 255, 1,   3,
+    2,   201, 0,  1,   1,  0,   25, 0,  27,  4, 2,  0, 72, 255, 255, 2,  254, 254, 240, 8,  1,   17,  1,   80,
+    0,   1,   1,  0,   66, 0,   13, 6,  0,   0, 88, 0, 0,  17,  1,   81, 0,   1,   1,   0,  71,  5,   4,   6,
+    0,   0,   88, 0,   1,  18,  1,  78, 0,   1, 1,  0, 72, 0,   3,   6,  0,   0,   72,  0,  2,   254, 255, 0};
 
-u8 g_AreaScript0[4] = {255, 0, 0, 0};
+u8 g_AreaScript0[AREA062_SCRIPT_0_BYTES] = {255, 0, 0, 0};
 
-u8 g_AreaScript1[36] = {202, 0,   255, 201, 1, 244, 8, 0, 0, 235, 14,  1, 0,   0, 233, 0,   0, 0,
-                        0,   248, 0,   255, 0, 233, 0, 0, 0, 40,  248, 0, 255, 0, 162, 230, 0, 0};
+u8 g_AreaScript1[AREA062_SCRIPT_1_BYTES] = {202, 0,   255, 201, 1, 244, 8, 0, 0, 235, 14,  1, 0,   0, 233, 0,   0, 0,
+                                            0,   248, 0,   255, 0, 233, 0, 0, 0, 40,  248, 0, 255, 0, 162, 230, 0, 0};
 
-u8 g_AreaScript2[20] = {160, 0, 244, 8, 0, 0, 161, 10, 14, 1, 0, 1, 232, 5, 250, 5, 20, 8, 0, 230};
+u8 g_AreaScript2[AREA062_SCRIPT_2_BYTES] = {160, 0, 244, 8, 0, 0, 161, 10, 14, 1, 0, 1, 232, 5, 250, 5, 20, 8, 0, 230};
 
-u8* g_AreaScripts[3] = {g_AreaScript0, g_AreaScript1, g_AreaScript2};
+u8* g_AreaScripts[AREA062_SCRIPTS_COUNT] = {g_AreaScript0, g_AreaScript1, g_AreaScript2};
 
-Callback g_AreaAreaScripts[1] = {Area_StartPecoEvent};
+Callback g_AreaAreaScripts[AREA062_AREA_SCRIPTS_COUNT] = {Area_StartPecoEvent};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

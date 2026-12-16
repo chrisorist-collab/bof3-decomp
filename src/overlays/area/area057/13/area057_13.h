@@ -6,8 +6,11 @@
 
 #include "overlays/area/worlds/world01.h"
 
-extern u8 g_AreaRhapalaEntranceActorSlot0Selections[];
-extern u8 g_AreaRhapalaEntranceActorSlot0AltSelections[];
+#define AREA057_RHAPALA_ENTRANCE_ACTOR_SLOT_0_SELECTIONS_BYTES     8
+#define AREA057_RHAPALA_ENTRANCE_ACTOR_SLOT_0_ALT_SELECTIONS_BYTES 7
+
+extern u8 g_AreaRhapalaEntranceActorSlot0Selections[AREA057_RHAPALA_ENTRANCE_ACTOR_SLOT_0_SELECTIONS_BYTES];
+extern u8 g_AreaRhapalaEntranceActorSlot0AltSelections[AREA057_RHAPALA_ENTRANCE_ACTOR_SLOT_0_ALT_SELECTIONS_BYTES];
 
 void Area_ClaimPartySlot0Type2(void);
 void Area_ClaimPartySlot0Type4(void);

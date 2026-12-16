@@ -1,6 +1,14 @@
 /* area084: one source file; the bytes show no boundary inside this image. */
 #include "area084_13.h"
 
+#define AREA084_EXITS_BYTES        144
+#define AREA084_SETUP_STREAM_BYTES 84
+#define AREA084_SCRIPT_0_BYTES     8
+#define AREA084_SCRIPTS_COUNT      1
+#define AREA084_DEF_TARGET_0_COUNT 24
+#define AREA084_DEF_ROWS_COUNT     1
+#define AREA084_AREA_SCRIPTS_COUNT 1
+
 /* area084's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
@@ -16,24 +24,25 @@ MATCH void Area_AngelTowerInteractMomo(void) {
     }
 }
 
-u8 g_AreaExits[144] = {23, 5,  84, 0, 128, 58, 0,   91, 0, 2, 1, 0, 58, 92, 84, 0, 128, 23, 0,   6,  0, 2, 5, 0,
-                       50, 12, 84, 0, 128, 15, 0,   96, 0, 2, 1, 0, 45, 3,  84, 0, 0,   13, 128, 87, 1, 2, 3, 0,
-                       15, 97, 84, 0, 128, 50, 0,   13, 0, 2, 5, 0, 12, 87, 84, 0, 0,   44, 128, 3,  1, 2, 7, 0,
-                       4,  26, 84, 0, 128, 54, 0,   61, 0, 2, 1, 0, 54, 62, 84, 0, 128, 4,  0,   27, 0, 2, 5, 0,
-                       60, 53, 84, 0, 128, 9,  0,   17, 0, 2, 5, 0, 9,  16, 84, 0, 128, 60, 0,   52, 0, 2, 1, 0,
-                       12, 60, 83, 0, 0,   47, 128, 10, 1, 2, 7, 0, 64, 90, 82, 0, 0,   40, 128, 35, 1, 2, 3, 0};
+u8 g_AreaExits[AREA084_EXITS_BYTES] = {
+    23, 5,  84, 0, 128, 58, 0,   91, 0, 2, 1, 0, 58, 92, 84, 0, 128, 23, 0,   6,  0, 2, 5, 0,
+    50, 12, 84, 0, 128, 15, 0,   96, 0, 2, 1, 0, 45, 3,  84, 0, 0,   13, 128, 87, 1, 2, 3, 0,
+    15, 97, 84, 0, 128, 50, 0,   13, 0, 2, 5, 0, 12, 87, 84, 0, 0,   44, 128, 3,  1, 2, 7, 0,
+    4,  26, 84, 0, 128, 54, 0,   61, 0, 2, 1, 0, 54, 62, 84, 0, 128, 4,  0,   27, 0, 2, 5, 0,
+    60, 53, 84, 0, 128, 9,  0,   17, 0, 2, 5, 0, 9,  16, 84, 0, 128, 60, 0,   52, 0, 2, 1, 0,
+    12, 60, 83, 0, 0,   47, 128, 10, 1, 2, 7, 0, 64, 90, 82, 0, 0,   40, 128, 35, 1, 2, 3, 0};
 
-u8 g_AreaSetupStream[84] = {241, 12,  54,  224, 48, 1,   19,  1,  60,  0,   253, 224, 48, 1,  17, 1,  74,
-                            0,   254, 240, 8,   0,  241, 12,  49, 0,   0,   24,  0,   3,  3,  1,  9,  0,
-                            16,  4,   2,   0,   9,  255, 255, 0,  254, 254, 144, 0,   75, 0,  0,  11, 0,
-                            58,  61,  39,  2,   0,  0,   144, 0,  75,  0,   0,   25,  0,  29, 63, 15, 0,
-                            16,  0,   144, 0,   75, 0,   0,   25, 0,   28,  64,  14,  3,  16, 0,  255};
+u8 g_AreaSetupStream[AREA084_SETUP_STREAM_BYTES] = {
+    241, 12,  54,  224, 48, 1,  19, 1,   60, 0,  253, 224, 48, 1,  17, 1,   74, 0,  254, 240, 8,
+    0,   241, 12,  49,  0,  0,  24, 0,   3,  3,  1,   9,   0,  16, 4,  2,   0,  9,  255, 255, 0,
+    254, 254, 144, 0,   75, 0,  0,  11,  0,  58, 61,  39,  2,  0,  0,  144, 0,  75, 0,   0,   25,
+    0,   29,  63,  15,  0,  16, 0,  144, 0,  75, 0,   0,   25, 0,  28, 64,  14, 3,  16,  0,   255};
 
-u8 g_AreaScript0[8] = {244, 253, 192, 0, 202, 0, 255, 0};
+u8 g_AreaScript0[AREA084_SCRIPT_0_BYTES] = {244, 253, 192, 0, 202, 0, 255, 0};
 
-u8* g_AreaScripts[1] = {g_AreaScript0};
+u8* g_AreaScripts[AREA084_SCRIPTS_COUNT] = {g_AreaScript0};
 
-PanelPiece g_AreaDefTarget0[24] = {
+PanelPiece g_AreaDefTarget0[AREA084_DEF_TARGET_0_COUNT] = {
     {5,
      {{128, -128, -256}, {128, 0, -256}, {0, -128, -256}, {0, 0, -256}},
      {0, 0, -ONE},
@@ -114,11 +123,11 @@ PanelPiece g_AreaDefTarget0[24] = {
      {0xA80F, 0xB80F, 0xA800, 0xB800}                                                                                         },
 };
 
-AreaDefRow g_AreaDefRows[1] = {
+AreaDefRow g_AreaDefRows[AREA084_DEF_ROWS_COUNT] = {
     {{24, 0, 1, 128}, g_AreaDefTarget0}
 };
 
-Callback g_AreaAreaScripts[1] = {Area_AngelTowerInteractMomo};
+Callback g_AreaAreaScripts[AREA084_AREA_SCRIPTS_COUNT] = {Area_AngelTowerInteractMomo};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

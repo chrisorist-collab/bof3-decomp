@@ -6,6 +6,8 @@
 
 #include "overlays/area/worlds/world02.h"
 
-extern u16 g_AreaAnswerScriptMessages[2];
+#define AREA081_ANSWER_SCRIPT_MESSAGES_COUNT 2
+
+extern u16 g_AreaAnswerScriptMessages[AREA081_ANSWER_SCRIPT_MESSAGES_COUNT];
 
 #endif

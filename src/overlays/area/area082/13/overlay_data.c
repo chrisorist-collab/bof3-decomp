@@ -1,12 +1,22 @@
 #include "area082_13.h"
 
+#define AREA082_ANGEL_TOWER_OUTSIDE_SETUP_STREAM_BYTES         1060
+#define AREA082_ANGEL_TOWER_OUTSIDE_SCRIPTS_COUNT              15
+#define AREA082_ANGEL_TOWER_OUTSIDE_SCRIPTS_14_STREAM_BYTES    1256
+#define AREA082_ANGEL_TOWER_OUTSIDE_SCRIPTS_14_COUNT           17
+#define AREA082_ANGEL_TOWER_OUTSIDE_CAMERA_SCRIPT_STREAM_BYTES 88
+#define AREA082_ANGEL_TOWER_OUTSIDE_CAMERA_SCRIPTS_COUNT       2
+#define AREA082_ANGEL_TOWER_OUTSIDE_SETUP_CHAIN_BYTES          128
+#define AREA082_ANGEL_TOWER_OUTSIDE_SETUP_LISTS_COUNT          7
+#define AREA082_ANGEL_TOWER_OUTSIDE_AREA_SCRIPTS_COUNT         4
+
 /* D_801F578C */
-s8 g_AreaAngelTowerTrailProfile[68] ALIGNED(4) = {0,  0,  0,  1,  1,  0,  1,  -1, 1,  -2, 2,  -3, 2,  -1, 2,  0,  2,
-                                                  1,  3,  3,  3,  2,  4,  1,  5,  1,  6,  0,  7,  -1, 8,  -1, 9,  0,
-                                                  10, 1,  10, 0,  10, 0,  11, 0,  11, -1, 12, -1, 12, -1, 12, 0,  12,
-                                                  1,  13, 2,  13, 2,  14, 1,  15, 1,  16, 0,  17, 0,  18, 0,  19, 0};
+s8 g_AreaAngelTowerTrailProfile[AREA082_ANGEL_TOWER_TRAIL_PROFILE_BYTES] ALIGNED(4) = {
+    0,  0,  0,  1, 1,  0, 1,  -1, 1,  -2, 2,  -3, 2,  -1, 2,  0,  2,  1,  3,  3,  3,  2,  4,
+    1,  5,  1,  6, 0,  7, -1, 8,  -1, 9,  0,  10, 1,  10, 0,  10, 0,  11, 0,  11, -1, 12, -1,
+    12, -1, 12, 0, 12, 1, 13, 2,  13, 2,  14, 1,  15, 1,  16, 0,  17, 0,  18, 0,  19, 0};
 /* D_801F57D0 */
-Callback g_AreaAngelTowerSkyStepHandlers[16] ALIGNED(4) = {
+Callback g_AreaAngelTowerSkyStepHandlers[AREA082_ANGEL_TOWER_SKY_STEP_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Area_AngelTowerSkyStart,        (Callback)Area_AngelTowerSkyWaitDim,
     (Callback)Area_AngelTowerSkyUndim,        (Callback)Area_AngelTowerSkyWarm,
     (Callback)Area_DrawGradientWait,          (Callback)Area_AngelTowerSkyCool,
@@ -16,7 +26,7 @@ Callback g_AreaAngelTowerSkyStepHandlers[16] ALIGNED(4) = {
     (Callback)Area_AngelTowerSkySpin,         (Callback)Area_AngelTowerSkySpinFade,
     (Callback)Area_AngelTowerSkyWaitWhiteOut, (Callback)Area_AngelTowerSkyWhiteOut};
 /* D_801F5810 */
-u8 g_AreaAngelTowerOutsideSetupStream[1060] ALIGNED(4) = {
+u8 g_AreaAngelTowerOutsideSetupStream[AREA082_ANGEL_TOWER_OUTSIDE_SETUP_STREAM_BYTES] ALIGNED(4) = {
     0x46, 0x23, 0x52, 0x00, 0x00, 0x45, 0x80, 0x56, 0x01, 0x02, 0x03, 0x00, 0x44, 0x56, 0x52, 0x00, 0x00, 0x45, 0x80,
     0x23, 0x01, 0x02, 0x07, 0x00, 0x27, 0x23, 0x54, 0x00, 0x00, 0x3F, 0x80, 0x5A, 0x01, 0x02, 0x07, 0x00, 0x22, 0x48,
     0x58, 0x00, 0x00, 0x3D, 0x00, 0x23, 0x00, 0x04, 0x04, 0x00, 0xF4, 0x00, 0xF6, 0x07, 0xF0, 0x08, 0x00, 0x05, 0x01,
@@ -74,7 +84,7 @@ u8 g_AreaAngelTowerOutsideSetupStream[1060] ALIGNED(4) = {
     0x40, 0x00, 0x40, 0x01, 0x0A, 0x01, 0x04, 0x10, 0x03, 0x40, 0x02, 0x40, 0x03, 0x0A, 0x02, 0xA1, 0x10, 0xC8, 0x07,
     0x82, 0xA1, 0x11, 0xC8, 0x05, 0x02, 0xA1, 0x00, 0xF0, 0x0B, 0x0A, 0x03, 0xF0, 0x0B, 0x00};
 /* D_801F5C34 */
-void* g_AreaAngelTowerOutsideScripts[15] ALIGNED(4) = {
+void* g_AreaAngelTowerOutsideScripts[AREA082_ANGEL_TOWER_OUTSIDE_SCRIPTS_COUNT] ALIGNED(4) = {
     (void*)((u8*)g_AreaAngelTowerOutsideSetupStream + 0x210), (void*)((u8*)g_AreaAngelTowerOutsideSetupStream + 0x214),
     (void*)((u8*)g_AreaAngelTowerOutsideSetupStream + 0x224), (void*)((u8*)g_AreaAngelTowerOutsideSetupStream + 0x234),
     (void*)((u8*)g_AreaAngelTowerOutsideSetupStream + 0x244), (void*)((u8*)g_AreaAngelTowerOutsideSetupStream + 0x254),
@@ -84,7 +94,7 @@ void* g_AreaAngelTowerOutsideScripts[15] ALIGNED(4) = {
     (void*)((u8*)g_AreaAngelTowerOutsideSetupStream + 0x3B0), (void*)((u8*)g_AreaAngelTowerOutsideSetupStream + 0x3C4),
     (void*)((u8*)g_AreaAngelTowerOutsideSetupStream + 0x3FC)};
 /* D_801F5C70 */
-u8 g_AreaAngelTowerOutsideScripts14Stream[1256] ALIGNED(4) = {
+u8 g_AreaAngelTowerOutsideScripts14Stream[AREA082_ANGEL_TOWER_OUTSIDE_SCRIPTS_14_STREAM_BYTES] ALIGNED(4) = {
     0x33, 0x02, 0x07, 0x80, 0x00, 0x01, 0x02, 0x00, 0x03, 0x07, 0x02, 0x80, 0x03, 0x04, 0x05, 0x00, 0x33, 0x07, 0x02,
     0x80, 0x06, 0x07, 0x08, 0x01, 0xC3, 0x09, 0x0B, 0x0B, 0x03, 0x02, 0x80, 0x80, 0x0A, 0x0B, 0x0B, 0x00, 0xA0, 0x00,
     0x0D, 0x00, 0x00, 0x00, 0x00, 0x82, 0xE8, 0x02, 0xA1, 0x01, 0x0D, 0x42, 0x80, 0x56, 0x80, 0x83, 0x0E, 0x0C, 0x00,
@@ -153,7 +163,7 @@ u8 g_AreaAngelTowerOutsideScripts14Stream[1256] ALIGNED(4) = {
     0x3F, 0xA2, 0xA1, 0x00, 0xEF, 0xA1, 0x21, 0x93, 0x00, 0x2D, 0x9F, 0xA0, 0x00, 0xEF, 0x00, 0x00, 0x00, 0xEF, 0x00,
     0x00, 0x00};
 /* D_801F6158 */
-u8* g_AreaAngelTowerOutsideScripts14[17] = {
+u8* g_AreaAngelTowerOutsideScripts14[AREA082_ANGEL_TOWER_OUTSIDE_SCRIPTS_14_COUNT] = {
     (u8*)g_AreaAngelTowerOutsideScripts14Stream,         (u8*)g_AreaAngelTowerOutsideScripts14Stream + 0x8,
     (u8*)g_AreaAngelTowerOutsideScripts14Stream + 0x10,  (u8*)g_AreaAngelTowerOutsideScripts14Stream + 0x18,
     (u8*)g_AreaAngelTowerOutsideScripts14Stream + 0x1C,  (u8*)g_AreaAngelTowerOutsideScripts14Stream + 0x24,
@@ -164,17 +174,17 @@ u8* g_AreaAngelTowerOutsideScripts14[17] = {
     (u8*)g_AreaAngelTowerOutsideScripts14Stream + 0x4B0, (u8*)g_AreaAngelTowerOutsideScripts14Stream + 0x4D8,
     (u8*)g_AreaAngelTowerOutsideScripts14Stream + 0x4E4};
 /* D_801F619C */
-u8 g_AreaAngelTowerOutsideCameraScriptStream[88] ALIGNED(4) = {
+u8 g_AreaAngelTowerOutsideCameraScriptStream[AREA082_ANGEL_TOWER_OUTSIDE_CAMERA_SCRIPT_STREAM_BYTES] ALIGNED(4) = {
     0xE8, 0x01, 0x2C, 0xA1, 0x0E, 0x2E, 0xEF, 0x00, 0xA1, 0x25, 0x0D, 0x23, 0x80, 0x3F, 0x00, 0x83, 0xF4, 0xFF,
     0x00, 0x20, 0xE3, 0x21, 0xE8, 0x02, 0xF3, 0x01, 0x36, 0x0A, 0x80, 0xF4, 0x0A, 0x80, 0x00, 0x5F, 0xE3, 0x22,
     0x5F, 0x5F, 0xA2, 0x5F, 0xE3, 0x23, 0xA1, 0x27, 0xF4, 0x0C, 0x80, 0x20, 0xA2, 0xF4, 0x0F, 0x00, 0x28, 0xA2,
     0xE3, 0x24, 0xA1, 0x2A, 0xF4, 0x07, 0x40, 0x7C, 0xA2, 0xE3, 0x25, 0xA1, 0x30, 0x0D, 0x23, 0x80, 0x22, 0x00,
     0x83, 0xA1, 0x34, 0xF3, 0x01, 0x03, 0x0A, 0x80, 0x5F, 0x5F, 0x5F, 0x5F, 0xE3, 0x2B, 0xA2, 0xEF};
 /* D_801F61F4 */
-u8* g_AreaAngelTowerOutsideCameraScripts[2]           = {(u8*)g_AreaAngelTowerOutsideCameraScriptStream,
-                                                         (u8*)g_AreaAngelTowerOutsideCameraScriptStream + 0x8};
+u8* g_AreaAngelTowerOutsideCameraScripts[AREA082_ANGEL_TOWER_OUTSIDE_CAMERA_SCRIPTS_COUNT] = {
+    (u8*)g_AreaAngelTowerOutsideCameraScriptStream, (u8*)g_AreaAngelTowerOutsideCameraScriptStream + 0x8};
 /* D_801F61FC */
-u8  g_AreaAngelTowerOutsideSetupChain[128] ALIGNED(4) = {
+u8 g_AreaAngelTowerOutsideSetupChain[AREA082_ANGEL_TOWER_OUTSIDE_SETUP_CHAIN_BYTES] ALIGNED(4) = {
     0xF0, 0x0B, 0x02, 0xF1, 0x02, 0x04, 0xD0, 0x00, 0x00, 0x04, 0xFD, 0xD0, 0x00, 0x00, 0x06, 0xFE, 0xFD, 0xD0, 0x00,
     0x00, 0x01, 0xFE, 0xFF, 0x00, 0xF0, 0x0B, 0x02, 0xF1, 0x02, 0x04, 0xD0, 0x00, 0x00, 0x05, 0xFD, 0xD0, 0x00, 0x00,
     0x07, 0xFE, 0xFD, 0xD0, 0x00, 0x00, 0x02, 0xFE, 0xFF, 0x00, 0xF0, 0x0B, 0x02, 0xD0, 0x00, 0x00, 0x07, 0xFD, 0xD0,
@@ -183,13 +193,13 @@ u8  g_AreaAngelTowerOutsideSetupChain[128] ALIGNED(4) = {
     0x00, 0xF0, 0x0B, 0x02, 0xD0, 0x00, 0x00, 0x1B, 0xFD, 0xD0, 0x00, 0x00, 0x43, 0xFE, 0xFF, 0x00, 0x00, 0xF0, 0x0B,
     0x02, 0xD0, 0x00, 0x00, 0x1C, 0xFD, 0xD0, 0x00, 0x00, 0x44, 0xFE, 0xFF, 0x00, 0x00};
 /* D_801F627C */
-u8* g_AreaAngelTowerOutsideSetupLists[7] = {
+u8* g_AreaAngelTowerOutsideSetupLists[AREA082_ANGEL_TOWER_OUTSIDE_SETUP_LISTS_COUNT] = {
     (u8*)g_AreaAngelTowerOutsideSetupChain,        (u8*)g_AreaAngelTowerOutsideSetupChain + 0x18,
     (u8*)g_AreaAngelTowerOutsideSetupChain + 0x30, (u8*)g_AreaAngelTowerOutsideSetupChain + 0x40,
     (u8*)g_AreaAngelTowerOutsideSetupChain + 0x50, (u8*)g_AreaAngelTowerOutsideSetupChain + 0x60,
     (u8*)g_AreaAngelTowerOutsideSetupChain + 0x70};
 /* D_801F6298 */
-Callback g_AreaAngelTowerOutsideAreaScripts[4] ALIGNED(4) = {
+Callback g_AreaAngelTowerOutsideAreaScripts[AREA082_ANGEL_TOWER_OUTSIDE_AREA_SCRIPTS_COUNT] ALIGNED(4) = {
     (Callback)Area_AngelTowerBranchByChar, (Callback)Area_AngelTowerSetVoiceFlags5,
     (Callback)Area_AngelTowerBranchPartyMember, (Callback)Area_ShowEntryDenied};
 /* D_801F62A8 */

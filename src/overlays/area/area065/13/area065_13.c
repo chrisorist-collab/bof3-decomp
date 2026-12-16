@@ -1,5 +1,16 @@
 #include "area065_13.h"
 
+#define AREA065_EXITS_BYTES                                  240
+#define AREA065_TILE_RUNS_BYTES                              8
+#define AREA065_SETUP_STREAM_BYTES                           288
+#define AREA065_MOMO_TOWER_WORLD_MAP_SCRIPT_STREAM_BYTES     72
+#define AREA065_SCRIPTS_COUNT                                3
+#define AREA065_CAMERA_SCRIPT_0_BYTES                        20
+#define AREA065_CAMERA_SCRIPTS_COUNT                         1
+#define AREA065_MOMO_TOWER_WORLD_MAP_SCRIPTS_14_STREAM_BYTES 48
+#define AREA065_SCRIPTS_14_COUNT                             6
+#define AREA065_STEPS_COUNT                                  1
+
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
 #include "overlays/area/shared/Fishing_ShowLocation.inc.c"
@@ -111,7 +122,7 @@ MATCH void Area_HUDBoxSlideOut(void) {
 
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */
 /* D_801F4DB4 */
-WorldMapKey g_AreaMomoTowerWorldMapKeys[11] = {
+WorldMapKey g_AreaMomoTowerWorldMapKeys[AREA065_MOMO_TOWER_WORLD_MAP_KEYS_COUNT] = {
     {0x0047, 0x09, 0x00},
     {0x002A, 0x04, 0x00},
     {0x0036, 0x02, 0x00},
@@ -126,12 +137,12 @@ WorldMapKey g_AreaMomoTowerWorldMapKeys[11] = {
 };
 
 /* The map points: x, y, area and type; the rows after the first hold other records at the same stride. */
-WorldMapPoint D_801F4DE0[2] = {
+WorldMapPoint D_801F4DE0[AREA065_BLOCK_COUNT] = {
     {0x37, 0x23, 0x59, 0x03},
     {0x1C, 0x3A, 0x81, 0x04},
 };
 
-u8 g_AreaExits[240] = {
+u8 g_AreaExits[AREA065_EXITS_BYTES] = {
     0x37, 0x35, 0x47, 0x00, 0x00, 0x2E, 0x80, 0x4B, 0x00, 0x01, 0x07, 0x00, 0x2F, 0x26, 0x2A, 0x00, 0x00, 0x1E, 0x00,
     0x36, 0x00, 0x01, 0x01, 0x00, 0x2E, 0x25, 0x2A, 0x00, 0x00, 0x1E, 0x00, 0x36, 0x00, 0x01, 0x01, 0x00, 0x2A, 0x20,
     0x36, 0x00, 0x00, 0x10, 0x00, 0x14, 0x00, 0x02, 0x04, 0x00, 0x2A, 0x21, 0x36, 0x00, 0x00, 0x10, 0x00, 0x14, 0x00,
@@ -147,11 +158,11 @@ u8 g_AreaExits[240] = {
     0x2C, 0x2A, 0x37, 0x00, 0x00, 0x2C, 0x00, 0x13, 0x00, 0x01, 0x07, 0x00,
 };
 
-u8 g_AreaTileRuns[8] = {
+u8 g_AreaTileRuns[AREA065_TILE_RUNS_BYTES] = {
     0x19, 0x37, 0x87, 0x01, 0x0D, 0x80, 0x01, 0x00,
 };
 
-u8 g_AreaSetupStream[288] = {
+u8 g_AreaSetupStream[AREA065_SETUP_STREAM_BYTES] = {
     0xF0, 0x00, 0x04, 0xF0, 0x02, 0x07, 0xF1, 0x02, 0x0C, 0x00, 0x00, 0x65, 0x00, 0x03, 0x03, 0x00, 0x2E, 0x00,
     0x21, 0x04, 0x02, 0x00, 0x88, 0x00, 0x00, 0x01, 0x00, 0x01, 0x76, 0x00, 0x03, 0x03, 0x00, 0x2E, 0x00, 0x21,
     0x04, 0x03, 0x00, 0x98, 0x00, 0x00, 0x02, 0xFE, 0xFE, 0xF1, 0x02, 0x0C, 0x16, 0x00, 0x52, 0x00, 0x03, 0x03,
@@ -171,35 +182,37 @@ u8 g_AreaSetupStream[288] = {
 };
 
 /* D_801F5000 */
-u8 g_AreaMomoTowerWorldMapScriptStream[72] = {
+u8 g_AreaMomoTowerWorldMapScriptStream[AREA065_MOMO_TOWER_WORLD_MAP_SCRIPT_STREAM_BYTES] = {
     0x5F, 0x5F, 0x5F, 0x2D, 0x1C, 0x4A, 0x1C, 0x4C, 0x4C, 0x4C, 0x4C, 0x3C, 0xA0, 0x01, 0x3C, 0xFF, 0x0C, 0x00,
     0xDC, 0xB2, 0x00, 0xEB, 0x0E, 0x01, 0x01, 0x00, 0xFD, 0xA1, 0x02, 0x5A, 0xB2, 0x01, 0xE6, 0x00, 0x00, 0x00,
     0x51, 0xF4, 0x03, 0x80, 0x10, 0xF4, 0x08, 0x00, 0x48, 0xA2, 0xF4, 0x08, 0x80, 0x08, 0xA2, 0x0E, 0x01, 0x01,
     0x00, 0xE9, 0xFA, 0x00, 0x00, 0x80, 0xF8, 0x00, 0xFF, 0x00, 0xB2, 0x02, 0x5F, 0xA2, 0xFF, 0x00, 0x00, 0x00,
 };
 
-u8* g_AreaScripts[3] = {g_AreaMomoTowerWorldMapScriptStream, g_AreaMomoTowerWorldMapScriptStream + 0x10,
-                        g_AreaMomoTowerWorldMapScriptStream + 0x24};
+u8* g_AreaScripts[AREA065_SCRIPTS_COUNT] = {g_AreaMomoTowerWorldMapScriptStream,
+                                            g_AreaMomoTowerWorldMapScriptStream + 0x10,
+                                            g_AreaMomoTowerWorldMapScriptStream + 0x24};
 
-u8 g_AreaCameraScript0[20] = {
+u8 g_AreaCameraScript0[AREA065_CAMERA_SCRIPT_0_BYTES] = {
     0xF4, 0x02, 0x80, 0x01, 0xF4, 0x08, 0x80, 0x60, 0xE9, 0xFA,
     0x00, 0x00, 0x80, 0xF8, 0x00, 0xFF, 0x00, 0xEF, 0x00, 0x00,
 };
 
-u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
+u8* g_AreaCameraScripts[AREA065_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0};
 
 /* D_801F506C */
-u8 g_AreaMomoTowerWorldMapScripts14Stream[48] = {
+u8 g_AreaMomoTowerWorldMapScripts14Stream[AREA065_MOMO_TOWER_WORLD_MAP_SCRIPTS_14_STREAM_BYTES] = {
     0x81, 0x00, 0x00, 0x00, 0x81, 0x01, 0x00, 0x00, 0x81, 0x02, 0x00, 0x00, 0x0D, 0x28, 0x00, 0x3E,
     0x00, 0x30, 0xEB, 0xA1, 0x63, 0xEF, 0x00, 0x00, 0x0D, 0x28, 0x00, 0x3E, 0x00, 0x30, 0xEB, 0xA1,
     0x63, 0xEF, 0x00, 0x00, 0x0D, 0x28, 0x00, 0x3E, 0x00, 0x30, 0xEB, 0xA1, 0x63, 0xEF, 0x00, 0x00,
 };
 
-u8* g_AreaScripts14[6] = {g_AreaMomoTowerWorldMapScripts14Stream,        g_AreaMomoTowerWorldMapScripts14Stream + 0x4,
-                          g_AreaMomoTowerWorldMapScripts14Stream + 0x8,  g_AreaMomoTowerWorldMapScripts14Stream + 0xC,
-                          g_AreaMomoTowerWorldMapScripts14Stream + 0x18, g_AreaMomoTowerWorldMapScripts14Stream + 0x24};
+u8* g_AreaScripts14[AREA065_SCRIPTS_14_COUNT] = {
+    g_AreaMomoTowerWorldMapScripts14Stream,        g_AreaMomoTowerWorldMapScripts14Stream + 0x4,
+    g_AreaMomoTowerWorldMapScripts14Stream + 0x8,  g_AreaMomoTowerWorldMapScripts14Stream + 0xC,
+    g_AreaMomoTowerWorldMapScripts14Stream + 0x18, g_AreaMomoTowerWorldMapScripts14Stream + 0x24};
 
-Callback g_AreaSteps[1] = {UI_MessageClearOnCancel};
+Callback g_AreaSteps[AREA065_STEPS_COUNT] = {UI_MessageClearOnCancel};
 
 /* D_801F50B8 */
 AreaLoad g_AreaLoad = {
@@ -226,7 +239,7 @@ AreaLoad g_AreaLoad = {
 };
 
 /* D_801F50FC */
-u16 g_AreaMomoTowerWorldMapSpots[11][16] = {
+u16 g_AreaMomoTowerWorldMapSpots[AREA065_MOMO_TOWER_WORLD_MAP_SPOTS_ROWS][AREA065_MOMO_TOWER_WORLD_MAP_SPOTS_COLS] = {
     {71, 3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3 },
     {42, 4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4 },
     {68, 5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5 },
@@ -241,31 +254,33 @@ u16 g_AreaMomoTowerWorldMapSpots[11][16] = {
 };
 
 /* D_801F525C */
-FishingLocationRow g_AreaMomoTowerWorldMapFishingLocations[2] = {
+FishingLocationRow g_AreaMomoTowerWorldMapFishingLocations[AREA065_MOMO_TOWER_WORLD_MAP_FISHING_LOCATIONS_COUNT] = {
     {0x03, {0x0B, 0x0C, 0x0F, 0x10, 0x16}},
     {0x04, {0x01, 0x03, 0x04, 0x06, 0x08}},
 };
 
 /* D_801F5268 */
-u8 g_AreaMomoTowerWorldMapManilloName[12] = {
+u8 g_AreaMomoTowerWorldMapManilloName[AREA065_MOMO_TOWER_WORLD_MAP_MANILLO_NAME_BYTES] = {
     0x4D, 0x61, 0x6E, 0x69, 0x6C, 0x6C, 0x6F, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
 /* D_801F5274 */
-Callback g_AreaCellTypeStepHandlers[5] = {Area_WorldMapMarkerInit, Area_WorldMapSelectKeyScript, Area_WidenActor,
-                                          Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
+Callback g_AreaCellTypeStepHandlers[AREA065_CELL_TYPE_STEP_HANDLERS_COUNT] = {
+    Area_WorldMapMarkerInit, Area_WorldMapSelectKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
+    Area_ActorZoomOut};
 
 /* D_801F5288 */
-Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_UpdateHUD};
+Callback g_AreaModeHandlers[AREA065_MODE_HANDLERS_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/g_AreaStepHandlers.inc.c"
 
 /* D_801F52A0 */
-Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_HUDBoxSlideIn, Area_HUDBoxHold, Area_HUDBoxSlideOut};
+Callback g_AreaSubStepHandlers[AREA065_SUB_STEP_HANDLERS_COUNT] = {Area_SetScreenBottom, Area_HUDBoxSlideIn,
+                                                                   Area_HUDBoxHold, Area_HUDBoxSlideOut};
 
 /* D_801F52B0 */
-u8 g_AreaMomoTowerWorldMapHUDSpriteCells[88] ALIGNED(4) = {
+u8 g_AreaMomoTowerWorldMapHUDSpriteCells[AREA065_MOMO_TOWER_WORLD_MAP_HUD_SPRITE_CELLS_BYTES] ALIGNED(4) = {
     0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68, 0x80, 0x18,
     0x00, 0x38, 0x08, 0x18, 0x00, 0x50, 0x08, 0x08, 0x40, 0x50, 0x08, 0x08, 0x48, 0x50, 0x08, 0x08, 0x40, 0x58,
     0x08, 0x08, 0x48, 0x58, 0x08, 0x08, 0x40, 0x60, 0x08, 0x08, 0x48, 0x60, 0x08, 0x08, 0x40, 0x68, 0x08, 0x08,
@@ -273,7 +288,7 @@ u8 g_AreaMomoTowerWorldMapHUDSpriteCells[88] ALIGNED(4) = {
     0x08, 0x08, 0x50, 0x60, 0x08, 0x08, 0x58, 0x60, 0x08, 0x08, 0x50, 0x68, 0x08, 0x08, 0x58, 0x68,
 };
 /* D_801F5308 */
-WorldMapMarker g_AreaMomoTowerWorldMapHUDMarkers[6] = {
+WorldMapMarker g_AreaMomoTowerWorldMapHUDMarkers[AREA065_MOMO_TOWER_WORLD_MAP_HUD_MARKERS_COUNT] = {
     {0x0010, 6,  0},
     {0x0080, 8,  0},
     {0x0020, 10, 0},

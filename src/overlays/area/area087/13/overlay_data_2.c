@@ -1,5 +1,7 @@
 #include "area087_13.h"
 
+#define AREA087_RHAPALA_CELL_ACTOR_MODE_HANDLERS_COUNT 2
+
 /* D_801F57EC */
 Vec2U16 g_FlockVelocity[FLOCK_FACING_COUNT] ALIGNED(4) = {
     {0,     57344},
@@ -15,5 +17,5 @@ FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] ALIGNED(4) = {
     {0x01, 0x01}
 };
 /* D_801F5804 */
-Callback g_AreaRhapalaCellActorModeHandlers[2] ALIGNED(4) = {(Callback)Area_StartCellActor,
-                                                             (Callback)Area_StepStreamSetDrawMode};
+Callback g_AreaRhapalaCellActorModeHandlers[AREA087_RHAPALA_CELL_ACTOR_MODE_HANDLERS_COUNT] ALIGNED(4) = {
+    (Callback)Area_StartCellActor, (Callback)Area_StepStreamSetDrawMode};

@@ -6,30 +6,44 @@
 
 #include "overlays/area/worlds/world02.h"
 
-#define AREA_SPIN_RADIUS     32
-#define AREA_SPIN_PITCH      RANDOM_MASK(0x3FF)
-#define AREA_SPIN_SCALE_MASK 0xf
-#define AREA_SPIN_SCALE_BASE 1
-#define AREA_SPIN_FADE       0
+#define AREA077_EDGES_COUNT                              2
+#define AREA077_PAD_ITEM_00_BYTES                        4
+#define AREA077_SPINS_COUNT                              32
+#define AREA077_LIGHTHOUSE_TRACE_MODE_HANDLERS_COUNT     4
+#define AREA077_LIGHTHOUSE_TRAIL_MODE_HANDLERS_COUNT     2
+#define AREA077_LIGHTHOUSE_SCATTER_MODE_HANDLERS_COUNT   2
+#define AREA077_LIGHTHOUSE_CRACKLE_MODE_HANDLERS_COUNT   2
+#define AREA077_LIGHTHOUSE_PALETTE_STEP_HANDLERS_COUNT   5
+#define AREA077_LIGHTHOUSE_SLIDE_STEP_HANDLERS_COUNT     5
+#define AREA077_LIGHTHOUSE_GLOW_STEP_HANDLERS_COUNT      4
+#define AREA077_LIGHTHOUSE_INSIDE_GLOW_BANK_3_ROWS_COUNT 4
+#define AREA077_LIGHTHOUSE_INSIDE_GLOW_BANK_7_ROWS_COUNT 4
+#define AREA077_LIGHTHOUSE_INSIDE_MEMBER_4_SPAWN_BYTES   8
+
+#define AREA_SPIN_RADIUS                                 32
+#define AREA_SPIN_PITCH                                  RANDOM_MASK(0x3FF)
+#define AREA_SPIN_SCALE_MASK                             0xf
+#define AREA_SPIN_SCALE_BASE                             1
+#define AREA_SPIN_FADE                                   0
 /* The spin quad's sprite word: Area_ApplyTileToQuad reads tile 0x33 in selector 2's
  * table A, the 0x80 neutral colour byte and clut row 0x1E4. */
-#define AREA_SPIN_QUAD_WORD  ((0x2180u << 16) | 0x0133u)
+#define AREA_SPIN_QUAD_WORD                              ((0x2180u << 16) | 0x0133u)
 
 /* The four corner vectors RotTransPers4 projects; g_ScratchPadVectors forwards. */
 /* D_800E4800, D_800E5500, D_800E5502 declared in area/area.h. */
 /* Main-RAM flag bank whose bit 0x2C gates the trigger search, and the scene mode byte
  * the trigger records are matched against. */
-FAKE_ALIAS_DECL(u8 D_80144EB8[]);
+FAKE_ALIAS_DECL(u8 D_80144EB8[SCENE_FLAG_ROW_BYTES]);
 /* D_80146954 declared in sys/actor.h. */
 
 /* One of the 64 slots of AreaLighthouseTrailWork, 0x34 bytes each: the trail centre, its two
  * ribbon edges and the rotation angle. */
 typedef struct AreaSlot {
-    Vec3S32 pos;      /* 0x00 - the trail centre */
-    s32     pad_0C;   /* 0x0C */
-    VECTOR  edges[2]; /* 0x10, 0x20 - the ribbon's two edges */
-    u16     angle;    /* 0x30 */
-    u16     pad_32;   /* 0x32 */
+    Vec3S32 pos;                        /* 0x00 - the trail centre */
+    s32     pad_0C;                     /* 0x0C */
+    VECTOR  edges[AREA077_EDGES_COUNT]; /* 0x10, 0x20 - the ribbon's two edges */
+    u16     angle;                      /* 0x30 */
+    u16     pad_32;                     /* 0x32 */
 } AreaSlot;
 
 ASSERT_SIZE(AreaSlot, 0x34);
@@ -42,8 +56,8 @@ ASSERT_SIZE(AreaSlot, 0x34);
 /* The lighthouse trail: its 64 slots (0xD00 bytes), then the scatter's 32 spin triangles. */
 typedef struct AreaLighthouseTrailWork {
     AreaSlot   slots[AREA_SLOT_COUNT]; /* 0x000 */
-    u8         pad_D00[4];
-    SpinEffect spins[32]; /* 0xD04 */
+    u8         pad_D00[AREA077_PAD_ITEM_00_BYTES];
+    SpinEffect spins[AREA077_SPINS_COUNT]; /* 0xD04 */
 } AreaLighthouseTrailWork;
 
 ASSERT_OFFSET(AreaLighthouseTrailWork, spins, 0xD04);
@@ -51,10 +65,10 @@ ASSERT_SIZE(AreaLighthouseTrailWork, 0x1284);
 
 #define AREA_LIGHTHOUSE_TRAIL AREA_WORK_AS(AreaLighthouseTrailWork)
 
-extern Callback g_AreaLighthouseTraceModeHandlers[];
-extern Callback g_AreaLighthouseTrailModeHandlers[];
-extern Callback g_AreaLighthouseScatterModeHandlers[];
-extern Callback g_AreaLighthouseCrackleModeHandlers[];
+extern Callback g_AreaLighthouseTraceModeHandlers[AREA077_LIGHTHOUSE_TRACE_MODE_HANDLERS_COUNT];
+extern Callback g_AreaLighthouseTrailModeHandlers[AREA077_LIGHTHOUSE_TRAIL_MODE_HANDLERS_COUNT];
+extern Callback g_AreaLighthouseScatterModeHandlers[AREA077_LIGHTHOUSE_SCATTER_MODE_HANDLERS_COUNT];
+extern Callback g_AreaLighthouseCrackleModeHandlers[AREA077_LIGHTHOUSE_CRACKLE_MODE_HANDLERS_COUNT];
 
 enum {
     AREA077_PRIMARY_BANK_COUNT   = 5,
@@ -73,16 +87,16 @@ typedef struct AreaLighthousePaletteBanks {
 ASSERT_SIZE(AreaLighthousePaletteBanks, 0x0C);
 
 extern AreaLighthousePaletteBanks g_LighthouseInsidePaletteBanks;
-extern Callback                   g_AreaLighthousePaletteStepHandlers[];
+extern Callback                   g_AreaLighthousePaletteStepHandlers[AREA077_LIGHTHOUSE_PALETTE_STEP_HANDLERS_COUNT];
 extern u8                         g_LighthouseInsidePaletteRows[AREA077_PALETTE_ROW_COUNT];
 /* D_801F62A0 */
 extern u8                         g_LighthouseInsideFadeOutRows[AREA077_PALETTE_ROW_COUNT];
-extern Callback                   g_AreaLighthouseSlideStepHandlers[];
-extern Callback                   g_AreaLighthouseGlowStepHandlers[];
+extern Callback                   g_AreaLighthouseSlideStepHandlers[AREA077_LIGHTHOUSE_SLIDE_STEP_HANDLERS_COUNT];
+extern Callback                   g_AreaLighthouseGlowStepHandlers[AREA077_LIGHTHOUSE_GLOW_STEP_HANDLERS_COUNT];
 /* The two sprite tables the step draws index by the timer's low two bits. */
-extern s32                        g_LighthouseInsideGlowBank3Rows[];
-extern s32                        g_LighthouseInsideGlowBank7Rows[];
-extern u8                         g_LighthouseInsideMember4Spawn[];
+extern s32                        g_LighthouseInsideGlowBank3Rows[AREA077_LIGHTHOUSE_INSIDE_GLOW_BANK_3_ROWS_COUNT];
+extern s32                        g_LighthouseInsideGlowBank7Rows[AREA077_LIGHTHOUSE_INSIDE_GLOW_BANK_7_ROWS_COUNT];
+extern u8                         g_LighthouseInsideMember4Spawn[AREA077_LIGHTHOUSE_INSIDE_MEMBER_4_SPAWN_BYTES];
 /* The two 4-byte trigger records: cell x/y, facing, and flag id to toggle. */
 extern AreaSwitchTrigger          g_LighthouseInsideSwitchTriggers[AREA077_SWITCH_TRIGGER_COUNT];
 extern u8                         g_LighthouseInsideMemberSpawns[AREA077_SPAWN_SIZE];

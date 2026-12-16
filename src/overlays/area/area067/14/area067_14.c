@@ -1,6 +1,10 @@
 /* area067: one source file; the bytes show no boundary inside this image. */
 #include "area067_14.h"
 
+#define AREA067_POS_COUNT     3
+#define AREA067_SCRATCH_BYTES 32
+#define AREA067_VALUES_COUNT  6
+
 static void Area_RippleDrawRays(AreaRippleQuad* quad);
 static void Area_RippleDrawRings(AreaRippleQuad* quad);
 static void Area_DropsDraw(void);
@@ -17,9 +21,9 @@ static void Area_ClearEffectRows(void);
 /* func_801F2C48 */
 MATCH static void Area_RippleStart(void) {
     AreaRippleQuad* quad;
-    s32             pos[3];
+    s32             pos[AREA067_POS_COUNT];
     DVECTOR         screen;
-    u8              scratch[32];
+    u8              scratch[AREA067_SCRATCH_BYTES];
 
     quad                          = (AreaRippleQuad*)&SELF(Actor)->vel.x;
     g_AreaMaekyssGorgeRippleCellX = TO_COORD(28);
@@ -319,7 +323,7 @@ MATCH static void Area_DropDraw(s16* row) {
 }
 
 typedef struct AreaDropRow {
-    s16 values[6];
+    s16 values[AREA067_VALUES_COUNT];
     s16 active;
 } AreaDropRow;
 
@@ -668,7 +672,7 @@ MATCH static void Area_StartGeneFoundEvent(void) {
 }
 
 /* D_801F4624 */
-Callback g_AreaModeHandlers[] = {
+Callback g_AreaModeHandlers[AREA067_MODE_HANDLERS_COUNT] = {
     Area_RippleStart, Area_RippleSpin,  Area_RipplePause, Area_RippleOpen,
     Area_RipplePour,  Area_RippleClose, Area_RippleLift,  Area_RippleEnd,
 };

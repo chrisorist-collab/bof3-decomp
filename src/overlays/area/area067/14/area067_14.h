@@ -6,14 +6,22 @@
 
 #include "overlays/area/worlds/world01.h"
 
+#define AREA067_MODE_HANDLERS_COUNT                      8
+#define AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES 8
+#define AREA067_MAEKYSS_GORGE_TYPE_1_MEMBER_CLAIMS_BYTES 8
+#define AREA067_MAEKYSS_GORGE_TYPE_4_MEMBER_CLAIMS_BYTES 12
+#define AREA067_MAEKYSS_GORGE_PICK_MESSAGES_COUNT        6
+#define AREA067_MAEKYSS_GORGE_ANSWER_MESSAGES_COUNT      6
+#define AREA067_MAEKYSS_GORGE_PROMPT_MESSAGES_COUNT      2
+
 /* D_80146954 declared in sys/actor.h. */
-extern Callback g_AreaModeHandlers[];
-extern u8       g_AreaMaekyssGorgeType3MemberSpawns[];
-extern u8       g_AreaMaekyssGorgeType1MemberClaims[];
-extern u8       g_AreaMaekyssGorgeType4MemberClaims[];
-extern u16      g_AreaMaekyssGorgePickMessages[];
-extern u16      g_AreaMaekyssGorgeAnswerMessages[];
-extern u16      g_AreaMaekyssGorgePromptMessages[];
+extern Callback g_AreaModeHandlers[AREA067_MODE_HANDLERS_COUNT];
+extern u8       g_AreaMaekyssGorgeType3MemberSpawns[AREA067_MAEKYSS_GORGE_TYPE_3_MEMBER_SPAWNS_BYTES];
+extern u8       g_AreaMaekyssGorgeType1MemberClaims[AREA067_MAEKYSS_GORGE_TYPE_1_MEMBER_CLAIMS_BYTES];
+extern u8       g_AreaMaekyssGorgeType4MemberClaims[AREA067_MAEKYSS_GORGE_TYPE_4_MEMBER_CLAIMS_BYTES];
+extern u16      g_AreaMaekyssGorgePickMessages[AREA067_MAEKYSS_GORGE_PICK_MESSAGES_COUNT];
+extern u16      g_AreaMaekyssGorgeAnswerMessages[AREA067_MAEKYSS_GORGE_ANSWER_MESSAGES_COUNT];
+extern u16      g_AreaMaekyssGorgePromptMessages[AREA067_MAEKYSS_GORGE_PROMPT_MESSAGES_COUNT];
 extern s32      g_AreaMaekyssGorgeRippleCellX;
 extern s32      g_AreaMaekyssGorgeRippleCellY;
 
