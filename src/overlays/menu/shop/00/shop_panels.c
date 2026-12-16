@@ -679,7 +679,7 @@ MATCH void Shop_SkillInkCountPanelSlideLeft(void) {
 
 /* func_801E45C0 */
 MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
-    u8  entries[17];
+    u8  entries[MASTER_COUNT];
     u8  row_offset;
     u8  count;
     u8  i;

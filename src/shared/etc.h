@@ -28,7 +28,43 @@ typedef struct PartySwapSlotFlags {
 ASSERT_OFFSET(PartySwapSlotFlags, reserve, 0x01);
 ASSERT_SIZE(PartySwapSlotFlags, 0x02);
 
-FAKE_ALIAS_DECL(s8 D_801448EA[1]);
+#define MENU_CHARACTER_FRAME_PART_COUNT  47
+#define MENU_STAT_FRAME_LEFT_PART_COUNT  14
+#define MENU_STAT_FRAME_MID_PART_COUNT   3
+#define MENU_STAT_FRAME_RIGHT_PART_COUNT 8
+#define MENU_CAPTION_SIDE_PART_COUNT     4
+#define MENU_CAPTION_MID_PART_COUNT      3
+#define MENU_CLOCK_CAPTION_PART_COUNT    6
+#define MENU_FORMATION_FRAME_LEFT_PARTS  11
+#define MENU_FORMATION_FRAME_MID_PARTS   3
+#define MENU_FORMATION_FRAME_RIGHT_PARTS 7
+#define MENU_COMMAND_FRAME_PART_COUNT    8
+#define MENU_EXPERIENCE_SPRITE_COUNT     30
+#define MENU_EQUIP_STAT_SPRITE_COUNT     30
+#define MENU_SHORT_LABEL_SIZE            4
+#define MENU_MEDIUM_LABEL_SIZE           8
+#define MENU_STAT_LABELS_BYTES           24
+#define MENU_PORTRAIT_ATLAS_BYTES        48
+#define MENU_COMMAND_LABEL_COUNT         23
+#define MENU_COMMAND_ROW_COUNT           9
+#define MENU_COMMAND_ROW_BYTES           5
+#define MENU_SORT_HEADER_PART_COUNT      12
+#define MENU_SORT_ROW_FRAME_PART_COUNT   3
+#define MENU_SORT_FOOTER_PART_COUNT      15
+#define MENU_CLUT_STRIP_CELL_COUNT       43
+#define MENU_CLUT_STRIP_ENTRY_COUNT      0x4C
+#define MENU_CLUT_STRIP_PALETTE_COUNT    4
+#define SAVE_SLOT_ROW_COUNT              3
+#define SAVE_CARD_DIGIT_BYTES            4
+#define SAVE_CARD_DIGIT_COUNT            10
+#define SAVE_CARD_PORT_LABEL_BYTES       4
+#define FAIRY_ROSTER_COUNT               60
+#define FAIRY_ROSTER_ENTRY_BYTES         9
+#define FAIRY_ROOM_STRIDE_BYTES          8
+#define MENU_ABILITY_LIST_COUNT          4
+#define ETC_ALIAS_BYTE_SLOTS             1
+
+FAKE_ALIAS_DECL(s8 D_801448EA[ETC_ALIAS_BYTE_SLOTS]);
 /* The game state the overlay tests. */
 FAKE_ALIAS_DECL(u32 D_80145034); /* 0x80145034 */
 FAKE_ALIAS_DECL(u32 D_80145038);
@@ -37,7 +73,7 @@ FAKE_ALIAS_DECL(u8 D_801455C4);
 FAKE_ALIAS_DECL(u8 D_801455C5);
 /* The fairy village rooms, eight bytes each. */
 /* D_801457A8 */
-FAKE_ALIAS_DECL(const u8 g_FairyRooms[]);
+FAKE_ALIAS_DECL(const u8 g_FairyRooms[FAIRY_ROOM_STRIDE_BYTES]);
 FAKE_ALIAS_DECL(u8 D_8014842D);
 FAKE_ALIAS_DECL(u8 D_8014842E);
 FAKE_ALIAS_DECL(u8 D_8014842F);
@@ -54,43 +90,43 @@ FAKE_ALIAS_DECL(u8 D_8014860A);
 FAKE_ALIAS_DECL(u8 D_8014860B);
 FAKE_ALIAS_DECL(u8 g_MenuSelectRow);
 /* D_801D3F58 (sisyou), D_801D8780 (bate), D_801D97A4 (shisu), D_801E547C (shop), D_801EC598 (start) */
-extern SpriteRunPart g_MenuCharacterFrameSprites[47];
+extern SpriteRunPart g_MenuCharacterFrameSprites[MENU_CHARACTER_FRAME_PART_COUNT];
 /* D_801EC628 */
-extern SpriteRunPart g_MenuStatFrameLeft[14];
+extern SpriteRunPart g_MenuStatFrameLeft[MENU_STAT_FRAME_LEFT_PART_COUNT];
 /* D_801EC654 */
-extern SpriteRunPart g_MenuStatFrameMiddle[3];
+extern SpriteRunPart g_MenuStatFrameMiddle[MENU_STAT_FRAME_MID_PART_COUNT];
 /* D_801EC660 */
-extern SpriteRunPart g_MenuStatFrameRight[8];
+extern SpriteRunPart g_MenuStatFrameRight[MENU_STAT_FRAME_RIGHT_PART_COUNT];
 /* D_801EC678 */
-extern SpriteRunPart g_MenuCaptionLeft[4];
+extern SpriteRunPart g_MenuCaptionLeft[MENU_CAPTION_SIDE_PART_COUNT];
 /* D_801EC684 */
-extern SpriteRunPart g_MenuCaptionMiddle[3];
+extern SpriteRunPart g_MenuCaptionMiddle[MENU_CAPTION_MID_PART_COUNT];
 /* D_801D4048 (sisyou), D_801D8B18 (bate), D_801D9B3C (shisu), D_801E5814 (shop), D_801EC930 (start) */
-extern u8            g_MenuLabelPoison[8];
+extern u8            g_MenuLabelPoison[MENU_MEDIUM_LABEL_SIZE];
 /* D_801D4050 (sisyou), D_801D8B20 (bate), D_801D9B44 (shisu), D_801E581C (shop), D_801EC938 (start) */
-extern u8            g_MenuLabelConfusion[8];
+extern u8            g_MenuLabelConfusion[MENU_MEDIUM_LABEL_SIZE];
 /* D_801EC940 */
-extern u8            g_MenuLabelPower[4];
+extern u8            g_MenuLabelPower[MENU_SHORT_LABEL_SIZE];
 /* D_801EC944 */
-extern u8            g_MenuLabelDefense[4];
+extern u8            g_MenuLabelDefense[MENU_SHORT_LABEL_SIZE];
 /* D_801EC948 */
-extern u8            g_MenuLabelIntelligence[4];
+extern u8            g_MenuLabelIntelligence[MENU_SHORT_LABEL_SIZE];
 
 /* D_801E5A24 (shop), D_801ECB40 (start) */
-extern UvRect      g_MenuClutStripCells[43];
+extern UvRect      g_MenuClutStripCells[MENU_CLUT_STRIP_CELL_COUNT];
 /* D_801E5AD0 (shop), D_801ECBEC (start) */
-extern u8          g_MenuClutStripEntries[0x4C];
+extern u8          g_MenuClutStripEntries[MENU_CLUT_STRIP_ENTRY_COUNT];
 /* D_801E5B1C (shop), D_801ECC38 (start) */
-extern u8          g_MenuClutStripPalettes[4];
+extern u8          g_MenuClutStripPalettes[MENU_CLUT_STRIP_PALETTE_COUNT];
 /* D_801E6074 (shop), D_801ED804 (start) */
 extern u8          g_SaveSlotFirst;
 /* D_801E6078 (shop), D_801ED808 (start) */
 extern u8          g_SaveSlotCount;
 /* D_801E6098 (shop), D_801ED80C (start) */
-extern SaveSlotRow g_SaveSlots[];
+extern SaveSlotRow g_SaveSlots[SAVE_SLOT_ROW_COUNT];
 /* The fairy roster: nine bytes a fairy, the five-byte name first. */
 /* D_801F2700 */
-extern u8          g_Fairies[][9];
+extern u8          g_Fairies[FAIRY_ROSTER_COUNT][FAIRY_ROSTER_ENTRY_BYTES];
 /* Max room slots per Fairy Village area (175..185). */
 extern u8          g_FairyAreaRoomLimits[FAIRY_AREA_LIMIT_COUNT];
 /* The active village UI record the fairy scenes hand to one another. */

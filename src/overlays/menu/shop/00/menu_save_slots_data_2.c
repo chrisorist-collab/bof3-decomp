@@ -1,27 +1,27 @@
 #include "shop_00.h"
 
-static char s_SaveCardDigit0[4] = "\x82\x4F";
+static char s_SaveCardDigit0[SAVE_CARD_DIGIT_BYTES] = "\x82\x4F";
 
-static char s_SaveCardDigit1[4] = "\x82\x50";
+static char s_SaveCardDigit1[SAVE_CARD_DIGIT_BYTES] = "\x82\x50";
 
-static char s_SaveCardDigit2[4] = "\x82\x51";
+static char s_SaveCardDigit2[SAVE_CARD_DIGIT_BYTES] = "\x82\x51";
 
-static char s_SaveCardDigit3[4] = "\x82\x52";
+static char s_SaveCardDigit3[SAVE_CARD_DIGIT_BYTES] = "\x82\x52";
 
-static char s_SaveCardDigit4[4] = "\x82\x53";
+static char s_SaveCardDigit4[SAVE_CARD_DIGIT_BYTES] = "\x82\x53";
 
-static char s_SaveCardDigit5[4] = "\x82\x54";
+static char s_SaveCardDigit5[SAVE_CARD_DIGIT_BYTES] = "\x82\x54";
 
-static char s_SaveCardDigit6[4] = "\x82\x55";
+static char s_SaveCardDigit6[SAVE_CARD_DIGIT_BYTES] = "\x82\x55";
 
-static char s_SaveCardDigit7[4] = "\x82\x56";
+static char s_SaveCardDigit7[SAVE_CARD_DIGIT_BYTES] = "\x82\x56";
 
-static char s_SaveCardDigit8[4] = "\x82\x57";
+static char s_SaveCardDigit8[SAVE_CARD_DIGIT_BYTES] = "\x82\x57";
 
-static char s_SaveCardDigit9[4] = "\x82\x58";
+static char s_SaveCardDigit9[SAVE_CARD_DIGIT_BYTES] = "\x82\x58";
 
 /* D_801E5434 */
-const char* g_SaveCardFullWidthDigits[10] = {
+const char* g_SaveCardFullWidthDigits[SAVE_CARD_DIGIT_COUNT] = {
     s_SaveCardDigit0, s_SaveCardDigit1, s_SaveCardDigit2, s_SaveCardDigit3, s_SaveCardDigit4,
     s_SaveCardDigit5, s_SaveCardDigit6, s_SaveCardDigit7, s_SaveCardDigit8, s_SaveCardDigit9,
 };
@@ -33,7 +33,7 @@ Callback g_InoculationSubStepHandlers[INOCULATION_STEP_COUNT] = {
 };
 
 /* D_801E547C */
-SpriteRunPart g_MenuCharacterFrameSprites[47] = {
+SpriteRunPart g_MenuCharacterFrameSprites[MENU_CHARACTER_FRAME_PART_COUNT] = {
     {0,  0, 0             },
     {0,  2, 2             },
     {3,  0, 1             },
@@ -84,7 +84,7 @@ SpriteRunPart g_MenuCharacterFrameSprites[47] = {
 };
 
 /* D_801E550C */
-SpriteRunPart g_MenuStatFrameLeft[14] = {
+SpriteRunPart g_MenuStatFrameLeft[MENU_STAT_FRAME_LEFT_PART_COUNT] = {
     {0, 0, 15            },
     {0, 1, 16            },
     {0, 2, 16            },
@@ -102,14 +102,14 @@ SpriteRunPart g_MenuStatFrameLeft[14] = {
 };
 
 /* D_801E5538 */
-SpriteRunPart g_MenuStatFrameMiddle[3] = {
+SpriteRunPart g_MenuStatFrameMiddle[MENU_STAT_FRAME_MID_PART_COUNT] = {
     {2, 0, 13            },
     {2, 5, 14            },
     {0, 0, SPRITE_RUN_END},
 };
 
 /* D_801E5544 */
-SpriteRunPart g_MenuStatFrameRight[8] = {
+SpriteRunPart g_MenuStatFrameRight[MENU_STAT_FRAME_RIGHT_PART_COUNT] = {
     {18, 0, 18            },
     {18, 1, 16            },
     {18, 2, 16            },
@@ -121,7 +121,7 @@ SpriteRunPart g_MenuStatFrameRight[8] = {
 };
 
 /* D_801E555C */
-SpriteRunPart g_MenuCaptionLeft[4] = {
+SpriteRunPart g_MenuCaptionLeft[MENU_CAPTION_SIDE_PART_COUNT] = {
     {0, 0, 40            },
     {0, 1, 43            },
     {0, 2, 45            },
@@ -129,14 +129,14 @@ SpriteRunPart g_MenuCaptionLeft[4] = {
 };
 
 /* D_801E5568 */
-SpriteRunPart g_MenuCaptionMiddle[3] = {
+SpriteRunPart g_MenuCaptionMiddle[MENU_CAPTION_MID_PART_COUNT] = {
     {1, 0, 41            },
     {1, 2, 46            },
     {0, 0, SPRITE_RUN_END},
 };
 
 /* D_801E5574 */
-SpriteRunPart g_MenuCaptionRight[4] = {
+SpriteRunPart g_MenuCaptionRight[MENU_CAPTION_SIDE_PART_COUNT] = {
     {12, 0, 42            },
     {12, 1, 44            },
     {12, 2, 47            },
@@ -144,7 +144,7 @@ SpriteRunPart g_MenuCaptionRight[4] = {
 };
 
 /* D_801E5580 */
-SpriteRunPart g_MenuClockCaption[6] = {
+SpriteRunPart g_MenuClockCaption[MENU_CLOCK_CAPTION_PART_COUNT] = {
     {0, 0, 48            },
     {0, 2, 45            },
     {1, 2, 46            },
@@ -154,7 +154,7 @@ SpriteRunPart g_MenuClockCaption[6] = {
 };
 
 /* D_801E5594 */
-SpriteRunPart g_MenuFormationFrameLeft[11] = {
+SpriteRunPart g_MenuFormationFrameLeft[MENU_FORMATION_FRAME_LEFT_PARTS] = {
     {0, 0, 28            },
     {0, 1, 29            },
     {0, 2, 29            },
@@ -169,14 +169,14 @@ SpriteRunPart g_MenuFormationFrameLeft[11] = {
 };
 
 /* D_801E55B8 */
-SpriteRunPart g_MenuFormationFrameMiddle[3] = {
+SpriteRunPart g_MenuFormationFrameMiddle[MENU_FORMATION_FRAME_MID_PARTS] = {
     {2, 0, 13            },
     {2, 4, 38            },
     {0, 0, SPRITE_RUN_END},
 };
 
 /* D_801E55C4 */
-SpriteRunPart g_MenuFormationFrameRight[7] = {
+SpriteRunPart g_MenuFormationFrameRight[MENU_FORMATION_FRAME_RIGHT_PARTS] = {
     {8, 0, 18            },
     {8, 1, 16            },
     {8, 2, 16            },
@@ -187,7 +187,7 @@ SpriteRunPart g_MenuFormationFrameRight[7] = {
 };
 
 /* D_801E55DC */
-SpriteRunPart g_MenuCommandFrame[8] = {
+SpriteRunPart g_MenuCommandFrame[MENU_COMMAND_FRAME_PART_COUNT] = {
     {0, 0, 50            },
     {0, 2, 51            },
     {1, 2, 52            },
@@ -199,7 +199,7 @@ SpriteRunPart g_MenuCommandFrame[8] = {
 };
 
 /* D_801E55F4 */
-SpriteRunPart g_MenuCommandFrameSelected[8] = {
+SpriteRunPart g_MenuCommandFrameSelected[MENU_COMMAND_FRAME_PART_COUNT] = {
     {0, 0, 54            },
     {0, 2, 55            },
     {1, 2, 56            },
@@ -211,7 +211,7 @@ SpriteRunPart g_MenuCommandFrameSelected[8] = {
 };
 
 /* D_801E560C */
-SpriteRunPart g_MenuEquipCompareSprites[14] = {
+SpriteRunPart g_MenuEquipCompareSprites[MENU_EQUIP_COMPARE_SPRITE_COUNT] = {
     {0,  0, 11            },
     {1,  0, 12            },
     {4,  0, 1             },
@@ -229,7 +229,7 @@ SpriteRunPart g_MenuEquipCompareSprites[14] = {
 };
 
 /* D_801E5638 */
-SpriteRunPart g_MenuListTab2OffSprites[4] = {
+SpriteRunPart g_MenuListTab2OffSprites[MENU_INVENTORY_TAB_SPRITE_COUNT] = {
     {0, 0, 11            },
     {1, 0, 20            },
     {2, 0, 12            },
@@ -237,7 +237,7 @@ SpriteRunPart g_MenuListTab2OffSprites[4] = {
 };
 
 /* D_801E5644 */
-SpriteRunPart g_MenuInventoryTab1OffSprites[4] = {
+SpriteRunPart g_MenuInventoryTab1OffSprites[MENU_INVENTORY_TAB_SPRITE_COUNT] = {
     {15, 0, 9             },
     {17, 0, 10            },
     {18, 0, 21            },
@@ -245,7 +245,7 @@ SpriteRunPart g_MenuInventoryTab1OffSprites[4] = {
 };
 
 /* D_801E5650 */
-SpriteRunPart g_MenuListTab2OnSprites[4] = {
+SpriteRunPart g_MenuListTab2OnSprites[MENU_INVENTORY_TAB_SPRITE_COUNT] = {
     {0, 0, 11            },
     {1, 0, 45            },
     {2, 0, 12            },
@@ -253,7 +253,7 @@ SpriteRunPart g_MenuListTab2OnSprites[4] = {
 };
 
 /* D_801E565C */
-SpriteRunPart g_MenuInventoryTab1OnSprites[4] = {
+SpriteRunPart g_MenuInventoryTab1OnSprites[MENU_INVENTORY_TAB_SPRITE_COUNT] = {
     {15, 0, 9             },
     {17, 0, 10            },
     {18, 0, 46            },
@@ -261,7 +261,7 @@ SpriteRunPart g_MenuInventoryTab1OnSprites[4] = {
 };
 
 /* D_801E5668 */
-SpriteRunPart g_MenuListTab1OffSprites[4] = {
+SpriteRunPart g_MenuListTab1OffSprites[MENU_INVENTORY_TAB_SPRITE_COUNT] = {
     {15, 0, 9             },
     {17, 0, 10            },
     {18, 0, 31            },
@@ -269,7 +269,7 @@ SpriteRunPart g_MenuListTab1OffSprites[4] = {
 };
 
 /* D_801E5674 */
-SpriteRunPart g_MenuListTab1OnSprites[4] = {
+SpriteRunPart g_MenuListTab1OnSprites[MENU_INVENTORY_TAB_SPRITE_COUNT] = {
     {15, 0, 9             },
     {17, 0, 10            },
     {18, 0, 47            },
@@ -277,7 +277,7 @@ SpriteRunPart g_MenuListTab1OnSprites[4] = {
 };
 
 /* D_801E5680 */
-SpriteRunPart g_MenuExperienceSprites[30] = {
+SpriteRunPart g_MenuExperienceSprites[MENU_EXPERIENCE_SPRITE_COUNT] = {
     {0,  0, 11            },
     {1,  0, 12            },
     {4,  0, 1             },
@@ -311,7 +311,7 @@ SpriteRunPart g_MenuExperienceSprites[30] = {
 };
 
 /* D_801E56DC */
-SpriteRunPart g_MenuEquipStatSprites[30] = {
+SpriteRunPart g_MenuEquipStatSprites[MENU_EQUIP_STAT_SPRITE_COUNT] = {
     {0,  0, 23            },
     {1,  0, 24            },
     {2,  0, 24            },
@@ -346,7 +346,7 @@ SpriteRunPart g_MenuEquipStatSprites[30] = {
 
 /* clang-format off */
 /* D_801E5738 */
-SpriteRunPart g_SaveSlotFrameSprites[73] = {
+SpriteRunPart g_SaveSlotFrameSprites[SAVE_SLOT_FRAME_SPRITE_COUNT] = {
     {0, 0, 0}, {3, 0, 1}, {4, 0, 1}, {5, 0, 1},
     {6, 0, 1}, {7, 0, 1}, {8, 0, 1}, {9, 0, 1},
     {0, 2, 20}, {6, 2, 21}, {7, 2, 21}, {8, 2, 21},

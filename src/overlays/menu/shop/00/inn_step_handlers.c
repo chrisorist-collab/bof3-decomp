@@ -34,7 +34,7 @@ Callback g_ShopCampRestSubStepHandlers[SHOP_STEP10_COUNT] = {
 };
 
 /* D_801E537C */
-ShopCampSpawnPos g_CampPartySpawnPositions[3][3] = {
+ShopCampSpawnPos g_CampPartySpawnPositions[SHOP_CAMP_SPAWN_GROUP_COUNT][SHOP_CAMP_SPAWN_SLOT_COUNT] = {
     {
      {0x003D0000, 0x000E0000, 0x01000000, 0},
      {0x003E0000, 0x000C0000, 0x01000000, 0},

@@ -627,7 +627,7 @@ MATCH static void Menu_PartySwapClearScreen(void) {
 
 /* Cells of 6 bytes, two cells per 0xC row: Menu_PartySwapDrawRows reads [row][side]. */
 /* D_801E5BC8 */
-PartySwapCell g_PartySwapCells[3][2] = {
+PartySwapCell g_PartySwapCells[PARTY_SLOT_COUNT][SHOP_PARTY_SWAP_SIDE_COUNT] = {
     {{0x0011, 0x003E, 0, 0}, {0x009D, 0x0041, 1, 0}},
     {{0x0011, 0x0074, 0, 0}, {0x009D, 0x0075, 1, 0}},
     {{0x0011, 0x00AA, 0, 0}, {0x009D, 0x00A9, 1, 0}},
@@ -655,7 +655,7 @@ BoatPartyPos g_ShopBoatPartyPositions[PARTY_SLOT_COUNT] = {
 
 /* The step each facing walks, by Facing; read by Menu_PartySwapReplaceChoose. */
 /* D_801E5C48 */
-Pos2 g_ShopFacingSteps[8] = {
+Pos2 g_ShopFacingSteps[FACING_COUNT] = {
     {1,  1 },
     {0,  1 },
     {-1, 1 },
@@ -667,13 +667,13 @@ Pos2 g_ShopFacingSteps[8] = {
 };
 
 /* D_801E5C68 */
-u8 g_ShopStatusLabelPoison[8] = {0xFF, 0xFF, 0xA0, 0x62, 0x00, 0x00, 0x00, 0x00};
+u8 g_ShopStatusLabelPoison[MENU_MEDIUM_LABEL_SIZE] = {0xFF, 0xFF, 0xA0, 0x62, 0x00, 0x00, 0x00, 0x00};
 
 /* D_801E5C70 */
-u8 g_ShopStatusLabelConfusion[8] = {0x64, 0x88, 0x81, 0x88, 0x00, 0x30, 0x31, 0x0B};
+u8 g_ShopStatusLabelConfusion[MENU_MEDIUM_LABEL_SIZE] = {0x64, 0x88, 0x81, 0x88, 0x00, 0x30, 0x31, 0x0B};
 
 /* D_801E5C78 */
-SpriteRunPart g_ShopLine1Run[4] = {
+SpriteRunPart g_ShopLine1Run[MENU_INVENTORY_TAB_SPRITE_COUNT] = {
     {0, 0, 11            },
     {1, 0, 20            },
     {2, 0, 12            },
@@ -681,7 +681,7 @@ SpriteRunPart g_ShopLine1Run[4] = {
 };
 
 /* D_801E5C84 */
-SpriteRunPart g_ShopLine2Run[4] = {
+SpriteRunPart g_ShopLine2Run[MENU_INVENTORY_TAB_SPRITE_COUNT] = {
     {15, 0, 9             },
     {17, 0, 10            },
     {18, 0, 21            },
@@ -689,14 +689,14 @@ SpriteRunPart g_ShopLine2Run[4] = {
 };
 
 /* D_801E5C90 */
-SpriteRunPart g_ShopLine1FlagRun[4] = {
+SpriteRunPart g_ShopLine1FlagRun[MENU_INVENTORY_TAB_SPRITE_COUNT] = {
     {0, 0, 11            },
     {1, 0, 45            },
     {2, 0, 12            },
     {0, 0, SPRITE_RUN_END},
 };
 /* D_801E5C9C */
-SpriteRunPart g_ShopLine2FlagRun[4] = {
+SpriteRunPart g_ShopLine2FlagRun[MENU_INVENTORY_TAB_SPRITE_COUNT] = {
     {15, 0, 9             },
     {17, 0, 10            },
     {18, 0, 46            },
@@ -704,7 +704,7 @@ SpriteRunPart g_ShopLine2FlagRun[4] = {
 };
 
 /* D_801E5CA8 */
-SpriteRunPart g_ShopLine3Run[4] = {
+SpriteRunPart g_ShopLine3Run[MENU_INVENTORY_TAB_SPRITE_COUNT] = {
     {15, 0, 9             },
     {17, 0, 10            },
     {18, 0, 31            },
@@ -712,7 +712,7 @@ SpriteRunPart g_ShopLine3Run[4] = {
 };
 
 /* D_801E5CB4 */
-SpriteRunPart g_ShopLine3FlagRun[4] = {
+SpriteRunPart g_ShopLine3FlagRun[MENU_INVENTORY_TAB_SPRITE_COUNT] = {
     {15, 0, 9             },
     {17, 0, 10            },
     {18, 0, 47            },
@@ -720,7 +720,7 @@ SpriteRunPart g_ShopLine3FlagRun[4] = {
 };
 
 /* D_801E5CC0 */
-SpriteRunPart g_ShopSkillInkCaptionLeft[4] = {
+SpriteRunPart g_ShopSkillInkCaptionLeft[SHOP_SKILL_INK_CAPTION_SIDE_PARTS] = {
     {0, 0, 40            },
     {0, 1, 43            },
     {0, 2, 45            },
@@ -728,20 +728,20 @@ SpriteRunPart g_ShopSkillInkCaptionLeft[4] = {
 };
 
 /* D_801E5CCC */
-SpriteRunPart g_ShopSkillInkCaptionMiddle[3] = {
+SpriteRunPart g_ShopSkillInkCaptionMiddle[SHOP_SKILL_INK_CAPTION_MID_PARTS] = {
     {1, 0, 41            },
     {1, 2, 46            },
     {0, 0, SPRITE_RUN_END},
 };
 
 /* D_801E5CD8 */
-SpriteRunPart g_ShopSkillInkCaptionRight[4] = {
+SpriteRunPart g_ShopSkillInkCaptionRight[SHOP_SKILL_INK_CAPTION_SIDE_PARTS] = {
     {10, 0, 42            },
     {10, 1, 44            },
     {10, 2, 47            },
     {0,  0, SPRITE_RUN_END},
 };
-static u8 s_gap_801E5CE4[4] = {0x12, 0x11, 0x07, 0x00};
+static u8 s_gap_801E5CE4[SHOP_SKILL_INK_GAP_BYTES] = {0x12, 0x11, 0x07, 0x00};
 
 /* D_801E5CE8 */
 Callback g_SkillInkSubStepHandlers[SKILL_INK_STEP_COUNT] = {Menu_SkillInkOpen, Menu_SkillInkChooseCommand,
@@ -758,16 +758,16 @@ Callback g_SkillInkSub3StepHandlers[SKILL_INK_SUB3_COUNT] = {Menu_SkillInkSub3St
                                                              Menu_SkillInkSub3Step2};
 
 /* D_801E5D1C */
-u8 g_SkillInkNoteTitle[8] = "NOTE";
+u8 g_SkillInkNoteTitle[MENU_MEDIUM_LABEL_SIZE] = "NOTE";
 /* D_801E5D24 */
-u8 g_SkillInkListTitle[8] = "SKILL";
+u8 g_SkillInkListTitle[MENU_MEDIUM_LABEL_SIZE] = "SKILL";
 
 /* D_801E5D2C */
-Callback g_AbilityStockCommands[3] = {Menu_PackAbilityStock, Menu_SortAbilityStockByCostDescending,
-                                      Menu_SortAbilityStockByCostAscending};
+Callback g_AbilityStockCommands[SHOP_ABILITY_STOCK_CMD_COUNT] = {
+    Menu_PackAbilityStock, Menu_SortAbilityStockByCostDescending, Menu_SortAbilityStockByCostAscending};
 
 /* D_801E5D38 */
-u8 g_SkillInkCountLabel[] = "Ink";
+u8 g_SkillInkCountLabel[SHOP_SKILL_INK_COUNT_LABEL_SIZE] = "Ink";
 
 /* D_801E5D3C */
 Callback g_ShopStep9SubStepHandlers[SHOP_STEP9_COUNT] = {Shop_UpdateStep9Sub0, Shop_UpdateStep9Sub1,

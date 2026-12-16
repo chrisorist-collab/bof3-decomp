@@ -781,8 +781,8 @@ MATCH void Menu_SaveConfirmCreate(void) {
 
 /* func_801D5894 */
 MATCH void Menu_SaveCreateSlot(void) {
-    char date_label[24];
-    char save_name[64];
+    char date_label[SAVE_CARD_DATE_LABEL_BYTES];
+    char save_name[SAVE_CARD_NAME_BUFFER_BYTES];
 
     g_SaveSlotCount = 3;
     MENU_DRAW_HEADER();
@@ -910,7 +910,7 @@ MATCH void Menu_SaveAskNext(void) {
 }
 
 /* D_801D0C1C */
-char g_InnCostFormat[4]             = "%d";
+char g_InnCostFormat[MENU_FORMAT_SHORT_SIZE]                  = "%d";
 /* D_801D0C20 */
-char g_SaveCardFileNameFormat[0x18] = "BASLUS-00422BOF3%02d";
-char D_801D0C38[4]                  = "";
+char g_SaveCardFileNameFormat[SAVE_CARD_FILENAME_FORMAT_SIZE] = "BASLUS-00422BOF3%02d";
+char D_801D0C38[MENU_FORMAT_SHORT_SIZE]                       = "";
