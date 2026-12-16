@@ -150,12 +150,21 @@ typedef struct {
 
 ASSERT_SIZE(GameLocaleChoice, 0x0A);
 
+#define TILE_RUN_UNK_BYTES              4
+#define PALETTE_COLOR_COUNT             4
+#define ITEM_CAPACITY_FORMAT_SIZE       8
+#define ACTOR_VALUE_DIGITS_FORMAT_SIZE  4
+#define AREA_ACTION_FIND_FORMAT_SIZE    4
+#define UI_LIST_COUNT_FORMAT_SIZE       8
+#define UI_LIST_ABILITY_ROW_FORMAT_SIZE 4
+#define GAME_REWARD_ZENNY_FORMAT_SIZE   4
+
 typedef struct TileRun {
     u8 x;
     u8 y;
     u8 flags; /* TileRunFlags */
     u8 length;
-    u8 unk_04[4];
+    u8 unk_04[TILE_RUN_UNK_BYTES];
 } TileRun;
 
 ASSERT_SIZE(TileRun, TILE_RUN_SIZE);
@@ -221,7 +230,7 @@ typedef struct FloorDamageColors {
 ASSERT_SIZE(FloorDamageColors, 0x9);
 
 typedef struct PaletteColors {
-    u16 colors[4];
+    u16 colors[PALETTE_COLOR_COUNT];
 } PaletteColors;
 
 ASSERT_SIZE(PaletteColors, 0x8);
@@ -247,9 +256,9 @@ extern s8          D_80143F4E; /* 0x80143F4E */
 FAKE_ALIAS_DECL(s16 g_ScrollHeight); /* the exe declares it as an array; the scalar keeps these bytes */
 FAKE_ALIAS_DECL(s8 D_801448E8);      /* 0x801448E8 */
 FAKE_ALIAS_DECL(s16 D_801448F0);     /* 0x801448F0 */
-FAKE_ALIAS_DECL(u8 D_80144FC4[]);    /* 0x80144FC4; per-slot spawn-gate flag bytes */
-FAKE_ALIAS_DECL(u8 D_80145004[]);    /* 0x80145004 */
-FAKE_ALIAS_DECL(s32 D_8014503C);     /* 0x8014503C */
+FAKE_ALIAS_DECL(u8 D_80144FC4[SEARCH_SPOT_FLAG_BYTES]); /* 0x80144FC4; per-slot spawn-gate flag bytes */
+FAKE_ALIAS_DECL(u8 D_80145004[CHEST_FLAG_BYTES]);       /* 0x80145004 */
+FAKE_ALIAS_DECL(s32 D_8014503C);                        /* 0x8014503C */
 /* D_80145E9B declared in game/state.h. */
 FAKE_ALIAS_DECL(u8 D_80145F00); /* 0x80145F00 */
 /* D_80145FB8 declared in game/state.h. */
@@ -257,13 +266,13 @@ FAKE_ALIAS_DECL(volatile u8 D_80146256);
 FAKE_ALIAS_DECL(u8 D_80146260);
 FAKE_ALIAS_DECL(u8 D_80146261);
 FAKE_ALIAS_DECL(u8 D_80146262);
-FAKE_ALIAS_DECL(s32 D_80146264); /* 0x80146264 */
-FAKE_ALIAS_DECL(s16 D_80146266); /* 0x80146266 */
-FAKE_ALIAS_DECL(s32 D_80146268); /* 0x80146268 */
-FAKE_ALIAS_DECL(s16 D_8014626A); /* 0x8014626A */
-extern u8 D_80146893[];          /* 0x80146893 */
-extern u8 D_801468BE[];          /* 0x801468BE */
-extern u8 D_801468C2[];          /* 0x801468C2 */
+FAKE_ALIAS_DECL(s32 D_80146264);        /* 0x80146264 */
+FAKE_ALIAS_DECL(s16 D_80146266);        /* 0x80146266 */
+FAKE_ALIAS_DECL(s32 D_80146268);        /* 0x80146268 */
+FAKE_ALIAS_DECL(s16 D_8014626A);        /* 0x8014626A */
+extern u8 D_80146893[ACTOR_POOL_BYTES]; /* 0x80146893 */
+extern u8 D_801468BE[ACTOR_POOL_BYTES]; /* 0x801468BE */
+extern u8 D_801468C2[ACTOR_POOL_BYTES]; /* 0x801468C2 */
 /* D_80147A58 */
 FAKE_ALIAS_DECL(s8 g_MenuSelectValue); /* 0x80148654 */
 extern s8 D_80148656;                  /* 0x80148656 */
@@ -279,31 +288,31 @@ extern s16                        g_AreaClimbHeightOffsets[CHAR_ID_SLOT_COUNT]; 
 /* D_80181CA8 */
 extern const Offset2              g_FormationPartyOffsets[FORMATION_COUNT * PARTY_SLOT_COUNT];
 /* D_8018214C */
-extern const MATRIX               g_AreaDefaultColorMatrix; /* 0x8018214C */
-extern u8                         s_ScriptCopyBlock[16];    /* 0x8018216C */
+extern const MATRIX               g_AreaDefaultColorMatrix;                  /* 0x8018214C */
+extern u8                         s_ScriptCopyBlock[SCRIPT_COPY_BLOCK_SIZE]; /* 0x8018216C */
 /* D_8018217C */
-extern const ScriptOpCallback     g_AreaScriptTests[17]; /* 0x8018217C */
+extern const ScriptOpCallback     g_AreaScriptTests[AREA_SCRIPT_TEST_COUNT]; /* 0x8018217C */
 /* D_801821C0 */
-extern ScriptVarOpCallback        g_ScriptFlowOperandHandlers[];
+extern ScriptVarOpCallback        g_ScriptFlowOperandHandlers[SCRIPT_FLOW_OPERAND_HANDLER_COUNT];
 /* D_80195858 */
-extern char                       g_ItemCapacityFormat[]; /* 0x80195858 */
+extern char                       g_ItemCapacityFormat[ITEM_CAPACITY_FORMAT_SIZE]; /* 0x80195858 */
 /* D_80195860 */
-extern char                       g_ActorValueDigitsFormat[]; /* 0x80195860 */
+extern char                       g_ActorValueDigitsFormat[ACTOR_VALUE_DIGITS_FORMAT_SIZE]; /* 0x80195860 */
 /* D_80195ED4 */
 extern AreaActionStepHandlers     g_AreaActionStepHandlers; /* 0x80195ED4 */
 /* D_80195F0C */
-extern char                       g_AreaActionFindFormat[]; /* 0x80195F0C */
+extern char                       g_AreaActionFindFormat[AREA_ACTION_FIND_FORMAT_SIZE]; /* 0x80195F0C */
 /* D_80195F10 */
 extern AreaActionStepHandlers     g_AreaActionAltStepHandlers; /* 0x80195F10 */
 /* D_80195F44 */
 extern AreaActionFadeStepHandlers g_AreaActionFadeStepHandlers; /* 0x80195F44 */
 /* D_80195F90 */
-extern char                       g_UIListCountFormat[];
+extern char                       g_UIListCountFormat[UI_LIST_COUNT_FORMAT_SIZE];
 /* The format that prints an ability row's cost. */
 /* D_80195F98 */
-extern char                       g_UIListAbilityRowFormat[]; /* 0x80195F98 */
+extern char                       g_UIListAbilityRowFormat[UI_LIST_ABILITY_ROW_FORMAT_SIZE]; /* 0x80195F98 */
 /* D_80195FBC */
-extern char                       g_GameRewardZennyFormat[]; /* 0x80195FBC */
+extern char                       g_GameRewardZennyFormat[GAME_REWARD_ZENNY_FORMAT_SIZE]; /* 0x80195FBC */
 /* D_80195FEC */
 extern FloorDamageColors          g_PartyFloorDamageColors;
 /* D_80195FF8 */
@@ -1065,106 +1074,106 @@ void Area_FillWideWalkCells(s16 from_x, s16 from_y, s16 to_x, s16 to_y);
 
 extern ScenarioHandlers g_Scenario00Handlers; /* 0x801FC9FC */
 /* D_801FCA88 */
-extern Callback         g_Scenario00RunHandlers[];
+extern Callback         g_Scenario00RunHandlers[SCENARIO_00_RUN_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario01Handlers; /* 0x801FE288 */
 /* D_801FE364 */
-extern Callback         g_Scenario01RunHandlers[];
+extern Callback         g_Scenario01RunHandlers[SCENARIO_01_RUN_HANDLER_COUNT];
 /* D_801FE370 */
-extern Callback         g_Scenario01DispatchHandlers[];
+extern Callback         g_Scenario01DispatchHandlers[SCENARIO_01_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario02Handlers; /* 0x801FE274 */
 /* D_801FE370 */
-extern Callback         g_Scenario02RunHandlers[];
+extern Callback         g_Scenario02RunHandlers[SCENARIO_02_RUN_HANDLER_COUNT];
 /* D_801FE374 */
-extern Callback         g_Scenario02DispatchHandlers[];
+extern Callback         g_Scenario02DispatchHandlers[SCENARIO_02_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario03Handlers; /* 0x801FCFC0 */
 /* D_801FD03C */
-extern Callback         g_Scenario03RunHandlers[];
+extern Callback         g_Scenario03RunHandlers[SCENARIO_03_RUN_HANDLER_COUNT];
 /* D_801FD044 */
-extern Callback         g_Scenario03DispatchHandlers[];
+extern Callback         g_Scenario03DispatchHandlers[SCENARIO_03_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario04Handlers; /* 0x801FA1F0 */
 /* D_801FA234 */
-extern Callback         g_Scenario04RunHandlers[];
+extern Callback         g_Scenario04RunHandlers[SCENARIO_04_RUN_HANDLER_COUNT];
 /* D_801FA23C */
-extern Callback         g_Scenario04DispatchHandlers[];
+extern Callback         g_Scenario04DispatchHandlers[SCENARIO_04_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario05Handlers; /* 0x801FD5C8 */
 /* D_801FD67C */
-extern Callback         g_Scenario05RunHandlers[];
+extern Callback         g_Scenario05RunHandlers[SCENARIO_05_RUN_HANDLER_COUNT];
 /* D_801FD6A8 */
-extern Callback         g_Scenario05DispatchHandlers[];
+extern Callback         g_Scenario05DispatchHandlers[SCENARIO_05_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario06Handlers; /* 0x801FE3C4 */
 /* D_801FE49C */
-extern Callback         g_Scenario06RunHandlers[];
+extern Callback         g_Scenario06RunHandlers[SCENARIO_06_RUN_HANDLER_COUNT];
 /* D_801FE4C4 */
-extern Callback         g_Scenario06DispatchHandlers[];
+extern Callback         g_Scenario06DispatchHandlers[SCENARIO_06_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario07Handlers; /* 0x801FDDFC */
 /* D_801FDFAC */
-extern Callback         g_Scenario07RunHandlers[];
+extern Callback         g_Scenario07RunHandlers[SCENARIO_07_RUN_HANDLER_COUNT];
 /* D_801FDFB4 */
-extern Callback         g_Scenario07DispatchHandlers[];
+extern Callback         g_Scenario07DispatchHandlers[SCENARIO_07_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario08Handlers; /* 0x801FE950 */
 /* D_801FE9CC */
-extern Callback         g_Scenario08RunHandlers[];
+extern Callback         g_Scenario08RunHandlers[SCENARIO_08_RUN_HANDLER_COUNT];
 /* D_801FE9E8 */
-extern Callback         g_Scenario08DispatchHandlers[];
+extern Callback         g_Scenario08DispatchHandlers[SCENARIO_08_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario09Handlers; /* 0x801FE3CC */
 /* D_801FE4F4 */
-extern Callback         g_Scenario09RunHandlers[];
+extern Callback         g_Scenario09RunHandlers[SCENARIO_09_RUN_HANDLER_COUNT];
 /* D_801FE52C */
-extern Callback         g_Scenario09DispatchHandlers[];
+extern Callback         g_Scenario09DispatchHandlers[SCENARIO_09_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario10Handlers; /* 0x801FE880 */
 /* D_801FE9B0 */
-extern Callback         g_Scenario10RunHandlers[];
+extern Callback         g_Scenario10RunHandlers[SCENARIO_10_RUN_HANDLER_COUNT];
 /* D_801FE9C8 */
-extern Callback         g_Scenario10DispatchHandlers[];
+extern Callback         g_Scenario10DispatchHandlers[SCENARIO_10_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario11Handlers; /* 0x801FAEDC */
 /* D_801FAF60 */
-extern Callback         g_Scenario11RunHandlers[];
+extern Callback         g_Scenario11RunHandlers[SCENARIO_11_RUN_HANDLER_COUNT];
 /* D_801FAF84 */
-extern Callback         g_Scenario11DispatchHandlers[];
+extern Callback         g_Scenario11DispatchHandlers[SCENARIO_11_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario12Handlers; /* 0x801FD1A4 */
 /* D_801FD24C */
-extern Callback         g_Scenario12RunHandlers[];
+extern Callback         g_Scenario12RunHandlers[SCENARIO_12_RUN_HANDLER_COUNT];
 /* D_801FD274 */
-extern Callback         g_Scenario12DispatchHandlers[];
+extern Callback         g_Scenario12DispatchHandlers[SCENARIO_12_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario13Handlers; /* 0x801FBF34 */
 /* D_801FBFC8 */
-extern Callback         g_Scenario13RunHandlers[];
+extern Callback         g_Scenario13RunHandlers[SCENARIO_13_RUN_HANDLER_COUNT];
 /* D_801FBFE8 */
-extern Callback         g_Scenario13DispatchHandlers[];
+extern Callback         g_Scenario13DispatchHandlers[SCENARIO_13_DISPATCH_HANDLER_COUNT];
 /* D_801FC404 */
 extern ScenarioHandlers g_Scenario14Handlers; /* 0x801FC404 */
 /* D_801FC488 */
-extern Callback         g_Scenario14RunHandlers[];
+extern Callback         g_Scenario14RunHandlers[SCENARIO_14_RUN_HANDLER_COUNT];
 /* D_801FC4BC */
-extern Callback         g_Scenario14DispatchHandlers[];
+extern Callback         g_Scenario14DispatchHandlers[SCENARIO_14_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario15Handlers; /* 0x801FE5F4 */
 /* D_801FE724 */
-extern Callback         g_Scenario15RunHandlers[];
+extern Callback         g_Scenario15RunHandlers[SCENARIO_15_RUN_HANDLER_COUNT];
 /* D_801FE734 */
-extern Callback         g_Scenario15DispatchHandlers[];
+extern Callback         g_Scenario15DispatchHandlers[SCENARIO_15_DISPATCH_HANDLER_COUNT];
 extern ScenarioHandlers g_Scenario16Handlers; /* 0x801F8538 */
 /* D_801F8570 */
-extern Callback         g_Scenario16RunHandlers[];
+extern Callback         g_Scenario16RunHandlers[SCENARIO_16_RUN_HANDLER_COUNT];
 /* D_801F8574 */
-extern Callback         g_Scenario16DispatchHandlers[];
+extern Callback         g_Scenario16DispatchHandlers[SCENARIO_16_DISPATCH_HANDLER_COUNT];
 /* D_801F9728 */
 extern ScenarioHandlers g_Scenario17Handlers; /* 0x801F9728 */
 /* D_801F9DC8 */
-extern Callback         g_Scenario17RunHandlers[];
+extern Callback         g_Scenario17RunHandlers[SCENARIO_17_RUN_HANDLER_COUNT];
 /* D_801F9DCC */
-extern Callback         g_Scenario17DispatchHandlers[];
+extern Callback         g_Scenario17DispatchHandlers[SCENARIO_17_DISPATCH_HANDLER_COUNT];
 /* D_801F6D58 */
 extern ScenarioHandlers g_Scenario18Handlers; /* 0x801F6D58 */
 /* D_801F6D80 */
-extern Callback         g_Scenario18RunHandlers[];
+extern Callback         g_Scenario18RunHandlers[SCENARIO_18_RUN_HANDLER_COUNT];
 /* D_801F6D84 */
-extern Callback         g_Scenario18DispatchHandlers[];
+extern Callback         g_Scenario18DispatchHandlers[SCENARIO_18_DISPATCH_HANDLER_COUNT];
 /* D_801F6DBC */
 extern ScenarioHandlers g_Scenario19Handlers; /* 0x801F6DBC */
 /* D_801F6DE4 */
-extern Callback         g_Scenario19RunHandlers[];
+extern Callback         g_Scenario19RunHandlers[SCENARIO_19_RUN_HANDLER_COUNT];
 /* D_801F6DE8 */
-extern Callback         g_Scenario19DispatchHandlers[];
+extern Callback         g_Scenario19DispatchHandlers[SCENARIO_19_DISPATCH_HANDLER_COUNT];
 
 #define AREA_DISPATCH_TIDAL_CAVES(on_tidal_caves, on_other)         \
     if (LOHU(g_GameArea.area_id) == AREA_ID_TIDAL_CAVES_ENTRANCE) { \

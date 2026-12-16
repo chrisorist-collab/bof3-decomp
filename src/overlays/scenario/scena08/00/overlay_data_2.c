@@ -18,7 +18,7 @@ SceneActorCallback g_SceneActorDispatch[3] ALIGNED(4) = {
 };
 
 /* D_801FE9CC */
-Callback g_Scenario08RunHandlers[7] = {
+Callback g_Scenario08RunHandlers[SCENARIO_08_RUN_HANDLER_COUNT] = {
     Scene_SetPartyWhelp,
     Scene_SetPartyRyuAdult,
     Party_JoinGarr,
@@ -29,7 +29,7 @@ Callback g_Scenario08RunHandlers[7] = {
 };
 
 /* D_801FE9E8 */
-Callback g_Scenario08DispatchHandlers[1] = {
+Callback g_Scenario08DispatchHandlers[SCENARIO_08_DISPATCH_HANDLER_COUNT] = {
     Party_RemoveGarr,
 };
 /* D_801FE9EC */

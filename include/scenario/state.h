@@ -32,6 +32,49 @@ ASSERT_SIZE(SceneEventState, 3);
 /* The live scene event; the overlay entries set mode and selection and the handlers dispatch on step. */
 FAKE_ALIAS_DECL(SceneEventState g_SceneEventState); /* g_SceneEventMode */
 
+#define SCENARIO_STATE_PAD_0A_BYTES        6
+#define SCENE_SAVED_BATTLE_ORDER_BYTES     8
+
+#define SCENARIO_00_RUN_HANDLER_COUNT      1
+#define SCENARIO_01_RUN_HANDLER_COUNT      3
+#define SCENARIO_01_DISPATCH_HANDLER_COUNT 1
+#define SCENARIO_02_RUN_HANDLER_COUNT      1
+#define SCENARIO_02_DISPATCH_HANDLER_COUNT 2
+#define SCENARIO_03_RUN_HANDLER_COUNT      2
+#define SCENARIO_03_DISPATCH_HANDLER_COUNT 1
+#define SCENARIO_04_RUN_HANDLER_COUNT      2
+#define SCENARIO_04_DISPATCH_HANDLER_COUNT 1
+#define SCENARIO_05_RUN_HANDLER_COUNT      11
+#define SCENARIO_05_DISPATCH_HANDLER_COUNT 5
+#define SCENARIO_06_RUN_HANDLER_COUNT      10
+#define SCENARIO_06_DISPATCH_HANDLER_COUNT 8
+#define SCENARIO_07_RUN_HANDLER_COUNT      2
+#define SCENARIO_07_DISPATCH_HANDLER_COUNT 2
+#define SCENARIO_08_RUN_HANDLER_COUNT      7
+#define SCENARIO_08_DISPATCH_HANDLER_COUNT 1
+#define SCENARIO_09_RUN_HANDLER_COUNT      14
+#define SCENARIO_09_DISPATCH_HANDLER_COUNT 10
+#define SCENARIO_10_RUN_HANDLER_COUNT      6
+#define SCENARIO_10_DISPATCH_HANDLER_COUNT 4
+#define SCENARIO_11_RUN_HANDLER_COUNT      9
+#define SCENARIO_11_DISPATCH_HANDLER_COUNT 5
+#define SCENARIO_12_RUN_HANDLER_COUNT      10
+#define SCENARIO_12_DISPATCH_HANDLER_COUNT 5
+#define SCENARIO_13_RUN_HANDLER_COUNT      8
+#define SCENARIO_13_DISPATCH_HANDLER_COUNT 1
+#define SCENARIO_14_RUN_HANDLER_COUNT      13
+#define SCENARIO_14_DISPATCH_HANDLER_COUNT 1
+#define SCENARIO_15_RUN_HANDLER_COUNT      4
+#define SCENARIO_15_DISPATCH_HANDLER_COUNT 1
+#define SCENARIO_16_RUN_HANDLER_COUNT      1
+#define SCENARIO_16_DISPATCH_HANDLER_COUNT 1
+#define SCENARIO_17_RUN_HANDLER_COUNT      1
+#define SCENARIO_17_DISPATCH_HANDLER_COUNT 1
+#define SCENARIO_18_RUN_HANDLER_COUNT      1
+#define SCENARIO_18_DISPATCH_HANDLER_COUNT 1
+#define SCENARIO_19_RUN_HANDLER_COUNT      1
+#define SCENARIO_19_DISPATCH_HANDLER_COUNT 1
+
 typedef struct ScenarioState {
     s8  scenario_id;
     u8  flags_01;
@@ -41,7 +84,7 @@ typedef struct ScenarioState {
     u8  sub_step;
     u16 timer;
     u16 last_encounter_steps;
-    u8  pad_0A[6]; /* the copy is 0x10 bytes; these six bytes have no reader */
+    u8  pad_0A[SCENARIO_STATE_PAD_0A_BYTES]; /* the copy is 0x10 bytes; these six bytes have no reader */
 } ScenarioState;
 
 ASSERT_OFFSET(ScenarioState, flags_01, 0x01);
@@ -105,6 +148,6 @@ FAKE_ALIAS_DECL(u16 g_SceneSavedRightDodaiHP);
 /* D_801FE4E4 */
 extern u8 g_SceneSavedPartySize;
 /* D_801FE4EC */
-extern u8 g_SceneSavedBattleOrder[];
+extern u8 g_SceneSavedBattleOrder[SCENE_SAVED_BATTLE_ORDER_BYTES];
 
 #endif

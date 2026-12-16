@@ -3,11 +3,13 @@
 
 #include "types.h"
 
-#define SCENE_FLAG_COUNT 798 /* scene ids with a flag pair */
+#define SCENE_FLAG_COUNT      798 /* scene ids with a flag pair */
 
 /* Two flag bytes per scene id, indexed by the scene id (@source: wiki:data/records). */
+#define SCENE_FLAG_PAIR_BYTES 2
+
 typedef struct SceneFlagPair {
-    u8 flags[2]; /* 0x00 */
+    u8 flags[SCENE_FLAG_PAIR_BYTES]; /* 0x00 */
 } SceneFlagPair;
 
 ASSERT_SIZE(SceneFlagPair, 2);

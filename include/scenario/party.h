@@ -89,8 +89,12 @@ extern Offset2        g_MenuFormationArrow[FORMATION_ARROW_VERTEX_COUNT];
 extern Offset2        g_MenuFormationArrowTurned[FORMATION_ARROW_VERTEX_COUNT];
 /* D_801D8F30 (bate), D_801D9F10 (shisu), D_801E612C (shop), D_801ED6C0 (start/08) */
 extern Offset2        g_MenuFormationSpots[PARTY_SLOT_COUNT];
-extern SpriteRunPart  g_MenuFormationFrameLeft[11];
-extern SpriteRunPart  g_MenuFormationFrameMiddle[3];
-extern SpriteRunPart  g_MenuFormationFrameRight[7];
+#define MENU_FORMATION_FRAME_LEFT_COUNT   11
+#define MENU_FORMATION_FRAME_MIDDLE_COUNT 3
+#define MENU_FORMATION_FRAME_RIGHT_COUNT  7
+
+extern SpriteRunPart g_MenuFormationFrameLeft[MENU_FORMATION_FRAME_LEFT_COUNT];
+extern SpriteRunPart g_MenuFormationFrameMiddle[MENU_FORMATION_FRAME_MIDDLE_COUNT];
+extern SpriteRunPart g_MenuFormationFrameRight[MENU_FORMATION_FRAME_RIGHT_COUNT];
 
 #endif

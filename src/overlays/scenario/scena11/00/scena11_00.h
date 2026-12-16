@@ -67,8 +67,8 @@ void Scene_RemoveAdultNina(void);
 
 void            Scene_JoinMomoWithGarr(void);
 /* D_801FAF60 */
-extern Callback g_Scenario11RunHandlers[];
+extern Callback g_Scenario11RunHandlers[SCENARIO_11_RUN_HANDLER_COUNT];
 /* D_801FAF84 */
-extern Callback g_Scenario11DispatchHandlers[];
+extern Callback g_Scenario11DispatchHandlers[SCENARIO_11_DISPATCH_HANDLER_COUNT];
 
 #endif

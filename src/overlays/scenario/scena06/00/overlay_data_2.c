@@ -32,18 +32,19 @@ s8 (*g_SceneRhapalaHooks[4])(void) ALIGNED(4)            = {
 };
 
 /* D_801FE49C */
-Callback g_Scenario06RunHandlers[10] = {
+Callback g_Scenario06RunHandlers[SCENARIO_06_RUN_HANDLER_COUNT] = {
     Party_LoadRyuMomo, Party_LoadMomo, Party_LoadNinaYoung, Party_LoadNinaMomo,  Party_JoinMomo,
     Party_JoinPeco,    Scene_JoinNina, Party_LoadGarr,      Scene_JoinNinaSlot8, Party_LoadNinaGarr,
 };
 
 /* D_801FE4C4 */
-Callback g_Scenario06DispatchHandlers[8] = {
+Callback g_Scenario06DispatchHandlers[SCENARIO_06_DISPATCH_HANDLER_COUNT] = {
     Scene_RemoveRyuGarr, Scene_RemoveRyuMomo,  Scene_RemoveRyuPeco, Scene_RemoveGarr,
     Scene_RemovePeco,    Scene_RemovePecoGarr, Scene_RemoveMomo,    Scene_RemoveMomoPeco,
 };
 /* D_801FE4E4 */
-u8 g_SceneSavedPartySize ALIGNED(4)                            = 0x00;
-static u8                s_gap_801FE4E8[4]                     = {0x00, 0x00, 0x00, 0x00};
+u8 g_SceneSavedPartySize ALIGNED(4)                                                         = 0x00;
+static u8                s_gap_801FE4E8[4]                                                  = {0x00, 0x00, 0x00, 0x00};
 /* D_801FE4EC */
-u8                       g_SceneSavedBattleOrder[8] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+u8                       g_SceneSavedBattleOrder[SCENE_SAVED_BATTLE_ORDER_BYTES] ALIGNED(4) = {0x00, 0x00, 0x00, 0x00,
+                                                                                               0x00, 0x00, 0x00, 0x00};

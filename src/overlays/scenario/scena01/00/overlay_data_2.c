@@ -38,13 +38,13 @@ s8 (*g_SceneWoodsCellHandlers[2])(void) ALIGNED(4) = {
 };
 
 /* D_801FE364 */
-Callback g_Scenario01RunHandlers[3] = {
+Callback g_Scenario01RunHandlers[SCENARIO_01_RUN_HANDLER_COUNT] = {
     Scene_InitOpeningParty,
     Scene_SetPartyRyuTeepoRei,
     Party_JoinRei,
 };
 
 /* D_801FE370 */
-Callback g_Scenario01DispatchHandlers[1] = {
+Callback g_Scenario01DispatchHandlers[SCENARIO_01_DISPATCH_HANDLER_COUNT] = {
     Scene_RemoveRei,
 };

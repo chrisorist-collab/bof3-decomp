@@ -194,6 +194,10 @@ typedef enum MasterModifier {
 } MasterModifier;
 
 /* The 0x20-byte stat block: the live copy at +0x1C holds the equipment and buffs a battle reads; the permanent copy at +0x3C is what level-ups raise. */
+#define STATS_PAD_1D_BYTES            3
+#define CHARACTER_UNK_8B_BYTES        0x19
+#define CHARACTER_ROSTER_PAD_01_BYTES 0x15
+
 typedef struct Stats {
     u16 max_hp;
     u16 max_ap;
@@ -209,7 +213,7 @@ typedef struct Stats {
     u8  critical_chance;
     u8  evasion;
     u8  accuracy;
-    u8  pad_1D[3];
+    u8  pad_1D[STATS_PAD_1D_BYTES];
 } Stats;
 
 ASSERT_OFFSET(Stats, max_hp, 0x00);
@@ -279,7 +283,7 @@ typedef struct Character {
     AbilitySet abilities;
     u8         master_level; /* the level when the current master was assigned */
     s8         level_up_modifiers[CHARACTER_LEVEL_MODIFIER_COUNT];
-    u8         unk_8B[0x19];
+    u8         unk_8B[CHARACTER_UNK_8B_BYTES];
 } Character;
 
 ASSERT_OFFSET(Character, stats, 0x1C);
@@ -302,7 +306,7 @@ DECOMP_STATIC_ASSERT(Character_base_reprisal_chance, DECOMP_OFFSETOF(Character, 
  * base register, then adds 0x90 (0x16 plus the skill-ability offset) to it. */
 typedef struct CharacterRoster {
     u8 window_style; /* 0x00: the last argument of UI_WindowDraw */
-    u8 pad_01[0x15];
+    u8 pad_01[CHARACTER_ROSTER_PAD_01_BYTES];
     u8 records[CHAR_INDEX_COUNT][PARTY_RECORD_STRIDE]; /* 0x16: the Character rows */
 } CharacterRoster;
 

@@ -176,24 +176,24 @@ typedef struct AreaMapBundle {
     u16                grid_offset;                                /* 0x02 - cell grid, 4-byte units:
                                      *        (0x30 + width*height*4 + align4(width*height)) / 4 */
     AreaMapTileOffsets tile_offsets[AREA_MAP_TILE_SELECTOR_COUNT]; /* 0x04-0x13 - per selector, A then B */
-    u16                byte_code_offset;   /* 0x14 - per-cell byte-code table (`g_AreaCellCodes`):
+    u16                byte_code_offset;                   /* 0x14 - per-cell byte-code table (`g_AreaCellCodes`):
                                 *        (0x30 + width*height*4) / 4; equals
                                 *        width*height + 12 in 200/200 payloads */
-    u16                reserved_16;        /* 0x16 - zero in 200/200, no reader */
-    u16                reserved_18;        /* 0x18 - zero in 200/200, no reader */
-    u16                color[2];           /* 0x1A-0x1D - runtime color words, written by the engine
+    u16                reserved_16;                        /* 0x16 - zero in 200/200, no reader */
+    u16                reserved_18;                        /* 0x18 - zero in 200/200, no reader */
+    u16                color[AREA_MAP_BUNDLE_COLOR_COUNT]; /* 0x1A-0x1D - runtime color words, written by the engine
                                 *            (`@0x801583BC` is the only header store) and
                                 *            read at `0x8010401A + (mask >> 3) * 2` */
-    u16                scroll;             /* 0x1E - shipped 0xF300-0xFA90 in 76/200, meaning open */
-    u16                opcode_list_offset; /* 0x20 - record list, opcode byte & 0x3f */
-    u16                record_list_offset; /* 0x22 - record list, opcode byte & 0x7f */
-    u16                cell_record_offset; /* 0x24 - indexed by the 4-byte-unit ids in g_AreaCellGrid */
-    u16                reserved_26;        /* 0x26 - zero in 200/200, no reader */
-    u16                object_list_28;     /* 0x28 - tag + body size, walked by the map interpreter */
-    u16                height_offset;      /* 0x2A - height-byte table; u16[+0x2A]*4 == size in 187
+    u16                scroll;                             /* 0x1E - shipped 0xF300-0xFA90 in 76/200, meaning open */
+    u16                opcode_list_offset;                 /* 0x20 - record list, opcode byte & 0x3f */
+    u16                record_list_offset;                 /* 0x22 - record list, opcode byte & 0x7f */
+    u16                cell_record_offset;                 /* 0x24 - indexed by the 4-byte-unit ids in g_AreaCellGrid */
+    u16                reserved_26;                        /* 0x26 - zero in 200/200, no reader */
+    u16                object_list_28;                     /* 0x28 - tag + body size, walked by the map interpreter */
+    u16                height_offset;                      /* 0x2A - height-byte table; u16[+0x2A]*4 == size in 187
                                 *        payloads, == size - width*height in the rest */
-    u16                reserved_2C;        /* 0x2C - zero in 200/200, no reader */
-    u16                reserved_2E;        /* 0x2E - zero in 200/200, no reader */
+    u16                reserved_2C;                        /* 0x2C - zero in 200/200, no reader */
+    u16                reserved_2E;                        /* 0x2E - zero in 200/200, no reader */
 } AreaMapBundle;
 
 ASSERT_SIZE(AreaMapBundle, AREA_MAP_BUNDLE_SIZE);
@@ -385,17 +385,22 @@ ASSERT_SIZE(AreaMapPartHeader, AREA_MAP_OBJECT_HEADER_SIZE);
  * `record = table + section + u16[table + section + 2*lbu(work+0x4B)]`, stored to
  * `work+0x50`. The battle overlays swap `BATTLE_SCRIPT_TABLE` in for the duration of a
  * battle handler. */
+#define AREA_SCRIPTS_FLEX_COUNT        1
+#define AREA_SCRIPT_SECTION_FLEX_COUNT 1
+#define AREA_ACTOR_DEFS_FLEX_COUNT     1
+#define AREA_SPAWN_SLOT_UNK_BYTES      4
+
 typedef struct AreaScripts {
-    u32 dir_size;          /* 0x00 - == 4 * L, the directory's own size */
-    u32 section_offset[1]; /* 0x04 - L-1 entries, block-relative, strictly increasing */
+    u32 dir_size;                                /* 0x00 - == 4 * L, the directory's own size */
+    u32 section_offset[AREA_SCRIPTS_FLEX_COUNT]; /* 0x04 - L-1 entries, block-relative, strictly increasing */
 } AreaScripts;
 
 ASSERT_SIZE(AreaScripts, 0x8);
 
 /* One section: `slot_size == 2 * M`, and the distinct `record_offset` values increase strictly and tile the section, one stream each. */
 typedef struct AreaScriptSection {
-    u16 slot_size;        /* 0x00 - == 2 * M */
-    u16 record_offset[1]; /* 0x02 - M entries, relative to the section base */
+    u16 slot_size;                                     /* 0x00 - == 2 * M */
+    u16 record_offset[AREA_SCRIPT_SECTION_FLEX_COUNT]; /* 0x02 - M entries, relative to the section base */
 } AreaScriptSection;
 
 ASSERT_SIZE(AreaScriptSection, 0x4);
@@ -418,8 +423,8 @@ ASSERT_OFFSET(AreaActorDef, script_section, 0x07);
 ASSERT_SIZE(AreaActorDef, AREA_ACTOR_DEF_SIZE);
 
 typedef struct AreaActorDefs {
-    u32          count;      /* 0x00 - == (size - 4) / 8 in 200/200, count 4-51 */
-    AreaActorDef records[1]; /* 0x04 */
+    u32          count;                               /* 0x00 - == (size - 4) / 8 in 200/200, count 4-51 */
+    AreaActorDef records[AREA_ACTOR_DEFS_FLEX_COUNT]; /* 0x04 */
 } AreaActorDefs;
 
 ASSERT_SIZE(AreaActorDefs, 0xc);
@@ -462,15 +467,15 @@ ASSERT_SIZE(AreaCameraMotion, 0x0C);
 
 /* One entry of the spawn table: a shrinking glow disc at an actor position. */
 typedef struct AreaSpawnSlot {
-    u8       active;     /* 0x00 - 0 marks a free slot */
-    u8       unk_01;     /* 0x01 */
-    u8       life;       /* 0x02 - frames left; counts down and frees the slot at 0 */
-    u8       shade;      /* 0x03 - RGB shade level for the glow disc */
-    WorldPos pos;        /* 0x04 */
-    u8       unk_10[4];  /* 0x10 */
-    u16      radius;     /* 0x14 - disc radius, shrinks every frame */
-    u8       core_shade; /* 0x16 - shade at the disc centre */
-    u8       rim_shade;  /* 0x17 - shade at the disc rim */
+    u8       active;                            /* 0x00 - 0 marks a free slot */
+    u8       unk_01;                            /* 0x01 */
+    u8       life;                              /* 0x02 - frames left; counts down and frees the slot at 0 */
+    u8       shade;                             /* 0x03 - RGB shade level for the glow disc */
+    WorldPos pos;                               /* 0x04 */
+    u8       unk_10[AREA_SPAWN_SLOT_UNK_BYTES]; /* 0x10 */
+    u16      radius;                            /* 0x14 - disc radius, shrinks every frame */
+    u8       core_shade;                        /* 0x16 - shade at the disc centre */
+    u8       rim_shade;                         /* 0x17 - shade at the disc rim */
 } AreaSpawnSlot;
 
 ASSERT_OFFSET(AreaSpawnSlot, pos, 0x04);
@@ -634,7 +639,8 @@ extern FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT];
     } while ((index & HALF_MASK) < 0x100U)
 
 /* Low-RAM arena cell aliases (PSX_ARENA_PALETTE_WORK, PSX_ARENA_SCENES, PSX_ARENA_AREA_WORK). */
-FAKE_ALIAS_DECL(u16 D_800396C0[]);
+#define AREA_PALETTE_WORK_WORDS 0x800
+FAKE_ALIAS_DECL(u16 D_800396C0[AREA_PALETTE_WORK_WORDS]);
 FAKE_ALIAS_DECL(u16 D_800396C6);
 FAKE_ALIAS_DECL(s16 D_800396FE);
 FAKE_ALIAS_DECL(u8 D_800E3800);

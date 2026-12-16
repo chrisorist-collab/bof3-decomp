@@ -229,12 +229,15 @@ typedef enum AreaLoadFlags {
 } AreaLoadFlags;
 
 /* Maps with a separate EMI panel block load its quads after the four-byte header. */
-#define AREA_PANEL_BASE PSX_ARENA_AREA_PANEL
+#define AREA_PANEL_BASE            PSX_ARENA_AREA_PANEL
 
 /* A 3D area model definition: quad count, sort bias, range and draw flags, then its textured quads. */
+#define AREA_DEF_ROW_SETUP_BYTES   4
+#define AREA_FORMATION_PARTY_COUNT 3
+
 typedef struct AreaDefRow {
-    u8          setup[4]; /* 0x00 */
-    PanelPiece* quads;    /* 0x04 */
+    u8          setup[AREA_DEF_ROW_SETUP_BYTES]; /* 0x00 */
+    PanelPiece* quads;                           /* 0x04 */
 } AreaDefRow;
 
 ASSERT_OFFSET(AreaDefRow, setup, 0x00);
@@ -319,7 +322,7 @@ typedef Coord2 FormationPos;
 /* Field-battle placement: the formation origin and one start position per party order slot. */
 typedef struct AreaEncounterPlacement {
     /* 0x00 */ Coord2       origin;
-    /* 0x08 */ FormationPos party[3];
+    /* 0x08 */ FormationPos party[AREA_FORMATION_PARTY_COUNT];
 } AreaEncounterPlacement;
 
 ASSERT_OFFSET(AreaEncounterPlacement, origin, 0x00);

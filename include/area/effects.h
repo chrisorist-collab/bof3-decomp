@@ -33,10 +33,16 @@ ASSERT_SIZE(EffectSlotHeader, 4);
 
 /* One spark of a scene effect table: type selects the per-frame handler. Used by the
  * area098 table (16 slots at AREA_WORK, 0x1C bytes each) and the scena07 and scena08 tables. */
+#define FALLING_SPARK_PAD_BYTES  3
+#define SPIN_EFFECT_UNK_BYTES    4
+#define AREA_BURST_SPIN_COUNT    32
+#define AREA_FALLING_SPARK_COUNT 16
+#define SPARK_PARTICLE_PAD_BYTES 3
+
 typedef struct FallingSpark {
     EffectSlotHeader header;
     u8               life_reload; /* 0x04 - frames loaded into life when it runs out */
-    u8               pad_05[3];
+    u8               pad_05[FALLING_SPARK_PAD_BYTES];
     s32              speed; /* 0x08 - vertical speed */
     VECTOR           pos;   /* 0x0C */
 } FallingSpark;
@@ -84,7 +90,7 @@ ASSERT_OFFSET(SpriteSpark, z_delta, 0x14);
 /* The spin-effect work record the overlay's sprite pass draws. */
 typedef struct SpinEffect {
     Vec3S32            origin;
-    u8                 unk_0C[4];
+    u8                 unk_0C[SPIN_EFFECT_UNK_BYTES];
     /* 0x10 */ SVECTOR vertex_a;   /* the first rotated vertex offset */
     /* 0x18 */ SVECTOR vertex_b;   /* the second rotated vertex offset */
     /* 0x20 */ s16     angle_lo;   /* the angle accumulator's low half */
@@ -110,7 +116,7 @@ ASSERT_SIZE(SpinEffect, 0x2C);
  * 16 or 32 of them). */
 typedef struct AreaBurstEffect {
     AreaSpawnSlot spawn_slots[AREA_SPAWN_SLOT_COUNT]; /* 0x00, 8 slots of 0x18, ends at 0xC0 */
-    SpinEffect    spins[32];                          /* 0xC0 */
+    SpinEffect    spins[AREA_BURST_SPIN_COUNT];       /* 0xC0 */
 } AreaBurstEffect;
 
 ASSERT_OFFSET(AreaBurstEffect, spins, 0xC0);
@@ -120,7 +126,7 @@ typedef union AreaEffects {
     AreaBurstEffect burst;
     AreaSpark       sparks[AREA_SPARK_COUNT];
     SpriteSpark     sprite_sparks[SPRITE_SPARK_COUNT];
-    FallingSpark    falling_sparks[16]; /* the users run 16 (area098) or 8 (scena07, scena08) */
+    FallingSpark    falling_sparks[AREA_FALLING_SPARK_COUNT]; /* the users run 16 (area098) or 8 (scena07, scena08) */
 } AreaEffects;
 
 ASSERT_SIZE(AreaEffects, 0x1800);
@@ -171,7 +177,7 @@ ASSERT_SIZE(Trail, 0x340);
 typedef struct SparkParticle {
     EffectSlotHeader header;
     u8               frame; /* 0x04 - indexes the draw routine's corner table */
-    u8               pad_05[3];
+    u8               pad_05[SPARK_PARTICLE_PAD_BYTES];
     VECTOR           velocity; /* 0x08 */
     VECTOR           pos;      /* 0x18 */
 } SparkParticle;

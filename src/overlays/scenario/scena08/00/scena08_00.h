@@ -195,8 +195,8 @@ void                    Scene_RunActorStep(void);
 void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario08Handlers;
 /* D_801FE9CC */
-extern Callback         g_Scenario08RunHandlers[];
+extern Callback         g_Scenario08RunHandlers[SCENARIO_08_RUN_HANDLER_COUNT];
 /* D_801FE9E8 */
-extern Callback         g_Scenario08DispatchHandlers[];
+extern Callback         g_Scenario08DispatchHandlers[SCENARIO_08_DISPATCH_HANDLER_COUNT];
 
 #endif

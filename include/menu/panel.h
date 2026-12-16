@@ -78,6 +78,18 @@
  * The x and y are the panel's screen position: the draw calls take x + 7 and
  * y + 7, and the panel animation slides x (MENU_ADVANCE_PANEL). The battle choice panel is
  * slot 16; its setup steps the same pointer three records on to the cursor frame. */
+#define MENU_CHOICE_PAD_0E_BYTES         2
+#define MENU_CHOICE_PAD_16_BYTES         0x0E
+#define MENU_LIST_PAD_00_BYTES           4
+#define MENU_LIST_PAD_0E_BYTES           2
+#define MENU_LIST_PAD_12_BYTES           0xE
+#define MENU_PANEL_BATTLE_PAD_HALVES     2
+#define MENU_PANEL_CELL_PAD_BYTES        2
+#define MENU_PANEL_CELL_VAR_COUNT        5
+#define BATTLE_ABILITY_PAD_0E_BYTES      2
+#define BATTLE_ABILITY_PANEL_HEADER_SIZE 0x16
+#define MENU_PANEL_TAIL_SPAN_BYTES       0x2A8
+
 typedef struct MenuChoicePanel {
     u8   active;       /* 0x00: set while the panel is armed */
     u8   panel;        /* 0x01: the panel handler, as MenuPanelTask.panel */
@@ -90,11 +102,11 @@ typedef struct MenuChoicePanel {
     u8   group_first;  /* 0x0B: the group's first entry, the page start */
     u8   group_cursor; /* 0x0C: the cursor's entry */
     u8   drawn_cursor; /* 0x0D: the drawn cursor, 0xFF when none */
-    u8   pad_0E[0x02];
+    u8   pad_0E[MENU_CHOICE_PAD_0E_BYTES];
     s16  message_id; /* 0x10: the message the header bar draws (MenuPanelMessage.id); 0x31 or 0x32 after a group step */
     s16  confirm_timer; /* 0x12: non-zero closes the confirm step */
     u16  tab_switchable;
-    u8   pad_16[0x0E];
+    u8   pad_16[MENU_CHOICE_PAD_16_BYTES];
 } MenuChoicePanel;
 
 ASSERT_OFFSET(MenuChoicePanel, state, 0x03);
@@ -155,16 +167,16 @@ enum {
  * ability list of the bate overlay read the same cells. The record's extent
  * is unknown; 0x24, the names pointer, is the last known cell. */
 typedef struct MenuListPanel {
-    u8             pad_00[4];
+    u8             pad_00[MENU_LIST_PAD_00_BYTES];
     Vec2U16        pos;      /* 0x04 */
     u8             type;     /* 0x08 the ability list passes it to Char_CanUseAbility: 1 outside battle, 2 in battle */
     u8             flags;    /* 0x09 bit 0 and bit 1 pick the cursor; the high nibble counts the frame down */
     MenuListParams source;   /* 0x0A */
     u8             cursor;   /* 0x0C a row the drawer draws an icon for */
     u8             selected; /* 0x0D the selected row; the drawer shades it 2 */
-    u8             pad_0E[2];
+    u8             pad_0E[MENU_LIST_PAD_0E_BYTES];
     s16            tabs; /* 0x10 tested against zero for the extra frame marks */
-    u8             pad_12[0xE];
+    u8             pad_12[MENU_LIST_PAD_12_BYTES];
     u8*            names; /* 0x20 the name table: a row count, then 2-byte rows */
 } MenuListPanel;
 
@@ -211,13 +223,13 @@ typedef struct MenuPanelList {
 ASSERT_SIZE(MenuPanelList, 0x4);
 
 typedef struct MenuPanelBattle {
-    u16 cursor;    /* 0x00 */
-    s16 row_base;  /* 0x02 the list's first row */
-    u16 hp;        /* 0x04 */
-    u16 ap;        /* 0x06 */
-    u16 pad_08[2]; /* 0x08 */
-    u16 max_hp;    /* 0x0C */
-    u16 max_ap;    /* 0x0E */
+    u16 cursor;                               /* 0x00 */
+    s16 row_base;                             /* 0x02 the list's first row */
+    u16 hp;                                   /* 0x04 */
+    u16 ap;                                   /* 0x06 */
+    u16 pad_08[MENU_PANEL_BATTLE_PAD_HALVES]; /* 0x08 */
+    u16 max_hp;                               /* 0x0C */
+    u16 max_ap;                               /* 0x0E */
 } MenuPanelBattle;
 
 ASSERT_OFFSET(MenuPanelBattle, cursor, 0x00);
@@ -237,7 +249,7 @@ ASSERT_SIZE(MenuPanelBattle, 0x10);
 
 /* Cells 0x08..0x0C. Each panel type keeps its own state there; the user reads the view of its type. */
 typedef struct MenuPanelBox {
-    u8 pad_08[2];
+    u8 pad_08[MENU_PANEL_CELL_PAD_BYTES];
     u8 w; /* the message panel's width in pixels */
     u8 h; /* the message panel's height in pixels */
 } MenuPanelBox;
@@ -326,7 +338,7 @@ ASSERT_SIZE(MenuPanelGauge, 0x5);
 
 /* The cursor and the pick of a choice: the battle use or equip choice, the equipment slot list and the equipment compare window. */
 typedef struct MenuPanelSelection {
-    u8 pad_08[2];
+    u8 pad_08[MENU_PANEL_CELL_PAD_BYTES];
     u8 cursor;   /* the button or slot the cursor is on */
     u8 selected; /* the one picked, 0xFF until then */
     u8 member;   /* the party order index */
@@ -339,7 +351,7 @@ ASSERT_SIZE(MenuPanelSelection, 0x5);
 
 /* The skill list of a party member: the shop's skill ink windows. */
 typedef struct MenuPanelSkills {
-    u8 pad_08[2];
+    u8 pad_08[MENU_PANEL_CELL_PAD_BYTES];
     u8 member; /* the character whose skills are listed */
     u8 cursor; /* the cursor's skill row */
     u8 mark;   /* the skill row picked, 0xFF until then */
@@ -365,7 +377,7 @@ ASSERT_SIZE(MenuPanelResult, 0x4);
 
 /* The per-member panels: g_PartyFieldOrder[row * 3 + order] is the member (the status panels keep row 0). */
 typedef struct MenuPanelMember {
-    u8 pad_08[2];
+    u8 pad_08[MENU_PANEL_CELL_PAD_BYTES];
     u8 order;  /* the member's place in its row of the party order */
     u8 row;    /* the row of three places in g_PartyFieldOrder; Menu_DrawCharacterPanel reads it */
     u8 shaded; /* Menu_DrawCharacterWindow's shaded argument */
@@ -378,7 +390,7 @@ ASSERT_SIZE(MenuPanelMember, 0x5);
 
 /* The command row: Menu_DrawCommandRow(x, y, row, selected, ...). */
 typedef struct MenuPanelCommands {
-    u8 pad_08[2];
+    u8 pad_08[MENU_PANEL_CELL_PAD_BYTES];
     u8 row;      /* the row of g_MenuCommandRows */
     u8 selected; /* the selected button */
 } MenuPanelCommands;
@@ -387,7 +399,7 @@ ASSERT_SIZE(MenuPanelCommands, 0x4);
 
 /* The cursor and the place it was on: the shop's command list and the camp icon row. */
 typedef struct MenuPanelPick {
-    u8 pad_08[2];
+    u8 pad_08[MENU_PANEL_CELL_PAD_BYTES];
     u8 cursor;   /* the row or icon the cursor is on */
     u8 prev;     /* the row or icon it was on */
     u8 disabled; /* the camp icon row: non-zero draws its last icon dim and keeps it from being picked */
@@ -400,7 +412,7 @@ ASSERT_SIZE(MenuPanelPick, 0x5);
 
 /* The shop's sale panel: the item on offer and how many are sold. */
 typedef struct MenuPanelSale {
-    u8 pad_08[2];
+    u8 pad_08[MENU_PANEL_CELL_PAD_BYTES];
     u8 category; /* the item category, Shop_GetSellPrice's first argument */
     u8 item_id;  /* the item in the category */
     u8 count;    /* how many; the total price is the price times this */
@@ -413,7 +425,7 @@ ASSERT_SIZE(MenuPanelSale, 0x5);
 
 /* The frame drawn around the cursor of the start menu. */
 typedef struct MenuPanelFrame {
-    u8 pad_08[2];
+    u8 pad_08[MENU_PANEL_CELL_PAD_BYTES];
     u8 size;  /* the row of g_MenuStartCursorFrames that gives the frame's width and height */
     u8 color; /* Menu_DrawCursorFrame's color */
 } MenuPanelFrame;
@@ -422,7 +434,7 @@ ASSERT_SIZE(MenuPanelFrame, 0x4);
 
 /* The equipment stat window: Menu_DrawEquipStatWindow(x, y, character, item_type, item_id). */
 typedef struct MenuPanelEquipStat {
-    u8 pad_08[2];
+    u8 pad_08[MENU_PANEL_CELL_PAD_BYTES];
     u8 order;     /* the place in g_PartyFieldOrder of the member shown */
     u8 item_type; /* Menu_DrawEquipStatWindow's item_type */
     u8 item_id;   /* the item whose change the window shows */
@@ -451,7 +463,7 @@ ASSERT_SIZE(MenuPanelStock, 0x5);
 
 /* The shop's price panel: Shop_PanelMode8 draws the item at `index` of the item table, its price at `percent`, times `count`. */
 typedef struct MenuPanelBuy {
-    u8 pad_08[2];
+    u8 pad_08[MENU_PANEL_CELL_PAD_BYTES];
     u8 percent; /* Shop_ApplyPercent's percent */
     u8 index;   /* the row of the item table, two bytes a row */
     u8 count;   /* how many; the total is the price times this */
@@ -464,7 +476,7 @@ ASSERT_SIZE(MenuPanelBuy, 0x5);
 
 /* The formation preview: Menu_DrawFormationPreview(x, y, index, blink, angle). */
 typedef struct MenuPanelFormation {
-    u8 pad_08[2];
+    u8 pad_08[MENU_PANEL_CELL_PAD_BYTES];
     u8 index; /* Menu_DrawFormationPreview's index */
     u8 pad_0B;
     u8 blink; /* non-zero blinks the cursor frame over it */
@@ -476,7 +488,7 @@ ASSERT_SIZE(MenuPanelFormation, 0x5);
 
 /* The sort choice window: one row of D_801ED560 lists the sorts. */
 typedef struct MenuPanelSort {
-    u8 pad_08[2];
+    u8 pad_08[MENU_PANEL_CELL_PAD_BYTES];
     u8 list;   /* the row of D_801ED560 the window lists */
     u8 mark;   /* the sort drawn raised beside the cursor */
     u8 cursor; /* the highlighted sort */
@@ -489,26 +501,26 @@ ASSERT_SIZE(MenuPanelSort, 0x5);
 
 /* The cells 0x08..0x0C mean different things to each panel type; each user reads the view of its type. */
 typedef union MenuPanelCells {
-    MenuPanelBox       box;        /* the message panels: the size the panel grows to */
-    MenuPanelItems     items;      /* the item list windows */
-    MenuPanelAbilities abilities;  /* the ability list windows */
-    MenuPanelEquip     equip;      /* the equipment choice window */
-    MenuPanelRowList   rows;       /* the scrolling row lists */
-    MenuPanelGauge     gauge;      /* the battle panels, the AP panel among them */
-    MenuPanelSelection selection;  /* the choices and slot lists that keep a cursor and a pick */
-    MenuPanelSkills    skills;     /* the skill ink windows */
-    MenuPanelResult    result;     /* the battle result windows */
-    MenuPanelMember    member;     /* the per-member panels */
-    MenuPanelCommands  commands;   /* the command row */
-    MenuPanelPick      pick;       /* the shop's command list and the camp icon row */
-    MenuPanelSale      sale;       /* the shop's sale panel */
-    MenuPanelFrame     frame;      /* the cursor frame */
-    MenuPanelEquipStat equip_stat; /* the equipment stat window */
-    MenuPanelStock     stock;      /* the shop's stock list */
-    MenuPanelBuy       buy;        /* the shop's price panel */
-    MenuPanelFormation formation;  /* the formation preview */
-    MenuPanelSort      sort;       /* the sort choice window */
-    u8                 vars[5];    /* the cells of a panel type with no view */
+    MenuPanelBox       box;                             /* the message panels: the size the panel grows to */
+    MenuPanelItems     items;                           /* the item list windows */
+    MenuPanelAbilities abilities;                       /* the ability list windows */
+    MenuPanelEquip     equip;                           /* the equipment choice window */
+    MenuPanelRowList   rows;                            /* the scrolling row lists */
+    MenuPanelGauge     gauge;                           /* the battle panels, the AP panel among them */
+    MenuPanelSelection selection;                       /* the choices and slot lists that keep a cursor and a pick */
+    MenuPanelSkills    skills;                          /* the skill ink windows */
+    MenuPanelResult    result;                          /* the battle result windows */
+    MenuPanelMember    member;                          /* the per-member panels */
+    MenuPanelCommands  commands;                        /* the command row */
+    MenuPanelPick      pick;                            /* the shop's command list and the camp icon row */
+    MenuPanelSale      sale;                            /* the shop's sale panel */
+    MenuPanelFrame     frame;                           /* the cursor frame */
+    MenuPanelEquipStat equip_stat;                      /* the equipment stat window */
+    MenuPanelStock     stock;                           /* the shop's stock list */
+    MenuPanelBuy       buy;                             /* the shop's price panel */
+    MenuPanelFormation formation;                       /* the formation preview */
+    MenuPanelSort      sort;                            /* the sort choice window */
+    u8                 vars[MENU_PANEL_CELL_VAR_COUNT]; /* the cells of a panel type with no view */
 } MenuPanelCells;
 
 ASSERT_SIZE(MenuPanelCells, 0x05);
@@ -570,11 +582,11 @@ typedef struct BattleAbilityPanel {
     u8   ability_type; /* 0x0B: Party_GetAbilities' type */
     u8   cursor;       /* 0x0C: the cursor's row */
     u8   drawn_cursor; /* 0x0D: 0xFF when none */
-    u8   pad_0E[2];
+    u8   pad_0E[BATTLE_ABILITY_PAD_0E_BYTES];
     s16  first_row; /* 0x10: the first row shown */
     s16  scroll;    /* 0x12: 0xF0 or 0x10 while the list scrolls a row */
     u16  tab_switchable;
-    u8   pad_16[sizeof(MenuPanelTask) - 0x16];
+    u8   pad_16[sizeof(MenuPanelTask) - BATTLE_ABILITY_PANEL_HEADER_SIZE];
 } BattleAbilityPanel;
 
 ASSERT_OFFSET(BattleAbilityPanel, member, 0x0A);
@@ -604,7 +616,7 @@ ASSERT_SIZE(BattleChoicePanel, MENU_PANEL_TASK_SIZE);
 /* D_80148330 */
 extern MenuPanelTask g_UIPanelTasks[MENU_PANEL_COUNT];
 FAKE_ALIAS_DECL(MenuChoicePanel g_Commu04ItemPanel);
-FAKE_ALIAS_DECL(u8 D_80148378[]);
+FAKE_ALIAS_DECL(u8 D_80148378[MENU_PANEL_TAIL_SPAN_BYTES]);
 FAKE_ALIAS_DECL(s8 D_80148480);
 FAKE_ALIAS_DECL(MenuChoicePanel D_80148504);
 FAKE_ALIAS_DECL(BattleChoicePanel g_BattleChoicePanel);

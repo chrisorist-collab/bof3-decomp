@@ -126,8 +126,8 @@ void Scene_DispatchIdle(void);
 void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario15Handlers;
 /* D_801FE724 */
-extern Callback         g_Scenario15RunHandlers[];
+extern Callback         g_Scenario15RunHandlers[SCENARIO_15_RUN_HANDLER_COUNT];
 /* D_801FE734 */
-extern Callback         g_Scenario15DispatchHandlers[];
+extern Callback         g_Scenario15DispatchHandlers[SCENARIO_15_DISPATCH_HANDLER_COUNT];
 
 #endif

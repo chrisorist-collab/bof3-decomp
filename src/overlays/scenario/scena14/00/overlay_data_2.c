@@ -13,7 +13,7 @@ SceneActorCallback g_SceneActorDispatch[8] ALIGNED(4) = {
 };
 
 /* D_801FC488 */
-Callback g_Scenario14RunHandlers[13] = {
+Callback g_Scenario14RunHandlers[SCENARIO_14_RUN_HANDLER_COUNT] = {
     Scene_JoinPartyRyuAdultReiNinaAdult,
     Scene_SetPartyRyuAdultReiPeco,
     Scene_SetPartyRyuAdultMomoPeco,
@@ -30,7 +30,7 @@ Callback g_Scenario14RunHandlers[13] = {
 };
 
 /* D_801FC4BC */
-Callback g_Scenario14DispatchHandlers[1] = {
+Callback g_Scenario14DispatchHandlers[SCENARIO_14_DISPATCH_HANDLER_COUNT] = {
     Party_KeepOnlyRyuAdult,
 };
 /* D_801FC4C0 */

@@ -13,13 +13,13 @@ SceneActorCallback g_SceneActorDispatch[15] ALIGNED(4) = {
 };
 
 /* D_801FAF60 */
-Callback g_Scenario11RunHandlers[9] = {
+Callback g_Scenario11RunHandlers[SCENARIO_11_RUN_HANDLER_COUNT] = {
     Scene_JoinAdultNinaMomo,      Scene_JoinAdultNina,    Scene_JoinMomo,
     Scene_JoinAdultNinaMomoSlot3, Scene_JoinMomoWithGarr, Scene_JoinMomoSlot5,
     Scene_JoinMomoPeco,           Scene_JoinPeco,         Scene_JoinReiGarr,
 };
 
 /* D_801FAF84 */
-Callback g_Scenario11DispatchHandlers[5] = {
+Callback g_Scenario11DispatchHandlers[SCENARIO_11_DISPATCH_HANDLER_COUNT] = {
     Scene_RemoveRei, Scene_RemoveGarr, Scene_RemovePeco, Scene_RemoveMomo, Scene_RemoveAdultNina,
 };

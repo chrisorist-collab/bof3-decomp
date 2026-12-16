@@ -8,11 +8,11 @@ SceneActorCallback g_SceneActorDispatch[1] ALIGNED(4) = {
 };
 
 /* D_801F6D80 */
-Callback g_Scenario18RunHandlers[1] = {
+Callback g_Scenario18RunHandlers[SCENARIO_18_RUN_HANDLER_COUNT] = {
     Scene_SetPartyRyuYoungTeepoRei,
 };
 
 /* D_801F6D84 */
-Callback g_Scenario18DispatchHandlers[1] = {
+Callback g_Scenario18DispatchHandlers[SCENARIO_18_DISPATCH_HANDLER_COUNT] = {
     Scene_DispatchIdle,
 };

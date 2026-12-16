@@ -768,11 +768,11 @@ static SceneEventCallback s_SceneEventHandlers[1] = {
 };
 
 /* D_801F8570 */
-Callback g_Scenario16RunHandlers[1] = {
+Callback g_Scenario16RunHandlers[SCENARIO_16_RUN_HANDLER_COUNT] = {
     Scene_ClearParty,
 };
 
 /* D_801F8574 */
-Callback g_Scenario16DispatchHandlers[1] = {
+Callback g_Scenario16DispatchHandlers[SCENARIO_16_DISPATCH_HANDLER_COUNT] = {
     Scene_DispatchIdle,
 };

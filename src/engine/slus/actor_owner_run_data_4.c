@@ -9,12 +9,12 @@ const MATRIX g_AreaDefaultColorMatrix = {
 };
 
 /* D_8018216C */
-const u8 s_ScriptCopyBlock[16] = {
+const u8 s_ScriptCopyBlock[SCRIPT_COPY_BLOCK_SIZE] = {
     0x00, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x50, 0x50, 0x50, 0x50, 0x64, 0x64, 0xA0, 0x64,
 };
 
 /* D_8018217C */
-const ScriptOpCallback g_AreaScriptTests[17] = {
+const ScriptOpCallback g_AreaScriptTests[AREA_SCRIPT_TEST_COUNT] = {
     (ScriptOpCallback)Game_IsScenarioEqual,
     (ScriptOpCallback)Game_IsAreaEqual,
     (ScriptOpCallback)Game_TestSceneFlag,
@@ -36,7 +36,7 @@ const ScriptOpCallback g_AreaScriptTests[17] = {
 
 /* The script variable ops by opcode & 3; the table g_AreaScriptTests ends where it begins. */
 /* D_801821C0 */
-const ScriptVarOpCallback g_ScriptFlowOperandHandlers[4] = {
+const ScriptVarOpCallback g_ScriptFlowOperandHandlers[SCRIPT_FLOW_OPERAND_HANDLER_COUNT] = {
     Game_ScriptVarSet,
     Game_ScriptVarIsEqual,
     Game_ScriptVarInc,

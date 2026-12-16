@@ -86,46 +86,53 @@ typedef enum ActorType {
     ACTOR_TYPE_FACING_CHECK = 0x3A,
 } ActorType;
 
+#define SPAWNED_ACTOR_PAD_25_BYTES 2
+#define SPAWNED_ACTOR_PAD_2A_BYTES 2
+#define SPAWNED_ACTOR_PAD_32_BYTES 2
+#define SPAWNED_ACTOR_PAD_40_BYTES 0x0A
+#define SPAWNED_ACTOR_PAD_60_BYTES 4
+#define SPAWNED_ACTOR_PAD_70_BYTES 4
+
 typedef struct SpawnedActor {
-    TaskHeader header;         /* 0x00 */
-    u8         sub_step;       /* 0x03 */
-    u8         slot_index;     /* 0x04 */
-    u8         type;           /* 0x05 actor type: 0x0F/0x10/0x1E/0x32/0x69; handler index; accessory count */
-    u8         area_slot;      /* 0x06 area id in area030; slot index in game00 */
-    u8         owner_slot;     /* 0x07 */
-    u8         direction;      /* 0x08 */
-    u8         layer;          /* 0x09 layer: 0x20/0x40/0x60/0x90/0xFF */
-    u8         counter;        /* 0x0A */
-    u8         link;           /* 0x0B index of the linked slot */
-    s32        vx;             /* 0x0C x velocity the spawned record starts with */
-    s32        selection;      /* 0x10 frontend selection */
-    s32        vz;             /* 0x14 */
-    s32        counter_18;     /* 0x18 */
-    s32        counter_1C;     /* 0x1C */
-    s32        gravity;        /* 0x20 - seeded with 0x500000 */
-    u8         active_flags;   /* 0x24 */
-    u8         pad_25[2];      /* 0x25-0x26 */
-    u8         clut_select;    /* 0x27 */
-    u8         palette_8bit;   /* 0x28 */
-    u8         draw_layer;     /* 0x29 cleared when the slot is rebuilt */
-    u8         pad_2A[2];      /* 0x2A-0x2B */
-    u16        script_section; /* 0x2C */
-    s16        screen_x;       /* 0x2E HUD banner and marker screen x */
-    s16        screen_y;       /* 0x30 HUD banner and marker screen y */
-    u8         pad_32[2];      /* 0x32-0x33 */
-    Coord3     pos;            /* 0x34 world position */
-    u8         pad_40[0x0A];   /* 0x40-0x49 */
-    u8         anim_delay;     /* 0x4A */
-    u8         script_record;  /* 0x4B */
-    void*      sprite_section; /* 0x4C */
-    u8*        script;         /* 0x50 */
-    ActorRange range_54;       /* 0x54 */
-    u16        script_pc;      /* 0x58 */
-    u16        frame_cells;    /* 0x5A */
-    ActorTint  tint;           /* 0x5C */
-    u8         pad_60[4];      /* 0x60-0x63 */
-    Angle3     camera_angle;   /* 0x64 */
-    u8         pad_70[4];      /* 0x70-0x73 */
+    TaskHeader header;       /* 0x00 */
+    u8         sub_step;     /* 0x03 */
+    u8         slot_index;   /* 0x04 */
+    u8         type;         /* 0x05 actor type: 0x0F/0x10/0x1E/0x32/0x69; handler index; accessory count */
+    u8         area_slot;    /* 0x06 area id in area030; slot index in game00 */
+    u8         owner_slot;   /* 0x07 */
+    u8         direction;    /* 0x08 */
+    u8         layer;        /* 0x09 layer: 0x20/0x40/0x60/0x90/0xFF */
+    u8         counter;      /* 0x0A */
+    u8         link;         /* 0x0B index of the linked slot */
+    s32        vx;           /* 0x0C x velocity the spawned record starts with */
+    s32        selection;    /* 0x10 frontend selection */
+    s32        vz;           /* 0x14 */
+    s32        counter_18;   /* 0x18 */
+    s32        counter_1C;   /* 0x1C */
+    s32        gravity;      /* 0x20 - seeded with 0x500000 */
+    u8         active_flags; /* 0x24 */
+    u8         pad_25[SPAWNED_ACTOR_PAD_25_BYTES]; /* 0x25-0x26 */
+    u8         clut_select;                        /* 0x27 */
+    u8         palette_8bit;                       /* 0x28 */
+    u8         draw_layer;                         /* 0x29 cleared when the slot is rebuilt */
+    u8         pad_2A[SPAWNED_ACTOR_PAD_2A_BYTES]; /* 0x2A-0x2B */
+    u16        script_section;                     /* 0x2C */
+    s16        screen_x;                           /* 0x2E HUD banner and marker screen x */
+    s16        screen_y;                           /* 0x30 HUD banner and marker screen y */
+    u8         pad_32[SPAWNED_ACTOR_PAD_32_BYTES]; /* 0x32-0x33 */
+    Coord3     pos;                                /* 0x34 world position */
+    u8         pad_40[SPAWNED_ACTOR_PAD_40_BYTES]; /* 0x40-0x49 */
+    u8         anim_delay;                         /* 0x4A */
+    u8         script_record;                      /* 0x4B */
+    void*      sprite_section;                     /* 0x4C */
+    u8*        script;                             /* 0x50 */
+    ActorRange range_54;                           /* 0x54 */
+    u16        script_pc;                          /* 0x58 */
+    u16        frame_cells;                        /* 0x5A */
+    ActorTint  tint;                               /* 0x5C */
+    u8         pad_60[SPAWNED_ACTOR_PAD_60_BYTES]; /* 0x60-0x63 */
+    Angle3     camera_angle;                       /* 0x64 */
+    u8         pad_70[SPAWNED_ACTOR_PAD_70_BYTES]; /* 0x70-0x73 */
 } SpawnedActor;
 
 ASSERT_OFFSET(SpawnedActor, header, 0x00);

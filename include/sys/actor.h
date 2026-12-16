@@ -188,6 +188,11 @@ typedef union ActorRole {
 
 ASSERT_SIZE(ActorRole, 1);
 
+#define ACTOR_PAD_96_BYTES           0x02
+#define ACTOR_POOL_BYTES             0x1430
+#define FISHING_SELECTION_SLOT_COUNT 34
+#define PARTY_ACTOR_SPAN_HALVES      228
+
 typedef struct Actor {
     TaskHeader header; /* 0x00 */
     /* The scratch of the routine that owns the actor; each routine uses it for its own purpose. */
@@ -254,8 +259,8 @@ typedef struct Actor {
                                 *        (area030/04 func_801DE5EC, func_801E03F8) */
     u8 fade_slot; /* 0x93 - the palette fade slot GFX_PaletteAllocFade returned for the actor's script tint and fade ops */
     u8 action_index; /* 0x94 - bits 0-6: row of the area action table the actor runs, 0x7F none; bit 7: the action ran once */
-    u8 selector_context; /* 0x95 */
-    u8 pad_96[0x02];     /* 0x96-0x97 */
+    u8 selector_context;           /* 0x95 */
+    u8 pad_96[ACTOR_PAD_96_BYTES]; /* 0x96-0x97 */
 } Actor;
 
 ASSERT_OFFSET(Actor, header, 0x00);
@@ -380,13 +385,13 @@ ASSERT_PSX_SIZE(FishingSelectionState, 0x98);
 /* The four party rows that follow the 30 field actor rows in g_Actors; scripts and overlays index them by party slot. */
 /* D_80147A58 */
 FAKE_ALIAS_DECL(Actor g_PartyActors[PARTY_ACTOR_COUNT]);
-FAKE_ALIAS_DECL(u8 D_80146889[]);
-FAKE_ALIAS_DECL(FishingSelectionState D_801468A4[]);
-FAKE_ALIAS_DECL(u8 D_801468BC[]);
-FAKE_ALIAS_DECL(u8 D_801468E4[]);
+FAKE_ALIAS_DECL(u8 D_80146889[ACTOR_POOL_BYTES]);
+FAKE_ALIAS_DECL(FishingSelectionState D_801468A4[FISHING_SELECTION_SLOT_COUNT]);
+FAKE_ALIAS_DECL(u8 D_801468BC[ACTOR_POOL_BYTES]);
+FAKE_ALIAS_DECL(u8 D_801468E4[ACTOR_POOL_BYTES]);
 FAKE_ALIAS_DECL(Actor D_80146920);
 FAKE_ALIAS_DECL(WorldPos D_80146954);
-FAKE_ALIAS_DECL(s16 D_80147B26[]);
+FAKE_ALIAS_DECL(s16 D_80147B26[PARTY_ACTOR_SPAN_HALVES]);
 FAKE_ALIAS_DECL(u32 D_80147B28);
 FAKE_ALIAS_DECL(u32 D_80147B5C);
 

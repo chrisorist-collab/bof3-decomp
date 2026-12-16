@@ -6,4 +6,6 @@ AreaActionStepHandlers g_AreaActionStepHandlers = {
 };
 
 /* D_80195EE8 */
-static u8 s_gap_80195EE8[4] = {0};
+#define AREA_ACTION_STEP_GAP_BYTES 4
+/* D_80195EE8 */
+static u8 s_gap_80195EE8[AREA_ACTION_STEP_GAP_BYTES] = {0};

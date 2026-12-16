@@ -16,8 +16,14 @@
  * battle/battle/03 func_801D9428 writes the bytes at +0x83C2..+0x83C7 and battle/battle/15
  * Battle_ResetPartyStats the halfwords at +0x5F1E..+0x5F4E. Read a pad as "not modelled
  * here", never as "unused". */
+#define PARTY_STATE_PAD_0000_BYTES 0x4f59
+#define SCENE_SAMPLE_PAD_00_BYTES  2
+#define SCENE_SAMPLE_COUNT         12
+#define SCENE_SAMPLE_WEIGHT_COUNT  3
+#define SCENE_SAMPLE_PAD_20_BYTES  8
+
 typedef struct PartyState {
-    u8                       pad_0000[0x4f59];
+    u8                       pad_0000[PARTY_STATE_PAD_0000_BYTES];
     /* 0x4F59 */ volatile u8 menu_flags; /* sisyou reads it as the master-menu flags byte */
     /* 0x4F5A */ volatile u8
         field_order[PARTY_SLOT_COUNT]; /* party order out of battle, 0xFF = empty (FORMATION_SLOT_EMPTY) */
@@ -37,10 +43,10 @@ ASSERT_OFFSET(PartyState, battle_order, PARTY_BATTLE_ORDER_BASE - PARTY_STATE_BA
 /* One 0x28-byte sample track row shared by scenario and stage fade/shatter effects
  * (scena00 Scene_StepShatterSamples, area108 Area_ZombieDragonPlaceEvent): twelve sample offsets and three weights. */
 typedef struct SceneSample {
-    u8  pad_00[2];
-    s16 sample[12];
-    s16 weight[3];
-    u8  pad_20[8];
+    u8  pad_00[SCENE_SAMPLE_PAD_00_BYTES];
+    s16 sample[SCENE_SAMPLE_COUNT];
+    s16 weight[SCENE_SAMPLE_WEIGHT_COUNT];
+    u8  pad_20[SCENE_SAMPLE_PAD_20_BYTES];
 } SceneSample;
 
 ASSERT_OFFSET(SceneSample, sample, 0x02);

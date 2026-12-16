@@ -5,7 +5,8 @@
 #include "match/match.h"
 
 /* D_80144F5A */
-FAKE_ALIAS_DECL(u8 g_PartyFieldOrder[]);
+#define SYS_PARTY_SLOT_COUNT 3
+FAKE_ALIAS_DECL(u8 g_PartyFieldOrder[SYS_PARTY_SLOT_COUNT]);
 
 /* Forwards the selector byte to func_8014D6DC with a zero extra operand.
  * The retail masks the argument with 0xFF before the call

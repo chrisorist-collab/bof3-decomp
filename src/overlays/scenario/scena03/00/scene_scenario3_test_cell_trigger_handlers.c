@@ -6,12 +6,12 @@ Callback g_SceneWyndiaCellHandlers[1] = {
 };
 
 /* D_801FD03C */
-Callback g_Scenario03RunHandlers[2] = {
+Callback g_Scenario03RunHandlers[SCENARIO_03_RUN_HANDLER_COUNT] = {
     Party_ResetToRyuYoung,
     Party_JoinNinaYoung,
 };
 
 /* D_801FD044 */
-Callback g_Scenario03DispatchHandlers[1] = {
+Callback g_Scenario03DispatchHandlers[SCENARIO_03_DISPATCH_HANDLER_COUNT] = {
     Scene_RemoveNina,
 };

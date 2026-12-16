@@ -46,13 +46,19 @@ typedef u8* ScriptStream;
 
 /* The script variable bytes at 0x80146864. */
 /* D_80146864 */
-extern u8 g_ScriptVars[4];
+#define SCRIPT_VAR_COUNT                  4
+#define SCRIPT_COPY_BLOCK_SIZE            16
+#define AREA_SCRIPT_TEST_COUNT            17
+#define SCRIPT_FLOW_OPERAND_HANDLER_COUNT 4
+
+/* D_80146864 */
+extern u8 g_ScriptVars[SCRIPT_VAR_COUNT];
 /* The same four bytes as one word. */
 FAKE_ALIAS_DECL(u32 g_ScriptVarsWord);
 
 /* The four bytes and the word as one record: a store through it is a member store. */
 typedef union {
-    u8  bytes[4];
+    u8  bytes[SCRIPT_VAR_COUNT];
     u32 word;
 } ScriptVars;
 

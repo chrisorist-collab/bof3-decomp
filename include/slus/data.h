@@ -16,7 +16,8 @@
 #include "sys/loader_tail.h"
 
 /* SLUS_004.22 data the overlays share, in address order. */
-FAKE_ALIAS_DECL(u16 D_80033A08[]);
+#define PALETTE_WINDOW_COLOR_COUNT 0x100
+FAKE_ALIAS_DECL(u16 D_80033A08[PALETTE_WINDOW_COLOR_COUNT]);
 /* Main-executable RAM state shared with overlays. */
 /* D_80143C30 */
 extern u32 g_UIPopupRequest;
@@ -64,7 +65,8 @@ extern u8 g_GfxPalettePending; /* 0x80145988 */
 FAKE_ALIAS_DECL(s32 D_80145EC4);
 FAKE_ALIAS_DECL(s32 D_80145EC8);
 /* Player battle-record copies (stride 0x140), selected by g_Battle.active_battler. */
-FAKE_ALIAS_DECL(u8 D_80145F04[]);
+#define CHARACTER_STAT_SPAN_BYTES 960
+FAKE_ALIAS_DECL(u8 D_80145F04[CHARACTER_STAT_SPAN_BYTES]);
 FAKE_ALIAS_DECL(s8 D_80145FBC);
 /* FAKE: g_Battle.phase.mode as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(u8 g_BattleMode);
@@ -191,7 +193,8 @@ extern const u8 g_UIIconClutColumns[UI_ICON_CLUT_COLUMN_BYTES];
 /* D_80181B00 */
 extern PORT(const) Step2 g_FacingCellSteps[FACING_COUNT];
 /* D_80181B01 */
-FAKE_ALIAS_DECL(s8 g_FacingCellStepsY[]);
+#define FACING_CELL_STEP_Y_BYTES 16
+FAKE_ALIAS_DECL(s8 g_FacingCellStepsY[FACING_CELL_STEP_Y_BYTES]);
 /* D_80181B10 */
 extern PORT(const) u8 g_CharSlot[CHAR_ID_SLOT_COUNT];
 /* D_80181B88 */

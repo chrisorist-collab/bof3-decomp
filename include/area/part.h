@@ -6,6 +6,8 @@
 /* The z/y/x vertex view of one part word: the part functions double the signed
  * byte offsets x and y around the projected origin and take the depth word
  * through `raw` (func_80156000, func_80156228, func_8015707C). */
+#define SCENE_PART_PICK_LIMIT_COUNT 2
+
 typedef struct {
     s16 z;
     s8  y;
@@ -35,7 +37,7 @@ typedef union ScenePart {
     struct {
         u8 table;
         u8 extra;
-        u8 limit[2];
+        u8 limit[SCENE_PART_PICK_LIMIT_COUNT];
     } pick;
 } ScenePart;
 

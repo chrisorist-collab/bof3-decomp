@@ -5,6 +5,7 @@
 #include "area/fishing.h"
 #include "game/character.h"
 #include "game/fairy.h"
+#include "game/script.h"
 #include "menu/clock.h"
 #include "menu/inventory.h"
 #include "scenario/party.h"
@@ -13,7 +14,6 @@
 
 /* The persistent block: 4,272 bytes. */
 #define SAVE_BLOCK_SIZE            0x10B0u
-#define SCRIPT_VAR_COUNT           4
 #define SCENE_EVENT_FLAG_BYTES     40
 #define BESTIARY_FLAG_WORDS        8
 #define ABILITY_FLAG_WORDS         8
@@ -59,6 +59,22 @@ ASSERT_SIZE(ReturnPoint, 0xc);
 /* What the save slot list shows of a save, kept in the save block at SaveData.summary: the leader's name (frame
  * offset 0xEA0), the three party portraits (0xEA5), the leader's level (0xEA8), the slot timer (0xEAC) and the
  * leader's experience. The memory card menu reads these bytes from the file with SAVE_AccessFile(..., 0x1C, 0xEA0). */
+#define SAVE_SUMMARY_PAD_15_BYTES 3
+#define SAVE_SUMMARY_UNK_18_BYTES 4
+#define SAVE_UNK_10_BYTES         2
+#define SAVE_UNK_18_BYTES         2
+#define SAVE_UNK_1B_BYTES         5
+#define SAVE_UNK_36_BYTES         0x3A
+#define SAVE_UNK_72_BYTES         6
+#define SAVE_UNK_7F_BYTES         0x11
+#define SAVE_UNK_752_BYTES        2
+#define SAVE_UNK_C15_BYTES        5
+#define SAVE_UNK_C7A_BYTES        2
+#define SAVE_UNK_C84_BYTES        0x1C
+#define SAVE_UNK_CCE_BYTES        2
+#define SAVE_UNK_F10_BYTES        4
+#define SAVE_UNK_F8C_BYTES        0x124
+
 typedef struct SaveSlotSummary {
     /* 0x00 */ u8        name[CHARACTER_NAME_LENGTH];
     /* 0x05 */ u8        party_order[PARTY_SLOT_COUNT]; /* the three party portraits, the field order ids */
@@ -69,8 +85,8 @@ typedef struct SaveSlotSummary {
     /* 0x0C */ GameClock play_clock; /* the slot timer */
     /* 0x10 */ u32       exp;
     /* 0x14 */ u8        event_flag;
-    /* 0x15 */ u8        pad_15[3];
-    /* 0x18 */ u8        unk_18[4]; /* copied with the rest into the 0x1C-byte slot row */
+    /* 0x15 */ u8        pad_15[SAVE_SUMMARY_PAD_15_BYTES];
+    /* 0x18 */ u8        unk_18[SAVE_SUMMARY_UNK_18_BYTES]; /* copied with the rest into the 0x1C-byte slot row */
 } SaveSlotSummary;
 
 ASSERT_OFFSET(SaveSlotSummary, party_order, 0x05);
@@ -83,13 +99,13 @@ ASSERT_SIZE(SaveSlotSummary, 0x1C);
  * SAVE_RunLoadRestore copies it back. */
 typedef struct SaveData {
     /* 0x000 */ ScenarioState   scene_state; /* a snapshot of g_ScenarioState */
-    /* 0x010 */ u8              unk_10[2];
+    /* 0x010 */ u8              unk_10[SAVE_UNK_10_BYTES];
     /* 0x012 */ u8              scene_step; /* D_801448EA */
     /* 0x013 */ SceneEventState scene_event;
     /* 0x016 */ u16             scene_event_timer; /* the scene event countdown, in thirtieths of a second */
-    /* 0x018 */ u8              unk_18[2];
+    /* 0x018 */ u8              unk_18[SAVE_UNK_18_BYTES];
     /* 0x01A */ u8              casino_payout_set; /* g_CasinoPayoutSet */
-    /* 0x01B */ u8              unk_1B[5];
+    /* 0x01B */ u8              unk_1B[SAVE_UNK_1B_BYTES];
     /* 0x020 */ u8              script_vars[SCRIPT_VAR_COUNT]; /* a copy of g_ScriptVars[0..3] */
     /* 0x024 */ u16             area_id;                       /* the area the save resumes in */
     /* 0x026 */ u8              unk_26;
@@ -98,9 +114,9 @@ typedef struct SaveData {
     /* 0x02C */ u32             entry_y;
     /* 0x030 */ u8              stashed_party_ids[PARTY_SLOT_COUNT];  /* D_80144908 */
     /* 0x033 */ u8              stashed_battle_ids[PARTY_SLOT_COUNT]; /* D_8014490B */
-    /* 0x036 */ u8              unk_36[0x3A];
+    /* 0x036 */ u8              unk_36[SAVE_UNK_36_BYTES];
     /* 0x070 */ u16             checksum; /* zeroed while the payload is summed, then holds the sum */
-    /* 0x072 */ u8              unk_72[6];
+    /* 0x072 */ u8              unk_72[SAVE_UNK_72_BYTES];
     /* 0x078 */ s8              message_speed;
     /* 0x079 */ u8              snd_mono;
     /* 0x07A */ u8              window_style; /* the last argument of UI_WindowDraw */
@@ -108,7 +124,7 @@ typedef struct SaveData {
     /* 0x07C */ u8              bgm_muted;        /* D_80144954 */
     /* 0x07D */ u8              battle_panel_off; /* D_80144955 */
     /* 0x07E */ u8              auto_run;
-    /* 0x07F */ u8              unk_7F[0x11];
+    /* 0x07F */ u8              unk_7F[SAVE_UNK_7F_BYTES];
     /* 0x090 */ Character       characters[CHAR_INDEX_COUNT];
     /* 0x5B0 */ u8  scene_flag_rows[SCENARIO_COUNT][SCENE_FLAG_ROW_BYTES]; /* the flag bits of each scenario */
     /* 0x650 */ u8  scene_event_flags[SCENE_EVENT_FLAG_BYTES];
@@ -126,7 +142,7 @@ typedef struct SaveData {
     /* 0x74D */ u8               game_flags; /* D_80145025 */
     /* 0x74E */ FishingEquipment fishing_equipment;
     /* 0x751 */ u8               snd_bgm_id;
-    /* 0x752 */ u8               unk_752[2];
+    /* 0x752 */ u8               unk_752[SAVE_UNK_752_BYTES];
     /* 0x754 */ u32              battle_count;
     /* 0x758 */ u32              total_zenny_earned; /* D_80145030 */
     /* 0x75C */ u32              chests_opened;      /* D_80145034 */
@@ -139,7 +155,7 @@ typedef struct SaveData {
     /* 0xB94 */ u8
         ability_stock[ABILITY_STOCK_SLOT_COUNT]; /* the abilities the party carries unequipped, packed to the front */
     /* 0xC14 */ u8              fishing_rank;    /* D_801454EC */
-    /* 0xC15 */ u8              unk_C15[5];
+    /* 0xC15 */ u8              unk_C15[SAVE_UNK_C15_BYTES];
     /* 0xC1A */ u8              world_banner_state;   /* D_801454F2 */
     /* 0xC1B */ u8              master_battle_streak; /* Fahl's 30-battle streak without resting at an inn */
     /* 0xC1C */ u8              battle_ability_cursors[PARTY_SLOT_COUNT][BATTLE_ABILITY_CURSOR_COLS]; /* D_801454F4 */
@@ -151,13 +167,13 @@ typedef struct SaveData {
     /* 0xC70 */ u32             found_genes; /* bit n set: the dragon gene of picker cell n is found (18 genes) */
     /* 0xC74 */ u8              masters_met[MASTER_FLAG_BYTES];         /* D_8014554C */
     /* 0xC77 */ u8              masters_apprenticed[MASTER_FLAG_BYTES]; /* D_8014554F */
-    /* 0xC7A */ u8              unk_C7A[2];
+    /* 0xC7A */ u8              unk_C7A[SAVE_UNK_C7A_BYTES];
     /* 0xC7C */ GameClock       celerity_timer;
     /* 0xC80 */ GameClock       bonebreak_timer;
-    /* 0xC84 */ u8              unk_C84[0x1C];
+    /* 0xC84 */ u8              unk_C84[SAVE_UNK_C84_BYTES];
     /* 0xCA0 */ SaveSlotSummary summary;
     /* 0xCBC */ u16             input_masks[SAVE_INPUT_MASK_COUNT];
-    /* 0xCCE */ u8              unk_CCE[2];
+    /* 0xCCE */ u8              unk_CCE[SAVE_UNK_CCE_BYTES];
     /* 0xCD0 */ u32             fairy_group_timers[FAIRY_GROUP_TIMER_COUNT]; /* D_801455A8..D_801455BC */
     /* 0xCE8 */ u16             fairy_visited_area_id;                       /* D_801455C0 */
     /* 0xCEA */ s8              fairy_count;                                 /* fairies living in the village */
@@ -168,9 +184,9 @@ typedef struct SaveData {
     /* 0xCEF */ u8              fairy_return_armed; /* D_801455C7 */
     /* 0xCF0 */ FairyJob        fairy_jobs[FAIRY_JOB_COUNT];
     /* 0xED0 */ u8              fairy_rooms[FAIRY_ROOM_COUNT][FAIRY_ROOM_SLOT_COUNT];
-    /* 0xF10 */ u8              unk_F10[4];
+    /* 0xF10 */ u8              unk_F10[SAVE_UNK_F10_BYTES];
     /* 0xF14 */ u8              fairy_names[FAIRY_NAME_SLOT_COUNT][FAIRY_NAME_STRIDE]; /* D_801457EC */
-    /* 0xF8C */ u8              unk_F8C[0x124];
+    /* 0xF8C */ u8              unk_F8C[SAVE_UNK_F8C_BYTES];
 } SaveData;
 
 ASSERT_OFFSET(SaveData, scene_step, 0x012);

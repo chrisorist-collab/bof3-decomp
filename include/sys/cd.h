@@ -51,6 +51,11 @@ ASSERT_OFFSET(EmiSectorHeader, subheader, 0x04);
 ASSERT_SIZE(EmiSectorHeader, 0x10);
 
 /* The CD/EMI stream: the entry being transferred, its ring cursor, the CD callback state and the last sync result. */
+#define EMI_STREAM_PAD_20_BYTES  0x04
+#define EMI_STREAM_PAD_2C_BYTES  0x04
+#define EMI_STREAM_PAD_45_BYTES  0x03
+#define EMI_STREAM_PAD_128_BYTES 0x100
+
 typedef struct EMIStream {
     /* 0x00 */ volatile u32 start_sector;
     /* 0x04 */ volatile u32 bytes_left;
@@ -61,10 +66,10 @@ typedef struct EMIStream {
     /* 0x14 */ volatile u32 ring_base;
     /* 0x18 */ volatile u32 requested_slot;
     /* 0x1C */ u32          step;
-    /* 0x20 */ u8           pad_20[0x04];
+    /* 0x20 */ u8           pad_20[EMI_STREAM_PAD_20_BYTES];
     /* 0x24 */ s32          upload_bytes_left; /* g_EmiUploadBytesLeft */
     /* 0x28 */ volatile u32 upload_cursor;     /* D_80146478 */
-    /* 0x2C */ u8           pad_2C[0x04];
+    /* 0x2C */ u8           pad_2C[EMI_STREAM_PAD_2C_BYTES];
     /* 0x30 */ volatile u8  read_status;
     /* 0x31 */ volatile u8  next_slot;
     /* 0x32 */ u8           upload_bank;
@@ -81,12 +86,12 @@ typedef struct EMIStream {
     /* 0x40 */ u16          idle_frames;
     /* 0x42 */ u16          seek_retries;
     /* 0x44 */ u8           state;
-    /* 0x45 */ u8           pad_45[0x03];
+    /* 0x45 */ u8           pad_45[EMI_STREAM_PAD_45_BYTES];
     /* 0x48 */ u8           sync_result[CD_SYNC_RESULT_SIZE];       /* g_EmiSyncResult */
     /* 0x50 */ volatile u8  ring_states[EMI_CALLBACK_SLOT_COUNT];   /* g_EmiRingStates */
     /* 0x68 */ u32          ring_handlers[EMI_CALLBACK_SLOT_COUNT]; /* g_EmiRingHandlers */
     /* 0xC8 */ u32          ring_sizes[EMI_CALLBACK_SLOT_COUNT];    /* g_EmiRingSizes */
-    /* 0x128 */ u8          pad_128[0x100];
+    /* 0x128 */ u8          pad_128[EMI_STREAM_PAD_128_BYTES];
     /* 0x228 */ u32         slot_sectors[EMI_ARCHIVE_SLOT_COUNT]; /* g_EmiSlotSectors */
     /* 0x328 */ CdlLOC      seek_target;                          /* g_EmiSeekTarget */
 } EMIStream;

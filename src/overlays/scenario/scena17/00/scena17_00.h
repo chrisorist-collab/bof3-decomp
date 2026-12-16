@@ -113,8 +113,8 @@ s32                     Scene_CheckNever(void);
 extern u8 g_CreditsText[];
 
 /* D_801F9DC8 */
-extern Callback g_Scenario17RunHandlers[];
+extern Callback g_Scenario17RunHandlers[SCENARIO_17_RUN_HANDLER_COUNT];
 /* D_801F9DCC */
-extern Callback g_Scenario17DispatchHandlers[];
+extern Callback g_Scenario17DispatchHandlers[SCENARIO_17_DISPATCH_HANDLER_COUNT];
 
 #endif

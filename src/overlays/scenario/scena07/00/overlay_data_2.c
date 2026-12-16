@@ -55,13 +55,13 @@ Callback           g_ScenePositionDispatch[1] ALIGNED(4) = {
 };
 
 /* D_801FDFAC */
-Callback g_Scenario07RunHandlers[2] = {
+Callback g_Scenario07RunHandlers[SCENARIO_07_RUN_HANDLER_COUNT] = {
     Scene_SetPartyRyuYoungNinaYoungMomo,
     Scene_SetPartyRyuYoungNinaYoungGarr,
 };
 
 /* D_801FDFB4 */
-Callback g_Scenario07DispatchHandlers[2] = {
+Callback g_Scenario07DispatchHandlers[SCENARIO_07_DISPATCH_HANDLER_COUNT] = {
     Party_RemoveThirdMember,
     Party_RemoveCompanions,
 };

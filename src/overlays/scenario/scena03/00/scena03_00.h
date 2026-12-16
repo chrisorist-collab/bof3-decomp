@@ -143,8 +143,8 @@ s32  Scene_BeginBoumoreClimb(void);
 s32  Scene_BeginBoumoreBurst(void);
 
 /* D_801FD03C */
-extern Callback g_Scenario03RunHandlers[];
+extern Callback g_Scenario03RunHandlers[SCENARIO_03_RUN_HANDLER_COUNT];
 /* D_801FD044 */
-extern Callback g_Scenario03DispatchHandlers[];
+extern Callback g_Scenario03DispatchHandlers[SCENARIO_03_DISPATCH_HANDLER_COUNT];
 
 #endif

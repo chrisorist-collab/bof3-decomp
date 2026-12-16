@@ -44,7 +44,7 @@ s8 (*g_SceneTriggerHandlers[14])(void) ALIGNED(4) = {
 };
 
 /* D_801FE4F4 */
-Callback g_Scenario09RunHandlers[14] = {
+Callback g_Scenario09RunHandlers[SCENARIO_09_RUN_HANDLER_COUNT] = {
     Scene_JoinAdultNinaWithGarr, Scene_JoinGarrWithAdultNina,
     Scene_JoinAdultNinaMomo,     Scene_JoinMomo,
     Scene_JoinAdultNina,         Party_JoinPeco,
@@ -55,7 +55,7 @@ Callback g_Scenario09RunHandlers[14] = {
 };
 
 /* D_801FE52C */
-Callback g_Scenario09DispatchHandlers[10] = {
+Callback g_Scenario09DispatchHandlers[SCENARIO_09_DISPATCH_HANDLER_COUNT] = {
     Scene_RemoveRei,
     Scene_RemoveReiGarr,
     Scene_RemoveGarr,

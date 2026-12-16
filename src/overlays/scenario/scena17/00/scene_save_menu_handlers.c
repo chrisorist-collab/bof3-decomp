@@ -8,11 +8,11 @@ Callback g_SceneSaveMenuStepHandlers[3] = {
 };
 
 /* D_801F9DC8 */
-Callback g_Scenario17RunHandlers[1] = {
+Callback g_Scenario17RunHandlers[SCENARIO_17_RUN_HANDLER_COUNT] = {
     Scene_SetPartyRyuYoungTeepoRei,
 };
 
 /* D_801F9DCC */
-Callback g_Scenario17DispatchHandlers[1] = {
+Callback g_Scenario17DispatchHandlers[SCENARIO_17_DISPATCH_HANDLER_COUNT] = {
     Scene_DispatchIdle,
 };

@@ -44,12 +44,12 @@ SceneActorCallback g_SceneManorActorHandlers[27] ALIGNED(4) = {
 };
 
 /* D_801FE370 */
-Callback g_Scenario02RunHandlers[1] = {
+Callback g_Scenario02RunHandlers[SCENARIO_02_RUN_HANDLER_COUNT] = {
     Party_JoinRei,
 };
 
 /* D_801FE374 */
-Callback g_Scenario02DispatchHandlers[2] = {
+Callback g_Scenario02DispatchHandlers[SCENARIO_02_DISPATCH_HANDLER_COUNT] = {
     Scene_RemoveRei,
     Scene_RemoveReiTeepo,
 };

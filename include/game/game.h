@@ -32,10 +32,19 @@ typedef enum PaletteFadeFlags {
 
 /* The fields of a task record (actor, battler, effect) that a palette fade reads and restores.
  * The battle cell routines read +0x27 as the cell number and +0x28 as the cell bank. */
+#define PALETTE_OWNER_PAD_00_BYTES          0x24
+#define PALETTE_OWNER_PAD_25_BYTES          2
+#define GAME_AREA_UNK_12_BYTES              2
+#define WORLD_MAP_REGION_SPAN_BYTES         0x2A0
+#define GAME_ZERO_PAD_BYTES                 232
+#define WORLD_MAP_BATTLEFIELD_CONTEXT_BYTES 38
+#define ROUTE_STEP_BYTES                    128
+#define ROUTE_STEP_ALT_BYTES                56
+
 typedef struct PaletteOwner {
-    u8 pad_00[0x24];
+    u8 pad_00[PALETTE_OWNER_PAD_00_BYTES];
     u8 flags; /* +0x24 bit 2 is cleared when a fade that flagged its row with 0x80 frees */
-    u8 pad_25[0x2];
+    u8 pad_25[PALETTE_OWNER_PAD_25_BYTES];
     u8 saved_byte;   /* +0x27 restored from PaletteFade.saved_byte when the fade frees */
     u8 palette_type; /* +0x28 a PaletteType: how many palette cells the owner's fade covers */
 } PaletteOwner;
@@ -119,7 +128,7 @@ typedef struct GameAreaState {
     /* 0x08 */ u32 last_x;
     /* 0x0C */ u32 last_y;
     /* 0x10 */ u16 request_area_id;
-    /* 0x12 */ u8  unk_12[2];
+    /* 0x12 */ u8  unk_12[GAME_AREA_UNK_12_BYTES];
     /* 0x14 */ u32 request_x;
     /* 0x18 */ u32 request_y;
     /* 0x1C */ u8  request_facing;
@@ -238,28 +247,45 @@ FAKE_ALIAS_DECL(u8 g_GamePrevSelection);
 #define AREA_SCROLL_STEP_COUNT           5
 #define ENCOUNTER_PARTY_ORDER_BYTES      4
 
-extern u8            s_FairyConstructionThresholds[FAIRY_AREA_LIMIT_COUNT]; /* 0x80195FE0 */
+extern u8       s_FairyConstructionThresholds[FAIRY_AREA_LIMIT_COUNT]; /* 0x80195FE0 */
 /* Image-local data, in retail address order. */
 /* D_801C7AC0 */
-extern u8            s_PaletteFadeCounts[PALETTE_FADE_TYPE_COUNT];
+extern u8       s_PaletteFadeCounts[PALETTE_FADE_TYPE_COUNT];
 /* D_801C7AC8 */
-extern u8            s_PaletteFadeDivisors[PALETTE_FADE_TYPE_COUNT];
+extern u8       s_PaletteFadeDivisors[PALETTE_FADE_TYPE_COUNT];
 /* D_801C7AD0 */
-extern u8            s_PaletteFadeScales[PALETTE_FADE_TYPE_COUNT];
+extern u8       s_PaletteFadeScales[PALETTE_FADE_TYPE_COUNT];
 /* D_801C7AD8 */
-extern u8            s_PaletteFadeColorCounts[PALETTE_FADE_TYPE_COUNT];
+extern u8       s_PaletteFadeColorCounts[PALETTE_FADE_TYPE_COUNT];
 /* D_801C7AE0 */
-extern u8            s_PaletteFadeRowDivisors[PALETTE_FADE_TYPE_COUNT];
+extern u8       s_PaletteFadeRowDivisors[PALETTE_FADE_TYPE_COUNT];
 /* D_801C7AE8 */
-extern u8            s_PaletteFadeStrides[PALETTE_FADE_STRIDE_COUNT];
+extern u8       s_PaletteFadeStrides[PALETTE_FADE_STRIDE_COUNT];
 /* D_801C7AF8 */
-extern u8            s_PaletteSlotDivisors[PALETTE_FADE_TYPE_COUNT];
+extern u8       s_PaletteSlotDivisors[PALETTE_FADE_TYPE_COUNT];
 /* D_801C7B00 */
-extern u8            s_PaletteSlotStrides[PALETTE_FADE_TYPE_COUNT];
+extern u8       s_PaletteSlotStrides[PALETTE_FADE_TYPE_COUNT];
 /* D_801C7B08 */
-extern Callback      g_GameCampMenuLoad[GAME_CAMP_MENU_STEP_COUNT];
+extern Callback g_GameCampMenuLoad[GAME_CAMP_MENU_STEP_COUNT];
+
 /* D_801C7B14 */
-extern Callback      g_GameModeHandlers[];
+typedef enum GameMode {
+    GAME_MODE_NEW_GAME     = 0,
+    GAME_MODE_AREA_LOAD    = 1,
+    GAME_MODE_FIELD        = 2,
+    GAME_MODE_MENU         = 3,
+    GAME_MODE_MESSAGE      = 4,
+    GAME_MODE_BATTLE       = 5,
+    GAME_MODE_CAMERA_LOOK  = 6,
+    GAME_MODE_SHOP         = 7,
+    GAME_MODE_FISHING      = 8,
+    GAME_MODE_ABILITY_MENU = 9,
+    GAME_MODE_SHISU        = 10,
+    GAME_MODE_SCENE_CAMERA = 11,
+    GAME_MODE_COUNT        = 12,
+} GameMode;
+
+extern Callback      g_GameModeHandlers[GAME_MODE_COUNT];
 /* D_801C7B44 */
 extern Callback      g_GameMenuStepHandlers[GAME_MENU_STEP_COUNT];
 /* D_801C7B50 */
@@ -298,7 +324,7 @@ extern u8*           g_ItemCategoryLabelPointers[ITEM_CATEGORY_COUNT];
 #define ACTOR_TYPE_COUNT 187
 /* D_801C7C70 */
 extern Callback g_ActorTypes[ACTOR_TYPE_COUNT];
-FAKE_ALIAS_DECL(u8 D_801C7F74[]);
+FAKE_ALIAS_DECL(u8 D_801C7F74[WORLD_MAP_REGION_SPAN_BYTES]);
 /* g_ActorScreenSpriteModeHandlers */
 extern Callback g_ActorScreenSpriteModeHandlers[ACTOR_SCREEN_SPRITE_MODE_COUNT];
 /* D_801C809C */
@@ -432,7 +458,7 @@ extern u8       g_FindZenny[FIND_ZENNY_COUNT];
 extern u8*      g_ItemCategoryIds[ITEM_CATEGORY_COUNT];
 /* D_801C9408 */
 extern u8*      g_ItemCategoryCounts[ITEM_CATEGORY_COUNT];
-extern u8       D_801CA624[232];
+extern u8       D_801CA624[GAME_ZERO_PAD_BYTES];
 /* D_801CD050 */
 extern u8       s_ItemSpriteIds[ITEM_SPRITE_ID_COUNT];
 /* D_801CD060 */
@@ -476,7 +502,7 @@ extern u8       s_RouteSlotAlternates[CHAR_ID_SLOT_COUNT];
 /* D_801CD1D8 */
 extern Callback g_PersonalActionHandlers[PERSONAL_ACTION_COUNT];
 /* D_801CD226 */
-extern u8       g_WorldMapBattlefieldContexts[];
+extern u8       g_WorldMapBattlefieldContexts[WORLD_MAP_BATTLEFIELD_CONTEXT_BYTES];
 /* D_801CD29C */
 extern u8       s_AreaScenePositions[AREA_SCENE_POSITION_BYTE_COUNT];
 /* D_801CD2A4 */
@@ -535,7 +561,7 @@ extern Callback g_PartyCellWalkStepHandlers[PARTY_CELL_WALK_STEP_COUNT];
 extern Callback g_PartyFallThroughStepHandlers[PARTY_FALL_THROUGH_STEP_COUNT];
 /* D_801CD37C */
 extern Callback g_PartyFloorDamageStepHandlers[PARTY_FLOOR_DAMAGE_STEP_COUNT];
-extern u8       D_801CD384[128];
+extern u8       D_801CD384[ROUTE_STEP_BYTES];
 #define PARTY_FOLLOWER_MODE_COUNT 15
 /* D_801CD404 */
 extern Callback g_PartyFollowerModeHandlers[PARTY_FOLLOWER_MODE_COUNT];
@@ -568,7 +594,7 @@ extern u8        s_AreaProbeCellCodes[AREA_PLACEMENT_CELL_CODE_COUNT];
 extern Callback  g_AreaScrollModeHandlers[AREA_SCROLL_MODE_COUNT];
 /* D_801CD570 */
 extern Callback  g_AreaScrollStepHandlers[AREA_SCROLL_STEP_COUNT];
-extern u8        D_801CD584[56];
+extern u8        D_801CD584[ROUTE_STEP_ALT_BYTES];
 /* D_801CD5BC */
 /* D_801CD770 */
 #define BOSS_ARCHIVE_SLOT_COUNT 42

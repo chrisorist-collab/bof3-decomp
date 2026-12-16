@@ -12,10 +12,18 @@
 #include "types.h"
 
 /* The sparkle ray: the screen point it leaves, the sweep angle of its rays and the shade they fade to. */
+#define SCRATCH_PAD_RAY_PAD_04_BYTES 2
+#define SCRATCH_PAD_VECTOR_COUNT     4
+#define SCRATCH_PAD_SCREEN_HALVES    6
+#define SCRATCH_PAD_RIM_XY_COUNT     2
+#define SCRATCH_PAD_UNK_48_BYTES     0x3B8
+#define SCRATCH_PAD_VECTOR_HALVES    16
+#define SCRATCH_PAD_WORD_COUNT       256
+
 typedef struct ScratchPadRay {
     u16    x; /* 0x00 */
     u16    y; /* 0x02 */
-    u8     pad_04[2];
+    u8     pad_04[SCRATCH_PAD_RAY_PAD_04_BYTES];
     s16    angle; /* 0x06 */
     RGBU16 shade; /* 0x08 */
 } ScratchPadRay;
@@ -43,14 +51,15 @@ ASSERT_SIZE(ScratchPadCells, SCRATCH_PAD_CELLS_SIZE);
 typedef struct ScratchPad {
     /* 0x000 */ ScratchPadCells cells;
     /* 0x010 */ s16* volatile area_load_record; /* the pointer cell a scene or draw pass walks */
-    /* 0x014 */ SVECTOR vectors[4];
-    /* 0x034 */ s16 screen[6]; /* D_1F800034: RotTransPers/RotTransPers3 XY pairs ([2]=emit_extent, [3]=emit_mode) */
+    /* 0x014 */ SVECTOR vectors[SCRATCH_PAD_VECTOR_COUNT];
+    /* 0x034 */ s16     screen
+        [SCRATCH_PAD_SCREEN_HALVES]; /* D_1F800034: RotTransPers/RotTransPers3 XY pairs ([2]=emit_extent, [3]=emit_mode) */
     /* 0x040 */ union {
-        s16 xy[2];
+        s16 xy[SCRATCH_PAD_RIM_XY_COUNT];
         s32 word;
     } rim_screen; /* secondary RotTransPers projected x and y */
     /* 0x044 */ struct Self* self;
-    /* 0x048 */ u8           unk_48[0x3B8];
+    /* 0x048 */ u8           unk_48[SCRATCH_PAD_UNK_48_BYTES];
 } ScratchPad;
 
 ASSERT_OFFSET(ScratchPad, cells, 0x000);
@@ -68,9 +77,9 @@ ASSERT_PSX_SIZE(ScratchPad, SCRATCH_PAD_SIZE);
 
 /* ScratchPad.vectors as the symbol the area, bmagic and scenario code names directly. */
 /* D_1F800014 */
-FAKE_ALIAS_DECL(SVECTOR g_ScratchPadVectors[4]);
+FAKE_ALIAS_DECL(SVECTOR g_ScratchPadVectors[SCRATCH_PAD_VECTOR_COUNT]);
 /* The same four vectors read a halfword at a time. */
-FAKE_ALIAS_DECL(s16 g_ScratchPadVectorHalves[]);
+FAKE_ALIAS_DECL(s16 g_ScratchPadVectorHalves[SCRATCH_PAD_VECTOR_HALVES]);
 
 /* Advance the triangle fan on the scratchpad one step: vertex 0 stays at the origin, vertex 1 takes
  * the old rim point and vertex 2 moves to the rim point at `angle`, `radius` away. */
@@ -84,7 +93,7 @@ FAKE_ALIAS_DECL(s16 g_ScratchPadVectorHalves[]);
 
 /* ScratchPad.cells and screen aliases declared once here; bound in match.h on host. */
 FAKE_ALIAS_DECL(s16 g_ScratchPadHalves);
-FAKE_ALIAS_DECL(s32 g_ScratchPadWords[]);
+FAKE_ALIAS_DECL(s32 g_ScratchPadWords[SCRATCH_PAD_WORD_COUNT]);
 FAKE_ALIAS_DECL(s32 g_ScratchPadWord1);
 FAKE_ALIAS_DECL(s32 g_ScratchPadWord2);
 FAKE_ALIAS_DECL(s16 g_ScratchEntryWord);
@@ -95,7 +104,7 @@ FAKE_ALIAS_DECL(u16 D_1F80000E);
 FAKE_ALIAS_DECL(s8* D_1F800010);
 FAKE_ALIAS_DECL(s16 D_1F800016);
 FAKE_ALIAS_DECL(s16 D_1F800018);
-FAKE_ALIAS_DECL(s16 D_1F800034[6]);
+FAKE_ALIAS_DECL(s16 D_1F800034[SCRATCH_PAD_SCREEN_HALVES]);
 /* ScratchPad.emit_extent/emit_mode: the area emit pair extent and its mode. */
 FAKE_ALIAS_DECL(s16 D_1F800038);
 FAKE_ALIAS_DECL(s16 D_1F80003A);

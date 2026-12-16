@@ -33,13 +33,19 @@ typedef struct SpriteRunPart {
 
 ASSERT_SIZE(SpriteRunPart, 0x3);
 
-#define SPRITE_RUN_END    0xFF
+#define SPRITE_RUN_END          0xFF
 
-#define QUAD_VERTEX_COUNT 4
-#define VEC3_AXIS_COUNT   3
+#define QUAD_VERTEX_COUNT       4
+#define VEC3_AXIS_COUNT         3
 
 /* One 0x28-byte textured-quad record of a 3D panel/area model: clut index, four vertices,
  * the face normal and four packed uv pairs. */
+#define PANEL_QUAD_PAD_04_BYTES 0x08
+#define PANEL_QUAD_PAD_0E_BYTES 0x06
+#define PANEL_QUAD_PAD_16_BYTES 0x06
+#define PANEL_QUAD_PAD_1E_BYTES 0x06
+#define PANEL_QUAD_PAD_26_BYTES 0x02
+
 typedef struct PanelPiece {
     s16 clut;                                         /* 0x00 */
     s16 vertices[QUAD_VERTEX_COUNT][VEC3_AXIS_COUNT]; /* 0x02 */
@@ -59,15 +65,15 @@ typedef union PanelQuadPrim {
 
     struct {
         O_TAG tag;
-        u8    pad_04[0x08];
+        u8    pad_04[PANEL_QUAD_PAD_04_BYTES];
         u16   uv0; /* 0x0C */
-        u8    pad_0E[0x06];
+        u8    pad_0E[PANEL_QUAD_PAD_0E_BYTES];
         u16   uv1; /* 0x14 */
-        u8    pad_16[0x06];
+        u8    pad_16[PANEL_QUAD_PAD_16_BYTES];
         u16   uv2; /* 0x1C */
-        u8    pad_1E[0x06];
+        u8    pad_1E[PANEL_QUAD_PAD_1E_BYTES];
         u16   uv3; /* 0x24 */
-        u8    pad_26[0x02];
+        u8    pad_26[PANEL_QUAD_PAD_26_BYTES];
     } halves;
 } PanelQuadPrim;
 
@@ -169,7 +175,12 @@ ASSERT_SIZE(RectU16, 0x08);
 /* D_8014598C */
 extern u8* g_GfxPrimCursor;
 /* D_80145AD4 */
-extern u8  g_UITextFormatBuffer[];
+#define GFX_TRANSFER_QUEUE_COUNT   20
+#define GFX_TRANSFER_PARAM_COUNT   40
+#define UI_TEXT_FORMAT_BUFFER_SIZE 0x100
+
+/* D_80145AD4 */
+extern u8 g_UITextFormatBuffer[UI_TEXT_FORMAT_BUFFER_SIZE];
 
 /* Queue a draw-mode primitive for the texture page at order-table slot 1: the default texture window. */
 static inline void GFX_AddDrawMode(s32 tpage) {

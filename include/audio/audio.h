@@ -28,29 +28,32 @@ extern u16 g_SndVoicePanPosition[SND_VOICE_COUNT];
 extern s32 g_SndVoiceStatus[SND_VOICE_COUNT];
 
 /* The XA streaming state block (flush before g_EmiStreamMode). */
+#define SND_XA_CD_RESULT_SIZE 8
+#define SND_XA_PAD_2A_BYTES   2
+
 typedef struct SndXAState {
-    s32    start_sector;      /* 0x00 - g_SndXAStartSector */
-    s32    end_sector;        /* 0x04 - g_SndXAEndSector */
-    s32    current_sector;    /* 0x08 - g_SndXACurrentSector */
-    s16    stream_status;     /* 0x0C - D_80146818 */
-    u16    stream_id;         /* 0x0E - g_SndXAStreamId */
-    u16    wait_frames;       /* 0x10 - g_SndXAWaitFrames */
-    u16    state_frame;       /* 0x12 - g_SndXAStateFrame */
-    u16    retry_count;       /* 0x14 - g_SndXARetryCount */
-    u16    pad_16;            /* 0x16 */
-    u8     cd_result[8];      /* 0x18 - g_SndXACDResult */
-    s8     stop_requested;    /* 0x20 - g_SndXAStopRequested */
-    s8     emi_service_state; /* 0x21 - g_EmiServiceState */
-    s8     sync_result;       /* 0x22 - g_SndXASyncResult */
-    u8     play_status;       /* 0x23 - D_8014682F */
-    u8     cd_volume;         /* 0x24 - g_SndCDVolume */
-    u8     pad_25;            /* 0x25 */
-    u16    seek_done;         /* 0x26 - D_80146832 */
-    u8     filter_file;       /* 0x28 - g_SndXAFilterFile */
-    u8     filter_channel;    /* 0x29 - g_SndXAFilterChannel */
-    u8     pad_2A[2];         /* 0x2A */
-    CdlLOC seek_pos;          /* 0x2C */
-    CdlATV cd_mix;            /* 0x30 - g_SndCDMix */
+    s32    start_sector;                     /* 0x00 - g_SndXAStartSector */
+    s32    end_sector;                       /* 0x04 - g_SndXAEndSector */
+    s32    current_sector;                   /* 0x08 - g_SndXACurrentSector */
+    s16    stream_status;                    /* 0x0C - D_80146818 */
+    u16    stream_id;                        /* 0x0E - g_SndXAStreamId */
+    u16    wait_frames;                      /* 0x10 - g_SndXAWaitFrames */
+    u16    state_frame;                      /* 0x12 - g_SndXAStateFrame */
+    u16    retry_count;                      /* 0x14 - g_SndXARetryCount */
+    u16    pad_16;                           /* 0x16 */
+    u8     cd_result[SND_XA_CD_RESULT_SIZE]; /* 0x18 - g_SndXACDResult */
+    s8     stop_requested;                   /* 0x20 - g_SndXAStopRequested */
+    s8     emi_service_state;                /* 0x21 - g_EmiServiceState */
+    s8     sync_result;                      /* 0x22 - g_SndXASyncResult */
+    u8     play_status;                      /* 0x23 - D_8014682F */
+    u8     cd_volume;                        /* 0x24 - g_SndCDVolume */
+    u8     pad_25;                           /* 0x25 */
+    u16    seek_done;                        /* 0x26 - D_80146832 */
+    u8     filter_file;                      /* 0x28 - g_SndXAFilterFile */
+    u8     filter_channel;                   /* 0x29 - g_SndXAFilterChannel */
+    u8     pad_2A[SND_XA_PAD_2A_BYTES];      /* 0x2A */
+    CdlLOC seek_pos;                         /* 0x2C */
+    CdlATV cd_mix;                           /* 0x30 - g_SndCDMix */
 } SndXAState;
 
 ASSERT_OFFSET(SndXAState, start_sector, 0x00);

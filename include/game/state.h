@@ -109,10 +109,22 @@ typedef union PanelCounter {
 ASSERT_SIZE(PanelCounter, 0x1);
 
 /* The field's view of the 0x14 bytes where a battle row keeps its queued turn. */
+#define FIELD_MODE_PAD_02_BYTES       2
+#define FIELD_MODE_PAD_10_BYTES       2
+#define FIELD_ENTRY_GATE_PAD_02_BYTES 6
+#define BATTLER_PAD_68_BYTES          8
+#define BATTLER_PAD_71_BYTES          3
+#define PARTY_MEMBER_UNK_13A_BYTES    2
+#define PARTY_MEMBER_PAD_13E_BYTES    2
+#define GAME_STATE_PAD_3CE_BYTES      2
+#define PARTY_MEMBER_SPAN_BYTES       960
+#define PARTY_MEMBER_RGB_COUNT        3
+#define PARTY_MEMBER_AP_SPAN_HALVES   480
+
 typedef struct FieldMode {
     u8           flags;     /* 0x00 bit 0x80 restores the saved word */
     u8           countdown; /* 0x01 frame countdown, reloaded with 0x28 or 0x0A */
-    u8           pad_02[2];
+    u8           pad_02[FIELD_MODE_PAD_02_BYTES];
     PanelCounter counter; /* 0x04 panel step counter */
     u8           pad_05;
     u8           type;          /* 0x06 record type */
@@ -120,7 +132,7 @@ typedef struct FieldMode {
     u16          value;         /* 0x08 copied into the record's 0x7C */
     u16          slide_counter; /* 0x0A lowered by 2 per step (func_801F3B9C) */
     PsxAddress   index;         /* 0x0C script cursor passed to the selector */
-    u8           pad_10[2];
+    u8           pad_10[FIELD_MODE_PAD_10_BYTES];
     PanelCounter step; /* 0x12 */
     PanelCounter mode; /* 0x13 panel mode */
 } FieldMode;
@@ -137,7 +149,7 @@ ASSERT_GUEST_SIZE(FieldMode, 0x14);
 typedef struct FieldEntryGate {
     PanelCounter flags; /* 0x00 bit 0x01/0x08 gate the entry check */
     u8           slot;  /* 0x01 entity slot index */
-    u8           pad_02[6];
+    u8           pad_02[FIELD_ENTRY_GATE_PAD_02_BYTES];
 } FieldEntryGate;
 
 ASSERT_SIZE(FieldEntryGate, 0x08);
@@ -200,9 +212,9 @@ typedef struct Battler {
     ActorTint           tint;
     s32                 rotation_angle;
     s32                 angle_x;
-    u8                  pad_68[8];
+    u8                  pad_68[BATTLER_PAD_68_BYTES];
     u8                  speed;
-    u8                  pad_71[3];
+    u8                  pad_71[BATTLER_PAD_71_BYTES];
 } Battler;
 
 ASSERT_PSX_SIZE(Battler, 0x74);
@@ -251,9 +263,9 @@ typedef struct PartyMember {
     ActorTint           tint;
     s32 rotation_angle; /* +0x60 the cell Area_AddGridActor stores the rotation in; bmagic effects read its low halfword */
     s32       angle_x; /* +0x64 the offset magic109 sweeps between -0x7F and 0x80 in steps of 8 */
-    u8        pad_68[8];
+    u8        pad_68[BATTLER_PAD_68_BYTES];
     u8        speed;
-    u8        pad_71[3];
+    u8        pad_71[BATTLER_PAD_71_BYTES];
     /* +0x74..+0x117 is a Character copy: func_801DD08C copies a 0xA4-byte character record to this offset. */
     Character chr;
 
@@ -274,10 +286,10 @@ typedef struct PartyMember {
     u8  status_counter;
     u8  focus_counter; /* +0x138 the Focus counter, 0..2; Battle_CalcDamage spends it as a power bonus */
     u8  meditation_counter;
-    u8  unk_13A[2];
+    u8  unk_13A[PARTY_MEMBER_UNK_13A_BYTES];
     u8  character_index; /* +0x13C the Character slot this battler was built from */
     u8  palette_fade;    /* the palette fade index; @source: write:func_801AAB00@0x801AAB00 */
-    u8  pad_13E[2];
+    u8  pad_13E[PARTY_MEMBER_PAD_13E_BYTES];
 } PartyMember;
 
 ASSERT_OFFSET(PartyMember, slot, 0x05);
@@ -341,7 +353,7 @@ typedef struct GameState {
     /* 0x3C8 */ u16          flags;
     /* 0x3CA */ u16          walk_flags;
     /* 0x3CC */ u16 input; /* field pad state: g_PadStates[0].held, directions swapped while the lead is confused */
-    /* 0x3CE */ u8  pad_3CE[2];
+    /* 0x3CE */ u8  pad_3CE[GAME_STATE_PAD_3CE_BYTES];
     /* 0x3D0 */ PartyGatherState gather;
     /* 0x3DC */ ActorBase indicator; /* D_8014626C: view-mode / indicator actor (0x74 bytes, flush before g_Battle) */
 } GameState;
@@ -376,14 +388,14 @@ FAKE_ALIAS_DECL(PartyMember* g_GameState);
 FAKE_ALIAS_DECL(u8 g_PartySize);
 FAKE_ALIAS_DECL(u16 g_GameFlags);
 FAKE_ALIAS_DECL(u16 g_AreaWalkFlags);
-FAKE_ALIAS_DECL(u8 D_80145E91[]);
-FAKE_ALIAS_DECL(u8 D_80145E92[]);
-FAKE_ALIAS_DECL(u8 g_PartyLeaderSubStep[]);
-FAKE_ALIAS_DECL(u8 D_80145E94[]);
+FAKE_ALIAS_DECL(u8 D_80145E91[PARTY_MEMBER_SPAN_BYTES]);
+FAKE_ALIAS_DECL(u8 D_80145E92[PARTY_MEMBER_SPAN_BYTES]);
+FAKE_ALIAS_DECL(u8 g_PartyLeaderSubStep[PARTY_MEMBER_SPAN_BYTES]);
+FAKE_ALIAS_DECL(u8 D_80145E94[PARTY_MEMBER_SPAN_BYTES]);
 FAKE_ALIAS_DECL(u8 D_80145E9B);
-FAKE_ALIAS_DECL(u8 D_80145EED[3]);
-FAKE_ALIAS_DECL(u16 D_80145F1A[]);
-FAKE_ALIAS_DECL(volatile BattlePlayerDamageStatus D_80145FB4[]);
+FAKE_ALIAS_DECL(u8 D_80145EED[PARTY_MEMBER_RGB_COUNT]);
+FAKE_ALIAS_DECL(u16 D_80145F1A[PARTY_MEMBER_AP_SPAN_HALVES]);
+FAKE_ALIAS_DECL(volatile BattlePlayerDamageStatus D_80145FB4[PARTY_SLOT_COUNT]);
 FAKE_ALIAS_DECL(u16 D_80145FB8);
 FAKE_ALIAS_DECL(u16 D_8014600E);
 

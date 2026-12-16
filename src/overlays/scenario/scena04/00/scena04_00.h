@@ -193,8 +193,8 @@ void Scene_SetPartyRyuYoungNinaYoungMomo(void);
 void Scene_DispatchIdle(void);
 
 /* D_801FA234 */
-extern Callback g_Scenario04RunHandlers[];
+extern Callback g_Scenario04RunHandlers[SCENARIO_04_RUN_HANDLER_COUNT];
 /* D_801FA23C */
-extern Callback g_Scenario04DispatchHandlers[];
+extern Callback g_Scenario04DispatchHandlers[SCENARIO_04_DISPATCH_HANDLER_COUNT];
 
 #endif

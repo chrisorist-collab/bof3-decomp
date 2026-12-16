@@ -401,6 +401,7 @@ def scan_texts(
                 and not rec.path.startswith("include/common/")
                 and rec.path not in fmt_hdrs
                 and arr_m.group(1).strip() != "1"
+                and not arr_m.group(1).strip().endswith("_FLEX_COUNT")
             ):
                 other_files = tok_files[rec.name] - {rec.path}
                 if not other_files:

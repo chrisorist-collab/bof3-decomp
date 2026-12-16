@@ -28,8 +28,8 @@ void Scene_DispatchIdle(void);
 extern ScenarioHandlers g_Scenario19Handlers;
 
 /* D_801F6DE4 */
-extern Callback g_Scenario19RunHandlers[];
+extern Callback g_Scenario19RunHandlers[SCENARIO_19_RUN_HANDLER_COUNT];
 /* D_801F6DE8 */
-extern Callback g_Scenario19DispatchHandlers[];
+extern Callback g_Scenario19DispatchHandlers[SCENARIO_19_DISPATCH_HANDLER_COUNT];
 
 #endif

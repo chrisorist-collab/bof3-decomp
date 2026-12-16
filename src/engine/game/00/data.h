@@ -34,9 +34,14 @@ typedef struct SlotSource {
 ASSERT_SIZE(SlotSource, 0x4);
 
 /* Eight-byte map hook: the map id byte and the handler at +4. */
+#define AREA_HOOK_PAD_01_BYTES           3
+#define AREA_HOOK_BYTE_COUNT             224
+#define WORLD_MAP_BATTLEFIELD_BYTE_COUNT 40
+#define WORLD_MAP_REGION_PAD_19_BYTES    3
+
 typedef struct AreaHook {
     u8       map;
-    u8       pad_01[3];
+    u8       pad_01[AREA_HOOK_PAD_01_BYTES];
     Callback handler;
 } AreaHook;
 
@@ -64,14 +69,14 @@ ASSERT_SIZE(WorldMapBattlefield, 0x4);
 
 typedef union AreaHooks {
     AreaHook rows[AREA_HOOK_COUNT];
-    u8       bytes[224];
+    u8       bytes[AREA_HOOK_BYTE_COUNT];
 } AreaHooks;
 
 ASSERT_PSX_SIZE(AreaHooks, 0xe0);
 
 typedef union WorldMapBattlefields {
     WorldMapBattlefield rows[WORLD_MAP_BATTLEFIELD_COUNT];
-    u8                  bytes[40];
+    u8                  bytes[WORLD_MAP_BATTLEFIELD_BYTE_COUNT];
 } WorldMapBattlefields;
 
 ASSERT_SIZE(WorldMapBattlefields, 0x28);
@@ -97,7 +102,7 @@ typedef struct WorldMapRegion {
     Callback       clouds;
     WorldMapPoint* map_points;
     u8             area_id;
-    u8             pad_19[3];
+    u8             pad_19[WORLD_MAP_REGION_PAD_19_BYTES];
 } WorldMapRegion;
 
 /* g_WorldMapRegions[11] spans 0x134 bytes up to g_ActorScreenSpriteModeHandlers. */

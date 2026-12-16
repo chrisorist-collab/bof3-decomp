@@ -270,11 +270,13 @@ typedef enum EnemyEventFlags {
     ENEMY_EVENT_DEFEND   = 1 << 7,
 } EnemyEventFlags;
 
+#define ENEMY_RECORD_UNK_0B_BYTES 3
+
 typedef struct Enemy {
     u8          name[ENEMY_NAME_LENGTH];
     EnemyIdCode enemy_id;
     u8          choice_ai;
-    u8          unk_0B[3];
+    u8          unk_0B[ENEMY_RECORD_UNK_0B_BYTES];
     u16         event_flags; /* +0x0E: the low byte is the target preference */
     u16         zenny;
     u16         exp;

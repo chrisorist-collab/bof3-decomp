@@ -10,13 +10,13 @@ Callback           g_ScenePositionDispatch[1] ALIGNED(4) = {
 };
 
 /* D_801FA234 */
-Callback g_Scenario04RunHandlers[2] = {
+Callback g_Scenario04RunHandlers[SCENARIO_04_RUN_HANDLER_COUNT] = {
     Party_ResetToRyuNinaYoung,
     Scene_SetPartyRyuYoungNinaYoungMomo,
 };
 
 /* D_801FA23C */
-Callback g_Scenario04DispatchHandlers[1] = {
+Callback g_Scenario04DispatchHandlers[SCENARIO_04_DISPATCH_HANDLER_COUNT] = {
     Scene_DispatchIdle,
 };
 /* D_801FA240 */

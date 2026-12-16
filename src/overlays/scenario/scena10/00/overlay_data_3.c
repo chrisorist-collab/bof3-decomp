@@ -19,7 +19,7 @@ Callback           g_Scenario10TriggerHandlers[SCENARIO10_TRIGGER_HANDLER_COUNT]
 };
 
 /* D_801FE9B0 */
-Callback g_Scenario10RunHandlers[6] = {
+Callback g_Scenario10RunHandlers[SCENARIO_10_RUN_HANDLER_COUNT] = {
     Scene_JoinPartyRyuAdultGarrNinaAdult,
     Party_LoadRyuMomo,
     Party_JoinNinaAdult,
@@ -29,7 +29,7 @@ Callback g_Scenario10RunHandlers[6] = {
 };
 
 /* D_801FE9C8 */
-Callback g_Scenario10DispatchHandlers[4] = {
+Callback g_Scenario10DispatchHandlers[SCENARIO_10_DISPATCH_HANDLER_COUNT] = {
     Party_RemoveMomo,
     Scene_RemoveMomo,
     Party_KeepOnlyRyuAdult,

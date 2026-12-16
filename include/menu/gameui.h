@@ -2,6 +2,8 @@
 #define MENU_GAMEUI_H
 
 #include "types.h"
+#include "gfx/prim.h"
+#include "game/game.h"
 #include "common/geometry.h"
 #include "match/match.h"
 #include "sys/task.h"
@@ -31,28 +33,37 @@ ASSERT_SIZE(MenuState, 0x10);
 
 /* The front-end step record behind g_UIMessageState: UI_MessagePhaseEnd walks the timer,
  * phase, cursor and flag fields; the other units read only its first byte. */
+#define MESSAGE_STATE_PAD_2C_BYTES  2
+#define MESSAGE_CHOICE_ROW_COUNT    8
+#define UI_TEXT_CURSOR_PAD_07_BYTES 3
+#define MESSAGE_OFFSET_FLEX_COUNT   1
+#define UI_MESSAGE_TIMER_BYTES      2
+#define LOADER_SCENE_BYTE_COUNT     24
+#define BGM_SELECTION_SLOT_BYTES    246
+#define BGM_SELECTION_SEQ_BYTES     245
+
 typedef struct MessageState {
-    u8        state;           /* 0x00 */
-    u8        step;            /* 0x01 */
-    u8        choice_mode;     /* 0x02 */
-    u8        choice_step;     /* 0x03 */
-    u16       flags;           /* 0x04 */
-    u8        count;           /* 0x06 */
-    u8        return_count;    /* 0x07 */
-    u16       request;         /* 0x08 */
-    u16       choice_timer;    /* 0x0A */
-    u8*       entry;           /* 0x0C */
-    u8*       cursor;          /* 0x10 */
-    u8*       return_cursor;   /* 0x14 */
-    u8        phase;           /* 0x18 */
-    u8        index;           /* 0x19 */
-    s8        dx;              /* 0x1A */
-    s8        dy;              /* 0x1B */
-    MenuState window;          /* 0x1C - aliases g_UIMessageWindow */
-    u8        pad_2C[2];       /* 0x2C */
-    u8        panel_placement; /* 0x2E - aliases g_UIPanelPlacement */
-    u8        choice_row_y[8]; /* 0x2F - aliases D_801490CF (choice panel row Y coordinates) */
-    u8        pad_37;          /* 0x37 */
+    u8        state;                                  /* 0x00 */
+    u8        step;                                   /* 0x01 */
+    u8        choice_mode;                            /* 0x02 */
+    u8        choice_step;                            /* 0x03 */
+    u16       flags;                                  /* 0x04 */
+    u8        count;                                  /* 0x06 */
+    u8        return_count;                           /* 0x07 */
+    u16       request;                                /* 0x08 */
+    u16       choice_timer;                           /* 0x0A */
+    u8*       entry;                                  /* 0x0C */
+    u8*       cursor;                                 /* 0x10 */
+    u8*       return_cursor;                          /* 0x14 */
+    u8        phase;                                  /* 0x18 */
+    u8        index;                                  /* 0x19 */
+    s8        dx;                                     /* 0x1A */
+    s8        dy;                                     /* 0x1B */
+    MenuState window;                                 /* 0x1C - aliases g_UIMessageWindow */
+    u8        pad_2C[MESSAGE_STATE_PAD_2C_BYTES];     /* 0x2C */
+    u8        panel_placement;                        /* 0x2E - aliases g_UIPanelPlacement */
+    u8        choice_row_y[MESSAGE_CHOICE_ROW_COUNT]; /* 0x2F - aliases D_801490CF (choice panel row Y coordinates) */
+    u8        pad_37;                                 /* 0x37 */
 } MessageState;
 
 ASSERT_OFFSET(MessageState, state, 0x00);
@@ -82,7 +93,7 @@ typedef struct UITextCursorState {
     u16 y;            /* 0x02 - D_80145ACC */
     u16 line_start_x; /* 0x04 - D_80145ACE */
     u8  style;        /* 0x06 - D_80145AD0 */
-    u8  pad_07[3];
+    u8  pad_07[UI_TEXT_CURSOR_PAD_07_BYTES];
 } UITextCursorState;
 
 ASSERT_SIZE(UITextCursorState, 0x0A);
@@ -117,7 +128,7 @@ typedef enum EquipStatRow {
 
 /* A message table (the wiki calls this a message bank): u16 byte offsets from the table start, then the records. */
 typedef struct MessageTable {
-    u16 offsets[1];
+    u16 offsets[MESSAGE_OFFSET_FLEX_COUNT];
 } MessageTable;
 
 ASSERT_SIZE(MessageTable, 0x2);
@@ -246,21 +257,6 @@ typedef enum MasterStep {
 } MasterStep;
 
 /* The rows of g_GameModeHandlers, the full-screen modes Game_UpdateMain runs. */
-typedef enum GameMode {
-    GAME_MODE_NEW_GAME     = 0,
-    GAME_MODE_AREA_LOAD    = 1,
-    GAME_MODE_FIELD        = 2,
-    GAME_MODE_MENU         = 3,
-    GAME_MODE_MESSAGE      = 4,
-    GAME_MODE_BATTLE       = 5,
-    GAME_MODE_CAMERA_LOOK  = 6,
-    GAME_MODE_SHOP         = 7,
-    GAME_MODE_FISHING      = 8,
-    GAME_MODE_ABILITY_MENU = 9,
-    GAME_MODE_SHISU        = 10,
-    GAME_MODE_SCENE_CAMERA = 11,
-    GAME_MODE_COUNT        = 12,
-} GameMode;
 
 /* The main state machine index, a GameMode value. */
 /* D_80143B90 */
@@ -311,7 +307,7 @@ FAKE_ALIAS_DECL(u8 g_GameEntryMode);
 /* D_80145024 */
 FAKE_ALIAS_DECL(u8 g_EmiLoadedCharacterIndex);
 FAKE_ALIAS_DECL(u8 D_80145025);
-extern u16 D_80145A54[40];
+extern u16 D_80145A54[GFX_TRANSFER_PARAM_COUNT];
 FAKE_ALIAS_DECL(u16 D_80145A7C);
 
 /* D_80145ACA */
@@ -367,7 +363,7 @@ FAKE_ALIAS_DECL(u8 g_UIMessageChoiceMode);
 /* D_801490A4 */
 FAKE_ALIAS_DECL(volatile u16 g_UIWindowChannel);
 /* D_801490A6 */
-FAKE_ALIAS_DECL(u8 g_UIMessageStateTimer[]);
+FAKE_ALIAS_DECL(u8 g_UIMessageStateTimer[UI_MESSAGE_TIMER_BYTES]);
 
 /* D_801490A8 */
 FAKE_ALIAS_DECL(u16 g_UIMessageRequest);
@@ -376,16 +372,16 @@ FAKE_ALIAS_DECL(u16 g_UIMessageChoiceTimer);
 /* D_801490BA and D_801490BB use scalar loads for the cursor animation. */
 FAKE_ALIAS_DECL(s8 g_UIChoiceBobOffset);
 FAKE_ALIAS_DECL(u8 g_UIChoiceBlinkOffset);
-FAKE_ALIAS_DECL(u8 D_801490CF[]);
+FAKE_ALIAS_DECL(u8 D_801490CF[MESSAGE_CHOICE_ROW_COUNT]);
 /* D_80181D98 */
-extern const u8 s_LoaderSceneBytes[24];
+extern const u8 s_LoaderSceneBytes[LOADER_SCENE_BYTE_COUNT];
 extern u8       D_80181D99;
 /* 0x80181EBA / 0x80181EBB: the sep_slot and sequence bytes of g_BGMTracks. Only the sites that share one
  * `id * 4` between calls or walk a byte offset keep them; typing those moves their bytes. */
 /* D_80181EBA */
-FAKE_ALIAS_DECL(u8 g_SelectionSepSlots[]);
+FAKE_ALIAS_DECL(u8 g_SelectionSepSlots[BGM_SELECTION_SLOT_BYTES]);
 /* D_80181EBB */
-FAKE_ALIAS_DECL(const u8 g_SelectionSequences[]);
+FAKE_ALIAS_DECL(const u8 g_SelectionSequences[BGM_SELECTION_SEQ_BYTES]);
 
 /* Resource and pad-input helpers the overlays call: resolve a resource id to
  * its data pointer, look up a group choice's resource id, and decode the
