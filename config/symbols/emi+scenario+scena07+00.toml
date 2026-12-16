@@ -1,5 +1,5 @@
 ["emi/scenario/scena07/00"]
-D_800E4C24 = { addr = 0x800E4C24, type = "Scena07BurstBuffer", size = 0x520, alias = true, source = "The burst buffer the burst actors draw and turn." }
+g_SceneBurstRings = { addr = 0x800E4C24, type = "Scena07BurstBuffer", size = 0x520, alias = true, source = "Scena07BurstBuffer at AREA_WORK + 0x424 drawn by Scene_DrawBurstRings." }
 Game_BattleStartEncounter = { addr = 0x801BFE34, type = "func", source = "Starts the encounter: records the formation origin the camera scrolls from, saves each member's position into g_AreaEncounterPlacement.party, sets the scroll direction from the mode row and faces every member along the route. Twenty-one encounter triggers call it." }
 Game_ScenarioDispatch = { addr = 0x801C1E3C, type = "func", source = "calls the scenario handler selected by scenario id and index" }
 g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }

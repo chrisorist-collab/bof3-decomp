@@ -55,7 +55,7 @@ MATCH void Battle_TurnSetupBegin(void) {
 MATCH void Battle_TurnSetupEnemyMessages(void) {
     u8 i;
 
-    if (D_801EC2E4 == 0) {
+    if (g_BattleMessageActive == 0) {
         if (g_BattleEnemyMessageCount != 0) {
             for (i = 0; i < 32; i++) {
                 g_TextVariables[0][i] = 0;
@@ -146,7 +146,7 @@ MATCH void Battle_TurnNextPick(void) {
             dx                           = g_BattlePanelOffsets[g_Game.members[id].chr.character_id][actor->facing].x;
             g_Battle.active_screen_x     = actor->screen_x.value + dx;
             index                        = actor->facing * 2 + g_Game.members[id].chr.character_id * 8;
-            dy                           = D_801EB0B1[(u16)index];
+            dy                           = g_BattlePanelOffsetsY[(u16)index];
             g_Battle.active_screen_y     = actor->screen_y.value + dy;
             g_Battle.active_screen_depth = actor->depth;
             g_BattleCalcStats[1]         = g_Game.members[id].chr.stats;
@@ -172,7 +172,7 @@ MATCH void Battle_TurnNextPick(void) {
             dx                       = g_BattlePanelOffsets[g_Game.members[target].chr.character_id][actor->facing].x;
             g_Battle.target_screen_x = actor->screen_x.value + dx;
             index                    = actor->facing * 2 + g_Game.members[target].chr.character_id * 8;
-            dy                       = D_801EB0B1[(u16)index];
+            dy                       = g_BattlePanelOffsetsY[(u16)index];
             g_Battle.target_screen_y = actor->screen_y.value + dy;
             g_Battle.target_screen_depth = actor->depth;
         } else

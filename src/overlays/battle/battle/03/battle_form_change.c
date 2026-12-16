@@ -151,16 +151,17 @@ MATCH void Battle_RebuildFormBattler(void) {
     g_GameState = &g_Game.members[SELF(PartyMember)->slot];
     if (g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_ADULT ||
         g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_YOUNG) {
-        D_801EB4C8 = g_Game.members[SELF(PartyMember)->slot].chr.ap;
-        D_801EB4CC = g_Game.members[SELF(PartyMember)->slot].chr.status;
-        D_801EB4D0 = g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value;
-        D_801EB4D4 = g_Game.members[SELF(PartyMember)->slot].u.turn.action_flags.value;
-        D_801EB4CC &= ~STATUS_KO;
-        D_801EB4D0 &= ~(BATTLER_DAMAGE_REPRISAL | BATTLER_DAMAGE_IMMUNE);
-        D_801EB4D4 &= ~(BATTLER_ACTION_DRAGON_FORM | BATTLER_ACTION_ALWAYS_HITS | BATTLER_ACTION_DAMAGE_HALVED |
-                        BATTLER_ACTION_HOLY_RESIST_ZERO | BATTLER_ACTION_SELECTION_BONUS |
-                        BATTLER_ACTION_FIRE_RESIST_ZERO | BATTLER_ACTION_CHARGING | BATTLER_ACTION_DRAGON_FORM_BERSERK |
-                        BATTLER_ACTION_DRAGON_FORM_CONTROLLED | BATTLER_ACTION_SELECTED);
+        g_BattleSavedFormAP          = g_Game.members[SELF(PartyMember)->slot].chr.ap;
+        g_BattleSavedFormStatus      = g_Game.members[SELF(PartyMember)->slot].chr.status;
+        g_BattleSavedFormDamageFlags = g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value;
+        g_BattleSavedFormActionFlags = g_Game.members[SELF(PartyMember)->slot].u.turn.action_flags.value;
+        g_BattleSavedFormStatus &= ~STATUS_KO;
+        g_BattleSavedFormDamageFlags &= ~(BATTLER_DAMAGE_REPRISAL | BATTLER_DAMAGE_IMMUNE);
+        g_BattleSavedFormActionFlags &=
+            ~(BATTLER_ACTION_DRAGON_FORM | BATTLER_ACTION_ALWAYS_HITS | BATTLER_ACTION_DAMAGE_HALVED |
+              BATTLER_ACTION_HOLY_RESIST_ZERO | BATTLER_ACTION_SELECTION_BONUS | BATTLER_ACTION_FIRE_RESIST_ZERO |
+              BATTLER_ACTION_CHARGING | BATTLER_ACTION_DRAGON_FORM_BERSERK | BATTLER_ACTION_DRAGON_FORM_CONTROLLED |
+              BATTLER_ACTION_SELECTED);
     }
 
     slot                                                 = SELF(PartyMember)->slot;
@@ -182,12 +183,12 @@ MATCH void Battle_RebuildFormBattler(void) {
         g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed, g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed));
     if (g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_ADULT ||
         g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_YOUNG) {
-        g_Game.members[SELF(PartyMember)->slot].chr.ap     = D_801EB4C8;
-        g_Game.members[SELF(PartyMember)->slot].chr.status = D_801EB4CC;
+        g_Game.members[SELF(PartyMember)->slot].chr.ap     = g_BattleSavedFormAP;
+        g_Game.members[SELF(PartyMember)->slot].chr.status = g_BattleSavedFormStatus;
         g_Game.members[SELF(PartyMember)->slot].chr.fatigue =
             g_SaveData.characters[g_Game.members[SELF(PartyMember)->slot].character_index].fatigue;
-        g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value = D_801EB4D0;
-        g_Game.members[SELF(PartyMember)->slot].u.turn.action_flags.value = D_801EB4D4;
+        g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value = g_BattleSavedFormDamageFlags;
+        g_Game.members[SELF(PartyMember)->slot].u.turn.action_flags.value = g_BattleSavedFormActionFlags;
         /* Inlining a shared restore loop changes the address load at +0x180 from s1 to s0. */
         for (i = 0; i < ARRAY_COUNT(g_Game.members[0].status.stat_multipliers); i++) {
             g_Game.members[SELF(PartyMember)->slot].status.stat_multipliers[i] = 0;
@@ -260,12 +261,12 @@ MATCH static void Battle_StartFormRestore(void) {
         g_BattleEffects[SELF(PartyMember)->slot].pos.x.fixed, g_BattleEffects[SELF(PartyMember)->slot].pos.y.fixed));
     if (g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_ADULT ||
         g_Game.members[SELF(PartyMember)->slot].chr.character_id == CHAR_ID_RYU_YOUNG) {
-        g_Game.members[SELF(PartyMember)->slot].chr.ap     = D_801EB4C8;
-        g_Game.members[SELF(PartyMember)->slot].chr.status = D_801EB4CC;
+        g_Game.members[SELF(PartyMember)->slot].chr.ap     = g_BattleSavedFormAP;
+        g_Game.members[SELF(PartyMember)->slot].chr.status = g_BattleSavedFormStatus;
         g_Game.members[SELF(PartyMember)->slot].chr.fatigue =
             g_SaveData.characters[g_Game.members[SELF(PartyMember)->slot].character_index].fatigue;
-        g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value = D_801EB4D0;
-        g_Game.members[SELF(PartyMember)->slot].u.turn.action_flags.value = D_801EB4D4;
+        g_Game.members[SELF(PartyMember)->slot].u.turn.damage_flags.value = g_BattleSavedFormDamageFlags;
+        g_Game.members[SELF(PartyMember)->slot].u.turn.action_flags.value = g_BattleSavedFormActionFlags;
         for (i = 0; i < ARRAY_COUNT(g_Game.members[0].status.stat_multipliers); i++) {
             g_Game.members[SELF(PartyMember)->slot].status.stat_multipliers[i] = 0;
         }

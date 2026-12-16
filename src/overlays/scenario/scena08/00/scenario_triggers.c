@@ -593,7 +593,7 @@ MATCH void Scene_RunMikbaFight(void) {
                 break;
             }
             *state                   = 1;
-            D_80148660               = 1;
+            g_MenuDirectFormation    = 1;
             g_ScenarioState.sub_step = 9;
             break;
         }

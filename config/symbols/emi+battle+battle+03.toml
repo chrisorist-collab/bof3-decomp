@@ -552,6 +552,7 @@ g_BattleWindowHeights = { addr = 0x801EAE52, type = "u16", alias = true, source 
 s_BattlePanelOffsets = { addr = 0x801EAE94, type = "Vec2U8", size = 0x1C, source = "Battle panel positions." }
 g_BattleCommandLabels = { addr = 0x801EAEB0, type = "u32", size = 0x38, source = "Three-letter captions for the seven radial battle command buttons." }
 g_BattleCommandFrames = { addr = 0x801EAEE8, type = "BattlePanelFrame", size = 0x38, source = "Screen origins and frame geometry for the seven battle command buttons." }
+g_BattlePartyPanelX = { addr = 0x801EAF27, size = 0x3, source = "Horizontal origin of the battle party status panel by party count." }
 g_BattleCornerTileUVs = { addr = 0x801EAF2C, type = "u8", size = 0x10, source = "UV origin and extent bytes for the four battle window corner tiles." }
 g_BattleCornerTileVs = { addr = 0x801EAF2D, type = "u8", alias = true, source = "Interior alias of g_BattleCornerTileUVs for tile V coordinates." }
 g_BattleCornerTileDUs = { addr = 0x801EAF2E, type = "u8", alias = true, source = "Interior alias of g_BattleCornerTileUVs for tile U deltas." }
@@ -568,7 +569,7 @@ s_BattleStatusRecoveryChances = { addr = 0x801EAFFC, type = "u8", size = 0x4, so
 s_BattleActionNames = { addr = 0x801EB000, type = "u8", size = 0x9C, source = "The 12 action names of 13 characters that Battle_SetTextActionName copies into the battle message by action index." }
 g_BattleEventMessageIds = { addr = 0x801EB09C, type = "u16", size = 0x14, source = "Battle event message ids dispatched by event script index." }
 g_BattlePanelOffsets = { addr = 0x801EB0B0, type = "Offset2S8", size = 0x58, source = "Battle panel positions." }
-D_801EB0B1 = { addr = 0x801EB0B1, type = "s8", alias = true, source = "Position offsets by party character (8 bytes each) and facing (2 bytes each) that func_801D3624 adds to the target position." }
+g_BattlePanelOffsetsY = { addr = 0x801EB0B1, type = "s8", alias = true, source = "Y-offset view of g_BattlePanelOffsets used by Battle_TurnNextPick." }
 s_BattlePanelYOffsets = { addr = 0x801EB108, type = "u8", size = 0x14, source = "Battle panel vertical positions." }
 g_BattlePartyModeHandlers = { addr = 0x801EB120, type = "Callback", size = 0x34, source = "party mode handlers, indexed by the party actor's mode and run by Battle_DispatchPartyMode" }
 g_BattlePartyMode3StepHandlers = { addr = 0x801EB154, type = "Callback", size = 0x8, source = "2 callbacks from Battle_PartyStartTargetFlash through Battle_PartyRunTargetFlash." }
@@ -608,14 +609,18 @@ g_BattleEnemyCastStepHandlers = { addr = 0x801EB460, type = "Callback", size = 0
 g_BattleEnemyActionStepHandlers = { addr = 0x801EB46C, type = "Callback", size = 0xC, source = "step table indexed by header.step in Battle_EnemyUpdateAction" }
 g_BattleEnemyEscapeStepHandlers = { addr = 0x801EB478, type = "Callback", size = 0xC, source = "step table indexed by header.step in Battle_EnemyRunEscapeStep" }
 s_BattleBattlerStepIds = { addr = 0x801EB494, type = "u8", size = 0x30, source = "Step ids of the battlers." }
+g_BattleSavedFormAP = { addr = 0x801EB4C8, size = 0x2, source = "Saved character AP across dragon form rebuild and restore." }
+g_BattleSavedFormStatus = { addr = 0x801EB4CC, size = 0x2, source = "Saved character status across dragon form rebuild and restore." }
+g_BattleSavedFormDamageFlags = { addr = 0x801EB4D0, size = 0x4, source = "Saved battler damage flags across dragon form rebuild and restore." }
+g_BattleSavedFormActionFlags = { addr = 0x801EB4D4, size = 0x4, source = "Saved battler action flags across dragon form rebuild and restore." }
 g_BattleActorTurn = { addr = 0x801EB4D8, type = "BattleTurn*", size = 0x4, source = "the acting party battler's BattleTurn, set with g_BattleMessageSlot in Battle_NextCommandMember (emi/battle/battle/03 owns the cell); the target pickers write command.target, command.type and command.id, Battle_StartDefend sets the defending damage flag" }
 g_BattleCurrentEvent = { addr = 0x801EB4DC, type = "ptr", size = 0x4, source = "Pointer to the currently executing battle event slot." }
 g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleCurrentEnemy = { addr = 0x801EB4E8, type = "EnemyBattler*", size = 0x4, source = "Enemy whose battle script is running." }
 g_BattleEventSlots = { addr = 0x801EB4F0, type = "BattleEventSlot", size = 0x60, source = "Twelve-byte slots of the queued battle events; Battle_UpdateEvents runs the slot of each active event." }
-D_801EB4F1 = { addr = 0x801EB4F1, alias = true, source = "BattleEventSlot.event_type of the first slot of g_BattleEventSlots." }
-D_801EB4F4 = { addr = 0x801EB4F4, alias = true, source = "BattleEventSlot.payload of the first slot of g_BattleEventSlots." }
-D_801EB4FA = { addr = 0x801EB4FA, alias = true, source = "BattleEventSlot.text_style of the first slot of g_BattleEventSlots." }
+g_BattleFirstEventType = { addr = 0x801EB4F1, alias = true, source = "BattleEventSlot.event_type of the first slot of g_BattleEventSlots." }
+g_BattleFirstEventPayload = { addr = 0x801EB4F4, alias = true, source = "BattleEventSlot.payload of the first slot of g_BattleEventSlots." }
+g_BattleFirstEventTextStyle = { addr = 0x801EB4FA, alias = true, source = "BattleEventSlot.text_style of the first slot of g_BattleEventSlots." }
 g_BattleTurnRanks = { addr = 0x801EB550, type = "BattleRank", size = 0x58, source = "Scratch rank array sorted by agility to build battle turn order." }
 g_BattleEnemyMessageCount = { addr = 0x801EB5A8, type = "u8", size = 0x1, source = "Count of queued enemy battle event messages." }
 g_BattleMessages = { addr = 0x801EB5B0, type = "BattleMessageSlot", size = 0x80, source = "The 16-row message ring: Battle_AddMessage fills the row at g_BattleMessageWriteIndex and the message panels read the row at D_801EBF04." }
@@ -625,6 +630,7 @@ g_BattleMessageSlot = { addr = 0x801EBF08, type = "PartyMember*", size = 0x4, so
 s_BattleBattlerTemplates = { addr = 0x801EBF20, type = "PartyMember", size = 0x3C0, source = "Work row templates of the party battlers: Battle_StartFormRestore copies row n into g_Game.members[n], and bit 0 of a row's first byte marks it active for func_801E7B34." }
 s_BattleBattlerTemplateTails = { addr = 0x801EC048, type = "PartyMember", size = 0x3C0, alias = true, source = "row 0 turn.action_flags of s_BattleBattlerTemplates (+0x128); the tail global folded into the PartyMember rows in #503" }
 g_BattleActiveEffect = { addr = 0x801EC2E0, type = "BattleEffect*", size = 0x4, source = "Pointer to the currently executing BattleEffect." }
+g_BattleMessageActive = { addr = 0x801EC2E4, size = 0x1, source = "Active battle message banner flag; 1 while a battle message is on screen, 0 when idle." }
 g_BattleCalcStats = { addr = 0x801EC2E8, type = "Stats", size = 0x40, source = "Stats of the two battlers a damage calculation reads: Battle_CalcDamage and its roll helpers read both records." }
 g_BattleMessageWriteIndex = { addr = 0x801EC328, type = "u8", size = 0x1, source = "Write cursor into the 16-row g_BattleMessages ring." }
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", size = 0x1680, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }

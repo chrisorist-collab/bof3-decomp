@@ -8287,13 +8287,11 @@ src/overlays/battle/battle.h:pad_16
 src/overlays/battle/battle.h:s_BattleVoiceLines
 src/overlays/battle/battle.h:unk_00
 src/overlays/battle/battle/03/battle_03.h:D_801EAEA4
-src/overlays/battle/battle/03/battle_03.h:D_801EAF27
 src/overlays/battle/battle/03/battle_03.h:D_801EB00D
 src/overlays/battle/battle/03/battle_03.h:D_801EB05B
 src/overlays/battle/battle/03/battle_03.h:D_801EB068
 src/overlays/battle/battle/03/battle_03.h:D_801EB075
 src/overlays/battle/battle/03/battle_03.h:D_801EB082
-src/overlays/battle/battle/03/battle_03.h:D_801EB0B1
 src/overlays/battle/battle/03/battle_03.h:D_801EB23C
 src/overlays/battle/battle/03/battle_03.h:D_801EB35C
 src/overlays/battle/battle/03/battle_03.h:D_801EB4A4
@@ -8321,6 +8319,7 @@ src/overlays/battle/battle/03/battle_03.h:g_BattleEnemyPanelStepHandlers
 src/overlays/battle/battle/03/battle_03.h:g_BattleEnemyRecoilStepHandlers
 src/overlays/battle/battle/03/battle_03.h:g_BattleEnemyStrikeStepHandlers
 src/overlays/battle/battle/03/battle_03.h:g_BattleFrameBevels
+src/overlays/battle/battle/03/battle_03.h:g_BattlePanelOffsetsY
 src/overlays/battle/battle/03/battle_03.h:g_BattlePartyActionStepHandlers
 src/overlays/battle/battle/03/battle_03.h:g_BattlePartyCastStepHandlers
 src/overlays/battle/battle/03/battle_03.h:g_BattlePartyCharacterStepHandlers
@@ -8335,6 +8334,7 @@ src/overlays/battle/battle/03/battle_03.h:g_BattlePartyKnockoutStepHandlers
 src/overlays/battle/battle/03/battle_03.h:g_BattlePartyMode10StepHandlers
 src/overlays/battle/battle/03/battle_03.h:g_BattlePartyMode3StepHandlers
 src/overlays/battle/battle/03/battle_03.h:g_BattlePartyModeHandlers
+src/overlays/battle/battle/03/battle_03.h:g_BattlePartyPanelX
 src/overlays/battle/battle/03/battle_03.h:g_BattlePartyRecoilStepHandlers
 src/overlays/battle/battle/03/battle_03.h:g_BattleResultDefeatSubStepHandlers
 src/overlays/battle/battle/03/battle_03.h:g_BattleResultFormEndSubStepHandlers

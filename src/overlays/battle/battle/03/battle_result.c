@@ -284,13 +284,13 @@ MATCH void Battle_ReloadMusicBank(void) {
             SND_SeqStopAll();
             action = g_SaveData.snd_bgm_id;
             if (action != 0xFFu) {
-                unk_02           = g_BGMTracks[action].sep_slot;
-                state            = g_EmiStreamFlags;
-                flag             = g_Battle.outcome.result;
-                D_80146855       = unk_02;
-                unk_03           = g_BGMTracks[action].sequence;
-                g_EmiStreamFlags = state | 0x20u;
-                D_80146856       = unk_03;
+                unk_02               = g_BGMTracks[action].sep_slot;
+                state                = g_EmiStreamFlags;
+                flag                 = g_Battle.outcome.result;
+                g_EmiPendingSepSlot  = unk_02;
+                unk_03               = g_BGMTracks[action].sequence;
+                g_EmiStreamFlags     = state | 0x20u;
+                g_EmiPendingSequence = unk_03;
                 if ((flag & 0x10u) != 0u) {
                     g_EmiStreamFlags = state | 0x60u;
                 }

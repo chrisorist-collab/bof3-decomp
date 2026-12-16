@@ -220,7 +220,7 @@ MATCH void Menu_UpdateFormation(void) {
         if (g_FormationPickColumn != 0x7F) {
             g_FormationPickColumn = 0x7F;
             g_FormationPickRow    = 0x7F;
-        } else if (*(entry = &D_80148660) != 1) {
+        } else if (*(entry = &g_MenuDirectFormation) != 1) {
             MenuPanelTask* cards;
 
             g_MenuSelectValue          = 0;

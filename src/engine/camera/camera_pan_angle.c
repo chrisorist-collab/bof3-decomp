@@ -20,12 +20,12 @@ MATCH void Camera_PanAngleStart(void) {
     start_x                  = g_AreaCameraAngle.vx;
     start_y                  = g_AreaCameraAngle.vy;
     start_z                  = g_AreaCameraAngle.vz;
-    D_801481E8.x             = start_x << 0x10;
-    D_801481E8.y             = start_y << 0x10;
-    D_801481E8.z             = start_z << 0x10;
-    D_801481F8.x             = ((work->angle.x - start_x) << 0x10) / work->timer;
-    D_801481F8.y             = ((work->angle.y - start_y) << 0x10) / work->timer;
-    D_801481F8.z             = ((work->angle.z - start_z) << 0x10) / work->timer;
+    g_CameraOrbitOrigin.x    = start_x << 0x10;
+    g_CameraOrbitOrigin.y    = start_y << 0x10;
+    g_CameraOrbitOrigin.z    = start_z << 0x10;
+    g_CameraOrbitStep.x      = ((work->angle.x - start_x) << 0x10) / work->timer;
+    g_CameraOrbitStep.y      = ((work->angle.y - start_y) << 0x10) / work->timer;
+    g_CameraOrbitStep.z      = ((work->angle.z - start_z) << 0x10) / work->timer;
     g_AreaCameraRefreshCount = work->timer;
     g_ScenarioState.flags_01 |= SCENARIO_STATE_CAMERA_MOVING;
     work->header.mode = CAMERA_ANGLE_PAN_MODE_STEP;
@@ -40,10 +40,10 @@ MATCH void Camera_PanAngleStep(void) {
 
     work = SELF(Actor);
     if (work->timer != 0) {
-        angle = &D_801481E8;
-        angle->x += D_801481F8.x;
-        angle->y += D_801481F8.y;
-        angle->z += D_801481F8.z;
+        angle = &g_CameraOrbitOrigin;
+        angle->x += g_CameraOrbitStep.x;
+        angle->y += g_CameraOrbitStep.y;
+        angle->z += g_CameraOrbitStep.z;
         setVector(&g_AreaCameraAngle, FIX_INT(angle->x), FIX_INT(angle->y), FIX_INT(angle->z));
         work->timer--;
         return;

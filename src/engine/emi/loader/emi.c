@@ -648,7 +648,7 @@ MATCH void EMI_VABUploadBody(void) {
         }
         g_EmiBanks[*bank].flags &= ~2;
     }
-    if ((g_EmiStreamFlags & 0x40) && (g_EmiStream.upload_bank == D_80146855)) {
-        SND_SeqPlay(g_EmiStream.upload_bank, D_80146856, 100, 100);
+    if ((g_EmiStreamFlags & 0x40) && (g_EmiStream.upload_bank == g_EmiPendingSepSlot)) {
+        SND_SeqPlay(g_EmiStream.upload_bank, g_EmiPendingSequence, 100, 100);
     }
 }

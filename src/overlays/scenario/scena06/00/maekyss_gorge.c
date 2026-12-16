@@ -141,11 +141,11 @@ MATCH void Scene_RunMaekyssGorge(void) {
         case 11:
             g_SaveData.characters[g_CharSlot[CHAR_ID_GARR]].party_flags &= ~0x02;
             g_GameRequest            = GAME_REQUEST_MENU;
-            D_80148660               = 1;
+            g_MenuDirectFormation    = 1;
             g_ScenarioState.sub_step = 12;
             break;
         case 12:
-            if (D_80148660 == 0) {
+            if (g_MenuDirectFormation == 0) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 Game_BattleStartEncounter(TO_COORD(0x1D), TO_COORD(0x1D), 0x18);
                 SND_BGMPlay(0x45, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);

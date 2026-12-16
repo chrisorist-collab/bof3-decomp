@@ -32,9 +32,9 @@ MATCH void Menu_SelectScreen(void) {
     if (index < 0) {
         g_MenuStep.step = D_80148698 + 2;
     } else {
-        pond            = &g_Actors[index];
-        g_MenuStep.step = pond->args[0] + 2;
-        D_80148699      = pond->args[1];
+        pond             = &g_Actors[index];
+        g_MenuStep.step  = pond->args[0] + 2;
+        g_ShopStockParam = pond->args[1];
         SELF_SET(pond);
     }
     count = 0;
@@ -58,7 +58,7 @@ MATCH void Menu_SelectScreen(void) {
     g_MenuStep.state    = 0;
     g_MenuSelectValue   = 6;
     g_MenuStateSlot4    = 0;
-    g_ShopActiveStock   = (u8*)&g_GameShopStock[D_80148699];
+    g_ShopActiveStock   = (u8*)&g_GameShopStock[g_ShopStockParam];
 }
 
 /* ACTOR_SIZE-byte work-area slots; the full record type belongs to emi/etc/game/00. */
@@ -1020,7 +1020,7 @@ MATCH static void Shop_PickPricePercent(u16* result_code) {
     }
     if ((Item_VitalHas(VITAL_ITEM_FLIER) & BYTE_MASK) != 0) {
         /* Flier grants a 30% discount at both Genmel shops (equipment and items). */
-        if ((u32)(D_80148699 - SHOP_GENMEL_EQUIPMENT) < 2) {
+        if ((u32)(g_ShopStockParam - SHOP_GENMEL_EQUIPMENT) < 2) {
             *result_code = 0x46;
         }
     }

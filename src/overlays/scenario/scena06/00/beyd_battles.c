@@ -88,7 +88,7 @@ MATCH void Scene_RunBeydSparring(void) {
                 break;
             }
             g_GameRequest            = GAME_REQUEST_ABILITY_MENU;
-            D_8018E244               = 1;
+            g_MenuBateMode           = 1;
             g_ScenarioState.sub_step = 15;
             break;
         case 15:
@@ -155,7 +155,7 @@ MATCH void Scene_RunBeydSparring(void) {
                 break;
             }
             *state                   = GAME_REQUEST_ABILITY_MENU;
-            D_8018E244               = 0;
+            g_MenuBateMode           = 0;
             g_ScenarioState.sub_step = 31;
             break;
         }

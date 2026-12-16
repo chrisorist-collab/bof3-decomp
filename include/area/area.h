@@ -501,9 +501,9 @@ typedef struct CameraOrbitState {
     MATRIX      matrix;      /* 0x00 - D_801481B8 */
     CameraAngle angle;       /* 0x20 - D_801481D8 */
     CameraAngle bias;        /* 0x28 - g_AreaCameraBias */
-    Vec3S32     origin;      /* 0x30 - D_801481E8 */
+    Vec3S32     origin;      /* 0x30 - g_CameraOrbitOrigin */
     s32         step_frames; /* 0x3C - g_CameraAngleStepFrames */
-    Vec3S32     offset;      /* 0x40 - D_801481F8 */
+    Vec3S32     offset;      /* 0x40 - g_CameraOrbitStep */
     s32         pad_4C;      /* 0x4C */
 } CameraOrbitState;
 

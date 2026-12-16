@@ -47,7 +47,7 @@ MATCH void Scene_RunInn(void) {
             D_80148698                  = 1;
             g_GameMode                  = GAME_MODE_SHOP;
             g_MenuStep.step             = 0;
-            D_80148699                  = 0;
+            g_ShopStockParam            = 0;
             g_SaveData.scene_event.step = SCENE_INN_SAVE_WAIT_CLOSE;
             break;
         case SCENE_INN_SAVE_WAIT_CLOSE:
@@ -104,7 +104,7 @@ MATCH void Scene_RunInn(void) {
             D_80148698                  = 1;
             g_GameMode                  = GAME_MODE_SHOP;
             g_MenuStep.step             = 0;
-            D_80148699                  = 0;
+            g_ShopStockParam            = 0;
             g_SaveData.scene_event.step = SCENE_INN_SAVE_OPEN;
             break;
     }

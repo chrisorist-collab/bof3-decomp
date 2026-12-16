@@ -800,7 +800,8 @@ PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT] = {0};
 /* 0x801EC2E0 */
 /* D_801EC2E0 */
 BattleEffect* volatile g_BattleActiveEffect          = NULL;
-u8        D_801EC2E4                                 = 0;
+/* D_801EC2E4 */
+u8        g_BattleMessageActive                      = 0;
 /* D_801EC2E8 */
 Stats     g_BattleCalcStats[BATTLE_CALC_STATS_SLOTS] = {0};
 /* D_801EC328 */

@@ -313,7 +313,8 @@ extern s8                              D_801EAEA4[]; /* panel x offsets: [0] for
 extern volatile u32                    g_BattleCommandLabels[BATTLE_COMMAND_LABEL_COUNT * 2]; /* command captions */
 /* D_801EAEE8 */
 extern BattlePanelFrame                g_BattleCommandFrames[BATTLE_COMMAND_LABEL_COUNT];
-extern u8                              D_801EAF27[];
+/* D_801EAF27 */
+extern u8                              g_BattlePartyPanelX[];
 /* D_801EAF2C */
 extern volatile u8                     g_BattleCornerTileUVs[BATTLE_CORNER_TILE_UV_BYTES];
 /* D_801EAF2D */
@@ -353,7 +354,8 @@ extern volatile u16
     g_BattleEventMessageIds[BATTLE_EVENT_SCRIPT_COUNT]
                            [BATTLE_EVENT_MESSAGE_ID_COUNT]; /* Event-script records (10 halfwords each) in high RAM. */
 /* g_BattlePanelOffsets + 1: Battle_TurnAbilityLoad only, the sum changes its bytes */
-extern s8               D_801EB0B1[];
+/* D_801EB0B1 */
+extern s8               g_BattlePanelOffsetsY[];
 /* D_801EB108 */
 extern u8               s_BattlePanelYOffsets[];
 /* D_801EB120 */
@@ -439,10 +441,14 @@ extern u8               s_BattleBattlerStepIds[];
  * type and step (Battle_StartPoseActor). */
 extern u8               D_801EB4A4[];
 extern u8               D_801EB4B0[];
-extern u16              D_801EB4C8;
-extern u16              D_801EB4CC;
-extern s32              D_801EB4D0;
-extern u32              D_801EB4D4;
+/* D_801EB4C8 */
+extern u16              g_BattleSavedFormAP;
+/* D_801EB4CC */
+extern u16              g_BattleSavedFormStatus;
+/* D_801EB4D0 */
+extern s32              g_BattleSavedFormDamageFlags;
+/* D_801EB4D4 */
+extern u32              g_BattleSavedFormActionFlags;
 /* D_801EB4DC */
 extern BattleEventSlot* g_BattleCurrentEvent;
 /* D_801EB550 */
@@ -453,7 +459,8 @@ extern PartyMember      s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT];
 extern u8               g_BattleMessageReadIndex;
 /* D_801EC2E0 */
 extern BattleEffect* volatile g_BattleActiveEffect;
-extern u8  D_801EC2E4;
+/* D_801EC2E4 */
+extern u8  g_BattleMessageActive;
 /* kept: the overlays disagree on the sign of the defense word here, and Battle_PartyDamageStart's evasion update moves its code through the typed member. */
 extern u16 D_801EC2EE;
 extern u8  D_801EC303;

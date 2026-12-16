@@ -95,7 +95,7 @@ ASSERT_SIZE(Scena07Burst, 0x14);
 /* D_801FDFBC */
 extern Scena07Burst* g_SceneBurstRecord;
 
-/* The burst buffer D_801FDFC0 points at, at D_800E4C24. */
+/* The burst buffer D_801FDFC0 points at, at g_SceneBurstRings. */
 typedef struct Scena07BurstBuffer {
     VECTOR  pos;           /* 0x000 */
     DVECTOR points[8][32]; /* 0x010 */

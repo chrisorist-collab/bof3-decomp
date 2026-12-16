@@ -91,7 +91,7 @@ MATCH void Battle_TurnLearnMessage(void) {
     s32                     clear_flag;
     u8*                     phase_byte;
 
-    if (D_801EC2E4 != 0) {
+    if (g_BattleMessageActive != 0) {
         return;
     }
 
@@ -134,7 +134,7 @@ MATCH void Battle_TurnLearnMessage(void) {
 MATCH void Battle_TurnEnemyMessages(void) {
     u8 i;
 
-    if (D_801EC2E4 == 0) {
+    if (g_BattleMessageActive == 0) {
         if (g_BattleEnemyMessageCount != 0) {
             for (i = 0; i < 32; i++) {
                 g_TextVariables[0][i] = 0;

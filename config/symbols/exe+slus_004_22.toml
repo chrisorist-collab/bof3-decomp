@@ -312,8 +312,8 @@ g_EmiTocCursor = { addr = 0x80146844, type = "OverlaySlotCursor", size = 0x4, so
 g_EmiHeaderEntryCount = { addr = 0x80146848, type = "u32*", size = 0x4, source = "EMI_ReadToc points it at the active archive header's entry count; EMI_NextEntry reads it, and retail calls it before the first header is read" }
 g_EmiUploadRect = { addr = 0x8014684C, type = "RECT", size = 0x8, source = "The LoadImage rectangle EMI_SectorUploadImage builds for the current stream slot: the entry's texture page offsets x and y, then 32 by 32." }
 g_EmiStreamFlags = { addr = 0x80146854, type = "u8", size = 0x1, source = "Flags of the EMI stream." }
-D_80146855 = { addr = 0x80146855, type = "u8", size = 0x1, source = "EMI stream state byte (slus.h)." }
-D_80146856 = { addr = 0x80146856, type = "u8", size = 0x1, source = "EMI stream state byte (slus.h)." }
+g_EmiPendingSepSlot = { addr = 0x80146855, type = "u8", size = 0x1, source = "SEP bank slot pending BGM sequence auto-start after upload." }
+g_EmiPendingSequence = { addr = 0x80146856, type = "u8", size = 0x1, source = "Sequence ID auto-started when g_EmiPendingSepSlot finishes uploading." }
 D_80146858 = { addr = 0x80146858, type = "u32", size = 0x4, source = "EMI current sector LBA (slus.h)." }
 D_8014685C = { addr = 0x8014685C, type = "u32", size = 0x4, source = "EMI max sector LBA (slus.h)." }
 s_gap_80146860 = { addr = 0x80146860, type = "u8", size = 0x4, source = "Unreferenced retail BSS padding between D_8014685C and g_ScriptVars." }
@@ -341,12 +341,12 @@ g_PanelSortDepths = { addr = 0x80147D0C, alias = true, source = "Depth halfword 
 g_SysLightMatrix = { addr = 0x801481B8, type = "MATRIX", size = 0x20, source = "Light matrix transformed and loaded by SYS_ProjectPanelQuads." }
 D_801481D8 = { addr = 0x801481D8, type = "CameraAngle", size = 0x8, source = "Camera orbit angle (exports.h)." }
 g_AreaCameraBias = { addr = 0x801481E0, type = "SVECTOR", size = 0x8, source = "Per-area camera rotation bias: Camera_StepX, Camera_StepY and Camera_StepZ add its x, y and z to the camera target to form the view angle D_801481D8; the area change copies it from the area load record as one 8-byte block." }
-D_801481E8 = { addr = 0x801481E8, type = "Vec3S32", size = 0xC, source = "Camera orbit origin/step angle vector (exports.h; z aliases g_CameraAngleStepValue)." }
-g_CameraAngleStepValue = { addr = 0x801481F0, type = "s32", size = 0x4, alias = true, field = "D_801481E8.z", source = "Camera_StepAngle: the angle (vz) being stepped, 16.16; the z member of D_801481E8." }
+g_CameraOrbitOrigin = { addr = 0x801481E8, type = "Vec3S32", size = 0xC, source = "Fixed-point 16.16 camera orbit origin accumulated by Camera_PanAngleStep." }
+g_CameraAngleStepValue = { addr = 0x801481F0, type = "s32", size = 0x4, alias = true, field = "g_CameraOrbitOrigin.z", source = "Camera_StepAngle: the angle (vz) being stepped, 16.16; the z member of g_CameraOrbitOrigin." }
 g_CameraAngleStepFrames = { addr = 0x801481F4, type = "s32", size = 0x4, source = "Camera_StepAngle: the frames left" }
-D_801481F8 = { addr = 0x801481F8, type = "Vec3S32", size = 0xC, source = "Camera orbit offset/step delta vector (exports.h; z aliases g_CameraAngleStepDelta)." }
-g_CameraAngleStepDelta = { addr = 0x80148200, type = "s32", size = 0x4, alias = true, field = "D_801481F8.z", source = "Camera_StepAngle: the per-frame delta added to the value; the z member of D_801481F8." }
-s_gap_80148204 = { addr = 0x80148204, type = "u8", size = 0x4, source = "Unreferenced retail BSS padding (CameraOrbitState.pad_4C) between D_801481F8 and g_ScriptActor." }
+g_CameraOrbitStep = { addr = 0x801481F8, type = "Vec3S32", size = 0xC, source = "Fixed-point 16.16 per-frame camera orbit delta applied by Camera_PanAngleStep." }
+g_CameraAngleStepDelta = { addr = 0x80148200, type = "s32", size = 0x4, alias = true, field = "g_CameraOrbitStep.z", source = "Camera_StepAngle: the per-frame delta added to the value; the z member of g_CameraOrbitStep." }
+s_gap_80148204 = { addr = 0x80148204, type = "u8", size = 0x4, source = "Unreferenced retail BSS padding (CameraOrbitState.pad_4C) between g_CameraOrbitStep and g_ScriptActor." }
 g_ScriptActor = { addr = 0x80148208, type = "Actor*", size = 0x4, source = "The script work record." }
 D_8014820C = { addr = 0x8014820C, type = "s16", size = 0x2, source = "Script actor halfword state (slus.h)." }
 g_ScriptState = { addr = 0x80148210, type = "ScriptState*", size = 0x4, source = "The script state." }
@@ -384,7 +384,7 @@ g_MenuFontParam = { addr = 0x8014865C, type = "s8", size = 0x1, alias = true, fi
 g_MenuStateSlot7 = { addr = 0x8014865D, type = "u8", size = 0x1, alias = true, field = "g_InoculationState[7]", source = "Shared menu/inoculation state byte 7 (alias of g_InoculationState[7])." }
 s_gap_8014865E = { addr = 0x8014865E, type = "u8", size = 0x1, source = "Unreferenced retail BSS padding between g_InoculationState and D_8014865F." }
 D_8014865F = { addr = 0x8014865F, type = "u8", size = 0x1, source = "Menu/UI cursor state byte (slus.h)." }
-D_80148660 = { addr = 0x80148660, type = "u8", size = 0x1, source = "Menu/UI cursor state byte (slus.h)." }
+g_MenuDirectFormation = { addr = 0x80148660, type = "u8", size = 0x1, source = "Nonzero when scenario opens the party formation submenu directly." }
 D_80148661 = { addr = 0x80148661, type = "u8", size = 0x1, source = "Menu/UI cursor state byte (slus.h)." }
 D_80148662 = { addr = 0x80148662, type = "s8", size = 0x1, source = "Menu/UI cursor state byte (slus.h)." }
 D_80148663 = { addr = 0x80148663, type = "u8", size = 0x1, source = "Menu/UI cursor state byte (slus.h)." }
@@ -396,8 +396,8 @@ g_CharStatBonuses = { addr = 0x8014866C, type = "u8", size = 0x28, source = "Per
 D_80148694 = { addr = 0x80148694, type = "u8", size = 0x1, source = "Menu scratch byte (slus.h)." }
 s_gap_80148695 = { addr = 0x80148695, type = "u8", size = 0x3, source = "Unreferenced retail BSS padding between D_80148694 and D_80148698." }
 D_80148698 = { addr = 0x80148698, type = "u8", size = 0x1, source = "Menu scratch byte (slus.h)." }
-D_80148699 = { addr = 0x80148699, type = "u8", size = 0x1, source = "Menu scratch byte (slus.h)." }
-s_gap_8014869A = { addr = 0x8014869A, type = "u8", size = 0x2, source = "Unreferenced retail BSS padding between D_80148699 and D_8014869C." }
+g_ShopStockParam = { addr = 0x80148699, type = "u8", size = 0x1, source = "Shop stock index or inn fee multiplier passed to shop/00." }
+s_gap_8014869A = { addr = 0x8014869A, type = "u8", size = 0x2, source = "Unreferenced retail BSS padding between g_ShopStockParam and D_8014869C." }
 D_8014869C = { addr = 0x8014869C, type = "u8", size = 0x1, source = "Menu scratch byte (slus.h)." }
 D_8014869D = { addr = 0x8014869D, type = "u8", size = 0x1, source = "Menu scratch byte (slus.h)." }
 g_SndBankSE = { addr = 0x801486A0, type = "u8", size = 0x364, source = "The SE tables of the seven sound banks, 124 bytes each; the SE readers of SND_SEReadBank0 to SND_SEReadBank6 read them." }
@@ -1748,6 +1748,7 @@ _svm_damper = { addr = 0x8018E1E0, alias = true, source = "PsyQ 3.7 LIBSND data 
 _svm_vab_tn = { addr = 0x8018E1E8, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 g_SaveCardStatus = { addr = 0x8018E228, type = "s32", size = 0x4, source = "Status of the memory card." }
 _spu_RQ = { addr = 0x8018E230, alias = true, source = "PsyQ 3.7 LIBSPU data symbol kept so the split accounts for the library data the game never names." }
+g_MenuBateMode = { addr = 0x8018E244, type = "u8", size = 0x1, source = "Beyd training menu mode (0=equipment screen, 1=training tally)." }
 _svm_stereo_mono = { addr = 0x8018E246, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _snd_ev_flag = { addr = 0x8018E248, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 kMaxPrograms = { addr = 0x8018E24C, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }

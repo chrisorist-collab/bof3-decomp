@@ -593,7 +593,7 @@ MATCH void Battle_UpdateMessagePanel(void) {
 MATCH void Battle_WaitMessage(void) {
     if (g_BattleMessageWriteIndex != g_BattleMessageReadIndex) {
         g_UIPanelCurrent->state++;
-        D_801EC2E4 = 1;
+        g_BattleMessageActive = 1;
     }
 }
 
@@ -602,9 +602,9 @@ MATCH void Battle_SlideInMessagePanel(void) {
     MenuPanelTask* panel;
     s16            state;
 
-    panel      = g_UIPanelCurrent;
-    D_801EC2E4 = 1u;
-    state      = panel->pos.vy;
+    panel                 = g_UIPanelCurrent;
+    g_BattleMessageActive = 1u;
+    state                 = panel->pos.vy;
     if (state == 0x12) {
         panel->state++;
     } else {
@@ -643,7 +643,7 @@ MATCH void Battle_SlideOutMessagePanel(void) {
 
     y = g_UIPanelCurrent->pos.vy;
     if (y == -22) {
-        D_801EC2E4              = 0;
+        g_BattleMessageActive   = 0;
         g_UIPanelCurrent->state = 0;
     } else {
         g_UIPanelCurrent->pos.vy = y - 8;

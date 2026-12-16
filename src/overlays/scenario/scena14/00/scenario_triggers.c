@@ -770,7 +770,7 @@ MATCH void Scene_RunTeepoFight(void) {
                 break;
             }
             *index                   = 1;
-            D_80148660               = 1;
+            g_MenuDirectFormation    = 1;
             g_ScenarioState.sub_step = 23;
             break;
         }

@@ -622,7 +622,8 @@ FAKE_ALIAS_DECL(u16 D_8014862A);
 /* D_80148648 */
 extern MenuPanelTask* g_UIPanelCurrent;
 FAKE_ALIAS_DECL(s8 g_MenuFontParam);
-extern u8 D_80148699;
+/* D_80148699 */
+extern u8 g_ShopStockParam;
 
 /* Draw the panel's icon through the PsyQ 8x8 sprite primitive. The panel writes
  * the sprite fields itself at the primitive cursor; SetSprt8 only tags it. */

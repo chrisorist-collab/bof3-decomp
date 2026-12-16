@@ -199,8 +199,8 @@
   #define g_SndBank5Sequence        (g_SndBankSequences[5])
   #define g_SndBank6Sequence        (g_SndBankSequences[6])
   #define g_PartyCursor             (*(s8*)&g_InoculationState[0])
-  #define g_CameraAngleStepValue    (D_801481E8.z)
-  #define g_CameraAngleStepDelta    (D_801481F8.z)
+  #define g_CameraAngleStepValue    (g_CameraOrbitOrigin.z)
+  #define g_CameraAngleStepDelta    (g_CameraOrbitStep.z)
 
     /* g_SysThreads */
   #define g_GameEntryStateWord      LOWU(g_SysThreads[0].tail.game_entry.state)

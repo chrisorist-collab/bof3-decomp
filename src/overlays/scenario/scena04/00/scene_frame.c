@@ -954,7 +954,7 @@ MATCH void Scene_RunTowerVisit(void) {
             D_80148698               = 1;
             g_GameMode               = GAME_MODE_SHOP;
             g_MenuStep.step          = 0;
-            D_80148699               = 0;
+            g_ShopStockParam         = 0;
             g_ScenarioState.sub_step = 0x1D;
             break;
         case 29:

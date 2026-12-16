@@ -235,7 +235,7 @@ MATCH void Menu_StartInit(void) {
     }
     D_801ED891 = 0;
     D_801ED890 = 0;
-    if (D_80148660 == 1) {
+    if (g_MenuDirectFormation == 1) {
         g_MenuStep.step     = MENU_START_STEP_PARTY;
         g_MenuStep.sub_step = 5;
     } else {

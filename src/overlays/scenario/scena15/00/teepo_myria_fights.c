@@ -218,7 +218,7 @@ MATCH void Scene_TeepoMyriaFightsRun(void) {
                 break;
             }
             *mode                    = GAME_REQUEST_MENU;
-            D_80148660               = 1;
+            g_MenuDirectFormation    = 1;
             g_ScenarioState.sub_step = 0x24;
             break;
         case 36:

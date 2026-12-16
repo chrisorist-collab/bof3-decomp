@@ -10,7 +10,7 @@ MATCH void Menu_UpdateBateStep(void) {
 MATCH void Menu_BateStep0(void) {
     g_MenuStep.sub_step = 0;
     g_MenuStep.state    = 0;
-    g_MenuStep.step     = D_8018E244 + 2;
+    g_MenuStep.step     = g_MenuBateMode + 2;
 }
 
 /* func_801D0E04 */

@@ -367,7 +367,7 @@ MATCH void Battle_OpenPartyPanel(u8 index) {
     g_UIPanelTasks[1].mode         = 0;
     g_UIPanelTasks[1].state        = index;
     g_UIPanelTasks[1].v.gauge.slot = count;
-    g_UIPanelTasks[1].pos.vx       = D_801EAF27[count & BYTE_MASK];
+    g_UIPanelTasks[1].pos.vx       = g_BattlePartyPanelX[count & BYTE_MASK];
     g_UIPanelTasks[1].pos.vy       = 0xF0;
     g_UIPanelTasks[1].v.gauge.w    = 0;
     g_UIPanelTasks[1].v.gauge.h    = 0;
