@@ -656,31 +656,31 @@ MATCH static u8 Area_LaserTraceMirror0(u32 frame) {
 
     elapsed = (s32)frame - 5;
     t       = elapsed;
-    off     = ((s32)g_PartyActors[0].angle.z >> 7) & 0xC;
-    limit   = D_801F5CDD[off];
-    dx      = g_FacingCellSteps[D_801F5CDC[off]].x << 16;
+    off     = ((s32)g_PartyActors[0].angle.z >> 9) & 3;
+    limit   = g_AreaColonyMirror0Steps[off].duration;
+    dx      = g_FacingCellSteps[g_AreaColonyMirror0Steps[off].heading].x << 16;
     mx      = elapsed;
     if (limit < t) {
         mx = limit;
     }
     x  = g_PartyActors[0].pos.x.fixed + dx * (u16)mx;
-    dy = TO_COORD(g_FacingCellSteps[D_801F5CDC[off]].y);
+    dy = TO_COORD(g_FacingCellSteps[g_AreaColonyMirror0Steps[off].heading].y);
     my = elapsed;
     if (limit < t) {
         my = limit;
     }
     y = g_AreaFocus.y.fixed + dy * (u16)my;
     Area_ColonySpawnTrail(0x3D8000, 0x638000, x, y);
-    if (t < D_801F5CDD[off]) {
+    if (t < g_AreaColonyMirror0Steps[off].duration) {
         return 1;
     }
-    if (D_801F5CDE[off] == 0) {
+    if (g_AreaColonyMirror0Steps[off].next_stage == 0) {
         return 1;
     }
-    if (t == D_801F5CDD[off]) {
+    if (t == g_AreaColonyMirror0Steps[off].duration) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
     }
-    return Area_LaserTraceMirror1(t, D_801F5CDE[off]);
+    return Area_LaserTraceMirror1(t, g_AreaColonyMirror0Steps[off].next_stage);
 }
 
 /* func_801F4EDC */
@@ -699,9 +699,9 @@ MATCH static u8 Area_LaserTraceMirror1(s32 t, u32 stage) {
 
     direction = (g_PartyActors[(u8)stage].angle.z >> 9) & 3;
     if ((u8)stage != 1) {
-        step = &D_801F5CFC[direction];
+        step = &g_AreaColonyMirror1OtherSteps[direction];
     } else {
-        step = &D_801F5CEC[direction];
+        step = &g_AreaColonyMirror1Stage1Steps[direction];
     }
     t -= 5;
     moved_x  = t;
@@ -750,9 +750,9 @@ MATCH static u8 Area_LaserTraceMirror2(s32 t, u32 stage) {
 
     direction = (g_PartyActors[(u8)stage].angle.z >> 9) & 3;
     if ((u8)stage != 1) {
-        step = &D_801F5D1C[direction];
+        step = &g_AreaColonyMirror2OtherSteps[direction];
     } else {
-        step = &D_801F5D0C[direction];
+        step = &g_AreaColonyMirror2Stage1Steps[direction];
     }
     t -= 10;
     moved_x  = t;

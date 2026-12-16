@@ -43,10 +43,7 @@ extern Callback            g_AreaSubStepHandlers[];
 extern PartyMemberMessages g_PartyMemberMessages[3];
 /* D_801F5CC0 */
 extern SceneTrigger        g_Area145Triggers[];
-/* The stage table: the route index, the stage length and the next stage code. */
-extern u8                  D_801F5CDC[];
-extern u8                  D_801F5CDD[];
-extern u8                  D_801F5CDE[];
+#define AREA145_MIRROR_STEP_COUNT 4
 
 /* The per-direction stage steps of a full stage and of a half stage: the route
  * index, the stage length and the next stage code in each four-byte record. */
@@ -59,10 +56,12 @@ typedef struct {
 
 ASSERT_SIZE(Area145Step, 0x04);
 
-extern Area145Step D_801F5CEC[];
-extern Area145Step D_801F5CFC[];
-extern Area145Step D_801F5D0C[];
-extern Area145Step D_801F5D1C[];
+/* Laser reflection steps for mirror 0, mirror 1 (stage 1 / other), and mirror 2 (stage 1 / other). */
+extern Area145Step g_AreaColonyMirror0Steps[AREA145_MIRROR_STEP_COUNT];
+extern Area145Step g_AreaColonyMirror1Stage1Steps[AREA145_MIRROR_STEP_COUNT];
+extern Area145Step g_AreaColonyMirror1OtherSteps[AREA145_MIRROR_STEP_COUNT];
+extern Area145Step g_AreaColonyMirror2Stage1Steps[AREA145_MIRROR_STEP_COUNT];
+extern Area145Step g_AreaColonyMirror2OtherSteps[AREA145_MIRROR_STEP_COUNT];
 
 /* func_801F2CD4 */
 void Area_FenceArcInit(void);

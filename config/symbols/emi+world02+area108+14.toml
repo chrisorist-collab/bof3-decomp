@@ -71,4 +71,10 @@ g_AreaZombieDragonScripts14 = { addr = 0x801F6244, type = "u8*", size = 0x54, so
 g_AreaZombieDragonShatterSamples = { addr = 0x801F6298, type = "SceneSampleSet", size = 0x18, source = "g_AreaLoad.def_rows shatter sample sets stepped by Area_ZombieDragonPlaceEvent." }
 g_AreaZombieDragonSteps = { addr = 0x801F62DC, type = "Callback", size = 0x4C, source = "g_AreaLoad.steps and area_scripts for Dauna Mine Zombie Dragon." }
 g_AreaLoad = { addr = 0x801F6328, type = "AreaLoad", size = 0x44, source = "Area program header." }
+g_AreaZombieDragonFacingCells = { addr = 0x801F636C, type = "AreaFacingCell", size = 0xF, source = "Leader cell-and-facing spots checked by Area_ZombieDragonPlaceScene." }
+g_AreaZombieDragonActorPositions = { addr = 0x801F637C, type = "AreaPosEntry", size = 0x24, source = "Stage actor placement rows read by Area_PlaceActor." }
+g_AreaZombieDragonBossPositions = { addr = 0x801F63A0, type = "AreaPosEntry", size = 0x24, source = "Stage boss placement rows read by Area_ZombieDragonPlaceActor." }
 g_AreaSubStepHandlers = { addr = 0x801F63C4, type = "Callback", size = 0x8, source = "table of Area_RunSubStep" }
+g_AreaZombieDragonTriggers = { addr = 0x801F63CC, type = "SceneTrigger", size = 0x10, source = "Four cell-and-facing triggers checked by Area_TestCellFacing." }
+g_AreaZombieDragonRaisedCells = { addr = 0x801F63DC, type = "Pos2", size = 0x10, source = "Four map cell coordinates raised or lowered by Area_SetCellsRaised." }
+g_AreaZombieDragonShardCursor = { addr = 0x801F63EC, type = "u8*", size = 0x4, source = "Active shard record cursor stepped across Area_ZombieDragon* shard routines." }

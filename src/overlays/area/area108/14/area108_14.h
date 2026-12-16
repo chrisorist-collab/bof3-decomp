@@ -42,7 +42,13 @@ typedef struct AreaFacingCell {
 
 ASSERT_SIZE(AreaFacingCell, 0x03);
 
-extern AreaFacingCell D_801F636C[];
+#define AREA108_FACING_CELL_COUNT 5
+#define AREA108_POS_ENTRY_COUNT   9
+#define AREA108_SUB_STEP_COUNT    2
+#define AREA108_TRIGGER_COUNT     4
+#define AREA108_RAISED_CELL_COUNT 4
+
+extern AreaFacingCell g_AreaZombieDragonFacingCells[AREA108_FACING_CELL_COUNT];
 
 /* The variant byte the cancel path stores in the game-overlay state. */
 #define AREA_RESET_SELECTION 0x04
@@ -70,33 +76,31 @@ ASSERT_SIZE(AreaPosEntry, 0x04);
 
 /* The game-overlay state bytes the cancel path resets. */
 /* D_801F56E8 */
-extern Callback g_AreaZombieDragonShardsModeHandlers[];
-extern Callback g_AreaZombieDragonShardStepHandlers[];
+extern Callback     g_AreaZombieDragonShardsModeHandlers[];
+extern Callback     g_AreaZombieDragonShardStepHandlers[];
 /* D_801F56FC */
-extern Callback g_AreaZombieDragonDiscModeHandlers[];
+extern Callback     g_AreaZombieDragonDiscModeHandlers[];
+/* D_801F637C */
+extern AreaPosEntry g_AreaZombieDragonActorPositions[AREA108_POS_ENTRY_COUNT];
+/* D_801F63A0 */
+extern AreaPosEntry g_AreaZombieDragonBossPositions[AREA108_POS_ENTRY_COUNT];
 /* D_801F63C4 */
-extern Callback g_AreaSubStepHandlers[];
-extern Pos2     D_801F63DC[];
-
-extern u8* D_801F63EC;
+extern Callback     g_AreaSubStepHandlers[AREA108_SUB_STEP_COUNT];
+/* D_801F63CC */
+extern SceneTrigger g_AreaZombieDragonTriggers[AREA108_TRIGGER_COUNT];
+/* D_801F63DC */
+extern Pos2         g_AreaZombieDragonRaisedCells[AREA108_RAISED_CELL_COUNT];
+/* D_801F63EC */
+extern u8*          g_AreaZombieDragonShardCursor;
 
 /* The stage quad's tile, palette and luminance word: the timer's top bits raise its luminance. */
 #define AREA108_QUAD_WORD ((0x2510u << 16) | 0x0100u)
-
-extern AreaPosEntry D_801F637C[];
-
-extern AreaPosEntry D_801F63A0[];
 
 enum {
     AREA_ZOMBIE_DRAGON_ROW_COUNT = 3
 };
 
 extern SceneSampleSet g_AreaZombieDragonShatterSamples[AREA_ZOMBIE_DRAGON_ROW_COUNT];
-
-/* The trigger cell count the stage event walks. */
-#define AREA108_TRIGGER_COUNT 4
-
-extern SceneTrigger D_801F63CC[];
 
 /* func_801F36E8 */
 void Area_ZombieDragonDiscStart(void);

@@ -63,3 +63,8 @@ g_AreaLoad = { addr = 0x801F5C50, type = "AreaLoad", size = 0x44, source = "Area
 g_AreaSubStepHandlers = { addr = 0x801F5C94, type = "Callback", size = 0x8, source = "table of Area_RunSubStep" }
 g_PartyMemberMessages = { addr = 0x801F5C9C, type = "PartyMemberMessages", size = 0x24, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }
 g_Area145Triggers = { addr = 0x801F5CC0, type = "SceneTrigger", size = 0x1C, source = "Seven cell-and-facing scene triggers checked by Area_TestCellFacing." }
+g_AreaColonyMirror0Steps = { addr = 0x801F5CDC, type = "Area145Step", size = 0x10, source = "Laser reflection steps for mirror 0 indexed by angle quarter." }
+g_AreaColonyMirror1Stage1Steps = { addr = 0x801F5CEC, type = "Area145Step", size = 0x10, source = "Laser reflection steps for mirror 1 on stage 1." }
+g_AreaColonyMirror1OtherSteps = { addr = 0x801F5CFC, type = "Area145Step", size = 0x10, source = "Laser reflection steps for mirror 1 on stage 2." }
+g_AreaColonyMirror2Stage1Steps = { addr = 0x801F5D0C, type = "Area145Step", size = 0x10, source = "Laser reflection steps for mirror 2 on stage 1." }
+g_AreaColonyMirror2OtherSteps = { addr = 0x801F5D1C, type = "Area145Step", size = 0x10, source = "Laser reflection steps for mirror 2 on stage 2." }

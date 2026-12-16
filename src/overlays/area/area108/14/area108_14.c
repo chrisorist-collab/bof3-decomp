@@ -58,11 +58,11 @@ MATCH static void Area_ZombieDragonShardInit(AreaSprite* work) {
 MATCH static void Area_ZombieDragonInitShards(void) {
     u8 i;
 
-    D_801F63EC = (u8*)AREA_ZOMBIE_DRAGON_WORK->shards;
-    i          = 0u;
+    g_AreaZombieDragonShardCursor = (u8*)AREA_ZOMBIE_DRAGON_WORK->shards;
+    i                             = 0u;
     do {
-        Area_ZombieDragonShardInit((AreaSprite*)D_801F63EC);
-        D_801F63EC += 0x28;
+        Area_ZombieDragonShardInit((AreaSprite*)g_AreaZombieDragonShardCursor);
+        g_AreaZombieDragonShardCursor += 0x28;
         i += 1u;
     } while (i < 16u);
 }
@@ -75,18 +75,18 @@ MATCH static s32 Area_ZombieDragonDrawShards(void) {
 
     Camera_SetMatrix(scratch);
 
-    result     = 0;
-    D_801F63EC = (u8*)AREA_ZOMBIE_DRAGON_WORK->shards;
-    i          = 0u;
+    result                        = 0;
+    g_AreaZombieDragonShardCursor = (u8*)AREA_ZOMBIE_DRAGON_WORK->shards;
+    i                             = 0u;
 
     do {
-        if (D_801F63EC[0] != 0u) {
-            g_AreaZombieDragonShardStepHandlers[D_801F63EC[1]]();
-            Area_ZombieDragonDrawShard(D_801F63EC);
+        if (g_AreaZombieDragonShardCursor[0] != 0u) {
+            g_AreaZombieDragonShardStepHandlers[g_AreaZombieDragonShardCursor[1]]();
+            Area_ZombieDragonDrawShard(g_AreaZombieDragonShardCursor);
             result = 1;
         }
 
-        D_801F63EC += 0x28;
+        g_AreaZombieDragonShardCursor += 0x28;
         i += 1u;
     } while (i < 16u);
 
@@ -98,7 +98,7 @@ MATCH static s32 Area_ZombieDragonDrawShards(void) {
 
 /* func_801F30FC */
 MATCH static void Area_ZombieDragonShardFly(void) {
-    AREA_SPRITE_EXPAND_STEP(D_801F63EC);
+    AREA_SPRITE_EXPAND_STEP(g_AreaZombieDragonShardCursor);
 }
 
 /* Shared code, placed here for link order. */
@@ -106,7 +106,7 @@ MATCH static void Area_ZombieDragonShardFly(void) {
 
 /* func_801F3198 */
 MATCH static void Area_ZombieDragonShardDrift(void) {
-    AREA_SPRITE_DRIFT_STEP(D_801F63EC);
+    AREA_SPRITE_DRIFT_STEP(g_AreaZombieDragonShardCursor);
 }
 
 /* func_801F321C */
@@ -571,8 +571,9 @@ MATCH void Area_ZombieDragonPlaceScene(void) {
     }
     facing = leader[-0x71] & 7;
     for (index = 0; index < 5; index++) {
-        if (facing == D_801F636C[index].facing && D_80147B26[0] == D_801F636C[index].x &&
-            D_80147B26[2] == D_801F636C[index].y) {
+        if (facing == g_AreaZombieDragonFacingCells[index].facing &&
+            D_80147B26[0] == g_AreaZombieDragonFacingCells[index].x &&
+            D_80147B26[2] == g_AreaZombieDragonFacingCells[index].y) {
             break;
         }
     }
@@ -667,14 +668,14 @@ MATCH void Area_ZombieDragonPlaceScene(void) {
 /* Area_PlaceActor */
 /* func_801F4918 */
 MATCH void Area_PlaceActor(void) {
-    AREA_PLACE_ACTOR(D_801F637C);
+    AREA_PLACE_ACTOR(g_AreaZombieDragonActorPositions);
 }
 
 /* Area_ZombieDragonPlaceActor */
 /* Area_ZombieDragonPlaceActor */
 /* func_801F4998 */
 MATCH void Area_ZombieDragonPlaceActor(void) {
-    AREA_PLACE_ACTOR(D_801F63A0);
+    AREA_PLACE_ACTOR(g_AreaZombieDragonBossPositions);
 }
 
 /* func_801F4A18 */
@@ -822,8 +823,8 @@ MATCH static u8 Area_TestCellFacing(s32 x, s32 y) {
     s32 i;
 
     for (i = 0; i < AREA108_TRIGGER_COUNT; i++) {
-        if ((u8)x == D_801F63CC[i].x && (u8)y == D_801F63CC[i].y &&
-            (D_801F63CC[i].facing & 0xF) == g_Game.members[0].facing) {
+        if ((u8)x == g_AreaZombieDragonTriggers[i].x && (u8)y == g_AreaZombieDragonTriggers[i].y &&
+            (g_AreaZombieDragonTriggers[i].facing & 0xF) == g_Game.members[0].facing) {
             break;
         }
     }
@@ -833,7 +834,7 @@ MATCH static u8 Area_TestCellFacing(s32 x, s32 y) {
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {
         return 0;
     }
-    SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F63CC[i].step);
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, g_AreaZombieDragonTriggers[i].step);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
     actor_slot = Actor_FindFreeSpawned();
     if (actor_slot != GAME_NONE) {
@@ -842,8 +843,8 @@ MATCH static u8 Area_TestCellFacing(s32 x, s32 y) {
         g_SpawnedActors[actor_slot].link             = 0x1B;
         g_SpawnedActors[actor_slot].header.mode      = 0;
         g_SpawnedActors[actor_slot].header.flags     = ACTOR_FLAG_IN_USE;
-        COORD_INT(g_SpawnedActors[actor_slot].pos.x) = D_801F63CC[i].x;
-        COORD_INT(g_SpawnedActors[actor_slot].pos.y) = D_801F63CC[i].y;
+        COORD_INT(g_SpawnedActors[actor_slot].pos.x) = g_AreaZombieDragonTriggers[i].x;
+        COORD_INT(g_SpawnedActors[actor_slot].pos.y) = g_AreaZombieDragonTriggers[i].y;
     }
     return 1;
 }
@@ -965,15 +966,15 @@ MATCH static void Area_SetCellsRaised(u8 raise) {
 
     if (raise != 0) {
         for (i = 0; i < 4; i++) {
-            x = D_801F63DC[i].vx;
-            y = D_801F63DC[i].vy;
+            x = g_AreaZombieDragonRaisedCells[i].vx;
+            y = g_AreaZombieDragonRaisedCells[i].vy;
             Area_HeightSet(x, y, 0xE);
             Area_CellSetCode(x, y, 0x11);
         }
     } else {
         for (i = 0; i < 4; i++) {
-            x = D_801F63DC[i].vx;
-            y = D_801F63DC[i].vy;
+            x = g_AreaZombieDragonRaisedCells[i].vx;
+            y = g_AreaZombieDragonRaisedCells[i].vy;
             Area_HeightSet(x, y, 0);
             Area_CellSetCode(x, y, 0);
         }

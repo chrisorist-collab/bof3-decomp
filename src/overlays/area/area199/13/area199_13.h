@@ -7,14 +7,12 @@
 #include "overlays/area/worlds/world04.h"
 
 /* The shade fan's triangle count: one triangle per 64-unit angle step. */
-#define AREA_SHADE_FAN_SEGMENTS 64
-
-/* The scratchpad work row the update passes read. */
-
-/* The map-click frame word the scroll step subtracts from. */
-
-/* The image's palette and cell tables. */
-extern u8 D_801F44B4[];
+#define AREA_SHADE_FAN_SEGMENTS       64
+#define AREA199_TRAIL_MEMBER_COUNT    2
+#define AREA199_TRAIL_SLOT_COUNT      32
+#define AREA199_BACKDROP_SPRITE_COUNT 8
+#define AREA199_TRAIL_STEP_BYTES      4
+#define AREA199_SCENE_MODE_COUNT      7
 
 /* One backdrop cell sprite: the screen rectangle, the texture page and the four texture cells. */
 typedef struct Area199CellSprite {
@@ -32,15 +30,13 @@ typedef struct Area199CellSprite {
 
 ASSERT_SIZE(Area199CellSprite, 0xE);
 
-/* The step handler bank. */
-extern Callback          g_AreaEndSaveSceneModeHandlers[];
-extern Area199CellSprite D_801F44D4[];
-/* The trail part words and row offsets of the two members; their cells are in
- * g_Area199TrailCells. */
-extern u8                D_801F4544[];
-extern u8                D_801F4545[];
-extern u8                D_801F4548[];
-extern u8                D_801F54D0[];
+/* Top and bottom tile offsets for one member's trail footprints. */
+typedef struct Area199TrailTiles {
+    u8 top;
+    u8 bottom;
+} Area199TrailTiles;
+
+ASSERT_SIZE(Area199TrailTiles, 0x2);
 
 /* A trail slot of one member: the cell and its tile flag. */
 typedef struct Area199TrailCell {
@@ -51,9 +47,15 @@ typedef struct Area199TrailCell {
 
 ASSERT_SIZE(Area199TrailCell, 0x3);
 
-extern Area199TrailCell g_Area199TrailCells[32][2]; /* D_801F54D0 */
-extern s8               D_801F54D2;
-extern s8               D_801F54D5;
+/* Ring-buffer head index per member into g_Area199TrailCells. */
+extern u8                g_AreaEndSaveTrailHeads[AREA199_TRAIL_MEMBER_COUNT];
+/* The step handler bank. */
+extern Callback          g_AreaEndSaveSceneModeHandlers[AREA199_SCENE_MODE_COUNT];
+extern Area199CellSprite g_AreaEndSaveCellSprites[AREA199_BACKDROP_SPRITE_COUNT];
+/* Trail tile offsets and Y step deltas for the two members. */
+extern Area199TrailTiles g_AreaEndSaveTrailTiles[AREA199_TRAIL_MEMBER_COUNT];
+extern s8                g_AreaEndSaveTrailStepY[AREA199_TRAIL_STEP_BYTES];
+extern Area199TrailCell  g_Area199TrailCells[AREA199_TRAIL_SLOT_COUNT][AREA199_TRAIL_MEMBER_COUNT];
 
 /* func_801F2CC0 */
 void Area_EndSaveDrawBackdropStatic(void);

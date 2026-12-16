@@ -63,17 +63,17 @@ MATCH static void Area_EndSaveResetTrails(void) {
     Actor* work;
 
     do {
-        work              = SELF(Actor);
-        g_AreaSceneMode   = 0;
-        work->pos.x.fixed = 0x54;
-        work->pos.y.fixed = 0;
-        work->pos.z.fixed = 0;
-        D_801F54D0[0]     = 0x7E;
-        D_801F54D0[1]     = 0x14;
-        D_801F54D0[2]     = 1;
-        D_801F54D0[3]     = 0x54;
-        D_801F54D0[4]     = 0x13;
-        D_801F54D0[5]     = 0;
+        work                           = SELF(Actor);
+        g_AreaSceneMode                = 0;
+        work->pos.x.fixed              = 0x54;
+        work->pos.y.fixed              = 0;
+        work->pos.z.fixed              = 0;
+        g_Area199TrailCells[0][0].x    = 0x7E;
+        g_Area199TrailCells[0][0].y    = 0x14;
+        g_Area199TrailCells[0][0].flag = 1;
+        g_Area199TrailCells[0][1].x    = 0x54;
+        g_Area199TrailCells[0][1].y    = 0x13;
+        g_Area199TrailCells[0][1].flag = 0;
     } while (0);
 }
 
@@ -86,29 +86,23 @@ MATCH void Area_EndSaveStartSlide(void) {
 /* func_801F2E14 */
 MATCH void Area_EndSaveClearTrails(void) {
     s32 i;
-    s32 offset;
     s32 j;
-    s32 cell;
     u8  fill;
 
-    i      = 0;
-    fill   = 0xFF;
-    offset = 0;
+    i    = 0;
+    fill = 0xFF;
     do {
-        D_801F44B4[i] = 0;
-        j             = 0x1F;
-        cell          = offset + 0xBA;
+        g_AreaEndSaveTrailHeads[i] = 0;
+        j                          = 0x1F;
         do {
-            D_801F54D0[cell] = fill;
+            g_Area199TrailCells[j][i].x = fill;
             j -= 1;
-            cell -= 6;
         } while (j >= 0);
         i += 1;
-        offset += 3;
-    } while (i < 2);
-    D_801F54D2      = 1;
-    D_801F54D5      = 0;
-    g_AreaSceneMode = 0;
+    } while (i < AREA199_TRAIL_MEMBER_COUNT);
+    g_Area199TrailCells[0][0].flag = 1;
+    g_Area199TrailCells[0][1].flag = 0;
+    g_AreaSceneMode                = 0;
 }
 
 /* Draws the area backdrop: the two opening panels, then the cell sprites of the payload table,
@@ -158,18 +152,22 @@ MATCH static void Area_DrawBackdrop(s32 y_offset) {
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 576, 256), window);
     GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(DR_MODE));
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < AREA199_BACKDROP_SPRITE_COUNT; i++) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 1);
-        setXY4(prim, D_801F44D4[i].x, D_801F44D4[i].y + y_offset, D_801F44D4[i].x + D_801F44D4[i].w,
-               D_801F44D4[i].y + y_offset, D_801F44D4[i].x, D_801F44D4[i].y + y_offset + D_801F44D4[i].h,
-               D_801F44D4[i].x + D_801F44D4[i].w, D_801F44D4[i].y + y_offset + D_801F44D4[i].h);
-        setUV4(prim, D_801F44D4[i].u, D_801F44D4[i].v, D_801F44D4[i].u + D_801F44D4[i].u_size, D_801F44D4[i].v,
-               D_801F44D4[i].u, D_801F44D4[i].v + D_801F44D4[i].v_size, D_801F44D4[i].u + D_801F44D4[i].u_size,
-               D_801F44D4[i].v + D_801F44D4[i].v_size);
-        prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, (D_801F44D4[i].page << 7) + 0x140, 256);
-        prim->clut  = getClut(0, D_801F44D4[i].page + 0x1E5);
+        setXY4(prim, g_AreaEndSaveCellSprites[i].x, g_AreaEndSaveCellSprites[i].y + y_offset,
+               g_AreaEndSaveCellSprites[i].x + g_AreaEndSaveCellSprites[i].w, g_AreaEndSaveCellSprites[i].y + y_offset,
+               g_AreaEndSaveCellSprites[i].x, g_AreaEndSaveCellSprites[i].y + y_offset + g_AreaEndSaveCellSprites[i].h,
+               g_AreaEndSaveCellSprites[i].x + g_AreaEndSaveCellSprites[i].w,
+               g_AreaEndSaveCellSprites[i].y + y_offset + g_AreaEndSaveCellSprites[i].h);
+        setUV4(prim, g_AreaEndSaveCellSprites[i].u, g_AreaEndSaveCellSprites[i].v,
+               g_AreaEndSaveCellSprites[i].u + g_AreaEndSaveCellSprites[i].u_size, g_AreaEndSaveCellSprites[i].v,
+               g_AreaEndSaveCellSprites[i].u, g_AreaEndSaveCellSprites[i].v + g_AreaEndSaveCellSprites[i].v_size,
+               g_AreaEndSaveCellSprites[i].u + g_AreaEndSaveCellSprites[i].u_size,
+               g_AreaEndSaveCellSprites[i].v + g_AreaEndSaveCellSprites[i].v_size);
+        prim->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, (g_AreaEndSaveCellSprites[i].page << 7) + 0x140, 256);
+        prim->clut  = getClut(0, g_AreaEndSaveCellSprites[i].page + 0x1E5);
         GFX_AddPrim(GFX_LAYER_BACKDROP, sizeof(POLY_FT4));
     }
 }
@@ -187,17 +185,18 @@ MATCH static void Area_DrawMemberTrails(void) {
     s32       i;
     s32       x;
 
-    for (member = 0; member < 2; member++) {
-        if (g_Area199TrailCells[D_801F44B4[member]][member].x >
+    for (member = 0; member < AREA199_TRAIL_MEMBER_COUNT; member++) {
+        if (g_Area199TrailCells[g_AreaEndSaveTrailHeads[member]][member].x >
             (x = FIX_INT(g_Actors[member + 1].pos.x.fixed + 0x4000))) {
-            slot                                   = (D_801F44B4[member] + 1) & 0x1F;
-            g_Area199TrailCells[slot][member].x    = x;
-            g_Area199TrailCells[slot][member].y    = COORD_INT(g_Actors[member + 1].pos.y);
-            g_Area199TrailCells[slot][member].flag = (g_Area199TrailCells[D_801F44B4[member]][member].flag - 1) & 1;
-            D_801F44B4[member]                     = slot;
+            slot                                = (g_AreaEndSaveTrailHeads[member] + 1) & 0x1F;
+            g_Area199TrailCells[slot][member].x = x;
+            g_Area199TrailCells[slot][member].y = COORD_INT(g_Actors[member + 1].pos.y);
+            g_Area199TrailCells[slot][member].flag =
+                (g_Area199TrailCells[g_AreaEndSaveTrailHeads[member]][member].flag - 1) & 1;
+            g_AreaEndSaveTrailHeads[member] = slot;
         }
 
-        for (i = 0; i < 0x20; i++) {
+        for (i = 0; i < AREA199_TRAIL_SLOT_COUNT; i++) {
             quad = Area_CellFindQuad(g_Area199TrailCells[i][member].x, g_Area199TrailCells[i][member].y);
             if (quad == NULL) {
                 continue;
@@ -209,13 +208,14 @@ MATCH static void Area_DrawMemberTrails(void) {
             LOWU(prim->x1) = LOWU(quad->x1);
             LOWU(prim->x2) = LOWU(quad->x2);
             LOWU(prim->x3) = LOWU(quad->x3);
-            Area_ApplyTileToQuad(AREA199_TRAIL_PART_WORD + D_801F4544[member * 2] + g_Area199TrailCells[i][member].flag,
+            Area_ApplyTileToQuad(AREA199_TRAIL_PART_WORD + g_AreaEndSaveTrailTiles[member].top +
+                                     g_Area199TrailCells[i][member].flag,
                                  prim, 1);
             Area_CellAddPrim(TO_COORD(g_Area199TrailCells[i][member].x), TO_COORD(g_Area199TrailCells[i][member].y), 0,
                              sizeof(POLY_FT4));
 
             below = Area_CellFindQuad(g_Area199TrailCells[i][member].x,
-                                      g_Area199TrailCells[i][member].y + (s8)D_801F4548[member]);
+                                      g_Area199TrailCells[i][member].y + g_AreaEndSaveTrailStepY[member]);
             if (below == NULL) {
                 continue;
             }
@@ -226,10 +226,12 @@ MATCH static void Area_DrawMemberTrails(void) {
             LOWU(prim->x1) = LOWU(below->x1);
             LOWU(prim->x2) = LOWU(below->x2);
             LOWU(prim->x3) = LOWU(below->x3);
-            Area_ApplyTileToQuad(AREA199_TRAIL_PART_WORD + D_801F4545[member * 2] + g_Area199TrailCells[i][member].flag,
+            Area_ApplyTileToQuad(AREA199_TRAIL_PART_WORD + g_AreaEndSaveTrailTiles[member].bottom +
+                                     g_Area199TrailCells[i][member].flag,
                                  prim, 1);
             Area_CellAddPrim(TO_COORD(g_Area199TrailCells[i][member].x),
-                             TO_COORD(g_Area199TrailCells[i][member].y + (s8)D_801F4548[member]), 0, sizeof(POLY_FT4));
+                             TO_COORD(g_Area199TrailCells[i][member].y + g_AreaEndSaveTrailStepY[member]), 0,
+                             sizeof(POLY_FT4));
         }
     }
 }
@@ -409,6 +411,6 @@ MATCH void Area_AnswerPickStep(void) {
 }
 
 /* D_801F44B8 */
-Callback g_AreaEndSaveSceneModeHandlers[7] = {
+Callback g_AreaEndSaveSceneModeHandlers[AREA199_SCENE_MODE_COUNT] = {
     Area_EndSaveWaitCamera,  Area_EndSaveOverlaySlide, Area_EndSaveDrawBackdropStatic, Area_EndSaveScrollBackdrop,
     Area_EndSaveResetTrails, Area_EndSaveStartSlide,   Area_EndSaveClearTrails};
