@@ -315,4 +315,15 @@ void              Battle_SetTextActionName(u32 action_index, s8 queue_type);
 /* D_801EB000 */
 extern u8 s_BattleActionNames[12][13];
 
+/* Sets the battle phase mode and step, resetting sub_step to 0. */
+#define BATTLE_SET_PHASE(mode_val, step_val) \
+    g_Battle.phase.mode     = (mode_val);    \
+    g_Battle.phase.step     = (step_val);    \
+    g_Battle.phase.sub_step = 0
+
+/* Sets the battle phase mode and step, resetting both sub_step and ui_step to 0. */
+#define BATTLE_SET_PHASE_UI(mode_val, step_val) \
+    BATTLE_SET_PHASE(mode_val, step_val);       \
+    g_Battle.ui_step = 0
+
 #endif

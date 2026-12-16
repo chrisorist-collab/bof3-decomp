@@ -24,9 +24,7 @@ MATCH void Battle_SelectAbility(void) {
                 BATTLE_ACTIVE_PARTY.header.mode = 2;
                 BATTLE_ACTIVE_PARTY.header.step = 0;
             }
-            g_Battle.phase.mode     = BATTLE_MODE_TURNS;
-            g_Battle.phase.step     = 0;
-            g_Battle.phase.sub_step = 0;
+            BATTLE_SET_PHASE(BATTLE_MODE_TURNS, 0);
             return;
         }
         if (*battle_half != ABILITY_ACCESSION) {
@@ -207,10 +205,7 @@ MATCH static u8 Battle_PickTarget(void) {
 MATCH void Battle_TurnAbilityStart(void) {
     if (EMI_IsReady() != 0) {
         Battle_StartActionEffect((u8)g_Battle.action->ability_id, g_BattleActiveActor);
-        g_Battle.phase.mode     = BATTLE_MODE_TURNS;
-        g_Battle.phase.step     = 2;
-        g_Battle.phase.sub_step = 0;
-        g_Battle.ui_step        = 0;
+        BATTLE_SET_PHASE_UI(BATTLE_MODE_TURNS, 2);
     }
 }
 
@@ -234,9 +229,7 @@ MATCH void Battle_TurnItemName(void) {
             BATTLE_ACTIVE_PARTY.header.mode = 2;
             BATTLE_ACTIVE_PARTY.header.step = 0;
         }
-        g_Battle.phase.mode     = BATTLE_MODE_TURNS;
-        g_Battle.phase.step     = 0;
-        g_Battle.phase.sub_step = 0;
+        BATTLE_SET_PHASE(BATTLE_MODE_TURNS, 0);
         return;
     }
     packed = g_Battle.action->ability_id;
@@ -262,10 +255,7 @@ MATCH void Battle_TurnItemLoad(void) {
 MATCH void Battle_TurnItemStart(void) {
     if (EMI_IsReady() != 0) {
         Battle_AllocActionEffect(g_Battle.action->ability_id, g_BattleActiveActor);
-        g_Battle.phase.mode     = BATTLE_MODE_TURNS;
-        g_Battle.phase.step     = 2;
-        g_Battle.phase.sub_step = 0;
-        g_Battle.ui_step        = 0;
+        BATTLE_SET_PHASE_UI(BATTLE_MODE_TURNS, 2);
     }
 }
 

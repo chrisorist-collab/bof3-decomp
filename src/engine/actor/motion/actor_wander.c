@@ -46,7 +46,7 @@ MATCH void Actor_UpdateWander(Actor* record) {
             spad_c->vars[0]          = spad_c->header.mode;
             SELF(Actor)->header.mode = ACTOR_MODE_TURN;
             record->target_direction = result;
-            SELF(Actor)->direction   = (saved & 0x7);
+            SELF(Actor)->direction   = (saved & FACING_MASK);
             spad_d                   = SELF(Actor);
             spad_d->counter          = 0;
             spad_d->timer            = 0U;
@@ -107,8 +107,8 @@ MATCH void Actor_RunFlee(Actor* entity) {
     if (((value & BYTE_MASK) != GAME_NONE) && (SELF(Actor)->timer != 0)) {
         SELF(Actor)->vars[0]     = SELF(Actor)->header.mode;
         SELF(Actor)->header.mode = ACTOR_MODE_TURN;
-        entity->target_direction = (value & 0x7);
-        SELF(Actor)->direction   = (saved & 0x7);
+        entity->target_direction = (value & FACING_MASK);
+        SELF(Actor)->direction   = (saved & FACING_MASK);
         work                     = SELF(Actor);
         work->counter            = 0;
         work->timer              = 0;
@@ -166,8 +166,8 @@ MATCH void Actor_UpdateChase(Actor* record) {
             if (((result & BYTE_MASK) != GAME_NONE) && (spad_c = SELF(Actor), (spad_c->timer != 0))) {
                 spad_c->vars[0]          = spad_c->header.mode;
                 SELF(Actor)->header.mode = ACTOR_MODE_TURN;
-                record->target_direction = result & 0x7;
-                SELF(Actor)->direction   = (saved & 0x7);
+                record->target_direction = result & FACING_MASK;
+                SELF(Actor)->direction   = (saved & FACING_MASK);
                 spad_d                   = SELF(Actor);
                 spad_d->counter          = 0;
                 spad_d->timer            = 0U;
@@ -234,7 +234,7 @@ MATCH void Actor_UpdateWanderHome(Actor* record) {
             spad_c->vars[0]          = spad_c->header.mode;
             SELF(Actor)->header.mode = ACTOR_MODE_TURN;
             record->target_direction = result;
-            SELF(Actor)->direction   = (saved & 0x7);
+            SELF(Actor)->direction   = (saved & FACING_MASK);
             spad_d                   = SELF(Actor);
             spad_d->counter          = 0;
             spad_d->timer            = 0U;
@@ -338,7 +338,7 @@ MATCH void Actor_RunRoute(void* entity) {
         }
         SELF(Actor)->counter = (0x10 / rate);
         rec->move_timer--;
-        Area_MoveActorRoute((ScriptState*)&rec->interaction_flags, SELF(Actor)->direction & 0x7);
+        Area_MoveActorRoute((ScriptState*)&rec->interaction_flags, SELF(Actor)->direction & FACING_MASK);
         SELF(Actor)->direction |= 8;
         rec->interaction_flags |= ACTOR_INTERACTION_MOVING;
     }
@@ -453,9 +453,9 @@ MATCH bool Actor_IsAheadInHomeBox(Actor* actor) {
     /* FAKE: retail loads the route byte before the coordinate loads. */
     FAKE_BARRIER();
     dx = entity->pos.x.fixed;
-    dx += g_FacingStepOffsets[(route & 0x7)].x;
+    dx += g_FacingStepOffsets[(route & FACING_MASK)].x;
     dy_sum = entity->pos.y.fixed;
-    dy_sum += g_FacingStepOffsets[route & 0x7].y;
+    dy_sum += g_FacingStepOffsets[route & FACING_MASK].y;
     dx      = FIX_INT(dx) - HIH(entity->walk_dest_x);
     bound_x = entity->ext.bounds.half_width;
     dx      = ABS(dx);
@@ -482,7 +482,7 @@ MATCH bool Actor_IsAheadBlocked(Actor* arg) {
     s32 x;
     s32 y;
 
-    route = arg->direction & 0x7;
+    route = arg->direction & FACING_MASK;
     pos_x = arg->pos.x.fixed + g_FacingStepOffsets[route].x;
     x     = pos_x;
     pos_y = arg->pos.y.fixed + g_FacingStepOffsets[route].y;
@@ -515,7 +515,7 @@ MATCH static s32 Actor_CheckAheadCells(Actor* record) {
     s32    next_y;
 
     work   = SELF(Actor);
-    route  = work->direction & 0x7;
+    route  = work->direction & FACING_MASK;
     xstep  = g_FacingStepOffsets[route].x;
     ystep  = g_FacingStepOffsets[route].y;
     next_x = record->pos.x.fixed + xstep * (steps = work->voice_flags.scene_flag + 1);
@@ -531,47 +531,77 @@ MATCH static s32 Actor_CheckAheadCells(Actor* record) {
     return result & BYTE_MASK;
 }
 
+/* Probes the three cell columns along a horizontal edge (wide hitbox) at `row_expr`. */
+#define ACTOR_CHECK_EDGE_WIDE_X(row_expr)                         \
+    {                                                             \
+        s32 col = FIX_INT(x);                                     \
+        s32 row = (row_expr);                                     \
+                                                                  \
+        sum = AREA_CELL_BLOCKED(col & HALF_MASK, row);            \
+        sum += AREA_CELL_BLOCKED((col + 1) & HALF_MASK, row);     \
+        if (!(x & HALF_MASK)) {                                   \
+            sum += AREA_CELL_BLOCKED((col - 1) & HALF_MASK, row); \
+        }                                                         \
+    }
+
+/* Probes the three cell rows along a vertical edge (wide hitbox) at `col_expr`. */
+#define ACTOR_CHECK_EDGE_WIDE_Y(col_expr)                         \
+    {                                                             \
+        s32 col = (col_expr);                                     \
+        s32 row = FIX_INT(y);                                     \
+                                                                  \
+        sum = AREA_CELL_BLOCKED(col, row & HALF_MASK);            \
+        sum += AREA_CELL_BLOCKED(col, (row + 1) & HALF_MASK);     \
+        if (!(y & HALF_MASK)) {                                   \
+            sum += AREA_CELL_BLOCKED(col, (row - 1) & HALF_MASK); \
+        }                                                         \
+    }
+
+/* Probes up to two cells and step-height along a horizontal edge (narrow hitbox) at `row_expr`. */
+#define ACTOR_CHECK_EDGE_NARROW_X(row_expr)                       \
+    {                                                             \
+        s32 col = FIX_INT(x);                                     \
+        s32 row = (row_expr);                                     \
+                                                                  \
+        sum = AREA_CELL_BLOCKED(col & HALF_MASK, row);            \
+        if (x & HALF_MASK) {                                      \
+            sum += AREA_CELL_BLOCKED((col + 1) & HALF_MASK, row); \
+            sum += Area_CheckStepTooHigh(x & ~HALF_MASK, y);      \
+            sum += Area_CheckStepTooHigh(x + COORD_HALF, y);      \
+        }                                                         \
+    }
+
+/* Probes up to two cells and step-height along a vertical edge (narrow hitbox) at `col_expr`. */
+#define ACTOR_CHECK_EDGE_NARROW_Y(col_expr)                          \
+    {                                                                \
+        u16 column = (col_expr);                                     \
+        s32 row    = FIX_INT(y);                                     \
+                                                                     \
+        sum = AREA_CELL_BLOCKED(column, row & HALF_MASK);            \
+        if (y & HALF_MASK) {                                         \
+            sum += AREA_CELL_BLOCKED(column, (row + 1) & HALF_MASK); \
+            sum += Area_CheckStepTooHigh(x, y & ~HALF_MASK);         \
+            sum += Area_CheckStepTooHigh(x, y + COORD_HALF);         \
+        }                                                            \
+    }
+
 /* Accumulates the blocked-cell and step-height probes across the edge the route faces. */
 /* func_801A1C5C */
 MATCH static s32 Actor_CheckAheadEdgeWide(s32 x, s32 y, s32 route, s32 unused) {
-    u8  sum;
-    s32 along;
+    u8 sum;
 
     switch (route & BYTE_MASK) {
-        case FACING_UP: {
-            s32 row;
-
-            along = FIX_INT(x);
-            row   = FIX_INT(y) & HALF_MASK;
-            sum   = AREA_CELL_BLOCKED(along & HALF_MASK, row);
-            sum += AREA_CELL_BLOCKED((along + 1) & HALF_MASK, row);
-            if (!(x & HALF_MASK)) {
-                sum += AREA_CELL_BLOCKED((along - 1) & HALF_MASK, row);
-            }
+        case FACING_UP:
+            ACTOR_CHECK_EDGE_WIDE_X(FIX_INT(y) & HALF_MASK);
             sum += Area_IsStepTooHighAt(x, y);
             sum += Area_IsStepTooHighAt(x + COORD_HALF, y);
             sum += Area_IsStepTooHighAt(x - COORD_HALF, y);
             break;
-        }
         case FACING_DOWN:
             if (y & HALF_MASK) {
-                s32 col = FIX_INT(x);
-
-                sum = AREA_CELL_BLOCKED(col & HALF_MASK, (FIX_INT(y) + 1) & HALF_MASK);
-                sum += AREA_CELL_BLOCKED((col + 1) & HALF_MASK, (FIX_INT(y) + 1) & HALF_MASK);
-                if (!(x & HALF_MASK)) {
-                    sum += AREA_CELL_BLOCKED((col - 1) & HALF_MASK, (FIX_INT(y) + 1) & HALF_MASK);
-                }
+                ACTOR_CHECK_EDGE_WIDE_X((FIX_INT(y) + 1) & HALF_MASK);
             } else {
-                s32 row;
-
-                along = FIX_INT(x);
-                row   = FIX_INT(y) & HALF_MASK;
-                sum   = AREA_CELL_BLOCKED(along & HALF_MASK, row);
-                sum += AREA_CELL_BLOCKED((along + 1) & HALF_MASK, row);
-                if (!(x & HALF_MASK)) {
-                    sum += AREA_CELL_BLOCKED((along - 1) & HALF_MASK, row);
-                }
+                ACTOR_CHECK_EDGE_WIDE_X(FIX_INT(y) & HALF_MASK);
             }
             sum += Area_IsStepTooHighAt(x, y);
             sum += Area_IsStepTooHighAt(x + COORD_HALF, y);
@@ -579,42 +609,20 @@ MATCH static s32 Actor_CheckAheadEdgeWide(s32 x, s32 y, s32 route, s32 unused) {
             break;
         case FACING_RIGHT:
             if (x & HALF_MASK) {
-                s32 col = (FIX_INT(x) + 1) & HALF_MASK;
-                s32 row = FIX_INT(y);
-
-                sum = AREA_CELL_BLOCKED(col, row & HALF_MASK);
-                sum += AREA_CELL_BLOCKED(col, (row + 1) & HALF_MASK);
-                if (!(y & HALF_MASK)) {
-                    sum += AREA_CELL_BLOCKED(col, (row - 1) & HALF_MASK);
-                }
+                ACTOR_CHECK_EDGE_WIDE_Y((FIX_INT(x) + 1) & HALF_MASK);
             } else {
-                s32 col = FIX_INT(x) & HALF_MASK;
-                s32 row = FIX_INT(y);
-
-                sum = AREA_CELL_BLOCKED(col, row & HALF_MASK);
-                sum += AREA_CELL_BLOCKED(col, (row + 1) & HALF_MASK);
-                if (!(y & HALF_MASK)) {
-                    sum += AREA_CELL_BLOCKED(col, (row - 1) & HALF_MASK);
-                }
+                ACTOR_CHECK_EDGE_WIDE_Y(FIX_INT(x) & HALF_MASK);
             }
             sum += Area_IsStepTooHighAt(x, y);
             sum += Area_IsStepTooHighAt(x, y + COORD_HALF);
             sum += Area_IsStepTooHighAt(x, y - COORD_HALF);
             break;
-        case FACING_LEFT: {
-            s32 col = FIX_INT(x) & HALF_MASK;
-            s32 row = FIX_INT(y);
-
-            sum = AREA_CELL_BLOCKED(col, row & HALF_MASK);
-            sum += AREA_CELL_BLOCKED(col, (row + 1) & HALF_MASK);
-            if (!(y & HALF_MASK)) {
-                sum += AREA_CELL_BLOCKED(col, (row - 1) & HALF_MASK);
-            }
+        case FACING_LEFT:
+            ACTOR_CHECK_EDGE_WIDE_Y(FIX_INT(x) & HALF_MASK);
             sum += Area_IsStepTooHighAt(x, y);
             sum += Area_IsStepTooHighAt(x, y + COORD_HALF);
             sum += Area_IsStepTooHighAt(x, y - COORD_HALF);
             break;
-        }
         default:
             sum = 1;
             break;
@@ -628,74 +636,24 @@ MATCH static s32 Actor_CheckAheadEdgeNarrow(s32 x, s32 y, s32 route, s32 unused)
     u8 sum;
 
     switch (route & BYTE_MASK) {
-        case FACING_UP: {
-            s32 col = FIX_INT(x);
-            s32 row = FIX_INT(y) & HALF_MASK;
-
-            sum = AREA_CELL_BLOCKED(col & HALF_MASK, row);
-            if (x & HALF_MASK) {
-                sum += AREA_CELL_BLOCKED((col + 1) & HALF_MASK, row);
-                sum += Area_CheckStepTooHigh(x & ~HALF_MASK, y);
-                sum += Area_CheckStepTooHigh(x + COORD_HALF, y);
-            }
+        case FACING_UP:
+            ACTOR_CHECK_EDGE_NARROW_X(FIX_INT(y) & HALF_MASK);
             break;
-        }
         case FACING_DOWN:
             if (y & HALF_MASK) {
-                s32 col = FIX_INT(x);
-                s32 row = (FIX_INT(y) + 1) & HALF_MASK;
-
-                sum = AREA_CELL_BLOCKED(col & HALF_MASK, row);
-                if (x & HALF_MASK) {
-                    sum += AREA_CELL_BLOCKED((col + 1) & HALF_MASK, row);
-                    sum += Area_CheckStepTooHigh(x & ~HALF_MASK, y);
-                    sum += Area_CheckStepTooHigh(x + COORD_HALF, y);
-                }
+                ACTOR_CHECK_EDGE_NARROW_X((FIX_INT(y) + 1) & HALF_MASK);
             } else {
-                s32 col = FIX_INT(x);
-                s32 row = FIX_INT(y) & HALF_MASK;
-
-                sum = AREA_CELL_BLOCKED(col & HALF_MASK, row);
-                if (x & HALF_MASK) {
-                    sum += AREA_CELL_BLOCKED((col + 1) & HALF_MASK, row);
-                    sum += Area_CheckStepTooHigh(x & ~HALF_MASK, y);
-                    sum += Area_CheckStepTooHigh(x + COORD_HALF, y);
-                }
+                ACTOR_CHECK_EDGE_NARROW_X(FIX_INT(y) & HALF_MASK);
             }
             break;
-        case FACING_LEFT: {
-            u16 column = FIX_INT(x);
-            s32 row    = FIX_INT(y);
-
-            sum = AREA_CELL_BLOCKED(column, row & HALF_MASK);
-            if (y & HALF_MASK) {
-                sum += AREA_CELL_BLOCKED(column, (row + 1) & HALF_MASK);
-                sum += Area_CheckStepTooHigh(x, y & ~HALF_MASK);
-                sum += Area_CheckStepTooHigh(x, y + COORD_HALF);
-            }
+        case FACING_LEFT:
+            ACTOR_CHECK_EDGE_NARROW_Y(FIX_INT(x));
             break;
-        }
         case FACING_RIGHT:
             if (x & HALF_MASK) {
-                u16 column = (FIX_INT(x) + 1) & HALF_MASK;
-                s32 row    = FIX_INT(y);
-
-                sum = AREA_CELL_BLOCKED(column, row & HALF_MASK);
-                if (y & HALF_MASK) {
-                    sum += AREA_CELL_BLOCKED(column, (row + 1) & HALF_MASK);
-                    sum += Area_CheckStepTooHigh(x, y & ~HALF_MASK);
-                    sum += Area_CheckStepTooHigh(x, y + COORD_HALF);
-                }
+                ACTOR_CHECK_EDGE_NARROW_Y((FIX_INT(x) + 1) & HALF_MASK);
             } else {
-                u16 column = FIX_INT(x);
-                s32 row    = FIX_INT(y);
-
-                sum = AREA_CELL_BLOCKED(column, row & HALF_MASK);
-                if (y & HALF_MASK) {
-                    sum += AREA_CELL_BLOCKED(column, (row + 1) & HALF_MASK);
-                    sum += Area_CheckStepTooHigh(x, y & ~HALF_MASK);
-                    sum += Area_CheckStepTooHigh(x, y + COORD_HALF);
-                }
+                ACTOR_CHECK_EDGE_NARROW_Y(FIX_INT(x));
             }
             break;
         default:

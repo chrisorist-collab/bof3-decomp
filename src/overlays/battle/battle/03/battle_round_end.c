@@ -994,9 +994,7 @@ MATCH void Battle_WaitVoiceSlots(void) {
             }
         }
         g_Battle.outcome.surprise = 0;
-        g_Battle.phase.mode       = BATTLE_MODE_COMMANDS;
-        g_Battle.phase.step       = 0;
-        g_Battle.phase.sub_step   = 0;
+        BATTLE_SET_PHASE(BATTLE_MODE_COMMANDS, 0);
         g_Battle.flags &= 0xFFF7;
     }
 }

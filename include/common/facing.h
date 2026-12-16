@@ -4,6 +4,7 @@
 #include "common/geometry.h"
 
 #define FACING_COUNT 8
+#define FACING_MASK  (FACING_COUNT - 1)
 
 /* The eight-way facing code: a row of g_FacingStepOffsets, the x/y step the facing walks. */
 typedef enum Facing {

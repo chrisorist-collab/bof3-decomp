@@ -659,7 +659,7 @@ MATCH void Area_DrawCellSpritePairs(u8* obj, s32 x, s32 y) {
                     value         = GFX_COLOR_NEUTRAL;
                     p->r0 = p->g0 = p->b0 = value;
                     p->v2 = p->v3 = shade;
-                    p->clut       = getClut(((u8*)g_SpriteCellCluts)[index], 483);
+                    p->clut       = getClut(((u8*)g_SpriteCellCluts)[index], STAGE_PALETTE_Y + 3);
                     tpage         = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 704, 256);
                     p->tpage      = tpage;
                     GFX_AddPrim((u8)order, packet_size);

@@ -146,11 +146,8 @@ MATCH static void Battle_UpdateGameOver(void) {
         g_Battle.outcome.event_flags = 0;
         g_Battle.outcome.options     = 0;
         g_Battle.encounter           = BATTLE_ENC_RANDOM;
-        g_Battle.phase.mode          = BATTLE_MODE_ENTRANCE;
-        g_Battle.phase.step          = 0;
-        g_Battle.phase.sub_step      = 0;
-        g_Battle.ui_step             = 0;
-        g_Battle.ui_mode             = 0;
+        BATTLE_SET_PHASE_UI(BATTLE_MODE_ENTRANCE, 0);
+        g_Battle.ui_mode = 0;
         Battle_ClearEnemyBattlers();
         Battle_ClearEffectSlots();
         SND_Exit();

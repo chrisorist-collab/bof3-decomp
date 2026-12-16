@@ -50,14 +50,14 @@ MATCH void UI_MessageLayoutChoicePanel(void) {
     g_UIPanelCurrent->u.addr.cells[4] = 48;
     x >>= 1;
     g_UIPanelCurrent->pos.vx          = (x + 48) * 16;
-    y                                 = ((u32)g_UIPanelCurrent->v.box.h >> 1) + 120;
+    y                                 = ((u32)g_UIPanelCurrent->v.box.h >> 1) + SCREEN_HALF_HEIGHT;
     g_UIPanelCurrent->pos.vy          = (y - (height >> 1)) << 4;
-    g_UIPanelCurrent->u.addr.cells[5] = 120 - ((s32)height + g_UIMessageWindow.last_row) / 2;
+    g_UIPanelCurrent->u.addr.cells[5] = SCREEN_HALF_HEIGHT - ((s32)height + g_UIMessageWindow.last_row) / 2;
     g_UIPanelCurrent->u.addr.cells[0] = 0;
     g_UIPanelCurrent->u.addr.cells[1] = 0;
     g_UIPanelCurrent->u.addr.cells[2] = (g_UIPanelCurrent->v.box.w * 16) / 5;
     g_UIPanelCurrent->u.addr.cells[3] = (g_UIPanelCurrent->v.box.h * 16) / 5;
-    count                             = 124 - ((s32)height + g_UIMessageWindow.last_row) / 2;
+    count                             = (SCREEN_HALF_HEIGHT + 4) - ((s32)height + g_UIMessageWindow.last_row) / 2;
     for (i = 0; g_UIMessageWindow.last_row >= i; i++) {
         D_801490CF[i] = count + D_801490CF[i] * TEXT_CHOICE_LINE_HEIGHT + i * 2;
     }

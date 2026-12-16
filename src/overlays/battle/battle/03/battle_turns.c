@@ -235,18 +235,14 @@ MATCH void Battle_TurnActionPass(void) {
         Battle_OpenPanel();
         Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(0x7F));
     }
-    g_Battle.phase.mode     = BATTLE_MODE_TURNS;
-    g_Battle.phase.step     = 0;
-    g_Battle.phase.sub_step = 0;
+    BATTLE_SET_PHASE(BATTLE_MODE_TURNS, 0);
 }
 
 /* func_801D3168 */
 MATCH void Battle_TurnActionAttack(void) {
     Battle_SetSlotPending(g_Battle.active_battler);
     g_BattleActiveActor->header.mode = 4;
-    g_Battle.phase.mode              = BATTLE_MODE_TURNS;
-    g_Battle.phase.step              = 2;
-    g_Battle.phase.sub_step          = 0;
+    BATTLE_SET_PHASE(BATTLE_MODE_TURNS, 2);
 }
 
 /* func_801D31C0 */
