@@ -682,9 +682,9 @@ void Menu_IdleStep(void);
 /* func_801E2808 */
 void Menu_MessagePanel(void);
 /* func_801E2948 */
-void UI_PanelSlideOutTask_801E2948(void);
+void Shop_MessagePanelSlideOut(void);
 /* func_801E2988 */
-void UI_PanelSlideInTaskTop_801E2988(void);
+void Shop_MessagePanelSlideIn(void);
 /* func_801E29C8 */
 void Menu_CommandsPanel(void);
 /* func_801E2A30 */

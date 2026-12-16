@@ -187,8 +187,8 @@ void Menu_DrawClutStrip(u8 clut_index);
 
 void Menu_AdvancePanelY(void);
 void Menu_DoNothing(void);
-void Menu_DoNothing_801D2DE4(void);
-void Menu_DoNothing_801D2FE0(void);
+void Shisu_ToppingIdle(void);
+void Shisu_TaskPanelIdle(void);
 void Menu_UpdateShisuStep1(void);
 void Menu_UpdateShisuStep2(void);
 void Menu_RunShisuStep2Sub2(void);

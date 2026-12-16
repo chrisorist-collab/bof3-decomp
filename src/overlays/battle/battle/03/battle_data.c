@@ -382,9 +382,9 @@ static u8 s_gap_801EB11C[4] = {0};
 /* 0x801EB120 */
 /* D_801EB120 */
 Callback g_BattlePartyModeHandlers[13] = {
-    Battle_PartyModeInit,         Battle_PartyDoNothing,          Battle_PartyStartStance, Battle_PartyRunIdle,
-    Battle_PartyRunCharacterStep, Battle_PartyRunTaskStep,        Battle_PartyRunHit,      Battle_PartyRunCast,
-    Battle_PartyRunAction,        Battle_PartyDoNothing_801E1B5C, Battle_PartyRunMode10,   Battle_PartyReact,
+    Battle_PartyModeInit,         Battle_PartyDoNothing,   Battle_PartyStartStance, Battle_PartyRunIdle,
+    Battle_PartyRunCharacterStep, Battle_PartyRunTaskStep, Battle_PartyRunHit,      Battle_PartyRunCast,
+    Battle_PartyRunAction,        Battle_PartyModeIdle,    Battle_PartyRunMode10,   Battle_PartyReact,
     Battle_PartyRunItem,
 };
 
@@ -488,7 +488,7 @@ u8 g_BattleCharacterStepIds[0x28] = {
 /* 0x801EB258 */
 /* D_801EB258 */
 Callback g_BattlePartyActionStepHandlers[5] = {
-    Battle_PartyWaitAnimNextStep, Battle_PartyPayCommandAP, Battle_PartyDoNothing_801E1ADC,
+    Battle_PartyWaitAnimNextStep, Battle_PartyPayCommandAP, Battle_PartyActionIdle,
     Battle_PartyStepAnim,         Battle_PartySetBlocked,
 };
 

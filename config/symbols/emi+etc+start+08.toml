@@ -101,7 +101,7 @@ Menu_EquipChooseSlot = { addr = 0x801D5A28, type = "func" }
 Menu_EquipChooseGear = { addr = 0x801D5E90, type = "func" }
 Menu_EquipClose = { addr = 0x801D62AC, type = "func" }
 Menu_EquipCycleSlot = { addr = 0x801D639C, type = "func" }
-Menu_SwapBytes_801D6668 = { addr = 0x801D6668, type = "func", source = "Swaps the two bytes that two pointers address; the start callers pass entries of g_ItemCategoryIds and g_ItemCategoryCounts, adjacent rows or mirrored pairs. Same bytes as Menu_SwapBytes at 0x801D4A30." }
+Menu_SwapItemBytes = { addr = 0x801D6668, type = "func", source = "Swaps the two bytes that two pointers address; the start callers pass entries of g_ItemCategoryIds and g_ItemCategoryCounts, adjacent rows or mirrored pairs. Same bytes as Menu_SwapBytes at 0x801D4A30." }
 Menu_EquipOpenPanels = { addr = 0x801D667C, type = "func", source = "sets the description, items and cursor panel tasks of the equip screen" }
 Menu_PreviewStrongestEquipment = { addr = 0x801D67D8, type = "func", source = "Fills g_EquipPreview for the party member at the slot: the weapon, shield, helmet and armor of most power in the inventory that the member can equip (a tie keeps the lower id), then the member's two accessories." }
 Menu_PreviewLightestEquipment = { addr = 0x801D6AC4, type = "func", source = "picks the lightest item per equipment slot" }
@@ -131,7 +131,7 @@ Menu_SkillsListClose = { addr = 0x801D90A8, type = "func", source = "slot 4 of D
 Menu_SkillsOpenPanels = { addr = 0x801D9110, type = "func" }
 Menu_SkillsFormatMessage = { addr = 0x801D9274, type = "func" }
 Menu_SkillsRunSort = { addr = 0x801D9304, type = "func" }
-Menu_SwapBytes_801D933C = { addr = 0x801D933C, type = "func", source = "Swaps the two bytes that two pointers address; the start callers pass entries of g_ItemCategoryIds and g_ItemCategoryCounts, adjacent rows or mirrored pairs. Same bytes as Menu_SwapBytes at 0x801D4A30." }
+Menu_SwapSkillBytes = { addr = 0x801D933C, type = "func", source = "Swaps the two bytes that two pointers address; the start callers pass entries of g_ItemCategoryIds and g_ItemCategoryCounts, adjacent rows or mirrored pairs. Same bytes as Menu_SwapBytes at 0x801D4A30." }
 Menu_PackSkills = { addr = 0x801D9350, type = "func", source = "moves the empty slots of the ability list to the end" }
 Menu_SortSkillsDescending = { addr = 0x801D942C, type = "func", source = "packs, then bubble-sorts the ability list in descending order of the ability row's byte 0" }
 Menu_SortSkillsAscending = { addr = 0x801D9548, type = "func", source = "packs, then bubble-sorts the ability list in ascending order of the ability row's byte 0" }
@@ -151,16 +151,16 @@ Menu_PartyChangeClose = { addr = 0x801DA8E0, type = "func" }
 Menu_ClosePartyScreen = { addr = 0x801DA984, type = "func", source = "waits, hides the party panels and returns to the command menu (step 1)" }
 Menu_OpenFormationScreen = { addr = 0x801DAA68, type = "func", source = "opens the formation screen: description bar, member panels, then the formation grid (Menu_OpenFormation); sub_step 2" }
 Menu_DrawWindowClutStrip = { addr = 0x801DABE0, type = "func", source = "Same body as the copies of Menu_DrawWindowClutStrip in 3 images: Calls Menu_DrawClutStrip with g_WindowClut." }
-Menu_SwapBytes_801DAC08 = { addr = 0x801DAC08, type = "func", source = "Swaps the two bytes that two pointers address; the start callers pass entries of g_ItemCategoryIds and g_ItemCategoryCounts, adjacent rows or mirrored pairs. Same bytes as Menu_SwapBytes at 0x801D4A30." }
+Menu_SwapPartyBytes = { addr = 0x801DAC08, type = "func", source = "Swaps the two bytes that two pointers address; the start callers pass entries of g_ItemCategoryIds and g_ItemCategoryCounts, adjacent rows or mirrored pairs. Same bytes as Menu_SwapBytes at 0x801D4A30." }
 Menu_OpenFormation = { addr = 0x801DAC1C, type = "func", source = "builds the formation grid cells and panels from the party menu flags and picks g_PartyFormation's cell" }
 Menu_OpenPartyChange = { addr = 0x801DAE14, type = "func", source = "lists the characters outside the field order into the reserve list and opens its panel" }
 Menu_SwapPartyMembers = { addr = 0x801DB04C, type = "func", source = "swaps a field member with another or a reserve member, with their skill order rows" }
 Menu_StartCloseFormationPanels = { addr = 0x801DB510, type = "func" }
 Menu_StartStep8 = { addr = 0x801DB550, type = "func", source = "Step 8 of g_MenuStartStepHandlers, referenced nowhere else; its role is the index" }
 Menu_DoNothing = { addr = 0x801DB58C, type = "func", source = "empty body" }
-Menu_DoNothing_801DB594 = { addr = 0x801DB594, type = "func", source = "empty body" }
-Menu_DoNothing_801DB59C = { addr = 0x801DB59C, type = "func", source = "empty body" }
-Menu_DoNothing_801DB5A4 = { addr = 0x801DB5A4, type = "func", source = "empty body" }
+Menu_StartStep8Idle1 = { addr = 0x801DB594, type = "func", source = "empty body" }
+Menu_StartStep8Idle2 = { addr = 0x801DB59C, type = "func", source = "empty body" }
+Menu_StartStep8Idle3 = { addr = 0x801DB5A4, type = "func", source = "empty body" }
 Menu_UpdateConfig = { addr = 0x801DB5AC, type = "func", source = "Step 7 of g_MenuStartStepHandlers, referenced nowhere else; its role is the index" }
 Menu_ConfigScreenOpen = { addr = 0x801DB5E8, type = "func" }
 Menu_ConfigScreenUpdate = { addr = 0x801DB65C, type = "func" }
@@ -308,7 +308,7 @@ Menu_Item_RestoreHP80Party = { addr = 0x801E8948, type = "func", source = "Char_
 Menu_Item_RestoreHP240Party = { addr = 0x801E89DC, type = "func", source = "Char_HPRestore 240 over the field party" }
 Item_CurePoisonParty = { addr = 0x801E8A70, type = "func", source = "clears poison status from all field party members in the start menu item effects" }
 Menu_Item_RestoreAP40 = { addr = 0x801E8B04, type = "func", source = "Char_APRestore amount 40" }
-Menu_Item_RestoreAP5_801E8B38 = { addr = 0x801E8B38, type = "func", source = "Char_APRestore amount 5" }
+Menu_Item_RestoreAP5Alt = { addr = 0x801E8B38, type = "func", source = "Char_APRestore amount 5" }
 Menu_Item_RestoreHP5 = { addr = 0x801E8B6C, type = "func", source = "Char_HPRestore amount 5" }
 Menu_Item_UseFaerieTiara = { addr = 0x801E8BA0, type = "func" }
 Menu_Item_SetDesertReserve = { addr = 0x801E8C88, type = "func", source = "sets g_SaveData.desert.reserve to 0xF0" }

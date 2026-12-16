@@ -1561,7 +1561,7 @@ MATCH void Menu_EquipCycleSlot(void) {
 }
 
 /* func_801D6668 */
-MATCH static void Menu_SwapBytes_801D6668(u8* first, u8* second) {
+MATCH static void Menu_SwapItemBytes(u8* first, u8* second) {
     Menu_SwapEntries(first, second);
 }
 

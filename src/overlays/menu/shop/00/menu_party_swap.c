@@ -521,7 +521,7 @@ MATCH static void Menu_PartySwapDrawReserveList(s32 x, s32 y) {
 }
 
 /* func_801DF464 */
-MATCH static void Menu_SwapBytes_801DF464(u8* first, u8* second) {
+MATCH static void Shop_SwapPartyBytes(u8* first, u8* second) {
     Menu_SwapEntries(first, second);
 }
 
@@ -534,10 +534,10 @@ MATCH static s32 Menu_PartySwapApply(void) {
 
     if (g_MenuStateSlot2 == g_MenuStateSlot4) {
         if (g_MenuStateSlot2 == 0) {
-            Menu_SwapBytes_801DF464(&g_SaveData.party.order[PARTY_ORDER_FIELD][g_MenuStateSlot3],
-                                    &g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)g_MenuStateSlot7]);
+            Shop_SwapPartyBytes(&g_SaveData.party.order[PARTY_ORDER_FIELD][g_MenuStateSlot3],
+                                &g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)g_MenuStateSlot7]);
         } else {
-            Menu_SwapBytes_801DF464(&D_801E6244[g_MenuStateSlot3], &D_801E6244[(s8)g_MenuStateSlot7]);
+            Shop_SwapPartyBytes(&D_801E6244[g_MenuStateSlot3], &D_801E6244[(s8)g_MenuStateSlot7]);
         }
         return 0xFF;
     }

@@ -33,12 +33,12 @@ MATCH void Menu_MessagePanel(void) {
 }
 
 /* func_801E2948 */
-MATCH void UI_PanelSlideOutTask_801E2948(void) {
+MATCH void Shop_MessagePanelSlideOut(void) {
     MENU_RETREAT_PANEL(pos.vy, MENU_PANEL_STEP_Y, MENU_PANEL_HIDDEN_Y);
 }
 
 /* func_801E2988 */
-MATCH void UI_PanelSlideInTaskTop_801E2988(void) {
+MATCH void Shop_MessagePanelSlideIn(void) {
     MENU_ADVANCE_PANEL(pos.vy, MENU_PANEL_STEP_Y, 16);
 }
 

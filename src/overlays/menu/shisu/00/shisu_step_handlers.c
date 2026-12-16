@@ -16,15 +16,15 @@ Callback g_ShisuStep2Sub2StepHandlers[5] = {Menu_SetState, Shisu_WaitModelsReady
 Callback g_ShisuBaseModeHandlers[5]      = {Menu_DoNothing, Shisu_TurnBaseRight, Shisu_TurnBaseStep, Shisu_DropBase,
                                             Shisu_BaseHold};
 /* D_801D9734 */
-Callback g_ShisuToppingModeHandlers[6]   = {Menu_DoNothing_801D2DE4, Shisu_TurnToppingLeft, Shisu_TurnToppingStep,
-                                            Shisu_ToppingFall,       Shisu_ToppingHold,     Shisu_TurnToppingRight};
+Callback g_ShisuToppingModeHandlers[6]   = {Shisu_ToppingIdle, Shisu_TurnToppingLeft, Shisu_TurnToppingStep,
+                                            Shisu_ToppingFall, Shisu_ToppingHold,     Shisu_TurnToppingRight};
 /* D_801D974C */
 Callback g_ShisuTaskStepHandlers[4]      = {UI_CursorDrawPanel, Menu_UpdateShisuTask1, Shisu_UpdateCommandPanel,
                                             Menu_UpdateShisuTask3};
 /* D_801D975C */
-Callback g_ShisuTask1StepHandlers[3]     = {Menu_DoNothing_801D2FE0, Shisu_Task1PanelSlideOut, Shisu_Task1PanelSlideIn};
+Callback g_ShisuTask1StepHandlers[3]     = {Shisu_TaskPanelIdle, Shisu_Task1PanelSlideOut, Shisu_Task1PanelSlideIn};
 /* D_801D9768 */
-Callback g_ShisuTask2StepHandlers[3]     = {Menu_DoNothing_801D2FE0, Shisu_Task2PanelSlideOut, Menu_AdvancePanelY};
+Callback g_ShisuTask2StepHandlers[3]     = {Shisu_TaskPanelIdle, Shisu_Task2PanelSlideOut, Menu_AdvancePanelY};
 
 /* D_801D9774 */
-Callback g_ShisuTask3StepHandlers[3] = {Menu_DoNothing_801D2FE0, Shisu_Task3PanelSlideOut, Shisu_Task3PanelSetPosX};
+Callback g_ShisuTask3StepHandlers[3] = {Shisu_TaskPanelIdle, Shisu_Task3PanelSlideOut, Shisu_Task3PanelSetPosX};

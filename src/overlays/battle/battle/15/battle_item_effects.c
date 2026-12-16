@@ -316,7 +316,7 @@ MATCH static void Battle_CureStatusChance(void) {
 }
 
 /* func_8009DFBC */
-MATCH static void Battle_CurePoison_8009DFBC(void) {
+MATCH static void Battle_ItemCurePoison(void) {
     Battle_CureStatus(g_Battle.target, STATUS_POISONED);
     Battle_MarkDamageApplied();
 }
@@ -603,7 +603,7 @@ Callback  g_BattleItemEffects[130]       = {Battle_DealNoDamage,
                                             Battle_Heal100HP,
                                             Battle_HealFullHP,
                                             Battle_CureStatusChance,
-                                            Battle_CurePoison_8009DFBC,
+                                            Battle_ItemCurePoison,
                                             Battle_CureBlindness,
                                             Battle_CurePetrification,
                                             Battle_CureAilments,

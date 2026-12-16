@@ -8,7 +8,7 @@ MATCH void Battle_LoadScriptedEncounter(void) {
 }
 
 /* func_800ABC28 */
-MATCH static void Battle_DoNothing_800ABC28(void) {
+MATCH static void Battle_ScriptedEncounterNoOp(void) {
 }
 
 /* func_800ABC30 */
@@ -32,7 +32,7 @@ MATCH void Battle_InitEnemies(void) {
 
 /* D_800B5108 */
 Callback g_BattleLoadScriptedEncounterHandlers[56] = {
-    Battle_DoNothing_800ABC28,
+    Battle_ScriptedEncounterNoOp,
     func_800C1E50,
     func_800C1D50,
     func_800C1E3C,

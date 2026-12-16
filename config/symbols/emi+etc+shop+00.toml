@@ -176,7 +176,7 @@ Menu_PartySwapReplaceChoose = { addr = 0x801DE944, type = "func", source = "Step
 Menu_PartySwapReplaceEnd = { addr = 0x801DEE20, type = "func", source = "Step 3 of g_PartySwapReplaceStepHandlers, referenced nowhere else; its role is the index" }
 Menu_PartySwapSlideRows = { addr = 0x801DEE64, type = "func", source = "slides the party rows in by their count" }
 Menu_PartySwapDrawReserveList = { addr = 0x801DF00C, type = "func", source = "Draws the reserve party member list window with portraits, names, levels, and status labels." }
-Menu_SwapBytes_801DF464 = { addr = 0x801DF464, type = "func", source = "Swaps the two bytes that two pointers address; same bytes as Menu_SwapBytes at 0x801D7E08." }
+Shop_SwapPartyBytes = { addr = 0x801DF464, type = "func", source = "Swaps the two bytes that two pointers address; same bytes as Menu_SwapBytes at 0x801D7E08." }
 Menu_PartySwapApply = { addr = 0x801DF478, type = "func", source = "swaps the picked members in the field order" }
 Menu_PartySwapDrawRows = { addr = 0x801DF6A8, type = "func", source = "draws the party rows at the slot positions" }
 Menu_PartySwapClearScreen = { addr = 0x801DF90C, type = "func", source = "clears the screen tile for the party swap" }
@@ -198,7 +198,7 @@ Menu_SkillInkInitPanels = { addr = 0x801E0F78, type = "func", source = "Collects
 Shop_DrawAbilityStock = { addr = 0x801E112C, type = "func", source = "panel mode 11 draw; lists the character's ability slots" }
 Shop_DrawSkillList = { addr = 0x801E1710, type = "func", source = "panel mode 12 draw; lists abilities.skill with the cursor rows" }
 Menu_UpdateAbilityStockSort = { addr = 0x801E1B80, type = "func", source = "runs the stock command the cursor row selects through g_AbilityStockCommands" }
-Menu_SwapBytes_801E1BB8 = { addr = 0x801E1BB8, type = "func", source = "Swaps the two bytes that two pointers address; same bytes as Menu_SwapBytes at 0x801D7E08." }
+Shop_SwapSkillBytes = { addr = 0x801E1BB8, type = "func", source = "Swaps the two bytes that two pointers address; same bytes as Menu_SwapBytes at 0x801D7E08." }
 Menu_PackAbilityStock = { addr = 0x801E1BCC, type = "func", source = "moves the empty slots of the 128-entry ability stock to its end" }
 Menu_SortAbilityStockByCostDescending = { addr = 0x801E1C88, type = "func", source = "packs the ability stock, then orders it by the ability cost, highest first" }
 Menu_SortAbilityStockByCostAscending = { addr = 0x801E1D84, type = "func", source = "packs the ability stock, then orders it by the ability cost, lowest first" }
@@ -220,8 +220,8 @@ Shop_InitStep9DetailPanels = { addr = 0x801E2724, type = "func", source = "Initi
 Shop_UpdatePanelMode = { addr = 0x801E27BC, type = "func", source = "runs the panel mode routine of the current panel" }
 Menu_IdleStep = { addr = 0x801E2800, type = "func", source = "the empty step-0 handler every shop panel state table starts with" }
 Menu_MessagePanel = { addr = 0x801E2808, type = "func", source = "panel mode 0 of the shop: the full-width header bar with a message" }
-UI_PanelSlideOutTask_801E2948 = { addr = 0x801E2948, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
-UI_PanelSlideInTaskTop_801E2988 = { addr = 0x801E2988, type = "func", source = "same body as emi/etc/game/00@0x80199978 UI_PanelSlideInTaskTop" }
+Shop_MessagePanelSlideOut = { addr = 0x801E2948, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
+Shop_MessagePanelSlideIn = { addr = 0x801E2988, type = "func", source = "same body as emi/etc/game/00@0x80199978 UI_PanelSlideInTaskTop" }
 Menu_CommandsPanel = { addr = 0x801E29C8, type = "func", source = "panel mode 2 of the shop: the command row" }
 Shop_CommandsPanelSlideOut = { addr = 0x801E2A30, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }
 Menu_AdvancePanelY = { addr = 0x801E2A70, type = "func", source = "same body as emi/etc/shisu/00@0x801D320C Menu_AdvancePanelY" }

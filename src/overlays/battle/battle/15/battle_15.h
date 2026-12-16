@@ -559,7 +559,7 @@ FAKE_ALIAS_DECL(u8 D_8014551B);
 /* FAKE: g_Battle.ui_step as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(volatile u8 g_BattleUIStep);
 
-FAKE_ALIAS_DECL(BattleSelectionState D_801462F0_state);
+FAKE_ALIAS_DECL(BattleSelectionState g_BattleSelectionState);
 /* FAKE: g_Battle.active_battler as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(volatile u8 g_BattleActiveBattler);
 /* Per-access views of a symbol at the same address, named by an `alias = true` row in config/symbols/<image>.toml (this image's
@@ -889,7 +889,7 @@ void        Battle_CommandGridIconStart(void);
 /* func_800ADE6C */
 void        Battle_CommandGridIconUpdate(void);
 /* func_800ADF9C */
-void        Battle_EndEffect_800ADF9C(void);
+void        Battle_CommandGridIconEnd(void);
 /* func_800AE014 */
 void        Battle_UpdateDamageDelay(void);
 

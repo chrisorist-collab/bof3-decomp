@@ -20,7 +20,7 @@ ASSERT_OFFSET(SkillOrder, unk_54, 0x54);
 ASSERT_SIZE(SkillOrder, 0x55);
 
 static void Menu_SkillsRunSort(s32 step_index);
-static void Menu_SwapBytes_801D933C(u8* first, u8* second);
+static void Menu_SwapSkillBytes(u8* first, u8* second);
 static void Menu_SkillsClosePanels(void);
 static void Menu_SkillsListOpenPanel(void);
 
@@ -652,7 +652,7 @@ MATCH void Menu_ReorderSkills(void) {
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             cursor = Party_GetAbilities(rec->party_slot, rec->ability_group, 0) + rec->swap_cursor;
-            Menu_SwapBytes_801D933C(cursor, Party_GetAbilities(rec->party_slot, rec->ability_group, 0) + rec->cursor);
+            Menu_SwapSkillBytes(cursor, Party_GetAbilities(rec->party_slot, rec->ability_group, 0) + rec->cursor);
             rec->swap_cursor = GAME_NONE;
         }
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
@@ -934,7 +934,7 @@ MATCH static void Menu_SkillsRunSort(s32 step_index) {
 }
 
 /* func_801D933C */
-MATCH static void Menu_SwapBytes_801D933C(u8* first, u8* second) {
+MATCH static void Menu_SwapSkillBytes(u8* first, u8* second) {
     Menu_SwapEntries(first, second);
 }
 
@@ -956,7 +956,7 @@ MATCH void Menu_PackSkills(void) {
             next  = abilities + 1;
             do {
                 if (*abilities == 0 && *next != 0) {
-                    Menu_SwapBytes_801D933C(abilities, next);
+                    Menu_SwapSkillBytes(abilities, next);
                 }
                 next++;
                 j++;
@@ -995,7 +995,7 @@ MATCH void Menu_SortSkillsDescending(void) {
                 if (current != 0) {
                     nxt = next[0];
                     if ((nxt != 0) && (g_Abilities[current].cost < g_Abilities[nxt].cost)) {
-                        Menu_SwapBytes_801D933C(list, next);
+                        Menu_SwapSkillBytes(list, next);
                     }
                 }
                 next++;
@@ -1027,7 +1027,7 @@ MATCH void Menu_SortSkillsAscending(void) {
             if (current != 0) {
                 nxt = *(abilities + 1);
                 if ((nxt != 0) && (g_Abilities[current].cost > g_Abilities[nxt].cost)) {
-                    Menu_SwapBytes_801D933C(abilities, abilities + 1);
+                    Menu_SwapSkillBytes(abilities, abilities + 1);
                 }
             }
             abilities++;

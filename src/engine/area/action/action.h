@@ -26,7 +26,7 @@ void AreaAction_UpdateAltSteps(void);
 /* func_801AD4DC */
 void AreaAction_RollAltStep(void);
 /* func_801AD69C */
-void AreaAction_None_801AD69C(void);
+void AreaAction_ClearPending(void);
 /* func_801AD6BC */
 void AreaAction_UpdateFadeSteps(void);
 /* func_801AD734 */

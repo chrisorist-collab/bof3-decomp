@@ -40,7 +40,7 @@ MATCH void Battle_CommandGridIconUpdate(void) {
 }
 
 /* func_800ADF9C */
-MATCH void Battle_EndEffect_800ADF9C(void) {
+MATCH void Battle_CommandGridIconEnd(void) {
     Effect_Reset();
 }
 

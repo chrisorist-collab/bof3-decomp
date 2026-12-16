@@ -50,14 +50,14 @@ Shisu_TurnBaseStep = { addr = 0x801D2C84, type = "func", source = "turns the bas
 Shisu_DropBase = { addr = 0x801D2CE4, type = "func", source = "adds 0x200000 to the base height until it reaches the ground sample" }
 Shisu_BaseHold = { addr = 0x801D2D88, type = "func", source = "keeps the base scale in step" }
 Shisu_UpdateTopping = { addr = 0x801D2DA8, type = "func", source = "runs the topping object by its header mode" }
-Menu_DoNothing_801D2DE4 = { addr = 0x801D2DE4, type = "func", source = "empty body" }
+Shisu_ToppingIdle = { addr = 0x801D2DE4, type = "func", source = "empty body" }
 Shisu_TurnToppingLeft = { addr = 0x801D2DEC, type = "func", source = "subtracts 0x20 from g_ShisuToppingAngle and redraws" }
 Shisu_TurnToppingStep = { addr = 0x801D2E20, type = "func", source = "turns the topping angle by 0x40 until it is a full turn" }
 Shisu_ToppingFall = { addr = 0x801D2E80, type = "func", source = "lowers the topping toward its height target" }
 Shisu_ToppingHold = { addr = 0x801D2F48, type = "func", source = "keeps the topping scale in step" }
 Shisu_TurnToppingRight = { addr = 0x801D2F68, type = "func", source = "adds 0x20 to g_ShisuToppingAngle and redraws" }
 Menu_UpdateShisuTask = { addr = 0x801D2F9C, type = "func", source = "dispatches g_ShisuTaskStepHandlers" }
-Menu_DoNothing_801D2FE0 = { addr = 0x801D2FE0, type = "func", source = "empty body" }
+Shisu_TaskPanelIdle = { addr = 0x801D2FE0, type = "func", source = "empty body" }
 UI_CursorDrawPanel = { addr = 0x801D2FE8, type = "func", source = "Draws the menu panel cursor at the x and y of the current task root through UI_CursorDraw." }
 Menu_UpdateShisuTask1 = { addr = 0x801D3018, type = "func", source = "dispatches g_ShisuTask1StepHandlers by the panel state" }
 Shisu_Task1PanelSlideOut = { addr = 0x801D30E4, type = "func", source = "same body as emi/etc/game/00@0x80199938 UI_PanelSlideOutTask" }

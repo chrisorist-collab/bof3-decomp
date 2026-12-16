@@ -129,7 +129,7 @@ UI_PanelUpdateOption = { addr = 0x801996A8, type = "func", source = "Mode 2 of g
 UI_PanelSlideOutOption = { addr = 0x801996FC, type = "func", source = "Moves the option panel right by 32 pixels to the screen width and returns it to state 0." }
 UI_PanelSlideLeft = { addr = 0x8019973C, type = "func", source = "Moves the master panel 0x20 pixels left and clamps its x at 0x98." }
 UI_PanelUpdateAction = { addr = 0x8019977C, type = "func", source = "Mode 3 of g_UIPanelModeHandlers: runs the action panel step of the current state, then draws its item table." }
-UI_PanelSlideOutMenu_801997EC = { addr = 0x801997EC, type = "func", source = "Moves the action panel left by 32 pixels to x -170 and returns it to state 0." }
+UI_PanelSlideOutAction = { addr = 0x801997EC, type = "func", source = "Moves the action panel left by 32 pixels to x -170 and returns it to state 0." }
 UI_PanelSetPosX = { addr = 0x8019982C, type = "func", source = "same body as emi/etc/shisu/00@0x801D32E0 UI_PanelSetPosX" }
 UI_PanelUpdateTask = { addr = 0x8019986C, type = "func", source = "Mode 4 of g_UIPanelModeHandlers: runs the task panel step of the current state, then draws its window and message text." }
 UI_PanelSlideOutTask = { addr = 0x80199938, type = "func", source = "Moves the task panel up by 16 pixels to y -20 and returns it to state 0." }
@@ -393,7 +393,7 @@ AreaAction_React = { addr = 0x801AD3B4, type = "func", source = "The actor react
 AreaAction_None = { addr = 0x801AD44C, type = "func", source = "A field action that only clears the pending flag." }
 AreaAction_UpdateAltSteps = { addr = 0x801AD46C, type = "func", source = "Runs the alternate field action step table by the actor's step." }
 AreaAction_RollAltStep = { addr = 0x801AD4DC, type = "func", source = "Step 0 of the alternate field action: rolls for a find." }
-AreaAction_None_801AD69C = { addr = 0x801AD69C, type = "func", source = "A field action that only clears the pending flag; a second copy of AreaAction_None." }
+AreaAction_ClearPending = { addr = 0x801AD69C, type = "func", source = "A field action that only clears the pending flag; a second copy of AreaAction_None." }
 AreaAction_UpdateFadeSteps = { addr = 0x801AD6BC, type = "func", source = "Runs the fading field action step table by the actor's step." }
 AreaAction_RollFade = { addr = 0x801AD734, type = "func", source = "Step 0 of the fading field action: rolls for a find and darkens the actor's tint." }
 AreaAction_ShowFind = { addr = 0x801AD90C, type = "func", source = "Shows the zenny find message of the fading field action." }

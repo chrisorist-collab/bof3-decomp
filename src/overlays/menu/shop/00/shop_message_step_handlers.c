@@ -4,8 +4,8 @@
 /* D_801E5DB4 */
 Callback g_ShopMessageStepHandlers[SHOP_PANEL0_STATE_COUNT] = {
     Menu_IdleStep,
-    UI_PanelSlideOutTask_801E2948,
-    UI_PanelSlideInTaskTop_801E2988,
+    Shop_MessagePanelSlideOut,
+    Shop_MessagePanelSlideIn,
 };
 
 /* D_801E5DC0 */
@@ -267,7 +267,7 @@ u8 *D_801E5FC0[17] = {
     D_801E5FBC,
 };
 
-u32 unk_801E6004[2] = { 0xA4120A13, 0x00000000 };
+u32 g_ShopUnusedLabel[2] = { 0xA4120A13, 0x00000000 };
 
 /* Portrait cells by portrait index, read by Shop_DrawPortraitSprite; the same cells as g_MenuPortraitAtlas. */
 /* D_801E600C */

@@ -81,7 +81,7 @@ StepHandlers3 g_BattleCommandLabelStepHandlers = {
 /* 0x801D0FC4 */
 /* D_801D0FC4 */
 StepHandlers3 g_BattleEventMessageStepHandlers = {
-    Battle_DoNothing_801E9530,
+    Battle_EventMessageIdle,
     Battle_DrawEventPanelMessage,
     Battle_DoNothing,
 };
@@ -115,7 +115,7 @@ BattlePanelTaskStepHandlers g_BattlePanelTaskForwarders = {
 /* D_801D0FF8 */
 StepHandlers3 g_BattleEventPanelStepHandlers = {
     Battle_SlideInEventPanel,
-    Battle_DoNothing_801EA76C,
+    Battle_EventPanelHold,
     Battle_SlideOutEventPanel,
 };
 

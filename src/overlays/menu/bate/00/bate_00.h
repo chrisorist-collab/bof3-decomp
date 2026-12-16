@@ -199,7 +199,7 @@ void Menu_UpdateBateStep2(void);
 
 void Menu_BateFadeOutCountdown(void);
 void Menu_BateFadeOutEnd(void);
-void Menu_StartFadeIn_801D20E8(void);
+void Menu_BateStartFadeIn(void);
 void Menu_BateStatsOpen(void);
 
 #endif

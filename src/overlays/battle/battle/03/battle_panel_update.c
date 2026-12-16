@@ -150,7 +150,7 @@ MATCH void Battle_UpdateEventMessagePanel(void) {
 }
 
 /* func_801E9530 */
-MATCH void Battle_DoNothing_801E9530(void) {
+MATCH void Battle_EventMessageIdle(void) {
 }
 
 /* func_801E9538 */
@@ -352,7 +352,7 @@ MATCH void Battle_SetPanelGauges(void) {
 MATCH void Battle_ShowMemberPanel(void) {
     if ((g_Battle.selection_latch != 0) &&
         (((Battle_SlotIsBlocked(g_UIPanelCurrent->v.gauge.slot) & BYTE_MASK) == 0) ||
-         (Battle_ReturnTrue_80097EB8() & BYTE_MASK) || (Battle_ReturnTrue() & BYTE_MASK))) {
+         (Battle_AbilityAllowsAnyTarget() & BYTE_MASK) || (Battle_ReturnTrue() & BYTE_MASK))) {
         if (g_BattleActorTurn->command.target == g_UIPanelCurrent->v.gauge.slot) {
             Battle_LightPanel();
         }
@@ -564,7 +564,7 @@ MATCH void Battle_SlideInEventPanel(void) {
 }
 
 /* func_801EA76C */
-MATCH void Battle_DoNothing_801EA76C(void) {
+MATCH void Battle_EventPanelHold(void) {
 }
 
 /* func_801EA774 */

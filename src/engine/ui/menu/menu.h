@@ -74,7 +74,7 @@ void        UI_PanelSlideOutOption(void);
 /* func_8019977C */
 void        UI_PanelUpdateAction(void);
 /* func_801997EC */
-void        UI_PanelSlideOutMenu_801997EC(void);
+void        UI_PanelSlideOutAction(void);
 /* func_8019986C */
 void        UI_PanelUpdateTask(void);
 /* func_80199938 */

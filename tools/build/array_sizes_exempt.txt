@@ -10847,7 +10847,7 @@ src/overlays/menu/shop/00/shop_message_step_handlers.c:g_SaveSlots
 src/overlays/menu/shop/00/shop_message_step_handlers.c:g_ShopMasterLine1Run
 src/overlays/menu/shop/00/shop_message_step_handlers.c:g_ShopMasterLine2Run
 src/overlays/menu/shop/00/shop_message_step_handlers.c:g_ShopPortraitAtlas
-src/overlays/menu/shop/00/shop_message_step_handlers.c:unk_801E6004
+src/overlays/menu/shop/00/shop_message_step_handlers.c:g_ShopUnusedLabel
 src/overlays/menu/shop/00/shop_panels.c:entries
 src/overlays/menu/shop/00/shop_sell_only_sell_step_handlers.c:D_801E51E8
 src/overlays/menu/sisyou/00/master.c:g_MenuCharacterFrameSprites

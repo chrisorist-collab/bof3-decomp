@@ -679,13 +679,13 @@ MATCH void Battle_CastMonopolize(void) {
     Battle_MarkDamageApplied();
 
     /* FAKE: retail reads g_Battle.party_count/target via BattleSelectionState; host reads g_Battle fields directly. */
-    if (BATTLER_IS_PLAYER(FAKE(D_801462F0_state.selection_index) PORT(g_Battle.target))) {
-        if (FAKE(D_801462F0_state.active_count) PORT(g_Battle.party_count) != 0u) {
+    if (BATTLER_IS_PLAYER(FAKE(g_BattleSelectionState.selection_index) PORT(g_Battle.target))) {
+        if (FAKE(g_BattleSelectionState.active_count) PORT(g_Battle.party_count) != 0u) {
             slot = 0;
             do {
                 g_Game.members[slot].u.turn.action_flags.value |= BATTLER_ACTION_SELECT_EXCLUDED;
                 slot++;
-            } while (slot < FAKE(D_801462F0_state.active_count) PORT(g_Battle.party_count));
+            } while (slot < FAKE(g_BattleSelectionState.active_count) PORT(g_Battle.party_count));
         }
         g_Game.members[g_Battle.target].u.turn.action_flags.value &= ~BATTLER_ACTION_SELECT_EXCLUDED;
     }

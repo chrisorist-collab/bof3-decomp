@@ -1223,7 +1223,7 @@ MATCH void Battle_PartyPayCommandAP(void) {
 }
 
 /* func_801E1ADC */
-MATCH void Battle_PartyDoNothing_801E1ADC(void) {
+MATCH void Battle_PartyActionIdle(void) {
 }
 
 /* func_801E1AE4 */
@@ -1246,7 +1246,7 @@ MATCH static void Battle_PartyResetWhenEffectPlaying(void) {
 }
 
 /* func_801E1B5C */
-MATCH void Battle_PartyDoNothing_801E1B5C(void) {
+MATCH void Battle_PartyModeIdle(void) {
 }
 
 /* func_801E1B64 */

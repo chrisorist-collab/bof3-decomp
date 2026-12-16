@@ -280,7 +280,7 @@ MATCH s32 Menu_Item_RestoreAP40(s32 character_index, s32 record_index) {
 }
 
 /* func_801E8B38 */
-MATCH s32 Menu_Item_RestoreAP5_801E8B38(s32 character_index, s32 record_index) {
+MATCH s32 Menu_Item_RestoreAP5Alt(s32 character_index, s32 record_index) {
     return (Char_APRestore(character_index & BYTE_MASK, 5, record_index & BYTE_MASK) & BYTE_MASK) == 0 ? 3 : 0;
 }
 

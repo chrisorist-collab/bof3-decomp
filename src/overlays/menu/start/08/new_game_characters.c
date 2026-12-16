@@ -151,7 +151,7 @@ PartyChangeCell D_801EC548[3][2] = {
     {{17, 170, 1}, {157, 169, 3}},
 };
 /* D_801EC578 */
-Callback g_MenuStartStep8SubStepHandlers[4] = {Menu_DoNothing, Menu_DoNothing_801DB594, Menu_DoNothing_801DB59C, Menu_DoNothing_801DB5A4};
+Callback g_MenuStartStep8SubStepHandlers[4] = {Menu_DoNothing, Menu_StartStep8Idle1, Menu_StartStep8Idle2, Menu_StartStep8Idle3};
 static u8 s_gap_801EC588[4] = {
     0x0A, 0x0B, 0x00, 0x00,
 };
@@ -812,7 +812,7 @@ MenuItemCallback    g_MenuItemUseHandlers[34]    = {Menu_Item_CannotUse,
                                                     Menu_Item_RestoreHP240Party,
                                                     Item_CurePoisonParty,
                                                     Menu_Item_RestoreAP40,
-                                                    Menu_Item_RestoreAP5_801E8B38,
+                                                    Menu_Item_RestoreAP5Alt,
                                                     Menu_Item_RestoreHP5,
                                                     Menu_Item_UseFaerieTiara,
                                                     Menu_Item_SetDesertReserve};

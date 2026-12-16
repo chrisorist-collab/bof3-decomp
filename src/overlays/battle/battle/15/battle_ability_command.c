@@ -248,7 +248,7 @@ MATCH static void Battle_SetCommandId(void) {
         g_BattleActorTurn->command.target = Battle_TargetNext(3);
         g_Battle.ui_mode                  = 1u;
     } else {
-        if (Battle_ReturnTrue_80097EB8() != 0u) {
+        if (Battle_AbilityAllowsAnyTarget() != 0u) {
             g_BattleActorTurn->command.target = 0u;
         } else {
             g_BattleActorTurn->command.target = Battle_TargetNext(0);
@@ -326,7 +326,7 @@ MATCH static void Battle_SelectAbilityPartyTarget(void) {
         return;
     }
     if ((trigger & PADLright) != 0) {
-        if (Battle_ReturnTrue_80097EB8() != 0u) {
+        if (Battle_AbilityAllowsAnyTarget() != 0u) {
             g_BattleActorTurn->command.target =
                 Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1));
         } else {
@@ -336,7 +336,7 @@ MATCH static void Battle_SelectAbilityPartyTarget(void) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
     if ((trigger & PADLleft) != 0) {
-        if (Battle_ReturnTrue_80097EB8() != 0u) {
+        if (Battle_AbilityAllowsAnyTarget() != 0u) {
             g_BattleActorTurn->command.target =
                 Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1));
         } else {
@@ -418,7 +418,7 @@ MATCH static void Battle_ToggleAbilityTargetSide(void) {
 }
 
 /* func_80097EB8 */
-MATCH u8 Battle_ReturnTrue_80097EB8(void) {
+MATCH u8 Battle_AbilityAllowsAnyTarget(void) {
     return true;
 }
 

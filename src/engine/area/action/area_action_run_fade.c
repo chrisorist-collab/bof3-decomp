@@ -2,7 +2,7 @@
 #include "engine/game/00/game_00.h"
 
 /* func_801AD69C */
-MATCH void AreaAction_None_801AD69C(void) {
+MATCH void AreaAction_ClearPending(void) {
     Actor* work;
 
     work = (Actor*)GAME_WORK_AREA_PTR;

@@ -42,7 +42,7 @@ Menu_ApplyEquipment = { addr = 0x801D1E8C, type = "func", source = "Applies the 
 Menu_BateSetEquipability = { addr = 0x801D1FA0, type = "func", source = "sets the can-equip flag and the trial equipment" }
 Menu_RunBateStep3 = { addr = 0x801D2070, type = "func", source = "step 3 of g_MenuBateStepHandlers: runs the g_MenuBateStep3StepHandlers step the sub-step byte selects" }
 Menu_RunBateStep3Sub0 = { addr = 0x801D20AC, type = "func", source = "dispatches g_MenuBateStep3Sub0StepHandlers" }
-Menu_StartFadeIn_801D20E8 = { addr = 0x801D20E8, type = "func", source = "same body as emi/etc/bate/00@0x801D0EB0 Menu_StartFadeIn" }
+Menu_BateStartFadeIn = { addr = 0x801D20E8, type = "func", source = "same body as emi/etc/bate/00@0x801D0EB0 Menu_StartFadeIn" }
 Menu_BateStatsOpen = { addr = 0x801D211C, type = "func", source = "draws the stat window and resets the gain counters" }
 Menu_BateStatsCount = { addr = 0x801D2190, type = "func", source = "raises the shown stat counters by their rate" }
 Menu_BateStatsEnd = { addr = 0x801D2298, type = "func", source = "resets the steps when the fade thread ends" }

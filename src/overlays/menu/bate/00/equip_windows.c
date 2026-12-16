@@ -365,7 +365,7 @@ MATCH void Menu_RunBateStep3Sub0(void) {
 }
 
 /* func_801D20E8 */
-MATCH void Menu_StartFadeIn_801D20E8(void) {
+MATCH void Menu_BateStartFadeIn(void) {
     u8* count;
 
     UI_ModeSet(UI_MODE_FAST_FADE_IN);

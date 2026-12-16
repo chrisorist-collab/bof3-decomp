@@ -661,7 +661,7 @@ MATCH void Battle_UpdatePanelMode(void) {
 }
 
 /* func_800B20CC */
-MATCH static void Battle_DoNothing_800B20CC(void) {
+MATCH static void Battle_MenuPanelIdle(void) {
 }
 
 /* func_800B20D4 */
@@ -723,7 +723,7 @@ MATCH static void Battle_UpdateAbilityListPanel(void) {
 }
 
 /* func_800B22AC */
-MATCH static void Battle_PanelSlideOutOption_800B22AC(void) {
+MATCH static void Battle_AbilityListPanelSlideOut(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
@@ -760,7 +760,7 @@ MATCH static void Battle_PanelSlideOutMenu(void) {
 
 /* Menu step that sets the cursor x position. */
 /* func_800B23F8 */
-MATCH static void Menu_SetPosX_800B23F8(void) {
+MATCH static void Battle_EquipComparePanelSlideToX(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, 17);
 }
 
@@ -797,7 +797,7 @@ MATCH static void Battle_EquipChoicePanelSlideIn(void) {
 }
 
 /* func_800B250C */
-MATCH static void Battle_PanelSlideOutOption_800B250C(void) {
+MATCH static void Battle_EquipChoicePanelSlideOut(void) {
     MENU_ADVANCE_PANEL(pos.vx, MENU_PANEL_STEP_X, SCREEN_WIDTH);
 }
 
@@ -1448,33 +1448,33 @@ SpriteRunPart s_BattlePanelValueRun[14] = {
     {15, 0, 3             },
     {0,  0, SPRITE_RUN_END},
 };
-static u8 s_gap_800B6E06_0                         = 0x00;
-static u8 s_gap_800B6E06_1                         = 0x00;
+static u8 s_gap_800B6E06_0                        = 0x00;
+static u8 s_gap_800B6E06_1                        = 0x00;
 /* D_800B6E08 */
-Callback  g_BattlePanelModeHandlers[6]             = {UI_CursorDrawPanel,
-                                                      Battle_DrawInventoryPanel,
-                                                      Battle_UpdateAbilityListPanel,
-                                                      Battle_UpdateEquipComparePanel,
-                                                      Battle_UpdateEquipChoicePanel,
-                                                      Battle_RunUseEquipPanel};
+Callback  g_BattlePanelModeHandlers[6]            = {UI_CursorDrawPanel,
+                                                     Battle_DrawInventoryPanel,
+                                                     Battle_UpdateAbilityListPanel,
+                                                     Battle_UpdateEquipComparePanel,
+                                                     Battle_UpdateEquipChoicePanel,
+                                                     Battle_RunUseEquipPanel};
 /* D_800B6E20 */
-Callback  g_BattleInventoryPanelStepHandlers[5]    = {Battle_DoNothing_800B20CC, Battle_PanelSlideLeft,
-                                                      Battle_InventoryPanelSlideRight, Battle_InventoryPanelSlideSettle,
-                                                      Battle_PanelSlideOutOption};
+Callback  g_BattleInventoryPanelStepHandlers[5]   = {Battle_MenuPanelIdle, Battle_PanelSlideLeft,
+                                                     Battle_InventoryPanelSlideRight, Battle_InventoryPanelSlideSettle,
+                                                     Battle_PanelSlideOutOption};
 /* D_800B6E34 */
-Callback  g_BattleAbilityListPanelStepHandlers[3]  = {Battle_DoNothing_800B20CC, Battle_PanelSlideOutOption_800B22AC,
-                                                      Battle_AbilityListPanelSlideIn};
+Callback  g_BattleAbilityListPanelStepHandlers[3] = {Battle_MenuPanelIdle, Battle_AbilityListPanelSlideOut,
+                                                     Battle_AbilityListPanelSlideIn};
 /* D_800B6E40 */
-Callback  g_BattleEquipComparePanelStepHandlers[4] = {Battle_DoNothing_800B20CC, Battle_PanelSlideOutMenu,
-                                                      Menu_SetPosX_800B23F8, Battle_EquipComparePanelSlideIn};
+Callback g_BattleEquipComparePanelStepHandlers[4] = {Battle_MenuPanelIdle, Battle_PanelSlideOutMenu,
+                                                     Battle_EquipComparePanelSlideToX, Battle_EquipComparePanelSlideIn};
 /* D_800B6E50 */
-Callback  g_BattleEquipChoicePanelStepHandlers[4]  = {Battle_DoNothing_800B20CC, Battle_EquipChoicePanelSlideIn,
-                                                      Battle_PanelSlideOutOption_800B250C, UI_PanelSlideLeft};
-static u8 s_BattleInvTitleItem[8]                  = "ITEM";
-static u8 s_BattleInvTitleWeapon[8]                = "WEAPON";
-static u8 s_BattleInvTitleArmor[8]                 = "ARMOR";
-static u8 s_BattleInvTitleOption[8]                = "OPTION";
-static u8 s_BattleInvTitleVital[8]                 = "VITAL";
+Callback g_BattleEquipChoicePanelStepHandlers[4]  = {Battle_MenuPanelIdle, Battle_EquipChoicePanelSlideIn,
+                                                     Battle_EquipChoicePanelSlideOut, UI_PanelSlideLeft};
+static u8 s_BattleInvTitleItem[8]                 = "ITEM";
+static u8 s_BattleInvTitleWeapon[8]               = "WEAPON";
+static u8 s_BattleInvTitleArmor[8]                = "ARMOR";
+static u8 s_BattleInvTitleOption[8]               = "OPTION";
+static u8 s_BattleInvTitleVital[8]                = "VITAL";
 /* D_800B6E88 */
 u8*       g_MenuInventoryTitles[ITEM_CATEGORY_COUNT] = {
     s_BattleInvTitleItem, s_BattleInvTitleWeapon, s_BattleInvTitleArmor, s_BattleInvTitleOption, s_BattleInvTitleVital,

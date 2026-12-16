@@ -731,13 +731,13 @@ void        Battle_QueueEvent(u8 event_type, u8 event_value, u8 group, u8 timer,
 /* func_801DE60C */
 void        Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group, u8 timer, u8* payload);
 /* func_801DE690 */
-void        Battle_DoNothing_801DE690(void);
+void        Battle_EventNoOp(void);
 /* func_801DE698 */
 extern void Battle_RunMessageEvent(void);
 /* func_801DE754 */
 extern void Battle_RunBannerEvent(void);
 /* func_801DE7FC */
-void        Battle_DoNothing_801DE7FC(void);
+void        Battle_EventEndNoOp(void);
 /* func_801DE804 */
 void        Battle_ClearEventSlots(void);
 /* func_801DE8C0 */
@@ -822,12 +822,12 @@ extern void Battle_PartyWaitAnimNextStep(void);
 /* func_801E1A14 */
 extern void Battle_PartyPayCommandAP(void);
 /* func_801E1ADC */
-extern void Battle_PartyDoNothing_801E1ADC(void);
+extern void Battle_PartyActionIdle(void);
 /* func_801E1AE4 */
 extern void Battle_PartyStepAnim(void);
 extern void Battle_PartySetBlocked(void);
 /* func_801E1B5C */
-extern void Battle_PartyDoNothing_801E1B5C(void);
+extern void Battle_PartyModeIdle(void);
 /* func_801E1B64 */
 void        Battle_PartyRunMode10(void);
 /* func_801E1BA8 */
@@ -931,7 +931,7 @@ void        Battle_EndDesertDefeat(void);
 /* func_801E5824 */
 void        Battle_UpdateEffects(void);
 /* func_801E5AEC */
-extern void Battle_DoNothing_801E5AEC(void);
+extern void Battle_EffectIdle(void);
 /* Battle_RunBattlerEffect */
 void        Battle_RunBattlerEffect(void);
 /* Battle_RunMagicEffect */
@@ -1032,7 +1032,7 @@ void        Battle_DrawCommandLabelPanel(void);
 /* func_801E94D0 */
 extern void Battle_UpdateEventMessagePanel(void);
 /* func_801E9530 */
-extern void Battle_DoNothing_801E9530(void);
+extern void Battle_EventMessageIdle(void);
 /* func_801E9538 */
 extern void Battle_DrawEventPanelMessage(void);
 /* func_801E960C */
@@ -1064,7 +1064,7 @@ void Battle_UpdateEventPanel(void);
 /* func_801EA728 */
 extern void        Battle_SlideInEventPanel(void);
 /* func_801EA76C */
-extern void        Battle_DoNothing_801EA76C(void);
+extern void        Battle_EventPanelHold(void);
 /* func_801EA774 */
 extern void        Battle_SlideOutEventPanel(void);
 /* func_801EA7DC */

@@ -1,7 +1,7 @@
 ["emi/battle/battle/03"]
 Battle_UpdateAttackCommand = { addr = 0x80096A74, type = "func", alias = true, source = "Defined in battle/battle/15; Runs the Attack command: calls the step its ui_step selects. Entry 0 of the battle command sub-steps." }
 Battle_UpdateAbilityCommand = { addr = 0x80096F00, type = "func", alias = true, source = "Defined in battle/battle/15; Runs the Ability command: calls the step its ui_step selects. Entry 1 of the battle command sub-steps." }
-Battle_ReturnTrue_80097EB8 = { addr = 0x80097EB8, type = "func", source = "Defined in a sibling battle image; called from here." }
+Battle_AbilityAllowsAnyTarget = { addr = 0x80097EB8, type = "func", source = "Defined in a sibling battle image; called from here." }
 Battle_UpdateExamineCommand = { addr = 0x800980A8, type = "func", alias = true, source = "Defined in battle/battle/15; Runs the Examine command: calls the step its ui_step selects. Entry 3 of the battle command sub-steps." }
 Battle_UpdateItemCommand = { addr = 0x8009834C, type = "func", alias = true, source = "Defined in battle/battle/15; Runs the Item command: calls the step its ui_step selects. Entry 2 of the battle command sub-steps." }
 Battle_ReturnTrue = { addr = 0x8009AF7C, type = "func", source = "Defined in a sibling battle image; called from here." }
@@ -271,10 +271,10 @@ Battle_StartBattlerGhosts = { addr = 0x801DE1D4, type = "func", source = "copies
 Battle_UpdateEvents = { addr = 0x801DE43C, type = "func", source = "Clears g_BattleEventFlags, then over two passes (group 0, then 1) walks the 8 twelve-byte g_BattleEventSlots and calls handlers[unk_01] for each slot whose unk_00 is set, unk_03 equals the pass and whose unk_01 bit is clear in g_BattleEventFlags, after storing the slot index in the scratchpad." }
 Battle_QueueEvent = { addr = 0x801DE560, type = "func", source = "takes the event type, value, group, timer and payload and appends them to g_BattleEventSlots" }
 Battle_SetSlotEvent = { addr = 0x801DE60C, type = "func", source = "battle routine; role read from the body and its callers" }
-Battle_DoNothing_801DE690 = { addr = 0x801DE690, type = "func", source = "empty" }
+Battle_EventNoOp = { addr = 0x801DE690, type = "func", source = "empty" }
 Battle_RunMessageEvent = { addr = 0x801DE698, type = "func", source = "Ticks an active battle event-panel message timer and clears state on expiry." }
 Battle_RunBannerEvent = { addr = 0x801DE754, type = "func", source = "Ticks an active battle top-banner message timer and dismisses the banner on expiry." }
-Battle_DoNothing_801DE7FC = { addr = 0x801DE7FC, type = "func", source = "empty" }
+Battle_EventEndNoOp = { addr = 0x801DE7FC, type = "func", source = "empty" }
 Battle_ClearEventSlots = { addr = 0x801DE804, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_IsEventIdle = { addr = 0x801DE858, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_AddMessage = { addr = 0x801DE8C0, type = "func", source = "Appends a record to the battle selection ring." }
@@ -335,11 +335,11 @@ Battle_PartyAdvanceMode = { addr = 0x801E1938, type = "func", source = "after th
 Battle_PartyRunAction = { addr = 0x801E1990, type = "func", source = "dispatches the mode 8 table by header.step" }
 Battle_PartyWaitAnimNextStep = { addr = 0x801E19DC, type = "func", source = "anim wait then step + 1" }
 Battle_PartyPayCommandAP = { addr = 0x801E1A14, type = "func", source = "an ability command spends unk_E8 AP and the command is cleared" }
-Battle_PartyDoNothing_801E1ADC = { addr = 0x801E1ADC, type = "func", source = "empty; step 2 of the mode 8 routines" }
+Battle_PartyActionIdle = { addr = 0x801E1ADC, type = "func", source = "empty; step 2 of the mode 8 routines" }
 Battle_PartyStepAnim = { addr = 0x801E1AE4, type = "func", source = "calls Battle_StepActorAnim" }
 Battle_PartySetBlocked = { addr = 0x801E1B04, type = "func", source = "stores whether the party member is blocked in the tick" }
 Battle_PartyResetWhenEffectPlaying = { addr = 0x801E1B2C, type = "func", source = "effect-playing flag set: resets to mode 2" }
-Battle_PartyDoNothing_801E1B5C = { addr = 0x801E1B5C, type = "func", source = "empty; slot 9 of g_BattlePartyModeHandlers" }
+Battle_PartyModeIdle = { addr = 0x801E1B5C, type = "func", source = "empty; slot 9 of g_BattlePartyModeHandlers" }
 Battle_PartyRunMode10 = { addr = 0x801E1B64, type = "func", source = "dispatches the mode 10 table by header.step" }
 Battle_PartySpawnBattlerEffect = { addr = 0x801E1BA8, type = "func", source = "Spawns a battler mode-5 effect at the party member's character offset." }
 Battle_PartyEnterMode2 = { addr = 0x801E1C58, type = "func", source = "sets mode 2 step 0" }
@@ -431,7 +431,7 @@ Battle_UpdateEffects = { addr = 0x801E5824, type = "func", source = "Runs active
 Battle_AllocEffect = { addr = 0x801E590C, type = "func", source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "clears every timer, state and flag byte of the shared BattleEffect work record (0x00-0x06, 0x48, 0x5D-0x5F); every effect countdown calls it first" }
 Battle_ClearEffectSlots = { addr = 0x801E5A38, type = "func", source = "battle routine; role read from the body and its callers" }
-Battle_DoNothing_801E5AEC = { addr = 0x801E5AEC, type = "func", source = "empty" }
+Battle_EffectIdle = { addr = 0x801E5AEC, type = "func", source = "empty" }
 Battle_RunBattlerEffect = { addr = 0x801E5AF4, type = "func", source = "Runs the battler effect handler the slot's step index selects." }
 Battle_RunMagicEffect = { addr = 0x801E5B8C, type = "func", source = "Runs the magic effect handler the slot's step index selects." }
 Battle_RunBossEffect = { addr = 0x801E5C1C, type = "func", source = "Runs the boss effect handler the slot's step index selects." }
@@ -494,7 +494,7 @@ Battle_AnimatePanels = { addr = 0x801E9390, type = "func", source = "Menu panel 
 Battle_UpdateCommandLabelPanel = { addr = 0x801E943C, type = "func", source = "Dispatches the active step of the battle command label panel." }
 Battle_DrawCommandLabelPanel = { addr = 0x801E949C, type = "func", source = "Draws the selected battle command label while the command menu is visible." }
 Battle_UpdateEventMessagePanel = { addr = 0x801E94D0, type = "func", source = "Dispatches the active step of the battle event message panel." }
-Battle_DoNothing_801E9530 = { addr = 0x801E9530, type = "func", source = "empty" }
+Battle_EventMessageIdle = { addr = 0x801E9530, type = "func", source = "empty" }
 Battle_DrawEventPanelMessage = { addr = 0x801E9538, type = "func", source = "draws the event slot payload text over its panel frame using the character count" }
 Battle_UpdateEnemyPanel = { addr = 0x801E960C, type = "func", source = "Updates the battle menu panel." }
 Battle_StartEnemyPanel = { addr = 0x801E97A8, type = "func", source = "Enemy panel state 0: sets the gauge from the selected enemy's HP." }
@@ -512,7 +512,7 @@ Battle_DrainGaugeBar = { addr = 0x801EA530, type = "func", source = "Decrements 
 Battle_FillGaugeBar = { addr = 0x801EA59C, type = "func", source = "Increments a battle gauge bar toward its scaled target width each frame." }
 Battle_UpdateEventPanel = { addr = 0x801EA650, type = "func", source = "Event panel mode: runs the state step and draws the queued event's text." }
 Battle_SlideInEventPanel = { addr = 0x801EA728, type = "func", source = "Event panel state 0: slides the panel down to y 0x12." }
-Battle_DoNothing_801EA76C = { addr = 0x801EA76C, type = "func", source = "empty" }
+Battle_EventPanelHold = { addr = 0x801EA76C, type = "func", source = "empty" }
 Battle_SlideOutEventPanel = { addr = 0x801EA774, type = "func", source = "Event panel state 2: slides the panel up, then clears the event flag and closes it." }
 Battle_UpdateMessagePanel = { addr = 0x801EA7DC, type = "func", source = "Message panel mode: runs the state step." }
 Battle_WaitMessage = { addr = 0x801EA848, type = "func", source = "Message panel state 0: waits for a queued message." }

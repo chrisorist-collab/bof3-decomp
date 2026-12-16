@@ -22,22 +22,22 @@ static void Battle_AccessionIconStart(void);
 static void Battle_AccessionIconRun(void);
 static void Battle_AccessionIconIdle(void);
 static void Battle_AccessionIconFocus(void);
-static void Battle_EndEffect_800AD9AC(void);
+static void Battle_AccessionIconEnd(void);
 static void Battle_GeneListIconStart(void);
 static void Battle_GeneListIconRun(void);
-static void Battle_EndEffect_800ADCA4(void);
+static void Battle_GeneListIconEnd(void);
 
 /* D_80096994 */
 BattleEffectStepHandlers g_BattleGeneIconStepHandlers = {Battle_GeneIconStart, Battle_GeneIconRun, Battle_EndEffect};
 /* D_800969A0 */
 BattleEffectStepHandlers g_BattleAccessionIconStepHandlers   = {Battle_AccessionIconStart, Battle_AccessionIconRun,
-                                                                Battle_EndEffect_800AD9AC};
+                                                                Battle_AccessionIconEnd};
 /* D_800969AC */
 BattleEffectStepHandlers g_BattleGeneListIconStepHandlers    = {Battle_GeneListIconStart, Battle_GeneListIconRun,
-                                                                Battle_EndEffect_800ADCA4};
+                                                                Battle_GeneListIconEnd};
 /* D_800969B8 */
 BattleEffectStepHandlers g_BattleCommandGridIconStepHandlers = {
-    Battle_CommandGridIconStart, Battle_CommandGridIconUpdate, Battle_EndEffect_800ADF9C};
+    Battle_CommandGridIconStart, Battle_CommandGridIconUpdate, Battle_CommandGridIconEnd};
 /* D_800969C4 */
 BattleSelectionEffectModeHandlers g_BattleSelectionEffectModeHandlers[BATTLE_SELECTION_EFFECT_GROUP_COUNT] = {
     {{Battle_StatPopupStart, Battle_StatPopupRise, Battle_StatPopupBounce, Battle_StatPopupHold}},
@@ -286,7 +286,7 @@ MATCH static void Battle_AccessionIconFocus(void) {
 }
 
 /* func_800AD9AC */
-MATCH static void Battle_EndEffect_800AD9AC(void) {
+MATCH static void Battle_AccessionIconEnd(void) {
     Effect_Reset();
 }
 
@@ -368,7 +368,7 @@ MATCH static void Battle_GeneListIconRun(void) {
 }
 
 /* func_800ADCA4 */
-MATCH static void Battle_EndEffect_800ADCA4(void) {
+MATCH static void Battle_GeneListIconEnd(void) {
     Effect_Reset();
 }
 

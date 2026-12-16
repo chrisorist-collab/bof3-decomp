@@ -30,8 +30,7 @@ DamageSpread g_BattleDamageSpread = {
 /* 0x801D0C84 */
 /* D_801D0C84 */
 StepHandlers5 g_BattleEvents = {
-    Battle_DoNothing_801DE690, Battle_RunMessageEvent,    Battle_RunBannerEvent,
-    Battle_DoNothing_801DE690, Battle_DoNothing_801DE7FC,
+    Battle_EventNoOp, Battle_RunMessageEvent, Battle_RunBannerEvent, Battle_EventNoOp, Battle_EventEndNoOp,
 };
 
 /* D_801D0C98 */

@@ -3,7 +3,7 @@
 
 static void Menu_OpenFormation();
 static void Menu_OpenPartyChange(u16 buttons);
-static void Menu_SwapBytes_801DAC08(u8* first, u8* second);
+static void Menu_SwapPartyBytes(u8* first, u8* second);
 static u8   Menu_SwapPartyMembers(void);
 static void Menu_StartCloseFormationPanels(void);
 
@@ -201,8 +201,8 @@ MATCH void Menu_UpdateFormation(void) {
             g_FormationPickRow    = g_FormationCursorRow;
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-            Menu_SwapBytes_801DAC08(&g_SaveData.party.order[PARTY_ORDER_BATTLE][g_FormationCursorRow],
-                                    &g_SaveData.party.order[PARTY_ORDER_BATTLE][g_FormationPickRow]);
+            Menu_SwapPartyBytes(&g_SaveData.party.order[PARTY_ORDER_BATTLE][g_FormationCursorRow],
+                                &g_SaveData.party.order[PARTY_ORDER_BATTLE][g_FormationPickRow]);
             if (g_FormationCursorRow != g_FormationPickRow) {
                 D_801ED660 = g_FormationCursorRow;
                 D_801ED664 = g_FormationPickRow;
@@ -556,7 +556,7 @@ MATCH static void Menu_DrawWindowClutStrip(void) {
 }
 
 /* func_801DAC08 */
-MATCH static void Menu_SwapBytes_801DAC08(u8* first, u8* second) {
+MATCH static void Menu_SwapPartyBytes(u8* first, u8* second) {
     Menu_SwapEntries(first, second);
 }
 
@@ -703,8 +703,8 @@ MATCH static u8 Menu_SwapPartyMembers(void) {
             g_UIPanelTasks[(&g_MenuStateSlot2)[1] + 4].v.member.shaded =
                 g_UIPanelTasks[(&g_MenuStateSlot2)[5] + 4].v.member.shaded;
             g_UIPanelTasks[(&g_MenuStateSlot2)[5] + 4].v.member.shaded = temp;
-            Menu_SwapBytes_801DAC08(&g_SaveData.party.order[PARTY_ORDER_FIELD][(&g_MenuStateSlot2)[1]],
-                                    &g_SaveData.party.order[PARTY_ORDER_FIELD][(&g_MenuStateSlot2)[5]]);
+            Menu_SwapPartyBytes(&g_SaveData.party.order[PARTY_ORDER_FIELD][(&g_MenuStateSlot2)[1]],
+                                &g_SaveData.party.order[PARTY_ORDER_FIELD][(&g_MenuStateSlot2)[5]]);
             for (i = 0; i < 4; i++) {
                 temp                                           = s_SkillOrderCursors[(&g_MenuStateSlot2)[1]][i];
                 s_SkillOrderCursors[(&g_MenuStateSlot2)[1]][i] = s_SkillOrderCursors[(&g_MenuStateSlot2)[5]][i];
@@ -719,7 +719,7 @@ MATCH static u8 Menu_SwapPartyMembers(void) {
                 s_SkillOrderGroups[(&g_MenuStateSlot2)[5]][i] = temp;
             }
         } else {
-            Menu_SwapBytes_801DAC08(&D_801ED690[(&g_MenuStateSlot2)[1]], &D_801ED690[(&g_MenuStateSlot2)[5]]);
+            Menu_SwapPartyBytes(&D_801ED690[(&g_MenuStateSlot2)[1]], &D_801ED690[(&g_MenuStateSlot2)[5]]);
         }
         return 0xFF;
     }
@@ -784,15 +784,15 @@ MATCH void Menu_DoNothing(void) {
 }
 
 /* func_801DB594 */
-MATCH void Menu_DoNothing_801DB594(void) {
+MATCH void Menu_StartStep8Idle1(void) {
 }
 
 /* func_801DB59C */
-MATCH void Menu_DoNothing_801DB59C(void) {
+MATCH void Menu_StartStep8Idle2(void) {
 }
 
 /* func_801DB5A4 */
-MATCH void Menu_DoNothing_801DB5A4(void) {
+MATCH void Menu_StartStep8Idle3(void) {
 }
 
 /* func_801DB5AC */

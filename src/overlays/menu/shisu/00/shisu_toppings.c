@@ -112,7 +112,7 @@ MATCH void Shisu_UpdateTopping(void) {
 }
 
 /* func_801D2DE4 */
-MATCH void Menu_DoNothing_801D2DE4(void) {
+MATCH void Shisu_ToppingIdle(void) {
 }
 
 /* func_801D2DEC */
@@ -176,7 +176,7 @@ MATCH void Menu_UpdateShisuTask(void) {
 }
 
 /* func_801D2FE0 */
-MATCH void Menu_DoNothing_801D2FE0(void) {
+MATCH void Shisu_TaskPanelIdle(void) {
 }
 
 /* func_801D2FE8 */

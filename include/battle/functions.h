@@ -8,7 +8,7 @@
 /* The battle overlays' functions that the battle, bmagic and boss images call, in address order. */
 
 /* func_80097EB8 */
-u8          Battle_ReturnTrue_80097EB8(void);
+u8          Battle_AbilityAllowsAnyTarget(void);
 /* func_8009AF7C */
 u8          Battle_ReturnTrue(void);
 /* func_800A4458 */

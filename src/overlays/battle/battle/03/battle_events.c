@@ -63,7 +63,7 @@ MATCH void Battle_SetSlotEvent(u32 slot, u8 event_type, u8 event_value, u8 group
 }
 
 /* func_801DE690 */
-MATCH void Battle_DoNothing_801DE690(void) {
+MATCH void Battle_EventNoOp(void) {
 }
 
 /* func_801DE698 */
@@ -113,7 +113,7 @@ MATCH void Battle_RunBannerEvent(void) {
 }
 
 /* func_801DE7FC */
-MATCH void Battle_DoNothing_801DE7FC(void) {
+MATCH void Battle_EventEndNoOp(void) {
 }
 
 /* func_801DE804 */

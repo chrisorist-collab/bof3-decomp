@@ -154,7 +154,7 @@ MATCH void Menu_UpdateAbilityStockSort(s32 cursor_row) {
 }
 
 /* func_801E1BB8 */
-MATCH static void Menu_SwapBytes_801E1BB8(u8* first, u8* second) {
+MATCH static void Shop_SwapSkillBytes(u8* first, u8* second) {
     Menu_SwapEntries(first, second);
 }
 
@@ -168,7 +168,7 @@ MATCH void Menu_PackAbilityStock(void) {
         abilities = g_SaveData.ability_stock;
         for (j = 0; j < ABILITY_STOCK_SLOT_COUNT - 1 - i; j++) {
             if (*abilities == 0 && *(abilities + 1) != 0) {
-                Menu_SwapBytes_801E1BB8(abilities, abilities + 1);
+                Shop_SwapSkillBytes(abilities, abilities + 1);
             }
             abilities++;
         }
@@ -193,7 +193,7 @@ MATCH void Menu_SortAbilityStockByCostDescending(void) {
             if (current != 0) {
                 nxt = *(abilities + 1);
                 if ((nxt != 0) && (g_Abilities[current].cost < g_Abilities[nxt].cost)) {
-                    Menu_SwapBytes_801E1BB8(abilities, abilities + 1);
+                    Shop_SwapSkillBytes(abilities, abilities + 1);
                 }
             }
             abilities++;
@@ -217,7 +217,7 @@ MATCH void Menu_SortAbilityStockByCostAscending(void) {
             current = *abilities;
             if ((current != 0) && (*(abilities + 1) != 0) &&
                 (g_Abilities[current].cost > g_Abilities[*(abilities + 1)].cost)) {
-                Menu_SwapBytes_801E1BB8(abilities, abilities + 1);
+                Shop_SwapSkillBytes(abilities, abilities + 1);
             }
             abilities++;
         }
