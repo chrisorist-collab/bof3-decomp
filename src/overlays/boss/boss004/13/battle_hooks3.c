@@ -15,20 +15,7 @@ MATCH static u8 Boss_RunMinerForemanEvent(u32 mode) {
 }
 
 /* func_800C2524 */
-MATCH static void Boss_ChooseMinerForemanEnding(void) {
-    if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {
-        g_Game.battle_order = 7;
-        g_Battle.outcome.options |= BATTLE_OPT_RUN_SCENE_PARTY;
-        Battle_EndToArea();
-        g_ScenarioState.sub_step = 0x32;
-    } else {
-        u8* step;
-
-        step = &g_ScenarioState.sub_step;
-        (*step)++;
-        Battle_EndToArea();
-    }
-}
+MATCH static void Boss_ChooseMinerForemanEnding(void){BOSS_CHOOSE_MINER_ENDING()}
 
 /* func_800C25A4 */
 MATCH static void Boss_EndMinerForemanBattle(void) {

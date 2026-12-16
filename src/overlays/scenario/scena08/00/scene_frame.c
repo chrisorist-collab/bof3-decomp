@@ -71,14 +71,18 @@ MATCH void Scene_SparkleGrow(void) {
     SCENA08_SPARKLE_STEP(count, timer, 0x96);
 }
 
-/* func_801F7200 */
-MATCH void Scene_SparkleWait(void) {
+static inline void Scene_StepSparkleWait(void) {
     Scene_StepRippleOrb();
     SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);
     if (g_ScriptVars[0] == 0xB) {
         SELF(Actor)->frame_cells = 32;
         SELF(Actor)->header.mode += 1;
     }
+}
+
+/* func_801F7200 */
+MATCH void Scene_SparkleWait(void) {
+    Scene_StepSparkleWait();
 }
 
 /* func_801F7268 */
@@ -143,12 +147,7 @@ MATCH void Scene_SmallSparkleGrow(void) {
 
 /* func_801F757C */
 MATCH void Scene_SmallSparkleWait(void) {
-    Scene_StepRippleOrb();
-    SELF(Actor)->script_pc += RANDOM_MASK(BYTE_MASK);
-    if (g_ScriptVars[0] == 0xB) {
-        SELF(Actor)->frame_cells = 32;
-        SELF(Actor)->header.mode += 1;
-    }
+    Scene_StepSparkleWait();
 }
 
 /* Draws the sprite at its projected position, advances the animation, and ends the effect when its frame timer runs out. */

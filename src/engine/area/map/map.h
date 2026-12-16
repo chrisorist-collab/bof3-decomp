@@ -249,6 +249,19 @@ void Area_StepPartyActors(void);
     (ox) = ((ox) - 0x80) << 7;                               \
     (oy) = ((oy) - 0x80) << 7
 
+/* Decrement the actor timer and run Actor_MovementUpdate until it reaches zero, then invoke on_expire. */
+static inline void Area_StepActorTimer(Actor* work, Callback on_expire) {
+    u8 timer;
+
+    timer = work->timer;
+    if (timer == 0) {
+        on_expire();
+        return;
+    }
+    work->timer = timer - 1;
+    Actor_MovementUpdate();
+}
+
 /* func_80167910 */
 void       Area_DrawIndicator(void);
 extern s32 Area_CellAllocPrimSlot(void);

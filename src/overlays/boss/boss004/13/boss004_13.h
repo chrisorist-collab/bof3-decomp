@@ -65,4 +65,20 @@ extern u8  g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT];
     }                                                                                                  \
     return 0
 
+/* Routes a miner-boss defeat back to scenario sub-step 0x32, or advances sub-step on victory.
+ * Kept as a bare macro: both static inline and do/while(0) add 4 bytes of branch code under GCC 2.7.2. */
+#define BOSS_CHOOSE_MINER_ENDING()                              \
+    if (g_Battle.outcome.result & BATTLE_RESULT_DEFEAT) {       \
+        g_Game.battle_order = 7;                                \
+        g_Battle.outcome.options |= BATTLE_OPT_RUN_SCENE_PARTY; \
+        Battle_EndToArea();                                     \
+        g_ScenarioState.sub_step = 0x32;                        \
+    } else {                                                    \
+        u8* step;                                               \
+                                                                \
+        step = &g_ScenarioState.sub_step;                       \
+        (*step)++;                                              \
+        Battle_EndToArea();                                     \
+    }
+
 #endif

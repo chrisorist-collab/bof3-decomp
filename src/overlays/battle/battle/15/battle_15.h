@@ -8,8 +8,8 @@
 
 /* Struct & fake-alias padding / unknown spans */
 #define BATTLE_STAT_DISPLAY_PAD_13_BYTES      5
-#define BATTLE_TARGET_SELECTION_UNK_01_BYTES  0x0B
-#define BATTLE_SELECTION_STATE_UNK_01_BYTES   0xA3
+#define BATTLE_TARGET_SELECTION_PAD_01_BYTES  0x0B
+#define BATTLE_SELECTION_STATE_PAD_01_BYTES   0xA3
 #define BATTLE_PANEL_EQUIP_PAD_26_BYTES       2
 #define BATTLE_PANEL_GEOMETRY_PAD_00_BYTES    0x0A
 #define BATTLE_PANEL_GEOMETRY_PAD_0B_BYTES    0x23
@@ -264,7 +264,7 @@ ASSERT_SIZE(BattleGeneSlotState, 0x02);
  * Evidence: tasks/types-all/decl-census.tsv, tasks/types-all/inventory.tsv. */
 typedef struct BattleTargetSelection {
     u8   sel;
-    u8   unk_01[BATTLE_TARGET_SELECTION_UNK_01_BYTES];
+    u8   pad_01[BATTLE_TARGET_SELECTION_PAD_01_BYTES];
     s16* record;
 } BattleTargetSelection;
 
@@ -376,7 +376,7 @@ typedef enum BattleEventTrigger {
  * the Enemy record. The address view of the cell that Enemy.ai covers; retail addresses it as a constant. */
 typedef struct BattleEnemyEvents {
     BattleEventPacket packets[ENEMY_AI_COUNT];
-    u8                unk_40[ENEMY_STRIDE - ENEMY_AI_COUNT * sizeof(BattleEventPacket)];
+    u8                pad_40[ENEMY_STRIDE - ENEMY_AI_COUNT * sizeof(BattleEventPacket)];
 } BattleEnemyEvents;
 
 ASSERT_SIZE(BattleEnemyEvents, ENEMY_STRIDE);
@@ -385,7 +385,7 @@ ASSERT_SIZE(BattleEnemyEvents, ENEMY_STRIDE);
 
 typedef struct BattleSelectionState {
     volatile u8 active_count; /* +0x00 */
-    volatile u8 unk_01[BATTLE_SELECTION_STATE_UNK_01_BYTES];
+    volatile u8 pad_01[BATTLE_SELECTION_STATE_PAD_01_BYTES];
     volatile u8 selection_index; /* +0xA4 */
 } BattleSelectionState;
 

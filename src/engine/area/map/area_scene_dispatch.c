@@ -132,20 +132,8 @@ MATCH void Area_SceneCameraUpdate(void) {
     g_AreaWalkFlags &= 0x1F;
 }
 
-#define AREA_SCENE_TIMER_EXPIRED Area_SceneReset
-
 /* Tick the scene timer and run Area_SceneReset when it expires, else the motion update. */
 /* func_80167800 */
 MATCH void Area_SceneStepTimer(void) {
-    Actor* work;
-    u8     timer;
-
-    work  = SELF(Actor);
-    timer = work->timer;
-    if (timer == 0) {
-        AREA_SCENE_TIMER_EXPIRED();
-        return;
-    }
-    work->timer = timer - 1;
-    Actor_MovementUpdate();
+    Area_StepActorTimer(SELF(Actor), Area_SceneReset);
 }

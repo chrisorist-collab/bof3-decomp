@@ -263,8 +263,7 @@ MATCH void Scene_Scenario15DissolveSpawnCopy(void) {
     SELF(Actor)->header.mode += 1;
 }
 
-/* func_801D23A0 */
-MATCH void Scene_Scenario15DissolveCapture(void) {
+static inline void Scene_Scenario15CaptureTrailImage(void) {
     u8     mode;
     RECT   rect;
     Actor* actor;
@@ -282,6 +281,11 @@ MATCH void Scene_Scenario15DissolveCapture(void) {
         SELF(Actor)->timer         = 0;
         SELF(Actor)->header.mode++;
     }
+}
+
+/* func_801D23A0 */
+MATCH void Scene_Scenario15DissolveCapture(void) {
+    Scene_Scenario15CaptureTrailImage();
 }
 
 /* func_801D2474 */
@@ -524,23 +528,7 @@ MATCH void Scene_Scenario15ReformSpawnCopy(void) {
 
 /* func_801D2FD8 */
 MATCH void Scene_Scenario15ReformCapture(void) {
-    u8     mode;
-    RECT   rect;
-    Actor* actor;
-
-    actor        = SELF(Actor);
-    mode         = actor->timer - 1;
-    actor->timer = mode;
-    if (!(mode & BYTE_MASK)) {
-        setRECT(&rect, 832, 256, g_Scenario15CaptureRects[g_Scenario15CaptureRectIndex].w,
-                g_Scenario15CaptureRects[g_Scenario15CaptureRectIndex].h);
-        StoreImage(&rect, (u32*)AREA_CAPTURE_IMAGE);
-        g_Scenario15CapturePixel   = AREA_CAPTURE_IMAGE;
-        g_Scenario15TrailDotCursor = SCENE_DOT_TRAIL;
-        g_Scenario15TrailDotCount  = 0;
-        SELF(Actor)->timer         = 0;
-        SELF(Actor)->header.mode++;
-    }
+    Scene_Scenario15CaptureTrailImage();
 }
 
 /* func_801D30AC */

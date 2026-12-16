@@ -358,6 +358,33 @@ static inline s32 Area_StepIntoTrigger(s32 x, s32 y, s32 first_row) {
         PORT((void)(part); (void)(step); g_ScriptVars[3] = (s8)((record) - (const Actor*)(base));)            \
     } while (0)
 
+/* Sets `switch_flag` in the 4-switch puzzle (flags 109..112) and sets completion flag 113 once all four are active. */
+#define AREA_SWITCH_PUZZLE_FIRST    109
+#define AREA_SWITCH_PUZZLE_END      113
+#define AREA_SWITCH_PUZZLE_COMPLETE 113
+
+static inline void Area_PressSwitchFlag(s32 switch_flag) {
+    s32 bit;
+
+    SYS_SetFlag(g_SaveData.scene_event_flags, switch_flag);
+    for (bit = AREA_SWITCH_PUZZLE_FIRST; bit < AREA_SWITCH_PUZZLE_END; bit++) {
+        if (SYS_TestFlag(g_SaveData.scene_event_flags, bit) == 0) {
+            return;
+        }
+    }
+    SYS_SetFlag(g_SaveData.scene_event_flags, AREA_SWITCH_PUZZLE_COMPLETE);
+}
+
+/* Selects a world-map marker actor's scene sprite record, resets tint/mirror/layer, and enters mode 1. */
+static inline void Area_SetupSceneSpriteActor(u32 scene_record) {
+    SELF(Actor)->active_flags = 0x80;
+    Area_SceneSelectRecord(scene_record);
+    SELF(Actor)->draw_layer = 5;
+    SELF(Actor)->mirror     = 0;
+    ACTOR_CLEAR_TINT();
+    SELF(Actor)->header.mode = 1;
+}
+
 void Area_DrawHUD(s16 x, s16 y);
 
 void Area_ClearWorkColumn(void);

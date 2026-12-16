@@ -31,12 +31,7 @@ MATCH void Area_RunCellTypeStep(void) {
 
 /* func_801F3064 */
 MATCH void Area_WorldMapMarkerInit(void) {
-    SELF(Actor)->active_flags = 0x80;
-    Area_SceneSelectRecord(0x1C7);
-    SELF(Actor)->draw_layer = 5;
-    SELF(Actor)->mirror     = 0;
-    ACTOR_CLEAR_TINT();
-    SELF(Actor)->header.mode = 1;
+    Area_SetupSceneSpriteActor(0x1C7);
 }
 
 /* Shared code, placed here for link order. */
