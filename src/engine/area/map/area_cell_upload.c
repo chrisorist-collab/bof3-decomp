@@ -1,6 +1,8 @@
 /* The area cell get, upload, bundle objects and primitive slots. */
 #include "engine/slus/slus.h"
 
+#define AREA_BUNDLE_RECORD_WORDS 3
+
 /* Maps panel coordinates px/py into the map bundle (x = g_AreaTileOriginX + px/2 + py, y = g_AreaTileOriginY + px/2 - py) and, strictly inside the bundle's size, reads the 16-bit cell and reports a non-zero one through out, else zeroes out. */
 /* func_801541C0 */
 MATCH void Area_CellGet(s32 px, s32 py, AreaCell* out) {
@@ -74,7 +76,7 @@ MATCH s32 Area_CellUpload(s32 column, s32 row, POLY_FT4* context, s32 slot) {
 }
 
 typedef union AreaBundleRecord {
-    u32 words[3];
+    u32 words[AREA_BUNDLE_RECORD_WORDS];
 
     struct {
         u16 tag;

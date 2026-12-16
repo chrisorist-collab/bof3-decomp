@@ -1,6 +1,8 @@
 /* The party cell walk and the fall through. */
 #include "engine/game/00/game_00.h"
 
+#define FALL_STEP_HEIGHT_SLOTS 2
+
 static void Party_CellWalkEnd(void);
 
 static void Party_PickFallFacing(void);
@@ -104,7 +106,7 @@ MATCH static void Party_CellWalkEnd(void) {
 
 /* func_801B8A9C */
 MATCH static void Party_PickFallFacing(void) {
-    s16 vals[2];
+    s16 vals[FALL_STEP_HEIGHT_SLOTS];
     u8  route;
     /* FAKE: retail keeps the direction counter in s2. */
     FAKE_REG(s32, count, "s2");

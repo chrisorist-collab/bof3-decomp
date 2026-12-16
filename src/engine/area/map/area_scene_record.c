@@ -1,6 +1,8 @@
 /* The scene record select. */
 #include "engine/slus/slus.h"
 
+#define SCENE_RECORD_PAD_BYTES 8
+
 /* Copies the matching eight-byte selection record into the active scratch work record, including its paired palette bytes; returns true when the table has no matching id. */
 /* FAKE: retail accesses the word at +0x70 whole; the member is the byte the entity rows use. */
 /* func_8014DD3C */
@@ -10,7 +12,7 @@ MATCH bool Area_SceneSelectRecord(s32 wanted_id) {
     u32 mask;
     u8* count_ptr;
     /* FAKE: empty frame allocation. */
-    u8  scratch[8];
+    u8  scratch[SCENE_RECORD_PAD_BYTES];
     s32 palette_offset;
     u8* unused;
     s32 count;

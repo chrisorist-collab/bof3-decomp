@@ -1,9 +1,11 @@
 #include "engine/slus/slus.h"
 
+#define CHAR_ARMOR_EQUIP_COUNT 3
+
 /* For each of the shield, helmet and armor ids. */
 /* func_801658DC */
 MATCH void Char_ApplyArmor(Character* character) {
-    u8     type_bytes[3];
+    u8     type_bytes[CHAR_ARMOR_EQUIP_COUNT];
     u8*    type;
     Stats* stats;
     u8     i;

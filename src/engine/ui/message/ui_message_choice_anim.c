@@ -1,5 +1,8 @@
 #include "engine/slus/slus.h"
 
+#define UI_MESSAGE_RAMP_STEP_COUNT  2
+#define UI_MESSAGE_SHIFT_STEP_COUNT 2
+
 enum {
     CHOICE_TIMER_DISABLED = 0xFFFF,
     CHOICE_RAMP_STEP      = 2,
@@ -12,7 +15,7 @@ enum {
 /* Runs the ramp handler that the choice step selects, then counts the choice timer down unless it is 0xFFFF. */
 /* func_80151A98 */
 MATCH void UI_MessageChoiceRampUpdate(void) {
-    Callback table[] = {UI_MessageChoiceRampBegin, UI_MessageChoiceRampStep};
+    Callback table[UI_MESSAGE_RAMP_STEP_COUNT] = {UI_MessageChoiceRampBegin, UI_MessageChoiceRampStep};
 
     table[g_UIMessageState.choice_step]();
     if (g_UIMessageState.choice_timer != CHOICE_TIMER_DISABLED) {
@@ -118,7 +121,7 @@ MATCH void UI_MessageChoiceBob(void) {
 /* Runs the shift handler that the choice step selects. */
 /* func_80151D3C */
 MATCH void UI_MessageChoiceShiftUpdate(void) {
-    Callback table[] = {UI_MessageChoiceShiftBegin, UI_MessageChoiceShiftStep};
+    Callback table[UI_MESSAGE_SHIFT_STEP_COUNT] = {UI_MessageChoiceShiftBegin, UI_MessageChoiceShiftStep};
 
     table[g_UIMessageState.choice_step]();
 }

@@ -31,7 +31,7 @@ const s8 g_SpriteCellRotations[SPRITE_CELL_ROTATION_COUNT] = {
 };
 
 /* D_8017F56C */
-const u16 s_DefaultInputMasks[10] = {
+const u16 s_DefaultInputMasks[DEFAULT_INPUT_MASK_COUNT] = {
     0x0043, 0x0020, 0x0080, 0x0008, 0x0004, 0x0100, 0x0010, 0x0043, 0x0010, 0x0000,
 };
 
@@ -48,10 +48,10 @@ const u8 g_TextRowShades[TEXT_SMALL_SHADE_BYTES] = {
 };
 
 /* D_8017F5B4 */
-const u8 g_UIMessageSpeedDelays[4] = {0, 0, 1, 2};
+const u8 g_UIMessageSpeedDelays[UI_MESSAGE_SPEED_COUNT] = {0, 0, 1, 2};
 
 /* D_8017F5B8 */
-const MessageChoiceMotion g_UIMessageChoiceMotions[26] = {
+const MessageChoiceMotion g_UIMessageChoiceMotions[UI_MESSAGE_CHOICE_MOTION_COUNT] = {
     {1, 0,   60  },
     {1, 0,   120 },
     {1, 0,   -1  },
@@ -86,7 +86,7 @@ const u8 g_TextRowOffsets[TEXT_ROW_OFFSET_COUNT] = {
 };
 
 /* D_8017F628 */
-const u16 g_AnswerMessages[32] = {
+const u16 g_AnswerMessages[UI_ANSWER_MESSAGE_COUNT] = {
     0xFFFF, 0xFFFF, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000,
     0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001,
     0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001, 0x0000, 0x0001,
@@ -95,7 +95,7 @@ const u16 g_AnswerMessages[32] = {
 /* Callback table read by Area_CellDrawLayer. */
 
 /* D_8017F668 */
-const CellDrawCallback g_AreaCellDrawHandlers[77] = {
+const CellDrawCallback g_AreaCellDrawHandlers[AREA_CELL_DRAW_HANDLER_COUNT] = {
     (CellDrawCallback)Area_DrawPartQuads,
     Area_DrawCellSpritePairs,
     Area_DrawCellSpritePairs,
@@ -181,21 +181,21 @@ const u8 g_SpriteCellPartCounts[SPRITE_CELL_ENTRY_COUNT] = {
 };
 
 /* D_8017F7A8 */
-const s16 g_SpriteCellCornerX[54] = {
+const s16 g_SpriteCellCornerX[SPRITE_CELL_CORNER_COUNT] = {
     -247, -66, 181, -181, 66, 247, -256, 0,   0,   256,  0,  0,   -123, -33, 90, -90, 33, 123,
     -123, -33, 90,  -90,  33, 123, -247, -66, 181, -181, 66, 247, -123, -33, 90, -90, 33, 123,
     -247, -66, 181, -181, 66, 247, -247, -66, 181, -181, 66, 247, -123, -33, 90, -90, 33, 123,
 };
 
 /* D_8017F814 */
-const s16 g_SpriteCellCornerY[54] = {
+const s16 g_SpriteCellCornerY[SPRITE_CELL_CORNER_COUNT] = {
     -66, -247, -181, 181, 247, 66, 0,   -256, 256,  0,   0,   0,  -33, -123, -90, 90, 123, 33,
     -33, -123, -90,  90,  123, 33, -66, -247, -181, 181, 247, 66, -33, -123, -90, 90, 123, 33,
     -66, -247, -181, 181, 247, 66, -66, -247, -181, 181, 247, 66, -33, -123, -90, 90, 123, 33,
 };
 
 /* D_8017F880 */
-const u16 g_SpriteCellHeights[10] = {
+const u16 g_SpriteCellHeights[SPRITE_CELL_HEIGHT_COUNT] = {
     0x0200, 0x0200, 0x0100, 0x0080, 0x0280, 0x0100, 0x0200, 0x0200, 0x0100, 0x0000,
 };
 
@@ -227,7 +227,7 @@ const u8 g_SpriteCellCluts[SPRITE_CELL_ENTRY_COUNT] = {
 };
 
 /* D_8017F8E0 */
-const u32 g_AreaCellSideParts[4] = {
+const u32 g_AreaCellSideParts[AREA_CELL_SIDE_PART_COUNT] = {
     0xB1800007,
     0xB1810007,
     0xBD800006,
@@ -235,7 +235,7 @@ const u32 g_AreaCellSideParts[4] = {
 };
 
 /* D_8017F8F0 */
-const BundleOpcodeCallback g_BundleOpcodes[7] = {
+const BundleOpcodeCallback g_BundleOpcodes[BUNDLE_OPCODE_COUNT] = {
     (BundleOpcodeCallback)Area_ReadTintRecord,
     Area_LatchBundleColors,
     (BundleOpcodeCallback)Area_CellWriteRecord,
@@ -251,18 +251,20 @@ const Vec2U8 g_UIPanelOrigins[UI_PANEL_ORIGIN_BANKS][UI_PANEL_ORIGIN_COUNT] = {
     {{0x64, 0xAA}, {0x64, 0x5D}, {0x64, 0x18}, {0x10, 0x18}, {0xB8, 0x18}, {0x10, 0xAA}, {0xB8, 0xAA}, {0x00, 0x00}},
 };
 
-static const u16 s_gap_8017F92C[2] = {
+#define BUNDLE_OPCODE_PAD_HALVES 2
+
+static const u16 s_gap_8017F92C[BUNDLE_OPCODE_PAD_HALVES] = {
     0x0000,
     0x0000,
 };
 
 /* D_8017F930 */
-const u16 g_UIMessagePanelOrigins[10] = {
+const u16 g_UIMessagePanelOrigins[UI_MESSAGE_PANEL_ORIGIN_HALVES] = {
     0x0036, 0x002C, 0x0030, 0x0052, 0x00DC, 0x0044, 0x0030, 0x0018, 0x00DC, 0x00C0,
 };
 
 /* D_8017F944 */
-const ScreenOrigin g_UIPresetPanelOrigins[7] = {
+const ScreenOrigin g_UIPresetPanelOrigins[UI_PRESET_PANEL_ORIGIN_COUNT] = {
     {0x00BC, 0x0082},
     {0x00BC, 0x009E},
     {0x00BC, 0x0056},
@@ -273,7 +275,7 @@ const ScreenOrigin g_UIPresetPanelOrigins[7] = {
 };
 
 /* D_8017F960 */
-const WindowTextRow g_UIPresetRowLayouts[3] = {
+const WindowTextRow g_UIPresetRowLayouts[UI_PRESET_ROW_LAYOUT_COUNT] = {
     {8, 2, 16},
     {8, 2, 30},
     {8, 2, 30},

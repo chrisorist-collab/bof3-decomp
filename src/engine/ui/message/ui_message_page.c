@@ -1,9 +1,11 @@
 #include "engine/slus/slus.h"
 
+#define UI_MESSAGE_PAGE_STEP_COUNT 2
+
 /* Runs the page step that g_UIMessageStep selects: wait for input, then the phase ticker. */
 /* func_80150F3C */
 MATCH void UI_MessageUpdatePage(void) {
-    Callback table[2] = {UI_MessageWaitInput, UI_MessagePhaseEnd};
+    Callback table[UI_MESSAGE_PAGE_STEP_COUNT] = {UI_MessageWaitInput, UI_MessagePhaseEnd};
 
     table[g_UIMessageState.step]();
 }

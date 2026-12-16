@@ -1,6 +1,8 @@
 /* The party stat rebuild. */
 #include "engine/game/00/game_00.h"
 
+#define CHAR_REBUILD_PAD_BYTES 8
+
 /* func_801C16B8 */
 MATCH void Char_RebuildPartyStats(void) {
     Character* record;
@@ -9,7 +11,7 @@ MATCH void Char_RebuildPartyStats(void) {
     Character* src_base;
     u8*        dest_base;
     /* FAKE: address-taken 8-byte local reserves retail's unused frame slot; the pointer itself is never dereferenced. */
-    u8         buffer[8];
+    u8         buffer[CHAR_REBUILD_PAD_BYTES];
     u8*        buffer_ptr;
 
     buffer_ptr = buffer;

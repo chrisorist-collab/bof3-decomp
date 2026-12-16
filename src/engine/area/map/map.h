@@ -6,6 +6,14 @@
 #include "area/part.h"
 #include "area/area.h"
 #include "sys/actor.h"
+#include "gfx/prim.h"
+
+enum {
+    AREA_TILE_CORNER_SLOTS       = 1 + QUAD_VERTEX_COUNT,
+    SCENE_SPRITE_PAD_BYTES       = 2,
+    SCENE_SPRITE_THRESHOLD_COUNT = 2,
+    SCENE_SPRITE_FRAME_PAD_BYTES = 8
+};
 
 /* One status sprite cell: the size index selects a width and height row from g_SpriteSizes. */
 typedef struct SpriteCell {

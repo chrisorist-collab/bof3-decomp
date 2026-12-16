@@ -3,6 +3,8 @@
 #include "hooks/mods.h"
 #include "platform/seams.h"
 
+#define GAME_SELECTION_PAD_SIZE 4
+
 /* func_801B2D00 */
 MATCH s32 Actor_GetTurnStep(s32 target_facing) {
     s32 field;
@@ -39,7 +41,7 @@ MATCH void Actor_LeaderExamineRun(void) {
 /* Active selector record Actor_FindExamineRecord returns: four header bytes followed by a Chest
  * record (also read as a 16-bit key halfword for area/message examine records). */
 typedef struct GameSelection {
-    u8 pad_00[4];
+    u8 pad_00[GAME_SELECTION_PAD_SIZE];
 
     union {
         Chest chest;

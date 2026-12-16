@@ -146,11 +146,16 @@ typedef struct ShatterPuff {
 
 ASSERT_SIZE(ShatterPuff, 0x20);
 
+enum {
+    SHATTER_SHARD_COUNT = 24,
+    SHATTER_PUFF_COUNT  = 8
+};
+
 /* The shatter effect's tables in the area work memory: the 24 shards, then the dust state and its eight puffs. */
 typedef struct ShatterWork {
-    ShatterShard shards[24]; /* 0x000, ends at 0x540 */
-    ShatterDust  dust;       /* 0x540 */
-    ShatterPuff  puffs[8];   /* 0x544 */
+    ShatterShard shards[SHATTER_SHARD_COUNT]; /* 0x000, ends at 0x540 */
+    ShatterDust  dust;                        /* 0x540 */
+    ShatterPuff  puffs[SHATTER_PUFF_COUNT];   /* 0x544 */
 } ShatterWork;
 
 ASSERT_OFFSET(ShatterWork, dust, 0x540);

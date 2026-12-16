@@ -1,9 +1,11 @@
 #include "engine/slus/slus.h"
 
+#define UI_MESSAGE_END_STEP_COUNT 2
+
 /* Runs the message end step that g_UIMessageStep selects: wait for input, then confirm. */
 /* func_80150E48 */
 MATCH void UI_MessageUpdateEnd(void) {
-    Callback table[2] = {UI_MessageWaitEndInput, UI_MessageConfirmWhenClosed};
+    Callback table[UI_MESSAGE_END_STEP_COUNT] = {UI_MessageWaitEndInput, UI_MessageConfirmWhenClosed};
 
     table[g_UIMessageState.step]();
 }

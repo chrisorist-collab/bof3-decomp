@@ -7,11 +7,11 @@
 /* The libetc interrupt dispatch table behind D_80185690. */
 typedef struct IntrDispatch {
     u32 reserved_00;
-    s32 (*dma_callback)();       /* 0x04: DMACallback */
-    s32 (*interrupt_callback)(); /* 0x08: InterruptCallback */
-    s32 (*reset_callback)();     /* 0x0C: ResetCallback */
-    s32 (*stop_callback)();      /* 0x10: StopCallback */
-    s32 (*vsync_callback)();     /* 0x14: VSyncCallback */
+    s32 (*dma_callback)(s32 index, Callback func);     /* 0x04: DMACallback */
+    s32 (*interrupt_callback)(s32 irq, Callback func); /* 0x08: InterruptCallback */
+    s32 (*reset_callback)(void);                       /* 0x0C: ResetCallback */
+    s32 (*stop_callback)(void);                        /* 0x10: StopCallback */
+    s32 (*vsync_callback)(Callback func);              /* 0x14: VSyncCallback */
 } IntrDispatch;
 
 ASSERT_OFFSET(IntrDispatch, reserved_00, 0x00);

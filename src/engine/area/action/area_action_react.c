@@ -1,6 +1,8 @@
 /* The area action runner: steps, rolls, finds, reactions and waits. */
 #include "engine/game/00/game_00.h"
 
+#define AREA_ACTION_HANDLER_COUNT 2
+
 static void AreaAction_React(void);
 
 /* func_801AD0EC */
@@ -62,8 +64,8 @@ MATCH void AreaAction_WaitMessage(void) {
 
 /* func_801AD35C */
 MATCH void AreaAction_UpdateReact(void) {
-    Actor*   actor       = SELF(Actor);
-    Callback handlers[2] = {AreaAction_React, AreaAction_End};
+    Actor*   actor                               = SELF(Actor);
+    Callback handlers[AREA_ACTION_HANDLER_COUNT] = {AreaAction_React, AreaAction_End};
 
     handlers[actor->vars[1]]();
 }

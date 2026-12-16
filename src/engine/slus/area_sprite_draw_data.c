@@ -1,3 +1,4 @@
+#include "engine/slus/slus.h"
 #include "slus/exports.h"
 
 /* D_80149800 */
@@ -57,4 +58,4 @@ const char g_ExceptionStrings[EXCEPTION_STRINGS_SIZE] =
                 /* 0x170 */ "INTERRRUPT\0";
 
 /* D_80149990 */
-const char g_ExceptionHexFormat[8] = "%08X\0\0\0";
+const char g_ExceptionHexFormat[EXCEPTION_HEX_FORMAT_BYTES] = "%08X\0\0\0";

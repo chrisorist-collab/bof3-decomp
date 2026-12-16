@@ -2,6 +2,8 @@
 #include "engine/game/00/game_00.h"
 #include "hooks/mods.h"
 
+#define ENCOUNTER_THRESHOLD_PAD_BYTES 16
+
 static u8 Area_TestCellCodeAheadWide(u8 wanted_code);
 
 static s32 Area_FindInteractTargetAt(s32 x, s32 y, s32 dir);
@@ -48,7 +50,7 @@ MATCH void Area_EncounterRollThreshold(u32 keep_armed) {
     s32                  off;
     u8                   cap;
     u32                  roll;
-    u8                   dummy[16];
+    u8                   dummy[ENCOUNTER_THRESHOLD_PAD_BYTES];
     s16                  limit;
     s32                  bound_a;
     s32                  bound_b;

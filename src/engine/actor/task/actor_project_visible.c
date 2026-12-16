@@ -7,7 +7,7 @@
 /* func_8015A9A4 */
 MATCH void Actor_ProjectVisible(void) {
     SVECTOR vec;
-    s16     sxy[2];
+    s16     sxy[SCREEN_AXIS_COUNT];
     Actor*  task;
     Actor*  actor;
     Actor*  view;

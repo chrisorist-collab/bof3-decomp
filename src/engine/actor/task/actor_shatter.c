@@ -1,6 +1,8 @@
 /* The shatter shards, the dust puffs and the effect actors drawn with them. */
 #include "engine/game/00/game_00.h"
 
+#define SHATTER_MATRIX_BYTES 32
+
 static void Actor_ShatterWriteShard(ShatterShard* quad, s16* out);
 
 /* func_8019D648 */
@@ -172,7 +174,7 @@ loop:
 /* func_8019DAA0 */
 MATCH static void Actor_ShatterDrawPuff(s32* puff, s16 quad_size, u8 brightness) {
     DVECTOR   screen;
-    u16       size[2];
+    u16       size[SCREEN_AXIS_COUNT];
     POLY_FT4* prim;
 
     prim = GFX_CURSOR(POLY_FT4);
@@ -206,7 +208,7 @@ MATCH static void Actor_ShatterDrawPuff(s32* puff, s16 quad_size, u8 brightness)
 /* Moves and draws the eight dust puffs, growing them first and then fading them. */
 /* func_8019DC6C */
 MATCH void Actor_ShatterRunDust(void) {
-    u8           scratch[32];
+    u8           scratch[SHATTER_MATRIX_BYTES];
     ShatterPuff* rec;
     ShatterDust* state;
     s32          i;

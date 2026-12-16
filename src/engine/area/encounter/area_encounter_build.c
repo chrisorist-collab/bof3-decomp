@@ -1,6 +1,8 @@
 /* The encounter build, pick, roll and placement of party and enemies. */
 #include "engine/game/00/game_00.h"
 
+#define ENCOUNTER_REACH_PAD_BYTES 0x20
+
 static s32 Area_EncounterRollEnemies(EncounterFormation* formation);
 
 static bool Area_EncounterPlaceEnemies(void);
@@ -296,7 +298,7 @@ MATCH static s32 Area_EncounterPartySlotReachable(s32 record_index) {
     s32           mode;
     s32           result;
     /* Retail reserves 0x20 variable bytes and never reads them; the unused array reproduces that frame. */
-    u8            unk_10[0x20];
+    u8            unk_10[ENCOUNTER_REACH_PAD_BYTES];
 
     index                    = record_index & BYTE_MASK;
     slot                     = &g_AreaEncounterPlacement.party[index];

@@ -2,6 +2,11 @@
 #include "engine/slus/slus.h"
 #include "hooks/viewport.h"
 
+#define PALETTE_TINT_DELTA_COUNT   4
+#define CELL_WRITE_PAD_WORDS       2
+#define MOVE_ENTRY_PAD_BYTES       3
+#define AREA_RECT_HEADER_PAD_BYTES 2
+
 /* Draws the textured quads in part_list: builds the local position and rotation vectors, then per 0x18-byte part pushes the GTE matrix, rotates the part, emits a POLY_FT4 with four packed texture coordinates and appends it with the part's draw mode. */
 /* func_80157358 */
 MATCH void Area_DrawParts(ScenePart* part_list, s32 x, s32 y) {
@@ -193,7 +198,7 @@ MATCH void Area_ApplyCellPatches(u8* record) {
 
 typedef struct AreaSceneSpriteRecord {
     s16 condition; /* 0x00 */
-    u8  pad_02[2];
+    u8  pad_02[SCENE_SPRITE_PAD_BYTES];
 
     union {
         s32 raw;
@@ -205,9 +210,9 @@ typedef struct AreaSceneSpriteRecord {
         } parts;
     } origin; /* 0x04 */
 
-    u8 period;        /* 0x08 */
-    u8 frame_count;   /* 0x09 */
-    u8 thresholds[2]; /* 0x0A */
+    u8 period;                                   /* 0x08 */
+    u8 frame_count;                              /* 0x09 */
+    u8 thresholds[SCENE_SPRITE_THRESHOLD_COUNT]; /* 0x0A */
 } AreaSceneSpriteRecord;
 
 ASSERT_OFFSET(AreaSceneSpriteRecord, origin, 0x04);
@@ -215,7 +220,7 @@ ASSERT_OFFSET(AreaSceneSpriteRecord, period, 0x08);
 ASSERT_SIZE(AreaSceneSpriteRecord, 0x0C);
 
 typedef struct AreaSceneSpriteFrame {
-    u8 pad_00[8];
+    u8 pad_00[SCENE_SPRITE_FRAME_PAD_BYTES];
 
     union {
         u32 raw;
@@ -435,7 +440,7 @@ MATCH void Area_PaletteCycle(void) {
 
 typedef union PaletteTint {
     u32 raw;
-    s8  deltas[4];
+    s8  deltas[PALETTE_TINT_DELTA_COUNT];
 } PaletteTint;
 
 /* func_801581B4 */
@@ -573,7 +578,7 @@ MATCH void Area_LatchBundleColors(void* obj) {
 /* Writes one 4-byte cell record into the bundle's cell area: the u16 grid slot under (row, column) holds the record id, and the record is copied from cell+4 (cell+8 while g_AreaSceneScriptActive is zero) to the scaled slot after the 4bpp cell image. */
 /* func_80158400 */
 MATCH void Area_CellWriteRecord(u8* cell) {
-    u32  scratch[2];
+    u32  scratch[CELL_WRITE_PAD_WORDS];
     u32* src;
     u32* dest;
 
@@ -687,7 +692,7 @@ typedef union MoveEntry {
     } wide;
 
     struct {
-        u8 pad_00[3];
+        u8 pad_00[MOVE_ENTRY_PAD_BYTES];
         u8 index;
         u8 y;
         u8 x;
@@ -743,7 +748,7 @@ typedef union AreaRectWord {
     u32 rect;
 
     struct {
-        u8 pad_00[2];
+        u8 pad_00[AREA_RECT_HEADER_PAD_BYTES];
         u8 count;
         u8 pad_03;
     } header;

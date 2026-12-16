@@ -173,7 +173,7 @@ typedef union AreaTileCorner {
 
 /* func_80155560 */
 MATCH void Area_ApplyTileToQuad(u32 part_word, POLY_FT4* prim, s32 mode) {
-    AreaTileCorner uv[5];
+    AreaTileCorner uv[AREA_TILE_CORNER_SLOTS];
     s32*           rect;
     AreaMapBundle* bundle;
     POLY_FT4*      poly;

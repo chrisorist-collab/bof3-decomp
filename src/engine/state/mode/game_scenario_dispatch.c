@@ -1,6 +1,8 @@
 /* The scenario dispatch. */
 #include "engine/game/00/game_00.h"
 
+#define FAIRY_ACTIVE_THRESHOLD_COUNT 10
+
 /* func_801C1E3C */
 MATCH void Game_ScenarioDispatch(s32 handler_index) {
     /* Native builds skip scenario 0, whose dispatch table retail leaves NULL. */
@@ -88,7 +90,7 @@ MATCH void Game_UpdatePostBattleProgress(void) {
     u8* status_byte_ptr;
     u8* counter_word;
     u8  record_type;
-    u8  selector_thresholds[10];
+    u8  selector_thresholds[FAIRY_ACTIVE_THRESHOLD_COUNT];
     u8* party_state;
     u8* gate_byte_ptr;
 

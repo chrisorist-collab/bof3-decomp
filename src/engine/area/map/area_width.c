@@ -25,7 +25,7 @@ MATCH u32 Area_GetWidth(s32 map_column, s32 map_row) {
 
 /* func_801C7064 */
 MATCH bool Area_IsFootprintOnScreen(s32 x, s32 y, s32 reach, s32 height) {
-    u16 halves[2];
+    u16 halves[SCREEN_AXIS_COUNT];
     s32 step;
     s32 prev;
     u32 count;

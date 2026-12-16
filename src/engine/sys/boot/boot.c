@@ -2,10 +2,13 @@
 #include "engine/slus/slus.h"
 #include "hooks/runtime.h"
 
+#define EXCEPTION_REG_COUNT         40
+#define EXCEPTION_SYSTEM_WORD_COUNT 6
+
 /* Guest stack addresses stored in the executable header and scheduler. */
-#define SYS_LOGO_STACK        0x801FF000
-#define SYS_THREAD_STACK_BASE 0x801FF400
-#define SYS_THREAD_STACK_SIZE 0x200
+#define SYS_LOGO_STACK              0x801FF000
+#define SYS_THREAD_STACK_BASE       0x801FF400
+#define SYS_THREAD_STACK_SIZE       0x200
 
 static void SYS_UpdateKeyState(void);
 
@@ -337,8 +340,8 @@ MATCH static void SYS_ThreadStopAll(void) {
 typedef struct ExceptionContext {
     u32 status;
     u32 mode;
-    u32 regs[40];
-    u32 system[6];
+    u32 regs[EXCEPTION_REG_COUNT];
+    u32 system[EXCEPTION_SYSTEM_WORD_COUNT];
 } ExceptionContext;
 
 /* Displays the boot exception register dump and loops forever updating the double-buffered debug screen. */

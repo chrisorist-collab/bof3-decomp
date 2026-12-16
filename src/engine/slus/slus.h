@@ -163,19 +163,58 @@
         }                                                             \
     }
 
+enum {
+    LZ77_DECODE_CONTEXT_SLOTS      = 1,
+    SCROLL_HEIGHT_SLOTS            = 1,
+    LZ77_SPILL_REG_COUNT           = 8,
+    EMI_RING_STEP_COUNT            = 6,
+    EMI_AUDIO_LINK_PAD_BYTES       = 4,
+    SND_SE_BANK_RECORD_COUNT       = 31,
+    SND_SE_BANK_BYTES              = SND_SE_BANK_RECORD_COUNT * EMI_SE_RECORD_SIZE,
+    PANEL_SORT_ITEM_CAPACITY       = 100,
+    UI_MESSAGE_ALIAS_BYTES         = 1,
+    SLUS_BUILD_STAMP_BYTES         = 36,
+    EXCEPTION_NAME_COUNT           = 37,
+    EXCEPTION_HEX_FORMAT_BYTES     = 8,
+    SYS_MISSING_FILE_TEXT_BYTES    = 16,
+    SYS_FILE_ID_FORMAT_BYTES       = 20,
+    SLUS_RODATA_PAD_WORDS          = 4,
+    DEFAULT_INPUT_MASK_COUNT       = SAVE_INPUT_MASK_COUNT + 1,
+    UI_MESSAGE_SPEED_COUNT         = 4,
+    UI_MESSAGE_CHOICE_MOTION_COUNT = 26,
+    UI_ANSWER_MESSAGE_COUNT        = 32,
+    AREA_CELL_DRAW_HANDLER_COUNT   = 77,
+    SPRITE_CELL_CORNER_COUNT       = 54,
+    SPRITE_CELL_HEIGHT_COUNT       = 10,
+    AREA_CELL_SIDE_PART_COUNT      = 4,
+    BUNDLE_OPCODE_COUNT            = 7,
+    BUNDLE_RECORD_OPCODE_COUNT     = BUNDLE_OPCODE_COUNT - 3,
+    UI_MESSAGE_PANEL_ORIGIN_HALVES = 10,
+    UI_PRESET_PANEL_ORIGIN_COUNT   = 7,
+    UI_PRESET_ROW_LAYOUT_COUNT     = 3,
+    CHAR_SCRIPT_LIST_COUNT         = 11,
+    ACTOR_MOVEMENT_HANDLER_COUNT   = 4,
+    VAB_PROGRAM_OFFSET_COUNT       = 4,
+    VAB_TONE_OFFSET_COUNT          = 80,
+    SND_VOLUME_LEVEL_COUNT         = 80,
+    EMI_ENTRY_TYPE_COUNT           = 11,
+    AREA_SCENE_MODE_COUNT          = 4,
+    AREA_GRID_ACTOR_ID_COUNT       = 32
+};
+
 /* Types. */
 
 /* The spill offsets and the 0x40 extent are retail reads: the decoder stores s0-s7 with `sw s0..s7, 0x20..0x3C($t0)` on the context base. */
 typedef struct EMIDecodeContext {
-    PsxAddress dest;       /* 0x00 decompressed output cursor */
-    u32        unk_04;     /* 0x04 not referenced by the decoder */
-    PsxAddress src;        /* 0x08 input cursor; match source while state is 12 */
-    u32        unk_0C;     /* 0x0C cleared by the initialiser, never read */
-    u32        state;      /* 0x10 resume state, stored as state * 4 (table offset) */
-    u32        pending;    /* 0x14 saved control byte or pending run length */
-    PsxAddress limit;      /* 0x18 end of the scratchpad input window */
-    PsxAddress copy_entry; /* 0x1C copy-kernel resume entry (0x8016432C) */
-    u32        spill[8];   /* 0x20-0x3C outer caller s0-s7, reloaded by LZ77_RestoreRegisters */
+    PsxAddress dest;                        /* 0x00 decompressed output cursor */
+    u32        unk_04;                      /* 0x04 not referenced by the decoder */
+    PsxAddress src;                         /* 0x08 input cursor; match source while state is 12 */
+    u32        unk_0C;                      /* 0x0C cleared by the initialiser, never read */
+    u32        state;                       /* 0x10 resume state, stored as state * 4 (table offset) */
+    u32        pending;                     /* 0x14 saved control byte or pending run length */
+    PsxAddress limit;                       /* 0x18 end of the scratchpad input window */
+    PsxAddress copy_entry;                  /* 0x1C copy-kernel resume entry (0x8016432C) */
+    u32        spill[LZ77_SPILL_REG_COUNT]; /* 0x20-0x3C outer caller s0-s7, reloaded by LZ77_RestoreRegisters */
 } EMIDecodeContext;
 
 ASSERT_GUEST_OFFSET(EMIDecodeContext, dest, 0x00);
@@ -195,7 +234,7 @@ typedef struct PanelSortDepth {
 ASSERT_PSX_SIZE(PanelSortDepth, 0xC);
 
 typedef struct EmiRingSteps {
-    uptr steps[6];
+    uptr steps[EMI_RING_STEP_COUNT];
 } EmiRingSteps;
 
 ASSERT_PSX_SIZE(EmiRingSteps, 0x18);
@@ -230,7 +269,7 @@ typedef struct EMIAudioLink {
     u8  unk_04[sizeof(PsxAddress) + 4];
     u16 index;
     u16 state;
-    u8  unk_10[4];
+    u8  unk_10[EMI_AUDIO_LINK_PAD_BYTES];
 } EMIAudioLink;
 
 ASSERT_GUEST_SIZE(EMIAudioLink, 0x14);
@@ -266,19 +305,19 @@ typedef s8 (*ActorMovementCallback)(void* entry, s8 dir_x, s8 dir_y, s16 vz_star
 /* Data. */
 
 /* Scratchpad and low-RAM arena aliases live in sys/scratchpad.h, slus/exports.h, and area/area.h. */
-FAKE_ALIAS_DECL(EMIDecodeContext g_LZ77DecodeContext[]);
+FAKE_ALIAS_DECL(EMIDecodeContext g_LZ77DecodeContext[LZ77_DECODE_CONTEXT_SLOTS]);
 
 /* D_80143740 */
-extern u32           g_AreaCellPackets[];
+extern u32           g_AreaCellPackets[BYTE_VALUE_COUNT];
 /* SLUS-only state: overlays declare these addresses with their own views, so the registry does not emit them; g_SysThreads stays in sys/sched.h. */
 /* D_80143E70 */
 extern struct XF_HDR g_LogoHeader;
-FAKE_ALIAS_DECL(s16 g_ScrollHeight[]); /* low half (+2) of the big-endian 0x80143F84 scroll word */
+FAKE_ALIAS_DECL(s16 g_ScrollHeight[SCROLL_HEIGHT_SLOTS]); /* low half (+2) of the big-endian 0x80143F84 scroll word */
 FAKE_ALIAS_DECL(s32 D_80144967);
 /* Retail data D_80145000-D_80146FFF (one declaration each). */
 FAKE_ALIAS_DECL(s32 D_80145030);
 /* D_80145990 */
-extern OT_TYPE  g_GfxLayerLinks[][GFX_LAYER_COUNT];
+extern OT_TYPE  g_GfxLayerLinks[GFX_BUFFER_COUNT][GFX_LAYER_COUNT];
 /* D_801459D0 */
 extern OT_TYPE* g_GfxOTHeads[GFX_LAYER_COUNT];
 /* D_801459F8 and D_801459FC declared as aliases of g_AreaRuntime in slus/exports.h. */
@@ -314,13 +353,13 @@ FAKE_ALIAS_DECL(s8 g_EmiRingIndex);
 /* D_80146489 */
 FAKE_ALIAS_DECL(s8 g_EmiRingSlot);
 /* D_801464A0 */
-FAKE_ALIAS_DECL(volatile u8 g_EmiRingStates[]);
+FAKE_ALIAS_DECL(volatile u8 g_EmiRingStates[EMI_CALLBACK_SLOT_COUNT]);
 /* D_80146678 */
-FAKE_ALIAS_DECL(u32 g_EmiSlotSectors[]);
+FAKE_ALIAS_DECL(u32 g_EmiSlotSectors[EMI_ARCHIVE_SLOT_COUNT]);
 /* D_8014677C */
 extern EMIBank g_EmiBanks[SND_BANK_COUNT];
 /* D_80146780 */
-FAKE_ALIAS_DECL(volatile EMIAudioLink g_EmiBankLinks[]);
+FAKE_ALIAS_DECL(volatile EMIAudioLink g_EmiBankLinks[SND_BANK_COUNT]);
 /* D_80146808 */
 extern volatile u32 g_EmiSectorCursor;
 /* D_80146810 */
@@ -341,12 +380,12 @@ extern RECT              g_EmiUploadRect;
 extern volatile u32      D_80146858;
 extern volatile u32      D_8014685C;
 /* Retail data D_80147000-D_8014FFFF (one declaration each). */
-FAKE_ALIAS_DECL(u8 D_8014871C[]);
-FAKE_ALIAS_DECL(u8 D_80148798[]);
-FAKE_ALIAS_DECL(u8 D_80148814[]);
-FAKE_ALIAS_DECL(u8 D_80148890[]);
-FAKE_ALIAS_DECL(u8 D_8014890C[]);
-FAKE_ALIAS_DECL(u8 D_80148988[]);
+FAKE_ALIAS_DECL(u8 D_8014871C[SND_SE_BANK_BYTES]);
+FAKE_ALIAS_DECL(u8 D_80148798[SND_SE_BANK_BYTES]);
+FAKE_ALIAS_DECL(u8 D_80148814[SND_SE_BANK_BYTES]);
+FAKE_ALIAS_DECL(u8 D_80148890[SND_SE_BANK_BYTES]);
+FAKE_ALIAS_DECL(u8 D_8014890C[SND_SE_BANK_BYTES]);
+FAKE_ALIAS_DECL(u8 D_80148988[SND_SE_BANK_BYTES]);
 /* D_80148A18 */
 extern s32 g_SndBank0Header;
 /* D_80148A1C */
@@ -376,10 +415,10 @@ FAKE_ALIAS_DECL(s32 g_SndBank5Sequence);
 /* D_80148A4C */
 FAKE_ALIAS_DECL(s32 g_SndBank6Sequence);
 /* D_80147D08 */
-extern PanelSortItem  g_PanelSortItems[100];
+extern PanelSortItem  g_PanelSortItems[PANEL_SORT_ITEM_CAPACITY];
 /* Only the PS1 linker supplies the word alias at z, even when native rows have the same stride. */
 /* D_80147D0C */
-extern PanelSortDepth g_PanelSortDepths[];
+extern PanelSortDepth g_PanelSortDepths[PANEL_SORT_ITEM_CAPACITY];
 
 static inline s32 PanelSort_GetDepth(s32 row) {
     FAKE(return g_PanelSortDepths[row].depth;)
@@ -412,7 +451,7 @@ extern Actor* g_AreaDrawActors[AREA_DRAW_ACTOR_CAPACITY];
 extern sptr   g_AreaGridActors[AREA_GRID_ACTOR_CAPACITY];
 /* D_80148332 declared in battle/records.h. */
 /* D_801486A0 */
-extern u8     g_SndBankSE[SND_BANK_COUNT][124];
+extern u8     g_SndBankSE[SND_BANK_COUNT][SND_SE_BANK_BYTES];
 extern u16    D_80148A04;
 extern u16    D_80148A06;
 /* D_80148A0C */
@@ -428,9 +467,10 @@ FAKE_ALIAS_DECL(u8 g_UIMessageChoiceStep);
 /* D_801490AC */
 FAKE_ALIAS_DECL(u8* g_UIMessageScript);
 
-FAKE_ALIAS_DECL(u8 D_801490B8[]); /* base form: UI_TextDrawGlyph takes its address and reads [0] */
-FAKE_ALIAS_DECL(s8 D_801490BA[]);
-FAKE_ALIAS_DECL(u8 D_801490BB[]);
+FAKE_ALIAS_DECL(
+    u8 D_801490B8[UI_MESSAGE_ALIAS_BYTES]); /* base form: UI_TextDrawGlyph takes its address and reads [0] */
+FAKE_ALIAS_DECL(s8 D_801490BA[UI_MESSAGE_ALIAS_BYTES]);
+FAKE_ALIAS_DECL(u8 D_801490BB[UI_MESSAGE_ALIAS_BYTES]);
 /* D_801490BC */
 FAKE_ALIAS_DECL(MenuState g_UIMessageWindow);
 FAKE_ALIAS_DECL(s16 D_801490C8); /* cue counter; reads sign at the < 9 test and zero-extends elsewhere */
@@ -447,7 +487,7 @@ extern u8         g_AreaCellPacketCount;
 /* D_80149340 */
 /* D_80149341 */
 extern u8         g_AreaRingInset;
-extern const char g_ExceptionHexFormat[];
+extern const char g_ExceptionHexFormat[EXCEPTION_HEX_FORMAT_BYTES];
 
 /* The local UI modes (screen fades and wipes) UI_ModeDispatchLocal copies and runs, by local mode. */
 typedef CallbackHandlers21 UIModeLocalHandlers;
@@ -475,46 +515,46 @@ extern const VECTOR                g_SysZeroVector;
 extern const Callback              g_CDStateHandlers[CD_STATE_COUNT];
 extern const EmiRingSteps          g_EmiRingSteps;
 /* D_80149F9C */
-extern const char                  g_SysMissingFileText[];
+extern const char                  g_SysMissingFileText[SYS_MISSING_FILE_TEXT_BYTES];
 /* D_80149FAC */
-extern const char                  g_SysFileIdFormat[];
-extern const u32                   D_8014AAB8[4];
+extern const char                  g_SysFileIdFormat[SYS_FILE_ID_FORMAT_BYTES];
+extern const u32                   D_8014AAB8[SLUS_RODATA_PAD_WORDS];
 extern u8                          D_8016432C;
 /* D_8017F44C */
-extern const char                  g_SlusBuildStamp[];
-extern const void* const           g_ExceptionNames[];
+extern const char                  g_SlusBuildStamp[SLUS_BUILD_STAMP_BYTES];
+extern const void* const           g_ExceptionNames[EXCEPTION_NAME_COUNT];
 /* Retail data D_80170000-D_8017FFFF (one declaration each). */
-extern const u16                   s_DefaultInputMasks[10];
+extern const u16                   s_DefaultInputMasks[DEFAULT_INPUT_MASK_COUNT];
 /* D_8017F5B4 */
-extern const u8                    g_UIMessageSpeedDelays[4];
+extern const u8                    g_UIMessageSpeedDelays[UI_MESSAGE_SPEED_COUNT];
 /* D_8017F5B8 */
-extern const MessageChoiceMotion   g_UIMessageChoiceMotions[26];
+extern const MessageChoiceMotion   g_UIMessageChoiceMotions[UI_MESSAGE_CHOICE_MOTION_COUNT];
 /* D_8017F628 */
-extern const u16                   g_AnswerMessages[32];
+extern const u16                   g_AnswerMessages[UI_ANSWER_MESSAGE_COUNT];
 /* D_8017F668 */
-extern const CellDrawCallback      g_AreaCellDrawHandlers[77];
+extern const CellDrawCallback      g_AreaCellDrawHandlers[AREA_CELL_DRAW_HANDLER_COUNT];
 /* D_8017F7A8 */
-extern const s16                   g_SpriteCellCornerX[54];
+extern const s16                   g_SpriteCellCornerX[SPRITE_CELL_CORNER_COUNT];
 /* D_8017F814 */
-extern const s16                   g_SpriteCellCornerY[54];
+extern const s16                   g_SpriteCellCornerY[SPRITE_CELL_CORNER_COUNT];
 /* D_8017F880 */
-extern const u16                   g_SpriteCellHeights[10];
+extern const u16                   g_SpriteCellHeights[SPRITE_CELL_HEIGHT_COUNT];
 /* D_8017F8E0 */
-extern const u32                   g_AreaCellSideParts[4];
+extern const u32                   g_AreaCellSideParts[AREA_CELL_SIDE_PART_COUNT];
 /* D_8017F8F0 */
-extern const BundleOpcodeCallback  g_BundleOpcodes[7];
+extern const BundleOpcodeCallback  g_BundleOpcodes[BUNDLE_OPCODE_COUNT];
 extern u8                          D_8017F91C;
 extern u8                          D_8017F91D;
 /* D_8017F930 */
-extern const u16                   g_UIMessagePanelOrigins[10];
+extern const u16                   g_UIMessagePanelOrigins[UI_MESSAGE_PANEL_ORIGIN_HALVES];
 /* D_8017F944 */
-extern const ScreenOrigin          g_UIPresetPanelOrigins[7];
+extern const ScreenOrigin          g_UIPresetPanelOrigins[UI_PRESET_PANEL_ORIGIN_COUNT];
 /* D_8017F946 */
 extern u16                         g_UIPresetPanelOriginsY;
 /* D_8017F960 */
-extern const WindowTextRow         g_UIPresetRowLayouts[3];
+extern const WindowTextRow         g_UIPresetRowLayouts[UI_PRESET_ROW_LAYOUT_COUNT];
 /* D_8017F962 */
-extern PanelRowWindow              g_UIPresetRowOffsets[];
+extern PanelRowWindow              g_UIPresetRowOffsets[UI_PRESET_ROW_LAYOUT_COUNT];
 /* D_8017F964 */
 extern s16                         g_UIPresetRowScales;
 extern StoredEncounterZone         g_AreaEncounterZones[MAP_ZONE_COUNT];
@@ -523,17 +563,17 @@ extern StoredEncounterZone* const  g_EncounterZones[MAP_ZONE_LIST_COUNT];
 /* D_80181484 */
 extern const SceneFlagPair         g_SceneFlagPairs[SCENE_FLAG_COUNT];
 /* D_80181C7C */
-extern const ScriptEntry* const    g_CharScriptLists[11];
+extern const ScriptEntry* const    g_CharScriptLists[CHAR_SCRIPT_LIST_COUNT];
 extern u8                          D_80182174;
 extern u8                          D_80182175;
 extern u8                          D_80182176;
 extern u8                          D_80182177;
 /* D_801821D0 */
-extern ActorMovementCallback const g_ActorMovementHandlers[];
+extern ActorMovementCallback const g_ActorMovementHandlers[ACTOR_MOVEMENT_HANDLER_COUNT];
 /* Program 3 therefore reads 0, and programs 4-7 read the first tone-table halfwords (0, 32, 64, 96), so the slot is not `512 * program`. */
-extern u16                         g_VABProgramOffsets[4];
-extern u16                         g_VABToneOffsets[80];
-extern u16                         g_SndVolumeLevels[80];
+extern u16                         g_VABProgramOffsets[VAB_PROGRAM_OFFSET_COUNT];
+extern u16                         g_VABToneOffsets[VAB_TONE_OFFSET_COUNT];
+extern u16                         g_SndVolumeLevels[SND_VOLUME_LEVEL_COUNT];
 /* D_8018232A */
 extern s8                          g_SndSEFirstPlayFlag;
 /* D_80182348 */
@@ -547,15 +587,15 @@ extern DiscLba                     g_EmiSlotLbas[EMI_SLOT_COUNT + 1];
 extern u32                         g_SndXAStreamSlots[SND_XA_STREAM_COUNT];
 /* D_8018323C */
 extern uptr                        g_SndXACues[SND_XA_STREAM_COUNT];
-extern uptr                        g_EmiEntryTypes[11];
+extern uptr                        g_EmiEntryTypes[EMI_ENTRY_TYPE_COUNT];
 /* D_80183274 */
 extern Callback                    g_SndXAStateHandlers[SND_XA_STATE_COUNT];
 /* D_80183A1C */
 extern uptr                        g_CharMasterModifiers[MASTER_COUNT];
 /* D_80183A60 */
-extern Callback                    g_AreaSceneModeHandlers[4];
+extern Callback                    g_AreaSceneModeHandlers[AREA_SCENE_MODE_COUNT];
 /* D_80183A70 */
-extern u16                         g_AreaGridActorIds[];
+extern u16                         g_AreaGridActorIds[AREA_GRID_ACTOR_ID_COUNT];
 /* D_8018B2B8 */
 extern u32                         g_SysStartupReturn; /* start of the BSS stup2 clears */
 /* The four layers of the SE being played, one 0x28-byte block each: the bank readers fill them and SND_SEPlay keys each on with SsUtKeyOnV. The VAB id of every layer is g_SndSEVABId, in block 0. */
@@ -982,7 +1022,7 @@ void        SND_QuitSPU(void);
 /* D_8017F8FC */
 FAKE_ALIAS_DECL(
     const BundleOpcodeCallback g_BundleRecordOpcodes
-        []); /* interior of g_BundleOpcodes (index 3); a separate symbol keeps Area_BundleRunRecords matching */
+        [BUNDLE_RECORD_OPCODE_COUNT]); /* interior of g_BundleOpcodes (index 3); a separate symbol keeps Area_BundleRunRecords matching */
 extern u8  D_8017F90D;
 /* func_801A17A0 */
 s32        Actor_StartMessage(ScriptState* entry_record);

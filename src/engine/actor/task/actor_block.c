@@ -255,8 +255,10 @@ MATCH static void Actor_BlockClaimCells(void) {
     }
 }
 
+#define BLOCK_SAVED_CELLS_PAD_SIZE 0x14
+
 typedef struct BlockSavedCells {
-    u8 pad_00[0x14];
+    u8 pad_00[BLOCK_SAVED_CELLS_PAD_SIZE];
     u8 cells[QUAD_VERTEX_COUNT];
 } BlockSavedCells;
 

@@ -1,6 +1,8 @@
 /* The cell walk and fall start, the floor damage and the confusion tick. */
 #include "engine/game/00/game_00.h"
 
+#define PARTY_POISON_PAD_WORDS 4
+
 /* func_801C2AAC */
 /* Starts the cell walk step when the actor stands on a cell of code 0xD0. */
 /* func_801C2AAC */
@@ -208,7 +210,7 @@ MATCH void Party_TickPoison(void) {
     SpawnedActor* record;
     u16           value30;
     u8            slot;
-    u32           scratch[4];
+    u32           scratch[PARTY_POISON_PAD_WORDS];
     u32*          scratch_ptr;
 
     scratch_ptr = scratch;

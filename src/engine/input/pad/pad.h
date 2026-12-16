@@ -22,8 +22,10 @@ ASSERT_OFFSET(PadState, previous, 0x02);
 ASSERT_OFFSET(PadState, pressed, 0x04);
 ASSERT_SIZE(PadState, 0x08);
 
+#define INPUT_PORT_COUNT 2
+
 /* D_80145AA4: pad 1, then pad 2 */
-extern PadState g_PadStates[2];
+extern PadState g_PadStates[INPUT_PORT_COUNT];
 
 /* Pad masks, one slot per game action. */
 typedef enum InputSlot {

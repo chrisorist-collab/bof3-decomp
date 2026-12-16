@@ -1,6 +1,9 @@
 /* The party field walk by pad steps and the floor damage run and blink. */
 #include "engine/game/00/game_00.h"
 
+#define PARTY_WALK_CELL_3_COUNT 3
+#define PARTY_WALK_CELL_5_COUNT 5
+
 static s32 Party_IsStepTooHighRead(s32 x, s32 y);
 
 static s32 Party_GetWalkTypeWide(void);
@@ -340,7 +343,7 @@ MATCH static s32 Party_GetWalkTypeSingle(void) {
 
 /* func_801B9F08 */
 MATCH static u8 Party_EvalWalkCells3(u8 cell0, u8 cell1, s8 cell2) {
-    u8  cells[3];
+    u8  cells[PARTY_WALK_CELL_3_COUNT];
     s32 count;
     u8* pos;
     u8* end;
@@ -437,7 +440,7 @@ done:
 
 /* func_801BA278 */
 MATCH static s32 Party_EvalWalkCells5(u8 cell0, u8 cell1, u8 cell2, u8 cell3, u8 cell4) {
-    u8  cells[5];
+    u8  cells[PARTY_WALK_CELL_5_COUNT];
     s32 count;
     u8* pos;
     u8* end;
