@@ -22,9 +22,9 @@ Scene_UpdateActorMode = { addr = 0x801F77F8, type = "func", source = "dispatches
 Scene_DarkenStart = { addr = 0x801F783C, type = "func", source = "Adds party grid actors on layer 3, seeds the darken tint, and advances to Scene_DarkenRun." }
 Scene_DarkenRun = { addr = 0x801F7900, type = "func", source = "draws the darken layer" }
 Scene_TintFadeOutStep = { addr = 0x801F7920, type = "func", source = "lowers the tint by 2 per frame and advances the step at zero" }
-Scene_ModeIdle_801F79BC = { addr = 0x801F79BC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_DarkenIdle = { addr = 0x801F79BC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_DrawDarkenLayer = { addr = 0x801F79C4, type = "func", source = "screen tint layer 3 with a subtractive tpage" }
-Scene_UpdateActorMode_801F7AA8 = { addr = 0x801F7AA8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateGlowMode = { addr = 0x801F7AA8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_GlowStart = { addr = 0x801F7AEC, type = "func", source = "Initializes the glow actor position and offscreen VRAM tile, then enters follow or fade-in mode." }
 Scene_GlowFollow = { addr = 0x801F7D1C, type = "func", source = "follows the actor until the request leaves" }
 Scene_GlowFadeIn = { addr = 0x801F7E2C, type = "func", source = "raises the glow channels while drawing" }
@@ -32,18 +32,18 @@ Scene_GlowFadeOut = { addr = 0x801F7F5C, type = "func", source = "lowers the glo
 Scene_GlowDrawBright = { addr = 0x801F7FFC, type = "func", source = "draws the glow quad lightened by 0x20" }
 Scene_GlowDraw = { addr = 0x801F81D8, type = "func", source = "draws the glow POLY_GT4 with the tint corners" }
 Scene_GlowProject = { addr = 0x801F83AC, type = "func", source = "projects the glow actor to the screen" }
-Scene_UpdateActorMode_801F8488 = { addr = 0x801F8488, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdatePartyDarken = { addr = 0x801F8488, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_PartySetup = { addr = 0x801F84CC, type = "func", source = "runs the scenario party setup macro" }
 Scene_TintFadeInStep = { addr = 0x801F8548, type = "func", source = "raises the tint by 4 per frame up to 0x7C and advances the script variable" }
 Scene_DarkenPartyRun = { addr = 0x801F85F0, type = "func", source = "draws the darken layer and tints the party except Ryu" }
 Scene_DarkenPartyEnd = { addr = 0x801F8618, type = "func", source = "Fades the party darken tint out, restores party draw modes, and clears the actor." }
 Scene_TintPartyExceptRyu = { addr = 0x801F8704, type = "func", source = "shades every party member that is not the adult Ryu by the actor tint" }
-Scene_UpdateActorMode_801F87B4 = { addr = 0x801F87B4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateMyriaDarken = { addr = 0x801F87B4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_MyriaDarkenStart = { addr = 0x801F87F8, type = "func", source = "Initializes party draw layers and clears the Myria room darken tint." }
 Scene_MyriaDarkenGrow = { addr = 0x801F8874, type = "func", source = "Raises the Myria room darken tint to full strength while keeping Myria and Peco highlighted." }
 Scene_MyriaDarkenHold = { addr = 0x801F8930, type = "func", source = "Holds the Myria room darken overlay while highlighting Myria and Peco." }
 Scene_HighlightMyriaActors = { addr = 0x801F8958, type = "func", source = "Places Myria (0x261) and Peco (0x308) on draw layer 3 above the darken overlay." }
-Scene_UpdateActorMode_801F8A5C = { addr = 0x801F8A5C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateBandMode = { addr = 0x801F8A5C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_BandStart = { addr = 0x801F8AA0, type = "func", source = "clears the speeds and sets the half extent" }
 Scene_BandGrow = { addr = 0x801F8BC4, type = "func", source = "raises the extent by its speed and draws the lines" }
 Scene_BandFlash = { addr = 0x801F8C78, type = "func", source = "draws the lines and the white flash quad" }
@@ -89,7 +89,7 @@ Party_ReplaceWithRyuReiGarr = { addr = 0x801FE3C8, type = "func", source = "Remo
 Party_JoinReiGarr = { addr = 0x801FE49C, type = "func", source = "Joins Rei and Garr and loads the palettes." }
 Scene_SetPartyRyuAdultNinaAdultGarr = { addr = 0x801FE4CC, type = "func", source = "Streams the EMI family for adult Ryu, adult Nina and Garr, empties g_Game.party_size, joins the three in that order with Party_MemberJoin and restages the party palettes." }
 Scene_SetPartyRyuAdultNinaAdultRei = { addr = 0x801FE520, type = "func", source = "Streams the EMI family for adult Ryu, adult Nina and Rei, empties g_Game.party_size, joins the three with Party_MemberJoin and restages the party palettes." }
-Scene_ModeIdle_801FE574 = { addr = 0x801FE574, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_DispatchIdle = { addr = 0x801FE574, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_SceneEntityDispatch = { addr = 0x801FE57C, type = "Callback", size = 0x14, source = "scenario entity dispatch table" }
 g_SceneActorModeHandlers = { addr = 0x801FE590, type = "Callback", size = 0x10, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
 g_GlowModeHandlers = { addr = 0x801FE5A0, type = "Callback", size = 0x10, source = "Mode dispatch table for the scena15 glow actor." }

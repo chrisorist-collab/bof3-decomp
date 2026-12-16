@@ -10,7 +10,7 @@ Scene_EnterTitleIntro = { addr = 0x801F6E30, type = "func", source = "Sets up ca
 Scene_EnterMineIntro = { addr = 0x801F6EB0, type = "func", source = "Starts the Dauna Mine intro cutscene on first entry to AREA_ID_DAUNA_MINE_INTRO." }
 Scene_EnterMineWorker = { addr = 0x801F6F30, type = "func", source = "Sets up scroll route, camera pan actor, or party on entering AREA_ID_DAUNA_MINE_WORKER." }
 Scene_ModeRun = { addr = 0x801F7144, type = "func", source = "Scenario mode 2: dispatches the active scena16 cutscene step handler." }
-Scene_ModeIdle_801F7180 = { addr = 0x801F7180, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_ModeIdle = { addr = 0x801F7180, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_ExitTitleIntro = { addr = 0x801F7188, type = "func", source = "Step 1 handler: restores palette and audio, stops intro BGM, and exits the intro thread." }
 Scene_RunMineIntro = { addr = 0x801F7230, type = "func", source = "Step 2 handler: runs the Dauna Mine opening intro sequence and credit text overlays." }
 Scene_RunTitleIntro = { addr = 0x801F7790, type = "func", source = "Step 3 handler: runs the scrolling title intro sequence with fading captions." }
@@ -22,7 +22,7 @@ Scene_TestArriveNone = { addr = 0x801F83A8, type = "func", source = "No-op arriv
 GFX_PaletteCopyCapped = { addr = 0x801F83B0, type = "func", source = "Copies 16 colours from 0x80033800, replaces each 5-bit component above the argument limit with the argument, stores them at 0x80037800 with bit 15 set on non-zero colours and raises g_GfxPalettePending." }
 Scene_RestorePalette = { addr = 0x801F845C, type = "func", source = "same body as emi/scenario/scena13/00@0x801FB164 Scene_RestorePalette" }
 Scene_ClearParty = { addr = 0x801F84AC, type = "func", source = "Resets the party to Whelp: streams the Whelp EMI family, sets the field and battle orders to 0xFF and g_Game.party_size to 0, sets the low three bits of the menu flags and joins CHAR_ID_WHELP with Party_MemberJoin." }
-Scene_ModeIdle_801F8530 = { addr = 0x801F8530, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_DispatchIdle = { addr = 0x801F8530, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_Scenario16Handlers = { addr = 0x801F8538, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 16: g_ScenarioHandlers[16] points at it." }
 g_Scenario16RunHandlers = { addr = 0x801F8570, type = "Callback", size = 0x4, source = "The 1-entry run callback table of scenario 16: D_801CD4C0[16] points at it." }
 g_Scenario16DispatchHandlers = { addr = 0x801F8574, type = "Callback", size = 0x4, source = "The 1-entry dispatch callback table of scenario 16: D_801CD510[16] points at it." }

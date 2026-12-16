@@ -302,5 +302,5 @@ MATCH void Scene_RunCabinAttack(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FB0E8 */
-MATCH void Scene_ModeIdle_801FB0E8(void) {
+MATCH void Scene_ModeIdleSlot20(void) {
 }

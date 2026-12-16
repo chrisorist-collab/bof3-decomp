@@ -274,5 +274,5 @@ ScenarioHandlers g_Scenario11Handlers = {
 Callback g_SceneFrameHandlers[3]  = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
 /* D_801FAEFC */
 Callback g_SceneStateHandlers[10] = {
-    Scene_ModeIdle, Scene_RunBoatVoyage, Scene_RunBoatArrival,    Scene_ShisuIngredientsRun, Scene_IngredientHuntRun,
-    Scene_CafeRun,  Scene_RunParchShisu, Scene_ModeIdle_801F917C, Scene_RunMarinerVoyage,    Scene_RunVoyageEnd};
+    Scene_ModeIdle, Scene_RunBoatVoyage, Scene_RunBoatArrival, Scene_ShisuIngredientsRun, Scene_IngredientHuntRun,
+    Scene_CafeRun,  Scene_RunParchShisu, Scene_ModeIdleSlot7,  Scene_RunMarinerVoyage,    Scene_RunVoyageEnd};

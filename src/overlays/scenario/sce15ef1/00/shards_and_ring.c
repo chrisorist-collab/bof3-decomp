@@ -627,7 +627,7 @@ MATCH void Scene_Scenario15ReformGatherDots(void) {
 }
 
 /* func_801D369C */
-MATCH void Scene_ClearActor_801D369C(void) {
+MATCH void Scene_Scenario15ReformClear(void) {
     Actor_Clear();
 }
 

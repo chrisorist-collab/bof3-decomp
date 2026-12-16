@@ -2,17 +2,17 @@
 
 /* D_801FE2A8 */
 Callback g_SceneStateHandlers[24] ALIGNED(4) = {
-    (Callback)Scene_ModeIdle,          (Callback)Scene_RunWoodsArrival,   (Callback)Scene_RunWakingCabin,
-    (Callback)Scene_RunYraallAmbush,   (Callback)Scene_ModeIdle_801F986C, (Callback)Scene_BunyanPlateRun,
-    (Callback)Scene_RunBunyanRaid,     (Callback)Scene_ModeIdle_801FA244, (Callback)Scene_RooftopConfrontationRun,
-    (Callback)Scene_RunNueHunt,        (Callback)Scene_RunNueExit,        (Callback)Scene_RunMcneilArrival,
-    (Callback)Scene_RunCabinMorning,   (Callback)Scene_McneilRun,         (Callback)Scene_RunManorDeparture,
-    (Callback)Scene_RunFarmRest,       (Callback)Scene_ModeIdle_801FC890, (Callback)Scene_RunHouseRest,
-    (Callback)Scene_RunCubsScene,      (Callback)Scene_ModeIdle_801FCCF4, (Callback)Scene_ShowHouseWarning,
-    (Callback)Scene_ShowBunyanWarning, (Callback)Scene_ShowWoodsWarning,  (Callback)Scene_RunCabinRest};
+    (Callback)Scene_ModeIdle,          (Callback)Scene_RunWoodsArrival,  (Callback)Scene_RunWakingCabin,
+    (Callback)Scene_RunYraallAmbush,   (Callback)Scene_ModeIdleSlot4,    (Callback)Scene_BunyanPlateRun,
+    (Callback)Scene_RunBunyanRaid,     (Callback)Scene_ModeIdleSlot7,    (Callback)Scene_RooftopConfrontationRun,
+    (Callback)Scene_RunNueHunt,        (Callback)Scene_RunNueExit,       (Callback)Scene_RunMcneilArrival,
+    (Callback)Scene_RunCabinMorning,   (Callback)Scene_McneilRun,        (Callback)Scene_RunManorDeparture,
+    (Callback)Scene_RunFarmRest,       (Callback)Scene_ModeIdleSlot16,   (Callback)Scene_RunHouseRest,
+    (Callback)Scene_RunCubsScene,      (Callback)Scene_ModeIdleSlot19,   (Callback)Scene_ShowHouseWarning,
+    (Callback)Scene_ShowBunyanWarning, (Callback)Scene_ShowWoodsWarning, (Callback)Scene_RunCabinRest};
 /* D_801FE308 */
 SceneActorCallback g_SceneWoodsActorHandlers[18] ALIGNED(4) = {
-    (SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FD484,
+    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot0,
     (SceneActorCallback)(void (*)(void))Scene_BeginCubsScene,
     (SceneActorCallback)(void (*)(void))Scene_BeginCabinRest,
     (SceneActorCallback)(void (*)(void))Scene_BeginNightRest,

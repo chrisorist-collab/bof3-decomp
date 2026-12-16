@@ -27,7 +27,7 @@ Scene_SmallSparkleRingTighten = { addr = 0x801F75E4, type = "func", source = "ri
 Scene_StartRippleDisc = { addr = 0x801F7688, type = "func", source = "projects the actor position, captures VRAM, and starts the shrinking ripple disc" }
 Scene_SparkleRingShrink = { addr = 0x801F774C, type = "func", source = "ring radius -0x10 per frame" }
 Scene_DrawRedBillboard = { addr = 0x801F77B4, type = "func", source = "draws an additive red-tinted billboard quad at the sprite's world position" }
-Scene_UpdateActorMode_801F7928 = { addr = 0x801F7928, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateBillboard = { addr = 0x801F7928, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RunActorStep = { addr = 0x801F796C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_SparkEmitterInit = { addr = 0x801F79B0, type = "func", source = "clears the pool and starts the 64 frame countdown" }
 Scene_SparkEmitterRun = { addr = 0x801F79EC, type = "func", source = "every 8th frame takes a free spark and starts it" }
@@ -60,11 +60,11 @@ Area_TrailUpdate = { addr = 0x801F8D98, type = "func", source = "Pushes the task
 Area_TrailDraw = { addr = 0x801F90C8, type = "func", source = "Draws the trail as a ribbon: a fan at each end and two shaded POLY_G4 quads between each pair of points that differ on screen; one body shared by scena07, scena08 and area088." }
 MATH_AverageAngle = { addr = 0x801F9420, type = "func", source = "Averages two 12-bit angles along the shorter arc." }
 GFX_DrawFan = { addr = 0x801F9470, type = "func", source = "Draws a fan of eight semi-transparent POLY_G3 triangles from a screen point, the centre corner shaded by the colour byte; one body shared by scena07, scena08 and area088" }
-Scene_UpdateActorMode_801F95D4 = { addr = 0x801F95D4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateVignette = { addr = 0x801F95D4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_HoldMineVignette = { addr = 0x801F9618, type = "func", source = "draws the dark ellipse vignette until leaving the Dauna Mine worker area" }
 Scene_ClearActor = { addr = 0x801F9668, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_DrawMineVignette = { addr = 0x801F9688, type = "func", source = "draws sixteen subtractive quads forming a screen-edge ellipse vignette" }
-Scene_UpdateActorMode_801F986C = { addr = 0x801F986C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateShadowLeap = { addr = 0x801F986C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_WaitShadowLeap = { addr = 0x801F98B0, type = "func", source = "arms a sixty-frame delay before launching the Weretiger shadow leap" }
 Scene_StartShadowArc = { addr = 0x801F98E0, type = "func", source = "launches the Weretiger shadow silhouette leap on Ogre Road with SE 2 and 3" }
 Scene_StepShadowWest = { addr = 0x801F995C, type = "func", source = "steps the first westbound Weretiger shadow leap arc before pivoting" }
@@ -75,13 +75,13 @@ Scene_StartFarmShadow = { addr = 0x801F9C00, type = "func", source = "launches t
 Scene_StepFarmShadow = { addr = 0x801F9C58, type = "func", source = "steps the Farm Weretiger shadow silhouette fall" }
 Scene_StartMikbaShadow = { addr = 0x801F9CE0, type = "func", source = "launches Rei's shadow leap down at Mikba Checkpoint with SE 10" }
 Scene_StepMikbaShadow = { addr = 0x801F9D30, type = "func", source = "steps Rei's shadow leap at Mikba Checkpoint until landing" }
-Scene_UpdateActorMode_801F9DBC = { addr = 0x801F9DBC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateSlashLine = { addr = 0x801F9DBC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_InitSlashLine = { addr = 0x801F9E00, type = "func", source = "places the Mikba Checkpoint sword-slash streak endpoints" }
 Scene_SweepSlashLine = { addr = 0x801F9E50, type = "func", source = "sweeps the sword-slash streak endpoints west across the screen" }
 Scene_CloseSlashLine = { addr = 0x801F9EC4, type = "func", source = "contracts the trailing endpoint of the sword-slash streak" }
 Scene_StepAdvanceActorMode = { addr = 0x801F9F2C, type = "func", source = "Calls Scene_AdvanceActorMode." }
 Scene_EndSlashLine = { addr = 0x801F9F4C, type = "func", source = "advances the final hold mode before clearing the sword-slash actor" }
-Scene_ClearActor_801F9F6C = { addr = 0x801F9F6C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_ClearSlashLine = { addr = 0x801F9F6C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_DrawShadowDisc = { addr = 0x801F9F8C, type = "func", source = "draws a wobbled dark semi-transparent disc of horizontal scanline segments" }
 Scene_DrawSlashLine = { addr = 0x801FA19C, type = "func", source = "draws an additive Gouraud line between two projected world endpoints" }
 Scene_RunFrame = { addr = 0x801FA294, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }

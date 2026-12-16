@@ -523,7 +523,7 @@ MATCH void Scene_GiveFlier(void) {
 }
 
 /* func_801FC688 */
-MATCH void Scene_ModeIdle_801FC688(void) {
+MATCH void Scene_ActorIdleSlot6(void) {
 }
 
 /* func_801FC690 */

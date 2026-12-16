@@ -47,7 +47,7 @@ Scene_RunCheckpoint = { addr = 0x801FC718, type = "func", source = "runs the Rha
 Scene_SeedRhapalaActor = { addr = 0x801FCB80, type = "func", source = "allocates and seeds a cutscene field actor for the Rhapala party leader" }
 Scene_SyncRhapalaParty = { addr = 0x801FCD38, type = "func", source = "dispatches the Rhapala party archive setup for the loaded character index" }
 Scene_DispatchActor = { addr = 0x801FCDD0, type = "func", source = "dispatches a scenario actor to its callback handler" }
-Scene_ModeIdle_801FCE10 = { addr = 0x801FCE10, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_ActorIdleSlot0 = { addr = 0x801FCE10, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_WyndiaCastleBegin = { addr = 0x801FCE18, type = "func", source = "trigger that sets the scene mode to 1 at step 0" }
 Scene_BeginWyndiaCourt = { addr = 0x801FCE6C, type = "func", source = "starts the Wyndia Castle interior dialogue sequence" }
 Scene_BeginCourtWalk = { addr = 0x801FCEC0, type = "func", source = "starts the Wyndia Castle directional walk sequence once" }
@@ -70,7 +70,7 @@ Scene_LandJumpMove = { addr = 0x801FD748, type = "func", source = "drops a jumpi
 Scene_CheckRhapalaStep = { addr = 0x801FD800, type = "func", source = "checks step triggers across Wyndia, Rhapala, Maekyss Gorge, and Lighthouse" }
 Scene_CheckRhapalaCell = { addr = 0x801FDD14, type = "func", source = "checks cell coordinate triggers inside the Lighthouse" }
 Scene_CheckFlameChrysm = { addr = 0x801FDD7C, type = "func", source = "starts the Lighthouse Flame Chrysm check based on inventory count" }
-Scene_ModeIdle_801FDE2C = { addr = 0x801FDE2C, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_RhapalaHookIdle = { addr = 0x801FDE2C, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_TriggerGenerator = { addr = 0x801FDE34, type = "func", source = "starts the Lighthouse generator power-up sequence before it is lit" }
 Scene_TriggerBeacon = { addr = 0x801FDEA4, type = "func", source = "starts the Lighthouse rooftop beacon and Faerie Tiara sequence" }
 Party_LoadRyuMomo = { addr = 0x801FDFFC, type = "func", source = "Loads the young party archives, rebuilds the battlers, joins young Ryu and Momo and loads the palettes." }
@@ -81,7 +81,7 @@ Party_JoinMomo = { addr = 0x801FE11C, type = "func", source = "Adds Momo to the 
 Party_JoinPeco = { addr = 0x801FE13C, type = "func", source = "Adds Peco to the party." }
 Scene_JoinNina = { addr = 0x801FE15C, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild and joins character 1 (CHAR_ID_NINA_YOUNG) with Party_MemberJoin, without the palette restage of Scene_JoinAdultNina." }
 Party_LoadGarr = { addr = 0x801FE198, type = "func", source = "Loads the young party archives with Garr, rebuilds the battlers and joins Garr." }
-Scene_JoinNina_801FE1D4 = { addr = 0x801FE1D4, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild and joins character 1 (CHAR_ID_NINA_YOUNG) with Party_MemberJoin, without the palette restage of Scene_JoinAdultNina." }
+Scene_JoinNinaSlot8 = { addr = 0x801FE1D4, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild and joins character 1 (CHAR_ID_NINA_YOUNG) with Party_MemberJoin, without the palette restage of Scene_JoinAdultNina." }
 Party_LoadNinaGarr = { addr = 0x801FE210, type = "func", source = "Loads the young party archives with Garr, rebuilds the battlers and joins young Nina and Garr." }
 Scene_RemoveRyuGarr = { addr = 0x801FE254, type = "func", source = "removes RyuYoung and Garr from the party and reloads palettes (scena06)" }
 Scene_RemoveRyuMomo = { addr = 0x801FE284, type = "func", source = "removes RyuYoung and Momo from the party and reloads palettes (scena06)" }

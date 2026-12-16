@@ -40,7 +40,7 @@ MATCH void Scene_DebugSpawnActor(void) {
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801F6D50 */
-MATCH void Scene_ModeIdle_801F6D50(void) {
+MATCH void Scene_ActorIdleSlot0(void) {
 }
 
 /* func_801F6D58 */
@@ -57,7 +57,7 @@ MATCH s8 Scene_Scenario19TestStepTrigger(s32 x, s32 y) {
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungTeepoRei.inc.c"
 
 /* func_801F6DB4 */
-MATCH void Scene_ModeIdle_801F6DB4(void) {
+MATCH void Scene_DispatchIdle(void) {
 }
 
 /* D_801F6DD0 */

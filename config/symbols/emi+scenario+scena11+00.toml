@@ -25,11 +25,11 @@ Scene_IngredientHuntRun = { addr = 0x801F7F08, type = "func", source = "Runs the
 Scene_SetupShalySeed = { addr = 0x801F82D8, type = "func", source = "Configures the falling Shaly Seed sprite actor after Peco headbutts the tree." }
 Scene_CafeRun = { addr = 0x801F83C8, type = "func", source = "Runs the Rhapala Cafe minigame and Vinegar reward cutscene." }
 Scene_RunParchShisu = { addr = 0x801F8B84, type = "func", source = "Runs the Parch Mayor Shisu tasting screen and pass or fail cutscenes." }
-Scene_ModeIdle_801F917C = { addr = 0x801F917C, type = "func", source = "Idle scenario step handler." }
+Scene_ModeIdleSlot7 = { addr = 0x801F917C, type = "func", source = "Idle scenario step handler." }
 Scene_RunMarinerVoyage = { addr = 0x801F9184, type = "func", source = "Runs the Legendary Mariner hut cutscene and Outer Sea crossing." }
 Scene_RunVoyageEnd = { addr = 0x801FA3A4, type = "func", source = "Runs the post-crossing Mariner dialogue, chapter advance, and return to Steel Beach." }
 Scene_DispatchActor = { addr = 0x801FA5B8, type = "func", source = "dispatches a scenario actor to its callback handler" }
-Scene_ModeIdle_801FA5F8 = { addr = 0x801FA5F8, type = "func", source = "Idle scenario actor dispatch handler." }
+Scene_ActorIdleSlot0 = { addr = 0x801FA5F8, type = "func", source = "Idle scenario actor dispatch handler." }
 Scene_BeginBoatArrival = { addr = 0x801FA600, type = "func", source = "Starts the Zig boat arrival follow-up sequence when not yet seen." }
 Scene_ShisuIngredientsBegin = { addr = 0x801FA674, type = "func", source = "Starts the Shisu ingredient quest briefing." }
 Scene_CafeBegin = { addr = 0x801FA6C0, type = "func", source = "Starts the Rhapala Cafe vinegar sequence." }
@@ -50,9 +50,9 @@ Scene_Scenario11TestCellTrigger = { addr = 0x801FAB6C, type = "func", source = "
 Scene_JoinAdultNinaMomo = { addr = 0x801FAB74, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild, joins character 8 (CHAR_ID_NINA_ADULT) then character 5 (CHAR_ID_MOMO) with Party_MemberJoin and restages every party palette through Party_LoadPalettes." }
 Scene_JoinAdultNina = { addr = 0x801FABC0, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild, joins character 8 (CHAR_ID_NINA_ADULT) with Party_MemberJoin and restages every party palette through Party_LoadPalettes." }
 Scene_JoinMomo = { addr = 0x801FAC04, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild, joins character 5 (CHAR_ID_MOMO) with Party_MemberJoin and restages every party palette through Party_LoadPalettes." }
-Scene_JoinAdultNinaMomo_801FAC48 = { addr = 0x801FAC48, type = "func", source = "Second copy of Scene_JoinAdultNinaMomo in this image." }
+Scene_JoinAdultNinaMomoSlot3 = { addr = 0x801FAC48, type = "func", source = "Second copy of Scene_JoinAdultNinaMomo in this image." }
 Scene_JoinMomoWithGarr = { addr = 0x801FAC94, type = "func", source = "Adds Momo to the party and loads the adult Ryu, Garr and Momo resources in scena11." }
-Scene_JoinMomo_801FACD8 = { addr = 0x801FACD8, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild, joins character 5 (CHAR_ID_MOMO) with Party_MemberJoin and restages every party palette through Party_LoadPalettes." }
+Scene_JoinMomoSlot5 = { addr = 0x801FACD8, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild, joins character 5 (CHAR_ID_MOMO) with Party_MemberJoin and restages every party palette through Party_LoadPalettes." }
 Scene_JoinMomoPeco = { addr = 0x801FAD1C, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild, joins character 5 (CHAR_ID_MOMO) then character 6 (CHAR_ID_PECO) with Party_MemberJoin and restages every party palette through Party_LoadPalettes." }
 Scene_JoinPeco = { addr = 0x801FAD68, type = "func", source = "Streams the party resource family through EMI_PartyLoadArchives, rebuilds the battlers with Party_BattlersBuild, joins character 6 (CHAR_ID_PECO) with Party_MemberJoin and restages every party palette through Party_LoadPalettes." }
 Scene_JoinReiGarr = { addr = 0x801FADAC, type = "func", source = "Streams the EMI family for adult Ryu, Rei and Garr, rebuilds the battlers, joins Rei then Garr with Party_MemberJoin (func_801C187C) and restages every party palette through Party_LoadPalettes." }

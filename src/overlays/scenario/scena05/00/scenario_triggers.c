@@ -154,7 +154,7 @@ MATCH static void Scene_SeedContestActor(s32 script_id){
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801FCA98 */
-MATCH void Scene_ModeIdle_801FCA98(void) {
+MATCH void Scene_ActorIdleSlot0(void) {
 }
 
 /* func_801FCAA0 */
@@ -371,7 +371,7 @@ MATCH void Party_JoinGarr(void) {
 #include "overlays/scenario/shared/Scene_JoinNina.inc.c"
 
 /* func_801FD49C */
-MATCH void Scene_JoinNina_801FD49C(void) {
+MATCH void Scene_JoinNinaSlot10(void) {
     SCENE_JOIN_NINA();
 }
 

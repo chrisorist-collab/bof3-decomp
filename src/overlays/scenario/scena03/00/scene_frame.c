@@ -15,7 +15,7 @@ MATCH void Scene_FreePaletteFades(void) {
 }
 
 /* func_801F7A9C */
-MATCH static void Scene_UpdateActorMode_801F7A9C(void) {
+MATCH static void Scene_UpdateBurstArm(void) {
     SYS_DISPATCH_TASK(g_SceneBurstArmHandlers, mode, g_Self);
 }
 
@@ -121,7 +121,7 @@ MATCH void Scene_CollapseBurstArm(void) {
 }
 
 /* func_801F7DF0 */
-MATCH static void Scene_UpdateActorMode_801F7DF0(void) {
+MATCH static void Scene_UpdateBurst(void) {
     SYS_DISPATCH_TASK(g_SceneBurstHandlers, mode, g_Self);
 }
 
@@ -263,7 +263,7 @@ MATCH static void Scene_ArmDrawTriangle(s32* vertices, s32 v0, s32 v1, s32 v2) {
 }
 
 /* func_801F82E4 */
-MATCH static void Scene_UpdateActorMode_801F82E4(void) {
+MATCH static void Scene_UpdateRayEmitter(void) {
     SYS_DISPATCH_TASK(g_SceneEmitterHandlers, mode, g_Self);
 }
 
@@ -301,7 +301,7 @@ MATCH void Scene_ClearActor(void) {
 }
 
 /* func_801F844C */
-MATCH static void Scene_UpdateActorMode_801F844C(void) {
+MATCH static void Scene_UpdateRay(void) {
     SYS_DISPATCH_TASK(g_SceneRayHandlers, mode, g_Self);
 }
 
@@ -349,12 +349,12 @@ MATCH void Scene_RayDraw(void) {
 }
 
 /* func_801F85DC */
-MATCH void Scene_ClearActor_801F85DC(void) {
+MATCH void Scene_RayClear(void) {
     Actor_Clear();
 }
 
 /* func_801F85FC */
-MATCH static void Scene_UpdateActorMode_801F85FC(void) {
+MATCH static void Scene_UpdateDisc(void) {
     SYS_DISPATCH_TASK(g_SceneDiscHandlers, mode, g_Self);
 }
 
@@ -397,7 +397,7 @@ MATCH void Area_ShrinkDisc(void) {
 }
 
 /* func_801F88DC */
-MATCH void Scene_ClearActor_801F88DC(void) {
+MATCH void Scene_DiscClear(void) {
     Actor_Clear();
 }
 

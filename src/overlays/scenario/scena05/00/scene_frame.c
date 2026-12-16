@@ -74,7 +74,7 @@ MATCH void Scene_StepRingEmitter(void) {
 }
 
 /* func_801F7640 */
-MATCH void Scene_ClearActor_801F7640(void) {
+MATCH void Scene_ClearRingEmitter(void) {
     Actor_Clear();
 }
 
@@ -449,9 +449,9 @@ MATCH void Scene_RunCafeVisit(void) {
 }
 
 /* func_801F8554 */
-MATCH void Scene_ModeIdle_801F8554(void) {
+MATCH void Scene_ModeIdleSlot2(void) {
 }
 
 /* func_801F855C */
-MATCH void Scene_ModeIdle_801F855C(void) {
+MATCH void Scene_ModeIdleSlot3(void) {
 }

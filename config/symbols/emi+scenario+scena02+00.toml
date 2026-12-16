@@ -32,7 +32,7 @@ Scene_ModeRun = { addr = 0x801F7A60, type = "func", source = "dispatches the sta
 Scene_CheckCourtyardGuards = { addr = 0x801F7A9C, type = "func", source = "tests all active McNeil courtyard guard sightlines and alarm triggers" }
 Scene_ModeIdle = { addr = 0x801F7C30, type = "func", source = "scene mode 1 of the state_04 table, in the scene_modes unit" }
 Scene_RunManorApproach = { addr = 0x801F7C38, type = "func", source = "runs the McNeil Manor approach, gate entry, and camp rest sequence" }
-Scene_ModeIdle_801F8068 = { addr = 0x801F8068, type = "func", source = "scene mode 3 of the state_04 table, in the manor_courtyard unit" }
+Scene_ModeIdleSlot3 = { addr = 0x801F8068, type = "func", source = "scene mode 3 of the state_04 table, in the manor_courtyard unit" }
 Scene_RunWallInfiltration = { addr = 0x801F8070, type = "func", source = "runs scaling the McNeil Manor wall into the courtyard" }
 Scene_ShowManorBoundary = { addr = 0x801F8264, type = "func", source = "shows the boundary warning message outside McNeil Manor" }
 Scene_RunCourtyardRetreat = { addr = 0x801F82F4, type = "func", source = "prompts to leave the McNeil Manor courtyard and resets guard patrol flags" }
@@ -49,9 +49,9 @@ Scene_ManorRoofRun = { addr = 0x801FA1F0, type = "func", source = "scene mode 16
 Scene_RunMcneilHeist = { addr = 0x801FA548, type = "func", source = "runs the McNeil treasury heist, quake, boss battle, and return to Cedar Woods" }
 Scene_RunFarmReturn = { addr = 0x801FAA68, type = "func", source = "runs the post-heist return cutscene at Cedar Woods and the farm" }
 Scene_RunCabinAttack = { addr = 0x801FAC54, type = "func", source = "runs Balio and Sunder's attack on Cedar Woods House and transfer to Bunyan's" }
-Scene_ModeIdle_801FB0E8 = { addr = 0x801FB0E8, type = "func", source = "scene mode 20 of the state_04 table, in the balio_sunder unit" }
+Scene_ModeIdleSlot20 = { addr = 0x801FB0E8, type = "func", source = "scene mode 20 of the state_04 table, in the balio_sunder unit" }
 Scene_RunBunyanRecovery = { addr = 0x801FB0F0, type = "func", source = "runs Ryu recovering at Bunyan's cabin and departing to advance the chapter" }
-Scene_ModeIdle_801FB2F8 = { addr = 0x801FB2F8, type = "func", source = "scene mode 22 of the state_04 table, in the 44F0 unit" }
+Scene_ModeIdleSlot22 = { addr = 0x801FB2F8, type = "func", source = "scene mode 22 of the state_04 table, in the 44F0 unit" }
 Scene_GrantManorZenny = { addr = 0x801FB300, type = "func", source = "awards fifty zenny and sets the manor reward flag" }
 Scene_RunGuardBribe = { addr = 0x801FB36C, type = "func", source = "runs the fifty-zenny guard bribe dialogue in McNeil Manor" }
 Scene_RunWalletEvent = { addr = 0x801FB6C4, type = "func", source = "runs the McNeil Manor wallet pickup, return, and confrontation sequence" }
@@ -62,14 +62,14 @@ Scene_TestPartyNearY = { addr = 0x801FBF94, type = "func", source = "SCENA02_TRI
 Scene_TestPartyBehindX = { addr = 0x801FC044, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
 Scene_CheckGuardSouth = { addr = 0x801FC0F4, type = "func", source = "triggers capture if the party enters the vision box south of a guard" }
 Scene_CheckGuardNorth = { addr = 0x801FC1A4, type = "func", source = "triggers capture if the party enters the vision box north of a guard" }
-Scene_TestPartyNearY_801FC25C = { addr = 0x801FC25C, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
+Scene_CheckGuard1East = { addr = 0x801FC25C, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
 Scene_CheckGuardAhead = { addr = 0x801FC308, type = "func", source = "triggers capture if the party enters the narrow vision corridor north of a guard" }
-Scene_TestPartyBehindX_801FC3B4 = { addr = 0x801FC3B4, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
-Scene_TestPartyNearY_801FC46C = { addr = 0x801FC46C, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
+Scene_CheckGuard6West = { addr = 0x801FC3B4, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
+Scene_CheckGuard7East = { addr = 0x801FC46C, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
 Scene_TestPartyBandY = { addr = 0x801FC518, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
-Scene_TestPartyBandY_801FC5D0 = { addr = 0x801FC5D0, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
+Scene_CheckGuard4Band = { addr = 0x801FC5D0, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
 Scene_TestPartyNearX = { addr = 0x801FC688, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
-Scene_TestPartyNearX_801FC734 = { addr = 0x801FC734, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
+Scene_CheckGuard9South = { addr = 0x801FC734, type = "func", source = "SCENA02_TRIGGER macro: party position test against the trigger actor" }
 Scene_CheckAlarmTrigger = { addr = 0x801FC7E4, type = "func", source = "starts the courtyard alarm sequence when Ryu or Teepo strikes the bell" }
 Scene_CheckAlarmRepeat = { addr = 0x801FC9CC, type = "func", source = "replays the alarm bell SE when Ryu or Teepo strikes it again" }
 Scene_TriggerGuardCapture = { addr = 0x801FCB54, type = "func", source = "starts the courtyard guard capture cutscene when spotted" }
@@ -78,10 +78,10 @@ Scene_ShakeManorCamera = { addr = 0x801FCBDC, type = "func", source = "alternate
 Scene_SeedManorActor = { addr = 0x801FCD14, type = "func", source = "allocates and seeds a cutscene field actor for the manor leader" }
 Scene_SeedAlarmActor = { addr = 0x801FCECC, type = "func", source = "allocates and seeds an alarm cutscene field actor for the manor leader" }
 Scene_DispatchManorActor = { addr = 0x801FD084, type = "func", source = "dispatches an interacted McNeil Manor scenario actor by its callback index" }
-Scene_ModeIdle_801FD0C4 = { addr = 0x801FD0C4, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_ActorIdleSlot0 = { addr = 0x801FD0C4, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_BeginManorShop = { addr = 0x801FD0CC, type = "func", source = "starts the Cedar Woods House post-heist shop prompt" }
 Scene_BeginWoodsShop = { addr = 0x801FD114, type = "func", source = "starts the Cedar Woods House shop prompt" }
-Scene_ModeIdle_801FD15C = { addr = 0x801FD15C, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_ActorIdleSlot3 = { addr = 0x801FD15C, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_BeginWallClimb = { addr = 0x801FD164, type = "func", source = "starts climbing the McNeil Manor wall from the main spot" }
 Scene_BeginSideClimb = { addr = 0x801FD1DC, type = "func", source = "starts climbing the McNeil Manor wall from the alternate spot" }
 Scene_FlagFirstSwitch = { addr = 0x801FD254, type = "func", source = "sets script variable 1 for the first manor switch" }
@@ -96,7 +96,7 @@ Scene_EnterCourtyardGate = { addr = 0x801FD3BC, type = "func", source = "starts 
 Scene_ManorCutsceneBegin = { addr = 0x801FD40C, type = "func", source = "trigger that sets the scene mode to 15 at step 0" }
 Scene_OpenRoofHatch = { addr = 0x801FD450, type = "func", source = "opens the McNeil Manor roof hatch sequence with a chime" }
 Scene_BeginFarmReturn = { addr = 0x801FD490, type = "func", source = "starts the post-heist return cutscene" }
-Scene_ModeIdle_801FD4E4 = { addr = 0x801FD4E4, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_ActorIdleSlot18 = { addr = 0x801FD4E4, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_BeginManorCamp = { addr = 0x801FD4EC, type = "func", source = "starts the McNeil Manor camp rest prompt" }
 Scene_OpenManorShop = { addr = 0x801FD53C, type = "func", source = "starts the McNeil Manor interior shop prompt" }
 Scene_BeginManorZenny = { addr = 0x801FD574, type = "func", source = "starts the fifty-zenny manor reward event" }

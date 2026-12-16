@@ -26,7 +26,7 @@ Scene_RunMyriaStation = { addr = 0x801F9320, type = "func", source = "Step 5 han
 Scene_RunEdenFlashback = { addr = 0x801F9834, type = "func", source = "Step 6 handler: runs the Eden arrival, grayscale memory montage, and entry to Ryu's Dream." }
 Scene_ShowMemberReply = { addr = 0x801FA904, type = "func", source = "Starts the first matching party member's Eden reaction dialogue from a priority list." }
 Scene_RunTeepoFight = { addr = 0x801FA9C8, type = "func", source = "Step 7 handler: runs Ryu's Dream party splits, the Eden Teepo battle, Card Key A pickup, and chapter advance." }
-Scene_ModeIdle_801FB374 = { addr = 0x801FB374, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_ModeIdleSlot9 = { addr = 0x801FB374, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_DispatchActor = { addr = 0x801FB37C, type = "func", source = "dispatches a scenario actor to its callback handler" }
 Scene_TalkNinaCamp = { addr = 0x801FB3BC, type = "func", source = "Actor callback: starts Nina's desert camp dialogue." }
 Scene_TalkReiCamp = { addr = 0x801FB414, type = "func", source = "Actor callback: starts Rei's desert camp dialogue." }

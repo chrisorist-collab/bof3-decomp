@@ -57,7 +57,7 @@ MATCH void Scene_EndingRunStage(void) {
 }
 
 /* func_801F78D8 */
-MATCH void Scene_ModeIdle_801F78D8(void) {
+MATCH void Scene_EndingStageIdle(void) {
 }
 
 /* func_801F78E0 */
@@ -886,5 +886,5 @@ MATCH s8 Scene_Scenario17TestStepTrigger(s32 x, s32 y) {
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungTeepoRei.inc.c"
 
 /* func_801F9720 */
-MATCH void Scene_ModeIdle_801F9720(void) {
+MATCH void Scene_DispatchIdle(void) {
 }

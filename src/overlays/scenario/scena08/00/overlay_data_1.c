@@ -34,7 +34,7 @@ Callback g_SceneShadowLeapModes[10] ALIGNED(4) = {(Callback)Scene_WaitShadowLeap
 /* D_801FE938 */
 Callback g_SceneSlashLineModes[6] ALIGNED(4)   = {(Callback)Scene_InitSlashLine,  (Callback)Scene_SweepSlashLine,
                                                   (Callback)Scene_CloseSlashLine, (Callback)Scene_StepAdvanceActorMode,
-                                                  (Callback)Scene_EndSlashLine,   (Callback)Scene_ClearActor_801F9F6C};
+                                                  (Callback)Scene_EndSlashLine,   (Callback)Scene_ClearSlashLine};
 /* D_801FE950 */
 ScenarioHandlers g_Scenario08Handlers ALIGNED(4) = {
     Scene_RunFrame, Scene_DispatchActor, Scene_CheckAdultStep, Scene_CheckAdultArrive, NULL,

@@ -190,7 +190,7 @@ s32  Scene_MarkTowerIntro(void* entity, void* flags);
 void Scene_BeginRocketLaunch(void);
 void Party_ResetToRyuNinaYoung(void);
 void Scene_SetPartyRyuYoungNinaYoungMomo(void);
-void Scene_ModeIdle_801FA178(void);
+void Scene_DispatchIdle(void);
 
 /* D_801FA234 */
 extern Callback g_Scenario04RunHandlers[];

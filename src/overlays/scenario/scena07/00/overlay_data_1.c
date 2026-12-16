@@ -1,16 +1,11 @@
 #include "scena07_00.h"
 
 /* D_801FDD14 */
-Callback g_SceneEntityDispatch[10] ALIGNED(4)   = {(Callback)Scene_RunActorStep,
-                                                   (Callback)Scene_StepAreaTint,
-                                                   (Callback)Scene_UpdateActorStep_801F700C,
-                                                   (Callback)Scene_UpdateActorStep_801F73C4,
-                                                   (Callback)Scene_UpdateActorStep_801F75F4,
-                                                   (Callback)Scene_UpdateActorStep_801F786C,
-                                                   (Callback)Scene_UpdateActorStep_801F79EC,
-                                                   (Callback)Scene_UpdateActorStep_801F7B9C,
-                                                   (Callback)Scene_UpdateActorStep_801F7D28,
-                                                   (Callback)Scene_UpdateActorStep_801F7E24};
+Callback g_SceneEntityDispatch[10] ALIGNED(4)   = {(Callback)Scene_RunActorStep,    (Callback)Scene_StepAreaTint,
+                                                   (Callback)Scene_UpdateDropTrail, (Callback)Scene_UpdateStreak,
+                                                   (Callback)Scene_UpdateColumn,    (Callback)Scene_UpdateRightRing,
+                                                   (Callback)Scene_UpdateRingSpark, (Callback)Scene_UpdateLeftRing,
+                                                   (Callback)Scene_UpdateSphere,    (Callback)Scene_UpdateGlideTrail};
 /* D_801FDD3C */
 Callback g_SceneActorStepHandlers[3] ALIGNED(4) = {(Callback)Scene_SparkEmitterInit, (Callback)Scene_SparkEmitterRun,
                                                    (Callback)Scene_SparkEmitterEnd};
@@ -48,7 +43,7 @@ Callback g_SceneSphereSteps[2] ALIGNED(4)     = {(Callback)Scene_InitLightSphere
 Callback g_SceneGlideTrailSteps[8] ALIGNED(4) = {(Callback)Scene_TrailPrime,     (Callback)Scene_TrailGlideStep,
                                                  (Callback)Scene_HoldGlideTrail, (Callback)Scene_BrightenGlidePanel,
                                                  (Callback)Scene_FadeGlidePanel, (Callback)Scene_HoldGlidePanel,
-                                                 (Callback)Scene_EndGlidePanel,  (Callback)Scene_ClearActor_801F81B4};
+                                                 (Callback)Scene_EndGlidePanel,  (Callback)Scene_ClearGlidePanel};
 /* D_801FDDF0 */
 void (*g_SceneSparkCallbacks[3])(FallingSpark* spark)
     ALIGNED(4)                                   = {(void (*)(FallingSpark* spark))(void (*)(void))Scene_SparkStepGlow,

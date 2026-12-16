@@ -67,7 +67,7 @@ void Scene_Scenario15RingRewind(void);
 void Scene_Scenario15RingShrink(void);
 void Scene_Scenario15RingStart(void);
 
-void Scene_ClearActor_801D369C(void);
+void Scene_Scenario15ReformClear(void);
 void Scene_Scenario15ReformCapture(void);
 void Scene_Scenario15ReformGatherDots(void);
 void Scene_Scenario15ReformSampleDots(void);

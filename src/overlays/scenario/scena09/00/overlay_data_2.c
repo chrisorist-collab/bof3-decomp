@@ -2,16 +2,16 @@
 
 /* D_801FE3EC */
 Callback g_SceneStateHandlers[17] ALIGNED(4) = {
-    (Callback)Scene_ModeIdle,           (Callback)Scene_RunEygnockRoad,    (Callback)Scene_RunPlantArrival,
-    (Callback)Scene_RunYggdrasilMeet,   (Callback)Scene_RunPlantSwitches,  (Callback)Scene_RunPlantTalk,
-    (Callback)Scene_RunFactoryConsoles, (Callback)Scene_RunFactoryRooms,   (Callback)Scene_RunFactorySlug,
-    (Callback)Scene_RunFactoryBoss,     (Callback)Scene_RunCastleTalk,     (Callback)Scene_RunAngelTower,
-    (Callback)Scene_ModeIdle_801FC588,  (Callback)Scene_ModeIdle_801FC5DC, (Callback)Scene_RunPlantCamp,
+    (Callback)Scene_ModeIdle,           (Callback)Scene_RunEygnockRoad,   (Callback)Scene_RunPlantArrival,
+    (Callback)Scene_RunYggdrasilMeet,   (Callback)Scene_RunPlantSwitches, (Callback)Scene_RunPlantTalk,
+    (Callback)Scene_RunFactoryConsoles, (Callback)Scene_RunFactoryRooms,  (Callback)Scene_RunFactorySlug,
+    (Callback)Scene_RunFactoryBoss,     (Callback)Scene_RunCastleTalk,    (Callback)Scene_RunAngelTower,
+    (Callback)Scene_ModeIdleSlot14,     (Callback)Scene_ModeIdleSlot15,   (Callback)Scene_RunPlantCamp,
     (Callback)Scene_RunWyndiaEscape,    (Callback)Scene_RunRhapalaGate};
 /* D_801FE430 */
 u8                 g_SceneShakeOffsets[4] ALIGNED(4)   = {0x00, 0x01, 0x00, 0xFF};
 /* D_801FE434 */
-SceneActorCallback g_SceneActorDispatch[16] ALIGNED(4) = {(SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FC624,
+SceneActorCallback g_SceneActorDispatch[16] ALIGNED(4) = {(SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot0,
                                                           (SceneActorCallback)(void (*)(void))Scene_BeginPlantTalk,
                                                           (SceneActorCallback)(void (*)(void))Scene_BeginPlantPrompt,
                                                           (SceneActorCallback)(void (*)(void))Scene_BeginPlantSwitch,
@@ -23,7 +23,7 @@ SceneActorCallback g_SceneActorDispatch[16] ALIGNED(4) = {(SceneActorCallback)(v
                                                           (SceneActorCallback)(void (*)(void))Scene_UnlockThirdConsole,
                                                           (SceneActorCallback)(void (*)(void))Scene_MarkFactoryEvent,
                                                           (SceneActorCallback)(void (*)(void))Scene_UnlockFourthConsole,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FC870,
+                                                          (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot12,
                                                           (SceneActorCallback)(void (*)(void))Scene_BeginWyndiaIntro,
                                                           (SceneActorCallback)(void (*)(void))Scene_BeginCastleArrival,
                                                           (SceneActorCallback)(void (*)(void))Scene_BeginCastleMeeting};

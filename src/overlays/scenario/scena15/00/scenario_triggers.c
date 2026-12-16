@@ -708,5 +708,5 @@ MATCH void Scene_SetPartyRyuAdultNinaAdultGarr(void) {
 #include "overlays/scenario/shared/Scene_SetPartyRyuAdultNinaAdultRei.inc.c"
 
 /* func_801FE574 */
-MATCH void Scene_ModeIdle_801FE574(void) {
+MATCH void Scene_DispatchIdle(void) {
 }

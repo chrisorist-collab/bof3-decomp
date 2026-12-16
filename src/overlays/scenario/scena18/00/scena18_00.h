@@ -20,9 +20,9 @@ void Scene_DispatchActor(Actor* entity);
 s8   Scene_Scenario18TestStepTrigger(s32 x, s32 y);
 s8   Scene_Scenario18TestArriveTrigger(s32 x, s32 y);
 void Scene_ModeIdle(void);
-void Scene_ModeIdle_801F6CEC(void);
+void Scene_ActorIdleSlot0(void);
 void Scene_SetPartyRyuYoungTeepoRei(void);
-void Scene_ModeIdle_801F6D50(void);
+void Scene_DispatchIdle(void);
 
 extern ScenarioHandlers g_Scenario18Handlers;
 

@@ -117,7 +117,7 @@ MATCH static void Scene_Scenario15PillarAdvanceMode(void) {
 }
 
 /* func_801D1048 */
-MATCH static void Scene_ClearActor_801D1048(void) {
+MATCH static void Scene_Scenario15PillarClear(void) {
     Actor_Clear();
 }
 
@@ -268,7 +268,7 @@ MATCH void Scene_Scenario15ScanSpawn(void) {
 }
 
 /* func_801D16BC */
-MATCH static void Scene_ClearActor_801D16BC(void) {
+MATCH static void Scene_Scenario15ScanClear(void) {
     Actor_Clear();
 }
 
@@ -477,7 +477,7 @@ Callback g_SceneScenario15RedGradientModeHandlers[3] = {
 /* D_801D27D8 */
 Callback g_SceneScenario15PillarModeHandlers[5]  = {Scene_Scenario15PillarStart, Scene_Scenario15PillarRise,
                                                     Scene_StepAdvanceActorMode, Scene_Scenario15PillarAdvanceMode,
-                                                    Scene_ClearActor_801D1048};
+                                                    Scene_Scenario15PillarClear};
 /* D_801D27EC */
 Callback g_SceneScenario15BeamModeHandlers[5]    = {Scene_Scenario15BeamStart, Scene_Scenario15BeamDrop,
                                                     Scene_Scenario15BeamOpen, Scene_Scenario15BeamClose,
@@ -486,4 +486,4 @@ Callback g_SceneScenario15BeamModeHandlers[5]    = {Scene_Scenario15BeamStart, S
 Callback g_SceneScenario15RedFadeModeHandlers[3] = {Scene_Scenario15RedFadeStart, Scene_Scenario15RedFadeIn,
                                                     Scene_Scenario15RedFadeOut};
 /* D_801D280C */
-Callback g_SceneScenario15ScanModeHandlers[3] = {Scene_EndScan, Scene_Scenario15ScanSpawn, Scene_ClearActor_801D16BC};
+Callback g_SceneScenario15ScanModeHandlers[3] = {Scene_EndScan, Scene_Scenario15ScanSpawn, Scene_Scenario15ScanClear};

@@ -1,7 +1,7 @@
 #include "scena06_00.h"
 
 /* D_801FE42C */
-SceneActorCallback g_SceneActorDispatch[14] ALIGNED(4) = {(SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FCE10,
+SceneActorCallback g_SceneActorDispatch[14] ALIGNED(4) = {(SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot0,
                                                           (SceneActorCallback)(void (*)(void))Scene_WyndiaCastleBegin,
                                                           (SceneActorCallback)(void (*)(void))Scene_BeginWyndiaCourt,
                                                           (SceneActorCallback)(void (*)(void))Scene_BeginCourtWalk,
@@ -26,15 +26,15 @@ u8                    g_SceneRhapalaCells[20] ALIGNED(4) = {0x4D, 0x5D, 0x34, 0x
                                                             0x4D, 0x5D, 0x2E, 0x01, 0x02, 0x4D, 0x74, 0x06, 0x01, 0x02};
 s8 (*g_SceneRhapalaHooks[4])(void) ALIGNED(4)            = {
     (s8 (*)(void))(void (*)(void))Scene_CheckFlameChrysm,
-    (s8 (*)(void))(void (*)(void))Scene_ModeIdle_801FDE2C,
+    (s8 (*)(void))(void (*)(void))Scene_RhapalaHookIdle,
     (s8 (*)(void))(void (*)(void))Scene_TriggerGenerator,
     (s8 (*)(void))(void (*)(void))Scene_TriggerBeacon,
 };
 
 /* D_801FE49C */
 Callback g_Scenario06RunHandlers[10] = {
-    Party_LoadRyuMomo, Party_LoadMomo, Party_LoadNinaYoung, Party_LoadNinaMomo,      Party_JoinMomo,
-    Party_JoinPeco,    Scene_JoinNina, Party_LoadGarr,      Scene_JoinNina_801FE1D4, Party_LoadNinaGarr,
+    Party_LoadRyuMomo, Party_LoadMomo, Party_LoadNinaYoung, Party_LoadNinaMomo,  Party_JoinMomo,
+    Party_JoinPeco,    Scene_JoinNina, Party_LoadGarr,      Scene_JoinNinaSlot8, Party_LoadNinaGarr,
 };
 
 /* D_801FE4C4 */

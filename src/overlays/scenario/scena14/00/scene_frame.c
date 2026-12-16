@@ -611,7 +611,7 @@ Callback g_SceneFrameHandlers[3] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_
 /* D_801FC424 */
 Callback g_SceneStateHandlers[10] = {
     Scene_ModeIdle,        Scene_RunDesertGuide,   Scene_RunManmoFight, Scene_OasisRun, Scene_CaerXhanLiftRun,
-    Scene_RunMyriaStation, Scene_RunEdenFlashback, Scene_RunTeepoFight, Scene_ModeIdle, Scene_ModeIdle_801FB374};
+    Scene_RunMyriaStation, Scene_RunEdenFlashback, Scene_RunTeepoFight, Scene_ModeIdle, Scene_ModeIdleSlot9};
 
 /* D_801FC44C */
 s8 g_SceneShakeOffsets[4] = {0, 1, 0, -1};

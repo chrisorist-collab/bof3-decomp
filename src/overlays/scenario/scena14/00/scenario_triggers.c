@@ -848,7 +848,7 @@ MATCH void Scene_RunTeepoFight(void) {
 }
 
 /* func_801FB374 */
-MATCH void Scene_ModeIdle_801FB374(void) {
+MATCH void Scene_ModeIdleSlot9(void) {
 }
 
 /* Shared code, placed here for link order. */

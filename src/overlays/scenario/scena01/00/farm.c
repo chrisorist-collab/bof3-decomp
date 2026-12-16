@@ -119,7 +119,7 @@ MATCH void Scene_RunFarmRest(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FC890 */
-MATCH void Scene_ModeIdle_801FC890(void) {
+MATCH void Scene_ModeIdleSlot16(void) {
 }
 
 /* Shared code, placed here for link order. */
@@ -277,7 +277,7 @@ MATCH void Scene_RunCubsScene(void) {
 }
 
 /* func_801FCCF4 */
-MATCH void Scene_ModeIdle_801FCCF4(void) {
+MATCH void Scene_ModeIdleSlot19(void) {
 }
 
 /* func_801FCCFC */

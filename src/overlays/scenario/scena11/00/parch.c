@@ -224,5 +224,5 @@ MATCH void Scene_RunParchShisu(void) {
 }
 
 /* func_801F917C */
-MATCH void Scene_ModeIdle_801F917C(void) {
+MATCH void Scene_ModeIdleSlot7(void) {
 }

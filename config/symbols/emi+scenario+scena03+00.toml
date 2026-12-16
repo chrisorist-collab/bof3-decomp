@@ -17,34 +17,34 @@ Scene_UpdateActorMode = { addr = 0x801F7508, type = "func", source = "dispatches
 Scene_FadePairStart = { addr = 0x801F754C, type = "func", source = "starts the fade pair of the actor" }
 Actor_Reveal = { addr = 0x801F78E0, type = "func", source = "Keeps the actor slot at the work byte 0x0B hidden until the timer at byte 0x09 reaches zero, then shows it, clears the two actor slots at the work bytes 0x03 and 0x04 and sets the handler index at byte 0x01 to 2." }
 Scene_FreePaletteFades = { addr = 0x801F7A14, type = "func", source = "Frees the two palette fade targets of the actor slot and resets the area work; same bytes as Actor_FreePaletteFades at 0x801F7334." }
-Scene_UpdateActorMode_801F7A9C = { addr = 0x801F7A9C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateBurstArm = { addr = 0x801F7A9C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_InitBurstArm = { addr = 0x801F7AE0, type = "func", source = "initializes a burst arm timer and advances to extension" }
 Scene_ExtendBurstArm = { addr = 0x801F7B10, type = "func", source = "extends a burst arm length outward over fifteen frames" }
 Scene_WidenBurstArm = { addr = 0x801F7BB0, type = "func", source = "widens a burst arm spread angle over eight frames" }
 Scene_HoldBurstArm = { addr = 0x801F7C50, type = "func", source = "holds a burst arm open for eight frames before spinning" }
 Scene_SpinBurstArm = { addr = 0x801F7CE0, type = "func", source = "spins and tilts a burst arm for 128 frames" }
 Scene_CollapseBurstArm = { addr = 0x801F7D80, type = "func", source = "narrows a burst arm shut and clears its actor" }
-Scene_UpdateActorMode_801F7DF0 = { addr = 0x801F7DF0, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateBurst = { addr = 0x801F7DF0, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_BurstStart = { addr = 0x801F7E34, type = "func", source = "plays area sound 9 then the next mode" }
 Scene_BurstSpawn = { addr = 0x801F7E6C, type = "func", source = "spawns five effect records around the actor" }
 Scene_BurstWait = { addr = 0x801F7F84, type = "func", source = "waits until all five spawned records finish" }
 Scene_ArmBuildQuad = { addr = 0x801F7FFC, type = "func", source = "builds the arm quad from its center, rotated by the matrix" }
 Scene_ArmDraw = { addr = 0x801F8170, type = "func", source = "draws the arm as two additive G3 triangles with the camera matrix" }
 Scene_ArmDrawTriangle = { addr = 0x801F8200, type = "func", source = "draws one semi-transparent POLY_G3 of the arm points" }
-Scene_UpdateActorMode_801F82E4 = { addr = 0x801F82E4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateRayEmitter = { addr = 0x801F82E4, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_InitRayEmitter = { addr = 0x801F8328, type = "func", source = "arms the ninety-six-frame teleporter ray emitter and plays its SE" }
 Scene_StepRayEmitter = { addr = 0x801F8370, type = "func", source = "spawns converging teleporter rays every four frames until finished" }
 Scene_ClearActor = { addr = 0x801F842C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Scene_UpdateActorMode_801F844C = { addr = 0x801F844C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateRay = { addr = 0x801F844C, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_RayStart = { addr = 0x801F8490, type = "func", source = "sets the ray's radius, scales and a random yaw" }
 Scene_RayDraw = { addr = 0x801F853C, type = "func", source = "draws the ray and shrinks its start scale" }
-Scene_ClearActor_801F85DC = { addr = 0x801F85DC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Scene_UpdateActorMode_801F85FC = { addr = 0x801F85FC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_RayClear = { addr = 0x801F85DC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_UpdateDisc = { addr = 0x801F85FC, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Actor_TrackFocus = { addr = 0x801F8640, type = "func", source = "Projects the party focus with RotTransPers into the ordering-table screen buffer, stores the result in the work record and advances the handler index." }
 Scene_DiscGrow = { addr = 0x801F8710, type = "func", source = "draws the shaded disc growing 15 units a frame until 61" }
 Scene_DiscPulse = { addr = 0x801F87A4, type = "func", source = "draws the shaded disc flickering and plays sound 8 at timer 215" }
 Area_ShrinkDisc = { addr = 0x801F885C, type = "func", source = "same body as emi/world00/area032/13@0x801F2E64 Area_ShrinkDisc" }
-Scene_ClearActor_801F88DC = { addr = 0x801F88DC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_DiscClear = { addr = 0x801F88DC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_RayDrawLine = { addr = 0x801F88FC, type = "func", source = "draws the ray as a LINE_G2 from the line's scales and yaw" }
 GFX_DrawShadedDisc = { addr = 0x801F8C04, type = "func", source = "Fans 32 POLY_G3 around (x, y), each spanning 128 of the 4096-step angle and reaching radius through rcos and rsin; the centre vertex uses center_shade, the rim vertices rim_shade." }
 Scene_RunFrame = { addr = 0x801F8DA8, type = "func", source = "Runs the routine of the current scenario mode byte: 0 start, 1 enter area, 2 run." }
@@ -71,7 +71,7 @@ Scene_FindThirdKid = { addr = 0x801FC54C, type = "func", source = "marks the thi
 Scene_FindFourthKid = { addr = 0x801FC578, type = "func", source = "marks the fourth Wyndia hide-and-seek child found and checks completion" }
 Scene_EndHideSeek = { addr = 0x801FC5A4, type = "func", source = "starts the Wyndia hide-and-seek wrap-up once all four children are found" }
 Scene_GiveFlier = { addr = 0x801FC5FC, type = "func", source = "adds the Flier vital item, shows message 47 and plays the XA stream" }
-Scene_ModeIdle_801FC688 = { addr = 0x801FC688, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_ActorIdleSlot6 = { addr = 0x801FC688, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_BeginBoumoreClimb = { addr = 0x801FC690, type = "func", source = "starts the Mt. Boumore cliffside ascent sequence" }
 Scene_BeginBoumoreBurst = { addr = 0x801FC6C4, type = "func", source = "starts the Mt. Boumore starburst cutscene after a short delay" }
 Scene_CheckWyndiaStep = { addr = 0x801FC704, type = "func", source = "dispatches per-area step triggers for the Wyndia chapter" }

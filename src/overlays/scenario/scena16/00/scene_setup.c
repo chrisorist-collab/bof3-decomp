@@ -96,7 +96,7 @@ MATCH static void Scene_EnterTitleIntro(void) {
     }
 }
 
-/* Flag byte at 0x80143F03, read through the plain u8 view: the volatile SCENA16_D_80143F03 declaration would add a masking instruction here. */
+/* Flag byte at 0x80143F03, read through the plain u8 view: the volatile g_GameArea.cell_type declaration would add a masking instruction here. */
 
 /* func_801F6EB0 */
 MATCH static void Scene_EnterMineIntro(void) {
@@ -158,7 +158,7 @@ MATCH void Scene_ModeRun(void) {
 }
 
 /* func_801F7180 */
-MATCH static void Scene_ModeIdle_801F7180(void) {
+MATCH static void Scene_ModeIdle(void) {
 }
 
 /* func_801F7188 */
@@ -741,7 +741,7 @@ MATCH static void Scene_RestorePalette(void) {
 #include "overlays/scenario/shared/Scene_ClearParty.inc.c"
 
 /* func_801F8530 */
-MATCH static void Scene_ModeIdle_801F8530(void) {
+MATCH static void Scene_DispatchIdle(void) {
 }
 
 /* Handler tables for scenario 16: frame, state, actor event, run, and dispatch callbacks. */
@@ -759,7 +759,7 @@ static Callback s_SceneFrameHandlers[3] = {
 
 /* D_801F8558 */
 static Callback s_SceneStateHandlers[5] = {
-    Scene_ModeIdle_801F7180, Scene_ExitTitleIntro, Scene_RunMineIntro, Scene_RunTitleIntro, Scene_RunMineDiscovery,
+    Scene_ModeIdle, Scene_ExitTitleIntro, Scene_RunMineIntro, Scene_RunTitleIntro, Scene_RunMineDiscovery,
 };
 
 /* D_801F856C */
@@ -774,5 +774,5 @@ Callback g_Scenario16RunHandlers[1] = {
 
 /* D_801F8574 */
 Callback g_Scenario16DispatchHandlers[1] = {
-    Scene_ModeIdle_801F8530,
+    Scene_DispatchIdle,
 };

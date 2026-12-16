@@ -16,5 +16,5 @@ Callback g_Scenario13RunHandlers[8] = {
 
 /* D_801FBFE8 */
 Callback g_Scenario13DispatchHandlers[1] = {
-    Scene_ModeIdle_801FBEE8,
+    Scene_DispatchIdle,
 };

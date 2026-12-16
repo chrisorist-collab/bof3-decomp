@@ -12,7 +12,7 @@ Callback g_SceneManorFrameHandlers[3] ALIGNED(4) = {(Callback)Scene_InitManorCha
 /* D_801FE294 */
 Callback g_SceneStateHandlers[28] ALIGNED(4)     = {
     (Callback)Scene_CheckCourtyardGuards, (Callback)Scene_ModeIdle,
-    (Callback)Scene_RunManorApproach,     (Callback)Scene_ModeIdle_801F8068,
+    (Callback)Scene_RunManorApproach,     (Callback)Scene_ModeIdleSlot3,
     (Callback)Scene_RunWallInfiltration,  (Callback)Scene_ShowManorBoundary,
     (Callback)Scene_RunCourtyardRetreat,  (Callback)Scene_RunGuardCapture,
     (Callback)Scene_RunCourtyardGate,     (Callback)Scene_RunManorEntry,
@@ -21,14 +21,14 @@ Callback g_SceneStateHandlers[28] ALIGNED(4)     = {
     (Callback)Scene_RunUpperFight,        (Callback)Scene_ManorCutsceneRun,
     (Callback)Scene_ManorRoofRun,         (Callback)Scene_RunMcneilHeist,
     (Callback)Scene_RunFarmReturn,        (Callback)Scene_RunCabinAttack,
-    (Callback)Scene_ModeIdle_801FB0E8,    (Callback)Scene_RunBunyanRecovery,
-    (Callback)Scene_ModeIdle_801FB2F8,    (Callback)Scene_GrantManorZenny,
+    (Callback)Scene_ModeIdleSlot20,       (Callback)Scene_RunBunyanRecovery,
+    (Callback)Scene_ModeIdleSlot22,       (Callback)Scene_GrantManorZenny,
     (Callback)Scene_RunGuardBribe,        (Callback)Scene_RunWalletEvent,
     (Callback)Scene_RunManorAlarm,        (Callback)Scene_RunManorRest};
 /* D_801FE304 */
 SceneActorCallback g_SceneManorActorHandlers[27] ALIGNED(4) = {
-    (SceneActorCallback)Scene_ModeIdle_801FD0C4,  (SceneActorCallback)Scene_BeginManorShop,
-    (SceneActorCallback)Scene_BeginWoodsShop,     (SceneActorCallback)Scene_ModeIdle_801FD15C,
+    (SceneActorCallback)Scene_ActorIdleSlot0,     (SceneActorCallback)Scene_BeginManorShop,
+    (SceneActorCallback)Scene_BeginWoodsShop,     (SceneActorCallback)Scene_ActorIdleSlot3,
     (SceneActorCallback)Scene_BeginWallClimb,     (SceneActorCallback)Scene_BeginSideClimb,
     (SceneActorCallback)Scene_FlagFirstSwitch,    (SceneActorCallback)Scene_FlagSecondSwitch,
     (SceneActorCallback)Scene_MarkGuardSignal,    (SceneActorCallback)Scene_MarkManorHall,
@@ -36,7 +36,7 @@ SceneActorCallback g_SceneManorActorHandlers[27] ALIGNED(4) = {
     (SceneActorCallback)Scene_BeginWoodsRest,     (SceneActorCallback)Scene_BeginWoodsSleep,
     (SceneActorCallback)Scene_EnterCourtyardGate, (SceneActorCallback)Scene_ManorCutsceneBegin,
     (SceneActorCallback)Scene_OpenRoofHatch,      (SceneActorCallback)Scene_BeginFarmReturn,
-    (SceneActorCallback)Scene_ModeIdle_801FD4E4,  (SceneActorCallback)Scene_BeginManorCamp,
+    (SceneActorCallback)Scene_ActorIdleSlot18,    (SceneActorCallback)Scene_BeginManorCamp,
     (SceneActorCallback)Scene_OpenManorShop,      (SceneActorCallback)Scene_BeginManorZenny,
     (SceneActorCallback)Scene_ReturnManorWallet,  (SceneActorCallback)Scene_TakeManorWallet,
     (SceneActorCallback)Scene_MarkAlarmCleared,   (SceneActorCallback)Scene_DistractManorGuard,

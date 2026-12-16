@@ -187,5 +187,5 @@ MATCH void Scene_RunBunyanRaid(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FA244 */
-MATCH void Scene_ModeIdle_801FA244(void) {
+MATCH void Scene_ModeIdleSlot7(void) {
 }

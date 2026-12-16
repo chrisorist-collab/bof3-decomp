@@ -164,7 +164,7 @@ MATCH void Scene_DispatchWoodsActor(Actor* record) {
 }
 
 /* func_801FD484 */
-MATCH void Scene_ModeIdle_801FD484(void) {
+MATCH void Scene_ActorIdleSlot0(void) {
 }
 
 /* func_801FD48C */

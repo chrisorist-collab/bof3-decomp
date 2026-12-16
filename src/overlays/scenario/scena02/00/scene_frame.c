@@ -257,17 +257,17 @@ MATCH void Scene_CheckCourtyardGuards(void) {
                 Scene_CheckGuardNorth(5);
             }
         }
-        Scene_TestPartyNearY_801FC25C(1);
+        Scene_CheckGuard1East(1);
         Scene_CheckGuardAhead(2);
         Scene_TestPartyBandY(3);
-        Scene_TestPartyBandY_801FC5D0(4);
+        Scene_CheckGuard4Band(4);
         if ((SYS_TestFlag(g_SceneFlags, 7) == 0) || (SYS_TestFlag(g_SceneFlags, 0x34) != 0)) {
-            Scene_TestPartyBehindX_801FC3B4(6);
-            Scene_TestPartyNearY_801FC46C(7);
+            Scene_CheckGuard6West(6);
+            Scene_CheckGuard7East(7);
             Scene_TestPartyNearX(8);
         }
         if (SYS_TestFlag(g_SceneFlags, 0x2E) == 0) {
-            Scene_TestPartyNearX_801FC734(9);
+            Scene_CheckGuard9South(9);
             Scene_CheckAlarmTrigger();
             return;
         }

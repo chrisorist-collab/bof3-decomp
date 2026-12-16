@@ -351,5 +351,5 @@ MATCH void Party_ResetToRyuNinaYoung(void) {
 #include "overlays/scenario/shared/Scene_SetPartyRyuYoungNinaYoungMomo.inc.c"
 
 /* func_801FA178 */
-MATCH void Scene_ModeIdle_801FA178(void) {
+MATCH void Scene_DispatchIdle(void) {
 }

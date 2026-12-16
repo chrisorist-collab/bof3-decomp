@@ -21,9 +21,9 @@ s8   Scene_Scenario19TestStepTrigger(s32 x, s32 y);
 s8   Scene_Scenario19TestArriveTrigger(s32 x, s32 y);
 /* func_801F6CA4 */
 void Scene_DebugSpawnActor(void);
-void Scene_ModeIdle_801F6D50(void);
+void Scene_ActorIdleSlot0(void);
 void Scene_SetPartyRyuYoungTeepoRei(void);
-void Scene_ModeIdle_801F6DB4(void);
+void Scene_DispatchIdle(void);
 
 extern ScenarioHandlers g_Scenario19Handlers;
 

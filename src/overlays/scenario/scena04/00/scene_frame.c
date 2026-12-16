@@ -309,12 +309,12 @@ MATCH static void Scene_PathSpawnParticles(void) {
 }
 
 /* func_801F7A64 */
-MATCH static void Scene_ClearActor_801F7A64(void) {
+MATCH static void Scene_ClearPlumePath(void) {
     Actor_Clear();
 }
 
 /* func_801F7A84 */
-MATCH static void Scene_UpdateActorMode_801F7A84(void) {
+MATCH static void Scene_UpdateRocketSmoke(void) {
     SYS_DISPATCH_TASK(g_SceneSmokeHandlers, mode, g_Self);
 }
 
@@ -976,7 +976,7 @@ Callback g_SceneEntityDispatch[6] = {Scene_InitLaserBox, Scene_ExpandLaserBox, S
                                      Scene_FadeLaserBox, Scene_LingerLaserBox, Scene_ClearActor};
 
 /* D_801FA198 */
-Callback g_SceneActorModeHandlers[3] = {Scene_InitPlumePath, Scene_PathSpawnParticles, Scene_ClearActor_801F7A64};
+Callback g_SceneActorModeHandlers[3] = {Scene_InitPlumePath, Scene_PathSpawnParticles, Scene_ClearPlumePath};
 
 /* D_801FA1A4 */
 s32 g_ScenePlumeOffsetsX[8] = {65536, -65536, 0, 0, 65536, -65536, 65536, -65536};

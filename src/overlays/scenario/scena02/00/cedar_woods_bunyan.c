@@ -59,7 +59,7 @@ MATCH void Scene_RunBunyanRecovery(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801FB2F8 */
-MATCH void Scene_ModeIdle_801FB2F8(void) {
+MATCH void Scene_ModeIdleSlot22(void) {
 }
 
 /* func_801FB300 */

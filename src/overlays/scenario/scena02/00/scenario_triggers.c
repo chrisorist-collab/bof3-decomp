@@ -382,7 +382,7 @@ MATCH void Scene_CheckGuardNorth(u8 actor_id) {
 }
 
 /* func_801FC25C */
-MATCH void Scene_TestPartyNearY_801FC25C(u8 actor_id) {
+MATCH void Scene_CheckGuard1East(u8 actor_id) {
     SCENA02_TRIGGER_NEAR_Y(actor_id, TO_COORD(2), TO_COORD(6));
 }
 
@@ -399,12 +399,12 @@ MATCH void Scene_CheckGuardAhead(u8 actor_id) {
 }
 
 /* func_801FC3B4 */
-MATCH void Scene_TestPartyBehindX_801FC3B4(s32 actor_id) {
+MATCH void Scene_CheckGuard6West(s32 actor_id) {
     SCENA02_TRIGGER_BEHIND_X(actor_id & BYTE_MASK, TO_COORD(4) + COORD_HALF, TO_COORD(1) + COORD_HALF);
 }
 
 /* func_801FC46C */
-MATCH void Scene_TestPartyNearY_801FC46C(u8 actor_id) {
+MATCH void Scene_CheckGuard7East(u8 actor_id) {
     SCENA02_TRIGGER_NEAR_Y(actor_id, TO_COORD(1), TO_COORD(4));
 }
 
@@ -414,7 +414,7 @@ MATCH void Scene_TestPartyBandY(s32 actor_id) {
 }
 
 /* func_801FC5D0 */
-MATCH void Scene_TestPartyBandY_801FC5D0(s32 actor_id) {
+MATCH void Scene_CheckGuard4Band(s32 actor_id) {
     SCENA02_TRIGGER_BAND_Y(actor_id & BYTE_MASK, TO_COORD(1) + COORD_HALF, TO_COORD(1), TO_COORD(3));
 }
 
@@ -424,7 +424,7 @@ MATCH void Scene_TestPartyNearX(u8 actor_id) {
 }
 
 /* func_801FC734 */
-MATCH void Scene_TestPartyNearX_801FC734(u8 actor_id) {
+MATCH void Scene_CheckGuard9South(u8 actor_id) {
     SCENA02_TRIGGER_NEAR_X(actor_id, TO_COORD(1) + COORD_HALF, TO_COORD(4));
 }
 
@@ -556,7 +556,7 @@ MATCH void Scene_DispatchManorActor(Actor* record) {
 }
 
 /* func_801FD0C4 */
-MATCH void Scene_ModeIdle_801FD0C4(void) {
+MATCH void Scene_ActorIdleSlot0(void) {
 }
 
 /* func_801FD0CC */
@@ -578,7 +578,7 @@ MATCH void Scene_BeginWoodsShop(void) {
 }
 
 /* func_801FD15C */
-MATCH void Scene_ModeIdle_801FD15C(void) {
+MATCH void Scene_ActorIdleSlot3(void) {
 }
 
 /* func_801FD164 */
@@ -694,7 +694,7 @@ MATCH void Scene_BeginFarmReturn(void) {
 }
 
 /* func_801FD4E4 */
-MATCH void Scene_ModeIdle_801FD4E4(void) {
+MATCH void Scene_ActorIdleSlot18(void) {
 }
 
 /* func_801FD4EC */

@@ -35,7 +35,7 @@ static void Scene_ModeStart(void);
 static void Scene_ModeEnterArea(void);
 static void Scene_ModeRun(void);
 static void Scene_ModeIdle(void);
-static void Scene_ModeIdle_801F9BDC(void);
+static void Scene_ModeIdleSlot1(void);
 static void Scene_RunMinePrologue(void);
 static void Scene_RunTitleRailcar(void);
 static void Scene_RunMineBlast(void);
@@ -87,7 +87,7 @@ Callback g_SceneFrameHandlers[3] = {
 };
 /* D_801FCA1C */
 Callback g_SceneStateHandlers[12] = {
-    Scene_ModeIdle,          Scene_ModeIdle_801F9BDC, Scene_RunMinePrologue, Scene_RunTitleRailcar,
+    Scene_ModeIdle,          Scene_ModeIdleSlot1,     Scene_RunMinePrologue, Scene_RunTitleRailcar,
     Scene_RunMineBlast,      Scene_RunWhelpAwakening, Scene_RunWhelpEscape,  Scene_RunWhelpCapture,
     Scene_BeginMineBreakout, Scene_EnterCageDock,     Scene_RattleTrainCage, Scene_RunCageEscape,
 };
@@ -311,7 +311,7 @@ MATCH static void Scene_ChapterFadeOut(void) {
 }
 
 /* func_801F7440 */
-MATCH static void Scene_UpdateActorStep_801F7440(void) {
+MATCH static void Scene_UpdateFuseStep(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
@@ -470,7 +470,7 @@ MATCH static void Scene_DrawLine(volatile SceneLinePoint to, volatile SceneLineP
 }
 
 /* func_801F7A18 */
-MATCH static void Scene_UpdateActorStep_801F7A18(void) {
+MATCH static void Scene_UpdateBladesStep(void) {
     SceneEffect* work;
 
     work = SELF(SceneEffect);
@@ -797,7 +797,7 @@ MATCH static void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 ang
 }
 
 /* func_801F8748 */
-MATCH static void Scene_UpdateActorMode_801F8748(void) {
+MATCH static void Scene_UpdateSteamMode(void) {
     g_SceneSteamModeHandlers[SELF(Actor)->header.mode]();
 }
 
@@ -1311,7 +1311,7 @@ MATCH static void Scene_ModeIdle(void) {
 }
 
 /* func_801F9BDC */
-MATCH static void Scene_ModeIdle_801F9BDC(void) {
+MATCH static void Scene_ModeIdleSlot1(void) {
 }
 
 /* PsyQ master volume: the left and right channel levels (SPU_VOL_MAIN_L/R). */

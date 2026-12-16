@@ -12,7 +12,6 @@
 /* D_80144900 */
 /* D_80144904 */
 /* PSX_ARENA_TEXT message-offset cells read via MEM() in scene_setup.c. */
-extern volatile u8 SCENA16_D_80143F03;
 
 /* Functions, in address order. */
 extern ScenarioHandlers g_Scenario16Handlers;

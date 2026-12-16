@@ -16,13 +16,13 @@ Scene_ChapterFadeStart = { addr = 0x801F7264, type = "func", source = "clears th
 Scene_ChapterFadeIn = { addr = 0x801F72A0, type = "func", source = "raises the tint by 2 a frame while drawing" }
 Scene_ChapterFadeHold = { addr = 0x801F7350, type = "func", source = "draws and counts the hold timer down" }
 Scene_ChapterFadeOut = { addr = 0x801F73A8, type = "func", source = "lowers the tint by 2 a frame while drawing" }
-Scene_UpdateActorStep_801F7440 = { addr = 0x801F7440, type = "func", source = "dispatches a table by the actor step" }
+Scene_UpdateFuseStep = { addr = 0x801F7440, type = "func", source = "dispatches a table by the actor step" }
 Scene_InitFuseLine = { addr = 0x801F7484, type = "func", source = "places the dynamite fuse origin on the mine floor" }
 Scene_TraceGreyLineDraw = { addr = 0x801F74EC, type = "func", source = "draws the grey ground line from the record's point to the actor" }
 Scene_TraceLinesDraw = { addr = 0x801F7670, type = "func", source = "draws the grey and the dark ground lines" }
 Scene_ClearActor = { addr = 0x801F78CC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_DrawLine = { addr = 0x801F78EC, type = "func", source = "draws one LINE_F2 between two projected points in a color" }
-Scene_UpdateActorStep_801F7A18 = { addr = 0x801F7A18, type = "func", source = "dispatches a table by the actor step" }
+Scene_UpdateBladesStep = { addr = 0x801F7A18, type = "func", source = "dispatches a table by the actor step" }
 Scene_InitCrystalBlades = { addr = 0x801F7A5C, type = "func", source = "places the Chrysm crystal starburst and starts its eight rays" }
 Scene_ExpandFirstRay = { addr = 0x801F7B0C, type = "func", source = "grows the first Chrysm starburst ray" }
 Scene_ExpandSecondRay = { addr = 0x801F7B80, type = "func", source = "grows the second Chrysm starburst ray" }
@@ -35,7 +35,7 @@ Scene_ExpandEighthRay = { addr = 0x801F8140, type = "func", source = "grows the 
 Scene_BladesSpin = { addr = 0x801F82B4, type = "func", source = "releases at timer 0 else draws the blades and raises the counters" }
 Scene_BladesDraw = { addr = 0x801F8360, type = "func", source = "draws the 24 blade quads rotated by the timer angle" }
 Scene_DrawTriangle = { addr = 0x801F85A8, type = "func", source = "draws one grey triangle at the scene origin: size sets the first vertex, angle_x, angle_y and angle_z rotate it, and the apex is 0x4F rotated from it" }
-Scene_UpdateActorMode_801F8748 = { addr = 0x801F8748, type = "func", source = "dispatches a table by the actor header.mode" }
+Scene_UpdateSteamMode = { addr = 0x801F8748, type = "func", source = "dispatches a table by the actor header.mode" }
 Scene_InitSteamPuff = { addr = 0x801F878C, type = "func", source = "places a screen-space steam puff at the party leader" }
 Scene_DriftSteamLeft = { addr = 0x801F882C, type = "func", source = "drifts a steam puff left while bobbing and fading out" }
 Scene_RiseSteamPuff = { addr = 0x801F8930, type = "func", source = "rises a screen-space steam puff upward while fading out" }
@@ -51,7 +51,7 @@ Scene_EnterMineWorker = { addr = 0x801F9644, type = "func", source = "configures
 Scene_EnterMineWhelp = { addr = 0x801F9868, type = "func", source = "configures the whelp mine chamber BGM, camera, and palettes on entry" }
 Scene_ModeRun = { addr = 0x801F9B98, type = "func", source = "Scenario mode 2: runs the routine of the current scenario progress step." }
 Scene_ModeIdle = { addr = 0x801F9BD4, type = "func", source = "scene mode 0 of the state_04 table, in the scene_modes unit" }
-Scene_ModeIdle_801F9BDC = { addr = 0x801F9BDC, type = "func", source = "scene mode 1 of the state_04 table, in the scene_modes unit" }
+Scene_ModeIdleSlot1 = { addr = 0x801F9BDC, type = "func", source = "scene mode 1 of the state_04 table, in the scene_modes unit" }
 Scene_RunMinePrologue = { addr = 0x801F9BE4, type = "func", source = "runs the opening prologue narration, BGM fade-in, and intro mine pan" }
 Scene_RunTitleRailcar = { addr = 0x801F9FB8, type = "func", source = "runs the scrolling title railcar loop before the worker mine" }
 Scene_RunMineBlast = { addr = 0x801FA27C, type = "func", source = "runs the mine workers' dynamite blast dialogue and camera zoom" }
@@ -66,7 +66,7 @@ Scene_RockTrainCage = { addr = 0x801FBE88, type = "func", source = "tilts the tr
 Scene_SeedShatterSamples = { addr = 0x801FC01C, type = "func", source = "initializes the thirty-slot crystal shatter sample accumulators and deltas" }
 Scene_StepShatterSamples = { addr = 0x801FC3A0, type = "func", source = "advances the crystal shatter sample positions and decrements lifetimes" }
 Scene_DispatchActor = { addr = 0x801FC7D0, type = "func", source = "Entry_04 of the scena00 handler block, dispatches the entity through D_801FCA84 by byte 0x7A of the entity record." }
-Scene_ModeIdle_801FC810 = { addr = 0x801FC810, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_ActorIdleSlot0 = { addr = 0x801FC810, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_TestStepTrigger = { addr = 0x801FC818, type = "func", source = "Entry_08 of the scena00 handler block: Area_IsStepBlocked passes its handler_x and a nonzero result blocks the step; it starts scripted scenes by g_ScenarioState.state_04 at x 0x2B in area 2 and x 0x14 in area 24." }
 Scene_SkipMineTrigger = { addr = 0x801FC8F4, type = "func", source = "returns zero for the unused fourth scenario trigger slot" }
 Scene_ClearParty = { addr = 0x801FC8FC, type = "func", source = "Resets the party to Whelp: streams the Whelp EMI family, sets the field and battle orders to 0xFF and g_Game.party_size to 0, sets the low three bits of the menu flags and joins CHAR_ID_WHELP with Party_MemberJoin." }

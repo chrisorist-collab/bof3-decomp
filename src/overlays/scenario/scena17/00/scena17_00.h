@@ -56,7 +56,7 @@ void Scene_EpilogueHoldEmblem(void);
 void Scene_EpilogueWaitExit(void);
 void Scene_EnterSaveMenu(void);
 void Scene_ExitToTitle(void);
-void Scene_ModeIdle_801F9720(void);
+void Scene_DispatchIdle(void);
 void Scene_SetPartyRyuYoungTeepoRei(void);
 void Scene_UpdateSaveMenu(void);
 
@@ -69,7 +69,7 @@ void Scene_EndingRunStage(void);
 void Scene_EndingSaveSnapshot(void);
 void Scene_EndingWaitThenPlayBGM(void);
 void Scene_EnterSaveArea(void);
-void Scene_ModeIdle_801F78D8(void);
+void Scene_EndingStageIdle(void);
 void Scene_ModeRun(void);
 void Scene_StartEndingXA(void);
 void Scene_WaitEndingXA(void);

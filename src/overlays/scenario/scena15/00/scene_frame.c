@@ -244,7 +244,7 @@ MATCH static void Scene_TintFadeOutStep(void) {
 }
 
 /* func_801F79BC */
-MATCH static void Scene_ModeIdle_801F79BC(void) {
+MATCH static void Scene_DarkenIdle(void) {
 }
 
 /* func_801F79C4 */
@@ -253,7 +253,7 @@ MATCH static void Scene_DrawDarkenLayer(void) {
 }
 
 /* func_801F7AA8 */
-MATCH static void Scene_UpdateActorMode_801F7AA8(void) {
+MATCH static void Scene_UpdateGlowMode(void) {
     SYS_DISPATCH_TASK(g_GlowModeHandlers, mode, g_Self);
 }
 
@@ -435,7 +435,7 @@ MATCH static void Scene_GlowProject(Vec2U16* out) {
 }
 
 /* func_801F8488 */
-MATCH static void Scene_UpdateActorMode_801F8488(void) {
+MATCH static void Scene_UpdatePartyDarken(void) {
     SYS_DISPATCH_TASK(g_PartyDarkenHandlers, mode, g_Self);
 }
 
@@ -524,7 +524,7 @@ MATCH static void Scene_TintPartyExceptRyu(void) {
 }
 
 /* func_801F87B4 */
-MATCH static void Scene_UpdateActorMode_801F87B4(void) {
+MATCH static void Scene_UpdateMyriaDarken(void) {
     SYS_DISPATCH_TASK(g_MyriaDarkenHandlers, mode, g_Self);
 }
 
@@ -589,7 +589,7 @@ MATCH static void Scene_HighlightMyriaActors(void) {
 }
 
 /* func_801F8A5C */
-MATCH static void Scene_UpdateActorMode_801F8A5C(void) {
+MATCH static void Scene_UpdateBandMode(void) {
     SYS_DISPATCH_TASK(g_BandModeHandlers, mode, g_Self);
 }
 
@@ -1603,8 +1603,7 @@ Callback g_SceneEntityDispatch[5] = {Scene_InitTaskArea, Scene_LightPillarGrow, 
                                      Scene_LightPillarFade, Scene_LightPillarEnd};
 
 /* D_801FE590 */
-Callback g_SceneActorModeHandlers[4] = {Scene_DarkenStart, Scene_DarkenRun, Scene_TintFadeOutStep,
-                                        Scene_ModeIdle_801F79BC};
+Callback g_SceneActorModeHandlers[4] = {Scene_DarkenStart, Scene_DarkenRun, Scene_TintFadeOutStep, Scene_DarkenIdle};
 /* D_801FE5A0 */
 Callback g_GlowModeHandlers[4]       = {Scene_GlowStart, Scene_GlowFollow, Scene_GlowFadeIn, Scene_GlowFadeOut};
 /* D_801FE5B0 */

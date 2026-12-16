@@ -38,11 +38,11 @@ Scene_RunWyndiaEscape = { addr = 0x801FAE0C, type = "func", source = "Runs the W
 Scene_RunRhapalaGate = { addr = 0x801FBC78, type = "func", source = "Runs the Rhapala checkpoint arrival cutscene." }
 Scene_RunCastleTalk = { addr = 0x801FBD0C, type = "func", source = "Runs the Wyndia Castle dialogue setup trigger." }
 Scene_RunAngelTower = { addr = 0x801FBD6C, type = "func", source = "Runs the Angel Tower exterior camera sequence and chapter advance." }
-Scene_ModeIdle_801FC588 = { addr = 0x801FC588, type = "func", source = "Idle scenario step handler." }
+Scene_ModeIdleSlot14 = { addr = 0x801FC588, type = "func", source = "Idle scenario step handler." }
 Scene_ShakeCameraY = { addr = 0x801FC590, type = "func", source = "Applies a vertical camera shake offset from the scenario shake table." }
-Scene_ModeIdle_801FC5DC = { addr = 0x801FC5DC, type = "func", source = "Idle scenario step handler." }
+Scene_ModeIdleSlot15 = { addr = 0x801FC5DC, type = "func", source = "Idle scenario step handler." }
 Scene_DispatchActor = { addr = 0x801FC5E4, type = "func", source = "dispatches a scenario actor to its callback handler" }
-Scene_ModeIdle_801FC624 = { addr = 0x801FC624, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_ActorIdleSlot0 = { addr = 0x801FC624, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_BeginPlantTalk = { addr = 0x801FC62C, type = "func", source = "Starts the Plant dialogue sequence." }
 Scene_BeginPlantPrompt = { addr = 0x801FC668, type = "func", source = "Starts the Plant prompt follow-up sequence." }
 Scene_BeginPlantSwitch = { addr = 0x801FC6A4, type = "func", source = "Starts the Plant switch activation check." }
@@ -54,7 +54,7 @@ Scene_BeginFactoryRest = { addr = 0x801FC7B0, type = "func", source = "Starts th
 Scene_UnlockThirdConsole = { addr = 0x801FC7E8, type = "func", source = "Sets the Hidden Factory flag that unlocks the third console." }
 Scene_MarkFactoryEvent = { addr = 0x801FC810, type = "func", source = "Sets the Hidden Factory progress flag." }
 Scene_UnlockFourthConsole = { addr = 0x801FC838, type = "func", source = "Starts the Hidden Factory sequence that unlocks the fourth console." }
-Scene_ModeIdle_801FC870 = { addr = 0x801FC870, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_ActorIdleSlot12 = { addr = 0x801FC870, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_BeginWyndiaIntro = { addr = 0x801FC878, type = "func", source = "Starts the Wyndia return introduction sequence." }
 Scene_BeginCastleArrival = { addr = 0x801FC8AC, type = "func", source = "Starts the Wyndia Castle arrival sequence." }
 Scene_BeginCastleMeeting = { addr = 0x801FC8E4, type = "func", source = "Starts the Wyndia Castle meeting sequence." }

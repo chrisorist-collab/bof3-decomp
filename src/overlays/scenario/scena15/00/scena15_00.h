@@ -121,7 +121,7 @@ void Party_ReplaceWithRyuReiGarr(void);
 void Party_JoinReiGarr(void);
 void Scene_SetPartyRyuAdultNinaAdultGarr(void);
 void Scene_SetPartyRyuAdultNinaAdultRei(void);
-void Scene_ModeIdle_801FE574(void);
+void Scene_DispatchIdle(void);
 
 void                    Scene_RunFrame(void);
 extern ScenarioHandlers g_Scenario15Handlers;

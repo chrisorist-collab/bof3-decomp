@@ -563,5 +563,5 @@ MATCH void Scene_JoinGarr(void) {
 }
 
 /* func_801FBEE8 */
-MATCH void Scene_ModeIdle_801FBEE8(void) {
+MATCH void Scene_DispatchIdle(void) {
 }

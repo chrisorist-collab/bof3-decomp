@@ -161,7 +161,7 @@ void Scene_SweepSlashLine(void);
 void Scene_CloseSlashLine(void);
 void Scene_StepAdvanceActorMode(void);
 void Scene_EndSlashLine(void);
-void Scene_ClearActor_801F9F6C(void);
+void Scene_ClearSlashLine(void);
 void Scene_DispatchActor(Actor* entity);
 s8   Scene_CheckAdultStep(s32 x, s32 y);
 s8   Scene_CheckAdultArrive(s32 x, s32 y);

@@ -6,7 +6,7 @@ func_801F771C = { addr = 0x801F771C, type = "func", alias = true, source = "Scen
 Scene_EnterSaveArea = { addr = 0x801F7750, type = "func", source = "resets the palette, enables area drawing and requests the end-game save area, then advances the scene mode" }
 Scene_EndingSaveSnapshot = { addr = 0x801F77B4, type = "func", source = "Draws the end-game save area and copies the frame to VRAM x 0x2C0." }
 Scene_EndingRunStage = { addr = 0x801F789C, type = "func", source = "Dispatches D_801F9748 by the stage byte D_80146873." }
-Scene_ModeIdle_801F78D8 = { addr = 0x801F78D8, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_EndingStageIdle = { addr = 0x801F78D8, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_EndingRunFlyover = { addr = 0x801F78E0, type = "func", source = "Dispatches g_EndingFlyoverSteps by the scenario state and draws the letterbox bars." }
 Scene_EndingBeginFlyover = { addr = 0x801F7924, type = "func", source = "Flyover step 0: initializes desert scroll target, requests ending BGM 0x96, fades in, and draws the frozen snapshot." }
 Scene_EndingWaitBGM = { addr = 0x801F79AC, type = "func", source = "Flyover step 1: waits for fade-in and EMI ready, then seeds the 90-frame pre-BGM timer." }
@@ -59,7 +59,7 @@ Scene_UpdateSaveMenu = { addr = 0x801F9654, type = "func", source = "updates men
 Scene_ExitToTitle = { addr = 0x801F967C, type = "func", source = "clears scene script variables, exits sound and replaces the callback with the frontend start" }
 Scene_Scenario17TestStepTrigger = { addr = 0x801F96CC, type = "func", source = "member of g_ScenarioNNHandlers (step_test or cell_test), returns 0" }
 Scene_SetPartyRyuYoungTeepoRei = { addr = 0x801F96D4, type = "func", source = "Streams the EMI family for young Ryu, Teepo and Rei, empties g_Game.party_size and joins the three with Party_MemberJoin." }
-Scene_ModeIdle_801F9720 = { addr = 0x801F9720, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_DispatchIdle = { addr = 0x801F9720, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_Scenario17Handlers = { addr = 0x801F9728, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 17: g_ScenarioHandlers[17] points at it." }
 g_SceneEndingStartHandlers = { addr = 0x801F973C, type = "Callback", size = 0xC, source = "Indexed by the start dispatcher." }
 g_SceneEndingStageHandlers = { addr = 0x801F9748, type = "Callback", size = 0x10, source = "Indexed by D_80146873." }

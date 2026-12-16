@@ -2,7 +2,7 @@
 
 /* D_801FAF24 */
 SceneActorCallback g_SceneActorDispatch[15] ALIGNED(4) = {
-    (SceneActorCallback)Scene_ModeIdle_801FA5F8,     (SceneActorCallback)Scene_BeginBoatArrival,
+    (SceneActorCallback)Scene_ActorIdleSlot0,        (SceneActorCallback)Scene_BeginBoatArrival,
     (SceneActorCallback)Scene_ShisuIngredientsBegin, (SceneActorCallback)Scene_CafeBegin,
     (SceneActorCallback)Scene_CheckShisuItems,       (SceneActorCallback)Scene_BeginParchShisu,
     (SceneActorCallback)Scene_BeginIdleWait,         (SceneActorCallback)Scene_BeginVoyageTalk,
@@ -14,9 +14,9 @@ SceneActorCallback g_SceneActorDispatch[15] ALIGNED(4) = {
 
 /* D_801FAF60 */
 Callback g_Scenario11RunHandlers[9] = {
-    Scene_JoinAdultNinaMomo, Scene_JoinAdultNina,     Scene_JoinMomo,     Scene_JoinAdultNinaMomo_801FAC48,
-    Scene_JoinMomoWithGarr,  Scene_JoinMomo_801FACD8, Scene_JoinMomoPeco, Scene_JoinPeco,
-    Scene_JoinReiGarr,
+    Scene_JoinAdultNinaMomo,      Scene_JoinAdultNina,    Scene_JoinMomo,
+    Scene_JoinAdultNinaMomoSlot3, Scene_JoinMomoWithGarr, Scene_JoinMomoSlot5,
+    Scene_JoinMomoPeco,           Scene_JoinPeco,         Scene_JoinReiGarr,
 };
 
 /* D_801FAF84 */

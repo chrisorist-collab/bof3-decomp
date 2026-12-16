@@ -171,7 +171,7 @@ MATCH void Scene_RunAngelTower(void) {
 }
 
 /* func_801FC588 */
-MATCH void Scene_ModeIdle_801FC588(void) {
+MATCH void Scene_ModeIdleSlot14(void) {
 }
 
 /* func_801FC590 */
@@ -182,14 +182,14 @@ MATCH static void Scene_ShakeCameraY(void) {
 }
 
 /* func_801FC5DC */
-MATCH void Scene_ModeIdle_801FC5DC(void) {
+MATCH void Scene_ModeIdleSlot15(void) {
 }
 
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801FC624 */
-MATCH void Scene_ModeIdle_801FC624(void) {
+MATCH void Scene_ActorIdleSlot0(void) {
 }
 
 /* func_801FC62C */
@@ -262,7 +262,7 @@ MATCH void Scene_UnlockFourthConsole(void) {
 }
 
 /* func_801FC870 */
-MATCH void Scene_ModeIdle_801FC870(void) {
+MATCH void Scene_ActorIdleSlot12(void) {
 }
 
 /* func_801FC878 */

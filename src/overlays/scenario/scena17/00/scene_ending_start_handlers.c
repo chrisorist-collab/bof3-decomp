@@ -3,7 +3,7 @@
 /* D_801F973C */
 Callback g_SceneEndingStartHandlers[3] = {Scene_EnterSaveArea, Scene_EndingSaveSnapshot, Scene_EndingRunStage};
 /* D_801F9748 */
-Callback g_SceneEndingStageHandlers[4] = {Scene_ModeIdle_801F78D8, Scene_EndingRunFlyover, Scene_EndingRunCredits,
+Callback g_SceneEndingStageHandlers[4] = {Scene_EndingStageIdle, Scene_EndingRunFlyover, Scene_EndingRunCredits,
                                           Scene_ModeRun};
 /* D_801F9758 */
 Callback g_EndingFlyoverSteps[16]      = {

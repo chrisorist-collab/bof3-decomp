@@ -77,21 +77,21 @@ void Scene_CheckGuardSouth(u8 actor_id);
 /* func_801FC1A4 */
 void Scene_CheckGuardNorth(u8 actor_id);
 /* func_801FC25C */
-void Scene_TestPartyNearY_801FC25C(u8 actor_id);
+void Scene_CheckGuard1East(u8 actor_id);
 /* func_801FC308 */
 void Scene_CheckGuardAhead(u8 actor_id);
 /* func_801FC3B4 */
-void Scene_TestPartyBehindX_801FC3B4(s32 actor_id);
+void Scene_CheckGuard6West(s32 actor_id);
 /* func_801FC46C */
-void Scene_TestPartyNearY_801FC46C(u8 actor_id);
+void Scene_CheckGuard7East(u8 actor_id);
 /* func_801FC518 */
 void Scene_TestPartyBandY(s32 actor_id);
 /* func_801FC5D0 */
-void Scene_TestPartyBandY_801FC5D0(s32 actor_id);
+void Scene_CheckGuard4Band(s32 actor_id);
 /* func_801FC688 */
 void Scene_TestPartyNearX(u8 actor_id);
 /* func_801FC734 */
-void Scene_TestPartyNearX_801FC734(u8 actor_id);
+void Scene_CheckGuard9South(u8 actor_id);
 /* func_801FC7E4 */
 void Scene_CheckAlarmTrigger(void);
 /* func_801FC9CC */
@@ -128,7 +128,7 @@ void Scene_ModeRun(void);
 void Scene_CheckCourtyardGuards(void);
 void Scene_ModeIdle(void);
 void Scene_RunManorApproach(void);
-void Scene_ModeIdle_801F8068(void);
+void Scene_ModeIdleSlot3(void);
 void Scene_RunWallInfiltration(void);
 void Scene_ShowManorBoundary(void);
 void Scene_RunCourtyardRetreat(void);
@@ -145,18 +145,18 @@ void Scene_ManorRoofRun(void);
 void Scene_RunMcneilHeist(void);
 void Scene_RunFarmReturn(void);
 void Scene_RunCabinAttack(void);
-void Scene_ModeIdle_801FB0E8(void);
+void Scene_ModeIdleSlot20(void);
 void Scene_RunBunyanRecovery(void);
-void Scene_ModeIdle_801FB2F8(void);
+void Scene_ModeIdleSlot22(void);
 void Scene_GrantManorZenny(void);
 void Scene_RunGuardBribe(void);
 void Scene_RunWalletEvent(void);
 void Scene_RunManorAlarm(void);
 void Scene_RunManorRest(void);
-void Scene_ModeIdle_801FD0C4(void);
+void Scene_ActorIdleSlot0(void);
 void Scene_BeginManorShop(void);
 void Scene_BeginWoodsShop(void);
-void Scene_ModeIdle_801FD15C(void);
+void Scene_ActorIdleSlot3(void);
 void Scene_BeginWallClimb(void);
 void Scene_BeginSideClimb(void);
 void Scene_FlagFirstSwitch(void);
@@ -171,7 +171,7 @@ void Scene_EnterCourtyardGate(void);
 void Scene_ManorCutsceneBegin(void);
 void Scene_OpenRoofHatch(void);
 void Scene_BeginFarmReturn(void);
-void Scene_ModeIdle_801FD4E4(void);
+void Scene_ActorIdleSlot18(void);
 void Scene_BeginManorCamp(void);
 void Scene_OpenManorShop(void);
 void Scene_BeginManorZenny(void);

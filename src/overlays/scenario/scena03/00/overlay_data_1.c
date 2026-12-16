@@ -31,11 +31,11 @@ Callback g_SceneEmitterHandlers[3] ALIGNED(4)    = {(Callback)Scene_InitRayEmitt
                                                     (Callback)Scene_ClearActor};
 /* D_801FCFA0 */
 Callback g_SceneRayHandlers[3] ALIGNED(4)        = {(Callback)Scene_RayStart, (Callback)Scene_RayDraw,
-                                                    (Callback)Scene_ClearActor_801F85DC};
+                                                    (Callback)Scene_RayClear};
 /* D_801FCFAC */
 Callback g_SceneDiscHandlers[5] ALIGNED(4)       = {(Callback)Actor_TrackFocus, (Callback)Scene_DiscGrow,
                                                     (Callback)Scene_DiscPulse, (Callback)Area_ShrinkDisc,
-                                                    (Callback)Scene_ClearActor_801F88DC};
+                                                    (Callback)Scene_DiscClear};
 /* D_801FCFC0 */
 ScenarioHandlers g_Scenario03Handlers ALIGNED(4) = {
     Scene_RunFrame, Scene_DispatchActor, Scene_CheckWyndiaStep, Scene_CheckWyndiaArrive, Scene_CheckWyndiaCell,

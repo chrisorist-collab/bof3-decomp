@@ -78,7 +78,7 @@ MATCH void Scene_FadeAreaTint(void) {
 }
 
 /* func_801F700C */
-MATCH void Scene_UpdateActorStep_801F700C(void) {
+MATCH void Scene_UpdateDropTrail(void) {
     SYS_DISPATCH_TASK(g_SceneDropTrailSteps, step, g_Self);
 }
 
@@ -157,7 +157,7 @@ MATCH void Scene_ClearActor(void) {
 }
 
 /* func_801F73C4 */
-MATCH void Scene_UpdateActorStep_801F73C4(void) {
+MATCH void Scene_UpdateStreak(void) {
     SYS_DISPATCH_TASK(g_SceneStreakSteps, step, g_Self);
 }
 
@@ -207,7 +207,7 @@ MATCH void Scene_EffectEmitterEnd(void) {
 }
 
 /* func_801F75F4 */
-MATCH void Scene_UpdateActorStep_801F75F4(void) {
+MATCH void Scene_UpdateColumn(void) {
     SYS_DISPATCH_TASK(g_SceneColumnSteps, step, g_Self);
 }
 
@@ -266,7 +266,7 @@ MATCH void Scene_BurstColumnLift(void) {
 }
 
 /* func_801F786C */
-MATCH void Scene_UpdateActorStep_801F786C(void) {
+MATCH void Scene_UpdateRightRing(void) {
     SYS_DISPATCH_TASK(g_SceneRightRingSteps, step, g_Self);
 }
 
@@ -295,7 +295,7 @@ MATCH void Scene_TurnBurstRight(void) {
 }
 
 /* func_801F79EC */
-MATCH void Scene_UpdateActorStep_801F79EC(void) {
+MATCH void Scene_UpdateRingSpark(void) {
     SYS_DISPATCH_TASK(g_SceneRingSparkSteps, step, g_Self);
 }
 
@@ -337,7 +337,7 @@ MATCH void Scene_RunSparksThenClear(void) {
 }
 
 /* func_801F7B9C */
-MATCH void Scene_UpdateActorStep_801F7B9C(void) {
+MATCH void Scene_UpdateLeftRing(void) {
     SYS_DISPATCH_TASK(g_SceneLeftRingSteps, step, g_Self);
 }
 
@@ -370,7 +370,7 @@ MATCH void Scene_TurnBurstLeft(void) {
 }
 
 /* func_801F7D28 */
-MATCH void Scene_UpdateActorStep_801F7D28(void) {
+MATCH void Scene_UpdateSphere(void) {
     SYS_DISPATCH_TASK(g_SceneSphereSteps, step, g_Self);
 }
 
@@ -392,7 +392,7 @@ MATCH void Scene_StepLightSphere(void) {
 }
 
 /* func_801F7E24 */
-MATCH void Scene_UpdateActorStep_801F7E24(void) {
+MATCH void Scene_UpdateGlideTrail(void) {
     SYS_DISPATCH_TASK(g_SceneGlideTrailSteps, step, g_Self);
 }
 
@@ -459,7 +459,7 @@ MATCH void Scene_EndGlidePanel(void) {
 }
 
 /* func_801F81B4 */
-MATCH void Scene_ClearActor_801F81B4(void) {
+MATCH void Scene_ClearGlidePanel(void) {
     Actor_Clear();
 }
 

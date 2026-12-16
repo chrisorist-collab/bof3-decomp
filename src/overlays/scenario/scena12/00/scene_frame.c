@@ -70,7 +70,7 @@ MATCH void Scene_StepCounter(void) {
     SCENA12_STEP_COUNTER();
 }
 
-/* The statements of Scene_StartScript and Scene_StartScript_801F7518, byte-identical twins: unless a message is pending, the entry state is 4 or scene flag 0x2E is set, queue script step 5 with g_ScenarioState.step = 0x19, raise the script-active flag and clear the work. */
+/* The statements of Scene_StartScript and Scene_StartBoostScript, byte-identical twins: unless a message is pending, the entry state is 4 or scene flag 0x2E is set, queue script step 5 with g_ScenarioState.step = 0x19, raise the script-active flag and clear the work. */
 #define SCENA12_START_SCRIPT()                                                                               \
     if (g_GameRequest != GAME_REQUEST_MESSAGE && g_GameMode != 4 && SYS_TestFlag(g_SceneFlags, 0x2E) == 0) { \
         g_ScenarioState.sub_step = 0x19;                                                                     \
@@ -85,17 +85,17 @@ MATCH void Scene_StartScript(void) {
 }
 
 /* func_801F73CC */
-MATCH void Scene_RunActorStep_801F73CC(void) {
+MATCH void Scene_RunCounterStep(void) {
     SYS_DISPATCH_TASK(g_SceneCounterStepHandlers, step, g_Self);
 }
 
 /* func_801F7410 */
-MATCH void Scene_StepCounter_801F7410(void) {
+MATCH void Scene_StepBoostCounter(void) {
     SCENA12_STEP_COUNTER();
 }
 
 /* func_801F7518 */
-MATCH void Scene_StartScript_801F7518(void) {
+MATCH void Scene_StartBoostScript(void) {
     SCENA12_START_SCRIPT();
 }
 
@@ -507,7 +507,7 @@ MATCH void Scene_RunBeachPrompt(void) {
 }
 
 /* func_801F89FC */
-MATCH void Scene_ModeIdle_801F89FC(void) {
+MATCH void Scene_ModeIdleSlot3(void) {
 }
 
 /* func_801F8A04 */

@@ -184,7 +184,7 @@ MATCH static void Scene_MonologueDrawPair(void) {
 }
 
 /* func_801F75F8 */
-MATCH static void Scene_UpdateActorMode_801F75F8(void) {
+MATCH static void Scene_UpdateSpiritMode(void) {
     SYS_DISPATCH_TASK(g_SceneSpiritModeHandlers, mode, g_Self);
 }
 

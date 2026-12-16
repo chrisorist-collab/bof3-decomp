@@ -42,10 +42,10 @@ Scene_ModeIdle = { addr = 0x801F8ADC, type = "func", source = "scene mode 0 of t
 Scene_RunWoodsArrival = { addr = 0x801F8AE4, type = "func", source = "runs the Cedar Woods intro where Rei finds Ryu and carries him home" }
 Scene_RunWakingCabin = { addr = 0x801F8C0C, type = "func", source = "runs Ryu waking up in Cedar Woods House and the dragon light pillar flash" }
 Scene_RunYraallAmbush = { addr = 0x801F8F34, type = "func", source = "runs the Yraall Road tutorial zoom and Rei's robbery cutscene" }
-Scene_ModeIdle_801F986C = { addr = 0x801F986C, type = "func", source = "scene mode 4 of the state_04 table, in the scene_modes unit" }
+Scene_ModeIdleSlot4 = { addr = 0x801F986C, type = "func", source = "scene mode 4 of the state_04 table, in the scene_modes unit" }
 Scene_BunyanPlateRun = { addr = 0x801F9874, type = "func", source = "scene mode 5 of the state_04 table, in the bunyan_plate unit" }
 Scene_RunBunyanRaid = { addr = 0x801F9AA0, type = "func", source = "runs the food theft and hiding sequence at Bunyan's house before Nue" }
-Scene_ModeIdle_801FA244 = { addr = 0x801FA244, type = "func", source = "scene mode 7 of the state_04 table, in the bunyan_before_nue unit" }
+Scene_ModeIdleSlot7 = { addr = 0x801FA244, type = "func", source = "scene mode 7 of the state_04 table, in the bunyan_before_nue unit" }
 Scene_RooftopConfrontationRun = { addr = 0x801FA24C, type = "func", source = "scene mode 8 of the state_04 table, in the rooftop_confrontation unit" }
 Scene_RunNueHunt = { addr = 0x801FA844, type = "func", source = "runs the Nue Cave tracking sequence and scripted Nue boss encounter" }
 Scene_RunNueExit = { addr = 0x801FB218, type = "func", source = "runs the exit from Nue Cave back to Mt. Glaus and Cedar Woods House" }
@@ -54,17 +54,17 @@ Scene_RunCabinMorning = { addr = 0x801FBB1C, type = "func", source = "runs the m
 Scene_McneilRun = { addr = 0x801FBF30, type = "func", source = "scene mode 13 of the state_04 table, in the mcneil unit" }
 Scene_RunManorDeparture = { addr = 0x801FC488, type = "func", source = "runs the farm departure cutscene to McNeil Manor and advances the chapter" }
 Scene_RunFarmRest = { addr = 0x801FC6B4, type = "func", source = "runs the rest fade, party heal, and wake-up message at the farm" }
-Scene_ModeIdle_801FC890 = { addr = 0x801FC890, type = "func", source = "scene mode 16 of the state_04 table, in the farm unit" }
+Scene_ModeIdleSlot16 = { addr = 0x801FC890, type = "func", source = "scene mode 16 of the state_04 table, in the farm unit" }
 Scene_RunHouseRest = { addr = 0x801FC898, type = "func", source = "runs the post-Nue Cedar Woods House rest and shop sequence" }
 Scene_RunCubsScene = { addr = 0x801FCC24, type = "func", source = "runs the Nue Cave cubs discovery cutscene" }
-Scene_ModeIdle_801FCCF4 = { addr = 0x801FCCF4, type = "func", source = "scene mode 19 of the state_04 table, in the farm unit" }
+Scene_ModeIdleSlot19 = { addr = 0x801FCCF4, type = "func", source = "scene mode 19 of the state_04 table, in the farm unit" }
 Scene_ShowHouseWarning = { addr = 0x801FCCFC, type = "func", source = "shows the Cedar Woods House boundary warning message" }
 Scene_ShowBunyanWarning = { addr = 0x801FCD9C, type = "func", source = "shows the Bunyan house warning message and enters the Bunyan raid state" }
 Scene_ShowWoodsWarning = { addr = 0x801FCE30, type = "func", source = "shows the Cedar Woods boundary warning message" }
 Scene_RunCabinRest = { addr = 0x801FCEC0, type = "func", source = "runs the pre-Nue Cedar Woods House rest, save, and shop sequence" }
 Scene_SeedLeadActor = { addr = 0x801FD28C, type = "func", source = "allocates and seeds a cutscene field actor for the party leader" }
 Scene_DispatchWoodsActor = { addr = 0x801FD444, type = "func", source = "dispatches an interacted Cedar Woods scenario actor by its callback index" }
-Scene_ModeIdle_801FD484 = { addr = 0x801FD484, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_ActorIdleSlot0 = { addr = 0x801FD484, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_BeginCubsScene = { addr = 0x801FD48C, type = "func", source = "starts the Nue Cave cubs discovery cutscene once" }
 Scene_BeginCabinRest = { addr = 0x801FD4F0, type = "func", source = "starts the pre-Nue Cedar Woods House rest prompt" }
 Scene_BeginNightRest = { addr = 0x801FD534, type = "func", source = "starts the pre-Nue Cedar Woods House evening rest sequence" }

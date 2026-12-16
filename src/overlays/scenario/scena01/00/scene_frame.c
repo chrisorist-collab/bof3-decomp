@@ -832,7 +832,7 @@ MATCH void Scene_RunYraallAmbush(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F986C */
-MATCH void Scene_ModeIdle_801F986C(void) {
+MATCH void Scene_ModeIdleSlot4(void) {
 }
 
 /* D_801FE29C */

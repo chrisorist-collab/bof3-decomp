@@ -39,7 +39,7 @@ Scene_Scenario15ReformCapture = { addr = 0x801D2FD8, type = "func", source = "Af
 Scene_Scenario15ReformSampleDots = { addr = 0x801D30AC, type = "func", source = "Appends one dot for each non-transparent pixel of the captured image." }
 Scene_Scenario15ReformScatterDots = { addr = 0x801D32F4, type = "func", source = "Shuffles the dot draw order, gives each dot a random velocity and life, and sets an 80 frame timer." }
 Scene_Scenario15ReformGatherDots = { addr = 0x801D34F0, type = "func", source = "Moves every live dot back along its velocity, draws it, and sets script value 43 when the timer ends." }
-Scene_ClearActor_801D369C = { addr = 0x801D369C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_Scenario15ReformClear = { addr = 0x801D369C, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_Scenario15RingDrawRing = { addr = 0x801D36BC, type = "func", source = "Scenario 15 ring effect routine: DrawRing. Role read from the body, with the port's routine at the same address as evidence." }
 g_SceneEntityDispatch = { addr = 0x801D3918, type = "Callback", size = 0x24, source = "scenario entity dispatch table" }
 g_Scenario15CaptureRects = { addr = 0x801D393C, type = "RECT", size = 0x18, source = "Three VRAM capture rectangles used by the scenario 15 dissolve and reform dot-trail effects." }

@@ -6,11 +6,11 @@ Scene_ModeEnterArea = { addr = 0x801F6C54, type = "func", source = "Scenario mod
 Scene_ModeRun = { addr = 0x801F6C68, type = "func", source = "dispatches the state_04 table" }
 Scene_DebugSpawnActor = { addr = 0x801F6CA4, type = "func", source = "Debug state handler in scenario 19: spawns actor type 0x2F in a free slot when R1 is pressed." }
 Scene_DispatchActor = { addr = 0x801F6D10, type = "func", source = "dispatches a scenario actor to its callback handler" }
-Scene_ModeIdle_801F6D50 = { addr = 0x801F6D50, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_ActorIdleSlot0 = { addr = 0x801F6D50, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Scene_Scenario19TestArriveTrigger = { addr = 0x801F6D58, type = "func", source = "member of g_ScenarioNNHandlers (step_test or cell_test), returns 0" }
 Scene_Scenario19TestStepTrigger = { addr = 0x801F6D60, type = "func", source = "member of g_ScenarioNNHandlers (step_test or cell_test), returns 0" }
 Scene_SetPartyRyuYoungTeepoRei = { addr = 0x801F6D68, type = "func", source = "Streams the EMI family for young Ryu, Teepo and Rei, empties g_Game.party_size and joins the three with Party_MemberJoin." }
-Scene_ModeIdle_801F6DB4 = { addr = 0x801F6DB4, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_DispatchIdle = { addr = 0x801F6DB4, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_Scenario19Handlers = { addr = 0x801F6DBC, type = "ScenarioHandlers", size = 0x14, source = "The ScenarioHandlers record of scenario 19: g_ScenarioHandlers[19] points at it." }
 g_SceneFrameHandlers = { addr = 0x801F6DD0, type = "Callback", size = 0xC, source = "table Scene_RunFrame dispatches by its mode, step or sub-step index" }
 g_SceneStateHandlers = { addr = 0x801F6DDC, type = "Callback", size = 0x4, source = "table of Scene_ModeRun" }

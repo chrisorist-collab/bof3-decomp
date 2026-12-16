@@ -17,7 +17,7 @@ Callback g_Scenario04RunHandlers[2] = {
 
 /* D_801FA23C */
 Callback g_Scenario04DispatchHandlers[1] = {
-    Scene_ModeIdle_801FA178,
+    Scene_DispatchIdle,
 };
 /* D_801FA240 */
 ScenePathPoint g_SceneLaserCorners[8] ALIGNED(4)                  = {{0}};

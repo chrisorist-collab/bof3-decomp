@@ -17,8 +17,8 @@ Scene_BoxDrawLines = { addr = 0x801F75BC, type = "func", source = "Draws LINE_G2
 Scene_UpdateActorMode = { addr = 0x801F77A8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_InitPlumePath = { addr = 0x801F77EC, type = "func", source = "builds eight radial path targets around the party for rocket plume particles" }
 Scene_PathSpawnParticles = { addr = 0x801F78F4, type = "func", source = "Every 16 ticks spawns a particle from the path origin toward each path point." }
-Scene_ClearActor_801F7A64 = { addr = 0x801F7A64, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
-Scene_UpdateActorMode_801F7A84 = { addr = 0x801F7A84, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_ClearPlumePath = { addr = 0x801F7A64, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_UpdateRocketSmoke = { addr = 0x801F7A84, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_InitRocketSmoke = { addr = 0x801F7AC8, type = "func", source = "clears the particle pool before emitting rocket exhaust smoke" }
 Scene_EmitRocketSmoke = { addr = 0x801F7B00, type = "func", source = "spawns rising smoke puffs from the rocket every eight frames until launch" }
 Scene_BurstRocketSmoke = { addr = 0x801F7BC0, type = "func", source = "emits a sixteen-way radial burst of smoke particles at rocket liftoff" }
@@ -46,7 +46,7 @@ Scene_DispatchByPosition = { addr = 0x801FA010, type = "func", source = "dispatc
 Scene_BeginRocketLaunch = { addr = 0x801FA074, type = "func", source = "starts the Momo's Tower rooftop rocket launch cutscene" }
 Party_ResetToRyuNinaYoung = { addr = 0x801FA0B4, type = "func", source = "Loads the young Ryu, Nina and Momo archives, clears the orders and joins young Ryu and Nina." }
 Scene_SetPartyRyuYoungNinaYoungMomo = { addr = 0x801FA12C, type = "func", source = "Streams the EMI family for young Ryu, young Nina and Momo, empties g_Game.party_size and joins the three with Party_MemberJoin." }
-Scene_ModeIdle_801FA178 = { addr = 0x801FA178, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_DispatchIdle = { addr = 0x801FA178, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_SceneEntityDispatch = { addr = 0x801FA180, type = "Callback", size = 0x18, source = "scenario entity dispatch table" }
 g_SceneActorModeHandlers = { addr = 0x801FA198, type = "Callback", size = 0xC, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
 g_ScenePlumeOffsetsX = { addr = 0x801FA1A4, type = "s32", size = 0x20, source = "horizontal offsets for the eight radial rocket plume target points" }

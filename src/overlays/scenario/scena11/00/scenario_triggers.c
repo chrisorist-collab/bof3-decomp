@@ -522,7 +522,7 @@ MATCH void Scene_RunVoyageEnd(void) {
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801FA5F8 */
-MATCH void Scene_ModeIdle_801FA5F8(void) {
+MATCH void Scene_ActorIdleSlot0(void) {
 }
 
 /* func_801FA600 */
@@ -716,7 +716,7 @@ MATCH s8 Scene_Scenario11TestCellTrigger(s32 x, s32 y) {
 #include "overlays/scenario/shared/Scene_JoinMomo.inc.c"
 
 /* func_801FAC48 */
-MATCH void Scene_JoinAdultNinaMomo_801FAC48(void) {
+MATCH void Scene_JoinAdultNinaMomoSlot3(void) {
     SCENE_JOIN_ADULT_NINA_AND_MOMO();
 }
 
@@ -725,7 +725,7 @@ MATCH void Scene_JoinAdultNinaMomo_801FAC48(void) {
 #include "overlays/scenario/shared/Scene_JoinMomoWithGarr.inc.c"
 
 /* func_801FACD8 */
-MATCH void Scene_JoinMomo_801FACD8(void) {
+MATCH void Scene_JoinMomoSlot5(void) {
     SCENE_JOIN_MOMO();
 }
 

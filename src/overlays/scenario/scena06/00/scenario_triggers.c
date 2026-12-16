@@ -31,7 +31,7 @@ MATCH void Scene_SyncRhapalaParty(void) {
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801FCE10 */
-MATCH void Scene_ModeIdle_801FCE10(void) {
+MATCH void Scene_ActorIdleSlot0(void) {
 }
 
 /* func_801FCE18 */
@@ -412,7 +412,7 @@ MATCH s32 Scene_CheckFlameChrysm(void) {
 }
 
 /* func_801FDE2C */
-MATCH void Scene_ModeIdle_801FDE2C(void) {
+MATCH void Scene_RhapalaHookIdle(void) {
 }
 
 /* func_801FDE34 */
@@ -523,7 +523,7 @@ MATCH void Party_LoadGarr(void) {
 }
 
 /* func_801FE1D4 */
-MATCH void Scene_JoinNina_801FE1D4(void) {
+MATCH void Scene_JoinNinaSlot8(void) {
     SCENE_JOIN_NINA();
 }
 

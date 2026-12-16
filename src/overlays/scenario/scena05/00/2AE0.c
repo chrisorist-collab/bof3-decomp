@@ -55,5 +55,5 @@ MATCH void Scene_PromptArenaEntry(void) {
 }
 
 /* func_801F989C */
-MATCH void Scene_ModeIdle_801F989C(void) {
+MATCH void Scene_ModeIdleSlot15(void) {
 }

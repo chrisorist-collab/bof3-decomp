@@ -16,7 +16,7 @@ SceneActorCallback g_SceneActorDispatch[9] ALIGNED(4)   = {(SceneActorCallback)(
                                                            (SceneActorCallback)(void (*)(void))Scene_FindThirdKid,
                                                            (SceneActorCallback)(void (*)(void))Scene_FindFourthKid,
                                                            (SceneActorCallback)(void (*)(void))Scene_GiveFlier,
-                                                           (SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FC688,
+                                                           (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot6,
                                                            (SceneActorCallback)(void (*)(void))Scene_BeginBoumoreClimb,
                                                            (SceneActorCallback)(void (*)(void))Scene_BeginBoumoreBurst};
 /* D_801FD030 */

@@ -3,7 +3,7 @@
 
 static void Scene_RockTrainCage(void);
 static void Scene_ClearParty(void);
-static void Scene_ModeIdle_801FC810(void);
+static void Scene_ActorIdleSlot0(void);
 
 /* Advances the scena00 transition sequence, handling input, camera state and audio cues. */
 /* func_801FB924 */
@@ -328,7 +328,7 @@ MATCH static void Scene_StepShatterSamples(void) {
 /* The scenario entity-handler table, indexed by byte 0x7A of the entity record. */
 /* D_801FCA84 */
 static SceneActorCallback s_SceneActorDispatch[1] = {
-    (SceneActorCallback)Scene_ModeIdle_801FC810,
+    (SceneActorCallback)Scene_ActorIdleSlot0,
 };
 
 /* D_801FCA88 */
@@ -347,7 +347,7 @@ MATCH void Scene_DispatchActor(Actor* entity) {
 }
 
 /* func_801FC810 */
-MATCH static void Scene_ModeIdle_801FC810(void) {
+MATCH static void Scene_ActorIdleSlot0(void) {
 }
 
 /* Step trigger: entry_08 of the scenario, called by Area_IsStepBlocked with its handler_x (x >> 16 is compared with the column). */

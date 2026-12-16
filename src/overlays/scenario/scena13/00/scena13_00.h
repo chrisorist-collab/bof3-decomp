@@ -89,7 +89,7 @@ void            Scene_SetPartyRyuAdultMomoNinaAdult(void);
 void            Party_ReplaceWithRyuReiGarr(void);
 void            Scene_JoinRei(void);
 void            Scene_JoinGarr(void);
-void            Scene_ModeIdle_801FBEE8(void);
+void            Scene_DispatchIdle(void);
 /* D_801FBFC8 */
 extern Callback g_Scenario13RunHandlers[];
 /* D_801FBFE8 */

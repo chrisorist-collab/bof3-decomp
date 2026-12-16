@@ -129,7 +129,7 @@ MATCH void Scene_RunManorApproach(void) {
 #include "shared/Actor_SeedPartySlot.inc.c"
 
 /* func_801F8068 */
-MATCH void Scene_ModeIdle_801F8068(void) {
+MATCH void Scene_ModeIdleSlot3(void) {
 }
 
 /* func_801F8070 */

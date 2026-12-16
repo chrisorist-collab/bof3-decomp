@@ -755,27 +755,27 @@ MATCH void Scene_RunAmmonite(void) {
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
 /* func_801FC5B4 */
-MATCH void Scene_ModeIdle_801FC5B4(void) {
+MATCH void Scene_ActorIdleSlot0(void) {
 }
 
 /* func_801FC5BC */
-MATCH void Scene_ModeIdle_801FC5BC(void) {
+MATCH void Scene_ActorIdleSlot1(void) {
 }
 
 /* func_801FC5C4 */
-MATCH void Scene_ModeIdle_801FC5C4(void) {
+MATCH void Scene_ActorIdleSlot2(void) {
 }
 
 /* func_801FC5CC */
-MATCH void Scene_ModeIdle_801FC5CC(void) {
+MATCH void Scene_ActorIdleSlot3(void) {
 }
 
 /* func_801FC5D4 */
-MATCH void Scene_ModeIdle_801FC5D4(void) {
+MATCH void Scene_ActorIdleSlot4(void) {
 }
 
 /* func_801FC5DC */
-MATCH void Scene_ModeIdle_801FC5DC(void) {
+MATCH void Scene_ActorIdleSlot5(void) {
 }
 
 /* func_801FC5E4 */
@@ -789,11 +789,11 @@ MATCH void Scene_BeginShipEvent(void) {
 }
 
 /* func_801FC630 */
-MATCH void Scene_ModeIdle_801FC630(void) {
+MATCH void Scene_ActorIdleSlot7(void) {
 }
 
 /* func_801FC638 */
-MATCH void Scene_ModeIdle_801FC638(void) {
+MATCH void Scene_ActorIdleSlot8(void) {
 }
 
 /* func_801FC640 */
@@ -996,7 +996,7 @@ MATCH s32 Scene_ToggleShipSwitch(void) {
 #include "overlays/scenario/shared/Scene_JoinMomo.inc.c"
 
 /* func_801FCEB4 */
-MATCH void Scene_JoinAdultNinaMomo_801FCEB4(void) {
+MATCH void Scene_JoinAdultNinaMomoSlot3(void) {
     SCENE_JOIN_ADULT_NINA_AND_MOMO();
 }
 
@@ -1005,7 +1005,7 @@ MATCH void Scene_JoinAdultNinaMomo_801FCEB4(void) {
 #include "overlays/scenario/shared/Scene_JoinMomoWithGarr.inc.c"
 
 /* func_801FCF44 */
-MATCH void Scene_JoinMomo_801FCF44(void) {
+MATCH void Scene_JoinMomoSlot5(void) {
     SCENE_JOIN_MOMO();
 }
 

@@ -48,7 +48,7 @@ void Scene_ModeRun(void);
 void Scene_ModeStart(void);
 void Scene_CaerXhanLiftRun(void);
 void Scene_ModeIdle(void);
-void Scene_ModeIdle_801FB374(void);
+void Scene_ModeIdleSlot9(void);
 void Scene_OasisRun(void);
 /* func_801F9320 */
 void Scene_RunMyriaStation(void);

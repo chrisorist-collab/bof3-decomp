@@ -23,7 +23,7 @@ Scene_MonologueNext = { addr = 0x801F735C, type = "func", source = "Advances to 
 Scene_MonologueHold = { addr = 0x801F7444, type = "func", source = "Holds the darkened monologue scene until the script completes." }
 Scene_DrawScreenTint = { addr = 0x801F7484, type = "func", source = "draws the scene screen tint layer through GFX_DrawTintLayer" }
 Scene_MonologueDrawPair = { addr = 0x801F7568, type = "func", source = "Draws the Elder speaker and party leader above the dimmed monologue backdrop." }
-Scene_UpdateActorMode_801F75F8 = { addr = 0x801F75F8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
+Scene_UpdateSpiritMode = { addr = 0x801F75F8, type = "func", source = "dispatches a task table by header.mode (byte 1) or header.step (byte 2)" }
 Scene_SpiritSpawn = { addr = 0x801F763C, type = "func", source = "Spawns the red and blue semi-transparent spirit actors with palette fades." }
 Scene_SpiritMerge = { addr = 0x801F7958, type = "func", source = "Moves the two spirit actors together across 32 frames." }
 Scene_SpiritFlash = { addr = 0x801F7A1C, type = "func", source = "Brightens the merged spirit actors before releasing them." }
@@ -62,7 +62,7 @@ Scene_SetPartyRyuAdultMomoNinaAdult = { addr = 0x801FBD84, type = "func", source
 Party_ReplaceWithRyuReiGarr = { addr = 0x801FBDD8, type = "func", source = "Removes the three members, loads the adult Ryu, Rei and Garr archives, empties the party and joins adult Ryu." }
 Scene_JoinRei = { addr = 0x801FBE98, type = "func", source = "joins Rei to the party and restages the party palettes" }
 Scene_JoinGarr = { addr = 0x801FBEC0, type = "func", source = "joins Garr to the party and restages the party palettes" }
-Scene_ModeIdle_801FBEE8 = { addr = 0x801FBEE8, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Scene_DispatchIdle = { addr = 0x801FBEE8, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 g_SceneEntityDispatch = { addr = 0x801FBEF0, type = "Callback", size = 0xC, source = "scenario entity dispatch table" }
 g_SceneActorModeHandlers = { addr = 0x801FBEFC, type = "Callback", size = 0x14, source = "table Scene_UpdateActorMode dispatches by its mode, step or sub-step index" }
 g_SceneSpiritModeHandlers = { addr = 0x801FBF10, type = "Callback", size = 0x10, source = "Mode handler table for the merging red and blue spirit actors." }

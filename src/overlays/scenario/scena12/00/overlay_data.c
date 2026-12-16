@@ -1,15 +1,15 @@
 #include "scena12_00.h"
 
 /* D_801FD1EC */
-SceneActorCallback g_SceneActorDispatch[15] ALIGNED(4) = {(SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FC5B4,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FC5BC,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FC5C4,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FC5CC,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FC5D4,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FC5DC,
+SceneActorCallback g_SceneActorDispatch[15] ALIGNED(4) = {(SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot0,
+                                                          (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot1,
+                                                          (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot2,
+                                                          (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot3,
+                                                          (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot4,
+                                                          (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot5,
                                                           (SceneActorCallback)(void (*)(void))Scene_BeginShipEvent,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FC630,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ModeIdle_801FC638,
+                                                          (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot7,
+                                                          (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot8,
                                                           (SceneActorCallback)(void (*)(void))Scene_BeginShipBoarding,
                                                           (SceneActorCallback)(void (*)(void))Scene_CheckBoostCount,
                                                           (SceneActorCallback)(void (*)(void))Scene_ShowBoostCounter,
@@ -28,8 +28,8 @@ s8 (*g_SceneTriggerHandlers[4])(void) ALIGNED(4)       = {
 
 /* D_801FD24C */
 Callback g_Scenario12RunHandlers[10] = {
-    Scene_JoinAdultNinaMomo, Scene_JoinAdultNina,     Scene_JoinMomo,     Scene_JoinAdultNinaMomo_801FCEB4,
-    Scene_JoinMomoWithGarr,  Scene_JoinMomo_801FCF44, Scene_JoinMomoPeco, Scene_JoinPeco,
+    Scene_JoinAdultNinaMomo, Scene_JoinAdultNina, Scene_JoinMomo,     Scene_JoinAdultNinaMomoSlot3,
+    Scene_JoinMomoWithGarr,  Scene_JoinMomoSlot5, Scene_JoinMomoPeco, Scene_JoinPeco,
     Scene_JoinReiGarr,       Party_JoinGarrMomo,
 };
 

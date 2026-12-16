@@ -14,7 +14,7 @@ Scene_Scenario15PillarStart = { addr = 0x801D0EF0, type = "func", source = "Star
 Scene_Scenario15PillarRise = { addr = 0x801D0F94, type = "func", source = "Raises the pillar top by 0x80 per frame and draws it until script var 0 reaches 0xB." }
 Scene_StepAdvanceActorMode = { addr = 0x801D1008, type = "func", source = "Calls Scene_AdvanceActorMode." }
 Scene_Scenario15PillarAdvanceMode = { addr = 0x801D1028, type = "func", source = "Duplicate step callback in g_SceneScenario15PillarModeHandlers calling Scene_AdvanceActorMode." }
-Scene_ClearActor_801D1048 = { addr = 0x801D1048, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_Scenario15PillarClear = { addr = 0x801D1048, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_Scenario15BeamUpdate = { addr = 0x801D1068, type = "func", source = "Runs the light beam by mode." }
 Scene_Scenario15BeamStart = { addr = 0x801D10AC, type = "func", source = "Places the beam at the fixed cell 24,18, projects its angle and plays sound effect 0x202." }
 Scene_Scenario15BeamDrop = { addr = 0x801D11C8, type = "func", source = "Lowers the beam by 0x100 per frame and draws its ring for 8 frames." }
@@ -28,7 +28,7 @@ Scene_Scenario15RedFadeOut = { addr = 0x801D14DC, type = "func", source = "Lower
 Scene_Scenario15ScanUpdate = { addr = 0x801D1588, type = "func", source = "Runs the scan-bar effect by mode." }
 Scene_EndScan = { addr = 0x801D15CC, type = "func", source = "Sets the scan effect actor screen_x to 300, clears its timer, clears the scan bars and advances header.mode (byte 0x01)." }
 Scene_Scenario15ScanSpawn = { addr = 0x801D1614, type = "func", source = "Claims a scan bar every 24 to 39 frames and updates the bars until the area draw flags clear." }
-Scene_ClearActor_801D16BC = { addr = 0x801D16BC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
+Scene_Scenario15ScanClear = { addr = 0x801D16BC, type = "func", source = "same body as emi/etc/game/00@0x8019B0EC Actor_ClearSelf" }
 Scene_Scenario15SparksClear = { addr = 0x801D16DC, type = "func", source = "Zeroes the 256 spark rows of 24 bytes." }
 Area_FindFreeSpriteRow = { addr = 0x801D171C, type = "func", source = "Finds the first empty 0x18 record in the 256-entry sprite work table at 0x800E4800, or NULL." }
 Scene_Scenario15SparkDraw = { addr = 0x801D1758, type = "func", source = "Draws one spark as a lit dot with a dim box; the blink flag picks grey or red." }

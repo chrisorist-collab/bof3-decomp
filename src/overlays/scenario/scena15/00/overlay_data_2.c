@@ -25,7 +25,7 @@ Callback           g_Scenario15RunHandlers[4]          = {
 
 /* D_801FE734 */
 Callback g_Scenario15DispatchHandlers[1] = {
-    Scene_ModeIdle_801FE574,
+    Scene_DispatchIdle,
 };
 /* D_801FE738 */
 Vec3S32 g_SceneBandVelocity ALIGNED(4)        = {0, 0, 0};

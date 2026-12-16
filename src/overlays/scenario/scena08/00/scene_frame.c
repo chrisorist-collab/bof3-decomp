@@ -228,7 +228,7 @@ MATCH static void Scene_DrawRedBillboard(Scena08Billboard* sprite) {
 }
 
 /* func_801F7928 */
-MATCH static void Scene_UpdateActorMode_801F7928(void) {
+MATCH static void Scene_UpdateBillboard(void) {
     SYS_DISPATCH_TASK(g_SceneBillboardModes, mode, g_Self);
 }
 
@@ -754,7 +754,7 @@ MATCH void Scene_SparkStepFly(FallingSpark* spark) {
 #include "shared/Trail_Run.inc.c"
 
 /* func_801F95D4 */
-MATCH static void Scene_UpdateActorMode_801F95D4(void) {
+MATCH static void Scene_UpdateVignette(void) {
     SYS_DISPATCH_TASK(g_SceneVignetteModes, mode, g_Self);
 }
 
@@ -812,7 +812,7 @@ MATCH static void Scene_DrawMineVignette(void) {
 }
 
 /* func_801F986C */
-MATCH static void Scene_UpdateActorMode_801F986C(void) {
+MATCH static void Scene_UpdateShadowLeap(void) {
     SYS_DISPATCH_TASK(g_SceneShadowLeapModes, mode, g_Self);
 }
 
@@ -942,7 +942,7 @@ MATCH void Scene_StepMikbaShadow(void) {
 }
 
 /* func_801F9DBC */
-MATCH static void Scene_UpdateActorMode_801F9DBC(void) {
+MATCH static void Scene_UpdateSlashLine(void) {
     SYS_DISPATCH_TASK(g_SceneSlashLineModes, mode, g_Self);
 }
 
@@ -992,7 +992,7 @@ MATCH void Scene_EndSlashLine(void) {
 }
 
 /* func_801F9F6C */
-MATCH void Scene_ClearActor_801F9F6C(void) {
+MATCH void Scene_ClearSlashLine(void) {
     Actor_Clear();
 }
 
