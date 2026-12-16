@@ -1,6 +1,9 @@
 /* area188: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area188_13.h"
 
+#define AREA188_BLACK_SHIP_PULSE_MODE_HANDLERS_COUNT         2
+#define AREA188_BLACK_SHIP_PULSE_RELEASE_MODE_HANDLERS_COUNT 2
+
 void GFX_DrawColorFan(void* position, s32 radius, s32 colors);
 
 /* func_801F2C3C */
@@ -181,6 +184,8 @@ MATCH void GFX_DrawColorFan(void* position, s32 radius, s32 colors) {
 }
 
 /* D_801F4DF4 */
-Callback g_AreaBlackShipPulseModeHandlers[2]        = {Area_BlackShipPulseStart, Area_BlackShipPulseStep};
+Callback g_AreaBlackShipPulseModeHandlers[AREA188_BLACK_SHIP_PULSE_MODE_HANDLERS_COUNT] = {Area_BlackShipPulseStart,
+                                                                                           Area_BlackShipPulseStep};
 /* D_801F4DFC */
-Callback g_AreaBlackShipPulseReleaseModeHandlers[2] = {Area_BlackShipPulseReleaseStart, Area_BlackShipPulseReleaseStep};
+Callback g_AreaBlackShipPulseReleaseModeHandlers[AREA188_BLACK_SHIP_PULSE_RELEASE_MODE_HANDLERS_COUNT] = {
+    Area_BlackShipPulseReleaseStart, Area_BlackShipPulseReleaseStep};

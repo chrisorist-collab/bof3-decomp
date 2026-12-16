@@ -2,6 +2,9 @@
 #include "area199_13.h"
 #include "hooks/viewport.h"
 
+#define AREA199_SHADE_COUNT 2
+#define AREA199_SIZE_COUNT  2
+
 static void Area_DrawBackdrop(s32 y_offset);
 
 static void Area_DrawMemberTrails(void);
@@ -338,8 +341,8 @@ MATCH static void Area_EndSaveDiscDraw(s32 x, s32 y, s32 radius, s32 shade_in) {
 MATCH static void Area_DrawLightPillar(void) {
     RECT*     window;
     POLY_FT4* prim;
-    s32       shade[2];
-    s32       size[2];
+    s32       shade[AREA199_SHADE_COUNT];
+    s32       size[AREA199_SIZE_COUNT];
     s32       i;
 
     if (SELF(Actor)->header.step == 0) {

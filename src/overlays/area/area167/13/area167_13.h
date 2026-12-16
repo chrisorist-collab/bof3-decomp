@@ -6,21 +6,28 @@
 
 #include "overlays/area/worlds/world04.h"
 
+#define AREA167_MYRIA_WORKERS_LIFT_SPAWNS_BYTES            32
+#define AREA167_MYRIA_WORKERS_LIFT_STEP_HANDLERS_COUNT     5
+#define AREA167_MYRIA_WORKERS_CUE_LIFT_STEP_HANDLERS_COUNT 4
+#define AREA167_MYRIA_WORKERS_CUE_FLAG_STEP_HANDLERS_COUNT 5
+#define AREA167_MYRIA_WORKERS_DOOR_Y_BOUNDS_COUNT          2
+#define AREA167_MYRIA_WORKERS_SWITCH_TRIGGERS_BYTES        4
+
 /* The work origin offset, step and threshold this overlay advances. */
-#define AREA_ORIGIN_OFFSET       0x30
-#define ACTOR_SCREEN_X_STEP      0x10
-#define ACTOR_SCREEN_X_THRESHOLD 0x80
+#define AREA_ORIGIN_OFFSET                                 0x30
+#define ACTOR_SCREEN_X_STEP                                0x10
+#define ACTOR_SCREEN_X_THRESHOLD                           0x80
 
 /* The game mode the trigger records of this payload match. */
 /* The payload includes per-state handler tables. */
-extern u8       g_AreaMyriaWorkersLiftSpawns[];
-extern Callback g_AreaMyriaWorkersLiftStepHandlers[];
-extern Callback g_AreaMyriaWorkersCueLiftStepHandlers[];
-extern Callback g_AreaMyriaWorkersCueFlagStepHandlers[];
+extern u8       g_AreaMyriaWorkersLiftSpawns[AREA167_MYRIA_WORKERS_LIFT_SPAWNS_BYTES];
+extern Callback g_AreaMyriaWorkersLiftStepHandlers[AREA167_MYRIA_WORKERS_LIFT_STEP_HANDLERS_COUNT];
+extern Callback g_AreaMyriaWorkersCueLiftStepHandlers[AREA167_MYRIA_WORKERS_CUE_LIFT_STEP_HANDLERS_COUNT];
+extern Callback g_AreaMyriaWorkersCueFlagStepHandlers[AREA167_MYRIA_WORKERS_CUE_FLAG_STEP_HANDLERS_COUNT];
 /* The effect's restart y and bottom y for each side. */
-extern RangeU8  g_AreaMyriaWorkersDoorYBounds[2];
+extern RangeU8  g_AreaMyriaWorkersDoorYBounds[AREA167_MYRIA_WORKERS_DOOR_Y_BOUNDS_COUNT];
 /* Trigger records at the tail of the payload: two match bytes, a mode nibble and a flag bit. */
-extern u8       g_AreaMyriaWorkersSwitchTriggers[];
+extern u8       g_AreaMyriaWorkersSwitchTriggers[AREA167_MYRIA_WORKERS_SWITCH_TRIGGERS_BYTES];
 
 #define AREA167_ENTRY_TABLE(type, offset, index) AREA_PAYLOAD_FIELD(g_AreaMyriaWorkersLiftSpawns, type, offset, index)
 

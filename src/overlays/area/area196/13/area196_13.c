@@ -1,7 +1,10 @@
 /* area196: one source file; the bytes show no boundary inside this image. */
 #include "area196_13.h"
 
-#define COPY_XY(dst, src) (LOWU(dst) = LOWU(src))
+#define AREA196_SHADE_COUNT 2
+#define AREA196_SIZE_COUNT  2
+
+#define COPY_XY(dst, src)   (LOWU(dst) = LOWU(src))
 
 static void Area_DrawRingCone(s32 tint);
 static void Area_RingScrollTexture(void);
@@ -250,8 +253,8 @@ MATCH static void Area_RingScrollTexture(void) {
 MATCH void Area_DesertManmoDrawSweep(void) {
     RECT*     window;
     POLY_FT4* prim;
-    s32       shade[2];
-    s32       size[2];
+    s32       shade[AREA196_SHADE_COUNT];
+    s32       size[AREA196_SIZE_COUNT];
     s32       i;
 
     if (g_AreaSceneMode == 0) {

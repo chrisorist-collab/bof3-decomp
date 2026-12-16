@@ -6,7 +6,10 @@
 
 #include "overlays/area/worlds/world04.h"
 
-#define CAMP_MESSAGE_CHARACTER_COUNT 5
+#define AREA191_DESERT_CAMP_TINT_MODE_HANDLERS_COUNT  4
+#define AREA191_DESERT_CAMP_PULSE_STEP_HANDLERS_COUNT 3
+
+#define CAMP_MESSAGE_CHARACTER_COUNT                  5
 
 enum {
     AREA191_ANSWER_COUNT     = 6,
@@ -17,11 +20,11 @@ enum {
 };
 
 /* D_801F3C54 */
-extern Callback           g_AreaDesertCampTintModeHandlers[];
+extern Callback           g_AreaDesertCampTintModeHandlers[AREA191_DESERT_CAMP_TINT_MODE_HANDLERS_COUNT];
 /* D_801F41D0 */
 extern ScriptSelectorSpec g_AreaDesertCampFirstAnswerArgs[AREA191_ANSWER_COUNT];
 /* D_801F41DC */
-extern Callback           g_AreaDesertCampPulseStepHandlers[];
+extern Callback           g_AreaDesertCampPulseStepHandlers[AREA191_DESERT_CAMP_PULSE_STEP_HANDLERS_COUNT];
 /* D_801F41E8 */
 extern u8                 g_AreaDesertCampFirstTalkMessages[AREA191_TALK_MSG_BYTES];
 /* D_801F4218 */

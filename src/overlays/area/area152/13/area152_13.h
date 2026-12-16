@@ -8,10 +8,12 @@
 #include "overlays/area/shared/WorldMapMessage.h"
 #include "overlays/area/shared/world_cloud.h"
 
+#define AREA152_DRAGNIER_WORLD_MAP_SCRIPTS_COUNT 1
+
 /* The work origin offset, step and threshold this overlay advances. */
-#define AREA_ORIGIN_OFFSET            0x2E
-#define ACTOR_SCREEN_X_STEP           0x10
-#define ACTOR_SCREEN_X_THRESHOLD      0x10
+#define AREA_ORIGIN_OFFSET                       0x2E
+#define ACTOR_SCREEN_X_STEP                      0x10
+#define ACTOR_SCREEN_X_THRESHOLD                 0x10
 
 /* The scratchpad cell holding this mode's work pointer. */
 
@@ -21,15 +23,15 @@
  * distance halfword, indexed by the row stride the spawn pass allocates. */
 /* The payload's data after the last function; the per-state handler tables
  * start at 0x130. */
-#define AREA152_ENTRY_KEY_COUNT       3
-#define AREA152_MAP_POINT_COUNT       1
-#define WORLD_MAP_MESSAGE_ROWS        3
-#define AREA152_CELL_TYPE_STEP_COUNT  5
-#define AREA152_MODE_HANDLER_COUNT    2
-#define AREA152_STEP_HANDLER_COUNT    4
-#define AREA152_SUB_STEP_COUNT        4
-#define AREA152_FLOCK_MODE_COUNT      3
-#define AREA152_CELL_ACTOR_MODE_COUNT 2
+#define AREA152_ENTRY_KEY_COUNT                  3
+#define AREA152_MAP_POINT_COUNT                  1
+#define WORLD_MAP_MESSAGE_ROWS                   3
+#define AREA152_CELL_TYPE_STEP_COUNT             5
+#define AREA152_MODE_HANDLER_COUNT               2
+#define AREA152_STEP_HANDLER_COUNT               4
+#define AREA152_SUB_STEP_COUNT                   4
+#define AREA152_FLOCK_MODE_COUNT                 3
+#define AREA152_CELL_ACTOR_MODE_COUNT            2
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey        g_AreaDragnierWorldMapEntryKeys[AREA152_ENTRY_KEY_COUNT];
@@ -69,6 +71,6 @@ void Area_ActorStartFlying(void);
 void Area_WorldMapStartCellActor(void);
 void Area_StepStreamSetDrawMode(void);
 
-extern void* g_AreaDragnierWorldMapScripts[];
+extern void* g_AreaDragnierWorldMapScripts[AREA152_DRAGNIER_WORLD_MAP_SCRIPTS_COUNT];
 
 #endif

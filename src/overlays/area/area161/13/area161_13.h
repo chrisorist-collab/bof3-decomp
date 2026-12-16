@@ -6,10 +6,13 @@
 
 #include "overlays/area/worlds/world04.h"
 
+#define AREA161_SAMPLE_4_DOOR_STEP_HANDLERS_COUNT 5
+#define AREA161_SAMPLE_4_DOOR_CELLS_BYTES         8
+
 /* The party position in 16.16 fixed point. */
 /* The payload's per-state handler table and its entry coordinate pairs. */
-extern Callback g_AreaSample4DoorStepHandlers[];
-extern u8       g_AreaSample4DoorCells[];
+extern Callback g_AreaSample4DoorStepHandlers[AREA161_SAMPLE_4_DOOR_STEP_HANDLERS_COUNT];
+extern u8       g_AreaSample4DoorCells[AREA161_SAMPLE_4_DOOR_CELLS_BYTES];
 
 /* func_801F2C48 */
 void Area_SampleDoorStart(void);

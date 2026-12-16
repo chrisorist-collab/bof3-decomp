@@ -1,6 +1,22 @@
 /* area192: one source file; the bytes show no boundary inside this image. */
 #include "area192_13.h"
 
+#define AREA192_BUFFER_BYTES        8
+#define AREA192_EXITS_BYTES         24
+#define AREA192_UNK_2_C_BYTES       8
+#define AREA192_SETUP_STREAM_BYTES  36
+#define AREA192_SCRIPT_0_BYTES      4
+#define AREA192_SCRIPT_1_BYTES      16
+#define AREA192_SCRIPT_2_BYTES      8
+#define AREA192_SCRIPTS_COUNT       3
+#define AREA192_SETUP_CHAIN_0_BYTES 12
+#define AREA192_SETUP_CHAIN_1_BYTES 12
+#define AREA192_SETUP_CHAIN_2_BYTES 12
+#define AREA192_SETUP_CHAIN_3_BYTES 12
+#define AREA192_SETUP_CHAIN_4_BYTES 28
+#define AREA192_SETUP_LISTS_COUNT   7
+#define AREA192_STEPS_COUNT         7
+
 /* func_801F2C80 */
 #include "overlays/area/shared/Area_AnswerMessage.inc.c"
 
@@ -176,7 +192,7 @@ MATCH static void Area_DesertCampHealAndSyncParty(void) {
     u8*        dest_base;
     /* FAKE: address-taken 8-byte local reserves retail's unused frame slot;
      * the pointer itself is never dereferenced. */
-    u8         buffer[8];
+    u8         buffer[AREA192_BUFFER_BYTES];
     u8*        buffer_ptr;
 
     buffer_ptr = buffer;
@@ -222,43 +238,45 @@ MATCH void Area_DesertCampResetClockOnFlag(void) {
     }
 }
 
-u8 g_AreaExits[24] = {19, 19, 192, 0, 0, 62, 0, 16, 0, 2, 1, 0, 61, 17, 192, 0, 128, 19, 0, 20, 0, 3, 5, 0};
+u8 g_AreaExits[AREA192_EXITS_BYTES] = {19, 19, 192, 0, 0,   62, 0, 16, 0, 2, 1, 0,
+                                       61, 17, 192, 0, 128, 19, 0, 20, 0, 3, 5, 0};
 
-u8 g_AreaUnk2C[8] = {65, 13, 136, 1, 107, 128, 1, 0};
+u8 g_AreaUnk2C[AREA192_UNK_2_C_BYTES] = {65, 13, 136, 1, 107, 128, 1, 0};
 
-u8 g_AreaSetupStream[36] = {240, 8, 1, 85,  0,  2,   3,   3,  0, 64, 5, 13, 6,  0,   0,   65,  0, 106,
-                            2,   1, 0, 241, 12, 119, 224, 24, 0, 0,  0, 0,  78, 254, 254, 255, 0, 0};
+u8 g_AreaSetupStream[AREA192_SETUP_STREAM_BYTES] = {240, 8,  1, 85, 0, 2,   3,  3,   0,   64,  5,  13,
+                                                    6,   0,  0, 65, 0, 106, 2,  1,   0,   241, 12, 119,
+                                                    224, 24, 0, 0,  0, 0,   78, 254, 254, 255, 0,  0};
 
-u8 g_AreaScript0[4] = {255, 0, 0, 0};
+u8 g_AreaScript0[AREA192_SCRIPT_0_BYTES] = {255, 0, 0, 0};
 
-u8 g_AreaScript1[16] = {202, 0, 255, 148, 5, 20, 159, 227, 102, 226, 128, 6, 240, 11, 0, 0};
+u8 g_AreaScript1[AREA192_SCRIPT_1_BYTES] = {202, 0, 255, 148, 5, 20, 159, 227, 102, 226, 128, 6, 240, 11, 0, 0};
 
-u8 g_AreaScript2[8] = {244, 1, 0, 0, 255, 0, 0, 0};
+u8 g_AreaScript2[AREA192_SCRIPT_2_BYTES] = {244, 1, 0, 0, 255, 0, 0, 0};
 
-u8* g_AreaScripts[3] = {g_AreaScript0, g_AreaScript1, g_AreaScript2};
+u8* g_AreaScripts[AREA192_SCRIPTS_COUNT] = {g_AreaScript0, g_AreaScript1, g_AreaScript2};
 
-u8 g_AreaSetupChain0[12] = {208, 0, 255, 255, 208, 8, 128, 0, 255, 0, 0, 0};
+u8 g_AreaSetupChain0[AREA192_SETUP_CHAIN_0_BYTES] = {208, 0, 255, 255, 208, 8, 128, 0, 255, 0, 0, 0};
 
-u8 g_AreaSetupChain1[12] = {208, 0, 255, 255, 208, 8, 128, 1, 255, 0, 0, 0};
+u8 g_AreaSetupChain1[AREA192_SETUP_CHAIN_1_BYTES] = {208, 0, 255, 255, 208, 8, 128, 1, 255, 0, 0, 0};
 
-u8 g_AreaSetupChain2[12] = {208, 0, 255, 255, 208, 8, 128, 2, 255, 0, 0, 0};
+u8 g_AreaSetupChain2[AREA192_SETUP_CHAIN_2_BYTES] = {208, 0, 255, 255, 208, 8, 128, 2, 255, 0, 0, 0};
 
-u8 g_AreaSetupChain3[12] = {208, 0, 255, 255, 208, 8, 128, 3, 255, 0, 0, 0};
+u8 g_AreaSetupChain3[AREA192_SETUP_CHAIN_3_BYTES] = {208, 0, 255, 255, 208, 8, 128, 3, 255, 0, 0, 0};
 
-u8 g_AreaSetupChain4[28] = {208, 0, 255, 255, 208, 8, 128, 4,   255, 0, 0, 0,   249, 14,
-                            241, 2, 10,  208, 0,   0, 103, 253, 208, 0, 0, 163, 254, 255};
+u8 g_AreaSetupChain4[AREA192_SETUP_CHAIN_4_BYTES] = {208, 0, 255, 255, 208, 8, 128, 4,   255, 0, 0, 0,   249, 14,
+                                                     241, 2, 10,  208, 0,   0, 103, 253, 208, 0, 0, 163, 254, 255};
 
-u8* g_AreaSetupLists[7] = {g_AreaSetupChain0,     g_AreaSetupChain1, g_AreaSetupChain2,
-                           g_AreaSetupChain3,     g_AreaSetupChain4, NULL,
-                           &g_AreaSetupChain4[12]};
+u8* g_AreaSetupLists[AREA192_SETUP_LISTS_COUNT] = {g_AreaSetupChain0,     g_AreaSetupChain1, g_AreaSetupChain2,
+                                                   g_AreaSetupChain3,     g_AreaSetupChain4, NULL,
+                                                   &g_AreaSetupChain4[12]};
 
-Callback g_AreaSteps[7] = {Area_AnswerSelectMessage,
-                           Area_SceneResumeAfterMessage,
-                           Area_AnswerPickRecordPair,
-                           Area_AnswerCampMessage,
-                           Area_RunSelectEventStep,
-                           Area_AnswerBreakCamp,
-                           Area_CloseTalk};
+Callback g_AreaSteps[AREA192_STEPS_COUNT] = {Area_AnswerSelectMessage,
+                                             Area_SceneResumeAfterMessage,
+                                             Area_AnswerPickRecordPair,
+                                             Area_AnswerCampMessage,
+                                             Area_RunSelectEventStep,
+                                             Area_AnswerBreakCamp,
+                                             Area_CloseTalk};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

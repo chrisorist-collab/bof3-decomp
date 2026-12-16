@@ -7,6 +7,13 @@
 #include "overlays/area/worlds/world04.h"
 #include "platform/platform.h"
 
+#define AREA168_MAIN_HALL_BEAM_MODE_HANDLERS_COUNT            3
+#define AREA168_MAIN_HALL_BEAM_SPANS_COUNT                    3
+#define AREA168_MYRIA_MAIN_HALL_CELL_LIFT_STEP_HANDLERS_COUNT 5
+#define AREA168_MYRIA_MAIN_HALL_PANEL_STEP_HANDLERS_COUNT     5
+#define AREA168_MYRIA_MAIN_HALL_PANEL_SLIDE_DIRECTIONS_BYTES  4
+#define AREA168_MYRIA_MAIN_HALL_COND_LIFT_STEP_HANDLERS_COUNT 4
+
 /* Message ids of the card-key door: its ID check result. */
 enum {
     AREA168_MESSAGE_ID_CHECK_PASSED = 6,
@@ -42,17 +49,17 @@ enum {
 extern RGBU8              g_AreaMainHallBeamColors[AREA168_BEAM_COLOR_COUNT];
 /* D_801F4B30 */
 extern u8                 g_AreaMainHallBlockedCellsY[AREA168_BLOCKED_CELL_COUNT];
-extern Callback           g_AreaMainHallBeamModeHandlers[];
+extern Callback           g_AreaMainHallBeamModeHandlers[AREA168_MAIN_HALL_BEAM_MODE_HANDLERS_COUNT];
 /* The line endpoint table the mode walks. */
-extern LineEndpoints      g_AreaMainHallBeamSpans[];
+extern LineEndpoints      g_AreaMainHallBeamSpans[AREA168_MAIN_HALL_BEAM_SPANS_COUNT];
 extern u16                g_MainHallLiftHeights[AREA_LIFT_COUNT + 1];
 extern s32                g_MainHallLiftGravities[AREA_LIFT_COUNT];
 extern Cell2              g_MainHallLiftCoords[AREA_LIFT_COUNT + 1];
-extern Callback           g_MyriaMainHallCellLiftStepHandlers[];
-extern Callback           g_MyriaMainHallPanelStepHandlers[];
+extern Callback           g_MyriaMainHallCellLiftStepHandlers[AREA168_MYRIA_MAIN_HALL_CELL_LIFT_STEP_HANDLERS_COUNT];
+extern Callback           g_MyriaMainHallPanelStepHandlers[AREA168_MYRIA_MAIN_HALL_PANEL_STEP_HANDLERS_COUNT];
 /* The shadow spread multiplier this pass indexes by the step code. */
-extern volatile u8        g_MyriaMainHallPanelSlideDirections[];
-extern Callback           g_MyriaMainHallCondLiftStepHandlers[];
+extern volatile u8        g_MyriaMainHallPanelSlideDirections[AREA168_MYRIA_MAIN_HALL_PANEL_SLIDE_DIRECTIONS_BYTES];
+extern Callback           g_MyriaMainHallCondLiftStepHandlers[AREA168_MYRIA_MAIN_HALL_COND_LIFT_STEP_HANDLERS_COUNT];
 extern u8                 g_MainHallCondLifts[AREA_COND_LIFT_BYTES];
 /* D_801F4F94 */
 extern ScriptSelectorSpec g_MyriaMainHallAnswerArgs[AREA168_ANSWER_COUNT];

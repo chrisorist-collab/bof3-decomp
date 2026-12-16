@@ -7,9 +7,30 @@
 #include "overlays/area/worlds/world04.h"
 #include "platform/platform.h"
 
+#define AREA173_MYRIA_STATION_TILE_CODE_TABLES_BYTES    16
+#define AREA173_CELLS_ROWS                              4
+#define AREA173_CELLS_BYTES                             3
+#define AREA173_MYRIA_STATION_TILE_STEP_HANDLERS_COUNT  6
+#define AREA173_MYRIA_STATION_TILE_CYCLE_Y_BYTES        8
+#define AREA173_MYRIA_STATION_DOOR_STEP_HANDLERS_COUNT  8
+#define AREA173_MYRIA_STATION_DOOR_PARTS_COUNT          49
+#define AREA173_MYRIA_STATION_DOOR_PART_RANGES_COUNT    4
+#define AREA173_MYRIA_STATION_PANEL_STEP_HANDLERS_COUNT 5
+#define AREA173_MYRIA_STATION_PANEL_CELLS_COUNT         2
+#define AREA173_MYRIA_STATION_PANEL_FLAGS_BYTES         4
+#define AREA173_MYRIA_STATION_PANEL_SHIFTS_BYTES        4
+#define AREA173_MYRIA_STATION_PANEL_OFFSETS_ROWS        3
+#define AREA173_MYRIA_STATION_PANEL_OFFSETS_COLS        4
+#define AREA173_MYRIA_STATION_PANEL_TILES_ROWS          2
+#define AREA173_MYRIA_STATION_PANEL_TILES_COLS          2
+#define AREA173_MYRIA_STATION_PANEL_TILES_DIM2          3
+#define AREA173_MYRIA_STATION_GATE_STEP_HANDLERS_COUNT  5
+#define AREA173_MYRIA_STATION_GATE_SHIFTS_BYTES         4
+#define AREA173_PARTY_MEMBER_MESSAGES_COUNT             2
+
 /* The cell code tables the map update copies: two 6-byte runs in the
  * D_801F2C04 data block. */
-extern u8 g_AreaMyriaStationTileCodeTables[];
+extern u8 g_AreaMyriaStationTileCodeTables[AREA173_MYRIA_STATION_TILE_CODE_TABLES_BYTES];
 
 /* The work origin offset, step and threshold this overlay advances. */
 #define AREA_ORIGIN_OFFSET       0x30
@@ -27,11 +48,11 @@ extern u8 g_AreaMyriaStationTileCodeTables[];
 
 /* A part row: the base cell and the four corner cell offsets around it. */
 typedef struct AreaPart {
-    u8  x;                           /* 0x00 */
-    u8  y;                           /* 0x01 */
-    u8  cells[4][3];                 /* 0x02 */
-    u8  pad_0E[AREA_PART_PAD_BYTES]; /* 0x0E */
-    u32 cell;                        /* 0x10 */
+    u8  x;                                              /* 0x00 */
+    u8  y;                                              /* 0x01 */
+    u8  cells[AREA173_CELLS_ROWS][AREA173_CELLS_BYTES]; /* 0x02 */
+    u8  pad_0E[AREA_PART_PAD_BYTES];                    /* 0x0E */
+    u32 cell;                                           /* 0x10 */
 } AreaPart;
 
 ASSERT_OFFSET(AreaPart, cells, 0x02);
@@ -41,33 +62,36 @@ ASSERT_SIZE(AreaPart, 0x14);
 /* The projected quad's origin: x then y. */
 
 /* The payload's first words: the per-state handler pointers. */
-extern Callback g_AreaMyriaStationTileStepHandlers[];
-extern u8       g_AreaMyriaStationTileCycleY[];
-extern Callback g_AreaMyriaStationDoorStepHandlers[];
+extern Callback g_AreaMyriaStationTileStepHandlers[AREA173_MYRIA_STATION_TILE_STEP_HANDLERS_COUNT];
+extern u8       g_AreaMyriaStationTileCycleY[AREA173_MYRIA_STATION_TILE_CYCLE_Y_BYTES];
+extern Callback g_AreaMyriaStationDoorStepHandlers[AREA173_MYRIA_STATION_DOOR_STEP_HANDLERS_COUNT];
 
 /* The part rows: the cell pair, four vertex cells and the part word, 20 bytes each. */
-extern AreaPart g_AreaMyriaStationDoorParts[];
+extern AreaPart g_AreaMyriaStationDoorParts[AREA173_MYRIA_STATION_DOOR_PARTS_COUNT];
 
 /* Each sweep frame's first and last cell row. */
-extern RangeU8  g_AreaMyriaStationDoorPartRanges[4];
-extern Callback g_AreaMyriaStationPanelStepHandlers[];
+extern RangeU8  g_AreaMyriaStationDoorPartRanges[AREA173_MYRIA_STATION_DOOR_PART_RANGES_COUNT];
+extern Callback g_AreaMyriaStationPanelStepHandlers[AREA173_MYRIA_STATION_PANEL_STEP_HANDLERS_COUNT];
 
 /* The two boards Area_MyriaStationPanelDraw draws: the scroll factor of each mode, the
  * four corner vertex offsets of each of the three runs, and the texture word
  * of each part. */
-extern Cell2    g_AreaMyriaStationPanelCells[]; /* the cell a state lands on, in tile units */
-extern u8       g_AreaMyriaStationPanelFlags[];
+extern Cell2 g_AreaMyriaStationPanelCells
+    [AREA173_MYRIA_STATION_PANEL_CELLS_COUNT]; /* the cell a state lands on, in tile units */
+extern u8      g_AreaMyriaStationPanelFlags[AREA173_MYRIA_STATION_PANEL_FLAGS_BYTES];
 /* D_801F530C */
-extern u8       g_AreaMyriaStationPanelShifts[];
-extern Vec3S16  g_AreaMyriaStationPanelOffsets[3][4];
-extern u32      g_AreaMyriaStationPanelTiles[][2][3];
-extern Callback g_AreaMyriaStationGateStepHandlers[];
-extern u8       g_AreaMyriaStationGateShifts[];
+extern u8      g_AreaMyriaStationPanelShifts[AREA173_MYRIA_STATION_PANEL_SHIFTS_BYTES];
+extern Vec3S16 g_AreaMyriaStationPanelOffsets[AREA173_MYRIA_STATION_PANEL_OFFSETS_ROWS]
+                                             [AREA173_MYRIA_STATION_PANEL_OFFSETS_COLS];
+extern u32 g_AreaMyriaStationPanelTiles[AREA173_MYRIA_STATION_PANEL_TILES_ROWS][AREA173_MYRIA_STATION_PANEL_TILES_COLS]
+                                       [AREA173_MYRIA_STATION_PANEL_TILES_DIM2];
+extern Callback g_AreaMyriaStationGateStepHandlers[AREA173_MYRIA_STATION_GATE_STEP_HANDLERS_COUNT];
+extern u8       g_AreaMyriaStationGateShifts[AREA173_MYRIA_STATION_GATE_SHIFTS_BYTES];
 /* The cell pair a part draw stages, then the drawer's own x and z offsets, as unsigned halfwords. */
 /* D_1F800034 viewed unsigned via SPAD_SCREEN_U16 in sys/scratchpad.h. */
 
 /* D_801F5914 */
-extern PartyMemberMessages g_PartyMemberMessages[2];
+extern PartyMemberMessages g_PartyMemberMessages[AREA173_PARTY_MEMBER_MESSAGES_COUNT];
 
 /* The mode byte the request handler writes. */
 

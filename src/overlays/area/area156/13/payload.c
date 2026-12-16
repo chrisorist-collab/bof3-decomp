@@ -1,29 +1,44 @@
 #include "area/map.h"
 
-u8 g_AreaExits[12] = {9, 8, 23, 0, 0, 74, 128, 65, 0, 1, 7, 0};
+#define AREA156_EXITS_BYTES           12
+#define AREA156_SETUP_STREAM_BYTES    28
+#define AREA156_SCRIPT_0_BYTES        8
+#define AREA156_SCRIPT_1_BYTES        4
+#define AREA156_SCRIPTS_COUNT         2
+#define AREA156_SCRIPT_14_0_BYTES     4
+#define AREA156_SCRIPT_14_1_BYTES     12
+#define AREA156_SCRIPT_14_2_BYTES     4
+#define AREA156_SCRIPTS_14_COUNT      3
+#define AREA156_CAMERA_SCRIPT_0_BYTES 4
+#define AREA156_CAMERA_SCRIPTS_COUNT  1
+#define AREA156_DEF_TARGET_0_COUNT    45
+#define AREA156_DEF_TARGET_1_COUNT    36
+#define AREA156_DEF_ROWS_COUNT        2
 
-u8 g_AreaSetupStream[28] = {244, 0, 246, 11,  183, 0,  25, 0, 25, 4, 1,  0,   128, 1,
-                            0,   0, 255, 255, 224, 24, 0,  0, 0,  0, 98, 248, 245, 255};
+u8 g_AreaExits[AREA156_EXITS_BYTES] = {9, 8, 23, 0, 0, 74, 128, 65, 0, 1, 7, 0};
 
-u8 g_AreaScript0[8] = {201, 1, 79, 79, 160, 1, 255, 0};
+u8 g_AreaSetupStream[AREA156_SETUP_STREAM_BYTES] = {244, 0, 246, 11,  183, 0,  25, 0, 25, 4, 1,  0,   128, 1,
+                                                    0,   0, 255, 255, 224, 24, 0,  0, 0,  0, 98, 248, 245, 255};
 
-u8 g_AreaScript1[4] = {255, 0, 0, 0};
+u8 g_AreaScript0[AREA156_SCRIPT_0_BYTES] = {201, 1, 79, 79, 160, 1, 255, 0};
 
-u8* g_AreaScripts[2] = {g_AreaScript0, g_AreaScript1};
+u8 g_AreaScript1[AREA156_SCRIPT_1_BYTES] = {255, 0, 0, 0};
 
-u8 g_AreaScript14_0[4] = {195, 0, 1, 1};
+u8* g_AreaScripts[AREA156_SCRIPTS_COUNT] = {g_AreaScript0, g_AreaScript1};
 
-u8 g_AreaScript14_1[12] = {13, 25, 0, 25, 0, 72, 235, 79, 79, 161, 99, 239};
+u8 g_AreaScript14_0[AREA156_SCRIPT_14_0_BYTES] = {195, 0, 1, 1};
 
-u8 g_AreaScript14_2[4] = {161, 99, 239, 0};
+u8 g_AreaScript14_1[AREA156_SCRIPT_14_1_BYTES] = {13, 25, 0, 25, 0, 72, 235, 79, 79, 161, 99, 239};
 
-u8* g_AreaScripts14[3] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2};
+u8 g_AreaScript14_2[AREA156_SCRIPT_14_2_BYTES] = {161, 99, 239, 0};
 
-u8 g_AreaCameraScript0[4] = {239, 0, 0, 0};
+u8* g_AreaScripts14[AREA156_SCRIPTS_14_COUNT] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2};
 
-u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
+u8 g_AreaCameraScript0[AREA156_CAMERA_SCRIPT_0_BYTES] = {239, 0, 0, 0};
 
-PanelPiece g_AreaDefTarget0[45] = {
+u8* g_AreaCameraScripts[AREA156_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0};
+
+PanelPiece g_AreaDefTarget0[AREA156_DEF_TARGET_0_COUNT] = {
     {3, {{80, -336, 0}, {128, -288, 0}, {48, -304, 0}, {96, -256, 0}},             {0, 0, -ONE}, {0x94CE, 0x9EC5, 0x8FC7, 0x96C0}},
     {3,
      {{-80, -336, 0}, {-48, -304, 0}, {-128, -288, 0}, {-96, -256, 0}},
@@ -191,7 +206,7 @@ PanelPiece g_AreaDefTarget0[45] = {
      {0x75E8, 0x75F0, 0x7BE8, 0x7BF0}                                                                                            },
 };
 
-PanelPiece g_AreaDefTarget1[36] = {
+PanelPiece g_AreaDefTarget1[AREA156_DEF_TARGET_1_COUNT] = {
     {4, {{0, -80, -32}, {0, -64, -32}, {0, -80, -128}, {0, -64, -128}},      {ONE, 0, 0},      {0xEFF5, 0xEFF1, 0xD0F5, 0xD0F1}},
     {4, {{16, 16, -32}, {16, 64, -32}, {-16, 16, -32}, {-16, 64, -32}},      {0, 0, -ONE},     {0xEFC6, 0xEFB8, 0xE5C6, 0xE5B8}},
     {4,
@@ -287,7 +302,7 @@ PanelPiece g_AreaDefTarget1[36] = {
     {4, {{32, -144, 0}, {32, -112, 0}, {-32, -144, 0}, {-32, -112, 0}},      {0, 0, -ONE},     {0xC7F7, 0xC7F0, 0xB0F7, 0xB0F0}},
 };
 
-AreaDefRow g_AreaDefRows[2] = {
+AreaDefRow g_AreaDefRows[AREA156_DEF_ROWS_COUNT] = {
     {{45, 0, 0, 0}, g_AreaDefTarget0},
     {{36, 1, 0, 0}, g_AreaDefTarget1}
 };

@@ -1,6 +1,9 @@
 /* area168: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area168_13.h"
 
+#define AREA168_SIZE_COUNT  2
+#define AREA168_SCALE_COUNT 2
+
 static void Area_MainHallDrawBeamSegment(s32* first, s32* second);
 static void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 angle0, s16 x1, s16 y1, s16 radius1,
                                         u16 angle1);
@@ -58,8 +61,8 @@ MATCH void Area_MainHallBeamUnblock(void) {
 /* func_801F2E10 */
 MATCH static void Area_MainHallDrawBeamSegment(s32* first, s32* second) {
     LINE_F2* line;
-    u16      size[2];
-    u16      scale[2];
+    u16      size[AREA168_SIZE_COUNT];
+    u16      scale[AREA168_SCALE_COUNT];
     MATRIX   camera;
     s32      angle;
     u16      radius1;

@@ -6,8 +6,10 @@
 
 #include "overlays/area/worlds/world03.h"
 
+#define AREA150_WATER_JUG_MESSAGES_COUNT 2
+
 /* The request value tables indexed by the selection byte. */
-extern u16 g_WaterJugMessages[2];
+extern u16 g_WaterJugMessages[AREA150_WATER_JUG_MESSAGES_COUNT];
 
 void Area_AnswerPickStep(void);
 void UI_MessageAnswerSetFromAnswerMessages(void);

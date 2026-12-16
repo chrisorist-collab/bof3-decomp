@@ -6,12 +6,15 @@
 
 #include "overlays/area/worlds/world04.h"
 
+#define AREA158_SAMPLE_1_DOOR_STEP_HANDLERS_COUNT 5
+#define AREA158_SAMPLE_1_DOOR_CELLS_BYTES         12
+
 /* The global state byte the area update gates on. */
 
 /* The party position in 16.16 fixed point. */
 /* The payload's per-state handler table and its entry coordinate pairs. */
-extern Callback g_AreaSample1DoorStepHandlers[];
-extern u8       g_AreaSample1DoorCells[];
+extern Callback g_AreaSample1DoorStepHandlers[AREA158_SAMPLE_1_DOOR_STEP_HANDLERS_COUNT];
+extern u8       g_AreaSample1DoorCells[AREA158_SAMPLE_1_DOOR_CELLS_BYTES];
 
 /* func_801F2C48 */
 void Area_SampleDoorStart(void);

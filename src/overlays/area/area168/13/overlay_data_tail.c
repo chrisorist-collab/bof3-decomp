@@ -1,4 +1,6 @@
 #include "area168_13.h"
 
+#define AREA168_MYRIA_MAIN_HALL_ANSWER_ARGS_TAIL_BYTES 2
+
 /* D_801F4F9C */
-u8 g_MyriaMainHallAnswerArgsTail[2] = {0x09, 0x00};
+u8 g_MyriaMainHallAnswerArgsTail[AREA168_MYRIA_MAIN_HALL_ANSWER_ARGS_TAIL_BYTES] = {0x09, 0x00};

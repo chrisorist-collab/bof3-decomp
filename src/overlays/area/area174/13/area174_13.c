@@ -1,6 +1,8 @@
 /* area174: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area174_13.h"
 
+#define AREA174_ELLIPSE_COUNT 2
+
 static void      Area_MyriaRoomClearParticles(void);
 static AreaShot* Area_MyriaRoomFindParticle(void);
 static void      Area_MyriaRoomInitParticle(AreaShot* shot);
@@ -146,7 +148,7 @@ MATCH static void Area_MyriaRoomDrawBurst(s32* pos, s16 radius_x, s16 radius_y, 
     DVECTOR  scale;
     POLY_G3* prim;
     u16      angle;
-    s16      ellipse[2];
+    s16      ellipse[AREA174_ELLIPSE_COUNT];
     u8       i;
     s32      rot;
     u16      tpage;

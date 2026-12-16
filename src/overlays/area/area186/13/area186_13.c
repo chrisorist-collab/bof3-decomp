@@ -1,6 +1,24 @@
 /* area186: one source file; the bytes show no boundary inside this image. */
 #include "area186_13.h"
 
+#define AREA186_EXITS_BYTES           12
+#define AREA186_SETUP_STREAM_BYTES    16
+#define AREA186_SCRIPT_0_BYTES        4
+#define AREA186_SCRIPT_1_BYTES        16
+#define AREA186_SCRIPT_2_BYTES        16
+#define AREA186_SCRIPTS_COUNT         3
+#define AREA186_SCRIPT_14_0_BYTES     4
+#define AREA186_SCRIPT_14_1_BYTES     8
+#define AREA186_SCRIPT_14_2_BYTES     8
+#define AREA186_SCRIPT_14_3_BYTES     8
+#define AREA186_SCRIPTS_14_COUNT      4
+#define AREA186_CAMERA_SCRIPT_0_BYTES 20
+#define AREA186_CAMERA_SCRIPT_1_BYTES 20
+#define AREA186_CAMERA_SCRIPTS_COUNT  2
+#define AREA186_DEF_TARGET_0_COUNT    70
+#define AREA186_DEF_ROWS_COUNT        1
+#define AREA186_ROUTE_POINTS_BYTES    20
+
 /* area186's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
@@ -114,35 +132,38 @@ MATCH void Area_LoopElevatorCheckTrigger(void) {
     }
 }
 
-u8 g_AreaExits[12] = {9, 8, 23, 0, 0, 74, 128, 65, 0, 1, 7, 0};
+u8 g_AreaExits[AREA186_EXITS_BYTES] = {9, 8, 23, 0, 0, 74, 128, 65, 0, 1, 7, 0};
 
-u8 g_AreaSetupStream[16] = {181, 0, 18, 0, 67, 4, 4, 0, 128, 0, 0, 0, 255, 255, 255, 0};
+u8 g_AreaSetupStream[AREA186_SETUP_STREAM_BYTES] = {181, 0, 18, 0, 67, 4, 4, 0, 128, 0, 0, 0, 255, 255, 255, 0};
 
-u8 g_AreaScript0[4] = {255, 0, 0, 0};
+u8 g_AreaScript0[AREA186_SCRIPT_0_BYTES] = {255, 0, 0, 0};
 
-u8 g_AreaScript1[16] = {214, 212, 12, 0, 0, 0, 2, 0, 0, 242, 5, 100, 1, 255, 253, 0};
+u8 g_AreaScript1[AREA186_SCRIPT_1_BYTES] = {214, 212, 12, 0, 0, 0, 2, 0, 0, 242, 5, 100, 1, 255, 253, 0};
 
-u8 g_AreaScript2[16] = {214, 212, 12, 0, 0, 0, 2, 0, 0, 242, 1, 100, 1, 255, 253, 255};
+u8 g_AreaScript2[AREA186_SCRIPT_2_BYTES] = {214, 212, 12, 0, 0, 0, 2, 0, 0, 242, 1, 100, 1, 255, 253, 255};
 
-u8* g_AreaScripts[3] = {g_AreaScript0, g_AreaScript1, g_AreaScript2};
+u8* g_AreaScripts[AREA186_SCRIPTS_COUNT] = {g_AreaScript0, g_AreaScript1, g_AreaScript2};
 
-u8 g_AreaScript14_0[4] = {195, 0, 1, 2};
+u8 g_AreaScript14_0[AREA186_SCRIPT_14_0_BYTES] = {195, 0, 1, 2};
 
-u8 g_AreaScript14_1[8] = {248, 7, 0, 0, 1, 56, 255, 0};
+u8 g_AreaScript14_1[AREA186_SCRIPT_14_1_BYTES] = {248, 7, 0, 0, 1, 56, 255, 0};
 
-u8 g_AreaScript14_2[8] = {248, 7, 0, 1, 1, 56, 255, 0};
+u8 g_AreaScript14_2[AREA186_SCRIPT_14_2_BYTES] = {248, 7, 0, 1, 1, 56, 255, 0};
 
-u8 g_AreaScript14_3[8] = {248, 7, 0, 2, 1, 56, 255, 0};
+u8 g_AreaScript14_3[AREA186_SCRIPT_14_3_BYTES] = {248, 7, 0, 2, 1, 56, 255, 0};
 
-u8* g_AreaScripts14[4] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2, g_AreaScript14_3};
+u8* g_AreaScripts14[AREA186_SCRIPTS_14_COUNT] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2,
+                                                 g_AreaScript14_3};
 
-u8 g_AreaCameraScript0[20] = {232, 4, 10, 0, 4, 28, 6, 64, 2, 64, 1, 10, 1, 57, 1, 64, 0, 10, 2, 239};
+u8 g_AreaCameraScript0[AREA186_CAMERA_SCRIPT_0_BYTES] = {232, 4,  10, 0,  4, 28, 6, 64, 2, 64,
+                                                         1,   10, 1,  57, 1, 64, 0, 10, 2, 239};
 
-u8 g_AreaCameraScript1[20] = {232, 4, 10, 0, 4, 28, 6, 64, 2, 64, 1, 10, 1, 25, 1, 64, 0, 10, 2, 239};
+u8 g_AreaCameraScript1[AREA186_CAMERA_SCRIPT_1_BYTES] = {232, 4,  10, 0,  4, 28, 6, 64, 2, 64,
+                                                         1,   10, 1,  25, 1, 64, 0, 10, 2, 239};
 
-u8* g_AreaCameraScripts[2] = {g_AreaCameraScript0, g_AreaCameraScript1};
+u8* g_AreaCameraScripts[AREA186_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0, g_AreaCameraScript1};
 
-PanelPiece g_AreaDefTarget0[70] = {
+PanelPiece g_AreaDefTarget0[AREA186_DEF_TARGET_0_COUNT] = {
     {3,
      {{-32, -96, -416}, {-32, -144, -416}, {32, -96, -416}, {32, -144, -416}},
      {0, 0, -ONE},
@@ -413,11 +434,12 @@ PanelPiece g_AreaDefTarget0[70] = {
     {3, {{-64, 176, 0}, {-64, 176, -32}, {64, 176, 0}, {64, 176, -32}},                {0, ONE, 0}, {0xFD8E, 0xF88E, 0xFDA0, 0xF8A0}},
 };
 
-AreaDefRow g_AreaDefRows[1] = {
+AreaDefRow g_AreaDefRows[AREA186_DEF_ROWS_COUNT] = {
     {{70, 0, 1, 0}, g_AreaDefTarget0}
 };
 
-u8 g_AreaRoutePoints[20] = {0, 0, 192, 255, 224, 255, 176, 255, 96, 0, 224, 255, 80, 0, 96, 0, 224, 255, 0, 0};
+u8 g_AreaRoutePoints[AREA186_ROUTE_POINTS_BYTES] = {0,   0,   192, 255, 224, 255, 176, 255, 96, 0,
+                                                    224, 255, 80,  0,   96,  0,   224, 255, 0,  0};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
