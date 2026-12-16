@@ -15,13 +15,13 @@
 /* The scratchpad cell holding this mode's work pointer. */
 
 /* The payload's first words: the per-state handler pointers. */
-extern Callback D_801F507C[];
-extern Callback D_801F5090[];
-extern Callback D_801F50A8[];
-extern Callback D_801F6770[];
-extern Callback D_801F6778[];
-extern s8       D_801F6780[];
-extern Callback D_801F6790[];
+extern Callback g_AreaTeepoFlashModeHandlers[];
+extern Callback g_AreaTeepoRingModeHandlers[];
+extern Callback g_AreaTeepoBurstModeHandlers[];
+extern Callback g_AreaTeepoFightFallStepHandlers[];
+extern Callback g_AreaTeepoSlideStepHandlers[];
+extern s8       g_AreaTeepoShakeOffsets[];
+extern Callback g_AreaTeepoPanelModeHandlers[];
 
 /* The overlay's flag word. */
 

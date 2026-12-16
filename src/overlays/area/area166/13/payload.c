@@ -1,13 +1,19 @@
 #include "area166_13.h"
 
-Callback D_801F3718[5] = {Area_SampleDoorStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenOffBottom,
-                          Area_ActorAdvanceWhenPartyAway, Area_SlideScreenUp};
+/* D_801F3718 */
+Callback g_AreaSample10DoorStepHandlers[5] = {Area_SampleDoorStart, Area_ActorAdvanceWhenPartyNear,
+                                              Area_SlideScreenOffBottom, Area_ActorAdvanceWhenPartyAway,
+                                              Area_SlideScreenUp};
 
-u8 D_801F372C[12] = {8, 14, 62, 2, 69, 2, 0, 0, 1, 255, 0, 0};
+/* D_801F372C */
+u8 g_AreaSample10DoorCells[12] = {8, 14, 62, 2, 69, 2, 0, 0, 1, 255, 0, 0};
 
-Callback D_801F3738[4] = {Area_SampleGateStart, Area_ActorAdvanceTimer, Area_SampleGateClose, Area_Update};
+/* D_801F3738 */
+Callback g_AreaSample10GateStepHandlers[4] = {Area_SampleGateStart, Area_ActorAdvanceTimer, Area_SampleGateClose,
+                                              Area_Update};
 
-Cell2 D_801F3748[4] = {
+/* D_801F3748 */
+Cell2 g_AreaSample10GateTargets[4] = {
     {8,  14 },
     {62, 2  },
     {69, 2  },

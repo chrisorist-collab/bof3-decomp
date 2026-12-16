@@ -24,4 +24,11 @@ Area_MyriaPartAttachSync = { addr = 0x801F3B98, type = "func", source = "Copies 
 Area_RoundSpriteCoordinate = { addr = 0x801F3DCC, type = "func", source = "Returns pair >> 16, rounded up by 1 when step is not negative and the low halfword of pair is nonzero." }
 Area_RoundSpriteCoordinate_801F3DCC = { addr = 0x801F3DCC, type = "func", alias = true, source = "Link-only name for the area198 copy of Area_RoundSpriteCoordinate; the same body at 0x8014CE48 is visible to the area198 link." }
 g_AreaMyriaFightFadeStepHandlers = { addr = 0x801F3DFC, type = "Callback", size = 0xC, source = "routine table dispatched by Area_MyriaFightFadeUpdate (Step byte)" }
+g_AreaMyriaFightPaletteScripts = { addr = 0x801F42DC, type = "u8", size = 0x48, source = "Two palette animation step scripts indexed by g_AreaMyriaFightPaletteFrames and g_AreaMyriaFightAltPaletteFrames." }
+g_AreaMyriaFightPaletteFrames = { addr = 0x801F4324, type = "u8*", size = 0x44, source = "Primary palette animation frame pointers passed to GFX_PaletteStartAnimation in area198." }
+g_AreaMyriaFightAltPaletteFrames = { addr = 0x801F4368, type = "u8*", size = 0x44, source = "Secondary palette animation frame pointers passed to GFX_PaletteStartAnimation in area198." }
+g_AreaMyriaFightDescendScriptIds = { addr = 0x801F43AC, type = "u8", size = 0x4, source = "Script IDs started by Area_MyriaDescendAndFade across descent phases." }
+g_AreaMyriaFightShakeOffsets = { addr = 0x801F43B0, type = "s8", size = 0x10, source = "Oscillating position offsets indexed by counter in Area_MyriaShakeAndFlash." }
+g_AreaMyriaFightDebrisSpawn = { addr = 0x801F43C0, type = "u8", size = 0x14, source = "Debris actor spawn bytes passed to Actor_SpawnFromRecord in Area_MyriaSpawnDebrisActor." }
+g_AreaMyriaFightPartOffsets = { addr = 0x801F43D4, type = "SpriteOffset", size = 0x18, source = "Attached sprite offsets and scene seeds indexed by vars[3] in Area_MyriaPartAttachStart and Area_MyriaPartAttachSync." }
 g_AreaModeHandlers = { addr = 0x801F43EC, type = "Callback", size = 0x8, source = "table of Area_RunMode" }

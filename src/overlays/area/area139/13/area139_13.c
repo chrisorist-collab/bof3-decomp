@@ -123,7 +123,7 @@ MATCH static void Area_LineEffectPushParty(s32 mode) {
     mode &= BYTE_MASK;
     if (mode == 0) {
         i     = 0;
-        table = D_801F4440;
+        table = g_AreaFactoryOutsideDoorRows;
         do {
             SELF(Actor)->pos.x.fixed = 0x5C0000;
             SELF(Actor)->pos.y.fixed = TO_COORD((s32)table[(u8)i]);
@@ -142,7 +142,7 @@ MATCH static void Area_LineEffectPushParty(s32 mode) {
         } while ((u8)i < 4);
     } else if (mode == 1) {
         i     = 0;
-        table = D_801F4444;
+        table = g_AreaFactoryOutsideDoorColumns;
         do {
             SELF(Actor)->pos.x.fixed = TO_COORD((s32)table[(u8)i]);
             SELF(Actor)->pos.y.fixed = 0x440000;
@@ -272,10 +272,10 @@ MATCH void Area_FactoryOutsideDoorStart(void) {
     pair                   = entry * 2;
     work->direction        = COORD_INT(work->pos.y) == 0;
     cell                   = SELF(Actor);
-    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(D_801F445C, u8, 0x08, pair);
-    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(D_801F445C, u8, 0x09, pair);
-    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(D_801F445C, u16, 0x00, pair);
-    cell->screen_x         = AREA_PAYLOAD_FIELD(D_801F445C, u16, 0x04, pair);
+    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(g_AreaFactoryOutsideDoorSpawns, u8, 0x08, pair);
+    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(g_AreaFactoryOutsideDoorSpawns, u8, 0x09, pair);
+    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(g_AreaFactoryOutsideDoorSpawns, u16, 0x00, pair);
+    cell->screen_x         = AREA_PAYLOAD_FIELD(g_AreaFactoryOutsideDoorSpawns, u16, 0x04, pair);
     cell->screen_y         = 0;
     cell->header.step += 1;
     AREA_ENTRY_CELL_AWAY_STEP(-0x100, 1)

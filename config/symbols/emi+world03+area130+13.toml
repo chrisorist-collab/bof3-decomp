@@ -32,3 +32,7 @@ Area_ParchSpawnType5AtMember2 = { addr = 0x801F3BFC, type = "func", source = "ar
 Area_GiveSeaCharts = { addr = 0x801F3C7C, type = "func", source = "Gives the player the Sea Charts." }
 Area_ParchStartEvent3F = { addr = 0x801F3C9C, type = "func", source = "area130 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_ParchGiveItemEvent = { addr = 0x801F3CD0, type = "func", source = "event tail that gives the item" }
+g_AreaParchSpinModeHandlers = { addr = 0x801F3ED8, type = "Callback", size = 0xC, source = "Mode handlers dispatched for spin effects in Parch." }
+g_AreaParchRingModeHandlers = { addr = 0x801F3EE4, type = "Callback", size = 0x10, source = "Mode handlers dispatched for ring effects in Parch." }
+g_AreaParchActorSelections = { addr = 0x801F3EF4, type = "u8", size = 0x24, source = "Party actor appearance selection rows passed to Area_ClaimPartyActor in Parch." }
+g_AreaParchChoiceMessages = { addr = 0x801F5058, type = "u16", size = 0x4, source = "Message IDs indexed by g_UIMessageChoice in Parch." }

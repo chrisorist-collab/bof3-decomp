@@ -21,15 +21,15 @@
 /* The game-overlay state bytes the request writes. */
 /* The selection bytes the request saves. */
 /* The payload includes the overlay's per-state handler tables. */
-extern Callback D_801F45EC[];
-extern Callback D_801F45F8[];
-extern Callback D_801F460C[];
+extern Callback g_AreaFairyDolphinSpinModeHandlers[];
+extern Callback g_AreaFairyDolphinFadeModeHandlers[];
+extern Callback g_AreaFairyDolphinDiscModeHandlers[];
 /* The per-frame movement step table. */
-extern s8       D_801F5360[];
-extern Callback D_801F5370[];
+extern s8       g_AreaFairyDolphinFloatOffsets[];
+extern Callback g_AreaFairyDolphinShakeStepHandlers[];
 /* The per-count movement step table. */
-extern s8       D_801F5378[];
-extern s16      D_801F5388[];
+extern s8       g_AreaFairyDolphinShakeOffsets[];
+extern s16      g_AreaFairyDolphinMessages[];
 
 void Area_FairyVillageDolphinInitSpins(void);
 void Area_UpdateSpin(void);

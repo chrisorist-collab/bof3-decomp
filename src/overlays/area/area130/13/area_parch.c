@@ -8,7 +8,7 @@ static void Area_ParchRingDraw(s16 x, s16 y, s16 radius_x, s16 radius_y);
 
 /* func_801F31E8 */
 MATCH static void Area_RunParchRing(void) {
-    SYS_DISPATCH_BYTE(D_801F3EE4, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaParchRingModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F322C */
@@ -98,7 +98,7 @@ MATCH static void Area_ParchRingDraw(s16 x, s16 y, s16 radius_x, s16 radius_y) {
 
 /* func_801F35B0 */
 MATCH static void Area_AnswerParchConfirm(void) {
-    g_UIMessageState.request = D_801F5058[g_UIMessageChoice];
+    g_UIMessageState.request = g_AreaParchChoiceMessages[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
             g_ScenarioState.sub_step = 0xA;
@@ -114,12 +114,12 @@ MATCH static void Area_AnswerParchConfirm(void) {
 
 /* func_801F363C */
 MATCH static void Area_ParchSpawnType4AtMember0(void) {
-    Area_ClaimPartyActor(0, D_801F3EF4, 4);
+    Area_ClaimPartyActor(0, g_AreaParchActorSelections, 4);
 }
 
 /* func_801F36BC */
 MATCH static void Area_ParchSpawnType3AtMember0(void) {
-    Area_ClaimPartyActor(0, (D_801F3EF4 + 0xCu), 3);
+    Area_ClaimPartyActor(0, (g_AreaParchActorSelections + 0xCu), 3);
 }
 
 /* func_801F373C */
@@ -145,12 +145,12 @@ MATCH static void Area_PlayBGM(void) {
 
 /* func_801F37F0 */
 MATCH static void Area_ParchSpawnType3AtMember1(void) {
-    Area_ClaimPartyActor(1, (D_801F3EF4 + 0xCu), 3);
+    Area_ClaimPartyActor(1, (g_AreaParchActorSelections + 0xCu), 3);
 }
 
 /* func_801F3870 */
 MATCH static void Area_ParchSpawnType3AtMember2(void) {
-    Area_ClaimPartyActor(2, D_801F3EF4 + 0xCu, 3);
+    Area_ClaimPartyActor(2, g_AreaParchActorSelections + 0xCu, 3);
 }
 
 /* func_801F38F0 */
@@ -171,32 +171,32 @@ MATCH static void Area_ParchSpawnEffect78(void) {
 
 /* func_801F397C */
 MATCH static void Area_ParchSpawnType1AtMember1(void) {
-    Area_ClaimPartyActor(1, D_801F3EF4 + 0xCu, 1);
+    Area_ClaimPartyActor(1, g_AreaParchActorSelections + 0xCu, 1);
 }
 
 /* func_801F39FC */
 MATCH static void Area_ParchSpawnType1AtMember2(void) {
-    Area_ClaimPartyActor(2, D_801F3EF4 + 0xCu, 1);
+    Area_ClaimPartyActor(2, g_AreaParchActorSelections + 0xCu, 1);
 }
 
 /* func_801F3A7C */
 MATCH static void Area_ParchSpawnType4AtMember1(void) {
-    Area_ClaimPartyActor(1, D_801F3EF4 + 0x18u, 4);
+    Area_ClaimPartyActor(1, g_AreaParchActorSelections + 0x18u, 4);
 }
 
 /* func_801F3AFC */
 MATCH static void Area_ParchSpawnType4AtMember2(void) {
-    Area_ClaimPartyActor(2, D_801F3EF4 + 0x18u, 4);
+    Area_ClaimPartyActor(2, g_AreaParchActorSelections + 0x18u, 4);
 }
 
 /* func_801F3B7C */
 MATCH static void Area_ParchSpawnType5AtMember1(void) {
-    Area_ClaimPartyActor(1, D_801F3EF4 + 0x18u, 5);
+    Area_ClaimPartyActor(1, g_AreaParchActorSelections + 0x18u, 5);
 }
 
 /* func_801F3BFC */
 MATCH static void Area_ParchSpawnType5AtMember2(void) {
-    Area_ClaimPartyActor(2, D_801F3EF4 + 0x18u, 5);
+    Area_ClaimPartyActor(2, g_AreaParchActorSelections + 0x18u, 5);
 }
 
 /* func_801F3C7C */
@@ -283,12 +283,16 @@ MATCH void Area_ParchGiveItemEvent(void) {
     }
 }
 
-Callback D_801F3ED8[3] = {Area_SpinStart, Area_UpdateSpin, Area_ClearActor};
+/* D_801F3ED8 */
+Callback g_AreaParchSpinModeHandlers[3] = {Area_SpinStart, Area_UpdateSpin, Area_ClearActor};
 
-Callback D_801F3EE4[4] = {Area_ParchRingStart, Area_ParchRingGrow, Area_ParchRingSpin, Area_ParchRingEnd};
+/* D_801F3EE4 */
+Callback g_AreaParchRingModeHandlers[4] = {Area_ParchRingStart, Area_ParchRingGrow, Area_ParchRingSpin,
+                                           Area_ParchRingEnd};
 
-u8 D_801F3EF4[36] = {0,  0,  40, 0, 44, 38, 18, 32, 32, 0, 0,  0,  0,  0,  44, 0, 40, 38,
-                     18, 38, 38, 0, 0,  0,  0,  0,  44, 0, 40, 38, 18, 32, 34, 0, 0,  0};
+/* D_801F3EF4 */
+u8 g_AreaParchActorSelections[36] = {0,  0,  40, 0, 44, 38, 18, 32, 32, 0, 0,  0,  0,  0,  44, 0, 40, 38,
+                                     18, 38, 38, 0, 0,  0,  0,  0,  44, 0, 40, 38, 18, 32, 34, 0, 0,  0};
 
 u8 g_AreaExits[108] = {14, 32, 130, 0, 0, 11, 0, 141, 0, 2, 1, 0, 10, 142, 130, 0, 128, 14, 0,   33, 0, 3, 5, 0,
                        17, 12, 130, 0, 0, 41, 0, 89,  0, 2, 1, 0, 40, 90,  130, 0, 128, 17, 0,   13, 0, 3, 5, 0,
@@ -702,4 +706,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u16 D_801F5058[2] = {53, 54};
+/* D_801F5058 */
+u16 g_AreaParchChoiceMessages[2] = {53, 54};

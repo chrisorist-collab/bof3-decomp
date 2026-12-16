@@ -27,14 +27,15 @@ MATCH s32 Area_FactoryOutsideCellHook(s32 x, s32 y) {
     mode = &g_Game.members[0].facing;
     off  = 0;
     for (; i < 2; i++, off += 4) {
-        if (x == D_801F45E4[off] && y == D_801F45E4[off + 1] && (D_801F45E4[off + 2] & 0xF) == *mode) {
+        if (x == g_AreaFactoryOutsideCellTriggers[off] && y == g_AreaFactoryOutsideCellTriggers[off + 1] &&
+            (g_AreaFactoryOutsideCellTriggers[off + 2] & 0xF) == *mode) {
             break;
         }
     }
     if (i == 2) {
         return 0;
     }
-    SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F45E4[i * 4 + 3]);
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, g_AreaFactoryOutsideCellTriggers[i * 4 + 3]);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
     return 1;
 }
@@ -45,15 +46,18 @@ u8 D_801F442C[4] = {128, 128, 0, 0};
 Callback g_AreaModeHandlers[4] = {Area_LineEffectStart, Area_LineEffectAlongZ, Area_LineEffectAlongX,
                                   Area_LineEffectWatch};
 
-u8 D_801F4440[4] = {10, 11, 12, 13};
+/* D_801F4440 */
+u8 g_AreaFactoryOutsideDoorRows[4] = {10, 11, 12, 13};
 
-u8 D_801F4444[4] = {62, 63, 64, 65};
+/* D_801F4444 */
+u8 g_AreaFactoryOutsideDoorColumns[4] = {62, 63, 64, 65};
 
 /* D_801F4448 */
 Callback g_AreaStepHandlers[5] = {Area_FactoryOutsideDoorStart, Area_ActorAdvanceWhenPartyNear,
                                   Area_SlideScreenOffBottom, Area_ActorAdvanceWhenPartyAway, Area_SlideScreenUp};
 
-u8 D_801F445C[12] = {128, 255, 128, 255, 50, 1, 50, 1, 88, 11, 63, 64};
+/* D_801F445C */
+u8 g_AreaFactoryOutsideDoorSpawns[12] = {128, 255, 128, 255, 50, 1, 50, 1, 88, 11, 63, 64};
 
 u8 g_AreaExits[192] = {87, 44, 138, 0, 0,   31, 128, 16, 1, 2, 3, 0, 71, 6,  138, 0, 0,   44, 128, 11, 1, 2, 3, 0,
                        66, 2,  139, 0, 0,   34, 128, 70, 1, 2, 7, 0, 35, 70, 139, 0, 0,   67, 128, 2,  1, 2, 3, 0,
@@ -97,4 +101,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u8 D_801F45E4[8] = {90, 10, 1, 92, 62, 66, 7, 93};
+/* D_801F45E4 */
+u8 g_AreaFactoryOutsideCellTriggers[8] = {90, 10, 1, 92, 62, 66, 7, 93};

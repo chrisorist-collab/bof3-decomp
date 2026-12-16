@@ -15,7 +15,7 @@ void        Area_EndSaveClearTrails(void);
 MATCH static void Area_RunSceneMode(void) {
     Callback handler;
 
-    handler = D_801F44B8[g_AreaSceneMode];
+    handler = g_AreaEndSaveSceneModeHandlers[g_AreaSceneMode];
     handler();
     Area_DrawMemberTrails();
     Area_DrawLightPillar();
@@ -408,6 +408,7 @@ MATCH void Area_AnswerPickStep(void) {
     }
 }
 
-Callback D_801F44B8[7] = {Area_EndSaveWaitCamera,     Area_EndSaveOverlaySlide, Area_EndSaveDrawBackdropStatic,
-                          Area_EndSaveScrollBackdrop, Area_EndSaveResetTrails,  Area_EndSaveStartSlide,
-                          Area_EndSaveClearTrails};
+/* D_801F44B8 */
+Callback g_AreaEndSaveSceneModeHandlers[7] = {
+    Area_EndSaveWaitCamera,  Area_EndSaveOverlaySlide, Area_EndSaveDrawBackdropStatic, Area_EndSaveScrollBackdrop,
+    Area_EndSaveResetTrails, Area_EndSaveStartSlide,   Area_EndSaveClearTrails};

@@ -19,3 +19,6 @@ Area_PuzzleClearGrid = { addr = 0x801F369C, type = "func", source = "clears the 
 Area_PuzzleMarkPrevCell = { addr = 0x801F372C, type = "func", source = "Marks the previous puzzle grid cell behind the leader with code 0x50." }
 Area_DrawMarkedCellQuads = { addr = 0x801F37D4, type = "func", source = "Draws a flat quad, grey pulsing with the frame, at each 4x4 cell with code 0x50 and a cell id." }
 Area_PuzzleInitCells = { addr = 0x801F3A00, type = "func", source = "resets the lever nibble and fills the gate cells on entry" }
+g_AreaMomoTowerPuzzleGrid = { addr = 0x801F4960, type = "u8", size = 0x10, source = "4x4 target lit-tile pattern checked by the Momo Tower 1F puzzle." }
+g_AreaMomoTowerPuzzleActorSpawn = { addr = 0x801F4970, type = "u8", size = 0x14, source = "Actor spawn bytes passed to Actor_SpawnFromRecord in Momo Tower 1F." }
+g_AreaMomoTowerPuzzleDpadRemap = { addr = 0x801F4984, type = "u8", size = 0x10, source = "4-bit directional pad remapping applied in Momo Tower 1F." }

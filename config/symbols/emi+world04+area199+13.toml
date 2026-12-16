@@ -15,5 +15,9 @@ Area_DrawShadedRing = { addr = 0x801F3AB0, type = "func", source = "Draws a shad
 Area_EndSaveDiscDraw = { addr = 0x801F3EA0, type = "func", source = "64-triangle semi-transparent disc from centre, radius and shade" }
 Area_DrawLightPillar = { addr = 0x801F400C, type = "func", source = "Draws the two-panel light pillar, two full-texture quads per band." }
 Area_AnswerPickStep = { addr = 0x801F4478, type = "func", source = "idle selection picks the scenario step" }
+g_AreaEndSaveSceneModeHandlers = { addr = 0x801F44B8, type = "Callback", size = 0x1C, source = "Scene mode handlers indexed by g_AreaSceneMode in End Game Save." }
+g_AreaEndSaveScripts = { addr = 0x801F465C, type = "void*", size = 0x14, source = "g_AreaLoad.scripts pointer slice for End Game Save." }
+g_AreaEndSaveDefQuads = { addr = 0x801F4670, type = "u8", size = 0xE10, source = "Panel quads backing g_AreaDefRows[0].quads in End Game Save." }
+g_AreaEndSaveStepHandlers = { addr = 0x801F5488, type = "Callback", size = 0x4, source = "g_AreaLoad.steps callback slot for Area_AnswerPickStep in End Game Save." }
 g_AreaLoad = { addr = 0x801F548C, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_Area199TrailCells = { addr = 0x801F54D0, type = "Area199TrailCell", size = 0xC0, alias = true, source = "D_801F54D0 as records: 32 trail slots of the two members, each x, y and the tile flag, that func_801F3398 stages and draws." }

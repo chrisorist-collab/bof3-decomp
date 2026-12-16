@@ -17,7 +17,7 @@ static void* Area_FindFreeSpark(void);
 
 /* func_801F2C04 */
 MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F3DAC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaContestGarrRingModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */
@@ -352,7 +352,7 @@ MATCH static void Area_ContestSparkEmit(void) {
     D_801F44A4->velocity_z = 0;
 
     /* The eight spark colours follow the handler table in the image's data blob. */
-    colors             = D_801F3DC4;
+    colors             = g_AreaContestGarrSparkColors;
     D_801F44A4->color  = colors[RANDOM_MASK(7)];
     D_801F44A4->active = 1;
     D_801F44A4->life   = 0x20;
@@ -399,7 +399,7 @@ MATCH static void Area_AnswerPickMessageScript(void) {
 
 /* func_801F3C44 */
 MATCH static void Area_AnswerPickScript2(void) {
-    g_UIMessageState.request = D_801F4498[g_UIMessageChoice];
+    g_UIMessageState.request = g_AreaContestGarrChoiceMessages[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
             g_ScriptVars[0] = 1;
@@ -431,10 +431,13 @@ MATCH static void Area_AnswerPickScript3(void) {
 
 #include "overlays/area/shared/Area_ActorSpawn.inc.c"
 
-Callback D_801F3DAC[6] = {Area_ContestRingStart, Area_ContestRingFadeIn, Area_ContestRingSparks,
-                          Area_ContestRingWiden, Area_ContestRingFollow, Area_ContestRingFadeOut};
+/* D_801F3DAC */
+Callback g_AreaContestGarrRingModeHandlers[6] = {Area_ContestRingStart,  Area_ContestRingFadeIn,
+                                                 Area_ContestRingSparks, Area_ContestRingWiden,
+                                                 Area_ContestRingFollow, Area_ContestRingFadeOut};
 
-CVECTOR D_801F3DC4[8] = {
+/* D_801F3DC4 */
+CVECTOR g_AreaContestGarrSparkColors[8] = {
     {64, 0,  0,  0},
     {16, 16, 64, 0},
     {0,  64, 0,  0},
@@ -608,6 +611,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
 /* D_801F4494 */
 u16 g_AreaAnswerScriptMessages[2] = {104, 33};
 
-u16 D_801F4498[2] = {104, 33};
+/* D_801F4498 */
+u16 g_AreaContestGarrChoiceMessages[2] = {104, 33};
 
 u16 D_801F449C[8] = {104, 33, 0, 0, 0, 0, 0, 0};

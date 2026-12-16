@@ -5,7 +5,7 @@
 
 /* func_801F2C04 */
 MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F38CC, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaCaerXhanLockDoorStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */
@@ -25,9 +25,9 @@ MATCH void Area_LockDoorInit(void) {
     pair                   = entry * 2;
     SELF(Actor)->direction = (COORD_INT(SELF(Actor)->pos.y) ^ 1) & 1;
     cell                   = SELF(Actor);
-    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(D_801F38E0, u8, 0, pair);
-    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(D_801F38E0, u8, 1, pair);
-    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(D_801F38E0, u16, 0x20, pair);
+    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(g_AreaCaerXhanLockDoorSpawns, u8, 0, pair);
+    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(g_AreaCaerXhanLockDoorSpawns, u8, 1, pair);
+    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(g_AreaCaerXhanLockDoorSpawns, u16, 0x20, pair);
     cell->screen_y         = 0;
     cell->header.step += 1;
     AREA_ENTRY_CELL_AWAY_STEP(256, 1)

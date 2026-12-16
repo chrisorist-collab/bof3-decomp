@@ -3,7 +3,7 @@
 
 /* func_801F2C88 */
 MATCH static void Area_MyriaWorkersLiftUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4A88, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaMyriaWorkersLiftStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */

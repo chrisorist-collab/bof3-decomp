@@ -10,7 +10,7 @@ MATCH void Area_Update(void) {
 
 /* func_801F3418 */
 MATCH static void Area_RunSampleGate(void) {
-    SYS_DISPATCH_BYTE(D_801F3738, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaSample10GateStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F345C */
@@ -24,8 +24,8 @@ MATCH void Area_SampleGateStart(void) {
     index                  = COORD_INT(scratch->pos.x);
     scratch->direction     = (COORD_INT(scratch->pos.y) == 0);
     work                   = SELF(Actor);
-    COORD_INT(work->pos.x) = D_801F3748[index].x;
-    COORD_INT(work->pos.y) = D_801F3748[index].y;
+    COORD_INT(work->pos.x) = g_AreaSample10GateTargets[index].x;
+    COORD_INT(work->pos.y) = g_AreaSample10GateTargets[index].y;
     COORD_INT(work->pos.z) = -128;
 
     if (abs(g_Game.members[0].pos.y.fixed - (TO_COORD(COORD_INT(work->pos.y) + 1) | COORD_HALF)) > COORD_HALF) {

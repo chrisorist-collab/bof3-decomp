@@ -83,7 +83,7 @@ MATCH static void Area_MyriaFightFadePalette(s32 scale) {
 /* func_801F2E04 */
 MATCH static void Area_StartPaletteAnimation(void) {
     GFX_PaletteFreeSlotOwner(g_Self);
-    GFX_PaletteStartAnimation(SELF(u8), (u8*)D_801F4324);
+    GFX_PaletteStartAnimation(SELF(u8), (u8*)g_AreaMyriaFightPaletteFrames);
     SELF(Actor)->mirror = 1;
     Script_Select(0);
 }
@@ -105,7 +105,7 @@ MATCH static void Area_MyriaDescendAndFade(void) {
     COORD_INT(work->pos.z) -= 0x10;
     count = g_ScriptState->count;
     if (count < 0x80 && (count & 3) == 0) {
-        Script_Begin(D_801F43AC[(count >> 2) & 3], (u16)(work->script_pc - 2));
+        Script_Begin(g_AreaMyriaFightDescendScriptIds[(count >> 2) & 3], (u16)(work->script_pc - 2));
     }
     g_ScriptState->count++;
     work = SELF(Actor);
@@ -168,9 +168,9 @@ MATCH static void Area_MyriaShakeAndFlash(void) {
     Actor* task;
 
     work = SELF(Actor);
-    work->pos.x.fixed += D_801F43B0[work->counter & 0xF] << 11;
-    work->pos.y.fixed -= D_801F43B0[work->counter & 0xF] << 11;
-    COORD_INT(work->pos.z) += D_801F43B0[work->counter & 0xF] * 16;
+    work->pos.x.fixed += g_AreaMyriaFightShakeOffsets[work->counter & 0xF] << 11;
+    work->pos.y.fixed -= g_AreaMyriaFightShakeOffsets[work->counter & 0xF] << 11;
+    COORD_INT(work->pos.z) += g_AreaMyriaFightShakeOffsets[work->counter & 0xF] * 16;
     work->counter -= 1;
     g_ScriptState->cursor -= 2;
 
@@ -255,7 +255,7 @@ MATCH static void Area_MyriaSpawnDebrisActor(void) {
     work = SELF(Actor);
     slot = g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
     if (slot != GAME_NONE) {
-        Actor_SpawnFromRecord(D_801F43C0);
+        Actor_SpawnFromRecord(g_AreaMyriaFightDebrisSpawn);
         SELF(Actor)->vel.z            = 8;
         SELF(Actor)->vel.y            = 0;
         SELF(Actor)->vel.x            = 0;
@@ -290,7 +290,7 @@ MATCH static void Area_MyriaSpawnEffectA7Above(void) {
 /* func_801F39B4 */
 MATCH static void Area_StartPaletteAlt(void) {
     GFX_PaletteFreeSlotOwner(g_Self);
-    GFX_PaletteStartAnimation(SELF(u8), (u8*)D_801F4368);
+    GFX_PaletteStartAnimation(SELF(u8), (u8*)g_AreaMyriaFightAltPaletteFrames);
     SELF(Actor)->mirror = 1;
     SELF(Actor)->header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     Script_Select(0);
@@ -305,11 +305,11 @@ MATCH static void Area_MyriaPartAttachStart(void) {
     SELF(Actor)->pos.x.fixed = g_Actors[SELF(Actor)->option_flags].pos.x.fixed;
     SELF(Actor)->pos.y.fixed = g_Actors[SELF(Actor)->option_flags].pos.y.fixed;
     SELF(Actor)->pos.z.fixed = g_Actors[SELF(Actor)->option_flags].pos.z.fixed;
-    Area_SceneSelectRecord(D_801F43D4[SELF(Actor)->vars[3]].seed.scene_id);
+    Area_SceneSelectRecord(g_AreaMyriaFightPartOffsets[SELF(Actor)->vars[3]].seed.scene_id);
     SELF(Actor)->scale_flag   = 1;
     SELF(Actor)->active_flags = 0;
     SELF(Actor)->mirror       = 0;
-    Script_Select(D_801F43D4[SELF(Actor)->vars[3]].seed.script);
+    Script_Select(g_AreaMyriaFightPartOffsets[SELF(Actor)->vars[3]].seed.script);
     SELF(Actor)->header.mode = 1;
     Area_MyriaPartAttachSync();
 }
@@ -336,13 +336,15 @@ MATCH static void Area_MyriaPartAttachSync(void) {
     SELF(Actor)->screen_depth   = actor->screen_depth;
     SELF(Actor)->draw_layer     = 6;
     if (SELF(Actor)->scale_flag != 0) {
-        SELF(Actor)->screen_x +=
-            Area_RoundSpriteCoordinate(D_801F43D4[SELF(Actor)->vars[3]].x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
-        SELF(Actor)->screen_y +=
-            Area_RoundSpriteCoordinate(D_801F43D4[SELF(Actor)->vars[3]].y * SELF(Actor)->scale.y, SELF(Actor)->scale.y);
+        SELF(Actor)->screen_x += Area_RoundSpriteCoordinate(
+            g_AreaMyriaFightPartOffsets[SELF(Actor)->vars[3]].x * SELF(Actor)->scale.x, SELF(Actor)->scale.x);
+        SELF(Actor)->screen_y += Area_RoundSpriteCoordinate(
+            g_AreaMyriaFightPartOffsets[SELF(Actor)->vars[3]].y * SELF(Actor)->scale.y, SELF(Actor)->scale.y);
     } else {
-        SELF(Actor)->screen_x += Area_RoundSpriteCoordinate(TO_COORD(D_801F43D4[SELF(Actor)->vars[3]].x), TO_COORD(1));
-        SELF(Actor)->screen_y += Area_RoundSpriteCoordinate(TO_COORD(D_801F43D4[SELF(Actor)->vars[3]].y), TO_COORD(1));
+        SELF(Actor)->screen_x +=
+            Area_RoundSpriteCoordinate(TO_COORD(g_AreaMyriaFightPartOffsets[SELF(Actor)->vars[3]].x), TO_COORD(1));
+        SELF(Actor)->screen_y +=
+            Area_RoundSpriteCoordinate(TO_COORD(g_AreaMyriaFightPartOffsets[SELF(Actor)->vars[3]].y), TO_COORD(1));
     }
 }
 
@@ -476,26 +478,41 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u8 D_801F42DC[72] = {8, 32, 7, 4, 8, 39, 7, 4, 8, 46, 7, 4, 8,   53, 7, 4, 8, 60, 7, 4, 8,   67, 7, 4,
-                     8, 74, 7, 4, 8, 81, 7, 4, 8, 88, 7, 4, 255, 9,  0, 0, 8, 33, 7, 4, 8,   40, 7, 4,
-                     8, 47, 7, 4, 8, 54, 7, 4, 8, 61, 7, 4, 8,   68, 7, 4, 8, 75, 7, 4, 255, 7,  0, 0};
+/* D_801F42DC */
+u8 g_AreaMyriaFightPaletteScripts[72] = {8,   32, 7, 4,  8, 39, 7, 4,  8, 46, 7, 4,  8, 53, 7,   4,  8, 60,
+                                         7,   4,  8, 67, 7, 4,  8, 74, 7, 4,  8, 81, 7, 4,  8,   88, 7, 4,
+                                         255, 9,  0, 0,  8, 33, 7, 4,  8, 40, 7, 4,  8, 47, 7,   4,  8, 54,
+                                         7,   4,  8, 61, 7, 4,  8, 68, 7, 4,  8, 75, 7, 4,  255, 7,  0, 0};
 
-u8* D_801F4324[17] = {D_801F42DC, D_801F42DC, D_801F42DC, D_801F42DC, D_801F42DC, D_801F42DC,
-                      D_801F42DC, D_801F42DC, D_801F42DC, D_801F42DC, D_801F42DC, D_801F42DC,
-                      D_801F42DC, D_801F42DC, D_801F42DC, D_801F42DC, D_801F42DC};
+/* D_801F4324 */
+u8* g_AreaMyriaFightPaletteFrames[17] = {
+    g_AreaMyriaFightPaletteScripts, g_AreaMyriaFightPaletteScripts, g_AreaMyriaFightPaletteScripts,
+    g_AreaMyriaFightPaletteScripts, g_AreaMyriaFightPaletteScripts, g_AreaMyriaFightPaletteScripts,
+    g_AreaMyriaFightPaletteScripts, g_AreaMyriaFightPaletteScripts, g_AreaMyriaFightPaletteScripts,
+    g_AreaMyriaFightPaletteScripts, g_AreaMyriaFightPaletteScripts, g_AreaMyriaFightPaletteScripts,
+    g_AreaMyriaFightPaletteScripts, g_AreaMyriaFightPaletteScripts, g_AreaMyriaFightPaletteScripts,
+    g_AreaMyriaFightPaletteScripts, g_AreaMyriaFightPaletteScripts};
 
-u8* D_801F4368[17] = {&D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28],
-                      &D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28],
-                      &D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28], &D_801F42DC[0x28],
-                      &D_801F42DC[0x28], &D_801F42DC[0x28]};
+/* D_801F4368 */
+u8* g_AreaMyriaFightAltPaletteFrames[17] = {
+    &g_AreaMyriaFightPaletteScripts[0x28], &g_AreaMyriaFightPaletteScripts[0x28], &g_AreaMyriaFightPaletteScripts[0x28],
+    &g_AreaMyriaFightPaletteScripts[0x28], &g_AreaMyriaFightPaletteScripts[0x28], &g_AreaMyriaFightPaletteScripts[0x28],
+    &g_AreaMyriaFightPaletteScripts[0x28], &g_AreaMyriaFightPaletteScripts[0x28], &g_AreaMyriaFightPaletteScripts[0x28],
+    &g_AreaMyriaFightPaletteScripts[0x28], &g_AreaMyriaFightPaletteScripts[0x28], &g_AreaMyriaFightPaletteScripts[0x28],
+    &g_AreaMyriaFightPaletteScripts[0x28], &g_AreaMyriaFightPaletteScripts[0x28], &g_AreaMyriaFightPaletteScripts[0x28],
+    &g_AreaMyriaFightPaletteScripts[0x28], &g_AreaMyriaFightPaletteScripts[0x28]};
 
-u8 D_801F43AC[4] = {1, 0, 2, 0};
+/* D_801F43AC */
+u8 g_AreaMyriaFightDescendScriptIds[4] = {1, 0, 2, 0};
 
-s8 D_801F43B0[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
+/* D_801F43B0 */
+s8 g_AreaMyriaFightShakeOffsets[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 
-u8 D_801F43C0[20] = {0, 2, 192, 0, 3, 3, 0, 34, 0, 62, 4, 2, 0, 8, 255, 255, 14, 0, 0, 0};
+/* D_801F43C0 */
+u8 g_AreaMyriaFightDebrisSpawn[20] = {0, 2, 192, 0, 3, 3, 0, 34, 0, 62, 4, 2, 0, 8, 255, 255, 14, 0, 0, 0};
 
-SpriteOffset D_801F43D4[3] = {
+/* D_801F43D4 */
+SpriteOffset g_AreaMyriaFightPartOffsets[3] = {
     {-60, -73, {0x030C, 1, 0}},
     {-47, 41,  {0x030D, 0, 0}},
     {0,   0,   {0x030C, 0, 0}},

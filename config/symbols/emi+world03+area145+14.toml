@@ -48,9 +48,13 @@ g_AreaColonyFenceArcSpans = { addr = 0x801F543C, type = "AreaCellSpan", size = 0
 g_AreaColonyFenceArcStepHandlers = { addr = 0x801F544C, type = "Callback", size = 0x8, source = "Fence arc step callbacks in Area_FenceArcUpdate." }
 g_AreaColonyBeamBarrierModeHandlers = { addr = 0x801F5454, type = "Callback", size = 0x8, source = "Beam barrier mode callbacks in Area_RunBeamBarrier." }
 g_AreaColonyLightPillarModeHandlers = { addr = 0x801F545C, type = "Callback", size = 0x8, source = "Light pillar mode callbacks in Area_RunLightPillar." }
+g_AreaColonySetupStream = { addr = 0x801F5464, type = "u8", size = 0x230, source = "Setup, exit, and script bytecode backing g_AreaLoad in Colony Outside." }
 g_AreaColonyScripts = { addr = 0x801F5694, type = "void*", size = 0x1C, source = "AreaLoad.scripts table for Colony Outside." }
+g_AreaColonyScripts14Stream = { addr = 0x801F56B0, type = "u8", size = 0x414, source = "Script bytecode backing g_AreaColonyScripts14 in Colony Outside." }
 g_AreaColonyScripts14 = { addr = 0x801F5AC4, type = "u8*", size = 0x84, source = "AreaLoad.scripts_14 and actor_indices for Colony Outside." }
+g_AreaColonyCameraScriptStream = { addr = 0x801F5B48, type = "u8", size = 0x50, source = "Camera script bytecode backing g_AreaColonyCameraScripts in Colony Outside." }
 g_AreaColonyCameraScripts = { addr = 0x801F5B98, type = "u8*", size = 0xC, source = "AreaLoad.camera_scripts for Colony Outside." }
+g_AreaColonySetupChain = { addr = 0x801F5BA4, type = "u8", size = 0x50, source = "Setup script bytecode backing g_AreaColonySetupLists in Colony Outside." }
 g_AreaColonySetupLists = { addr = 0x801F5BF4, type = "u8*", size = 0xC, source = "AreaLoad.setup_lists for Colony Outside." }
 g_AreaColonyDefRows = { addr = 0x801F5C00, type = "SceneSampleSet", size = 0x18, source = "AreaLoad.def_rows for Colony Outside." }
 g_AreaColonyRoutePoints = { addr = 0x801F5C18, type = "u8", size = 0x8, source = "AreaLoad.route_points for Colony Outside." }

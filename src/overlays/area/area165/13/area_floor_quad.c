@@ -6,7 +6,7 @@
 
 /* func_801F3418 */
 MATCH static void Area_RunSampleGate(void) {
-    SYS_DISPATCH_BYTE(D_801F35B0, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaSample9GateStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F345C */
@@ -22,7 +22,7 @@ MATCH void Area_SampleGateStart(void) {
     work->direction         = COORD_INT(work->pos.y) == 0;
     index                   = COORD_INT(work->pos.x) * 2;
     check                   = SELF(Actor);
-    next_x                  = D_801F35C0[index];
+    next_x                  = g_AreaSample9GateTargets[index];
     COORD_INT(check->pos.x) = next_x;
     next_y                  = D_801F35C1[index];
     state                   = check->header.step;

@@ -18,10 +18,10 @@
 
 /* The party position in 16.16 fixed point. */
 /* The payload's first words: the per-state handler pointers. */
-extern Callback D_801F38CC[];
-extern u8       D_801F38E0[];
-extern Callback D_801F3924[];
-extern u8       D_801F3938[];
+extern Callback g_AreaCaerXhanLockDoorStepHandlers[];
+extern u8       g_AreaCaerXhanLockDoorSpawns[];
+extern Callback g_AreaCaerXhanLockTriggerStepHandlers[];
+extern u8       g_AreaCaerXhanLockTriggerCells[];
 
 /* func_801F2C48 */
 void Area_LockDoorInit(void);

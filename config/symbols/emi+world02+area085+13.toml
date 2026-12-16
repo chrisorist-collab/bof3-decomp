@@ -26,5 +26,7 @@ Area_AngelTowerGarrFightFadePaletteDown = { addr = 0x801F3C1C, type = "func", so
 Area_AngelTowerGarrFightFadePalette = { addr = 0x801F3C3C, type = "func", source = "Copies the 0x80034400 palette to 0x80038400 with delta added to each colour in area085." }
 g_AreaGarrFightFlashModeHandlers = { addr = 0x801F3D2C, type = "Callback", size = 0x14, source = "routine table dispatched by Area_GarrFightFlashUpdate (Mode byte)" }
 g_AreaGarrFightBlinkModeHandlers = { addr = 0x801F3D40, type = "Callback", size = 0xC, source = "table Area_GarrFightBlinkUpdate dispatches by its mode, step or sub-step index" }
-D_801F3D4C = { addr = 0x801F3D4C, type = "u8", size = 0x24, alias = true, source = "Holds the area actor scripts at D_801F3D2C+0x20." }
-D_801F3D70 = { addr = 0x801F3D70, type = "Area085ScriptPick", size = 0xF, alias = true, source = "Maps an actor script selector to its script id and start position at D_801F3D2C+0x44." }
+g_AreaGarrFightActorSpawns = { addr = 0x801F3D4C, type = "u8", size = 0x24, source = "Two 17-byte actor spawn specs passed to Actor_SpawnFromRecord in Area_GarrFightBlinkStart." }
+g_AreaGarrFightScriptPicks = { addr = 0x801F3D70, type = "Area085ScriptPick", size = 0xF, source = "Selector-to-script rows scanned by Area_GarrFightBlinkStart." }
+g_AreaGarrFightPaletteScript = { addr = 0x801F4308, type = "u8", size = 0x28, source = "Palette animation step script referenced by g_AreaGarrFightPaletteFrames." }
+g_AreaGarrFightPaletteFrames = { addr = 0x801F4330, type = "u8*", size = 0xC, source = "Palette animation frame pointers passed to GFX_PaletteStartAnimation in Area_AngelTowerGarrFightStartPaletteAnimation." }

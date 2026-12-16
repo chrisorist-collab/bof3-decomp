@@ -1,5 +1,6 @@
 ["emi/world01/area049/13"]
 g_ScratchPadScreen = { addr = 0x1F800034, type = "u16", size = 0x4, alias = true, field = "g_ScratchPad.screen[0]", source = "The projected screen coordinates at 0x1F800034 read as unsigned halfwords x and y, the output RotTransPers writes." }
+g_AreaPlantSparkModuleId = { addr = 0x80117000, type = "u32", size = 0x4, source = "EMI module ID header word (0x0104) at load address 0x80117000 for area049/13." }
 Area_SparkUpdateMode = { addr = 0x80117004, type = "func", source = "dispatches the spark actor mode" }
 func_8011700C = { addr = 0x8011700C, type = "func", alias = true, source = "Area_SparkUpdateMode+0x8, after its g_Self load; the start the split used before the function was reunited" }
 Area_SparkStart = { addr = 0x80117048, type = "func", source = "places the actor at its cell and scatters the sparks" }
@@ -26,5 +27,8 @@ Area_AdvanceActorStepOp = { addr = 0x80117C38, type = "func", source = "Area bod
 Area_SpawnShardsOnFlag = { addr = 0x80117C58, type = "func", source = "plays the SE and spawns the shard actor when the cell flag is set" }
 Area_GlowFadeOut = { addr = 0x80117DF0, type = "func", source = "timer fade and clear" }
 Area_GlowDraw = { addr = 0x80117E78, type = "func", source = "glow quad at a brightness" }
+g_AreaPlantSparkModeHandlers = { addr = 0x8011818C, type = "Callback", size = 0x8, source = "Mode handlers dispatched by Area_SparkUpdateMode in area049/13." }
+g_AreaPlantSparkStageHandlers = { addr = 0x80118194, type = "Callback", size = 0x8, source = "Stage handlers indexed by spark stage in Area_SparkDraw." }
+g_AreaPlantShardsModeHandlers = { addr = 0x8011819C, type = "Callback", size = 0x10, source = "Mode handlers dispatched for shard effects in area049/13." }
 g_AreaStepHandlers = { addr = 0x801181AC, type = "Callback", size = 0x8, source = "table of Area_RunStep" }
 g_AreaStep2StepHandlers = { addr = 0x801181B4, type = "Callback", size = 0xC, source = "table Area_UpdateStep2 dispatches by its mode, step or sub-step index" }

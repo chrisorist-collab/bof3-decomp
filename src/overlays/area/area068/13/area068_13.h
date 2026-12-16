@@ -42,18 +42,18 @@ enum WellMode {
 #define WELL_CUE_SWISH            EMI_SE_ID(SND_BANK_AREA, 2)
 
 extern u8       g_WellTimeLimits[WELL_TIME_LIMIT_COUNT];
-extern Callback D_801F3FF4[];
+extern Callback g_WellPoseStepHandlers[];
 /* D_801F4004 */
 extern Callback g_AreaModeHandlers[];
 extern u8       D_801F4060[];
 extern u8       D_801F406C[];
 extern u16      g_AreaAnswerScriptMessages[4];
 extern u16      D_801F4D68[];
-extern Callback D_801F4DCC[];
-extern s8       D_801F4DD4[];
+extern Callback g_AreaCafeSlideSmallStepHandlers[];
+extern s8       g_AreaCafeSlideSmallOffsets[];
 
-extern Callback D_801F4DE4[];
-extern s8       D_801F4DEC[];
+extern Callback g_AreaCafeSlideWideStepHandlers[];
+extern s8       g_AreaCafeSlideWideOffsets[];
 /* D_801F4DFC */
 extern u8       g_WellLowerTimer;
 /* D_801F4E00 */

@@ -1,13 +1,16 @@
 #include "area171_13.h"
 
-Callback D_801F3F5C[5] = {Area_StartEntryCell, Area_PlantDoorWait, Area_PlantDoorOpen, Area_PlantDoorWaitAway,
-                          Area_PlantDoorClose};
+/* D_801F3F5C */
+Callback g_AreaPlantRoomDoorStepHandlers[5] = {Area_StartEntryCell, Area_PlantDoorWait, Area_PlantDoorOpen,
+                                               Area_PlantDoorWaitAway, Area_PlantDoorClose};
 
-u8 D_801F3F70[20] = {0, 251, 128, 255, 128, 255, 0, 0, 1, 1, 3, 0, 1, 11, 1, 33, 24, 37, 0, 0};
+/* D_801F3F70 */
+u8 g_AreaPlantRoomDoorSpawns[20] = {0, 251, 128, 255, 128, 255, 0, 0, 1, 1, 3, 0, 1, 11, 1, 33, 24, 37, 0, 0};
 
-u8 D_801F3F84[4]             = {1, 255, 0, 0};
+/* D_801F3F84 */
+u8 g_AreaPlantRoomDoorSigns[4] = {1, 255, 0, 0};
 /* D_801F3F88 */
-u8 g_AreaPlantPulseShades[4] = {0, 1, 2, 1};
+u8 g_AreaPlantPulseShades[4]   = {0, 1, 2, 1};
 
 u8 g_AreaExits[168] = {24, 8,  168, 0, 0,   7,  128, 37,  1, 2, 3, 0, 1,  11,  171, 0, 0,   30, 128, 41, 1, 2, 7,  0,
                        31, 41, 171, 0, 0,   2,  128, 11,  1, 2, 3, 0, 24, 37,  171, 0, 0,   7,  128, 44, 1, 2, 7,  0,
@@ -70,7 +73,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[1],
                        Area_ClearCellEventFlag};
 
-TriggerBox D_801F4188[2] = {
+/* D_801F4188 */
+TriggerBox g_AreaPlantRoomTriggerBoxes[2] = {
     {8, 3, 18, 4, 7},
     {8, 7, 18, 8, 3}
 };

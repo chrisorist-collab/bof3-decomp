@@ -33,7 +33,11 @@ Area_RunMode2 = { addr = 0x801F45CC, type = "func", source = "dispatch table ind
 Area_StartMapPointActor = { addr = 0x801F4610, type = "func", source = "Starts a Dauna world map point actor from D_801F4D90." }
 Area_StepStreamSetDrawMode = { addr = 0x801F4740, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_WorldMapUpdateClouds = { addr = 0x801F4768, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
+g_AreaDaunaWorldMapKeys = { addr = 0x801F4D7C, type = "WorldMapKey", size = 0x14, source = "World map entry keys scanned by WORLD_MAP_SELECT_KEY_SCRIPT in Dauna World Map." }
 g_AreaLoad = { addr = 0x801F4E4C, type = "AreaLoad", size = 0x44, source = "Area program header." }
+g_AreaDaunaWorldMapSpots = { addr = 0x801F4E90, type = "u16", size = 0xA0, source = "Fishing spot keys and fish IDs passed to AREA_SHOW_WORLDMAP_SPOT_RECORDS." }
+g_AreaDaunaWorldMapFishingLocations = { addr = 0x801F4F30, type = "FishingLocationRow", size = 0xC, source = "Fishing location rows passed to AREA_SHOW_WORLDMAP_SPOT_RECORDS in Dauna World Map." }
+g_AreaDaunaWorldMapManilloName = { addr = 0x801F4F3C, type = "u8", size = 0xC, source = "Manillo spot label passed to AREA_SHOW_WORLDMAP_SPOT_RECORDS in Dauna World Map." }
 g_AreaCellTypeStepHandlers = { addr = 0x801F4F48, type = "Callback", size = 0x14, source = "table the AREA_RUN_CELL_TYPE_STEP body dispatches by the actor mode" }
 g_AreaModeHandlers = { addr = 0x801F4F5C, type = "Callback", size = 0x8, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
 g_AreaStepHandlers = { addr = 0x801F4F64, type = "Callback", size = 0x10, source = "table of Area_RunStep" }

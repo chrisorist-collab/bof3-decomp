@@ -19,4 +19,8 @@ Area_PlantHealPartyEvent = { addr = 0x801F3B4C, type = "func", source = "white-o
 Area_PlantRoomCheckBlockedCells = { addr = 0x801F3CF0, type = "func", source = "Checks for blocked code 0x89 cells on cell_type 2 while flag 115 is clear and starts event 0x30 step 0x14." }
 Area_TestCellEventTrigger = { addr = 0x801F3EBC, type = "func", source = "cell type and flag test that starts a scene event" }
 Area_PlantRoomActivateConsole = { addr = 0x801F3F24, type = "func", source = "Sets scene mode 1, updates cell palette at (28, 74), and plays common sound 9." }
+g_AreaPlantRoomDoorStepHandlers = { addr = 0x801F3F5C, type = "Callback", size = 0x14, source = "Step handlers dispatched by Area_Update in area171." }
+g_AreaPlantRoomDoorSpawns = { addr = 0x801F3F70, type = "u8", size = 0x14, source = "Door placement parameters read via AREA_PAYLOAD_FIELD in Area_StartEntryCell." }
+g_AreaPlantRoomDoorSigns = { addr = 0x801F3F84, type = "u8", size = 0x4, source = "Signed row offset multipliers per door in area171." }
 g_AreaPlantPulseShades = { addr = 0x801F3F88, type = "u8", size = 0x4, source = "Four intensity steps of Area_PlantPulseDraw before the exit records." }
+g_AreaPlantRoomTriggerBoxes = { addr = 0x801F4188, type = "TriggerBox", size = 0xA, source = "Trigger rectangles tested by Area_FindTriggerBox and AREA_TRIGGER_WALK_SYNC_DIRECT in area171." }

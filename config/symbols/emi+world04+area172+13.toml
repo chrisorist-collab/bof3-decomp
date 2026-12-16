@@ -52,3 +52,10 @@ Area_TeepoPanelGrow = { addr = 0x801F4DE0, type = "func", source = "Widens the p
 Area_TeepoPanelHold = { addr = 0x801F4E68, type = "func", source = "Draws the panel until its cue; port routine as evidence" }
 Area_TeepoFightDrawPanel = { addr = 0x801F4E8C, type = "func", source = "area172 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_TeepoDrawShade = { addr = 0x801F4F70, type = "func", source = "Draws a darkening gradient quad; port routine as evidence" }
+g_AreaTeepoFlashModeHandlers = { addr = 0x801F507C, type = "Callback", size = 0x14, source = "Mode handlers dispatched by Area_TeepoFlashUpdate." }
+g_AreaTeepoRingModeHandlers = { addr = 0x801F5090, type = "Callback", size = 0x18, source = "Mode handlers dispatched by Area_TeepoRingUpdate." }
+g_AreaTeepoBurstModeHandlers = { addr = 0x801F50A8, type = "Callback", size = 0x10, source = "Mode handlers dispatched by Area_TeepoBurstUpdate." }
+g_AreaTeepoFightFallStepHandlers = { addr = 0x801F6770, type = "Callback", size = 0x8, source = "Step handlers dispatched by vars[1] in Area_TeepoFightFallUpdate." }
+g_AreaTeepoSlideStepHandlers = { addr = 0x801F6778, type = "Callback", size = 0x8, source = "Step handlers dispatched by vars[1] in Area_TeepoSlideUpdate." }
+g_AreaTeepoShakeOffsets = { addr = 0x801F6780, type = "s8", size = 0x10, source = "Oscillating shake offsets indexed by work->counter in area172." }
+g_AreaTeepoPanelModeHandlers = { addr = 0x801F6790, type = "Callback", size = 0xC, source = "Mode handlers dispatched by Area_TeepoPanelUpdate." }

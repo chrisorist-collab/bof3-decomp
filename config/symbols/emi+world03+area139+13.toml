@@ -20,4 +20,8 @@ Area_Update = { addr = 0x801F3F84, type = "func", source = "Sets header.step (by
 Area_SetFlagForMomoLeader = { addr = 0x801F42F4, type = "func", source = "sets flag 0x4D when the leader is Momo" }
 Area_FactoryOutsideCellHook = { addr = 0x801F4364, type = "func", source = "matches the position against the cell entries" }
 g_AreaModeHandlers = { addr = 0x801F4430, type = "Callback", size = 0x10, source = "table of Area_RunMode" }
+g_AreaFactoryOutsideDoorRows = { addr = 0x801F4440, type = "u8", size = 0x4, source = "Four door cell row indices selected in area139." }
+g_AreaFactoryOutsideDoorColumns = { addr = 0x801F4444, type = "u8", size = 0x4, source = "Four door cell column indices selected in area139." }
 g_AreaStepHandlers = { addr = 0x801F4448, type = "Callback", size = 0x14, source = "table of Area_RunStep" }
+g_AreaFactoryOutsideDoorSpawns = { addr = 0x801F445C, type = "u8", size = 0xC, source = "Door placement parameters read via AREA_PAYLOAD_FIELD in Area_FactoryOutsideDoorStart." }
+g_AreaFactoryOutsideCellTriggers = { addr = 0x801F45E4, type = "u8", size = 0x8, source = "Cell trigger bytes (x, y, mode, flag) tested by Area_FactoryOutsideCellHook." }

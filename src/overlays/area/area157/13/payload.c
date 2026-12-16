@@ -1,18 +1,24 @@
 #include "area/map.h"
 #include "area157_13.h"
 
-Callback D_801F38CC[5] = {Area_LockDoorInit, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
-                          Area_ActorAdvanceWhenPartyAway, Area_SlideScreenDown};
+/* D_801F38CC */
+Callback g_AreaCaerXhanLockDoorStepHandlers[5] = {Area_LockDoorInit, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
+                                                  Area_ActorAdvanceWhenPartyAway, Area_SlideScreenDown};
 
-u8 D_801F38E0[68] = {48,  60,  42,  62,  16,  60,  34,  50,  32,  52,  28,  50,  24, 52,  16,  40,  40,
-                     37,  42,  32,  38,  32,  36,  34,  46,  18,  32,  18,  27,  24, 0,   0,   128, 255,
-                     128, 255, 128, 255, 128, 255, 128, 255, 0,   254, 0,   254, 0,  254, 128, 255, 128,
-                     255, 0,   254, 0,   254, 128, 255, 0,   254, 0,   254, 0,   0,  1,   255, 0,   0};
+/* D_801F38E0 */
+u8 g_AreaCaerXhanLockDoorSpawns[68] = {
+    48, 60,  42,  62,  16,  60,  34, 50,  32, 52,  28,  50,  24,  52,  16,  40,  40,  37,  42,  32,  38,  32, 36,
+    34, 46,  18,  32,  18,  27,  24, 0,   0,  128, 255, 128, 255, 128, 255, 128, 255, 128, 255, 0,   254, 0,  254,
+    0,  254, 128, 255, 128, 255, 0,  254, 0,  254, 128, 255, 0,   254, 0,   254, 0,   0,   1,   255, 0,   0};
 
-Callback D_801F3924[5] = {Area_LockTriggerInit, Area_LockTriggerWaitNear, Area_LockTriggerSlideOpen,
-                          Area_LockTriggerWaitAway, Area_LockTriggerSlideClose};
+/* D_801F3924 */
+Callback g_AreaCaerXhanLockTriggerStepHandlers[5] = {Area_LockTriggerInit, Area_LockTriggerWaitNear,
+                                                     Area_LockTriggerSlideOpen, Area_LockTriggerWaitAway,
+                                                     Area_LockTriggerSlideClose};
 
-u8 D_801F3938[20] = {33, 62, 34, 57, 43, 52, 16, 51, 25, 42, 46, 51, 48, 25, 22, 33, 28, 33, 33, 30};
+/* D_801F3938 */
+u8 g_AreaCaerXhanLockTriggerCells[20] = {33, 62, 34, 57, 43, 52, 16, 51, 25, 42,
+                                         46, 51, 48, 25, 22, 33, 28, 33, 33, 30};
 
 u8 g_AreaExits[372] = {48, 60, 158, 0, 128, 9,  0,   26, 0, 2, 1, 0, 46, 51, 158, 0, 128, 7,  0,   15, 0, 2, 5, 0,
                        43, 52, 158, 0, 0,   3,  128, 16, 1, 2, 3, 0, 42, 62, 158, 0, 0,   38, 128, 10, 1, 2, 7, 0,

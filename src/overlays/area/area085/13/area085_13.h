@@ -10,7 +10,7 @@
 extern Callback g_AreaGarrFightFlashModeHandlers[];
 /* D_801F3D40 */
 extern Callback g_AreaGarrFightBlinkModeHandlers[];
-extern u8       D_801F3D4C[0x24];
+extern u8       g_AreaGarrFightActorSpawns[0x24];
 
 /* One row of D_801F3D70: an actor script selector, its script id and start position. */
 typedef struct Area085ScriptPick {
@@ -21,7 +21,7 @@ typedef struct Area085ScriptPick {
 
 ASSERT_SIZE(Area085ScriptPick, 0x3);
 
-extern Area085ScriptPick D_801F3D70[5];
-extern u8*               D_801F4330[];
+extern Area085ScriptPick g_AreaGarrFightScriptPicks[5];
+extern u8*               g_AreaGarrFightPaletteFrames[];
 
 #endif

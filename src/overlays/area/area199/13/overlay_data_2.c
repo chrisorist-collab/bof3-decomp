@@ -30,10 +30,12 @@ Area199CellSprite D_801F44D4[28] ALIGNED(4) = {
     {0,     3837,  2,     60672, 173, 80,  14,  3,   0,   0  },
     {3837,  0,     65280, 28333, 14,  1,   0,   0,   255, 0  }
 };
-void* D_801F465C[5] ALIGNED(4) = {(void*)((u8*)D_801F44D4 + 0xF4), (void*)((u8*)D_801F44D4 + 0x140),
-                                  (void*)((u8*)D_801F44D4 + 0x154), (void*)((u8*)D_801F44D4 + 0x168),
-                                  (void*)((u8*)D_801F44D4 + 0x180)};
-u8    D_801F4670[3600]         = {
+/* D_801F465C */
+void* g_AreaEndSaveScripts[5] ALIGNED(4) = {(void*)((u8*)D_801F44D4 + 0xF4), (void*)((u8*)D_801F44D4 + 0x140),
+                                            (void*)((u8*)D_801F44D4 + 0x154), (void*)((u8*)D_801F44D4 + 0x168),
+                                            (void*)((u8*)D_801F44D4 + 0x180)};
+/* D_801F4670 */
+u8    g_AreaEndSaveDefQuads[3600]        = {
     0x00, 0x00, 0xF0, 0xFF, 0xF0, 0xFF, 0x10, 0xFE, 0x10, 0x00, 0xF0, 0xFF, 0x10, 0xFE, 0x00, 0x00, 0xF0, 0xFF, 0x00,
     0xFE, 0x00, 0x00, 0xF0, 0xFF, 0x00, 0xFE, 0x00, 0x00, 0x1E, 0xF1, 0x21, 0xFA, 0x71, 0x40, 0x62, 0x40, 0x6C, 0x38,
     0x66, 0x38, 0x00, 0x00, 0xF0, 0xFF, 0xF0, 0xFF, 0x20, 0xFE, 0x10, 0x00, 0xF0, 0xFF, 0x20, 0xFE, 0xF0, 0xFF, 0xF0,
@@ -227,15 +229,33 @@ u8    D_801F4670[3600]         = {
 };
 
 AreaDefRow g_AreaDefRows[1] = {
-    {{0x5A, 0x00, 0x00, 0x80}, (PanelPiece*)D_801F4670}
+    {{0x5A, 0x00, 0x00, 0x80}, (PanelPiece*)g_AreaEndSaveDefQuads}
 };
 
-Callback D_801F5488[1] ALIGNED(4) = {(Callback)Area_AnswerPickStep};
+/* D_801F5488 */
+Callback g_AreaEndSaveStepHandlers[1] ALIGNED(4) = {(Callback)Area_AnswerPickStep};
 /* D_801F548C */
-AreaLoad g_AreaLoad               = {
-    D_801F4548 + 0x10, NULL, g_AreaDefRows, NULL, D_801F465C, NULL, NULL, NULL,
-    D_801F4548 + 0x4,  NULL, NULL,          NULL, 0,          0,    0,    0,
-    D_801F5488,        NULL, NULL,          NULL,
+AreaLoad g_AreaLoad                              = {
+    D_801F4548 + 0x10,
+    NULL,
+    g_AreaDefRows,
+    NULL,
+    g_AreaEndSaveScripts,
+    NULL,
+    NULL,
+    NULL,
+    D_801F4548 + 0x4,
+    NULL,
+    NULL,
+    NULL,
+    0,
+    0,
+    0,
+    0,
+    g_AreaEndSaveStepHandlers,
+    NULL,
+    NULL,
+    NULL,
 };
 
 u8 D_801F54D0[192] = {0};

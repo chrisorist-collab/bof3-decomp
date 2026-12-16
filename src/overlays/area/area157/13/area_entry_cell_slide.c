@@ -3,7 +3,7 @@
 
 /* func_801F3440 */
 MATCH static void Area_RunLockTrigger(void) {
-    SYS_DISPATCH_BYTE(D_801F3924, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaCaerXhanLockTriggerStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */
@@ -11,7 +11,7 @@ MATCH static void Area_RunLockTrigger(void) {
 
 /* func_801F3484 */
 MATCH void Area_LockTriggerInit(void) {
-    AREA_START_ENTRY_CELL(D_801F3938, 256, -2);
+    AREA_START_ENTRY_CELL(g_AreaCaerXhanLockTriggerCells, 256, -2);
 }
 
 /* func_801F35E0 */

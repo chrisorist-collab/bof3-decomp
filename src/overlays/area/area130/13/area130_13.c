@@ -5,7 +5,7 @@ static void Area_DrawSpinTriangle(const SpinEffect* spin);
 
 /* func_801F2C1C */
 MATCH static void Area_RunMode(void) {
-    SYS_DISPATCH_BYTE(D_801F3ED8, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaParchSpinModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C60 */

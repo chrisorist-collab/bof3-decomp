@@ -9,7 +9,8 @@ static void Area_UpdateSubStepByWork0(void);
 
 /* func_801F2C38 */
 MATCH void Fishing_ShowLocation(void) {
-    AREA_SHOW_WORLDMAP_SPOT_RECORDS(D_801F4E90, 5, D_801F4D90, D_801F4F30, 2, 6, D_801F4F3C);
+    AREA_SHOW_WORLDMAP_SPOT_RECORDS(g_AreaDaunaWorldMapSpots, 5, D_801F4D90, g_AreaDaunaWorldMapFishingLocations, 2, 6,
+                                    g_AreaDaunaWorldMapManilloName);
 }
 
 /* Shared code, placed here for link order. */
@@ -49,7 +50,7 @@ MATCH static void Area_WorldMapSelectKeyScript(void) {
     u8     next_step;
     s32    full_scale;
 
-    WORLD_MAP_SELECT_KEY_SCRIPT(D_801F4D7C);
+    WORLD_MAP_SELECT_KEY_SCRIPT(g_AreaDaunaWorldMapKeys);
 }
 
 /* Shared code, placed here for link order. */
@@ -91,7 +92,8 @@ MATCH static void Area_WorldMapSelectKeyScript(void) {
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"
 
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */
-WorldMapKey D_801F4D7C[5] = {
+/* D_801F4D7C */
+WorldMapKey g_AreaDaunaWorldMapKeys[5] = {
     {0x0001, 0x04, 0x00},
     {0x0015, 0x05, 0x00},
     {0x002B, 0x06, 0x00},
@@ -149,7 +151,8 @@ AreaLoad g_AreaLoad = {
     NULL,
 };
 
-u16 D_801F4E90[5][16] = {
+/* D_801F4E90 */
+u16 g_AreaDaunaWorldMapSpots[5][16] = {
     {1,   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
     {116, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2},
     {43,  3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3},
@@ -157,12 +160,14 @@ u16 D_801F4E90[5][16] = {
     {35,  5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5},
 };
 
-FishingLocationRow D_801F4F30[2] = {
+/* D_801F4F30 */
+FishingLocationRow g_AreaDaunaWorldMapFishingLocations[2] = {
     {0x09, {0x05, 0x06, 0x07, 0xFF, 0xFF}},
     {0x0A, {0x01, 0x03, 0x04, 0x09, 0x16}},
 };
 
-u8 D_801F4F3C[12] = {
+/* D_801F4F3C */
+u8 g_AreaDaunaWorldMapManilloName[12] = {
     0x4D, 0x61, 0x6E, 0x69, 0x6C, 0x6C, 0x6F, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 

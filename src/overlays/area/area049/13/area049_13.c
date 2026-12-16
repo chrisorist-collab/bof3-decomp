@@ -12,7 +12,7 @@ static void Area_DimPalette(s32 scale);
 
 /* func_80117004 */
 MATCH void Area_SparkUpdateMode(void) {
-    SYS_DISPATCH_TASK(D_8011818C, mode, g_Self);
+    SYS_DISPATCH_TASK(g_AreaPlantSparkModeHandlers, mode, g_Self);
 }
 
 /* func_80117048 */
@@ -126,7 +126,7 @@ MATCH static u8 Area_SparksDraw(void) {
 
     do {
         if (D_801181DC->flags != 0) {
-            D_80118194[D_801181DC->stage]();
+            g_AreaPlantSparkStageHandlers[D_801181DC->stage]();
             Area_SparkDraw(D_801181DC);
             result = 1;
         }
@@ -169,7 +169,7 @@ MATCH static void Area_SparkDrift(void) {
 
 /* func_80117610 */
 MATCH static void Area_ShardsUpdate(void) {
-    SYS_DISPATCH_TASK(D_8011819C, mode, g_Self);
+    SYS_DISPATCH_TASK(g_AreaPlantShardsModeHandlers, mode, g_Self);
     Area_ShardsDraw();
 }
 
@@ -439,9 +439,12 @@ MATCH static void Area_GlowDraw(s32 brightness, s32 unused) {
     } while (++row < D_801181D4[COORD_INT(actor->pos.x)][3]);
 }
 
-Callback D_8011818C[2] = {Area_SparkStart, Area_SparkRun};
-Callback D_80118194[2] = {Area_SparkFly, Area_SparkDrift};
-Callback D_8011819C[4] = {Area_ShardsStart, Area_ShardsEmit, Area_ShardsEmitSlower, Area_ShardsFade};
+/* D_8011818C */
+Callback g_AreaPlantSparkModeHandlers[2]  = {Area_SparkStart, Area_SparkRun};
+/* D_80118194 */
+Callback g_AreaPlantSparkStageHandlers[2] = {Area_SparkFly, Area_SparkDrift};
+/* D_8011819C */
+Callback g_AreaPlantShardsModeHandlers[4] = {Area_ShardsStart, Area_ShardsEmit, Area_ShardsEmitSlower, Area_ShardsFade};
 
 /* D_801181AC */
 Callback g_AreaStepHandlers[2] = {Area_DimPaletteStart, Area_DimPaletteFade};

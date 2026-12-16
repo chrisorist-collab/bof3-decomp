@@ -19,14 +19,14 @@ extern u8       D_801F442E[];
 /* The state handler tables the dispatchers index. */
 /* D_801F4430 */
 extern Callback g_AreaModeHandlers[];
-extern u8       D_801F4440[];
-extern u8       D_801F4444[];
+extern u8       g_AreaFactoryOutsideDoorRows[];
+extern u8       g_AreaFactoryOutsideDoorColumns[];
 /* D_801F4448 */
 extern Callback g_AreaStepHandlers[];
-extern u8       D_801F445C[];
+extern u8       g_AreaFactoryOutsideDoorSpawns[];
 /* The game mode the trigger records of this payload match. */
 /* Trigger records: two match bytes, a mode nibble and a flag bit. */
-extern u8       D_801F45E4[];
+extern u8       g_AreaFactoryOutsideCellTriggers[];
 
 /* The sprite-word fields above the floor quad's cell coordinate. */
 #define AREA_FLOOR_QUAD_PART ((0x150) << 16)

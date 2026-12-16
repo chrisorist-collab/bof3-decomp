@@ -14,5 +14,9 @@ UI_MessageShowParty = { addr = 0x801F3F90, type = "func", source = "Looks throug
 Area_ShowPartyMessage1 = { addr = 0x801F4054, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[1] lists." }
 Area_SetSceneMode1 = { addr = 0x801F4118, type = "func", source = "Sets g_AreaSceneMode to 1." }
 g_AreaStepHandlers = { addr = 0x801F4138, type = "Callback", size = 0x18, source = "table of Area_RunStep" }
+g_AreaDesertManmoScripts = { addr = 0x801F41C4, type = "void*", size = 0x8, source = "g_AreaLoad.scripts pointer slice for Desert Manmo." }
+g_AreaDesertManmoScripts14Stream = { addr = 0x801F41CC, type = "u8", size = 0xBC, source = "Script bytecode backing g_AreaDesertManmoScripts14 in Desert Manmo." }
+g_AreaDesertManmoScripts14 = { addr = 0x801F4288, type = "u8*", size = 0x1C, source = "g_AreaLoad.scripts_14, actor_indices, and camera_scripts slice for Desert Manmo." }
+g_AreaDesertManmoAreaScripts = { addr = 0x801F42A4, type = "Callback", size = 0xC, source = "g_AreaLoad.area_scripts and def_rows callbacks for Desert Manmo." }
 g_AreaLoad = { addr = 0x801F42B0, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_PartyMemberMessages = { addr = 0x801F42F4, type = "PartyMemberMessages", size = 0x18, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }

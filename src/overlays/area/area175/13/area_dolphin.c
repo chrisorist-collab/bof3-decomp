@@ -5,7 +5,7 @@
 
 /* func_801F31E4 */
 MATCH static void Area_DolphinFadeUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F45F8, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaFairyDolphinFadeModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3228 */
@@ -73,7 +73,7 @@ MATCH void Area_DrawScreenTint(void) {
 
 /* func_801F352C */
 MATCH static void Area_RunDolphinDisc(void) {
-    SYS_DISPATCH_BYTE(D_801F460C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaFairyDolphinDiscModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F3570 */
@@ -184,8 +184,8 @@ MATCH void Area_PinActorToScrollX(void) {
 /* func_801F400C */
 MATCH static void Area_FairyVillageDolphinShakeDuringMessage(void) {
     if (g_GameRequest == GAME_REQUEST_MESSAGE) {
-        SELF(Actor)->pos.x.fixed += D_801F5360[g_FrameCount & 0xF] << 11;
-        SELF(Actor)->pos.y.fixed -= D_801F5360[g_FrameCount & 0xF] << 11;
+        SELF(Actor)->pos.x.fixed += g_AreaFairyDolphinFloatOffsets[g_FrameCount & 0xF] << 11;
+        SELF(Actor)->pos.y.fixed -= g_AreaFairyDolphinFloatOffsets[g_FrameCount & 0xF] << 11;
         g_CurrentActor->script_cursor -= 2;
     } else {
         SELF(Actor)->pos.x.fixed = TO_COORD(44);
@@ -213,7 +213,7 @@ MATCH void Area_FairyVillageDolphinSpawnSpins(void) {
 
 /* func_801F4204 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F5370, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE(g_AreaFairyDolphinShakeStepHandlers, SELF(Actor)->vars[1]);
 }
 
 /* func_801F4248 */
@@ -235,8 +235,8 @@ MATCH static void Area_FairyVillageDolphinShakeStep(void) {
     work->counter--;
     if (work->counter != 0) {
         check = SELF(Actor);
-        check->pos.x.fixed += D_801F5378[check->counter & 0xF] << 11;
-        check->pos.y.fixed -= D_801F5378[check->counter & 0xF] << 11;
+        check->pos.x.fixed += g_AreaFairyDolphinShakeOffsets[check->counter & 0xF] << 11;
+        check->pos.y.fixed -= g_AreaFairyDolphinShakeOffsets[check->counter & 0xF] << 11;
         g_CurrentActor->script_cursor -= 2;
     } else {
         SELF(Actor)->vars[1] = 0;
@@ -268,7 +268,7 @@ MATCH void Area_FairyVillageDolphinShowMessage(void) {
     table = bank->scripts;
     row   = table[g_ScriptState->script_index];
     row += g_ScriptState->cursor;
-    MESSAGE_START_WAIT(D_801F5388[row[2]]);
+    MESSAGE_START_WAIT(g_AreaFairyDolphinMessages[row[2]]);
     g_ScriptState->flags &= ~0x10;
     g_ScriptState->flags |= 0x20;
     g_ScriptState->cursor++;
@@ -319,12 +319,17 @@ MATCH void Area_FairyVillageDolphinSetupScene(Actor* actor) {
     g_ScriptVars[0] = 0;
 }
 
-Callback D_801F45EC[3] = {Area_FairyVillageDolphinInitSpins, Area_UpdateSpin, Area_ClearActor};
+/* D_801F45EC */
+Callback g_AreaFairyDolphinSpinModeHandlers[3] = {Area_FairyVillageDolphinInitSpins, Area_UpdateSpin, Area_ClearActor};
 
-Callback D_801F45F8[5] = {Area_DolphinFadeStart, Area_DolphinFadeIn, Area_DolphinFadeWaitMessage,
-                          Area_FadeOutScreenTint, Area_DolphinEndFade};
+/* D_801F45F8 */
+Callback g_AreaFairyDolphinFadeModeHandlers[5] = {Area_DolphinFadeStart, Area_DolphinFadeIn,
+                                                  Area_DolphinFadeWaitMessage, Area_FadeOutScreenTint,
+                                                  Area_DolphinEndFade};
 
-Callback D_801F460C[4] = {Area_DolphinDiscStart, Area_DolphinDiscGrow, Area_DolphinDiscShrink, Area_DolphinDiscEnd};
+/* D_801F460C */
+Callback g_AreaFairyDolphinDiscModeHandlers[4] = {Area_DolphinDiscStart, Area_DolphinDiscGrow, Area_DolphinDiscShrink,
+                                                  Area_DolphinDiscEnd};
 
 u8 g_AreaExits[36] = {52, 10, 175, 0, 128, 45, 0,  96, 0,  2, 1, 0,  45, 97, 175, 0, 128, 52,
                       0,  11, 0,   2, 5,   0,  63, 25, 87, 0, 0, 38, 0,  38, 0,   2, 4,   0};
@@ -612,10 +617,15 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[29],
                        Area_FairyVillageDisarmReturn};
 
-s8 D_801F5360[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
+/* D_801F5360 */
+s8 g_AreaFairyDolphinFloatOffsets[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 
-Callback D_801F5370[2] = {Area_FairyVillageDolphinStartShake, Area_FairyVillageDolphinShakeStep};
+/* D_801F5370 */
+Callback g_AreaFairyDolphinShakeStepHandlers[2] = {Area_FairyVillageDolphinStartShake,
+                                                   Area_FairyVillageDolphinShakeStep};
 
-s8 D_801F5378[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
+/* D_801F5378 */
+s8 g_AreaFairyDolphinShakeOffsets[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 
-s16 D_801F5388[4] = {674, 675, 676, 671};
+/* D_801F5388 */
+s16 g_AreaFairyDolphinMessages[4] = {674, 675, 676, 671};

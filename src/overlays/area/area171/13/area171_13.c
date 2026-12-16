@@ -6,7 +6,7 @@ static void Area_DrawEntryCellQuads(s32 sample_ground);
 
 /* func_801F2C5C */
 MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F3F5C, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaPlantRoomDoorStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F2CA0 */
@@ -23,16 +23,16 @@ MATCH void Area_StartEntryCell(void) {
     work                   = SELF(Actor);
     entry                  = COORD_INT(work->pos.x);
     pair                   = entry * 2;
-    COORD_INT(work->pos.x) = AREA_PAYLOAD_FIELD(D_801F3F70, u8, 0xC, pair);
-    COORD_INT(work->pos.y) = AREA_PAYLOAD_FIELD(D_801F3F70, u8, 0xD, pair);
+    COORD_INT(work->pos.x) = AREA_PAYLOAD_FIELD(g_AreaPlantRoomDoorSpawns, u8, 0xC, pair);
+    COORD_INT(work->pos.y) = AREA_PAYLOAD_FIELD(g_AreaPlantRoomDoorSpawns, u8, 0xD, pair);
     height                 = Area_HeightSample(work->pos.x.fixed, work->pos.y.fixed);
 
     z                      = -height / 2;
-    point                  = (u16*)&D_801F3F70[pair];
+    point                  = (u16*)&g_AreaPlantRoomDoorSpawns[pair];
     cell                   = SELF(Actor);
     COORD_INT(cell->pos.z) = z - *point;
     cell->sort_key         = *point;
-    cell->vel.x            = (s32)(AREA_PAYLOAD_FIELD(D_801F3F70, u8, 0x8, entry) << 24);
+    cell->vel.x            = (s32)(AREA_PAYLOAD_FIELD(g_AreaPlantRoomDoorSpawns, u8, 0x8, entry) << 24);
     cell->header.step += 1;
     cell->screen_y = 0;
 
@@ -138,13 +138,13 @@ MATCH static void Area_DrawEntryCellQuads(s32 sample_ground) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         /* FAKE: keeps the step load unsigned until the multiply (26 rows with plain C). */
-        row_offset                = (u16)SELF(Actor)->screen_y * (s8)FAKE_VOLATILE(u8, D_801F3F84[i]) + 0x40;
-        y                         = ((COORD_INT(SELF(Actor)->pos.y) - 0x7F) << 7) + row_offset;
+        row_offset = (u16)SELF(Actor)->screen_y * (s8)FAKE_VOLATILE(u8, g_AreaPlantRoomDoorSigns[i]) + 0x40;
+        y          = ((COORD_INT(SELF(Actor)->pos.y) - 0x7F) << 7) + row_offset;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[2].vy = y;
 
         /* FAKE: keeps the second step load unsigned until the multiply (26 rows with plain C). */
-        row_offset                = (u16)SELF(Actor)->screen_y * (s8)FAKE_VOLATILE(u8, D_801F3F84[i]) - 0x40;
-        far_y                     = ((COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7) + row_offset;
+        row_offset = (u16)SELF(Actor)->screen_y * (s8)FAKE_VOLATILE(u8, g_AreaPlantRoomDoorSigns[i]) - 0x40;
+        far_y      = ((COORD_INT(SELF(Actor)->pos.y) - 0x80) << 7) + row_offset;
         g_ScratchPadVectors[1].vy = g_ScratchPadVectors[3].vy = far_y;
 
         if (sample_ground != 0) {
@@ -244,14 +244,14 @@ MATCH void Area_ClearCellEventFlag(void) {
 
 /* func_801F379C */
 MATCH static u8 Area_FindTriggerBox(u8 member) {
-    AREA_FIND_TRIGGER_BOX_FOR(member, D_801F4188, 2);
+    AREA_FIND_TRIGGER_BOX_FOR(member, g_AreaPlantRoomTriggerBoxes, 2);
 }
 
 #include "overlays/area/shared/Area_TriggerWalkSync.inc.c"
 
 /* func_801F3868 */
 MATCH void Area_TriggerWalkSync(void) {
-    AREA_TRIGGER_WALK_SYNC_DIRECT(Area_FindTriggerBox, D_801F4188);
+    AREA_TRIGGER_WALK_SYNC_DIRECT(Area_FindTriggerBox, g_AreaPlantRoomTriggerBoxes);
 }
 
 /* func_801F3B4C */

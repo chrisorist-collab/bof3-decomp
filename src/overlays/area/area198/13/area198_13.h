@@ -16,8 +16,8 @@
 /* D_801F3DFC */
 extern Callback g_AreaMyriaFightFadeStepHandlers[];
 /* The script steps the scene entry starts, one per count phase. */
-extern u8       D_801F43AC[];
-extern s8       D_801F43B0[];
+extern u8       g_AreaMyriaFightDescendScriptIds[];
+extern s8       g_AreaMyriaFightShakeOffsets[];
 
 typedef struct AreaSceneSeed {
     u16 scene_id;
@@ -38,13 +38,13 @@ ASSERT_OFFSET(SpriteOffset, seed, 4);
 ASSERT_SIZE(SpriteOffset, 8);
 
 /* The setup callback table. */
-extern u8*          D_801F4324[17];
+extern u8*          g_AreaMyriaFightPaletteFrames[17];
 /* The palette source bytes passed to the slot claim. */
-extern u8*          D_801F4368[17];
+extern u8*          g_AreaMyriaFightAltPaletteFrames[17];
 /* The spark trail the spawn starts. */
-extern u8           D_801F43C0[];
+extern u8           g_AreaMyriaFightDebrisSpawn[];
 /* One sprite offset per actor type, indexed by SELF(Actor)->vars[3]. */
-extern SpriteOffset D_801F43D4[];
+extern SpriteOffset g_AreaMyriaFightPartOffsets[];
 
 /* D_801F43EC */
 extern Callback g_AreaModeHandlers[];

@@ -3,7 +3,7 @@
 
 /* func_801F35E0 */
 MATCH static void Area_MyriaWorkersCueLiftUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4AA0, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaMyriaWorkersCueLiftStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3624 */
@@ -48,7 +48,7 @@ MATCH static void Area_MyriaWorkersCueLiftWaitCue(void) {
 
 /* func_801F3764 */
 MATCH static void Area_MyriaWorkersCueFlagUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4AB0, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaMyriaWorkersCueFlagStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F37A8 */
@@ -124,9 +124,9 @@ MATCH void Area_MyriaStationWorkersFallEffectDraw(void) {
     if (SELF(Actor)->header.step == 0) {
         SELF(Actor)->vel.y    = ((layer * 3) << 9) + 0xC00 + RANDOM_MASK(0xFF);
         side                  = COORD_FRAC(SELF(Actor)->pos.x) == 0;
-        SELF(Actor)->screen_x = D_801F4AC4[side].start;
+        SELF(Actor)->screen_x = g_AreaMyriaWorkersDoorYBounds[side].start;
         side                  = COORD_FRAC(SELF(Actor)->pos.x) == 0;
-        SELF(Actor)->screen_y = D_801F4AC4[side].end;
+        SELF(Actor)->screen_y = g_AreaMyriaWorkersDoorYBounds[side].end;
         COORD_INT(SELF(Actor)->pos.y) += RANDOM_MASK(7);
         SELF(Actor)->header.step++;
     }
@@ -527,14 +527,15 @@ MATCH s32 Area_MyriaStationWorkersStartTrigger(s32 x, s32 y) {
     mode = &g_Game.members[0].facing;
     off  = 0;
     for (; i <= 0; i++, off += 4) {
-        if (x == D_801F68B4[off] && y == D_801F68B4[off + 1] && (D_801F68B4[off + 2] & 0xF) == *mode) {
+        if (x == g_AreaMyriaWorkersSwitchTriggers[off] && y == g_AreaMyriaWorkersSwitchTriggers[off + 1] &&
+            (g_AreaMyriaWorkersSwitchTriggers[off + 2] & 0xF) == *mode) {
             break;
         }
     }
     if (i == 1) {
         return 0;
     }
-    SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F68B4[i * 4 + 3]);
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, g_AreaMyriaWorkersSwitchTriggers[i * 4 + 3]);
     Game_SetScriptActive();
     g_SaveData.scene_event.mode = 0x20;
     g_SaveData.scene_event.step = 5;
@@ -552,21 +553,29 @@ MATCH static void Area_MyriaWorkersInit(void) {
     }
 }
 
-u8 D_801F4A68[32] = {0,  254, 192, 253, 64, 254, 192, 255, 12, 1,  80, 20, 8,  1,   80, 20,
-                     48, 1,   80,  1,   50, 1,   80,  1,   8,  37, 26, 84, 10, 105, 35, 90};
+/* D_801F4A68 */
+u8 g_AreaMyriaWorkersLiftSpawns[32] = {0,  254, 192, 253, 64, 254, 192, 255, 12, 1,  80, 20, 8,  1,   80, 20,
+                                       48, 1,   80,  1,   50, 1,   80,  1,   8,  37, 26, 84, 10, 105, 35, 90};
 
-Callback D_801F4A88[5] = {Area_MyriaWorkersLiftStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
-                          Area_ActorAdvanceWhenPartyAway, Area_SlideScreenDown16};
+/* D_801F4A88 */
+Callback g_AreaMyriaWorkersLiftStepHandlers[5] = {Area_MyriaWorkersLiftStart, Area_ActorAdvanceWhenPartyNear,
+                                                  Area_SlideScreenX, Area_ActorAdvanceWhenPartyAway,
+                                                  Area_SlideScreenDown16};
 
-u8 D_801F4A9C[4] = {1, 255, 0, 0};
+/* D_801F4A9C */
+u8 g_AreaMyriaWorkersTerrainScales[4] = {1, 255, 0, 0};
 
-Callback D_801F4AA0[4] = {Area_MyriaWorkersCueLiftStart, Area_MyriaWorkersCueLiftWaitCue, Area_SlideScreenX,
-                          Area_Update};
+/* D_801F4AA0 */
+Callback g_AreaMyriaWorkersCueLiftStepHandlers[4] = {Area_MyriaWorkersCueLiftStart, Area_MyriaWorkersCueLiftWaitCue,
+                                                     Area_SlideScreenX, Area_Update};
 
-Callback D_801F4AB0[5] = {Area_MyriaWorkersLiftStart, Area_MyriaWorkersCueFlagWaitCue, Area_SlideScreenX,
-                          Area_MyriaWorkersCueFlagWaitAway, Area_SlideScreenDown16};
+/* D_801F4AB0 */
+Callback g_AreaMyriaWorkersCueFlagStepHandlers[5] = {Area_MyriaWorkersLiftStart, Area_MyriaWorkersCueFlagWaitCue,
+                                                     Area_SlideScreenX, Area_MyriaWorkersCueFlagWaitAway,
+                                                     Area_SlideScreenDown16};
 
-RangeU8 D_801F4AC4[2] = {
+/* D_801F4AC4 */
+RangeU8 g_AreaMyriaWorkersDoorYBounds[2] = {
     {0,  115},
     {50, 170}
 };
@@ -1345,4 +1354,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[5],
                        Area_MyriaWorkersInit};
 
-u8 D_801F68B4[4] = {42, 52, 7, 71};
+/* D_801F68B4 */
+u8 g_AreaMyriaWorkersSwitchTriggers[4] = {42, 52, 7, 71};

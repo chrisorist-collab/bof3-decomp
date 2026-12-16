@@ -52,8 +52,13 @@ Area_DoNothing2 = { addr = 0x801F3E40, type = "func", source = "Area body shared
 Area_ClaimPartySlot1Type3 = { addr = 0x801F3E48, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_ClaimPartySlot2Type3 = { addr = 0x801F3EC8, type = "func", source = "Area_ClaimPartyActor of that party slot and probe type" }
 Area_StartWellMasterEvent = { addr = 0x801F3F48, type = "func", source = "starts scene event mode 4 selection 3 on g_ScriptActor with script 5" }
+g_WellPoseStepHandlers = { addr = 0x801F3FF4, type = "Callback", size = 0x10, source = "Step handlers dispatched by Well_RunPoseMode." }
 g_AreaModeHandlers = { addr = 0x801F4004, type = "Callback", size = 0x5C, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
 g_AreaAnswerScriptMessages = { addr = 0x801F4D64, type = "u16", size = 0x8, source = "4 message IDs indexed by the choice before the area step callbacks." }
+g_AreaCafeSlideSmallStepHandlers = { addr = 0x801F4DCC, type = "Callback", size = 0x8, source = "Step handlers dispatched by vars[1] for small slide oscillation in area068." }
+g_AreaCafeSlideSmallOffsets = { addr = 0x801F4DD4, type = "s8", size = 0x10, source = "Small oscillation offsets passed to AREA_SLIDE_ACTOR_STEP in area068." }
+g_AreaCafeSlideWideStepHandlers = { addr = 0x801F4DE4, type = "Callback", size = 0x8, source = "Step handlers dispatched by vars[1] for wide slide oscillation in area068." }
+g_AreaCafeSlideWideOffsets = { addr = 0x801F4DEC, type = "s8", size = 0x10, source = "Wide oscillation offsets passed to AREA_SLIDE_ACTOR_STEP in area068." }
 g_WellLowerTimer = { addr = 0x801F4DFC, type = "u8", size = 0x1, source = "frames left in the well minigame's bucket-lowering phase; the Triangle presses are counted until it runs out" }
 g_WellRaiseTimer = { addr = 0x801F4E00, type = "u8", size = 0x1, source = "frames left in the well minigame's bucket-raising phase; the X presses are counted until it runs out" }
 g_WellPressCount = { addr = 0x801F4E04, type = "u16", size = 0x2, source = "button presses counted so far in the current well minigame phase" }

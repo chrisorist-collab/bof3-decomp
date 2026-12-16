@@ -9,12 +9,12 @@
 /* The party position in 16.16 fixed point. */
 /* The scratchpad cell holding this mode's work pointer. */
 /* The payload's first words: the per-state handler pointers and its entry coordinate pairs. */
-extern Callback D_801F3718[];
-extern u8       D_801F372C[];
-extern Callback D_801F3738[];
+extern Callback g_AreaSample10DoorStepHandlers[];
+extern u8       g_AreaSample10DoorCells[];
+extern Callback g_AreaSample10GateStepHandlers[];
 
 /* The destination x and y byte pairs this pass indexes by the current x cell. */
-extern Cell2 D_801F3748[4];
+extern Cell2 g_AreaSample10GateTargets[4];
 /* The two step tables this pass indexes by the menu selection. */
 extern u8    D_801F3940[];
 extern u8    D_801F3941[];

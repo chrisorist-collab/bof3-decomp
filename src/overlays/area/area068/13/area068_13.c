@@ -8,7 +8,7 @@ u8 g_WellTimeLimits[WELL_TIME_LIMIT_COUNT] = {
 
 /* func_801F2C04 */
 MATCH static void Well_RunPoseMode(void) {
-    SYS_DISPATCH_BYTE(D_801F3FF4, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_WellPoseStepHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */
@@ -453,7 +453,7 @@ MATCH static void Area_ClaimPartySlot2Type4(void) {
 
 /* func_801F3B18 */
 MATCH void Area_RunSubStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4DCC, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE(g_AreaCafeSlideSmallStepHandlers, SELF(Actor)->vars[1]);
 }
 
 /* func_801F3B5C */
@@ -468,12 +468,12 @@ MATCH void Area_SlideStartSmall(void) {
 
 /* func_801F3B9C */
 MATCH void Area_SlideStepSmall(void) {
-    AREA_SLIDE_ACTOR_STEP(D_801F4DD4);
+    AREA_SLIDE_ACTOR_STEP(g_AreaCafeSlideSmallOffsets);
 }
 
 /* func_801F3C2C */
 MATCH static void Area_RunWideSlide(void) {
-    SYS_DISPATCH_BYTE(D_801F4DE4, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE(g_AreaCafeSlideWideStepHandlers, SELF(Actor)->vars[1]);
 }
 
 /* func_801F3C70 */
@@ -488,7 +488,7 @@ MATCH static void Area_SlideStartWide(void) {
 
 /* func_801F3CB0 */
 MATCH void Area_SlideStepWide(void) {
-    AREA_SLIDE_ACTOR_STEP(D_801F4DEC);
+    AREA_SLIDE_ACTOR_STEP(g_AreaCafeSlideWideOffsets);
 }
 
 /* Area_ClaimPartySlot1Type1 */
@@ -557,7 +557,8 @@ MATCH s32 Area_StartWellMasterEvent(void) {
     return 0;
 }
 
-Callback D_801F3FF4[] = {
+/* D_801F3FF4 */
+Callback g_WellPoseStepHandlers[] = {
     Well_PoseInitTimer,
     Well_PoseStartPullAnim,
     Well_PoseStartHoldAnim,
@@ -861,13 +862,17 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-Callback D_801F4DCC[2] = {Area_SlideStartSmall, Area_SlideStepSmall};
+/* D_801F4DCC */
+Callback g_AreaCafeSlideSmallStepHandlers[2] = {Area_SlideStartSmall, Area_SlideStepSmall};
 
-s8 D_801F4DD4[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
+/* D_801F4DD4 */
+s8 g_AreaCafeSlideSmallOffsets[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 
-Callback D_801F4DE4[2] = {Area_SlideStartWide, Area_SlideStepWide};
+/* D_801F4DE4 */
+Callback g_AreaCafeSlideWideStepHandlers[2] = {Area_SlideStartWide, Area_SlideStepWide};
 
-s8 D_801F4DEC[16] = {-2, 0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0};
+/* D_801F4DEC */
+s8 g_AreaCafeSlideWideOffsets[16] = {-2, 0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0};
 
 /* D_801F4DFC */
 u8 g_WellLowerTimer    ALIGNED(4) = 0;

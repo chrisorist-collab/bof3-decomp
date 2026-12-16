@@ -70,3 +70,10 @@ Area_FairyVillageDolphinStartRouteScript = { addr = 0x801F446C, type = "func", s
 Area_FairyVillageDisarmReturn = { addr = 0x801F44D8, type = "func", source = "Same body as the copies of Area_FairyVillageDisarmReturn in 11 images: Clears the return flag and plays area sound 12 on a cell." }
 Area_FairyVillageCheckEventCell = { addr = 0x801F4528, type = "func", source = "Same body as the copies of Area_FairyVillageCheckEventCell: true at cell (0x3F,0xE) facing up and starts the scene event." }
 Area_FairyVillageDolphinSetupScene = { addr = 0x801F4594, type = "func", source = "Configures the dolphin scene actor for script 0xD, sets scene event flag 149, and runs Scene_SetupParty(4)." }
+g_AreaFairyDolphinSpinModeHandlers = { addr = 0x801F45EC, type = "Callback", size = 0xC, source = "Mode handlers dispatched by the dolphin spin effect in area175." }
+g_AreaFairyDolphinFadeModeHandlers = { addr = 0x801F45F8, type = "Callback", size = 0x14, source = "Mode handlers dispatched by the dolphin fade effect in area175." }
+g_AreaFairyDolphinDiscModeHandlers = { addr = 0x801F460C, type = "Callback", size = 0x10, source = "Mode handlers dispatched by the dolphin disc effect in area175." }
+g_AreaFairyDolphinFloatOffsets = { addr = 0x801F5360, type = "s8", size = 0x10, source = "Oscillating float offsets indexed by g_FrameCount in area_dolphin." }
+g_AreaFairyDolphinShakeStepHandlers = { addr = 0x801F5370, type = "Callback", size = 0x8, source = "Step handlers dispatched by vars[1] for the dolphin shake effect." }
+g_AreaFairyDolphinShakeOffsets = { addr = 0x801F5378, type = "s8", size = 0x10, source = "Oscillating shake offsets indexed by actor counter in Area_FairyVillageDolphinShakeStep." }
+g_AreaFairyDolphinMessages = { addr = 0x801F5388, type = "s16", size = 0x8, source = "Message IDs started by Area_FairyVillageDolphinShowMessage." }

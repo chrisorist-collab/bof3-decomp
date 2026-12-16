@@ -13,7 +13,7 @@ MATCH static void Area_SpawnActorFromRecord(void) {
 
     slot = g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
     if (slot != GAME_NONE) {
-        Actor_SpawnFromRecord(D_801F4970);
+        Actor_SpawnFromRecord(g_AreaMomoTowerPuzzleActorSpawn);
     } else {
         g_ScriptState->cursor -= 2;
     }
@@ -246,7 +246,7 @@ MATCH void Area_PuzzleRun(void) {
                 held                         = *input;
                 g_ScratchPad.cells.halves[0] = held;
                 *input                       = held & 0xFFF;
-                *input |= D_801F4984[held >> 12] << 12;
+                *input |= g_AreaMomoTowerPuzzleDpadRemap[held >> 12] << 12;
             }
             Area_DrawMarkedCellQuads();
             break;
@@ -316,7 +316,8 @@ MATCH static s32 Area_IsPuzzleSolved(void) {
 
     for (row = 0; row < 4; row++) {
         for (column = 0; column < 4; column++) {
-            if ((Area_PuzzleTileLit((s16)(column + 0x94), (s16)(row + 0x20)) & BYTE_MASK) != D_801F4960[row][column]) {
+            if ((Area_PuzzleTileLit((s16)(column + 0x94), (s16)(row + 0x20)) & BYTE_MASK) !=
+                g_AreaMomoTowerPuzzleGrid[row][column]) {
                 return 0;
             }
         }
@@ -442,7 +443,7 @@ MATCH static void Area_PuzzleInitCells(void) {
     if (g_GameLastCellType == 4) {
         for (y = 0; y < 4; y++) {
             for (x = 0; x < 4; x++) {
-                if (D_801F4960[y][x] != 0) {
+                if (g_AreaMomoTowerPuzzleGrid[y][x] != 0) {
                     Area_CellSetPalette((s16)(x + 0x94), (s16)(y + 0x20));
                 }
             }
@@ -732,13 +733,16 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[8],
                        Area_PuzzleInitCells};
 
-u8 D_801F4960[4][4] = {
+/* D_801F4960 */
+u8 g_AreaMomoTowerPuzzleGrid[4][4] = {
     {1, 1, 1, 1},
     {1, 0, 1, 0},
     {1, 1, 0, 1},
     {1, 1, 1, 1}
 };
 
-u8 D_801F4970[20] = {11, 0, 204, 0, 1, 1, 0, 177, 0, 37, 4, 2, 0, 136, 255, 255, 9, 0, 0, 0};
+/* D_801F4970 */
+u8 g_AreaMomoTowerPuzzleActorSpawn[20] = {11, 0, 204, 0, 1, 1, 0, 177, 0, 37, 4, 2, 0, 136, 255, 255, 9, 0, 0, 0};
 
-u8 D_801F4984[16] = {0, 3, 6, 3, 12, 0, 6, 0, 9, 9, 0, 0, 12, 0, 0, 0};
+/* D_801F4984 */
+u8 g_AreaMomoTowerPuzzleDpadRemap[16] = {0, 3, 6, 3, 12, 0, 6, 0, 9, 9, 0, 0, 12, 0, 0, 0};

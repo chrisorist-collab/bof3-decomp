@@ -21,7 +21,7 @@ extern PartyMemberMessages g_PartyMemberMessages[7];
 /* D_801F4A80 */
 extern Callback            g_AreaSubStepHandlers[];
 /* The two-byte step table the falling path indexes. */
-extern s8                  D_801F4A88[];
+extern s8                  g_AreaChimeraShakeOffsets[];
 
 /* The image's step passes. */
 
@@ -32,7 +32,7 @@ extern s8                  D_801F4A88[];
 #define AREA_SPARK_LIFE_BASE 0x18
 #define AREA_SPARK_SHADE     0x48
 
-extern TriangleOffset D_801F4328[];
+extern TriangleOffset g_AreaChimeraChipTriangles[];
 
 /* The dropped sparks follow the sparks at AREA_WORK. */
 #define AREA_SPARK_ROW_COUNT 128

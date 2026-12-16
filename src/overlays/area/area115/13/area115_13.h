@@ -8,11 +8,11 @@
 #include "overlays/area/shared/world_cloud.h"
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
-extern WorldMapKey        D_801F4D7C[5];
+extern WorldMapKey        g_AreaDaunaWorldMapKeys[5];
 extern WorldMapPoint      D_801F4D90[];
-extern u16                D_801F4E90[5][16];
-extern FishingLocationRow D_801F4F30[2];
-extern u8                 D_801F4F3C[]; /* the "Manillo" text at +0x10 */
+extern u16                g_AreaDaunaWorldMapSpots[5][16];
+extern FishingLocationRow g_AreaDaunaWorldMapFishingLocations[2];
+extern u8                 g_AreaDaunaWorldMapManilloName[]; /* the "Manillo" text at +0x10 */
 extern Callback           g_AreaCellTypeStepHandlers[5];
 /* D_801F4F5C */
 extern Callback           g_AreaModeHandlers[2];

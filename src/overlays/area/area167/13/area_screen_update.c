@@ -10,5 +10,5 @@
 
 /* func_801F31BC */
 MATCH void Area_Update(void) {
-    AREA_UPDATE_TERRAIN_PAIR(D_801F4A9C, (void)0);
+    AREA_UPDATE_TERRAIN_PAIR(g_AreaMyriaWorkersTerrainScales, (void)0);
 }

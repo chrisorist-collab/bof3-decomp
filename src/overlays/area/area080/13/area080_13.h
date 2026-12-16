@@ -43,10 +43,10 @@ ASSERT_SIZE(AreaSparkSlot, 0x60);
 #define g_AreaSparks          MEM_PTR(AreaSparkSlot, AREA_WORK + sizeof(AreaRing))
 
 /* D_80146954 declared in sys/actor.h. */
-extern Callback       D_801F3DAC[];
-extern CVECTOR        D_801F3DC4[];
+extern Callback       g_AreaContestGarrRingModeHandlers[];
+extern CVECTOR        g_AreaContestGarrSparkColors[];
 extern u16            g_AreaAnswerScriptMessages[2];
-extern u16            D_801F4498[];
+extern u16            g_AreaContestGarrChoiceMessages[];
 extern u16            D_801F449C[];
 extern AreaRing*      D_801F44A0;
 extern AreaSparkSlot* D_801F44A4;

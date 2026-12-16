@@ -13,23 +13,23 @@
 
 /* The game mode the trigger records of this payload match. */
 /* The payload includes per-state handler tables. */
-extern u8       D_801F4A68[];
-extern Callback D_801F4A88[];
-extern Callback D_801F4AA0[];
-extern Callback D_801F4AB0[];
+extern u8       g_AreaMyriaWorkersLiftSpawns[];
+extern Callback g_AreaMyriaWorkersLiftStepHandlers[];
+extern Callback g_AreaMyriaWorkersCueLiftStepHandlers[];
+extern Callback g_AreaMyriaWorkersCueFlagStepHandlers[];
 /* The effect's restart y and bottom y for each side. */
-extern RangeU8  D_801F4AC4[2];
+extern RangeU8  g_AreaMyriaWorkersDoorYBounds[2];
 /* Trigger records at the tail of the payload: two match bytes, a mode nibble and a flag bit. */
-extern u8       D_801F68B4[];
+extern u8       g_AreaMyriaWorkersSwitchTriggers[];
 
-#define AREA167_ENTRY_TABLE(type, offset, index) AREA_PAYLOAD_FIELD(D_801F4A68, type, offset, index)
+#define AREA167_ENTRY_TABLE(type, offset, index) AREA_PAYLOAD_FIELD(g_AreaMyriaWorkersLiftSpawns, type, offset, index)
 
 /* The per-sprite-row screen scale of the quad's far edge: a signed byte a row. */
 enum {
     AREA_ROW_SCALE_BYTES = 4
 };
 
-extern u8 D_801F4A9C[AREA_ROW_SCALE_BYTES];
+extern u8 g_AreaMyriaWorkersTerrainScales[AREA_ROW_SCALE_BYTES];
 
 /* Clear the message request; when the selection is idle, hand the scene to its script with result 0x60. */
 #define AREA167_START_SCRIPT_ON_IDLE()      \

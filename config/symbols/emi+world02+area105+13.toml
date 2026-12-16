@@ -12,4 +12,9 @@ Area_TideCheckBlockedStep = { addr = 0x801F3210, type = "func", source = "Before
 Area_TideInitEntryFlag = { addr = 0x801F32B0, type = "func", source = "When entering from AREA_ID_RHAPALA_WORLD_MAP, sets flag 79 on cell type 0 or clears it on cell type 1." }
 g_AreaStepHandlers = { addr = 0x801F3320, type = "Callback", size = 0x10, source = "routine table dispatched by Area_RunStep (Step byte)" }
 g_Area105CellRows = { addr = 0x801F3330, type = "Area105CellRow", size = 0xC, alias = true, source = "D_801F3320 + 0x10: the three cell rows func_801F2D9C draws, x, y, width and height in cells." }
+g_AreaTidalCavesOutsideSetupStream = { addr = 0x801F3330, type = "u8", size = 0x94, source = "Exit, setup, and script bytecode backing g_AreaLoad in Tidal Caves Outside." }
+g_AreaTidalCavesOutsideScripts = { addr = 0x801F33C4, type = "u8*", size = 0x4, source = "g_AreaLoad.scripts pointer slice for Tidal Caves Outside." }
+g_AreaTidalCavesOutsideScripts14Stream = { addr = 0x801F33C8, type = "u8", size = 0x8, source = "Script bytecode backing g_AreaTidalCavesOutsideScripts14 in Tidal Caves Outside." }
+g_AreaTidalCavesOutsideScripts14 = { addr = 0x801F33D0, type = "u8*", size = 0x8, source = "g_AreaLoad.scripts_14 and actor_indices pointers for Tidal Caves Outside." }
+g_AreaTidalCavesOutsideSetupChain = { addr = 0x801F33D8, type = "u8", size = 0x4C, source = "Setup script bytecode backing g_AreaSetupLists in Tidal Caves Outside." }
 g_AreaLoad = { addr = 0x801F342C, type = "AreaLoad", size = 0x44, source = "Area program header." }

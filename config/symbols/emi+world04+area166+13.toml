@@ -13,3 +13,7 @@ Area_ActorAdvanceTimer = { addr = 0x801F3568, type = "func", source = "Adds 1 to
 Area_SampleGateClose = { addr = 0x801F35B8, type = "func", source = "Raises screen_y by 16 per frame to close the sample room gate, playing area SE 1 once closed." }
 UI_MessageClearRequest = { addr = 0x801F3634, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_SELECTION." }
 Area_AnswerSampleConfirm = { addr = 0x801F3674, type = "func", source = "Answer callback selecting inn or pair response via AREA_ANSWER_INN_OR_PICK_PAIR." }
+g_AreaSample10DoorStepHandlers = { addr = 0x801F3718, type = "Callback", size = 0x14, source = "Step handlers dispatched by Area_Update in area166." }
+g_AreaSample10DoorCells = { addr = 0x801F372C, type = "u8", size = 0xC, source = "Door cell coordinates passed to AREA_START_WORK_AT_ENTRY_CELL_BODY in area166." }
+g_AreaSample10GateStepHandlers = { addr = 0x801F3738, type = "Callback", size = 0x10, source = "Gate step handlers dispatched by Area_FloorQuadUpdate in area166." }
+g_AreaSample10GateTargets = { addr = 0x801F3748, type = "Cell2", size = 0x8, source = "Gate destination cell coordinates indexed by Area_FloorQuadUpdate in area166." }
