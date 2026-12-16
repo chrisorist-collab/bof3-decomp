@@ -78,7 +78,7 @@ MATCH static void Boss_EndBattle(void) {
 
 /* func_800C1AA8 */
 MATCH void Boss_RunStrikeEffect(void) {
-    Callback steps[4];
+    Callback steps[BOSS051_STRIKE_EFFECT_STEP_COUNT];
 
     memcpy(steps, g_BossStrikeEffectStepHandlers, sizeof(steps));
     steps[SELF(PartyMember)->header.mode]();
@@ -158,19 +158,22 @@ MATCH void Boss_EndStrikeEffect(void) {
 }
 
 /* D_800C1DB0 */
-u8       g_BossEnemyScript[12]  = {0x00, 0x00, 0x01, 0x01, 0x03, 0x03, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00};
+u8       g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]  = {0x00, 0x00, 0x01, 0x01, 0x03, 0x03,
+                                                        0x01, 0x01, 0x00, 0x00, 0x00, 0x00};
 /* D_800C1DBC */
-u16      g_BossEnemyActions[4]  = {0x0601, 0x0600, 0x0602, 0xFFFF};
+u16      g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT] = {0x0601, 0x0600, 0x0602, 0xFFFF};
 /* D_800C1DC4 */
-Callback g_BossModeHandlers[12] = {Boss_SetEnemyScript,       Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_EndStrikeHit,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  Battle_EnemyReact};
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
+    Boss_SetEnemyScript,       Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
+    Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_EndStrikeHit,
+    Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
+    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  Battle_EnemyReact};
 
 /* Shared code, placed here for link order. */
 #include "shared/Effect_StartPlaying.inc.c"
 
 /* D_800C1DF4 */
-Callback g_BossStepHandlers[2]            = {Boss_SpawnStrikeEffect, Boss_StrikeStepIdle1};
+Callback g_BossStepHandlers[BOSS_STEP_COUNT]                   = {Boss_SpawnStrikeEffect, Boss_StrikeStepIdle1};
 /* D_800C1DFC */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_EnemyScriptIdle1, Boss_EnemyScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_EnemyScriptIdle1,
+                                                                  Boss_EnemyScriptIdle2};

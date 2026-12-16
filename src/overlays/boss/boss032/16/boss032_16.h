@@ -8,8 +8,8 @@
 /* The scratchpad work area is a PartyMember record in this image. */
 
 /* D_800C1C2C */
-extern u8  g_BossEnemyScript[];
+extern u8  g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT];
 /* D_800C1C38 */
-extern u16 g_BossEnemyActions[];
+extern u16 g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT];
 
 #endif

@@ -240,57 +240,67 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* D_800C217C */
-u8 g_BossGaryScripts[12] = {0x19, 0x99, 0x1A, 0x9A, 0x1B, 0x9B, 0x1A, 0x9A, 0x19, 0x99, 0x00, 0x00};
+u8 g_BossGaryScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x19, 0x99, 0x1A, 0x9A, 0x1B, 0x9B,
+                                                 0x1A, 0x9A, 0x19, 0x99, 0x00, 0x00};
 
 /* D_800C2188 */
-u8 g_BossGaryCharredScripts[12] = {0x01, 0x81, 0x01, 0x81, 0x01, 0x81, 0x01, 0x81, 0x01, 0x81, 0x00, 0x00};
+u8 g_BossGaryCharredScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x01, 0x81, 0x01, 0x81, 0x01, 0x81,
+                                                        0x01, 0x81, 0x01, 0x81, 0x00, 0x00};
 
 /* D_800C2194 */
-u8 g_BossMoguScripts[12] = {0x14, 0x94, 0x15, 0x95, 0x16, 0x96, 0x15, 0x95, 0x14, 0x94, 0x00, 0x00};
+u8 g_BossMoguScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x14, 0x94, 0x15, 0x95, 0x16, 0x96,
+                                                 0x15, 0x95, 0x14, 0x94, 0x00, 0x00};
 
 /* D_800C21A0 */
-u8 g_BossMoguCharredScripts[12] = {0x00, 0x80, 0x00, 0x80, 0x00, 0x80, 0x00, 0x80, 0x00, 0x80, 0x00, 0x00};
+u8 g_BossMoguCharredScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x00, 0x80, 0x00, 0x80, 0x00, 0x80,
+                                                        0x00, 0x80, 0x00, 0x80, 0x00, 0x00};
 
 /* D_800C21AC */
-u16 g_BossGarySoundIds[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossGarySoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C21B4 */
-u16 g_BossMoguSoundIds[4] = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossMoguSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C21BC */
-Callback g_BossModeHandlers[12] = {Boss_InitGaryScript,
-                                   Battle_EnemyDoNothing,
-                                   Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,
-                                   Battle_EnemyModeStartAction,
-                                   Battle_EnemyUpdateStrike,
-                                   Boss_RunStep,
-                                   Battle_EnemyUpdateCast,
-                                   Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep,
-                                   Battle_EnemyDoNothing,
-                                   Boss_RunGaryCollapse};
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitGaryScript,
+                                                        Battle_EnemyDoNothing,
+                                                        Battle_EnemyRequestStance,
+                                                        Battle_EnemyUpdateIdle,
+                                                        Battle_EnemyModeStartAction,
+                                                        Battle_EnemyUpdateStrike,
+                                                        Boss_RunStep,
+                                                        Battle_EnemyUpdateCast,
+                                                        Battle_EnemyUpdateAction,
+                                                        Battle_EnemyRunEscapeStep,
+                                                        Battle_EnemyDoNothing,
+                                                        Boss_RunGaryCollapse};
 
 /* D_800C21EC */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                  Battle_EnemyUpdateRecoil, Boss_EndGaryDefeat,       Battle_EnemyRunHPChange};
+Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
+                                                Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
+                                                Boss_EndGaryDefeat,     Battle_EnemyRunHPChange};
 
 /* D_800C2204 */
-Callback g_BossGaryCollapseStepHandlers[3] = {Boss_StartCharCollapse, Boss_DropCharredBody, Boss_StepScriptAnimation};
+Callback g_BossGaryCollapseStepHandlers[BOSS_SUB_STEP_COUNT] = {Boss_StartCharCollapse, Boss_DropCharredBody,
+                                                                Boss_StepScriptAnimation};
 /* D_800C2210 */
-Callback g_BossGaryScriptHandlers[3]       = {Boss_DoNothing, Boss_GaryScriptIdle1, Boss_GaryScriptIdle2};
+Callback g_BossGaryScriptHandlers[BOSS_SCRIPT_MODE_COUNT]    = {Boss_DoNothing, Boss_GaryScriptIdle1,
+                                                                Boss_GaryScriptIdle2};
 
 /* D_800C221C */
-Callback g_BossMoguModeHandlers[12] = {
+Callback g_BossMoguModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitMoguScript,         Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunMoguHitStep,       Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Boss_RunMoguCollapse};
 
 /* D_800C224C */
-Callback g_BossMoguHitStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                         Battle_EnemyUpdateRecoil, Boss_EndMoguDefeat,       Battle_EnemyRunHPChange};
+Callback g_BossMoguHitStepHandlers[BOSS_HIT_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
+                                                           Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
+                                                           Boss_EndMoguDefeat,     Battle_EnemyRunHPChange};
 
 /* D_800C2264 */
-Callback g_BossMoguCollapseStepHandlers[3] = {Boss_StartCharTimer, Boss_DropMoguBody, Boss_LoopMoguAnim};
+Callback g_BossMoguCollapseStepHandlers[BOSS_SUB_STEP_COUNT] = {Boss_StartCharTimer, Boss_DropMoguBody,
+                                                                Boss_LoopMoguAnim};
 /* D_800C2270 */
-Callback g_BossMoguScriptHandlers[3]       = {Boss_MoguScriptIdle0, Boss_MoguScriptIdle1, Boss_MoguScriptIdle2};
+Callback g_BossMoguScriptHandlers[BOSS_SCRIPT_MODE_COUNT]    = {Boss_MoguScriptIdle0, Boss_MoguScriptIdle1,
+                                                                Boss_MoguScriptIdle2};

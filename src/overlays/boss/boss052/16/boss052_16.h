@@ -5,10 +5,10 @@
 
 #include "overlays/boss/boss.h"
 
-extern u8       g_BossEnemyScript[];
-extern u16      g_BossEnemyActions[];
+extern u8       g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT];
+extern u16      g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT];
 /* D_800C1FA4 */
-extern Callback g_BossCastOverlayModeHandlers[];
+extern Callback g_BossCastOverlayModeHandlers[BOSS_SINGLE_STEP_COUNT];
 
 void Boss_InitCastOverlay(void);
 void Boss_ResetEffect(void);

@@ -128,25 +128,28 @@ MATCH static void Boss_EndSample6Battle(void) {
 }
 
 /* D_800C1C10 */
-u8 g_BossEnemyScript[12] = {0x00, 0x00, 0x01, 0x01, 0x02, 0x02, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00};
+u8 g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT] = {0x00, 0x00, 0x01, 0x01, 0x02, 0x02,
+                                                 0x03, 0x03, 0x00, 0x00, 0x00, 0x00};
 
 /* D_800C1C1C */
-u16 g_BossEnemyActions[4] = {0x0600, 0x0602, 0x0601, 0xFFFF};
+u16 g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT] = {0x0600, 0x0602, 0x0601, 0xFFFF};
 
 /* D_800C1C24 */
-Callback g_BossModeHandlers[12] = {Boss_InitAmmoniteScript,   Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
+    Boss_InitAmmoniteScript,     Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1C54 */
-Callback g_BossAmmoniteScriptHandlers[3] = {Boss_DoNothing, Boss_AmmoniteScriptIdle1, Boss_AmmoniteScriptIdle2};
+Callback g_BossAmmoniteScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_AmmoniteScriptIdle1,
+                                                                 Boss_AmmoniteScriptIdle2};
 
 /* D_800C1C60 */
-Callback g_BossSample6ModeHandlers[12] = {
+Callback g_BossSample6ModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitSample6Script,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1C90 */
-Callback g_BossSample6ScriptHandlers[3] = {Boss_Sample6ScriptIdle0, Boss_Sample6ScriptIdle1, Boss_Sample6ScriptIdle2};
+Callback g_BossSample6ScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_Sample6ScriptIdle0, Boss_Sample6ScriptIdle1,
+                                                                Boss_Sample6ScriptIdle2};

@@ -3,13 +3,16 @@
 
 /* The boss/boss004/13 overlay: one unit per object of the retail link (docs/units.md). */
 
+#define BOSS_STEP_COUNT BOSS_SUB_STEP_COUNT
 #include "overlays/boss/boss.h"
+
+#define BOSS004_RODATA_PAD_BYTES 4
 
 /* The scratchpad work area is a PartyMember record in this image. */
 
 extern u8  g_BossCharredScripts[BOSS_ENEMY_SCRIPT_COUNT];
-extern u16 g_BossEnemyActions[];
-extern u8  g_BossEnemyScript[];
+extern u16 g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT];
+extern u8  g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT];
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss004+13.toml. */
 

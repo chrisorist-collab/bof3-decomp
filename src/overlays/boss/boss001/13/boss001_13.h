@@ -8,29 +8,29 @@
 /* The scratchpad work area is a PartyMember record in this image. */
 
 /* D_800C217C */
-extern u8       g_BossGaryScripts[];
+extern u8       g_BossGaryScripts[BOSS_ENEMY_SCRIPT_COUNT];
 /* D_800C2188 */
-extern u8       g_BossGaryCharredScripts[];
+extern u8       g_BossGaryCharredScripts[BOSS_ENEMY_SCRIPT_COUNT];
 /* D_800C2194 */
-extern u8       g_BossMoguScripts[];
+extern u8       g_BossMoguScripts[BOSS_ENEMY_SCRIPT_COUNT];
 /* D_800C21A0 */
-extern u8       g_BossMoguCharredScripts[];
+extern u8       g_BossMoguCharredScripts[BOSS_ENEMY_SCRIPT_COUNT];
 /* D_800C21AC */
-extern u16      g_BossGarySoundIds[];
+extern u16      g_BossGarySoundIds[BOSS_ENEMY_SOUND_COUNT];
 /* D_800C21B4 */
-extern u16      g_BossMoguSoundIds[];
+extern u16      g_BossMoguSoundIds[BOSS_ENEMY_SOUND_COUNT];
 /* D_800C2204 */
-extern Callback g_BossGaryCollapseStepHandlers[];
+extern Callback g_BossGaryCollapseStepHandlers[BOSS_SUB_STEP_COUNT];
 /* D_800C2210 */
-extern Callback g_BossGaryScriptHandlers[];
+extern Callback g_BossGaryScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
 /* D_800C221C */
-extern Callback g_BossMoguModeHandlers[];
+extern Callback g_BossMoguModeHandlers[BATTLE_ENEMY_MODE_COUNT];
 /* D_800C224C */
-extern Callback g_BossMoguHitStepHandlers[];
+extern Callback g_BossMoguHitStepHandlers[BOSS_HIT_STEP_COUNT];
 /* D_800C2264 */
-extern Callback g_BossMoguCollapseStepHandlers[];
+extern Callback g_BossMoguCollapseStepHandlers[BOSS_SUB_STEP_COUNT];
 /* D_800C2270 */
-extern Callback g_BossMoguScriptHandlers[];
+extern Callback g_BossMoguScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
 /* Battle RAM cell cleared by the mode start; the block around it belongs to include/battle/records.h, which does not name this halfword yet. */
 /* D_801EB630 */
 

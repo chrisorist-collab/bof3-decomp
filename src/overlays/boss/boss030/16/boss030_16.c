@@ -86,32 +86,35 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 #include "overlays/boss/shared/Boss_EndBattleSet2.inc.c"
 
 /* D_800C1AB4 */
-u8 g_BossEnemyScript[12] = {0x05, 0x85, 0x03, 0x83, 0x04, 0x84, 0x02, 0x82, 0x00, 0x80, 0x00, 0x00};
+u8 g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT] = {0x05, 0x85, 0x03, 0x83, 0x04, 0x84,
+                                                 0x02, 0x82, 0x00, 0x80, 0x00, 0x00};
 
 /* D_800C1AC0 */
-u8 g_BossScyllaCharybdisScripts[12] = {0x80, 0x00, 0x82, 0x02, 0x83, 0x03, 0x82, 0x02, 0x80, 0x00, 0x00, 0x00};
+u8 g_BossScyllaCharybdisScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x80, 0x00, 0x82, 0x02, 0x83, 0x03,
+                                                            0x82, 0x02, 0x80, 0x00, 0x00, 0x00};
 
 /* D_800C1ACC */
-u16 g_BossEnemyActions[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1AD4 */
-u16 g_BossScyllaCharybdisSoundIds[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossScyllaCharybdisSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1ADC */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
+    Boss_InitEnemyScript,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1B0C */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_GisshanScriptIdle1, Boss_GisshanScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_GisshanScriptIdle1,
+                                                                  Boss_GisshanScriptIdle2};
 
 /* D_800C1B18 */
-Callback g_BossScyllaCharybdisModeHandlers[12] = {
+Callback g_BossScyllaCharybdisModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitScyllaCharybdisScript, Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction,    Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,       Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1B48 */
-Callback g_BossScyllaCharybdisScriptHandlers[3] = {Boss_ScyllaCharybdisScriptIdle0, Boss_ScyllaCharybdisScriptIdle1,
-                                                   Boss_ScyllaCharybdisScriptIdle2};
+Callback g_BossScyllaCharybdisScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {
+    Boss_ScyllaCharybdisScriptIdle0, Boss_ScyllaCharybdisScriptIdle1, Boss_ScyllaCharybdisScriptIdle2};

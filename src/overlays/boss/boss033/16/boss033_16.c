@@ -361,29 +361,32 @@ MATCH static void Boss_InitAfterimage(void) {
 }
 
 /* D_800C2744 */
-BossEnemyScriptByte g_BossEnemyScript[12] = {0x80, 0x00, 0x86, 0x06, 0x81, 0x01, 0x86, 0x06, 0x80, 0x00, 0x00, 0x00};
+BossEnemyScriptByte g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]     = {0x80, 0x00, 0x86, 0x06, 0x81, 0x01,
+                                                                      0x86, 0x06, 0x80, 0x00, 0x00, 0x00};
 /* D_800C2750 */
-u16                 g_BossEnemyActions[6] = {0x0602, 0x0605, 0x0600, 0x0601, 0x0604, 0};
+u16                 g_BossEnemyActions[BOSS033_ENEMY_ACTION_COUNT] = {0x0602, 0x0605, 0x0600, 0x0601, 0x0604, 0};
 /* D_800C275C */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_DoNothing,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  Battle_EnemyReact};
+Callback            g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT]    = {
+    Boss_InitEnemyScript,      Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
+    Battle_EnemyUpdateIdle,    Boss_RunStep,           Boss_DoNothing,
+    Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast, Battle_EnemyUpdateAction,
+    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  Battle_EnemyReact};
 
 /* Shared code, placed here for link order. */
 #include "shared/Effect_ShakeScreen.inc.c"
 
 /* D_800C278C */
-Callback g_BossStepHandlers[3]            = {Boss_SpawnDiveEffect, Boss_PlayDiveSounds, Boss_EndDiveAttack};
+Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Boss_SpawnDiveEffect, Boss_PlayDiveSounds, Boss_EndDiveAttack};
 /* D_800C2798 */
-Callback g_BossRetreatStepHandlers[2]     = {Boss_StartFleeAnim, Boss_EndFleeAnim};
+Callback g_BossRetreatStepHandlers[BOSS_PAIR_STEP_COUNT]       = {Boss_StartFleeAnim, Boss_EndFleeAnim};
 /* D_800C27A0 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_TriggerRetreat, Boss_CheckRetreatHP, Boss_EnemyScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_TriggerRetreat, Boss_CheckRetreatHP,
+                                                                  Boss_EnemyScriptIdle2};
 /* D_800C27AC */
-Callback g_BossDiveEffectModeHandlers[2]  = {Boss_UpdateDiveEffect, Boss_UpdateAfterimage};
+Callback g_BossDiveEffectModeHandlers[BOSS_PAIR_STEP_COUNT]    = {Boss_UpdateDiveEffect, Boss_UpdateAfterimage};
 /* D_800C27B4 */
-Callback g_BossDiveStepHandlers[7]        = {Boss_InitDiveEffect, Boss_WaitDiveWindup,  Boss_AscendDiveEffect,
-                                             Boss_StepDiveCharge, Boss_StartDiveReturn, Boss_ArcDiveReturn,
-                                             Boss_EndDiveEffect};
+Callback g_BossDiveStepHandlers[BOSS033_DIVE_STEP_COUNT]       = {
+    Boss_InitDiveEffect,  Boss_WaitDiveWindup, Boss_AscendDiveEffect, Boss_StepDiveCharge,
+    Boss_StartDiveReturn, Boss_ArcDiveReturn,  Boss_EndDiveEffect};
 /* D_800C27D0 */
-Callback g_BossAfterimageStepHandlers[2]  = {Boss_InitAfterimage, Effect_ShakeScreen};
+Callback g_BossAfterimageStepHandlers[BOSS_PAIR_STEP_COUNT] = {Boss_InitAfterimage, Effect_ShakeScreen};

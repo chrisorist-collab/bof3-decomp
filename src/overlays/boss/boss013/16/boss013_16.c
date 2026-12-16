@@ -379,55 +379,63 @@ MATCH static void Boss_EndRescueBattle(void) {
 }
 
 /* D_800C25D8 */
-u8 g_BossBalioScripts[12] = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82, 0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
+u8 g_BossBalioScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82,
+                                                  0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
 
 /* D_800C25E4 */
-u8 g_BossSunderScripts[12] = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82, 0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
+u8 g_BossSunderScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82,
+                                                   0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
 
 /* D_800C25F0 */
-u8 g_BossNinaCaptiveScripts[12] = {0x05, 0x85, 0x01, 0x81, 0x05, 0x05, 0x01, 0x81, 0x05, 0x85, 0x00, 0x00};
+u8 g_BossNinaCaptiveScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x05, 0x85, 0x01, 0x81, 0x05, 0x05,
+                                                        0x01, 0x81, 0x05, 0x85, 0x00, 0x00};
 
 /* D_800C25FC */
-u8 g_BossNinaRevealedScripts[12] = {0x05, 0x05, 0x0D, 0x0D, 0x11, 0x11, 0x01, 0x01, 0x05, 0x05, 0x00, 0x00};
+u8 g_BossNinaRevealedScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x05, 0x05, 0x0D, 0x0D, 0x11, 0x11,
+                                                         0x01, 0x01, 0x05, 0x05, 0x00, 0x00};
 
 /* D_800C2608 */
-u16 g_BossBalioSoundIds[4] = {0x0600, 0x0600, 0x0602, 0xFFFF};
+u16 g_BossBalioSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0x0600, 0x0602, 0xFFFF};
 
 /* D_800C2610 */
-u16 g_BossSunderSoundIds[4] = {0x0600, 0x0600, 0x0603, 0xFFFF};
+u16 g_BossSunderSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0x0600, 0x0603, 0xFFFF};
 
 /* D_800C2618 */
-u16 g_BossNinaSoundIds[4] = {0x0601, 0x0601, 0x0400, 0xFFFF};
+u16 g_BossNinaSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0601, 0x0601, 0x0400, 0xFFFF};
 
 /* D_800C2620 */
-Callback g_BossModeHandlers[12] = {Boss_InitBalioScript,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
+    Boss_InitBalioScript,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2650 */
-Callback g_BossBalioScriptHandlers[3] = {Boss_SpeakBalioLines, Boss_KeepBalioAlive, Boss_DoNothing};
+Callback g_BossBalioScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_SpeakBalioLines, Boss_KeepBalioAlive,
+                                                              Boss_DoNothing};
 
 /* D_800C265C */
-Callback g_BossSunderModeHandlers[12] = {
+Callback g_BossSunderModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitSunderScript,       Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C268C */
-Callback g_BossSunderScriptHandlers[3] = {Boss_SpeakSunderLines, Boss_ClampSunderHP, Boss_SunderScriptIdle2};
+Callback g_BossSunderScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_SpeakSunderLines, Boss_ClampSunderHP,
+                                                               Boss_SunderScriptIdle2};
 
 /* D_800C2698 */
-Callback g_BossNinaModeHandlers[12] = {Boss_InitNinaScript,    Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
-                                       Battle_EnemyUpdateIdle, Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                       Battle_EnemyUpdateHit,  Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                       Boss_RunNinaFleeStep,   Battle_EnemyDoNothing,       Battle_EnemyReact};
+Callback g_BossNinaModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
+    Boss_InitNinaScript,         Battle_EnemyDoNothing,    Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike, Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
+    Battle_EnemyUpdateAction,    Boss_RunNinaFleeStep,     Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C26C8 */
-Callback g_BossNinaFleeStepHandlers[3] = {Boss_StartNinaFlee, Boss_MoveNinaFlee, Battle_EnemyEndEscape};
+Callback g_BossNinaFleeStepHandlers[BOSS_SUB_STEP_COUNT] = {Boss_StartNinaFlee, Boss_MoveNinaFlee,
+                                                            Battle_EnemyEndEscape};
 
 /* D_800C26D4 */
-Callback g_BossNinaScriptHandlers[3] = {Boss_UpdateNinaTurn, Boss_RevealNinaSprite, Boss_NinaScriptIdle2};
+Callback g_BossNinaScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_UpdateNinaTurn, Boss_RevealNinaSprite,
+                                                             Boss_NinaScriptIdle2};
 
 /* D_800C26E0 */
 u8 g_BossNinaEscapeTurns = 0x00;

@@ -4,15 +4,19 @@
 /* The boss/boss055/16 overlay: one file per split function
  * and its data. Only this image includes the file. */
 
+#define BOSS_STEP_COUNT BOSS_PAIR_STEP_COUNT
 #include "overlays/boss/boss.h"
+
+#define BOSS055_SCRIPT_ID_COUNT   10
+#define BOSS055_EFFECT_MODE_COUNT 7
 #include "overlays/battle/battle.h"
 
 /* The scratchpad work area is a PartyMember record in this image. */
 
 /* The ten script ids a phase starts, picked by g_Battle.work. */
 typedef union Boss055ScriptIds {
-    s8 id[10];
-    u8 byte[10];
+    s8 id[BOSS055_SCRIPT_ID_COUNT];
+    u8 byte[BOSS055_SCRIPT_ID_COUNT];
 } Boss055ScriptIds;
 
 ASSERT_SIZE(Boss055ScriptIds, 10);
@@ -40,12 +44,12 @@ extern u8               g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT];
 extern u16              g_BossSoundAndPaletteWords[BOSS055_SOUND_PALETTE_WORD_COUNT];
 extern u8*              g_BossPaletteAnimFrames[BOSS055_PALETTE_ANIM_FRAME_COUNT];
 /* D_800C35A4 */
-extern Callback         g_BossStrikeSubStepHandlers[];
+extern Callback         g_BossStrikeSubStepHandlers[BOSS_PAIR_STEP_COUNT];
 extern Callback         g_BossStrikeStepHandlers[BOSS055_STRIKE_STEP_COUNT];
 extern Callback         g_BossCastStepHandlers[BOSS055_CAST_STEP_COUNT];
 extern Callback         g_BossMagicStepHandlers[BOSS055_MAGIC_STEP_COUNT];
 /* D_800C35F8 */
-extern Callback         g_BossEffectModeHandlers[];
+extern Callback         g_BossEffectModeHandlers[BOSS055_EFFECT_MODE_COUNT];
 /* D_801EB630 */
 
 u8 Battle_IsEnemyBlocked(void);

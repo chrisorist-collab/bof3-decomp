@@ -66,14 +66,15 @@ u16      g_BossType3SoundIds[BOSS_ENEMY_ACTION_COUNT]       = {0x0600, 0xFFFF, 0
 u16      g_BossType4SoundIds[BOSS_ENEMY_ACTION_COUNT]       = {0x0601, 0xFFFF, 0xFFFF, 0xFFFF};
 /* D_800C1A68 */
 u16      g_BossDefaultSoundIds[BOSS_ENEMY_ACTION_COUNT]     = {0x0602, 0xFFFF, 0xFFFF, 0xFFFF};
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT]        = {
+    Boss_InitEnemyScript,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_ChooseBattleEndingSet3.inc.c"
 
 #include "overlays/boss/shared/Boss_EndBattleSet2.inc.c"
 
 /* D_800C1AA0 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_EnemyScriptIdle1, Boss_EnemyScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_EnemyScriptIdle1,
+                                                                  Boss_EnemyScriptIdle2};

@@ -4,35 +4,38 @@
 /* The boss/boss025/13 overlay. */
 
 #include "overlays/boss/boss.h"
+
+#define BOSS025_TURNS_LEFT_TEXT_BYTES  12
+#define BOSS025_TURN_COUNTER_FMT_BYTES 4
 #include "platform/platform.h"
 
 /* The scratchpad work area is a PartyMember record in this image. */
 
-extern const u8 g_BossBeydTurnCounterFormat[];
-extern u8       g_BossBeydEnemyScript[];
+extern const u8 g_BossBeydTurnCounterFormat[BOSS025_TURN_COUNTER_FMT_BYTES];
+extern u8       g_BossBeydEnemyScript[BOSS_ENEMY_SCRIPT_COUNT];
 /* D_800C3180 */
-extern u8       g_BossZigScripts[];
-extern u16      g_BossBeydEnemyActions[];
+extern u8       g_BossZigScripts[BOSS_ENEMY_SCRIPT_COUNT];
+extern u16      g_BossBeydEnemyActions[BOSS_ENEMY_ACTION_COUNT];
 /* D_800C3194 */
-extern u16      g_BossZigSoundIds[];
-extern Callback g_BossBeydEnemyScriptModeHandlers[];
+extern u16      g_BossZigSoundIds[BOSS_ENEMY_SOUND_COUNT];
+extern Callback g_BossBeydEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT];
 /* D_800C31F0 */
-extern Callback g_BossBeydDuelModeHandlers[];
+extern Callback g_BossBeydDuelModeHandlers[BATTLE_ENEMY_MODE_COUNT];
 /* D_800C3220 */
-extern Callback g_BossBeydDuelHitStepHandlers[];
+extern Callback g_BossBeydDuelHitStepHandlers[BOSS_HIT_STEP_COUNT];
 /* D_800C3238 */
-extern Callback g_BossBeydDuelScriptHandlers[];
+extern Callback g_BossBeydDuelScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
 /* D_800C3244 */
-extern Callback g_BossZigModeHandlers[];
+extern Callback g_BossZigModeHandlers[BATTLE_ENEMY_MODE_COUNT];
 /* D_800C3274 */
-extern Callback g_BossZigStrikeStepHandlers[];
-extern Callback g_BossZigHitStepHandlers[];
+extern Callback g_BossZigStrikeStepHandlers[BOSS_PAIR_STEP_COUNT];
+extern Callback g_BossZigHitStepHandlers[BOSS_HIT_STEP_COUNT];
 /* D_800C3294 */
-extern Callback g_BossZigScriptHandlers[];
+extern Callback g_BossZigScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
 /* D_800C32A0 */
-extern Callback g_BossTurnCounterModeHandlers[];
+extern Callback g_BossTurnCounterModeHandlers[BOSS_PAIR_STEP_COUNT];
 /* D_800C32A8 */
-extern u8       g_BossTurnsLeftText[];
+extern u8       g_BossTurnsLeftText[BOSS025_TURNS_LEFT_TEXT_BYTES];
 extern u8       g_BossSavedTrainingHP;
 extern u8       g_BossSavedTrainingAP;
 /* The word at g_Battle.scroll_dir: its bytes are the scroll direction, g_Battle.boss_flags, D_801462EE and g_Battle.selection_latch. Boss_ZigPickEnemyScript tests the boss flag bits 3 and 5 together through it. */

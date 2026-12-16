@@ -9,7 +9,18 @@ void Battle_CancelTurn(u8 battler_index);
 
 typedef u8 BossEnemyScriptByte;
 
-extern u8 g_BossEnemyScripts[];
+enum {
+    BOSS_SINGLE_STEP_COUNT  = 1,
+    BOSS_PAIR_STEP_COUNT    = 2,
+    BOSS_SUB_STEP_COUNT     = 3,
+    BOSS_SCRIPT_MODE_COUNT  = 3,
+    BOSS_ENEMY_ACTION_COUNT = 4,
+    BOSS_ENEMY_SOUND_COUNT  = 4,
+    BOSS_HIT_STEP_COUNT     = 6,
+    BOSS_ENEMY_SCRIPT_COUNT = 12,
+};
+
+extern u8 g_BossEnemyScripts[BOSS_ENEMY_SCRIPT_COUNT];
 
 /* Point the current boss enemy at its script, mode handler and sound id table, then start task mode 2. */
 static inline void Boss_StartEnemyScript(u8* script, EnemyScriptCallback handler, u16* sound_ids) {
@@ -78,18 +89,14 @@ static inline void Boss_StartEnemyScriptAction(u8* script, EnemyScriptCallback h
 
 void Battle_EnemyRunHPChange(void);
 
-extern Callback g_BossStepHandlers[];
-extern Callback g_BossEnemyScriptModeHandlers[];
+#ifndef BOSS_STEP_COUNT
+  #define BOSS_STEP_COUNT BOSS_HIT_STEP_COUNT
+#endif
 
-enum {
-    BOSS_ENEMY_SCRIPT_COUNT = 12,
-    BOSS_ENEMY_ACTION_COUNT = 4,
-    BOSS_HIT_STEP_COUNT     = 6,
-    BOSS_SUB_STEP_COUNT     = 3,
-};
-
+extern Callback      g_BossStepHandlers[BOSS_STEP_COUNT];
+extern Callback      g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT];
 extern BattleEffect* g_BattleActiveEffect;
-extern Callback      g_BossModeHandlers[];
+extern Callback      g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT];
 extern Callback      g_BossHitStepHandlers[BOSS_HIT_STEP_COUNT];
 extern Callback      g_BossSubStepHandlers[BOSS_SUB_STEP_COUNT];
 

@@ -106,26 +106,28 @@ MATCH static void Boss_EndHugeSlugBattle(void) {
 }
 
 /* D_800C1B1C */
-u8 g_BossEnemyScripts[12] = {0x01, 0x01, 0x02, 0x02, 0x04, 0x04, 0x03, 0x03, 0x01, 0x01, 0x00, 0x00};
+u8 g_BossEnemyScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x01, 0x01, 0x02, 0x02, 0x04, 0x04,
+                                                  0x03, 0x03, 0x01, 0x01, 0x00, 0x00};
 
 /* D_800C1B28 */
-u16 g_BossEnemySoundIds[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossEnemySoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1B30 */
-Callback g_BossModeHandlers[12] = {Boss_InitSample2Script,    Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
+    Boss_InitSample2Script,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1B60 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_Sample2ScriptIdle1, Boss_Sample2ScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_Sample2ScriptIdle1,
+                                                                  Boss_Sample2ScriptIdle2};
 
 /* D_800C1B6C */
-Callback g_BossHugeSlugModeHandlers[12] = {
+Callback g_BossHugeSlugModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitHugeSlugScript,     Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1B9C */
-Callback g_BossHugeSlugScriptHandlers[3] = {Boss_HugeSlugScriptIdle0, Boss_HugeSlugScriptIdle1,
-                                            Boss_HugeSlugScriptIdle2};
+Callback g_BossHugeSlugScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_HugeSlugScriptIdle0, Boss_HugeSlugScriptIdle1,
+                                                                 Boss_HugeSlugScriptIdle2};

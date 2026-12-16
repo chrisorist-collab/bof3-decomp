@@ -353,7 +353,7 @@ MATCH static void Boss_UpdateEffectMode(void) {
 
 /* func_800C2728 */
 MATCH static void Boss_RunLowerLayer(void) {
-    Callback steps[2] = {Boss_InitLowerLayer, Boss_SyncLowerLayer};
+    Callback steps[BOSS_PAIR_STEP_COUNT] = {Boss_InitLowerLayer, Boss_SyncLowerLayer};
 
     steps[SELF(PartyMember)->header.step]();
 }
@@ -383,7 +383,7 @@ MATCH static void Boss_SyncLowerLayer(void) {
 
 /* func_800C2888 */
 MATCH static void Boss_RunUpperLayer(void) {
-    Callback steps[2] = {Boss_InitUpperLayer, Boss_SyncUpperLayer};
+    Callback steps[BOSS_PAIR_STEP_COUNT] = {Boss_InitUpperLayer, Boss_SyncUpperLayer};
 
     steps[SELF(PartyMember)->header.step]();
 }
@@ -413,7 +413,7 @@ MATCH static void Boss_SyncUpperLayer(void) {
 
 /* func_800C29E8 */
 MATCH static void Boss_RunCoreLayer(void) {
-    Callback steps[2] = {Boss_InitCoreLayer, Boss_SyncCoreLayer};
+    Callback steps[BOSS_PAIR_STEP_COUNT] = {Boss_InitCoreLayer, Boss_SyncCoreLayer};
 
     steps[SELF(PartyMember)->header.step]();
 }
@@ -443,7 +443,7 @@ MATCH static void Boss_SyncCoreLayer(void) {
 
 /* func_800C2B48 */
 MATCH static void Boss_RunCastOverlay(void) {
-    Callback steps[2] = {Boss_InitCastOverlay, Boss_StepCastOverlay};
+    Callback steps[BOSS_PAIR_STEP_COUNT] = {Boss_InitCastOverlay, Boss_StepCastOverlay};
 
     steps[SELF(PartyMember)->header.step]();
 }
@@ -477,7 +477,7 @@ MATCH static void Boss_StepCastOverlay(void) {
 
 /* func_800C2CD4 */
 MATCH static void Boss_RunStrikeOverlay(void) {
-    Callback steps[2] = {Boss_InitStrikeOverlay, Boss_StepStrikeOverlay};
+    Callback steps[BOSS_PAIR_STEP_COUNT] = {Boss_InitStrikeOverlay, Boss_StepStrikeOverlay};
 
     steps[SELF(PartyMember)->header.step]();
 }
@@ -512,7 +512,7 @@ MATCH static void Boss_StepStrikeOverlay(void) {
 
 /* func_800C2E74 */
 MATCH static void Boss_RunReactOverlay(void) {
-    Callback steps[2] = {Boss_InitReactOverlay, Boss_StepReactOverlay};
+    Callback steps[BOSS_PAIR_STEP_COUNT] = {Boss_InitReactOverlay, Boss_StepReactOverlay};
 
     steps[SELF(PartyMember)->header.step]();
 }
@@ -546,7 +546,7 @@ MATCH static void Boss_StepReactOverlay(void) {
 
 /* func_800C2FFC */
 MATCH static void Boss_RunHolocaustOverlay(void) {
-    Callback steps[3];
+    Callback steps[BOSS_SUB_STEP_COUNT];
 
     memcpy(steps, g_BossHolocaustStepHandlers, sizeof(steps));
     steps[SELF(PartyMember)->header.step]();
@@ -654,14 +654,14 @@ u8* g_BossPaletteAnimFrames[BOSS055_PALETTE_ANIM_FRAME_COUNT] = {
     (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20], (u8*)&g_BossSoundAndPaletteWords[20],
     (u8*)&g_BossSoundAndPaletteWords[20]};
 /* D_800C356C */
-Callback g_BossModeHandlers[12]         = {Boss_InitEnemyScript,      Battle_EnemyDoNothing, Boss_RunStep,
-                                           Battle_EnemyUpdateIdle,    Boss_RunStrikeSubStep, Boss_RunStrikeStep,
-                                           Boss_RunHitStep,           Boss_RunCastStep,      Boss_RunMagicAction,
-                                           Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, Battle_EnemyReact};
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
+    Boss_InitEnemyScript,  Battle_EnemyDoNothing,     Boss_RunStep,          Battle_EnemyUpdateIdle,
+    Boss_RunStrikeSubStep, Boss_RunStrikeStep,        Boss_RunHitStep,       Boss_RunCastStep,
+    Boss_RunMagicAction,   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing, Battle_EnemyReact};
 /* D_800C359C */
-Callback g_BossStepHandlers[2]          = {Boss_StartStance, Boss_EnterIdleMode};
+Callback g_BossStepHandlers[BOSS_STEP_COUNT]                 = {Boss_StartStance, Boss_EnterIdleMode};
 /* D_800C35A4 */
-Callback g_BossStrikeSubStepHandlers[2] = {Boss_StartStrikeOverlay, Boss_TickStrikeSound};
+Callback g_BossStrikeSubStepHandlers[BOSS_PAIR_STEP_COUNT]   = {Boss_StartStrikeOverlay, Boss_TickStrikeSound};
 /* D_800C35AC */
 Callback g_BossStrikeStepHandlers[BOSS055_STRIKE_STEP_COUNT] = {Boss_MarkStrikeTarget, Boss_RaiseEffectPlaying};
 /* D_800C35B4 */
@@ -675,8 +675,9 @@ Callback g_BossCastStepHandlers[BOSS055_CAST_STEP_COUNT]     = {Boss_StartCastAc
 Callback g_BossMagicStepHandlers[BOSS055_MAGIC_STEP_COUNT]   = {
     Boss_StepMagicAnim, Boss_ConsumeMagicAP, Boss_WaitMagicEffect, Boss_ClearPartSync, Boss_EndHolocaustAction};
 /* D_800C35EC */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_EnemyScriptIdle1, Boss_EnemyScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_EnemyScriptIdle1,
+                                                                  Boss_EnemyScriptIdle2};
 /* D_800C35F8 */
-Callback g_BossEffectModeHandlers[7]      = {Boss_RunLowerLayer,      Boss_RunUpperLayer,    Boss_RunCoreLayer,
-                                             Boss_RunCastOverlay,     Boss_RunStrikeOverlay, Boss_RunReactOverlay,
-                                             Boss_RunHolocaustOverlay};
+Callback g_BossEffectModeHandlers[BOSS055_EFFECT_MODE_COUNT]   = {
+    Boss_RunLowerLayer,    Boss_RunUpperLayer,   Boss_RunCoreLayer,       Boss_RunCastOverlay,
+    Boss_RunStrikeOverlay, Boss_RunReactOverlay, Boss_RunHolocaustOverlay};

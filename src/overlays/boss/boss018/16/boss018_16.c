@@ -546,86 +546,99 @@ MATCH static void Boss_SyncDodaiTiles(void) {
 }
 
 /* D_800C2C38 */
-u8 g_BossClawScripts[12] = {0x03, 0x83, 0x04, 0x84, 0x05, 0x85, 0x04, 0x84, 0x03, 0x83, 0x00, 0x00};
+u8 g_BossClawScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x03, 0x83, 0x04, 0x84, 0x05, 0x85,
+                                                 0x04, 0x84, 0x03, 0x83, 0x00, 0x00};
 
 /* D_800C2C44 */
-u8 g_BossCawerScripts[12] = {0x03, 0x83, 0x04, 0x84, 0x05, 0x85, 0x04, 0x84, 0x03, 0x83, 0x00, 0x00};
+u8 g_BossCawerScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x03, 0x83, 0x04, 0x84, 0x05, 0x85,
+                                                  0x04, 0x84, 0x03, 0x83, 0x00, 0x00};
 
 /* D_800C2C50 */
-u8 g_BossPatrioScripts[12] = {0x03, 0x83, 0x04, 0x84, 0x05, 0x85, 0x04, 0x84, 0x03, 0x83, 0x00, 0x00};
+u8 g_BossPatrioScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x03, 0x83, 0x04, 0x84, 0x05, 0x85,
+                                                   0x04, 0x84, 0x03, 0x83, 0x00, 0x00};
 
 /* D_800C2C5C */
-u8 g_BossRightDodaiScripts[12] = {0x82, 0x02, 0x82, 0x02, 0x82, 0x02, 0x82, 0x02, 0x82, 0x02, 0x00, 0x00};
+u8 g_BossRightDodaiScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x82, 0x02, 0x82, 0x02, 0x82, 0x02,
+                                                       0x82, 0x02, 0x82, 0x02, 0x00, 0x00};
 
 /* D_800C2C68 */
-u8 g_BossRightDodaiDamagedScripts[12] = {0x83, 0x03, 0x83, 0x03, 0x83, 0x03, 0x83, 0x03, 0x83, 0x03, 0x00, 0x00};
+u8 g_BossRightDodaiDamagedScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x83, 0x03, 0x83, 0x03, 0x83, 0x03,
+                                                              0x83, 0x03, 0x83, 0x03, 0x00, 0x00};
 
 /* D_800C2C74 */
-u8 g_BossLeftDodaiScripts[12] = {0x02, 0x82, 0x02, 0x82, 0x02, 0x82, 0x02, 0x82, 0x02, 0x82, 0x00, 0x00};
+u8 g_BossLeftDodaiScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x02, 0x82, 0x02, 0x82, 0x02, 0x82,
+                                                      0x02, 0x82, 0x02, 0x82, 0x00, 0x00};
 
 /* D_800C2C80 */
-u8 g_BossLeftDodaiDamagedScripts[12] = {0x03, 0x83, 0x03, 0x83, 0x03, 0x83, 0x03, 0x83, 0x02, 0x82, 0x00, 0x00};
+u8 g_BossLeftDodaiDamagedScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x03, 0x83, 0x03, 0x83, 0x03, 0x83,
+                                                             0x03, 0x83, 0x02, 0x82, 0x00, 0x00};
 
 /* D_800C2C8C */
-u16 g_BossClawSoundIds[4] = {0x0602, 0x0602, 0xFFFF, 0xFFFF};
+u16 g_BossClawSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0602, 0x0602, 0xFFFF, 0xFFFF};
 
 /* D_800C2C94 */
-u16 g_BossCawerSoundIds[4] = {0x0602, 0x0602, 0xFFFF, 0xFFFF};
+u16 g_BossCawerSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0602, 0x0602, 0xFFFF, 0xFFFF};
 
 /* D_800C2C9C */
-u16 g_BossPatrioSoundIds[4] = {0x0602, 0x0602, 0xFFFF, 0xFFFF};
+u16 g_BossPatrioSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0602, 0x0602, 0xFFFF, 0xFFFF};
 
 /* D_800C2CA4 */
-u16 g_BossDodaiSoundIds[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossDodaiSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C2CAC */
-Callback g_BossModeHandlers[12] = {
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitClawScript,         Boss_EndEntrance,          Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2CDC */
-Callback g_BossClawScriptHandlers[3] = {Boss_RedirectClawTarget, Boss_DoNothing, Boss_ClawScriptIdle2};
+Callback g_BossClawScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_RedirectClawTarget, Boss_DoNothing,
+                                                             Boss_ClawScriptIdle2};
 
 /* D_800C2CE8 */
-Callback g_BossCawerModeHandlers[12] = {
+Callback g_BossCawerModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitCawerScript,        Boss_EndCawerEntrance,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2D18 */
-Callback g_BossCawerScriptHandlers[3] = {Boss_RedirectCawerTarget, Boss_CawerScriptIdle1, Boss_CawerScriptIdle2};
+Callback g_BossCawerScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_RedirectCawerTarget, Boss_CawerScriptIdle1,
+                                                              Boss_CawerScriptIdle2};
 
 /* D_800C2D24 */
-Callback g_BossPatrioModeHandlers[12] = {
+Callback g_BossPatrioModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitPatrioScript,       Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2D54 */
-Callback g_BossPatrioScriptHandlers[3] = {Boss_RedirectPatrioTarget, Boss_PatrioScriptIdle1, Boss_PatrioScriptIdle2};
+Callback g_BossPatrioScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_RedirectPatrioTarget, Boss_PatrioScriptIdle1,
+                                                               Boss_PatrioScriptIdle2};
 
 /* D_800C2D60 */
-Callback g_BossDodaiModeHandlers[13] = {
+Callback g_BossDodaiModeHandlers[BOSS018_DODAI_MODE_COUNT] = {
     Boss_InitDodaiScript,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunDodaiHitStep,      Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact,
     Boss_RunDodaiShakeStep};
 
 /* D_800C2D94 */
-Callback g_BossDodaiHitStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                          Battle_EnemyUpdateRecoil, Boss_CollapseDodai,       Battle_EnemyRunHPChange};
+Callback g_BossDodaiHitStepHandlers[BOSS_HIT_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
+                                                            Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
+                                                            Boss_CollapseDodai,     Battle_EnemyRunHPChange};
 
 /* D_800C2DAC */
-Callback g_BossDodaiShakeStepHandlers[3] = {Boss_ShakeDodai, Boss_DodaiShakeStepIdle1, Boss_DodaiShakeStepIdle2};
+Callback g_BossDodaiShakeStepHandlers[BOSS_SUB_STEP_COUNT] = {Boss_ShakeDodai, Boss_DodaiShakeStepIdle1,
+                                                              Boss_DodaiShakeStepIdle2};
 /* D_800C2DB8 */
-Callback g_BossDodaiScriptHandlers[3]    = {Boss_ClearAction, Boss_PlayDodaiHitSE, Boss_DodaiScriptIdle2};
+Callback g_BossDodaiScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_ClearAction, Boss_PlayDodaiHitSE,
+                                                              Boss_DodaiScriptIdle2};
 
 /* D_800C2DC4 */
-Cell2 g_BossDodaiTileOrigins[2] = {
+Cell2 g_BossDodaiTileOrigins[BOSS018_DODAI_TILE_ORIGIN_COUNT] = {
     {199, 15},
     {193, 15}
 };
 
 /* D_800C2DC8 */
-u32 g_BossDodaiTilePatterns[3] = {0x10101010, 0xA0A0A0A, 0x6060606};
+u32 g_BossDodaiTilePatterns[BOSS018_DODAI_TILE_PATTERN_COUNT] = {0x10101010, 0xA0A0A0A, 0x6060606};

@@ -157,31 +157,35 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 #include "overlays/boss/shared/Boss_EndBattle.inc.c"
 
 /* D_800C1D78 */
-u8 g_BossEnemyScript[12] = {0x01, 0x88, 0x01, 0x87, 0x01, 0x89, 0x01, 0x83, 0x01, 0x88, 0x00, 0x00};
+u8 g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT] = {0x01, 0x88, 0x01, 0x87, 0x01, 0x89,
+                                                 0x01, 0x83, 0x01, 0x88, 0x00, 0x00};
 
 /* D_800C1D84 */
-u8 g_BossOperatorScripts[12] = {0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x00};
+u8 g_BossOperatorScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
+                                                     0x01, 0x01, 0x01, 0x01, 0x00, 0x00};
 
 /* D_800C1D90 */
-u16 g_BossEnemyActions[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1D98 */
-u16 g_BossOperatorSoundIds[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossOperatorSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1DA0 */
-Callback g_BossModeHandlers[12] = {Boss_InitWorkerScript,     Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
+    Boss_InitWorkerScript,       Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1DD0 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_WorkerScriptIdle1, Boss_WorkerScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_WorkerScriptIdle1,
+                                                                  Boss_WorkerScriptIdle2};
 
 /* D_800C1DDC */
-Callback g_BossOperatorModeHandlers[12] = {
+Callback g_BossOperatorModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitOperatorScript,     Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1E0C */
-Callback g_BossOperatorScriptHandlers[3] = {Boss_OperatorScriptIdle0, Boss_ClearHitDamage, Boss_OperatorScriptIdle2};
+Callback g_BossOperatorScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_OperatorScriptIdle0, Boss_ClearHitDamage,
+                                                                 Boss_OperatorScriptIdle2};

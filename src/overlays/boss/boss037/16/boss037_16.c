@@ -56,7 +56,7 @@ u8       g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]  = {0x00, 0x00, 0x02, 0x02, 
 /* D_800C199C */
 u16      g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT] = {0x0601, 0x0600, 0x0602, 0xFFFF};
 /* D_800C19A4 */
-Callback g_BossModeHandlers[12]                      = {Boss_InitEnemy,
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitEnemy,
                                                         Battle_EnemyDoNothing,
                                                         Battle_EnemyRequestStance,
                                                         Battle_EnemyUpdateIdle,
@@ -70,4 +70,5 @@ Callback g_BossModeHandlers[12]                      = {Boss_InitEnemy,
                                                         Battle_EnemyReact};
 
 /* D_800C19D4 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_EnemyScriptIdle1, Boss_EnemyScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_EnemyScriptIdle1,
+                                                                  Boss_EnemyScriptIdle2};

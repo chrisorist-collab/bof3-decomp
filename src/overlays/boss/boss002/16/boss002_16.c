@@ -235,45 +235,49 @@ MATCH static void Boss_EndSample1Battle(void) {
 }
 
 /* D_800C1F9C */
-u8 g_BossNueScripts[16] = {0x00, 0x00, 0x01, 0x01, 0x03, 0x03, 0x08, 0x08,
-                           0x00, 0x00, 0x05, 0x06, 0x07, 0x00, 0x00, 0x00};
+u8 g_BossNueScripts[BOSS002_NUE_SCRIPT_COUNT] = {0x00, 0x00, 0x01, 0x01, 0x03, 0x03, 0x08, 0x08,
+                                                 0x00, 0x00, 0x05, 0x06, 0x07, 0x00, 0x00, 0x00};
 
 /* D_800C1FAC */
-u16 g_BossNueSoundIds[4] = {0x0600, 0x0600, 0xFFFF, 0x0601};
+u16 g_BossNueSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0x0600, 0xFFFF, 0x0601};
 
 /* D_800C1FB4 */
-u16 g_BossSample1SoundIds[4] = {0x0600, 0x0600, 0xFFFF, 0xFFFF};
+u16 g_BossSample1SoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0x0600, 0xFFFF, 0xFFFF};
 
 /* D_800C1FBC */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,   Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle, Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit,  Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Boss_RunStep,           Battle_EnemyDoNothing,       Battle_EnemyReact};
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
+    Boss_InitEnemyScript,   Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
+    Battle_EnemyUpdateIdle, Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
+    Battle_EnemyUpdateHit,  Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
+    Boss_RunStep,           Battle_EnemyDoNothing,       Battle_EnemyReact};
 
 /* D_800C1FEC */
-Callback g_BossStepHandlers[2]            = {Boss_StartFleeAnim, Boss_EndFleeAnim};
+Callback g_BossStepHandlers[BOSS_STEP_COUNT]                   = {Boss_StartFleeAnim, Boss_EndFleeAnim};
 /* D_800C1FF4 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_TriggerRetreat, Boss_CheckRetreatHP, Boss_MtGlausNueScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_TriggerRetreat, Boss_CheckRetreatHP,
+                                                                  Boss_MtGlausNueScriptIdle2};
 
 /* D_800C2000 */
-Callback g_BossNueCaveModeHandlers[12] = {
+Callback g_BossNueCaveModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitNueCaveScript,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Boss_RunNueCaveHitStep,    Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2030 */
-Callback g_BossNueCaveHitStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
-                                            Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
-                                            Boss_EndDefeat,         Battle_EnemyRunHPChange};
+Callback g_BossNueCaveHitStepHandlers[BOSS_HIT_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
+                                                              Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
+                                                              Boss_EndDefeat,         Battle_EnemyRunHPChange};
 
 /* D_800C2048 */
-Callback g_BossNueCaveScriptHandlers[3] = {Boss_DoNothing, Boss_NueCaveScriptIdle1, Boss_NueCaveScriptIdle2};
+Callback g_BossNueCaveScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoNothing, Boss_NueCaveScriptIdle1,
+                                                                Boss_NueCaveScriptIdle2};
 
 /* D_800C2054 */
-Callback g_BossSample1ModeHandlers[12] = {
+Callback g_BossSample1ModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitSample1Script,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2084 */
-Callback g_BossSample1ScriptHandlers[3] = {Boss_Sample1ScriptIdle0, Boss_Sample1ScriptIdle1, Boss_Sample1ScriptIdle2};
+Callback g_BossSample1ScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_Sample1ScriptIdle0, Boss_Sample1ScriptIdle1,
+                                                                Boss_Sample1ScriptIdle2};

@@ -6,11 +6,11 @@
 #include "overlays/boss/boss.h"
 
 /* D_800C1B28 */
-extern u16      g_BossEnemySoundIds[];
+extern u16      g_BossEnemySoundIds[BOSS_ENEMY_SOUND_COUNT];
 /* D_800C1B6C */
-extern Callback g_BossHugeSlugModeHandlers[];
+extern Callback g_BossHugeSlugModeHandlers[BATTLE_ENEMY_MODE_COUNT];
 /* D_800C1B9C */
-extern Callback g_BossHugeSlugScriptHandlers[];
+extern Callback g_BossHugeSlugScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
 
 void Boss_DoNothing(void);
 void Boss_Sample2ScriptIdle1(void);

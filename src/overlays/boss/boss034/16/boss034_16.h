@@ -6,6 +6,8 @@
 
 #include "overlays/boss/boss.h"
 
+#define BOSS034_SPIN_DEFEAT_STEP_COUNT 7
+
 /* The scratchpad work area is a PartyMember record in this image. */
 
 /* This boss's bits of g_Battle.boss_flags, each set once. */
@@ -15,15 +17,15 @@ typedef enum Boss034Flags {
 } Boss034Flags;
 
 /* D_800C26B8 */
-extern u8       g_BossMikbaScripts[];
+extern u8       g_BossMikbaScripts[BOSS_ENEMY_SCRIPT_COUNT];
 /* D_800C26C4 */
-extern u16      g_BossMikbaSoundIds[];
+extern u16      g_BossMikbaSoundIds[BOSS_ENEMY_SOUND_COUNT];
 /* D_800C2714 */
-extern Callback g_BossSpinDefeatHandlers[];
+extern Callback g_BossSpinDefeatHandlers[BOSS034_SPIN_DEFEAT_STEP_COUNT];
 /* D_800C273C */
-extern Callback g_BossSample3ModeHandlers[];
+extern Callback g_BossSample3ModeHandlers[BATTLE_ENEMY_MODE_COUNT];
 /* D_800C276C */
-extern Callback g_BossSample3ScriptHandlers[];
+extern Callback g_BossSample3ScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
 extern u8       g_BossReiPartySlot;
 extern u8       D_80181B14;
 

@@ -3,24 +3,27 @@
 
 /* The boss/boss002/16 overlay. */
 
+#define BOSS_STEP_COUNT BOSS_PAIR_STEP_COUNT
 #include "overlays/boss/boss.h"
 
+#define BOSS002_NUE_SCRIPT_COUNT 16
+
 /* D_800C1F9C */
-extern u8       g_BossNueScripts[];
+extern u8       g_BossNueScripts[BOSS002_NUE_SCRIPT_COUNT];
 /* D_800C1FAC */
-extern u16      g_BossNueSoundIds[];
+extern u16      g_BossNueSoundIds[BOSS_ENEMY_SOUND_COUNT];
 /* D_800C1FB4 */
-extern u16      g_BossSample1SoundIds[];
+extern u16      g_BossSample1SoundIds[BOSS_ENEMY_SOUND_COUNT];
 /* D_800C2000 */
-extern Callback g_BossNueCaveModeHandlers[];
+extern Callback g_BossNueCaveModeHandlers[BATTLE_ENEMY_MODE_COUNT];
 /* D_800C2030 */
-extern Callback g_BossNueCaveHitStepHandlers[];
+extern Callback g_BossNueCaveHitStepHandlers[BOSS_HIT_STEP_COUNT];
 /* D_800C2048 */
-extern Callback g_BossNueCaveScriptHandlers[];
+extern Callback g_BossNueCaveScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
 /* D_800C2054 */
-extern Callback g_BossSample1ModeHandlers[];
+extern Callback g_BossSample1ModeHandlers[BATTLE_ENEMY_MODE_COUNT];
 /* D_800C2084 */
-extern Callback g_BossSample1ScriptHandlers[];
+extern Callback g_BossSample1ScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
 /* D_801EB630 */
 
 /* The mode handler sets the image installs into the battle hooks; the addresses are in config/symbols/emi+boss+boss002+16.toml. */

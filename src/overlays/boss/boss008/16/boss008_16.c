@@ -341,7 +341,7 @@ MATCH static void Boss_EndDoksenBattle(void) {
 /* Draws a 64-triangle ring of radius phase around the current enemy, white at its centre and the enemy type's D_800C2640 colour at the rim. */
 /* func_800C236C */
 MATCH static void Boss_DrawGlowRing(u8 phase) {
-    Vec2S32       ring[64];
+    Vec2S32       ring[BOSS008_RING_POINT_COUNT];
     EnemyBattler* enemy;
     POLY_G3*      prim;
     u8            i;
@@ -377,7 +377,7 @@ MATCH static void Boss_DrawGlowRing(u8 phase) {
 }
 
 /* D_800C2640 */
-RGBU8 g_BossDissolveColors[4] = {
+RGBU8 g_BossDissolveColors[BOSS008_DISSOLVE_COLOR_COUNT] = {
     {0xBF, 0xFF, 0xBF},
     {0xFF, 0xBF, 0xFF},
     {0xFF, 0xBF, 0xBF},
@@ -385,84 +385,90 @@ RGBU8 g_BossDissolveColors[4] = {
 };
 
 /* D_800C264C */
-u8 g_BossElementalScripts[12] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x00, 0x01, 0x00, 0x00};
+u8 g_BossElementalScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05,
+                                                      0x06, 0x07, 0x00, 0x01, 0x00, 0x00};
 
 /* D_800C2658 */
-u16 g_BossElementalSoundIds[4] = {0x0600, 0x0600, 0xFFFF, 0xFFFF};
+u16 g_BossElementalSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0x0600, 0xFFFF, 0xFFFF};
 
 /* D_800C2660 */
-Callback g_BossModeHandlers[12] = {Boss_InitTorastScript,
-                                   Battle_EnemyDoNothing,
-                                   Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,
-                                   Battle_EnemyModeStartAction,
-                                   Battle_EnemyUpdateStrike,
-                                   Boss_RunStep,
-                                   Battle_EnemyUpdateCast,
-                                   Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep,
-                                   Battle_EnemyDoNothing,
-                                   Battle_EnemyReact};
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitTorastScript,
+                                                        Battle_EnemyDoNothing,
+                                                        Battle_EnemyRequestStance,
+                                                        Battle_EnemyUpdateIdle,
+                                                        Battle_EnemyModeStartAction,
+                                                        Battle_EnemyUpdateStrike,
+                                                        Boss_RunStep,
+                                                        Battle_EnemyUpdateCast,
+                                                        Battle_EnemyUpdateAction,
+                                                        Battle_EnemyRunEscapeStep,
+                                                        Battle_EnemyDoNothing,
+                                                        Battle_EnemyReact};
 
 /* D_800C2690 */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                  Battle_EnemyUpdateRecoil, Boss_RunDefeatSubStep,    Battle_EnemyRunHPChange};
+Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
+                                                Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
+                                                Boss_RunDefeatSubStep,  Battle_EnemyRunHPChange};
 
 /* D_800C26A8 */
-Callback g_BossDefeatSubStepHandlers[2] = {Boss_RunDissolveStep, Boss_StepScriptAnimation};
+Callback g_BossDefeatSubStepHandlers[BOSS_PAIR_STEP_COUNT]       = {Boss_RunDissolveStep, Boss_StepScriptAnimation};
 /* D_800C26B0 */
-Callback g_BossDissolveStepHandlers[4]  = {Boss_StartDissolveFlash, Boss_FlashDissolveTint, Boss_ExpandGlowRing,
-                                           Boss_ShrinkDefeatBody};
+Callback g_BossDissolveStepHandlers[BOSS008_DISSOLVE_STEP_COUNT] = {Boss_StartDissolveFlash, Boss_FlashDissolveTint,
+                                                                    Boss_ExpandGlowRing, Boss_ShrinkDefeatBody};
 /* D_800C26C0 */
-Callback g_BossTorastScriptHandlers[3]  = {Boss_DoNothing, Boss_TorastScriptIdle1, Boss_TorastScriptIdle2};
+Callback g_BossTorastScriptHandlers[BOSS_SCRIPT_MODE_COUNT]      = {Boss_DoNothing, Boss_TorastScriptIdle1,
+                                                                    Boss_TorastScriptIdle2};
 
 /* D_800C26CC */
-Callback g_BossKassenModeHandlers[12] = {Boss_InitKassenScript,
-                                         Battle_EnemyDoNothing,
-                                         Battle_EnemyRequestStance,
-                                         Battle_EnemyUpdateIdle,
-                                         Battle_EnemyModeStartAction,
-                                         Battle_EnemyUpdateStrike,
-                                         Boss_RunStep,
-                                         Battle_EnemyUpdateCast,
-                                         Battle_EnemyUpdateAction,
-                                         Battle_EnemyRunEscapeStep,
-                                         Battle_EnemyDoNothing,
-                                         Battle_EnemyReact};
+Callback g_BossKassenModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitKassenScript,
+                                                              Battle_EnemyDoNothing,
+                                                              Battle_EnemyRequestStance,
+                                                              Battle_EnemyUpdateIdle,
+                                                              Battle_EnemyModeStartAction,
+                                                              Battle_EnemyUpdateStrike,
+                                                              Boss_RunStep,
+                                                              Battle_EnemyUpdateCast,
+                                                              Battle_EnemyUpdateAction,
+                                                              Battle_EnemyRunEscapeStep,
+                                                              Battle_EnemyDoNothing,
+                                                              Battle_EnemyReact};
 
 /* D_800C26FC */
-Callback g_BossKassenScriptHandlers[3] = {Boss_KassenScriptIdle0, Boss_KassenScriptIdle1, Boss_KassenScriptIdle2};
+Callback g_BossKassenScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_KassenScriptIdle0, Boss_KassenScriptIdle1,
+                                                               Boss_KassenScriptIdle2};
 
 /* D_800C2708 */
-Callback g_BossGaltelModeHandlers[12] = {Boss_InitGaltelScript,
-                                         Battle_EnemyDoNothing,
-                                         Battle_EnemyRequestStance,
-                                         Battle_EnemyUpdateIdle,
-                                         Battle_EnemyModeStartAction,
-                                         Battle_EnemyUpdateStrike,
-                                         Boss_RunStep,
-                                         Battle_EnemyUpdateCast,
-                                         Battle_EnemyUpdateAction,
-                                         Battle_EnemyRunEscapeStep,
-                                         Battle_EnemyDoNothing,
-                                         Battle_EnemyReact};
+Callback g_BossGaltelModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitGaltelScript,
+                                                              Battle_EnemyDoNothing,
+                                                              Battle_EnemyRequestStance,
+                                                              Battle_EnemyUpdateIdle,
+                                                              Battle_EnemyModeStartAction,
+                                                              Battle_EnemyUpdateStrike,
+                                                              Boss_RunStep,
+                                                              Battle_EnemyUpdateCast,
+                                                              Battle_EnemyUpdateAction,
+                                                              Battle_EnemyRunEscapeStep,
+                                                              Battle_EnemyDoNothing,
+                                                              Battle_EnemyReact};
 
 /* D_800C2738 */
-Callback g_BossGaltelScriptHandlers[3] = {Boss_GaltelScriptIdle0, Boss_GaltelScriptIdle1, Boss_GaltelScriptIdle2};
+Callback g_BossGaltelScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_GaltelScriptIdle0, Boss_GaltelScriptIdle1,
+                                                               Boss_GaltelScriptIdle2};
 
 /* D_800C2744 */
-Callback g_BossDoksenModeHandlers[12] = {Boss_InitDoksenScript,
-                                         Battle_EnemyDoNothing,
-                                         Battle_EnemyRequestStance,
-                                         Battle_EnemyUpdateIdle,
-                                         Battle_EnemyModeStartAction,
-                                         Battle_EnemyUpdateStrike,
-                                         Boss_RunStep,
-                                         Battle_EnemyUpdateCast,
-                                         Battle_EnemyUpdateAction,
-                                         Battle_EnemyRunEscapeStep,
-                                         Battle_EnemyDoNothing,
-                                         Battle_EnemyReact};
+Callback g_BossDoksenModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitDoksenScript,
+                                                              Battle_EnemyDoNothing,
+                                                              Battle_EnemyRequestStance,
+                                                              Battle_EnemyUpdateIdle,
+                                                              Battle_EnemyModeStartAction,
+                                                              Battle_EnemyUpdateStrike,
+                                                              Boss_RunStep,
+                                                              Battle_EnemyUpdateCast,
+                                                              Battle_EnemyUpdateAction,
+                                                              Battle_EnemyRunEscapeStep,
+                                                              Battle_EnemyDoNothing,
+                                                              Battle_EnemyReact};
 
 /* D_800C2774 */
-Callback g_BossDoksenScriptHandlers[3] = {Boss_DoksenScriptIdle0, Boss_DoksenScriptIdle1, Boss_DoksenScriptIdle2};
+Callback g_BossDoksenScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_DoksenScriptIdle0, Boss_DoksenScriptIdle1,
+                                                               Boss_DoksenScriptIdle2};

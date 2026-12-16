@@ -59,7 +59,7 @@ MATCH static void Boss_EndBattle(void) {
 
 /* func_800C19A8 */
 MATCH void Boss_RunAttackEffect(void) {
-    Callback steps[3];
+    Callback steps[BOSS_SUB_STEP_COUNT];
 
     memcpy(steps, g_BossAttackEffectStepHandlers, sizeof(steps));
     steps[SELF(Actor)->header.mode]();
@@ -90,17 +90,19 @@ MATCH void Boss_StepAttackEffect(void) {
 }
 
 /* D_800C1B34 */
-u8       g_BossEnemyScript[12]  = {0x00, 0x00, 0x01, 0x01, 0x04, 0x04, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00};
+u8       g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]     = {0x00, 0x00, 0x01, 0x01, 0x04, 0x04,
+                                                           0x03, 0x03, 0x00, 0x00, 0x00, 0x00};
 /* D_800C1B40 */
-u16      g_BossEnemyActions[6]  = {0x0600, 0x0600, 0x0602, 0xFFFF, 0x0601, 0};
+u16      g_BossEnemyActions[BOSS050_ENEMY_ACTION_COUNT] = {0x0600, 0x0600, 0x0602, 0xFFFF, 0x0601, 0};
 /* D_800C1B4C */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyAction,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT]    = {
+    Boss_InitEnemyAction,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* Shared code, placed here for link order. */
 #include "shared/Effect_PlayOnce.inc.c"
 
 /* D_800C1B7C */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_EnemyScriptIdle0, Boss_DoNothing, Boss_EnemyScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_EnemyScriptIdle0, Boss_DoNothing,
+                                                                  Boss_EnemyScriptIdle2};

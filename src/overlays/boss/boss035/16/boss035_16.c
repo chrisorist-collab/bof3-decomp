@@ -161,40 +161,45 @@ MATCH static void Boss_EndSample9Battle(void) {
 }
 
 /* D_800C1D04 */
-u8 g_BossGaistScripts[12] = {0x00, 0x00, 0x01, 0x01, 0x04, 0x04, 0x02, 0x02, 0x00, 0x00, 0x00, 0x00};
+u8 g_BossGaistScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x00, 0x00, 0x01, 0x01, 0x04, 0x04,
+                                                  0x02, 0x02, 0x00, 0x00, 0x00, 0x00};
 
 /* D_800C1D10 */
-u8 g_BossTorchScripts[12] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+u8 g_BossTorchScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                                                  0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 
 /* D_800C1D1C */
-u16 g_BossGaistSoundIds[4] = {0x0600, 0x0600, 0x0601, 0xFFFF};
+u16 g_BossGaistSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0x0600, 0x0601, 0xFFFF};
 
 /* D_800C1D24 */
-u16 g_BossTorchSoundIds[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossTorchSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1D2C */
-Callback g_BossModeHandlers[12] = {Boss_InitGaistScript,      Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,
-                                   Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,      Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
+    Boss_InitGaistScript,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
+    Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
+    Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1D5C */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_GaistScriptIdle0, Boss_DoNothing, Boss_ClearWindowBusy};
+Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_GaistScriptIdle0, Boss_DoNothing,
+                                                                  Boss_ClearWindowBusy};
 
 /* D_800C1D68 */
-Callback g_BossTorchModeHandlers[12] = {
+Callback g_BossTorchModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitTorchScript,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1D98 */
-Callback g_BossTorchScriptHandlers[3] = {Boss_TargetGaist, Boss_TorchScriptIdle1, Boss_TorchScriptIdle2};
+Callback g_BossTorchScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_TargetGaist, Boss_TorchScriptIdle1,
+                                                              Boss_TorchScriptIdle2};
 
 /* D_800C1DA4 */
-Callback g_BossSample9ModeHandlers[12] = {
+Callback g_BossSample9ModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitSample9Script,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1DD4 */
-Callback g_BossSample9ScriptHandlers[3] = {Boss_Sample9ScriptIdle0, Boss_Sample9ScriptIdle1, Boss_Sample9ScriptIdle2};
+Callback g_BossSample9ScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_Sample9ScriptIdle0, Boss_Sample9ScriptIdle1,
+                                                                Boss_Sample9ScriptIdle2};

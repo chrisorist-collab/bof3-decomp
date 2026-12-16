@@ -61,4 +61,4 @@ MATCH static void Boss_EndMinerForemanBattle(void) {
 }
 
 /* D_800C2720 */
-u8 g_BossEnemyScript[12] = {0, 129, 2, 131, 4, 133, 2, 131, 0, 129, 0, 0};
+u8 g_BossEnemyScript[BOSS_ENEMY_SCRIPT_COUNT] = {0, 129, 2, 131, 4, 133, 2, 131, 0, 129, 0, 0};

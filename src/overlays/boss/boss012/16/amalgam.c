@@ -179,33 +179,37 @@ MATCH static void Boss_AmalgamDeathDrawFade(s32 shade) {
 }
 
 /* D_800C1E14 */
-u8       g_BossAmalgamEnemyScript[12]     = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82, 0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
+u8  g_BossAmalgamEnemyScript[BOSS_ENEMY_SCRIPT_COUNT]       = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82,
+                                                               0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
 /* D_800C1E20 */
-u16      g_BossAmalgamEnemyActions[34]    = {0x0600, 0x0600, 0xFFFF, 0x0601, 0x8401, 0x031E, 0x2018, 0x0307, 0x2718,
-                                             0x0307, 0x2E18, 0x0307, 0x3518, 0x0307, 0x3C18, 0x0307, 0x4318, 0x0307,
-                                             0x4A18, 0x0307, 0x08FF, 0,      0x8401, 0x031E, 0x5118, 0x0307, 0x5818,
-                                             0x0307, 0x5F18, 0x1707, 0x6601, 0x0A1E, 0x01FF, 0};
+u16 g_BossAmalgamEnemyActions[BOSS012_AMALGAM_ACTION_COUNT] = {
+    0x0600, 0x0600, 0xFFFF, 0x0601, 0x8401, 0x031E, 0x2018, 0x0307, 0x2718, 0x0307, 0x2E18, 0x0307,
+    0x3518, 0x0307, 0x3C18, 0x0307, 0x4318, 0x0307, 0x4A18, 0x0307, 0x08FF, 0,      0x8401, 0x031E,
+    0x5118, 0x0307, 0x5818, 0x0307, 0x5F18, 0x1707, 0x6601, 0x0A1E, 0x01FF, 0};
 /* D_800C1E64 */
-u8*      g_BossAmalgamPaletteAnimation[4] = {(u8*)&g_BossAmalgamEnemyActions[4], (u8*)&g_BossAmalgamEnemyActions[22],
-                                             (u8*)&g_BossAmalgamEnemyActions[4], (u8*)&g_BossAmalgamEnemyActions[22]};
+u8* g_BossAmalgamPaletteAnimation[BOSS012_PALETTE_ANIM_COUNT] = {
+    (u8*)&g_BossAmalgamEnemyActions[4], (u8*)&g_BossAmalgamEnemyActions[22], (u8*)&g_BossAmalgamEnemyActions[4],
+    (u8*)&g_BossAmalgamEnemyActions[22]};
 /* D_800C1E74 */
-Callback g_BossModeHandlers[12]           = {Boss_AmalgamInitEnemyScript,
-                                             Battle_EnemyDoNothing,
-                                             Battle_EnemyRequestStance,
-                                             Battle_EnemyUpdateIdle,
-                                             Battle_EnemyModeStartAction,
-                                             Battle_EnemyUpdateStrike,
-                                             Boss_RunStep,
-                                             Battle_EnemyUpdateCast,
-                                             Battle_EnemyUpdateAction,
-                                             Battle_EnemyRunEscapeStep,
-                                             Battle_EnemyDoNothing,
-                                             Battle_EnemyReact};
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_AmalgamInitEnemyScript,
+                                                        Battle_EnemyDoNothing,
+                                                        Battle_EnemyRequestStance,
+                                                        Battle_EnemyUpdateIdle,
+                                                        Battle_EnemyModeStartAction,
+                                                        Battle_EnemyUpdateStrike,
+                                                        Boss_RunStep,
+                                                        Battle_EnemyUpdateCast,
+                                                        Battle_EnemyUpdateAction,
+                                                        Battle_EnemyRunEscapeStep,
+                                                        Battle_EnemyDoNothing,
+                                                        Battle_EnemyReact};
 /* D_800C1EA4 */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage,    Battle_EnemyEnterStep1,
-                                  Battle_EnemyUpdateRecoil, Boss_AmalgamUpdateDeathStep, Battle_EnemyRunHPChange};
+Callback g_BossStepHandlers[BOSS_STEP_COUNT]         = {Battle_EnemyEnterStep1,      Battle_EnemyUpdateDamage,
+                                                        Battle_EnemyEnterStep1,      Battle_EnemyUpdateRecoil,
+                                                        Boss_AmalgamUpdateDeathStep, Battle_EnemyRunHPChange};
 /* D_800C1EBC */
-Callback g_BossAmalgamDeathStepHandlers[4] = {Boss_AmalgamDeathWait, Boss_AmalgamDeathStart, Boss_AmalgamDeathWipe,
-                                              Boss_AmalgamDeathEnd};
+Callback g_BossAmalgamDeathStepHandlers[BOSS012_DEATH_STEP_COUNT] = {Boss_AmalgamDeathWait, Boss_AmalgamDeathStart,
+                                                                     Boss_AmalgamDeathWipe, Boss_AmalgamDeathEnd};
 /* D_800C1ECC */
-Callback g_BossEnemyScriptModeHandlers[3]  = {Boss_DoNothing, Boss_AmalgamScriptIdle1, Boss_AmalgamScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT]    = {Boss_DoNothing, Boss_AmalgamScriptIdle1,
+                                                                     Boss_AmalgamScriptIdle2};

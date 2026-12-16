@@ -323,44 +323,48 @@ MATCH static void Boss_DrawSpinningSprite(s32 angle) {
 }
 
 /* D_800C26B8 */
-u8 g_BossMikbaScripts[12] = {0x00, 0x00, 0x01, 0x01, 0x02, 0x02, 0x01, 0x01, 0x03, 0x03, 0x00, 0x00};
+u8 g_BossMikbaScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x00, 0x00, 0x01, 0x01, 0x02, 0x02,
+                                                  0x01, 0x01, 0x03, 0x03, 0x00, 0x00};
 
 /* D_800C26C4 */
-u16 g_BossMikbaSoundIds[4] = {0x0600, 0x0600, 0xFFFF, 0xFFFF};
+u16 g_BossMikbaSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0x0600, 0xFFFF, 0xFFFF};
 
 /* D_800C26CC */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,
-                                   Battle_EnemyDoNothing,
-                                   Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,
-                                   Battle_EnemyModeStartAction,
-                                   Battle_EnemyUpdateStrike,
-                                   Boss_RunStep,
-                                   Battle_EnemyUpdateCast,
-                                   Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep,
-                                   Battle_EnemyDoNothing,
-                                   Battle_EnemyReact};
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitEnemyScript,
+                                                        Battle_EnemyDoNothing,
+                                                        Battle_EnemyRequestStance,
+                                                        Battle_EnemyUpdateIdle,
+                                                        Battle_EnemyModeStartAction,
+                                                        Battle_EnemyUpdateStrike,
+                                                        Boss_RunStep,
+                                                        Battle_EnemyUpdateCast,
+                                                        Battle_EnemyUpdateAction,
+                                                        Battle_EnemyRunEscapeStep,
+                                                        Battle_EnemyDoNothing,
+                                                        Battle_EnemyReact};
 
 /* D_800C26FC */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                  Battle_EnemyUpdateRecoil, Boss_RunDefeatSubStep,    Battle_EnemyRunHPChange};
+Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
+                                                Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
+                                                Boss_RunDefeatSubStep,  Battle_EnemyRunHPChange};
 
 /* D_800C2714 */
-Callback g_BossSpinDefeatHandlers[7]      = {Boss_WaitDefeatAnim,     Boss_TickDefeatSpinDelay, Boss_StartSpinEffect,
-                                             Boss_StepSpinEffect,     Boss_StartHumanForm,      Boss_EndMikbaDefeat,
-                                             Boss_StepScriptAnimation};
+Callback g_BossSpinDefeatHandlers[BOSS034_SPIN_DEFEAT_STEP_COUNT] = {
+    Boss_WaitDefeatAnim, Boss_TickDefeatSpinDelay, Boss_StartSpinEffect,    Boss_StepSpinEffect,
+    Boss_StartHumanForm, Boss_EndMikbaDefeat,      Boss_StepScriptAnimation};
 /* D_800C2730 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_MikbaScriptIdle0, Boss_DoNothing, Boss_MikbaScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_MikbaScriptIdle0, Boss_DoNothing,
+                                                                  Boss_MikbaScriptIdle2};
 
 /* D_800C273C */
-Callback g_BossSample3ModeHandlers[12] = {
+Callback g_BossSample3ModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitSample3Script,      Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C276C */
-Callback g_BossSample3ScriptHandlers[3] = {Boss_Sample3ScriptIdle0, Boss_Sample3ScriptIdle1, Boss_Sample3ScriptIdle2};
+Callback g_BossSample3ScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_Sample3ScriptIdle0, Boss_Sample3ScriptIdle1,
+                                                                Boss_Sample3ScriptIdle2};
 
 /* D_800C2778 */
 u8 g_BossReiPartySlot ALIGNED(4) = 0;

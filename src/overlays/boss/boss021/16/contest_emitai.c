@@ -126,43 +126,48 @@ MATCH static void Boss_EndBattle(void) {
 }
 
 /* D_800C1CB0 */
-u8 g_BossEmitaiEnemyScript[12] = {0x88, 0x08, 0x88, 0x08, 0x89, 0x09, 0x88, 0x08, 0x88, 0x08, 0x00, 0x00};
+u8 g_BossEmitaiEnemyScript[BOSS_ENEMY_SCRIPT_COUNT] = {0x88, 0x08, 0x88, 0x08, 0x89, 0x09,
+                                                       0x88, 0x08, 0x88, 0x08, 0x00, 0x00};
 
 /* D_800C1CBC */
-u8 g_BossGolemScripts[12] = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82, 0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
+u8 g_BossGolemScripts[BOSS_ENEMY_SCRIPT_COUNT] = {0x00, 0x80, 0x01, 0x81, 0x02, 0x82,
+                                                  0x01, 0x81, 0x00, 0x80, 0x00, 0x00};
 
 /* D_800C1CC8 */
-u16 g_BossEnemyActions[4] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossEnemyActions[BOSS_ENEMY_ACTION_COUNT] = {0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1CD0 */
-u16 g_BossGolemSoundIds[4] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
+u16 g_BossGolemSoundIds[BOSS_ENEMY_SOUND_COUNT] = {0x0600, 0xFFFF, 0xFFFF, 0xFFFF};
 
 /* D_800C1CD8 */
-Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,
-                                   Battle_EnemyDoNothing,
-                                   Battle_EnemyRequestStance,
-                                   Battle_EnemyUpdateIdle,
-                                   Battle_EnemyModeStartAction,
-                                   Battle_EnemyUpdateStrike,
-                                   Boss_RunStep,
-                                   Battle_EnemyUpdateCast,
-                                   Battle_EnemyUpdateAction,
-                                   Battle_EnemyRunEscapeStep,
-                                   Battle_EnemyDoNothing,
-                                   Battle_EnemyReact};
+Callback g_BossModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {Boss_InitEnemyScript,
+                                                        Battle_EnemyDoNothing,
+                                                        Battle_EnemyRequestStance,
+                                                        Battle_EnemyUpdateIdle,
+                                                        Battle_EnemyModeStartAction,
+                                                        Battle_EnemyUpdateStrike,
+                                                        Boss_RunStep,
+                                                        Battle_EnemyUpdateCast,
+                                                        Battle_EnemyUpdateAction,
+                                                        Battle_EnemyRunEscapeStep,
+                                                        Battle_EnemyDoNothing,
+                                                        Battle_EnemyReact};
 
 /* D_800C1D08 */
-Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
-                                  Battle_EnemyUpdateRecoil, Boss_StartDeath,          Battle_EnemyRunHPChange};
+Callback g_BossStepHandlers[BOSS_STEP_COUNT] = {Battle_EnemyEnterStep1, Battle_EnemyUpdateDamage,
+                                                Battle_EnemyEnterStep1, Battle_EnemyUpdateRecoil,
+                                                Boss_StartDeath,        Battle_EnemyRunHPChange};
 
 /* D_800C1D20 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_EmitaiClearAction, Boss_DoNothing, Boss_EmitaiScriptIdle2};
+Callback g_BossEnemyScriptModeHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_EmitaiClearAction, Boss_DoNothing,
+                                                                  Boss_EmitaiScriptIdle2};
 
 /* D_800C1D2C */
-Callback g_BossGolemModeHandlers[12] = {
+Callback g_BossGolemModeHandlers[BATTLE_ENEMY_MODE_COUNT] = {
     Boss_InitGolemScript,        Battle_EnemyDoNothing,     Battle_EnemyRequestStance, Battle_EnemyUpdateIdle,
     Battle_EnemyModeStartAction, Battle_EnemyUpdateStrike,  Battle_EnemyUpdateHit,     Battle_EnemyUpdateCast,
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1D5C */
-Callback g_BossGolemScriptHandlers[3] = {Boss_GolemScriptIdle0, Boss_GolemScriptIdle1, Boss_GolemScriptIdle2};
+Callback g_BossGolemScriptHandlers[BOSS_SCRIPT_MODE_COUNT] = {Boss_GolemScriptIdle0, Boss_GolemScriptIdle1,
+                                                              Boss_GolemScriptIdle2};
