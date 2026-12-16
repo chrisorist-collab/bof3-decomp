@@ -17,19 +17,17 @@ MATCH void Area_LiftDoorStart(void) {
     Actor* cell;
     Actor* actor;
     s32    entry;
-    s32    pair;
     s16    screen_y;
     work                   = SELF(Actor);
     entry                  = COORD_INT(work->pos.x);
-    pair                   = entry * 2;
     work->direction        = COORD_INT(work->pos.y) == 0;
     cell                   = SELF(Actor);
-    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(g_CaerXhanLiftDoorSpawns, u8, 0x2C, pair);
-    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(g_CaerXhanLiftDoorSpawns, u8, 0x2D, pair);
-    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(g_CaerXhanLiftDoorSpawns, u16, 0x0, pair);
-    cell->gravity          = AREA_PAYLOAD_FIELD(g_CaerXhanLiftDoorSpawns, s32, 0x18, entry * 4);
-    cell->screen_x         = AREA_PAYLOAD_FIELD(g_CaerXhanLiftDoorSpawns, u16, 0xC, pair);
-    cell->sort_key         = AREA_PAYLOAD_FIELD(g_CaerXhanLiftDoorSpawns, u8, 0x38, entry);
+    COORD_INT(cell->pos.x) = g_CaerXhanLiftDoorCells[entry].x;
+    COORD_INT(cell->pos.y) = g_CaerXhanLiftDoorCells[entry].y;
+    COORD_INT(cell->pos.z) = g_CaerXhanLiftDoorHeights[entry];
+    cell->gravity          = g_CaerXhanLiftDoorTileOffsets[entry];
+    cell->screen_x         = g_CaerXhanLiftDoorScreenX[entry];
+    cell->sort_key         = g_CaerXhanLiftDoorSortKeys[entry];
     cell->header.step += 1;
     cell->screen_y = 0;
     AREA_ENTRY_CELL_AWAY_STEP(128, 1)

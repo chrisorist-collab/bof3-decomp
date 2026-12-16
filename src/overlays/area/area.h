@@ -152,6 +152,7 @@ ASSERT_SIZE(WorldMapMarker, 4);
 #define AREA_HUD_MARKER_COUNT      6
 #define FISHING_SPOT_FISH_COUNT_4  4
 #define FISHING_SPOT_FISH_COUNT_5  5
+#define FISHING_SPOT_FISH_COUNT_11 11
 
 /* One fishing location row: the location type a WorldMapPoint carries, then the five fish ids
  * the location lists on the Fishing_ShowLocation message. */
@@ -169,6 +170,14 @@ typedef struct FishingLocationRow4 {
 } FishingLocationRow4;
 
 ASSERT_SIZE(FishingLocationRow4, 5);
+
+/* Extended 11-fish fishing location row used on the Urkan Tapa world map. */
+typedef struct FishingLocationRow11 {
+    u8 type;                                /* 0x00 */
+    u8 fish_id[FISHING_SPOT_FISH_COUNT_11]; /* 0x01 */
+} FishingLocationRow11;
+
+ASSERT_SIZE(FishingLocationRow11, 12);
 
 /* One world key row: the key matched against g_GameEntryAreaId and the mode it
  * selects. The area key tables are scanned at a 4-byte stride by

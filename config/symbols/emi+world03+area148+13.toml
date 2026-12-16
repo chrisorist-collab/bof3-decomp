@@ -38,13 +38,16 @@ Area_LiftDrawBeam = { addr = 0x801F4798, type = "func", source = "area148 routin
 Area_LiftDrawBeamBand = { addr = 0x801F4A50, type = "func", source = "area148 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_LiftBeamDrawFan = { addr = 0x801F4DF0, type = "func", source = "draws eight semi-transparent triangles around a point" }
 g_CaerXhanLiftDoorStepHandlers = { addr = 0x801F4FC4, type = "Callback", size = 0x14, source = "Lift door step callbacks dispatched in Area_RunStep." }
-g_CaerXhanLiftDoorSpawns = { addr = 0x801F4FD8, type = "u8", size = 0x4C, source = "Lift door spawn parameters and tile words for Caer Xhan Lift." }
-D_801F5018 = { addr = 0x801F5018, type = "u32", alias = true, source = "Part words Area_Update passes to Area_ApplyTileToQuad, one per unk_32 row; the two low bytes of the first word scale the two floor-part quads the same function draws; +0x54 of D_801F4FC4." }
-g_AreaFloorPartScales = { addr = 0x801F5018, type = "u8", alias = true, source = "The two scale bytes of the first part word D_801F5018, read one per floor-part quad in Area_Update." }
+g_CaerXhanLiftDoorHeights = { addr = 0x801F4FD8, type = "u16", size = 0xC, source = "Door Z-height table for Caer Xhan Lift." }
+g_CaerXhanLiftDoorScreenX = { addr = 0x801F4FE4, type = "u16", size = 0xC, source = "Door initial screen X table for Caer Xhan Lift." }
+g_CaerXhanLiftDoorTileOffsets = { addr = 0x801F4FF0, type = "s32", size = 0x14, source = "Door floor tile base offsets for Caer Xhan Lift." }
+g_CaerXhanLiftDoorCells = { addr = 0x801F5004, type = "Cell2", size = 0xC, source = "Door grid cell coordinates for Caer Xhan Lift." }
+g_CaerXhanLiftDoorSortKeys = { addr = 0x801F5010, type = "u8", size = 0x8, source = "Door floor-part sort keys for Caer Xhan Lift." }
+g_CaerXhanLiftFloorPartTiles = { addr = 0x801F5018, type = "u32", size = 0xC, source = "Floor-part tile words passed to Area_ApplyTileToQuad (low two bytes also supply floor quad scale signs)." }
 g_AreaStepHandlers = { addr = 0x801F5024, type = "Callback", size = 0x10, source = "table of Area_RunLiftBeam: the routine its step byte selects" }
-g_CaerXhanLiftBeamDirections = { addr = 0x801F5034, type = "u8", size = 0x288, source = "Direction factors, 1 and -1, that scale the scroll offset of the three part quads func_801F37B8 draws; +0x70 of D_801F4FC4." }
-D_801F5038 = { addr = 0x801F5038, type = "u16", alias = true, source = "Vertex offsets of the three part quads func_801F37B8 draws: twelve rows of three unsigned halfwords; +0x74 of D_801F4FC4." }
-D_801F5080 = { addr = 0x801F5080, type = "u32", alias = true, source = "Texture words the three part quads of func_801F37B8 pass to Area_ApplyTileToQuad, three per mode; +0xBC of D_801F4FC4." }
+g_CaerXhanLiftBeamDirections = { addr = 0x801F5034, type = "s8", size = 0x4, source = "Direction signs (1, -1) scaling the beam scroll offset in Area_LiftBeamDraw." }
+g_CaerXhanLiftBeamQuads = { addr = 0x801F5038, type = "u16", size = 0x48, source = "Vertex offsets for the three lift beam quads drawn by Area_LiftBeamDraw." }
+g_CaerXhanLiftBeamTiles = { addr = 0x801F5080, type = "u32", size = 0x24, source = "Texture tile words per mode and quad passed to Area_ApplyTileToQuad in Area_LiftBeamDraw." }
 g_CaerXhanLiftScripts = { addr = 0x801F52BC, type = "u8*", size = 0x18, source = "AreaLoad.scripts table for Caer Xhan Lift." }
 g_CaerXhanLiftScript14Stream = { addr = 0x801F52D4, type = "u8", size = 0x1E0, source = "Script bytecode referenced by g_CaerXhanLiftScripts14." }
 g_CaerXhanLiftScripts14 = { addr = 0x801F54B4, type = "u8*", size = 0x50, source = "AreaLoad.scripts_14, actor_indices, and camera_scripts for Caer Xhan Lift." }

@@ -7,19 +7,42 @@
 #include "overlays/area/worlds/world03.h"
 #include "battle/records.h"
 
-extern u8       D_801F43B8[];
-extern Callback g_AreaCliffGaistSparkTileModeHandlers[];
-extern Callback D_801F43D0[];
+enum {
+    AREA120_SPARK_MODE_COUNT       = 4,
+    AREA120_TILE_MODE_COUNT        = 5,
+    AREA120_PULSE_STEP_COUNT       = 7,
+    AREA120_PULSE_CELL_COUNT       = 2,
+    AREA120_EXIT_BYTES             = 132,
+    AREA120_SETUP_STREAM_BYTES     = 504,
+    AREA120_SCRIPT_STREAM_BYTES    = 452,
+    AREA120_SCRIPT_COUNT           = 7,
+    AREA120_SCRIPTS14_STREAM_BYTES = 1472,
+    AREA120_SCRIPTS14_COUNT        = 29,
+    AREA120_CAMERA_STREAM_BYTES    = 32,
+    AREA120_CAMERA_SCRIPT_COUNT    = 2,
+    AREA120_SETUP_CHAIN_BYTES      = 28,
+    AREA120_SETUP_LIST_COUNT       = 2,
+    AREA120_STEP_COUNT             = 3,
+    AREA120_TILE_HEIGHT_COUNT      = 80,
+    AREA120_TAIL_PAD_HALVES        = 2,
+};
+
+/* D_801F43B8 */
+extern RectU16  g_AreaCliffGaistImageRect;
+/* D_801F43C0 */
+extern Callback g_AreaCliffGaistSparkModeHandlers[AREA120_SPARK_MODE_COUNT];
+/* D_801F43D0 */
+extern Callback g_AreaCliffGaistTileModeHandlers[AREA120_TILE_MODE_COUNT];
 
 /* The captured image is 80 x 72 pixels (0x2D00 bytes of work memory). */
-#define AREA_GAIST_PIXELS  80 * 72
-#define AREA_GAIST_SPARKS  AREA_WORK_AS(AreaEffect)
-#define AREA120_IMAGE_RECT ((RectU16*)D_801F43B8)
+#define AREA_GAIST_PIXELS 80 * 72
+#define AREA_GAIST_SPARKS AREA_WORK_AS(AreaEffect)
 
 extern u8       g_AreaCliffGaistSparkSideToggle;
-extern Callback g_AreaCliffGaistPulseStepHandlers[];
+extern Callback g_AreaCliffGaistPulseStepHandlers[AREA120_PULSE_STEP_COUNT];
 
-extern u16 D_801F4FD4;
+/* D_801F4FD4 */
+extern u16 g_AreaCliffGaistRiseTileCount;
 
 /* The work window's effects: a byte table of 0x1C-byte records. */
 #define AREA_EFFECT_COUNT  0x100
@@ -73,15 +96,14 @@ ASSERT_OFFSET(AreaRiseTile, limit, 0x0A);
 ASSERT_SIZE(AreaRiseTile, 0x0C);
 
 /* The height limit of each rising tile, by the row's limit index. */
-extern s16 D_801F4F34[];
-
-/* Queues the effect's sprite at its 16.16 position. */
+/* D_801F4F34 */
+extern s16 g_AreaCliffGaistTileHeightLimits[AREA120_TILE_HEIGHT_COUNT];
 
 /* g_GameMode and the byte after it, read as one word. */
 FAKE_ALIAS_DECL(u32 g_GameEntryStateWord);
-extern u8 D_801EB748[];
-extern u8 D_801F4404[];
-extern u8 D_801F4405[];
+extern u8    D_801EB748[];
+/* D_801F4404 */
+extern Cell2 g_AreaCliffGaistPulseCells[AREA120_PULSE_CELL_COUNT];
 
 void Area_GaistSparksStart(void);
 void Area_GaistSparksGather(void);

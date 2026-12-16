@@ -8,7 +8,7 @@ static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 offset);
 
 /* func_801F2C18 */
 MATCH static void Area_GaistSparksUpdate(void) {
-    SYS_DISPATCH_BYTE(g_AreaCliffGaistSparkTileModeHandlers, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaCliffGaistSparkModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C5C */
@@ -61,7 +61,7 @@ MATCH void Area_GaistSparksClear(void) {
 
 /* func_801F2DE4 */
 MATCH static void Area_GaistTilesUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F43D0, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaCliffGaistTileModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Spawns a copy of the g_Actors[2] row in a free actor slot and advances the current task's mode. */
@@ -80,8 +80,8 @@ MATCH void Area_GaistTilesCapture(void) {
         slot->pos.x.fixed  = g_Actors[2].pos.x.fixed;
         slot->pos.y.fixed  = g_Actors[2].pos.y.fixed;
         slot->pos.z.fixed  = g_Actors[2].pos.z.fixed;
-        slot->screen_x     = AREA120_IMAGE_RECT->signed_box.x;
-        slot->screen_y     = AREA120_IMAGE_RECT->signed_box.y;
+        slot->screen_x     = g_AreaCliffGaistImageRect.signed_box.x;
+        slot->screen_y     = g_AreaCliffGaistImageRect.signed_box.y;
         slot->active_flags |= 0x88;
         previous = SELF(Actor);
         SELF_SET(slot);
@@ -100,7 +100,7 @@ MATCH void Area_GaistTilesReadImage(void) {
 
     actor->timer--;
     if (actor->timer == 0) {
-        setRECT(&rect, 832, 256, AREA120_IMAGE_RECT->signed_box.w, AREA120_IMAGE_RECT->signed_box.h);
+        setRECT(&rect, 832, 256, g_AreaCliffGaistImageRect.signed_box.w, g_AreaCliffGaistImageRect.signed_box.h);
         StoreImage(&rect, (u32*)AREA_CAPTURE_IMAGE);
         SELF(Actor)->header.mode++;
     }
@@ -115,34 +115,32 @@ MATCH void Area_GaistTilesScatter(void) {
     AreaRiseTile* tile;
     u8            row;
     u8            col;
-    RectU16*      rect;
 
-    for (row = 0; row < 0x50; row++) {
-        D_801F4F34[row] = 0;
+    for (row = 0; row < AREA120_TILE_HEIGHT_COUNT; row++) {
+        g_AreaCliffGaistTileHeightLimits[row] = 0;
     }
     Camera_SetMatrix(scratch);
     point[0] = g_Actors[2].pos.x.fixed;
     point[1] = g_Actors[2].pos.y.fixed;
     point[2] = g_Actors[2].pos.z.fixed;
     Camera_ProjectPoint(point, &screen);
-    pixels     = AREA_CAPTURE_IMAGE;
-    tile       = AREA_CAPTURE_PARTICLES(AreaRiseTile, AREA_GAIST_PIXELS);
-    D_801F4FD4 = 0;
-    for (row = 0; row < LOH(AREA120_IMAGE_RECT->signed_box.h); row++) {
-        rect = AREA120_IMAGE_RECT;
-        for (col = 0; (s16)col < (s16)AREA120_IMAGE_RECT->signed_box.w; col++) {
+    pixels                        = AREA_CAPTURE_IMAGE;
+    tile                          = AREA_CAPTURE_PARTICLES(AreaRiseTile, AREA_GAIST_PIXELS);
+    g_AreaCliffGaistRiseTileCount = 0;
+    for (row = 0; row < LOH(g_AreaCliffGaistImageRect.signed_box.h); row++) {
+        for (col = 0; (s16)col < (s16)g_AreaCliffGaistImageRect.signed_box.w; col++) {
             if (*pixels != 0) {
                 tile->color = *pixels;
-                tile->x     = (col + (screen.vx - rect->box.x)) << 4;
-                tile->y     = (screen.vy - rect->box.y + row) << 4;
-                if (D_801F4F34[col] < (s16)tile->y) {
-                    D_801F4F34[col] = tile->y;
+                tile->x     = (col + (screen.vx - g_AreaCliffGaistImageRect.box.x)) << 4;
+                tile->y     = (screen.vy - g_AreaCliffGaistImageRect.box.y + row) << 4;
+                if (g_AreaCliffGaistTileHeightLimits[col] < (s16)tile->y) {
+                    g_AreaCliffGaistTileHeightLimits[col] = tile->y;
                 }
-                tile->timer = rect->box.h - row + RANDOM_MASK(7);
+                tile->timer = g_AreaCliffGaistImageRect.box.h - row + RANDOM_MASK(7);
                 tile->step  = RANDOM_MASK(0x1F);
                 tile->limit = col;
                 tile++;
-                D_801F4FD4++;
+                g_AreaCliffGaistRiseTileCount++;
             }
             pixels++;
         }
@@ -156,7 +154,7 @@ MATCH void Area_GaistTilesActivate(void) {
     u16 i;
 
     row = AREA_WORK_AS(u8) + 0x2D00;
-    for (i = 0; i < D_801F4FD4; i++) {
+    for (i = 0; i < g_AreaCliffGaistRiseTileCount; i++) {
         *row = 3;
         row += 12;
     }
@@ -179,7 +177,7 @@ MATCH void Area_GaistTilesFall(void) {
     tile   = AREA_CAPTURE_PARTICLES(AreaRiseTile, AREA_GAIST_PIXELS);
     i      = 0;
     g_Actors[2].header.flags |= ACTOR_FLAG_HIDDEN;
-    if (D_801F4FD4 != 0) {
+    if (g_AreaCliffGaistRiseTileCount != 0) {
         do {
             flags = tile->flags;
             if ((flags & 0x1) != 0) {
@@ -196,7 +194,7 @@ MATCH void Area_GaistTilesFall(void) {
                         tile->step += 2;
                         y       = tile->y + tile->step;
                         tile->y = y;
-                        if (D_801F4F34[tile->limit] < (s16)y) {
+                        if (g_AreaCliffGaistTileHeightLimits[tile->limit] < (s16)y) {
                             tile->flags = 0;
                         }
                         break;
@@ -210,7 +208,7 @@ MATCH void Area_GaistTilesFall(void) {
             }
             tile++;
             i++;
-        } while (i < D_801F4FD4);
+        } while (i < g_AreaCliffGaistRiseTileCount);
     }
     if (missed != 0) {
         Actor_Clear();
@@ -361,8 +359,8 @@ MATCH void Area_GaistPulsePlace(void) {
     s16 index;
 
     index                    = COORD_INT(SELF(Actor)->pos.x);
-    SELF(Actor)->pos.x.fixed = TO_COORD(D_801F4404[index * 2]);
-    SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4405[index * 2]);
+    SELF(Actor)->pos.x.fixed = TO_COORD(g_AreaCliffGaistPulseCells[index].x);
+    SELF(Actor)->pos.y.fixed = TO_COORD(g_AreaCliffGaistPulseCells[index].y);
     if (sizeof(void*) == 4) {
         SELF(Actor)->vel.x = (sptr)(D_801EB748 + index * sizeof(EnemyBattler));
     } else {

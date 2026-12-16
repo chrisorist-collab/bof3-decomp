@@ -101,8 +101,9 @@ MATCH static void Area_ClearActor(void) {
 
 /* func_801F3798 */
 MATCH void Fishing_ShowLocation(void) {
-    AREA_SHOW_WORLDMAP_SPOT_STRIDED(g_UrkanTapaMapRegionMessages, 7, D_801F591C, g_UrkanTapaMapFishingSpots, D_801F6171,
-                                    3, 12, 12, g_UrkanTapaMapManilloName);
+    AREA_SHOW_WORLDMAP_SPOT_RECORDS(g_UrkanTapaMapRegionMessages, AREA088_REGION_ROW_COUNT, D_801F591C,
+                                    g_UrkanTapaMapFishingSpots, AREA088_FISHING_SPOT_COUNT, 12,
+                                    g_UrkanTapaMapManilloName);
 }
 
 /* Shared code, placed here for link order. */
