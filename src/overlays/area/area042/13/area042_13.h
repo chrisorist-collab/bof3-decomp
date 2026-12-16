@@ -7,17 +7,17 @@
 #include "overlays/area/worlds/world01.h"
 #include "platform/platform.h"
 
-extern u8       D_801F2C04[];
+extern u8       g_AreaMomoTowerOutsideTimerFormat[];
 /* One-byte views of the colour triplets in the payload table: the retail code names the second and
  * third channel by its own address. */
 extern u8       D_801F52C5[];
 extern u8       D_801F52C6[];
 /* D_801F52D0 */
 extern Callback g_AreaModeHandlers[];
-extern u8       D_801F52E0[];
+extern u8       g_AreaMomoTowerOutsideBarrierXs[];
 
 /* The cell each of the payload's eighteen quads is drawn at. */
-extern AreaQuadCell D_801F52F4[];
+extern AreaQuadCell g_AreaMomoTowerOutsideQuadCells[];
 
 /* The payload's eighteen quad cells, three bytes each. */
 #define AREA_PAYLOAD_QUAD_COUNT 18
@@ -27,14 +27,14 @@ extern AreaQuadCell D_801F52F4[];
 #define AREA_QUAD_PART_TAG      (0xB600u << 16)
 #define AREA_QUAD_PART_TILE     0xB100u
 #define AREA_QUAD_PART_WORD     (AREA_QUAD_PART_TAG | AREA_QUAD_PART_TILE)
-extern u8 D_801F532C[];
+extern u8 g_AreaMomoTowerOutsideColumnFlags[];
 
 /* func_801F3D18 */
 void Area_LightColumnCopyFrame(s32 column);
 
 /* One bit per spawn-gate flag byte. */
 FAKE_ALIAS_DECL(u8 D_80144FC4[]);
-extern Callback D_801F5334[];
+extern Callback g_AreaMomoTowerOutsideColumnStepHandlers[];
 extern u8       D_801F534C[];
 extern u8       D_801F5350[];
 extern u8       D_801F5354[];

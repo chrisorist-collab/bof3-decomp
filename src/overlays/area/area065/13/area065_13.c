@@ -8,7 +8,8 @@
 
 /* func_801F2C6C */
 MATCH void Area_WorldMapShowSpot(void) {
-    AREA_SHOW_WORLDMAP_SPOT_RECORDS(D_801F50FC, 11, D_801F4DE0, D_801F525C, 2, 6, D_801F5268);
+    AREA_SHOW_WORLDMAP_SPOT_RECORDS(g_AreaMomoTowerWorldMapSpots, 11, D_801F4DE0,
+                                    g_AreaMomoTowerWorldMapFishingLocations, 2, 6, g_AreaMomoTowerWorldMapManilloName);
 }
 
 /* Shared code, placed here for link order. */
@@ -47,7 +48,7 @@ MATCH static void Area_WorldMapSelectKeyScript(void) {
     u8     next_step;
     s32    full_scale;
 
-    WORLD_MAP_SELECT_KEY_SCRIPT(D_801F4DB4);
+    WORLD_MAP_SELECT_KEY_SCRIPT(g_AreaMomoTowerWorldMapKeys);
 }
 
 /* Shared code, placed here for link order. */
@@ -109,7 +110,8 @@ MATCH void Area_HUDBoxSlideOut(void) {
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"
 
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */
-WorldMapKey D_801F4DB4[11] = {
+/* D_801F4DB4 */
+WorldMapKey g_AreaMomoTowerWorldMapKeys[11] = {
     {0x0047, 0x09, 0x00},
     {0x002A, 0x04, 0x00},
     {0x0036, 0x02, 0x00},
@@ -168,14 +170,16 @@ u8 g_AreaSetupStream[288] = {
     0x1E, 0x02, 0xE0, 0x18, 0x00, 0x37, 0x00, 0x46, 0x03, 0xE0, 0x58, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0x00,
 };
 
-u8 D_801F5000[72] = {
+/* D_801F5000 */
+u8 g_AreaMomoTowerWorldMapScriptStream[72] = {
     0x5F, 0x5F, 0x5F, 0x2D, 0x1C, 0x4A, 0x1C, 0x4C, 0x4C, 0x4C, 0x4C, 0x3C, 0xA0, 0x01, 0x3C, 0xFF, 0x0C, 0x00,
     0xDC, 0xB2, 0x00, 0xEB, 0x0E, 0x01, 0x01, 0x00, 0xFD, 0xA1, 0x02, 0x5A, 0xB2, 0x01, 0xE6, 0x00, 0x00, 0x00,
     0x51, 0xF4, 0x03, 0x80, 0x10, 0xF4, 0x08, 0x00, 0x48, 0xA2, 0xF4, 0x08, 0x80, 0x08, 0xA2, 0x0E, 0x01, 0x01,
     0x00, 0xE9, 0xFA, 0x00, 0x00, 0x80, 0xF8, 0x00, 0xFF, 0x00, 0xB2, 0x02, 0x5F, 0xA2, 0xFF, 0x00, 0x00, 0x00,
 };
 
-u8* g_AreaScripts[3] = {D_801F5000, D_801F5000 + 0x10, D_801F5000 + 0x24};
+u8* g_AreaScripts[3] = {g_AreaMomoTowerWorldMapScriptStream, g_AreaMomoTowerWorldMapScriptStream + 0x10,
+                        g_AreaMomoTowerWorldMapScriptStream + 0x24};
 
 u8 g_AreaCameraScript0[20] = {
     0xF4, 0x02, 0x80, 0x01, 0xF4, 0x08, 0x80, 0x60, 0xE9, 0xFA,
@@ -184,14 +188,16 @@ u8 g_AreaCameraScript0[20] = {
 
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
-u8 D_801F506C[48] = {
+/* D_801F506C */
+u8 g_AreaMomoTowerWorldMapScripts14Stream[48] = {
     0x81, 0x00, 0x00, 0x00, 0x81, 0x01, 0x00, 0x00, 0x81, 0x02, 0x00, 0x00, 0x0D, 0x28, 0x00, 0x3E,
     0x00, 0x30, 0xEB, 0xA1, 0x63, 0xEF, 0x00, 0x00, 0x0D, 0x28, 0x00, 0x3E, 0x00, 0x30, 0xEB, 0xA1,
     0x63, 0xEF, 0x00, 0x00, 0x0D, 0x28, 0x00, 0x3E, 0x00, 0x30, 0xEB, 0xA1, 0x63, 0xEF, 0x00, 0x00,
 };
 
-u8* g_AreaScripts14[6] = {D_801F506C,       D_801F506C + 0x4,  D_801F506C + 0x8,
-                          D_801F506C + 0xC, D_801F506C + 0x18, D_801F506C + 0x24};
+u8* g_AreaScripts14[6] = {g_AreaMomoTowerWorldMapScripts14Stream,        g_AreaMomoTowerWorldMapScripts14Stream + 0x4,
+                          g_AreaMomoTowerWorldMapScripts14Stream + 0x8,  g_AreaMomoTowerWorldMapScripts14Stream + 0xC,
+                          g_AreaMomoTowerWorldMapScripts14Stream + 0x18, g_AreaMomoTowerWorldMapScripts14Stream + 0x24};
 
 Callback g_AreaSteps[1] = {UI_MessageClearOnCancel};
 
@@ -219,7 +225,8 @@ AreaLoad g_AreaLoad = {
     Fishing_ShowLocation,
 };
 
-u16 D_801F50FC[11][16] = {
+/* D_801F50FC */
+u16 g_AreaMomoTowerWorldMapSpots[11][16] = {
     {71, 3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3,  3 },
     {42, 4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4 },
     {68, 5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5 },
@@ -233,12 +240,14 @@ u16 D_801F50FC[11][16] = {
     {55, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14},
 };
 
-FishingLocationRow D_801F525C[2] = {
+/* D_801F525C */
+FishingLocationRow g_AreaMomoTowerWorldMapFishingLocations[2] = {
     {0x03, {0x0B, 0x0C, 0x0F, 0x10, 0x16}},
     {0x04, {0x01, 0x03, 0x04, 0x06, 0x08}},
 };
 
-u8 D_801F5268[12] = {
+/* D_801F5268 */
+u8 g_AreaMomoTowerWorldMapManilloName[12] = {
     0x4D, 0x61, 0x6E, 0x69, 0x6C, 0x6C, 0x6F, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 

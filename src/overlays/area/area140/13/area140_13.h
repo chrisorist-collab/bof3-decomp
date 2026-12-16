@@ -14,23 +14,23 @@
  * second byte. */
 
 /* The state handler tables the dispatchers index. */
-extern Callback D_801F47C4[];
+extern Callback g_AreaBlockRoomGateStepHandlers[];
 /* D_801F47DC */
 extern Callback g_AreaBlockRoomLiftStepHandlers[];
 
 /* Start cell, facing and initial parameter byte (step) for each block-room actor. */
-extern SceneTrigger D_801F47F4[];
+extern SceneTrigger g_AreaBlockRoomLiftTriggers[];
 
 /* The overlay step the timer enters. */
 
 /* The four corner offsets (x, y, z) of each quad shape, biased by 0x80 in x and y. */
-extern s8  D_801F4800[][4][3];
+extern s8  g_AreaBlockRoomLiftCornerOffsets[][4][3];
 /* The six quads of each facing: cell x and y step, shape and tile column. */
-extern u8  D_801F4824[][6][4];
+extern u8  g_AreaBlockRoomLiftQuads[][6][4];
 /* The base height of each facing's quads. */
-extern u16 D_801F4854[];
+extern u16 g_AreaBlockRoomLiftHeights[];
 /* The tile row of each quad shape. */
-extern u8  D_801F4858[];
+extern u8  g_AreaBlockRoomLiftTileFlags[];
 
 /* The script index and the mirror flag of each facing pair, read by Area_BlockRoomControlCrane. */
 extern u8       D_801F4A6C[];

@@ -132,4 +132,7 @@ void Area_BlackShipAmmoniteSpawnSecondActorAtFocus(void);
 void Area_SpawnType93AtFocus(void);
 void Area_SpawnType99AtFocus(void);
 
+/* D_801F5804 */
+extern Callback g_AreaBlackShipAmmoniteChaserModeHandlers[5];
+
 #endif

@@ -513,6 +513,7 @@ MATCH static void Area_Row1CaughtLeader(void) {
 
 /* func_801F3E0C */
 /* Shared code, placed here for link order. */
+#define AREA_DISPATCH_MODE_HANDLERS g_AreaBlackShipAmmoniteChaserModeHandlers
 #include "overlays/area/shared/Area_DispatchMode.inc.c"
 
 /* func_801F3E50 */
@@ -932,57 +933,58 @@ u8 g_AreaBlackShipAmmoniteChaserRolls[32] = {0x03, 0x04, 0x04, 0x05, 0x03, 0x05,
                                              0x1E, 0x1E, 0x1E, 0x3C, 0x3C, 0x3C, 0x28, 0x28, 0x28, 0x28};
 
 /* D_801F5744 */
-Callback g_AreaModeHandlers[24]                      = {Area_BlackShipAmmoniteEnterMode1,
-                                                        Area_Row0StepSceneModes,
-                                                        Area_Row0AdvanceMode3,
-                                                        Area_Row0TestCaughtMode4,
-                                                        Area_Row0AdvanceMode5,
-                                                        Area_Row0TestCaughtMode6,
-                                                        Area_Row0AdvanceMode7,
-                                                        Area_Row0TestCaughtMode8,
-                                                        Area_Row0AdvanceMode9,
-                                                        Area_Row0TestCaughtMode10,
-                                                        Area_Row0AdvanceMode11,
-                                                        Area_Row0TestCaughtMode12,
-                                                        Area_ChaserRestart,
-                                                        Area_BlackShipAmmoniteRow0StepDownToMode14,
-                                                        Area_Row0HoldThenMode15,
-                                                        Area_BlackShipAmmoniteRow0StepUpToMode16,
-                                                        Area_Row0HoldThenMode17,
-                                                        Area_BlackShipAmmoniteRow0StepDownToMode18,
-                                                        Area_Row0CountSteps,
-                                                        Area_DoNothing,
-                                                        Area_ChaserRetry,
-                                                        Area_ClearActor,
-                                                        Area_ChaserResolveEscape,
-                                                        Area_Row0CaughtLeader};
+Callback g_AreaModeHandlers[24]                       = {Area_BlackShipAmmoniteEnterMode1,
+                                                         Area_Row0StepSceneModes,
+                                                         Area_Row0AdvanceMode3,
+                                                         Area_Row0TestCaughtMode4,
+                                                         Area_Row0AdvanceMode5,
+                                                         Area_Row0TestCaughtMode6,
+                                                         Area_Row0AdvanceMode7,
+                                                         Area_Row0TestCaughtMode8,
+                                                         Area_Row0AdvanceMode9,
+                                                         Area_Row0TestCaughtMode10,
+                                                         Area_Row0AdvanceMode11,
+                                                         Area_Row0TestCaughtMode12,
+                                                         Area_ChaserRestart,
+                                                         Area_BlackShipAmmoniteRow0StepDownToMode14,
+                                                         Area_Row0HoldThenMode15,
+                                                         Area_BlackShipAmmoniteRow0StepUpToMode16,
+                                                         Area_Row0HoldThenMode17,
+                                                         Area_BlackShipAmmoniteRow0StepDownToMode18,
+                                                         Area_Row0CountSteps,
+                                                         Area_DoNothing,
+                                                         Area_ChaserRetry,
+                                                         Area_ClearActor,
+                                                         Area_ChaserResolveEscape,
+                                                         Area_Row0CaughtLeader};
 /* D_801F57A4 */
-Callback g_AreaBlackShipAmmoniteRow1ModeHandlers[24] = {Area_BlackShipAmmoniteRow1EnterMode1,
-                                                        Area_Row1StepSceneModes,
-                                                        Area_Row1AdvanceMode3,
-                                                        Area_Row1TestCaughtMode4,
-                                                        Area_Row1AdvanceMode5,
-                                                        Area_Row1TestCaughtMode6,
-                                                        Area_Row1AdvanceMode7,
-                                                        Area_Row1TestCaughtMode8,
-                                                        Area_Row1AdvanceMode9,
-                                                        Area_Row1TestCaughtMode10,
-                                                        Area_Row1AdvanceMode11,
-                                                        Area_Row1TestCaughtMode12,
-                                                        Area_ClearMode,
-                                                        Area_BlackShipAmmoniteRow1StepDownToMode14,
-                                                        Area_Row1HoldThenMode15,
-                                                        Area_BlackShipAmmoniteRow1StepUpToMode16,
-                                                        Area_Row1HoldThenMode17,
-                                                        Area_BlackShipAmmoniteRow1StepDownToMode18,
-                                                        Area_Row1CountSteps,
-                                                        Area_Row1DoNothing,
-                                                        Area_Row1DoNothing2,
-                                                        Area_Row1ClearActor,
-                                                        Area_Row1ClearActor2,
-                                                        Area_Row1CaughtLeader};
-Callback D_801F5804[5] = {Area_WaitPressRight, Area_ChaserRollWatch, Area_ChaserWatchInput, Area_ChaserPauseWait,
-                          Area_ChaserClearActor};
+Callback g_AreaBlackShipAmmoniteRow1ModeHandlers[24]  = {Area_BlackShipAmmoniteRow1EnterMode1,
+                                                         Area_Row1StepSceneModes,
+                                                         Area_Row1AdvanceMode3,
+                                                         Area_Row1TestCaughtMode4,
+                                                         Area_Row1AdvanceMode5,
+                                                         Area_Row1TestCaughtMode6,
+                                                         Area_Row1AdvanceMode7,
+                                                         Area_Row1TestCaughtMode8,
+                                                         Area_Row1AdvanceMode9,
+                                                         Area_Row1TestCaughtMode10,
+                                                         Area_Row1AdvanceMode11,
+                                                         Area_Row1TestCaughtMode12,
+                                                         Area_ClearMode,
+                                                         Area_BlackShipAmmoniteRow1StepDownToMode14,
+                                                         Area_Row1HoldThenMode15,
+                                                         Area_BlackShipAmmoniteRow1StepUpToMode16,
+                                                         Area_Row1HoldThenMode17,
+                                                         Area_BlackShipAmmoniteRow1StepDownToMode18,
+                                                         Area_Row1CountSteps,
+                                                         Area_Row1DoNothing,
+                                                         Area_Row1DoNothing2,
+                                                         Area_Row1ClearActor,
+                                                         Area_Row1ClearActor2,
+                                                         Area_Row1CaughtLeader};
+/* D_801F5804 */
+Callback g_AreaBlackShipAmmoniteChaserModeHandlers[5] = {
+    Area_WaitPressRight, Area_ChaserRollWatch, Area_ChaserWatchInput, Area_ChaserPauseWait, Area_ChaserClearActor};
 
 /* D_801F5818 */
 s32 g_AreaBlackShipAmmoniteQuadEmitterCount = 0;

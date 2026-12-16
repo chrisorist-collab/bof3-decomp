@@ -11,13 +11,13 @@ static void Area_HugeSlugDrawColumn(s32 steps);
 
 /* func_801F2C04 */
 MATCH static void Area_HugeSlugShakeUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F45CC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaHugeSlugShakeModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */
 MATCH static void Area_PickRandomMode(void) {
     SELF(Actor)->timer       = 0;
-    SELF(Actor)->header.mode = D_801F45C4[RANDOM_MASK(7)];
+    SELF(Actor)->header.mode = g_AreaHugeSlugRandomModes[RANDOM_MASK(7)];
 }
 
 /* func_801F2C88 */
@@ -133,7 +133,7 @@ MATCH static void Area_HugeSlugShakeRepeat(void) {
 
 /* func_801F2E98 */
 MATCH static void Area_HugeSlugSlideUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F45EC, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaHugeSlugSlideStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Clears the work halfword, routes the state by the overlay flag and the camera,
@@ -239,7 +239,7 @@ MATCH static void Area_HugeSlugDrawSlide(void) {
 
 /* func_801F358C */
 MATCH static void Area_HugeSlugRaysUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4604, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaHugeSlugRaysStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F35D0 */
@@ -361,7 +361,7 @@ MATCH static void Area_HugeSlugDrawRays(s32 level) {
 
 /* func_801F3AFC */
 MATCH static void Area_HugeSlugSpawnUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F460C, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaHugeSlugSpawnStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3B40 */
@@ -391,8 +391,8 @@ MATCH static void Area_HugeSlugSpawnStep(void) {
         g_SpawnedActors[index].type         = 0x18;
         g_SpawnedActors[index].header.mode  = 0x58;
         g_SpawnedActors[index].header.step  = 0;
-        g_SpawnedActors[index].pos.x.fixed  = D_801F4614[SELF(Actor)->param.value].x << 12;
-        g_SpawnedActors[index].pos.y.fixed  = D_801F4614[SELF(Actor)->param.value].y << 12;
+        g_SpawnedActors[index].pos.x.fixed  = g_AreaHugeSlugSpawnCoords[SELF(Actor)->param.value].x << 12;
+        g_SpawnedActors[index].pos.y.fixed  = g_AreaHugeSlugSpawnCoords[SELF(Actor)->param.value].y << 12;
         SELF(Actor)->timer                  = RANDOM_MASK(15) + 20;
         SELF(Actor)->param.value            = (SELF(Actor)->param.value + 1) & 0x7;
     }
@@ -400,7 +400,7 @@ MATCH static void Area_HugeSlugSpawnStep(void) {
 
 /* func_801F3D08 */
 MATCH static void Area_HugeSlugColumnUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4634, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaHugeSlugColumnStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3D4C */
@@ -485,7 +485,7 @@ MATCH static void Area_HugeSlugDrawColumn(s32 steps) {
 /* Area_ClaimPartySlot0Type1 */
 /* func_801F4138 */
 MATCH static void Area_ClaimPartySlot0Type1(void) {
-    Area_ClaimPartyActor(0, D_801F4644, 1);
+    Area_ClaimPartyActor(0, g_AreaHugeSlugPartyActorSelections, 1);
 }
 
 /* Shared code, placed here for link order. */
@@ -499,42 +499,42 @@ MATCH static void Area_ClaimPartySlot0Type1(void) {
 /* Area_ClaimPartySlot0Type4 */
 /* func_801F4224 */
 MATCH static void Area_ClaimPartySlot0Type4(void) {
-    Area_ClaimPartyActor(0, D_801F4644, 4);
+    Area_ClaimPartyActor(0, g_AreaHugeSlugPartyActorSelections, 4);
 }
 
 /* Area_ClaimSlot0Alt */
 /* Area_ClaimSlot0Alt */
 /* func_801F42A4 */
 MATCH static void Area_ClaimSlot0Alt(void) {
-    Area_ClaimPartyActor(0, D_801F4644 + 12, 1);
+    Area_ClaimPartyActor(0, g_AreaHugeSlugPartyActorSelections + 12, 1);
 }
 
 /* Area_ClaimPartySlot1Type1 */
 /* Area_ClaimPartySlot1Type1 */
 /* func_801F4324 */
 MATCH static void Area_ClaimPartySlot1Type1(void) {
-    Area_ClaimPartyActor(1, D_801F4644 + 12, 1);
+    Area_ClaimPartyActor(1, g_AreaHugeSlugPartyActorSelections + 12, 1);
 }
 
 /* Area_ClaimPartySlot2Type1 */
 /* Area_ClaimPartySlot2Type1 */
 /* func_801F43A4 */
 MATCH static void Area_ClaimPartySlot2Type1(void) {
-    Area_ClaimPartyActor(2, D_801F4644 + 12, 1);
+    Area_ClaimPartyActor(2, g_AreaHugeSlugPartyActorSelections + 12, 1);
 }
 
 /* Area_ClaimPartySlot2Type3 */
 /* Area_ClaimPartySlot2Type3 */
 /* func_801F4424 */
 MATCH static void Area_ClaimPartySlot2Type3(void) {
-    Area_ClaimPartyActor(2, D_801F4644 + 12, 3);
+    Area_ClaimPartyActor(2, g_AreaHugeSlugPartyActorSelections + 12, 3);
 }
 
 /* Area_ClaimPartySlot2Type4 */
 /* Area_ClaimPartySlot2Type4 */
 /* func_801F44A4 */
 MATCH static void Area_ClaimPartySlot2Type4(void) {
-    Area_ClaimPartyActor(2, D_801F4644, 4);
+    Area_ClaimPartyActor(2, g_AreaHugeSlugPartyActorSelections, 4);
 }
 
 /* func_801F4524 */
@@ -562,20 +562,27 @@ MATCH static void Area_AnswerPickScript(void) {
     }
 }
 
-u8 D_801F45C4[8] = {1, 4, 4, 1, 1, 4, 4, 1};
+/* D_801F45C4 */
+u8 g_AreaHugeSlugRandomModes[8] = {1, 4, 4, 1, 1, 4, 4, 1};
 
-Callback D_801F45CC[8] = {Area_PickRandomMode,     Area_HugeSlugShakeNudgeY, Area_HugeSlugShakeHoldY,
-                          Area_HugeSlugShakeBackY, Area_HugeSlugShakeNudgeX, Area_HugeSlugShakeHoldX,
-                          Area_HugeSlugShakeBackX, Area_HugeSlugShakeRepeat};
+/* D_801F45CC */
+Callback g_AreaHugeSlugShakeModeHandlers[8] = {
+    Area_PickRandomMode,      Area_HugeSlugShakeNudgeY, Area_HugeSlugShakeHoldY, Area_HugeSlugShakeBackY,
+    Area_HugeSlugShakeNudgeX, Area_HugeSlugShakeHoldX,  Area_HugeSlugShakeBackX, Area_HugeSlugShakeRepeat};
 
-Callback D_801F45EC[6] = {Area_HugeSlugSlideStart, Area_HugeSlugSlideWait, Area_HugeSlugSlideOut,
-                          Area_HugeSlugSlideHold,  Area_HugeSlugSlideIn,   Area_HugeSlugSlideWaitFlag};
+/* D_801F45EC */
+Callback g_AreaHugeSlugSlideStepHandlers[6] = {Area_HugeSlugSlideStart, Area_HugeSlugSlideWait,
+                                               Area_HugeSlugSlideOut,   Area_HugeSlugSlideHold,
+                                               Area_HugeSlugSlideIn,    Area_HugeSlugSlideWaitFlag};
 
-Callback D_801F4604[2] = {Area_HugeSlugRaysWait, Area_HugeSlugRaysStep};
+/* D_801F4604 */
+Callback g_AreaHugeSlugRaysStepHandlers[2] = {Area_HugeSlugRaysWait, Area_HugeSlugRaysStep};
 
-Callback D_801F460C[2] = {Area_HugeSlugSpawnStart, Area_HugeSlugSpawnStep};
+/* D_801F460C */
+Callback g_AreaHugeSlugSpawnStepHandlers[2] = {Area_HugeSlugSpawnStart, Area_HugeSlugSpawnStep};
 
-Vec2U16 D_801F4614[8] = {
+/* D_801F4614 */
+Vec2U16 g_AreaHugeSlugSpawnCoords[8] = {
     {112, 864},
     {80,  832},
     {112, 816},
@@ -586,11 +593,13 @@ Vec2U16 D_801F4614[8] = {
     {120, 832}
 };
 
-Callback D_801F4634[4] = {Area_HugeSlugColumnStart, Area_DrawTimedStep, Area_HugeSlugColumnHold,
-                          Area_HugeSlugColumnFade};
+/* D_801F4634 */
+Callback g_AreaHugeSlugColumnStepHandlers[4] = {Area_HugeSlugColumnStart, Area_DrawTimedStep, Area_HugeSlugColumnHold,
+                                                Area_HugeSlugColumnFade};
 
-u8 D_801F4644[AREA_SLUG_SELECTION_BYTES] = {0, 0, 44, 0, 42, 34, 18, 30, 30, 0, 0, 0,
-                                            0, 0, 40, 0, 38, 40, 18, 38, 38, 0, 0, 0};
+/* D_801F4644 */
+u8 g_AreaHugeSlugPartyActorSelections[AREA_SLUG_SELECTION_BYTES] = {0, 0, 44, 0, 42, 34, 18, 30, 30, 0, 0, 0,
+                                                                    0, 0, 40, 0, 38, 40, 18, 38, 38, 0, 0, 0};
 
 u8 g_AreaExits[96] = {91, 74, 118, 0, 0, 4,  128, 12, 1, 2, 3, 0, 89, 69, 118, 0, 0,   7,  128, 7,  1, 2, 3, 0,
                       89, 65, 118, 0, 0, 7,  128, 3,  1, 2, 3, 0, 81, 77, 118, 0, 128, 71, 0,   4,  0, 2, 5, 0,

@@ -7,7 +7,7 @@ static void Area_MyriaRoomSetPose(u8* pairs, s32 facing);
 /* func_801F3C8C */
 MATCH static void Area_StartPaletteAnimation(void) {
     GFX_PaletteFreeSlotOwner(g_Self);
-    GFX_PaletteStartAnimation(SELF(u8), (u8*)D_801F66D4);
+    GFX_PaletteStartAnimation(SELF(u8), (u8*)g_AreaMyriaRoomPaletteFrames);
     SELF(Actor)->mirror = 1;
     Script_Select(9);
 }
@@ -125,8 +125,8 @@ MATCH static void Area_MyriaRoomStepByScript(void) {
     record += g_ScriptState->cursor;
     if (g_ScriptVars[0] < record[2]) {
         work = SELF(Actor);
-        work->pos.x.fixed += D_801F6754[work->counter & 0xF] << 11;
-        work->pos.y.fixed -= D_801F6754[work->counter & 0xF] << 11;
+        work->pos.x.fixed += g_AreaMyriaRoomShakeOffsets[work->counter & 0xF] << 11;
+        work->pos.y.fixed -= g_AreaMyriaRoomShakeOffsets[work->counter & 0xF] << 11;
         work->counter--;
         g_GameState->u.field.slide_counter -= 2;
     } else {
@@ -176,7 +176,7 @@ MATCH static void Area_MyriaRoomFaceAwayFromLeader(void) {
     row   = table[g_ScriptState->script_index];
     row += g_ScriptState->cursor;
     step = row[2];
-    Area_MyriaRoomSetPose(D_801F6748[step], g_Game.members[0].facing ^ 0x4);
+    Area_MyriaRoomSetPose(g_AreaMyriaRoomPoseScripts[step], g_Game.members[0].facing ^ 0x4);
     g_ScriptState->cursor++;
 }
 
@@ -278,11 +278,14 @@ MATCH s32 Area_ReturnZero(void) {
     return 0;
 }
 
-Callback D_801F4FAC[4] = {Area_MyriaRoomParticlesStop, Area_MyriaRoomParticlesEmit, Area_MyriaRoomParticlesEmitOn,
-                          Area_MyriaRoomShotsRun};
+/* D_801F4FAC */
+Callback g_AreaMyriaRoomParticleModeHandlers[4] = {Area_MyriaRoomParticlesStop, Area_MyriaRoomParticlesEmit,
+                                                   Area_MyriaRoomParticlesEmitOn, Area_MyriaRoomShotsRun};
 
-Callback D_801F4FBC[5] = {Area_MyriaRoomCellLiftPlace, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
-                          Area_ActorAdvanceWhenPartyAway, Area_SlideScreenDown16};
+/* D_801F4FBC */
+Callback g_AreaMyriaRoomCellLiftStepHandlers[5] = {Area_MyriaRoomCellLiftPlace, Area_ActorAdvanceWhenPartyNear,
+                                                   Area_SlideScreenX, Area_ActorAdvanceWhenPartyAway,
+                                                   Area_SlideScreenDown16};
 
 u8 D_801F4FD0[24] = {128, 253, 128, 252, 0, 2, 128, 1, 29, 1, 128, 1, 9, 1, 96, 21, 51, 1, 15, 39, 1, 255, 194, 206};
 
@@ -808,16 +811,25 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u8 D_801F66AC[40] = {8, 32, 7, 4, 8, 39, 7, 4, 8, 46, 7, 4, 8, 53, 7, 4, 8,   60, 7, 4,
-                     8, 67, 7, 4, 8, 74, 7, 4, 8, 81, 7, 4, 8, 88, 7, 4, 255, 9,  0, 0};
+/* D_801F66AC */
+u8 g_AreaMyriaRoomPaletteSteps[40] = {8, 32, 7, 4, 8, 39, 7, 4, 8, 46, 7, 4, 8, 53, 7, 4, 8,   60, 7, 4,
+                                      8, 67, 7, 4, 8, 74, 7, 4, 8, 81, 7, 4, 8, 88, 7, 4, 255, 9,  0, 0};
 
-u8* D_801F66D4[17] = {D_801F66AC, D_801F66AC, D_801F66AC, D_801F66AC, D_801F66AC, D_801F66AC,
-                      D_801F66AC, D_801F66AC, D_801F66AC, D_801F66AC, D_801F66AC, D_801F66AC,
-                      D_801F66AC, D_801F66AC, D_801F66AC, D_801F66AC, D_801F66AC};
+/* D_801F66D4 */
+u8* g_AreaMyriaRoomPaletteFrames[17] = {
+    g_AreaMyriaRoomPaletteSteps, g_AreaMyriaRoomPaletteSteps, g_AreaMyriaRoomPaletteSteps, g_AreaMyriaRoomPaletteSteps,
+    g_AreaMyriaRoomPaletteSteps, g_AreaMyriaRoomPaletteSteps, g_AreaMyriaRoomPaletteSteps, g_AreaMyriaRoomPaletteSteps,
+    g_AreaMyriaRoomPaletteSteps, g_AreaMyriaRoomPaletteSteps, g_AreaMyriaRoomPaletteSteps, g_AreaMyriaRoomPaletteSteps,
+    g_AreaMyriaRoomPaletteSteps, g_AreaMyriaRoomPaletteSteps, g_AreaMyriaRoomPaletteSteps, g_AreaMyriaRoomPaletteSteps,
+    g_AreaMyriaRoomPaletteSteps};
 
-u8 D_801F6718[48] = {1, 0, 0, 1, 2, 1, 3, 1, 11, 0, 3, 0, 2, 0, 0, 0, 1,  0, 0, 1, 7, 1, 8, 1,
-                     9, 0, 8, 0, 7, 0, 0, 0, 1,  0, 0, 0, 2, 0, 3, 0, 10, 0, 3, 1, 2, 1, 0, 1};
+/* D_801F6718 */
+u8 g_AreaMyriaRoomPosePairs[48] = {1, 0, 0, 1, 2, 1, 3, 1, 11, 0, 3, 0, 2, 0, 0, 0, 1,  0, 0, 1, 7, 1, 8, 1,
+                                   9, 0, 8, 0, 7, 0, 0, 0, 1,  0, 0, 0, 2, 0, 3, 0, 10, 0, 3, 1, 2, 1, 0, 1};
 
-u8* D_801F6748[3] = {D_801F6718, &D_801F6718[16], &D_801F6718[32]};
+/* D_801F6748 */
+u8* g_AreaMyriaRoomPoseScripts[3] = {g_AreaMyriaRoomPosePairs, &g_AreaMyriaRoomPosePairs[16],
+                                     &g_AreaMyriaRoomPosePairs[32]};
 
-s8 D_801F6754[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
+/* D_801F6754 */
+s8 g_AreaMyriaRoomShakeOffsets[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};

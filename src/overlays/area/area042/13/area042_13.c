@@ -58,7 +58,7 @@ MATCH static void Area_BeamBarrierHurtParty(void) {
     u8 i;
 
     for (i = 0; i < 8; i++) {
-        SELF(Actor)->pos.x.fixed = TO_COORD(D_801F52E0[i]);
+        SELF(Actor)->pos.x.fixed = TO_COORD(g_AreaMomoTowerOutsideBarrierXs[i]);
         SELF(Actor)->pos.y.fixed = TO_COORD(16);
         code                     = Game_FindPartyMemberAt(SELF(Actor)->pos.x.fixed, TO_COORD(16), 0);
         if (code != 0xFF && (g_Game.walk_flags & (AREA_WALK_TRANSITION | AREA_WALK_LEADER_SWITCH_ACTIVE)) == 0 &&
@@ -173,28 +173,29 @@ MATCH static void Area_TowerDrawBridgeQuads(s32 depth, s32 color) {
         /* Cell coordinates into area view space: 128 units per cell (<<7), the grid origin at
          * AREA_CELL_ORIGIN and each quad edge AREA_CELL_HALF out; 0x40C0 is that origin plus the
          * three-half-cell inset, which has no name in the tree. */
-        vectors[0].vx = vectors[2].vx = (D_801F52F4[i].x << 7) - 0x40C0;
-        vectors[0].vy = vectors[1].vy = (D_801F52F4[i].y << 7) - 0x40C0;
-        vectors[1].vx = vectors[3].vx = ((D_801F52F4[i].x - 0x80) << 7) | AREA_CELL_HALF;
-        vectors[2].vy = vectors[3].vy = ((D_801F52F4[i].y - 0x80) << 7) | AREA_CELL_HALF;
+        vectors[0].vx = vectors[2].vx = (g_AreaMomoTowerOutsideQuadCells[i].x << 7) - 0x40C0;
+        vectors[0].vy = vectors[1].vy = (g_AreaMomoTowerOutsideQuadCells[i].y << 7) - 0x40C0;
+        vectors[1].vx = vectors[3].vx = ((g_AreaMomoTowerOutsideQuadCells[i].x - 0x80) << 7) | AREA_CELL_HALF;
+        vectors[2].vy = vectors[3].vy = ((g_AreaMomoTowerOutsideQuadCells[i].y - 0x80) << 7) | AREA_CELL_HALF;
         vectors[0].vz = vectors[1].vz = vectors[2].vz = vectors[3].vz = depth;
         RotTransPers4(&vectors[0], &vectors[1], &vectors[2], &vectors[3], (s32*)&prim->x0, (s32*)&prim->x1,
                       (s32*)&prim->x2, (s32*)&prim->x3, &p, &flag);
         Area_ApplyTileToQuad(AREA_QUAD_PART_WORD | color, prim, 1);
-        Area_CellAddPrim(TO_COORD(D_801F52F4[i].x), TO_COORD(D_801F52F4[i].y), D_801F52F4[i].z, sizeof(POLY_FT4));
+        Area_CellAddPrim(TO_COORD(g_AreaMomoTowerOutsideQuadCells[i].x), TO_COORD(g_AreaMomoTowerOutsideQuadCells[i].y),
+                         g_AreaMomoTowerOutsideQuadCells[i].z, sizeof(POLY_FT4));
         i++;
     } while (i < AREA_PAYLOAD_QUAD_COUNT);
 }
 
 /* func_801F3944 */
 MATCH static void Area_UpdateStep2(void) {
-    SYS_DISPATCH_BYTE(D_801F5334, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaMomoTowerOutsideColumnStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3988 */
 MATCH static void Area_LightColumnStart(void) {
     SELF(Actor)->timer = 0;
-    if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F532C[COORD_INT(SELF(Actor)->pos.x)])) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, g_AreaMomoTowerOutsideColumnFlags[COORD_INT(SELF(Actor)->pos.x)])) {
         Area_LightColumnCopyFrame(3);
         SELF(Actor)->header.step = 3;
     } else {
@@ -205,7 +206,8 @@ MATCH static void Area_LightColumnStart(void) {
 
 /* func_801F3A0C */
 MATCH static void Area_LightColumnWaitLit(void) {
-    if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F532C[COORD_INT(SELF(Actor)->pos.x)]) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, g_AreaMomoTowerOutsideColumnFlags[COORD_INT(SELF(Actor)->pos.x)]) !=
+        0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
@@ -224,7 +226,8 @@ MATCH static void Area_LightColumnLightUp(void) {
 
 /* func_801F3B24 */
 MATCH static void Area_LightColumnLit(void) {
-    if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F532C[COORD_INT(SELF(Actor)->pos.x)]) == 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, g_AreaMomoTowerOutsideColumnFlags[COORD_INT(SELF(Actor)->pos.x)]) ==
+        0) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step += 1;
     }
@@ -363,7 +366,7 @@ MATCH void Area_TimerEvent(void) {
                 thirtieths = timer % GAME_CLOCK_THIRTIETHS_PER_SECOND;
                 hundredths = thirtieths * 10 / 3;
                 UI_WindowDrawPanel(124, 46, 72, 17, 0);
-                TEXT_Format(g_UITextFormatBuffer, D_801F2C04, seconds, hundredths);
+                TEXT_Format(g_UITextFormatBuffer, g_AreaMomoTowerOutsideTimerFormat, seconds, hundredths);
                 g_UITextFormatBuffer[2] = 0x8F;
                 UI_TextDraw(140, 48, (seconds < 10) * 2, 5, g_UITextFormatBuffer);
                 (*selection)--;
@@ -441,7 +444,7 @@ MATCH void Area_TimerEvent(void) {
             thirtieths = timer % GAME_CLOCK_THIRTIETHS_PER_SECOND;
             hundredths = thirtieths * 10 / 3;
             UI_WindowDrawPanel(124, 46, 72, 17, 0);
-            TEXT_Format(g_UITextFormatBuffer, D_801F2C04, seconds, hundredths + RANDOM_MASK(3));
+            TEXT_Format(g_UITextFormatBuffer, g_AreaMomoTowerOutsideTimerFormat, seconds, hundredths + RANDOM_MASK(3));
             g_UITextFormatBuffer[2] = 0x8F;
             UI_TextDraw(140, 48, (seconds < 10) ? ((g_SaveData.scene_event_timer >> 1) & 2) : 0, 5,
                         g_UITextFormatBuffer);
@@ -531,12 +534,14 @@ u8 D_801F52C4[12] = {0, 0, 128, 128, 0, 128, 128, 0, 0, 0, 0, 0};
 Callback g_AreaModeHandlers[4] = {Area_BeamBarrierStart, Area_BeamBarrierWaitFlag, Area_BeamBarrierRun,
                                   Area_ClearActor};
 
-u8 D_801F52E0[8] = {66, 67, 68, 69, 74, 75, 76, 77};
+/* D_801F52E0 */
+u8 g_AreaMomoTowerOutsideBarrierXs[8] = {66, 67, 68, 69, 74, 75, 76, 77};
 
 /* D_801F52E8 */
 Callback g_AreaStepHandlers[3] = {Area_TowerBridgeWaitFlag, Area_TowerBridgeRise, Area_TowerBridgeFadeOut};
 
-AreaQuadCell D_801F52F4[18] = {
+/* D_801F52F4 */
+AreaQuadCell g_AreaMomoTowerOutsideQuadCells[18] = {
     {21, 18, 0},
     {23, 18, 0},
     {21, 20, 0},
@@ -557,10 +562,13 @@ AreaQuadCell D_801F52F4[18] = {
     {25, 28, 0},
 };
 
-u8 D_801F532C[8] = {18, 19, 20, 21, 11, 0, 0, 0};
+/* D_801F532C */
+u8 g_AreaMomoTowerOutsideColumnFlags[8] = {18, 19, 20, 21, 11, 0, 0, 0};
 
-Callback D_801F5334[6] = {Area_LightColumnStart, Area_LightColumnWaitLit, Area_LightColumnLightUp,
-                          Area_LightColumnLit,   Area_LightColumnDimOut,  Area_LightColumnFlicker};
+/* D_801F5334 */
+Callback g_AreaMomoTowerOutsideColumnStepHandlers[6] = {Area_LightColumnStart,   Area_LightColumnWaitLit,
+                                                        Area_LightColumnLightUp, Area_LightColumnLit,
+                                                        Area_LightColumnDimOut,  Area_LightColumnFlicker};
 
 u8 D_801F534C[20] = {1, 2, 3, 0, 1, 0, 0, 0, 4, 5, 6, 3, 0, 64, 72, 80, 88, 96, 11, 67};
 

@@ -6,13 +6,13 @@
 
 #include "overlays/area/worlds/world02.h"
 
-extern u8  D_801F3504[];
-extern u16 D_801F5348[];
-extern u16 D_801F5354[];
-extern u16 D_801F5358[];
+extern u8  g_AreaRhapalaDockActorSelections[];
+extern u16 g_AreaRhapalaDockPickMessages[];
+extern u16 g_AreaRhapalaDockPromptMessages[];
+extern u16 g_AreaRhapalaDockFlag22Messages[];
 extern u16 D_801F535C[];
 extern u8  D_801F5364[];
-extern u8  D_801F536C[];
+extern u8  g_AreaRhapalaDockSlot0Type4Selections[];
 
 void Area_AnswerPickMessage(void);
 void Area_AnswerRhapalaPickMessage(void);

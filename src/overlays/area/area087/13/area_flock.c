@@ -13,6 +13,7 @@ MATCH static void Area_RunFlockMode(void) {
 #include "overlays/area/shared/Actor_Flock.inc.c"
 
 /* func_801F45FC */
+#define AREA_DISPATCH_MODE_HANDLERS g_AreaRhapalaCellActorModeHandlers
 #include "overlays/area/shared/Area_DispatchMode.inc.c"
 
 /* Each access reloads the work cell: the stores go through its pointer, which

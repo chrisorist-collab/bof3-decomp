@@ -1,6 +1,7 @@
 /* The screen slide, zoom and HUD banner routines shared by the area overlays. */
 #include "area016_13.h"
 
+#define AREA_WORLD_MAP_KEYS g_AreaYraalWorldMapKeys
 #include "overlays/area/shared/Area_SelectWorldMapKeyScript.inc.c"
 
 static void Area_SetScreenOrigin(void);

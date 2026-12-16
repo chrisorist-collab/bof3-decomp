@@ -12,7 +12,7 @@ static bool Area_BlockRoomIsCellBlocked(s16 x, s16 y);
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F2C34 */
 MATCH static void Area_BlockRoomGateUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F47C4, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaBlockRoomGateStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F2C78 */
@@ -159,10 +159,10 @@ MATCH static void Area_BlockRoomLiftStart(void) {
     s32 i;
 
     i                             = COORD_INT(SELF(Actor)->pos.x);
-    COORD_INT(SELF(Actor)->pos.x) = D_801F47F4[i].x;
-    COORD_INT(SELF(Actor)->pos.y) = D_801F47F4[i].y;
-    SELF(Actor)->direction        = D_801F47F4[i].facing;
-    SELF(Actor)->param.value      = D_801F47F4[i].step;
+    COORD_INT(SELF(Actor)->pos.x) = g_AreaBlockRoomLiftTriggers[i].x;
+    COORD_INT(SELF(Actor)->pos.y) = g_AreaBlockRoomLiftTriggers[i].y;
+    SELF(Actor)->direction        = g_AreaBlockRoomLiftTriggers[i].facing;
+    SELF(Actor)->param.value      = g_AreaBlockRoomLiftTriggers[i].step;
     if (SELF(Actor)->direction == FACING_UP_LEFT) {
         COORD_INT(SELF(Actor)->pos.z) = 0;
         SELF(Actor)->header.step++;
@@ -303,30 +303,35 @@ MATCH static void Area_BlockRoomDrawLift(s32 facing, s32 height) {
     s32       corner;
 
     for (quad = 0; quad < 6; quad++) {
-        cell_x = TO_COORD(COORD_INT(SELF(Actor)->pos.x) + D_801F4824[facing][quad][0]);
-        cell_y = TO_COORD(COORD_INT(SELF(Actor)->pos.y) + D_801F4824[facing][quad][1]);
+        cell_x = TO_COORD(COORD_INT(SELF(Actor)->pos.x) + g_AreaBlockRoomLiftQuads[facing][quad][0]);
+        cell_y = TO_COORD(COORD_INT(SELF(Actor)->pos.y) + g_AreaBlockRoomLiftQuads[facing][quad][1]);
         SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 320, 256), NULL);
         Area_CellAddPrim(cell_x, cell_y, 1, sizeof(DR_MODE));
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         for (corner = 0; corner < 4; corner++) {
-            g_ScratchPadVectors[corner].vx = (((COORD_INT(SELF(Actor)->pos.x) + D_801F4824[facing][quad][0]) - 0x80 +
-                                               D_801F4800[D_801F4824[facing][quad][2]][corner][0]) *
-                                              128) -
-                                             0x40;
-            g_ScratchPadVectors[corner].vy = (((COORD_INT(SELF(Actor)->pos.y) + D_801F4824[facing][quad][1]) - 0x80 +
-                                               D_801F4800[D_801F4824[facing][quad][2]][corner][1]) *
-                                              128) -
-                                             0x40;
+            g_ScratchPadVectors[corner].vx =
+                (((COORD_INT(SELF(Actor)->pos.x) + g_AreaBlockRoomLiftQuads[facing][quad][0]) - 0x80 +
+                  g_AreaBlockRoomLiftCornerOffsets[g_AreaBlockRoomLiftQuads[facing][quad][2]][corner][0]) *
+                 128) -
+                0x40;
+            g_ScratchPadVectors[corner].vy =
+                (((COORD_INT(SELF(Actor)->pos.y) + g_AreaBlockRoomLiftQuads[facing][quad][1]) - 0x80 +
+                  g_AreaBlockRoomLiftCornerOffsets[g_AreaBlockRoomLiftQuads[facing][quad][2]][corner][1]) *
+                 128) -
+                0x40;
             g_ScratchPadVectors[corner].vz =
-                D_801F4854[facing] + D_801F4800[D_801F4824[facing][quad][2]][corner][2] * 128 - height;
+                g_AreaBlockRoomLiftHeights[facing] +
+                g_AreaBlockRoomLiftCornerOffsets[g_AreaBlockRoomLiftQuads[facing][quad][2]][corner][2] * 128 - height;
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
                       &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
-        Area_ApplyTileToQuad(
-            (0x12 << 24) + (D_801F4858[D_801F4824[facing][quad][2]] << 16) + D_801F4824[facing][quad][3], prim, 1);
+        Area_ApplyTileToQuad((0x12 << 24) +
+                                 (g_AreaBlockRoomLiftTileFlags[g_AreaBlockRoomLiftQuads[facing][quad][2]] << 16) +
+                                 g_AreaBlockRoomLiftQuads[facing][quad][3],
+                             prim, 1);
         Area_CellAddPrim(cell_x, cell_y, 1, sizeof(POLY_FT4));
     }
 }
@@ -614,34 +619,41 @@ MATCH static void Area_BlockRoomCountdownEnd(void) {
     Actor_Clear();
 }
 
-Callback D_801F47C4[6] = {Area_BlockRoomGateStart,    Area_BlockRoomGateWaitNear, Area_BlockRoomGateOpen,
-                          Area_BlockRoomGateWaitAway, Area_BlockRoomGateClose,    Area_BlockRoomGateWaitFlag};
+/* D_801F47C4 */
+Callback g_AreaBlockRoomGateStepHandlers[6] = {Area_BlockRoomGateStart, Area_BlockRoomGateWaitNear,
+                                               Area_BlockRoomGateOpen,  Area_BlockRoomGateWaitAway,
+                                               Area_BlockRoomGateClose, Area_BlockRoomGateWaitFlag};
 
 /* D_801F47DC */
 Callback g_AreaBlockRoomLiftStepHandlers[6] = {Area_BlockRoomLiftStart,        Area_BlockRoomLiftWaitFlag,
                                                Area_BlockRoomLiftRaise,        Area_BlockRoomLiftTileOverlay,
                                                Area_BlockRoomLiftWaitFlagBack, Area_BlockRoomLiftLower};
 
-SceneTrigger D_801F47F4[3] = {
+/* D_801F47F4 */
+SceneTrigger g_AreaBlockRoomLiftTriggers[3] = {
     {72, 29, 1, 95},
     {78, 29, 1, 94},
     {88, 10, 0, 98}
 };
 
-s8 D_801F4800[3][4][3] = {
+/* D_801F4800 */
+s8 g_AreaBlockRoomLiftCornerOffsets[3][4][3] = {
     {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {1, 1, 0}},
     {{1, 1, 0}, {1, 0, 0}, {1, 1, 1}, {1, 0, 1}},
     {{0, 1, 0}, {1, 1, 0}, {0, 1, 1}, {1, 1, 1}}
 };
 
-u8 D_801F4824[2][6][4] = {
+/* D_801F4824 */
+u8 g_AreaBlockRoomLiftQuads[2][6][4] = {
     {{0, 0, 0, 8}, {1, 0, 0, 9}, {0, 1, 0, 24}, {0, 1, 2, 40}, {1, 1, 0, 25}, {1, 1, 2, 41}},
     {{0, 0, 0, 6}, {1, 0, 0, 7}, {1, 0, 1, 39}, {0, 1, 0, 22}, {1, 1, 0, 23}, {1, 1, 1, 38}}
 };
 
-u16 D_801F4854[2] = {256, 128};
+/* D_801F4854 */
+u16 g_AreaBlockRoomLiftHeights[2] = {256, 128};
 
-u8 D_801F4858[4] = {128, 96, 112, 0};
+/* D_801F4858 */
+u8 g_AreaBlockRoomLiftTileFlags[4] = {128, 96, 112, 0};
 
 u8 g_AreaExits[156] = {13, 70, 139, 0, 0, 89, 128, 11, 1, 2, 3,  0, 93, 39, 139, 0, 128, 63, 0,   65, 0, 2, 5,  0,
                        39, 6,  140, 0, 0, 64, 128, 5,  1, 2, 3,  0, 63, 5,  140, 0, 0,   38, 128, 6,  1, 2, 23, 0,

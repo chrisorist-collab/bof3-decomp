@@ -13,3 +13,10 @@ Area_BeydSpawnType1AtMember0 = { addr = 0x801F355C, type = "func", source = "are
 Area_BeydSpawnType1AtMember1 = { addr = 0x801F3708, type = "func", source = "area092 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BeydSpawnType1AtMember2 = { addr = 0x801F38B4, type = "func", source = "area092 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_BeydPlayBGM3D = { addr = 0x801F3A60, type = "func", source = "area092 routine; role read from the body, the PC port routine at the same address agrees" }
+g_AreaBeydTrainingType3Selections = { addr = 0x801F3A88, type = "u8", size = 0x8, source = "Party member actor selections passed to ACTOR_SEED_PARTY_SLOT in Area_BeydSpawnType3AtMember*." }
+g_AreaBeydTrainingType1Selections = { addr = 0x801F3A90, type = "u8", size = 0x8, source = "Party member actor selections passed to ACTOR_SEED_PARTY_SLOT in Area_BeydSpawnType1AtMember*." }
+g_AreaBeydTrainingScenarioMessages = { addr = 0x801F41B0, type = "u16", size = 0xC, source = "Message IDs indexed by choice in Area_AnswerSetScenarioStep." }
+g_AreaBeydTrainingStep0Messages = { addr = 0x801F41BC, type = "u16", size = 0x4, source = "Message IDs indexed by choice in Area_AnswerRunStep0." }
+g_AreaBeydTrainingStartMessages = { addr = 0x801F41C0, type = "u16", size = 0x4, source = "Message IDs indexed by choice in Area_AnswerBeydTrainingStart." }
+g_AreaBeydTrainingFlag27Messages = { addr = 0x801F41C4, type = "u16", size = 0x4, source = "Message IDs indexed by choice in Area_AnswerRunByFlag27." }
+g_AreaBeydTrainingType4Selections = { addr = 0x801F41C8, type = "u8", size = 0x7, source = "Party member actor selections passed to ACTOR_SEED_PARTY_SLOT in Area_BeydSpawnType4AtMember0." }

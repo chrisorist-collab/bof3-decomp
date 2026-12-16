@@ -11,7 +11,8 @@ u8 g_AreaSetupStream[68] = {224, 0,  0,   0,   0,   0,  0, 224, 24, 0,  20, 0,  
 
 void* g_AreaScripts[1] = {g_AreaScripts};
 
-AreaDefRow D_801F6A08[2] = {
+/* D_801F6A08 */
+AreaDefRow g_AreaTidalCavesDefRows[2] = {
     {{36, 0, 0, 0}, (PanelPiece*)AREA_PANEL_BASE},
     {{36, 0, 0, 0}, (PanelPiece*)AREA_PANEL_BASE},
 };
@@ -20,7 +21,7 @@ u8 g_AreaRoutePoints[8] = {0, 0, 240, 254, 208, 255, 0, 0};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
-                       D_801F6A08,
+                       g_AreaTidalCavesDefRows,
                        g_AreaRoutePoints,
                        g_AreaScripts,
                        NULL,
@@ -39,8 +40,9 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        Area_TidalCavesInit};
 
-Callback D_801F6A64[5] = {Area_SceneInitActor, Area_SelectWorldMapKeyScript, Area_WidenActor,
-                          Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
+/* D_801F6A64 */
+Callback g_AreaTidalCavesScreenModeHandlers[5] = {Area_SceneInitActor, Area_SelectWorldMapKeyScript, Area_WidenActor,
+                                                  Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
 
 /* D_801F6A78 */
 Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_UpdateHUD};
@@ -52,12 +54,15 @@ Callback g_AreaStepHandlers[4] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_
 Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_RaiseHUDBanner, Area_CountHUDBannerHold,
                                      Area_StepHUDBannerDown};
 
-u8 D_801F6AA0[88] = {112, 48, 0,  0,  56, 16, 8,  80,  56, 8,  8,  96,  56, 16, 8,  104, 128, 24,  0,  56, 8,  24,
-                     0,   80, 8,  8,  64, 80, 8,  8,   72, 80, 8,  8,   64, 88, 8,  8,   72,  88,  8,  8,  64, 96,
-                     8,   8,  72, 96, 8,  8,  64, 104, 8,  8,  72, 104, 8,  8,  80, 80,  8,   8,   88, 80, 8,  8,
-                     80,  88, 8,  8,  88, 88, 8,  8,   80, 96, 8,  8,   88, 96, 8,  8,   80,  104, 8,  8,  88, 104};
+/* D_801F6AA0 */
+u8 g_AreaTidalCavesHUDSpriteCells[88] = {112, 48,  0,  0,  56, 16, 8,  80, 56, 8,  8,  96,  56, 16, 8,  104, 128, 24,
+                                         0,   56,  8,  24, 0,  80, 8,  8,  64, 80, 8,  8,   72, 80, 8,  8,   64,  88,
+                                         8,   8,   72, 88, 8,  8,  64, 96, 8,  8,  72, 96,  8,  8,  64, 104, 8,   8,
+                                         72,  104, 8,  8,  80, 80, 8,  8,  88, 80, 8,  8,   80, 88, 8,  8,   88,  88,
+                                         8,   8,   80, 96, 8,  8,  88, 96, 8,  8,  80, 104, 8,  8,  88, 104};
 
-WorldMapMarker D_801F6AF8[6] = {
+/* D_801F6AF8 */
+WorldMapMarker g_AreaTidalCavesHUDMarkers[6] = {
     {16,  6,  0},
     {128, 8,  0},
     {32,  10, 0},
@@ -66,12 +71,16 @@ WorldMapMarker D_801F6AF8[6] = {
     {4,   18, 0}
 };
 
-Callback D_801F6B10[2] = {(Callback)Area_TidalCavesWalkLeaderByPad, Area_TidalCavesStepLeaderMove};
+/* D_801F6B10 */
+Callback g_AreaTidalCavesWalkStepHandlers[2] = {(Callback)Area_TidalCavesWalkLeaderByPad,
+                                                Area_TidalCavesStepLeaderMove};
 
-Callback D_801F6B18[5] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, Area_WaitAndDrawRisingQuad,
-                          Area_DrawRisingGroundQuad};
+/* D_801F6B18 */
+Callback g_AreaTidalCavesTorchModeHandlers[5] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn,
+                                                 Area_WaitAndDrawRisingQuad, Area_DrawRisingGroundQuad};
 
-u16 D_801F6B2C[4][6] = {
+/* D_801F6B2C */
+u16 g_AreaTidalCavesMinimapFrameTriangles[4][6] = {
     {210, 255, 210, 134, 134, 179},
     {255, 300, 300, 134, 134, 179},
     {210, 255, 210, 179, 224, 224},

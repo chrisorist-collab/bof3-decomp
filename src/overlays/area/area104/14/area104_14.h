@@ -8,12 +8,12 @@
 #include "platform/platform.h"
 
 /* The arrow cell of each torch gauge state. */
-extern TorchGaugeCells D_801F2C04;
-extern u8              D_801F2C08[];
+extern TorchGaugeCells g_AreaTorchGaugeCells;
+extern u8              g_AreaTidalCavesTimerFormat[];
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
-extern WorldMapKey     D_801F6980[1];
+extern WorldMapKey     g_AreaTidalCavesWorldMapKeys[1];
 extern u8              D_801F6984[];
-extern Callback        D_801F6A64[];
+extern Callback        g_AreaTidalCavesScreenModeHandlers[];
 /* D_801F6A78 */
 extern Callback        g_AreaModeHandlers[];
 /* D_801F6A80 */
@@ -22,15 +22,15 @@ extern Callback        g_AreaStepHandlers[];
 extern Callback        g_AreaSubStepHandlers[];
 
 /* The map arrow sprite's width, height, u and v per sprite id. */
-extern u8 D_801F6AA0[];
-#define AREA_HUD_SPRITE_CELLS D_801F6AA0
+extern u8 g_AreaTidalCavesHUDSpriteCells[];
+#define AREA_HUD_SPRITE_CELLS g_AreaTidalCavesHUDSpriteCells
 /* The word the torch flame's palette swap writes each eighth frame. */
 /* D_800396C6 declared in area/area.h. */
-extern Callback D_801F6B10[];
-extern Callback D_801F6B18[];
+extern Callback g_AreaTidalCavesWalkStepHandlers[];
+extern Callback g_AreaTidalCavesTorchModeHandlers[];
 
 /* The three x then three y corners of each of the four triangles the torch flame draws. */
-extern u16 D_801F6B2C[][6];
+extern u16 g_AreaTidalCavesMinimapFrameTriangles[][6];
 
 /* func_801F367C */
 void Area_Update(void);
@@ -41,8 +41,8 @@ void Area_Update(void);
 
 /* The value of area update step in the shared Area_Update body. */
 
-extern WorldMapMarker D_801F6AF8[6];
-#define AREA_HUD_MASK_TABLE D_801F6AF8
+extern WorldMapMarker g_AreaTidalCavesHUDMarkers[6];
+#define AREA_HUD_MASK_TABLE g_AreaTidalCavesHUDMarkers
 
 /* sig-kept: the retail walk step tests the result unextended; the engine's s8 return adds an sll/sra. */
 /* func_801A79A4 */

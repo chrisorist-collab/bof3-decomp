@@ -8,7 +8,7 @@
 #include "overlays/area/shared/world_cloud.h"
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
-extern WorldMapKey D_801F4DB4[11];
+extern WorldMapKey g_AreaMomoTowerWorldMapKeys[11];
 #define AREA_HUD_SPRITE_CELLS D_801F52B0
 /* The spawn step handler table indexed by the record's step byte. */
 extern Callback       g_AreaCellTypeStepHandlers[5];
@@ -30,9 +30,9 @@ extern Callback g_AreaMode2ModeHandlers[2];
 #define AREA_HUD_MASK_TABLE D_801F5308
 
 extern WorldMapPoint      D_801F4DE0[];
-extern u16                D_801F50FC[11][16];
-extern FishingLocationRow D_801F525C[2];
-extern u8                 D_801F5268[]; /* the "Manillo" text at +0x10 */
+extern u16                g_AreaMomoTowerWorldMapSpots[11][16];
+extern FishingLocationRow g_AreaMomoTowerWorldMapFishingLocations[2];
+extern u8                 g_AreaMomoTowerWorldMapManilloName[]; /* the "Manillo" text at +0x10 */
 
 /* func_801F40FC */
 void Area_DrawHUDValue(s16 x, s16 y);

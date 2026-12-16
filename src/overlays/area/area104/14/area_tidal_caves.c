@@ -25,7 +25,7 @@ MATCH void Area_UpdateCloudPair(void) {
 MATCH static void Area_UpdateStepGauge(void) {
     Actor* work = SELF(Actor);
 
-    D_801F6B10[work->header.step]();
+    g_AreaTidalCavesWalkStepHandlers[work->header.step]();
     Area_UpdateRunGauge();
 }
 
@@ -118,7 +118,7 @@ MATCH static bool Area_TestViewInput(void) {
 
 /* func_801F53D4 */
 MATCH static void Area_RunTorchMode(void) {
-    SYS_DISPATCH_BYTE(D_801F6B18, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaTidalCavesTorchModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */
@@ -250,7 +250,8 @@ MATCH void Area_TidalCavesUpdateTimer(void) {
     }
     digit += (u8)(SELF(Actor)->counter % 3) * 3;
     digit = digit < 0 ? 0 : digit < 10 ? digit : 9;
-    TEXT_Format(g_UITextFormatBuffer, D_801F2C08, SELF(Actor)->timer, (u8)(SELF(Actor)->counter / 3), digit);
+    TEXT_Format(g_UITextFormatBuffer, g_AreaTidalCavesTimerFormat, SELF(Actor)->timer, (u8)(SELF(Actor)->counter / 3),
+                digit);
     g_UITextFormatBuffer[2] = 0x8F;
     if (SELF(Actor)->timer < 10 && (g_FrameCount & 4)) {
         UI_TextDrawASCII(142, 48, UI_TEXT_HIGHLIGHT, g_UITextFormatBuffer);
@@ -388,12 +389,12 @@ MATCH static void Area_MinimapDrawOverlay(void) {
         triangle = GFX_CURSOR(POLY_F3);
         setPolyF3(triangle);
         PSX_SET_SEMI_TRANSPARENT(triangle);
-        triangle->x0 = D_801F6B2C[i][0];
-        triangle->x1 = D_801F6B2C[i][1];
-        triangle->x2 = D_801F6B2C[i][2];
-        triangle->y0 = D_801F6B2C[i][3];
-        triangle->y1 = D_801F6B2C[i][4];
-        triangle->y2 = D_801F6B2C[i][5];
+        triangle->x0 = g_AreaTidalCavesMinimapFrameTriangles[i][0];
+        triangle->x1 = g_AreaTidalCavesMinimapFrameTriangles[i][1];
+        triangle->x2 = g_AreaTidalCavesMinimapFrameTriangles[i][2];
+        triangle->y0 = g_AreaTidalCavesMinimapFrameTriangles[i][3];
+        triangle->y1 = g_AreaTidalCavesMinimapFrameTriangles[i][4];
+        triangle->y2 = g_AreaTidalCavesMinimapFrameTriangles[i][5];
         setRGB0(triangle, 0, 0, 0xB8);
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_F3));
     }

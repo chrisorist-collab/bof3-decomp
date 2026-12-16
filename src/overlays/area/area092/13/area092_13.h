@@ -7,13 +7,13 @@
 #include "overlays/area/worlds/world02.h"
 #include "sys/exe.h"
 
-extern u8  D_801F3A88[];
-extern u8  D_801F3A90[];
-extern u16 D_801F41B0[];
-extern u16 D_801F41BC[];
-extern u16 D_801F41C0[];
-extern u16 D_801F41C4[];
-extern u8  D_801F41C8[];
+extern u8  g_AreaBeydTrainingType3Selections[];
+extern u8  g_AreaBeydTrainingType1Selections[];
+extern u16 g_AreaBeydTrainingScenarioMessages[];
+extern u16 g_AreaBeydTrainingStep0Messages[];
+extern u16 g_AreaBeydTrainingStartMessages[];
+extern u16 g_AreaBeydTrainingFlag27Messages[];
+extern u8  g_AreaBeydTrainingType4Selections[];
 
 void Area_AnswerRunByFlag27(void);
 void Area_AnswerRunStep0(void);

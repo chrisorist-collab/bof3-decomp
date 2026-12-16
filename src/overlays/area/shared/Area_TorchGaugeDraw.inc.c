@@ -6,7 +6,7 @@ MATCH static void Area_TorchGaugeDrawBar(s32 width, s32 palette) {
     TorchGaugeCells cells;
 
     prim  = (POLY_FT4*)g_GfxPrimCursor;
-    cells = D_801F2C04;
+    cells = g_AreaTorchGaugeCells;
     SetPolyFT4(prim);
     prim->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y);
     prim->clut  = getClut(cells.rows[(u8)palette].clut, 480);

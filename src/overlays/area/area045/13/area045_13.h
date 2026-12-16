@@ -12,7 +12,7 @@
 #define AREA_HUD_SPRITE_CELLS g_AreaWyndiaWorldMapHUDSpriteCells
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
-extern WorldMapKey    D_801F4D7C[10];
+extern WorldMapKey    g_AreaWyndiaWorldMapKeys[10];
 extern u8             D_801F4DA4[548];
 extern u16            g_AreaWyndiaWorldMapSpots[11][16];
 extern u8             g_AreaWyndiaWorldMapSpotSelectors[16];

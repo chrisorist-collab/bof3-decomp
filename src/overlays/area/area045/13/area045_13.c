@@ -16,6 +16,7 @@ MATCH void Fishing_ShowLocation(void) {
 
 #include "overlays/area/shared/Area_InitSceneSpriteActor.inc.c"
 
+#define AREA_WORLD_MAP_KEYS g_AreaWyndiaWorldMapKeys
 #include "overlays/area/shared/Area_SelectWorldMapKeyScript.inc.c"
 
 static void Area_SetScreenOrigin(void);

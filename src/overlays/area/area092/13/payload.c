@@ -1,8 +1,10 @@
 #include "area092_13.h"
 
-u8 D_801F3A88[8] = {28, 28, 48, 28, 48, 48, 28, 0};
+/* D_801F3A88 */
+u8 g_AreaBeydTrainingType3Selections[8] = {28, 28, 48, 28, 48, 48, 28, 0};
 
-u8 D_801F3A90[8] = {28, 28, 48, 28, 48, 48, 28, 0};
+/* D_801F3A90 */
+u8 g_AreaBeydTrainingType1Selections[8] = {28, 28, 48, 28, 48, 48, 28, 0};
 
 u8 g_AreaExits[72] = {18, 21, 92, 0, 0, 76, 128, 6,  1, 2,  7, 0, 77, 6, 92, 0, 0, 19, 128, 21, 1, 2,  3, 0,
                       1,  1,  65, 0, 0, 43, 0,   55, 0, 41, 4, 0, 1,  2, 65, 0, 0, 43, 0,   55, 1, 39, 4, 0,
@@ -230,12 +232,17 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[4],
                        NULL};
 
-u16 D_801F41B0[6] = {13, 14, 15, 16, 17, 18};
+/* D_801F41B0 */
+u16 g_AreaBeydTrainingScenarioMessages[6] = {13, 14, 15, 16, 17, 18};
 
-u16 D_801F41BC[2] = {65535, 65535};
+/* D_801F41BC */
+u16 g_AreaBeydTrainingStep0Messages[2] = {65535, 65535};
 
-u16 D_801F41C0[2] = {19, 65535};
+/* D_801F41C0 */
+u16 g_AreaBeydTrainingStartMessages[2] = {19, 65535};
 
-u16 D_801F41C4[2] = {65535, 65535};
+/* D_801F41C4 */
+u16 g_AreaBeydTrainingFlag27Messages[2] = {65535, 65535};
 
-u8 D_801F41C8[7] = {20, 20, 40, 20, 40, 38, 18};
+/* D_801F41C8 */
+u8 g_AreaBeydTrainingType4Selections[7] = {20, 20, 40, 20, 40, 38, 18};

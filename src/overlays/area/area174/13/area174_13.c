@@ -10,7 +10,7 @@ static u16  Area_MyriaRoomScreenAngle(s32* from, s32* to);
 
 /* func_801F2C04 */
 MATCH static void Area_MyriaRoomParticlesUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4FAC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaMyriaRoomParticleModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2C48 */
@@ -223,7 +223,7 @@ MATCH static void Area_MyriaRoomInitParticle(AreaShot* shot) {
 
 /* func_801F344C */
 MATCH static void Area_MyriaRoomCellLiftUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4FBC, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaMyriaRoomCellLiftStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */

@@ -100,5 +100,5 @@ MATCH void Area_UpdateCellMarker(void) {
         SELF(Actor)->param.value = 0;
     }
 
-    D_801F6A64[SELF(Actor)->header.mode]();
+    g_AreaTidalCavesScreenModeHandlers[SELF(Actor)->header.mode]();
 }

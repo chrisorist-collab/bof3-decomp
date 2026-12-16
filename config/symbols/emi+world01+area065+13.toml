@@ -34,7 +34,13 @@ Area_UpdateMode2 = { addr = 0x801F4604, type = "func", source = "body runs the t
 Area_WorldMapStartPointActor = { addr = 0x801F4648, type = "func", source = "Initializes a world map point actor from D_801F4DE0 using AREA_START_MAP_POINT_ACTOR." }
 Area_StepStreamSetDrawMode = { addr = 0x801F4778, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_WorldMapUpdateClouds = { addr = 0x801F47A0, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
+g_AreaMomoTowerWorldMapKeys = { addr = 0x801F4DB4, type = "WorldMapKey", size = 0x2C, source = "World map entry keys scanned by WORLD_MAP_SELECT_KEY_SCRIPT." }
+g_AreaMomoTowerWorldMapScriptStream = { addr = 0x801F5000, type = "u8", size = 0x48, source = "Script bytecode referenced by g_AreaScripts." }
+g_AreaMomoTowerWorldMapScripts14Stream = { addr = 0x801F506C, type = "u8", size = 0x30, source = "Script bytecode referenced by g_AreaScripts14." }
 g_AreaLoad = { addr = 0x801F50B8, type = "AreaLoad", size = 0x44, source = "Area program header." }
+g_AreaMomoTowerWorldMapSpots = { addr = 0x801F50FC, type = "u16", size = 0x160, source = "Fishing spot keys and fish IDs passed to AREA_SHOW_WORLDMAP_SPOT_RECORDS." }
+g_AreaMomoTowerWorldMapFishingLocations = { addr = 0x801F525C, type = "FishingLocationRow", size = 0xC, source = "Fishing location rows passed to AREA_SHOW_WORLDMAP_SPOT_RECORDS." }
+g_AreaMomoTowerWorldMapManilloName = { addr = 0x801F5268, type = "u8", size = 0xC, source = "Manillo spot label passed to AREA_SHOW_WORLDMAP_SPOT_RECORDS." }
 g_AreaCellTypeStepHandlers = { addr = 0x801F5274, type = "Callback", size = 0x14, source = "table the AREA_RUN_CELL_TYPE_STEP body dispatches by the actor mode" }
 g_AreaModeHandlers = { addr = 0x801F5288, type = "Callback", size = 0x8, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
 g_AreaStepHandlers = { addr = 0x801F5290, type = "Callback", size = 0x10, source = "table Area_RunStep dispatches by the header step" }

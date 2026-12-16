@@ -30,9 +30,11 @@ Area_BlockRoomCountdownUpdate = { addr = 0x801F46A0, type = "func", source = "Di
 Area_BlockRoomCountdownStart = { addr = 0x801F46E4, type = "func", source = "Sets the timer to 210 and takes the next mode; port routine as evidence" }
 Area_BlockRoomCountdownTick = { addr = 0x801F4708, type = "func", source = "Counts the timer down, then takes the next mode; port routine as evidence" }
 Area_BlockRoomCountdownEnd = { addr = 0x801F476C, type = "func", source = "Clears the story flag and ends the effect; port routine as evidence" }
+g_AreaBlockRoomGateStepHandlers = { addr = 0x801F47C4, type = "Callback", size = 0x18, source = "Step handlers dispatched by Area_BlockRoomGateUpdate." }
 g_AreaBlockRoomLiftStepHandlers = { addr = 0x801F47DC, type = "Callback", size = 0x18, source = "table Area_BlockRoomLiftUpdate dispatches by its mode, step or sub-step index" }
-D_801F4800 = { addr = 0x801F4800, type = "s8", size = 0x24, alias = true, source = "The corner offsets of each quad shape func_801F3950 reads; inside D_801F47C4." }
-D_801F4824 = { addr = 0x801F4824, type = "u8", size = 0x30, alias = true, source = "The six quads of each facing func_801F3950 draws; inside D_801F47C4." }
-D_801F4854 = { addr = 0x801F4854, type = "u16", size = 0x4, alias = true, source = "The base height of each facing's quads in func_801F3950; inside D_801F47C4." }
-D_801F4858 = { addr = 0x801F4858, type = "u8", size = 0x4, alias = true, source = "The tile row of each quad shape in func_801F3950; inside D_801F47C4." }
+g_AreaBlockRoomLiftTriggers = { addr = 0x801F47F4, type = "SceneTrigger", size = 0xC, source = "Lift placement triggers indexed by actor pos.x in Area_BlockRoomLiftStart." }
+g_AreaBlockRoomLiftCornerOffsets = { addr = 0x801F4800, type = "s8", size = 0x24, source = "Per-shape corner (dx, dy, dz) offsets read in Area_BlockRoomDrawLift." }
+g_AreaBlockRoomLiftQuads = { addr = 0x801F4824, type = "u8", size = 0x30, source = "Six quad specs per facing read in Area_BlockRoomDrawLift." }
+g_AreaBlockRoomLiftHeights = { addr = 0x801F4854, type = "u16", size = 0x4, source = "Per-facing base lift height in Area_BlockRoomDrawLift." }
+g_AreaBlockRoomLiftTileFlags = { addr = 0x801F4858, type = "u8", size = 0x4, source = "Per-shape tile flags passed to Area_ApplyTileToQuad in Area_BlockRoomDrawLift." }
 g_AreaBlockRoomCountdownModeHandlers = { addr = 0x801F4AC4, type = "Callback", size = 0xC, source = "table Area_BlockRoomCountdownUpdate dispatches by its mode, step or sub-step index" }

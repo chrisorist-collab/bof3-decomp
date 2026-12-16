@@ -10,4 +10,12 @@ Area_MachineDockStartEvent38 = { addr = 0x801F3184, type = "func", source = "Sta
 Area_MachineDockOnLoad = { addr = 0x801F31D0, type = "func", source = "Updates dock flags when arriving from Steel Beach and opens dock cells after SCENARIO_SHISU when flag 67 is set." }
 D_801F3328 = { addr = 0x801F3328, type = "AreaGlowReach", alias = true, source = "The glow reach of each ring point Area_MachineDockDrawGlowRing draws; inside D_801F32E0." }
 D_801F334C = { addr = 0x801F334C, type = "u8", size = 0x6, alias = true, source = "The first ring point of each glow quad Area_MachineDockDrawGlowRing draws; inside D_801F32E0." }
+g_AreaMachineDockScripts = { addr = 0x801F3990, type = "void*", size = 0x40, source = "AreaLoad.scripts pointers for Machine Guild Dock." }
+g_AreaMachineDockScripts14Stream = { addr = 0x801F39D0, type = "u8", size = 0x314, source = "Script bytecode referenced by g_AreaMachineDockScripts14." }
+g_AreaMachineDockScripts14 = { addr = 0x801F3CE4, type = "u8*", size = 0x50, source = "AreaLoad.scripts_14 and actor_indices (+7) pointers for Machine Guild Dock." }
+g_AreaMachineDockCameraScriptStream = { addr = 0x801F3D34, type = "u8", size = 0x2C, source = "Camera script bytecode referenced by g_AreaMachineDockCameraScripts." }
+g_AreaMachineDockCameraScripts = { addr = 0x801F3D60, type = "u8*", size = 0x8, source = "AreaLoad.camera_scripts pointers for Machine Guild Dock." }
+g_AreaMachineDockSetupChains = { addr = 0x801F3D68, type = "u8", size = 0x28, source = "Setup chains referenced by g_AreaMachineDockSetupLists." }
+g_AreaMachineDockSetupLists = { addr = 0x801F3D90, type = "u8*", size = 0x8, source = "AreaLoad.setup_lists pointers for Machine Guild Dock." }
+g_AreaMachineDockStepHandlers = { addr = 0x801F3D98, type = "Callback", size = 0x10, source = "AreaLoad.steps, def_rows, and area_scripts (+2) callbacks for Machine Guild Dock." }
 g_AreaLoad = { addr = 0x801F3DA8, type = "AreaLoad", size = 0x44, source = "Area program header." }

@@ -17,5 +17,14 @@ Area_ShrineFadeInPalette = { addr = 0x801F3318, type = "func", source = "Restore
 Area_ShrineShrinkLightAndEnd = { addr = 0x801F3504, type = "func", source = "Shrinks the light disc over 30 frames, sets g_ScriptVars[3] = 1, and clears script active." }
 Area_StartMasterEvent = { addr = 0x801F35BC, type = "func", source = "Scene event mode SCENE_EVENT_MASTER" }
 Area_ShrineDrawRippleRings = { addr = 0x801F35F4, type = "func", source = "Draws three expanding rings of LINE_F2 and TILE_1 sparkles while g_AreaSceneMode is nonzero." }
+g_AreaScramasaxScripts = { addr = 0x801F3AC0, type = "void*", size = 0x8, source = "AreaLoad.scripts pointers for Scramasax Woods." }
+g_AreaScramasaxScripts14Stream = { addr = 0x801F3AC8, type = "u8", size = 0x8, source = "Script bytecode referenced by g_AreaScramasaxScripts14." }
+g_AreaScramasaxScripts14 = { addr = 0x801F3AD0, type = "u8*", size = 0x8, source = "AreaLoad.scripts_14 pointers for Scramasax Woods." }
+g_AreaScramasaxActorScriptStream = { addr = 0x801F3AD8, type = "u8", size = 0x34, source = "Script bytecode referenced by g_AreaScramasaxActorIndices." }
+g_AreaScramasaxActorIndices = { addr = 0x801F3B0C, type = "void*", size = 0x14, source = "AreaLoad.actor_indices pointers for Scramasax Woods." }
+g_AreaScramasaxSetupChain = { addr = 0x801F3B20, type = "u8", size = 0xC, source = "Setup chain referenced by g_AreaScramasaxSetupLists." }
+g_AreaScramasaxSetupLists = { addr = 0x801F3B2C, type = "u8*", size = 0x4, source = "AreaLoad.setup_lists pointers for Scramasax Woods." }
+g_AreaScramasaxStepHandlers = { addr = 0x801F3B30, type = "Callback", size = 0x14, source = "AreaLoad.steps callbacks for Scramasax Woods." }
 g_AreaSubStepHandlers = { addr = 0x801F3B44, type = "Callback", size = 0x1C, source = "table of Area_RunSubStep" }
 g_AreaLoad = { addr = 0x801F3B60, type = "AreaLoad", size = 0x44, source = "Area program header." }
+g_AreaScramasaxShrineRingDirections = { addr = 0x801F3BA4, type = "s8", size = 0x3, source = "Signed ring rotation direction multipliers indexed by ring in Area_ShrineExpandLightAndPan." }

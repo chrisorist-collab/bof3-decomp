@@ -1,5 +1,6 @@
 ["emi/world03/area121/14"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
+g_AreaTorchGaugeCells = { addr = 0x801F2C04, type = "TorchGaugeCells", size = 0x4, source = "Torch gauge bar texture U/CLUT cell pairs read by Area_TorchGaugeDrawBar." }
 UI_MessageClearOnCancel = { addr = 0x801F2C08, type = "func", source = "Sets g_SceneEventStep to 2 when the menu selection is idle, and clears the message request." }
 Area_SteelBeachUpdateCamera = { addr = 0x801F2C3C, type = "func", source = "area121 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_SteelBeachCameraStart = { addr = 0x801F2C80, type = "func", source = "Sets g_AreaCameraOffsetZ to -0x424, advances actor vars[1] to 1, and holds the script cursor." }

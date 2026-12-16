@@ -44,3 +44,11 @@ Area_ClaimPartySlot2Type4 = { addr = 0x801F44A4, type = "func", source = "Area_C
 Area_HugeSlugSetSceneFlag60 = { addr = 0x801F4524, type = "func", source = "area119 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_HugeSlugClearSceneFlag60 = { addr = 0x801F4554, type = "func", source = "area119 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_AnswerPickScript = { addr = 0x801F4584, type = "func", source = "choice selects the script variable value" }
+g_AreaHugeSlugRandomModes = { addr = 0x801F45C4, type = "u8", size = 0x8, source = "Mode lookup indexed by RANDOM_MASK(7) in Area_PickRandomMode." }
+g_AreaHugeSlugShakeModeHandlers = { addr = 0x801F45CC, type = "Callback", size = 0x20, source = "Mode handlers for the Huge Slug camera shake sequence." }
+g_AreaHugeSlugSlideStepHandlers = { addr = 0x801F45EC, type = "Callback", size = 0x18, source = "Step handlers dispatched by Area_HugeSlugSlideUpdate." }
+g_AreaHugeSlugRaysStepHandlers = { addr = 0x801F4604, type = "Callback", size = 0x8, source = "Step handlers dispatched by Area_HugeSlugRaysUpdate." }
+g_AreaHugeSlugSpawnStepHandlers = { addr = 0x801F460C, type = "Callback", size = 0x8, source = "Step handlers dispatched by Area_HugeSlugSpawnUpdate." }
+g_AreaHugeSlugSpawnCoords = { addr = 0x801F4614, type = "Vec2U16", size = 0x20, source = "Spawn (x, y) coordinates used in Area_HugeSlugSpawnStep." }
+g_AreaHugeSlugColumnStepHandlers = { addr = 0x801F4634, type = "Callback", size = 0x10, source = "Step handlers dispatched by Area_HugeSlugColumnUpdate." }
+g_AreaHugeSlugPartyActorSelections = { addr = 0x801F4644, type = "u8", size = 0x18, source = "Party member actor selections passed to Area_ClaimPartyActor." }

@@ -12,20 +12,31 @@ u8 area091_13_payload[200] ALIGNED(4) = {
     0xCA, 0x00, 0xFF, 0xCA, 0xFF, 0xED, 0xFA, 0x05, 0x06, 0xFF, 0x00, 0xE4, 0x5F, 0x0E, 0x0A, 0x01, 0x01, 0xE3, 0x00,
     0xE4, 0xAC, 0x00, 0xE2, 0xC0, 0x00, 0xFF, 0x00, 0x00, 0xCA, 0x00, 0xFF, 0xCA, 0xFF, 0xED, 0xFA, 0x05, 0x06, 0xFF,
     0x00, 0xE4, 0xAC, 0x00, 0xE2, 0xC0, 0x00, 0xFF, 0x00, 0x00};
-void* D_801F3AC0[2] ALIGNED(4)  = {(void*)((u8*)area091_13_payload + 0x98), (void*)((u8*)area091_13_payload + 0xB4)};
-u8    D_801F3AC8[8] ALIGNED(4)  = {0xC3, 0x00, 0x01, 0x02, 0xC3, 0x03, 0x04, 0x04};
-u8*   D_801F3AD0[2]             = {(u8*)D_801F3AC8, (u8*)D_801F3AC8 + 0x4};
-u8    D_801F3AD8[52] ALIGNED(4) = {0xAC, 0x02, 0x82, 0x0D, 0x1F, 0x00, 0x1F, 0x00, 0x83, 0xAD, 0x01, 0x85, 0xAD,
-                                   0x00, 0xEF, 0x00, 0x82, 0x0D, 0x1E, 0x00, 0x21, 0x00, 0x83, 0xAD, 0x00, 0xEF,
-                                   0x00, 0x00, 0x82, 0x0D, 0x20, 0x00, 0x21, 0x00, 0x83, 0xAD, 0x00, 0xEF, 0x00,
-                                   0x00, 0xAC, 0x02, 0xAD, 0x01, 0x85, 0xAD, 0x00, 0xEF, 0xAD, 0x00, 0xEF, 0x00};
-void* D_801F3B0C[5] ALIGNED(4)  = {(void*)D_801F3AD8, (void*)((u8*)D_801F3AD8 + 0x10), (void*)((u8*)D_801F3AD8 + 0x1C),
-                                   (void*)((u8*)D_801F3AD8 + 0x28), (void*)((u8*)D_801F3AD8 + 0x30)};
-u8    D_801F3B20[12] ALIGNED(4) = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x31, 0xFF, 0x00, 0x00, 0x00};
-u8*   D_801F3B2C[1]             = {(u8*)D_801F3B20};
-Callback D_801F3B30[5] ALIGNED(4) = {(Callback)Area_AnswerMasterFlowerJewel, (Callback)Area_AnswerMasterSubStep3,
-                                     (Callback)Area_AnswerMasterSubStep5, (Callback)Area_AnswerMasterFarewell,
-                                     (Callback)Area_AnswerMeryleepFarewell};
+/* D_801F3AC0 */
+void* g_AreaScramasaxScripts[2] ALIGNED(4)         = {(void*)((u8*)area091_13_payload + 0x98),
+                                                      (void*)((u8*)area091_13_payload + 0xB4)};
+/* D_801F3AC8 */
+u8    g_AreaScramasaxScripts14Stream[8] ALIGNED(4) = {0xC3, 0x00, 0x01, 0x02, 0xC3, 0x03, 0x04, 0x04};
+/* D_801F3AD0 */
+u8*   g_AreaScramasaxScripts14[2] = {(u8*)g_AreaScramasaxScripts14Stream, (u8*)g_AreaScramasaxScripts14Stream + 0x4};
+/* D_801F3AD8 */
+u8    g_AreaScramasaxActorScriptStream[52] ALIGNED(4) = {
+    0xAC, 0x02, 0x82, 0x0D, 0x1F, 0x00, 0x1F, 0x00, 0x83, 0xAD, 0x01, 0x85, 0xAD, 0x00, 0xEF, 0x00, 0x82, 0x0D,
+    0x1E, 0x00, 0x21, 0x00, 0x83, 0xAD, 0x00, 0xEF, 0x00, 0x00, 0x82, 0x0D, 0x20, 0x00, 0x21, 0x00, 0x83, 0xAD,
+    0x00, 0xEF, 0x00, 0x00, 0xAC, 0x02, 0xAD, 0x01, 0x85, 0xAD, 0x00, 0xEF, 0xAD, 0x00, 0xEF, 0x00};
+/* D_801F3B0C */
+void* g_AreaScramasaxActorIndices[5] ALIGNED(4) = {
+    (void*)g_AreaScramasaxActorScriptStream, (void*)((u8*)g_AreaScramasaxActorScriptStream + 0x10),
+    (void*)((u8*)g_AreaScramasaxActorScriptStream + 0x1C), (void*)((u8*)g_AreaScramasaxActorScriptStream + 0x28),
+    (void*)((u8*)g_AreaScramasaxActorScriptStream + 0x30)};
+/* D_801F3B20 */
+u8  g_AreaScramasaxSetupChain[12] ALIGNED(4) = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x31, 0xFF, 0x00, 0x00, 0x00};
+/* D_801F3B2C */
+u8* g_AreaScramasaxSetupLists[1]             = {(u8*)g_AreaScramasaxSetupChain};
+/* D_801F3B30 */
+Callback g_AreaScramasaxStepHandlers[5] ALIGNED(4) = {
+    (Callback)Area_AnswerMasterFlowerJewel, (Callback)Area_AnswerMasterSubStep3, (Callback)Area_AnswerMasterSubStep5,
+    (Callback)Area_AnswerMasterFarewell, (Callback)Area_AnswerMeryleepFarewell};
 /* D_801F3B44 */
 Callback g_AreaSubStepHandlers[7] ALIGNED(4) = {(Callback)Area_ShrineCheckLeaderAndTiara,
                                                 (Callback)Area_ShrineWaitLeaderStop,
@@ -37,12 +48,12 @@ Callback g_AreaSubStepHandlers[7] ALIGNED(4) = {(Callback)Area_ShrineCheckLeader
 /* D_801F3B60 */
 AreaLoad g_AreaLoad                          = {
     area091_13_payload + 0x24,
-    D_801F3B2C,
-    D_801F3B20,
+    g_AreaScramasaxSetupLists,
+    g_AreaScramasaxSetupChain,
     NULL,
-    D_801F3AC0,
-    D_801F3AD0,
-    D_801F3B0C,
+    g_AreaScramasaxScripts,
+    g_AreaScramasaxScripts14,
+    g_AreaScramasaxActorIndices,
     NULL,
     area091_13_payload,
     NULL,
@@ -52,7 +63,7 @@ AreaLoad g_AreaLoad                          = {
     2,
     0,
     0,
-    D_801F3B30,
+    g_AreaScramasaxStepHandlers,
     NULL,
     &g_AreaSubStepHandlers[6],
     NULL,

@@ -10,7 +10,7 @@
 extern Callback g_AreaSubStepHandlers[];
 
 /* The spiral's signed rotation step of each of the three rings. */
-extern s8 D_801F3BA4[];
+extern s8 g_AreaScramasaxShrineRingDirections[];
 
 void Area_AnswerMasterFlowerJewel(void);
 void Area_AnswerMasterSubStep3(void);

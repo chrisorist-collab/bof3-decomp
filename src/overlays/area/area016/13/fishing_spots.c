@@ -1,7 +1,8 @@
 #include "area016_13.h"
 #include "overlays/area/shared/world_cloud.h"
 
-WorldMapKey D_801F4D7C[9] = {
+/* D_801F4D7C */
+WorldMapKey g_AreaYraalWorldMapKeys[9] = {
     {0x0017, 0x08, 0x00},
     {0x0003, 0x06, 0x00},
     {0x0000, 0x04, 0x00},

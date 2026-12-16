@@ -66,4 +66,7 @@ void Area_StepStreamSetDrawMode(void);
 
 extern void* g_AreaRhapalaScripts[];
 
+/* D_801F5804 */
+extern Callback g_AreaRhapalaCellActorModeHandlers[2];
+
 #endif

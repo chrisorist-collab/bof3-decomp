@@ -26,7 +26,7 @@ extern WorldMapMarker g_AreaSteelBeachMapHUDMarkers[6];
 #define AREA_HUD_MASK_TABLE g_AreaSteelBeachMapHUDMarkers
 
 /* The two 2-byte cells of the torch gauge bar texture. */
-extern TorchGaugeCells D_801F2C04;
+extern TorchGaugeCells g_AreaTorchGaugeCells;
 extern Callback        g_AreaSteelBeachMapFlockModeHandlers[];
 extern Callback        g_AreaSteelBeachMapCellActorModeHandlers[];
 /* D_801F689C */

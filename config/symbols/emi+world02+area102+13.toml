@@ -16,4 +16,11 @@ Area_LeaningPillarHurt = { addr = 0x801F3490, type = "func", source = "hurts the
 Area_LeaningPillarSink = { addr = 0x801F3630, type = "func", source = "draws the sinking leaning pillar and restarts when low" }
 Area_LeaningPillarDraw = { addr = 0x801F36B4, type = "func", source = "draws the leaning pillar column by step count" }
 g_AreaStepHandlers = { addr = 0x801F3930, type = "Callback", size = 0x14, source = "same reads as g_AreaStepHandlers in emi/world01/area042/13" }
+g_AreaMountZubloPillarDelays = { addr = 0x801F3944, type = "u8", size = 0x4, source = "Initial pillar wait counters indexed by (x & 1) | ((y & 1) << 1) in Area_PillarStart." }
+g_AreaMountZubloLeaningPillarStepHandlers = { addr = 0x801F3948, type = "Callback", size = 0x14, source = "Step handlers dispatched by Area_RunLeaningPillar." }
+g_AreaMountZubloLeaningPillarDelaysAndExits = { addr = 0x801F395C, type = "u8", size = 0x4C, source = "Leaning-pillar wait counters in bytes 0..3 followed by AreaLoad.exits (+0x4)." }
+g_AreaMountZubloExitListStream = { addr = 0x801F39A8, type = "u8", size = 0x18, source = "Conditional exit rows referenced by g_AreaMountZubloExitLists and AreaLoad.exit_counts (+0x14)." }
+g_AreaMountZubloExitLists = { addr = 0x801F39C0, type = "u8*", size = 0x4, source = "AreaLoad.exit_lists pointers for Mount Zublo (early)." }
+g_AreaMountZubloSetupStream = { addr = 0x801F39C4, type = "u8", size = 0xC4, source = "AreaLoad.setup_stream bytecode for Mount Zublo (early)." }
+g_AreaMountZubloScripts = { addr = 0x801F3A88, type = "u8*", size = 0x4, source = "AreaLoad.scripts pointers for Mount Zublo (early)." }
 g_AreaLoad = { addr = 0x801F3A8C, type = "AreaLoad", size = 0x44, source = "Area program header." }

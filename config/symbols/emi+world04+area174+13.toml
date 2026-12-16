@@ -44,3 +44,10 @@ Area_MyriaRoomSpawnLinkedActorA3 = { addr = 0x801F4D90, type = "func", source = 
 Area_AnswerPickStep = { addr = 0x801F4F6C, type = "func", source = "armed selection picks the scenario step" }
 Area_DoNothing = { addr = 0x801F4F9C, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 Area_ReturnZero = { addr = 0x801F4FA4, type = "func", source = "No-op area hook returning 0." }
+g_AreaMyriaRoomParticleModeHandlers = { addr = 0x801F4FAC, type = "Callback", size = 0x10, source = "Mode handlers dispatched by Area_MyriaRoomParticlesUpdate." }
+g_AreaMyriaRoomCellLiftStepHandlers = { addr = 0x801F4FBC, type = "Callback", size = 0x14, source = "Step handlers dispatched by Area_MyriaRoomCellLiftUpdate." }
+g_AreaMyriaRoomPaletteSteps = { addr = 0x801F66AC, type = "u8", size = 0x28, source = "Palette animation steps referenced by g_AreaMyriaRoomPaletteFrames." }
+g_AreaMyriaRoomPaletteFrames = { addr = 0x801F66D4, type = "u8*", size = 0x44, source = "Palette animation frame pointers passed to GFX_PaletteStartAnimation." }
+g_AreaMyriaRoomPosePairs = { addr = 0x801F6718, type = "u8", size = 0x30, source = "Facing-indexed (script, mirror) pairs referenced by g_AreaMyriaRoomPoseScripts." }
+g_AreaMyriaRoomPoseScripts = { addr = 0x801F6748, type = "u8*", size = 0xC, source = "Pose pointers passed to Area_MyriaRoomSetPose." }
+g_AreaMyriaRoomShakeOffsets = { addr = 0x801F6754, type = "s8", size = 0x10, source = "Horizontal/vertical shake step offsets indexed by counter in Area_MyriaRoomStepByScript." }

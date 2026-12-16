@@ -19,7 +19,7 @@
 /* Data, in address order. */
 /* The steppers that must reload the cell after every store select the
  * volatile declaration. */
-extern WorldMapKey   D_801F4D7C[9];
+extern WorldMapKey   g_AreaYraalWorldMapKeys[9];
 /* D_801F4DA0 */
 extern WorldMapPoint g_AreaMapPoints[3];
 /* Key rows: column 0 is matched against g_GameEntryAreaId; column g_ScenarioState is

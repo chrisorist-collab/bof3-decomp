@@ -314,12 +314,17 @@ MATCH void Area_ShrineDrawRippleRings(void) {
             SetTile1(tile);
             PSX_SET_SEMI_TRANSPARENT(tile);
             setRGB0(tile, shade, shade, shade);
-            setXY0(tile,
-                   g_ScratchPad.screen[0] +
-                       ((rsin((i << 8) + ((g_FrameCount << 4) & BYTE_MASK) * D_801F3BA4[ring]) * radius) >> 13),
-                   g_ScratchPad.screen[1] +
-                       ((rcos((i << 8) + ((g_FrameCount << 4) & BYTE_MASK) * D_801F3BA4[ring]) * radius) >> 14) -
-                       radius / 2);
+            setXY0(
+                tile,
+                g_ScratchPad.screen[0] +
+                    ((rsin((i << 8) + ((g_FrameCount << 4) & BYTE_MASK) * g_AreaScramasaxShrineRingDirections[ring]) *
+                      radius) >>
+                     13),
+                g_ScratchPad.screen[1] +
+                    ((rcos((i << 8) + ((g_FrameCount << 4) & BYTE_MASK) * g_AreaScramasaxShrineRingDirections[ring]) *
+                      radius) >>
+                     14) -
+                    radius / 2);
             Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(TILE_1));
         }
     }
