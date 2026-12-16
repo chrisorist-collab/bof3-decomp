@@ -123,7 +123,7 @@ typedef struct ShatterShard {
     u16     pad_06;
     SVECTOR vel;
     SVECTOR rotation; /* 0x10 */
-    SVECTOR corners[4];
+    SVECTOR corners[QUAD_VERTEX_COUNT];
 } ShatterShard;
 
 ASSERT_OFFSET(ShatterShard, rotation, 0x10);

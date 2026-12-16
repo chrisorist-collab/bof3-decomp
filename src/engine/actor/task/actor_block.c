@@ -156,7 +156,7 @@ MATCH void Actor_BlockShatter(void) {
 /* Returns whether the cells at a point stop the block: a solid cell or uneven ground; flags an actor there. */
 /* func_8019D054 */
 MATCH static bool Actor_BlockIsPathBlocked(s32 point_x, s32 point_y) {
-    s16 dist[4];
+    s16 dist[QUAD_VERTEX_COUNT];
     s16 xi;
     s16 yi;
     s16 xp;
@@ -257,7 +257,7 @@ MATCH static void Actor_BlockClaimCells(void) {
 
 typedef struct BlockSavedCells {
     u8 pad_00[0x14];
-    u8 cells[4];
+    u8 cells[QUAD_VERTEX_COUNT];
 } BlockSavedCells;
 
 ASSERT_SIZE(BlockSavedCells, 0x18);

@@ -74,6 +74,23 @@ MATCH void Menu_DrawFilledPanel(s16 x, s16 y, s16 width, s32 height) {
     UI_SpriteDraw(x + ((u8)width + 6) * 8, y + ((u8)height + 3) * 8, 7, UI_SPRITE_ALT_PAGE);
 }
 
+/* Emits one 8x8-tiled DR_MODE + SPRT strip of a menu window frame. */
+#define MENU_DRAW_WINDOW_STRIP(window, sprite, win_x, win_y, sprite_x, sprite_y, sprite_w, sprite_h)               \
+    (window).x = (win_x);                                                                                          \
+    (window).y = (win_y);                                                                                          \
+    (window).h = 8;                                                                                                \
+    (window).w = 8;                                                                                                \
+    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &(window)); \
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));                                                                    \
+    (sprite) = (SPRT*)g_GfxPrimCursor;                                                                             \
+    SetSprt(sprite);                                                                                               \
+    setXY0(sprite, (sprite_x), (sprite_y));                                                                        \
+    setUV0(sprite, 0, 0);                                                                                          \
+    setWH(sprite, (sprite_w), (sprite_h));                                                                         \
+    setClut(sprite, 176, STAGE_PALETTE_Y + 1);                                                                     \
+    PSX_SET_NEUTRAL_RGB(sprite);                                                                                   \
+    GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT))
+
 /* The 8-pixel window frame of the camp, battle-camp, master and shop menus. */
 /* func_801DF6EC (start), func_801D674C (bate), func_801D76F4 (shisu), func_801DC1F4 (shop) */
 MATCH void Menu_DrawWindowFrame(s16 x, s16 y, u8 width, u8 height) {
@@ -83,80 +100,11 @@ MATCH void Menu_DrawWindowFrame(s16 x, s16 y, u8 width, u8 height) {
     s16   columns;
     s16   rows;
 
-    window.x = 112;
-    window.y = 152;
-    window.h = 8;
-    window.w = 8;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
-    GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
-    sprite = (SPRT*)g_GfxPrimCursor;
-    SetSprt(sprite);
-    setXY0(sprite, x + 16, y);
-    setUV0(sprite, 0, 0);
-    setWH(sprite, (width - 4) * 8, 8);
-    setClut(sprite, 176, STAGE_PALETTE_Y + 1);
-    PSX_SET_NEUTRAL_RGB(sprite);
-    GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
-
-    window.x = 152;
-    window.y = 160;
-    window.h = 8;
-    window.w = 8;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
-    GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
-    sprite = (SPRT*)g_GfxPrimCursor;
-    SetSprt(sprite);
-    setXY0(sprite, x + 16, y + (height - 1) * 8);
-    setUV0(sprite, 0, 0);
-    setWH(sprite, (width - 4) * 8, 8);
-    setClut(sprite, 176, STAGE_PALETTE_Y + 1);
-    PSX_SET_NEUTRAL_RGB(sprite);
-    GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
-
-    window.x = 176;
-    window.y = 152;
-    window.h = 8;
-    window.w = 8;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
-    GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
-    sprite = (SPRT*)g_GfxPrimCursor;
-    SetSprt(sprite);
-    setXY0(sprite, x, y + 16);
-    setUV0(sprite, 0, 0);
-    setWH(sprite, 8, (height - 4) * 8);
-    setClut(sprite, 176, STAGE_PALETTE_Y + 1);
-    PSX_SET_NEUTRAL_RGB(sprite);
-    GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
-
-    window.x = 176;
-    window.y = 160;
-    window.h = 8;
-    window.w = 8;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
-    GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
-    sprite = (SPRT*)g_GfxPrimCursor;
-    SetSprt(sprite);
-    setXY0(sprite, x + (width - 1) * 8, y + 16);
-    setUV0(sprite, 0, 0);
-    setWH(sprite, 8, (height - 4) * 8);
-    setClut(sprite, 176, STAGE_PALETTE_Y + 1);
-    PSX_SET_NEUTRAL_RGB(sprite);
-    GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
-
-    window.x = 112;
-    window.y = 160;
-    window.h = 8;
-    window.w = 8;
-    SetDrawMode((DR_MODE*)g_GfxPrimCursor, 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 832, 256), &window);
-    GFX_AddPrim(GFX_LAYER_UI, sizeof(DR_MODE));
-    sprite = (SPRT*)g_GfxPrimCursor;
-    SetSprt(sprite);
-    setXY0(sprite, x + 8, y + 8);
-    setUV0(sprite, 0, 0);
-    setWH(sprite, (width - 2) * 8, (height - 2) * 8);
-    setClut(sprite, 176, STAGE_PALETTE_Y + 1);
-    PSX_SET_NEUTRAL_RGB(sprite);
-    GFX_AddPrim(GFX_LAYER_UI, sizeof(SPRT));
+    MENU_DRAW_WINDOW_STRIP(window, sprite, 112, 152, x + 16, y, (width - 4) * 8, 8);
+    MENU_DRAW_WINDOW_STRIP(window, sprite, 152, 160, x + 16, y + (height - 1) * 8, (width - 4) * 8, 8);
+    MENU_DRAW_WINDOW_STRIP(window, sprite, 176, 152, x, y + 16, 8, (height - 4) * 8);
+    MENU_DRAW_WINDOW_STRIP(window, sprite, 176, 160, x + (width - 1) * 8, y + 16, 8, (height - 4) * 8);
+    MENU_DRAW_WINDOW_STRIP(window, sprite, 112, 160, x + 8, y + 8, (width - 2) * 8, (height - 2) * 8);
 
     window.y = 0;
     window.x = 0;

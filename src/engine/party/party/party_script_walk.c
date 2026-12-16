@@ -205,7 +205,7 @@ MATCH void Party_ScriptWalkFadeIn(void) {
 /* func_801B70D4 */
 MATCH void Party_AttachRun(void) {
     Actor* work;
-    s32    delta[3];
+    s32    delta[VEC3_AXIS_COUNT];
 
     if (SELF(Actor)->timer == 0) {
         SELF(Actor)->active_flags |= 0x20;

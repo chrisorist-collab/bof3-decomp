@@ -17,7 +17,7 @@ const void* const g_ExceptionNames[37] = {
 const void* const g_ExceptionTitle = S(0x14);
 
 /* D_8017F508 */
-const void* const g_ExceptionCauseNames[13] = {
+const void* const g_ExceptionCauseNames[EXCEPTION_CAUSE_COUNT] = {
     S(0x184), S(0x180), S(0x180), S(0x180), S(0x168), S(0x150), S(0x134),
     S(0x120), S(0x118), S(0x104), S(0xEC),  S(0xD8),  S(0xC4),
 };

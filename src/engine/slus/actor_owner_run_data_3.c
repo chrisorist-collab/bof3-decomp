@@ -2,6 +2,10 @@
 #include "common/facing.h"
 #include "common/geometry.h"
 #include "sys/cd_format.h"
+#include "game/character.h"
+#include "game/records.h"
+#include "scenario/party.h"
+#include "slus/data.h"
 #include "sys/loader_tail.h"
 
 /* Route, step and lookup tables of the resident executable. */
@@ -32,22 +36,22 @@ const Step2 g_FacingCellSteps[FACING_COUNT] = {
 };
 
 /* D_80181B10 */
-const u8 g_CharSlot[12] = {
+const u8 g_CharSlot[CHAR_ID_SLOT_COUNT] = {
     0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x00, 0x01, 0x00, 0x07, 0x00,
 };
 
 /* D_80181B1C */
-const u8 g_CharFootprintFlags[12] = {
+const u8 g_CharFootprintFlags[CHAR_ID_SLOT_COUNT] = {
     0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
 /* D_80181B28 */
-const u8 g_CharIndicatorHeights[12] = {
+const u8 g_CharIndicatorHeights[CHAR_ID_SLOT_COUNT] = {
     0x1C, 0x1C, 0x30, 0x1C, 0x30, 0x28, 0x14, 0x2D, 0x2D, 0x1C, 0x1E, 0x00,
 };
 
 /* D_80181B34 */
-const u8 g_PartyArchiveMembers[20][3] = {
+const u8 g_PartyArchiveMembers[PARTY_ARCHIVE_COUNT][PARTY_SLOT_COUNT] = {
     {0, 1, 2 },
     {0, 1, 5 },
     {0, 1, 6 },
@@ -71,12 +75,12 @@ const u8 g_PartyArchiveMembers[20][3] = {
 };
 
 /* D_80181B70 */
-const s16 g_AreaClimbHeightOffsets[12] = {
+const s16 g_AreaClimbHeightOffsets[CHAR_ID_SLOT_COUNT] = {
     128, 192, 448, 128, 384, 384, 128, 384, 384, 128, 128, 0,
 };
 
 /* D_80181B88 */
-const u8 g_AreaClimbRiseSteps[12] = {
+const u8 g_AreaClimbRiseSteps[CHAR_ID_SLOT_COUNT] = {
     0x20, 0x20, 0x30, 0x20, 0x30, 0x30, 0x20, 0x30, 0x30, 0x20, 0x20, 0x00,
 };
 
@@ -93,7 +97,7 @@ const Offset2 g_FacingStepOffsets[FACING_COUNT] = {
 };
 
 /* D_80181BD4 */
-const u8 g_RouteSpeedScale[8] = {
+const u8 g_RouteSpeedScale[ROUTE_SPEED_SCALE_COUNT] = {
     0x00, 0x01, 0x02, 0x04, 0x08, 0x10, 0x00, 0x00,
 };
 
@@ -155,7 +159,7 @@ const ScriptEntry* const g_CharScriptLists[11] = {
 /* Formation offsets, byte records and the {list, count} index into the byte records, read by the emi/etc/game/00 consumers. */
 
 /* D_80181CA8 */
-const Offset2 g_FormationPartyOffsets[30] = {
+const Offset2 g_FormationPartyOffsets[FORMATION_COUNT * PARTY_SLOT_COUNT] = {
     {0,        0       },
     {0,        0       },
     {0,        0       },
@@ -212,7 +216,7 @@ static const u8 s_LoaderSceneList13[8]  = {0xFF, 0x14, 0x77, 0x4D, 0x00, 0x00, 0
 static const u8 s_LoaderSceneList14[8]  = {0xFF, 0x14, 0x77, 0x71, 0x00, 0x00, 0x00, 0x00};
 
 /* D_80181E40 */
-const ScriptList g_AreaMusicChoices[15] = {
+const ScriptList g_AreaMusicChoices[AREA_MUSIC_CHOICE_COUNT] = {
     {s_LoaderSceneList0,  1},
     {s_LoaderSceneList1,  1},
     {s_LoaderSceneList2,  1},

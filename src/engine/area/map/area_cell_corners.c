@@ -12,7 +12,7 @@ MATCH u8 Area_CellTestCorners(s32 pos_x, s32 pos_y, s32 flag, s32 wanted_code, u
 
 /* func_801C476C */
 MATCH static u8 Area_CellCornersLackCode(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells) {
-    u8  cells[4];
+    u8  cells[QUAD_VERTEX_COUNT];
     s16 x;
     s16 y;
     s32 i;
@@ -51,7 +51,7 @@ found:
 
 /* func_801C48FC */
 MATCH static u8 Area_CellNeighborhoodClear(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells) {
-    u8  cells[4];
+    u8  cells[QUAD_VERTEX_COUNT];
     s32 i;
 
     cells[0] = Area_CellGetCode(FIX_INT(pos_x), FIX_INT(pos_y));

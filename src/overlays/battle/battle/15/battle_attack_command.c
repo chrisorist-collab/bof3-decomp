@@ -33,15 +33,7 @@ MATCH static void Battle_SelectAttackEnemyTarget(void) {
     u16 held;
     s32 trigger;
 
-    held = g_PadStates[0].pressed;
-    if ((held & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {
-        g_Battle.ui_mode = 4u;
-        return;
-    }
-    if ((held & g_InputMasks[BATTLE_INPUT_CONFIRM]) != 0u) {
-        g_Battle.ui_mode = 3u;
-        return;
-    }
+    BATTLE_CHECK_TARGET_CONFIRM_CANCEL(held, ui_mode, 4u, 3u);
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
     if ((trigger & (PADLup | PADLdown)) != 0) {
         g_BattleActorTurn->command.target = Battle_TargetNext(0);
@@ -57,15 +49,7 @@ MATCH static void Battle_SelectAttackPartyTarget(void) {
     u16 held;
     s32 trigger;
 
-    held = g_PadStates[0].pressed;
-    if ((held & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {
-        g_Battle.ui_mode = 4u;
-        return;
-    }
-    if ((held & g_InputMasks[BATTLE_INPUT_CONFIRM]) != 0u) {
-        g_Battle.ui_mode = 3u;
-        return;
-    }
+    BATTLE_CHECK_TARGET_CONFIRM_CANCEL(held, ui_mode, 4u, 3u);
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
     if ((trigger & (PADLup | PADLdown)) != 0) {
         g_BattleActorTurn->command.target = Battle_TargetNext(3);
@@ -95,11 +79,8 @@ MATCH static void Battle_ConfirmAttack(void) {
 
     g_BattleMessageSlot->header.mode = 2;
     counter                          = g_Battle.command_count;
-    g_Battle.phase.step              = 1;
-    g_Battle.phase.sub_step          = 0;
-    g_Battle.ui_step                 = 0;
-    g_Battle.ui_mode                 = 0;
-    g_Battle.command_count           = counter + 1;
+    Battle_ResetCommandPhase();
+    g_Battle.command_count = counter + 1;
 }
 
 /* func_80096E90 */

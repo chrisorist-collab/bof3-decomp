@@ -33,7 +33,7 @@ u8 s_PaletteSlotStrides[8] = {0x10, 0x00, 0x20, 0x40, 0x80, 0xCC, 0xCC, 0xCC};
 Callback g_GameCampMenuLoad[3] = {Game_LoadCampMenu, func_801E3E88, Menu_RunConfigStep};
 
 /* D_801C7B14 */
-Callback g_GameModeHandlers[12] = {Game_NewGame,           Game_UpdateAreaLoad, Game_UpdateField,
+Callback g_GameModeHandlers[GAME_MODE_COUNT] = {Game_NewGame,           Game_UpdateAreaLoad, Game_UpdateField,
                                    Game_MenuUpdate,        Game_MessageUpdate,  Game_UpdateBattle,
                                    Game_CameraLookUpdate,  Game_ShopUpdate,     Game_FishingUpdate,
                                    Game_AbilityMenuUpdate, Game_ShisuUpdate,    Game_SceneCameraUpdate};
@@ -51,7 +51,7 @@ Callback g_GameBattleStepHandlers[8] = {Game_BattleTurnToEncounter, Game_BattleL
                                         Game_ScrollToParty,         Game_ReturnFromBattle};
 
 /* D_801C7B74 */
-Step2 s_BattleScrollCellSteps[4] = {
+Step2 s_BattleScrollCellSteps[CAMERA_DIR_COUNT] = {
     {4,  0 },
     {0,  4 },
     {-4, 0 },
@@ -132,7 +132,7 @@ u8* g_ItemCategoryLabelPointers[ITEM_CATEGORY_COUNT] = {(u8*)g_ItemCategoryLabel
                                                         (u8*)g_ItemCategoryLabels[4]};
 
 /* D_801C7C70 */
-Callback g_ActorTypes[187] = {WorldMap_StepWalk,
+Callback g_ActorTypes[ACTOR_TYPE_COUNT] = {WorldMap_StepWalk,
                               func_801F6DC0,
                               func_801D0C98,
                               func_801D1B10,
@@ -481,7 +481,7 @@ Callback g_ActorValuePopupModeHandlers[4] = {Actor_ValuePopupStart, Actor_ValueP
                                              Actor_ValuePopupBounce};
 
 /* D_801C81DC */
-Callback g_TaskModeHandlers[105] = {Actor_SelectModeFromParam,
+Callback g_TaskModeHandlers[TASK_MODE_COUNT] = {Actor_SelectModeFromParam,
                                     func_801F7D04,
                                     WorldMap_DrawClouds,
                                     WorldMap_DrawClouds,
@@ -628,7 +628,7 @@ ActorModeCallback g_ActorModeHandlers[ACTOR_MODE_COUNT] = {
 };
 
 /* D_801C8404 */
-u8 s_EntityRouteIndices[8][4] = {
+u8 s_EntityRouteIndices[FACING_COUNT][ENTITY_ROUTE_DIR_COUNT] = {
     {0x03, 0x05, 0x07, 0x01},
     {0x05, 0x01, 0x07, 0x03},
     {0x07, 0x05, 0x03, 0x01},
@@ -640,7 +640,7 @@ u8 s_EntityRouteIndices[8][4] = {
 };
 
 /* D_801C8424 */
-u16 g_ActorFacingAngles[8] = {
+u16 g_ActorFacingAngles[FACING_COUNT] = {
     0x0600, 0x0800, 0x0A00, 0x0C00, 0x0E00, 0x0000, 0x0200, 0x0400,
 };
 
@@ -655,7 +655,7 @@ u8 s_ScriptOpcodeLengths[16] = {0x11, 0x10, 0x13, 0x12, 0x11, 0x12, 0x10, 0x11,
                                 0x0C, 0x0D, 0x0E, 0x0E, 0x02, 0x04, 0x07, 0x00};
 
 /* D_801C8454 */
-ScenarioHandlers* g_ScenarioHandlers[20] = {
+ScenarioHandlers* g_ScenarioHandlers[SCENARIO_COUNT] = {
     &g_Scenario00Handlers, &g_Scenario01Handlers, &g_Scenario02Handlers, &g_Scenario03Handlers, &g_Scenario04Handlers,
     &g_Scenario05Handlers, &g_Scenario06Handlers, &g_Scenario07Handlers, &g_Scenario08Handlers, &g_Scenario09Handlers,
     &g_Scenario10Handlers, &g_Scenario11Handlers, &g_Scenario12Handlers, &g_Scenario13Handlers, &g_Scenario14Handlers,
@@ -669,7 +669,7 @@ u8 s_EventFlagsReset[16] = {0x08, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x00, 0x00,
                             0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 
 /* D_801C84BC */
-Callback g_SceneEvents[64] = {
+Callback g_SceneEvents[SCENE_EVENT_COUNT] = {
     Scene_StepIdle,        func_801F37E4,           func_801F394C,          func_801F4B60,
     UI_PanelOpenMaster,    Scene_RunMineEntry,      UI_MessageRunArea,      func_801F4378,
     func_801F34A0,         func_801F3740,           Scene_RunInn,           (Callback)func_801F2C04,
@@ -691,7 +691,7 @@ Callback g_SceneEvents[64] = {
 u8 s_ScenarioStateStepArgs[8] = {0x00, 0x00, 0x04, 0x04, 0x00, 0x00, 0x00, 0x00};
 
 /* D_801C85C4 */
-Callback g_WorldMapGuides[11] = {func_801F2C38, func_801F2D18, func_801F2C38, func_801F2C6C,
+Callback g_WorldMapGuides[WORLD_MAP_REGION_COUNT] = {func_801F2C38, func_801F2D18, func_801F2C38, func_801F2C6C,
                                  func_801F2C6C, func_801F3798, func_801F2F0C, func_801F2C38,
                                  func_801F2E1C, func_801F2C38, func_801F2CA8};
 
@@ -722,7 +722,7 @@ Callback g_WorldMapGuides[11] = {func_801F2C38, func_801F2D18, func_801F2C38, fu
 DECLARE_SCENE_HANDLERS(SCENE_HANDLERS, Scene_DefaultHandler);
 
 /* D_801C85F0 */
-SceneActorCallback g_SceneObjects[66] = {SCENE_HANDLERS(BIND_SCENE_HANDLER)};
+SceneActorCallback g_SceneObjects[SCENE_ACTOR_HANDLER_COUNT] = {SCENE_HANDLERS(BIND_SCENE_HANDLER)};
 #undef SCENE_HANDLERS
 
 /* D_801C86F8 */
@@ -765,7 +765,7 @@ u8 s_TalkMessageIds[TALK_MESSAGE_ROW_COUNT][TALK_MESSAGE_CHAR_COUNT] = {
 };
 
 /* D_801C87FC */
-u8 s_ActorScriptLengths[256] = {
+u8 s_ActorScriptLengths[BYTE_VALUE_COUNT] = {
     0x00, 0x03, 0x03, 0x02, 0x07, 0x07, 0x07, 0x07, 0x07, 0x07, 0x02, 0x01, 0x02, 0x05, 0x04, 0x04, 0x01, 0x01, 0x01,
     0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
     0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
@@ -2986,7 +2986,7 @@ s8 s_EntityPlacementOffsets[32] = {
 };
 
 /* D_801CD0AC */
-Callback g_PartyLeaderModeHandlers[15] = {
+Callback g_PartyLeaderModeHandlers[PARTY_LEADER_MODE_COUNT] = {
     Party_LeaderStart,  Party_LeaderRun,         Party_UpdateMoveStep,      Game_LeaderSwitchUpdate,
     Game_MenuRun,       Game_BattleGatherUpdate, Game_PersonalActionUpdate, Actor_LeaderExamineRun,
     Area_Climb,         func_801D9B14,           Area_PersonalActionUpdate, Area_SearchRun,
@@ -3026,7 +3026,7 @@ Callback g_AreaClimbDismountStepHandlers[4] = {Area_ClimbDismountBeginStep, Area
                                                Area_ClimbDismountExitBeginStep, Area_ClimbDismountExitStep};
 
 /* D_801CD164 */
-Callback g_PersonalActions[19] = {func_801CFD3C, func_801CFB40, func_801D05EC, func_801CFF64, func_801D0A10,
+Callback g_PersonalActions[PERSONAL_ACTION_COUNT] = {func_801CFD3C, func_801CFB40, func_801D05EC, func_801CFF64, func_801D0A10,
                                   func_801D02B0, func_801D0814, func_801CFAB8, func_801CFE98, func_801D0944,
                                   func_801CFC70, func_801CF8BC, func_801CF5A8, func_801CF8BC, func_801D0368,
                                   func_801CF694, func_801D0748, func_801CFA74, func_801D0520};
@@ -3043,10 +3043,10 @@ u8 s_EncounterStepThresholds[16] = {
 u8 s_MenuBattlerTypes[4] = {0x03, 0x06, 0x08, 0x00};
 
 /* D_801CD1CC */
-u8 s_RouteSlotAlternates[12] = {0x00, 0x00, 0x01, 0x00, 0x01, 0x01, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00};
+u8 s_RouteSlotAlternates[CHAR_ID_SLOT_COUNT] = {0x00, 0x00, 0x01, 0x00, 0x01, 0x01, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00};
 
 /* D_801CD1D8 */
-Callback g_PersonalActionHandlers[19] = {func_801CFCF8, func_801CFAFC, func_801D05A8, func_801CFF20, func_801D09CC,
+Callback g_PersonalActionHandlers[PERSONAL_ACTION_COUNT] = {func_801CFCF8, func_801CFAFC, func_801D05A8, func_801CFF20, func_801D09CC,
                                          func_801D026C, func_801D07D0, func_801CFA74, func_801CFE54, func_801D0900,
                                          func_801CFC2C, func_801CF878, func_801CF564, func_801CF878, func_801D0324,
                                          func_801CF650, func_801D0704, func_801CFA30, func_801D04DC};
@@ -3166,7 +3166,7 @@ u8 D_801CD384[128] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00
                       0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xFF, 0xFF};
 
 /* D_801CD404 */
-Callback g_PartyFollowerModeHandlers[15] = {Party_FollowerStart,
+Callback g_PartyFollowerModeHandlers[PARTY_FOLLOWER_MODE_COUNT] = {Party_FollowerStart,
                                             Party_FollowerRun,
                                             Party_UpdateMoveStep,
                                             Area_WaitLeaderSwitch,
@@ -3214,10 +3214,10 @@ Cell2 s_BattleStartOffsets[BATTLE_START_OFFSET_COUNT] = {
 };
 
 /* D_801CD478 */
-u8 s_BattleScrollFacings[4] = {0x03, 0x05, 0x07, 0x01};
+u8 s_BattleScrollFacings[CAMERA_DIR_COUNT] = {0x03, 0x05, 0x07, 0x01};
 
 /* D_801CD47C */
-Vec2S32 g_PartyAnchorOffsets[4] = {
+Vec2S32 g_PartyAnchorOffsets[CAMERA_DIR_COUNT] = {
     {0,                -32768          },
     {(s32)0x00008000u, 0               },
     {0,                (s32)0x00008000u},
@@ -3237,7 +3237,7 @@ SlotSource g_GameGatherMemberStates[5] = {
 };
 
 /* D_801CD4C0 */
-Callback* g_ScenarioRunHandlers[20] = {
+Callback* g_ScenarioRunHandlers[SCENARIO_COUNT] = {
     g_Scenario00RunHandlers, g_Scenario01RunHandlers, g_Scenario02RunHandlers, g_Scenario03RunHandlers,
     g_Scenario04RunHandlers, g_Scenario05RunHandlers, g_Scenario06RunHandlers, g_Scenario07RunHandlers,
     g_Scenario08RunHandlers, g_Scenario09RunHandlers, g_Scenario10RunHandlers, g_Scenario11RunHandlers,
@@ -3245,7 +3245,7 @@ Callback* g_ScenarioRunHandlers[20] = {
     g_Scenario16RunHandlers, g_Scenario17RunHandlers, g_Scenario18RunHandlers, g_Scenario19RunHandlers};
 
 /* D_801CD510 */
-Callback* g_ScenarioDispatchHandlers[20] = {(Callback*)0,
+Callback* g_ScenarioDispatchHandlers[SCENARIO_COUNT] = {(Callback*)0,
                             g_Scenario01DispatchHandlers,
                             g_Scenario02DispatchHandlers,
                             g_Scenario03DispatchHandlers,
@@ -3386,7 +3386,7 @@ Offset2 s_EncounterOriginNudges[6] = {
 };
 
 /* D_801CD770 */
-u8 s_EncounterSpawnChances[8] = {0x10, 0x10, 0x10, 0x0A, 0x08, 0x06, 0x04, 0x02};
+u8 s_EncounterSpawnChances[ENCOUNTER_ENEMY_COUNT] = {0x10, 0x10, 0x10, 0x0A, 0x08, 0x06, 0x04, 0x02};
 
 /* Camera offsets per mode: x, y pairs. */
 /* D_801CD778 */
@@ -3460,7 +3460,7 @@ BattleEncounter s_BattleEncounters[BATTLE_ENC_COUNT] = {
 };
 
 /* D_801CD86C */
-u16 g_BossArchiveSlots[42] = {0x0006, 0x01B4, 0x01B5, 0x01B6, 0x01B3, 0x01B7, 0x01B8, 0x01B9, 0x01BA, 0x01BB, 0x01BC,
+u16 g_BossArchiveSlots[BOSS_ARCHIVE_SLOT_COUNT] = {0x0006, 0x01B4, 0x01B5, 0x01B6, 0x01B3, 0x01B7, 0x01B8, 0x01B9, 0x01BA, 0x01BB, 0x01BC,
                               0x01BD, 0x01BE, 0x01BF, 0x01C0, 0x01C1, 0x01C2, 0x01C3, 0x01C4, 0x01C5, 0x01C6, 0x01C7,
                               0x01C8, 0x01C9, 0x01CA, 0x01CB, 0x01CC, 0x01CD, 0x01CE, 0x01CF, 0x01D0, 0x01D1, 0x01D5,
                               0x01D6, 0x01D7, 0x01D8, 0x01D9, 0x01DA, 0x01D2, 0x01D3, 0x01D4, 0xFFFF};
@@ -3491,7 +3491,7 @@ PsxAddress g_EncounterFormation = 0;
 ActorBase g_EncounterBuildActor = {{0}};
 
 /* D_801CD944 */
-PartySlot g_EncounterPartySlots[3] = {
+PartySlot g_EncounterPartySlots[PARTY_SLOT_COUNT] = {
     {0, 0},
     {0, 0},
     {0, 0},

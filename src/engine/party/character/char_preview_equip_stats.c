@@ -4,8 +4,8 @@
 /* func_80164EF8 */
 MATCH void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values) {
     Character  copy;
-    u16*       org[4];
-    u16*       loc[4];
+    u16*       org[EQUIP_PREVIEW_STAT_COUNT];
+    u16*       loc[EQUIP_PREVIEW_STAT_COUNT];
     Character* record;
     u8         i;
 

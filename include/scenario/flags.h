@@ -3,8 +3,10 @@
 
 #include "types.h"
 
-#define SCENARIO_COUNT       20 /* SCENA00 to SCENA19 */
-#define SCENE_FLAG_ROW_BYTES 8  /* 64 flag bits per scenario, tested with SYS_TestFlag */
+#ifndef SCENARIO_COUNT
+  #define SCENARIO_COUNT 20 /* SCENA00 to SCENA19 */
+#endif
+#define SCENE_FLAG_ROW_BYTES 8 /* 64 flag bits per scenario, tested with SYS_TestFlag */
 
 /* The scenario chapter (SCENA00 to SCENA19), indexing g_ScenarioHandlers and g_SaveData.scene_flag_rows. */
 typedef enum ScenarioId {

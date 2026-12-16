@@ -158,7 +158,7 @@ FAKE_ALIAS_DECL(u32 g_GameEntryPosY);
 /* D_80143F1F */
 FAKE_ALIAS_DECL(u8 g_GamePrevSelection);
 /* D_80195FE0 */
-extern u8            s_FairyConstructionThresholds[]; /* 0x80195FE0 */
+extern u8            s_FairyConstructionThresholds[FAIRY_AREA_LIMIT_COUNT]; /* 0x80195FE0 */
 /* Image-local data, in retail address order. */
 /* D_801C7AC0 */
 extern u8            s_PaletteFadeCounts[8];
@@ -348,6 +348,10 @@ extern Callback g_ScriptTintLightenStepHandlers[2];
 extern Callback g_ScriptTintDarkenStepHandlers[2];
 /* D_801C8938 */
 extern u8       g_FindZenny[4];
+/* D_801C93F8 */
+extern u8*      g_ItemCategoryIds[ITEM_CATEGORY_COUNT];
+/* D_801C9408 */
+extern u8*      g_ItemCategoryCounts[ITEM_CATEGORY_COUNT];
 extern u8       D_801CA624[232];
 /* D_801CD050 */
 extern u8       s_ItemSpriteIds[16];
@@ -463,19 +467,21 @@ extern Callback g_AreaClimbFollowerStepHandlers[4];
 /* D_801CD460 */
 #define BATTLE_START_OFFSET_COUNT 12
 #define CAMERA_DIR_COUNT          4
-extern Cell2     s_BattleStartOffsets[BATTLE_START_OFFSET_COUNT];
+extern Cell2    s_BattleStartOffsets[BATTLE_START_OFFSET_COUNT];
 /* D_801CD478 */
-extern u8        s_BattleScrollFacings[CAMERA_DIR_COUNT];
+extern u8       s_BattleScrollFacings[CAMERA_DIR_COUNT];
 /* D_801CD47C */
-extern Vec2S32   g_PartyAnchorOffsets[CAMERA_DIR_COUNT];
+extern Vec2S32  g_PartyAnchorOffsets[CAMERA_DIR_COUNT];
 /* D_801CD480 */
-extern s32       g_PartyAnchorOffsetsY;
+extern s32      g_PartyAnchorOffsetsY;
 /* D_801CD49C */
-extern Callback  g_GameGatherModeHandlers[4];
+extern Callback g_GameGatherModeHandlers[4];
+#define SCENARIO_COUNT 20 /* SCENA00 to SCENA19 */
+
 /* D_801CD4C0 */
-extern Callback* g_ScenarioRunHandlers[20];
+extern Callback* g_ScenarioRunHandlers[SCENARIO_COUNT];
 /* D_801CD510 */
-extern Callback* g_ScenarioDispatchHandlers[20];
+extern Callback* g_ScenarioDispatchHandlers[SCENARIO_COUNT];
 /* D_801CD560 */
 extern u8        s_AreaProbeCellCodes[8];
 /* D_801CD568 */

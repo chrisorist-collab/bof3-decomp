@@ -13,7 +13,7 @@ MATCH u8 Game_TestMapCells(s32 pos_x, s32 pos_y, s32 flag, s32 wanted_code, u8 m
 
 /* func_801C3A18 */
 MATCH static u8 Game_TestMapCellsNarrow(s32 pos_x, s32 pos_y, u8 wanted_code, u8 mask_cells) {
-    u8  cells[4];
+    u8  cells[QUAD_VERTEX_COUNT];
     s16 x;
     s16 y;
     s32 i;
@@ -46,7 +46,7 @@ MATCH static u8 Game_TestMapCellsNarrow(s32 pos_x, s32 pos_y, u8 wanted_code, u8
 
 /* func_801C3B78 */
 MATCH static s32 Game_TestMapCellsWide(s32 pos_x, s32 pos_y, s32 wanted_code, s32 mask_cells) {
-    u8  cells[4];
+    u8  cells[QUAD_VERTEX_COUNT];
     u8* cell;
     u8  single;
     s16 x_hi;

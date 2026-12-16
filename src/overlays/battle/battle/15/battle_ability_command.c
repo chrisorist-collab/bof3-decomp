@@ -266,15 +266,7 @@ MATCH static void Battle_SelectAbilityEnemyTarget(void) {
     u8* message;
     u8* entry;
 
-    held = g_PadStates[0].pressed;
-    if ((held & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {
-        g_Battle.ui_mode = 4u;
-        return;
-    }
-    if ((held & g_InputMasks[BATTLE_INPUT_CONFIRM]) != 0u) {
-        g_Battle.ui_mode = 3u;
-        return;
-    }
+    BATTLE_CHECK_TARGET_CONFIRM_CANCEL(held, ui_mode, 4u, 3u);
     message = &D_80148656;
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
     entry   = Party_GetAbilities(message[0], g_UIPanelTasks[16].v.abilities.ability_type, 1);
@@ -296,15 +288,7 @@ MATCH static void Battle_SelectAbilityPartyTarget(void) {
     u8* message;
     u8* entry;
 
-    held = g_PadStates[0].pressed;
-    if ((held & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {
-        g_Battle.ui_mode = 4u;
-        return;
-    }
-    if ((held & g_InputMasks[BATTLE_INPUT_CONFIRM]) != 0u) {
-        g_Battle.ui_mode = 3u;
-        return;
-    }
+    BATTLE_CHECK_TARGET_CONFIRM_CANCEL(held, ui_mode, 4u, 3u);
     message = &D_80148656;
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
     entry   = Party_GetAbilities(message[0], g_UIPanelTasks[16].v.abilities.ability_type, 1);
@@ -329,10 +313,7 @@ MATCH static void Battle_ResetSelectionLatch(void) {
     g_Battle.command_count += 1u;
     g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].record_type = 1u;
     Battle_ClearMenuPanels();
-    g_Battle.phase.step     = 1;
-    g_Battle.phase.sub_step = 0;
-    g_Battle.ui_step        = 0;
-    g_Battle.ui_mode        = 0;
+    Battle_ResetCommandPhase();
 }
 
 /* func_80097CBC */

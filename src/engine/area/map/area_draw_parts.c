@@ -8,7 +8,7 @@ MATCH void Area_DrawParts(ScenePart* part_list, s32 x, s32 y) {
     SVECTOR   pos;
     SVECTOR   rot;
     SVECTOR   part_rotation;
-    SVECTOR   uv[4];
+    SVECTOR   uv[QUAD_VERTEX_COUNT];
     MATRIX    matrix;
     s32       flag;
     s32       p;
@@ -300,7 +300,7 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
 /* Draws the wall quads between a map cell and its left or upper neighbour; the record's byte 3 picks one side or both. */
 /* func_80157CE4 */
 MATCH void Area_CellDrawSides(u8* record, s32 cell_x, s32 cell_y) {
-    SVECTOR          v[4];
+    SVECTOR          v[QUAD_VERTEX_COUNT];
     s32              p;
     s32              flag;
     AreaCellCorners* cell;

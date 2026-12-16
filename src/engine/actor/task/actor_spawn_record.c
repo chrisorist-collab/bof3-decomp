@@ -33,6 +33,20 @@
     Actor_StartFacingScript();                                    \
     g_ScratchPad.cells.halves[0]++
 
+#define ACTOR_SPAWN_RECORD_BODY_HEAD(script)                                                               \
+    SELF(Actor)->header.mode                                      = (script)[0xA];                         \
+    SELF(Actor)->header.step                                      = (script)[0xC];                         \
+    SELF(Actor)->direction                                        = (script)[0] & 0xF;                     \
+    SELF(Actor)->vars[3]                                          = (script)[0] >> 4;                      \
+    g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_width  = (script)[4];                           \
+    g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_height = (script)[5];                           \
+    g_Actors[g_ScratchPad.cells.halves[0]].message_id             = ((script)[0xF] | ((script)[0xE] << 8))
+
+#define ACTOR_SPAWN_RECORD_BODY_TAIL(script)                                 \
+    g_Actors[g_ScratchPad.cells.halves[0]].move_mode    = (script)[0xB];     \
+    g_Actors[g_ScratchPad.cells.halves[0]].action_index = ACTOR_ACTION_NONE; \
+    Actor_SetOptionFlags((script) + 0xD)
+
 /* Spawns an actor in the next free slot from a scene script record. */
 /* func_801A4D54 */
 MATCH void Actor_SpawnFromRecord(u8* script) {
@@ -40,19 +54,9 @@ MATCH void Actor_SpawnFromRecord(u8* script) {
     Actor* work;
 
     ACTOR_SPAWN_RECORD_HEAD(script, 7, 6, 9, 8);
-    SELF(Actor)->header.mode = script[0xA];
-    SELF(Actor)->header.step = script[0xC];
-    SELF(Actor)->direction   = script[0] & 0xF;
-    SELF(Actor)->vars[3]     = script[0] >> 4;
-
-    g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_width  = script[4];
-    g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_height = script[5];
-    g_Actors[g_ScratchPad.cells.halves[0]].message_id             = (script[0xF] | (script[0xE] << 8));
-    g_Actors[g_ScratchPad.cells.halves[0]].script_index           = script[0x10];
-    g_Actors[g_ScratchPad.cells.halves[0]].move_mode              = script[0xB];
-    g_Actors[g_ScratchPad.cells.halves[0]].action_index           = ACTOR_ACTION_NONE;
-
-    Actor_SetOptionFlags(script + 0xD);
+    ACTOR_SPAWN_RECORD_BODY_HEAD(script);
+    g_Actors[g_ScratchPad.cells.halves[0]].script_index = script[0x10];
+    ACTOR_SPAWN_RECORD_BODY_TAIL(script);
     ACTOR_SPAWN_RECORD_TAIL(script);
 }
 
@@ -63,18 +67,8 @@ MATCH void Actor_SpawnNoRoute(u8* script) {
     Actor* work;
 
     ACTOR_SPAWN_RECORD_HEAD(script, 7, 6, 9, 8);
-    SELF(Actor)->header.mode = script[0xA];
-    SELF(Actor)->header.step = script[0xC];
-    SELF(Actor)->direction   = script[0] & 0xF;
-    SELF(Actor)->vars[3]     = script[0] >> 4;
-
-    g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_width  = script[4];
-    g_Actors[g_ScratchPad.cells.halves[0]].ext.bounds.half_height = script[5];
-    g_Actors[g_ScratchPad.cells.halves[0]].message_id             = (script[0xF] | (script[0xE] << 8));
-    g_Actors[g_ScratchPad.cells.halves[0]].move_mode              = script[0xB];
-    g_Actors[g_ScratchPad.cells.halves[0]].action_index           = ACTOR_ACTION_NONE;
-
-    Actor_SetOptionFlags(script + 0xD);
+    ACTOR_SPAWN_RECORD_BODY_HEAD(script);
+    ACTOR_SPAWN_RECORD_BODY_TAIL(script);
     ACTOR_SPAWN_RECORD_TAIL(script);
 }
 

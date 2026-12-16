@@ -28,14 +28,15 @@ ASSERT_SIZE(ScratchPadRay, SCRATCH_PAD_RAY_SIZE);
 /* The 16 bytes at the base, read at three widths: the entity slot the area and scene code stages in
  * byte 0 (the battle event slot in bytes 0-2), the halfword counters and effect parameters, and the
  * scene math scratch words. */
+#define SCRATCH_PAD_CELLS_SIZE 0x10
+
 typedef union ScratchPadCells {
-    u8            bytes[16]; /* 0x00 */
-    s16           halves[8]; /* 0x00 */
-    s32           words[4];  /* 0x00 */
-    ScratchPadRay ray;       /* 0x00 */
+    u8            bytes[SCRATCH_PAD_CELLS_SIZE];                /* 0x00 */
+    s16           halves[SCRATCH_PAD_CELLS_SIZE / sizeof(s16)]; /* 0x00 */
+    s32           words[SCRATCH_PAD_CELLS_SIZE / sizeof(s32)];  /* 0x00 */
+    ScratchPadRay ray;                                          /* 0x00 */
 } ScratchPadCells;
 
-#define SCRATCH_PAD_CELLS_SIZE 0x10
 ASSERT_SIZE(ScratchPadCells, SCRATCH_PAD_CELLS_SIZE);
 
 /* One scratchpad object for every mode. */

@@ -26,7 +26,7 @@ const Size2U8 g_SpriteSizes[GFX_SPRITE_SIZE_COUNT] = {
 
 /* Stride 3: Area_AddGridActor takes the row at [SELF(Actor)->rotation * 3]. needs: type, the three members. */
 /* D_8017F55C */
-const s8 g_SpriteCellRotations[16] = {
+const s8 g_SpriteCellRotations[SPRITE_CELL_ROTATION_COUNT] = {
     0, 0, 0, 0, 1, 1, 1, 2, 3, 2, 2, 3, 0, 0, 1, 0,
 };
 
@@ -176,7 +176,7 @@ const CellDrawCallback g_AreaCellDrawHandlers[77] = {
 };
 
 /* D_8017F79C */
-const u8 g_SpriteCellPartCounts[12] = {
+const u8 g_SpriteCellPartCounts[SPRITE_CELL_ENTRY_COUNT] = {
     0x03, 0x02, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x00, 0x00, 0x00,
 };
 
@@ -200,29 +200,29 @@ const u16 g_SpriteCellHeights[10] = {
 };
 
 /* D_8017F894 */
-const u8 g_SpriteCellTopV[20] = {
+const u8 g_SpriteCellTopV[SPRITE_CELL_V_COUNT] = {
     0x00, 0x3F, 0x00, 0x3F, 0x00, 0x1F, 0x20, 0x3F, 0x50, 0x8F,
     0x20, 0x3F, 0x50, 0x8F, 0x00, 0x3F, 0x00, 0x1F, 0x00, 0x00,
 };
 
 /* D_8017F8A8 */
-const u8 g_SpriteCellBottomV[20] = {
+const u8 g_SpriteCellBottomV[SPRITE_CELL_V_COUNT] = {
     0x1F, 0x20, 0x1F, 0x20, 0x0F, 0x10, 0x2F, 0x30, 0x6F, 0x70,
     0x2F, 0x30, 0x6F, 0x70, 0x1F, 0x20, 0x0F, 0x10, 0x00, 0x00,
 };
 
 /* D_8017F8BC */
-const u8 g_SpriteCellLeftU[12] = {
+const u8 g_SpriteCellLeftU[SPRITE_CELL_ENTRY_COUNT] = {
     0x00, 0x00, 0x40, 0x50, 0x00, 0x40, 0x50, 0x00, 0x40, 0x00, 0x00, 0x00,
 };
 
 /* D_8017F8C8 */
-const u8 g_SpriteCellRightU[12] = {
+const u8 g_SpriteCellRightU[SPRITE_CELL_ENTRY_COUNT] = {
     0x3F, 0x3F, 0x5F, 0x5F, 0x4F, 0x5F, 0x8F, 0x3F, 0x5F, 0x00, 0x00, 0x00,
 };
 
 /* D_8017F8D4 */
-const u8 g_SpriteCellCluts[12] = {
+const u8 g_SpriteCellCluts[SPRITE_CELL_ENTRY_COUNT] = {
     0x00, 0x00, 0x00, 0x00, 0xE0, 0x00, 0xB0, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 

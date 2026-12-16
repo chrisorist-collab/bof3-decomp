@@ -473,7 +473,7 @@ MATCH s8 Area_TestCondition(s32 request) {
 /* Projects the anchor vertex of each five-record part in the list at parts and, when it lands on screen, builds a textured quadrangle from the part's four vertex offsets and packed colour word, appending it to the ordering-table bucket its flag bits select. */
 /* func_80156000 */
 MATCH void Area_DrawPartQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
-    SVECTOR    verts[4];
+    SVECTOR    verts[QUAD_VERTEX_COUNT];
     ScenePart* p;
     POLY_FT4*  prim;
     s32        i;
@@ -521,7 +521,7 @@ MATCH void Area_DrawPartQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
 /* Draws one textured quadrangle per five-word part in the list at parts: four vertices built from signed byte offsets around the projected origin, and a primitive code chosen from the part texture word. */
 /* func_80156228 */
 MATCH void Area_DrawQuad(ScenePart* parts, s32 origin_x, s32 origin_y) {
-    SVECTOR    verts[4];
+    SVECTOR    verts[QUAD_VERTEX_COUNT];
     ScenePart* rec;
     POLY_FT4*  prim;
     s32        i;
@@ -698,7 +698,7 @@ MATCH void Area_DrawCellQuad(u32* record, s32 cell_x, s32 cell_y) {
     AreaCellCorners* row;
     POLY_FT4*        prim;
     SVECTOR*         vert;
-    SVECTOR          v[4];
+    SVECTOR          v[QUAD_VERTEX_COUNT];
     s32              flag;
     s32              p;
     s32              x;
@@ -799,7 +799,7 @@ MATCH void Area_DrawCellPlume(u8* record, s32 cell_x, s32 cell_y) {
 /* Draws the part list of one scene record: per run it builds an FT4 primitive from four packed cells (byte offsets around the origin), projects the quad, picks one of the run's animation frames from g_FrameCount modulo the run length and queues it. */
 /* func_80156C18 */
 MATCH void Area_DrawPartAnimation(ScenePart* parts, s32 origin_x, s32 origin_y) {
-    SVECTOR    verts[4];
+    SVECTOR    verts[QUAD_VERTEX_COUNT];
     ScenePart* run;
     POLY_FT4*  prim;
     s32        depth;
@@ -895,7 +895,7 @@ MATCH void Area_CellDrawQuad(s32 mask, s32 index) {
 /* Draws one Gouraud-shaded quadrangle per eight-record part in the list at parts: four vertices built from signed byte offsets around the projected origin, four packed RGBA colours, and a draw mode selected from the first colour's tpage bits. */
 /* func_8015707C */
 MATCH void Area_DrawGouraudQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
-    SVECTOR    verts[4];
+    SVECTOR    verts[QUAD_VERTEX_COUNT];
     SVECTOR*   v;
     s32        flag;
     s32        p;

@@ -186,7 +186,7 @@ MATCH void UI_WindowDrawFrame(s16 frame_x, s16 frame_y, s16 frame_width, s16 fra
 /* Draws the four edges and the cut corners of the rectangle at (x, y) in the colour row of the window style; the high nibble of the flag byte cuts the corners. */
 /* func_801AED54 */
 MATCH void UI_WindowDrawOutline(s32 frame_x, s32 frame_y, s32 frame_width, s32 height, s32 flags) {
-    u16 corner[4];
+    u16 corner[QUAD_VERTEX_COUNT];
     s16 left;
     s16 top;
     u16 color;

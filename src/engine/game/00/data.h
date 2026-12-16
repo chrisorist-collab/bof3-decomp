@@ -97,18 +97,16 @@ typedef u8 (*ActorStepCallback)(Actor* entity, u8 param, s32 phase);
 typedef void (*AreaActionCallback)(s32 character_id, s32 index);
 
 /* D_801C7B74 */
-extern Step2                s_BattleScrollCellSteps[4];
+extern Step2                s_BattleScrollCellSteps[CAMERA_DIR_COUNT];
 extern WorldMapRegion       g_WorldMapRegions[WORLD_MAP_REGION_COUNT];
 /* D_801C83BC */
 extern ActorStepCallback    g_ActorPaceStepHandlers[ACTOR_PACE_COUNT];
 /* D_801C83D8 */
 extern ActorModeCallback    g_ActorModeHandlers[ACTOR_MODE_COUNT];
-extern ScenarioHandlers*    g_ScenarioHandlers[20];
+extern ScenarioHandlers*    g_ScenarioHandlers[SCENARIO_COUNT];
 extern AreaHooks            g_AreaHooks;
 /* D_801C890C */
 extern AreaActionCallback   g_AreaActions[11];
-extern u8*                  g_ItemCategoryIds[ITEM_CATEGORY_COUNT];
-extern u8*                  g_ItemCategoryCounts[ITEM_CATEGORY_COUNT];
 extern ShopStock            g_GameShopStock[SHOP_COUNT];
 /* D_801CCE84 */
 extern UvRect               g_UISpriteRects896[62];
@@ -130,7 +128,7 @@ extern Offset2             s_EncounterOriginNudges[6];
 /* D_801CD778 */
 extern Pos2                g_CameraEncounterOffsets[5];
 /* D_801CD944 */
-extern PartySlot           g_EncounterPartySlots[3];
+extern PartySlot           g_EncounterPartySlots[PARTY_SLOT_COUNT];
 
 /* func_801A17A0 */
 /* func_801ACE9C */

@@ -7,7 +7,7 @@
 
 /* func_8015477C */
 MATCH s16 Area_HeightSample(s32 x, s32 y) {
-    s8   corner[4];
+    s8   corner[QUAD_VERTEX_COUNT];
     s32  lower;
     s32  column;
     s32  upper;
@@ -100,7 +100,7 @@ MATCH s16 Area_HeightSample(s32 x, s32 y) {
  * half-cell edge, else the slope between the corners `mode` picks; byte 0 of the scratchpad says if it is one. */
 /* func_80154ABC */
 MATCH s32 Area_HeightGet(s32 x, s32 y, u8 mode) {
-    s8   corner[4];
+    s8   corner[QUAD_VERTEX_COUNT];
     s8   first;
     s8   second;
     s8   third;

@@ -175,7 +175,7 @@ DiscLba g_EmiSlotLbas[EMI_SLOT_COUNT + 1] = {
 };
 
 /* D_80183224 */
-char g_EmiHeaderTag[12] = "MATH_TBL";
+char g_EmiHeaderTag[EMI_HEADER_TAG_SIZE] = "MATH_TBL";
 
 /* D_80183230 */
 u32 g_SndXAStreamSlots[SND_XA_STREAM_COUNT] = {
@@ -311,7 +311,7 @@ static u32 s_CharMasterModScripts[12] = {
 };
 
 /* D_80183A1C */
-uptr g_CharMasterModifiers[17] = {
+uptr g_CharMasterModifiers[MASTER_COUNT] = {
     0x00000000, (uptr)s_CharMasterModScripts,     (uptr)&s_CharMasterModScripts[2], (uptr)&s_CharMasterModScripts[3], (uptr)&s_CharMasterModScripts[5], 0x00000000,
     0x00000000, (uptr)&s_CharMasterModScripts[6], 0x00000000,           0x00000000,           (uptr)&s_CharMasterModScripts[8], 0x00000000,
     0x00000000, 0x00000000,           0x00000000,           (uptr)&s_CharMasterModScripts[9], (uptr)&s_CharMasterModScripts[11],

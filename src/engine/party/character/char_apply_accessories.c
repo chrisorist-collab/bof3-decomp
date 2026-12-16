@@ -3,7 +3,7 @@
 /* Applies the per-type adjustments for the two equipped accessories. */
 /* func_80165B3C */
 MATCH void Char_ApplyAccessories(Character* character) {
-    u8     types[2];
+    u8     types[CHARACTER_ACCESSORY_COUNT];
     Stats* stats;
     u8*    type;
     s32    n;

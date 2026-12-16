@@ -214,7 +214,7 @@ MATCH void Actor_StartSlopeTurnRamp(Actor* actor, u8 facing) {
 MATCH void Actor_RunAttach(void* work_index) {
     Actor* actor;
     Actor* tail;
-    s32    delta[3];
+    s32    delta[VEC3_AXIS_COUNT];
     u8     index;
 
     index = Script_FindSlot(LOBU(SELF(Actor)->args[0]));

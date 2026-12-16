@@ -7,7 +7,7 @@ static void Actor_ShatterWriteShard(ShatterShard* quad, s16* out);
 /* Builds the 24 shards of a broken model from its quads. */
 /* func_8019D648 */
 MATCH void Actor_ShatterBuildShards(void) {
-    s32 args[3];
+    s32 args[VEC3_AXIS_COUNT];
     s32 count;
     /* FAKE: retail keeps the source row in s1. */
     FAKE_REG(s16*, src, "s1");
