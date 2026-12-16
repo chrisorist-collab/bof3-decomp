@@ -293,7 +293,11 @@ def scan_contiguous_globals(root: Path) -> list[str]:
             prev = run[-1]
             prev_end = prev.addr + (prev.size or 0)
             gap = entry.addr - prev_end
-            if 0 <= gap <= 3 and prefix == run_prefix:
+            # Inside a C struct, alignment padding before a scalar member is strictly
+            # smaller than that scalar's natural alignment/size (0 for u8/s8, <=1 for
+            # u16/s16, <=3 for u32/s32). Separate .data/COMMON scalars padded to 4 bytes
+            # have gap >= entry.size and cannot come from C struct layout.
+            if 0 <= gap < (entry.size or 0) and prefix == run_prefix:
                 run.append(entry)
             else:
                 flush(image, run)

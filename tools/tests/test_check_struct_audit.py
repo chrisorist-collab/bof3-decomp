@@ -109,9 +109,12 @@ def test_contiguous_globals_detection(tmp_path) -> None:
         """
 ["emi/etc/demo/00"]
 g_DemoStateA = { addr = 0x801D0000, type = "u8", size = 0x1 }
-g_DemoStateB = { addr = 0x801D0004, type = "u8", size = 0x1 }
-g_DemoStateC = { addr = 0x801D0008, type = "s16", size = 0x2 }
-g_DemoStateAlias = { addr = 0x801D0004, type = "u8", size = 0x1, alias = true }
+g_DemoStateB = { addr = 0x801D0001, type = "u8", size = 0x1 }
+g_DemoStateC = { addr = 0x801D0002, type = "s16", size = 0x2 }
+g_DemoStateAlias = { addr = 0x801D0001, type = "u8", size = 0x1, alias = true }
+g_AlignedA = { addr = 0x801D0010, type = "u8", size = 0x1 }
+g_AlignedB = { addr = 0x801D0014, type = "u8", size = 0x1 }
+g_AlignedC = { addr = 0x801D0018, type = "s16", size = 0x2 }
 g_OtherOne = { addr = 0x801D0020, type = "u8", size = 0x1 }
 g_OtherTwo = { addr = 0x801D0021, type = "u8", size = 0x1 }
 g_LabelOne = { addr = 0x801D0030, type = "u8", size = 0x4 }

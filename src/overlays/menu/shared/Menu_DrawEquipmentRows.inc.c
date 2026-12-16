@@ -92,13 +92,6 @@ MATCH static void Menu_DrawEquipment(s32 origin_x, s32 origin_y, s32 index, s32 
 
 /* The formation preview of the party formation menu. */
 
-/* The formation table as one block, so the preview copies all of it to the stack. */
-typedef struct Formations {
-    FormationLayout layouts[FORMATION_COUNT];
-} Formations;
-
-ASSERT_SIZE(Formations, 0xc8);
-
 /* Centre of the preview inside its frame; the ground arrow sits one pixel left of it. */
 #define FORMATION_PREVIEW_CENTER_X 39
 #define FORMATION_PREVIEW_CENTER_Y 23
@@ -123,7 +116,7 @@ MATCH void Menu_DrawFormationPreview(u16 x, u16 y, u8 index, u8 blink, s32 angle
     POLY_G3*         poly;
     s8               swap;
 
-    table = *(Formations*)g_MenuFormations;
+    table = g_MenuFormations;
     order = g_MenuFormationOrder;
     UI_WindowDraw(x + 3, y + 3, MENU_FORMATION_WINDOW_WIDTH, MENU_FORMATION_WINDOW_HEIGHT, UI_WINDOW_STYLE_PLAIN,
                   g_SaveData.window_style);

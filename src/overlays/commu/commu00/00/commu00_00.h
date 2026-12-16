@@ -93,17 +93,22 @@ ASSERT_OFFSET(FairyCopyOutcome, full_message_id, 0x02);
 ASSERT_OFFSET(FairyCopyOutcome, count, 0x04);
 ASSERT_SIZE(FairyCopyOutcome, FAIRY_VARIANT_SIZE);
 
+/* The exploration success roll of each trip type, copied out of the overlay header. */
+typedef struct FairyTripRolls {
+    u8 roll[FAIRY_EXPLORE_TRIP_COUNT];
+} FairyTripRolls;
+
 /* The payload prologue at 0x801EEC00: the type-0 EMI loader compares the
  * first word with the archive TOC's cached first word
- * (@source: wiki:formats/emi). The two threshold arrays are read as signed
- * bytes: D_801EEC04[0..2] by Fairy_ResolveExploreTrips and D_801EEC08[0..2] by
- * Fairy_RollType8Labels. */
+ * (@source: wiki:formats/emi). D_801EEC04[0..2] holds the per-trip exploration
+ * success rolls read by Fairy_ResolveExploreTrips; D_801EEC08[0..2] holds the
+ * signed label caps read by Fairy_RollType8Labels. */
 typedef struct FairyVillageOverlayHeader {
-    OverlayHeader overlay; /* 0x00; module id 0x18 */
-    s8            explore_threshold[FAIRY_EXPLORE_TRIP_COUNT +
-                                    1];                /* 0x04 D_801EEC04; 65, 55, 15: the success roll per trip type */
-    s8            label_cap[FAIRY_EXPLORE_TRIP_COUNT]; /* 0x08 D_801EEC08; values 15/20/25 */
-    u8            pad_0B;
+    OverlayHeader  overlay;           /* 0x00; module id 0x18 */
+    FairyTripRolls explore_threshold; /* 0x04 D_801EEC04; 65, 55, 15: the success roll per trip type */
+    u8             pad_07;
+    s8             label_cap[FAIRY_EXPLORE_TRIP_COUNT]; /* 0x08 D_801EEC08; values 15/20/25 */
+    u8             pad_0B;
 } FairyVillageOverlayHeader;
 
 ASSERT_OFFSET(FairyVillageOverlayHeader, explore_threshold, 0x04);

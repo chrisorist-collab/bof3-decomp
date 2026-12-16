@@ -10,7 +10,7 @@ g_MenuExperienceFormat = { addr = 0x801D0C34, type = "char", size = 0x4, source 
 g_MenuExperienceBlank = { addr = 0x801D0C38, type = "char", size = 0xC, source = "Dashes the experience panel prints in place of the value when it is -1." }
 g_MenuZennyFormat = { addr = 0x801D0C44, type = "char", size = 0x4, source = "Format string of the Bate menu amounts: Menu_DrawZennyWindow prints the zenny caption value through it and Menu_DrawItemRow prints the character experience and the experience of the next level." }
 g_MenuNextExpBlank = { addr = 0x801D0C48, type = "char", size = 0x8, source = "Dashes Menu_DrawItemRow prints in place of the next-level experience once the character level reaches 99." }
-g_MenuFormations = { addr = 0x801D0C50, type = "FormationLayout", size = 0xC8, source = "The ten formation layouts of the party formation menu: a name, its length and the screen offset of each of the three members." }
+g_MenuFormations = { addr = 0x801D0C50, type = "Formations", size = 0xC8, source = "The ten formation layouts of the party formation menu: a name, its length and the screen offset of each of the three members." }
 g_MenuFormationOrder = { addr = 0x801D0D18, type = "FormationOrder", size = 0x3, source = "Starting member order of the formation preview: Menu_DrawFormationPreview copies it and sorts it with the member icons back to front." }
 g_MenuClockFormat = { addr = 0x801D0D1C, type = "char", size = 0xC, source = "Format string of the play time digits: Menu_DrawPlayTimeWindow prints g_PlayClock hours and minutes through it." }
 jtbl_801D0D28 = { addr = 0x801D0D28, type = "Callback", size = 0x34, source = "Menu_DrawEquipStatWindow checks 13 entries at 0x801D5FA4 before the indexed jump." }

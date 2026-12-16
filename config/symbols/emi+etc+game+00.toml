@@ -802,7 +802,7 @@ s_ScenarioStateStepArgs = { addr = 0x801C85BC, type = "u8", size = 0x8, source =
 g_WorldMapGuides = { addr = 0x801C85C4, type = "Callback", size = 0x2C, source = "Indexed by the world map region in WorldMap_UpdateLocationGuide: the guide handler of each region." }
 g_SceneObjects = { addr = 0x801C85F0, type = "SceneActorCallback", size = 0x108, source = "Scene object callbacks, indexed by the callback_index of the actor by Scene_DispatchObject." }
 g_AreaHooks = { addr = 0x801C86F8, type = "AreaHooks", size = 0xE0, source = "per-area callbacks selected by Game_CallArea" }
-s_TalkMessageIds = { addr = 0x801C87D8, type = "u8", size = 0x24, source = "Message id by talk id and party slot, read by func_801A8F94." }
+s_TalkMessageIds = { addr = 0x801C87D8, type = "u8", size = 0x21, source = "Message id by talk id and party slot, read by func_801A8F94." }
 s_ActorScriptLengths = { addr = 0x801C87FC, type = "u8", size = 0x100, source = "Offset each script opcode adds to the cursor; func_801AC8F0 advances by it." }
 g_ScriptTintLightenStepHandlers = { addr = 0x801C88FC, type = "Callback", size = 0x8, source = "The start and step handlers of actor script stage 0x88, selected by the actor state." }
 g_ScriptTintDarkenStepHandlers = { addr = 0x801C8904, type = "Callback", size = 0x8, source = "The start and step handlers of actor script stage 0x87, selected by the actor state." }

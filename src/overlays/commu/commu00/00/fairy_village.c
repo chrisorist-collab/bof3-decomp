@@ -383,11 +383,6 @@ MATCH void Fairy_ProgressType5Rooms(void) {
     } while (more_group_rows != 0);
 }
 
-/* The exploration success roll of each trip type, copied out of the overlay header. */
-typedef struct FairyTripRolls {
-    u8 roll[FAIRY_EXPLORE_TRIP_COUNT];
-} FairyTripRolls;
-
 /* Queues finished exploration trips and removes fairies lost on a trip. */
 /* func_801EF784 */
 MATCH static void Fairy_ResolveExploreTrips(void) {
@@ -399,7 +394,7 @@ MATCH static void Fairy_ResolveExploreTrips(void) {
     u8             roll;
     u8             chance;
 
-    threshold = *(FairyTripRolls*)g_FairyVillageOverlayHeader.explore_threshold;
+    threshold = g_FairyVillageOverlayHeader.explore_threshold;
     for (room = 0; room < 8; room++) {
         if (g_FairyRooms[room * 8] != 9) {
             continue;

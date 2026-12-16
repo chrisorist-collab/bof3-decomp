@@ -1,15 +1,6 @@
-contiguous-globals:emi/etc/commu01/07:g_FairyCursorColumn:3
-contiguous-globals:emi/etc/commu01/07:g_FairySavedCursorColumn:3
-contiguous-globals:emi/etc/commu01/07:g_FairySelectedIndex:3
-contiguous-globals:emi/etc/commu02/08:g_NameEntryPosition:4
-contiguous-globals:emi/etc/commu03/06:g_FairyMusicTrackIndex:3
-contiguous-globals:emi/etc/shop/00:g_ShopItemCategory:3
-contiguous-globals:emi/etc/sisyou/00:g_MenuMasterBannerLock:6
+contiguous-globals:emi/etc/sisyou/00:g_MenuMasterBannerLock:4
 contiguous-globals:emi/scenario/scena08/00:g_SceneSavedFacing:3
 contiguous-globals:exe/slus_004_22:g_AreaCameraOffsetX:7
-contiguous-globals:exe/slus_004_22:g_EmiVRAMType:4
-contiguous-globals:exe/slus_004_22:g_SndSELayer0Program:40
-contiguous-globals:exe/slus_004_22:g_SndSEVolumeL:8
 contiguous-globals:exe/slus_004_22:g_SysCardSoftwareIoEvent:7
 flat-2d-array:src/overlays/area/area048/13/area048_13.h:D_801F4DF4
 flat-2d-array:src/overlays/area/area048/13/overlay_data.c:D_801F4DF4
@@ -20,10 +11,7 @@ flat-2d-array:src/overlays/area/area148/13/overlay_data.c:g_PartyTrailStep
 flat-2d-array:src/overlays/battle/battle/03/battle_03.h:s_BattlePartialPartyTargetWeights
 flat-2d-array:src/overlays/battle/battle/03/battle_data.c:s_BattlePartialPartyTargetWeights
 flat-2d-array:src/overlays/battle/battle/03/battle_events.c:sounds
-single-use-wrapper:src/engine/actor/ops/script_ops_flow.c:TalkMessageRow
 single-use-wrapper:src/engine/sys/boot/boot.c:ExceptionContext
-single-use-wrapper:src/overlays/commu/commu00/00/fairy_village.c:FairyTripRolls
-single-use-wrapper:src/overlays/menu/shared/Menu_DrawEquipmentRows.inc.c:Formations
 single-use-wrapper:src/overlays/menu/start/08/menu_config_window.c:ConfigText
 unused-type:include/area/area.h:AreaActorDefs
 unused-type:include/area/area.h:AreaMapCellHeader
@@ -34,7 +22,6 @@ unused-type:include/area/area.h:AreaScripts
 unused-type:include/area/area.h:AreaTileRect
 unused-type:include/game/character.h:CharacterSprites
 unused-type:include/game/character.h:CharacterSpritesSection
-unused-type:include/game/gene.h:DragonPointers
 unused-type:include/game/item.h:Chest
 unused-type:include/game/item.h:ManilloStock
 unused-type:include/game/item.h:ManilloTrade

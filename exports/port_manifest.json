@@ -14451,7 +14451,7 @@
         [2149352900,"g_WorldMapGuides",44],
         [2149352944,"g_SceneObjects",264],
         [2149353208,"g_AreaHooks",224],
-        [2149353432,"s_TalkMessageIds",36],
+        [2149353432,"s_TalkMessageIds",33],
         [2149353468,"s_ActorScriptLengths",256],
         [2149353724,"g_ScriptTintLightenStepHandlers",8],
         [2149353732,"g_ScriptTintDarkenStepHandlers",8],

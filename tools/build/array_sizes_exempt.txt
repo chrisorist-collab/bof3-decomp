@@ -208,7 +208,6 @@ include/game/game.h:s_RouteSlotAlternates
 include/game/game.h:s_RouteStepScratch
 include/game/game.h:s_ScenarioStateStepArgs
 include/game/game.h:s_ScriptOpcodeLengths
-include/game/game.h:s_TalkMessageIds
 include/game/game.h:unk_12
 include/game/records.h:pad_25
 include/game/records.h:pad_2A
@@ -390,7 +389,6 @@ include/sys/scratchpad.h:vectors
 include/sys/scratchpad.h:words
 include/sys/scratchpad.h:xy
 src/engine/actor/motion/actor_facing_pick.c:delta
-src/engine/actor/ops/script_ops_flow.c:ids
 src/engine/actor/task/actor_block.c:cells
 src/engine/actor/task/actor_block.c:dist
 src/engine/actor/task/actor_block.c:pad_00
@@ -561,7 +559,6 @@ src/engine/game/00/data.c:s_RouteSlotAlternates
 src/engine/game/00/data.c:s_RouteStepScratch
 src/engine/game/00/data.c:s_ScenarioStateStepArgs
 src/engine/game/00/data.c:s_ScriptOpcodeLengths
-src/engine/game/00/data.c:s_TalkMessageIds
 src/engine/game/00/data.h:bytes
 src/engine/game/00/data.h:bytes
 src/engine/game/00/data.h:g_AreaActions

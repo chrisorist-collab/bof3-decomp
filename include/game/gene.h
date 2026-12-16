@@ -12,8 +12,6 @@
 
 #define GENE_OBJECT_SIZE        0x01
 
-#define DRAGON_POINTERS_SIZE    0x28
-
 #define DRAGON_FORM_STATS_SIZE  0x0E
 
 /*
@@ -103,20 +101,12 @@ enum {
     DRAGON_FORM_STATS_COUNT      = 21,   /* rows in g_DragonFormStats */
     DRAGON_FORM_ABILITY_SLOTS    = 8,    /* ability slots per row in g_BattleFormAbilityIds */
     DRAGON_FORM_MESSAGE_COUNT    = 28,   /* entries in g_DragonFormMessageIds */
-    DRAGON_POINTER_COUNT         = 10,   /* entries in DragonPointers.pointer */
     DRAGON_ARCHIVE_FORM_COUNT    = 26,   /* rows in g_BattleDragonArchives (by dragon form id) */
     DRAGON_ARCHIVE_FACING_COUNT  = 2,    /* facing variants per g_BattleDragonArchives row */
     DRAGON_ARCHIVE_GROUP_COUNT   = 6,    /* rows in g_BattleDragonArchiveRowsA / RowsC */
     DRAGON_ARCHIVE_SLOT_COUNT    = 20,   /* archive id entries per full character row */
     DRAGON_ARCHIVE_SOLO_COUNT    = 2,    /* archive id entries per solo row (padded to word) */
 };
-
-/* The ten per-gene pointers. Their owner and consumer are unverified. */
-typedef struct DragonPointers {
-    u32 pointer[DRAGON_POINTER_COUNT];
-} DragonPointers;
-
-ASSERT_SIZE(DragonPointers, DRAGON_POINTERS_SIZE);
 
 /* 0x800B4EE0: per-form multipliers plus nine resistances. */
 typedef struct DragonFormStats {
