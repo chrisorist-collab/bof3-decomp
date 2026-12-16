@@ -106,6 +106,18 @@ typedef struct AreaCellRect {
 
 ASSERT_SIZE(AreaCellRect, 4);
 
+/* One flagged trigger box: inclusive cell bounds (x0, y0)..(x1, y1), base facing, and flip scene flag. */
+typedef struct FlaggedTriggerBox {
+    u8 x0;
+    u8 y0;
+    u8 x1;
+    u8 y1;
+    u8 facing;
+    u8 flag_id;
+} FlaggedTriggerBox;
+
+ASSERT_SIZE(FlaggedTriggerBox, 6);
+
 /* The per-sprite transform state at 0x800E4940 (0x18-byte stride): the halfword translation base,
  * the normal and the rotation angles. */
 typedef struct AreaTransform {

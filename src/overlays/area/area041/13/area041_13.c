@@ -22,14 +22,15 @@ MATCH void Area_SlideStart(void) {
 
     SELF(Actor)->param.value = COORD_INT(SELF(Actor)->pos.x);
     index                    = SELF(Actor)->param.value;
-    if (SYS_TestFlag(g_SaveData.scene_flag_rows[D_801F42CC[index]], D_801F42D0[index])) {
+    if (SYS_TestFlag(g_SaveData.scene_flag_rows[g_AreaWyndiaBasementSlideFlagRows[index]],
+                     g_AreaWyndiaBasementSlideFlags[index])) {
         SELF(Actor)->header.step = 3;
-        SELF(Actor)->pos.y.fixed = D_801F42C8[SELF(Actor)->param.value] + 2;
+        SELF(Actor)->pos.y.fixed = g_AreaWyndiaBasementSlideCellsY[SELF(Actor)->param.value] + 2;
     } else {
         SELF(Actor)->header.step++;
-        SELF(Actor)->pos.y.fixed = D_801F42C8[SELF(Actor)->param.value];
-        Area_CellSetCode(0x29, D_801F42C8[SELF(Actor)->param.value], 0x50);
-        Area_CellSetCode(0x29, D_801F42C8[SELF(Actor)->param.value] + 1, 0x50);
+        SELF(Actor)->pos.y.fixed = g_AreaWyndiaBasementSlideCellsY[SELF(Actor)->param.value];
+        Area_CellSetCode(0x29, g_AreaWyndiaBasementSlideCellsY[SELF(Actor)->param.value], 0x50);
+        Area_CellSetCode(0x29, g_AreaWyndiaBasementSlideCellsY[SELF(Actor)->param.value] + 1, 0x50);
     }
     SELF(Actor)->pos.x.fixed = -0x2B80;
     SELF(Actor)->pos.y.fixed = (SELF(Actor)->pos.y.fixed << 7) - 0x4040;
@@ -41,8 +42,8 @@ MATCH void Area_SlideStart(void) {
 /* Area_SlideWait */
 /* func_801F2DA8 */
 MATCH void Area_SlideWait(void) {
-    if (SYS_TestFlag(g_SaveData.scene_flag_rows[D_801F42CC[SELF(Actor)->param.value]],
-                     D_801F42D0[SELF(Actor)->param.value])) {
+    if (SYS_TestFlag(g_SaveData.scene_flag_rows[g_AreaWyndiaBasementSlideFlagRows[SELF(Actor)->param.value]],
+                     g_AreaWyndiaBasementSlideFlags[SELF(Actor)->param.value])) {
         SELF(Actor)->timer = 0;
         SELF(Actor)->header.step++;
     }
@@ -58,8 +59,8 @@ MATCH void Area_SlideDown(void) {
     SELF(Actor)->pos.y.fixed += 8;
     if (SELF(Actor)->timer >= 32) {
         SELF(Actor)->header.step++;
-        Area_CellSetCode(41, D_801F42C8[SELF(Actor)->param.value], 0);
-        Area_CellSetCode(41, D_801F42C8[SELF(Actor)->param.value] + 1, 0);
+        Area_CellSetCode(41, g_AreaWyndiaBasementSlideCellsY[SELF(Actor)->param.value], 0);
+        Area_CellSetCode(41, g_AreaWyndiaBasementSlideCellsY[SELF(Actor)->param.value] + 1, 0);
     }
     Area_SlideDraw();
 }
@@ -89,7 +90,7 @@ MATCH void Area_SlideDraw(void) {
 
         RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2,
                       (s32*)&prim->x3, &depth, &flag);
-        Area_ApplyTileToQuad(D_801F42D4[i], prim, 1);
+        Area_ApplyTileToQuad(g_AreaWyndiaBasementPillarTiles[i], prim, 1);
         Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9,
                          (SELF(Actor)->pos.y.fixed + (i << 7) + (AREA_CELL_ORIGIN + AREA_CELL_HALF)) << 9, 1,
                          sizeof(POLY_FT4));
@@ -200,7 +201,7 @@ MATCH void Area_ToppleWaitPush(void) {
 /* Area_ToppleFall */
 /* func_801F3400 */
 MATCH void Area_ToppleFall(void) {
-    Area_ToppleDrawTilted(D_801F4308[SELF(Actor)->timer] << 4);
+    Area_ToppleDrawTilted(g_AreaWyndiaBasementToppleAngles[SELF(Actor)->timer] << 4);
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 41U) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x05));
@@ -221,8 +222,8 @@ MATCH void Area_ToppleCrash(void) {
     s32       flag;
     s32       i;
 
-    if (D_801F4334[SELF(Actor)->timer] != 0) {
-        Area_ToppleDrawTilted(D_801F4334[SELF(Actor)->timer] << 4);
+    if (g_AreaWyndiaBasementCrashAngles[SELF(Actor)->timer] != 0) {
+        Area_ToppleDrawTilted(g_AreaWyndiaBasementCrashAngles[SELF(Actor)->timer] << 4);
     } else {
         Area_ToppleDrawFallen();
     }
@@ -233,8 +234,11 @@ MATCH void Area_ToppleCrash(void) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        setVector(quad, SELF(Actor)->pos.x.fixed + D_801F4344[i] * 0x80 + (s8)D_801F4354[i] * SELF(Actor)->timer * 8,
-                  SELF(Actor)->pos.y.fixed + D_801F4344[i + 1] * 0x80 + (s8)D_801F4354[i + 1] * SELF(Actor)->timer * 8,
+        setVector(quad,
+                  SELF(Actor)->pos.x.fixed + g_AreaWyndiaBasementCrashOffsets[i] * 0x80 +
+                      (s8)g_AreaWyndiaBasementCrashVelocities[i] * SELF(Actor)->timer * 8,
+                  SELF(Actor)->pos.y.fixed + g_AreaWyndiaBasementCrashOffsets[i + 1] * 0x80 +
+                      (s8)g_AreaWyndiaBasementCrashVelocities[i + 1] * SELF(Actor)->timer * 8,
                   COORD_INT(SELF(Actor)->pos.z));
         RotTransPers(quad, (s32*)sxy, &p, &flag);
         prim->x0 = prim->x2 = sxy[0] - SELF(Actor)->timer;
@@ -269,7 +273,7 @@ MATCH void Area_ToppleDrawFallen(void) {
     i      = 0;
     quad   = g_ScratchPadVectors;
     vz     = -0x88;
-    cell_y = D_801F4364 + 1;
+    cell_y = g_AreaWyndiaBasementFallenCells + 1;
     cell_x = cell_y - 1;
     for (; i < 6; i++) {
         prim = GFX_CURSOR(POLY_FT4);
@@ -283,7 +287,7 @@ MATCH void Area_ToppleDrawFallen(void) {
 
         RotTransPers4(&quad[0], &quad[1], &quad[2], &quad[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2,
                       (s32*)&prim->x3, &depth, &flag);
-        Area_ApplyTileToQuad((0xBD50u << 16) | D_801F4370[i], prim, 1);
+        Area_ApplyTileToQuad((0xBD50u << 16) | g_AreaWyndiaBasementFallenTiles[i], prim, 1);
         Area_CellAddPrim(*cell_x << 16, *cell_y << 16, 0, sizeof(POLY_FT4));
         cell_y += 2;
         cell_x += 2;
@@ -327,7 +331,7 @@ MATCH static void Area_ToppleDrawTilted(s32 angle) {
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
                       &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
-        Area_ApplyTileToQuad(D_801F42D4[i], prim, 1);
+        Area_ApplyTileToQuad(g_AreaWyndiaBasementPillarTiles[i], prim, 1);
         Area_CellAddPrim((SELF(Actor)->pos.x.fixed + AREA_CELL_ORIGIN) << 9,
                          (SELF(Actor)->pos.y.fixed + (i << 7) + (AREA_CELL_ORIGIN + AREA_CELL_HALF)) << 9, 2,
                          sizeof(POLY_FT4));

@@ -6,29 +6,42 @@
 
 #include "overlays/area/worlds/world02.h"
 
+#define AREA_RELAY_GATE_COUNT          4
+#define AREA_RELAY_SHADE_ROW_COUNT     2
+#define AREA_RELAY_SHADE_COL_COUNT     11
+#define AREA_RELAY_QUAD_SHAPE_COUNT    5
+#define AREA_RELAY_QUAD_CORNER_COUNT   4
+#define AREA_RELAY_QUAD_AXIS_COUNT     3
+#define AREA_RELAY_GATE_QUAD_COUNT     89
+#define AREA_RELAY_EXITS_BYTES         216
+#define AREA_RELAY_TILE_RUNS_BYTES     48
+#define AREA_RELAY_SETUP_STREAM_BYTES  96
+#define AREA_RELAY_SCRIPT_STREAM_BYTES 12
+
 /* The scenario flag byte the answer path tests. */
 FAKE_ALIAS_DECL(u8 D_80144EF0[]);
 
 /* The battle record rows whose first byte is the slot tag. */
 
 /* The scene flag id of each cell the step handles, by cell column. */
-extern u8  D_801F420C[];
+extern u8  g_AreaRelayPortalGateFlags[AREA_RELAY_GATE_COUNT];
 /* The ground height of each cell, by cell column. */
-extern u16 D_801F4210[4];
+extern u16 g_AreaRelayPortalGateHeights[AREA_RELAY_GATE_COUNT];
 
 /* The gate span of each cell column: first and end cell, the ends exclusive. */
-extern AreaCellSpan D_801F4218[4];
+extern AreaCellSpan g_AreaRelayPortalGateSpans[AREA_RELAY_GATE_COUNT];
 /* The gate shade bytes, eleven a flag row, one a span cell. */
-extern u8           D_801F4228[2][11];
+extern u8           g_AreaRelayPortalGateShades[AREA_RELAY_SHADE_ROW_COUNT][AREA_RELAY_SHADE_COL_COUNT];
 
 #define AREA_RELAY_DEPTH_COUNT 8
 /* The two cell depths of each depth row: [1] while the task step is 2, else [0]. */
-extern AreaCellDepthPair   D_801F4240[AREA_RELAY_DEPTH_COUNT];
+extern AreaCellDepthPair   g_AreaRelayPortalGateDepths[AREA_RELAY_DEPTH_COUNT];
 /* The first and end part of each part range Area_RelayDrawGate draws. */
-extern RangeU8             D_801F4250[4];
+extern RangeU8             g_AreaRelayPortalGatePartRanges[AREA_RELAY_GATE_COUNT];
 /* The four corner offsets (x, y, z) of each quad shape, in 128-unit steps. */
-extern s8                  D_801F4258[5][4][3];
-extern AreaQuadPart        D_801F4294[89];
+extern s8                  g_AreaRelayPortalGateQuadCorners[AREA_RELAY_QUAD_SHAPE_COUNT][AREA_RELAY_QUAD_CORNER_COUNT]
+                                                           [AREA_RELAY_QUAD_AXIS_COUNT];
+extern AreaQuadPart        g_AreaRelayPortalGateQuads[AREA_RELAY_GATE_QUAD_COUNT];
 /* D_801F48FC */
 extern PartyMemberMessages g_PartyMemberMessages[1];
 /* D_801F493C */

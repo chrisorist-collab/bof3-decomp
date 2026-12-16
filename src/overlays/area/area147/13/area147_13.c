@@ -14,19 +14,17 @@ MATCH void Area_HoneyRoomDoorStart(void) {
     Actor* cell;
     Actor* actor;
     s32    entry;
-    s32    pair;
     s16    screen_y;
 
     work                   = SELF(Actor);
     entry                  = COORD_INT(work->pos.x);
-    pair                   = entry * 2;
     work->direction        = COORD_INT(work->pos.y) == 0;
     cell                   = SELF(Actor);
-    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(D_801F35C0, u8, 0, pair);
-    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(D_801F35C0, u8, 1, pair);
-    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(D_801F35A0, u16, 0, pair);
-    cell->screen_x         = AREA_PAYLOAD_FIELD(D_801F35B0, u16, 0, pair);
-    cell->sort_key         = AREA_PAYLOAD_FIELD(D_801F35D0, u8, 0, entry);
+    COORD_INT(cell->pos.x) = g_AreaHoneyRoomDoorCells[entry].x;
+    COORD_INT(cell->pos.y) = g_AreaHoneyRoomDoorCells[entry].y;
+    COORD_INT(cell->pos.z) = g_AreaHoneyRoomDoorHeights[entry];
+    cell->screen_x         = g_AreaHoneyRoomDoorTileOffsets[entry];
+    cell->sort_key         = g_AreaHoneyRoomDoorSortKeys[entry];
     cell->header.step += 1;
     cell->screen_y = 0;
     AREA_ENTRY_CELL_AWAY_STEP(128, 1)

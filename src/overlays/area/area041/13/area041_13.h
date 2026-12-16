@@ -6,24 +6,34 @@
 
 #include "overlays/area/worlds/world01.h"
 
+#define AREA_WYNDIA_BASEMENT_SLIDE_COUNT        4
+#define AREA_WYNDIA_BASEMENT_PILLAR_TILE_COUNT  2
+#define AREA_WYNDIA_BASEMENT_TOPPLE_ANGLE_COUNT 44
+#define AREA_WYNDIA_BASEMENT_CRASH_COUNT        16
+#define AREA_WYNDIA_BASEMENT_FALLEN_CELL_BYTES  12
+#define AREA_WYNDIA_BASEMENT_FALLEN_TILE_COUNT  8
+#define AREA_WYNDIA_BASEMENT_EXITS_BYTES        132
+#define AREA_WYNDIA_BASEMENT_TILE_RUNS_BYTES    72
+#define AREA_WYNDIA_BASEMENT_SETUP_STREAM_BYTES 2408
+
 /* Area_SlideDraw */
 /* Area_SlideDraw */
 /* Area_SlideDrawTop */
 /* Area_SlideDrawTop */
 
-extern u8       D_801F42C8[];
-extern u8       D_801F42CC[];
-extern u8       D_801F42D0[];
-extern u32      D_801F42D4[];
+extern u8       g_AreaWyndiaBasementSlideCellsY[AREA_WYNDIA_BASEMENT_SLIDE_COUNT];
+extern u8       g_AreaWyndiaBasementSlideFlagRows[AREA_WYNDIA_BASEMENT_SLIDE_COUNT];
+extern u8       g_AreaWyndiaBasementSlideFlags[AREA_WYNDIA_BASEMENT_SLIDE_COUNT];
+extern u32      g_AreaWyndiaBasementPillarTiles[AREA_WYNDIA_BASEMENT_PILLAR_TILE_COUNT];
 extern Callback g_AreaWyndiaBasementSlideStepHandlers[];
-extern u8       D_801F4308[];
-extern u8       D_801F4334[];
-extern u8       D_801F4344[];
-extern s8       D_801F4354[];
+extern u8       g_AreaWyndiaBasementToppleAngles[AREA_WYNDIA_BASEMENT_TOPPLE_ANGLE_COUNT];
+extern u8       g_AreaWyndiaBasementCrashAngles[AREA_WYNDIA_BASEMENT_CRASH_COUNT];
+extern u8       g_AreaWyndiaBasementCrashOffsets[AREA_WYNDIA_BASEMENT_CRASH_COUNT];
+extern s8       g_AreaWyndiaBasementCrashVelocities[AREA_WYNDIA_BASEMENT_CRASH_COUNT];
 /* The six-row sprite's cell pairs: row n's x is the byte at 2n and its y the byte one after. */
-extern u8       D_801F4364[];
+extern u8       g_AreaWyndiaBasementFallenCells[AREA_WYNDIA_BASEMENT_FALLEN_CELL_BYTES];
 /* The six sprite words' low bytes, one per row. */
-extern u8       D_801F4370[];
+extern u8       g_AreaWyndiaBasementFallenTiles[AREA_WYNDIA_BASEMENT_FALLEN_TILE_COUNT];
 extern u16      g_AreaWyndiaBasementCheeseMessages[];
 /* D_801F567C */
 extern Callback g_AreaSubStepHandlers[];

@@ -1,11 +1,20 @@
 ["emi/world03/area147/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "EMIModuleId", size = 0x4, source = "Module id of the area: the first payload word of its overlay, 52 + the area number." }
 Area_RunStep = { addr = 0x801F2C04, type = "func", source = "dispatch table indexed by the actor header.step" }
-Area_HoneyRoomDoorStart = { addr = 0x801F2C48, type = "func", source = "Places the Caer Xhan Honey Room sliding door actor from D_801F35C0 and advances step." }
+Area_HoneyRoomDoorStart = { addr = 0x801F2C48, type = "func", source = "Places the Caer Xhan Honey Room sliding door actor from g_AreaHoneyRoomDoorCells and advances step." }
 Area_WorldMapAdvanceAreaWhenPartyNear = { addr = 0x801F2DF4, type = "func", source = "Runs Area_WorldMapAdvanceWhenPartyNear, which adds 1 to header.step (byte 0x02) once the party is next to the work cell, then Area_Update(0)." }
 Area_SlideScreenToEdge = { addr = 0x801F2F34, type = "func", source = "Adds 0x10 to the actor screen_y; at 0x80 or above adds 1 to header.step (byte 0x02); then runs Area_Update with -1 when the word at 0x32 is zero, else 0." }
 Area_ActorAdvanceOutsidePartyCell = { addr = 0x801F2FB0, type = "func", source = "Adds 1 to header.step (byte 0x02) when the party position (D_80145EC4, D_80145EC8) is more than two cells from the work cell along one axis, or from both of its halves along the other (axes by direction)." }
 Area_AdvanceCountdown = { addr = 0x801F30AC, type = "func", source = "Subtracts 0x10 from the actor screen_y; at 0 or below sets header.step (byte 0x02) to 1 and plays SE 0x201 when g_GameRequest is GAME_REQUEST_IDLE; then runs Area_Update(0), or Area_Update(-1) when byte 0x32 is zero." }
 Area_Update = { addr = 0x801F313C, type = "func", source = "Sets header.step (byte 0x02) to 3 when D_801454F2 is 2, then draws the area HUD at the actor screen_x with Area_DrawHUD." }
 g_AreaStepHandlers = { addr = 0x801F358C, type = "Callback", size = 0x14, source = "routine table dispatched by Area_RunStep (Step byte)" }
+g_AreaHoneyRoomDoorHeights = { addr = 0x801F35A0, type = "u16", size = 0x10, source = "Door base Z heights indexed in Area_HoneyRoomDoorStart." }
+g_AreaHoneyRoomDoorTileOffsets = { addr = 0x801F35B0, type = "u16", size = 0x10, source = "Door tile word offsets indexed in Area_HoneyRoomDoorStart." }
+g_AreaHoneyRoomDoorCells = { addr = 0x801F35C0, type = "Cell2", size = 0x10, source = "Door map cell coordinates indexed in Area_HoneyRoomDoorStart." }
+g_AreaHoneyRoomDoorSortKeys = { addr = 0x801F35D0, type = "u8", size = 0x8, source = "Door sort keys indexed in Area_HoneyRoomDoorStart." }
+g_AreaHoneyRoomFloorPartTiles = { addr = 0x801F35D8, type = "u32", size = 0x14, source = "Floor part tile words (with leading scale bytes) passed to AREA_UPDATE_FLOOR_PAIR." }
+g_AreaHoneyRoomExits = { addr = 0x801F35EC, type = "u8", size = 0xE4, source = "Exit record rows referenced by g_AreaLoad.exits in Honey Room." }
+g_AreaHoneyRoomTileRuns = { addr = 0x801F36D0, type = "u8", size = 0x58, source = "Tile run records referenced by g_AreaLoad.tile_runs in Honey Room." }
+g_AreaHoneyRoomSetupStream = { addr = 0x801F3728, type = "u8", size = 0x7C, source = "Setup bytecode referenced by g_AreaLoad.setup in Honey Room." }
+g_AreaHoneyRoomScript0 = { addr = 0x801F37A4, type = "u8", size = 0x4, source = "Terminator script referenced by g_AreaScripts[0] in Honey Room." }
 g_AreaLoad = { addr = 0x801F37AC, type = "AreaLoad", size = 0x44, source = "Area program header." }

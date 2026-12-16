@@ -54,4 +54,20 @@
     }                                                                                              \
     return 0xFF
 
+#define AREA_FIND_FLAGGED_TRIGGER_BOX_DO(member, boxes, last)                                               \
+    s32 x;                                                                                                  \
+    s32 y;                                                                                                  \
+    s32 i;                                                                                                  \
+    i = 0;                                                                                                  \
+    x = g_Game.members[member].pos.x.fixed;                                                                 \
+    y = g_Game.members[member].pos.y.fixed;                                                                 \
+    do {                                                                                                    \
+        if (x >= TO_COORD((boxes)[i].x0) && TO_COORD((boxes)[i].x1) >= x && y >= TO_COORD((boxes)[i].y0) && \
+            TO_COORD((boxes)[i].y1) >= y) {                                                                 \
+            return i;                                                                                       \
+        }                                                                                                   \
+        i++;                                                                                                \
+    } while (i <= (last));                                                                                  \
+    return GAME_NONE
+
 #endif

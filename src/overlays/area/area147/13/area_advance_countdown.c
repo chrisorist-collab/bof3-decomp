@@ -10,8 +10,9 @@
 
 /* func_801F313C */
 MATCH void Area_Update(s32 arg) {
-    AREA_UPDATE_FLOOR_PAIR(
-        0x180, (u8*)D_801F35D8,
-        (SELF(Actor)->direction << 21) | AREA147_FLOOR_PART_WORD | ((s16)SELF(Actor)->screen_x + i),
-        g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz = (u16)COORD_INT(SELF(Actor)->pos.z) - 0x140, D_801F35D8);
+    AREA_UPDATE_FLOOR_PAIR(0x180, (u8*)g_AreaHoneyRoomFloorPartTiles,
+                           (SELF(Actor)->direction << 21) | AREA147_FLOOR_PART_WORD | ((s16)SELF(Actor)->screen_x + i),
+                           g_ScratchPadVectors[0].vz = g_ScratchPadVectors[1].vz =
+                               (u16)COORD_INT(SELF(Actor)->pos.z) - 0x140,
+                           g_AreaHoneyRoomFloorPartTiles);
 }

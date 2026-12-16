@@ -9,7 +9,7 @@ MATCH static void Area_FactoryClockUpdate(void) {
 
 /* func_801F2C48 */
 MATCH void Area_FactoryClockStart(void) {
-    D_801F59E4 = 0;
+    g_AreaFactoryClockState = 0;
     SELF(Actor)->header.mode += 1;
 }
 
@@ -40,7 +40,7 @@ MATCH static void Area_FactoryClockTick(void) {
     }
 
     /* The packed word stays raw: bit-fields write each field back and grow the body. */
-    clock  = D_801F59E4;
+    clock  = g_AreaFactoryClockState;
     phase  = clock >> 15;
     frames = (clock & 0x7F00) >> 8;
     tick   = clock;
@@ -49,8 +49,8 @@ MATCH static void Area_FactoryClockTick(void) {
         frames = 0;
         tick++;
     }
-    clock      = (phase << 15) | (frames << 8) | tick;
-    D_801F59E4 = clock;
+    clock                   = (phase << 15) | (frames << 8) | tick;
+    g_AreaFactoryClockState = clock;
     if ((clock & BYTE_MASK) >= 15) {
         SELF(Actor)->header.mode++;
     }
@@ -75,10 +75,10 @@ MATCH static void Area_FactoryPulseUpdate(void) {
 
 /* func_801F2E64 */
 MATCH static void Area_FactoryPulseStart(void) {
-    SELF(Actor)->timer       = 0;
-    SELF(Actor)->header.mode = 1;
-    D_801F59EC               = 0xF;
-    D_801F59E8               = 0;
+    SELF(Actor)->timer           = 0;
+    SELF(Actor)->header.mode     = 1;
+    g_AreaFactoryPulseShade      = 0xF;
+    g_AreaFactoryPulseShadeIndex = 0;
 }
 
 /* func_801F2EA0 */
@@ -86,17 +86,17 @@ MATCH static void Area_FactoryPulsePulse(void) {
     POLY_G4* prim;
 
     if (SELF(Actor)->timer++ >= 16) {
-        D_801F59EC         = g_AreaFactoryPulseShades[D_801F59E8];
-        SELF(Actor)->timer = 0;
-        if (D_801F59E8++ >= 7) {
-            D_801F59E8 = 0;
+        g_AreaFactoryPulseShade = g_AreaFactoryPulseShades[g_AreaFactoryPulseShadeIndex];
+        SELF(Actor)->timer      = 0;
+        if (g_AreaFactoryPulseShadeIndex++ >= 7) {
+            g_AreaFactoryPulseShadeIndex = 0;
         }
     }
     GFX_AddDitheredDrawMode(GFX_LAYER_FIELD_SCENE, GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_SUB, 320, 320) & HALF_MASK);
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);
-    setRGB0(prim, prim->r1 = D_801F59EC, prim->g1 = 0, prim->b1 = D_801F59EC);
-    setRGB2(prim, prim->r3 = D_801F59EC, prim->g3 = 0, prim->b3 = D_801F59EC);
+    setRGB0(prim, prim->r1 = g_AreaFactoryPulseShade, prim->g1 = 0, prim->b1 = g_AreaFactoryPulseShade);
+    setRGB2(prim, prim->r3 = g_AreaFactoryPulseShade, prim->g3 = 0, prim->b3 = g_AreaFactoryPulseShade);
     setXY4(prim, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT(), 0, HOOK_VIEWPORT_LEFT(), 320, HOOK_VIEWPORT_RIGHT(),
            320);
     PSX_SET_SEMI_TRANSPARENT(GFX_CURSOR(POLY_G4));
@@ -125,7 +125,6 @@ MATCH static void Area_FactoryGateStart(void) {
     Actor* gate;
     Actor* actor;
     s32    entry;
-    s32    pair;
     s16    screen_y;
     s32    height;
 
@@ -133,16 +132,15 @@ MATCH static void Area_FactoryGateStart(void) {
     work->counter                 = COORD_INT(work->pos.y) + 1;
     cell                          = SELF(Actor);
     entry                         = COORD_INT(work->pos.x);
-    cell->param.value             = D_801F5138[COORD_INT(cell->pos.y)];
-    pair                          = entry * 2;
+    cell->param.value             = g_AreaFactoryGateFlags[COORD_INT(cell->pos.y)];
     gate                          = SELF(Actor);
-    COORD_INT(gate->pos.x)        = D_801F515C[pair];
-    COORD_INT(gate->pos.y)        = D_801F515D[pair];
+    COORD_INT(gate->pos.x)        = g_AreaFactoryGateCells[entry].x;
+    COORD_INT(gate->pos.y)        = g_AreaFactoryGateCells[entry].y;
     gate->direction               = entry == 0;
     height                        = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
-    COORD_INT(SELF(Actor)->pos.z) = -height / 2 - D_801F513C[entry];
-    SELF(Actor)->sort_key         = D_801F513C[entry];
-    SELF(Actor)->screen_x         = D_801F514C[entry];
+    COORD_INT(SELF(Actor)->pos.z) = -height / 2 - g_AreaFactoryGateHeights[entry];
+    SELF(Actor)->sort_key         = g_AreaFactoryGateHeights[entry];
+    SELF(Actor)->screen_x         = g_AreaFactoryGateTileOffsets[entry];
     SELF(Actor)->screen_y         = 0;
     if (!SYS_TestFlag(D_80144ED0, SELF(Actor)->param.value)) {
         (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] =
@@ -340,24 +338,22 @@ MATCH static void Area_FactoryMirrorGateUpdate(void) {
 /* func_801F3C54 */
 MATCH static void Area_FactoryMirrorGateStart(void) {
     s32 entry;
-    s32 pair;
     s32 height;
     s32 z;
     s16 screen_y;
 
     entry                         = COORD_INT(SELF(Actor)->pos.x);
     SELF(Actor)->counter          = 8 - entry;
-    SELF(Actor)->param.value      = D_801F5138[COORD_INT(SELF(Actor)->pos.y)];
-    pair                          = entry * 2;
-    COORD_INT(SELF(Actor)->pos.x) = D_801F515C[pair];
-    COORD_INT(SELF(Actor)->pos.y) = D_801F515D[pair];
+    SELF(Actor)->param.value      = g_AreaFactoryGateFlags[COORD_INT(SELF(Actor)->pos.y)];
+    COORD_INT(SELF(Actor)->pos.x) = g_AreaFactoryGateCells[entry].x;
+    COORD_INT(SELF(Actor)->pos.y) = g_AreaFactoryGateCells[entry].y;
     SELF(Actor)->direction        = entry == 0;
 
     height                        = Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed);
     z                             = -height / 2;
-    COORD_INT(SELF(Actor)->pos.z) = z - D_801F513C[entry];
-    SELF(Actor)->sort_key         = D_801F513C[entry];
-    SELF(Actor)->screen_x         = D_801F514C[entry];
+    COORD_INT(SELF(Actor)->pos.z) = z - g_AreaFactoryGateHeights[entry];
+    SELF(Actor)->sort_key         = g_AreaFactoryGateHeights[entry];
+    SELF(Actor)->screen_x         = g_AreaFactoryGateTileOffsets[entry];
     SELF(Actor)->screen_y         = 0;
 
     (g_AreaCellCodes + COORD_INT(SELF(Actor)->pos.y) * AREA_MAP_BUNDLE->width)[COORD_INT(SELF(Actor)->pos.x)] = 0x52;
@@ -423,11 +419,11 @@ MATCH static void Area_FactoryWallStart(void) {
     s32 y;
 
     SELF(Actor)->param.value      = COORD_INT(SELF(Actor)->pos.x);
-    SELF(Actor)->pos.x.fixed      = TO_COORD((s32)D_801F51B0[SELF(Actor)->param.value * 2]);
-    y                             = (s32)D_801F51B1[SELF(Actor)->param.value * 2] << 16;
+    SELF(Actor)->pos.x.fixed      = TO_COORD((s32)g_AreaFactoryWallCells[SELF(Actor)->param.value].x);
+    y                             = (s32)g_AreaFactoryWallCells[SELF(Actor)->param.value].y << 16;
     SELF(Actor)->pos.y.fixed      = y;
     distance                      = Area_HeightSample(SELF(Actor)->pos.x.fixed, y);
-    COORD_INT(SELF(Actor)->pos.z) = -distance / 2 - D_801F51B4[SELF(Actor)->param.value];
+    COORD_INT(SELF(Actor)->pos.z) = -distance / 2 - g_AreaFactoryWallHeights[SELF(Actor)->param.value];
     SELF(Actor)->param.value++;
     if (SYS_TestFlag(D_80144ED0, g_AreaFactoryWallFlags[SELF(Actor)->param.value]) != 0) {
         SELF(Actor)->header.step++;
@@ -447,8 +443,8 @@ MATCH static void Area_FactoryWallShine(void) {
         SELF(Actor)->timer = 9;
         SELF(Actor)->header.step++;
     }
-    Area_FactoryDrawWall(SELF(Actor)->param.value + SYS_TestFlag(flags, D_801F5138[SELF(Actor)->param.value]) * 4 + 1,
-                         0x40);
+    Area_FactoryDrawWall(
+        SELF(Actor)->param.value + SYS_TestFlag(flags, g_AreaFactoryGateFlags[SELF(Actor)->param.value]) * 4 + 1, 0x40);
     Area_FactoryDrawWallLine();
 }
 
@@ -459,8 +455,8 @@ MATCH static void Area_FactoryWallSink(void) {
         SELF(Actor)->header.step++;
     }
     Area_FactoryDrawWall(0, 0x40);
-    Area_FactoryDrawWall(SELF(Actor)->param.value + SYS_TestFlag(D_80144ED0, D_801F5138[SELF(Actor)->param.value]) * 4 +
-                             1,
+    Area_FactoryDrawWall(SELF(Actor)->param.value +
+                             SYS_TestFlag(D_80144ED0, g_AreaFactoryGateFlags[SELF(Actor)->param.value]) * 4 + 1,
                          SELF(Actor)->timer << 3);
     Area_FactoryDrawWallLine();
 }
@@ -479,7 +475,7 @@ MATCH static void Area_FactoryWallWaitSet(void) {
 
 /* func_801F447C */
 MATCH static void Area_FactoryWallFlash(void) {
-    AREA_FADING_CELL_STEP(D_801F5138, Area_FactoryDrawWall, Area_FactoryDrawWallLine);
+    AREA_FADING_CELL_STEP(g_AreaFactoryGateFlags, Area_FactoryDrawWall, Area_FactoryDrawWallLine);
 }
 
 /* Lays the textured quad over the neighbouring cells at the actor's position. */
@@ -556,7 +552,7 @@ MATCH static void Area_FactoryDrawWallLine(void) {
 /* Area_ClaimPartySlot0Type1 */
 /* func_801F4B88 */
 MATCH static void Area_ClaimPartySlot0Type1(void) {
-    Area_ClaimPartyActor(0, D_801F51B0 + 8, 1);
+    Area_ClaimPartyActor(0, g_AreaFactoryPartyClaimScripts, 1);
 }
 
 /* D_801F511C */
@@ -568,9 +564,28 @@ Callback g_AreaFactoryClockModeHandlers[3] = {Area_FactoryClockStart, Area_Facto
 /* D_801F5130 */
 Callback g_AreaFactoryPulseModeHandlers[2] = {Area_FactoryPulseStart, Area_FactoryPulsePulse};
 
-u8 D_801F5138[52] = {12, 13, 15, 17, 0,  254, 192, 250, 64, 252, 64, 252, 64, 252, 0,  254, 128, 255,
-                     0,  0,  37, 1,  41, 1,   39,  1,   37, 1,   35, 1,   39, 1,   37, 1,   0,   0,
-                     71, 3,  6,  3,  6,  7,   6,   17,  6,  27,  58, 17,  63, 22,  0,  0};
+/* g_AreaFactoryGateFlags */
+/* D_801F5138 */
+u8    g_AreaFactoryGateFlags[AREA_FACTORY_GATE_FLAG_COUNT] ALIGNED(4)  = {0x0C, 0x0D, 0x0F, 0x11};
+/* g_AreaFactoryGateHeights */
+/* D_801F513C */
+u16   g_AreaFactoryGateHeights[AREA_FACTORY_GATE_COUNT] ALIGNED(4)     = {0xFE00, 0xFAC0, 0xFC40, 0xFC40,
+                                                                          0xFC40, 0xFE00, 0xFF80, 0x0000};
+/* g_AreaFactoryGateTileOffsets */
+/* D_801F514C */
+u16   g_AreaFactoryGateTileOffsets[AREA_FACTORY_GATE_COUNT] ALIGNED(4) = {0x0125, 0x0129, 0x0127, 0x0125,
+                                                                          0x0123, 0x0127, 0x0125, 0x0000};
+/* D_801F515C */
+Cell2 g_AreaFactoryGateCells[AREA_FACTORY_GATE_COUNT] ALIGNED(4)       = {
+    {71, 3 },
+    {6,  3 },
+    {6,  7 },
+    {6,  17},
+    {6,  27},
+    {58, 17},
+    {63, 22},
+    {0,  0 }
+};
 
 /* D_801F516C */
 Callback g_AreaFactoryGateStepHandlers[6] = {Area_FactoryGateStart,    Area_FactoryGateWait,  Area_FactoryGateLower,
@@ -588,7 +603,17 @@ u8 g_AreaFactoryWallFlags[4] = {0, 12, 13, 15};
 Callback g_AreaFactoryWallStepHandlers[5] = {Area_FactoryWallStart, Area_FactoryWallShine, Area_FactoryWallSink,
                                              Area_FactoryWallWaitSet, Area_FactoryWallFlash};
 
-u8 D_801F51B0[20] = {64, 18, 59, 13, 192, 254, 64, 253, 0, 0, 44, 0, 44, 40, 20, 36, 36, 0, 0, 0};
+/* D_801F51B0 */
+Cell2 g_AreaFactoryWallCells[AREA_FACTORY_WALL_COUNT] ALIGNED(4) = {
+    {64, 18},
+    {59, 13}
+};
+/* g_AreaFactoryWallHeights */
+/* D_801F51B4 */
+u16 g_AreaFactoryWallHeights[AREA_FACTORY_WALL_COUNT] ALIGNED(4)              = {0xFEC0, 0xFD40};
+/* D_801F51B8 */
+u8  g_AreaFactoryPartyClaimScripts[AREA_FACTORY_PARTY_CLAIM_BYTES] ALIGNED(4) = {0x00, 0x00, 0x2C, 0x00, 0x2C, 0x28,
+                                                                                 0x14, 0x24, 0x24, 0x00, 0x00, 0x00};
 
 u8 g_AreaExits[288] = {34, 6,  118, 0, 0,   59, 128, 17, 1, 2, 3,  0, 39, 11, 118, 0, 0,   64, 128, 22, 1, 2, 3, 0,
                        58, 17, 118, 0, 0,   33, 128, 6,  1, 2, 7,  0, 63, 22, 118, 0, 0,   38, 128, 11, 1, 2, 7, 0,
@@ -773,7 +798,10 @@ u8* g_AreaSetupLists[3] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChai
 
 Callback g_AreaAreaScripts[1] = {Area_ClaimPartySlot0Type1};
 
-u8 D_801F5994[8] = {13, 68, 14, 70, 1, 133, 0, 0};
+/* D_801F5994 */
+FlaggedTriggerBox g_AreaFactoryTriggerBoxes[AREA_FACTORY_TRIGGER_BOX_COUNT] ALIGNED(4) = {
+    {13, 68, 14, 70, 1, 133}
+};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -796,4 +824,14 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u8 D_801F59E0[16] = {11, 70, 1, 133, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+/* D_801F59E0 */
+u8 g_AreaFactorySwitchTriggers[AREA_FACTORY_SWITCH_TRIGGER_BYTES] ALIGNED(4) = {0x0B, 0x46, 0x01, 0x85};
+/* g_AreaFactoryClockState */
+/* D_801F59E4 */
+u16 g_AreaFactoryClockState     ALIGNED(4)                                   = 0;
+/* g_AreaFactoryPulseShadeIndex */
+/* D_801F59E8 */
+u8 g_AreaFactoryPulseShadeIndex ALIGNED(4)                                   = 0;
+/* g_AreaFactoryPulseShade */
+/* D_801F59EC */
+u8 g_AreaFactoryPulseShade      ALIGNED(4)                                   = 0;

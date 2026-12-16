@@ -7,9 +7,15 @@
 #include "overlays/area/worlds/world01.h"
 #include "platform/platform.h"
 
-/* The disc's colour rows: one byte table per channel, indexed by the work record's byte 6. */
-extern u8       D_801F4D5D[];
-extern u8       D_801F4D5E[];
+#define AREA_MOMO_TOWER_BEAM_COLOR_COUNT   4
+#define AREA_MOMO_TOWER_LIGHT_FRAME_COUNT  4
+#define AREA_MOMO_TOWER_LIGHT_GLOW_COUNT   4
+#define AREA_MOMO_TOWER_EXITS_BYTES        132
+#define AREA_MOMO_TOWER_TILE_RUNS_BYTES    112
+#define AREA_MOMO_TOWER_SETUP_STREAM_BYTES 540
+
+/* RGB colour triples for Momo's Tower beam barrier (3 bytes per beam color index). */
+extern RGBU8    g_AreaMomoTowerBeamColors[AREA_MOMO_TOWER_BEAM_COLOR_COUNT];
 /* D_801F4D68 */
 extern Callback g_AreaModeHandlers[];
 extern u8       D_801F4D78[];
@@ -33,14 +39,14 @@ extern AreaDoorTileVariants g_AreaMomoTowerDoorQuadTiles[AREA_DOOR_QUAD_COUNT];
 extern s8 g_AreaMomoTowerDoorQuadLayers[8][2][2];
 
 extern Callback g_AreaMomoTowerLightColumnStepHandlers[];
-extern u8       D_801F4E6C[];
-extern u8       D_801F4E70[];
-extern u8       D_801F4E74[];
+extern u8       g_AreaMomoTowerLightUpFrames[AREA_MOMO_TOWER_LIGHT_FRAME_COUNT];
+extern u8       g_AreaMomoTowerDimOutFrames[AREA_MOMO_TOWER_LIGHT_FRAME_COUNT];
+extern u8       g_AreaMomoTowerFlickerFrames[AREA_MOMO_TOWER_LIGHT_FRAME_COUNT];
 /* The ground patch tables Area_LightColumnDrawGlow samples by mode: cell x, cell y, height and radius. */
-extern u8       D_801F4E78[];
-extern u8       D_801F4E7C[];
-extern u8       D_801F4E80[];
-extern u8       D_801F4E84[];
+extern u8       g_AreaMomoTowerLightGlowCellsX[AREA_MOMO_TOWER_LIGHT_GLOW_COUNT];
+extern u8       g_AreaMomoTowerLightGlowCellsY[AREA_MOMO_TOWER_LIGHT_GLOW_COUNT];
+extern u8       g_AreaMomoTowerLightGlowHeights[AREA_MOMO_TOWER_LIGHT_GLOW_COUNT];
+extern u8       g_AreaMomoTowerLightGlowRadii[AREA_MOMO_TOWER_LIGHT_GLOW_COUNT];
 
 /* func_801F41F0 */
 void Area_LightColumnCopyFrame(s32 page, s32 column);
@@ -67,8 +73,6 @@ static inline void Area_StartScriptedMove(u8 facing) {
     SELF(Actor)->vel.z            = 0;
     COORD_INT(SELF(Actor)->pos.z) = 1152;
 }
-
-extern u8 D_801F4D5C[];
 
 void Area_BeamBarrierStart(void);
 void Area_BeamBarrierOneBeam(void);

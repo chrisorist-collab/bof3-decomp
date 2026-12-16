@@ -24,6 +24,18 @@ Area_ActorSnapToGround = { addr = 0x801F3E58, type = "func", source = "Stores th
 Area_DrawActorLightPillar = { addr = 0x801F3EA4, type = "func", source = "draws a light pillar at the actor's position" }
 Area_DrawLightPillar = { addr = 0x801F3EEC, type = "func", source = "Draws a pillar of light at pos: sixteen semi-transparent Gouraud quads from a ring of radius 32 at pos to the same ring 0x800 units higher, shaded 0x20 or 0x24 by the frame parity and stepped by 4 per segment." }
 g_AreaStepHandlers = { addr = 0x801F41F8, type = "Callback", size = 0x14, source = "routine table dispatched by Area_RunStep (Step byte)" }
+g_AreaRelayPortalGateFlags = { addr = 0x801F420C, type = "u8", size = 0x4, source = "Scene event flag IDs tested per gate column in Area_RelayGateInit." }
+g_AreaRelayPortalGateHeights = { addr = 0x801F4210, type = "u16", size = 0x8, source = "Gate ground heights per gate column in Area_RelayGateInit." }
+g_AreaRelayPortalGateSpans = { addr = 0x801F4218, type = "AreaCellSpan", size = 0x10, source = "Cell spans updated per gate column in Area_RelayUpdateGateCells." }
+g_AreaRelayPortalGateShades = { addr = 0x801F4228, type = "u8", size = 0x16, source = "Shade rows (2x11) applied across each gate span in Area_RelayUpdateGateCells." }
+g_AreaRelayPortalGateDepths = { addr = 0x801F4240, type = "AreaCellDepthPair", size = 0x10, source = "Cell depth offset pairs selected in Area_RelayDrawGate." }
+g_AreaRelayPortalGatePartRanges = { addr = 0x801F4250, type = "RangeU8", size = 0x8, source = "Start and end indices into g_AreaRelayPortalGateQuads per gate column." }
+g_AreaRelayPortalGateQuadCorners = { addr = 0x801F4258, type = "s8", size = 0x3C, source = "Five quad corner offset templates (x, y, z) drawn in Area_RelayDrawGate." }
+g_AreaRelayPortalGateQuads = { addr = 0x801F4294, type = "AreaQuadPart", size = 0x2C8, source = "Quad cell and tile descriptors drawn for the four relay portal gates." }
+g_AreaRelayPortalExits = { addr = 0x801F455C, type = "u8", size = 0xD8, source = "Exit record rows referenced by g_AreaLoad.exits in Relay Point B Portal." }
+g_AreaRelayPortalTileRuns = { addr = 0x801F4634, type = "u8", size = 0x30, source = "Tile run records referenced by g_AreaLoad.tile_runs in Relay Point B Portal." }
+g_AreaRelayPortalSetupStream = { addr = 0x801F4664, type = "u8", size = 0x60, source = "Setup bytecode referenced by g_AreaLoad.setup in Relay Point B Portal." }
+g_AreaRelayPortalScriptStream = { addr = 0x801F46C4, type = "u8", size = 0xC, source = "Script bytecode referenced by g_AreaRelayPortalScripts." }
 g_AreaRelayPortalScripts = { addr = 0x801F46D0, type = "u8*", size = 0x8, source = "g_AreaLoad.scripts pointer table for Relay Point A Portal." }
 g_AreaRelayPortalScripts14 = { addr = 0x801F485C, type = "u8*", size = 0x30, source = "g_AreaLoad.scripts_14 and actor_indices for Relay Point A Portal." }
 g_AreaRelayPortalSetupChain0 = { addr = 0x801F488C, type = "u8", size = 0x10, source = "Sole target of g_AreaScripts[0] (AreaLoad.setup_lists[0]) for Relay Point A Portal." }

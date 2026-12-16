@@ -117,7 +117,7 @@ MATCH static void Area_BeamBarrierHurtParty(void) {
 
 /* func_801F302C */
 MATCH static void Area_BeamBarrierDrawBeam(s32* first, s32* second, Actor* task) {
-    AREA_DRAW_BEAM_BARRIER(D_801F4D5C, D_801F4D5D, D_801F4D5E);
+    AREA_DRAW_BEAM_BARRIER_RGB(g_AreaMomoTowerBeamColors);
 }
 
 /* func_801F3274 */
@@ -125,7 +125,7 @@ MATCH void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle) {
     POLY_G3* prim;
     u8       i;
 
-    AREA_DRAW_TRIANGLE_FAN(x, y, radius, angle, D_801F4D5C, D_801F4D5D, D_801F4D5E);
+    AREA_DRAW_TRIANGLE_FAN_RGB(x, y, radius, angle, g_AreaMomoTowerBeamColors);
 }
 
 /* Draws the two-quad ring segment between two circles in the task colour row. */
@@ -139,10 +139,10 @@ MATCH static void Area_BeamBarrierDrawSides(s16 x1, s16 y1, s16 radius1, u16 ang
     PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, x1, y1, x2, y2, x1 + FIXED_MUL(radius1, rcos(angle1)), y1 + FIXED_MUL(radius1, rsin(angle1)),
            x2 + FIXED_MUL(radius2, rcos(angle2 + ANGLE_180)), y2 + FIXED_MUL(radius2, rsin(angle2 + ANGLE_180)));
-    setRGB0(prim, D_801F4D5C[SELF(Actor)->vars[3] * 3], D_801F4D5D[SELF(Actor)->vars[3] * 3],
-            D_801F4D5E[SELF(Actor)->vars[3] * 3]);
-    setRGB1(prim, D_801F4D5C[(s16)(SELF(Actor)->vars[3] * 3)], D_801F4D5D[(s16)(SELF(Actor)->vars[3] * 3)],
-            D_801F4D5E[(s16)(SELF(Actor)->vars[3] * 3)]);
+    setRGB0(prim, g_AreaMomoTowerBeamColors[SELF(Actor)->vars[3]].r, g_AreaMomoTowerBeamColors[SELF(Actor)->vars[3]].g,
+            g_AreaMomoTowerBeamColors[SELF(Actor)->vars[3]].b);
+    setRGB1(prim, g_AreaMomoTowerBeamColors[SELF(Actor)->vars[3]].r, g_AreaMomoTowerBeamColors[SELF(Actor)->vars[3]].g,
+            g_AreaMomoTowerBeamColors[SELF(Actor)->vars[3]].b);
     setRGB2(prim, 0, 0, 0);
     setRGB3(prim, 0, 0, 0);
     GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_G4));
@@ -288,7 +288,7 @@ MATCH void Area_LightColumnWaitLit(void) {
 
 /* func_801F3EE4 */
 MATCH void Area_LightColumnLightUp(void) {
-    Area_LightColumnCopyFrame(COORD_INT(SELF(Actor)->pos.x), D_801F4E6C[SELF(Actor)->timer >> 1]);
+    Area_LightColumnCopyFrame(COORD_INT(SELF(Actor)->pos.x), g_AreaMomoTowerLightUpFrames[SELF(Actor)->timer >> 1]);
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 5) {
         SELF(Actor)->timer = 0;
@@ -316,7 +316,7 @@ MATCH void Area_LightColumnLit(void) {
 
 /* func_801F40B4 */
 MATCH void Area_LightColumnDimOut(void) {
-    Area_LightColumnCopyFrame(COORD_INT(SELF(Actor)->pos.x), D_801F4E70[(u8)(SELF(Actor)->timer / 3)]);
+    Area_LightColumnCopyFrame(COORD_INT(SELF(Actor)->pos.x), g_AreaMomoTowerDimOutFrames[(u8)(SELF(Actor)->timer / 3)]);
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 4) {
         SELF(Actor)->header.step = 1;
@@ -325,7 +325,7 @@ MATCH void Area_LightColumnDimOut(void) {
 
 /* func_801F4148 */
 MATCH void Area_LightColumnFlicker(void) {
-    Area_LightColumnCopyFrame(COORD_INT(SELF(Actor)->pos.x), D_801F4E74[SELF(Actor)->timer >> 1]);
+    Area_LightColumnCopyFrame(COORD_INT(SELF(Actor)->pos.x), g_AreaMomoTowerFlickerFrames[SELF(Actor)->timer >> 1]);
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 7) {
         SELF(Actor)->timer       = 0;
@@ -365,11 +365,11 @@ MATCH static void Area_LightColumnDrawGlow(s32 mode) {
     s32      sway;
     s32      i;
 
-    g_ScratchPadVectors[0].vx = (D_801F4E78[mode] - 0x80) << 7;
-    g_ScratchPadVectors[0].vy = (D_801F4E7C[mode] - 0x80) << 7;
-    g_ScratchPadVectors[0].vz = -(D_801F4E80[mode] << 3);
-    cell_x                    = D_801F4E78[mode] << 16;
-    cell_y                    = D_801F4E7C[mode] << 16;
+    g_ScratchPadVectors[0].vx = (g_AreaMomoTowerLightGlowCellsX[mode] - 0x80) << 7;
+    g_ScratchPadVectors[0].vy = (g_AreaMomoTowerLightGlowCellsY[mode] - 0x80) << 7;
+    g_ScratchPadVectors[0].vz = -(g_AreaMomoTowerLightGlowHeights[mode] << 3);
+    cell_x                    = g_AreaMomoTowerLightGlowCellsX[mode] << 16;
+    cell_y                    = g_AreaMomoTowerLightGlowCellsY[mode] << 16;
     depth                     = RotTransPers(g_ScratchPadVectors, (s32*)g_ScratchPad.screen, &p, &flag);
     if (DECOMP_WS_SCENE_CULL_X((u16)g_ScratchPad.screen[0])) {
         return;
@@ -385,18 +385,18 @@ MATCH static void Area_LightColumnDrawGlow(s32 mode) {
     screen                    = g_ScratchPad.screen;
     g_ScratchPadVectors[2].vx = screen[0];
     g_ScratchPadVectors[0].vx = screen[0];
-    offset                    = 1125 * D_801F4E84[mode] / depth;
+    offset                    = 1125 * g_AreaMomoTowerLightGlowRadii[mode] / depth;
     g_ScratchPadVectors[1].vx = screen[0] + offset;
-    offset                    = 1125 * D_801F4E84[mode] / depth;
+    offset                    = 1125 * g_AreaMomoTowerLightGlowRadii[mode] / depth;
     g_ScratchPadVectors[3].vx = screen[0] - offset;
     g_ScratchPadVectors[3].vy = screen[1];
     g_ScratchPadVectors[1].vy = screen[1];
-    sway                      = (D_801F4E84[mode] * rsin(g_AreaCameraAngle.vx)) >> 13;
-    radius                    = D_801F4E84[mode] + ABS(sway);
+    sway                      = (g_AreaMomoTowerLightGlowRadii[mode] * rsin(g_AreaCameraAngle.vx)) >> 13;
+    radius                    = g_AreaMomoTowerLightGlowRadii[mode] + ABS(sway);
     offset                    = 1125 * radius / depth;
     g_ScratchPadVectors[2].vy = screen[1] + offset;
-    sway                      = (D_801F4E84[mode] * rsin(g_AreaCameraAngle.vx)) >> 13;
-    radius                    = D_801F4E84[mode] + ABS(sway);
+    sway                      = (g_AreaMomoTowerLightGlowRadii[mode] * rsin(g_AreaCameraAngle.vx)) >> 13;
+    radius                    = g_AreaMomoTowerLightGlowRadii[mode] + ABS(sway);
     offset                    = 1125 * radius / depth;
     g_ScratchPadVectors[0].vy = screen[1] - offset;
     screen_loop               = screen;
