@@ -47,7 +47,6 @@ typedef u8* ScriptStream;
 /* The script variable bytes at 0x80146864. */
 /* D_80146864 */
 #define SCRIPT_VAR_COUNT                  4
-#define SCRIPT_COPY_BLOCK_SIZE            16
 #define AREA_SCRIPT_TEST_COUNT            17
 #define SCRIPT_FLOW_OPERAND_HANDLER_COUNT 4
 

@@ -345,7 +345,7 @@ MATCH void SND_SEPlay(u16 se_id) {
 
     g_SndSEBank   = EMI_SE_ID_BANK(se_id);
     g_SndSERecord = EMI_SE_ID_INDEX(se_id);
-    ((void (*)(void))g_SndSEReaders[EMI_SE_ID_BANK(se_id)])();
+    g_SndSEReaders[EMI_SE_ID_BANK(se_id)]();
 
     if (g_SndSEUseVolume == 0x80) {
         switch (g_SndSELayers) {

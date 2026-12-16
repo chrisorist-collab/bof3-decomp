@@ -657,6 +657,8 @@ FAKE_ALIAS_DECL(s32 D_800E81DC);
 FAKE_ALIAS_DECL(s32 D_800E81E0);
 
 /* Cross-overlay area routines called from paired scenario overlays or game/00. */
+/* func_801F2C04 */
+void Area_DesertMapUpdateCamera(void);
 /* func_801F315C */
 bool Area_CheckDesertCampBoundary(s32 entry_x, s32 entry_y);
 /* func_801F326C */

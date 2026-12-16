@@ -56,7 +56,7 @@ MATCH static void SND_XAResolveStream(s32 stream_id) {
     scale           = ((stream_id >> 12) != 0) ? 0x10 : 8;
     filter_channel  = &g_SndXA.filter_channel;
     *filter_channel = 0;
-    entry           = (u16*)g_SndXACues[stream_id >> 12];
+    entry           = g_SndXACues[stream_id >> 12];
     count           = stream_id & 0xFFF;
     index           = 0;
     if (count > 0) {

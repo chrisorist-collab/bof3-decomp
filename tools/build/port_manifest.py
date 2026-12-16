@@ -88,6 +88,8 @@ _GROWN_GLOBAL_SPECS: dict[str, tuple[str, int, str]] = {
     "g_AreaLoads": ("AreaLoad* const[200]", 200 * 4, "exe/slus_004_22"),
     "g_EncounterZones": ("const EncounterZone* const[200]", 200 * 4, "exe/slus_004_22"),
     "g_AreaMusicChoices": ("ScriptList[15]", 15 * 8, "exe/slus_004_22"),
+    "g_SndXACues": ("u16*[3]", 3 * 4, "exe/slus_004_22"),
+    "g_CharMasterModifiers": ("u8*[17]", 17 * 4, "exe/slus_004_22"),
     "g_ItemCategoryLabelPointers": ("u8*[5]", 5 * 4, "emi/etc/game/00"),
     "g_ScenarioHandlers": ("ScenarioHandlers*[20]", 20 * 4, "emi/etc/game/00"),
     "g_ScenarioRunHandlers": ("Callback*[20]", 20 * 4, "emi/etc/game/00"),

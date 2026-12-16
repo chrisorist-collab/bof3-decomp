@@ -11,7 +11,7 @@ MATCH void Char_ApplyMaster(Character* character) {
     if (character->master_id == GAME_NONE) {
         return;
     }
-    pc = (u8*)g_CharMasterModifiers[character->master_id];
+    pc = g_CharMasterModifiers[character->master_id];
     if (pc == NULL) {
         return;
     }

@@ -104,7 +104,7 @@ MATCH u16 Battle_GetLevelUpGain(s32 id, s32 flag) {
 }
 
 /* func_801EFD98 */
-MATCH static void Battle_UpdateLevelUpPanelMode(void) {
+MATCH void Battle_UpdateLevelUpPanelMode(void) {
     Callback handlers[6] = {Battle_UpdateLevelUpRowsState, Battle_DrawResultDrops,     NULL, NULL,
                             Battle_UpdateResultPanelState, Battle_DispatchVictoryZenny};
 

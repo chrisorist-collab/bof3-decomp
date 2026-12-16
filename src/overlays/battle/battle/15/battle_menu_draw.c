@@ -33,7 +33,7 @@ MATCH void Battle_SetDragonBreathOffset(void) {
 }
 
 /* func_800B0180 */
-MATCH static void Battle_UpdateChoicePanelMode(void) {
+MATCH void Battle_UpdateChoicePanelMode(void) {
     BattleChoicePanelModeHandlers handlers;
 
     handlers = g_BattleChoicePanelModeHandlers;

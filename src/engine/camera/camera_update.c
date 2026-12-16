@@ -16,7 +16,7 @@ MATCH void Camera_Update(void) {
     refilled = 0;
     if (g_GameArea.area_id == AREA_ID_DESERT_OF_DEATH_MAP) {
         HOOK_FIELD_CAMERA_RESET();
-        func_801F2C04();
+        Area_DesertMapUpdateCamera();
         return;
     }
     /* FAKE: the block around the x step and one local for the x position, then the y distance: together they give both steps the retail register homes. */

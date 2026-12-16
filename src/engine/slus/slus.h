@@ -178,7 +178,8 @@ enum {
     EXCEPTION_HEX_FORMAT_BYTES     = 8,
     SYS_MISSING_FILE_TEXT_BYTES    = 16,
     SYS_FILE_ID_FORMAT_BYTES       = 20,
-    SLUS_RODATA_PAD_WORDS          = 4,
+    SLUS_RAM_SIZE_COUNT            = 4,
+    ACTOR_CULL_MARGIN_COUNT        = 2,
     DEFAULT_INPUT_MASK_COUNT       = SAVE_INPUT_MASK_COUNT + 1,
     UI_MESSAGE_SPEED_COUNT         = 4,
     UI_MESSAGE_CHOICE_MOTION_COUNT = 26,
@@ -492,82 +493,90 @@ extern const char g_ExceptionHexFormat[EXCEPTION_HEX_FORMAT_BYTES];
 /* The local UI modes (screen fades and wipes) UI_ModeDispatchLocal copies and runs, by local mode. */
 typedef CallbackHandlers21 UIModeLocalHandlers;
 
-extern const UIModeLocalHandlers   g_UIModeLocals;
+extern const UIModeLocalHandlers  g_UIModeLocals;
 /* D_80149A5C */
-extern const StepHandlers8         g_UIMessageStateStepHandlers;
-extern const StepHandlers8         g_UIMessageChoiceStateStepHandlers;
-extern const StepHandlers6         g_UIMessageScrollStateStepHandlers;
+extern const StepHandlers8        g_UIMessageStateStepHandlers;
+extern const StepHandlers8        g_UIMessageChoiceStateStepHandlers;
+extern const StepHandlers6        g_UIMessageScrollStateStepHandlers;
 /* D_80149AB4 */
-extern const ModeHandlers6         g_UIMessageChoiceModeHandlers;
+extern const ModeHandlers6        g_UIMessageChoiceModeHandlers;
 /* The 16-entry handler table (code addresses 0x80152370..0x801526C8, the step handlers that follow UI_MessageDispatchStep): the shared step byte's indices at and above 0x80 dispatch through it. */
 /* D_80149ACC */
-extern const StepHandlers16        g_UIMessageStepHandlers;
+extern const StepHandlers16       g_UIMessageStepHandlers;
 /* D_80149B30 */
-extern const ModeHandlers3         g_UIMessagePanelModeHandlers;
+extern const ModeHandlers3        g_UIMessagePanelModeHandlers;
 /* D_80149B3C */
-extern const StepHandlers5         g_UIMessageWindowStepHandlers;
+extern const StepHandlers5        g_UIMessageWindowStepHandlers;
 /* D_80149B50 */
-extern const StepHandlers5         g_UIMessageChoiceStepHandlers;
+extern const StepHandlers5        g_UIMessageChoiceStepHandlers;
 /* D_80149B64 */
-extern const StepHandlers5         g_UIMessagePresetStepHandlers;
+extern const StepHandlers5        g_UIMessagePresetStepHandlers;
 /* D_80149BF0 */
-extern const VECTOR                g_SysZeroVector;
-extern const Callback              g_CDStateHandlers[CD_STATE_COUNT];
-extern const EmiRingSteps          g_EmiRingSteps;
+extern const VECTOR               g_SysZeroVector;
+extern const Callback             g_CDStateHandlers[CD_STATE_COUNT];
+extern const EmiRingSteps         g_EmiRingSteps;
 /* D_80149F9C */
-extern const char                  g_SysMissingFileText[SYS_MISSING_FILE_TEXT_BYTES];
+extern const char                 g_SysMissingFileText[SYS_MISSING_FILE_TEXT_BYTES];
 /* D_80149FAC */
-extern const char                  g_SysFileIdFormat[SYS_FILE_ID_FORMAT_BYTES];
-extern const u32                   D_8014AAB8[SLUS_RODATA_PAD_WORDS];
-extern u8                          D_8016432C;
+extern const char                 g_SysFileIdFormat[SYS_FILE_ID_FORMAT_BYTES];
+extern const u32                  g_SysRamSizes[SLUS_RAM_SIZE_COUNT];
+extern u8                         D_8016432C;
 /* D_8017F44C */
-extern const char                  g_SlusBuildStamp[SLUS_BUILD_STAMP_BYTES];
-extern const void* const           g_ExceptionNames[EXCEPTION_NAME_COUNT];
+extern const char                 g_SlusBuildStamp[SLUS_BUILD_STAMP_BYTES];
+extern const void* const          g_ExceptionNames[EXCEPTION_NAME_COUNT];
 /* Retail data D_80170000-D_8017FFFF (one declaration each). */
-extern const u16                   s_DefaultInputMasks[DEFAULT_INPUT_MASK_COUNT];
+extern const u16                  s_DefaultInputMasks[DEFAULT_INPUT_MASK_COUNT];
 /* D_8017F5B4 */
-extern const u8                    g_UIMessageSpeedDelays[UI_MESSAGE_SPEED_COUNT];
+extern const u8                   g_UIMessageSpeedDelays[UI_MESSAGE_SPEED_COUNT];
 /* D_8017F5B8 */
-extern const MessageChoiceMotion   g_UIMessageChoiceMotions[UI_MESSAGE_CHOICE_MOTION_COUNT];
+extern const MessageChoiceMotion  g_UIMessageChoiceMotions[UI_MESSAGE_CHOICE_MOTION_COUNT];
 /* D_8017F628 */
-extern const u16                   g_AnswerMessages[UI_ANSWER_MESSAGE_COUNT];
+extern const u16                  g_AnswerMessages[UI_ANSWER_MESSAGE_COUNT];
 /* D_8017F668 */
-extern const CellDrawCallback      g_AreaCellDrawHandlers[AREA_CELL_DRAW_HANDLER_COUNT];
+extern const CellDrawCallback     g_AreaCellDrawHandlers[AREA_CELL_DRAW_HANDLER_COUNT];
 /* D_8017F7A8 */
-extern const s16                   g_SpriteCellCornerX[SPRITE_CELL_CORNER_COUNT];
+extern const s16                  g_SpriteCellCornerX[SPRITE_CELL_CORNER_COUNT];
 /* D_8017F814 */
-extern const s16                   g_SpriteCellCornerY[SPRITE_CELL_CORNER_COUNT];
+extern const s16                  g_SpriteCellCornerY[SPRITE_CELL_CORNER_COUNT];
 /* D_8017F880 */
-extern const u16                   g_SpriteCellHeights[SPRITE_CELL_HEIGHT_COUNT];
+extern const u16                  g_SpriteCellHeights[SPRITE_CELL_HEIGHT_COUNT];
 /* D_8017F8E0 */
-extern const u32                   g_AreaCellSideParts[AREA_CELL_SIDE_PART_COUNT];
+extern const u32                  g_AreaCellSideParts[AREA_CELL_SIDE_PART_COUNT];
 /* D_8017F8F0 */
-extern const BundleOpcodeCallback  g_BundleOpcodes[BUNDLE_OPCODE_COUNT];
-extern u8                          D_8017F91C;
-extern u8                          D_8017F91D;
+extern const BundleOpcodeCallback g_BundleOpcodes[BUNDLE_OPCODE_COUNT];
+extern u8                         D_8017F91C;
+extern u8                         D_8017F91D;
 /* D_8017F930 */
-extern const u16                   g_UIMessagePanelOrigins[UI_MESSAGE_PANEL_ORIGIN_HALVES];
+extern const u16                  g_UIMessagePanelOrigins[UI_MESSAGE_PANEL_ORIGIN_HALVES];
 /* D_8017F944 */
-extern const ScreenOrigin          g_UIPresetPanelOrigins[UI_PRESET_PANEL_ORIGIN_COUNT];
+extern const ScreenOrigin         g_UIPresetPanelOrigins[UI_PRESET_PANEL_ORIGIN_COUNT];
 /* D_8017F946 */
-extern u16                         g_UIPresetPanelOriginsY;
+extern u16                        g_UIPresetPanelOriginsY;
 /* D_8017F960 */
-extern const WindowTextRow         g_UIPresetRowLayouts[UI_PRESET_ROW_LAYOUT_COUNT];
+extern const WindowTextRow        g_UIPresetRowLayouts[UI_PRESET_ROW_LAYOUT_COUNT];
 /* D_8017F962 */
-extern PanelRowWindow              g_UIPresetRowOffsets[UI_PRESET_ROW_LAYOUT_COUNT];
+extern PanelRowWindow             g_UIPresetRowOffsets[UI_PRESET_ROW_LAYOUT_COUNT];
 /* D_8017F964 */
-extern s16                         g_UIPresetRowScales;
-extern StoredEncounterZone         g_AreaEncounterZones[MAP_ZONE_COUNT];
+extern s16                        g_UIPresetRowScales;
+extern StoredEncounterZone        g_AreaEncounterZones[MAP_ZONE_COUNT];
 /* D_80181164 */
-extern StoredEncounterZone* const  g_EncounterZones[MAP_ZONE_LIST_COUNT];
+extern StoredEncounterZone* const g_EncounterZones[MAP_ZONE_LIST_COUNT];
 /* D_80181484 */
-extern const SceneFlagPair         g_SceneFlagPairs[SCENE_FLAG_COUNT];
+extern const SceneFlagPair        g_SceneFlagPairs[SCENE_FLAG_COUNT];
 /* D_80181C7C */
-extern const ScriptEntry* const    g_CharScriptLists[CHAR_SCRIPT_LIST_COUNT];
-extern u8                          D_80182174;
-extern u8                          D_80182175;
-extern u8                          D_80182176;
-extern u8                          D_80182177;
+extern const ScriptEntry* const   g_CharScriptLists[CHAR_SCRIPT_LIST_COUNT];
+
+typedef struct ActorCullMargin {
+    u8 right;
+    u8 left;
+    u8 bottom;
+    u8 top;
+} ActorCullMargin;
+
+ASSERT_SIZE(ActorCullMargin, 0x4);
+
+/* D_80182174 */
+extern const ActorCullMargin       g_ActorCullMargins[ACTOR_CULL_MARGIN_COUNT];
 /* D_801821D0 */
 extern ActorMovementCallback const g_ActorMovementHandlers[ACTOR_MOVEMENT_HANDLER_COUNT];
 /* Program 3 therefore reads 0, and programs 4-7 read the first tone-table halfwords (0, 32, 64, 96), so the slot is not `512 * program`. */
@@ -586,12 +595,12 @@ extern DiscLba                     g_EmiSlotLbas[EMI_SLOT_COUNT + 1];
 /* D_80183230 */
 extern u32                         g_SndXAStreamSlots[SND_XA_STREAM_COUNT];
 /* D_8018323C */
-extern uptr                        g_SndXACues[SND_XA_STREAM_COUNT];
-extern uptr                        g_EmiEntryTypes[EMI_ENTRY_TYPE_COUNT];
+extern u16*                        g_SndXACues[SND_XA_STREAM_COUNT];
+extern Callback                    g_EmiEntryTypes[EMI_ENTRY_TYPE_COUNT];
 /* D_80183274 */
 extern Callback                    g_SndXAStateHandlers[SND_XA_STATE_COUNT];
 /* D_80183A1C */
-extern uptr                        g_CharMasterModifiers[MASTER_COUNT];
+extern u8*                         g_CharMasterModifiers[MASTER_COUNT];
 /* D_80183A60 */
 extern Callback                    g_AreaSceneModeHandlers[AREA_SCENE_MODE_COUNT];
 /* D_80183A70 */
@@ -1019,28 +1028,16 @@ u8*         LZ77_CopyBytes(u8* dest, const u8* src, u32 count);
 extern void Area_SceneCameraUpdate(void);
 /* func_8016BA04 */
 void        SND_QuitSPU(void);
+/* func_80199558 */
+void        UI_PanelUpdateMode(void);
 /* D_8017F8FC */
 FAKE_ALIAS_DECL(
     const BundleOpcodeCallback g_BundleRecordOpcodes
         [BUNDLE_RECORD_OPCODE_COUNT]); /* interior of g_BundleOpcodes (index 3); a separate symbol keeps Area_BundleRunRecords matching */
-extern u8  D_8017F90D;
+extern u8 D_8017F90D;
 /* func_801A17A0 */
-s32        Actor_StartMessage(ScriptState* entry_record);
-void       func_800B0180(void);
-void       func_800B2088(void);
-void       func_801D0C04(void);
-void       func_801D2F9C(void);
-void       func_801E27BC(void);
-void       func_801E8D14(void);
-/* func_80199558 */
-void       UI_PanelUpdateMode(void);
-void       func_801E9074(void);
-void       func_801EFD98(void);
-void       func_801EFEFC(void);
-void       func_801F016C(void);
-void       func_801F0488(void);
-void       func_801F0778(void);
-extern s32 func_801F2C04(void);
+s32       Actor_StartMessage(ScriptState* entry_record);
+void      func_801D0C04(void);
 
 /* Pause or replay the sequence player for the selected sound entry. */
 static inline void Snd_ToggleSequencePlayer(void (*action)(short, short), s32 cue_id) {
@@ -1061,7 +1058,7 @@ static inline void Slus_DrawPanelBox(void) {
 
 s32 SYS_LoadExe(const char* path);
 
-extern uptr g_SndSEReaders[SND_BANK_COUNT];
+extern Callback g_SndSEReaders[SND_BANK_COUNT];
 
 void SYS_ShowFileNotFound(void);
 

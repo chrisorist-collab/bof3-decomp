@@ -8,9 +8,15 @@ const MATRIX g_AreaDefaultColorMatrix = {
     {0,            0,            0           },
 };
 
+/* Default camera rotation bias loaded by Game_EnterArea when an area supplies no color matrix block. */
 /* D_8018216C */
-const u8 s_ScriptCopyBlock[SCRIPT_COPY_BLOCK_SIZE] = {
-    0x00, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x50, 0x50, 0x50, 0x50, 0x64, 0x64, 0xA0, 0x64,
+const CameraAngle g_AreaDefaultCameraBias = {0x0A00, 0, 0, 0x1000};
+
+/* Screen-space actor culling margins (standard and wide footprint). */
+/* D_80182174 */
+const ActorCullMargin g_ActorCullMargins[ACTOR_CULL_MARGIN_COUNT] = {
+    {0x50, 0x50, 0x50, 0x50},
+    {0x64, 0x64, 0xA0, 0x64},
 };
 
 /* D_8018217C */

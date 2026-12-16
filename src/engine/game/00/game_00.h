@@ -288,8 +288,7 @@ extern s16                        g_AreaClimbHeightOffsets[CHAR_ID_SLOT_COUNT]; 
 /* D_80181CA8 */
 extern const Offset2              g_FormationPartyOffsets[FORMATION_COUNT * PARTY_SLOT_COUNT];
 /* D_8018214C */
-extern const MATRIX               g_AreaDefaultColorMatrix;                  /* 0x8018214C */
-extern u8                         s_ScriptCopyBlock[SCRIPT_COPY_BLOCK_SIZE]; /* 0x8018216C */
+extern const MATRIX               g_AreaDefaultColorMatrix; /* 0x8018214C */
 /* D_8018217C */
 extern const ScriptOpCallback     g_AreaScriptTests[AREA_SCRIPT_TEST_COUNT]; /* 0x8018217C */
 /* D_801821C0 */

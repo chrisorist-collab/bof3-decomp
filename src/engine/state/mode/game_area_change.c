@@ -63,7 +63,7 @@ MATCH void Game_EnterArea(u16 area_id, u32 entry_x, u32 entry_y, u8 entry_facing
         g_AreaCameraBias = *(CameraAngle*)((u8*)entry->matrix + 0x20);
     } else {
         SetColorMatrix((MATRIX*)&g_AreaDefaultColorMatrix);
-        g_AreaCameraBias = *(CameraAngle*)s_ScriptCopyBlock;
+        g_AreaCameraBias = g_AreaDefaultCameraBias;
     }
 
     if (((s8)g_ScenarioState.flags_01 & SCENARIO_STATE_CHAPTER_ADVANCE) != 0) {

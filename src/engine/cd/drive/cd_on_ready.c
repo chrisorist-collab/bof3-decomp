@@ -32,7 +32,7 @@ MATCH void CD_OnReady(u8 status, u8* result) {
 
     state = g_EmiEntryType;
     if ((state == 0) || (state == 4) || (state == 6) || ((u16)(state - 8) < 2) || (state == 10)) {
-        ((void (*)(void))g_EmiEntryTypes[g_EmiEntryType])();
+        g_EmiEntryTypes[g_EmiEntryType]();
     } else {
         slot = g_EmiRingSlot;
         if ((g_EmiRingStates[slot] & 0x80) == 0) {
@@ -60,7 +60,7 @@ MATCH void CD_OnReady(u8 status, u8* result) {
             return;
         }
 
-        ((void (*)(void))g_EmiEntryTypes[g_EmiEntryType])();
+        g_EmiEntryTypes[g_EmiEntryType]();
         cursor = &g_EmiRingSlot;
         (*cursor)++;
         if (*cursor == 0x18) {

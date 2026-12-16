@@ -17,5 +17,7 @@ FAKE_ALIAS_DECL(CameraAngle g_AreaCameraAngle); /* x, y, z scene rotation halfwo
 extern CameraAngle g_AreaCameraBias; /* per-area rotation bias added to the camera target */
 /* D_801492E0 */
 FAKE_ALIAS_DECL(CameraAngle g_AreaPreviousCameraAngle);
+/* D_8018216C */
+extern const CameraAngle g_AreaDefaultCameraBias;
 
 #endif

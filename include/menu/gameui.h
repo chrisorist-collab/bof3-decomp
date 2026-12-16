@@ -38,7 +38,6 @@ ASSERT_SIZE(MenuState, 0x10);
 #define UI_TEXT_CURSOR_PAD_07_BYTES 3
 #define MESSAGE_OFFSET_FLEX_COUNT   1
 #define UI_MESSAGE_TIMER_BYTES      2
-#define LOADER_SCENE_BYTE_COUNT     24
 #define BGM_SELECTION_SLOT_BYTES    246
 #define BGM_SELECTION_SEQ_BYTES     245
 
@@ -373,9 +372,9 @@ FAKE_ALIAS_DECL(u16 g_UIMessageChoiceTimer);
 FAKE_ALIAS_DECL(s8 g_UIChoiceBobOffset);
 FAKE_ALIAS_DECL(u8 g_UIChoiceBlinkOffset);
 FAKE_ALIAS_DECL(u8 D_801490CF[MESSAGE_CHOICE_ROW_COUNT]);
+/* Per-character battle effect screen offsets (s8 x, y) indexed by character_id. */
 /* D_80181D98 */
-extern const u8 s_LoaderSceneBytes[LOADER_SCENE_BYTE_COUNT];
-extern u8       D_80181D99;
+extern const Offset2S8 g_BattlePartyEffectOffsets[CHAR_ID_SLOT_COUNT];
 /* 0x80181EBA / 0x80181EBB: the sep_slot and sequence bytes of g_BGMTracks. Only the sites that share one
  * `id * 4` between calls or walk a byte offset keep them; typing those moves their bytes. */
 /* D_80181EBA */
@@ -390,5 +389,21 @@ FAKE_ALIAS_DECL(const u8 g_SelectionSequences[BGM_SELECTION_SEQ_BYTES]);
  * 0x801502D8) and masks it itself (andi $a0,$a0,0x3FFF at 0x801502E4), and
  * the eight callers pass a 32-bit word. */
 /* Game-front dispatchers: mode, layout bank, and cue entry points. */
+
+/* Overlay panel-update handlers registered in g_UIPanels[1, 3..8]. */
+/* func_800B0180 */
+void Battle_UpdateChoicePanelMode(void);
+/* func_800B2088 */
+void Battle_UpdatePanelMode(void);
+/* func_801D2F9C */
+void Menu_UpdateShisuTask(void);
+/* func_801E27BC */
+void Shop_UpdatePanelMode(void);
+/* func_801E8D14 */
+void Menu_UpdateStartPanel(void);
+/* func_801E9074 */
+void Battle_UpdatePanel(void);
+/* func_801EFD98 */
+void Battle_UpdateLevelUpPanelMode(void);
 
 #endif

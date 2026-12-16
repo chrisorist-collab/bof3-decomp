@@ -1262,8 +1262,8 @@ MATCH void Battle_PartySpawnBattlerEffect(void) {
     slot              = &g_BattleEffects[Battle_AllocEffect(BATTLE_EFFECT_MODE_BATTLER, 5) & BYTE_MASK];
     work              = SELF(PartyMember);
     current           = g_Game.current;
-    slot->screen_x    = work->screen_x.value - (s8)s_LoaderSceneBytes[current->chr.character_id * 2];
-    slot->screen_y    = work->screen_y.value - (s8) * (&D_80181D99 + current->chr.character_id * 2);
+    slot->screen_x    = work->screen_x.value - g_BattlePartyEffectOffsets[current->chr.character_id].x;
+    slot->screen_y    = work->screen_y.value - g_BattlePartyEffectOffsets[current->chr.character_id].y;
     work->header.step = work->header.step + 1;
 }
 

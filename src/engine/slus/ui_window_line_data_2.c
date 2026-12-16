@@ -49,11 +49,11 @@ const StepHandlers16 g_UIMessageStepHandlers = {
 
 const CallbackHandlers9 g_UIPanels = {
     {
-     UI_MessageUpdatePanel, func_801D2F9C,
-     UI_PanelUpdateMode, func_801E9074,
-     func_801EFD98, func_800B0180,
-     func_801E8D14, func_801E27BC,
-     func_800B2088, }
+     UI_MessageUpdatePanel, Menu_UpdateShisuTask,
+     UI_PanelUpdateMode, Battle_UpdatePanel,
+     Battle_UpdateLevelUpPanelMode, Battle_UpdateChoicePanelMode,
+     Menu_UpdateStartPanel, Shop_UpdatePanelMode,
+     Battle_UpdatePanelMode, }
 };
 
 /* D_80149B30 */

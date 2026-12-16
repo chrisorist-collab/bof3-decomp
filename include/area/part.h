@@ -43,4 +43,14 @@ typedef union ScenePart {
 
 ASSERT_SIZE(ScenePart, 0x4);
 
+/* Quake spell cell-draw callbacks registered in g_AreaCellDrawHandlers[40..43] (owned by magic102/03). */
+/* func_801EFEFC */
+void BMagic_QuakeDrawTile(ScenePart* parts, s32 shift_x, s32 shift_y);
+/* func_801F016C */
+void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shift_y);
+/* func_801F0488 */
+void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, s32 y);
+/* func_801F0778 */
+void BMagic_QuakeDrawGroundSprite(u8* record, s32 origin_x, s32 origin_y);
+
 #endif

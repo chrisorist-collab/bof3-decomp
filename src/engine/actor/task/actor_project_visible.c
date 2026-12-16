@@ -62,9 +62,10 @@ MATCH void Actor_ProjectVisible(void) {
     actor->screen_x = sxy[0];
     sy              = sxy[1];
     actor->screen_y = sy;
-    pad             = (actor->range_54.table[3] >> 1) & 4;
+    pad             = (actor->range_54.table[3] >> 3) & 1;
     x               = (s16)actor->screen_x;
-    DECOMP_WS_ACTOR_CULL(actor, x, sy, (&D_80182174)[pad], (&D_80182175)[pad], (&D_80182176)[pad], (&D_80182177)[pad]);
+    DECOMP_WS_ACTOR_CULL(actor, x, sy, g_ActorCullMargins[pad].right, g_ActorCullMargins[pad].left,
+                         g_ActorCullMargins[pad].bottom, g_ActorCullMargins[pad].top);
     sum = g_AreaGridActorCount;
     if ((sum & BYTE_MASK) < AREA_GRID_ACTOR_CAPACITY) {
         g_AreaGridActorCount              = sum + 1;

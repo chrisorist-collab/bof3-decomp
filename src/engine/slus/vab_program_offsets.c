@@ -4,7 +4,7 @@ enum {
     SND_XA_CUE_STREAM0_COUNT     = 20,
     SND_XA_CUE_STREAM1_COUNT     = 896,
     SND_XA_CUE_STREAM2_COUNT     = 22,
-    CHAR_MASTER_MOD_SCRIPT_WORDS = 12
+    CHAR_MASTER_MOD_SCRIPT_BYTES = 48
 };
 
 static u16 g_SndXACueStream0[SND_XA_CUE_STREAM0_COUNT];
@@ -51,9 +51,9 @@ static u16 s_gap_80182328 = 0;
 s8 g_SndSEFirstPlayFlag = 0;
 
 /* D_8018232C */
-uptr g_SndSEReaders[SND_BANK_COUNT] = {
-    (uptr)SND_SEReadBank0, (uptr)SND_SEReadBank1, (uptr)SND_SEReadBank2, (uptr)SND_SEReadBank3,
-    (uptr)SND_SEReadBank4, (uptr)SND_SEReadBank5, (uptr)SND_SEReadBank6,
+Callback g_SndSEReaders[SND_BANK_COUNT] = {
+    SND_SEReadBank0, SND_SEReadBank1, SND_SEReadBank2, SND_SEReadBank3,
+    SND_SEReadBank4, SND_SEReadBank5, SND_SEReadBank6,
 };
 
 /* D_80182348 */
@@ -192,17 +192,17 @@ u32 g_SndXAStreamSlots[SND_XA_STREAM_COUNT] = {
 };
 
 /* D_8018323C */
-uptr g_SndXACues[SND_XA_STREAM_COUNT] = {
-    (uptr)g_SndXACueStream0,
-    (uptr)g_SndXACueStream1,
-    (uptr)g_SndXACueStream2,
+u16* g_SndXACues[SND_XA_STREAM_COUNT] = {
+    g_SndXACueStream0,
+    g_SndXACueStream1,
+    g_SndXACueStream2,
 };
 
 /* D_80183248 */
-uptr g_EmiEntryTypes[EMI_ENTRY_TYPE_COUNT] = {
-    (uptr)EMI_LoadToRam, (uptr)EMI_LoadCompressed, (uptr)EMI_LoadCompressed,  (uptr)EMI_LoadToVRAM,
-    (uptr)EMI_ReadToc,     (uptr)EMI_ReadToc,      (uptr)EMI_VABLoadHeader, (uptr)EMI_VABLoadBody,
-    (uptr)EMI_LoadSE, (uptr)EMI_LoadSequence, (uptr)EMI_LoadSequence,
+Callback g_EmiEntryTypes[EMI_ENTRY_TYPE_COUNT] = {
+    EMI_LoadToRam, EMI_LoadCompressed, EMI_LoadCompressed,  EMI_LoadToVRAM,
+    EMI_ReadToc,   EMI_ReadToc,        EMI_VABLoadHeader,   EMI_VABLoadBody,
+    EMI_LoadSE,    EMI_LoadSequence,   EMI_LoadSequence,
 };
 
 /* The handler of each XA state, in XAState order. */
@@ -312,16 +312,36 @@ static u16 g_SndXACueStream0[SND_XA_CUE_STREAM0_COUNT] = {
 
 /* Per-master level-up stat modifier scripts executed by Char_ApplyMaster (op, s8 delta pairs ending at MASTER_MOD_END). */
 /* D_801839EC */
-static u32 s_CharMasterModScripts[CHAR_MASTER_MOD_SCRIPT_WORDS] = {
-    0xFE0C0509, 0x0000000E, 0x000EFF00, 0x050C0A09, 0x000E050D, 0x000EFB0C,
-    0x02080105, 0x0000000E, 0x000E030B, 0x01070300, 0x000E0108, 0x000E0A0C,
+static u8 s_CharMasterModScripts[CHAR_MASTER_MOD_SCRIPT_BYTES] ALIGNED(4) = {
+    MASTER_MOD_SURPRISE_CHANCE, 5, MASTER_MOD_EVASION, 0xFE, MASTER_MOD_END, 0, 0, 0,
+    RES_INDEX_FIRE, 0xFF, MASTER_MOD_END, 0,
+    MASTER_MOD_SURPRISE_CHANCE, 10, MASTER_MOD_EVASION, 5, MASTER_MOD_ACCURACY, 5, MASTER_MOD_END, 0,
+    MASTER_MOD_EVASION, 0xFB, MASTER_MOD_END, 0,
+    RES_INDEX_HOLY, 1, RES_INDEX_DEATH, 2, MASTER_MOD_END, 0, 0, 0,
+    MASTER_MOD_CRITICAL_CHANCE, 3, MASTER_MOD_END, 0,
+    RES_INDEX_FIRE, 3, RES_INDEX_STATUS, 1, RES_INDEX_DEATH, 1, MASTER_MOD_END, 0,
+    MASTER_MOD_EVASION, 10, MASTER_MOD_END, 0,
 };
 
 /* D_80183A1C */
-uptr g_CharMasterModifiers[MASTER_COUNT] = {
-    0x00000000, (uptr)s_CharMasterModScripts,     (uptr)&s_CharMasterModScripts[2], (uptr)&s_CharMasterModScripts[3], (uptr)&s_CharMasterModScripts[5], 0x00000000,
-    0x00000000, (uptr)&s_CharMasterModScripts[6], 0x00000000,           0x00000000,           (uptr)&s_CharMasterModScripts[8], 0x00000000,
-    0x00000000, 0x00000000,           0x00000000,           (uptr)&s_CharMasterModScripts[9], (uptr)&s_CharMasterModScripts[11],
+u8* g_CharMasterModifiers[MASTER_COUNT] = {
+    NULL,
+    &s_CharMasterModScripts[0],
+    &s_CharMasterModScripts[8],
+    &s_CharMasterModScripts[12],
+    &s_CharMasterModScripts[20],
+    NULL,
+    NULL,
+    &s_CharMasterModScripts[24],
+    NULL,
+    NULL,
+    &s_CharMasterModScripts[32],
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    &s_CharMasterModScripts[36],
+    &s_CharMasterModScripts[44],
 };
 
 /* D_80183A60 */

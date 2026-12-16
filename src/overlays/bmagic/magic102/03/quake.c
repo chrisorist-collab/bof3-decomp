@@ -290,7 +290,7 @@ MATCH void BMagic_QuakeEnd(void) {
 
 /* Draws the textured quads of the five-record parts at parts like the resident Area_DrawPartQuads. */
 /* func_801EFEFC */
-MATCH static void BMagic_QuakeDrawTile(ScenePart* parts, s32 shift_x, s32 shift_y) {
+MATCH void BMagic_QuakeDrawTile(ScenePart* parts, s32 shift_x, s32 shift_y) {
     SVECTOR    verts[4] PORT(= {0});
     ScenePart* p;
     POLY_FT4*  prim;
@@ -346,7 +346,7 @@ MATCH static void BMagic_QuakeDrawTile(ScenePart* parts, s32 shift_x, s32 shift_
 
 /* Draws one Gouraud-shaded quadrangle per eight-word part in the list at parts. */
 /* func_801F016C */
-MATCH static void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
+MATCH void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
     SVECTOR    verts[4];
     s32        flag;
     s32        p;
@@ -396,7 +396,7 @@ MATCH static void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shif
 }
 
 /* func_801F0488 */
-MATCH static void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, s32 y) {
+MATCH void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, s32 y) {
     SVECTOR   pos;
     SVECTOR   rot;
     SVECTOR   part_rotation;
@@ -504,7 +504,7 @@ ASSERT_SIZE(GroundSpriteFrame, 0x10);
 
 /* Draws one sprite of a scene record as an FT4 primitive, like the resident Area_SceneDrawSprite, but the sprite stands on the ground. */
 /* func_801F0778 */
-MATCH static void BMagic_QuakeDrawGroundSprite(u8* record, s32 origin_x, s32 origin_y) {
+MATCH void BMagic_QuakeDrawGroundSprite(u8* record, s32 origin_x, s32 origin_y) {
     POLY_FT4*          prim;
     GroundSpriteFrame* frame;
     s32                z;
