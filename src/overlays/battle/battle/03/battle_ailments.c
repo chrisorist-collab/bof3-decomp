@@ -137,9 +137,11 @@ MATCH void Battle_WaitAilmentEffect(void) {
     }
 }
 
+#define BATTLE_GHOST_MODE_COUNT 2
+
 /* func_801E72A8 */
 MATCH void Battle_UpdateBattlerGhost(void) {
-    Callback handlers[2];
+    Callback handlers[BATTLE_GHOST_MODE_COUNT];
 
     handlers[0] = Battle_CopyBattlerGhost;
     handlers[SELF(PartyMember)->header.mode]();

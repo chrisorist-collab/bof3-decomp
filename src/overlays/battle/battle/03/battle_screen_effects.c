@@ -77,9 +77,11 @@ MATCH void Battle_LowerScreenFlash(void) {
     Effect_Reset();
 }
 
+#define BATTLE_POSE_ACTOR_MODE_COUNT 2
+
 /* func_801E6724 */
 MATCH void Battle_UpdatePoseActor(void) {
-    Callback handlers[2] = {Battle_StartPoseActor, Battle_PlayPoseActor};
+    Callback handlers[BATTLE_POSE_ACTOR_MODE_COUNT] = {Battle_StartPoseActor, Battle_PlayPoseActor};
 
     g_Scripts = BATTLE_SCRIPT_TABLE;
     handlers[SELF(PartyMember)->header.mode]();

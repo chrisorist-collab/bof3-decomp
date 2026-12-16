@@ -5,7 +5,31 @@
 #include "battle/functions.h"
 #include "scenario/effect.h"
 
-#define BATTLE_PANEL_BYTE_CELLS_SIZE 0x1E
+#define BATTLE_PANEL_BYTE_CELLS_SIZE         0x1E
+#define BATTLE_PANEL_BYTE_CELLS_PAD_00_BYTES 0x12
+#define BATTLE_PANEL_BYTE_CELLS_PAD_13_BYTES 1
+#define BATTLE_PANEL_BYTE_CELLS_PAD_15_BYTES 0x09
+#define BATTLE_PANEL_TASK_PAD_0E_BYTES       4
+#define BATTLE_PANEL_TASK_PAD_16_BYTES       6
+#define BATTLE_ACTION_SELECTION_COUNT        232
+#define BATTLE_ITEM_SELECTION_CATEGORY_COUNT 4
+#define BATTLE_AI_ACTION_SLOT_BYTES          36
+#define BATTLE_VOICE_LINE_COUNT              983
+#define BATTLE_MESSAGE_SLOT_PAD_02_BYTES     2
+#define BATTLE_MESSAGE_QUEUE_COUNT           16
+#define BATTLE_GENE_AP_COST_SLOTS            1
+#define BATTLE_ACTION_NAME_COUNT             12
+#define BATTLE_ACTION_NAME_LENGTH            13
+#define BATTLE_SELECTION_COUNT               151
+
+/* Corners where enemy status panels anchor, indexed by g_Battle.scroll_dir. */
+typedef enum BattleScrollCorner {
+    BATTLE_SCROLL_TOP_RIGHT    = 0,
+    BATTLE_SCROLL_TOP_LEFT     = 1,
+    BATTLE_SCROLL_BOTTOM_LEFT  = 2,
+    BATTLE_SCROLL_BOTTOM_RIGHT = 3,
+    BATTLE_SCROLL_DIR_COUNT    = 4,
+} BattleScrollCorner;
 
 /* The two bevels of each window frame Battle_DrawFrameBevel draws, top then bottom. The frame's window tile is two
  * pixels wider than its bevel (D_801EAE50). */
@@ -41,7 +65,7 @@ void Battle_SetTextPartyName(u32 party_slot);
 /* One entry of the panel-owner table at 0x801ED9B0: the owner index, a second byte, and the panel id. */
 typedef struct PanelOwner {
     u8  owner_index;
-    u8  unk_01;
+    u8  pad_01;
     u16 panel_id;
 } PanelOwner;
 
@@ -53,7 +77,7 @@ ASSERT_SIZE(PanelOwner, 0x04);
  * against 0xFFFF and battle/battle/15 reads, and the handler. 8 bytes. */
 typedef struct BattleSelection {
     u16      id;
-    u16      unk_02;
+    u16      pad_02;
     Callback callback;
 } BattleSelection;
 
@@ -67,11 +91,11 @@ ASSERT_PSX_SIZE(BattleSelection, 0x08);
  * task's base, so a unit that holds the panel pointer reads the bytes
  * through it. */
 typedef struct BattlePanelByteCells {
-    u8 pad_00[0x12];
+    u8 pad_00[BATTLE_PANEL_BYTE_CELLS_PAD_00_BYTES];
     u8 scale; /* +0x12 the box drawer's scale */
-    u8 pad_13[1];
+    u8 pad_13[BATTLE_PANEL_BYTE_CELLS_PAD_13_BYTES];
     u8 rows; /* +0x14 the rows the drawer draws */
-    u8 pad_15[0x09];
+    u8 pad_15[BATTLE_PANEL_BYTE_CELLS_PAD_15_BYTES];
 } BattlePanelByteCells;
 
 ASSERT_OFFSET(BattlePanelByteCells, scale, 0x12);
@@ -88,7 +112,9 @@ ASSERT_SIZE(BattlePanelByteCells, BATTLE_PANEL_BYTE_CELLS_SIZE);
  * battle/battle/15 reads the first 0x0C bytes only, and reads the x and y cells
  * signed, because the panel slides to negative screen positions. */
 typedef struct BattlePanelTask {
-    u8                   unk_00[3]; /* +0x00 */
+    u8                   active;    /* +0x00 non-zero while the panel task is active */
+    u8                   panel;     /* +0x01 panel slot / type index */
+    u8                   mode;      /* +0x02 panel update mode */
     u8                   state;     /* +0x03 short-menu state word */
     ScreenCoord          x;         /* +0x04 the panel x; battle/battle/15 reads it signed */
     ScreenCoord          y;         /* +0x06 the panel y; battle/battle/15 reads it signed */
@@ -98,11 +124,11 @@ typedef struct BattlePanelTask {
     u8                   hp_bar;    /* +0x0B the HP bar length: enemy value * 0x37 / divisor, floored at 1 */
     u8                   ap_bar;    /* +0x0C the AP bar length, as MenuPanelGauge.ap_bar */
     u8                   cursor;    /* +0x0D cleared on panel entry; MenuPanelTask.flags */
-    u8                   pad_0E[4]; /* +0x0E .. +0x11 */
-    s16                  row_base;  /* +0x12 the panel list's first row (Battle_DrawCommandList) */
-    u16                  hp;        /* +0x14 copied from EnemyBattler.hp; the HP bar's numerator */
-    u8                   pad_16[6]; /* +0x16 .. +0x1B */
-    u16                  max_hp;    /* +0x1C copied from EnemyBattler.stats.max_hp; the HP bar's divisor */
+    u8                   pad_0E[BATTLE_PANEL_TASK_PAD_0E_BYTES]; /* +0x0E .. +0x11 */
+    s16                  row_base; /* +0x12 the panel list's first row (Battle_DrawCommandList) */
+    u16                  hp;       /* +0x14 copied from EnemyBattler.hp; the HP bar's numerator */
+    u8                   pad_16[BATTLE_PANEL_TASK_PAD_16_BYTES]; /* +0x16 .. +0x1B */
+    u16                  max_hp; /* +0x1C copied from EnemyBattler.stats.max_hp; the HP bar's divisor */
 } BattlePanelTask;
 
 ASSERT_OFFSET(BattlePanelTask, state, 0x03);
@@ -146,11 +172,13 @@ typedef Step2 BattleScrollDelta;
 
 ASSERT_SIZE(BattleScrollDelta, 0x02);
 
-extern BattleScrollDelta g_BattleScrollDeltas[4];
+extern BattleScrollDelta g_BattleScrollDeltas[BATTLE_SCROLL_DIR_COUNT];
 /* D_800B6510 */
-extern u8                g_BattleActionSelection[232];
+extern u8                g_BattleActionSelection[BATTLE_ACTION_SELECTION_COUNT];
+/* D_800B65F8 */
+extern PORT(const) BattleSelection g_BattleSelections[BATTLE_SELECTION_COUNT];
 /* D_800B6AB0: the selection indices of an item action, by its category and then its id. */
-extern u8*               g_BattleItemSelectionRows[4];
+extern u8* g_BattleItemSelectionRows[BATTLE_ITEM_SELECTION_CATEGORY_COUNT];
 
 /* 2-bit action choices packed four per byte in g_BattleAIActionSlots. */
 typedef enum BattleAIAction {
@@ -160,7 +188,7 @@ typedef enum BattleAIAction {
     BATTLE_AI_ACTION_ABILITY = 3,
 } BattleAIAction;
 
-extern u8 g_BattleAIActionSlots[36];
+extern u8 g_BattleAIActionSlots[BATTLE_AI_ACTION_SLOT_BYTES];
 
 /* One voice line of a g_BattleVoiceLists list: the stream, started as stream + 0x1000, and the id it answers. */
 typedef struct BattleVoiceLine {
@@ -171,7 +199,7 @@ typedef struct BattleVoiceLine {
 ASSERT_SIZE(BattleVoiceLine, 0x4);
 
 #define BATTLE_VOICE_LIST_COUNT 230
-extern BattleVoiceLine  s_BattleVoiceLines[983];
+extern BattleVoiceLine  s_BattleVoiceLines[BATTLE_VOICE_LINE_COUNT];
 extern BattleVoiceLine* g_BattleVoiceLists[BATTLE_VOICE_LIST_COUNT];
 /* One-field views of the same records: the party records (stride 0x140) and the
  * enemy records (stride 0x118), each anchored at the field the retail symbol
@@ -181,8 +209,8 @@ extern BattleVoiceLine* g_BattleVoiceLists[BATTLE_VOICE_LIST_COUNT];
 typedef struct BattleMessageSlot {
     u8  flags;       /* 0x00 bit 0 waits for a button, bit 1 counts record_type down */
     u8  record_type; /* 0x01 the record type, or the wait countdown while bit 1 of flags is set */
-    u8  pad_02[2];   /* 0x02 */
-    u8* text;        /* 0x04 the message text */
+    u8  pad_02[BATTLE_MESSAGE_SLOT_PAD_02_BYTES]; /* 0x02 */
+    u8* text;                                     /* 0x04 the message text */
 } BattleMessageSlot;
 
 ASSERT_OFFSET(BattleMessageSlot, flags, 0x00);
@@ -190,7 +218,7 @@ ASSERT_OFFSET(BattleMessageSlot, record_type, 0x01);
 ASSERT_PSX_OFFSET(BattleMessageSlot, text, 0x04);
 ASSERT_PSX_SIZE(BattleMessageSlot, 0x08);
 
-extern BattleMessageSlot g_BattleMessages[16];
+extern BattleMessageSlot g_BattleMessages[BATTLE_MESSAGE_QUEUE_COUNT];
 
 /* One 0xC-byte record of the event slot table at g_BattleEventSlots; D_801EB4DC points at the running event. */
 typedef struct BattleEventSlot {
@@ -217,9 +245,9 @@ ASSERT_PSX_SIZE(BattleEventSlot, 0xC);
 FAKE_ALIAS_DECL(volatile u8 g_BattleUIState);
 /* Main-executable battle-selection cell consumed by the countdown arm. */
 FAKE_ALIAS_DECL(u8 g_BattleActionType_nv);
-FAKE_ALIAS_DECL(u8 D_801463B8[]);
+FAKE_ALIAS_DECL(u8 D_801463B8[BATTLE_GENE_AP_COST_SLOTS]);
 /* D_801EB0B0 */
-extern Offset2S8   g_BattlePanelOffsets[COMBATANT_COUNT][4];
+extern Offset2S8   g_BattlePanelOffsets[COMBATANT_COUNT][BATTLE_SCROLL_DIR_COUNT];
 extern BattleTurn* g_BattleActorTurn;
 #define BATTLE_EVENT_SLOT_COUNT  8
 #define BATTLE_ENEMY_MESSAGE_MAX 8
@@ -313,7 +341,7 @@ void              Battle_SetTextActionName(u32 action_index, s8 queue_type);
            &((u8*)&g_Game.members[0].chr.stats)[(index) * sizeof(PartyMember) + sizeof(Stats)], sizeof(Stats))
 
 /* D_801EB000 */
-extern u8 s_BattleActionNames[12][13];
+extern u8 s_BattleActionNames[BATTLE_ACTION_NAME_COUNT][BATTLE_ACTION_NAME_LENGTH];
 
 /* Sets the battle phase mode and step, resetting sub_step to 0. */
 #define BATTLE_SET_PHASE(mode_val, step_val) \

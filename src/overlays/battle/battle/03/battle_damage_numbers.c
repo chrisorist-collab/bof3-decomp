@@ -176,15 +176,20 @@ MATCH void Battle_EndDamageNumber(void) {
 
 /* This module draws digit glyphs at signed y coordinates. */
 
+#define BATTLE_DIGIT_ROLL_PAD_00_BYTES 0x0A
+#define BATTLE_DIGIT_ROLL_PAD_0B_BYTES 0x27
+#define BATTLE_DIGIT_ROLL_PAD_34_BYTES 2
+#define BATTLE_DIGIT_ROLL_PAD_38_BYTES 2
+
 /* Queued-slot fields driving the rolling digit display. */
 typedef struct {
-    u8  pad_00[0x0A];
+    u8  pad_00[BATTLE_DIGIT_ROLL_PAD_00_BYTES];
     s8  last_digit;
-    u8  pad_0b[0x27];
+    u8  pad_0b[BATTLE_DIGIT_ROLL_PAD_0B_BYTES];
     s16 digit;
-    u8  pad_34[2];
+    u8  pad_34[BATTLE_DIGIT_ROLL_PAD_34_BYTES];
     u16 x;
-    u8  pad_38[2];
+    u8  pad_38[BATTLE_DIGIT_ROLL_PAD_38_BYTES];
     s16 y;
 } BattleDigitRoll;
 

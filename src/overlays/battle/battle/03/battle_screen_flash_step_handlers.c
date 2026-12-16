@@ -88,7 +88,7 @@ StepHandlers3 g_BattleEventMessageStepHandlers = {
 
 /* 0x801D0FD0 */
 /* D_801D0FD0 */
-Callback g_BattleEnemyPanelStepHandlers[4] = {
+Callback g_BattleEnemyPanelStepHandlers[BATTLE_ENEMY_PANEL_STEP_COUNT] = {
     Battle_StartEnemyPanel,
     Battle_ShowEnemyPanel,
     Battle_PlaceEnemyPanel,

@@ -92,7 +92,9 @@ StepHandlers5 g_BattleDamageNumberStepHandlers = {
     Battle_BounceDamageNumber, Battle_EndDamageNumber,
 };
 
-static u8 s_gap_801D0F08[4] = {
+#define BATTLE_DROP_CHANCES_GAP_BYTES 4
+
+static u8 s_gap_801D0F08[BATTLE_DROP_CHANCES_GAP_BYTES] = {
     0x00,
     0x00,
     0x00,

@@ -52,9 +52,11 @@ MATCH static void Battle_DispatchMode(void) {
     handlers.modes[g_Battle.phase.mode]();
 }
 
+#define BATTLE_ENTRANCE_PHASE_COUNT 2
+
 /* func_801D11D8 */
 MATCH void Battle_DispatchStep(void) {
-    Callback handlers[2] = {Battle_Reset, Battle_DispatchEntrance};
+    Callback handlers[BATTLE_ENTRANCE_PHASE_COUNT] = {Battle_Reset, Battle_DispatchEntrance};
 
     handlers[g_Battle.phase.step]();
 }

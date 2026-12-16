@@ -282,7 +282,7 @@ MATCH static u8 Battle_CalcEscapeChance(s32 diff) {
 }
 
 /* D_800B44C0 */
-BattleScrollDelta g_BattleScrollDeltas[4] = {
+BattleScrollDelta g_BattleScrollDeltas[BATTLE_SCROLL_DIR_COUNT] = {
     {-4, 0 },
     {0,  -4},
     {4,  0 },

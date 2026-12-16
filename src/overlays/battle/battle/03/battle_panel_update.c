@@ -176,7 +176,7 @@ MATCH void Battle_UpdateEnemyPanel(void) {
     MenuPanelTask* panel;
     u32            slot;
     u8*            record;
-    Callback       handlers[4];
+    Callback       handlers[BATTLE_ENEMY_PANEL_STEP_COUNT];
 
     memcpy(handlers, g_BattleEnemyPanelStepHandlers, sizeof(handlers));
 
