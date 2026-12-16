@@ -281,21 +281,21 @@ extern u8 D_801468C2[ACTOR_POOL_BYTES]; /* 0x801468C2 */
 FAKE_ALIAS_DECL(s8 g_MenuSelectValue); /* 0x80148654 */
 FAKE_ALIAS_DECL(s8 D_801490E0);        /* 0x801490E0 */
 extern StoredEncounterZone* const g_EncounterZones[AREA_COUNT];
-extern Offset2                    g_FacingOffsets[FACING_COUNT]; /* 0x80181AC0 */
+extern PORT(const) Offset2 g_FacingOffsets[FACING_COUNT]; /* 0x80181AC0 */
 /* D_80181B1C */
-extern u8                         g_CharFootprintFlags[CHAR_ID_SLOT_COUNT]; /* 0x80181B1C */
+extern PORT(const) u8 g_CharFootprintFlags[CHAR_ID_SLOT_COUNT]; /* 0x80181B1C */
 /* D_80181B28 */
-extern u8                         g_CharIndicatorHeights[CHAR_ID_SLOT_COUNT]; /* 0x80181B28 */
+extern PORT(const) u8 g_CharIndicatorHeights[CHAR_ID_SLOT_COUNT]; /* 0x80181B28 */
 /* D_80181B70 */
-extern s16                        g_AreaClimbHeightOffsets[CHAR_ID_SLOT_COUNT]; /* 0x80181B70 */
+extern PORT(const) s16 g_AreaClimbHeightOffsets[CHAR_ID_SLOT_COUNT]; /* 0x80181B70 */
 /* D_80181CA8 */
-extern const Offset2              g_FormationPartyOffsets[FORMATION_COUNT * PARTY_SLOT_COUNT];
+extern const Offset2          g_FormationPartyOffsets[FORMATION_COUNT * PARTY_SLOT_COUNT];
 /* D_8018214C */
-extern const MATRIX               g_AreaDefaultColorMatrix; /* 0x8018214C */
+extern const MATRIX           g_AreaDefaultColorMatrix; /* 0x8018214C */
 /* D_8018217C */
-extern const ScriptOpCallback     g_AreaScriptTests[AREA_SCRIPT_TEST_COUNT]; /* 0x8018217C */
+extern const ScriptOpCallback g_AreaScriptTests[AREA_SCRIPT_TEST_COUNT]; /* 0x8018217C */
 /* D_801821C0 */
-extern ScriptVarOpCallback        g_ScriptFlowOperandHandlers[SCRIPT_FLOW_OPERAND_HANDLER_COUNT];
+extern PORT(const) ScriptVarOpCallback g_ScriptFlowOperandHandlers[SCRIPT_FLOW_OPERAND_HANDLER_COUNT];
 /* D_80195858 */
 extern char                       g_ItemCapacityFormat[ITEM_CAPACITY_FORMAT_SIZE]; /* 0x80195858 */
 /* D_80195860 */

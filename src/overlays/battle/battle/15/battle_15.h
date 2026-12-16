@@ -18,6 +18,7 @@
 #define BATTLE_EQUIP_COMPARE_PAD_BYTES        32
 #define BATTLE_EQUIP_COMPARE_FLAG_COUNT       8
 #define BATTLE_RODATA_GAP_BYTES               4
+#define BATTLE_EQUIP_LABEL_GAP_BYTES          8
 
 /* Format strings */
 #define BATTLE_FORMAT_SHORT_SIZE              4

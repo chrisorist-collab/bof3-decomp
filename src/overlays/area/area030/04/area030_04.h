@@ -481,7 +481,7 @@ FAKE_ALIAS_DECL(u8 g_FishingReelCounter);
 /* D_801468A4 declared in sys/actor.h. */
 /* Removed D_80146918: use g_Actors[i].roll_90 directly. */
 /* D_80181AC0 */
-extern Offset2          g_FacingOffsets[FACING_COUNT];
+extern PORT(const) Offset2 g_FacingOffsets[FACING_COUNT];
 /* D_801D0C04 */
 extern char             g_FishingTwoDigitFormat[FISHING_TWO_DIGIT_FORMAT_BYTES];
 /* D_801D0C08 */

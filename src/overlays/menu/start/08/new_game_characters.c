@@ -1,9 +1,11 @@
 #include "start_08.h"
 
-#define START_GAP_STEP8_BYTES  4
-#define START_GAP_EQUIP_BYTES  24
-#define START_GAP_SKILLS_BYTES 8
-#define START_GAP_TBL_BYTES    4
+#define START_GAP_STEP8_BYTES         4
+#define START_GAP_ITEMS_BYTES         4
+#define START_GAP_EQUIP_BYTES         24
+#define START_GAP_EQUIP_PREVIEW_BYTES 4
+#define START_GAP_SKILLS_BYTES        8
+#define START_GAP_TBL_BYTES           4
 
 /* clang-format off */
 /* D_801EB514 */
@@ -1031,24 +1033,13 @@ u8 s_PartyCharacterIds[START_PARTY_ORDER_GROUP_COUNT][PARTY_SLOT_COUNT] = {
 };
 /* D_801ED618 */
 s8 g_StartItemsCommandCursor     ALIGNED(4)                                               = 0x00;
-static u8                        s_gap_801ED619                                           = 0x00;
-static u8                        s_gap_801ED61A                                           = 0x00;
-static u8                        s_gap_801ED61B                                           = 0x00;
-static u8                        s_gap_801ED61C                                           = 0x00;
-static u8                        s_gap_801ED61D                                           = 0x00;
-static u8                        s_gap_801ED61E                                           = 0x02;
-static u8                        s_gap_801ED61F                                           = 0x64;
+static u8                        s_gap_801ED61C[START_GAP_ITEMS_BYTES] ALIGNED(4)         = {0x00, 0x00, 0x02, 0x64};
 /* D_801ED620 */
 u8                               g_StartEquipCommandCursor                                = 0x00;
 static u8                        s_gap_801ED624[START_GAP_EQUIP_BYTES] ALIGNED(4)         = {0};
 /* D_801ED63C */
 u8                               g_EquipPreview[EQUIP_SLOT_COUNT]                         = {0};
-static u8                        s_gap_801ED642                                           = 0x00;
-static u8                        s_gap_801ED643                                           = 0x00;
-static u8                        s_gap_801ED644                                           = 0x00;
-static u8                        s_gap_801ED645                                           = 0x08;
-static u8                        s_gap_801ED646                                           = 0x00;
-static u8                        s_gap_801ED647                                           = 0x08;
+static u8                        s_gap_801ED644[START_GAP_EQUIP_PREVIEW_BYTES] ALIGNED(4) = {0x00, 0x08, 0x00, 0x08};
 /* D_801ED648 */
 s8                               g_StartSkillsCommandCursor                               = 0x00;
 static u8                        s_gap_801ED64C[START_GAP_SKILLS_BYTES] ALIGNED(4)        = {0};

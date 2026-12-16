@@ -689,6 +689,4 @@ u8 g_SearchSpotRecords[SEARCH_SPOT_PHASES * SEARCH_SPOT_RECORD_SIZE] = {144, 0, 
                                                                         144, 0, 75, 0, 1, 21, 0, 25, 94, 10, 3, 0, 0};
 
 /* D_801F56F8 */
-u8 g_SearchSpotPhase ALIGNED(4)     = 0;
-static u8            s_gap_801F56F9 = 0;
-static u16           s_gap_801F56FA = 0;
+u8 g_SearchSpotPhase ALIGNED(4) = 0;

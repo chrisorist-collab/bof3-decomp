@@ -1,7 +1,7 @@
 /* The party and formation screens of the start menu. */
 #include "start_08.h"
 
-static void Menu_OpenFormation();
+static void Menu_OpenFormation(void);
 static void Menu_OpenPartyChange(u16 buttons);
 static void Menu_SwapPartyBytes(u8* first, u8* second);
 static u8   Menu_SwapPartyMembers(void);
@@ -75,7 +75,7 @@ MATCH void Menu_ChoosePartyCommand(void) {
     }
     if (*pad & g_InputMasks[MENU_INPUT_CONFIRM]) {
         if (g_MenuPartyCommand == 0) {
-            Menu_OpenFormation(*pad);
+            Menu_OpenFormation();
         } else if (g_GameArea.request_flags & AREA_LOAD_FLAG_WORLD_MAP) {
             Menu_OpenPartyChange(*pad);
         } else {

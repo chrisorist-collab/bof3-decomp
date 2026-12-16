@@ -1501,17 +1501,10 @@ u8*       g_MenuEquipTitles[ITEM_CATEGORY_COUNT]           = {
     s_BattleEquipTitleOption, s_BattleEquipTitleVital,
 };
 /* D_800B6F3C */
-char      s_BattlePanelUseLabel[BATTLE_PANEL_USE_LABEL_SIZE]     = "Use";
+char      s_BattlePanelUseLabel[BATTLE_PANEL_USE_LABEL_SIZE]      = "Use";
 /* D_800B6F40 */
-char      s_BattlePanelEquipLabel[BATTLE_PANEL_EQUIP_LABEL_SIZE] = "Eqip";
-static u8 s_gap_800B6F45_0                                       = 0x8C;
-static u8 s_gap_800B6F45_1                                       = 0x1B;
-static u8 s_gap_800B6F45_2                                       = 0x1D;
-static u8 s_gap_800B6F45_3                                       = 0x00;
-static u8 s_gap_800B6F45_4                                       = 0x00;
-static u8 s_gap_800B6F45_5                                       = 0x00;
-static u8 s_gap_800B6F45_6                                       = 0x00;
-static u8 s_gap_800B6F45_7                                       = 0x00;
-static u8 s_gap_800B6F45_8                                       = 0x00;
-static u8 s_gap_800B6F45_9                                       = 0x00;
-static u8 s_gap_800B6F45_10                                      = 0x00;
+char      s_BattlePanelEquipLabel[BATTLE_PANEL_EQUIP_LABEL_SIZE]  = "Eqip";
+static u8 s_gap_800B6F45_0                                        = 0x8C;
+static u8 s_gap_800B6F45_1                                        = 0x1B;
+static u8 s_gap_800B6F45_2                                        = 0x1D;
+static u8 s_gap_800B6F48[BATTLE_EQUIP_LABEL_GAP_BYTES] ALIGNED(4) = {0};

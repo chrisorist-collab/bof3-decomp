@@ -14,7 +14,7 @@ static void           Scene_BoxFillVertices(SceneBox* box);
 static void           Scene_BoxDrawQuad(u8 v0, u8 v1, u8 v2, u8 v3, s32 shade0, s32 shade1);
 static void           Scene_ParticlesClear(void);
 static SceneParticle* Scene_ParticleFindFree(void);
-static void           Scene_ParticlesDrawAll();
+static void           Scene_ParticlesDrawAll(void);
 
 /* func_801F6D44 */
 MATCH static void Scene_InitLaserBox(void) {
@@ -432,7 +432,7 @@ MATCH static void Scene_ParticleDraw(SceneParticle* particle) {
 }
 
 /* func_801F7EC0 */
-MATCH static void Scene_ParticlesDrawAll() {
+MATCH static void Scene_ParticlesDrawAll(void) {
     u8             camera[SCENA04_CAMERA_WORK_BYTES];
     SceneParticle* particle;
     u8             i;

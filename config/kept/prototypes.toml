@@ -12,15 +12,3 @@ file = "src/overlays/area/area135/14/area135_14.h"
 name = "UI_WindowDrawPanelBox"
 kind = "empty-parens"
 reason = "a prototype moves bytes: area135/14 then links Area_BlackShipCameraLowerStep at another address (image check fails at link)"
-
-[[kept]]
-file = "src/overlays/menu/start/08/menu_start_party.c"
-name = "Menu_OpenFormation"
-kind = "empty-parens"
-reason = "the caller passes arguments the body never reads; a prototype is a compile error (too many arguments)"
-
-[[kept]]
-file = "src/overlays/scenario/scena04/00/scene_frame.c"
-name = "Scene_ParticlesDrawAll"
-kind = "empty-parens"
-reason = "one call passes shade and particle the definition ignores; a prototype is a compile error (too many arguments)"

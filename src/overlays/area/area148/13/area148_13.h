@@ -55,7 +55,7 @@ enum {
 
 /* The facing routes the projection reads, one Offset2 per spawn index. */
 /* D_80181AC0 */
-extern Offset2  g_FacingOffsets[FACING_COUNT];
+extern PORT(const) Offset2 g_FacingOffsets[FACING_COUNT];
 /* The state handler tables the dispatchers index. */
 extern Callback g_CaerXhanLiftDoorStepHandlers[AREA148_DOOR_STEP_COUNT];
 /* D_801F4FD8 */
