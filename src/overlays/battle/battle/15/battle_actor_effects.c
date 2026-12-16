@@ -22,10 +22,10 @@ MATCH static void Battle_ChoicePanelOpen(void) {
     panel->flags        = 0;
     panel->message_id   = 0;
     panel->pos.vy       = 0x3F;
-    panel += 3;
-    panel->active = 0;
-    panel->panel  = 8;
-    panel->mode   = 0;
+    panel               = (MenuChoicePanel*)&((MenuPanelTask*)panel)[3];
+    panel->active       = 0;
+    panel->panel        = 8;
+    panel->mode         = 0;
 }
 
 /* func_800A83F8 */

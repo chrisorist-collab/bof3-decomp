@@ -666,10 +666,10 @@ MATCH void Battle_InitItemPanel(void) {
     panel->pos.vy       = 0x3F;
     panel->group_first  = g_BattleItemPage;
     panel->group_cursor = g_BattleItemCursor;
-    panel += 3;
-    panel->active = 0;
-    panel->panel  = 8;
-    panel->mode   = 0;
+    panel               = (MenuChoicePanel*)&((MenuPanelTask*)panel)[3];
+    panel->active       = 0;
+    panel->panel        = 8;
+    panel->mode         = 0;
 }
 
 /* Opens the equipment panel (panel task 18) and its list panel (panel task 17), keeping the choice panel's position. */
