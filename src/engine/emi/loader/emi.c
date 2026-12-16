@@ -54,6 +54,10 @@ MATCH void EMI_ArchiveLoad(u32 emi_id) {
     u32 new_lba;
     u8  slot;
 
+    if (HOOK_EMI_ARCHIVE_LOAD(emi_id) != 0) {
+        return;
+    }
+
     cd_base                 = AREA_WORK;
     ring_index              = 0;
     g_EmiRequestedSlotId    = emi_id;
@@ -458,6 +462,9 @@ MATCH bool EMI_IsReady(void) {
 
 /* func_80163010 */
 MATCH void EMI_Update(void) {
+    if (HOOK_EMI_UPDATE() != 0) {
+        return;
+    }
     if (g_EmiStreamMode == 1) {
         EMI_UpdateStream();
     } else if (g_EmiStreamMode == 2) {

@@ -4,9 +4,22 @@
 #include "platform/config.h"
 #include "platform/types.h"
 
-#if MATCHING && (defined(HOOK_EMI_LOAD_ENTRY) || defined(HOOK_EMI_NEXT_ENTRY) || defined(HOOK_EMI_SLOT_LBA) ||  \
-                 defined(HOOK_AREA_LOAD_REF) || defined(HOOK_WORLD_MAP_REF) || defined(HOOK_COPY_KERNEL_ENTRY))
+#if MATCHING && (defined(HOOK_EMI_LOAD_ENTRY) || defined(HOOK_EMI_NEXT_ENTRY) || defined(HOOK_EMI_SLOT_LBA) || \
+                 defined(HOOK_EMI_ARCHIVE_LOAD) || defined(HOOK_EMI_UPDATE) || defined(HOOK_AREA_LOAD_REF) ||  \
+                 defined(HOOK_WORLD_MAP_REF) || defined(HOOK_COPY_KERNEL_ENTRY))
   #error "Host overlay hooks are invalid in a matching build"
+#endif
+
+#ifndef HOOK_EMI_ARCHIVE_LOAD
+  #if TARGET_PSX
+    #define HOOK_EMI_ARCHIVE_LOAD(emi_id) (0)
+  #else
+    #define HOOK_EMI_ARCHIVE_LOAD(emi_id) ((void)(emi_id), 0)
+  #endif
+#endif
+
+#ifndef HOOK_EMI_UPDATE
+  #define HOOK_EMI_UPDATE() (0)
 #endif
 
 #ifndef HOOK_EMI_LOAD_ENTRY

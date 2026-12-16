@@ -438,6 +438,7 @@ def test_slots_emi_lookup_and_overrides(tmp_path) -> None:
             SlotExport("data", 0x800B1000, 0x10, "g_BattleData"),
         ],
     }
+    assert len(w.emi_slot_paths) == 887
     (tmp_path / "native_slots.h").write_text(slots_header_text(), encoding="utf-8")
     (tmp_path / "slots.c").write_text(
         slots_text(w, exports, scene_addresses={0x800B0020}), encoding="utf-8"
@@ -476,6 +477,12 @@ def test_slots_emi_lookup_and_overrides(tmp_path) -> None:
         "    assert(native_find_image_by_emi(native_images[game].emi_slot, 0) == game);\n"
         "    assert(native_find_image_by_emi(-1, 0) == -1);\n"
         "    assert(native_find_image_by_emi(9999, 0) == -1);\n"
+        '    assert(strcmp(native_emi_slot_path(0), "BIN/BATTLE/BATL_DRA.EMI") == 0);\n'
+        '    assert(strcmp(native_emi_slot_path(707), "BIN/WORLD00/AREA024.EMI") == 0);\n'
+        '    assert(strcmp(native_emi_slot_path(886), "SLUS_004.22") == 0);\n'
+        "    assert(native_emi_slot_path(-1) == 0);\n"
+        "    assert(native_emi_slot_path(887) == 0);\n"
+        "    assert(native_emi_slot_path(9999) == 0);\n"
         "    native_slot_load(b15);\n"
         '    native_slot_find(0x800B0010u, "a", "t")();\n'
         '    native_slot_find(0x800B0020u, "b", "t")();\n'

@@ -1,5 +1,6 @@
 /* The XA stream. */
 #include "engine/slus/slus.h"
+#include "hooks/overlay.h"
 
 #define SND_XA_RESOLVE_PAD_BYTES 8
 
@@ -74,8 +75,8 @@ MATCH static void SND_XAResolveStream(s32 stream_id) {
     *filter_file = 1;
     /* FAKE: force the filter_file base back into a2. */
     FAKE_CLOBBER("a2");
-    base             = g_EmiSlotLbas[g_SndXAStreamSlots[stream_id >> 12]];
-    g_SndXAEndSector = base;
+    base = HOOK_EMI_SLOT_LBA(g_SndXAStreamSlots[stream_id >> 12], g_EmiSlotLbas[g_SndXAStreamSlots[stream_id >> 12]]);
+    g_SndXAEndSector                                                                      = base;
     ((SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->start_sector = base;
     extra = ((volatile SndXAState*)(filter_file - DECOMP_OFFSETOF(SndXAState, filter_file)))->filter_channel;
     bound = base + (((*entry & 0x7FFF) * scale) + extra);

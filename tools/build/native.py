@@ -1006,20 +1006,25 @@ class World(NamedTuple):
     resident: frozenset[str] = frozenset()
     emi_slots: dict[str, tuple[int, int]] = {}
     emi_aliases: dict[tuple[int, int], str] = {}
+    emi_slot_paths: tuple[str, ...] = ()
+
+
+def _load_emi_slot_paths(root: Path) -> tuple[str, ...]:
+    """Return all canonical ISO disc paths from ``config/disc.toml`` in 0-based ``g_EmiSlotLbas`` order."""
+    disc_path = root / "config" / "disc.toml"
+    if not disc_path.is_file():
+        return ()
+    doc = tomllib.loads(disc_path.read_text(encoding="utf-8"))
+    files = doc.get("iso", {}).get("files", ())
+    return tuple(f["path"] for f in files if f.get("path"))
 
 
 def _load_emi_slot_index(root: Path) -> dict[str, int]:
     """Map each ``BIN/...`` disc path in ``config/disc.toml`` to its 0-based ``g_EmiSlotLbas`` index."""
-    disc_path = root / "config" / "disc.toml"
-    if not disc_path.is_file():
-        return {}
-    doc = tomllib.loads(disc_path.read_text(encoding="utf-8"))
-    files = doc.get("iso", {}).get("files", ())
     return {
-        f["path"]: idx
-        for idx, f in enumerate(
-            f for f in files if f.get("path", "").startswith("BIN/")
-        )
+        path: idx
+        for idx, path in enumerate(_load_emi_slot_paths(root))
+        if path.startswith("BIN/")
     }
 
 
@@ -1075,7 +1080,10 @@ def world(
     tables = load(root)
     manifests = load_target_manifests(root)
     resident = frozenset(r["target"] for r in read_link(root).get("resident", ()))
-    slot_by_path = _load_emi_slot_index(root)
+    emi_slot_paths = _load_emi_slot_paths(root)
+    slot_by_path = {
+        path: idx for idx, path in enumerate(emi_slot_paths) if path.startswith("BIN/")
+    }
     ranges = {}
     disc_ids: dict[str, str] = {}
     module_ids: dict[str, int | None] = {}
@@ -1119,6 +1127,7 @@ def world(
         resident,
         emi_slots,
         emi_aliases,
+        emi_slot_paths,
     )
 
 
@@ -3017,7 +3026,8 @@ def slots_header_text() -> str:
             "void     native_state_capture_init(void);",
             "void     native_image_reset(int image);",
             "void     native_state_reset_all(void);",
-            "int      native_find_image_by_emi(int emi_slot, int emi_entry);",
+            "int         native_find_image_by_emi(int emi_slot, int emi_entry);",
+            "const char* native_emi_slot_path(int emi_slot);",
             "int      native_register_override(unsigned long addr, NativeFn fn, void* data, unsigned long size);",
             "void     native_unregister_override(unsigned long addr);",
             "void     native_clear_overrides(void);",
@@ -3347,6 +3357,27 @@ def slots_text(
         "        return native_emi_map[lo].image;",
         "    }",
         "    return -1;",
+        "}",
+        "",
+        *(
+            [
+                f"static const char* const native_emi_slot_paths[{len(w.emi_slot_paths)}] = {{",
+                *[f'    "{path}",' for path in w.emi_slot_paths],
+                "};",
+                f"static const int native_emi_slot_path_count = {len(w.emi_slot_paths)};",
+            ]
+            if w.emi_slot_paths
+            else [
+                "static const char* const native_emi_slot_paths[1] = {0};",
+                "static const int native_emi_slot_path_count = 0;",
+            ]
+        ),
+        "",
+        "const char* native_emi_slot_path(int emi_slot) {",
+        "    if (emi_slot < 0 || emi_slot >= native_emi_slot_path_count) {",
+        "        return 0;",
+        "    }",
+        "    return native_emi_slot_paths[emi_slot];",
         "}",
         "",
         "typedef struct NativeOverride {",
