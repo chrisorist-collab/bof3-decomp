@@ -1,5 +1,6 @@
 /* magic073: code that recurs in other battle magic overlays. */
 #include "magic073_03.h"
+#include "platform/seams.h"
 
 /* func_801F03E8 */
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
@@ -18,7 +19,9 @@ MATCH u8 BMagic_VitalizeCountBusy(void) {
     i     = 0;
     do {
         if (!(Battle_SlotIsBlocked((i + 3) & BYTE_MASK) & BYTE_MASK) &&
-            g_BattleEnemyBattlers[(i & BYTE_MASK) + 3].header.mode == 6) {
+            PORT_EXPR(g_BattleEnemyBattlers[(i & BYTE_MASK) + 3].header.mode == 6,
+                      ((i & BYTE_MASK) + 3 < BATTLE_ENEMY_SLOT_COUNT) &&
+                          g_BattleEnemyBattlers[(i & BYTE_MASK) + 3].header.mode == 6)) {
             count++;
         }
         i++;

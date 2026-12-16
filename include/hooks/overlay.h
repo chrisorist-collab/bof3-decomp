@@ -4,8 +4,8 @@
 #include "platform/config.h"
 #include "platform/types.h"
 
-#if MATCHING && (defined(HOOK_EMI_LOAD_ENTRY) || defined(HOOK_AREA_LOAD_REF) || defined(HOOK_WORLD_MAP_REF) || \
-                 defined(HOOK_COPY_KERNEL_ENTRY))
+#if MATCHING && (defined(HOOK_EMI_LOAD_ENTRY) || defined(HOOK_EMI_NEXT_ENTRY) || defined(HOOK_EMI_SLOT_LBA) ||  \
+                 defined(HOOK_AREA_LOAD_REF) || defined(HOOK_WORLD_MAP_REF) || defined(HOOK_COPY_KERNEL_ENTRY))
   #error "Host overlay hooks are invalid in a matching build"
 #endif
 
@@ -15,6 +15,19 @@
   #else
     #define HOOK_EMI_LOAD_ENTRY(load_arg, first_word, sz) ((void)(load_arg), (void)(first_word), (void)(sz), 0)
   #endif
+#endif
+
+#ifndef HOOK_EMI_NEXT_ENTRY
+  #if TARGET_PSX
+    #define HOOK_EMI_NEXT_ENTRY(emi_slot, entry_slot, type, load_arg, first_word, size) ((void)0)
+  #else
+    #define HOOK_EMI_NEXT_ENTRY(emi_slot, entry_slot, type, load_arg, first_word, size)                          \
+        ((void)(emi_slot), (void)(entry_slot), (void)(type), (void)(load_arg), (void)(first_word), (void)(size))
+  #endif
+#endif
+
+#ifndef HOOK_EMI_SLOT_LBA
+  #define HOOK_EMI_SLOT_LBA(emi_id, default_lba) (default_lba)
 #endif
 
 #ifndef HOOK_AREA_LOAD_REF

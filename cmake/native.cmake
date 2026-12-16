@@ -39,7 +39,7 @@ function(decomp_prepare prefix)
     "${root}/tools/build/*.py" "${root}/tools/bof3/*.py"
     "${root}/src/*.c" "${root}/src/*.h" "${root}/include/*.h" "${root}/asm/*.s")
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-    ${inputs} "${root}/tools/harness/cparse.py" "${root}/config/link.toml")
+    ${inputs} "${root}/tools/harness/cparse.py" "${root}/config/link.toml" "${root}/config/disc.toml")
   execute_process(COMMAND "${arg_PYTHON}" "${root}/tools/build/emit_images.py" --output-dir "${out}/images"
     WORKING_DIRECTORY "${root}" COMMAND_ERROR_IS_FATAL ANY)
   execute_process(COMMAND "${arg_PYTHON}" "${root}/tools/build/native.py" emit
@@ -180,7 +180,7 @@ function(_decomp_native_targets)
   endif()
   file(GLOB _symbol_tables CONFIGURE_DEPENDS "${ROOT}/config/symbols/*.toml")
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-    ${_symbol_tables} "${ROOT}/config/link.toml" "${TOOLS}/build/native.py")
+    ${_symbol_tables} "${ROOT}/config/link.toml" "${ROOT}/config/disc.toml" "${TOOLS}/build/native.py")
   _decomp_read_sources("${BLD}/native")
   # Share the game ABI and diagnostics with the standalone Clang check.
   set(_game_defines TARGET_PSX=0 LANGUAGE_C _LANGUAGE_C)

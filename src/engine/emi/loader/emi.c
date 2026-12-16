@@ -103,7 +103,7 @@ MATCH void EMI_ArchiveLoad(u32 emi_id) {
 /* Returns one loader slot's disc start LBA from the file table. */
 /* func_80162160 */
 MATCH static DiscLba EMI_ArchiveGetSector(EMISlotId emi_id) {
-    return g_EmiSlotLbas[emi_id];
+    return HOOK_EMI_SLOT_LBA(emi_id, g_EmiSlotLbas[emi_id]);
 }
 
 /* Resets EMI transfer counters, converts the current LBA to CdlLOC, and arms the next loader phase. */
@@ -393,6 +393,8 @@ MATCH s32 EMI_NextEntry(u8 slot) {
         g_EmiFirstWord   = toc_entry->first_word;
         g_EmiStep        = 0;
         g_EmiEntryType   = toc_entry->type;
+        HOOK_EMI_NEXT_ENTRY(g_EmiRequestedSlotId, slot, toc_entry->type, toc_entry->load_arg, toc_entry->first_word,
+                            toc_entry->size);
         /* FAKE: barrier holds the return constant after the state store. */
         FAKE_ORDER_FENCE();
         result = 1;

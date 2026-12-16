@@ -419,6 +419,107 @@ def test_slots_isolate_resident_images_and_support_lifecycle(tmp_path) -> None:
     subprocess.run([str(exe)], check=True)
 
 
+def test_slots_emi_lookup_and_overrides(tmp_path) -> None:
+    import subprocess
+
+    from build.native import SlotExport, slots_header_text, slots_text
+
+    root = repo_layout().root
+    images = [
+        "emi/battle/battle/15",
+        "emi/etc/game/00",
+        "exe/slus_004_22",
+    ]
+    w = world(root, images)
+    exports = {
+        "emi/battle/battle/15": [
+            SlotExport("func", 0x800B0020, 0, "Battle_FnB", scene_arity=2),
+            SlotExport("func", 0x800B0010, 0, "Battle_FnA"),
+            SlotExport("data", 0x800B1000, 0x10, "g_BattleData"),
+        ],
+    }
+    (tmp_path / "native_slots.h").write_text(slots_header_text(), encoding="utf-8")
+    (tmp_path / "slots.c").write_text(
+        slots_text(w, exports, scene_addresses={0x800B0020}), encoding="utf-8"
+    )
+    driver = tmp_path / "driver.c"
+    driver.write_text(
+        "#include <assert.h>\n"
+        "#include <string.h>\n"
+        '#include "native_slots.h"\n'
+        "static int g_hits = 0;\n"
+        "static unsigned char g_base_data[16] = {1,2,3,4,5,6,7,8};\n"
+        "static unsigned char g_ovr_data[16] = {9,8,7,6,5,4,3,2};\n"
+        "static void base_fn_a(void) { g_hits += 1; }\n"
+        "static void base_fn_b(void) { g_hits += 2; }\n"
+        "static void ovr_fn_a(void) { g_hits += 100; }\n"
+        "static void ovr_scene_b(void* a, void* b) { (void)a; (void)b; g_hits += 1000; }\n"
+        "const NativeFn native_export_800B0010__emi_battle_battle_15 = base_fn_a;\n"
+        "const NativeFn native_export_800B0020__emi_battle_battle_15 = base_fn_b;\n"
+        "void native_export_800B0020__emi_battle_battle_15_scene(void* a, void* b) {\n"
+        "    (void)a; (void)b; g_hits += 20;\n"
+        "}\n"
+        "const void* const native_data_export_800B1000__emi_battle_battle_15 = g_base_data;\n"
+        "void native_scene_func_800B0020(void* actor, void* flags);\n"
+        "int main(void) {\n"
+        "    int slus = -1, game = -1, b15 = -1, i;\n"
+        "    for (i = 0; i < native_image_count; i++) {\n"
+        '        if (strcmp(native_images[i].id, "exe/slus_004_22") == 0) slus = i;\n'
+        '        if (strcmp(native_images[i].id, "emi/etc/game/00") == 0) game = i;\n'
+        '        if (strcmp(native_images[i].id, "emi/battle/battle/15") == 0) b15 = i;\n'
+        "    }\n"
+        "    assert(native_images[slus].emi_slot == -1 && native_images[slus].emi_entry == -1);\n"
+        "    assert(native_images[game].emi_slot >= 0 && native_images[game].emi_entry == 0);\n"
+        "    assert(native_images[b15].emi_slot == 6 && native_images[b15].emi_entry == 15);\n"
+        "    assert(native_find_image_by_emi(6, 15) == b15);\n"
+        "    assert(native_find_image_by_emi(7, 15) == b15);\n"
+        "    assert(native_find_image_by_emi(native_images[game].emi_slot, 0) == game);\n"
+        "    assert(native_find_image_by_emi(-1, 0) == -1);\n"
+        "    assert(native_find_image_by_emi(9999, 0) == -1);\n"
+        "    native_slot_load(b15);\n"
+        '    native_slot_find(0x800B0010u, "a", "t")();\n'
+        '    native_slot_find(0x800B0020u, "b", "t")();\n'
+        "    native_scene_func_800B0020(0, 0);\n"
+        "    assert(g_hits == 23);\n"
+        '    assert(native_slot_data(0x800B1000u, "d", "t") == g_base_data);\n'
+        '    assert(native_slot_data(0x800B1004u, "d", "t") == g_base_data + 4);\n'
+        "    assert(native_register_override(0x800B0010u, ovr_fn_a, 0, 0ul) == 0);\n"
+        "    assert(native_register_override(0x800B0020u, (NativeFn)ovr_scene_b, 0, 0ul) == 0);\n"
+        "    assert(native_register_override(0x800B1000u, 0, g_ovr_data, 16ul) == 0);\n"
+        '    native_slot_find(0x800B0010u, "a", "t")();\n'
+        "    native_scene_func_800B0020(0, 0);\n"
+        "    assert(g_hits == 1123);\n"
+        '    assert(native_slot_data(0x800B1004u, "d", "t") == g_ovr_data + 4);\n'
+        "    native_unregister_override(0x800B0010u);\n"
+        '    native_slot_find(0x800B0010u, "a", "t")();\n'
+        "    assert(g_hits == 1124);\n"
+        "    native_clear_overrides();\n"
+        "    native_scene_func_800B0020(0, 0);\n"
+        "    assert(g_hits == 1144);\n"
+        '    assert(native_slot_data(0x800B1000u, "d", "t") == g_base_data);\n'
+        "    return 0;\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    exe = tmp_path / "test_overrides"
+    subprocess.run(
+        [
+            "cc",
+            "-std=gnu90",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            f"-I{tmp_path}",
+            str(tmp_path / "slots.c"),
+            str(driver),
+            "-o",
+            str(exe),
+        ],
+        check=True,
+    )
+    subprocess.run([str(exe)], check=True)
+
+
 def test_encounter_rates_are_native_state_but_the_zone_index_is_fixed() -> None:
     from build.native import parse_mutable_globals
 

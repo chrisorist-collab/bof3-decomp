@@ -43,6 +43,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tomllib
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import NamedTuple
@@ -1003,6 +1004,37 @@ class World(NamedTuple):
     disc_ids: dict[str, str] = {}
     module_ids: dict[str, int | None] = {}
     resident: frozenset[str] = frozenset()
+    emi_slots: dict[str, tuple[int, int]] = {}
+    emi_aliases: dict[tuple[int, int], str] = {}
+
+
+def _load_emi_slot_index(root: Path) -> dict[str, int]:
+    """Map each ``BIN/...`` disc path in ``config/disc.toml`` to its 0-based ``g_EmiSlotLbas`` index."""
+    disc_path = root / "config" / "disc.toml"
+    if not disc_path.is_file():
+        return {}
+    doc = tomllib.loads(disc_path.read_text(encoding="utf-8"))
+    files = doc.get("iso", {}).get("files", ())
+    return {
+        f["path"]: idx
+        for idx, f in enumerate(
+            f for f in files if f.get("path", "").startswith("BIN/")
+        )
+    }
+
+
+def _parse_emi_disc_id(disc_id: str, slot_by_path: dict[str, int]) -> tuple[int, int]:
+    if not disc_id or "#" not in disc_id:
+        return (-1, -1)
+    archive_path, entry_str = disc_id.split("#", 1)
+    slot = slot_by_path.get(archive_path)
+    if slot is None:
+        return (-1, -1)
+    try:
+        entry = int(entry_str, 10)
+    except ValueError:
+        return (-1, -1)
+    return (slot, entry)
 
 
 def _c_global_names(root: Path, sources: list[str]) -> frozenset[str]:
@@ -1043,15 +1075,23 @@ def world(
     tables = load(root)
     manifests = load_target_manifests(root)
     resident = frozenset(r["target"] for r in read_link(root).get("resident", ()))
+    slot_by_path = _load_emi_slot_index(root)
     ranges = {}
     disc_ids: dict[str, str] = {}
     module_ids: dict[str, int | None] = {}
+    emi_slots: dict[str, tuple[int, int]] = {}
+    emi_aliases: dict[tuple[int, int], str] = {}
     for image in images:
         doc = read_splat(root / manifests[image].splat)[1]
         rows = layout_rows(doc)
         ranges[image] = (rows[0][0], rows[-1][0])
         disc_ids[image] = manifests[image].disc_id or ""
         module_ids[image] = extract_module_id(root, doc["options"]["src_path"], rows)
+        emi_slots[image] = _parse_emi_disc_id(disc_ids[image], slot_by_path)
+        for copy in manifests[image].copies:
+            pair = _parse_emi_disc_id(copy.disc_id, slot_by_path)
+            if pair[0] >= 0:
+                emi_aliases[pair] = image
     holders: dict[str, list[tuple[str, int]]] = defaultdict(list)
     for image in images:
         for e in tables.get(image, ()):
@@ -1077,6 +1117,8 @@ def world(
         disc_ids,
         module_ids,
         resident,
+        emi_slots,
+        emi_aliases,
     )
 
 
@@ -2951,6 +2993,8 @@ def slots_header_text() -> str:
             "    unsigned int              module_id;",
             "    int                       slot;",
             "    int                       is_resident;",
+            "    int                       emi_slot;",
+            "    int                       emi_entry;",
             "    unsigned long             lo;",
             "    unsigned long             hi;",
             "    const NativeExport*       exports;",
@@ -2973,6 +3017,10 @@ def slots_header_text() -> str:
             "void     native_state_capture_init(void);",
             "void     native_image_reset(int image);",
             "void     native_state_reset_all(void);",
+            "int      native_find_image_by_emi(int emi_slot, int emi_entry);",
+            "int      native_register_override(unsigned long addr, NativeFn fn, void* data, unsigned long size);",
+            "void     native_unregister_override(unsigned long addr);",
+            "void     native_clear_overrides(void);",
             "NativeFn native_slot_find(unsigned long addr, const char* name, const char* caller);",
             "void*    native_slot_data(unsigned long addr, const char* name, const char* caller);",
             "",
@@ -3030,8 +3078,13 @@ def slots_text(
         "",
     ]
     table = []
+    image_index_by_id = {img: idx for idx, img in enumerate(w.images)}
+    emi_map_entries: dict[tuple[int, int], int] = {}
     for index, image in enumerate(w.images):
-        items = exports_by_image.get(image, [])
+        items = sorted(
+            exports_by_image.get(image, []),
+            key=lambda ex: (ex.addr, 0 if ex.kind == "func" else 1),
+        )
         for ex in items:
             sym = export_name(ex.kind, ex.addr, image)
             if ex.kind == "func":
@@ -3077,8 +3130,12 @@ def slots_text(
         mod_id = w.module_ids.get(image)
         mod_lit = f"0x{mod_id:X}u" if mod_id is not None else "NATIVE_MODULE_ID_NONE"
         is_res = 1 if image in resident else 0
+        emi_slot, emi_entry = w.emi_slots.get(image, (-1, -1))
+        if emi_slot >= 0 and emi_entry >= 0:
+            emi_map_entries[(emi_slot, emi_entry)] = index
         table.append(
             f'    {{"{image}", "{disc_id}", {mod_lit}, {slot_of_image[image]}, {is_res}, '
+            f"{emi_slot}, {emi_entry}, "
             f"0x{lo:08X}u, 0x{hi:08X}u, "
             + (f"native_exports_{index}, {len(items)}, " if items else "0, 0, ")
             + (
@@ -3089,6 +3146,12 @@ def slots_text(
             + (f"native_ptr_chunks_{index}, {len(pchunks)}" if pchunks else "0, 0")
             + "},"
         )
+    for (alias_slot, alias_entry), target_image in w.emi_aliases.items():
+        if target_image in image_index_by_id:
+            emi_map_entries.setdefault(
+                (alias_slot, alias_entry), image_index_by_id[target_image]
+            )
+    sorted_emi_map = sorted(emi_map_entries.items())
     current = ", ".join(str(x) for x in initial)
     lines += [
         "",
@@ -3242,6 +3305,131 @@ def slots_text(
         "    }",
         "}",
         "",
+        "typedef struct NativeEmiMap {",
+        "    int emi_slot;",
+        "    int emi_entry;",
+        "    int image;",
+        "} NativeEmiMap;",
+        "",
+        *(
+            [
+                f"static const NativeEmiMap native_emi_map[{len(sorted_emi_map)}] = {{",
+                *[
+                    f"    {{{es}, {ee}, {img_idx}}},"
+                    for (es, ee), img_idx in sorted_emi_map
+                ],
+                "};",
+                f"static const int native_emi_map_count = {len(sorted_emi_map)};",
+            ]
+            if sorted_emi_map
+            else [
+                "static const NativeEmiMap native_emi_map[1] = {{-1, -1, -1}};",
+                "static const int native_emi_map_count = 0;",
+            ]
+        ),
+        "",
+        "int native_find_image_by_emi(int emi_slot, int emi_entry) {",
+        "    int lo = 0;",
+        "    int hi = native_emi_map_count;",
+        "    if (emi_slot < 0 || emi_entry < 0) {",
+        "        return -1;",
+        "    }",
+        "    while (lo < hi) {",
+        "        int mid = lo + (hi - lo) / 2;",
+        "        const NativeEmiMap* m = &native_emi_map[mid];",
+        "        if (m->emi_slot < emi_slot || (m->emi_slot == emi_slot && m->emi_entry < emi_entry)) {",
+        "            lo = mid + 1;",
+        "        } else {",
+        "            hi = mid;",
+        "        }",
+        "    }",
+        "    if (lo < native_emi_map_count && native_emi_map[lo].emi_slot == emi_slot && native_emi_map[lo].emi_entry == emi_entry) {",
+        "        return native_emi_map[lo].image;",
+        "    }",
+        "    return -1;",
+        "}",
+        "",
+        "typedef struct NativeOverride {",
+        "    unsigned long addr;",
+        "    NativeFn      fn;",
+        "    void*         data;",
+        "    unsigned long size;",
+        "} NativeOverride;",
+        "",
+        "static NativeOverride* native_overrides = 0;",
+        "static int             native_override_count = 0;",
+        "static int             native_override_cap = 0;",
+        "",
+        "int native_register_override(unsigned long addr, NativeFn fn, void* data, unsigned long size) {",
+        "    int i;",
+        "    int is_data = (size != 0ul || data != 0);",
+        "    for (i = 0; i < native_override_count; i++) {",
+        "        int cur_is_data = (native_overrides[i].size != 0ul || native_overrides[i].data != 0);",
+        "        if (native_overrides[i].addr == addr && cur_is_data == is_data) {",
+        "            native_overrides[i].fn = fn;",
+        "            native_overrides[i].data = data;",
+        "            native_overrides[i].size = size;",
+        "            return 0;",
+        "        }",
+        "    }",
+        "    if (native_override_count >= native_override_cap) {",
+        "        int new_cap = native_override_cap ? native_override_cap * 2 : 32;",
+        "        NativeOverride* grown = (NativeOverride*)realloc(native_overrides, (size_t)new_cap * sizeof(NativeOverride));",
+        "        if (grown == 0) {",
+        "            return -1;",
+        "        }",
+        "        native_overrides = grown;",
+        "        native_override_cap = new_cap;",
+        "    }",
+        "    native_overrides[native_override_count].addr = addr;",
+        "    native_overrides[native_override_count].fn = fn;",
+        "    native_overrides[native_override_count].data = data;",
+        "    native_overrides[native_override_count].size = size;",
+        "    native_override_count++;",
+        "    return 0;",
+        "}",
+        "",
+        "void native_unregister_override(unsigned long addr) {",
+        "    int i = 0;",
+        "    while (i < native_override_count) {",
+        "        if (native_overrides[i].addr == addr) {",
+        "            native_override_count--;",
+        "            native_overrides[i] = native_overrides[native_override_count];",
+        "        } else {",
+        "            i++;",
+        "        }",
+        "    }",
+        "}",
+        "",
+        "void native_clear_overrides(void) {",
+        "    native_override_count = 0;",
+        "}",
+        "",
+        "static const NativeOverride* native_override_find(unsigned long addr, int is_data) {",
+        "    int i;",
+        "    for (i = 0; i < native_override_count; i++) {",
+        "        const NativeOverride* ov = &native_overrides[i];",
+        "        if (!is_data) {",
+        "            if (ov->fn != 0 && ov->addr == addr) {",
+        "                return ov;",
+        "            }",
+        "        } else {",
+        "            if (ov->data != 0 && ov->addr == addr) {",
+        "                return ov;",
+        "            }",
+        "        }",
+        "    }",
+        "    if (is_data) {",
+        "        for (i = 0; i < native_override_count; i++) {",
+        "            const NativeOverride* ov = &native_overrides[i];",
+        "            if (ov->data != 0 && ov->size != 0ul && ov->addr <= addr && addr < ov->addr + ov->size) {",
+        "                return ov;",
+        "            }",
+        "        }",
+        "    }",
+        "    return 0;",
+        "}",
+        "",
         "static void native_slot_trap(const char* verb, unsigned long addr, const char* name, const char* caller) {",
         "    int slot;",
         '    fprintf(stderr, "native: %s (0x%08lX) %s by %s: no compatible export; loaded:", name, addr, verb, caller);',
@@ -3254,33 +3442,73 @@ def slots_text(
         "    abort();",
         "}",
         "",
+        "static const NativeExport* native_image_bsearch_exact(const NativeImage* image, unsigned long addr, int is_data) {",
+        "    int lo = 0;",
+        "    int hi = image->count;",
+        "    while (lo < hi) {",
+        "        int mid = lo + (hi - lo) / 2;",
+        "        if (image->exports[mid].addr < addr) {",
+        "            lo = mid + 1;",
+        "        } else {",
+        "            hi = mid;",
+        "        }",
+        "    }",
+        "    while (lo < image->count && image->exports[lo].addr == addr) {",
+        "        const NativeExport* ex = &image->exports[lo];",
+        "        if ((ex->size != 0ul) == is_data) {",
+        "            return ex;",
+        "        }",
+        "        lo++;",
+        "    }",
+        "    return 0;",
+        "}",
+        "",
+        "static const NativeExport* native_image_bsearch_data_range(const NativeImage* image, unsigned long addr) {",
+        "    int lo = 0;",
+        "    int hi = image->count;",
+        "    int k;",
+        "    while (lo < hi) {",
+        "        int mid = lo + (hi - lo) / 2;",
+        "        if (image->exports[mid].addr <= addr) {",
+        "            lo = mid + 1;",
+        "        } else {",
+        "            hi = mid;",
+        "        }",
+        "    }",
+        "    for (k = lo - 1; k >= 0; k--) {",
+        "        const NativeExport* ex = &image->exports[k];",
+        "        if (ex->size != 0ul && ex->addr <= addr && addr < ex->addr + ex->size) {",
+        "            return ex;",
+        "        }",
+        "    }",
+        "    return 0;",
+        "}",
+        "",
         "static const NativeExport* native_slot_lookup(unsigned long addr, int is_data, const char* name, const char* caller) {",
-        "    int slot, k;",
+        "    int slot;",
         "    for (slot = 0; slot < native_slot_count; slot++) {",
         "        const NativeImage* image;",
+        "        const NativeExport* ex;",
         "        if (native_slot_current[slot] < 0) {",
         "            continue;",
         "        }",
         "        image = &native_images[native_slot_current[slot]];",
-        "        for (k = 0; k < image->count; k++) {",
-        "            const NativeExport* ex = &image->exports[k];",
-        "            if ((ex->size != 0) == is_data && ex->addr == addr) {",
-        "                return ex;",
-        "            }",
+        "        ex = native_image_bsearch_exact(image, addr, is_data);",
+        "        if (ex != 0) {",
+        "            return ex;",
         "        }",
         "    }",
         "    if (is_data) {",
         "        for (slot = 0; slot < native_slot_count; slot++) {",
         "            const NativeImage* image;",
+        "            const NativeExport* ex;",
         "            if (native_slot_current[slot] < 0) {",
         "                continue;",
         "            }",
         "            image = &native_images[native_slot_current[slot]];",
-        "            for (k = 0; k < image->count; k++) {",
-        "                const NativeExport* ex = &image->exports[k];",
-        "                if (ex->size != 0 && ex->addr <= addr && addr < ex->addr + ex->size) {",
-        "                    return ex;",
-        "                }",
+        "            ex = native_image_bsearch_data_range(image, addr);",
+        "            if (ex != 0) {",
+        "                return ex;",
         "            }",
         "        }",
         "    }",
@@ -3289,11 +3517,24 @@ def slots_text(
         "}",
         "",
         "NativeFn native_slot_find(unsigned long addr, const char* name, const char* caller) {",
+        "    if (native_override_count > 0) {",
+        "        const NativeOverride* ov = native_override_find(addr, 0);",
+        "        if (ov != 0 && ov->fn != 0) {",
+        "            return ov->fn;",
+        "        }",
+        "    }",
         "    return *native_slot_lookup(addr, 0, name, caller)->fn;",
         "}",
         "",
         "void* native_slot_data(unsigned long addr, const char* name, const char* caller) {",
-        "    const NativeExport* ex = native_slot_lookup(addr, 1, name, caller);",
+        "    const NativeExport* ex;",
+        "    if (native_override_count > 0) {",
+        "        const NativeOverride* ov = native_override_find(addr, 1);",
+        "        if (ov != 0 && ov->data != 0) {",
+        "            return (unsigned char*)ov->data + (addr - ov->addr);",
+        "        }",
+        "    }",
+        "    ex = native_slot_lookup(addr, 1, name, caller);",
         "    return (unsigned char*)(*ex->data) + (addr - ex->addr);",
         "}",
         "",
@@ -3301,7 +3542,15 @@ def slots_text(
     if scene_addresses:
         lines += [
             "static void native_slot_scene(unsigned long addr, const char* name, void* actor, void* flags) {",
-            '    const NativeExport* ex = native_slot_lookup(addr, 0, name, "g_SceneObjects");',
+            "    const NativeExport* ex;",
+            "    if (native_override_count > 0) {",
+            "        const NativeOverride* ov = native_override_find(addr, 0);",
+            "        if (ov != 0 && ov->fn != 0) {",
+            "            ((void (*)(void*, void*))ov->fn)(actor, flags);",
+            "            return;",
+            "        }",
+            "    }",
+            '    ex = native_slot_lookup(addr, 0, name, "g_SceneObjects");',
             "    if (!ex->scene) {",
             '        native_slot_trap("called as a scene callback", addr, name, "g_SceneObjects");',
             "    }",
