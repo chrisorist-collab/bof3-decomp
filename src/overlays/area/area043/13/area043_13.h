@@ -5,12 +5,14 @@
  * and its data. Only this image includes the file. */
 #include "overlays/area/worlds/world01.h"
 
+#define AREA043_ACTOR_STEP_HANDLERS_COUNT 2
+
 /* func_8019651C */
 
 /* func_80196718 */
 
 /* D_801F37F8 */
-extern Callback g_AreaActorStepHandlers[];
+extern Callback g_AreaActorStepHandlers[AREA043_ACTOR_STEP_HANDLERS_COUNT];
 
 /* func_801F2C48 */
 void Area_MikbaFadeOutStart(void);

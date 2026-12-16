@@ -7,6 +7,8 @@
 #include "overlays/area/worlds/world01.h"
 #include "sys/exe.h"
 
+#define AREA038_YOUNG_RYU_PARTY_SELECTIONS_BYTES 8
+
 /* Retail calls it with int-width arguments in this image. */
 
 /* Set three map cells in one column to the same byte. */
@@ -16,6 +18,6 @@ static inline void Area_CellSetColumn(s32 column, s32 row0, s32 row1, s32 row2, 
     Area_CellSetCode(column, row2, value);
 }
 
-extern u8 g_AreaYoungRyuPartySelections[];
+extern u8 g_AreaYoungRyuPartySelections[AREA038_YOUNG_RYU_PARTY_SELECTIONS_BYTES];
 
 #endif

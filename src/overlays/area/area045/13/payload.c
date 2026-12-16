@@ -1,8 +1,18 @@
 #include "area045_13.h"
 
+#define AREA045_WYNDIA_WORLD_MAP_KEYS_COUNT                 10
+#define AREA045_SCRIPTS_COUNT                               3
+#define AREA045_WYNDIA_WORLD_MAP_SCRIPTS_14_STREAM_BYTES    108
+#define AREA045_SCRIPTS_14_COUNT                            15
+#define AREA045_WYNDIA_WORLD_MAP_CAMERA_SCRIPT_STREAM_BYTES 88
+#define AREA045_CAMERA_SCRIPTS_COUNT                        5
+#define AREA045_STEPS_COUNT                                 1
+#define AREA045_WYNDIA_WORLD_MAP_SPOTS_ROWS                 11
+#define AREA045_WYNDIA_WORLD_MAP_SPOTS_COLS                 16
+
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */
 /* D_801F4D7C */
-WorldMapKey g_AreaWyndiaWorldMapKeys[10] = {
+WorldMapKey g_AreaWyndiaWorldMapKeys[AREA045_WYNDIA_WORLD_MAP_KEYS_COUNT] = {
     {0x0033, 0x08, 0x00},
     {0x0045, 0x05, 0x00},
     {0x0025, 0x04, 0x00},
@@ -69,11 +79,12 @@ static u8 s_AreaWyndiaWorldMapSetupStream[AREA045_SETUP_BYTES] ALIGNED(4) = {
     0x0A, 0xA1, 0x0B, 0x5F, 0x5F, 0x5F, 0xA0, 0x0C, 0xFF, 0x00, 0x00, 0x0E, 0x05, 0x00, 0x00, 0xEE, 0xF4, 0x04, 0x00,
     0x00, 0xA1, 0x03, 0x83, 0xEB, 0x5F, 0xE6, 0x00};
 
-u8* g_AreaScripts[3] = {s_AreaWyndiaWorldMapSetupStream + 0x198, s_AreaWyndiaWorldMapSetupStream + 0x1AC,
-                        s_AreaWyndiaWorldMapSetupStream + 0x1C0};
+u8* g_AreaScripts[AREA045_SCRIPTS_COUNT] = {s_AreaWyndiaWorldMapSetupStream + 0x198,
+                                            s_AreaWyndiaWorldMapSetupStream + 0x1AC,
+                                            s_AreaWyndiaWorldMapSetupStream + 0x1C0};
 
 /* D_801F5060 */
-u8 g_AreaWyndiaWorldMapScripts14Stream[108] = {
+u8 g_AreaWyndiaWorldMapScripts14Stream[AREA045_WYNDIA_WORLD_MAP_SCRIPTS_14_STREAM_BYTES] = {
     0x81, 0x00, 0x00, 0x00, 0x81, 0x01, 0x00, 0x00, 0x81, 0x02, 0x00, 0x00, 0x81, 0x03, 0x00, 0x00, 0x81, 0x04,
     0x00, 0x00, 0x81, 0x05, 0x00, 0x00, 0xC3, 0x06, 0x06, 0x06, 0x31, 0x07, 0x06, 0x04, 0x0D, 0x30, 0x00, 0x05,
     0x00, 0x18, 0xEB, 0xA1, 0x63, 0xEF, 0x00, 0x00, 0x0D, 0x30, 0x00, 0x05, 0x00, 0x18, 0xEB, 0xA1, 0x63, 0xEF,
@@ -82,17 +93,18 @@ u8 g_AreaWyndiaWorldMapScripts14Stream[108] = {
     0x00, 0x00, 0x0D, 0x3C, 0x00, 0x2E, 0x00, 0x18, 0xEB, 0xA1, 0x63, 0xEF, 0x00, 0x00, 0xEB, 0xFF, 0x00, 0x00,
 };
 
-u8* g_AreaScripts14[15] = {g_AreaWyndiaWorldMapScripts14Stream,        g_AreaWyndiaWorldMapScripts14Stream + 0x4,
-                           g_AreaWyndiaWorldMapScripts14Stream + 0x8,  g_AreaWyndiaWorldMapScripts14Stream + 0xC,
-                           g_AreaWyndiaWorldMapScripts14Stream + 0x10, g_AreaWyndiaWorldMapScripts14Stream + 0x14,
-                           g_AreaWyndiaWorldMapScripts14Stream + 0x18, g_AreaWyndiaWorldMapScripts14Stream + 0x1C,
-                           g_AreaWyndiaWorldMapScripts14Stream + 0x20, g_AreaWyndiaWorldMapScripts14Stream + 0x2C,
-                           g_AreaWyndiaWorldMapScripts14Stream + 0x38, g_AreaWyndiaWorldMapScripts14Stream + 0x44,
-                           g_AreaWyndiaWorldMapScripts14Stream + 0x50, g_AreaWyndiaWorldMapScripts14Stream + 0x5C,
-                           g_AreaWyndiaWorldMapScripts14Stream + 0x68};
+u8* g_AreaScripts14[AREA045_SCRIPTS_14_COUNT] = {
+    g_AreaWyndiaWorldMapScripts14Stream,        g_AreaWyndiaWorldMapScripts14Stream + 0x4,
+    g_AreaWyndiaWorldMapScripts14Stream + 0x8,  g_AreaWyndiaWorldMapScripts14Stream + 0xC,
+    g_AreaWyndiaWorldMapScripts14Stream + 0x10, g_AreaWyndiaWorldMapScripts14Stream + 0x14,
+    g_AreaWyndiaWorldMapScripts14Stream + 0x18, g_AreaWyndiaWorldMapScripts14Stream + 0x1C,
+    g_AreaWyndiaWorldMapScripts14Stream + 0x20, g_AreaWyndiaWorldMapScripts14Stream + 0x2C,
+    g_AreaWyndiaWorldMapScripts14Stream + 0x38, g_AreaWyndiaWorldMapScripts14Stream + 0x44,
+    g_AreaWyndiaWorldMapScripts14Stream + 0x50, g_AreaWyndiaWorldMapScripts14Stream + 0x5C,
+    g_AreaWyndiaWorldMapScripts14Stream + 0x68};
 
 /* D_801F5108 */
-u8 g_AreaWyndiaWorldMapCameraScriptStream[88] = {
+u8 g_AreaWyndiaWorldMapCameraScriptStream[AREA045_WYNDIA_WORLD_MAP_CAMERA_SCRIPT_STREAM_BYTES] = {
     0x5F, 0x5F, 0x5F, 0x3D, 0x3D, 0x2A, 0x3F, 0x3F, 0x5F, 0x5F, 0x5F, 0xEF, 0xF4, 0x01, 0xC0, 0x01, 0xFA, 0x01,
     0x38, 0x01, 0xC0, 0xA2, 0xFA, 0x07, 0x30, 0x01, 0xC0, 0x5F, 0x5F, 0x5F, 0x5F, 0x5F, 0x5F, 0x5F, 0x5F, 0x5F,
     0x5F, 0x5F, 0x5F, 0xA2, 0xEF, 0x00, 0x00, 0x00, 0xFA, 0x03, 0x28, 0x01, 0x40, 0xFA, 0x04, 0x0E, 0x01, 0x40,
@@ -100,12 +112,12 @@ u8 g_AreaWyndiaWorldMapCameraScriptStream[88] = {
     0xDA, 0xE3, 0x10, 0xD9, 0xE8, 0x02, 0x0D, 0x2C, 0x00, 0x19, 0x00, 0x83, 0xE3, 0x11, 0xA2, 0xEF,
 };
 
-u8* g_AreaCameraScripts[5] = {g_AreaWyndiaWorldMapCameraScriptStream, g_AreaWyndiaWorldMapCameraScriptStream + 0xC,
-                              g_AreaWyndiaWorldMapCameraScriptStream + 0x2C,
-                              g_AreaWyndiaWorldMapCameraScriptStream + 0x38,
-                              g_AreaWyndiaWorldMapCameraScriptStream + 0x48};
+u8* g_AreaCameraScripts[AREA045_CAMERA_SCRIPTS_COUNT] = {
+    g_AreaWyndiaWorldMapCameraScriptStream, g_AreaWyndiaWorldMapCameraScriptStream + 0xC,
+    g_AreaWyndiaWorldMapCameraScriptStream + 0x2C, g_AreaWyndiaWorldMapCameraScriptStream + 0x38,
+    g_AreaWyndiaWorldMapCameraScriptStream + 0x48};
 
-Callback g_AreaSteps[1] = {UI_MessageClearOnCancel};
+Callback g_AreaSteps[AREA045_STEPS_COUNT] = {UI_MessageClearOnCancel};
 
 /* D_801F5178 */
 AreaLoad g_AreaLoad = {
@@ -132,7 +144,7 @@ AreaLoad g_AreaLoad = {
 };
 
 /* D_801F51BC */
-u16 g_AreaWyndiaWorldMapSpots[11][16] = {
+u16 g_AreaWyndiaWorldMapSpots[AREA045_WYNDIA_WORLD_MAP_SPOTS_ROWS][AREA045_WYNDIA_WORLD_MAP_SPOTS_COLS] = {
     {51,  3,  3,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4 },
     {69,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5 },
     {37,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6 },
@@ -157,19 +169,21 @@ FishingLocationRow4 g_AreaWyndiaWorldMapSpotSelectors[AREA045_FISHING_SPOT_COUNT
 u8 g_AreaWyndiaWorldMapManilloName[AREA045_MANILLO_NAME_BYTES] ALIGNED(4) = "Manillo";
 
 /* D_801F5338 */
-Callback g_AreaCellCodeStepHandlers[5] = {Area_InitSceneSpriteActor, Area_SelectWorldMapKeyScript, Area_WidenActor,
-                                          Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
+Callback g_AreaCellCodeStepHandlers[AREA045_CELL_CODE_STEP_HANDLERS_COUNT] = {
+    Area_InitSceneSpriteActor, Area_SelectWorldMapKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
+    Area_ActorZoomOut};
 
 /* D_801F534C */
-Callback g_AreaWyndiaWorldMapScreenModeHandlers[2] = {Area_ActorNextStep, Area_RunStepAndSubStep};
+Callback g_AreaWyndiaWorldMapScreenModeHandlers[AREA045_WYNDIA_WORLD_MAP_SCREEN_MODE_HANDLERS_COUNT] = {
+    Area_ActorNextStep, Area_RunStepAndSubStep};
 
 /* D_801F5354 */
-Callback g_AreaWyndiaWorldMapStepHandlers[4] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update,
-                                                Area_SlideHUDBannerLeft};
+Callback g_AreaWyndiaWorldMapStepHandlers[AREA045_WYNDIA_WORLD_MAP_STEP_HANDLERS_COUNT] = {
+    Area_SlideScreenLeft, Area_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
 
 /* D_801F5364 */
-Callback g_AreaWyndiaWorldMapSubStepHandlers[4] = {Area_SetScreenBottom, Area_RaiseHUDBanner, Area_HoldHUDBanner,
-                                                   Area_LowerHUDBanner};
+Callback g_AreaWyndiaWorldMapSubStepHandlers[AREA045_WYNDIA_WORLD_MAP_SUB_STEP_HANDLERS_COUNT] = {
+    Area_SetScreenBottom, Area_RaiseHUDBanner, Area_HoldHUDBanner, Area_LowerHUDBanner};
 
 /* D_801F5374 */
 u8 g_AreaWyndiaWorldMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES] = {
@@ -191,7 +205,7 @@ WorldMapMarker g_AreaWyndiaWorldMapHUDMarkers[AREA_HUD_MARKER_COUNT] = {
 };
 
 /* D_801F53E4 */
-Callback g_AreaModeHandlers[3] = {Area_ActorSpawnFlock, Area_ActorStartFlying, Area_ActorFly};
+Callback g_AreaModeHandlers[AREA045_MODE_HANDLERS_COUNT] = {Area_ActorSpawnFlock, Area_ActorStartFlying, Area_ActorFly};
 
 /* D_801F53F0 */
 Vec2U16 g_FlockVelocity[FLOCK_FACING_COUNT] = {
@@ -210,7 +224,8 @@ FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] = {
 };
 
 /* D_801F5408 */
-Callback g_AreaWyndiaWorldMapCloudModeHandlers[2] = {Area_StartCellActor, Area_StepStreamSetDrawMode};
+Callback g_AreaWyndiaWorldMapCloudModeHandlers[AREA045_WYNDIA_WORLD_MAP_CLOUD_MODE_HANDLERS_COUNT] = {
+    Area_StartCellActor, Area_StepStreamSetDrawMode};
 
 /* D_801F5410 */
 WorldCloudTexture g_WorldMapCloudTexture = {

@@ -23381,9 +23381,7 @@
       "imports":[],
       "load":2149526528,
       "module_id":79,
-      "ptr_aliases":[
-        [2149530300,"g_AreaStepHandlers","s_WallTrailModeHandlers",2]
-      ],
+      "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
         [2149526532,2149526556,".rodata","wall_trail"],

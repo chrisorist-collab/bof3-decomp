@@ -1,6 +1,17 @@
 /* area044: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area044_13.h"
 
+#define AREA044_MOMO_TOWER_RODATA_PADDING_BYTES 4
+#define AREA044_EXITS_BYTES                     192
+#define AREA044_UNK_2_C_BYTES                   8
+#define AREA044_SETUP_STREAM_BYTES              68
+#define AREA044_SCRIPT_0_BYTES                  4
+#define AREA044_SCRIPTS_COUNT                   1
+#define AREA044_DEF_TARGET_0_COUNT              5
+#define AREA044_DEF_TARGET_1_COUNT              12
+#define AREA044_DEF_TARGET_2_COUNT              12
+#define AREA044_DEF_ROWS_COUNT                  3
+
 /* Place the first two work records at the script row's cells; states 0 and 2 clear the vars and flags. */
 /* func_801F2CB0 */
 MATCH static void Area_MomoTowerOnLoad(void) {
@@ -290,34 +301,35 @@ MATCH void Area_MomoTowerRunSwitchAScene(void) {
 
 /* The 4 bytes from 0x801F2C58 to 0x801F2C5C. */
 /* D_801F2C58 */
-const u8 g_AreaMomoTowerRodataPadding[4] = {
+const u8 g_AreaMomoTowerRodataPadding[AREA044_MOMO_TOWER_RODATA_PADDING_BYTES] = {
     0x00,
     0x00,
     0x00,
     0x00,
 };
 
-u8 g_AreaExits[192] = {2,   8,  44, 0, 128, 55,  0,   4,  0, 2, 5, 0, 55,  3,  44, 0, 128, 2,   0,   7,  0, 2, 1, 0,
-                       43,  14, 44, 0, 128, 131, 0,   22, 0, 2, 1, 0, 131, 23, 44, 0, 128, 43,  0,   15, 0, 2, 5, 0,
-                       131, 1,  44, 0, 128, 88,  0,   37, 0, 2, 1, 0, 88,  38, 44, 0, 128, 131, 0,   2,  0, 2, 5, 0,
-                       66,  3,  44, 0, 128, 151, 0,   20, 0, 2, 1, 0, 151, 21, 44, 0, 128, 66,  0,   4,  0, 2, 5, 0,
-                       148, 15, 44, 0, 0,   117, 128, 33, 1, 2, 7, 0, 118, 33, 44, 0, 0,   149, 128, 15, 1, 2, 3, 0,
-                       148, 4,  44, 0, 0,   178, 128, 34, 1, 2, 7, 0, 179, 34, 44, 0, 0,   149, 128, 4,  1, 2, 3, 0,
-                       65,  20, 44, 0, 128, 105, 0,   2,  0, 2, 5, 0, 105, 1,  44, 0, 128, 65,  0,   19, 0, 2, 1, 0,
-                       86,  8,  40, 0, 128, 50,  0,   18, 0, 2, 1, 0, 16,  26, 48, 0, 0,   24,  128, 27, 1, 2, 7, 0};
+u8 g_AreaExits[AREA044_EXITS_BYTES] = {
+    2,   8,  44, 0, 128, 55,  0,   4,  0, 2, 5, 0, 55,  3,  44, 0, 128, 2,   0,   7,  0, 2, 1, 0,
+    43,  14, 44, 0, 128, 131, 0,   22, 0, 2, 1, 0, 131, 23, 44, 0, 128, 43,  0,   15, 0, 2, 5, 0,
+    131, 1,  44, 0, 128, 88,  0,   37, 0, 2, 1, 0, 88,  38, 44, 0, 128, 131, 0,   2,  0, 2, 5, 0,
+    66,  3,  44, 0, 128, 151, 0,   20, 0, 2, 1, 0, 151, 21, 44, 0, 128, 66,  0,   4,  0, 2, 5, 0,
+    148, 15, 44, 0, 0,   117, 128, 33, 1, 2, 7, 0, 118, 33, 44, 0, 0,   149, 128, 15, 1, 2, 3, 0,
+    148, 4,  44, 0, 0,   178, 128, 34, 1, 2, 7, 0, 179, 34, 44, 0, 0,   149, 128, 4,  1, 2, 3, 0,
+    65,  20, 44, 0, 128, 105, 0,   2,  0, 2, 5, 0, 105, 1,  44, 0, 128, 65,  0,   19, 0, 2, 1, 0,
+    86,  8,  40, 0, 128, 50,  0,   18, 0, 2, 1, 0, 16,  26, 48, 0, 0,   24,  128, 27, 1, 2, 7, 0};
 
-u8 g_AreaUnk2C[8] = {109, 34, 135, 2, 1, 128, 1, 0};
+u8 g_AreaUnk2C[AREA044_UNK_2_C_BYTES] = {109, 34, 135, 2, 1, 128, 1, 0};
 
-u8 g_AreaSetupStream[68] = {244, 8,   246, 1,  181, 1,   60, 1,  10, 4,   3,   0, 128, 1,   0,   0,   255,
-                            255, 181, 1,   62, 1,   12,  4,  3,  0,  128, 2,   0, 1,   255, 255, 248, 246,
-                            5,   144, 0,   75, 0,   0,   88, 0,  32, 37,  15,  0, 0,   0,   248, 246, 7,
-                            144, 0,   75,  0,  0,   175, 0,  35, 36, 20,  255, 0, 0,   248, 245, 255, 0};
+u8 g_AreaSetupStream[AREA044_SETUP_STREAM_BYTES] = {
+    244, 8, 246, 1,   181, 1,   60, 1,   10,  4,   3,   0, 128, 1,  0,  0,   255, 255, 181, 1,   62,  1,  12,
+    4,   3, 0,   128, 2,   0,   1,  255, 255, 248, 246, 5, 144, 0,  75, 0,   0,   88,  0,   32,  37,  15, 0,
+    0,   0, 248, 246, 7,   144, 0,  75,  0,   0,   175, 0, 35,  36, 20, 255, 0,   0,   248, 245, 255, 0};
 
-u8 g_AreaScript0[4] = {255, 0, 0, 0};
+u8 g_AreaScript0[AREA044_SCRIPT_0_BYTES] = {255, 0, 0, 0};
 
-u8* g_AreaScripts[1] = {g_AreaScript0};
+u8* g_AreaScripts[AREA044_SCRIPTS_COUNT] = {g_AreaScript0};
 
-PanelPiece g_AreaDefTarget0[5] = {
+PanelPiece g_AreaDefTarget0[AREA044_DEF_TARGET_0_COUNT] = {
     {3,
      {{-128, -128, 0}, {128, -128, 0}, {-128, -128, -64}, {128, -128, -64}},
      {0, -ONE, 0},
@@ -340,7 +352,7 @@ PanelPiece g_AreaDefTarget0[5] = {
      {0xD09F, 0xEF9F, 0xD080, 0xEF80}},
 };
 
-PanelPiece g_AreaDefTarget1[12] = {
+PanelPiece g_AreaDefTarget1[AREA044_DEF_TARGET_1_COUNT] = {
     {5, {{0, 128, 0}, {0, 128, -64}, {128, 128, 0}, {128, 128, -64}},    {0, ONE, 0},  {0xF717, 0xEF17, 0xF726, 0xEF26}},
     {5, {{0, 128, -64}, {0, 0, -64}, {128, 128, -64}, {128, 0, -64}},    {0, 0, -ONE}, {0xD017, 0xDF17, 0xD008, 0xDF08}},
     {5, {{0, -128, -64}, {128, -128, -64}, {0, 0, -64}, {128, 0, -64}},  {0, 0, -ONE}, {0xEF18, 0xEF08, 0xDF17, 0xDF08}},
@@ -370,7 +382,7 @@ PanelPiece g_AreaDefTarget1[12] = {
      {0xF726, 0xF717, 0xEF26, 0xEF17}                                                                                  },
 };
 
-PanelPiece g_AreaDefTarget2[12] = {
+PanelPiece g_AreaDefTarget2[AREA044_DEF_TARGET_2_COUNT] = {
     {6, {{0, 128, 0}, {0, 128, -64}, {128, 128, 0}, {128, 128, -64}},    {0, ONE, 0},  {0xF73F, 0xEF3F, 0xF74E, 0xEF4E}},
     {6, {{0, 128, -64}, {0, 0, -64}, {128, 128, -64}, {128, 0, -64}},    {0, 0, -ONE}, {0xD03F, 0xDF3F, 0xD030, 0xDF30}},
     {6, {{0, -128, -64}, {128, -128, -64}, {0, 0, -64}, {128, 0, -64}},  {0, 0, -ONE}, {0xEF40, 0xEF30, 0xDF3F, 0xDF30}},
@@ -400,7 +412,7 @@ PanelPiece g_AreaDefTarget2[12] = {
      {0xF74E, 0xF73F, 0xEF4E, 0xEF3F}                                                                                  },
 };
 
-AreaDefRow g_AreaDefRows[3] = {
+AreaDefRow g_AreaDefRows[AREA044_DEF_ROWS_COUNT] = {
     {{4, 0, 0, 128},    g_AreaDefTarget0},
     {{12, 254, 1, 160}, g_AreaDefTarget1},
     {{12, 254, 1, 160}, g_AreaDefTarget2}

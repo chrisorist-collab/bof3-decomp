@@ -6,6 +6,8 @@
 
 #include "overlays/area/worlds/world01.h"
 
+#define AREA049_PLANT_ACTOR_SELECTIONS_BYTES 12
+
 enum {
     AREA049_ROUTE_BYTES        = 8,
     AREA049_CONVEYOR_BOX_COUNT = 7,
@@ -13,7 +15,7 @@ enum {
     AREA049_SWITCH_COUNT       = 9,
 };
 
-extern u8 g_AreaPlantActorSelections[];
+extern u8 g_AreaPlantActorSelections[AREA049_PLANT_ACTOR_SELECTIONS_BYTES];
 
 extern u8                g_AreaRoutePoints[AREA049_ROUTE_BYTES];
 /* D_801F5C08 */

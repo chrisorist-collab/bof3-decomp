@@ -2,15 +2,22 @@
 #include "area026_13.h"
 #include "hooks/mods.h"
 
+#define AREA026_SPIN_EFFECT_MODE_HANDLERS_COUNT 4
+#define AREA026_RING_SIGNS_X_COUNT              4
+#define AREA026_RING_SIGNS_Y_COUNT              4
+#define AREA026_ANSWER_SCRIPT_MESSAGES_COUNT    2
+#define AREA026_EMOTION_HEIGHTS_BYTES           4
+#define AREA026_SCRATCH_BYTES                   32
+
 static void Area_DrawSpinRing(s32* center, s32 radius);
 static void Area_ZubloRingDrawSegment(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);
 
 /* Defined at their addresses after the functions. */
-static const Callback s_SpinEffectModeHandlers[4];
-static const s32      s_AreaRingSignsX[4];
-static const s32      s_AreaRingSignsY[4];
-static u16            g_AreaAnswerScriptMessages[2];
-static u8             s_AreaEmotionHeights[4];
+static const Callback s_SpinEffectModeHandlers[AREA026_SPIN_EFFECT_MODE_HANDLERS_COUNT];
+static const s32      s_AreaRingSignsX[AREA026_RING_SIGNS_X_COUNT];
+static const s32      s_AreaRingSignsY[AREA026_RING_SIGNS_Y_COUNT];
+static u16            g_AreaAnswerScriptMessages[AREA026_ANSWER_SCRIPT_MESSAGES_COUNT];
+static u8             s_AreaEmotionHeights[AREA026_EMOTION_HEIGHTS_BYTES];
 
 /* func_801F2C04 */
 MATCH static void Area_UpdateSpinEffect(void) {
@@ -77,7 +84,7 @@ MATCH static void Area_SpinClearActor(void) {
  * ordered before the table loads. */
 /* func_801F2D5C */
 MATCH static void Area_DrawSpinRing(s32* center, s32 radius) {
-    u8   scratch[0x20];
+    u8   scratch[AREA026_SCRATCH_BYTES];
     s32* signs_x;
     s32* signs_y;
     s32  i;
@@ -229,7 +236,7 @@ MATCH void Area_SpawnSpinEffect(void) {
 }
 
 /* Dispatch handlers, indexed by work byte +0x01. */
-static const Callback s_SpinEffectModeHandlers[4] = {
+static const Callback s_SpinEffectModeHandlers[AREA026_SPIN_EFFECT_MODE_HANDLERS_COUNT] = {
     Area_StartSpinEffect,
     Area_TurnSpinEffect,
     Area_ClearActor,
@@ -238,17 +245,17 @@ static const Callback s_SpinEffectModeHandlers[4] = {
 
 /* Per-effect signed deltas passed to Area_ZubloRingDrawSegment. */
 /* D_801F33FC */
-static const s32 s_AreaRingSignsX[4] = {1, -1, -1, 1};
+static const s32 s_AreaRingSignsX[AREA026_RING_SIGNS_X_COUNT] = {1, -1, -1, 1};
 /* D_801F340C */
-static const s32 s_AreaRingSignsY[4] = {1, 1, -1, -1};
+static const s32 s_AreaRingSignsY[AREA026_RING_SIGNS_Y_COUNT] = {1, 1, -1, -1};
 
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
 
 /* Request codes for state 0/1, and the party-order byte table. */
 /* D_801F4CDC */
-static u16 g_AreaAnswerScriptMessages[2] = {0x0031, 0xFFFF};
+static u16 g_AreaAnswerScriptMessages[AREA026_ANSWER_SCRIPT_MESSAGES_COUNT] = {0x0031, 0xFFFF};
 /* D_801F4CE0 */
-static u8  s_AreaEmotionHeights[4]       = {0x1C, 0x00, 0x00, 0x1C};
+static u8  s_AreaEmotionHeights[AREA026_EMOTION_HEIGHTS_BYTES]              = {0x1C, 0x00, 0x00, 0x1C};
 
 /* Last payload byte; no reader in this target. */
 /* D_801F4CE4 */

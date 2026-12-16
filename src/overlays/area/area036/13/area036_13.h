@@ -6,8 +6,10 @@
 
 #include "overlays/area/worlds/world00.h"
 
+#define AREA036_MODE_HANDLERS_COUNT 2
+
 /* Step tables the step bytes selects. */
-extern void (*g_AreaModeHandlers[])(void);
+extern void (*g_AreaModeHandlers[AREA036_MODE_HANDLERS_COUNT])(void);
 
 /* The scratchpad work object's loader hook. */
 

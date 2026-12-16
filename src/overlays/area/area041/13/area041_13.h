@@ -6,15 +6,20 @@
 
 #include "overlays/area/worlds/world01.h"
 
-#define AREA_WYNDIA_BASEMENT_SLIDE_COUNT        4
-#define AREA_WYNDIA_BASEMENT_PILLAR_TILE_COUNT  2
-#define AREA_WYNDIA_BASEMENT_TOPPLE_ANGLE_COUNT 44
-#define AREA_WYNDIA_BASEMENT_CRASH_COUNT        16
-#define AREA_WYNDIA_BASEMENT_FALLEN_CELL_BYTES  12
-#define AREA_WYNDIA_BASEMENT_FALLEN_TILE_COUNT  8
-#define AREA_WYNDIA_BASEMENT_EXITS_BYTES        132
-#define AREA_WYNDIA_BASEMENT_TILE_RUNS_BYTES    72
-#define AREA_WYNDIA_BASEMENT_SETUP_STREAM_BYTES 2408
+#define AREA041_WYNDIA_BASEMENT_SLIDE_STEP_HANDLERS_COUNT 4
+#define AREA041_WYNDIA_BASEMENT_CHEESE_MESSAGES_COUNT     2
+#define AREA041_SUB_STEP_HANDLERS_COUNT                   4
+#define AREA041_WYNDIA_BASEMENT_TRIGGER_FLAGS_BYTES       2
+
+#define AREA_WYNDIA_BASEMENT_SLIDE_COUNT                  4
+#define AREA_WYNDIA_BASEMENT_PILLAR_TILE_COUNT            2
+#define AREA_WYNDIA_BASEMENT_TOPPLE_ANGLE_COUNT           44
+#define AREA_WYNDIA_BASEMENT_CRASH_COUNT                  16
+#define AREA_WYNDIA_BASEMENT_FALLEN_CELL_BYTES            12
+#define AREA_WYNDIA_BASEMENT_FALLEN_TILE_COUNT            8
+#define AREA_WYNDIA_BASEMENT_EXITS_BYTES                  132
+#define AREA_WYNDIA_BASEMENT_TILE_RUNS_BYTES              72
+#define AREA_WYNDIA_BASEMENT_SETUP_STREAM_BYTES           2408
 
 /* Area_SlideDraw */
 /* Area_SlideDraw */
@@ -25,7 +30,7 @@ extern u8       g_AreaWyndiaBasementSlideCellsY[AREA_WYNDIA_BASEMENT_SLIDE_COUNT
 extern u8       g_AreaWyndiaBasementSlideFlagRows[AREA_WYNDIA_BASEMENT_SLIDE_COUNT];
 extern u8       g_AreaWyndiaBasementSlideFlags[AREA_WYNDIA_BASEMENT_SLIDE_COUNT];
 extern u32      g_AreaWyndiaBasementPillarTiles[AREA_WYNDIA_BASEMENT_PILLAR_TILE_COUNT];
-extern Callback g_AreaWyndiaBasementSlideStepHandlers[];
+extern Callback g_AreaWyndiaBasementSlideStepHandlers[AREA041_WYNDIA_BASEMENT_SLIDE_STEP_HANDLERS_COUNT];
 extern u8       g_AreaWyndiaBasementToppleAngles[AREA_WYNDIA_BASEMENT_TOPPLE_ANGLE_COUNT];
 extern u8       g_AreaWyndiaBasementCrashAngles[AREA_WYNDIA_BASEMENT_CRASH_COUNT];
 extern u8       g_AreaWyndiaBasementCrashOffsets[AREA_WYNDIA_BASEMENT_CRASH_COUNT];
@@ -34,10 +39,10 @@ extern s8       g_AreaWyndiaBasementCrashVelocities[AREA_WYNDIA_BASEMENT_CRASH_C
 extern u8       g_AreaWyndiaBasementFallenCells[AREA_WYNDIA_BASEMENT_FALLEN_CELL_BYTES];
 /* The six sprite words' low bytes, one per row. */
 extern u8       g_AreaWyndiaBasementFallenTiles[AREA_WYNDIA_BASEMENT_FALLEN_TILE_COUNT];
-extern u16      g_AreaWyndiaBasementCheeseMessages[];
+extern u16      g_AreaWyndiaBasementCheeseMessages[AREA041_WYNDIA_BASEMENT_CHEESE_MESSAGES_COUNT];
 /* D_801F567C */
-extern Callback g_AreaSubStepHandlers[];
-extern u8       g_AreaWyndiaBasementTriggerFlags[2];
+extern Callback g_AreaSubStepHandlers[AREA041_SUB_STEP_HANDLERS_COUNT];
+extern u8       g_AreaWyndiaBasementTriggerFlags[AREA041_WYNDIA_BASEMENT_TRIGGER_FLAGS_BYTES];
 
 /* Area_ToppleDrawTilted */
 /* Area_ToppleDrawTilted */
