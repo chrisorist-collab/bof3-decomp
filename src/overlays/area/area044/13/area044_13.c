@@ -17,19 +17,19 @@ MATCH static void Area_MomoTowerOnLoad(void) {
         SYS_ClearFlag(flags, 0x16);
         SYS_ClearFlag(flags, 0x17);
     } else if (mode == 1) {
-        index = (g_ScriptVars[3] & 3) * 2;
-        row   = (g_ScriptVars[3] & 0x30) >> 3;
+        index = g_ScriptVars[3] & 3;
+        row   = (g_ScriptVars[3] & 0x30) >> 4;
 
-        COORD_INT(g_PartyActors[0].pos.x)  = D_801F3FB4[index];
+        COORD_INT(g_PartyActors[0].pos.x)  = g_AreaMomoTowerPlatform0Cells[index].x;
         COORD_FRAC(g_PartyActors[0].pos.x) = COORD_HALF;
-        COORD_INT(g_PartyActors[0].pos.y)  = D_801F3FB4[index + 1];
+        COORD_INT(g_PartyActors[0].pos.y)  = g_AreaMomoTowerPlatform0Cells[index].y;
         COORD_FRAC(g_PartyActors[0].pos.y) = COORD_HALF;
         COORD_INT(g_PartyActors[0].pos.z)  = 0x80;
         g_PartyActors[0].interaction_flags |= 0x80;
 
-        COORD_INT(g_PartyActors[1].pos.x)  = D_801F3FBC[row];
+        COORD_INT(g_PartyActors[1].pos.x)  = g_AreaMomoTowerPlatform1Cells[row].x;
         COORD_FRAC(g_PartyActors[1].pos.x) = COORD_HALF;
-        COORD_INT(g_PartyActors[1].pos.y)  = D_801F3FBC[row + 1];
+        COORD_INT(g_PartyActors[1].pos.y)  = g_AreaMomoTowerPlatform1Cells[row].y;
         COORD_FRAC(g_PartyActors[1].pos.y) = COORD_HALF;
         COORD_INT(g_PartyActors[1].pos.z)  = 0x80;
         g_PartyActors[1].interaction_flags |= 0x80;
@@ -179,7 +179,6 @@ MATCH void Area_MomoTowerSlidePlatform(u8 facing, u8 actor_index) {
 /* func_801F33A8 */
 MATCH s32 Area_MomoTowerTryTriggerSwitch(s32 x, s32 y) {
     s32 i;
-    s32 off;
     u8* mode;
     u8  next_mode;
 
@@ -187,19 +186,19 @@ MATCH s32 Area_MomoTowerTryTriggerSwitch(s32 x, s32 y) {
     x    = x & BYTE_MASK;
     y    = y & BYTE_MASK;
     mode = &g_Game.members[0].facing;
-    off  = 0;
-    for (; i < 4; i++, off += 5) {
-        if (x == D_801F3FC4[off] && y == D_801F3FC5[off] && (D_801F3FC6[off] & 0xF) == *mode) {
+    for (; i < AREA044_SWITCH_COUNT; i++) {
+        if (x == g_AreaMomoTowerSwitchTriggers[i].x && y == g_AreaMomoTowerSwitchTriggers[i].y &&
+            (g_AreaMomoTowerSwitchTriggers[i].facing & 0xF) == *mode) {
             break;
         }
     }
-    if (i == 4) {
+    if (i == AREA044_SWITCH_COUNT) {
         return 0;
     }
-    SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F3FC7[i * 5]);
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, g_AreaMomoTowerSwitchTriggers[i].flag);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
     Game_SetScriptActive();
-    next_mode                   = D_801F3FC8[i * 5];
+    next_mode                   = g_AreaMomoTowerSwitchTriggers[i].scene_mode;
     g_SaveData.scene_event.step = 0;
     g_SaveData.scene_event.mode = next_mode;
     return 1;
@@ -428,5 +427,24 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
                        Area_MomoTowerOnLoad};
 
-u8 D_801F3FB4[36] = {60, 10, 64, 10, 60, 14, 0,  0, 62, 12, 62, 8,  58, 12, 0,  0, 54, 8,
-                     7,  22, 8,  68, 15, 3,  22, 8, 54, 10, 7,  23, 9,  68, 17, 3, 23, 9};
+/* D_801F3FB4 */
+Cell2 g_AreaMomoTowerPlatform0Cells[AREA044_PLATFORM_CELL_COUNT] ALIGNED(4) = {
+    {60, 10},
+    {64, 10},
+    {60, 14},
+    {0,  0 },
+};
+/* D_801F3FBC */
+Cell2 g_AreaMomoTowerPlatform1Cells[AREA044_PLATFORM_CELL_COUNT] ALIGNED(4) = {
+    {62, 12},
+    {62, 8 },
+    {58, 12},
+    {0,  0 },
+};
+/* D_801F3FC4 */
+Area044SwitchTrigger g_AreaMomoTowerSwitchTriggers[AREA044_SWITCH_COUNT] ALIGNED(4) = {
+    {54, 8,  7, 22, 8},
+    {68, 15, 3, 22, 8},
+    {54, 10, 7, 23, 9},
+    {68, 17, 3, 23, 9},
+};

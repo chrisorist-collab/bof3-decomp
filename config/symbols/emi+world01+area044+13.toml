@@ -9,3 +9,6 @@ Area_MomoTowerSlidePlatform = { addr = 0x801F318C, type = "func", source = "Star
 Area_MomoTowerTryTriggerSwitch = { addr = 0x801F33A8, type = "func", source = "Checks the four Momo's Tower platform switch cells and facing, toggles the switch flag, and queues its scene event." }
 Area_MomoTowerRunSwitchAScene = { addr = 0x801F34A0, type = "func", source = "Scene event handler for switch flag 0x16 sliding platform 0 horizontally and platform 1 vertically." }
 Area_MomoTowerRunSwitchBScene = { addr = 0x801F3740, type = "func", source = "Scene event handler for switch flag 0x17 sliding platform 1 horizontally and platform 0 vertically." }
+g_AreaMomoTowerPlatform0Cells = { addr = 0x801F3FB4, type = "Cell2", size = 0x8, source = "Grid coordinates for Momo's Tower sliding platform 0 indexed by g_ScriptVars[3] & 3." }
+g_AreaMomoTowerPlatform1Cells = { addr = 0x801F3FBC, type = "Cell2", size = 0x8, source = "Grid coordinates for Momo's Tower sliding platform 1 indexed by (g_ScriptVars[3] & 0x30) >> 4." }
+g_AreaMomoTowerSwitchTriggers = { addr = 0x801F3FC4, type = "Area044SwitchTrigger", size = 0x14, source = "Four switch trigger cells, facings, flags, and scene-event modes for Momo's Tower platforms." }

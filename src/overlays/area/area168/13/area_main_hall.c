@@ -158,16 +158,14 @@ MATCH static void Area_MainHallCondLiftUpdate(void) {
 /* func_801F44F4 */
 MATCH void Area_MainHallCondLiftPlace(void) {
     s32  entry;
-    s32  pair;
     s32  quad;
     s32* code;
 
     entry                  = COORD_INT(SELF(Actor)->pos.x);
-    pair                   = entry * 2;
     SELF(Actor)->direction = COORD_INT(SELF(Actor)->pos.y) == 0;
 
-    COORD_INT(SELF(Actor)->pos.x) = g_MainHallLiftCoords[pair];
-    COORD_INT(SELF(Actor)->pos.y) = g_MainHallLiftCoords[pair + 1];
+    COORD_INT(SELF(Actor)->pos.x) = g_MainHallLiftCoords[entry].x;
+    COORD_INT(SELF(Actor)->pos.y) = g_MainHallLiftCoords[entry].y;
     COORD_INT(SELF(Actor)->pos.z) =
         -Area_HeightSample(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) / 2 - g_MainHallLiftHeights[entry];
     quad                     = entry * 4;
@@ -209,7 +207,7 @@ MATCH void Area_AnswerTestKeyCard(void) {
 
 /* func_801F4764 */
 MATCH void Area_MainHallAnswerInnOrPick(void) {
-    AREA_ANSWER_INN_OR_PICK_PAIR(g_MyriaMainHallAnswerArgs, D_801F4F95);
+    AREA_ANSWER_INN_OR_PICK_SPEC(g_MyriaMainHallAnswerArgs);
 }
 
 /* Shared code, placed here for link order. */

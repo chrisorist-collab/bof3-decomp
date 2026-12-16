@@ -1,8 +1,13 @@
 #include "area168_13.h"
 
-u8       area168_13_payload[12] ALIGNED(4) = {0x80, 0x00, 0x00, 0x00, 0x18, 0x17, 0x15, 0x14, 0x12, 0x11, 0x00, 0x00};
+/* D_801F4B2C */
+RGBU8 g_AreaMainHallBeamColors[AREA168_BEAM_COLOR_COUNT] ALIGNED(4) = {
+    {0x80, 0x00, 0x00},
+};
+/* D_801F4B30 */
+u8       g_AreaMainHallBlockedCellsY[AREA168_BLOCKED_CELL_COUNT] ALIGNED(4) = {0x18, 0x17, 0x15, 0x14, 0x12, 0x11};
 /* D_801F4B38 */
-Callback g_AreaMainHallBeamModeHandlers[3] ALIGNED(4) = {
+Callback g_AreaMainHallBeamModeHandlers[3] ALIGNED(4)                       = {
     (Callback)Area_MainHallBeamBlock, (Callback)Area_MainHallBeamDraw, (Callback)Area_MainHallBeamUnblock};
 /* D_801F4B44 */
 LineEndpoints g_AreaMainHallBeamSpans[3] ALIGNED(4) = {
@@ -10,9 +15,16 @@ LineEndpoints g_AreaMainHallBeamSpans[3] ALIGNED(4) = {
     {1277952, 1409024},
     {1474560, 1605632}
 };
-u16      g_MainHallLiftHeights[AREA_LIFT_COUNT + 1]        = {0xFE80, 0xFE80, 0, 0, 0, 0};
-s32      g_MainHallLiftGravities[AREA_LIFT_COUNT]          = {22020360, 22020360, 22020389, 374341896, 374341896};
-u8       g_MainHallLiftCoords[AREA_LIFT_COUNT * 2 + 2]     = {14, 3, 6, 37, 16, 37, 160, 20, 160, 34, 0, 0};
+u16   g_MainHallLiftHeights[AREA_LIFT_COUNT + 1] = {0xFE80, 0xFE80, 0, 0, 0, 0};
+s32   g_MainHallLiftGravities[AREA_LIFT_COUNT]   = {22020360, 22020360, 22020389, 374341896, 374341896};
+Cell2 g_MainHallLiftCoords[AREA_LIFT_COUNT + 1]  = {
+    {14,  3 },
+    {6,   37},
+    {16,  37},
+    {160, 20},
+    {160, 34},
+    {0,   0 },
+};
 /* D_801F4B88 */
 Callback g_MyriaMainHallCellLiftStepHandlers[5] ALIGNED(4) = {
     (Callback)Area_MainHallCellLiftPlace, (Callback)Area_ActorAdvanceWhenPartyNear, (Callback)Area_SlideScreenX,
@@ -118,6 +130,9 @@ AreaLoad g_AreaLoad = {
 };
 
 /* D_801F4F94 */
-u8 g_MyriaMainHallAnswerArgs[8] = {
-    0x04, 0x00, 0x05, 0x00, 0x07, 0x00, 0x09, 0x00,
+ScriptSelectorSpec g_MyriaMainHallAnswerArgs[AREA168_ANSWER_COUNT] = {
+    {4, 0},
+    {5, 0},
+    {7, 0},
+    {9, 0},
 };

@@ -29,6 +29,8 @@ Area_ClearCellCodeBlock = { addr = 0x801F37EC, type = "func", source = "clears t
 Area_ConfirmInteract = { addr = 0x801F3884, type = "func", source = "AREA_INTERACT_CONFIRM macro" }
 Area_ConfirmInteract6 = { addr = 0x801F3908, type = "func", source = "AREA_INTERACT_CONFIRM macro" }
 g_AreaPlantActorSelections = { addr = 0x801F398C, type = "u8", size = 0xC, source = "Party actor appearance selection rows passed to Area_ClaimPartyActor in Plant." }
-g_AreaRoutePoints = { addr = 0x801F5C00, type = "u8", size = 0x34, source = "AreaLoad route data with seven six-byte trigger boxes at offset 8, including facing and event flag." }
+g_AreaRoutePoints = { addr = 0x801F5C00, type = "u8", size = 0x8, source = "AreaLoad route point bytes for Plant." }
+g_AreaPlantConveyorBoxes = { addr = 0x801F5C08, type = "FlaggedTriggerBox", size = 0x2A, source = "Seven conveyor trigger boxes with walk facing and reversal flag in Plant." }
 g_AreaPlantChoiceMessages = { addr = 0x801F5CD4, type = "u16", size = 0x4, source = "Message IDs indexed by g_UIMessageChoice in Plant." }
 g_AreaAnswerMessages = { addr = 0x801F5CD8, type = "u16", size = 0x4, source = "2 message IDs indexed by the choice before trigger records." }
+g_AreaPlantSwitchTriggers = { addr = 0x801F5CDC, type = "AreaSwitchTrigger", size = 0x24, source = "Nine conveyor-switch trigger cells, facings, and toggled event flags in Plant." }

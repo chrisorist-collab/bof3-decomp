@@ -6,17 +6,28 @@
 
 #include "overlays/area/worlds/world01.h"
 
-/* The first cell pair table: entry n's x at byte 2n and its y at 2n+1. */
-extern u8 D_801F3FB4[];
-/* The second cell pair table: entry n's x at byte n and its y at n+1. */
-extern u8 D_801F3FBC[];
+enum {
+    AREA044_PLATFORM_CELL_COUNT = 4,
+    AREA044_SWITCH_COUNT        = 4,
+};
 
-/* The trigger table: the cell pair, the facing and the SE id of each five-byte slot. */
-extern u8 D_801F3FC4[];
-extern u8 D_801F3FC5[];
-extern u8 D_801F3FC6[];
-extern u8 D_801F3FC7[];
-extern u8 D_801F3FC8[];
+/* Switch cell, required facing, toggled scene-event flag, and next scene-event mode for Momo's Tower platforms. */
+typedef struct Area044SwitchTrigger {
+    u8 x;
+    u8 y;
+    u8 facing;
+    u8 flag;
+    u8 scene_mode;
+} Area044SwitchTrigger;
+
+ASSERT_SIZE(Area044SwitchTrigger, 0x5);
+
+/* D_801F3FB4 */
+extern Cell2                g_AreaMomoTowerPlatform0Cells[AREA044_PLATFORM_CELL_COUNT];
+/* D_801F3FBC */
+extern Cell2                g_AreaMomoTowerPlatform1Cells[AREA044_PLATFORM_CELL_COUNT];
+/* D_801F3FC4 */
+extern Area044SwitchTrigger g_AreaMomoTowerSwitchTriggers[AREA044_SWITCH_COUNT];
 
 /* func_801F2DF4 */
 void Area_MomoTowerUpdatePlatformCells(void);

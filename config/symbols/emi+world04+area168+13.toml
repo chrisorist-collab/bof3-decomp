@@ -24,7 +24,7 @@ Area_MainHallCondLiftUpdate = { addr = 0x801F44B0, type = "func", source = "Disp
 Area_MainHallCondLiftPlace = { addr = 0x801F44F4, type = "func", source = "Places the lift like Area_MainHallCellLiftPlace; port routine as evidence" }
 Area_MainHallCondLiftWait = { addr = 0x801F4634, type = "func", source = "Waits for a scene mode bit, then changes the cells; port routine as evidence" }
 Area_AnswerTestKeyCard = { addr = 0x801F46F8, type = "func", source = "AREA168_TEST_KEY_CARD" }
-Area_MainHallAnswerInnOrPick = { addr = 0x801F4764, type = "func", source = "Handles Main Hall inn or choice pair dispatch via D_801F4F94/D_801F4F95." }
+Area_MainHallAnswerInnOrPick = { addr = 0x801F4764, type = "func", source = "Handles Main Hall inn or choice pair dispatch via g_MyriaMainHallAnswerArgs." }
 UI_MessageClearRequest = { addr = 0x801F4808, type = "func", source = "Clears the message request; when the menu selection is idle sets g_SceneEventMode to SCENE_EVENT_INN, g_SceneEventStep to 0 and g_SceneEventSelection to AREA_RESET_SELECTION." }
 Area_MainHallTestKeyCardA = { addr = 0x801F4848, type = "func", source = "AREA168_TEST_KEY_CARD" }
 Area_MainHallTestKeyCardB = { addr = 0x801F48B4, type = "func", source = "VITAL_ITEM_CARD_KEY_B check" }
@@ -32,8 +32,10 @@ Area_MainHallAnswerStartEvent3B = { addr = 0x801F4920, type = "func", source = "
 Area_StartEvent3BStepA = { addr = 0x801F4980, type = "func", source = "Clears the message request, then starts scene event 0x3B at step 0xA once the menu selection is idle." }
 Area_AnswerNavigatorExplain = { addr = 0x801F49D4, type = "func", source = "Answer callback: picks MSG_AREA168_NAVIGATOR_EXPLAIN or MSG_AREA168_NAVIGATOR_ALREADY_HAVE by the choice." }
 Area_MainHallRunEvent3B = { addr = 0x801F4A0C, type = "func", source = "Main Hall scene event 0x3B: warps to AREA_ID_MYRIA_STATION_WORKERS or scrolls route 0 and sets flag 145." }
-D_801F4B2D = { addr = 0x801F4B2D, type = "u8", alias = true, source = "D_801F4B2C+0x1" }
-D_801F4B2E = { addr = 0x801F4B2E, type = "u8", alias = true, source = "D_801F4B2C+0x2" }
+g_AreaMainHallBeamColors = { addr = 0x801F4B2C, type = "RGBU8", size = 0x3, source = "RGB beam line and ribbon color table for Myria Station Main Hall." }
+g_AreaMainHallBeamColorsG = { addr = 0x801F4B2D, type = "u8", alias = true, source = "g_AreaMainHallBeamColors[0].g" }
+g_AreaMainHallBeamColorsB = { addr = 0x801F4B2E, type = "u8", alias = true, source = "g_AreaMainHallBeamColors[0].b" }
+g_AreaMainHallBlockedCellsY = { addr = 0x801F4B30, type = "u8", size = 0x6, source = "Six cell Y coordinates blocked and unblocked at X=16 by the Main Hall laser beams." }
 g_AreaMainHallBeamModeHandlers = { addr = 0x801F4B38, type = "Callback", size = 0xC, source = "Mode dispatch table for the Main Hall laser beams." }
 g_AreaMainHallBeamSpans = { addr = 0x801F4B44, type = "LineEndpoints", size = 0x18, source = "Start and end coordinates for the 3 Main Hall laser beam segments." }
 g_MyriaMainHallCellLiftStepHandlers = { addr = 0x801F4B88, type = "Callback", size = 0x14, source = "Cell lift step callbacks dispatched in Area_MainHallCellLiftUpdate." }
@@ -48,5 +50,5 @@ g_MyriaMainHallSetupChains = { addr = 0x801F4F08, type = "u8", size = 0x20, sour
 g_MyriaMainHallSetupLists = { addr = 0x801F4F28, type = "u8*", size = 0x8, source = "AreaLoad.setup_lists for Myria Station Main Hall." }
 g_MyriaMainHallSteps = { addr = 0x801F4F30, type = "Callback", size = 0x20, source = "AreaLoad.steps for Myria Station Main Hall." }
 g_AreaLoad = { addr = 0x801F4F50, type = "AreaLoad", size = 0x44, source = "Area program header." }
-g_MyriaMainHallAnswerArgs = { addr = 0x801F4F94, type = "u8", size = 0x8, source = "Choice arg pairs in Area_MainHallAnswerInnOrPick." }
+g_MyriaMainHallAnswerArgs = { addr = 0x801F4F94, type = "ScriptSelectorSpec", size = 0x8, source = "Choice script selector specs in Area_MainHallAnswerInnOrPick." }
 g_MyriaMainHallAnswerArgsTail = { addr = 0x801F4F9C, type = "u8", size = 0x2, source = "Trailing 2-byte answer argument pair after g_MyriaMainHallAnswerArgs in Myria Main Hall." }

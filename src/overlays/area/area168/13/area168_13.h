@@ -31,32 +31,31 @@ typedef struct LineEndpoints {
 ASSERT_SIZE(LineEndpoints, 0x8);
 
 enum {
-    AREA_LIFT_COUNT      = 5,
-    AREA_COND_LIFT_BYTES = 804
+    AREA_LIFT_COUNT            = 5,
+    AREA_COND_LIFT_BYTES       = 804,
+    AREA168_BEAM_COLOR_COUNT   = 1,
+    AREA168_BLOCKED_CELL_COUNT = 6,
+    AREA168_ANSWER_COUNT       = 4,
 };
 
-/* The payload's data after the last function; the per-state handler tables
- * start at 0xC. */
-extern u8            D_801F4B2C[];
-/* The green and blue bytes of the line colour entry that starts at D_801F4B2C. */
-extern u8            D_801F4B2D[];
-extern u8            D_801F4B2E[];
-extern u8            D_801F4B30[];
-extern Callback      g_AreaMainHallBeamModeHandlers[];
+/* D_801F4B2C */
+extern RGBU8              g_AreaMainHallBeamColors[AREA168_BEAM_COLOR_COUNT];
+/* D_801F4B30 */
+extern u8                 g_AreaMainHallBlockedCellsY[AREA168_BLOCKED_CELL_COUNT];
+extern Callback           g_AreaMainHallBeamModeHandlers[];
 /* The line endpoint table the mode walks. */
-extern LineEndpoints g_AreaMainHallBeamSpans[];
-extern u16           g_MainHallLiftHeights[AREA_LIFT_COUNT + 1];
-extern s32           g_MainHallLiftGravities[AREA_LIFT_COUNT];
-extern u8            g_MainHallLiftCoords[AREA_LIFT_COUNT * 2 + 2];
-extern Callback      g_MyriaMainHallCellLiftStepHandlers[];
-extern Callback      g_MyriaMainHallPanelStepHandlers[];
+extern LineEndpoints      g_AreaMainHallBeamSpans[];
+extern u16                g_MainHallLiftHeights[AREA_LIFT_COUNT + 1];
+extern s32                g_MainHallLiftGravities[AREA_LIFT_COUNT];
+extern Cell2              g_MainHallLiftCoords[AREA_LIFT_COUNT + 1];
+extern Callback           g_MyriaMainHallCellLiftStepHandlers[];
+extern Callback           g_MyriaMainHallPanelStepHandlers[];
 /* The shadow spread multiplier this pass indexes by the step code. */
-extern volatile u8   g_MyriaMainHallPanelSlideDirections[];
-extern Callback      g_MyriaMainHallCondLiftStepHandlers[];
-extern u8            g_MainHallCondLifts[AREA_COND_LIFT_BYTES];
-/* The two step tables this pass indexes by the menu selection. */
-extern u8            g_MyriaMainHallAnswerArgs[];
-extern u8            D_801F4F95[];
+extern volatile u8        g_MyriaMainHallPanelSlideDirections[];
+extern Callback           g_MyriaMainHallCondLiftStepHandlers[];
+extern u8                 g_MainHallCondLifts[AREA_COND_LIFT_BYTES];
+/* D_801F4F94 */
+extern ScriptSelectorSpec g_MyriaMainHallAnswerArgs[AREA168_ANSWER_COUNT];
 
 /* The per-sprite-row screen scale of the quad's far edge: a signed byte a row. */
 enum {

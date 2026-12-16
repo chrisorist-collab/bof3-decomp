@@ -14,8 +14,8 @@ MATCH void Fishing_ShowLocation(void) {
 MATCH void Area_MainHallBeamBlock(void) {
     u8 i;
 
-    for (i = 0; i < 6; i++) {
-        Area_CellSetCode(16, D_801F4B30[i], 0x89);
+    for (i = 0; i < AREA168_BLOCKED_CELL_COUNT; i++) {
+        Area_CellSetCode(16, g_AreaMainHallBlockedCellsY[i], 0x89);
     }
     SELF(Actor)->header.mode = 1;
 }
@@ -49,8 +49,8 @@ MATCH void Area_MainHallBeamDraw(void) {
 MATCH void Area_MainHallBeamUnblock(void) {
     u8 i;
 
-    for (i = 0; i < 6; i++) {
-        Area_CellSetCode(16, D_801F4B30[i], 0);
+    for (i = 0; i < AREA168_BLOCKED_CELL_COUNT; i++) {
+        Area_CellSetCode(16, g_AreaMainHallBlockedCellsY[i], 0);
     }
     Actor_Clear();
 }
@@ -73,8 +73,8 @@ MATCH static void Area_MainHallDrawBeamSegment(s32* first, s32* second) {
     SetSemiTrans(line, 0);
     Camera_ProjectPoint(first, (DVECTOR*)&line->x0);
     Camera_ProjectPoint(second, (DVECTOR*)&line->x1);
-    setRGB0(line, D_801F4B2C[SELF(Actor)->vars[3] * 3], D_801F4B2D[SELF(Actor)->vars[3] * 3],
-            D_801F4B2E[SELF(Actor)->vars[3] * 3]);
+    setRGB0(line, g_AreaMainHallBeamColors[SELF(Actor)->vars[3]].r, g_AreaMainHallBeamColors[SELF(Actor)->vars[3]].g,
+            g_AreaMainHallBeamColors[SELF(Actor)->vars[3]].b);
     Area_CellAddPrim(SELF(Actor)->vel.x, SELF(Actor)->vel.y, 1, sizeof(LINE_F2));
     angle   = ratan2(line->y1 - line->y0, line->x1 - line->x0);
     size[0] = 64;
@@ -98,10 +98,11 @@ MATCH static void Area_MainHallDrawBeamRibbon(s16 x0, s16 y0, s16 radius0, u16 a
     PSX_SET_SEMI_TRANSPARENT(prim);
     setXY4(prim, x0, y0, x1, y1, x0 + FIXED_MUL(radius0, rcos(angle0)), y0 + FIXED_MUL(radius0, rsin(angle0)),
            x1 + FIXED_MUL(radius1, rcos(angle1 + ANGLE_180)), y1 + FIXED_MUL(radius1, rsin(angle1 + ANGLE_180)));
-    setRGB0(prim, D_801F4B2C[SELF(Actor)->vars[3] * 3], D_801F4B2D[SELF(Actor)->vars[3] * 3],
-            D_801F4B2E[SELF(Actor)->vars[3] * 3]);
-    setRGB1(prim, D_801F4B2C[(s16)(SELF(Actor)->vars[3] * 3)], D_801F4B2D[(s16)(SELF(Actor)->vars[3] * 3)],
-            D_801F4B2E[(s16)(SELF(Actor)->vars[3] * 3)]);
+    setRGB0(prim, g_AreaMainHallBeamColors[SELF(Actor)->vars[3]].r, g_AreaMainHallBeamColors[SELF(Actor)->vars[3]].g,
+            g_AreaMainHallBeamColors[SELF(Actor)->vars[3]].b);
+    setRGB1(prim, g_AreaMainHallBeamColors[(s16)SELF(Actor)->vars[3]].r,
+            g_AreaMainHallBeamColors[(s16)SELF(Actor)->vars[3]].g,
+            g_AreaMainHallBeamColors[(s16)SELF(Actor)->vars[3]].b);
     setRGB2(prim, 0, 0, 0);
     setRGB3(prim, 0, 0, 0);
     Area_CellAddPrim(SELF(Actor)->vel.x, SELF(Actor)->vel.y, 1, sizeof(POLY_G4));
@@ -128,16 +129,14 @@ MATCH void Area_MainHallCellLiftPlace(void) {
     Actor* cell;
     Actor* actor;
     s32    entry;
-    s32    pair;
     s16    screen_y;
     s32    height;
     work                          = SELF(Actor);
     entry                         = COORD_INT(work->pos.x);
-    pair                          = entry * 2;
     work->direction               = COORD_INT(work->pos.y) == 0;
     cell                          = SELF(Actor);
-    COORD_INT(cell->pos.x)        = g_MainHallLiftCoords[pair];
-    COORD_INT(cell->pos.y)        = g_MainHallLiftCoords[pair + 1];
+    COORD_INT(cell->pos.x)        = g_MainHallLiftCoords[entry].x;
+    COORD_INT(cell->pos.y)        = g_MainHallLiftCoords[entry].y;
     height                        = Area_HeightSample(cell->pos.x.fixed, cell->pos.y.fixed);
     COORD_INT(SELF(Actor)->pos.z) = -height / 2 - g_MainHallLiftHeights[entry];
     SELF(Actor)->gravity          = g_MainHallLiftGravities[entry];

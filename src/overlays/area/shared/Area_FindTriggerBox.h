@@ -21,6 +21,21 @@
                                                                                     \
     return 0xFF
 
+#define AREA_FIND_FLAGGED_TRIGGER_BOX_WHILE(member, boxes, count)                                     \
+    s32 i = 0;                                                                                        \
+    s32 x = g_Game.members[(member)].pos.x.fixed;                                                     \
+    s32 y = g_Game.members[(member)].pos.y.fixed;                                                     \
+                                                                                                      \
+    while (i < (count)) {                                                                             \
+        if (x >= ((boxes)[i].x0 << 16) && x <= ((boxes)[i].x1 << 16) && y >= ((boxes)[i].y0 << 16) && \
+            y <= ((boxes)[i].y1 << 16)) {                                                             \
+            return i & BYTE_MASK;                                                                     \
+        }                                                                                             \
+        i++;                                                                                          \
+    }                                                                                                 \
+                                                                                                      \
+    return 0xFF
+
 #define AREA_FIND_TRIGGER_BOX_DO(member, table, last)                                                      \
     s32 x;                                                                                                 \
     s32 y;                                                                                                 \

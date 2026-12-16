@@ -35,7 +35,7 @@ MATCH static s32 Area_TestEntryTrigger(s32 entry_x) {
 
 /* func_801F2D00 */
 MATCH static s32 Area_TestTriggerBoxes(u8 member) {
-    AREA_FIND_TRIGGER_BOX_WHILE(member, D_801F5C08, 7);
+    AREA_FIND_FLAGGED_TRIGGER_BOX_WHILE(member, g_AreaPlantConveyorBoxes, AREA049_CONVEYOR_BOX_COUNT);
 }
 
 /* func_801F2DCC */
@@ -89,8 +89,8 @@ MATCH void Area_PlantSyncConveyorWalk(void) {
                 SELF(PartyMember)->arg.count                = 0;
                 saved->param.vars |= (one << index);
                 g_AreaWalkFlags |= (one << index);
-                SELF(PartyMember)->facing = D_801F5C0C[bounds * 6];
-                if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F5C0D[bounds * 6]) != 0) {
+                SELF(PartyMember)->facing = g_AreaPlantConveyorBoxes[bounds].facing;
+                if (SYS_TestFlag(g_SaveData.scene_event_flags, g_AreaPlantConveyorBoxes[bounds].flag_id) != 0) {
                     SELF(PartyMember)->facing ^= 4;
                 }
                 Script_Request(SELF(PartyMember)->facing);
@@ -102,8 +102,8 @@ MATCH void Area_PlantSyncConveyorWalk(void) {
                     Area_ScrollUpdateWalk();
                 }
             } else {
-                type = D_801F5C08[bounds * 6 + 4];
-                if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F5C0D[bounds * 6]) != 0) {
+                type = g_AreaPlantConveyorBoxes[bounds].facing;
+                if (SYS_TestFlag(g_SaveData.scene_event_flags, g_AreaPlantConveyorBoxes[bounds].flag_id) != 0) {
                     type ^= 4;
                 }
                 if (SELF(PartyMember)->facing != type) {
@@ -133,26 +133,25 @@ MATCH void Area_PlantSyncConveyorWalk(void) {
 /* func_801F3194 */
 MATCH s32 Area_PlantToggleSwitch(s32 x, s32 y) {
     s32 i;
-    s32 off;
     u8* mode;
 
     i    = 0;
     x    = x & BYTE_MASK;
     y    = y & BYTE_MASK;
     mode = &g_Game.members[0].facing;
-    off  = 0;
-    for (; i < 9; i++, off += 4) {
-        if (x == D_801F5CDC[off] && y == D_801F5CDD[off] && D_801F5CDE[off] == *mode) {
+    for (; i < AREA049_SWITCH_COUNT; i++) {
+        if (x == g_AreaPlantSwitchTriggers[i].x && y == g_AreaPlantSwitchTriggers[i].y &&
+            g_AreaPlantSwitchTriggers[i].facing == *mode) {
             break;
         }
     }
-    if (i == 9) {
+    if (i == AREA049_SWITCH_COUNT) {
         return 0;
     }
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {
         return 0;
     }
-    SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F5CDF[i * 4]);
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, g_AreaPlantSwitchTriggers[i].flag);
     Scene_StartToggleLock(15);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
     return 1;
@@ -1049,9 +1048,18 @@ AreaDefRow g_AreaDefRows[1] = {
 };
 
 /* D_801F5C00 */
-u8 g_AreaRoutePoints[52] = {0, 0, 96, 0,  0,  0,  0, 0, 60, 32, 61, 50, 5, 2, 42, 20, 43, 30,
-                            1, 2, 11, 9,  28, 10, 7, 2, 7,  17, 8,  25, 1, 3, 2,  39, 3,  54,
-                            1, 3, 11, 59, 23, 60, 3, 2, 28, 45, 39, 46, 7, 3, 0,  0};
+u8 g_AreaRoutePoints[AREA049_ROUTE_BYTES] ALIGNED(4) = {0, 0, 96, 0, 0, 0, 0, 0};
+
+/* D_801F5C08 */
+FlaggedTriggerBox g_AreaPlantConveyorBoxes[AREA049_CONVEYOR_BOX_COUNT] ALIGNED(4) = {
+    {60, 32, 61, 50, 5, 2},
+    {42, 20, 43, 30, 1, 2},
+    {11, 9,  28, 10, 7, 2},
+    {7,  17, 8,  25, 1, 3},
+    {2,  39, 3,  54, 1, 3},
+    {11, 59, 23, 60, 3, 2},
+    {28, 45, 39, 46, 7, 3},
+};
 
 Callback g_AreaSteps[23] = {Area_AnswerPickMessageFlag59,
                             UI_MessageAnswerSetFromAnswerMessages,
@@ -1099,10 +1107,20 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F5CD4 */
-u16 g_AreaPlantChoiceMessages[2] = {179, 180};
+u16 g_AreaPlantChoiceMessages[AREA049_CHOICE_MSG_COUNT] = {179, 180};
 
 /* D_801F5CD8 */
-u16 g_AreaAnswerMessages[2] = {181, 182};
+u16 g_AreaAnswerMessages[AREA049_CHOICE_MSG_COUNT] = {181, 182};
 
-u8 D_801F5CDC[36] = {9, 61, 1,  2,  28, 58, 1,  2,  4, 37, 7,  2,  59, 52, 7,  2,  46, 23,
-                     7, 2,  27, 35, 1,  3,  31, 41, 7, 3,  33, 11, 1,  3,  73, 54, 1,  3};
+/* D_801F5CDC */
+AreaSwitchTrigger g_AreaPlantSwitchTriggers[AREA049_SWITCH_COUNT] ALIGNED(4) = {
+    {9,  61, 1, 2},
+    {28, 58, 1, 2},
+    {4,  37, 7, 2},
+    {59, 52, 7, 2},
+    {46, 23, 7, 2},
+    {27, 35, 1, 3},
+    {31, 41, 7, 3},
+    {33, 11, 1, 3},
+    {73, 54, 1, 3},
+};
