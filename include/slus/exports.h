@@ -225,22 +225,22 @@ extern Vec3S32 g_CameraOrbitOrigin;
 extern Vec3S32 g_CameraOrbitStep;
 /* D_8014820C */
 extern s16     g_ScriptScenarioId;
-FAKE_ALIAS_DECL(u8 D_80148356);
-FAKE_ALIAS_DECL(s16 D_80148358);
-FAKE_ALIAS_DECL(s16 D_8014835A);
-FAKE_ALIAS_DECL(u8 D_8014835C);
-FAKE_ALIAS_DECL(u8 D_8014835E);
+FAKE_ALIAS_DECL(u8 g_ShopSubPanelMode);
+FAKE_ALIAS_DECL(s16 g_MenuSubPanelX);
+FAKE_ALIAS_DECL(s16 g_MenuSubPanelY);
+FAKE_ALIAS_DECL(u8 g_ShopMasterListScroll);
+FAKE_ALIAS_DECL(u8 g_ShopMasterListFirst);
 FAKE_ALIAS_DECL(s16 g_MenuCommandPanelX);
 FAKE_ALIAS_DECL(s16 g_MenuCommandPanelY);
-FAKE_ALIAS_DECL(u8 D_801483C0);
-FAKE_ALIAS_DECL(s16 D_80148574);
-FAKE_ALIAS_DECL(u8 D_80148578);
-FAKE_ALIAS_DECL(u8 D_80148579);
+FAKE_ALIAS_DECL(u8 g_BattleMessagePanelActive);
+FAKE_ALIAS_DECL(s16 g_StartAbilityPanelX);
+FAKE_ALIAS_DECL(u8 g_StartAbilityMode);
+FAKE_ALIAS_DECL(u8 g_StartAbilityTabs);
 FAKE_ALIAS_DECL(u8 g_UIChoicePanelGroup);
 FAKE_ALIAS_DECL(u8 g_StartAbilityType);
 FAKE_ALIAS_DECL(u8 g_StartAbilityCursor);
 FAKE_ALIAS_DECL(u8 g_StartAbilityMark);
-FAKE_ALIAS_DECL(s16 D_80148580);
+FAKE_ALIAS_DECL(s16 g_StartAbilityListTabs);
 /* D_8014859F */
 FAKE_ALIAS_DECL(u8 g_BattleListCursor);
 /* D_801485BB */
@@ -250,9 +250,9 @@ FAKE_ALIAS_DECL(u8 g_BattleEquipSlot);
 /* D_801485C8 */
 FAKE_ALIAS_DECL(s16 g_BattleTargetCursorCol);
 FAKE_ALIAS_DECL(volatile u8 g_UICursorFrameActive);
-FAKE_ALIAS_DECL(volatile u16 D_801485E0);
-FAKE_ALIAS_DECL(volatile u16 D_801485E2);
-FAKE_ALIAS_DECL(volatile u8 D_8014862E);
+FAKE_ALIAS_DECL(volatile u16 g_UICursorFrameX);
+FAKE_ALIAS_DECL(volatile u16 g_UICursorFrameY);
+FAKE_ALIAS_DECL(volatile u8 g_BattleEquipChoiceCursor);
 /* D_8014864C */
 extern u8        g_UIPanelMode;
 /* D_80148650 */

@@ -339,7 +339,7 @@ MATCH u8 Battle_IsFirstEnemyName(u32 enemy_index) {
     slot_type   = g_BattleEnemyBattlers[enemy_index].enemy_id.byte.type;
     owner_index = 7;
     while (owner_index >= 0) {
-        if (D_8014833A[owner_index + 5].type == enemy_index + 3u) {
+        if (g_BattleOwners[owner_index + 5].type == enemy_index + 3u) {
             break;
         }
         owner_index -= 1;
@@ -356,7 +356,7 @@ MATCH u8 Battle_IsFirstEnemyName(u32 enemy_index) {
         if (ui_mode == 3u) {
             continue;
         }
-        ui_type = D_8014833A[scan_index + 5].type;
+        ui_type = g_BattleOwners[scan_index + 5].type;
         if (ENEMY_COMBATANT(ui_type).enemy_id.byte.type == slot_type) {
             return false;
         }

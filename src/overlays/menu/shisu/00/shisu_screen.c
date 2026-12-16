@@ -86,7 +86,7 @@ MATCH void Shisu_FadeOutWait(void) {
 
         g_MenuStep.sub_step      = 0;
         g_UIPanelTasks[1].active = 0;
-        *D_80148378              = 0;
+        *g_UIPanelTailBytes      = 0;
         g_UIPanelTasks[3].active = 0;
         *step += 1;
         return;

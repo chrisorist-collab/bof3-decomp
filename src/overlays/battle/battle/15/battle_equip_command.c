@@ -73,13 +73,13 @@ MATCH void Battle_SelectEquipSlot(void) {
     (void)stack_scratch;
     if (g_BattlePanelMode == 0) {
         g_UICursorFrameActive = 1;
-        D_801485E0            = D_801485BC + 6;
-        D_801485E2            = D_801485BE + (g_BattleEquipSlot * 13 + 0x57);
+        g_UICursorFrameX      = g_BattleEquipPanelX + 6;
+        g_UICursorFrameY      = g_BattleEquipPanelY + (g_BattleEquipSlot * 13 + 0x57);
     } else {
         g_UICursorFrameActive = 0;
     }
-    g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].text =
-        UI_MessageGetText(D_8014862E == 0 ? BATTLE_TEXT_CHOOSE_ITEM_EQUIP : BATTLE_TEXT_CHOOSE_ITEM_CHANGE);
+    g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].text = UI_MessageGetText(
+        g_BattleEquipChoiceCursor == 0 ? BATTLE_TEXT_CHOOSE_ITEM_EQUIP : BATTLE_TEXT_CHOOSE_ITEM_CHANGE);
     input   = &g_PadStates[0].pressed;
     trigger = INPUT_REPEATED(*input, (PADLup | PADLdown));
     held    = *input;
@@ -88,14 +88,14 @@ MATCH void Battle_SelectEquipSlot(void) {
         g_BattlePanelMode                = 1;
         g_BattleChoicePhase              = 3;
         g_BattleChoicePanel.items.active = 1;
-        D_80148594                       = 0;
+        g_BattleListPanelActive          = 0;
         g_UIPanelTasks[21].active        = 0;
         g_UIPanelTasks[4].active         = 1;
         g_UICursorFrameActive            = 0;
         g_Battle.ui_step                 = 1;
         g_Battle.ui_mode                 = 0;
-        g_UIPanelTasks[16].pos.vx        = D_80148598;
-        g_UIPanelTasks[16].pos.vy        = D_8014859A;
+        g_UIPanelTasks[16].pos.vx        = g_BattleListPanelX;
+        g_UIPanelTasks[16].pos.vy        = g_BattleListPanelY;
         return;
     }
     if ((held & PADRleft) != 0u) {
@@ -689,7 +689,7 @@ MATCH static void Battle_InitEquipChangePanel(void) {
     panel->v.selection.cursor   = 0;
     panel->v.selection.selected = GAME_NONE;
     panel->v.selection.member   = member->slot;
-    D_801485D8                  = &s_BattleEquipment[0];
+    g_BattleEquipPanelItems     = &s_BattleEquipment[0];
     panel->pos.vx               = -0xAA;
     panel->flags                = 1;
     panel->pos.vy               = 0x3F;
@@ -737,7 +737,7 @@ MATCH static void Battle_InitEquipUsePanel(void) {
     g_BattleEquipSlot                       = 0;
     g_UIPanelTasks[18].v.selection.selected = GAME_NONE;
     entry_index                             = member->slot;
-    D_801485D8                              = &s_BattleEquipment[0];
+    g_BattleEquipPanelItems                 = &s_BattleEquipment[0];
     g_UIPanelTasks[18].pos.vx               = -0xAA;
     g_UIPanelTasks[18].pos.vy               = 0x3F;
     g_UIPanelTasks[18].flags                = one;

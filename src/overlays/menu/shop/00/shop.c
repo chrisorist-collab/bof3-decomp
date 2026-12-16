@@ -176,12 +176,12 @@ MATCH void Shop_SelectBuyOrSell(void) {
         g_MenuPhaseState = 0;
     } else if (*pad & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        g_UIPanelTasks[0].state = 1;
-        D_8014837B              = 1;
-        D_80148357              = 1;
-        g_UICursorPanelActive   = 0;
-        D_80148600              = 0;
-        g_MenuSelectValue       = 5;
+        g_UIPanelTasks[0].state        = 1;
+        g_MenuCommandPanelState        = 1;
+        g_ShopSubPanelState            = 1;
+        g_UICursorPanelActive          = 0;
+        g_UISecondaryCursorFrameActive = 0;
+        g_MenuSelectValue              = 5;
         g_MenuPhaseSubStep += 3;
     }
 }
@@ -227,7 +227,7 @@ MATCH void Shop_BuyOpen(void) {
     g_UIPanelTasks[8].v.stock.dimmed        = 0;
     g_ShopStockIndex                        = 0;
     g_UIPanelTasks[8].v.stock.price_percent = g_ShopPricePercent;
-    D_80148470                              = g_ShopActiveStock;
+    g_ShopStockPanelItems                   = g_ShopActiveStock;
     step                                    = &g_MenuStep.state;
     (*step)++;
 }
@@ -264,7 +264,7 @@ MATCH void Shop_BuyChooseItem(void) {
         g_UIPanelTasks[21].active = 1;
         g_UIPanelTasks[21].pos.vx = (u16)g_UIPanelTasks[8].pos.vx + 4;
         g_UIPanelTasks[21].pos.vy = (u16)g_UIPanelTasks[8].pos.vy + g_ShopStockIndex * 0xD + 0xA;
-        D_80148644                = g_ShopActiveStock;
+        g_UICursorPanelItems      = g_ShopActiveStock;
     }
     input = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown));
     old   = g_ShopStockIndex;
@@ -330,16 +330,16 @@ MATCH void Shop_BuyChooseCount(void) {
     /* FAKE: retail holds the copied y in v0; the pin keeps its read ahead of the percent read. */
     FAKE_REG(u16, y, "v0");
 
-    panel         = &g_UIPanelTasks[9];
-    panel->active = 1;
-    D_80148475    = 7;
+    panel            = &g_UIPanelTasks[9];
+    panel->active    = 1;
+    g_ShopBuyPanelId = 7;
     /* FAKE: hides the base from cse so the slot-8 reads stay relative to it, as retail. */
     FAKE_OPAQUE(panel);
-    D_8014847F                       = g_ShopStockIndex;
+    g_ShopBuyItemIndex               = g_ShopStockIndex;
     value                            = panel[-1].pos.vx;
     g_UIPanelTasks[9].pos.vx         = value;
-    D_80148480                       = g_ShopItemCount;
-    D_80148494                       = g_ShopActiveStock;
+    g_ShopBuyItemCount               = g_ShopItemCount;
+    g_ShopBuyPanelItems              = g_ShopActiveStock;
     g_UIPanelTasks[9].mode           = 8;
     g_UIPanelTasks[8].v.stock.dimmed = 1;
     y                                = panel[-1].pos.vy;
@@ -930,38 +930,38 @@ MATCH void Shop_SellOnlyOpen(void) {
     g_UIPanelTasks[0].state = 2;
     *p                      = 1;
     p += sizeof(MenuPanelTask);
-    g_MenuHeaderPanelX    = 0x14;
+    g_MenuHeaderPanelX        = 0x14;
     /* FAKE: retail reads D_80148336 as s16. */
-    (LOH(D_80148336))     = -0x14;
-    g_ShopHeaderMessageId = 0;
-    D_80148355            = 7;
-    D_80148356            = 1;
-    D_80148357            = 2;
-    *p                    = 1;
+    (LOH(g_MenuHeaderPanelY)) = -0x14;
+    g_ShopHeaderMessageId     = 0;
+    g_ShopSubPanelId          = 7;
+    g_ShopSubPanelMode        = 1;
+    g_ShopSubPanelState       = 2;
+    *p                        = 1;
     p += 20 * sizeof(MenuPanelTask);
-    D_80148358          = 0x68;
-    D_8014835A          = -0x14;
+    g_MenuSubPanelX     = 0x68;
+    g_MenuSubPanelY     = -0x14;
     g_UICursorPanelId   = 7;
     g_UICursorPanelMode = 3;
     *p                  = 0;
-    D_80148430          = SCREEN_WIDTH;
-    D_80148432          = 0x3E;
+    g_ShopSellPanelX    = SCREEN_WIDTH;
+    g_ShopSellPanelY    = 0x3E;
     p -= 14 * sizeof(MenuPanelTask);
-    *p                 = 1;
-    D_8014842D         = 7;
-    D_8014842E         = 9;
-    D_8014842F         = 2;
-    D_80148436         = 0;
-    D_80148437         = 0;
-    D_80148438         = 0;
-    D_80148439         = 0xFF;
-    D_80148434         = 3;
-    D_80148435         = 0;
-    D_8014843C         = 0;
-    D_8014843E         = 0;
-    g_ShopHasEquipment = 0;
-    g_ShopSellOnlyMode = 1;
-    counter            = &g_MenuStep.sub_step;
+    *p                    = 1;
+    g_ShopSellPanelId     = 7;
+    g_ShopSellPanelMode   = 9;
+    g_ShopSellPanelState  = 2;
+    g_ShopSellItemGroup   = 0;
+    g_ShopSellItemFirst   = 0;
+    g_ShopSellItemCursor  = 0;
+    g_ShopSellDrawnCursor = 0xFF;
+    g_ShopSellItemType    = 3;
+    g_ShopSellItemDimmed  = 0;
+    g_ShopSellListTabs    = 0;
+    g_ShopSellListScroll  = 0;
+    g_ShopHasEquipment    = 0;
+    g_ShopSellOnlyMode    = 1;
+    counter               = &g_MenuStep.sub_step;
     *counter += 2;
     g_MenuStep.state = 0;
 }
@@ -1065,35 +1065,35 @@ MATCH static void Shop_InitMainPanels(void) {
     panel[3] = 2;
     panel[0] = 1;
     panel += sizeof(MenuPanelTask);
-    g_MenuHeaderPanelX    = 0x14;
+    g_MenuHeaderPanelX        = 0x14;
     /* FAKE: retail reads D_80148336 as s16. */
-    (LOH(D_80148336))     = -0x14;
-    g_ShopHeaderMessageId = 0;
-    panel[1]              = 7;
-    panel[2]              = 1;
-    panel[3]              = 2;
-    panel[0]              = 1;
+    (LOH(g_MenuHeaderPanelY)) = -0x14;
+    g_ShopHeaderMessageId     = 0;
+    panel[1]                  = 7;
+    panel[2]                  = 1;
+    panel[3]                  = 2;
+    panel[0]                  = 1;
     panel += sizeof(MenuPanelTask);
-    D_80148358          = 0xC6;
-    D_8014835A          = -0x14;
-    panel[1]            = 7;
-    panel[2]            = 2;
-    panel[3]            = 2;
-    panel[0]            = 1;
-    offset              = sizeof(MenuPanelTask);
-    panel               = panel + 19 * sizeof(MenuPanelTask);
-    g_MenuCommandPanelX = 0x66;
-    g_MenuCommandPanelY = -0x14;
-    D_80148382          = 3;
-    D_80148383          = 0xFF;
-    g_UICursorPanelId   = 7;
-    g_UICursorPanelMode = 3;
-    panel[0]            = 0;
-    D_80148601          = 7;
-    D_80148602          = 4;
-    panel[-offset]      = 0;
-    D_8014860A          = 0;
-    D_8014860B          = 1;
+    g_MenuSubPanelX               = 0xC6;
+    g_MenuSubPanelY               = -0x14;
+    panel[1]                      = 7;
+    panel[2]                      = 2;
+    panel[3]                      = 2;
+    panel[0]                      = 1;
+    offset                        = sizeof(MenuPanelTask);
+    panel                         = panel + 19 * sizeof(MenuPanelTask);
+    g_MenuCommandPanelX           = 0x66;
+    g_MenuCommandPanelY           = -0x14;
+    g_MenuCommandPanelParam       = 3;
+    g_ShopCommandSelected         = 0xFF;
+    g_UICursorPanelId             = 7;
+    g_UICursorPanelMode           = 3;
+    panel[0]                      = 0;
+    g_UISecondaryCursorFrameId    = 7;
+    g_UISecondaryCursorFrameMode  = 4;
+    panel[-offset]                = 0;
+    g_UISecondaryCursorFrameSize  = 0;
+    g_UISecondaryCursorFrameColor = 1;
 }
 
 /* Takes the item from the inventory and puts the worn one back in its place. */

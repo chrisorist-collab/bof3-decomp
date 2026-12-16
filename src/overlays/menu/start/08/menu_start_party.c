@@ -35,7 +35,7 @@ MATCH void Menu_OpenPartyScreen(void) {
     g_UIPanelTasks[18].panel                       = 6;
     g_UIPanelTasks[18].mode                        = MENU_START_MODE_COMMANDS;
     g_BattlePanelMode                              = 2;
-    D_801485B8                                     = 1;
+    g_StartSubPanelActive                          = 1;
     g_BattleEquipSlot                              = 7;
     g_UIPanelTasks[18].v.commands.selected         = 0xFF;
     g_UIPanelTasks[18].pos.vx                      = 0x70;
@@ -214,9 +214,9 @@ MATCH void Menu_UpdateFormation(void) {
         MenuPanelTask* closed;
 
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-        closed         = &g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME];
-        closed->active = 0;
-        D_80148600     = 0;
+        closed                         = &g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME];
+        closed->active                 = 0;
+        g_UISecondaryCursorFrameActive = 0;
         if (g_FormationPickColumn != 0x7F) {
             g_FormationPickColumn = 0x7F;
             g_FormationPickRow    = 0x7F;
@@ -656,7 +656,7 @@ MATCH static void Menu_OpenPartyChange(u16 buttons) {
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].state  = 2;
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vx = SCREEN_WIDTH;
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].pos.vy = 0x3B;
-    D_80148500                                       = g_PartyChangeReserveIds;
+    g_StartPartyListIds                              = g_PartyChangeReserveIds;
 
     for (i = 0; i < n; i++) {
         g_PartyChangeSlotFlags[i].active = 1;
@@ -764,10 +764,10 @@ MATCH static void Menu_StartCloseFormationPanels(void) {
     g_UIPanelTasks[MENU_START_PANEL_COMMANDS].active = 0;
     g_StartItemPanel.active                          = 0;
     g_UIPanelTasks[14].active                        = 0;
-    D_8014854C                                       = 0;
+    g_StartEquipPanelActive                          = 0;
     g_UIPanelTasks[16].active                        = 0;
     g_UIPanelTasks[17].active                        = 0;
-    D_801485B8                                       = 0;
+    g_StartSubPanelActive                            = 0;
 }
 
 /* func_801DB550 */

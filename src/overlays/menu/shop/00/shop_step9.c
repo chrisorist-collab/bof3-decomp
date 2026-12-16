@@ -195,38 +195,38 @@ MATCH static void Shop_InitStep9MainPanels(void) {
     u8* panel;
     s32 offset;
 
-    panel                   = (u8*)g_UIPanelTasks;
-    g_UIPanelTasks[0].panel = 7;
-    g_UIPanelTasks[0].mode  = 0;
-    g_UIPanelTasks[0].state = 2;
-    panel[0]                = 1;
-    g_MenuHeaderPanelX      = 0x14;
+    panel                     = (u8*)g_UIPanelTasks;
+    g_UIPanelTasks[0].panel   = 7;
+    g_UIPanelTasks[0].mode    = 0;
+    g_UIPanelTasks[0].state   = 2;
+    panel[0]                  = 1;
+    g_MenuHeaderPanelX        = 0x14;
     /* FAKE: retail reads D_80148336 as s16. */
-    (LOH(D_80148336))       = -0x14;
-    g_UICursorPanelMode     = 3;
-    g_ShopHeaderMessageId   = 0;
-    g_UICursorPanelId       = 7;
-    offset                  = 20 * sizeof(MenuPanelTask);
-    panel                   = panel + 21 * sizeof(MenuPanelTask);
-    panel[0]                = 0;
-    D_80148356              = 0xF;
-    D_80148360              = 0x7F;
-    D_80148358              = -0x64;
-    D_80148355              = 7;
-    D_80148357              = 2;
-    D_8014835F              = 0;
-    D_8014835E              = 0;
-    D_80148361              = 0;
-    D_8014835C              = 0;
-    D_8014835A              = 0x3E;
-    panel[-offset]          = 1;
+    (LOH(g_MenuHeaderPanelY)) = -0x14;
+    g_UICursorPanelMode       = 3;
+    g_ShopHeaderMessageId     = 0;
+    g_UICursorPanelId         = 7;
+    offset                    = 20 * sizeof(MenuPanelTask);
+    panel                     = panel + 21 * sizeof(MenuPanelTask);
+    panel[0]                  = 0;
+    g_ShopSubPanelMode        = 0xF;
+    g_ShopMasterListMark      = 0x7F;
+    g_MenuSubPanelX           = -0x64;
+    g_ShopSubPanelId          = 7;
+    g_ShopSubPanelState       = 2;
+    g_ShopMasterListCursor    = 0;
+    g_ShopMasterListFirst     = 0;
+    g_ShopMasterListSelected  = 0;
+    g_ShopMasterListScroll    = 0;
+    g_MenuSubPanelY           = 0x3E;
+    panel[-offset]            = 1;
 }
 
 /* File-local declarations: shop panel slot flags, type/count/source bytes and frame halfwords are not declared by this target's shop_00.h. */
 
 /* func_801E2724 */
 MATCH static void Shop_InitStep9DetailPanels(void) {
-    u8* flags = D_80148378;
+    u8* flags = g_UIPanelTailBytes;
 
     g_UIPanelTasks[2].panel     = 7;
     g_UIPanelTasks[2].mode      = 0x10;

@@ -154,7 +154,7 @@ MATCH void Menu_SkillInkSub2Step0(void) {
     g_UICursorPanelActive = 1;
     side                  = 1 - *toggle;
     g_UICursorPanelX      = g_MenuHeaderPanelX + (side << 5) + 0xDE;
-    g_UICursorPanelY      = D_80148336 + 5;
+    g_UICursorPanelY      = g_MenuHeaderPanelY + 5;
     if (*pad & (PADLright | PADLleft)) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
         *toggle ^= 1;
@@ -165,13 +165,13 @@ MATCH void Menu_SkillInkSub2Step0(void) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
             g_SkillInkMemberIndex = 0;
             Item_Remove(ITEM_CATEGORY_ITEM, ITEM_SKILL_INK, 1, 0);
-            two         = 2;
-            D_80148379  = 7;
-            D_8014837A  = 0xD;
-            D_8014837B  = two;
-            *D_80148378 = 1;
-            tbl         = g_SkillInkMemberIds[g_SkillInkMemberIndex];
-            D_8014839F  = two;
+            two                     = 2;
+            g_MenuCommandPanelId    = 7;
+            g_MenuCommandPanelMode  = 0xD;
+            g_MenuCommandPanelState = two;
+            *g_UIPanelTailBytes     = 1;
+            tbl                     = g_SkillInkMemberIds[g_SkillInkMemberIndex];
+            g_ShopSkillPanelState   = two;
             /* FAKE: the block steers regalloc */
             do {
                 count               = g_MenuPhaseState;
@@ -179,24 +179,24 @@ MATCH void Menu_SkillInkSub2Step0(void) {
             } while (0);
             /* FAKE: the block steers regalloc */
             do {
-                g_MenuCommandPanelY = 0x74;
-                D_8014839E          = 0xC;
-                ff                  = 0xFF;
-                D_8014839D          = 7;
-                D_8014839C          = 1;
-                D_80148382          = tbl;
+                g_MenuCommandPanelY     = 0x74;
+                g_ShopSkillPanelMode    = 0xC;
+                ff                      = 0xFF;
+                g_ShopSkillPanelId      = 7;
+                g_ShopSkillPanelActive  = 1;
+                g_MenuCommandPanelParam = tbl;
             } while (0);
             tbl2 = g_SkillInkMemberIds[g_SkillInkMemberIndex];
             /* FAKE: the block steers the tail block's scheduling. */
             do {
                 count++;
-                D_801483A8       = ff;
-                D_801483A0       = SCREEN_WIDTH;
-                D_801483A7       = 0;
-                D_801483A9       = 0;
-                D_801483A2       = 0x3E;
-                g_MenuPhaseState = count;
-                D_801483A6       = tbl2;
+                g_ShopSkillPanelMark   = ff;
+                g_ShopSkillPanelX      = SCREEN_WIDTH;
+                g_ShopSkillPanelCursor = 0;
+                g_ShopSkillPanelFlags  = 0;
+                g_ShopSkillPanelY      = 0x3E;
+                g_MenuPhaseState       = count;
+                g_ShopSkillPanelMember = tbl2;
             } while (0);
             return;
         }
@@ -375,9 +375,9 @@ MATCH void Menu_SkillInkSub2Step4(void) {
 
     g_ShopHeaderMessageId = *(s16*)&g_Abilities[g_SaveData.ability_stock[g_ShopSkillListCursor]].description;
     g_UICursorPanelActive = 1;
-    g_UICursorPanelX      = D_801483C4 + 7;
+    g_UICursorPanelX      = g_MenuListPanelX + 7;
     cursor_y              = ((g_ShopSkillListCursor - g_ShopSkillListFirst) * 0xD) + 0x1A;
-    g_UICursorPanelY      = cursor_y + D_801483C6;
+    g_UICursorPanelY      = cursor_y + g_MenuListPanelY;
     pad                   = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown | PADL1 | PADR1));
     old                   = g_ShopSkillListCursor;
 /* Steps cursor and page-scroll state for the 128-entry Skill Ink note list. */
@@ -387,14 +387,14 @@ MATCH void Menu_SkillInkSub2Step4(void) {
             g_ShopSkillListCursor -= 1;                                 \
         }                                                               \
         if ((u8)g_ShopSkillListCursor < (u8)g_ShopSkillListFirst) {     \
-            D_801483CD = 0xF0;                                          \
+            g_ShopSkillListScroll = 0xF0;                               \
         }                                                               \
     } else if (pad & PADLdown) {                                        \
         if (old < 0x7FU) {                                              \
             g_ShopSkillListCursor += 1;                                 \
         }                                                               \
         if ((s32)g_ShopSkillListCursor >= (g_ShopSkillListFirst + 9)) { \
-            D_801483CD = 0x10;                                          \
+            g_ShopSkillListScroll = 0x10;                               \
         }                                                               \
     } else if (pad & PADL1) {                                           \
         scroll = g_ShopSkillListFirst & BYTE_MASK;                      \
@@ -431,11 +431,11 @@ MATCH void Menu_SkillInkSub2Step4(void) {
     if (old != *cursor_ptr) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
-    if (D_801483CD == 0) {
+    if (g_ShopSkillListScroll == 0) {
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
-            item_ptr =
-                (u8*)&g_SaveData.characters[D_801483A6] + DECOMP_OFFSETOF(Character, abilities.skill) + D_801483A7;
-            slot = g_SaveData.ability_stock[*cursor_ptr];
+            item_ptr = (u8*)&g_SaveData.characters[g_ShopSkillPanelMember] +
+                       DECOMP_OFFSETOF(Character, abilities.skill) + g_ShopSkillPanelCursor;
+            slot     = g_SaveData.ability_stock[*cursor_ptr];
             if ((slot != 0) || (*item_ptr != 0)) {
                 swapped                               = *item_ptr;
                 *item_ptr                             = slot;
@@ -553,16 +553,16 @@ MATCH void Menu_SkillInkSub3Step2(void) {
     desc                  = (u16*)&g_Abilities[g_SaveData.ability_stock[g_ShopSkillListCursor]].description;
     g_ShopHeaderMessageId = *desc;
     g_UICursorPanelActive = 1;
-    g_UICursorPanelX      = D_801483C4;
+    g_UICursorPanelX      = g_MenuListPanelX;
     cursor_y              = ((g_ShopSkillListCursor - g_ShopSkillListFirst) * 0xD) + 0x1A;
-    g_UICursorPanelY      = cursor_y + D_801483C6;
+    g_UICursorPanelY      = cursor_y + g_MenuListPanelY;
     pad                   = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown | PADL1 | PADR1));
     old                   = g_ShopSkillListCursor;
     MENU_SKILL_INK_LIST_SCROLL();
     if (old != g_UIPanelTasks[4].v.skills.cursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
-    if (D_801483CD == 0) {
+    if (g_ShopSkillListScroll == 0) {
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
             if (g_UIPanelTasks[4].v.skills.mark == GAME_NONE) {
                 if (g_SaveData.ability_stock[g_UIPanelTasks[4].v.skills.cursor] != 0) {
@@ -584,7 +584,7 @@ MATCH void Menu_SkillInkSub3Step2(void) {
         if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             if (g_UIPanelTasks[4].v.skills.mark == GAME_NONE) {
-                D_801483EF = GAME_NONE;
+                g_ShopSortSelected = GAME_NONE;
                 g_MenuStep.state -= 1;
                 return;
             }

@@ -85,8 +85,8 @@ MATCH void Menu_BateSelectEquipSlot(void) {
     s32 category;
 
     g_UIPanelTasks[4].active = 1;
-    g_UIPanelTasks[4].pos.vx = D_80148358 + 6;
-    g_UIPanelTasks[4].pos.vy = (u16)(D_8014835A + (g_UIPanelTasks[1].v.selection.cursor * 13 + 0x57));
+    g_UIPanelTasks[4].pos.vx = g_MenuSubPanelX + 6;
+    g_UIPanelTasks[4].pos.vy = (u16)(g_MenuSubPanelY + (g_UIPanelTasks[1].v.selection.cursor * 13 + 0x57));
     pressed = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & INPUT_DIRECTIONAL) & (PADLup | PADLdown);
     g_UIPanelTasks[1].v.selection.selected = GAME_NONE;
     g_UIPanelTasks[1].flags                = 1;
@@ -102,12 +102,12 @@ MATCH void Menu_BateSelectEquipSlot(void) {
         item     = &g_SaveData.characters[7].equip.armor;
         category = 2;
     }
-    D_80148388 = Item_GetDescription(category, *item);
-    D_801483AC = 0xDC;
+    g_BateDescriptionMessageId = Item_GetDescription(category, *item);
+    g_BatePromptMessageId      = 0xDC;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x03));
         step                                   = &g_MenuStep.state;
-        g_UIPanelTasks[0].v.vars[3]            = D_8014833A->type;
+        g_UIPanelTasks[0].v.vars[3]            = g_BattleOwners->type;
         g_UIPanelTasks[1].v.selection.selected = g_UIPanelTasks[1].v.selection.cursor;
         (*step)++;
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {

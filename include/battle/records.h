@@ -469,7 +469,7 @@ ASSERT_PSX_SIZE(BattleOwner, 0x24);
 
 /* The mode byte of each 0x24-byte owner record; the type byte sits at +0x07. */
 FAKE_ALIAS_DECL(BattlePanel g_BattlePanels[MENU_PANEL_COUNT]);
-FAKE_ALIAS_DECL(BattleOwner D_8014833A[MENU_PANEL_COUNT]);
+FAKE_ALIAS_DECL(BattleOwner g_BattleOwners[MENU_PANEL_COUNT]);
 
 /* The damage/status word: `damage_flags` of the enemy row, `damage_flags` of the
  * player row. Bit 6 marks a marked damage target; bit 7 runs the popup digits

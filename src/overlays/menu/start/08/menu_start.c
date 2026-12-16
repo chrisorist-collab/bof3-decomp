@@ -406,20 +406,20 @@ MATCH static void Menu_StartOpenCharacterPanels(void) {
     panel->active            = 1;
     panel++;
     panel->mode            = MENU_START_MODE_CAMP_ICONS;
-    D_80148454             = 0x10;
-    D_80148456             = 0x10;
+    g_StartPlayTimePanelX  = 0x10;
+    g_StartPlayTimePanelY  = 0x10;
     panel->panel           = 6;
     panel->state           = 0;
     panel->active          = 1;
     panel->pos.vx          = 104;
     panel->pos.vy          = 42;
-    D_8014849A             = 4;
+    g_StartTitlePanelMode  = 4;
     panel->v.pick.cursor   = 0;
     panel->v.pick.prev     = 0;
     panel->v.pick.disabled = 0;
     panel->u.addr.cells[0] = 0;
-    D_80148499             = 6;
-    D_8014849B             = 0;
+    g_StartTitlePanelId    = 6;
+    g_StartTitlePanelState = 0;
     panel++;
     panel->active          = 1;
     panel->pos.vx          = 115;
@@ -710,15 +710,15 @@ MATCH static void Menu_StartOpenEquipmentPanel(void) {
     g_UIPanelTasks[15].v.member.order = g_PartyCursor;
     panel->active                     = 1;
     /* D_80148574 stays an address symbol: a g_UIPanelTasks[16] view changes the code. */
-    D_80148574                        = -100;
+    g_StartAbilityPanelX              = -100;
     g_UIPanelTasks[16].pos.vy         = 120;
     g_UIPanelTasks[17].mode           = 8;
     g_UIPanelTasks[16].v.member.order = g_PartyCursor;
     g_UIPanelTasks[17].panel          = 6;
-    D_80148597                        = 2;
+    g_StartNextExpPanelState          = 2;
     panel++;
     panel->active                     = 1;
-    D_80148598                        = -100;
+    g_BattleListPanelX                = -100;
     g_UIPanelTasks[17].pos.vy         = 168;
     g_UIPanelTasks[17].v.member.order = g_PartyCursor;
 }

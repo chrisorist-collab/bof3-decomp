@@ -497,36 +497,132 @@ g_AreaDrawFlags = { addr = 0x8014832E, type = "u8", size = 0x1, source = "Flags 
 g_UIPanelTasks = { addr = 0x80148330, type = "MenuPanelTask", size = 0x318, source = "The menu panel tasks." }
 g_BattlePanels = { addr = 0x80148332, type = "BattlePanel", size = 0x318, alias = true, field = "g_UIPanelTasks[0].mode", source = "BattlePanel array view shifted +2 bytes into g_UIPanelTasks." }
 g_MenuHeaderPanelX = { addr = 0x80148334, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[0].pos.vx", source = "X coordinate of menu panel slot 0 (shop header bar / shisu cursor)." }
+g_MenuHeaderPanelY = { addr = 0x80148336, type = "u16", size = 0x2, alias = true, field = "g_UIPanelTasks[0].pos.vy", source = "Scalar alias of g_UIPanelTasks[0].pos.vy (D_80148336)." }
+g_BattleOwners = { addr = 0x8014833A, type = "BattleOwner", alias = true, field = "g_UIPanelTasks[0].v.vars[2]", source = "BattleOwner array view into g_UIPanelTasks (D_8014833A)." }
 g_ShopHeaderMessageId = { addr = 0x80148340, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[0].u.message.id", source = "Header message ID of shop panel slot 0." }
+g_ShopSubPanelId = { addr = 0x80148355, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[1].panel", source = "Scalar alias of g_UIPanelTasks[1].panel (D_80148355)." }
+g_ShopSubPanelMode = { addr = 0x80148356, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[1].mode", source = "Scalar alias of g_UIPanelTasks[1].mode (D_80148356)." }
+g_ShopSubPanelState = { addr = 0x80148357, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[1].state", source = "Scalar alias of g_UIPanelTasks[1].state (D_80148357)." }
+g_MenuSubPanelX = { addr = 0x80148358, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[1].pos.vx", source = "Scalar alias of g_UIPanelTasks[1].pos.vx (D_80148358)." }
+g_MenuSubPanelY = { addr = 0x8014835A, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[1].pos.vy", source = "Scalar alias of g_UIPanelTasks[1].pos.vy (D_8014835A)." }
+g_ShopMasterListScroll = { addr = 0x8014835C, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[1].v.vars[0]", source = "Scalar alias of g_UIPanelTasks[1].v.vars[0] (D_8014835C)." }
+g_ShopMasterListFirst = { addr = 0x8014835E, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[1].v.vars[2]", source = "Scalar alias of g_UIPanelTasks[1].v.vars[2] (D_8014835E)." }
+g_ShopMasterListCursor = { addr = 0x8014835F, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[1].v.vars[3]", source = "Scalar alias of g_UIPanelTasks[1].v.vars[3] (D_8014835F)." }
+g_ShopMasterListMark = { addr = 0x80148360, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[1].v.vars[4]", source = "Scalar alias of g_UIPanelTasks[1].v.vars[4] (D_80148360)." }
+g_ShopMasterListSelected = { addr = 0x80148361, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[1].flags", source = "Scalar alias of g_UIPanelTasks[1].flags (D_80148361)." }
 g_ShisuHeaderMessageId = { addr = 0x80148364, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[1].u.message.id", source = "Header message ID of shisu panel slot 1." }
+g_UIPanelTailBytes = { addr = 0x80148378, type = "u8", size = 0x2A8, alias = true, field = "g_UIPanelTasks[2]", source = "Byte view of g_UIPanelTasks[2..] tail (D_80148378)." }
+g_MenuCommandPanelId = { addr = 0x80148379, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[2].panel", source = "Scalar alias of g_UIPanelTasks[2].panel (D_80148379)." }
+g_MenuCommandPanelMode = { addr = 0x8014837A, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[2].mode", source = "Scalar alias of g_UIPanelTasks[2].mode (D_8014837A)." }
+g_MenuCommandPanelState = { addr = 0x8014837B, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[2].state", source = "Scalar alias of g_UIPanelTasks[2].state (D_8014837B)." }
 g_MenuCommandPanelX = { addr = 0x8014837C, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[2].pos.vx", source = "X coordinate of the command panel (slot 2)." }
 g_MenuCommandPanelY = { addr = 0x8014837E, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[2].pos.vy", source = "Y coordinate of the command panel (slot 2)." }
+g_MenuCommandPanelParam = { addr = 0x80148382, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[2].v.vars[2]", source = "Scalar alias of g_UIPanelTasks[2].v.vars[2] (D_80148382)." }
+g_ShopCommandSelected = { addr = 0x80148383, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[2].v.vars[3]", source = "Scalar alias of g_UIPanelTasks[2].v.vars[3] (D_80148383)." }
+g_BateDescriptionMessageId = { addr = 0x80148388, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[2].u.message.id", source = "Scalar alias of g_UIPanelTasks[2].u.message.id (D_80148388)." }
+g_ShopSkillPanelActive = { addr = 0x8014839C, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[3].active", source = "Scalar alias of g_UIPanelTasks[3].active (D_8014839C)." }
+g_ShopSkillPanelId = { addr = 0x8014839D, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[3].panel", source = "Scalar alias of g_UIPanelTasks[3].panel (D_8014839D)." }
+g_ShopSkillPanelMode = { addr = 0x8014839E, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[3].mode", source = "Scalar alias of g_UIPanelTasks[3].mode (D_8014839E)." }
+g_ShopSkillPanelState = { addr = 0x8014839F, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[3].state", source = "Scalar alias of g_UIPanelTasks[3].state (D_8014839F)." }
+g_ShopSkillPanelX = { addr = 0x801483A0, type = "u16", size = 0x2, alias = true, field = "g_UIPanelTasks[3].pos.vx", source = "Scalar alias of g_UIPanelTasks[3].pos.vx (D_801483A0)." }
+g_ShopSkillPanelY = { addr = 0x801483A2, type = "u16", size = 0x2, alias = true, field = "g_UIPanelTasks[3].pos.vy", source = "Scalar alias of g_UIPanelTasks[3].pos.vy (D_801483A2)." }
+g_ShopSkillPanelMember = { addr = 0x801483A6, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[3].v.vars[2]", source = "Scalar alias of g_UIPanelTasks[3].v.vars[2] (D_801483A6)." }
+g_ShopSkillPanelCursor = { addr = 0x801483A7, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[3].v.vars[3]", source = "Scalar alias of g_UIPanelTasks[3].v.vars[3] (D_801483A7)." }
+g_ShopSkillPanelMark = { addr = 0x801483A8, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[3].v.vars[4]", source = "Scalar alias of g_UIPanelTasks[3].v.vars[4] (D_801483A8)." }
+g_ShopSkillPanelFlags = { addr = 0x801483A9, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[3].flags", source = "Scalar alias of g_UIPanelTasks[3].flags (D_801483A9)." }
+g_BatePromptMessageId = { addr = 0x801483AC, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[3].u.message.id", source = "Scalar alias of g_UIPanelTasks[3].u.message.id (D_801483AC)." }
+g_BattleMessagePanelActive = { addr = 0x801483C0, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[4].active", source = "Scalar alias of g_UIPanelTasks[4].active (D_801483C0)." }
 g_BattleMessageState = { addr = 0x801483C3, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[4].state", source = "State of the battle message window." }
+g_MenuListPanelX = { addr = 0x801483C4, type = "u16", size = 0x2, alias = true, field = "g_UIPanelTasks[4].pos.vx", source = "Scalar alias of g_UIPanelTasks[4].pos.vx (D_801483C4)." }
+g_MenuListPanelY = { addr = 0x801483C6, type = "u16", size = 0x2, alias = true, field = "g_UIPanelTasks[4].pos.vy", source = "Scalar alias of g_UIPanelTasks[4].pos.vy (D_801483C6)." }
 g_ShopSkillListFirst = { addr = 0x801483CA, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[4].v.vars[2]", source = "First visible row index of the shop Skill Ink list (slot 4)." }
 g_ShopSkillListCursor = { addr = 0x801483CB, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[4].v.vars[3]", source = "Cursor row index of the shop Skill Ink list (slot 4)." }
+g_ShopSkillListScroll = { addr = 0x801483CD, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[4].flags", source = "Scalar alias of g_UIPanelTasks[4].flags (D_801483CD)." }
+g_ShopSortSelected = { addr = 0x801483EF, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[5].v.vars[3]", source = "Scalar alias of g_UIPanelTasks[5].v.vars[3] (D_801483EF)." }
+g_ShopSellPanelId = { addr = 0x8014842D, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[7].panel", source = "Scalar alias of g_UIPanelTasks[7].panel (D_8014842D)." }
+g_ShopSellPanelMode = { addr = 0x8014842E, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[7].mode", source = "Scalar alias of g_UIPanelTasks[7].mode (D_8014842E)." }
+g_ShopSellPanelState = { addr = 0x8014842F, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[7].state", source = "Scalar alias of g_UIPanelTasks[7].state (D_8014842F)." }
+g_ShopSellPanelX = { addr = 0x80148430, type = "u16", size = 0x2, alias = true, field = "g_UIPanelTasks[7].pos.vx", source = "Scalar alias of g_UIPanelTasks[7].pos.vx (D_80148430)." }
+g_ShopSellPanelY = { addr = 0x80148432, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[7].pos.vy", source = "Scalar alias of g_UIPanelTasks[7].pos.vy (D_80148432)." }
+g_ShopSellItemType = { addr = 0x80148434, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[7].v.vars[0]", source = "Scalar alias of g_UIPanelTasks[7].v.vars[0] (D_80148434)." }
+g_ShopSellItemDimmed = { addr = 0x80148435, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[7].v.vars[1]", source = "Scalar alias of g_UIPanelTasks[7].v.vars[1] (D_80148435)." }
+g_ShopSellItemGroup = { addr = 0x80148436, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[7].v.vars[2]", source = "Scalar alias of g_UIPanelTasks[7].v.vars[2] (D_80148436)." }
+g_ShopSellItemFirst = { addr = 0x80148437, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[7].v.vars[3]", source = "Scalar alias of g_UIPanelTasks[7].v.vars[3] (D_80148437)." }
+g_ShopSellItemCursor = { addr = 0x80148438, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[7].v.vars[4]", source = "Scalar alias of g_UIPanelTasks[7].v.vars[4] (D_80148438)." }
+g_ShopSellDrawnCursor = { addr = 0x80148439, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[7].flags", source = "Scalar alias of g_UIPanelTasks[7].flags (D_80148439)." }
+g_ShopSellListTabs = { addr = 0x8014843C, type = "u16", size = 0x2, alias = true, field = "g_UIPanelTasks[7].u.list.tabs", source = "Scalar alias of g_UIPanelTasks[7].u.list.tabs (D_8014843C)." }
+g_ShopSellListScroll = { addr = 0x8014843E, type = "u16", size = 0x2, alias = true, field = "g_UIPanelTasks[7].u.list.scroll", source = "Scalar alias of g_UIPanelTasks[7].u.list.scroll (D_8014843E)." }
+g_StartPlayTimePanelX = { addr = 0x80148454, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[8].pos.vx", source = "Scalar alias of g_UIPanelTasks[8].pos.vx (D_80148454)." }
+g_StartPlayTimePanelY = { addr = 0x80148456, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[8].pos.vy", source = "Scalar alias of g_UIPanelTasks[8].pos.vy (D_80148456)." }
+g_ShopStockPanelItems = { addr = 0x80148470, type = "u8*", size = 0x4, alias = true, field = "g_UIPanelTasks[8].item_table", source = "Scalar alias of g_UIPanelTasks[8].item_table (D_80148470)." }
+g_ShopBuyPanelId = { addr = 0x80148475, type = "s8", size = 0x1, alias = true, field = "g_UIPanelTasks[9].panel", source = "Scalar alias of g_UIPanelTasks[9].panel (D_80148475)." }
+g_ShopBuyItemIndex = { addr = 0x8014847F, type = "s8", size = 0x1, alias = true, field = "g_UIPanelTasks[9].v.vars[3]", source = "Scalar alias of g_UIPanelTasks[9].v.vars[3] (D_8014847F)." }
+g_ShopBuyItemCount = { addr = 0x80148480, type = "s8", size = 0x1, alias = true, field = "g_UIPanelTasks[9].v.vars[4]", source = "Scalar alias of g_UIPanelTasks[9].v.vars[4] (D_80148480)." }
+g_ShopBuyPanelItems = { addr = 0x80148494, type = "u8*", size = 0x4, alias = true, field = "g_UIPanelTasks[9].item_table", source = "Scalar alias of g_UIPanelTasks[9].item_table (D_80148494)." }
+g_StartTitlePanelId = { addr = 0x80148499, type = "s8", size = 0x1, alias = true, field = "g_UIPanelTasks[10].panel", source = "Scalar alias of g_UIPanelTasks[10].panel (D_80148499)." }
+g_StartTitlePanelMode = { addr = 0x8014849A, type = "s8", size = 0x1, alias = true, field = "g_UIPanelTasks[10].mode", source = "Scalar alias of g_UIPanelTasks[10].mode (D_8014849A)." }
+g_StartTitlePanelState = { addr = 0x8014849B, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[10].state", source = "Scalar alias of g_UIPanelTasks[10].state (D_8014849B)." }
+g_StartDescriptionPanelX = { addr = 0x801484C0, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[11].pos.vx", source = "Scalar alias of g_UIPanelTasks[11].pos.vx (D_801484C0)." }
+g_StartDescriptionPanelY = { addr = 0x801484C2, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[11].pos.vy", source = "Scalar alias of g_UIPanelTasks[11].pos.vy (D_801484C2)." }
 g_StartDescriptionMessageId = { addr = 0x801484CC, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[11].u.message.id", source = "Description message ID of Start menu panel slot 11." }
+g_StartCommandPanelX = { addr = 0x801484E4, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[12].pos.vx", source = "Scalar alias of g_UIPanelTasks[12].pos.vx (D_801484E4)." }
+g_StartCommandPanelY = { addr = 0x801484E6, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[12].pos.vy", source = "Scalar alias of g_UIPanelTasks[12].pos.vy (D_801484E6)." }
+g_StartCommandRow = { addr = 0x801484EA, type = "s8", size = 0x1, alias = true, field = "g_UIPanelTasks[12].v.vars[2]", source = "Scalar alias of g_UIPanelTasks[12].v.vars[2] (D_801484EA)." }
+g_StartCommandSelected = { addr = 0x801484EB, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[12].v.vars[3]", source = "Scalar alias of g_UIPanelTasks[12].v.vars[3] (D_801484EB)." }
+g_StartPartyListIds = { addr = 0x80148500, type = "u8*", size = 0x4, alias = true, field = "g_UIPanelTasks[12].item_table", source = "Scalar alias of g_UIPanelTasks[12].item_table (D_80148500)." }
 g_StartItemPanel = { addr = 0x80148504, type = "MenuChoicePanel", size = 0x24, alias = true, field = "g_UIPanelTasks[13]", source = "Start menu item choice list panel (slot 13)." }
+g_StartItemPanelX = { addr = 0x80148508, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[13].pos.vx", source = "Scalar alias of g_UIPanelTasks[13].pos.vx (D_80148508)." }
+g_StartItemGroup = { addr = 0x8014850E, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[13].v.vars[2]", source = "Scalar alias of g_UIPanelTasks[13].v.vars[2] (D_8014850E)." }
+g_StartItemCursor = { addr = 0x80148510, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[13].v.vars[4]", source = "Scalar alias of g_UIPanelTasks[13].v.vars[4] (D_80148510)." }
+g_StartEquipCompareItems = { addr = 0x80148524, type = "u8*", size = 0x4, alias = true, field = "g_UIPanelTasks[13].item_table", source = "Scalar alias of g_UIPanelTasks[13].item_table (D_80148524)." }
 g_StartEquipListFirst = { addr = 0x80148532, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[14].v.vars[2]", source = "First visible row index of the Start menu equip list (slot 14)." }
 g_StartEquipListCursor = { addr = 0x80148533, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[14].v.vars[3]", source = "Cursor row index of the Start menu equip list (slot 14)." }
+g_StartEquipPanelActive = { addr = 0x8014854C, type = "s8", size = 0x1, alias = true, field = "g_UIPanelTasks[15].active", source = "Scalar alias of g_UIPanelTasks[15].active (D_8014854C)." }
 g_BattleChoicePanel = { addr = 0x80148570, type = "BattleChoicePanel", size = 0x24, alias = true, field = "g_UIPanelTasks[16]", source = "The battle choice panel." }
 g_BattleChoicePhase = { addr = 0x80148573, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[16].state", source = "Phase of the battle choice panel." }
+g_StartAbilityPanelX = { addr = 0x80148574, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[16].pos.vx", source = "Scalar alias of g_UIPanelTasks[16].pos.vx (D_80148574)." }
+g_StartAbilityPanelY = { addr = 0x80148576, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[16].pos.vy", source = "Scalar alias of g_UIPanelTasks[16].pos.vy (D_80148576)." }
+g_StartAbilityMode = { addr = 0x80148578, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[16].v.vars[0]", source = "Scalar alias of g_UIPanelTasks[16].v.vars[0] (D_80148578)." }
+g_StartAbilityTabs = { addr = 0x80148579, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[16].v.vars[1]", source = "Scalar alias of g_UIPanelTasks[16].v.vars[1] (D_80148579)." }
 g_UIChoicePanelGroup = { addr = 0x8014857A, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[16].v.vars[2]", source = "Active group or member index of UI choice panel slot 16." }
 g_StartAbilityType = { addr = 0x8014857B, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[16].v.vars[3]", source = "Ability category index in Start menu Skills panel (slot 16)." }
 g_StartAbilityCursor = { addr = 0x8014857C, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[16].v.vars[4]", source = "Cursor index in Start menu Skills panel (slot 16)." }
 g_StartAbilityMark = { addr = 0x8014857D, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[16].flags", source = "Marked-slot flags in Start menu Skills panel (slot 16)." }
+g_StartAbilityListTabs = { addr = 0x80148580, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[16].u.message.id", source = "Scalar alias of g_UIPanelTasks[16].u.message.id (D_80148580)." }
+g_BattleListPanelActive = { addr = 0x80148594, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[17].active", source = "Scalar alias of g_UIPanelTasks[17].active (D_80148594)." }
+g_StartNextExpPanelState = { addr = 0x80148597, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[17].state", source = "Scalar alias of g_UIPanelTasks[17].state (D_80148597)." }
+g_BattleListPanelX = { addr = 0x80148598, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[17].pos.vx", source = "Scalar alias of g_UIPanelTasks[17].pos.vx (D_80148598)." }
+g_BattleListPanelY = { addr = 0x8014859A, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[17].pos.vy", source = "Scalar alias of g_UIPanelTasks[17].pos.vy (D_8014859A)." }
 g_BattleListCursor = { addr = 0x8014859F, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[17].v.vars[3]", source = "Cursor row of the battle list." }
+g_StartSubPanelActive = { addr = 0x801485B8, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[18].active", source = "Scalar alias of g_UIPanelTasks[18].active (D_801485B8)." }
+g_StartSortPanelId = { addr = 0x801485B9, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[18].panel", source = "Scalar alias of g_UIPanelTasks[18].panel (D_801485B9)." }
+g_StartSortPanelMode = { addr = 0x801485BA, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[18].mode", source = "Scalar alias of g_UIPanelTasks[18].mode (D_801485BA)." }
 g_BattlePanelMode = { addr = 0x801485BB, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[18].state", source = "Current battle panel mode." }
+g_BattleEquipPanelX = { addr = 0x801485BC, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[18].pos.vx", source = "Scalar alias of g_UIPanelTasks[18].pos.vx (D_801485BC)." }
+g_BattleEquipPanelY = { addr = 0x801485BE, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[18].pos.vy", source = "Scalar alias of g_UIPanelTasks[18].pos.vy (D_801485BE)." }
 g_BattleEquipSlot = { addr = 0x801485C2, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[18].v.vars[2]", source = "Selected equipment slot of the battle item panel, 0..5." }
 g_BattleTargetCursorCol = { addr = 0x801485C8, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[18].u.message.id", source = "Target cursor column of the battle." }
 g_BattleGeneRowBase = { addr = 0x801485CA, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[18].u.battle.row_base", source = "Scroll row base of the battle gene list (slot 18)." }
+g_BattleEquipPanelItems = { addr = 0x801485D8, type = "u8*", size = 0x4, alias = true, field = "g_UIPanelTasks[18].item_table", source = "Scalar alias of g_UIPanelTasks[18].item_table (D_801485D8)." }
 g_UICursorFrameActive = { addr = 0x801485DC, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[19].active", source = "Active flag of the UI cursor frame panel (slot 19)." }
+g_UICursorFrameX = { addr = 0x801485E0, type = "u16", size = 0x2, alias = true, field = "g_UIPanelTasks[19].pos.vx", source = "Scalar alias of g_UIPanelTasks[19].pos.vx (D_801485E0)." }
+g_UICursorFrameY = { addr = 0x801485E2, type = "u16", size = 0x2, alias = true, field = "g_UIPanelTasks[19].pos.vy", source = "Scalar alias of g_UIPanelTasks[19].pos.vy (D_801485E2)." }
+g_UICursorFrameColor = { addr = 0x801485E7, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[19].v.vars[3]", source = "Scalar alias of g_UIPanelTasks[19].v.vars[3] (D_801485E7)." }
 g_BattleGeneComboCursor = { addr = 0x801485EC, type = "u16", size = 0x2, alias = true, field = "g_UIPanelTasks[19].u.battle.cursor", source = "Selected cursor index in the battle gene combo panel (slot 19)." }
 g_BattleGeneComboRowBase = { addr = 0x801485EE, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[19].u.battle.row_base", source = "Scroll row base of the battle gene combo panel (slot 19)." }
+g_UISecondaryCursorFrameActive = { addr = 0x80148600, type = "s8", size = 0x1, alias = true, field = "g_UIPanelTasks[20].active", source = "Scalar alias of g_UIPanelTasks[20].active (D_80148600)." }
+g_UISecondaryCursorFrameId = { addr = 0x80148601, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[20].panel", source = "Scalar alias of g_UIPanelTasks[20].panel (D_80148601)." }
+g_UISecondaryCursorFrameMode = { addr = 0x80148602, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[20].mode", source = "Scalar alias of g_UIPanelTasks[20].mode (D_80148602)." }
+g_UISecondaryCursorFrameSize = { addr = 0x8014860A, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[20].v.vars[2]", source = "Scalar alias of g_UIPanelTasks[20].v.vars[2] (D_8014860A)." }
+g_UISecondaryCursorFrameColor = { addr = 0x8014860B, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[20].v.vars[3]", source = "Scalar alias of g_UIPanelTasks[20].v.vars[3] (D_8014860B)." }
 g_UICursorPanelActive = { addr = 0x80148624, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[21].active", source = "Active flag of the pointing-hand cursor panel (slot 21)." }
 g_UICursorPanelId = { addr = 0x80148625, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[21].panel", source = "Panel handler ID of the pointing-hand cursor panel (slot 21)." }
 g_UICursorPanelMode = { addr = 0x80148626, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[21].mode", source = "Mode of the pointing-hand cursor panel (slot 21)." }
+g_UICursorPanelState = { addr = 0x80148627, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[21].state", source = "Scalar alias of g_UIPanelTasks[21].state (D_80148627)." }
 g_UICursorPanelX = { addr = 0x80148628, type = "s16", size = 0x2, alias = true, field = "g_UIPanelTasks[21].pos.vx", source = "X coordinate of the pointing-hand cursor panel (slot 21)." }
 g_UICursorPanelY = { addr = 0x8014862A, type = "u16", size = 0x2, alias = true, field = "g_UIPanelTasks[21].pos.vy", source = "Y coordinate of the pointing-hand cursor panel (slot 21)." }
+g_BattleEquipChoiceCursor = { addr = 0x8014862E, type = "u8", size = 0x1, alias = true, field = "g_UIPanelTasks[21].v.vars[2]", source = "Scalar alias of g_UIPanelTasks[21].v.vars[2] (D_8014862E)." }
+g_UICursorPanelItems = { addr = 0x80148644, type = "u8*", size = 0x4, alias = true, field = "g_UIPanelTasks[21].item_table", source = "Scalar alias of g_UIPanelTasks[21].item_table (D_80148644)." }
 g_UIPanelCurrent = { addr = 0x80148648, type = "MenuPanelTask*", size = 0x4, source = "The current menu panel." }
 g_UIPanelMode = { addr = 0x8014864C, type = "u8", size = 0x1, source = "Mode of the menu panel tasks." }
 g_MenuStep = { addr = 0x80148650, type = "MenuPhase", size = 0x3, source = "The menu step record: step, sub-step and state bytes that the menu, shop and start overlays dispatch on." }

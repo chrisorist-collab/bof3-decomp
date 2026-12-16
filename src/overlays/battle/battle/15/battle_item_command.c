@@ -52,8 +52,8 @@ MATCH static void Battle_SelectItem(void) {
     g_Game.members[slot].u.turn.damage_flags.volatile_value &= 0xBFFFu;
     if (g_BattleChoicePanel.items.state == 0u) {
         g_UICursorFrameActive = 1u;
-        D_801485E0            = (g_UIPanelTasks[16].pos.vx + 7);
-        D_801485E2            = (g_UIPanelTasks[16].pos.vy +
+        g_UICursorFrameX      = (g_UIPanelTasks[16].pos.vx + 7);
+        g_UICursorFrameY      = (g_UIPanelTasks[16].pos.vy +
                                  ((g_UIPanelTasks[16].v.items.cursor - g_UIPanelTasks[16].v.items.first) * 0xD + 0x1A));
     }
     panel   = &g_BattleChoicePanel.items;
@@ -127,8 +127,8 @@ MATCH static void Battle_SelectItem(void) {
         g_UICursorPanelActive        = 1u;
         g_UIPanelTasks[21].v.vars[3] = 0xFFu;
         g_Battle.ui_step             = 6u;
-        D_8014862E                   = 0u;
-        D_801483C0                   = 0u;
+        g_BattleEquipChoiceCursor    = 0u;
+        g_BattleMessagePanelActive   = 0u;
         g_UICursorPanelX             = (g_UIPanelTasks[16].pos.vx + 0x20);
         g_UICursorPanelY             = (g_UIPanelTasks[16].pos.vy - 0x16);
         return;

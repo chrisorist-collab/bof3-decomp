@@ -18,10 +18,8 @@
 #define BATE_TRAINING_FORMAT_SIZE     4
 #define BATE_STATE_PAD_BYTES          3
 
-FAKE_ALIAS_DECL(u8 D_8014835F);
-FAKE_ALIAS_DECL(u8 D_80148361);
-FAKE_ALIAS_DECL(s16 D_80148388);
-FAKE_ALIAS_DECL(s16 D_801483AC);
+FAKE_ALIAS_DECL(s16 g_BateDescriptionMessageId);
+FAKE_ALIAS_DECL(s16 g_BatePromptMessageId);
 FAKE_ALIAS_DECL(u8 g_MenuSelectValue);
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)

@@ -294,7 +294,7 @@ Battle_GeneLeftListQuit = { addr = 0x800A5244, type = "func", source = "slot 6 o
 Battle_UpdateGeneGrid = { addr = 0x800A52C4, type = "func", source = "dispatches D_800B4D00 by ui_mode; slot 4 of the gene step table" }
 Battle_GeneGridBegin = { addr = 0x800A5300, type = "func", source = "slot 0 of D_800B4D00, the gene step 4 mode table" }
 Battle_GeneGridPick = { addr = 0x800A5330, type = "func", source = "slot 1 of D_800B4D00, the gene step 4 mode table" }
-Battle_StartAbilityPose = { addr = 0x800A581C, type = "func", source = "Step 2 of the ability panel step table D_800B4D00: plays common SE 4, sets D_80148627 to 2 and BATTLER_ACTION_ABILITY_ALT_POSE on the active row, and advances ui_state." }
+Battle_StartAbilityPose = { addr = 0x800A581C, type = "func", source = "Step 2 of the ability panel step table D_800B4D00: plays common SE 4, sets g_UICursorPanelState to 2 and BATTLER_ACTION_ABILITY_ALT_POSE on the active row, and advances ui_state." }
 Battle_GeneGridQuit = { addr = 0x800A5874, type = "func", source = "slot 3 of D_800B4D00, the gene step 4 mode table" }
 Battle_GeneGridEnd = { addr = 0x800A58F4, type = "func", source = "slot 4 of D_800B4D00, the gene step 4 mode table" }
 Battle_UpdateGeneRightList = { addr = 0x800A59AC, type = "func", source = "dispatches D_800B4D14 by ui_mode; slot 5 of the gene step table" }

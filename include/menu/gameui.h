@@ -332,22 +332,22 @@ extern u8           g_AreaDrawActorCount;
 extern u8           g_AreaGridActorCount;
 /* D_8014832E */
 extern u8           g_AreaDrawFlags;
-FAKE_ALIAS_DECL(u8 D_80148357);
-FAKE_ALIAS_DECL(u8 D_80148379);
-FAKE_ALIAS_DECL(u8 D_8014837A);
-FAKE_ALIAS_DECL(u8 D_8014839D);
-FAKE_ALIAS_DECL(u8 D_8014839E);
-FAKE_ALIAS_DECL(u16 D_801483A0);
-FAKE_ALIAS_DECL(u16 D_801483A2);
-FAKE_ALIAS_DECL(u8 D_801483A6);
-FAKE_ALIAS_DECL(u8 D_801483A8);
-FAKE_ALIAS_DECL(u8 D_801483A9);
+FAKE_ALIAS_DECL(u8 g_ShopSubPanelState);
+FAKE_ALIAS_DECL(u8 g_MenuCommandPanelId);
+FAKE_ALIAS_DECL(u8 g_MenuCommandPanelMode);
+FAKE_ALIAS_DECL(u8 g_ShopSkillPanelId);
+FAKE_ALIAS_DECL(u8 g_ShopSkillPanelMode);
+FAKE_ALIAS_DECL(u16 g_ShopSkillPanelX);
+FAKE_ALIAS_DECL(u16 g_ShopSkillPanelY);
+FAKE_ALIAS_DECL(u8 g_ShopSkillPanelMember);
+FAKE_ALIAS_DECL(u8 g_ShopSkillPanelMark);
+FAKE_ALIAS_DECL(u8 g_ShopSkillPanelFlags);
 /* D_801483C3 */
 FAKE_ALIAS_DECL(volatile u8 g_BattleMessageState);
-FAKE_ALIAS_DECL(u16 D_801483C4);
-FAKE_ALIAS_DECL(u16 D_801483C6);
+FAKE_ALIAS_DECL(u16 g_MenuListPanelX);
+FAKE_ALIAS_DECL(u16 g_MenuListPanelY);
 FAKE_ALIAS_DECL(u8 g_ShopSkillListFirst);
-FAKE_ALIAS_DECL(u8 D_801483CD);
+FAKE_ALIAS_DECL(u8 g_ShopSkillListScroll);
 /* The SPU has 24 voices; the sound system has 7 SEP/VAB slots. */
 #define SND_VOICE_COUNT 24
 #define SND_SLOT_COUNT  7

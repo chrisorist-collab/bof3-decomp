@@ -276,26 +276,25 @@ ASSERT_SIZE(NameEntryLabels, 0x14);
 
 FAKE_ALIAS_DECL(u16 g_SaveInputMasks[START_FAKE_ALIAS_SLOTS]);
 
-FAKE_ALIAS_DECL(u8 D_8014849B);
-FAKE_ALIAS_DECL(s16 D_801484C0);
-FAKE_ALIAS_DECL(s16 D_801484C2);
-FAKE_ALIAS_DECL(s16 D_801484E4);
-FAKE_ALIAS_DECL(s16 D_801484E6);
-FAKE_ALIAS_DECL(u8 D_801484EB);
+FAKE_ALIAS_DECL(u8 g_StartTitlePanelState);
+FAKE_ALIAS_DECL(s16 g_StartDescriptionPanelX);
+FAKE_ALIAS_DECL(s16 g_StartDescriptionPanelY);
+FAKE_ALIAS_DECL(s16 g_StartCommandPanelX);
+FAKE_ALIAS_DECL(s16 g_StartCommandPanelY);
+FAKE_ALIAS_DECL(u8 g_StartCommandSelected);
 /* The start-menu panel: slot 13 of g_UIPanelTasks (0x80148504), the shared choice-list view. */
-FAKE_ALIAS_DECL(u8* D_80148500);
+FAKE_ALIAS_DECL(u8* g_StartPartyListIds);
 extern u8 g_NameEntryGrid[NAME_ENTRY_PAGE_COUNT][NAME_ENTRY_GRID_ROWS]
                          [NAME_ENTRY_GRID_COLS]; /* name entry grid: pages of 8 rows by 12 cells */
-FAKE_ALIAS_DECL(s16 D_80148508);                 /* signed scalar view of the panel's x */
-FAKE_ALIAS_DECL(u8 D_8014850E);                  /* the panel's group */
-FAKE_ALIAS_DECL(u8 D_80148510);                  /* the panel's group cursor */
-extern s8 D_80148511;                            /* signed scalar view of the panel's drawn cursor */
-FAKE_ALIAS_DECL(u8* D_80148524);
-FAKE_ALIAS_DECL(s8 D_8014854C);
+FAKE_ALIAS_DECL(s16 g_StartItemPanelX);          /* signed scalar view of the panel's x */
+FAKE_ALIAS_DECL(u8 g_StartItemGroup);            /* the panel's group */
+FAKE_ALIAS_DECL(u8 g_StartItemCursor);           /* the panel's group cursor */
+FAKE_ALIAS_DECL(u8* g_StartEquipCompareItems);
+FAKE_ALIAS_DECL(s8 g_StartEquipPanelActive);
 /* D_80148570: the battle choice panel record, also the skill-order work area. */
 #define START_SKILL_PANEL_BYTES ((u8*)&g_BattleChoicePanel)
-FAKE_ALIAS_DECL(s16 D_80148576);
-FAKE_ALIAS_DECL(u8 D_801485E7);
+FAKE_ALIAS_DECL(s16 g_StartAbilityPanelY);
+FAKE_ALIAS_DECL(u8 g_UICursorFrameColor);
 /* Slots 11 to 21 of g_UIPanelTasks under a symbol of their own: the start menu steps through them from one pointer; a g_UIPanelTasks view would share the base of the slot stores. */
 FAKE_ALIAS_DECL(MenuPanelTask g_StartPanels[START_PANEL_SLOT_COUNT]);
 FAKE_ALIAS_DECL(u8 g_StartSkillWindow[START_SKILL_WINDOW_BYTES]);

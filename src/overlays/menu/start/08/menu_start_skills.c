@@ -133,9 +133,9 @@ MATCH void Menu_SkillOrderPickMember(void) {
     g_UICursorPanelActive = 0;
     if (message_state == 0) {
         window[3 * sizeof(MenuPanelTask) - DECOMP_OFFSETOF(MenuPanelTask, v)] = 1;
-        D_801485E7                                                            = 1;
-        g_UIPanelTasks[19].pos.vx                                             = D_801483C4;
-        g_UIPanelTasks[19].pos.vy = D_801483C6 + g_UIChoicePanelGroup * 0x36;
+        g_UICursorFrameColor                                                  = 1;
+        g_UIPanelTasks[19].pos.vx                                             = g_MenuListPanelX;
+        g_UIPanelTasks[19].pos.vy = g_MenuListPanelY + g_UIChoicePanelGroup * 0x36;
     } else {
         window[3 * sizeof(MenuPanelTask) - DECOMP_OFFSETOF(MenuPanelTask, v)] = 0;
     }
@@ -214,9 +214,9 @@ MATCH void Menu_SkillsChooseAbility(void) {
     panel = &g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME];
     if (g_BattleMessageState == 0) {
         panel->active             = 1;
-        D_801485E7                = 0;
-        g_UIPanelTasks[19].pos.vx = D_801483C4;
-        g_UIPanelTasks[19].pos.vy = D_801483C6 + g_UIChoicePanelGroup * 54;
+        g_UICursorFrameColor      = 0;
+        g_UIPanelTasks[19].pos.vx = g_MenuListPanelX;
+        g_UIPanelTasks[19].pos.vy = g_MenuListPanelY + g_UIChoicePanelGroup * 54;
     } else {
         panel->active = 0;
     }
@@ -226,8 +226,8 @@ MATCH void Menu_SkillsChooseAbility(void) {
     g_StartDescriptionMessageId = g_Abilities[ability_id].description;
     if (g_BattleChoicePhase == 0) {
         g_UICursorPanelActive = 1;
-        g_UICursorPanelX      = D_80148574 + 7;
-        g_UICursorPanelY      = D_80148576 + (g_StartAbilityCursor * 13 + 26);
+        g_UICursorPanelX      = g_StartAbilityPanelX + 7;
+        g_UICursorPanelY      = g_StartAbilityPanelY + (g_StartAbilityCursor * 13 + 26);
     } else {
         g_UICursorPanelActive = 0;
     }
@@ -482,8 +482,8 @@ MATCH void Menu_SkillsSortChooseCategory(void) {
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].active              = 1;
     frame->pos.vx                                               = g_UIPanelTasks[4].pos.vx;
     frame->pos.vy            = g_UIPanelTasks[4].pos.vy + g_UIPanelTasks[16].v.abilities.member * 0x36;
-    g_UICursorPanelX         = D_80148574 + 0x2A;
-    g_UICursorPanelY         = D_80148576 + 7;
+    g_UICursorPanelX         = g_StartAbilityPanelX + 0x2A;
+    g_UICursorPanelY         = g_StartAbilityPanelY + 7;
     list                     = &g_UIPanelTasks[16];
     pad                      = INPUT_GetRepeatedButtons(g_PadStates[0].pressed & INPUT_DIRECTIONAL);
     g_UIPanelTasks[16].flags = 0xFF;
@@ -519,10 +519,10 @@ MATCH void Menu_SkillsSortChooseCategory(void) {
     g_PartyCursor = list->v.abilities.member;
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-        frame         = &g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME];
-        frame->active = 0;
-        D_801485B9    = 6;
-        D_801485BA    = 0xF;
+        frame                = &g_UIPanelTasks[MENU_START_PANEL_CURSOR_FRAME];
+        frame->active        = 0;
+        g_StartSortPanelId   = 6;
+        g_StartSortPanelMode = 0xF;
         /* Stepping the pointer keeps panel 18 relative to panel 19 (sb -36). */
         frame -= 1;
         frame->active                          = 1;
@@ -854,40 +854,40 @@ MATCH void Menu_SkillsOpenPanels(void) {
     Menu_StartInitDescriptionPanel(panel);
     panel++;
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].pos.vx       = 20;
-    D_801484C2                                                = -0x14;
+    g_StartDescriptionPanelY                                  = -0x14;
     g_UIPanelTasks[MENU_START_PANEL_DESCRIPTION].u.message.id = 0;
     panel->panel                                              = 6;
     panel->mode                                               = MENU_START_MODE_COMMANDS;
     panel->state                                              = 2;
     panel->active                                             = 1;
     panel += 4;
-    D_801484E6          = -0x14;
-    D_801484E4          = 0x40;
-    D_801484EA          = 2;
-    D_801484EB          = 0xFF;
-    panel->panel        = 6;
-    panel->mode         = MENU_START_MODE_ABILITIES;
-    g_BattleChoicePhase = 2;
-    panel->active       = 1;
+    g_StartCommandPanelY   = -0x14;
+    g_StartCommandPanelX   = 0x40;
+    g_StartCommandRow      = 2;
+    g_StartCommandSelected = 0xFF;
+    panel->panel           = 6;
+    panel->mode            = MENU_START_MODE_ABILITIES;
+    g_BattleChoicePhase    = 2;
+    panel->active          = 1;
     panel += 3;
     /* the slide x and the skill-order cells keep their own symbols: retail schedules each store separately */
-    D_80148574           = 0x140;
-    D_80148576           = 0x3E;
-    panel->mode          = MENU_START_MODE_CURSOR_FRAME;
-    g_StartAbilityType   = 0;
-    g_UIChoicePanelGroup = 0;
-    g_StartAbilityCursor = 0xFF;
-    g_StartAbilityMark   = 0xFF;
-    D_80148578           = 0;
-    D_80148579           = 0;
-    D_80148580           = 0;
-    panel->panel         = 6;
-    panel->active        = 0;
-    panel->v.frame.size  = 1;
-    panel->v.frame.color = 1;
-    g_UICursorPanelId    = 6;
-    g_UICursorPanelMode  = 0xE;
-    D_80148627           = 0;
+    g_StartAbilityPanelX   = 0x140;
+    g_StartAbilityPanelY   = 0x3E;
+    panel->mode            = MENU_START_MODE_CURSOR_FRAME;
+    g_StartAbilityType     = 0;
+    g_UIChoicePanelGroup   = 0;
+    g_StartAbilityCursor   = 0xFF;
+    g_StartAbilityMark     = 0xFF;
+    g_StartAbilityMode     = 0;
+    g_StartAbilityTabs     = 0;
+    g_StartAbilityListTabs = 0;
+    panel->panel           = 6;
+    panel->active          = 0;
+    panel->v.frame.size    = 1;
+    panel->v.frame.color   = 1;
+    g_UICursorPanelId      = 6;
+    g_UICursorPanelMode    = 0xE;
+    g_UICursorPanelState   = 0;
     panel += 2;
     panel->active = 0;
 }
@@ -1048,8 +1048,8 @@ MATCH static void Menu_SkillsListOpenPanel(void) {
 MATCH static void Menu_SkillsClosePanels(void) {
     g_StartItemPanel.active   = 0;
     g_UIPanelTasks[14].active = 0;
-    D_8014854C                = 0;
+    g_StartEquipPanelActive   = 0;
     g_UIPanelTasks[16].active = 0;
     g_UIPanelTasks[17].active = 0;
-    D_801485B8                = 0;
+    g_StartSubPanelActive     = 0;
 }

@@ -69,8 +69,9 @@ MATCH static void Battle_ChooseAbility(void) {
     pressed               = g_PadStates[0].pressed;
     sel                   = (BattleAbilityPanel*)(phase - DECOMP_OFFSETOF(BattleAbilityPanel, state));
     g_UICursorFrameActive = 1u;
-    D_801485E0            = g_UIPanelTasks[16].pos.vx + 7u;
-    D_801485E2 = g_UIPanelTasks[16].pos.vy + ((g_UIPanelTasks[16].v.abilities.cursor - sel->first_row) * 13 + 0x1A);
+    g_UICursorFrameX      = g_UIPanelTasks[16].pos.vx + 7u;
+    g_UICursorFrameY =
+        g_UIPanelTasks[16].pos.vy + ((g_UIPanelTasks[16].v.abilities.cursor - sel->first_row) * 13 + 0x1A);
     /* FAKE: keep the button mask in the call's delay slot, after the position stores. */
     FAKE_OPAQUE(pressed);
     trigger = INPUT_REPEATED(pressed, INPUT_DIRECTIONAL | PADL1 | PADR1);

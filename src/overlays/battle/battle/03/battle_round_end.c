@@ -967,7 +967,7 @@ MATCH void Battle_WaitVoiceSlots(void) {
     if (g_Battle.outcome.result != 0) {
         g_UIPanelTasks[1].active  = 0;
         g_UIPanelTasks[4].active  = 0;
-        D_80148378[0]             = 0;
+        g_UIPanelTailBytes[0]     = 0;
         g_UIPanelTasks[12].active = 0;
         g_UIPanelTasks[11].active = 0;
         g_UIPanelTasks[10].active = 0;
