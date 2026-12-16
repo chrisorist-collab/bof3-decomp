@@ -1414,18 +1414,14 @@ SpriteRunPart s_BattlePanelSelectedMarker[BATTLE_PANEL_MARKER_PART_COUNT] = {
     {0, 0, 49            },
     {0, 0, SPRITE_RUN_END},
 };
-static u8     s_gap_800B6DD2_0                                              = 0x00;
-static u8     s_gap_800B6DD2_1                                              = 0x00;
 /* D_800B6DD4 */
-SpriteRunPart s_BattlePanelUnselectedMarker[BATTLE_PANEL_MARKER_PART_COUNT] = {
+SpriteRunPart s_BattlePanelUnselectedMarker[BATTLE_PANEL_MARKER_PART_COUNT] ALIGNED(4) = {
     {0, 0, 48            },
     {0, 0, SPRITE_RUN_END},
 };
-static u8     s_gap_800B6DDA_0                                         = 0x00;
-static u8     s_gap_800B6DDA_1                                         = 0x00;
 /* Panel value glyph run passed to UI_SpriteDrawRun by Battle_DrawEquipCompareWindow. */
 /* D_800B6DDC */
-SpriteRunPart s_BattlePanelValueRun[BATTLE_PANEL_VALUE_RUN_PART_COUNT] = {
+SpriteRunPart s_BattlePanelValueRun[BATTLE_PANEL_VALUE_RUN_PART_COUNT] ALIGNED(4) = {
     {0,  0, 11            },
     {1,  0, 12            },
     {4,  0, 1             },
@@ -1441,17 +1437,15 @@ SpriteRunPart s_BattlePanelValueRun[BATTLE_PANEL_VALUE_RUN_PART_COUNT] = {
     {15, 0, 3             },
     {0,  0, SPRITE_RUN_END},
 };
-static u8 s_gap_800B6E06_0                                                      = 0x00;
-static u8 s_gap_800B6E06_1                                                      = 0x00;
 /* D_800B6E08 */
-Callback  g_BattlePanelModeHandlers[BATTLE_PANEL_MODE_COUNT]                    = {UI_CursorDrawPanel,
-                                                                                   Battle_DrawInventoryPanel,
-                                                                                   Battle_UpdateAbilityListPanel,
-                                                                                   Battle_UpdateEquipComparePanel,
-                                                                                   Battle_UpdateEquipChoicePanel,
-                                                                                   Battle_RunUseEquipPanel};
+Callback g_BattlePanelModeHandlers[BATTLE_PANEL_MODE_COUNT] ALIGNED(4)         = {UI_CursorDrawPanel,
+                                                                                  Battle_DrawInventoryPanel,
+                                                                                  Battle_UpdateAbilityListPanel,
+                                                                                  Battle_UpdateEquipComparePanel,
+                                                                                  Battle_UpdateEquipChoicePanel,
+                                                                                  Battle_RunUseEquipPanel};
 /* D_800B6E20 */
-Callback  g_BattleInventoryPanelStepHandlers[BATTLE_INVENTORY_PANEL_STEP_COUNT] = {
+Callback g_BattleInventoryPanelStepHandlers[BATTLE_INVENTORY_PANEL_STEP_COUNT] = {
     Battle_MenuPanelIdle, Battle_PanelSlideLeft, Battle_InventoryPanelSlideRight, Battle_InventoryPanelSlideSettle,
     Battle_PanelSlideOutOption};
 /* D_800B6E34 */

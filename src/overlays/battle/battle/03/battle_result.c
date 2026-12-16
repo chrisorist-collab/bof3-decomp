@@ -271,8 +271,8 @@ MATCH void Battle_ReloadFieldText(void) {
 /* func_801D7234 */
 MATCH void Battle_ReloadMusicBank(void) {
     u32          action;
-    u8           unk_02;
-    u8           unk_03;
+    u8           sep_slot;
+    u8           sequence;
     u8           state;
     u8           flag;
     u16          template_id;
@@ -284,13 +284,13 @@ MATCH void Battle_ReloadMusicBank(void) {
             SND_SeqStopAll();
             action = g_SaveData.snd_bgm_id;
             if (action != 0xFFu) {
-                unk_02               = g_BGMTracks[action].sep_slot;
+                sep_slot             = g_BGMTracks[action].sep_slot;
                 state                = g_EmiStreamFlags;
                 flag                 = g_Battle.outcome.result;
-                g_EmiPendingSepSlot  = unk_02;
-                unk_03               = g_BGMTracks[action].sequence;
+                g_EmiPendingSepSlot  = sep_slot;
+                sequence             = g_BGMTracks[action].sequence;
                 g_EmiStreamFlags     = state | 0x20u;
-                g_EmiPendingSequence = unk_03;
+                g_EmiPendingSequence = sequence;
                 if ((flag & 0x10u) != 0u) {
                     g_EmiStreamFlags = state | 0x60u;
                 }

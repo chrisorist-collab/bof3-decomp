@@ -324,11 +324,8 @@ u8         g_FairyMusicTrackIds[FAIRY_MUSIC_TRACK_COUNT]    = {
     0x74, 0x86, 0x18, 0x1A, 0x0F, 0x38, 0x50, 0x52, 0x3C, 0x6B, 0x6F, 0x8E,
 };
 /* D_801D1940 */
-s16                     g_FairyMusicTrackIndex = 0;
+s16                       g_FairyMusicTrackIndex = 0;
 /* D_801D1944 */
-u8 g_FairyMusicSavedBGM ALIGNED(4)             = 0x00;
-static u8               s_gap_801D1945         = 0x00;
-static u8               s_gap_801D1946         = 0x00;
-static u8               s_gap_801D1947         = 0x00;
+u8 g_FairyMusicSavedBGM   ALIGNED(4)             = 0x00;
 /* D_801D1948 */
-u8                      g_FairyMusicSlideTimer = 0x00;
+u8 g_FairyMusicSlideTimer ALIGNED(4)             = 0x00;

@@ -180,7 +180,6 @@ u8 g_FairyReportBodyTiles[FAIRY_REPORT_BODY_TILE_COUNT][FAIRY_REPORT_TILE_COORDS
     {0x0C, 0x0E},
 };
 /* D_801D19F0 */
-Commu05State g_FairyReportPages     = {0};
-static u8    s_gap_801D19F3         = 0;
+Commu05State              g_FairyReportPages = {0};
 /* D_801D19F4 */
-s8           g_FairyReportPageIndex = 0;
+s8 g_FairyReportPageIndex ALIGNED(4)         = 0;

@@ -24,7 +24,7 @@ enum {
 
 bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx);
 /* func_801FDC6C */
-s32  Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
+s32  Scene_BandSpawn(s32 x, s32 y, s32 area_slot, s32 owner_slot, u8 link);
 
 /* The sprite quad Scene_GlowDrawBright and Scene_GlowDraw draw. */
 #define SCENA15_SPRITE_GEOMETRY(prim, x, y)                                                                      \

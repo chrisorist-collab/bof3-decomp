@@ -771,10 +771,7 @@ Callback g_MenuLoadGameStepHandlers[MENU_LOAD_GAME_STEP_COUNT] = {
     SAVE_RunLoadRestore};
 /* D_801ED18C */
 u8        g_SaveLoadResetControls                              = 0x00;
-static u8 s_gap_801ED18D                                       = 0x00;
-static u8 s_gap_801ED18E                                       = 0x00;
-static u8 s_gap_801ED18F                                       = 0x00;
-static u8 s_NameEntryLabelOK[MENU_SHORT_LABEL_SIZE]            = "OK";
+static u8 s_NameEntryLabelOK[MENU_SHORT_LABEL_SIZE] ALIGNED(4) = "OK";
 static u8 s_NameEntryLabelDel[MENU_SHORT_LABEL_SIZE]           = "Del";
 static u8 s_NameEntryLabelNext[MENU_MEDIUM_LABEL_SIZE]         = "Next";
 static u8 s_NameEntryLabelBack[MENU_MEDIUM_LABEL_SIZE]         = "Back";
@@ -1032,205 +1029,122 @@ u8 s_PartyCharacterIds[START_PARTY_ORDER_GROUP_COUNT][PARTY_SLOT_COUNT] = {
     {0x00, 0x00, 0x00},
     {0x00, 0x00, 0x00}
 };
-static u8          s_gap_801ED616                                           = 0x00;
-static u8          s_gap_801ED617                                           = 0x00;
 /* D_801ED618 */
-s8                 g_StartItemsCommandCursor                                = 0x00;
-static u8          s_gap_801ED619                                           = 0x00;
-static u8          s_gap_801ED61A                                           = 0x00;
-static u8          s_gap_801ED61B                                           = 0x00;
-static u8          s_gap_801ED61C                                           = 0x00;
-static u8          s_gap_801ED61D                                           = 0x00;
-static u8          s_gap_801ED61E                                           = 0x02;
-static u8          s_gap_801ED61F                                           = 0x64;
+s8 g_StartItemsCommandCursor     ALIGNED(4)                                               = 0x00;
+static u8                        s_gap_801ED619                                           = 0x00;
+static u8                        s_gap_801ED61A                                           = 0x00;
+static u8                        s_gap_801ED61B                                           = 0x00;
+static u8                        s_gap_801ED61C                                           = 0x00;
+static u8                        s_gap_801ED61D                                           = 0x00;
+static u8                        s_gap_801ED61E                                           = 0x02;
+static u8                        s_gap_801ED61F                                           = 0x64;
 /* D_801ED620 */
-u8                 g_StartEquipCommandCursor                                = 0x00;
-static u8          s_gap_801ED621                                           = 0x00;
-static u8          s_gap_801ED622                                           = 0x00;
-static u8          s_gap_801ED623                                           = 0x00;
-static u8          s_gap_801ED624[START_GAP_EQUIP_BYTES]                    = {0};
+u8                               g_StartEquipCommandCursor                                = 0x00;
+static u8                        s_gap_801ED624[START_GAP_EQUIP_BYTES] ALIGNED(4)         = {0};
 /* D_801ED63C */
-u8                 g_EquipPreview[EQUIP_SLOT_COUNT]                         = {0};
-static u8          s_gap_801ED642                                           = 0x00;
-static u8          s_gap_801ED643                                           = 0x00;
-static u8          s_gap_801ED644                                           = 0x00;
-static u8          s_gap_801ED645                                           = 0x08;
-static u8          s_gap_801ED646                                           = 0x00;
-static u8          s_gap_801ED647                                           = 0x08;
+u8                               g_EquipPreview[EQUIP_SLOT_COUNT]                         = {0};
+static u8                        s_gap_801ED642                                           = 0x00;
+static u8                        s_gap_801ED643                                           = 0x00;
+static u8                        s_gap_801ED644                                           = 0x00;
+static u8                        s_gap_801ED645                                           = 0x08;
+static u8                        s_gap_801ED646                                           = 0x00;
+static u8                        s_gap_801ED647                                           = 0x08;
 /* D_801ED648 */
-s8                 g_StartSkillsCommandCursor                               = 0x00;
-static u8          s_gap_801ED649                                           = 0x00;
-static u8          s_gap_801ED64A                                           = 0x00;
-static u8          s_gap_801ED64B                                           = 0x00;
-static u8          s_gap_801ED64C[START_GAP_SKILLS_BYTES]                   = {0};
+s8                               g_StartSkillsCommandCursor                               = 0x00;
+static u8                        s_gap_801ED64C[START_GAP_SKILLS_BYTES] ALIGNED(4)        = {0};
 /* D_801ED654 */
-s8                 g_StartSkillsMember                                      = 0x00;
-static u8          s_gap_801ED655                                           = 0x00;
-static u8          s_gap_801ED656                                           = 0x00;
-static u8          s_gap_801ED657                                           = 0x00;
-static u32         s_gap_801ED658                                           = 0;
-static char        s_gap_801ED65C[START_GAP_TBL_BYTES]                      = "TBL";
+s8                               g_StartSkillsMember                                      = 0x00;
+static u32 s_gap_801ED658        ALIGNED(4)                                               = 0;
+static char                      s_gap_801ED65C[START_GAP_TBL_BYTES]                      = "TBL";
 /* D_801ED660 */
-u8                 g_FormationSwapColumn                                    = 0x00;
-static u8          s_gap_801ED661                                           = 0x00;
-static u8          s_gap_801ED662                                           = 0x00;
-static u8          s_gap_801ED663                                           = 0x00;
+u8                               g_FormationSwapColumn                                    = 0x00;
 /* D_801ED664 */
-u8                 g_FormationSwapRow                                       = 0x00;
-static u8          s_gap_801ED665                                           = 0x00;
-static u8          s_gap_801ED666                                           = 0x00;
-static u8          s_gap_801ED667                                           = 0x00;
+u8 g_FormationSwapRow            ALIGNED(4)                                               = 0x00;
 /* D_801ED668 */
-s8                 g_FormationCursorColumn                                  = 0x00;
-static u8          s_gap_801ED669                                           = 0x00;
-static u8          s_gap_801ED66A                                           = 0x00;
-static u8          s_gap_801ED66B                                           = 0x00;
+s8 g_FormationCursorColumn       ALIGNED(4)                                               = 0x00;
 /* D_801ED66C */
-s8                 g_FormationCursorRow                                     = 0x00;
-static u8          s_gap_801ED66D                                           = 0x00;
-static u8          s_gap_801ED66E                                           = 0x00;
-static u8          s_gap_801ED66F                                           = 0x00;
+s8 g_FormationCursorRow          ALIGNED(4)                                               = 0x00;
 /* D_801ED670 */
-s8                 g_FormationColumn                                        = 0x00;
-static u8          s_gap_801ED671                                           = 0x00;
-static u8          s_gap_801ED672                                           = 0x00;
-static u8          s_gap_801ED673                                           = 0x00;
+s8 g_FormationColumn             ALIGNED(4)                                               = 0x00;
 /* D_801ED674 */
-s8                 g_FormationRow                                           = 0x00;
-static u8          s_gap_801ED675                                           = 0x00;
-static u8          s_gap_801ED676                                           = 0x00;
-static u8          s_gap_801ED677                                           = 0x00;
+s8 g_FormationRow                ALIGNED(4)                                               = 0x00;
 /* D_801ED678 */
-s8                 g_FormationPickColumn                                    = 0x00;
-static u8          s_gap_801ED679                                           = 0x00;
-static u8          s_gap_801ED67A                                           = 0x00;
-static u8          s_gap_801ED67B                                           = 0x00;
+s8 g_FormationPickColumn         ALIGNED(4)                                               = 0x00;
 /* D_801ED67C */
-s8                 g_FormationPickRow                                       = 0x00;
+s8 g_FormationPickRow            ALIGNED(4)                                               = 0x00;
 /* D_801ED680 */
-u8                 g_FormationCells[PARTY_SLOT_COUNT][PARTY_SLOT_COUNT]     = {{0}};
-static u8          s_gap_801ED689                                           = 0x00;
-static u8          s_gap_801ED68A                                           = 0x00;
-static u8          s_gap_801ED68B                                           = 0x00;
+u8                               g_FormationCells[PARTY_SLOT_COUNT][PARTY_SLOT_COUNT]     = {{0}};
 /* D_801ED68C */
-u8                 g_MenuPartyCommand                                       = 0x00;
+u8 g_MenuPartyCommand            ALIGNED(4)                                               = 0x00;
 /* D_801ED690 */
-u8                 g_PartyChangeReserveIds[PARTY_CHANGE_RESERVE_COUNT]      = {0};
+u8                               g_PartyChangeReserveIds[PARTY_CHANGE_RESERVE_COUNT]      = {0};
 /* D_801ED694 */
-PartySwapSlotFlags g_PartyChangeSlotFlags[PARTY_CHANGE_SLOT_COUNT]          = {{0}};
+PartySwapSlotFlags               g_PartyChangeSlotFlags[PARTY_CHANGE_SLOT_COUNT]          = {{0}};
 /* D_801ED69C */
-u8                 g_PartyChangeSelectedChar                                = 0x00;
-static u8          s_gap_801ED69D                                           = 0x00;
-static u8          s_gap_801ED69E                                           = 0x00;
-static u8          s_gap_801ED69F                                           = 0x00;
+u8                               g_PartyChangeSelectedChar                                = 0x00;
 /* D_801ED6A0 */
-u8                 g_StartSavedCampCursor                                   = 0x00;
-static u32         s_gap_801ED6A4                                           = 0x067A;
+u8 g_StartSavedCampCursor        ALIGNED(4)                                               = 0x00;
+static u32                       s_gap_801ED6A4                                           = 0x067A;
 /* D_801ED6A8 */
-Offset2            g_MenuFormationArrowTurned[FORMATION_ARROW_VERTEX_COUNT] = {{0}};
+Offset2                          g_MenuFormationArrowTurned[FORMATION_ARROW_VERTEX_COUNT] = {{0}};
 /* D_801ED6C0 */
-Offset2            g_MenuFormationSpots[PARTY_SLOT_COUNT]                   = {{0}};
+Offset2                          g_MenuFormationSpots[PARTY_SLOT_COUNT]                   = {{0}};
 /* D_801ED6D8 */
-u8                 g_MenuEquipChoiceIds[INV_SLOTS_PER_CATEGORY]             = {0};
+u8                               g_MenuEquipChoiceIds[INV_SLOTS_PER_CATEGORY]             = {0};
 /* D_801ED758 */
-u8                 g_MenuEquipChoiceCounts[INV_SLOTS_PER_CATEGORY]          = {0};
+u8                               g_MenuEquipChoiceCounts[INV_SLOTS_PER_CATEGORY]          = {0};
 /* D_801ED7D8 */
-u8*                g_NameEntryBuffer                                        = NULL;
+u8*                              g_NameEntryBuffer                                        = NULL;
 /* D_801ED7DC */
-u8                 g_NameEntryCharIndex                                     = 0x00;
-static u8          s_gap_801ED7DD                                           = 0x00;
-static u8          s_gap_801ED7DE                                           = 0x00;
-static u8          s_gap_801ED7DF                                           = 0x00;
+u8                               g_NameEntryCharIndex                                     = 0x00;
 /* D_801ED7E0 */
-s8                 g_NameEntryGridCol                                       = 0x00;
-static u8          s_gap_801ED7E1                                           = 0x00;
-static u8          s_gap_801ED7E2                                           = 0x00;
-static u8          s_gap_801ED7E3                                           = 0x00;
+s8 g_NameEntryGridCol            ALIGNED(4)                                               = 0x00;
 /* D_801ED7E4 */
-s8                 g_NameEntryGridRow                                       = 0x00;
-static u8          s_gap_801ED7E5                                           = 0x00;
-static u8          s_gap_801ED7E6                                           = 0x00;
-static u8          s_gap_801ED7E7                                           = 0x00;
+s8 g_NameEntryGridRow            ALIGNED(4)                                               = 0x00;
 /* D_801ED7E8 */
-u8                 g_NameEntryGridPage                                      = 0x00;
-static u8          s_gap_801ED7E9                                           = 0x00;
-static u8          s_gap_801ED7EA                                           = 0x00;
-static u8          s_gap_801ED7EB                                           = 0x00;
+u8 g_NameEntryGridPage           ALIGNED(4)                                               = 0x00;
 /* D_801ED7EC */
-u8                 g_TitleChoiceCursor                                      = 0x00;
-static u8          s_gap_801ED7ED                                           = 0x00;
-static u8          s_gap_801ED7EE                                           = 0x00;
-static u8          s_gap_801ED7EF                                           = 0x00;
+u8 g_TitleChoiceCursor           ALIGNED(4)                                               = 0x00;
 /* D_801ED7F0 */
-s8                 g_MenuStartTimer                                         = 0x00;
-static u8          s_gap_801ED7F1                                           = 0x00;
-static u8          s_gap_801ED7F2                                           = 0x00;
-static u8          s_gap_801ED7F3                                           = 0x00;
+s8 g_MenuStartTimer              ALIGNED(4)                                               = 0x00;
 /* D_801ED7F4 */
-u8                 g_LoadGameFirstPort                                      = 0x00;
-static u8          s_gap_801ED7F5                                           = 0x00;
-static u8          s_gap_801ED7F6                                           = 0x00;
-static u8          s_gap_801ED7F7                                           = 0x00;
+u8 g_LoadGameFirstPort           ALIGNED(4)                                               = 0x00;
 /* D_801ED7F8 */
-u8                 g_LoadGameSecondPort                                     = 0x00;
-static u8          s_gap_801ED7F9                                           = 0x00;
-static u8          s_gap_801ED7FA                                           = 0x00;
-static u8          s_gap_801ED7FB                                           = 0x00;
+u8 g_LoadGameSecondPort          ALIGNED(4)                                               = 0x00;
 /* D_801ED7FC */
-u8                 g_LoadGamePromptMessage                                  = 0x00;
-static u8          s_gap_801ED7FD                                           = 0x00;
-static u8          s_gap_801ED7FE                                           = 0x00;
-static u8          s_gap_801ED7FF                                           = 0x00;
+u8 g_LoadGamePromptMessage       ALIGNED(4)                                               = 0x00;
 /* D_801ED800 */
-u8                 g_MenuStartReturnStep                                    = 0x00;
-static u8          s_gap_801ED801                                           = 0x00;
-static u8          s_gap_801ED802                                           = 0x00;
-static u8          s_gap_801ED803                                           = 0x00;
+u8 g_MenuStartReturnStep         ALIGNED(4)                                               = 0x00;
 /* D_801ED804 */
-u8                 g_SaveSlotFirst                                          = 0x00;
-static u8          s_gap_801ED805                                           = 0x00;
-static u8          s_gap_801ED806                                           = 0x00;
-static u8          s_gap_801ED807                                           = 0x00;
+u8 g_SaveSlotFirst               ALIGNED(4)                                               = 0x00;
 /* D_801ED808 */
-u8                 g_SaveSlotCount                                          = 0x00;
+u8 g_SaveSlotCount               ALIGNED(4)                                               = 0x00;
 /* D_801ED80C */
-SaveSlotRow        g_SaveSlots[SAVE_SLOT_ROW_COUNT]                         = {{0}};
+SaveSlotRow                      g_SaveSlots[SAVE_SLOT_ROW_COUNT]                         = {{0}};
 /* D_801ED860 */
-u8                 g_MenuCampStep                                           = 0x00;
-static u8          s_gap_801ED861                                           = 0x00;
-static u8          s_gap_801ED862                                           = 0x00;
-static u8          s_gap_801ED863                                           = 0x00;
+u8                               g_MenuCampStep                                           = 0x00;
 /* D_801ED864 */
-u8                 g_TitleChoiceTopBrightness                               = 0x00;
-static u8          s_gap_801ED865                                           = 0x00;
-static u8          s_gap_801ED866                                           = 0x00;
-static u8          s_gap_801ED867                                           = 0x00;
+u8 g_TitleChoiceTopBrightness    ALIGNED(4)                                               = 0x00;
 /* D_801ED868 */
-u8                 g_TitleChoiceBottomBrightness                            = 0x00;
-static u8          s_gap_801ED869                                           = 0x00;
-static u8          s_gap_801ED86A                                           = 0x00;
-static u8          s_gap_801ED86B                                           = 0x00;
+u8 g_TitleChoiceBottomBrightness ALIGNED(4)                                               = 0x00;
 /* D_801ED86C */
-u8                 g_TitleHasSaveFile                                       = 0x00;
-static u8          s_gap_801ED86D                                           = 0x00;
-static u8          s_gap_801ED86E                                           = 0x00;
-static u8          s_gap_801ED86F                                           = 0x00;
+u8 g_TitleHasSaveFile            ALIGNED(4)                                               = 0x00;
 /* D_801ED870 */
-u8                 g_LoadGamePortMask                                       = 0x00;
-static u32         s_gap_801ED874                                           = 0;
+u8 g_LoadGamePortMask            ALIGNED(4)                                               = 0x00;
+static u32                       s_gap_801ED874                                           = 0;
 /* D_801ED878 */
-u8                 g_StartFoundGenes[START_FOUND_GENE_BYTES]                = {0};
+u8                               g_StartFoundGenes[START_FOUND_GENE_BYTES]                = {0};
 /* D_801ED890 */
-u8                 g_StartGeneListFirst                                     = 0x00;
+u8                               g_StartGeneListFirst                                     = 0x00;
 /* D_801ED891 */
-u8                 g_StartGeneListCursor                                    = 0x00;
+u8                               g_StartGeneListCursor                                    = 0x00;
 /* D_801ED894 */
-u8                 s_ChoiceMenuValues[START_CHOICE_VALUE_COUNT]   = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+u8 s_ChoiceMenuValues[START_CHOICE_VALUE_COUNT]   = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_801ED89C */
-u8                 s_ChoiceMenuCursors[START_CHOICE_CURSOR_COUNT] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-                                                                     0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+u8 s_ChoiceMenuCursors[START_CHOICE_CURSOR_COUNT] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                                                     0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_801ED8A8 */
-u8                 s_SkillOrderCursors[SKILL_ORDER_GROUP_COUNT][SKILL_ORDER_CURSOR_COUNT] = {
+u8 s_SkillOrderCursors[SKILL_ORDER_GROUP_COUNT][SKILL_ORDER_CURSOR_COUNT] = {
     {0x00, 0x00, 0x00, 0x00},
     {0x00, 0x00, 0x00, 0x00},
     {0x00, 0x00, 0x00, 0x00},

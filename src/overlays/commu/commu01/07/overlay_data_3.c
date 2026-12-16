@@ -86,79 +86,36 @@ Vec2U16 g_FairyJobSlots[FAIRY_JOB_SLOT_COUNT] ALIGNED(4) = {
     {26, 24}
 };
 /* D_801D4DEC */
-u16       g_FairyJobMessageIds[FAIRY_JOB_MESSAGE_COUNT] ALIGNED(4) = {60, 63, 65, 0};
+u16                          g_FairyJobMessageIds[FAIRY_JOB_MESSAGE_COUNT] ALIGNED(4) = {60, 63, 65, 0};
 /* D_801D4DF4 */
-u8        g_FairyCursorColumn                                      = 0x00;
-static u8 s_gap_801D4DF5                                           = 0x00;
-static u8 s_gap_801D4DF6                                           = 0x00;
-static u8 s_gap_801D4DF7                                           = 0x00;
+u8                           g_FairyCursorColumn                                      = 0x00;
 /* D_801D4DF8 */
-u8        g_FairyCursorGridRow                                     = 0x00;
-static u8 s_gap_801D4DF9                                           = 0x00;
-static u8 s_gap_801D4DFA                                           = 0x00;
-static u8 s_gap_801D4DFB                                           = 0x00;
+u8 g_FairyCursorGridRow      ALIGNED(4)                                               = 0x00;
 /* D_801D4DFC */
-u8        g_FairyCursorZone                                        = 0x00;
-static u8 s_gap_801D4DFD                                           = 0x00;
-static u8 s_gap_801D4DFE                                           = 0x00;
-static u8 s_gap_801D4DFF                                           = 0x00;
+u8 g_FairyCursorZone         ALIGNED(4)                                               = 0x00;
 /* D_801D4E00 */
-u8        g_FairySavedCursorColumn                                 = 0x00;
-static u8 s_gap_801D4E01                                           = 0x00;
-static u8 s_gap_801D4E02                                           = 0x00;
-static u8 s_gap_801D4E03                                           = 0x00;
+u8 g_FairySavedCursorColumn  ALIGNED(4)                                               = 0x00;
 /* D_801D4E04 */
-u8        g_FairySavedCursorGridRow                                = 0x00;
-static u8 s_gap_801D4E05                                           = 0x00;
-static u8 s_gap_801D4E06                                           = 0x00;
-static u8 s_gap_801D4E07                                           = 0x00;
+u8 g_FairySavedCursorGridRow ALIGNED(4)                                               = 0x00;
 /* D_801D4E08 */
-u8        g_FairySavedCursorZone                                   = 0x00;
-static u8 s_gap_801D4E09                                           = 0x00;
-static u8 s_gap_801D4E0A                                           = 0x00;
-static u8 s_gap_801D4E0B                                           = 0x00;
+u8 g_FairySavedCursorZone    ALIGNED(4)                                               = 0x00;
 /* D_801D4E0C */
-u16       g_FairyMessage                                           = 0x0000;
-static u8 s_gap_801D4E0E                                           = 0x00;
-static u8 s_gap_801D4E0F                                           = 0x00;
+u16 g_FairyMessage           ALIGNED(4)                                               = 0x0000;
 /* D_801D4E10 */
-u8        g_FairyReturnStep                                        = 0x00;
-static u8 s_gap_801D4E11                                           = 0x00;
-static u8 s_gap_801D4E12                                           = 0x00;
-static u8 s_gap_801D4E13                                           = 0x00;
+u8 g_FairyReturnStep         ALIGNED(4)                                               = 0x00;
 /* D_801D4E14 */
-u16       g_FairyReturnMessage                                     = 0x0000;
-static u8 s_gap_801D4E16                                           = 0x00;
-static u8 s_gap_801D4E17                                           = 0x00;
+u16 g_FairyReturnMessage     ALIGNED(4)                                               = 0x0000;
 /* D_801D4E18 */
-u8        g_FairyConfirmChoice                                     = 0x00;
-static u8 s_gap_801D4E19                                           = 0x00;
-static u8 s_gap_801D4E1A                                           = 0x00;
-static u8 s_gap_801D4E1B                                           = 0x00;
+u8 g_FairyConfirmChoice      ALIGNED(4)                                               = 0x00;
 /* D_801D4E1C */
-u8        g_FairyOptionMenu                                        = 0x00;
-static u8 s_gap_801D4E1D                                           = 0x00;
-static u8 s_gap_801D4E1E                                           = 0x00;
-static u8 s_gap_801D4E1F                                           = 0x00;
+u8 g_FairyOptionMenu         ALIGNED(4)                                               = 0x00;
 /* D_801D4E20 */
-u8        g_FairySubOptionMenu                                     = 0x00;
-static u8 s_gap_801D4E21                                           = 0x00;
-static u8 s_gap_801D4E22                                           = 0x00;
-static u8 s_gap_801D4E23                                           = 0x00;
+u8 g_FairySubOptionMenu      ALIGNED(4)                                               = 0x00;
 /* D_801D4E24 */
-u8        g_FairyJobOrdinal                                        = 0x00;
-static u8 s_gap_801D4E25                                           = 0x00;
-static u8 s_gap_801D4E26                                           = 0x00;
-static u8 s_gap_801D4E27                                           = 0x00;
+u8 g_FairyJobOrdinal         ALIGNED(4)                                               = 0x00;
 /* D_801D4E28 */
-u8        g_FairySelectedIndex                                     = 0x00;
-static u8 s_gap_801D4E29                                           = 0x00;
-static u8 s_gap_801D4E2A                                           = 0x00;
-static u8 s_gap_801D4E2B                                           = 0x00;
+u8 g_FairySelectedIndex      ALIGNED(4)                                               = 0x00;
 /* D_801D4E2C */
-u8        g_FairySelectedSubtype                                   = 0x00;
-static u8 s_gap_801D4E2D                                           = 0x00;
-static u8 s_gap_801D4E2E                                           = 0x00;
-static u8 s_gap_801D4E2F                                           = 0x00;
+u8 g_FairySelectedSubtype    ALIGNED(4)                                               = 0x00;
 /* D_801D4E30 */
-u8        g_FairySelectedStyle                                     = 0x00;
+u8 g_FairySelectedStyle      ALIGNED(4)                                               = 0x00;

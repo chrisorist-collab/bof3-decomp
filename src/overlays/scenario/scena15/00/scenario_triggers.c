@@ -498,7 +498,7 @@ MATCH static void Scene_ShakeCameraY(s32 shift) {
 }
 
 /* func_801FDC6C */
-MATCH s32 Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link) {
+MATCH s32 Scene_BandSpawn(s32 x, s32 y, s32 area_slot, s32 owner_slot, u8 link) {
     u8 slot;
 
     slot = Actor_FindFreeSpawned();
@@ -509,8 +509,8 @@ MATCH s32 Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link) {
         g_SpawnedActors[slot].pos.y.fixed  = y;
         g_SpawnedActors[slot].pos.z.fixed =
             TO_COORD(Area_HeightSample(g_SpawnedActors[slot].pos.x.fixed, y)) + TO_COORD(512);
-        g_SpawnedActors[slot].area_slot  = unk_06;
-        g_SpawnedActors[slot].owner_slot = unk_07;
+        g_SpawnedActors[slot].area_slot  = area_slot;
+        g_SpawnedActors[slot].owner_slot = owner_slot;
         g_SpawnedActors[slot].link       = link;
         return 1;
     }

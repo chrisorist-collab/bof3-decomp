@@ -298,7 +298,7 @@ MATCH static s32 Area_EncounterPartySlotReachable(s32 record_index) {
     s32           mode;
     s32           result;
     /* Retail reserves 0x20 variable bytes and never reads them; the unused array reproduces that frame. */
-    u8            unk_10[ENCOUNTER_REACH_PAD_BYTES];
+    u8            frame_pad[ENCOUNTER_REACH_PAD_BYTES];
 
     index                    = record_index & BYTE_MASK;
     slot                     = &g_AreaEncounterPlacement.party[index];

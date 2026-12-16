@@ -1842,12 +1842,9 @@ u8 g_DragonBaseMultipliers[DRAGON_BASE_FORM_COUNT][DRAGON_STAT_MULTIPLIER_COUNT]
     {0x1E, 0x14, 0x14, 0x08, 0x0A},
 };
 /* D_800B4E8C */
-s8        g_GeneAffinityStatBonuses[GENE_AFFINITY_LEVEL_COUNT]                             = {-5, -2, 0, 3, 6};
-static u8 s_gap_800B4E91                                                                   = 0x00;
-static u8 s_gap_800B4E92                                                                   = 0x00;
-static u8 s_gap_800B4E93                                                                   = 0x00;
+s8 g_GeneAffinityStatBonuses[GENE_AFFINITY_LEVEL_COUNT]                                        = {-5, -2, 0, 3, 6};
 /* D_800B4E94 */
-u8        s_BattleAffinityLevelBonus[GENE_AFFINITY_GROUP_COUNT][GENE_AFFINITY_LEVEL_COUNT] = {
+u8 s_BattleAffinityLevelBonus[GENE_AFFINITY_GROUP_COUNT][GENE_AFFINITY_LEVEL_COUNT] ALIGNED(4) = {
     {0x00, 0x01, 0x02, 0x06, 0x07},
     {0x02, 0x02, 0x02, 0x05, 0x06},
     {0x04, 0x04, 0x05, 0x06, 0x07},
@@ -1901,10 +1898,8 @@ DragonFormStats g_DragonFormStats[DRAGON_FORM_STATS_COUNT] = {
     {{15, 15, 12, 10, 25}, {2, 2, 2, 2, 2, 5, 2, 2, 2}},
     {{15, 15, 12, 10, 30}, {2, 2, 2, 2, 2, 5, 2, 2, 2}},
 };
-static u8 s_gap_800B5006                                                             = 0x00;
-static u8 s_gap_800B5007                                                             = 0x00;
 /* D_800B5008 */
-u8        g_BattleFormAbilityIds[DRAGON_FORM_STATS_COUNT][DRAGON_FORM_ABILITY_SLOTS] = {
+u8 g_BattleFormAbilityIds[DRAGON_FORM_STATS_COUNT][DRAGON_FORM_ABILITY_SLOTS] ALIGNED(4) = {
     {0x83, 0x15, 0x36, 0x00, 0x00, 0x00, 0x00, 0x00},
     {0x7A, 0x7B, 0x7C, 0x79, 0x0D, 0x00, 0x00, 0x00},
     {0x78, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
