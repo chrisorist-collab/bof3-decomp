@@ -1028,3 +1028,26 @@ int main(void) {
         check=True,
     )
     subprocess.run([str(exe)], check=True)
+
+
+def test_interior_offset_macros_do_not_clobber_header_macros(tmp_path) -> None:
+    from build.native import emit
+
+    root = repo_layout().root
+    emit(root, tmp_path, None, host_sdk=False)
+    wrapper = (
+        tmp_path / "emi+etc+commu00+00" / "overlays+commu+commu00+00+fairy_village.c"
+    ).read_text(encoding="utf-8")
+    for sym in (
+        "g_FairyCultureThresholds",
+        "g_FairyJobProgressCaps",
+        "g_FairyMusicLevelCaps",
+    ):
+        assert f"#ifndef {sym}\n#define {sym} " in wrapper
+        assert f"#define NATIVE_DATA_MACRO_{sym}\n#endif\n" in wrapper
+        assert (
+            f"#ifdef NATIVE_DATA_MACRO_{sym}\n"
+            f"#undef {sym}\n"
+            f"#undef NATIVE_DATA_MACRO_{sym}\n"
+            f"#endif\n"
+        ) in wrapper

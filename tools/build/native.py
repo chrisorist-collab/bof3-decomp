@@ -1558,7 +1558,13 @@ def emit(
                 else ""
             )
             + (
-                "".join(f"#define {name} {expr}\n" for name, expr in macros)
+                "".join(
+                    f"#ifndef {name}\n"
+                    f"#define {name} {expr}\n"
+                    f"#define NATIVE_DATA_MACRO_{name}\n"
+                    f"#endif\n"
+                    for name, expr in macros
+                )
                 if macros
                 else ""
             )
@@ -1566,7 +1572,17 @@ def emit(
             if (macros or dlines or extra_hdr)
             else ""
         )
-        undefs = "".join(f"#undef {name}\n" for name, _ in macros) if macros else ""
+        undefs = (
+            "".join(
+                f"#ifdef NATIVE_DATA_MACRO_{name}\n"
+                f"#undef {name}\n"
+                f"#undef NATIVE_DATA_MACRO_{name}\n"
+                f"#endif\n"
+                for name, _ in macros
+            )
+            if macros
+            else ""
+        )
         ex_block = export_lines(image, unit_exports, emit_typedef=False)
         folder = out / flat(image)
         wrapper = folder / source.removeprefix("src/").replace("/", "+")
