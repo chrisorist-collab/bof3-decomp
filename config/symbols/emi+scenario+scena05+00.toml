@@ -114,3 +114,8 @@ g_SceneDumpCellTriggers = { addr = 0x801FD668, type = "u8", size = 0xC, source =
 g_SceneDumpCellHandlers = { addr = 0x801FD674, size = 0x8, source = "callback table for Dump cell coordinate triggers" }
 g_Scenario05RunHandlers = { addr = 0x801FD67C, type = "Callback", size = 0x2C, source = "The 11-entry run callback table of scenario 05: g_ScenarioRunHandlers[5] points at it." }
 g_Scenario05DispatchHandlers = { addr = 0x801FD6A8, type = "Callback", size = 0x14, source = "The 5-entry dispatch callback table of scenario 05: g_ScenarioDispatchHandlers[5] points at it." }
+g_SceneContestSavedStats = { addr = 0x801FD6FC, type = "ContestSavedStats", size = 0x8, source = "Contest rematch HP/AP state persisted across Claw, Cawer, Patrio, and Dodai fights in boss018." }
+g_SceneSavedLeftDodaiHP = { addr = 0x801FD6FC, type = "u16", alias = true, field = "g_SceneContestSavedStats.left_dodai_hp", source = "Saved HP of the left Dodai pillar (slot 5) across Contest rematches in boss018." }
+g_SceneSavedContestBossAP = { addr = 0x801FD6FE, type = "u16", alias = true, field = "g_SceneContestSavedStats.boss_ap", source = "Saved AP of Claw/Cawer/Patrio across Contest rematches in boss018." }
+g_SceneSavedContestBossHP = { addr = 0x801FD700, type = "u16", alias = true, field = "g_SceneContestSavedStats.boss_hp", source = "Saved HP of Claw/Cawer/Patrio across Contest rematches in boss018." }
+g_SceneSavedRightDodaiHP = { addr = 0x801FD702, type = "u16", alias = true, field = "g_SceneContestSavedStats.right_dodai_hp", source = "Saved HP of the right Dodai pillar (slot 4) across Contest rematches in boss018." }

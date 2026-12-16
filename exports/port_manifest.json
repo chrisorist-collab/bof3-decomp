@@ -23,8 +23,6 @@
     [2147718910,"D_800396FE"],
     [2148276256,"D_800C1820"],
     [2148276288,"D_800C1840"],
-    [2148283060,"D_800C32B4"],
-    [2148283064,"D_800C32B8"],
     [2148415488,"D_800E3800"],
     [2148419584,"D_800E4800"],
     [2148420096,"D_800E4A00"],
@@ -560,8 +558,6 @@
     [2149495892,"D_801EB454"],
     [2149495972,"D_801EB4A4"],
     [2149495984,"D_801EB4B0"],
-    [2149496420,"D_801EB664"],
-    [2149496424,"D_801EB668"],
     [2149496430,"D_801EB66E"],
     [2149496648,"D_801EB748"],
     [2149498716,"D_801EBF5C"],
@@ -1709,14 +1705,7 @@
     [2149544848,"D_801F7390"],
     [2149544920,"D_801F73D8"],
     [2149569160,"D_801FD288"],
-    [2149570236,"D_801FD6BC"],
-    [2149570300,"D_801FD6FC"],
-    [2149570302,"D_801FD6FE"],
-    [2149570304,"D_801FD700"],
-    [2149570306,"D_801FD702"],
-    [2149573860,"D_801FE4E4"],
     [2149573864,"D_801FE4E8"],
-    [2149573868,"D_801FE4EC"],
     [2149573871,"D_801FE4EF"],
     [2149573872,"D_801FE4F0"],
     [2149575076,"D_801FE9A4"]
@@ -12258,7 +12247,9 @@
         [2148283004,"g_BossZigHitStepHandlers",24],
         [2148283028,"g_BossZigScriptHandlers",12],
         [2148283040,"g_BossTurnCounterModeHandlers",8],
-        [2148283048,"g_BossTurnsLeftText",12]
+        [2148283048,"g_BossTurnsLeftText",12],
+        [2148283060,"g_BossSavedTrainingHP",4],
+        [2148283064,"g_BossSavedTrainingAP",4]
       ],
       "disc_id":"BIN/BOSS/BOSS025.EMI#13",
       "funcs":[
@@ -21622,7 +21613,12 @@
         [2149570152,"g_SceneDumpCellTriggers",12],
         [2149570164,"g_SceneDumpCellHandlers",8],
         [2149570172,"g_Scenario05RunHandlers",44],
-        [2149570216,"g_Scenario05DispatchHandlers",20]
+        [2149570216,"g_Scenario05DispatchHandlers",20],
+        [2149570300,"g_SceneContestSavedStats",8],
+        [2149570300,"g_SceneSavedLeftDodaiHP",0],
+        [2149570302,"g_SceneSavedContestBossAP",0],
+        [2149570304,"g_SceneSavedContestBossHP",0],
+        [2149570306,"g_SceneSavedRightDodaiHP",0]
       ],
       "disc_id":"BIN/SCENARIO/SCENA05.EMI#0",
       "funcs":[

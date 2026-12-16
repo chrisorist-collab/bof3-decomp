@@ -26,8 +26,8 @@ MATCH static void Boss_InitClawScript(void) {
     EnemyBattler* work;
 
     if (SYS_TestFlag(g_SceneFlags, 53) != 0) {
-        g_BattleCurrentEnemy->hp = D_801FD700;
-        g_BattleCurrentEnemy->ap = D_801FD6FE;
+        g_BattleCurrentEnemy->hp = g_SceneSavedContestBossHP;
+        g_BattleCurrentEnemy->ap = g_SceneSavedContestBossAP;
     } else {
         SYS_SetFlag(g_SceneFlags, 53);
     }
@@ -72,8 +72,8 @@ MATCH static void Boss_InitCawerScript(void) {
     EnemyBattler* work;
 
     if (SYS_TestFlag(g_SceneFlags, 54) != 0) {
-        g_BattleCurrentEnemy->hp = D_801FD700;
-        g_BattleCurrentEnemy->ap = D_801FD6FE;
+        g_BattleCurrentEnemy->hp = g_SceneSavedContestBossHP;
+        g_BattleCurrentEnemy->ap = g_SceneSavedContestBossAP;
     } else {
         SYS_SetFlag(g_SceneFlags, 54);
     }
@@ -119,8 +119,8 @@ MATCH static void Boss_RunPatrioMode(void) {
 /* func_800C1BC8 */
 MATCH static void Boss_InitPatrioScript(void) {
     if (SYS_TestFlag(g_SceneFlags, 55) != 0) {
-        g_BattleCurrentEnemy->hp = D_801FD700;
-        g_BattleCurrentEnemy->ap = D_801FD6FE;
+        g_BattleCurrentEnemy->hp = g_SceneSavedContestBossHP;
+        g_BattleCurrentEnemy->ap = g_SceneSavedContestBossAP;
     } else {
         SYS_SetFlag(g_SceneFlags, 55U);
     }
@@ -173,9 +173,9 @@ MATCH void Boss_RunDodaiMode(void) {
 MATCH void Boss_InitDodaiScript(void) {
     if ((SYS_TestFlag(g_SceneFlags, 30) != 0) || (SYS_TestFlag(g_SceneFlags, 35) != 0)) {
         if (SELF(PartyMember)->slot == 4) {
-            g_BattleCurrentEnemy->hp = D_801FD702;
+            g_BattleCurrentEnemy->hp = g_SceneSavedRightDodaiHP;
         } else {
-            g_BattleCurrentEnemy->hp = D_801FD6FC;
+            g_BattleCurrentEnemy->hp = g_SceneSavedLeftDodaiHP;
         }
     }
     if (SELF(PartyMember)->slot == 5) {
@@ -204,7 +204,8 @@ MATCH static void Boss_CollapseDodai(void) {
     } else {
         Boss_SetDodaiTiles(0, 2);
     }
-    D_801EB66E = Area_HeightSample(D_801EB664, D_801EB668);
+    g_BattleEnemyBattlers[0].pos.z.part.integer =
+        Area_HeightSample(g_BattleEnemyBattlers[0].pos.x.fixed, g_BattleEnemyBattlers[0].pos.y.fixed);
     COORD_INT(g_Game.members[0].pos.z) =
         Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed);
     SELF(PartyMember)->header.flags &= ~ACTOR_FLAG_HIDDEN;
@@ -306,10 +307,10 @@ alt_branch:
     g_ScenarioState.sub_step = next_step;
     Battle_EndToArea();
 fallback_step:
-    D_801FD702 = g_BattleEnemyBattlers[1].hp;
-    D_801FD6FC = g_BattleEnemyBattlers[2].hp;
-    D_801FD700 = g_BattleEnemyBattlers[0].hp;
-    D_801FD6FE = g_BattleEnemyBattlers[0].ap;
+    g_SceneSavedRightDodaiHP  = g_BattleEnemyBattlers[1].hp;
+    g_SceneSavedLeftDodaiHP   = g_BattleEnemyBattlers[2].hp;
+    g_SceneSavedContestBossHP = g_BattleEnemyBattlers[0].hp;
+    g_SceneSavedContestBossAP = g_BattleEnemyBattlers[0].ap;
     return;
 }
 
@@ -379,10 +380,10 @@ alt_branch:
     g_ScenarioState.sub_step = next_step;
     Battle_EndToArea();
 fallback_step:
-    D_801FD702 = g_BattleEnemyBattlers[1].hp;
-    D_801FD6FC = g_BattleEnemyBattlers[2].hp;
-    D_801FD700 = g_BattleEnemyBattlers[0].hp;
-    D_801FD6FE = g_BattleEnemyBattlers[0].ap;
+    g_SceneSavedRightDodaiHP  = g_BattleEnemyBattlers[1].hp;
+    g_SceneSavedLeftDodaiHP   = g_BattleEnemyBattlers[2].hp;
+    g_SceneSavedContestBossHP = g_BattleEnemyBattlers[0].hp;
+    g_SceneSavedContestBossAP = g_BattleEnemyBattlers[0].ap;
     return;
 }
 
@@ -451,10 +452,10 @@ alt_branch:
     Boss_SetCharacterId();
     Battle_EndToArea();
 fallback_step:
-    D_801FD702 = g_BattleEnemyBattlers[1].hp;
-    D_801FD6FC = g_BattleEnemyBattlers[2].hp;
-    D_801FD700 = g_BattleEnemyBattlers[0].hp;
-    D_801FD6FE = g_BattleEnemyBattlers[0].ap;
+    g_SceneSavedRightDodaiHP  = g_BattleEnemyBattlers[1].hp;
+    g_SceneSavedLeftDodaiHP   = g_BattleEnemyBattlers[2].hp;
+    g_SceneSavedContestBossHP = g_BattleEnemyBattlers[0].hp;
+    g_SceneSavedContestBossAP = g_BattleEnemyBattlers[0].ap;
 }
 
 /* func_800C292C */
@@ -535,7 +536,8 @@ MATCH static void Boss_SyncDodaiTiles(void) {
             Boss_SetDodaiTiles(0, 0);
         }
     }
-    D_801EB66E = Area_HeightSample(D_801EB664, D_801EB668);
+    g_BattleEnemyBattlers[0].pos.z.part.integer =
+        Area_HeightSample(g_BattleEnemyBattlers[0].pos.x.fixed, g_BattleEnemyBattlers[0].pos.y.fixed);
     COORD_INT(g_Game.members[0].pos.z) =
         Area_HeightSample(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed);
     if (g_Game.members[0].u.turn.action_flags.value & 2) {

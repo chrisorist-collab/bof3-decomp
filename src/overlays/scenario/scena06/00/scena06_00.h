@@ -26,9 +26,7 @@ extern ActorMovementCallback g_SceneJumpCallbacks[];
 extern u8 g_SceneRhapalaCells[];
 extern s8 (*g_SceneRhapalaHooks[])(void);
 /* D_801FE4E4 */
-extern u8 g_SceneSavedPartySize;
 /* D_801FE4EC */
-extern u8 g_SceneSavedBattleOrder[];
 
 /* func_801FCB80 */
 void Scene_SeedRhapalaActor(s32 script_id);

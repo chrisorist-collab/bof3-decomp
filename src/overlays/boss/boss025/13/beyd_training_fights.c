@@ -297,10 +297,10 @@ MATCH static void Boss_InstallTraining1Hooks(void) {
     ap      = g_BattlePartyBattlers[0].chr.ap;
     max_ap  = g_BattlePartyBattlers[0].chr.stats.max_ap;
 
-    D_800C32B4    = hp;
-    *hp_cell      = max_hp;
-    D_800C32B8    = ap;
-    D_80145F1A[0] = max_ap;
+    g_BossSavedTrainingHP = hp;
+    *hp_cell              = max_hp;
+    g_BossSavedTrainingAP = ap;
+    D_80145F1A[0]         = max_ap;
 }
 
 /* func_800C2208 */
@@ -398,8 +398,8 @@ MATCH static u8 Boss_RunTraining1Event(u32 mode) {
 /* func_800C2634 */
 MATCH static void Boss_ChooseTraining1Ending(void) {
     g_ScenarioState.sub_step = 4;
-    g_Game.members[0].chr.hp = D_800C32B4;
-    D_80145F1A[0]            = D_800C32B8;
+    g_Game.members[0].chr.hp = g_BossSavedTrainingHP;
+    D_80145F1A[0]            = g_BossSavedTrainingAP;
     Battle_EndToArea();
 }
 
@@ -410,9 +410,9 @@ MATCH static void Boss_EndTraining1Battle(void) {
 
     BATTLE_RAISE_STATE(BATTLE_STATE_WINDOW_BUSY);
     UI_ModeSet(UI_MODE_SLOW_FADE_OUT);
-    g_PartySize = D_801FE4E4;
+    g_PartySize = g_SceneSavedPartySize;
     for (i = 0; i < g_PartySize; i++) {
-        g_SaveData.party.order[PARTY_ORDER_BATTLE][i] = D_801FE4EC[i];
+        g_SaveData.party.order[PARTY_ORDER_BATTLE][i] = g_SceneSavedBattleOrder[i];
     }
     g_Game.party_size = 3;
 }
@@ -690,5 +690,7 @@ u8 g_BossTurnsLeftText[12] = {0x74, 0x75, 0x72, 0x6E, 0x73, 0xFF, 0x6C, 0x65, 0x
 /* D_800C184C */
 const u8 g_BossBeydTurnCounterFormat[4] = "%2d";
 
-u8 D_800C32B4 ALIGNED(4) = 0;
-u8 D_800C32B8 ALIGNED(4) = 0;
+/* D_800C32B4 */
+u8 g_BossSavedTrainingHP ALIGNED(4) = 0;
+/* D_800C32B8 */
+u8 g_BossSavedTrainingAP ALIGNED(4) = 0;

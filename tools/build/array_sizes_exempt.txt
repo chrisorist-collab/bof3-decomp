@@ -305,6 +305,7 @@ include/scenario/effect.h:weight
 include/scenario/party.h:g_MenuFormationFrameLeft
 include/scenario/party.h:g_MenuFormationFrameMiddle
 include/scenario/party.h:g_MenuFormationFrameRight
+include/scenario/state.h:g_SceneSavedBattleOrder
 include/scenario/state.h:pad_0A
 include/slus/data.h:D_80033A08
 include/slus/data.h:D_8014554C
@@ -9810,7 +9811,6 @@ src/overlays/boss/boss025/13/beyd_training_fights.c:g_BossZigScriptHandlers
 src/overlays/boss/boss025/13/beyd_training_fights.c:g_BossZigScripts
 src/overlays/boss/boss025/13/beyd_training_fights.c:g_BossZigSoundIds
 src/overlays/boss/boss025/13/beyd_training_fights.c:g_BossZigStrikeStepHandlers
-src/overlays/boss/boss025/13/boss025_13.h:D_801FE4EC
 src/overlays/boss/boss025/13/boss025_13.h:g_BossBeydDuelHitStepHandlers
 src/overlays/boss/boss025/13/boss025_13.h:g_BossBeydDuelModeHandlers
 src/overlays/boss/boss025/13/boss025_13.h:g_BossBeydDuelScriptHandlers
@@ -11372,12 +11372,12 @@ src/overlays/scenario/scena05/00/garr_fight_fill.c:D_801F73D8
 src/overlays/scenario/scena05/00/overlay_data_1.c:g_SceneActorModeHandlers
 src/overlays/scenario/scena05/00/overlay_data_1.c:g_SceneContestSeedIds
 src/overlays/scenario/scena05/00/overlay_data_1.c:g_SceneEntityDispatch
-src/overlays/scenario/scena05/00/overlay_data_2.c:D_801FD6BC
 src/overlays/scenario/scena05/00/overlay_data_2.c:g_Scenario05DispatchHandlers
 src/overlays/scenario/scena05/00/overlay_data_2.c:g_Scenario05RunHandlers
 src/overlays/scenario/scena05/00/overlay_data_2.c:g_SceneActorDispatch
 src/overlays/scenario/scena05/00/overlay_data_2.c:g_SceneDumpCellHandlers
 src/overlays/scenario/scena05/00/overlay_data_2.c:g_SceneDumpCellTriggers
+src/overlays/scenario/scena05/00/overlay_data_2.c:s_gap_801FD6BC
 src/overlays/scenario/scena05/00/scena05_00.h:g_Scenario05DispatchHandlers
 src/overlays/scenario/scena05/00/scena05_00.h:g_Scenario05RunHandlers
 src/overlays/scenario/scena05/00/scena05_00.h:g_SceneContestSeedIds
@@ -11412,7 +11412,6 @@ src/overlays/scenario/scena06/00/scena06_00.h:g_SceneJumpCallbacks
 src/overlays/scenario/scena06/00/scena06_00.h:g_SceneRhapalaCells
 src/overlays/scenario/scena06/00/scena06_00.h:g_SceneRhapalaHooks
 src/overlays/scenario/scena06/00/scena06_00.h:g_SceneRhapalaModes
-src/overlays/scenario/scena06/00/scena06_00.h:g_SceneSavedBattleOrder
 src/overlays/scenario/scena06/00/scena06_00_fill.c:D_801F70E0
 src/overlays/scenario/scena06/00/scene_modes_fill.c:D_801F6C38
 src/overlays/scenario/scena06/00/wyndia_castle_fill.c:D_801F6C68

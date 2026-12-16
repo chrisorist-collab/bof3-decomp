@@ -53,15 +53,7 @@ extern Callback g_BossDodaiScriptHandlers[];
 extern Cell2 g_BossDodaiTileOrigins[];
 /* D_800C2DC8 */
 extern u32   g_BossDodaiTilePatterns[];
-extern s32   D_801EB664;
-extern s32   D_801EB668;
-extern s16   D_801EB66E;
 extern s32   D_801EBF5C;
-extern u16   D_801FD6FC;
-extern u16   D_801FD6FE;
-/* Frame-state word owned by the main executable; the boss018 step reads bit 0. */
-extern u16   D_801FD700;
-extern u16   D_801FD702;
 
 /* Kept as a statement macro: the inline form picks a different address form for the first result store. */
 #define BOSS_RUN_BATTLE_EVENT_BODY(mode)                          \

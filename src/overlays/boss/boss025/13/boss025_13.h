@@ -33,16 +33,13 @@ extern Callback g_BossZigScriptHandlers[];
 extern Callback g_BossTurnCounterModeHandlers[];
 /* D_800C32A8 */
 extern u8       g_BossTurnsLeftText[];
-extern u8       D_800C32B4;
-extern u8       D_800C32B8;
+extern u8       g_BossSavedTrainingHP;
+extern u8       g_BossSavedTrainingAP;
 /* The word at g_Battle.scroll_dir: its bytes are the scroll direction, g_Battle.boss_flags, D_801462EE and g_Battle.selection_latch. Boss_ZigPickEnemyScript tests the boss flag bits 3 and 5 together through it. */
 FAKE_ALIAS_DECL(u16 D_801462E8);
 FAKE_ALIAS_DECL(u32 D_801462EC);
 FAKE_ALIAS_DECL(volatile u8 D_80146322);
 FAKE_ALIAS_DECL(u32 D_801463D0);
-
-extern u8 D_801FE4E4;
-extern u8 D_801FE4EC[];
 
 void Boss_DoNothing(void);
 

@@ -68,6 +68,8 @@ g_BossZigHitStepHandlers = { addr = 0x800C327C, type = "Callback", size = 0x18, 
 g_BossZigScriptHandlers = { addr = 0x800C3294, type = "Callback", size = 0xC, source = "table of Boss_EnemyScriptModeEnemy3: the routine its mode byte selects" }
 g_BossTurnCounterModeHandlers = { addr = 0x800C32A0, type = "Callback", size = 0x8, source = "table of Boss_UpdateModeEnemy4: the routine its mode byte selects" }
 g_BossTurnsLeftText = { addr = 0x800C32A8, type = "u8", size = 0xC, source = "Encoded 'turns left' label drawn beside the Beyd turn counter." }
+g_BossSavedTrainingHP = { addr = 0x800C32B4, type = "u8", size = 0x4, source = "Ryu HP saved before Beyd training 1 fills it to max and restored at battle end." }
+g_BossSavedTrainingAP = { addr = 0x800C32B8, type = "u8", size = 0x4, source = "Ryu AP saved before Beyd training 1 fills it to max and restored at battle end." }
 Battle_EndToArea = { addr = 0x801DDF28, type = "func", alias = true, source = "Ends the battle without a result panel: sets the battle phase to the result mode at step 3, which reloads the party sprites and the area audio and hands the scene back to its script." }
 Battle_RequestEnemyScript = { addr = 0x801E2314, type = "func", alias = true, source = "Requests the script at index script_index of the current enemy (g_BattleCurrentEnemy) for the task actor, by its facing; bit 0x80 of the script byte sets the actor flag unk_2A." }
 Battle_IsEnemyBlocked = { addr = 0x801E30F8, type = "func", source = "returns 1 while the current enemy is paralyzed, sleeping or suppressed, else steps its animation loop" }

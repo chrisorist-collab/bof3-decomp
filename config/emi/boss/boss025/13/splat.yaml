@@ -2,6 +2,7 @@ sha1: 3ae0fd36284e8d97aecc7ed83ad1ab17869cf90b
 symbol_owners:
   - exe/slus_004_22
   - emi/battle/battle/03
+  - emi/scenario/scena06/00
   - emi/boss/boss025/13
 segments:
   - name: header
