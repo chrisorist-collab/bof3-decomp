@@ -226,7 +226,7 @@ u8 g_FishingCells[4][8] = {
     {0x01, 0x01, 0x00, 0x00, 0x01, 0x00, 0x01, 0xFF},
 };
 /* D_801E2070 */
-u8 g_FishingTechGlyphs[][2] = {
+FishingTechGlyph g_FishingTechGlyphs[2] = {
     {0x92, 0x00},
     {0x81, 0x00}
 };

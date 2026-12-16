@@ -514,37 +514,6 @@ ASSERT_OFFSET(CameraOrbitState, step_frames, 0x3C);
 ASSERT_OFFSET(CameraOrbitState, offset, 0x40);
 ASSERT_SIZE(CameraOrbitState, 0x50);
 
-/* The area camera and draw state block, immediately after g_AreaMap. */
-typedef struct AreaCameraDrawState {
-    s16 offset_x;              /* 0x00 - g_AreaCameraOffsetX */
-    s16 offset_y;              /* 0x02 - g_AreaCameraOffsetY */
-    s16 offset_z;              /* 0x04 - g_AreaCameraOffsetZ */
-    s16 speed;                 /* 0x06 - g_AreaCameraSpeed */
-    s16 height_delta;          /* 0x08 - g_AreaCameraHeightDelta */
-    u8  moving;                /* 0x0A - g_AreaCameraMoving */
-    u8  refresh_count;         /* 0x0B - g_AreaCameraRefreshCount */
-    u16 prim_free_index;       /* 0x0C - g_AreaCellPrimFreeIndex */
-    u16 pad_0E;                /* 0x0E - D_80149336 */
-    s16 tile_remainder_y;      /* 0x10 - g_AreaTileRemainderY */
-    u8  pad_12;                /* 0x12 */
-    u8  scene_mode;            /* 0x13 - g_AreaSceneMode */
-    u8  pad_14;                /* 0x14 */
-    u8  cell_packet_count;     /* 0x15 - g_AreaCellPacketCount */
-    u8  draw_mode;             /* 0x16 - g_AreaDrawMode */
-    u8  pad_17;                /* 0x17 */
-    u8  height_offset_enabled; /* 0x18 - g_AreaHeightOffsetEnabled */
-    u8  pad_19;                /* 0x19 */
-} AreaCameraDrawState;
-
-ASSERT_OFFSET(AreaCameraDrawState, speed, 0x06);
-ASSERT_OFFSET(AreaCameraDrawState, moving, 0x0A);
-ASSERT_OFFSET(AreaCameraDrawState, prim_free_index, 0x0C);
-ASSERT_OFFSET(AreaCameraDrawState, tile_remainder_y, 0x10);
-ASSERT_OFFSET(AreaCameraDrawState, scene_mode, 0x13);
-ASSERT_OFFSET(AreaCameraDrawState, draw_mode, 0x16);
-ASSERT_OFFSET(AreaCameraDrawState, height_offset_enabled, 0x18);
-ASSERT_SIZE(AreaCameraDrawState, 0x1A);
-
 #define AREA_CELL_TYPE_MASK 0xF0
 
 /* High-nibble map cell collision and behavior classes (Area_CellGetCode & AREA_CELL_TYPE_MASK). */

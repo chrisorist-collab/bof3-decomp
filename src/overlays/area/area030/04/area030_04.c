@@ -2724,14 +2724,15 @@ MATCH void Fishing_GuideTechStep(void) {
             }
             if (row == SELF(FishingState)->saved_index) {
                 if ((u8)(SELF(FishingState)->timer % 12) < 10 && col == page) {
-                    UI_TextDraw((s16)(col * 12 + 132), (s16)(row * 13 + 155), cell, 1, g_FishingTechGlyphs[cell]);
+                    UI_TextDraw((s16)(col * 12 + 132), (s16)(row * 13 + 155), cell, 1,
+                                &g_FishingTechGlyphs[cell].glyph);
                 } else {
                     UI_TextDrawString((s16)(col * 12 + 132), (s16)(row * 13 + 158), (u8)(g_FishingCells[row][col] * 3),
-                                      1, g_FishingTechGlyphs[g_FishingCells[row][col]]);
+                                      1, &g_FishingTechGlyphs[g_FishingCells[row][col]].glyph);
                 }
             } else {
                 UI_TextDrawString((s16)(col * 12 + 132), (s16)(row * 13 + 158), (u8)(7 - cell), 1,
-                                  g_FishingTechGlyphs[cell]);
+                                  &g_FishingTechGlyphs[cell].glyph);
             }
         }
     }

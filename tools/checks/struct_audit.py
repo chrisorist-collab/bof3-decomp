@@ -80,7 +80,7 @@ SINGLE_ARR_FIELD = re.compile(
     r"\s+[A-Za-z_]\w*\s*\[\s*([^\]]+)\s*\]\s*$"
 )
 FLAT_2D_ARRAY = re.compile(
-    r"\b(?:u8|s8|u16|s16|u32|s32)\s+([A-Za-z_]\w*)\s*\[\s*[^\]]*\s*\]\s*\[\s*2\s*\]"
+    r"\b(?:u8|s8|u16|s16|u32|s32)\s+([A-Za-z_]\w*)\s*\[\s*[^\]]*\s*\]\s*\[\s*2\s*\](?!\s*\[)"
 )
 PTR_TYPEDEFS = re.compile(
     r"\b(?:Callback|uptr|sptr|O_TAG|OT_TYPE|P_TAG|P_CODE|"
@@ -99,23 +99,21 @@ NARROW_INT_MEMBER = re.compile(
 )
 IDENT_RE = re.compile(r"\b[A-Za-z_]\w*\b")
 PREFIX_RE = re.compile(r"^(g_|s_)([A-Z][a-z0-9]+(?:[A-Z][a-z0-9]+)?)")
-SCALAR_TYPES = frozenset(
-    {
-        "u8",
-        "s8",
-        "u16",
-        "s16",
-        "u32",
-        "s32",
-        "vu8",
-        "vs8",
-        "vu16",
-        "vs16",
-        "bool",
-        "short",
-        "int",
-    }
-)
+SCALAR_TYPE_SIZES: dict[str, int] = {
+    "u8": 1,
+    "s8": 1,
+    "vu8": 1,
+    "vs8": 1,
+    "bool": 1,
+    "u16": 2,
+    "s16": 2,
+    "vu16": 2,
+    "vs16": 2,
+    "short": 2,
+    "u32": 4,
+    "s32": 4,
+    "int": 4,
+}
 
 
 @dataclass(frozen=True)
@@ -278,8 +276,8 @@ def scan_contiguous_globals(root: Path) -> list[str]:
             is_scalar = (
                 entry.name.startswith(("g_", "s_"))
                 and not entry.name.startswith("s_gap_")
-                and ty in SCALAR_TYPES
-                and (entry.size or 0) <= 4
+                and ty in SCALAR_TYPE_SIZES
+                and (entry.size or 0) == SCALAR_TYPE_SIZES[ty]
             )
             m = PREFIX_RE.match(entry.name) if is_scalar else None
             prefix = m.group(0) if m else None

@@ -182,8 +182,8 @@ g_ShisuBase = { addr = 0x801DA0A5, type = "s8", size = 0x3, source = "The base m
 g_ShisuBaseR = { addr = 0x801DA0A5, type = "u8", size = 0x1, alias = true, source = "The base model's red tint as its own global, for func_801D2978; the same byte as g_ShisuBase[0]." }
 g_ShisuBaseG = { addr = 0x801DA0A6, type = "u8", size = 0x1, alias = true, source = "The base model's green tint; the same byte as g_ShisuBase[1]." }
 g_ShisuBaseB = { addr = 0x801DA0A7, type = "u8", size = 0x1, alias = true, source = "The base model's blue tint; the same byte as g_ShisuBase[2]." }
-g_ShisuBaseAngleX = { addr = 0x801DA0AC, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.angle.x of the base model." }
-g_ShisuBaseAngleY = { addr = 0x801DA0B0, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.angle.y of the base model." }
+g_ShisuBaseAngleX = { addr = 0x801DA0AC, type = "s32", size = 0x4, alias = true, source = "Shisu_InitModels sets Actor.angle.x of the base model." }
+g_ShisuBaseAngleY = { addr = 0x801DA0B0, type = "s32", size = 0x4, alias = true, source = "Shisu_InitModels sets Actor.angle.y of the base model." }
 g_ShisuBaseAngle = { addr = 0x801DA0B4, type = "s32", size = 0x4, source = "12-bit turn angle of the shisu base model: each frame adds 0x20, and a stop snaps it to a multiple of 0x40." }
 g_ShisuToppingX = { addr = 0x801DA0F4, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.pos.x.fixed of the topping model." }
 g_ShisuToppingY = { addr = 0x801DA0F8, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.pos.y.fixed of the topping model." }
@@ -195,7 +195,7 @@ g_ShisuTopping = { addr = 0x801DA11D, type = "s8", size = 0x3, source = "The top
 g_ShisuToppingR = { addr = 0x801DA11D, type = "u8", size = 0x1, alias = true, source = "The topping model's red tint as its own global, for func_801D2ADC; the same byte as g_ShisuTopping[0]." }
 g_ShisuToppingG = { addr = 0x801DA11E, type = "u8", size = 0x1, alias = true, source = "The topping model's green tint as its own global, for func_801D2ADC; the same byte as g_ShisuTopping[1]." }
 g_ShisuToppingB = { addr = 0x801DA11F, type = "u8", size = 0x1, alias = true, source = "The topping model's blue tint as its own global, for func_801D2ADC; the same byte as g_ShisuTopping[2]." }
-g_ShisuToppingAngleX = { addr = 0x801DA124, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.angle.x of the topping model." }
-g_ShisuToppingAngleY = { addr = 0x801DA128, type = "s32", size = 0x4, source = "Shisu_InitModels sets Actor.angle.y of the topping model." }
+g_ShisuToppingAngleX = { addr = 0x801DA124, type = "s32", size = 0x4, alias = true, source = "Shisu_InitModels sets Actor.angle.x of the topping model." }
+g_ShisuToppingAngleY = { addr = 0x801DA128, type = "s32", size = 0x4, alias = true, source = "Shisu_InitModels sets Actor.angle.y of the topping model." }
 g_ShisuToppingAngle = { addr = 0x801DA12C, type = "s32", size = 0x4, source = "12-bit turn angle of the shisu topping model: each frame adds or subtracts 0x20, and a stop snaps it to a multiple of 0x40." }
 D_801F501C = { addr = 0x801F501C, type = "s32", size = 0x4, source = "Pointer cell read by func_801D27BC; its value points to the record whose words 1 and 3 the function reads." }

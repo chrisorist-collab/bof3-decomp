@@ -19,17 +19,7 @@ include/area/map.h:party
 include/area/map.h:setup
 include/area/part.h:limit
 include/audio/audio.h:cd_result
-include/audio/audio.h:pad_1E
 include/audio/audio.h:pad_2A
-include/audio/audio.h:pad_32
-include/audio/audio.h:pan
-include/audio/audio.h:pan_pos
-include/audio/audio.h:selection_voices
-include/audio/audio.h:target_pan
-include/audio/audio.h:target_vol
-include/audio/audio.h:vab_ids
-include/audio/audio.h:vol
-include/audio/audio.h:vol_step
 include/audio/sep.h:data_size
 include/audio/sep.h:resolution
 include/audio/sep.h:sequence_id
@@ -118,13 +108,8 @@ include/game/enemy.h:drops
 include/game/enemy.h:panel_offset
 include/game/enemy.h:script_args
 include/game/enemy.h:unk_0B
-include/game/fairy.h:active_list
 include/game/fairy.h:name
-include/game/fairy.h:pad_15
-include/game/fairy.h:pad_2E
-include/game/fairy.h:roster_slots
 include/game/fairy.h:stats
-include/game/fairy.h:updates
 include/game/game.h:D_801C7F74
 include/game/game.h:D_801C8384
 include/game/game.h:D_801CA624
@@ -2449,7 +2434,6 @@ src/overlays/area/area030/04/area030_04.h:g_FishingStepHandlers
 src/overlays/area/area030/04/area030_04.h:g_FishingSubStepHandlers
 src/overlays/area/area030/04/area030_04.h:g_FishingSurveyHandlers
 src/overlays/area/area030/04/area030_04.h:g_FishingTechGlyphs
-src/overlays/area/area030/04/area030_04.h:g_FishingTechGlyphs
 src/overlays/area/area030/04/area030_04.h:g_FishingTrades
 src/overlays/area/area030/04/area030_04.h:g_FishingTwoDigitFormat
 src/overlays/area/area030/04/area030_04.h:g_FishingUnknownLabel
@@ -2520,7 +2504,6 @@ src/overlays/area/area030/04/data.c:g_FishingSprites
 src/overlays/area/area030/04/data.c:g_FishingStepHandlers
 src/overlays/area/area030/04/data.c:g_FishingSubStepHandlers
 src/overlays/area/area030/04/data.c:g_FishingSurveyHandlers
-src/overlays/area/area030/04/data.c:g_FishingTechGlyphs
 src/overlays/area/area030/04/data.c:g_FishingTechGlyphs
 src/overlays/area/area030/04/data.c:g_FishingTrades
 src/overlays/area/area030/04/data.c:g_FishingUnknownLabel
@@ -3219,6 +3202,11 @@ src/overlays/area/area048/13/overlay_data.c:D_801F4D80
 src/overlays/area/area048/13/overlay_data.c:D_801F4D94
 src/overlays/area/area048/13/overlay_data.c:D_801F4D94
 src/overlays/area/area048/13/overlay_data.c:D_801F4D94
+src/overlays/area/area048/13/overlay_data.c:D_801F4DF4
+src/overlays/area/area048/13/overlay_data.c:D_801F4DF4
+src/overlays/area/area048/13/overlay_data.c:D_801F4E34
+src/overlays/area/area048/13/overlay_data.c:D_801F4E34
+src/overlays/area/area048/13/overlay_data.c:D_801F4E34
 src/overlays/area/area048/13/overlay_data.c:D_801F4E54
 src/overlays/area/area048/13/overlay_data.c:D_801F4E6C
 src/overlays/area/area048/13/overlay_data.c:D_801F5198
@@ -6623,7 +6611,6 @@ src/overlays/area/area142/13/area142_13.h:D_801F3554
 src/overlays/area/area142/13/area142_13.h:D_801F355C
 src/overlays/area/area142/13/area142_13.h:g_AreaSubStepHandlers
 src/overlays/area/area143/13/area143_13.h:D_801F4320
-src/overlays/area/area143/13/area143_13.h:D_801F4320
 src/overlays/area/area143/13/area143_13.h:D_801F5308
 src/overlays/area/area143/13/area143_13.h:g_AreaModeHandlers
 src/overlays/area/area143/13/area143_13.h:g_PartyMemberMessages
@@ -6632,7 +6619,7 @@ src/overlays/area/area143/13/area_mode_handlers.c:g_AreaModeHandlers
 src/overlays/area/area143/13/area_mode_handlers.c:g_AreaStepHandlers
 src/overlays/area/area143/13/overlay_data_1.c:area143_13_payload
 src/overlays/area/area143/13/overlay_data_2.c:D_801F4320
-src/overlays/area/area143/13/overlay_data_2.c:D_801F4320
+src/overlays/area/area143/13/overlay_data_2.c:D_801F4324
 src/overlays/area/area143/13/overlay_data_2.c:D_801F4ABC
 src/overlays/area/area143/13/overlay_data_2.c:D_801F4AF8
 src/overlays/area/area143/13/overlay_data_2.c:D_801F5174

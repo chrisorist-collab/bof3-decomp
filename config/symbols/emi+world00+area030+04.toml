@@ -282,7 +282,7 @@ g_FishingGuideDepthHandlers = { addr = 0x801E2014, type = "Callback", size = 0x1
 g_FishingBannerSteps = { addr = 0x801E2024, type = "FishingBannerStep", size = 0x24, source = "Script id, duration, and depth delta rows for guide page 3 depth banner demo." }
 g_FishingGuideTechHandlers = { addr = 0x801E2048, type = "Callback", size = 0x8, source = "Sub-step handlers for guide page 4 (lure technique rhythm demo)." }
 g_FishingCells = { addr = 0x801E2050, type = "u8", size = 0x20, source = "Four 8-byte rhythm cell rows for the fishing technique guide." }
-g_FishingTechGlyphs = { addr = 0x801E2070, type = "u8", size = 0x4, source = "Glyph bytes drawn for inactive and active beats in the lure technique guide." }
+g_FishingTechGlyphs = { addr = 0x801E2070, type = "FishingTechGlyph", size = 0x4, source = "Glyph bytes drawn for inactive and active beats in the lure technique guide." }
 g_FishingGuideReelHandlers = { addr = 0x801E2074, type = "Callback", size = 0x8, source = "Sub-step handlers for guide page 5 (reel cursor demo)." }
 g_FishingGuideReelSteps = { addr = 0x801E207C, type = "FishingAnimationStep", size = 0x48, source = "Animation steps driving the guide page 5 reel cursor demonstration." }
 g_FishingGuideTensionHandlers = { addr = 0x801E20C4, type = "Callback", size = 0x8, source = "Sub-step handlers for guide page 6 (line tension warning demo)." }

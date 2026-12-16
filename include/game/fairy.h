@@ -94,25 +94,6 @@ typedef struct FairyVillageUpdate {
 
 ASSERT_SIZE(FairyVillageUpdate, 0x2);
 
-/* The fairy-village scratch block (flush before g_Game). */
-typedef struct FairyVillageState {
-    u8                 roster_slots[0x14];  /* 0x00 - D_80145E30 */
-    u8                 roster_count;        /* 0x14 - D_80145E44 */
-    u8                 pad_15[3];           /* 0x15 */
-    u8                 active_list[0x14];   /* 0x18 - D_80145E48 */
-    u8                 pending_queue_count; /* 0x2C - g_FairyVillagePendingQueueCount */
-    u8                 update_count;        /* 0x2D - g_FairyVillageUpdateCount */
-    u8                 pad_2E[2];           /* 0x2E */
-    FairyVillageUpdate updates[24];         /* 0x30 - D_80145E60 */
-} FairyVillageState;
-
-ASSERT_OFFSET(FairyVillageState, roster_count, 0x14);
-ASSERT_OFFSET(FairyVillageState, active_list, 0x18);
-ASSERT_OFFSET(FairyVillageState, pending_queue_count, 0x2C);
-ASSERT_OFFSET(FairyVillageState, update_count, 0x2D);
-ASSERT_OFFSET(FairyVillageState, updates, 0x30);
-ASSERT_SIZE(FairyVillageState, 0x60);
-
 /* D_80145E30 */
 extern u8                 g_FairyDeathList[FAIRY_ROSTER_LIST_SIZE];
 /* D_80145E48 */

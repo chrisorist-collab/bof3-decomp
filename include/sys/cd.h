@@ -122,21 +122,9 @@ ASSERT_SIZE(EMIStream, 0x32C);
 /* D_80146450 */
 extern EMIStream g_EmiStream;
 
-/* The EMI VRAM transfer state layout. The four byte globals and D_8018B4B0 stay separate
+/* The EMI VRAM transfer globals (g_EmiVRAMType..g_EmiVRAMStep and D_8018B4B0) stay separate
  * symbols in slus.h: folding them into one struct hoists a shared base in EMI_LoadToVRAM and
  * shifts GCC 2.7.2 code size by 8 bytes. */
-typedef struct EMIVRAMLoader {
-    u32 vram_type;        /* 0x00 - g_EmiVRAMType */
-    u32 vram_row;         /* 0x04 - g_EmiVRAMRow */
-    u32 vram_entry_count; /* 0x08 - g_EmiVRAMEntryCount */
-    u32 vram_step;        /* 0x0C - g_EmiVRAMStep */
-    u32 reserved_10;      /* 0x10 - D_8018B4B0 */
-} EMIVRAMLoader;
-
-ASSERT_OFFSET(EMIVRAMLoader, vram_row, 0x04);
-ASSERT_OFFSET(EMIVRAMLoader, vram_entry_count, 0x08);
-ASSERT_OFFSET(EMIVRAMLoader, vram_step, 0x0C);
-ASSERT_SIZE(EMIVRAMLoader, 0x14);
 
 /* The EXE-side stream entry points are registry rows (EMI_Ldr*). */
 

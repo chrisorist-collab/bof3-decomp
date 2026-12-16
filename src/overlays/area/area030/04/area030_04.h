@@ -542,33 +542,41 @@ struct FishingPanelRows {
 };
 
 /* D_801E1F14 */
-extern FishingCueColors         g_FishingCueColors;
+extern FishingCueColors      g_FishingCueColors;
 /* D_801E1F20 */
-extern u8                       g_FishingPromptSets[][4];
+extern u8                    g_FishingPromptSets[][4];
 /* D_801E1F44 */
-extern Callback                 g_FishingPromptStepHandlers[];
+extern Callback              g_FishingPromptStepHandlers[];
 /* D_801E1F78 */
-extern Callback                 g_FishingStepHandlers[];
+extern Callback              g_FishingStepHandlers[];
 /* D_801E1FBC */
-extern Callback                 g_FishingModeModeHandlers[];
+extern Callback              g_FishingModeModeHandlers[];
 /* D_801E1FD4 */
-extern Callback                 g_FishingGuideIntroHandlers[];
+extern Callback              g_FishingGuideIntroHandlers[];
 /* D_801E1FE8 */
-extern FishingGuideRyuStep      g_FishingGuideRyuSteps[FISHING_GUIDE_RYU_STEP_COUNT];
+extern FishingGuideRyuStep   g_FishingGuideRyuSteps[FISHING_GUIDE_RYU_STEP_COUNT];
 /* D_801E2000 */
-extern Callback                 g_FishingGuideGaugeHandlers[FISHING_GUIDE_GAUGE_HANDLERS];
+extern Callback              g_FishingGuideGaugeHandlers[FISHING_GUIDE_GAUGE_HANDLERS];
 /* D_801E2008 */
-extern FishingGuideGaugeStep    g_FishingGuideGaugeSteps[FISHING_GUIDE_GAUGE_STEPS];
+extern FishingGuideGaugeStep g_FishingGuideGaugeSteps[FISHING_GUIDE_GAUGE_STEPS];
 /* D_801E2014 */
-extern Callback                 g_FishingGuideDepthHandlers[];
+extern Callback              g_FishingGuideDepthHandlers[];
 /* D_801E2024 */
-extern FishingBannerStep        g_FishingBannerSteps[FISHING_BANNER_STEP_COUNT];
+extern FishingBannerStep     g_FishingBannerSteps[FISHING_BANNER_STEP_COUNT];
 /* D_801E2048 */
-extern Callback                 g_FishingGuideTechHandlers[];
+extern Callback              g_FishingGuideTechHandlers[];
 /* D_801E2050 */
-extern u8                       g_FishingCells[][8];
+extern u8                    g_FishingCells[][8];
+
 /* D_801E2070 */
-extern u8                       g_FishingTechGlyphs[][2];
+typedef struct FishingTechGlyph {
+    u8 glyph;
+    u8 terminator;
+} FishingTechGlyph;
+
+ASSERT_SIZE(FishingTechGlyph, 0x2);
+
+extern FishingTechGlyph         g_FishingTechGlyphs[2];
 /* D_801E2074 */
 extern Callback                 g_FishingGuideReelHandlers[];
 /* D_801E207C */

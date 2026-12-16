@@ -29,7 +29,7 @@ extern Step2 D_801F42E8[SPARK_EMITTER_COUNT];
 extern Callback g_AreaModeHandlers[];
 
 /* The texture-coordinate base pair the beam's ring band picks by its flag. */
-extern u8                  D_801F4320[][2];
+extern Vec2U8              D_801F4320[2];
 /* D_801F52FC */
 extern PartyMemberMessages g_PartyMemberMessages[1];
 extern Callback            D_801F5308[];
