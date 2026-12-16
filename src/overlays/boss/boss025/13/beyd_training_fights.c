@@ -300,7 +300,7 @@ MATCH static void Boss_InstallTraining1Hooks(void) {
     g_BossSavedTrainingHP = hp;
     *hp_cell              = max_hp;
     g_BossSavedTrainingAP = ap;
-    D_80145F1A[0]         = max_ap;
+    g_PartyLeaderAP[0]    = max_ap;
 }
 
 /* func_800C2208 */
@@ -399,7 +399,7 @@ MATCH static u8 Boss_RunTraining1Event(u32 mode) {
 MATCH static void Boss_ChooseTraining1Ending(void) {
     g_ScenarioState.sub_step = 4;
     g_Game.members[0].chr.hp = g_BossSavedTrainingHP;
-    D_80145F1A[0]            = g_BossSavedTrainingAP;
+    g_PartyLeaderAP[0]       = g_BossSavedTrainingAP;
     Battle_EndToArea();
 }
 

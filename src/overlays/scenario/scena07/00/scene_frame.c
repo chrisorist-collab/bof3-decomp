@@ -1145,7 +1145,7 @@ MATCH void Scene_ModeEnterArea(void) {
             Scene_SetupParty(2);
             g_ScenarioState.step     = 3;
             g_ScenarioState.sub_step = 0;
-            D_80146258 |= 8;
+            g_GameFlags |= 8;
         }
     }
     g_ScenarioMode = 2;

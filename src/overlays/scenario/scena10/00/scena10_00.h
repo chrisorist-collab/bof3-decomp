@@ -31,7 +31,7 @@ enum {
 };
 
 FAKE_ALIAS_DECL(u8 g_StashedPartyIds[PARTY_SLOT_COUNT]);
-FAKE_ALIAS_DECL(s16 D_801492DA);
+FAKE_ALIAS_DECL(s16 g_AreaCameraAngleY);
 extern u8         D_80181BD7;
 /* D_801F6C04 */
 extern const char g_FormatString[SCENA10_FORMAT_STRING_BYTES];
@@ -103,20 +103,20 @@ extern u8  g_SceneCameraShaking;
 /* D_801FE97C */
 
 /* The two end-of-pan actors of Scene_RunTidalCaves: spawn a type 0x13 actor on layer 0x40 with the given x and z scene rotation and the current y. */
-#define SCENA10_SPAWN_ANGLED_ACTOR(angle_x, angle_z)                                  \
-    do {                                                                              \
-        u8 slot;                                                                      \
-                                                                                      \
-        slot                        = Actor_FindFreeSpawned();                        \
-        g_ScratchPad.cells.bytes[0] = slot;                                           \
-        if (slot != GAME_NONE) {                                                      \
-            g_SpawnedActors[slot].header.flags                          = 1;          \
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;       \
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = (angle_x);  \
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = D_801492DA; \
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = (angle_z);  \
-            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x40;       \
-        }                                                                             \
+#define SCENA10_SPAWN_ANGLED_ACTOR(angle_x, angle_z)                                          \
+    do {                                                                                      \
+        u8 slot;                                                                              \
+                                                                                              \
+        slot                        = Actor_FindFreeSpawned();                                \
+        g_ScratchPad.cells.bytes[0] = slot;                                                   \
+        if (slot != GAME_NONE) {                                                              \
+            g_SpawnedActors[slot].header.flags                          = 1;                  \
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;               \
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = (angle_x);          \
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngleY; \
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = (angle_z);          \
+            g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x40;               \
+        }                                                                                     \
     } while (0)
 
 /* The actor-start members of 3D8C.c: start the actor, then raise a scene flag. They differ only in the three constants. */

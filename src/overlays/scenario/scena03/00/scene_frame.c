@@ -638,7 +638,7 @@ MATCH void Scene_RunMyrnegAwakening(void) {
                 g_SpawnedActors[slot].header.flags                          = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x31A;
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = D_801492DA;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngleY;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x360;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0xF0;
             }

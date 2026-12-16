@@ -29,7 +29,7 @@ MATCH void Scene_RunManorDeparture(void) {
             break;
         case 5:
             if (WINDOW_EFFECT_IDLE()) {
-                D_80146871 |= 1;
+                g_ScenarioFlags |= 1;
                 g_AreaDrawFlags          = 0;
                 g_ScenarioState.sub_step = 7;
                 Area_InitMapRenderer();

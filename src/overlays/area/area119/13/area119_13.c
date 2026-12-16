@@ -102,8 +102,8 @@ MATCH static void Area_HugeSlugShakeNudgeY(void) {
 
     i    = 0;
     work = SELF(Actor);
-    SELF_SET(&D_80146920);
-    actor = &D_80146920;
+    SELF_SET(&g_ActorSlot1);
+    actor = &g_ActorSlot1;
     do {
         actor->pos.y.fixed += 0x400;
         i++;
@@ -134,8 +134,8 @@ MATCH static void Area_HugeSlugShakeBackY(void) {
 
     i    = 0;
     work = SELF(Actor);
-    SELF_SET(&D_80146920);
-    actor = &D_80146920;
+    SELF_SET(&g_ActorSlot1);
+    actor = &g_ActorSlot1;
     do {
         actor->pos.y.fixed -= 0x400;
         i++;
@@ -153,8 +153,8 @@ MATCH static void Area_HugeSlugShakeNudgeX(void) {
 
     i    = 0;
     work = SELF(Actor);
-    SELF_SET(&D_80146920);
-    actor = &D_80146920;
+    SELF_SET(&g_ActorSlot1);
+    actor = &g_ActorSlot1;
     do {
         actor->pos.x.fixed += 0x400;
         i++;
@@ -185,8 +185,8 @@ MATCH static void Area_HugeSlugShakeBackX(void) {
 
     i    = 0;
     work = SELF(Actor);
-    SELF_SET(&D_80146920);
-    actor = &D_80146920;
+    SELF_SET(&g_ActorSlot1);
+    actor = &g_ActorSlot1;
     do {
         actor->pos.x.fixed -= 0x400;
         i++;

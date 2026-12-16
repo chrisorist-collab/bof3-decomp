@@ -575,8 +575,8 @@ MATCH void Area_ZombieDragonPlaceScene(void) {
     facing = leader[-0x71] & 7;
     for (index = 0; index < 5; index++) {
         if (facing == g_AreaZombieDragonFacingCells[index].facing &&
-            D_80147B26[0] == g_AreaZombieDragonFacingCells[index].x &&
-            D_80147B26[2] == g_AreaZombieDragonFacingCells[index].y) {
+            g_PartyActor1CellX[0] == g_AreaZombieDragonFacingCells[index].x &&
+            g_PartyActor1CellX[2] == g_AreaZombieDragonFacingCells[index].y) {
             break;
         }
     }

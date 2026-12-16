@@ -10,7 +10,7 @@
 #define AREA015_GUARD_LOOK_ANIMS_BYTES     4
 #define AREA015_PATROL_STEP_HANDLERS_COUNT 2
 
-FAKE_ALIAS_DECL(u8 D_80146871);
+FAKE_ALIAS_DECL(u8 g_ScenarioFlags);
 extern EncounterZone* const g_EncounterZones[AREA_COUNT];
 /* Step tables the step bytes select. */
 /* D_801F40F0 */

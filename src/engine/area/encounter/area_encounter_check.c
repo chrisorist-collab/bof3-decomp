@@ -56,18 +56,18 @@ MATCH void Area_EncounterRollThreshold(u32 keep_armed) {
     s32                  bound_b;
 
     if (g_Game.flags & 0x20) {
-        D_80145FB8 = 0;
+        g_EncounterStepThreshold = 0;
         return;
     }
     entry = (const EncounterZone*)Area_EncounterFindZone(COORD_INT(g_Game.members[0].pos.x),
                                                          COORD_INT(g_Game.members[0].pos.y));
     total = s_EncounterStepThresholds[entry->rate * 2];
     if (total == 0) {
-        D_80145FB8 = 0;
+        g_EncounterStepThreshold = 0;
         return;
     }
     if ((keep_armed & BYTE_MASK) != 0) {
-        if (D_80145FB8 == 0)
+        if (g_EncounterStepThreshold == 0)
             keep_armed = 0;
         if ((keep_armed & BYTE_MASK) != 0)
             goto check;
@@ -113,10 +113,10 @@ MATCH void Area_EncounterRollThreshold(u32 keep_armed) {
     }
     goto store;
 check:
-    if (D_80145FB8 < (total & BYTE_MASK))
+    if (g_EncounterStepThreshold < (total & BYTE_MASK))
         return;
 store:
-    D_80145FB8 = total & BYTE_MASK;
+    g_EncounterStepThreshold = total & BYTE_MASK;
 }
 
 /* func_801B3EB0 */
@@ -130,13 +130,13 @@ MATCH s32 Area_EncounterCanStart(void) {
     s32    dy;
 
     if (g_Game.flags & 0x20) {
-        D_80145FB8 = 0;
+        g_EncounterStepThreshold = 0;
     }
     if (((EncounterZone*)Area_EncounterFindZone(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)))
             ->rate == 0) {
-        D_80145FB8 = 0;
+        g_EncounterStepThreshold = 0;
     }
-    if (D_80145FB8 == 0) {
+    if (g_EncounterStepThreshold == 0) {
         return 0;
     }
     if (g_Game.members[0].u.field.counter.unsigned_value < 4) {
@@ -144,7 +144,7 @@ MATCH s32 Area_EncounterCanStart(void) {
     } else {
         value = (u16)g_EncounterSteps;
     }
-    if (value < HOOK_VALUE(HOOK_ENCOUNTER, D_80145FB8, value)) {
+    if (value < HOOK_VALUE(HOOK_ENCOUNTER, g_EncounterStepThreshold, value)) {
         return 0;
     }
     if (g_Game.members[0].status.field.flags.unsigned_value & AREA_LOAD_FLAG_WORLD_MAP) {

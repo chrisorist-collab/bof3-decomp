@@ -161,7 +161,8 @@ MATCH static bool Area_EncounterPlaceParty(void) {
             x = g_EncounterOriginX + s_EncounterOriginNudges[i].x;
             y = g_EncounterOriginY + s_EncounterOriginNudges[i].y;
             if (((Area_CheckReach(x, y, 1) & BYTE_MASK) != 0) &&
-                ((Area_CanWalkBetween(D_80143F2A, D_80143F2A, FIX_INT(x), FIX_INT(y)) & BYTE_MASK) != 0)) {
+                ((Area_CanWalkBetween(g_EncounterOriginCellY, g_EncounterOriginCellY, FIX_INT(x), FIX_INT(y)) &
+                  BYTE_MASK) != 0)) {
                 break;
             }
         }

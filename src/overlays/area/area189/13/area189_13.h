@@ -28,7 +28,7 @@ extern sptr g_AreaGridActors[AREA189_GRID_ACTOR_CAPACITY];
 
 /* The game-overlay state bytes the cancel paths reset. */
 
-FAKE_ALIAS_DECL(u16 D_801492DC);
+FAKE_ALIAS_DECL(s16 g_AreaCameraAngleZ);
 
 /* The camera view rotation the refresh compares against. */
 /* The number of words in the cell packet list. */

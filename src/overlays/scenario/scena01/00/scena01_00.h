@@ -22,7 +22,7 @@ enum {
 FAKE_ALIAS_DECL(u8 g_Scenario1Flags[SCENA01_FLAG_ALIAS_BYTES]);
 FAKE_ALIAS_DECL(u8 g_ChestFlags[SCENA01_CHEST_ALIAS_BYTES]);
 
-FAKE_ALIAS_DECL(u8 D_80146871);
+FAKE_ALIAS_DECL(u8 g_ScenarioFlags);
 
 /* g_SceneModeTasks */
 /* D_801FE26C */

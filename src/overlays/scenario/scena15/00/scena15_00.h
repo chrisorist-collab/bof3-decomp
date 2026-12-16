@@ -67,8 +67,8 @@ extern Scena15SpriteCell g_SceneBandSpriteCells[SCENE_BAND_SPRITE_CELL_COUNT];
 void Area_AddSpark(void);
 /* D_80143F49 */
 FAKE_ALIAS_DECL(u8 g_AreaScrollMode);
-FAKE_ALIAS_DECL(s16 D_801492DA);
-FAKE_ALIAS_DECL(s16 D_801492DC);
+FAKE_ALIAS_DECL(s16 g_AreaCameraAngleY);
+FAKE_ALIAS_DECL(s16 g_AreaCameraAngleZ);
 /* D_801FE5CC */
 extern PORT(const) Callback g_BandModeHandlers[SCENA15_BAND_MODE_HANDLERS_COUNT];
 /* D_801FE608 */

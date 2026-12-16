@@ -245,10 +245,10 @@ FAKE_ALIAS_DECL(u8 g_GameLastCellType); /* 0x80143F06 */
 /* D_80143F08 */
 FAKE_ALIAS_DECL(volatile u32 g_GameLastX); /* 0x80143F08 */
 /* D_80143F0C */
-FAKE_ALIAS_DECL(volatile u32 g_GameLastY); /* 0x80143F0C */
-FAKE_ALIAS_DECL(s16 D_80143F16);           /* 0x80143F16; signed high halfword of the context bundle */
-FAKE_ALIAS_DECL(s16 D_80143F1A);           /* 0x80143F1A */
-FAKE_ALIAS_DECL(s16 D_80143F2A);           /* integer half of g_EncounterOriginY */
+FAKE_ALIAS_DECL(volatile u32 g_GameLastY);   /* 0x80143F0C */
+FAKE_ALIAS_DECL(s16 g_GameEntryCellX);       /* 0x80143F16; signed high halfword of the context bundle */
+FAKE_ALIAS_DECL(s16 g_GameEntryCellY);       /* 0x80143F1A */
+FAKE_ALIAS_DECL(s16 g_EncounterOriginCellY); /* integer half of g_EncounterOriginY */
 /* Scene step byte, countdown halfword and the slot index cached in the scratchpad byte at 0x1F800000. */
 /* D_80143F49 */
 FAKE_ALIAS_DECL(u8 g_AreaScrollMode);
@@ -263,19 +263,19 @@ FAKE_ALIAS_DECL(u8 g_SearchSpotFlags[SEARCH_SPOT_FLAG_BYTES]); /* 0x80144FC4; pe
 FAKE_ALIAS_DECL(u8 g_ChestFlags[CHEST_FLAG_BYTES]);            /* 0x80145004 */
 FAKE_ALIAS_DECL(u32 g_FishingSessions);                        /* 0x8014503C */
 /* D_80145E9B declared in game/state.h. */
-FAKE_ALIAS_DECL(u8 D_80145F00); /* 0x80145F00 */
+FAKE_ALIAS_DECL(u32 g_PartyLeaderSpeedWord); /* 0x80145F00 */
 /* D_80145FB8 declared in game/state.h. */
-FAKE_ALIAS_DECL(volatile u8 D_80146256);
-FAKE_ALIAS_DECL(u8 D_80146260);
-FAKE_ALIAS_DECL(u8 D_80146261);
-FAKE_ALIAS_DECL(u8 D_80146262);
-FAKE_ALIAS_DECL(s32 D_80146264);        /* 0x80146264 */
-FAKE_ALIAS_DECL(s16 D_80146266);        /* 0x80146266 */
-FAKE_ALIAS_DECL(s32 D_80146268);        /* 0x80146268 */
-FAKE_ALIAS_DECL(s16 D_8014626A);        /* 0x8014626A */
-extern u8 D_80146893[ACTOR_POOL_BYTES]; /* 0x80146893 */
-extern u8 D_801468BE[ACTOR_POOL_BYTES]; /* 0x801468BE */
-extern u8 D_801468C2[ACTOR_POOL_BYTES]; /* 0x801468C2 */
+FAKE_ALIAS_DECL(volatile u8 g_GameActionCooldown);
+FAKE_ALIAS_DECL(u8 g_PartyGatherActive);
+FAKE_ALIAS_DECL(u8 g_PartyGatherMode);
+FAKE_ALIAS_DECL(u8 g_PartyGatherMemberIndex);
+FAKE_ALIAS_DECL(s32 g_PartyGatherOriginX);     /* 0x80146264 */
+FAKE_ALIAS_DECL(s16 g_PartyGatherOriginCellX); /* 0x80146266 */
+FAKE_ALIAS_DECL(s32 g_PartyGatherOriginY);     /* 0x80146268 */
+FAKE_ALIAS_DECL(s16 g_PartyGatherOriginCellY); /* 0x8014626A */
+extern u8 D_80146893[ACTOR_POOL_BYTES];        /* 0x80146893 */
+extern u8 D_801468BE[ACTOR_POOL_BYTES];        /* 0x801468BE */
+extern u8 D_801468C2[ACTOR_POOL_BYTES];        /* 0x801468C2 */
 /* D_80147A58 */
 FAKE_ALIAS_DECL(s8 g_MenuSelectValue); /* 0x80148654 */
 FAKE_ALIAS_DECL(s8 D_801490E0);        /* 0x801490E0 */

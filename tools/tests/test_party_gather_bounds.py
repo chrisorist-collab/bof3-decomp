@@ -209,12 +209,12 @@ static void reset_gather(s32 party_size) {
     s_last_pal_y = -1;
 
     g_Game.party_size = party_size;
-    D_80146260 = 1;
-    D_80146262 = 0;
-    D_80146264 = 0;
-    D_80146266 = 7;
-    D_80146268 = 0;
-    D_8014626A = 9;
+    g_PartyGatherActive = 1;
+    g_PartyGatherMemberIndex = 0;
+    g_PartyGatherOriginX = 0;
+    g_PartyGatherOriginCellX = 7;
+    g_PartyGatherOriginY = 0;
+    g_PartyGatherOriginCellY = 9;
     g_Game.walk_flags = AREA_WALK_ACCEPT_LOCK | BIT(1) | BIT(2);
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {
         g_Game.members[i].header.flags = 0xFF;
@@ -231,17 +231,17 @@ int main(void) {
     assert((g_Game.members[0].header.flags & 0x40) == 0);
     assert((g_Game.members[0].status.field.flags.unsigned_value & 0x02) == 0);
     assert(s_battler_clear_calls == 1);
-    assert(D_80146262 == 1);
+    assert(g_PartyGatherMemberIndex == 1);
     assert(s_palette_clear_calls == 1 && s_last_pal_x == 7 && s_last_pal_y == 9);
-    assert(D_80146260 == 0);
+    assert(g_PartyGatherActive == 0);
     assert((g_Game.walk_flags & AREA_WALK_ACCEPT_LOCK) == 0);
 
     /* 2. Party size 2: step 0 then leader move > 0xFFFF updates member 1 and completes gather. */
     reset_gather(2);
     Game_GatherStepFollow();
-    assert(D_80146262 == 1);
+    assert(g_PartyGatherMemberIndex == 1);
     assert(s_palette_clear_calls == 0);
-    assert(D_80146260 == 1);
+    assert(g_PartyGatherActive == 1);
 
     g_Game.members[0].pos.x.fixed = 0x20000;
     Game_GatherStepFollow();
@@ -250,16 +250,16 @@ int main(void) {
     assert(g_Game.members[1].sub.sub_step == 0 && g_Game.members[1].pick.vars == 0);
     assert((g_Game.walk_flags & BIT(1)) == 0);
     assert((g_Game.walk_flags & BIT(2)) != 0);
-    assert(D_80146262 == 2);
+    assert(g_PartyGatherMemberIndex == 2);
     assert(s_palette_clear_calls == 1);
-    assert(D_80146260 == 0);
+    assert(g_PartyGatherActive == 0);
     assert((g_Game.walk_flags & AREA_WALK_ACCEPT_LOCK) == 0);
 
     /* 3. Party size 3: updates members 1 and 2, respecting g_GameFlags mask on slot 1. */
     reset_gather(3);
     g_GameFlags = BIT(1);
     Game_GatherStepFollow();
-    assert(D_80146262 == 1 && s_palette_clear_calls == 0);
+    assert(g_PartyGatherMemberIndex == 1 && s_palette_clear_calls == 0);
 
     g_Game.members[0].pos.y.fixed = 0x20000;
     Game_GatherStepFollow();
@@ -268,33 +268,33 @@ int main(void) {
     assert((g_Game.members[2].header.flags & 0x40) == 0);
     assert(g_Game.members[2].header.mode == 2 && g_Game.members[2].header.step == 2);
     assert((g_Game.walk_flags & BIT(2)) == 0);
-    assert(D_80146262 == 3);
+    assert(g_PartyGatherMemberIndex == 3);
     assert(s_palette_clear_calls == 1);
-    assert(D_80146260 == 0);
+    assert(g_PartyGatherActive == 0);
 
     /* 4. Oversized party_size > 3: stops before members[3] without OOB. */
     reset_gather(4);
-    D_80146262 = 1;
+    g_PartyGatherMemberIndex = 1;
     g_Game.members[0].pos.x.fixed = 0x20000;
     Game_GatherStepFollow();
     assert((g_Game.members[1].header.flags & 0x40) == 0);
     assert((g_Game.members[2].header.flags & 0x40) == 0);
-    assert(D_80146262 == 3);
+    assert(g_PartyGatherMemberIndex == 3);
     assert(s_palette_clear_calls == 0);
 
     /* 5. Corrupted counter >= 16: breaks before shift UB. */
     reset_gather(3);
-    D_80146262 = 16;
+    g_PartyGatherMemberIndex = 16;
     g_Game.members[0].pos.x.fixed = 0x20000;
     Game_GatherStepFollow();
-    assert(D_80146262 == 16);
+    assert(g_PartyGatherMemberIndex == 16);
     assert((g_Game.members[1].header.flags & 0x40) != 0);
 
     reset_gather(3);
-    D_80146262 = 255;
+    g_PartyGatherMemberIndex = 255;
     g_Game.members[0].pos.x.fixed = 0x20000;
     Game_GatherStepFollow();
-    assert(D_80146262 == 255);
+    assert(g_PartyGatherMemberIndex == 255);
     return 0;
 }
 """

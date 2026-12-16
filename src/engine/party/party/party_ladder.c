@@ -74,8 +74,8 @@ MATCH void Party_LadderUpClimb(void) {
     next = COORD_INT(SELF(Actor)->pos.z);
     next += 0x10;
     LOHU(COORD_INT(SELF(Actor)->pos.z)) = next;
-    if ((s16)next >=
-        Area_HeightRead(D_80146264, D_80146268) - g_AreaClimbHeightOffsets[g_Game.current->chr.character_id]) {
+    if ((s16)next >= Area_HeightRead(g_PartyGatherOriginX, g_PartyGatherOriginY) -
+                         g_AreaClimbHeightOffsets[g_Game.current->chr.character_id]) {
         Area_ClimbDismountBegin();
         SELF(Actor)->vars[1]++;
     } else {
@@ -163,7 +163,7 @@ MATCH void Party_LadderDownLeave(void) {
     next = COORD_INT(SELF(Actor)->pos.z);
     next -= 0x10;
     LOHU(COORD_INT(SELF(Actor)->pos.z)) = next;
-    if ((s16)next < Area_HeightRead(D_80146264, D_80146268) - 0x200)
+    if ((s16)next < Area_HeightRead(g_PartyGatherOriginX, g_PartyGatherOriginY) - 0x200)
         g_GameRequest = GAME_REQUEST_AREA_CHANGE;
     Script_AnimStepLoop();
 }

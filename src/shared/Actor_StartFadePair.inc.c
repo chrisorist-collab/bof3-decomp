@@ -32,11 +32,11 @@
     g_Actors[work->vars[1]].pos.y.fixed -= ONE;                                 \
     g_Actors[work->vars[0]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;        \
     g_Actors[SELF(Actor)->vars[1]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT; \
-    cell                              = SELF(Actor);                            \
-    cell4                             = cell->vars[1];                          \
-    cell3                             = cell->vars[0];                          \
-    D_801468E4[cell4 * sizeof(Actor)] = 0;                                      \
-    D_801468E4[cell3 * sizeof(Actor)] = 0;                                      \
+    cell                                    = SELF(Actor);                      \
+    cell4                                   = cell->vars[1];                    \
+    cell3                                   = cell->vars[0];                    \
+    g_ActorTintFlags[cell4 * sizeof(Actor)] = 0;                                \
+    g_ActorTintFlags[cell3 * sizeof(Actor)] = 0;                                \
     GFX_PaletteAllocFade(&g_Actors[work->vars[0]], 15, 0, 0, 1);                \
     GFX_PaletteAllocFade(&g_Actors[work->vars[1]], 0, 0, 15, 1);                \
     SELF(Actor)->timer       = 4;                                               \

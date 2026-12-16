@@ -1018,7 +1018,7 @@ MATCH void Scene_ModeEnterArea(void) {
         g_AreaCameraOffsetZ            = 0xD00;
         g_PartyActors[0].script_cursor = 0;
         g_SceneShakeActive             = 0;
-        D_80147A8C += TO_COORD(12);
+        g_AreaFocusX += TO_COORD(12);
         Scene_SpawnActor(0x31, g_AreaCameraAngle.vx, g_AreaCameraAngle.vy, g_AreaCameraAngle.vz, 0xFF, 0);
     }
     if (g_GameAreaId == AREA_ID_DRAGNIER_WORLD_MAP && SYS_TestFlag(g_SceneFlags, 0xA) &&

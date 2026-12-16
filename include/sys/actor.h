@@ -189,10 +189,9 @@ typedef union ActorRole {
 
 ASSERT_SIZE(ActorRole, 1);
 
-#define ACTOR_PAD_96_BYTES           0x02
-#define ACTOR_POOL_BYTES             0x1430
-#define FISHING_SELECTION_SLOT_COUNT 34
-#define PARTY_ACTOR_SPAN_HALVES      228
+#define ACTOR_PAD_96_BYTES      0x02
+#define ACTOR_POOL_BYTES        0x1430
+#define PARTY_ACTOR_SPAN_HALVES 228
 
 typedef struct Actor {
     TaskHeader header; /* 0x00 */
@@ -375,26 +374,16 @@ extern Actor* g_CurrentActor; /* 0x80146884 */
 /* D_80146888 */
 extern Actor g_Actors[ACTOR_COUNT + PARTY_ACTOR_COUNT];
 
-/* Stride-matched view of Actor.args[1] used by fishing selection loops. */
-typedef struct FishingSelectionState {
-    s32 state; /* 0x00 */
-    u8  pad[sizeof(Actor) - 0x04];
-} FishingSelectionState;
-
-ASSERT_PSX_SIZE(FishingSelectionState, 0x98);
-
 /* The four party rows that follow the 30 field actor rows in g_Actors; scripts and overlays index them by party slot. */
 /* D_80147A58 */
 FAKE_ALIAS_DECL(Actor g_PartyActors[PARTY_ACTOR_COUNT]);
-FAKE_ALIAS_DECL(u8 D_80146889[ACTOR_POOL_BYTES]);
-FAKE_ALIAS_DECL(FishingSelectionState D_801468A4[FISHING_SELECTION_SLOT_COUNT]);
-FAKE_ALIAS_DECL(u8 D_801468BC[ACTOR_POOL_BYTES]);
-FAKE_ALIAS_DECL(u8 D_801468E4[ACTOR_POOL_BYTES]);
-FAKE_ALIAS_DECL(Actor D_80146920);
-FAKE_ALIAS_DECL(WorldPos D_80146954);
-FAKE_ALIAS_DECL(s16 D_80147B26[PARTY_ACTOR_SPAN_HALVES]);
-FAKE_ALIAS_DECL(u32 D_80147B28);
-FAKE_ALIAS_DECL(u32 D_80147B5C);
+FAKE_ALIAS_DECL(u8 g_ActorPosBytes[ACTOR_POOL_BYTES]);
+FAKE_ALIAS_DECL(u8 g_ActorTintFlags[ACTOR_POOL_BYTES]);
+FAKE_ALIAS_DECL(Actor g_ActorSlot1);
+FAKE_ALIAS_DECL(WorldPos g_ActorSlot1Pos);
+FAKE_ALIAS_DECL(s16 g_PartyActor1CellX[PARTY_ACTOR_SPAN_HALVES]);
+FAKE_ALIAS_DECL(u32 g_PartyActor1Y);
+FAKE_ALIAS_DECL(u32 g_PartyActor1AngleZ);
 
 /* D_80147CB8 */
 extern ActorTurnRamp g_ActorTurnRamps[ACTOR_TURN_RAMP_COUNT];

@@ -19,7 +19,7 @@ enum {
     SCENA17_CREDITS_TEXT_BYTES            = 2832,
 };
 
-FAKE_ALIAS_DECL(s8 D_80146873);
+FAKE_ALIAS_DECL(s8 g_ScenarioStagedActorSlot);
 /* D_801F973C */
 extern PORT(const) Callback g_SceneEndingStartHandlers[SCENA17_ENDING_START_HANDLERS_COUNT];
 /* D_801F9748 */

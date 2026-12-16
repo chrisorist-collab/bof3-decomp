@@ -63,7 +63,7 @@ FAKE_ALIAS_DECL(u8 g_PartyFieldOrderSlot1);
 FAKE_ALIAS_DECL(u8 g_PartyFieldOrderSlot2);
 FAKE_ALIAS_DECL(u8 g_PartyBattleOrderSlot2);
 /* D_8014600E and D_801468E4 declared in game/state.h and sys/actor.h. */
-FAKE_ALIAS_DECL(s16 D_801492DA);
+FAKE_ALIAS_DECL(s16 g_AreaCameraAngleY);
 /* D_801FCF24 */
 /* D_801FCF30 */
 extern u8               g_SceneAfterimageSetup[SCENA03_AFTERIMAGE_SETUP_COUNT];
@@ -102,7 +102,7 @@ extern PORT(const) Callback g_SceneWyndiaCellHandlers[SCENA03_WYNDIA_CELL_HANDLE
         dir    = g_ScenarioState.timer & (mask);            \
         scroll = (u16*)&COORD_INT(g_Game.members[0].pos.z); \
         *scroll += (table)[dir] * 16;                       \
-        D_8014600E += (table)[dir] * 16;                    \
+        g_PartyFollower1Height += (table)[dir] * 16;        \
     } while (0)
 
 void Scene_ModeEnterArea(void);

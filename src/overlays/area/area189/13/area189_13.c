@@ -240,7 +240,7 @@ MATCH static void Area_DesertMapSkyFollow(void) {
         Script_Request(*script);
         SELF(Actor)->script_record = *script;
     }
-    if (D_80145E92[0] == 3) {
+    if (g_PartyLeaderStep[0] == 3) {
         Script_AnimStepLoop();
     }
 
@@ -680,7 +680,7 @@ MATCH void Area_DesertMapLeaderStart(void) {
     SetGeomScreen(0x12C);
     g_AreaCameraAngle.vx     = -0x2EE;
     SELF(Actor)->direction   = g_SaveData.return_point.facing;
-    D_801492DC               = ((0x12 - g_SaveData.return_point.facing) & 0xF) << 8;
+    g_AreaCameraAngleZ       = ((0x12 - g_SaveData.return_point.facing) & 0xF) << 8;
     g_AreaScrollTargetX      = LOW(SELF(Actor)->pos.x.fixed);
     g_AreaScrollTargetY      = LOW(SELF(Actor)->pos.y.fixed);
     g_AreaCameraOffsetZ      = -0xD80;
@@ -716,7 +716,7 @@ MATCH void Area_DesertMapLeaderStart(void) {
     if (g_AreaSceneScriptActive == 0) {
         value <<= 1;
     }
-    D_80145FB8 = value;
+    g_EncounterStepThreshold = value;
 
     flags = g_SaveData.scene_event_flags;
     SYS_ClearFlag(flags, 0x75);
@@ -942,7 +942,7 @@ MATCH static void Area_DesertMapStepArrive(void) {
             g_AreaScrollTargetCoordX.fixed = SELF(Actor)->pos.x.fixed;
             g_AreaCameraRefreshCount       = 2;
             g_AreaScrollTargetCoordY.fixed = SELF(Actor)->pos.y.fixed;
-            if ((g_Game.flags & 0x20) == 0 && (u16)g_EncounterSteps >= D_80145FB8) {
+            if ((g_Game.flags & 0x20) == 0 && (u16)g_EncounterSteps >= g_EncounterStepThreshold) {
                 g_EncounterSteps = 0;
                 if ((COORD_INT(SELF(Actor)->pos.x) >> 8) == 0x0B && (COORD_INT(SELF(Actor)->pos.y) >> 8) == 0x0F) {
                     SYS_SetFlag(g_SaveData.scene_event_flags, 0x75);

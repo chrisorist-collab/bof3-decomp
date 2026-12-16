@@ -371,7 +371,7 @@ MATCH static void Menu_PartySwapReplaceChoose(void) {
         if ((i = 0) < g_Game.party_size) {
             scroll_x = TO_COORD(25);
             scroll_y = TO_COORD(60);
-            scroll   = &D_80145EC4;
+            scroll   = &g_PartyLeaderX;
             do {
                 g_Game.members[i].pos.x.fixed = scroll_x;
                 g_Game.members[i].pos.y.fixed = scroll_y;

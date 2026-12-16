@@ -104,7 +104,7 @@ MATCH void Party_FollowerWalk(void) {
         }
         {
             {
-                if (*D_80145E91 == 0xA) {
+                if (*g_PartyLeaderMode == 0xA) {
                     Script_Request(SELF(Actor)->direction);
                     SELF(Actor)->header.mode = 7;
                     temp7                    = SELF(Actor);

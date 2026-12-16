@@ -410,7 +410,7 @@ MATCH static void Area_DesertCampHealAndSyncParty(void) {
     count = 0;
     if ((s16)g_Game.party_size > 0) {
         src_base  = g_SaveData.characters;
-        dest_base = D_80145F04;
+        dest_base = g_BattlePartyCharacters;
         dest_off  = 0;
         do {
             /* kept: D_80145F04 is g_Game.members[0].chr; the member form and the offset-first sum change the bytes. */

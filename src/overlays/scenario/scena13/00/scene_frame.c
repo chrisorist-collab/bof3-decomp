@@ -212,11 +212,11 @@ MATCH static void Scene_SpiritSpawn(void) {
     g_Actors[work[4]].pos.y.fixed += TO_COORD(1);
     g_Actors[work[3]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     g_Actors[SELF(Actor)->vars[1]].header.flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
-    cell                              = SELF(Actor);
-    cell4                             = cell->vars[1];
-    cell3                             = cell->vars[0];
-    D_801468E4[cell4 * sizeof(Actor)] = 1;
-    D_801468E4[cell3 * sizeof(Actor)] = 1;
+    cell                                    = SELF(Actor);
+    cell4                                   = cell->vars[1];
+    cell3                                   = cell->vars[0];
+    g_ActorTintFlags[cell4 * sizeof(Actor)] = 1;
+    g_ActorTintFlags[cell3 * sizeof(Actor)] = 1;
     GFX_PaletteAllocFade(&g_Actors[work[3]], 15, 0, 0, 1);
     GFX_PaletteAllocFade(&g_Actors[work[4]], 0, 0, 15, 1);
     SELF(Actor)->timer       = 32;

@@ -108,7 +108,7 @@ void Scene_ShakeManorCamera(s32 delta);
 
 /* D_80146258: the world input/scheduler lock word; retail reads and writes it as a halfword. */
 /* D_80146871: g_ScenarioState.flags_01; retail folds its address into each access. */
-FAKE_ALIAS_DECL(u8 D_80146871);
+FAKE_ALIAS_DECL(u8 g_ScenarioFlags);
 
 /* Starts the scene script 0x1A with the camera shake state cleared. */
 #define SCENA02_START_SCRIPT_1A()    \

@@ -384,7 +384,6 @@ ASSERT_SIZE(FishingSpecies, 0x32C);
 /* The world panel's selection state word at the head of each 0x98-byte field
  * work row; Fishing_HookedReel latches the pad state here and the byte at +1 is the
  * world mode. The rest of the row is the field work record. */
-/* FishingSelectionState lives in include/sys/actor.h. */
 
 /* One 0x10-byte panel icon row from D_801E2424: the CLUT origin, the quad
  * size and the U/V origin Fishing_DrawSprite copies into a sprite. */

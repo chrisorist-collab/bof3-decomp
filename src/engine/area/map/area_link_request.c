@@ -50,7 +50,7 @@ MATCH bool Area_RequestLinkAtCell(s32 cell_x, s32 cell_y) {
             g_ScratchPad.cells.bytes[1] = (g_GameEntryFacing >> 4) & 7;
             g_GameEntryFacing &= 0x8F;
             Area_PickEntryRequestType();
-            Area_SelectEntryMusic(D_80143F16, D_80143F1A, g_GameEntryAreaId);
+            Area_SelectEntryMusic(g_GameEntryCellX, g_GameEntryCellY, g_GameEntryAreaId);
             return false;
         }
     }

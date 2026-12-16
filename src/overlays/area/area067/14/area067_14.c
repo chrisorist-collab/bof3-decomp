@@ -494,7 +494,7 @@ MATCH void Area_PinActorDrawLayer(void) {
 
 /* func_801F3EE4 */
 MATCH void Area_Actor0StepRight(void) {
-    *(s32*)D_801468BC += 0x800;
+    *(s32*)g_ActorPosBytes += 0x800;
 }
 
 /* func_801F3F00 */
@@ -613,14 +613,14 @@ MATCH void Area_ClaimPartySlot2Type1(void) {
 
 /* func_801F4424 */
 MATCH void Area_Actor0StepLeft(void) {
-    *(s32*)D_801468BC -= 0x800;
+    *(s32*)g_ActorPosBytes -= 0x800;
 }
 
 /* func_801F4440 */
 MATCH void Area_Actor1StepRight(void) {
     s32* slot;
 
-    slot  = &D_80146954.x.fixed;
+    slot  = &g_ActorSlot1Pos.x.fixed;
     *slot = *slot + 0x800;
 }
 
@@ -628,7 +628,7 @@ MATCH void Area_Actor1StepRight(void) {
 MATCH void Area_Actor1StepLeft(void) {
     s32* slot;
 
-    slot  = &D_80146954.x.fixed;
+    slot  = &g_ActorSlot1Pos.x.fixed;
     *slot = *slot - 0x800;
 }
 

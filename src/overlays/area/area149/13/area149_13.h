@@ -9,7 +9,7 @@
 #define AREA149_MODE_HANDLERS_COUNT     4
 #define AREA149_SUB_STEP_HANDLERS_COUNT 4
 
-FAKE_ALIAS_DECL(u16 D_80147A8E);
+FAKE_ALIAS_DECL(u16 g_AreaFocusCellX);
 
 extern PORT(const) Callback g_AreaModeHandlers[AREA149_MODE_HANDLERS_COUNT];
 extern PORT(const) Callback g_AreaSubStepHandlers[AREA149_SUB_STEP_HANDLERS_COUNT];

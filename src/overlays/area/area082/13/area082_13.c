@@ -882,9 +882,9 @@ MATCH void Area_AngelTowerSkyWhiteOut(void) {
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 2));
     g_AreaBackdropFlags = 1;
     Area_AngelTowerShadePalette(0x80);
-    D_80145EED[2] = 0;
-    D_80145EED[1] = 0;
-    D_80145EED[0] = 0;
+    g_PartyLeaderTint[2] = 0;
+    g_PartyLeaderTint[1] = 0;
+    g_PartyLeaderTint[0] = 0;
     Actor_Clear();
 }
 

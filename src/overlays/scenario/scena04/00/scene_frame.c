@@ -633,9 +633,9 @@ MATCH static void Scene_MomoTowerHandOver(void) {
                     PORT(g_SpawnedActors[*slot].type = 0x13;)
                     g_SpawnedActors[*slot].camera_angle.x = -0xC6;
                     FAKE_BARRIER();
-                    g_SpawnedActors[*slot].camera_angle.y = D_801492DA;
+                    g_SpawnedActors[*slot].camera_angle.y = g_AreaCameraAngleY;
                     FAKE_BARRIER();
-                    g_SpawnedActors[*slot].camera_angle.z = D_801492DC;
+                    g_SpawnedActors[*slot].camera_angle.z = g_AreaCameraAngleZ;
                     FAKE_BARRIER();
                     FAKE(D_80143FD1[*slot * 0x74u] = 0x40;)
                     PORT(g_SpawnedActors[*slot].layer = 0x40;)

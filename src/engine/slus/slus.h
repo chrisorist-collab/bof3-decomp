@@ -325,7 +325,7 @@ extern OT_TYPE* g_GfxOTHeads[GFX_LAYER_COUNT];
 /* D_801459F8 and D_801459FC declared as aliases of g_AreaRuntime in slus/exports.h. */
 /* D_80145E9B declared in game/state.h. */
 /* D_8014626C */
-FAKE_ALIAS_DECL(ActorBase D_8014626C);
+FAKE_ALIAS_DECL(ActorBase g_GameIndicator);
 /* D_80146450 */
 FAKE_ALIAS_DECL(volatile u32 g_EmiStartSector);
 /* D_80146454 */

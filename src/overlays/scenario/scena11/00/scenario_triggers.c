@@ -24,7 +24,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
                 g_SpawnedActors[object_index].header.flags                  = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x1A2;
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = D_801492DA;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngleY;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 4;
                 g_ScenarioState.sub_step                                    = 2;
@@ -51,7 +51,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
                 g_SpawnedActors[object_index].header.flags                  = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x31;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = D_801492DA;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngleY;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].vx             = 0;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0xFF;
@@ -82,7 +82,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
                 g_SpawnedActors[object_index].header.flags                  = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2EC;
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = D_801492DA;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngleY;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x0A;
                 g_ScenarioState.sub_step                                    = 7;
@@ -116,7 +116,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
                 g_SpawnedActors[object_index].header.flags                  = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x2AA;
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = D_801492DA;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngleY;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x0A;
                 g_ScenarioState.sub_step                                    = 9;
@@ -187,7 +187,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
                 g_SpawnedActors[object_index].header.flags                  = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x3C8;
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = D_801492DA;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngleY;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x258;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 4;
                 g_ScenarioState.sub_step                                    = 0xF;
@@ -254,7 +254,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
                 g_SpawnedActors[object_index].header.flags                  = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x31;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x370;
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = D_801492DA;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngleY;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0x258;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].vx             = 0x580;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x3C;
@@ -291,7 +291,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
                 g_SpawnedActors[object_index].header.flags                  = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x13;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x256;
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = D_801492DA;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngleY;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0xE2;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x3C;
                 g_ScenarioState.sub_step                                    = 0x15;
@@ -318,7 +318,7 @@ MATCH void Scene_RunMarinerVoyage(void) {
                 g_SpawnedActors[object_index].header.flags                  = ACTOR_FLAG_IN_USE;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].type           = 0x31;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.x = -0x386;
-                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = D_801492DA;
+                g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.y = g_AreaCameraAngleY;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = 0xE2;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].vx             = 0;
                 g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x3C;

@@ -243,7 +243,6 @@ extern u8 g_SceneSparkRisePlayed;
 /* D_801FDD14 */
 
 FAKE_ALIAS_DECL(u8 g_Scenario6Flags[SCENA07_FLAG_ALIAS_BYTES]);
-FAKE_ALIAS_DECL(u16 D_80146258);
 /* D_801FDFA0 */
 extern u8       g_ScenePositions[SCENA07_POSITIONS_COUNT];
 /* D_801FDFA8 */

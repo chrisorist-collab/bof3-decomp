@@ -345,7 +345,7 @@ MATCH static void Area_PlaceAtStart(void) {
     COORD_INT(SELF(Actor)->pos.z) = 0x1220;
     Area_ScrollAdvance(4640);
     g_AreaCameraAngle.vx = -0x48A;
-    D_801492DC           = 0xF8;
+    g_AreaCameraAngleZ   = 0xF8;
 }
 
 /* func_801F396C */

@@ -21,7 +21,7 @@
 /* The world overlay's reading of the shared field work row. */
 
 #define AREA008_TRIAL_TIMER_COUNT            1
-FAKE_ALIAS_DECL(u16 D_80146876[AREA008_TRIAL_TIMER_COUNT]);
+FAKE_ALIAS_DECL(u16 g_ScenarioTimer[AREA008_TRIAL_TIMER_COUNT]);
 /* D_801F2C14 */
 extern char g_AreaScoreFormat[AREA008_SCORE_FORMAT_BYTES];
 /* D_801F4674 */

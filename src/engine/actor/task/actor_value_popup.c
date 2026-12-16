@@ -185,14 +185,14 @@ MATCH void Actor_ResumePartyFromLift(void) {
             offset = 0;
             do {
                 if ((SELF(Actor)->param.value >> i) & 0x1) {
-                    D_80145E91[offset] = 1;
+                    g_PartyLeaderMode[offset] = 1;
                     if (i != 0) {
-                        D_80145E92[offset] = 1;
+                        g_PartyLeaderStep[offset] = 1;
                     } else {
-                        D_80145E92[offset] = 2;
+                        g_PartyLeaderStep[offset] = 2;
                     }
                     g_PartyLeaderSubStep[offset] = 0;
-                    D_80145E94[offset]           = 0;
+                    g_PartyLeaderPick[offset]    = 0;
                 }
                 i++;
                 offset = i * sizeof(PartyMember);

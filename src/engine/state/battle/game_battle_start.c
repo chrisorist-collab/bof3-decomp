@@ -58,7 +58,7 @@ MATCH bool Game_BattleLoadPartyScripts(void) {
     count = initial_count;
     scan  = 0;
 scan_loop:
-    if ((&D_80145E9B)[scan] == 0) {
+    if (g_PartyLeaderParam[scan] == 0) {
         slot++;
         scan += sizeof(PartyMember);
         if (slot < count) {
@@ -581,7 +581,7 @@ MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
         g_Game.members[0].slot                         = 0;
         g_BattlePartyBattlers[0].chr                   = g_SaveData.characters[0];
         g_Game.members[CHAR_INDEX_RYU].character_index = CHAR_INDEX_RYU;
-        flags                                          = &D_80145FBC;
+        flags                                          = &g_PartyLeaderEntryFlags;
         *flags &= 0xFE;
         SELF(Actor)->scale_flag = 0;
         if (LOBU(g_GameRequestFlags) & 0x1) {
@@ -612,7 +612,7 @@ MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
             Party_MemberLoadSprite(g_Game.members[0].chr.character_id, 0);
         } else if (LOHU(g_GameAreaId) == AREA_ID_DESERT_OF_DEATH_MAP) {
             g_Game.members[0].rotation = 0;
-            *(s32*)&D_80145F00         = 0;
+            g_PartyLeaderSpeedWord     = 0;
         }
     } else {
         g_Game.party_size = Party_CountOrder(PARTY_ORDER_FIELD);
@@ -634,7 +634,7 @@ MATCH void Game_SpawnParty(u32 entry_x, u32 entry_y, u32 entry_facing) {
                     SELF(Actor)->pos.x.fixed                  = 0;
                     SELF(Actor)->pos.y.fixed                  = 0;
                     SELF(Actor)->pos.z.fixed                  = 0;
-                    feed                                      = D_80145F04;
+                    feed                                      = g_BattlePartyCharacters;
                     type                                      = g_CharSlot[*order];
                     dest                                      = feed + off;
                     koff                                      = (type & BYTE_MASK) * PARTY_RECORD_STRIDE;
@@ -759,7 +759,7 @@ MATCH static void Game_PlaceLeaderAtAnchor(s32 anchor_x, s32 anchor_y, s32 ancho
 
     count = g_Game.party_size;
     if (count >= 2U) {
-        x_ptr                         = &D_80145EC4;
+        x_ptr                         = &g_PartyLeaderX;
         x                             = anchor_x + g_PartyAnchorOffsets[(anchor_index & BYTE_MASK) >> 1].x * 2;
         *x_ptr                        = x;
         y                             = anchor_y + g_PartyAnchorOffsets[(anchor_index & BYTE_MASK) >> 1].y * 2;
@@ -775,7 +775,7 @@ MATCH static void Game_PlaceLeaderAtAnchor(s32 anchor_x, s32 anchor_y, s32 ancho
             if ((&g_Game.members[0].speed)[y] != 0) {
                 p = &g_Game.members[0].pos.x.fixed;
                 *p += g_PartyAnchorOffsets[(anchor_index & BYTE_MASK) >> 1].x;
-                D_80145EC8 += g_PartyAnchorOffsets[(anchor_index & BYTE_MASK) >> 1].y;
+                g_PartyLeaderY += g_PartyAnchorOffsets[(anchor_index & BYTE_MASK) >> 1].y;
                 break;
             }
         }
@@ -802,7 +802,7 @@ MATCH void Game_GatherStepFollow(void) {
     s32  index;
     u8   flag;
 
-    counter = &D_80146262;
+    counter = &g_PartyGatherMemberIndex;
     flag    = 0;
     if (*counter == 0) {
         g_Game.members[0].header.flags &= 0xBF;
@@ -813,7 +813,8 @@ MATCH void Game_GatherStepFollow(void) {
         flag     = 1;
     } else {
         pos = &g_Game.members[0].pos.x.fixed;
-        if (abs(*pos - D_80146264) > 0xFFFF || abs(g_Game.members[0].pos.y.fixed - D_80146268) > 0xFFFF) {
+        if (abs(*pos - g_PartyGatherOriginX) > 0xFFFF ||
+            abs(g_Game.members[0].pos.y.fixed - g_PartyGatherOriginY) > 0xFFFF) {
             index = 1;
             if (index < g_Game.party_size) {
                 count = counter;
@@ -835,9 +836,9 @@ MATCH void Game_GatherStepFollow(void) {
             flag = 1;
         }
     }
-    if ((flag != 0) && (D_80146262 == g_Game.party_size)) {
-        Area_CellClearPalette(D_80146266, D_8014626A);
-        D_80146260 = 0;
+    if ((flag != 0) && (g_PartyGatherMemberIndex == g_Game.party_size)) {
+        Area_CellClearPalette(g_PartyGatherOriginCellX, g_PartyGatherOriginCellY);
+        g_PartyGatherActive = 0;
         g_Game.walk_flags &= ~AREA_WALK_ACCEPT_LOCK;
     }
 }
@@ -892,28 +893,28 @@ MATCH static s32 Game_GatherAdvanceMember(void) {
     s32 slot;
 
     result = 0;
-    if (D_80146262 == 0) {
+    if (g_PartyGatherMemberIndex == 0) {
         result = 1;
     } else {
-        slot = D_80146262 - 1;
+        slot = g_PartyGatherMemberIndex - 1;
         if (g_Game.members[slot].header.mode == 1) {
-            if (D_80146262 == 1) {
+            if (g_PartyGatherMemberIndex == 1) {
                 flags           = g_AreaWalkFlags;
                 g_AreaWalkFlags = flags & ~AREA_WALK_ENTRY_ACTIVE;
                 result          = 1;
-                if (g_Game.party_size == D_80146262) {
-                    D_80146260        = 0;
-                    g_Game.walk_flags = flags & ~(0x200 | AREA_WALK_ENTRY_ACTIVE);
+                if (g_Game.party_size == g_PartyGatherMemberIndex) {
+                    g_PartyGatherActive = 0;
+                    g_Game.walk_flags   = flags & ~(0x200 | AREA_WALK_ENTRY_ACTIVE);
                     return 0;
                 }
             } else {
                 result = 1;
             }
-            g_AreaWalkFlags &= ~(BIT(D_80146262));
+            g_AreaWalkFlags &= ~(BIT(g_PartyGatherMemberIndex));
         }
     }
     if (result) {
-        state  = &D_80146262;
+        state  = &g_PartyGatherMemberIndex;
         count  = *state;
         next   = count + 1;
         record = &((u8*)g_Game.members)[count * sizeof(PartyMember)];
@@ -923,7 +924,7 @@ MATCH static s32 Game_GatherAdvanceMember(void) {
         if (g_Game.party_size != 1) {
             if (next == g_Game.party_size) {
                 g_AreaWalkFlags &= ~(AREA_WALK_ENTRY_ACTIVE | AREA_WALK_ACCEPT_LOCK);
-                D_80146260 = 0;
+                g_PartyGatherActive = 0;
                 g_AreaWalkFlags &= ~(0x200 | AREA_WALK_ENTRY_ACTIVE | AREA_WALK_ACCEPT_LOCK);
             }
         }

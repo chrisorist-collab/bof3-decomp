@@ -19,9 +19,9 @@ enum {
     SCENA12_TRIGGER_CELLS_COUNT         = 20,
 };
 
-FAKE_ALIAS_DECL(u8 D_80146865);
-FAKE_ALIAS_DECL(u8 D_80146866);
-FAKE_ALIAS_DECL(u8 D_80146867);
+FAKE_ALIAS_DECL(u8 g_ScriptVar1);
+FAKE_ALIAS_DECL(u8 g_ScriptVar2);
+FAKE_ALIAS_DECL(u8 g_ScriptVar3);
 /* D_80147B28 declared in sys/actor.h. */
 
 /* D_801FD178 */

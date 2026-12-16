@@ -14,7 +14,7 @@ MATCH void Scene_RunWhelpAwakening(void) {
         bit             = (1 << (RANDOM_MOD(3)));
         g_ScriptVars[3] = bit;
         if ((bit & BYTE_MASK) >= 2u) {
-            D_80146866 += 0x10;
+            g_ScriptVar2 += 0x10;
         }
     }
 
@@ -49,7 +49,7 @@ MATCH void Scene_RunWhelpAwakening(void) {
             if (g_ScriptVarsReq.byte == 0xCu) {
                 g_ScenarioState.timer    = 60u;
                 g_ScenarioState.sub_step = 4u;
-                D_80146866               = 0u;
+                g_ScriptVar2             = 0u;
             }
             break;
 
@@ -67,7 +67,7 @@ MATCH void Scene_RunWhelpAwakening(void) {
                 scene                    = &g_ScriptVarsReq.byte;
                 (*scene)++;
             }
-            fade = &D_80146866;
+            fade = &g_ScriptVar2;
             if (*fade == 0u) {
                 break;
             }
@@ -88,7 +88,7 @@ MATCH void Scene_RunWhelpAwakening(void) {
                 g_ScenarioState.timer    = 60u;
                 g_ScenarioState.sub_step = 6u;
             }
-            if (D_80146866 == 0u) {
+            if (g_ScriptVar2 == 0u) {
                 break;
             }
             /* FAKE: the index read gets its own statement and is locked, so the scheduler cannot hoist the accum address above it. */
@@ -96,8 +96,8 @@ MATCH void Scene_RunWhelpAwakening(void) {
             do {
                 index_raw = g_FrameCount;
             } while (0);
-            accum      = &COORD_INT(g_AreaFocus.z);
-            D_80146866 = (D_80146866 - 1u);
+            accum        = &COORD_INT(g_AreaFocus.z);
+            g_ScriptVar2 = (g_ScriptVar2 - 1u);
             /* FAKE: the barrier is the schedule wall after the fade store. */
             FAKE_ORDER_FENCE();
             value = g_SceneQuakeOffsets[index_raw & 0xFu];
@@ -299,7 +299,7 @@ MATCH void Scene_RunWhelpEscape(void) {
             break;
 
         case 20:
-            if (D_80145E91[0] != 2) {
+            if (g_PartyLeaderMode[0] != 2) {
                 Game_SetScriptActive();
                 Scene_SetupParty(4);
                 SYS_SetFlag(g_SceneFlags, 8);
@@ -316,7 +316,7 @@ MATCH void Scene_RunWhelpEscape(void) {
             break;
 
         case 30:
-            if (D_80145E91[0] != 2) {
+            if (g_PartyLeaderMode[0] != 2) {
                 Game_SetScriptActive();
                 Scene_SetupParty(5);
                 SYS_SetFlag(g_SceneFlags, 9);

@@ -549,12 +549,12 @@ MATCH void Scene_RunAmmonite(void) {
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].camera_angle.z = ANGLE_45;
                     g_SpawnedActors[g_ScratchPad.cells.bytes[0]].layer          = 0x28;
                     g_ScenarioState.sub_step                                    = 0xD;
-                    D_80146867                                                  = g_ScratchPad.cells.bytes[0];
+                    g_ScriptVar3                                                = g_ScratchPad.cells.bytes[0];
                 }
             }
             break;
         case 13:
-            if (g_SpawnedActors[D_80146867].header.flags == 0 && g_AreaCameraMoving == 0) {
+            if (g_SpawnedActors[g_ScriptVar3].header.flags == 0 && g_AreaCameraMoving == 0) {
                 g_ScriptVars[0]          = 7;
                 g_ScenarioState.sub_step = 0xE;
             }
@@ -620,7 +620,7 @@ MATCH void Scene_RunAmmonite(void) {
             }
             break;
         case 18:
-            if (D_80146865 != 0xFF) {
+            if (g_ScriptVar1 != 0xFF) {
                 if (g_PadStates[0].held == (PADLup | PADLright) || g_PadStates[0].held == (PADLright | PADLdown) ||
                     g_PadStates[0].held == PADLright) {
                     if (g_AreaCameraMoving == 0) {
@@ -628,8 +628,8 @@ MATCH void Scene_RunAmmonite(void) {
                         Area_ScrollStartRoute(3);
                         g_ScenarioState.sub_step = 0x12;
                     }
-                } else if (D_80146866 != 0x80) {
-                    D_80146866               = 0;
+                } else if (g_ScriptVar2 != 0x80) {
+                    g_ScriptVar2             = 0;
                     g_ScenarioState.sub_step = 0x12;
                 } else {
                     g_ScenarioState.sub_step = 0x13;
@@ -678,9 +678,9 @@ MATCH void Scene_RunAmmonite(void) {
                 break;
             }
         reset_state:
-            D_80146865 = 0;
-            D_80146866 = 0;
-            D_80146867 = 0;
+            g_ScriptVar1 = 0;
+            g_ScriptVar2 = 0;
+            g_ScriptVar3 = 0;
         step_zero:
             g_ScenarioState.sub_step = 0;
             g_ScenarioState.step     = 0;
@@ -740,7 +740,7 @@ MATCH void Scene_RunAmmonite(void) {
             break;
         case 47:
             if (g_GameRequest == GAME_REQUEST_IDLE) {
-                D_80146866               = 0;
+                g_ScriptVar2             = 0;
                 g_ScenarioState.sub_step = 0;
                 g_ScenarioState.step     = 0;
                 SYS_SetFlag(g_SceneFlags, 0x3F);

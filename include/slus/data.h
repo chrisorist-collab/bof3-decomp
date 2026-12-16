@@ -62,12 +62,12 @@ extern FAKE(volatile) u8 g_GfxPalettePending; /* 0x80145988 */
 /* D_80145988 */
 extern u8 g_GfxPalettePending; /* 0x80145988 */
 #endif
-FAKE_ALIAS_DECL(s32 D_80145EC4);
-FAKE_ALIAS_DECL(s32 D_80145EC8);
+FAKE_ALIAS_DECL(s32 g_PartyLeaderX);
+FAKE_ALIAS_DECL(s32 g_PartyLeaderY);
 /* Player battle-record copies (stride 0x140), selected by g_Battle.active_battler. */
 #define CHARACTER_STAT_SPAN_BYTES 960
-FAKE_ALIAS_DECL(u8 D_80145F04[CHARACTER_STAT_SPAN_BYTES]);
-FAKE_ALIAS_DECL(s8 D_80145FBC);
+FAKE_ALIAS_DECL(u8 g_BattlePartyCharacters[CHARACTER_STAT_SPAN_BYTES]);
+FAKE_ALIAS_DECL(s8 g_PartyLeaderEntryFlags);
 /* FAKE: g_Battle.phase.mode as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(u8 g_BattleMode);
 /* FAKE: g_Battle.phase.step as a global of its own; the sites that use it match only with a separate symbol. */
@@ -87,7 +87,7 @@ extern u32* g_SceneFlags; /* 0x8014686C */
 /* The area's focus point, 16.16. */
 /* D_80147A8C */
 FAKE_ALIAS_DECL(Coord3 g_AreaFocus);
-FAKE_ALIAS_DECL(s32 D_80147A8C);
+FAKE_ALIAS_DECL(s32 g_AreaFocusX);
 /* Per-slot effect work arrays at a 0x30-byte stride. */
 /* D_80148208 */
 extern struct Actor* g_ScriptActor;

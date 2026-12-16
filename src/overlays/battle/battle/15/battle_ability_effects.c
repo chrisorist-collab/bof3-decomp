@@ -579,7 +579,7 @@ MATCH void Battle_CastSanctuary(void) {
     Battle_MarkDamageApplied();
     if (BATTLER_IS_PLAYER(ACTIVE_BATTLER)) {
         for (i = 0; i < 8; i++) {
-            D_80145FB4[ACTIVE_BATTLER].pad_08[i] = 0;
+            g_BattlePlayerDamageStatus[ACTIVE_BATTLER].pad_08[i] = 0;
         }
         g_Game.members[ACTIVE_BATTLER].u.turn.damage_flags.volatile_value &=
             ~(BATTLER_DAMAGE_REPRISAL | BATTLER_DAMAGE_IMMUNE);

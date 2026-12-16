@@ -53,7 +53,7 @@ MATCH void Scene_EndingSaveSnapshot(void) {
 
 /* func_801F789C */
 MATCH void Scene_EndingRunStage(void) {
-    SYS_DISPATCH_BYTE(g_SceneEndingStageHandlers, D_80146873);
+    SYS_DISPATCH_BYTE(g_SceneEndingStageHandlers, g_ScenarioStagedActorSlot);
 }
 
 /* func_801F78D8 */
@@ -290,7 +290,7 @@ MATCH void Scene_EndingEndFlyover(void) {
     if (WINDOW_EFFECT_IDLE()) {
         bgm = &g_SaveData.snd_bgm_id;
         SND_SeqStop(g_BGMTracks[*bgm].sep_slot, g_BGMTracks[*bgm].sequence);
-        stage                = &D_80146873;
+        stage                = &g_ScenarioStagedActorSlot;
         *bgm                 = 0xFF;
         g_AreaDrawFlags      = 0;
         g_AreaSceneMode      = 6;
@@ -334,7 +334,7 @@ MATCH void Scene_EndingRollRun(void) {
     s8* stage;
 
     if (WINDOW_EFFECT_IDLE()) {
-        stage                = &D_80146873;
+        stage                = &g_ScenarioStagedActorSlot;
         g_ScenarioState.step = 0;
         *stage               = *stage + 1;
     } else {
@@ -546,8 +546,8 @@ MATCH void Scene_EndingStartFrontend(void) {
 
 /* func_801F8844 */
 MATCH void Scene_EndingOpenSaveMenu(void) {
-    D_80146873           = 0;
-    g_ScenarioState.step = 0;
+    g_ScenarioStagedActorSlot = 0;
+    g_ScenarioState.step      = 0;
     SYS_ThreadReplace(Scene_RunSaveMenu);
 }
 
@@ -843,7 +843,7 @@ MATCH void Scene_EnterSaveMenu(void) {
     g_ScenarioState.scenario_id               = SCENARIO_MYRIA_STATION;
     g_MenuFontParam                           = -2;
     g_Game.members[0].pos.y.fixed             = TO_COORD_HALF(33);
-    D_80146873                                = 0;
+    g_ScenarioStagedActorSlot                 = 0;
     g_ScenarioState.step                      = 0;
     g_ScenarioState.sub_step                  = 0;
     g_MenuStep.step                           = 0;

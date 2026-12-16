@@ -16,8 +16,8 @@
 static inline void Area_ChoiceSetFlag(u32 flag_bit) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
-        D_80145E91[0]           = 2;
-        D_80145E92[0]           = 7;
+        g_PartyLeaderMode[0]    = 2;
+        g_PartyLeaderStep[0]    = 7;
         g_PartyLeaderSubStep[0] = 0;
         Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
@@ -50,8 +50,8 @@ MATCH static void Area_ChoiceSetFlag10(void) {
 MATCH static void Area_ChoiceSetFlag11(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 1) {
-        D_80145E91[0]           = 2;
-        D_80145E92[0]           = 7;
+        g_PartyLeaderMode[0]    = 2;
+        g_PartyLeaderStep[0]    = 7;
         g_PartyLeaderSubStep[0] = 0;
         Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
@@ -74,8 +74,8 @@ MATCH static void Area_ChoiceSetFlag12(void) {
 MATCH static void Area_ChoiceSetFlag13(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 1) {
-        D_80145E91[0]           = 2;
-        D_80145E92[0]           = 7;
+        g_PartyLeaderMode[0]    = 2;
+        g_PartyLeaderStep[0]    = 7;
         g_PartyLeaderSubStep[0] = 0;
         Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
@@ -93,8 +93,8 @@ MATCH static void Area_ChoiceSetFlag13(void) {
 MATCH static void Area_ChoiceSetFlag14(void) {
     MESSAGE_REQUEST_CLEAR();
     if (MENU_SELECTION_IDLE()) {
-        D_80145E91[0]           = 2;
-        D_80145E92[0]           = 7;
+        g_PartyLeaderMode[0]    = 2;
+        g_PartyLeaderStep[0]    = 7;
         g_PartyLeaderSubStep[0] = 0;
         Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
@@ -140,8 +140,8 @@ MATCH static void Area_AnswerMessage14(void) {
 MATCH void Area_AnswerSetCellPalette(void) {
     MESSAGE_REQUEST_CLEAR();
     if (g_UIMessageChoice == 1) {
-        *D_80145E91           = 2;
-        *D_80145E92           = 7;
+        *g_PartyLeaderMode    = 2;
+        *g_PartyLeaderStep    = 7;
         *g_PartyLeaderSubStep = 0;
         Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));
     }
@@ -154,7 +154,7 @@ MATCH static void Area_AnswerConfirmAllFlags(void) {
     u8* type;
 
     MESSAGE_REQUEST_CLEAR();
-    type = D_80145E92;
+    type = g_PartyLeaderStep;
     if (g_UIMessageChoice != 0) {
         return;
     }
@@ -164,7 +164,7 @@ MATCH static void Area_AnswerConfirmAllFlags(void) {
         return;
     }
 
-    D_80145E91[0]           = 2;
+    g_PartyLeaderMode[0]    = 2;
     *type                   = 7;
     g_PartyLeaderSubStep[0] = 0;
     Area_CellSetPalette(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y));

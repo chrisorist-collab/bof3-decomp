@@ -135,7 +135,7 @@ MATCH void Scene_RunMcneilHeist(void) {
                 break;
             }
             g_ScriptVars[2] = 6;
-            D_80146871 ^= 1;
+            g_ScenarioFlags ^= 1;
             g_ScenarioState.sub_step = 0x1D;
             Game_RequestAreaChange(AREA_ID_CEDAR_WOODS_HOUSE, 0x530000, 0x230000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             break;

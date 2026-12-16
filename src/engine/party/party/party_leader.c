@@ -10,9 +10,9 @@ MATCH void Party_UpdateLeader(void) {
     u8 countdown;
 
     Party_RestoreFlashPalette();
-    countdown = D_80146256;
+    countdown = g_GameActionCooldown;
     if (countdown != 0) {
-        D_80146256 = countdown - 1;
+        g_GameActionCooldown = countdown - 1;
     }
     Party_ReadFieldInput();
     g_PartyLeaderModeHandlers[SELF(Actor)->header.mode]();

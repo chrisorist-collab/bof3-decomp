@@ -145,11 +145,11 @@ MATCH void Scene_RunRadioTuning(void) {
             g_ScenarioState.sub_step = 1;
             break;
         case 1:
-            Scene_PulseVoiceVolume(D_80147B5C & 0xFFF);
+            Scene_PulseVoiceVolume(g_PartyActor1AngleZ & 0xFFF);
             g_ScenarioState.sub_step = 2;
             break;
         case 2:
-            angle_cell                    = &D_80147B5C;
+            angle_cell                    = &g_PartyActor1AngleZ;
             angle                         = *angle_cell;
             LOH(g_ScratchPad.cells.bytes) = angle & 0xFFF;
             if (g_PadStates[0].held & PADLright) {
@@ -166,7 +166,7 @@ MATCH void Scene_RunRadioTuning(void) {
             }
             break;
         case 3: {
-            u32 turn = D_80147B5C & ANGLE_MASK;
+            u32 turn = g_PartyActor1AngleZ & ANGLE_MASK;
 
             LOH(g_ScratchPad.cells.bytes) = turn;
             if (turn - 0x4A0 < 0x41) {

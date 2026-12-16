@@ -14,7 +14,7 @@ enum {
     SCENA11_TREE_DROP_MODES_COUNT      = 16,
 };
 
-FAKE_ALIAS_DECL(s16 D_801492DA);
+FAKE_ALIAS_DECL(s16 g_AreaCameraAngleY);
 /* D_801FAEC0 */
 extern PORT(const) Callback g_SceneEntityTypeHandlers[SCENA11_ENTITY_TYPE_HANDLERS_COUNT];
 /* D_801FAF24 */

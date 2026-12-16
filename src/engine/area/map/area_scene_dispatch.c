@@ -4,10 +4,10 @@
 /* Installs the mode work area and dispatches through the g_AreaSceneModeHandlers table. */
 /* func_80167344 */
 MATCH void Area_SceneDispatch(void) {
-    SELF_SET(&D_8014626C);
+    SELF_SET(&g_GameIndicator);
     g_GameState = g_Game.members;
-    D_8014625C  = g_PadStates[0].held;
-    g_AreaSceneModeHandlers[D_8014626D]();
+    g_GameInput = g_PadStates[0].held;
+    g_AreaSceneModeHandlers[g_GameIndicatorMode]();
 }
 
 /* Seeds the scratch work area for the incoming scene: clears work byte 0x5, copies D_80145FBC to byte 0xB, sets byte 0x11C of the local-work block, stores g_Game.members[0].pos.x.fixed/8/C at +0x34/+0x38/+0x3C and advances the work byte at 0x1. */
@@ -62,7 +62,7 @@ MATCH void Area_SceneCameraUpdate(void) {
         SELF(Actor)->header.mode = 3;
         return;
     }
-    if (D_8014625C & g_InputMasks[FIELD_INPUT_VIEW]) {
+    if (g_GameInput & g_InputMasks[FIELD_INPUT_VIEW]) {
         g_Game.current->u.field.counter.unsigned_value = 3;
         substate                                       = &g_GameEntrySubstate;
         (*substate)++;
@@ -103,7 +103,7 @@ MATCH void Area_SceneCameraUpdate(void) {
             SELF(Actor)->header.mode = 1;
         } else {
             flag = g_SaveData.auto_run;
-            if (D_8014625C & g_InputMasks[FIELD_INPUT_RUN]) {
+            if (g_GameInput & g_InputMasks[FIELD_INPUT_RUN]) {
                 if ((flag ^ 1) == 0) {
                     goto walk_speed;
                 }

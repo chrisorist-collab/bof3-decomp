@@ -130,7 +130,7 @@ MATCH void Game_LeaderSwitchGather(void) {
                 if ((ok & BYTE_MASK) && (placed & BYTE_MASK)) {
                     goto found;
                 }
-                if (!(Game_LeaderSwitchTestSpot(g_Game.members[0].pos.x.fixed, D_80145EC8, facing,
+                if (!(Game_LeaderSwitchTestSpot(g_Game.members[0].pos.x.fixed, g_PartyLeaderY, facing,
                                                 SELF(PartyMember)->speed) &
                       BYTE_MASK)) {
                     goto next;
@@ -255,7 +255,7 @@ MATCH void Game_LeaderSwitchPlaceMembers(void) {
                     if ((ok & BYTE_MASK) && (placed & BYTE_MASK)) {
                         goto found;
                     }
-                    Game_LeaderSwitchTestSpot(g_Game.members[0].pos.x.fixed, D_80145EC8, SELF(PartyMember)->facing,
+                    Game_LeaderSwitchTestSpot(g_Game.members[0].pos.x.fixed, g_PartyLeaderY, SELF(PartyMember)->facing,
                                               SELF(PartyMember)->speed);
                 } else {
                     Game_LeaderSwitchTestSpot(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed,

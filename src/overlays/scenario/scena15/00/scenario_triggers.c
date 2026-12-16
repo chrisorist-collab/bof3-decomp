@@ -63,7 +63,8 @@ MATCH void Scene_RunMyriaBattle(void) {
             if (!EMI_IsReady()) {
                 break;
             }
-            if (!(u8)Scene_SpawnActor(0x31, g_AreaCameraAngle.vx, D_801492DA, D_801492DC, 0x20, 0x380)) {
+            if (!(u8)Scene_SpawnActor(0x31, g_AreaCameraAngle.vx, g_AreaCameraAngleY, g_AreaCameraAngleZ, 0x20,
+                                      0x380)) {
                 break;
             }
             SND_BGMPlay(0x5F, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
@@ -123,7 +124,7 @@ MATCH void Scene_RunMyriaBattle(void) {
             if (--g_ScenarioState.timer != 0) {
                 break;
             }
-            if (!(u8)Scene_SpawnActor(0x31, g_AreaCameraAngle.vx, D_801492DA, D_801492DC, 0x20, 0)) {
+            if (!(u8)Scene_SpawnActor(0x31, g_AreaCameraAngle.vx, g_AreaCameraAngleY, g_AreaCameraAngleZ, 0x20, 0)) {
                 break;
             }
             g_ScenarioState.sub_step = 0xD;
@@ -413,7 +414,8 @@ MATCH void Scene_RunMyriaBattle(void) {
             if (g_ScriptVars[0] != 3) {
                 break;
             }
-            if (!(u8)Scene_SpawnActor(0x31, g_AreaCameraAngle.vx, D_801492DA, D_801492DC, 0x80, 0xB00)) {
+            if (!(u8)Scene_SpawnActor(0x31, g_AreaCameraAngle.vx, g_AreaCameraAngleY, g_AreaCameraAngleZ, 0x80,
+                                      0xB00)) {
                 break;
             }
             g_ScenarioState.sub_step = 0x31;

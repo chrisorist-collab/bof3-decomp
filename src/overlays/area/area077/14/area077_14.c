@@ -444,7 +444,7 @@ MATCH static void Area_LighthouseTrailUpdate(void) {
 
 /* func_801F3CB8 */
 MATCH static void Area_LighthouseTrailStart(void) {
-    WorldPos_Copy(&SELF(Actor)->pos, &D_80146954);
+    WorldPos_Copy(&SELF(Actor)->pos, &g_ActorSlot1Pos);
     SELF(Actor)->vel.x = 180;
     Area_LighthouseTrailClear();
     SELF(Actor)->header.mode++;
@@ -460,9 +460,9 @@ MATCH static void Area_LighthouseTrailFollow(void) {
         D_800E5502 = 1;
     }
     if (task->vel.x >= 0x5B) {
-        task->pos.x.fixed = D_80146954.x.fixed;
-        task->pos.y.fixed = D_80146954.y.fixed;
-        task->pos.z.fixed = D_80146954.z.fixed;
+        task->pos.x.fixed = g_ActorSlot1Pos.x.fixed;
+        task->pos.y.fixed = g_ActorSlot1Pos.y.fixed;
+        task->pos.z.fixed = g_ActorSlot1Pos.z.fixed;
     }
     Area_LighthouseTrailPush();
     Area_LighthouseDrawTrail();

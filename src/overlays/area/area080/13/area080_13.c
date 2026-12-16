@@ -30,7 +30,7 @@ MATCH void Area_ContestRingStart(void) {
     AreaRing* ring;
 
     work = SELF(Actor);
-    WorldPos_Copy(&work->pos, &D_80146954);
+    WorldPos_Copy(&work->pos, &g_ActorSlot1Pos);
 
     ring              = AREA_WORK_AS(AreaRing);
     s_AreaContestRing = ring;
@@ -102,7 +102,7 @@ MATCH static void Area_ContestRingWiden(void) {
 MATCH static void Area_ContestRingFollow(void) {
     u8 remaining;
 
-    setVector(&s_AreaContestRing->center, D_80146954.x.fixed, D_80146954.y.fixed, D_80146954.z.fixed);
+    setVector(&s_AreaContestRing->center, g_ActorSlot1Pos.x.fixed, g_ActorSlot1Pos.y.fixed, g_ActorSlot1Pos.z.fixed);
     Area_ProjectRing(s_AreaContestRing);
     Area_ContestRingDraw(s_AreaContestRing);
     Area_ContestRingDrawCone(s_AreaContestRing);

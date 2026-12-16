@@ -101,7 +101,7 @@ MATCH static void Area_TrialCooldown(void) {
         SELF(Actor)->header.mode = 9;
         return;
     }
-    halfword        = D_80146876;
+    halfword        = g_ScenarioTimer;
     g_ScriptVars[2] = 0;
     if (halfword[0] == GAME_NONE) {
         halfword[0]      = 0;
@@ -243,7 +243,7 @@ MATCH static void Area_TargetStrike(void) {
         *flag           = next;
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 13));
         if (SELF(Actor)->script_pc < 5u) {
-            D_80146876[0] = 0xFF;
+            g_ScenarioTimer[0] = 0xFF;
         }
         Script_Select(2);
         s->header.mode = 7;

@@ -37,7 +37,7 @@ ASSERT_OFFSET(AreaRingEffect, active, 0x14);
 ASSERT_OFFSET(AreaRingEffect, shade, 0x17);
 ASSERT_SIZE(AreaRingEffect, 0x18);
 
-FAKE_ALIAS_DECL(s16 D_801492DC);
+FAKE_ALIAS_DECL(s16 g_AreaCameraAngleZ);
 
 /* func_801F34A0 */
 void Area_BalconyDrawBanner(void);

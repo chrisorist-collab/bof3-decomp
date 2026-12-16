@@ -66,7 +66,9 @@ g_GameLastX = { addr = 0x80143F08, type = "u32", size = 0x4, alias = true, field
 g_GameLastY = { addr = 0x80143F0C, type = "u32", size = 0x4, alias = true, field = "g_GameArea.last_y", source = "The scroll target y before the last area load: Game_EnterArea stores it here." }
 g_GameEntryAreaId = { addr = 0x80143F10, type = "u16", size = 0x2, alias = true, field = "g_GameArea.request_area_id", source = "The area id Game_RequestAreaChange enters." }
 g_GameEntryPosX = { addr = 0x80143F14, type = "u32", size = 0x4, alias = true, field = "g_GameArea.request_x", source = "Entry x position of the game." }
+g_GameEntryCellX = { addr = 0x80143F16, type = "s16", alias = true, field = "g_GameArea.request_x", source = "Integer halfword of g_GameArea.request_x." }
 g_GameEntryPosY = { addr = 0x80143F18, type = "u32", size = 0x4, alias = true, field = "g_GameArea.request_y", source = "Entry y position of the game." }
+g_GameEntryCellY = { addr = 0x80143F1A, type = "s16", alias = true, field = "g_GameArea.request_y", source = "Integer halfword of g_GameArea.request_y." }
 g_GameEntryFacing = { addr = 0x80143F1C, type = "u8", size = 0x1, alias = true, field = "g_GameArea.request_facing", source = "The entry facing Game_RequestAreaChange stores beside the entry position." }
 g_GameRequestType = { addr = 0x80143F1D, type = "u8", size = 0x1, alias = true, field = "g_GameArea.request_type", source = "Type of the game request." }
 g_GameEntryMode = { addr = 0x80143F1E, type = "u8", size = 0x1, alias = true, field = "g_GameArea.entry_mode", source = "Entry mode of the field: Game_UpdateAreaLoad sets it to 10, 20 or 0 and Game_UpdateField tests it against GAME_NONE." }
@@ -76,6 +78,7 @@ g_EncounterSteps = { addr = 0x80143F22, type = "s16", size = 0x2, source = "Step
 g_EncounterOriginX = { addr = 0x80143F24, type = "s32", size = 0x4, alias = true, source = "The formation origin x; a unit that keeps its own absolute address per access reads this view of g_AreaEncounterPlacement.origin.x." }
 g_AreaEncounterPlacement = { addr = 0x80143F24, type = "AreaEncounterPlacement", size = 0x20, source = "The field-battle formation origin and one start position per party order slot; Area_EncounterBuild and Game_BattleStartEncounter fill it and the placement, camera and battle start code read it." }
 g_EncounterOriginY = { addr = 0x80143F28, type = "s32", size = 0x4, alias = true, source = "The formation origin y; a unit that keeps its own absolute address per access reads this view of g_AreaEncounterPlacement.origin.y." }
+g_EncounterOriginCellY = { addr = 0x80143F2A, type = "s16", size = 0x2, alias = true, field = "g_AreaEncounterPlacement.origin.y.part.integer", source = "Alias of g_AreaEncounterPlacement.origin.y.part.integer." }
 g_EncounterParty = { addr = 0x80143F2C, type = "FormationPos", size = 0x18, alias = true, source = "g_AreaEncounterPlacement.party: one field-battle start position per party order slot." }
 g_SysResetHoldFrames = { addr = 0x80143F44, type = "u8", size = 0x1, source = "SYS_Main counts held reset-key frames until EMI_IsReady" }
 g_ScrollActor = { addr = 0x80143F48, type = "ScrollActor", size = 0x80, source = "The 0x80-byte scroll actor record the area scroll script runs on: Actor_ScrollScriptStep sets it as g_Self; g_AreaScrollMode and g_AreaScrollStep are its bytes 1 and 2, g_PartyPos its pos, and +0x74..0x7F its ScriptState." }
@@ -225,13 +228,39 @@ g_FairyVillageUpdateCount = { addr = 0x80145E5D, type = "u8", size = 0x1, source
 g_FairyVillageUpdates = { addr = 0x80145E60, type = "FairyVillageUpdate", size = 0x30, source = "Fairy village update queue (24 entries, fairy.h)." }
 g_Game = { addr = 0x80145E90, type = "GameState", size = 0x450, source = "The game's party state: the three party members, the member the running mode points at, the party size and order, the game and walk flags, party-gather state, and the indicator ActorBase at +0x3DC." }
 g_BattlePartyBattlers = { addr = 0x80145E90, type = "PartyMember", size = 0x3C0, alias = true, field = "g_Game.members", source = "The three party members; the members of g_Game." }
+g_PartyLeaderMode = { addr = 0x80145E91, type = "u8", alias = true, field = "g_Game.members[0].header.mode", source = "Stride-indexed alias at g_Game.members[0].header.mode." }
+g_PartyLeaderStep = { addr = 0x80145E92, type = "u8", alias = true, field = "g_Game.members[0].header.step", source = "Stride-indexed alias at g_Game.members[0].header.step." }
 g_PartyLeaderSubStep = { addr = 0x80145E93, type = "u8", size = 0x1, alias = true, field = "g_Game.members[0].sub.sub_step", source = "Alias of g_Game.members[0].sub.sub_step." }
+g_PartyLeaderPick = { addr = 0x80145E94, type = "u8", alias = true, field = "g_Game.members[0].pick.vars", source = "Stride-indexed alias at g_Game.members[0].pick.vars." }
+g_PartyLeaderParam = { addr = 0x80145E9B, type = "u8", alias = true, field = "g_Game.members[0].param.vars", source = "Stride-indexed alias at g_Game.members[0].param.vars." }
+g_PartyLeaderX = { addr = 0x80145EC4, type = "s32", size = 0x4, alias = true, field = "g_Game.members[0].pos.x.fixed", source = "Alias of g_Game.members[0].pos.x.fixed." }
+g_PartyLeaderY = { addr = 0x80145EC8, type = "s32", size = 0x4, alias = true, field = "g_Game.members[0].pos.y.fixed", source = "Alias of g_Game.members[0].pos.y.fixed." }
+g_PartyLeaderTint = { addr = 0x80145EED, type = "u8", alias = true, field = "g_Game.members[0].tint.rgb.r", source = "Alias of g_Game.members[0].tint.rgb." }
+g_PartyLeaderSpeedWord = { addr = 0x80145F00, type = "u32", alias = true, field = "g_Game.members[0].speed", source = "Word alias at g_Game.members[0].speed." }
+g_BattlePartyCharacters = { addr = 0x80145F04, type = "u8", alias = true, field = "g_Game.members[0].chr", source = "Byte-stride view of party member Character records in g_Game.members." }
+g_PartyLeaderAP = { addr = 0x80145F1A, type = "u16", alias = true, field = "g_Game.members[0].chr.ap", source = "Stride-indexed alias at g_Game.members[0].chr.ap." }
 g_AreaPartySpeed = { addr = 0x80145FAC, alias = true, field = "g_Game.members[0].u.field.counter", source = "The speed level of each party member (u.field.counter), one per 0x140-byte member of g_Game; Area_EncounterCanStart reads member 0." }
+g_BattlePlayerDamageStatus = { addr = 0x80145FB4, type = "BattlePlayerDamageStatus", alias = true, field = "g_Game.members[0].u.turn.damage_flags", source = "Stride-matched view of party member battle damage flags." }
+g_EncounterStepThreshold = { addr = 0x80145FB8, type = "u16", alias = true, field = "g_Game.members[0].u.turn.action_flags", source = "Field encounter step threshold word in g_Game.members[0]." }
+g_PartyLeaderEntryFlags = { addr = 0x80145FBC, type = "s8", size = 0x1, alias = true, field = "g_Game.members[0].status.field.flags.value", source = "Alias of g_Game.members[0].status.field.flags.value." }
+g_PartyFollower1Height = { addr = 0x8014600E, type = "u16", size = 0x2, alias = true, field = "g_Game.members[1].pos.z.part.integer", source = "Alias of g_Game.members[1].pos.z.part.integer." }
+g_PartyMember2Flags = { addr = 0x80146110, type = "u8", size = 0x1, alias = true, field = "g_Game.members[2].header.flags", source = "Alias of g_Game.members[2].header.flags." }
 g_GameState = { addr = 0x80146250, type = "PartyMember*", size = 0x4, alias = true, field = "g_Game.current", source = "The member of g_Game that the running mode works on; the current member of g_Game." }
 g_PartySize = { addr = 0x80146254, type = "u8", size = 0x1, alias = true, field = "g_Game.party_size", source = "Number of characters in the party; the party_size member of g_Game." }
 g_BattlePartyOrder = { addr = 0x80146255, type = "u8", size = 0x1, alias = true, field = "g_Game.battle_order", source = "Party order command list applied when play resumes; the battle_order member of g_Game." }
+g_GameActionCooldown = { addr = 0x80146256, type = "u8", size = 0x1, alias = true, field = "g_Game.action_cooldown", source = "Alias of g_Game.action_cooldown." }
 g_GameFlags = { addr = 0x80146258, type = "u16", size = 0x2, alias = true, field = "g_Game.flags", source = "Game flags; the flags member of g_Game." }
 g_AreaWalkFlags = { addr = 0x8014625A, type = "u16", size = 0x2, alias = true, field = "g_Game.walk_flags", source = "Walk flags of the area; the walk_flags member of g_Game." }
+g_GameInput = { addr = 0x8014625C, type = "u16", size = 0x2, alias = true, field = "g_Game.input", source = "Alias of g_Game.input." }
+g_PartyGatherActive = { addr = 0x80146260, type = "u8", size = 0x1, alias = true, field = "g_Game.gather.active", source = "Alias of g_Game.gather.active." }
+g_PartyGatherMode = { addr = 0x80146261, type = "u8", size = 0x1, alias = true, field = "g_Game.gather.mode", source = "Alias of g_Game.gather.mode." }
+g_PartyGatherMemberIndex = { addr = 0x80146262, type = "u8", size = 0x1, alias = true, field = "g_Game.gather.member_index", source = "Alias of g_Game.gather.member_index." }
+g_PartyGatherOriginX = { addr = 0x80146264, type = "s32", size = 0x4, alias = true, field = "g_Game.gather.origin_x.fixed", source = "Alias of g_Game.gather.origin_x.fixed." }
+g_PartyGatherOriginCellX = { addr = 0x80146266, type = "s16", size = 0x2, alias = true, field = "g_Game.gather.origin_x.part.integer", source = "Alias of g_Game.gather.origin_x.part.integer." }
+g_PartyGatherOriginY = { addr = 0x80146268, type = "s32", size = 0x4, alias = true, field = "g_Game.gather.origin_y.fixed", source = "Alias of g_Game.gather.origin_y.fixed." }
+g_PartyGatherOriginCellY = { addr = 0x8014626A, type = "s16", size = 0x2, alias = true, field = "g_Game.gather.origin_y.part.integer", source = "Alias of g_Game.gather.origin_y.part.integer." }
+g_GameIndicator = { addr = 0x8014626C, type = "ActorBase", alias = true, field = "g_Game.indicator", source = "Alias of g_Game.indicator." }
+g_GameIndicatorMode = { addr = 0x8014626D, type = "u8", size = 0x1, alias = true, field = "g_Game.indicator.header.mode", source = "Alias of g_Game.indicator.header.mode." }
 g_Battle = { addr = 0x801462E0, type = "BattleState", size = 0xFC, source = "The battle's state: phase, UI step, cursors, state flags, combatant counts, turn order, outcome, the chosen action and its target, the end hooks, the genes of Accession and the pending status." }
 g_BattleMode = { addr = 0x801462E0, type = "u8", size = 0x1, alias = true, field = "g_Battle.phase.mode", source = "Top level of g_Battle.phase, set to 0 with the step and sub-step when a battle begins; the phase.mode member of g_Battle." }
 g_BattleStep = { addr = 0x801462E1, type = "u8", size = 0x1, alias = true, field = "g_Battle.phase.step", source = "Step within the battle mode, set to 0 when a battle begins and advanced by the mode handlers; the phase.step member of g_Battle." }
@@ -369,22 +398,37 @@ g_EmiMaxLba = { addr = 0x8014685C, type = "u32", size = 0x4, source = "EMI max s
 s_gap_80146860 = { addr = 0x80146860, type = "u8", size = 0x4, source = "Unreferenced retail BSS padding between g_EmiMaxLba and g_ScriptVars." }
 g_ScriptVars = { addr = 0x80146864, type = "u8", size = 0x4, source = "Script variables." }
 g_ScriptVarsWord = { addr = 0x80146864, type = "u32", size = 0x4, alias = true, source = "The four script variable bytes of g_ScriptVars read and cleared as one word." }
+g_ScriptVar1 = { addr = 0x80146865, type = "u8", size = 0x1, alias = true, field = "g_ScriptVars[1]", source = "Alias of g_ScriptVars[1]." }
+g_ScriptVar2 = { addr = 0x80146866, type = "u8", size = 0x1, alias = true, field = "g_ScriptVars[2]", source = "Alias of g_ScriptVars[2]." }
+g_ScriptVar3 = { addr = 0x80146867, type = "u8", size = 0x1, alias = true, field = "g_ScriptVars[3]", source = "Alias of g_ScriptVars[3]." }
 s_gap_80146868 = { addr = 0x80146868, type = "u8", size = 0x3, source = "Unreferenced retail BSS padding between g_ScriptVars and g_AreaTowerLightCount." }
 g_AreaTowerLightCount = { addr = 0x8014686B, type = "u8", size = 0x1, source = "Momo's Tower light puzzle counter (0..8) in area048/13." }
 g_SceneFlags = { addr = 0x8014686C, type = "u32*", size = 0x4, source = "Flags of the current scenario." }
 g_ScenarioState = { addr = 0x80146870, type = "ScenarioState", size = 0x10, source = "The scene state." }
+g_ScenarioFlags = { addr = 0x80146871, type = "u8", size = 0x1, alias = true, field = "g_ScenarioState.flags_01", source = "Alias of g_ScenarioState.flags_01." }
 g_ScenarioMode = { addr = 0x80146872, type = "u8", size = 0x1, alias = true, field = "g_ScenarioState.mode", source = "Scenario frame handler state index (alias of g_ScenarioState.mode)." }
+g_ScenarioStagedActorSlot = { addr = 0x80146873, type = "s8", size = 0x1, alias = true, field = "g_ScenarioState.staged_actor_slot", source = "Signed alias of g_ScenarioState.staged_actor_slot." }
+g_ScenarioTimer = { addr = 0x80146876, type = "u16", alias = true, field = "g_ScenarioState.timer", source = "Alias of g_ScenarioState.timer." }
 g_AreaDesertThirstSteps = { addr = 0x80146880, type = "u8", size = 0x1, source = "Desert of Death dehydration step counter while water reserve is empty (area189/13)." }
 g_AreaDesertDrainCounter = { addr = 0x80146881, type = "u8", size = 0x1, source = "Desert of Death HP-drain strike counter (0..4 before fatigue) paired with g_AreaDesertThirstSteps." }
 g_CurrentActor = { addr = 0x80146884, type = "Actor*", size = 0x4, source = "The current actor." }
 g_Actors = { addr = 0x80146888, type = "Actor", size = 0x1430, source = "The 34 contiguous resident actors (30 field actors followed immediately by 4 party actors)." }
+g_ActorPosBytes = { addr = 0x801468BC, type = "u8", alias = true, field = "g_Actors[0].pos", source = "Byte-stride view of g_Actors[0].pos." }
+g_ActorTintFlags = { addr = 0x801468E4, type = "u8", alias = true, field = "g_Actors[0].tint.rgb.flags", source = "Byte-stride view of g_Actors[0].tint.rgb.flags." }
 D_80146904 = { addr = 0x80146904, size = 0x11D0, alias = true, field = "g_Actors[0].message_id", source = "The Actor.unk_7C halfword (byte 0x7C) seen as a column of g_Actors" }
 g_ActorWalkDestX = { addr = 0x80146908, size = 0x4, alias = true, field = "g_Actors[0].walk_dest_x", source = "x of the destination Area_StepActorWalk walks the actor to; the Actor.walk_dest_x word (byte 0x80) seen as a column of g_Actors" }
 g_ActorWalkDestY = { addr = 0x8014690C, size = 0x4, alias = true, field = "g_Actors[0].walk_dest_y", source = "y of the destination Area_StepActorWalk walks the actor to; the Actor.walk_dest_y word (byte 0x84) seen as a column of g_Actors" }
 D_80146910 = { addr = 0x80146910, size = 0x4, alias = true, field = "g_Actors[0].best_dist_sq", source = "The Actor.unk_88 word (byte 0x88) seen as a column of g_Actors" }
+g_ActorSlot1 = { addr = 0x80146920, type = "Actor", size = 0x98, alias = true, field = "g_Actors[1]", source = "Alias of g_Actors[1]." }
+g_ActorSlot1Pos = { addr = 0x80146954, type = "WorldPos", size = 0xC, alias = true, field = "g_Actors[1].pos", source = "Alias of g_Actors[1].pos." }
 g_PartyActors = { addr = 0x80147A58, type = "Actor", size = 0x260, alias = true, field = "g_Actors[30]", source = "The four party actor rows after g_Actors; Area_UpdateParty steps them and the walk and adopt scripts index them by party slot." }
 g_AreaFocus = { addr = 0x80147A8C, type = "Coord3", size = 0xC, alias = true, field = "g_Actors[30].pos", source = "The area's focus point in 16.16; the area placement and scene camera code copy it to actors and scroll targets." }
+g_AreaFocusX = { addr = 0x80147A8C, type = "s32", size = 0x4, alias = true, field = "g_Actors[30].pos.x.fixed", source = "Alias of g_Actors[30].pos.x.fixed." }
+g_AreaFocusCellX = { addr = 0x80147A8E, type = "u16", size = 0x2, alias = true, field = "g_Actors[30].pos.x.part.integer", source = "Unsigned alias of g_Actors[30].pos.x.part.integer." }
 g_AreaFocusY = { addr = 0x80147A90, alias = true, source = "Y focus of the area." }
+g_PartyActor1CellX = { addr = 0x80147B26, type = "s16", alias = true, field = "g_Actors[31].pos.x.part.integer", source = "Alias of g_Actors[31].pos.x.part.integer." }
+g_PartyActor1Y = { addr = 0x80147B28, type = "u32", size = 0x4, alias = true, field = "g_Actors[31].pos.y.fixed", source = "Unsigned alias of g_Actors[31].pos.y.fixed." }
+g_PartyActor1AngleZ = { addr = 0x80147B5C, type = "u32", size = 0x4, alias = true, field = "g_Actors[31].angle.z", source = "Unsigned alias of g_Actors[31].angle.z." }
 g_ActorTurnRamps = { addr = 0x80147CB8, type = "ActorTurnRamp", size = 0x50, source = "The turn ramps of the four party slots and one non-party slot: the steps and frame counts that turn an actor's angle words over several frames." }
 g_PanelSortItems = { addr = 0x80147D08, type = "PanelSortItem", size = 0x4B0, source = "Depth-sorted scene sprite/primitive queue populated by Area_DrawGridActors." }
 g_PanelSortDepths = { addr = 0x80147D0C, alias = true, source = "Depth halfword alias (+4 of g_PanelSortItems) for PanelSort_GetDepth/SetDepth." }
@@ -526,6 +570,8 @@ g_UIPanelPlacement = { addr = 0x801490CE, type = "u8", size = 0x1, alias = true,
 g_TextVariables = { addr = 0x801490D8, type = "u8", size = 0x200, source = "Text variables." }
 g_AreaCamera = { addr = 0x801492D8, type = "AreaCamera", size = 0x44, source = "The area view: camera angle, matrix, scroll targets, position and height." }
 g_AreaCameraAngle = { addr = 0x801492D8, type = "CameraAngle", size = 0x8, alias = true, field = "g_AreaCamera.angle", source = "Angle of the area camera." }
+g_AreaCameraAngleY = { addr = 0x801492DA, type = "s16", size = 0x2, alias = true, field = "g_AreaCamera.angle.vy", source = "Alias of g_AreaCamera.angle.vy." }
+g_AreaCameraAngleZ = { addr = 0x801492DC, type = "s16", size = 0x2, alias = true, field = "g_AreaCamera.angle.vz", source = "Alias of g_AreaCamera.angle.vz." }
 g_AreaPreviousCameraAngle = { addr = 0x801492E0, type = "SVECTOR", size = 0x8, alias = true, field = "g_AreaCamera.previous_angle", source = "The previous frame camera angle copied from g_AreaCameraAngle when it changes." }
 g_CameraMatrix = { addr = 0x801492E8, type = "MATRIX", size = 0x20, alias = true, field = "g_AreaCamera.matrix", source = "View matrix of the camera." }
 g_AreaScrollTargetX = { addr = 0x80149308, type = "s32", size = 0x4, alias = true, field = "g_AreaCamera.scroll_x.fixed", source = "X scroll target of the area." }

@@ -205,8 +205,8 @@ MATCH void Battle_ApplyDamageFlags(u8 target_mask, u16 damage_flags) {
                 if (!Battle_SlotIsBlocked(slot)) {
                     s32 member_offset;
 
-                    member_offset             = slot * sizeof(PartyMember);
-                    D_80145E91[member_offset] = 0xB;
+                    member_offset                    = slot * sizeof(PartyMember);
+                    g_PartyLeaderMode[member_offset] = 0xB;
                     g_Game.members[slot].u.turn.damage_flags.volatile_value |= player_flags;
                     Battle_SetSlotPending(slot);
                 }
@@ -232,9 +232,9 @@ MATCH void Battle_ApplyDamageFlags(u8 target_mask, u16 damage_flags) {
             if (slot < BATTLE_PARTY_CHARACTERS_COUNT) {
                 s32 member_offset;
 
-                battler_slot              = slot;
-                member_offset             = battler_slot * sizeof(PartyMember);
-                D_80145E91[member_offset] = 0xB;
+                battler_slot                     = slot;
+                member_offset                    = battler_slot * sizeof(PartyMember);
+                g_PartyLeaderMode[member_offset] = 0xB;
                 g_Game.members[battler_slot].u.turn.damage_flags.volatile_value |= damage_flags;
                 Battle_SetSlotPending(battler_slot);
             } else {
