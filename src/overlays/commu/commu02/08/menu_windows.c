@@ -74,7 +74,7 @@ MATCH u8 Party_FindJoinedCharacter(u8 arg) {
 /* Draws the 127 by 53 cursor frame two pixels right of x, blinking when color is set, in the channels frame_mode picks. */
 /* func_801D9348 */
 MATCH void Fairy_DrawCursorFrame(u16 x, u16 y, s32 color, s32 frame_mode) {
-    u8       rgb[3];
+    u8       rgb[VEC3_AXIS_COUNT];
     u8       base;
     u8       i;
     s16      right;
@@ -129,7 +129,7 @@ MATCH void Fairy_DrawNameGrid(s32 raw_page, s32 raw_left, s32 raw_top, s32 raw_c
     u16 top        = raw_top;
     u8  cursor_col = raw_cursor_col;
     u8  cursor_row = raw_cursor_row;
-    u8  tags[20];
+    u8  tags[NAME_ENTRY_TAG_BYTES];
     u8* cell;
     u16 x;
     u16 y;

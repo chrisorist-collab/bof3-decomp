@@ -2415,7 +2415,7 @@ MATCH static void Fairy_DrawFairyBox(s32 x, s32 y, u8 fairy_id, u8 mode) {
 /* Draws one channel bar of a fairy box: two shaded bands in the channel colour. */
 /* func_801D851C */
 MATCH static void Fairy_DrawStatBar(s16 x, s16 y, s32 width, u8 index) {
-    u8       colors[4][3];
+    u8       colors[FAIRY_STAT_COUNT][VEC3_AXIS_COUNT];
     POLY_G4* prim;
     u8*      color;
     s16      middle;

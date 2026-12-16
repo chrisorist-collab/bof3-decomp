@@ -4,8 +4,8 @@
 /* Area_DrawSpawnSlot (sce15ef1, area098, area188) */
 /* func_801D1B10 (sce15ef1), func_801F3F30 (area188), func_801F53BC (area098) */
 MATCH void Area_DrawSpawnSlot(AreaSpawnSlot* slot) {
-    u16      size[2];
-    u16      scale[2];
+    u16      size[VEC2_AXIS_COUNT];
+    u16      scale[VEC2_AXIS_COUNT];
     DVECTOR  screen;
     POLY_G3* prim;
     s16      radius;

@@ -11,8 +11,6 @@
 #define COMMU04_STEP_COUNT  2
 #define COMMU04_STEP0_COUNT 7
 
-/* The item id table of each inventory category; the picker reads the job's category. */
-extern u8*      g_ItemCategoryIds[];
 /* D_801D1750 */
 extern Callback g_Commu04StepHandlers[COMMU04_STEP_COUNT];
 /* D_801D1758 */

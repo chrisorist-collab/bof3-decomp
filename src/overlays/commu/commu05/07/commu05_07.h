@@ -12,6 +12,7 @@
 /* The overlay's step table: the handlers the entry stub dispatches, selected
  * by the commu step byte commu00 owns. */
 #define COMMU05_STEP_COUNT             3
+#define FAIRY_REPORT_LIST_COUNT        3
 #define FAIRY_REPORT_PAGE_FMT_LENGTH   8
 #define FAIRY_REPORT_COUNT_FMT_LENGTH  4
 #define FAIRY_REPORT_LABEL_LENGTH      8
@@ -25,7 +26,7 @@
 
 /* The page counts of the three lists. */
 typedef struct {
-    u8 pages[3];
+    u8 pages[FAIRY_REPORT_LIST_COUNT];
 } Commu05State;
 
 ASSERT_SIZE(Commu05State, 0x03);

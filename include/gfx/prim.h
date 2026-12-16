@@ -37,6 +37,7 @@ ASSERT_SIZE(SpriteRunPart, 0x3);
 
 #define QUAD_VERTEX_COUNT       4
 #define VEC3_AXIS_COUNT         3
+#define VEC2_AXIS_COUNT         2
 #define SCREEN_AXIS_COUNT       2
 
 /* One 0x28-byte textured-quad record of a 3D panel/area model: clut index, four vertices,

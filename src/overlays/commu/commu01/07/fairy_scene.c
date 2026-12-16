@@ -671,7 +671,7 @@ MATCH static void Fairy_DrawChannelBox(s16 x, s16 y, u8 slot, s32 selected) {
 
 /* The four channel bar colours g_FairyChannelColors holds, one RGB triple per bar. */
 typedef struct {
-    u8 rgb[4][3];
+    u8 rgb[FAIRY_STAT_COUNT][VEC3_AXIS_COUNT];
 } FairyBarColors;
 
 /* Draws one channel bar as two shaded quads that meet on the middle row; a blinking bar pulses with the frame count. */
@@ -1288,7 +1288,7 @@ MATCH static s32 Fairy_MoveJob(s32 ordinal_offset) {
 /* Sets the top message from the selected cell. */
 /* func_801D49C4 */
 MATCH static void Fairy_ShowTypeMessage(void) {
-    u16 text_ids[9];
+    u16 text_ids[FAIRY_ROOM_TYPE_TEXT_COUNT];
     u32 row;
     u8  room_type;
     s32 room_offset;
@@ -1367,13 +1367,14 @@ MATCH static void Fairy_AskConfirm(void) {
 }
 
 /* D_801D4BCC */
-Callback g_Commu01StepHandlers[3]          = {Fairy_Commu01Start, Fairy_Commu01PickCell, Fairy_Commu01DispatchMode};
+Callback g_Commu01StepHandlers[COMMU01_STEP_COUNT]          = {Fairy_Commu01Start, Fairy_Commu01PickCell,
+                                                               Fairy_Commu01DispatchMode};
 /* D_801D4BD8 */
-Callback g_Commu01Step2StepHandlers[3]     = {Fairy_Commu01DispatchMove, Fairy_Commu01DispatchRoom,
-                                              Fairy_Commu01DispatchMove};
+Callback g_Commu01Step2StepHandlers[COMMU01_STEP2_COUNT]    = {Fairy_Commu01DispatchMove, Fairy_Commu01DispatchRoom,
+                                                               Fairy_Commu01DispatchMove};
 /* D_801D4BE4 */
-Callback g_Commu01MoveStepHandlers[2]      = {Fairy_Commu01PickJob, Fairy_Commu01PickTarget};
+Callback g_Commu01MoveStepHandlers[COMMU01_MOVE_STEP_COUNT] = {Fairy_Commu01PickJob, Fairy_Commu01PickTarget};
 /* D_801D4BEC */
-Callback g_Commu01Step2Sub1StepHandlers[6] = {Fairy_Commu01PickRoomJob,  Fairy_Commu01PickRoomTarget,
-                                              Fairy_Commu01PickRoomType, Fairy_Commu01PickRoomLine,
-                                              Fairy_Commu01PickRoomPair, Fairy_Commu01ConfirmRoom};
+Callback g_Commu01Step2Sub1StepHandlers[COMMU01_STEP2_SUB1_COUNT] = {
+    Fairy_Commu01PickRoomJob,  Fairy_Commu01PickRoomTarget, Fairy_Commu01PickRoomType,
+    Fairy_Commu01PickRoomLine, Fairy_Commu01PickRoomPair,   Fairy_Commu01ConfirmRoom};

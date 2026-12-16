@@ -4,7 +4,7 @@ MATCH void Area_InitSpin(SpinEffect* spin) {
     SpinEffect* work;
     Actor*      scratch;
     MATRIX      matrix;
-    s16         rot[3];
+    s16         rot[VEC3_AXIS_COUNT];
 
     work           = spin;
     scratch        = SELF(Actor);

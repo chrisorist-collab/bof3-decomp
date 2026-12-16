@@ -356,7 +356,7 @@ MATCH void Fairy_RunGiftScene(void) {
 
 /* func_801F18F8 */
 MATCH void Fairy_GrantGift(void) {
-    FairyGift buf[20];
+    FairyGift buf[FAIRY_GIFT_COUNT];
     u8*       src;
     s32       i;
     s32       j;
@@ -422,7 +422,7 @@ MATCH void Fairy_RunExploreReward(void) {
 
 /* func_801F1BC8 */
 MATCH void Fairy_RollExploreReward(void) {
-    FairyRewardRoll buf[3];
+    FairyRewardRoll buf[FAIRY_EXPLORE_TRIP_COUNT];
     u8*             edp;
     u8*             edp_tail;
     u8*             src;

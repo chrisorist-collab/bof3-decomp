@@ -107,15 +107,16 @@ MATCH void Fairy_DrawReportFrame(u16 x, u16 y) {
 }
 
 /* D_801D1950 */
-Callback g_Commu05StepHandlers[3] = {Fairy_CountReportPages, Fairy_BrowseReport, Fairy_EndVillageReport};
+Callback g_Commu05StepHandlers[COMMU05_STEP_COUNT]            = {Fairy_CountReportPages, Fairy_BrowseReport,
+                                                                 Fairy_EndVillageReport};
 /* D_801D195C */
-u8       g_FairyDeathPluralLabel[FAIRY_REPORT_LABEL_LENGTH]                     = "faeries";
+u8       g_FairyDeathPluralLabel[FAIRY_REPORT_LABEL_LENGTH]   = "faeries";
 /* D_801D1964 */
-u8       g_FairyDeathSingularLabel[FAIRY_REPORT_LABEL_LENGTH]                   = "faery";
+u8       g_FairyDeathSingularLabel[FAIRY_REPORT_LABEL_LENGTH] = "faery";
 /* D_801D196C */
-u8       g_FairyBirthPluralLabel[FAIRY_REPORT_LABEL_LENGTH]                     = "faeries";
+u8       g_FairyBirthPluralLabel[FAIRY_REPORT_LABEL_LENGTH]   = "faeries";
 /* D_801D1974 */
-u8       g_FairyBirthSingularLabel[FAIRY_REPORT_LABEL_LENGTH]                   = "faery";
+u8       g_FairyBirthSingularLabel[FAIRY_REPORT_LABEL_LENGTH] = "faery";
 /* D_801D197C */
 u16      g_FairyUpdateMessages[FAIRY_UPDATE_MSG_COUNT][FAIRY_UPDATE_MSG_FIELDS] = {
     {0x00D9, 0x0001},

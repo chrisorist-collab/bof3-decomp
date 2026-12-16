@@ -64,6 +64,10 @@ extern u8 g_NameEntryPage;
 #define NAME_ENTRY_LEGEND_LONG_LENGTH   8
 #define PARTY_DEFAULT_MEMBER_COUNT      7
 #define HIGH_LOW_GUESS_COUNT            10
+#define COMMU02_PORTRAIT_ATLAS_BYTES    308
+#define COMMU02_SCRATCH_BYTES           0x2C
+#define WORD_PHRASE_PICKED_COUNT        10
+#define COMMU02_SCRATCH_GAP_BYTES       4
 
 /* D_801DABCC */
 extern Callback g_Commu02Event0StepHandlers[COMMU02_EVENT0_STEP_COUNT];
@@ -101,7 +105,7 @@ extern Callback g_Commu02Event3Step1Sub7StepHandlers[COMMU02_EVENT3_STEP1_SUB7_C
 extern Callback g_Commu02Event3Step2StepHandlers[COMMU02_EVENT3_STEP2_COUNT];
 /* D_801DAE68 */
 extern Callback g_Commu02Event3Step2Sub6StepHandlers[COMMU02_EVENT3_STEP2_SUB6_COUNT];
-extern u8       g_MenuPortraitAtlas[];
+extern u8       g_MenuPortraitAtlas[COMMU02_PORTRAIT_ATLAS_BYTES];
 /* g_CasinoPayoutSet */
 extern u8       g_CasinoPayoutSet;
 /* D_801D0C04 */
@@ -172,11 +176,11 @@ extern s32 g_CasinoStake;
 
 /* The overlay's scratch bytes: the Numbers row, the fairy name, and the words each category already gave. */
 typedef union Commu02Scratch {
-    u8 bytes[0x2C];
+    u8 bytes[COMMU02_SCRATCH_BYTES];
 
     struct {
-        u8 picked[4 * 10]; /* ten words per category, in the order given */
-        u8 count[4];
+        u8 picked[WORD_PHRASE_CAT_COUNT * WORD_PHRASE_PICKED_COUNT]; /* ten words per category, in the order given */
+        u8 count[WORD_PHRASE_CAT_COUNT];
     } words;
 } Commu02Scratch;
 

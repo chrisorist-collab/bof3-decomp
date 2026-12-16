@@ -3,7 +3,7 @@
 
 /* The eight frontend state handlers are indexed by the state byte in
  * Title_Update. The table ends where the glyph geometry records begin. */
-static Callback s_TitleStepHandlers[8] = {
+static Callback s_TitleStepHandlers[TITLE_STEP_COUNT] = {
     Title_Begin,     Title_WaitFade,           Title_AdvanceFade, Title_StartFade, Title_StartSelectedGame,
     Title_WaitInput, Title_UpdateChoicePrompt, Title_Leave,
 };

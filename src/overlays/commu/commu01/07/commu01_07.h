@@ -10,7 +10,16 @@
 /* Entries of the handler tables. */
 #define COMMU01_STEP_COUNT         3
 #define COMMU01_STEP2_COUNT        3
+#define COMMU01_MOVE_STEP_COUNT    2
 #define COMMU01_STEP2_SUB1_COUNT   6
+#define FAIRY_CHANNEL_COLOR_COUNT  12
+#define FAIRY_BLINK_CHANNEL_COUNT  16
+#define FAIRY_PIECE_COUNT          14
+#define FAIRY_MENU_TEXT_COUNT      20
+#define FAIRY_MENU_TEXT_LENGTH     8
+#define FAIRY_JOB_SLOT_COUNT       4
+#define FAIRY_JOB_MESSAGE_COUNT    4
+#define FAIRY_ROOM_TYPE_TEXT_COUNT 9
 #define FAIRY_FORMAT_LENGTH        4
 #define FAIRY_ROOM_TYPE_MSG_COUNT  10
 #define FAIRY_CULTURE_LABEL_LENGTH 8
@@ -70,7 +79,7 @@ ASSERT_OFFSET(CommuTypeRows, count, 0x1);
 ASSERT_SIZE(CommuTypeRows, 0x2);
 
 /* D_801D0C04 */
-extern u8              g_FairyChannelColors[12];
+extern u8              g_FairyChannelColors[FAIRY_CHANNEL_COLOR_COUNT];
 /* D_801D0C10 */
 extern char            g_FairyFoodCountFormat[FAIRY_FORMAT_LENGTH];
 /* D_801D0C14 */
@@ -78,23 +87,23 @@ extern char            g_FairyCultureFormat[FAIRY_FORMAT_LENGTH];
 /* D_801D0C18 */
 extern u16             g_FairyRoomTypeMessages[FAIRY_ROOM_TYPE_MSG_COUNT];
 /* D_801D4BB8 */
-extern u16             g_FairyListMessages[10];
+extern u16             g_FairyListMessages[FAIRY_ROOM_TYPE_MSG_COUNT];
 /* D_801D4BCC */
 extern Callback        g_Commu01StepHandlers[COMMU01_STEP_COUNT];
 /* D_801D4BD8 */
 extern Callback        g_Commu01Step2StepHandlers[COMMU01_STEP2_COUNT];
 /* D_801D4BE4 */
-extern Callback        g_Commu01MoveStepHandlers[];
+extern Callback        g_Commu01MoveStepHandlers[COMMU01_MOVE_STEP_COUNT];
 /* D_801D4BEC */
 extern Callback        g_Commu01Step2Sub1StepHandlers[COMMU01_STEP2_SUB1_COUNT];
 /* D_801D4C04 */
-extern u8              g_FairyListOptionTypes[12];
+extern u8              g_FairyListOptionTypes[FAIRY_ROOM_ICON_COUNT];
 /* D_801D4C10 */
 extern u16             g_FairyOptionMessages[FAIRY_OPTION_MENU_COUNT];
 /* D_801D4C18 */
 extern FairyOptionLine g_FairyOptionLines[FAIRY_OPTION_MENU_COUNT];
 /* D_801D4C20 */
-extern u8              g_FairyBlinkChannels[16];
+extern u8              g_FairyBlinkChannels[FAIRY_BLINK_CHANNEL_COUNT];
 /* D_801D4C30 */
 extern u8              g_FairyCultureLabel[FAIRY_CULTURE_LABEL_LENGTH];
 /* D_801D4C38 */
@@ -102,17 +111,17 @@ extern u8              g_FairyRoomIconIds[FAIRY_ROOM_ICON_COUNT];
 /* D_801D4C44 */
 extern CommuCellFrame  g_FairyCellFrames[COMMU_CELL_FRAME_TOTAL];
 /* D_801D4CD4 */
-extern u8              g_FairyIconCluts[];
+extern u8              g_FairyIconCluts[FAIRY_ROOM_ICON_COUNT];
 /* D_801D4CE0 */
-extern FairyPiece      g_FairyPieces[];
+extern FairyPiece      g_FairyPieces[FAIRY_PIECE_COUNT];
 /* D_801D4D34 */
-extern u8              g_FairyMenuText[][8];
+extern u8              g_FairyMenuText[FAIRY_MENU_TEXT_COUNT][FAIRY_MENU_TEXT_LENGTH];
 /* D_801D4DD4 */
-extern CommuTypeRows   g_FairyOptionRows[];
+extern CommuTypeRows   g_FairyOptionRows[FAIRY_OPTION_MENU_COUNT];
 /* D_801D4DDC */
-extern Vec2U16         g_FairyJobSlots[];
+extern Vec2U16         g_FairyJobSlots[FAIRY_JOB_SLOT_COUNT];
 /* D_801D4DEC */
-extern u16             g_FairyJobMessageIds[4];
+extern u16             g_FairyJobMessageIds[FAIRY_JOB_MESSAGE_COUNT];
 /* D_801D4DF4 */
 extern u8              g_FairyCursorColumn;
 /* D_801D4DF8 */

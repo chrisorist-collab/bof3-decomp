@@ -13,8 +13,8 @@ MATCH void Area_TrailUpdate(Trail* trail) {
     s8     i;
     s8     j;
     s32    prev;
-    u16    size[2];
-    u16    scale[2];
+    u16    size[VEC2_AXIS_COUNT];
+    u16    scale[VEC2_AXIS_COUNT];
     MATRIX camera;
 
     for (i = 30; i >= 0; i--) {

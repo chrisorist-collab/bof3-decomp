@@ -169,7 +169,7 @@ MATCH static void Fairy_DrawMusicRoom(s16 x, s16 y) {
     s16       vol_l;
     s16       vol_r;
     s32       i;
-    s32       sums[2];
+    s32       sums[FAIRY_MUSIC_CHANNEL_COUNT];
     POLY_FT4* prim;
 
     /* Retail called UI_WindowDraw unprototyped; prototyping turns (s8) lb into lbu. */
@@ -283,12 +283,12 @@ MATCH static void Fairy_AdvanceMusicEventStep(void) {
 }
 
 /* Text strings of the scene, ahead of its code. */
-static const char s_gap_801D0C04[8]  = "EXIT";
-static const char s_gap_801D0C0C[16] = "BWD  PLAY  FWD";
-static const char s_gap_801D0C1C[16] = "PLAY      EXIT";
-static const char s_gap_801D0C2C[8]  = "MONO";
-static const char s_gap_801D0C34[8]  = "STEREO";
-static const char s_gap_801D0C3C[8]  = "TITLE";
+static const char s_FairyMusicExitText[FAIRY_MUSIC_SHORT_LABEL_BYTES]    = "EXIT";
+static const char s_FairyMusicNavText[FAIRY_MUSIC_LONG_LABEL_BYTES]      = "BWD  PLAY  FWD";
+static const char s_FairyMusicControlsText[FAIRY_MUSIC_LONG_LABEL_BYTES] = "PLAY      EXIT";
+static const char s_FairyMusicMonoText[FAIRY_MUSIC_SHORT_LABEL_BYTES]    = "MONO";
+static const char s_FairyMusicStereoText[FAIRY_MUSIC_SHORT_LABEL_BYTES]  = "STEREO";
+static const char s_FairyMusicTitleText[FAIRY_MUSIC_SHORT_LABEL_BYTES]   = "TITLE";
 
 void Fairy_EndCommuScene(void);
 
@@ -308,15 +308,15 @@ u8         g_FairyMusicArrowLabel[FAIRY_MUSIC_GLYPH_LENGTH] = ">>>";
 u8         g_FairyMusicPlayGlyph[FAIRY_MUSIC_GLYPH_LENGTH]  = {STRING_BTN_CROSS, STRING_END, STRING_END, STRING_END};
 /* D_801D18FC */
 u8         g_FairyMusicExitGlyph[FAIRY_MUSIC_GLYPH_LENGTH]  = {STRING_BTN_TRIANGLE, STRING_END, STRING_END, STRING_END};
-static u8* s_gap_801D1900                                   = (u8*)s_gap_801D0C3C;
+static u8* s_FairyMusicTitleLabel                           = (u8*)s_FairyMusicTitleText;
 /* D_801D1904 */
-u8*        g_FairyMusicStereoLabel                          = (u8*)s_gap_801D0C34;
+u8*        g_FairyMusicStereoLabel                          = (u8*)s_FairyMusicStereoText;
 /* D_801D1908 */
-u8*        g_FairyMusicMonoLabel                            = (u8*)s_gap_801D0C2C;
+u8*        g_FairyMusicMonoLabel                            = (u8*)s_FairyMusicMonoText;
 /* D_801D190C */
-u8*        g_FairyMusicControlsLabel                        = (u8*)s_gap_801D0C1C;
-static u8* s_gap_801D1910                                   = (u8*)s_gap_801D0C0C;
-static u8* s_gap_801D1914                                   = (u8*)s_gap_801D0C04;
+u8*        g_FairyMusicControlsLabel                        = (u8*)s_FairyMusicControlsText;
+static u8* s_FairyMusicNavLabel                             = (u8*)s_FairyMusicNavText;
+static u8* s_FairyMusicExitLabel                            = (u8*)s_FairyMusicExitText;
 /* D_801D1918 */
 u8         g_FairyMusicTrackIds[FAIRY_MUSIC_TRACK_COUNT]    = {
     0x00, 0x07, 0x0B, 0x0E, 0x42, 0x28, 0x47, 0x09, 0x1F, 0x25, 0x30, 0x20, 0x5B, 0x39,

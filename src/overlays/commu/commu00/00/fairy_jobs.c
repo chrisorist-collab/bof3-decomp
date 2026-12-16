@@ -41,7 +41,7 @@ MATCH void Fairy_SumClearBuildPower(void) {
 
 /* func_801F03D0 */
 MATCH void Fairy_RollType8Labels(void) {
-    u8  caps[3];
+    u8  caps[FAIRY_EXPLORE_TRIP_COUNT];
     s32 row;
     s32 count;
     s32 i;

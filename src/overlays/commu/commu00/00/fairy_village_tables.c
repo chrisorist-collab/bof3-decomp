@@ -146,7 +146,7 @@ Callback g_FairyCommu05StepHandlers[FAIRY_COMMU05_STEP_COUNT] = {
 };
 
 /* D_801F2700 */
-u8 g_Fairies[FAIRY_VILLAGE_COUNT][9] = {
+u8 g_Fairies[FAIRY_ROSTER_COUNT][FAIRY_ROSTER_ENTRY_BYTES] = {
     {'P', 'a', 'l', 'c', 'e', 3, 2, 2, 3},
     {'S', 'e', 'r', 'o', 'w', 0, 1, 2, 5},
     {'C', 'a', 'n', 'd', 'y', 4, 4, 1, 1},

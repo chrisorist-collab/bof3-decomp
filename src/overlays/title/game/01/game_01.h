@@ -8,10 +8,12 @@
 #include "shared/etc.h"
 #include "audio/bgm.h"
 
-#define WIN_POPUP_PENDING_MASK   0x00FFFF00u
-#define WIN_POPUP_PENDING_OPEN   0x00020000u
-#define WIN_GLYPH_GEOMETRY_COUNT 20
-#define WIN_GEOMETRY_STRIDE      5u
+#define WIN_POPUP_PENDING_MASK        0x00FFFF00u
+#define WIN_POPUP_PENDING_OPEN        0x00020000u
+#define WIN_GLYPH_GEOMETRY_COUNT      20
+#define WIN_GEOMETRY_STRIDE           5u
+#define TITLE_STEP_COUNT              8
+#define GAME_UI_BANNER_RESERVED_BYTES 11
 
 typedef enum InputFlags {
     INPUT_START = PADstart,
@@ -30,7 +32,7 @@ ASSERT_SIZE(WinGlyphGeometry, 0xa);
 typedef struct GameUIBannerState {
     u16 scroll;
     u16 alpha;
-    u8  reserved[11];
+    u8  reserved[GAME_UI_BANNER_RESERVED_BYTES];
     u8  phase;
 } GameUIBannerState;
 

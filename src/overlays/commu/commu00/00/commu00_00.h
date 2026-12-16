@@ -56,6 +56,8 @@
 #define FAIRY_COMMU05_STEP_COUNT              5
 #define FAIRY_VILLAGE_COPY_ITEM_COUNT         16
 #define FAIRY_COPY_OUTCOME_COUNT              5
+#define FAIRY_BATTLE_WINDOW_PAD_004_BYTES     0x594
+#define FAIRY_BATTLE_WINDOW_PAD_599_BYTES     0x1E7
 #define FAIRY_BATTLE_WINDOW_NAME_PAD          0x38
 
 #define FAIRY_VILLAGE_VARIANT_COUNTER_COUNT   8
@@ -280,9 +282,9 @@ s32 Fairy_CountFairies(void);
  * battle_count, fairy_culture (+0xCEC), the first room timer (+0xED4), and saved names (+0xF10). */
 typedef struct FairyBattleSaveWindow {
     /* 0x000 */ u32 battle_count;
-    /* 0x004 */ u8  pad_004[0x594];
+    /* 0x004 */ u8  pad_004[FAIRY_BATTLE_WINDOW_PAD_004_BYTES];
     /* 0x598 */ u8  fairy_culture;
-    /* 0x599 */ u8  pad_599[0x1E7];
+    /* 0x599 */ u8  pad_599[FAIRY_BATTLE_WINDOW_PAD_599_BYTES];
     /* 0x780 */ u32 first_room_timer;
     /* 0x784 */ u8  pad_784[FAIRY_BATTLE_WINDOW_NAME_PAD];
     /* 0x7BC */ u8  saved_names[FAIRY_VILLAGE_COUNT][FAIRY_NAME_LENGTH];

@@ -22,6 +22,9 @@ enum {
 };
 
 #define FAIRY_MUSIC_GLYPH_LENGTH       4
+#define FAIRY_MUSIC_SHORT_LABEL_BYTES  8
+#define FAIRY_MUSIC_LONG_LABEL_BYTES   16
+#define FAIRY_MUSIC_CHANNEL_COUNT      2
 #define FAIRY_MUSIC_TRACK_COUNT        40
 #define FAIRY_MUSIC_WINDOW_X           50
 #define FAIRY_MUSIC_WINDOW_Y           40
