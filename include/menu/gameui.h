@@ -277,25 +277,29 @@ FAKE_ALIAS_DECL(u8 g_GameRequestFlags);
 /* D_80143C40 */
 FAKE_ALIAS_DECL(u16 g_UIWindowEffectBusy);
 
-/* The screen effects UI_ModeSet starts, by index into g_UIModeLocals. Each
- * effect comes as an out/in pair: out takes the screen to black or white, in
- * brings it back. The indexes not named here run camera spins and distance
- * resets. */
+/* The screen effects UI_ModeSet starts, by index into g_UIModeLocals. */
 typedef enum UIMode {
-    UI_MODE_FADE_OUT       = 0,
-    UI_MODE_FADE_IN        = 1,
-    UI_MODE_FAST_FADE_OUT  = 2,
-    UI_MODE_FAST_FADE_IN   = 3,
-    UI_MODE_SLOW_FADE_OUT  = 4,
-    UI_MODE_SLOW_FADE_IN   = 5,
-    UI_MODE_LAYER_FADE_OUT = 6,
-    UI_MODE_LAYER_FADE_IN  = 7,
-    UI_MODE_WHITE_OUT      = 8,
-    UI_MODE_WHITE_IN       = 9,
-    UI_MODE_LONG_FADE_OUT  = 13,
-    UI_MODE_LONG_FADE_IN   = 14,
-    UI_MODE_LONG_WHITE_OUT = 15,
-    UI_MODE_LONG_WHITE_IN  = 16,
+    UI_MODE_FADE_OUT         = 0,
+    UI_MODE_FADE_IN          = 1,
+    UI_MODE_FAST_FADE_OUT    = 2,
+    UI_MODE_FAST_FADE_IN     = 3,
+    UI_MODE_SLOW_FADE_OUT    = 4,
+    UI_MODE_SLOW_FADE_IN     = 5,
+    UI_MODE_LAYER_FADE_OUT   = 6,
+    UI_MODE_LAYER_FADE_IN    = 7,
+    UI_MODE_WHITE_OUT        = 8,
+    UI_MODE_WHITE_IN         = 9,
+    UI_MODE_ZOOM_OUT         = 10,
+    UI_MODE_ZOOM_IN          = 11,
+    UI_MODE_BLACK_HOLD       = 12,
+    UI_MODE_LONG_FADE_OUT    = 13,
+    UI_MODE_LONG_FADE_IN     = 14,
+    UI_MODE_LONG_WHITE_OUT   = 15,
+    UI_MODE_LONG_WHITE_IN    = 16,
+    UI_MODE_LONG_ZOOM_OUT    = 17,
+    UI_MODE_CAMERA_ZOOM_OUT  = 18,
+    UI_MODE_SLOWEST_FADE_OUT = 19,
+    UI_MODE_SPIN_OUT         = 20,
 } UIMode;
 
 /* D_80143C90 */

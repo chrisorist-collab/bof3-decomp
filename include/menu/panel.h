@@ -144,16 +144,20 @@ ASSERT_SIZE(MenuListParams, 2);
 /* The widest menu label or title, in glyphs. */
 #define MENU_LABEL_LENGTH 16
 
-/* The frame sprites of a panel border: the top edge and its corners, the side edges, and the flat bottom edge that closes the short panels. */
+/* The frame sprites of a panel border: top, side, rounded/flat bottom edges, and the completed-save star badge. */
 enum {
     MENU_FRAME_SPRITE_TOP_LEFT          = 0x28,
     MENU_FRAME_SPRITE_TOP               = 0x29,
     MENU_FRAME_SPRITE_TOP_RIGHT         = 0x2A,
     MENU_FRAME_SPRITE_LEFT              = 0x2B,
     MENU_FRAME_SPRITE_RIGHT             = 0x2C,
+    MENU_FRAME_SPRITE_BOTTOM_LEFT       = 0x2D,
+    MENU_FRAME_SPRITE_BOTTOM            = 0x2E,
+    MENU_FRAME_SPRITE_BOTTOM_RIGHT      = 0x2F,
     MENU_FRAME_SPRITE_FLAT_BOTTOM_LEFT  = 0x3A,
     MENU_FRAME_SPRITE_FLAT_BOTTOM       = 0x3B,
     MENU_FRAME_SPRITE_FLAT_BOTTOM_RIGHT = 0x3C,
+    MENU_SAVE_SLOT_CLEAR_MARK           = 0x3D,
 };
 
 /* MenuListPanel.flags: two cursor-tab bits, and a frame countdown in the high nibble that the drawer steps down once per draw. */

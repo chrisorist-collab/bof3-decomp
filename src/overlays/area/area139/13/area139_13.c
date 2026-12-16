@@ -260,7 +260,7 @@ MATCH static void Area_LineEffectNoOp(s32* first, s32* second) {
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
-#include "overlays/area/shared/func_801F2C48.inc.c"
+#include "overlays/area/shared/Area_StartEntryCell.inc.c"
 
 /* func_801F3AD0 */
 MATCH void Area_FactoryOutsideDoorStart(void) {

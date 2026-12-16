@@ -219,8 +219,6 @@ ASSERT_OFFSET(TorchGaugeCells, rows, 0x00);
 
 /* D_80143F06 */
 FAKE_ALIAS_DECL(u8 g_GameLastCellType);
-/* func_801F2C38 */
-void      func_801F2C48(void);
 /* D_801D4285 */
 extern u8 g_MenuMasterStep;
 /* func_801F3360 */

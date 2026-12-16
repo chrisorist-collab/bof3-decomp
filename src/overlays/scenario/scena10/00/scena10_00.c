@@ -1217,7 +1217,7 @@ MATCH void Scene_RunShipParts(void) {
         case 23:
             if (g_GameRequest == GAME_REQUEST_IDLE) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-                UI_ModeSet(0xB);
+                UI_ModeSet(UI_MODE_ZOOM_IN);
                 g_ScenarioState.sub_step = 24;
             }
             break;
@@ -2083,7 +2083,7 @@ MATCH void Scene_RunZigVoyage(void) {
             if (WINDOW_EFFECT_IDLE()) {
                 Game_ClearScriptActive();
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-                UI_ModeSet(0xB);
+                UI_ModeSet(UI_MODE_ZOOM_IN);
                 Scene_RequestChapterAdvance();
                 g_ScenarioState.step     = 0;
                 g_ScenarioState.sub_step = 0;

@@ -783,7 +783,7 @@ MATCH static void Shop_DrawTypeList(MenuPanelTask* task) {
                       UI_SPRITE_ALT_PAGE);
     }
     UI_SpriteDraw(((u16)task->pos.vx + 8), (u16)task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw(((u16)task->pos.vx + 104), (u16)task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(((u16)task->pos.vx + 104), (u16)task->pos.vy, UI_SPRITE_MARK_TOP_RIGHT, UI_SPRITE_ALT_PAGE);
     UI_ListDrawScrollbar(entries, task->v.rows.first, ((u16)task->pos.vx + 104), ((u16)task->pos.vy + 24), 9, 0x11,
                          0x74);
 }

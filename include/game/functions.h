@@ -51,10 +51,21 @@
 #define UI_SPRITE_ALT_CLUT                  0x02
 
 /* The sprite ids UI_SpriteDraw takes: the frame pieces by the edge they sit on, and the row marks. */
+#define UI_SPRITE_FRAME_TOP_LEFT            0
 #define UI_SPRITE_FRAME_TOP_EDGE            1
+#define UI_SPRITE_FRAME_TOP_RIGHT_INNER     2
+#define UI_SPRITE_FRAME_TOP_RIGHT           3
 #define UI_SPRITE_FRAME_LEFT_EDGE           4
 #define UI_SPRITE_FRAME_BOTTOM_LEFT         5
 #define UI_SPRITE_FRAME_BOTTOM_EDGE         6
+#define UI_SPRITE_FRAME_CORNER_BOTTOM_RIGHT 7
+#define UI_SPRITE_FRAME_RIGHT_SIDE          8
+#define UI_SPRITE_COMPARE_DIVIDER_LEFT      0x0D
+#define UI_SPRITE_COMPARE_DIVIDER_EDGE      0x0E
+#define UI_SPRITE_COMPARE_DIVIDER_RIGHT     0x0F
+#define UI_SPRITE_COMPARE_BOTTOM_LEFT       0x10
+#define UI_SPRITE_COMPARE_BOTTOM_EDGE       0x11
+#define UI_SPRITE_COMPARE_BOTTOM_RIGHT      0x12
 #define UI_SPRITE_LIST_RIGHT_TOP            0x16
 #define UI_SPRITE_LIST_RIGHT_EDGE           0x17
 #define UI_SPRITE_LIST_BOTTOM_RIGHT         0x18
@@ -76,6 +87,7 @@
 #define UI_SPRITE_BOX_LEFT_EDGE             0x2A
 #define UI_SPRITE_BOX_RIGHT_EDGE            0x2B
 #define UI_SPRITE_MARK_LEFT                 0x32
+#define UI_SPRITE_MARK_TOP_RIGHT            0x33
 #define UI_SPRITE_MARK_RIGHT                0x34
 
 /* Actor_PaletteFadesApply */

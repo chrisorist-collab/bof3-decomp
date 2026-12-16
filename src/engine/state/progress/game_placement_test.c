@@ -211,7 +211,7 @@ MATCH static s32 Game_TestPlacementNarrow(s32 pos_x, s32 pos_y, s16 probe_range)
         }
     }
     if (((pos_x & HALF_MASK) != 0) && ((pos_y & HALF_MASK) != 0)) {
-        if ((s16)Area_HeightReadStep(pos_x, pos_y, 4) >= 0x41) {
+        if ((s16)Area_HeightReadStep(pos_x, pos_y, FACING_DOWN_RIGHT) >= 0x41) {
             if (g_ScratchPad.cells.bytes[0] != 0) {
                 return 1;
             }

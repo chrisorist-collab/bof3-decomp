@@ -30185,9 +30185,7 @@
         [2149535216,468,"Area_LiftBeamDrawFan"]
       ],
       "id":"emi/world03/area148/13",
-      "imports":[
-        [2149526600,"func_801F2C48",["emi/world00/area001/13","emi/world00/area003/13","emi/world00/area023/13","emi/world00/area026/13","emi/world00/area028/13","emi/world00/area032/13","emi/world01/area039/13","emi/world01/area041/13","emi/world01/area043/13","emi/world01/area047/13","emi/world01/area048/13","emi/world01/area059/13","emi/world01/area060/13","emi/world01/area067/14","emi/world01/area068/13","emi/world01/area069/13","emi/world02/area077/14","emi/world02/area080/13","emi/world02/area085/13","emi/world02/area086/13","emi/world02/area088/13","emi/world02/area095/13","emi/world02/area096/13","emi/world02/area098/13","emi/world02/area102/13","emi/world02/area103/13","emi/world02/area105/13","emi/world02/area106/13","emi/world02/area107/13","emi/world03/area118/13","emi/world03/area119/13","emi/world03/area125/13","emi/world03/area132/13","emi/world03/area134/13","emi/world03/area139/13","emi/world03/area143/13","emi/world03/area144/13","emi/world03/area147/13","emi/world03/area149/13","emi/world04/area157/13","emi/world04/area158/13","emi/world04/area160/13","emi/world04/area161/13","emi/world04/area162/13","emi/world04/area163/13","emi/world04/area164/13","emi/world04/area165/13","emi/world04/area166/13","emi/world04/area169/13","emi/world04/area172/13","emi/world04/area173/14","emi/world04/area174/13","emi/world04/area176/13","emi/world04/area177/13","emi/world04/area178/13","emi/world04/area179/13","emi/world04/area180/13","emi/world04/area181/13","emi/world04/area182/13","emi/world04/area183/13","emi/world04/area184/13","emi/world04/area185/13","emi/world04/area196/13","emi/world04/area197/13","emi/world04/area198/13"]]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":200,
       "ptr_aliases":[],
@@ -31030,9 +31028,7 @@
         [2149534192,120,"Area_MyriaWorkersInit"]
       ],
       "id":"emi/world04/area167/13",
-      "imports":[
-        [2149526600,"func_801F2C48",["emi/world00/area001/13","emi/world00/area003/13","emi/world00/area023/13","emi/world00/area026/13","emi/world00/area028/13","emi/world00/area032/13","emi/world01/area039/13","emi/world01/area041/13","emi/world01/area043/13","emi/world01/area047/13","emi/world01/area048/13","emi/world01/area059/13","emi/world01/area060/13","emi/world01/area067/14","emi/world01/area068/13","emi/world01/area069/13","emi/world02/area077/14","emi/world02/area080/13","emi/world02/area085/13","emi/world02/area086/13","emi/world02/area088/13","emi/world02/area095/13","emi/world02/area096/13","emi/world02/area098/13","emi/world02/area102/13","emi/world02/area103/13","emi/world02/area105/13","emi/world02/area106/13","emi/world02/area107/13","emi/world03/area118/13","emi/world03/area119/13","emi/world03/area125/13","emi/world03/area132/13","emi/world03/area134/13","emi/world03/area139/13","emi/world03/area143/13","emi/world03/area144/13","emi/world03/area147/13","emi/world03/area149/13","emi/world04/area157/13","emi/world04/area158/13","emi/world04/area160/13","emi/world04/area161/13","emi/world04/area162/13","emi/world04/area163/13","emi/world04/area164/13","emi/world04/area165/13","emi/world04/area166/13","emi/world04/area169/13","emi/world04/area172/13","emi/world04/area173/14","emi/world04/area174/13","emi/world04/area176/13","emi/world04/area177/13","emi/world04/area178/13","emi/world04/area179/13","emi/world04/area180/13","emi/world04/area181/13","emi/world04/area182/13","emi/world04/area183/13","emi/world04/area184/13","emi/world04/area185/13","emi/world04/area196/13","emi/world04/area197/13","emi/world04/area198/13"]]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":219,
       "ptr_aliases":[],
@@ -31115,9 +31111,7 @@
         [2149534220,288,"Area_MainHallRunEvent3B"]
       ],
       "id":"emi/world04/area168/13",
-      "imports":[
-        [2149526600,"func_801F2C48",["emi/world00/area001/13","emi/world00/area003/13","emi/world00/area023/13","emi/world00/area026/13","emi/world00/area028/13","emi/world00/area032/13","emi/world01/area039/13","emi/world01/area041/13","emi/world01/area043/13","emi/world01/area047/13","emi/world01/area048/13","emi/world01/area059/13","emi/world01/area060/13","emi/world01/area067/14","emi/world01/area068/13","emi/world01/area069/13","emi/world02/area077/14","emi/world02/area080/13","emi/world02/area085/13","emi/world02/area086/13","emi/world02/area088/13","emi/world02/area095/13","emi/world02/area096/13","emi/world02/area098/13","emi/world02/area102/13","emi/world02/area103/13","emi/world02/area105/13","emi/world02/area106/13","emi/world02/area107/13","emi/world03/area118/13","emi/world03/area119/13","emi/world03/area125/13","emi/world03/area132/13","emi/world03/area134/13","emi/world03/area139/13","emi/world03/area143/13","emi/world03/area144/13","emi/world03/area147/13","emi/world03/area149/13","emi/world04/area157/13","emi/world04/area158/13","emi/world04/area160/13","emi/world04/area161/13","emi/world04/area162/13","emi/world04/area163/13","emi/world04/area164/13","emi/world04/area165/13","emi/world04/area166/13","emi/world04/area169/13","emi/world04/area172/13","emi/world04/area173/14","emi/world04/area174/13","emi/world04/area176/13","emi/world04/area177/13","emi/world04/area178/13","emi/world04/area179/13","emi/world04/area180/13","emi/world04/area181/13","emi/world04/area182/13","emi/world04/area183/13","emi/world04/area184/13","emi/world04/area185/13","emi/world04/area196/13","emi/world04/area197/13","emi/world04/area198/13"]]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":220,
       "ptr_aliases":[],
@@ -31245,9 +31239,7 @@
         [2149537544,180,"Area_HeShellsOpenChest"]
       ],
       "id":"emi/world04/area170/13",
-      "imports":[
-        [2149526600,"func_801F2C48",["emi/world00/area001/13","emi/world00/area003/13","emi/world00/area023/13","emi/world00/area026/13","emi/world00/area028/13","emi/world00/area032/13","emi/world01/area039/13","emi/world01/area041/13","emi/world01/area043/13","emi/world01/area047/13","emi/world01/area048/13","emi/world01/area059/13","emi/world01/area060/13","emi/world01/area067/14","emi/world01/area068/13","emi/world01/area069/13","emi/world02/area077/14","emi/world02/area080/13","emi/world02/area085/13","emi/world02/area086/13","emi/world02/area088/13","emi/world02/area095/13","emi/world02/area096/13","emi/world02/area098/13","emi/world02/area102/13","emi/world02/area103/13","emi/world02/area105/13","emi/world02/area106/13","emi/world02/area107/13","emi/world03/area118/13","emi/world03/area119/13","emi/world03/area125/13","emi/world03/area132/13","emi/world03/area134/13","emi/world03/area139/13","emi/world03/area143/13","emi/world03/area144/13","emi/world03/area147/13","emi/world03/area149/13","emi/world04/area157/13","emi/world04/area158/13","emi/world04/area160/13","emi/world04/area161/13","emi/world04/area162/13","emi/world04/area163/13","emi/world04/area164/13","emi/world04/area165/13","emi/world04/area166/13","emi/world04/area169/13","emi/world04/area172/13","emi/world04/area173/14","emi/world04/area174/13","emi/world04/area176/13","emi/world04/area177/13","emi/world04/area178/13","emi/world04/area179/13","emi/world04/area180/13","emi/world04/area181/13","emi/world04/area182/13","emi/world04/area183/13","emi/world04/area184/13","emi/world04/area185/13","emi/world04/area196/13","emi/world04/area197/13","emi/world04/area198/13"]]
-      ],
+      "imports":[],
       "load":2149526528,
       "module_id":222,
       "ptr_aliases":[],

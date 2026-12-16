@@ -21,7 +21,7 @@ MATCH void Battle_DispatchGameOverStep(void) {
 MATCH static void Battle_StartGameOver(void) {
     u8* counter = &g_Battle.ui_step;
 
-    UI_ModeSet(0x13);
+    UI_ModeSet(UI_MODE_SLOWEST_FADE_OUT);
     GFX_PaletteCopy(26);
 
     *counter += 1;

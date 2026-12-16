@@ -6,7 +6,7 @@
 /* func_801F2C04 */
 #include "overlays/area/shared/Area_RunStep.inc.c"
 
-#include "overlays/area/shared/func_801F2C48.inc.c"
+#include "overlays/area/shared/Area_StartEntryCell.inc.c"
 
 /* func_801F2C48 */
 MATCH void Area_HoneyRoomDoorStart(void) {

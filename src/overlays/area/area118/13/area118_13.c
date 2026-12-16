@@ -141,7 +141,7 @@ MATCH static void Area_FactoryGateUpdate(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/func_801F2C48.inc.c"
+#include "overlays/area/shared/Area_StartEntryCell.inc.c"
 
 static void Area_FactoryDrawGate(s32 sample_height);
 static void Area_FactoryWallShine(void);

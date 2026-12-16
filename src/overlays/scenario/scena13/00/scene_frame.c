@@ -565,7 +565,7 @@ MATCH void Scene_RunKombinatCamp(void) {
         case 11:
             if (WINDOW_EFFECT_IDLE()) {
                 g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
-                UI_ModeSet(0xB);
+                UI_ModeSet(UI_MODE_ZOOM_IN);
                 g_GameFlags &= ~GAME_FLAG_SCROLL_LOCK;
                 Game_ClearScriptActive();
                 g_ScenarioState.step     = 0;

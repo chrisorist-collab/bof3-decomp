@@ -7,7 +7,7 @@ MATCH static void Area_MyriaWorkersLiftUpdate(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/func_801F2C48.inc.c"
+#include "overlays/area/shared/Area_StartEntryCell.inc.c"
 
 /* func_801F2CCC */
 MATCH void Area_MyriaWorkersLiftStart(void) {

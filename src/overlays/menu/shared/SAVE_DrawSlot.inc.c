@@ -38,6 +38,6 @@ MATCH void SAVE_DrawSlot(u8 index, s32 left, s32 top, SaveSlotRow* slot) {
     UI_SpriteDrawRun(x, y, g_SaveSlotFrameSprites, slot->bytes.event_flag && slot ? UI_SPRITE_ALT_CLUT : 0);
 #endif
     if (slot != NULL && slot->bytes.event_flag != 0) {
-        UI_SpriteDraw((x + 50), (y + 22), 0x3D, 0);
+        UI_SpriteDraw((x + 50), (y + 22), MENU_SAVE_SLOT_CLEAR_MARK, 0);
     }
 }

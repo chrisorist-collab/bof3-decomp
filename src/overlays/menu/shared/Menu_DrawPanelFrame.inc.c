@@ -15,7 +15,7 @@ MATCH void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height) {
     for (i = 0; i < w; i++) {
         px = x + ((i + 1) * 8);
         UI_SpriteDraw(px, y, MENU_FRAME_SPRITE_TOP, 0);
-        UI_SpriteDraw(px, y + ((h + 1) * 8), 0x2E, 0);
+        UI_SpriteDraw(px, y + ((h + 1) * 8), MENU_FRAME_SPRITE_BOTTOM, 0);
     }
     for (i = 0; i < h; i++) {
         py = y + ((i + 1) * 8);
@@ -24,6 +24,6 @@ MATCH void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height) {
     }
     UI_SpriteDraw(x, y, MENU_FRAME_SPRITE_TOP_LEFT, 0);
     UI_SpriteDraw(x + ((w + 1) * 8), y, MENU_FRAME_SPRITE_TOP_RIGHT, 0);
-    UI_SpriteDraw(x, y + ((h + 1) * 8), 0x2D, 0);
-    UI_SpriteDraw(x + ((w + 1) * 8), y + ((h + 1) * 8), 0x2F, 0);
+    UI_SpriteDraw(x, y + ((h + 1) * 8), MENU_FRAME_SPRITE_BOTTOM_LEFT, 0);
+    UI_SpriteDraw(x + ((w + 1) * 8), y + ((h + 1) * 8), MENU_FRAME_SPRITE_BOTTOM_RIGHT, 0);
 }

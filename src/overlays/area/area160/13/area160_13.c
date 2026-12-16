@@ -3,7 +3,7 @@
 
 #include "overlays/area/shared/Area_UpdateEvent.inc.c"
 
-#include "overlays/area/shared/func_801F2C48.inc.c"
+#include "overlays/area/shared/Area_StartEntryCell.inc.c"
 
 /* func_801F2C48 */
 MATCH void Area_SampleDoorStart(void) {

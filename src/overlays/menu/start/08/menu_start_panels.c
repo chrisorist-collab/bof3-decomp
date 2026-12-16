@@ -876,7 +876,7 @@ MATCH static void Menu_DrawGenePanel(MenuPanelTask* task) {
                       UI_SPRITE_ALT_PAGE);
     }
     UI_SpriteDraw(((u16)task->pos.vx + 8), (u16)task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw(((u16)task->pos.vx + 144), (u16)task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(((u16)task->pos.vx + 144), (u16)task->pos.vy, UI_SPRITE_MARK_TOP_RIGHT, UI_SPRITE_ALT_PAGE);
     UI_ListDrawScrollbar(g_StartFoundGenes, task->v.rows.first, ((u16)task->pos.vx + 144), ((u16)task->pos.vy + 24), 9,
                          0x12, 0x74);
 }

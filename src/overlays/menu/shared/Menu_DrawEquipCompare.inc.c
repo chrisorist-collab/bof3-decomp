@@ -87,20 +87,20 @@ MATCH void Menu_DrawEquipCompareWindow(u8 index, s32 x, s32 y, u8* patch, u8 hid
     UI_SpriteDrawRun(left, top, g_MenuEquipCompareSprites, UI_SPRITE_ALT_PAGE);
     for (i = 0; i < 7; i++) {
         UI_SpriteDraw(left, top + (i + 3) * 8, UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
-        UI_SpriteDraw(left + 120, top + (i + 3) * 8, 8, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(left + 120, top + (i + 3) * 8, UI_SPRITE_FRAME_RIGHT_SIDE, UI_SPRITE_ALT_PAGE);
     }
     for (i = 0; i < 9; i++) {
         UI_SpriteDraw(left, top + (i + 11) * 8, UI_SPRITE_FRAME_LEFT_EDGE, UI_SPRITE_ALT_PAGE);
-        UI_SpriteDraw(left + 120, top + (i + 11) * 8, 8, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(left + 120, top + (i + 11) * 8, UI_SPRITE_FRAME_RIGHT_SIDE, UI_SPRITE_ALT_PAGE);
     }
     for (i = 0; i < 14; i++) {
-        UI_SpriteDraw(left + (i + 1) * 8, top + 80, 0xE, UI_SPRITE_ALT_PAGE);
-        UI_SpriteDraw(left + (i + 1) * 8, top + 160, 0x11, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(left + (i + 1) * 8, top + 80, UI_SPRITE_COMPARE_DIVIDER_EDGE, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(left + (i + 1) * 8, top + 160, UI_SPRITE_COMPARE_BOTTOM_EDGE, UI_SPRITE_ALT_PAGE);
     }
-    UI_SpriteDraw(left, top + 80, 0xD, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw(left + 120, top + 80, 0xF, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw(left, top + 160, 0x10, UI_SPRITE_ALT_PAGE);
-    UI_SpriteDraw(left + 120, top + 160, 0x12, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(left, top + 80, UI_SPRITE_COMPARE_DIVIDER_LEFT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(left + 120, top + 80, UI_SPRITE_COMPARE_DIVIDER_RIGHT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(left, top + 160, UI_SPRITE_COMPARE_BOTTOM_LEFT, UI_SPRITE_ALT_PAGE);
+    UI_SpriteDraw(left + 120, top + 160, UI_SPRITE_COMPARE_BOTTOM_RIGHT, UI_SPRITE_ALT_PAGE);
 }
 
 /* Draw the row's equipment and item icons. */

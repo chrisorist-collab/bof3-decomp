@@ -41,7 +41,7 @@ MATCH static void BMagic_TornadoStart(void) {
         BMAGIC_EFFECT_SLOTS[i].header.step  = 0;
     }
     SELF(PartyMember)->param.timer     = 0;
-    slot                               = Battle_AllocEffect(1, 0x40) & BYTE_MASK;
+    slot                               = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x40) & BYTE_MASK;
     g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
     SELF(PartyMember)->param.timer++;

@@ -7,7 +7,7 @@ MATCH static void Area_RunLockTrigger(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/func_801F2C48.inc.c"
+#include "overlays/area/shared/Area_StartEntryCell.inc.c"
 
 /* func_801F3484 */
 MATCH void Area_LockTriggerInit(void) {

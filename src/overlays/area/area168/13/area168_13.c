@@ -124,7 +124,7 @@ MATCH static void Area_MainHallCellLiftUpdate(void) {
 }
 
 /* Shared code, placed here for link order. */
-#include "overlays/area/shared/func_801F2C48.inc.c"
+#include "overlays/area/shared/Area_StartEntryCell.inc.c"
 
 /* func_801F3424 */
 MATCH void Area_MainHallCellLiftPlace(void) {

@@ -120,7 +120,7 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
     UI_SpriteDraw(task->pos.vx + 136, task->pos.vy + 144, UI_SPRITE_LIST_COUNT_RIGHT, UI_SPRITE_ALT_PAGE);
     if (task->v.items.group == ITEM_CATEGORY_VITAL) {
         UI_SpriteDraw(task->pos.vx + 8, task->pos.vy, UI_SPRITE_MARK_LEFT, UI_SPRITE_ALT_PAGE);
-        UI_SpriteDraw(task->pos.vx + 144, task->pos.vy, 0x33, UI_SPRITE_ALT_PAGE);
+        UI_SpriteDraw(task->pos.vx + 144, task->pos.vy, UI_SPRITE_MARK_TOP_RIGHT, UI_SPRITE_ALT_PAGE);
     }
 
     UI_ListDrawScrollbar(

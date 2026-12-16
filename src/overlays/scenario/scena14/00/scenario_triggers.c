@@ -823,7 +823,7 @@ MATCH void Scene_RunTeepoFight(void) {
         case 30:
             SND_BGMPause(g_SaveData.snd_bgm_id);
             SND_XAStartStream(2, 1);
-            Item_VitalAdd(0xC);
+            Item_VitalAdd(VITAL_ITEM_CARD_KEY_A);
             SCENARIO_MESSAGE_WAIT(MSG_SCENA14_042, 31);
             break;
         case 31:
