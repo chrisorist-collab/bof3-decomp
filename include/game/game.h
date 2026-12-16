@@ -34,7 +34,7 @@ typedef enum PaletteFadeFlags {
  * The battle cell routines read +0x27 as the cell number and +0x28 as the cell bank. */
 #define PALETTE_OWNER_PAD_00_BYTES          0x24
 #define PALETTE_OWNER_PAD_25_BYTES          2
-#define GAME_AREA_UNK_12_BYTES              2
+#define GAME_AREA_PAD_12_BYTES              2
 #define WORLD_MAP_REGION_SPAN_BYTES         0x2A0
 #define GAME_ZERO_PAD_BYTES                 232
 #define WORLD_MAP_BATTLEFIELD_CONTEXT_BYTES 38
@@ -66,7 +66,7 @@ typedef struct PaletteFade {
     RGBS8         offset;
     u8            table_index;
     u8            cell_index; /* the free palette cell GFX_PaletteMarkCells assigned */
-    u8            unk_07;
+    u8            pad_07;
     PaletteOwner* target; /* the record whose palette fades */
 } PaletteFade;
 
@@ -124,11 +124,11 @@ typedef struct GameAreaState {
     /* 0x03 */ u8  cell_type;
     /* 0x04 */ u16 last_area_id;
     /* 0x06 */ u8  last_cell_type;
-    /* 0x07 */ u8  unk_07;
+    /* 0x07 */ u8  pad_07;
     /* 0x08 */ u32 last_x;
     /* 0x0C */ u32 last_y;
     /* 0x10 */ u16 request_area_id;
-    /* 0x12 */ u8  unk_12[GAME_AREA_UNK_12_BYTES];
+    /* 0x12 */ u8  pad_12[GAME_AREA_PAD_12_BYTES];
     /* 0x14 */ u32 request_x;
     /* 0x18 */ u32 request_y;
     /* 0x1C */ u8  request_facing;
@@ -522,7 +522,7 @@ typedef enum PartyMoveStep {
     PARTY_MOVE_STEP_COUNT
 } PartyMoveStep;
 
-/* The sub-steps of the jump step (unk_03), the rows of g_PartyJumpStepHandlers. */
+/* The sub-steps of the jump step (Actor.vars[0]), the rows of g_PartyJumpStepHandlers. */
 typedef enum PartyJumpStep {
     PARTY_JUMP_STEP_START,
     PARTY_JUMP_STEP_LAUNCH,
@@ -532,7 +532,7 @@ typedef enum PartyJumpStep {
     PARTY_JUMP_STEP_COUNT
 } PartyJumpStep;
 
-/* The ladder transit of the ladder step (unk_03), the rows of g_PartyLadderTransits: up when the actor faces up or left. */
+/* The ladder transit of the ladder step (Actor.vars[0]), the rows of g_PartyLadderTransits: up when the actor faces up or left. */
 typedef enum PartyLadderTransit {
     PARTY_LADDER_TRANSIT_UP,
     PARTY_LADDER_TRANSIT_DOWN,

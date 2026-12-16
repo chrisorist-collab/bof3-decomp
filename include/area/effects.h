@@ -34,7 +34,7 @@ ASSERT_SIZE(EffectSlotHeader, 4);
 /* One spark of a scene effect table: type selects the per-frame handler. Used by the
  * area098 table (16 slots at AREA_WORK, 0x1C bytes each) and the scena07 and scena08 tables. */
 #define FALLING_SPARK_PAD_BYTES  3
-#define SPIN_EFFECT_UNK_BYTES    4
+#define SPIN_EFFECT_PAD_BYTES    4
 #define AREA_BURST_SPIN_COUNT    32
 #define AREA_FALLING_SPARK_COUNT 16
 #define SPARK_PARTICLE_PAD_BYTES 3
@@ -90,13 +90,13 @@ ASSERT_OFFSET(SpriteSpark, z_delta, 0x14);
 /* The spin-effect work record the overlay's sprite pass draws. */
 typedef struct SpinEffect {
     Vec3S32            origin;
-    u8                 unk_0C[SPIN_EFFECT_UNK_BYTES];
+    u8                 pad_0C[SPIN_EFFECT_PAD_BYTES];
     /* 0x10 */ SVECTOR vertex_a;   /* the first rotated vertex offset */
     /* 0x18 */ SVECTOR vertex_b;   /* the second rotated vertex offset */
     /* 0x20 */ s16     angle_lo;   /* the angle accumulator's low half */
     /* 0x22 */ s16     angle_hi;   /* the angle accumulator's high half */
     /* 0x24 */ s16     spin_angle; /* the spin angle */
-    s16                unk_26;
+    s16                pad_26;
     /* 0x28 */ s16     scale; /* the vertex scale */
     /* 0x2A */ s16     fade;  /* the triangle fade */
 } SpinEffect;

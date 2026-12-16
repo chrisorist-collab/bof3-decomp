@@ -565,8 +565,8 @@
   #define D_801457AB                     (&g_SaveData.fairy_rooms[0][3])
   #define g_FairyRoomTimers              (*(s32_alias*)&g_SaveData.fairy_rooms[1][0])
   #define D_801457AC                     (*(s32_alias*)&g_SaveData.fairy_rooms[1][0])
-  #define g_FairySavedNames              ((u8(*)[5])g_SaveData.unk_F10)
-  #define D_801457EC                     (*(s32_alias*)g_SaveData.fairy_names[0])
+  #define g_FairySavedNames              (g_SaveData.fairy_saved_names)
+  #define D_801457EC                     (*(s32_alias*)&g_SaveData.fairy_saved_names[0][4])
   #define D_801459E8                     (*(uptr_alias*)&g_GfxOTHeads[6])
   #define D_80145A7C                     (D_80145A54[20])
   #define D_80145AE5                     (g_UITextFormatBuffer[0x11])
@@ -653,7 +653,7 @@
   #define PARTY_FAIRY_EVENT_COUNTER(ptr) (*(ptr))
   #define PARTY_LEADER_FACING_LIVE()     (g_Game.members[0].facing)
 
-    /* Scenario 10 uses eight bytes spanning stashed_party_ids and unk_33. Address the whole save's bytes. */
+    /* Scenario 10 uses eight bytes spanning stashed_party_ids, stashed_battle_ids, and stashed_part_stock_tail. Address the whole save's bytes. */
   #define SCENE_PART_STOCK(i)            (((u8*)&g_SaveData) + DECOMP_OFFSETOF(SaveData, stashed_party_ids))[i]
 
     /* Scenario 13 saves the battle row at D_8014490B and restores it using flat slots 3..5. */

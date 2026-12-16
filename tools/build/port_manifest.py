@@ -410,7 +410,7 @@ _SCRATCH_PAD_OFFSETS: dict[int, str] = {
     0x3C: "screen[4]",
     0x40: "rim_screen.xy[0]",
     0x44: "self",
-    0x48: "unk_48[0]",
+    0x48: "work[0]",
 }
 
 _THREAD_OFFSETS: dict[int, str] = {
@@ -616,7 +616,7 @@ def _resolve_grown_addr(addr: int) -> tuple[str, str, int | None] | None:
         if sub == 0x44:
             return "g_ScratchPad", "g_ScratchPad.self", None
         if 0x48 <= sub < 0x400:
-            return "g_ScratchPad", f"g_ScratchPad.unk_48[{sub - 0x48}]", None
+            return "g_ScratchPad", f"g_ScratchPad.work[{sub - 0x48}]", None
     # g_AreaCellPacketLists[56][6] (0x80142CC0..0x80143740)
     if 0x80142CC0 <= addr < 0x80143740:
         row, rem = divmod(addr - 0x80142CC0, 0x30)

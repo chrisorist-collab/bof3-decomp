@@ -72,7 +72,7 @@
 #define BATTLE_ACTION_PAD_00_BYTES      1
 #define BATTLE_ACTION_PAD_04_BYTES      4
 #define ENCOUNTER_ENEMY_PAD_02_BYTES    2
-#define BATTLE_SELECTION_TYPE_UNK_BYTES 0x12
+#define BATTLE_SELECTION_TYPE_PAD_BYTES 0x12
 #define BATTLE_EFFECT_PAD_25_BYTES      2
 #define BATTLE_EFFECT_PAD_2A_BYTES      4
 #define BATTLE_EFFECT_PAD_40_BYTES      8
@@ -89,19 +89,19 @@
 #define ENEMY_BATTLER_PAD_F2_BYTES      2
 #define ENEMY_BATTLER_PAD_110_BYTES     2
 #define ENEMY_BATTLER_PAD_116_BYTES     0x2
-#define BATTLE_RANGE_UNK_00_BYTES       0x08
+#define BATTLE_RANGE_PAD_00_BYTES       0x08
 #define BATTLE_RANGE_PAD_0A_BYTES       0x02
-#define BATTLE_RANGE_UNK_14_BYTES       0x1A
+#define BATTLE_RANGE_PAD_14_BYTES       0x1A
 #define BATTLE_RANGE_PAD_3C_BYTES       2
 #define BATTLE_DROP_SLOT_COUNT          16
 #define BATTLE_OUTCOME_PAD_06_BYTES     2
-#define BATTLE_STATE_UNK_25_BYTES       3
-#define BATTLE_STATE_UNK_29_BYTES       3
-#define BATTLE_STATE_UNK_37_BYTES       11
+#define BATTLE_STATE_PAD_25_BYTES       3
+#define BATTLE_STATE_PAD_29_BYTES       3
+#define BATTLE_STATE_PAD_37_BYTES       11
 #define BATTLE_STATE_UNK_84_BYTES       16
-#define BATTLE_STATE_UNK_B5_BYTES       7
-#define BATTLE_STATE_UNK_D6_BYTES       2
-#define BATTLE_STATE_UNK_DB_BYTES       3
+#define BATTLE_STATE_PAD_B5_BYTES       7
+#define BATTLE_STATE_PAD_D6_BYTES       2
+#define BATTLE_STATE_PAD_DB_BYTES       3
 #define BATTLE_TARGET_SLOT_COUNT        6
 #define GENE_COMBO_SLOT_COUNT           12
 #define BATTLE_ENEMIES_SPAN_BYTES       0xA20
@@ -161,7 +161,7 @@ ASSERT_SIZE(EncounterEnemy, 0x0C);
 /* One entry of the selection-type table at 0x801CA71C: a mask halfword and the rest of the 0x14-byte row, which battle/battle/15 reads byte by byte. */
 typedef struct BattleSelectionType {
     u16 mask;
-    u8  unk_02[BATTLE_SELECTION_TYPE_UNK_BYTES];
+    u8  pad_02[BATTLE_SELECTION_TYPE_PAD_BYTES];
 } BattleSelectionType;
 
 ASSERT_OFFSET(BattleSelectionType, mask, 0x00);
@@ -537,13 +537,13 @@ typedef enum BattleHitFlags {
 } BattleHitFlags;
 
 typedef struct BattleRange {
-    u8  unk_00[BATTLE_RANGE_UNK_00_BYTES];
+    u8  pad_00[BATTLE_RANGE_PAD_00_BYTES];
     u8  facing;
     u8  timer;
     u8  pad_0A[BATTLE_RANGE_PAD_0A_BYTES];
     s32 vx;
     s32 vy;
-    u8  unk_14[BATTLE_RANGE_UNK_14_BYTES];
+    u8  pad_14[BATTLE_RANGE_PAD_14_BYTES];
     u16 screen_x;
     u16 screen_y;
     u16 depth;
@@ -867,7 +867,7 @@ typedef struct BattleState {
 
     /* 0x08 */ u16               flags; /* BattleStateFlags */
     /* 0x0A */ u8                encounter;
-    /* 0x0B */ u8                unk_0B;
+    /* 0x0B */ u8                pad_0B;
     /* 0x0C */ u8                scroll_dir;
     /* 0x0D */ u8                boss_flags;
     /* 0x0E */ u8                member_index;
@@ -877,16 +877,16 @@ typedef struct BattleState {
     /* 0x12 */ u8                enemy_count;
     /* 0x13 */ u8                living_enemy_count;
     /* 0x14 */ u8                panel_slot;
-    /* 0x15 */ u8                unk_15;
+    /* 0x15 */ u8                pad_15;
     /* 0x16 */ u8                command_order[BATTLE_COMMAND_SLOT_COUNT]; /* D_801462F6 */
     /* 0x1C */ u8                panel_widths[BATTLE_PANEL_WIDTH_COUNT];
     /* 0x23 */ u8                command_count;
     /* 0x24 */ u8                blink_down;
-    /* 0x25 */ u8                unk_25[BATTLE_STATE_UNK_25_BYTES];
+    /* 0x25 */ u8                pad_25[BATTLE_STATE_PAD_25_BYTES];
     /* 0x28 */ u8                blink;
-    /* 0x29 */ u8                unk_29[BATTLE_STATE_UNK_29_BYTES];
+    /* 0x29 */ u8                pad_29[BATTLE_STATE_PAD_29_BYTES];
     /* 0x2C */ u8                turn_order[BATTLE_TURN_SLOT_COUNT];
-    /* 0x37 */ u8                unk_37[BATTLE_STATE_UNK_37_BYTES];
+    /* 0x37 */ u8                pad_37[BATTLE_STATE_PAD_37_BYTES];
     /* 0x42 */ u8                turn_cursor;
     /* 0x43 */ u8                turn_count;
     /* 0x44 */ BattleOutcome     outcome;
@@ -906,7 +906,7 @@ typedef struct BattleState {
     /* 0xAC */ PartyMember*      selected_actor;
     /* 0xB0 */ BattleTurn*       active_turn; /* D_80146390 */
     /* 0xB4 */ u8                target;
-    /* 0xB5 */ u8                unk_B5[BATTLE_STATE_UNK_B5_BYTES];
+    /* 0xB5 */ u8                pad_B5[BATTLE_STATE_PAD_B5_BYTES];
     /* 0xBC */ PartyMember*      actor_self; /* D_8014639C */
     /* 0xC0 */ BattleTurn*       target_record;
     /* 0xC4 */ Callback          choose_ending_hook;
@@ -915,11 +915,11 @@ typedef struct BattleState {
     /* 0xD0 */ u16               step_counter; /* D_801463B0 */
     /* 0xD2 */ u16               level;        /* the victory level-up panel: the level of the cursor character */
     /* 0xD4 */ u16 level_shown; /* that level plus Battle_GetLevelUpGain(column, 0), the number the panel prints */
-    /* 0xD6 */ u8  unk_D6[BATTLE_STATE_UNK_D6_BYTES];
+    /* 0xD6 */ u8  pad_D6[BATTLE_STATE_PAD_D6_BYTES];
     /* 0xD8 */ u8  gene_ap_cost; /* D_801463B8 */
     /* 0xD9 */ u8  dragon_palette;
     /* 0xDA */ u8  preemptive_turn_active; /* D_801463BA */
-    /* 0xDB */ u8  unk_DB[BATTLE_STATE_UNK_DB_BYTES];
+    /* 0xDB */ u8  pad_DB[BATTLE_STATE_PAD_DB_BYTES];
     /* 0xDE */ u16 work; /* boss055 reads the script index here; boss001 counts frames in it */
     /* 0xE0 */ u16 action_id;
     /* 0xE2 */ u16 pending_slot_flags; /* D_801463C2 */
@@ -929,7 +929,7 @@ typedef struct BattleState {
     /* 0xE9 */ u8  dragon_form;
     /* 0xEA */ u8  influence_battler;
     /* 0xEB */ u8  influence_target;
-    /* 0xEC */ u8  unk_EC;
+    /* 0xEC */ u8  pad_EC;
     /* 0xED */ u8  last_action;
     /* 0xEE */ u8  action_lock;
     /* 0xEF */ u8  saved_party_count;

@@ -378,7 +378,7 @@ MATCH void Fairy_ProgressType5Rooms(void) {
         }
         group_number += 1;
         timer_ptr += 2;
-        more_group_rows = (sptr)timer_ptr < (sptr)g_SaveData.fairy_names;
+        more_group_rows = (sptr)timer_ptr < (sptr)&g_SaveData.fairy_saved_names[0][4];
         group_byte_offset += 8;
     } while (more_group_rows != 0);
 }
@@ -622,7 +622,7 @@ MATCH static s32 Fairy_ProgressType11Rooms(void) {
         }
         group_number += 1;
         timer_ptr += 2;
-        more_group_rows = (sptr)timer_ptr < (sptr)g_SaveData.fairy_names;
+        more_group_rows = (sptr)timer_ptr < (sptr)&g_SaveData.fairy_saved_names[0][4];
         group_byte_offset += 8;
     } while (more_group_rows != 0);
     return more_group_rows;

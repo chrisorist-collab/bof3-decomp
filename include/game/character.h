@@ -195,7 +195,7 @@ typedef enum MasterModifier {
 
 /* The 0x20-byte stat block: the live copy at +0x1C holds the equipment and buffs a battle reads; the permanent copy at +0x3C is what level-ups raise. */
 #define STATS_PAD_1D_BYTES            3
-#define CHARACTER_UNK_8B_BYTES        0x19
+#define CHARACTER_PAD_8B_BYTES        0x19
 #define CHARACTER_ROSTER_PAD_01_BYTES 0x15
 
 typedef struct Stats {
@@ -261,7 +261,7 @@ ASSERT_OFFSET(AbilitySet, attack, 0x14);
 ASSERT_OFFSET(AbilitySet, skill, 0x1E);
 ASSERT_SIZE(AbilitySet, 0x28);
 
-/* Character.unk_07, the party flags: bit 0 marks the rows Party_MemberJoin joins. */
+/* Character.party_flags, the party flags: bit 0 marks the rows Party_MemberJoin joins. */
 #define PARTY_FLAG_JOINED 0x01
 
 typedef struct Character {
@@ -283,7 +283,7 @@ typedef struct Character {
     AbilitySet abilities;
     u8         master_level; /* the level when the current master was assigned */
     s8         level_up_modifiers[CHARACTER_LEVEL_MODIFIER_COUNT];
-    u8         unk_8B[CHARACTER_UNK_8B_BYTES];
+    u8         pad_8B[CHARACTER_PAD_8B_BYTES];
 } Character;
 
 ASSERT_OFFSET(Character, stats, 0x1C);

@@ -16,7 +16,7 @@
 #define SCRATCH_PAD_VECTOR_COUNT     4
 #define SCRATCH_PAD_SCREEN_HALVES    6
 #define SCRATCH_PAD_RIM_XY_COUNT     2
-#define SCRATCH_PAD_UNK_48_BYTES     0x3B8
+#define SCRATCH_PAD_WORK_BYTES       0x3B8
 #define SCRATCH_PAD_VECTOR_HALVES    16
 #define SCRATCH_PAD_WORD_COUNT       256
 
@@ -59,7 +59,7 @@ typedef struct ScratchPad {
         s32 word;
     } rim_screen; /* secondary RotTransPers projected x and y */
     /* 0x044 */ struct Self* self;
-    /* 0x048 */ u8           unk_48[SCRATCH_PAD_UNK_48_BYTES];
+    /* 0x048 */ u8           work[SCRATCH_PAD_WORK_BYTES];
 } ScratchPad;
 
 ASSERT_OFFSET(ScratchPad, cells, 0x000);
@@ -68,7 +68,7 @@ ASSERT_PSX_OFFSET(ScratchPad, vectors, 0x014);
 ASSERT_PSX_OFFSET(ScratchPad, screen, 0x034);
 ASSERT_PSX_OFFSET(ScratchPad, rim_screen, 0x040);
 ASSERT_PSX_OFFSET(ScratchPad, self, 0x044);
-ASSERT_PSX_OFFSET(ScratchPad, unk_48, 0x048);
+ASSERT_PSX_OFFSET(ScratchPad, work, 0x048);
 ASSERT_PSX_SIZE(ScratchPad, SCRATCH_PAD_SIZE);
 
 /* The scratchpad as a typed object at a byte offset: SPAD(0u)->cells.bytes[0]. The existing

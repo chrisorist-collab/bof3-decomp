@@ -96,7 +96,7 @@ typedef enum ActorInteractionFlags {
 } ActorInteractionFlags;
 
 /* `header.mode` of a field actor row, the index of g_ActorModeHandlers. A wander, flee, chase or route mode
- * that must turn sets mode TURN and keeps the old mode in unk_03; END_SCRIPT and the route wait
+ * that must turn sets mode TURN and keeps the old mode in Actor.vars[0]; END_SCRIPT and the route wait
  * restore it. */
 typedef enum ActorMode {
     ACTOR_MODE_WANDER,         /* walks in short legs and turns at random */

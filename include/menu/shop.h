@@ -10,7 +10,7 @@
  * drawers read the byte fields. Byte 0x15 holds the source-list index the row
  * was copied from, or 0xFF when the row is empty. */
 #define SAVE_SLOT_ROW_PAD_16_BYTES 2
-#define SAVE_SLOT_ROW_UNK_18_BYTES 4
+#define SAVE_SLOT_ROW_PAD_18_BYTES 4
 
 typedef union SaveSlotRow {
     struct {
@@ -28,7 +28,7 @@ typedef union SaveSlotRow {
         u8  event_flag;                         /* 0x14 */
         u8  card_index;                         /* 0x15 - source-list index, 0xFF when empty */
         u8  pad_16[SAVE_SLOT_ROW_PAD_16_BYTES]; /* 0x16 */
-        u8  unk_18[SAVE_SLOT_ROW_UNK_18_BYTES]; /* 0x18 */
+        u8  pad_18[SAVE_SLOT_ROW_PAD_18_BYTES]; /* 0x18 */
     } bytes;
 
     s32 words[SAVE_SLOT_ROW_WORDS];

@@ -135,7 +135,7 @@ g_FairyRoomSubtypes = { addr = 0x801457A9, type = "u8", alias = true, field = "g
 g_FairyRoomStyles = { addr = 0x801457AA, type = "u8", alias = true, field = "g_SaveData.fairy_rooms[0][2]", source = "Focus style of each fairy village merchant room (0 speed, 1 ability)." }
 g_FairyRoomLevels = { addr = 0x801457AB, type = "u8", alias = true, field = "g_SaveData.fairy_rooms[0][3]", source = "Progress level (shop stock or music track count) of each fairy village room." }
 g_FairyRoomTimers = { addr = 0x801457AC, type = "s32", alias = true, field = "g_SaveData.fairy_rooms[1][0]", source = "Battle-count timestamp word of each fairy village room (stride 8 bytes)." }
-g_FairySavedNames = { addr = 0x801457E8, type = "u8", alias = true, field = "g_SaveData.unk_F10", source = "Saved 5-byte names of the 60 fairy village fairies." }
+g_FairySavedNames = { addr = 0x801457E8, type = "u8", alias = true, field = "g_SaveData.fairy_saved_names", source = "Saved 5-byte names of the 60 fairy village fairies." }
 g_GfxPalettePending = { addr = 0x80145988, type = "u8", size = 0x1, source = "Palette upload pending flag." }
 g_GfxPrimCursor = { addr = 0x8014598C, type = "u8*", size = 0x4, source = "Label primitive context." }
 g_GfxLayerLinks = { addr = 0x80145990, type = "OT_TYPE", size = 0x40, source = "The two buffers' eight layer link words: SYS_PrepareFrame points each g_GfxOTHeads entry at one and SYS_LinkOT passes its address to AddPrims." }

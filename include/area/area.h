@@ -388,7 +388,7 @@ ASSERT_SIZE(AreaMapPartHeader, AREA_MAP_OBJECT_HEADER_SIZE);
 #define AREA_SCRIPTS_FLEX_COUNT        1
 #define AREA_SCRIPT_SECTION_FLEX_COUNT 1
 #define AREA_ACTOR_DEFS_FLEX_COUNT     1
-#define AREA_SPAWN_SLOT_UNK_BYTES      4
+#define AREA_SPAWN_SLOT_PAD_BYTES      4
 
 typedef struct AreaScripts {
     u32 dir_size;                                /* 0x00 - == 4 * L, the directory's own size */
@@ -472,7 +472,7 @@ typedef struct AreaSpawnSlot {
     u8       life;                              /* 0x02 - frames left; counts down and frees the slot at 0 */
     u8       shade;                             /* 0x03 - RGB shade level for the glow disc */
     WorldPos pos;                               /* 0x04 */
-    u8       unk_10[AREA_SPAWN_SLOT_UNK_BYTES]; /* 0x10 */
+    u8       pad_10[AREA_SPAWN_SLOT_PAD_BYTES]; /* 0x10 */
     u16      radius;                            /* 0x14 - disc radius, shrinks every frame */
     u8       core_shade;                        /* 0x16 - shade at the disc centre */
     u8       rim_shade;                         /* 0x17 - shade at the disc rim */

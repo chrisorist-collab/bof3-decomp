@@ -86,12 +86,12 @@ enum {
 typedef struct VitalItem {
     u8  name[ITEM_NAME_LENGTH];
     u16 description; /* Item_GetDescription, category ITEM_CATEGORY_VITAL */
-    u16 unk_0E;      /* no reader */
+    u16 pad_0E;      /* no reader */
 } VitalItem;
 
 ASSERT_OFFSET(VitalItem, name, 0x00);
 ASSERT_OFFSET(VitalItem, description, 0x0C);
-ASSERT_OFFSET(VitalItem, unk_0E, 0x0E);
+ASSERT_OFFSET(VitalItem, pad_0E, 0x0E);
 ASSERT_SIZE(VitalItem, VITAL_ITEM_STRIDE);
 
 #define VITAL_ITEM(name, description) {name, (description), 0}
@@ -131,7 +131,7 @@ typedef struct Weapon {
     u8         weight;
     u8         sound; /* SE-table index in battle/battle/15 Battle_PlayActionSound and func_800AB910 */
     u8         power;
-    u8         unk_13;      /* no reader */
+    u8         pad_13;      /* no reader */
     u16        description; /* Item_GetDescription, category ITEM_CATEGORY_WEAPON */
     u16        price;
 } Weapon;
@@ -141,7 +141,7 @@ ASSERT_OFFSET(Weapon, type, 0x0e);
 ASSERT_OFFSET(Weapon, element, 0x0f);
 ASSERT_OFFSET(Weapon, weight, 0x10);
 ASSERT_OFFSET(Weapon, power, 0x12);
-ASSERT_OFFSET(Weapon, unk_13, 0x13);
+ASSERT_OFFSET(Weapon, pad_13, 0x13);
 ASSERT_OFFSET(Weapon, description, 0x14);
 ASSERT_OFFSET(Weapon, price, 0x16);
 ASSERT_SIZE(Weapon, WEAPON_STRIDE);
@@ -164,7 +164,7 @@ typedef struct Armor {
     u8         type; /* ItemType: shield, helmet or body; the empty row is type 0 */
     u8         weight;
     u8         power;
-    u8         unk_11;      /* no reader */
+    u8         pad_11;      /* no reader */
     u16        description; /* Item_GetDescription, category ITEM_CATEGORY_ARMOR */
     u16        price;
 } Armor;
@@ -173,7 +173,7 @@ ASSERT_OFFSET(Armor, header, 0x00);
 ASSERT_OFFSET(Armor, type, 0x0e);
 ASSERT_OFFSET(Armor, weight, 0x0f);
 ASSERT_OFFSET(Armor, power, 0x10);
-ASSERT_OFFSET(Armor, unk_11, 0x11);
+ASSERT_OFFSET(Armor, pad_11, 0x11);
 ASSERT_OFFSET(Armor, description, 0x12);
 ASSERT_OFFSET(Armor, price, 0x14);
 ASSERT_SIZE(Armor, ARMOR_STRIDE);

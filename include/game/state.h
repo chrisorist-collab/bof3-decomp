@@ -114,7 +114,7 @@ ASSERT_SIZE(PanelCounter, 0x1);
 #define FIELD_ENTRY_GATE_PAD_02_BYTES 6
 #define BATTLER_PAD_68_BYTES          8
 #define BATTLER_PAD_71_BYTES          3
-#define PARTY_MEMBER_UNK_13A_BYTES    2
+#define PARTY_MEMBER_PAD_13A_BYTES    2
 #define PARTY_MEMBER_PAD_13E_BYTES    2
 #define GAME_STATE_PAD_3CE_BYTES      2
 #define PARTY_MEMBER_SPAN_BYTES       960
@@ -286,7 +286,7 @@ typedef struct PartyMember {
     u8  status_counter;
     u8  focus_counter; /* +0x138 the Focus counter, 0..2; Battle_CalcDamage spends it as a power bonus */
     u8  meditation_counter;
-    u8  unk_13A[PARTY_MEMBER_UNK_13A_BYTES];
+    u8  pad_13A[PARTY_MEMBER_PAD_13A_BYTES];
     u8  character_index; /* +0x13C the Character slot this battler was built from */
     u8  palette_fade;    /* the palette fade index; @source: write:func_801AAB00@0x801AAB00 */
     u8  pad_13E[PARTY_MEMBER_PAD_13E_BYTES];
@@ -309,7 +309,7 @@ ASSERT_PSX_OFFSET(PartyMember, chr, 0x74);
 ASSERT_PSX_OFFSET(PartyMember, u, 0x118);
 ASSERT_PSX_OFFSET(PartyMember, status, 0x12C);
 ASSERT_PSX_OFFSET(PartyMember, focus_counter, 0x138);
-ASSERT_PSX_OFFSET(PartyMember, unk_13A, 0x13A);
+ASSERT_PSX_OFFSET(PartyMember, pad_13A, 0x13A);
 ASSERT_PSX_OFFSET(PartyMember, character_index, 0x13C);
 ASSERT_PSX_SIZE(PartyMember, 0x140);
 DECOMP_STATIC_ASSERT(PartyMember_script_parity, DECOMP_OFFSETOF(PartyMember, script) == DECOMP_OFFSETOF(Actor, script));
