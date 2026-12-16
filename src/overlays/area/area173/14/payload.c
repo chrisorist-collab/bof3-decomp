@@ -1,15 +1,21 @@
 #include "area173_14.h"
 
-Callback D_801F4ED4[6] = {Area_MyriaStationTilesStart, Area_MyriaStationTilesWait,     Area_MyriaStationTilesStep,
-                          Area_MyriaStationTilesSet,   Area_MyriaStationTilesCycleOff, Area_MyriaStationTilesCycleOn};
+/* D_801F4ED4 */
+Callback g_AreaMyriaStationTileStepHandlers[6] = {Area_MyriaStationTilesStart,    Area_MyriaStationTilesWait,
+                                                  Area_MyriaStationTilesStep,     Area_MyriaStationTilesSet,
+                                                  Area_MyriaStationTilesCycleOff, Area_MyriaStationTilesCycleOn};
 
-u8 D_801F4EEC[8] = {0, 144, 96, 144, 192, 144, 96, 144};
+/* D_801F4EEC */
+u8 g_AreaMyriaStationTileCycleY[8] = {0, 144, 96, 144, 192, 144, 96, 144};
 
-Callback D_801F4EF4[8] = {Area_MyriaStationDoorStart,  Area_MyriaStationDoorWait,      Area_MyriaStationDoorSlideOut,
-                          Area_MyriaStationDoorHold,   Area_MyriaStationDoorSlideWide, Area_MyriaStationDoorLift,
-                          Area_MyriaStationDoorReopen, Area_MyriaStationDoorClose};
+/* D_801F4EF4 */
+Callback g_AreaMyriaStationDoorStepHandlers[8] = {Area_MyriaStationDoorStart,     Area_MyriaStationDoorWait,
+                                                  Area_MyriaStationDoorSlideOut,  Area_MyriaStationDoorHold,
+                                                  Area_MyriaStationDoorSlideWide, Area_MyriaStationDoorLift,
+                                                  Area_MyriaStationDoorReopen,    Area_MyriaStationDoorClose};
 
-AreaPart D_801F4F14[49] = {
+/* D_801F4F14 */
+AreaPart g_AreaMyriaStationDoorParts[49] = {
     {44, 113, {{0, 0, 5}, {1, 0, 6}, {0, 2, 5}, {1, 2, 6}}, {0, 0}, 0x1580012Au},
     {44, 113, {{1, 0, 6}, {2, 0, 6}, {1, 2, 6}, {2, 2, 6}}, {0, 0}, 0x1580011Cu},
     {45, 113, {{0, 2, 6}, {2, 2, 6}, {0, 2, 0}, {2, 2, 0}}, {0, 0}, 0x15800110u},
@@ -61,33 +67,40 @@ AreaPart D_801F4F14[49] = {
     {53, 112, {{2, 2, 5}, {2, 0, 5}, {2, 2, 0}, {2, 0, 0}}, {0, 0}, 0x1580011Bu},
 };
 
-RangeU8 D_801F52E8[4] = {
+/* D_801F52E8 */
+RangeU8 g_AreaMyriaStationDoorPartRanges[4] = {
     {0,  15},
     {15, 28},
     {28, 49},
     {0,  0 }
 };
 
-Callback D_801F52F0[5] = {Area_MyriaStationPanelPlace, Area_MyriaStationPanelWaitNear, Area_MyriaStationPanelOpen,
-                          Area_MyriaStationPanelWaitAway, Area_MyriaStationPanelClose};
+/* D_801F52F0 */
+Callback g_AreaMyriaStationPanelStepHandlers[5] = {Area_MyriaStationPanelPlace, Area_MyriaStationPanelWaitNear,
+                                                   Area_MyriaStationPanelOpen, Area_MyriaStationPanelWaitAway,
+                                                   Area_MyriaStationPanelClose};
 
-Cell2 D_801F5304[2] = {
+/* D_801F5304 */
+Cell2 g_AreaMyriaStationPanelCells[2] = {
     {48, 96},
     {17, 70}
 };
 
-u8 D_801F5308[4] = {134, 135, 0, 0};
+/* D_801F5308 */
+u8 g_AreaMyriaStationPanelFlags[4] = {134, 135, 0, 0};
 
 /* D_801F530C */
 u8 g_AreaMyriaStationPanelShifts[4] = {1, 255, 0, 0};
 
-Vec3S16 D_801F5310[3][4] = {
+/* D_801F5310 */
+Vec3S16 g_AreaMyriaStationPanelOffsets[3][4] = {
     {{0, 80, 16},   {192, 80, 16}, {0, 80, 384},   {192, 80, 384}},
     {{192, 80, 16}, {192, 48, 16}, {192, 80, 384}, {192, 48, 384}},
     {{0, 48, 16},   {192, 48, 16}, {0, 80, 16},    {192, 80, 16} },
 };
 
-u32 D_801F5358[2][2][3] = {
+/* D_801F5358 */
+u32 g_AreaMyriaStationPanelTiles[2][2][3] = {
     {
      {0x15800123u, 0x15800125u, 0x15800126u},
      {0x15800124u, 0x00000000u, 0x15800127u},
@@ -98,10 +111,13 @@ u32 D_801F5358[2][2][3] = {
      },
 };
 
-Callback D_801F5388[5] = {Area_MyriaStationGateStart, Area_MyriaStationGateWaitNear, Area_SlideScreenX,
-                          Area_MyriaStationGateWaitAway, Area_SlideScreenDown16};
+/* D_801F5388 */
+Callback g_AreaMyriaStationGateStepHandlers[5] = {Area_MyriaStationGateStart, Area_MyriaStationGateWaitNear,
+                                                  Area_SlideScreenX, Area_MyriaStationGateWaitAway,
+                                                  Area_SlideScreenDown16};
 
-u8 D_801F539C[4] = {1, 255, 0, 0};
+/* D_801F539C */
+u8 g_AreaMyriaStationGateShifts[4] = {1, 255, 0, 0};
 
 u8 g_AreaExits[48] = {57, 33,  168, 0, 0,   17, 128, 37, 1, 2, 3, 0, 3,  43, 157, 0, 128, 47, 0, 65, 0, 2, 1, 0,
                       22, 121, 166, 0, 128, 69, 0,   8,  0, 2, 1, 0, 17, 97, 174, 0, 128, 51, 0, 2,  0, 2, 5, 0};
@@ -240,7 +256,8 @@ u8 g_AreaCameraScript2[24] = {232, 3,   173, 0, 242, 5,  36, 162, 232, 2, 242, 6
 
 u8* g_AreaCameraScripts[3] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2};
 
-AreaDefRow D_801F5894[1] = {
+/* D_801F5894 */
+AreaDefRow g_AreaMyriaStationDefRows[1] = {
     {{70, 0, 1, 0}, (PanelPiece*)AREA_PANEL_BASE},
 };
 
@@ -257,7 +274,7 @@ Callback g_AreaAreaScripts[7] = {Area_SetSceneMode1,
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
-                       D_801F5894,
+                       g_AreaMyriaStationDefRows,
                        g_AreaRoutePoints,
                        g_AreaScripts,
                        g_AreaScripts14,
@@ -276,4 +293,8 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        Area_MyriaStationInit};
 
-u8 D_801F5914[24] = {5, 8, 4, 2, 1, 0, 2, 0, 3, 0, 4, 0, 5, 8, 4, 2, 5, 0, 6, 0, 7, 0, 8, 0};
+/* D_801F5914 */
+PartyMemberMessages g_PartyMemberMessages[2] = {
+    {{5, 8, 4, 2}, {1, 2, 3, 4}},
+    {{5, 8, 4, 2}, {5, 6, 7, 8}},
+};

@@ -9,7 +9,7 @@
 
 /* The cell code tables the map update copies: two 6-byte runs in the
  * D_801F2C04 data block. */
-extern u8 D_801F2C04[];
+extern u8 g_AreaMyriaStationTileCodeTables[];
 
 /* The work origin offset, step and threshold this overlay advances. */
 #define AREA_ORIGIN_OFFSET       0x30
@@ -39,28 +39,28 @@ ASSERT_SIZE(AreaPart, 0x14);
 /* The projected quad's origin: x then y. */
 
 /* The payload's first words: the per-state handler pointers. */
-extern Callback D_801F4ED4[];
-extern u8       D_801F4EEC[];
-extern Callback D_801F4EF4[];
+extern Callback g_AreaMyriaStationTileStepHandlers[];
+extern u8       g_AreaMyriaStationTileCycleY[];
+extern Callback g_AreaMyriaStationDoorStepHandlers[];
 
 /* The part rows: the cell pair, four vertex cells and the part word, 20 bytes each. */
-extern AreaPart D_801F4F14[];
+extern AreaPart g_AreaMyriaStationDoorParts[];
 
 /* Each sweep frame's first and last cell row. */
-extern RangeU8  D_801F52E8[4];
-extern Callback D_801F52F0[];
+extern RangeU8  g_AreaMyriaStationDoorPartRanges[4];
+extern Callback g_AreaMyriaStationPanelStepHandlers[];
 
 /* The two boards Area_MyriaStationPanelDraw draws: the scroll factor of each mode, the
  * four corner vertex offsets of each of the three runs, and the texture word
  * of each part. */
-extern Cell2    D_801F5304[]; /* the cell a state lands on, in tile units */
-extern u8       D_801F5308[];
+extern Cell2    g_AreaMyriaStationPanelCells[]; /* the cell a state lands on, in tile units */
+extern u8       g_AreaMyriaStationPanelFlags[];
 /* D_801F530C */
 extern u8       g_AreaMyriaStationPanelShifts[];
-extern Vec3S16  D_801F5310[3][4];
-extern u32      D_801F5358[][2][3];
-extern Callback D_801F5388[];
-extern u8       D_801F539C[];
+extern Vec3S16  g_AreaMyriaStationPanelOffsets[3][4];
+extern u32      g_AreaMyriaStationPanelTiles[][2][3];
+extern Callback g_AreaMyriaStationGateStepHandlers[];
+extern u8       g_AreaMyriaStationGateShifts[];
 /* The cell pair a part draw stages, then the drawer's own x and z offsets, as unsigned halfwords. */
 /* D_1F800034 viewed unsigned via SPAD_SCREEN_U16 in sys/scratchpad.h. */
 
@@ -70,11 +70,11 @@ extern PartyMemberMessages g_PartyMemberMessages[2];
 /* The mode byte the request handler writes. */
 
 /* Steps the cycling frame timer and copies the frame row at table offset to dest_y every sixth tick. */
-#define AREA_CYCLE_FRAME(offset, dest_y)                                                  \
-    SELF(Actor)->timer++;                                                                 \
-    if (SELF(Actor)->timer % 6 == 0) {                                                    \
-        SELF(Actor)->timer = (SELF(Actor)->timer < 24) ? SELF(Actor)->timer : 0;          \
-        Area_MyriaStationCopyRect(D_801F4EEC[(offset) + SELF(Actor)->timer / 6], dest_y); \
+#define AREA_CYCLE_FRAME(offset, dest_y)                                                                    \
+    SELF(Actor)->timer++;                                                                                   \
+    if (SELF(Actor)->timer % 6 == 0) {                                                                      \
+        SELF(Actor)->timer = (SELF(Actor)->timer < 24) ? SELF(Actor)->timer : 0;                            \
+        Area_MyriaStationCopyRect(g_AreaMyriaStationTileCycleY[(offset) + SELF(Actor)->timer / 6], dest_y); \
     }
 
 /* Sweeps the three Area_MyriaStationDoorDrawPart frames by the step timer and moves to the next step after limit ticks. */

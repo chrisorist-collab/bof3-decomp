@@ -9,7 +9,7 @@
 
 /* func_801F45CC */
 MATCH static void Area_UpdateMode2(void) {
-    SYS_DISPATCH_BYTE(D_801F5408, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaWyndiaWorldMapCloudModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Each access reloads the work cell: the stores go through its pointer, which

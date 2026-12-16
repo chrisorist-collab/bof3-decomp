@@ -8,10 +8,10 @@
 
 /* The event-flag table the step checks. */
 FAKE_ALIAS_DECL(u8 D_80144ED0[]);
-extern Callback D_801F4624[];
+extern Callback g_AreaHiddenFactoryEntranceGateStepHandlers[];
 extern u8       D_801F463C[];
 extern u8       D_801F4640[];
-extern Callback D_801F4644[];
+extern Callback g_AreaHiddenFactoryEntrancePanelStepHandlers[];
 /* The x/y byte pairs of the cell table indexed by the actor param. */
 extern u8       D_801F4658[];
 extern u8       D_801F4659[];

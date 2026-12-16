@@ -110,7 +110,8 @@ AreaLoad g_AreaLoad = {
     NULL,
 };
 
-u16 D_801F51BC[11][16] = {
+/* D_801F51BC */
+u16 g_AreaWyndiaWorldMapSpots[11][16] = {
     {51,  3,  3,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4 },
     {69,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5,  5 },
     {37,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6 },
@@ -124,23 +125,31 @@ u16 D_801F51BC[11][16] = {
     {122, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10}
 };
 
-u8 D_801F531C[16] = {
+/* D_801F531C */
+u8 g_AreaWyndiaWorldMapSpotSelectors[16] = {
     0x02, 0x02, 0x04, 0x06, 0xFF, 0x05, 0x00, 0x06, 0x07, 0xFF, 0x0F, 0x02, 0x07, 0x15, 0xFF, 0x00,
 };
 
-u8 D_801F532C[12] = "Manillo";
+/* D_801F532C */
+u8 g_AreaWyndiaWorldMapManilloName[12] = "Manillo";
 
 /* D_801F5338 */
 Callback g_AreaCellCodeStepHandlers[5] = {Area_InitSceneSpriteActor, Area_SelectWorldMapKeyScript, Area_WidenActor,
                                           Area_RequestRestartOnEntryChange, Area_ActorZoomOut};
 
-Callback D_801F534C[2] = {Area_ActorNextStep, Area_RunStepAndSubStep};
+/* D_801F534C */
+Callback g_AreaWyndiaWorldMapScreenModeHandlers[2] = {Area_ActorNextStep, Area_RunStepAndSubStep};
 
-Callback D_801F5354[4] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
+/* D_801F5354 */
+Callback g_AreaWyndiaWorldMapStepHandlers[4] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update,
+                                                Area_SlideHUDBannerLeft};
 
-Callback D_801F5364[4] = {Area_SetScreenBottom, Area_RaiseHUDBanner, Area_HoldHUDBanner, Area_LowerHUDBanner};
+/* D_801F5364 */
+Callback g_AreaWyndiaWorldMapSubStepHandlers[4] = {Area_SetScreenBottom, Area_RaiseHUDBanner, Area_HoldHUDBanner,
+                                                   Area_LowerHUDBanner};
 
-u8 D_801F5374[88] = {
+/* D_801F5374 */
+u8 g_AreaWyndiaWorldMapHUDSpriteCells[88] = {
     0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68, 0x80, 0x18,
     0x00, 0x38, 0x08, 0x18, 0x00, 0x50, 0x08, 0x08, 0x40, 0x50, 0x08, 0x08, 0x48, 0x50, 0x08, 0x08, 0x40, 0x58,
     0x08, 0x08, 0x48, 0x58, 0x08, 0x08, 0x40, 0x60, 0x08, 0x08, 0x48, 0x60, 0x08, 0x08, 0x40, 0x68, 0x08, 0x08,
@@ -148,7 +157,8 @@ u8 D_801F5374[88] = {
     0x08, 0x08, 0x50, 0x60, 0x08, 0x08, 0x58, 0x60, 0x08, 0x08, 0x50, 0x68, 0x08, 0x08, 0x58, 0x68,
 };
 
-WorldMapMarker D_801F53CC[6] = {
+/* D_801F53CC */
+WorldMapMarker g_AreaWyndiaWorldMapHUDMarkers[6] = {
     {0x0010, 6,  0x00},
     {0x0080, 8,  0x00},
     {0x0020, 10, 0x00},
@@ -176,7 +186,8 @@ FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] = {
     {0x01, 0x01},
 };
 
-Callback D_801F5408[2] = {Area_StartCellActor, Area_StepStreamSetDrawMode};
+/* D_801F5408 */
+Callback g_AreaWyndiaWorldMapCloudModeHandlers[2] = {Area_StartCellActor, Area_StepStreamSetDrawMode};
 
 /* D_801F5410 */
 WorldCloudTexture g_WorldMapCloudTexture = {

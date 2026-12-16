@@ -29,3 +29,5 @@ UI_MessageClear = { addr = 0x801F40CC, type = "func", source = "Clears the messa
 Area_FindTriggerBox = { addr = 0x801F4110, type = "func", source = "Returns the trigger box index in D_801F558C containing the given party member." }
 Area_SyncTriggerWalk = { addr = 0x801F41D8, type = "func", source = "Synchronizes flagged party walking inside the Hidden Factory entrance trigger boxes." }
 Area_ToggleTriggerSwitch = { addr = 0x801F4534, type = "func", source = "Toggles the Hidden Factory entrance switch matching the interacted cell coordinates." }
+g_AreaHiddenFactoryEntranceGateStepHandlers = { addr = 0x801F4624, type = "Callback", size = 0x18, source = "Step handlers dispatched by Area_FactoryEntranceGateUpdate." }
+g_AreaHiddenFactoryEntrancePanelStepHandlers = { addr = 0x801F4644, type = "Callback", size = 0x14, source = "Step handlers dispatched by Area_FactoryEntrancePanelUpdate." }

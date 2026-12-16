@@ -107,7 +107,7 @@ MATCH static bool Area_TestViewInput(void) {
 
 /* func_801F5918 */
 MATCH static void Area_RunTorchMode(void) {
-    SYS_DISPATCH_BYTE(D_801F68A4, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaSteelBeachMapTorchModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */
@@ -160,8 +160,9 @@ MATCH void Area_SteelBeachDrawSkyGradient(void) {
     poly = GFX_CURSOR(POLY_G4);
     SetPolyG4(poly);
     SetSemiTrans(poly, 0);
-    setXY4(poly, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT(), 0, HOOK_VIEWPORT_LEFT(), D_801F68B8[g_AreaSceneMode],
-           HOOK_VIEWPORT_RIGHT(), D_801F68B8[g_AreaSceneMode]);
+    setXY4(poly, HOOK_VIEWPORT_LEFT(), 0, HOOK_VIEWPORT_RIGHT(), 0, HOOK_VIEWPORT_LEFT(),
+           g_AreaSteelBeachMapSkyHeights[g_AreaSceneMode], HOOK_VIEWPORT_RIGHT(),
+           g_AreaSteelBeachMapSkyHeights[g_AreaSceneMode]);
     poly->r1 = 0x48;
     poly->r0 = 0x48;
     poly->g1 = 0x38;

@@ -22,8 +22,8 @@ MATCH void Area_DeisClearMotes(void) {
         i++;
         p += 0x1C;
     } while (i < 16);
-    D_801F6510 = 0;
-    D_801F6514 = 0;
+    g_DeisRoomMoteHoldLatched = 0;
+    g_DeisRoomMoteFallLatched = 0;
 }
 
 /* Shared code, placed here for link order. */
@@ -56,7 +56,7 @@ MATCH s32 Area_DeisStepMotes(void) {
     slot = AREA_FALLING_SPARKS;
     for (i = 0; i < 16; i += 1, slot++) {
         if (slot->header.active != 0) {
-            D_801F5FBC[slot->header.type](slot);
+            g_DeisRoomMoteTypeHandlers[slot->header.type](slot);
             live = 1;
             Area_DeisDrawMote(slot);
         }
@@ -74,8 +74,8 @@ MATCH void Area_DeisMoteFadeIn(Actor* actor) {
     if (state == 0) {
         actor->header.step = actor->vars[1];
         actor->header.mode++;
-        if (D_801F6510 == 0) {
-            D_801F6510 = 1;
+        if (g_DeisRoomMoteHoldLatched == 0) {
+            g_DeisRoomMoteHoldLatched = 1;
         }
     }
 }
@@ -95,8 +95,8 @@ MATCH void Area_DeisMoteHold(u8* p) {
 MATCH void Area_DeisMoteFall(FallingSpark* slot) {
     u8 life;
 
-    if (D_801F6514 == 0) {
-        D_801F6514 = 1;
+    if (g_DeisRoomMoteFallLatched == 0) {
+        g_DeisRoomMoteFallLatched = 1;
     }
     life              = slot->header.life - 1;
     slot->header.life = life;

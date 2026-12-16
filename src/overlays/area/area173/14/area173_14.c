@@ -9,7 +9,7 @@ static void Area_MyriaStationPanelDraw(s32 half, s32 value);
 
 /* func_801F2C48 */
 MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F4ED4, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaMyriaStationTileStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F2C8C */
@@ -77,8 +77,8 @@ MATCH static void Area_MyriaStationSetTileCodes(s32 index, s32 flag) {
     s32  id;
     s32  i;
 
-    memcpy(first_codes, D_801F2C04, sizeof(first_codes));
-    memcpy(codes, D_801F2C04 + 8, sizeof(codes));
+    memcpy(first_codes, g_AreaMyriaStationTileCodeTables, sizeof(first_codes));
+    memcpy(codes, g_AreaMyriaStationTileCodeTables + 8, sizeof(codes));
     entry = &AREA_MAP_TILES[AREA_MAP_GRID_ROW(index + 0x47)[13]];
     entry[1] &= ~0xFFu;
     entry[1] |= first_codes[flag][index % 3];
@@ -109,7 +109,7 @@ MATCH static void Area_MyriaStationCopyRect(s32 source_y, s32 dest_y) {
 
 /* func_801F3380 */
 MATCH static void Area_MyriaStationDoorUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4EF4, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaMyriaStationDoorStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F33C4 */
@@ -243,35 +243,35 @@ MATCH static void Area_MyriaStationDoorDrawPart(s32 frame) {
     s32       depth;
     s32       flag;
 
-    part = D_801F52E8[frame].start;
-    if (part >= D_801F52E8[frame].end) {
+    part = g_AreaMyriaStationDoorPartRanges[frame].start;
+    if (part >= g_AreaMyriaStationDoorPartRanges[frame].end) {
         return;
     }
     slot = SPAD_SCREEN_U16;
-    while (part < D_801F52E8[frame].end) {
+    while (part < g_AreaMyriaStationDoorPartRanges[frame].end) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        slot[0] = (D_801F4F14[part].x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
-        slot[1] = (D_801F4F14[part].y << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
+        slot[0] = (g_AreaMyriaStationDoorParts[part].x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
+        slot[1] = (g_AreaMyriaStationDoorParts[part].y << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
         for (i = 0; i < 4; i++) {
-            g_ScratchPadVectors[i].vx = (slot[0] + D_801F4F14[part].cells[i][0] * 64) + slot[2];
-            g_ScratchPadVectors[i].vy = slot[1] + D_801F4F14[part].cells[i][1] * 64;
-            g_ScratchPadVectors[i].vz = slot[3] + 0x180 - D_801F4F14[part].cells[i][2] * 64;
+            g_ScratchPadVectors[i].vx = (slot[0] + g_AreaMyriaStationDoorParts[part].cells[i][0] * 64) + slot[2];
+            g_ScratchPadVectors[i].vy = slot[1] + g_AreaMyriaStationDoorParts[part].cells[i][1] * 64;
+            g_ScratchPadVectors[i].vz = slot[3] + 0x180 - g_AreaMyriaStationDoorParts[part].cells[i][2] * 64;
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
                       &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
-        Area_ApplyTileToQuad(D_801F4F14[part].cell, prim, 1);
-        Area_CellAddPrim(TO_COORD(D_801F4F14[part].x) + (D_1F800038 << 9), TO_COORD(D_801F4F14[part].y), 0,
-                         sizeof(POLY_FT4));
+        Area_ApplyTileToQuad(g_AreaMyriaStationDoorParts[part].cell, prim, 1);
+        Area_CellAddPrim(TO_COORD(g_AreaMyriaStationDoorParts[part].x) + (D_1F800038 << 9),
+                         TO_COORD(g_AreaMyriaStationDoorParts[part].y), 0, sizeof(POLY_FT4));
         part++;
     }
 }
 
 /* func_801F3B94 */
 MATCH static void Area_MyriaStationPanelUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F52F0, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaMyriaStationPanelStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F3BD8 */
@@ -280,9 +280,9 @@ MATCH void Area_MyriaStationPanelPlace(void) {
 
     index                         = COORD_INT(SELF(Actor)->pos.x);
     SELF(Actor)->param.value      = index;
-    COORD_INT(SELF(Actor)->pos.x) = D_801F5304[index].x;
-    COORD_INT(SELF(Actor)->pos.y) = D_801F5304[index].y;
-    SELF(Actor)->direction        = D_801F5308[index];
+    COORD_INT(SELF(Actor)->pos.x) = g_AreaMyriaStationPanelCells[index].x;
+    COORD_INT(SELF(Actor)->pos.y) = g_AreaMyriaStationPanelCells[index].y;
+    SELF(Actor)->direction        = g_AreaMyriaStationPanelFlags[index];
     SYS_SetFlag(g_SaveData.scene_event_flags, SELF(Actor)->direction);
     SELF(Actor)->screen_y = 0;
     SELF(Actor)->header.step++;
@@ -395,14 +395,14 @@ MATCH static void Area_MyriaStationPanelDraw(s32 half, s32 value) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         for (j = 0; j < 4; j++) {
-            g_ScratchPadVectors[j].vx = g_ScratchPad.screen[0] + D_801F5310[i][j].x;
-            g_ScratchPadVectors[j].vy = g_ScratchPad.screen[1] + D_801F5310[i][j].y;
-            g_ScratchPadVectors[j].vz = D_801F5310[i][j].z;
+            g_ScratchPadVectors[j].vx = g_ScratchPad.screen[0] + g_AreaMyriaStationPanelOffsets[i][j].x;
+            g_ScratchPadVectors[j].vy = g_ScratchPad.screen[1] + g_AreaMyriaStationPanelOffsets[i][j].y;
+            g_ScratchPadVectors[j].vz = g_AreaMyriaStationPanelOffsets[i][j].z;
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
                       &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p,
                       &flag);
-        Area_ApplyTileToQuad(D_801F5358[SELF(Actor)->param.value][half][i], prim, 1);
+        Area_ApplyTileToQuad(g_AreaMyriaStationPanelTiles[SELF(Actor)->param.value][half][i], prim, 1);
         i++;
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, (s8)value, sizeof(POLY_FT4));
     } while (i < 3);
@@ -410,7 +410,7 @@ MATCH static void Area_MyriaStationPanelDraw(s32 half, s32 value) {
 
 /* func_801F4254 */
 MATCH static void Area_MyriaStationGateUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F5388, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaMyriaStationGateStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F4298 */
@@ -495,10 +495,10 @@ MATCH void Area_Update(void) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        bias                      = D_801F539C[i];
+        bias                      = g_AreaMyriaStationGateShifts[i];
         g_ScratchPadVectors[0].vx = g_ScratchPadVectors[2].vx =
             ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x7F) << 7) + (s16)(SELF(Actor)->screen_y * bias + 0x40);
-        bias                      = D_801F539C[i];
+        bias                      = g_AreaMyriaStationGateShifts[i];
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[3].vx =
             ((FIX_INT(SELF(Actor)->pos.x.fixed) - 0x80) << 7) + (s16)(SELF(Actor)->screen_y * bias - 0x40);
         x                         = (g_ScratchPadVectors[0].vx + 0x4000) << 9;

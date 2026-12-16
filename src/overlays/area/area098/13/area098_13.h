@@ -29,7 +29,7 @@ extern Callback g_AreaDeisRayModeHandlers[];
 extern Callback g_AreaDeisBurstModeHandlers[];
 /* D_801F5FAC */
 extern Callback g_AreaDeisMoteModeHandlers[];
-extern void (*D_801F5FBC[])(void* slot);
+extern void (*g_DeisRoomMoteTypeHandlers[])(void* slot);
 
 /* One 0x38-byte slot of the ray effect: a streak drawn between two points; the effect keeps 24 of them. */
 typedef struct AreaStreakSlot {
@@ -49,8 +49,8 @@ ASSERT_SIZE(AreaStreakSlot, 0x38);
 
 #define AREA_DEIS_RAYS AREA_WORK_AS(AreaStreakSlot)
 
-extern u8 D_801F6510;
-extern u8 D_801F6514;
+extern u8 g_DeisRoomMoteHoldLatched;
+extern u8 g_DeisRoomMoteFallLatched;
 
 /* The dissolve effect's trail points: one per pixel after the captured image. */
 /* The largest capture rect is 64 x 64 pixels. */
@@ -66,18 +66,17 @@ extern u16 D_801F651C;
 #define AREA_SPAWN_SLOT_RADIUS      0x100
 #define AREA_SPAWN_SLOT_CORE_SHADE  0x40
 #define AREA_SPAWN_SLOT_RADIUS_STEP 0x10
-/* func_801F4D44 */
-void Area_DeisClearMotes(void);
-/* func_801F5050 */
-void Area_DeisDrawWall(u8 shade);
-
 void        GFX_DrawColorFan(s32* pos, s16 origin, s32 flags);
 /* func_801F48E8 */
 void        Area_DrawYellowLine(s32* from, s32* to, u8 intensity);
+/* func_801F4D44 */
+void        Area_DeisClearMotes(void);
 /* func_801F4DBC */
 void        Area_DeisInitMote(FallingSpark* slot);
 /* func_801F4E7C */
 s32         Area_DeisStepMotes(void);
+/* func_801F5050 */
+void        Area_DeisDrawWall(u8 shade);
 /* func_801F5940 */
 extern void Area_DeisBurstDrawShards(void);
 

@@ -14,7 +14,7 @@ MATCH void Area_SpawnType4AtLeader(void) {
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][0];
     y         = g_Game.members[0].screen_y.signed_value;
     x         = g_Game.members[0].screen_x.signed_value;
-    selection = D_801F5724[0x150u + index];
+    selection = g_AreaBlackShipAmmoniteChaserRolls[0x150u + index];
     result    = Actor_ClaimSlot(4, 0, selection, x, y);
     if ((u8)result != 0xFF) {
         work              = SELF(Actor);
@@ -50,7 +50,7 @@ MATCH void Area_SpawnType1AtLeader(void) {
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][0];
     y         = g_Game.members[0].screen_y.signed_value;
     x         = g_Game.members[0].screen_x.signed_value;
-    selection = D_801F5724[0x144u + index];
+    selection = g_AreaBlackShipAmmoniteChaserRolls[0x144u + index];
     result    = Actor_ClaimSlot(1, 0, selection, x, y);
     if ((u8)result != 0xFF) {
         work              = SELF(Actor);

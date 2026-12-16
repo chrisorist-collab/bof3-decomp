@@ -59,7 +59,13 @@ Area_ZombieDragonPlaceEvent = { addr = 0x801F50F0, type = "func", source = "even
 Area_SetCellsRaised = { addr = 0x801F55F0, type = "func", source = "raises or lowers the four listed cells by height and code" }
 Area_DoNothing = { addr = 0x801F56E0, type = "func", source = "Area body shared byte for byte by several area overlays; role read from the body" }
 g_AreaZombieDragonShardsModeHandlers = { addr = 0x801F56E8, type = "Callback", size = 0xC, source = "routine table dispatched by Area_ZombieDragonShardsUpdate (Mode byte)" }
+g_AreaZombieDragonShardStepHandlers = { addr = 0x801F56F4, type = "Callback", size = 0x8, source = "Shard draw step handlers dispatched by Area_ZombieDragonDrawShards." }
 g_AreaZombieDragonDiscModeHandlers = { addr = 0x801F56FC, type = "Callback", size = 0x1C, source = "routine table dispatched by Area_ZombieDragonDiscUpdate (Mode byte)" }
 g_AreaStepHandlers = { addr = 0x801F5718, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
+g_AreaZombieDragonScripts = { addr = 0x801F5DE8, type = "void*", size = 0x70, source = "g_AreaLoad.scripts pointer table for Dauna Mine Zombie Dragon." }
+g_AreaZombieDragonCameraScripts = { addr = 0x801F5F24, type = "u8*", size = 0x28, source = "g_AreaLoad.camera_scripts pointer table for Dauna Mine Zombie Dragon." }
+g_AreaZombieDragonScripts14 = { addr = 0x801F6244, type = "u8*", size = 0x54, source = "g_AreaLoad.scripts_14 and actor_indices for Dauna Mine Zombie Dragon." }
+g_AreaZombieDragonShatterSamples = { addr = 0x801F6298, type = "SceneSampleSet", size = 0x18, source = "g_AreaLoad.def_rows shatter sample sets stepped by Area_ZombieDragonPlaceEvent." }
+g_AreaZombieDragonSteps = { addr = 0x801F62DC, type = "Callback", size = 0x4C, source = "g_AreaLoad.steps and area_scripts for Dauna Mine Zombie Dragon." }
 g_AreaLoad = { addr = 0x801F6328, type = "AreaLoad", size = 0x44, source = "Area program header." }
 g_AreaSubStepHandlers = { addr = 0x801F63C4, type = "Callback", size = 0x8, source = "table of Area_RunSubStep" }

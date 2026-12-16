@@ -81,7 +81,7 @@ MATCH static s32 Area_ZombieDragonDrawShards(void) {
 
     do {
         if (D_801F63EC[0] != 0u) {
-            D_801F56F4[D_801F63EC[1]]();
+            g_AreaZombieDragonShardStepHandlers[D_801F63EC[1]]();
             Area_ZombieDragonDrawShard(D_801F63EC);
             result = 1;
         }
@@ -905,9 +905,9 @@ MATCH void Area_ZombieDragonPlaceEvent(void) {
                     slot->pos.y.fixed  = 0x2F8000;
                     slot->pos.z.fixed  = Area_HeightSample(slot->pos.x.fixed, slot->pos.y.fixed);
                 }
-                g_SaveData.scene_event_timer = 30;
-                g_SaveData.scene_event.step  = 5;
-                D_801F6298[0].flags          = (D_801F6298[0].flags & 0xF0) | 0x41;
+                g_SaveData.scene_event_timer              = 30;
+                g_SaveData.scene_event.step               = 5;
+                g_AreaZombieDragonShatterSamples[0].flags = (g_AreaZombieDragonShatterSamples[0].flags & 0xF0) | 0x41;
             }
             break;
         case 5: {
@@ -916,8 +916,8 @@ MATCH void Area_ZombieDragonPlaceEvent(void) {
             timer = &g_SaveData.scene_event_timer;
             if (--*timer != 0) {
                 i     = 0;
-                track = MEM_PTR(SceneSample, (uptr)D_801F6298[0].tracks);
-                if (D_801F6298[0].count > 0) {
+                track = MEM_PTR(SceneSample, (uptr)g_AreaZombieDragonShatterSamples[0].tracks);
+                if (g_AreaZombieDragonShatterSamples[0].count > 0) {
                     do {
                         track->sample[0] += track->weight[0] >> 8;
                         track->sample[1] += track->weight[1] >> 8;
@@ -933,7 +933,7 @@ MATCH void Area_ZombieDragonPlaceEvent(void) {
                         track->sample[11] += track->weight[2] >> 8;
                         i++;
                         track++;
-                    } while (i < D_801F6298[0].count);
+                    } while (i < g_AreaZombieDragonShatterSamples[0].count);
                 }
                 g_PartyActors[0].tint.rgb.r -= 4;
                 g_PartyActors[0].tint.rgb.b -= 4;
@@ -987,7 +987,8 @@ MATCH void Area_DoNothing(void) {
 /* D_801F56E8 */
 Callback g_AreaZombieDragonShardsModeHandlers[3] = {Area_ZombieDragonShardsStart, Area_ZombieDragonShardsBurst,
                                                     Area_ZombieDragonShardsEnd};
-Callback D_801F56F4[2]                           = {Area_ZombieDragonShardFly, Area_ZombieDragonShardDrift};
+/* D_801F56F4 */
+Callback g_AreaZombieDragonShardStepHandlers[2]  = {Area_ZombieDragonShardFly, Area_ZombieDragonShardDrift};
 /* D_801F56FC */
 Callback g_AreaZombieDragonDiscModeHandlers[7]   = {
     Area_ZombieDragonDiscStart,   Area_ZombieDragonDiscGrow, Area_ZombieDragonDiscHold, Area_ZombieDragonDiscShrink,

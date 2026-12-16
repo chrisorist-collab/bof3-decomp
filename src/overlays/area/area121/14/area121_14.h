@@ -7,28 +7,28 @@
 #include "overlays/area/worlds/world03.h"
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
-extern WorldMapKey D_801F64D8[4];
-extern u8          D_801F64E8[];
-extern u8          D_801F64E9[]; /* the y byte of each D_801F64E8 row */
-extern Callback    D_801F67B4[];
+extern WorldMapKey g_AreaSteelBeachMapEntryKeys[4];
+extern u8          g_AreaSteelBeachMapCellActors[];
+extern u8          D_801F64E9[]; /* the y byte of each g_AreaSteelBeachMapCellActors row */
+extern Callback    g_AreaSteelBeachMapCameraStepHandlers[];
 /* The area ids the message step looks the current area up in. */
-extern u16         D_801F67BC[4];
-extern Callback    D_801F67C4[];
+extern u16         g_AreaSteelBeachMapRequestAreas[4];
+extern Callback    g_AreaSteelBeachMapCellTypeStepHandlers[];
 /* D_801F67D8 */
 extern Callback    g_AreaModeHandlers[];
 /* D_801F67E0 */
 extern Callback    g_AreaStepHandlers[];
 /* D_801F67F0 */
 extern Callback    g_AreaSubStepHandlers[];
-extern u8          D_801F6800[]; /* one four-byte sprite cell per id: w, h, u0, v0 */
-#define AREA_HUD_SPRITE_CELLS D_801F6800
-extern WorldMapMarker D_801F6858[6];
-#define AREA_HUD_MASK_TABLE D_801F6858
+extern u8          g_AreaSteelBeachMapHUDSpriteCells[]; /* one four-byte sprite cell per id: w, h, u0, v0 */
+#define AREA_HUD_SPRITE_CELLS g_AreaSteelBeachMapHUDSpriteCells
+extern WorldMapMarker g_AreaSteelBeachMapHUDMarkers[6];
+#define AREA_HUD_MASK_TABLE g_AreaSteelBeachMapHUDMarkers
 
 /* The two 2-byte cells of the torch gauge bar texture. */
 extern TorchGaugeCells D_801F2C04;
-extern Callback        D_801F6870[];
-extern Callback        D_801F6894[];
+extern Callback        g_AreaSteelBeachMapFlockModeHandlers[];
+extern Callback        g_AreaSteelBeachMapCellActorModeHandlers[];
 /* D_801F689C */
 extern Callback        g_AreaStepGaugeStepHandlers[];
 
@@ -44,8 +44,8 @@ void Area_Update(void);
 /* func_801F60F4 */
 void Area_DrawRisingGroundQuad(void);
 
-extern Callback D_801F68A4[];
-extern u8       D_801F68B8[];
+extern Callback g_AreaSteelBeachMapTorchModeHandlers[];
+extern u8       g_AreaSteelBeachMapSkyHeights[];
 
 void Area_EndTurn(void);
 void Area_SceneInitActor(void);

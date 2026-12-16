@@ -94,5 +94,16 @@ Area_BlackShipAmmoniteSpawnActorAtFocus = { addr = 0x801F54EC, type = "func", so
 Area_BlackShipAmmoniteSpawnSecondActorAtFocus = { addr = 0x801F557C, type = "func", source = "Calls Area_SpawnActorAtFocus in area134." }
 Area_SpawnType93AtFocus = { addr = 0x801F560C, type = "func", source = "spawns actor type 0x93" }
 Area_SpawnType99AtFocus = { addr = 0x801F5698, type = "func", source = "spawns actor type 0x99" }
+g_AreaBlackShipAmmoniteChaserRolls = { addr = 0x801F5724, type = "u8", size = 0x20, source = "Watch step rolls and pause timers in Area_ChaserRollWatch/Area_ChaserWatchInput." }
 g_AreaModeHandlers = { addr = 0x801F5744, type = "Callback", size = 0x60, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
+g_AreaBlackShipAmmoniteRow1ModeHandlers = { addr = 0x801F57A4, type = "Callback", size = 0x60, source = "Mode handlers dispatched by Area_Row1RunMode." }
+g_AreaBlackShipAmmoniteQuadEmitterCount = { addr = 0x801F5818, type = "s32", size = 0x4, source = "Active quad emitter counter in Area_QuadEmitterInit." }
+g_AreaBlackShipAmmoniteQuadEmitterModeHandlers = { addr = 0x801F581C, type = "Callback", size = 0xC, source = "Mode handlers dispatched by Area_RunQuadEmitter." }
+g_AreaBlackShipAmmoniteRingModeHandlers = { addr = 0x801F5828, type = "Callback", size = 0x10, source = "Mode handlers dispatched by Area_RunZubloRing." }
+g_AreaBlackShipAmmoniteSpinModeHandlers = { addr = 0x801F5838, type = "Callback", size = 0x10, source = "Mode handlers dispatched by Area_RunAmmoniteSpin." }
+g_AreaBlackShipAmmoniteScripts = { addr = 0x801F59FC, type = "void*", size = 0x14, source = "g_AreaLoad.scripts pointer table for Black Ship Ammonite." }
+g_AreaBlackShipAmmoniteScripts14 = { addr = 0x801F5BF8, type = "u8*", size = 0x90, source = "g_AreaLoad.scripts_14 and actor_indices for Black Ship Ammonite." }
+g_AreaBlackShipAmmoniteCameraScripts = { addr = 0x801F5D00, type = "u8*", size = 0x14, source = "g_AreaLoad.camera_scripts pointer table for Black Ship Ammonite." }
+g_AreaBlackShipAmmoniteQuadTarget0 = { addr = 0x801F5D14, type = "u8", size = 0x618, source = "Quad target referenced by g_AreaDefRows[0].quads in Black Ship Ammonite." }
+g_AreaBlackShipAmmoniteAreaScripts = { addr = 0x801F6334, type = "Callback", size = 0x40, source = "g_AreaLoad.area_scripts callback table for Black Ship Ammonite." }
 g_AreaLoad = { addr = 0x801F6374, type = "AreaLoad", size = 0x44, source = "Area program header." }

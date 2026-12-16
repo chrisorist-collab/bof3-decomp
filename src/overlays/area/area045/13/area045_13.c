@@ -6,7 +6,8 @@
 
 /* func_801F2C38 */
 MATCH void Fishing_ShowLocation(void) {
-    AREA_SHOW_WORLDMAP_SPOT_STRIDED(D_801F51BC, 11, D_801F4DA4, D_801F531C, D_801F531D, 3, 5, 5, D_801F532C);
+    AREA_SHOW_WORLDMAP_SPOT_STRIDED(g_AreaWyndiaWorldMapSpots, 11, D_801F4DA4, g_AreaWyndiaWorldMapSpotSelectors,
+                                    D_801F531D, 3, 5, 5, g_AreaWyndiaWorldMapManilloName);
 }
 
 /* func_801F2EEC */
@@ -29,7 +30,7 @@ static void Area_DrawGradientDiamond(s16 x, s16 y);
 
 /* func_801F341C */
 MATCH static void Area_RunScreenMode(void) {
-    SYS_DISPATCH_BYTE(D_801F534C, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaWyndiaWorldMapScreenModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */
@@ -41,7 +42,7 @@ static void Area_UpdateSubStepByWork0(void);
 
 /* func_801F34C8 */
 MATCH static void Area_RunStep(void) {
-    SYS_DISPATCH_BYTE(D_801F5354, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaWyndiaWorldMapStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */
@@ -53,7 +54,7 @@ MATCH static void Area_RunStep(void) {
 
 /* func_801F368C */
 MATCH static void Area_UpdateSubStepByWork0(void) {
-    SYS_DISPATCH_BYTE(D_801F5364, SELF(Actor)->vars[0]);
+    SYS_DISPATCH_BYTE(g_AreaWyndiaWorldMapSubStepHandlers, SELF(Actor)->vars[0]);
 }
 
 #include "overlays/area/shared/Area_SetScreenBottom.inc.c"

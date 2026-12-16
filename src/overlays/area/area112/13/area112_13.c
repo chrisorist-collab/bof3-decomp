@@ -273,7 +273,8 @@ MATCH u8 Area_RelayCellHook(u8 x, u8 y) {
     s32 j;
 
     for (i = 0; i < 4; i++) {
-        if (x == D_801F4908[i].x && y == D_801F4908[i].y && g_Game.members[0].facing != FACING_RIGHT) {
+        if (x == g_AreaRelayPortalAnswerCells[i].x && y == g_AreaRelayPortalAnswerCells[i].y &&
+            g_Game.members[0].facing != FACING_RIGHT) {
             break;
         }
     }
@@ -283,7 +284,7 @@ MATCH u8 Area_RelayCellHook(u8 x, u8 y) {
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {
         return 0;
     }
-    if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F4908[i].flag_id) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, g_AreaRelayPortalAnswerCells[i].flag_id) != 0) {
         return 0;
     }
     if ((Area_IsMemberNearBoxes() & BYTE_MASK) != 0) {
@@ -292,15 +293,15 @@ MATCH u8 Area_RelayCellHook(u8 x, u8 y) {
         return 0;
     }
     for (j = 0; j < 8; j++) {
-        if ((D_801F4908[i].flag_mask >> j) & 1) {
+        if ((g_AreaRelayPortalAnswerCells[i].flag_mask >> j) & 1) {
             if (j < 4) {
-                SYS_ClearFlag(g_SaveData.scene_event_flags, D_801F4928[j & 0x3]);
+                SYS_ClearFlag(g_SaveData.scene_event_flags, g_AreaRelayPortalDirectionFlags[j & 0x3]);
             } else {
-                SYS_SetFlag(g_SaveData.scene_event_flags, D_801F4928[j & 0x3]);
+                SYS_SetFlag(g_SaveData.scene_event_flags, g_AreaRelayPortalDirectionFlags[j & 0x3]);
             }
         }
     }
-    SYS_SetFlag(g_SaveData.scene_event_flags, D_801F4908[i].flag_id);
+    SYS_SetFlag(g_SaveData.scene_event_flags, g_AreaRelayPortalAnswerCells[i].flag_id);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
     Scene_StartToggleLock(15);
     return 1;
@@ -323,9 +324,9 @@ MATCH static bool Area_IsMemberNearBoxes(void) {
         x = FIX_INT(g_Game.members[i].pos.x.fixed + g_Game.members[i].vars[0] * g_Game.members[i].arg.count);
         y = FIX_INT(g_Game.members[i].pos.y.fixed + g_Game.members[i].vars[1] * g_Game.members[i].arg.count);
         for (j = 0; j < 4; j++) {
-            delta_x = abs(x - D_801F492C[j].x);
-            delta_y = abs(y - D_801F492C[j].y);
-            if (delta_x < D_801F492C[j].w && delta_y < D_801F492C[j].h) {
+            delta_x = abs(x - g_AreaRelayPortalGateBoxes[j].x);
+            delta_y = abs(y - g_AreaRelayPortalGateBoxes[j].y);
+            if (delta_x < g_AreaRelayPortalGateBoxes[j].w && delta_y < g_AreaRelayPortalGateBoxes[j].h) {
                 return true;
             }
         }
@@ -414,7 +415,8 @@ u8 D_801F420C[1220] = {
     0x00, 0x0A, 0x00, 0x19, 0x71, 0x24, 0x01, 0x00, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00, 0x00, 0x2E, 0x2D, 0x1E, 0x1E,
     0xA2, 0xE6, 0x00, 0x00};
 
-u8* D_801F46D0[2] = {&D_801F420C[0x4B8], &D_801F420C[0x4BC]};
+/* D_801F46D0 */
+u8* g_AreaRelayPortalScripts[2] = {&D_801F420C[0x4B8], &D_801F420C[0x4BC]};
 
 u8 D_801F46D8[388] = {
     0xC3, 0x00, 0x01, 0x02, 0xC3, 0x03, 0x04, 0x05, 0xC3, 0x06, 0x07, 0x08, 0x82, 0x28, 0x0D, 0x0C, 0x80, 0x58, 0x00,
@@ -439,28 +441,32 @@ u8 D_801F46D8[388] = {
     0x0D, 0x2D, 0x00, 0x33, 0x80, 0x83, 0xEF, 0x0D, 0x00, 0x00, 0x00, 0x00, 0x82, 0xE8, 0x02, 0x5F, 0x5F, 0x0D, 0x2D,
     0x00, 0x33, 0x80, 0x83, 0xEF, 0x00, 0x00, 0x00};
 
-u8* D_801F485C[12] = {D_801F46D8,       &D_801F46D8[4],   &D_801F46D8[8],   &D_801F46D8[12],
-                      &D_801F46D8[68],  &D_801F46D8[116], &D_801F46D8[164], &D_801F46D8[220],
-                      &D_801F46D8[272], &D_801F46D8[324], &D_801F46D8[352], &D_801F46D8[368]};
+/* D_801F485C */
+u8* g_AreaRelayPortalScripts14[12] = {D_801F46D8,       &D_801F46D8[4],   &D_801F46D8[8],   &D_801F46D8[12],
+                                      &D_801F46D8[68],  &D_801F46D8[116], &D_801F46D8[164], &D_801F46D8[220],
+                                      &D_801F46D8[272], &D_801F46D8[324], &D_801F46D8[352], &D_801F46D8[368]};
 
-u8 D_801F488C[16] = {
+/* D_801F488C */
+u8 g_AreaRelayPortalSetupChain0[16] = {
     0xF9, 0x0D, 0xF1, 0x02, 0x10, 0xD0, 0x00, 0x00, 0x0D, 0xFD, 0xD0, 0x00, 0x00, 0x01, 0xFE, 0xFF,
 };
 
-u8* g_AreaScripts[1] = {D_801F488C};
+u8* g_AreaScripts[1] = {g_AreaRelayPortalSetupChain0};
 
-Callback D_801F48A0[6] = {Area_RelayChangeArea,        Area_ActorRunAreaStep,  UI_MessageShowParty,
-                          Area_RelayChoiceDestination, UI_MessageAnswerSelect, Area_RelayChoiceClearFlags};
+/* D_801F48A0 */
+Callback g_AreaRelayPortalAreaScripts[6] = {Area_RelayChangeArea,   Area_ActorRunAreaStep,
+                                            UI_MessageShowParty,    Area_RelayChoiceDestination,
+                                            UI_MessageAnswerSelect, Area_RelayChoiceClearFlags};
 
 /* D_801F48B8 */
 AreaLoad g_AreaLoad = {
     D_801F420C + 0x458,
     g_AreaScripts,
-    D_801F48A0,
+    g_AreaRelayPortalAreaScripts,
     NULL,
-    D_801F46D0,
-    D_801F485C,
-    &D_801F485C[3],
+    g_AreaRelayPortalScripts,
+    g_AreaRelayPortalScripts14,
+    &g_AreaRelayPortalScripts14[3],
     NULL,
     D_801F420C + 0x350,
     NULL,
@@ -470,9 +476,9 @@ AreaLoad g_AreaLoad = {
     5,
     0,
     0,
-    &D_801F48A0[3],
+    &g_AreaRelayPortalAreaScripts[3],
     NULL,
-    D_801F48A0,
+    g_AreaRelayPortalAreaScripts,
     NULL,
 };
 
@@ -481,7 +487,8 @@ PartyMemberMessages g_PartyMemberMessages[1] = {
     {{0x05, 0x08, 0x04, 0x02}, {14, 15, 16, 17}}
 };
 
-AnswerCell D_801F4908[4] = {
+/* D_801F4908 */
+AnswerCell g_AreaRelayPortalAnswerCells[4] = {
     {0x15, 0x15, 0x10, 0x38},
     {0x18, 0x18, 0x25, 0x39},
     {0x18, 0x12, 0x52, 0x3A},
@@ -492,9 +499,11 @@ u8 D_801F4918[16] = {
     0x0C, 0x12, 0x0D, 0x19, 0x15, 0x1F, 0x20, 0x20, 0x13, 0x0B, 0x1E, 0x0C, 0x21, 0x11, 0x22, 0x1C,
 };
 
-u8 D_801F4928[4] = {0x3C, 0x3D, 0x3E, 0x3F};
+/* D_801F4928 */
+u8 g_AreaRelayPortalDirectionFlags[4] = {0x3C, 0x3D, 0x3E, 0x3F};
 
-AreaCellRect D_801F492C[4] = {
+/* D_801F492C */
+AreaCellRect g_AreaRelayPortalGateBoxes[4] = {
     {0x13, 0x0B, 0x0A, 0x01},
     {0x15, 0x1F, 0x0A, 0x01},
     {0x21, 0x11, 0x01, 0x0A},

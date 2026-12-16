@@ -64,4 +64,14 @@ g_AreaDeisDissolveModeHandlers = { addr = 0x801F5F68, type = "Callback", size = 
 g_AreaDeisRayModeHandlers = { addr = 0x801F5F7C, type = "Callback", size = 0xC, source = "table Area_DeisRayUpdate dispatches by its mode, step or sub-step index" }
 g_AreaDeisBurstModeHandlers = { addr = 0x801F5F88, type = "Callback", size = 0x24, source = "table Area_DeisBurstUpdate dispatches by its mode, step or sub-step index" }
 g_AreaDeisMoteModeHandlers = { addr = 0x801F5FAC, type = "Callback", size = 0x10, source = "table Area_DeisMoteUpdate dispatches by its mode, step or sub-step index" }
+g_DeisRoomMoteTypeHandlers = { addr = 0x801F5FBC, type = "void*", size = 0xC, source = "Dispatched by slot->header.type in Area_DeisStepMotes." }
+g_DeisRoomExitLists = { addr = 0x801F5FEC, type = "void*", size = 0x4, source = "g_AreaLoad.exit_lists pointer table for Deis Room." }
+g_DeisRoomScripts = { addr = 0x801F6104, type = "void*", size = 0x8, source = "g_AreaLoad.scripts pointer table for Deis Room." }
+g_DeisRoomScripts14 = { addr = 0x801F63EC, type = "u8*", size = 0x2C, source = "g_AreaLoad.scripts_14 and actor_indices for Deis Room." }
+g_DeisRoomCameraScript0 = { addr = 0x801F6418, type = "u8", size = 0x8, source = "Sole target of AreaLoad.camera_scripts[0] for Deis Room." }
+g_DeisRoomCameraScripts = { addr = 0x801F6420, type = "u8*", size = 0x4, source = "g_AreaLoad.camera_scripts pointer table for Deis Room." }
+g_DeisRoomSetupLists = { addr = 0x801F64A4, type = "u8*", size = 0xC, source = "g_AreaLoad.setup_lists pointer table for Deis Room." }
+g_DeisRoomAreaScripts = { addr = 0x801F64B0, type = "Callback", size = 0x1C, source = "g_AreaLoad.area_scripts and steps table for Deis Room." }
 g_AreaLoad = { addr = 0x801F64CC, type = "AreaLoad", size = 0x44, source = "Area program header." }
+g_DeisRoomMoteHoldLatched = { addr = 0x801F6510, type = "u8", size = 0x1, source = "Latched to 1 on first mote fade-in completion in Area_DeisMoteFadeIn." }
+g_DeisRoomMoteFallLatched = { addr = 0x801F6514, type = "u8", size = 0x1, source = "Latched to 1 on first mote fall in Area_DeisMoteFall." }

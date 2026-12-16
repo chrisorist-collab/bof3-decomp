@@ -65,9 +65,21 @@ Area_UpdateTurn = { addr = 0x801F5FF8, type = "func", source = "Runs one frame o
 Area_WaitAndDrawRisingQuad = { addr = 0x801F6068, type = "func", source = "Counts down actor counter, aligns position to party leader + 128 Z, calls Area_DrawRisingGroundQuad, and advances mode." }
 Area_DrawRisingGroundQuad = { addr = 0x801F60F4, type = "func", source = "rising ground quad" }
 Area_SteelBeachDrawSkyGradient = { addr = 0x801F6390, type = "func", source = "Draws a backdrop POLY_G4 blue-to-white sky gradient sized by D_801F68B8[g_AreaSceneMode] when g_AreaSceneMode is 1 or 2." }
+g_AreaSteelBeachMapEntryKeys = { addr = 0x801F64D8, type = "WorldMapKey", size = 0x10, source = "Entry keys scanned by WORLD_MAP_SELECT_KEY_SCRIPT." }
+g_AreaSteelBeachMapCellActors = { addr = 0x801F64E8, type = "u8", size = 0x4, source = "Cell actor spawn table read by AREA_START_CELL_ACTOR." }
+g_AreaSteelBeachMapDefRows = { addr = 0x801F6750, type = "AreaDefRow", size = 0x10, source = "g_AreaLoad.def_rows for Steel Beach map." }
+g_AreaSteelBeachMapCameraStepHandlers = { addr = 0x801F67B4, type = "Callback", size = 0x8, source = "Camera step handlers dispatched by Area_SteelBeachUpdateCamera." }
+g_AreaSteelBeachMapRequestAreas = { addr = 0x801F67BC, type = "u16", size = 0x8, source = "Request area IDs matched in Area_SteelBeachShowRequestMessage." }
+g_AreaSteelBeachMapCellTypeStepHandlers = { addr = 0x801F67C4, type = "Callback", size = 0x14, source = "Cell type step handlers passed to AREA_RUN_CELL_TYPE_STEP." }
 g_AreaModeHandlers = { addr = 0x801F67D8, type = "Callback", size = 0x8, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
 g_AreaStepHandlers = { addr = 0x801F67E0, type = "Callback", size = 0x10, source = "table of Area_RunStep" }
 g_AreaSubStepHandlers = { addr = 0x801F67F0, type = "Callback", size = 0x10, source = "table of Area_RunSubStep" }
+g_AreaSteelBeachMapHUDSpriteCells = { addr = 0x801F6800, type = "u8", size = 0x58, source = "AREA_HUD_SPRITE_CELLS table for Steel Beach map HUD." }
+g_AreaSteelBeachMapHUDMarkers = { addr = 0x801F6858, type = "WorldMapMarker", size = 0x18, source = "AREA_HUD_MASK_TABLE button markers for Steel Beach map HUD." }
+g_AreaSteelBeachMapFlockModeHandlers = { addr = 0x801F6870, type = "Callback", size = 0xC, source = "Mode handlers dispatched by Area_RunFlockMode." }
 g_FlockVelocity = { addr = 0x801F687C, type = "Vec2U16", size = 0x10, source = "Velocity per facing of the world map flock (x, y), read by Area_ActorStartFlying." }
 g_FlockScript = { addr = 0x801F688C, type = "FlockFacingScript", size = 0x8, source = "Script and script slot per facing of the world map flock, two bytes each; read by Area_ActorStartFlying." }
+g_AreaSteelBeachMapCellActorModeHandlers = { addr = 0x801F6894, type = "Callback", size = 0x8, source = "Mode handlers dispatched by Area_RunMode2." }
 g_AreaStepGaugeStepHandlers = { addr = 0x801F689C, type = "Callback", size = 0x8, source = "table Area_UpdateStepGauge dispatches by its mode, step or sub-step index" }
+g_AreaSteelBeachMapTorchModeHandlers = { addr = 0x801F68A4, type = "Callback", size = 0x14, source = "Mode handlers dispatched by Area_RunTorchMode." }
+g_AreaSteelBeachMapSkyHeights = { addr = 0x801F68B8, type = "u8", size = 0x3, source = "Sky gradient bottom Y values indexed by g_AreaSceneMode in Area_SteelBeachDrawSkyGradient." }

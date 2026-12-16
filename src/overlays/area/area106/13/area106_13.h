@@ -9,7 +9,7 @@
 extern u8 D_801F3E90[];
 
 /* The cell the scene-flag pair selects. */
-extern Cell2 D_801F4850[];
+extern Cell2 g_AreaTidalCavesInnerFlagCells[];
 
 /* The four corner vectors RotTransPers4 projects; g_ScratchPadVectors forwards. */
 

@@ -307,8 +307,8 @@ MATCH void Area_PlaceByFlagPair(void) {
         row = odd | 2;
     }
 
-    SELF(Actor)->pos.x.fixed = TO_COORD(D_801F4850[row].x) | COORD_HALF;
-    SELF(Actor)->pos.y.fixed = TO_COORD(D_801F4850[row].y) | COORD_HALF;
+    SELF(Actor)->pos.x.fixed = TO_COORD(g_AreaTidalCavesInnerFlagCells[row].x) | COORD_HALF;
+    SELF(Actor)->pos.y.fixed = TO_COORD(g_AreaTidalCavesInnerFlagCells[row].y) | COORD_HALF;
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x4F) != 0) {
         COORD_INT(SELF(Actor)->pos.z) = 2128;
         g_ScriptState->cursor += 8;

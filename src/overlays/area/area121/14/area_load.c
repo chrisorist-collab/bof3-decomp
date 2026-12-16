@@ -1,6 +1,7 @@
 #include "area121_14.h"
 
-u8 D_801F64E8[4] = {32, 43, 30, 0};
+/* D_801F64E8 */
+u8 g_AreaSteelBeachMapCellActors[4] = {32, 43, 30, 0};
 
 u8 g_AreaExits[108] = {40, 24, 128, 0,  128, 31, 0,   57, 1,   1,  1,   0,  44, 24, 128, 0,  128, 31, 0,   57, 1,   2,
                        1,  0,  40,  25, 128, 0,  128, 31, 0,   57, 0,   5,  1,  0,  45,  63, 94,  0,  128, 49, 0,   27,
@@ -67,7 +68,8 @@ u8 g_AreaCameraScript1[12] = {244, 2, 136, 0, 161, 2, 244, 0, 0, 60, 239, 0};
 
 u8* g_AreaCameraScripts[2] = {g_AreaCameraScript0, g_AreaCameraScript1};
 
-AreaDefRow D_801F6750[2] = {
+/* D_801F6750 */
+AreaDefRow g_AreaSteelBeachMapDefRows[2] = {
     {{45, 2, 2, 0}, (PanelPiece*)AREA_PANEL_BASE          },
     {{36, 0, 0, 0}, (PanelPiece*)(AREA_PANEL_BASE + 0x708)},
 };
@@ -79,7 +81,7 @@ Callback g_AreaSteps[1] = {UI_MessageClearOnCancel};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
-                       D_801F6750,
+                       g_AreaSteelBeachMapDefRows,
                        NULL,
                        g_AreaScripts,
                        g_AreaScripts14,
@@ -98,12 +100,16 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-Callback D_801F67B4[2] = {Area_SteelBeachCameraStart, Area_SteelBeachCameraApproach};
+/* D_801F67B4 */
+Callback g_AreaSteelBeachMapCameraStepHandlers[2] = {Area_SteelBeachCameraStart, Area_SteelBeachCameraApproach};
 
-u16 D_801F67BC[4] = {94, 130, 128, 104};
+/* D_801F67BC */
+u16 g_AreaSteelBeachMapRequestAreas[4] = {94, 130, 128, 104};
 
-Callback D_801F67C4[5] = {Area_SceneInitActor, Area_SelectWorldMapKeyScript, Area_WidenActor,
-                          Area_RequestRestartOnEntryChange, Area_NarrowActorOrClear};
+/* D_801F67C4 */
+Callback g_AreaSteelBeachMapCellTypeStepHandlers[5] = {Area_SceneInitActor, Area_SelectWorldMapKeyScript,
+                                                       Area_WidenActor, Area_RequestRestartOnEntryChange,
+                                                       Area_NarrowActorOrClear};
 
 /* D_801F67D8 */
 Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_UpdateHUD};
@@ -115,12 +121,15 @@ Callback g_AreaStepHandlers[4] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_
 Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_RaiseHUDBanner, Area_CountHUDBannerHold,
                                      Area_StepHUDBannerDown};
 
-u8 D_801F6800[88] = {112, 48, 0,  0,  56, 16, 8,  80,  56, 8,  8,  96,  56, 16, 8,  104, 128, 24,  0,  56, 8,  24,
-                     0,   80, 8,  8,  64, 80, 8,  8,   72, 80, 8,  8,   64, 88, 8,  8,   72,  88,  8,  8,  64, 96,
-                     8,   8,  72, 96, 8,  8,  64, 104, 8,  8,  72, 104, 8,  8,  80, 80,  8,   8,   88, 80, 8,  8,
-                     80,  88, 8,  8,  88, 88, 8,  8,   80, 96, 8,  8,   88, 96, 8,  8,   80,  104, 8,  8,  88, 104};
+/* D_801F6800 */
+u8 g_AreaSteelBeachMapHUDSpriteCells[88] = {112, 48,  0,  0,  56, 16, 8,  80, 56, 8,  8,  96,  56, 16, 8,  104, 128, 24,
+                                            0,   56,  8,  24, 0,  80, 8,  8,  64, 80, 8,  8,   72, 80, 8,  8,   64,  88,
+                                            8,   8,   72, 88, 8,  8,  64, 96, 8,  8,  72, 96,  8,  8,  64, 104, 8,   8,
+                                            72,  104, 8,  8,  80, 80, 8,  8,  88, 80, 8,  8,   80, 88, 8,  8,   88,  88,
+                                            8,   8,   80, 96, 8,  8,  88, 96, 8,  8,  80, 104, 8,  8,  88, 104};
 
-WorldMapMarker D_801F6858[6] = {
+/* D_801F6858 */
+WorldMapMarker g_AreaSteelBeachMapHUDMarkers[6] = {
     {16,  6,  0},
     {128, 8,  0},
     {32,  10, 0},
@@ -129,16 +138,20 @@ WorldMapMarker D_801F6858[6] = {
     {4,   18, 0}
 };
 
-Callback D_801F6870[3] = {Area_ActorSpawnFlock, Area_ActorStartFlying, Area_ActorFly};
+/* D_801F6870 */
+Callback g_AreaSteelBeachMapFlockModeHandlers[3] = {Area_ActorSpawnFlock, Area_ActorStartFlying, Area_ActorFly};
 
 u8 D_801F687C[24] = {0, 0, 0, 224, 0, 224, 0, 0, 0, 0, 0, 32, 0, 32, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1};
 
-Callback D_801F6894[2] = {Area_StartCellActor, Area_StepStreamSetDrawMode};
+/* D_801F6894 */
+Callback g_AreaSteelBeachMapCellActorModeHandlers[2] = {Area_StartCellActor, Area_StepStreamSetDrawMode};
 
 /* D_801F689C */
 Callback g_AreaStepGaugeStepHandlers[2] = {(Callback)Area_SteelBeachWalkLeaderByPad, Area_SteelBeachStepLeaderMove};
 
-Callback D_801F68A4[5] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, Area_WaitAndDrawRisingQuad,
-                          Area_DrawRisingGroundQuad};
+/* D_801F68A4 */
+Callback g_AreaSteelBeachMapTorchModeHandlers[5] = {Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn,
+                                                    Area_WaitAndDrawRisingQuad, Area_DrawRisingGroundQuad};
 
-u8 D_801F68B8[3] = {0, 120, 200};
+/* D_801F68B8 */
+u8 g_AreaSteelBeachMapSkyHeights[3] = {0, 120, 200};

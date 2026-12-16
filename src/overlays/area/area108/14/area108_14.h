@@ -71,7 +71,7 @@ ASSERT_SIZE(AreaPosEntry, 0x04);
 /* The game-overlay state bytes the cancel path resets. */
 /* D_801F56E8 */
 extern Callback g_AreaZombieDragonShardsModeHandlers[];
-extern Callback D_801F56F4[];
+extern Callback g_AreaZombieDragonShardStepHandlers[];
 /* D_801F56FC */
 extern Callback g_AreaZombieDragonDiscModeHandlers[];
 /* D_801F63C4 */
@@ -91,7 +91,7 @@ enum {
     AREA_ZOMBIE_DRAGON_ROW_COUNT = 3
 };
 
-extern SceneSampleSet D_801F6298[AREA_ZOMBIE_DRAGON_ROW_COUNT];
+extern SceneSampleSet g_AreaZombieDragonShatterSamples[AREA_ZOMBIE_DRAGON_ROW_COUNT];
 
 /* The trigger cell count the stage event walks. */
 #define AREA108_TRIGGER_COUNT 4

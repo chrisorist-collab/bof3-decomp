@@ -95,7 +95,8 @@ u8       D_801F5728[1728] ALIGNED(4)      = {
     0x00, 0x00, 0x01, 0xC1, 0x1E, 0x1E, 0x1E, 0xA1, 0x28, 0xEB, 0xC3, 0x02, 0x00, 0x02, 0x00, 0x02, 0x02, 0xFA, 0x3F,
     0xC3, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC1, 0xFE, 0xFE, 0xFE, 0x02, 0xFC, 0x0E, 0xA2, 0xB2, 0x07, 0x50, 0xFA, 0x07,
     0x10, 0x00, 0x80, 0x88, 0xA2, 0xE6, 0xA1, 0x28, 0xEB, 0xA1, 0x29, 0xF2, 0x07, 0x10, 0xE6, 0x00, 0x00, 0x00};
-void* D_801F5DE8[28] ALIGNED(4) = {
+/* D_801F5DE8 */
+void* g_AreaZombieDragonScripts[28] ALIGNED(4) = {
     (void*)((u8*)D_801F5728 + 0x1F4), (void*)((u8*)D_801F5728 + 0x1FC), (void*)((u8*)D_801F5728 + 0x228),
     (void*)((u8*)D_801F5728 + 0x268), (void*)((u8*)D_801F5728 + 0x2B8), (void*)((u8*)D_801F5728 + 0x338),
     (void*)((u8*)D_801F5728 + 0x364), (void*)((u8*)D_801F5728 + 0x3A0), (void*)((u8*)D_801F5728 + 0x3F0),
@@ -118,10 +119,12 @@ u8 D_801F5E58[204] ALIGNED(4) = {
     0xF2, 0x01, 0x08, 0xAE, 0x1C, 0xEF, 0x00, 0x00, 0xA1, 0x05, 0xFA, 0x07, 0x13, 0x00, 0x80, 0xE8, 0x05, 0xA1, 0x08,
     0xFA, 0x03, 0x0C, 0x00, 0x80, 0xA2, 0xE8, 0x02, 0xA1, 0x1E, 0x0D, 0x1C, 0x80, 0x42, 0x80, 0x83, 0xA2, 0xA1, 0x24,
     0x0D, 0x20, 0x00, 0x41, 0x80, 0x83, 0xA1, 0x2B, 0x85, 0xA2, 0xD8, 0x00, 0x00, 0x00};
-u8* D_801F5F24[10] = {(u8*)D_801F5E58,        (u8*)D_801F5E58 + 0x8,  (u8*)D_801F5E58 + 0x14, (u8*)D_801F5E58 + 0x28,
-                      (u8*)D_801F5E58 + 0x48, (u8*)D_801F5E58 + 0x50, (u8*)D_801F5E58 + 0x5C, (u8*)D_801F5E58 + 0x70,
-                      (u8*)D_801F5E58 + 0x90, (u8*)D_801F5E58 + 0xA0};
-u8  D_801F5F4C[760] ALIGNED(4) = {
+/* D_801F5F24 */
+u8* g_AreaZombieDragonCameraScripts[10] = {(u8*)D_801F5E58,        (u8*)D_801F5E58 + 0x8,  (u8*)D_801F5E58 + 0x14,
+                                           (u8*)D_801F5E58 + 0x28, (u8*)D_801F5E58 + 0x48, (u8*)D_801F5E58 + 0x50,
+                                           (u8*)D_801F5E58 + 0x5C, (u8*)D_801F5E58 + 0x70, (u8*)D_801F5E58 + 0x90,
+                                           (u8*)D_801F5E58 + 0xA0};
+u8  D_801F5F4C[760] ALIGNED(4)          = {
     0xC3, 0x00, 0x00, 0x00, 0xC3, 0x00, 0x01, 0x00, 0xC3, 0x00, 0x00, 0x02, 0xC3, 0x00, 0x01, 0x02, 0xC3, 0x03, 0x04,
     0x05, 0xC3, 0x06, 0x07, 0x08, 0x32, 0x02, 0x07, 0x0A, 0x09, 0x09, 0x00, 0x00, 0x02, 0x07, 0x02, 0x0B, 0x0C, 0x00,
     0x00, 0x00, 0xAD, 0x01, 0xEF, 0x00, 0x82, 0xDE, 0x05, 0x83, 0xEF, 0x00, 0x00, 0x00, 0x82, 0xDE, 0x06, 0x83, 0xEF,
@@ -162,50 +165,54 @@ u8  D_801F5F4C[760] ALIGNED(4) = {
     0x00, 0x00, 0x54, 0x0E, 0x03, 0x00, 0x00, 0x54, 0x0E, 0x2F, 0x00, 0x00, 0x54, 0x0E, 0x03, 0x00, 0x00, 0x54, 0x02,
     0xEC, 0x01, 0xE3, 0x18, 0xA2, 0xA1, 0x2C, 0xE4, 0xC8, 0x05, 0x82, 0xE3, 0x1B, 0x2C, 0x30, 0x3E, 0x40, 0x48, 0xE3,
     0x1C, 0x5F, 0x5F, 0x5F, 0x5F, 0xA2, 0xA1, 0x2E, 0x93, 0x00, 0x30, 0x9F, 0xE3, 0x1D, 0x58, 0xA2, 0xA1, 0x00, 0xEF};
-u8* D_801F6244[21] = {(u8*)D_801F5F4C,        (u8*)D_801F5F4C + 0x4,  (u8*)D_801F5F4C + 0x8,   (u8*)D_801F5F4C + 0xC,
-                      (u8*)D_801F5F4C + 0x10, (u8*)D_801F5F4C + 0x14, (u8*)D_801F5F4C + 0x18,  (u8*)D_801F5F4C + 0x20,
-                      (u8*)D_801F5F4C + 0x28, (u8*)D_801F5F4C + 0x2C, (u8*)D_801F5F4C + 0x34,  (u8*)D_801F5F4C + 0x3C,
-                      (u8*)D_801F5F4C + 0x50, (u8*)D_801F5F4C + 0x5C, (u8*)D_801F5F4C + 0x68,  (u8*)D_801F5F4C + 0x80,
-                      (u8*)D_801F5F4C + 0x98, (u8*)D_801F5F4C + 0xB0, (u8*)D_801F5F4C + 0x174, (u8*)D_801F5F4C + 0x20C,
-                      (u8*)D_801F5F4C + 0x29C};
-SceneSampleSet D_801F6298[AREA_ZOMBIE_DRAGON_ROW_COUNT] ALIGNED(4) = {
+/* D_801F6244 */
+u8* g_AreaZombieDragonScripts14[21] = {(u8*)D_801F5F4C,         (u8*)D_801F5F4C + 0x4,   (u8*)D_801F5F4C + 0x8,
+                                       (u8*)D_801F5F4C + 0xC,   (u8*)D_801F5F4C + 0x10,  (u8*)D_801F5F4C + 0x14,
+                                       (u8*)D_801F5F4C + 0x18,  (u8*)D_801F5F4C + 0x20,  (u8*)D_801F5F4C + 0x28,
+                                       (u8*)D_801F5F4C + 0x2C,  (u8*)D_801F5F4C + 0x34,  (u8*)D_801F5F4C + 0x3C,
+                                       (u8*)D_801F5F4C + 0x50,  (u8*)D_801F5F4C + 0x5C,  (u8*)D_801F5F4C + 0x68,
+                                       (u8*)D_801F5F4C + 0x80,  (u8*)D_801F5F4C + 0x98,  (u8*)D_801F5F4C + 0xB0,
+                                       (u8*)D_801F5F4C + 0x174, (u8*)D_801F5F4C + 0x20C, (u8*)D_801F5F4C + 0x29C};
+/* D_801F6298 */
+SceneSampleSet g_AreaZombieDragonShatterSamples[AREA_ZOMBIE_DRAGON_ROW_COUNT] ALIGNED(4) = {
     {33, {1, 1}, 0,    (SceneSample*)AREA_PANEL_BASE          },
     {55, {0, 0}, 0x80, (SceneSample*)(AREA_PANEL_BASE + 0x528)},
     {28, {0, 2}, 0x80, (SceneSample*)(AREA_PANEL_BASE + 0xDC0)},
 };
-static u8 s_gap_801F62B0[44]        = {0xB0, 0xFF, 0x30, 0x00, 0xFF, 0xFF, 0x40, 0x00, 0x30, 0x00, 0xFF,
-                                       0xFF, 0xB0, 0xFF, 0xD0, 0xFF, 0xFF, 0xFF, 0x40, 0x00, 0xD0, 0xFF,
-                                       0xFF, 0xFF, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x60, 0x00, 0x00,
-                                       0x00, 0x00, 0x00, 0xA0, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
-Callback  D_801F62DC[19] ALIGNED(4) = {(Callback)Area_ChoiceSetStoryFlag,
-                                       (Callback)UI_MessageClearRequest,
-                                       (Callback)UI_MessageClear,
-                                       (Callback)Area_ClearScriptVar1Pair0,
-                                       (Callback)Area_ClearScriptVar1Pair1,
-                                       (Callback)Area_ClearScriptVar1Pair2,
-                                       (Callback)Area_ClearScriptVar1Pair3,
-                                       (Callback)Area_ZombieDragonPlaceScene,
-                                       (Callback)Area_PlaceActor,
-                                       (Callback)Area_ZombieDragonPlaceActor,
-                                       (Callback)Area_PickScriptByFlags,
-                                       (Callback)Area_SetFlagForSlot5Leader,
-                                       (Callback)Area_RunSubStep,
-                                       (Callback)Area_ReserveActorSlot,
-                                       (Callback)Area_ZombieDragonSpawnEffect,
-                                       (Callback)Area_PinActorDrawLayer,
-                                       (Callback)Area_PauseBGM,
-                                       (Callback)Area_ResumeBGM,
-                                       (Callback)Area_ScriptWaitLowerCells};
+static u8 s_gap_801F62B0[44]                     = {0xB0, 0xFF, 0x30, 0x00, 0xFF, 0xFF, 0x40, 0x00, 0x30, 0x00, 0xFF,
+                                                    0xFF, 0xB0, 0xFF, 0xD0, 0xFF, 0xFF, 0xFF, 0x40, 0x00, 0xD0, 0xFF,
+                                                    0xFF, 0xFF, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x60, 0x00, 0x00,
+                                                    0x00, 0x00, 0x00, 0xA0, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+/* D_801F62DC */
+Callback  g_AreaZombieDragonSteps[19] ALIGNED(4) = {(Callback)Area_ChoiceSetStoryFlag,
+                                                    (Callback)UI_MessageClearRequest,
+                                                    (Callback)UI_MessageClear,
+                                                    (Callback)Area_ClearScriptVar1Pair0,
+                                                    (Callback)Area_ClearScriptVar1Pair1,
+                                                    (Callback)Area_ClearScriptVar1Pair2,
+                                                    (Callback)Area_ClearScriptVar1Pair3,
+                                                    (Callback)Area_ZombieDragonPlaceScene,
+                                                    (Callback)Area_PlaceActor,
+                                                    (Callback)Area_ZombieDragonPlaceActor,
+                                                    (Callback)Area_PickScriptByFlags,
+                                                    (Callback)Area_SetFlagForSlot5Leader,
+                                                    (Callback)Area_RunSubStep,
+                                                    (Callback)Area_ReserveActorSlot,
+                                                    (Callback)Area_ZombieDragonSpawnEffect,
+                                                    (Callback)Area_PinActorDrawLayer,
+                                                    (Callback)Area_PauseBGM,
+                                                    (Callback)Area_ResumeBGM,
+                                                    (Callback)Area_ScriptWaitLowerCells};
 /* D_801F6328 */
-AreaLoad  g_AreaLoad                = {
+AreaLoad  g_AreaLoad                             = {
     D_801F5728 + 0x5C,
     NULL,
-    D_801F6298,
+    g_AreaZombieDragonShatterSamples,
     s_gap_801F62B0,
-    D_801F5DE8,
-    D_801F6244,
-    &D_801F6244[8],
-    D_801F5F24,
+    g_AreaZombieDragonScripts,
+    g_AreaZombieDragonScripts14,
+    &g_AreaZombieDragonScripts14[8],
+    g_AreaZombieDragonCameraScripts,
     D_801F5728,
     NULL,
     NULL,
@@ -214,9 +221,9 @@ AreaLoad  g_AreaLoad                = {
     0,
     0,
     0,
-    D_801F62DC,
+    g_AreaZombieDragonSteps,
     NULL,
-    &D_801F62DC[3],
+    &g_AreaZombieDragonSteps[3],
     Area_DoNothing,
 };
 AreaFacingCell D_801F636C[29] ALIGNED(4) = {

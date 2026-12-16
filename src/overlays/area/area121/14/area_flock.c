@@ -6,7 +6,7 @@
 
 /* func_801F418C */
 MATCH static void Area_RunFlockMode(void) {
-    SYS_DISPATCH_BYTE(D_801F6870, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaSteelBeachMapFlockModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */
@@ -14,7 +14,7 @@ MATCH static void Area_RunFlockMode(void) {
 
 /* func_801F45E0 */
 MATCH static void Area_RunMode2(void) {
-    SYS_DISPATCH_BYTE(D_801F6894, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaSteelBeachMapCellActorModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */
@@ -22,7 +22,7 @@ MATCH static void Area_RunMode2(void) {
 
 /* func_801F4624 */
 MATCH void Area_StartCellActor(void) {
-    AREA_START_CELL_ACTOR(D_801F64E8, D_801F64E9);
+    AREA_START_CELL_ACTOR(g_AreaSteelBeachMapCellActors, D_801F64E9);
 }
 
 /* Shared code, placed here for link order. */

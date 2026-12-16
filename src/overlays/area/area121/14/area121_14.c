@@ -5,7 +5,7 @@
 
 /* func_801F2C3C */
 MATCH void Area_SteelBeachUpdateCamera(void) {
-    SYS_DISPATCH_BYTE(D_801F67B4, SELF(Actor)->vars[1]);
+    SYS_DISPATCH_BYTE(g_AreaSteelBeachMapCameraStepHandlers, SELF(Actor)->vars[1]);
 }
 
 /* func_801F2C80 */
@@ -69,7 +69,7 @@ MATCH void Area_SteelBeachShowRequestMessage(void) {
             Game_SetScriptActive();
             seed = g_GameArea.request_area_id;
             for (i = 0; i < 4; i++) {
-                if (seed == D_801F67BC[i]) {
+                if (seed == g_AreaSteelBeachMapRequestAreas[i]) {
                     break;
                 }
             }
@@ -94,5 +94,5 @@ MATCH void Area_SteelBeachShowRequestMessage(void) {
 
 /* func_801F2F04 */
 MATCH void Area_RunCellTypeStep(void) {
-    AREA_RUN_CELL_TYPE_STEP(D_801F67C4);
+    AREA_RUN_CELL_TYPE_STEP(g_AreaSteelBeachMapCellTypeStepHandlers);
 }

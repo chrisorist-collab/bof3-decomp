@@ -14,10 +14,11 @@ s32 D_801F5848[109] ALIGNED(4) = {
     503316724,  -1297981601, 219078152,  2621467,     12585716,    29952161,    66326494,    112331456,   115213790,
     -569836542, 219717897,   86443310,   255,         78780065,    212,         2025325824,  -1576684843, 255,
     255};
-void* D_801F59FC[5] ALIGNED(4)   = {(void*)((u8*)D_801F5848 + 0xB8), (void*)((u8*)D_801F5848 + 0xC4),
-                                    (void*)((u8*)D_801F5848 + 0x158), (void*)((u8*)D_801F5848 + 0x19C),
-                                    (void*)((u8*)D_801F5848 + 0x1B0)};
-u8    D_801F5A10[488] ALIGNED(4) = {
+/* D_801F59FC */
+void* g_AreaBlackShipAmmoniteScripts[5] ALIGNED(4) = {
+    (void*)((u8*)D_801F5848 + 0xB8), (void*)((u8*)D_801F5848 + 0xC4), (void*)((u8*)D_801F5848 + 0x158),
+    (void*)((u8*)D_801F5848 + 0x19C), (void*)((u8*)D_801F5848 + 0x1B0)};
+u8 D_801F5A10[488] ALIGNED(4) = {
     0x83, 0x00, 0x01, 0x02, 0x83, 0x03, 0x04, 0x05, 0x03, 0x07, 0x80, 0x80, 0x06, 0x07, 0x08, 0x00, 0x83, 0x09, 0x0A,
     0x0B, 0x83, 0x0C, 0x0D, 0x0E, 0x83, 0x0F, 0x10, 0x11, 0x83, 0x12, 0x13, 0x14, 0x83, 0x15, 0x16, 0x17, 0x83, 0x18,
     0x19, 0x1A, 0x48, 0x49, 0xA0, 0x01, 0xB2, 0x06, 0xDE, 0x00, 0xE3, 0x01, 0xA0, 0x02, 0xA1, 0x02, 0xEF, 0x00, 0x48,
@@ -44,7 +45,8 @@ u8    D_801F5A10[488] ALIGNED(4) = {
     0x00, 0x1E, 0xF5, 0xA2, 0xA1, 0x63, 0xEF, 0x0D, 0x2C, 0x00, 0x29, 0x05, 0x28, 0xA1, 0x02, 0xFA, 0x03, 0x04, 0x04,
     0x00, 0x0E, 0x37, 0x00, 0x00, 0xFD, 0xF4, 0x02, 0x80, 0x08, 0xEE, 0x0E, 0x3C, 0x00, 0x01, 0xF4, 0x02, 0x00, 0x1E,
     0xA0, 0x0A, 0xF4, 0x00, 0x00, 0x1E, 0xF5, 0xA1, 0x63, 0xEF, 0x00, 0x00, 0x00};
-u8* D_801F5BF8[36] = {
+/* D_801F5BF8 */
+u8* g_AreaBlackShipAmmoniteScripts14[36] = {
     (u8*)D_801F5A10,         (u8*)D_801F5A10 + 0x4,   (u8*)D_801F5A10 + 0x8,   (u8*)D_801F5A10 + 0x10,
     (u8*)D_801F5A10 + 0x14,  (u8*)D_801F5A10 + 0x18,  (u8*)D_801F5A10 + 0x1C,  (u8*)D_801F5A10 + 0x20,
     (u8*)D_801F5A10 + 0x24,  (u8*)D_801F5A10 + 0x28,  (u8*)D_801F5A10 + 0x38,  (u8*)D_801F5A10 + 0x3C,
@@ -62,9 +64,11 @@ u8 D_801F5C88[120] ALIGNED(4) = {
     0x01, 0x80, 0xA2, 0xF3, 0x03, 0x07, 0x01, 0x80, 0xA2, 0xEF, 0x00, 0x00, 0x2A, 0xEF, 0x00, 0x00, 0xA1, 0x15,
     0x0D, 0x3B, 0x00, 0x2C, 0x00, 0x83, 0xA2, 0xA1, 0x17, 0x0D, 0x39, 0x00, 0x2C, 0x00, 0x83, 0xA2, 0x5F, 0x5F,
     0xE3, 0x09, 0x0D, 0x31, 0x00, 0x25, 0x00, 0x83, 0xA2, 0xEF, 0x00, 0x00};
-u8* D_801F5D00[5]    = {(u8*)D_801F5C88, (u8*)D_801F5C88 + 0x2C, (u8*)D_801F5C88 + 0x34, (u8*)D_801F5C88 + 0x54,
-                        (u8*)D_801F5C88 + 0x58};
-u8  D_801F5D14[1560] = {
+/* D_801F5D00 */
+u8* g_AreaBlackShipAmmoniteCameraScripts[5]  = {(u8*)D_801F5C88, (u8*)D_801F5C88 + 0x2C, (u8*)D_801F5C88 + 0x34,
+                                                (u8*)D_801F5C88 + 0x54, (u8*)D_801F5C88 + 0x58};
+/* D_801F5D14 */
+u8  g_AreaBlackShipAmmoniteQuadTarget0[1560] = {
     0x05, 0x00, 0xB0, 0xFF, 0x20, 0x00, 0xD0, 0xFF, 0xB0, 0xFF, 0xE0, 0xFF, 0xD0, 0xFF, 0xC0, 0xFF, 0x40, 0x00, 0xD0,
     0xFF, 0xC0, 0xFF, 0xC0, 0xFF, 0xD0, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0xF0, 0xA7, 0x68, 0xA7, 0x57, 0xA0, 0x6F,
     0xA0, 0x50, 0x05, 0x00, 0x50, 0x00, 0x20, 0x00, 0xD0, 0xFF, 0x40, 0x00, 0x40, 0x00, 0xD0, 0xFF, 0x50, 0x00, 0xE0,
@@ -151,35 +155,36 @@ u8  D_801F5D14[1560] = {
 };
 
 AreaDefRow g_AreaDefRows[1] = {
-    {{0x27, 0x00, 0x00, 0x80}, (PanelPiece*)D_801F5D14}
+    {{0x27, 0x00, 0x00, 0x80}, (PanelPiece*)g_AreaBlackShipAmmoniteQuadTarget0}
 };
 
-Callback D_801F6334[16] ALIGNED(4) = {(Callback)Area_SpawnType4AtLeader,
-                                      (Callback)Area_AddCameraOffsetX2,
-                                      (Callback)Area_SubCameraOffsetX2,
-                                      (Callback)Area_ResetCameraOffsetX,
-                                      (Callback)Area_SpawnType1AtLeader,
-                                      (Callback)Area_AddCameraOffsetY8,
-                                      (Callback)Area_SubCameraOffsetY8,
-                                      (Callback)Area_SpawnType3AtMember1,
-                                      (Callback)Area_SpawnType3AtMember2,
-                                      (Callback)Area_ResetCameraOffsetY,
-                                      (Callback)Area_SpawnType1AtMember1,
-                                      (Callback)Area_SpawnType1AtMember2,
-                                      (Callback)Area_BlackShipAmmoniteSpawnActorAtFocus,
-                                      (Callback)Area_BlackShipAmmoniteSpawnSecondActorAtFocus,
-                                      (Callback)Area_SpawnType93AtFocus,
-                                      (Callback)Area_SpawnType99AtFocus};
+/* D_801F6334 */
+Callback g_AreaBlackShipAmmoniteAreaScripts[16] ALIGNED(4) = {(Callback)Area_SpawnType4AtLeader,
+                                                              (Callback)Area_AddCameraOffsetX2,
+                                                              (Callback)Area_SubCameraOffsetX2,
+                                                              (Callback)Area_ResetCameraOffsetX,
+                                                              (Callback)Area_SpawnType1AtLeader,
+                                                              (Callback)Area_AddCameraOffsetY8,
+                                                              (Callback)Area_SubCameraOffsetY8,
+                                                              (Callback)Area_SpawnType3AtMember1,
+                                                              (Callback)Area_SpawnType3AtMember2,
+                                                              (Callback)Area_ResetCameraOffsetY,
+                                                              (Callback)Area_SpawnType1AtMember1,
+                                                              (Callback)Area_SpawnType1AtMember2,
+                                                              (Callback)Area_BlackShipAmmoniteSpawnActorAtFocus,
+                                                              (Callback)Area_BlackShipAmmoniteSpawnSecondActorAtFocus,
+                                                              (Callback)Area_SpawnType93AtFocus,
+                                                              (Callback)Area_SpawnType99AtFocus};
 /* D_801F6374 */
-AreaLoad g_AreaLoad                = {
+AreaLoad g_AreaLoad                                        = {
     (u8*)D_801F5858 + 0x58,
     NULL,
     g_AreaDefRows,
     NULL,
-    D_801F59FC,
-    D_801F5BF8,
-    &D_801F5BF8[9],
-    D_801F5D00,
+    g_AreaBlackShipAmmoniteScripts,
+    g_AreaBlackShipAmmoniteScripts14,
+    &g_AreaBlackShipAmmoniteScripts14[9],
+    g_AreaBlackShipAmmoniteCameraScripts,
     (u8*)D_801F5858 + 0x28,
     NULL,
     NULL,
@@ -190,6 +195,6 @@ AreaLoad g_AreaLoad                = {
     0,
     NULL,
     NULL,
-    D_801F6334,
+    g_AreaBlackShipAmmoniteAreaScripts,
     NULL,
 };

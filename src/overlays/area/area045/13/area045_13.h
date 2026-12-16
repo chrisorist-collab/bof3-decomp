@@ -9,23 +9,23 @@
 
 #define AREA_SCENE_RECORD     0x3B
 
-#define AREA_HUD_SPRITE_CELLS D_801F5374
+#define AREA_HUD_SPRITE_CELLS g_AreaWyndiaWorldMapHUDSpriteCells
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey    D_801F4D7C[10];
 extern u8             D_801F4DA4[548];
-extern u16            D_801F51BC[11][16];
-extern u8             D_801F531C[16];
-extern u8             D_801F531D[]; /* the record-selector byte at +1 */
-extern u8             D_801F532C[]; /* the "Manillo" text at +0x10 */
+extern u16            g_AreaWyndiaWorldMapSpots[11][16];
+extern u8             g_AreaWyndiaWorldMapSpotSelectors[16];
+extern u8             D_801F531D[];                      /* the record-selector byte at +1 */
+extern u8             g_AreaWyndiaWorldMapManilloName[]; /* the "Manillo" text at +0x10 */
 /* The spawn step handler table indexed by the record's step byte. */
 /* D_801F5338 */
 extern Callback       g_AreaCellCodeStepHandlers[];
-extern Callback       D_801F534C[];
-extern Callback       D_801F5354[];
-extern Callback       D_801F5364[];
-extern u8             D_801F5374[88];
-extern WorldMapMarker D_801F53CC[6];
+extern Callback       g_AreaWyndiaWorldMapScreenModeHandlers[];
+extern Callback       g_AreaWyndiaWorldMapStepHandlers[];
+extern Callback       g_AreaWyndiaWorldMapSubStepHandlers[];
+extern u8             g_AreaWyndiaWorldMapHUDSpriteCells[88];
+extern WorldMapMarker g_AreaWyndiaWorldMapHUDMarkers[6];
 /* D_801F53E4 */
 extern Callback       g_AreaModeHandlers[];
 
@@ -40,8 +40,8 @@ extern Callback       g_AreaModeHandlers[];
 /* D_801F53F0 */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
 /* D_801F5400 */
-extern Callback D_801F5408[];
-#define AREA_HUD_MASK_TABLE D_801F53CC
+extern Callback g_AreaWyndiaWorldMapCloudModeHandlers[];
+#define AREA_HUD_MASK_TABLE g_AreaWyndiaWorldMapHUDMarkers
 
 /* func_801F40C4 */
 void Area_DrawHUDValue(s16 x, s16 y);

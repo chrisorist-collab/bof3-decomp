@@ -3,6 +3,7 @@ g_ScratchPadScreen = { addr = 0x1F800034, type = "u16", size = 0x8, alias = true
 D_80104001 = { addr = 0x80104001, type = "u8", size = 0x1, alias = true, source = "the map bundle height byte, g_AreaMapBundle+0x1" }
 D_80104002 = { addr = 0x80104002, type = "u16", size = 0x2, alias = true, source = "the map bundle cell-grid offset halfword, g_AreaMapBundle+0x2" }
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
+g_AreaMyriaStationTileCodeTables = { addr = 0x801F2C04, type = "u8", size = 0x10, source = "Tile code tables copied by Area_MyriaStationSetTileCodes." }
 jtbl_801F2C14 = { addr = 0x801F2C14, type = "Callback", size = 0x34, source = "The switch table of func_801F4C84: 13 jump targets of its jr dispatch." }
 Area_RunStep = { addr = 0x801F2C48, type = "func", source = "dispatch table indexed by the actor header.step" }
 Area_MyriaStationTilesStart = { addr = 0x801F2C8C, type = "func", source = "Clears the timer and skips to step 5 when story flag 0x80 is set; port routine as evidence" }
@@ -47,12 +48,24 @@ Area_MyriaStationSpawnEffect9DSlot1 = { addr = 0x801F4BB0, type = "func", source
 Area_AfterSamplesEvent = { addr = 0x801F4C84, type = "func", source = "event tail that sets the party up and runs the scene by script var" }
 Area_MyriaStationArriveHook = { addr = 0x801F4DF8, type = "func", source = "starts the event when arriving on one of the two entry rows" }
 Area_MyriaStationInit = { addr = 0x801F4E90, type = "func", source = "resumes the event at step 10 when flag 88 is set" }
+g_AreaMyriaStationTileStepHandlers = { addr = 0x801F4ED4, type = "Callback", size = 0x18, source = "Step handlers dispatched by Area_RunStep." }
+g_AreaMyriaStationTileCycleY = { addr = 0x801F4EEC, type = "u8", size = 0x8, source = "Source VRAM Y coordinates read by AREA_CYCLE_FRAME." }
+g_AreaMyriaStationDoorStepHandlers = { addr = 0x801F4EF4, type = "Callback", size = 0x20, source = "Step handlers dispatched by Area_MyriaStationDoorUpdate." }
+g_AreaMyriaStationDoorParts = { addr = 0x801F4F14, type = "AreaPart", size = 0x3D4, source = "Door quad parts read by Area_MyriaStationDoorDrawPart." }
 D_801F4F15 = { addr = 0x801F4F15, type = "u8", size = 0x3D4, alias = true, source = "D_801F4ED4+0x41: the per-cell rows a part draw walks, tile x and y then four corner triples, 20 bytes each." }
 D_801F4F16 = { addr = 0x801F4F16, type = "u8", size = 0x3D4, alias = true, source = "D_801F4ED4+0x42: the corner x offsets of each per-cell row, a value shifted left 6 into the vertex." }
 D_801F4F17 = { addr = 0x801F4F17, type = "u8", size = 0x3D4, alias = true, source = "D_801F4ED4+0x43: the corner y offsets of each per-cell row, a value shifted left 6 into the vertex." }
 D_801F4F18 = { addr = 0x801F4F18, type = "u8", size = 0x3D4, alias = true, source = "D_801F4ED4+0x44: the corner depth offsets of each per-cell row, a value shifted left 6 out of the vertex." }
 D_801F4F24 = { addr = 0x801F4F24, type = "u8", size = 0x10, alias = true, source = "D_801F4ED4+0x50: the part word each per-cell row carries; Area_ApplyTileToQuad takes it with the primitive." }
-D_801F52E8 = { addr = 0x801F52E8, type = "RangeU8", size = 0x8, alias = true, source = "D_801F4ED4+0x414: the first and end cell each part covers." }
+g_AreaMyriaStationDoorPartRanges = { addr = 0x801F52E8, type = "RangeU8", size = 0x8, source = "Part index ranges read by Area_MyriaStationDoorDrawPart." }
 D_801F52E9 = { addr = 0x801F52E9, type = "u8", alias = true, source = "D_801F4ED4+0x415: the cell after the last one each part covers, a pair with D_801F52E8." }
+g_AreaMyriaStationPanelStepHandlers = { addr = 0x801F52F0, type = "Callback", size = 0x14, source = "Step handlers dispatched by Area_MyriaStationPanelUpdate." }
+g_AreaMyriaStationPanelCells = { addr = 0x801F5304, type = "Cell2", size = 0x4, source = "Panel (x, y) cells read by Area_MyriaStationPanelPlace." }
+g_AreaMyriaStationPanelFlags = { addr = 0x801F5308, type = "u8", size = 0x4, source = "Panel scene event flag IDs read by Area_MyriaStationPanelPlace." }
 g_AreaMyriaStationPanelShifts = { addr = 0x801F530C, type = "u8", size = 0x4, source = "The x shift of each half of the station panel per unit of its open amount: Area_MyriaStationPanelDraw reads the entry of the half it draws as a signed byte and moves the half by screen_y times it. Read as data, never dispatched." }
+g_AreaMyriaStationPanelOffsets = { addr = 0x801F5310, type = "Vec3S16", size = 0x48, source = "Panel corner vertex offsets read by Area_MyriaStationPanelDraw." }
+g_AreaMyriaStationPanelTiles = { addr = 0x801F5358, type = "u32", size = 0x30, source = "Panel tile/palette words passed to Area_ApplyTileToQuad." }
+g_AreaMyriaStationGateStepHandlers = { addr = 0x801F5388, type = "Callback", size = 0x14, source = "Step handlers dispatched by Area_MyriaStationGateUpdate." }
+g_AreaMyriaStationGateShifts = { addr = 0x801F539C, type = "u8", size = 0x4, source = "Gate leaf slide signs read by Area_Update." }
+g_AreaMyriaStationDefRows = { addr = 0x801F5894, type = "AreaDefRow", size = 0x8, source = "g_AreaLoad.def_rows for Myria Station." }
 g_PartyMemberMessages = { addr = 0x801F5914, type = "PartyMemberMessages", size = 0x18, source = "Tag and message id pairs of the party member talk: UI_MessageShowParty matches each tags[i] against byte 0 of a party member row and starts messages[i] with UI_MessageStartArea." }

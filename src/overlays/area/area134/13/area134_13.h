@@ -14,15 +14,15 @@
 
 /* The game-overlay state bytes the area request paths write. */
 
-extern u8       D_801F5724[];
+extern u8       g_AreaBlackShipAmmoniteChaserRolls[];
 /* The state handler tables the dispatchers index. */
 /* D_801F5744 */
 extern Callback g_AreaModeHandlers[];
-extern Callback D_801F57A4[];
-extern s32      D_801F5818;
-extern Callback D_801F581C[];
-extern Callback D_801F5828[];
-extern Callback D_801F5838[];
+extern Callback g_AreaBlackShipAmmoniteRow1ModeHandlers[];
+extern s32      g_AreaBlackShipAmmoniteQuadEmitterCount;
+extern Callback g_AreaBlackShipAmmoniteQuadEmitterModeHandlers[];
+extern Callback g_AreaBlackShipAmmoniteRingModeHandlers[];
+extern Callback g_AreaBlackShipAmmoniteSpinModeHandlers[];
 extern s32      D_801F5848[];
 extern s32      D_801F5858[];
 
@@ -84,16 +84,16 @@ static inline void Area_EnterMode1(void) {
 /* Claims an actor slot of the given type for party member `member`, at its screen position, and stores the
  * claimed slot in the task's byte 0x0B unless none is free. A statement macro: the member declares u8* work,
  * u8 index, s16 y, s16 x, u8 selection and s32 result. */
-#define AREA_CLAIM_MEMBER_SLOT(member, type)                         \
-    *(void**)&g_Self = &g_Game.members[member];                      \
-    index            = g_PartyFieldOrder[member];                    \
-    y                = g_Game.members[member].screen_y.signed_value; \
-    x                = g_Game.members[member].screen_x.signed_value; \
-    selection        = D_801F5724[0x144u + index];                   \
-    result           = Actor_ClaimSlot(type, 0, selection, x, y);    \
-    if ((u8)result != 0xFF) {                                        \
-        work      = SELF(u8);                                        \
-        work[0xB] = result;                                          \
+#define AREA_CLAIM_MEMBER_SLOT(member, type)                               \
+    *(void**)&g_Self = &g_Game.members[member];                            \
+    index            = g_PartyFieldOrder[member];                          \
+    y                = g_Game.members[member].screen_y.signed_value;       \
+    x                = g_Game.members[member].screen_x.signed_value;       \
+    selection        = g_AreaBlackShipAmmoniteChaserRolls[0x144u + index]; \
+    result           = Actor_ClaimSlot(type, 0, selection, x, y);          \
+    if ((u8)result != 0xFF) {                                              \
+        work      = SELF(u8);                                              \
+        work[0xB] = result;                                                \
     }
 
 /* Counts the work byte 0x09 down and takes the given mode when it reaches zero.

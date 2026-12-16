@@ -6,7 +6,7 @@ static void Area_FactoryEntranceDrawGate(void);
 
 /* func_801F2C1C */
 MATCH static void Area_FactoryEntranceGateUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4624, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaHiddenFactoryEntranceGateStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F2C60 */
@@ -117,7 +117,7 @@ MATCH static void Area_FactoryEntranceDrawGate(void) {
 
 /* func_801F33B4 */
 MATCH static void Area_FactoryEntrancePanelUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F4644, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaHiddenFactoryEntrancePanelStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F33F8 */
@@ -340,14 +340,17 @@ MATCH s32 Area_ToggleTriggerSwitch(s32 x, s32 y) {
     AREA_TOGGLE_TRIGGER_SWITCH(x, y, D_801F55F0, D_801F55F1, D_801F55F2, D_801F55F3);
 }
 
-Callback D_801F4624[6] = {Area_FactoryEntranceGateStart,    Area_FactoryEntranceGateWait,
-                          Area_FactoryEntranceGateSlideOut, Area_FactoryEntranceGateOpen,
-                          Area_FactoryEntranceGateRaise,    Area_FactoryEntranceGateClosed};
+/* D_801F4624 */
+Callback g_AreaHiddenFactoryEntranceGateStepHandlers[6] = {
+    Area_FactoryEntranceGateStart, Area_FactoryEntranceGateWait,  Area_FactoryEntranceGateSlideOut,
+    Area_FactoryEntranceGateOpen,  Area_FactoryEntranceGateRaise, Area_FactoryEntranceGateClosed};
 
 u8 D_801F463C[8] = {0, 12, 13, 15, 12, 13, 15, 17};
 
-Callback D_801F4644[5] = {Area_FactoryEntrancePanelStart, Area_FactoryEntrancePanelShown, Area_FactoryEntrancePanelFall,
-                          Area_FactoryEntrancePanelHidden, Area_FactoryEntrancePanelRise};
+/* D_801F4644 */
+Callback g_AreaHiddenFactoryEntrancePanelStepHandlers[5] = {
+    Area_FactoryEntrancePanelStart, Area_FactoryEntrancePanelShown, Area_FactoryEntrancePanelFall,
+    Area_FactoryEntrancePanelHidden, Area_FactoryEntrancePanelRise};
 
 u8 D_801F4658[44] = {84, 46, 84, 43, 81, 48, 81, 41, 0, 0, 40, 0, 40, 48, 28, 38, 38, 0,  0,  0, 0, 0,
                      40, 0,  38, 38, 18, 38, 38, 0,  0, 0, 0,  0, 40, 0,  38, 38, 18, 38, 38, 0, 0, 0};
