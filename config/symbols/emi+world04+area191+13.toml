@@ -28,5 +28,13 @@ Area_DesertCampSpawnParty = { addr = 0x801F39AC, type = "func", source = "AREA_D
 Area_DesertCampHealAndSyncParty = { addr = 0x801F3AB0, type = "func", source = "Restores HP, AP, and status for all recruited characters and syncs active field party slots." }
 Area_DesertCampAdvanceDayOnFlag = { addr = 0x801F3BE0, type = "func", source = "When scene event flag 119 is set, resets camp counters, increments day counter D_80144F56, sets flags_01 bit 0, and clears actor." }
 g_AreaDesertCampTintModeHandlers = { addr = 0x801F3C54, type = "Callback", size = 0x10, source = "routine table dispatched by Area_DesertCampTintUpdate (Mode byte)" }
+g_AreaDesertCampFirstAnswerArgs = { addr = 0x801F41D0, type = "ScriptSelectorSpec", size = 0xC, source = "Script selector pairs indexed by Area_AnswerPickRecordPair in Desert Camp 1." }
 g_AreaDesertCampPulseStepHandlers = { addr = 0x801F41DC, type = "Callback", size = 0xC, source = "Pulse step handlers dispatched by vars[1] in Area_RunSubStep." }
+g_AreaDesertCampFirstTalkMessages = { addr = 0x801F41E8, type = "u8", size = 0x2D, source = "Primary camp talk message ids in Desert Camp 1." }
+g_AreaDesertCampFirstAltTalkMessages = { addr = 0x801F4218, type = "u8", size = 0x2D, source = "Alternate camp talk message ids in Desert Camp 1." }
+g_AreaDesertCampFirstTalkCharIds = { addr = 0x801F4248, type = "u8", size = 0x5, source = "Character ids matching talk rows in Desert Camp 1." }
+g_AreaDesertCampFirstDayOffsets = { addr = 0x801F4250, type = "u8", size = 0xD, source = "Day offsets into Desert Camp 1 talk message rows." }
+g_AreaDesertCampFirstIndexedMessages = { addr = 0x801F4260, type = "u8", size = 0x2D, source = "Indexed camp message ids in Desert Camp 1." }
+g_AreaDesertCampFirstIndexedRowOffsets = { addr = 0x801F4290, type = "u8", size = 0xD, source = "Row offsets into Desert Camp 1 indexed messages." }
+g_AreaDesertCampFirstActorSpawns = { addr = 0x801F42A0, type = "u8", size = 0x138, source = "Three 104-byte camp party actor spawn sets in Desert Camp 1." }
 g_AreaDesertCampSpawnRows = { addr = 0x801F43D8, type = "u8*", size = 0xC, source = "Party spawn row pointers passed to AREA_DESERT_CAMP_SPAWN_BODY in Desert Camp 1." }

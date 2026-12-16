@@ -423,14 +423,20 @@ bool Game_WorldMapRequest(void);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));                                            \
     return 1
 
-#define AREA_ANSWER_PICK_RECORD_PAIR(t0, t1)                            \
+#define AREA_ANSWER_PICK_EXPR(first_expr, second_expr)                  \
     Actor* record;                                                      \
     record = g_ScriptActor;                                             \
     MESSAGE_REQUEST_CLEAR();                                            \
-    record->args[0] = (t0)[g_UIMessageChoice * 2];                      \
+    record->args[0] = (first_expr);                                     \
     /* FAKE: retail reloads the selection byte after the 0x18 store. */ \
     FAKE_BARRIER();                                                     \
-    record->args[1] = (t1)[g_UIMessageChoice * 2]
+    record->args[1] = (second_expr)
+
+#define AREA_ANSWER_PICK_RECORD_PAIR(t0, t1)                                        \
+    AREA_ANSWER_PICK_EXPR((t0)[g_UIMessageChoice * 2], (t1)[g_UIMessageChoice * 2])
+
+#define AREA_ANSWER_PICK_SPEC(table)                                                               \
+    AREA_ANSWER_PICK_EXPR((table)[g_UIMessageChoice].script_id, (table)[g_UIMessageChoice].mirror)
 
 #define AREA_ANSWER_INN_OR_PICK_PAIR(t0, t1)                            \
     Actor* record;                                                      \

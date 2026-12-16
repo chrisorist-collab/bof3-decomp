@@ -6,7 +6,26 @@
 
 #include "overlays/area/worlds/world02.h"
 
-extern u8 D_801F3E90[];
+enum {
+    AREA106_RING_HEIGHT_COUNT  = 28,
+    AREA106_WATER_DEPTH_COUNT  = 28,
+    AREA106_WATER_HEIGHT_COUNT = 16,
+    AREA106_TILE_COUNT         = 4,
+    AREA106_CORNER_COUNT       = 4,
+    AREA106_TILE_ORDER_COUNT   = 8,
+    AREA106_WATER_ROW_COUNT    = 3,
+    AREA106_WATER_COORD_COUNT  = 3,
+    AREA106_EXIT_BYTES         = 144,
+    AREA106_SETUP_BYTES        = 88,
+    AREA106_SCRIPT_BYTES       = 144
+};
+
+/* D_801F3E90 */
+extern u8 g_AreaTidalCavesInnerRingHeights[AREA106_RING_HEIGHT_COUNT];
+/* D_801F3EBC */
+extern u8 g_AreaTidalCavesInnerWaterDepths[AREA106_WATER_DEPTH_COUNT];
+/* D_801F3ED8 */
+extern u8 g_AreaTidalCavesInnerWaterHeights[AREA106_WATER_HEIGHT_COUNT];
 
 /* The cell the scene-flag pair selects. */
 extern Cell2 g_AreaTidalCavesInnerFlagCells[];
@@ -24,13 +43,18 @@ typedef struct Area106Corner {
 
 ASSERT_SIZE(Area106Corner, 0x3);
 
-extern Area106Corner D_801F3EE8[][4];
-extern u8            D_801F3F18[];
-extern u32           D_801F3F20[];
-extern s8            D_801F3F30[];
+/* D_801F3EE8 */
+extern Area106Corner g_AreaTidalCavesInnerRingCorners[AREA106_TILE_COUNT][AREA106_CORNER_COUNT];
+/* D_801F3F18 */
+extern u8            g_AreaTidalCavesInnerTileOrder[AREA106_TILE_ORDER_COUNT];
+/* D_801F3F20 */
+extern u32           g_AreaTidalCavesInnerTileWords[AREA106_TILE_COUNT];
+/* D_801F3F30 */
+extern s8            g_AreaTidalCavesInnerTileDepthScales[AREA106_TILE_COUNT];
 
 /* The quad corner rows: four corners of x, y and depth bytes each. */
-extern u8 D_801F3F34[][4][3];
+/* D_801F3F34 */
+extern u8 g_AreaTidalCavesInnerWaterCorners[AREA106_WATER_ROW_COUNT][AREA106_CORNER_COUNT][AREA106_WATER_COORD_COUNT];
 
 /* The quad part word: the tag in the high half, the tile in the low half. */
 #define AREA106_QUAD_PART_WORD ((0xBB00u << 16) | 0x9120u)

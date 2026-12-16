@@ -115,14 +115,14 @@ MATCH void Area_DesertMapDrawCells(void) {
         row_offset += sizeof(g_AreaCellPacketLists[0]);
     } while (row < AREA_CELL_GRID_ROWS);
 
-    angle                        = (g_AreaCameraAngle.vz + 0x100) >> 9;
-    orientation                  = angle & 7;
-    side                         = (angle & 1) ^ 1;
-    facing                       = orientation * 6;
-    sx                           = (s8)D_801F6108[facing] - (((((u32)g_AreaCameraX >> 8) + 0x80) & BYTE_MASK) - 0x100);
+    angle       = (g_AreaCameraAngle.vz + 0x100) >> 9;
+    orientation = angle & 7;
+    side        = (angle & 1) ^ 1;
+    facing      = orientation * 6;
+    sx          = g_AreaDesertMapScanRows[facing] - (((((u32)g_AreaCameraX >> 8) + 0x80) & BYTE_MASK) - 0x100);
     g_ScratchPad.cells.halves[0] = sx;
     g_AreaTileOriginX            = sx;
-    sy = (s8)D_801F6108[facing + 3] - (((((u32)g_AreaCameraY >> 8) + 0x80) & BYTE_MASK) - 0x100);
+    sy = g_AreaDesertMapScanRows[facing + 3] - (((((u32)g_AreaCameraY >> 8) + 0x80) & BYTE_MASK) - 0x100);
     g_ScratchPad.cells.words[1]  = AREA_CELL_GRID_ROWS - side * 12;
     g_ScratchPad.cells.words[2]  = side * 12 + AREA_CELL_GRID_COLS;
     g_AreaCellPrimFreeIndex      = 0;
@@ -135,11 +135,12 @@ MATCH void Area_DesertMapDrawCells(void) {
                 continue;
             }
             index = orientation * 6;
-            x = g_ScratchPad.cells.halves[0] + col * (s8)D_801F6108[index + 1] + row * (s8)D_801F6108[index + 2] / 2;
-            y = g_ScratchPad.cells.halves[1] + col * (s8)D_801F6108[index + 4] +
-                (row + 1) * (s8)D_801F6108[index + 5] / 2;
+            x     = g_ScratchPad.cells.halves[0] + col * g_AreaDesertMapScanRows[index + 1] +
+                    row * g_AreaDesertMapScanRows[index + 2] / 2;
+            y     = g_ScratchPad.cells.halves[1] + col * g_AreaDesertMapScanRows[index + 4] +
+                    (row + 1) * g_AreaDesertMapScanRows[index + 5] / 2;
 
-            block                     = D_801F6138[(y & 0xF0) | ((x & 0xF0) >> 4)];
+            block                     = g_AreaDesertMapBlockGrid[(y & 0xF0) | ((x & 0xF0) >> 4)];
             g_ScratchPadVectors[0].vx = (x << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
             g_ScratchPadVectors[0].vy = (y << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
             cell_index                = ((block & 0xF0) | (y & 0xF)) * 0x60 + (((block & 0xF) << 4) | (x & 0xF));
@@ -370,7 +371,8 @@ MATCH static void Area_DesertMapSkyDraw(void) {
         g_ScratchPadVectors[0].vx = 0x80 - phase * 12;
         g_ScratchPadVectors[0].vy = g_ScratchPadVectors[0].vz = 0x80 - shade * 8;
         g_ScratchPadVectors[1].vx = g_ScratchPadVectors[1].vy = g_ScratchPadVectors[1].vz = shade * 8;
-        Area_PaletteApplyTint(0, 6, D_801F6254[shade][0], D_801F6254[shade][1], D_801F6254[shade][2]);
+        Area_PaletteApplyTint(0, 6, g_AreaDesertMapSkyTints[shade][0], g_AreaDesertMapSkyTints[shade][1],
+                              g_AreaDesertMapSkyTints[shade][2]);
     }
 
     for (j = 0; j < 2; j++) {
@@ -401,9 +403,10 @@ MATCH static void Area_DesertMapSkyDraw(void) {
             quad = &first[i];
             SetPolyG4(quad);
             PSX_SET_SEMI_TRANSPARENT(quad);
-            setXY4(quad, DECOMP_WS_LEFT_IF(i == 0, D_801F6240[i]), 0x5A, DECOMP_WS_RIGHT_IF(i == 3, D_801F6240[i + 1]),
-                   0x5A, DECOMP_WS_LEFT_IF(i == 0, D_801F6240[i]), D_801F624C[i],
-                   DECOMP_WS_RIGHT_IF(i == 3, D_801F6240[i + 1]), D_801F624C[i + 1]);
+            setXY4(quad, DECOMP_WS_LEFT_IF(i == 0, g_AreaDesertMapSkyEdgesX[i]), 0x5A,
+                   DECOMP_WS_RIGHT_IF(i == 3, g_AreaDesertMapSkyEdgesX[i + 1]), 0x5A,
+                   DECOMP_WS_LEFT_IF(i == 0, g_AreaDesertMapSkyEdgesX[i]), g_AreaDesertMapSkyEdgesY[i],
+                   DECOMP_WS_RIGHT_IF(i == 3, g_AreaDesertMapSkyEdgesX[i + 1]), g_AreaDesertMapSkyEdgesY[i + 1]);
             setRGB0(quad, g_ScratchPadVectors[j].vx, g_ScratchPadVectors[j].vy, g_ScratchPadVectors[j].vz);
             setRGB1(quad, g_ScratchPadVectors[j].vx, g_ScratchPadVectors[j].vy, g_ScratchPadVectors[j].vz);
             setRGB2(quad, 0, 0, 0);
@@ -582,7 +585,7 @@ MATCH static s16 Area_DesertMapSampleHeight(s32 x, s32 y) {
     cell_x      = COORD_INT(x_pos);
     y_pos.fixed = y + COORD_HALF;
     cell_y      = COORD_INT(y_pos);
-    block       = D_801F6138[(cell_y & 0xF0) | ((cell_x & 0xF0) >> 4)];
+    block       = g_AreaDesertMapBlockGrid[(cell_y & 0xF0) | ((cell_x & 0xF0) >> 4)];
     row         = cell_y & 0xF;
     col         = cell_x & 0xF;
     cell_index  = ((block & 0xF0) | row) * 0x60 + ((block & 0xF) << 4 | col);
@@ -607,11 +610,11 @@ MATCH static void Area_DesertMapSkyDrawTwinkle(TILE_1* source) {
     TILE_1* tile;
     s32     i;
 
-    for (i = 0; i < 8; i += 2) {
+    for (i = 0; i < AREA189_TWINKLE_COUNT; i++) {
         tile = GFX_CURSOR(TILE_1);
         SetTile1(tile);
         PSX_SET_SEMI_TRANSPARENT(tile);
-        setXY0(tile, source->x0 + D_801F6284[i], source->y0 + D_801F6285[i]);
+        setXY0(tile, source->x0 + g_AreaDesertMapTwinkleOffsets[i].x, source->y0 + g_AreaDesertMapTwinkleOffsets[i].y);
         setRGB0(tile, source->r0 >> 2, source->g0 >> 2, source->b0 >> 2);
         Area_ReservePrimBytes(sizeof(TILE_1));
     }

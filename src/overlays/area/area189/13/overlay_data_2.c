@@ -1,17 +1,50 @@
 #include "area189_13.h"
 
-u16      D_801F6240[48] ALIGNED(4)   = {0x0000, 0x003C, 0x00A0, 0x0104, 0x0140, 0x0000, 0x696E, 0x6966, 0x006E, 0x0000,
-                                        0xFF00, 0x0000, 0xFFFF, 0xFE00, 0x00FF, 0xFEFE, 0xFEFF, 0xFFFE, 0xFEFE, 0xFEFE,
-                                        0xFEFE, 0xFEFE, 0xFEFD, 0xFDFE, 0xFEFE, 0xFEFC, 0xFCFF, 0xFFFE, 0xFEFB, 0xFBFF,
-                                        0xFFFE, 0xFEFA, 0xFAFF, 0x00FE, 0xFFFF, 0x01FF, 0xFF01, 0x0101, 0x0809, 0x0017,
-                                        0x4A00, 0x4180, 0x0100, 0x0007, 0x18E0, 0x0000, 0x0000, 0xFF44};
+/* D_801F6240 */
+u16 g_AreaDesertMapSkyEdgesX[AREA189_SKY_EDGE_COUNT] ALIGNED(4)                        = {0, 60, 160, 260, 320};
+/* D_801F624C */
+u8  g_AreaDesertMapSkyEdgesY[AREA189_SKY_EDGE_COUNT] ALIGNED(4)                        = {110, 105, 102, 105, 110};
+/* D_801F6254 */
+s8  g_AreaDesertMapSkyTints[AREA189_SKY_TINT_COUNT][AREA189_SKY_TINT_CHANS] ALIGNED(4) = {
+    {0,  -1, 0 },
+    {0,  -1, -1},
+    {0,  -2, -1},
+    {0,  -2, -2},
+    {-1, -2, -2},
+    {-1, -2, -2},
+    {-2, -2, -2},
+    {-2, -2, -2},
+    {-3, -2, -2},
+    {-3, -2, -2},
+    {-4, -2, -1},
+    {-4, -2, -1},
+    {-5, -2, -1},
+    {-5, -2, -1},
+    {-6, -2, -1},
+    {-6, -2, 0 },
+};
+/* D_801F6284 */
+Step2 g_AreaDesertMapTwinkleOffsets[AREA189_TWINKLE_COUNT] ALIGNED(4) = {
+    {-1, -1},
+    {-1, 1 },
+    {1,  -1},
+    {1,  1 }
+};
+/* D_801F628C */
+static u8 s_AreaDesertMapExits[AREA189_EXIT_BYTES] ALIGNED(4) = {
+    0x09, 0x08, 0x17, 0x00, 0x00, 0x4A, 0x80, 0x41, 0x00, 0x01, 0x07, 0x00,
+};
+/* D_801F6298 */
+static u8 s_AreaDesertMapSetupStream[AREA189_SETUP_BYTES] ALIGNED(4) = {
+    0xE0, 0x18, 0x00, 0x00, 0x00, 0x00, 0x44, 0xFF,
+};
 /* D_801F62A0 */
 void*    g_AreaScripts[1] ALIGNED(4) = {(void*)g_AreaScripts};
 /* D_801F62A4 */
 Callback g_AreaSteps[2] ALIGNED(4)   = {(Callback)Area_StartEvent32, (Callback)Area_StartEvent32Step1};
 /* D_801F62AC */
 AreaLoad g_AreaLoad                  = {
-    D_801F6285 + 0x13,
+    s_AreaDesertMapSetupStream,
     NULL,
     g_AreaSteps,
     NULL,
@@ -19,7 +52,7 @@ AreaLoad g_AreaLoad                  = {
     NULL,
     NULL,
     NULL,
-    D_801F6285 + 0x7,
+    s_AreaDesertMapExits,
     NULL,
     NULL,
     NULL,

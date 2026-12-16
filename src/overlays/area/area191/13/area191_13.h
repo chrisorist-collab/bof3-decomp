@@ -6,38 +6,51 @@
 
 #include "overlays/area/worlds/world04.h"
 
-/* The scenario state byte and its flag word. */
+#define CAMP_MESSAGE_CHARACTER_COUNT 5
 
-/* The game-overlay state bytes the request paths write. */
-/* The scratchpad work row. */
-/* The state dispatch table in the trailing payload. */
+enum {
+    AREA191_ANSWER_COUNT     = 6,
+    AREA191_TALK_MSG_BYTES   = 45,
+    AREA191_DAY_OFFSET_COUNT = 13,
+    AREA191_SPAWN_SET_COUNT  = 3,
+    AREA191_SPAWN_SET_BYTES  = 104
+};
+
 /* D_801F3C54 */
-extern Callback g_AreaDesertCampTintModeHandlers[];
-/* The selection record and its two step tables. */
-extern u8       D_801F41D0[];
-extern u8       D_801F41D1[];
-extern Callback g_AreaDesertCampPulseStepHandlers[];
+extern Callback           g_AreaDesertCampTintModeHandlers[];
+/* D_801F41D0 */
+extern ScriptSelectorSpec g_AreaDesertCampFirstAnswerArgs[AREA191_ANSWER_COUNT];
+/* D_801F41DC */
+extern Callback           g_AreaDesertCampPulseStepHandlers[];
+/* D_801F41E8 */
+extern u8                 g_AreaDesertCampFirstTalkMessages[AREA191_TALK_MSG_BYTES];
+/* D_801F4218 */
+extern u8                 g_AreaDesertCampFirstAltTalkMessages[AREA191_TALK_MSG_BYTES];
+/* D_801F4248 */
+extern u8                 g_AreaDesertCampFirstTalkCharIds[CAMP_MESSAGE_CHARACTER_COUNT];
+/* D_801F4250 */
+extern u8                 g_AreaDesertCampFirstDayOffsets[AREA191_DAY_OFFSET_COUNT];
+/* D_801F4260 */
+extern u8                 g_AreaDesertCampFirstIndexedMessages[AREA191_TALK_MSG_BYTES];
+/* D_801F4290 */
+extern u8                 g_AreaDesertCampFirstIndexedRowOffsets[AREA191_DAY_OFFSET_COUNT];
+/* D_801F42A0 */
+extern u8                 g_AreaDesertCampFirstActorSpawns[AREA191_SPAWN_SET_COUNT][AREA191_SPAWN_SET_BYTES];
 
 /* Area_CampTalkMessage: the table of character ids has five entries; each message table
  * holds a row of nine entries per character, one per area column 0 to 8. */
-#define CAMP_MESSAGE_CHARACTER_COUNT 5
-#define CAMP_MESSAGE_ROW_SIZE        9
-#define CAMP_MESSAGE_AREA_LAST       (CAMP_MESSAGE_ROW_SIZE - 1)
-extern u8 D_801F41E8[];
-extern u8 D_801F4218[];
+#define CAMP_MESSAGE_ROW_SIZE  9
+#define CAMP_MESSAGE_AREA_LAST (CAMP_MESSAGE_ROW_SIZE - 1)
 
 /* The five character ids, the per-area row offsets and the two result rows
  * Area_CampTalkMessage picks between. */
-extern u8 D_801F4248[];
-extern u8 D_801F4250[];
 
 /* The area counter and the area flag store the selection pass reads. */
 
-extern u8  D_801F4260[];
 /* The neighbour tables the cell lookup reads. */
-extern u8  D_801F4290[];
 /* The spawn-row table the selection pass walks, one row set per mode. */
-extern u8* g_AreaDesertCampSpawnRows[];
+/* D_801F43D8 */
+extern u8* g_AreaDesertCampSpawnRows[AREA191_SPAWN_SET_COUNT];
 
 /* The published field work row and the state byte the reset writes. */
 

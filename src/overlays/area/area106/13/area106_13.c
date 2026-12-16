@@ -33,7 +33,8 @@ MATCH void Area_TidalCavesInnerRingWait(void) {
 
 /* func_801F2D0C */
 MATCH void Area_TidalCavesInnerRingTurn(void) {
-    Area_TidalCavesInnerDrawRingQuads(SELF(Actor)->timer >= 12, D_801F3E90[SELF(Actor)->timer] << 4);
+    Area_TidalCavesInnerDrawRingQuads(SELF(Actor)->timer >= 12,
+                                      g_AreaTidalCavesInnerRingHeights[SELF(Actor)->timer] << 4);
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 16U) {
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 79) != 0) {
@@ -49,7 +50,7 @@ MATCH void Area_TidalCavesInnerRingTurn(void) {
 /* func_801F2DDC */
 MATCH void Area_TidalCavesInnerRingHold(void) {
     if (SELF(Actor)->timer != 0) {
-        Area_TidalCavesInnerDrawRingQuads(1, D_801F3E90[SELF(Actor)->timer] << 4);
+        Area_TidalCavesInnerDrawRingQuads(1, g_AreaTidalCavesInnerRingHeights[SELF(Actor)->timer] << 4);
         SELF(Actor)->timer += 1;
     }
     if (SELF(Actor)->timer == 23) {
@@ -59,8 +60,8 @@ MATCH void Area_TidalCavesInnerRingHold(void) {
     }
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x4F) != 0) {
         if (SELF(Actor)->counter < 0x19) {
-            Area_TidalCavesInnerDrawWaterQuads(D_801F3E90[0x2C + SELF(Actor)->counter] << 2,
-                                               D_801F3E90[0x48 + (SELF(Actor)->counter >> 1)]);
+            Area_TidalCavesInnerDrawWaterQuads(g_AreaTidalCavesInnerWaterDepths[SELF(Actor)->counter] << 2,
+                                               g_AreaTidalCavesInnerWaterHeights[SELF(Actor)->counter >> 1]);
         }
         Area_TidalCavesInnerDrawRippleRings(SELF(Actor)->counter);
     }
@@ -107,7 +108,7 @@ MATCH static void Area_TidalCavesInnerDrawRingQuads(s32 index, s32 height) {
     RotMatrix(&rot, &matrix);
     MulMatrix2(&g_CameraMatrix, &matrix);
     SetRotMatrix(&matrix);
-    tile_ids = D_801F3F18;
+    tile_ids = g_AreaTidalCavesInnerTileOrder;
     SetTransMatrix(&matrix);
 
     tile_offset = index * 4;
@@ -122,9 +123,9 @@ next_tile:
             SetShadeTex(prim, 0);
         } while (0);
         for (vertex = 0; vertex < 4; vertex++) {
-            g_ScratchPadVectors[vertex].vx = D_801F3EE8[*tile][vertex].x << 7;
-            g_ScratchPadVectors[vertex].vy = D_801F3EE8[*tile][vertex].y << 7;
-            g_ScratchPadVectors[vertex].vz = -D_801F3EE8[*tile][vertex].depth << 7;
+            g_ScratchPadVectors[vertex].vx = g_AreaTidalCavesInnerRingCorners[*tile][vertex].x << 7;
+            g_ScratchPadVectors[vertex].vy = g_AreaTidalCavesInnerRingCorners[*tile][vertex].y << 7;
+            g_ScratchPadVectors[vertex].vz = -g_AreaTidalCavesInnerRingCorners[*tile][vertex].depth << 7;
         }
         corner = g_ScratchPadVectors;
         xy0    = &prim->x0;
@@ -132,8 +133,10 @@ next_tile:
         xy2    = &prim->x2;
         xy3    = &prim->x3;
         RotTransPers4(corner, &corner[1], &corner[2], &corner[3], xy0, xy1, xy2, xy3, &depth, &flag);
-        Area_ApplyTileToQuad(D_801F3F20[*tile] + (((height * D_801F3F30[*tile]) << 8) & AREA106_TILE_WORD_MASK), prim,
-                             1);
+        Area_ApplyTileToQuad(
+            g_AreaTidalCavesInnerTileWords[*tile] +
+                (((height * g_AreaTidalCavesInnerTileDepthScales[*tile]) << 8) & AREA106_TILE_WORD_MASK),
+            prim, 1);
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(POLY_FT4));
     }
     if ((sptr)++tile < (sptr)(first_tile + 4)) {
@@ -166,9 +169,9 @@ MATCH static void Area_TidalCavesInnerDrawWaterQuads(s32 depth, s32 height) {
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
         for (j = 0; j < 4; j++) {
-            g_ScratchPadVectors[j].vx = x_base + (D_801F3F34[i][j][0] << 7);
-            g_ScratchPadVectors[j].vy = y_base + (D_801F3F34[i][j][1] << 7);
-            g_ScratchPadVectors[j].vz = z_base - D_801F3F34[i][j][2] * depth;
+            g_ScratchPadVectors[j].vx = x_base + (g_AreaTidalCavesInnerWaterCorners[i][j][0] << 7);
+            g_ScratchPadVectors[j].vy = y_base + (g_AreaTidalCavesInnerWaterCorners[i][j][1] << 7);
+            g_ScratchPadVectors[j].vz = z_base - g_AreaTidalCavesInnerWaterCorners[i][j][2] * depth;
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
                       &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &p,
