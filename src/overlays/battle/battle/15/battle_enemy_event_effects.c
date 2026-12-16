@@ -74,7 +74,7 @@ MATCH void Battle_ApplyEnemyEvent(EnemyBattler* work_arg, BattleEventPacket* eve
     }
     work->choice_ai = event->choice_ai;
     for (i = 0; i < ENEMY_SKILL_COUNT; i++) {
-        work->skills[i] = event->unk_08[i];
+        work->skills[i] = event->skills[i];
     }
     Battle_RescaleStats(work->slot);
     if (work->hp != 0 && event->panel_id != 0 && g_BattleEnemyMessageCount < 8) {

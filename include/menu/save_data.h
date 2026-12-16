@@ -79,8 +79,9 @@ typedef struct SaveData {
     /* 0x027 */ u8              entry_facing;
     /* 0x028 */ u32             entry_x; /* the party position in the area, 16.16 */
     /* 0x02C */ u32             entry_y;
-    /* 0x030 */ u8              stashed_party_ids[3]; /* D_80144908 */
-    /* 0x033 */ u8              unk_33[0x3D];
+    /* 0x030 */ u8              stashed_party_ids[PARTY_SLOT_COUNT];  /* D_80144908 */
+    /* 0x033 */ u8              stashed_battle_ids[PARTY_SLOT_COUNT]; /* D_8014490B */
+    /* 0x036 */ u8              unk_36[0x3A];
     /* 0x070 */ u16             checksum; /* zeroed while the payload is summed, then holds the sum */
     /* 0x072 */ u8              unk_72[6];
     /* 0x078 */ s8              message_speed;
@@ -141,7 +142,7 @@ typedef struct SaveData {
     /* 0xCBC */ u16             input_masks[9];
     /* 0xCCE */ u8              unk_CCE[2];
     /* 0xCD0 */ u32             fairy_group_timers[6]; /* D_801455A8..D_801455BC */
-    /* 0xCE8 */ u16             unk_CE8;               /* D_801455C0 */
+    /* 0xCE8 */ u16             fairy_visited_area_id; /* D_801455C0 */
     /* 0xCEA */ s8              fairy_count;           /* fairies living in the village */
     /* 0xCEB */ u8              fairy_job_progress;    /* the village job step; the copy shop opens at 0xA */
     /* 0xCEC */ u8              fairy_culture;      /* the village culture level; the fairy code tests it against 7 */

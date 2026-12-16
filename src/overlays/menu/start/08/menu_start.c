@@ -128,8 +128,8 @@ MATCH void Menu_StartSeedNewGame(u8 start) {
             p[j] = 0xFF;
         }
     }
-    g_SaveData.found_genes = D_801EBA44[start].unk_58;
-    if (D_801EBA44[start].unk_58 != 0) {
+    g_SaveData.found_genes = D_801EBA44[start].found_genes;
+    if (D_801EBA44[start].found_genes != 0) {
         Char_AbilityAdd(ABILITY_ACCESSION, D_80181B17, 0, 0);
     }
     for (i = 0; i < PARTY_SLOT_COUNT; i++) {

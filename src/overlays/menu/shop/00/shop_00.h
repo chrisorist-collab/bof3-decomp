@@ -58,12 +58,12 @@
 /* The scratchpad work row behind g_Self while Shop_CampRestRestoreArea fills it from the selection table (three words per row). */
 typedef struct ShopSelection {
     u8  pad_00[0x34];
-    s32 unk_34;
-    s32 unk_38;
-    s32 unk_3C;
+    s32 x;
+    s32 y;
+    s32 z;
 } ShopSelection;
 
-ASSERT_OFFSET(ShopSelection, unk_34, 0x34);
+ASSERT_OFFSET(ShopSelection, x, 0x34);
 ASSERT_SIZE(ShopSelection, 0x40);
 
 /* D_801E60EC: the save message shown during the timed wait, named for the step it precedes. */

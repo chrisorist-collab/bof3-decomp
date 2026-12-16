@@ -156,13 +156,13 @@ MATCH void Shop_CampRestRestoreArea(void) {
                 SELF_SET(&g_Game.members[i]);
                 Party_MemberLoadSprite(g_Game.members[i].chr.character_id, i);
                 Script_Select(SELF(Actor)->direction);
-                SELF(ShopSelection)->unk_34 = D_801E537C[selection][i].x;
-                SELF(ShopSelection)->unk_38 = D_801E537C[selection][i].y;
-                SELF(ShopSelection)->unk_3C = D_801E537C[selection][i].z;
-                SELF(Actor)->header.mode    = 0;
-                SELF(Actor)->header.step    = 0;
-                SELF(Actor)->vars[0]        = 0;
-                SELF(Actor)->vars[1]        = 0;
+                SELF(ShopSelection)->x   = D_801E537C[selection][i].x;
+                SELF(ShopSelection)->y   = D_801E537C[selection][i].y;
+                SELF(ShopSelection)->z   = D_801E537C[selection][i].z;
+                SELF(Actor)->header.mode = 0;
+                SELF(Actor)->header.step = 0;
+                SELF(Actor)->vars[0]     = 0;
+                SELF(Actor)->vars[1]     = 0;
                 i++;
             } while (i < g_PartySize);
         }

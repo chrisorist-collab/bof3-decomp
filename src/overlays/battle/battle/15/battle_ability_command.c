@@ -444,7 +444,7 @@ MATCH static void Battle_InitAbilityPanel(void) {
     cursor              = g_SaveData.battle_ability_cursors[entry_index][2];
     panel->drawn_cursor = GAME_NONE;
     panel->type         = 2;
-    panel->unk_09       = 0;
+    panel->tabs         = 0;
     panel->cursor       = cursor;
     flags               = actor_turn->action_flags.value;
     if ((flags & 0x20002) != 2) {
@@ -483,7 +483,7 @@ MATCH void Battle_OpenChoicePanel(void) {
     actor_turn            = g_BattleActorTurn;
     panel->drawn_cursor   = GAME_NONE;
     panel->type           = 2;
-    panel->unk_09         = 0;
+    panel->tabs           = 0;
     panel->member         = entry_index;
     flags                 = actor_turn->action_flags.value;
     panel->pos.vx         = 0x140;

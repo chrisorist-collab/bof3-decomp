@@ -564,8 +564,8 @@ typedef struct BattleAbilityPanel {
     u8   mode;
     u8   state;
     Pos2 pos;
-    u8   type; /* 0x08: as MenuChoicePanel.type */
-    u8   unk_09;
+    u8   type;         /* 0x08: as MenuChoicePanel.type */
+    u8   tabs;         /* 0x09: tab bits and frame countdown, as MenuPanelAbilities.tabs */
     u8   member;       /* 0x0A: the party member; indexes D_801454F4 */
     u8   ability_type; /* 0x0B: Party_GetAbilities' type */
     u8   cursor;       /* 0x0C: the cursor's row */

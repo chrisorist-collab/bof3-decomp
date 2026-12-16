@@ -9,14 +9,14 @@ typedef struct SkillOrder {
     u8 cursor;        /* 0x0C; index in the list */
     u8 swap_cursor;   /* 0x0D; first picked skill, 0xFF until picked */
     u8 pad_0E[0x46];
-    u8 unk_54;
+    u8 sort_cursor; /* 0x54; g_UIPanelTasks[18].v.sort.cursor */
 } SkillOrder;
 
 ASSERT_OFFSET(SkillOrder, party_slot, 0x0A);
 ASSERT_OFFSET(SkillOrder, ability_group, 0x0B);
 ASSERT_OFFSET(SkillOrder, cursor, 0x0C);
 ASSERT_OFFSET(SkillOrder, swap_cursor, 0x0D);
-ASSERT_OFFSET(SkillOrder, unk_54, 0x54);
+ASSERT_OFFSET(SkillOrder, sort_cursor, 0x54);
 ASSERT_SIZE(SkillOrder, 0x55);
 
 static void Menu_SkillsRunSort(s32 step_index);
@@ -619,7 +619,7 @@ MATCH void Menu_ReorderSkills(void) {
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vx = g_UIPanelTasks[16].pos.vx + 7;
     g_UIPanelTasks[MENU_START_PANEL_CURSOR].pos.vy =
         (u16)(g_UIPanelTasks[16].pos.vy + ((g_UIPanelTasks[16].v.abilities.cursor * 0xD) + 0x1A));
-    rec   = (SkillOrder*)((u8*)flag - DECOMP_OFFSETOF(SkillOrder, unk_54));
+    rec   = (SkillOrder*)((u8*)flag - DECOMP_OFFSETOF(SkillOrder, sort_cursor));
     index = Party_GetAbilities(g_UIPanelTasks[16].v.abilities.member, g_UIPanelTasks[16].v.abilities.ability_type, 0);
     pick  = index + g_UIPanelTasks[16].v.abilities.cursor;
     type  = *pick;

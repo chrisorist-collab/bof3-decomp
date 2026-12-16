@@ -332,12 +332,11 @@ include/menu/save_data.h:pad_15
 include/menu/save_data.h:scene_event_flags
 include/menu/save_data.h:script_vars
 include/menu/save_data.h:search_spot_flags
-include/menu/save_data.h:stashed_party_ids
 include/menu/save_data.h:unk_10
 include/menu/save_data.h:unk_18
 include/menu/save_data.h:unk_18
 include/menu/save_data.h:unk_1B
-include/menu/save_data.h:unk_33
+include/menu/save_data.h:unk_36
 include/menu/save_data.h:unk_72
 include/menu/save_data.h:unk_752
 include/menu/save_data.h:unk_7F
@@ -8561,7 +8560,6 @@ src/overlays/battle/battle/15/battle_15.h:stat_labels
 src/overlays/battle/battle/15/battle_15.h:stat_labels
 src/overlays/battle/battle/15/battle_15.h:unk_01
 src/overlays/battle/battle/15/battle_15.h:unk_01
-src/overlays/battle/battle/15/battle_15.h:unk_08
 src/overlays/battle/battle/15/battle_ability_command.c:g_BattleAbilityCommandStepHandlers
 src/overlays/battle/battle/15/battle_action_effect.c:g_BattleActionSelection
 src/overlays/battle/battle/15/battle_action_effect.c:handlers

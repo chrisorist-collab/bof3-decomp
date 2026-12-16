@@ -230,8 +230,8 @@ typedef struct BattleEventPacket {
     u8  value;       /* +0x03 the value the selected cells take */
     u8  choice_ai;   /* +0x04 the byte copied to the work record's +0x7E */
     u8  pad_05;
-    s16 panel_id;  /* +0x06 the panel id; Battle_ApplyEnemyEvent stores it in the panel-owner table */
-    u8  unk_08[8]; /* +0x08 the eight bytes copied to the work record's +0x8C */
+    s16 panel_id;                  /* +0x06 the panel id; Battle_ApplyEnemyEvent stores it in the panel-owner table */
+    u8  skills[ENEMY_SKILL_COUNT]; /* +0x08 the eight skill IDs copied to EnemyBattler.skills */
 } BattleEventPacket;
 
 ASSERT_OFFSET(BattleEventPacket, type, 0x00);
@@ -240,7 +240,7 @@ ASSERT_OFFSET(BattleEventPacket, selector, 0x02);
 ASSERT_OFFSET(BattleEventPacket, value, 0x03);
 ASSERT_OFFSET(BattleEventPacket, choice_ai, 0x04);
 ASSERT_OFFSET(BattleEventPacket, panel_id, 0x06);
-ASSERT_OFFSET(BattleEventPacket, unk_08, 0x08);
+ASSERT_OFFSET(BattleEventPacket, skills, 0x08);
 ASSERT_SIZE(BattleEventPacket, 0x10);
 
 /* What makes an event packet trigger (BattleEventPacket.type). Battle_TriggerEnemyEvents tests the hit

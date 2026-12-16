@@ -73,7 +73,7 @@ typedef struct NewGameStart {
     u32 zenny;          /* 0x34 */
     u16 items[8];       /* 0x38 */
     u8  vitals[16];     /* 0x48 */
-    u32 unk_58;         /* 0x58 */
+    u32 found_genes;    /* 0x58 */
 } NewGameStart;
 
 ASSERT_OFFSET(NewGameStart, entry_x, 0x00);
@@ -86,7 +86,7 @@ ASSERT_OFFSET(NewGameStart, exp, 0x18);
 ASSERT_OFFSET(NewGameStart, zenny, 0x34);
 ASSERT_OFFSET(NewGameStart, items, 0x38);
 ASSERT_OFFSET(NewGameStart, vitals, 0x48);
-ASSERT_OFFSET(NewGameStart, unk_58, 0x58);
+ASSERT_OFFSET(NewGameStart, found_genes, 0x58);
 ASSERT_SIZE(NewGameStart, 0x5C);
 FAKE_ALIAS_DECL(u8 g_PartyStage[]);
 FAKE_ALIAS_DECL(u8 g_CharSlotView[]);
@@ -153,9 +153,9 @@ extern char g_ConfigCaptionRows[6][21];
 extern u8   g_ConfigRowFlags[8];
 
 typedef struct Start08Rotation {
-    u16 unk_00;
-    u16 unk_02;
-    s32 unk_04;
+    u16 x;
+    u16 y;
+    s32 frame_size;
 } Start08Rotation;
 
 ASSERT_SIZE(Start08Rotation, 0x8);
