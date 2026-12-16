@@ -11,10 +11,22 @@
 /* The scratchpad quad vertices the map arrow draws through. */
 /* The map step: 9 runs the area entry instead of the reset. */
 /* The party focus point: the camera-scroll targets, x then y, in 16.16. */
+#define AREA033_KEY_COUNT           6
+#define AREA033_MAP_POINT_COUNT     3
+#define AREA033_EXIT_BYTES          168
+#define AREA033_TILE_RUN_BYTES      16
+#define AREA033_SETUP_STREAM_BYTES  184
+#define AREA033_SCRIPT_STREAM_BYTES 8
+#define AREA033_SCRIPT_COUNT        2
+#define AREA033_AREA_SCRIPT_COUNT   3
+#define AREA033_STEP_HANDLER_COUNT  4
+#define AREA033_FLOCK_MODE_COUNT    3
+#define AREA033_MODE2_HANDLER_COUNT 2
+
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
-extern WorldMapKey g_AreaYraalBeforeNueWorldMapKeys[6];
-/* The tile map scan: four byte records per work row, the map offset and code. */
-extern u8          D_801F4CC8[];
+extern WorldMapKey   g_AreaYraalBeforeNueWorldMapKeys[AREA033_KEY_COUNT];
+/* Kept as D_801F4CC8 for HOOK_WORLD_MAP_REF in game/00/data.c. */
+extern WorldMapPoint D_801F4CC8[AREA033_MAP_POINT_COUNT];
 
 #define WORLD_MAP_MESSAGE_ROWS 6
 extern WorldMapMessageRow g_AreaYraalBeforeNueWorldMapMessages[WORLD_MAP_MESSAGE_ROWS];
@@ -31,16 +43,16 @@ extern Callback g_AreaYraalBeforeNueCellStepHandlers[WORLD_MAP_CELL_STEP_COUNT];
 extern Callback g_AreaModeHandlers[WORLD_MAP_MODE_COUNT];
 extern Callback g_AreaSubStepHandlers[WORLD_MAP_HUD_STEP_COUNT];
 /* The map arrow sprite's width, height, u and v per sprite id. */
-extern u8       D_801F4FA0[];
-#define AREA_HUD_SPRITE_CELLS D_801F4FA0
+extern u8       g_AreaYraalBeforeNueHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
+#define AREA_HUD_SPRITE_CELLS g_AreaYraalBeforeNueHUDSpriteCells
 /* The world map marker rows the step handler selects by a controller mask. */
-extern WorldMapMarker D_801F4FF8[6];
-extern void (*g_AreaFlockModeHandlers[])(void);
+extern WorldMapMarker g_AreaYraalBeforeNueHUDMarkers[AREA_HUD_MARKER_COUNT];
+extern void (*g_AreaFlockModeHandlers[AREA033_FLOCK_MODE_COUNT])(void);
 /* D_801F501C */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
 /* D_801F502C */
-extern void (*g_AreaMode2ModeHandlers[])(void);
-#define AREA_HUD_MASK_TABLE D_801F4FF8
+extern void (*g_AreaMode2ModeHandlers[AREA033_MODE2_HANDLER_COUNT])(void);
+#define AREA_HUD_MASK_TABLE g_AreaYraalBeforeNueHUDMarkers
 
 /* func_801F34EC */
 void Area_Update(void);

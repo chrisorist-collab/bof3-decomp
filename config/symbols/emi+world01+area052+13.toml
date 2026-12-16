@@ -28,3 +28,5 @@ Area_DumpSpawnBurstSmall = { addr = 0x801F4290, type = "func", source = "Spawns 
 Area_DumpSpawnBurstLarge = { addr = 0x801F431C, type = "func", source = "Spawns a type 0x48 burst actor with link 16 at cell (137, 17.5)." }
 Area_BlockShiftXBack = { addr = 0x801F43B0, type = "func", source = "shifts the block back along x" }
 g_AreaModeHandlers = { addr = 0x801F44B8, type = "Callback", size = 0xC, source = "routine table dispatched by Area_RunMode (Mode byte)" }
+g_AreaDumpHazardRects = { addr = 0x801F510C, type = "AreaCellRect", size = 0x8, source = "Dump conveyor hazard rectangles tested by Area_IsPartyInRect." }
+g_AreaDumpSwitchTriggers = { addr = 0x801F5114, type = "AreaFlagTrigger", size = 0x14, source = "Dump conveyor switch trigger coordinates, facings, flags, and steps tested by Area_DumpSwitchHook." }

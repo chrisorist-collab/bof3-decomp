@@ -2,7 +2,7 @@
 
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */
 /* D_801F4CB0 */
-WorldMapKey g_AreaYraalBeforeNueWorldMapKeys[6] = {
+WorldMapKey g_AreaYraalBeforeNueWorldMapKeys[AREA033_KEY_COUNT] = {
     {0x0017, 0x08, 0x00},
     {0x0008, 0x06, 0x00},
     {0x0007, 0x04, 0x00},

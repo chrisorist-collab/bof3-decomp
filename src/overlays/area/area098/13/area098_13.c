@@ -23,8 +23,8 @@ MATCH void Area_DeisDissolveStart(void) {
 
     slot = Actor_FindFreeSpawned();
     if (slot != GAME_NONE) {
-        D_801F6520    = g_Game.members[SELF(Actor)->option_flags].character_index != 0;
-        spawned_actor = &g_SpawnedActors[slot];
+        g_DeisRoomDissolvePartySlot = g_Game.members[SELF(Actor)->option_flags].character_index != 0;
+        spawned_actor               = &g_SpawnedActors[slot];
         GFX_ClearRect(0x340, 0x100, 0x80, 0x100);
         option_flags        = SELF(Actor)->option_flags;
         src                 = (SpawnedActor*)&g_Game.members[option_flags];
@@ -37,8 +37,8 @@ MATCH void Area_DeisDissolveStart(void) {
         actor->pos.x.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.x.fixed;
         actor->pos.y.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.y.fixed;
         actor->pos.z.fixed  = g_Game.members[SELF(Actor)->option_flags].pos.z.fixed;
-        actor->screen_x     = D_801F5F58[D_801F6520].box.x;
-        actor->screen_y     = D_801F5F58[D_801F6520].box.y;
+        actor->screen_x     = g_DeisRoomCaptureRects[g_DeisRoomDissolvePartySlot].box.x;
+        actor->screen_y     = g_DeisRoomCaptureRects[g_DeisRoomDissolvePartySlot].box.y;
         actor->sheet_page   = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, 0x340, 0x100);
         actor->sheet_row    = 0x80;
         actor->active_flags |= 0x88;
@@ -60,7 +60,8 @@ MATCH static void Area_DeisDissolveCopyImage(void) {
 
     actor->timer--;
     if (actor->timer == 0) {
-        setRECT(&rect, 832, 256, D_801F5F58[D_801F6520].rect.w, D_801F5F58[D_801F6520].rect.h);
+        setRECT(&rect, 832, 256, g_DeisRoomCaptureRects[g_DeisRoomDissolvePartySlot].rect.w,
+                g_DeisRoomCaptureRects[g_DeisRoomDissolvePartySlot].rect.h);
         StoreImage(&rect, (u32*)AREA_CAPTURE_IMAGE);
         SELF(Actor)->header.mode++;
     }
@@ -68,9 +69,9 @@ MATCH static void Area_DeisDissolveCopyImage(void) {
 
 /* func_801F2F38 */
 MATCH static void Area_DeisDissolveScatter(void) {
-    s32       point[3];
+    s32       point[VEC3_AXIS_COUNT];
     DVECTOR   screen;
-    u8        scratch[32];
+    u8        scratch[AREA098_CAMERA_SCRATCH_BYTES];
     u16*      pixels;
     TrailDot* dot;
     u8        row;
@@ -81,16 +82,16 @@ MATCH static void Area_DeisDissolveScatter(void) {
     point[1] = g_Game.members[SELF(Actor)->option_flags].pos.y.fixed;
     point[2] = g_Game.members[SELF(Actor)->option_flags].pos.z.fixed;
     Camera_ProjectPoint(point, &screen);
-    D_801F651C = 0;
-    pixels     = AREA_CAPTURE_IMAGE;
-    dot        = AREA_TRAIL_DOTS;
-    for (row = 0; row < D_801F5F58[D_801F6520].rect.h; row++) {
-        for (col = 0; col < D_801F5F58[D_801F6520].rect.w; col++) {
+    g_DeisRoomDissolvePixelCount = 0;
+    pixels                       = AREA_CAPTURE_IMAGE;
+    dot                          = AREA_TRAIL_DOTS;
+    for (row = 0; row < g_DeisRoomCaptureRects[g_DeisRoomDissolvePartySlot].rect.h; row++) {
+        for (col = 0; col < g_DeisRoomCaptureRects[g_DeisRoomDissolvePartySlot].rect.w; col++) {
             if (*pixels != 0) {
                 dot->color = *pixels;
-                dot->x     = (screen.vx - D_801F5F58[D_801F6520].box.x) + col;
-                dot->y     = (screen.vy - D_801F5F58[D_801F6520].box.y) + row;
-                D_801F651C++;
+                dot->x     = (screen.vx - g_DeisRoomCaptureRects[g_DeisRoomDissolvePartySlot].box.x) + col;
+                dot->y     = (screen.vy - g_DeisRoomCaptureRects[g_DeisRoomDissolvePartySlot].box.y) + row;
+                g_DeisRoomDissolvePixelCount++;
                 dot++;
             }
             pixels++;
@@ -101,7 +102,7 @@ MATCH static void Area_DeisDissolveScatter(void) {
 
 /* func_801F3124 */
 MATCH static void Area_DeisDissolveShuffle(void) {
-    u8        order[16];
+    u8        order[AREA098_SHUFFLE_ORDER_COUNT];
     TrailDot* dot;
     u16       i;
     u16       j;
@@ -115,7 +116,7 @@ MATCH static void Area_DeisDissolveShuffle(void) {
 
     dot = AREA_TRAIL_DOTS;
     j   = 0;
-    for (i = 0; i < D_801F651C; i++) {
+    for (i = 0; i < g_DeisRoomDissolvePixelCount; i++) {
         if ((i & 0xF) == 0) {
             j = 0;
             do {
@@ -154,7 +155,7 @@ MATCH static void Area_DeisDissolveTwinkle(void) {
     u8        timer;
 
     dot = AREA_TRAIL_DOTS;
-    for (i = 0; i < D_801F651C; dot++, i++) {
+    for (i = 0; i < g_DeisRoomDissolvePixelCount; dot++, i++) {
         if (dot->active != 0) {
             if (SELF(Actor)->vars[3] == 0) {
                 if (dot->life != 0) {
@@ -609,15 +610,15 @@ MATCH static void Area_DeisDrawRing(WorldPos* pos, s32 orange_radius, s32 black_
 }
 
 /* D_801F5F68 */
-Callback g_AreaDeisDissolveModeHandlers[5] = {Area_DeisDissolveStart, Area_DeisDissolveCopyImage,
-                                              Area_DeisDissolveScatter, Area_DeisDissolveShuffle,
-                                              Area_DeisDissolveTwinkle};
+Callback g_AreaDeisDissolveModeHandlers[AREA098_DISSOLVE_MODE_COUNT] = {
+    Area_DeisDissolveStart, Area_DeisDissolveCopyImage, Area_DeisDissolveScatter, Area_DeisDissolveShuffle,
+    Area_DeisDissolveTwinkle};
 /* D_801F5F7C */
-Callback g_AreaDeisRayModeHandlers[3]      = {Area_DeisRayStart, Area_DeisRayCharge, Area_DeisRayBlast};
+Callback g_AreaDeisRayModeHandlers[AREA098_RAY_MODE_COUNT] = {Area_DeisRayStart, Area_DeisRayCharge, Area_DeisRayBlast};
 /* D_801F5F88 */
-Callback g_AreaDeisBurstModeHandlers[9]    = {Area_DeisBurstStart, Area_DeisBurstGrow,    Area_DeisGlowHold,
-                                              Area_DeisBurstRise,  Area_UpdateSpawn,      Area_DeisBurstLaunch,
-                                              Area_DeisBurstFly,   Area_DeisBurstFlyWait, Area_DeisBurstFade};
+Callback g_AreaDeisBurstModeHandlers[AREA098_BURST_MODE_COUNT] = {
+    Area_DeisBurstStart,  Area_DeisBurstGrow, Area_DeisGlowHold,     Area_DeisBurstRise, Area_UpdateSpawn,
+    Area_DeisBurstLaunch, Area_DeisBurstFly,  Area_DeisBurstFlyWait, Area_DeisBurstFade};
 /* D_801F5FAC */
-Callback g_AreaDeisMoteModeHandlers[4]     = {Area_DeisMoteStart, Area_DeisMoteRise, Area_DeisMoteWall,
-                                              Area_DeisMoteWallFade};
+Callback g_AreaDeisMoteModeHandlers[AREA098_MOTE_MODE_COUNT] = {Area_DeisMoteStart, Area_DeisMoteRise,
+                                                                Area_DeisMoteWall, Area_DeisMoteWallFade};

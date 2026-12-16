@@ -47,7 +47,7 @@ MATCH s32 Area_DeisStepMotes(void) {
     u8            i;
     s32           live;
     FallingSpark* slot;
-    u8            buffer[32];
+    u8            buffer[AREA098_CAMERA_SCRATCH_BYTES];
 
     live = 0;
     GFX_AddDitheredDrawMode(GFX_LAYER_EFFECT_FRONT,
@@ -112,8 +112,8 @@ MATCH void Area_DeisMoteFall(FallingSpark* slot) {
 MATCH void Area_DeisDrawWall(u8 shade) {
     DVECTOR  screen0;
     DVECTOR  screen1;
-    s32      point[3];
-    u8       scratch[0x40];
+    s32      point[VEC3_AXIS_COUNT];
+    u8       scratch[AREA098_WALL_SCRATCH_BYTES];
     POLY_F4* packet;
     u8       i;
 

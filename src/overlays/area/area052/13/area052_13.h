@@ -8,15 +8,20 @@
 #include "platform/platform.h"
 
 /* The work-window byte offset and row stride this overlay scans. */
-#define SCRATCH_ROW_OFFSET      0x15
-#define SCRATCH_ROW_STRIDE      0x18
+#define SCRATCH_ROW_OFFSET           0x15
+#define SCRATCH_ROW_STRIDE           0x18
 
-#define AREA052_DEF_ROW_COUNT   2
+#define AREA052_DEF_ROW_COUNT        2
+#define AREA052_MODE_HANDLER_COUNT   3
+#define AREA052_PROJ_SIZE_COUNT      2
+#define AREA052_HAZARD_RECT_COUNT    2
+#define AREA052_SWITCH_TRIGGER_COUNT 4
+#define AREA052_UNUSED_SETUP_BYTES   36
 /* Retail writes -1 as a signed byte to setup[1] (addiu -1 + sb). */
-#define AREA052_SETUP_FLAG(row) (((s8*)(row).setup)[1])
+#define AREA052_SETUP_FLAG(row)      (((s8*)(row).setup)[1])
 
 /* D_801F44B8 */
-extern Callback   g_AreaModeHandlers[];
+extern Callback   g_AreaModeHandlers[AREA052_MODE_HANDLER_COUNT];
 extern AreaDefRow g_AreaDefRows[AREA052_DEF_ROW_COUNT];
 
 /* One of the sixteen effect rows at the area work window: a rising, fading
@@ -36,7 +41,7 @@ ASSERT_OFFSET(AreaEffectRow, active, 0x15);
 ASSERT_SIZE(AreaEffectRow, 0x18);
 
 /* A rectangle of world cells that a scene event step tests the party against. */
-extern AreaCellRect D_801F510C[2];
+extern AreaCellRect g_AreaDumpHazardRects[AREA052_HAZARD_RECT_COUNT];
 
 /* A cell and facing that starts a scene event at the given step and toggles the scene flag. */
 typedef struct AreaFlagTrigger {
@@ -49,7 +54,7 @@ typedef struct AreaFlagTrigger {
 
 ASSERT_SIZE(AreaFlagTrigger, 0x05);
 
-extern AreaFlagTrigger D_801F5114[4];
+extern AreaFlagTrigger g_AreaDumpSwitchTriggers[AREA052_SWITCH_TRIGGER_COUNT];
 /* func_801F3A14 */
 void                   Area_BlockShiftX(Coord x, Coord y);
 

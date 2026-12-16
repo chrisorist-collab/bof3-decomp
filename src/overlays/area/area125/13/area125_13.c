@@ -97,8 +97,9 @@ MATCH void Area_DesertBattlefieldQuadSpritesSpawnLoop(void) {
         }
         screen_y = SELF(Actor)->screen_y;
         if (screen_y == 0) {
-            Area_DesertBattlefieldQuadSpritesSpawnRandom(D_801F36F0[g_AreaDesertBattlefieldQuadSpriteWave]);
-            SELF(Actor)->screen_y = D_801F36F8[g_AreaDesertBattlefieldQuadSpriteWave];
+            Area_DesertBattlefieldQuadSpritesSpawnRandom(
+                g_AreaDesertBattlefieldWaveSpawnCounts[g_AreaDesertBattlefieldQuadSpriteWave]);
+            SELF(Actor)->screen_y = g_AreaDesertBattlefieldWaveIntervals[g_AreaDesertBattlefieldQuadSpriteWave];
         } else {
             SELF(Actor)->screen_y = screen_y - 1;
         }
@@ -119,8 +120,8 @@ MATCH void Area_DesertBattlefieldQuadSpritesEnd(void) {
 /* func_801F2FC4 */
 MATCH static void Area_DesertBattlefieldQuadSpriteDraw(void* sprite) {
     DVECTOR         screen;
-    u16             size[2];
-    s16             buf[8];
+    u16             size[AREA125_PROJ_SIZE_COUNT];
+    s16             buf[AREA125_DRAW_WORK_SLOTS];
     AreaQuadSprite* work;
     s32*            object;
     POLY_FT4*       prim;
@@ -166,14 +167,14 @@ MATCH static void Area_DesertBattlefieldQuadSpriteSpawn(s32 slot) {
         sprite->stage     = 0;
         sprite->count     = 0;
         sprite->half_size = 0x80;
-        x                 = D_801F364C[index].vx << 8;
+        x                 = g_AreaDesertBattlefieldQuadSpriteOrigins[index].vx << 8;
         sprite->origin.x  = x;
-        y                 = D_801F364C[index].vy << 8;
+        y                 = g_AreaDesertBattlefieldQuadSpriteOrigins[index].vy << 8;
         sprite->origin_z  = 0;
         sprite->origin.y  = y;
-        z                 = D_801F368C[index].vx << 5;
+        z                 = g_AreaDesertBattlefieldQuadSpriteVelocities[index].vx << 5;
         sprite->vx        = z;
-        w                 = D_801F368C[index].vy << 5;
+        w                 = g_AreaDesertBattlefieldQuadSpriteVelocities[index].vy << 5;
         sprite->vz        = 0;
         sprite->vy        = w;
     }
@@ -181,7 +182,7 @@ MATCH static void Area_DesertBattlefieldQuadSpriteSpawn(s32 slot) {
 
 /* func_801F3268 */
 MATCH static void Area_DesertBattlefieldQuadSpritesSpawnRandom(u8 count) {
-    u8 order[16];
+    u8 order[AREA125_QUAD_SPRITE_SLOT_COUNT];
     u8 i;
     u8 a;
     u8 b;
@@ -209,7 +210,7 @@ MATCH static void Area_DesertBattlefieldQuadSpritesSpawnRandom(u8 count) {
 
 /* func_801F33B0 */
 MATCH static s32 Area_DesertBattlefieldQuadSpritesRun(void) {
-    u8              scratch[0x30];
+    u8              scratch[AREA125_CAMERA_MATRIX_BYTES];
     AreaQuadSprite* sprite;
     u8              handled;
     u8              count;

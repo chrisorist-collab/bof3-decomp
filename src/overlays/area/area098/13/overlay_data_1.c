@@ -1,4 +1,7 @@
 #include "area098_13.h"
 
-u8 area098_13_payload[16] ALIGNED(4) = {0x10, 0x00, 0x28, 0x00, 0x20, 0x00, 0x30, 0x00,
-                                        0x1F, 0x00, 0x32, 0x00, 0x40, 0x00, 0x40, 0x00};
+/* D_801F5F58 */
+RectU16 g_DeisRoomCaptureRects[AREA098_CAPTURE_RECT_COUNT] ALIGNED(4) = {
+    {{16, 40, 32, 48}},
+    {{31, 50, 64, 64}},
+};
