@@ -391,16 +391,7 @@ MATCH static void Battle_SelectEquipEnemyTarget(void) {
             return;
         }
     }
-    if ((buttons & PADLright) != 0) {
-        g_BattleActorTurn->command.target =
-            Battle_TargetNext(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
-        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-    }
-    if (buttons & PADLleft) {
-        g_BattleActorTurn->command.target =
-            Battle_TargetPrev(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
-        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-    }
+    Battle_StepEnemyTarget(buttons);
 }
 
 /* func_8009A254 */
@@ -431,26 +422,7 @@ MATCH static void Battle_SelectEquipPartyTarget(void) {
             return;
         }
     }
-    if (input & PADLright) {
-        if (Battle_ReturnTrue() & BYTE_MASK) {
-            g_BattleActorTurn->command.target =
-                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1));
-        } else {
-            g_BattleActorTurn->command.target = Battle_TargetNext(
-                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
-        }
-        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-    }
-    if (input & PADLleft) {
-        if (Battle_ReturnTrue() & BYTE_MASK) {
-            g_BattleActorTurn->command.target =
-                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1));
-        } else {
-            g_BattleActorTurn->command.target = Battle_TargetPrev(
-                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
-        }
-        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
-    }
+    BATTLE_STEP_PARTY_TARGET_COND(input, Battle_ReturnTrue() & BYTE_MASK);
 }
 
 /* func_8009A468 */
@@ -531,7 +503,7 @@ MATCH static void Battle_ToggleEquipTargetSide(void) {
 /* Applies the equipment chosen in the item list: moves the six slots through Item_Remove and Item_Add and rebuilds the stats. */
 /* func_8009A744 */
 MATCH static void Battle_ApplyEquipment(void) {
-    u8* slots[6];
+    u8* slots[EQUIP_SLOT_COUNT];
     u8* record;
     u8* cell;
     u8  character_index;
@@ -550,7 +522,7 @@ MATCH static void Battle_ApplyEquipment(void) {
     slots[3] = record + 0x11;
     slots[4] = record + 0x12;
     slots[5] = record + 0x13;
-    for (i = 0; (u8)i < 6; i++) {
+    for (i = 0; (u8)i < EQUIP_SLOT_COUNT; i++) {
         slot  = (u8)i;
         value = s_BattleEquipment[slot];
         if (value != 0 && value != *slots[slot]) {
@@ -576,8 +548,9 @@ MATCH static void Battle_ApplyEquipment(void) {
                 ((Character*)record)->equip.armor          = ((Character*)cell)->equip.armor;
                 ((Character*)record)->equip.accessories[0] = ((Character*)cell)->equip.accessories[0];
                 ((Character*)record)->equip.accessories[1] = ((Character*)cell)->equip.accessories[1];
-                memcpy(record + 0x3C, cell + 0x1C, 0x10);
-                memcpy(record + 0x4C, cell + 0x2C, 0x10);
+                memcpy(record + DECOMP_OFFSETOF(Character, base), cell + DECOMP_OFFSETOF(Character, stats), 0x10);
+                memcpy(record + DECOMP_OFFSETOF(Character, base) + 0x10,
+                       cell + DECOMP_OFFSETOF(Character, stats) + 0x10, 0x10);
                 i++;
             } while ((u8)i < *count);
         }
@@ -585,13 +558,13 @@ MATCH static void Battle_ApplyEquipment(void) {
     Battle_ApplyFormationStats();
     {
         u8* dest_base = (u8*)&g_Game.members[0].chr.stats;
-        u8* src_base  = dest_base + 0x20;
+        u8* src_base  = dest_base + sizeof(Stats);
 
         i = 0;
         do {
             member_offset = (u8)i * sizeof(PartyMember);
             if (ACTOR_IN_USE(g_Game.members[(u8)i])) {
-                memcpy((u8*)(member_offset + (uptr)dest_base), (u8*)(member_offset + (uptr)src_base), 0x20);
+                memcpy((u8*)(member_offset + (uptr)dest_base), (u8*)(member_offset + (uptr)src_base), sizeof(Stats));
             }
             i++;
         } while ((u8)i < PARTY_SLOT_COUNT);
@@ -636,7 +609,7 @@ MATCH static void Battle_PreviewEquipment(void) {
  * work records and resets the effect slots. */
 /* func_8009AC18 */
 MATCH static bool Battle_Unequip(void) {
-    u8* slots[6];
+    u8* slots[EQUIP_SLOT_COUNT];
     u8* record;
     u8* cell;
     u8  character_index;
@@ -674,7 +647,8 @@ MATCH static bool Battle_Unequip(void) {
                 ((Character*)record)->equip.armor          = ((Character*)cell)->equip.armor;
                 ((Character*)record)->equip.accessories[0] = ((Character*)cell)->equip.accessories[0];
                 ((Character*)record)->equip.accessories[1] = ((Character*)cell)->equip.accessories[1];
-                memcpy(record + 0x3C, cell + 0x1C, 0x20);
+                memcpy(record + DECOMP_OFFSETOF(Character, base), cell + DECOMP_OFFSETOF(Character, stats),
+                       sizeof(Stats));
                 i++;
             } while ((u8)i < *count);
         }
@@ -682,13 +656,13 @@ MATCH static bool Battle_Unequip(void) {
     Battle_ApplyFormationStats();
     {
         u8* dest_base = (u8*)&g_Game.members[0].chr.stats;
-        u8* src_base  = dest_base + 0x20;
+        u8* src_base  = dest_base + sizeof(Stats);
 
         i = 0;
         do {
             member_offset = (u8)i * sizeof(PartyMember);
             if (ACTOR_IN_USE(g_Game.members[(u8)i])) {
-                memcpy((u8*)(member_offset + (uptr)dest_base), (u8*)(member_offset + (uptr)src_base), 0x20);
+                memcpy((u8*)(member_offset + (uptr)dest_base), (u8*)(member_offset + (uptr)src_base), sizeof(Stats));
             }
             i++;
         } while ((u8)i < PARTY_SLOT_COUNT);

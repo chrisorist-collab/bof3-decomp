@@ -18,7 +18,6 @@ typedef struct SpawnScript {
     u8 unk_0D;
 } SpawnScript;
 
-/* func_801A6C98 */
 /* Spawns a party actor row from a type 11 setup record that names its scene record by row index. */
 /* func_801A6C98 */
 MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
@@ -45,16 +44,16 @@ MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
     Actor_TurnRampClear(script[0xB]);
     SYS_InitScratchpad(src);
 
-    x    = script[2] << 16;
+    x    = TO_COORD(script[2]);
     work = SELF(Actor);
     if (script[1] != 0) {
-        x |= 32768;
+        x |= COORD_HALF;
     }
     work->pos.x.fixed = x;
 
-    y = script[4] << 16;
+    y = TO_COORD(script[4]);
     if (script[3] != 0) {
-        y |= 32768;
+        y |= COORD_HALF;
     }
     work->pos.y.fixed             = y;
     COORD_INT(SELF(Actor)->pos.z) = Area_HeightSample(work->pos.x.fixed, y);
@@ -88,7 +87,6 @@ MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
     SELF(Actor)->tint.rgb.flags = 2;
 }
 
-/* func_801A6F58 */
 /* Spawns an actor from a type 5 setup record: attach bytes, no tint byte, tint flags fixed at 2. */
 /* func_801A6F58 */
 MATCH void Actor_SpawnAttachedFixedFlags(u8* script) {

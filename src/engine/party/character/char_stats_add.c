@@ -27,13 +27,13 @@ MATCH s32 Char_AddWillpower(u8* value, u16 delta) {
     u8 next;
 
     current = *value;
-    if ((current & BYTE_MASK) == 0x63) {
+    if ((current & BYTE_MASK) == PERCENT_FULL - 1) {
         return 0;
     }
     next   = (current + delta);
     *value = next;
-    if ((next & BYTE_MASK) >= 0x64U) {
-        *value = 0x63;
+    if ((next & BYTE_MASK) >= (PERCENT_FULL + 0U)) {
+        *value = PERCENT_FULL - 1;
     }
     return 1;
 }
@@ -145,7 +145,7 @@ MATCH u32 Char_AddPercent(u8* value, u8 delta) {
     u8 current;
 
     current = *value;
-    if ((current & BYTE_MASK) == 0x64) {
+    if ((current & BYTE_MASK) == PERCENT_FULL) {
         return 0;
     }
     current = (current + delta);
@@ -153,9 +153,9 @@ MATCH u32 Char_AddPercent(u8* value, u8 delta) {
     if ((s8)current < 0) {
         *value = 0;
     }
-    if (*value < 0x65U) {
+    if (*value < (PERCENT_FULL + 1U)) {
         return 1;
     }
-    *value = 0x64;
+    *value = PERCENT_FULL;
     return 1;
 }

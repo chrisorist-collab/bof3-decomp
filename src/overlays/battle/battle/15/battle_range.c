@@ -429,14 +429,15 @@ MATCH static void Battle_ClearCellPaletteStp(PaletteOwner* record) {
     }
     for (i = 1; i < (s_BattleCellRowCount[record->palette_type] << 4); i++) {
         clut = (u8*)g_GraphicsPaletteDest + ((base & BYTE_MASK) << 9);
-        *(u16*)(clut + ((product & BYTE_MASK) + i) * 2) &= 0x7FFF;
+        *(u16*)(clut + ((product & BYTE_MASK) + i) * 2) &= ~PSX_COLOR_STP_BIT;
     }
     g_GfxPalettePending = 1;
 }
 
 /* func_800AFAB8 */
-MATCH void Battle_ClearCellPaletteEntry(u8* record) {
-    u8 slot;
+MATCH void Battle_ClearCellPaletteEntry(void* owner) {
+    PaletteOwner* record = PALETTE_OWNER(owner);
+    u8            slot;
     /* FAKE: retail keeps the frame index in v1. */
     FAKE_REG(u32, index, "v1");
     /* FAKE: retail keeps the divisor in v0. */
@@ -450,12 +451,12 @@ MATCH void Battle_ClearCellPaletteEntry(u8* record) {
     s32           product;
     volatile u16* clut;
 
-    slot      = record[0x28];
-    index     = record[0x27];
+    slot      = record->palette_type;
+    index     = record->saved_byte;
     divisor   = s_BattleCellRowDivisor[slot];
     quotient  = index / divisor;
     remainder = index % divisor;
-    flags     = record[0x24];
+    flags     = record->flags;
     scale     = s_BattleCellRowScale[slot];
     product   = scale * remainder;
     row       = quotient;

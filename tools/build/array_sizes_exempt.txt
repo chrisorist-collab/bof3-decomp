@@ -113,7 +113,6 @@ include/game/fairy.h:stats
 include/game/game.h:D_801C7F74
 include/game/game.h:D_801C8384
 include/game/game.h:D_801CA624
-include/game/game.h:D_801CA71E
 include/game/game.h:D_801CD384
 include/game/game.h:D_801CD584
 include/game/game.h:g_ActorAnimOnceModeHandlers
@@ -8602,8 +8601,6 @@ src/overlays/battle/battle/15/battle_equip_command.c:g_BattleEquipCommandModeHan
 src/overlays/battle/battle/15/battle_equip_command.c:g_BattleEquipItemModeHandlers
 src/overlays/battle/battle/15/battle_equip_command.c:g_BattleEquipSlotCategories
 src/overlays/battle/battle/15/battle_equip_command.c:g_BattleUnequipSlotCategories
-src/overlays/battle/battle/15/battle_equip_command.c:slots
-src/overlays/battle/battle/15/battle_equip_command.c:slots
 src/overlays/battle/battle/15/battle_equip_command.c:stack_scratch
 src/overlays/battle/battle/15/battle_equip_command.c:unused
 src/overlays/battle/battle/15/battle_escape.c:g_BattleAbilityEffectIds

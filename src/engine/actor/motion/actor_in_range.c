@@ -1,7 +1,6 @@
 /* The in-range test and search of actors. */
 #include "engine/game/00/game_00.h"
 
-/* func_801BDD58 */
 /* Returns whether a point lies within reach of an actor record. */
 /* func_801BDD58 */
 MATCH u8 Actor_IsInRange(s32 pos_x, s32 pos_y, s16 z, s32 reach, Actor* record) {

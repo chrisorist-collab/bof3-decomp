@@ -326,7 +326,6 @@ extern Callback           g_ScriptTintDarkenStepHandlers[2];
 /* D_801C8938 */
 extern u8                 g_FindZenny[4];
 extern u8                 D_801CA624[232];
-extern u8                 D_801CA71E[];
 /* D_801CD050 */
 extern u8                 s_ItemSpriteIds[16];
 /* D_801CD060 */

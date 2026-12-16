@@ -3,6 +3,14 @@
 
 #define BATTLE_PANEL_FRAME_COLOR BATTLE_WINDOW_COLORS[((s8)g_SaveData.window_style * 32) | 16]
 
+/* Draws the four bevel border rails around a battle panel. */
+static inline void Battle_DrawBevelBorder(s16 x, s16 y, s16 width, s16 height, u8 r, u8 g, u8 b) {
+    Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 2), (s16)(x + width), (s16)(y + 2), r, g, b);
+    Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 3), (s16)(x + 2), (s16)(y + height), r, g, b);
+    Battle_DrawBlendedLine((s16)(x + width), (s16)(y + 2), (s16)(x + width), (s16)(y + height), r, g, b);
+    Battle_DrawBlendedLine((s16)(x + 2), (s16)(y + height), (s16)(x + width), (s16)(y + height), r, g, b);
+}
+
 /* Draw the battle panel frame, its two glyphs and the horizontal rails. */
 static inline void Battle_DrawBevelFrame(s32 x, s32 y, s32 type, s32 bevel, s32 width) {
     u16 color;
@@ -18,10 +26,7 @@ static inline void Battle_DrawBevelFrame(s32 x, s32 y, s32 type, s32 bevel, s32 
     Battle_DrawWindowTile((s16)x, (s16)(y + 2), type, 1);
     Battle_DrawFrameBevel((s16)x, (s16)y, bevel, 1);
     Battle_DrawFrameBevel((s16)x, (s16)(y + 0x11), bevel + 1, 1);
-    Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 2), (s16)(x + width), (s16)(y + 2), r, g, b);
-    Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 3), (s16)(x + 2), (s16)(y + 0x10), r, g, b);
-    Battle_DrawBlendedLine((s16)(x + width), (s16)(y + 2), (s16)(x + width), (s16)(y + 0x10), r, g, b);
-    Battle_DrawBlendedLine((s16)(x + 2), (s16)(y + 0x10), (s16)(x + width), (s16)(y + 0x10), r, g, b);
+    Battle_DrawBevelBorder((s16)x, (s16)y, (s16)width, 0x10, r, g, b);
 }
 
 static void Battle_DrawIcon(u8 clut_index, u16 x, u16 y, u16 width, u8 height, u8 shade);
@@ -64,7 +69,7 @@ MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
                                      (s16)(y + 0xE), 200, 0, 0);
             }
         }
-        if (g_Game.members[i].chr.status & 0x4000) {
+        if (g_Game.members[i].chr.status & STATUS_KO) {
             clut = 2;
         } else {
             clut = (g_Game.members[i].chr.status & 0xBFC) != 0;
@@ -72,22 +77,19 @@ MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
         UI_TextDrawString((s16)(x + 6), (s16)(y + 5), clut, CHARACTER_NAME_LENGTH, g_Game.members[i].chr.name);
         Battle_DrawStatLabel((u16)(x + 0x3A), (u16)(y + 6), 1);
         Battle_DrawStatLabel((u16)(x + 4), (u16)(y + 0xE), 0);
-        if (g_Game.members[i].chr.status & 0x4000) {
+        if (g_Game.members[i].chr.status & STATUS_KO) {
             clut = 2;
         } else {
             clut = (g_Game.members[i].chr.status >> 0xB) & 4;
         }
         Battle_DrawSmallNumber((s16)(x + 0x48), (s16)(y + 0xF), clut, g_Game.members[i].chr.hp);
-        if (g_Game.members[i].chr.ap == 0 || (g_Game.members[i].chr.status & 0x4000)) {
+        if (g_Game.members[i].chr.ap == 0 || (g_Game.members[i].chr.status & STATUS_KO)) {
             clut = 2;
         } else {
             clut = (g_Game.members[i].chr.ap < (g_Game.members[i].chr.stats.max_ap >> 2)) << 2;
         }
         Battle_DrawSmallNumber((s16)(x + 0x48), (s16)(y + 8), clut, g_Game.members[i].chr.ap);
-        Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 2), (s16)(x + 0x5D), (s16)(y + 2), r, g, b);
-        Battle_DrawPanelLine((s16)(x + 2), (s16)(y + 3), (s16)(x + 2), (s16)(y + 0x17), r, g, b);
-        Battle_DrawBlendedLine((s16)(x + 0x5D), (s16)(y + 2), (s16)(x + 0x5D), (s16)(y + 0x17), r, g, b);
-        Battle_DrawBlendedLine((s16)(x + 2), (s16)(y + 0x17), (s16)(x + 0x5D), (s16)(y + 0x17), r, g, b);
+        Battle_DrawBevelBorder(x, y, 0x5D, 0x17, r, g, b);
         x += 0x5E;
     }
 }
@@ -217,10 +219,7 @@ MATCH void Battle_DrawCommandLabel(u32 panel_index) {
     Battle_DrawWindowTile(x, (y + 2), 5, 1);
     Battle_DrawFrameBevel(x, y, BATTLE_BEVEL_LABEL_TOP, 1);
     Battle_DrawFrameBevel(x, (y + 0x11), BATTLE_BEVEL_LABEL_BOTTOM, 1);
-    Battle_DrawPanelLine((x + 2), (y + 2), (x + 0x25), (y + 2), r, g, b);
-    Battle_DrawPanelLine((x + 2), (y + 3), (x + 2), (y + 0x10), r, g, b);
-    Battle_DrawBlendedLine((x + 0x25), (y + 2), (x + 0x25), (y + 0x10), r, g, b);
-    Battle_DrawBlendedLine((x + 2), (y + 0x10), (x + 0x25), (y + 0x10), r, g, b);
+    Battle_DrawBevelBorder(x, y, 0x25, 0x10, r, g, b);
     UI_TextDraw((x + 8), (y + 3), UI_TEXT_NORMAL, 8, (u8*)(g_BattleCommandLabels + index * 2u));
 }
 
@@ -330,13 +329,13 @@ MATCH void Battle_DrawMemberPanel(s16 x, s16 y, u8 index) {
     Battle_DrawWindowTile(x, (s16)(y + 2), 8, 0);
     Battle_DrawFrameBevel(x, y, BATTLE_BEVEL_ENEMY_TOP, 0);
     Battle_DrawFrameBevel(x, (s16)(y + 0x13), BATTLE_BEVEL_ENEMY_BOTTOM, 0);
-    if (g_Game.members[index].chr.status & 0x4000) {
+    if (g_Game.members[index].chr.status & STATUS_KO) {
         mode = 2;
     } else {
         mode = (g_Game.members[index].chr.status & 0xBFC) != 0;
     }
     UI_TextDrawString((s16)(x + 4), (s16)(y + 2), mode, CHARACTER_NAME_LENGTH, g_Game.members[index].chr.name);
-    if (g_Game.members[index].chr.status & 0x4000) {
+    if (g_Game.members[index].chr.status & STATUS_KO) {
         mode = 2;
     } else {
         mode = (g_Game.members[index].chr.status >> 0xB) & 4;

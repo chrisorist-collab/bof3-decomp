@@ -14,8 +14,8 @@ MATCH void Actor_ResetMotion(void) {
     actor->timer                     = 0;
     motion                           = SELF(Actor);
     animation                        = g_CurrentActor;
-    motion->scale.y                  = 0x10000;
-    motion->scale.x                  = 0x10000;
+    motion->scale.y                  = COORD_ONE;
+    motion->scale.x                  = COORD_ONE;
     motion->angle.z                  = 0;
     motion->angle.y                  = 0;
     motion->angle.x                  = 0;

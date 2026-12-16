@@ -69,7 +69,7 @@ scan_loop:
         type = g_SaveData.party.order[PARTY_ORDER_BATTLE][i & BYTE_MASK];
         x    = g_AreaEncounterPlacement.party[i & BYTE_MASK].x.fixed;
         y    = g_AreaEncounterPlacement.party[i & BYTE_MASK].y.fixed;
-        if ((type == 2) || (type == 6)) {
+        if ((type == CHAR_ID_GARR) || (type == CHAR_ID_PECO)) {
             reach = 1;
         } else {
             reach = 0;

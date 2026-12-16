@@ -1103,6 +1103,44 @@ static inline s32 Battle_CompareStatusByte(s32 battler_index, s32 compare_value,
     return result;
 }
 
+/* Steps the active command target across live enemies on left/right D-pad input. */
+static inline void Battle_StepEnemyTarget(s32 trigger) {
+    if ((trigger & PADLright) != 0) {
+        g_BattleActorTurn->command.target =
+            Battle_TargetNext(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(+1)) & BYTE_MASK);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+    }
+    if ((trigger & PADLleft) != 0) {
+        g_BattleActorTurn->command.target =
+            Battle_TargetPrev(Battle_WrapTargetIndex(g_Battle.enemy_count + 2, 3, ACTOR_TARGET_STEP(-1)) & BYTE_MASK);
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
+    }
+}
+
+/* Steps the active command target across party slots on left/right input, optionally allowing KO'd slots when
+ * `allow_any` is true. Bare statement-list macro (no do/while) so GCC 2.7.2 keeps the caller's register allocation. */
+#define BATTLE_STEP_PARTY_TARGET_COND(trigger, allow_any)                                                \
+    if (((trigger) & PADLright) != 0) {                                                                  \
+        if (allow_any) {                                                                                 \
+            g_BattleActorTurn->command.target =                                                          \
+                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1));              \
+        } else {                                                                                         \
+            g_BattleActorTurn->command.target = Battle_TargetNext(                                       \
+                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(+1)) & BYTE_MASK); \
+        }                                                                                                \
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));                                                       \
+    }                                                                                                    \
+    if (((trigger) & PADLleft) != 0) {                                                                   \
+        if (allow_any) {                                                                                 \
+            g_BattleActorTurn->command.target =                                                          \
+                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1));              \
+        } else {                                                                                         \
+            g_BattleActorTurn->command.target = Battle_TargetPrev(                                       \
+                Battle_WrapTargetIndex(g_Battle.party_count - 1, 0, ACTOR_TARGET_STEP(-1)) & BYTE_MASK); \
+        }                                                                                                \
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));                                                       \
+    }
+
 /* Reset the three selection bytes once the lock at -0x7A8D is clear, then run
  * the selection update. */
 static inline void Battle_ResetSelectionState(void) {
