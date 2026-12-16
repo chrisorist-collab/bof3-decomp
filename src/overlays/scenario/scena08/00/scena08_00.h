@@ -27,8 +27,12 @@ enum {
     SCENA08_RIPPLE_WAVES_COUNT      = 64,
 };
 
-#define SCRATCH_ROW_STRIDE 0x28
-#define SCRATCH_ROW_OFFSET 0x00
+#define SCRATCH_ROW_STRIDE              0x28
+#define SCRATCH_ROW_OFFSET              0x00
+
+/* Retail PS1 starts shifting at index 64 (off-by-one past the 64-entry ripple buffer);
+ * non-matching builds clamp to the last valid index (63) to avoid OOB writes. */
+#define SCENA08_RIPPLE_WAVE_SHIFT_START (SCENA08_RIPPLE_WAVES_COUNT PORT(-1))
 
 /* D_800E4C1E declared in area/area.h. */
 

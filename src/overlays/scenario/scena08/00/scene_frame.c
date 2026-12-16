@@ -492,7 +492,7 @@ MATCH static void Scene_PushRippleWave(u16 value) {
     s32 count;
     s32 index;
 
-    count = 64;
+    count = SCENA08_RIPPLE_WAVE_SHIFT_START;
     do {
         index = count & BYTE_MASK;
         count -= 1;
