@@ -1,6 +1,7 @@
 ["emi/bmagic/magic048/03"]
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = "Marks the selected battlers as damaged." }
 Battle_StepRangeToward = { addr = 0x800AF3A0, type = "func", source = "Moves the battle range one step toward a point: the range's x and y axes and its vertical span each move by the step along the unit direction to the point. battle/15 owns the body." }
+Battle_IsPointInRangeDepth = { addr = 0x800AF6B8, type = "func", alias = true }
 Battle_SlotIsBlocked = { addr = 0x801DB524, type = "func", alias = true, source = "Tells whether a battler slot can not be selected." }
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", source = "Integrates the effect velocity pairs the effect steps read; battle/03 owns the body." }
 Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true }

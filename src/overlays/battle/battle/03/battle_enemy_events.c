@@ -63,7 +63,7 @@ MATCH void Battle_DefeatEnemy(void) {
     if (((g_Battle.flags & BATTLE_STATE_INFLUENCE) != 0) && (g_Battle.influence_battler == SELF(PartyMember)->slot)) {
         g_Battle.flags &= ~BATTLE_STATE_INFLUENCE;
     }
-    func_800AD074(g_BattleCurrentEnemy->enemy_id.byte.type);
+    Battle_SetEnemyDefeated(g_BattleCurrentEnemy->enemy_id.byte.type);
     GFX_PaletteFreeFadeTarget(SELF(void));
     g_BattleCurrentEnemy->turn.damage_flags.value &=
         ~(BATTLER_DAMAGE_UNK_4 | BATTLER_DAMAGE_UNK_5 | BATTLER_DAMAGE_TAKEN);

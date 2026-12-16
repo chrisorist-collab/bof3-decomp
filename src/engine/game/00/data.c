@@ -30,7 +30,7 @@ u8 s_PaletteSlotDivisors[8] = {0x10, 0x01, 0x08, 0x04, 0x02, 0x00, 0x00, 0x00};
 u8 s_PaletteSlotStrides[8] = {0x10, 0x00, 0x20, 0x40, 0x80, 0xCC, 0xCC, 0xCC};
 
 /* D_801C7B08 */
-Callback g_GameCampMenuLoad[3] = {Game_LoadCampMenu, func_801E3E88, func_801E1680};
+Callback g_GameCampMenuLoad[3] = {Game_LoadCampMenu, func_801E3E88, Menu_RunConfigStep};
 
 /* D_801C7B14 */
 Callback g_GameModeHandlers[12] = {Game_NewGame,           Game_UpdateAreaLoad, Game_UpdateField,

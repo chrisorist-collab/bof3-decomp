@@ -1,6 +1,7 @@
 ["emi/bmagic/magic078/03"]
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = "Marks the selected battlers as damaged." }
 Battle_CellAddPrims = { addr = 0x800AF0F8, type = "func", source = "Depth-sorts and links a batch of primitives into the battle cell at (pos_x, pos_y) with layer bias seed, or rolls back g_GfxPrimCursor when out of bounds; battle/15 owns the body." }
+Battle_MoveRangeToward = { addr = 0x800AF2B4, type = "func", alias = true }
 Battle_IsInRangeDepth = { addr = 0x800AF5FC, type = "func", alias = true }
 Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }

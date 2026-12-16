@@ -98,7 +98,7 @@ MATCH static void Boss_EndFleeAnim(void) {
         flags = &g_Battle.outcome.result;
         *flags |= BATTLE_RESULT_VICTORY;
         g_Battle.outcome.reward_exp += g_BattleCurrentEnemy->exp;
-        func_800ACFF4();
+        Battle_ClearActor();
     }
 }
 
@@ -246,14 +246,14 @@ MATCH static void Boss_StepDiveCharge(void) {
     }
     type = (u8*)&g_Battle.target_selector;
     if (*type < 3) {
-        func_800AF2B4((BattleRange*)&g_Game.members[*type], 0x50);
+        Battle_MoveRangeToward((BattleRange*)&g_Game.members[*type], 0x50);
         if (Battle_IsInRangeDepth((BattleRange*)&g_Game.members[*type], 0x10000) != 0) {
             Script_Select(5);
             Battle_MarkDamaged(*type);
             SELF(PartyMember)->header.step++;
         }
     } else {
-        func_800AF2B4((BattleRange*)&ENEMY_COMBATANT(*type), 0x50);
+        Battle_MoveRangeToward((BattleRange*)&ENEMY_COMBATANT(*type), 0x50);
         if (Battle_IsInRangeDepth((BattleRange*)&ENEMY_COMBATANT(*type), 0x10000) != 0) {
             Script_Select(5);
             Battle_MarkDamaged(*type);

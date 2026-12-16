@@ -1239,7 +1239,7 @@ MATCH void Battle_EnemyEndEscape(void) {
     Battle_ClearSlotPending(SELF(PartyMember)->slot);
     g_BattleMessageState = 2;
     Battle_ClearEventSlots();
-    func_800ACFF4();
+    Battle_ClearActor();
 }
 
 /* func_801E5288 */

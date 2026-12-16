@@ -30,7 +30,8 @@ typedef u8 (*BossEventCallback)(u32 event);
 
 /* func_800AC844 */
 void Battle_ShowActorEntry(u8 entry_id);
-s32  func_800ACFF4(void);
+/* func_800ACFF4 */
+void Battle_ClearActor(void);
 /* func_801DDED8 */
 void Battle_EndVictory(void);
 /* func_801DDF00 */

@@ -82,7 +82,7 @@ MATCH void Game_ShopReturn(void) {
             Area_RunLoadingFrame();
             SYS_ThreadWait(1u);
         }
-        func_801F03D0();
+        Fairy_RollType8Labels();
     }
     g_GameMode          = GAME_MODE_FIELD;
     g_GameEntrySubstate = 0u;
@@ -106,7 +106,7 @@ MATCH void Game_FishingEnd(void) {
     s32* ptr_503C = &D_8014503C;
 
     *ptr_503C = *ptr_503C + 1;
-    func_801DE1C0();
+    Fishing_SpawnFish();
     UI_ModeSet(UI_MODE_FADE_IN);
     Camera_Update();
     Area_SceneDraw();

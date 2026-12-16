@@ -66,7 +66,7 @@ MATCH s32 Menu_ScanSaveCards(void) {
     for (g_SaveCardPort = 0; g_SaveCardPort < 2; g_SaveCardPort++) {
         SAVE_AccessFile(0, 0, 0, 0, 0);
         if (g_SaveCardStatus == CARD_EVENT_OK || g_SaveCardStatus == CARD_EVENT_NEW) {
-            count   = func_801EFCA8(g_NameEntryFormats, 0x10);
+            count   = SAVE_ScanDirectory(g_NameEntryFormats, 0x10);
             matched = 0;
             total   = 0;
             /* Each 0x18-byte save row holds a name and its packed count word at 0x14. */

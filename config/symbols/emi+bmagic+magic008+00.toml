@@ -5,6 +5,7 @@ Battle_SelectActiveBattlerScript = { addr = 0x800AEF98, type = "func", alias = t
 Battle_SetCellPaletteStp = { addr = 0x800AF8F0, type = "func", source = "Sets bit 15 (STP) of each palette entry after the first in the palette row of the battle sprite cell. battle/15 owns the body." }
 Battle_ClearCellPaletteEntry = { addr = 0x800AFAB8, type = "func", source = "Zeroes one palette entry (index 0x1F) of the palette row of the battle sprite cell. battle/15 owns the body." }
 Battle_CopyCellPalette = { addr = 0x800AFB48, type = "func", source = "Copies the palette rows of the battle sprite cell into the second palette bank and returns the value the effect keeps in unk_27, from the row divisor. battle/15 owns the body." }
+Battle_CopyPalette = { addr = 0x800AFC54, type = "func", alias = true }
 Battle_PlayActiveBattlerSE = { addr = 0x800AFC98, type = "func", alias = true, source = "Plays the active battler's SEs: a party member's two effect SEs, or the enemy SE and selection voice." }
 Battle_SelectStepRule = { addr = 0x800AFF98, type = "func", alias = true, source = "Defined in battle/battle/15; selects a battle step rule for a player battler." }
 g_BattleStatChangeStats = { addr = 0x800B6BF0, type = "u8", size = 0x4, source = "The stat multiplier each variant of the stat change effect changes (0 defense, 1 agility, 2 power, 3 intelligence); BMagic_SkillStrikeSpawnFollowUp passes the one its variant selects to Battle_TryStatChange. battle/15 owns the table." }

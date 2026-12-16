@@ -583,4 +583,4 @@ s_SkillOrderCursors = { addr = 0x801ED8A8, type = "u8", size = 0x10, source = "S
 s_SkillOrderGroups = { addr = 0x801ED8B8, type = "u8", size = 0x18, source = "The six skill order group bytes of each party slot, cleared by func_801D177C and swapped by Menu_SwapPartyMembers." }
 s_SkillOrderTypes = { addr = 0x801ED8D0, type = "u8", size = 0x12, source = "The six skill order type bytes of each party slot, cleared by func_801D177C and swapped by Menu_SwapPartyMembers." }
 SAVE_AccessFile = { addr = 0x801EEC30, type = "func", source = "Reads or writes the save file on the memory card: waits out the card status, loads the directory, opens the save file and transfers it through SAVE_TransferFile (body in start/09)." }
-func_801EFCA8 = { addr = 0x801EFCA8, type = "func", source = "The save-directory scan SAVE_ScanDirectory, which counts the save files whose name starts with the prefix; start/09 holds its body." }
+SAVE_ScanDirectory = { addr = 0x801EFCA8, type = "func", alias = true }

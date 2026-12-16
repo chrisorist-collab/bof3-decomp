@@ -39,7 +39,7 @@ MATCH static void Boss_EndEngineerForemanBattle(void) {
     }
     Battle_ShowActorEntry(2);
     Battle_CopyActorEntry(2, (PartyMember*)g_BattleEnemyBattlers, 1);
-    SELF_SET(func_800AC754(2));
+    SELF_SET(Battle_FindActorEntry(2));
     Area_SceneSelectRecord(0x5F);
     SELF(PartyMember)->scale_flag = 0;
     SELF(PartyMember)->mirror     = 0;
@@ -48,7 +48,7 @@ MATCH static void Boss_EndEngineerForemanBattle(void) {
     SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[0].frame_cells;
     Battle_ShowActorEntry(3);
     Battle_CopyActorEntry(3, (PartyMember*)&g_BattleEnemyBattlers[1], 1);
-    SELF_SET(func_800AC754(3));
+    SELF_SET(Battle_FindActorEntry(3));
     Area_SceneSelectRecord(0x5F);
     SELF(PartyMember)->scale_flag = 0;
     SELF(PartyMember)->mirror     = 0;

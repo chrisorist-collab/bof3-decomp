@@ -71,7 +71,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 /* func_800C1ABC */
 MATCH static void Boss_EndBattle(void) {
     Battle_ShowActorEntry(0);
-    SELF_SET(func_800AC754(0));
+    SELF_SET(Battle_FindActorEntry(0));
     Area_SceneSelectRecord(0xAA);
     SELF(Actor)->mirror     = 0;
     SELF(Actor)->scale_flag = 0;

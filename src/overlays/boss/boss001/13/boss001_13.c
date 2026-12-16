@@ -218,7 +218,7 @@ MATCH static void Boss_ChooseBattleEnding(void) {
 MATCH static void Boss_EndBattle(void) {
     Battle_ShowActorEntry(6);
     Battle_CopyActorEntry(6, (PartyMember*)g_BattleEnemyBattlers, 1);
-    SELF_SET(func_800AC754(6));
+    SELF_SET(Battle_FindActorEntry(6));
     Area_SceneSelectRecord(0x5F);
     SELF(PartyMember)->mirror     = 0;
     SELF(PartyMember)->scale_flag = 0;
@@ -227,7 +227,7 @@ MATCH static void Boss_EndBattle(void) {
     SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[0].frame_cells;
     Battle_ShowActorEntry(7);
     Battle_CopyActorEntry(7, (PartyMember*)&g_BattleEnemyBattlers[1], 1);
-    SELF_SET(func_800AC754(7));
+    SELF_SET(Battle_FindActorEntry(7));
     Area_SceneSelectRecord(0x5F);
     SELF(PartyMember)->mirror     = 0;
     SELF(PartyMember)->scale_flag = 0;

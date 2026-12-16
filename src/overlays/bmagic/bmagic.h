@@ -483,7 +483,6 @@ FAKE_ALIAS_DECL(u16 g_BattleEffectPalette[256]);
 extern u16* g_BattleDragonArchives[DRAGON_ARCHIVE_FORM_COUNT][DRAGON_ARCHIVE_FACING_COUNT];
 
 /* Per-image effect entry points whose name is a different symbol in another overlay; battle/battle/03 keeps its own view. */
-void func_800AFC54(void);
 void Effect_MarkDamagedOnZeroTick(void);
 void Effect_StartOnZeroTick(void);
 void Effect_PlayOnIdleTick(void);
@@ -518,7 +517,6 @@ void Effect_DrawTexturedQuad(void);
     } while (0)
 
 /* Prototypes the images of this group share. */
-u32  func_800AF6B8(u32 axis_34_bound, u32 axis_38_bound, s32 packed_span, u32 extent);
 void Effect_SetActorMatrixRolled(void);
 void Effect_SetActorMatrixQuarterRoll(void);
 void BMagic_DrawDarkRing(void);

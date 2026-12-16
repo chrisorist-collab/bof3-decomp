@@ -11,6 +11,8 @@
 u8          Battle_AbilityAllowsAnyTarget(void);
 /* func_8009AF7C */
 u8          Battle_ReturnTrue(void);
+/* func_800A2AE0 */
+s16         Battle_SumElementDamage(u8 battler_index, u16 element_mask);
 /* func_800A4458 */
 void        Battle_ResetPartyStats(void);
 /* func_800A9304 */
@@ -32,31 +34,40 @@ void        Battle_QueueActionEffect(s16 target_index, u8 battler_index);
 void        Battle_CommitCommand(s32 battler);
 /* func_800AC704 */
 s32         Battle_FindEnemySlotById(s32 enemy_id);
+/* func_800AC754 */
+Actor*      Battle_FindActorEntry(u8 entry_id);
 /* func_800AC870 */
 void        Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 mode);
 /* func_800AC934 */
 void        Battle_ClearActorEntry(u8 entry_id);
 /* func_800ACF80 */
 extern void Battle_ClearEnemyBattlers(void);
+/* func_800AD074 */
+void        Battle_SetEnemyDefeated(u32 bit_index);
 /* func_800AD26C */
 void        Battle_RunGeneIcon(void);
 /* func_800AEEC8 */
 void        Battle_QueueModeEffect(s32 effect_mode, u8 target_slot);
 /* func_800AEF98 */
 void        Battle_SelectActiveBattlerScript(s32 step, s32 payload);
-void        func_800AF2B4(BattleRange* target, s32 step);
+/* func_800AF2B4 */
+void        Battle_MoveRangeToward(BattleRange* target, s32 step);
 /* func_800AF4A0 */
 s32         Battle_StepRangeTowardOffset(BattleRange* target, s32 step, s32 angle_offset);
 /* func_800AF5FC */
 s32         Battle_IsInRangeDepth(BattleRange* target, u32 extent);
 /* func_800AF66C */
 u32         Battle_IsInRange(BattleRange* range, u32 extent);
+/* func_800AF6B8 */
+u32         Battle_IsPointInRangeDepth(u32 axis_34_bound, u32 axis_38_bound, s32 packed_span, u32 extent);
 /* func_800AF764 */
 void        Battle_ProjectRange(void);
 /* func_800AF814 */
 void        Battle_FadePoisonedBattler(u32 battler_index);
 /* func_800AF8F0 */
 void        Battle_SetCellPaletteStp(PartyMember* member);
+/* func_800AFC54 */
+void        Battle_CopyPalette(void);
 /* func_800AFC98 */
 void        Battle_PlayActiveBattlerSE(s32 effect_0, s32 effect_1);
 u8          Battle_SlotIsBlocked(u32 slot);

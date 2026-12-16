@@ -126,10 +126,10 @@ void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height);
 /* func_801DBD24 */
 void Menu_DrawClutStrip(u8 clut_index);
 void Master_PickQuitter(void);
-void func_801E1680(void);
 void Menu_RunConfigStep(void);
 s32  SAVE_ScanDirectory(const char* prefix, u8 length);
-void func_801F03D0(void);
+/* func_801F03D0 */
+void Fairy_RollType8Labels(void);
 /* func_801F16BC */
 void Fairy_RunCommu01Scene(void);
 /* func_801F18BC */

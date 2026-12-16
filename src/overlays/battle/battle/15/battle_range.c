@@ -296,7 +296,7 @@ MATCH u32 Battle_IsInRange(BattleRange* range, u32 extent) {
 }
 
 /* func_800AF6B8 */
-MATCH static u32 Battle_IsPointInRangeDepth(u32 axis_34_bound, u32 axis_38_bound, s32 packed_span, u32 extent) {
+MATCH u32 Battle_IsPointInRangeDepth(u32 axis_34_bound, u32 axis_38_bound, s32 packed_span, u32 extent) {
     BattleRange* work;
     u32          half_value;
     u32          span;
@@ -499,7 +499,7 @@ MATCH u32 Battle_CopyCellPalette(PartyMember* battler) {
 }
 
 /* func_800AFC54 */
-MATCH static void Battle_CopyPalette(void) {
+MATCH void Battle_CopyPalette(void) {
     u32        i;
     u16*       dest;
     const u16* src;

@@ -3,6 +3,7 @@ Battle_FindActorByEntry = { addr = 0x800AC7D0, type = "func", source = "battle r
 Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", alias = true, source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again." }
 Battle_CopyActorEntry = { addr = 0x800AC870, type = "func", alias = true, source = "Copies a record into the actor entry entry_id: mode 0 copies its state fields and marks the entry, mode 1 copies its position." }
 Battle_ClearActorEntry = { addr = 0x800AC934, type = "func", alias = true }
+Battle_ClearActor = { addr = 0x800ACFF4, type = "func", alias = true }
 g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }
 Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table the task mode byte selects" }
 Boss_InitEnemyScript = { addr = 0x800C1848, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }

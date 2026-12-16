@@ -306,7 +306,7 @@ MATCH void Game_MenuReturn(void) {
         while (EMI_IsReady() == 0) {
             SYS_ThreadWait(1u);
         }
-        func_801F03D0();
+        Fairy_RollType8Labels();
     }
     UI_ModeSet(UI_MODE_FAST_FADE_IN);
     Area_WaitWindowEffect(1u);

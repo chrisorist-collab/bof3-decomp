@@ -7,6 +7,8 @@ g_DragonFormMessageIds = { addr = 0x800B4C90, type = "u8", alias = true, source 
 Battle_CancelTurn = { addr = 0x801DD14C, type = "func", alias = true, source = "Cancels the battler's queued turn." }
 Battle_StartStatusFade = { addr = 0x801DDAB4, type = "func", alias = true }
 Battle_RestoreQueuedItem = { addr = 0x801DDFEC, type = "func", alias = true, source = "Restores the battler's queued item to inventory." }
+Battle_SetSlotPending = { addr = 0x801DE190, type = "func", alias = true }
+Battle_ClearSlotPending = { addr = 0x801DE1B0, type = "func", alias = true }
 Battle_QueueEvent = { addr = 0x801DE560, type = "func", alias = true, source = "Appends an event to the battle event ring." }
 Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true, source = "Claims a free battle effect slot." }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }

@@ -117,7 +117,7 @@ MATCH static void Boss_EndBattle(void) {
     u8* work;
 
     Battle_ShowActorEntry(0);
-    work = (u8*)func_800AC754(0);
+    work = (u8*)Battle_FindActorEntry(0);
     SELF_SET(work);
     work[0x2A] = 0;
     Script_Select(4);

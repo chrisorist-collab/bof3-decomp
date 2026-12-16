@@ -885,7 +885,6 @@ void Battle_DrawStatPopup(u8 texture_index);
 /* func_800AED5C */
 u8 Battle_TryStatChange(s32 stat_index, u32 battler_index);
 
-void Battle_MoveRangeToward(BattleRange* target, s32 step);
 /* func_800B01F0 */
 void Battle_RunAPPanelStep(void);
 /* func_800B0250 */

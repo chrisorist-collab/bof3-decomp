@@ -2,6 +2,7 @@
 g_ScratchPadHalves = { addr = 0x1F800000, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.cells.bytes", source = "ScratchPad.cells.halves at 0x1F800000 as signed halfwords; the magic effects read and set its first halfword as a vertical offset." }
 Battle_ApplyDamageFlags = { addr = 0x800A9610, type = "func", alias = true, source = "Applies the damage flags to the selected battlers." }
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = "Marks the selected battlers as damaged." }
+Battle_MoveRangeToward = { addr = 0x800AF2B4, type = "func", alias = true }
 Battle_IsInRange = { addr = 0x800AF66C, type = "func", alias = true }
 Battle_ProjectRange = { addr = 0x800AF764, type = "func", source = "Projects the battle range to the screen." }
 Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", source = "Centres the battle camera on the living battlers." }

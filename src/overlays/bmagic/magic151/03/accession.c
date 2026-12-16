@@ -206,7 +206,7 @@ MATCH static void BMagic_AccessionMerge(void) {
             Battle_CancelTurn(i);
         }
     }
-    func_801DE1B0(g_Battle.active_battler);
+    Battle_ClearSlotPending(g_Battle.active_battler);
     g_Game.members[0]                  = g_Game.members[g_Battle.active_battler];
     g_Game.members[0].slot             = 0;
     g_Game.members[0].pos.x.fixed      = g_EncounterOriginX;
@@ -244,7 +244,7 @@ MATCH static void BMagic_AccessionMerge(void) {
     g_Battle.flags &= ~BATTLE_STATE_INFLUENCE;
     task = SELF(PartyMember);
     SELF_SET(&g_Game.members[g_Battle.active_battler]);
-    func_801DE190(SELF(PartyMember)->slot);
+    Battle_SetSlotPending(SELF(PartyMember)->slot);
     SELF(PartyMember)->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
     Party_MemberLoadSprite(g_PartyArchiveMembers[g_SaveData.emi_loaded_character_index][0], 0);
     GFX_PaletteLoad(GAME_PALETTE_STAGE + SELF(PartyMember)->slot * 0x40, g_Battle.dragon_palette);

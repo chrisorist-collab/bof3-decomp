@@ -2,8 +2,6 @@
 #include "battle_15.h"
 #include "hooks/mods.h"
 
-static PartyMember* Battle_FindActorEntry(u8 entry_id);
-
 static void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy_id);
 
 /* func_800ABF5C */
@@ -145,13 +143,13 @@ MATCH s32 Battle_FindEnemySlotById(s32 enemy_id) {
 }
 
 /* func_800AC754 */
-MATCH static PartyMember* Battle_FindActorEntry(u8 entry_id) {
+MATCH Actor* Battle_FindActorEntry(u8 entry_id) {
     s32 index;
 
     for (index = 0; (u32)(index & BYTE_MASK) < BATTLE_ENTRY_COUNT; index++) {
         if (g_Actors[index & BYTE_MASK].vars[3] == BATTLE_ENTRY_TYPE &&
             g_Actors[index & BYTE_MASK].fish_row == entry_id) {
-            return (PartyMember*)&g_Actors[index & BYTE_MASK];
+            return &g_Actors[index & BYTE_MASK];
         }
     }
     return NULL;
@@ -182,7 +180,7 @@ MATCH void Battle_ShowActorEntry(u8 entry_id) {
 MATCH void Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 mode) {
     PartyMember* dest;
 
-    dest = Battle_FindActorEntry(entry_id & BYTE_MASK);
+    dest = (PartyMember*)Battle_FindActorEntry(entry_id & BYTE_MASK);
     switch (mode & BYTE_MASK) {
         case 0:
             dest->script_record = source_record->script_record;
@@ -359,7 +357,7 @@ MATCH void Battle_ClearEnemyBattlers(void) {
 }
 
 /* func_800ACFF4 */
-MATCH void Actor_Clear(void) {
+MATCH void Battle_ClearActor(void) {
     SELF(PartyMember)->header.flags = 0;
     SELF(PartyMember)->header.mode  = BATTLE_ENEMY_MODE_INIT;
     SELF(PartyMember)->header.step  = 0;
@@ -386,7 +384,7 @@ MATCH u32 Battle_IsEnemyDefeated(u32 bit_index) {
 
 /* Sets the bit at bit_index in the D_80144F60 bitmask. */
 /* func_800AD074 */
-MATCH static void Battle_SetEnemyDefeated(u32 bit_index) {
+MATCH void Battle_SetEnemyDefeated(u32 bit_index) {
     u32  word_index;
     u32* bit_words;
 

@@ -2,6 +2,7 @@
 D_80036C00 = { addr = 0x80036C00, type = "u16", size = 0x200, alias = true, source = "Row 26 of the palette arena, the source magic081 stages from." }
 g_BattleEffectPalette = { addr = 0x8003AC00, type = "u16", size = 0x200, alias = true, source = "Row 26 of the working palette copy, the row magic081 stages." }
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
+Battle_MoveRangeToward = { addr = 0x800AF2B4, type = "func", alias = true }
 Battle_ProjectRange = { addr = 0x800AF764, type = "func", source = "Projects the battle range to the screen." }
 Battle_CenterCamera = { addr = 0x800AFD9C, type = "func", source = "Centres the battle camera on the living battlers." }
 SND_SEQueueSelection = { addr = 0x8015D71C, type = "func", alias = true, source = "Marks the four effect voice slots free and queues the SE through SND_SEPlay." }

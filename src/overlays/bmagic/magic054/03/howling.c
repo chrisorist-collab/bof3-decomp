@@ -18,7 +18,7 @@ MATCH void BMagic_HowlingStart(void) {
     u8           i;
 
     if (g_Battle.encounter == BATTLE_ENC_MYRIA) {
-        func_800A9610(g_Battle.target_selector, 0x10);
+        Battle_ApplyDamageFlags(g_Battle.target_selector, 0x10);
         SELF(PartyMember)->header.mode = 3;
         SELF(PartyMember)->arg.count   = 0x1E;
         return;
@@ -31,11 +31,11 @@ MATCH void BMagic_HowlingStart(void) {
             Battler*     slot;
             PartyMember* work;
 
-            if (func_801DB524((u8)(i + 3)) != 0) {
+            if (Battle_SlotIsBlocked((u8)(i + 3)) != 0) {
                 continue;
             }
             Battle_RequestScriptAsEnemyActor((u8)(i + 3), 4);
-            index                                           = func_801E590C(1, 0x2C);
+            index                                           = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x2C);
             image                                           = (Battler*)&g_BattleEnemyBattlers[i];
             slot                                            = (Battler*)&g_BattleEffects[index & BYTE_MASK];
             *slot                                           = *image;
@@ -55,7 +55,7 @@ MATCH void BMagic_HowlingStart(void) {
             Battler*     slot;
             PartyMember* work;
 
-            if (func_801DB524(i) != 0) {
+            if (Battle_SlotIsBlocked(i) != 0) {
                 continue;
             }
             member = &g_Game.members[i];
@@ -64,7 +64,7 @@ MATCH void BMagic_HowlingStart(void) {
             Script_Select((u8)(member->facing + 0x10));
             SELF_SET(saved);
 
-            index                                           = func_801E590C(1, 0x2C);
+            index                                           = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x2C);
             image                                           = (Battler*)member;
             slot                                            = (Battler*)&g_BattleEffects[index & BYTE_MASK];
             *slot                                           = *image;

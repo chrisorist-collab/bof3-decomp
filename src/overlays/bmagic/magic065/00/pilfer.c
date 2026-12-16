@@ -27,7 +27,7 @@ MATCH void BMagic_PilferStart(void) {
     SELF(PartyMember)->arg.count   = 0x1E;
     SELF(PartyMember)->header.mode += 1;
     Battle_SelectActiveBattlerScript(12, 2);
-    slot                                           = func_801E590C(1, 0x45);
+    slot                                           = Battle_AllocEffect(BATTLE_EFFECT_MODE_MAGIC, 0x45);
     g_BattleEffects[slot & BYTE_MASK].target.party = SELF(PartyMember);
     row                                            = (Battler*)&g_Game.members[g_Battle.active_battler];
     *(Battler*)&g_BattleEffects[slot & BYTE_MASK]  = *row;

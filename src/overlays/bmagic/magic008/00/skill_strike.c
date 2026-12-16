@@ -87,7 +87,7 @@ MATCH void BMagic_SkillStrikeGlowEnd(void) {
     u16* battle_flags;
 
     if (SELF(PartyMember)->param.timer == 0xFF) {
-        func_800AFC54();
+        Battle_CopyPalette();
         Battle_SelectActiveBattlerScript(4, 0);
         battle_flags = &g_Battle.flags;
         *battle_flags |= 4;

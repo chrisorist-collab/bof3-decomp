@@ -145,7 +145,7 @@ MATCH void Menu_LoadGameReadDirectory(void) {
     SAVE_AccessFile(0, 0, 0, 0, 0);
     g_SaveSlotFirst = 0;
     if (g_SaveCardStatus == CARD_EVENT_OK) {
-        g_SaveSlotCount = func_801EFCA8(g_SaveFileNameFormat, 0x10);
+        g_SaveSlotCount = SAVE_ScanDirectory(g_SaveFileNameFormat, 0x10);
         if (g_SaveCardDirectory[0] != 0) {
             Menu_ClearSaveSlots();
             g_SaveSlotCount  = 3;

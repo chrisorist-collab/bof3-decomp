@@ -237,7 +237,7 @@ MATCH static void SAVE_ClearCard(void) { /* func_801EF1C0 */
 
 /* Formats the save-module name for the selected card port. */
 /* func_801EF200 */
-MATCH static s32 SAVE_FormatCard(void) { /* func_801EF200 */
+MATCH s32 SAVE_FormatCard(void) { /* func_801EF200 */
     char name[16];
 
     if (g_SaveCardPort == 0) {

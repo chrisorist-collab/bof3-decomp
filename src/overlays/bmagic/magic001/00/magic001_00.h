@@ -13,7 +13,7 @@ void Battle_ClearCellPaletteEntry(void* record);
 
 static inline void BMagic_ClearWorkFlagsAndStep(void) {
     if (SELF(PartyMember)->param.timer == 0) {
-        func_800AFC54();
+        Battle_CopyPalette();
         g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         SELF(PartyMember)->header.mode += 1;
     }

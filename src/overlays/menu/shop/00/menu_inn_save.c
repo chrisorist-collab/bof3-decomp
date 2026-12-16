@@ -873,7 +873,7 @@ MATCH void Menu_SaveFormatCard(void) {
     SAVE_DrawPortTabs(98, 76, g_SaveCardPortMask, g_SaveCardPort, 1);
     SAVE_AccessFile(0, 0, 0, 0, 0);
     if (g_SaveCardStatus == CARD_EVENT_OK || g_SaveCardStatus == CARD_EVENT_NEW) {
-        if (func_801EF200() != 0) {
+        if (SAVE_FormatCard() != 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 7));
             g_SaveCardStatus = SAVE_WRITE_STATUS_FORMAT_FAILED;
         } else {

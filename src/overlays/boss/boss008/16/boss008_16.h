@@ -35,9 +35,9 @@ extern Callback g_BossDoksenScriptHandlers[];
 /* D_801EB630 */
 
 /* The end-of-battle setup of one enemy slot. */
-#define BOSS008_END_BATTLE_BEGIN(slot)           \
-    Battle_ShowActorEntry(slot);                 \
-    SELF_SET((PartyMember*)func_800AC754(slot)); \
+#define BOSS008_END_BATTLE_BEGIN(slot)                   \
+    Battle_ShowActorEntry(slot);                         \
+    SELF_SET((PartyMember*)Battle_FindActorEntry(slot)); \
     Area_SceneSelectRecord(0x83)
 
 #define BOSS008_END_BATTLE_END()                                          \

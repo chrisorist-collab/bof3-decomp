@@ -1606,14 +1606,6 @@
     "0x801EC364":{"addr":2149499748,"field":"g_BattleEffects[0].pos","parent":"g_BattleEffects","symbol":"g_BattleEffectOrigin"}
   },
   "code_trampolines":[
-    [2148149984,"func_800A2AE0"],
-    [2148177424,"func_800A9610"],
-    [2148190036,"func_800AC754"],
-    [2148192244,"func_800ACFF4"],
-    [2148192372,"func_800AD074"],
-    [2148201140,"func_800AF2B4"],
-    [2148202168,"func_800AF6B8"],
-    [2148203604,"func_800AFC54"],
     [2148204928,"func_800B0180"],
     [2148212872,"func_800B2088"],
     [2148276228,"func_800C1804"],
@@ -1777,14 +1769,8 @@
     [2149408092,"func_801D5D5C"],
     [2149415632,"func_801D7AD0"],
     [2149423892,"func_801D9B14"],
-    [2149430564,"func_801DB524"],
-    [2149441936,"func_801DE190"],
-    [2149441968,"func_801DE1B0"],
-    [2149441984,"func_801DE1C0"],
-    [2149455488,"func_801E1680"],
     [2149459900,"func_801E27BC"],
     [2149465736,"func_801E3E88"],
-    [2149472524,"func_801E590C"],
     [2149485844,"func_801E8D14"],
     [2149486708,"func_801E9074"],
     [2149510148,"func_801EEC04"],
@@ -1881,7 +1867,6 @@
     [2149511568,"func_801EF190"],
     [2149511600,"func_801EF1B0"],
     [2149511648,"func_801EF1E0"],
-    [2149511680,"func_801EF200"],
     [2149511692,"func_801EF20C"],
     [2149511696,"func_801EF210"],
     [2149511752,"func_801EF248"],
@@ -1911,7 +1896,6 @@
     [2149513712,"func_801EF9F0"],
     [2149513844,"func_801EFA74"],
     [2149513912,"func_801EFAB8"],
-    [2149514408,"func_801EFCA8"],
     [2149514544,"func_801EFD30"],
     [2149514648,"func_801EFD98"],
     [2149515004,"func_801EFEFC"],
@@ -1919,7 +1903,6 @@
     [2149515288,"func_801F0018"],
     [2149515628,"func_801F016C"],
     [2149515856,"func_801F0250"],
-    [2149516240,"func_801F03D0"],
     [2149516424,"func_801F0488"],
     [2149517176,"func_801F0778"],
     [2149520020,"func_801F1294"],
@@ -3122,9 +3105,6 @@
       ],
       "id":"emi/battle/battle/03",
       "imports":[
-        [2148149984,"func_800A2AE0",["emi/battle/battle/15"]],
-        [2148192244,"func_800ACFF4",["emi/battle/battle/15"]],
-        [2148192372,"func_800AD074",["emi/battle/battle/15"]],
         [2148276228,"func_800C1804",["emi/boss/boss002/16","emi/boss/boss008/16","emi/boss/boss012/16","emi/boss/boss014/16","emi/boss/boss015/16","emi/boss/boss017/16","emi/boss/boss022/13","emi/boss/boss023/16","emi/boss/boss024/16","emi/boss/boss028/16","emi/boss/boss029/16","emi/boss/boss030/16","emi/boss/boss031/13","emi/boss/boss032/16","emi/boss/boss033/16","emi/boss/boss037/16","emi/boss/boss038/16","emi/boss/boss040/16","emi/boss/boss042/16","emi/boss/boss049/16"]],
         [2148276240,"func_800C1810",["emi/boss/boss036/16","emi/boss/boss050/16","emi/boss/boss052/16"]],
         [2148276244,"func_800C1814",["emi/boss/boss051/16"]],
@@ -3879,7 +3859,7 @@
         [2148190516,48,"Battle_ClearActorEntry"],
         [2148190564,1564,"Battle_PlaceEnemyPanels"],
         [2148192128,116,"Battle_ClearEnemyBattlers"],
-        [2148192244,80,"Actor_Clear"],
+        [2148192244,80,"Battle_ClearActor"],
         [2148192324,48,"Battle_IsEnemyDefeated"],
         [2148192372,52,"Battle_SetEnemyDefeated"],
         [2148192424,452,"Battle_SetEnemyPanelOffset"],
@@ -4546,9 +4526,7 @@
         [2149522380,32,"BMagic_SkillStrikeThreeBlowsClear"]
       ],
       "id":"emi/bmagic/magic008/00",
-      "imports":[
-        [2148203604,"func_800AFC54",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":335,
       "ptr_aliases":[],
@@ -4808,10 +4786,7 @@
         [2149520340,604,"BMagic_DrawShadow"]
       ],
       "id":"emi/bmagic/magic015/00",
-      "imports":[
-        [2148201140,"func_800AF2B4",["emi/battle/battle/15"]],
-        [2148203604,"func_800AFC54",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":333,
       "ptr_aliases":[],
@@ -4858,9 +4833,7 @@
         [2149513584,32,"Effect_End"]
       ],
       "id":"emi/bmagic/magic017/03",
-      "imports":[
-        [2148203604,"func_800AFC54",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":334,
       "ptr_aliases":[],
@@ -4917,10 +4890,7 @@
         [2149514632,304,"BMagic_DisembowelDrawFlash"]
       ],
       "id":"emi/bmagic/magic020/03",
-      "imports":[
-        [2148201140,"func_800AF2B4",["emi/battle/battle/15"]],
-        [2148203604,"func_800AFC54",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":336,
       "ptr_aliases":[],
@@ -5470,9 +5440,7 @@
         [2149512864,376,"BMagic_DreamBreathTargetMeanZ"]
       ],
       "id":"emi/bmagic/magic048/03",
-      "imports":[
-        [2148202168,"func_800AF6B8",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":347,
       "ptr_aliases":[],
@@ -5658,11 +5626,7 @@
         [2149512740,52,"Effect_TickDownAndClear"]
       ],
       "id":"emi/bmagic/magic054/03",
-      "imports":[
-        [2148177424,"func_800A9610",["emi/battle/battle/15"]],
-        [2149430564,"func_801DB524",["emi/battle/battle/03"]],
-        [2149472524,"func_801E590C",["emi/battle/battle/03","emi/etc/start/08"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":351,
       "ptr_aliases":[],
@@ -5771,9 +5735,7 @@
         [2149517092,32,"Effect_End"]
       ],
       "id":"emi/bmagic/magic056/03",
-      "imports":[
-        [2148203604,"func_800AFC54",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":353,
       "ptr_aliases":[],
@@ -6303,9 +6265,7 @@
         [2149512232,224,"BMagic_SetTextItemName"]
       ],
       "id":"emi/bmagic/magic065/00",
-      "imports":[
-        [2149472524,"func_801E590C",["emi/battle/battle/03","emi/etc/start/08"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":361,
       "ptr_aliases":[],
@@ -6987,9 +6947,7 @@
         [2149517256,176,"Effect_SetActorMatrix"]
       ],
       "id":"emi/bmagic/magic078/03",
-      "imports":[
-        [2148201140,"func_800AF2B4",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":373,
       "ptr_aliases":[],
@@ -7135,9 +7093,7 @@
         [2149513760,100,"BMagic_AllocEffect"]
       ],
       "id":"emi/bmagic/magic081/03",
-      "imports":[
-        [2148201140,"func_800AF2B4",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":375,
       "ptr_aliases":[],
@@ -8351,9 +8307,7 @@
         [2149512896,1500,"BMagic_HypnotizeDrawQuads"]
       ],
       "id":"emi/bmagic/magic108/03",
-      "imports":[
-        [2148202168,"func_800AF6B8",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":398,
       "ptr_aliases":[],
@@ -9155,9 +9109,7 @@
         [2149519788,176,"BMagic_ShadowBreathMoteProject"]
       ],
       "id":"emi/bmagic/magic126/03",
-      "imports":[
-        [2148201140,"func_800AF2B4",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":414,
       "ptr_aliases":[],
@@ -9836,10 +9788,7 @@
         [2149523848,796,"BMagic_DrawGlowRingOuter"]
       ],
       "id":"emi/bmagic/magic151/03",
-      "imports":[
-        [2149441936,"func_801DE190",["emi/battle/battle/03"]],
-        [2149441968,"func_801DE1B0",["emi/battle/battle/03"]]
-      ],
+      "imports":[],
       "load":2149510144,
       "module_id":426,
       "ptr_aliases":[],
@@ -10927,9 +10876,7 @@
         [2148278368,284,"Boss_EndBattle"]
       ],
       "id":"emi/boss/boss001/13",
-      "imports":[
-        [2148190036,"func_800AC754",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":286,
       "ptr_aliases":[],
@@ -10999,9 +10946,7 @@
         [2148278164,8,"Boss_EndSample1Battle"]
       ],
       "id":"emi/boss/boss002/16",
-      "imports":[
-        [2148192244,"func_800ACFF4",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":287,
       "ptr_aliases":[],
@@ -11058,9 +11003,7 @@
         [2148279716,380,"Boss_EndMinerForemanBattle"]
       ],
       "id":"emi/boss/boss004/13",
-      "imports":[
-        [2148190036,"func_800AC754",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":288,
       "ptr_aliases":[],
@@ -11319,9 +11262,7 @@
         [2148279356,412,"Boss_EndRescueBattle"]
       ],
       "id":"emi/boss/boss013/16",
-      "imports":[
-        [2148190036,"func_800AC754",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":292,
       "ptr_aliases":[],
@@ -11597,9 +11538,7 @@
         [2148277348,76,"Boss_EndBattle"]
       ],
       "id":"emi/boss/boss021/16",
-      "imports":[
-        [2148190036,"func_800AC754",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":297,
       "ptr_aliases":[],
@@ -11641,9 +11580,7 @@
         [2148276924,92,"Boss_EndBattle"]
       ],
       "id":"emi/boss/boss022/13",
-      "imports":[
-        [2148190036,"func_800AC754",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":298,
       "ptr_aliases":[],
@@ -12004,9 +11941,7 @@
         [2148276844,76,"Boss_EndBattle"]
       ],
       "id":"emi/boss/boss031/13",
-      "imports":[
-        [2148190036,"func_800AC754",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":305,
       "ptr_aliases":[],
@@ -12046,9 +11981,7 @@
         [2148277228,64,"Boss_EndBattle"]
       ],
       "id":"emi/boss/boss032/16",
-      "imports":[
-        [2148190036,"func_800AC754",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":306,
       "ptr_aliases":[],
@@ -12112,10 +12045,7 @@
         [2148279972,160,"Effect_ShakeScreen"]
       ],
       "id":"emi/boss/boss033/16",
-      "imports":[
-        [2148192244,"func_800ACFF4",["emi/battle/battle/15"]],
-        [2148201140,"func_800AF2B4",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":307,
       "ptr_aliases":[],
@@ -12178,9 +12108,7 @@
         [2148279252,740,"Boss_DrawSpinningSprite"]
       ],
       "id":"emi/boss/boss034/16",
-      "imports":[
-        [2148190036,"func_800AC754",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":308,
       "ptr_aliases":[],
@@ -12662,9 +12590,7 @@
         [2148278044,32,"Boss_ResetEffect"]
       ],
       "id":"emi/boss/boss052/16",
-      "imports":[
-        [2148190036,"func_800AC754",["emi/battle/battle/15"]]
-      ],
+      "imports":[],
       "load":2148276224,
       "module_id":318,
       "ptr_aliases":[],
@@ -16122,13 +16048,13 @@
         [2149406260,"func_801D5634",["emi/etc/bate/00"]],
         [2149415632,"func_801D7AD0",["emi/etc/bate/00"]],
         [2149423892,"func_801D9B14",["emi/world00/area030/04"]],
-        [2149441984,"func_801DE1C0",["emi/world00/area030/04"]],
+        [2149441984,"Fishing_SpawnFish"],
         [2149452752,"Fishing_RunFrame"],
         [2149452832,"Fishing_RunShopStep"],
         [2149452864,"Fishing_RunSceneFrame"],
-        [2149455488,"func_801E1680",["emi/etc/start/08"]],
+        [2149455488,"Menu_RunConfigStep"],
         [2149465736,"func_801E3E88",["emi/etc/start/08"]],
-        [2149516240,"func_801F03D0",["emi/etc/commu00/00"]],
+        [2149516240,"Fairy_RollType8Labels"],
         [2149520020,"func_801F1294",["emi/bmagic/magic008/00","emi/etc/commu00/00"]],
         [2149520072,"func_801F12C8",["emi/etc/commu00/00"]],
         [2149520152,"func_801F1318",["emi/bmagic/magic151/03","emi/etc/commu00/00"]],
@@ -17712,7 +17638,6 @@
       ],
       "id":"emi/etc/shop/00",
       "imports":[
-        [2149511680,"func_801EF200",["emi/bmagic/magic015/00","emi/bmagic/magic132/03","emi/etc/start/09"]],
         [2149511804,"func_801EF27C",["emi/bmagic/magic041/03","emi/bmagic/magic056/03","emi/bmagic/magic104/03","emi/bmagic/magic115/03","emi/etc/start/09"]]
       ],
       "load":2149387264,
@@ -18472,9 +18397,7 @@
         [2149494680,1404,"Menu_DrawGenePanel"]
       ],
       "id":"emi/etc/start/08",
-      "imports":[
-        [2149514408,"func_801EFCA8",["emi/etc/start/09"]]
-      ],
+      "imports":[],
       "load":2149387264,
       "module_id":18,
       "ptr_aliases":[],

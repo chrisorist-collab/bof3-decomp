@@ -45,11 +45,6 @@ extern s32 D_801EC36C;
 /* func_800A68A4 */
 void Battle_EnterDragonForm(void);
 
-/* func_801DE190 */
-void func_801DE190(u8 slot);
-
-/* func_801DE1B0 */
-void func_801DE1B0(u8 slot);
 /* func_801F14D0 */
 void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask);
 

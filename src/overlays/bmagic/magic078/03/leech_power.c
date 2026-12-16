@@ -388,7 +388,7 @@ MATCH void Effect_PlayCueAtTick(void) {
 
 /* func_801F014C */
 MATCH void Effect_ApproachTarget(void) {
-    func_800AF2B4((BattleRange*)g_BattleEffectBattler, 0x30);
+    Battle_MoveRangeToward((BattleRange*)g_BattleEffectBattler, 0x30);
     COORD_INT(SELF(PartyMember)->pos.z) = COORD_INT(SELF(PartyMember)->pos.z) + 0x10;
     if (Battle_IsInRangeDepth((BattleRange*)g_BattleEffectBattler, 0x1C000) != 0) {
         SELF(PartyMember)->timer = 30;
@@ -413,7 +413,7 @@ MATCH void BMagic_LeechPowerOrbMerge(void) {
     PartyMember* linked;
 
     linked = SELF(PartyMember)->linked;
-    func_800AF2B4((BattleRange*)g_BattleEffectBattler, 8);
+    Battle_MoveRangeToward((BattleRange*)g_BattleEffectBattler, 8);
     if (Battle_IsInRangeDepth((BattleRange*)g_BattleEffectBattler, 0x4000) != 0) {
         linked->param.timer      = 2;
         SELF(PartyMember)->timer = 0;

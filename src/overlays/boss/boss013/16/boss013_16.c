@@ -346,7 +346,7 @@ MATCH static void Boss_EndRescueBattle(void) {
     if (!(g_Battle.outcome.result & BATTLE_RESULT_VICTORY)) {
         if (!(g_Battle.boss_flags & 0x1)) {
             Battle_ShowActorEntry(2);
-            SELF_SET(func_800AC754(2));
+            SELF_SET(Battle_FindActorEntry(2));
             Area_SceneSelectRecord(0xF9);
             SELF(PartyMember)->active_flags &= 0xFE;
             if (g_Battle.boss_flags & 0x40) {
@@ -357,13 +357,13 @@ MATCH static void Boss_EndRescueBattle(void) {
             SELF(PartyMember)->mirror = 1;
         }
         Battle_ShowActorEntry(1);
-        SELF_SET(func_800AC754(1));
+        SELF_SET(Battle_FindActorEntry(1));
         Area_SceneSelectRecord(0xEF);
         Script_Select(0);
         SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[1].script_pc;
         SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[1].frame_cells;
         Battle_ShowActorEntry(0);
-        SELF_SET(func_800AC754(0));
+        SELF_SET(Battle_FindActorEntry(0));
         Area_SceneSelectRecord(0xEE);
         Script_Select(0);
         SELF(PartyMember)->script_pc   = g_BattleEnemyBattlers[0].script_pc;

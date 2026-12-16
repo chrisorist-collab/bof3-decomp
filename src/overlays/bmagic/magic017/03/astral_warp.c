@@ -66,7 +66,7 @@ MATCH void BMagic_AstralWarpStart(void) {
 MATCH void BMagic_AstralWarpEnd(void) {
     u16* flags;
 
-    func_800AFC54();
+    Battle_CopyPalette();
     BATTLE_RAISE_STATE(BATTLE_STATE_EFFECT_PLAYING);
     Effect_Reset();
 }

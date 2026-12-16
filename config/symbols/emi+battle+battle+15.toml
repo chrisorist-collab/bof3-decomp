@@ -390,7 +390,7 @@ Battle_CopyActorEntry = { addr = 0x800AC870, type = "func", source = "Copies a r
 Battle_ClearActorEntry = { addr = 0x800AC934, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_PlaceEnemyPanels = { addr = 0x800AC964, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_ClearEnemyBattlers = { addr = 0x800ACF80, type = "func", source = "battle routine; role read from the body and its callers" }
-Actor_Clear = { addr = 0x800ACFF4, type = "func", source = "Clears an actor record." }
+Battle_ClearActor = { addr = 0x800ACFF4, type = "func", source = "Clears an actor record." }
 Battle_IsEnemyDefeated = { addr = 0x800AD044, type = "func", source = "Tests the bit of an enemy type in the bit set D_80144F60 that Battle_DefeatEnemy fills; Battle_InitEnemy stores the result in the battler's unk_7F, which the enemy name panel reads." }
 Battle_SetEnemyDefeated = { addr = 0x800AD074, type = "func", source = "Sets the bit of an enemy type in the bit set D_80144F60; Battle_DefeatEnemy calls it and Battle_IsEnemyDefeated reads it." }
 Battle_SetEnemyPanelOffset = { addr = 0x800AD0A8, type = "func", source = "battle routine; role read from the body and its callers" }

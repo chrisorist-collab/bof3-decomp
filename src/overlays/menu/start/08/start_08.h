@@ -821,7 +821,6 @@ void        Menu_PartyListPanelSlideLeft(void);
 /* func_801EAEC4 */
 void        Menu_GenePanel(void);
 extern s8   SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset);
-extern s32  func_801EFCA8(char* prefix, u8 length);
 
 /* Slide the master panel in to x 320 and stop it there. */
 static inline void Menu_SlidePanelIn(void) {

@@ -90,8 +90,8 @@ MATCH static void BMagic_HypnotizeChildFly(void) {
     vec.vz = SELF(PartyMember)->vars[5] >> 0x11;
     /* The retail build passes the never-written pad slot in the vector. */
     Battle_StepRangeToward(vec, 0x20);
-    if (func_800AF6B8(SELF(PartyMember)->vars[3], SELF(PartyMember)->vars[4], SELF(PartyMember)->vars[5], 0x8000) !=
-        0) {
+    if (Battle_IsPointInRangeDepth(SELF(PartyMember)->vars[3], SELF(PartyMember)->vars[4], SELF(PartyMember)->vars[5],
+                                   0x8000) != 0) {
         SELF(PartyMember)->header.mode += 1;
     }
 }

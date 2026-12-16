@@ -9,6 +9,7 @@ Battle_RunEscapeCommand = { addr = 0x8009B274, type = "func", alias = true, sour
 Battle_TriggerEnemyEvents = { addr = 0x8009BBE8, type = "func", source = "Walks the four event packets of the current enemy and triggers each one whose condition holds, once per battle unless it is a repeating trigger." }
 Battle_RunEnemyEvents = { addr = 0x8009BFC4, type = "func", alias = true, source = "Defined in battle/battle/15; Runs the enemy event packets of the eight enemy slots, firing or clearing each by its condition." }
 Battle_ApplyQueuedHit = { addr = 0x8009D198, type = "func", source = "battle routine; role read from the body and its callers" }
+Battle_SumElementDamage = { addr = 0x800A2AE0, type = "func", alias = true }
 Battle_AddStatus = { addr = 0x800A31E0, type = "func", source = "Adds the status bits of the mask to one battler (players below 3, enemies from 3): each bit goes into g_Battle.pending_status unless the battler already has it or a blocking status, then the merged word is stored back and published." }
 Battle_CureStatus = { addr = 0x800A36F0, type = "func", source = "Cures the status bits of the mask on one battler: clears them from its status word, restores a confused battler's position and publishes the new status through the work cell." }
 Battle_RollStatusHit = { addr = 0x800A3DF8, type = "func", source = "the same hit roll with the status element" }
@@ -37,6 +38,8 @@ Battle_StartHitEffect = { addr = 0x800AB910, type = "func", source = "queues the
 Battle_InitEncounter = { addr = 0x800ABBA4, type = "func", source = "loads the scripted encounter or the enemies" }
 Battle_PlaceEnemyPanels = { addr = 0x800AC964, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_ClearEnemyBattlers = { addr = 0x800ACF80, type = "func", source = "Defined in a sibling battle image; called from here." }
+Battle_ClearActor = { addr = 0x800ACFF4, type = "func", alias = true }
+Battle_SetEnemyDefeated = { addr = 0x800AD074, type = "func", alias = true }
 Battle_RunGeneIcon = { addr = 0x800AD26C, type = "func", source = "runs the gene icon step handlers (start, run, end) through Battle_DispatchEffect" }
 Battle_RunAccessionIcon = { addr = 0x800AD69C, type = "func", alias = true, source = "Defined in battle/battle/15; dispatches the Dragon Gene accession icon step." }
 Battle_RunGeneListIcon = { addr = 0x800AD9CC, type = "func", alias = true, source = "Defined in battle/battle/15; dispatches the saved gene-list row icon step." }

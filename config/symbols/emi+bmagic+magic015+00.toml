@@ -1,12 +1,14 @@
 ["emi/bmagic/magic015/00"]
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", alias = true, source = "Marks the selected battlers as damaged." }
 Battle_SelectActiveBattlerScript = { addr = 0x800AEF98, type = "func", alias = true, source = "Selects the active battler's actor script for a step and payload; a party member's facing offsets the step." }
+Battle_MoveRangeToward = { addr = 0x800AF2B4, type = "func", alias = true }
 Battle_StepRangeTowardOffset = { addr = 0x800AF4A0, type = "func", alias = true }
 Battle_IsInRangeDepth = { addr = 0x800AF5FC, type = "func", alias = true }
 Battle_IsInRange = { addr = 0x800AF66C, type = "func", alias = true }
 Battle_SetCellPaletteStp = { addr = 0x800AF8F0, type = "func", source = "Sets bit 15 (STP) of each palette entry after the first in the palette row of the battle sprite cell. battle/15 owns the body." }
 Battle_ClearCellPaletteEntry = { addr = 0x800AFAB8, type = "func", source = "Zeroes one palette entry (index 0x1F) of the palette row of the battle sprite cell. battle/15 owns the body." }
 Battle_CopyCellPalette = { addr = 0x800AFB48, type = "func", source = "Copies the palette rows of the battle sprite cell into the second palette bank and returns the value the effect keeps in unk_27, from the row divisor. battle/15 owns the body." }
+Battle_CopyPalette = { addr = 0x800AFC54, type = "func", alias = true }
 Battle_PlayActiveBattlerSE = { addr = 0x800AFC98, type = "func", alias = true, source = "Plays the active battler's SEs: a party member's two effect SEs, or the enemy SE and selection voice." }
 Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }

@@ -46,7 +46,7 @@ MATCH static void Boss_EndFleeAnim(void) {
         Battle_ClearSlotPending(SELF(Actor)->vars[2]);
         flags = &g_Battle.outcome.result;
         *flags |= BATTLE_RESULT_VICTORY;
-        func_800ACFF4();
+        Battle_ClearActor();
     }
 }
 

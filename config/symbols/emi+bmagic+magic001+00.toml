@@ -5,6 +5,7 @@ Battle_SelectActiveBattlerScript = { addr = 0x800AEF98, type = "func", alias = t
 Battle_SetCellPaletteStp = { addr = 0x800AF8F0, type = "func", source = "Sets bit 15 (STP) of each palette entry after the first in the palette row of the battle sprite cell. battle/15 owns the body." }
 Battle_ClearCellPaletteEntry = { addr = 0x800AFAB8, type = "func", source = "Zeroes one palette entry (index 0x1F) of the palette row of the battle sprite cell. battle/15 owns the body." }
 Battle_CopyCellPalette = { addr = 0x800AFB48, type = "func", source = "Copies the palette rows of the battle sprite cell into the second palette bank and returns the value the effect keeps in unk_27, from the row divisor. battle/15 owns the body." }
+Battle_CopyPalette = { addr = 0x800AFC54, type = "func", alias = true }
 Battle_PlayActiveBattlerSE = { addr = 0x800AFC98, type = "func", alias = true, source = "Plays the active battler's SEs: a party member's two effect SEs, or the enemy SE and selection voice." }
 g_BattleSelectedActor = { addr = 0x8014638C, type = "PartyMember", size = 0x4, alias = true, field = "g_Battle.selected_actor", source = "The selected battle actor; the selected_actor member of g_Battle." }
 Effect_RotatePosition = { addr = 0x801DD350, type = "func", alias = true, source = "Integrates the effect velocity pairs the magic044 step reads; battle/03 owns the body." }

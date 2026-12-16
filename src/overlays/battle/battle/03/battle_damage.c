@@ -366,7 +366,7 @@ MATCH static u32 Battle_ScaleDamage(u32 unused, u8 battler_index, s32 damage_val
     damage   = ((damage * value) >> 8) * g_BattleDamageMultipliers[RANDOM_MASK(7u)] >> 8;
     elements = *scratch;
     if (elements & (ELEM_FIRE | ELEM_FROST | ELEM_ELECTRIC | ELEM_EARTH | ELEM_WIND)) {
-        element = func_800A2AE0(battler_index, elements);
+        element = Battle_SumElementDamage(battler_index, elements);
         damage  = (damage * element) / PERCENT_FULL;
     }
     if ((*scratch & ELEM_HOLY) != 0u) {

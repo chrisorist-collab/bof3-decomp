@@ -67,7 +67,7 @@ MATCH void BMagic_SacrificeInit(void) {
 MATCH void BMagic_SacrificeEnd(void) {
     if (SELF(PartyMember)->param.timer == 0) {
         g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
-        func_800AFC54();
+        Battle_CopyPalette();
         Battle_SelectActiveBattlerScript(0x1C, 0);
         Battle_MarkDamaged(g_Battle.target_selector);
         if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {

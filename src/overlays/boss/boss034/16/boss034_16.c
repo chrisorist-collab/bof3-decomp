@@ -241,7 +241,7 @@ MATCH static void Boss_ChooseMikbaEnding(void) {
 /* func_800C22D0 */
 MATCH static void Boss_EndMikbaBattle(void) {
     Battle_ShowActorEntry(0);
-    SELF_SET(func_800AC754(0));
+    SELF_SET(Battle_FindActorEntry(0));
     Area_SceneSelectRecord(0x1C1);
     Script_Select(8);
     SELF(PartyMember)->mirror      = 1;

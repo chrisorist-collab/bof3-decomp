@@ -692,7 +692,8 @@ void  func_801D50E8(s16 x, s16 y, s16 width, s32 height, s32 window_style);
 void  func_801D5634(s32 index, s16 x, s16 y, u8* patch, u8 hide_changes, void* task);
 void  func_801D7AD0(MenuPanelTask* task);
 void  func_801D9B14(void);
-void  func_801DE1C0(void);
+/* func_801DE1C0 */
+void  Fishing_SpawnFish(void);
 /* func_801E0BD0 */
 void  Fishing_RunFrame(void);
 /* func_801E0C20 */

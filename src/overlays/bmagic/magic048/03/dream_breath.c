@@ -94,8 +94,8 @@ MATCH static void BMagic_DreamBreathMoteFly(void) {
     if (SELF(PartyMember)->timer != 16) {
         SELF(PartyMember)->timer += 1;
     }
-    if (func_800AF6B8(SELF(PartyMember)->vars[0], SELF(PartyMember)->vars[1], SELF(PartyMember)->pos.z.fixed,
-                      0x60000) != 0) {
+    if (Battle_IsPointInRangeDepth(SELF(PartyMember)->vars[0], SELF(PartyMember)->vars[1],
+                                   SELF(PartyMember)->pos.z.fixed, 0x60000) != 0) {
         SELF(PartyMember)->header.step += 1;
     }
 }

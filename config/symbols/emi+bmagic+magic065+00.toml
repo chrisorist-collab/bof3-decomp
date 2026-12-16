@@ -4,6 +4,7 @@ Battle_SelectActiveBattlerScript = { addr = 0x800AEF98, type = "func", alias = t
 Battle_PlayActiveBattlerSE = { addr = 0x800AFC98, type = "func", alias = true, source = "Plays the active battler's SEs: a party member's two effect SEs, or the enemy SE and selection voice." }
 Battle_SelectStepRule = { addr = 0x800AFF98, type = "func", alias = true, source = "Defined in battle/battle/15; selects a battle step rule for a player battler." }
 Battle_AddMessage = { addr = 0x801DE8C0, type = "func", alias = true, source = "Appends a record to the battle selection ring." }
+Battle_AllocEffect = { addr = 0x801E590C, type = "func", alias = true }
 Effect_Reset = { addr = 0x801E5988, type = "func", source = "Clears every timer, state and flag byte of the shared BattleEffect work record; every effect countdown calls it first. battle/03 owns the body." }
 g_BattleEffectBattler = { addr = 0x801EB4E0, type = "PartyMember*", size = 0x4, source = "the battler the running effect acts on; Battle_UpdateEffects stores it for each effect step (emi/battle/battle/03 owns the cell)" }
 g_BattleEnemyBattlers = { addr = 0x801EB630, type = "EnemyBattler", alias = true }

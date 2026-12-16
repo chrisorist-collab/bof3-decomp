@@ -2,6 +2,8 @@
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
 Battle_FindActorByEntry = { addr = 0x800AC7D0, type = "func", source = "battle routine; role read from the body and its callers" }
 Battle_ClearActorEntry = { addr = 0x800AC934, type = "func", alias = true }
+Battle_ClearActor = { addr = 0x800ACFF4, type = "func", alias = true }
+Battle_MoveRangeToward = { addr = 0x800AF2B4, type = "func", alias = true }
 Battle_IsInRangeDepth = { addr = 0x800AF5FC, type = "func", alias = true }
 g_BattleScrollDeltas = { addr = 0x800B44C0, type = "BattleScrollDelta", size = 0x8, alias = true, source = "The camera scroll step of each scroll direction." }
 g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }

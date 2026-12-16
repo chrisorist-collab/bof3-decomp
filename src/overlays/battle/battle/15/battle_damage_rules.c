@@ -3,7 +3,6 @@
 #include "hooks/mods.h"
 
 static s16  Battle_GetElementDamage(u8 battler_index, u16 element_mask);
-static s16  Battle_SumElementDamage(u8 battler_index, u16 element_mask);
 static bool Battle_LacksAccessory(s32 battler_index, s32 compare_value);
 static u8   Battle_LacksHelmet(s32 battler_index, s32 compare_value);
 
@@ -69,7 +68,7 @@ MATCH s16 Battle_RollActionDamage(u8 unused, u8 battler_index, u16 base_value, u
 }
 
 /* func_800A2AE0 */
-MATCH static s16 Battle_SumElementDamage(u8 battler_index, u16 element_mask) {
+MATCH s16 Battle_SumElementDamage(u8 battler_index, u16 element_mask) {
     s32 result = 0;
     u8  element_index;
 

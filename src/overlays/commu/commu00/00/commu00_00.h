@@ -276,8 +276,7 @@ void Fairy_LoadCommu05(void);
 /* func_801F235C */
 void Fairy_EndCommu05Load(void);
 
-s32  Fairy_CountFairies(void);
-void Fairy_RollType8Labels(void);
+s32 Fairy_CountFairies(void);
 
 /* View of SaveData starting at battle_count (+0x754), matching the register base
  * Fairy_ProgressType5Rooms, Fairy_ProgressType11Rooms, and Fairy_JoinVillage keep for

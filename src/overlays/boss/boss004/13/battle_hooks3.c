@@ -39,7 +39,7 @@ MATCH static void Boss_EndMinerForemanBattle(void) {
     }
     Battle_ShowActorEntry(4);
     Battle_CopyActorEntry(4, (PartyMember*)g_BattleEnemyBattlers, 1);
-    SELF_SET(func_800AC754(4));
+    SELF_SET(Battle_FindActorEntry(4));
     Area_SceneSelectRecord(0x5F);
     SELF(PartyMember)->scale_flag = 0;
     SELF(PartyMember)->mirror     = 1;
@@ -48,7 +48,7 @@ MATCH static void Boss_EndMinerForemanBattle(void) {
     SELF(PartyMember)->frame_cells = g_BattleEnemyBattlers[0].frame_cells;
     Battle_ShowActorEntry(5);
     Battle_CopyActorEntry(5, (PartyMember*)&g_BattleEnemyBattlers[1], 1);
-    SELF_SET(func_800AC754(5));
+    SELF_SET(Battle_FindActorEntry(5));
     Area_SceneSelectRecord(0x5F);
     SELF(PartyMember)->scale_flag = 0;
     SELF(PartyMember)->mirror     = 1;

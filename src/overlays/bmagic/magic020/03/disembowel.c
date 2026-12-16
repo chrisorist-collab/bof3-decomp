@@ -104,7 +104,7 @@ MATCH void BMagic_DisembowelFlashFade(void) {
 /* func_801EF2A8 */
 MATCH void BMagic_DisembowelEnd(void) {
     if (SELF(PartyMember)->param.timer == 0xFF) {
-        func_800AFC54();
+        Battle_CopyPalette();
         g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         Battle_SelectActiveBattlerScript(4, 0);
         SELF(PartyMember)->header.mode += 1;
@@ -150,7 +150,7 @@ MATCH static void BMagic_DisembowelLeadApproach(void) {
     PartyMember** selected;
 
     selected = &g_Battle.selected_actor;
-    func_800AF2B4((BattleRange*)*selected, 0x60);
+    Battle_MoveRangeToward((BattleRange*)*selected, 0x60);
     if (Battle_IsInRange((BattleRange*)*selected, 0x20000)) {
         SELF(PartyMember)->arg.vars        = Battle_SelectStepRule();
         g_BattleEffectBattler->param.timer = 0xFF;
@@ -261,7 +261,7 @@ MATCH static void BMagic_DisembowelShadowApproach(void) {
     PartyMember** selected;
 
     selected = &g_Battle.selected_actor;
-    func_800AF2B4((BattleRange*)*selected, 0x60);
+    Battle_MoveRangeToward((BattleRange*)*selected, 0x60);
     if (Battle_IsInRange((BattleRange*)*selected, 0x20000)) {
         SELF(PartyMember)->header.step++;
     }

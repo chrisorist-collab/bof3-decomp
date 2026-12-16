@@ -1,4 +1,5 @@
 ["emi/boss/boss021/16"]
+Battle_FindActorEntry = { addr = 0x800AC754, type = "func", alias = true }
 Battle_ShowActorEntry = { addr = 0x800AC844, type = "func", alias = true, source = "Clears the hidden flag of the actor entry entry_id, which draws the battler again." }
 Battle_ClearActorEntry = { addr = 0x800AC934, type = "func", alias = true }
 g_EmiOverlayHeader = { addr = 0x800C1800, type = "OverlayHeader", size = 0x4, source = "the overlay prologue word every overlay starts with, as the menu and commu images" }

@@ -157,7 +157,7 @@ MATCH void BMagic_FlyingKickInit(void) {
 /* func_801EF93C */
 MATCH void BMagic_FlyingKickEnd(void) {
     if (SELF(PartyMember)->param.timer == 0) {
-        func_800AFC54();
+        Battle_CopyPalette();
         g_BattleEffectBattler->header.flags &= ~PARTY_MEMBER_FLAG_HANDLER_BUSY;
         Battle_SelectActiveBattlerScript(4, 0);
         SELF(PartyMember)->header.mode += 1;
@@ -214,7 +214,7 @@ MATCH void BMagic_ChargeLeadStrike(void) {
     s32           heading;
 
     actor_cell = &g_Battle.selected_actor;
-    func_800AF2B4((BattleRange*)*actor_cell, 0x60);
+    Battle_MoveRangeToward((BattleRange*)*actor_cell, 0x60);
     if (Battle_IsInRange((BattleRange*)*actor_cell, 0xC000) != 0) {
         if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {
             Battle_PlayActiveBattlerSE(2, 0);
@@ -343,7 +343,7 @@ MATCH void BMagic_ChargeTrailApproach(void) {
     PartyMember*  member;
 
     selected = &g_Battle.selected_actor;
-    func_800AF2B4((BattleRange*)*selected, 0x60);
+    Battle_MoveRangeToward((BattleRange*)*selected, 0x60);
     if (Battle_IsInRange((BattleRange*)*selected, 0xC000) != 0) {
         SELF(PartyMember)->vars[0] = ratan2(g_BattleEffectBattler->pos.x.fixed - SELF(PartyMember)->pos.x.fixed,
                                             g_BattleEffectBattler->pos.y.fixed - SELF(PartyMember)->pos.y.fixed);
@@ -622,7 +622,7 @@ MATCH void BMagic_FlyingKickImageStrike(void) {
     u8            count;
 
     selected = &g_Battle.selected_actor;
-    func_800AF2B4((BattleRange*)*selected, 0x60);
+    Battle_MoveRangeToward((BattleRange*)*selected, 0x60);
     count = SELF(PartyMember)->arg.count;
     if (count < 20) {
         SELF(PartyMember)->arg.count = count + 1;
