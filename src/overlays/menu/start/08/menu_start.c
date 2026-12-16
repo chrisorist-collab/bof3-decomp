@@ -7,7 +7,7 @@ static void Menu_StartSyncPartyChange(void);
 static void Menu_StartOpenStatsPanels(void);
 static void Menu_StartOpenEquipmentPanel(void);
 
-static u8 s_gap_801D0C00[4] = {
+static u8 s_gap_801D0C00[START_ALIGN_PAD_BYTES] = {
     0x12,
     0x00,
     0x00,
@@ -443,7 +443,7 @@ MATCH static s32 Menu_StartIsTileBlocked(void) {
 
 /* func_801D21F4 */
 MATCH static void Menu_StartSyncPartyChange(void) {
-    u8 saved[PARTY_SLOT_COUNT][3];
+    u8 saved[PARTY_SLOT_COUNT][PARTY_SLOT_COUNT];
     u8 i;
     u8 j;
     u8 count;

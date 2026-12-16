@@ -16,34 +16,24 @@ FAKE_ALIAS_DECL(u8 g_MenuSelectValue);
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
 FAKE_ALIAS_DECL(char D_80144DE4[5]);
-extern u8            D_80148656;
-/* D_801D0C48 */
-extern char          g_MenuClockFormat[];
+extern u8  D_80148656;
 /* g_EmiOverlayHeader */
 /* D_801D0D80 */
-extern u8            g_SaveSlotLevelFormat[];
+extern u8  g_SaveSlotLevelFormat[];
 /* D_801D0D84 */
-extern u8            g_SaveSlotTimeFormat[];
+extern u8  g_SaveSlotTimeFormat[];
+/* D_801D0D90 */
+extern u8  g_SaveSlotTimeColon[];
 /* D_801D8744 */
-extern u8*           g_BatePreviewStatLabels[4];
+extern u8* g_BatePreviewStatLabels[4];
 /* The icon of each equipment slot. */
 /* D_801D8754 */
-extern u8            g_BateEquipSlotIcons[8];
+extern u8  g_BateEquipSlotIcons[8];
 /* The item category of each equipment slot. */
 /* D_801D875C */
-extern u8            g_BateEquipSlotCategories[8];
+extern u8  g_BateEquipSlotCategories[8];
 /* D_801D8ECC */
-extern u16           g_BateEquipPreviewStats[EQUIP_PREVIEW_STAT_COUNT];
-extern SpriteRunPart g_MenuCaptionRight[4];
-extern SpriteRunPart g_MenuClockCaption[6];
-extern SpriteRunPart g_MenuCommandFrame[8];
-extern SpriteRunPart g_MenuCommandFrameSelected[8];
-/* D_801D0D90 */
-extern u8            g_SaveSlotTimeColon[];
-/* D_801D0D94 */
-extern u8            g_SaveCardPortLabelFirst[];
-/* D_801D0D98 */
-extern u8            g_SaveCardPortLabelSecond[];
+extern u16 g_BateEquipPreviewStats[EQUIP_PREVIEW_STAT_COUNT];
 
 /* The eighth character record is the equipment menu's work record. */
 #define MENU_BATE_CHARACTER_RECORD 7
@@ -75,23 +65,9 @@ extern u8            g_SaveCardPortLabelSecond[];
 extern Callback           g_MenuBateStepHandlers[MENU_BATE_STEP_COUNT];
 /* D_801D86F0 */
 extern s8                 g_BateWhelpName[8];
-extern u8                 g_MenuLabelAgility[];
-/* D_801D8B38 */
-extern u8                 g_MenuEquipRowIcons[];
-/* D_801D8B40 */
-extern u8                 g_MenuLabelEquip[];
-/* D_801D8B48 */
-extern u8                 g_MenuLabelExp[];
-/* D_801D8B4C */
-extern u8                 g_MenuLabelNext[];
 extern MenuPortraitSprite g_MenuPortraitAtlas[12];
-extern u8                 g_MenuStatLabels[24];
 /* D_801D8700 */
 extern Callback           g_MenuBateStep2SubStepHandlers[MENU_BATE_STEP2_COUNT];
-extern u8                 g_MenuCaptionIcon[];
-extern u8                 g_MenuClockColon[];
-extern u8*                g_MenuCommandLabels[];
-extern u8                 g_MenuCommandRows[][5];
 extern u8*                g_ItemCategoryIds[];
 extern u8*                g_ItemCategoryCounts[];
 /* D_801D870C */
@@ -106,19 +82,6 @@ extern Callback           g_MenuBateStep3StepHandlers[MENU_BATE_STEP3_COUNT];
 extern Callback           g_MenuBateStep3Sub0StepHandlers[MENU_BATE_STEP3_SUB0_COUNT];
 /* D_801D8778 */
 extern u8                 g_BateStatCountSteps[8];
-/* D_801D893C */
-extern SpriteRunPart      g_MenuListTab2OffSprites[4];
-/* D_801D8954 */
-extern SpriteRunPart      g_MenuListTab2OnSprites[4];
-/* D_801D896C */
-extern SpriteRunPart      g_MenuListTab1OffSprites[4];
-/* D_801D8978 */
-extern SpriteRunPart      g_MenuListTab1OnSprites[4];
-/* g_MenuExperienceSprites */
-/* D_801D8984 */
-extern SpriteRunPart      g_MenuExperienceSprites[];
-/* D_801D8E80 */
-extern u8*                g_MenuAbilityListNames[];
 
 extern const char g_MenuInventoryCountFormat[];
 
@@ -168,6 +131,14 @@ extern char g_BateUnequipped[];
 extern char g_BateTrainingTallyFormat[];
 extern char g_BateTrainingGainFormat[];
 
+/* func_80164EF8 */
+void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
+/* func_801D0DD8 */
+void Menu_BateStep0(void);
+/* func_801D0E04 */
+void Menu_ResetPanels(void);
+/* func_801D0E38 */
+void Menu_UpdateBateStep2(void);
 void Menu_UpdateBateStep2Sub0(void);
 void Menu_StartFadeIn(void);
 /* func_801D0EE4 */
@@ -179,26 +150,13 @@ void Menu_UpdateBateStep2Sub1(void);
 void Menu_BateSelectEquipSlot(void);
 void Menu_BateEquipChooseItem(void);
 void Menu_RunBateStep2Sub2(void);
-/* func_80164EF8 */
-void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);
 /* func_801D1C90 */
 void Menu_BateInitEquipPanels(void);
+/* func_801D2070 */
+void Menu_RunBateStep3(void);
 void Menu_BateStatsCount(void);
 void Menu_BateStatsEnd(void);
 void Menu_RunBateStep3Sub0(void);
-
-/* func_801D0DD8 */
-void Menu_BateStep0(void);
-
-/* func_801D0E04 */
-void Menu_ResetPanels(void);
-
-/* func_801D2070 */
-void Menu_RunBateStep3(void);
-
-/* func_801D0E38 */
-void Menu_UpdateBateStep2(void);
-
 void Menu_BateFadeOutCountdown(void);
 void Menu_BateFadeOutEnd(void);
 void Menu_BateStartFadeIn(void);

@@ -73,8 +73,6 @@ extern const u8           g_MenuStatFormat[];
 extern const u8           g_MenuCurrentValueFormat[8];
 /* D_801D0C10 */
 extern const u8           g_MenuMaxValueFormat[8];
-/* D_801D4044 */
-extern u8                 g_MenuLabelAgility[MASTER_MENU_LABEL_SIZE];
 /* D_801D4058 */
 extern MenuPortraitSprite g_MenuPortraitAtlas[MASTER_MENU_ATLAS_COUNT];
 /* D_801D4088 */

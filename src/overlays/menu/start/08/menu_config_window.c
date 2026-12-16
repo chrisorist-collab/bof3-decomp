@@ -1,6 +1,13 @@
 /* The config window: frame, option rows, labels, the button rows and their captions. */
 #include "start_08.h"
 
+#define MENU_CONFIG_LABEL_PAD_MED_BYTES   6
+#define MENU_CONFIG_LABEL_PAD_LONG_BYTES  5
+#define MENU_CONFIG_LABEL_PAD_SHORT_BYTES 2
+#define MENU_CONFIG_ROW_WORDS             32
+#define MENU_CONFIG_BUTTON_CAPTION_COUNT  8
+#define MENU_CONFIG_BUTTON_CAPTION_BYTES  3
+
 static void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index);
 
 static void Menu_DrawConfigRow(s32 raw_x, s32 raw_y, s32 raw_option_index, s32 select_step);
@@ -21,7 +28,7 @@ typedef struct {
 /* Draws the config window: the frame and six option rows, the selected row with its value. */
 /* func_801E26A8 */
 MATCH void Menu_DrawConfigWindow(s32 x, s32 y) {
-    ConfigPair pairs[6] = {
+    ConfigPair pairs[MENU_CONFIG_ROW_COUNT] = {
         {0, g_SaveData.message_speed},
         {1, g_SaveData.window_style },
         {2, g_SaveData.window_clut  },
@@ -45,19 +52,19 @@ MATCH void Menu_DrawConfigWindow(s32 x, s32 y) {
 
 typedef struct {
     MenuConfigMediumLabel  msg_speed;
-    u8                     pad_0A[6];
+    u8                     pad_0A[MENU_CONFIG_LABEL_PAD_MED_BYTES];
     MenuConfigLongLabel    window_color;
-    u8                     pad_1B[5];
+    u8                     pad_1B[MENU_CONFIG_LABEL_PAD_LONG_BYTES];
     MenuConfigLongLabel    background;
-    u8                     pad_2B[5];
+    u8                     pad_2B[MENU_CONFIG_LABEL_PAD_LONG_BYTES];
     MenuConfigShortLabel   sound;
-    u8                     pad_36[2];
+    u8                     pad_36[MENU_CONFIG_LABEL_PAD_SHORT_BYTES];
     MenuConfigAutorunLabel autorun;
     MenuConfigLongLabel    controller;
-    u8                     pad_4B[5];
+    u8                     pad_4B[MENU_CONFIG_LABEL_PAD_LONG_BYTES];
 
     struct ConfigText {
-        char* text[6];
+        char* text[MENU_CONFIG_ROW_COUNT];
     } chosen;
 
     struct ConfigText all;
@@ -65,7 +72,7 @@ typedef struct {
 
 typedef union {
     ConfigRowLabels fields;
-    s32             words[32];
+    s32             words[MENU_CONFIG_ROW_WORDS];
 } ConfigRow;
 
 /* Draws one config-menu row: its window, the chosen setting's text, the cursor and a line. */
@@ -135,7 +142,7 @@ MATCH static void Menu_DrawConfigLabels(u16 x, s32 y, s32 group, s32 selected, s
 
 /* func_801E2D84 */
 MATCH void Menu_DrawButtonConfigWindow(s16 x, s32 y) {
-    u8   data[6];
+    u8   data[MENU_CONFIG_ROW_COUNT];
     u16* flag_table;
     s32  row_y;
     s32  i;
@@ -202,7 +209,8 @@ MATCH static void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
 
 /* func_801E30FC */
 MATCH static void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags) {
-    char captions[8][3] = {T_BTN_CIRCLE, T_BTN_CROSS, T_BTN_TRIANGLE, T_BTN_SQUARE, "L", "R", "1", "2"};
+    char captions[MENU_CONFIG_BUTTON_CAPTION_COUNT][MENU_CONFIG_BUTTON_CAPTION_BYTES] = {
+        T_BTN_CIRCLE, T_BTN_CROSS, T_BTN_TRIANGLE, T_BTN_SQUARE, "L", "R", "1", "2"};
     /* FAKE: retail keeps the row y in s0. */
     FAKE_REG(u16, y, "s0");
 
@@ -231,31 +239,31 @@ MATCH static void Menu_DrawButtonCaption(u16 caption_x, u16 caption_y, s32 flags
 }
 
 /* D_801D0DE0 */
-char g_ConfigLabelMsgSpeed[12]   = "Msg" T_SP "Speed";
+char g_ConfigLabelMsgSpeed[MENU_CONFIG_LABEL_BYTES]                        = "Msg" T_SP "Speed";
 /* D_801D0DEC */
-char g_ConfigLabelWindowClr[12]  = "Window" T_SP "Clr";
+char g_ConfigLabelWindowClr[MENU_CONFIG_LABEL_BYTES]                       = "Window" T_SP "Clr";
 /* D_801D0DF8 */
-char g_ConfigLabelBackground[12] = "Background";
+char g_ConfigLabelBackground[MENU_CONFIG_LABEL_BYTES]                      = "Background";
 /* D_801D0E04 */
-char g_ConfigLabelSound[8]       = "Sound";
+char g_ConfigLabelSound[MENU_CONFIG_SHORT_LABEL_BYTES]                     = "Sound";
 /* D_801D0E0C */
-char g_ConfigLabelAutorun[]      = "Autorun";
+char g_ConfigLabelAutorun[MENU_CONFIG_AUTORUN_COPY_BYTES]                  = "Autorun";
 /* D_801D0E14 */
-char g_ConfigLabelPad[12]        = "Controller";
+char g_ConfigLabelPad[MENU_CONFIG_LABEL_BYTES]                             = "Controller";
 /* D_801D0E20 */
-u8   g_ConfigButtonRows[8]       = {0, 1, 6, 2, 3, 4, 0, 0};
+u8   g_ConfigButtonRows[MENU_CONFIG_BUTTON_ROW_COUNT]                      = {0, 1, 6, 2, 3, 4, 0, 0};
 /* D_801D0E28 */
-char g_ConfigCaptionRows[6][21]  = {"\x05"
-                                    "Speak",
-                                    "\x04"
-                                    "Move",
-                                    "\x06"
-                                    "Action",
-                                    "\x04"
-                                    "Menu",
-                                    "\x04"
-                                    "View",
-                                    "\x06"
-                                    "Change"};
+char g_ConfigCaptionRows[MENU_CONFIG_ROW_COUNT][MENU_CONFIG_CAPTION_BYTES] = {"\x05"
+                                                                              "Speak",
+                                                                              "\x04"
+                                                                              "Move",
+                                                                              "\x06"
+                                                                              "Action",
+                                                                              "\x04"
+                                                                              "Menu",
+                                                                              "\x04"
+                                                                              "View",
+                                                                              "\x06"
+                                                                              "Change"};
 /* D_801D0EA8 */
-u8   g_ConfigRowFlags[8]         = {0x0C, 0x0C, 0x0E, 0x09, 0x08, 0x0C, 0x0C, 0x00};
+u8   g_ConfigRowFlags[MENU_CONFIG_ROW_FLAG_COUNT] = {0x0C, 0x0C, 0x0E, 0x09, 0x08, 0x0C, 0x0C, 0x00};

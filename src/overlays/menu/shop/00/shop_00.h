@@ -38,7 +38,6 @@
 #define SAVE_CARD_ICON_TITLE_FORMAT_SIZE  0x44
 #define SAVE_CARD_DATE_LABEL_BYTES        24
 #define SAVE_CARD_NAME_BUFFER_BYTES       64
-#define MENU_CLOCK_FORMAT_SIZE            12
 #define MENU_SAVE_SLOT_TIME_FORMAT_SIZE   12
 #define MENU_INVENTORY_COUNT_FORMAT_SIZE  8
 #define SHOP_SORT_SHORT_LABEL_SIZE        5
@@ -161,14 +160,9 @@ extern char      g_InoculationCostFormat[MENU_FORMAT_PAIR_SIZE];
 /* D_801D0CF8 */
 /* D_801D0CFC */
 /* D_801D0D0C */
-extern char      g_MenuClockFormat[MENU_CLOCK_FORMAT_SIZE];
 extern char      g_SaveSlotLevelFormat[MENU_FORMAT_SHORT_SIZE];
 extern char      g_SaveSlotTimeFormat[MENU_SAVE_SLOT_TIME_FORMAT_SIZE];
 extern char      g_SaveSlotTimeColon[MENU_FORMAT_SHORT_SIZE];
-/* D_801D0E58 */
-extern u8        g_SaveCardPortLabelFirst[SAVE_CARD_PORT_LABEL_BYTES];
-/* D_801D0E5C */
-extern u8        g_SaveCardPortLabelSecond[SAVE_CARD_PORT_LABEL_BYTES];
 /* D_801D0E60 */
 extern char      g_PartySlotNumberFormat[MENU_FORMAT_SHORT_SIZE];
 /* D_801D0E64 */
@@ -274,38 +268,8 @@ extern ShopCampSpawnPos g_CampPartySpawnPositions[SHOP_CAMP_SPAWN_GROUP_COUNT][S
 extern const char*      g_SaveCardFullWidthDigits[SAVE_CARD_DIGIT_COUNT];
 /* D_801E545C */
 extern Callback         g_InoculationSubStepHandlers[INOCULATION_STEP_COUNT];
-extern SpriteRunPart    g_MenuCaptionRight[MENU_CAPTION_SIDE_PART_COUNT];
-extern SpriteRunPart    g_MenuClockCaption[MENU_CLOCK_CAPTION_PART_COUNT];
-extern SpriteRunPart    g_MenuCommandFrame[MENU_COMMAND_FRAME_PART_COUNT];
-extern SpriteRunPart    g_MenuCommandFrameSelected[MENU_COMMAND_FRAME_PART_COUNT];
-/* D_801E5638 */
-extern SpriteRunPart    g_MenuListTab2OffSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
-/* D_801E5650 */
-extern SpriteRunPart    g_MenuListTab2OnSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
 extern char             g_MenuInventoryCountFormat[MENU_INVENTORY_COUNT_FORMAT_SIZE];
-/* D_801E5668 */
-extern SpriteRunPart    g_MenuListTab1OffSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
-/* D_801E5674 */
-extern SpriteRunPart    g_MenuListTab1OnSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
-extern SpriteRunPart    g_MenuExperienceSprites[MENU_EXPERIENCE_SPRITE_COUNT];
-extern u8               g_MenuLabelAgility[MENU_SHORT_LABEL_SIZE];
-/* D_801E5834 */
-extern u8               g_MenuEquipRowIcons[MENU_EQUIP_SLOT_ICON_BYTES];
-/* D_801E583C */
-extern u8               g_MenuLabelEquip[MENU_MEDIUM_LABEL_SIZE];
-/* D_801E5844 */
-extern u8               g_MenuLabelExp[MENU_SHORT_LABEL_SIZE];
-/* D_801E5848 */
-extern u8               g_MenuLabelNext[MENU_MEDIUM_LABEL_SIZE];
 extern u8               g_MenuPortraitAtlas[MENU_PORTRAIT_ATLAS_BYTES];
-/* D_801E5880 */
-extern u8               g_MenuStatLabels[MENU_STAT_LABELS_BYTES];
-extern u8               g_MenuCaptionIcon[MENU_SHORT_LABEL_SIZE];
-extern u8               g_MenuClockColon[MENU_SHORT_LABEL_SIZE];
-extern u8*              g_MenuCommandLabels[MENU_COMMAND_LABEL_COUNT];
-extern u8               g_MenuCommandRows[MENU_COMMAND_ROW_COUNT][MENU_COMMAND_ROW_BYTES];
-/* D_801E5B7C */
-extern u8*              g_MenuAbilityListNames[MENU_ABILITY_LIST_COUNT];
 
 typedef struct PartySwapCell {
     u16 x;
@@ -388,9 +352,6 @@ extern Callback      g_ShopAbilityStockStepHandlers[SHOP_PANEL11_STATE_COUNT];
 extern Callback      g_ShopSkillListStepHandlers[SHOP_PANEL12_STATE_COUNT];
 /* D_801E5E70 */
 extern Callback      g_ShopCharacterStepHandlers[SHOP_PANEL13_STATE_COUNT];
-extern SpriteRunPart g_MenuSortWindowHeader[MENU_SORT_HEADER_PART_COUNT];
-extern SpriteRunPart g_MenuSortRowFrame[MENU_SORT_ROW_FRAME_PART_COUNT];
-extern SpriteRunPart g_MenuSortWindowFooter[MENU_SORT_FOOTER_PART_COUNT];
 /* D_801E5EFC */
 extern uptr          g_ShopSortOptionLabels[SHOP_SORT_OPTION_COUNT];
 

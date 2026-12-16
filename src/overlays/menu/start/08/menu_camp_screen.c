@@ -50,7 +50,7 @@ MATCH void Menu_RollPanelIcons(u32 panel_index) {
 
 /* func_801E7348 */
 MATCH s32 Menu_ScanSaveCards(void) {
-    u8   buffer[2];
+    u8   buffer[PARTY_CHANGE_SIDE_COUNT];
     u8   count;
     u8   matched;
     u8   total;

@@ -236,7 +236,7 @@ MATCH void Menu_DrawTitleChoices(s32 prompt_x) {
 /* func_801E6E18 */
 MATCH static void Menu_DrawTitleChoiceSprite(s16 x, s16 y, s32 row, s32 shade, u8 blend) {
     SPRT* sprite;
-    u8    widths[2] = {0x80, 0x90};
+    u8    widths[PARTY_CHANGE_SIDE_COUNT] = {0x80, 0x90};
     u8    gray;
     u8    col;
 

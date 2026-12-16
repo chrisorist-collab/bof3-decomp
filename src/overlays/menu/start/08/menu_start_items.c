@@ -1693,7 +1693,7 @@ MATCH static void Menu_PreviewLightestEquipment(u8 character) {
 
 /* func_801D6E6C */
 MATCH static void Menu_EquipApplyPreview(void) {
-    u8*        ptrs[6];
+    u8*        ptrs[EQUIP_SLOT_COUNT];
     Character* record;
     s32        i;
     u8         want;

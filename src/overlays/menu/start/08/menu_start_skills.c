@@ -2,13 +2,16 @@
 #include "start_08.h"
 
 /* The start menu's skill order screen, which runs in the battle selection work area at 0x80148570: Menu_ReorderSkills moves the cursor and swaps two skills, Menu_PackSkills packs the empty slots to the end. func_80166AE4 resolves the character's ability list by party slot and ability group. */
+#define START_SKILL_ORDER_PAD_00_BYTES 0x0A
+#define START_SKILL_ORDER_PAD_0E_BYTES 0x46
+
 typedef struct SkillOrder {
-    u8 pad_00[0x0A];
+    u8 pad_00[START_SKILL_ORDER_PAD_00_BYTES];
     u8 party_slot;    /* 0x0A; character whose ability list is shown */
     u8 ability_group; /* 0x0B; healing, assist, attack or skill list */
     u8 cursor;        /* 0x0C; index in the list */
     u8 swap_cursor;   /* 0x0D; first picked skill, 0xFF until picked */
-    u8 pad_0E[0x46];
+    u8 pad_0E[START_SKILL_ORDER_PAD_0E_BYTES];
     u8 sort_cursor; /* 0x54; g_UIPanelTasks[18].v.sort.cursor */
 } SkillOrder;
 

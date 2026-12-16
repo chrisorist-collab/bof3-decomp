@@ -474,4 +474,4 @@ MATCH void SAVE_RunLoadRestore(void) {
 
 /* g_SaveFileNameFormat: the memory card save file name, "BASLUS-00422BOF3" and the two-digit slot. */
 /* D_801D0EC8 */
-char g_SaveFileNameFormat[24] = "BASLUS-00422BOF3%02d";
+char g_SaveFileNameFormat[SAVE_CARD_FILENAME_FORMAT_SIZE] = "BASLUS-00422BOF3%02d";

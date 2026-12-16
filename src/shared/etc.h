@@ -62,6 +62,7 @@ ASSERT_SIZE(PartySwapSlotFlags, 0x02);
 #define FAIRY_ROSTER_ENTRY_BYTES         9
 #define FAIRY_ROOM_STRIDE_BYTES          8
 #define MENU_ABILITY_LIST_COUNT          4
+#define MENU_CLOCK_FORMAT_SIZE           12
 #define ETC_ALIAS_BYTE_SLOTS             1
 
 FAKE_ALIAS_DECL(s8 D_801448EA[ETC_ALIAS_BYTE_SLOTS]);
@@ -101,6 +102,21 @@ extern SpriteRunPart g_MenuStatFrameRight[MENU_STAT_FRAME_RIGHT_PART_COUNT];
 extern SpriteRunPart g_MenuCaptionLeft[MENU_CAPTION_SIDE_PART_COUNT];
 /* D_801EC684 */
 extern SpriteRunPart g_MenuCaptionMiddle[MENU_CAPTION_MID_PART_COUNT];
+extern SpriteRunPart g_MenuCaptionRight[MENU_CAPTION_SIDE_PART_COUNT];
+extern SpriteRunPart g_MenuClockCaption[MENU_CLOCK_CAPTION_PART_COUNT];
+extern SpriteRunPart g_MenuCommandFrame[MENU_COMMAND_FRAME_PART_COUNT];
+extern SpriteRunPart g_MenuCommandFrameSelected[MENU_COMMAND_FRAME_PART_COUNT];
+extern SpriteRunPart g_MenuListTab2OffSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
+extern SpriteRunPart g_MenuListTab2OnSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
+extern SpriteRunPart g_MenuListTab1OffSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
+extern SpriteRunPart g_MenuListTab1OnSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
+extern SpriteRunPart g_MenuExperienceSprites[MENU_EXPERIENCE_SPRITE_COUNT];
+extern SpriteRunPart g_MenuSortWindowHeader[MENU_SORT_HEADER_PART_COUNT];
+extern SpriteRunPart g_MenuSortRowFrame[MENU_SORT_ROW_FRAME_PART_COUNT];
+extern SpriteRunPart g_MenuSortWindowFooter[MENU_SORT_FOOTER_PART_COUNT];
+extern char          g_MenuClockFormat[MENU_CLOCK_FORMAT_SIZE];
+extern u8            g_SaveCardPortLabelFirst[SAVE_CARD_PORT_LABEL_BYTES];
+extern u8            g_SaveCardPortLabelSecond[SAVE_CARD_PORT_LABEL_BYTES];
 /* D_801D4048 (sisyou), D_801D8B18 (bate), D_801D9B3C (shisu), D_801E5814 (shop), D_801EC930 (start) */
 extern u8            g_MenuLabelPoison[MENU_MEDIUM_LABEL_SIZE];
 /* D_801D4050 (sisyou), D_801D8B20 (bate), D_801D9B44 (shisu), D_801E581C (shop), D_801EC938 (start) */
@@ -111,6 +127,17 @@ extern u8            g_MenuLabelPower[MENU_SHORT_LABEL_SIZE];
 extern u8            g_MenuLabelDefense[MENU_SHORT_LABEL_SIZE];
 /* D_801EC948 */
 extern u8            g_MenuLabelIntelligence[MENU_SHORT_LABEL_SIZE];
+extern u8            g_MenuLabelAgility[MENU_SHORT_LABEL_SIZE];
+extern u8            g_MenuEquipRowIcons[MENU_EQUIP_SLOT_ICON_BYTES];
+extern u8            g_MenuLabelEquip[MENU_MEDIUM_LABEL_SIZE];
+extern u8            g_MenuLabelExp[MENU_SHORT_LABEL_SIZE];
+extern u8            g_MenuLabelNext[MENU_MEDIUM_LABEL_SIZE];
+extern u8            g_MenuStatLabels[MENU_STAT_LABELS_BYTES];
+extern u8            g_MenuCaptionIcon[MENU_SHORT_LABEL_SIZE];
+extern u8            g_MenuClockColon[MENU_SHORT_LABEL_SIZE];
+extern u8*           g_MenuCommandLabels[MENU_COMMAND_LABEL_COUNT];
+extern u8            g_MenuCommandRows[MENU_COMMAND_ROW_COUNT][MENU_COMMAND_ROW_BYTES];
+extern u8*           g_MenuAbilityListNames[MENU_ABILITY_LIST_COUNT];
 
 /* D_801E5A24 (shop), D_801ECB40 (start) */
 extern UvRect      g_MenuClutStripCells[MENU_CLUT_STRIP_CELL_COUNT];
@@ -138,52 +165,52 @@ struct ScenarioState;
 /* func_801B6470 */
 bool Game_TryWorldMapExit(s32 unused);
 void func_801D0C04(void);
+/* func_801D0C04 */
+void Fairy_UpdateCopyShop(void);
 void func_801D0C10(void);
+/* func_801D0C10 */
+void Fairy_UpdateVillageReport(void);
 /* func_801D0C2C */
 void Fairy_Commu01Update(void);
 /* func_801D0C44 */
 void Fairy_RunMusicRoom(void);
 /* func_801D0C50 */
 void FairyCasino_UpdateHighLow(void);
-/* func_801D0C04 */
-void Fairy_UpdateCopyShop(void);
-/* func_801D0C10 */
-void Fairy_UpdateVillageReport(void);
+void func_801D0D80(void);
+/* func_801D0D9C */
+void Menu_UpdateBateStep(void);
+/* func_801D0EA0 */
+void Menu_DispatchScreen(void);
+/* func_801D1CC0 (sisyou), func_801D3384 (bate), func_801D432C (shisu), func_801D8E2C (shop), func_801DC324 (start) */
+void Menu_DrawCursorFrame(u16 x, u16 y, s32 width, s32 height, u8 color, s32 frame_mode);
+/* func_801D25D8 */
+void Menu_UpdateMaster(void);
+void func_801D2B64(void);
 /* func_801D3568 */
 void FairyCasino_UpdateNumbers(void);
 /* func_801D5034 */
 void Fairy_UpdateWordPhraseEvent(void);
 /* func_801D5D5C */
 void Fairy_UpdateNickname(void);
-void func_801D0D80(void);
-/* func_801D0D9C */
-void Menu_UpdateBateStep(void);
-/* func_801D0EA0 */
-void Menu_DispatchScreen(void);
-/* func_801D25D8 */
-void Menu_UpdateMaster(void);
-/* func_801EF27C */
-void SAVE_BuildFileHeader(s8 block_entry, s8 type, char* title);
-/* func_801DA1D8 */
-void Menu_DrawExperienceLine(u16 x, u16 y, u8 char_id, u8 level, u32 exp);
-void func_801D2B64(void);
-/* func_801DA2F4 */
-void Menu_DrawZennyWindow(s32 panel_x, s32 panel_y, s32 panel_type, s32 caption_value);
-/* func_801DA678 */
-u8   Menu_ChooseYesNo(void);
 /* func_801D6470 (bate), func_801DBF18 (shop) */
 void Menu_DrawFilledPanel(s16 x, s16 y, s16 width, s32 height);
-/* func_801D1CC0 (sisyou), func_801D3384 (bate), func_801D432C (shisu), func_801D8E2C (shop), func_801DC324 (start) */
-void Menu_DrawCursorFrame(u16 x, u16 y, s32 width, s32 height, u8 color, s32 frame_mode);
 /* func_801D67B0 */
 void SAVE_DrawSlots(s16 panel_x, s16 panel_y, u8 slot_cursor);
 /* func_801D78A8 (bate), func_801D8850 (shisu), func_801DD350 (shop) */
 void Menu_DrawPanelFrame(s16 x, s16 y, s32 width, s32 height);
+/* func_801DA1D8 */
+void Menu_DrawExperienceLine(u16 x, u16 y, u8 char_id, u8 level, u32 exp);
+/* func_801DA2F4 */
+void Menu_DrawZennyWindow(s32 panel_x, s32 panel_y, s32 panel_type, s32 caption_value);
+/* func_801DA678 */
+u8   Menu_ChooseYesNo(void);
 /* func_801DBD24 */
 void Menu_DrawClutStrip(u8 clut_index);
 void Master_PickQuitter(void);
 void Menu_RunConfigStep(void);
 s32  SAVE_ScanDirectory(const char* prefix, u8 length);
+/* func_801EF27C */
+void SAVE_BuildFileHeader(s8 block_entry, s8 type, char* title);
 /* func_801F03D0 */
 void Fairy_RollType8Labels(void);
 /* func_801F16BC */
