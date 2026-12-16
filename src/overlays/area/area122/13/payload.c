@@ -1,26 +1,34 @@
 #include "area/map.h"
 #include "sys/emi.h"
 
+#define AREA122_EXITS_BYTES         12
+#define AREA122_SETUP_STREAM_BYTES  16
+#define AREA122_SCRIPTS_COUNT       1
+#define AREA122_SETUP_CHAIN_0_BYTES 16
+#define AREA122_SETUP_LISTS_COUNT   1
+#define AREA122_DEF_TARGET_0_COUNT  92
+#define AREA122_DEF_ROWS_COUNT      1
+
 /* D_801F2C00 */
 EMIModuleId g_AreaModuleId = AREA_MODULE_ID(122);
 
 /* D_801F2C04 */
-u8 g_AreaExits[12] = {45, 17, 45, 0, 0, 18, 0, 48, 1, 5, 4, 0};
+u8 g_AreaExits[AREA122_EXITS_BYTES] = {45, 17, 45, 0, 0, 18, 0, 48, 1, 5, 4, 0};
 
 /* D_801F2C10 */
-u8 g_AreaSetupStream[16] = {183, 1, 16, 1, 18, 6, 0, 0, 0, 0, 0, 0, 128, 0, 255, 0};
+u8 g_AreaSetupStream[AREA122_SETUP_STREAM_BYTES] = {183, 1, 16, 1, 18, 6, 0, 0, 0, 0, 0, 0, 128, 0, 255, 0};
 
 /* D_801F2C20 */
-void* g_AreaScripts[1] = {g_AreaScripts};
+void* g_AreaScripts[AREA122_SCRIPTS_COUNT] = {g_AreaScripts};
 
 /* D_801F2C24 */
-u8 g_AreaSetupChain0[16] = {241, 11, 6, 208, 0, 0, 0, 253, 208, 0, 0, 1, 254, 255, 0, 0};
+u8 g_AreaSetupChain0[AREA122_SETUP_CHAIN_0_BYTES] = {241, 11, 6, 208, 0, 0, 0, 253, 208, 0, 0, 1, 254, 255, 0, 0};
 
 /* D_801F2C34 */
-u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
+u8* g_AreaSetupLists[AREA122_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
 /* D_801F2C38 */
-PanelPiece g_AreaDefTarget0[92] = {
+PanelPiece g_AreaDefTarget0[AREA122_DEF_TARGET_0_COUNT] = {
     {4,
      {{240, 240, -464}, {80, 240, -464}, {240, 80, -464}, {80, 80, -464}},
      {0, 0, -ONE},
@@ -392,7 +400,7 @@ PanelPiece g_AreaDefTarget0[92] = {
 };
 
 /* D_801F3A98 */
-AreaDefRow g_AreaDefRows[1] = {
+AreaDefRow g_AreaDefRows[AREA122_DEF_ROWS_COUNT] = {
     {{92, 0, 1, 8}, g_AreaDefTarget0}
 };
 

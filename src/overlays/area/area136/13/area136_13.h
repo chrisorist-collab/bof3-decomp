@@ -6,15 +6,20 @@
 
 #include "overlays/area/worlds/world03.h"
 
+#define AREA136_BOOST_COUNTER_ACTOR_SELECTIONS_BYTES 24
+#define AREA136_ANSWER_SCRIPT_MESSAGES_COUNT         2
+#define AREA136_BOOST_COUNTER_CHOICE_MESSAGES_COUNT  2
+#define AREA136_BOOST_COUNTER_WALK_LIMITS_BYTES      2
+
 /* The per-scene y limit bytes the walk step reads, in 16.16 units. */
 /* The field step bytes the palette path tests. */
 /* The request value blob the selection handlers index. */
-extern u8  g_AreaBoostCounterActorSelections[];
+extern u8  g_AreaBoostCounterActorSelections[AREA136_BOOST_COUNTER_ACTOR_SELECTIONS_BYTES];
 /* The request value tables indexed by the selection byte. */
-extern u16 g_AreaAnswerScriptMessages[2];
+extern u16 g_AreaAnswerScriptMessages[AREA136_ANSWER_SCRIPT_MESSAGES_COUNT];
 
-extern u16 g_AreaBoostCounterChoiceMessages[];
-extern u8  g_AreaBoostCounterWalkLimits[];
+extern u16 g_AreaBoostCounterChoiceMessages[AREA136_BOOST_COUNTER_CHOICE_MESSAGES_COUNT];
+extern u8  g_AreaBoostCounterWalkLimits[AREA136_BOOST_COUNTER_WALK_LIMITS_BYTES];
 /* The world slot counter and its active-step byte. */
 /* The request selector and the bytes the cancel path sets. */
 /* The area type byte the request selector reads. */

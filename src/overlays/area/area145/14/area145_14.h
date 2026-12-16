@@ -6,7 +6,16 @@
 #include "overlays/area/worlds/world03.h"
 #include "scenario/effect.h"
 #include "platform/platform.h"
-FAKE_ALIAS_DECL(u8 D_80144EF0[]);
+
+#define AREA145_MODE_HANDLERS_COUNT                     2
+#define AREA145_COLONY_FENCE_ARC_SPANS_COUNT            4
+#define AREA145_COLONY_FENCE_ARC_STEP_HANDLERS_COUNT    2
+#define AREA145_COLONY_BEAM_BARRIER_MODE_HANDLERS_COUNT 2
+#define AREA145_COLONY_LIGHT_PILLAR_MODE_HANDLERS_COUNT 2
+#define AREA145_SUB_STEP_HANDLERS_COUNT                 2
+#define AREA145_PARTY_MEMBER_MESSAGES_COUNT             3
+#define AREA145_TRIGGERS_COUNT                          7
+FAKE_ALIAS_DECL(u8 D_80144EF0[SCENE_FLAG_ROW_BYTES]);
 
 /* The actor row table and the per-actor 16-byte turn records. */
 
@@ -17,9 +26,9 @@ FAKE_ALIAS_DECL(u8 D_80144EF0[]);
 
 /* The state handler tables the dispatchers index. */
 /* D_801F5434 */
-extern Callback     g_AreaModeHandlers[];
-extern AreaCellSpan g_AreaColonyFenceArcSpans[4];
-extern Callback     g_AreaColonyFenceArcStepHandlers[];
+extern Callback     g_AreaModeHandlers[AREA145_MODE_HANDLERS_COUNT];
+extern AreaCellSpan g_AreaColonyFenceArcSpans[AREA145_COLONY_FENCE_ARC_SPANS_COUNT];
+extern Callback     g_AreaColonyFenceArcStepHandlers[AREA145_COLONY_FENCE_ARC_STEP_HANDLERS_COUNT];
 
 /* The selected win entry and the cue wrappers that act on it. */
 
@@ -35,14 +44,14 @@ extern Callback     g_AreaColonyFenceArcStepHandlers[];
 
 /* Claims an actor slot of type 0x3F, seeds its two points and returns 1 when no slot is free. */
 
-extern Callback            g_AreaColonyBeamBarrierModeHandlers[];
-extern Callback            g_AreaColonyLightPillarModeHandlers[];
+extern Callback            g_AreaColonyBeamBarrierModeHandlers[AREA145_COLONY_BEAM_BARRIER_MODE_HANDLERS_COUNT];
+extern Callback            g_AreaColonyLightPillarModeHandlers[AREA145_COLONY_LIGHT_PILLAR_MODE_HANDLERS_COUNT];
 /* D_801F5C94 */
-extern Callback            g_AreaSubStepHandlers[];
+extern Callback            g_AreaSubStepHandlers[AREA145_SUB_STEP_HANDLERS_COUNT];
 /* D_801F5C9C */
-extern PartyMemberMessages g_PartyMemberMessages[3];
+extern PartyMemberMessages g_PartyMemberMessages[AREA145_PARTY_MEMBER_MESSAGES_COUNT];
 /* D_801F5CC0 */
-extern SceneTrigger        g_Area145Triggers[];
+extern SceneTrigger        g_Area145Triggers[AREA145_TRIGGERS_COUNT];
 #define AREA145_MIRROR_STEP_COUNT 4
 
 /* The per-direction stage steps of a full stage and of a half stage: the route

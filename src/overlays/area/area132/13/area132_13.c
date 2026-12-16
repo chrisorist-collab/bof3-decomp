@@ -2,6 +2,9 @@
 #include "hooks/viewport.h"
 #include "area132_13.h"
 
+#define AREA132_SIZE_COUNT    2
+#define AREA132_SCRATCH_BYTES 32
+
 /* func_801F37A4 */
 static void Area_InitEffectSlot(u8* effect);
 /* func_801F38B0 */
@@ -163,7 +166,7 @@ MATCH static void Area_ZubloRingDrawColumn(void) {
 /* func_801F3560 */
 MATCH void Area_DrawEffectSlot(AreaSpawnSlot* slot) {
     DVECTOR   screen;
-    u16       size[2];
+    u16       size[AREA132_SIZE_COUNT];
     s32*      object;
     POLY_FT4* prim;
     u8        flags;
@@ -263,7 +266,7 @@ MATCH static void Area_ClearEffectRows(void) {
 
 /* func_801F38B0 */
 MATCH static u8 Area_UpdateEffectSlots(void) {
-    u8 scratch[32];
+    u8 scratch[AREA132_SCRATCH_BYTES];
     u8 result;
     u8 index;
 
@@ -399,11 +402,13 @@ MATCH static void Area_ColonyDrawGradient(void) {
 }
 
 /* D_801F3DD8 */
-Callback g_AreaModeHandlers[3]                          = {Area_EffectStart, Area_SpawnPeriodicEffect, Area_DoNothing};
+Callback g_AreaModeHandlers[AREA132_MODE_HANDLERS_COUNT] = {Area_EffectStart, Area_SpawnPeriodicEffect, Area_DoNothing};
 /* D_801F3DE4 */
-Callback g_AreaJunkBoatEffectModeHandlers[2]            = {Area_RunStep, Area_RunEffectBurst};
+Callback g_AreaJunkBoatEffectModeHandlers[AREA132_JUNK_BOAT_EFFECT_MODE_HANDLERS_COUNT] = {Area_RunStep,
+                                                                                           Area_RunEffectBurst};
 /* D_801F3DEC */
 Callback g_AreaStepHandlers[AREA132_STEP_HANDLER_COUNT] = {Area_EffectStreamStart, Area_EffectStreamStep,
                                                            Area_EffectStreamDrain};
 /* D_801F3DF8 */
-Callback g_AreaJunkBoatEffectBurstStepHandlers[2]       = {Area_EffectBurstStart, Area_EffectBurstDrain};
+Callback g_AreaJunkBoatEffectBurstStepHandlers[AREA132_JUNK_BOAT_EFFECT_BURST_STEP_HANDLERS_COUNT] = {
+    Area_EffectBurstStart, Area_EffectBurstDrain};

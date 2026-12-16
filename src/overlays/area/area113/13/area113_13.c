@@ -1,6 +1,14 @@
 /* area113: one source file; the bytes show no boundary inside this image. */
 #include "area113_13.h"
 
+#define AREA113_EXITS_BYTES           12
+#define AREA113_SETUP_STREAM_BYTES    20
+#define AREA113_GIOTTO_SCRIPT_0_BYTES 4
+#define AREA113_SCRIPTS_COUNT         1
+#define AREA113_SETUP_CHAIN_0_BYTES   12
+#define AREA113_SETUP_LISTS_COUNT     1
+#define AREA113_STEPS_COUNT           5
+
 /* area113's code in link order: one translation unit for the whole .text run. */
 
 /* func_801F2C04 */
@@ -50,32 +58,32 @@ MATCH static void Area_StartMasterEvent(void) {
 }
 
 /* Payload data after the last function. */
-u8 g_AreaExits[12] = {
+u8 g_AreaExits[AREA113_EXITS_BYTES] = {
     0x2C, 0x12, 0x57, 0x00, 0x00, 0x2F, 0x00, 0x3A, 0x01, 0x07, 0x04, 0x00,
 };
 
-u8 g_AreaSetupStream[20] = {
+u8 g_AreaSetupStream[AREA113_SETUP_STREAM_BYTES] = {
     0x10, 0x01, 0xF6, 0x00, 0x03, 0x03, 0x00, 0x12, 0x00, 0x13,
     0x06, 0x00, 0x00, 0x48, 0xC0, 0x00, 0xFF, 0x00, 0x00, 0x00,
 };
 
 /* D_801F2DA0 */
-u8 g_AreaGiottoScript0[4] = {
+u8 g_AreaGiottoScript0[AREA113_GIOTTO_SCRIPT_0_BYTES] = {
     0xFF,
     0x00,
     0x00,
     0x00,
 };
 
-u8* g_AreaScripts[1] = {g_AreaGiottoScript0};
+u8* g_AreaScripts[AREA113_SCRIPTS_COUNT] = {g_AreaGiottoScript0};
 
-u8 g_AreaSetupChain0[12] = {
+u8 g_AreaSetupChain0[AREA113_SETUP_CHAIN_0_BYTES] = {
     0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x1B, 0xFF, 0x00, 0x00, 0x00,
 };
 
-u8* g_AreaSetupLists[1] = {g_AreaSetupChain0};
+u8* g_AreaSetupLists[AREA113_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
-Callback g_AreaSteps[5] = {
+Callback g_AreaSteps[AREA113_STEPS_COUNT] = {
     (Callback)Area_AnswerGiottoFishingRank,
     Area_AnswerMasterSubStep3,
     Area_AnswerMasterSubStep5,

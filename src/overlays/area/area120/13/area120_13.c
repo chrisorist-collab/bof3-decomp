@@ -1,6 +1,11 @@
 /* area120: one source file; the bytes show no boundary inside this image. */
 #include "area120_13.h"
 
+#define AREA120_POINT_COUNT      3
+#define AREA120_SCRATCH_BYTES    32
+#define AREA120_SCREEN_COUNT     7
+#define AREA120_PART_WORDS_COUNT 2
+
 static void Area_GaistInitSparks(void);
 static void Area_GaistAddSpark(void);
 static u8   Area_GaistRunSparks(void);
@@ -108,9 +113,9 @@ MATCH void Area_GaistTilesReadImage(void) {
 
 /* func_801F3010 */
 MATCH void Area_GaistTilesScatter(void) {
-    s32           point[3];
+    s32           point[AREA120_POINT_COUNT];
     DVECTOR       screen;
-    u8            scratch[32];
+    u8            scratch[AREA120_SCRATCH_BYTES];
     u16*          pixels;
     AreaRiseTile* tile;
     u8            row;
@@ -217,7 +222,7 @@ MATCH void Area_GaistTilesFall(void) {
 
 /* func_801F3468 */
 MATCH static void Area_GaistDrawSpark(AreaEffect* effect) {
-    SVECTOR screen[7];
+    SVECTOR screen[AREA120_SCREEN_COUNT];
     TILE_1* dot;
     TILE*   tile;
     u8      blue;
@@ -284,7 +289,7 @@ MATCH static void Area_GaistAddSpark(void) {
 /* func_801F36B0 */
 MATCH static u8 Area_GaistRunSparks(void) {
     AreaEffect* effect;
-    u8          scratch[32];
+    u8          scratch[AREA120_SCRATCH_BYTES];
     u16         i;
     u8          handled;
 
@@ -493,7 +498,7 @@ MATCH static void Area_GaistDrawPulse(s32 part, s32 span, s32 phase_step, s32 of
     POLY_FT4* prim;
     s32       depth;
     s32       flag;
-    u32       part_words[2];
+    u32       part_words[AREA120_PART_WORDS_COUNT];
     s32       x;
     s32       y;
     s32       tpage;

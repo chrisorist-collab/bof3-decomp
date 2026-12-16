@@ -1,4 +1,6 @@
 #include "area141_13.h"
 
+#define AREA141_RYU_DREAM_TAIL_BYTE_BYTES 1
+
 /* D_801F4E60 */
-u8 g_AreaRyuDreamTailByte[1] = {0x09};
+u8 g_AreaRyuDreamTailByte[AREA141_RYU_DREAM_TAIL_BYTE_BYTES] = {0x09};

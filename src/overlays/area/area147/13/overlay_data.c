@@ -1,5 +1,7 @@
 #include "area147_13.h"
 
+#define AREA147_SCRIPTS_COUNT 1
+
 /* D_801F35A0 */
 u16   g_AreaHoneyRoomDoorHeights[AREA_HONEY_ROOM_DOOR_COUNT] ALIGNED(4)     = {0xFF80, 0x0000, 0xFF80, 0xFF80,
                                                                                0xFF80, 0x0000, 0x0100, 0xFF80};
@@ -55,7 +57,7 @@ u8 g_AreaHoneyRoomSetupStream[AREA_HONEY_ROOM_SETUP_BYTES] ALIGNED(4) = {
     0x01, 0x05, 0x78, 0x05, 0x2E, 0x04, 0x02, 0x00, 0x48, 0x00, 0x03, 0x00, 0xFE, 0xFF, 0x00, 0x00};
 /* D_801F37A4 */
 u8  g_AreaHoneyRoomScript0[AREA_HONEY_ROOM_SCRIPT0_BYTES] ALIGNED(4) = {0xFF, 0x00, 0x00, 0x00};
-u8* g_AreaScripts[1]                                                 = {g_AreaHoneyRoomScript0};
+u8* g_AreaScripts[AREA147_SCRIPTS_COUNT]                             = {g_AreaHoneyRoomScript0};
 
 /* D_801F37AC */
 AreaLoad g_AreaLoad = {

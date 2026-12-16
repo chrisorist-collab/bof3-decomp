@@ -1,6 +1,10 @@
 /* area107: one source file; the bytes show no boundary inside this image. */
 #include "area107_13.h"
 
+#define AREA107_EXITS_BYTES        60
+#define AREA107_SETUP_STREAM_BYTES 40
+#define AREA107_SCRIPTS_COUNT      1
+
 /* area107's code in link order: one translation unit for the whole .text run. */
 /* func_801F2C04 */
 #include "overlays/area/shared/Area_RunMode.inc.c"
@@ -66,40 +70,42 @@ MATCH static void Area_EndMessage(void) {
 }
 
 /* D_801F2E44 */
-Callback g_AreaModeHandlers[5] = {Area_WaitForBattle, Area_CheckBattleCount, Area_WaitInputToggleTide,
-                                  Area_TidalQuakeStep, Area_EndMessage};
+Callback g_AreaModeHandlers[AREA107_MODE_HANDLERS_COUNT] = {
+    Area_WaitForBattle, Area_CheckBattleCount, Area_WaitInputToggleTide, Area_TidalQuakeStep, Area_EndMessage};
 
 /* D_801F2E58 */
-u8       g_AreaTidalQuakeShakeOffsets[4] = {0x00, 0x01, 0x00, 0xFF};
+u8       g_AreaTidalQuakeShakeOffsets[AREA107_TIDAL_QUAKE_SHAKE_OFFSETS_BYTES] = {0x00, 0x01, 0x00, 0xFF};
 /* D_801F2E5C */
-u8       g_AreaExits[60] = {0x36, 0x26, 0x6A, 0x00, 0x80, 0x12, 0x00, 0x06, 0x00, 0x02, 0x05, 0x00, 0x2A, 0x2C, 0x6A,
-                            0x00, 0x00, 0x06, 0x80, 0x0C, 0x01, 0x02, 0x03, 0x00, 0x27, 0x3D, 0x6A, 0x00, 0x00, 0x05,
-                            0x80, 0x1E, 0x01, 0x02, 0x03, 0x00, 0x3E, 0x34, 0x6A, 0x00, 0x00, 0x11, 0x80, 0x17, 0x01,
-                            0x02, 0x03, 0x00, 0x3E, 0x4B, 0x6A, 0x00, 0x00, 0x1A, 0x80, 0x2B, 0x01, 0x02, 0x03, 0x00};
+u8       g_AreaExits[AREA107_EXITS_BYTES] = {0x36, 0x26, 0x6A, 0x00, 0x80, 0x12, 0x00, 0x06, 0x00, 0x02, 0x05, 0x00,
+                                             0x2A, 0x2C, 0x6A, 0x00, 0x00, 0x06, 0x80, 0x0C, 0x01, 0x02, 0x03, 0x00,
+                                             0x27, 0x3D, 0x6A, 0x00, 0x00, 0x05, 0x80, 0x1E, 0x01, 0x02, 0x03, 0x00,
+                                             0x3E, 0x34, 0x6A, 0x00, 0x00, 0x11, 0x80, 0x17, 0x01, 0x02, 0x03, 0x00,
+                                             0x3E, 0x4B, 0x6A, 0x00, 0x00, 0x1A, 0x80, 0x2B, 0x01, 0x02, 0x03, 0x00};
 /* D_801F2E98 */
-u8       g_AreaSetupStream[40] = {0xF0, 0x08, 0x00, 0xE0, 0x65, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFE, 0x90, 0x00, 0x4B,
-                                  0x00, 0x00, 0x24, 0x00, 0x09, 0x56, 0x1E, 0x00, 0x00, 0x00, 0x90, 0x00, 0x55, 0x00,
-                                  0x00, 0x23, 0x00, 0x70, 0x58, 0x12, 0x03, 0x00, 0x00, 0xFF, 0x00, 0x00};
+u8       g_AreaSetupStream[AREA107_SETUP_STREAM_BYTES] = {0xF0, 0x08, 0x00, 0xE0, 0x65, 0x00, 0x00, 0x00, 0x00, 0x00,
+                                                          0xFE, 0x90, 0x00, 0x4B, 0x00, 0x00, 0x24, 0x00, 0x09, 0x56,
+                                                          0x1E, 0x00, 0x00, 0x00, 0x90, 0x00, 0x55, 0x00, 0x00, 0x23,
+                                                          0x00, 0x70, 0x58, 0x12, 0x03, 0x00, 0x00, 0xFF, 0x00, 0x00};
 /* D_801F2EC0 */
-u8*      g_AreaScripts[1]      = {(u8*)g_AreaScripts};
+u8*      g_AreaScripts[AREA107_SCRIPTS_COUNT]          = {(u8*)g_AreaScripts};
 /* g_AreaLoad */
-AreaLoad g_AreaLoad            = {g_AreaSetupStream,
-                                  NULL,
-                                  (u8*)&g_AreaLoad,
-                                  NULL,
-                                  (u8*)g_AreaScripts,
-                                  NULL,
-                                  NULL,
-                                  NULL,
-                                  g_AreaExits,
-                                  NULL,
-                                  NULL,
-                                  NULL,
-                                  4,
-                                  0,
-                                  0,
-                                  0,
-                                  NULL,
-                                  NULL,
-                                  NULL,
-                                  NULL};
+AreaLoad g_AreaLoad                                    = {g_AreaSetupStream,
+                                                          NULL,
+                                                          (u8*)&g_AreaLoad,
+                                                          NULL,
+                                                          (u8*)g_AreaScripts,
+                                                          NULL,
+                                                          NULL,
+                                                          NULL,
+                                                          g_AreaExits,
+                                                          NULL,
+                                                          NULL,
+                                                          NULL,
+                                                          4,
+                                                          0,
+                                                          0,
+                                                          0,
+                                                          NULL,
+                                                          NULL,
+                                                          NULL,
+                                                          NULL};

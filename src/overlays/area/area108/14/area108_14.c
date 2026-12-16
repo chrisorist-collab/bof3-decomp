@@ -1,6 +1,9 @@
 /* area108: one source file; the bytes show no boundary inside this image. */
 #include "area108_14.h"
 
+#define AREA108_SCRATCH_BYTES 32
+#define AREA108_ARGS_COUNT    3
+
 static void Area_ZombieDragonInitShards(void);
 static void Area_ZombieDragonSplitModel(void);
 static void Area_ZombieDragonStepPieces(void);
@@ -69,7 +72,7 @@ MATCH static void Area_ZombieDragonInitShards(void) {
 
 /* func_801F3034 */
 MATCH static s32 Area_ZombieDragonDrawShards(void) {
-    u8  scratch[32];
+    u8  scratch[AREA108_SCRATCH_BYTES];
     u8  i;
     s32 result;
 
@@ -111,7 +114,7 @@ MATCH static void Area_ZombieDragonShardDrift(void) {
 
 /* func_801F321C */
 MATCH static void Area_ZombieDragonSplitModel(void) {
-    s32               args[3];
+    s32               args[AREA108_ARGS_COUNT];
     s32               count;
     s32               n;
     u16*              p;
@@ -986,11 +989,12 @@ MATCH void Area_DoNothing(void) {
 }
 
 /* D_801F56E8 */
-Callback g_AreaZombieDragonShardsModeHandlers[3] = {Area_ZombieDragonShardsStart, Area_ZombieDragonShardsBurst,
-                                                    Area_ZombieDragonShardsEnd};
+Callback g_AreaZombieDragonShardsModeHandlers[AREA108_ZOMBIE_DRAGON_SHARDS_MODE_HANDLERS_COUNT] = {
+    Area_ZombieDragonShardsStart, Area_ZombieDragonShardsBurst, Area_ZombieDragonShardsEnd};
 /* D_801F56F4 */
-Callback g_AreaZombieDragonShardStepHandlers[2]  = {Area_ZombieDragonShardFly, Area_ZombieDragonShardDrift};
+Callback g_AreaZombieDragonShardStepHandlers[AREA108_ZOMBIE_DRAGON_SHARD_STEP_HANDLERS_COUNT] = {
+    Area_ZombieDragonShardFly, Area_ZombieDragonShardDrift};
 /* D_801F56FC */
-Callback g_AreaZombieDragonDiscModeHandlers[7]   = {
+Callback g_AreaZombieDragonDiscModeHandlers[AREA108_ZOMBIE_DRAGON_DISC_MODE_HANDLERS_COUNT] = {
     Area_ZombieDragonDiscStart,   Area_ZombieDragonDiscGrow, Area_ZombieDragonDiscHold, Area_ZombieDragonDiscShrink,
     Area_ZombieDragonDiscWaitCue, Area_ZombieDragonDiscFade, Area_ZombieDragonDiscEnd};

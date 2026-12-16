@@ -6,8 +6,10 @@
 
 #include "overlays/area/worlds/world03.h"
 
+#define AREA116_MODE_HANDLERS_COUNT 2
+
 /* D_801F34E8 */
-extern Callback g_AreaModeHandlers[];
+extern Callback g_AreaModeHandlers[AREA116_MODE_HANDLERS_COUNT];
 
 /* The first row of the trigger band in the shared Area_TestStepTrigger body. */
 

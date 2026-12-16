@@ -47,7 +47,8 @@ FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] = {
 };
 
 /* D_801F5018 */
-Callback g_AreaMode2ModeHandlers[2] = {Area_StartMapPointActor, Area_StepStreamSetDrawMode};
+Callback g_AreaMode2ModeHandlers[AREA115_MODE_2_MODE_HANDLERS_COUNT] = {Area_StartMapPointActor,
+                                                                        Area_StepStreamSetDrawMode};
 
 /* D_801F5020 */
 WorldCloudTexture g_WorldMapCloudTexture = {

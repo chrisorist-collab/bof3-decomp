@@ -12,6 +12,6 @@ TorchGaugeCells g_AreaTorchGaugeCells = {
 
 /* Header string and its alignment bytes. */
 /* D_801F2C08 */
-u8 g_AreaTidalCavesTimerFormat[12] = {
+u8 g_AreaTidalCavesTimerFormat[AREA104_TIDAL_CAVES_TIMER_FORMAT_BYTES] = {
     0x25, 0x30, 0x32, 0x64, 0x2E, 0x25, 0x64, 0x25, 0x64, 0x00, 0x10, 0x00,
 };

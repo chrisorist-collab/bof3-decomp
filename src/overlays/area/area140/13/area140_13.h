@@ -6,6 +6,22 @@
 
 #include "overlays/area/worlds/world03.h"
 
+#define AREA140_BLOCK_ROOM_GATE_STEP_HANDLERS_COUNT      6
+#define AREA140_BLOCK_ROOM_LIFT_STEP_HANDLERS_COUNT      6
+#define AREA140_BLOCK_ROOM_LIFT_TRIGGERS_COUNT           3
+#define AREA140_BLOCK_ROOM_LIFT_CORNER_OFFSETS_ROWS      3
+#define AREA140_BLOCK_ROOM_LIFT_CORNER_OFFSETS_BYTES     4
+#define AREA140_BLOCK_ROOM_LIFT_CORNER_OFFSETS_DIM2      3
+#define AREA140_BLOCK_ROOM_LIFT_QUADS_ROWS               2
+#define AREA140_BLOCK_ROOM_LIFT_QUADS_BYTES              6
+#define AREA140_BLOCK_ROOM_LIFT_QUADS_DIM2               4
+#define AREA140_BLOCK_ROOM_LIFT_HEIGHTS_COUNT            2
+#define AREA140_BLOCK_ROOM_LIFT_TILE_FLAGS_BYTES         4
+#define AREA140_BLOCK_ROOM_MOVE_SCRIPTS_COUNT            4
+#define AREA140_BLOCK_ROOM_PAD_REMAP_BYTES               16
+#define AREA140_BLOCK_ROOM_COUNTDOWN_MODE_HANDLERS_COUNT 3
+#define AREA140_BLOCK_ROOM_SPAWN_COORDS_COUNT            4
+
 /* The scratchpad work pointer; the dispatch entry bytes select a handler. */
 /* The shared flag word the release path clears a bit of. */
 /* The request selector and the bytes the cancel path sets. */
@@ -14,31 +30,34 @@
  * second byte. */
 
 /* The state handler tables the dispatchers index. */
-extern Callback g_AreaBlockRoomGateStepHandlers[];
+extern Callback g_AreaBlockRoomGateStepHandlers[AREA140_BLOCK_ROOM_GATE_STEP_HANDLERS_COUNT];
 /* D_801F47DC */
-extern Callback g_AreaBlockRoomLiftStepHandlers[];
+extern Callback g_AreaBlockRoomLiftStepHandlers[AREA140_BLOCK_ROOM_LIFT_STEP_HANDLERS_COUNT];
 
 /* Start cell, facing and initial parameter byte (step) for each block-room actor. */
-extern SceneTrigger g_AreaBlockRoomLiftTriggers[];
+extern SceneTrigger g_AreaBlockRoomLiftTriggers[AREA140_BLOCK_ROOM_LIFT_TRIGGERS_COUNT];
 
 /* The overlay step the timer enters. */
 
 /* The four corner offsets (x, y, z) of each quad shape, biased by 0x80 in x and y. */
-extern s8  g_AreaBlockRoomLiftCornerOffsets[][4][3];
+extern s8  g_AreaBlockRoomLiftCornerOffsets[AREA140_BLOCK_ROOM_LIFT_CORNER_OFFSETS_ROWS]
+                                           [AREA140_BLOCK_ROOM_LIFT_CORNER_OFFSETS_BYTES]
+                                           [AREA140_BLOCK_ROOM_LIFT_CORNER_OFFSETS_DIM2];
 /* The six quads of each facing: cell x and y step, shape and tile column. */
-extern u8  g_AreaBlockRoomLiftQuads[][6][4];
+extern u8  g_AreaBlockRoomLiftQuads[AREA140_BLOCK_ROOM_LIFT_QUADS_ROWS][AREA140_BLOCK_ROOM_LIFT_QUADS_BYTES]
+                                   [AREA140_BLOCK_ROOM_LIFT_QUADS_DIM2];
 /* The base height of each facing's quads. */
-extern u16 g_AreaBlockRoomLiftHeights[];
+extern u16 g_AreaBlockRoomLiftHeights[AREA140_BLOCK_ROOM_LIFT_HEIGHTS_COUNT];
 /* The tile row of each quad shape. */
-extern u8  g_AreaBlockRoomLiftTileFlags[];
+extern u8  g_AreaBlockRoomLiftTileFlags[AREA140_BLOCK_ROOM_LIFT_TILE_FLAGS_BYTES];
 
 /* The script index and the mirror flag of each facing pair, read by Area_BlockRoomControlCrane. */
 /* D_801F4A6C */
-extern ScriptSelectorSpec g_AreaBlockRoomMoveScripts[4];
+extern ScriptSelectorSpec g_AreaBlockRoomMoveScripts[AREA140_BLOCK_ROOM_MOVE_SCRIPTS_COUNT];
 /* D_801F4A74 */
-extern u8                 g_AreaBlockRoomPadRemap[16];
+extern u8                 g_AreaBlockRoomPadRemap[AREA140_BLOCK_ROOM_PAD_REMAP_BYTES];
 /* D_801F4AC4 */
-extern Callback           g_AreaBlockRoomCountdownModeHandlers[];
+extern Callback           g_AreaBlockRoomCountdownModeHandlers[AREA140_BLOCK_ROOM_COUNTDOWN_MODE_HANDLERS_COUNT];
 
 /* Draws the six semi-transparent quads of a facing around the task, lowered by height. */
 
@@ -61,7 +80,7 @@ ASSERT_SIZE(Area140Trigger, 0x06);
 extern Area140Trigger g_AreaBlockRoomTriggers[AREA140_TRIGGER_COUNT];
 /* The cells a party member's projected position must not touch. */
 /* D_801F4AB4 */
-extern Vec2U16        g_AreaBlockRoomSpawnCoords[4];
+extern Vec2U16        g_AreaBlockRoomSpawnCoords[AREA140_BLOCK_ROOM_SPAWN_COORDS_COUNT];
 
 /* func_801F40C0 */
 void Area_BlockRoomRunSceneEvent(void);

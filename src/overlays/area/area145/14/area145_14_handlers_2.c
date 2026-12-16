@@ -1,6 +1,8 @@
 #include "area145_14.h"
 
 /* D_801F544C */
-Callback g_AreaColonyFenceArcStepHandlers[2]    = {Area_FenceArcWaitIdle, Area_PlaySEOnAreaChange};
+Callback g_AreaColonyFenceArcStepHandlers[AREA145_COLONY_FENCE_ARC_STEP_HANDLERS_COUNT] = {Area_FenceArcWaitIdle,
+                                                                                           Area_PlaySEOnAreaChange};
 /* D_801F5454 */
-Callback g_AreaColonyBeamBarrierModeHandlers[2] = {Area_BeamBarrierStart, Area_ClearActor};
+Callback g_AreaColonyBeamBarrierModeHandlers[AREA145_COLONY_BEAM_BARRIER_MODE_HANDLERS_COUNT] = {Area_BeamBarrierStart,
+                                                                                                 Area_ClearActor};

@@ -6,20 +6,29 @@
 
 #include "overlays/area/worlds/world02.h"
 
-#define AREA_RELAY_GATE_COUNT          4
-#define AREA_RELAY_SHADE_ROW_COUNT     2
-#define AREA_RELAY_SHADE_COL_COUNT     11
-#define AREA_RELAY_QUAD_SHAPE_COUNT    5
-#define AREA_RELAY_QUAD_CORNER_COUNT   4
-#define AREA_RELAY_QUAD_AXIS_COUNT     3
-#define AREA_RELAY_GATE_QUAD_COUNT     89
-#define AREA_RELAY_EXITS_BYTES         216
-#define AREA_RELAY_TILE_RUNS_BYTES     48
-#define AREA_RELAY_SETUP_STREAM_BYTES  96
-#define AREA_RELAY_SCRIPT_STREAM_BYTES 12
+#define AREA112_PARTY_MEMBER_MESSAGES_COUNT        1
+#define AREA112_MODE_HANDLERS_COUNT                2
+#define AREA112_RELAY_PORTAL_ANSWER_CELLS_COUNT    4
+#define AREA112_RELAY_PORTAL_DIRECTION_FLAGS_BYTES 4
+#define AREA112_RELAY_PORTAL_GATE_BOXES_COUNT      4
+#define AREA112_RELAY_PORTAL_SCRIPTS_14_COUNT      12
+#define AREA112_RELAY_PORTAL_SETUP_CHAIN_0_BYTES   16
+#define AREA112_RELAY_PORTAL_AREA_SCRIPTS_COUNT    6
+
+#define AREA_RELAY_GATE_COUNT                      4
+#define AREA_RELAY_SHADE_ROW_COUNT                 2
+#define AREA_RELAY_SHADE_COL_COUNT                 11
+#define AREA_RELAY_QUAD_SHAPE_COUNT                5
+#define AREA_RELAY_QUAD_CORNER_COUNT               4
+#define AREA_RELAY_QUAD_AXIS_COUNT                 3
+#define AREA_RELAY_GATE_QUAD_COUNT                 89
+#define AREA_RELAY_EXITS_BYTES                     216
+#define AREA_RELAY_TILE_RUNS_BYTES                 48
+#define AREA_RELAY_SETUP_STREAM_BYTES              96
+#define AREA_RELAY_SCRIPT_STREAM_BYTES             12
 
 /* The scenario flag byte the answer path tests. */
-FAKE_ALIAS_DECL(u8 D_80144EF0[]);
+FAKE_ALIAS_DECL(u8 D_80144EF0[SCENE_FLAG_ROW_BYTES]);
 
 /* The battle record rows whose first byte is the slot tag. */
 
@@ -43,9 +52,9 @@ extern s8                  g_AreaRelayPortalGateQuadCorners[AREA_RELAY_QUAD_SHAP
                                                            [AREA_RELAY_QUAD_AXIS_COUNT];
 extern AreaQuadPart        g_AreaRelayPortalGateQuads[AREA_RELAY_GATE_QUAD_COUNT];
 /* D_801F48FC */
-extern PartyMemberMessages g_PartyMemberMessages[1];
+extern PartyMemberMessages g_PartyMemberMessages[AREA112_PARTY_MEMBER_MESSAGES_COUNT];
 /* D_801F493C */
-extern Callback            g_AreaModeHandlers[];
+extern Callback            g_AreaModeHandlers[AREA112_MODE_HANDLERS_COUNT];
 
 /* An answer cell: the cell x and y, the flag mask and the flag the answer toggles. */
 typedef struct AnswerCell {
@@ -62,11 +71,11 @@ ASSERT_SIZE(AnswerCell, 4);
 /* D_8010402A */
 FAKE_ALIAS_DECL(u16 g_AreaMapHeightOffset);
 /* The four answer cells of the area. */
-extern AnswerCell   g_AreaRelayPortalAnswerCells[4];
+extern AnswerCell   g_AreaRelayPortalAnswerCells[AREA112_RELAY_PORTAL_ANSWER_CELLS_COUNT];
 /* The first four answer flags, cleared by the low four mask bits and set by the high four. */
-extern u8           g_AreaRelayPortalDirectionFlags[4];
+extern u8           g_AreaRelayPortalDirectionFlags[AREA112_RELAY_PORTAL_DIRECTION_FLAGS_BYTES];
 /* The four zones Area_IsMemberNearBoxes tests the party against: cell (x, y) and reach (w, h). */
-extern AreaCellRect g_AreaRelayPortalGateBoxes[4];
+extern AreaCellRect g_AreaRelayPortalGateBoxes[AREA112_RELAY_PORTAL_GATE_BOXES_COUNT];
 
 /* func_801F2C5C */
 void Area_RelayGateInit(void);
@@ -77,9 +86,9 @@ void Area_RelayGateMove(void);
 void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);
 
-extern u8*      g_AreaRelayPortalScripts14[];
-extern u8       g_AreaRelayPortalSetupChain0[];
-extern Callback g_AreaRelayPortalAreaScripts[];
+extern u8*      g_AreaRelayPortalScripts14[AREA112_RELAY_PORTAL_SCRIPTS_14_COUNT];
+extern u8       g_AreaRelayPortalSetupChain0[AREA112_RELAY_PORTAL_SETUP_CHAIN_0_BYTES];
+extern Callback g_AreaRelayPortalAreaScripts[AREA112_RELAY_PORTAL_AREA_SCRIPTS_COUNT];
 s32             Area_RelayStepTrigger(s32 entry_x, s32 entry_y);
 u8              Area_RelayCellHook(u8 x, u8 y);
 

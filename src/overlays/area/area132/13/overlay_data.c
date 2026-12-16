@@ -1,10 +1,23 @@
 #include "area132_13.h"
 
+#define AREA132_JUNK_BOAT_SETUP_STREAM_BYTES         1008
+#define AREA132_JUNK_BOAT_SCRIPTS_COUNT              15
+#define AREA132_JUNK_BOAT_SCRIPTS_14_STREAM_BYTES    288
+#define AREA132_JUNK_BOAT_SCRIPTS_14_COUNT           13
+#define AREA132_JUNK_BOAT_CAMERA_SCRIPT_STREAM_BYTES 104
+#define AREA132_JUNK_BOAT_CAMERA_SCRIPTS_COUNT       3
+#define AREA132_JUNK_BOAT_SETUP_CHAIN_0_BYTES        12
+#define AREA132_JUNK_BOAT_SETUP_LISTS_COUNT          1
+#define AREA132_JUNK_BOAT_DEF_QUADS_BYTES            1560
+#define AREA132_DEF_ROWS_COUNT                       1
+#define AREA132_JUNK_BOAT_AREA_SCRIPTS_COUNT         5
+#define AREA132_BLOCK_BYTES                          4
+
 /* D_801F3E00 */
-Callback g_AreaJunkBoatRingModeHandlers[3] ALIGNED(4) = {(Callback)Area_ZubloRingStart, (Callback)Area_ZubloRingGrow,
-                                                         (Callback)Area_ZubloRingFade};
+Callback g_AreaJunkBoatRingModeHandlers[AREA132_JUNK_BOAT_RING_MODE_HANDLERS_COUNT] ALIGNED(4) = {
+    (Callback)Area_ZubloRingStart, (Callback)Area_ZubloRingGrow, (Callback)Area_ZubloRingFade};
 /* D_801F3E0C */
-u8       g_AreaJunkBoatSetupStream[1008] ALIGNED(4)   = {
+u8 g_AreaJunkBoatSetupStream[AREA132_JUNK_BOAT_SETUP_STREAM_BYTES] ALIGNED(4) = {
     0x2D, 0x2E, 0x84, 0x00, 0x00, 0x24, 0x80, 0x48, 0x01, 0x02, 0x17, 0x00, 0x25, 0x48, 0x84, 0x00, 0x00, 0x2E, 0x80,
     0x2E, 0x01, 0x02, 0x03, 0x00, 0x08, 0x46, 0x84, 0x00, 0x00, 0x21, 0x80, 0x4A, 0x01, 0x02, 0x03, 0x00, 0x20, 0x4A,
     0x84, 0x00, 0x00, 0x07, 0x80, 0x46, 0x01, 0x02, 0x07, 0x00, 0x19, 0x4B, 0x84, 0x00, 0x80, 0x50, 0x00, 0x49, 0x00,
@@ -60,7 +73,7 @@ u8       g_AreaJunkBoatSetupStream[1008] ALIGNED(4)   = {
     0x00, 0x01, 0xC6, 0x14, 0xD5, 0x5F, 0x5F, 0x5F, 0x5F, 0x5F, 0xDE, 0x02, 0x5F, 0xDE, 0x03, 0xA2, 0xFF, 0x00, 0x00,
     0x00};
 /* D_801F41FC */
-void* g_AreaJunkBoatScripts[15] ALIGNED(4) = {
+void* g_AreaJunkBoatScripts[AREA132_JUNK_BOAT_SCRIPTS_COUNT] ALIGNED(4) = {
     (void*)((u8*)g_AreaJunkBoatSetupStream + 0x1FC), (void*)((u8*)g_AreaJunkBoatSetupStream + 0x200),
     (void*)((u8*)g_AreaJunkBoatSetupStream + 0x210), (void*)((u8*)g_AreaJunkBoatSetupStream + 0x228),
     (void*)((u8*)g_AreaJunkBoatSetupStream + 0x230), (void*)((u8*)g_AreaJunkBoatSetupStream + 0x244),
@@ -70,7 +83,7 @@ void* g_AreaJunkBoatScripts[15] ALIGNED(4) = {
     (void*)((u8*)g_AreaJunkBoatSetupStream + 0x3A4), (void*)((u8*)g_AreaJunkBoatSetupStream + 0x3BC),
     (void*)((u8*)g_AreaJunkBoatSetupStream + 0x348)};
 /* D_801F4238 */
-u8 g_AreaJunkBoatScripts14Stream[288] ALIGNED(4) = {
+u8 g_AreaJunkBoatScripts14Stream[AREA132_JUNK_BOAT_SCRIPTS_14_STREAM_BYTES] ALIGNED(4) = {
     0x21, 0x07, 0x00, 0x00, 0x21, 0x07, 0x01, 0x00, 0x32, 0x07, 0x08, 0x02, 0x03, 0x00, 0x00, 0x00, 0x03, 0x07,
     0x80, 0x80, 0x04, 0x05, 0x05, 0x00, 0x03, 0x07, 0x80, 0x80, 0x06, 0x07, 0x07, 0x00, 0xA0, 0x00, 0x0D, 0x06,
     0x00, 0x47, 0x00, 0x48, 0xA1, 0x02, 0xC8, 0x01, 0x82, 0xE3, 0x03, 0x0E, 0x1D, 0x00, 0x00, 0x54, 0x0E, 0x01,
@@ -88,7 +101,7 @@ u8 g_AreaJunkBoatScripts14Stream[288] ALIGNED(4) = {
     0x0D, 0x00, 0x00, 0x00, 0x00, 0x28, 0xA1, 0x63, 0xEF, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x00, 0x00, 0x00, 0x28,
     0xA1, 0x63, 0xEF, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x00, 0x00, 0x00, 0x28, 0xA1, 0x63, 0xEF, 0x00, 0x00, 0x00};
 /* D_801F4358 */
-u8* g_AreaJunkBoatScripts14[13] = {
+u8* g_AreaJunkBoatScripts14[AREA132_JUNK_BOAT_SCRIPTS_14_COUNT] = {
     (u8*)g_AreaJunkBoatScripts14Stream,        (u8*)g_AreaJunkBoatScripts14Stream + 0x4,
     (u8*)g_AreaJunkBoatScripts14Stream + 0x8,  (u8*)g_AreaJunkBoatScripts14Stream + 0x10,
     (u8*)g_AreaJunkBoatScripts14Stream + 0x18, (u8*)g_AreaJunkBoatScripts14Stream + 0x20,
@@ -97,7 +110,7 @@ u8* g_AreaJunkBoatScripts14[13] = {
     (u8*)g_AreaJunkBoatScripts14Stream + 0xFC, (u8*)g_AreaJunkBoatScripts14Stream + 0x108,
     (u8*)g_AreaJunkBoatScripts14Stream + 0x114};
 /* D_801F438C */
-u8 g_AreaJunkBoatCameraScriptStream[104] ALIGNED(4) = {
+u8 g_AreaJunkBoatCameraScriptStream[AREA132_JUNK_BOAT_CAMERA_SCRIPT_STREAM_BYTES] ALIGNED(4) = {
     0xA1, 0x10, 0xF3, 0x03, 0x10, 0x01, 0xE0, 0xFA, 0x04, 0x14, 0x01, 0xE0, 0xF3, 0x03, 0x5C, 0x03, 0xC0, 0xA1,
     0x11, 0xF4, 0x01, 0x80, 0x00, 0xF3, 0x03, 0x10, 0x00, 0xC0, 0xEF, 0x00, 0x00, 0x00, 0xF4, 0x03, 0x30, 0x00,
     0xA1, 0x04, 0xF3, 0x07, 0x78, 0x03, 0x40, 0xA1, 0x05, 0xE3, 0x1E, 0xA2, 0xF3, 0x04, 0x1A, 0x01, 0x90, 0xA1,
@@ -105,15 +118,16 @@ u8 g_AreaJunkBoatCameraScriptStream[104] ALIGNED(4) = {
     0x03, 0x16, 0x01, 0x90, 0xA1, 0x12, 0xF3, 0x07, 0x16, 0x01, 0x90, 0xA2, 0xA1, 0x14, 0xA2, 0x58, 0xA2, 0xEF,
     0x00, 0x00, 0xF4, 0x02, 0x20, 0x78, 0xA1, 0x02, 0xF4, 0x00, 0x00, 0x30, 0xEF, 0x00};
 /* D_801F43F4 */
-u8* g_AreaJunkBoatCameraScripts[3]           = {(u8*)g_AreaJunkBoatCameraScriptStream,
-                                                (u8*)g_AreaJunkBoatCameraScriptStream + 0x20,
-                                                (u8*)g_AreaJunkBoatCameraScriptStream + 0x5C};
+u8* g_AreaJunkBoatCameraScripts[AREA132_JUNK_BOAT_CAMERA_SCRIPTS_COUNT] = {
+    (u8*)g_AreaJunkBoatCameraScriptStream, (u8*)g_AreaJunkBoatCameraScriptStream + 0x20,
+    (u8*)g_AreaJunkBoatCameraScriptStream + 0x5C};
 /* D_801F4400 */
-u8  g_AreaJunkBoatSetupChain0[12] ALIGNED(4) = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x08, 0xFF, 0x00, 0x00, 0x00};
+u8  g_AreaJunkBoatSetupChain0[AREA132_JUNK_BOAT_SETUP_CHAIN_0_BYTES] ALIGNED(4) = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08,
+                                                                                   0x80, 0x08, 0xFF, 0x00, 0x00, 0x00};
 /* D_801F440C */
-u8* g_AreaJunkBoatSetupLists[1]              = {(u8*)g_AreaJunkBoatSetupChain0};
+u8* g_AreaJunkBoatSetupLists[AREA132_JUNK_BOAT_SETUP_LISTS_COUNT]               = {(u8*)g_AreaJunkBoatSetupChain0};
 /* D_801F4410 */
-u8  g_AreaJunkBoatDefQuads[1560]             = {
+u8  g_AreaJunkBoatDefQuads[AREA132_JUNK_BOAT_DEF_QUADS_BYTES]                   = {
     0x05, 0x00, 0xB0, 0xFF, 0x20, 0x00, 0xD0, 0xFF, 0xB0, 0xFF, 0xE0, 0xFF, 0xD0, 0xFF, 0xC0, 0xFF, 0x40, 0x00, 0xD0,
     0xFF, 0xC0, 0xFF, 0xC0, 0xFF, 0xD0, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0xF0, 0xA7, 0x68, 0xA7, 0x57, 0xA0, 0x6F,
     0xA0, 0x50, 0x05, 0x00, 0x50, 0x00, 0x20, 0x00, 0xD0, 0xFF, 0x40, 0x00, 0x40, 0x00, 0xD0, 0xFF, 0x50, 0x00, 0xE0,
@@ -199,16 +213,16 @@ u8  g_AreaJunkBoatDefQuads[1560]             = {
     0x00, 0x70,
 };
 
-AreaDefRow g_AreaDefRows[1] = {
+AreaDefRow g_AreaDefRows[AREA132_DEF_ROWS_COUNT] = {
     {{0x27, 0x00, 0x00, 0x80}, (PanelPiece*)g_AreaJunkBoatDefQuads}
 };
 
 /* D_801F4A30 */
-Callback g_AreaJunkBoatAreaScripts[5] ALIGNED(4) = {(Callback)Area_PickAnimByDirection, (Callback)Area_SpawnType73,
-                                                    (Callback)Area_SpawnType73Pair, (Callback)Area_SpawnType74,
-                                                    (Callback)Area_JunkBoatDisableSceneMode};
+Callback g_AreaJunkBoatAreaScripts[AREA132_JUNK_BOAT_AREA_SCRIPTS_COUNT] ALIGNED(4) = {
+    (Callback)Area_PickAnimByDirection, (Callback)Area_SpawnType73, (Callback)Area_SpawnType73Pair,
+    (Callback)Area_SpawnType74, (Callback)Area_JunkBoatDisableSceneMode};
 /* D_801F4A44 */
-AreaLoad g_AreaLoad                              = {
+AreaLoad g_AreaLoad = {
     g_AreaJunkBoatSetupStream + 0x48,
     g_AreaJunkBoatSetupLists,
     g_AreaDefRows,
@@ -231,5 +245,5 @@ AreaLoad g_AreaLoad                              = {
     NULL,
 };
 /* D_801F4A88 */
-u8* g_AreaJunkBoatEffectSlotCursor ALIGNED(4)        = NULL;
-static u8                          s_gap_801F4A8C[4] = {0x00, 0x00, 0x00, 0x00};
+u8* g_AreaJunkBoatEffectSlotCursor ALIGNED(4)                          = NULL;
+static u8                          s_gap_801F4A8C[AREA132_BLOCK_BYTES] = {0x00, 0x00, 0x00, 0x00};

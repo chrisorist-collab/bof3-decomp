@@ -2,6 +2,9 @@
 #include "area135_14.h"
 #include "platform/seams.h"
 
+#define AREA135_ORIGIN_COUNT 3
+#define AREA135_POS_COUNT    3
+
 static void Area_BlackShipSetCameraTarget(s32 value);
 static void Area_BlackShipOpenMessage(s32 message);
 
@@ -44,7 +47,7 @@ MATCH void Area_BlackShipBeamDraw(void) {
     Actor*    work;
     Actor*    adopted;
     POLY_FT4* poly;
-    s32       origin[3];
+    s32       origin[AREA135_ORIGIN_COUNT];
     SVECTOR   projection;
     s32       depth;
     s32       flag;
@@ -211,7 +214,7 @@ MATCH static void Area_BlackShipMarkersPlace(s32 value) {
 /* func_801F3308 */
 MATCH static void Area_BlackShipMarkersDrawCross(s32 x, s32 y, s32 z, s32 semitrans) {
     LINE_F2* p;
-    s32      pos[3];
+    s32      pos[AREA135_POS_COUNT];
 
     p = GFX_CURSOR(LINE_F2);
     SetLineF2(p);

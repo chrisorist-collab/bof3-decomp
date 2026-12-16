@@ -101,7 +101,8 @@ extern s16 g_AreaCliffGaistTileHeightLimits[AREA120_TILE_HEIGHT_COUNT];
 
 /* g_GameMode and the byte after it, read as one word. */
 FAKE_ALIAS_DECL(u32 g_GameEntryStateWord);
-extern u8    D_801EB748[];
+#define AREA120_GAIST_PULSE_STATE_BYTES (AREA120_PULSE_CELL_COUNT * sizeof(EnemyBattler))
+extern u8    D_801EB748[AREA120_GAIST_PULSE_STATE_BYTES];
 /* D_801F4404 */
 extern Cell2 g_AreaCliffGaistPulseCells[AREA120_PULSE_CELL_COUNT];
 

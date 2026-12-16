@@ -8,6 +8,18 @@
 #include "scenario/effect.h"
 #include "platform/platform.h"
 
+#define AREA135_DECIMAL_FORMAT_BYTES                   8
+#define AREA135_BLACK_SHIP_BEAM_MODE_HANDLERS_COUNT    2
+#define AREA135_BLACK_SHIP_MARKERS_MODE_HANDLERS_COUNT 4
+#define AREA135_BLACK_SHIP_PANEL_MODE_HANDLERS_COUNT   6
+#define AREA135_BLACK_SHIP_GATE_STEP_HANDLERS_COUNT    5
+#define AREA135_BLACK_SHIP_EARLY_SPAWN_EXITS_BYTES     376
+#define AREA135_BLACK_SHIP_QUEUE_HANDLERS_COUNT        2
+#define AREA135_BLACK_SHIP_EARLY_QUEUE_TARGET_XS_BYTES 4
+#define AREA135_BLACK_SHIP_WALK_HANDLERS_COUNT         2
+#define AREA135_BLACK_SHIP_LIFT_HANDLERS_COUNT         9
+#define AREA135_BLACK_SHIP_SPAWN_HANDLERS_COUNT        2
+
 /* The fixed work record the dispatch compares the work pointer against. */
 /* The area flag byte the request step sets. */
 /* The four party work rows, and the shadow record each party row owns: 0x10
@@ -28,13 +40,13 @@
 /* The shared camera-position words the view step copies. */
 /* The camera seed halfword the request step stores. */
 
-extern char g_AreaDecimalFormat[];
+extern char g_AreaDecimalFormat[AREA135_DECIMAL_FORMAT_BYTES];
 /* D_80149340 */
 
 /* The state handler tables the dispatchers index. */
-extern Callback g_AreaBlackShipBeamModeHandlers[];
+extern Callback g_AreaBlackShipBeamModeHandlers[AREA135_BLACK_SHIP_BEAM_MODE_HANDLERS_COUNT];
 /* D_801F6200 */
-extern Callback g_AreaBlackShipMarkersModeHandlers[];
+extern Callback g_AreaBlackShipMarkersModeHandlers[AREA135_BLACK_SHIP_MARKERS_MODE_HANDLERS_COUNT];
 
 /* Panel window bounds passed to UI_WindowDrawPanelBox and UI_WindowDrawBoxOutline. */
 typedef struct BlackShipPanelBox {
@@ -53,7 +65,7 @@ extern BlackShipPanelBox g_BlackShipEarlyPanelBox;
 /* Whether a party member stands at the cell. */
 
 /* D_801F6218 */
-extern Callback g_AreaBlackShipPanelModeHandlers[];
+extern Callback g_AreaBlackShipPanelModeHandlers[AREA135_BLACK_SHIP_PANEL_MODE_HANDLERS_COUNT];
 
 enum {
     AREA135_PANEL_RECT_COUNT    = 3,
@@ -74,8 +86,8 @@ extern RECT g_BlackShipEarlyPanelPieceRects[AREA135_PANEL_RECT_COUNT];
 extern u8   g_BlackShipEarlyPanelPieceUVs[AREA135_PANEL_UV_COUNT][AREA135_PANEL_UV_FIELDS];
 
 /* D_801F6258 */
-extern Callback       g_AreaBlackShipGateStepHandlers[];
-extern u8             g_BlackShipEarlySpawnExits[];
+extern Callback       g_AreaBlackShipGateStepHandlers[AREA135_BLACK_SHIP_GATE_STEP_HANDLERS_COUNT];
+extern u8             g_BlackShipEarlySpawnExits[AREA135_BLACK_SHIP_EARLY_SPAWN_EXITS_BYTES];
 /* D_801F69AC */
 extern SceneSampleSet g_BlackShipEarlyDefRows[AREA135_DEF_ROW_COUNT];
 /* D_801F6BC0 */
@@ -113,16 +125,16 @@ ASSERT_SIZE(Area135CameraPan, 0x7);
 extern Area135CameraPan g_BlackShipEarlyCameraPans[AREA135_CAMERA_PAN_COUNT];
 
 /* D_801F6B34 */
-extern Callback g_AreaBlackShipQueueHandlers[];
-extern u8       g_BlackShipEarlyQueueTargetXs[];
+extern Callback g_AreaBlackShipQueueHandlers[AREA135_BLACK_SHIP_QUEUE_HANDLERS_COUNT];
+extern u8       g_BlackShipEarlyQueueTargetXs[AREA135_BLACK_SHIP_EARLY_QUEUE_TARGET_XS_BYTES];
 /* The overlay's companion steps the wrappers enter. */
 
 /* D_801F6B40 */
-extern Callback g_AreaBlackShipWalkHandlers[];
+extern Callback g_AreaBlackShipWalkHandlers[AREA135_BLACK_SHIP_WALK_HANDLERS_COUNT];
 /* D_801F6B48 */
-extern Callback g_AreaBlackShipLiftHandlers[];
+extern Callback g_AreaBlackShipLiftHandlers[AREA135_BLACK_SHIP_LIFT_HANDLERS_COUNT];
 /* D_801F6B6C */
-extern Callback g_AreaBlackShipSpawnHandlers[];
+extern Callback g_AreaBlackShipSpawnHandlers[AREA135_BLACK_SHIP_SPAWN_HANDLERS_COUNT];
 extern u8       g_BlackShipEarlySearchSpotSpawns[AREA135_SEARCH_SPOT_COUNT][AREA135_SEARCH_SPOT_BYTES];
 
 /* func_80159B9C */

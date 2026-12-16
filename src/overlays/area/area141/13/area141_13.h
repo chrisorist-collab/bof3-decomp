@@ -6,15 +6,20 @@
 
 #include "overlays/area/worlds/world03.h"
 
+#define AREA141_RYU_DREAM_TILES_STEP_HANDLERS_COUNT 3
+#define AREA141_RYU_DREAM_SETUP_STREAM_BYTES        796
+#define AREA141_RYU_DREAM_SHADE_DOWN_HANDLERS_COUNT 2
+#define AREA141_RYU_DREAM_SHADE_UP_HANDLERS_COUNT   2
+
 /* The scratchpad work pointer; the dispatch entry bytes select a handler. */
 
 /* The fixed work record the dispatch compares the work pointer against. */
 
 /* The state handler tables the dispatchers index. */
 /* D_801F47E8 */
-extern Callback g_AreaRyuDreamTilesStepHandlers[];
+extern Callback g_AreaRyuDreamTilesStepHandlers[AREA141_RYU_DREAM_TILES_STEP_HANDLERS_COUNT];
 /* The angular speed of the marker ring's wave, one per row parity. */
-extern s8       g_AreaRyuDreamSetupStream[];
+extern s8       g_AreaRyuDreamSetupStream[AREA141_RYU_DREAM_SETUP_STREAM_BYTES];
 
 enum {
     AREA141_TILE_SPAN_COUNT       = 5,
@@ -33,7 +38,7 @@ extern u8       g_AreaRyuDreamCellRuns[AREA141_CELL_RUN_COUNT][AREA141_CELL_RUN_
 /* D_801F4DBC */
 extern u8       g_AreaRyuDreamBridgeCellRun[AREA141_BRIDGE_CELL_RUN_BYTES];
 /* D_801F4DC4 */
-extern Callback g_AreaRyuDreamShadeDownHandlers[];
+extern Callback g_AreaRyuDreamShadeDownHandlers[AREA141_RYU_DREAM_SHADE_DOWN_HANDLERS_COUNT];
 
 /* func_801F3740 */
 void Area_RyuDreamShadeDownStep(void);
@@ -41,7 +46,7 @@ void Area_RyuDreamShadeDownStep(void);
 void Area_RyuDreamShadeUpStep(void);
 
 /* D_801F4DCC */
-extern Callback g_AreaRyuDreamShadeUpHandlers[];
+extern Callback g_AreaRyuDreamShadeUpHandlers[AREA141_RYU_DREAM_SHADE_UP_HANDLERS_COUNT];
 /* D_801F4DDC */
 extern u8       g_AreaRyuDreamPairAnimatedSpawns[AREA141_PAIR_COUNT][AREA141_PARTY_SPAWN_BYTES];
 /* D_801F4E0C */

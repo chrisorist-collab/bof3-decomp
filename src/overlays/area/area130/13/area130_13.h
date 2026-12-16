@@ -7,19 +7,24 @@
 #include "overlays/area/worlds/world03.h"
 #include "platform/platform.h"
 
-#define AREA_SPIN_RADIUS     32
-#define AREA_SPIN_PITCH      RANDOM_MASK(0x3FF)
-#define AREA_SPIN_SCALE_MASK 0x7
-#define AREA_SPIN_SCALE_BASE 8
-#define AREA_SPIN_FADE       0
+#define AREA130_PARCH_SPIN_MODE_HANDLERS_COUNT 3
+#define AREA130_PARCH_RING_MODE_HANDLERS_COUNT 4
+#define AREA130_PARCH_ACTOR_SELECTIONS_BYTES   36
+#define AREA130_PARCH_CHOICE_MESSAGES_COUNT    2
+
+#define AREA_SPIN_RADIUS                       32
+#define AREA_SPIN_PITCH                        RANDOM_MASK(0x3FF)
+#define AREA_SPIN_SCALE_MASK                   0x7
+#define AREA_SPIN_SCALE_BASE                   8
+#define AREA_SPIN_FADE                         0
 
 FAKE_ALIAS_DECL(u8 D_80144F5B);
 FAKE_ALIAS_DECL(u8 D_80144F5C);
 FAKE_ALIAS_DECL(u8 D_80146110);
-extern Callback g_AreaParchSpinModeHandlers[];
-extern Callback g_AreaParchRingModeHandlers[];
-extern u8       g_AreaParchActorSelections[];
-extern u16      g_AreaParchChoiceMessages[];
+extern Callback g_AreaParchSpinModeHandlers[AREA130_PARCH_SPIN_MODE_HANDLERS_COUNT];
+extern Callback g_AreaParchRingModeHandlers[AREA130_PARCH_RING_MODE_HANDLERS_COUNT];
+extern u8       g_AreaParchActorSelections[AREA130_PARCH_ACTOR_SELECTIONS_BYTES];
+extern u16      g_AreaParchChoiceMessages[AREA130_PARCH_CHOICE_MESSAGES_COUNT];
 
 /* func_801F2C60 */
 void Area_SpinStart(void);

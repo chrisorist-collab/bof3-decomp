@@ -1,13 +1,13 @@
 #include "area145_14.h"
 
 /* D_801F5C9C */
-PartyMemberMessages g_PartyMemberMessages[3] ALIGNED(4) = {
+PartyMemberMessages g_PartyMemberMessages[AREA145_PARTY_MEMBER_MESSAGES_COUNT] ALIGNED(4) = {
     {{0x05, 0x08, 0x02, 0x04}, {1, 2, 3, 4}    },
     {{0x05, 0x08, 0x02, 0x04}, {5, 6, 7, 8}    },
     {{0x08, 0x05, 0x02, 0x04}, {11, 12, 13, 14}}
 };
 /* D_801F5CC0 */
-SceneTrigger g_Area145Triggers[7] = {
+SceneTrigger g_Area145Triggers[AREA145_TRIGGERS_COUNT] = {
     {0x3E, 0x5D, 0x01, 0x0A},
     {0x3E, 0x64, 0x07, 0x02},
     {0x3E, 0x63, 0x07, 0x02},

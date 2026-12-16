@@ -2,6 +2,15 @@
 #include "area114_13.h"
 #include "hooks/mods.h"
 
+#define AREA114_EXITS_BYTES                    36
+#define AREA114_FISHERMAN_RANK_TILE_RUNS_BYTES 8
+#define AREA114_SETUP_STREAM_BYTES             40
+#define AREA114_SCRIPT_0_BYTES                 4
+#define AREA114_SCRIPTS_COUNT                  1
+#define AREA114_SETUP_CHAIN_0_BYTES            32
+#define AREA114_SETUP_CHAIN_1_BYTES            28
+#define AREA114_SETUP_LISTS_COUNT              2
+
 static s32 Area_GrantFishermanRankReward(void);
 
 /* func_801F2C68 */
@@ -170,46 +179,49 @@ tail:
 
 /* Payload data after the last function. */
 /* D_801F3020 */
-u8       g_AreaExits[36]                = {0x1B, 0x26, 0x72, 0x00, 0x00, 0x4C, 0x00, 0x08, 0x01, 0x02, 0x07, 0x00,
-                                           0x4D, 0x07, 0x72, 0x00, 0x00, 0x1C, 0x80, 0x26, 0x01, 0x03, 0x03, 0x00,
-                                           0x1B, 0x12, 0x58, 0x00, 0x00, 0x16, 0x00, 0x36, 0x00, 0x07, 0x04, 0x00};
+u8  g_AreaExits[AREA114_EXITS_BYTES] = {0x1B, 0x26, 0x72, 0x00, 0x00, 0x4C, 0x00, 0x08, 0x01, 0x02, 0x07, 0x00,
+                                        0x4D, 0x07, 0x72, 0x00, 0x00, 0x1C, 0x80, 0x26, 0x01, 0x03, 0x03, 0x00,
+                                        0x1B, 0x12, 0x58, 0x00, 0x00, 0x16, 0x00, 0x36, 0x00, 0x07, 0x04, 0x00};
 /* D_801F3044 */
-u8       g_AreaFishermanRankTileRuns[8] = {0x42, 0x0B, 0x87, 0x02, 0x66, 0x1D, 0x00, 0x00};
+u8  g_AreaFishermanRankTileRuns[AREA114_FISHERMAN_RANK_TILE_RUNS_BYTES] = {0x42, 0x0B, 0x87, 0x02,
+                                                                           0x66, 0x1D, 0x00, 0x00};
 /* D_801F304C */
-u8       g_AreaSetupStream[40] = {0xF1, 0x10, 0x0D, 0x00, 0x02, 0x79, 0x00, 0x03, 0x03, 0x00, 0x45, 0x00, 0x02, 0x04,
-                                  0x02, 0x00, 0x48, 0xC0, 0x00, 0x00, 0xFE, 0x10, 0x01, 0x60, 0x00, 0x01, 0x01, 0x00,
-                                  0x1B, 0x00, 0x32, 0x06, 0x00, 0x00, 0x18, 0xC0, 0x01, 0xFF, 0x00, 0x00};
+u8  g_AreaSetupStream[AREA114_SETUP_STREAM_BYTES]  = {0xF1, 0x10, 0x0D, 0x00, 0x02, 0x79, 0x00, 0x03, 0x03, 0x00,
+                                                      0x45, 0x00, 0x02, 0x04, 0x02, 0x00, 0x48, 0xC0, 0x00, 0x00,
+                                                      0xFE, 0x10, 0x01, 0x60, 0x00, 0x01, 0x01, 0x00, 0x1B, 0x00,
+                                                      0x32, 0x06, 0x00, 0x00, 0x18, 0xC0, 0x01, 0xFF, 0x00, 0x00};
 /* D_801F3074 */
-u8       g_AreaScript0[4]      = {0xFF, 0x00, 0x00, 0x00};
+u8  g_AreaScript0[AREA114_SCRIPT_0_BYTES]          = {0xFF, 0x00, 0x00, 0x00};
 /* D_801F3078 */
-u8*      g_AreaScripts[1]      = {g_AreaScript0};
+u8* g_AreaScripts[AREA114_SCRIPTS_COUNT]           = {g_AreaScript0};
 /* D_801F307C */
-u8       g_AreaSetupChain0[32] = {0xF1, 0x0B, 0x07, 0xF1, 0x0B, 0x00, 0xD0, 0x00, 0x20, 0xF8, 0xFD,
-                                  0xD0, 0x00, 0x20, 0xF9, 0xD0, 0x08, 0x80, 0x27, 0xFE, 0xFD, 0xD0,
-                                  0x00, 0x20, 0xF9, 0xD0, 0x08, 0x80, 0x27, 0xFE, 0xFF, 0x00};
+u8  g_AreaSetupChain0[AREA114_SETUP_CHAIN_0_BYTES] = {0xF1, 0x0B, 0x07, 0xF1, 0x0B, 0x00, 0xD0, 0x00, 0x20, 0xF8, 0xFD,
+                                                      0xD0, 0x00, 0x20, 0xF9, 0xD0, 0x08, 0x80, 0x27, 0xFE, 0xFD, 0xD0,
+                                                      0x00, 0x20, 0xF9, 0xD0, 0x08, 0x80, 0x27, 0xFE, 0xFF, 0x00};
 /* D_801F309C */
-u8       g_AreaSetupChain1[28] = {0xF1, 0x0C, 0x92, 0xD0, 0x00, 0x00, 0x00, 0xFD, 0xF1, 0x0D, 0x0F, 0xD0, 0x00, 0xFF,
-                                  0xFF, 0xD0, 0x08, 0x80, 0x3F, 0xFD, 0xD0, 0x00, 0x00, 0x09, 0xFE, 0xFE, 0xFF, 0x00};
+u8  g_AreaSetupChain1[AREA114_SETUP_CHAIN_1_BYTES] = {0xF1, 0x0C, 0x92, 0xD0, 0x00, 0x00, 0x00, 0xFD, 0xF1, 0x0D,
+                                                      0x0F, 0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x3F, 0xFD,
+                                                      0xD0, 0x00, 0x00, 0x09, 0xFE, 0xFE, 0xFF, 0x00};
 /* D_801F30B8 */
-u8*      g_AreaSetupLists[2]   = {g_AreaSetupChain0, g_AreaSetupChain1};
+u8* g_AreaSetupLists[AREA114_SETUP_LISTS_COUNT]    = {g_AreaSetupChain0, g_AreaSetupChain1};
 /* g_AreaLoad */
-AreaLoad g_AreaLoad            = {g_AreaSetupStream,
-                                  g_AreaSetupLists,
-                                  (u8*)&g_AreaLoad,
-                                  NULL,
-                                  (u8*)g_AreaScripts,
-                                  NULL,
-                                  NULL,
-                                  NULL,
-                                  g_AreaExits,
-                                  NULL,
-                                  NULL,
-                                  g_AreaFishermanRankTileRuns,
-                                  2,
-                                  0,
-                                  0,
-                                  0,
-                                  NULL,
-                                  NULL,
-                                  NULL,
-                                  NULL};
+AreaLoad g_AreaLoad                                = {g_AreaSetupStream,
+                                                      g_AreaSetupLists,
+                                                      (u8*)&g_AreaLoad,
+                                                      NULL,
+                                                      (u8*)g_AreaScripts,
+                                                      NULL,
+                                                      NULL,
+                                                      NULL,
+                                                      g_AreaExits,
+                                                      NULL,
+                                                      NULL,
+                                                      g_AreaFishermanRankTileRuns,
+                                                      2,
+                                                      0,
+                                                      0,
+                                                      0,
+                                                      NULL,
+                                                      NULL,
+                                                      NULL,
+                                                      NULL};

@@ -1,6 +1,9 @@
 /* area148: code that recurs in other area overlays. */
 #include "area148_13.h"
 
+#define AREA148_SIZE_COUNT  2
+#define AREA148_SCALE_COUNT 2
+
 static void Area_LiftBeamDraw(s32 mode, s32 value);
 
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
@@ -379,8 +382,8 @@ MATCH static void Area_LiftBeamTurnMembers(void) {
 /* func_801F4798 */
 MATCH static void Area_LiftDrawBeam(void* first, void* second) {
     LINE_F2* line;
-    u16      size[2];
-    u16      scale[2];
+    u16      size[AREA148_SIZE_COUNT];
+    u16      scale[AREA148_SCALE_COUNT];
     s32      angle;
     u16      radius1;
     u16      radius2;

@@ -8,9 +8,13 @@
 #include "scenario/effect.h"
 #include "shared/AreaSprite.h"
 
+#define AREA108_ZOMBIE_DRAGON_SHARDS_MODE_HANDLERS_COUNT 3
+#define AREA108_ZOMBIE_DRAGON_SHARD_STEP_HANDLERS_COUNT  2
+#define AREA108_ZOMBIE_DRAGON_DISC_MODE_HANDLERS_COUNT   7
+
 /* The vertex rows and the per-row transform state the stage animates. */
-#define AREA_ZOMBIE_DRAGON_SHARDS 16
-#define AREA_ZOMBIE_DRAGON_PIECES 55
+#define AREA_ZOMBIE_DRAGON_SHARDS                        16
+#define AREA_ZOMBIE_DRAGON_PIECES                        55
 
 /* The zombie dragon's tables: the 16 shards, then the transform state and the split vertex row of each of its 55 model
  * pieces; each table starts where the one before ends. */
@@ -76,10 +80,10 @@ ASSERT_SIZE(AreaPosEntry, 0x04);
 
 /* The game-overlay state bytes the cancel path resets. */
 /* D_801F56E8 */
-extern Callback     g_AreaZombieDragonShardsModeHandlers[];
-extern Callback     g_AreaZombieDragonShardStepHandlers[];
+extern Callback     g_AreaZombieDragonShardsModeHandlers[AREA108_ZOMBIE_DRAGON_SHARDS_MODE_HANDLERS_COUNT];
+extern Callback     g_AreaZombieDragonShardStepHandlers[AREA108_ZOMBIE_DRAGON_SHARD_STEP_HANDLERS_COUNT];
 /* D_801F56FC */
-extern Callback     g_AreaZombieDragonDiscModeHandlers[];
+extern Callback     g_AreaZombieDragonDiscModeHandlers[AREA108_ZOMBIE_DRAGON_DISC_MODE_HANDLERS_COUNT];
 /* D_801F637C */
 extern AreaPosEntry g_AreaZombieDragonActorPositions[AREA108_POS_ENTRY_COUNT];
 /* D_801F63A0 */

@@ -6,11 +6,13 @@
 
 #include "overlays/area/worlds/world02.h"
 
+#define AREA105_CELL_ROWS_COUNT    3
+
 #define AREA105_STEP_HANDLER_COUNT 4
 extern Callback g_AreaStepHandlers[AREA105_STEP_HANDLER_COUNT];
 
 /* A cell row Area_TideDrawQuads draws: its first cell and its size, in cells. */
-extern AreaCellRect g_Area105CellRows[3]; /* g_AreaStepHandlers + 0x10 */
+extern AreaCellRect g_Area105CellRows[AREA105_CELL_ROWS_COUNT]; /* g_AreaStepHandlers + 0x10 */
 
 /* func_801F2C48 */
 void Area_TideWaitScenarioProgress(void);

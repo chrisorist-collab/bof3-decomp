@@ -2,6 +2,11 @@
 #include "hooks/viewport.h"
 #include "area145_14.h"
 
+#define AREA145_SCREEN_COUNT 2
+#define AREA145_SIZE_COUNT   2
+#define AREA145_SCALE_COUNT  2
+#define AREA145_POS_COUNT    3
+
 void Area_BeamBarrierDrawEnd(s16 x, s16 y, s16 radius, u16 angle);
 
 static void Area_FenceArcDrawSpan(s32* first, s32* second);
@@ -161,9 +166,9 @@ MATCH static void Area_FenceArcDrawGlow(s16 x0, s16 y0, s16 x1, s16 y1) {
 
 /* func_801F332C */
 MATCH static void Area_BeamBarrierDraw(s32* first, s32* second) {
-    SVECTOR screen[2];
-    u16     size[2];
-    u16     scale[2];
+    SVECTOR screen[AREA145_SCREEN_COUNT];
+    u16     size[AREA145_SIZE_COUNT];
+    u16     scale[AREA145_SCALE_COUNT];
     MATRIX  matrix;
     s32     angle;
     u16     angle1;
@@ -264,7 +269,7 @@ MATCH void Area_LightPillarInit(void) {
 /* func_801F3938 */
 MATCH void Area_DrawActorLightPillar(void) {
     Actor* work;
-    u32    pos[3];
+    u32    pos[AREA145_POS_COUNT];
 
     work   = SELF(Actor);
     pos[0] = work->pos.x.fixed;
@@ -823,4 +828,4 @@ MATCH static void Area_ColonyDrawGradient(void) {
 }
 
 /* D_801F5434 */
-Callback g_AreaModeHandlers[2] = {Area_FenceArcInit, Area_FenceArcUpdate};
+Callback g_AreaModeHandlers[AREA145_MODE_HANDLERS_COUNT] = {Area_FenceArcInit, Area_FenceArcUpdate};

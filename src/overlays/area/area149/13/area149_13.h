@@ -6,10 +6,13 @@
 
 #include "overlays/area/worlds/world03.h"
 
+#define AREA149_MODE_HANDLERS_COUNT     4
+#define AREA149_SUB_STEP_HANDLERS_COUNT 4
+
 FAKE_ALIAS_DECL(u16 D_80147A8E);
 
-extern Callback g_AreaModeHandlers[4];
-extern Callback g_AreaSubStepHandlers[4];
+extern Callback g_AreaModeHandlers[AREA149_MODE_HANDLERS_COUNT];
+extern Callback g_AreaSubStepHandlers[AREA149_SUB_STEP_HANDLERS_COUNT];
 
 void Area_LiftCameraStart(void);
 void Area_DrawScreenTintOp(void);

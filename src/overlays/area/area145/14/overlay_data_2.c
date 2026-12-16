@@ -1,10 +1,22 @@
 #include "area145_14.h"
 
+#define AREA145_COLONY_SETUP_STREAM_BYTES         560
+#define AREA145_COLONY_SCRIPTS_COUNT              7
+#define AREA145_COLONY_SCRIPTS_14_STREAM_BYTES    1044
+#define AREA145_COLONY_SCRIPTS_14_COUNT           33
+#define AREA145_COLONY_CAMERA_SCRIPT_STREAM_BYTES 80
+#define AREA145_COLONY_CAMERA_SCRIPTS_COUNT       3
+#define AREA145_COLONY_SETUP_CHAIN_BYTES          80
+#define AREA145_COLONY_SETUP_LISTS_COUNT          3
+#define AREA145_COLONY_DEF_ROWS_COUNT             3
+#define AREA145_COLONY_ROUTE_POINTS_BYTES         8
+#define AREA145_COLONY_STEP_HANDLERS_COUNT        12
+
 /* D_801F545C */
-Callback g_AreaColonyLightPillarModeHandlers[2] ALIGNED(4) = {(Callback)Area_LightPillarInit,
-                                                              (Callback)Area_DrawActorLightPillar};
+Callback g_AreaColonyLightPillarModeHandlers[AREA145_COLONY_LIGHT_PILLAR_MODE_HANDLERS_COUNT] ALIGNED(4) = {
+    (Callback)Area_LightPillarInit, (Callback)Area_DrawActorLightPillar};
 /* D_801F5464 */
-u8       g_AreaColonySetupStream[560] ALIGNED(4)           = {
+u8 g_AreaColonySetupStream[AREA145_COLONY_SETUP_STREAM_BYTES] ALIGNED(4) = {
     0x14, 0x62, 0x91, 0x00, 0x00, 0x0E, 0x80, 0x10, 0x01, 0x03, 0x03, 0x00, 0x0D, 0x10, 0x91, 0x00, 0x00, 0x13, 0x00,
     0x63, 0x01, 0x02, 0x07, 0x00, 0x1F, 0x16, 0x91, 0x00, 0x80, 0x40, 0x00, 0x6A, 0x00, 0x02, 0x01, 0x00, 0x40, 0x6B,
     0x91, 0x00, 0x80, 0x1F, 0x00, 0x17, 0x00, 0x02, 0x05, 0x00, 0x23, 0x16, 0x91, 0x00, 0x80, 0x05, 0x00, 0x4C, 0x00,
@@ -36,13 +48,13 @@ u8       g_AreaColonySetupStream[560] ALIGNED(4)           = {
     0xF4, 0x0B, 0xC0, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xF1, 0xDE, 0x07, 0x03, 0x09, 0x89, 0x00, 0x02, 0xD9, 0x8B,
     0x03, 0x0A, 0xE2, 0xFF, 0xFF, 0xF0, 0xE6, 0x00, 0x00};
 /* D_801F5694 */
-void* g_AreaColonyScripts[7] ALIGNED(4) = {
+void* g_AreaColonyScripts[AREA145_COLONY_SCRIPTS_COUNT] ALIGNED(4) = {
     (void*)((u8*)g_AreaColonySetupStream + 0x19C), (void*)((u8*)g_AreaColonySetupStream + 0x1A0),
     (void*)((u8*)g_AreaColonySetupStream + 0x1B4), (void*)((u8*)g_AreaColonySetupStream + 0x1D4),
     (void*)((u8*)g_AreaColonySetupStream + 0x1F4), (void*)((u8*)g_AreaColonySetupStream + 0x214),
     (void*)((u8*)g_AreaColonySetupStream + 0x21C)};
 /* D_801F56B0 */
-u8 g_AreaColonyScripts14Stream[1044] ALIGNED(4) = {
+u8 g_AreaColonyScripts14Stream[AREA145_COLONY_SCRIPTS_14_STREAM_BYTES] ALIGNED(4) = {
     0xC3, 0x00, 0x00, 0x00, 0xC3, 0x01, 0x02, 0x03, 0xC3, 0x04, 0x04, 0x04, 0xC3, 0x05, 0x06, 0x07, 0xC3, 0x08, 0x09,
     0x0A, 0xF3, 0x0B, 0x0C, 0x0D, 0x01, 0x00, 0x00, 0x00, 0xC3, 0x0E, 0x0F, 0x10, 0x03, 0x05, 0x80, 0x80, 0x11, 0x12,
     0x12, 0x00, 0x03, 0x05, 0x80, 0x80, 0x13, 0x14, 0x15, 0x00, 0xC3, 0x16, 0x06, 0x07, 0xEB, 0xFF, 0x00, 0x00, 0x0D,
@@ -99,56 +111,58 @@ u8 g_AreaColonyScripts14Stream[1044] ALIGNED(4) = {
     0x02, 0x02, 0x02, 0x02, 0xFC, 0x0F, 0xC4, 0x02, 0x00, 0x20, 0x00, 0x00, 0x02, 0xFA, 0x04, 0xC3, 0x02, 0x00, 0x00,
     0x00, 0x20, 0x02, 0xFA, 0x04, 0xB2, 0x0A, 0xB2, 0x0B, 0xF4, 0x00, 0x00, 0x08, 0xEB, 0xA2, 0xEF, 0x00, 0x00};
 /* D_801F5AC4 */
-u8* g_AreaColonyScripts14[33] = {(u8*)g_AreaColonyScripts14Stream,         (u8*)g_AreaColonyScripts14Stream + 0x4,
-                                 (u8*)g_AreaColonyScripts14Stream + 0x8,   (u8*)g_AreaColonyScripts14Stream + 0xC,
-                                 (u8*)g_AreaColonyScripts14Stream + 0x10,  (u8*)g_AreaColonyScripts14Stream + 0x14,
-                                 (u8*)g_AreaColonyScripts14Stream + 0x1C,  (u8*)g_AreaColonyScripts14Stream + 0x20,
-                                 (u8*)g_AreaColonyScripts14Stream + 0x28,  (u8*)g_AreaColonyScripts14Stream + 0x30,
-                                 (u8*)g_AreaColonyScripts14Stream + 0x34,  (u8*)g_AreaColonyScripts14Stream + 0x38,
-                                 (u8*)g_AreaColonyScripts14Stream + 0x40,  (u8*)g_AreaColonyScripts14Stream + 0x48,
-                                 (u8*)g_AreaColonyScripts14Stream + 0x50,  (u8*)g_AreaColonyScripts14Stream + 0x5C,
-                                 (u8*)g_AreaColonyScripts14Stream + 0x94,  (u8*)g_AreaColonyScripts14Stream + 0xC4,
-                                 (u8*)g_AreaColonyScripts14Stream + 0xF4,  (u8*)g_AreaColonyScripts14Stream + 0x12C,
-                                 (u8*)g_AreaColonyScripts14Stream + 0x160, (u8*)g_AreaColonyScripts14Stream + 0x194,
-                                 (u8*)g_AreaColonyScripts14Stream + 0x1C4, (u8*)g_AreaColonyScripts14Stream + 0x1E8,
-                                 (u8*)g_AreaColonyScripts14Stream + 0x20C, (u8*)g_AreaColonyScripts14Stream + 0x230,
-                                 (u8*)g_AreaColonyScripts14Stream + 0x248, (u8*)g_AreaColonyScripts14Stream + 0x260,
-                                 (u8*)g_AreaColonyScripts14Stream + 0x300, (u8*)g_AreaColonyScripts14Stream + 0x344,
-                                 (u8*)g_AreaColonyScripts14Stream + 0x374, (u8*)g_AreaColonyScripts14Stream + 0x3AC,
-                                 (u8*)g_AreaColonyScripts14Stream + 0x3DC};
+u8* g_AreaColonyScripts14[AREA145_COLONY_SCRIPTS_14_COUNT] = {
+    (u8*)g_AreaColonyScripts14Stream,         (u8*)g_AreaColonyScripts14Stream + 0x4,
+    (u8*)g_AreaColonyScripts14Stream + 0x8,   (u8*)g_AreaColonyScripts14Stream + 0xC,
+    (u8*)g_AreaColonyScripts14Stream + 0x10,  (u8*)g_AreaColonyScripts14Stream + 0x14,
+    (u8*)g_AreaColonyScripts14Stream + 0x1C,  (u8*)g_AreaColonyScripts14Stream + 0x20,
+    (u8*)g_AreaColonyScripts14Stream + 0x28,  (u8*)g_AreaColonyScripts14Stream + 0x30,
+    (u8*)g_AreaColonyScripts14Stream + 0x34,  (u8*)g_AreaColonyScripts14Stream + 0x38,
+    (u8*)g_AreaColonyScripts14Stream + 0x40,  (u8*)g_AreaColonyScripts14Stream + 0x48,
+    (u8*)g_AreaColonyScripts14Stream + 0x50,  (u8*)g_AreaColonyScripts14Stream + 0x5C,
+    (u8*)g_AreaColonyScripts14Stream + 0x94,  (u8*)g_AreaColonyScripts14Stream + 0xC4,
+    (u8*)g_AreaColonyScripts14Stream + 0xF4,  (u8*)g_AreaColonyScripts14Stream + 0x12C,
+    (u8*)g_AreaColonyScripts14Stream + 0x160, (u8*)g_AreaColonyScripts14Stream + 0x194,
+    (u8*)g_AreaColonyScripts14Stream + 0x1C4, (u8*)g_AreaColonyScripts14Stream + 0x1E8,
+    (u8*)g_AreaColonyScripts14Stream + 0x20C, (u8*)g_AreaColonyScripts14Stream + 0x230,
+    (u8*)g_AreaColonyScripts14Stream + 0x248, (u8*)g_AreaColonyScripts14Stream + 0x260,
+    (u8*)g_AreaColonyScripts14Stream + 0x300, (u8*)g_AreaColonyScripts14Stream + 0x344,
+    (u8*)g_AreaColonyScripts14Stream + 0x374, (u8*)g_AreaColonyScripts14Stream + 0x3AC,
+    (u8*)g_AreaColonyScripts14Stream + 0x3DC};
 /* D_801F5B48 */
-u8  g_AreaColonyCameraScriptStream[80] ALIGNED(4) = {
+u8 g_AreaColonyCameraScriptStream[AREA145_COLONY_CAMERA_SCRIPT_STREAM_BYTES] ALIGNED(4) = {
     0x0D, 0x38, 0x01, 0x63, 0x01, 0x83, 0xAC, 0x40, 0xEF, 0x00, 0x00, 0x00, 0xA0, 0x00, 0x0D, 0x45,
     0x00, 0x16, 0x80, 0xA1, 0x01, 0xF2, 0x07, 0x12, 0xE8, 0x03, 0xA1, 0x02, 0xF3, 0x07, 0x52, 0x0D,
     0x80, 0xDE, 0x04, 0xD9, 0xE8, 0x04, 0xA2, 0xF3, 0x03, 0x52, 0xFC, 0xC0, 0xDE, 0x05, 0xD9, 0x5F,
     0x5F, 0xA0, 0x00, 0xEF, 0xE8, 0x02, 0xA1, 0x10, 0x0D, 0x43, 0x80, 0x62, 0x00, 0x83, 0xA2, 0xE3,
     0x15, 0xF2, 0x07, 0x11, 0xE3, 0x16, 0xF2, 0x07, 0x18, 0xE3, 0x17, 0xA2, 0xEF, 0x00, 0x00, 0x00};
 /* D_801F5B98 */
-u8* g_AreaColonyCameraScripts[3] = {(u8*)g_AreaColonyCameraScriptStream, (u8*)g_AreaColonyCameraScriptStream + 0xC,
-                                    (u8*)g_AreaColonyCameraScriptStream + 0x34};
+u8* g_AreaColonyCameraScripts[AREA145_COLONY_CAMERA_SCRIPTS_COUNT]      = {(u8*)g_AreaColonyCameraScriptStream,
+                                                                           (u8*)g_AreaColonyCameraScriptStream + 0xC,
+                                                                           (u8*)g_AreaColonyCameraScriptStream + 0x34};
 /* D_801F5BA4 */
-u8  g_AreaColonySetupChain[80] ALIGNED(4) = {
+u8  g_AreaColonySetupChain[AREA145_COLONY_SETUP_CHAIN_BYTES] ALIGNED(4) = {
     0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xF0, 0x00, 0x0D, 0xF1,
     0x02, 0x09, 0xF1, 0x0B, 0x05, 0xD0, 0x00, 0x00, 0x0F, 0xFD, 0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08,
     0x80, 0x01, 0xFE, 0xFD, 0xD0, 0x00, 0x00, 0x1E, 0xFE, 0xFD, 0xD0, 0x00, 0x00, 0x1E, 0xFE, 0xFF,
     0xF1, 0x0B, 0x07, 0xF1, 0x0B, 0x00, 0xD0, 0x00, 0x20, 0xF8, 0xFD, 0xD0, 0x00, 0x20, 0xF9, 0xD0,
     0x08, 0x80, 0x28, 0xFE, 0xFD, 0xD0, 0x00, 0x20, 0xF9, 0xD0, 0x08, 0x80, 0x28, 0xFE, 0xFF, 0x00};
 /* D_801F5BF4 */
-u8*            g_AreaColonySetupLists[3] = {(u8*)g_AreaColonySetupChain, (u8*)g_AreaColonySetupChain + 0xC,
-                                            (u8*)g_AreaColonySetupChain + 0x30};
+u8* g_AreaColonySetupLists[AREA145_COLONY_SETUP_LISTS_COUNT] = {
+    (u8*)g_AreaColonySetupChain, (u8*)g_AreaColonySetupChain + 0xC, (u8*)g_AreaColonySetupChain + 0x30};
 /* D_801F5C00 */
-SceneSampleSet g_AreaColonyDefRows[3]    = {
+SceneSampleSet g_AreaColonyDefRows[AREA145_COLONY_DEF_ROWS_COUNT] = {
     {86, {0x00, 0x00}, 0x80, (SceneSample*)AREA_PANEL_BASE           },
     {52, {0x00, 0x00}, 0x80, (SceneSample*)(AREA_PANEL_BASE + 0xD70) },
     {9,  {0x00, 0x00}, 0x80, (SceneSample*)(AREA_PANEL_BASE + 0x1590)}
 };
 
 /* D_801F5C18 */
-u8 g_AreaColonyRoutePoints[8] = {
+u8 g_AreaColonyRoutePoints[AREA145_COLONY_ROUTE_POINTS_BYTES] = {
     0x00, 0x00, 0xF0, 0xFF, 0x70, 0xFF, 0x00, 0x00,
 };
 /* D_801F5C20 */
-Callback g_AreaColonyStepHandlers[12] ALIGNED(4) = {
+Callback g_AreaColonyStepHandlers[AREA145_COLONY_STEP_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Area_AnswerColonyPrompt,    (Callback)Area_MirrorStartTurn,   (Callback)Area_RunSubStep,
     (Callback)Area_EnterRelayPointPortal, (Callback)Area_ActorRunAreaStep,  (Callback)UI_MessageShowParty,
     (Callback)Area_ShowPartyMessage1,     (Callback)Area_ShowPartyMessage2, (Callback)Area_ShowFoundKeyItem,

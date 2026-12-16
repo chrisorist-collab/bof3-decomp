@@ -1,6 +1,11 @@
 /* area112: one source file; the bytes show no boundary inside this image. */
 #include "area112_13.h"
 
+#define AREA112_RELAY_PORTAL_SCRIPTS_COUNT           2
+#define AREA112_RELAY_PORTAL_SCRIPTS_14_STREAM_BYTES 388
+#define AREA112_SCRIPTS_COUNT                        1
+#define AREA112_RELAY_PORTAL_GATE_BOUNDS_BYTES       16
+
 static void Area_RelayDrawGate(void);
 
 static bool Area_IsMemberNearBoxes(void);
@@ -524,10 +529,11 @@ u8 g_AreaRelayPortalScriptStream[AREA_RELAY_SCRIPT_STREAM_BYTES] ALIGNED(4) = {0
                                                                                0x1E, 0x1E, 0xA2, 0xE6, 0x00, 0x00};
 
 /* D_801F46D0 */
-u8* g_AreaRelayPortalScripts[2] = {g_AreaRelayPortalScriptStream, &g_AreaRelayPortalScriptStream[4]};
+u8* g_AreaRelayPortalScripts[AREA112_RELAY_PORTAL_SCRIPTS_COUNT] = {g_AreaRelayPortalScriptStream,
+                                                                    &g_AreaRelayPortalScriptStream[4]};
 
 /* D_801F46D8 */
-u8 g_AreaRelayPortalScripts14Stream[388] = {
+u8 g_AreaRelayPortalScripts14Stream[AREA112_RELAY_PORTAL_SCRIPTS_14_STREAM_BYTES] = {
     0xC3, 0x00, 0x01, 0x02, 0xC3, 0x03, 0x04, 0x05, 0xC3, 0x06, 0x07, 0x08, 0x82, 0x28, 0x0D, 0x0C, 0x80, 0x58, 0x00,
     0x83, 0x5F, 0x5F, 0x5F, 0xC0, 0x00, 0x00, 0x00, 0x01, 0xC1, 0x02, 0x02, 0x02, 0x02, 0xFC, 0x0F, 0xC4, 0x02, 0x00,
     0x20, 0x00, 0x00, 0x02, 0xFA, 0x04, 0xC3, 0x02, 0x00, 0x00, 0x00, 0x20, 0x02, 0xFA, 0x04, 0xB2, 0x05, 0xB2, 0x06,
@@ -551,24 +557,25 @@ u8 g_AreaRelayPortalScripts14Stream[388] = {
     0x00, 0x33, 0x80, 0x83, 0xEF, 0x00, 0x00, 0x00};
 
 /* D_801F485C */
-u8* g_AreaRelayPortalScripts14[12] = {g_AreaRelayPortalScripts14Stream,       &g_AreaRelayPortalScripts14Stream[4],
-                                      &g_AreaRelayPortalScripts14Stream[8],   &g_AreaRelayPortalScripts14Stream[12],
-                                      &g_AreaRelayPortalScripts14Stream[68],  &g_AreaRelayPortalScripts14Stream[116],
-                                      &g_AreaRelayPortalScripts14Stream[164], &g_AreaRelayPortalScripts14Stream[220],
-                                      &g_AreaRelayPortalScripts14Stream[272], &g_AreaRelayPortalScripts14Stream[324],
-                                      &g_AreaRelayPortalScripts14Stream[352], &g_AreaRelayPortalScripts14Stream[368]};
+u8* g_AreaRelayPortalScripts14[AREA112_RELAY_PORTAL_SCRIPTS_14_COUNT] = {
+    g_AreaRelayPortalScripts14Stream,       &g_AreaRelayPortalScripts14Stream[4],
+    &g_AreaRelayPortalScripts14Stream[8],   &g_AreaRelayPortalScripts14Stream[12],
+    &g_AreaRelayPortalScripts14Stream[68],  &g_AreaRelayPortalScripts14Stream[116],
+    &g_AreaRelayPortalScripts14Stream[164], &g_AreaRelayPortalScripts14Stream[220],
+    &g_AreaRelayPortalScripts14Stream[272], &g_AreaRelayPortalScripts14Stream[324],
+    &g_AreaRelayPortalScripts14Stream[352], &g_AreaRelayPortalScripts14Stream[368]};
 
 /* D_801F488C */
-u8 g_AreaRelayPortalSetupChain0[16] = {
+u8 g_AreaRelayPortalSetupChain0[AREA112_RELAY_PORTAL_SETUP_CHAIN_0_BYTES] = {
     0xF9, 0x0D, 0xF1, 0x02, 0x10, 0xD0, 0x00, 0x00, 0x0D, 0xFD, 0xD0, 0x00, 0x00, 0x01, 0xFE, 0xFF,
 };
 
-u8* g_AreaScripts[1] = {g_AreaRelayPortalSetupChain0};
+u8* g_AreaScripts[AREA112_SCRIPTS_COUNT] = {g_AreaRelayPortalSetupChain0};
 
 /* D_801F48A0 */
-Callback g_AreaRelayPortalAreaScripts[6] = {Area_RelayChangeArea,   Area_ActorRunAreaStep,
-                                            UI_MessageShowParty,    Area_RelayChoiceDestination,
-                                            UI_MessageAnswerSelect, Area_RelayChoiceClearFlags};
+Callback g_AreaRelayPortalAreaScripts[AREA112_RELAY_PORTAL_AREA_SCRIPTS_COUNT] = {
+    Area_RelayChangeArea,        Area_ActorRunAreaStep,  UI_MessageShowParty,
+    Area_RelayChoiceDestination, UI_MessageAnswerSelect, Area_RelayChoiceClearFlags};
 
 /* D_801F48B8 */
 AreaLoad g_AreaLoad = {
@@ -595,12 +602,12 @@ AreaLoad g_AreaLoad = {
 };
 
 /* D_801F48FC */
-PartyMemberMessages g_PartyMemberMessages[1] = {
+PartyMemberMessages g_PartyMemberMessages[AREA112_PARTY_MEMBER_MESSAGES_COUNT] = {
     {{0x05, 0x08, 0x04, 0x02}, {14, 15, 16, 17}}
 };
 
 /* D_801F4908 */
-AnswerCell g_AreaRelayPortalAnswerCells[4] = {
+AnswerCell g_AreaRelayPortalAnswerCells[AREA112_RELAY_PORTAL_ANSWER_CELLS_COUNT] = {
     {0x15, 0x15, 0x10, 0x38},
     {0x18, 0x18, 0x25, 0x39},
     {0x18, 0x12, 0x52, 0x3A},
@@ -608,19 +615,19 @@ AnswerCell g_AreaRelayPortalAnswerCells[4] = {
 };
 
 /* D_801F4918 */
-u8 g_AreaRelayPortalGateBounds[16] = {
+u8 g_AreaRelayPortalGateBounds[AREA112_RELAY_PORTAL_GATE_BOUNDS_BYTES] = {
     0x0C, 0x12, 0x0D, 0x19, 0x15, 0x1F, 0x20, 0x20, 0x13, 0x0B, 0x1E, 0x0C, 0x21, 0x11, 0x22, 0x1C,
 };
 
 /* D_801F4928 */
-u8 g_AreaRelayPortalDirectionFlags[4] = {0x3C, 0x3D, 0x3E, 0x3F};
+u8 g_AreaRelayPortalDirectionFlags[AREA112_RELAY_PORTAL_DIRECTION_FLAGS_BYTES] = {0x3C, 0x3D, 0x3E, 0x3F};
 
 /* D_801F492C */
-AreaCellRect g_AreaRelayPortalGateBoxes[4] = {
+AreaCellRect g_AreaRelayPortalGateBoxes[AREA112_RELAY_PORTAL_GATE_BOXES_COUNT] = {
     {0x13, 0x0B, 0x0A, 0x01},
     {0x15, 0x1F, 0x0A, 0x01},
     {0x21, 0x11, 0x01, 0x0A},
     {0x0C, 0x12, 0x01, 0x06},
 };
 /* D_801F493C */
-Callback g_AreaModeHandlers[2] = {Area_ActorSnapToGround, Area_DrawActorLightPillar};
+Callback g_AreaModeHandlers[AREA112_MODE_HANDLERS_COUNT] = {Area_ActorSnapToGround, Area_DrawActorLightPillar};

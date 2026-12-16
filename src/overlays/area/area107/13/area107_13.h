@@ -6,8 +6,11 @@
 
 #include "overlays/area/worlds/world02.h"
 
+#define AREA107_MODE_HANDLERS_COUNT             5
+#define AREA107_TIDAL_QUAKE_SHAKE_OFFSETS_BYTES 4
+
 /* D_801F2E44 */
-extern Callback g_AreaModeHandlers[5];
-extern u8       g_AreaTidalQuakeShakeOffsets[4];
+extern Callback g_AreaModeHandlers[AREA107_MODE_HANDLERS_COUNT];
+extern u8       g_AreaTidalQuakeShakeOffsets[AREA107_TIDAL_QUAKE_SHAKE_OFFSETS_BYTES];
 
 #endif

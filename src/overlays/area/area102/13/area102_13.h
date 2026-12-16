@@ -6,10 +6,14 @@
 
 #include "overlays/area/worlds/world02.h"
 
-extern u8       g_AreaMountZubloPillarDelays[];
-extern Callback g_AreaMountZubloLeaningPillarStepHandlers[];
+#define AREA102_MOUNT_ZUBLO_PILLAR_DELAYS_BYTES                   4
+#define AREA102_MOUNT_ZUBLO_LEANING_PILLAR_STEP_HANDLERS_COUNT    5
+#define AREA102_MOUNT_ZUBLO_LEANING_PILLAR_DELAYS_AND_EXITS_BYTES 76
+
+extern u8       g_AreaMountZubloPillarDelays[AREA102_MOUNT_ZUBLO_PILLAR_DELAYS_BYTES];
+extern Callback g_AreaMountZubloLeaningPillarStepHandlers[AREA102_MOUNT_ZUBLO_LEANING_PILLAR_STEP_HANDLERS_COUNT];
 /* The countdowns the cell byte pair selects. */
-extern u8       g_AreaMountZubloLeaningPillarDelaysAndExits[];
+extern u8       g_AreaMountZubloLeaningPillarDelaysAndExits[AREA102_MOUNT_ZUBLO_LEANING_PILLAR_DELAYS_AND_EXITS_BYTES];
 
 /* func_801F3194 */
 s32 Area_IsPillarOnScreen(void);

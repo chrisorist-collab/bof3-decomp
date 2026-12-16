@@ -1,6 +1,15 @@
 /* area100: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area100_13.h"
 
+#define AREA100_POS_COUNT                          3
+#define AREA100_POINT_COUNT                        3
+#define AREA100_CAMERA_BYTES                       80
+#define AREA100_WYNDIA_PORTAL_CAMERA_SCRIPTS_COUNT 2
+#define AREA100_WYNDIA_PORTAL_SETUP_CHAIN_BYTES    68
+#define AREA100_DEF_ROWS_COUNT                     1
+#define AREA100_WYNDIA_PORTAL_AREA_SCRIPTS_COUNT   9
+#define AREA100_RODATA_PAD_BYTES                   4
+
 static void Area_WyndiaBasementBeamDraw(Vec3S32* pos, s32 height);
 
 static void Area_DrawMatrixLightPillar(s32* pos);
@@ -32,7 +41,7 @@ MATCH static void Area_WyndiaBasementBeamStart(void) {
 
 /* func_801F2D18 */
 MATCH static void Area_DrawMatrixPillar(void) {
-    s32    pos[3];
+    s32    pos[AREA100_POS_COUNT];
     Actor* work = SELF(Actor);
 
     pos[0] = work->pos.x.fixed;
@@ -93,8 +102,8 @@ MATCH static void Area_WyndiaBasementBeamDraw(Vec3S32* pos, s32 height) {
     DVECTOR  last_outer;
     DVECTOR  inner;
     DVECTOR  outer;
-    s32      point[3];
-    u8       camera[80];
+    s32      point[AREA100_POINT_COUNT];
+    u8       camera[AREA100_CAMERA_BYTES];
     POLY_G4* prim;
     s32      angle;
     s32      shade;
@@ -254,14 +263,15 @@ MATCH static void Area_WyndiaBasementChoiceDestination(void) {
 }
 
 /* D_801F407C */
-Callback g_AreaWyndiaPortalBeamModeHandlers[2] = {Area_WyndiaBasementBeamStart, Area_DrawMatrixPillar};
+Callback g_AreaWyndiaPortalBeamModeHandlers[AREA100_WYNDIA_PORTAL_BEAM_MODE_HANDLERS_COUNT] = {
+    Area_WyndiaBasementBeamStart, Area_DrawMatrixPillar};
 
 /* D_801F4084 */
-Callback g_AreaModeHandlers[3] = {Area_WyndiaBasementBeamPlace, Area_WyndiaBasementBeamRise,
-                                  Area_WyndiaBasementBeamHold};
+Callback g_AreaModeHandlers[AREA100_MODE_HANDLERS_COUNT] = {Area_WyndiaBasementBeamPlace, Area_WyndiaBasementBeamRise,
+                                                            Area_WyndiaBasementBeamHold};
 
 /* D_801F4090 */
-u8 g_AreaWyndiaPortalSetupStream[720] = {
+u8 g_AreaWyndiaPortalSetupStream[AREA100_WYNDIA_PORTAL_SETUP_STREAM_BYTES] = {
     0x22, 0x1A, 0x64, 0x00, 0x00, 0x4C, 0x00, 0x08, 0x01, 0x02, 0x07, 0x00, 0x4D, 0x07, 0x64, 0x00, 0x00, 0x23, 0x80,
     0x1A, 0x01, 0x03, 0x03, 0x00, 0x49, 0x19, 0x29, 0x00, 0x00, 0x06, 0x80, 0x16, 0x01, 0x02, 0x07, 0x00, 0x49, 0x1E,
     0x64, 0x00, 0x00, 0x4C, 0x80, 0x33, 0x01, 0x02, 0x07, 0x00, 0x4D, 0x33, 0x64, 0x00, 0x00, 0x4A, 0x80, 0x1E, 0x01,
@@ -302,7 +312,7 @@ u8 g_AreaWyndiaPortalSetupStream[720] = {
     0xFF, 0xA1, 0x02, 0xEB, 0xA2, 0x93, 0x00, 0x2C, 0x9F, 0xE3, 0x18, 0xA0, 0x05, 0xFF, 0x00, 0x00, 0x00};
 
 /* D_801F4360 */
-u8* g_AreaWyndiaPortalScripts[13] = {
+u8* g_AreaWyndiaPortalScripts[AREA100_WYNDIA_PORTAL_SCRIPTS_COUNT] = {
     &g_AreaWyndiaPortalSetupStream[408], &g_AreaWyndiaPortalSetupStream[412], &g_AreaWyndiaPortalSetupStream[424],
     &g_AreaWyndiaPortalSetupStream[452], &g_AreaWyndiaPortalSetupStream[504], &g_AreaWyndiaPortalSetupStream[576],
     &g_AreaWyndiaPortalSetupStream[588], &g_AreaWyndiaPortalSetupStream[628], &g_AreaWyndiaPortalSetupStream[644],
@@ -310,7 +320,7 @@ u8* g_AreaWyndiaPortalScripts[13] = {
     &g_AreaWyndiaPortalSetupStream[704]};
 
 /* D_801F4394 */
-u8 g_AreaWyndiaPortalScripts14Stream[1020] = {
+u8 g_AreaWyndiaPortalScripts14Stream[AREA100_WYNDIA_PORTAL_SCRIPTS_14_STREAM_BYTES] = {
     0xC3, 0x00, 0x01, 0x02, 0xC3, 0x03, 0x04, 0x05, 0x02, 0x08, 0x04, 0x06, 0x07, 0x00, 0x00, 0x00, 0x02, 0x04, 0x08,
     0x08, 0x09, 0x00, 0x00, 0x00, 0x02, 0x04, 0x08, 0x0A, 0x0B, 0x00, 0x00, 0x00, 0x02, 0x04, 0x08, 0x0C, 0x0D, 0x00,
     0x00, 0x00, 0x82, 0x28, 0x0D, 0x46, 0x80, 0x34, 0x00, 0x83, 0x5F, 0x5F, 0x5F, 0xC0, 0x00, 0x00, 0x00, 0x01, 0xC1,
@@ -367,7 +377,7 @@ u8 g_AreaWyndiaPortalScripts14Stream[1020] = {
     0xB2, 0x01, 0xF4, 0x06, 0x00, 0x08, 0xEB, 0xA1, 0x63, 0xEF, 0x00, 0x00, 0x00};
 
 /* D_801F4790 */
-u8* g_AreaWyndiaPortalScripts14[20] = {
+u8* g_AreaWyndiaPortalScripts14[AREA100_WYNDIA_PORTAL_SCRIPTS_14_COUNT] = {
     g_AreaWyndiaPortalScripts14Stream,       &g_AreaWyndiaPortalScripts14Stream[4],
     &g_AreaWyndiaPortalScripts14Stream[8],   &g_AreaWyndiaPortalScripts14Stream[16],
     &g_AreaWyndiaPortalScripts14Stream[24],  &g_AreaWyndiaPortalScripts14Stream[32],
@@ -380,27 +390,27 @@ u8* g_AreaWyndiaPortalScripts14[20] = {
     &g_AreaWyndiaPortalScripts14Stream[888], &g_AreaWyndiaPortalScripts14Stream[956]};
 
 /* D_801F47E0 */
-u8 g_AreaWyndiaPortalCameraScriptStream[36] = {0xE8, 0x04, 0x0D, 0x46, 0x00, 0x34, 0x00, 0x83, 0xA2, 0xA1, 0x02, 0x85,
-                                               0xA0, 0x00, 0xD8, 0x00, 0x4C, 0x1F, 0xA1, 0x04, 0x3F, 0x4C, 0x4C, 0xA1,
-                                               0x05, 0xE8, 0x04, 0xFA, 0x03, 0x0C, 0x02, 0x00, 0xA2, 0xEF, 0x00, 0x00};
+u8 g_AreaWyndiaPortalCameraScriptStream[AREA100_WYNDIA_PORTAL_CAMERA_SCRIPT_STREAM_BYTES] = {
+    0xE8, 0x04, 0x0D, 0x46, 0x00, 0x34, 0x00, 0x83, 0xA2, 0xA1, 0x02, 0x85, 0xA0, 0x00, 0xD8, 0x00, 0x4C, 0x1F,
+    0xA1, 0x04, 0x3F, 0x4C, 0x4C, 0xA1, 0x05, 0xE8, 0x04, 0xFA, 0x03, 0x0C, 0x02, 0x00, 0xA2, 0xEF, 0x00, 0x00};
 
 /* D_801F4804 */
-u8* g_AreaWyndiaPortalCameraScripts[2] = {g_AreaWyndiaPortalCameraScriptStream,
-                                          &g_AreaWyndiaPortalCameraScriptStream[16]};
+u8* g_AreaWyndiaPortalCameraScripts[AREA100_WYNDIA_PORTAL_CAMERA_SCRIPTS_COUNT] = {
+    g_AreaWyndiaPortalCameraScriptStream, &g_AreaWyndiaPortalCameraScriptStream[16]};
 
 /* D_801F480C */
-u8 g_AreaWyndiaPortalSetupChain[68] = {
+u8 g_AreaWyndiaPortalSetupChain[AREA100_WYNDIA_PORTAL_SETUP_CHAIN_BYTES] = {
     0xF1, 0x0C, 0x40, 0xD0, 0x00, 0x00, 0x00, 0xFD, 0xD0, 0x00, 0x00, 0x03, 0xFE, 0xFF, 0x00, 0x00, 0xF1,
     0x0B, 0x04, 0xD0, 0x00, 0x00, 0x0A, 0xFD, 0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x10, 0xFE, 0xFF,
     0x00, 0x00, 0xF1, 0x0B, 0x07, 0xF1, 0x0B, 0x00, 0xD0, 0x00, 0x20, 0xF8, 0xFD, 0xD0, 0x00, 0x20, 0xF9,
     0xD0, 0x08, 0x80, 0x1E, 0xFE, 0xFD, 0xD0, 0x00, 0x20, 0xF9, 0xD0, 0x08, 0x80, 0x1E, 0xFE, 0xFF, 0x00};
 
 /* D_801F4850 */
-u8* g_AreaWyndiaPortalSetupLists[3] = {g_AreaWyndiaPortalSetupChain, &g_AreaWyndiaPortalSetupChain[16],
-                                       &g_AreaWyndiaPortalSetupChain[36]};
+u8* g_AreaWyndiaPortalSetupLists[AREA100_WYNDIA_PORTAL_SETUP_LISTS_COUNT] = {
+    g_AreaWyndiaPortalSetupChain, &g_AreaWyndiaPortalSetupChain[16], &g_AreaWyndiaPortalSetupChain[36]};
 
 /* D_801F485C */
-u8 g_AreaWyndiaPortalDefQuads[1680] = {
+u8 g_AreaWyndiaPortalDefQuads[AREA100_WYNDIA_PORTAL_DEF_QUADS_BYTES] = {
     0x05, 0x00, 0x10, 0x00, 0x50, 0x00, 0x70, 0xFF, 0x20, 0x00, 0x50, 0x00, 0x90, 0xFF, 0x10, 0x00, 0x40, 0x00, 0x70,
     0xFF, 0x20, 0x00, 0x40, 0x00, 0x90, 0xFF, 0xEE, 0xF1, 0x00, 0x00, 0x9F, 0x07, 0x1F, 0x8B, 0x18, 0x8B, 0x1F, 0x88,
     0x18, 0x88, 0x05, 0x00, 0xF0, 0xFF, 0x50, 0x00, 0x70, 0xFF, 0xF0, 0xFF, 0x40, 0x00, 0x70, 0xFF, 0xE0, 0xFF, 0x50,
@@ -492,12 +502,12 @@ u8 g_AreaWyndiaPortalDefQuads[1680] = {
     0x00, 0x98, 0x15, 0x98, 0x07, 0xA7, 0x0E, 0xA7,
 };
 
-AreaDefRow g_AreaDefRows[1] = {
+AreaDefRow g_AreaDefRows[AREA100_DEF_ROWS_COUNT] = {
     {{0x2A, 0x00, 0x00, 0x80}, (PanelPiece*)g_AreaWyndiaPortalDefQuads}
 };
 
 /* D_801F4EF4 */
-Callback g_AreaWyndiaPortalAreaScripts[9] = {
+Callback g_AreaWyndiaPortalAreaScripts[AREA100_WYNDIA_PORTAL_AREA_SCRIPTS_COUNT] = {
     Area_WyndiaBasementChangeArea,  Area_ActorRunAreaStep,  Area_WyndiaBasementSetEventFlag69,
     Area_AddCameraOffsetY4,         Area_SubCameraOffsetY4, Area_ResetCameraOffsetY,
     Area_WyndiaBasementPillarSpawn, Area_SpawnActorB7,      Area_WyndiaBasementChoiceDestination};
@@ -527,13 +537,15 @@ AreaLoad g_AreaLoad = {
 };
 
 /* D_801F4F5C */
-u16      g_AreaWyndiaPortalChoiceMessages[6]     = {0x0004, 0x0005, 0x0006, 0x0008, 0xFFFF, 0x0000};
+u16      g_AreaWyndiaPortalChoiceMessages[AREA100_WYNDIA_PORTAL_CHOICE_MESSAGES_COUNT] = {0x0004, 0x0005, 0x0006,
+                                                                                          0x0008, 0xFFFF, 0x0000};
 /* D_801F4F68 */
-Callback g_AreaWyndiaPortalPillarModeHandlers[2] = {Area_ActorSnapToGround, Area_DrawActorLightPillar};
+Callback g_AreaWyndiaPortalPillarModeHandlers[AREA100_WYNDIA_PORTAL_PILLAR_MODE_HANDLERS_COUNT] = {
+    Area_ActorSnapToGround, Area_DrawActorLightPillar};
 
 /* The 4 bytes from 0x801F2C18 to 0x801F2C1C (.rodata padding after jtbl_801F2C04). */
 /* D_801F2C18 */
-const u8 g_AreaRodataPad[4] = {
+const u8 g_AreaRodataPad[AREA100_RODATA_PAD_BYTES] = {
     0x00,
     0x00,
     0x00,

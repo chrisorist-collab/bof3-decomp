@@ -6,7 +6,9 @@
 
 #include "overlays/area/worlds/world02.h"
 
-extern u8 g_AreaSwitchPatternRows[];
+#define AREA109_SWITCH_PATTERN_ROWS_BYTES 24
+
+extern u8 g_AreaSwitchPatternRows[AREA109_SWITCH_PATTERN_ROWS_BYTES];
 
 /* The ground height and scene mode of each of the eight variants the three
  * scene flags select, after the flag ids. */

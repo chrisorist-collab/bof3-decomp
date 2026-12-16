@@ -1,6 +1,23 @@
 /* area140: one source file; the bytes show no boundary inside this image. */
 #include "area140_13.h"
 
+#define AREA140_EXITS_BYTES         156
+#define AREA140_UNK_2_C_BYTES       24
+#define AREA140_SETUP_STREAM_BYTES  116
+#define AREA140_SCRIPT_0_BYTES      8
+#define AREA140_SCRIPT_1_BYTES      28
+#define AREA140_SCRIPTS_COUNT       2
+#define AREA140_SCRIPT_14_0_BYTES   4
+#define AREA140_SCRIPT_14_1_BYTES   12
+#define AREA140_SCRIPT_14_2_BYTES   12
+#define AREA140_SCRIPT_14_3_BYTES   12
+#define AREA140_SCRIPTS_14_COUNT    4
+#define AREA140_SETUP_CHAIN_0_BYTES 28
+#define AREA140_SETUP_CHAIN_1_BYTES 16
+#define AREA140_SETUP_LISTS_COUNT   2
+#define AREA140_AREA_SCRIPTS_COUNT  2
+#define AREA140_STEPS_COUNT         1
+
 static u8 Area_BlockRoomCellHook(s32 x, s32 y);
 
 static void Area_BlockRoomDrawGate(void);
@@ -620,85 +637,90 @@ MATCH static void Area_BlockRoomCountdownEnd(void) {
 }
 
 /* D_801F47C4 */
-Callback g_AreaBlockRoomGateStepHandlers[6] = {Area_BlockRoomGateStart, Area_BlockRoomGateWaitNear,
-                                               Area_BlockRoomGateOpen,  Area_BlockRoomGateWaitAway,
-                                               Area_BlockRoomGateClose, Area_BlockRoomGateWaitFlag};
+Callback g_AreaBlockRoomGateStepHandlers[AREA140_BLOCK_ROOM_GATE_STEP_HANDLERS_COUNT] = {
+    Area_BlockRoomGateStart,    Area_BlockRoomGateWaitNear, Area_BlockRoomGateOpen,
+    Area_BlockRoomGateWaitAway, Area_BlockRoomGateClose,    Area_BlockRoomGateWaitFlag};
 
 /* D_801F47DC */
-Callback g_AreaBlockRoomLiftStepHandlers[6] = {Area_BlockRoomLiftStart,        Area_BlockRoomLiftWaitFlag,
-                                               Area_BlockRoomLiftRaise,        Area_BlockRoomLiftTileOverlay,
-                                               Area_BlockRoomLiftWaitFlagBack, Area_BlockRoomLiftLower};
+Callback g_AreaBlockRoomLiftStepHandlers[AREA140_BLOCK_ROOM_LIFT_STEP_HANDLERS_COUNT] = {
+    Area_BlockRoomLiftStart,       Area_BlockRoomLiftWaitFlag,     Area_BlockRoomLiftRaise,
+    Area_BlockRoomLiftTileOverlay, Area_BlockRoomLiftWaitFlagBack, Area_BlockRoomLiftLower};
 
 /* D_801F47F4 */
-SceneTrigger g_AreaBlockRoomLiftTriggers[3] = {
+SceneTrigger g_AreaBlockRoomLiftTriggers[AREA140_BLOCK_ROOM_LIFT_TRIGGERS_COUNT] = {
     {72, 29, 1, 95},
     {78, 29, 1, 94},
     {88, 10, 0, 98}
 };
 
 /* D_801F4800 */
-s8 g_AreaBlockRoomLiftCornerOffsets[3][4][3] = {
-    {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {1, 1, 0}},
-    {{1, 1, 0}, {1, 0, 0}, {1, 1, 1}, {1, 0, 1}},
-    {{0, 1, 0}, {1, 1, 0}, {0, 1, 1}, {1, 1, 1}}
+s8 g_AreaBlockRoomLiftCornerOffsets[AREA140_BLOCK_ROOM_LIFT_CORNER_OFFSETS_ROWS]
+                                   [AREA140_BLOCK_ROOM_LIFT_CORNER_OFFSETS_BYTES]
+                                   [AREA140_BLOCK_ROOM_LIFT_CORNER_OFFSETS_DIM2] = {
+                                       {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {1, 1, 0}},
+                                       {{1, 1, 0}, {1, 0, 0}, {1, 1, 1}, {1, 0, 1}},
+                                       {{0, 1, 0}, {1, 1, 0}, {0, 1, 1}, {1, 1, 1}}
 };
 
 /* D_801F4824 */
-u8 g_AreaBlockRoomLiftQuads[2][6][4] = {
-    {{0, 0, 0, 8}, {1, 0, 0, 9}, {0, 1, 0, 24}, {0, 1, 2, 40}, {1, 1, 0, 25}, {1, 1, 2, 41}},
-    {{0, 0, 0, 6}, {1, 0, 0, 7}, {1, 0, 1, 39}, {0, 1, 0, 22}, {1, 1, 0, 23}, {1, 1, 1, 38}}
+u8 g_AreaBlockRoomLiftQuads
+    [AREA140_BLOCK_ROOM_LIFT_QUADS_ROWS][AREA140_BLOCK_ROOM_LIFT_QUADS_BYTES][AREA140_BLOCK_ROOM_LIFT_QUADS_DIM2] = {
+        {{0, 0, 0, 8}, {1, 0, 0, 9}, {0, 1, 0, 24}, {0, 1, 2, 40}, {1, 1, 0, 25}, {1, 1, 2, 41}},
+        {{0, 0, 0, 6}, {1, 0, 0, 7}, {1, 0, 1, 39}, {0, 1, 0, 22}, {1, 1, 0, 23}, {1, 1, 1, 38}}
 };
 
 /* D_801F4854 */
-u16 g_AreaBlockRoomLiftHeights[2] = {256, 128};
+u16 g_AreaBlockRoomLiftHeights[AREA140_BLOCK_ROOM_LIFT_HEIGHTS_COUNT] = {256, 128};
 
 /* D_801F4858 */
-u8 g_AreaBlockRoomLiftTileFlags[4] = {128, 96, 112, 0};
+u8 g_AreaBlockRoomLiftTileFlags[AREA140_BLOCK_ROOM_LIFT_TILE_FLAGS_BYTES] = {128, 96, 112, 0};
 
-u8 g_AreaExits[156] = {13, 70, 139, 0, 0, 89, 128, 11, 1, 2, 3,  0, 93, 39, 139, 0, 128, 63, 0,   65, 0, 2, 5,  0,
-                       39, 6,  140, 0, 0, 64, 128, 5,  1, 2, 3,  0, 63, 5,  140, 0, 0,   38, 128, 6,  1, 2, 23, 0,
-                       67, 35, 140, 0, 0, 49, 128, 74, 1, 2, 23, 0, 50, 74, 140, 0, 0,   68, 128, 35, 1, 2, 3,  0,
-                       82, 21, 140, 0, 0, 67, 128, 63, 1, 2, 23, 0, 68, 63, 140, 0, 0,   83, 128, 21, 1, 2, 3,  0,
-                       92, 18, 140, 0, 0, 77, 128, 59, 1, 2, 23, 0, 78, 59, 140, 0, 0,   93, 128, 18, 1, 2, 3,  0,
-                       91, 71, 140, 0, 0, 3,  128, 70, 1, 2, 3,  0, 2,  70, 140, 0, 0,   90, 128, 71, 1, 2, 7,  0,
-                       2,  4,  151, 0, 0, 23, 0,   21, 1, 2, 4,  0};
+u8 g_AreaExits[AREA140_EXITS_BYTES] = {
+    13,  70, 139, 0,  0,   89, 128, 11, 1,   2,  3,   0,  93,  39, 139, 0,  128, 63, 0,   65, 0,   2,  5,   0,  39,  6,
+    140, 0,  0,   64, 128, 5,  1,   2,  3,   0,  63,  5,  140, 0,  0,   38, 128, 6,  1,   2,  23,  0,  67,  35, 140, 0,
+    0,   49, 128, 74, 1,   2,  23,  0,  50,  74, 140, 0,  0,   68, 128, 35, 1,   2,  3,   0,  82,  21, 140, 0,  0,   67,
+    128, 63, 1,   2,  23,  0,  68,  63, 140, 0,  0,   83, 128, 21, 1,   2,  3,   0,  92,  18, 140, 0,  0,   77, 128, 59,
+    1,   2,  23,  0,  78,  59, 140, 0,  0,   93, 128, 18, 1,   2,  3,   0,  91,  71, 140, 0,  0,   3,  128, 70, 1,   2,
+    3,   0,  2,   70, 140, 0,  0,   90, 128, 71, 1,   2,  7,   0,  2,   4,  151, 0,  0,   23, 0,   21, 1,   2,  4,   0};
 
-u8 g_AreaUnk2C[24] = {81, 11, 135, 1, 0, 192, 2, 0, 2, 4, 135, 2, 7, 128, 0, 0, 2, 7, 135, 1, 1, 128, 2, 0};
+u8 g_AreaUnk2C[AREA140_UNK_2_C_BYTES] = {81, 11,  135, 1, 0, 192, 2,   0, 2, 4,   135, 2,
+                                         7,  128, 0,   0, 2, 7,   135, 1, 1, 128, 2,   0};
 
-u8 g_AreaSetupStream[116] = {240, 8,   0,   241, 12, 84,  0,  0,   24,  0,  3, 3,  0,   2,   0,   7,   4,  2, 0, 9,
-                             255, 255, 0,   254, 5,  2,   98, 0,   1,   1,  0, 74, 0,   9,   4,   3,   0,  2, 0, 2,
-                             1,   224, 24,  0,   2,  0,   4,  40,  224, 24, 0, 0,  0,   0,   66,  224, 24, 0, 1, 0,
-                             0,   66,  241, 12,  98, 224, 24, 0,   2,   0,  0, 66, 254, 254, 144, 0,   75, 0, 0, 96,
-                             0,   34,  123, 22,  2,  0,   0,  144, 0,   75, 0, 0,  75,  0,   24,  124, 77, 1, 0, 0,
-                             144, 0,   75,  0,   5,  91,  5,  3,   156, 32, 0, 0,  0,   255, 0,   0};
+u8 g_AreaSetupStream[AREA140_SETUP_STREAM_BYTES] = {
+    240, 8,   0,   241, 12,  84, 0,  0,   24, 0,  3,   3,  0,   2,  0,   7,   4,  2,   0,  9, 255, 255, 0,  254,
+    5,   2,   98,  0,   1,   1,  0,  74,  0,  9,  4,   3,  0,   2,  0,   2,   1,  224, 24, 0, 2,   0,   4,  40,
+    224, 24,  0,   0,   0,   0,  66, 224, 24, 0,  1,   0,  0,   66, 241, 12,  98, 224, 24, 0, 2,   0,   0,  66,
+    254, 254, 144, 0,   75,  0,  0,  96,  0,  34, 123, 22, 2,   0,  0,   144, 0,  75,  0,  0, 75,  0,   24, 124,
+    77,  1,   0,   0,   144, 0,  75, 0,   5,  91, 5,   3,  156, 32, 0,   0,   0,  255, 0,  0};
 
-u8 g_AreaScript0[8] = {244, 11, 128, 0, 202, 0, 255, 0};
+u8 g_AreaScript0[AREA140_SCRIPT_0_BYTES] = {244, 11, 128, 0, 202, 0, 255, 0};
 
-u8 g_AreaScript1[28] = {172, 0,  10, 0,  222, 1,   241, 253, 240, 228, 4, 1,  6,   64,
-                        1,   64, 0,  10, 1,   136, 13,  74,  0,   9,   0, 56, 135, 11};
+u8 g_AreaScript1[AREA140_SCRIPT_1_BYTES] = {172, 0,  10, 0,  222, 1,   241, 253, 240, 228, 4, 1,  6,   64,
+                                            1,   64, 0,  10, 1,   136, 13,  74,  0,   9,   0, 56, 135, 11};
 
-u8* g_AreaScripts[2] = {g_AreaScript0, g_AreaScript1};
+u8* g_AreaScripts[AREA140_SCRIPTS_COUNT] = {g_AreaScript0, g_AreaScript1};
 
-u8 g_AreaScript14_0[4] = {195, 0, 1, 2};
+u8 g_AreaScript14_0[AREA140_SCRIPT_14_0_BYTES] = {195, 0, 1, 2};
 
-u8 g_AreaScript14_1[12] = {172, 10, 130, 13, 82, 0, 11, 0, 40, 131, 133, 239};
+u8 g_AreaScript14_1[AREA140_SCRIPT_14_1_BYTES] = {172, 10, 130, 13, 82, 0, 11, 0, 40, 131, 133, 239};
 
-u8 g_AreaScript14_2[12] = {130, 13, 86, 0, 10, 128, 40, 173, 0, 131, 239, 0};
+u8 g_AreaScript14_2[AREA140_SCRIPT_14_2_BYTES] = {130, 13, 86, 0, 10, 128, 40, 173, 0, 131, 239, 0};
 
-u8 g_AreaScript14_3[12] = {130, 13, 86, 0, 10, 128, 40, 173, 0, 131, 239, 0};
+u8 g_AreaScript14_3[AREA140_SCRIPT_14_3_BYTES] = {130, 13, 86, 0, 10, 128, 40, 173, 0, 131, 239, 0};
 
-u8* g_AreaScripts14[4] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2, g_AreaScript14_3};
+u8* g_AreaScripts14[AREA140_SCRIPTS_14_COUNT] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2,
+                                                 g_AreaScript14_3};
 
-u8 g_AreaSetupChain0[28] = {240, 11,  2,   208, 0, 0, 5,   253, 241, 12, 102, 208, 0,   0,
-                            3,   253, 208, 0,   0, 6, 208, 8,   128, 18, 254, 254, 255, 0};
+u8 g_AreaSetupChain0[AREA140_SETUP_CHAIN_0_BYTES] = {240, 11,  2,   208, 0, 0, 5,   253, 241, 12, 102, 208, 0,   0,
+                                                     3,   253, 208, 0,   0, 6, 208, 8,   128, 18, 254, 254, 255, 0};
 
-u8 g_AreaSetupChain1[16] = {241, 12, 84, 208, 0, 0, 8, 253, 208, 0, 0, 9, 254, 255, 0, 0};
+u8 g_AreaSetupChain1[AREA140_SETUP_CHAIN_1_BYTES] = {241, 12, 84, 208, 0, 0, 8, 253, 208, 0, 0, 9, 254, 255, 0, 0};
 
-u8* g_AreaSetupLists[2] = {g_AreaSetupChain0, g_AreaSetupChain1};
+u8* g_AreaSetupLists[AREA140_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetupChain1};
 
-Callback g_AreaAreaScripts[2] = {Area_BlockRoomUnlockGateByMember, Area_BlockRoomControlCrane};
+Callback g_AreaAreaScripts[AREA140_AREA_SCRIPTS_COUNT] = {Area_BlockRoomUnlockGateByMember, Area_BlockRoomControlCrane};
 
-Callback g_AreaSteps[1] = {Area_BlockRoomAnswerControl};
+Callback g_AreaSteps[AREA140_STEPS_COUNT] = {Area_BlockRoomAnswerControl};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -722,17 +744,18 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F4A6C */
-ScriptSelectorSpec g_AreaBlockRoomMoveScripts[4] ALIGNED(4) = {
+ScriptSelectorSpec g_AreaBlockRoomMoveScripts[AREA140_BLOCK_ROOM_MOVE_SCRIPTS_COUNT] ALIGNED(4) = {
     {8, 0},
     {7, 0},
     {7, 1},
     {8, 1},
 };
 /* D_801F4A74 */
-u8             g_AreaBlockRoomPadRemap[16] ALIGNED(4) = {0, 3, 6, 3, 12, 0, 6, 0, 9, 9, 0, 0, 12, 0, 0, 0};
+u8             g_AreaBlockRoomPadRemap[AREA140_BLOCK_ROOM_PAD_REMAP_BYTES] ALIGNED(4) = {0, 3, 6, 3, 12, 0, 6, 0,
+                                                                                         9, 9, 0, 0, 12, 0, 0, 0};
 /* g_AreaBlockRoomTriggers */
 /* D_801F4A84 */
-Area140Trigger g_AreaBlockRoomTriggers[AREA140_TRIGGER_COUNT] ALIGNED(4) = {
+Area140Trigger g_AreaBlockRoomTriggers[AREA140_TRIGGER_COUNT] ALIGNED(4)              = {
     {83, 31, 7, 94,  1, 1},
     {74, 34, 7, 95,  1, 2},
     {80, 26, 7, 96,  0, 0},
@@ -744,7 +767,7 @@ Area140Trigger g_AreaBlockRoomTriggers[AREA140_TRIGGER_COUNT] ALIGNED(4) = {
 };
 /* g_AreaBlockRoomSpawnCoords */
 /* D_801F4AB4 */
-Vec2U16 g_AreaBlockRoomSpawnCoords[4] = {
+Vec2U16 g_AreaBlockRoomSpawnCoords[AREA140_BLOCK_ROOM_SPAWN_COORDS_COUNT] = {
     {0,  0 },
     {78, 29},
     {72, 29},
@@ -752,5 +775,5 @@ Vec2U16 g_AreaBlockRoomSpawnCoords[4] = {
 };
 
 /* D_801F4AC4 */
-Callback g_AreaBlockRoomCountdownModeHandlers[3] = {Area_BlockRoomCountdownStart, Area_BlockRoomCountdownTick,
-                                                    Area_BlockRoomCountdownEnd};
+Callback g_AreaBlockRoomCountdownModeHandlers[AREA140_BLOCK_ROOM_COUNTDOWN_MODE_HANDLERS_COUNT] = {
+    Area_BlockRoomCountdownStart, Area_BlockRoomCountdownTick, Area_BlockRoomCountdownEnd};

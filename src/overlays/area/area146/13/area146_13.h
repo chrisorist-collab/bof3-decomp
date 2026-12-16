@@ -6,6 +6,8 @@
 
 #include "overlays/area/worlds/world03.h"
 
+#define AREA146_MODE_HANDLERS_COUNT 2
+
 /* The character work record the flag copy reads. */
 
 /* The game-overlay state bytes the win-close path resets. */
@@ -14,7 +16,7 @@
 
 /* The state handler table the dispatcher indexes. */
 /* D_801F3B00 */
-extern Callback g_AreaModeHandlers[];
+extern Callback g_AreaModeHandlers[AREA146_MODE_HANDLERS_COUNT];
 
 /* The selection-arm and work-reset calls shared with the field. */
 

@@ -1,22 +1,34 @@
 #include "area/map.h"
 
-u8 g_AreaExits[12] = {45, 17, 151, 0, 0, 38, 0, 48, 1, 5, 4, 0};
+#define AREA123_EXITS_BYTES         12
+#define AREA123_SETUP_STREAM_BYTES  36
+#define AREA123_SCRIPT_0_BYTES      4
+#define AREA123_SCRIPTS_COUNT       1
+#define AREA123_SETUP_CHAIN_0_BYTES 32
+#define AREA123_SETUP_CHAIN_1_BYTES 16
+#define AREA123_SETUP_LISTS_COUNT   2
+#define AREA123_DEF_TARGET_0_COUNT  92
+#define AREA123_DEF_ROWS_COUNT      1
 
-u8 g_AreaSetupStream[36] = {183, 1,   16, 1, 18, 6, 0,  0, 0,  0, 0, 0, 128, 1,   241, 16, 14,  0,
-                            2,   121, 0,  3, 3,  0, 16, 0, 17, 4, 2, 0, 72,  192, 0,   0,  254, 255};
+u8 g_AreaExits[AREA123_EXITS_BYTES] = {45, 17, 151, 0, 0, 38, 0, 48, 1, 5, 4, 0};
 
-u8 g_AreaScript0[4] = {255, 0, 0, 0};
+u8 g_AreaSetupStream[AREA123_SETUP_STREAM_BYTES] = {183, 1, 16,  1,  18, 6, 0,  0,   0, 0, 0,   0,
+                                                    128, 1, 241, 16, 14, 0, 2,  121, 0, 3, 3,   0,
+                                                    16,  0, 17,  4,  2,  0, 72, 192, 0, 0, 254, 255};
 
-u8* g_AreaScripts[1] = {g_AreaScript0};
+u8 g_AreaScript0[AREA123_SCRIPT_0_BYTES] = {255, 0, 0, 0};
 
-u8 g_AreaSetupChain0[32] = {241, 11,  7,  241, 11,  0,   208, 0,  32,  248, 253, 208, 0,  32,  249, 208,
-                            8,   128, 38, 254, 253, 208, 0,   32, 249, 208, 8,   128, 38, 254, 255, 0};
+u8* g_AreaScripts[AREA123_SCRIPTS_COUNT] = {g_AreaScript0};
 
-u8 g_AreaSetupChain1[16] = {241, 11, 6, 208, 0, 0, 0, 253, 208, 0, 0, 1, 254, 255, 0, 0};
+u8 g_AreaSetupChain0[AREA123_SETUP_CHAIN_0_BYTES] = {241, 11, 7,   241, 11,  0,   208, 0,   32,  248, 253,
+                                                     208, 0,  32,  249, 208, 8,   128, 38,  254, 253, 208,
+                                                     0,   32, 249, 208, 8,   128, 38,  254, 255, 0};
 
-u8* g_AreaSetupLists[2] = {g_AreaSetupChain0, g_AreaSetupChain1};
+u8 g_AreaSetupChain1[AREA123_SETUP_CHAIN_1_BYTES] = {241, 11, 6, 208, 0, 0, 0, 253, 208, 0, 0, 1, 254, 255, 0, 0};
 
-PanelPiece g_AreaDefTarget0[92] = {
+u8* g_AreaSetupLists[AREA123_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetupChain1};
+
+PanelPiece g_AreaDefTarget0[AREA123_DEF_TARGET_0_COUNT] = {
     {4,
      {{240, 240, -464}, {80, 240, -464}, {240, 80, -464}, {80, 80, -464}},
      {0, 0, -ONE},
@@ -387,7 +399,7 @@ PanelPiece g_AreaDefTarget0[92] = {
      {0x2F78, 0x0078, 0x2F87, 0x0087}},
 };
 
-AreaDefRow g_AreaDefRows[1] = {
+AreaDefRow g_AreaDefRows[AREA123_DEF_ROWS_COUNT] = {
     {{92, 0, 1, 8}, g_AreaDefTarget0}
 };
 

@@ -1,6 +1,11 @@
 /* area115: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area115_13.h"
 
+#define AREA115_EXITS_BYTES        84
+#define AREA115_SETUP_STREAM_BYTES 88
+#define AREA115_SCRIPTS_COUNT      1
+#define AREA115_STEPS_COUNT        1
+
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
 static void Area_UpdateSubStepByWork0(void);
@@ -93,7 +98,7 @@ MATCH static void Area_WorldMapSelectKeyScript(void) {
 
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */
 /* D_801F4D7C */
-WorldMapKey g_AreaDaunaWorldMapKeys[5] = {
+WorldMapKey g_AreaDaunaWorldMapKeys[AREA115_DAUNA_WORLD_MAP_KEYS_COUNT] = {
     {0x0001, 0x04, 0x00},
     {0x0015, 0x05, 0x00},
     {0x002B, 0x06, 0x00},
@@ -102,12 +107,12 @@ WorldMapKey g_AreaDaunaWorldMapKeys[5] = {
 };
 
 /* The map points: x, y, area and type; the rows after the first hold other records at the same stride. */
-WorldMapPoint D_801F4D90[2] = {
+WorldMapPoint D_801F4D90[AREA115_BLOCK_COUNT] = {
     {0x2D, 0x25, 0x81, 0x09},
     {0x1F, 0x3D, 0x81, 0x0A},
 };
 
-u8 g_AreaExits[84] = {
+u8 g_AreaExits[AREA115_EXITS_BYTES] = {
     0x1A, 0x20, 0x01, 0x00, 0x00, 0x33, 0x80, 0x27, 0x01, 0x03, 0x07, 0x00, 0x30, 0x3B, 0x15, 0x00, 0x80,
     0x29, 0x00, 0x0A, 0x01, 0x02, 0x05, 0x00, 0x1A, 0x35, 0x2B, 0x00, 0x80, 0x23, 0x00, 0x02, 0x00, 0x01,
     0x05, 0x00, 0x27, 0x1B, 0x74, 0x00, 0x00, 0x10, 0x00, 0x2E, 0x00, 0x01, 0x01, 0x00, 0x37, 0x29, 0x23,
@@ -115,7 +120,7 @@ u8 g_AreaExits[84] = {
     0x00, 0x01, 0x07, 0x00, 0x41, 0x2B, 0x10, 0x00, 0x00, 0x19, 0x00, 0x3B, 0x00, 0x01, 0x03, 0x00,
 };
 
-u8 g_AreaSetupStream[88] = {
+u8 g_AreaSetupStream[AREA115_SETUP_STREAM_BYTES] = {
     0xE0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xE0, 0x0E, 0x00, 0x2F, 0x00, 0x25, 0x00, 0xE0, 0x0E, 0x00, 0x1F,
     0x00, 0x3F, 0x01, 0xE0, 0x58, 0x00, 0x00, 0x00, 0x00, 0x00, 0xE0, 0x18, 0x00, 0x14, 0x00, 0x14, 0x02, 0xE0,
     0x18, 0x00, 0x1C, 0x00, 0x28, 0x03, 0xE0, 0x18, 0x00, 0x22, 0x00, 0x1E, 0x02, 0xE0, 0x18, 0x00, 0x2D, 0x00,
@@ -123,9 +128,9 @@ u8 g_AreaSetupStream[88] = {
     0x00, 0x03, 0x03, 0x00, 0x3A, 0x00, 0x2A, 0x06, 0x00, 0x00, 0x01, 0xFF, 0xFF, 0xFE, 0xFE, 0xFF,
 };
 
-u8* g_AreaScripts[1] = {(u8*)g_AreaScripts};
+u8* g_AreaScripts[AREA115_SCRIPTS_COUNT] = {(u8*)g_AreaScripts};
 
-Callback g_AreaSteps[1] = {UI_MessageClearOnCancel};
+Callback g_AreaSteps[AREA115_STEPS_COUNT] = {UI_MessageClearOnCancel};
 
 /* D_801F4E4C */
 AreaLoad g_AreaLoad = {
@@ -152,7 +157,7 @@ AreaLoad g_AreaLoad = {
 };
 
 /* D_801F4E90 */
-u16 g_AreaDaunaWorldMapSpots[5][16] = {
+u16 g_AreaDaunaWorldMapSpots[AREA115_DAUNA_WORLD_MAP_SPOTS_ROWS][AREA115_DAUNA_WORLD_MAP_SPOTS_COLS] = {
     {1,   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
     {116, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2},
     {43,  3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3},
@@ -161,29 +166,30 @@ u16 g_AreaDaunaWorldMapSpots[5][16] = {
 };
 
 /* D_801F4F30 */
-FishingLocationRow g_AreaDaunaWorldMapFishingLocations[2] = {
+FishingLocationRow g_AreaDaunaWorldMapFishingLocations[AREA115_DAUNA_WORLD_MAP_FISHING_LOCATIONS_COUNT] = {
     {0x09, {0x05, 0x06, 0x07, 0xFF, 0xFF}},
     {0x0A, {0x01, 0x03, 0x04, 0x09, 0x16}},
 };
 
 /* D_801F4F3C */
-u8 g_AreaDaunaWorldMapManilloName[12] = {
+u8 g_AreaDaunaWorldMapManilloName[AREA115_DAUNA_WORLD_MAP_MANILLO_NAME_BYTES] = {
     0x4D, 0x61, 0x6E, 0x69, 0x6C, 0x6C, 0x6F, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
 /* D_801F4F48 */
-Callback g_AreaCellTypeStepHandlers[5] = {Area_WorldMapMarkerInit, Area_WorldMapSelectKeyScript, Area_WidenActor,
-                                          Area_RequestRestartOnEntryChange, Area_NarrowActorOrClear};
+Callback g_AreaCellTypeStepHandlers[AREA115_CELL_TYPE_STEP_HANDLERS_COUNT] = {
+    Area_WorldMapMarkerInit, Area_WorldMapSelectKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
+    Area_NarrowActorOrClear};
 
 /* D_801F4F5C */
-Callback g_AreaModeHandlers[2] = {Area_ActorNextStep, Area_UpdateHUD};
+Callback g_AreaModeHandlers[AREA115_MODE_HANDLERS_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/g_AreaStepHandlers.inc.c"
 
 /* D_801F4F74 */
-Callback g_AreaSubStepHandlers[4] = {Area_SetScreenBottom, Area_RaiseHUDBanner, Area_CountHUDBannerHold,
-                                     Area_StepHUDBannerDown};
+Callback g_AreaSubStepHandlers[AREA115_SUB_STEP_HANDLERS_COUNT] = {Area_SetScreenBottom, Area_RaiseHUDBanner,
+                                                                   Area_CountHUDBannerHold, Area_StepHUDBannerDown};
 
 /* D_801F4F84 */
 u8 g_AreaDaunaWorldMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES] ALIGNED(4) = {

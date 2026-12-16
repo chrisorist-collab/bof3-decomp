@@ -6,11 +6,16 @@
 
 #include "overlays/area/worlds/world03.h"
 
+#define AREA132_MODE_HANDLERS_COUNT                        3
+#define AREA132_JUNK_BOAT_EFFECT_MODE_HANDLERS_COUNT       2
+#define AREA132_JUNK_BOAT_EFFECT_BURST_STEP_HANDLERS_COUNT 2
+#define AREA132_JUNK_BOAT_RING_MODE_HANDLERS_COUNT         3
+
 /* D_801F3DD8 */
-extern Callback g_AreaModeHandlers[];
-extern Callback g_AreaJunkBoatEffectModeHandlers[];
-extern Callback g_AreaJunkBoatEffectBurstStepHandlers[];
-extern Callback g_AreaJunkBoatRingModeHandlers[];
+extern Callback g_AreaModeHandlers[AREA132_MODE_HANDLERS_COUNT];
+extern Callback g_AreaJunkBoatEffectModeHandlers[AREA132_JUNK_BOAT_EFFECT_MODE_HANDLERS_COUNT];
+extern Callback g_AreaJunkBoatEffectBurstStepHandlers[AREA132_JUNK_BOAT_EFFECT_BURST_STEP_HANDLERS_COUNT];
+extern Callback g_AreaJunkBoatRingModeHandlers[AREA132_JUNK_BOAT_RING_MODE_HANDLERS_COUNT];
 extern u8*      g_AreaJunkBoatEffectSlotCursor;
 
 /* The spawn slot's draw and step; the update passes the slot it advances. */
