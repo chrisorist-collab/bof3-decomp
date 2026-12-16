@@ -7,9 +7,9 @@ MATCH void Area_AnswerBoatRoute(void) {
 
     work                     = g_ScriptActor;
     g_UIMessageState.request = MESSAGE_NONE;
-    work->args[0]            = D_801F3DF0[g_UIMessageChoice].unk_0;
+    work->args[0]            = D_801F3DF0[g_UIMessageChoice].route_id;
     FAKE_BARRIER(); /* FAKE: re-reads the choice for the second byte. */
-    work->args[1] = D_801F3DF0[g_UIMessageChoice].unk_1;
+    work->args[1] = D_801F3DF0[g_UIMessageChoice].route_flag;
     FAKE_BARRIER(); /* FAKE: re-reads the choice for the dispatch. */
     switch (g_UIMessageChoice) {
         case 0:

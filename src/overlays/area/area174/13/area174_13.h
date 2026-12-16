@@ -19,17 +19,19 @@
 /* The current map row in the field-loader table. */
 /* The party position in 16.16 fixed point. */
 /* The payload's first words: the per-state handler pointers. */
-extern Callback    g_AreaMyriaRoomParticleModeHandlers[];
-extern Callback    g_AreaMyriaRoomCellLiftStepHandlers[];
-extern u8          D_801F4FD0[];
+extern Callback g_AreaMyriaRoomParticleModeHandlers[];
+extern Callback g_AreaMyriaRoomCellLiftStepHandlers[];
+/* D_801F4FD0 */
+extern u8       g_AreaMyriaRoomCellLiftParams[20];
 /* The screen spread of the quad's far edge, a signed byte a sprite row, in the payload. */
-extern volatile u8 D_801F4FE4[];
+/* D_801F4FE4 */
+extern u8       g_AreaMyriaRoomScreenScales[4];
 /* The palette callbacks this overlay animates. */
-extern u8*         g_AreaMyriaRoomPaletteFrames[17];
+extern u8*      g_AreaMyriaRoomPaletteFrames[17];
 /* The row table the step lookup reads through the load entry. */
-extern u8*         g_AreaMyriaRoomPoseScripts[];
+extern u8*      g_AreaMyriaRoomPoseScripts[];
 /* The signed per-step offsets the scripted move adds to x and subtracts from y, indexed by the 4-bit step. */
-extern s8          g_AreaMyriaRoomShakeOffsets[];
+extern s8       g_AreaMyriaRoomShakeOffsets[];
 
 /* Claims a spawn slot for an actor of the given actor_type linked to the current actor; with no slot free it backs the script cursor up by 2. Area_MyriaRoomSpawnLinkedActorA1 and Area_MyriaRoomSpawnLinkedActorA3 share it; every change must verify both. A statement macro: an inline function loads actor_type before the call and moves the bytes. */
 #define AREA_SPAWN_LINKED_ACTOR(actor_type)                                           \

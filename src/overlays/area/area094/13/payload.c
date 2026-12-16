@@ -618,7 +618,10 @@ u16 g_AreaRhapalaDockPromptMessages[2] = {85, 86};
 /* D_801F5358 */
 u16 g_AreaRhapalaDockFlag22Messages[2] = {87, 88};
 
-u16 D_801F535C[8] = {87, 88, 65535, 0, 7196, 7216, 12336, 20};
+/* D_801F535C */
+u16 g_AreaRhapalaDockFlag32Messages[4]       = {87, 88, 0xFFFF, 0};
+/* D_801F5364 */
+u8  g_AreaRhapalaDockSlot0Type3Selections[8] = {28, 28, 48, 28, 48, 48, 20, 0};
 
 /* D_801F536C */
 u8 g_AreaRhapalaDockSlot0Type4Selections[9] = {0, 0, 40, 0, 40, 38, 18, 32, 32};

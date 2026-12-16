@@ -287,7 +287,11 @@ Callback g_AreaMyriaRoomCellLiftStepHandlers[5] = {Area_MyriaRoomCellLiftPlace, 
                                                    Area_SlideScreenX, Area_ActorAdvanceWhenPartyAway,
                                                    Area_SlideScreenDown16};
 
-u8 D_801F4FD0[24] = {128, 253, 128, 252, 0, 2, 128, 1, 29, 1, 128, 1, 9, 1, 96, 21, 51, 1, 15, 39, 1, 255, 194, 206};
+/* D_801F4FD0 */
+u8 g_AreaMyriaRoomCellLiftParams[20] ALIGNED(4) = {128, 253, 128, 252, 0,  2,  128, 1, 29, 1,
+                                                   128, 1,   9,   1,   96, 21, 51,  1, 15, 39};
+/* D_801F4FE4 */
+u8 g_AreaMyriaRoomScreenScales[4] ALIGNED(4)    = {1, 255, 194, 206};
 
 u8 g_AreaExits[36] = {51,  1, 173, 0, 128, 17, 0,  96, 0,   2, 1, 0,  15,  39, 174, 0, 0, 13,
                       128, 7, 1,   2, 7,   0,  14, 7,  174, 0, 0, 16, 128, 39, 1,   2, 3, 0};

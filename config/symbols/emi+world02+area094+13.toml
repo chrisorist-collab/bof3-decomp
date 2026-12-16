@@ -26,4 +26,6 @@ g_AreaAnswerMessages = { addr = 0x801F533C, type = "u16", size = 0xC, source = "
 g_AreaRhapalaDockPickMessages = { addr = 0x801F5348, type = "u16", size = 0xC, source = "Message IDs indexed by g_UIMessageChoice in Area_AnswerRhapalaPickMessage." }
 g_AreaRhapalaDockPromptMessages = { addr = 0x801F5354, type = "u16", size = 0x4, source = "Message IDs indexed by g_UIMessageChoice in Area_AnswerSetFlag21." }
 g_AreaRhapalaDockFlag22Messages = { addr = 0x801F5358, type = "u16", size = 0x4, source = "Message IDs indexed by g_UIMessageChoice in Area_AnswerRunByFlags22And26." }
+g_AreaRhapalaDockFlag32Messages = { addr = 0x801F535C, type = "u16", size = 0x8, source = "Message IDs indexed by g_UIMessageChoice in Area_AnswerRunByFlag32." }
+g_AreaRhapalaDockSlot0Type3Selections = { addr = 0x801F5364, type = "u8", size = 0x8, source = "Party member actor selections passed to Area_ClaimPartyActor(0, ..., 3)." }
 g_AreaRhapalaDockSlot0Type4Selections = { addr = 0x801F536C, type = "u8", size = 0x9, source = "Party member actor selections passed to Area_ClaimPartyActor(0, ..., 4)." }

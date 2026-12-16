@@ -67,7 +67,7 @@ extern BMagicEffect* g_BMagicKaiserBreathParticle;
 
 /* The grow step of a KaiserBreath orbit. */
 #define MAGIC131_ORBIT_GROW(TABLE, SHIFT)                       \
-    g_BMagicKaiserBreathParticle->unk_06 += 2;                  \
+    g_BMagicKaiserBreathParticle->radius += 2;                  \
     g_BMagicKaiserBreathParticle->phase_0C += 0x20;             \
     MAGIC131_ORBIT_PLACE(TABLE, SHIFT);                         \
     if ((s16)g_BMagicKaiserBreathParticle->phase_0C == 0x200) { \

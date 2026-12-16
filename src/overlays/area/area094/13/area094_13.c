@@ -64,7 +64,7 @@ MATCH void Area_AnswerRunByFlags22And26(void) {
 MATCH void Area_AnswerRunByFlag32(void) {
     u8 state;
 
-    g_UIMessageState.request = D_801F535C[g_UIMessageChoice];
+    g_UIMessageState.request = g_AreaRhapalaDockFlag32Messages[g_UIMessageChoice];
     switch (g_UIMessageChoice) {
         case 0:
         default:
@@ -161,7 +161,7 @@ MATCH void Area_ClaimSlotType1AtMember2(void) {
 /* Area_ClaimPartySlot0Type3 */
 /* func_801F3230 */
 MATCH void Area_ClaimPartySlot0Type3(void) {
-    Area_ClaimPartyActor(0, D_801F5364, 3);
+    Area_ClaimPartyActor(0, g_AreaRhapalaDockSlot0Type3Selections, 3);
 }
 
 /* func_801F32B0 */

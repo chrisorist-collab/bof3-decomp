@@ -10,8 +10,10 @@ extern u8  g_AreaRhapalaDockActorSelections[];
 extern u16 g_AreaRhapalaDockPickMessages[];
 extern u16 g_AreaRhapalaDockPromptMessages[];
 extern u16 g_AreaRhapalaDockFlag22Messages[];
-extern u16 D_801F535C[];
-extern u8  D_801F5364[];
+/* D_801F535C */
+extern u16 g_AreaRhapalaDockFlag32Messages[4];
+/* D_801F5364 */
+extern u8  g_AreaRhapalaDockSlot0Type3Selections[8];
 extern u8  g_AreaRhapalaDockSlot0Type4Selections[];
 
 void Area_AnswerPickMessage(void);

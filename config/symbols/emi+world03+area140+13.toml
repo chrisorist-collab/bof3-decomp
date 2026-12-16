@@ -37,4 +37,8 @@ g_AreaBlockRoomLiftCornerOffsets = { addr = 0x801F4800, type = "s8", size = 0x24
 g_AreaBlockRoomLiftQuads = { addr = 0x801F4824, type = "u8", size = 0x30, source = "Six quad specs per facing read in Area_BlockRoomDrawLift." }
 g_AreaBlockRoomLiftHeights = { addr = 0x801F4854, type = "u16", size = 0x4, source = "Per-facing base lift height in Area_BlockRoomDrawLift." }
 g_AreaBlockRoomLiftTileFlags = { addr = 0x801F4858, type = "u8", size = 0x4, source = "Per-shape tile flags passed to Area_ApplyTileToQuad in Area_BlockRoomDrawLift." }
+g_AreaBlockRoomMoveScripts = { addr = 0x801F4A6C, type = "ScriptSelectorSpec", size = 0x8, source = "Facing-indexed {script_id, mirror} pairs for pushing blocks in Factory Block Room." }
+g_AreaBlockRoomPadRemap = { addr = 0x801F4A74, type = "u8", size = 0x10, source = "D-pad remapping nibbles applied in Factory Block Room." }
+g_AreaBlockRoomTriggers = { addr = 0x801F4A84, type = "Area140Trigger", size = 0x30, source = "Block puzzle triggers tested in Factory Block Room." }
+g_AreaBlockRoomSpawnCoords = { addr = 0x801F4AB4, type = "Vec2U16", size = 0x10, source = "Required exit cell coordinates indexed by trigger type in Factory Block Room." }
 g_AreaBlockRoomCountdownModeHandlers = { addr = 0x801F4AC4, type = "Callback", size = 0xC, source = "table Area_BlockRoomCountdownUpdate dispatches by its mode, step or sub-step index" }

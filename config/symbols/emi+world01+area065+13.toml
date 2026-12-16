@@ -45,6 +45,8 @@ g_AreaCellTypeStepHandlers = { addr = 0x801F5274, type = "Callback", size = 0x14
 g_AreaModeHandlers = { addr = 0x801F5288, type = "Callback", size = 0x8, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
 g_AreaStepHandlers = { addr = 0x801F5290, type = "Callback", size = 0x10, source = "table Area_RunStep dispatches by the header step" }
 g_AreaSubStepHandlers = { addr = 0x801F52A0, type = "Callback", size = 0x10, source = "table Area_RunSubStep dispatches by work byte 0" }
+g_AreaMomoTowerWorldMapHUDSpriteCells = { addr = 0x801F52B0, type = "u8", size = 0x58, source = "AREA_HUD_SPRITE_CELLS for Momo Tower World Map HUD." }
+g_AreaMomoTowerWorldMapHUDMarkers = { addr = 0x801F5308, type = "WorldMapMarker", size = 0x18, source = "AREA_HUD_MASK_TABLE button markers for Momo Tower World Map HUD." }
 g_AreaFlockModeHandlers = { addr = 0x801F5320, type = "Callback", size = 0xC, source = "table Area_RunFlockMode dispatches by the header mode" }
 g_FlockVelocity = { addr = 0x801F532C, type = "Vec2U16", size = 0x10, source = "Velocity per facing of the world map flock (x, y), read by Area_ActorStartFlying." }
 g_FlockScript = { addr = 0x801F533C, type = "FlockFacingScript", size = 0x8, source = "Script and script slot per facing of the world map flock, two bytes each; read by Area_ActorStartFlying." }

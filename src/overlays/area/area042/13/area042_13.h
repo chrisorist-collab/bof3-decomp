@@ -35,10 +35,14 @@ void Area_LightColumnCopyFrame(s32 column);
 /* One bit per spawn-gate flag byte. */
 FAKE_ALIAS_DECL(u8 D_80144FC4[]);
 extern Callback g_AreaMomoTowerOutsideColumnStepHandlers[];
-extern u8       D_801F534C[];
-extern u8       D_801F5350[];
-extern u8       D_801F5354[];
-extern u8       D_801F5358[];
+/* D_801F534C */
+extern u8       g_AreaMomoTowerOutsideLightUpFrames[4];
+/* D_801F5350 */
+extern u8       g_AreaMomoTowerOutsideDimOutFrames[4];
+/* D_801F5354 */
+extern u8       g_AreaMomoTowerOutsideFlickerFrames[4];
+/* D_801F5358 */
+extern u8       g_AreaMomoTowerOutsideColumnCopyOffsets[8];
 
 /* The spawn records the event queues, 13 bytes each, one per phase. */
 enum {

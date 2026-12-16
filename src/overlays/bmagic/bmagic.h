@@ -147,9 +147,9 @@
     phase                        = phase & BMAGIC_PHASE_MASK;                                                \
     g_ScratchPad.cells.halves[3] = BMAGIC_PHASE_ANGLE(phase);                                                \
     (WORK)->screen_x             = (WORK)->base_screen_x + FIXED_MUL(rsin(BMAGIC_PHASE_ANGLE(phase)), 0x18); \
-    (WORK)->screen_y             = (WORK)->screen_y + (WORK)->unk_0A;                                        \
+    (WORK)->screen_y             = (WORK)->screen_y + (WORK)->screen_y_step;                                 \
     if ((g_FrameCount & 3) == 0) {                                                                           \
-        (WORK)->unk_06 = (WORK)->unk_06 - 1;                                                                 \
+        (WORK)->radius = (WORK)->radius - 1;                                                                 \
     }                                                                                                        \
     timer            = (WORK)->timer_05 - 1;                                                                 \
     (WORK)->timer_05 = timer;                                                                                \
@@ -165,9 +165,9 @@
     wave                         = phase & BMAGIC_PHASE_MASK;                                                         \
     g_ScratchPad.cells.halves[3] = (s16)BMAGIC_PHASE_ANGLE(wave);                                                     \
     (WORK)->screen_x             = (WORK)->base_screen_x + FIXED_MUL((s32)rsin((s16)BMAGIC_PHASE_ANGLE(wave)), 0x18); \
-    tick                         = (WORK)->unk_06 + 1;                                                                \
-    (WORK)->screen_y             = (WORK)->screen_y + (WORK)->unk_0A;                                                 \
-    (WORK)->unk_06               = tick;                                                                              \
+    tick                         = (WORK)->radius + 1;                                                                \
+    (WORK)->screen_y             = (WORK)->screen_y + (WORK)->screen_y_step;                                          \
+    (WORK)->radius               = tick;                                                                              \
     if ((tick & BYTE_MASK) == (WORK)->unk_07) {                                                                       \
         (WORK)->header.step += 1;                                                                                     \
     }
@@ -351,10 +351,10 @@ typedef struct BMagicEffect {
     /* 0x03 */ u8           color_index;
     /* 0x04 */ u8           sparkle_type;
     /* 0x05 */ u8           timer_05;
-    /* 0x06 */ u8           unk_06;
+    /* 0x06 */ u8           radius;
     /* 0x07 */ u8           unk_07;
     /* 0x08 */ u16          base_screen_x;
-    /* 0x0A */ u16          unk_0A;
+    /* 0x0A */ u16          screen_y_step;
     /* 0x0C */ u16          phase_0C;
     /* 0x0E */ u8           pad_0E[6];
     /* 0x14 */ WorldPos     pos;
@@ -372,10 +372,10 @@ ASSERT_OFFSET(BMagicEffect, color_index, 0x03);
 
 ASSERT_OFFSET(BMagicEffect, sparkle_type, 0x04);
 ASSERT_OFFSET(BMagicEffect, timer_05, 0x05);
-ASSERT_OFFSET(BMagicEffect, unk_06, 0x06);
+ASSERT_OFFSET(BMagicEffect, radius, 0x06);
 ASSERT_OFFSET(BMagicEffect, unk_07, 0x07);
 ASSERT_OFFSET(BMagicEffect, base_screen_x, 0x08);
-ASSERT_OFFSET(BMagicEffect, unk_0A, 0x0A);
+ASSERT_OFFSET(BMagicEffect, screen_y_step, 0x0A);
 ASSERT_OFFSET(BMagicEffect, phase_0C, 0x0C);
 ASSERT_OFFSET(BMagicEffect, pos, 0x14);
 ASSERT_OFFSET(BMagicEffect, screen_x, 0x20);

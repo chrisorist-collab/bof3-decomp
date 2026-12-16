@@ -57,7 +57,7 @@ typedef struct TriggerBox {
     u8 y0;
     u8 x1;
     u8 y1;
-    u8 unk_04;
+    u8 facing;
 } TriggerBox;
 
 ASSERT_SIZE(TriggerBox, 0x5);

@@ -33,10 +33,12 @@ extern u16 g_AreaBlockRoomLiftHeights[];
 extern u8  g_AreaBlockRoomLiftTileFlags[];
 
 /* The script index and the mirror flag of each facing pair, read by Area_BlockRoomControlCrane. */
-extern u8       D_801F4A6C[];
-extern u8       D_801F4A6D[];
+/* D_801F4A6C */
+extern ScriptSelectorSpec g_AreaBlockRoomMoveScripts[4];
+/* D_801F4A74 */
+extern u8                 g_AreaBlockRoomPadRemap[16];
 /* D_801F4AC4 */
-extern Callback g_AreaBlockRoomCountdownModeHandlers[];
+extern Callback           g_AreaBlockRoomCountdownModeHandlers[];
 
 /* Draws the six semi-transparent quads of a facing around the task, lowered by height. */
 
@@ -55,9 +57,11 @@ ASSERT_SIZE(Area140Trigger, 0x06);
 /* The trigger cell count Area_BlockRoomCellHook walks. */
 #define AREA140_TRIGGER_COUNT 8
 
-extern Area140Trigger D_801F4A84[AREA140_TRIGGER_COUNT];
+/* D_801F4A84 */
+extern Area140Trigger g_AreaBlockRoomTriggers[AREA140_TRIGGER_COUNT];
 /* The cells a party member's projected position must not touch. */
-extern Vec2U16        D_801F4AB4[];
+/* D_801F4AB4 */
+extern Vec2U16        g_AreaBlockRoomSpawnCoords[4];
 
 /* func_801F40C0 */
 void Area_BlockRoomRunSceneEvent(void);

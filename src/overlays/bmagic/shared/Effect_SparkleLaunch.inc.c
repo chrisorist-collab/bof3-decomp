@@ -24,11 +24,11 @@ MATCH void Effect_SparkleLaunch(void) {
         /* FAKE: reread the work pointer after the y store. */
         FAKE_BARRIER();
         EFFECT_SPARKLE_TASK->base_screen_x = EFFECT_SPARKLE_TASK->screen_x;
-        EFFECT_SPARKLE_TASK->unk_0A        = RANDOM_MASK(1);
+        EFFECT_SPARKLE_TASK->screen_y_step = RANDOM_MASK(1);
         EFFECT_SPARKLE_TASK->phase_0C      = rand();
         EFFECT_SPARKLE_TASK->unk_07        = EFFECT_SPARKLE_RISE[EFFECT_SPARKLE_TASK->sparkle_type] + RANDOM_MASK(6);
         EFFECT_SPARKLE_TASK->timer_05      = 16;
-        EFFECT_SPARKLE_TASK->unk_06        = 0;
+        EFFECT_SPARKLE_TASK->radius        = 0;
         EFFECT_SPARKLE_TASK->header.step++;
     }
 }

@@ -11,7 +11,7 @@ MATCH void Effect_BrightenPalette(void) {
     g_PaletteFades[SELF(Magic010Task)->timer].offset.r++;
     g_PaletteFades[SELF(Magic010Task)->timer].offset.g++;
     g_PaletteFades[SELF(Magic010Task)->timer].offset.b++;
-    if (++SELF(Magic010Task)->unk_09 == 16) {
+    if (++SELF(Magic010Task)->count == 16) {
         SELF(Magic010Task)->header.mode++;
     }
 }
@@ -21,7 +21,7 @@ MATCH void Effect_FadePaletteOut(void) {
     g_PaletteFades[SELF(Magic010Task)->timer].offset.r--;
     g_PaletteFades[SELF(Magic010Task)->timer].offset.g--;
     g_PaletteFades[SELF(Magic010Task)->timer].offset.b--;
-    if (--SELF(Magic010Task)->unk_09 == 0) {
+    if (--SELF(Magic010Task)->count == 0) {
         GFX_PaletteFreeFadeTarget(g_Battle.selected_actor);
         Battle_FadePoisonedBattler(g_Battle.target_selector);
         SELF(Magic010Task)->header.mode++;

@@ -415,8 +415,8 @@ MATCH static void Area_BlockRoomControlCrane(void) {
         if ((g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_ACTION]) != 0) {
             g_ScriptState->flags |= 0x40;
             SELF(Actor)->option_flags |= ACTOR_OPT_ROUTE_LOCKED;
-            Script_Select(D_801F4A6C[index * 2]);
-            SELF(Actor)->mirror = D_801F4A6D[index * 2];
+            Script_Select(g_AreaBlockRoomMoveScripts[index].script_id);
+            SELF(Actor)->mirror = g_AreaBlockRoomMoveScripts[index].mirror;
             Area_BlockRoomCellHook(x, y);
         } else {
             g_ScriptState->cursor += 4;
@@ -470,7 +470,7 @@ MATCH void Area_BlockRoomRunSceneEvent(void) {
                 g_ScratchPad.cells.halves[0] = input;
                 button_index                 = input >> 12;
                 *held                        = low_buttons;
-                low_buttons |= D_801F4A6C[8 + button_index] << 12;
+                low_buttons |= g_AreaBlockRoomPadRemap[button_index] << 12;
                 *held = low_buttons;
             }
             break;
@@ -536,23 +536,23 @@ MATCH static u8 Area_BlockRoomCellHook(s32 x, s32 y) {
     s32 ahead_y;
 
     for (i = 0; i < AREA140_TRIGGER_COUNT; i++) {
-        if ((u8)x == D_801F4A84[i].x && (u8)y == D_801F4A84[i].y &&
-            (D_801F4A84[i].facing & 0xF) == g_Game.members[0].facing) {
+        if ((u8)x == g_AreaBlockRoomTriggers[i].x && (u8)y == g_AreaBlockRoomTriggers[i].y &&
+            (g_AreaBlockRoomTriggers[i].facing & 0xF) == g_Game.members[0].facing) {
             break;
         }
     }
     if (i == AREA140_TRIGGER_COUNT) {
         return 0;
     }
-    if (SYS_TestFlag(g_SaveData.scene_event_flags, D_801F4A84[i].flag) != 0) {
+    if (SYS_TestFlag(g_SaveData.scene_event_flags, g_AreaBlockRoomTriggers[i].flag) != 0) {
         return 0;
     }
-    if (D_801F4A84[i].type != 0) {
+    if (g_AreaBlockRoomTriggers[i].type != 0) {
         for (j = 0; j < g_PartySize; j++) {
             ahead_x = g_Game.members[j].pos.x.fixed + g_Game.members[j].vars[0] * g_Game.members[j].arg.count;
             ahead_y = g_Game.members[j].pos.y.fixed + g_Game.members[j].vars[1] * g_Game.members[j].arg.count;
-            if ((u16)(FIX_INT(ahead_y) - D_801F4AB4[D_801F4A84[i].type].y) < 2 &&
-                (u16)(FIX_INT(ahead_x) - D_801F4AB4[D_801F4A84[i].type].x) < 2) {
+            if ((u16)(FIX_INT(ahead_y) - g_AreaBlockRoomSpawnCoords[g_AreaBlockRoomTriggers[i].type].y) < 2 &&
+                (u16)(FIX_INT(ahead_x) - g_AreaBlockRoomSpawnCoords[g_AreaBlockRoomTriggers[i].type].x) < 2) {
                 Game_SetScriptActive();
                 g_SaveData.scene_event.mode = 0x29;
                 g_SaveData.scene_event.step = 0xA;
@@ -560,16 +560,16 @@ MATCH static u8 Area_BlockRoomCellHook(s32 x, s32 y) {
             }
         }
     }
-    SYS_SetFlag(g_SaveData.scene_event_flags, D_801F4A84[i].flag);
-    Area_CellSetPalette(D_801F4A84[i].x, D_801F4A84[i].y);
-    if (D_801F4A84[i].spawn != 0) {
+    SYS_SetFlag(g_SaveData.scene_event_flags, g_AreaBlockRoomTriggers[i].flag);
+    Area_CellSetPalette(g_AreaBlockRoomTriggers[i].x, g_AreaBlockRoomTriggers[i].y);
+    if (g_AreaBlockRoomTriggers[i].spawn != 0) {
         actor_slot = Actor_FindFreeSpawned();
         if (actor_slot != GAME_NONE) {
             g_SpawnedActors[actor_slot].type         = 0x71;
             g_SpawnedActors[actor_slot].header.flags = ACTOR_FLAG_IN_USE;
-            g_SpawnedActors[actor_slot].pos.x.fixed  = TO_COORD(D_801F4A84[i].x);
-            g_SpawnedActors[actor_slot].pos.y.fixed  = TO_COORD(D_801F4A84[i].y);
-            g_SpawnedActors[actor_slot].link         = D_801F4A84[i].flag;
+            g_SpawnedActors[actor_slot].pos.x.fixed  = TO_COORD(g_AreaBlockRoomTriggers[i].x);
+            g_SpawnedActors[actor_slot].pos.y.fixed  = TO_COORD(g_AreaBlockRoomTriggers[i].y);
+            g_SpawnedActors[actor_slot].link         = g_AreaBlockRoomTriggers[i].flag;
         }
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 4));
@@ -721,10 +721,35 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u8 D_801F4A6C[88] = {8,  0,  7,  0,   7,  1,  8, 1,  0,  3,  6,  3,  12, 0,  6,  0,  9,  9,  0,  0,   12, 0,
-                     0,  0,  83, 31,  7,  94, 1, 1,  74, 34, 7,  95, 1,  2,  80, 26, 7,  96, 0,  0,   92, 16,
-                     7,  97, 0,  0,   85, 7,  7, 98, 0,  3,  72, 13, 7,  99, 0,  0,  70, 10, 7,  100, 0,  0,
-                     70, 8,  7,  101, 0,  0,  0, 0,  0,  0,  78, 0,  29, 0,  72, 0,  29, 0,  88, 0,   10, 0};
+/* D_801F4A6C */
+ScriptSelectorSpec g_AreaBlockRoomMoveScripts[4] ALIGNED(4) = {
+    {8, 0},
+    {7, 0},
+    {7, 1},
+    {8, 1},
+};
+/* D_801F4A74 */
+u8             g_AreaBlockRoomPadRemap[16] ALIGNED(4) = {0, 3, 6, 3, 12, 0, 6, 0, 9, 9, 0, 0, 12, 0, 0, 0};
+/* g_AreaBlockRoomTriggers */
+/* D_801F4A84 */
+Area140Trigger g_AreaBlockRoomTriggers[AREA140_TRIGGER_COUNT] ALIGNED(4) = {
+    {83, 31, 7, 94,  1, 1},
+    {74, 34, 7, 95,  1, 2},
+    {80, 26, 7, 96,  0, 0},
+    {92, 16, 7, 97,  0, 0},
+    {85, 7,  7, 98,  0, 3},
+    {72, 13, 7, 99,  0, 0},
+    {70, 10, 7, 100, 0, 0},
+    {70, 8,  7, 101, 0, 0},
+};
+/* g_AreaBlockRoomSpawnCoords */
+/* D_801F4AB4 */
+Vec2U16 g_AreaBlockRoomSpawnCoords[4] = {
+    {0,  0 },
+    {78, 29},
+    {72, 29},
+    {88, 10},
+};
 
 /* D_801F4AC4 */
 Callback g_AreaBlockRoomCountdownModeHandlers[3] = {Area_BlockRoomCountdownStart, Area_BlockRoomCountdownTick,

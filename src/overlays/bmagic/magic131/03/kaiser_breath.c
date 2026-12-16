@@ -786,7 +786,7 @@ MATCH void BMagic_KaiserBreathOrbStart(void) {
     g_BMagicKaiserBreathParticle->pos.z.fixed = z;
     g_BMagicKaiserBreathParticle->phase_0C    = 0x40;
     g_BMagicKaiserBreathParticle->timer_05    = 16;
-    g_BMagicKaiserBreathParticle->unk_06      = 20;
+    g_BMagicKaiserBreathParticle->radius      = 20;
     g_BMagicKaiserBreathParticle->header.step++;
 }
 
@@ -838,7 +838,7 @@ MATCH void BMagic_KaiserBreathSparkStart(void) {
         g_BMagicKaiserBreathSparkDepths[g_BMagicKaiserBreathParticle->unk_07] << 6;
     g_BMagicKaiserBreathParticle->phase_0C = 0x40;
     g_BMagicKaiserBreathParticle->timer_05 = 16;
-    g_BMagicKaiserBreathParticle->unk_06   = 8;
+    g_BMagicKaiserBreathParticle->radius   = 8;
     g_BMagicKaiserBreathParticle->header.step += 1;
 }
 
@@ -865,7 +865,7 @@ MATCH static void BMagic_KaiserBreathDrawGlow(void) {
     s32      shade;
     u8       i;
 
-    g_ScratchPad.cells.halves[0] = g_BMagicKaiserBreathParticle->unk_06 + RANDOM_MASK(3);
+    g_ScratchPad.cells.halves[0] = g_BMagicKaiserBreathParticle->radius + RANDOM_MASK(3);
     if (g_BMagicKaiserBreathParticle->header.mode != 0) {
         shade = (RANDOM_MASK(3) + 4) * g_BMagicKaiserBreathParticle->timer_05;
     } else {

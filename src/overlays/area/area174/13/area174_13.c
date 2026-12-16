@@ -242,11 +242,11 @@ MATCH void Area_MyriaRoomCellLiftPlace(void) {
     pair                   = entry * 2;
     work->direction        = COORD_INT(work->pos.y) == 0;
     cell                   = SELF(Actor);
-    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(D_801F4FD0, u8, 0x10, pair);
-    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(D_801F4FD0, u8, 0x11, pair);
-    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(D_801F4FD0, u16, 0, pair);
-    cell->gravity          = AREA_PAYLOAD_FIELD(D_801F4FD0, s32, 8, entry * 4);
-    cell->screen_x         = AREA_PAYLOAD_FIELD(D_801F4FD0, u16, 4, pair);
+    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(g_AreaMyriaRoomCellLiftParams, u8, 0x10, pair);
+    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(g_AreaMyriaRoomCellLiftParams, u8, 0x11, pair);
+    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(g_AreaMyriaRoomCellLiftParams, u16, 0, pair);
+    cell->gravity          = AREA_PAYLOAD_FIELD(g_AreaMyriaRoomCellLiftParams, s32, 8, entry * 4);
+    cell->screen_x         = AREA_PAYLOAD_FIELD(g_AreaMyriaRoomCellLiftParams, u16, 4, pair);
     cell->header.step += 1;
     cell->screen_y = 0;
     AREA_ENTRY_CELL_AWAY_STEP(128, 1)

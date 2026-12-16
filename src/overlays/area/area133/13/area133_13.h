@@ -8,8 +8,8 @@
 
 /* The per-choice script entry bytes the confirm step copies into the work record. */
 typedef struct MessageChoiceEntry {
-    u8 unk_0; /* 0x0 */
-    u8 unk_1; /* 0x1 */
+    u8 route_id;   /* 0x0 */
+    u8 route_flag; /* 0x1 */
 } MessageChoiceEntry;
 
 ASSERT_SIZE(MessageChoiceEntry, 2);

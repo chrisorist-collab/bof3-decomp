@@ -216,7 +216,7 @@ MATCH static void Area_LightColumnWaitLit(void) {
 
 /* func_801F3A88 */
 MATCH static void Area_LightColumnLightUp(void) {
-    Area_LightColumnCopyFrame(D_801F534C[SELF(Actor)->timer >> 1]);
+    Area_LightColumnCopyFrame(g_AreaMomoTowerOutsideLightUpFrames[SELF(Actor)->timer >> 1]);
     SELF(Actor)->timer += 1;
     if (SELF(Actor)->timer >= 5U) {
         SELF(Actor)->timer = 0;
@@ -242,7 +242,7 @@ MATCH static void Area_LightColumnLit(void) {
 
 /* func_801F3BF8 */
 MATCH static void Area_LightColumnDimOut(void) {
-    Area_LightColumnCopyFrame(D_801F5350[(u8)(SELF(Actor)->timer / 3)]);
+    Area_LightColumnCopyFrame(g_AreaMomoTowerOutsideDimOutFrames[(u8)(SELF(Actor)->timer / 3)]);
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 4) {
         SELF(Actor)->header.step = 1;
@@ -251,7 +251,7 @@ MATCH static void Area_LightColumnDimOut(void) {
 
 /* func_801F3C88 */
 MATCH static void Area_LightColumnFlicker(void) {
-    Area_LightColumnCopyFrame(D_801F5354[SELF(Actor)->timer >> 1]);
+    Area_LightColumnCopyFrame(g_AreaMomoTowerOutsideFlickerFrames[SELF(Actor)->timer >> 1]);
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 7) {
         SELF(Actor)->timer       = 0;
@@ -264,7 +264,8 @@ MATCH void Area_LightColumnCopyFrame(s32 column) {
     RECT rect;
 
     setRECT(&rect, (column * 8) + 0x1C8, 352, 8, 0x78);
-    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect, D_801F5358[COORD_INT(SELF(Actor)->pos.x)] + 0x1C0, 0x160);
+    SetDrawMove(GFX_CURSOR(DR_MOVE), &rect,
+                g_AreaMomoTowerOutsideColumnCopyOffsets[COORD_INT(SELF(Actor)->pos.x)] + 0x1C0, 0x160);
     GFX_AddPrim(GFX_LAYER_FIELD_SCENE, sizeof(DR_MOVE));
 }
 
@@ -570,7 +571,14 @@ Callback g_AreaMomoTowerOutsideColumnStepHandlers[6] = {Area_LightColumnStart,  
                                                         Area_LightColumnLightUp, Area_LightColumnLit,
                                                         Area_LightColumnDimOut,  Area_LightColumnFlicker};
 
-u8 D_801F534C[20] = {1, 2, 3, 0, 1, 0, 0, 0, 4, 5, 6, 3, 0, 64, 72, 80, 88, 96, 11, 67};
+/* D_801F534C */
+u8 g_AreaMomoTowerOutsideLightUpFrames[4] ALIGNED(4)     = {1, 2, 3, 0};
+/* D_801F5350 */
+u8 g_AreaMomoTowerOutsideDimOutFrames[4] ALIGNED(4)      = {1, 0, 0, 0};
+/* D_801F5354 */
+u8 g_AreaMomoTowerOutsideFlickerFrames[4] ALIGNED(4)     = {4, 5, 6, 3};
+/* D_801F5358 */
+u8 g_AreaMomoTowerOutsideColumnCopyOffsets[8] ALIGNED(4) = {0, 64, 72, 80, 88, 96, 11, 67};
 
 u8 g_AreaExits[168] = {29,  55, 65, 0, 0,   47, 0,   38, 0, 3, 4, 0, 16,  16, 42, 0, 128, 67,  0,   32, 0, 2, 1, 0,
                        67,  33, 42, 0, 128, 16, 0,   17, 0, 2, 5, 0, 21,  16, 42, 0, 128, 71,  0,   32, 0, 2, 1, 0,

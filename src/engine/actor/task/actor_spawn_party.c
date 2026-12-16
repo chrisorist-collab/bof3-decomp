@@ -2,20 +2,20 @@
 #include "engine/game/00/game_00.h"
 
 typedef struct SpawnScript {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-    u8 unk_04;
+    u8 dir_var;
+    u8 x_half;
+    u8 x_tile;
+    u8 y_half;
+    u8 y_tile;
     u8 mode;
-    u8 unk_06;
+    u8 move_mode;
     u8 step;
-    u8 unk_08;
-    u8 unk_09;
-    u8 unk_0A;
+    u8 option_flags;
+    u8 def_row;
+    u8 script_index;
     u8 index;
-    u8 unk_0C;
-    u8 unk_0D;
+    u8 message_id_hi;
+    u8 message_id_lo;
 } SpawnScript;
 
 /* Spawns a party actor row from a type 11 setup record that names its scene record by row index. */
@@ -62,7 +62,7 @@ MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
     work                     = SELF(Actor);
     work->header.mode        = data->mode;
     SELF(Actor)->header.step = data->step;
-    SELF(Actor)->vars[3]     = (data->unk_00 >> 4) - 1;
+    SELF(Actor)->vars[3]     = (data->dir_var >> 4) - 1;
     tail                     = SELF(Actor);
     shared                   = tail->range_54.table;
     tail->gravity            = 0;
@@ -75,9 +75,9 @@ MATCH void Actor_SpawnPartyFromDefRow(u8* record) {
     entry->best_dist_sq                     = 0;
     entry->walk_dest_y                      = 0;
     g_PartyActors[index].walk_dest_x        = 0;
-    g_PartyActors[data->index].script_index = data->unk_0A;
-    g_PartyActors[data->index].move_mode    = data->unk_06;
-    g_PartyActors[data->index].message_id   = (data->unk_0D | (data->unk_0C << 8));
+    g_PartyActors[data->index].script_index = data->script_index;
+    g_PartyActors[data->index].move_mode    = data->move_mode;
+    g_PartyActors[data->index].message_id   = (data->message_id_lo | (data->message_id_hi << 8));
     g_PartyActors[data->index].action_index = 0x7F;
 
     Actor_SetOptionFlags((u8*)data + 8);

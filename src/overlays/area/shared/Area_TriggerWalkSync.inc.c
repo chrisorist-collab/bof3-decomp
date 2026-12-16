@@ -71,4 +71,4 @@
 #define AREA_TRIGGER_WALK_SYNC_DIRECT(find_box, boxes)                                                               \
     AREA_TRIGGER_WALK_SYNC_COMMON(find_box, saved->param.vars |= BIT(index); g_AreaWalkFlags |= BIT(index);          \
                                   g_GameState->u.field.counter.unsigned_value = 2; SELF(PartyMember)->arg.count = 0; \
-                                  SELF(PartyMember)->facing = (boxes)[bounds].unk_04, type = (boxes)[bounds].unk_04)
+                                  SELF(PartyMember)->facing = (boxes)[bounds].facing, type = (boxes)[bounds].facing)
