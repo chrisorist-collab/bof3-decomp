@@ -31,4 +31,12 @@
         Party_MemberJoin(c);                \
     }
 
+/* Cross-overlay scenario routines called from paired area overlays. */
+/* func_801F8850 */
+void Scene_BeginManmoFight(void);
+/* func_801FD734 */
+void Scene_SelectPickupScript(void);
+/* func_801FD814 */
+void Scene_SpawnPartsWindows(void);
+
 #endif

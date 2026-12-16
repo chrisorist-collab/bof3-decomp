@@ -183,9 +183,10 @@ MATCH static void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     /* FAKE: block boundary keeps the auto-run read relative to the window-style base. */
     FAKE_ORDER_FENCE();
     if (index != 1) {
-        UI_MessageGetText((u8)row_index + 0xCA);
+        UI_MessageGetText((u8)row_index + GAME_TEXT_CONFIG_WALK_HELD);
     } else {
-        UI_MessageGetText((u16)(((u8*)&g_SaveData.message_speed)[6] == 0 ? (u8)row_index + 0xCA : 0xD0));
+        UI_MessageGetText((u16)(((u8*)&g_SaveData.message_speed)[6] == 0 ? (u8)row_index + GAME_TEXT_CONFIG_WALK_HELD
+                                                                         : GAME_TEXT_CONFIG_WHAT_TO_DO));
     }
 
     line = (LINE_F2*)g_GfxPrimCursor;

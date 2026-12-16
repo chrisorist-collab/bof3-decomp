@@ -23,3 +23,5 @@ g_AreaFreighterSetupChain = { addr = 0x801F3C90, type = "u8", size = 0xC, source
 g_AreaFreighterSetupLists = { addr = 0x801F3C9C, type = "u8*", size = 0x4, source = "AreaLoad.setup_lists table for Steel Beach Freighter." }
 g_AreaFreighterAreaScripts = { addr = 0x801F3CA0, type = "Callback", size = 0x8, source = "AreaLoad.area_scripts table for Steel Beach Freighter." }
 g_AreaLoad = { addr = 0x801F3CA8, type = "AreaLoad", size = 0x44, source = "Area program header." }
+Scene_SelectPickupScript = { addr = 0x801FD734, type = "func", alias = true, source = "Cross-overlay callback in emi/scenario/scena10/00." }
+Scene_SpawnPartsWindows = { addr = 0x801FD814, type = "func", alias = true, source = "Cross-overlay callback in emi/scenario/scena10/00." }

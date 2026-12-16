@@ -37,7 +37,6 @@ extern u8                g_AreaFactoryPulseShade;
 
 /* The work bound lookup of the party row's trigger box. */
 /* func_801F4CD0 */
-void Area_FactoryTriggerWalkSync(void);
 /* The resident field-step helpers the party sync calls. */
 
 /* func_801F502C */

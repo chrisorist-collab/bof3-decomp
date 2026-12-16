@@ -334,7 +334,7 @@ MATCH void Scene_ModeEnterArea(void) {
                     g_SpawnedActors[g_SceneActorSlot].layer          = 0xFF;
                 }
             } else if (SYS_TestFlag(g_SceneFlags, 0x12) == 0) {
-                func_801F3E60(1);
+                Area_DragnierDimPalettes(1);
                 g_AreaDrawFlags = 0;
                 SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
             } else if (SYS_TestFlag(g_SceneFlags, 0x13) == 0) {
@@ -348,7 +348,7 @@ MATCH void Scene_ModeEnterArea(void) {
                 Scene_RunScenario(5);
                 Scene_SetupParty(3);
             } else if (SYS_TestFlag(g_SceneFlags, 0x12) == 0) {
-                func_801F3E60(0);
+                Area_DragnierDimPalettes(0);
             }
         }
     }

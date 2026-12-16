@@ -32,7 +32,6 @@ void              Area_PlantRoomCheckMomoOrRyu(void);
 void              Area_PlantRoomSpawnBarrier(void);
 void              Area_ClearCellEventFlag(void);
 /* func_801F3868 */
-void              Area_TriggerWalkSync(void);
 /* func_801F3CF0 */
 u8                Area_PlantRoomCheckBlockedCells(s32 x, s32 y);
 /* func_801F3F24 */

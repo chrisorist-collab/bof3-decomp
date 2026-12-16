@@ -34,7 +34,7 @@ MATCH void UI_PanelOpenMaster(void) {
         default:
             return;
         case SCENE_MASTER_RUN:
-            func_801D25D8();
+            Menu_UpdateMaster();
             return;
         case SCENE_MASTER_RELOAD_PARTY:
             g_EmiStreamFlags = 0x20;

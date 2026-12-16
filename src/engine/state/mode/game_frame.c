@@ -30,12 +30,12 @@ MATCH void Game_RunFieldFrame(void) {
     Actor_DispatchAll();
     Area_SceneDraw();
     UI_PanelUpdateTasks();
-    func_801D0EA0();
+    Menu_DispatchScreen();
 }
 
 /* func_801993F0 */
 MATCH void Game_AbilityMenuUpdateFrame(void) {
-    func_801D0D9C();
+    Menu_UpdateBateStep();
     UI_PanelUpdateTasks();
 }
 

@@ -832,12 +832,12 @@ MATCH static void Menu_DrawGenePanel(MenuPanelTask* task) {
         if (task->v.rows.cursor == i) {
             UI_IconDraw(((u16)task->pos.vx + 7) & HALF_MASK, (y + 2) & HALF_MASK, 6, 1);
             UI_TextDraw(((u16)task->pos.vx + 17), (s16)y, UI_TEXT_DIM, TEXT_LENGTH_MAX,
-                        UI_MessageGetText(g_StartFoundGenes[i] + 0x4171));
+                        UI_MessageGetText(g_StartFoundGenes[i] + GAME_TEXT_GENE_NAME_BASE));
             y -= 2;
         }
         UI_IconDraw(((u16)task->pos.vx + 7) & HALF_MASK, (y + 2) & HALF_MASK, 6, 0);
         UI_TextDraw(((u16)task->pos.vx + 17), (s16)y, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
-                    UI_MessageGetText(g_StartFoundGenes[i] + 0x4171));
+                    UI_MessageGetText(g_StartFoundGenes[i] + GAME_TEXT_GENE_NAME_BASE));
         if (task->v.rows.cursor == i) {
             y += 2;
         }

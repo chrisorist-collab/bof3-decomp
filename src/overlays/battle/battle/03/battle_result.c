@@ -169,7 +169,7 @@ MATCH void Battle_ResultDefeatStart(void) {
         SND_SeqPlay(0, 2, 0x64, 0x64);
     }
     Battle_OpenPanel();
-    Battle_SetSlotEvent(0, 2, 0, 0, 255, UI_MessageGetText(0x11));
+    Battle_SetSlotEvent(0, 2, 0, 0, 255, UI_MessageGetText(BATTLE_TEXT_PARTY_WIPED_OUT));
     g_Battle.phase.sub_step += 1u;
 }
 

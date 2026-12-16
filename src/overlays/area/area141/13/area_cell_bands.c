@@ -204,7 +204,7 @@ MATCH static void Area_SpawnPairAnimated(void) {
 }
 
 /* func_801F4508 */
-MATCH static void Area_SpawnOneAnimated(void) {
+MATCH void Area_SpawnOneAnimated(void) {
     u8 slot;
 
     slot = Actor_FindFreeField();

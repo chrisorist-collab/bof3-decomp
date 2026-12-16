@@ -325,7 +325,7 @@ MATCH void Battle_CastSacrifice(void) {
 /* func_800A0BF4 */
 MATCH void Battle_CastCure(void) {
     ((BattleTurn*)g_Battle.target_record)->hp_change = Battle_CalcHeal(g_Battle.active_battler, g_Battle.target);
-    Battle_CureStatus(g_Battle.target, 0xBFC);
+    Battle_CureStatus(g_Battle.target, STATUS_AILMENT_MASK);
 }
 
 /* Sets the panel task's unk_08 byte to 2 and its y half to -10. */

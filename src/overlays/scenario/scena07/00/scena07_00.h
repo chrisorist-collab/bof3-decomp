@@ -7,7 +7,6 @@
 #include "overlays/scenario/scenario.h"
 #include "platform/platform.h"
 
-void func_801F3C3C(s32 value);
 /* D_800E4C1E declared in area/area.h. */
 FAKE_ALIAS_DECL(s8 D_80144EC0);
 /* D_801FDD48 */

@@ -1025,4 +1025,15 @@ extern uptr g_SndSEReaders[SND_BANK_COUNT];
 
 void SYS_ShowFileNotFound(void);
 
+/* Set the background clear RGB channels on both draw buffers to the same brightness. */
+#define GFX_SET_DRAW_RGB0(value)           \
+    do {                                   \
+        g_GfxBuffers[1].draw.b0 = (value); \
+        g_GfxBuffers[1].draw.g0 = (value); \
+        g_GfxBuffers[1].draw.r0 = (value); \
+        g_GfxBuffers[0].draw.b0 = (value); \
+        g_GfxBuffers[0].draw.g0 = (value); \
+        g_GfxBuffers[0].draw.r0 = (value); \
+    } while (0)
+
 #endif

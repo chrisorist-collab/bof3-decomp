@@ -313,10 +313,7 @@ MATCH static void Battle_ConfirmItem(void) {
         g_ItemCategoryCounts[*group][*cursor] = 0;
     }
     Battle_ClearMenuPanels();
-    g_Battle.phase.step     = 1u;
-    g_Battle.phase.sub_step = 0u;
-    g_Battle.ui_step        = 0u;
-    g_Battle.ui_mode        = 0u;
+    Battle_ResetCommandPhase();
 }
 
 /* func_80099114 */

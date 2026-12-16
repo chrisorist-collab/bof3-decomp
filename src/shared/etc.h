@@ -107,7 +107,14 @@ void func_801D0C2C(void);
 void func_801D0C44(void);
 void func_801D0C50(void);
 void func_801D0D80(void);
-void func_801D0D9C(void);
+/* func_801D0D9C */
+void Menu_UpdateBateStep(void);
+/* func_801D0EA0 */
+void Menu_DispatchScreen(void);
+/* func_801D25D8 */
+void Menu_UpdateMaster(void);
+/* func_801EF27C */
+void SAVE_BuildFileHeader(s8 block_entry, s8 type, char* title);
 /* func_801DA1D8 */
 void Menu_DrawExperienceLine(u16 x, u16 y, u8 char_id, u8 level, u32 exp);
 void func_801D2B64(void);

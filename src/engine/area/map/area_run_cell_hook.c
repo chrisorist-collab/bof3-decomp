@@ -31,7 +31,7 @@ MATCH s8 Area_RunCellHook(s32 entry_x, s32 entry_y) {
             case AREA_ID_EMITAI_HOUSE:
                 return func_801F2DB4(entry_x, entry_y);
             case AREA_ID_BLACK_SHIP_EARLY:
-                return func_801F5208(entry_x, entry_y);
+                return Area_BlackShipStepTrigger(entry_x, entry_y);
             case AREA_ID_FACTORY_BLOCK_ROOM:
                 return func_801F42F4(entry_x, entry_y);
             case AREA_ID_DRAGNIER_SURFACE:
@@ -47,7 +47,7 @@ MATCH s8 Area_RunCellHook(s32 entry_x, s32 entry_y) {
             case AREA_ID_MYRIA_STATION_PLANT_ROOM:
                 return func_801F3CF0(entry_x, entry_y);
             case AREA_ID_EDEN_TEEPO_FIGHT:
-                return func_801F4CC4(entry_x, entry_y);
+                return Area_TeepoStepHook(entry_x, entry_y);
             case AREA_ID_MYRIA_STATION_MYRIA_ROOM:
                 return func_801F4FA4(entry_x, entry_y);
             case AREA_ID_FAIRY_VILLAGE_DOLPHIN:
@@ -77,7 +77,7 @@ MATCH s8 Area_RunCellHook(s32 entry_x, s32 entry_y) {
             case 0xC0:
                 return func_801F3118(entry_x, entry_y);
             case AREA_ID_DESERT_ENTRANCE_CAMP:
-                return func_801F315C(entry_x, entry_y);
+                return Area_CheckDesertCampBoundary(entry_x, entry_y);
             case AREA_ID_MYRIA_STATION_CHIMERA:
                 return func_801F41F4(entry_x, entry_y);
             default:

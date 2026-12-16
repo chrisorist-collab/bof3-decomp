@@ -100,12 +100,12 @@ MATCH void Menu_DrawCardPanel(s32 x, s32 y, u8 flags, u8 row, u8 active) {
                     GFX_COLOR_NEUTRAL);
     WinDrawCueText((x + 42), (y + 7), active == 0 ? 0x1B : 0x1C);
     color    = -((flags & 0x1) == 0) & 0x7;
-    resource = UI_MessageGetText(0x85);
+    resource = UI_MessageGetText(GAME_TEXT_MEMORY_CARD);
     col      = x + 6;
     UI_TextDraw(col, (y + 25), color, TEXT_LENGTH_MAX, resource);
     UI_TextDrawASCII((x + 94), (y + 25), color, g_SaveCardPortLabelFirst);
     color = -((flags & 0x2) == 0) & 0x7;
-    UI_TextDraw(col, (y + 41), color, TEXT_LENGTH_MAX, UI_MessageGetText(0x85));
+    UI_TextDraw(col, (y + 41), color, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_MEMORY_CARD));
     UI_TextDrawASCII((x + 94), (y + 41), color, g_SaveCardPortLabelSecond);
     UI_CursorDraw((x + 8) & HALF_MASK, (((row & BYTE_MASK) * 0x10) + y + 0x1C) & HALF_MASK, 0);
 }

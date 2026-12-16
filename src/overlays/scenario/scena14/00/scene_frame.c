@@ -591,7 +591,7 @@ MATCH void Scene_ShakeCameraY(u8 amount) {
 }
 
 /* func_801F8850 */
-MATCH static void Scene_BeginManmoFight(void) {
+MATCH void Scene_BeginManmoFight(void) {
     u8* flags;
 
     flags = &g_Game.members[1].active_flags;

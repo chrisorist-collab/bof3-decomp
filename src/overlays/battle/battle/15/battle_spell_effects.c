@@ -717,7 +717,7 @@ MATCH void Battle_CastMyollnir(void) {
 
 /* func_8009FFB4 */
 MATCH void Battle_FullRestore(void) {
-    Battle_CureStatus(g_Battle.target, 0xBFC);
+    Battle_CureStatus(g_Battle.target, STATUS_AILMENT_MASK);
     Battle_HealFullHP();
 }
 

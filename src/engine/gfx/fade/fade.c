@@ -302,16 +302,6 @@ MATCH void GFX_FadeToBlackSlowest(void) {
 
 /* Spins the shared tint step on the g_AreaCameraAngle.vz rotation cell until the step reports completion, then clears the six tint bytes and releases the thread. */
 /* Sets the background clear color on both double-buffered DRAWENVs. */
-#define GFX_SET_DRAW_RGB0(value)           \
-    do {                                   \
-        g_GfxBuffers[1].draw.b0 = (value); \
-        g_GfxBuffers[1].draw.g0 = (value); \
-        g_GfxBuffers[1].draw.r0 = (value); \
-        g_GfxBuffers[0].draw.b0 = (value); \
-        g_GfxBuffers[0].draw.g0 = (value); \
-        g_GfxBuffers[0].draw.r0 = (value); \
-    } while (0)
-
 /* func_8014F460 */
 MATCH void GFX_SpinToBlack(void) {
     s32  flag;

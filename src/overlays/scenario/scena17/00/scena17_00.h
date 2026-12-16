@@ -5,7 +5,6 @@
 
 #include "overlays/scenario/scenario.h"
 
-void func_801D0EA0(void);
 FAKE_ALIAS_DECL(s8 D_80146873);
 /* D_801F973C */
 extern Callback g_SceneEndingStartHandlers[];

@@ -1,8 +1,5 @@
 #include "area086_13.h"
 
-void func_801FD734(void);
-void func_801FD814(void);
-
 u8 D_801F3664[1040] ALIGNED(4) = {
     0x08, 0x09, 0x0A, 0x00, 0x00, 0xFE, 0x40, 0xFE, 0x80, 0xFE, 0x40, 0xFE, 0x04, 0x04, 0xFC, 0xFC, 0x00, 0x00, 0x04,
     0x01, 0x04, 0x01, 0x00, 0x00, 0x00, 0x14, 0x14, 0x29, 0x29, 0x3A, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x00,
@@ -106,7 +103,8 @@ u8  g_AreaFreighterSetupChain[12] ALIGNED(4) = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x
 /* D_801F3C9C */
 u8* g_AreaFreighterSetupLists[1]             = {(u8*)g_AreaFreighterSetupChain};
 /* D_801F3CA0 */
-Callback g_AreaFreighterAreaScripts[2] ALIGNED(4) = {(Callback)func_801FD734, (Callback)func_801FD814};
+Callback g_AreaFreighterAreaScripts[2] ALIGNED(4) = {(Callback)Scene_SelectPickupScript,
+                                                     (Callback)Scene_SpawnPartsWindows};
 /* D_801F3CA8 */
 AreaLoad g_AreaLoad                               = {
     (u8*)D_801F36C0 + 0x208,

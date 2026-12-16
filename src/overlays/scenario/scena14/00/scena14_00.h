@@ -30,7 +30,6 @@ extern u16 g_EdenReplyMessages[];
 extern u8  g_SceneActorSlot;
 
 void func_801F4400(void);
-void func_801F4508(void);
 void func_801F4584(void);
 void func_801F4674(void);
 void func_801F4764(void);

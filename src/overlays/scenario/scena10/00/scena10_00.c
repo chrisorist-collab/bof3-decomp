@@ -2401,7 +2401,7 @@ MATCH void Scene_PickUpItem(Actor* actor) {
 }
 
 /* func_801FD734 */
-MATCH static void Scene_SelectPickupScript(void) {
+MATCH void Scene_SelectPickupScript(void) {
     u8 i;
 
     i = 0;
@@ -2421,7 +2421,7 @@ MATCH static void Scene_SelectPickupScript(void) {
 }
 
 /* func_801FD814 */
-MATCH static void Scene_SpawnPartsWindows(void) {
+MATCH void Scene_SpawnPartsWindows(void) {
     u8 saved_slot;
 
     saved_slot                    = SELF(Actor)->param.actor_slot;

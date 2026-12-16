@@ -46,7 +46,7 @@ MATCH void Menu_LoadGameScanCards(void) {
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
-    UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0xA8));
+    UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_CHECKING_CARD));
     g_SaveCardPort = 0;
     SAVE_AccessFile(0, 0, 0, 0, 0);
     port           = 1;
@@ -201,7 +201,7 @@ MATCH void Menu_LoadGameChooseSlot(void) {
 
     Menu_DrawClutStrip(g_SaveData.window_clut);
     MENU_DRAW_HEADER();
-    UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0xAC));
+    UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_LOAD_WHICH_FILE));
     SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 1U);
     pressed   = INPUT_REPEATED(g_PadStates[0].pressed, (PADLup | PADLdown));
     prev_slot = g_SaveSlotFirst;
@@ -363,7 +363,8 @@ MATCH void Menu_LoadGameReportStatus(void) {
             g_LoadGamePromptMessage = 0x10;
             break;
     }
-    UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(g_LoadGamePromptMessage + 0xA6));
+    UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                UI_MessageGetText(g_LoadGamePromptMessage + GAME_TEXT_NEW_GAME));
     /* The retail code reaches the countdown byte through its address. */
     if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) != 0 ||
         (g_MenuStartReturnStep == 0xF && --*(timer = &g_MenuSelectValue) == 0)) {
@@ -389,7 +390,8 @@ MATCH void Menu_LoadGameShowMessage(void) {
             SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
             break;
     }
-    UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(g_LoadGamePromptMessage + 0xA6));
+    UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
+                UI_MessageGetText(g_LoadGamePromptMessage + GAME_TEXT_NEW_GAME));
     g_MenuStartTimer -= 1;
     if (g_MenuStartTimer == 0) {
         g_MenuCampStep = g_MenuStartReturnStep;
@@ -466,7 +468,7 @@ MATCH void SAVE_RunLoadRestore(void) {
         Menu_DrawClutStrip(g_SaveData.window_clut);
         MENU_DRAW_HEADER();
         SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
-        UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0xB1));
+        UI_TextDraw(28, 21, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_LOAD_COMPLETE));
     }
 }
 

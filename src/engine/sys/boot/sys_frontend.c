@@ -52,17 +52,12 @@ MATCH void SYS_StartFrontend(void) {
     UI_PanelResetTasks();
     GFX_PaletteResetFades();
     GFX_PaletteFreeAllSlots();
-    g_AreaDrawFlags         = AREA_DRAW_ALL_FLAGS;
-    g_AreaDrawMode          = GFX_LAYER_FIELD_SCENE;
-    g_Scripts               = AREA_SCRIPT_TABLE;
-    g_SceneActorDefs        = MEM_PTR(AreaActorDefs, SCENE_TABLE_BASE)->records;
+    g_AreaDrawFlags  = AREA_DRAW_ALL_FLAGS;
+    g_AreaDrawMode   = GFX_LAYER_FIELD_SCENE;
+    g_Scripts        = AREA_SCRIPT_TABLE;
+    g_SceneActorDefs = MEM_PTR(AreaActorDefs, SCENE_TABLE_BASE)->records;
     /* The frame that shows first is cleared first, then the other; each triple keeps the retail field order. */
-    g_GfxBuffers[1].draw.b0 = 0;
-    g_GfxBuffers[1].draw.g0 = 0;
-    g_GfxBuffers[1].draw.r0 = 0;
-    g_GfxBuffers[0].draw.b0 = 0;
-    g_GfxBuffers[0].draw.g0 = 0;
-    g_GfxBuffers[0].draw.r0 = 0;
+    GFX_SET_DRAW_RGB0(0);
     GFX_PaletteReset();
     g_GfxPalettePending += 1;
     SYS_ThreadRegister(1, SYS_EnterFrontend);

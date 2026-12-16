@@ -64,3 +64,5 @@ g_SteelShoreContestPoseScripts = { addr = 0x801F5890, type = "u8", size = 0x10, 
 g_AreaContestPressTimings = { addr = 0x801F58A0, type = "u8", size = 0x1E, source = "15-frame timing beat rows for Contest partner button presses." }
 g_Area075Contest = { addr = 0x801F58C0, type = "Area075ContestState", size = 0x14, source = "Rope-pull contest state block (0x801F58C0..0x801F58D3) indexed from pose (+0x03) in Area_DealPhase and from slots (+0x0E) in Area_ContestPartnerPress." }
 g_Area075PlayerGauge = { addr = 0x801F58CA, type = "u16", size = 0x2, alias = true, source = "Alias of g_Area075Contest.f.player_dist (+0x0A) so Area_DealPhase hoists its load ahead of the stack frame without folding it onto the +0x03 base register." }
+Scene_SelectPickupScript = { addr = 0x801FD734, type = "func", alias = true, source = "Cross-overlay callback in emi/scenario/scena10/00." }
+Scene_SpawnPartsWindows = { addr = 0x801FD814, type = "func", alias = true, source = "Cross-overlay callback in emi/scenario/scena10/00." }

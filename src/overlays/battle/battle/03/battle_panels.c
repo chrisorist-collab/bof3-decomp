@@ -72,7 +72,7 @@ MATCH void Battle_DrawPartyPanel(s16 x, s16 y) {
         if (g_Game.members[i].chr.status & STATUS_KO) {
             clut = 2;
         } else {
-            clut = (g_Game.members[i].chr.status & 0xBFC) != 0;
+            clut = (g_Game.members[i].chr.status & STATUS_AILMENT_MASK) != 0;
         }
         UI_TextDrawString((s16)(x + 6), (s16)(y + 5), clut, CHARACTER_NAME_LENGTH, g_Game.members[i].chr.name);
         Battle_DrawStatLabel((u16)(x + 0x3A), (u16)(y + 6), 1);
@@ -332,7 +332,7 @@ MATCH void Battle_DrawMemberPanel(s16 x, s16 y, u8 index) {
     if (g_Game.members[index].chr.status & STATUS_KO) {
         mode = 2;
     } else {
-        mode = (g_Game.members[index].chr.status & 0xBFC) != 0;
+        mode = (g_Game.members[index].chr.status & STATUS_AILMENT_MASK) != 0;
     }
     UI_TextDrawString((s16)(x + 4), (s16)(y + 2), mode, CHARACTER_NAME_LENGTH, g_Game.members[index].chr.name);
     if (g_Game.members[index].chr.status & STATUS_KO) {

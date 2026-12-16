@@ -951,7 +951,7 @@ MATCH static u8 Area_BlackShipCellTrigger(u8 x, u8 y) {
 }
 
 /* func_801F5208 */
-MATCH static s32 Area_BlackShipStepTrigger(s32 x, s32 y) {
+MATCH s32 Area_BlackShipStepTrigger(s32 x, s32 y) {
     u8 state;
 
     state = g_GameCellType;

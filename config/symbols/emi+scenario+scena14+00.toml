@@ -1,4 +1,5 @@
 ["emi/scenario/scena14/00"]
+Area_SpawnOneAnimated = { addr = 0x801F4508, type = "func", alias = true, source = "Cross-overlay call into emi/world03/area141/13." }
 g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
 jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x68, source = "Scene_RunDesertGuide checks 26 entries at 0x801F7BAC before the indexed jump." }
 jtbl_801F6C6C = { addr = 0x801F6C6C, type = "Callback", size = 0x94, source = "Scene_RunManmoFight checks 37 entries at 0x801F7FC8 before the indexed jump." }

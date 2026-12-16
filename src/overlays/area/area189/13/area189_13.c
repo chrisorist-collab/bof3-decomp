@@ -922,7 +922,7 @@ MATCH static void Area_DesertMapStepArrive(void) {
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
         if (SYS_TestFlag(g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH], 4) == 0 &&
             (u32)((COORD_INT(SELF(Actor)->pos.x) >> 8) - 0x16) < 2 && (COORD_INT(SELF(Actor)->pos.y) >> 8) < 0x11) {
-            func_801F8850();
+            Scene_BeginManmoFight();
         } else if (Area_TestStepHooks(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) == 0) {
             if ((COORD_INT(SELF(Actor)->pos.x) >> 8) < 10) {
                 COORD_INT(SELF(Actor)->pos.x) += 0x100;

@@ -44,7 +44,7 @@ MATCH void Battle_SelectAbility(void) {
     if ((status & STATUS_SILENCED) != 0 &&
         (g_AbilityTraits[LOHU(g_Battle.action_id)].mask & (ABILITY_SILENCEABLE << 8))) {
         Battle_OpenPanel();
-        Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(0x37));
+        Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(BATTLE_TEXT_CANT_USE_MAGIC));
         g_Battle.phase.step     = 0;
         g_Battle.phase.sub_step = 0;
         return;
@@ -62,7 +62,7 @@ MATCH void Battle_SelectAbility(void) {
     }
     if (ap < g_Battle.ap_cost) {
         Battle_OpenPanel();
-        Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(0x36));
+        Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(BATTLE_TEXT_NOT_ENOUGH_AP));
         g_Battle.phase.step     = 0;
         g_Battle.phase.sub_step = 0;
         return;

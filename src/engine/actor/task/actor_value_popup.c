@@ -174,11 +174,11 @@ MATCH void Actor_ResumePartyFromLift(void) {
         } else if (LOHU(g_GameArea.area_id) == AREA_ID_HIDDEN_FACTORY_ENTRANCE) {
             func_801F41D8();
         } else if (LOHU(g_GameArea.area_id) == AREA_ID_HIDDEN_FACTORY_ROOMS) {
-            func_801F4CD0();
+            Area_FactoryTriggerWalkSync();
         } else if (LOHU(g_GameArea.area_id) == AREA_ID_MYRIA_STATION_HEAL) {
             func_801F3628();
         } else if (LOHU(g_GameArea.area_id) == AREA_ID_MYRIA_STATION_PLANT_ROOM) {
-            func_801F3868();
+            Area_TriggerWalkSync();
         }
         if ((s16)g_Game.party_size > 0) {
             i      = 0;

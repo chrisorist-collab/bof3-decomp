@@ -11,7 +11,7 @@ static void Battle_DispatchEntrance(void);
 static void Battle_Reset(void);
 
 /* func_801D1014 */
-MATCH static void Battle_Update(void) {
+MATCH void Battle_Update(void) {
     s32 status = g_Battle.flags;
 
     if (!(status & BATTLE_STATE_WINDOW_BUSY) &&

@@ -45,6 +45,11 @@
  * immediate (andi) in Battle_ReloadPartySprites's schedule. */
 #define STATUS_CURE_MASK                ((u16) ~(STATUS_KO | STATUS_POISONED | STATUS_CONFUSED))
 
+/* Curable ailment bits tested by status panels and full-ailment cures (excludes KO and low-HP). */
+#define STATUS_AILMENT_MASK                                                                                          \
+    ((u16)(STATUS_PARALYZED | STATUS_BLIND | STATUS_SILENCED | STATUS_CONFUSED | STATUS_SLEEPING | STATUS_POISONED | \
+           STATUS_PETRIFIED | STATUS_UNK_9 | STATUS_EGG))
+
 /* Equipment bits: the characters that may use a weapon or armor record (Item.equipability). */
 typedef enum EquipCharacterFlags {
     EQUIP_RYU   = 1 << 0,
@@ -150,6 +155,7 @@ typedef enum StatusFlags {
     STATUS_SLEEPING  = 1 << 6,
     STATUS_POISONED  = 1 << 7,
     STATUS_PETRIFIED = 1 << 8,
+    STATUS_UNK_9     = 1 << 9,
     STATUS_EGG       = 1 << 11,
     STATUS_LOW_HP    = 1 << 13,
     STATUS_KO        = 1 << 14,

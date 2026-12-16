@@ -1,4 +1,5 @@
 #include "engine/game/00/game_00.h"
+#include "battle/functions.h"
 #include "hooks/overlay.h"
 #include "match/scene.h"
 
@@ -47,7 +48,7 @@ u8 s_DirectionJitters[DIRECTION_JITTER_COUNT] = {0xFF, 0x00, 0x01, 0x00};
 /* D_801C7B54 */
 Callback g_GameBattleStepHandlers[GAME_BATTLE_STEP_COUNT] = {Game_BattleTurnToEncounter, Game_BattleLoadPartySprites,
                                         Game_BattleWalkToEncounter, Game_BattleLoadArchive,
-                                        Game_BattleBeginEntrance,   func_801D1014,
+                                        Game_BattleBeginEntrance,   Battle_Update,
                                         Game_ScrollToParty,         Game_ReturnFromBattle};
 
 /* D_801C7B74 */

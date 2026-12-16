@@ -12,8 +12,9 @@ MATCH void Battle_ChooseEquipAction(void) {
     u8* choice;
     u8  mode;
 
-    option                                                       = &g_UIPanelTasks[21].v.selection.cursor;
-    g_BattleMessages[(g_BattleMessageWriteIndex - 1) & 0xF].text = UI_MessageGetText(*option == 0 ? 0x2F : 0x31);
+    option = &g_UIPanelTasks[21].v.selection.cursor;
+    g_BattleMessages[(g_BattleMessageWriteIndex - 1) & 0xF].text =
+        UI_MessageGetText(*option == 0 ? BATTLE_TEXT_USE_EQUIPPED_ITEM : BATTLE_TEXT_CHANGE_EQUIP_ITEMS);
     if (g_UIPanelTasks[21].state == 0) {
         g_UIPanelTasks[19].active = 1;
         g_UIPanelTasks[19].pos.vx = g_UIPanelTasks[21].pos.vx + *option * 48;
@@ -77,10 +78,11 @@ MATCH void Battle_SelectEquipSlot(void) {
     } else {
         D_801485DC = 0;
     }
-    g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].text = UI_MessageGetText(D_8014862E == 0 ? 0x30 : 0x32);
-    input                                                          = &g_PadStates[0].pressed;
-    trigger                                                        = INPUT_REPEATED(*input, (PADLup | PADLdown));
-    held                                                           = *input;
+    g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].text =
+        UI_MessageGetText(D_8014862E == 0 ? BATTLE_TEXT_CHOOSE_ITEM_EQUIP : BATTLE_TEXT_CHOOSE_ITEM_CHANGE);
+    input   = &g_PadStates[0].pressed;
+    trigger = INPUT_REPEATED(*input, (PADLup | PADLdown));
+    held    = *input;
     if ((held & g_InputMasks[BATTLE_INPUT_CANCEL]) != 0u) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         g_BattlePanelMode                = 1;
@@ -249,8 +251,8 @@ MATCH void Battle_SelectEquipItem(void) {
     } else {
         g_UIPanelTasks[19].active = 0;
     }
-    g_BattleMessages[((g_BattleMessageWriteIndex - 1) & BATTLE_RING_SLOT_MASK)].text =
-        UI_MessageGetText(g_UIPanelTasks[21].v.selection.cursor == 0 ? 0x30 : 0x32);
+    g_BattleMessages[((g_BattleMessageWriteIndex - 1) & BATTLE_RING_SLOT_MASK)].text = UI_MessageGetText(
+        g_UIPanelTasks[21].v.selection.cursor == 0 ? BATTLE_TEXT_CHOOSE_ITEM_EQUIP : BATTLE_TEXT_CHOOSE_ITEM_CHANGE);
     pad_state = &g_PadStates[0].pressed;
     repeated  = INPUT_REPEATED(*pad_state, (PADLup | PADLdown));
     pressed   = *pad_state;
@@ -435,10 +437,7 @@ MATCH static void Battle_ConfirmEquipItem(void) {
     g_Battle.command_count += 1u;
     g_BattleMessages[((g_BattleMessageWriteIndex - 1) & 0xF)].record_type = 1u;
     Battle_ClearMenuPanels();
-    g_Battle.phase.step     = 1;
-    g_Battle.phase.sub_step = 0;
-    g_Battle.ui_step        = 0;
-    g_Battle.ui_mode        = 0;
+    Battle_ResetCommandPhase();
 }
 
 /* func_8009A518 */

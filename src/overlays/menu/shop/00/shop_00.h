@@ -829,7 +829,6 @@ void Shop_SkillInkCountPanelSlideLeft(void);
 s8   SAVE_AccessFile(u8 port, char* name, s32 mode, s32 size, s32 offset);
 /* func_801EF200 */
 s32  SAVE_FormatCard(void);
-s32  func_801EF27C(s32 block_entry, s32 type, u8* title);
 
 /* func_80164EF8 */
 void Char_PreviewEquipStats(s32 index, u8* patch, u8* flags, u16* values);

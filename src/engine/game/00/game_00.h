@@ -36,6 +36,8 @@
 /* Non-const view preserves GCC 2.7.2 codegen under MATCHING=1 without shadowing HOOK_TABLE_BASE. */
 #ifndef g_AreaLoads
   #define g_AreaLoads ((void**)g_AreaLoads)
+s32 func_801F4FA4(s32 x, s32 y);
+
 #endif
 #define g_RouteSpeedScale ((u8*)g_RouteSpeedScale)
 
@@ -668,10 +670,8 @@ s32   func_801D0C18(void);
 void  func_801D0C98(void);
 void  func_801D0D38(void);
 void  func_801D0DA4(void);
-void  func_801D0EA0(void);
 void  func_801D0EAC(void);
 void  func_801D0EF8(void);
-void  func_801D1014(void);
 void  func_801D1068(void);
 void  func_801D10A4(void);
 void  func_801D13DC(void);
@@ -680,7 +680,6 @@ void  Menu_DispatchStep(void);
 void  func_801D1B10(void);
 void  func_801D20C8(void);
 void  func_801D2170(void);
-s32   func_801D25D8(void);
 /* func_801D2978 */
 void  Fishing_ActorUpdate(void);
 void  func_801D2BF0(void);
@@ -823,7 +822,6 @@ void  func_801F30C8(void);
 void  func_801F30EC(void);
 s32   func_801F3118(s32 entry_x, s32 entry_y);
 void  func_801F3120(void);
-bool  func_801F315C(s32 entry_x, s32 entry_y);
 void  func_801F3180(void);
 void  func_801F3194(void);
 void  func_801F3198(void);
@@ -884,7 +882,6 @@ void  func_801F37B0(void);
 void  func_801F37D0(void);
 void  func_801F37E4(void);
 void  func_801F37EC(void);
-s32   func_801F3868(void);
 void  func_801F389C(void);
 void  func_801F38D8(void);
 void  func_801F38DC(void);
@@ -988,8 +985,6 @@ void  func_801F4B60(void);
 void  func_801F4B80(void);
 void  func_801F4BC0(void);
 s32   func_801F4C28(void);
-s32   func_801F4CC4(s32 entry_x, s32 entry_y);
-s32   func_801F4CD0(void);
 void  func_801F4CD8(void);
 void  func_801F4CDC(void);
 void  func_801F4D14(void);
@@ -998,11 +993,9 @@ s32   func_801F4DF8(void);
 void  func_801F4F00(void);
 void  func_801F4F60(void);
 void  func_801F4F9C(void);
-s32   func_801F4FA4(s32 entry_x, s32 entry_y);
 void  func_801F502C(void);
 void  func_801F50F0(void);
 void  func_801F5130(void);
-s32   func_801F5208(s32 entry_x, s32 entry_y);
 void  func_801F529C(void);
 void  func_801F52C8(void);
 void  func_801F532C(void);
@@ -1179,5 +1172,7 @@ extern Callback         g_Scenario19DispatchHandlers[];
         return;                                                     \
     }                                                               \
     (on_other)()
+
+s32 func_801F4FA4(s32 x, s32 y);
 
 #endif

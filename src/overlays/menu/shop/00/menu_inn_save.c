@@ -726,7 +726,7 @@ MATCH void Menu_SaveReportResult(void) {
         case SAVE_WRITE_STATUS_CREATED:
             MENU_DRAW_HEADER();
             panel_timer = 11;
-            UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x96));
+            UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_FILE_CREATED));
             SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
             g_SaveSlotsExitFlag = 1;
             g_SaveCompleted     = 1;
@@ -734,7 +734,7 @@ MATCH void Menu_SaveReportResult(void) {
         case 11:
             MENU_DRAW_HEADER();
             panel_timer = 8;
-            UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0x8BU));
+            UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_CARD_FULL));
             SAVE_DrawSlots(SAVE_SLOTS_X, SAVE_SLOTS_Y, 0U);
             break;
         default:
@@ -743,7 +743,7 @@ MATCH void Menu_SaveReportResult(void) {
     }
     if (resource != 0) {
         MENU_DRAW_HEADER();
-        UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(resource + 0x85));
+        UI_TextDraw(28, 22, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(resource + GAME_TEXT_MEMORY_CARD));
     }
     if ((g_PadStates[0].pressed != 0) ||
         (((g_SaveCardStatus == SAVE_WRITE_STATUS_CREATED) || (g_SaveCardStatus == SAVE_WRITE_STATUS_SAVED)) &&

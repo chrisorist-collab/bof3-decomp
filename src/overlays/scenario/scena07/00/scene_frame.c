@@ -70,7 +70,7 @@ MATCH void Scene_InitAreaTint(void) {
 
 /* func_801F6FB0 */
 MATCH void Scene_FadeAreaTint(void) {
-    func_801F3C3C(SELF(Actor)->vel.y);
+    Area_AngelTowerGarrFightFadePalette(SELF(Actor)->vel.y);
     SELF(Actor)->vel.y += (g_FrameCount & 0xF) == 0;
     if (SELF(Actor)->vel.y == 0) {
         Actor_Clear();

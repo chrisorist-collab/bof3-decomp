@@ -1240,9 +1240,9 @@ static inline void Battle_SeedQueuedSlotPanel(u8 unk14, u8 unk08) {
 }
 
 /* Add the queued text message and advance the battle UI state. The member declares temp. */
-#define BATTLE_SHOW_COMMAND_MESSAGE() \
-    temp = UI_MessageGetText(0x4000); \
-    Battle_AddMessage(2, 0xFF, temp); \
+#define BATTLE_SHOW_COMMAND_MESSAGE()          \
+    temp = UI_MessageGetText(GAME_TEXT_BLANK); \
+    Battle_AddMessage(2, 0xFF, temp);          \
     g_Battle.ui_mode += 1;
 
 /* Checks cancel/confirm inputs for a target selector and advances g_Battle.field on press. */

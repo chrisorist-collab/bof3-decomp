@@ -864,7 +864,7 @@ MATCH void Scene_EnterSaveMenu(void) {
 /* func_801F9654 */
 MATCH void Scene_UpdateSaveMenu(void) {
     UI_PanelUpdateTasks();
-    func_801D0EA0();
+    Menu_DispatchScreen();
 }
 
 /* func_801F967C */

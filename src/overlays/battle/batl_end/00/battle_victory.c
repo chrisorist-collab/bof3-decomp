@@ -26,7 +26,7 @@ MATCH static void Battle_VictoryExpSplit(void) {
         *pool = 0;
     }
     TEXT_Format(g_TextVariables, g_BattleRewardFormat, g_Battle.outcome.reward_exp);
-    g_BattleEventSlots[0].payload = UI_MessageGetText(5);
+    g_BattleEventSlots[0].payload = UI_MessageGetText(BATTLE_TEXT_GAIN_EXP);
     EMI_ArchiveLoadFamily(g_SaveData.emi_loaded_character_index & EMI_LOADED_INDEX_MASK, EMI_FAMILY_PL);
     g_Battle.ui_mode += 1;
 }
@@ -157,7 +157,7 @@ MATCH static void Battle_OpenLevelUpPanel(void) {
     g_Battle.level_shown = g_SaveData.characters[g_Battle.cursor.gene.column].level +
                            Battle_GetLevelUpGain(g_Battle.cursor.gene.column, 0);
     TEXT_Format(g_TextVariables[1], g_BattleRewardFormat, g_Battle.level_shown);
-    g_BattleEventSlots[0].payload = UI_MessageGetText(7);
+    g_BattleEventSlots[0].payload = UI_MessageGetText(BATTLE_TEXT_REWARD_VALUE);
     for (i = 1; i < 7; i++) {
         if (Battle_GetLevelUpGain(g_Battle.cursor.gene.column, (u8)i) != 0) {
             height += 0x10;
@@ -215,7 +215,7 @@ MATCH static void Battle_EndVictoryScreen(void) {
     g_UIPanelTasks[1].mode  = 5;
     g_UIPanelTasks[1].state = 0;
     TEXT_Format(g_TextVariables, g_BattleRewardFormat, g_Battle.outcome.reward_zenny);
-    g_BattleEventSlots[0].payload = UI_MessageGetText(6);
+    g_BattleEventSlots[0].payload = UI_MessageGetText(BATTLE_TEXT_FOUND_ITEM);
     if ((u32)g_Battle.outcome.reward_zenny < 30) {
         g_Battle.step_counter = 1;
     } else {

@@ -73,7 +73,7 @@ MATCH void Menu_CampChoiceScanCards(void) {
     u8   next_state;
 
     Menu_DrawBackdrop();
-    UI_TextDraw(70, 190, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(0xA8));
+    UI_TextDraw(70, 190, UI_TEXT_NORMAL, TEXT_LENGTH_MAX, UI_MessageGetText(GAME_TEXT_CHECKING_CARD));
     flag_word = (u16*)&g_UIMessageState.flags;
     *flag_word |= 2;
     packed = Menu_ScanSaveCards();

@@ -1,4 +1,5 @@
 ["emi/scenario/scena13/00"]
+Area_DragnierDimPalettes = { addr = 0x801F3E60, type = "func", alias = true, source = "Cross-overlay call into emi/world03/area143/13." }
 g_SceneOverlayHeader = { addr = 0x801F6C00, type = "u32", size = 0x4, source = "the overlay prologue every overlay starts with, as the menu and commu images" }
 jtbl_801F6C04 = { addr = 0x801F6C04, type = "Callback", size = 0x18, source = "Scene_RunKombinatArrival checks 6 entries at 0x801F84C4 before the indexed jump." }
 jtbl_801F6C1C = { addr = 0x801F6C1C, type = "Callback", size = 0x30, source = "Scene_RunKombinatCamp checks 12 entries at 0x801F874C before the indexed jump." }

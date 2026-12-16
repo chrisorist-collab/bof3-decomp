@@ -641,7 +641,7 @@ MATCH void Scene_RunTeepoFight(void) {
             Game_ClearScriptActive();
             SYS_SetFlag(g_SceneFlags, 0x17);
             Scene_SetupParty(3);
-            func_801F4508();
+            Area_SpawnOneAnimated();
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
             break;

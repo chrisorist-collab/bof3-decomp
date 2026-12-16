@@ -35,7 +35,7 @@ static inline void Master_RequestMasterMessage(u8* state, s32 offset) {
 /* Sisyou step table: the seven step handlers Master_Start, Master_UpdateGreeting, Master_UpdateOffer, Master_UpdateEnroll, Master_UpdateQuit, Master_UpdateLesson and Menu_ApplyMasterMode, indexed by the step byte g_MenuMasterStep. */
 
 /* func_801D25D8 */
-MATCH static void Menu_UpdateMaster(void) {
+MATCH void Menu_UpdateMaster(void) {
     SYS_DISPATCH_BYTE(g_MasterMenuStepHandlers, g_MenuMasterStep);
 }
 

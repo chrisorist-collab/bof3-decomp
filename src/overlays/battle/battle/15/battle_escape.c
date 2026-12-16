@@ -198,7 +198,7 @@ MATCH static void Battle_FailEscape(void) {
             i++;
         }
         Battle_OpenPanel();
-        Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(0xF));
+        Battle_QueueEvent(2, 0, 0, 45, UI_MessageGetText(BATTLE_TEXT_CANT_ESCAPE));
         g_BattleMode    = BATTLE_MODE_TURNS;
         g_BattleStep    = 0;
         g_BattleSubStep = 0;
@@ -229,7 +229,7 @@ MATCH static void Battle_SucceedEscape(void) {
         } while ((count & BYTE_MASK) < 8U);
         Battle_ClearEnemyBattlers();
         Battle_OpenPanel();
-        Battle_QueueEvent(2u, 0u, 0u, 45u, UI_MessageGetText(0x10));
+        Battle_QueueEvent(2u, 0u, 0u, 45u, UI_MessageGetText(BATTLE_TEXT_ESCAPED));
         cell = &g_Battle.ui_mode;
         cell[0] += 1;
     }
