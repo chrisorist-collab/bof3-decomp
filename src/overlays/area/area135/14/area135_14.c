@@ -372,8 +372,8 @@ MATCH static void Area_BlackShipPanelDrawPiece(s32 texture, s32 cell) {
            g_BlackShipEarlyPanelPieceRects[(u8)cell].y + g_BlackShipEarlyPanelPieceRects[(u8)cell].h,
            g_BlackShipEarlyPanelPieceRects[(u8)cell].x + g_BlackShipEarlyPanelPieceRects[(u8)cell].w,
            g_BlackShipEarlyPanelPieceRects[(u8)cell].y + g_BlackShipEarlyPanelPieceRects[(u8)cell].h);
-    setUVWH(prim, D_801F6248[(u8)texture][0], D_801F6248[(u8)texture][1], D_801F6248[(u8)texture][2],
-            D_801F6248[(u8)texture][3]);
+    setUVWH(prim, g_BlackShipEarlyPanelPieceUVs[(u8)texture][0], g_BlackShipEarlyPanelPieceUVs[(u8)texture][1],
+            g_BlackShipEarlyPanelPieceUVs[(u8)texture][2], g_BlackShipEarlyPanelPieceUVs[(u8)texture][3]);
     PSX_SET_NEUTRAL_RGB(prim);
     prim->clut  = GetClut(0, 0x1E8);
     prim->tpage = GetTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, 0x240, 0x100);
@@ -580,13 +580,13 @@ MATCH void Area_BlackShipTakeExit(void) {
 
     index = g_ScriptState->script_index - 6;
     if (g_GameCellType == 4) {
-        entry_x = g_BlackShipEarlyEntryCells[(u8)index * 2];
-        entry_y = D_801F6AAD[(u8)index * 2];
+        entry_x = g_BlackShipEarlyEntryCells[(u8)index].x;
+        entry_y = g_BlackShipEarlyEntryCells[(u8)index].y;
         Game_RequestAreaChange(AREA_ID_BLACK_SHIP_EARLY, TO_COORD(entry_x), TO_COORD(entry_y),
                                AREA_ENTRY_MAP_LOADING | FACING_UP);
     } else {
-        entry_x = D_801F6AB4[(u8)index * 2];
-        entry_y = D_801F6AB5[(u8)index * 2];
+        entry_x = g_BlackShipEarlyAltEntryCells[(u8)index].x;
+        entry_y = g_BlackShipEarlyAltEntryCells[(u8)index].y;
         Game_RequestAreaChange(AREA_ID_BLACK_SHIP_EARLY, TO_COORD(entry_x), TO_COORD(entry_y),
                                AREA_ENTRY_MAP_LOADING | FACING_UP);
     }
@@ -603,15 +603,19 @@ MATCH void Area_BlackShipRouteFromMarker(void) {
 
     work = &g_PartyActors[3];
     for (index = 0; index < 16; index++) {
-        if (COORD_INT(work->pos.x) == D_801F6ABC[index].x && COORD_INT(work->pos.y) == D_801F6ABC[index].y) {
-            if (D_801F6ABC[index].target_x != GAME_NONE && D_801F6ABC[index].target_y != GAME_NONE) {
-                x = TO_COORD(D_801F6ABC[index].target_x) | (D_801F6ABC[index].x_half ? COORD_HALF : 0);
-                y = TO_COORD(D_801F6ABC[index].target_y) | (D_801F6ABC[index].y_half ? COORD_HALF : 0);
+        if (COORD_INT(work->pos.x) == g_BlackShipEarlyCameraPans[index].x &&
+            COORD_INT(work->pos.y) == g_BlackShipEarlyCameraPans[index].y) {
+            if (g_BlackShipEarlyCameraPans[index].target_x != GAME_NONE &&
+                g_BlackShipEarlyCameraPans[index].target_y != GAME_NONE) {
+                x = TO_COORD(g_BlackShipEarlyCameraPans[index].target_x) |
+                    (g_BlackShipEarlyCameraPans[index].x_half ? COORD_HALF : 0);
+                y = TO_COORD(g_BlackShipEarlyCameraPans[index].target_y) |
+                    (g_BlackShipEarlyCameraPans[index].y_half ? COORD_HALF : 0);
                 SELF(Actor)->active_flags &= ~ACTOR_FLAG_SEMI_TRANSPARENT;
                 SELF(Actor)->header.step = 0;
                 Area_StartActorWalkTo(x, y, 16, g_ScriptState);
                 g_ScriptState->steps   = 1;
-                SELF(Actor)->direction = D_801F6ABC[index].direction;
+                SELF(Actor)->direction = g_BlackShipEarlyCameraPans[index].direction;
                 if (SELF(u8) == (u8*)&g_Game) {
                     g_AreaCamera.scroll_x.fixed = x;
                     g_AreaCamera.scroll_y.fixed = y;
@@ -744,9 +748,8 @@ MATCH void Area_BlackShipBranchOnOccupied(void) {
     s32 y;
 
     for (i = 0; i < 4; i++) {
-        s32 off = i * 2;
-        x       = TO_COORD(D_801F6B2C[off]) | COORD_HALF;
-        y       = (D_801F6B2D[off] << 16) | COORD_HALF;
+        x = TO_COORD(g_BlackShipEarlyOccupiedCells[i].x) | COORD_HALF;
+        y = (g_BlackShipEarlyOccupiedCells[i].y << 16) | COORD_HALF;
         if (SELF(Actor)->pos.x.fixed == x && SELF(Actor)->pos.y.fixed == y &&
             Area_BlackShipFindActorAtCell(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed) != none) {
             break;
@@ -947,7 +950,7 @@ MATCH void Area_BlackShipSpawnAtLeader(void) {
 
 /* func_801F5130 */
 MATCH static u8 Area_BlackShipCellTrigger(u8 x, u8 y) {
-    AREA_START_SCENE_TRIGGER(D_801F6BA8, 2, 0x12);
+    AREA_START_SCENE_TRIGGER(g_BlackShipEarlyTriggers, 2, 0x12);
 }
 
 /* func_801F5208 */
@@ -1115,7 +1118,7 @@ MATCH void Area_BlackShipRunSceneEvent(void) {
             break;
         case 28:
             if (g_ScriptVars[3] == 17) {
-                u8* flags                   = &D_801F69AF;
+                u8* flags                   = &g_BlackShipEarlyDefRows[0].flags;
                 flag_bits                   = *flags;
                 g_SaveData.scene_event.step = 29;
                 *flags                      = flag_bits | 0x10;
@@ -1124,7 +1127,7 @@ MATCH void Area_BlackShipRunSceneEvent(void) {
         case 29:
             Area_BlackShipSetCameraTarget(0);
             if (g_ScriptVars[3] == 18) {
-                u8* flags                        = &D_801F69AF;
+                u8* flags                        = &g_BlackShipEarlyDefRows[0].flags;
                 selection                        = &g_SaveData.scene_event.selection;
                 g_Actors[*selection].header.mode = 4;
                 g_Actors[*selection].active_flags &= ~0x20;

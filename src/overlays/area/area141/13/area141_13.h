@@ -15,13 +15,23 @@
 extern Callback g_AreaRyuDreamTilesStepHandlers[];
 /* The angular speed of the marker ring's wave, one per row parity. */
 extern s8       g_AreaRyuDreamSetupStream[];
-extern u8       D_801F4D94[];
-/* The 5-byte cell-run rows at rows 2, 4 and 6 of the D_801F4D94 table; the
- * 0x7A, 0x7B and 0x7C flags retire them. */
-extern u8       D_801F4D9E[];
-extern u8       D_801F4DA8[];
-extern u8       D_801F4DB2[];
-extern u8       D_801F4DBC[];
+
+enum {
+    AREA141_TILE_SPAN_COUNT       = 5,
+    AREA141_CELL_RUN_COUNT        = 8,
+    AREA141_CELL_RUN_BYTES        = 5,
+    AREA141_BRIDGE_CELL_RUN_BYTES = 8,
+    AREA141_TRIGGER_COUNT         = 2,
+    AREA141_PAIR_COUNT            = 2,
+    AREA141_PARTY_SPAWN_BYTES     = 16,
+    AREA141_RECORD_SPAWN_BYTES    = 17,
+    AREA141_SOLO_SPAWN_HEAD_BYTES = 16
+};
+
+/* D_801F4D94 */
+extern u8       g_AreaRyuDreamCellRuns[AREA141_CELL_RUN_COUNT][AREA141_CELL_RUN_BYTES];
+/* D_801F4DBC */
+extern u8       g_AreaRyuDreamBridgeCellRun[AREA141_BRIDGE_CELL_RUN_BYTES];
 /* D_801F4DC4 */
 extern Callback g_AreaRyuDreamShadeDownHandlers[];
 
@@ -32,19 +42,24 @@ void Area_RyuDreamShadeUpStep(void);
 
 /* D_801F4DCC */
 extern Callback g_AreaRyuDreamShadeUpHandlers[];
-extern u8       D_801F4DDC[];
-extern u8       D_801F4E0C[];
-extern u8       D_801F4E2C[];
+/* D_801F4DDC */
+extern u8       g_AreaRyuDreamPairAnimatedSpawns[AREA141_PAIR_COUNT][AREA141_PARTY_SPAWN_BYTES];
+/* D_801F4E0C */
+extern u8       g_AreaRyuDreamPairSpawns[AREA141_PAIR_COUNT][AREA141_PARTY_SPAWN_BYTES];
+/* D_801F4E2C */
+extern u8       g_AreaRyuDreamRecordPairSpawns[AREA141_PAIR_COUNT][AREA141_RECORD_SPAWN_BYTES];
 
 /* func_801F4300 */
 void Area_CellSetRun(u8* table, u8 arg);
 
 /* The cells that start the scene events of Area_StartSceneTrigger. */
-extern SceneTrigger D_801F4DD4[];
-extern u8           D_801F4DFC[];
+/* D_801F4DD4 */
+extern SceneTrigger g_AreaRyuDreamTriggers[AREA141_TRIGGER_COUNT];
+/* D_801F4DFC */
+extern u8           g_AreaRyuDreamSoloAnimatedSpawn[AREA141_PARTY_SPAWN_BYTES];
 
-/* The game-overlay state bytes the cancel path resets. */
-extern u8 D_801F4E50[];
+/* D_801F4E50 */
+extern u8 g_AreaRyuDreamRecordSoloSpawn[AREA141_SOLO_SPAWN_HEAD_BYTES];
 
 /* The five-bit fade field of a cell entry: bit 19, filled up to CELL_FADE_MAX by the fade-in step. */
 #define CELL_FADE_SHIFT  19
@@ -52,7 +67,8 @@ extern u8 D_801F4E50[];
 /* The part-word bits the upload steps clear before a cell re-stages its rows. */
 #define CELL_UPLOAD_MASK (~(0x1F << CELL_FADE_SHIFT))
 
-extern AreaCellSpan D_801F47D4[];
+/* D_801F47D4 */
+extern AreaCellSpan g_AreaRyuDreamTileSpans[AREA141_TILE_SPAN_COUNT];
 /* The primitive rows one cell id selects, two per row. */
 
 void Area_RyuDreamTilesPlace(void);

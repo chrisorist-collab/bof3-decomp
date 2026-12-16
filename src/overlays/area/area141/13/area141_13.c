@@ -16,10 +16,10 @@ MATCH void Area_RyuDreamTilesPlace(void) {
     u32  value;
 
     SELF(Actor)->timer = 0;
-    for (row = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y0; row <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y_end;
-         row++) {
-        for (col = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x0; col <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x_end;
-             col++) {
+    for (row = g_AreaRyuDreamTileSpans[COORD_INT(SELF(Actor)->pos.x)].y0;
+         row <= g_AreaRyuDreamTileSpans[COORD_INT(SELF(Actor)->pos.x)].y_end; row++) {
+        for (col = g_AreaRyuDreamTileSpans[COORD_INT(SELF(Actor)->pos.x)].x0;
+             col <= g_AreaRyuDreamTileSpans[COORD_INT(SELF(Actor)->pos.x)].x_end; col++) {
             entry  = &AREA_MAP_TILES[AREA_MAP_GRID_ROW(row)[col]];
             value  = *entry;
             *entry = value & CELL_UPLOAD_MASK;
@@ -74,10 +74,10 @@ MATCH void Area_RyuDreamTilesFade(void) {
 
     SELF(Actor)->timer += 1;
     fade = SELF(Actor)->timer <= CELL_FADE_MAX ? SELF(Actor)->timer : CELL_FADE_MAX;
-    for (row = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y0; row <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].y_end;
-         row++) {
-        for (col = D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x0; col <= D_801F47D4[COORD_INT(SELF(Actor)->pos.x)].x_end;
-             col++) {
+    for (row = g_AreaRyuDreamTileSpans[COORD_INT(SELF(Actor)->pos.x)].y0;
+         row <= g_AreaRyuDreamTileSpans[COORD_INT(SELF(Actor)->pos.x)].y_end; row++) {
+        for (col = g_AreaRyuDreamTileSpans[COORD_INT(SELF(Actor)->pos.x)].x0;
+             col <= g_AreaRyuDreamTileSpans[COORD_INT(SELF(Actor)->pos.x)].x_end; col++) {
             entry  = &AREA_MAP_TILES[AREA_MAP_GRID_ROW(row)[col]];
             value  = *entry;
             *entry = (value & CELL_UPLOAD_MASK) | (fade << CELL_FADE_SHIFT);
@@ -259,7 +259,7 @@ MATCH void Area_RyuDreamAnswerRoute(void) {
     if (g_UIMessageChoice == 0) {
         Game_SetScriptActive();
         Area_ScrollStartRoute(3);
-        Area_CellSetRun(D_801F4DBC, 0);
+        Area_CellSetRun(g_AreaRyuDreamBridgeCellRun, 0);
         g_SaveData.scene_event.mode = 0x34;
         g_SaveData.scene_event.step = 0x32;
         g_UIMessageState.request    = MSG_AREA141_005;
@@ -276,51 +276,51 @@ MATCH void Area_RyuDreamInitCells(void) {
     u8 i;
 
     if (g_GameCellType == 0) {
-        Area_CellSetRun(D_801F4D94, 1);
-        Area_CellSetRun(D_801F4D94 + 5, 1);
+        Area_CellSetRun(g_AreaRyuDreamCellRuns[0], 1);
+        Area_CellSetRun(g_AreaRyuDreamCellRuns[1], 1);
     }
     if (g_GameCellType == 1) {
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 122) == 0) {
             i = 2;
             do {
-                Area_CellSetRun(i * 5 + D_801F4D94, 1);
+                Area_CellSetRun(g_AreaRyuDreamCellRuns[i], 1);
                 i++;
             } while (i < 4);
         } else {
             i = 2;
             do {
-                Area_CellSetRun(i * 5 + D_801F4D94, 0);
+                Area_CellSetRun(g_AreaRyuDreamCellRuns[i], 0);
                 i++;
             } while (i < 4);
         }
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 123) == 0) {
             i = 4;
             do {
-                Area_CellSetRun(i * 5 + D_801F4D94, 1);
+                Area_CellSetRun(g_AreaRyuDreamCellRuns[i], 1);
                 i++;
             } while (i < 6);
         } else {
             i = 4;
             do {
-                Area_CellSetRun(i * 5 + D_801F4D94, 0);
+                Area_CellSetRun(g_AreaRyuDreamCellRuns[i], 0);
                 i++;
             } while (i < 6);
         }
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 124) == 0) {
             i = 6;
             do {
-                Area_CellSetRun(i * 5 + D_801F4D94, 1);
+                Area_CellSetRun(g_AreaRyuDreamCellRuns[i], 1);
                 i++;
             } while (i < 8);
         } else {
             i = 6;
             do {
-                Area_CellSetRun(i * 5 + D_801F4D94, 0);
+                Area_CellSetRun(g_AreaRyuDreamCellRuns[i], 0);
                 i++;
             } while (i < 8);
         }
     }
     if (g_GameCellType == 2) {
-        Area_CellSetRun(D_801F4DBC, 1);
+        Area_CellSetRun(g_AreaRyuDreamBridgeCellRun, 1);
     }
 }

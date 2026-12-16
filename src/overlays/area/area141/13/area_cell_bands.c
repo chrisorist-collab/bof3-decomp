@@ -52,8 +52,8 @@ MATCH void Area_RyuDreamEvent(void) {
             /* The script releases the row-2 cell band and starts a 60-frame beat. */
             if (g_ScriptVars[0] == 1) {
                 SYS_SetFlag(g_SaveData.scene_event_flags, 0x7A);
-                Area_CellSetRun(D_801F4D9E, 0);
-                Area_CellSetRun(D_801F4D9E + 5, 0);
+                Area_CellSetRun(g_AreaRyuDreamCellRuns[2], 0);
+                Area_CellSetRun(g_AreaRyuDreamCellRuns[3], 0);
                 g_SaveData.scene_event_timer = 60;
                 g_SaveData.scene_event.step  = 15;
             }
@@ -88,8 +88,8 @@ MATCH void Area_RyuDreamEvent(void) {
                 break;
             }
             SYS_SetFlag(g_SaveData.scene_event_flags, 0x7B);
-            Area_CellSetRun(D_801F4DA8, 0);
-            Area_CellSetRun(D_801F4DA8 + 5, 0);
+            Area_CellSetRun(g_AreaRyuDreamCellRuns[4], 0);
+            Area_CellSetRun(g_AreaRyuDreamCellRuns[5], 0);
             g_SaveData.scene_event_timer = 60;
             g_SaveData.scene_event.step  = 31;
             break;
@@ -100,8 +100,8 @@ MATCH void Area_RyuDreamEvent(void) {
                 break;
             }
             SYS_SetFlag(g_SaveData.scene_event_flags, 0x7C);
-            Area_CellSetRun(D_801F4DB2, 0);
-            Area_CellSetRun(D_801F4DB2 + 5, 0);
+            Area_CellSetRun(g_AreaRyuDreamCellRuns[6], 0);
+            Area_CellSetRun(g_AreaRyuDreamCellRuns[7], 0);
             g_SaveData.scene_event_timer = 60;
             g_SaveData.scene_event.step  = 41;
             break;
@@ -135,15 +135,15 @@ MATCH void Area_RyuDreamEvent(void) {
 /* Area_StartSceneTrigger */
 /* func_801F4158 */
 MATCH static u8 Area_StartSceneTrigger(u8 x, u8 y) {
-    AREA_START_SCENE_TRIGGER(D_801F4DD4, 2, 0x34);
+    AREA_START_SCENE_TRIGGER(g_AreaRyuDreamTriggers, 2, 0x34);
 }
 
 /* func_801F4230 */
 MATCH void Area_RyuDreamDispatchTrigger(Actor* actor) {
     switch (actor->message_id) {
         case 0xC000:
-            Area_CellSetRun(D_801F4D94, 0);
-            Area_CellSetRun(D_801F4D94 + 5, 0);
+            Area_CellSetRun(g_AreaRyuDreamCellRuns[0], 0);
+            Area_CellSetRun(g_AreaRyuDreamCellRuns[1], 0);
             break;
         case 0xC001:
             Game_SetScriptActive();
@@ -195,10 +195,10 @@ MATCH static void Area_SpawnPairAnimated(void) {
         }
         g_Actors[second_index].header.flags = ACTOR_FLAG_IN_USE;
         g_ScratchPad.cells.halves[0]        = (u8)first;
-        Actor_SpawnPartyFromRecord(D_801F4DDC);
+        Actor_SpawnPartyFromRecord(g_AreaRyuDreamPairAnimatedSpawns[0]);
         Script_Begin(107, 0);
         g_ScratchPad.cells.halves[0] = (u8)second;
-        Actor_SpawnPartyFromRecord(D_801F4DDC + 0x10);
+        Actor_SpawnPartyFromRecord(g_AreaRyuDreamPairAnimatedSpawns[1]);
         Script_Begin(88, 0);
     }
 }
@@ -211,7 +211,7 @@ MATCH void Area_SpawnOneAnimated(void) {
     if (slot != GAME_NONE) {
         g_Actors[slot].header.flags  = ACTOR_FLAG_IN_USE;
         g_ScratchPad.cells.halves[0] = slot;
-        Actor_SpawnPartyFromRecord(D_801F4DFC);
+        Actor_SpawnPartyFromRecord(g_AreaRyuDreamSoloAnimatedSpawn);
         Script_Begin(3, 0);
     }
 }
@@ -235,9 +235,9 @@ MATCH void Area_SpawnPair(void) {
         }
         g_Actors[second_index].header.flags = ACTOR_FLAG_IN_USE;
         g_ScratchPad.cells.halves[0]        = (u8)first;
-        Actor_SpawnPartyFromRecord(D_801F4E0C);
+        Actor_SpawnPartyFromRecord(g_AreaRyuDreamPairSpawns[0]);
         g_ScratchPad.cells.halves[0] = (u8)second;
-        Actor_SpawnPartyFromRecord(D_801F4E0C + 0x10);
+        Actor_SpawnPartyFromRecord(g_AreaRyuDreamPairSpawns[1]);
     }
 }
 
@@ -260,9 +260,9 @@ MATCH void Area_SpawnPairFromRecord(void) {
         }
         g_Actors[second_index].header.flags = ACTOR_FLAG_IN_USE;
         g_ScratchPad.cells.halves[0]        = (u8)first;
-        Actor_SpawnFromRecord(D_801F4E2C);
+        Actor_SpawnFromRecord(g_AreaRyuDreamRecordPairSpawns[0]);
         g_ScratchPad.cells.halves[0] = (u8)second;
-        Actor_SpawnFromRecord(D_801F4E2C + 0x11);
+        Actor_SpawnFromRecord(g_AreaRyuDreamRecordPairSpawns[1]);
     }
 }
 
@@ -274,6 +274,6 @@ MATCH void Area_SpawnOne(void) {
     if (slot != GAME_NONE) {
         g_Actors[slot].header.flags  = ACTOR_FLAG_IN_USE;
         g_ScratchPad.cells.halves[0] = slot;
-        Actor_SpawnFromRecord(D_801F4E50);
+        Actor_SpawnFromRecord(g_AreaRyuDreamRecordSoloSpawn);
     }
 }

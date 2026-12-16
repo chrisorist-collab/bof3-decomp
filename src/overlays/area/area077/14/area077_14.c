@@ -716,23 +716,25 @@ MATCH static void Area_LighthousePaletteStart(void) {
     tile = COORD_INT(SELF(Actor)->pos.y);
     if (((LOW(g_SaveData.scene_event_flags[0]) >> 4) & ((tile >> 4) & 0xF)) == (tile & 0xF)) {
         SELF(Actor)->header.step = 3;
-        Area_PaletteCopyRow(g_LighthouseInsidePaletteBanks[COORD_INT(SELF(Actor)->pos.x)], 9,
-                            g_LighthouseInsidePaletteBanks[COORD_INT(SELF(Actor)->pos.x)], 0);
+        Area_PaletteCopyRow(g_LighthouseInsidePaletteBanks.primary[COORD_INT(SELF(Actor)->pos.x)], 9,
+                            g_LighthouseInsidePaletteBanks.primary[COORD_INT(SELF(Actor)->pos.x)], 0);
     } else {
         SELF(Actor)->header.step += 1;
-        Area_PaletteCopyRow(g_LighthouseInsidePaletteBanks[COORD_INT(SELF(Actor)->pos.x)], 1,
-                            g_LighthouseInsidePaletteBanks[COORD_INT(SELF(Actor)->pos.x)], 0);
+        Area_PaletteCopyRow(g_LighthouseInsidePaletteBanks.primary[COORD_INT(SELF(Actor)->pos.x)], 1,
+                            g_LighthouseInsidePaletteBanks.primary[COORD_INT(SELF(Actor)->pos.x)], 0);
     }
-    Area_PaletteCopyRow(D_801F627D[COORD_INT(SELF(Actor)->pos.x)], 8, D_801F627D[COORD_INT(SELF(Actor)->pos.x)], 0);
+    Area_PaletteCopyRow(g_LighthouseInsidePaletteBanks.secondary[COORD_INT(SELF(Actor)->pos.x)], 8,
+                        g_LighthouseInsidePaletteBanks.secondary[COORD_INT(SELF(Actor)->pos.x)], 0);
 }
 
 /* func_801F4DF8 */
 MATCH static void Area_LighthousePaletteIdle(void) {
     u16 tile;
 
-    Area_PaletteCopyRow(g_LighthouseInsidePaletteBanks[COORD_INT(SELF(Actor)->pos.x)], 1,
-                        g_LighthouseInsidePaletteBanks[COORD_INT(SELF(Actor)->pos.x)], 0);
-    Area_PaletteCopyRow(D_801F627D[COORD_INT(SELF(Actor)->pos.x)], 8, D_801F627D[COORD_INT(SELF(Actor)->pos.x)], 0);
+    Area_PaletteCopyRow(g_LighthouseInsidePaletteBanks.primary[COORD_INT(SELF(Actor)->pos.x)], 1,
+                        g_LighthouseInsidePaletteBanks.primary[COORD_INT(SELF(Actor)->pos.x)], 0);
+    Area_PaletteCopyRow(g_LighthouseInsidePaletteBanks.secondary[COORD_INT(SELF(Actor)->pos.x)], 8,
+                        g_LighthouseInsidePaletteBanks.secondary[COORD_INT(SELF(Actor)->pos.x)], 0);
     tile = COORD_INT(SELF(Actor)->pos.y);
     if (((LOW(g_SaveData.scene_event_flags[0]) >> 4) & ((tile >> 4) & 0xF)) == (tile & 0xF)) {
         SELF(Actor)->timer   = 0;
@@ -750,13 +752,14 @@ MATCH static void Area_LighthousePaletteFadeIn(void) {
     ticks = SELF(Actor)->timer;
     if ((ticks % 5) == 0) {
         count = ticks / 5;
-        row   = D_801F627D[COORD_INT(SELF(Actor)->pos.x)];
+        row   = g_LighthouseInsidePaletteBanks.secondary[COORD_INT(SELF(Actor)->pos.x)];
         Area_PaletteCopyRow(row, 8 - count, row, 0);
     }
     SELF(Actor)->timer++;
     if (SELF(Actor)->counter < 9) {
-        Area_PaletteCopyRow(g_LighthouseInsidePaletteBanks[COORD_INT(SELF(Actor)->pos.x)], SELF(Actor)->counter + 1,
-                            g_LighthouseInsidePaletteBanks[COORD_INT(SELF(Actor)->pos.x)], 0);
+        Area_PaletteCopyRow(g_LighthouseInsidePaletteBanks.primary[COORD_INT(SELF(Actor)->pos.x)],
+                            SELF(Actor)->counter + 1,
+                            g_LighthouseInsidePaletteBanks.primary[COORD_INT(SELF(Actor)->pos.x)], 0);
     }
     SELF(Actor)->counter++;
     if (SELF(Actor)->timer >= 31) {
@@ -771,12 +774,12 @@ MATCH static void Area_LighthousePalettePulse(void) {
     u16 tile;
 
     if ((SELF(Actor)->timer & 3) == 0) {
-        Area_PaletteCopyRow(D_801F627D[COORD_INT(SELF(Actor)->pos.x)],
+        Area_PaletteCopyRow(g_LighthouseInsidePaletteBanks.secondary[COORD_INT(SELF(Actor)->pos.x)],
                             g_LighthouseInsidePaletteRows[(SELF(Actor)->timer >> 2) % 6],
-                            D_801F627D[COORD_INT(SELF(Actor)->pos.x)], 0);
+                            g_LighthouseInsidePaletteBanks.secondary[COORD_INT(SELF(Actor)->pos.x)], 0);
     }
-    Area_PaletteCopyRow(g_LighthouseInsidePaletteBanks[COORD_INT(SELF(Actor)->pos.x)], 9,
-                        g_LighthouseInsidePaletteBanks[COORD_INT(SELF(Actor)->pos.x)], 0);
+    Area_PaletteCopyRow(g_LighthouseInsidePaletteBanks.primary[COORD_INT(SELF(Actor)->pos.x)], 9,
+                        g_LighthouseInsidePaletteBanks.primary[COORD_INT(SELF(Actor)->pos.x)], 0);
     tile = COORD_INT(SELF(Actor)->pos.y);
     if (((LOW(g_SaveData.scene_event_flags) >> 4) & ((tile >> 4) & 0xF)) != (tile & 0xF)) {
         if (((SELF(Actor)->timer >> 2) % 6) == 0) {
@@ -797,7 +800,7 @@ MATCH static void Area_LighthousePaletteFadeOut(void) {
 
     ticks = SELF(Actor)->timer;
     if ((u8)(ticks % 5) == 0) {
-        row = D_801F627D[COORD_INT(SELF(Actor)->pos.x)];
+        row = g_LighthouseInsidePaletteBanks.secondary[COORD_INT(SELF(Actor)->pos.x)];
         Area_PaletteCopyRow(row, (u8)(ticks / 5) + 2, row, 0);
     }
     SELF(Actor)->timer++;
@@ -805,8 +808,9 @@ MATCH static void Area_LighthousePaletteFadeOut(void) {
     if ((block & 1) == 0) {
         count = (u8)block;
         if (count < 9) {
-            Area_PaletteCopyRow(g_LighthouseInsidePaletteBanks[COORD_INT(SELF(Actor)->pos.x)], D_801F62A0[count >> 1],
-                                g_LighthouseInsidePaletteBanks[COORD_INT(SELF(Actor)->pos.x)], 0);
+            Area_PaletteCopyRow(g_LighthouseInsidePaletteBanks.primary[COORD_INT(SELF(Actor)->pos.x)],
+                                g_LighthouseInsideFadeOutRows[count >> 1],
+                                g_LighthouseInsidePaletteBanks.primary[COORD_INT(SELF(Actor)->pos.x)], 0);
         }
     }
     SELF(Actor)->counter++;
@@ -965,7 +969,6 @@ MATCH static void Area_LighthouseGlowCycle(void) {
 /* func_801F5880 */
 MATCH s32 Area_LighthouseToggleSwitch(s32 x, s32 y) {
     s32 i;
-    s32 off;
     u32 id0;
     u32 id1;
     u8* mode;
@@ -977,9 +980,9 @@ MATCH s32 Area_LighthouseToggleSwitch(s32 x, s32 y) {
     id0  = x & BYTE_MASK;
     id1  = y & BYTE_MASK;
     mode = &g_Game.members[0].facing;
-    off  = 0;
-    for (; i < 2; i++, off += 4) {
-        if (id0 == g_LighthouseInsideSwitchTriggers[off] && id1 == D_801F6B15[off] && D_801F6B16[off] == *mode) {
+    for (; i < 2; i++) {
+        if (id0 == g_LighthouseInsideSwitchTriggers[i].x && id1 == g_LighthouseInsideSwitchTriggers[i].y &&
+            g_LighthouseInsideSwitchTriggers[i].facing == *mode) {
             break;
         }
     }
@@ -989,7 +992,7 @@ MATCH s32 Area_LighthouseToggleSwitch(s32 x, s32 y) {
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x1C) != 0) {
         return 0;
     }
-    SYS_ToggleFlag(g_SaveData.scene_event_flags, D_801F6B17[i * 4]);
+    SYS_ToggleFlag(g_SaveData.scene_event_flags, g_LighthouseInsideSwitchTriggers[i].flag);
     SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0x01));
     Scene_StartToggleLock(15);
     return 1;
@@ -1037,7 +1040,7 @@ MATCH static void Area_LighthouseSpawnType3AtMember0(void) {
 
 /* func_801F5B2C */
 MATCH static void Area_LighthouseSpawnType4AtMember0(void) {
-    Area_ClaimPartyActor(0, D_801F6B30, 4);
+    Area_ClaimPartyActor(0, g_LighthouseInsideMember4Slot0Spawns, 4);
 }
 
 /* func_801F5BAC */
@@ -1052,17 +1055,17 @@ MATCH static void Area_LighthouseSetSceneEventFlag4(void) {
 
 /* func_801F5C00 */
 MATCH static void Area_LighthouseSpawnType2AtMember0(void) {
-    Area_ClaimPartyActor(0, D_801F6B38, 2);
+    Area_ClaimPartyActor(0, g_LighthouseInsideMember2Spawns, 2);
 }
 
 /* func_801F5C80 */
 MATCH static void Area_LighthouseSpawnType3AtMember1(void) {
-    Area_ClaimPartyActor(1, D_801F6B40, 3);
+    Area_ClaimPartyActor(1, g_LighthouseInsideMember3Slot1Spawns, 3);
 }
 
 /* func_801F5D00 */
 MATCH static void Area_LighthouseSpawnType3AtMember2(void) {
-    Area_ClaimPartyActor(2, D_801F6B48, 3);
+    Area_ClaimPartyActor(2, g_LighthouseInsideMember3Slot2Spawns, 3);
 }
 
 /* func_801F5D80 */
@@ -1094,12 +1097,12 @@ MATCH static void Area_LighthouseSpawnType4AtMember0Alt(void) {
 
 /* func_801F5F84 */
 MATCH static void Area_LighthouseSpawnType1AtMember0(void) {
-    Area_ClaimPartyActor(0, D_801F6B50, 1);
+    Area_ClaimPartyActor(0, g_LighthouseInsideMember1Spawns, 1);
 }
 
 /* func_801F6004 */
 MATCH static void Area_LighthouseSpawnType3AtMember0Alt(void) {
-    Area_ClaimPartyActor(0, D_801F6B58, 3);
+    Area_ClaimPartyActor(0, g_LighthouseInsideMember3AltSpawns, 3);
 }
 
 /* func_801F6084 */
@@ -1130,7 +1133,8 @@ MATCH static void Area_LighthouseStepJump(void) {
     base  = table[state->script_index];
     entry = base + state->cursor;
     index = entry[2];
-    if (func_801FD34C(state, D_801F6B60[index].x, D_801F6B60[index].y, 0x40, -0x400, 4, 0)) {
+    if (func_801FD34C(state, g_LighthouseInsideJumpSteps[index].x, g_LighthouseInsideJumpSteps[index].y, 0x40, -0x400,
+                      4, 0)) {
         record = g_ScriptState;
         value  = record->cursor - 2;
     } else {
@@ -1177,7 +1181,10 @@ Callback g_AreaLighthouseScatterModeHandlers[2] = {Area_LighthouseScatterStart, 
 Callback g_AreaLighthouseCrackleModeHandlers[2] = {Area_LighthouseCrackleStart, Area_LighthouseCrackle};
 
 /* D_801F6278 */
-u8 g_LighthouseInsidePaletteBanks[12] = {5, 11, 12, 13, 14, 6, 7, 8, 9, 10, 0, 0};
+AreaLighthousePaletteBanks g_LighthouseInsidePaletteBanks = {
+    {5, 11, 12, 13, 14},
+    {6, 7, 8, 9, 10, 0, 0},
+};
 
 /* D_801F6284 */
 Callback g_AreaLighthousePaletteStepHandlers[5] = {Area_LighthousePaletteStart, Area_LighthousePaletteIdle,
@@ -1185,7 +1192,9 @@ Callback g_AreaLighthousePaletteStepHandlers[5] = {Area_LighthousePaletteStart, 
                                                    Area_LighthousePaletteFadeOut};
 
 /* D_801F6298 */
-u8 g_LighthouseInsidePaletteRows[16] = {2, 3, 4, 5, 4, 3, 0, 0, 9, 10, 11, 12, 1, 0, 0, 0};
+u8 g_LighthouseInsidePaletteRows[AREA077_PALETTE_ROW_COUNT] ALIGNED(4) = {2, 3, 4, 5, 4, 3, 0, 0};
+/* D_801F62A0 */
+u8 g_LighthouseInsideFadeOutRows[AREA077_PALETTE_ROW_COUNT] ALIGNED(4) = {9, 10, 11, 12, 1, 0, 0, 0};
 
 /* D_801F62A8 */
 Callback g_AreaLighthouseSlideStepHandlers[5] = {Area_LighthouseSlideStart, Area_LighthouseSlideWaitScene,
@@ -1429,13 +1438,47 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F6B14 */
-u8 g_LighthouseInsideSwitchTriggers[8] = {51, 29, 7, 5, 25, 29, 7, 6};
+AreaLighthouseSwitchTrigger g_LighthouseInsideSwitchTriggers[AREA077_SWITCH_TRIGGER_COUNT] ALIGNED(4) = {
+    {51, 29, 7, 5},
+    {25, 29, 7, 6},
+};
 
 /* D_801F6B1C */
 u16 g_AreaAnswerMessages[6] = {2, 3, 4, 5, 6, 0xFFFF};
 
 /* D_801F6B28 */
-u8 g_LighthouseInsideMemberSpawns[80] = {
-    28, 28, 58, 28,  44, 48, 20, 0,  20, 20, 40, 20, 40, 38,  18, 0,  28, 28, 58, 28, 48, 38, 18, 0,  28, 28, 48,
-    28, 48, 34, 20,  0,  24, 28, 44, 28, 48, 34, 20, 0,  28,  28, 48, 28, 48, 38, 20, 0,  28, 28, 48, 28, 48, 38,
-    20, 0,  0,  244, 16, 0,  10, 0,  12, 0,  10, 0,  97, 107, 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0};
+u8    g_LighthouseInsideMemberSpawns[AREA077_SPAWN_SIZE] ALIGNED(4)       = {28, 28, 58, 28, 44, 48, 20, 0};
+/* g_LighthouseInsideMember4Slot0Spawns */
+/* D_801F6B30 */
+u8    g_LighthouseInsideMember4Slot0Spawns[AREA077_SPAWN_SIZE] ALIGNED(4) = {20, 20, 40, 20, 40, 38, 18, 0};
+/* g_LighthouseInsideMember2Spawns */
+/* D_801F6B38 */
+u8    g_LighthouseInsideMember2Spawns[AREA077_SPAWN_SIZE] ALIGNED(4)      = {28, 28, 58, 28, 48, 38, 18, 0};
+/* g_LighthouseInsideMember3Slot1Spawns */
+/* D_801F6B40 */
+u8    g_LighthouseInsideMember3Slot1Spawns[AREA077_SPAWN_SIZE] ALIGNED(4) = {28, 28, 48, 28, 48, 34, 20, 0};
+/* g_LighthouseInsideMember3Slot2Spawns */
+/* D_801F6B48 */
+u8    g_LighthouseInsideMember3Slot2Spawns[AREA077_SPAWN_SIZE] ALIGNED(4) = {24, 28, 44, 28, 48, 34, 20, 0};
+/* g_LighthouseInsideMember1Spawns */
+/* D_801F6B50 */
+u8    g_LighthouseInsideMember1Spawns[AREA077_SPAWN_SIZE] ALIGNED(4)      = {28, 28, 48, 28, 48, 38, 20, 0};
+/* g_LighthouseInsideMember3AltSpawns */
+/* D_801F6B58 */
+u8    g_LighthouseInsideMember3AltSpawns[AREA077_SPAWN_SIZE] ALIGNED(4)   = {28, 28, 48, 28, 48, 38, 20, 0};
+/* g_LighthouseInsideJumpSteps */
+/* D_801F6B60 */
+Step2 g_LighthouseInsideJumpSteps[AREA077_JUMP_STEP_COUNT] ALIGNED(4)     = {
+    {0,  -12},
+    {16, 0  },
+    {10, 0  },
+    {12, 0  },
+    {10, 0  },
+    {97, 107},
+};
+/* D_801F6B6C */
+u8 g_AreaLighthousePanelR ALIGNED(4) = 0;
+/* D_801F6B70 */
+u8 g_AreaLighthousePanelG ALIGNED(4) = 0;
+/* D_801F6B74 */
+u8 g_AreaLighthousePanelB ALIGNED(4) = 0;

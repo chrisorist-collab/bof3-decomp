@@ -54,28 +54,44 @@ extern BlackShipPanelBox g_BlackShipEarlyPanelBox;
 
 /* D_801F6218 */
 extern Callback g_AreaBlackShipPanelModeHandlers[];
-extern RECT     g_BlackShipEarlyPanelPieceRects[];
-extern u8       D_801F6248[][4];
+
+enum {
+    AREA135_PANEL_RECT_COUNT    = 3,
+    AREA135_PANEL_UV_COUNT      = 4,
+    AREA135_PANEL_UV_FIELDS     = 4,
+    AREA135_DEF_ROW_COUNT       = 6,
+    AREA135_ENTRY_CELL_COUNT    = 4,
+    AREA135_CAMERA_PAN_COUNT    = 16,
+    AREA135_OCCUPIED_CELL_COUNT = 4,
+    AREA135_SEARCH_SPOT_COUNT   = 4,
+    AREA135_SEARCH_SPOT_BYTES   = 13,
+    AREA135_TRIGGER_COUNT       = 2,
+    AREA135_MARKER_SPAWN_BYTES  = 16
+};
+
+extern RECT g_BlackShipEarlyPanelPieceRects[AREA135_PANEL_RECT_COUNT];
+/* D_801F6248 */
+extern u8   g_BlackShipEarlyPanelPieceUVs[AREA135_PANEL_UV_COUNT][AREA135_PANEL_UV_FIELDS];
 
 /* D_801F6258 */
-extern Callback g_AreaBlackShipGateStepHandlers[];
-extern u8       g_BlackShipEarlySpawnExits[];
-extern u8       D_801F69AF;
+extern Callback       g_AreaBlackShipGateStepHandlers[];
+extern u8             g_BlackShipEarlySpawnExits[];
+/* D_801F69AC */
+extern SceneSampleSet g_BlackShipEarlyDefRows[AREA135_DEF_ROW_COUNT];
 /* D_801F6BC0 */
-extern u8       g_SceneActorSlot;
+extern u8             g_SceneActorSlot;
 /* The part words the box run's floor and wall quads are queued with: the tag in the high half and
  * the first tile of each face in the low. */
 #define AREA135_FLOOR_PART_WORD ((0x2350u << 16) | 0x0125u)
 #define AREA135_WALL_PART_WORD  ((0x2380u << 16) | 0x0126u)
 
 /* The x and y entry coordinates the request step indexes. */
-extern u8 g_BlackShipEarlyEntryCells[];
-extern u8 D_801F6AAD[];
-extern u8 D_801F6AB4[];
-extern u8 D_801F6AB5[];
+extern Cell2 g_BlackShipEarlyEntryCells[AREA135_ENTRY_CELL_COUNT];
+/* D_801F6AB4 */
+extern Cell2 g_BlackShipEarlyAltEntryCells[AREA135_ENTRY_CELL_COUNT];
 /* The x/y byte pairs the step compares the position against. */
-extern u8 D_801F6B2C[];
-extern u8 D_801F6B2D[];
+/* D_801F6B2C */
+extern Cell2 g_BlackShipEarlyOccupiedCells[AREA135_OCCUPIED_CELL_COUNT];
 
 /* One authored camera-pan row: the cell the watched actor stands on, the cell
  * the scroll moves to and the direction the actor turns. */
@@ -93,7 +109,8 @@ ASSERT_OFFSET(Area135CameraPan, target_x, 0x03);
 ASSERT_OFFSET(Area135CameraPan, direction, 0x06);
 ASSERT_SIZE(Area135CameraPan, 0x7);
 
-extern Area135CameraPan D_801F6ABC[];
+/* D_801F6ABC */
+extern Area135CameraPan g_BlackShipEarlyCameraPans[AREA135_CAMERA_PAN_COUNT];
 
 /* D_801F6B34 */
 extern Callback g_AreaBlackShipQueueHandlers[];
@@ -106,7 +123,7 @@ extern Callback g_AreaBlackShipWalkHandlers[];
 extern Callback g_AreaBlackShipLiftHandlers[];
 /* D_801F6B6C */
 extern Callback g_AreaBlackShipSpawnHandlers[];
-extern u8       g_BlackShipEarlySearchSpotSpawns[][13];
+extern u8       g_BlackShipEarlySearchSpotSpawns[AREA135_SEARCH_SPOT_COUNT][AREA135_SEARCH_SPOT_BYTES];
 
 /* func_80159B9C */
 /* No prototype: the retail callers pass the words unnarrowed. */
@@ -117,10 +134,11 @@ void UI_WindowDrawBoxOutline FAKE_OMIT_PROTO((s32 x, s32 y, u8 width, u8 height)
 /* The owner is src/engine/game/00/game_00.h; that header is not visible to this
  * overlay. */
 
-extern SceneTrigger D_801F6BA8[];
+/* D_801F6BA8 */
+extern SceneTrigger g_BlackShipEarlyTriggers[AREA135_TRIGGER_COUNT];
 /* The party spawn record Actor_SpawnPartyFromDefRow places when the area request returns. */
 /* D_801F6BB0 */
-extern u8           g_AreaBlackShipMarkerSpawn[];
+extern u8           g_AreaBlackShipMarkerSpawn[AREA135_MARKER_SPAWN_BYTES];
 
 void Area_BlackShipMarkersDraw(void);
 void Area_BlackShipMarkersPlaceFirst(void);
