@@ -48,7 +48,7 @@ MATCH static void Area_DesertCampTintUpdate(void) {
 
 /* func_801F2CC4 */
 MATCH static void Area_DesertCampTintStart(void) {
-    Actor_InitScreenFade(60);
+    ACTOR_INIT_SCREEN_FADE(60);
 }
 
 /* func_801F2D00 */

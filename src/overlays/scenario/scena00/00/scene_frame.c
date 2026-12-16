@@ -240,7 +240,7 @@ MATCH static void Scene_ChapterFadeDraw(s32 chapter_id) {
 
 /* func_801F7264 */
 MATCH static void Scene_ChapterFadeStart(void) {
-    Actor_InitScreenFade(240);
+    ACTOR_INIT_SCREEN_FADE(240);
 }
 
 /* func_801F72A0 */

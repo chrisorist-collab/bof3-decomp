@@ -106,7 +106,7 @@ MATCH static void Area_TeepoFlashUpdate(void) {
 
 /* func_801F2C48 */
 MATCH void Area_TeepoFlashStart(void) {
-    Actor_InitScreenFade(90);
+    ACTOR_INIT_SCREEN_FADE(90);
 }
 
 /* func_801F2C84 */
