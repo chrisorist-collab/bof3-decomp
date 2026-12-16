@@ -994,10 +994,10 @@ MATCH static u8 Area_DesertMapExitButton(void) {
     u8 index;
 
     if ((g_PadStates[0].pressed & PADstart) != 0) {
-        index                           = (g_AreaSceneScriptActive < 1) ? 3 : 0;
-        g_GameEntryAreaId               = D_801F6388[index];
-        g_GameEntryPosX                 = D_801F6389[index] << 16;
-        g_GameEntryPosY                 = D_801F638A[index] << 16;
+        index                           = (g_AreaSceneScriptActive < 1) ? AREA189_CAMP_EXIT_RECORD_BYTES : 0;
+        g_GameEntryAreaId               = g_AreaDesertMapCampExits[index];
+        g_GameEntryPosX                 = g_AreaDesertMapCampExits[index + 1] << 16;
+        g_GameEntryPosY                 = g_AreaDesertMapCampExits[index + 2] << 16;
         g_GameEntryFacing               = 4;
         g_SaveData.return_point.x       = SELF(Actor)->pos.x.fixed;
         g_SaveData.return_point.y       = SELF(Actor)->pos.y.fixed;

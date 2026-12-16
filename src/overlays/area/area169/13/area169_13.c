@@ -22,9 +22,9 @@ MATCH void Area_HealDoorStart(void) {
     pair                   = entry * 2;
     work->direction        = COORD_INT(work->pos.y) == 0;
     cell                   = SELF(Actor);
-    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(D_801F3AA4, u8, 4, pair);
-    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(D_801F3AA4, u8, 5, pair);
-    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(D_801F3AA4, u16, 0, pair);
+    COORD_INT(cell->pos.x) = AREA_PAYLOAD_FIELD(g_AreaHealDoorSpawns, u8, 4, pair);
+    COORD_INT(cell->pos.y) = AREA_PAYLOAD_FIELD(g_AreaHealDoorSpawns, u8, 5, pair);
+    COORD_INT(cell->pos.z) = AREA_PAYLOAD_FIELD(g_AreaHealDoorSpawns, u16, 0, pair);
     cell->screen_y         = 0;
     cell->header.step += 1;
     AREA_ENTRY_CELL_AWAY_STEP(192, 1)

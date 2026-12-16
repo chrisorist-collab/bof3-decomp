@@ -12,7 +12,7 @@ FAKE_ALIAS_DECL(SVECTOR D_1F80001C);
 /* The cell ordering-table rows: six 8-byte lists per grid row, head then tail. */
 /* The per-buffer ordering-table heads, one 8-byte entry per slot. */
 /* D_80143534: g_AreaCellPacketLists row 45 tail. */
-#define AREA_RESERVE_PACKET_ROW 45
+#define AREA_RESERVE_PACKET_ROW     45
 
 /* The character work record, viewed as bytes here. */
 
@@ -20,8 +20,9 @@ FAKE_ALIAS_DECL(SVECTOR D_1F80001C);
 /* Steps until the next encounter, rolled by Area_EncounterRollThreshold. */
 /* D_80145FB8 declared in game/state.h. */
 /* The sorted object pointer list and its count. */
+#define AREA189_GRID_ACTOR_CAPACITY 40
 /* D_8014828C */
-extern sptr g_AreaGridActors[];
+extern sptr g_AreaGridActors[AREA189_GRID_ACTOR_CAPACITY];
 
 /* The party row table and the row field the drain pass reads. */
 
@@ -44,6 +45,15 @@ enum {
     AREA189_SETUP_BYTES      = 8
 };
 
+#define AREA189_SKY_STEP_COUNT         2
+#define AREA189_RETURN_JITTER_COUNT    4
+#define AREA189_LEADER_STEP_COUNT      5
+#define AREA189_DIRECTION_OFFSET_COUNT 16
+#define AREA189_CAMP_EXIT_RECORD_BYTES 3
+#define AREA189_CAMP_EXIT_BYTES        6
+#define AREA189_SCRIPT_COUNT           1
+#define AREA189_STEP_COUNT             2
+
 /* The eight facing rows of the band scan: origin, column and row steps. */
 /* D_801F6108 */
 extern s8       g_AreaDesertMapScanRows[AREA189_SCAN_BYTES];
@@ -53,7 +63,7 @@ extern u8       g_AreaDesertMapBlockGrid[AREA189_BLOCK_GRID_BYTES];
 /* The key-state word and its mask partner (gameui.h names it g_PadStates[0].pressed). */
 /* The state handler banks the step dispatchers index. */
 /* D_801F6238 */
-extern Callback g_AreaDesertMapSkyStepHandlers[];
+extern Callback g_AreaDesertMapSkyStepHandlers[AREA189_SKY_STEP_COUNT];
 /* The x of the five edges between the four marker quads, and the bottom y at each edge. */
 /* D_801F6240 */
 extern u16      g_AreaDesertMapSkyEdgesX[AREA189_SKY_EDGE_COUNT];
@@ -64,18 +74,16 @@ extern u8       g_AreaDesertMapSkyEdgesY[AREA189_SKY_EDGE_COUNT];
 extern s8       g_AreaDesertMapSkyTints[AREA189_SKY_TINT_COUNT][AREA189_SKY_TINT_CHANS];
 /* D_801F6284 */
 extern Step2    g_AreaDesertMapTwinkleOffsets[AREA189_TWINKLE_COUNT];
-extern u8       g_AreaReturnFacingJitters[];
+extern u8       g_AreaReturnFacingJitters[AREA189_RETURN_JITTER_COUNT];
 
 /* D_801F62F4 */
-extern Callback g_AreaDesertMapLeaderStepHandlers[];
+extern Callback g_AreaDesertMapLeaderStepHandlers[AREA189_LEADER_STEP_COUNT];
 /* The eight-direction unit step table: the x and y words of the entry, 1/16 of a tile per unit. */
-extern Offset2  g_AreaDirectionOffsets[];
+extern Offset2  g_AreaDirectionOffsets[AREA189_DIRECTION_OFFSET_COUNT];
 
-/* The per-facing entry seeds: the area id and the entry tile's x and y high
- * halves, one byte each, plus the four facing jitters Area_DesertMapExitButton adds. */
-extern u8 D_801F6388[];
-extern u8 D_801F6389[];
-extern u8 D_801F638A[];
+/* Desert camp exit records (area_id, x, y for night/active and day/inactive) read by Area_DesertMapExitButton. */
+/* D_801F6388 */
+extern u8 g_AreaDesertMapCampExits[AREA189_CAMP_EXIT_BYTES];
 
 void Area_DesertMapSkyStep(void);
 /* func_801F3480 */
@@ -93,6 +101,6 @@ void Area_StartEvent32(void);
 void Area_StartEvent32Step1(void);
 void Area_DesertMapInit(void);
 
-extern void* g_AreaScripts[];
+extern void* g_AreaScripts[AREA189_SCRIPT_COUNT];
 
 #endif

@@ -48,5 +48,6 @@ g_AreaLoad = { addr = 0x801F62AC, type = "AreaLoad", size = 0x44, source = "Area
 g_AreaReturnFacingJitters = { addr = 0x801F62F0, type = "u8", size = 0x4, source = "Facing jitter offsets indexed in Area_DesertMapStepArrive/ExitButton." }
 g_AreaDesertMapLeaderStepHandlers = { addr = 0x801F62F4, type = "Callback", size = 0x14, source = "table Area_DesertMapLeaderUpdate dispatches by its mode, step or sub-step index" }
 g_AreaDirectionOffsets = { addr = 0x801F6308, type = "Offset2", size = 0x80, source = "16-direction unit step offsets indexed by Area_DesertMapStartMove." }
-g_AreaDesertMapCampExitCoords = { addr = 0x801F638C, type = "u8", size = 0x2, source = "Trailing camp exit (x, y) coordinates read past D_801F6388 in Area_DesertMapExitButton." }
+g_AreaDesertMapCampExits = { addr = 0x801F6388, type = "u8", size = 0x6, source = "Desert camp exit records (area_id, x, y) selected in Area_DesertMapExitButton." }
+g_AreaDesertMapCampExitCoords = { addr = 0x801F638C, type = "u8", size = 0x2, alias = true, field = "g_AreaDesertMapCampExits[4]", source = "Trailing camp exit (x, y) coordinates folded into g_AreaDesertMapCampExits." }
 Scene_BeginManmoFight = { addr = 0x801F8850, type = "func", alias = true, source = "Cross-overlay call into emi/scenario/scena14/00." }

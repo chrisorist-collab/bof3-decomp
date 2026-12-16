@@ -474,9 +474,6 @@ bool Game_WorldMapRequest(void);
     FAKE_BARRIER();                                                     \
     record->args[1] = (second_expr)
 
-#define AREA_ANSWER_INN_OR_PICK_PAIR(t0, t1)                                               \
-    AREA_ANSWER_INN_OR_PICK_EXPR((t0)[g_UIMessageChoice * 2], (t1)[g_UIMessageChoice * 2])
-
 #define AREA_ANSWER_INN_OR_PICK_SPEC(table)                                                               \
     AREA_ANSWER_INN_OR_PICK_EXPR((table)[g_UIMessageChoice].script_id, (table)[g_UIMessageChoice].mirror)
 

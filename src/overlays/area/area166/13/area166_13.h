@@ -6,18 +6,24 @@
 
 #include "overlays/area/worlds/world04.h"
 
+#define AREA166_DOOR_STEP_COUNT   5
+#define AREA166_DOOR_CELLS_BYTES  12
+#define AREA166_GATE_STEP_COUNT   4
+#define AREA166_GATE_TARGET_COUNT 4
+#define AREA166_ANSWER_COUNT      5
+
 /* The party position in 16.16 fixed point. */
 /* The scratchpad cell holding this mode's work pointer. */
 /* The payload's first words: the per-state handler pointers and its entry coordinate pairs. */
-extern Callback g_AreaSample10DoorStepHandlers[];
-extern u8       g_AreaSample10DoorCells[];
-extern Callback g_AreaSample10GateStepHandlers[];
+extern Callback g_AreaSample10DoorStepHandlers[AREA166_DOOR_STEP_COUNT];
+extern u8       g_AreaSample10DoorCells[AREA166_DOOR_CELLS_BYTES];
+extern Callback g_AreaSample10GateStepHandlers[AREA166_GATE_STEP_COUNT];
 
 /* The destination x and y byte pairs this pass indexes by the current x cell. */
-extern Cell2 g_AreaSample10GateTargets[4];
-/* The two step tables this pass indexes by the menu selection. */
-extern u8    D_801F3940[];
-extern u8    D_801F3941[];
+extern Cell2              g_AreaSample10GateTargets[AREA166_GATE_TARGET_COUNT];
+/* Menu choice selector pairs read by Area_AnswerSampleConfirm. */
+/* D_801F3940 */
+extern ScriptSelectorSpec g_AreaSample10AnswerArgs[AREA166_ANSWER_COUNT];
 
 /* The game-overlay state bytes the cancel path resets. */
 

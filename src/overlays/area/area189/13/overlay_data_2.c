@@ -39,11 +39,11 @@ static u8 s_AreaDesertMapSetupStream[AREA189_SETUP_BYTES] ALIGNED(4) = {
     0xE0, 0x18, 0x00, 0x00, 0x00, 0x00, 0x44, 0xFF,
 };
 /* D_801F62A0 */
-void*    g_AreaScripts[1] ALIGNED(4) = {(void*)g_AreaScripts};
+void*    g_AreaScripts[AREA189_SCRIPT_COUNT] ALIGNED(4) = {(void*)g_AreaScripts};
 /* D_801F62A4 */
-Callback g_AreaSteps[2] ALIGNED(4)   = {(Callback)Area_StartEvent32, (Callback)Area_StartEvent32Step1};
+Callback g_AreaSteps[AREA189_STEP_COUNT] ALIGNED(4) = {(Callback)Area_StartEvent32, (Callback)Area_StartEvent32Step1};
 /* D_801F62AC */
-AreaLoad g_AreaLoad                  = {
+AreaLoad g_AreaLoad                                 = {
     s_AreaDesertMapSetupStream,
     NULL,
     g_AreaSteps,
@@ -66,4 +66,4 @@ AreaLoad g_AreaLoad                  = {
     Area_DesertMapInit,
 };
 /* D_801F62F0 */
-u8 g_AreaReturnFacingJitters[4] ALIGNED(4) = {0xFF, 0x00, 0x01, 0x00};
+u8 g_AreaReturnFacingJitters[AREA189_RETURN_JITTER_COUNT] ALIGNED(4) = {0xFF, 0x00, 0x01, 0x00};

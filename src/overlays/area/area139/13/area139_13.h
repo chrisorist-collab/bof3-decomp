@@ -9,24 +9,28 @@
 
 /* The scratchpad work pointer; the dispatch entry bytes select a handler. */
 
-/* The overlay payload: one three-byte colour row per actor row (red at
- * D_801F442C, green at D_801F442D, blue at D_801F442E), and behind it the
- * entry-cell payload Area_FactoryOutsideDoorStart steps by, with the cell bytes at 0x38 and
- * 0x39 and the z and screen-x words at 0x30 and 0x34. */
-extern u8       D_801F442C[];
-extern u8       D_801F442D[];
-extern u8       D_801F442E[];
+#define AREA139_RIBBON_COLOR_COUNT 1
+#define AREA139_MODE_HANDLER_COUNT 4
+#define AREA139_DOOR_ROW_COUNT     4
+#define AREA139_DOOR_COLUMN_COUNT  4
+#define AREA139_STEP_HANDLER_COUNT 5
+#define AREA139_DOOR_SPAWNS_BYTES  12
+#define AREA139_CELL_TRIGGER_BYTES 8
+
+/* Ribbon effect RGB colour row indexed by Area_LineEffectDrawRibbon. */
+/* D_801F442C */
+extern RGBU8    g_AreaFactoryOutsideRibbonColors[AREA139_RIBBON_COLOR_COUNT];
 /* The state handler tables the dispatchers index. */
 /* D_801F4430 */
-extern Callback g_AreaModeHandlers[];
-extern u8       g_AreaFactoryOutsideDoorRows[];
-extern u8       g_AreaFactoryOutsideDoorColumns[];
+extern Callback g_AreaModeHandlers[AREA139_MODE_HANDLER_COUNT];
+extern u8       g_AreaFactoryOutsideDoorRows[AREA139_DOOR_ROW_COUNT];
+extern u8       g_AreaFactoryOutsideDoorColumns[AREA139_DOOR_COLUMN_COUNT];
 /* D_801F4448 */
-extern Callback g_AreaStepHandlers[];
-extern u8       g_AreaFactoryOutsideDoorSpawns[];
+extern Callback g_AreaStepHandlers[AREA139_STEP_HANDLER_COUNT];
+extern u8       g_AreaFactoryOutsideDoorSpawns[AREA139_DOOR_SPAWNS_BYTES];
 /* The game mode the trigger records of this payload match. */
 /* Trigger records: two match bytes, a mode nibble and a flag bit. */
-extern u8       g_AreaFactoryOutsideCellTriggers[];
+extern u8       g_AreaFactoryOutsideCellTriggers[AREA139_CELL_TRIGGER_BYTES];
 
 /* The sprite-word fields above the floor quad's cell coordinate. */
 #define AREA_FLOOR_QUAD_PART ((0x150) << 16)

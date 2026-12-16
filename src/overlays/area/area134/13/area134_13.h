@@ -8,23 +8,39 @@
 #include "sys/exe.h"
 
 /* The row count this overlay clears. */
-#define SCRATCH_COLUMN_COUNT 32
+#define SCRATCH_COLUMN_COUNT              32
+
+#define AREA134_CHASER_ROLL_COUNT         32
+#define AREA134_MODE_HANDLER_COUNT        24
+#define AREA134_ROW1_MODE_HANDLER_COUNT   24
+#define AREA134_CHASER_MODE_HANDLER_COUNT 5
+#define AREA134_QUAD_EMITTER_MODE_COUNT   3
+#define AREA134_RING_MODE_HANDLER_COUNT   4
+#define AREA134_SPIN_MODE_HANDLER_COUNT   4
+#define AREA134_RING_SEGMENT_COUNT        4
+#define AREA134_ACTOR_SELECTION_COUNT     12
 
 /* The scratchpad work pointer; the dispatch entry bytes select a handler. */
 
 /* The game-overlay state bytes the area request paths write. */
 
-extern u8       g_AreaBlackShipAmmoniteChaserRolls[];
+extern u8       g_AreaBlackShipAmmoniteChaserRolls[AREA134_CHASER_ROLL_COUNT];
 /* The state handler tables the dispatchers index. */
 /* D_801F5744 */
-extern Callback g_AreaModeHandlers[];
-extern Callback g_AreaBlackShipAmmoniteRow1ModeHandlers[];
+extern Callback g_AreaModeHandlers[AREA134_MODE_HANDLER_COUNT];
+extern Callback g_AreaBlackShipAmmoniteRow1ModeHandlers[AREA134_ROW1_MODE_HANDLER_COUNT];
 extern s32      g_AreaBlackShipAmmoniteQuadEmitterCount;
-extern Callback g_AreaBlackShipAmmoniteQuadEmitterModeHandlers[];
-extern Callback g_AreaBlackShipAmmoniteRingModeHandlers[];
-extern Callback g_AreaBlackShipAmmoniteSpinModeHandlers[];
-extern s32      D_801F5848[];
-extern s32      D_801F5858[];
+extern Callback g_AreaBlackShipAmmoniteQuadEmitterModeHandlers[AREA134_QUAD_EMITTER_MODE_COUNT];
+extern Callback g_AreaBlackShipAmmoniteRingModeHandlers[AREA134_RING_MODE_HANDLER_COUNT];
+extern Callback g_AreaBlackShipAmmoniteSpinModeHandlers[AREA134_SPIN_MODE_HANDLER_COUNT];
+/* D_801F5848 */
+extern s32      g_AreaBlackShipAmmoniteRingSignsX[AREA134_RING_SEGMENT_COUNT];
+/* D_801F5858 */
+extern s32      g_AreaBlackShipAmmoniteRingSignsY[AREA134_RING_SEGMENT_COUNT];
+/* D_801F5868 */
+extern u8       g_AreaBlackShipAmmoniteActorSelections[AREA134_ACTOR_SELECTION_COUNT];
+/* D_801F5874 */
+extern u8       g_AreaBlackShipAmmoniteLeaderSelections[AREA134_ACTOR_SELECTION_COUNT];
 
 /* The shared work-area reset; the executable map has no name for it yet. */
 
@@ -84,16 +100,16 @@ static inline void Area_EnterMode1(void) {
 /* Claims an actor slot of the given type for party member `member`, at its screen position, and stores the
  * claimed slot in the task's byte 0x0B unless none is free. A statement macro: the member declares u8* work,
  * u8 index, s16 y, s16 x, u8 selection and s32 result. */
-#define AREA_CLAIM_MEMBER_SLOT(member, type)                               \
-    *(void**)&g_Self = &g_Game.members[member];                            \
-    index            = g_PartyFieldOrder[member];                          \
-    y                = g_Game.members[member].screen_y.signed_value;       \
-    x                = g_Game.members[member].screen_x.signed_value;       \
-    selection        = g_AreaBlackShipAmmoniteChaserRolls[0x144u + index]; \
-    result           = Actor_ClaimSlot(type, 0, selection, x, y);          \
-    if ((u8)result != 0xFF) {                                              \
-        work      = SELF(u8);                                              \
-        work[0xB] = result;                                                \
+#define AREA_CLAIM_MEMBER_SLOT(member, type)                          \
+    *(void**)&g_Self = &g_Game.members[member];                       \
+    index            = g_PartyFieldOrder[member];                     \
+    y                = g_Game.members[member].screen_y.signed_value;  \
+    x                = g_Game.members[member].screen_x.signed_value;  \
+    selection        = g_AreaBlackShipAmmoniteActorSelections[index]; \
+    result           = Actor_ClaimSlot(type, 0, selection, x, y);     \
+    if ((u8)result != 0xFF) {                                         \
+        work      = SELF(u8);                                         \
+        work[0xB] = result;                                           \
     }
 
 /* Counts the work byte 0x09 down and takes the given mode when it reaches zero.
@@ -133,6 +149,6 @@ void Area_SpawnType93AtFocus(void);
 void Area_SpawnType99AtFocus(void);
 
 /* D_801F5804 */
-extern Callback g_AreaBlackShipAmmoniteChaserModeHandlers[5];
+extern Callback g_AreaBlackShipAmmoniteChaserModeHandlers[AREA134_CHASER_MODE_HANDLER_COUNT];
 
 #endif

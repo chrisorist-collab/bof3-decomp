@@ -24,9 +24,9 @@ segments:
       - [0x3708, .data, overlay_data_3]
   - name: tail
     type: code
-    start: 0x378C
-    vram: 0x801F638C
+    start: 0x3788
+    vram: 0x801F6388
     align: 2
     subsegments:
-      - [0x378C, .data, overlay_data_tail]
+      - [0x3788, .data, overlay_data_tail]
   - [0x378E]

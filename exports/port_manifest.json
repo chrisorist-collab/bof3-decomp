@@ -490,7 +490,6 @@
     [2149528872,"D_801F3528"],
     [2149528888,"D_801F3538"],
     [2149529008,"D_801F35B0"],
-    [2149529025,"D_801F35C1"],
     [2149529036,"D_801F35CC"],
     [2149529037,"D_801F35CD"],
     [2149529056,"D_801F35E0"],
@@ -515,8 +514,6 @@
     [2149529684,"D_801F3854"],
     [2149529852,"D_801F38FC"],
     [2149529872,"D_801F3910"],
-    [2149529920,"D_801F3940"],
-    [2149529921,"D_801F3941"],
     [2149529992,"D_801F3988"],
     [2149529996,"D_801F398C"],
     [2149530040,"D_801F39B8"],
@@ -525,8 +522,6 @@
     [2149530252,"D_801F3A8C"],
     [2149530256,"D_801F3A90"],
     [2149530272,"D_801F3AA0"],
-    [2149530276,"D_801F3AA4"],
-    [2149530284,"D_801F3AAC"],
     [2149530300,"D_801F3ABC"],
     [2149530376,"D_801F3B08"],
     [2149530396,"D_801F3B1C"],
@@ -567,9 +562,6 @@
     [2149532356,"D_801F42C4"],
     [2149532416,"D_801F4300"],
     [2149532596,"D_801F43B4"],
-    [2149532716,"D_801F442C"],
-    [2149532717,"D_801F442D"],
-    [2149532718,"D_801F442E"],
     [2149532752,"D_801F4450"],
     [2149532988,"D_801F453C"],
     [2149533088,"D_801F45A0"],
@@ -624,8 +616,6 @@
     [2149537332,"D_801F5634"],
     [2149537408,"D_801F5680"],
     [2149537644,"D_801F576C"],
-    [2149537864,"D_801F5848"],
-    [2149537880,"D_801F5858"],
     [2149538000,"D_801F58D0"],
     [2149538076,"D_801F591C"],
     [2149538204,"D_801F599C"],
@@ -641,9 +631,6 @@
     [2149540524,"D_801F62AC"],
     [2149540648,"D_801F6328"],
     [2149540724,"D_801F6374"],
-    [2149540744,"D_801F6388"],
-    [2149540745,"D_801F6389"],
-    [2149540746,"D_801F638A"],
     [2149540788,"D_801F63B4"],
     [2149540980,"D_801F6474"],
     [2149541068,"D_801F64CC"],
@@ -29174,6 +29161,10 @@
         [2149537820,"g_AreaBlackShipAmmoniteQuadEmitterModeHandlers",12],
         [2149537832,"g_AreaBlackShipAmmoniteRingModeHandlers",16],
         [2149537848,"g_AreaBlackShipAmmoniteSpinModeHandlers",16],
+        [2149537864,"g_AreaBlackShipAmmoniteRingSignsX",16],
+        [2149537880,"g_AreaBlackShipAmmoniteRingSignsY",16],
+        [2149537896,"g_AreaBlackShipAmmoniteActorSelections",12],
+        [2149537908,"g_AreaBlackShipAmmoniteLeaderSelections",12],
         [2149538300,"g_AreaBlackShipAmmoniteScripts",20],
         [2149538320,"g_AreaBlackShipAmmoniteScripts14Stream",488],
         [2149538808,"g_AreaBlackShipAmmoniteScripts14",144],
@@ -29550,6 +29541,7 @@
       "code":[2149526528,2149533164],
       "data":[
         [2149526528,"g_AreaModuleId",4],
+        [2149532716,"g_AreaFactoryOutsideRibbonColors",3],
         [2149532720,"g_AreaModeHandlers",16],
         [2149532736,"g_AreaFactoryOutsideDoorRows",4],
         [2149532740,"g_AreaFactoryOutsideDoorColumns",4],
@@ -30960,7 +30952,8 @@
         [2149529368,"g_AreaSample10DoorStepHandlers",20],
         [2149529388,"g_AreaSample10DoorCells",12],
         [2149529400,"g_AreaSample10GateStepHandlers",16],
-        [2149529416,"g_AreaSample10GateTargets",8]
+        [2149529416,"g_AreaSample10GateTargets",8],
+        [2149529920,"g_AreaSample10AnswerArgs",10]
       ],
       "disc_id":"BIN/WORLD04/AREA166.EMI#13",
       "funcs":[
@@ -31167,6 +31160,8 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149530256,"g_AreaHealDoorStepHandlers",20],
+        [2149530276,"g_AreaHealDoorSpawns",8],
+        [2149530284,"g_AreaHealDoorQuadScales",4],
         [2149530288,"g_AreaPlantPulseShades",4],
         [2149530524,"g_AreaHealRoomTriggerBoxes",10]
       ],
@@ -32522,6 +32517,7 @@
         [2149540592,"g_AreaReturnFacingJitters",4],
         [2149540596,"g_AreaDesertMapLeaderStepHandlers",20],
         [2149540616,"g_AreaDirectionOffsets",128],
+        [2149540744,"g_AreaDesertMapCampExits",6],
         [2149540748,"g_AreaDesertMapCampExitCoords",2]
       ],
       "disc_id":"BIN/WORLD04/AREA189.EMI#13",
@@ -32574,8 +32570,8 @@
         [2149540408,2149540416,".data","area_desert_map_sky_handlers"],
         [2149540416,2149540596,".data","overlay_data_2"],
         [2149540596,2149540616,".data","area_desert_map_leader_handlers"],
-        [2149540616,2149540748,".data","overlay_data_3"],
-        [2149540748,2149540750,".data","overlay_data_tail"]
+        [2149540616,2149540744,".data","overlay_data_3"],
+        [2149540744,2149540750,".data","overlay_data_tail"]
       ],
       "units":[
         {"file":"src/overlays/area/area189/13/area189_13.c","includes":["src","include","src/overlays/area/area189/13"],"key":"src/overlays/area/area189/13/area189_13.c"},

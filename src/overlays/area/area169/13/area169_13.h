@@ -7,26 +7,34 @@
 #include "overlays/area/worlds/world04.h"
 
 /* The work origin offset, step and threshold this overlay advances. */
-#define AREA_ORIGIN_OFFSET       0x30
-#define ACTOR_SCREEN_X_STEP      0x10
-#define ACTOR_SCREEN_X_THRESHOLD 0xC0
+#define AREA_ORIGIN_OFFSET             0x30
+#define ACTOR_SCREEN_X_STEP            0x10
+#define ACTOR_SCREEN_X_THRESHOLD       0xC0
+
+#define AREA169_DOOR_STEP_COUNT        5
+#define AREA169_DOOR_SPAWNS_BYTES      8
+#define AREA169_DOOR_QUAD_SCALES_BYTES 4
+#define AREA169_PLANT_PULSE_SHADES     4
+#define AREA169_TRIGGER_BOX_COUNT      2
 
 /* The scratchpad cell holding this mode's work pointer. */
 
 /* The mode byte the handler tests and the overlay's flag word. */
 /* The party position in 16.16 fixed point. */
 /* The payload's first words: the per-state handler pointers. */
-extern Callback g_AreaHealDoorStepHandlers[];
-extern u8       D_801F3AA4[];
+extern Callback g_AreaHealDoorStepHandlers[AREA169_DOOR_STEP_COUNT];
+/* D_801F3AA4 */
+extern u8       g_AreaHealDoorSpawns[AREA169_DOOR_SPAWNS_BYTES];
 
 /* The screen spread of the quad's far edge: a signed byte a sprite row. */
-extern volatile u8 D_801F3AAC[];
+/* D_801F3AAC */
+extern u8 g_AreaHealDoorQuadScales[AREA169_DOOR_QUAD_SCALES_BYTES];
 
 /* The quad's blue level by step, in units of 8. */
 /* D_801F3AB0 */
-extern u8 g_AreaPlantPulseShades[4];
+extern u8 g_AreaPlantPulseShades[AREA169_PLANT_PULSE_SHADES];
 
-extern TriggerBox g_AreaHealRoomTriggerBoxes[2];
+extern TriggerBox g_AreaHealRoomTriggerBoxes[AREA169_TRIGGER_BOX_COUNT];
 
 /* The target's final handler. */
 

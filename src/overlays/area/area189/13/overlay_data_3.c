@@ -1,7 +1,7 @@
 #include "area189_13.h"
 
 /* D_801F6308 */
-Offset2 g_AreaDirectionOffsets[16] ALIGNED(4) = {
+Offset2 g_AreaDirectionOffsets[AREA189_DIRECTION_OFFSET_COUNT] ALIGNED(4) = {
     {-2896, -2896},
     {-1568, -3784},
     {0,     -4096},
@@ -19,4 +19,3 @@ Offset2 g_AreaDirectionOffsets[16] ALIGNED(4) = {
     {-4096, 0    },
     {-3784, -1568}
 };
-u8 D_801F6388[4] = {0xC0, 0x13, 0x16, 0xBF};

@@ -20,11 +20,11 @@ MATCH void Area_SampleGateStart(void) {
 
     work                    = SELF(Actor);
     work->direction         = COORD_INT(work->pos.y) == 0;
-    index                   = COORD_INT(work->pos.x) * 2;
+    index                   = COORD_INT(work->pos.x);
     check                   = SELF(Actor);
-    next_x                  = g_AreaSample9GateTargets[index];
+    next_x                  = g_AreaSample9GateTargets[index].x;
     COORD_INT(check->pos.x) = next_x;
-    next_y                  = D_801F35C1[index];
+    next_y                  = g_AreaSample9GateTargets[index].y;
     state                   = check->header.step;
     COORD_INT(check->pos.z) = -128;
     check->screen_y         = 256;

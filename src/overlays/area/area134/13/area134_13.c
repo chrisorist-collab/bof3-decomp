@@ -771,7 +771,7 @@ MATCH static void Area_AmmoniteClearActor2(void) {
 /* func_801F46EC */
 MATCH static void Area_QuadSpriteDraw(AreaQuadSprite* sprite) {
     DVECTOR   screen;
-    u16       size[2];
+    u16       size[VEC2_AXIS_COUNT];
     s32*      object;
     POLY_FT4* prim;
     u8        shade;
@@ -911,7 +911,7 @@ MATCH static void Area_ZubloRingDrawColumn(void) {
 
 /* func_801F4E64 */
 MATCH static void Area_ZubloRingDraw(s32* center, s32 radius) {
-    u8  scratch[32];
+    u8  scratch[SCRATCH_COLUMN_COUNT];
     s32 i;
     s32 index;
 
@@ -919,7 +919,8 @@ MATCH static void Area_ZubloRingDraw(s32* center, s32 radius) {
     i = 0;
     do {
         index = i & BYTE_MASK;
-        Area_ZubloRingDrawSegment(center, radius, (index << 10), D_801F5848[index], D_801F5858[index]);
+        Area_ZubloRingDrawSegment(center, radius, (index << 10), g_AreaBlackShipAmmoniteRingSignsX[index],
+                                  g_AreaBlackShipAmmoniteRingSignsY[index]);
         i += 1;
     } while (((i & BYTE_MASK)) < 4u);
 }
@@ -928,73 +929,74 @@ MATCH static void Area_ZubloRingDraw(s32* center, s32 radius) {
 #include "overlays/area/shared/Area_ZubloRingDrawSegment.inc.c"
 
 /* D_801F5724 */
-u8 g_AreaBlackShipAmmoniteChaserRolls[32] = {0x03, 0x04, 0x04, 0x05, 0x03, 0x05, 0x04, 0x04, 0x04, 0x03, 0x04,
-                                             0x04, 0x05, 0x05, 0x04, 0x05, 0x1E, 0x1E, 0x3C, 0x3C, 0x3C, 0x3C,
-                                             0x1E, 0x1E, 0x1E, 0x3C, 0x3C, 0x3C, 0x28, 0x28, 0x28, 0x28};
+u8 g_AreaBlackShipAmmoniteChaserRolls[AREA134_CHASER_ROLL_COUNT] = {
+    0x03, 0x04, 0x04, 0x05, 0x03, 0x05, 0x04, 0x04, 0x04, 0x03, 0x04, 0x04, 0x05, 0x05, 0x04, 0x05,
+    0x1E, 0x1E, 0x3C, 0x3C, 0x3C, 0x3C, 0x1E, 0x1E, 0x1E, 0x3C, 0x3C, 0x3C, 0x28, 0x28, 0x28, 0x28};
 
 /* D_801F5744 */
-Callback g_AreaModeHandlers[24]                       = {Area_BlackShipAmmoniteEnterMode1,
-                                                         Area_Row0StepSceneModes,
-                                                         Area_Row0AdvanceMode3,
-                                                         Area_Row0TestCaughtMode4,
-                                                         Area_Row0AdvanceMode5,
-                                                         Area_Row0TestCaughtMode6,
-                                                         Area_Row0AdvanceMode7,
-                                                         Area_Row0TestCaughtMode8,
-                                                         Area_Row0AdvanceMode9,
-                                                         Area_Row0TestCaughtMode10,
-                                                         Area_Row0AdvanceMode11,
-                                                         Area_Row0TestCaughtMode12,
-                                                         Area_ChaserRestart,
-                                                         Area_BlackShipAmmoniteRow0StepDownToMode14,
-                                                         Area_Row0HoldThenMode15,
-                                                         Area_BlackShipAmmoniteRow0StepUpToMode16,
-                                                         Area_Row0HoldThenMode17,
-                                                         Area_BlackShipAmmoniteRow0StepDownToMode18,
-                                                         Area_Row0CountSteps,
-                                                         Area_DoNothing,
-                                                         Area_ChaserRetry,
-                                                         Area_ClearActor,
-                                                         Area_ChaserResolveEscape,
-                                                         Area_Row0CaughtLeader};
+Callback g_AreaModeHandlers[AREA134_MODE_HANDLER_COUNT] = {Area_BlackShipAmmoniteEnterMode1,
+                                                           Area_Row0StepSceneModes,
+                                                           Area_Row0AdvanceMode3,
+                                                           Area_Row0TestCaughtMode4,
+                                                           Area_Row0AdvanceMode5,
+                                                           Area_Row0TestCaughtMode6,
+                                                           Area_Row0AdvanceMode7,
+                                                           Area_Row0TestCaughtMode8,
+                                                           Area_Row0AdvanceMode9,
+                                                           Area_Row0TestCaughtMode10,
+                                                           Area_Row0AdvanceMode11,
+                                                           Area_Row0TestCaughtMode12,
+                                                           Area_ChaserRestart,
+                                                           Area_BlackShipAmmoniteRow0StepDownToMode14,
+                                                           Area_Row0HoldThenMode15,
+                                                           Area_BlackShipAmmoniteRow0StepUpToMode16,
+                                                           Area_Row0HoldThenMode17,
+                                                           Area_BlackShipAmmoniteRow0StepDownToMode18,
+                                                           Area_Row0CountSteps,
+                                                           Area_DoNothing,
+                                                           Area_ChaserRetry,
+                                                           Area_ClearActor,
+                                                           Area_ChaserResolveEscape,
+                                                           Area_Row0CaughtLeader};
 /* D_801F57A4 */
-Callback g_AreaBlackShipAmmoniteRow1ModeHandlers[24]  = {Area_BlackShipAmmoniteRow1EnterMode1,
-                                                         Area_Row1StepSceneModes,
-                                                         Area_Row1AdvanceMode3,
-                                                         Area_Row1TestCaughtMode4,
-                                                         Area_Row1AdvanceMode5,
-                                                         Area_Row1TestCaughtMode6,
-                                                         Area_Row1AdvanceMode7,
-                                                         Area_Row1TestCaughtMode8,
-                                                         Area_Row1AdvanceMode9,
-                                                         Area_Row1TestCaughtMode10,
-                                                         Area_Row1AdvanceMode11,
-                                                         Area_Row1TestCaughtMode12,
-                                                         Area_ClearMode,
-                                                         Area_BlackShipAmmoniteRow1StepDownToMode14,
-                                                         Area_Row1HoldThenMode15,
-                                                         Area_BlackShipAmmoniteRow1StepUpToMode16,
-                                                         Area_Row1HoldThenMode17,
-                                                         Area_BlackShipAmmoniteRow1StepDownToMode18,
-                                                         Area_Row1CountSteps,
-                                                         Area_Row1DoNothing,
-                                                         Area_Row1DoNothing2,
-                                                         Area_Row1ClearActor,
-                                                         Area_Row1ClearActor2,
-                                                         Area_Row1CaughtLeader};
+Callback g_AreaBlackShipAmmoniteRow1ModeHandlers[AREA134_ROW1_MODE_HANDLER_COUNT] = {
+    Area_BlackShipAmmoniteRow1EnterMode1,
+    Area_Row1StepSceneModes,
+    Area_Row1AdvanceMode3,
+    Area_Row1TestCaughtMode4,
+    Area_Row1AdvanceMode5,
+    Area_Row1TestCaughtMode6,
+    Area_Row1AdvanceMode7,
+    Area_Row1TestCaughtMode8,
+    Area_Row1AdvanceMode9,
+    Area_Row1TestCaughtMode10,
+    Area_Row1AdvanceMode11,
+    Area_Row1TestCaughtMode12,
+    Area_ClearMode,
+    Area_BlackShipAmmoniteRow1StepDownToMode14,
+    Area_Row1HoldThenMode15,
+    Area_BlackShipAmmoniteRow1StepUpToMode16,
+    Area_Row1HoldThenMode17,
+    Area_BlackShipAmmoniteRow1StepDownToMode18,
+    Area_Row1CountSteps,
+    Area_Row1DoNothing,
+    Area_Row1DoNothing2,
+    Area_Row1ClearActor,
+    Area_Row1ClearActor2,
+    Area_Row1CaughtLeader};
 /* D_801F5804 */
-Callback g_AreaBlackShipAmmoniteChaserModeHandlers[5] = {
+Callback g_AreaBlackShipAmmoniteChaserModeHandlers[AREA134_CHASER_MODE_HANDLER_COUNT] = {
     Area_WaitPressRight, Area_ChaserRollWatch, Area_ChaserWatchInput, Area_ChaserPauseWait, Area_ChaserClearActor};
 
 /* D_801F5818 */
 s32 g_AreaBlackShipAmmoniteQuadEmitterCount = 0;
 
 /* D_801F581C */
-Callback g_AreaBlackShipAmmoniteQuadEmitterModeHandlers[3] = {Area_QuadEmitterInit, Area_QuadEmitterRun,
-                                                              Area_QuadEmitterEnd};
+Callback g_AreaBlackShipAmmoniteQuadEmitterModeHandlers[AREA134_QUAD_EMITTER_MODE_COUNT] = {
+    Area_QuadEmitterInit, Area_QuadEmitterRun, Area_QuadEmitterEnd};
 /* D_801F5828 */
-Callback g_AreaBlackShipAmmoniteRingModeHandlers[4] = {Area_ZubloRingStart, Area_ZubloRingGrow, Area_ZubloRingFade,
-                                                       Area_ZubloRingClearActor};
+Callback g_AreaBlackShipAmmoniteRingModeHandlers[AREA134_RING_MODE_HANDLER_COUNT] = {
+    Area_ZubloRingStart, Area_ZubloRingGrow, Area_ZubloRingFade, Area_ZubloRingClearActor};
 /* D_801F5838 */
-Callback g_AreaBlackShipAmmoniteSpinModeHandlers[4] = {Area_BlackShipAmmoniteSeedVelocity, Area_TurnSpinEffect,
-                                                       Area_AmmoniteClearActor, Area_AmmoniteClearActor2};
+Callback g_AreaBlackShipAmmoniteSpinModeHandlers[AREA134_SPIN_MODE_HANDLER_COUNT] = {
+    Area_BlackShipAmmoniteSeedVelocity, Area_TurnSpinEffect, Area_AmmoniteClearActor, Area_AmmoniteClearActor2};

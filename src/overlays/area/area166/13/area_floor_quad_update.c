@@ -68,5 +68,5 @@ MATCH void Area_SampleGateClose(void) {
 
 /* func_801F3674 */
 MATCH void Area_AnswerSampleConfirm(void) {
-    AREA_ANSWER_INN_OR_PICK_PAIR(D_801F3940, D_801F3941);
+    AREA_ANSWER_INN_OR_PICK_SPEC(g_AreaSample10AnswerArgs);
 }
