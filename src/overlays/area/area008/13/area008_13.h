@@ -3,34 +3,45 @@
 #include "overlays/area/worlds/world00.h"
 #include "platform/platform.h"
 
-/* The woodchopping trial's score in g_ScriptVars[3]; the top bit ends the trial. */
-#define AREA_TRIAL_SCORE_MASK       0x7F
+#define AREA008_SCORE_FORMAT_BYTES           3
+#define AREA008_CUE_DELAYS_BYTES             12
+#define AREA008_COOLDOWN_DELAYS_BYTES        8
+#define AREA008_TARGET_MODE_HANDLERS_COUNT   15
+#define AREA008_MODE_2_MODE_HANDLERS_COUNT   3
+#define AREA008_ANSWER_SCRIPT_MESSAGES_COUNT 2
+#define AREA008_TIME_FORMAT_BYTES            12
+#define AREA008_COUNT_FORMAT_BYTES           4
+#define AREA008_MODE_HANDLERS_COUNT          10
 
-#define WORLD00_AREA008_SCRATCH_PTR SELF(volatile Actor)
+/* The woodchopping trial's score in g_ScriptVars[3]; the top bit ends the trial. */
+#define AREA_TRIAL_SCORE_MASK                0x7F
+
+#define WORLD00_AREA008_SCRATCH_PTR          SELF(volatile Actor)
 
 /* The world overlay's reading of the shared field work row. */
 
-FAKE_ALIAS_DECL(u16 D_80146876[]);
+#define AREA008_TRIAL_TIMER_COUNT            1
+FAKE_ALIAS_DECL(u16 D_80146876[AREA008_TRIAL_TIMER_COUNT]);
 /* D_801F2C14 */
-extern char        g_AreaScoreFormat[3];
+extern char        g_AreaScoreFormat[AREA008_SCORE_FORMAT_BYTES];
 /* D_801F4674 */
-extern u8          g_AreaCueDelays[12];
+extern u8          g_AreaCueDelays[AREA008_CUE_DELAYS_BYTES];
 /* D_801F4680 */
-extern u8          g_AreaCooldownDelays[8];
+extern u8          g_AreaCooldownDelays[AREA008_COOLDOWN_DELAYS_BYTES];
 /* D_801F46B0 */
-extern Callback    g_AreaTargetModeHandlers[15];
+extern Callback    g_AreaTargetModeHandlers[AREA008_TARGET_MODE_HANDLERS_COUNT];
 /* D_801F46EC */
-extern Callback    g_AreaMode2ModeHandlers[3];
+extern Callback    g_AreaMode2ModeHandlers[AREA008_MODE_2_MODE_HANDLERS_COUNT];
 /* D_801F53F0 */
-extern u16         g_AreaAnswerScriptMessages[2];
+extern u16         g_AreaAnswerScriptMessages[AREA008_ANSWER_SCRIPT_MESSAGES_COUNT];
 /* D_801F53F4 */
 extern volatile u8 g_AreaTrialDelay;
 extern u8          D_801F53F5;
 extern u8          D_801F53F6;
 extern u8          D_801F53F7;
-extern char        g_AreaTimeFormat[];
-extern char        g_AreaCountFormat[];
-extern Callback    g_AreaModeHandlers[10];
+extern char        g_AreaTimeFormat[AREA008_TIME_FORMAT_BYTES];
+extern char        g_AreaCountFormat[AREA008_COUNT_FORMAT_BYTES];
+extern Callback    g_AreaModeHandlers[AREA008_MODE_HANDLERS_COUNT];
 
 /* func_801F3654 */
 void Area_DoNothing(void);

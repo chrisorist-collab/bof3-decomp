@@ -6,8 +6,10 @@
 
 #include "overlays/area/worlds/world00.h"
 
+#define AREA005_ANSWER_REPLIES_COUNT 4
+
 /* D_801F3ADC */
-extern u16 g_AreaAnswerReplies[];
+extern u16 g_AreaAnswerReplies[AREA005_ANSWER_REPLIES_COUNT];
 
 #define AREA005_ANSWER_MESSAGE_COUNT 4
 extern u16 g_AreaAnswerMessages[AREA005_ANSWER_MESSAGE_COUNT];

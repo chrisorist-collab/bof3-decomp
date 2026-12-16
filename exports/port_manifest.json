@@ -23251,9 +23251,7 @@
       "imports":[],
       "load":2149526528,
       "module_id":76,
-      "ptr_aliases":[
-        [2149532180,"g_AreaShardStepHandlers","g_AreaModeHandlers",5]
-      ],
+      "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526548,".data","overlay_header"],
         [2149526548,2149532160,"c","area024_14"],

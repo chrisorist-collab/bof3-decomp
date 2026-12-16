@@ -7,8 +7,10 @@
 #include "overlays/area/worlds/world00.h"
 #include "platform/platform.h"
 
+#define AREA021_PRICE_FORMAT_BYTES 4
+
 /* D_801F2C04 */
-extern char g_AreaPriceFormat[];
+extern char g_AreaPriceFormat[AREA021_PRICE_FORMAT_BYTES];
 
 /* func_801F2C08 */
 void Area_DoNothing(void);

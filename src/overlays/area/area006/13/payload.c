@@ -1,33 +1,43 @@
 #include "area/map.h"
 #include "sys/emi.h"
 
+#define AREA006_EXITS_BYTES        56
+#define AREA006_EXIT_COUNTS_BYTES  4
+#define AREA006_EXIT_LISTS_COUNT   1
+#define AREA006_SETUP_STREAM_BYTES 56
+#define AREA006_SCRIPT_0_BYTES     8
+#define AREA006_SCRIPTS_COUNT      1
+#define AREA006_DEF_TARGET_0_COUNT 20
+#define AREA006_DEF_TARGET_1_COUNT 15
+#define AREA006_DEF_ROWS_COUNT     2
+
 /* D_801F2C00 */
 EMIModuleId g_AreaModuleId = AREA_MODULE_ID(6);
 
 /* D_801F2C04 */
-u8 g_AreaExits[56] = {78, 18, 3, 0,  128, 27, 0, 57, 0,  2,  1,  0,  20, 3, 255, 255, 0, 0, 0,
-                      0,  0,  2, 1,  0,   12, 0, 0,  10, 0,  47, 2,  32, 1, 0,   11,  0, 0, 10,
-                      0,  47, 2, 28, 1,   0,  5, 0,  0,  10, 0,  47, 0,  0, 1,   0,   0, 0};
+u8 g_AreaExits[AREA006_EXITS_BYTES] = {78, 18, 3, 0,  128, 27, 0, 57, 0,  2,  1,  0,  20, 3, 255, 255, 0, 0, 0,
+                                       0,  0,  2, 1,  0,   12, 0, 0,  10, 0,  47, 2,  32, 1, 0,   11,  0, 0, 10,
+                                       0,  47, 2, 28, 1,   0,  5, 0,  0,  10, 0,  47, 0,  0, 1,   0,   0, 0};
 
 /* D_801F2C3C */
-u8 g_AreaExitCounts[4] = {2, 0, 0, 0};
+u8 g_AreaExitCounts[AREA006_EXIT_COUNTS_BYTES] = {2, 0, 0, 0};
 
 /* D_801F2C40 */
-u8* g_AreaExitLists[1] = {g_AreaExits + 0x18};
+u8* g_AreaExitLists[AREA006_EXIT_LISTS_COUNT] = {g_AreaExits + 0x18};
 
 /* D_801F2C44 */
-u8 g_AreaSetupStream[56] = {161, 0, 14, 0,   29, 6,  0, 0,   0,   1,   0,  1,  255, 255, 161, 0, 14,  0, 29,
-                            4,   2, 0,  0,   0,  0,  0, 255, 255, 144, 0,  79, 0,   0,   13,  0, 28,  4, 1,
-                            0,   0, 1,  144, 0,  79, 0, 0,   36,  0,   38, 5,  1,   0,   0,   1, 255, 0};
+u8 g_AreaSetupStream[AREA006_SETUP_STREAM_BYTES] = {
+    161, 0, 14, 0, 29, 6,  0, 0,  0, 1, 0, 1, 255, 255, 161, 0,  14, 0, 29, 4, 2,  0, 0, 0, 0, 0, 255, 255,
+    144, 0, 79, 0, 0,  13, 0, 28, 4, 1, 0, 0, 1,   144, 0,   79, 0,  0, 36, 0, 38, 5, 1, 0, 0, 1, 255, 0};
 
 /* D_801F2C7C */
-u8 g_AreaScript0[8] = {244, 5, 192, 1, 255, 0, 0, 0};
+u8 g_AreaScript0[AREA006_SCRIPT_0_BYTES] = {244, 5, 192, 1, 255, 0, 0, 0};
 
 /* D_801F2C84 */
-u8* g_AreaScripts[1] = {g_AreaScript0};
+u8* g_AreaScripts[AREA006_SCRIPTS_COUNT] = {g_AreaScript0};
 
 /* D_801F2C88 */
-PanelPiece g_AreaDefTarget0[20] = {
+PanelPiece g_AreaDefTarget0[AREA006_DEF_TARGET_0_COUNT] = {
     {10,
      {{-64, 96, -544}, {-64, 96, 0}, {0, 0, -544}, {0, 0, 0}},
      {-3401, -2282, 10},
@@ -99,7 +109,7 @@ PanelPiece g_AreaDefTarget0[20] = {
 };
 
 /* D_801F2FA8 */
-PanelPiece g_AreaDefTarget1[15] = {
+PanelPiece g_AreaDefTarget1[AREA006_DEF_TARGET_1_COUNT] = {
     {9,
      {{-48, 48, -352}, {-48, 48, 0}, {-64, 0, -352}, {-64, 0, 0}},
      {-3833, 1445, -2},
@@ -142,7 +152,7 @@ PanelPiece g_AreaDefTarget1[15] = {
 };
 
 /* D_801F3200 */
-AreaDefRow g_AreaDefRows[2] = {
+AreaDefRow g_AreaDefRows[AREA006_DEF_ROWS_COUNT] = {
     {{20, 1, 0, 24}, g_AreaDefTarget0},
     {{15, 1, 0, 0},  g_AreaDefTarget1}
 };

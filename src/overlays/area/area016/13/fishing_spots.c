@@ -1,8 +1,14 @@
 #include "area016_13.h"
 #include "overlays/area/shared/world_cloud.h"
 
+#define AREA016_EXITS_BYTES        276
+#define AREA016_TILE_RUNS_BYTES    16
+#define AREA016_SETUP_STREAM_BYTES 168
+#define AREA016_SCRIPTS_COUNT      1
+#define AREA016_STEPS_COUNT        1
+
 /* D_801F4D7C */
-WorldMapKey g_AreaYraalWorldMapKeys[9] = {
+WorldMapKey g_AreaYraalWorldMapKeys[AREA016_YRAAL_WORLD_MAP_KEYS_COUNT] = {
     {0x0017, 0x08, 0x00},
     {0x0003, 0x06, 0x00},
     {0x0000, 0x04, 0x00},
@@ -19,13 +25,13 @@ WorldMapKey g_AreaYraalWorldMapKeys[9] = {
  * marks the cell of the row chosen by the work byte 0x0B. The rows after them hold other records at the same stride
  * (the stage readers and map scripts); none is proven to be a node or link graph. */
 /* D_801F4DA0 */
-WorldMapPoint g_AreaMapPoints[3] = {
+WorldMapPoint g_AreaMapPoints[AREA016_MAP_POINTS_COUNT] = {
     {0x27, 0x2C, 0x1E, 0x00},
     {0x30, 0x24, 0x1E, 0x01},
     {0x23, 0x31, 0x1E, 0x0B},
 };
 
-u8 g_AreaExits[276] = {
+u8 g_AreaExits[AREA016_EXITS_BYTES] = {
     0x12, 0x15, 0x17, 0x00, 0x00, 0x4A, 0x80, 0x41, 0x00, 0x01, 0x07, 0x00, 0x1B, 0x14, 0x03, 0x00, 0x80, 0x17, 0x00,
     0x02, 0x00, 0x01, 0x05, 0x00, 0x1F, 0x1B, 0x03, 0x00, 0x00, 0x38, 0x00, 0x25, 0x00, 0x01, 0x07, 0x00, 0x16, 0x18,
     0x03, 0x00, 0x00, 0x02, 0x00, 0x0B, 0x00, 0x01, 0x03, 0x00, 0x27, 0x1E, 0x00, 0x00, 0x00, 0x02, 0x00, 0x14, 0x00,
@@ -43,11 +49,11 @@ u8 g_AreaExits[276] = {
     0x73, 0x00, 0x00, 0x41, 0x00, 0x2B, 0x00, 0x01, 0x07, 0x00,
 };
 
-u8 g_AreaTileRuns[16] = {
+u8 g_AreaTileRuns[AREA016_TILE_RUNS_BYTES] = {
     0x23, 0x1B, 0x87, 0x01, 0x02, 0x80, 0x01, 0x00, 0x39, 0x24, 0x87, 0x01, 0x03, 0x80, 0x01, 0x00,
 };
 
-u8 g_AreaSetupStream[168] = {
+u8 g_AreaSetupStream[AREA016_SETUP_STREAM_BYTES] = {
     0xE0, 0x18, 0x00, 0x0A, 0x00, 0x00, 0x02, 0xE0, 0x18, 0x00, 0x14, 0x00, 0x14, 0x03, 0xE0, 0x18, 0x00, 0x1C, 0x00,
     0x28, 0x03, 0xE0, 0x18, 0x00, 0x23, 0x00, 0x1E, 0x02, 0xE0, 0x18, 0x00, 0x37, 0x00, 0x46, 0x03, 0xE0, 0x18, 0x00,
     0x46, 0x00, 0x32, 0x02, 0xE0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xE0, 0x16, 0x00, 0x0A, 0x00, 0x00, 0x00, 0xE0,
@@ -59,9 +65,9 @@ u8 g_AreaSetupStream[168] = {
     0x03, 0x03, 0x00, 0x38, 0x00, 0x39, 0x06, 0x00, 0x00, 0x01, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00,
 };
 
-u8* g_AreaScripts[1] = {(u8*)g_AreaScripts};
+u8* g_AreaScripts[AREA016_SCRIPTS_COUNT] = {(u8*)g_AreaScripts};
 
-Callback g_AreaSteps[1] = {UI_MessageClearOnCancel};
+Callback g_AreaSteps[AREA016_STEPS_COUNT] = {UI_MessageClearOnCancel};
 
 /* D_801F4F80 */
 AreaLoad g_AreaLoad = {
@@ -90,7 +96,7 @@ AreaLoad g_AreaLoad = {
 /* Key rows: column 0 is matched against g_GameEntryAreaId, columns 1-15 are the
  * values. */
 /* D_801F4FC4 */
-u16 g_AreaRegionMessages[9][16] = {
+u16 g_AreaRegionMessages[AREA016_REGION_MESSAGES_ROWS][AREA016_REGION_MESSAGES_COLS] = {
     {3,  5,  5,  5,  5,  5,  5,  5,  13, 5,  5,  5,  5,  5,  5,  5 },
     {95, 6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6 },
     {23, 7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7 },
@@ -104,21 +110,21 @@ u16 g_AreaRegionMessages[9][16] = {
 
 /* Item pool: 0x00/0x01 record selectors and "Manillo" text. */
 /* D_801F50E4 */
-u8 g_AreaFishingSpots[16] = {
+u8 g_AreaFishingSpots[AREA016_FISHING_SPOTS_BYTES] = {
     0x00, 0x00, 0x01, 0x04, 0xFF, 0x01, 0x01, 0x02, 0x03, 0x16, 0x0B, 0x02, 0x03, 0x08, 0xFF, 0x00,
 };
 /* D_801F50F4 */
-u8 g_AreaManilloName[12] = "Manillo";
+u8 g_AreaManilloName[AREA016_MANILLO_NAME_BYTES] = "Manillo";
 
 /* Step handlers. */
 /* D_801F5100 */
-Callback g_AreaCellCodeStepHandlers[5] = {
+Callback g_AreaCellCodeStepHandlers[AREA016_CELL_CODE_STEP_HANDLERS_COUNT] = {
     Area_InitSceneSpriteActor, Area_SelectWorldMapKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
     Area_ActorZoomOut,
 };
 
 /* D_801F5114 */
-Callback g_AreaScreenModeHandlers[2] = {
+Callback g_AreaScreenModeHandlers[AREA016_SCREEN_MODE_HANDLERS_COUNT] = {
     Area_ActorNextStep,
     Area_RunStepAndSubStep,
 };
@@ -127,7 +133,7 @@ Callback g_AreaScreenModeHandlers[2] = {
 #include "overlays/area/shared/g_AreaStepHandlers.inc.c"
 
 /* D_801F512C */
-Callback g_AreaSubStepHandlers[4] = {
+Callback g_AreaSubStepHandlers[AREA016_SUB_STEP_HANDLERS_COUNT] = {
     Area_SetScreenBottom,
     Area_RaiseHUDBanner,
     Area_HoldHUDBanner,
@@ -136,7 +142,7 @@ Callback g_AreaSubStepHandlers[4] = {
 
 /* Sprite cells: w, h, u0, v0 per sprite id. */
 /* D_801F513C */
-u8 g_AreaHUDSpriteCells[88] = {
+u8 g_AreaHUDSpriteCells[AREA016_HUD_SPRITE_CELLS_BYTES] = {
     112, 48, 0,  0,  56, 16, 8,  80,  56, 8,  8,  96,  56, 16, 8,  104, 128, 24,  0,  56, 8,  24,
     0,   80, 8,  8,  64, 80, 8,  8,   72, 80, 8,  8,   64, 88, 8,  8,   72,  88,  8,  8,  64, 96,
     8,   8,  72, 96, 8,  8,  64, 104, 8,  8,  72, 104, 8,  8,  80, 80,  8,   8,   88, 80, 8,  8,
@@ -146,7 +152,7 @@ u8 g_AreaHUDSpriteCells[88] = {
 /* Panel markers selected by the controller bits. */
 /* clang-format off */
 /* D_801F5194 */
-WorldMapMarker g_AreaHUDMarkers[6] = {
+WorldMapMarker g_AreaHUDMarkers[AREA016_HUD_MARKERS_COUNT] = {
     {0x0010, 6, 0x00},
     {0x0080, 8, 0x00},
     {0x0020, 10, 0x00},
@@ -177,7 +183,7 @@ FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] = {
 };
 
 /* D_801F51D0 */
-Callback g_AreaMode2ModeHandlers[2] = {
+Callback g_AreaMode2ModeHandlers[AREA016_MODE_2_MODE_HANDLERS_COUNT] = {
     Area_InitMapMarker,
     Area_StepStreamSetDrawMode,
 };

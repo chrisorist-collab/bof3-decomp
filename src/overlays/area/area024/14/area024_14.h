@@ -18,9 +18,10 @@
 #define WORLD00_AREA024_SCRATCH_PTR    SELF(volatile Actor)
 
 /* D_801F2C04 */
-extern VECTOR   g_AreaDebrisOrigin;
+extern VECTOR g_AreaDebrisOrigin;
 /* D_801F4214 */
-extern Callback g_AreaShardStepHandlers[];
+#define AREA024_SHARD_STEP_HANDLER_COUNT 4
+extern Callback g_AreaShardStepHandlers[AREA024_SHARD_STEP_HANDLER_COUNT];
 
 /* Area_ExpandSpriteStep */
 /* Area_ExpandSpriteStep */

@@ -7,6 +7,6 @@
 #include "overlays/area/worlds/world00.h"
 
 /* D_80181164 */
-extern EncounterZone* const g_EncounterZones[];
+extern EncounterZone* const g_EncounterZones[AREA_COUNT];
 
 #endif
