@@ -79,7 +79,7 @@ MATCH static void Boss_EnemyScriptMode(s32 index) {
 /* func_800C1AA0 */
 MATCH static void Boss_BeydForceAttack(void) {
     if (g_Battle.encounter == BATTLE_ENC_BEYD_TRAINING_1) {
-        if (D_80146322 != 0) {
+        if (g_BattleTurnCursor != 0) {
             g_BattleCurrentEnemy->turn.damage_flags.value &= ~BATTLER_DAMAGE_DEFENDING;
         }
         g_Battle.action_type = BATTLE_ACTION_ATTACK;
@@ -192,7 +192,7 @@ MATCH static void Boss_InitZigScript(void) {
 
 /* func_800C1E34 */
 MATCH static void Boss_ZigPickEnemyScript(void) {
-    if ((D_801462EC & 0x2800) != 0x800) {
+    if ((g_BattleBossFlagsWord & 0x2800) != 0x800) {
         if (g_BattleCurrentEnemy->turn.damage_flags.value & BATTLER_DAMAGE_DEFENDING) {
             Battle_RequestEnemyScript(8);
         } else {
@@ -337,7 +337,7 @@ MATCH static u8 Boss_RunTraining1Event(u32 mode) {
                 SELF_SET((PartyMember*)g_BattleEnemyBattlers);
                 Battle_RequestEnemyScript(8);
                 g_Battle.boss_flags |= 2;
-            } else if ((D_801462EC & 0x600) == 0x200) {
+            } else if ((g_BattleBossFlagsWord & 0x600) == 0x200) {
                 g_UIPanelMode = 2;
                 UI_MessageStartArea(MSG_BOSS025_026);
                 g_Battle.boss_flags |= 4;
@@ -355,7 +355,7 @@ MATCH static u8 Boss_RunTraining1Event(u32 mode) {
                 }
                 if (g_Battle.turn_cursor == 6 && (LOW(g_Game) & 0xFFFF00) == 0x200) {
                 set_flag:
-                    D_801462E8 |= 0x40;
+                    g_BattleState |= 0x40;
                 }
                 break;
             }

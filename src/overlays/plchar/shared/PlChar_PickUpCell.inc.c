@@ -36,7 +36,7 @@ MATCH s32 PlChar_PickUpCell(s16 x, s16 y) {
         for (i = 0; i < 12; i++) {
             g_TextVariables[0][i] = record[i];
         }
-        D_801490E4[0] = 0;
+        g_TextVariableNameEnd[0] = 0;
         if (Item_Add(ITEM_CATEGORY_ITEM, ITEM_HORSERADISH,
                      HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_FORAGE, ITEM_CATEGORY_ITEM, ITEM_HORSERADISH), 0) &
             BYTE_MASK) {

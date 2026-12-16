@@ -17,7 +17,6 @@
 
 /* SLUS_004.22 data the overlays share, in address order. */
 #define PALETTE_WINDOW_COLOR_COUNT 0x100
-FAKE_ALIAS_DECL(u16 D_80033A08[PALETTE_WINDOW_COLOR_COUNT]);
 /* Main-executable RAM state shared with overlays. */
 /* D_80143C30 */
 extern u32 g_UIPopupRequest;

@@ -83,7 +83,7 @@ MATCH static void BMagic_TornadoStart(void) {
     for (; i < 16; i++) {
         *palette_dest++ = *palette_src++ | 0x8000;
     }
-    g_BattleEffectPalette[0] = D_80036C00[0];
+    g_BattleEffectPalette[0] = g_BattleEffectPaletteSource[0];
     g_Battle.flags |= 0x200;
     g_GfxPalettePending = 1;
 

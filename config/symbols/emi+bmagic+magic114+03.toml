@@ -1,6 +1,6 @@
 ["emi/bmagic/magic114/03"]
 D_80033C00 = { addr = 0x80033C00, type = "u16", size = 0x200, alias = true, source = "Row 2 of the palette arena." }
-D_80036C00 = { addr = 0x80036C00, type = "u16", size = 0x200, alias = true, source = "Row 26 of the palette arena." }
+g_BattleEffectPaletteSource = { addr = 0x80036C00, type = "u16", size = 0x200, alias = true, source = "Row 26 of the palette arena." }
 D_80037C00 = { addr = 0x80037C00, type = "u16", size = 0x200, alias = true, source = "Row 2 of the working copy of the palette banks." }
 g_BattleEffectPalette = { addr = 0x8003AC00, type = "u16", size = 0x200, alias = true, source = "Row 26 of the working copy of the palette banks." }
 Battle_ApplyDamageFlags = { addr = 0x800A9610, type = "func", source = "Applies the damage flags to the selected battlers." }

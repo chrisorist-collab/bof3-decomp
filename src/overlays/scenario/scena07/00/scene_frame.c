@@ -89,10 +89,10 @@ MATCH void Scene_InitDropTrail(void) {
     u8     i;
 
     /* FAKE: the second pointer reproduces retail's copy of the scratch pointer (move into a2). */
-    work         = SELF(Actor);
-    D_800E4C1E   = 0xC0;
-    actor        = work;
-    actor->vel.z = 0;
+    work              = SELF(Actor);
+    g_SceneTrailWidth = 0xC0;
+    actor             = work;
+    actor->vel.z      = 0;
     for (i = 0; i < 16; i++) {
         actor->vel.z += 8388608;
         actor->pos.x.fixed += TO_COORD(1);
@@ -400,7 +400,7 @@ MATCH void Scene_UpdateGlideTrail(void) {
 MATCH void Scene_TrailPrime(void) {
     u8 i;
 
-    D_800E4C1E = 0xC0;
+    g_SceneTrailWidth = 0xC0;
     for (i = 0; i < 32; i++) {
         Area_TrailUpdate(SCENA07_TRAIL);
     }
@@ -999,14 +999,14 @@ MATCH static void Scene_BuildSphereMesh(void) {
         quad[2] = quad[3] = 0x1E1;
         quad += 4;
     }
-    D_800E81D8 = 0;
-    D_800E81DC = ONE;
-    D_800E81E0 = ONE;
+    g_SceneSphereLightX = 0;
+    g_SceneSphereLightY = ONE;
+    g_SceneSphereLightZ = ONE;
     VectorNormal(&SCENE_SPHERE_WORK->normal, &SCENE_SPHERE_WORK->normal);
     shade  = SCENE_SPHERE_WORK->shade;
     vertex = SCENE_SPHERE_WORK->vertices;
     for (col = 0; col < 482; col++) {
-        dot = D_800E81D8 * vertex->vx + D_800E81DC * vertex->vy + D_800E81E0 * vertex->vz;
+        dot = g_SceneSphereLightX * vertex->vx + g_SceneSphereLightY * vertex->vy + g_SceneSphereLightZ * vertex->vz;
         if (dot <= 0) {
             *shade = 0;
         } else {

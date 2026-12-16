@@ -653,7 +653,7 @@ FAKE_ALIAS_DECL(u8 g_BattleActiveBattler_nv);
 /* FAKE: g_Battle.target as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(volatile u8 g_BattleTarget);
 FAKE_ALIAS_DECL(u8 g_BattleTarget_nv);
-FAKE_ALIAS_DECL(u16 D_801463B4);
+FAKE_ALIAS_DECL(u16 g_BattleLevelShown);
 /* D_801463D8 */
 /* g_BattleChoicePanel, g_BattleGeneRowBase, g_BattleGeneComboCursor, g_BattleGeneComboRowBase, and D_80148594..D_801485BE live in include/menu/panel.h. */
 FAKE_ALIAS_DECL(u8* D_801485D8);

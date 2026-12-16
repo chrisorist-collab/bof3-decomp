@@ -15,13 +15,13 @@ MATCH void Actor_StageScratchpadCell(void) {
 
     value    = g_ScratchPad.cells.ray.shade.g;
     flag     = g_ScratchPad.cells.halves[4];
-    counter  = &D_1F800004;
+    counter  = &g_ScratchPadHalf2;
     *counter = value;
     if ((flag != 0) && (g_FacingOffsets[SELF(Actor)->direction].x > 0)) {
         *counter = value + 1;
     }
-    value2    = D_1F80000E;
-    flag2     = D_1F80000C;
+    value2    = g_ScratchPadHalf7;
+    flag2     = g_ScratchPadHalf6;
     counter2  = &g_ScratchPad.cells.halves[3];
     *counter2 = value2;
     if ((flag2 != 0) && (g_FacingOffsets[SELF(Actor)->direction].y > 0)) {

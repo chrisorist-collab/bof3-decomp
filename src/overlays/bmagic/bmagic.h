@@ -491,7 +491,7 @@ typedef struct BMagicTint {
 } BMagicTint;
 
 ASSERT_SIZE(BMagicTint, 0x2);
-FAKE_ALIAS_DECL(u16 D_80036C00[AREA_PALETTE_COLORS]);
+FAKE_ALIAS_DECL(u16 g_BattleEffectPaletteSource[AREA_PALETTE_COLORS]);
 FAKE_ALIAS_DECL(u16 g_BattleEffectPalette[AREA_PALETTE_COLORS]);
 
 /* The four scratch vectors the effect draws project their corners from; the flat name keeps the retail bytes, the scratchpad view does not. */

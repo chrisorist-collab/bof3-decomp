@@ -15,7 +15,7 @@ MATCH void UI_MessageUpdateStepCloseChoice(void) {
         UI_MessageDispatchStep();
     }
     next_step               = g_UIMessageStep;
-    D_801490B8[0]           = 0;
+    g_UIMessagePhase[0]     = 0;
     g_UIPanelTasks[1].state = 3;
     g_UIMessageStep         = next_step + 1;
 }

@@ -102,7 +102,7 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                     u16* offsets;
 
                     index   = *p;
-                    p       = MEM_PTR(u8, D_80010004 + SLUS_LOAD_ADDRESS);
+                    p       = MEM_PTR(u8, g_TextArenaLinkOffset + SLUS_LOAD_ADDRESS);
                     offsets = (u16*)((index << 1) + (uptr)p);
                     p += offsets[0];
                     HOOK_TextObserve(p + 1, HOOK_TEXT_LINK, 0, index);

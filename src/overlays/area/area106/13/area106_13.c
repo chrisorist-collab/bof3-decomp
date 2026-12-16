@@ -211,7 +211,7 @@ MATCH static void Area_TidalCavesInnerDrawRippleRings(s32 size) {
         g_ScratchPadVectors[0].vy = ((radius << 12) >> 10) - 0x2CC0;
         RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x0, &depth, &flag);
         g_ScratchPadVectors[0].vx = -0x3640;
-        D_1F800016                = ((radius << 12) >> 10) - 0x2CC0;
+        g_ScratchPadVector0Y      = ((radius << 12) >> 10) - 0x2CC0;
         RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x1, &depth, &flag);
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(LINE_F2));
         rim            = shade / 2;
@@ -226,7 +226,7 @@ MATCH static void Area_TidalCavesInnerDrawRippleRings(s32 size) {
             g_ScratchPadVectors[0].vy = (u16)SPAD_SCREEN[1] + ((rcos(i * 64) * radius) >> 10);
             RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x0, &depth, &flag);
             g_ScratchPadVectors[0].vx = (u16)SPAD_SCREEN[0] + ((rsin((i + 1) * 64) * radius) >> 10);
-            D_1F800016                = (u16)SPAD_SCREEN[1] + ((rcos((i + 1) * 64) * radius) >> 10);
+            g_ScratchPadVector0Y      = (u16)SPAD_SCREEN[1] + ((rcos((i + 1) * 64) * radius) >> 10);
             RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x1, &depth, &flag);
             GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(LINE_F2));
         }
@@ -236,10 +236,10 @@ MATCH static void Area_TidalCavesInnerDrawRippleRings(s32 size) {
         PSX_SET_SEMI_TRANSPARENT(prim);
         setRGB0(prim, shade / 2, shade / 2, shade);
         g_ScratchPadVectors[0].vx = ((radius << 12) >> 10) - 0x3640;
-        D_1F800016                = -0x2DC0;
+        g_ScratchPadVector0Y      = -0x2DC0;
         RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x0, &depth, &flag);
         g_ScratchPadVectors[0].vx = ((radius << 12) >> 10) - 0x3640;
-        D_1F800016                = -0x2CC0;
+        g_ScratchPadVector0Y      = -0x2CC0;
         RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x1, &depth, &flag);
         GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(LINE_F2));
         fade           = shade / 2;
@@ -254,7 +254,7 @@ MATCH static void Area_TidalCavesInnerDrawRippleRings(s32 size) {
             g_ScratchPadVectors[0].vy = (u16)SPAD_SCREEN[1] + ((rcos(i * 64) * radius) >> 10);
             RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x0, &depth, &flag);
             g_ScratchPadVectors[0].vx = (u16)SPAD_SCREEN[0] + ((rsin((i + 1) * 64) * radius) >> 10);
-            D_1F800016                = (u16)SPAD_SCREEN[1] + ((rcos((i + 1) * 64) * radius) >> 10);
+            g_ScratchPadVector0Y      = (u16)SPAD_SCREEN[1] + ((rcos((i + 1) * 64) * radius) >> 10);
             RotTransPers(&g_ScratchPadVectors[0], (s32*)&prim->x1, &depth, &flag);
             GFX_AddPrim(GFX_LAYER_SCENE_BACK, sizeof(LINE_F2));
         }

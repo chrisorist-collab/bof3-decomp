@@ -51,7 +51,7 @@ MATCH void Area_WorldMapShowSpot(void) {
                             dest[i] = blank;
                         }
                     }
-                    D_801490E4[slot] = 0;
+                    g_TextVariableNameEnd[slot] = 0;
                     slot += 32;
                     from++;
                     dest += 0x20;

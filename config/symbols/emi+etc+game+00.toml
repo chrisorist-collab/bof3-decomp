@@ -759,7 +759,7 @@ g_ItemCategoryLabels = { addr = 0x801C7C34, type = "char", size = 0x28, source =
 g_ItemCategoryLabelPointers = { addr = 0x801C7C5C, type = "u8*", size = 0x14, source = "UI_DrawItemListPanel selects a label by item group." }
 g_ActorTypes = { addr = 0x801C7C70, type = "Callback", size = 0x2EC, source = "187 actor handlers, indexed by the type of each active g_SpawnedActors entry by Actor_DispatchAll; they live in the resident image and in the shared, area and scenario windows." }
 g_WorldMapRegions = { addr = 0x801C7F5C, type = "WorldMapRegion", size = 0x134, source = "world map region steps and map points selected by WorldMap_FindRegion" }
-D_801C7F74 = { addr = 0x801C7F74, type = "u8", size = 0x1, alias = true, source = "The first byte of g_WorldMapRegions, the area id WorldMap_FindRegion compares as it scans the region rows." }
+g_WorldMapRegionAreaIds = { addr = 0x801C7F74, type = "u8", size = 0x1, alias = true, source = "The first byte of g_WorldMapRegions, the area id WorldMap_FindRegion compares as it scans the region rows." }
 g_ActorScreenSpriteModeHandlers = { addr = 0x801C8090, type = "Callback", size = 0xC, source = "The three screen sprite mode handlers Actor_ScreenSpriteUpdate runs by header.mode." }
 s_ActorScreenSpriteScripts = { addr = 0x801C809C, type = "u8", size = 0x8, source = "Scene handler id by entry; Actor_ScreenSpriteStart passes the entry for g_Self->unk_06 to the scene handler dispatcher." }
 g_ActorScreenSpriteTypeHandlers = { addr = 0x801C80A4, type = "Callback", size = 0x18, source = "The six type handlers Actor_ScreenSpriteTypeUpdate runs by the sprite type." }

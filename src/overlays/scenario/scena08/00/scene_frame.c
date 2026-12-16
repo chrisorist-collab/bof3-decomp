@@ -277,7 +277,7 @@ MATCH void Scene_StepSweepTrail(void) {
 
 /* func_801F7B2C */
 MATCH void Scene_StartTrailSweep(void) {
-    D_800E4C1E               = 0xC0;
+    g_SceneTrailWidth        = 0xC0;
     SELF(Actor)->pos.x.fixed = 7012352;
     SELF(Actor)->pos.y.fixed = 4587520;
     SELF(Actor)->pos.z.fixed = TO_COORD(Area_HeightSample(SELF(Actor)->pos.x.fixed, 4587520));
@@ -344,7 +344,7 @@ MATCH void Scene_HoldTrailSweep(void) {
 MATCH void Scene_FadeTrailSweep(void) {
     u8 timer;
 
-    D_800E4C1E -= 0x18;
+    g_SceneTrailWidth -= 0x18;
     timer              = SELF(Actor)->timer - 1;
     SELF(Actor)->timer = timer;
     if (timer == 0) {

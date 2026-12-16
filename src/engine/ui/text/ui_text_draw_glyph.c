@@ -12,7 +12,7 @@ typedef struct MessageWindowBlock {
 
 ASSERT_SIZE(MessageWindowBlock, 0x14);
 
-#define WINDOW      ((MessageWindowBlock*)D_801490B8)
+#define WINDOW      ((MessageWindowBlock*)g_UIMessagePhase)
 #define GLYPH       ((POLY_FT4*)g_GfxPrimCursor)
 
 /* The glyph's cell in the font sheet: 31 glyphs of 8 by 12 texels per row, from '0', below the first 72 rows. */

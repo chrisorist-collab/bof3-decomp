@@ -12,7 +12,7 @@
 #define BMAGIC_LAVABURST_SLOT_DELAY_COUNT 8
 #define BMAGIC_LAVABURST_SPARK_STEP_COUNT 3
 
-FAKE_ALIAS_DECL(u16 D_1F80000A);
+FAKE_ALIAS_DECL(u16 g_ScratchPadHalf5);
 extern PORT(const) Callback g_BMagicLavaburstSparkStepHandlers[BMAGIC_LAVABURST_SPARK_STEP_COUNT];
 extern u8           g_BMagicLavaburstSlotDelays[BMAGIC_LAVABURST_SLOT_DELAY_COUNT];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */

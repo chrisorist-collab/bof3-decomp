@@ -42,18 +42,18 @@ MATCH void UI_MessageChoiceRampStep(void) {
 
     if (g_UIMessageChoiceTimer == 0) {
         if (g_UIMessageChoiceMode == 2) {
-            ramp       = D_801490C8 - CHOICE_RAMP_STEP;
-            D_801490C8 = ramp;
+            ramp                  = g_UIMessageCueCounter - CHOICE_RAMP_STEP;
+            g_UIMessageCueCounter = ramp;
             if (ramp < 0) {
-                D_801490C8            = 0;
+                g_UIMessageCueCounter = 0;
                 g_UIMessageChoiceMode = 0;
                 g_UIWindowChannel &= ~FRONTEND_FLAG_REQUEST_PENDING;
             }
         } else {
-            ramp       = D_801490C8 + CHOICE_RAMP_STEP;
-            D_801490C8 = ramp;
+            ramp                  = g_UIMessageCueCounter + CHOICE_RAMP_STEP;
+            g_UIMessageCueCounter = ramp;
             if (ramp > 0) {
-                D_801490C8            = 0;
+                g_UIMessageCueCounter = 0;
                 g_UIMessageChoiceMode = 0;
                 g_UIWindowChannel &= ~FRONTEND_FLAG_REQUEST_PENDING;
             }
@@ -133,11 +133,11 @@ MATCH void UI_MessageChoiceShiftBegin(void) {
     u16  shifted;
     u8   next;
 
-    counter               = (u16*)&D_801490C8;
+    counter               = (u16*)&g_UIMessageCueCounter;
     next                  = g_UIMessageChoiceStep + 1;
     shifted               = *counter << 4;
     *counter              = shifted;
-    D_801490CA            = g_UIMessageChoiceTimer;
+    g_UIMessageCueTimer   = g_UIMessageChoiceTimer;
     g_UIMessageChoiceStep = next;
 }
 
@@ -148,11 +148,11 @@ MATCH void UI_MessageChoiceShiftStep(void) {
     s16 delta;
     u8  value;
 
-    bb         = &g_UIChoiceBlinkOffset;
-    value      = bb[0] + (D_801490CA >> 8);
-    delta      = D_801490C8;
-    bb[0]      = value;
-    D_801490CA = D_801490CA + delta;
+    bb                  = &g_UIChoiceBlinkOffset;
+    value               = bb[0] + (g_UIMessageCueTimer >> 8);
+    delta               = g_UIMessageCueCounter;
+    bb[0]               = value;
+    g_UIMessageCueTimer = g_UIMessageCueTimer + delta;
     if ((s8)value >= 0) {
         bb[0]                 = 0;
         g_UIMessageChoiceMode = 0;

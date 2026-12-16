@@ -17,8 +17,8 @@ MATCH void UI_MessageReset(void) {
     g_UIMessageState.step         = 0;
     g_UIMessageState.choice_mode  = 0;
     g_UIMessageState.choice_step  = 0;
-    *D_801490BA                   = 0;
-    *D_801490BB                   = 0;
+    *g_UIChoiceBobOffsetBytes     = 0;
+    *g_UIChoiceBlinkOffsetBytes   = 0;
     g_UIMessageState.choice_timer = 0;
     stream                        = g_UIMessageState.cursor;
     msg->flags &= FRONTEND_FLAG_ADVANCE_REQUEST;

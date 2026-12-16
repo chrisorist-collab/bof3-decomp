@@ -312,7 +312,7 @@ FAKE_ALIAS_DECL(u8 g_EmiLoadedCharacterIndex);
 FAKE_ALIAS_DECL(u8 g_SaveGameFlags);
 /* D_80145A54 */
 extern u16 g_GfxTransferDestParams[GFX_TRANSFER_PARAM_COUNT];
-FAKE_ALIAS_DECL(u16 D_80145A7C);
+FAKE_ALIAS_DECL(u16 g_GfxTransferDestY);
 
 /* D_80145ACA */
 extern u16 g_UITextCursorX;
@@ -322,8 +322,8 @@ extern u16 g_UITextCursorY;
 extern u16 g_UITextLineStartX;
 /* D_80145AD0 */
 extern u8  g_UITextCursorStyle;
-FAKE_ALIAS_DECL(u8 D_80145AE5);
-FAKE_ALIAS_DECL(u16 D_801481DA);
+FAKE_ALIAS_DECL(u8 g_SaveFormatSlotDigit);
+FAKE_ALIAS_DECL(u16 g_CameraOrbitAngleY);
 /* D_80148210 */
 extern ScriptState* g_ScriptState;
 /* D_8014832C */
@@ -377,7 +377,7 @@ FAKE_ALIAS_DECL(u16 g_UIMessageChoiceTimer);
 /* D_801490BA and D_801490BB use scalar loads for the cursor animation. */
 FAKE_ALIAS_DECL(s8 g_UIChoiceBobOffset);
 FAKE_ALIAS_DECL(u8 g_UIChoiceBlinkOffset);
-FAKE_ALIAS_DECL(u8 D_801490CF[MESSAGE_CHOICE_ROW_COUNT]);
+FAKE_ALIAS_DECL(u8 g_UIMessageChoiceRowY[MESSAGE_CHOICE_ROW_COUNT]);
 /* Per-character battle effect screen offsets (s8 x, y) indexed by character_id. */
 /* D_80181D98 */
 extern const Offset2S8 g_BattlePartyEffectOffsets[CHAR_ID_SLOT_COUNT];

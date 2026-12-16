@@ -152,9 +152,9 @@ MATCH void Area_MyriaStationDoorSlideOut(void) {
 MATCH void Area_MyriaStationDoorHold(void) {
     s16* slot;
 
-    slot       = &D_1F800038;
-    *slot      = -0x40;
-    D_1F80003A = 0;
+    slot                = &g_ScratchPadScreen2;
+    *slot               = -0x40;
+    g_ScratchPadScreen3 = 0;
     Area_MyriaStationDoorDrawPart(0);
     *slot = 64;
     Area_MyriaStationDoorDrawPart(1);
@@ -177,14 +177,14 @@ MATCH void Area_MyriaStationDoorSlideWide(void) {
 MATCH void Area_MyriaStationDoorLift(void) {
     s16* slot;
 
-    slot       = &D_1F800038;
-    *slot      = -0x180;
-    D_1F80003A = 0;
+    slot                = &g_ScratchPadScreen2;
+    *slot               = -0x180;
+    g_ScratchPadScreen3 = 0;
     Area_MyriaStationDoorDrawPart(0);
     *slot = 384;
     Area_MyriaStationDoorDrawPart(1);
-    *slot      = 0;
-    D_1F80003A = SELF(Actor)->timer << 3;
+    *slot               = 0;
+    g_ScratchPadScreen3 = SELF(Actor)->timer << 3;
     Area_MyriaStationDoorDrawPart(2);
     SELF(Actor)->timer++;
     if (SELF(Actor)->timer >= 49) {
@@ -201,14 +201,14 @@ MATCH void Area_MyriaStationDoorReopen(void) {
     if (g_AreaSceneMode == 2) {
         SYS_ClearFlag(g_SaveData.scene_event_flags, 129);
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
-        slot       = &D_1F800038;
-        *slot      = -0x180;
-        D_1F80003A = 0;
+        slot                = &g_ScratchPadScreen2;
+        *slot               = -0x180;
+        g_ScratchPadScreen3 = 0;
         Area_MyriaStationDoorDrawPart(0);
         *slot = 384;
         Area_MyriaStationDoorDrawPart(1);
-        *slot      = 0;
-        D_1F80003A = 0x180;
+        *slot               = 0;
+        g_ScratchPadScreen3 = 0x180;
         Area_MyriaStationDoorDrawPart(2);
         SELF(Actor)->timer = 96;
         SELF(Actor)->header.step++;
@@ -221,15 +221,15 @@ MATCH void Area_MyriaStationDoorClose(void) {
     u8   x;
     u8   mode;
 
-    slot       = &D_1F800038;
-    x          = SELF(Actor)->timer;
-    D_1F80003A = 0;
-    *slot      = -(x * 4);
+    slot                = &g_ScratchPadScreen2;
+    x                   = SELF(Actor)->timer;
+    g_ScratchPadScreen3 = 0;
+    *slot               = -(x * 4);
     Area_MyriaStationDoorDrawPart(0);
     *slot = SELF(Actor)->timer * 4;
     Area_MyriaStationDoorDrawPart(1);
-    *slot      = 0;
-    D_1F80003A = 0x180;
+    *slot               = 0;
+    g_ScratchPadScreen3 = 0x180;
     Area_MyriaStationDoorDrawPart(2);
     mode = SELF(Actor)->timer;
     if (mode != 0) {
@@ -268,7 +268,7 @@ MATCH static void Area_MyriaStationDoorDrawPart(s32 frame) {
                       &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
         Area_ApplyTileToQuad(g_AreaMyriaStationDoorParts[part].cell, prim, 1);
-        Area_CellAddPrim(TO_COORD(g_AreaMyriaStationDoorParts[part].x) + (D_1F800038 << 9),
+        Area_CellAddPrim(TO_COORD(g_AreaMyriaStationDoorParts[part].x) + (g_ScratchPadScreen2 << 9),
                          TO_COORD(g_AreaMyriaStationDoorParts[part].y), 0, sizeof(POLY_FT4));
         part++;
     }

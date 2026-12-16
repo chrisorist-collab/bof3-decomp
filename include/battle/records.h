@@ -827,7 +827,7 @@ ASSERT_SIZE(BattleSlot, 0x4);
 
 FAKE_ALIAS_DECL(BattleSlot g_BattleTargetRows[BATTLE_TARGET_SLOT_COUNT]);
 FAKE_ALIAS_DECL(BattleSlot g_GeneCombos[GENE_COMBO_SLOT_COUNT]);
-FAKE_ALIAS_DECL(uptr D_801459E8);
+FAKE_ALIAS_DECL(uptr g_GfxFieldSceneOTHead);
 /* Pointer to the active animation-stream bank (area, battle or battle magic). */
 /* D_801459F0 */
 FAKE_ALIAS_DECL(volatile u32 g_Scripts);
@@ -1025,10 +1025,10 @@ typedef enum BattleActionType {
 /* The selected battler's row (g_BattleSelectedActor), stored by func_801D3624. */
 /* FAKE: g_Battle.selected_actor as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(PartyMember* g_BattleSelectedActor);
-FAKE_ALIAS_DECL(u16 D_801463B2);
+FAKE_ALIAS_DECL(u16 g_BattleLevel);
 /* FAKE: g_Battle.action_id as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(volatile u16 g_BattleActionId);
-FAKE_ALIAS_DECL(u16 D_801463C2);
+FAKE_ALIAS_DECL(u16 g_BattlePendingSlotFlags);
 /* The slot that owns the pending panel: battle/battle/15 latches the selected slot
  * into it (func_8009FAE4), battle/battle/03 clears the 0x4000 event bit when the
  * active row's slot matches it (Battle_DefeatEnemy). */
@@ -1044,7 +1044,7 @@ FAKE_ALIAS_DECL(u8 g_BattleEnemies[BATTLE_ENEMIES_SPAN_BYTES]);
  * store in the return-jump delay slot of Battle_EndFormRestore. */
 extern PartyMember* g_BattleEffectBattler;
 /* The selection slot byte; battle/battle/15 re-reads it through a pointer. */
-FAKE_ALIAS_DECL(volatile u8 D_801462E7);
+FAKE_ALIAS_DECL(volatile u8 g_BattleGeneColumn);
 /* The current battler's enemy work row (the row at ENEMY_COMBATANT_BASE that
  * the battle mode is running). battle/battle/03 stores it when it arms a slot
  * (func_801E2170) and battle/battle/15 reads its cells (Battle_TriggerEnemyEvents). */

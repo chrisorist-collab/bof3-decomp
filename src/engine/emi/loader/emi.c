@@ -59,7 +59,7 @@ MATCH void EMI_ArchiveLoad(u32 emi_id) {
     g_EmiRequestedSlotId    = emi_id;
     g_EmiNextSlot           = 0;
     g_EmiStream.upload_bank = 0;
-    D_80146486              = 0;
+    g_EmiVABUploadBusy      = 0;
     g_EmiStream.ring_index  = 1;
     g_EmiStream.ring_slot   = 0;
     g_EmiRingBase           = cd_base;
@@ -268,10 +268,10 @@ MATCH void EMI_VABLoadHeader(void) {
     u16           index;
 
     if (g_EmiStep == 0) {
-        table_word = &g_EmiLoadArg;
-        slot       = g_EmiNextSlot;
-        word       = *table_word;
-        D_80146484 = slot;
+        table_word   = &g_EmiLoadArg;
+        slot         = g_EmiNextSlot;
+        word         = *table_word;
+        g_EmiVABSlot = slot;
 
         word           = g_EmiBankLinks[word].index;
         index          = word;
@@ -318,11 +318,11 @@ MATCH void EMI_VABLoadBody(void) {
         }
 
         FAKE_VOLATILE(u32, g_EmiStream.ring_handlers[g_EmiStream.ring_slot]) = (u32)-1;
-        D_80146486                                                           = 1;
+        g_EmiVABUploadBusy                                                   = 1;
         read_cursor                                                          = g_EmiBytesLeft;
         source_index                                                         = g_EmiNextSlot;
-        D_80146478                                                           = read_cursor + EMI_SECTOR_SIZE;
-        D_80146485                                                           = source_index;
+        g_EmiUploadCursor                                                    = read_cursor + EMI_SECTOR_SIZE;
+        g_EmiSourceIndex                                                     = source_index;
     }
 
     g_EmiRingStates[g_EmiStream.ring_slot] = 4;
@@ -621,7 +621,7 @@ MATCH void EMI_VABUploadBody(void) {
         }
     } else {
         g_EmiStream.upload_bank       = g_EmiStream.entry_bank;
-        g_EmiStream.upload_bytes_left = D_80146478;
+        g_EmiStream.upload_bytes_left = g_EmiUploadCursor;
         *state                        = 0;
     }
     ring   = &g_EmiStream.ring_base;
@@ -630,7 +630,7 @@ MATCH void EMI_VABUploadBody(void) {
                                   g_EmiBanks[g_EmiStream.upload_bank].vab_id);
     g_EmiStream.upload_bytes_left -= sizes[g_EmiStream.ring_index];
     if ((g_EmiStream.upload_bytes_left == 0) && (result == g_EmiBanks[g_EmiStream.upload_bank].vab_id)) {
-        D_80146486 = 0;
+        g_EmiVABUploadBusy = 0;
         while ((s16)SsVabTransCompleted(SS_IMMEDIATE) == 0) {
         }
     }

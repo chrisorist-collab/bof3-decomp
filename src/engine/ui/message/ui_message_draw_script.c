@@ -107,7 +107,7 @@ MATCH void UI_MessageDrawScript(void) {
                         u8 index;
 
                         index = *p;
-                        p     = MEM_PTR(u8, D_80010004 + SLUS_LOAD_ADDRESS);
+                        p     = MEM_PTR(u8, g_TextArenaLinkOffset + SLUS_LOAD_ADDRESS);
                         p += *(u16*)((index << 1) + (uptr)p);
                         HOOK_TextObserve(p + 1, HOOK_TEXT_LINK, 0, index);
                     }

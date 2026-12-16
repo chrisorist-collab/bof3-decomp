@@ -30,8 +30,8 @@ MATCH void Battle_SelectAbility(void) {
         if (*battle_half != ABILITY_ACCESSION) {
             /* a plain store: the volatile one blocks the func_801501E4 delay-slot fill */
             LOBU(g_BattleMessageState) = 1;
-            SYS_CopyString((u8*)&D_80149298, (u8*)&g_Abilities[*battle_half], 12);
-            Battle_QueueEvent(1, 1, 0, 60, (u8*)&D_80149298);
+            SYS_CopyString((u8*)&g_TextVariable14, (u8*)&g_Abilities[*battle_half], 12);
+            Battle_QueueEvent(1, 1, 0, 60, (u8*)&g_TextVariable14);
         }
     }
     if (BATTLER_IS_PLAYER(g_Battle.active_battler)) {
@@ -58,7 +58,7 @@ MATCH void Battle_SelectAbility(void) {
                 Char_AbilityGetCost(ENEMY_COMBATANT(g_Battle.active_battler).slot, action & BYTE_MASK, 1);
         }
     } else {
-        g_Battle.ap_cost = D_801463B8[0];
+        g_Battle.ap_cost = g_BattleGeneAPCost[0];
     }
     if (ap < g_Battle.ap_cost) {
         Battle_OpenPanel();
@@ -233,8 +233,8 @@ MATCH void Battle_TurnItemName(void) {
         return;
     }
     packed = g_Battle.action->ability_id;
-    SYS_CopyString((u8*)&D_80149298, Item_GetRecord(packed >> 8, packed & BYTE_MASK), 12);
-    Battle_QueueEvent(1, 1, 0, 30, (u8*)&D_80149298);
+    SYS_CopyString((u8*)&g_TextVariable14, Item_GetRecord(packed >> 8, packed & BYTE_MASK), 12);
+    Battle_QueueEvent(1, 1, 0, 30, (u8*)&g_TextVariable14);
     g_Battle.selection   = 0;
     g_BattleMessageState = 1;
     g_Battle.ui_step += 1;

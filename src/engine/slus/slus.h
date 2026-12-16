@@ -340,16 +340,16 @@ FAKE_ALIAS_DECL(volatile u16 g_EmiEntryType);
 FAKE_ALIAS_DECL(volatile u32 g_EmiRingBase);
 /* D_8014646C */
 FAKE_ALIAS_DECL(u32 g_EmiStep);
-FAKE_ALIAS_DECL(volatile u32 D_80146478);
+FAKE_ALIAS_DECL(volatile u32 g_EmiUploadCursor);
 /* D_80146480 */
 FAKE_ALIAS_DECL(volatile u8 g_EmiReadStatus);
 /* D_80146481 */
 FAKE_ALIAS_DECL(volatile u8 g_EmiNextSlot);
 /* D_80146483 */
 FAKE_ALIAS_DECL(u8 g_EmiEntryBank);
-FAKE_ALIAS_DECL(volatile u8 D_80146484);
-FAKE_ALIAS_DECL(volatile u8 D_80146485);
-FAKE_ALIAS_DECL(volatile u8 D_80146486);
+FAKE_ALIAS_DECL(volatile u8 g_EmiVABSlot);
+FAKE_ALIAS_DECL(volatile u8 g_EmiSourceIndex);
+FAKE_ALIAS_DECL(volatile u8 g_EmiVABUploadBusy);
 /* D_80146488 */
 FAKE_ALIAS_DECL(s8 g_EmiRingIndex);
 /* D_80146489 */
@@ -368,9 +368,9 @@ extern volatile u32 g_EmiSectorCursor;
 FAKE_ALIAS_DECL(s32 g_SndXAEndSector);
 /* D_80146814 */
 FAKE_ALIAS_DECL(s32 g_SndXACurrentSector);
-FAKE_ALIAS_DECL(s16 D_80146818);
-FAKE_ALIAS_DECL(s8 D_8014682F);
-FAKE_ALIAS_DECL(s8 D_80146832);
+FAKE_ALIAS_DECL(s16 g_SndXAStreamStatus);
+FAKE_ALIAS_DECL(u8 g_SndXAPlayStatus);
+FAKE_ALIAS_DECL(s8 g_SndXASeekDone);
 /* D_80146840 */
 extern u8                g_EmiStreamMode;
 /* D_80146844 */
@@ -384,12 +384,12 @@ extern volatile u32      g_EmiCurrentLba;
 /* D_8014685C */
 extern volatile u32      g_EmiMaxLba;
 /* Retail data D_80147000-D_8014FFFF (one declaration each). */
-FAKE_ALIAS_DECL(u8 D_8014871C[SND_SE_BANK_BYTES]);
-FAKE_ALIAS_DECL(u8 D_80148798[SND_SE_BANK_BYTES]);
-FAKE_ALIAS_DECL(u8 D_80148814[SND_SE_BANK_BYTES]);
-FAKE_ALIAS_DECL(u8 D_80148890[SND_SE_BANK_BYTES]);
-FAKE_ALIAS_DECL(u8 D_8014890C[SND_SE_BANK_BYTES]);
-FAKE_ALIAS_DECL(u8 D_80148988[SND_SE_BANK_BYTES]);
+FAKE_ALIAS_DECL(u8 g_SndBank1SE[SND_SE_BANK_BYTES]);
+FAKE_ALIAS_DECL(u8 g_SndBank2SE[SND_SE_BANK_BYTES]);
+FAKE_ALIAS_DECL(u8 g_SndBank3SE[SND_SE_BANK_BYTES]);
+FAKE_ALIAS_DECL(u8 g_SndBank4SE[SND_SE_BANK_BYTES]);
+FAKE_ALIAS_DECL(u8 g_SndBank5SE[SND_SE_BANK_BYTES]);
+FAKE_ALIAS_DECL(u8 g_SndBank6SE[SND_SE_BANK_BYTES]);
 /* D_80148A18 */
 extern s32 g_SndBank0Header;
 /* D_80148A1C */
@@ -474,13 +474,13 @@ FAKE_ALIAS_DECL(u8 g_UIMessageChoiceStep);
 FAKE_ALIAS_DECL(u8* g_UIMessageScript);
 
 FAKE_ALIAS_DECL(
-    u8 D_801490B8[UI_MESSAGE_ALIAS_BYTES]); /* base form: UI_TextDrawGlyph takes its address and reads [0] */
-FAKE_ALIAS_DECL(s8 D_801490BA[UI_MESSAGE_ALIAS_BYTES]);
-FAKE_ALIAS_DECL(u8 D_801490BB[UI_MESSAGE_ALIAS_BYTES]);
+    u8 g_UIMessagePhase[UI_MESSAGE_ALIAS_BYTES]); /* base form: UI_TextDrawGlyph takes its address and reads [0] */
+FAKE_ALIAS_DECL(s8 g_UIChoiceBobOffsetBytes[UI_MESSAGE_ALIAS_BYTES]);
+FAKE_ALIAS_DECL(u8 g_UIChoiceBlinkOffsetBytes[UI_MESSAGE_ALIAS_BYTES]);
 /* D_801490BC */
 FAKE_ALIAS_DECL(MenuState g_UIMessageWindow);
-FAKE_ALIAS_DECL(s16 D_801490C8); /* cue counter; reads sign at the < 9 test and zero-extends elsewhere */
-FAKE_ALIAS_DECL(s16 D_801490CA);
+FAKE_ALIAS_DECL(s16 g_UIMessageCueCounter); /* cue counter; reads sign at the < 9 test and zero-extends elsewhere */
+FAKE_ALIAS_DECL(s16 g_UIMessageCueTimer);
 /* D_801490CE */
 FAKE_ALIAS_DECL(u8 g_UIPanelPlacement);
 extern s32        D_801492FC;

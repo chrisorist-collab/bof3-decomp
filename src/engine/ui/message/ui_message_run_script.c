@@ -155,7 +155,7 @@ MATCH void UI_MessageRunScript(void) {
             case STRING_LINK:
                 timer_flags = CHAN_FLAGS(chan);
                 p           = CHAN_CURSOR(chan);
-                base_off    = D_80010004;
+                base_off    = g_TextArenaLinkOffset;
                 FAKE_BARRIER();
                 timer_flags |= FRONTEND_FLAG_TIMER_ACTIVE;
                 p += 1;

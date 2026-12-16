@@ -35,7 +35,7 @@ extern PORT(const) Callback g_BossNinaFleeStepHandlers[BOSS_SUB_STEP_COUNT];
 extern PORT(const) Callback g_BossNinaScriptHandlers[BOSS_SCRIPT_MODE_COUNT];
 /* D_800C26E0 */
 extern u8 g_BossNinaEscapeTurns;
-FAKE_ALIAS_DECL(u8 D_80146322);
+FAKE_ALIAS_DECL(u8 g_BattleTurnCursor);
 /* The selection-type byte: battle/records.h names the cell as g_Battle.active_battler but declares only the 6375 byte. */
 extern u8 D_80181B11;
 

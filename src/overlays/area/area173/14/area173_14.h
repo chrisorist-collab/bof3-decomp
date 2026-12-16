@@ -104,23 +104,23 @@ extern PartyMemberMessages g_PartyMemberMessages[AREA173_PARTY_MEMBER_MESSAGES_C
     }
 
 /* Sweeps the three Area_MyriaStationDoorDrawPart frames by the step timer and moves to the next step after limit ticks. */
-#define AREA_SWEEP_STEP(limit)           \
-    s16* slot;                           \
-    u8   x;                              \
-                                         \
-    slot       = &D_1F800038;            \
-    x          = SELF(Actor)->timer;     \
-    D_1F80003A = 0;                      \
-    *slot      = -(x * 8);               \
-    Area_MyriaStationDoorDrawPart(0);    \
-    *slot = SELF(Actor)->timer * 8;      \
-    Area_MyriaStationDoorDrawPart(1);    \
-    *slot = 0;                           \
-    Area_MyriaStationDoorDrawPart(2);    \
-    SELF(Actor)->timer += 1;             \
-    if (SELF(Actor)->timer >= (limit)) { \
-        SELF(Actor)->timer = 0;          \
-        SELF(Actor)->header.step += 1;   \
+#define AREA_SWEEP_STEP(limit)                  \
+    s16* slot;                                  \
+    u8   x;                                     \
+                                                \
+    slot                = &g_ScratchPadScreen2; \
+    x                   = SELF(Actor)->timer;   \
+    g_ScratchPadScreen3 = 0;                    \
+    *slot               = -(x * 8);             \
+    Area_MyriaStationDoorDrawPart(0);           \
+    *slot = SELF(Actor)->timer * 8;             \
+    Area_MyriaStationDoorDrawPart(1);           \
+    *slot = 0;                                  \
+    Area_MyriaStationDoorDrawPart(2);           \
+    SELF(Actor)->timer += 1;                    \
+    if (SELF(Actor)->timer >= (limit)) {        \
+        SELF(Actor)->timer = 0;                 \
+        SELF(Actor)->header.step += 1;          \
     }
 
 void Area_MyriaStationTilesStart(void);

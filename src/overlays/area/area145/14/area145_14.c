@@ -373,7 +373,7 @@ MATCH void Area_ShowFoundKeyItem(void) {
     for (i = 0; i < 12; i++) {
         g_TextVariables[0][i] = record[i];
     }
-    D_801490E4[0] = 0;
+    g_TextVariableNameEnd[0] = 0;
     Item_VitalAdd(VITAL_ITEM_KEY);
     UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM);
     g_GameRequest = GAME_REQUEST_MESSAGE;

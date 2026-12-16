@@ -166,7 +166,7 @@ MATCH void SAVE_ScanCardSlots(void) {
     if (g_SaveSlotFirst != 0) {
         do {
             offset     = i * 0x18;
-            count_word = (u32*)((u8*)&D_8018E9A4 + offset);
+            count_word = (u32*)((u8*)&g_SaveCardFileSize + offset);
             value      = *count_word;
             shift      = value >> 13;
             masked     = count & BYTE_MASK;
@@ -224,7 +224,7 @@ MATCH void Menu_ClearSaveSlots(void) {
         if (g_SaveSlotCount != 0) {
             do {
                 offset = i * 24;
-                if ((&D_8018E9A1)[offset] - '0' == j) {
+                if ((&g_SaveCardSlotDigit)[offset] - '0' == j) {
                     SAVE_AccessFile(1, &g_SaveCardDirectory[offset], 1, 0x1C, 0xEA0);
                     *slot                  = MEM(SaveSlotRow, PSX_ARENA_SAVE_SLOT_ROW);
                     slot->bytes.card_index = i;

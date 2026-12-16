@@ -79,11 +79,11 @@ MATCH static void Battle_OpenMenu(void) {
     g_InputRepeatButtons        = 0;
     g_Battle.selection          = 1;
     g_Battle.cursor.panel_entry = 0;
-    D_801462E7                  = 0;
-    D_801463B2                  = 0;
-    D_801463B4                  = 0;
+    g_BattleGeneColumn          = 0;
+    g_BattleLevel               = 0;
+    g_BattleLevelShown          = 0;
     g_Battle.gene_count         = 0;
-    *D_801463B8                 = 0;
+    *g_BattleGeneAPCost         = 0;
     Battle_SetGeneCount();
     g_Battle.ui_mode  = 0;
     g_BattleUIStep_nv = g_BattleUIStep_nv + 1;
@@ -527,7 +527,7 @@ MATCH static void Battle_GeneGridPick(void) {
             } else {
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
             }
-        } else if (g_Battle.gene_count != 0 && g_BattleMessageSlot->chr.ap >= D_801463B8[0]) {
+        } else if (g_Battle.gene_count != 0 && g_BattleMessageSlot->chr.ap >= g_BattleGeneAPCost[0]) {
             g_Battle.ui_mode += 1;
             return;
         } else {
@@ -868,8 +868,8 @@ MATCH static void Battle_GeneEditPickRow(void) {
         if (g_GeneCombos[LOH(g_BattleGeneComboCursor) + g_BattleGeneComboRowBase].gate_03 == GAME_NONE) {
             state = 4;
         } else {
-            D_801463B4 = 0;
-            state      = 3;
+            g_BattleLevelShown = 0;
+            state              = 3;
         }
         g_Battle.ui_mode = state;
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
@@ -903,7 +903,7 @@ MATCH static void Battle_GeneEditConfirmPrompt(void) {
         return;
     }
     if ((pad & g_InputMasks[BATTLE_INPUT_CONFIRM]) != 0) {
-        if (D_801463B4 == 0) {
+        if (g_BattleLevelShown == 0) {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
             g_BattleUIState += 1;
         } else {
@@ -913,11 +913,11 @@ MATCH static void Battle_GeneEditConfirmPrompt(void) {
         return;
     }
     if (decoded & (PADLright | PADLleft)) {
-        effect_flag = &D_801463B4;
+        effect_flag = &g_BattleLevelShown;
         *effect_flag ^= 1;
     }
     /* Truncating x moves the jump target at +0x80 by four bytes. */
-    FAKE_NO_PROTO(UI_CursorDraw)((D_801463B4 * 34) + 213, 24, 0);
+    FAKE_NO_PROTO(UI_CursorDraw)((g_BattleLevelShown * 34) + 213, 24, 0);
 }
 
 /* Four-byte battle slot rows: the gate byte at +0x03 skips the row, the three
@@ -1689,11 +1689,11 @@ MATCH static u8 Battle_HasGene(u8 selection_id) {
 MATCH static void Battle_SetGeneCount(void) {
     s32 index;
 
-    index         = 0;
-    D_801463B8[0] = 0;
+    index                 = 0;
+    g_BattleGeneAPCost[0] = 0;
     if (g_Battle.gene_count != 0) {
         do {
-            D_801463B8[0] = (D_801463B8[0] + g_GeneAPCosts[g_Battle.genes[index & BYTE_MASK]]);
+            g_BattleGeneAPCost[0] = (g_BattleGeneAPCost[0] + g_GeneAPCosts[g_Battle.genes[index & BYTE_MASK]]);
             index++;
         } while ((u32)(index & BYTE_MASK) < g_Battle.gene_count);
     }

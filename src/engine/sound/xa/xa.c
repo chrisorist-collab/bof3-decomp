@@ -16,13 +16,13 @@ static void SND_FadeCDVolume(s32 level);
 MATCH void SND_XAStartStream(s32 key, s32 unused) {
     s16* req;
 
-    req                       = &D_80146818;
+    req                       = &g_SndXAStreamStatus;
     *req                      = 0;
     g_SndXA.emi_service_state = SND_XA_STATE_SEEK;
     g_SndXA.stream_id         = key;
-    D_8014682F                = 0;
+    g_SndXAPlayStatus         = 0;
     g_SndXA.stop_requested    = 0;
-    D_80146832                = 0;
+    g_SndXASeekDone           = 0;
     g_SndXA.retry_count       = 0;
     g_SndXA.wait_frames       = 0;
     g_EmiStreamMode           = 2;
@@ -145,7 +145,7 @@ MATCH void SND_XAStateSeek(void) {
         g_SndXA.sync_result = 0;
         if (CdSeekP(&g_SndXA.seek_pos) != 0) {
             g_SndXA.emi_service_state = SND_XA_STATE_SEEK_RESULT;
-            D_80146832                = 0;
+            g_SndXASeekDone           = 0;
         }
     }
 }
@@ -161,7 +161,7 @@ MATCH void SND_XAStateSeekResult(void) {
         }
     } else if (g_SndXA.sync_result != 0) {
         g_SndXA.emi_service_state = SND_XA_STATE_READ;
-        D_80146832                = 1;
+        g_SndXASeekDone           = 1;
         g_SndXA.wait_frames       = 0;
     }
 }
@@ -202,7 +202,7 @@ MATCH void SND_XAStateReadProgress(void) {
             g_SndXA.state_frame       = 0;
             g_SndXA.wait_frames       = 0;
             *flag                     = 0;
-            D_8014682F                = 1;
+            g_SndXAPlayStatus         = 1;
         }
     }
 }
@@ -260,7 +260,7 @@ MATCH void SND_XAStatePauseResult(void) {
             g_SndXA.emi_service_state = SND_XA_STATE_WAIT_SYNC;
         }
     } else if (*flag != 0) {
-        D_8014682F                = 2;
+        g_SndXAPlayStatus         = 2;
         g_SndXA.emi_service_state = SND_XA_STATE_IDLE;
         g_SndXA.wait_frames       = 0;
         *flag                     = 0;

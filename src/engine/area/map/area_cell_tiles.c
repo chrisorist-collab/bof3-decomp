@@ -365,9 +365,9 @@ MATCH void Area_CellDrawLayer(s32 layer) {
 
     entry = g_AreaCellPacketLists[layer][g_GfxBufferIndex].head;
     if (entry != NULL) {
-        packet = (u32*)D_801459E8;
+        packet = (u32*)g_GfxFieldSceneOTHead;
         setaddr(packet, entry);
-        D_801459E8 = (uptr)g_AreaCellPacketLists[layer][g_GfxBufferIndex].tail;
+        g_GfxFieldSceneOTHead = (uptr)g_AreaCellPacketLists[layer][g_GfxBufferIndex].tail;
     }
 
     next = layer + 1;
@@ -611,7 +611,7 @@ MATCH void Area_DrawCellSpritePairs(u8* obj, s32 x, s32 y) {
     vector_0                    = vector_2 - 2;
     /* FAKE: finishes the three argument addresses before narrowing the sampled Z. */
     FAKE_ORDER_FENCE();
-    screen                      = D_1F800034;
+    screen                      = g_ScratchPadScreen;
     vx                          = g_ScratchPad.cells.halves[0];
     vy                          = g_ScratchPad.cells.words[1];
     depth_offset                = index * 2;
@@ -627,10 +627,11 @@ MATCH void Area_DrawCellSpritePairs(u8* obj, s32 x, s32 y) {
     RotTransPers3(vector_2, vector_3, vector_0, (s32*)screen, (s32*)(screen + 2), (s32*)(screen + 4), &depth, &flag);
     /* FAKE: keeps the cell index in s4 and the primitive base in s5. */
     FAKE_USE(index);
-    if (DECOMP_WS_PART_VISIBLE_X(screen[0], 0x50, 0x1E1U) && (D_1F800034[3] >= -0x14) && (D_1F800034[1] < 0x105)) {
+    if (DECOMP_WS_PART_VISIBLE_X(screen[0], 0x50, 0x1E1U) && (g_ScratchPadScreen[3] >= -0x14) &&
+        (g_ScratchPadScreen[1] < 0x105)) {
         part = 0;
         if (part < g_SpriteCellPartCounts[index]) {
-            scr = D_1F800034;
+            scr = g_ScratchPadScreen;
             do {
                 /* FAKE: a second set keeps the corner vector base out of the loop pass. */
                 corners = &g_ScratchPadVectors[0];

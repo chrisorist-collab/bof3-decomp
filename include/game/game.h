@@ -324,7 +324,7 @@ extern u8* g_ItemCategoryLabelPointers[ITEM_CATEGORY_COUNT];
 #define ACTOR_TYPE_COUNT 187
 /* D_801C7C70 */
 extern PORT(const) Callback g_ActorTypes[ACTOR_TYPE_COUNT];
-FAKE_ALIAS_DECL(u8 D_801C7F74[WORLD_MAP_REGION_SPAN_BYTES]);
+FAKE_ALIAS_DECL(u8 g_WorldMapRegionAreaIds[WORLD_MAP_REGION_SPAN_BYTES]);
 /* g_ActorScreenSpriteModeHandlers */
 extern PORT(const) Callback g_ActorScreenSpriteModeHandlers[ACTOR_SCREEN_SPRITE_MODE_COUNT];
 /* D_801C809C */

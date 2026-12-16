@@ -61,7 +61,7 @@ MATCH u8 Camera_StepY(s16 target, s8 step) {
         }
     }
     g_AreaCamera.angle.vy = target;
-    D_801481DA            = target + g_AreaCameraBias.vy;
+    g_CameraOrbitAngleY   = target + g_AreaCameraBias.vy;
     return 0;
 }
 
@@ -94,7 +94,7 @@ MATCH u8 Camera_StepZ(s16 target, s8 step) {
     }
     g_AreaCameraAngle.vz = target;
     coord                = (u16)g_AreaCameraBias.vz - ANGLE_45;
-    D_801481DC           = target + coord;
+    g_CameraOrbitAngleZ  = target + coord;
     return 0;
 }
 

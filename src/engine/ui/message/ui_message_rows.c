@@ -43,7 +43,7 @@ MATCH void UI_MessageDrawTextRows(void) {
 
     cursor = g_UIMessageState.cursor;
     for (i = 0; i <= g_UIMessageWindow.last_row; i++) {
-        cursor = UI_TextDrawAt(58, D_801490CF[i], cursor);
+        cursor = UI_TextDrawAt(58, g_UIMessageChoiceRowY[i], cursor);
     }
 }
 
@@ -65,5 +65,6 @@ MATCH void UI_MessageDrawPresetCursor(void) {
 /* func_8015A264 */
 MATCH void UI_MessageDrawChoiceCursor(void) {
     /* Zero-extending the signed x coordinate changes lui to addiu at +0x28. */
-    FAKE_NO_PROTO(UI_CursorDraw)((g_UIPanelCurrent->pos.vx >> 4) + 4, D_801490CF[g_UIMessageWindow.selection_index], 0);
+    FAKE_NO_PROTO(UI_CursorDraw)((g_UIPanelCurrent->pos.vx >> 4) + 4,
+                                 g_UIMessageChoiceRowY[g_UIMessageWindow.selection_index], 0);
 }

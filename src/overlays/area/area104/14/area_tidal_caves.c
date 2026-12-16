@@ -330,10 +330,10 @@ MATCH void Area_BuildMinimap(void) {
         g_GfxTransferSources[g_GfxTransferCount]         = PSX_PACK_ADDR(MEM_PTR(u8, AREA_CODE_BASE));
         g_GfxTransferCount++;
     }
-    D_800396C0[0] = 0xFE10;
-    D_800396C0[1] = 0xDC00;
-    D_800396C0[2] = 0x8908;
-    D_800396C0[3] = 0x85F;
+    g_AreaPaletteMirrorSlot3[0] = 0xFE10;
+    g_AreaPaletteMirrorSlot3[1] = 0xDC00;
+    g_AreaPaletteMirrorSlot3[2] = 0x8908;
+    g_AreaPaletteMirrorSlot3[3] = 0x85F;
     g_GfxPalettePending++;
 }
 
@@ -401,9 +401,9 @@ MATCH static void Area_MinimapDrawOverlay(void) {
 
     if ((g_FrameCount & 7) == 0) {
         if ((g_FrameCount & 8) == 0) {
-            D_800396C6 = 8;
+            g_AreaPaletteMirrorSlot3Color3 = 8;
         } else {
-            D_800396C6 = 0x109F;
+            g_AreaPaletteMirrorSlot3Color3 = 0x109F;
         }
         g_GfxPalettePending++;
     }

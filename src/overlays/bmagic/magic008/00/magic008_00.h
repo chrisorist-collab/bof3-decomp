@@ -92,7 +92,7 @@ void                                           Battle_ClearCellPaletteEntry(Part
                     count                          = --g_GfxTransferCount;                                          \
                     g_GfxTransferSources[count]    = 0;                                                             \
                     g_GfxTransferDestParams[count] = 0;                                                             \
-                    (&D_80145A7C)[count]           = 0;                                                             \
+                    (&g_GfxTransferDestY)[count]   = 0;                                                             \
                 } else {                                                                                            \
                     SELF(PartyMember)->script_record = 0xFF;                                                        \
                     Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);                                       \
@@ -107,7 +107,7 @@ void                                           Battle_ClearCellPaletteEntry(Part
                     count                          = --g_GfxTransferCount;                                          \
                     g_GfxTransferSources[count]    = 0;                                                             \
                     g_GfxTransferDestParams[count] = 0;                                                             \
-                    (&D_80145A7C)[count]           = 0;                                                             \
+                    (&g_GfxTransferDestY)[count]   = 0;                                                             \
                 } else {                                                                                            \
                     SELF(PartyMember)->script_record = 0xFF;                                                        \
                     Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);                                       \

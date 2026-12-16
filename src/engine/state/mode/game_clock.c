@@ -107,12 +107,12 @@ MATCH void Game_CameraOrbitByPad(void) {
         *mirror += AREA_CAMERA_STEP;
     }
     if ((g_PadStates[0].held & PADLright) && (g_AreaCameraAngle.vz < 853)) {
-        u16* mirror = &D_801481DC;
+        u16* mirror = &g_CameraOrbitAngleZ;
         g_AreaCameraAngle.vz += AREA_CAMERA_STEP;
         *mirror += AREA_CAMERA_STEP;
     }
     if ((g_PadStates[0].held & PADLleft) && (g_AreaCameraAngle.vz >= 171)) {
-        u16* mirror = &D_801481DC;
+        u16* mirror = &g_CameraOrbitAngleZ;
         g_AreaCameraAngle.vz -= AREA_CAMERA_STEP;
         *mirror -= AREA_CAMERA_STEP;
     }
@@ -147,7 +147,7 @@ MATCH void Game_EaseCameraToRest(void) {
     if (current != ANGLE_45) {
         if (g_SysThreads[0].tail.game_entry.pad_29[0] == 0) {
             if (current >= ANGLE_45 + 1) {
-                mirror_y       = &D_801481DC;
+                mirror_y       = &g_CameraOrbitAngleZ;
                 mirror_y_value = *mirror_y;
                 current -= AREA_CAMERA_STEP;
                 *pos_y    = current;
@@ -155,14 +155,14 @@ MATCH void Game_EaseCameraToRest(void) {
                 return;
             }
         } else if (current < ANGLE_45) {
-            mirror_y       = &D_801481DC;
+            mirror_y       = &g_CameraOrbitAngleZ;
             mirror_y_value = *mirror_y;
             current += AREA_CAMERA_STEP;
             *pos_y    = current;
             *mirror_y = mirror_y_value + AREA_CAMERA_STEP;
             return;
         }
-        *pos_y     = ANGLE_45;
-        D_801481DC = ANGLE_45;
+        *pos_y              = ANGLE_45;
+        g_CameraOrbitAngleZ = ANGLE_45;
     }
 }

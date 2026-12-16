@@ -145,17 +145,17 @@ MATCH void Area_DesertMapDrawCells(void) {
             g_ScratchPadVectors[0].vy = (y << 7) - (AREA_CELL_ORIGIN + AREA_CELL_HALF);
             cell_index                = ((block & 0xF0) | (y & 0xF)) * 0x60 + (((block & 0xF) << 4) | (x & 0xF));
             rec                       = (s8*)&AREA_MAP_CELLS[cell_index];
-            D_1F800010                = rec;
+            g_ScratchPadCellCursor    = rec;
             g_ScratchPadVectors[0].vz = -(rec[0] * 16);
             gte_ldv0(&g_ScratchPadVectors[0]);
             gte_rtps();
-            gte_stsxy(&D_1F800034[0]);
-            if (D_1F800034[1] >= 0x79) {
-                if (DECOMP_WS_PART_VISIBLE_X(D_1F800034[0], 0xC7, 0x2CF)) {
+            gte_stsxy(&g_ScratchPadScreen[0]);
+            if (g_ScratchPadScreen[1] >= 0x79) {
+                if (DECOMP_WS_PART_VISIBLE_X(g_ScratchPadScreen[0], 0xC7, 0x2CF)) {
                     goto draw;
                 }
                 continue;
-            } else if (!DECOMP_WS_PART_VISIBLE_X(D_1F800034[0], 0x31, 0x1A3)) {
+            } else if (!DECOMP_WS_PART_VISIBLE_X(g_ScratchPadScreen[0], 0x31, 0x1A3)) {
                 continue;
             }
         draw:
@@ -169,11 +169,11 @@ MATCH void Area_DesertMapDrawCells(void) {
 
             /* This draw buffer's packet of the pair. */
             prim                      = (POLY_FT4*)(g_GfxBufferIndex * sizeof(POLY_FT4) + (uptr)cells);
-            LOW(prim->x0)             = LOW(D_1F800034[0]);
+            LOW(prim->x0)             = LOW(g_ScratchPadScreen[0]);
             g_ScratchPadVectors[1].vx = (ux = g_ScratchPadVectors[0].vx) + 0x80;
-            D_1F80001C.vy = uy = g_ScratchPadVectors[0].vy;
-            corner             = D_1F800010;
-            D_1F80001C.vz      = -(((LOW(corner[0]) << 16) >> 24) * 16);
+            g_ScratchPadVector1.vy = uy = g_ScratchPadVectors[0].vy;
+            corner                      = g_ScratchPadCellCursor;
+            g_ScratchPadVector1.vz      = -(((LOW(corner[0]) << 16) >> 24) * 16);
             setVector(&g_ScratchPadVectors[2], ux, uy + 0x80, -(corner[2] * 16));
             /* The far corner reads the first corner's x again. */
             ux = g_ScratchPadVectors[0].vx;
@@ -256,7 +256,7 @@ MATCH static void Area_DesertMapSkyFollow(void) {
     }
 
     vertex                    = g_ScratchPadVectors;
-    screen                    = D_1F800034;
+    screen                    = g_ScratchPadScreen;
     /* Stored through a pointer: a member store lets the scroll loads move above it. */
     out                       = &SELF(Actor)->sort_key;
     *out                      = 0x3200;
@@ -267,8 +267,8 @@ MATCH static void Area_DesertMapSkyFollow(void) {
 
     SELF(Actor)->screen_x = 0xA0;
     if (g_Game.members[0].vars[2] != 0) {
-        SELF(Actor)->screen_y                   = D_1F800034[1];
-        g_Game.members[0].screen_y.signed_value = D_1F800034[1];
+        SELF(Actor)->screen_y                   = g_ScratchPadScreen[1];
+        g_Game.members[0].screen_y.signed_value = g_ScratchPadScreen[1];
     } else {
         SELF(Actor)->screen_y = g_Game.members[0].screen_y.signed_value;
     }
@@ -738,10 +738,10 @@ MATCH void Area_DesertMapLeaderProject(void) {
     setVector(&g_ScratchPadVectors[0], (s16)(((((g_AreaScrollTargetX - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN),
               (s16)(((((g_AreaScrollTargetY - 1) & 0xFFFFFF) + 1) >> 9) - AREA_CELL_ORIGIN),
               -COORD_INT(SELF(Actor)->pos.z) / 2);
-    RotTransPers(&g_ScratchPadVectors[0], (s32*)D_1F800034, &depth, &flag);
+    RotTransPers(&g_ScratchPadVectors[0], (s32*)g_ScratchPadScreen, &depth, &flag);
 
     flags                 = g_SaveData.scene_flag_rows[SCENARIO_DESERT_OF_DEATH];
-    SELF(Actor)->screen_y = D_1F800034[1];
+    SELF(Actor)->screen_y = g_ScratchPadScreen[1];
     SELF(Actor)->vel.z    = 0;
     if (SYS_TestFlag(flags, 9) != 0 && SYS_TestFlag(flags, 10) == 0) {
         g_SpawnedActors[0].header.flags |= ACTOR_FLAG_HIDDEN;

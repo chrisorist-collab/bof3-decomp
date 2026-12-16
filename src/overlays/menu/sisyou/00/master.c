@@ -476,11 +476,11 @@ MATCH static void Master_LessonGrant(void) {
                     }
                     Master_SetNameVariable(g_Game.members[g_MenuMasterCursor].character_index);
                     for (k = 0; k < ABILITY_NAME_LENGTH; k++) {
-                        D_801490F8[k] =
+                        g_TextVariable1[k] =
                             g_Abilities[s_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability].name[k];
                     }
-                    done       = 1;
-                    D_80149104 = 0;
+                    done                   = 1;
+                    g_TextVariable1NameEnd = 0;
                     BIT_ARRAY_SET(g_SaveData.learned_abilities,
                                   s_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability);
                     break;

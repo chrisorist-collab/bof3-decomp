@@ -139,13 +139,13 @@ MATCH void BMagic_LightningBoltDrawArcs(void) {
     vec                          = g_ScratchPadVectorHalves;
     d[0]                         = 0x80;
     g_ScratchEntryWord           = ((SELF(PartyMember)->param.timer + 2) & 0xF) << 8;
-    D_1F800008                   = SELF(PartyMember)->timer;
+    g_ScratchPadHalf4            = SELF(PartyMember)->timer;
     i                            = 1;
     g_ScratchPad.cells.halves[2] = RANDOM_MASK(0x3F);
     vec[0]                       = 0;
     g_ScratchPadVectors[0].vy    = FIXED_MUL(rsin(g_ScratchEntryWord), d[0]);
     g_ScratchPadVectors[0].vz    = 0;
-    if (i < D_1F800008) {
+    if (i < g_ScratchPadHalf4) {
         cell = d + 1;
         do {
             prim = GFX_CURSOR(LINE_G2);

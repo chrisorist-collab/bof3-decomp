@@ -122,10 +122,10 @@ MATCH void Area_CellDrawRing(void) {
                     /* FAKE: retail keeps the row address in v0 and the column offset in v1; pure C swaps them (7 rows). */
                     FAKE_REG(s8*, height_row, "v0");
 
-                    height_row = (s8*)AREA_MAP_CELLS + cell->tile_y * *map_width_ptr * 4;
-                    D_1F800010 = (s8*)(cell->tile_x * 4 + (sptr)height_row);
+                    height_row             = (s8*)AREA_MAP_CELLS + cell->tile_y * *map_width_ptr * 4;
+                    g_ScratchPadCellCursor = (s8*)(cell->tile_x * 4 + (sptr)height_row);
                 }
-                g_ScratchPadVectors[0].vz = -(D_1F800010[0] * 0x10);
+                g_ScratchPadVectors[0].vz = -(g_ScratchPadCellCursor[0] * 0x10);
                 gte_ldv0(&g_ScratchPadVectors[0]);
                 gte_rtps();
                 gte_stsxy(screen_xy);
@@ -145,13 +145,13 @@ MATCH void Area_CellDrawRing(void) {
                     cell->prim_slot = Area_CellAllocPrimSlot();
                     prim_slot       = cell->prim_slot;
                     if (prim_slot != 0) {
-                        east_edge_heights = D_1F800010;
+                        east_edge_heights = g_ScratchPadCellCursor;
                         prim              = g_AreaCellPrims[prim_slot];
                         if (((east_edge_heights[4] < ((*(s32*)east_edge_heights << 0x10) >> 0x18)) |
                              (east_edge_heights[6] < (*(s32*)east_edge_heights >> 0x18))) != 0) {
                             prim[1].pad1 = Area_CellAllocPrimSlot();
                         }
-                        south_edge_heights = D_1F800010;
+                        south_edge_heights = g_ScratchPadCellCursor;
                         next_row_heights   = (s8*)(*map_width_ptr * 4 + (sptr)south_edge_heights);
                         if (((next_row_heights[0] < ((*(s32*)south_edge_heights << 8) >> 0x18)) |
                              (((*(s32*)next_row_heights << 0x10) >> 0x18) < (*(s32*)south_edge_heights >> 0x18))) !=
@@ -169,7 +169,7 @@ MATCH void Area_CellDrawRing(void) {
                         LOWU(cell_packet->x0) = LOWU(*screen_xy);
                         corner_x              = SPAD(0u)->vectors[0].vx;
                         corner_y              = SPAD(0u)->vectors[0].vy;
-                        corner_heights        = D_1F800010;
+                        corner_heights        = g_ScratchPadCellCursor;
                         setVector(&SPAD(0u)->vectors[1], corner_x + 0x80, corner_y,
                                   -(((*(s32*)corner_heights << 0x10) >> 0x18) * 0x10));
                         setVector(&SPAD(0u)->vectors[2], corner_x, corner_y + 0x80, -(corner_heights[2] * 0x10));
@@ -197,7 +197,7 @@ MATCH void Area_CellDrawRing(void) {
                                     *min_corner_height = shifted_heights ^ 0x80;
                                 }
                             }
-                            sort_heights  = D_1F800010;
+                            sort_heights  = g_ScratchPadCellCursor;
                             height_sample = *(u16*)(sort_heights + 2);
                             if (((height_sample & BYTE_MASK) ^ 0x80) < *min_corner_height) {
                                 *min_corner_height = height_sample ^ 0x80;
@@ -238,11 +238,12 @@ MATCH void Area_CellDrawRing(void) {
                                 s8* height_row;
 
                                 height_row = (s8*)(AREA_MAP_CELLS + 1) + cell->tile_y * g_AreaMapBundle.width * 4;
-                                D_1F800010 = (s8*)(cell->tile_x * 4 + (sptr)height_row);
+                                g_ScratchPadCellCursor = (s8*)(cell->tile_x * 4 + (sptr)height_row);
                             }
-                            g_ScratchPadVectors[0].vz = -(D_1F800010[0] * 0x10);
+                            g_ScratchPadVectors[0].vz = -(g_ScratchPadCellCursor[0] * 0x10);
                             wall_y += AREA_CELL_HALF;
-                            setVector(&g_ScratchPadVectors[1], east_x, wall_y, -((s8) * (u16*)(D_1F800010 + 2) * 0x10));
+                            setVector(&g_ScratchPadVectors[1], east_x, wall_y,
+                                      -((s8) * (u16*)(g_ScratchPadCellCursor + 2) * 0x10));
                             gte_ldv3c(&g_ScratchPadVectors[0]);
                             setaddr(g_AreaCellPacketLists[draw_row][buffer_index + (((cell->prim_slot >> 0xC) & 2) ^ 2)]
                                         .tail,
@@ -274,13 +275,13 @@ MATCH void Area_CellDrawRing(void) {
                                 s8* height_row;
 
                                 height_row = (s8*)AREA_MAP_CELLS + (cell->tile_y + 1) * g_AreaMapBundle.width * 4;
-                                D_1F800010 = (s8*)(cell->tile_x * 4 + (sptr)height_row);
+                                g_ScratchPadCellCursor = (s8*)(cell->tile_x * 4 + (sptr)height_row);
                             }
-                            g_ScratchPadVectors[0].vz = -(D_1F800010[0] * 0x10);
+                            g_ScratchPadVectors[0].vz = -(g_ScratchPadCellCursor[0] * 0x10);
                             wall_x += AREA_CELL_HALF;
                             g_ScratchPadVectors[1].vx = wall_x;
                             SPAD(0u)->vectors[1].vy   = south_y;
-                            SPAD(0u)->vectors[1].vz   = -(((*(s32*)D_1F800010 << 0x10) >> 0x18) * 0x10);
+                            SPAD(0u)->vectors[1].vz   = -(((*(s32*)g_ScratchPadCellCursor << 0x10) >> 0x18) * 0x10);
                             gte_ldv3c(&g_ScratchPadVectors[0]);
                             setaddr(g_AreaCellPacketLists[draw_row][buffer_index + (((cell->prim_slot >> 0xB) & 2) ^ 2)]
                                         .tail,

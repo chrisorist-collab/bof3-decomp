@@ -393,11 +393,11 @@ MATCH static void Area_RingDrawDot(void) {
 
     work           = s_AreaRingSlot;
     ratio_x        = (work->offset.vx << 7) / work->scale;
-    x_base         = (u16)D_800E4A00.vx;
+    x_base         = (u16)g_RingScreenCenter.vx;
     i              = 0;
     work->screen.x = (x_base + ratio_x);
     ratio_y        = (work->offset.vy << 7) / work->scale;
-    y_base         = (u16)D_800E4A00.vy;
+    y_base         = (u16)g_RingScreenCenter.vy;
     w              = work;
     work->screen.y = (y_base + ratio_y);
 
@@ -522,7 +522,7 @@ MATCH static void Area_RingDrawFan(s16 radius) {
     pos[1] = SELF(Actor)->pos.y.fixed;
     pos[2] = SELF(Actor)->pos.z.fixed;
     Camera_ProjectPoint(pos, &center);
-    D_800E4A00 = center;
+    g_RingScreenCenter = center;
 
     ring   = (DVECTOR*)(AREA_WORK_AS(u8) + 0x200);
     pos[0] = SELF(Actor)->pos.x.fixed + ((radius * rcos(65408)) >> 4);

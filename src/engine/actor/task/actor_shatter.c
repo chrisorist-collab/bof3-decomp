@@ -145,11 +145,11 @@ MATCH void Actor_ShatterStartDust(void) {
     s32    count;
     s32*   dest2;
 
-    dest       = (s32*)SHATTER_WORK->puffs;
-    count      = 0;
-    dest2      = (s32*)&SHATTER_WORK->puffs[0].vel.vz;
-    D_800E4D40 = 0x40;
-    D_800E4D42 = 0;
+    dest                    = (s32*)SHATTER_WORK->puffs;
+    count                   = 0;
+    dest2                   = (s32*)&SHATTER_WORK->puffs[0].vel.vz;
+    g_ShatterDustBrightness = 0x40;
+    g_ShatterDustSize       = 0;
 loop:
     work         = SELF(Actor);
     *dest        = work->pos.x.fixed;

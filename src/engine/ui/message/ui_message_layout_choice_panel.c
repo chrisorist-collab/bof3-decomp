@@ -17,8 +17,8 @@ MATCH void UI_MessageLayoutChoicePanel(void) {
     row    = 0;
     if (g_UIMessageWindow.last_row >= 0) {
         do {
-            D_801490CF[row & BYTE_MASK] = count;
-            flag                        = 1;
+            g_UIMessageChoiceRowY[row & BYTE_MASK] = count;
+            flag                                   = 1;
             do {
                 switch (*cursor) {
                     case STRING_END:
@@ -59,6 +59,6 @@ MATCH void UI_MessageLayoutChoicePanel(void) {
     g_UIPanelCurrent->u.addr.cells[3] = (g_UIPanelCurrent->v.box.h * 16) / 5;
     count                             = (SCREEN_HALF_HEIGHT + 4) - ((s32)height + g_UIMessageWindow.last_row) / 2;
     for (i = 0; g_UIMessageWindow.last_row >= i; i++) {
-        D_801490CF[i] = count + D_801490CF[i] * TEXT_CHOICE_LINE_HEIGHT + i * 2;
+        g_UIMessageChoiceRowY[i] = count + g_UIMessageChoiceRowY[i] * TEXT_CHOICE_LINE_HEIGHT + i * 2;
     }
 }

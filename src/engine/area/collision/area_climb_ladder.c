@@ -174,7 +174,7 @@ MATCH void Area_SearchGive(void) {
                 g_TextVariables[0][byte_index] = item[byte_index];
                 index += 1;
             } while ((index & BYTE_MASK) < 0xCU);
-            D_801490E4[0] = 0;
+            g_TextVariableNameEnd[0] = 0;
             if (Item_Add(selector, high & BYTE_MASK,
                          HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_SEARCH, selector, high & BYTE_MASK), 0) &
                 BYTE_MASK) {

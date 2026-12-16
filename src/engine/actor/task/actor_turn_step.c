@@ -135,7 +135,7 @@ MATCH void Actor_LeaderExamineChest(void) {
             for (i = 0; i < 12; i++) {
                 g_TextVariables[0][i] = item[i];
             }
-            D_801490E4[0] = 0;
+            g_TextVariableNameEnd[0] = 0;
             if (Item_Add(
                     sel->key.chest.item_type, sel->key.raw >> 8,
                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_CHEST, sel->key.chest.item_type, sel->key.raw >> 8),

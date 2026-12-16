@@ -21,7 +21,7 @@ MATCH void Area_AnswerKombinatRobotGift(void) {
         for (i = 0; i < 12; i++) {
             g_TextVariables[0][i] = record[i];
         }
-        D_801490E4[0] = 0;
+        g_TextVariableNameEnd[0] = 0;
         if (Item_Add(ITEM_CATEGORY_WEAPON, WEAPON_HOMING_BOMB,
                      HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_WEAPON, WEAPON_HOMING_BOMB), 0) &
             BYTE_MASK) {

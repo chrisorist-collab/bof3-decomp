@@ -3,26 +3,49 @@ g_ScratchPad = { addr = 0x1F800000, type = "ScratchPad", size = 0x400, alias = t
 g_ScratchPadHalves = { addr = 0x1F800000, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.cells.halves[0]", source = "ScratchPad.cells.halves[0] at 0x1F800000." }
 g_ScratchPadWords = { addr = 0x1F800000, type = "s32", alias = true, field = "g_ScratchPad.cells.words", source = "ScratchPad base at 0x1F800000 read as signed words." }
 g_ScratchEntryWord = { addr = 0x1F800002, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.cells.halves[1]", source = "Alias of g_ScratchPad.cells.halves[1] (spawn record / area entity entry data)." }
-D_1F800004 = { addr = 0x1F800004, type = "u8", size = 0x1, alias = true, field = "g_ScratchPad.cells.halves[2]", source = "ScratchPad.cells.words[1]: a map-coordinate counter (Actor_StageScratchpadCell) and the party archive load's temporary word." }
+g_ScratchPadHalf2 = { addr = 0x1F800004, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.cells.halves[2]", source = "ScratchPad.cells.words[1]: a map-coordinate counter (Actor_StageScratchpadCell) and the party archive load's temporary word." }
 g_ScratchPadWord1 = { addr = 0x1F800004, type = "s32", size = 0x4, alias = true, field = "g_ScratchPad.cells.words[1]", source = "ScratchPad.cells.words[1] at 0x1F800004." }
 D_1F800006 = { addr = 0x1F800006, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.cells.halves[3]", source = "ScratchPad.cells.halves[3]: the second map-coordinate counter (Actor_StageScratchpadCell)." }
-D_1F800008 = { addr = 0x1F800008, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.cells.halves[4]", source = "ScratchPad.cells.words[2]: the staged x coordinate and its per-axis bias flag (Actor_StageScratchpadCell, Actor_StepWalk)." }
+g_ScratchPadHalf4 = { addr = 0x1F800008, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.cells.halves[4]", source = "ScratchPad.cells.words[2]: the staged x coordinate and its per-axis bias flag (Actor_StageScratchpadCell, Actor_StepWalk)." }
 g_ScratchPadWord2 = { addr = 0x1F800008, type = "s32", size = 0x4, alias = true, field = "g_ScratchPad.cells.words[2]", source = "ScratchPad.cells.words[2] at 0x1F800008." }
-D_1F80000A = { addr = 0x1F80000A, type = "u16", size = 0x2, alias = true, field = "g_ScratchPad.cells.halves[5]", source = "ScratchPad.cells.halves[5]: the staged x source halfword (Actor_StageScratchpadCell)." }
-D_1F80000C = { addr = 0x1F80000C, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.cells.halves[6]", source = "ScratchPad.cells.words[3]: the staged y bias flag, the tile-window half-width (Area_CellDrawRing) and the scene math word." }
-D_1F80000E = { addr = 0x1F80000E, type = "u16", size = 0x2, alias = true, field = "g_ScratchPad.cells.halves[7]", source = "ScratchPad.cells.halves[7]: the staged y source halfword (Actor_StageScratchpadCell)." }
-D_1F800010 = { addr = 0x1F800010, size = 0x4, alias = true, field = "g_ScratchPad.area_load_record", source = "ScratchPad.unk_10: scena00 points the cell at the area load record's rotation offset and steps the camera through it." }
+g_ScratchPadHalf5 = { addr = 0x1F80000A, type = "u16", size = 0x2, alias = true, field = "g_ScratchPad.cells.halves[5]", source = "ScratchPad.cells.halves[5]: the staged x source halfword (Actor_StageScratchpadCell)." }
+g_ScratchPadHalf6 = { addr = 0x1F80000C, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.cells.halves[6]", source = "ScratchPad.cells.words[3]: the staged y bias flag, the tile-window half-width (Area_CellDrawRing) and the scene math word." }
+g_ScratchPadHalf7 = { addr = 0x1F80000E, type = "u16", size = 0x2, alias = true, field = "g_ScratchPad.cells.halves[7]", source = "ScratchPad.cells.halves[7]: the staged y source halfword (Actor_StageScratchpadCell)." }
+g_ScratchPadCellCursor = { addr = 0x1F800010, size = 0x4, alias = true, field = "g_ScratchPad.area_load_record", source = "ScratchPad.unk_10: scena00 points the cell at the area load record's rotation offset and steps the camera through it." }
 g_ScratchPadVectors = { addr = 0x1F800014, type = "SVECTOR", size = 0x20, alias = true, field = "g_ScratchPad.vectors", source = "ScratchPad.vectors: the four SVECTORs RotTransPers4 projects; the area sprite and effect passes write the vertices." }
-D_1F80001C = { addr = 0x1F80001C, type = "SVECTOR", size = 0x8, alias = true, field = "g_ScratchPad.vectors[1]", source = "ScratchPad.vectors[1]: the second corner vector RotTransPers4 projects, written on its own by the tile-ring draw (Area_CellDrawRing)." }
+g_ScratchPadVector0Y = { addr = 0x1F800016, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.vectors[0].vy", source = "Alias of g_ScratchPad.vectors[0].vy." }
+g_ScratchPadVector0Z = { addr = 0x1F800018, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.vectors[0].vz", source = "Alias of g_ScratchPad.vectors[0].vz." }
+g_ScratchPadVector1 = { addr = 0x1F80001C, type = "SVECTOR", size = 0x8, alias = true, field = "g_ScratchPad.vectors[1]", source = "ScratchPad.vectors[1]: the second corner vector RotTransPers4 projects, written on its own by the tile-ring draw (Area_CellDrawRing)." }
 D_1F800024 = { addr = 0x1F800024, type = "SVECTOR", alias = true, field = "g_ScratchPad.vectors[2]", source = "ScratchPad.vectors[2]: the third corner vector RotTransPers4 projects, written on its own by the tile-ring draw (Area_CellDrawRing)." }
 D_1F80002C = { addr = 0x1F80002C, type = "SVECTOR", size = 0x4, alias = true, field = "g_ScratchPad.vectors[3]", source = "ScratchPad.vectors[3]: the fourth corner vector RotTransPers4 projects, written on its own by the tile-ring draw (Area_CellDrawRing)." }
+g_ScratchPadScreen = { addr = 0x1F800034, type = "s16", size = 0xC, alias = true, field = "g_ScratchPad.screen", source = "Alias of g_ScratchPad.screen." }
+g_ScratchPadScreen2 = { addr = 0x1F800038, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.screen[2]", source = "Alias of g_ScratchPad.screen[2]." }
+g_ScratchPadScreen3 = { addr = 0x1F80003A, type = "s16", size = 0x2, alias = true, field = "g_ScratchPad.screen[3]", source = "Alias of g_ScratchPad.screen[3]." }
 g_Self = { addr = 0x1F800044, size = 0x4, field = "g_ScratchPad.self", source = "ScratchPad.task: the work record the current overlay runs; each header types it with a g_Self view." }
 g_TextArenaOffsets = { addr = 0x80010000, type = "u16", alias = true, source = "Loaded area/UI text offset table at PSX_ARENA_TEXT (0x80010000)." }
+g_TextArenaLinkOffset = { addr = 0x80010004, type = "s32", size = 0x4, alias = true, source = "STRING_LINK subtable offset word at PSX_ARENA_TEXT + 0x04." }
+g_TextArenaOffset4 = { addr = 0x80010008, type = "u16", size = 0x2, alias = true, source = "AREA_MESSAGE_TABLE->offsets[4] at PSX_ARENA_TEXT + 0x08." }
 g_LZ77DecodeContext = { addr = 0x800327A0, alias = true, source = "LZ77 streaming decompression context used by LZ77_DecodeBegin and LZ77_DecodeStep." }
 jtbl_800327B0 = { addr = 0x800327B0, type = "Callback", alias = true, source = "The switch table of LZ77_DecodeStep: the jump targets of its jr dispatch." }
 D_80033A08 = { addr = 0x80033A08, type = "u16", alias = true, source = "Window colors, 0x40 bytes per window style." }
+g_BattleEffectPaletteSource = { addr = 0x80036C00, type = "u16", size = 0x200, alias = true, source = "Master palette arena row 26 source buffer." }
+g_AreaPaletteMirrorSlot3 = { addr = 0x800396C0, type = "u16", size = 0x40, alias = true, source = "GAME_PALETTE_MIRROR slot 3 base." }
+g_AreaPaletteMirrorSlot3Color3 = { addr = 0x800396C6, type = "u16", size = 0x2, alias = true, source = "GAME_PALETTE_MIRROR slot 3 color 3." }
+g_AreaPaletteMirrorSlot3End = { addr = 0x800396FE, type = "u16", size = 0x2, alias = true, source = "GAME_PALETTE_MIRROR slot 3 final color halfword." }
 Battle_UpdateChoicePanelMode = { addr = 0x800B0180, type = "func", alias = true, source = "Cross-overlay panel handler in g_UIPanels[5], owned by emi/battle/battle/15." }
 Battle_UpdatePanelMode = { addr = 0x800B2088, type = "func", alias = true, source = "Cross-overlay panel handler in g_UIPanels[8], owned by emi/battle/battle/15." }
+g_AreaSceneRecordCount = { addr = 0x800E3800, type = "u8", size = 0x1, alias = true, source = "Scene record count byte at PSX_ARENA_SCENES." }
+g_AreaLighthouseTraceHeadX = { addr = 0x800E4800, type = "s16", size = 0x2, alias = true, source = "Lighthouse trace head X coordinate in PSX_ARENA_AREA_WORK." }
+g_RingScreenCenter = { addr = 0x800E4A00, type = "DVECTOR", size = 0x4, alias = true, source = "Ring screen center vector before g_RingScreenPoints." }
+g_AreaTrailWidth = { addr = 0x800E4B3E, type = "u16", size = 0x2, alias = true, source = "Trail width halfword at PSX_ARENA_AREA_WORK + 0x33E." }
+g_SceneTrailWidth = { addr = 0x800E4C1E, type = "u16", size = 0x2, alias = true, source = "Scenario trail width halfword at PSX_ARENA_AREA_WORK + 0x41E." }
+g_ShatterDustBrightness = { addr = 0x800E4D40, type = "s8", size = 0x1, alias = true, source = "Shatter dust brightness byte at PSX_ARENA_AREA_WORK + 0x540." }
+g_ShatterDustSize = { addr = 0x800E4D42, type = "s16", size = 0x2, alias = true, source = "Shatter dust size halfword at PSX_ARENA_AREA_WORK + 0x542." }
+g_AreaLighthouseTrailAngle = { addr = 0x800E5500, type = "u16", size = 0x2, alias = true, source = "Lighthouse trail spin angle at PSX_ARENA_AREA_WORK + 0xD00." }
+g_AreaLighthouseTrailSpinActive = { addr = 0x800E5502, type = "u8", size = 0x1, alias = true, source = "Lighthouse trail spin active flag at PSX_ARENA_AREA_WORK + 0xD02." }
+g_SceneSphereLightX = { addr = 0x800E81D8, type = "s32", size = 0x4, alias = true, source = "Scene sphere light normal X at PSX_ARENA_AREA_WORK + 0x39D8." }
+g_SceneSphereLightY = { addr = 0x800E81DC, type = "s32", size = 0x4, alias = true, source = "Scene sphere light normal Y at PSX_ARENA_AREA_WORK + 0x39DC." }
+g_SceneSphereLightZ = { addr = 0x800E81E0, type = "s32", size = 0x4, alias = true, source = "Scene sphere light normal Z at PSX_ARENA_AREA_WORK + 0x39E0." }
 g_AreaMapBundle = { addr = 0x80104000, type = "AreaMapBundle", size = 0x30, alias = true, source = "Header of the area map bundle." }
 g_AreaCells = { addr = 0x8012C000, type = "AreaCell", size = 0x1880, source = "The area cells." }
 g_AreaCellPrims = { addr = 0x8012D880, type = "POLY_FT4", size = 0x14000, source = "The primitives of the area cells." }
@@ -191,6 +214,7 @@ g_GfxPalettePending = { addr = 0x80145988, type = "u8", size = 0x1, source = "Pa
 g_GfxPrimCursor = { addr = 0x8014598C, type = "u8*", size = 0x4, source = "Label primitive context." }
 g_GfxLayerLinks = { addr = 0x80145990, type = "OT_TYPE", size = 0x40, source = "The two buffers' eight layer link words: SYS_PrepareFrame points each g_GfxOTHeads entry at one and SYS_LinkOT passes its address to AddPrims." }
 g_GfxOTHeads = { addr = 0x801459D0, type = "OT_TYPE*", size = 0x20, source = "The eight ordering-table heads: SYS_PrepareFrame seeds each layer's chain anchor and SYS_LinkOT splices the chains into the frame's order table." }
+g_GfxFieldSceneOTHead = { addr = 0x801459E8, type = "uptr", alias = true, field = "g_GfxOTHeads[6]", source = "Alias of g_GfxOTHeads[GFX_LAYER_FIELD_SCENE]." }
 g_AreaRuntime = { addr = 0x801459F0, type = "AreaRuntimePointers", size = 0x10, source = "The four runtime pointers the loader publishes together (scripts, scene_records, work, code_base)." }
 g_Scripts = { addr = 0x801459F0, type = "u32", size = 0x4, alias = true, field = "g_AreaRuntime.scripts", source = "Pointer to the active script table: Script_Begin hands a record of it to Script_Seek." }
 g_SceneActorDefs = { addr = 0x801459F4, type = "AreaActorDef*", size = 0x4, alias = true, field = "g_AreaRuntime.scene_records", source = "The loaded scene's actor definition records, published by SYS_StartFrontend from the scene table's first record." }
@@ -199,6 +223,7 @@ g_GfxUploadCursor = { addr = 0x801459FC, type = "u8*", size = 0x4, alias = true,
 g_GfxTransferCount = { addr = 0x80145A00, type = "u8", size = 0x1, source = "Count of queued VRAM transfers: Actor_SelectSprite appends and GFX_UpdateTransferQueue drains it." }
 g_GfxTransferSources = { addr = 0x80145A04, type = "PsxAddress", size = 0x50, source = "Queued GFX transfer source pointers (20 entries, slus.h)." }
 g_GfxTransferDestParams = { addr = 0x80145A54, type = "u16", size = 0x50, source = "Queued GFX transfer destination parameters (40 halfwords, slus.h)." }
+g_GfxTransferDestY = { addr = 0x80145A7C, type = "u16", alias = true, field = "g_GfxTransferDestParams[20]", source = "Second half of g_GfxTransferDestParams (rect.y entries)." }
 g_PadStates = { addr = 0x80145AA4, type = "PadState", size = 0x10, source = "The two pads' state records that SYS_UpdateKeyState publishes from PadRead(0): held now, held last frame and newly pressed buttons." }
 g_InputPressed = { addr = 0x80145AA8, type = "u16", alias = true, source = "g_PadStates[0].pressed, the buttons newly pressed this frame." }
 g_InputMasks = { addr = 0x80145AB4, type = "u16", size = 0x12, source = "Button masks of the controller." }
@@ -209,6 +234,7 @@ g_UITextCursorY = { addr = 0x80145ACC, type = "u16", size = 0x2, source = "Verti
 g_UITextLineStartX = { addr = 0x80145ACE, type = "u16", size = 0x2, source = "Horizontal origin restored by UI_TextDrawGlyphs on STRING_NEWLINE." }
 g_UITextCursorStyle = { addr = 0x80145AD0, type = "u8", size = 0x1, source = "UITextCursorState style byte cleared by UI_TextDraw." }
 g_UITextFormatBuffer = { addr = 0x80145AD4, type = "u8", size = 0x100, source = "Buffer for formatted UI text. Size: the gap to the next row, an upper bound." }
+g_SaveFormatSlotDigit = { addr = 0x80145AE5, type = "u8", size = 0x1, alias = true, field = "g_UITextFormatBuffer[0x11]", source = "Slot digit byte of g_UITextFormatBuffer." }
 g_PaletteFades = { addr = 0x80145BD4, type = "PaletteFade", size = 0x180, source = "Palette fade table: one PaletteFade row per fading target, claimed by GFX_PaletteAllocFade and released by GFX_PaletteFreeFade." }
 g_PaletteCells = { addr = 0x80145D54, type = "u8", size = 0x40, source = "The palette cell map read by GFX_PaletteFindCell and GFX_PaletteMarkCells (wiki formats/graphics.md)." }
 g_PaletteAnimations = { addr = 0x80145D94, type = "GraphicsPaletteAnimation", size = 0x80, source = "The palette animation slots GFX_PaletteStartAnimation and GFX_PaletteStepAnimation read (wiki formats/graphics.md)." }
@@ -269,9 +295,11 @@ g_BattleUIStep = { addr = 0x801462E3, type = "u8", size = 0x1, alias = true, fie
 g_BattleUIState = { addr = 0x801462E4, type = "u8", size = 0x1, alias = true, field = "g_Battle.ui_mode", source = "Index of the battle UI state handler that runs each frame (D_801F0CA4[g_BattleUIState] in the battle end overlay); the ui_state member of g_Battle." }
 g_BattleSelection = { addr = 0x801462E5, type = "u8", size = 0x1, alias = true, field = "g_Battle.selection", source = "The battle selection byte; the selection member of g_Battle." }
 g_GeneCursor = { addr = 0x801462E6, size = 0x2, alias = true, field = "g_Battle.cursor.panel_entry", source = "Row and column of the Accession gene picker cursor over the gene grid; row is -1 on the confirm line; the cursor.gene member of g_Battle." }
+g_BattleGeneColumn = { addr = 0x801462E7, type = "u8", size = 0x1, alias = true, field = "g_Battle.cursor.gene.column", source = "Alias of g_Battle.cursor.gene.column." }
 g_BattleState = { addr = 0x801462E8, type = "u16", size = 0x2, alias = true, field = "g_Battle.flags", source = "Battle state flags; the state member of g_Battle." }
 g_BattleEncounter = { addr = 0x801462EA, type = "u8", alias = true, field = "g_Battle.encounter", source = "Current encounter id; the encounter member of g_Battle." }
 g_BattleScrollDir = { addr = 0x801462EC, type = "u8", alias = true, field = "g_Battle.scroll_dir", source = "Camera scroll direction in battle; the scroll_dir member of g_Battle." }
+g_BattleBossFlagsWord = { addr = 0x801462EC, type = "u32", alias = true, field = "g_Battle.scroll_dir", source = "Word alias at g_Battle.scroll_dir spanning boss_flags." }
 g_BattleBossFlags = { addr = 0x801462ED, type = "u8", size = 0x1, alias = true, field = "g_Battle.boss_flags", source = "Boss battle flags; the boss_flags member of g_Battle." }
 g_BattleSelectionLatch = { addr = 0x801462EF, type = "u8", alias = true, field = "g_Battle.selection_latch", source = "Enables the selection highlight; the selection_latch member of g_Battle." }
 g_BattlePartyCount = { addr = 0x801462F0, type = "u8", size = 0x1, alias = true, field = "g_Battle.party_count", source = "Number of party members in the battle; the party_count member of g_Battle." }
@@ -281,6 +309,7 @@ g_BattleLivingEnemyCount = { addr = 0x801462F3, type = "u8", alias = true, field
 g_BattlePanelSlot = { addr = 0x801462F4, type = "u8", alias = true, field = "g_Battle.panel_slot", source = "Selected battle panel slot; the panel_slot member of g_Battle." }
 g_BattlePanelWidths = { addr = 0x801462FC, alias = true, field = "g_Battle.panel_widths", source = "Widths of the battle panel rows; the panel_widths member of g_Battle." }
 g_BattleCommandCount = { addr = 0x80146303, type = "u8", alias = true, field = "g_Battle.command_count", source = "Number of queued battle commands; the command_count member of g_Battle." }
+g_BattleTurnCursor = { addr = 0x80146322, type = "u8", size = 0x1, alias = true, field = "g_Battle.turn_cursor", source = "Alias of g_Battle.turn_cursor." }
 g_BattleOutcome = { addr = 0x80146324, type = "BattleOutcome", size = 0x40, alias = true, field = "g_Battle.outcome", source = "How the battle went: surprise and option flags, escape attempts, result, event flags, the experience and zenny it pays and its drops; the outcome member of g_Battle." }
 g_BattleOptions = { addr = 0x80146325, alias = true, field = "g_Battle.outcome.options", source = "Battle option flags; the member of g_BattleOutcome." }
 g_BattleDrops = { addr = 0x80146326, alias = true, field = "g_Battle.outcome.drops", source = "The escape attempts and drop count of g_BattleOutcome, where the drop list used to start." }
@@ -299,11 +328,17 @@ g_BattleTargetRecord = { addr = 0x801463A0, type = "BattleTurn", alias = true, f
 g_BattleChooseEndingHook = { addr = 0x801463A4, type = "Callback", size = 0x4, alias = true, field = "g_Battle.choose_ending_hook", source = "Hook that chooses how the battle ends; the choose_ending_hook member of g_Battle." }
 g_BattleEndHook = { addr = 0x801463A8, type = "Callback", alias = true, field = "g_Battle.end_hook", source = "Hook that runs when the battle ends; the end_hook member of g_Battle." }
 g_BossBattleEventHook = { addr = 0x801463AC, type = "BossEventCallback", alias = true, field = "g_Battle.boss_event_hook", source = "Hook that handles boss battle events; the boss_event_hook member of g_Battle." }
+g_BattleLevel = { addr = 0x801463B2, type = "u16", size = 0x2, alias = true, field = "g_Battle.level", source = "Alias of g_Battle.level." }
+g_BattleLevelShown = { addr = 0x801463B4, type = "u16", size = 0x2, alias = true, field = "g_Battle.level_shown", source = "Alias of g_Battle.level_shown." }
+g_BattleGeneAPCost = { addr = 0x801463B8, type = "u8", size = 0x1, alias = true, field = "g_Battle.gene_ap_cost", source = "Alias of g_Battle.gene_ap_cost." }
+g_BattlePreemptiveTurnActive = { addr = 0x801463BA, type = "u8", size = 0x1, alias = true, field = "g_Battle.preemptive_turn_active", source = "Alias of g_Battle.preemptive_turn_active." }
 g_BattleActionId = { addr = 0x801463C0, type = "u16", size = 0x2, alias = true, field = "g_Battle.action_id", source = "selected action/command id indexes g_AbilityTraits (src/overlays/battle/Battle_RollHitChance.h 22) and g_BattleActionSelection (func_801D3E80.c 14) written with the command id (func_8009F278.c 5); the action_id member of g_Battle." }
+g_BattlePendingSlotFlags = { addr = 0x801463C2, type = "u16", size = 0x2, alias = true, field = "g_Battle.pending_slot_flags", source = "Alias of g_Battle.pending_slot_flags." }
 g_BattleGenes = { addr = 0x801463C4, type = "u8", size = 0x3, alias = true, field = "g_Battle.genes", source = "The three genes chosen for Accession; the genes member of g_Battle." }
 g_BattleGeneCount = { addr = 0x801463C7, type = "u8", alias = true, field = "g_Battle.gene_count", source = "Number of genes chosen for Accession; the gene_count member of g_Battle." }
 g_DragonForm = { addr = 0x801463C9, type = "u8", alias = true, field = "g_Battle.dragon_form", source = "Selected dragon form; the dragon_form member of g_Battle." }
 g_BattleActionLock = { addr = 0x801463CE, type = "u8", alias = true, field = "g_Battle.action_lock", source = "Frames during which the battle actions are locked; the action_lock member of g_Battle." }
+g_BattleRound = { addr = 0x801463D0, type = "u16", size = 0x2, alias = true, field = "g_Battle.round", source = "Alias of g_Battle.round." }
 g_BattlePendingStatus = { addr = 0x801463D8, type = "u16", alias = true, field = "g_Battle.pending_status", source = "Status effects to apply to a battler; the pending_status member of g_Battle." }
 g_EncounterEnemies = { addr = 0x801463DC, type = "EncounterEnemy", size = 0x60, source = "Active encounter enemy slots populated by Area_EncounterBuild and read by battle setup." }
 s_gap_8014643C = { addr = 0x8014643C, type = "u8", size = 0x14, source = "Unreferenced retail BSS padding between g_EncounterEnemies and g_EmiStream." }
@@ -317,10 +352,14 @@ g_EmiRingBase = { addr = 0x80146464, type = "u32", size = 0x4, alias = true, sou
 g_EmiRequestedSlotId = { addr = 0x80146468, type = "u32", size = 0x4, alias = true, source = "Slot id stored by EMI_ArchiveLoad before stream dispatch." }
 g_EmiStep = { addr = 0x8014646C, type = "u32", size = 0x4, alias = true, source = "EMI_NextEntry clears it; the payload loaders count sectors in it and CD_OnReady checks the first sector at 0" }
 g_EmiUploadBytesLeft = { addr = 0x80146474, type = "s32", alias = true, field = "g_EmiStream.upload_bytes_left", source = "The bytes of the sound bank body still to send to the SPU; the upload_bytes_left member of g_EmiStream." }
+g_EmiUploadCursor = { addr = 0x80146478, type = "u32", size = 0x4, alias = true, field = "g_EmiStream.upload_cursor", source = "Alias of g_EmiStream.upload_cursor." }
 g_EmiReadStatus = { addr = 0x80146480, type = "u8", size = 0x1, alias = true, source = "EMI_ArchiveStart clears it; CD_OnReady sets 1 on a sector mismatch and the VAB body loaders set 2; EMI_UpdateStream tests it" }
 g_EmiNextSlot = { addr = 0x80146481, type = "u8", size = 0x1, alias = true, source = "EMI_ArchiveLoad clears it and CD_OnReady passes it, then increments it, to EMI_NextEntry" }
 g_EmiUploadBank = { addr = 0x80146482, type = "u8", alias = true, field = "g_EmiStream.upload_bank", source = "The sound bank being uploaded; the upload_bank member of g_EmiStream." }
 g_EmiEntryBank = { addr = 0x80146483, type = "u8", size = 0x1, alias = true, source = "The sound bank the current EMI entry belongs to: EMI_VABLoadHeader stores the entry's bank index and the loaders reach vab_id, vab_header, se_records and sequence_buffer through it." }
+g_EmiVABSlot = { addr = 0x80146484, type = "u8", size = 0x1, alias = true, field = "g_EmiStream.vab_slot", source = "Alias of g_EmiStream.vab_slot." }
+g_EmiSourceIndex = { addr = 0x80146485, type = "u8", size = 0x1, alias = true, field = "g_EmiStream.source_index", source = "Alias of g_EmiStream.source_index." }
+g_EmiVABUploadBusy = { addr = 0x80146486, type = "u8", size = 0x1, alias = true, field = "g_EmiStream.vab_upload_busy", source = "Alias of g_EmiStream.vab_upload_busy." }
 g_EmiRingIndex = { addr = 0x80146488, type = "s8", size = 0x1, alias = true, source = "The index of the ring sector the loader copies from next." }
 g_EmiRingSlot = { addr = 0x80146489, type = "s8", size = 0x1, alias = true, source = "Slot of the EMI sector ring." }
 g_CDState = { addr = 0x8014648A, type = "u8", alias = true, field = "g_EmiStream.cd_state", source = "The CD loader state; the cd_state member of g_EmiStream." }
@@ -374,6 +413,7 @@ g_SndXA = { addr = 0x8014680C, type = "SndXAState", size = 0x34, source = "The c
 g_SndXAStartSector = { addr = 0x8014680C, type = "s32", alias = true, field = "g_SndXA.start_sector", source = "The start_sector member of g_SndXA." }
 g_SndXAEndSector = { addr = 0x80146810, type = "s32", size = 0x4, alias = true, field = "g_SndXA.end_sector", source = "The disc sector where the current XA stream ends; the stream pauses once it is reached." }
 g_SndXACurrentSector = { addr = 0x80146814, type = "s32", size = 0x4, alias = true, field = "g_SndXA.current_sector", source = "The disc sector the XA stream last reported reading." }
+g_SndXAStreamStatus = { addr = 0x80146818, type = "s16", size = 0x2, alias = true, field = "g_SndXA.stream_status", source = "Alias of g_SndXA.stream_status." }
 g_SndXAStreamId = { addr = 0x8014681A, type = "u16", alias = true, field = "g_SndXA.stream_id", source = "The stream_id member of g_SndXA." }
 g_SndXAWaitFrames = { addr = 0x8014681C, type = "u16", alias = true, field = "g_SndXA.wait_frames", source = "The wait_frames member of g_SndXA." }
 g_SndXAStateFrame = { addr = 0x8014681E, type = "u16", alias = true, field = "g_SndXA.state_frame", source = "The state_frame member of g_SndXA." }
@@ -382,7 +422,9 @@ g_SndXACDResult = { addr = 0x80146824, alias = true, field = "g_SndXA.cd_result"
 g_SndXAStopRequested = { addr = 0x8014682C, type = "s8", alias = true, field = "g_SndXA.stop_requested", source = "The stop_requested member of g_SndXA." }
 g_EmiServiceState = { addr = 0x8014682D, type = "s8", alias = true, field = "g_SndXA.emi_service_state", source = "The emi_service_state member of g_SndXA." }
 g_SndXASyncResult = { addr = 0x8014682E, type = "s8", alias = true, field = "g_SndXA.sync_result", source = "The sync_result member of g_SndXA." }
+g_SndXAPlayStatus = { addr = 0x8014682F, type = "u8", size = 0x1, alias = true, field = "g_SndXA.play_status", source = "Alias of g_SndXA.play_status." }
 g_SndCDVolume = { addr = 0x80146830, type = "u8", alias = true, field = "g_SndXA.cd_volume", source = "The cd_volume member of g_SndXA." }
+g_SndXASeekDone = { addr = 0x80146832, type = "s8", size = 0x1, alias = true, field = "g_SndXA.seek_done", source = "Alias of g_SndXA.seek_done." }
 g_SndXAFilterFile = { addr = 0x80146834, type = "u8", alias = true, field = "g_SndXA.filter_file", source = "The filter_file member of g_SndXA." }
 g_SndXAFilterChannel = { addr = 0x80146835, type = "u8", alias = true, field = "g_SndXA.filter_channel", source = "The filter_channel member of g_SndXA." }
 g_SndCDMix = { addr = 0x8014683C, type = "CdlATV", size = 0x4, alias = true, field = "g_SndXA.cd_mix", source = "The cd_mix member of g_SndXA." }
@@ -434,6 +476,8 @@ g_PanelSortItems = { addr = 0x80147D08, type = "PanelSortItem", size = 0x4B0, so
 g_PanelSortDepths = { addr = 0x80147D0C, alias = true, source = "Depth halfword alias (+4 of g_PanelSortItems) for PanelSort_GetDepth/SetDepth." }
 g_SysLightMatrix = { addr = 0x801481B8, type = "MATRIX", size = 0x20, source = "Light matrix transformed and loaded by SYS_ProjectPanelQuads." }
 g_CameraOrbitAngle = { addr = 0x801481D8, type = "CameraAngle", size = 0x8, source = "Camera orbit angle (exports.h)." }
+g_CameraOrbitAngleY = { addr = 0x801481DA, type = "u16", size = 0x2, alias = true, field = "g_CameraOrbitAngle.vy", source = "Unsigned alias of g_CameraOrbitAngle.vy." }
+g_CameraOrbitAngleZ = { addr = 0x801481DC, type = "u16", size = 0x2, alias = true, field = "g_CameraOrbitAngle.vz", source = "Unsigned alias of g_CameraOrbitAngle.vz." }
 g_AreaCameraBias = { addr = 0x801481E0, type = "SVECTOR", size = 0x8, source = "Per-area camera rotation bias: Camera_StepX, Camera_StepY and Camera_StepZ add its x, y and z to the camera target to form the view angle g_CameraOrbitAngle; the area change copies it from the area load record as one 8-byte block." }
 g_CameraOrbitOrigin = { addr = 0x801481E8, type = "Vec3S32", size = 0xC, source = "Fixed-point 16.16 camera orbit origin accumulated by Camera_PanAngleStep." }
 g_CameraAngleStepValue = { addr = 0x801481F0, type = "s32", size = 0x4, alias = true, field = "g_CameraOrbitOrigin.z", source = "Camera_StepAngle: the angle (vz) being stepped, 16.16; the z member of g_CameraOrbitOrigin." }
@@ -521,6 +565,12 @@ s_gap_8014869A = { addr = 0x8014869A, type = "u8", size = 0x2, source = "Unrefer
 g_MenuCampRequest = { addr = 0x8014869C, type = "u8", size = 0x1, source = "Nonzero when the player selects Camp in Start menu, consumed by Game_MenuReturn." }
 g_MenuWarpAreaId = { addr = 0x8014869D, type = "u8", size = 0x1, source = "Target Fairy Village area ID written by Faerie Tiara and consumed by Game_MenuReturn." }
 g_SndBankSE = { addr = 0x801486A0, type = "u8", size = 0x364, source = "The SE tables of the seven sound banks, 124 bytes each; the SE readers of SND_SEReadBank0 to SND_SEReadBank6 read them." }
+g_SndBank1SE = { addr = 0x8014871C, type = "u8", size = 0x7C, alias = true, field = "g_SndBankSE[1]", source = "Alias of g_SndBankSE[1]." }
+g_SndBank2SE = { addr = 0x80148798, type = "u8", size = 0x7C, alias = true, field = "g_SndBankSE[2]", source = "Alias of g_SndBankSE[2]." }
+g_SndBank3SE = { addr = 0x80148814, type = "u8", size = 0x7C, alias = true, field = "g_SndBankSE[3]", source = "Alias of g_SndBankSE[3]." }
+g_SndBank4SE = { addr = 0x80148890, type = "u8", size = 0x7C, alias = true, field = "g_SndBankSE[4]", source = "Alias of g_SndBankSE[4]." }
+g_SndBank5SE = { addr = 0x8014890C, type = "u8", size = 0x7C, alias = true, field = "g_SndBankSE[5]", source = "Alias of g_SndBankSE[5]." }
+g_SndBank6SE = { addr = 0x80148988, type = "u8", size = 0x7C, alias = true, field = "g_SndBankSE[6]", source = "Alias of g_SndBankSE[6]." }
 g_SndBGMVolumeA = { addr = 0x80148A04, type = "u16", size = 0x2, source = "Sound BGM volume A (slus.h)." }
 g_SndBGMVolumeB = { addr = 0x80148A06, type = "u16", size = 0x2, source = "Sound BGM volume B (slus.h)." }
 s_gap_80148A08 = { addr = 0x80148A08, type = "u8", size = 0x4, source = "Unreferenced retail BSS padding between g_SndBGMVolumeB and g_SndReservedVolumeLeft." }
@@ -562,12 +612,23 @@ g_UIMessageStateTimer = { addr = 0x801490A6, type = "u8", alias = true, field = 
 g_UIMessageRequest = { addr = 0x801490A8, type = "u16", size = 0x2, alias = true, field = "g_UIMessageState.request", source = "Message requested by the answer step." }
 g_UIMessageChoiceTimer = { addr = 0x801490AA, type = "u16", size = 0x2, alias = true, field = "g_UIMessageState.choice_timer", source = "Timer of the message choice." }
 g_UIMessageScript = { addr = 0x801490AC, size = 0x4, alias = true, field = "g_UIMessageState.entry", source = "The message script being shown." }
+g_UIMessagePhase = { addr = 0x801490B8, type = "u8", alias = true, field = "g_UIMessageState.phase", source = "Alias of g_UIMessageState.phase." }
 g_UIChoiceBobOffset = { addr = 0x801490BA, type = "s8", size = 0x1, alias = true, field = "g_UIMessageState.dx", source = "Horizontal cue offset in UI_MessageChoiceBob." }
+g_UIChoiceBobOffsetBytes = { addr = 0x801490BA, type = "s8", alias = true, field = "g_UIMessageState.dx", source = "Array-view alias of g_UIMessageState.dx." }
 g_UIChoiceBlinkOffset = { addr = 0x801490BB, type = "u8", size = 0x1, alias = true, field = "g_UIMessageState.dy", source = "Wrapping vertical cue offset in UI_MessageChoiceBob." }
+g_UIChoiceBlinkOffsetBytes = { addr = 0x801490BB, type = "u8", alias = true, field = "g_UIMessageState.dy", source = "Array-view alias of g_UIMessageState.dy." }
 g_UIMessageWindow = { addr = 0x801490BC, type = "MenuState", size = 0x10, alias = true, field = "g_UIMessageState.window", source = "MenuState block the text, panel and cue handlers share: text_x/text_y cursor, origin_x/origin_y window origin, selection_index choice; UI_TextDrawGlyph draws at its text_x/text_y" }
 g_UIMessageChoice = { addr = 0x801490C7, type = "s8", size = 0x1, alias = true, field = "g_UIMessageState.window.selection_index", source = "The player's choice in the message window." }
+g_UIMessageCueCounter = { addr = 0x801490C8, type = "s16", size = 0x2, alias = true, field = "g_UIMessageState.window.cue_counter", source = "Alias of g_UIMessageState.window.cue_counter." }
+g_UIMessageCueTimer = { addr = 0x801490CA, type = "s16", size = 0x2, alias = true, field = "g_UIMessageState.window.cue_timer", source = "Alias of g_UIMessageState.window.cue_timer." }
 g_UIPanelPlacement = { addr = 0x801490CE, type = "u8", size = 0x1, alias = true, field = "g_UIMessageState.panel_placement", source = "Placement request of the next message panel: the low bits index g_UIPanelOrigins and the preset position table, bit 0x80 and 0x40 ask UI_MessageOpenPanel for panel flags 1 and 2." }
+g_UIMessageChoiceRowY = { addr = 0x801490CF, type = "u8", size = 0x8, alias = true, field = "g_UIMessageState.choice_row_y", source = "Alias of g_UIMessageState.choice_row_y." }
 g_TextVariables = { addr = 0x801490D8, type = "u8", size = 0x200, source = "Text variables." }
+g_TextVariable0Byte8 = { addr = 0x801490E0, type = "u8", size = 0x1, alias = true, field = "g_TextVariables[0][8]", source = "Alias of g_TextVariables[0][8]." }
+g_TextVariableNameEnd = { addr = 0x801490E4, type = "u8", alias = true, field = "g_TextVariables[0][12]", source = "Stride-indexed alias at g_TextVariables[0][12]." }
+g_TextVariable1 = { addr = 0x801490F8, type = "u8", size = 0x20, alias = true, field = "g_TextVariables[1]", source = "Alias of g_TextVariables[1]." }
+g_TextVariable1NameEnd = { addr = 0x80149104, type = "u8", size = 0x1, alias = true, field = "g_TextVariables[1][12]", source = "Alias of g_TextVariables[1][12]." }
+g_TextVariable14 = { addr = 0x80149298, type = "u8", size = 0x20, alias = true, field = "g_TextVariables[14]", source = "Alias of g_TextVariables[14]." }
 g_AreaCamera = { addr = 0x801492D8, type = "AreaCamera", size = 0x44, source = "The area view: camera angle, matrix, scroll targets, position and height." }
 g_AreaCameraAngle = { addr = 0x801492D8, type = "CameraAngle", size = 0x8, alias = true, field = "g_AreaCamera.angle", source = "Angle of the area camera." }
 g_AreaCameraAngleY = { addr = 0x801492DA, type = "s16", size = 0x2, alias = true, field = "g_AreaCamera.angle.vy", source = "Alias of g_AreaCamera.angle.vy." }
@@ -1892,6 +1953,8 @@ _svm_cur = { addr = 0x8018E7D8, alias = true, source = "PsyQ 3.7 LIBSND data sym
 _svm_vab_used = { addr = 0x8018E7F8, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _svm_sreg_buf = { addr = 0x8018E808, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 g_SaveCardDirectory = { addr = 0x8018E990, type = "u8", size = 0x168, source = "The memory card directory." }
+g_SaveCardSlotDigit = { addr = 0x8018E9A1, type = "u8", size = 0x1, alias = true, field = "g_SaveCardDirectory[0x11]", source = "Slot digit byte of g_SaveCardDirectory entry 0." }
+g_SaveCardFileSize = { addr = 0x8018E9A4, type = "s32", alias = true, field = "g_SaveCardDirectory[0x14]", source = "File size word of g_SaveCardDirectory entry 0." }
 VBLANK_MINUS = { addr = 0x80190300, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _ss_score = { addr = 0x80190308, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }
 _SsMarkCallback = { addr = 0x80190388, alias = true, source = "PsyQ 3.7 LIBSND data symbol kept so the split accounts for the library data the game never names." }

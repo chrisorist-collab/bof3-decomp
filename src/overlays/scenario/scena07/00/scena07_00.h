@@ -225,7 +225,7 @@ extern u8 g_SceneSparkRisePlayed;
 #define SCENA07_PANEL_FADE_STEP()    \
     Area_TrailUpdate(SCENA07_TRAIL); \
     Area_TrailDraw(SCENA07_TRAIL);   \
-    D_800E4C1E -= 0xC;               \
+    g_SceneTrailWidth -= 0xC;        \
     if (--SELF(Actor)->timer == 0) { \
         SELF(Actor)->header.step++;  \
     }
@@ -234,7 +234,7 @@ extern u8 g_SceneSparkRisePlayed;
 #define SCENA07_PANEL_BRIGHTEN_STEP() \
     Area_TrailUpdate(SCENA07_TRAIL);  \
     Area_TrailDraw(SCENA07_TRAIL);    \
-    D_800E4C1E += 6;                  \
+    g_SceneTrailWidth += 6;           \
     if (--SELF(Actor)->timer == 0) {  \
         SELF(Actor)->timer = 32;      \
         SELF(Actor)->header.step++;   \

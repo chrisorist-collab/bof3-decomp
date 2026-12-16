@@ -211,7 +211,7 @@ MATCH static void Boss_UpdateNinaTurn(void) {
         g_Battle.action_type     = BATTLE_ACTION_ATTACK;
         g_Battle.target_selector = 4;
         *flags |= 1;
-        D_80146322--;
+        g_BattleTurnCursor--;
     }
 }
 

@@ -165,7 +165,7 @@ MATCH void Scene_CafeRun(void) {
                           HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 4, SOURCE_EVENT, ITEM_CATEGORY_ITEM, ITEM_VINEGAR), 0) &
                  BYTE_MASK) == 0) {
                 strncpy((char*)g_TextVariables[0], (char*)Item_GetRecord(ITEM_CATEGORY_ITEM, ITEM_VINEGAR), 12);
-                D_801490E4[0] = 0;
+                g_TextVariableNameEnd[0] = 0;
                 UI_MessageStartArea(MSG_SCENA11_051);
                 g_GameRequest            = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 0x14;

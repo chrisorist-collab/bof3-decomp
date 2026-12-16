@@ -245,7 +245,7 @@ ASSERT_PSX_SIZE(BattleEventSlot, 0xC);
 FAKE_ALIAS_DECL(volatile u8 g_BattleUIState);
 /* Main-executable battle-selection cell consumed by the countdown arm. */
 FAKE_ALIAS_DECL(u8 g_BattleActionType_nv);
-FAKE_ALIAS_DECL(u8 D_801463B8[BATTLE_GENE_AP_COST_SLOTS]);
+FAKE_ALIAS_DECL(u8 g_BattleGeneAPCost[BATTLE_GENE_AP_COST_SLOTS]);
 /* D_801EB0B0 */
 extern Offset2S8   g_BattlePanelOffsets[COMBATANT_COUNT][BATTLE_SCROLL_DIR_COUNT];
 extern BattleTurn* g_BattleActorTurn;

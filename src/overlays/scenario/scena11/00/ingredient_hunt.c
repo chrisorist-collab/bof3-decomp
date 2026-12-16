@@ -66,7 +66,7 @@ MATCH void Scene_IngredientHuntRun(void) {
                  BYTE_MASK) == 0) {
                 name = Item_GetRecord(ITEM_CATEGORY_ITEM, ITEM_SHALY_SEED);
                 strncpy((char*)g_TextVariables[0], (char*)name, 12);
-                D_801490E4[0] = 0;
+                g_TextVariableNameEnd[0] = 0;
                 UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM_NO_ROOM);
                 g_GameRequest            = GAME_REQUEST_MESSAGE;
                 g_ScenarioState.sub_step = 2;

@@ -21,10 +21,10 @@ MATCH void Actor_SelectSprite(u32 record_index) {
         level = work->sheet_page;
         if (level > 16) {
             g_GfxTransferDestParams[g_GfxTransferCount] = (level - 0x10) << 6;
-            (&D_80145A7C)[g_GfxTransferCount]           = work->sheet_row + 0x100;
+            (&g_GfxTransferDestY)[g_GfxTransferCount]   = work->sheet_row + 0x100;
         } else {
             g_GfxTransferDestParams[g_GfxTransferCount] = level << 6;
-            (&D_80145A7C)[g_GfxTransferCount]           = work->sheet_row;
+            (&g_GfxTransferDestY)[g_GfxTransferCount]   = work->sheet_row;
         }
         g_GfxTransferSources[g_GfxTransferCount] = PSX_PACK_ADDR(base0 + ((u32*)base0)[entry[0]]);
         g_GfxTransferCount++;

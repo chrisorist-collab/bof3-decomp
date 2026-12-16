@@ -58,8 +58,8 @@ typedef enum XAState {
 /* The area message table offsets in PSX_ARENA_TEXT (slots 2 and 4). */
 #define TEXT_ARENA_OFFSET_COUNT 32
 FAKE_ALIAS_DECL(u16 g_TextArenaOffsets[TEXT_ARENA_OFFSET_COUNT]);
-FAKE_ALIAS_DECL(s32 D_80010004);
-FAKE_ALIAS_DECL(u16 D_80010008);
+FAKE_ALIAS_DECL(s32 g_TextArenaLinkOffset);
+FAKE_ALIAS_DECL(u16 g_TextArenaOffset4);
 /* 0x80143xxx: shared area and UI state. */
 
 /* One list of the cell ordering table: its first and its last packet. */
@@ -218,7 +218,7 @@ extern volatile u8    g_AreaDesertThirstSteps;
 extern volatile u8    g_AreaDesertDrainCounter;
 /* D_801481D8 */
 extern CameraAngle    g_CameraOrbitAngle;
-FAKE_ALIAS_DECL(u16 D_801481DC);
+FAKE_ALIAS_DECL(u16 g_CameraOrbitAngleZ);
 /* D_801481E8 */
 extern Vec3S32 g_CameraOrbitOrigin;
 /* D_801481F8 */
@@ -300,11 +300,10 @@ FAKE_ALIAS_DECL(u8 g_UIMessageStep);
 /* D_801490D8 */
 extern u8 g_TextVariables[TEXT_VARIABLE_SLOTS][TEXT_VARIABLE_LENGTH];
 #define TEXT_VAR_TAIL_BYTES 20
-FAKE_ALIAS_DECL(u8 D_801490E4[TEXT_VAR_TAIL_BYTES]);
-FAKE_ALIAS_DECL(u8 D_801490F8[TEXT_VARIABLE_LENGTH]);
-FAKE_ALIAS_DECL(u8 D_80149104);
-FAKE_ALIAS_DECL(u8 D_80149298[TEXT_VARIABLE_LENGTH]);
-FAKE_ALIAS_DECL(u8 D_801492B8);
+FAKE_ALIAS_DECL(u8 g_TextVariableNameEnd[TEXT_VAR_TAIL_BYTES]);
+FAKE_ALIAS_DECL(u8 g_TextVariable1[TEXT_VARIABLE_LENGTH]);
+FAKE_ALIAS_DECL(u8 g_TextVariable1NameEnd);
+FAKE_ALIAS_DECL(u8 g_TextVariable14[TEXT_VARIABLE_LENGTH]);
 /* D_8014930A */
 FAKE_ALIAS_DECL(s16 g_AreaTargetCellX);
 /* D_8014930E */

@@ -25,8 +25,8 @@ MATCH void BMagic_AccessionInit(void) {
     Battle_EnterDragonForm();
     g_BattleMessageState = 1;
     text                 = UI_MessageGetText(g_DragonFormMessageIds[g_Battle.dragon_form]);
-    SYS_CopyString(D_80149298, text, 8);
-    Battle_QueueEvent(1, 1, 0, 60, D_80149298);
+    SYS_CopyString(g_TextVariable14, text, 8);
+    Battle_QueueEvent(1, 1, 0, 60, g_TextVariable14);
     if (g_Battle.dragon_form == 3 || g_Battle.dragon_form == DRAGON_FORM_TIAMAT ||
         g_Battle.dragon_form == DRAGON_FORM_MAMMOTH) {
         SELF(PartyMember)->header.step += 1;

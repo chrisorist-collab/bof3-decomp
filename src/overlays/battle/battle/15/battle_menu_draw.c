@@ -138,11 +138,11 @@ MATCH static void Battle_DrawAPPanel(void) {
     UI_WindowDraw((u16)(g_UIPanelCurrent->pos.vx + 135u), (u16)(g_UIPanelCurrent->pos.vy + 10u), 48, 16,
                   UI_WINDOW_STYLE_PLAIN, *style);
 
-    panel_count = -(g_BattleMessageSlot->chr.ap < D_801463B8[0]) & 0x7;
+    panel_count = -(g_BattleMessageSlot->chr.ap < g_BattleGeneAPCost[0]) & 0x7;
     UI_TextDrawASCII((u16)(g_UIPanelCurrent->pos.vx + 136u), (u16)(g_UIPanelCurrent->pos.vy + 12u), panel_count,
                      (u8*)(g_BattleAPLabel));
 
-    TEXT_Format(g_UITextFormatBuffer, g_BattleFormatAPCost, D_801463B8[0]);
+    TEXT_Format(g_UITextFormatBuffer, g_BattleFormatAPCost, g_BattleGeneAPCost[0]);
 
     UI_TextDrawASCII((u16)(g_UIPanelCurrent->pos.vx + 160u), (u16)(g_UIPanelCurrent->pos.vy + 12u), panel_count,
                      (u8*)(g_UITextFormatBuffer));

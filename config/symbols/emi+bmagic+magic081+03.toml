@@ -1,5 +1,5 @@
 ["emi/bmagic/magic081/03"]
-D_80036C00 = { addr = 0x80036C00, type = "u16", size = 0x200, alias = true, source = "Row 26 of the palette arena, the source magic081 stages from." }
+g_BattleEffectPaletteSource = { addr = 0x80036C00, type = "u16", size = 0x200, alias = true, source = "Row 26 of the palette arena, the source magic081 stages from." }
 g_BattleEffectPalette = { addr = 0x8003AC00, type = "u16", size = 0x200, alias = true, source = "Row 26 of the working palette copy, the row magic081 stages." }
 Battle_MarkDamaged = { addr = 0x800A9820, type = "func", source = "Marks the selected battlers as damaged." }
 Battle_MoveRangeToward = { addr = 0x800AF2B4, type = "func", alias = true }

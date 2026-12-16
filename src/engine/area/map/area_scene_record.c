@@ -19,7 +19,7 @@ MATCH bool Area_SceneSelectRecord(s32 wanted_id) {
 
     unused = scratch;
     i      = 0;
-    count  = D_800E3800;
+    count  = g_AreaSceneRecordCount;
     if (count > 0) {
         wanted_id &= HALF_MASK;
         mask      = ~0xFF;

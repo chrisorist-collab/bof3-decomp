@@ -275,7 +275,7 @@ MATCH static void Fishing_ShopConfirm(void) {
         for (i = 0; i < 12; i++) {
             g_TextVariables[0][i] = src[i];
         }
-        D_801490E4[0] = 0;
+        g_TextVariableNameEnd[0] = 0;
         UI_TextDraw(40, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,
                     MESSAGE_TABLE_TEXT(AREA_MESSAGE_TABLE, FISHING_SHOP_MESSAGE_CONFIRM_ITEM));
         UI_TextDraw(238, 20, UI_TEXT_NORMAL, TEXT_LENGTH_MAX,

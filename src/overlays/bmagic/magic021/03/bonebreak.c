@@ -166,7 +166,7 @@ MATCH void BMagic_BonebreakMoteLaunch(void) {
         radius_cell            = &g_ScratchPadHalves;
         *radius_cell           = 0xC0 - (offset << 4);
         phase                  = RANDOM_MASK(0x7);
-        D_1F800004             = phase << 9;
+        g_ScratchPadHalf2      = phase << 9;
         SELF(PartyMember)->pos.x.fixed += (rsin(phase << 9) * *radius_cell) >> 3;
         SELF(PartyMember)->pos.y.fixed += (rcos(g_ScratchPad.cells.halves[2]) * *radius_cell) >> 3;
         SELF(PartyMember)->arg.count = 0;

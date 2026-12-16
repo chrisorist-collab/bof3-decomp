@@ -10,7 +10,7 @@
 #define BMAGIC_INFERNO_EFFECT_COUNT     32
 #define BMAGIC_INFERNO_SPARK_STEP_COUNT 4
 
-FAKE_ALIAS_DECL(u16 D_1F80000A);
+FAKE_ALIAS_DECL(u16 g_ScratchPadHalf5);
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 extern PORT(const) Callback g_BMagicInfernoSparkStepHandlers[BMAGIC_INFERNO_SPARK_STEP_COUNT];

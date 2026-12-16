@@ -171,8 +171,8 @@ MATCH void Fishing_LoadAreaClut(void) {
         dest += 1;
     } while (i < 31);
 
-    D_800396C0[0]                  = 0;
-    D_800396FE                     = 0;
+    g_AreaPaletteMirrorSlot3[0]    = 0;
+    g_AreaPaletteMirrorSlot3End    = 0;
     g_GfxPalettePending            = 1;
     SELF(FishingState)->tint_flags = 1;
 
@@ -272,8 +272,8 @@ MATCH void Fishing_InitHUDClut(void) {
         dest += 1;
     } while (i < 31);
 
-    D_800396C0[0]                   = 0;
-    D_800396FE                      = 0;
+    g_AreaPaletteMirrorSlot3[0]     = 0;
+    g_AreaPaletteMirrorSlot3End     = 0;
     SELF(FishingState)->saved_index = SELF(FishingState)->saved_value_27;
     SELF(FishingState)->flags |= ACTOR_FLAG_SEMI_TRANSPARENT;
     SELF(FishingState)->saved_value_27 = 0x7B;

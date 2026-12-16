@@ -43,7 +43,7 @@ MATCH void BMagic_CombustionDrawSpark(void) {
     SetPolyFT4(prim);
     PSX_SET_SEMI_TRANSPARENT(prim);
     g_ScratchPad.cells.halves[0] = 0x100;
-    D_1F80000A                   = SELF(PartyMember)->timer << 3;
+    g_ScratchPadHalf5            = SELF(PartyMember)->timer << 3;
     setVector(&g_ScratchPadVectors[0], FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.halves[0]),
               FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.halves[0]), 0);
     setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(1536), g_ScratchPad.cells.halves[0]),
@@ -56,7 +56,7 @@ MATCH void BMagic_CombustionDrawSpark(void) {
     clut  = &prim->clut;
     *clut = GetClut(0, 482);
     setUVWH(prim, 0, 128, 32, 32);
-    setRGB0(prim, D_1F80000A, D_1F80000A, D_1F80000A);
+    setRGB0(prim, g_ScratchPadHalf5, g_ScratchPadHalf5, g_ScratchPadHalf5);
     RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
                   (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, &flag);
     Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, 2, sizeof(POLY_FT4));

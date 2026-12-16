@@ -90,7 +90,7 @@ MATCH static u8 Boss_RunBattleEvent(u32 mode) {
             if (g_Battle.action->ability_id != ABILITY_WHELP_BREATH) {
                 break;
             }
-            text = (u8*)&D_80149298;
+            text = (u8*)&g_TextVariable14;
             g_BattleResult |= 4;
             g_Game.members[0].u.turn.action_flags.value &= ~BATTLER_ACTION_DRAGON_FORM;
             SYS_CopyString(text, (u8*)&g_Abilities[ABILITY_WHELP_BREATH], 0xC);

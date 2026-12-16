@@ -4,10 +4,10 @@
 MATCH void UI_MessageNextChoice(void) {
     s8 value;
 
-    value = D_801490BA[0];
+    value = g_UIChoiceBobOffsetBytes[0];
     if (value == -2) {
         g_UIMessageChoiceStep = g_UIMessageChoiceStep + 1;
     } else {
-        D_801490BA[0] = value - 2;
+        g_UIChoiceBobOffsetBytes[0] = value - 2;
     }
 }

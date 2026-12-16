@@ -285,8 +285,8 @@ MATCH void Area_ShrineDrawRippleRings(void) {
         return;
     }
     g_ScratchPadVectors[0].vx = (SELF(Actor)->pos.x.fixed >> 9) - AREA_CELL_ORIGIN;
-    D_1F800016                = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
-    D_1F800018                = 0x80;
+    g_ScratchPadVector0Y      = (SELF(Actor)->pos.y.fixed >> 9) - AREA_CELL_ORIGIN;
+    g_ScratchPadVector0Z      = 0x80;
     RotTransPers(g_ScratchPadVectors, (s32*)g_ScratchPad.screen, &depth, &flag);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256), NULL);
     Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(DR_MODE));

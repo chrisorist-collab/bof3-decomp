@@ -97,22 +97,22 @@ FAKE_ALIAS_DECL(s32 g_ScratchPadWords[SCRATCH_PAD_WORD_COUNT]);
 FAKE_ALIAS_DECL(s32 g_ScratchPadWord1);
 FAKE_ALIAS_DECL(s32 g_ScratchPadWord2);
 FAKE_ALIAS_DECL(s16 g_ScratchEntryWord);
-FAKE_ALIAS_DECL(s16 D_1F800004);
-FAKE_ALIAS_DECL(s16 D_1F800008);
-FAKE_ALIAS_DECL(s16 D_1F80000C);
-FAKE_ALIAS_DECL(u16 D_1F80000E);
-FAKE_ALIAS_DECL(s8* D_1F800010);
-FAKE_ALIAS_DECL(s16 D_1F800016);
-FAKE_ALIAS_DECL(s16 D_1F800018);
-FAKE_ALIAS_DECL(s16 D_1F800034[SCRATCH_PAD_SCREEN_HALVES]);
+FAKE_ALIAS_DECL(s16 g_ScratchPadHalf2);
+FAKE_ALIAS_DECL(s16 g_ScratchPadHalf4);
+FAKE_ALIAS_DECL(s16 g_ScratchPadHalf6);
+FAKE_ALIAS_DECL(u16 g_ScratchPadHalf7);
+FAKE_ALIAS_DECL(s8* g_ScratchPadCellCursor);
+FAKE_ALIAS_DECL(s16 g_ScratchPadVector0Y);
+FAKE_ALIAS_DECL(s16 g_ScratchPadVector0Z);
+FAKE_ALIAS_DECL(s16 g_ScratchPadScreen[SCRATCH_PAD_SCREEN_HALVES]);
 /* ScratchPad.emit_extent/emit_mode: the area emit pair extent and its mode. */
-FAKE_ALIAS_DECL(s16 D_1F800038);
-FAKE_ALIAS_DECL(s16 D_1F80003A);
+FAKE_ALIAS_DECL(s16 g_ScratchPadScreen2);
+FAKE_ALIAS_DECL(s16 g_ScratchPadScreen3);
 
 /* Typed views of ScratchPad.screen as s16[] / u16[]. */
 #define SPAD_WORDS       g_ScratchPadWords
-#define SPAD_SCREEN      ((s16*)D_1F800034)
-#define SPAD_SCREEN_U16  ((u16*)D_1F800034)
-#define SPAD_SCREEN_VU16 ((volatile u16*)D_1F800034)
+#define SPAD_SCREEN      ((s16*)g_ScratchPadScreen)
+#define SPAD_SCREEN_U16  ((u16*)g_ScratchPadScreen)
+#define SPAD_SCREEN_VU16 ((volatile u16*)g_ScratchPadScreen)
 
 #endif

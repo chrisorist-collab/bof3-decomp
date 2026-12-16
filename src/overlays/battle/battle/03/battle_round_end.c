@@ -64,7 +64,7 @@ MATCH void Battle_TurnLearnTest(void) {
     u8 next;
 
     if ((g_Battle.flags & BATTLE_STATE_EFFECT_PLAYING) != 0) {
-        if (D_801463C2 == 0) {
+        if (g_BattlePendingSlotFlags == 0) {
             if ((Battle_LearnSkill() & BYTE_MASK) != 0) {
                 g_Battle.selection = 0;
                 next               = g_Battle.phase.sub_step + 1;
@@ -111,10 +111,10 @@ MATCH void Battle_TurnLearnMessage(void) {
                 g_Game.members[*selection - 1].u.turn.damage_flags.value &= clear_flag;
                 Battle_SetTextPartyName((u8)(*selection - 1));
                 for (index = 0; index < 32; index++) {
-                    D_801490F8[index] = 0;
+                    g_TextVariable1[index] = 0;
                 }
                 for (index = 0; index < 12; index++) {
-                    D_801490F8[index] = abilities[ENEMY_COMBATANT(*enemy_index).turn.command.id].name[index];
+                    g_TextVariable1[index] = abilities[ENEMY_COMBATANT(*enemy_index).turn.command.id].name[index];
                 }
                 Battle_AddMessage(1, 0, UI_MessageGetText(BATTLE_TEXT_LEARNED));
                 return;
@@ -165,7 +165,7 @@ MATCH void Battle_TurnEnd(void) {
 
     (void)HOOK_EVENT(HOOK_TURN_END, g_Battle.active_battler);
     battle_flags = &g_Battle.flags;
-    if ((*battle_flags & 4) && D_801463C2 == 0) {
+    if ((*battle_flags & 4) && g_BattlePendingSlotFlags == 0) {
         *battle_flags &= 0xD7FB;
         g_Battle.phase.step     = 0;
         g_Battle.phase.sub_step = 0;
@@ -293,7 +293,7 @@ MATCH void Battle_RoundEndStartRound(void) {
     u8  slot;
     u8* state;
 
-    state = (u8*)&D_801463BA;
+    state = (u8*)&g_BattlePreemptiveTurnActive;
     if (*state == 0 && g_Battle.action_lock == 0) {
         (void)HOOK_EVENT(HOOK_ROUND_START);
         action = Battle_FlagPreemptiveTurns();
@@ -331,8 +331,8 @@ MATCH void Battle_RoundEndStartRound(void) {
     for (slot = 3; slot < 10; slot++) {
         ENEMY_COMBATANT(slot).turn.action_flags.volatile_value &= ~BATTLER_ACTION_PREEMPTIVE_TURN;
     }
-    D_801463BA = 0;
-    D_801463D0 += 1;
+    g_BattlePreemptiveTurnActive = 0;
+    g_BattleRound += 1;
     Battle_TickCountdowns();
     g_Battle.phase.sub_step = 0;
     g_Battle.phase.step += 1;
@@ -531,7 +531,7 @@ MATCH void Battle_RoundEndStatuses(void) {
             u8  counter;
             u16 battle_flags;
 
-            if (D_801463C2 == 0) {
+            if (g_BattlePendingSlotFlags == 0) {
                 counter      = g_BattleSubStep;
                 battle_flags = g_BattleState;
                 counter += 1;
@@ -867,7 +867,7 @@ MATCH static u8 Battle_ApplyTurnDamage(void) {
             }
         }
     }
-    return D_801463C2 != 0;
+    return g_BattlePendingSlotFlags != 0;
 }
 
 /* steps the three local battler rows: each active row's countdown
@@ -893,7 +893,7 @@ MATCH static u8 Battle_StepBattlers(void) {
                     goto clear;
                 }
                 countdown = g_Game.members[index].chr.ap;
-                if ((s32)countdown < ((s32)(*D_801463B8 + 1) >> 1)) {
+                if ((s32)countdown < ((s32)(*g_BattleGeneAPCost + 1) >> 1)) {
                     g_Game.members[index].header.mode  = 6;
                     g_Game.members[index].header.step  = 4;
                     g_Game.members[index].sub.sub_step = 4;
@@ -902,8 +902,8 @@ MATCH static u8 Battle_StepBattlers(void) {
                 } else {
                     g_Game.members[index].u.turn.hp_change = 0;
                     g_Game.members[index].u.turn.ap_change = 0;
-                    g_Game.members[index].chr.ap -= (*D_801463B8 + 1) >> 1;
-                    step                                   = (*D_801463B8 + 1) >> 1;
+                    g_Game.members[index].chr.ap -= (*g_BattleGeneAPCost + 1) >> 1;
+                    step                                   = (*g_BattleGeneAPCost + 1) >> 1;
                     g_Game.members[index].u.turn.ap_change = step;
                     if (step != 0) {
                         g_Game.members[index].header.step         = 5;
@@ -922,7 +922,7 @@ MATCH static u8 Battle_StepBattlers(void) {
         }
         index += 1;
     } while ((index & BYTE_MASK) < 3);
-    return D_801463C2 != 0;
+    return g_BattlePendingSlotFlags != 0;
 }
 
 /* func_801D64C4 */

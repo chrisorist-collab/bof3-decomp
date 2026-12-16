@@ -231,9 +231,9 @@ void Fairy_RunCommu04Scene(void);
 /* func_801F228C */
 void Fairy_RunCommu05Scene(void);
 
-FAKE_ALIAS_DECL(u8 D_8018E9A1);
+FAKE_ALIAS_DECL(u8 g_SaveCardSlotDigit);
 
-FAKE_ALIAS_DECL(s32 D_8018E9A4);
+FAKE_ALIAS_DECL(s32 g_SaveCardFileSize);
 
 void func_801F23A4(void);
 

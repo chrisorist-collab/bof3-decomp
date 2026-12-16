@@ -239,7 +239,7 @@ typedef struct PaletteColors {
 
 ASSERT_SIZE(PaletteColors, 0x8);
 
-FAKE_ALIAS_DECL(u16 D_1F80000A); /* 0x1F80000A */
+FAKE_ALIAS_DECL(u16 g_ScratchPadHalf5); /* 0x1F80000A */
 /* D_80143F06 */
 FAKE_ALIAS_DECL(u8 g_GameLastCellType); /* 0x80143F06 */
 /* D_80143F08 */
@@ -277,8 +277,8 @@ extern u8 D_80146893[ACTOR_POOL_BYTES];        /* 0x80146893 */
 extern u8 D_801468BE[ACTOR_POOL_BYTES];        /* 0x801468BE */
 extern u8 D_801468C2[ACTOR_POOL_BYTES];        /* 0x801468C2 */
 /* D_80147A58 */
-FAKE_ALIAS_DECL(s8 g_MenuSelectValue); /* 0x80148654 */
-FAKE_ALIAS_DECL(s8 D_801490E0);        /* 0x801490E0 */
+FAKE_ALIAS_DECL(s8 g_MenuSelectValue);    /* 0x80148654 */
+FAKE_ALIAS_DECL(u8 g_TextVariable0Byte8); /* 0x801490E0 */
 extern StoredEncounterZone* const g_EncounterZones[AREA_COUNT];
 extern PORT(const) Offset2 g_FacingOffsets[FACING_COUNT]; /* 0x80181AC0 */
 /* D_80181B1C */

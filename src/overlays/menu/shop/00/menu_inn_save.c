@@ -622,7 +622,7 @@ MATCH void Menu_SaveOverwriteSlot(void) {
         TEXT_Format(g_UITextFormatBuffer, g_SaveCardFileNameFormat, g_SaveSlotFirst);
         if (SAVE_AccessFile(1, g_UITextFormatBuffer, 1, 1, 0) != -1) {
             TEXT_Format(g_UITextFormatBuffer, g_SaveCardFileNameFormat, g_SaveSlotFirst);
-            g_SaveSlotDisplayNumber = D_80145AE5 + 0xD1;
+            g_SaveSlotDisplayNumber = g_SaveFormatSlotDigit + 0xD1;
             SAVE_BuildSlotImage();
             TEXT_Format(g_UITextFormatBuffer, g_SaveCardFileNameFormat, g_SaveSlotFirst);
             if (SAVE_AccessFile(1, g_UITextFormatBuffer, 2, SAVE_FILE_SIZE, 0) != -1) {
