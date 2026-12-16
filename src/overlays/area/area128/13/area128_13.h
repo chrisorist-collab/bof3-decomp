@@ -24,12 +24,32 @@ typedef struct AreaGlowReach {
 
 ASSERT_SIZE(AreaGlowReach, 0x4);
 
-extern AreaGlowPoint D_801F32E0[];
-extern AreaGlowReach D_801F3328[];
+enum {
+    AREA128_GLOW_POINT_COUNT       = 9,
+    AREA128_GLOW_REACH_COUNT       = 9,
+    AREA128_GLOW_QUAD_BYTES        = 8,
+    AREA128_EXIT_BYTES             = 96,
+    AREA128_SETUP_STREAM_BYTES     = 948,
+    AREA128_SCRIPT_STREAM_BYTES    = 552,
+    AREA128_SCRIPT_COUNT           = 16,
+    AREA128_SCRIPTS14_STREAM_BYTES = 788,
+    AREA128_SCRIPTS14_COUNT        = 20,
+    AREA128_CAMERA_STREAM_BYTES    = 44,
+    AREA128_CAMERA_SCRIPT_COUNT    = 2,
+    AREA128_SETUP_CHAIN_BYTES      = 40,
+    AREA128_SETUP_LIST_COUNT       = 2,
+    AREA128_STEP_HANDLER_COUNT     = 4,
+};
+
+/* D_801F32E0 */
+extern AreaGlowPoint g_AreaMachineDockGlowPoints[AREA128_GLOW_POINT_COUNT];
+/* D_801F3328 */
+extern AreaGlowReach g_AreaMachineDockGlowReaches[AREA128_GLOW_REACH_COUNT];
 /* The glow quads Area_MachineDockDrawGlowRing draws. */
 #define AREA128_GLOW_QUAD_COUNT 6
 /* The first point of each glow quad: the quad spans it and the next one. */
-extern u8 D_801F334C[AREA128_GLOW_QUAD_COUNT];
+/* D_801F334C */
+extern u8 g_AreaMachineDockGlowQuads[AREA128_GLOW_QUAD_BYTES];
 
 /* func_801F2C04 */
 void Area_MachineDockDrawGlowRing(void);

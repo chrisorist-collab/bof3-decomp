@@ -33,7 +33,7 @@ MATCH void Area_WorldMapShowSpot(void) {
                 from  = 0;
                 dest  = (u8*)g_TextVariables;
                 while (slot < 0xA0) {
-                    id = D_801F5419[from];
+                    id = g_AreaKombinatWorldMapTargetFishIds.fish_id[from];
                     if ((id & BYTE_MASK) == GAME_NONE) {
                         break;
                     }

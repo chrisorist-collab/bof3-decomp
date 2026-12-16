@@ -13,7 +13,11 @@ Area_DesertManmoDrawSweep = { addr = 0x801F38C0, type = "func", source = "Draws 
 UI_MessageShowParty = { addr = 0x801F3F90, type = "func", source = "Looks through the tags of g_PartyMemberMessages[0] for the first one matching a party member's tag byte (D_80145F09[j][0]), starts its area message and sets g_GameRequest to GAME_REQUEST_MESSAGE." }
 Area_ShowPartyMessage1 = { addr = 0x801F4054, type = "func", source = "Shows the message of the first member of the party that g_PartyMemberMessages[1] lists." }
 Area_SetSceneMode1 = { addr = 0x801F4118, type = "func", source = "Sets g_AreaSceneMode to 1." }
+g_AreaDesertManmoRingShades = { addr = 0x801F412C, type = "u8", size = 0xC, source = "Per-ring brightness bytes faded in cascade by Area_RingFade." }
 g_AreaStepHandlers = { addr = 0x801F4138, type = "Callback", size = 0x18, source = "table of Area_RunStep" }
+g_AreaDesertManmoRingRadii = { addr = 0x801F4150, type = "u8", size = 0xC, source = "Ring radius profile bytes for the Desert Manmo vortex cone." }
+g_AreaDesertManmoRingHeights = { addr = 0x801F415C, type = "u8", size = 0xC, source = "Ring height profile bytes for the Desert Manmo vortex cone." }
+g_AreaDesertManmoCopyDepths = { addr = 0x801F4168, type = "u8", size = 0x10, source = "Per-copy ordering-table depth offsets for the sixteen vortex cone slices." }
 g_AreaDesertManmoScripts = { addr = 0x801F41C4, type = "void*", size = 0x8, source = "g_AreaLoad.scripts pointer slice for Desert Manmo." }
 g_AreaDesertManmoScripts14Stream = { addr = 0x801F41CC, type = "u8", size = 0xBC, source = "Script bytecode backing g_AreaDesertManmoScripts14 in Desert Manmo." }
 g_AreaDesertManmoScripts14 = { addr = 0x801F4288, type = "u8*", size = 0x1C, source = "g_AreaLoad.scripts_14, actor_indices, and camera_scripts slice for Desert Manmo." }

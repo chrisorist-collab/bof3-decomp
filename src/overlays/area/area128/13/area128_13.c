@@ -20,24 +20,24 @@ MATCH void Area_MachineDockDrawGlowRing(void) {
         SetPolyG4(prim);
         PSX_SET_SEMI_TRANSPARENT(prim);
         for (i = 0; i < 2; i++) {
-            g_ScratchPadVectors[i].vx = D_801F32E0[D_801F334C[quad] + i].pos.x;
-            g_ScratchPadVectors[i].vy = D_801F32E0[D_801F334C[quad] + i].pos.y;
-            g_ScratchPadVectors[i].vz = D_801F32E0[D_801F334C[quad] + i].pos.z;
+            g_ScratchPadVectors[i].vx = g_AreaMachineDockGlowPoints[g_AreaMachineDockGlowQuads[quad] + i].pos.x;
+            g_ScratchPadVectors[i].vy = g_AreaMachineDockGlowPoints[g_AreaMachineDockGlowQuads[quad] + i].pos.y;
+            g_ScratchPadVectors[i].vz = g_AreaMachineDockGlowPoints[g_AreaMachineDockGlowQuads[quad] + i].pos.z;
         }
         for (i = 0; i < 2; i++) {
-            g_ScratchPadVectors[i + 2].vx =
-                D_801F32E0[D_801F334C[quad] + i].pos.x +
-                D_801F3328[D_801F334C[quad] + i].radius * rsin(g_AreaCameraAngle.vz + ANGLE_45) / ONE;
-            g_ScratchPadVectors[i + 2].vy =
-                D_801F32E0[D_801F334C[quad] + i].pos.y +
-                D_801F3328[D_801F334C[quad] + i].radius * rcos(g_AreaCameraAngle.vz + ANGLE_45) / ONE;
-            g_ScratchPadVectors[i + 2].vz = D_801F3328[D_801F334C[quad] + i].z;
+            g_ScratchPadVectors[i + 2].vx = g_AreaMachineDockGlowPoints[g_AreaMachineDockGlowQuads[quad] + i].pos.x +
+                                            g_AreaMachineDockGlowReaches[g_AreaMachineDockGlowQuads[quad] + i].radius *
+                                                rsin(g_AreaCameraAngle.vz + ANGLE_45) / ONE;
+            g_ScratchPadVectors[i + 2].vy = g_AreaMachineDockGlowPoints[g_AreaMachineDockGlowQuads[quad] + i].pos.y +
+                                            g_AreaMachineDockGlowReaches[g_AreaMachineDockGlowQuads[quad] + i].radius *
+                                                rcos(g_AreaCameraAngle.vz + ANGLE_45) / ONE;
+            g_ScratchPadVectors[i + 2].vz = g_AreaMachineDockGlowReaches[g_AreaMachineDockGlowQuads[quad] + i].z;
         }
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
                       &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
-        prim->r0 = prim->g0 = prim->b0 = D_801F32E0[D_801F334C[quad]].shade;
-        prim->r1 = prim->g1 = prim->b1 = D_801F32E0[D_801F334C[quad] + 1].shade;
+        prim->r0 = prim->g0 = prim->b0 = g_AreaMachineDockGlowPoints[g_AreaMachineDockGlowQuads[quad]].shade;
+        prim->r1 = prim->g1 = prim->b1 = g_AreaMachineDockGlowPoints[g_AreaMachineDockGlowQuads[quad] + 1].shade;
         prim->r2 = prim->r3 = prim->g2 = prim->g3 = prim->b2 = prim->b3 = 0;
         GFX_AddPrim(GFX_LAYER_BATTLE_SCENE, sizeof(POLY_G4));
     }

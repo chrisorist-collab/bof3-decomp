@@ -66,7 +66,7 @@ MATCH static void Area_RingFade(void) {
     u8  actor;
 
     SELF(Actor)->timer += 1;
-    shade3 = D_801F412C + 3;
+    shade3 = g_AreaDesertManmoRingShades + 3;
     shade2 = shade3 - 1;
     shade1 = shade3 - 2;
     shade0 = shade3 - 3;
@@ -103,7 +103,7 @@ MATCH static void Area_RingFade(void) {
     SELF(Actor)->counter &= 0x3F;
     Area_RingScrollTexture();
 
-    if (D_801F412C[8] == 0) {
+    if (g_AreaDesertManmoRingShades[8] == 0) {
         SELF(Actor)->timer = 96;
         SELF(Actor)->header.step += 1;
     }
@@ -140,30 +140,42 @@ MATCH static void Area_DrawRingCone(s32 tint) {
             quad = GFX_CURSOR(POLY_GT4);
             SetPolyGT4(quad);
             PSX_SET_SEMI_TRANSPARENT(quad);
-            g_ScratchPadVectors[0].vx = (u16)g_ScratchPad.screen[0] + (rsin(row << 8) >> 8) * D_801F4150[i];
-            g_ScratchPadVectors[0].vy = (u16)g_ScratchPad.screen[1] + (rcos(row << 8) >> 8) * D_801F4150[i];
-            g_ScratchPadVectors[0].vz = -(D_801F415C[i] << 5);
-            g_ScratchPadVectors[1].vx = (u16)g_ScratchPad.screen[0] + (rsin((row + 1) << 8) >> 8) * D_801F4150[i];
-            g_ScratchPadVectors[1].vy = (u16)g_ScratchPad.screen[1] + (rcos((row + 1) << 8) >> 8) * D_801F4150[i];
-            g_ScratchPadVectors[1].vz = -(D_801F415C[i] << 5);
-            g_ScratchPadVectors[2].vx = (u16)g_ScratchPad.screen[0] + (rsin(row << 8) >> 8) * D_801F4150[i + 1];
-            g_ScratchPadVectors[2].vy = (u16)g_ScratchPad.screen[1] + (rcos(row << 8) >> 8) * D_801F4150[i + 1];
-            g_ScratchPadVectors[2].vz = -(D_801F415C[i + 1] << 5);
-            g_ScratchPadVectors[3].vx = (u16)g_ScratchPad.screen[0] + (rsin((row + 1) << 8) >> 8) * D_801F4150[i + 1];
-            g_ScratchPadVectors[3].vy = (u16)g_ScratchPad.screen[1] + (rcos((row + 1) << 8) >> 8) * D_801F4150[i + 1];
-            g_ScratchPadVectors[3].vz = -(D_801F415C[i + 1] << 5);
+            g_ScratchPadVectors[0].vx =
+                (u16)g_ScratchPad.screen[0] + (rsin(row << 8) >> 8) * g_AreaDesertManmoRingRadii[i];
+            g_ScratchPadVectors[0].vy =
+                (u16)g_ScratchPad.screen[1] + (rcos(row << 8) >> 8) * g_AreaDesertManmoRingRadii[i];
+            g_ScratchPadVectors[0].vz = -(g_AreaDesertManmoRingHeights[i] << 5);
+            g_ScratchPadVectors[1].vx =
+                (u16)g_ScratchPad.screen[0] + (rsin((row + 1) << 8) >> 8) * g_AreaDesertManmoRingRadii[i];
+            g_ScratchPadVectors[1].vy =
+                (u16)g_ScratchPad.screen[1] + (rcos((row + 1) << 8) >> 8) * g_AreaDesertManmoRingRadii[i];
+            g_ScratchPadVectors[1].vz = -(g_AreaDesertManmoRingHeights[i] << 5);
+            g_ScratchPadVectors[2].vx =
+                (u16)g_ScratchPad.screen[0] + (rsin(row << 8) >> 8) * g_AreaDesertManmoRingRadii[i + 1];
+            g_ScratchPadVectors[2].vy =
+                (u16)g_ScratchPad.screen[1] + (rcos(row << 8) >> 8) * g_AreaDesertManmoRingRadii[i + 1];
+            g_ScratchPadVectors[2].vz = -(g_AreaDesertManmoRingHeights[i + 1] << 5);
+            g_ScratchPadVectors[3].vx =
+                (u16)g_ScratchPad.screen[0] + (rsin((row + 1) << 8) >> 8) * g_AreaDesertManmoRingRadii[i + 1];
+            g_ScratchPadVectors[3].vy =
+                (u16)g_ScratchPad.screen[1] + (rcos((row + 1) << 8) >> 8) * g_AreaDesertManmoRingRadii[i + 1];
+            g_ScratchPadVectors[3].vz = -(g_AreaDesertManmoRingHeights[i + 1] << 5);
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
                           &g_ScratchPadVectors[3], (s32*)&quad->x0, (s32*)&quad->x1, (s32*)&quad->x2, (s32*)&quad->x3,
                           &p, &flag);
             setUV4(quad, 0xB0, 0x20, 0xCF, 0x20, 0xB0, 0x3F, 0xCF, 0x3F);
             quad->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_SUB, 320, 256);
             quad->clut  = getClut(0, 485);
-            setRGB0(quad, D_801F412C[i], D_801F412C[i], D_801F412C[i]);
-            setRGB1(quad, D_801F412C[i], D_801F412C[i], D_801F412C[i]);
-            setRGB2(quad, D_801F412C[i + 1], D_801F412C[i + 1], D_801F412C[i + 1]);
-            setRGB3(quad, D_801F412C[i + 1], D_801F412C[i + 1], D_801F412C[i + 1]);
-            Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, (s8)D_801F4168[row],
-                             sizeof(POLY_GT4));
+            setRGB0(quad, g_AreaDesertManmoRingShades[i], g_AreaDesertManmoRingShades[i],
+                    g_AreaDesertManmoRingShades[i]);
+            setRGB1(quad, g_AreaDesertManmoRingShades[i], g_AreaDesertManmoRingShades[i],
+                    g_AreaDesertManmoRingShades[i]);
+            setRGB2(quad, g_AreaDesertManmoRingShades[i + 1], g_AreaDesertManmoRingShades[i + 1],
+                    g_AreaDesertManmoRingShades[i + 1]);
+            setRGB3(quad, g_AreaDesertManmoRingShades[i + 1], g_AreaDesertManmoRingShades[i + 1],
+                    g_AreaDesertManmoRingShades[i + 1]);
+            Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed,
+                             (s8)g_AreaDesertManmoCopyDepths[row], sizeof(POLY_GT4));
 
             /* The back quad reuses the projected corners and texture with its own palette and blend mode. */
             back = GFX_CURSOR(POLY_GT4);
@@ -177,24 +189,30 @@ MATCH static void Area_DrawRingCone(s32 tint) {
             setUV4(back, 0xB0, 0x20, 0xCF, 0x20, 0xB0, 0x3F, 0xCF, 0x3F);
             back->tpage = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_ADD, 320, 256);
             back->clut  = getClut(0, 484);
-            setRGB0(back, D_801F412C[i], D_801F412C[i], D_801F412C[i]);
-            setRGB1(back, D_801F412C[i], D_801F412C[i], D_801F412C[i]);
-            setRGB2(back, D_801F412C[i + 1], D_801F412C[i + 1], D_801F412C[i + 1]);
-            setRGB3(back, D_801F412C[i + 1], D_801F412C[i + 1], D_801F412C[i + 1]);
+            setRGB0(back, g_AreaDesertManmoRingShades[i], g_AreaDesertManmoRingShades[i],
+                    g_AreaDesertManmoRingShades[i]);
+            setRGB1(back, g_AreaDesertManmoRingShades[i], g_AreaDesertManmoRingShades[i],
+                    g_AreaDesertManmoRingShades[i]);
+            setRGB2(back, g_AreaDesertManmoRingShades[i + 1], g_AreaDesertManmoRingShades[i + 1],
+                    g_AreaDesertManmoRingShades[i + 1]);
+            setRGB3(back, g_AreaDesertManmoRingShades[i + 1], g_AreaDesertManmoRingShades[i + 1],
+                    g_AreaDesertManmoRingShades[i + 1]);
             {
                 Coord x = {SELF(PartyMember)->pos.x.fixed};
                 Coord y = {SELF(PartyMember)->pos.y.fixed};
 
-                Area_CellAddPrim(x.fixed, y.fixed, (s8)D_801F4168[row], sizeof(POLY_GT4));
+                Area_CellAddPrim(x.fixed, y.fixed, (s8)g_AreaDesertManmoCopyDepths[row], sizeof(POLY_GT4));
             }
         }
 
         /* Two sprites ride the rim of the copy, their size scaled by the camera depth. */
         for (i = 0; i < 2; i++) {
-            angle                     = (row << 8) + (i << 7);
-            g_ScratchPadVectors[2].vx = (u16)g_ScratchPad.screen[0] + (rsin(angle) >> 8) * D_801F4150[8];
-            g_ScratchPadVectors[2].vy = (u16)g_ScratchPad.screen[1] + (rcos(angle) >> 8) * D_801F4150[8];
-            g_ScratchPadVectors[2].vz = -(D_801F415C[8] << 5);
+            angle = (row << 8) + (i << 7);
+            g_ScratchPadVectors[2].vx =
+                (u16)g_ScratchPad.screen[0] + (rsin(angle) >> 8) * g_AreaDesertManmoRingRadii[8];
+            g_ScratchPadVectors[2].vy =
+                (u16)g_ScratchPad.screen[1] + (rcos(angle) >> 8) * g_AreaDesertManmoRingRadii[8];
+            g_ScratchPadVectors[2].vz = -(g_AreaDesertManmoRingHeights[8] << 5);
             RotTransPers(&g_ScratchPadVectors[2], (s32*)&g_ScratchPad.rim_screen.word, &p, &flag);
             size = (abs(3 - ((g_FrameCount + row / 2) & 7)) + 0x10) * 0x1194;
             size = size / (g_AreaCameraOffsetZ + 0x1194) + (i << 3);
@@ -211,8 +229,8 @@ MATCH static void Area_DrawRingCone(s32 tint) {
             ((POLY_FT4*)quad)->tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 704, 256);
             setRGB0(((POLY_FT4*)quad), tint, tint, tint / 2);
             ((POLY_FT4*)quad)->clut = getClut(160, 483);
-            Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed, (s8)(D_801F4168[row] + 1),
-                             sizeof(POLY_FT4));
+            Area_CellAddPrim(SELF(PartyMember)->pos.x.fixed, SELF(PartyMember)->pos.y.fixed,
+                             (s8)(g_AreaDesertManmoCopyDepths[row] + 1), sizeof(POLY_FT4));
         }
     }
 }
@@ -333,5 +351,5 @@ MATCH void Area_SetSceneMode1(void) {
 }
 
 /* D_801F4138 */
-Callback g_AreaStepHandlers[6] = {Area_RingStart, Area_RingWaitCue, Area_RingRise,
-                                  Area_RingHold,  Area_RingFade,    Area_RingClose};
+Callback g_AreaStepHandlers[AREA196_STEP_HANDLER_COUNT] = {Area_RingStart, Area_RingWaitCue, Area_RingRise,
+                                                           Area_RingHold,  Area_RingFade,    Area_RingClose};

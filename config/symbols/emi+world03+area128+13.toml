@@ -8,8 +8,9 @@ Area_SkipIfGarr = { addr = 0x801F307C, type = "func", source = "Area body shared
 Area_MachineDockDepartEvent = { addr = 0x801F30BC, type = "func", source = "Scene event 0x38 handler: step 0 sets up party and flag 136; step 10 sets flag 137 and transitions to AREA_ID_STEEL_BEACH_MAP." }
 Area_MachineDockStartEvent38 = { addr = 0x801F3184, type = "func", source = "Starts scene event 0x38 step 0 and advances the actor script cursor." }
 Area_MachineDockOnLoad = { addr = 0x801F31D0, type = "func", source = "Updates dock flags when arriving from Steel Beach and opens dock cells after SCENARIO_SHISU when flag 67 is set." }
-D_801F3328 = { addr = 0x801F3328, type = "AreaGlowReach", alias = true, source = "The glow reach of each ring point Area_MachineDockDrawGlowRing draws; inside D_801F32E0." }
-D_801F334C = { addr = 0x801F334C, type = "u8", size = 0x6, alias = true, source = "The first ring point of each glow quad Area_MachineDockDrawGlowRing draws; inside D_801F32E0." }
+g_AreaMachineDockGlowPoints = { addr = 0x801F32E0, type = "AreaGlowPoint", size = 0x48, source = "Nine glow ring control points with 3D positions and shade values for Machine Guild Dock." }
+g_AreaMachineDockGlowReaches = { addr = 0x801F3328, type = "AreaGlowReach", size = 0x24, source = "Nine glow reach radius/height pairs for Machine Guild Dock." }
+g_AreaMachineDockGlowQuads = { addr = 0x801F334C, type = "u8", size = 0x8, source = "Six glow quad starting point indices plus two trailing alignment bytes for Machine Guild Dock." }
 g_AreaMachineDockScripts = { addr = 0x801F3990, type = "void*", size = 0x40, source = "AreaLoad.scripts pointers for Machine Guild Dock." }
 g_AreaMachineDockScripts14Stream = { addr = 0x801F39D0, type = "u8", size = 0x314, source = "Script bytecode referenced by g_AreaMachineDockScripts14." }
 g_AreaMachineDockScripts14 = { addr = 0x801F3CE4, type = "u8*", size = 0x50, source = "AreaLoad.scripts_14 and actor_indices (+7) pointers for Machine Guild Dock." }

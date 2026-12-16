@@ -7,35 +7,56 @@
 #include "overlays/area/worlds/world03.h"
 #include "overlays/area/shared/world_cloud.h"
 
-#define D_801F4D05            (D_801F4D04 + 1u)
-#define D_801F5468            (D_801F4D04 + 0x764u)
-#define AREA_HUD_SPRITE_CELLS D_801F5468
+enum {
+    AREA151_ENTRY_KEY_COUNT        = 7,
+    AREA151_MAP_POINT_COUNT        = 1,
+    AREA151_EXIT_BYTES             = 108,
+    AREA151_SETUP_STREAM_BYTES     = 108,
+    AREA151_SCRIPT_STREAM_BYTES    = 4,
+    AREA151_SCRIPT_COUNT           = 1,
+    AREA151_DEF_QUAD_BYTES         = 1280,
+    AREA151_DEF_ROW_COUNT          = 1,
+    AREA151_AREA_STEP_COUNT        = 1,
+    AREA151_SPOT_ROW_COUNT         = 7,
+    AREA151_SPOT_COL_COUNT         = 16,
+    AREA151_MANILLO_NAME_BYTES     = 12,
+    AREA151_CELL_TYPE_STEP_COUNT   = 5,
+    AREA151_MODE_HANDLER_COUNT     = 2,
+    AREA151_STEP_HANDLER_COUNT     = 4,
+    AREA151_SUB_STEP_HANDLER_COUNT = 4,
+    AREA151_FLOCK_MODE_COUNT       = 3,
+    AREA151_CELL_ACTOR_MODE_COUNT  = 2,
+};
 
-/* The scratchpad work pointer; the dispatch entry bytes select a handler. */
+#define AREA_HUD_SPRITE_CELLS g_AreaKombinatWorldMapHUDSpriteCells
+#define AREA_HUD_MASK_TABLE   g_AreaKombinatWorldMapHUDMarkers
 
-/* The world-area state byte tested by the work handlers. */
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
-extern WorldMapKey g_AreaKombinatWorldMapEntryKeys[7];
-extern u8          D_801F4D04[];
+extern WorldMapKey   g_AreaKombinatWorldMapEntryKeys[AREA151_ENTRY_KEY_COUNT];
+/* D_801F4D04 (kept as D_801F4D04 for HOOK_WORLD_MAP_REF in game/00/data.c) */
+extern WorldMapPoint D_801F4D04[AREA151_MAP_POINT_COUNT];
 
 /* Seed rows matched against g_GameEntryAreaId; column 0 is the seed, the
  * g_ScenarioState.scenario_id column is the message id. */
-extern u16      g_AreaKombinatWorldMapSpots[7][16];
-/* The fish ids the pond keeper shows, ended by GAME_NONE, and the "Manillo"
- * item text at +0x7. */
-extern u8       D_801F5419[];
-extern u8       g_AreaKombinatWorldMapManilloName[];
+extern u16                g_AreaKombinatWorldMapSpots[AREA151_SPOT_ROW_COUNT][AREA151_SPOT_COL_COUNT];
+/* D_801F5418 */
+extern FishingLocationRow g_AreaKombinatWorldMapTargetFishIds;
+extern u8                 g_AreaKombinatWorldMapManilloName[AREA151_MANILLO_NAME_BYTES];
 /* The request selector and the area request slot. */
-extern Callback g_AreaKombinatWorldMapCellTypeStepHandlers[];
+extern Callback           g_AreaKombinatWorldMapCellTypeStepHandlers[AREA151_CELL_TYPE_STEP_COUNT];
 /* The state handler tables the dispatchers index. */
 /* D_801F5440 */
-extern Callback g_AreaModeHandlers[];
+extern Callback           g_AreaModeHandlers[AREA151_MODE_HANDLER_COUNT];
 /* D_801F5458 */
-extern Callback g_AreaSubStepHandlers[];
-extern Callback g_AreaKombinatWorldMapFlockModeHandlers[];
+extern Callback           g_AreaSubStepHandlers[AREA151_SUB_STEP_HANDLER_COUNT];
+/* D_801F5468 */
+extern u8                 g_AreaKombinatWorldMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
+/* D_801F54C0 */
+extern WorldMapMarker     g_AreaKombinatWorldMapHUDMarkers[AREA_HUD_MARKER_COUNT];
+extern Callback           g_AreaKombinatWorldMapFlockModeHandlers[AREA151_FLOCK_MODE_COUNT];
 /* D_801F54E4 */
 /* D_801F54F4 */
-extern Callback g_AreaKombinatWorldMapCellActorModeHandlers[];
+extern Callback           g_AreaKombinatWorldMapCellActorModeHandlers[AREA151_CELL_ACTOR_MODE_COUNT];
 
 /* The work-mode steps the request wrapper runs. */
 
@@ -45,9 +66,6 @@ void Area_Update(void);
 /* The origin pan step the handler enters. */
 /* func_801F3A70 */
 /* The value of area update step in the shared Area_Update body. */
-
-extern WorldMapMarker D_801F54C0[6];
-#define AREA_HUD_MASK_TABLE D_801F54C0
 
 void Area_SetScreenBottom(void);
 void Area_SlideScreenLeft(void);
