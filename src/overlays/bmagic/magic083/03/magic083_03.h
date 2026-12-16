@@ -3,12 +3,22 @@
 
 /* The bmagic/magic083/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_SHIELD_DISC_TINT_COUNT            4
+#define BMAGIC_SHIELD_GEM_LOWER_SHADE_SET_COUNT  4
+#define BMAGIC_SHIELD_GEM_LOWER_SHADE_STOP_COUNT 4
+#define BMAGIC_SHIELD_GEM_UPPER_SHADE_SET_COUNT  4
+#define BMAGIC_SHIELD_GEM_UPPER_SHADE_STOP_COUNT 4
+#define BMAGIC_SHIELD_GEM_COUNT                  24
+#define BMAGIC_SHIELD_RING_TINT_COUNT            4
 
 /* D_801F0EF0 */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 /* D_801F0F1C */
-extern BattleEffect g_BMagicShieldGems[];
+extern BattleEffect g_BMagicShieldGems[BMAGIC_SHIELD_GEM_COUNT];
 #define BMAGIC_EFFECT_SLOTS         g_BMagicShieldGems
 #define BMAGIC_EFFECT_COUNT         24
 #define BMAGIC_EFFECT_START_HANDLER Effect_StartOnZeroTick
@@ -23,15 +33,17 @@ void Battle_CellAddPrims(s32 pos_x, s32 pos_y, s32* values, u8* base, u8 count, 
 
 /* The BMagic_ShieldDrawGem fan shades: per effect variant (byte 0x04), four RGB rows for the upper fan and four for the lower. */
 /* D_801F0E74 */
-extern u8 g_BMagicShieldGemUpperShades[][4][3];
+extern u8 g_BMagicShieldGemUpperShades[BMAGIC_SHIELD_GEM_UPPER_SHADE_SET_COUNT]
+                                      [BMAGIC_SHIELD_GEM_UPPER_SHADE_STOP_COUNT][BMAGIC_RGB_CHANNELS];
 /* D_801F0EA4 */
-extern u8 g_BMagicShieldGemLowerShades[][4][3];
+extern u8 g_BMagicShieldGemLowerShades[BMAGIC_SHIELD_GEM_LOWER_SHADE_SET_COUNT]
+                                      [BMAGIC_SHIELD_GEM_LOWER_SHADE_STOP_COUNT][BMAGIC_RGB_CHANNELS];
 
 /* One RGB row per effect type, scaled by the effect timer. */
 /* D_801F0ED4 */
-extern RGBU8 g_BMagicShieldDiscTints[];
+extern RGBU8 g_BMagicShieldDiscTints[BMAGIC_SHIELD_DISC_TINT_COUNT];
 /* D_801F0EE0 */
-extern RGBU8 g_BMagicShieldRingTints[];
+extern RGBU8 g_BMagicShieldRingTints[BMAGIC_SHIELD_RING_TINT_COUNT];
 
 /* func_801EFE54 */
 void BMagic_ShieldGemDispatch(void);

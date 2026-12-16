@@ -3,21 +3,21 @@
 import re
 
 from bof3.core.paths import ROOT
-from harness.cparse import strip_comments
+from harness.cparse import mask, strip_comments
 
 
 def test_magic_callback_offsets() -> None:
     root = ROOT / "src/overlays/bmagic"
     failures = []
     for overlay in sorted(root.glob("magic*/*")):
-        source = strip_comments(
-            "\n".join(path.read_text() for path in overlay.glob("*.[ch]"))
-        )
+        raw = "\n".join(path.read_text() for path in overlay.glob("*.[ch]"))
         for shared in re.findall(
-            r'#include "overlays/bmagic/shared/(.*?\.inc\.c)"', source
+            r'#include "overlays/bmagic/shared/(.*?\.inc\.c)"', raw
         ):
-            source += strip_comments((root / "shared" / shared).read_text())
-        constants = dict(re.findall(r"#define\s+(\w+)\s+(\d+)\b", source))
+            raw += "\n" + (root / "shared" / shared).read_text()
+        masked = mask(raw)
+        source = strip_comments(raw)
+        constants = dict(re.findall(r"#\s*define\s+(\w+)\s+(\d+)\b", masked))
         bounds = dict(re.findall(r"\bCallback\s+(\w+)\[(\w+)\]", source))
         for name, offset in re.findall(r"\b(\w+Handlers)\s*\+\s*(\d+)", source):
             bound = bounds.get(name, "")

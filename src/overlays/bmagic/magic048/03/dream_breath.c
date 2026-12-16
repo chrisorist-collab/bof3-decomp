@@ -1,7 +1,9 @@
 /* magic048: one source file; the bytes show no boundary inside this image. */
 #include "magic048_03.h"
 
-static Callback s_BMagicDreamBreathMoteStepHandlers[3];
+#define BMAGIC_DREAM_BREATH_MOTE_STEP_COUNT 3
+
+static Callback s_BMagicDreamBreathMoteStepHandlers[BMAGIC_DREAM_BREATH_MOTE_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -215,8 +217,8 @@ MATCH static void BMagic_DreamBreathTargetMeanZ(void) {
 }
 
 /* D_801EF818 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_DreamBreathMoteUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_DreamBreathMoteUpdate};
 
 /* D_801EF81C */
-static Callback s_BMagicDreamBreathMoteStepHandlers[3] = {BMagic_DreamBreathMoteStart, BMagic_DreamBreathMoteFly,
-                                                          BMagic_DreamBreathMoteFade};
+static Callback s_BMagicDreamBreathMoteStepHandlers[BMAGIC_DREAM_BREATH_MOTE_STEP_COUNT] = {
+    BMagic_DreamBreathMoteStart, BMagic_DreamBreathMoteFly, BMagic_DreamBreathMoteFade};

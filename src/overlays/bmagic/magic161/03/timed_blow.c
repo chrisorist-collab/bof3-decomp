@@ -151,4 +151,4 @@ static const BMagicTimedBlowCopyStepHandlers s_BMagicTimedBlowCopyStepHandlers =
 };
 
 /* D_801EF3E8 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_TimedBlowCopyUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_TimedBlowCopyUpdate};

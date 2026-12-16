@@ -1,6 +1,8 @@
 /* magic064: one source file; the bytes show no boundary inside this image. */
 #include "magic064_03.h"
 
+#define BMAGIC_MAGIC064_ITEM_COUNT 2
+
 typedef StepHandlers12 BMagicWeretigerStepHandlers;
 
 typedef StepHandlers4 BMagicWeretigerChildStepHandlers;
@@ -301,7 +303,7 @@ MATCH static void BMagic_WeretigerNextStep(void) {
 
 /* func_801EF89C */
 MATCH static void BMagic_WeretigerCopyDispatch(void) {
-    Callback table[2] = {BMagic_WeretigerCopySpawn, BMagic_WeretigerCopyAdvance};
+    Callback table[BMAGIC_MAGIC064_ITEM_COUNT] = {BMagic_WeretigerCopySpawn, BMagic_WeretigerCopyAdvance};
 
     table[SELF(PartyMember)->sub.sub_step]();
 }
@@ -512,7 +514,7 @@ MATCH static void BMagic_WeretigerStreakAlloc(void) {
 
 /* func_801F0448 */
 MATCH static void BMagic_WeretigerStreakUpdate(void) {
-    Callback table[2] = {BMagic_WeretigerStreakStart, BMagic_WeretigerStreakGrow};
+    Callback table[BMAGIC_MAGIC064_ITEM_COUNT] = {BMagic_WeretigerStreakStart, BMagic_WeretigerStreakGrow};
 
     table[g_BMagicWeretigerActiveRing->mode]();
 }

@@ -1,10 +1,14 @@
 /* magic099: one source file; the bytes show no boundary inside this image. */
 #include "magic099_03.h"
 
+#define BMAGIC_MYOLLNIR_BOLT_STEP_COUNT 4
+#define BMAGIC_MYOLLNIR_ORB_STEP_COUNT  4
+#define BMAGIC_MYOLLNIR_RING_STEP_COUNT 4
+
 static void     BMagic_MyollnirDrawBand(s16 band_height, s16 radius, s16 jitter_mask);
-static Callback s_BMagicMyollnirBoltStepHandlers[4];
-static Callback s_BMagicMyollnirOrbStepHandlers[4];
-static Callback s_BMagicMyollnirRingStepHandlers[4];
+static Callback s_BMagicMyollnirBoltStepHandlers[BMAGIC_MYOLLNIR_BOLT_STEP_COUNT];
+static Callback s_BMagicMyollnirOrbStepHandlers[BMAGIC_MYOLLNIR_ORB_STEP_COUNT];
+static Callback s_BMagicMyollnirRingStepHandlers[BMAGIC_MYOLLNIR_RING_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_UpdateTaskSteps.inc.c"
 
@@ -473,15 +477,15 @@ MATCH static void BMagic_MyollnirDrawFlash(void) {
 }
 
 /* D_801F0994 */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_MyollnirBoltUpdate, BMagic_MyollnirOrbUpdate,
-                                          BMagic_MyollnirRingUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_MyollnirBoltUpdate, BMagic_MyollnirOrbUpdate,
+                                                                 BMagic_MyollnirRingUpdate};
 
 /* D_801F09A0 */
-static Callback s_BMagicMyollnirBoltStepHandlers[4] = {BMagic_MyollnirBoltStart, BMagic_MyollnirGrowHold, Effect_Wait,
-                                                       BMagic_MyollnirBoltEnd};
+static Callback s_BMagicMyollnirBoltStepHandlers[BMAGIC_MYOLLNIR_BOLT_STEP_COUNT] = {
+    BMagic_MyollnirBoltStart, BMagic_MyollnirGrowHold, Effect_Wait, BMagic_MyollnirBoltEnd};
 /* D_801F09B0 */
-static Callback s_BMagicMyollnirOrbStepHandlers[4]  = {BMagic_MyollnirOrbStart, BMagic_MyollnirOrbWait,
-                                                       BMagic_MyollnirOrbCircle, BMagic_MyollnirOrbEnd};
+static Callback s_BMagicMyollnirOrbStepHandlers[BMAGIC_MYOLLNIR_ORB_STEP_COUNT] = {
+    BMagic_MyollnirOrbStart, BMagic_MyollnirOrbWait, BMagic_MyollnirOrbCircle, BMagic_MyollnirOrbEnd};
 /* D_801F09C0 */
-static Callback s_BMagicMyollnirRingStepHandlers[4] = {BMagic_MyollnirRingStart, BMagic_MyollnirRingGrow,
-                                                       BMagic_MyollnirRingCircle, BMagic_MyollnirRingEnd};
+static Callback s_BMagicMyollnirRingStepHandlers[BMAGIC_MYOLLNIR_RING_STEP_COUNT] = {
+    BMagic_MyollnirRingStart, BMagic_MyollnirRingGrow, BMagic_MyollnirRingCircle, BMagic_MyollnirRingEnd};

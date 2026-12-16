@@ -3,6 +3,8 @@
 
 /* The bmagic/magic017/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
 
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */

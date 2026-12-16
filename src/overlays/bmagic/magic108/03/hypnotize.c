@@ -1,7 +1,9 @@
 /* magic108: one source file; the bytes show no boundary inside this image. */
 #include "magic108_03.h"
 
-static Callback s_BMagicHypnotizeChildModeHandlers[6];
+#define BMAGIC_HYPNOTIZE_CHILD_MODE_COUNT 6
+
+static Callback s_BMagicHypnotizeChildModeHandlers[BMAGIC_HYPNOTIZE_CHILD_MODE_COUNT];
 
 /* func_801EEC5C */
 static void BMagic_HypnotizeStart(void);
@@ -14,7 +16,7 @@ static void BMagic_HypnotizeDrawRays(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_HypnotizeTask(void) {
-    Callback handlers[2] = {BMagic_HypnotizeStart, Effect_PlayOnIdleTick};
+    Callback handlers[BMAGIC_TASK_PAIR_COUNT] = {BMagic_HypnotizeStart, Effect_PlayOnIdleTick};
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 
@@ -313,6 +315,6 @@ MATCH static void BMagic_HypnotizeDrawQuads(void) {
 }
 
 /* D_801EFC9C */
-static Callback s_BMagicHypnotizeChildModeHandlers[6] = {BMagic_HypnotizeChildInit,  BMagic_HypnotizeChildFly,
-                                                         BMagic_HypnotizeChildChime, Effect_AdvanceOnTick,
-                                                         BMagic_HypnotizeChildHold,  BMagic_HypnotizeChildEnd};
+static Callback s_BMagicHypnotizeChildModeHandlers[BMAGIC_HYPNOTIZE_CHILD_MODE_COUNT] = {
+    BMagic_HypnotizeChildInit, BMagic_HypnotizeChildFly,  BMagic_HypnotizeChildChime,
+    Effect_AdvanceOnTick,      BMagic_HypnotizeChildHold, BMagic_HypnotizeChildEnd};

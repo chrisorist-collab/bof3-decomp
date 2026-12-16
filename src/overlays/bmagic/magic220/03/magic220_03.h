@@ -3,10 +3,14 @@
 
 /* The bmagic/magic220/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_GEO_BREATH_EFFECT_COUNT 64
+
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect g_BMagicGeoBreathEffects[];
+extern BattleEffect g_BMagicGeoBreathEffects[BMAGIC_GEO_BREATH_EFFECT_COUNT];
 #define BMAGIC_EFFECT_SLOTS     g_BMagicGeoBreathEffects
 #define BMAGIC_EFFECT_COUNT     64
 #define BMAGIC_EFFECT_SLOT_STEP BMagic_GeoBreathRecordTask

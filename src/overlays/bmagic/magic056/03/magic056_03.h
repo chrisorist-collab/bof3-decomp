@@ -3,6 +3,8 @@
 
 /* The bmagic/magic056/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 4
+
 #include "overlays/bmagic/bmagic.h"
 
 /* The effects the task starts: header.mode picks the routine g_BMagicEffectModeHandlers runs; mode 1 runs the dome too. */

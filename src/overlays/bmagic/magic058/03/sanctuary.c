@@ -321,4 +321,5 @@ MATCH static s32 BMagic_SanctuaryInRadius(void* battler) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801EFEEC */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_SanctuaryWaveUpdate, BMagic_SanctuaryRippleUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_SanctuaryWaveUpdate,
+                                                                 BMagic_SanctuaryRippleUpdate};

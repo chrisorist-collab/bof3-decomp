@@ -1,14 +1,16 @@
 /* magic122: one source file; the bytes show no boundary inside this image. */
 #include "magic122_03.h"
 
-static Callback s_BMagicFlameBreathBeamStepHandlers[5];
+#define BMAGIC_FLAME_BREATH_BEAM_STEP_COUNT 5
+
+static Callback s_BMagicFlameBreathBeamStepHandlers[BMAGIC_FLAME_BREATH_BEAM_STEP_COUNT];
 
 static void BMagic_FlameBreathBeamDrawTextured(void);
 static void BMagic_FlameBreathStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_FlameBreathTask(void) {
-    Callback handlers[2] = {BMagic_FlameBreathStart, Effect_PlayOnIdleTick};
+    Callback handlers[BMAGIC_TASK_PAIR_COUNT] = {BMagic_FlameBreathStart, Effect_PlayOnIdleTick};
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 
@@ -344,9 +346,9 @@ MATCH static void BMagic_FlameBreathBeamDrawGlow(void) {
 }
 
 /* D_801F02CC */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_FlameBreathBeamUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_FlameBreathBeamUpdate};
 
 /* D_801F02D0 */
-static Callback s_BMagicFlameBreathBeamStepHandlers[5] = {BMagic_FlameBreathBeamAim, BMagic_FlameBreathBeamWiden,
-                                                          Effect_CountUpTimerCallSelector, Effect_HoldBreathStream,
-                                                          Effect_FadeBreathStream};
+static Callback s_BMagicFlameBreathBeamStepHandlers[BMAGIC_FLAME_BREATH_BEAM_STEP_COUNT] = {
+    BMagic_FlameBreathBeamAim, BMagic_FlameBreathBeamWiden, Effect_CountUpTimerCallSelector, Effect_HoldBreathStream,
+    Effect_FadeBreathStream};

@@ -3,13 +3,17 @@
 
 /* The bmagic/magic166/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
 
-extern u8           g_BMagicMonopolizeTintColors[];
+#define BMAGIC_MONOPOLIZE_TINT_COLOR_COUNT 24
+
+extern u8 g_BMagicMonopolizeTintColors[BMAGIC_MONOPOLIZE_TINT_COLOR_COUNT];
+#define BMAGIC_EFFECT_COUNT 64
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801EF724[];
+extern BattleEffect D_801EF724[BMAGIC_EFFECT_COUNT];
 #define BMAGIC_EFFECT_SLOTS       D_801EF724
-#define BMAGIC_EFFECT_COUNT       64
 #define BMAGIC_EFFECT_SPAWN_COUNT 32
 
 void BMagic_MonopolizeStarRun(void);

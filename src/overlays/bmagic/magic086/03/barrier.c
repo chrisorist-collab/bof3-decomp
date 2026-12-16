@@ -1,9 +1,13 @@
 /* magic086: one source file; the bytes show no boundary inside this image. */
 #include "magic086_03.h"
 
-static Callback s_BMagicBarrierDiscStepHandlers[3];
-static Callback s_BMagicBarrierRingStepHandlers[6];
-static Callback s_BMagicBarrierSparkStepHandlers[3];
+#define BMAGIC_BARRIER_DISC_STEP_COUNT  3
+#define BMAGIC_BARRIER_RING_STEP_COUNT  6
+#define BMAGIC_BARRIER_SPARK_STEP_COUNT 3
+
+static Callback s_BMagicBarrierDiscStepHandlers[BMAGIC_BARRIER_DISC_STEP_COUNT];
+static Callback s_BMagicBarrierRingStepHandlers[BMAGIC_BARRIER_RING_STEP_COUNT];
+static Callback s_BMagicBarrierSparkStepHandlers[BMAGIC_BARRIER_SPARK_STEP_COUNT];
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
@@ -375,15 +379,16 @@ MATCH static void BMagic_BarrierSparkDraw(void) {
 }
 
 /* D_801F0354 */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_BarrierDiscUpdate, BMagic_BarrierRingUpdate, BMagic_BarrierSparkRun};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_BarrierDiscUpdate, BMagic_BarrierRingUpdate,
+                                                                 BMagic_BarrierSparkRun};
 
 /* D_801F0360 */
-static Callback s_BMagicBarrierDiscStepHandlers[3]  = {BMagic_BarrierDiscGrow, BMagic_BarrierDiscWait,
-                                                       BMagic_BarrierDiscEnd};
+static Callback s_BMagicBarrierDiscStepHandlers[BMAGIC_BARRIER_DISC_STEP_COUNT] = {
+    BMagic_BarrierDiscGrow, BMagic_BarrierDiscWait, BMagic_BarrierDiscEnd};
 /* D_801F036C */
-static Callback s_BMagicBarrierRingStepHandlers[6]  = {Effect_CountUpAndStep,    BMagic_BarrierRingGrow,
-                                                       BMagic_BarrierRingHold,   Effect_CountDownTickerAndStep,
-                                                       BMagic_BarrierRingShrink, BMagic_BarrierRingEnd};
+static Callback s_BMagicBarrierRingStepHandlers[BMAGIC_BARRIER_RING_STEP_COUNT] = {
+    Effect_CountUpAndStep,         BMagic_BarrierRingGrow,   BMagic_BarrierRingHold,
+    Effect_CountDownTickerAndStep, BMagic_BarrierRingShrink, BMagic_BarrierRingEnd};
 /* D_801F0384 */
-static Callback s_BMagicBarrierSparkStepHandlers[3] = {Effect_NextStepOnLastTick, BMagic_BarrierSparkWait,
-                                                       BMagic_BarrierSparkFall};
+static Callback s_BMagicBarrierSparkStepHandlers[BMAGIC_BARRIER_SPARK_STEP_COUNT] = {
+    Effect_NextStepOnLastTick, BMagic_BarrierSparkWait, BMagic_BarrierSparkFall};

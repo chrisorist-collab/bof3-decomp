@@ -1,3 +1,5 @@
 #include "magic020_03.h"
 
-u8 D_801EFECC[1] = {0x02};
+#define BMAGIC_FOOTER_PAD_BYTES 1
+
+u8 D_801EFECC[BMAGIC_FOOTER_PAD_BYTES] = {0x02};

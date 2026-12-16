@@ -1,9 +1,13 @@
 /* magic144: code that recurs in other battle magic overlays. */
 #include "magic144_03.h"
 
-static Callback s_BMagicWallOfFireSlotModeHandlers[2];
-static Callback s_BMagicWallOfFireFlameStepHandlers[4];
-static Callback s_BMagicWallOfFireGlowStepHandlers[4];
+#define BMAGIC_WALL_OF_FIRE_SLOT_MODE_COUNT  2
+#define BMAGIC_WALL_OF_FIRE_FLAME_STEP_COUNT 4
+#define BMAGIC_WALL_OF_FIRE_GLOW_STEP_COUNT  4
+
+static Callback s_BMagicWallOfFireSlotModeHandlers[BMAGIC_WALL_OF_FIRE_SLOT_MODE_COUNT];
+static Callback s_BMagicWallOfFireFlameStepHandlers[BMAGIC_WALL_OF_FIRE_FLAME_STEP_COUNT];
+static Callback s_BMagicWallOfFireGlowStepHandlers[BMAGIC_WALL_OF_FIRE_GLOW_STEP_COUNT];
 
 static void Effect_DrawFlameColumn(void);
 static void BMagic_WallOfFireDrawGlow(void);
@@ -136,19 +140,20 @@ MATCH static void BMagic_WallOfFireDrawGlow(void) {
 /* func_801F046C */
 
 /* D_801F04D4 */
-Callback g_BMagicWallOfFireTargetStepHandlers[4] = {BMagic_WallOfFireTargetSpawn, BMagic_WallOfFireTargetHit,
-                                                    Effect_StepOnOwnTickFlag, BMagic_WallOfFireTargetEnd};
+Callback g_BMagicWallOfFireTargetStepHandlers[BMAGIC_WALL_OF_FIRE_TARGET_STEP_COUNT] = {
+    BMagic_WallOfFireTargetSpawn, BMagic_WallOfFireTargetHit, Effect_StepOnOwnTickFlag, BMagic_WallOfFireTargetEnd};
 
 /* D_801F04E4 */
-static Callback s_BMagicWallOfFireSlotModeHandlers[2] = {BMagic_WallOfFireFlameUpdate, BMagic_WallOfFireGlowUpdate};
+static Callback s_BMagicWallOfFireSlotModeHandlers[BMAGIC_WALL_OF_FIRE_SLOT_MODE_COUNT] = {BMagic_WallOfFireFlameUpdate,
+                                                                                           BMagic_WallOfFireGlowUpdate};
 
 /* D_801F04EC */
-static Callback s_BMagicWallOfFireFlameStepHandlers[4] = {Effect_StartAtTarget, BMagic_WallOfFireFlameGrow,
-                                                          Effect_FlameColumnRise, Effect_CountDownByTwoEndAtOne};
+static Callback s_BMagicWallOfFireFlameStepHandlers[BMAGIC_WALL_OF_FIRE_FLAME_STEP_COUNT] = {
+    Effect_StartAtTarget, BMagic_WallOfFireFlameGrow, Effect_FlameColumnRise, Effect_CountDownByTwoEndAtOne};
 
 /* D_801F04FC */
-static Callback s_BMagicWallOfFireGlowStepHandlers[4] = {Effect_AppearAtTarget, BMagic_WallOfFireGlowGrow,
-                                                         Effect_StepOnTickFlag, Effect_TickCounter};
+static Callback s_BMagicWallOfFireGlowStepHandlers[BMAGIC_WALL_OF_FIRE_GLOW_STEP_COUNT] = {
+    Effect_AppearAtTarget, BMagic_WallOfFireGlowGrow, Effect_StepOnTickFlag, Effect_TickCounter};
 
 /* D_801F050C */
-BattleEffect g_BMagicWallOfFireEffects[48] = {0};
+BattleEffect g_BMagicWallOfFireEffects[BMAGIC_WALL_OF_FIRE_EFFECT_COUNT] = {0};

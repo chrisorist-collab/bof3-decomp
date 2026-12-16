@@ -3,7 +3,12 @@
 
 /* The bmagic/magic064/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 4
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_WERETIGER_RING_COUNT       192
+#define BMAGIC_WERETIGER_SPRITE_U_V_COUNT 4
 
 /* The twelve step callbacks at D_801EEC10, copied to the stack and indexed by the work state byte. */
 
@@ -21,7 +26,7 @@ static inline Battler* BMagic_MemberImage(PartyMember* member) {
 extern Offset2S8 g_BMagicWeretigerCenterOffsets[BMAGIC_WERETIGER_FACING_COUNT];
 
 /* One sprite cell's texture coordinates: u and v of the cell in the effect's texture page. */
-extern Vec2U16 g_BMagicWeretigerSpriteUVs[];
+extern Vec2U16 g_BMagicWeretigerSpriteUVs[BMAGIC_WERETIGER_SPRITE_U_V_COUNT];
 
 /* The record D_801F28B4 points at: a ring of line segments that spreads from its centre. */
 typedef struct Magic064Ring {

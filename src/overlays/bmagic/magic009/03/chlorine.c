@@ -1,10 +1,12 @@
 /* magic009: one source file; the bytes show no boundary inside this image. */
 #include "magic009_03.h"
 
+#define BMAGIC_CHLORINE_CLOUD_STEP_COUNT 3
+
 typedef StepHandlers4 BMagicChlorineCopyStepHandlers;
 
 static const BMagicChlorineCopyStepHandlers s_BMagicChlorineCopyStepHandlers;
-static Callback                             s_BMagicChlorineCloudStepHandlers[3];
+static Callback                             s_BMagicChlorineCloudStepHandlers[BMAGIC_CHLORINE_CLOUD_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_UpdateEffectSteps.inc.c"
 
@@ -221,8 +223,8 @@ static const BMagicChlorineCopyStepHandlers s_BMagicChlorineCopyStepHandlers = {
 };
 
 /* D_801EF89C */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_ChlorineCloudUpdate, BMagic_ChlorineCopyTask};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_ChlorineCloudUpdate, BMagic_ChlorineCopyTask};
 
 /* D_801EF8A4 */
-static Callback s_BMagicChlorineCloudStepHandlers[3] = {BMagic_ChlorineCloudStart, Effect_CountUpTimersByTwoNextStep,
-                                                        Effect_CountDownTimer};
+static Callback s_BMagicChlorineCloudStepHandlers[BMAGIC_CHLORINE_CLOUD_STEP_COUNT] = {
+    BMagic_ChlorineCloudStart, Effect_CountUpTimersByTwoNextStep, Effect_CountDownTimer};

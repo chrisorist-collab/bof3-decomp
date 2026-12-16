@@ -1,10 +1,12 @@
 /* magic118: one source file; the bytes show no boundary inside this image. */
 #include "magic118_03.h"
 
+#define BMAGIC_UPDATE_BURN_SPRITES_MODE_COUNT 3
+
 typedef StepHandlers5 BMagicBurnStepHandlers;
 
 static const BMagicBurnStepHandlers s_BMagicBurnStepHandlers;
-static Callback                     s_BMagicUpdateBurnSpritesModeHandlers[3];
+static Callback                     s_BMagicUpdateBurnSpritesModeHandlers[BMAGIC_UPDATE_BURN_SPRITES_MODE_COUNT];
 
 static void BMagic_DrawBurnFlameQuads(void);
 static void BMagic_DrawBurnFlameTris(void);
@@ -288,5 +290,5 @@ static const BMagicBurnStepHandlers s_BMagicBurnStepHandlers = {
 };
 
 /* D_801EFCD4 */
-static Callback s_BMagicUpdateBurnSpritesModeHandlers[3] = {BMagic_BurnFlameStart, BMagic_BurnFlameRise,
-                                                            BMagic_BurnFlameFade};
+static Callback s_BMagicUpdateBurnSpritesModeHandlers[BMAGIC_UPDATE_BURN_SPRITES_MODE_COUNT] = {
+    BMagic_BurnFlameStart, BMagic_BurnFlameRise, BMagic_BurnFlameFade};

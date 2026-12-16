@@ -3,14 +3,19 @@
 
 /* The bmagic/magic123/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 2
+
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_FROST_BREATH_EFFECT_COUNT    90
+#define BMAGIC_FROST_BREATH_HEX_PHASE_COUNT 8
+
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect g_BMagicFrostBreathEffects[];
+extern BattleEffect g_BMagicFrostBreathEffects[BMAGIC_FROST_BREATH_EFFECT_COUNT];
 #define BMAGIC_EFFECT_SLOTS g_BMagicFrostBreathEffects
 #define BMAGIC_EFFECT_COUNT 90
 
-extern u8 g_BMagicFrostBreathHexPhases[];
+extern u8 g_BMagicFrostBreathHexPhases[BMAGIC_FROST_BREATH_HEX_PHASE_COUNT];
 
 /* func_801EF108 */
 void BMagic_FrostBreathSlotUpdate(void);

@@ -1,7 +1,9 @@
 /* magic100: one source file; the bytes show no boundary inside this image. */
 #include "magic100_03.h"
 
-static Callback s_BMagicCycloneFunnelTaskStepHandlers[4];
+#define BMAGIC_CYCLONE_FUNNEL_TASK_STEP_COUNT 4
+
+static Callback s_BMagicCycloneFunnelTaskStepHandlers[BMAGIC_CYCLONE_FUNNEL_TASK_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -333,8 +335,8 @@ MATCH static void BMagic_CycloneFunnelDrawGround(void) {
 }
 
 /* D_801EFDCC */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_CycloneFunnelTask};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_CycloneFunnelTask};
 
 /* D_801EFDD0 */
-static Callback s_BMagicCycloneFunnelTaskStepHandlers[4] = {BMagic_CycloneFunnelWait, BMagic_CycloneFunnelApproach,
-                                                            BMagic_CycloneFunnelOrbit, BMagic_CycloneFunnelRise};
+static Callback s_BMagicCycloneFunnelTaskStepHandlers[BMAGIC_CYCLONE_FUNNEL_TASK_STEP_COUNT] = {
+    BMagic_CycloneFunnelWait, BMagic_CycloneFunnelApproach, BMagic_CycloneFunnelOrbit, BMagic_CycloneFunnelRise};

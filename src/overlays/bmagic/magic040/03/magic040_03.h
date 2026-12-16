@@ -3,11 +3,17 @@
 
 /* The bmagic/magic040/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 2
+
 #include "overlays/bmagic/bmagic.h"
 
-extern Pos2 g_BMagicEnlightenCharacterOffsets[][2];
-extern Pos2 g_BMagicEnlightenFormOffsets[][2];
-extern u8   g_BMagicEnlightenFormTypes[];
+#define BMAGIC_ENLIGHTEN_CHARACTER_OFFSET_COUNT 11
+#define BMAGIC_ENLIGHTEN_FORM_OFFSET_COUNT      11
+#define BMAGIC_ENLIGHTEN_FORM_TYPE_COUNT        24
+
+extern Pos2 g_BMagicEnlightenCharacterOffsets[BMAGIC_ENLIGHTEN_CHARACTER_OFFSET_COUNT][VEC2_AXIS_COUNT];
+extern Pos2 g_BMagicEnlightenFormOffsets[BMAGIC_ENLIGHTEN_FORM_OFFSET_COUNT][VEC2_AXIS_COUNT];
+extern u8   g_BMagicEnlightenFormTypes[BMAGIC_ENLIGHTEN_FORM_TYPE_COUNT];
 
 void Effect_HoldWaveStep(void);
 void Effect_CountUpTimersAndStep(void);

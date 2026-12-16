@@ -517,8 +517,8 @@ static const BMagicMindSwordFlashStepHandlers s_BMagicMindSwordFlashStepHandlers
 };
 
 /* D_801F0A24 */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_MindSwordBladeUpdate, BMagic_MindSwordSparkUpdate,
-                                          BMagic_MindSwordFlashUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
+    BMagic_MindSwordBladeUpdate, BMagic_MindSwordSparkUpdate, BMagic_MindSwordFlashUpdate};
 
 /* D_801F0A30 */
-s16 g_BMagicMindSwordWidths[4] = {0, 16, 24, 16};
+s16 g_BMagicMindSwordWidths[BMAGIC_MIND_SWORD_WIDTH_COUNT] = {0, 16, 24, 16};

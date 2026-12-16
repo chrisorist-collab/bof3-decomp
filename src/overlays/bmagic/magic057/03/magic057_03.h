@@ -5,6 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_BONE_DANCE_SHAKE_FRAME_COUNT 3
+
 /* D_801EC2E0 */
 extern BattleEffect* volatile g_BattleActiveEffect;
 
@@ -21,7 +23,7 @@ typedef enum BMagicBoneDanceEffectMode {
 #define BMAGIC_BONE_DANCE_SHAKE_COUNT  3
 
 /* D_801EFADC */
-extern u8 g_BMagicBoneDanceShakeFrames[];
+extern u8 g_BMagicBoneDanceShakeFrames[BMAGIC_BONE_DANCE_SHAKE_FRAME_COUNT];
 
 /* The shake phase handlers BMagic_BoneDanceShakeRun runs on byte 0x03. */
 

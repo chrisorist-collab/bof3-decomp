@@ -276,8 +276,8 @@ MATCH static void BMagic_BlitzBoltDraw(u8 unused, s32 semi) {
 }
 
 /* D_801EFBB0 */
-Callback g_BMagicEffectModeHandlers[13] = {BMagic_BlitzBoltUpdate, BMagic_BlitzBoltStart, BMagic_BlitzBoltSeek,
-                                           BMagic_BlitzBoltBounce, BMagic_BlitzBoltNext,  BMagic_BlitzBoltSeek,
-                                           BMagic_BlitzBoltBounce, BMagic_BlitzBoltNext,  BMagic_BlitzBoltSeek,
-                                           BMagic_BlitzBoltBounce, BMagic_BlitzBoltNext,  Effect_TickDownAndClear,
-                                           BMagic_BlitzBoltDrift};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
+    BMagic_BlitzBoltUpdate, BMagic_BlitzBoltStart,  BMagic_BlitzBoltSeek,   BMagic_BlitzBoltBounce,
+    BMagic_BlitzBoltNext,   BMagic_BlitzBoltSeek,   BMagic_BlitzBoltBounce, BMagic_BlitzBoltNext,
+    BMagic_BlitzBoltSeek,   BMagic_BlitzBoltBounce, BMagic_BlitzBoltNext,   Effect_TickDownAndClear,
+    BMagic_BlitzBoltDrift};

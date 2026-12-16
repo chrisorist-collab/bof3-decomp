@@ -5,6 +5,10 @@
 
 #include "overlays/bmagic/shared/BMagic_UpdateStepHandlers.inc.c"
 
+#define BMAGIC_MAGIC102_PAD_02_BYTES    4
+#define BMAGIC_MAGIC102_THRESHOLD_COUNT 2
+#define BMAGIC_MAGIC102_PAD_00_BYTES    8
+
 /* func_801F0ADC */
 static s32 BMagic_QuakeSampleWave(s32 x, s32 y);
 
@@ -291,7 +295,7 @@ MATCH void BMagic_QuakeEnd(void) {
 /* Draws the textured quads of the five-record parts at parts like the resident Area_DrawPartQuads. */
 /* func_801EFEFC */
 MATCH void BMagic_QuakeDrawTile(ScenePart* parts, s32 shift_x, s32 shift_y) {
-    SVECTOR    verts[4] PORT(= {0});
+    SVECTOR    verts[QUAD_VERTEX_COUNT] PORT(= {0});
     ScenePart* p;
     POLY_FT4*  prim;
     s32        i;
@@ -347,7 +351,7 @@ MATCH void BMagic_QuakeDrawTile(ScenePart* parts, s32 shift_x, s32 shift_y) {
 /* Draws one Gouraud-shaded quadrangle per eight-word part in the list at parts. */
 /* func_801F016C */
 MATCH void Effect_DrawShadedQuads(ScenePart* parts, s32 shift_x, s32 shift_y) {
-    SVECTOR    verts[4];
+    SVECTOR    verts[QUAD_VERTEX_COUNT];
     s32        flag;
     s32        p;
     ScenePart* rec;
@@ -400,7 +404,7 @@ MATCH void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, s32 y) 
     SVECTOR   pos;
     SVECTOR   rot;
     SVECTOR   part_rotation;
-    SVECTOR   uv[4];
+    SVECTOR   uv[QUAD_VERTEX_COUNT];
     MATRIX    matrix;
     s32       flag;
     s32       p;
@@ -469,12 +473,12 @@ MATCH void BMagic_QuakeMapCellDrawSpinQuads(ScenePart* part_list, s32 x, s32 y) 
 
 typedef struct GroundSpriteRecord {
     s16 condition; /* 0x00 */
-    u8  pad_02[4];
-    s8  dy;            /* 0x06 */
-    s8  dx;            /* 0x07 */
-    u8  period;        /* 0x08 */
-    u8  frame_count;   /* 0x09 */
-    u8  thresholds[2]; /* 0x0A */
+    u8  pad_02[BMAGIC_MAGIC102_PAD_02_BYTES];
+    s8  dy;                                          /* 0x06 */
+    s8  dx;                                          /* 0x07 */
+    u8  period;                                      /* 0x08 */
+    u8  frame_count;                                 /* 0x09 */
+    u8  thresholds[BMAGIC_MAGIC102_THRESHOLD_COUNT]; /* 0x0A */
 } GroundSpriteRecord;
 
 ASSERT_OFFSET(GroundSpriteRecord, dy, 0x06);
@@ -482,7 +486,7 @@ ASSERT_OFFSET(GroundSpriteRecord, dx, 0x07);
 ASSERT_SIZE(GroundSpriteRecord, 0x0C);
 
 typedef struct GroundSpriteFrame {
-    u8 pad_00[8];
+    u8 pad_00[BMAGIC_MAGIC102_PAD_00_BYTES];
 
     union {
         u32 raw;

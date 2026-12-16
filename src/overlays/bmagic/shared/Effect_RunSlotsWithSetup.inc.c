@@ -3,7 +3,7 @@
    func_801EEC04 (magic213) */
 /* func_801EEC04 */
 MATCH void Effect_RunSlotsWithSetup(void) {
-    Callback     handlers[2] = {BMAGIC_EFFECT_SETUP_HANDLER, BMAGIC_EFFECT_START_HANDLER};
+    Callback     handlers[BMAGIC_TASK_PAIR_COUNT] = {BMAGIC_EFFECT_SETUP_HANDLER, BMAGIC_EFFECT_START_HANDLER};
     PartyMember* saved_task;
     PartyMember* saved_battler;
     u8           i;

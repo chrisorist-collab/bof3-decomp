@@ -218,6 +218,6 @@ static const BMagicMightyChopCopyStepHandlers s_BMagicMightyChopCopyStepHandlers
 };
 
 /* D_801EF6CC */
-Callback g_BMagicEffectModeHandlers[6] = {BMagic_MightyChopBladeUpdate, BMagic_MightyChopCopyUpdate,
-                                          BMagic_MightyChopBladeStart,  BMagic_MightyChopBladeGrow,
-                                          BMagic_MightyChopBladeShrink, BMagic_MightyChopBladeFade};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
+    BMagic_MightyChopBladeUpdate, BMagic_MightyChopCopyUpdate,  BMagic_MightyChopBladeStart,
+    BMagic_MightyChopBladeGrow,   BMagic_MightyChopBladeShrink, BMagic_MightyChopBladeFade};

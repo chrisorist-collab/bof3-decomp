@@ -10,7 +10,7 @@ static void BMagic_DrawDragonBreath(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_DragonBreathTask(void) {
-    Callback handlers[2] = {BMagic_DragonBreathStart, Effect_PlayOnIdleTick};
+    Callback handlers[BMAGIC_TASK_PAIR_COUNT] = {BMagic_DragonBreathStart, Effect_PlayOnIdleTick};
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
 
@@ -376,7 +376,7 @@ MATCH static void BMagic_DragonBreathDrawRightBolt(u8 count) {
 }
 
 /* D_801F0C38 */
-Callback g_BMagicEffectModeHandlers[8] = {BMagic_UpdateDragonBreath,     BMagic_DragonBreathBeamAim,
-                                          BMagic_DragonBreathBeamWiden,  BMagic_DragonBreathBeamHit,
-                                          Effect_CountUpWorkByteAndStep, BMagic_DragonBreathBeamHold,
-                                          BMagic_DragonBreathBeamWait,   BMagic_DragonBreathBeamEnd};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
+    BMagic_UpdateDragonBreath,   BMagic_DragonBreathBeamAim,    BMagic_DragonBreathBeamWiden,
+    BMagic_DragonBreathBeamHit,  Effect_CountUpWorkByteAndStep, BMagic_DragonBreathBeamHold,
+    BMagic_DragonBreathBeamWait, BMagic_DragonBreathBeamEnd};

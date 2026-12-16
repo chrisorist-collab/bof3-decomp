@@ -1,7 +1,9 @@
 /* magic107: one source file; the bytes show no boundary inside this image. */
 #include "magic107_03.h"
 
-static Callback s_BMagicSleepChildModeHandlers[4];
+#define BMAGIC_SLEEP_CHILD_MODE_COUNT 4
+
+static Callback s_BMagicSleepChildModeHandlers[BMAGIC_SLEEP_CHILD_MODE_COUNT];
 
 static void BMagic_SleepStart(void);
 
@@ -400,5 +402,5 @@ MATCH static void BMagic_SleepDrawShadowFan(void) {
 }
 
 /* D_801F048C */
-static Callback s_BMagicSleepChildModeHandlers[4] = {BMagic_SleepChildStart, BMagic_SleepChildGrow,
-                                                     Effect_AdvanceOnTick, BMagic_SleepChildFade};
+static Callback s_BMagicSleepChildModeHandlers[BMAGIC_SLEEP_CHILD_MODE_COUNT] = {
+    BMagic_SleepChildStart, BMagic_SleepChildGrow, Effect_AdvanceOnTick, BMagic_SleepChildFade};

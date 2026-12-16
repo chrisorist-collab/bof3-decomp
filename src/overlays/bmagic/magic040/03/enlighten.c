@@ -127,7 +127,7 @@ static void BMagic_EnlightenRingShrink(void);
 
 /* func_801EF248 */
 MATCH static void BMagic_EnlightenRingUpdate(void) {
-    Callback handlers[2] = {BMagic_EnlightenRingStart, BMagic_EnlightenRingShrink};
+    Callback handlers[BMAGIC_TASK_PAIR_COUNT] = {BMagic_EnlightenRingStart, BMagic_EnlightenRingShrink};
 
     handlers[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags & 0x1) {
@@ -231,4 +231,5 @@ static const BMagicEnlightenRaysStepHandlers s_BMagicEnlightenRayStepHandlers = 
 };
 
 /* D_801EFC6C */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_EnlightenRaysUpdate, BMagic_EnlightenRingUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_EnlightenRaysUpdate,
+                                                                 BMagic_EnlightenRingUpdate};

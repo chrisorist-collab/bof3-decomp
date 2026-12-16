@@ -3,6 +3,16 @@
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
+#define BMAGIC_MAGIC002_POINT_COUNT       6
+#define BMAGIC_MAGIC002_PREV_X_COUNT      12
+#define BMAGIC_MAGIC002_PREV_Z_COUNT      12
+#define BMAGIC_MAGIC002_RING_X_COUNT      12
+#define BMAGIC_MAGIC002_RING_Z_COUNT      12
+#define BMAGIC_MAGIC002_PREV_LIGHT_COUNT  16
+#define BMAGIC_MAGIC002_RING_LIGHT_COUNT  16
+#define BMAGIC_MAGIC002_PREV_MIRROR_COUNT 16
+#define BMAGIC_MAGIC002_RING_MIRROR_COUNT 16
+
 /* func_801EEC78 */
 MATCH void BMagic_OrbSpawn(void) {
     u32 index;
@@ -81,7 +91,7 @@ MATCH void BMagic_OrbDissolve(void) {
 
 /* func_801EF030 */
 MATCH static void BMagic_OrbDrawStar(s32 x, s32 y, u16 radius, s32 phase) {
-    SVECTOR  points[6];
+    SVECTOR  points[BMAGIC_MAGIC002_POINT_COUNT];
     POLY_F3* prim;
     s32      angle;
     u16      tpage;
@@ -110,20 +120,20 @@ MATCH static void BMagic_OrbDrawStar(s32 x, s32 y, u16 radius, s32 phase) {
 /* func_801EF1FC */
 MATCH static void BMagic_OrbDrawSphere(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s16 y2) {
     POLY_G4* prim;
-    s16      prev_x[12];
-    s16      prev_z[12];
-    s16      ring_x[12];
-    s16      ring_z[12];
-    u8       prev_light[16];
-    u8       ring_light[16];
-    u8       prev_mirror[16];
-    u8       ring_mirror[16];
+    s16      prev_x[BMAGIC_MAGIC002_PREV_X_COUNT];
+    s16      prev_z[BMAGIC_MAGIC002_PREV_Z_COUNT];
+    s16      ring_x[BMAGIC_MAGIC002_RING_X_COUNT];
+    s16      ring_z[BMAGIC_MAGIC002_RING_Z_COUNT];
+    u8       prev_light[BMAGIC_MAGIC002_PREV_LIGHT_COUNT];
+    u8       ring_light[BMAGIC_MAGIC002_RING_LIGHT_COUNT];
+    u8       prev_mirror[BMAGIC_MAGIC002_PREV_MIRROR_COUNT];
+    u8       ring_mirror[BMAGIC_MAGIC002_RING_MIRROR_COUNT];
     VECTOR   centre;
     VECTOR   vec;
     SVECTOR  normal;
     SVECTOR  light = g_BMagicOrbLightVector;
-    s16      quad_x[4];
-    s16      quad_y[4];
+    s16      quad_x[QUAD_VERTEX_COUNT];
+    s16      quad_y[QUAD_VERTEX_COUNT];
     s16      ring_radius;
     s32      dot;
     s16      angle;

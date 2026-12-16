@@ -41,7 +41,7 @@ MATCH void BMagic_AccessionInit(void) {
 
 /* func_801EEDE0 */
 MATCH void BMagic_AccessionTransformUpdate(void) {
-    Callback handlers[2] = {BMagic_AccessionSoloUpdate, BMagic_AccessionMergeUpdate};
+    Callback handlers[BMAGIC_TASK_PAIR_COUNT] = {BMagic_AccessionSoloUpdate, BMagic_AccessionMergeUpdate};
 
     SYS_DISPATCH_TASK(handlers, step, g_Self);
 }

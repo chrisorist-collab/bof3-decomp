@@ -3,6 +3,8 @@
 
 /* The bmagic/magic113/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 4
+
 #include "overlays/bmagic/bmagic.h"
 
 /* The orbit radius the effect keeps in the scratchpad word; BMagic_NotingDrawRing scales its sin and cos by it. */

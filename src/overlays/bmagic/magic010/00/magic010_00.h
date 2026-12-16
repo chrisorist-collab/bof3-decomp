@@ -5,10 +5,12 @@
 
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_MAGIC010_PAD_03_BYTES 6
+
 /* The task record of this overlay: the fade row index is the byte at +0x0B, past unk_09. */
 typedef struct Magic010Task {
     TaskHeader header;
-    u8         pad_03[6];
+    u8         pad_03[BMAGIC_MAGIC010_PAD_03_BYTES];
     u8         count;
     u8         pad_0A;
     u8         timer;

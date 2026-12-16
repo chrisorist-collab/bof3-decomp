@@ -361,7 +361,7 @@ static const BMagicBlizzardShardStepHandlers s_BMagicBlizzardShardStepHandlers =
 };
 
 /* D_801F0408 */
-Offset2 g_BMagicBlizzardShardOffsets[16] = {
+Offset2 g_BMagicBlizzardShardOffsets[BMAGIC_BLIZZARD_SHARD_OFFSET_COUNT] = {
     {-131072, -65536 },
     {-131072, 65536  },
     {-65536,  -131072},

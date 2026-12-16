@@ -1,12 +1,16 @@
 /* magic101: one source file; the bytes show no boundary inside this image. */
 #include "magic101_03.h"
 
+#define BMAGIC_TYPHOON_RING_SEED_COUNT    16
+#define BMAGIC_TYPHOON_FACING_PHASE_COUNT 4
+#define BMAGIC_TYPHOON_SPIRAL_STEP_COUNT  5
+
 typedef StepHandlers5 BMagicTyphoonStepHandlers;
 
 static const BMagicTyphoonStepHandlers s_BMagicTyphoonStepHandlers;
-static u16                             s_BMagicTyphoonRingSeeds[16];
-static u16                             s_BMagicTyphoonFacingPhases[4];
-static Callback                        s_BMagicTyphoonSpiralStepHandlers[5];
+static u16                             s_BMagicTyphoonRingSeeds[BMAGIC_TYPHOON_RING_SEED_COUNT];
+static u16                             s_BMagicTyphoonFacingPhases[BMAGIC_TYPHOON_FACING_PHASE_COUNT];
+static Callback                        s_BMagicTyphoonSpiralStepHandlers[BMAGIC_TYPHOON_SPIRAL_STEP_COUNT];
 
 static void BMagic_TyphoonDrawFan(void);
 static void BMagic_TyphoonSpiralDraw(void);
@@ -324,16 +328,17 @@ static const BMagicTyphoonStepHandlers s_BMagicTyphoonStepHandlers = {
 };
 
 /* D_801EFCBC */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_TyphoonSpiralRun};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_TyphoonSpiralRun};
 
 /* D_801EFCC0 */
-static u16 s_BMagicTyphoonRingSeeds[16] = {0x0002, 0x0006, 0x000D, 0x000B, 0x0000, 0x0008, 0x0004, 0x000C,
-                                           0x0001, 0x0007, 0x0003, 0x0005, 0x000E, 0x000A, 0x0009, 0x000F};
+static u16 s_BMagicTyphoonRingSeeds[BMAGIC_TYPHOON_RING_SEED_COUNT] = {0x0002, 0x0006, 0x000D, 0x000B, 0x0000, 0x0008,
+                                                                       0x0004, 0x000C, 0x0001, 0x0007, 0x0003, 0x0005,
+                                                                       0x000E, 0x000A, 0x0009, 0x000F};
 
 /* D_801EFCE0 */
-static u16 s_BMagicTyphoonFacingPhases[4] = {0x000F, 0x0000, 0x001F, 0x002F};
+static u16 s_BMagicTyphoonFacingPhases[BMAGIC_TYPHOON_FACING_PHASE_COUNT] = {0x000F, 0x0000, 0x001F, 0x002F};
 
 /* D_801EFCE8 */
-static Callback s_BMagicTyphoonSpiralStepHandlers[5] = {BMagic_TyphoonSpiralStart, BMagic_TyphoonSpiralGrow,
-                                                        BMagic_TyphoonSpiralHold, BMagic_TyphoonSpiralSpin,
-                                                        BMagic_TyphoonSpiralFade};
+static Callback s_BMagicTyphoonSpiralStepHandlers[BMAGIC_TYPHOON_SPIRAL_STEP_COUNT] = {
+    BMagic_TyphoonSpiralStart, BMagic_TyphoonSpiralGrow, BMagic_TyphoonSpiralHold, BMagic_TyphoonSpiralSpin,
+    BMagic_TyphoonSpiralFade};

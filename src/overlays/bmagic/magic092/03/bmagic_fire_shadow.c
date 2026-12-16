@@ -1,9 +1,13 @@
 /* magic092: code that recurs in other battle magic overlays. */
 #include "magic092_03.h"
 
-static Callback s_BMagicFireblastSlotModeHandlers[2];
-static Callback s_BMagicFireblastFlameStepHandlers[4];
-static Callback s_BMagicFireblastGlowStepHandlers[4];
+#define BMAGIC_FIREBLAST_SLOT_MODE_COUNT  2
+#define BMAGIC_FIREBLAST_FLAME_STEP_COUNT 4
+#define BMAGIC_FIREBLAST_GLOW_STEP_COUNT  4
+
+static Callback s_BMagicFireblastSlotModeHandlers[BMAGIC_FIREBLAST_SLOT_MODE_COUNT];
+static Callback s_BMagicFireblastFlameStepHandlers[BMAGIC_FIREBLAST_FLAME_STEP_COUNT];
+static Callback s_BMagicFireblastGlowStepHandlers[BMAGIC_FIREBLAST_GLOW_STEP_COUNT];
 
 static void Effect_DrawFlameColumn(void);
 static void BMagic_FireblastDrawGlow(void);
@@ -138,19 +142,20 @@ MATCH static void BMagic_FireblastDrawGlow(void) {
 /* func_801F0758 */
 
 /* D_801F07C0 */
-Callback g_BMagicFireblastTargetStepHandlers[4] = {BMagic_FireblastTargetSpawn, BMagic_FireblastTargetHit,
-                                                   Effect_StepOnOwnTickFlag, BMagic_FireblastTargetEnd};
+Callback g_BMagicFireblastTargetStepHandlers[BMAGIC_FIREBLAST_TARGET_STEP_COUNT] = {
+    BMagic_FireblastTargetSpawn, BMagic_FireblastTargetHit, Effect_StepOnOwnTickFlag, BMagic_FireblastTargetEnd};
 
 /* D_801F07D0 */
-static Callback s_BMagicFireblastSlotModeHandlers[2] = {BMagic_FireblastFlameUpdate, BMagic_FireblastGlowUpdate};
+static Callback s_BMagicFireblastSlotModeHandlers[BMAGIC_FIREBLAST_SLOT_MODE_COUNT] = {BMagic_FireblastFlameUpdate,
+                                                                                       BMagic_FireblastGlowUpdate};
 
 /* D_801F07D8 */
-static Callback s_BMagicFireblastFlameStepHandlers[4] = {Effect_StartAtTarget, BMagic_FireblastFlameGrow,
-                                                         Effect_FlameColumnRise, Effect_CountDownByTwoEndAtOne};
+static Callback s_BMagicFireblastFlameStepHandlers[BMAGIC_FIREBLAST_FLAME_STEP_COUNT] = {
+    Effect_StartAtTarget, BMagic_FireblastFlameGrow, Effect_FlameColumnRise, Effect_CountDownByTwoEndAtOne};
 
 /* D_801F07E8 */
-static Callback s_BMagicFireblastGlowStepHandlers[4] = {Effect_AppearAtTarget, BMagic_FireblastGlowGrow,
-                                                        Effect_StepOnTickFlag, Effect_TickCounter};
+static Callback s_BMagicFireblastGlowStepHandlers[BMAGIC_FIREBLAST_GLOW_STEP_COUNT] = {
+    Effect_AppearAtTarget, BMagic_FireblastGlowGrow, Effect_StepOnTickFlag, Effect_TickCounter};
 
 /* D_801F07F8 */
-BattleEffect g_BMagicFireblastEffects[48] = {0};
+BattleEffect g_BMagicFireblastEffects[BMAGIC_FIREBLAST_EFFECT_COUNT] = {0};

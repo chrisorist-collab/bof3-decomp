@@ -252,9 +252,16 @@ static inline void BMagic_ResetLocalWork(void) {
         }                                                     \
     }
 
+/* Two-handler mode dispatch pairs used by BMagic_DispatchTaskPair and Effect_RunSlotsWithSetup. */
+#define BMAGIC_TASK_PAIR_COUNT    2
+/* Mode handlers copied from g_BMagicOverlayModeHandlers by BMagic_UpdateBattlerMode. */
+#define BMAGIC_BATTLER_MODE_COUNT 7
+/* Red, green, and blue color channels in spell tint tables. */
+#define BMAGIC_RGB_CHANNELS       3
+
 /* Run the task handler the spad task byte selects. */
 static inline void BMagic_DispatchTaskPair(Callback first, Callback second) {
-    Callback handlers[2] = {first, second};
+    Callback handlers[BMAGIC_TASK_PAIR_COUNT] = {first, second};
 
     handlers[SELF(PartyMember)->header.mode]();
 }
@@ -345,6 +352,9 @@ ASSERT_PSX_SIZE(BMagicSequenceModeHandlers, 0x18);
 /* D_801EEC1C (magic076), D_801EEC2C (magic169) */
 extern BMagicDrawRingsStepHandlers BMagic_EffectStepHandlers;
 
+#define BMAGIC_EFFECT_PAD_0E_BYTES 6
+#define BMAGIC_EFFECT_PAD_24_BYTES 2
+
 /* The effect work record D_801F17B4 points to: func_801F006C clears bytes 0-4, func_801EF33C dispatches on mode. magic070-072 keep a pool of them, one record per sparkle; magic131 keeps a pool of 48. */
 typedef struct BMagicEffect {
     /* 0x00 */ TaskHeader   header;
@@ -356,11 +366,11 @@ typedef struct BMagicEffect {
     /* 0x08 */ u16          base_screen_x;
     /* 0x0A */ u16          screen_y_step;
     /* 0x0C */ u16          phase_0C;
-    /* 0x0E */ u8           pad_0E[6];
+    /* 0x0E */ u8           pad_0E[BMAGIC_EFFECT_PAD_0E_BYTES];
     /* 0x14 */ WorldPos     pos;
     /* 0x20 */ s16          screen_x;
     /* 0x22 */ u16          screen_y;
-    /* 0x24 */ u8           pad_24[2];
+    /* 0x24 */ u8           pad_24[BMAGIC_EFFECT_PAD_24_BYTES];
     /* 0x26 */ s16          delay_timer;
     /* 0x28 */ PartyMember* battler;
 } BMagicEffect;
@@ -469,7 +479,10 @@ extern BMagicOrbit* g_BMagicOrbit;
    D_801F0BB0 (magic060), D_801F0C10 (magic062), D_801F0C38 (magic121), D_801F0C40 (magic226), D_801F0CA8 (magic120),
    D_801F0D14 (magic082), D_801F0D54 (magic222), D_801F0EEC (magic083), D_801F121C (magic114), D_801F125C (magic126),
    D_801F1394 (magic064), D_801F1630 (magic015), D_801F1BC4 (magic131), D_801F1BEC (magic008), D_801F24A4 (magic151) */
-extern Callback g_BMagicEffectModeHandlers[];
+#ifndef BMAGIC_EFFECT_MODE_COUNT
+  #define BMAGIC_EFFECT_MODE_COUNT 1
+#endif
+extern Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT];
 
 /* The red and blue weight of one ring shade; the green follows the effect timer alone. */
 typedef struct BMagicTint {
@@ -478,8 +491,8 @@ typedef struct BMagicTint {
 } BMagicTint;
 
 ASSERT_SIZE(BMagicTint, 0x2);
-FAKE_ALIAS_DECL(u16 D_80036C00[256]);
-FAKE_ALIAS_DECL(u16 g_BattleEffectPalette[256]);
+FAKE_ALIAS_DECL(u16 D_80036C00[AREA_PALETTE_COLORS]);
+FAKE_ALIAS_DECL(u16 g_BattleEffectPalette[AREA_PALETTE_COLORS]);
 
 /* The four scratch vectors the effect draws project their corners from; the flat name keeps the retail bytes, the scratchpad view does not. */
 

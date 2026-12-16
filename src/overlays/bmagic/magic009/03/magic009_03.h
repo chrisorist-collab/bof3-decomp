@@ -3,7 +3,11 @@
 
 /* The bmagic/magic009/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 2
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_CHLORINE_CLOUD_OFFSET_COUNT 3
 
 /* func_800B0058 */
 u8 Battle_SelectAltStepRule(void);
@@ -16,7 +20,7 @@ extern BMagicEffectStepHandlers g_BMagicOverlayModeHandlers;
 
 /* D_801EEC18 */
 /* The per-ticker position offset BMagic_ChlorineCloudStart adds to the selected actor. */
-extern Vec3S32 g_BMagicChlorineCloudOffsets[];
+extern Vec3S32 g_BMagicChlorineCloudOffsets[BMAGIC_CHLORINE_CLOUD_OFFSET_COUNT];
 
 void Effect_SetDuration(void);
 void Effect_CountUpTimersByTwoNextStep(void);

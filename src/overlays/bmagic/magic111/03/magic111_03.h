@@ -3,6 +3,8 @@
 
 /* The bmagic/magic111/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 3
+
 #include "overlays/bmagic/bmagic.h"
 
 /* The two colour angles of the full-screen glow, kept as scratch halfwords. */

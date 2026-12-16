@@ -27,12 +27,12 @@ BMagicChargeTrailStepHandlers g_BMagicChargeTrailStepHandlers ALIGNED(4) = {
      (Callback)BMagic_ChargeTrailReturn, (Callback)Effect_TickDownAndClear}
 };
 /* D_801EEC68 */
-Callback g_BMagicChargeImageStepHandlers[7] ALIGNED(4) = {
+Callback g_BMagicChargeImageStepHandlers[BMAGIC_CHARGE_IMAGE_STEP_COUNT] ALIGNED(4) = {
     (Callback)BMagic_ChargeImageStart, (Callback)BMagic_ChargeImageRise,   (Callback)BMagic_ChargeImageStrike,
     (Callback)BMagic_ChargeImageFall,  (Callback)BMagic_ChargeImageRejoin, (Callback)BMagic_ChargeImageReturn,
     (Callback)BMagic_ChargeImageFade};
 /* D_801EEC84 */
-Callback g_BMagicFlyingKickImageStepHandlers[7] ALIGNED(4) = {
+Callback g_BMagicFlyingKickImageStepHandlers[BMAGIC_FLYING_KICK_IMAGE_STEP_COUNT] ALIGNED(4) = {
     (Callback)BMagic_FlyingKickImageStart,  (Callback)BMagic_FlyingKickImageRise,
     (Callback)BMagic_FlyingKickImageStrike, (Callback)BMagic_FlyingKickImageFall,
     (Callback)BMagic_FlyingKickImageRejoin, (Callback)BMagic_FlyingKickImageFade,

@@ -3,6 +3,8 @@
 
 /* The bmagic/magic099/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 3
+
 #include "overlays/bmagic/bmagic.h"
 
 /* The bolt's first segment length, and the flicker of the later ones: base plus or minus a random part. */

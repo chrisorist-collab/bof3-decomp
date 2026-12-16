@@ -2,8 +2,11 @@
 #include "hooks/viewport.h"
 #include "magic110_03.h"
 
-static Callback s_BMagicRagnarokSpriteChildStepHandlers[5];
-static Callback s_BMagicRagnarokSparkStepHandlers[2];
+#define BMAGIC_RAGNAROK_SPRITE_CHILD_STEP_COUNT 5
+#define BMAGIC_RAGNAROK_SPARK_STEP_COUNT        2
+
+static Callback s_BMagicRagnarokSpriteChildStepHandlers[BMAGIC_RAGNAROK_SPRITE_CHILD_STEP_COUNT];
+static Callback s_BMagicRagnarokSparkStepHandlers[BMAGIC_RAGNAROK_SPARK_STEP_COUNT];
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.inc.c"
 
@@ -380,21 +383,22 @@ MATCH static void BMagic_RagnarokDrawSpark(void) {
 }
 
 /* D_801F046C */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_RagnarokSpriteChild, BMagic_RagnarokRingUpdate,
-                                          BMagic_RagnarokSparkRun};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_RagnarokSpriteChild, BMagic_RagnarokRingUpdate,
+                                                                 BMagic_RagnarokSparkRun};
 
 /* D_801F0478 */
-static Callback s_BMagicRagnarokSpriteChildStepHandlers[5] = {Effect_CountDownTimerStep, BMagic_RagnarokSpriteInit,
-                                                              BMagic_RagnarokSpriteRise, BMagic_RagnarokSpriteClimb,
-                                                              BMagic_RagnarokSpriteLeave};
+static Callback s_BMagicRagnarokSpriteChildStepHandlers[BMAGIC_RAGNAROK_SPRITE_CHILD_STEP_COUNT] = {
+    Effect_CountDownTimerStep, BMagic_RagnarokSpriteInit, BMagic_RagnarokSpriteRise, BMagic_RagnarokSpriteClimb,
+    BMagic_RagnarokSpriteLeave};
 /* D_801F048C */
-Callback        g_BMagicRagnarokRingStepHandlers[4]        = {BMagic_RagnarokRingInit, BMagic_RagnarokRingGrow,
-                                                              Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
+Callback g_BMagicRagnarokRingStepHandlers[BMAGIC_RAGNAROK_RING_STEP_COUNT] = {
+    BMagic_RagnarokRingInit, BMagic_RagnarokRingGrow, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};
 /* D_801F049C */
-static Callback s_BMagicRagnarokSparkStepHandlers[2]       = {BMagic_RagnarokSparkInit, BMagic_RagnarokSparkFade};
+static Callback s_BMagicRagnarokSparkStepHandlers[BMAGIC_RAGNAROK_SPARK_STEP_COUNT] = {BMagic_RagnarokSparkInit,
+                                                                                       BMagic_RagnarokSparkFade};
 
 /* D_801F04A4 */
-Offset2 g_BMagicRagnarokSparkOffsets[6] = {
+Offset2 g_BMagicRagnarokSparkOffsets[BMAGIC_RAGNAROK_SPARK_OFFSET_COUNT] = {
     {131072,  0      },
     {-262144, 0      },
     {-65536,  196608 },

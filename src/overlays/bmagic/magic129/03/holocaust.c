@@ -1,10 +1,12 @@
 /* magic129: one source file; the bytes show no boundary inside this image. */
 #include "magic129_03.h"
 
+#define BMAGIC_HOLOCAUST_BEAM_STEP_COUNT 8
+
 typedef StepHandlers3 BMagicHolocaustStepHandlers;
 
 static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers;
-static Callback                          s_BMagicHolocaustBeamStepHandlers[8];
+static Callback                          s_BMagicHolocaustBeamStepHandlers[BMAGIC_HOLOCAUST_BEAM_STEP_COUNT];
 
 static void BMagic_HolocaustSlotUpdate(void);
 static void BMagic_HolocaustSparkDraw(void);
@@ -424,13 +426,13 @@ static const BMagicHolocaustStepHandlers s_BMagicHolocaustStepHandlers = {
 };
 
 /* D_801F05B4 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_HolocaustBeamUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_HolocaustBeamUpdate};
 
 /* D_801F05B8 */
-static Callback s_BMagicHolocaustBeamStepHandlers[8] = {
+static Callback s_BMagicHolocaustBeamStepHandlers[BMAGIC_HOLOCAUST_BEAM_STEP_COUNT] = {
     BMagic_HolocaustBeamAim,   Effect_CountUpTimerByTwoAndStep, BMagic_HolocaustBeamSpawnSparks,
     BMagic_HolocaustBeamEnd,   BMagic_HolocaustSparkUpdate,     BMagic_HolocaustSparkPlace,
     BMagic_HolocaustSparkRise, BMagic_HolocaustSparkEnd};
 
 /* D_801F05D8 */
-BattleEffect g_BMagicHolocaustEffects[64] = {0};
+BattleEffect g_BMagicHolocaustEffects[BMAGIC_HOLOCAUST_EFFECT_COUNT] = {0};

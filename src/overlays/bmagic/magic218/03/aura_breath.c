@@ -10,7 +10,7 @@ static bool BMagic_AuraBreathInRadius(EnemyBattler* enemy);
 
 /* func_801EEC04 */
 MATCH static void BMagic_AuraBreathTask(void) {
-    Callback handlers[2] = {BMagic_AuraBreathStart, Effect_MarkDamagedOnZeroTick};
+    Callback handlers[BMAGIC_TASK_PAIR_COUNT] = {BMagic_AuraBreathStart, Effect_MarkDamagedOnZeroTick};
 
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
@@ -213,7 +213,7 @@ MATCH static bool BMagic_AuraBreathInRadius(EnemyBattler* enemy) {
 }
 
 /* D_801EF770 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_AuraBreathDomeRun};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_AuraBreathDomeRun};
 
 /* D_801EF774 */
 static Callback s_BMagicAuraBreathDomeStepHandlers[BMAGIC_AURA_BREATH_DOME_STEP_COUNT] = {

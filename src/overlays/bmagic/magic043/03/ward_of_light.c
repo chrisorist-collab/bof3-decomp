@@ -1,11 +1,14 @@
 /* magic043: one source file; the bytes show no boundary inside this image. */
 #include "magic043_03.h"
 
+#define BMAGIC_WARD_OF_LIGHT_MOTE_STEP_COUNT 4
+#define BMAGIC_WARD_OF_LIGHT_ANGLE_COUNT     4
+
 typedef StepHandlers5 BMagicWardOfLightStepHandlers;
 
 static const BMagicWardOfLightStepHandlers s_BMagicWardOfLightStepHandlers;
-static Callback                            s_BMagicWardOfLightMoteStepHandlers[4];
-static u16                                 s_BMagicWardOfLightAngles[4];
+static Callback                            s_BMagicWardOfLightMoteStepHandlers[BMAGIC_WARD_OF_LIGHT_MOTE_STEP_COUNT];
+static u16                                 s_BMagicWardOfLightAngles[BMAGIC_WARD_OF_LIGHT_ANGLE_COUNT];
 
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_WardOfLightMoteDraw(void);
@@ -289,14 +292,14 @@ static const BMagicWardOfLightStepHandlers s_BMagicWardOfLightStepHandlers = {
 };
 
 /* D_801EFC88 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_WardOfLightMoteRun};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_WardOfLightMoteRun};
 
 /* D_801EFC8C */
-static Callback s_BMagicWardOfLightMoteStepHandlers[4] = {BMagic_WardOfLightMoteLaunch, BMagic_WardOfLightMoteGrow,
-                                                          BMagic_WardOfLightMoteFly, BMagic_WardOfLightMoteFade};
+static Callback s_BMagicWardOfLightMoteStepHandlers[BMAGIC_WARD_OF_LIGHT_MOTE_STEP_COUNT] = {
+    BMagic_WardOfLightMoteLaunch, BMagic_WardOfLightMoteGrow, BMagic_WardOfLightMoteFly, BMagic_WardOfLightMoteFade};
 
 /* D_801EFC9C */
-static u16 s_BMagicWardOfLightAngles[4] = {0x0400, 0x0800, 0x0C00, 0x0000};
+static u16 s_BMagicWardOfLightAngles[BMAGIC_WARD_OF_LIGHT_ANGLE_COUNT] = {0x0400, 0x0800, 0x0C00, 0x0000};
 
 /* D_801EFCA4 */
-BattleEffect g_BMagicWardOfLightEffects[64] = {0};
+BattleEffect g_BMagicWardOfLightEffects[BMAGIC_WARD_OF_LIGHT_EFFECT_COUNT] = {0};

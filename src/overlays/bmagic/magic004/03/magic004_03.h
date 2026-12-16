@@ -3,7 +3,13 @@
 
 /* The bmagic/magic004/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 2
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_STEP_COUNT                        3
+#define BMAGIC_ELEMENTAL_STRIKE_HIT_CUE_COUNT    12
+#define BMAGIC_ELEMENTAL_STRIKE_PLACE_STEP_COUNT 12
 
 /* D_801EEC04 */
 extern BMagicEffectStepHandlers g_BMagicOverlayModeHandlers;
@@ -14,12 +20,12 @@ enum {
 
 extern RGBU8 g_BMagicElementalStrikeTints[ELEMENTAL_STRIKE_TINT_COUNT];
 /* D_801EFE34 */
-extern u8    g_BMagicElementalStrikePlaceStepHandlers[];
+extern u8    g_BMagicElementalStrikePlaceStepHandlers[BMAGIC_ELEMENTAL_STRIKE_PLACE_STEP_COUNT];
 /* D_801EFE40 */
-extern u16   g_BMagicElementalStrikeHitCues[];
+extern u16   g_BMagicElementalStrikeHitCues[BMAGIC_ELEMENTAL_STRIKE_HIT_CUE_COUNT];
 
 /* D_801EFE60 */
-extern Callback BMagic_StepHandlers[];
+extern Callback BMagic_StepHandlers[BMAGIC_STEP_COUNT];
 
 void Effect_LowerTickerStepOnReady(void);
 void Effect_SetDuration(void);

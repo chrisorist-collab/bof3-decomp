@@ -3,6 +3,8 @@
 
 /* The bmagic/magic104/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 2
+
 #include "overlays/bmagic/bmagic.h"
 
 /* D_801EEC04 */

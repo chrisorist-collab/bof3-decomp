@@ -1,7 +1,9 @@
 /* magic125: one source file; the bytes show no boundary inside this image. */
 #include "magic125_03.h"
 
-static Callback s_BMagicDivineBreathBeamStepHandlers[6];
+#define BMAGIC_DIVINE_BREATH_BEAM_STEP_COUNT 6
+
+static Callback s_BMagicDivineBreathBeamStepHandlers[BMAGIC_DIVINE_BREATH_BEAM_STEP_COUNT];
 
 static void BMagic_DivineBreathSlotUpdate(void);
 static void BMagic_DivineBreathBeamDrawWall(void);
@@ -409,12 +411,13 @@ MATCH static void BMagic_DivineBreathMoteDrawRing(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801F05D8 */
-Callback        g_BMagicEffectModeHandlers[5] = {BMagic_DivineBreathBeamUpdate, BMagic_DivineBreathBeamWallRun,
-                                                 BMagic_DivineBreathBeamPlace, Effect_Rise, Effect_RiseUntilTimerZero};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
+    BMagic_DivineBreathBeamUpdate, BMagic_DivineBreathBeamWallRun, BMagic_DivineBreathBeamPlace, Effect_Rise,
+    Effect_RiseUntilTimerZero};
 /* D_801F05EC */
-static Callback s_BMagicDivineBreathBeamStepHandlers[6] = {
+static Callback s_BMagicDivineBreathBeamStepHandlers[BMAGIC_DIVINE_BREATH_BEAM_STEP_COUNT] = {
     BMagic_DivineBreathBurstWait,  BMagic_DivineBreathBurstShrink, BMagic_DivineBreathBurstFade,
     BMagic_DivineBreathMoteUpdate, BMagic_DivineBreathMoteLaunch,  BMagic_DivineBreathMoteOrbit};
 
 /* D_801F0604 */
-BattleEffect g_BMagicDivineBreathEffects[64] = {0};
+BattleEffect g_BMagicDivineBreathEffects[BMAGIC_DIVINE_BREATH_EFFECT_COUNT] = {0};

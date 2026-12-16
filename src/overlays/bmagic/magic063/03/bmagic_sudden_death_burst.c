@@ -79,20 +79,20 @@ MATCH void BMagic_SuddenDeathMoteDraw(void) {
 }
 
 /* D_801F040C */
-Callback g_BMagicSuddenDeathBurstStepHandlers[4] = {Effect_StartOrbit, BMagic_SuddenDeathBurstClose, Effect_StepOrbit,
-                                                    BMagic_SuddenDeathBurstEnd};
+Callback g_BMagicSuddenDeathBurstStepHandlers[BMAGIC_SUDDEN_DEATH_BURST_STEP_COUNT] = {
+    Effect_StartOrbit, BMagic_SuddenDeathBurstClose, Effect_StepOrbit, BMagic_SuddenDeathBurstEnd};
 
 /* D_801F041C */
-s16 g_BMagicSuddenDeathWedgeInner[4] = {96, 48, 96, 48};
+s16 g_BMagicSuddenDeathWedgeInner[BMAGIC_SUDDEN_DEATH_WEDGE_INNER_COUNT] = {96, 48, 96, 48};
 
 /* D_801F0424 */
-s16 g_BMagicSuddenDeathWedgeOuter[4] = {48, 128, 48, 128};
+s16 g_BMagicSuddenDeathWedgeOuter[BMAGIC_SUDDEN_DEATH_WEDGE_OUTER_COUNT] = {48, 128, 48, 128};
 
 /* D_801F042C */
-s16 g_BMagicSuddenDeathWedgeStartAngles[4] = {256, 1280, 3840, 2816};
+s16 g_BMagicSuddenDeathWedgeStartAngles[BMAGIC_SUDDEN_DEATH_WEDGE_START_ANGLE_COUNT] = {256, 1280, 3840, 2816};
 
 /* D_801F0434 */
-s16 g_BMagicSuddenDeathWedgeEndAngles[4] = {1024, 1792, 3072, 2304};
+s16 g_BMagicSuddenDeathWedgeEndAngles[BMAGIC_SUDDEN_DEATH_WEDGE_END_ANGLE_COUNT] = {1024, 1792, 3072, 2304};
 
 /* D_801F043C */
-u8 g_BMagicSuddenDeathWedgePhases[4] = {0, 255, 0, 255};
+u8 g_BMagicSuddenDeathWedgePhases[BMAGIC_SUDDEN_DEATH_WEDGE_PHASE_COUNT] = {0, 255, 0, 255};

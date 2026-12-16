@@ -3,7 +3,11 @@
 
 /* The bmagic/magic068/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_FORETELL_ELEMENT_COLOR_COUNT 6
 
 extern u8                       D_801EC2E4;
 /* D_801EEC04 */
@@ -16,7 +20,7 @@ enum {
 };
 
 extern s8  g_BMagicForetellBiases[FORETELL_BIAS_COUNT];
-extern u16 g_BMagicForetellElementColors[][3];
+extern u16 g_BMagicForetellElementColors[BMAGIC_FORETELL_ELEMENT_COLOR_COUNT][BMAGIC_RGB_CHANNELS];
 
 void BMagic_ForetellStart(void);
 void BMagic_ForetellRead(void);

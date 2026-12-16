@@ -3,11 +3,16 @@
 
 /* The bmagic/magic144/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_WALL_OF_FIRE_EFFECT_COUNT      48
+#define BMAGIC_WALL_OF_FIRE_TARGET_STEP_COUNT 4
+
 /* The pixels BMagic_WallOfFireGlowUpdate moves a glow each frame: toward the side param.timer picks, and up. */
-#define BMAGIC_WALL_OF_FIRE_GLOW_DRIFT_X 16
-#define BMAGIC_WALL_OF_FIRE_GLOW_RISE_Y  12
+#define BMAGIC_WALL_OF_FIRE_GLOW_DRIFT_X      16
+#define BMAGIC_WALL_OF_FIRE_GLOW_RISE_Y       12
 
 /* The effect the task starts: header.mode picks the routine g_BMagicEffectModeHandlers runs. */
 typedef enum BMagicWallOfFireEffectMode {
@@ -21,12 +26,12 @@ typedef enum BMagicWallOfFireSlotMode {
 } BMagicWallOfFireSlotMode;
 
 /* D_801F04D4 */
-extern Callback g_BMagicWallOfFireTargetStepHandlers[];
+extern Callback g_BMagicWallOfFireTargetStepHandlers[BMAGIC_WALL_OF_FIRE_TARGET_STEP_COUNT];
 
 /* D_801F04FC */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 /* D_801F050C */
-extern BattleEffect g_BMagicWallOfFireEffects[];
+extern BattleEffect g_BMagicWallOfFireEffects[BMAGIC_WALL_OF_FIRE_EFFECT_COUNT];
 #define BMAGIC_EFFECT_SLOTS g_BMagicWallOfFireEffects
 #define BMAGIC_EFFECT_COUNT BATTLE_EFFECT_COUNT
 /* func_801EF294 */

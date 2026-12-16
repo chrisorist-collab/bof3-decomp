@@ -3,17 +3,23 @@
 
 /* The bmagic/magic226/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_METEOR_STRIKE_FRAGMENT_TINT_COUNT 4
+#define BMAGIC_METEOR_STRIKE_STEP_COUNT          5
+#define BMAGIC_METEOR_WAVE_TIMER_COUNT           4
 
 /* The scratch angle cell the meteor arc sets and reads. */
 
 /* D_801F0C44 */
-extern Callback g_BMagicMeteorStrikeStepHandlers[];
+extern Callback g_BMagicMeteorStrikeStepHandlers[BMAGIC_METEOR_STRIKE_STEP_COUNT];
 
 /* The per-row bytes the meteor copies into each effect slot it spawns. */
 /* D_801F0C58 */
-extern u8 g_BMagicMeteorStrikeFragmentTints[];
-extern u8 g_BMagicMeteorWaveTimers[];
+extern u8 g_BMagicMeteorStrikeFragmentTints[BMAGIC_METEOR_STRIKE_FRAGMENT_TINT_COUNT];
+extern u8 g_BMagicMeteorWaveTimers[BMAGIC_METEOR_WAVE_TIMER_COUNT];
 
 /* The four rise speeds (z velocity) the meteor's arc picks by param.timer & 3. */
 

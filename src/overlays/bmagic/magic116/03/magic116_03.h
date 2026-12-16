@@ -5,6 +5,8 @@
 
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_UTMOST_ATTACK_STREAK_COUNT 128
+
 /* D_801EC2E0 */
 extern BattleEffect*          g_BattleActiveEffect;
 /* D_801EEC04 */
@@ -35,7 +37,7 @@ ASSERT_OFFSET(BMagicStreakSegment, head_color, 0x34);
 ASSERT_OFFSET(BMagicStreakSegment, tail_color, 0x38);
 ASSERT_SIZE(BMagicStreakSegment, 0x3C);
 
-extern BMagicStreakSegment g_BMagicUtmostAttackStreaks[];
+extern BMagicStreakSegment g_BMagicUtmostAttackStreaks[BMAGIC_UTMOST_ATTACK_STREAK_COUNT];
 
 void func_801AFE18(void);
 

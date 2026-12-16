@@ -242,7 +242,7 @@ MATCH static void BMagic_BoneDanceShakeStart(void) {
 /* Shake step 1: runs the shake phase, moves the camera by its offset, and at the end of each of 3 shakes queues the sound again; after the third it advances the task. */
 /* func_801EF620 */
 MATCH static void BMagic_BoneDanceShakeRun(void) {
-    Callback     handlers[2] = {BMagic_BoneDanceShakeDown, BMagic_BoneDanceShakeUp};
+    Callback     handlers[BMAGIC_TASK_PAIR_COUNT] = {BMagic_BoneDanceShakeDown, BMagic_BoneDanceShakeUp};
     PartyMember* phase_record;
     PartyMember* tail_record;
     PartyMember* work;

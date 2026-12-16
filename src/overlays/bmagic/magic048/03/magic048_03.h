@@ -3,6 +3,8 @@
 
 /* The bmagic/magic048/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
 
 /* func_800AF3A0 */

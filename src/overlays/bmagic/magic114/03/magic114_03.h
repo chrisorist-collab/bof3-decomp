@@ -3,12 +3,16 @@
 
 /* The bmagic/magic114/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 5
+
 #include "overlays/bmagic/bmagic.h"
 
-#define BMAGIC_FIRE_WHIP_DIR_COUNT 5
+#define BMAGIC_FIRE_WHIP_MODE_COUNT 7
+
+#define BMAGIC_FIRE_WHIP_DIR_COUNT  5
 
 /* D_801EEC04 */
-extern Callback g_BMagicFireWhipModeHandlers[];
+extern Callback g_BMagicFireWhipModeHandlers[BMAGIC_FIRE_WHIP_MODE_COUNT];
 extern Offset2  g_BMagicFireWhipDirs[BMAGIC_FIRE_WHIP_DIR_COUNT];
 
 /* func_800AF0F8 */

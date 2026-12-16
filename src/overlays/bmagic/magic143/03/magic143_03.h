@@ -5,6 +5,8 @@
 
 /* The scratchpad base here is the 32-bit depth word. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 5
+
 #include "overlays/bmagic/bmagic.h"
 
 /* The bolt's first segment length, and the flicker of the later ones: base plus or minus a random part. */

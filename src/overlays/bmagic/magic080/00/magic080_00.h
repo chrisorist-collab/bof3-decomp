@@ -5,9 +5,12 @@
 
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_RECALL_CELL_U_V_COUNT  6
+#define BMAGIC_RECALL_GLYPH_U_V_COUNT 7
+
 /* The texture corner of each 12-pixel sprite. */
-extern Vec2U16 g_BMagicRecallCellUVs[];
-extern Vec2U16 g_BMagicRecallGlyphUVs[];
+extern Vec2U16 g_BMagicRecallCellUVs[BMAGIC_RECALL_CELL_U_V_COUNT];
+extern Vec2U16 g_BMagicRecallGlyphUVs[BMAGIC_RECALL_GLYPH_U_V_COUNT];
 
 /* Draws COUNT 12-pixel sprites in a row from the effect cell, each textured from its CELLS corner on the page at (960, PAGE_Y). */
 #define MAGIC080_DRAW_CELLS(COUNT, CELLS, PAGE_Y)                                                         \

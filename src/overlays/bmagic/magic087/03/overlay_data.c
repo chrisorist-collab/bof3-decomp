@@ -1,7 +1,7 @@
 #include "magic087_03.h"
 
 /* D_801F0508 */
-Callback g_BMagicEffectModeHandlers[1] ALIGNED(4) = {(Callback)BMagic_SilenceChildPhase};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_SilenceChildPhase};
 /* D_801F050C */
 Callback g_BMagicSilenceChildStepHandlers[BMAGIC_SILENCE_CHILD_STEP_COUNT] ALIGNED(4) = {
     (Callback)BMagic_SilenceChildSpawn, (Callback)BMagic_SilenceChildWait, (Callback)BMagic_SilenceChildRing,

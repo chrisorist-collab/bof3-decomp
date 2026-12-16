@@ -363,8 +363,8 @@ static const BMagicDisembowelShadowStepHandlers s_BMagicDisembowelShadowStepHand
 };
 
 /* D_801EFEB8 */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_DisembowelLeadUpdate, BMagic_DisembowelShadowUpdate,
-                                          BMagic_DisembowelSlashRun};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
+    BMagic_DisembowelLeadUpdate, BMagic_DisembowelShadowUpdate, BMagic_DisembowelSlashRun};
 
 /* D_801EFEC4 */
-u8 g_BMagicDisembowelSlashSheets[8] = {0, 1, 1, 2, 3, 4, 5, 5};
+u8 g_BMagicDisembowelSlashSheets[BMAGIC_DISEMBOWEL_SLASH_SHEET_COUNT] = {0, 1, 1, 2, 3, 4, 5, 5};

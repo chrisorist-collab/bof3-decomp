@@ -495,14 +495,15 @@ MATCH static void BMagic_InfernoTargetCenter(void) {
 }
 
 /* D_801F089C */
-Callback g_BMagicEffectModeHandlers[10]      = {BMagic_InfernoScorchUpdate,      BMagic_InfernoScorchStart,
-                                                BMagic_InfernoScorchHit,         BMagic_InfernoScorchEnd,
-                                                BMagic_InfernoFlameColumnUpdate, BMagic_InfernoFlameSparkTask,
-                                                BMagic_InfernoFlameColumnStart,  BMagic_InfernoFlameColumnPlace,
-                                                BMagic_InfernoFlameColumnHold,   BMagic_InfernoFlameColumnEnd};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
+    BMagic_InfernoScorchUpdate,     BMagic_InfernoScorchStart,       BMagic_InfernoScorchHit,
+    BMagic_InfernoScorchEnd,        BMagic_InfernoFlameColumnUpdate, BMagic_InfernoFlameSparkTask,
+    BMagic_InfernoFlameColumnStart, BMagic_InfernoFlameColumnPlace,  BMagic_InfernoFlameColumnHold,
+    BMagic_InfernoFlameColumnEnd};
 /* D_801F08C4 */
-Callback g_BMagicInfernoSparkStepHandlers[4] = {BMagic_InfernoFlameSparkStart, BMagic_InfernoFlameSparkGrow,
-                                                BMagic_InfernoFlameSparkStretch, BMagic_InfernoFlameSparkEnd};
+Callback g_BMagicInfernoSparkStepHandlers[BMAGIC_INFERNO_SPARK_STEP_COUNT] = {
+    BMagic_InfernoFlameSparkStart, BMagic_InfernoFlameSparkGrow, BMagic_InfernoFlameSparkStretch,
+    BMagic_InfernoFlameSparkEnd};
 
 /* D_801F08D4 */
-BattleEffect g_BMagicInfernoEffects[32] = {0};
+BattleEffect g_BMagicInfernoEffects[BMAGIC_INFERNO_EFFECT_COUNT] = {0};

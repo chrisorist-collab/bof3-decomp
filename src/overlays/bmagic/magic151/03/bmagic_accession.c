@@ -258,14 +258,14 @@ MATCH static void BMagic_DrawGlowRingOuter(void) {
 }
 
 /* D_801F24A4 */
-Callback g_BMagicEffectModeHandlers[5] = {BMagic_AccessionDomeUpdate, BMagic_AccessionRayUpdate,
-                                          BMagic_AccessionBandUpdate, BMagic_AccessionGlowUpdate,
-                                          BMagic_AccessionSequenceUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_AccessionDomeUpdate, BMagic_AccessionRayUpdate,
+                                                                 BMagic_AccessionBandUpdate, BMagic_AccessionGlowUpdate,
+                                                                 BMagic_AccessionSequenceUpdate};
 
 /* D_801F24B8 */
-Callback g_BMagicAccessionDomeStepHandlers[6] = {BMagic_AccessionDomeStart,     BMagic_AccessionDomeGrow,
-                                                 BMagic_AccessionDomeSpawnRays, Effect_StepOnZeroTick,
-                                                 BMagic_AccessionDomeDim,       BMagic_AccessionDomeEnd};
+Callback g_BMagicAccessionDomeStepHandlers[BMAGIC_ACCESSION_DOME_STEP_COUNT] = {
+    BMagic_AccessionDomeStart, BMagic_AccessionDomeGrow, BMagic_AccessionDomeSpawnRays,
+    Effect_StepOnZeroTick,     BMagic_AccessionDomeDim,  BMagic_AccessionDomeEnd};
 
 /* D_801F24D0 */
 AccessionRayAngles g_BMagicAccessionRayAngles[BMAGIC_ACCESSION_RAY_COUNT] = {

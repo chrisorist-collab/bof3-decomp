@@ -1,7 +1,9 @@
 /* magic050: one source file; the bytes show no boundary inside this image. */
 #include "magic050_03.h"
 
-static Callback s_BMagicPollenMoteStepHandlers[3];
+#define BMAGIC_POLLEN_MOTE_STEP_COUNT 3
+
+static Callback s_BMagicPollenMoteStepHandlers[BMAGIC_POLLEN_MOTE_STEP_COUNT];
 
 /* func_801EEC10 */
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
@@ -249,5 +251,5 @@ MATCH static void BMagic_PollenMoteDrawSparks(void) {
 }
 
 /* D_801EFAF0 */
-static Callback s_BMagicPollenMoteStepHandlers[3] = {BMagic_PollenMoteStart, Effect_CountUpTimerByTwoAndStep,
-                                                     BMagic_PollenMoteFade};
+static Callback s_BMagicPollenMoteStepHandlers[BMAGIC_POLLEN_MOTE_STEP_COUNT] = {
+    BMagic_PollenMoteStart, Effect_CountUpTimerByTwoAndStep, BMagic_PollenMoteFade};

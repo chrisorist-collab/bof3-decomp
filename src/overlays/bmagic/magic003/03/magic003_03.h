@@ -3,7 +3,21 @@
 
 /* The bmagic/magic003/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_SUPER_COMBO_AFTERIMAGE_TINT_COUNT 4
+#define BMAGIC_SUPER_COMBO_BOXE_COUNT            5
+#define BMAGIC_SUPER_COMBO_BUTTON_CLUT_COUNT     4
+#define BMAGIC_SUPER_COMBO_BUTTON_MASK_COUNT     4
+#define BMAGIC_SUPER_COMBO_EFFECT_COUNT          32
+#define BMAGIC_SUPER_COMBO_HIT_CLUT_COUNT        12
+#define BMAGIC_SUPER_COMBO_LABEL_LENGTH_COUNT    4
+#define BMAGIC_SUPER_COMBO_LABEL_ROW_COUNT       4
+#define BMAGIC_SUPER_COMBO_LABEL_COL_COUNT       13
+#define BMAGIC_SUPER_COMBO_MODE_COUNT            10
+#define BMAGIC_SUPER_COMBO_PRESS_TIME_COUNT      20
 
 /* The modes of the combo task: the READY and GO labels, the button prompts, the hit count, then the attack. */
 typedef enum BMagicSuperComboMode {
@@ -24,29 +38,29 @@ typedef enum BMagicSuperComboMode {
 
 /* A palette fade colour per row: the signed red, green and blue steps. */
 /* D_801F0A78 */
-extern RGBS8    g_BMagicSuperComboAfterimageTints[];
+extern RGBS8    g_BMagicSuperComboAfterimageTints[BMAGIC_SUPER_COMBO_AFTERIMAGE_TINT_COUNT];
 /* D_801F0A84 */
-extern u8       g_BMagicSuperComboPressTimes[];
+extern u8       g_BMagicSuperComboPressTimes[BMAGIC_SUPER_COMBO_PRESS_TIME_COUNT];
 /* D_801F0A98 */
-extern u8       g_BMagicSuperComboButtonMasks[];
+extern u8       g_BMagicSuperComboButtonMasks[BMAGIC_SUPER_COMBO_BUTTON_MASK_COUNT];
 /* The letter count of each label, which centres it, and its glyph codes, 0 at the end and 0xFF for a space. */
 /* D_801F0A9C */
-extern u8       g_BMagicSuperComboLabelLengths[];
+extern u8       g_BMagicSuperComboLabelLengths[BMAGIC_SUPER_COMBO_LABEL_LENGTH_COUNT];
 /* D_801F0AA0 */
-extern u8       g_BMagicSuperComboLabels[][13];
+extern u8       g_BMagicSuperComboLabels[BMAGIC_SUPER_COMBO_LABEL_ROW_COUNT][BMAGIC_SUPER_COMBO_LABEL_COL_COUNT];
 /* D_801F0AD4 */
-extern u8       g_BMagicSuperComboButtonCluts[];
+extern u8       g_BMagicSuperComboButtonCluts[BMAGIC_SUPER_COMBO_BUTTON_CLUT_COUNT];
 /* D_801F0AD8 */
-extern Callback g_BMagicSuperComboModeHandlers[];
-extern u8       g_BMagicSuperComboHitCluts[];
+extern Callback g_BMagicSuperComboModeHandlers[BMAGIC_SUPER_COMBO_MODE_COUNT];
+extern u8       g_BMagicSuperComboHitCluts[BMAGIC_SUPER_COMBO_HIT_CLUT_COUNT];
 
 /* The boxes by index: the four label backdrops, then the button glyph's; each the corner and the size. */
 /* D_801F0B10 */
-extern RectU16 g_BMagicSuperComboBoxes[];
+extern RectU16 g_BMagicSuperComboBoxes[BMAGIC_SUPER_COMBO_BOXE_COUNT];
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 /* D_801F0B38 */
-extern BattleEffect g_BMagicSuperComboEffects[];
+extern BattleEffect g_BMagicSuperComboEffects[BMAGIC_SUPER_COMBO_EFFECT_COUNT];
 #define BMAGIC_EFFECT_SLOTS g_BMagicSuperComboEffects
 #define BMAGIC_EFFECT_COUNT 32
 

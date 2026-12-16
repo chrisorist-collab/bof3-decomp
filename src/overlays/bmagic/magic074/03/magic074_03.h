@@ -3,7 +3,17 @@
 
 /* The bmagic/magic074/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_VIGOR_SPARKLE_COLOR_SET_COUNT  2
+#define BMAGIC_VIGOR_SPARKLE_COLOR_STOP_COUNT 4
+#define BMAGIC_VIGOR_SPARKLE_COUNT_COUNT      4
+#define BMAGIC_VIGOR_SPARKLE_DELAY_COUNT      4
+#define BMAGIC_VIGOR_SPARKLE_OFFSET_COUNT     40
+#define BMAGIC_VIGOR_SPARKLE_RIS_COUNT        4
+#define BMAGIC_VIGOR_SPARKLE_COUNT            160
 
 typedef StepHandlers6 BMagicVigorStepHandlers;
 
@@ -19,7 +29,7 @@ void BMagic_VigorSlotUpdate(void);
 void BMagic_VigorEffectClear(void);
 
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BMagicEffect g_BMagicVigorSparkles[];
+extern BMagicEffect g_BMagicVigorSparkles[BMAGIC_VIGOR_SPARKLE_COUNT];
 #define BMAGIC_EFFECT_SLOTS    g_BMagicVigorSparkles
 #define BMAGIC_EFFECT_COUNT    160
 
@@ -27,16 +37,17 @@ extern BMagicEffect g_BMagicVigorSparkles[];
 #define EFFECT_SPARKLE_TASK    g_BMagicVigorSparkle
 #define EFFECT_SPARKLE_OFFSETS g_BMagicVigorSparkleOffsets
 #define EFFECT_SPARKLE_RISE    g_BMagicVigorSparkleRises
-extern Pos2 g_BMagicVigorSparkleOffsets[];
-extern u8   g_BMagicVigorSparkleRises[];
+extern Pos2 g_BMagicVigorSparkleOffsets[BMAGIC_VIGOR_SPARKLE_OFFSET_COUNT];
+extern u8   g_BMagicVigorSparkleRises[BMAGIC_VIGOR_SPARKLE_RIS_COUNT];
 /* The sparkle count of each type, and the launch delay step between its groups of four. */
 #define EFFECT_SPARKLE_COUNTS g_BMagicVigorSparkleCounts
 #define EFFECT_SPARKLE_DELAYS g_BMagicVigorSparkleDelays
-extern u8 g_BMagicVigorSparkleCounts[];
-extern u8 g_BMagicVigorSparkleDelays[];
+extern u8 g_BMagicVigorSparkleCounts[BMAGIC_VIGOR_SPARKLE_COUNT_COUNT];
+extern u8 g_BMagicVigorSparkleDelays[BMAGIC_VIGOR_SPARKLE_DELAY_COUNT];
 /* The colour rows of each type. */
 #define EFFECT_SPARKLE_COLORS g_BMagicVigorSparkleColors
-extern u8 g_BMagicVigorSparkleColors[][4][3];
+extern u8 g_BMagicVigorSparkleColors[BMAGIC_VIGOR_SPARKLE_COLOR_SET_COUNT][BMAGIC_VIGOR_SPARKLE_COLOR_STOP_COUNT]
+                                    [BMAGIC_RGB_CHANNELS];
 
 void Effect_SparkleLaunch(void);
 

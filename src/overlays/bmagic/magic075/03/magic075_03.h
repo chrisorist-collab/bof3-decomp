@@ -3,6 +3,8 @@
 
 /* The bmagic/magic075/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 3
+
 #include "overlays/bmagic/bmagic.h"
 
 /* The step table is the second view of the g_BMagicEffectModeHandlers base, one entry on. */

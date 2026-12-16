@@ -1,7 +1,9 @@
 /* magic044: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic044_03.h"
 
-static Callback s_BMagicEvilEyeBeamStepHandlers[4];
+#define BMAGIC_EVIL_EYE_BEAM_STEP_COUNT 4
+
+static Callback s_BMagicEvilEyeBeamStepHandlers[BMAGIC_EVIL_EYE_BEAM_STEP_COUNT];
 
 static void BMagic_EvilEyeStart(void);
 static void Effect_RecordTrail(void);
@@ -372,12 +374,12 @@ MATCH static void BMagic_EvilEyeBeamDrawWide(void) {
 /* func_801F0390 */
 
 /* D_801F0A1C */
-static Callback s_BMagicEvilEyeBeamStepHandlers[4] = {BMagic_EvilEyeBeamAim, BMagic_EvilEyeBeamSeek,
-                                                      BMagic_EvilEyeBeamTrail, Effect_EndTrail};
+static Callback s_BMagicEvilEyeBeamStepHandlers[BMAGIC_EVIL_EYE_BEAM_STEP_COUNT] = {
+    BMagic_EvilEyeBeamAim, BMagic_EvilEyeBeamSeek, BMagic_EvilEyeBeamTrail, Effect_EndTrail};
 
 /* D_801F0A2C */
-Callback g_BMagicEvilEyeSparkStepHandlers[3] = {BMagic_EvilEyeSparkStart, BMagic_EvilEyeSparkGrow,
-                                                BMagic_EvilEyeSparkFade};
+Callback g_BMagicEvilEyeSparkStepHandlers[BMAGIC_EVIL_EYE_SPARK_STEP_COUNT] = {
+    BMagic_EvilEyeSparkStart, BMagic_EvilEyeSparkGrow, BMagic_EvilEyeSparkFade};
 
 /* D_801F0A38 */
-BMagicTrailPoint BMagic_Trail[2][32] = {0};
+BMagicTrailPoint BMagic_Trail[BMAGIC_TRAIL_ROW_COUNT][BMAGIC_TRAIL_COL_COUNT] = {0};

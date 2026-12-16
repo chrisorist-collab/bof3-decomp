@@ -1,13 +1,15 @@
 /* magic062: code that recurs in other battle magic overlays. */
 #include "magic062_03.h"
 
+#define BMAGIC_MAGIC062_DEPTH_COUNT 16
+
 /* func_801F026C */
 MATCH void BMagic_BuffSpikeDraw(void) {
     POLY_G3* prim;
     u8*      first;
     s32      x;
     s32      y;
-    s32      depths[16];
+    s32      depths[BMAGIC_MAGIC062_DEPTH_COUNT];
     s32      p;
     s32      flag;
     s32      tpage;
@@ -118,23 +120,25 @@ MATCH void BMagic_BuffSpikeDrawGlow(s32 shade) {
 }
 
 /* D_801F0BA4 */
-u8 g_BMagicCelerityOuterColors[4][4][3] = {
-    {{96, 192, 96},  {80, 160, 80},  {96, 192, 96},  {80, 160, 80} },
-    {{96, 96, 192},  {80, 80, 160},  {96, 96, 192},  {80, 80, 160} },
-    {{192, 64, 64},  {160, 48, 48},  {192, 64, 64},  {160, 48, 48} },
-    {{192, 192, 96}, {160, 160, 80}, {192, 192, 96}, {160, 160, 80}}
+u8 g_BMagicCelerityOuterColors[BMAGIC_CELERITY_OUTER_COLOR_SET_COUNT][BMAGIC_CELERITY_OUTER_COLOR_STOP_COUNT]
+                              [BMAGIC_RGB_CHANNELS] = {
+                                  {{96, 192, 96},  {80, 160, 80},  {96, 192, 96},  {80, 160, 80} },
+                                  {{96, 96, 192},  {80, 80, 160},  {96, 96, 192},  {80, 80, 160} },
+                                  {{192, 64, 64},  {160, 48, 48},  {192, 64, 64},  {160, 48, 48} },
+                                  {{192, 192, 96}, {160, 160, 80}, {192, 192, 96}, {160, 160, 80}}
 };
 
 /* D_801F0BD4 */
-u8 g_BMagicCelerityInnerColors[4][4][3] = {
-    {{80, 160, 80},  {64, 128, 64},  {80, 160, 80},  {64, 128, 64} },
-    {{80, 80, 160},  {64, 64, 128},  {80, 80, 160},  {64, 64, 128} },
-    {{160, 48, 48},  {128, 32, 32},  {160, 48, 48},  {128, 32, 32} },
-    {{160, 160, 80}, {128, 128, 64}, {160, 160, 80}, {128, 128, 64}}
+u8 g_BMagicCelerityInnerColors[BMAGIC_CELERITY_INNER_COLOR_SET_COUNT][BMAGIC_CELERITY_INNER_COLOR_STOP_COUNT]
+                              [BMAGIC_RGB_CHANNELS] = {
+                                  {{80, 160, 80},  {64, 128, 64},  {80, 160, 80},  {64, 128, 64} },
+                                  {{80, 80, 160},  {64, 64, 128},  {80, 80, 160},  {64, 64, 128} },
+                                  {{160, 48, 48},  {128, 32, 32},  {160, 48, 48},  {128, 32, 32} },
+                                  {{160, 160, 80}, {128, 128, 64}, {160, 160, 80}, {128, 128, 64}}
 };
 
 /* D_801F0C04 */
-u8 g_BMagicCelerityGlowColors[4][3] = {
+u8 g_BMagicCelerityGlowColors[BMAGIC_CELERITY_GLOW_COLOR_COUNT][BMAGIC_RGB_CHANNELS] = {
     {48, 96, 48},
     {48, 48, 96},
     {96, 48, 48},

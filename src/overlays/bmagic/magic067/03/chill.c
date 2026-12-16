@@ -1,5 +1,10 @@
+#define BMAGIC_EFFECT_MODE_COUNT 4
+
 #include "hooks/viewport.h"
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_CHILL_RAY_STEP_COUNT   4
+#define BMAGIC_CHILL_FLASH_STEP_COUNT 6
 
 typedef StepHandlers5 BMagicChillStepHandlers;
 
@@ -7,8 +12,8 @@ typedef StepHandlers3 BMagicChillEnemyStepHandlers;
 
 static const BMagicChillStepHandlers      s_BMagicChillStepHandlers;
 static const BMagicChillEnemyStepHandlers s_BMagicChillEnemyStepHandlers;
-static Callback                           s_BMagicChillRayStepHandlers[4];
-static Callback                           s_BMagicChillFlashStepHandlers[6];
+static Callback                           s_BMagicChillRayStepHandlers[BMAGIC_CHILL_RAY_STEP_COUNT];
+static Callback                           s_BMagicChillFlashStepHandlers[BMAGIC_CHILL_FLASH_STEP_COUNT];
 
 /* func_801EEC24 */
 MATCH static void BMagic_ChillTask(void) {
@@ -374,12 +379,12 @@ static const BMagicChillEnemyStepHandlers s_BMagicChillEnemyStepHandlers = {
 };
 
 /* D_801F04B8 */
-Callback        g_BMagicEffectModeHandlers[4]     = {BMagic_ChillRayRun, BMagic_ChillFlashRun, BMagic_ChillShardUpdate,
-                                                     BMagic_ChillEnemyRun};
+Callback        g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_ChillRayRun, BMagic_ChillFlashRun,
+                                                                        BMagic_ChillShardUpdate, BMagic_ChillEnemyRun};
 /* D_801F04C8 */
-static Callback s_BMagicChillRayStepHandlers[4]   = {BMagic_ChillRayStart, BMagic_ChillRayGrow, BMagic_ChillRayHold,
-                                                     Effect_Drift};
+static Callback s_BMagicChillRayStepHandlers[BMAGIC_CHILL_RAY_STEP_COUNT] = {BMagic_ChillRayStart, BMagic_ChillRayGrow,
+                                                                             BMagic_ChillRayHold, Effect_Drift};
 /* D_801F04D8 */
-static Callback s_BMagicChillFlashStepHandlers[6] = {Effect_ArmCounterNextStep, Effect_CountUpAndStep,
-                                                     Effect_CountDownAndStep,   Effect_TickOnTimerZero,
-                                                     Effect_QueueEntry,         Effect_TickOnZeroTick};
+static Callback s_BMagicChillFlashStepHandlers[BMAGIC_CHILL_FLASH_STEP_COUNT] = {
+    Effect_ArmCounterNextStep, Effect_CountUpAndStep, Effect_CountDownAndStep,
+    Effect_TickOnTimerZero,    Effect_QueueEntry,     Effect_TickOnZeroTick};

@@ -104,7 +104,7 @@ static void BMagic_EyeBeamDrawPath(void);
 MATCH static void BMagic_EyeBeamDrawRing(void) {
     POLY_F4* prim;
     DVECTOR  screen;
-    s32      pos[3];
+    s32      pos[VEC3_AXIS_COUNT];
     u16      angle;
     u8       i;
 
@@ -274,7 +274,7 @@ MATCH static void BMagic_EyeBeamSparkDrawDisc(s32 x, s32 y, s16 radius, u8 color
 
 /* func_801EF8EC */
 MATCH static u8 BMagic_EyeBeamSparksDraw(void) {
-    s32     origin[3];
+    s32     origin[VEC3_AXIS_COUNT];
     DVECTOR screen;
     u8      i;
     u8      drawn;

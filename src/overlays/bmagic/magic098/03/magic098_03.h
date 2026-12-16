@@ -3,6 +3,8 @@
 
 /* The bmagic/magic098/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 5
+
 #include "overlays/bmagic/bmagic.h"
 
 /* The scratch words g_ScratchPad read as halfwords: the bolt radius, angle, flicker and segment count. */

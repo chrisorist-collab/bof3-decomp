@@ -1,18 +1,25 @@
 /* magic113: one source file; the bytes show no boundary inside this image. */
 #include "magic113_03.h"
 
+#define BMAGIC_NOTING_RING_RADII_COUNT  2
+#define BMAGIC_NOTING_RING_STEP_COUNT   3
+#define BMAGIC_NOTING_STAR_CORNER_COUNT 8
+#define BMAGIC_NOTING_STAR_STEP_COUNT   3
+#define BMAGIC_NOTING_WALL_STEP_COUNT   3
+#define BMAGIC_NOTING_ACTOR_STEP_COUNT  3
+
 static void BMagic_NotingDrawShadow(void);
 static void BMagic_NotingDrawRing(void);
 
 typedef StepHandlers8 BMagicNotingStepHandlers;
 
 static const BMagicNotingStepHandlers s_BMagicNotingStepHandlers;
-static s32                            s_BMagicNotingRingRadii[2];
-static Callback                       s_BMagicNotingRingStepHandlers[3];
-static s8                             s_BMagicNotingStarCorners[8];
-static Callback                       s_BMagicNotingStarStepHandlers[3];
-static Callback                       s_BMagicNotingWallStepHandlers[3];
-static Callback                       s_BMagicNotingActorStepHandlers[3];
+static s32                            s_BMagicNotingRingRadii[BMAGIC_NOTING_RING_RADII_COUNT];
+static Callback                       s_BMagicNotingRingStepHandlers[BMAGIC_NOTING_RING_STEP_COUNT];
+static s8                             s_BMagicNotingStarCorners[BMAGIC_NOTING_STAR_CORNER_COUNT];
+static Callback                       s_BMagicNotingStarStepHandlers[BMAGIC_NOTING_STAR_STEP_COUNT];
+static Callback                       s_BMagicNotingWallStepHandlers[BMAGIC_NOTING_WALL_STEP_COUNT];
+static Callback                       s_BMagicNotingActorStepHandlers[BMAGIC_NOTING_ACTOR_STEP_COUNT];
 
 /* func_801EEC24 */
 MATCH static void BMagic_NotingUpdate(void) {
@@ -547,27 +554,27 @@ static const BMagicNotingStepHandlers s_BMagicNotingStepHandlers = {
 };
 
 /* D_801F0B94 */
-Callback g_BMagicEffectModeHandlers[4] = {BMagic_NotingRingUpdate, BMagic_NotingStarUpdate, BMagic_NotingWallUpdate,
-                                          BMagic_NotingActorUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_NotingRingUpdate, BMagic_NotingStarUpdate,
+                                                                 BMagic_NotingWallUpdate, BMagic_NotingActorUpdate};
 
 /* D_801F0BA4 */
-static s32 s_BMagicNotingRingRadii[2] = {288, 304};
+static s32 s_BMagicNotingRingRadii[BMAGIC_NOTING_RING_RADII_COUNT] = {288, 304};
 
 /* D_801F0BAC */
-static Callback s_BMagicNotingRingStepHandlers[3] = {BMagic_NotingRingGrow, BMagic_NotingRingHold,
-                                                     BMagic_NotingRingFade};
+static Callback s_BMagicNotingRingStepHandlers[BMAGIC_NOTING_RING_STEP_COUNT] = {
+    BMagic_NotingRingGrow, BMagic_NotingRingHold, BMagic_NotingRingFade};
 
 /* D_801F0BB8 */
-static s8 s_BMagicNotingStarCorners[8] = {12, 3, 9, 0, 6, 12, 0, 0};
+static s8 s_BMagicNotingStarCorners[BMAGIC_NOTING_STAR_CORNER_COUNT] = {12, 3, 9, 0, 6, 12, 0, 0};
 
 /* D_801F0BC0 */
-static Callback s_BMagicNotingStarStepHandlers[3] = {BMagic_NotingStarGrow, BMagic_NotingStarHold,
-                                                     BMagic_NotingStarFade};
+static Callback s_BMagicNotingStarStepHandlers[BMAGIC_NOTING_STAR_STEP_COUNT] = {
+    BMagic_NotingStarGrow, BMagic_NotingStarHold, BMagic_NotingStarFade};
 
 /* D_801F0BCC */
-static Callback s_BMagicNotingWallStepHandlers[3] = {BMagic_NotingWallRise, BMagic_NotingWallHold,
-                                                     BMagic_NotingWallFade};
+static Callback s_BMagicNotingWallStepHandlers[BMAGIC_NOTING_WALL_STEP_COUNT] = {
+    BMagic_NotingWallRise, BMagic_NotingWallHold, BMagic_NotingWallFade};
 
 /* D_801F0BD8 */
-static Callback s_BMagicNotingActorStepHandlers[3] = {Effect_CountDownTimerStep, BMagic_NotingActorPlace,
-                                                      BMagic_NotingActorPlay};
+static Callback s_BMagicNotingActorStepHandlers[BMAGIC_NOTING_ACTOR_STEP_COUNT] = {
+    Effect_CountDownTimerStep, BMagic_NotingActorPlace, BMagic_NotingActorPlay};

@@ -3,7 +3,12 @@
 
 /* The bmagic/magic126/03 overlay (ShadowBreath, ability 0x7E). Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 3
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_SHADOW_BREATH_MOTE_COUNT 128
+#define BMAGIC_MAGIC126_PAD_18_BYTES    4
 
 /* The effects the task spawns: header.mode picks the routine g_BMagicEffectModeHandlers runs. */
 typedef enum BMagicShadowBreathEffectMode {
@@ -29,7 +34,7 @@ typedef struct ShadowBreathMote {
     u16          screen_y;
     s32          world_x;
     s32          world_y;
-    u8           pad_18[4];
+    u8           pad_18[BMAGIC_MAGIC126_PAD_18_BYTES];
     PartyMember* battler; /* +0x1C */
 } ShadowBreathMote;
 
@@ -46,7 +51,7 @@ ASSERT_PSX_SIZE(ShadowBreathMote, 0x20);
 #define BMAGIC_EFFECT_COUNT 128
 
 /* D_801F12BC */
-extern ShadowBreathMote g_BMagicShadowBreathMotes[];
+extern ShadowBreathMote g_BMagicShadowBreathMotes[BMAGIC_SHADOW_BREATH_MOTE_COUNT];
 /* D_801F22BC */
 extern PartyMember*     g_BMagicShadowBreathMote;
 /* The current record as a mote: g_BMagicShadowBreathMote points into g_BMagicShadowBreathMotes. */

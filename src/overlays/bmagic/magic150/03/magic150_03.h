@@ -9,7 +9,7 @@
 extern BattleEffect* g_BattleActiveEffect;
 
 /* D_801EEC04 */
-extern Callback g_BMagicOverlayModeHandlers[7];
+extern Callback g_BMagicOverlayModeHandlers[BMAGIC_BATTLER_MODE_COUNT];
 
 /* One sparkle the eye beam draws. */
 typedef struct Magic150Spark {
@@ -25,14 +25,17 @@ ASSERT_OFFSET(Magic150Spark, angle, 0x04);
 ASSERT_OFFSET(Magic150Spark, life, 0x06);
 ASSERT_SIZE(Magic150Spark, 0x08);
 
+#define BMAGIC_EYE_BEAM_PAD_16_BYTES 2
+#define BMAGIC_EYE_BEAM_SPARK_COUNT  8
+
 /* The beam origin, the ring radius, the offset and angle that place the beam's path, and the eight sparks the cursor walks. */
 typedef struct Magic150Beam {
     VECTOR        origin; /* 0x00 */
     s16           radius; /* 0x10 */
     s16           offset; /* 0x12 */
     u16           angle;  /* 0x14 */
-    u8            pad_16[2];
-    Magic150Spark sparks[8]; /* 0x18 */
+    u8            pad_16[BMAGIC_EYE_BEAM_PAD_16_BYTES];
+    Magic150Spark sparks[BMAGIC_EYE_BEAM_SPARK_COUNT]; /* 0x18 */
 } Magic150Beam;
 
 ASSERT_OFFSET(Magic150Beam, origin, 0x00);
@@ -47,10 +50,12 @@ extern Magic150Beam   g_BMagicEyeBeamState;
 /* D_801EFAF4 */
 extern Magic150Spark* g_BMagicEyeBeamSparkCursor;
 
+#define PROJECTED_SPAN_POINT_COUNT 3
+
 /* A world point and the screen cells its left, centre and right projections land in. */
 typedef struct ProjectedSpan {
     VECTOR  pos;
-    DVECTOR screen[3]; /* 0x10 left, 0x14 centre, 0x18 right */
+    DVECTOR screen[PROJECTED_SPAN_POINT_COUNT]; /* 0x10 left, 0x14 centre, 0x18 right */
 } ProjectedSpan;
 
 ASSERT_SIZE(ProjectedSpan, 0x1c);

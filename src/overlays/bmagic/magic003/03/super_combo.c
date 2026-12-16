@@ -192,7 +192,7 @@ MATCH void BMagic_SuperComboEnd(void) {
 
 /* func_801EF2CC */
 MATCH static void BMagic_SuperComboUpdateEffect(void) {
-    Callback handlers[2] = {BMagic_SuperComboStrikeUpdate, BMagic_SuperComboAfterimageUpdate};
+    Callback handlers[BMAGIC_TASK_PAIR_COUNT] = {BMagic_SuperComboStrikeUpdate, BMagic_SuperComboAfterimageUpdate};
 
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
@@ -652,7 +652,7 @@ static const BMagicSuperComboAfterimageStepHandlers s_BMagicSuperComboAfterimage
 };
 
 /* D_801F0A78 */
-RGBS8 g_BMagicSuperComboAfterimageTints[4] = {
+RGBS8 g_BMagicSuperComboAfterimageTints[BMAGIC_SUPER_COMBO_AFTERIMAGE_TINT_COUNT] = {
     {8, -10, 31},
     {4, -6,  31},
     {0, 0,   31},
@@ -660,16 +660,17 @@ RGBS8 g_BMagicSuperComboAfterimageTints[4] = {
 };
 
 /* D_801F0A84 */
-u8 g_BMagicSuperComboPressTimes[20] = {60, 45, 30, 25, 20, 18, 16, 14, 12, 10, 9, 8, 7, 6, 5, 4, 3, 3, 3, 3};
+u8 g_BMagicSuperComboPressTimes[BMAGIC_SUPER_COMBO_PRESS_TIME_COUNT] = {60, 45, 30, 25, 20, 18, 16, 14, 12, 10,
+                                                                        9,  8,  7,  6,  5,  4,  3,  3,  3,  3};
 
 /* D_801F0A98 */
-u8 g_BMagicSuperComboButtonMasks[4] = {32, 64, 16, 128};
+u8 g_BMagicSuperComboButtonMasks[BMAGIC_SUPER_COMBO_BUTTON_MASK_COUNT] = {32, 64, 16, 128};
 
 /* D_801F0A9C */
-u8 g_BMagicSuperComboLabelLengths[4] = {9, 5, 4, 4};
+u8 g_BMagicSuperComboLabelLengths[BMAGIC_SUPER_COMBO_LABEL_LENGTH_COUNT] = {9, 5, 4, 4};
 
 /* D_801F0AA0 */
-u8 g_BMagicSuperComboLabels[4][13] = {
+u8 g_BMagicSuperComboLabels[BMAGIC_SUPER_COMBO_LABEL_ROW_COUNT][BMAGIC_SUPER_COMBO_LABEL_COL_COUNT] = {
     {255, 72, 73, 84, 255, 67, 79, 77, 66, 79, 64, 64, 0},
     {82,  69, 65, 68, 89,  0,  1,  2,  3,  4,  5,  6,  7},
     {71,  79, 64, 64, 0,   1,  2,  3,  4,  5,  6,  7,  8},
@@ -677,4 +678,4 @@ u8 g_BMagicSuperComboLabels[4][13] = {
 };
 
 /* D_801F0AD4 */
-u8 g_BMagicSuperComboButtonCluts[4] = {32, 16, 96, 80};
+u8 g_BMagicSuperComboButtonCluts[BMAGIC_SUPER_COMBO_BUTTON_CLUT_COUNT] = {32, 16, 96, 80};

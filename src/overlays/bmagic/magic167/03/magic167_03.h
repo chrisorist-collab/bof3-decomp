@@ -3,7 +3,11 @@
 
 /* The bmagic/magic167/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 2
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_LAST_RESORT_BEAM_STEP_COUNT 4
 
 /* The spark trail depth word: the depth its rim points sit at. */
 
@@ -11,7 +15,7 @@
 /* D_801EEC04 */
 extern BMagicSequenceModeHandlers g_BMagicOverlayModeHandlers;
 
-extern Callback g_BMagicLastResortBeamStepHandlers[];
+extern Callback g_BMagicLastResortBeamStepHandlers[BMAGIC_LAST_RESORT_BEAM_STEP_COUNT];
 
 void BMagic_LastResortStart(void);
 void Effect_PreparePalette(void);

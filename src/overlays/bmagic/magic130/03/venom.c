@@ -1,8 +1,11 @@
 /* magic130: one source file; the bytes show no boundary inside this image. */
 #include "magic130_03.h"
 
-static Callback s_BMagicVenomSpriteStepHandlers[4];
-static Callback s_BMagicVenomRingStepHandlers[4];
+#define BMAGIC_VENOM_SPRITE_STEP_COUNT 4
+#define BMAGIC_VENOM_RING_STEP_COUNT   4
+
+static Callback s_BMagicVenomSpriteStepHandlers[BMAGIC_VENOM_SPRITE_STEP_COUNT];
+static Callback s_BMagicVenomRingStepHandlers[BMAGIC_VENOM_RING_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -232,14 +235,14 @@ MATCH static void BMagic_VenomRingDrawBand(void) {
 }
 
 /* D_801EFA44 */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_VenomSpriteUpdate, BMagic_VenomRingUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_VenomSpriteUpdate, BMagic_VenomRingUpdate};
 
 /* D_801EFA4C */
-static Callback s_BMagicVenomSpriteStepHandlers[4] = {BMagic_VenomSpriteStart, BMagic_VenomSpriteShadeUp,
-                                                      Effect_CountDownTimerStep, BMagic_VenomSpriteFade};
+static Callback s_BMagicVenomSpriteStepHandlers[BMAGIC_VENOM_SPRITE_STEP_COUNT] = {
+    BMagic_VenomSpriteStart, BMagic_VenomSpriteShadeUp, Effect_CountDownTimerStep, BMagic_VenomSpriteFade};
 /* D_801EFA5C */
-static Callback s_BMagicVenomRingStepHandlers[4]   = {BMagic_VenomRingStart, BMagic_VenomRingGrow, BMagic_VenomRingHold,
-                                                      Effect_WaitThenEnd};
+static Callback s_BMagicVenomRingStepHandlers[BMAGIC_VENOM_RING_STEP_COUNT] = {
+    BMagic_VenomRingStart, BMagic_VenomRingGrow, BMagic_VenomRingHold, Effect_WaitThenEnd};
 
 /* D_801EFA6C */
-u16 g_BMagicVenomSpriteWidths[6] = {100, 108, 116, 116, 108, 100};
+u16 g_BMagicVenomSpriteWidths[BMAGIC_VENOM_SPRITE_WIDTH_COUNT] = {100, 108, 116, 116, 108, 100};

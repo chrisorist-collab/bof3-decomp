@@ -3,7 +3,16 @@
 
 /* The bmagic/magic063/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_SUDDEN_DEATH_BURST_STEP_COUNT        4
+#define BMAGIC_SUDDEN_DEATH_WEDGE_END_ANGLE_COUNT   4
+#define BMAGIC_SUDDEN_DEATH_WEDGE_INNER_COUNT       4
+#define BMAGIC_SUDDEN_DEATH_WEDGE_OUTER_COUNT       4
+#define BMAGIC_SUDDEN_DEATH_WEDGE_PHASE_COUNT       4
+#define BMAGIC_SUDDEN_DEATH_WEDGE_START_ANGLE_COUNT 4
 
 typedef StepHandlers5 BMagicSuddenDeathStepHandlers;
 
@@ -11,17 +20,17 @@ ASSERT_PSX_SIZE(BMagicSuddenDeathStepHandlers, 0x14);
 
 /* D_801EEC04 */
 extern BMagicSuddenDeathStepHandlers g_BMagicSuddenDeathStepHandlers;
-extern Callback                      g_BMagicSuddenDeathBurstStepHandlers[];
+extern Callback                      g_BMagicSuddenDeathBurstStepHandlers[BMAGIC_SUDDEN_DEATH_BURST_STEP_COUNT];
 
 extern BMagicOrbitRow g_BMagicSuddenDeathOrbits[BMAGIC_ORBIT_ROW_COUNT];
 
 /* The four sparkle wedges of BMagic_SuddenDeathMoteDraw: the radius and angle of their two outer corners. */
-extern s16 g_BMagicSuddenDeathWedgeInner[];
-extern s16 g_BMagicSuddenDeathWedgeOuter[];
-extern s16 g_BMagicSuddenDeathWedgeStartAngles[];
-extern s16 g_BMagicSuddenDeathWedgeEndAngles[];
+extern s16 g_BMagicSuddenDeathWedgeInner[BMAGIC_SUDDEN_DEATH_WEDGE_INNER_COUNT];
+extern s16 g_BMagicSuddenDeathWedgeOuter[BMAGIC_SUDDEN_DEATH_WEDGE_OUTER_COUNT];
+extern s16 g_BMagicSuddenDeathWedgeStartAngles[BMAGIC_SUDDEN_DEATH_WEDGE_START_ANGLE_COUNT];
+extern s16 g_BMagicSuddenDeathWedgeEndAngles[BMAGIC_SUDDEN_DEATH_WEDGE_END_ANGLE_COUNT];
 /* The phase each wedge adds to the effect tick. */
-extern u8  g_BMagicSuddenDeathWedgePhases[];
+extern u8  g_BMagicSuddenDeathWedgePhases[BMAGIC_SUDDEN_DEATH_WEDGE_PHASE_COUNT];
 /* func_801EEF74 */
 void       BMagic_SuddenDeathTargetRun(void);
 /* func_801EF190 */

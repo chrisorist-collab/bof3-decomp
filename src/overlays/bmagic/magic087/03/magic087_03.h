@@ -3,10 +3,15 @@
 
 /* The bmagic/magic087/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_SILENCE_EFFECT_COUNT       80
+#define BMAGIC_SILENCE_RADIUS_SCALE_COUNT 4
+
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect g_BMagicSilenceEffects[];
+extern BattleEffect g_BMagicSilenceEffects[BMAGIC_SILENCE_EFFECT_COUNT];
 #define BMAGIC_EFFECT_SLOTS         g_BMagicSilenceEffects
 #define BMAGIC_EFFECT_COUNT         80
 #define BMAGIC_EFFECT_SETUP_HANDLER BMagic_SilenceStart
@@ -14,7 +19,7 @@ extern BattleEffect g_BMagicSilenceEffects[];
 #define BMAGIC_EFFECT_SLOT_STEP     BMagic_SilenceSlotUpdate
 /* The shade step of the square's outline for each value of the frame counter (unk_04). */
 
-extern u8 g_BMagicSilenceRadiusScales[];
+extern u8 g_BMagicSilenceRadiusScales[BMAGIC_SILENCE_RADIUS_SCALE_COUNT];
 
 void BMagic_SilenceChildPhase(void);
 void BMagic_SilenceChildSpawn(void);

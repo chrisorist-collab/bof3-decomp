@@ -1,12 +1,14 @@
 /* magic094: one source file; the bytes show no boundary inside this image. */
 #include "magic094_03.h"
 
+#define BMAGIC_FROST_RING_TASK_MODE_COUNT 4
+
 static void BMagic_FrostRingSetMatrix(void);
 static void BMagic_FrostRingDraw(void);
 /* func_801EF710 */
 static void BMagic_FrostDrawStarburst(void);
 
-static Callback s_BMagicFrostRingTaskModeHandlers[4];
+static Callback s_BMagicFrostRingTaskModeHandlers[BMAGIC_FROST_RING_TASK_MODE_COUNT];
 
 static void BMagic_FrostWait(void);
 static void BMagic_FrostStart(void);
@@ -262,5 +264,5 @@ MATCH static void BMagic_FrostDrawStarburst(void) {
 }
 
 /* D_801EF988 */
-static Callback s_BMagicFrostRingTaskModeHandlers[4] = {BMagic_FrostRingHit, BMagic_FrostRingGrow, BMagic_FrostRingSpin,
-                                                        BMagic_FrostRingFade};
+static Callback s_BMagicFrostRingTaskModeHandlers[BMAGIC_FROST_RING_TASK_MODE_COUNT] = {
+    BMagic_FrostRingHit, BMagic_FrostRingGrow, BMagic_FrostRingSpin, BMagic_FrostRingFade};

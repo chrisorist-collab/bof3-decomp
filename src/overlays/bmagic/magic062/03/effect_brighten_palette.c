@@ -1,8 +1,10 @@
 /* magic062: code that recurs in other battle magic overlays. */
 #include "magic062_03.h"
 
+#define BMAGIC_CELERITY_AURA_STEP_COUNT 9
+
 static void     BMagic_CelerityAddStat(s32 stat);
-static Callback s_BMagicCelerityAuraStepHandlers[9];
+static Callback s_BMagicCelerityAuraStepHandlers[BMAGIC_CELERITY_AURA_STEP_COUNT];
 
 /* func_801EEF68 */
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
@@ -204,9 +206,9 @@ MATCH static void BMagic_CeleritySpikeBounce(void) {
 }
 
 /* D_801F0C10 */
-Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_CelerityAuraUpdate, BMagic_CeleritySpikeUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_CelerityAuraUpdate, BMagic_CeleritySpikeUpdate};
 /* D_801F0C18 */
-static Callback s_BMagicCelerityAuraStepHandlers[9] = {
+static Callback s_BMagicCelerityAuraStepHandlers[BMAGIC_CELERITY_AURA_STEP_COUNT] = {
     Effect_CountUpAndStep,      Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero,
     Effect_CountDownAndStep,    Effect_LaunchFromRing,          BMagic_CeleritySpikeDrop,
     BMagic_CeleritySpikeBounce, BMagic_BuffSpikeSpin,           BMagic_BuffSpikeOrbit};

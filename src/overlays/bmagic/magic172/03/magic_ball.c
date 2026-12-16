@@ -1,8 +1,11 @@
 /* magic172: one source file; the bytes show no boundary inside this image. */
 #include "magic172_03.h"
 
-static Callback s_BMagicMagicBallCoreStepHandlers[5];
-static Callback s_BMagicMagicBallTrailStepHandlers[3];
+#define BMAGIC_MAGIC_BALL_CORE_STEP_COUNT  5
+#define BMAGIC_MAGIC_BALL_TRAIL_STEP_COUNT 3
+
+static Callback s_BMagicMagicBallCoreStepHandlers[BMAGIC_MAGIC_BALL_CORE_STEP_COUNT];
+static Callback s_BMagicMagicBallTrailStepHandlers[BMAGIC_MAGIC_BALL_TRAIL_STEP_COUNT];
 
 static void BMagic_MagicBallInit(void);
 static void BMagic_MagicBallDrawBoltWide(s32 angle, s32 spread);
@@ -15,7 +18,7 @@ static void BMagic_MagicBallDrawTrail(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_MagicBallUpdate(void) {
-    Callback handlers[2] = {BMagic_MagicBallInit, Effect_MarkDamagedOnZeroTick};
+    Callback handlers[BMAGIC_TASK_PAIR_COUNT] = {BMagic_MagicBallInit, Effect_MarkDamagedOnZeroTick};
 
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
@@ -464,18 +467,19 @@ MATCH static void BMagic_MagicBallDrawTrail(void) {
 }
 
 /* D_801F0B74 */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_MagicBallCoreUpdate, BMagic_MagicBallTrailUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_MagicBallCoreUpdate,
+                                                                 BMagic_MagicBallTrailUpdate};
 
 /* D_801F0B7C */
-static Callback s_BMagicMagicBallCoreStepHandlers[5]  = {BMagic_MagicBallCorePlace, BMagic_MagicBallCoreFly,
-                                                         BMagic_MagicBallCoreBurst, BMagic_MagicBallCoreFade,
-                                                         Effect_TickOnTimerZero};
+static Callback s_BMagicMagicBallCoreStepHandlers[BMAGIC_MAGIC_BALL_CORE_STEP_COUNT] = {
+    BMagic_MagicBallCorePlace, BMagic_MagicBallCoreFly, BMagic_MagicBallCoreBurst, BMagic_MagicBallCoreFade,
+    Effect_TickOnTimerZero};
 /* D_801F0B90 */
-static Callback s_BMagicMagicBallTrailStepHandlers[3] = {BMagic_MagicBallTrailPlace, BMagic_MagicBallTrailFly,
-                                                         Effect_TickOnTimerNegative};
+static Callback s_BMagicMagicBallTrailStepHandlers[BMAGIC_MAGIC_BALL_TRAIL_STEP_COUNT] = {
+    BMagic_MagicBallTrailPlace, BMagic_MagicBallTrailFly, Effect_TickOnTimerNegative};
 
 /* D_801F0B9C */
-BMagicTint g_BMagicMagicBallTrailTints[8] = {
+BMagicTint g_BMagicMagicBallTrailTints[BMAGIC_MAGIC_BALL_TRAIL_TINT_COUNT] = {
     {5, 8},
     {5, 7},
     {4, 6},

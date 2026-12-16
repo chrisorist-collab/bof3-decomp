@@ -5,9 +5,12 @@
 
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_ICEBLAST_MODE_COUNT          5
+#define BMAGIC_ICEBLAST_VERTEX_JITTER_COUNT 60
+
 /* D_801EEC04 */
-extern Callback g_BMagicIceblastModeHandlers[5];
-extern s8       g_BMagicIceblastVertexJitter[];
+extern Callback g_BMagicIceblastModeHandlers[BMAGIC_ICEBLAST_MODE_COUNT];
+extern s8       g_BMagicIceblastVertexJitter[BMAGIC_ICEBLAST_VERTEX_JITTER_COUNT];
 
 /* func_801F0018 */
 void BMagic_IceblastShardUpdate(void);

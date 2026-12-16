@@ -1,6 +1,8 @@
 /* magic001: one source file; the bytes show no boundary inside this image. */
 #include "magic001_00.h"
 
+#define BMAGIC_NUE_STOMP_JUMP_CHILD_STEP_COUNT 7
+
 static void BMagic_NueStompChildBegin(void);
 static void BMagic_NueStompChildBounce(void);
 static void BMagic_NueStompChildCrouch(void);
@@ -39,7 +41,7 @@ static void BMagic_NueStompJumpChildReturn(void);
 static void BMagic_NueStompJumpChildRise(void);
 
 /* D_801EEC48 */
-static const Callback s_BMagicNueStompJumpChildStepHandlers[7] = {
+static const Callback s_BMagicNueStompJumpChildStepHandlers[BMAGIC_NUE_STOMP_JUMP_CHILD_STEP_COUNT] = {
     BMagic_NueStompJumpChildBegin,  BMagic_NueStompJumpChildRise,  BMagic_NueStompJumpChildHover,
     BMagic_NueStompJumpChildReturn, Effect_PrimeTintOnScriptReady, BMagic_NueStompJumpChildDim,
     BMagic_NueStompJumpChildFade};
@@ -336,7 +338,7 @@ MATCH void BMagic_NueStompJumpStartPlay(void) {
 
 /* func_801EFAFC */
 MATCH static void BMagic_NueStompJumpChildRun(void) {
-    Callback handlers[7];
+    Callback handlers[BMAGIC_BATTLER_MODE_COUNT];
 
     memcpy(handlers, s_BMagicNueStompJumpChildStepHandlers, sizeof(handlers));
     SYS_DISPATCH_BYTE(handlers, SELF(PartyMember)->header.step);
@@ -524,4 +526,4 @@ MATCH static void BMagic_NueStompJumpChildDrawShadow(void) {
 }
 
 /* D_801F04B4 */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_NueStompChildRun, BMagic_NueStompJumpChildRun};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_NueStompChildRun, BMagic_NueStompJumpChildRun};

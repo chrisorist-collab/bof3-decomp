@@ -5,7 +5,7 @@ static void BMagic_ThunderClapStart(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_ThunderClapTask(void) {
-    Callback handlers[2] = {BMagic_ThunderClapStart, Effect_StartOnZeroTick};
+    Callback handlers[BMAGIC_TASK_PAIR_COUNT] = {BMagic_ThunderClapStart, Effect_StartOnZeroTick};
 
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
@@ -253,6 +253,6 @@ MATCH static void BMagic_ThunderClapBoltDrawFlash(void) {
 }
 
 /* D_801EFEE8 */
-Callback g_BMagicEffectModeHandlers[5] = {BMagic_ThunderClapBoltUpdate, BMagic_ThunderClapBoltStart,
-                                          BMagic_ThunderClapBoltRise, BMagic_ThunderClapBoltFade,
-                                          Effect_CountDownByTwoAndEnd};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
+    BMagic_ThunderClapBoltUpdate, BMagic_ThunderClapBoltStart, BMagic_ThunderClapBoltRise, BMagic_ThunderClapBoltFade,
+    Effect_CountDownByTwoAndEnd};

@@ -1,7 +1,9 @@
 /* magic132: one source file; the bytes show no boundary inside this image. */
 #include "magic132_03.h"
 
-static Callback s_BMagicDoomBreathOrbStepHandlers[5];
+#define BMAGIC_DOOM_BREATH_ORB_STEP_COUNT 5
+
+static Callback s_BMagicDoomBreathOrbStepHandlers[BMAGIC_DOOM_BREATH_ORB_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_UpdateTaskSteps.inc.c"
 
@@ -314,9 +316,9 @@ MATCH static void BMagic_DoomBreathOrbDrawGlow(void) {
 }
 
 /* D_801EFD58 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_DoomBreathOrbUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_DoomBreathOrbUpdate};
 
 /* D_801EFD5C */
-static Callback s_BMagicDoomBreathOrbStepHandlers[5] = {BMagic_DoomBreathOrbLaunch, BMagic_DoomBreathOrbFly,
-                                                        BMagic_DoomBreathOrbGrow, BMagic_DoomBreathOrbShrink,
-                                                        BMagic_DoomBreathOrbEnd};
+static Callback s_BMagicDoomBreathOrbStepHandlers[BMAGIC_DOOM_BREATH_ORB_STEP_COUNT] = {
+    BMagic_DoomBreathOrbLaunch, BMagic_DoomBreathOrbFly, BMagic_DoomBreathOrbGrow, BMagic_DoomBreathOrbShrink,
+    BMagic_DoomBreathOrbEnd};

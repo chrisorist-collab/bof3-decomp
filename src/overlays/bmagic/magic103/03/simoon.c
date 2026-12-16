@@ -1,7 +1,9 @@
 /* magic103: one source file; the bytes show no boundary inside this image. */
 #include "magic103_03.h"
 
-static Callback s_BMagicSimoonDomeStepHandlers[3];
+#define BMAGIC_SIMOON_DOME_STEP_COUNT 3
+
+static Callback s_BMagicSimoonDomeStepHandlers[BMAGIC_SIMOON_DOME_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -410,8 +412,9 @@ MATCH static void BMagic_SimoonDrawShadow(void) {
 }
 
 /* D_801F0794 */
-Callback g_BMagicEffectModeHandlers[3] = {BMagic_SimoonDomeUpdate, BMagic_SimoonGlowUpdate, BMagic_SimoonShadowUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_SimoonDomeUpdate, BMagic_SimoonGlowUpdate,
+                                                                 BMagic_SimoonShadowUpdate};
 
 /* D_801F07A0 */
-static Callback s_BMagicSimoonDomeStepHandlers[3] = {BMagic_SimoonDomePlace, BMagic_SimoonDomeGrow,
-                                                     BMagic_SimoonDomeEnd};
+static Callback s_BMagicSimoonDomeStepHandlers[BMAGIC_SIMOON_DOME_STEP_COUNT] = {
+    BMagic_SimoonDomePlace, BMagic_SimoonDomeGrow, BMagic_SimoonDomeEnd};

@@ -1,7 +1,9 @@
 /* magic082: code that recurs in other battle magic overlays. */
 #include "magic082_03.h"
 
-static Callback s_BMagicSteroidsRingStepHandlers[3];
+#define BMAGIC_STEROIDS_RING_STEP_COUNT 3
+
+static Callback s_BMagicSteroidsRingStepHandlers[BMAGIC_STEROIDS_RING_STEP_COUNT];
 
 #include "overlays/bmagic/shared/Effect_BrightenPalette.inc.c"
 
@@ -240,7 +242,7 @@ MATCH void BMagic_SteroidsSpikeBounce(void) {
 }
 
 /* D_801F0D14 */
-Callback        g_BMagicEffectModeHandlers[2]       = {BMagic_SteroidsRingUpdate, BMagic_SteroidsSpikeUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_SteroidsRingUpdate, BMagic_SteroidsSpikeUpdate};
 /* D_801F0D1C */
-static Callback s_BMagicSteroidsRingStepHandlers[3] = {Effect_CountUpAndStep, Effect_StepWhileTickUnderThree,
-                                                       Effect_TickOnTimerZero};
+static Callback s_BMagicSteroidsRingStepHandlers[BMAGIC_STEROIDS_RING_STEP_COUNT] = {
+    Effect_CountUpAndStep, Effect_StepWhileTickUnderThree, Effect_TickOnTimerZero};

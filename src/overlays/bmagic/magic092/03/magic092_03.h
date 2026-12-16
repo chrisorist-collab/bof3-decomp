@@ -3,13 +3,18 @@
 
 /* The bmagic/magic092/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_FIREBLAST_EFFECT_COUNT      48
+#define BMAGIC_FIREBLAST_TARGET_STEP_COUNT 4
 
 /* func_801EF7FC */
 void BMagic_FireblastSlotUpdate(void);
 
 /* D_801F07C0 */
-extern Callback g_BMagicFireblastTargetStepHandlers[];
+extern Callback g_BMagicFireblastTargetStepHandlers[BMAGIC_FIREBLAST_TARGET_STEP_COUNT];
 
 /* The effects of the record table: header.mode picks the handler of s_BMagicFireblastSlotModeHandlers. */
 typedef enum BMagicFireblastSlotMode {
@@ -20,7 +25,7 @@ typedef enum BMagicFireblastSlotMode {
 /* D_801F07D8 */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
 /* D_801F07F8 */
-extern BattleEffect g_BMagicFireblastEffects[];
+extern BattleEffect g_BMagicFireblastEffects[BMAGIC_FIREBLAST_EFFECT_COUNT];
 #define BMAGIC_EFFECT_SLOTS g_BMagicFireblastEffects
 #define BMAGIC_EFFECT_COUNT BATTLE_EFFECT_COUNT
 /* func_801EF580 */

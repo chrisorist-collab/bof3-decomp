@@ -5,21 +5,31 @@
 
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_SWIRL_INNER_COUNT          16
+#define BMAGIC_SWIRL_OUTER_COUNT          16
+#define BMAGIC_SWIRL_START_POINT_COUNT    4
+#define BMAGIC_SWIRL_TEX_OFFSET_ROW_COUNT 9
+#define BMAGIC_SWIRL_TEX_OFFSET_COL_COUNT 16
+#define BMAGIC_MAGIC109_PAD_03_BYTES      6
+#define BMAGIC_MAGIC109_PAD_0C_BYTES      34
+#define BMAGIC_MAGIC109_PAD_32_BYTES      26
+#define BMAGIC_MAGIC109_PAD_58_BYTES      12
+
 /* The task record of this overlay. */
 typedef struct Magic109Task {
     /* 0x00 */ TaskHeader  header;
-    /* 0x03 */ u8          pad_03[6];
+    /* 0x03 */ u8          pad_03[BMAGIC_MAGIC109_PAD_03_BYTES];
     /* 0x09 */ u8          radius;     /* half the side of the swirled square of the screen */
     /* 0x0A */ u8          timer;      /* frames the swirl holds its full size */
     /* 0x0B */ u8          twist_down; /* 1 while the twist falls, 0 while it rises */
-    /* 0x0C */ u8          pad_0C[0x22];
+    /* 0x0C */ u8          pad_0C[BMAGIC_MAGIC109_PAD_0C_BYTES];
     /* 0x2E */ ScreenCoord screen_x; /* the centre of the swirl */
     /* 0x30 */ ScreenCoord screen_y;
-    /* 0x32 */ u8          pad_32[0x1A];
+    /* 0x32 */ u8          pad_32[BMAGIC_MAGIC109_PAD_32_BYTES];
     /* 0x4C */ void*       sprite_section;
     /* 0x50 */ u8*         script;
     /* 0x54 */ s8*         range_54;
-    /* 0x58 */ u8          pad_58[0x0C];
+    /* 0x58 */ u8          pad_58[BMAGIC_MAGIC109_PAD_58_BYTES];
     /* 0x64 */ s32         twist; /* the angle each ring turns by, per step of depth */
 } Magic109Task;
 
@@ -60,7 +70,7 @@ extern BMagicCastStepHandlers g_BMagicOverlayModeHandlers;
 
 /* The screen point the swirl starts from, by g_Battle.scroll_dir. */
 /* D_801EF9D8 */
-extern Offset2 g_BMagicSwirlStartPoints[];
+extern Offset2 g_BMagicSwirlStartPoints[BMAGIC_SWIRL_START_POINT_COUNT];
 
 /* BMagic_SwirlDraw's points: the outer and inner edge of the band being drawn, and the texture offsets of the mesh. */
 /* D_801EF9F8 */

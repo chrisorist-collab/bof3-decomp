@@ -3,6 +3,8 @@
 
 /* The bmagic/magic121/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 8
+
 #include "overlays/bmagic/bmagic.h"
 
 /* The two staged screen points: the target (+0x04) and the start (+0x00). */

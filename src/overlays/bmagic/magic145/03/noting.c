@@ -1,7 +1,9 @@
 /* magic145: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic145_03.h"
 
-static Callback g_BMagicNotingQuadStepHandlers[3];
+#define BMAGIC_NOTING_QUAD_STEP_COUNT 3
+
+static Callback g_BMagicNotingQuadStepHandlers[BMAGIC_NOTING_QUAD_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -84,5 +86,5 @@ MATCH static void Effect_CountDownTimer(void) {
 }
 
 /* D_801EF418 */
-static Callback g_BMagicNotingQuadStepHandlers[3] = {BMagic_NotingQuadPlace, Effect_CountUpTimersByTwoNextStep,
-                                                     Effect_CountDownTimer};
+static Callback g_BMagicNotingQuadStepHandlers[BMAGIC_NOTING_QUAD_STEP_COUNT] = {
+    BMagic_NotingQuadPlace, Effect_CountUpTimersByTwoNextStep, Effect_CountDownTimer};

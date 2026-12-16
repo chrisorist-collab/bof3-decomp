@@ -302,4 +302,5 @@ draw:
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801EFD54 */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_FrostBreathSlotUpdate, BMagic_FrostBreathSlotUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_FrostBreathSlotUpdate,
+                                                                 BMagic_FrostBreathSlotUpdate};

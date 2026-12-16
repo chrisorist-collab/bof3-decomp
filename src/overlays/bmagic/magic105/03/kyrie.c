@@ -2,8 +2,10 @@
 #include "magic105_03.h"
 #include "hooks/viewport.h"
 
+#define BMAGIC_KYRIE_MOTE_STEP_COUNT 2
+
 static void     BMagic_KyrieOrbSetMatrix(void);
-static Callback s_BMagicKyrieMoteStepHandlers[2];
+static Callback s_BMagicKyrieMoteStepHandlers[BMAGIC_KYRIE_MOTE_STEP_COUNT];
 
 static void BMagic_KyrieSlotUpdate(void);
 static void BMagic_KyrieMoteDraw(void);
@@ -343,7 +345,8 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
 }
 
 /* D_801F0078 */
-static Callback s_BMagicKyrieMoteStepHandlers[2] = {BMagic_KyrieMoteStart, BMagic_KyrieMoteDrift};
+static Callback s_BMagicKyrieMoteStepHandlers[BMAGIC_KYRIE_MOTE_STEP_COUNT] = {BMagic_KyrieMoteStart,
+                                                                               BMagic_KyrieMoteDrift};
 
 /* D_801F0080 */
 Size2U8 g_BMagicKyrieSpriteSizes[BMAGIC_KYRIE_SPRITE_SIZE_COUNT] = {

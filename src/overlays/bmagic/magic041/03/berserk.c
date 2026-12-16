@@ -282,4 +282,4 @@ static const BMagicBerserkGlowStepHandlers s_BMagicBerserkGlowStepHandlers = {
 };
 
 /* D_801EFD8C */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_BerserkRingUpdate, BMagic_BerserkGlowUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_BerserkRingUpdate, BMagic_BerserkGlowUpdate};

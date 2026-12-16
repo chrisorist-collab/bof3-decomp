@@ -1,7 +1,10 @@
 /* magic095: one source file; the bytes show no boundary inside this image. */
 #include "magic095_03.h"
 
-static Callback s_BMagicIceblastShardModeHandlers[2];
+#define BMAGIC_ICEBLAST_SHARD_MODE_COUNT 2
+#define BMAGIC_MAGIC095_MODE_COUNT       5
+
+static Callback s_BMagicIceblastShardModeHandlers[BMAGIC_ICEBLAST_SHARD_MODE_COUNT];
 
 static void BMagic_IceblastDrawDisc(void);
 static void BMagic_IceblastDrawSpires(void);
@@ -10,7 +13,7 @@ static void BMagic_IceblastIceShardDraw(void);
 
 /* func_801EEC18 */
 MATCH static void BMagic_IceblastTask(void) {
-    Callback handlers[5];
+    Callback handlers[BMAGIC_MAGIC095_MODE_COUNT];
 
     memcpy(handlers, g_BMagicIceblastModeHandlers, sizeof(handlers));
     Effect_SetActorMatrix();
@@ -446,7 +449,8 @@ MATCH static void BMagic_IceblastIceShardDraw(void) {
 }
 
 /* D_801F0654 */
-static Callback s_BMagicIceblastShardModeHandlers[2] = {BMagic_IceblastShardWait, BMagic_IceblastIceShardRun};
+static Callback s_BMagicIceblastShardModeHandlers[BMAGIC_ICEBLAST_SHARD_MODE_COUNT] = {BMagic_IceblastShardWait,
+                                                                                       BMagic_IceblastIceShardRun};
 
 /* D_801F065C */
-s8 g_BMagicIceblastVertexJitter[60] = {0};
+s8 g_BMagicIceblastVertexJitter[BMAGIC_ICEBLAST_VERTEX_JITTER_COUNT] = {0};

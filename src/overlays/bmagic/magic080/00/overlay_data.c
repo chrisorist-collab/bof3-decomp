@@ -1,7 +1,7 @@
 #include "magic080_00.h"
 
 /* D_801EF124 */
-Vec2U16 g_BMagicRecallCellUVs[6] ALIGNED(4) = {
+Vec2U16 g_BMagicRecallCellUVs[BMAGIC_RECALL_CELL_U_V_COUNT] ALIGNED(4) = {
     {36,  72 },
     {168, 12 },
     {84,  84 },
@@ -10,7 +10,7 @@ Vec2U16 g_BMagicRecallCellUVs[6] ALIGNED(4) = {
     {72,  84 }
 };
 /* D_801EF13C */
-Vec2U16 g_BMagicRecallGlyphUVs[7] ALIGNED(4) = {
+Vec2U16 g_BMagicRecallGlyphUVs[BMAGIC_RECALL_GLYPH_U_V_COUNT] ALIGNED(4) = {
     {144, 48},
     {120, 84},
     {156, 72},

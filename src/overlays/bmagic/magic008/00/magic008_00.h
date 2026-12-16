@@ -3,7 +3,11 @@
 
 /* The bmagic/magic008/00 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 6
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_SKILL_STRIKE_DASH_OFFSET_COUNT   3
 
 /* header.mode of the strike effect: g_BMagicEffectModeHandlers runs BMagic_SkillStrikeEffectUpdate. */
 #define BMAGIC_SKILL_STRIKE_EFFECT_STRIKE       2
@@ -12,8 +16,10 @@
 #define BMAGIC_SKILL_STRIKE_FOLLOW_UP_NONE      0xFF
 #define BMAGIC_SKILL_STRIKE_FOLLOW_UP_MIND_FLAY 7
 
+#define BMAGIC_STAT_CHANGE_COUNT                4
+
 /* D_800B6BF0 */
-extern u8 g_BattleStatChangeStats[];
+extern u8 g_BattleStatChangeStats[BMAGIC_STAT_CHANGE_COUNT];
 
 typedef StepHandlers4 BMagicSkillStrikeStepHandlers;
 
@@ -66,7 +72,7 @@ extern BMagicSkillStrikeTwoBlowsStepHandlers   g_BMagicSkillStrikeTwoBlowsStepHa
 /* D_801EECC8 */
 extern BMagicSkillStrikeThreeBlowsStepHandlers g_BMagicSkillStrikeComboStepHandlers;
 /* D_801F1C04 */
-extern Offset2                                 g_BMagicSkillStrikeDashOffsets[3];
+extern Offset2                                 g_BMagicSkillStrikeDashOffsets[BMAGIC_SKILL_STRIKE_DASH_OFFSET_COUNT];
 /* func_800AED5C */
 u8                                             Battle_TryStatChange(s32 stat_index, u32 battler_index);
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */

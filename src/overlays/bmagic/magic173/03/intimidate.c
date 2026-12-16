@@ -1,8 +1,11 @@
 /* magic173: one source file; the bytes show no boundary inside this image. */
 #include "magic173_03.h"
 
-static Callback s_BMagicIntimidateStreakStepHandlers[4];
-static Callback s_BMagicIntimidateImpactStepHandlers[4];
+#define BMAGIC_INTIMIDATE_STREAK_STEP_COUNT 4
+#define BMAGIC_INTIMIDATE_IMPACT_STEP_COUNT 4
+
+static Callback s_BMagicIntimidateStreakStepHandlers[BMAGIC_INTIMIDATE_STREAK_STEP_COUNT];
+static Callback s_BMagicIntimidateImpactStepHandlers[BMAGIC_INTIMIDATE_IMPACT_STEP_COUNT];
 
 static void BMagic_IntimidateInit(void);
 static void BMagic_IntimidateDrawStreakNarrow(void);
@@ -14,7 +17,7 @@ static void BMagic_IntimidateDrawImpactBurst(void);
 /* BMagic_IntimidateUpdate */
 /* func_801EEC04 */
 MATCH static void BMagic_IntimidateUpdate(void) {
-    Callback handlers[2] = {BMagic_IntimidateInit, Effect_MarkDamagedOnZeroTick};
+    Callback handlers[BMAGIC_TASK_PAIR_COUNT] = {BMagic_IntimidateInit, Effect_MarkDamagedOnZeroTick};
 
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
@@ -460,11 +463,11 @@ MATCH static void BMagic_IntimidateDrawImpactBurst(void) {
 }
 
 /* D_801F0990 */
-static Callback s_BMagicIntimidateStreakStepHandlers[4] = {BMagic_IntimidateStreakPlace, BMagic_IntimidateStreakFly,
-                                                           BMagic_IntimidateStreakSlide, Effect_EndTrail};
+static Callback s_BMagicIntimidateStreakStepHandlers[BMAGIC_INTIMIDATE_STREAK_STEP_COUNT] = {
+    BMagic_IntimidateStreakPlace, BMagic_IntimidateStreakFly, BMagic_IntimidateStreakSlide, Effect_EndTrail};
 /* D_801F09A0 */
-static Callback s_BMagicIntimidateImpactStepHandlers[4] = {BMagic_IntimidateImpactPlace, BMagic_IntimidateImpactRise,
-                                                           BMagic_IntimidateImpactPlay, Effect_TickOnTimerZero};
+static Callback s_BMagicIntimidateImpactStepHandlers[BMAGIC_INTIMIDATE_IMPACT_STEP_COUNT] = {
+    BMagic_IntimidateImpactPlace, BMagic_IntimidateImpactRise, BMagic_IntimidateImpactPlay, Effect_TickOnTimerZero};
 
 /* D_801F09B0 */
-BMagicTrailPoint BMagic_Trail[2][32] = {0};
+BMagicTrailPoint BMagic_Trail[BMAGIC_TRAIL_ROW_COUNT][BMAGIC_TRAIL_COL_COUNT] = {0};

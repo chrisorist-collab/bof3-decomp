@@ -3,13 +3,20 @@
 
 /* The bmagic/magic053/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_LAVABURST_CHILD_STEP_COUNT 5
+#define BMAGIC_LAVABURST_EFFECT_COUNT     32
+#define BMAGIC_LAVABURST_SLOT_DELAY_COUNT 8
+#define BMAGIC_LAVABURST_SPARK_STEP_COUNT 3
+
 FAKE_ALIAS_DECL(u16 D_1F80000A);
-extern Callback     g_BMagicLavaburstSparkStepHandlers[];
-extern u8           g_BMagicLavaburstSlotDelays[];
+extern Callback     g_BMagicLavaburstSparkStepHandlers[BMAGIC_LAVABURST_SPARK_STEP_COUNT];
+extern u8           g_BMagicLavaburstSlotDelays[BMAGIC_LAVABURST_SLOT_DELAY_COUNT];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect g_BMagicLavaburstEffects[];
+extern BattleEffect g_BMagicLavaburstEffects[BMAGIC_LAVABURST_EFFECT_COUNT];
 #define BMAGIC_EFFECT_SLOTS g_BMagicLavaburstEffects
 #define BMAGIC_EFFECT_COUNT 32
 /* func_801EFD50 */
@@ -18,7 +25,7 @@ void BMagic_LavaburstSlotUpdate(void);
 void BMagic_LavaburstRecordDraw(void);
 
 /* D_801F0554 */
-extern Callback g_BMagicLavaburstChildStepHandlers[];
+extern Callback g_BMagicLavaburstChildStepHandlers[BMAGIC_LAVABURST_CHILD_STEP_COUNT];
 
 void Effect_RequestTargetOnTimerZero(void);
 void BMagic_LavaburstChildEnd(void);

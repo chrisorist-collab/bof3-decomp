@@ -3,12 +3,17 @@
 
 /* The bmagic/magic021/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 2
+
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_BONEBREAK_EFFECT_COUNT 64
+#define BMAGIC_BONEBREAK_MOTE_COUNT   3
+
 /* D_801EFE08 */
-extern Callback     g_BMagicBonebreakMoteHandlers[];
+extern Callback     g_BMagicBonebreakMoteHandlers[BMAGIC_BONEBREAK_MOTE_COUNT];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect g_BMagicBonebreakEffects[];
+extern BattleEffect g_BMagicBonebreakEffects[BMAGIC_BONEBREAK_EFFECT_COUNT];
 #define BMAGIC_EFFECT_SLOTS g_BMagicBonebreakEffects
 #define BMAGIC_EFFECT_COUNT 64
 

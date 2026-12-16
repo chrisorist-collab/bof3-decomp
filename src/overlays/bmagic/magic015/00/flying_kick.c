@@ -379,7 +379,7 @@ static void BMagic_DrawShadow(void);
 
 /* func_801F0334 */
 MATCH void BMagic_ChargeImageUpdate(void) {
-    Callback handlers[7];
+    Callback handlers[BMAGIC_BATTLER_MODE_COUNT];
 
     memcpy(handlers, g_BMagicChargeImageStepHandlers, sizeof(handlers));
     SYS_DISPATCH_BYTE(handlers, SELF(PartyMember)->header.step);
@@ -570,7 +570,7 @@ MATCH void BMagic_ChargeImageFade(void) {
 
 /* func_801F0C30 */
 MATCH void BMagic_FlyingKickImageUpdate(void) {
-    Callback handlers[7];
+    Callback handlers[BMAGIC_BATTLER_MODE_COUNT];
 
     memcpy(handlers, g_BMagicFlyingKickImageStepHandlers, sizeof(handlers));
     SYS_DISPATCH_BYTE(handlers, SELF(PartyMember)->header.step);

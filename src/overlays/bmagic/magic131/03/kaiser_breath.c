@@ -2,9 +2,14 @@
 #include "magic131_03.h"
 #include "menu/save_data.h"
 
-static const Callback s_BMagicKaiserBreathModeHandlers[8];
-static Callback       s_BMagicKaiserBreathDragonStepHandlers[8];
-static Callback       s_BMagicKaiserBreathFlashStepHandlers[5];
+#define BMAGIC_KAISER_BREATH_MODE_COUNT        8
+#define BMAGIC_KAISER_BREATH_DRAGON_STEP_COUNT 8
+#define BMAGIC_KAISER_BREATH_FLASH_STEP_COUNT  5
+#define BMAGIC_MAGIC131_MODE_COUNT             8
+
+static const Callback s_BMagicKaiserBreathModeHandlers[BMAGIC_KAISER_BREATH_MODE_COUNT];
+static Callback       s_BMagicKaiserBreathDragonStepHandlers[BMAGIC_KAISER_BREATH_DRAGON_STEP_COUNT];
+static Callback       s_BMagicKaiserBreathFlashStepHandlers[BMAGIC_KAISER_BREATH_FLASH_STEP_COUNT];
 static Callback       s_BMagicKaiserBreathRingsStepHandlers[BMAGIC_KAISER_BREATH_RINGS_STEP_COUNT];
 
 static void BMagic_KaiserBreathUpdateParticle(void);
@@ -19,7 +24,7 @@ static void BMagic_KaiserBreathFreeParticle(void);
 
 /* func_801EEC24 */
 MATCH static void BMagic_KaiserBreathUpdate(void) {
-    Callback     handlers[8];
+    Callback     handlers[BMAGIC_MAGIC131_MODE_COUNT];
     PartyMember* saved_battler;
     s32          tpage;
     u8           i;
@@ -920,7 +925,7 @@ MATCH static void BMagic_KaiserBreathFreeParticle(void) {
 /* func_801F1B14 */
 MATCH static void BMagic_KaiserBreathProjectParticle(void) {
     BMagicEffect* work;
-    s16           vec[4];
+    s16           vec[QUAD_VERTEX_COUNT];
     TILE_1*       prim;
 
     work   = g_BMagicKaiserBreathParticle;
@@ -935,26 +940,27 @@ MATCH static void BMagic_KaiserBreathProjectParticle(void) {
 }
 
 /* D_801EEC04 */
-static const Callback s_BMagicKaiserBreathModeHandlers[8] = {
+static const Callback s_BMagicKaiserBreathModeHandlers[BMAGIC_KAISER_BREATH_MODE_COUNT] = {
     BMagic_KaiserBreathInit,          BMagic_KaiserBreathLoadDragon,
     BMagic_KaiserBreathStartDragon,   BMagic_KaiserBreathWaitDragon,
     BMagic_KaiserBreathLoadCharacter, BMagic_KaiserBreathLoadCharacterForm,
     BMagic_KaiserBreathShowParty,     Effect_StartOnZeroTick};
 
 /* D_801F1BC4 */
-Callback g_BMagicEffectModeHandlers[4] = {BMagic_KaiserBreathUpdateDragon, BMagic_KaiserBreathUpdateFlash,
-                                          BMagic_KaiserBreathRunRings, BMagic_KaiserBreathRunBeam};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
+    BMagic_KaiserBreathUpdateDragon, BMagic_KaiserBreathUpdateFlash, BMagic_KaiserBreathRunRings,
+    BMagic_KaiserBreathRunBeam};
 
 /* D_801F1BD4 */
-static Callback s_BMagicKaiserBreathDragonStepHandlers[8] = {
+static Callback s_BMagicKaiserBreathDragonStepHandlers[BMAGIC_KAISER_BREATH_DRAGON_STEP_COUNT] = {
     BMagic_KaiserBreathDragonStart, BMagic_KaiserBreathDragonFlyIn,   BMagic_KaiserBreathDragonSettle,
     BMagic_KaiserBreathDragonHover, BMagic_KaiserBreathDragonBreathe, BMagic_KaiserBreathDragonBreatheEnd,
     BMagic_KaiserBreathDragonLeave, BMagic_KaiserBreathDragonEnd};
 
 /* D_801F1BF4 */
-static Callback s_BMagicKaiserBreathFlashStepHandlers[5] = {Effect_ClearTimerNextStep, Effect_CountUpByTwoAndStep,
-                                                            BMagic_KaiserBreathFlashHold, Effect_CountDownAndStep,
-                                                            Effect_TickOnTimerZero};
+static Callback s_BMagicKaiserBreathFlashStepHandlers[BMAGIC_KAISER_BREATH_FLASH_STEP_COUNT] = {
+    Effect_ClearTimerNextStep, Effect_CountUpByTwoAndStep, BMagic_KaiserBreathFlashHold, Effect_CountDownAndStep,
+    Effect_TickOnTimerZero};
 
 /* D_801F1C08 */
 static Callback s_BMagicKaiserBreathRingsStepHandlers[BMAGIC_KAISER_BREATH_RINGS_STEP_COUNT] = {

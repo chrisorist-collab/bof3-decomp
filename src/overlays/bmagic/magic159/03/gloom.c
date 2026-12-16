@@ -1,13 +1,15 @@
 /* magic159: one source file; the bytes show no boundary inside this image. */
 #include "magic159_03.h"
 
-static Callback s_BMagicGloomFlareStepHandlers[4];
+#define BMAGIC_GLOOM_FLARE_STEP_COUNT 4
+
+static Callback s_BMagicGloomFlareStepHandlers[BMAGIC_GLOOM_FLARE_STEP_COUNT];
 
 static void BMagic_GloomInit(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_GloomUpdate(void) {
-    Callback handlers[2] = {BMagic_GloomInit, Effect_MarkDamagedOnZeroTick};
+    Callback handlers[BMAGIC_TASK_PAIR_COUNT] = {BMagic_GloomInit, Effect_MarkDamagedOnZeroTick};
 
     SYS_DISPATCH_TASK(handlers, mode, g_Self);
 }
@@ -151,8 +153,8 @@ MATCH static void BMagic_GloomDrawFlare(void) {
 }
 
 /* D_801EF420 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_GloomFlareUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_GloomFlareUpdate};
 
 /* D_801EF424 */
-static Callback s_BMagicGloomFlareStepHandlers[4] = {BMagic_GloomFlareWait, BMagic_GloomFlareGrow,
-                                                     BMagic_GloomFlareHold, BMagic_GloomFlareEnd};
+static Callback s_BMagicGloomFlareStepHandlers[BMAGIC_GLOOM_FLARE_STEP_COUNT] = {
+    BMagic_GloomFlareWait, BMagic_GloomFlareGrow, BMagic_GloomFlareHold, BMagic_GloomFlareEnd};

@@ -69,7 +69,7 @@ MATCH static void BMagic_UtmostAttackDrawStreak(BMagicStreakSegment* segment) {
     POLY_G4* prim;
     /* FAKE: retail reserves 8 bytes below point[] that no statement uses; pure C 60 of 79 instructions. */
     FAKE_STACK_PADS(u8, 8);
-    s32 point[3];
+    s32 point[VEC3_AXIS_COUNT];
 
     prim = GFX_CURSOR(POLY_G4);
     SetPolyG4(prim);

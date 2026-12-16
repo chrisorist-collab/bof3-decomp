@@ -1,11 +1,14 @@
 /* magic219: one source file; the bytes show no boundary inside this image. */
 #include "magic219_03.h"
 
+#define BMAGIC_MAGMA_BREATH_DELAY_COUNT       24
+#define BMAGIC_MAGMA_BREATH_RECORD_STEP_COUNT 4
+
 typedef StepHandlers4 BMagicMagmaBreathStepHandlers;
 
 static const BMagicMagmaBreathStepHandlers s_BMagicMagmaBreathStepHandlers;
-static u8                                  s_BMagicMagmaBreathDelays[24];
-static Callback                            s_BMagicMagmaBreathRecordStepHandlers[4];
+static u8                                  s_BMagicMagmaBreathDelays[BMAGIC_MAGMA_BREATH_DELAY_COUNT];
+static Callback                            s_BMagicMagmaBreathRecordStepHandlers[BMAGIC_MAGMA_BREATH_RECORD_STEP_COUNT];
 
 static void BMagic_DispatchEffectMode(void);
 static void Effect_SetActiveActorMatrix(void);
@@ -268,12 +271,14 @@ static const BMagicMagmaBreathStepHandlers s_BMagicMagmaBreathStepHandlers = {
 };
 
 /* D_801EF9E8 */
-static u8 s_BMagicMagmaBreathDelays[24] = {0x00, 0x08, 0x04, 0x00, 0x08, 0x04, 0x08, 0x04, 0x10, 0x0C, 0x10, 0x10,
-                                           0x0C, 0x0C, 0x10, 0x0C, 0x14, 0x18, 0x14, 0x18, 0x14, 0x18, 0x14, 0x18};
+static u8 s_BMagicMagmaBreathDelays[BMAGIC_MAGMA_BREATH_DELAY_COUNT] = {0x00, 0x08, 0x04, 0x00, 0x08, 0x04, 0x08, 0x04,
+                                                                        0x10, 0x0C, 0x10, 0x10, 0x0C, 0x0C, 0x10, 0x0C,
+                                                                        0x14, 0x18, 0x14, 0x18, 0x14, 0x18, 0x14, 0x18};
 
 /* D_801EFA00 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_MagmaBreathRecordRun};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_MagmaBreathRecordRun};
 
 /* D_801EFA04 */
-static Callback s_BMagicMagmaBreathRecordStepHandlers[4] = {BMagic_MagmaBreathRecordLaunch, BMagic_MagmaBreathRecordFly,
-                                                            BMagic_MagmaBreathRecordLand, BMagic_MagmaBreathFlareFade};
+static Callback s_BMagicMagmaBreathRecordStepHandlers[BMAGIC_MAGMA_BREATH_RECORD_STEP_COUNT] = {
+    BMagic_MagmaBreathRecordLaunch, BMagic_MagmaBreathRecordFly, BMagic_MagmaBreathRecordLand,
+    BMagic_MagmaBreathFlareFade};

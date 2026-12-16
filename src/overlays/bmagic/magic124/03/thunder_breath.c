@@ -1,10 +1,12 @@
 /* magic124: one source file; the bytes show no boundary inside this image. */
 #include "magic124_03.h"
 
+#define BMAGIC_THUNDER_BREATH_SPARK_STEP_COUNT 3
+
 typedef StepHandlers4 BMagicThunderBreathStepHandlers;
 
 static const BMagicThunderBreathStepHandlers s_BMagicThunderBreathStepHandlers;
-static Callback                              s_BMagicThunderBreathSparkStepHandlers[3];
+static Callback s_BMagicThunderBreathSparkStepHandlers[BMAGIC_THUNDER_BREATH_SPARK_STEP_COUNT];
 
 static void BMagic_DispatchEffectMode(void);
 static void BMagic_ThunderBreathDrawOrb(void);
@@ -466,12 +468,12 @@ static const BMagicThunderBreathStepHandlers s_BMagicThunderBreathStepHandlers =
 };
 
 /* D_801F08DC */
-Callback        g_BMagicEffectModeHandlers[6] = {BMagic_ThunderBreathBoltTask, BMagic_ThunderBreathSparkUpdate,
-                                                 BMagic_ThunderBreathBoltAim,  BMagic_ThunderBreathBoltGrow,
-                                                 BMagic_ThunderBreathBoltHold, BMagic_ThunderBreathBoltEnd};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
+    BMagic_ThunderBreathBoltTask, BMagic_ThunderBreathSparkUpdate, BMagic_ThunderBreathBoltAim,
+    BMagic_ThunderBreathBoltGrow, BMagic_ThunderBreathBoltHold,    BMagic_ThunderBreathBoltEnd};
 /* D_801F08F4 */
-static Callback s_BMagicThunderBreathSparkStepHandlers[3] = {
+static Callback s_BMagicThunderBreathSparkStepHandlers[BMAGIC_THUNDER_BREATH_SPARK_STEP_COUNT] = {
     BMagic_ThunderBreathSparkStart, BMagic_ThunderBreathSparkGrow, BMagic_ThunderBreathSparkFade};
 
 /* D_801F0900 */
-BattleEffect g_BMagicThunderBreathEffects[64] = {0};
+BattleEffect g_BMagicThunderBreathEffects[BMAGIC_THUNDER_BREATH_EFFECT_COUNT] = {0};

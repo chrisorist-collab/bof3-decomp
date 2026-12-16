@@ -1,7 +1,9 @@
 /* magic066: one source file; the bytes show no boundary inside this image. */
 #include "magic066_03.h"
 
-static Callback s_BMagicTsunamiWaveStepHandlers[5];
+#define BMAGIC_TSUNAMI_WAVE_STEP_COUNT 5
+
+static Callback s_BMagicTsunamiWaveStepHandlers[BMAGIC_TSUNAMI_WAVE_STEP_COUNT];
 
 #include "overlays/bmagic/shared/BMagic_DispatchMode.inc.c"
 
@@ -393,8 +395,8 @@ MATCH static void BMagic_TsunamiRingSetMatrix(void) {
 }
 
 /* D_801F0064 */
-Callback        g_BMagicEffectModeHandlers[2]      = {BMagic_TsunamiWaveUpdate, BMagic_TsunamiRingsUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_TsunamiWaveUpdate, BMagic_TsunamiRingsUpdate};
 /* D_801F006C */
-static Callback s_BMagicTsunamiWaveStepHandlers[5] = {BMagic_TsunamiWaveStart, BMagic_TsunamiWaveRise,
-                                                      BMagic_TsunamiWaveGrow, BMagic_TsunamiWaveShrink,
-                                                      BMagic_TsunamiWaveEnd};
+static Callback s_BMagicTsunamiWaveStepHandlers[BMAGIC_TSUNAMI_WAVE_STEP_COUNT] = {
+    BMagic_TsunamiWaveStart, BMagic_TsunamiWaveRise, BMagic_TsunamiWaveGrow, BMagic_TsunamiWaveShrink,
+    BMagic_TsunamiWaveEnd};

@@ -302,7 +302,8 @@ static const BMagicRottenBreathStepHandlers s_BMagicRottenBreathMoteStepHandlers
 };
 
 /* D_801EFA84 */
-Callback g_BMagicEffectModeHandlers[2] = {BMagic_RottenBreathCloudUpdate, BMagic_RottenBreathAimRun};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_RottenBreathCloudUpdate,
+                                                                 BMagic_RottenBreathAimRun};
 
 /* D_801EFA8C */
-BattleEffect g_BMagicRottenBreathEffects[48] = {0};
+BattleEffect g_BMagicRottenBreathEffects[BMAGIC_ROTTEN_BREATH_EFFECT_COUNT] = {0};

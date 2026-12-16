@@ -1,10 +1,13 @@
 /* magic013: one source file; the bytes show no boundary inside this image. */
 #include "magic013_03.h"
 
+#define BMAGIC_SNAP_WAVE_STEP_COUNT 5
+#define BMAGIC_SNAP_SLOT_MODE_COUNT 1
+
 typedef StepHandlers4 BMagicSnapStepHandlers;
 
 static const BMagicSnapStepHandlers s_BMagicSnapStepHandlers;
-static Callback                     s_BMagicSnapWaveStepHandlers[5];
+static Callback                     s_BMagicSnapWaveStepHandlers[BMAGIC_SNAP_WAVE_STEP_COUNT];
 
 static void BMagic_SnapSlotUpdate(void);
 /* func_801EF4F0 */
@@ -278,7 +281,7 @@ MATCH static void BMagic_SnapWaveDrawRingB(void) {
     MAGIC013_DRAW_WAVE_BAND(80);
 }
 
-static Callback s_BMagicSnapSlotModeHandlers[1];
+static Callback s_BMagicSnapSlotModeHandlers[BMAGIC_SNAP_SLOT_MODE_COUNT];
 
 /* func_801EFDB4 */
 MATCH static void BMagic_SnapSlotUpdate(void) {
@@ -382,14 +385,15 @@ static const BMagicSnapStepHandlers s_BMagicSnapStepHandlers = {
 };
 
 /* D_801F03BC */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_SnapWaveUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_SnapWaveUpdate};
 
 /* D_801F03C0 */
-static Callback s_BMagicSnapWaveStepHandlers[5] = {BMagic_SnapWaveStart, Effect_CountUpWorkByteAndStep,
-                                                   BMagic_SnapWaveBurst, BMagic_SnapWaveSwing, BMagic_SnapWaveEnd};
+static Callback s_BMagicSnapWaveStepHandlers[BMAGIC_SNAP_WAVE_STEP_COUNT] = {
+    BMagic_SnapWaveStart, Effect_CountUpWorkByteAndStep, BMagic_SnapWaveBurst, BMagic_SnapWaveSwing,
+    BMagic_SnapWaveEnd};
 
 /* D_801F03D4 */
-u8 g_BMagicSnapWaveAngles[4] = {16, 8, 0, 24};
+u8 g_BMagicSnapWaveAngles[BMAGIC_SNAP_WAVE_ANGLE_COUNT] = {16, 8, 0, 24};
 
 /* D_801F03D8 */
-static Callback s_BMagicSnapSlotModeHandlers[1] = {BMagic_SnapSparkUpdate};
+static Callback s_BMagicSnapSlotModeHandlers[BMAGIC_SNAP_SLOT_MODE_COUNT] = {BMagic_SnapSparkUpdate};

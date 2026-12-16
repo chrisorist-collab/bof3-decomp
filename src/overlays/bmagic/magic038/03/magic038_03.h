@@ -3,12 +3,15 @@
 
 /* The bmagic/magic038/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_WAR_SHOUT_MODE_COUNT 2
+#define BMAGIC_EFFECT_MODE_COUNT    BMAGIC_WAR_SHOUT_MODE_COUNT
+
 #include "overlays/bmagic/bmagic.h"
 
-#define BMAGIC_WAR_SHOUT_MODE_COUNT 2
+#define BMAGIC_WAR_SHOUT_MOTE_SCRIPT_COUNT 16
 
 /* The script each piece of the effect runs, indexed by its ticker (param 0x0B). */
-extern u8 g_BMagicWarShoutMoteScripts[];
+extern u8 g_BMagicWarShoutMoteScripts[BMAGIC_WAR_SHOUT_MOTE_SCRIPT_COUNT];
 
 void BMagic_WarShoutMoteUpdate(void);
 void BMagic_WarShoutSlotUpdate(void);

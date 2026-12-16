@@ -1,6 +1,8 @@
 /* magic083: code that recurs in other battle magic overlays. */
 #include "magic083_03.h"
 
+#define BMAGIC_MAGIC083_DEPTH_COUNT 16
+
 /* func_801EF844 */
 MATCH void BMagic_ShieldDrawDisc(void) {
     POLY_G3* poly;
@@ -174,7 +176,7 @@ MATCH void BMagic_ShieldGemOrbit(void) {
 MATCH static void BMagic_ShieldDrawGem(void) {
     POLY_G3* prim;
     u8*      start;
-    s32      depths[16];
+    s32      depths[BMAGIC_MAGIC083_DEPTH_COUNT];
     s32      depth;
     s32      flag;
     s32      tpage;

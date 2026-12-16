@@ -1,7 +1,7 @@
 #include "magic063_03.h"
 
 /* D_801F0400 */
-Callback g_BMagicEffectModeHandlers[1] ALIGNED(4) = {(Callback)BMagic_SuddenDeathTargetRun};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_SuddenDeathTargetRun};
 /* D_801F0404 */
 Callback g_BMagicSuddenDeathSlotModeHandlers[BMAGIC_SUDDEN_DEATH_SLOT_MODE_COUNT] ALIGNED(4) = {
     (Callback)BMagic_SuddenDeathBurstUpdate, (Callback)BMagic_SuddenDeathOrbitUpdate};

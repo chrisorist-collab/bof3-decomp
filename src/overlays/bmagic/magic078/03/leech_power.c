@@ -1,6 +1,9 @@
 /* magic078: one source file; the bytes show no boundary inside this image. */
 #include "magic078_03.h"
 
+#define BMAGIC_MAGIC078_VALUE_COUNT      16
+#define BMAGIC_MAGIC078_LINE_VALUE_COUNT 12
+
 static void BMagic_LeechPowerStart(void);
 /* func_801EFEB8 */
 static void BMagic_LeechPowerMatrix(void);
@@ -9,7 +12,7 @@ static void BMagic_LeechPowerOrbDrawRings(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_LeechPowerTask(void) {
-    Callback handlers[2] = {BMagic_LeechPowerStart, Effect_PlayOnIdleTick};
+    Callback handlers[BMAGIC_TASK_PAIR_COUNT] = {BMagic_LeechPowerStart, Effect_PlayOnIdleTick};
     s32      tpage;
 
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
@@ -172,8 +175,8 @@ MATCH static void BMagic_LeechPowerShellDraw(void) {
     s32      ring;
     u8*      base;
     u8*      line_base;
-    s32      values[16];
-    s32      line_values[12];
+    s32      values[BMAGIC_MAGIC078_VALUE_COUNT];
+    s32      line_values[BMAGIC_MAGIC078_LINE_VALUE_COUNT];
     s32      depth;
     s32      flag;
     LINE_F4* line;
@@ -501,7 +504,7 @@ MATCH static void BMagic_LeechPowerOrbDrawRings(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* D_801F0878 */
-Callback g_BMagicEffectModeHandlers[9] = {
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
     BMagic_LeechPowerShellTask,    BMagic_LeechPowerOrbTask,  BMagic_LeechPowerShellGrow,
     Effect_CountDownAndStep,       BMagic_LeechPowerShellAim, BMagic_LeechPowerSignal,
     BMagic_LeechPowerShellWaitOrb, BMagic_LeechPowerRamp,     BMagic_LeechPowerShellEnd};

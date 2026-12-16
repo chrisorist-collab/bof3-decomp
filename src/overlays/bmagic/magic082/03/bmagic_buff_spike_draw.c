@@ -1,6 +1,8 @@
 /* magic082: code that recurs in other battle magic overlays. */
 #include "magic082_03.h"
 
+#define BMAGIC_MAGIC082_VALUE_COUNT 16
+
 /* Draw the magic082 shell as two fans of four flat triangles. */
 /* func_801F03E0 */
 MATCH void BMagic_BuffSpikeDraw(void) {
@@ -8,7 +10,7 @@ MATCH void BMagic_BuffSpikeDraw(void) {
     u8*      base;
     s32      depth;
     s32      flag;
-    s32      values[16];
+    s32      values[BMAGIC_MAGIC082_VALUE_COUNT];
     s32      i;
     s32      tpage;
     s32      x;

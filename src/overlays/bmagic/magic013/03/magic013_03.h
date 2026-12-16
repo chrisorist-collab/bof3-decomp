@@ -3,13 +3,19 @@
 
 /* The bmagic/magic013/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_SNAP_EFFECT_COUNT     64
+#define BMAGIC_SNAP_SPARK_STEP_COUNT 2
+#define BMAGIC_SNAP_WAVE_ANGLE_COUNT 4
+
 /* D_801F03C0 */
-extern u8           g_BMagicSnapWaveAngles[];
-extern Callback     g_BMagicSnapSparkStepHandlers[];
+extern u8           g_BMagicSnapWaveAngles[BMAGIC_SNAP_WAVE_ANGLE_COUNT];
+extern Callback     g_BMagicSnapSparkStepHandlers[BMAGIC_SNAP_SPARK_STEP_COUNT];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect g_BMagicSnapEffects[];
+extern BattleEffect g_BMagicSnapEffects[BMAGIC_SNAP_EFFECT_COUNT];
 #define BMAGIC_EFFECT_SLOTS g_BMagicSnapEffects
 #define BMAGIC_EFFECT_COUNT 64
 /* func_800AED5C */

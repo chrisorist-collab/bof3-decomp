@@ -1,8 +1,11 @@
 /* magic213: one source file; the bytes show no boundary inside this image. */
 #include "magic213_03.h"
 
-static Callback g_BMagicNotingTargetStepHandlers[4];
-static Callback s_BMagicNotingSparkleStepHandlers[3];
+#define BMAGIC_NOTING_TARGET_STEP_COUNT  4
+#define BMAGIC_NOTING_SPARKLE_STEP_COUNT 3
+
+static Callback g_BMagicNotingTargetStepHandlers[BMAGIC_NOTING_TARGET_STEP_COUNT];
+static Callback s_BMagicNotingSparkleStepHandlers[BMAGIC_NOTING_SPARKLE_STEP_COUNT];
 
 static void BMagic_NotingStart(void);
 static void BMagic_NotingSparkleUpdate(void);
@@ -193,14 +196,14 @@ MATCH static void BMagic_NotingSparkleEnd(void) {
 #include "overlays/bmagic/shared/Actor_Clear.inc.c"
 
 /* D_801EF8A0 */
-Callback g_BMagicEffectModeHandlers[1] = {BMagic_NotingTargetUpdate};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_NotingTargetUpdate};
 
 /* D_801EF8A4 */
-static Callback g_BMagicNotingTargetStepHandlers[4]  = {BMagic_NotingTargetStart, BMagic_NotingTargetFadeUp,
-                                                        BMagic_NotingTargetFadeDown, Effect_TickOnZeroTick};
+static Callback g_BMagicNotingTargetStepHandlers[BMAGIC_NOTING_TARGET_STEP_COUNT] = {
+    BMagic_NotingTargetStart, BMagic_NotingTargetFadeUp, BMagic_NotingTargetFadeDown, Effect_TickOnZeroTick};
 /* D_801EF8B4 */
-static Callback s_BMagicNotingSparkleStepHandlers[3] = {BMagic_NotingSparkleDraw, BMagic_NotingSparklePlace,
-                                                        BMagic_NotingSparkleEnd};
+static Callback s_BMagicNotingSparkleStepHandlers[BMAGIC_NOTING_SPARKLE_STEP_COUNT] = {
+    BMagic_NotingSparkleDraw, BMagic_NotingSparklePlace, BMagic_NotingSparkleEnd};
 
 /* D_801EF8C0 */
-BattleEffect g_BMagicNotingEffects[64] = {0};
+BattleEffect g_BMagicNotingEffects[BMAGIC_NOTING_EFFECT_COUNT] = {0};

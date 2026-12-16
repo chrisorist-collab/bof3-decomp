@@ -1,7 +1,9 @@
 /* magic083: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic083_03.h"
 
-static Callback s_BMagicShieldBattlerStepHandlers[5];
+#define BMAGIC_SHIELD_BATTLER_STEP_COUNT 5
+
+static Callback s_BMagicShieldBattlerStepHandlers[BMAGIC_SHIELD_BATTLER_STEP_COUNT];
 
 static void BMagic_ShieldStart(void);
 static s32  BMagic_ShieldVariant(void);
@@ -188,6 +190,6 @@ MATCH static void BMagic_ShieldBattlerRestore(void) {
 #include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
 
 /* D_801F0EF0 */
-static Callback s_BMagicShieldBattlerStepHandlers[5] = {BMagic_ShieldBattlerStart, BMagic_ShieldBattlerGlow,
-                                                        Effect_StepOnZeroTick, BMagic_ShieldBattlerRestore,
-                                                        Effect_TickOnZeroTick};
+static Callback s_BMagicShieldBattlerStepHandlers[BMAGIC_SHIELD_BATTLER_STEP_COUNT] = {
+    BMagic_ShieldBattlerStart, BMagic_ShieldBattlerGlow, Effect_StepOnZeroTick, BMagic_ShieldBattlerRestore,
+    Effect_TickOnZeroTick};

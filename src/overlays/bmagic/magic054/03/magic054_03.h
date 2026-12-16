@@ -3,6 +3,8 @@
 
 /* The bmagic/magic054/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
 
 typedef StepHandlers4 BMagicHowlingStepHandlers;

@@ -3,7 +3,12 @@
 
 /* The bmagic/magic169/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_BENEDICTION_EFFECT_COUNT      80
+#define BMAGIC_BENEDICTION_MEMBER_MODE_COUNT 1
 
 typedef StepHandlers4 BMagicBenedictionStepHandlers;
 
@@ -20,9 +25,9 @@ extern BMagicBenedictionStepHandlers         g_BMagicBenedictionStepHandlers;
 extern BMagicBenedictionSequenceStepHandlers g_BMagicBenedictionRunStepHandlers;
 /* g_BMagicBenedictionMemberModeHandlers */
 /* D_801F0420 */
-extern Callback                              g_BMagicBenedictionMemberModeHandlers[];
+extern Callback     g_BMagicBenedictionMemberModeHandlers[BMAGIC_BENEDICTION_MEMBER_MODE_COUNT];
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect                          g_BMagicBenedictionEffects[];
+extern BattleEffect g_BMagicBenedictionEffects[BMAGIC_BENEDICTION_EFFECT_COUNT];
 #define BMAGIC_EFFECT_SLOTS g_BMagicBenedictionEffects
 #define BMAGIC_EFFECT_COUNT 80
 

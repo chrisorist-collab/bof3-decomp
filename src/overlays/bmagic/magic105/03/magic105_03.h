@@ -3,7 +3,12 @@
 
 /* The bmagic/magic105/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 1
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_KYRIE_EFFECT_COUNT      64
+#define BMAGIC_KYRIE_ORB_COLOR_COUNT   8
 
 #define BMAGIC_KYRIE_SPRITE_SIZE_COUNT 16
 
@@ -21,11 +26,11 @@ enum {
 
 extern s16          g_BMagicKyrieWaveEdges[KYRIE_ORB_COUNT + 1];
 /* The ray colours the work counter picks: red, green and blue per row. */
-extern u8           g_BMagicKyrieOrbColors[][3];
+extern u8           g_BMagicKyrieOrbColors[BMAGIC_KYRIE_ORB_COLOR_COUNT][BMAGIC_RGB_CHANNELS];
 /* The step handlers the bank-swap runner dispatches. */
 /* D_801F0078 */
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect g_BMagicKyrieEffects[];
+extern BattleEffect g_BMagicKyrieEffects[BMAGIC_KYRIE_EFFECT_COUNT];
 #define BMAGIC_EFFECT_SLOTS g_BMagicKyrieEffects
 #define BMAGIC_EFFECT_COUNT 64
 

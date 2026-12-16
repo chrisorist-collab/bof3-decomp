@@ -1,3 +1,3 @@
 #include "magic106_03.h"
 
-void (*g_BMagicDeathModeHandlers[1])(void) ALIGNED(4) = {(void (*)(void))BMagic_DeathUpdateStep};
+void (*g_BMagicDeathModeHandlers[BMAGIC_DEATH_MODE_COUNT])(void) ALIGNED(4) = {(void (*)(void))BMagic_DeathUpdateStep};

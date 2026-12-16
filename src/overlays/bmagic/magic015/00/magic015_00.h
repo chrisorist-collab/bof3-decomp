@@ -3,7 +3,13 @@
 
 /* The bmagic/magic015/00 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 4
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_CHARGE_IMAGE_STEP_COUNT      7
+#define BMAGIC_CHARGE_IMAGE_TINT_STEP_COUNT 2
+#define BMAGIC_FLYING_KICK_IMAGE_STEP_COUNT 7
 
 /* The effects Charge starts: header.mode picks the routine g_BMagicEffectModeHandlers runs. */
 typedef enum BMagicChargeEffectMode {
@@ -37,7 +43,7 @@ extern BMagicChargeLeadStepHandlers  g_BMagicChargeLeadStepHandlers;
 /* D_801EEC54 */
 extern BMagicChargeTrailStepHandlers g_BMagicChargeTrailStepHandlers;
 /* D_801EEC68 */
-extern Callback                      g_BMagicChargeImageStepHandlers[];
+extern Callback                      g_BMagicChargeImageStepHandlers[BMAGIC_CHARGE_IMAGE_STEP_COUNT];
 
 /* Per-strength tint steps of the magic015 landing effect: the red step, then the green and blue step. */
 typedef struct FlyingKickTintStep {
@@ -48,14 +54,14 @@ typedef struct FlyingKickTintStep {
 ASSERT_OFFSET(FlyingKickTintStep, gb, 0x01);
 ASSERT_SIZE(FlyingKickTintStep, 0x02);
 
-extern FlyingKickTintStep g_BMagicChargeImageTintSteps[2];
+extern FlyingKickTintStep g_BMagicChargeImageTintSteps[BMAGIC_CHARGE_IMAGE_TINT_STEP_COUNT];
 /* The battle/battle/15 sprite-cell routines, called with a battler or the effect work record. */
 /* func_800AFB48 */
 u32                       Battle_CopyCellPalette(PartyMember* record);
 /* func_800AFAB8 */
 void                      Battle_ClearCellPaletteEntry(PartyMember* record);
 /* D_801EEC84 */
-extern Callback           g_BMagicFlyingKickImageStepHandlers[];
+extern Callback           g_BMagicFlyingKickImageStepHandlers[BMAGIC_FLYING_KICK_IMAGE_STEP_COUNT];
 
 /* Fades the tint down to -0x80, then once the effect battler's param is 1 and the fade is done, moves the effect onto that battler and advances. Needs a local `s8 tint`. */
 #define EFFECT_APPEAR_AT_BATTLER()                                                                   \

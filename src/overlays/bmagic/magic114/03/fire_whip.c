@@ -1,11 +1,13 @@
 /* magic114: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic114_03.h"
 
+#define BMAGIC_MAGIC114_VALUE_COUNT 8
+
 static void BMagic_FireWhipDrawRing(void);
 
 /* func_801EEC44 */
 MATCH void BMagic_FireWhipTask(void) {
-    Callback handlers[7];
+    Callback handlers[BMAGIC_BATTLER_MODE_COUNT];
     s32      tpage;
 
     memcpy(handlers, g_BMagicFireWhipModeHandlers, sizeof(handlers));
@@ -124,7 +126,7 @@ MATCH void BMagic_FireWhipCountdown(void) {
 
 /* func_801EF128 */
 MATCH static void BMagic_FireWhipDrawRing(void) {
-    s32 values[8];
+    s32 values[BMAGIC_MAGIC114_VALUE_COUNT];
     s32 pos_x;
     s32 pos_y;
     u8* prim;

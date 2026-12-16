@@ -16,6 +16,8 @@
 #define BMAGIC_RING_BAND_RADIUS       0x40
 #define BMAGIC_RING_BAND_SHRINK_LIMIT 0x10
 
+#define BMAGIC_RING_BAND_MODE_COUNT   4
+
 typedef StepHandlers3 BMagicRingModeHandlers;
 
 ASSERT_PSX_SIZE(BMagicRingModeHandlers, 0x0C);
@@ -23,7 +25,7 @@ ASSERT_PSX_SIZE(BMagicRingModeHandlers, 0x0C);
 /* D_801EEC04 */
 extern BMagicRingModeHandlers g_BMagicRingModeHandlers;
 /* D_801EFC64 */
-extern Callback               g_BMagicRingBandModeHandlers[];
+extern Callback               g_BMagicRingBandModeHandlers[BMAGIC_RING_BAND_MODE_COUNT];
 
 /* func_801EF7B0 */
 void BMagic_RingDrawDisc(void);

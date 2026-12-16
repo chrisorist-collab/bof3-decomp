@@ -3,13 +3,17 @@
 
 /* The bmagic/magic172/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 2
+
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_MAGIC_BALL_TRAIL_TINT_COUNT 8
+
 /* Effect_TickOnTimerZero lowers the counter (byte 0x09) by 2 per frame. */
-#define EFFECT_TIMER_TICK 2
+#define EFFECT_TIMER_TICK                  2
 
 /* D_801F0B9C */
-extern BMagicTint g_BMagicMagicBallTrailTints[];
+extern BMagicTint g_BMagicMagicBallTrailTints[BMAGIC_MAGIC_BALL_TRAIL_TINT_COUNT];
 
 /* func_800AF3A0 */
 void Battle_StepRangeToward(VECTOR pos, s16 step);

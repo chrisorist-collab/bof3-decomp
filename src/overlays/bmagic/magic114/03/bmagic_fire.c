@@ -1,7 +1,9 @@
 /* magic114: a second object, set off by its own .rodata. */
 #include "magic114_03.h"
 
-static Callback s_BMagicFireWhipBeamStepHandlers[5];
+#define BMAGIC_FIRE_WHIP_BEAM_STEP_COUNT 5
+
+static Callback s_BMagicFireWhipBeamStepHandlers[BMAGIC_FIRE_WHIP_BEAM_STEP_COUNT];
 
 /* One segment of the fan. */
 /* func_801EF280 */
@@ -660,10 +662,10 @@ Offset2 g_BMagicFireWhipDirs[BMAGIC_FIRE_WHIP_DIR_COUNT] = {
 };
 
 /* D_801F121C */
-Callback        g_BMagicEffectModeHandlers[5]       = {BMagic_FireWhipSparkUpdate, BMagic_FireWhipBeamTask,
-                                                       BMagic_FireWhipUpdateScript, BMagic_FireWhipTrailStart,
-                                                       BMagic_FireWhipTrailSpawn};
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_FireWhipSparkUpdate, BMagic_FireWhipBeamTask,
+                                                                 BMagic_FireWhipUpdateScript, BMagic_FireWhipTrailStart,
+                                                                 BMagic_FireWhipTrailSpawn};
 /* D_801F1230 */
-static Callback s_BMagicFireWhipBeamStepHandlers[5] = {BMagic_FireWhipBeamLaunch, BMagic_ApplyDamageFlags,
-                                                       BMagic_FireWhipBeamFade, BMagic_FireWhipInitActor,
-                                                       BMagic_FireWhipAnimStep};
+static Callback s_BMagicFireWhipBeamStepHandlers[BMAGIC_FIRE_WHIP_BEAM_STEP_COUNT] = {
+    BMagic_FireWhipBeamLaunch, BMagic_ApplyDamageFlags, BMagic_FireWhipBeamFade, BMagic_FireWhipInitActor,
+    BMagic_FireWhipAnimStep};

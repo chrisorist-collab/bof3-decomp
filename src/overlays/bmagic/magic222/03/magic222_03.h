@@ -3,7 +3,11 @@
 
 /* The bmagic/magic222/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 4
+
 #include "overlays/bmagic/bmagic.h"
+
+#define BMAGIC_COMBUSTION_WAVE_STEP_COUNT 5
 
 FAKE_ALIAS_DECL(u16 D_1F80000A);
 
@@ -13,7 +17,7 @@ void BMagic_CombustionSetSparkMatrix(void);
 void BMagic_CombustionDrawSpark(void);
 
 /* D_801F0D98 */
-extern Callback g_BMagicCombustionWaveStepHandlers[];
+extern Callback g_BMagicCombustionWaveStepHandlers[BMAGIC_COMBUSTION_WAVE_STEP_COUNT];
 
 void Effect_StartTint(void);
 void Effect_CountDownAndStep(void);

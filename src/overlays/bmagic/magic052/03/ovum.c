@@ -61,7 +61,7 @@ MATCH void BMagic_OvumEnd(void) {
 
 /* func_801EEE94 */
 MATCH void BMagic_OvumSlotUpdate(void) {
-    Callback handlers[2];
+    Callback handlers[BMAGIC_TASK_PAIR_COUNT];
 
     handlers[0] = BMagic_OvumChildUpdate;
     handlers[SELF(PartyMember)->header.mode]();

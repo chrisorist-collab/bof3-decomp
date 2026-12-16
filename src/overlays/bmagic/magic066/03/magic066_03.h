@@ -3,11 +3,16 @@
 
 /* The bmagic/magic066/03 overlay. Only this image includes the file. */
 
+#define BMAGIC_EFFECT_MODE_COUNT 2
+
 #include "overlays/bmagic/bmagic.h"
 
+#define BMAGIC_TSUNAMI_RING_FRAME_COUNT  4
+#define BMAGIC_TSUNAMI_RING_OFFSET_COUNT 3
+
 /* D_801F006C */
-extern Vec3S32 g_BMagicTsunamiRingOffsets[];
-extern u8      g_BMagicTsunamiRingFrames[];
+extern Vec3S32 g_BMagicTsunamiRingOffsets[BMAGIC_TSUNAMI_RING_OFFSET_COUNT];
+extern u8      g_BMagicTsunamiRingFrames[BMAGIC_TSUNAMI_RING_FRAME_COUNT];
 
 void BMagic_TsunamiStart(void);
 void BMagic_TsunamiRings(void);
