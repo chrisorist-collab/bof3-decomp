@@ -11,15 +11,5 @@ flat-2d-array:src/overlays/area/area148/13/overlay_data.c:g_PartyTrailStep
 flat-2d-array:src/overlays/battle/battle/03/battle_03.h:s_BattlePartialPartyTargetWeights
 flat-2d-array:src/overlays/battle/battle/03/battle_data.c:s_BattlePartialPartyTargetWeights
 flat-2d-array:src/overlays/battle/battle/03/battle_events.c:sounds
-single-use-wrapper:src/engine/sys/boot/boot.c:ExceptionContext
-single-use-wrapper:src/overlays/menu/start/08/menu_config_window.c:ConfigText
-unused-type:include/area/area.h:AreaActorDefs
-unused-type:include/area/area.h:AreaMapCellHeader
-unused-type:include/area/area.h:AreaMapListHeader
 unused-type:include/area/area.h:AreaRuntimePointers
-unused-type:include/area/area.h:AreaScriptSection
-unused-type:include/area/area.h:AreaScripts
-unused-type:include/area/area.h:AreaTileRect
-unused-type:include/game/character.h:CharacterSprites
-unused-type:include/game/character.h:CharacterSpritesSection
 unused-type:include/sys/intr.h:IntrDispatch

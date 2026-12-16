@@ -37,7 +37,7 @@ found:
     first                       = SELF(Actor);
     masked                      = index & BYTE_MASK;
     first->script_section       = masked;
-    value                       = MEM_PTR(s32, CHARACTER_SPRITES_BASE)[masked];
+    value                       = (&MEM_PTR(CharacterSprites, CHARACTER_SPRITES_BASE)->section_offset[0])[masked];
     first->active_flags         = 1;
     next                        = SELF(u8) + 0x27u;
     first->sprite_section       = MEM_PTR(u8, CHARACTER_SPRITES_BASE) + value;

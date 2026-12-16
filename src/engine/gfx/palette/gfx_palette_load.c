@@ -3,17 +3,17 @@
 /* An actor palette goes to GAME_PALETTE_STAGE + slot * 0x40 (arena row 15), so slot n's CLUT is VRAM (32 n mod 256, 495 + 32 n / 256); the second copy is the working copy. */
 /* func_80166C48 */
 MATCH void GFX_PaletteLoad(u8* dest, s32 field) {
-    u8* record;
-    u8* table;
-    u8* src;
-    u8* second;
-    s32 index;
-    u16 color;
+    CharacterSpritesSection* section;
+    u8*                      table;
+    u8*                      src;
+    u8*                      second;
+    s32                      index;
+    u16                      color;
 
-    record = (u8*)SELF(Actor)->sprite_section;
-    table  = record + *(u32*)(record + 4);
-    src    = table + *(u32*)(table + (field & BYTE_MASK) * 4);
-    second = dest + 0x4000;
+    section = (CharacterSpritesSection*)SELF(Actor)->sprite_section;
+    table   = (u8*)section + section->palette_offset;
+    src     = table + *(u32*)(table + (field & BYTE_MASK) * 4);
+    second  = dest + 0x4000;
     for (index = 0; index < 32; index++) {
         color       = *(u16*)src;
         *(u16*)dest = color;

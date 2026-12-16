@@ -719,6 +719,7 @@ src/engine/state/mode/game_scenario_dispatch.c:selector_thresholds
 src/engine/state/progress/game_placement_test.c:cells
 src/engine/state/progress/game_placement_test.c:cells
 src/engine/sys/boot/boot.c:regs
+src/engine/sys/boot/boot.c:system
 src/engine/ui/message/ui_message_choice_anim.c:table
 src/engine/ui/message/ui_message_choice_anim.c:table
 src/engine/ui/message/ui_message_end.c:table

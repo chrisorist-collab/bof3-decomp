@@ -330,6 +330,8 @@ extern u16 g_AreaCellPrimFreeIndex;
 
 /* Four-byte tile table A rectangle. */
 typedef union AreaTileRect {
+    s32 raw;
+
     struct {
         u8 dv;
         u8 du;

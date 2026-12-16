@@ -333,8 +333,12 @@ MATCH static void SYS_ThreadStopAll(void) {
     } while ((thread_index += 1, next_thread < thread_end));
 }
 
+/* PS1 kernel TCB layout copied from the exception frame (0xC0 bytes). */
 typedef struct ExceptionContext {
-    u32 regs[48];
+    u32 status;
+    u32 mode;
+    u32 regs[40];
+    u32 system[6];
 } ExceptionContext;
 
 /* Displays the boot exception register dump and loops forever updating the double-buffered debug screen. */
@@ -375,7 +379,7 @@ MATCH static void SYS_ShowException(void) {
 
         for (i = 0; i < 18; i++) {
             UI_TextDrawGlyphString(x_label, y, UI_TEXT_NORMAL, (void*)g_ExceptionNames[i]);
-            TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, saved_context.regs[i + 2]);
+            TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, saved_context.regs[i]);
             UI_TextDrawGlyphString(x_value, y, UI_TEXT_NORMAL, (void*)g_UITextFormatBuffer);
             y += 8;
         }
@@ -386,7 +390,7 @@ MATCH static void SYS_ShowException(void) {
 
         for (i = 18; i < 37; i++) {
             UI_TextDrawGlyphString(x_label, y, UI_TEXT_NORMAL, (void*)g_ExceptionNames[i]);
-            TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, saved_context.regs[i + 2]);
+            TEXT_Format(g_UITextFormatBuffer, g_ExceptionHexFormat, saved_context.regs[i]);
             UI_TextDrawGlyphString(x_value, y, UI_TEXT_NORMAL, (void*)g_UITextFormatBuffer);
             y += 8;
         }
