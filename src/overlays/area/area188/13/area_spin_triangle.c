@@ -82,9 +82,9 @@ MATCH void Area_AnswerBlackShipRoute(void) {
 
     work                     = g_ScriptActor;
     g_UIMessageState.request = MESSAGE_NONE;
-    work->args[0]            = g_BlackShipRouteChoiceArgs[g_UIMessageChoice * 2];
+    work->args[0]            = g_BlackShipRouteChoiceArgs[g_UIMessageChoice][0];
     FAKE_BARRIER(); /* FAKE: retail reads the choice again for the second row. */
-    work->args[1] = D_801F688D[g_UIMessageChoice * 2];
+    work->args[1] = g_BlackShipRouteChoiceArgs[g_UIMessageChoice][1];
     FAKE_BARRIER(); /* FAKE: retail reads the choice again for the comparison. */
 
     if (g_ScenarioState.scenario_id < SCENARIO_DRAGNIER && g_UIMessageChoice == 1) {
@@ -100,7 +100,7 @@ MATCH void Area_AnswerBlackShipRoute(void) {
 
 /* func_801F4840 */
 MATCH void Area_ActorWalkWhileWithinLimit(void) {
-    Area_WalkWhileWithinLimit(D_801F6898);
+    Area_WalkWhileWithinLimit(g_BlackShipWalkLimits);
 }
 
 /* Shared code, placed here for link order. */

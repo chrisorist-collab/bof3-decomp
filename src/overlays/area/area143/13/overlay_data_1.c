@@ -1,5 +1,21 @@
 #include "area143_13.h"
 
-u8 area143_13_payload[32] ALIGNED(4) = {0x0C, 0x23, 0x0F, 0x21, 0x11, 0x26, 0x0E, 0x24, 0x12, 0x24, 0x11,
-                                        0x20, 0x0F, 0x1E, 0x0F, 0x26, 0x0D, 0x1F, 0x0F, 0x23, 0x10, 0x25,
-                                        0x11, 0x1D, 0x0E, 0x1D, 0x10, 0x27, 0x0D, 0x23, 0x13, 0x24};
+/* D_801F42E8 */
+Step2 g_AreaDragnierSurfaceSparkEmitterOffsets[SPARK_EMITTER_COUNT] ALIGNED(4) = {
+    {12, 35},
+    {15, 33},
+    {17, 38},
+    {14, 36},
+    {18, 36},
+    {17, 32},
+    {15, 30},
+    {15, 38},
+    {13, 31},
+    {15, 35},
+    {16, 37},
+    {17, 29},
+    {14, 29},
+    {16, 39},
+    {13, 35},
+    {19, 36}
+};

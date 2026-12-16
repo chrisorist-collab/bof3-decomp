@@ -37,6 +37,7 @@ Area_RunPillarMode = { addr = 0x801F3F04, type = "func", source = "dispatch tabl
 Area_ActorSnapToGround = { addr = 0x801F3F48, type = "func", source = "Stores the ground height Area_HeightSample returns at the actor position, shifted left 16, at byte 0x3C and adds 1 to header.mode (byte 0x01)." }
 Area_DrawActorLightPillar = { addr = 0x801F3F94, type = "func", source = "draws a light pillar at the actor's position" }
 Area_DrawLightPillar = { addr = 0x801F3FDC, type = "func", source = "Draws a pillar of light at pos: sixteen semi-transparent Gouraud quads from a ring of radius 32 at pos to the same ring 0x800 units higher, shaded 0x20 or 0x24 by the frame parity and stepped by 4 per segment." }
+g_AreaDragnierSurfaceSparkEmitterOffsets = { addr = 0x801F42E8, type = "Step2", size = 0x20, source = "Spark emitter cell offsets seeded by Area_SparkEmittersSeed in area143/13." }
 g_AreaModeHandlers = { addr = 0x801F4308, type = "Callback", size = 0xC, source = "table Area_RunMode dispatches by its mode, step or sub-step index" }
 g_AreaStepHandlers = { addr = 0x801F4314, type = "Callback", size = 0xC, source = "table of Area_RunStep" }
 g_AreaDragnierSurfaceRingTexOrigins = { addr = 0x801F4320, type = "Vec2U8", size = 0x4, source = "Ring texture UV origins read by Area_DragnierSurfaceDrawRing." }

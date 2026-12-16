@@ -6,6 +6,26 @@
 
 #include "overlays/area/worlds/world03.h"
 
+enum {
+    AREA143_MODE_HANDLER_COUNT                     = 3,
+    AREA143_STEP_HANDLER_COUNT                     = 3,
+    AREA143_RING_TEX_ORIGIN_COUNT                  = 2,
+    AREA143_PARTY_MSG_COUNT                        = 1,
+    AREA143_PILLAR_MODE_COUNT                      = 2,
+    AREA143_EXIT_BYTES                             = 144,
+    AREA143_TILE_RUN_BYTES                         = 32,
+    AREA143_SETUP_STREAM_BYTES                     = 1412,
+    AREA143_SCRIPT_STREAM_BYTES                    = 356,
+    AREA143_DRAGNIERSURFACESCRIPTS_SIZE            = 15,
+    AREA143_DRAGNIERSURFACESCRIPTS14STREAM_SIZE    = 1660,
+    AREA143_DRAGNIERSURFACESCRIPTS14_SIZE          = 35,
+    AREA143_DRAGNIERSURFACECAMERASCRIPTSTREAM_SIZE = 72,
+    AREA143_DRAGNIERSURFACECAMERASCRIPTS_SIZE      = 4,
+    AREA143_DRAGNIERSURFACESETUPCHAIN_SIZE         = 36,
+    AREA143_DRAGNIERSURFACESETUPLISTS_SIZE         = 2,
+    AREA143_DRAGNIERSURFACESTEPHANDLERS_SIZE       = 13,
+};
+
 /* The shop panel step the request sets. */
 
 /* The shop panel sub-step the request handlers advance. */
@@ -16,7 +36,7 @@
 #define AREA_RESET_SELECTION 0xFF
 /* The emitters seeded at fixed cells, resting at the ground height. */
 #define SPARK_EMITTER_COUNT  16
-extern Step2 D_801F42E8[SPARK_EMITTER_COUNT];
+extern Step2 g_AreaDragnierSurfaceSparkEmitterOffsets[SPARK_EMITTER_COUNT];
 
 /* The character work record the span step reads. */
 
@@ -26,13 +46,13 @@ extern Step2 D_801F42E8[SPARK_EMITTER_COUNT];
 
 /* The state handler tables the dispatchers index. */
 /* D_801F4308 */
-extern Callback g_AreaModeHandlers[];
+extern Callback g_AreaModeHandlers[AREA143_MODE_HANDLER_COUNT];
 
 /* The texture-coordinate base pair the beam's ring band picks by its flag. */
-extern Vec2U8              g_AreaDragnierSurfaceRingTexOrigins[2];
+extern Vec2U8              g_AreaDragnierSurfaceRingTexOrigins[AREA143_RING_TEX_ORIGIN_COUNT];
 /* D_801F52FC */
-extern PartyMemberMessages g_PartyMemberMessages[1];
-extern Callback            g_AreaDragnierSurfacePillarModeHandlers[];
+extern PartyMemberMessages g_PartyMemberMessages[AREA143_PARTY_MSG_COUNT];
+extern Callback            g_AreaDragnierSurfacePillarModeHandlers[AREA143_PILLAR_MODE_COUNT];
 
 /* The battle-step selector the handler tests. */
 /* The frame word the request compares. */

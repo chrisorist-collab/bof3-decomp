@@ -384,7 +384,7 @@ MATCH static void Area_AnswerPickScript2(void) {
     u8  value;
 
     sel                      = g_UIMessageChoice;
-    g_UIMessageState.request = D_801F4D68[sel];
+    g_UIMessageState.request = g_AreaCafeWellAnswerMessages[sel];
     switch (sel) {
         case 0:
             g_ScriptVars[0] = 0;
@@ -441,14 +441,14 @@ MATCH static void Area_AnswerFarewell(void) {
 /* Area_ClaimPartySlot1Type4 */
 /* func_801F3A18 */
 MATCH static void Area_ClaimPartySlot1Type4(void) {
-    Area_ClaimPartyActor(1, D_801F4060, 4);
+    Area_ClaimPartyActor(1, g_AreaCafeType4ActorSelections, 4);
 }
 
 /* Area_ClaimPartySlot2Type4 */
 /* Area_ClaimPartySlot2Type4 */
 /* func_801F3A98 */
 MATCH static void Area_ClaimPartySlot2Type4(void) {
-    Area_ClaimPartyActor(2, D_801F4060, 4);
+    Area_ClaimPartyActor(2, g_AreaCafeType4ActorSelections, 4);
 }
 
 /* func_801F3B18 */
@@ -495,14 +495,14 @@ MATCH void Area_SlideStepWide(void) {
 /* Area_ClaimPartySlot1Type1 */
 /* func_801F3D40 */
 MATCH static void Area_ClaimPartySlot1Type1(void) {
-    Area_ClaimPartyActor(1, D_801F406C, 1);
+    Area_ClaimPartyActor(1, g_AreaCafeType13ActorSelections, 1);
 }
 
 /* Area_ClaimPartySlot2Type1 */
 /* Area_ClaimPartySlot2Type1 */
 /* func_801F3DC0 */
 MATCH static void Area_ClaimPartySlot2Type1(void) {
-    Area_ClaimPartyActor(2, D_801F406C, 1);
+    Area_ClaimPartyActor(2, g_AreaCafeType13ActorSelections, 1);
 }
 
 /* func_801F3E40 */
@@ -513,14 +513,14 @@ MATCH static void Area_DoNothing2(void) {
 /* Area_ClaimPartySlot1Type3 */
 /* func_801F3E48 */
 MATCH static void Area_ClaimPartySlot1Type3(void) {
-    Area_ClaimPartyActor(1, D_801F406C, 3);
+    Area_ClaimPartyActor(1, g_AreaCafeType13ActorSelections, 3);
 }
 
 /* Area_ClaimPartySlot2Type3 */
 /* Area_ClaimPartySlot2Type3 */
 /* func_801F3EC8 */
 MATCH static void Area_ClaimPartySlot2Type3(void) {
-    Area_ClaimPartyActor(2, D_801F406C, 3);
+    Area_ClaimPartyActor(2, g_AreaCafeType13ActorSelections, 3);
 }
 
 /* func_801F3F48 */
@@ -558,7 +558,7 @@ MATCH s32 Area_StartWellMasterEvent(void) {
 }
 
 /* D_801F3FF4 */
-Callback g_WellPoseStepHandlers[] = {
+Callback g_WellPoseStepHandlers[AREA068_WELL_POSE_STEP_COUNT] = {
     Well_PoseInitTimer,
     Well_PoseStartPullAnim,
     Well_PoseStartHoldAnim,
@@ -566,21 +566,28 @@ Callback g_WellPoseStepHandlers[] = {
 };
 
 /* D_801F4004 */
-Callback g_AreaModeHandlers[] = {
+Callback g_AreaModeHandlers[AREA068_MODE_COUNT] = {
     Well_Begin,          Well_LowerReady,  Area_DoNothing,      Well_LowerCount, Well_LowerRepeat, Area_DoNothing5,
     Area_DoNothing6,     Area_DoNothing7,  Area_DoNothing8,     Area_DoNothing9, Well_EndLowering, Well_ReadSwishInput,
     Well_WaitSwishDelay, Well_StepSwish,   Area_DoNothing14,    Well_BeginRaise, Well_RaiseReady,  Well_RaiseCount,
     Well_RaiseRepeat,    Area_DoNothing19, Well_TestRaiseCount, Well_EndPass,    Well_EndFail,
 };
 
-u8 D_801F4060[24] = {0, 0, 40, 0, 40, 38, 18, 32, 32, 0, 0, 0, 0, 0, 40, 0, 48, 40, 20, 40, 40, 0, 0, 0};
+/* g_AreaCafeType4ActorSelections */
+/* D_801F4060 */
+u8 g_AreaCafeType4ActorSelections[AREA068_CHAR_SELECTION_COUNT] ALIGNED(4) = {0, 0, 40, 0, 40, 38, 18, 32, 32, 0, 0, 0};
+/* g_AreaCafeType13ActorSelections */
+/* D_801F406C */
+u8 g_AreaCafeType13ActorSelections[AREA068_CHAR_SELECTION_COUNT] ALIGNED(4) = {0,  0,  40, 0, 48, 40,
+                                                                               20, 40, 40, 0, 0,  0};
 
-u8 g_AreaExits[48] = {27, 24, 68, 0, 128, 28, 0, 95, 0, 2, 1, 0, 28, 96, 68, 0, 128, 27, 0, 25, 0, 2, 5, 0,
-                      35, 62, 65, 0, 0,   34, 0, 40, 0, 3, 4, 0, 62, 33, 65, 0, 0,   37, 0, 39, 1, 3, 4, 0};
+u8 g_AreaExits[AREA068_AREAEXITS_SIZE] = {27,  24, 68, 0,  128, 28, 0,  95, 0,  2,  1,  0,  28, 96, 68, 0,
+                                          128, 27, 0,  25, 0,   2,  5,  0,  35, 62, 65, 0,  0,  34, 0,  40,
+                                          0,   3,  4,  0,  62,  33, 65, 0,  0,  37, 0,  39, 1,  3,  4,  0};
 
-u8 g_AreaUnk2C[16] = {10, 83, 1, 4, 1, 128, 0, 0, 23, 81, 1, 2, 68, 4, 0, 0};
+u8 g_AreaUnk2C[AREA068_AREAUNK2C_SIZE] = {10, 83, 1, 4, 1, 128, 0, 0, 23, 81, 1, 2, 68, 4, 0, 0};
 
-u8 g_AreaSetupStream[1284] = {
+u8 g_AreaSetupStream[AREA068_AREASETUPSTREAM_SIZE] = {
     179, 1,   45,  1,   26,  6,   0,   0,   0,   0,   0,   0,   255, 255, 21,  2,   196, 0,   3,   3,   0,   19,  0,
     21,  3,   2,   1,   64,  192, 8,   244, 0,   246, 5,   244, 8,   246, 1,   85,  0,   5,   3,   3,   0,   29,  0,
     91,  6,   0,   0,   64,  0,   79,  0,   1,   10,  80,  0,   32,  3,   3,   0,   27,  0,   91,  6,   0,   0,   88,
@@ -638,52 +645,54 @@ u8 g_AreaSetupStream[1284] = {
     35,  0,   1,   1,   5,   46,  0,   25,  4,   2,   0,   0,   128, 9,   3,   253, 1,   0,   35,  0,   1,   1,   5,
     46,  0,   25,  4,   2,   0,   0,   128, 7,   4,   254, 254, 248, 245, 248, 245, 255, 0,   0};
 
-u8 g_AreaScript0[44] = {14,  7,  0,   0,   253, 161, 11, 14, 8,   0,   0,   253, 228, 28, 76,
-                        227, 13, 162, 161, 17,  147, 0,  40, 159, 162, 161, 25,  63,  63, 60,
-                        48,  40, 32,  24,  162, 161, 27, 47, 47,  162, 230, 0,   0,   0};
+u8 g_AreaScript0[AREA068_AREASCRIPT0_SIZE] = {14,  7,  0,   0,   253, 161, 11, 14, 8,   0,   0,   253, 228, 28, 76,
+                                              227, 13, 162, 161, 17,  147, 0,  40, 159, 162, 161, 25,  63,  63, 60,
+                                              48,  40, 32,  24,  162, 161, 27, 47, 47,  162, 230, 0,   0,   0};
 
-u8 g_AreaScript1[20] = {95, 95, 251, 235, 60, 227, 6, 162, 161, 7, 95, 95, 28, 235, 252, 162, 230, 0, 0, 0};
+u8 g_AreaScript1[AREA068_AREASCRIPT1_SIZE] = {95, 95, 251, 235, 60,  227, 6,   162, 161, 7,
+                                              95, 95, 28,  235, 252, 162, 230, 0,   0,   0};
 
-u8 g_AreaScript2[12] = {161, 1, 145, 0, 30, 159, 227, 31, 162, 255, 0, 0};
+u8 g_AreaScript2[AREA068_AREASCRIPT2_SIZE] = {161, 1, 145, 0, 30, 159, 227, 31, 162, 255, 0, 0};
 
-u8 g_AreaScript3[4] = {255, 0, 0, 0};
+u8 g_AreaScript3[AREA068_AREASCRIPT3_SIZE] = {255, 0, 0, 0};
 
-u8 g_AreaScript4[4] = {255, 0, 0, 0};
+u8 g_AreaScript4[AREA068_AREASCRIPT4_SIZE] = {255, 0, 0, 0};
 
-u8 g_AreaScript5[4] = {255, 0, 0, 0};
+u8 g_AreaScript5[AREA068_AREASCRIPT5_SIZE] = {255, 0, 0, 0};
 
-u8* g_AreaScripts[6] = {g_AreaScript0, g_AreaScript1, g_AreaScript2, g_AreaScript3, g_AreaScript4, g_AreaScript5};
+u8* g_AreaScripts[AREA068_AREASCRIPTS_SIZE] = {g_AreaScript0, g_AreaScript1, g_AreaScript2,
+                                               g_AreaScript3, g_AreaScript4, g_AreaScript5};
 
-u8 g_AreaScript14_0[8] = {3, 0, 5, 1, 0, 1, 2, 0};
+u8 g_AreaScript14_0[AREA068_AREASCRIPT14_0_SIZE] = {3, 0, 5, 1, 0, 1, 2, 0};
 
-u8 g_AreaScript14_1[8] = {3, 2, 128, 128, 3, 4, 4, 0};
+u8 g_AreaScript14_1[AREA068_AREASCRIPT14_1_SIZE] = {3, 2, 128, 128, 3, 4, 4, 0};
 
-u8 g_AreaScript14_2[8] = {3, 2, 128, 128, 5, 6, 7, 0};
+u8 g_AreaScript14_2[AREA068_AREASCRIPT14_2_SIZE] = {3, 2, 128, 128, 5, 6, 7, 0};
 
-u8 g_AreaScript14_3[8] = {3, 2, 128, 128, 8, 9, 10, 0};
+u8 g_AreaScript14_3[AREA068_AREASCRIPT14_3_SIZE] = {3, 2, 128, 128, 8, 9, 10, 0};
 
-u8 g_AreaScript14_4[8] = {3, 2, 128, 128, 11, 12, 13, 0};
+u8 g_AreaScript14_4[AREA068_AREASCRIPT14_4_SIZE] = {3, 2, 128, 128, 11, 12, 13, 0};
 
-u8 g_AreaScript14_5[8] = {3, 2, 128, 128, 14, 15, 16, 0};
+u8 g_AreaScript14_5[AREA068_AREASCRIPT14_5_SIZE] = {3, 2, 128, 128, 14, 15, 16, 0};
 
-u8 g_AreaScript14_6[8] = {3, 2, 128, 128, 17, 18, 19, 0};
+u8 g_AreaScript14_6[AREA068_AREASCRIPT14_6_SIZE] = {3, 2, 128, 128, 17, 18, 19, 0};
 
-u8 g_AreaScript14_7[8] = {3, 2, 128, 128, 20, 21, 21, 0};
+u8 g_AreaScript14_7[AREA068_AREASCRIPT14_7_SIZE] = {3, 2, 128, 128, 20, 21, 21, 0};
 
-u8 g_AreaScript14_8[8] = {3, 2, 128, 128, 22, 23, 24, 0};
+u8 g_AreaScript14_8[AREA068_AREASCRIPT14_8_SIZE] = {3, 2, 128, 128, 22, 23, 24, 0};
 
-u8 g_AreaScript14_9[8] = {3, 2, 128, 128, 25, 21, 21, 0};
+u8 g_AreaScript14_9[AREA068_AREASCRIPT14_9_SIZE] = {3, 2, 128, 128, 25, 21, 21, 0};
 
-u8 g_AreaScript14_10[152] = {13,  29, 0,   30,  0,   72, 161, 3,  14,  43,  0,   0,   162, 161, 4,   146, 0,   28,  159,
-                             161, 5,  14,  7,   0,   0,  227, 9,  162, 147, 0,   28,  159, 161, 10,  147, 0,   36,  159,
-                             161, 13, 228, 16,  24,  32, 14,  22, 0,   0,   162, 161, 15,  145, 0,   28,  159, 161, 18,
-                             146, 0,  28,  159, 161, 20, 147, 0,  28,  159, 24,  16,  72,  95,  84,  162, 161, 22,  14,
-                             51,  0,  0,   82,  14,  7,  0,   0,  82,  14,  43,  0,   0,   82,  14,  7,   0,   0,   162,
-                             161, 24, 228, 48,  161, 26, 147, 0,  28,  159, 162, 161, 29,  14,  48,  0,   0,   82,  14,
-                             4,   0,  0,   82,  14,  40, 0,   0,  82,  14,  4,   0,   0,   162, 161, 31,  228, 40,  32,
-                             24,  16, 162, 161, 40,  14, 28,  0,  0,   161, 44,  95,  95,  162, 161, 45,  239, 0,   0};
+u8 g_AreaScript14_10[AREA068_AREASCRIPT14_10_SIZE] = {
+    13,  29, 0,  30,  0,   72,  161, 3,   14, 43,  0,   0,   162, 161, 4,   146, 0,   28,  159, 161, 5,   14,
+    7,   0,  0,  227, 9,   162, 147, 0,   28, 159, 161, 10,  147, 0,   36,  159, 161, 13,  228, 16,  24,  32,
+    14,  22, 0,  0,   162, 161, 15,  145, 0,  28,  159, 161, 18,  146, 0,   28,  159, 161, 20,  147, 0,   28,
+    159, 24, 16, 72,  95,  84,  162, 161, 22, 14,  51,  0,   0,   82,  14,  7,   0,   0,   82,  14,  43,  0,
+    0,   82, 14, 7,   0,   0,   162, 161, 24, 228, 48,  161, 26,  147, 0,   28,  159, 162, 161, 29,  14,  48,
+    0,   0,  82, 14,  4,   0,   0,   82,  14, 40,  0,   0,   82,  14,  4,   0,   0,   162, 161, 31,  228, 40,
+    32,  24, 16, 162, 161, 40,  14,  28,  0,  0,   161, 44,  95,  95,  162, 161, 45,  239, 0,   0};
 
-u8 g_AreaScript14_11[240] = {
+u8 g_AreaScript14_11[AREA068_AREASCRIPT14_11_SIZE] = {
     13,  27,  0,   29,  0,   56,  161, 1,   14, 49,  0,   0,  162, 161, 4,  146, 0,   40,  159, 161, 8,   14,  5,   0,
     0,   88,  14,  49,  0,   0,   82,  14,  5,  0,   0,   82, 14,  41,  0,  0,   82,  14,  5,   0,   0,   227, 12,  160,
     10,  161, 12,  228, 48,  40,  162, 161, 14, 145, 0,   40, 159, 227, 14, 48,  56,  227, 15,  162, 161, 16,  14,  49,
@@ -695,75 +704,78 @@ u8 g_AreaScript14_11[240] = {
     0,   0,   227, 29,  160, 40,  161, 41,  95, 95,  233, 0,  0,   0,   24, 248, 0,   255, 0,   227, 30,  162, 161, 43,
     14,  48,  0,   0,   82,  14,  4,   0,   0,  82,  14,  40, 0,   0,   82, 14,  4,   0,   0,   162, 161, 45,  239, 0};
 
-u8 g_AreaScript14_12[116] = {13,  26,  0,   30, 0,   40,  161, 2,   14,  47,  0,   0,   162, 161, 4,   146, 0,
-                             28,  159, 227, 8,  162, 14,  3,   0,   0,   161, 6,   147, 0,   36,  159, 162, 161,
-                             10,  147, 0,   36, 159, 81,  162, 161, 14,  14,  47,  0,   0,   161, 15,  145, 0,
-                             28,  159, 95,  84, 162, 161, 18,  146, 0,   28,  159, 81,  227, 20,  162, 161, 24,
-                             228, 48,  161, 28, 40,  32,  14,  22,  0,   0,   253, 227, 28,  95,  85,  162, 161,
-                             30,  147, 0,   32, 159, 162, 161, 40,  14,  30,  0,   0,   253, 95,  95,  162, 161,
-                             42,  14,  2,   0,  0,   253, 95,  95,  162, 161, 45,  239, 0,   0};
+u8 g_AreaScript14_12[AREA068_AREASCRIPT14_12_SIZE] = {
+    13,  26,  0,  30,  0,   40,  161, 2,   14,  47,  0,   0,   162, 161, 4,  146, 0,   28,  159, 227,
+    8,   162, 14, 3,   0,   0,   161, 6,   147, 0,   36,  159, 162, 161, 10, 147, 0,   36,  159, 81,
+    162, 161, 14, 14,  47,  0,   0,   161, 15,  145, 0,   28,  159, 95,  84, 162, 161, 18,  146, 0,
+    28,  159, 81, 227, 20,  162, 161, 24,  228, 48,  161, 28,  40,  32,  14, 22,  0,   0,   253, 227,
+    28,  95,  85, 162, 161, 30,  147, 0,   32,  159, 162, 161, 40,  14,  30, 0,   0,   253, 95,  95,
+    162, 161, 42, 14,  2,   0,   0,   253, 95,  95,  162, 161, 45,  239, 0,  0};
 
-u8 g_AreaScript14_13[16] = {161, 2, 147, 0, 48, 159, 95, 227, 32, 160, 3, 161, 99, 239, 0, 0};
+u8 g_AreaScript14_13[AREA068_AREASCRIPT14_13_SIZE] = {161, 2, 147, 0, 48, 159, 95, 227, 32, 160, 3, 161, 99, 239, 0, 0};
 
-u8 g_AreaScript14_14[4] = {161, 99, 239, 0};
+u8 g_AreaScript14_14[AREA068_AREASCRIPT14_14_SIZE] = {161, 99, 239, 0};
 
-u8 g_AreaScript14_15[84] = {201, 1,   13,  48,  5,   25,  5,   56,  14,  110, 0,   0,   253, 95,  95,  95, 95,
-                            227, 33,  162, 161, 2,   147, 0,   49,  159, 162, 161, 4,   80,  162, 95,  95, 95,
-                            95,  95,  178, 0,   162, 145, 0,   48,  159, 227, 35,  162, 161, 8,   222, 2,  178,
-                            2,   222, 3,   2,   250, 4,   227, 37,  238, 14,  111, 0,   1,   162, 95,  95, 95,
-                            95,  162, 238, 14,  110, 0,   0,   253, 177, 6,   162, 161, 99,  239, 0,   0};
+u8 g_AreaScript14_15[AREA068_AREASCRIPT14_15_SIZE] = {
+    201, 1,   13, 48,  5,   25,  5,   56,  14,  110, 0,   0,  253, 95,  95, 95,  95,  227, 33,  162, 161,
+    2,   147, 0,  49,  159, 162, 161, 4,   80,  162, 95,  95, 95,  95,  95, 178, 0,   162, 145, 0,   48,
+    159, 227, 35, 162, 161, 8,   222, 2,   178, 2,   222, 3,  2,   250, 4,  227, 37,  238, 14,  111, 0,
+    1,   162, 95, 95,  95,  95,  162, 238, 14,  110, 0,   0,  253, 177, 6,  162, 161, 99,  239, 0,   0};
 
-u8 g_AreaScript14_16[40] = {13,  46, 0,  23, 0, 56, 161, 1,  14, 49, 0, 0,  222, 0,  161, 3, 14,  5,  0,   0,
-                            161, 7,  14, 33, 0, 0,  82,  14, 5,  0,  0, 82, 161, 11, 222, 4, 161, 99, 239, 0};
+u8 g_AreaScript14_16[AREA068_AREASCRIPT14_16_SIZE] = {13,  46, 0,  23, 0,   56, 161, 1, 14,  49, 0,   0, 222, 0,
+                                                      161, 3,  14, 5,  0,   0,  161, 7, 14,  33, 0,   0, 82,  14,
+                                                      5,   0,  0,  82, 161, 11, 222, 4, 161, 99, 239, 0};
 
-u8 g_AreaScript14_17[52] = {13, 48, 0,   23, 0,   56,  161, 1,   14,  41,  0,  0,   222, 1,   95, 95, 162, 161,
-                            3,  14, 5,   0,  0,   227, 34,  162, 161, 7,   14, 33,  0,   0,   82, 14, 5,   0,
-                            0,  82, 227, 36, 162, 161, 11,  222, 5,   227, 38, 161, 99,  239, 0,  0};
+u8 g_AreaScript14_17[AREA068_AREASCRIPT14_17_SIZE] = {
+    13,  48, 0,  23, 0, 56, 161, 1,  14, 41, 0, 0,  222, 1,  95,  95,  162, 161, 3, 14,  5,  0,   0,  227, 34, 162,
+    161, 7,  14, 33, 0, 0,  82,  14, 5,  0,  0, 82, 227, 36, 162, 161, 11,  222, 5, 227, 38, 161, 99, 239, 0,  0};
 
-u8 g_AreaScript14_18[64] = {14,  110, 0,   0,   201, 1,   253, 161, 4,   80,  162, 95,  95,  95, 95,  95,
-                            178, 0,   162, 145, 0,   48,  159, 227, 35,  162, 161, 8,   222, 2,  178, 2,
-                            222, 3,   2,   250, 4,   227, 37,  238, 14,  111, 0,   1,   162, 95, 95,  95,
-                            95,  95,  162, 238, 14,  110, 0,   0,   253, 177, 6,   162, 161, 99, 239, 0};
+u8 g_AreaScript14_18[AREA068_AREASCRIPT14_18_SIZE] = {
+    14,  110, 0,  0,   201, 1,  253, 161, 4,   80,  162, 95, 95,  95,  95, 95,  178, 0,   162, 145, 0, 48,
+    159, 227, 35, 162, 161, 8,  222, 2,   178, 2,   222, 3,  2,   250, 4,  227, 37,  238, 14,  111, 0, 1,
+    162, 95,  95, 95,  95,  95, 162, 238, 14,  110, 0,   0,  253, 177, 6,  162, 161, 99,  239, 0};
 
-u8 g_AreaScript14_19[20] = {161, 7, 14, 33, 0, 0, 82, 14, 5, 0, 0, 82, 161, 11, 222, 4, 161, 99, 239, 0};
+u8 g_AreaScript14_19[AREA068_AREASCRIPT14_19_SIZE] = {161, 7,  14,  33, 0,   0, 82,  14, 5,   0,
+                                                      0,   82, 161, 11, 222, 4, 161, 99, 239, 0};
 
-u8 g_AreaScript14_20[32] = {161, 3, 95, 217, 227, 34,  162, 161, 7,   14, 33,  0,  0,   82, 14,  5,
-                            0,   0, 82, 227, 36,  162, 161, 11,  222, 5,  227, 38, 161, 99, 239, 0};
+u8 g_AreaScript14_20[AREA068_AREASCRIPT14_20_SIZE] = {161, 3,  95,  217, 227, 34, 162, 161, 7,   14, 33,
+                                                      0,   0,  82,  14,  5,   0,  0,   82,  227, 36, 162,
+                                                      161, 11, 222, 5,   227, 38, 161, 99,  239, 0};
 
-u8 g_AreaScript14_21[24] = {201, 1,   13, 46, 5,   23,  5, 56,  95, 95,  95, 227,
-                            41,  145, 0,  48, 159, 160, 1, 161, 1,  201, 0,  239};
+u8 g_AreaScript14_21[AREA068_AREASCRIPT14_21_SIZE] = {201, 1,   13, 46, 5,   23,  5, 56,  95, 95,  95, 227,
+                                                      41,  145, 0,  48, 159, 160, 1, 161, 1,  201, 0,  239};
 
-u8 g_AreaScript14_22[12] = {13, 46, 0, 22, 0, 56, 161, 1, 239, 0, 0, 0};
+u8 g_AreaScript14_22[AREA068_AREASCRIPT14_22_SIZE] = {13, 46, 0, 22, 0, 56, 161, 1, 239, 0, 0, 0};
 
-u8 g_AreaScript14_23[12] = {13, 47, 0, 22, 0, 56, 161, 1, 239, 0, 0, 0};
+u8 g_AreaScript14_23[AREA068_AREASCRIPT14_23_SIZE] = {13, 47, 0, 22, 0, 56, 161, 1, 239, 0, 0, 0};
 
-u8 g_AreaScript14_24[16] = {201, 1, 95, 95, 162, 161, 2, 227, 45, 162, 161, 99, 239, 0, 0, 0};
+u8 g_AreaScript14_24[AREA068_AREASCRIPT14_24_SIZE] = {201, 1, 95, 95, 162, 161, 2, 227, 45, 162, 161, 99, 239, 0, 0, 0};
 
-u8 g_AreaScript14_25[8] = {161, 3, 222, 7, 161, 99, 239, 0};
+u8 g_AreaScript14_25[AREA068_AREASCRIPT14_25_SIZE] = {161, 3, 222, 7, 161, 99, 239, 0};
 
-u8 g_AreaScript14_26[12] = {161, 3, 222, 8, 95, 95, 160, 5, 161, 99, 239, 0};
+u8 g_AreaScript14_26[AREA068_AREASCRIPT14_26_SIZE] = {161, 3, 222, 8, 95, 95, 160, 5, 161, 99, 239, 0};
 
-u8 g_AreaScript14_27[28] = {201, 1, 13,  46, 5,   23, 5,   56, 95,  95, 95,  95, 227, 46,
-                            160, 1, 161, 2,  227, 47, 160, 3,  161, 3,  201, 0,  239, 0};
+u8 g_AreaScript14_27[AREA068_AREASCRIPT14_27_SIZE] = {201, 1, 13,  46, 5,   23, 5,   56, 95,  95, 95,  95, 227, 46,
+                                                      160, 1, 161, 2,  227, 47, 160, 3,  161, 3,  201, 0,  239, 0};
 
-u8 g_AreaScript14_28[12] = {13, 46, 0, 22, 0, 56, 161, 3, 239, 0, 0, 0};
+u8 g_AreaScript14_28[AREA068_AREASCRIPT14_28_SIZE] = {13, 46, 0, 22, 0, 56, 161, 3, 239, 0, 0, 0};
 
-u8 g_AreaScript14_29[12] = {13, 47, 5, 22, 0, 56, 161, 3, 239, 0, 0, 0};
+u8 g_AreaScript14_29[AREA068_AREASCRIPT14_29_SIZE] = {13, 47, 5, 22, 0, 56, 161, 3, 239, 0, 0, 0};
 
-u8 g_AreaScript14_30[12] = {161, 1, 147, 0, 48, 159, 95, 160, 3, 161, 99, 239};
+u8 g_AreaScript14_30[AREA068_AREASCRIPT14_30_SIZE] = {161, 1, 147, 0, 48, 159, 95, 160, 3, 161, 99, 239};
 
-u8 g_AreaScript14_31[4] = {161, 99, 239, 0};
+u8 g_AreaScript14_31[AREA068_AREASCRIPT14_31_SIZE] = {161, 99, 239, 0};
 
-u8 g_AreaScript14_32[24] = {201, 1,  13, 48, 5,   25, 5,   56, 14,  110, 0, 0,
-                            253, 95, 95, 95, 227, 44, 161, 99, 239, 0,   0, 0};
+u8 g_AreaScript14_32[AREA068_AREASCRIPT14_32_SIZE] = {201, 1,  13, 48, 5,   25, 5,   56, 14,  110, 0, 0,
+                                                      253, 95, 95, 95, 227, 44, 161, 99, 239, 0,   0, 0};
 
-u8 g_AreaScript14_33[12] = {13, 46, 0, 23, 0, 56, 161, 99, 239, 0, 0, 0};
+u8 g_AreaScript14_33[AREA068_AREASCRIPT14_33_SIZE] = {13, 46, 0, 23, 0, 56, 161, 99, 239, 0, 0, 0};
 
-u8 g_AreaScript14_34[12] = {13, 48, 0, 23, 0, 56, 161, 99, 239, 0, 0, 0};
+u8 g_AreaScript14_34[AREA068_AREASCRIPT14_34_SIZE] = {13, 48, 0, 23, 0, 56, 161, 99, 239, 0, 0, 0};
 
-u8 g_AreaScript14_35[12] = {145, 0, 48, 159, 160, 1, 161, 99, 239, 0, 0, 0};
+u8 g_AreaScript14_35[AREA068_AREASCRIPT14_35_SIZE] = {145, 0, 48, 159, 160, 1, 161, 99, 239, 0, 0, 0};
 
-u8* g_AreaScripts14[36] = {
+u8* g_AreaScripts14[AREA068_AREASCRIPTS14_SIZE] = {
     g_AreaScript14_0,  g_AreaScript14_1,  g_AreaScript14_2,  g_AreaScript14_3,  g_AreaScript14_4,  g_AreaScript14_5,
     g_AreaScript14_6,  g_AreaScript14_7,  g_AreaScript14_8,  g_AreaScript14_9,  g_AreaScript14_10, g_AreaScript14_11,
     g_AreaScript14_12, g_AreaScript14_13, g_AreaScript14_14, g_AreaScript14_15, g_AreaScript14_16, g_AreaScript14_17,
@@ -771,36 +783,39 @@ u8* g_AreaScripts14[36] = {
     g_AreaScript14_24, g_AreaScript14_25, g_AreaScript14_26, g_AreaScript14_27, g_AreaScript14_28, g_AreaScript14_29,
     g_AreaScript14_30, g_AreaScript14_31, g_AreaScript14_32, g_AreaScript14_33, g_AreaScript14_34, g_AreaScript14_35};
 
-u8 g_AreaCameraScript0[4] = {239, 0, 0, 0};
+u8 g_AreaCameraScript0[AREA068_AREACAMERASCRIPT0_SIZE] = {239, 0, 0, 0};
 
-u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
+u8* g_AreaCameraScripts[AREA068_AREACAMERASCRIPTS_SIZE] = {g_AreaCameraScript0};
 
-u8 g_AreaSetupChain0[16] = {241, 2, 2, 208, 0, 0, 81, 253, 208, 0, 0, 96, 254, 255, 0, 0};
+u8 g_AreaSetupChain0[AREA068_AREASETUPCHAIN0_SIZE] = {241, 2, 2, 208, 0, 0, 81, 253, 208, 0, 0, 96, 254, 255, 0, 0};
 
-u8 g_AreaSetupChain1[16] = {241, 2, 2, 208, 0, 0, 83, 253, 208, 0, 0, 97, 254, 255, 0, 0};
+u8 g_AreaSetupChain1[AREA068_AREASETUPCHAIN1_SIZE] = {241, 2, 2, 208, 0, 0, 83, 253, 208, 0, 0, 97, 254, 255, 0, 0};
 
-u8 g_AreaSetupChain2[16] = {241, 2, 2, 208, 0, 0, 84, 253, 208, 0, 0, 98, 254, 255, 0, 0};
+u8 g_AreaSetupChain2[AREA068_AREASETUPCHAIN2_SIZE] = {241, 2, 2, 208, 0, 0, 84, 253, 208, 0, 0, 98, 254, 255, 0, 0};
 
-u8 g_AreaSetupChain3[16] = {241, 2, 2, 208, 0, 0, 85, 253, 208, 0, 0, 100, 254, 255, 0, 0};
+u8 g_AreaSetupChain3[AREA068_AREASETUPCHAIN3_SIZE] = {241, 2, 2, 208, 0, 0, 85, 253, 208, 0, 0, 100, 254, 255, 0, 0};
 
-u8 g_AreaSetupChain4[16] = {241, 2, 2, 208, 0, 0, 86, 253, 208, 0, 0, 99, 254, 255, 0, 0};
+u8 g_AreaSetupChain4[AREA068_AREASETUPCHAIN4_SIZE] = {241, 2, 2, 208, 0, 0, 86, 253, 208, 0, 0, 99, 254, 255, 0, 0};
 
-u8 g_AreaSetupChain5[16] = {241, 2, 2, 208, 0, 0, 88, 253, 208, 0, 0, 101, 254, 255, 0, 0};
+u8 g_AreaSetupChain5[AREA068_AREASETUPCHAIN5_SIZE] = {241, 2, 2, 208, 0, 0, 88, 253, 208, 0, 0, 101, 254, 255, 0, 0};
 
-u8 g_AreaSetupChain6[32] = {249, 11,  241, 2, 6,   208, 0,   0, 2,   253, 241, 11,  2,   208, 0, 0,
-                            3,   253, 208, 0, 255, 255, 208, 8, 128, 3,   254, 254, 255, 0,   0, 0};
+u8 g_AreaSetupChain6[AREA068_AREASETUPCHAIN6_SIZE] = {249, 11, 241, 2, 6,   208, 0,   0,   2, 253, 241,
+                                                      11,  2,  208, 0, 0,   3,   253, 208, 0, 255, 255,
+                                                      208, 8,  128, 3, 254, 254, 255, 0,   0, 0};
 
-u8 g_AreaSetupChain7[20] = {249, 11, 241, 11, 2, 208, 0, 0, 49, 253, 208, 0, 0, 48, 208, 8, 128, 14, 254, 255};
+u8 g_AreaSetupChain7[AREA068_AREASETUPCHAIN7_SIZE] = {249, 11, 241, 11, 2,   208, 0,   0,  49,  253,
+                                                      208, 0,  0,   48, 208, 8,   128, 14, 254, 255};
 
-u8 g_AreaSetupChain8[12] = {208, 0, 255, 255, 208, 8, 128, 25, 255, 0, 0, 0};
+u8 g_AreaSetupChain8[AREA068_AREASETUPCHAIN8_SIZE] = {208, 0, 255, 255, 208, 8, 128, 25, 255, 0, 0, 0};
 
-u8 g_AreaSetupChain9[20] = {249, 11, 241, 11, 2, 208, 0, 0, 42, 253, 208, 0, 0, 43, 208, 8, 128, 14, 254, 255};
+u8 g_AreaSetupChain9[AREA068_AREASETUPCHAIN9_SIZE] = {249, 11, 241, 11, 2,   208, 0,   0,  42,  253,
+                                                      208, 0,  0,   43, 208, 8,   128, 14, 254, 255};
 
-u8* g_AreaSetupLists[10] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2, g_AreaSetupChain3,
-                            g_AreaSetupChain4, g_AreaSetupChain5, g_AreaSetupChain6, g_AreaSetupChain7,
-                            g_AreaSetupChain8, g_AreaSetupChain9};
+u8* g_AreaSetupLists[AREA068_AREASETUPLISTS_SIZE] = {
+    g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2, g_AreaSetupChain3, g_AreaSetupChain4,
+    g_AreaSetupChain5, g_AreaSetupChain6, g_AreaSetupChain7, g_AreaSetupChain8, g_AreaSetupChain9};
 
-PanelPiece g_AreaDefTarget0[8] = {
+PanelPiece g_AreaDefTarget0[AREA068_DEF_TARGET0_COUNT] = {
     {12, {{16, 32, 0}, {-16, 32, 0}, {16, 32, -208}, {-16, 32, -208}},       {0, ONE, 0},   {0xFA13, 0xFA0C, 0xAC13, 0xAC0C}},
     {12, {{-16, 0, 0}, {-16, 0, -208}, {-16, 32, 0}, {-16, 32, -208}},       {-ONE, 57, 0}, {0xFF00, 0xAC00, 0xFF06, 0xAC06}},
     {12, {{16, 0, 0}, {16, 32, 0}, {16, 0, -208}, {16, 32, -208}},           {ONE, 0, 0},   {0xFF00, 0xFF06, 0xAA00, 0xAA06}},
@@ -826,20 +841,25 @@ PanelPiece g_AreaDefTarget0[8] = {
      {0xD833, 0xF133, 0xD821, 0xF121}                                                                                       },
 };
 
-AreaDefRow g_AreaDefRows[1] = {
+AreaDefRow g_AreaDefRows[AREA068_AREADEFROWS_SIZE] = {
     {{8, 0, 0, 0}, g_AreaDefTarget0}
 };
 
-Callback g_AreaAreaScripts[9] = {Area_ClaimPartySlot1Type4, Area_ClaimPartySlot2Type4, Area_RunSubStep,
-                                 Area_RunWideSlide,         Area_ClaimPartySlot1Type1, Area_ClaimPartySlot2Type1,
-                                 Area_DoNothing2,           Area_ClaimPartySlot1Type3, Area_ClaimPartySlot2Type3};
+Callback g_AreaAreaScripts[AREA068_AREAAREASCRIPTS_SIZE] = {
+    Area_ClaimPartySlot1Type4, Area_ClaimPartySlot2Type4, Area_RunSubStep,
+    Area_RunWideSlide,         Area_ClaimPartySlot1Type1, Area_ClaimPartySlot2Type1,
+    Area_DoNothing2,           Area_ClaimPartySlot1Type3, Area_ClaimPartySlot2Type3};
 
 /* D_801F4D64 */
-u16 g_AreaAnswerScriptMessages[4] = {39, 0xFFFF, 0xFFFF, 49};
+/* D_801F4D64 */
+u16 g_AreaAnswerScriptMessages[AREA068_ANSWER_MESSAGE_COUNT] ALIGNED(4)   = {39, 0xFFFF};
+/* g_AreaCafeWellAnswerMessages */
+/* D_801F4D68 */
+u16 g_AreaCafeWellAnswerMessages[AREA068_ANSWER_MESSAGE_COUNT] ALIGNED(4) = {0xFFFF, 49};
 
-Callback g_AreaSteps[7] = {Area_AnswerPickMessageScript, Area_AnswerPickScript2,    Area_AnswerMasterApprentice,
-                           Area_AnswerMasterSubStep3,    Area_AnswerMasterSubStep5, Area_AnswerMasterFarewell,
-                           Area_AnswerFarewell};
+Callback g_AreaSteps[AREA068_AREASTEPS_SIZE] = {
+    Area_AnswerPickMessageScript, Area_AnswerPickScript2,    Area_AnswerMasterApprentice, Area_AnswerMasterSubStep3,
+    Area_AnswerMasterSubStep5,    Area_AnswerMasterFarewell, Area_AnswerFarewell};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -863,16 +883,16 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F4DCC */
-Callback g_AreaCafeSlideSmallStepHandlers[2] = {Area_SlideStartSmall, Area_SlideStepSmall};
+Callback g_AreaCafeSlideSmallStepHandlers[AREA068_SLIDE_STEP_COUNT] = {Area_SlideStartSmall, Area_SlideStepSmall};
 
 /* D_801F4DD4 */
-s8 g_AreaCafeSlideSmallOffsets[16] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
+s8 g_AreaCafeSlideSmallOffsets[AREA068_SLIDE_OFFSET_COUNT] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 
 /* D_801F4DE4 */
-Callback g_AreaCafeSlideWideStepHandlers[2] = {Area_SlideStartWide, Area_SlideStepWide};
+Callback g_AreaCafeSlideWideStepHandlers[AREA068_SLIDE_STEP_COUNT] = {Area_SlideStartWide, Area_SlideStepWide};
 
 /* D_801F4DEC */
-s8 g_AreaCafeSlideWideOffsets[16] = {-2, 0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0};
+s8 g_AreaCafeSlideWideOffsets[AREA068_SLIDE_OFFSET_COUNT] = {-2, 0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0, -2, 0, 2, 0};
 
 /* D_801F4DFC */
 u8 g_WellLowerTimer    ALIGNED(4) = 0;

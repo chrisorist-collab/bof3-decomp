@@ -6,13 +6,81 @@
 
 #include "overlays/area/worlds/world00.h"
 
-/* The owner is src/engine/game/00/game_00.h; that header is not visible to this
- * overlay, so keep the local declaration with the owner's volatile qualifier. */
+#define AREA037_BANNER_COORD_COUNT 4
+#define AREA037_BANNER_COUNT       2
+#define AREA037_UNUSED_FLAG_COUNT  8
 
-/* The cell tables the actor placement reads: the x and y byte cells and the z
- * value, indexed by the actor param byte. */
-extern u8  D_801F3B34[];
-extern u8  D_801F3B38[];
-extern s16 D_801F3B3C[];
+enum {
+    AREA037_EXITS_SIZE                   = 228,
+    AREA037_UNK2C_SIZE                   = 32,
+    AREA037_SETUPSTREAM_SIZE             = 352,
+    AREA037_WYNDIALOWERSETUPSTREAM1_SIZE = 140,
+    AREA037_WYNDIALOWERSETUPSTREAM2_SIZE = 1004,
+    AREA037_SCRIPT0_SIZE                 = 4,
+    AREA037_SCRIPT1_SIZE                 = 12,
+    AREA037_SCRIPT2_SIZE                 = 12,
+    AREA037_SCRIPT3_SIZE                 = 72,
+    AREA037_SCRIPT4_SIZE                 = 72,
+    AREA037_SCRIPT5_SIZE                 = 20,
+    AREA037_SCRIPT6_SIZE                 = 28,
+    AREA037_SCRIPT7_SIZE                 = 8,
+    AREA037_SCRIPT8_SIZE                 = 64,
+    AREA037_SCRIPT9_SIZE                 = 20,
+    AREA037_SCRIPT10_SIZE                = 20,
+    AREA037_SCRIPT11_SIZE                = 20,
+    AREA037_SCRIPTS_SIZE                 = 12,
+    AREA037_SCRIPT14_0_SIZE              = 4,
+    AREA037_SCRIPT14_1_SIZE              = 8,
+    AREA037_SCRIPT14_2_SIZE              = 8,
+    AREA037_SCRIPT14_3_SIZE              = 4,
+    AREA037_SCRIPT14_4_SIZE              = 8,
+    AREA037_SCRIPT14_5_SIZE              = 20,
+    AREA037_SCRIPT14_6_SIZE              = 16,
+    AREA037_SCRIPT14_7_SIZE              = 36,
+    AREA037_SCRIPT14_8_SIZE              = 28,
+    AREA037_SCRIPT14_9_SIZE              = 60,
+    AREA037_SCRIPT14_10_SIZE             = 64,
+    AREA037_SCRIPT14_11_SIZE             = 4,
+    AREA037_SCRIPT14_12_SIZE             = 92,
+    AREA037_SCRIPT14_14_SIZE             = 100,
+    AREA037_SCRIPT14_13_SIZE             = 96,
+    AREA037_SCRIPTS14_SIZE               = 15,
+    AREA037_SETUPCHAIN0_SIZE             = 12,
+    AREA037_SETUPCHAIN1_SIZE             = 12,
+    AREA037_SETUPCHAIN2_SIZE             = 12,
+    AREA037_SETUPCHAIN3_SIZE             = 12,
+    AREA037_SETUPCHAIN4_SIZE             = 12,
+    AREA037_SETUPCHAIN5_SIZE             = 28,
+    AREA037_SETUPCHAIN6_SIZE             = 28,
+    AREA037_SETUPCHAIN7_SIZE             = 28,
+    AREA037_SETUPCHAIN8_SIZE             = 28,
+    AREA037_SETUPCHAIN9_SIZE             = 28,
+    AREA037_SETUPCHAIN10_SIZE            = 44,
+    AREA037_SETUPCHAIN11_SIZE            = 44,
+    AREA037_SETUPCHAIN12_SIZE            = 44,
+    AREA037_SETUPCHAIN13_SIZE            = 28,
+    AREA037_SETUPCHAIN14_SIZE            = 28,
+    AREA037_SETUPCHAIN15_SIZE            = 40,
+    AREA037_SETUPCHAIN16_SIZE            = 40,
+    AREA037_SETUPCHAIN17_SIZE            = 40,
+    AREA037_SETUPCHAIN18_SIZE            = 40,
+    AREA037_SETUPCHAIN19_SIZE            = 40,
+    AREA037_SETUPCHAIN20_SIZE            = 40,
+    AREA037_SETUPCHAIN21_SIZE            = 40,
+    AREA037_SETUPCHAIN22_SIZE            = 40,
+    AREA037_SETUPCHAIN23_SIZE            = 12,
+    AREA037_SETUPCHAIN24_SIZE            = 12,
+    AREA037_SETUPCHAIN25_SIZE            = 12,
+    AREA037_SETUPCHAIN26_SIZE            = 12,
+    AREA037_SETUPCHAIN27_SIZE            = 24,
+    AREA037_SETUPCHAIN28_SIZE            = 24,
+    AREA037_SETUPCHAIN29_SIZE            = 24,
+    AREA037_SETUPCHAIN30_SIZE            = 24,
+    AREA037_SETUPLISTS_SIZE              = 31,
+    AREA037_STEPS_SIZE                   = 22,
+    AREA037_CAMERASCRIPT0_SIZE           = 12,
+    AREA037_CAMERASCRIPTS_SIZE           = 1,
+    AREA037_AREASCRIPTS_SIZE             = 1,
+};
 
 #endif
