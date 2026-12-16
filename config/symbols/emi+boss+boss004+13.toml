@@ -15,8 +15,8 @@ Boss_DropCharredBody = { addr = 0x800C1A4C, type = "func", source = "Counts down
 Boss_StepScriptAnimation = { addr = 0x800C1B9C, type = "func", source = "Same body as the copies of Actor_StepScriptAnimation in 12 images: Calls Script_AnimStepLoop." }
 Boss_EnemyScriptMode = { addr = 0x800C1BBC, type = "func", source = "enemy script mode handler of the boss's first enemy, the routine Boss_InitEnemyScript passes to Boss_StartEnemyScript" }
 Boss_DoNothing = { addr = 0x800C1BF4, type = "func", source = "empty body" }
-Boss_DoNothing_800C1BFC = { addr = 0x800C1BFC, type = "func", source = "empty body" }
-Boss_DoNothing_800C1C04 = { addr = 0x800C1C04, type = "func", source = "empty body" }
+Boss_EnemyScriptIdle1 = { addr = 0x800C1BFC, type = "func", source = "empty body" }
+Boss_EnemyScriptIdle2 = { addr = 0x800C1C04, type = "func", source = "empty body" }
 Boss_InstallMinerEngineerHooks = { addr = 0x800C1C0C, type = "func", source = "Installs the boss battle hooks of boss004: Boss_ChooseMinerEngineerEnding into g_BattleChooseEndingHook, Boss_EndMinerEngineerBattle into g_BattleEndHook and Boss_RunMinerEngineerEvent into g_BossBattleEventHook." }
 Boss_RunMinerEngineerEvent = { addr = 0x800C1C44, type = "func", source = "Handles the boss battle events of boss004: g_BossBattleEventHook calls it with the event mode (0 to 6) from the battle loop and tests its u8 result." }
 Boss_ChooseMinerEngineerEnding = { addr = 0x800C1DE4, type = "func", source = "Chooses how the boss battle of boss004 ends (g_BattleChooseEndingHook). On defeat sets g_Game.battle_order to 7, sets 0x80 in g_BattleOptions, runs Battle_EndToArea, sets g_ScenarioState.step_05 to 0x32; otherwise advances g_ScenarioState.step_05, runs Battle_EndToArea." }

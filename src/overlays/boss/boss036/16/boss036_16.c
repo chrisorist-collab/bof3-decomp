@@ -88,7 +88,7 @@ MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C1B64 */
-MATCH static void Boss_DoNothing_800C1B64(void) {
+MATCH static void Boss_EnemyScriptIdle1(void) {
 }
 
 /* func_800C1B6C */
@@ -228,7 +228,7 @@ Callback g_BossStepHandlers[2]             = {Boss_StartLungeAttack, Boss_StepLu
 /* D_800C206C */
 Callback g_BossLungeRetreatStepHandlers[2] = {Boss_RetreatFromLunge, Boss_EndLungeAttack};
 /* D_800C2074 */
-Callback g_BossEnemyScriptModeHandlers[3]  = {Boss_DoNothing, Boss_DoNothing_800C1B64, Boss_SpawnCastOverlay};
+Callback g_BossEnemyScriptModeHandlers[3]  = {Boss_DoNothing, Boss_EnemyScriptIdle1, Boss_SpawnCastOverlay};
 
 /* D_800C2080 */
 Callback g_BossSample5ModeHandlers[12] = {Boss_InitSample5Script,    Battle_EnemyDoNothing,  Battle_EnemyRequestStance,
@@ -237,7 +237,7 @@ Callback g_BossSample5ModeHandlers[12] = {Boss_InitSample5Script,    Battle_Enem
                                           Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  Battle_EnemyReact};
 
 /* D_800C20B0 */
-Callback g_BossSample5ScriptHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1B64, Boss_SpawnCastOverlay};
+Callback g_BossSample5ScriptHandlers[3] = {Boss_DoNothing, Boss_EnemyScriptIdle1, Boss_SpawnCastOverlay};
 
 /* D_800C20BC */
 Callback g_BossCastOverlayModeHandlers[1] = {Boss_UpdateSubStep};

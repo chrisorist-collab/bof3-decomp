@@ -55,7 +55,6 @@ MATCH static void Boss_DropCharredBody(void) {
     Script_AnimStepLoop();
 }
 
-/* Boss_StepScriptAnimation */
 /* func_800C1AD0 */
 MATCH static void Boss_StepScriptAnimation(void) {
     Script_AnimStepLoop();
@@ -71,11 +70,11 @@ MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1B30 */
-MATCH static void Boss_DoNothing_800C1B30(void) {
+MATCH static void Boss_GaryScriptIdle1(void) {
 }
 
 /* func_800C1B38 */
-MATCH static void Boss_DoNothing_800C1B38(void) {
+MATCH static void Boss_GaryScriptIdle2(void) {
 }
 
 /* func_800C1B40 */
@@ -146,15 +145,15 @@ MATCH static void Boss_RunMoguScript(s32 mode) {
 }
 
 /* func_800C1E38 */
-MATCH static void Boss_DoNothing_800C1E38(void) {
+MATCH static void Boss_MoguScriptIdle0(void) {
 }
 
 /* func_800C1E40 */
-MATCH static void Boss_DoNothing_800C1E40(void) {
+MATCH static void Boss_MoguScriptIdle1(void) {
 }
 
 /* func_800C1E48 */
-MATCH static void Boss_DoNothing_800C1E48(void) {
+MATCH static void Boss_MoguScriptIdle2(void) {
 }
 
 /* Shared code, placed here for link order. */
@@ -276,7 +275,7 @@ Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDa
 /* D_800C2204 */
 Callback g_BossGaryCollapseStepHandlers[3] = {Boss_StartCharCollapse, Boss_DropCharredBody, Boss_StepScriptAnimation};
 /* D_800C2210 */
-Callback g_BossGaryScriptHandlers[3]       = {Boss_DoNothing, Boss_DoNothing_800C1B30, Boss_DoNothing_800C1B38};
+Callback g_BossGaryScriptHandlers[3]       = {Boss_DoNothing, Boss_GaryScriptIdle1, Boss_GaryScriptIdle2};
 
 /* D_800C221C */
 Callback g_BossMoguModeHandlers[12] = {
@@ -291,4 +290,4 @@ Callback g_BossMoguHitStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyU
 /* D_800C2264 */
 Callback g_BossMoguCollapseStepHandlers[3] = {Boss_StartCharTimer, Boss_DropMoguBody, Boss_LoopMoguAnim};
 /* D_800C2270 */
-Callback g_BossMoguScriptHandlers[3] = {Boss_DoNothing_800C1E38, Boss_DoNothing_800C1E40, Boss_DoNothing_800C1E48};
+Callback g_BossMoguScriptHandlers[3]       = {Boss_MoguScriptIdle0, Boss_MoguScriptIdle1, Boss_MoguScriptIdle2};

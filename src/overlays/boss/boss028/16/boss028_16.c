@@ -40,9 +40,8 @@ MATCH void Boss_SpawnDropEffect(void) {
     }
 }
 
-/* Boss_DoNothing_800C1A08 */
 /* func_800C1A08 */
-MATCH static void Boss_DoNothing_800C1A08(void) {
+MATCH static void Boss_DropStepIdle2(void) {
 }
 
 /* func_800C1A10 */
@@ -71,11 +70,11 @@ MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1B30 */
-MATCH static void Boss_DoNothing_800C1B30(void) {
+MATCH static void Boss_EnemyScriptIdle1(void) {
 }
 
 /* func_800C1B38 */
-MATCH static void Boss_DoNothing_800C1B38(void) {
+MATCH static void Boss_EnemyScriptIdle2(void) {
 }
 
 /* Shared code, placed here for link order. */
@@ -241,11 +240,11 @@ Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNoth
                                    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,  Battle_EnemyReact};
 
 /* D_800C2184 */
-Callback g_BossStepHandlers[3]            = {Boss_StartDropAttack, Boss_SpawnDropEffect, Boss_DoNothing_800C1A08};
+Callback g_BossStepHandlers[3]            = {Boss_StartDropAttack, Boss_SpawnDropEffect, Boss_DropStepIdle2};
 /* D_800C2190 */
 Callback g_BossDropHitStepHandlers[2]     = {Boss_ApplyPartyHit, Boss_RaiseEffectPlaying};
 /* D_800C2198 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1B30, Boss_DoNothing_800C1B38};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_EnemyScriptIdle1, Boss_EnemyScriptIdle2};
 
 /* D_800C21A4 */
 Callback g_BossDropEffectModeHandlers[2] = {Boss_UpdateDropEffect, Boss_UpdateDropShadow};

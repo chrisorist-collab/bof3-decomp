@@ -11,7 +11,7 @@ Boss_RetreatFromLunge = { addr = 0x800C1A98, type = "func", source = "Moves the 
 Boss_EndLungeAttack = { addr = 0x800C1AE8, type = "func", source = "Completes Angler's lunge retreat, raising effect-playing and resetting the enemy turn." }
 Boss_EnemyScriptMode = { addr = 0x800C1B24, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing = { addr = 0x800C1B5C, type = "func", source = "empty body" }
-Boss_DoNothing_800C1B64 = { addr = 0x800C1B64, type = "func", source = "empty body" }
+Boss_EnemyScriptIdle1 = { addr = 0x800C1B64, type = "func", source = "empty body" }
 Boss_SpawnCastOverlay = { addr = 0x800C1B6C, type = "func", source = "Allocates a boss cast overlay copying the active enemy battler." }
 Boss_RunSample5Mode = { addr = 0x800C1C98, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_InitSample5Script = { addr = 0x800C1CDC, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }

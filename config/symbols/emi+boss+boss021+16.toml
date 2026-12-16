@@ -10,13 +10,13 @@ Boss_StartDeath = { addr = 0x800C18FC, type = "func", source = "requests the def
 Boss_EnemyScriptMode = { addr = 0x800C198C, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_EmitaiClearAction = { addr = 0x800C19C4, type = "func", source = "Clears the queued battle action in boss021 (Emitai, ident bosses.tsv)." }
 Boss_DoNothing = { addr = 0x800C19D4, type = "func", source = "empty body" }
-Boss_DoNothing_800C19DC = { addr = 0x800C19DC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Boss_EmitaiScriptIdle2 = { addr = 0x800C19DC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Boss_RunGolemMode = { addr = 0x800C19E4, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_InitGolemScript = { addr = 0x800C1A28, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_RunGolemScript = { addr = 0x800C1A80, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
-Boss_DoNothing_800C1AB8 = { addr = 0x800C1AB8, type = "func", source = "empty body" }
-Boss_DoNothing_800C1AC0 = { addr = 0x800C1AC0, type = "func", source = "empty body" }
-Boss_DoNothing_800C1AC8 = { addr = 0x800C1AC8, type = "func", source = "empty body" }
+Boss_GolemScriptIdle0 = { addr = 0x800C1AB8, type = "func", source = "empty body" }
+Boss_GolemScriptIdle1 = { addr = 0x800C1AC0, type = "func", source = "empty body" }
+Boss_GolemScriptIdle2 = { addr = 0x800C1AC8, type = "func", source = "empty body" }
 Boss_InstallBattleHooks = { addr = 0x800C1AD0, type = "func", source = "Installs the boss battle hooks of boss021: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
 Boss_RunBattleEvent = { addr = 0x800C1B08, type = "func", source = "Handles the boss battle events of boss021: g_BossBattleEventHook calls it with the event mode (0 to 6) from the battle loop and tests its u8 result." }
 Boss_ChooseBattleEnding = { addr = 0x800C1C18, type = "func", source = "Chooses how the boss battle of boss021 ends (g_BattleChooseEndingHook). On victory sets script variable 0 to 0x0A, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }

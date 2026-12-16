@@ -38,11 +38,11 @@ MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C192C */
-MATCH static void Boss_DoNothing_800C192C(void) {
+MATCH static void Boss_AmmoniteScriptIdle1(void) {
 }
 
 /* func_800C1934 */
-MATCH static void Boss_DoNothing_800C1934(void) {
+MATCH static void Boss_AmmoniteScriptIdle2(void) {
 }
 
 /* func_800C193C */
@@ -61,15 +61,15 @@ MATCH static void Boss_RunSample6Script(s32 mode) {
 }
 
 /* func_800C1A1C */
-MATCH static void Boss_DoNothing_800C1A1C(void) {
+MATCH static void Boss_Sample6ScriptIdle0(void) {
 }
 
 /* func_800C1A24 */
-MATCH static void Boss_DoNothing_800C1A24(void) {
+MATCH static void Boss_Sample6ScriptIdle1(void) {
 }
 
 /* func_800C1A2C */
-MATCH static void Boss_DoNothing_800C1A2C(void) {
+MATCH static void Boss_Sample6ScriptIdle2(void) {
 }
 
 /* func_800C1A34 */
@@ -140,7 +140,7 @@ Callback g_BossModeHandlers[12] = {Boss_InitAmmoniteScript,   Battle_EnemyDoNoth
                                    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
 
 /* D_800C1C54 */
-Callback g_BossAmmoniteScriptHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C192C, Boss_DoNothing_800C1934};
+Callback g_BossAmmoniteScriptHandlers[3] = {Boss_DoNothing, Boss_AmmoniteScriptIdle1, Boss_AmmoniteScriptIdle2};
 
 /* D_800C1C60 */
 Callback g_BossSample6ModeHandlers[12] = {
@@ -149,4 +149,4 @@ Callback g_BossSample6ModeHandlers[12] = {
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1C90 */
-Callback g_BossSample6ScriptHandlers[3] = {Boss_DoNothing_800C1A1C, Boss_DoNothing_800C1A24, Boss_DoNothing_800C1A2C};
+Callback g_BossSample6ScriptHandlers[3] = {Boss_Sample6ScriptIdle0, Boss_Sample6ScriptIdle1, Boss_Sample6ScriptIdle2};

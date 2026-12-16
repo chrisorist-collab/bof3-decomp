@@ -59,7 +59,7 @@ MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C19E0 */
-MATCH void Boss_DoNothing_800C19E0(void) {
+MATCH void Boss_ClawScriptIdle2(void) {
 }
 
 /* func_800C19E8 */
@@ -104,12 +104,11 @@ MATCH static void Boss_RedirectCawerTarget(void) {
 }
 
 /* func_800C1B74 */
-MATCH void Boss_DoNothing_800C1B74(void) {
+MATCH void Boss_CawerScriptIdle1(void) {
 }
 
-/* Boss_DoNothing_800C1B7C */
 /* func_800C1B7C */
-MATCH static void Boss_DoNothing_800C1B7C(void) {
+MATCH static void Boss_CawerScriptIdle2(void) {
 }
 
 /* func_800C1B84 */
@@ -145,11 +144,11 @@ MATCH static void Boss_RedirectPatrioTarget(void) {
 }
 
 /* func_800C1CC8 */
-MATCH void Boss_DoNothing_800C1CC8(void) {
+MATCH void Boss_PatrioScriptIdle1(void) {
 }
 
 /* func_800C1CD0 */
-MATCH void Boss_DoNothing_800C1CD0(void) {
+MATCH void Boss_PatrioScriptIdle2(void) {
 }
 
 /* func_800C1CD8 */
@@ -228,11 +227,11 @@ MATCH static void Boss_ShakeDodai(void) {
 }
 
 /* func_800C2064 */
-MATCH static void Boss_DoNothing_800C2064(void) {
+MATCH static void Boss_DodaiShakeStepIdle1(void) {
 }
 
 /* func_800C206C */
-MATCH static void Boss_DoNothing_800C206C(void) {
+MATCH static void Boss_DodaiShakeStepIdle2(void) {
 }
 
 /* func_800C2074 */
@@ -256,7 +255,7 @@ MATCH static void Boss_PlayDodaiHitSE(void) {
 }
 
 /* func_800C210C */
-MATCH static void Boss_DoNothing_800C210C(void) {
+MATCH static void Boss_DodaiScriptIdle2(void) {
 }
 
 /* func_800C2114 */
@@ -584,7 +583,7 @@ Callback g_BossModeHandlers[12] = {
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2CDC */
-Callback g_BossClawScriptHandlers[3] = {Boss_RedirectClawTarget, Boss_DoNothing, Boss_DoNothing_800C19E0};
+Callback g_BossClawScriptHandlers[3] = {Boss_RedirectClawTarget, Boss_DoNothing, Boss_ClawScriptIdle2};
 
 /* D_800C2CE8 */
 Callback g_BossCawerModeHandlers[12] = {
@@ -593,7 +592,7 @@ Callback g_BossCawerModeHandlers[12] = {
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2D18 */
-Callback g_BossCawerScriptHandlers[3] = {Boss_RedirectCawerTarget, Boss_DoNothing_800C1B74, Boss_DoNothing_800C1B7C};
+Callback g_BossCawerScriptHandlers[3] = {Boss_RedirectCawerTarget, Boss_CawerScriptIdle1, Boss_CawerScriptIdle2};
 
 /* D_800C2D24 */
 Callback g_BossPatrioModeHandlers[12] = {
@@ -602,7 +601,7 @@ Callback g_BossPatrioModeHandlers[12] = {
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2D54 */
-Callback g_BossPatrioScriptHandlers[3] = {Boss_RedirectPatrioTarget, Boss_DoNothing_800C1CC8, Boss_DoNothing_800C1CD0};
+Callback g_BossPatrioScriptHandlers[3] = {Boss_RedirectPatrioTarget, Boss_PatrioScriptIdle1, Boss_PatrioScriptIdle2};
 
 /* D_800C2D60 */
 Callback g_BossDodaiModeHandlers[13] = {
@@ -616,9 +615,9 @@ Callback g_BossDodaiHitStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_Enemy
                                           Battle_EnemyUpdateRecoil, Boss_CollapseDodai,       Battle_EnemyRunHPChange};
 
 /* D_800C2DAC */
-Callback g_BossDodaiShakeStepHandlers[3] = {Boss_ShakeDodai, Boss_DoNothing_800C2064, Boss_DoNothing_800C206C};
+Callback g_BossDodaiShakeStepHandlers[3] = {Boss_ShakeDodai, Boss_DodaiShakeStepIdle1, Boss_DodaiShakeStepIdle2};
 /* D_800C2DB8 */
-Callback g_BossDodaiScriptHandlers[3]    = {Boss_ClearAction, Boss_PlayDodaiHitSE, Boss_DoNothing_800C210C};
+Callback g_BossDodaiScriptHandlers[3]    = {Boss_ClearAction, Boss_PlayDodaiHitSE, Boss_DodaiScriptIdle2};
 
 /* D_800C2DC4 */
 Cell2 g_BossDodaiTileOrigins[2] = {

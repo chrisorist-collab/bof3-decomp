@@ -23,8 +23,8 @@ extern Callback g_BossOperatorScriptHandlers[];
 /* The enemy-work mode dispatch each installer publishes at script_handler. */
 
 void Boss_DoNothing(void);
-void Boss_DoNothing_800C18FC(void);
-void Boss_DoNothing_800C19EC(void);
-void Boss_DoNothing_800C1A04(void);
+void Boss_WorkerScriptIdle1(void);
+void Boss_OperatorScriptIdle0(void);
+void Boss_OperatorScriptIdle2(void);
 
 #endif

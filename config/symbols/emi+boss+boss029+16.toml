@@ -5,8 +5,8 @@ Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table
 Boss_InitEnemyScript = { addr = 0x800C1848, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_EnemyScriptMode = { addr = 0x800C18A0, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing = { addr = 0x800C18D8, type = "func", source = "empty body" }
-Boss_DoNothing_800C18E0 = { addr = 0x800C18E0, type = "func", source = "empty body" }
-Boss_DoNothing_800C18E8 = { addr = 0x800C18E8, type = "func", source = "empty body" }
+Boss_EnemyScriptIdle1 = { addr = 0x800C18E0, type = "func", source = "empty body" }
+Boss_EnemyScriptIdle2 = { addr = 0x800C18E8, type = "func", source = "empty body" }
 Boss_InstallBattleHooks = { addr = 0x800C18F0, type = "func", source = "Installs the boss battle hooks of boss029: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
 Boss_RunBattleEvent = { addr = 0x800C1928, type = "func", source = "Handles the boss battle events of boss029: ignores every event mode and returns 0." }
 Boss_ChooseBattleEnding = { addr = 0x800C1930, type = "func", source = "Chooses how the boss battle of boss029 ends (g_BattleChooseEndingHook). On victory sets g_ScenarioState.step_05 to 0x1C, runs Battle_EndVictory, sets g_SndBGMId to 0x62; otherwise runs Battle_EndDefeat." }

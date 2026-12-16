@@ -62,7 +62,6 @@ MATCH static void Boss_DropCharredBody(void) {
     Script_AnimStepLoop();
 }
 
-/* Boss_StepScriptAnimation */
 /* func_800C1B9C */
 MATCH static void Boss_StepScriptAnimation(void) {
     Script_AnimStepLoop();
@@ -77,11 +76,11 @@ MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1BFC */
-MATCH static void Boss_DoNothing_800C1BFC(void) {
+MATCH static void Boss_EnemyScriptIdle1(void) {
 }
 
 /* func_800C1C04 */
-MATCH static void Boss_DoNothing_800C1C04(void) {
+MATCH static void Boss_EnemyScriptIdle2(void) {
 }
 
 /* func_800C1C0C */
@@ -154,7 +153,7 @@ Callback g_BossHitStepHandlers[BOSS_HIT_STEP_COUNT] = {Battle_EnemyEnterStep1, B
 /* D_800C2788 */
 Callback g_BossStepHandlers[3]            = {Boss_StartCollapseTimer, Boss_DropCharredBody, Boss_StepScriptAnimation};
 /* D_800C2794 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1BFC, Boss_DoNothing_800C1C04};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_EnemyScriptIdle1, Boss_EnemyScriptIdle2};
 
 /* The 4 bytes from 0x800C1820 to 0x800C1824. */
 const u8 D_800C1820[4] = {

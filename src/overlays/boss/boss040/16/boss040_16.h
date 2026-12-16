@@ -13,9 +13,9 @@ extern Callback g_BossHugeSlugModeHandlers[];
 extern Callback g_BossHugeSlugScriptHandlers[];
 
 void Boss_DoNothing(void);
-void Boss_DoNothing_800C18EC(void);
-void Boss_DoNothing_800C18F4(void);
-void Boss_DoNothing_800C19DC(void);
-void Boss_DoNothing_800C19EC(void);
+void Boss_Sample2ScriptIdle1(void);
+void Boss_Sample2ScriptIdle2(void);
+void Boss_HugeSlugScriptIdle0(void);
+void Boss_HugeSlugScriptIdle2(void);
 
 #endif

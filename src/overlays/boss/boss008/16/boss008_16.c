@@ -127,7 +127,6 @@ MATCH static void Boss_ShrinkDefeatBody(void) {
     SELF(PartyMember)->scale.y = 0;
 }
 
-/* Boss_StepScriptAnimation */
 /* func_800C1C68 */
 MATCH void Boss_StepScriptAnimation(void) {
     Script_AnimStepLoop();
@@ -143,11 +142,11 @@ MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C1CC8 */
-MATCH static void Boss_DoNothing_800C1CC8(void) {
+MATCH static void Boss_TorastScriptIdle1(void) {
 }
 
 /* func_800C1CD0 */
-MATCH static void Boss_DoNothing_800C1CD0(void) {
+MATCH static void Boss_TorastScriptIdle2(void) {
 }
 
 /* func_800C1CD8 */
@@ -166,15 +165,15 @@ MATCH static void Boss_RunKassenScript(s32 mode) {
 }
 
 /* func_800C1DAC */
-MATCH static void Boss_DoNothing_800C1DAC(void) {
+MATCH static void Boss_KassenScriptIdle0(void) {
 }
 
 /* func_800C1DB4 */
-MATCH static void Boss_DoNothing_800C1DB4(void) {
+MATCH static void Boss_KassenScriptIdle1(void) {
 }
 
 /* func_800C1DBC */
-MATCH static void Boss_DoNothing_800C1DBC(void) {
+MATCH static void Boss_KassenScriptIdle2(void) {
 }
 
 /* func_800C1DC4 */
@@ -193,15 +192,15 @@ MATCH static void Boss_RunGaltelScript(s32 mode) {
 }
 
 /* func_800C1E98 */
-MATCH static void Boss_DoNothing_800C1E98(void) {
+MATCH static void Boss_GaltelScriptIdle0(void) {
 }
 
 /* func_800C1EA0 */
-MATCH static void Boss_DoNothing_800C1EA0(void) {
+MATCH static void Boss_GaltelScriptIdle1(void) {
 }
 
 /* func_800C1EA8 */
-MATCH static void Boss_DoNothing_800C1EA8(void) {
+MATCH static void Boss_GaltelScriptIdle2(void) {
 }
 
 /* func_800C1EB0 */
@@ -220,15 +219,15 @@ MATCH static void Boss_RunDoksenScript(s32 mode) {
 }
 
 /* func_800C1F84 */
-MATCH static void Boss_DoNothing_800C1F84(void) {
+MATCH static void Boss_DoksenScriptIdle0(void) {
 }
 
 /* func_800C1F8C */
-MATCH static void Boss_DoNothing_800C1F8C(void) {
+MATCH static void Boss_DoksenScriptIdle1(void) {
 }
 
 /* func_800C1F94 */
-MATCH static void Boss_DoNothing_800C1F94(void) {
+MATCH static void Boss_DoksenScriptIdle2(void) {
 }
 
 /* func_800C1F9C */
@@ -415,7 +414,7 @@ Callback g_BossDefeatSubStepHandlers[2] = {Boss_RunDissolveStep, Boss_StepScript
 Callback g_BossDissolveStepHandlers[4]  = {Boss_StartDissolveFlash, Boss_FlashDissolveTint, Boss_ExpandGlowRing,
                                            Boss_ShrinkDefeatBody};
 /* D_800C26C0 */
-Callback g_BossTorastScriptHandlers[3]  = {Boss_DoNothing, Boss_DoNothing_800C1CC8, Boss_DoNothing_800C1CD0};
+Callback g_BossTorastScriptHandlers[3]  = {Boss_DoNothing, Boss_TorastScriptIdle1, Boss_TorastScriptIdle2};
 
 /* D_800C26CC */
 Callback g_BossKassenModeHandlers[12] = {Boss_InitKassenScript,
@@ -432,7 +431,7 @@ Callback g_BossKassenModeHandlers[12] = {Boss_InitKassenScript,
                                          Battle_EnemyReact};
 
 /* D_800C26FC */
-Callback g_BossKassenScriptHandlers[3] = {Boss_DoNothing_800C1DAC, Boss_DoNothing_800C1DB4, Boss_DoNothing_800C1DBC};
+Callback g_BossKassenScriptHandlers[3] = {Boss_KassenScriptIdle0, Boss_KassenScriptIdle1, Boss_KassenScriptIdle2};
 
 /* D_800C2708 */
 Callback g_BossGaltelModeHandlers[12] = {Boss_InitGaltelScript,
@@ -449,7 +448,7 @@ Callback g_BossGaltelModeHandlers[12] = {Boss_InitGaltelScript,
                                          Battle_EnemyReact};
 
 /* D_800C2738 */
-Callback g_BossGaltelScriptHandlers[3] = {Boss_DoNothing_800C1E98, Boss_DoNothing_800C1EA0, Boss_DoNothing_800C1EA8};
+Callback g_BossGaltelScriptHandlers[3] = {Boss_GaltelScriptIdle0, Boss_GaltelScriptIdle1, Boss_GaltelScriptIdle2};
 
 /* D_800C2744 */
 Callback g_BossDoksenModeHandlers[12] = {Boss_InitDoksenScript,
@@ -466,4 +465,4 @@ Callback g_BossDoksenModeHandlers[12] = {Boss_InitDoksenScript,
                                          Battle_EnemyReact};
 
 /* D_800C2774 */
-Callback g_BossDoksenScriptHandlers[3] = {Boss_DoNothing_800C1F84, Boss_DoNothing_800C1F8C, Boss_DoNothing_800C1F94};
+Callback g_BossDoksenScriptHandlers[3] = {Boss_DoksenScriptIdle0, Boss_DoksenScriptIdle1, Boss_DoksenScriptIdle2};

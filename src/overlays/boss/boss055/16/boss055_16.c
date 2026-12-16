@@ -10,7 +10,6 @@ static u8   Boss_RunBattleEvent(u32 mode);
 static void Boss_ChooseBattleEnding(void);
 static void Boss_EndBattle(void);
 static void Boss_InitLowerLayer(void);
-/* Boss_SyncLowerLayer */
 static void Boss_SyncLowerLayer(void);
 static void Boss_InitUpperLayer(void);
 static void Boss_SyncUpperLayer(void);
@@ -283,11 +282,11 @@ MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C2330 */
-MATCH static void Boss_DoNothing_800C2330(void) {
+MATCH static void Boss_EnemyScriptIdle1(void) {
 }
 
 /* func_800C2338 */
-MATCH static void Boss_DoNothing_800C2338(void) {
+MATCH static void Boss_EnemyScriptIdle2(void) {
 }
 
 /* func_800C2340 */
@@ -366,7 +365,6 @@ MATCH static void Boss_InitLowerLayer(void) {
     SELF(PartyMember)->header.step++;
 }
 
-/* Boss_SyncLowerLayer */
 /* func_800C27E8 */
 MATCH static void Boss_SyncLowerLayer(void) {
     Boss055ScriptIds scripts;
@@ -674,7 +672,7 @@ Callback g_BossCastStepHandlers[BOSS055_CAST_STEP_COUNT]     = {Boss_StartCastAc
 Callback g_BossMagicStepHandlers[BOSS055_MAGIC_STEP_COUNT]   = {
     Boss_StepMagicAnim, Boss_ConsumeMagicAP, Boss_WaitMagicEffect, Boss_ClearPartSync, Boss_EndHolocaustAction};
 /* D_800C35EC */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C2330, Boss_DoNothing_800C2338};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_EnemyScriptIdle1, Boss_EnemyScriptIdle2};
 /* D_800C35F8 */
 Callback g_BossEffectModeHandlers[7]      = {Boss_RunLowerLayer,      Boss_RunUpperLayer,    Boss_RunCoreLayer,
                                              Boss_RunCastOverlay,     Boss_RunStrikeOverlay, Boss_RunReactOverlay,

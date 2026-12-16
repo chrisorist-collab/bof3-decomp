@@ -5,14 +5,14 @@ Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table
 Boss_InitStallionScript = { addr = 0x800C1848, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_EnemyScriptMode = { addr = 0x800C18A0, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing = { addr = 0x800C18D8, type = "func", source = "empty body" }
-Boss_DoNothing_800C18E0 = { addr = 0x800C18E0, type = "func", source = "empty body" }
-Boss_DoNothing_800C18E8 = { addr = 0x800C18E8, type = "func", source = "empty body" }
+Boss_StallionScriptIdle1 = { addr = 0x800C18E0, type = "func", source = "empty body" }
+Boss_StallionScriptIdle2 = { addr = 0x800C18E8, type = "func", source = "empty body" }
 Boss_RunSample10Mode = { addr = 0x800C18F0, type = "func", source = "Dispatches the partner boss's battle mode handlers." }
 Boss_InitSample10Script = { addr = 0x800C1934, type = "func", source = "First entry of the enemy handler table: points the enemy battler at the boss's script and step handlers, sets its sound ids and starts the script loop." }
 Boss_RunSample10Script = { addr = 0x800C1998, type = "func", source = "Dispatches the partner boss's script mode handlers." }
-Boss_DoNothing_800C19D0 = { addr = 0x800C19D0, type = "func", source = "empty body" }
-Boss_DoNothing_800C19D8 = { addr = 0x800C19D8, type = "func", source = "empty body" }
-Boss_DoNothing_800C19E0 = { addr = 0x800C19E0, type = "func", source = "empty body" }
+Boss_Sample10ScriptIdle0 = { addr = 0x800C19D0, type = "func", source = "empty body" }
+Boss_Sample10ScriptIdle1 = { addr = 0x800C19D8, type = "func", source = "empty body" }
+Boss_Sample10ScriptIdle2 = { addr = 0x800C19E0, type = "func", source = "empty body" }
 Boss_InstallStallionHooks = { addr = 0x800C19E8, type = "func", source = "Installs the boss battle hooks of boss024: Boss_ChooseStallionEnding into g_BattleChooseEndingHook, Boss_EndStallionBattle into g_BattleEndHook and Boss_RunStallionEvent into g_BossBattleEventHook." }
 Boss_RunStallionEvent = { addr = 0x800C1A20, type = "func", source = "Handles the boss battle events of boss024: ignores every event mode and returns 0." }
 Boss_ChooseStallionEnding = { addr = 0x800C1A28, type = "func", source = "Chooses how the boss battle of boss024 ends (g_BattleChooseEndingHook). On victory sets script variable 0 to 5, sets BATTLE_RESULT_NO_BGM in g_BattleResult, sets g_SndBGMId to 0x44 and runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }

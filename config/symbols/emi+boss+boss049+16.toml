@@ -4,14 +4,14 @@ Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table
 Boss_InitSample7Script = { addr = 0x800C1848, type = "func", source = "Sets up the current boss enemy of boss049: points its script at D_800C1B1C, its mode handler (member 0xE4) at func_800C18AC and its action table (member 0xE8) at D_800C1B28, flags BATTLER_ACTION_OWN_MODE, sets header.mode (byte 0x01) to 2 and runs Script_AnimStepLoop." }
 Boss_EnemyScriptMode = { addr = 0x800C18AC, type = "func", source = "Dispatches the main boss's script mode handlers." }
 Boss_DoNothing = { addr = 0x800C18E4, type = "func", source = "empty body" }
-Boss_DoNothing_800C18EC = { addr = 0x800C18EC, type = "func", source = "empty body" }
-Boss_DoNothing_800C18F4 = { addr = 0x800C18F4, type = "func", source = "empty body" }
+Boss_Sample7ScriptIdle1 = { addr = 0x800C18EC, type = "func", source = "empty body" }
+Boss_Sample7ScriptIdle2 = { addr = 0x800C18F4, type = "func", source = "empty body" }
 Boss_RunManmoMode = { addr = 0x800C18FC, type = "func", source = "Dispatches the partner boss's battle mode handlers." }
 Boss_InitManmoScript = { addr = 0x800C1940, type = "func", source = "Sets up the current boss enemy of boss049: points its script at D_800C1B1C, its mode handler (member 0xE4) at func_800C19A4 and its action table (member 0xE8) at D_800C1B28, flags BATTLER_ACTION_OWN_MODE, sets header.mode (byte 0x01) to 2 and runs Script_AnimStepLoop." }
 Boss_RunManmoScript = { addr = 0x800C19A4, type = "func", source = "Dispatches the partner boss's script mode handlers." }
-Boss_DoNothing_800C19DC = { addr = 0x800C19DC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
-Boss_DoNothing_800C19E4 = { addr = 0x800C19E4, type = "func", source = "empty body" }
-Boss_DoNothing_800C19EC = { addr = 0x800C19EC, type = "func", source = "empty body" }
+Boss_ManmoScriptIdle0 = { addr = 0x800C19DC, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Boss_ManmoScriptIdle1 = { addr = 0x800C19E4, type = "func", source = "empty body" }
+Boss_ManmoScriptIdle2 = { addr = 0x800C19EC, type = "func", source = "empty body" }
 Boss_InstallSample7Hooks = { addr = 0x800C19F4, type = "func", source = "Installs the boss battle hooks of boss049: Boss_ChooseSample7Ending into g_BattleChooseEndingHook, Boss_EndSample7Battle into g_BattleEndHook and Boss_RunSample7Event into g_BossBattleEventHook." }
 Boss_RunSample7Event = { addr = 0x800C1A2C, type = "func", source = "Handles the boss battle events of boss049: ignores every event mode and returns 0." }
 Boss_ChooseSample7Ending = { addr = 0x800C1A34, type = "func", source = "Chooses how the boss battle of boss049 ends (g_BattleChooseEndingHook). On victory sets g_ScenarioState.step_05 to 5, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }

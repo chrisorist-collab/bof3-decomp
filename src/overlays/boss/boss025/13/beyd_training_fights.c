@@ -164,13 +164,12 @@ MATCH static void Boss_BeydSelectTarget(void) {
     g_Battle.target_selector = 4;
 }
 
-/* Boss_DoNothing_800C1D78 */
 /* func_800C1D78 */
-MATCH static void Boss_DoNothing_800C1D78(void) {
+MATCH static void Boss_BeydDuelScriptIdle1(void) {
 }
 
 /* func_800C1D80 */
-MATCH static void Boss_DoNothing_800C1D80(void) {
+MATCH static void Boss_BeydDuelScriptIdle2(void) {
 }
 
 /* func_800C1D88 */
@@ -276,7 +275,7 @@ MATCH static void Boss_MarkZigStruck(void) {
 }
 
 /* func_800C217C */
-MATCH static void Boss_DoNothing_800C217C(void) {
+MATCH static void Boss_ZigScriptIdle2(void) {
 }
 
 /* func_800C2184 */
@@ -664,7 +663,7 @@ Callback g_BossBeydDuelHitStepHandlers[6] = {Battle_EnemyEnterStep1,  Battle_Ene
                                              Boss_StartBeydDuelDeath, Battle_EnemyRunHPChange};
 
 /* D_800C3238 */
-Callback g_BossBeydDuelScriptHandlers[3] = {Boss_BeydSelectTarget, Boss_DoNothing_800C1D78, Boss_DoNothing_800C1D80};
+Callback g_BossBeydDuelScriptHandlers[3] = {Boss_BeydSelectTarget, Boss_BeydDuelScriptIdle1, Boss_BeydDuelScriptIdle2};
 
 /* D_800C3244 */
 Callback g_BossZigModeHandlers[12] = {Boss_InitZigScript,        Battle_EnemyDoNothing,       Boss_ZigPickEnemyScript,
@@ -680,7 +679,7 @@ Callback g_BossZigHitStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUp
                                         Battle_EnemyUpdateRecoil, Boss_StartZigDeath,       Battle_EnemyRunHPChange};
 
 /* D_800C3294 */
-Callback g_BossZigScriptHandlers[3]       = {Boss_ZigSelectTarget, Boss_MarkZigStruck, Boss_DoNothing_800C217C};
+Callback g_BossZigScriptHandlers[3]       = {Boss_ZigSelectTarget, Boss_MarkZigStruck, Boss_ZigScriptIdle2};
 /* D_800C32A0 */
 Callback g_BossTurnCounterModeHandlers[2] = {Boss_BeydWaitPanel, Boss_BeydDrawTurnCounter};
 

@@ -14,15 +14,15 @@ Boss_StartHumanForm = { addr = 0x800C1C44, type = "func", source = "Switches Mik
 Boss_EndMikbaDefeat = { addr = 0x800C1CBC, type = "func", source = "Marks Mikba defeated once the return archive finishes loading." }
 Boss_StepScriptAnimation = { addr = 0x800C1D40, type = "func", source = "Same body as the copies of Actor_StepScriptAnimation in 12 images: Calls Script_AnimStepLoop." }
 Boss_EnemyScriptMode = { addr = 0x800C1D60, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
-Boss_DoNothing_800C1D98 = { addr = 0x800C1D98, type = "func", source = "empty" }
+Boss_MikbaScriptIdle0 = { addr = 0x800C1D98, type = "func", source = "empty" }
 Boss_DoNothing = { addr = 0x800C1DA0, type = "func", source = "empty body" }
-Boss_DoNothing_800C1DA8 = { addr = 0x800C1DA8, type = "func", source = "empty body" }
+Boss_MikbaScriptIdle2 = { addr = 0x800C1DA8, type = "func", source = "empty body" }
 Boss_RunSample3Mode = { addr = 0x800C1DB0, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_InitSample3Script = { addr = 0x800C1DF4, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
 Boss_RunSample3Script = { addr = 0x800C1E58, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
-Boss_DoNothing_800C1E90 = { addr = 0x800C1E90, type = "func", source = "empty body" }
-Boss_DoNothing_800C1E98 = { addr = 0x800C1E98, type = "func", source = "empty body" }
-Boss_DoNothing_800C1EA0 = { addr = 0x800C1EA0, type = "func", source = "empty body" }
+Boss_Sample3ScriptIdle0 = { addr = 0x800C1E90, type = "func", source = "empty body" }
+Boss_Sample3ScriptIdle1 = { addr = 0x800C1E98, type = "func", source = "empty body" }
+Boss_Sample3ScriptIdle2 = { addr = 0x800C1EA0, type = "func", source = "empty body" }
 Boss_InstallMikbaHooks = { addr = 0x800C1EA8, type = "func", source = "Finds Rei's party slot and installs Mikba's story battle hooks." }
 Boss_RunMikbaEvent = { addr = 0x800C1F30, type = "func", source = "Inserts Rei's first turn and grants the Weretiger ability." }
 Boss_ChooseMikbaEnding = { addr = 0x800C20A8, type = "func", source = "Ensures Rei receives Weretiger on victory and advances the scene." }

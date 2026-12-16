@@ -17,7 +17,7 @@ extern Callback g_BossScyllaCharybdisModeHandlers[];
 extern Callback g_BossScyllaCharybdisScriptHandlers[];
 
 void Boss_DoNothing(void);
-void Boss_DoNothing_800C18E0(void);
-void Boss_DoNothing_800C18E8(void);
+void Boss_GisshanScriptIdle1(void);
+void Boss_GisshanScriptIdle2(void);
 
 #endif

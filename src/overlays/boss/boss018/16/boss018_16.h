@@ -97,12 +97,12 @@ extern u16   D_801FD702;
     return 0
 
 void Boss_DoNothing(void);
-void Boss_DoNothing_800C19E0(void);
+void Boss_ClawScriptIdle2(void);
 /* func_800C19B4 */
 void Boss_RedirectClawTarget(void);
-void Boss_DoNothing_800C1B74(void);
-void Boss_DoNothing_800C1CC8(void);
-void Boss_DoNothing_800C1CD0(void);
+void Boss_CawerScriptIdle1(void);
+void Boss_PatrioScriptIdle1(void);
+void Boss_PatrioScriptIdle2(void);
 
 void Battle_EnemyRunHPChange(void);
 

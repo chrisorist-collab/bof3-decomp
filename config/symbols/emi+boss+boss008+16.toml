@@ -13,26 +13,26 @@ Boss_ShrinkDefeatBody = { addr = 0x800C1B48, type = "func", source = "Shrinks th
 Boss_StepScriptAnimation = { addr = 0x800C1C68, type = "func", source = "Same body as the copies of Actor_StepScriptAnimation in 12 images: Calls Script_AnimStepLoop." }
 Boss_RunTorastScript = { addr = 0x800C1C88, type = "func", source = "same body as the named Boss_RunTorastScript" }
 Boss_DoNothing = { addr = 0x800C1CC0, type = "func", source = "empty body" }
-Boss_DoNothing_800C1CC8 = { addr = 0x800C1CC8, type = "func", source = "empty body" }
-Boss_DoNothing_800C1CD0 = { addr = 0x800C1CD0, type = "func", source = "empty body" }
+Boss_TorastScriptIdle1 = { addr = 0x800C1CC8, type = "func", source = "empty body" }
+Boss_TorastScriptIdle2 = { addr = 0x800C1CD0, type = "func", source = "empty body" }
 Boss_RunKassenMode = { addr = 0x800C1CD8, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_InitKassenScript = { addr = 0x800C1D1C, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_RunKassenScript = { addr = 0x800C1D74, type = "func", source = "same body as the named Boss_RunTorastScript" }
-Boss_DoNothing_800C1DAC = { addr = 0x800C1DAC, type = "func", source = "empty body" }
-Boss_DoNothing_800C1DB4 = { addr = 0x800C1DB4, type = "func", source = "empty body" }
-Boss_DoNothing_800C1DBC = { addr = 0x800C1DBC, type = "func", source = "empty body" }
+Boss_KassenScriptIdle0 = { addr = 0x800C1DAC, type = "func", source = "empty body" }
+Boss_KassenScriptIdle1 = { addr = 0x800C1DB4, type = "func", source = "empty body" }
+Boss_KassenScriptIdle2 = { addr = 0x800C1DBC, type = "func", source = "empty body" }
 Boss_RunGaltelMode = { addr = 0x800C1DC4, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 3, numbered by the image's run-mode routines in address order" }
 Boss_InitGaltelScript = { addr = 0x800C1E08, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_RunGaltelScript = { addr = 0x800C1E60, type = "func", source = "same body as the named Boss_RunTorastScript" }
-Boss_DoNothing_800C1E98 = { addr = 0x800C1E98, type = "func", source = "empty body" }
-Boss_DoNothing_800C1EA0 = { addr = 0x800C1EA0, type = "func", source = "empty body" }
-Boss_DoNothing_800C1EA8 = { addr = 0x800C1EA8, type = "func", source = "empty body" }
+Boss_GaltelScriptIdle0 = { addr = 0x800C1E98, type = "func", source = "empty body" }
+Boss_GaltelScriptIdle1 = { addr = 0x800C1EA0, type = "func", source = "empty body" }
+Boss_GaltelScriptIdle2 = { addr = 0x800C1EA8, type = "func", source = "empty body" }
 Boss_RunDoksenMode = { addr = 0x800C1EB0, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 4, numbered by the image's run-mode routines in address order" }
 Boss_InitDoksenScript = { addr = 0x800C1EF4, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_RunDoksenScript = { addr = 0x800C1F4C, type = "func", source = "same body as the named Boss_RunTorastScript" }
-Boss_DoNothing_800C1F84 = { addr = 0x800C1F84, type = "func", source = "empty body" }
-Boss_DoNothing_800C1F8C = { addr = 0x800C1F8C, type = "func", source = "empty body" }
-Boss_DoNothing_800C1F94 = { addr = 0x800C1F94, type = "func", source = "empty body" }
+Boss_DoksenScriptIdle0 = { addr = 0x800C1F84, type = "func", source = "empty body" }
+Boss_DoksenScriptIdle1 = { addr = 0x800C1F8C, type = "func", source = "empty body" }
+Boss_DoksenScriptIdle2 = { addr = 0x800C1F94, type = "func", source = "empty body" }
 Boss_InstallTorastHooks = { addr = 0x800C1F9C, type = "func", source = "Installs the boss battle hooks of boss008: Boss_ChooseTorastEnding into g_BattleChooseEndingHook, Boss_EndTorastBattle into g_BattleEndHook and Boss_RunTorastEvent into g_BossBattleEventHook." }
 Boss_RunTorastEvent = { addr = 0x800C1FD4, type = "func", source = "Handles the boss battle events of boss008: ignores every event mode and returns 0." }
 Boss_ChooseTorastEnding = { addr = 0x800C1FDC, type = "func", source = "Chooses how the boss battle of boss008 ends (g_BattleChooseEndingHook). On victory sets script variable 0 to 0x11, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }

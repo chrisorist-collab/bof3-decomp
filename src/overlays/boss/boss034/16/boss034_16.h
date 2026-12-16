@@ -33,8 +33,8 @@ void Boss_StepScriptAnimation(void);
 void Boss_StartSpinEffect(void);
 /* func_800C1B40 */
 void Boss_StepSpinEffect(void);
-void Boss_DoNothing_800C1E98(void);
-void Boss_DoNothing_800C1EA0(void);
+void Boss_Sample3ScriptIdle1(void);
+void Boss_Sample3ScriptIdle2(void);
 
 void Battle_EnemyRunHPChange(void);
 

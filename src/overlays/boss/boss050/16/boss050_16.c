@@ -19,9 +19,8 @@ MATCH static void Boss_InitEnemyAction(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
-/* Boss_DoNothing_800C18F0 */
 /* func_800C18F0 */
-MATCH static void Boss_DoNothing_800C18F0(void) {
+MATCH static void Boss_EnemyScriptIdle0(void) {
 }
 
 /* func_800C18F8 */
@@ -29,7 +28,7 @@ MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1900 */
-MATCH static void Boss_DoNothing_800C1900(void) {
+MATCH static void Boss_EnemyScriptIdle2(void) {
 }
 
 /* Shared code, placed here for link order. */
@@ -101,4 +100,4 @@ Callback g_BossModeHandlers[12] = {Boss_InitEnemyAction,      Battle_EnemyDoNoth
 #include "shared/Effect_PlayOnce.inc.c"
 
 /* D_800C1B7C */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing_800C18F0, Boss_DoNothing, Boss_DoNothing_800C1900};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_EnemyScriptIdle0, Boss_DoNothing, Boss_EnemyScriptIdle2};

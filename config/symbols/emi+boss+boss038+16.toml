@@ -7,14 +7,14 @@ Boss_RunMode = { addr = 0x800C1804, type = "func", source = "body runs the table
 Boss_InitAmmoniteScript = { addr = 0x800C1848, type = "func", source = "points the enemy at its script, mode routine and sound table, then mode 2" }
 Boss_RunAmmoniteScript = { addr = 0x800C18EC, type = "func", source = "Runs the enemy script mode handler by index in boss038 (Ammonite, ident bosses.tsv)." }
 Boss_DoNothing = { addr = 0x800C1924, type = "func", source = "empty body" }
-Boss_DoNothing_800C192C = { addr = 0x800C192C, type = "func", source = "empty body" }
-Boss_DoNothing_800C1934 = { addr = 0x800C1934, type = "func", source = "empty" }
+Boss_AmmoniteScriptIdle1 = { addr = 0x800C192C, type = "func", source = "empty body" }
+Boss_AmmoniteScriptIdle2 = { addr = 0x800C1934, type = "func", source = "empty" }
 Boss_RunSample6Mode = { addr = 0x800C193C, type = "func", source = "Runs the step table in boss038." }
 Boss_InitSample6Script = { addr = 0x800C1980, type = "func", source = "sets boss038 enemy script, mode handler and action table and starts task mode 2" }
 Boss_RunSample6Script = { addr = 0x800C19E4, type = "func", source = "boss038 enemy script mode handler" }
-Boss_DoNothing_800C1A1C = { addr = 0x800C1A1C, type = "func", source = "empty body" }
-Boss_DoNothing_800C1A24 = { addr = 0x800C1A24, type = "func", source = "empty body" }
-Boss_DoNothing_800C1A2C = { addr = 0x800C1A2C, type = "func", source = "empty body" }
+Boss_Sample6ScriptIdle0 = { addr = 0x800C1A1C, type = "func", source = "empty body" }
+Boss_Sample6ScriptIdle1 = { addr = 0x800C1A24, type = "func", source = "empty body" }
+Boss_Sample6ScriptIdle2 = { addr = 0x800C1A2C, type = "func", source = "empty body" }
 Boss_InstallAmmoniteHooks = { addr = 0x800C1A34, type = "func", source = "Installs the battle hooks and centres the camera on the enemy in boss038." }
 Boss_RunAmmoniteEvent = { addr = 0x800C1B08, type = "func", source = "The empty boss event hook of boss038." }
 Boss_ChooseAmmoniteEnding = { addr = 0x800C1B10, type = "func", source = "Ends the battle: victory sets the scene step and the BGM, otherwise defeat in boss038." }

@@ -39,7 +39,6 @@ MATCH static void Boss_StartDeath(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
-/* Boss_EmitaiClearAction */
 /* func_800C19C4 */
 MATCH static void Boss_EmitaiClearAction(void) {
     g_Battle.action_type = BATTLE_ACTION_NONE;
@@ -49,9 +48,8 @@ MATCH static void Boss_EmitaiClearAction(void) {
 MATCH void Boss_DoNothing(void) {
 }
 
-/* Boss_DoNothing_800C19DC */
 /* func_800C19DC */
-MATCH static void Boss_DoNothing_800C19DC(void) {
+MATCH static void Boss_EmitaiScriptIdle2(void) {
 }
 
 /* func_800C19E4 */
@@ -70,15 +68,15 @@ MATCH static void Boss_RunGolemScript(s32 mode) {
 }
 
 /* func_800C1AB8 */
-MATCH static void Boss_DoNothing_800C1AB8(void) {
+MATCH static void Boss_GolemScriptIdle0(void) {
 }
 
 /* func_800C1AC0 */
-MATCH static void Boss_DoNothing_800C1AC0(void) {
+MATCH static void Boss_GolemScriptIdle1(void) {
 }
 
 /* func_800C1AC8 */
-MATCH static void Boss_DoNothing_800C1AC8(void) {
+MATCH static void Boss_GolemScriptIdle2(void) {
 }
 
 /* Shared code, placed here for link order. */
@@ -158,7 +156,7 @@ Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDa
                                   Battle_EnemyUpdateRecoil, Boss_StartDeath,          Battle_EnemyRunHPChange};
 
 /* D_800C1D20 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_EmitaiClearAction, Boss_DoNothing, Boss_DoNothing_800C19DC};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_EmitaiClearAction, Boss_DoNothing, Boss_EmitaiScriptIdle2};
 
 /* D_800C1D2C */
 Callback g_BossGolemModeHandlers[12] = {
@@ -167,4 +165,4 @@ Callback g_BossGolemModeHandlers[12] = {
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1D5C */
-Callback g_BossGolemScriptHandlers[3] = {Boss_DoNothing_800C1AB8, Boss_DoNothing_800C1AC0, Boss_DoNothing_800C1AC8};
+Callback g_BossGolemScriptHandlers[3] = {Boss_GolemScriptIdle0, Boss_GolemScriptIdle1, Boss_GolemScriptIdle2};

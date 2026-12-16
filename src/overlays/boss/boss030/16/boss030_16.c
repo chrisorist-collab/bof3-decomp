@@ -25,11 +25,11 @@ MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C18E0 */
-MATCH void Boss_DoNothing_800C18E0(void) {
+MATCH void Boss_GisshanScriptIdle1(void) {
 }
 
 /* func_800C18E8 */
-MATCH void Boss_DoNothing_800C18E8(void) {
+MATCH void Boss_GisshanScriptIdle2(void) {
 }
 
 /* func_800C18F0 */
@@ -47,17 +47,16 @@ MATCH static void Boss_RunScyllaCharybdisScript(s32 mode) {
     g_BossScyllaCharybdisScriptHandlers[(u8)mode]();
 }
 
-/* Boss_DoNothing_800C19C4 */
 /* func_800C19C4 */
-MATCH static void Boss_DoNothing_800C19C4(void) {
+MATCH static void Boss_ScyllaCharybdisScriptIdle0(void) {
 }
 
 /* func_800C19CC */
-MATCH static void Boss_DoNothing_800C19CC(void) {
+MATCH static void Boss_ScyllaCharybdisScriptIdle1(void) {
 }
 
 /* func_800C19D4 */
-MATCH static void Boss_DoNothing_800C19D4(void) {
+MATCH static void Boss_ScyllaCharybdisScriptIdle2(void) {
 }
 
 /* Shared code, placed here for link order. */
@@ -105,7 +104,7 @@ Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNoth
                                    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
 
 /* D_800C1B0C */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C18E0, Boss_DoNothing_800C18E8};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_GisshanScriptIdle1, Boss_GisshanScriptIdle2};
 
 /* D_800C1B18 */
 Callback g_BossScyllaCharybdisModeHandlers[12] = {
@@ -114,5 +113,5 @@ Callback g_BossScyllaCharybdisModeHandlers[12] = {
     Battle_EnemyUpdateAction,       Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1B48 */
-Callback g_BossScyllaCharybdisScriptHandlers[3] = {Boss_DoNothing_800C19C4, Boss_DoNothing_800C19CC,
-                                                   Boss_DoNothing_800C19D4};
+Callback g_BossScyllaCharybdisScriptHandlers[3] = {Boss_ScyllaCharybdisScriptIdle0, Boss_ScyllaCharybdisScriptIdle1,
+                                                   Boss_ScyllaCharybdisScriptIdle2};

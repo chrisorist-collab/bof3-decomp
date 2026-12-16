@@ -12,21 +12,21 @@ Boss_EndFleeAnim = { addr = 0x800C191C, type = "func", source = "Advances the Mt
 Boss_EnemyScriptMode = { addr = 0x800C19C8, type = "func", source = "enemy script mode handler of the boss's first enemy, the routine Boss_InitEnemyScript passes to Boss_StartEnemyScript" }
 Boss_TriggerRetreat = { addr = 0x800C1A00, type = "func", source = "Forces Nue into an escape action with a howl when marked to retreat." }
 Boss_CheckRetreatHP = { addr = 0x800C1A4C, type = "func", source = "Flags Nue's retreat when remaining HP drops to a quarter of max HP." }
-Boss_DoNothing_800C1AA0 = { addr = 0x800C1AA0, type = "func", source = "empty" }
+Boss_MtGlausNueScriptIdle2 = { addr = 0x800C1AA0, type = "func", source = "empty" }
 Boss_RunNueCaveMode = { addr = 0x800C1AA8, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_InitNueCaveScript = { addr = 0x800C1AEC, type = "func", source = "body points the enemy at its script, mode handler and steps (Boss_StartEnemyScript)" }
 Boss_RunNueCaveHitStep = { addr = 0x800C1B44, type = "func", source = "body runs the table the task step byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_EndDefeat = { addr = 0x800C1B88, type = "func", source = "Defeats the boss with Battle_DefeatEnemy (banks its EXP and Zenny, counts it off and sets BATTLE_RESULT_VICTORY for the last enemy), flags the enemy to skip its action step, unhides the actor and sets header.mode (byte 0x01) to 3 with the step cleared in boss002." }
 Boss_RunNueCaveScript = { addr = 0x800C1C08, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_DoNothing = { addr = 0x800C1C40, type = "func", source = "empty body" }
-Boss_DoNothing_800C1C48 = { addr = 0x800C1C48, type = "func", source = "empty body" }
-Boss_DoNothing_800C1C50 = { addr = 0x800C1C50, type = "func", source = "empty body" }
+Boss_NueCaveScriptIdle1 = { addr = 0x800C1C48, type = "func", source = "empty body" }
+Boss_NueCaveScriptIdle2 = { addr = 0x800C1C50, type = "func", source = "empty body" }
 Boss_RunSample1Mode = { addr = 0x800C1C58, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 3, numbered by the image's run-mode routines in address order" }
 Boss_InitSample1Script = { addr = 0x800C1C9C, type = "func", source = "body is Boss_StartEnemyScriptAction: the enemy script plus its own action mode" }
 Boss_RunSample1Script = { addr = 0x800C1D00, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
-Boss_DoNothing_800C1D38 = { addr = 0x800C1D38, type = "func", source = "empty body" }
-Boss_DoNothing_800C1D40 = { addr = 0x800C1D40, type = "func", source = "empty body" }
-Boss_DoNothing_800C1D48 = { addr = 0x800C1D48, type = "func", source = "empty body" }
+Boss_Sample1ScriptIdle0 = { addr = 0x800C1D38, type = "func", source = "empty body" }
+Boss_Sample1ScriptIdle1 = { addr = 0x800C1D40, type = "func", source = "empty body" }
+Boss_Sample1ScriptIdle2 = { addr = 0x800C1D48, type = "func", source = "empty body" }
 Boss_InstallMtGlausHooks = { addr = 0x800C1D50, type = "func", source = "Installs the boss battle hooks of boss002: Boss_ChooseMtGlausEnding into g_BattleChooseEndingHook, Boss_EndMtGlausBattle into g_BattleEndHook and Boss_RunMtGlausEvent into g_BossBattleEventHook." }
 Boss_RunMtGlausEvent = { addr = 0x800C1D88, type = "func", source = "Handles the boss battle events of boss002: at event mode 0, when the battle is won, sets g_UIPanelMode to 2 and starts area message 0x19; always returns 0." }
 Boss_ChooseMtGlausEnding = { addr = 0x800C1DD4, type = "func", source = "Chooses how the boss battle of boss002 ends (g_BattleChooseEndingHook). When a result bit in mask 6 is set runs func_800AC934(0), sets script variable 0 to 0x24, sets g_SndBGMId to 0x1B, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }

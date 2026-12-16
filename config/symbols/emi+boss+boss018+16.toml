@@ -11,32 +11,32 @@ Boss_EndEntrance = { addr = 0x800C1940, type = "func", source = "Ends the entran
 Boss_RunClawScript = { addr = 0x800C197C, type = "func", source = "same body as the named Boss_RunClawScript" }
 Boss_RedirectClawTarget = { addr = 0x800C19B4, type = "func", source = "Redirects attacks aimed at slot 4 onto slot 5 in the first phase." }
 Boss_DoNothing = { addr = 0x800C19D8, type = "func", source = "empty body" }
-Boss_DoNothing_800C19E0 = { addr = 0x800C19E0, type = "func", source = "empty body" }
+Boss_ClawScriptIdle2 = { addr = 0x800C19E0, type = "func", source = "empty body" }
 Boss_RunCawerMode = { addr = 0x800C19E8, type = "func", source = "Dispatches the rematch boss's battle mode handlers." }
 Boss_InitCawerScript = { addr = 0x800C1A2C, type = "func", source = "Restores saved HP and AP for the rematch phase and starts its entrance." }
 Boss_EndCawerEntrance = { addr = 0x800C1ADC, type = "func", source = "Advances the rematch boss from entrance animation to stance mode." }
 Boss_RunCawerScript = { addr = 0x800C1B18, type = "func", source = "Dispatches the rematch boss's script mode handlers." }
 Boss_RedirectCawerTarget = { addr = 0x800C1B50, type = "func", source = "Redirects attacks aimed at slot 4 onto slot 5 in the rematch phase." }
-Boss_DoNothing_800C1B74 = { addr = 0x800C1B74, type = "func", source = "empty body" }
-Boss_DoNothing_800C1B7C = { addr = 0x800C1B7C, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Boss_CawerScriptIdle1 = { addr = 0x800C1B74, type = "func", source = "empty body" }
+Boss_CawerScriptIdle2 = { addr = 0x800C1B7C, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Boss_RunPatrioMode = { addr = 0x800C1B84, type = "func", source = "Dispatches the final-phase boss's battle mode handlers." }
 Boss_InitPatrioScript = { addr = 0x800C1BC8, type = "func", source = "Restores saved HP and AP for the final phase and starts stance mode." }
 Boss_RunPatrioScript = { addr = 0x800C1C6C, type = "func", source = "Dispatches the final-phase boss's script mode handlers." }
 Boss_RedirectPatrioTarget = { addr = 0x800C1CA4, type = "func", source = "Redirects attacks aimed at slot 4 onto slot 5 in the final phase." }
-Boss_DoNothing_800C1CC8 = { addr = 0x800C1CC8, type = "func", source = "empty body" }
-Boss_DoNothing_800C1CD0 = { addr = 0x800C1CD0, type = "func", source = "empty body" }
+Boss_PatrioScriptIdle1 = { addr = 0x800C1CC8, type = "func", source = "empty body" }
+Boss_PatrioScriptIdle2 = { addr = 0x800C1CD0, type = "func", source = "empty body" }
 Boss_RunDodaiMode = { addr = 0x800C1CD8, type = "func", source = "Selects intact or damaged barrier scripts and dispatches barrier modes." }
 Boss_InitDodaiScript = { addr = 0x800C1DC4, type = "func", source = "Restores saved barrier HP and initializes the barrier sprite script." }
 Boss_RunDodaiHitStep = { addr = 0x800C1EE4, type = "func", source = "dispatches a table by header.mode or header.step" }
 Boss_CollapseDodai = { addr = 0x800C1F28, type = "func", source = "Collapses the defeated barrier's map tiles and resamples ground height." }
 Boss_RunDodaiShakeStep = { addr = 0x800C1FF8, type = "func", source = "body runs the table the task step byte selects" }
 Boss_ShakeDodai = { addr = 0x800C203C, type = "func", source = "Jitters the barrier vertically on odd frames." }
-Boss_DoNothing_800C2064 = { addr = 0x800C2064, type = "func", source = "empty body" }
-Boss_DoNothing_800C206C = { addr = 0x800C206C, type = "func", source = "empty body" }
+Boss_DodaiShakeStepIdle1 = { addr = 0x800C2064, type = "func", source = "empty body" }
+Boss_DodaiShakeStepIdle2 = { addr = 0x800C206C, type = "func", source = "empty body" }
 Boss_RunDodaiScript = { addr = 0x800C2074, type = "func", source = "Dispatches the barrier's script mode handlers." }
 Boss_ClearAction = { addr = 0x800C20AC, type = "func", source = "sets action_type to BATTLE_ACTION_NONE" }
 Boss_PlayDodaiHitSE = { addr = 0x800C20BC, type = "func", source = "Queues a random impact sound effect when a barrier takes damage." }
-Boss_DoNothing_800C210C = { addr = 0x800C210C, type = "func", source = "empty body" }
+Boss_DodaiScriptIdle2 = { addr = 0x800C210C, type = "func", source = "empty body" }
 Boss_InstallClawHooks = { addr = 0x800C2114, type = "func", source = "Installs the boss battle hooks of boss018: Boss_ChooseClawEnding into g_BattleChooseEndingHook, Boss_EndClawBattle into g_BattleEndHook and Boss_RunClawEvent into g_BossBattleEventHook." }
 Boss_RunClawEvent = { addr = 0x800C214C, type = "func", source = "Handles the boss battle events of boss018: g_BossBattleEventHook calls it with the event mode (0 to 6) from the battle loop and tests its u8 result." }
 Boss_ChooseClawEnding = { addr = 0x800C2258, type = "func", source = "Chooses how the boss battle of boss018 ends. On victory sets D_80146875 to 0x1A when bit 1 of g_BattleBossFlags is set, else to 0x1B, and runs Battle_EndVictory. On defeat with bit 0 of g_BattleBossFlags clear, runs func_800C2A40, sets D_80146875 to 0x1C (scene flag 0x23 clear) or 0x3A (flag 0x23 set, 0x24 clear) and runs Battle_EndToArea; otherwise runs Battle_EndDefeat. Always copies four battler words to D_801FD6FC to D_801FD702." }

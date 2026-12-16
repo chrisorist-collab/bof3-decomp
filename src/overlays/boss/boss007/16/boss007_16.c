@@ -24,13 +24,12 @@ MATCH static void Boss_InitWorkerScript(void) {
 MATCH void Boss_DoNothing(void) {
 }
 
-/* Boss_DoNothing_800C18FC */
 /* func_800C18FC */
-MATCH void Boss_DoNothing_800C18FC(void) {
+MATCH void Boss_WorkerScriptIdle1(void) {
 }
 
 /* func_800C1904 */
-MATCH static void Boss_DoNothing_800C1904(void) {
+MATCH static void Boss_WorkerScriptIdle2(void) {
 }
 
 /* func_800C190C */
@@ -55,7 +54,7 @@ MATCH static void Boss_RunOperatorScript(s32 mode) {
 }
 
 /* func_800C19EC */
-MATCH void Boss_DoNothing_800C19EC(void) {
+MATCH void Boss_OperatorScriptIdle0(void) {
 }
 
 /* func_800C19F4 */
@@ -64,7 +63,7 @@ MATCH static void Boss_ClearHitDamage(void) {
 }
 
 /* func_800C1A04 */
-MATCH void Boss_DoNothing_800C1A04(void) {
+MATCH void Boss_OperatorScriptIdle2(void) {
 }
 
 /* Shared code, placed here for link order. */
@@ -176,7 +175,7 @@ Callback g_BossModeHandlers[12] = {Boss_InitWorkerScript,     Battle_EnemyDoNoth
                                    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
 
 /* D_800C1DD0 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C18FC, Boss_DoNothing_800C1904};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_WorkerScriptIdle1, Boss_WorkerScriptIdle2};
 
 /* D_800C1DDC */
 Callback g_BossOperatorModeHandlers[12] = {
@@ -185,4 +184,4 @@ Callback g_BossOperatorModeHandlers[12] = {
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1E0C */
-Callback g_BossOperatorScriptHandlers[3] = {Boss_DoNothing_800C19EC, Boss_ClearHitDamage, Boss_DoNothing_800C1A04};
+Callback g_BossOperatorScriptHandlers[3] = {Boss_OperatorScriptIdle0, Boss_ClearHitDamage, Boss_OperatorScriptIdle2};

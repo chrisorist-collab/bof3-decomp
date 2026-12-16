@@ -39,11 +39,11 @@ MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1974 */
-MATCH static void Boss_DoNothing_800C1974(void) {
+MATCH static void Boss_EnemyScriptIdle1(void) {
 }
 
 /* func_800C197C */
-MATCH static void Boss_DoNothing_800C197C(void) {
+MATCH static void Boss_EnemyScriptIdle2(void) {
 }
 
 /* Shared code, placed here for link order. */
@@ -76,4 +76,4 @@ Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,      Battle_EnemyDoNoth
 #include "overlays/boss/shared/Boss_EndBattleSet2.inc.c"
 
 /* D_800C1AA0 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1974, Boss_DoNothing_800C197C};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_EnemyScriptIdle1, Boss_EnemyScriptIdle2};

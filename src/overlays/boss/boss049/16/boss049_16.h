@@ -13,10 +13,10 @@ extern Callback g_BossManmoModeHandlers[];
 extern Callback g_BossManmoScriptHandlers[];
 
 void Boss_DoNothing(void);
-void Boss_DoNothing_800C18EC(void);
-void Boss_DoNothing_800C18F4(void);
-void Boss_DoNothing_800C19DC(void);
-void Boss_DoNothing_800C19E4(void);
-void Boss_DoNothing_800C19EC(void);
+void Boss_Sample7ScriptIdle1(void);
+void Boss_Sample7ScriptIdle2(void);
+void Boss_ManmoScriptIdle0(void);
+void Boss_ManmoScriptIdle1(void);
+void Boss_ManmoScriptIdle2(void);
 
 #endif

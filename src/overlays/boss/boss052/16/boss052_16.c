@@ -38,9 +38,8 @@ MATCH void Boss_StartDeath(void) {
 MATCH static void Boss_DoNothing(void) {
 }
 
-/* Boss_DoNothing_800C19C4 */
 /* func_800C19C4 */
-MATCH static void Boss_DoNothing_800C19C4(void) {
+MATCH static void Boss_EnemyScriptIdle1(void) {
 }
 
 /* On the task's mode-7 step-1 event, arms the active enemy's next action: copies the enemy's work record into a fresh battle-effect slot and seeds the slot's handler bytes. */
@@ -173,6 +172,6 @@ Callback g_BossStepHandlers[6]  = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateD
                                    Battle_EnemyUpdateRecoil, Boss_StartDeath,          Battle_EnemyRunHPChange};
 
 /* D_800C1F98 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C19C4, Boss_SpawnCastOverlay};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_EnemyScriptIdle1, Boss_SpawnCastOverlay};
 /* D_800C1FA4 */
 Callback g_BossCastOverlayModeHandlers[1] = {Boss_UpdateSubStep};

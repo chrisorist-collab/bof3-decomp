@@ -94,11 +94,11 @@ MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C1B58 */
-MATCH static void Boss_DoNothing_800C1B58(void) {
+MATCH static void Boss_AmalgamScriptIdle1(void) {
 }
 
 /* func_800C1B60 */
-MATCH static void Boss_DoNothing_800C1B60(void) {
+MATCH static void Boss_AmalgamScriptIdle2(void) {
 }
 
 /* Shared code, placed here for link order. */
@@ -205,4 +205,4 @@ Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDa
 Callback g_BossAmalgamDeathStepHandlers[4] = {Boss_AmalgamDeathWait, Boss_AmalgamDeathStart, Boss_AmalgamDeathWipe,
                                               Boss_AmalgamDeathEnd};
 /* D_800C1ECC */
-Callback g_BossEnemyScriptModeHandlers[3]  = {Boss_DoNothing, Boss_DoNothing_800C1B58, Boss_DoNothing_800C1B60};
+Callback g_BossEnemyScriptModeHandlers[3]  = {Boss_DoNothing, Boss_AmalgamScriptIdle1, Boss_AmalgamScriptIdle2};

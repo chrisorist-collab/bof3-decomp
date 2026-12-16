@@ -121,7 +121,6 @@ MATCH static void Boss_EndMikbaDefeat(void) {
     }
 }
 
-/* Boss_StepScriptAnimation */
 /* func_800C1D40 */
 MATCH void Boss_StepScriptAnimation(void) {
     Script_AnimStepLoop();
@@ -132,7 +131,7 @@ MATCH void Boss_StepScriptAnimation(void) {
 #include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
 /* func_800C1D98 */
-MATCH static void Boss_DoNothing_800C1D98(void) {
+MATCH static void Boss_MikbaScriptIdle0(void) {
 }
 
 /* func_800C1DA0 */
@@ -140,7 +139,7 @@ MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C1DA8 */
-MATCH static void Boss_DoNothing_800C1DA8(void) {
+MATCH static void Boss_MikbaScriptIdle2(void) {
 }
 
 /* func_800C1DB0 */
@@ -159,15 +158,15 @@ MATCH static void Boss_RunSample3Script(s32 mode) {
 }
 
 /* func_800C1E90 */
-MATCH static void Boss_DoNothing_800C1E90(void) {
+MATCH static void Boss_Sample3ScriptIdle0(void) {
 }
 
 /* func_800C1E98 */
-MATCH void Boss_DoNothing_800C1E98(void) {
+MATCH void Boss_Sample3ScriptIdle1(void) {
 }
 
 /* func_800C1EA0 */
-MATCH void Boss_DoNothing_800C1EA0(void) {
+MATCH void Boss_Sample3ScriptIdle2(void) {
 }
 
 /* func_800C1EA8 */
@@ -352,7 +351,7 @@ Callback g_BossSpinDefeatHandlers[7]      = {Boss_WaitDefeatAnim,     Boss_TickD
                                              Boss_StepSpinEffect,     Boss_StartHumanForm,      Boss_EndMikbaDefeat,
                                              Boss_StepScriptAnimation};
 /* D_800C2730 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing_800C1D98, Boss_DoNothing, Boss_DoNothing_800C1DA8};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_MikbaScriptIdle0, Boss_DoNothing, Boss_MikbaScriptIdle2};
 
 /* D_800C273C */
 Callback g_BossSample3ModeHandlers[12] = {
@@ -361,7 +360,7 @@ Callback g_BossSample3ModeHandlers[12] = {
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C276C */
-Callback g_BossSample3ScriptHandlers[3] = {Boss_DoNothing_800C1E90, Boss_DoNothing_800C1E98, Boss_DoNothing_800C1EA0};
+Callback g_BossSample3ScriptHandlers[3] = {Boss_Sample3ScriptIdle0, Boss_Sample3ScriptIdle1, Boss_Sample3ScriptIdle2};
 
 /* D_800C2778 */
 u8 g_BossReiPartySlot ALIGNED(4) = 0;

@@ -84,7 +84,7 @@ MATCH static void Boss_CheckRetreatHP(void) {
 }
 
 /* func_800C1AA0 */
-MATCH static void Boss_DoNothing_800C1AA0(void) {
+MATCH static void Boss_MtGlausNueScriptIdle2(void) {
 }
 
 /* func_800C1AA8 */
@@ -117,11 +117,11 @@ MATCH void Boss_DoNothing(void) {
 }
 
 /* func_800C1C48 */
-MATCH static void Boss_DoNothing_800C1C48(void) {
+MATCH static void Boss_NueCaveScriptIdle1(void) {
 }
 
 /* func_800C1C50 */
-MATCH static void Boss_DoNothing_800C1C50(void) {
+MATCH static void Boss_NueCaveScriptIdle2(void) {
 }
 
 /* func_800C1C58 */
@@ -140,15 +140,15 @@ MATCH static void Boss_RunSample1Script(s32 mode) {
 }
 
 /* func_800C1D38 */
-MATCH static void Boss_DoNothing_800C1D38(void) {
+MATCH static void Boss_Sample1ScriptIdle0(void) {
 }
 
 /* func_800C1D40 */
-MATCH static void Boss_DoNothing_800C1D40(void) {
+MATCH static void Boss_Sample1ScriptIdle1(void) {
 }
 
 /* func_800C1D48 */
-MATCH static void Boss_DoNothing_800C1D48(void) {
+MATCH static void Boss_Sample1ScriptIdle2(void) {
 }
 
 /* func_800C1D50 */
@@ -253,7 +253,7 @@ Callback g_BossModeHandlers[12] = {Boss_InitEnemyScript,   Battle_EnemyDoNothing
 /* D_800C1FEC */
 Callback g_BossStepHandlers[2]            = {Boss_StartFleeAnim, Boss_EndFleeAnim};
 /* D_800C1FF4 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_TriggerRetreat, Boss_CheckRetreatHP, Boss_DoNothing_800C1AA0};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_TriggerRetreat, Boss_CheckRetreatHP, Boss_MtGlausNueScriptIdle2};
 
 /* D_800C2000 */
 Callback g_BossNueCaveModeHandlers[12] = {
@@ -267,7 +267,7 @@ Callback g_BossNueCaveHitStepHandlers[6] = {Battle_EnemyEnterStep1, Battle_Enemy
                                             Boss_EndDefeat,         Battle_EnemyRunHPChange};
 
 /* D_800C2048 */
-Callback g_BossNueCaveScriptHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C1C48, Boss_DoNothing_800C1C50};
+Callback g_BossNueCaveScriptHandlers[3] = {Boss_DoNothing, Boss_NueCaveScriptIdle1, Boss_NueCaveScriptIdle2};
 
 /* D_800C2054 */
 Callback g_BossSample1ModeHandlers[12] = {
@@ -276,4 +276,4 @@ Callback g_BossSample1ModeHandlers[12] = {
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C2084 */
-Callback g_BossSample1ScriptHandlers[3] = {Boss_DoNothing_800C1D38, Boss_DoNothing_800C1D40, Boss_DoNothing_800C1D48};
+Callback g_BossSample1ScriptHandlers[3] = {Boss_Sample1ScriptIdle0, Boss_Sample1ScriptIdle1, Boss_Sample1ScriptIdle2};

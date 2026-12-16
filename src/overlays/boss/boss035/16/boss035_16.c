@@ -23,9 +23,8 @@ MATCH static void Boss_InitGaistScript(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/boss/shared/Boss_EnemyScriptMode.inc.c"
 
-/* Boss_DoNothing_800C18FC */
 /* func_800C18FC */
-MATCH void Boss_DoNothing_800C18FC(void) {
+MATCH void Boss_GaistScriptIdle0(void) {
 }
 
 /* func_800C1904 */
@@ -63,11 +62,11 @@ MATCH static void Boss_TargetGaist(void) {
 }
 
 /* func_800C1A44 */
-MATCH static void Boss_DoNothing_800C1A44(void) {
+MATCH static void Boss_TorchScriptIdle1(void) {
 }
 
 /* func_800C1A4C */
-MATCH static void Boss_DoNothing_800C1A4C(void) {
+MATCH static void Boss_TorchScriptIdle2(void) {
 }
 
 /* func_800C1A54 */
@@ -86,15 +85,15 @@ MATCH static void Boss_RunSample9Script(s32 mode) {
 }
 
 /* func_800C1B34 */
-MATCH static void Boss_DoNothing_800C1B34(void) {
+MATCH static void Boss_Sample9ScriptIdle0(void) {
 }
 
 /* func_800C1B3C */
-MATCH static void Boss_DoNothing_800C1B3C(void) {
+MATCH static void Boss_Sample9ScriptIdle1(void) {
 }
 
 /* func_800C1B44 */
-MATCH static void Boss_DoNothing_800C1B44(void) {
+MATCH static void Boss_Sample9ScriptIdle2(void) {
 }
 
 /* func_800C1B4C */
@@ -180,7 +179,7 @@ Callback g_BossModeHandlers[12] = {Boss_InitGaistScript,      Battle_EnemyDoNoth
                                    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,       Battle_EnemyReact};
 
 /* D_800C1D5C */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing_800C18FC, Boss_DoNothing, Boss_ClearWindowBusy};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_GaistScriptIdle0, Boss_DoNothing, Boss_ClearWindowBusy};
 
 /* D_800C1D68 */
 Callback g_BossTorchModeHandlers[12] = {
@@ -189,7 +188,7 @@ Callback g_BossTorchModeHandlers[12] = {
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1D98 */
-Callback g_BossTorchScriptHandlers[3] = {Boss_TargetGaist, Boss_DoNothing_800C1A44, Boss_DoNothing_800C1A4C};
+Callback g_BossTorchScriptHandlers[3] = {Boss_TargetGaist, Boss_TorchScriptIdle1, Boss_TorchScriptIdle2};
 
 /* D_800C1DA4 */
 Callback g_BossSample9ModeHandlers[12] = {
@@ -198,4 +197,4 @@ Callback g_BossSample9ModeHandlers[12] = {
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C1DD4 */
-Callback g_BossSample9ScriptHandlers[3] = {Boss_DoNothing_800C1B34, Boss_DoNothing_800C1B3C, Boss_DoNothing_800C1B44};
+Callback g_BossSample9ScriptHandlers[3] = {Boss_Sample9ScriptIdle0, Boss_Sample9ScriptIdle1, Boss_Sample9ScriptIdle2};

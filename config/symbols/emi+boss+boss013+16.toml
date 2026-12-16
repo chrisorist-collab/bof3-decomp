@@ -13,7 +13,7 @@ Boss_InitSunderScript = { addr = 0x800C1A78, type = "func", source = "Initialize
 Boss_RunSunderScript = { addr = 0x800C1B14, type = "func", source = "same body as the named Boss_RunSunderScript" }
 Boss_SpeakSunderLines = { addr = 0x800C1B4C, type = "func", source = "Shows the second captor's dialogue and retreat lines in the rescue fight." }
 Boss_ClampSunderHP = { addr = 0x800C1C4C, type = "func", source = "Guarantees minimum damage from Nina and keeps the second captor at 1 HP." }
-Boss_DoNothing_800C1CBC = { addr = 0x800C1CBC, type = "func", source = "empty body" }
+Boss_SunderScriptIdle2 = { addr = 0x800C1CBC, type = "func", source = "empty body" }
 Boss_RunNinaMode = { addr = 0x800C1CC4, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
 Boss_InitNinaScript = { addr = 0x800C1D08, type = "func", source = "Initializes captive Nina's battle script, sound ids, and facing." }
 Boss_RunNinaFleeStep = { addr = 0x800C1D58, type = "func", source = "body runs the table the task step byte selects; it belongs to the boss's enemy 2, numbered by the image's run-mode routines in address order" }
@@ -22,7 +22,7 @@ Boss_MoveNinaFlee = { addr = 0x800C1DF4, type = "func", source = "Walks captive 
 Boss_RunNinaScript = { addr = 0x800C1E58, type = "func", source = "same body as the named Boss_RunSunderScript" }
 Boss_UpdateNinaTurn = { addr = 0x800C1E90, type = "func", source = "Counts down Nina's rescue timer, triggers her strike, then flees." }
 Boss_RevealNinaSprite = { addr = 0x800C1F24, type = "func", source = "Loads young Nina's battle sprite and announces her reveal." }
-Boss_DoNothing_800C2004 = { addr = 0x800C2004, type = "func", source = "empty body" }
+Boss_NinaScriptIdle2 = { addr = 0x800C2004, type = "func", source = "empty body" }
 Boss_InstallCaptureHooks = { addr = 0x800C200C, type = "func", source = "Installs the boss battle hooks of boss013: Boss_ChooseCaptureEnding into g_BattleChooseEndingHook, Boss_EndCaptureBattle into g_BattleEndHook and Boss_RunCaptureEvent into g_BossBattleEventHook." }
 Boss_RunCaptureEvent = { addr = 0x800C2044, type = "func", source = "Handles the boss battle events of boss013: ignores every event mode and returns 0." }
 Boss_ChooseCaptureEnding = { addr = 0x800C204C, type = "func", source = "Chooses how the boss battle of boss013 ends (g_BattleChooseEndingHook). On victory sets script variable 0 to 0x32, runs Battle_EndVictory; otherwise sets script variable 0 to 0x32, runs Battle_EndToArea, sets g_Game.battle_order to 3." }

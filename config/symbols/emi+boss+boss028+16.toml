@@ -7,14 +7,14 @@ Boss_InitEnemyScript = { addr = 0x800C1848, type = "func", source = "body points
 Boss_RunStep = { addr = 0x800C18A0, type = "func", source = "body runs the table the task step byte selects" }
 Boss_StartDropAttack = { addr = 0x800C18E4, type = "func", source = "Loads the drop attack delay, requests script 2, and advances step." }
 Boss_SpawnDropEffect = { addr = 0x800C1950, type = "func", source = "Plays the launch sound and spawns the falling body-slam effect." }
-Boss_DoNothing_800C1A08 = { addr = 0x800C1A08, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Boss_DropStepIdle2 = { addr = 0x800C1A08, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
 Boss_RunDropHitStep = { addr = 0x800C1A10, type = "func", source = "body runs the table the task step byte selects" }
 Boss_ApplyPartyHit = { addr = 0x800C1A54, type = "func", source = "Selects the impact animation and marks the party side damaged." }
 Boss_RaiseEffectPlaying = { addr = 0x800C1AA0, type = "func", source = "raises BATTLE_STATE_EFFECT_PLAYING and runs Battle_TriggerCritical and func_801E567C when func_801E30F8 is ready in boss028" }
 Boss_EnemyScriptMode = { addr = 0x800C1AF0, type = "func", source = "enemy script mode handler of the boss's first enemy, the routine Boss_InitEnemyScript passes to Boss_StartEnemyScript" }
 Boss_DoNothing = { addr = 0x800C1B28, type = "func", source = "empty body" }
-Boss_DoNothing_800C1B30 = { addr = 0x800C1B30, type = "func", source = "empty body" }
-Boss_DoNothing_800C1B38 = { addr = 0x800C1B38, type = "func", source = "empty body" }
+Boss_EnemyScriptIdle1 = { addr = 0x800C1B30, type = "func", source = "empty body" }
+Boss_EnemyScriptIdle2 = { addr = 0x800C1B38, type = "func", source = "empty body" }
 Boss_InstallBattleHooks = { addr = 0x800C1B40, type = "func", source = "Installs the boss battle hooks of boss028: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
 Boss_RunBattleEvent = { addr = 0x800C1B78, type = "func", source = "Handles the boss battle events of boss028: ignores every event mode and returns 0." }
 Boss_ChooseBattleEnding = { addr = 0x800C1B80, type = "func", source = "Chooses how the boss battle of boss028 ends (g_BattleChooseEndingHook). On victory sets script variable 0 to 30, runs Battle_EndVictory; otherwise runs Battle_EndDefeat." }

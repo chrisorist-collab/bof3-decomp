@@ -151,7 +151,7 @@ MATCH static void Boss_ClampSunderHP(void) {
 }
 
 /* func_800C1CBC */
-MATCH static void Boss_DoNothing_800C1CBC(void) {
+MATCH static void Boss_SunderScriptIdle2(void) {
 }
 
 /* func_800C1CC4 */
@@ -238,7 +238,7 @@ MATCH static void Boss_RevealNinaSprite(void) {
 }
 
 /* func_800C2004 */
-MATCH static void Boss_DoNothing_800C2004(void) {
+MATCH static void Boss_NinaScriptIdle2(void) {
 }
 
 /* func_800C200C */
@@ -415,7 +415,7 @@ Callback g_BossSunderModeHandlers[12] = {
     Battle_EnemyUpdateAction,    Battle_EnemyRunEscapeStep, Battle_EnemyDoNothing,     Battle_EnemyReact};
 
 /* D_800C268C */
-Callback g_BossSunderScriptHandlers[3] = {Boss_SpeakSunderLines, Boss_ClampSunderHP, Boss_DoNothing_800C1CBC};
+Callback g_BossSunderScriptHandlers[3] = {Boss_SpeakSunderLines, Boss_ClampSunderHP, Boss_SunderScriptIdle2};
 
 /* D_800C2698 */
 Callback g_BossNinaModeHandlers[12] = {Boss_InitNinaScript,    Battle_EnemyDoNothing,       Battle_EnemyRequestStance,
@@ -427,7 +427,7 @@ Callback g_BossNinaModeHandlers[12] = {Boss_InitNinaScript,    Battle_EnemyDoNot
 Callback g_BossNinaFleeStepHandlers[3] = {Boss_StartNinaFlee, Boss_MoveNinaFlee, Battle_EnemyEndEscape};
 
 /* D_800C26D4 */
-Callback g_BossNinaScriptHandlers[3] = {Boss_UpdateNinaTurn, Boss_RevealNinaSprite, Boss_DoNothing_800C2004};
+Callback g_BossNinaScriptHandlers[3] = {Boss_UpdateNinaTurn, Boss_RevealNinaSprite, Boss_NinaScriptIdle2};
 
 /* D_800C26E0 */
 u8 g_BossNinaEscapeTurns = 0x00;

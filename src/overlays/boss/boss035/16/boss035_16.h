@@ -23,7 +23,7 @@ extern Callback g_BossSample9ModeHandlers[];
 extern Callback g_BossSample9ScriptHandlers[];
 
 void Boss_DoNothing(void);
-void Boss_DoNothing_800C18FC(void);
+void Boss_GaistScriptIdle0(void);
 /* func_800C190C */
 void Boss_ClearWindowBusy(void);
 

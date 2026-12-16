@@ -23,8 +23,8 @@ Boss_RunBeydDuelHitStep = { addr = 0x800C1C6C, type = "func", source = "body run
 Boss_StartBeydDuelDeath = { addr = 0x800C1CB0, type = "func", source = "the same for the second enemy" }
 Boss_RunBeydDuelScript = { addr = 0x800C1D2C, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_BeydSelectTarget = { addr = 0x800C1D64, type = "func", source = "Sets the target selector in boss025." }
-Boss_DoNothing_800C1D78 = { addr = 0x800C1D78, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
-Boss_DoNothing_800C1D80 = { addr = 0x800C1D80, type = "func", source = "empty body" }
+Boss_BeydDuelScriptIdle1 = { addr = 0x800C1D78, type = "func", source = "An empty routine; its callers dispatch to it through a table." }
+Boss_BeydDuelScriptIdle2 = { addr = 0x800C1D80, type = "func", source = "empty body" }
 Boss_RunZigMode = { addr = 0x800C1D88, type = "func", source = "body runs the table the task mode byte selects; it belongs to the boss's enemy 3, numbered by the image's run-mode routines in address order" }
 Boss_InitZigScript = { addr = 0x800C1DCC, type = "func", source = "the same for the third enemy, facing right" }
 Boss_ZigPickEnemyScript = { addr = 0x800C1E34, type = "func", source = "Requests the enemy script by the defend and state flags in boss025." }
@@ -36,7 +36,7 @@ Boss_StartZigDeath = { addr = 0x800C2074, type = "func", source = "the same for 
 Boss_RunZigScript = { addr = 0x800C20F0, type = "func", source = "same body as the named Boss_EnemyScriptMode" }
 Boss_ZigSelectTarget = { addr = 0x800C2128, type = "func", source = "Selects target 3 or clears the action by a boss flag in boss025." }
 Boss_MarkZigStruck = { addr = 0x800C2160, type = "func", source = "Flags that Beyd's rival was hit so the stun state can clear." }
-Boss_DoNothing_800C217C = { addr = 0x800C217C, type = "func", source = "empty body" }
+Boss_ZigScriptIdle2 = { addr = 0x800C217C, type = "func", source = "empty body" }
 Boss_InstallTraining1Hooks = { addr = 0x800C2184, type = "func", source = "Installs the ending and event hooks and saves the leader HP and AP in boss025." }
 Boss_RunTraining1Event = { addr = 0x800C2208, type = "func", source = "The boss event hook of boss025; scripts the training fight by the boss flags." }
 Boss_ChooseTraining1Ending = { addr = 0x800C2634, type = "func", source = "Restores the saved HP and AP and ends the battle to the area in boss025." }

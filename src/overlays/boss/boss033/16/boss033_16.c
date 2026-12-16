@@ -130,7 +130,7 @@ MATCH static void Boss_CheckRetreatHP(void) {
 }
 
 /* func_800C1D68 */
-MATCH static void Boss_DoNothing_800C1D68(void) {
+MATCH static void Boss_EnemyScriptIdle2(void) {
 }
 
 /* Shared code, placed here for link order. */
@@ -375,7 +375,7 @@ Callback g_BossStepHandlers[3]            = {Boss_SpawnDiveEffect, Boss_PlayDive
 /* D_800C2798 */
 Callback g_BossRetreatStepHandlers[2]     = {Boss_StartFleeAnim, Boss_EndFleeAnim};
 /* D_800C27A0 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_TriggerRetreat, Boss_CheckRetreatHP, Boss_DoNothing_800C1D68};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_TriggerRetreat, Boss_CheckRetreatHP, Boss_EnemyScriptIdle2};
 /* D_800C27AC */
 Callback g_BossDiveEffectModeHandlers[2]  = {Boss_UpdateDiveEffect, Boss_UpdateAfterimage};
 /* D_800C27B4 */

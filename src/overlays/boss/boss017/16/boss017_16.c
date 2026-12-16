@@ -37,19 +37,19 @@ MATCH static void Boss_DoNothing(void) {
 }
 
 /* func_800C19A4 */
-MATCH static void Boss_DoNothing_800C19A4(void) {
+MATCH static void Boss_EnemyScriptIdle1(void) {
 }
 
 /* func_800C19AC */
-MATCH static void Boss_DoNothing_800C19AC(void) {
+MATCH static void Boss_EnemyScriptIdle2(void) {
 }
 
 /* func_800C19B4 */
-MATCH static void Boss_DoNothing_800C19B4(void) {
+MATCH static void Boss_UnusedStub0(void) {
 }
 
 /* func_800C19BC */
-MATCH static void Boss_DoNothing_800C19BC(void) {
+MATCH static void Boss_UnusedStub1(void) {
 }
 
 /* Shared code, placed here for link order. */
@@ -100,4 +100,4 @@ Callback g_BossModeHandlers[12]                         = {Boss_InitEnemyScript,
 Callback g_BossStepHandlers[6] = {Battle_EnemyEnterStep1,   Battle_EnemyUpdateDamage, Battle_EnemyEnterStep1,
                                   Battle_EnemyUpdateRecoil, Boss_EndDefeat,           Battle_EnemyRunHPChange};
 /* D_800C1AF4 */
-Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_DoNothing_800C19A4, Boss_DoNothing_800C19AC};
+Callback g_BossEnemyScriptModeHandlers[3] = {Boss_DoNothing, Boss_EnemyScriptIdle1, Boss_EnemyScriptIdle2};

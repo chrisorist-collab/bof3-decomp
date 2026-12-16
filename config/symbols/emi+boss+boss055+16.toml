@@ -37,8 +37,8 @@ Boss_EndHolocaustAction = { addr = 0x800C2244, type = "func", source = "Resets M
 Boss_CheckMagicDone = { addr = 0x800C227C, type = "func", source = "Triggers Holocaust recovery or ends Myria's turn once the effect finishes." }
 Boss_EnemyScriptMode = { addr = 0x800C22F0, type = "func", source = "handler passed to EnemyBattler_SetScript that dispatches D_800C35EC by mode; same shape as the other bosses' Boss_EnemyScriptMode" }
 Boss_DoNothing = { addr = 0x800C2328, type = "func", source = "empty body" }
-Boss_DoNothing_800C2330 = { addr = 0x800C2330, type = "func", source = "empty body" }
-Boss_DoNothing_800C2338 = { addr = 0x800C2338, type = "func", source = "empty body" }
+Boss_EnemyScriptIdle1 = { addr = 0x800C2330, type = "func", source = "empty body" }
+Boss_EnemyScriptIdle2 = { addr = 0x800C2338, type = "func", source = "empty body" }
 Boss_StartEffectAction = { addr = 0x800C2340, type = "func", source = "spawns the enemy effect, then sets the effect script flag and g_Battle.unk_DE" }
 Boss_SpawnEnemyEffect = { addr = 0x800C238C, type = "func", source = "allocates an effect slot and copies the enemy battler record into it" }
 Boss_InstallBattleHooks = { addr = 0x800C24A0, type = "func", source = "Installs the boss battle hooks of boss055: Boss_ChooseBattleEnding into g_BattleChooseEndingHook, Boss_EndBattle into g_BattleEndHook and Boss_RunBattleEvent into g_BossBattleEventHook." }
