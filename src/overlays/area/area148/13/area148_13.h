@@ -46,15 +46,23 @@ extern PartyMemberMessages g_PartyMemberMessages[2];
 extern SceneTrigger        g_CaerXhanLiftSceneTriggers[];
 /* D_801F6160 */
 extern Callback            g_AreaLiftBeamModeHandlers[];
-#define PARTY_TRAIL_PHASE_COUNT  10
-#define PARTY_TRAIL_OFFSET_COUNT 32
+#define PARTY_TRAIL_PHASE_COUNT    10
+#define PARTY_TRAIL_FOLLOWER_COUNT 2
+#define PARTY_TRAIL_OFFSET_COUNT   32
+
+/* The two follower trail step indices for one walk phase. */
+typedef struct PartyTrailStepPair {
+    s8 steps[PARTY_TRAIL_FOLLOWER_COUNT];
+} PartyTrailStepPair;
+
+ASSERT_SIZE(PartyTrailStepPair, 2);
 
 /* The trail step of each follower per walk phase, and the cell offset of a
  * trail step by facing block: one winding around the walking leader. */
 /* D_801F616C */
-extern s8    g_PartyTrailStep[PARTY_TRAIL_PHASE_COUNT][2];
+extern PartyTrailStepPair g_PartyTrailStep[PARTY_TRAIL_PHASE_COUNT];
 /* D_801F6180 */
-extern Step2 g_PartyTrailOffset[PARTY_TRAIL_OFFSET_COUNT];
+extern Step2              g_PartyTrailOffset[PARTY_TRAIL_OFFSET_COUNT];
 
 /* The setup step the selector enters. */
 /* Area_LiftBeamDraw */

@@ -12,6 +12,7 @@
 #include "scenario/flags.h"
 #include "scenario/party.h"
 #include "menu/save_data.h"
+#include "sys/intr.h"
 #include "sys/loader_tail.h"
 
 /* SLUS_004.22 data the overlays share, in address order. */
@@ -158,19 +159,21 @@ FAKE_ALIAS_DECL(s16 g_AreaTileOriginX);
 /* D_80149322 */
 FAKE_ALIAS_DECL(s16 g_AreaTileOriginY);
 /* D_80149328 */
-extern s16             g_AreaCameraOffsetX;
+extern AreaCameraMotion g_AreaCameraMotion;
+/* D_80149328 */
+FAKE_ALIAS_DECL(s16 g_AreaCameraOffsetX);
 /* D_8014932A */
-extern s16             g_AreaCameraOffsetY;
+FAKE_ALIAS_DECL(s16 g_AreaCameraOffsetY);
 /* D_8014932C */
-extern s16             g_AreaCameraOffsetZ;
+FAKE_ALIAS_DECL(s16 g_AreaCameraOffsetZ);
 /* D_8014932E */
-extern s16             g_AreaCameraSpeed;
+FAKE_ALIAS_DECL(s16 g_AreaCameraSpeed);
 /* D_80149330 */
-extern s16             g_AreaCameraHeightDelta;
+FAKE_ALIAS_DECL(s16 g_AreaCameraHeightDelta);
 /* D_80149332 */
-extern u8              g_AreaCameraMoving;
+FAKE_ALIAS_DECL(u8 g_AreaCameraMoving);
 /* D_80149333 */
-extern u8              g_AreaCameraRefreshCount;
+FAKE_ALIAS_DECL(u8 g_AreaCameraRefreshCount);
 extern u8              D_8014933A;
 /* D_8014933B */
 extern u8              g_AreaSceneMode;
@@ -199,17 +202,17 @@ extern const u8         g_RouteSpeedScale[ROUTE_SPEED_SCALE_COUNT]; /* 0x80181BD
 extern const ScriptList g_AreaMusicChoices[AREA_MUSIC_CHOICE_COUNT]; /* 0x80181E40 */
 
 /* D_80143F22 */
-extern s16      g_EncounterSteps;
+extern s16           g_EncounterSteps;
 /* D_80145E44 */
-extern u8       g_FairyDeathCount;
+extern u8            g_FairyDeathCount;
 /* D_80181B34 */
-extern const u8 g_PartyArchiveMembers[PARTY_ARCHIVE_COUNT][PARTY_SLOT_COUNT];
+extern const u8      g_PartyArchiveMembers[PARTY_ARCHIVE_COUNT][PARTY_SLOT_COUNT];
 /* D_801F294C */
-extern u8       g_CommuStep;
+extern u8            g_CommuStep;
 /* D_801F294D */
-extern u8       g_CommuSubStep;
+extern u8            g_CommuSubStep;
 /* D_801F294E */
-extern u8       g_CommuSubSubStep;
+extern u8            g_CommuSubSubStep;
 /* The main executable keeps the interrupt dispatcher table and SPU handles.
  * D_80185690 stores the table address 0x80185670; libetc wrappers load it and
  * fetch one slot: DMACallback 0x04, InterruptCallback 0x08, ResetCallback
@@ -223,4 +226,7 @@ extern u8       g_CommuSubSubStep;
  * callbacks the engine installs (0x8016C548 sits in the image, the second is
  * null-checked before the call). D_801856A4 is an s32 slot array whose address
  * is taken (`addiu v0, v0, %lo(D_801856A4)`, exe/slus_004_22@0x801750C4). */
+/* PsyQ libetc interrupt dispatcher table and active table pointer. */
+extern IntrDispatch  g_IntrDispatches;
+extern IntrDispatch* g_IntrDispatch;
 #endif

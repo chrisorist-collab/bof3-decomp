@@ -64,6 +64,15 @@ typedef struct AreaQuadCell {
 
 ASSERT_SIZE(AreaQuadCell, 3);
 
+/* Two depth values selected by gate/elevator state (open vs closed). */
+#define AREA_CELL_DEPTH_STATE_COUNT 2
+
+typedef struct AreaCellDepthPair {
+    s8 depths[AREA_CELL_DEPTH_STATE_COUNT];
+} AreaCellDepthPair;
+
+ASSERT_SIZE(AreaCellDepthPair, 2);
+
 /* One quad of an area part table: the packed cell word (bytes: depth row, shape, cell y,
  * cell x) and the tile word Area_ApplyTileToQuad reads. */
 typedef struct AreaQuadPart {

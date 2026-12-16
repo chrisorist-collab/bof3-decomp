@@ -424,22 +424,39 @@ typedef struct AreaActorDefs {
 
 ASSERT_SIZE(AreaActorDefs, 0xc);
 
-/* `0x801459F0` - the four pointers the loader publishes together. Each word has
- * its own name in the tree (`g_Scripts` the script table, `g_SceneActorDefs` the scene
- * records); this type is what a reader casts the address to when it wants all
- * four, so the words keep their own declarations. */
+/* `0x801459F0` - the four pointers the loader publishes together. Each word keeps
+ * its own retail alias (`g_Scripts`, `g_SceneActorDefs`, `g_SysSectorBuffer`, `g_GfxUploadCursor`)
+ * for PS1 codegen parity while native builds map them onto `g_AreaRuntime`. */
 typedef struct AreaRuntimePointers {
-    u32 scripts;       /* 0x00 -> 0x800D3800 (swapped per battle handler) */
-    u32 scene_records; /* 0x04 -> 0x800E3804 */
-    u32 work;          /* 0x08 -> 0x800E4800 */
-    u32 code_base;     /* 0x0C -> 0x800F5000 */
+    volatile u32  scripts;       /* 0x00 -> 0x800D3800 (swapped per battle handler) */
+    AreaActorDef* scene_records; /* 0x04 -> 0x800E3804 */
+    void*         work;          /* 0x08 -> 0x800E4800 */
+    u8*           code_base;     /* 0x0C -> 0x800F5000 */
 } AreaRuntimePointers;
 
 ASSERT_OFFSET(AreaRuntimePointers, scripts, 0x00);
-ASSERT_OFFSET(AreaRuntimePointers, scene_records, 0x04);
-ASSERT_OFFSET(AreaRuntimePointers, work, 0x08);
-ASSERT_OFFSET(AreaRuntimePointers, code_base, 0x0C);
-ASSERT_SIZE(AreaRuntimePointers, AREA_WORK_POINTERS_SIZE);
+ASSERT_PSX_OFFSET(AreaRuntimePointers, scene_records, 0x04);
+ASSERT_PSX_OFFSET(AreaRuntimePointers, work, 0x08);
+ASSERT_PSX_OFFSET(AreaRuntimePointers, code_base, 0x0C);
+ASSERT_PSX_SIZE(AreaRuntimePointers, AREA_WORK_POINTERS_SIZE);
+
+/* D_801459F0 */
+extern AreaRuntimePointers g_AreaRuntime;
+
+/* Transient field camera offset, step speed, and refresh counters. */
+typedef struct AreaCameraMotion {
+    s16 offset_x;      /* 0x00 */
+    s16 offset_y;      /* 0x02 */
+    s16 offset_z;      /* 0x04 */
+    s16 speed;         /* 0x06 */
+    s16 height_delta;  /* 0x08 */
+    u8  moving;        /* 0x0A */
+    u8  refresh_count; /* 0x0B */
+} AreaCameraMotion;
+
+ASSERT_OFFSET(AreaCameraMotion, offset_z, 0x04);
+ASSERT_OFFSET(AreaCameraMotion, moving, 0x0A);
+ASSERT_SIZE(AreaCameraMotion, 0x0C);
 
 #define AREA_SPAWN_SLOT_COUNT 8
 

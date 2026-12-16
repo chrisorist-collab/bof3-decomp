@@ -1,15 +1,2 @@
 contiguous-globals:emi/etc/sisyou/00:g_MenuMasterBannerLock:4
 contiguous-globals:emi/scenario/scena08/00:g_SceneSavedFacing:3
-contiguous-globals:exe/slus_004_22:g_AreaCameraOffsetX:7
-contiguous-globals:exe/slus_004_22:g_SysCardSoftwareIoEvent:7
-flat-2d-array:src/overlays/area/area048/13/area048_13.h:g_AreaMomoTowerDoorQuadTiles
-flat-2d-array:src/overlays/area/area048/13/overlay_data.c:g_AreaMomoTowerDoorQuadTiles
-flat-2d-array:src/overlays/area/area086/13/area086_13.h:D_801F3674
-flat-2d-array:src/overlays/area/area112/13/area112_13.h:D_801F4240
-flat-2d-array:src/overlays/area/area148/13/area148_13.h:g_PartyTrailStep
-flat-2d-array:src/overlays/area/area148/13/overlay_data.c:g_PartyTrailStep
-flat-2d-array:src/overlays/battle/battle/03/battle_03.h:s_BattlePartialPartyTargetWeights
-flat-2d-array:src/overlays/battle/battle/03/battle_data.c:s_BattlePartialPartyTargetWeights
-flat-2d-array:src/overlays/battle/battle/03/battle_events.c:sounds
-unused-type:include/area/area.h:AreaRuntimePointers
-unused-type:include/sys/intr.h:IntrDispatch

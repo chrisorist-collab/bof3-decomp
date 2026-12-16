@@ -3051,8 +3051,6 @@ src/overlays/area/area048/13/area048_13.h:g_AreaMomoTowerDoorQuadCorners
 src/overlays/area/area048/13/area048_13.h:g_AreaMomoTowerDoorQuadLayers
 src/overlays/area/area048/13/area048_13.h:g_AreaMomoTowerDoorQuadLayers
 src/overlays/area/area048/13/area048_13.h:g_AreaMomoTowerDoorQuadLayers
-src/overlays/area/area048/13/area048_13.h:g_AreaMomoTowerDoorQuadTiles
-src/overlays/area/area048/13/area048_13.h:g_AreaMomoTowerDoorQuadTiles
 src/overlays/area/area048/13/area048_13.h:g_AreaMomoTowerDoorStepHandlers
 src/overlays/area/area048/13/area048_13.h:g_AreaMomoTowerLightColumnStepHandlers
 src/overlays/area/area048/13/overlay_data.c:D_801F4D78
@@ -3068,8 +3066,6 @@ src/overlays/area/area048/13/overlay_data.c:g_AreaMomoTowerDoorQuadCorners
 src/overlays/area/area048/13/overlay_data.c:g_AreaMomoTowerDoorQuadLayers
 src/overlays/area/area048/13/overlay_data.c:g_AreaMomoTowerDoorQuadLayers
 src/overlays/area/area048/13/overlay_data.c:g_AreaMomoTowerDoorQuadLayers
-src/overlays/area/area048/13/overlay_data.c:g_AreaMomoTowerDoorQuadTiles
-src/overlays/area/area048/13/overlay_data.c:g_AreaMomoTowerDoorQuadTiles
 src/overlays/area/area048/13/overlay_data.c:g_AreaMomoTowerDoorStepHandlers
 src/overlays/area/area048/13/overlay_data.c:g_AreaMomoTowerLightColumnStepHandlers
 src/overlays/area/area048/13/overlay_data.c:g_AreaMomoTowerRoutePoints
@@ -4747,8 +4743,6 @@ src/overlays/area/area086/13/area086_13.h:D_801F364C
 src/overlays/area/area086/13/area086_13.h:D_801F3664
 src/overlays/area/area086/13/area086_13.h:D_801F3668
 src/overlays/area/area086/13/area086_13.h:D_801F3670
-src/overlays/area/area086/13/area086_13.h:D_801F3674
-src/overlays/area/area086/13/area086_13.h:D_801F3674
 src/overlays/area/area086/13/area086_13.h:D_801F367C
 src/overlays/area/area086/13/area086_13.h:D_801F3684
 src/overlays/area/area086/13/area086_13.h:D_801F3684
@@ -5481,8 +5475,6 @@ src/overlays/area/area112/13/area112_13.h:D_801F4210
 src/overlays/area/area112/13/area112_13.h:D_801F4218
 src/overlays/area/area112/13/area112_13.h:D_801F4228
 src/overlays/area/area112/13/area112_13.h:D_801F4228
-src/overlays/area/area112/13/area112_13.h:D_801F4240
-src/overlays/area/area112/13/area112_13.h:D_801F4240
 src/overlays/area/area112/13/area112_13.h:D_801F4250
 src/overlays/area/area112/13/area112_13.h:D_801F4258
 src/overlays/area/area112/13/area112_13.h:D_801F4258
@@ -6591,7 +6583,6 @@ src/overlays/area/area148/13/area148_13.h:g_CaerXhanLiftScripts14
 src/overlays/area/area148/13/area148_13.h:g_CaerXhanLiftSetupChain0
 src/overlays/area/area148/13/area148_13.h:g_FacingOffsets
 src/overlays/area/area148/13/area148_13.h:g_PartyMemberMessages
-src/overlays/area/area148/13/area148_13.h:g_PartyTrailStep
 src/overlays/area/area148/13/area_lift_beam.c:g_AreaDefRows
 src/overlays/area/area148/13/area_lift_beam.c:g_AreaLiftBeamModeHandlers
 src/overlays/area/area148/13/area_lift_beam.c:g_AreaStepHandlers
@@ -6614,7 +6605,6 @@ src/overlays/area/area148/13/area_lift_beam.c:g_CaerXhanLiftSteps
 src/overlays/area/area148/13/area_lift_beam.c:g_PartyMemberMessages
 src/overlays/area/area148/13/area_lift_beam.c:scale
 src/overlays/area/area148/13/area_lift_beam.c:size
-src/overlays/area/area148/13/overlay_data.c:g_PartyTrailStep
 src/overlays/area/area149/13/area149_13.c:g_AreaSubStepHandlers
 src/overlays/area/area149/13/area149_13.h:g_AreaModeHandlers
 src/overlays/area/area149/13/area149_13.h:g_AreaSubStepHandlers
@@ -8229,8 +8219,6 @@ src/overlays/battle/battle/03/battle_03.h:s_BattleDamageBandDivisors
 src/overlays/battle/battle/03/battle_03.h:s_BattleFullPartyTargetWeights
 src/overlays/battle/battle/03/battle_03.h:s_BattleFullPartyTargetWeights
 src/overlays/battle/battle/03/battle_03.h:s_BattlePanelYOffsets
-src/overlays/battle/battle/03/battle_03.h:s_BattlePartialPartyTargetWeights
-src/overlays/battle/battle/03/battle_03.h:s_BattlePartialPartyTargetWeights
 src/overlays/battle/battle/03/battle_03.h:s_BattleSEIds
 src/overlays/battle/battle/03/battle_03.h:s_BattleStatusRecoveryChances
 src/overlays/battle/battle/03/battle_03.h:s_BattleStatusRecoveryPenalties
@@ -8302,8 +8290,6 @@ src/overlays/battle/battle/03/battle_data.c:s_BattleDamageBandDivisors
 src/overlays/battle/battle/03/battle_data.c:s_BattleFullPartyTargetWeights
 src/overlays/battle/battle/03/battle_data.c:s_BattleFullPartyTargetWeights
 src/overlays/battle/battle/03/battle_data.c:s_BattlePanelYOffsets
-src/overlays/battle/battle/03/battle_data.c:s_BattlePartialPartyTargetWeights
-src/overlays/battle/battle/03/battle_data.c:s_BattlePartialPartyTargetWeights
 src/overlays/battle/battle/03/battle_data.c:s_BattleStatusRecoveryChances
 src/overlays/battle/battle/03/battle_data.c:s_BattleStatusRecoveryPenalties
 src/overlays/battle/battle/03/battle_data.c:s_gap_801EAF20
@@ -8318,8 +8304,6 @@ src/overlays/battle/battle/03/battle_data.c:s_gap_801EBEF0
 src/overlays/battle/battle/03/battle_data.c:s_gap_801EBF0C
 src/overlays/battle/battle/03/battle_data.c:s_gap_801EC32C
 src/overlays/battle/battle/03/battle_drop_chances.c:s_gap_801D0F08
-src/overlays/battle/battle/03/battle_events.c:sounds
-src/overlays/battle/battle/03/battle_events.c:sounds
 src/overlays/battle/battle/03/battle_flow.c:handlers
 src/overlays/battle/battle/03/battle_icon_palette.c:s_BattleSEIds
 src/overlays/battle/battle/03/battle_panel_update.c:handlers

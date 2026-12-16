@@ -189,26 +189,31 @@ static inline void Battle_QueueVictorySE(u8 sound) {
     Battle_SetSlotEvent(0, 2, 0, 0, GAME_NONE, UI_MessageGetText(sound));
 }
 
+#define BATTLE_VICTORY_ROUND_COUNT  3
+#define BATTLE_VICTORY_CHOICE_COUNT 2
+
 /* func_801DEAE0 */
 MATCH void Battle_PlayVictorySE(void) {
-    u8 sounds[3][2];
+    struct {
+        u8 ids[BATTLE_VICTORY_CHOICE_COUNT];
+    } sounds[BATTLE_VICTORY_ROUND_COUNT];
 
     memcpy(sounds, s_BattleSEIds, sizeof(sounds));
     switch (g_Battle.round) {
         case 1:
-            Battle_QueueVictorySE(sounds[0][RANDOM_MASK(1)]);
+            Battle_QueueVictorySE(sounds[0].ids[RANDOM_MASK(1)]);
             break;
         /* Combining round zero with default changes beq to bne at +0x40. */
         case 0:
-            Battle_QueueVictorySE(sounds[2][RANDOM_MASK(1)]);
+            Battle_QueueVictorySE(sounds[2].ids[RANDOM_MASK(1)]);
             break;
         case 2:
         case 3:
         case 4:
-            Battle_QueueVictorySE(sounds[1][RANDOM_MASK(1)]);
+            Battle_QueueVictorySE(sounds[1].ids[RANDOM_MASK(1)]);
             break;
         default:
-            Battle_QueueVictorySE(sounds[2][RANDOM_MASK(1)]);
+            Battle_QueueVictorySE(sounds[2].ids[RANDOM_MASK(1)]);
             break;
     }
 }

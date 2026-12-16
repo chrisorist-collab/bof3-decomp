@@ -352,108 +352,118 @@ extern volatile u16
                            [BATTLE_EVENT_MESSAGE_ID_COUNT]; /* Event-script records (10 halfwords each) in high RAM. */
 /* g_BattlePanelOffsets + 1: Battle_TurnAbilityLoad only, the sum changes its bytes */
 /* D_801EB0B1 */
-extern s8               g_BattlePanelOffsetsY[];
+extern s8       g_BattlePanelOffsetsY[];
 /* D_801EB108 */
-extern u8               s_BattlePanelYOffsets[];
+extern u8       s_BattlePanelYOffsets[];
 /* D_801EB120 */
-extern Callback         g_BattlePartyModeHandlers[];
-extern Callback         g_BattlePartyMode3StepHandlers[2];
+extern Callback g_BattlePartyModeHandlers[];
+extern Callback g_BattlePartyMode3StepHandlers[2];
 /* D_801EB15C */
-extern Callback         g_BattlePartyCharacterStepHandlers[]; /* Local-state dispatch tables in high RAM. */
+extern Callback g_BattlePartyCharacterStepHandlers[]; /* Local-state dispatch tables in high RAM. */
 /* D_801EB188 */
-extern Callback         g_BattlePartyDragonFormCharacterHandlers[];
+extern Callback g_BattlePartyDragonFormCharacterHandlers[];
 /* D_801EB18C */
-extern u8               s_BattleCharacterSprites[];
+extern u8       s_BattleCharacterSprites[];
 /* D_801EB1B4 */
-extern Callback         g_BattleTaskStepHandlers[];
+extern Callback g_BattleTaskStepHandlers[];
 /* D_801EB1BC */
-extern Callback         g_BattlePartyHitStepHandlers[];
+extern Callback g_BattlePartyHitStepHandlers[];
 /* D_801EB1D4 */
-extern Callback         g_BattlePartyDamageStepHandlers[];
+extern Callback g_BattlePartyDamageStepHandlers[];
 /* D_801EB1E0 */
-extern Callback         g_BattlePartyRecoilStepHandlers[];
+extern Callback g_BattlePartyRecoilStepHandlers[];
 /* D_801EB1F4 */
-extern Callback         g_BattlePartyKnockoutStepHandlers[];
+extern Callback g_BattlePartyKnockoutStepHandlers[];
 /* D_801EB210 */
-extern Callback         g_BattlePartyKnockoutPhaseHandlers[];
+extern Callback g_BattlePartyKnockoutPhaseHandlers[];
 /* D_801EB218 */
-extern Callback         g_BattlePartyHPChangeStepHandlers[];
+extern Callback g_BattlePartyHPChangeStepHandlers[];
 /* D_801EB224 */
-extern Callback         g_BattlePartyCastStepHandlers[];
+extern Callback g_BattlePartyCastStepHandlers[];
 /* D_801EB230 */
-extern u8               g_BattleCharacterStepIds[0x28];
-extern u8               D_801EB23C[];
+extern u8       g_BattleCharacterStepIds[0x28];
+extern u8       D_801EB23C[];
 /* D_801EB258 */
-extern Callback         g_BattlePartyActionStepHandlers[];
+extern Callback g_BattlePartyActionStepHandlers[];
 /* D_801EB26C */
-extern Callback         g_BattlePartyMode10StepHandlers[];
+extern Callback g_BattlePartyMode10StepHandlers[];
 /* D_801EB274 */
-extern Callback         g_BattlePartyItemStepHandlers[];
+extern Callback g_BattlePartyItemStepHandlers[];
 /* D_801EB27C */
-extern Callback         g_BattlePartyDragonFormStepHandlers[];
+extern Callback g_BattlePartyDragonFormStepHandlers[];
 /* D_801EB288 */
-extern u8               g_BattleDesertScript[];
+extern u8       g_BattleDesertScript[];
 /* D_801EB294 */
-extern Callback         g_BattleUpdateEnemiesHandlers[];
+extern Callback g_BattleUpdateEnemiesHandlers[];
 /* D_801EB298 */
-extern Callback         g_BattleEnemyAIHandlers[BATTLE_ENEMY_AI_HANDLER_COUNT];
-extern u8               D_801EB35C[];
+extern Callback g_BattleEnemyAIHandlers[BATTLE_ENEMY_AI_HANDLER_COUNT];
+extern u8       D_801EB35C[];
+#define BATTLE_PARTIAL_FORMATION_COUNT 3
+#define BATTLE_TWO_TARGET_COUNT        2
+
+/* Formation target weights for a two-member living party. */
+typedef struct BattlePartialTargetWeights {
+    u8 weights[BATTLE_TWO_TARGET_COUNT];
+} BattlePartialTargetWeights;
+
+ASSERT_SIZE(BattlePartialTargetWeights, BATTLE_TWO_TARGET_COUNT);
+
 /* Party formation weights: one byte per slot in the formation, two slots per
  * formation in the first table and three in the second (Battle_PickFormationTarget). */
 /* D_801EB394 */
-extern u8               s_BattlePartialPartyTargetWeights[3][2];
+extern BattlePartialTargetWeights s_BattlePartialPartyTargetWeights[BATTLE_PARTIAL_FORMATION_COUNT];
 /* D_801EB39C */
-extern u8               s_BattleFullPartyTargetWeights[6][3];
+extern u8                         s_BattleFullPartyTargetWeights[6][3];
 /* D_801EB3B0 */
-extern Callback         g_BattleEnemyModeHandlers[];
+extern Callback                   g_BattleEnemyModeHandlers[];
 /* D_801EB3E4 */
-extern Callback         g_BattleEnemyEntranceStepHandlers[];
+extern Callback                   g_BattleEnemyEntranceStepHandlers[];
 /* D_801EB3EC */
-extern Callback         g_BattleEnemyAppearStepHandlers[];
+extern Callback                   g_BattleEnemyAppearStepHandlers[];
 /* D_801EB3F4 */
-extern Callback         g_BattleEnemyEntryMoveStepHandlers[];
+extern Callback                   g_BattleEnemyEntryMoveStepHandlers[];
 /* D_801EB3FC */
-extern Callback         g_BattleEnemyMode3StepHandlers[];
+extern Callback                   g_BattleEnemyMode3StepHandlers[];
 /* D_801EB404 */
-extern Callback         g_BattleEnemyStrikeStepHandlers[];
+extern Callback                   g_BattleEnemyStrikeStepHandlers[];
 /* D_801EB40C */
-extern Callback         g_BattleEnemyHitStepHandlers[];
+extern Callback                   g_BattleEnemyHitStepHandlers[];
 /* D_801EB424 */
-extern Callback         g_BattleEnemyDamageStepHandlers[];
+extern Callback                   g_BattleEnemyDamageStepHandlers[];
 /* D_801EB430 */
-extern Callback         g_BattleEnemyRecoilStepHandlers[];
+extern Callback                   g_BattleEnemyRecoilStepHandlers[];
 /* D_801EB444 */
-extern Callback         g_BattleEnemyDefeatStepHandlers[];
+extern Callback                   g_BattleEnemyDefeatStepHandlers[];
 /* D_801EB454 */
-extern Callback         g_BattleEnemyHPChangeStepHandlers[];
+extern Callback                   g_BattleEnemyHPChangeStepHandlers[];
 /* D_801EB460 */
-extern Callback         g_BattleEnemyCastStepHandlers[];
+extern Callback                   g_BattleEnemyCastStepHandlers[];
 /* D_801EB46C */
-extern Callback         g_BattleEnemyActionStepHandlers[];
+extern Callback                   g_BattleEnemyActionStepHandlers[];
 /* D_801EB478 */
-extern Callback         g_BattleEnemyEscapeStepHandlers[];
+extern Callback                   g_BattleEnemyEscapeStepHandlers[];
 /* D_801EB494 */
-extern u8               s_BattleBattlerStepIds[];
+extern u8                         s_BattleBattlerStepIds[];
 /* Effect-type tables: the offset the effect starts at, and the cue byte per
  * type and step (Battle_StartPoseActor). */
-extern u8               D_801EB4A4[];
-extern u8               D_801EB4B0[];
+extern u8                         D_801EB4A4[];
+extern u8                         D_801EB4B0[];
 /* D_801EB4C8 */
-extern u16              g_BattleSavedFormAP;
+extern u16                        g_BattleSavedFormAP;
 /* D_801EB4CC */
-extern u16              g_BattleSavedFormStatus;
+extern u16                        g_BattleSavedFormStatus;
 /* D_801EB4D0 */
-extern s32              g_BattleSavedFormDamageFlags;
+extern s32                        g_BattleSavedFormDamageFlags;
 /* D_801EB4D4 */
-extern u32              g_BattleSavedFormActionFlags;
+extern u32                        g_BattleSavedFormActionFlags;
 /* D_801EB4DC */
-extern BattleEventSlot* g_BattleCurrentEvent;
+extern BattleEventSlot*           g_BattleCurrentEvent;
 /* D_801EB550 */
-extern BattleRank       g_BattleTurnRanks[BATTLE_TURN_RANK_MAX];
+extern BattleRank                 g_BattleTurnRanks[BATTLE_TURN_RANK_MAX];
 /* D_801EBF20 */
-extern PartyMember      s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT]; /* Alternate local work entries. */
+extern PartyMember s_BattleBattlerTemplates[BATTLE_PARTY_CHARACTERS_COUNT]; /* Alternate local work entries. */
 /* D_801EBF04 */
-extern u8               g_BattleMessageReadIndex;
+extern u8          g_BattleMessageReadIndex;
 /* D_801EC2E0 */
 extern BattleEffect* volatile g_BattleActiveEffect;
 /* D_801EC2E4 */

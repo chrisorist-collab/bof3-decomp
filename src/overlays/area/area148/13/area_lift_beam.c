@@ -353,7 +353,7 @@ MATCH static void Area_LiftBeamTurnMembers(void) {
 
     saved_z                  = SELF(Actor)->pos.z.fixed;
     group                    = (SELF(Actor)->direction & 6) << 2;
-    trail                    = g_PartyTrailStep[SELF(Actor)->timer >> 3];
+    trail                    = g_PartyTrailStep[SELF(Actor)->timer >> 3].steps;
     SELF(Actor)->pos.z.fixed = SELF(Actor)->gravity;
     i                        = 0;
     do {

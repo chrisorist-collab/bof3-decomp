@@ -793,11 +793,11 @@ FAKE_ALIAS_DECL(BattleSlot D_80145518[]);
 FAKE_ALIAS_DECL(uptr D_801459E8);
 /* Pointer to the active animation-stream bank (area, battle or battle magic). */
 /* D_801459F0 */
-extern volatile u32 g_Scripts;
+FAKE_ALIAS_DECL(volatile u32 g_Scripts);
 /* Count of queued VRAM transfers. */
 /* D_80145A00 */
-extern u8           g_GfxTransferCount;
-extern PsxAddress   D_80145A04[20];
+extern u8         g_GfxTransferCount;
+extern PsxAddress D_80145A04[20];
 /* FAKE: g_Battle.selection as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(u8 g_BattleSelection);
 /* FAKE: g_Battle.boss_flags as a global of its own; the sites that set a bit in it match only with a separate symbol. */

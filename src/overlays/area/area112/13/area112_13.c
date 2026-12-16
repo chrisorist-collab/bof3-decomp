@@ -152,10 +152,11 @@ MATCH static void Area_RelayDrawGate(void) {
             Area_ApplyTileToQuad(D_801F4294[part].tile, prim, 1);
             x.fixed = (quad->cell.packed >> 8) & 0xFF0000;
             y.fixed = quad->cell.packed & 0xFF0000;
-            if (D_801F4240[quad->cell.packed & 0xFF][SELF(Actor)->header.step == 2] < 0) {
+            if (D_801F4240[quad->cell.packed & 0xFF].depths[SELF(Actor)->header.step == 2] < 0) {
                 GFX_AddPrim(GFX_LAYER_EFFECT, sizeof(POLY_FT4));
             } else {
-                Area_CellAddPrim(x.fixed, y.fixed, D_801F4240[quad->cell.packed & 0xFF][SELF(Actor)->header.step == 2],
+                Area_CellAddPrim(x.fixed, y.fixed,
+                                 D_801F4240[quad->cell.packed & 0xFF].depths[SELF(Actor)->header.step == 2],
                                  sizeof(POLY_FT4));
             }
             part++;

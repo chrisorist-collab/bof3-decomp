@@ -21,8 +21,9 @@ extern AreaCellSpan D_801F4218[4];
 /* The gate shade bytes, eleven a flag row, one a span cell. */
 extern u8           D_801F4228[2][11];
 
+#define AREA_RELAY_DEPTH_COUNT 8
 /* The two cell depths of each depth row: [1] while the task step is 2, else [0]. */
-extern s8                  D_801F4240[][2];
+extern AreaCellDepthPair   D_801F4240[AREA_RELAY_DEPTH_COUNT];
 /* The first and end part of each part range Area_RelayDrawGate draws. */
 extern RangeU8             D_801F4250[4];
 /* The four corner offsets (x, y, z) of each quad shape, in 128-unit steps. */

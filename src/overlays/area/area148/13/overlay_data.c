@@ -1,17 +1,8 @@
 #include "area148_13.h"
 
 /* D_801F616C */
-s8 g_PartyTrailStep[PARTY_TRAIL_PHASE_COUNT][2] ALIGNED(4) = {
-    {5, 7},
-    {5, 7},
-    {5, 6},
-    {3, 6},
-    {3, 4},
-    {3, 4},
-    {2, 3},
-    {1, 2},
-    {0, 1},
-    {0, 1}
+PartyTrailStepPair g_PartyTrailStep[PARTY_TRAIL_PHASE_COUNT] ALIGNED(4) = {
+    {{5, 7}}, {{5, 7}}, {{5, 6}}, {{3, 6}}, {{3, 4}}, {{3, 4}}, {{2, 3}}, {{1, 2}}, {{0, 1}}, {{0, 1}},
 };
 /* D_801F6180 */
 Step2 g_PartyTrailOffset[PARTY_TRAIL_OFFSET_COUNT] ALIGNED(4) = {

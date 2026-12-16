@@ -592,7 +592,7 @@ g_BattlePartyDragonFormStepHandlers = { addr = 0x801EB27C, type = "Callback", si
 g_BattleUpdateEnemiesHandlers = { addr = 0x801EB294, type = "Callback", size = 0x4, source = "table Battle_UpdateEnemies dispatches by its mode, step or sub-step index" }
 g_BattleEnemyAIHandlers = { addr = 0x801EB298, type = "Callback", size = 0xFC, source = "Boss and enemy AI handlers indexed by voice bank offset." }
 g_BattleEnemies = { addr = 0x801EB2E8, type = "u8", alias = true, source = "The enemy battlers." }
-s_BattlePartialPartyTargetWeights = { addr = 0x801EB394, type = "u8", size = 0x6, source = "Target weights for a party with two active members." }
+s_BattlePartialPartyTargetWeights = { addr = 0x801EB394, type = "BattlePartialTargetWeights", size = 0x6, source = "Target weights for a party with two active members." }
 s_BattleFullPartyTargetWeights = { addr = 0x801EB39C, type = "u8", size = 0x12, source = "Target weights for a party with three active members." }
 g_BattleEnemyModeHandlers = { addr = 0x801EB3B0, type = "Callback", size = 0x30, source = "mode table indexed by header.mode in Battle_DispatchEnemyMode" }
 g_BattleEnemyEntranceStepHandlers = { addr = 0x801EB3E4, type = "Callback", size = 0x8, source = "step table indexed by header.step in Battle_EnemyRunEntrance" }

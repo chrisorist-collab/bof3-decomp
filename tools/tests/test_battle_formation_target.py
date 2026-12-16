@@ -36,10 +36,10 @@ EnemyBattler g_BattleEnemyBattlers[BATTLE_ENEMY_SLOT_COUNT];
 u8 g_BattleAIActionSlots[36];
 EnemyBattler* g_BattleCurrentEnemy;
 u8 Battle_CheckInfluenceTarget(u8 slot) { (void)slot; return 1; }
-u8 s_BattlePartialPartyTargetWeights[3][2] = {
-    {0x09, 0x07},
-    {0x0C, 0x04},
-    {0x08, 0x08},
+BattlePartialTargetWeights s_BattlePartialPartyTargetWeights[BATTLE_PARTIAL_FORMATION_COUNT] = {
+    {{0x09, 0x07}},
+    {{0x0C, 0x04}},
+    {{0x08, 0x08}},
 };
 u8 s_BattleFullPartyTargetWeights[6][3] = {
     {0x06, 0x06, 0x04},

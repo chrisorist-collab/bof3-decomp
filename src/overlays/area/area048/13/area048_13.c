@@ -238,7 +238,7 @@ MATCH static void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant) {
         prim = GFX_CURSOR(POLY_FT4);
         SetPolyFT4(prim);
         SetShadeTex(prim, 0);
-        if (g_AreaMomoTowerDoorQuadTiles[i][variant & 1] != 0) {
+        if (g_AreaMomoTowerDoorQuadTiles[i].variants[variant & 1] != 0) {
             for (j = 0; j < 4; j++) {
                 g_ScratchPadVectors[j].vx = g_AreaMomoTowerDoorQuadCorners[i][j][0] * 128;
                 g_ScratchPadVectors[j].vy = g_AreaMomoTowerDoorQuadCorners[i][j][1] * 128;
@@ -247,7 +247,7 @@ MATCH static void Area_DoorPairDrawLeaf(u16 angle, s32 pos, s32 variant) {
             RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
                           &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                           &depth, &flag);
-            word = g_AreaMomoTowerDoorQuadTiles[i][variant & 1];
+            word = g_AreaMomoTowerDoorQuadTiles[i].variants[variant & 1];
             if ((word & 0xF80000) == 0) {
                 word |= (((angle >> 5) & 0x38) + 0x50) << 16;
             }

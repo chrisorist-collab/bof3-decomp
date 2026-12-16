@@ -595,10 +595,10 @@ Callback g_BattleEnemyAIHandlers[BATTLE_ENEMY_AI_HANDLER_COUNT] = {
 
 /* 0x801EB394 */
 /* D_801EB394 */
-u8 s_BattlePartialPartyTargetWeights[3][2] = {
-    {0x09, 0x07},
-    {0x0C, 0x04},
-    {0x08, 0x08},
+BattlePartialTargetWeights s_BattlePartialPartyTargetWeights[BATTLE_PARTIAL_FORMATION_COUNT] = {
+    {{0x09, 0x07}},
+    {{0x0C, 0x04}},
+    {{0x08, 0x08}},
 };
 
 /* 0x801EB39C */

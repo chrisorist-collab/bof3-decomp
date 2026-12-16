@@ -21,15 +21,10 @@ s8       g_AreaMomoTowerDoorQuadCorners[8][4][3] ALIGNED(4) = {
     {{1, 0, 1}, {2, 0, 1}, {1, 1, 1}, {2, 1, 1}},
 };
 /* D_801F4DF4 */
-u32 g_AreaMomoTowerDoorQuadTiles[8][2] ALIGNED(4) = {
-    {0x13500113u, 0x13780113u},
-    {0x13790103u, 0x13510103u},
-    {0x00000000u, 0x13000100u},
-    {0x13800050u, 0x13830041u},
-    {0x13500112u, 0x13780112u},
-    {0x1379010Fu, 0x1351010Fu},
-    {0x13010100u, 0x00000000u},
-    {0x13800051u, 0x13830040u},
+AreaDoorTileVariants g_AreaMomoTowerDoorQuadTiles[AREA_DOOR_QUAD_COUNT] ALIGNED(4) = {
+    {{0x13500113u, 0x13780113u}}, {{0x13790103u, 0x13510103u}}, {{0x00000000u, 0x13000100u}},
+    {{0x13800050u, 0x13830041u}}, {{0x13500112u, 0x13780112u}}, {{0x1379010Fu, 0x1351010Fu}},
+    {{0x13010100u, 0x00000000u}}, {{0x13800051u, 0x13830040u}},
 };
 /* D_801F4E34 */
 s8 g_AreaMomoTowerDoorQuadLayers[8][2][2] ALIGNED(4) = {

@@ -9,6 +9,7 @@
 #include "gfx/prim.h"
 #include "menu/gameui.h"
 #include "menu/panel.h"
+#include "menu/save_data.h"
 #include "slus/functions.h"
 #include "battle/records.h"
 #include "common/callback.h"
@@ -149,20 +150,26 @@ FAKE_ALIAS_DECL(u8 g_Scenario2Flags[SCENE_FLAG_ROW_BYTES]);
 FAKE_ALIAS_DECL(u8 D_801454F2);
 struct AreaActorDef;
 /* D_801459F4 */
-extern struct AreaActorDef* g_SceneActorDefs;
+FAKE_ALIAS_DECL(struct AreaActorDef* g_SceneActorDefs);
+/* D_801459F8 */
+FAKE_ALIAS_DECL(void* g_SysSectorBuffer);
+/* D_801459FC */
+FAKE_ALIAS_DECL(u8* g_GfxUploadCursor);
 /* Event descriptors opened by the executable's card setup. */
 /* The palette cell map: 4 rows of 16 cells, 0xFF where a cell is free. */
 #define PALETTE_MAP_ROWS    4
 #define PALETTE_MAP_COLUMNS 16
 /* The palette cell map: which palette cells are in use. */
 /* D_80145D54 */
-extern u8  g_PaletteCells[PALETTE_MAP_ROWS][PALETTE_MAP_COLUMNS];
+extern u8            g_PaletteCells[PALETTE_MAP_ROWS][PALETTE_MAP_COLUMNS];
 /* D_80145E14 */
-extern s32 g_SysCardSoftwareIoEvent;
+extern SysCardEvents g_SysCardEvents;
+/* D_80145E14 */
+FAKE_ALIAS_DECL(s32 g_SysCardSoftwareIoEvent);
 /* D_80145E18 */
-extern s32 g_SysCardSoftwareTimeoutEvent;
+FAKE_ALIAS_DECL(s32 g_SysCardSoftwareTimeoutEvent);
 /* D_80145E1C */
-extern s32 g_SysCardSoftwareNewEvent;
+FAKE_ALIAS_DECL(s32 g_SysCardSoftwareNewEvent);
 FAKE_ALIAS_DECL(u8 D_80144EA0[SCENE_FLAG_ROW_BYTES]);
 FAKE_ALIAS_DECL(u8 D_80144EA8[SCENE_FLAG_ROW_BYTES]);
 FAKE_ALIAS_DECL(u8 D_80144F5E);
@@ -181,17 +188,17 @@ FAKE_ALIAS_DECL(s32 g_FairyRoomTimers);
 /* D_801457E8 */
 FAKE_ALIAS_DECL(u8 g_FairySavedNames[FAIRY_JOB_COUNT][FAIRY_NAME_LENGTH]);
 /* D_80145E20 */
-extern s32 g_SysCardSoftwareErrorEvent;
+FAKE_ALIAS_DECL(s32 g_SysCardSoftwareErrorEvent);
 /* D_80145E24 */
-extern s32 g_SysCardHardwareIoEvent;
+FAKE_ALIAS_DECL(s32 g_SysCardHardwareIoEvent);
 /* D_80145E28 */
-extern s32 g_SysCardHardwareTimeoutEvent;
+FAKE_ALIAS_DECL(s32 g_SysCardHardwareTimeoutEvent);
 /* D_80145E2C */
-extern s32 g_SysCardHardwareErrorEvent;
+FAKE_ALIAS_DECL(s32 g_SysCardHardwareErrorEvent);
 /* D_80145E5C */
-extern u8  g_FairyVillagePendingQueueCount;
+extern u8 g_FairyVillagePendingQueueCount;
 /* D_80145E5D */
-extern u8  g_FairyVillageUpdateCount;
+extern u8 g_FairyVillageUpdateCount;
 /* 0x80146xxx-0x80149xxx: UI buffers, area queries and shared tables. */
 FAKE_ALIAS_DECL(u16 D_8014625C);
 FAKE_ALIAS_DECL(u8 D_8014626D);

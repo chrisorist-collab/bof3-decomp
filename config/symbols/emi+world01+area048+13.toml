@@ -38,7 +38,7 @@ Area_PlayCellTypeSound = { addr = 0x801F4D2C, type = "func", source = "plays SE 
 g_AreaModeHandlers = { addr = 0x801F4D68, type = "Callback", size = 0x10, source = "table of Area_RunMode" }
 g_AreaMomoTowerDoorStepHandlers = { addr = 0x801F4D80, type = "Callback", size = 0x14, source = "Door-pair step callbacks dispatched by Area_RunStep." }
 g_AreaMomoTowerDoorQuadCorners = { addr = 0x801F4D94, type = "s8", size = 0x60, source = "Door-leaf quad corner offsets projected in Area_DoorPairDrawLeaf." }
-g_AreaMomoTowerDoorQuadTiles = { addr = 0x801F4DF4, type = "u32", size = 0x40, source = "Door-leaf quad tile words in Area_DoorPairDrawLeaf." }
+g_AreaMomoTowerDoorQuadTiles = { addr = 0x801F4DF4, type = "AreaDoorTileVariants", size = 0x40, source = "Door-leaf quad tile words in Area_DoorPairDrawLeaf." }
 g_AreaMomoTowerDoorQuadLayers = { addr = 0x801F4E34, type = "s8", size = 0x20, source = "Door-leaf quad ordering-table depths in Area_DoorPairDrawLeaf." }
 g_AreaMomoTowerLightColumnStepHandlers = { addr = 0x801F4E54, type = "Callback", size = 0x18, source = "Light-column step callbacks dispatched by Area_RunLightColumn." }
 g_AreaMomoTowerScripts = { addr = 0x801F5198, type = "void*", size = 0x28, source = "AreaLoad.scripts table for Momo's Tower Top." }

@@ -99,9 +99,10 @@ MATCH void Area_FreighterDrawGate(void) {
         Area_ApplyTileToQuad(D_801F36C0[part].tile, prim, 1);
         x.fixed = (D_801F36C0[part].cell.packed >> 8) & 0xFF0000;
         y.fixed = D_801F36C0[part].cell.packed & 0xFF0000;
-        Area_CellAddPrim(x.fixed, y.fixed,
-                         D_801F3674[D_801F36C0[part].cell.packed & BYTE_MASK][COORD_INT(SELF(Actor)->pos.z) != -0x200],
-                         sizeof(POLY_FT4));
+        Area_CellAddPrim(
+            x.fixed, y.fixed,
+            (D_801F3674 + (D_801F36C0[part].cell.packed & BYTE_MASK))->depths[COORD_INT(SELF(Actor)->pos.z) != -0x200],
+            sizeof(POLY_FT4));
     }
 }
 
