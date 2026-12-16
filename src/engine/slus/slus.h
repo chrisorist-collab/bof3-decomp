@@ -379,8 +379,10 @@ extern OverlaySlotCursor g_EmiTocCursor;
 extern u32*              g_EmiHeaderEntryCount;
 /* D_8014684C */
 extern RECT              g_EmiUploadRect;
-extern volatile u32      D_80146858;
-extern volatile u32      D_8014685C;
+/* D_80146858 */
+extern volatile u32      g_EmiCurrentLba;
+/* D_8014685C */
+extern volatile u32      g_EmiMaxLba;
 /* Retail data D_80147000-D_8014FFFF (one declaration each). */
 FAKE_ALIAS_DECL(u8 D_8014871C[SND_SE_BANK_BYTES]);
 FAKE_ALIAS_DECL(u8 D_80148798[SND_SE_BANK_BYTES]);
@@ -454,8 +456,10 @@ extern sptr   g_AreaGridActors[AREA_GRID_ACTOR_CAPACITY];
 /* D_80148332 declared in battle/records.h. */
 /* D_801486A0 */
 extern u8     g_SndBankSE[SND_BANK_COUNT][SND_SE_BANK_BYTES];
-extern u16    D_80148A04;
-extern u16    D_80148A06;
+/* D_80148A04 */
+extern u16    g_SndBGMVolumeA;
+/* D_80148A06 */
+extern u16    g_SndBGMVolumeB;
 /* D_80148A0C */
 extern u16    g_SndReservedVolumeLeft;
 /* D_80148A0E */

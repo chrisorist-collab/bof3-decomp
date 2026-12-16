@@ -310,7 +310,8 @@ FAKE_ALIAS_DECL(u8 g_GameEntryMode);
 /* D_80145024 */
 FAKE_ALIAS_DECL(u8 g_EmiLoadedCharacterIndex);
 FAKE_ALIAS_DECL(u8 D_80145025);
-extern u16 D_80145A54[GFX_TRANSFER_PARAM_COUNT];
+/* D_80145A54 */
+extern u16 g_GfxTransferDestParams[GFX_TRANSFER_PARAM_COUNT];
 FAKE_ALIAS_DECL(u16 D_80145A7C);
 
 /* D_80145ACA */
@@ -355,7 +356,8 @@ FAKE_ALIAS_DECL(u8 D_801483CD);
 extern s8           g_SndVABIds[SND_SLOT_COUNT];
 /* D_80148FC8 */
 extern s8           g_SndVoiceVolume[SND_VOICE_COUNT];
-extern u8           D_80148FE0[SND_VOICE_COUNT];
+/* D_80148FE0 */
+extern u8           g_SndVoiceFadeCounters[SND_VOICE_COUNT];
 /* D_80148FF8 */
 extern u8           g_SndVoiceTargetVolume[SND_VOICE_COUNT];
 /* D_801490A0 */

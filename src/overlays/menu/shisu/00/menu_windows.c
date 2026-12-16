@@ -97,15 +97,15 @@ MATCH static void Menu_ShisuDrawAbilityWindow(MenuChoicePanel* panel) {
     y    = panel->pos.vy;
     do {
         if (*list != 0) {
-            locked = (u8)Char_CanUseAbility(panel->type, D_80148656, *list) == 0;
+            locked = (u8)Char_CanUseAbility(panel->type, g_InoculationState[0], *list) == 0;
             shade  = locked ? UI_TEXT_DIM : UI_TEXT_NORMAL;
             if (n == panel->drawn_cursor) {
                 shade = UI_TEXT_HIGHLIGHT;
             }
             level   = Char_AbilityGetElement(*list);
             ability = (Ability*)&g_Abilities[*list];
-            count =
-                Char_AbilityGetCost(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_80148656]], *list, 0);
+            count   = Char_AbilityGetCost(
+                g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)g_InoculationState[0]]], *list, 0);
             if (n == panel->drawn_cursor || n == panel->group_cursor) {
                 if (shade != UI_TEXT_DIM) {
                     UI_ListDrawAbilityRow((s16)(panel->pos.vx + 7), (s16)(y + 0x1A), UI_TEXT_DIM, level, (u8*)ability,

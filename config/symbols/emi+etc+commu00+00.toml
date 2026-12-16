@@ -1,5 +1,5 @@
 ["emi/etc/commu00/00"]
-g_CasinoPayoutSet = { addr = 0x801448F2, type = "u8", size = 0x1, source = "The set the casino games read: 0 or 1 picks the row of their payout and prize rates." }
+g_CasinoPayoutSet = { addr = 0x801448F2, type = "u8", size = 0x1, alias = true, field = "g_SaveData.casino_payout_set", source = "The set the casino games read: 0 or 1 picks the row of their payout and prize rates." }
 Fairy_UpdateCopyShop = { addr = 0x801D0C04, type = "func", alias = true, source = "Cross-overlay entry into emi/etc/commu04/06." }
 Fairy_UpdateVillageReport = { addr = 0x801D0C10, type = "func", alias = true, source = "Cross-overlay entry into emi/etc/commu05/07." }
 Fairy_Commu01Update = { addr = 0x801D0C2C, type = "func", alias = true, source = "Cross-overlay entry into emi/etc/commu01/07." }

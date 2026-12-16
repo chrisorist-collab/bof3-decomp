@@ -156,9 +156,9 @@ MATCH void SYS_TransformLightVector(s16* out, s32* in) {
     s32     flag;
 
     vec = g_SysZeroVector;
-    setVector(&D_801481D8, g_AreaCameraBias.vx, g_AreaCameraBias.vy, g_AreaCameraBias.vz);
+    setVector(&g_CameraOrbitAngle, g_AreaCameraBias.vx, g_AreaCameraBias.vy, g_AreaCameraBias.vz);
     PushMatrix();
-    RotMatrix(&D_801481D8, &matrix);
+    RotMatrix(&g_CameraOrbitAngle, &matrix);
     TransMatrix(&matrix, &vec);
     SetRotMatrix(&matrix);
     SetTransMatrix(&matrix);

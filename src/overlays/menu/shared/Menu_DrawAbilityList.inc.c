@@ -48,15 +48,16 @@ MATCH static void Menu_DrawAbilityList(MenuListPanel* panel) {
     y    = panel->pos.y;
     do {
         if (*list != 0) {
-            locked = Char_CanUseAbility(panel->type, D_80148656, *list) == 0;
+            locked = Char_CanUseAbility(panel->type, g_InoculationState[0], *list) == 0;
             shade  = locked ? UI_TEXT_DIM : UI_TEXT_NORMAL;
             if (n == panel->selected) {
                 shade = UI_TEXT_HIGHLIGHT;
             }
             element = Char_AbilityGetElement(*list);
             ability = &g_Abilities[*list];
-            /* needs: type: D_80148656 is read signed here and unsigned above */
-            cost = Char_AbilityGetCost(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)D_80148656]], *list, 0);
+            /* needs: type: g_InoculationState[0] is read signed here and unsigned above */
+            cost = Char_AbilityGetCost(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)g_InoculationState[0]]],
+                                       *list, 0);
             if (n == panel->selected || n == panel->cursor) {
                 if (shade != UI_TEXT_DIM) {
                     UI_ListDrawAbilityRow((s16)(panel->pos.x + MENU_ABILITY_LIST_ICON_X),

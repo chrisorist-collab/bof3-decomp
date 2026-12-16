@@ -135,7 +135,6 @@ FAKE_ALIAS_DECL(u8 D_80148602);
 /* D_80148628 and D_8014862A declared in menu/panel.h. */
 FAKE_ALIAS_DECL(u8* D_80148644);
 FAKE_ALIAS_DECL(u8 g_MenuSelectValue);
-extern u8 D_80148656;
 FAKE_ALIAS_DECL(s8 g_MenuStateSlot3);
 FAKE_ALIAS_DECL(s8 g_MenuStateSlot4);
 /* D_8018E990 */

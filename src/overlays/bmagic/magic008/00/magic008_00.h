@@ -89,10 +89,10 @@ void                                           Battle_ClearCellPaletteEntry(Part
             if (g_Game.members[g_Battle.target_selector].header.mode != 6) {                                        \
                 if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {                                      \
                     Script_Select(SELF(PartyMember)->facing + 12);                                                  \
-                    count                = --g_GfxTransferCount;                                                    \
-                    D_80145A04[count]    = 0;                                                                       \
-                    D_80145A54[count]    = 0;                                                                       \
-                    (&D_80145A7C)[count] = 0;                                                                       \
+                    count                          = --g_GfxTransferCount;                                          \
+                    g_GfxTransferSources[count]    = 0;                                                             \
+                    g_GfxTransferDestParams[count] = 0;                                                             \
+                    (&D_80145A7C)[count]           = 0;                                                             \
                 } else {                                                                                            \
                     SELF(PartyMember)->script_record = 0xFF;                                                        \
                     Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);                                       \
@@ -104,10 +104,10 @@ void                                           Battle_ClearCellPaletteEntry(Part
             if (g_BattleEnemyBattlers[g_Battle.target_selector - BATTLE_PARTY_CHARACTERS_COUNT].header.mode != 6) { \
                 if (g_Battle.active_battler < BATTLE_PARTY_CHARACTERS_COUNT) {                                      \
                     Script_Select(SELF(PartyMember)->facing + 12);                                                  \
-                    count                = --g_GfxTransferCount;                                                    \
-                    D_80145A04[count]    = 0;                                                                       \
-                    D_80145A54[count]    = 0;                                                                       \
-                    (&D_80145A7C)[count] = 0;                                                                       \
+                    count                          = --g_GfxTransferCount;                                          \
+                    g_GfxTransferSources[count]    = 0;                                                             \
+                    g_GfxTransferDestParams[count] = 0;                                                             \
+                    (&D_80145A7C)[count]           = 0;                                                             \
                 } else {                                                                                            \
                     SELF(PartyMember)->script_record = 0xFF;                                                        \
                     Battle_RequestScriptForEnemy(g_Battle.active_battler, 2);                                       \

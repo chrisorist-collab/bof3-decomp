@@ -35,11 +35,11 @@ MATCH static void Battle_SetCommandType(void) {
             g_BattleChoicePanel.abilities.ability_type = 2u;
         }
     }
-    stage            = g_BattleUIStep;
-    message_slot     = g_BattleMessageSlot->slot;
-    g_Battle.ui_mode = 0u;
-    g_Battle.ui_step = (stage + 1u);
-    D_80148656       = message_slot;
+    stage                 = g_BattleUIStep;
+    message_slot          = g_BattleMessageSlot->slot;
+    g_Battle.ui_mode      = 0u;
+    g_Battle.ui_step      = (stage + 1u);
+    g_InoculationState[0] = message_slot;
 }
 
 /* Group index/cursor pair inside the primary battle-selection scratch block. */
@@ -133,7 +133,7 @@ MATCH static void Battle_ChooseAbility(void) {
     if (cursor != sel->cursor) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
     }
-    message = &D_80148656;
+    message = &g_InoculationState[0];
     /* FAKE: materialize the message address before the group address. */
     FAKE_ORDER_FENCE();
     group = (BattleSelectionGroup*)&g_BattleChoicePanel.abilities.ability_type;
@@ -192,7 +192,7 @@ MATCH static void Battle_ChooseAbility(void) {
  */
 /* func_80097574 */
 MATCH static bool Battle_IsAbilityLocked(void) {
-    u8* slot = &D_80148656;
+    u8* slot = &g_InoculationState[0];
     u8* entry;
 
     entry = Party_GetAbilities(*slot, g_UIPanelTasks[16].v.abilities.ability_type, 1);
@@ -209,7 +209,7 @@ MATCH static void Battle_RouteAbilityTarget(void) {
     u8* entry;
     u8  flags;
 
-    entry = Party_GetAbilities(D_80148656, g_UIPanelTasks[16].v.abilities.ability_type, 1);
+    entry = Party_GetAbilities(g_InoculationState[0], g_UIPanelTasks[16].v.abilities.ability_type, 1);
     flags = g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags;
     if ((flags & ABILITY_TARGET_FLAG_SELECT) != 0u) {
         if ((flags & ABILITY_TARGET_FLAG_ALL) != 0u) {
@@ -267,7 +267,7 @@ MATCH static void Battle_SelectAbilityEnemyTarget(void) {
     u8* entry;
 
     BATTLE_CHECK_TARGET_CONFIRM_CANCEL(held, ui_mode, 4u, 3u);
-    message = &D_80148656;
+    message = &g_InoculationState[0];
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
     entry   = Party_GetAbilities(message[0], g_UIPanelTasks[16].v.abilities.ability_type, 1);
     if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) !=
@@ -289,7 +289,7 @@ MATCH static void Battle_SelectAbilityPartyTarget(void) {
     u8* entry;
 
     BATTLE_CHECK_TARGET_CONFIRM_CANCEL(held, ui_mode, 4u, 3u);
-    message = &D_80148656;
+    message = &g_InoculationState[0];
     trigger = INPUT_REPEATED(held, INPUT_DIRECTIONAL);
     entry   = Party_GetAbilities(message[0], g_UIPanelTasks[16].v.abilities.ability_type, 1);
     if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags & ABILITY_TARGET_FLAG_BOTH_SIDES) !=
@@ -350,7 +350,7 @@ MATCH static void Battle_ToggleAbilityTargetSide(void) {
     } else if ((held & g_InputMasks[BATTLE_INPUT_CONFIRM]) != 0u) {
         g_Battle.ui_mode = 2u;
     } else if ((INPUT_REPEATED(held, INPUT_DIRECTIONAL) & INPUT_DIRECTIONAL) != 0) {
-        message = &D_80148656;
+        message = &g_InoculationState[0];
         entry   = Party_GetAbilities(message[0], g_UIPanelTasks[16].v.abilities.ability_type, 1);
         if ((g_Abilities[entry[g_UIPanelTasks[16].v.abilities.cursor]].targeting_flags &
              ABILITY_TARGET_FLAG_BOTH_SIDES) != 0u) {
@@ -401,7 +401,7 @@ MATCH static void Battle_InitAbilityPanel(void) {
     g_UIPanelTasks[19].active = 0;
     g_UIPanelTasks[19].panel  = 8;
     g_UIPanelTasks[19].mode   = 0;
-    D_80148656                = tail;
+    g_InoculationState[0]     = tail;
 }
 
 /* Opens the battle choice panel (panel task 16) and its cursor frame (panel task 19). */
@@ -432,7 +432,7 @@ MATCH void Battle_OpenChoicePanel(void) {
     panel->pos.vx         = 0x140;
     panel->pos.vy         = 0x3F;
     panel->tab_switchable = flags & 2;
-    D_80148656            = message_slot->slot;
+    g_InoculationState[0] = message_slot->slot;
     panel += 3;
     panel->active = 0;
     panel->panel  = eight;

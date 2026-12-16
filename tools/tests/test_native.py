@@ -1118,3 +1118,43 @@ def test_bss_alias_widths_match_fake_alias_decls(tmp_path) -> None:
         check=False,
     )
     assert res.returncode == 0, res.stderr
+
+
+def test_no_overlay_defines_non_alias_slus_bss_symbol() -> None:
+    """Overlay symbol tables must never define non-alias data symbols in SLUS BSS; otherwise native builds allocate a detached copy disconnected from the resident global."""
+    import re
+
+    root = repo_layout().root
+    slus_text = (root / "config/symbols/exe+slus_004_22.toml").read_text(
+        encoding="utf-8"
+    )
+    slus_bss: list[tuple[str, int, int]] = []
+    for m in re.finditer(r"^([A-Za-z_]\w*)\s*=\s*\{([^\n]+)\}", slus_text, re.M):
+        name, body = m.group(1), m.group(2)
+        if "alias = true" in body or 'type = "func"' in body:
+            continue
+        am = re.search(r"addr\s*=\s*(0x[0-9A-Fa-f]+)", body)
+        if not am:
+            continue
+        addr = int(am.group(1), 16)
+        if 0x80140000 <= addr < 0x8014A000:
+            sm = re.search(r"size\s*=\s*(0x[0-9A-Fa-f]+|\d+)", body)
+            size = int(sm.group(1), 0) if sm else 1
+            slus_bss.append((name, addr, size))
+
+    bad: list[str] = []
+    for path in sorted((root / "config/symbols").glob("emi+*.toml")):
+        text = path.read_text(encoding="utf-8")
+        for m in re.finditer(r"^([A-Za-z_]\w*)\s*=\s*\{([^\n]+)\}", text, re.M):
+            name, body = m.group(1), m.group(2)
+            if "alias = true" in body or 'type = "func"' in body:
+                continue
+            am = re.search(r"addr\s*=\s*(0x[0-9A-Fa-f]+)", body)
+            if not am:
+                continue
+            addr = int(am.group(1), 16)
+            if 0x80140000 <= addr < 0x8014A000:
+                owners = [n for n, a, s in slus_bss if a <= addr < a + s]
+                if owners:
+                    bad.append(f"{path.name}: {name} @ 0x{addr:08X} overlaps {owners}")
+    assert not bad, "Non-alias overlay SLUS BSS symbols found:\n" + "\n".join(bad)

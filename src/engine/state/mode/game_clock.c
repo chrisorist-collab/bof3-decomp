@@ -97,12 +97,12 @@ MATCH void Game_CameraOrbitByPad(void) {
         return;
     }
     if ((g_PadStates[0].held & PADLdown) && (g_AreaCameraAngle.vx >= -0x2A9)) {
-        u16* mirror = (u16*)&D_801481D8.vx;
+        u16* mirror = (u16*)&g_CameraOrbitAngle.vx;
         g_AreaCameraAngle.vx -= AREA_CAMERA_STEP;
         *mirror -= AREA_CAMERA_STEP;
     }
     if ((g_PadStates[0].held & PADLup) && (g_AreaCameraAngle.vx < -0x1C7)) {
-        u16* mirror = (u16*)&D_801481D8.vx;
+        u16* mirror = (u16*)&g_CameraOrbitAngle.vx;
         g_AreaCameraAngle.vx += AREA_CAMERA_STEP;
         *mirror += AREA_CAMERA_STEP;
     }
@@ -133,14 +133,14 @@ MATCH void Game_EaseCameraToRest(void) {
     pos_x   = &g_AreaCameraAngle.vx;
     current = *pos_x;
     if (current >= -0x2A9) {
-        mirror_x       = (u16*)&D_801481D8.vx;
+        mirror_x       = (u16*)&g_CameraOrbitAngle.vx;
         mirror_x_value = *mirror_x;
         *pos_x         = current - AREA_CAMERA_STEP;
         *mirror_x      = mirror_x_value - AREA_CAMERA_STEP;
     } else {
-        clamp         = -682;
-        *pos_x        = clamp;
-        D_801481D8.vx = clamp;
+        clamp                 = -682;
+        *pos_x                = clamp;
+        g_CameraOrbitAngle.vx = clamp;
     }
     pos_y   = &g_AreaCameraAngle.vz;
     current = *pos_y;

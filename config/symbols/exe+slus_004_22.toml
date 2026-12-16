@@ -148,8 +148,8 @@ g_SceneActorDefs = { addr = 0x801459F4, type = "AreaActorDef*", size = 0x4, alia
 g_SysSectorBuffer = { addr = 0x801459F8, type = "void*", size = 0x4, alias = true, field = "g_AreaRuntime.work", source = "The CD sector staging pointer: SYS_PrepareFrame resets it to AREA_WORK and SYS_LoadExe reads each executable sector there." }
 g_GfxUploadCursor = { addr = 0x801459FC, type = "u8*", size = 0x4, alias = true, field = "g_AreaRuntime.code_base", source = "The VRAM upload cursor: GFX_DecodeLzss and GFX_ExpandRGB555 decode into it, LoadImage uploads the block and the cursor advances past the aligned size." }
 g_GfxTransferCount = { addr = 0x80145A00, type = "u8", size = 0x1, source = "Count of queued VRAM transfers: Actor_SelectSprite appends and GFX_UpdateTransferQueue drains it." }
-D_80145A04 = { addr = 0x80145A04, type = "PsxAddress", size = 0x50, source = "Queued GFX transfer source pointers (20 entries, slus.h)." }
-D_80145A54 = { addr = 0x80145A54, type = "u16", size = 0x50, source = "Queued GFX transfer destination parameters (40 halfwords, slus.h)." }
+g_GfxTransferSources = { addr = 0x80145A04, type = "PsxAddress", size = 0x50, source = "Queued GFX transfer source pointers (20 entries, slus.h)." }
+g_GfxTransferDestParams = { addr = 0x80145A54, type = "u16", size = 0x50, source = "Queued GFX transfer destination parameters (40 halfwords, slus.h)." }
 g_PadStates = { addr = 0x80145AA4, type = "PadState", size = 0x10, source = "The two pads' state records that SYS_UpdateKeyState publishes from PadRead(0): held now, held last frame and newly pressed buttons." }
 g_InputPressed = { addr = 0x80145AA8, type = "u16", alias = true, source = "g_PadStates[0].pressed, the buttons newly pressed this frame." }
 g_InputMasks = { addr = 0x80145AB4, type = "u16", size = 0x12, source = "Button masks of the controller." }
@@ -318,9 +318,9 @@ g_EmiUploadRect = { addr = 0x8014684C, type = "RECT", size = 0x8, source = "The 
 g_EmiStreamFlags = { addr = 0x80146854, type = "u8", size = 0x1, source = "Flags of the EMI stream." }
 g_EmiPendingSepSlot = { addr = 0x80146855, type = "u8", size = 0x1, source = "SEP bank slot pending BGM sequence auto-start after upload." }
 g_EmiPendingSequence = { addr = 0x80146856, type = "u8", size = 0x1, source = "Sequence ID auto-started when g_EmiPendingSepSlot finishes uploading." }
-D_80146858 = { addr = 0x80146858, type = "u32", size = 0x4, source = "EMI current sector LBA (slus.h)." }
-D_8014685C = { addr = 0x8014685C, type = "u32", size = 0x4, source = "EMI max sector LBA (slus.h)." }
-s_gap_80146860 = { addr = 0x80146860, type = "u8", size = 0x4, source = "Unreferenced retail BSS padding between D_8014685C and g_ScriptVars." }
+g_EmiCurrentLba = { addr = 0x80146858, type = "u32", size = 0x4, source = "EMI current sector LBA (slus.h)." }
+g_EmiMaxLba = { addr = 0x8014685C, type = "u32", size = 0x4, source = "EMI max sector LBA (slus.h)." }
+s_gap_80146860 = { addr = 0x80146860, type = "u8", size = 0x4, source = "Unreferenced retail BSS padding between g_EmiMaxLba and g_ScriptVars." }
 g_ScriptVars = { addr = 0x80146864, type = "u8", size = 0x4, source = "Script variables." }
 g_ScriptVarsWord = { addr = 0x80146864, type = "u32", size = 0x4, alias = true, source = "The four script variable bytes of g_ScriptVars read and cleared as one word." }
 s_gap_80146868 = { addr = 0x80146868, type = "u8", size = 0x3, source = "Unreferenced retail BSS padding between g_ScriptVars and D_8014686B." }
@@ -343,8 +343,8 @@ g_ActorTurnRamps = { addr = 0x80147CB8, type = "ActorTurnRamp", size = 0x50, sou
 g_PanelSortItems = { addr = 0x80147D08, type = "PanelSortItem", size = 0x4B0, source = "Depth-sorted scene sprite/primitive queue populated by Area_DrawGridActors." }
 g_PanelSortDepths = { addr = 0x80147D0C, alias = true, source = "Depth halfword alias (+4 of g_PanelSortItems) for PanelSort_GetDepth/SetDepth." }
 g_SysLightMatrix = { addr = 0x801481B8, type = "MATRIX", size = 0x20, source = "Light matrix transformed and loaded by SYS_ProjectPanelQuads." }
-D_801481D8 = { addr = 0x801481D8, type = "CameraAngle", size = 0x8, source = "Camera orbit angle (exports.h)." }
-g_AreaCameraBias = { addr = 0x801481E0, type = "SVECTOR", size = 0x8, source = "Per-area camera rotation bias: Camera_StepX, Camera_StepY and Camera_StepZ add its x, y and z to the camera target to form the view angle D_801481D8; the area change copies it from the area load record as one 8-byte block." }
+g_CameraOrbitAngle = { addr = 0x801481D8, type = "CameraAngle", size = 0x8, source = "Camera orbit angle (exports.h)." }
+g_AreaCameraBias = { addr = 0x801481E0, type = "SVECTOR", size = 0x8, source = "Per-area camera rotation bias: Camera_StepX, Camera_StepY and Camera_StepZ add its x, y and z to the camera target to form the view angle g_CameraOrbitAngle; the area change copies it from the area load record as one 8-byte block." }
 g_CameraOrbitOrigin = { addr = 0x801481E8, type = "Vec3S32", size = 0xC, source = "Fixed-point 16.16 camera orbit origin accumulated by Camera_PanAngleStep." }
 g_CameraAngleStepValue = { addr = 0x801481F0, type = "s32", size = 0x4, alias = true, field = "g_CameraOrbitOrigin.z", source = "Camera_StepAngle: the angle (vz) being stepped, 16.16; the z member of g_CameraOrbitOrigin." }
 g_CameraAngleStepFrames = { addr = 0x801481F4, type = "s32", size = 0x4, source = "Camera_StepAngle: the frames left" }
@@ -379,6 +379,7 @@ g_ConfigSelect = { addr = 0x80148654, type = "u8", size = 0x2, source = "The con
 g_MenuSelectValue = { addr = 0x80148654, type = "u8", size = 0x1, alias = true, field = "g_ConfigSelect[0]", source = "Shared menu/config selection value byte (alias of g_ConfigSelect[0])." }
 g_MenuSelectRow = { addr = 0x80148655, type = "u8", size = 0x1, alias = true, field = "g_ConfigSelect[1]", source = "Shared menu/config selection row byte (alias of g_ConfigSelect[1])." }
 g_InoculationState = { addr = 0x80148656, type = "u8", size = 0x8, source = "The inoculation screens' bytes from D_80148656 and shared menu cursor slot (includes g_MenuFontParam and g_MenuStateSlot7; menu_start_party indexes g_MenuStateSlot2[0..5])." }
+g_InoculationCursor = { addr = 0x80148656, type = "u8", size = 0x1, alias = true, field = "g_InoculationState[0]", source = "Scalar u8 view of g_InoculationState[0] for Menu_InoculationSlideIn." }
 g_PartyCursor = { addr = 0x80148656, type = "s8", size = 0x1, alias = true, field = "g_InoculationState[0]", source = "Party slot the start menu's ability and skill lists read." }
 g_MenuStateSlot2 = { addr = 0x80148658, type = "s8", size = 0x1, alias = true, field = "g_InoculationState[2]", source = "Shared menu/inoculation state byte 2 (alias of g_InoculationState[2])." }
 g_MenuStateSlot3 = { addr = 0x80148659, type = "u8", size = 0x1, alias = true, field = "g_InoculationState[3]", source = "Shared menu/inoculation state byte 3 (alias of g_InoculationState[3])." }
@@ -405,9 +406,9 @@ s_gap_8014869A = { addr = 0x8014869A, type = "u8", size = 0x2, source = "Unrefer
 D_8014869C = { addr = 0x8014869C, type = "u8", size = 0x1, source = "Menu scratch byte (slus.h)." }
 D_8014869D = { addr = 0x8014869D, type = "u8", size = 0x1, source = "Menu scratch byte (slus.h)." }
 g_SndBankSE = { addr = 0x801486A0, type = "u8", size = 0x364, source = "The SE tables of the seven sound banks, 124 bytes each; the SE readers of SND_SEReadBank0 to SND_SEReadBank6 read them." }
-D_80148A04 = { addr = 0x80148A04, type = "u16", size = 0x2, source = "Sound BGM volume A (slus.h)." }
-D_80148A06 = { addr = 0x80148A06, type = "u16", size = 0x2, source = "Sound BGM volume B (slus.h)." }
-s_gap_80148A08 = { addr = 0x80148A08, type = "u8", size = 0x4, source = "Unreferenced retail BSS padding between D_80148A06 and g_SndReservedVolumeLeft." }
+g_SndBGMVolumeA = { addr = 0x80148A04, type = "u16", size = 0x2, source = "Sound BGM volume A (slus.h)." }
+g_SndBGMVolumeB = { addr = 0x80148A06, type = "u16", size = 0x2, source = "Sound BGM volume B (slus.h)." }
+s_gap_80148A08 = { addr = 0x80148A08, type = "u8", size = 0x4, source = "Unreferenced retail BSS padding between g_SndBGMVolumeB and g_SndReservedVolumeLeft." }
 g_SndReservedVolumeLeft = { addr = 0x80148A0C, type = "u16", size = 0x2, source = "Sound reserved left volume (slus.h)." }
 g_SndReservedVolumeRight = { addr = 0x80148A0E, type = "u16", size = 0x2, source = "Sound reserved right volume (slus.h)." }
 s_gap_80148A10 = { addr = 0x80148A10, type = "u8", size = 0x8, source = "Unreferenced retail BSS padding between g_SndReservedVolumeRight and g_SndBankHeaders." }
@@ -432,7 +433,7 @@ g_SndVABIds = { addr = 0x80148FB0, type = "s8", size = 0x7, source = "SND_Init s
 s_gap_80148FB7 = { addr = 0x80148FB7, type = "u8", size = 0x9, source = "Unreferenced retail BSS padding between g_SndVABIds and g_SelectionEffectVoices." }
 g_SelectionEffectVoices = { addr = 0x80148FC0, type = "s8", size = 0x7, source = "Voices of the selection sound effects." }
 g_SndVoiceVolume = { addr = 0x80148FC8, type = "s8", size = 0x18, source = "SND_StartVolumeSweep passes [voice] to SsUtAutoVol as the start level and stores the target back" }
-D_80148FE0 = { addr = 0x80148FE0, type = "u8", size = 0x18, source = "Per-voice sound fade counters (24 bytes, slus.h)." }
+g_SndVoiceFadeCounters = { addr = 0x80148FE0, type = "u8", size = 0x18, source = "Per-voice sound fade counters (24 bytes, slus.h)." }
 g_SndVoiceTargetVolume = { addr = 0x80148FF8, type = "u8", size = 0x18, source = "SND_StartVolumeSweep passes [voice] as the end level; SND_VoiceDecreaseTargetVolume lowers it clamped at zero" }
 g_SndVoicePan = { addr = 0x80149010, type = "u16", size = 0x30, source = "The pan each voice currently has; a pan sweep starts from it." }
 g_SndVoiceTargetPan = { addr = 0x80149040, type = "u16", size = 0x30, source = "The pan each voice sweeps to, derived from its pan position." }
@@ -854,7 +855,7 @@ SND_Init = { addr = 0x8015CD00, type = "func", source = "Initializes the sound s
 SND_Start = { addr = 0x8015CE70, type = "func", source = "Starts the sound system." }
 SND_Exit = { addr = 0x8015CEBC, type = "func", source = "Shuts down the sound system." }
 SND_VoiceUpdateStatus = { addr = 0x8015D044, type = "func", source = "Updates the status of the sound voices." }
-SND_StepSlotCounter = { addr = 0x8015D0B8, type = "func", source = "Adds amount to D_80148FE0[slot] and resets at 0x7F." }
+SND_StepSlotCounter = { addr = 0x8015D0B8, type = "func", source = "Adds amount to g_SndVoiceFadeCounters[slot] and resets at 0x7F." }
 SND_VoiceDecreaseTargetVolume = { addr = 0x8015D104, type = "func", source = "Subtracts from a voice target volume and clamps it at zero." }
 SND_VoicePanLower = { addr = 0x8015D148, type = "func", source = "Lowers a voice level." }
 SND_VoicePanRaise = { addr = 0x8015D1BC, type = "func", source = "Raises a voice level." }

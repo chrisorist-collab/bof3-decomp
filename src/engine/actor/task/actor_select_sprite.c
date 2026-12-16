@@ -20,13 +20,13 @@ MATCH void Actor_SelectSprite(u32 record_index) {
     if (!(work->header.flags & ACTOR_FLAG_SKIP_PALETTE_STAGE) PORT(&&g_GfxTransferCount < 20)) {
         level = work->sheet_page;
         if (level > 16) {
-            D_80145A54[g_GfxTransferCount]    = (level - 0x10) << 6;
-            (&D_80145A7C)[g_GfxTransferCount] = work->sheet_row + 0x100;
+            g_GfxTransferDestParams[g_GfxTransferCount] = (level - 0x10) << 6;
+            (&D_80145A7C)[g_GfxTransferCount]           = work->sheet_row + 0x100;
         } else {
-            D_80145A54[g_GfxTransferCount]    = level << 6;
-            (&D_80145A7C)[g_GfxTransferCount] = work->sheet_row;
+            g_GfxTransferDestParams[g_GfxTransferCount] = level << 6;
+            (&D_80145A7C)[g_GfxTransferCount]           = work->sheet_row;
         }
-        D_80145A04[g_GfxTransferCount] = PSX_PACK_ADDR(base0 + ((u32*)base0)[entry[0]]);
+        g_GfxTransferSources[g_GfxTransferCount] = PSX_PACK_ADDR(base0 + ((u32*)base0)[entry[0]]);
         g_GfxTransferCount++;
     }
     SELF(Actor)->mirror = entry[2];

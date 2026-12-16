@@ -113,6 +113,8 @@ extern u8 g_ConfigSelect[CONFIG_SELECT_BYTES];
 extern u8 g_InoculationState[INOCULATION_STATE_BYTES];
 /* The signed party selection shares the first inoculation byte. */
 FAKE_ALIAS_DECL(s8 g_PartyCursor);
+FAKE_ALIAS_DECL(u8 g_InoculationCursor);
+FAKE_ALIAS_DECL(u8 g_CasinoPayoutSet);
 FAKE_ALIAS_DECL(s8 g_MenuStateSlot2);
 FAKE_ALIAS_DECL(s8 g_MenuYesNoCursor);
 extern u8         D_80148698;

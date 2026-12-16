@@ -834,7 +834,8 @@ FAKE_ALIAS_DECL(volatile u32 g_Scripts);
 /* Count of queued VRAM transfers. */
 /* D_80145A00 */
 extern u8         g_GfxTransferCount;
-extern PsxAddress D_80145A04[GFX_TRANSFER_QUEUE_COUNT];
+/* D_80145A04 */
+extern PsxAddress g_GfxTransferSources[GFX_TRANSFER_QUEUE_COUNT];
 /* FAKE: g_Battle.selection as a global of its own; the sites that use it match only with a separate symbol. */
 FAKE_ALIAS_DECL(u8 g_BattleSelection);
 /* FAKE: g_Battle.boss_flags as a global of its own; the sites that set a bit in it match only with a separate symbol. */

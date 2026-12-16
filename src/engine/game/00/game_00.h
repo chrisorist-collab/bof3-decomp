@@ -279,7 +279,6 @@ extern u8 D_801468BE[ACTOR_POOL_BYTES]; /* 0x801468BE */
 extern u8 D_801468C2[ACTOR_POOL_BYTES]; /* 0x801468C2 */
 /* D_80147A58 */
 FAKE_ALIAS_DECL(s8 g_MenuSelectValue); /* 0x80148654 */
-extern s8 D_80148656;                  /* 0x80148656 */
 FAKE_ALIAS_DECL(s8 D_801490E0);        /* 0x801490E0 */
 extern StoredEncounterZone* const g_EncounterZones[AREA_COUNT];
 extern Offset2                    g_FacingOffsets[FACING_COUNT]; /* 0x80181AC0 */

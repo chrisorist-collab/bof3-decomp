@@ -710,7 +710,7 @@ MATCH static void Battle_InitEquipChangePanel(void) {
     g_BattleChoicePanel.items.pos.vx = SCREEN_WIDTH;
     panel->pos.vx                    = saved_x;
     panel->pos.vy                    = saved_y;
-    D_80148656                       = member->slot;
+    g_InoculationState[0]            = member->slot;
 }
 
 /* func_8009B160 */
@@ -745,7 +745,7 @@ MATCH static void Battle_InitEquipUsePanel(void) {
     g_UIPanelTasks[18].v.selection.member   = entry_index;
     tail_index                              = member->slot;
     g_UIPanelTasks[18].flags                = three;
-    D_80148656                              = tail_index;
+    g_InoculationState[0]                   = tail_index;
 }
 
 /* func_8009B20C */

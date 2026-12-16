@@ -325,9 +325,9 @@ MATCH void Area_BuildMinimap(void) {
         }
     }
     PORT(if (g_GfxTransferCount < 20)) {
-        D_80145A54[g_GfxTransferCount]      = 0x380;
-        D_80145A54[g_GfxTransferCount + 20] = 0x100;
-        D_80145A04[g_GfxTransferCount]      = PSX_PACK_ADDR(MEM_PTR(u8, AREA_CODE_BASE));
+        g_GfxTransferDestParams[g_GfxTransferCount]      = 0x380;
+        g_GfxTransferDestParams[g_GfxTransferCount + 20] = 0x100;
+        g_GfxTransferSources[g_GfxTransferCount]         = PSX_PACK_ADDR(MEM_PTR(u8, AREA_CODE_BASE));
         g_GfxTransferCount++;
     }
     D_800396C0[0] = 0xFE10;

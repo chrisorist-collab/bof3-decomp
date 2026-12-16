@@ -13,13 +13,13 @@ MATCH void GFX_UpdateTransferQueue(void) {
 
     i = 0;
     if (g_GfxTransferCount != 0) {
-        table1 = D_80145A54;
-        table2 = &D_80145A54[20];
+        table1 = g_GfxTransferDestParams;
+        table2 = &g_GfxTransferDestParams[20];
         do {
             index  = i;
             rect.x = table1[index];
             rect.y = table2[index];
-            record = PSX_UNPACK_ADDR(u16, D_80145A04[index]);
+            record = PSX_UNPACK_ADDR(u16, g_GfxTransferSources[index]);
             setWH(&rect, *record++, *record++);
             type = *(s32*)record;
             if (type == 1) {

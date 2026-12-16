@@ -1,5 +1,6 @@
 /* The leader switch: run, gather, spin and end, and the menu request. */
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
 
 /* func_801B1AE8 */
 MATCH void Game_LeaderSwitchUpdate(void) {
@@ -115,10 +116,13 @@ MATCH void Game_LeaderSwitchGather(void) {
                 slot = count - 1;
             }
             if (!(leader->status.field.flags.unsigned_value & 1) && slot != 0) {
-                index  = (slot - 1) * 2 + facing * 4;
-                ok     = Game_LeaderSwitchTestSpot(leader->pos.x.fixed + (s_EntityPlacementOffsets[index] << 15),
-                                                   leader->pos.y.fixed + (s_EntityPlacementOffsets[index + 1] << 15),
-                                                   facing, member->speed);
+                index = (slot - 1) * 2 + facing * 4;
+                ok    = Game_LeaderSwitchTestSpot(
+                    leader->pos.x.fixed +
+                        PORT_EXPR(s_EntityPlacementOffsets[index] << 15, s_EntityPlacementOffsets[index] * 32768),
+                    leader->pos.y.fixed + PORT_EXPR(s_EntityPlacementOffsets[index + 1] << 15,
+                                                    s_EntityPlacementOffsets[index + 1] * 32768),
+                    facing, member->speed);
                 placed = (ok & BYTE_MASK)
                              ? Game_LeaderSwitchTestPath(SPAD(0u)->cells.words[2], SPAD(0u)->cells.words[3],
                                                          SELF(PartyMember)->speed)
@@ -239,8 +243,10 @@ MATCH void Game_LeaderSwitchPlaceMembers(void) {
                 if (i != 0) {
                     index = (i - 1) * 2 + SELF(PartyMember)->facing * 4;
                     ok    = Game_LeaderSwitchTestSpot(
-                        g_Game.members[0].pos.x.fixed + (s_EntityPlacementOffsets[index] << 15),
-                        g_Game.members[0].pos.y.fixed + (s_EntityPlacementOffsets[index + 1] << 15),
+                        g_Game.members[0].pos.x.fixed +
+                            PORT_EXPR(s_EntityPlacementOffsets[index] << 15, s_EntityPlacementOffsets[index] * 32768),
+                        g_Game.members[0].pos.y.fixed + PORT_EXPR(s_EntityPlacementOffsets[index + 1] << 15,
+                                                                  s_EntityPlacementOffsets[index + 1] * 32768),
                         SELF(PartyMember)->facing, SELF(PartyMember)->speed);
                     placed = (ok & BYTE_MASK)
                                  ? Game_LeaderSwitchTestPath(g_ScratchPad.cells.words[2], g_ScratchPad.cells.words[3],

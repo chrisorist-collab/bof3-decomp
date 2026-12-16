@@ -9,7 +9,6 @@
 
 #define g_ScenarioState (*(struct ScenarioState*)&g_ScenarioState)
 
-extern u8   D_80148656;
 /* g_EmiOverlayHeader */
 /* D_801D0D64 */
 extern char g_SaveSlotLevelFormat[MENU_FORMAT_SHORT_SIZE];

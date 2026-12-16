@@ -28,14 +28,14 @@ MATCH void SND_Init(void) {
     g_SelectionEffectVoices[5] = -1;
     g_SelectionEffectVoices[6] = -1;
     SND_SeqInstallFuncs();
-    D_8018B410 = 0xFFFF;
-    D_8018B414 = 3;
-    D_80148A04 = 0x7FF;
-    D_80148A06 = 0x7FF;
-    D_8018B418 = 0x7FF;
-    D_8018B41A = 0x7FF;
-    voice      = &g_SndReservedVoiceAttr.voice;
-    *voice     = (SPU_16CH | SPU_17CH | SPU_18CH | SPU_19CH | SPU_20CH | SPU_21CH | SPU_22CH | SPU_23CH);
+    D_8018B410      = 0xFFFF;
+    D_8018B414      = 3;
+    g_SndBGMVolumeA = 0x7FF;
+    g_SndBGMVolumeB = 0x7FF;
+    D_8018B418      = 0x7FF;
+    D_8018B41A      = 0x7FF;
+    voice           = &g_SndReservedVoiceAttr.voice;
+    *voice          = (SPU_16CH | SPU_17CH | SPU_18CH | SPU_19CH | SPU_20CH | SPU_21CH | SPU_22CH | SPU_23CH);
     g_SndReservedVoiceAttr.mask         = SPU_VOICE_VOLL | SPU_VOICE_VOLR;
     g_SndReservedVolumeLeft             = SND_VOLUME_MAX;
     g_SndReservedVolumeRight            = SND_VOLUME_MAX;
@@ -102,17 +102,17 @@ MATCH void SND_VoiceUpdateStatus(void) {
     }
 }
 
-/* Adds amount to the indexed D_80148FE0 byte, resetting it at 0x7F. */
+/* Adds amount to the indexed g_SndVoiceFadeCounters byte, resetting it at 0x7F. */
 /* func_8015D0B8 */
 MATCH void SND_StepSlotCounter(s32 slot, s32 amount) {
     u32 index;
     s8  value;
 
-    index             = slot & HALF_MASK;
-    value             = D_80148FE0[index] + amount;
-    D_80148FE0[index] = value;
+    index                         = slot & HALF_MASK;
+    value                         = g_SndVoiceFadeCounters[index] + amount;
+    g_SndVoiceFadeCounters[index] = value;
     if (value >= 0x7F) {
-        D_80148FE0[index] = 0;
+        g_SndVoiceFadeCounters[index] = 0;
     }
 }
 
@@ -217,8 +217,8 @@ MATCH void SND_SeqSetVolume(s32 group, s16 sequence, s16 left_volume, s16 right_
     u16 vA;
     u16 vB;
 
-    vA         = D_80148A04;
-    vB         = D_80148A06;
+    vA         = g_SndBGMVolumeA;
+    vB         = g_SndBGMVolumeB;
     D_8018B418 = vA;
     D_8018B41A = vB;
     SsSepSetVol(g_SelectionEffectVoices[group & HALF_MASK], sequence, left_volume, right_volume);

@@ -106,8 +106,6 @@ extern Callback g_Commu02Event3Step2StepHandlers[COMMU02_EVENT3_STEP2_COUNT];
 /* D_801DAE68 */
 extern Callback g_Commu02Event3Step2Sub6StepHandlers[COMMU02_EVENT3_STEP2_SUB6_COUNT];
 extern u8       g_MenuPortraitAtlas[COMMU02_PORTRAIT_ATLAS_BYTES];
-/* g_CasinoPayoutSet */
-extern u8       g_CasinoPayoutSet;
 /* D_801D0C04 */
 extern char     g_CasinoFormat7d[CASINO_FMT_SHORT_LENGTH];
 /* D_801D0C08 */

@@ -118,7 +118,8 @@ MATCH void UI_DrawItemListPanel(MenuPanelTask* task) {
         if (byte != 0) {
             flag = 0;
             if (task->v.items.dimmed != 0 ||
-                (Item_PassesTest(task->v.items.type, g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][D_80148656]],
+                (Item_PassesTest(task->v.items.type,
+                                 g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][g_PartyCursor]],
                                  task->v.items.group, byte) &
                  BYTE_MASK) == 0) {
                 flag = 1;

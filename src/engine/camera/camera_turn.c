@@ -7,7 +7,7 @@ MATCH s32 Camera_TurnX(s16 target_degrees, s8 step_degrees) {
     return Camera_StepX(DEG(target_degrees) & ANGLE_MASK, DEG(step_degrees)) & BYTE_MASK;
 }
 
-/* Otherwise it snaps to target and rebuilds D_801481D8 from g_AreaCameraBias.vx + 0x2AA. The two arms spell the comparison with the masked accumulator on the left. */
+/* Otherwise it snaps to target and rebuilds g_CameraOrbitAngle from g_AreaCameraBias.vx + 0x2AA. The two arms spell the comparison with the masked accumulator on the left. */
 /* func_8015BC14 */
 MATCH u8 Camera_StepX(s16 target, s8 step) {
     s32  next_angle;
@@ -30,7 +30,7 @@ MATCH u8 Camera_StepX(s16 target, s8 step) {
     }
     g_AreaCamera.angle.vx = target;
     coord                 = (u16)g_AreaCameraBias.vx + 682;
-    D_801481D8.vx         = target + coord;
+    g_CameraOrbitAngle.vx = target + coord;
     return 0;
 }
 

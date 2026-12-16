@@ -468,8 +468,8 @@ MATCH void Shop_BuyAskEquip(void) {
         }
     } else if (*mode != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
-        D_80148656 = 0;
-        count      = g_MenuStep.state + 1;
+        g_InoculationCursor = 0;
+        count               = g_MenuStep.state + 1;
         goto store;
     }
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
@@ -490,7 +490,7 @@ MATCH void Shop_BuyChooseMember(void) {
 
     UI_MessageSetVariable(0, 0xC, Item_GetRecord(g_ShopItemCategory, g_ShopItemId));
     g_UIPanelTasks[0].u.addr.cells[0] = 0x4B;
-    cursor                            = &D_80148656;
+    cursor                            = &g_InoculationCursor;
     /* FAKE: block boundary keeps the panel base for the cursor panel store. Pure C: 22 rows. */
     FAKE_ORDER_FENCE();
     D_80148624                = 0;
@@ -510,7 +510,7 @@ MATCH void Shop_BuyChooseMember(void) {
             *cursor = 0;
         }
     }
-    pick = &D_80148656;
+    pick = &g_InoculationCursor;
     if ((s8)old != (s8)*pick) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 1));
     }
@@ -519,7 +519,7 @@ MATCH void Shop_BuyChooseMember(void) {
              g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*pick]]) &
             1) {
             for (i = 0; i < (u8)Party_CountOrder(PARTY_ORDER_FIELD); i++) {
-                if (i == (s8)D_80148656) {
+                if (i == (s8)g_InoculationCursor) {
                     g_UIPanelTasks[i + 3].state = 3;
                 } else {
                     g_UIPanelTasks[i + 3].state = 1;
@@ -531,7 +531,7 @@ MATCH void Shop_BuyChooseMember(void) {
             g_UIPanelTasks[6].state          = 2;
             g_UIPanelTasks[6].pos.vx         = -0x96;
             g_UIPanelTasks[6].pos.vy         = 0x74;
-            g_UIPanelTasks[6].v.member.order = D_80148656;
+            g_UIPanelTasks[6].v.member.order = g_InoculationCursor;
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 3));
             g_UIPanelTasks[20].active = 0;
             g_ShopAccessorySlotCursor = 0;
@@ -577,7 +577,7 @@ MATCH void Shop_BuyEquip(void) {
     }
     if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
-        cursor = &D_80148656;
+        cursor = &g_InoculationCursor;
         Shop_Equip(g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*cursor]],
                    (selection + (g_ShopAccessorySlotCursor + 0xFF)) & BYTE_MASK, g_ShopItemId);
         Char_RebuildStats(&g_SaveData.characters[g_CharSlot[g_SaveData.party.order[PARTY_ORDER_FIELD][(s8)*cursor]]]);
@@ -585,7 +585,7 @@ MATCH void Shop_BuyEquip(void) {
     } else if (g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
         for (index = 0; index < Party_CountOrder(PARTY_ORDER_FIELD); index++) {
-            if (index == (s8)D_80148656) {
+            if (index == (s8)g_InoculationCursor) {
                 g_UIPanelTasks[index + 3].state = 4;
             } else {
                 g_UIPanelTasks[index + 3].state = 2;
@@ -610,7 +610,7 @@ MATCH void Shop_BuyEquipMessage(void) {
     if (g_PadStates[0].pressed != 0) {
         i = 0;
         while (i < Party_CountOrder(PARTY_ORDER_FIELD)) {
-            if (i == LOB(D_80148656)) {
+            if (i == LOB(g_InoculationCursor)) {
                 g_UIPanelTasks[i + 3].state = 4;
             } else {
                 g_UIPanelTasks[i + 3].state = 2;

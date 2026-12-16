@@ -215,7 +215,8 @@ extern u8             g_EmiPendingSequence;
 extern u8             D_8014686B;
 extern volatile u8    D_80146880;
 extern volatile u8    D_80146881;
-extern CameraAngle    D_801481D8;
+/* D_801481D8 */
+extern CameraAngle    g_CameraOrbitAngle;
 FAKE_ALIAS_DECL(u16 D_801481DC);
 /* D_801481E8 */
 extern Vec3S32 g_CameraOrbitOrigin;

@@ -77,15 +77,15 @@ MATCH void EMI_ArchiveLoad(u32 emi_id) {
         }
     }
 
-    max_lba         = D_8014685C;
-    current_lba     = D_80146858;
+    max_lba         = g_EmiMaxLba;
+    current_lba     = g_EmiCurrentLba;
     g_EmiStreamMode = 1;
     if (max_lba < current_lba) {
-        D_8014685C = current_lba;
+        g_EmiMaxLba = current_lba;
     }
 
     active_lba                  = g_EmiRequestedSlotId;
-    D_80146858                  = 0;
+    g_EmiCurrentLba             = 0;
     new_lba                     = EMI_ArchiveGetSector(active_lba);
     slot                        = g_EmiNextSlot;
     g_EmiStream.slot_sectors[0] = new_lba;

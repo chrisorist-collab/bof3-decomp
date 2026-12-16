@@ -877,7 +877,7 @@ MATCH void Menu_DrawInventoryWindow(MenuPanelTask* task) {
             unusable = false;
             if (task->v.items.dimmed != 0 ||
                 (Item_PassesTest(task->v.items.type,
-                                 g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][(s8)D_80148656]],
+                                 g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][(s8)g_InoculationState[0]]],
                                  task->v.items.group, item) &
                  BYTE_MASK) == 0) {
                 unusable = true;
@@ -968,12 +968,12 @@ MATCH static void Battle_DrawAbilityListPanel(MenuPanelTask* task) {
     if ((count + 7) != 0) {
         do {
             if (*types != 0) {
-                has_icon = (Char_CanUseAbility(task->v.abilities.type, D_80148656, *types) & BYTE_MASK) == 0;
+                has_icon = (Char_CanUseAbility(task->v.abilities.type, g_InoculationState[0], *types) & BYTE_MASK) == 0;
                 icon     = has_icon ? 7 : 0;
                 if (index == task->flags) {
                     icon = 2;
                 }
-                ability_type = Char_AbilityGetCost(D_80148656, *types, 1U);
+                ability_type = Char_AbilityGetCost(g_InoculationState[0], *types, 1U);
                 ability_id   = (u8)(Char_AbilityGetElement((s32)*types));
                 ability_obj  = (Ability*)&g_Abilities[*types];
                 icon_x       = (s16)task->u.battle.cursor + index;
@@ -1140,7 +1140,7 @@ MATCH static void Battle_DrawEquipCompareWindow(u8 index, s32 x, s32 y, sptr pat
         shade  = (i == task->v.selection.selected) ? UI_TEXT_HIGHLIGHT : UI_TEXT_NORMAL;
         if ((task->flags & 2) != 0) {
             if ((Item_PassesTest(ITEM_TEST_SELECTABLE,
-                                 g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][(s8)D_80148656]],
+                                 g_CharSlot[g_SaveData.party.order[PARTY_ORDER_BATTLE][(s8)g_InoculationState[0]]],
                                  s_BattlePanelEquipTables.slot_categories[i], items[i]) &
                  BYTE_MASK) == 0) {
                 shade = UI_TEXT_DIM;
