@@ -46,7 +46,7 @@ u8 g_FairyWorkerSpawnSpots[FAIRY_VILLAGE_VARIANT_ROW_COUNT][FAIRY_VILLAGE_VARIAN
 
 /* D_801F25EC */
 Callback g_FairyCommu01StepHandlers[FAIRY_COMMU01_STEP_COUNT] = {
-    Fairy_AskHelpTopic, Fairy_LoadCommu01, Fairy_EndEventLoad, func_801D0C2C, Fairy_ReloadPartySprites, Fairy_EndCommu01,
+    Fairy_AskHelpTopic, Fairy_LoadCommu01, Fairy_EndEventLoad, Fairy_Commu01Update, Fairy_ReloadPartySprites, Fairy_EndCommu01,
 };
 
 /* D_801F2604 */
@@ -118,17 +118,17 @@ Callback g_FairyCommu02StepHandlers[FAIRY_COMMU02_STEP_COUNT] = {
 
 /* D_801F268C */
 Callback g_FairyCommu02Events[FAIRY_COMMU02_ENTRY_COUNT] = {
-    func_801D0C50, func_801D3568, func_801D5034, func_801D5D5C,
+    FairyCasino_UpdateHighLow, FairyCasino_UpdateNumbers, Fairy_UpdateWordPhraseEvent, Fairy_UpdateNickname,
 };
 
 /* D_801F269C */
 Callback g_FairyCommu03StepHandlers[FAIRY_COMMU03_STEP_COUNT] = {
-    Fairy_LoadCommu03, Fairy_EndEventLoad, func_801D0C44, Fairy_ReloadPartySprites, Fairy_EndCommu02Load,
+    Fairy_LoadCommu03, Fairy_EndEventLoad, Fairy_RunMusicRoom, Fairy_ReloadPartySprites, Fairy_EndCommu02Load,
 };
 
 /* D_801F26B0 */
 Callback g_FairyCommu04StepHandlers[FAIRY_COMMU04_STEP_COUNT] = {
-    Fairy_GrantCopyResult, Fairy_EndGiftScene, Fairy_LoadCommu04, Fairy_EndEventLoad, func_801D0C04, Fairy_ReloadPartySprites, Fairy_EndCommu02Load,
+    Fairy_GrantCopyResult, Fairy_EndGiftScene, Fairy_LoadCommu04, Fairy_EndEventLoad, Fairy_UpdateCopyShop, Fairy_ReloadPartySprites, Fairy_EndCommu02Load,
 };
 
 /* D_801F26CC */
@@ -142,7 +142,7 @@ FairyCopyOutcome g_FairyCopyOutcomes[FAIRY_COPY_OUTCOME_COUNT] = {
 
 /* D_801F26EC */
 Callback g_FairyCommu05StepHandlers[FAIRY_COMMU05_STEP_COUNT] = {
-    Fairy_LoadCommu05, Fairy_EndEventLoad, func_801D0C10, Fairy_ReloadPartySprites, Fairy_EndCommu05Load,
+    Fairy_LoadCommu05, Fairy_EndEventLoad, Fairy_UpdateVillageReport, Fairy_ReloadPartySprites, Fairy_EndCommu05Load,
 };
 
 /* D_801F2700 */

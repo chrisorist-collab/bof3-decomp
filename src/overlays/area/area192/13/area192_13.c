@@ -142,7 +142,7 @@ MATCH static u8 Area_DesertCampSecondStartEntryEvent36(s32 x, s32 y) {
 #include "overlays/area/shared/Area_CampTalkMessageBody.inc.c"
 
 /* func_801F326C */
-MATCH u16 Area_CampTalkMessage(u8 character_id) {
+MATCH u16 Area_DesertCampSecondTalkMessage(u8 character_id) {
     AREA_CAMP_TALK_MESSAGE_BODY(g_AreaDesertCampSecondTalkCharIds, g_AreaDesertCampSecondDayOffsets,
                                 g_AreaDesertCampSecondAltTalkMessages, g_AreaDesertCampSecondTalkMessages);
 }

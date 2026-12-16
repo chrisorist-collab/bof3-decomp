@@ -103,3 +103,4 @@ g_LighthouseInsideJumpSteps = { addr = 0x801F6B60, type = "Step2", size = 0xC, s
 g_AreaLighthousePanelR = { addr = 0x801F6B6C, type = "u8", size = 0x1, source = "Red color channel for the Lighthouse scope panel lines." }
 g_AreaLighthousePanelG = { addr = 0x801F6B70, type = "u8", size = 0x1, source = "Green color channel for the Lighthouse scope panel lines." }
 g_AreaLighthousePanelB = { addr = 0x801F6B74, type = "u8", size = 0x1, source = "Blue color channel for the Lighthouse scope panel lines and fill." }
+Scene_StepJumpMove = { addr = 0x801FD34C, type = "func", alias = true, source = "Cross-overlay call into emi/scenario/scena06/00." }

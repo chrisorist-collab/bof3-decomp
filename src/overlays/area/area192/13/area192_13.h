@@ -41,7 +41,7 @@ extern u8                 g_AreaDesertCampSecondActorSpawns[AREA192_SPAWN_SET_CO
 #define CAMP_MESSAGE_AREA_LAST (CAMP_MESSAGE_ROW_SIZE - 1)
 
 /* The five character ids, the per-area row offsets and the two result rows
- * Area_CampTalkMessage picks between. */
+ * Area_DesertCampSecondTalkMessage picks between. */
 /* The spawn-row table the selection pass walks, one row set per mode. */
 extern u8* g_AreaDesertCamp2SpawnRows[AREA192_SPAWN_SET_COUNT];
 
@@ -54,7 +54,6 @@ extern u8* g_AreaDesertCamp2SpawnRows[AREA192_SPAWN_SET_COUNT];
 /* The cell lookup the selection pass runs. */
 
 void Area_BreakCampEvent(void);
-u16  Area_CampTalkMessage(u8 character_id);
 void Area_DesertCampResetClockOnFlag(void);
 
 #endif

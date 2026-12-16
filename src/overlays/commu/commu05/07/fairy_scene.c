@@ -4,7 +4,7 @@ static void Fairy_DrawDeathPage(s16 x, s16 y, u8 group);
 
 /* The overlay entry: the commu state byte selects the step handler. */
 /* func_801D0C10 */
-MATCH static void Fairy_UpdateVillageReport(void) {
+MATCH void Fairy_UpdateVillageReport(void) {
     SYS_DISPATCH_BYTE(g_Commu05StepHandlers, g_CommuStep);
 }
 

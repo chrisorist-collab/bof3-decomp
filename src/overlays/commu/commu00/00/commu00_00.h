@@ -216,9 +216,6 @@ extern u8                 g_CommuExitFlag;
 
 /* The scratchpad work pointer; each overlay types the pointee for its mode. */
 
-void func_801D3568(void);
-void func_801D5034(void);
-void func_801D5D5C(void);
 void Fairy_InitVillage(void);
 /* func_801EF52C */
 void Fairy_ProgressType5Rooms(void);

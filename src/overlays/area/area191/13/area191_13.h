@@ -43,7 +43,7 @@ extern u8                 g_AreaDesertCampFirstActorSpawns[AREA191_SPAWN_SET_COU
 #define CAMP_MESSAGE_AREA_LAST (CAMP_MESSAGE_ROW_SIZE - 1)
 
 /* The five character ids, the per-area row offsets and the two result rows
- * Area_CampTalkMessage picks between. */
+ * Area_DesertCampFirstTalkMessage picks between. */
 
 /* The area counter and the area flag store the selection pass reads. */
 
@@ -61,7 +61,6 @@ extern u8* g_AreaDesertCampSpawnRows[AREA191_SPAWN_SET_COUNT];
 
 /* func_801F31E4 */
 void Area_DesertCampPulseStart(void);
-u16  Area_CampTalkMessage(u8 character_id);
 /* func_801F3BE0 */
 void Area_DesertCampAdvanceDayOnFlag(void);
 

@@ -103,9 +103,22 @@ struct ScenarioState;
 bool Game_TryWorldMapExit(s32 unused);
 void func_801D0C04(void);
 void func_801D0C10(void);
-void func_801D0C2C(void);
-void func_801D0C44(void);
-void func_801D0C50(void);
+/* func_801D0C2C */
+void Fairy_Commu01Update(void);
+/* func_801D0C44 */
+void Fairy_RunMusicRoom(void);
+/* func_801D0C50 */
+void FairyCasino_UpdateHighLow(void);
+/* func_801D0C04 */
+void Fairy_UpdateCopyShop(void);
+/* func_801D0C10 */
+void Fairy_UpdateVillageReport(void);
+/* func_801D3568 */
+void FairyCasino_UpdateNumbers(void);
+/* func_801D5034 */
+void Fairy_UpdateWordPhraseEvent(void);
+/* func_801D5D5C */
+void Fairy_UpdateNickname(void);
 void func_801D0D80(void);
 /* func_801D0D9C */
 void Menu_UpdateBateStep(void);

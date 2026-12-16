@@ -1133,8 +1133,8 @@ MATCH static void Area_LighthouseStepJump(void) {
     base  = table[state->script_index];
     entry = base + state->cursor;
     index = entry[2];
-    if (func_801FD34C(state, g_LighthouseInsideJumpSteps[index].x, g_LighthouseInsideJumpSteps[index].y, 0x40, -0x400,
-                      4, 0)) {
+    if (Scene_StepJumpMove(state, g_LighthouseInsideJumpSteps[index].x, g_LighthouseInsideJumpSteps[index].y, 0x40,
+                           -0x400, 4, 0)) {
         record = g_ScriptState;
         value  = record->cursor - 2;
     } else {

@@ -90,7 +90,5 @@ void UI_MessageClear(void);
 void Area_RyuDreamInitCells(void);
 /* func_801F4230 */
 void Area_RyuDreamDispatchTrigger(Actor* actor);
-/* func_801F4674 */
-void Area_SpawnPairFromRecord(void);
 
 #endif

@@ -102,8 +102,6 @@ ASSERT_SIZE(SceneRequest, 4);
 
 #define g_ScriptVarsReq (*(SceneRequest*)&g_ScriptVars)
 
-s16  func_801F326C(u8 message);
-s16  func_801F37AC(s32 message);
 void Area_ClearWorkColumn(void);
 
 /* Scene dispatch table indexed by the mode byte at g_ScenarioMode. */

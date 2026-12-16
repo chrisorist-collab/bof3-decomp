@@ -2,7 +2,7 @@
 
 /* The commu02 overlay entry: the shared commu step byte selects the handler. */
 /* func_801D0C50 */
-MATCH static void FairyCasino_UpdateHighLow(void) {
+MATCH void FairyCasino_UpdateHighLow(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event0StepHandlers, g_CommuStep);
 }
 

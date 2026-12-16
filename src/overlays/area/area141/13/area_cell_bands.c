@@ -177,7 +177,7 @@ MATCH void Area_CellSetRun(u8* table, u8 arg) {
 }
 
 /* func_801F4400 */
-MATCH static void Area_SpawnPairAnimated(void) {
+MATCH void Area_SpawnPairAnimated(void) {
     s32 first;
     s32 second;
     s32 first_index;

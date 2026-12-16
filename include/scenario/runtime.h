@@ -34,6 +34,8 @@
 /* Cross-overlay scenario routines called from paired area overlays. */
 /* func_801F8850 */
 void Scene_BeginManmoFight(void);
+/* func_801FD34C */
+s8   Scene_StepJumpMove(void* entry, s8 dir_x, s8 dir_y, s16 vz_start, s16 vz_delta, u8 landing_script, u8 flags);
 /* func_801FD734 */
 void Scene_SelectPickupScript(void);
 /* func_801FD814 */

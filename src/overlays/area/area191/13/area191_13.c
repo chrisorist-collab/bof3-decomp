@@ -319,7 +319,7 @@ MATCH static u8 Area_DesertCampFirstStartEntryEvent35(s32 x, s32 y) {
 #include "overlays/area/shared/Area_CampTalkMessageBody.inc.c"
 
 /* func_801F37AC */
-MATCH u16 Area_CampTalkMessage(u8 character_id) {
+MATCH u16 Area_DesertCampFirstTalkMessage(u8 character_id) {
     AREA_CAMP_TALK_MESSAGE_BODY(g_AreaDesertCampFirstTalkCharIds, g_AreaDesertCampFirstDayOffsets,
                                 g_AreaDesertCampFirstAltTalkMessages, g_AreaDesertCampFirstTalkMessages);
 }

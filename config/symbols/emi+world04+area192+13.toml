@@ -10,7 +10,7 @@ Area_AnswerBreakCamp = { addr = 0x801F2DBC, type = "func", source = "Answer call
 Area_CloseTalk = { addr = 0x801F2E44, type = "func", source = "Reactivates the script (Game_SetScriptActive), clears the current actor's ACTOR_FLAG_INTERACTION_PENDING bit and advances its counter at 0x7E." }
 Area_BreakCampEvent = { addr = 0x801F2E98, type = "func", source = "Scene event handler for breaking desert camp, healing party, resetting desert clock, and returning to saved point or Oasis." }
 Area_DesertCampSecondStartEntryEvent36 = { addr = 0x801F3118, type = "func", source = "area192 routine; role read from the body, the PC port routine at the same address agrees" }
-Area_CampTalkMessage = { addr = 0x801F326C, type = "func", source = "Selects the desert camp party member talk message id via AREA_CAMP_TALK_MESSAGE_BODY." }
+Area_DesertCampSecondTalkMessage = { addr = 0x801F326C, type = "func", source = "Selects the second desert camp party member talk message id via AREA_CAMP_TALK_MESSAGE_BODY." }
 Area_SelectIndexedEntry = { addr = 0x801F33E4, type = "func", source = "AREA_INDEXED_ENTRY" }
 Area_CampInit = { addr = 0x801F3424, type = "func", source = "Area load callback spawning the desert camp party actors." }
 Area_DesertCampSpawnParty = { addr = 0x801F3444, type = "func", source = "Spawns the desert camp party member actors from g_AreaDesertCamp2SpawnRows." }

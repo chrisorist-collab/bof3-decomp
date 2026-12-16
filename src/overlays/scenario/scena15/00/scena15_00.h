@@ -100,10 +100,9 @@ void Scene_RunDesertGuide(void);
 /* func_801FAFA8 */
 void Scene_RunStationVisions(void);
 
-void func_801F32D4(void);
 /* The callers compare the word result without a u16 mask. */
 /* func_801ACE9C */
-s32  Area_GetSceneActorDefId(s32 index);
+s32 Area_GetSceneActorDefId(s32 index);
 
 void Scene_BeginSampleFight(u8 point);
 void Scene_DispatchActor(Actor* entity);

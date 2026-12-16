@@ -21,7 +21,7 @@ Area_DesertCampPulseGrow = { addr = 0x801F3278, type = "func", source = "Slides 
 Area_DesertCampPulseShrink = { addr = 0x801F3320, type = "func", source = "Slides X by vel.x and shrinks scale -0x2000/frame, switching to grow every 4 frames." }
 Area_BreakCampEvent = { addr = 0x801F33C8, type = "func", source = "event tail that asks to break camp and runs the answer" }
 Area_DesertCampFirstStartEntryEvent35 = { addr = 0x801F3658, type = "func", source = "area191 routine; role read from the body, the PC port routine at the same address agrees" }
-Area_CampTalkMessage = { addr = 0x801F37AC, type = "func", source = "returns the camp talk message for a character" }
+Area_DesertCampFirstTalkMessage = { addr = 0x801F37AC, type = "func", source = "Selects the first desert camp party member talk message id." }
 Area_SelectIndexedEntry = { addr = 0x801F3924, type = "func", source = "AREA_INDEXED_ENTRY" }
 Area_CampInit = { addr = 0x801F3964, type = "func", source = "sets the camp scenes up from the scenario and flags on entry" }
 Area_DesertCampSpawnParty = { addr = 0x801F39AC, type = "func", source = "AREA_DESERT_CAMP_SPAWN_BODY(g_AreaDesertCampSpawnRows) wrapper spawning desert camp party members." }

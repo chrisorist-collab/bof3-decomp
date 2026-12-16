@@ -633,7 +633,7 @@ MATCH void Scene_RunTeepoFight(void) {
             Game_ClearScriptActive();
             SYS_SetFlag(g_SceneFlags, 0x16);
             Scene_SetupParty(2);
-            func_801F4400();
+            Area_SpawnPairAnimated();
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
             break;
@@ -649,7 +649,7 @@ MATCH void Scene_RunTeepoFight(void) {
             Game_ClearScriptActive();
             SYS_SetFlag(g_SceneFlags, 0x19);
             Scene_SetupParty(6);
-            func_801F4674();
+            Area_SpawnPairFromRecord();
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
             break;
@@ -657,7 +657,7 @@ MATCH void Scene_RunTeepoFight(void) {
             Game_ClearScriptActive();
             SYS_SetFlag(g_SceneFlags, 0x1A);
             Scene_SetupParty(7);
-            func_801F4764();
+            Area_SpawnOne();
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
             break;
@@ -854,13 +854,15 @@ MATCH void Scene_ModeIdleSlot9(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_DispatchActor.inc.c"
 
-/* Starts the area message `message`: the area overlay's own lookup (func_801F326C for the second desert camp, func_801F37AC otherwise) maps it to a message index. */
-#define SCENA14_START_AREA_MESSAGE(message)           \
-    if (g_GameAreaId == AREA_ID_DESERT_CAMP_SECOND) { \
-        UI_MessageStartArea(func_801F326C(message));  \
-    } else {                                          \
-        UI_MessageStartArea(func_801F37AC(message));  \
-    }                                                 \
+/* Starts the area message `message` via the active desert camp overlay's lookup. */
+#define SCENA14_START_AREA_MESSAGE(message)                         \
+    if (g_GameAreaId == AREA_ID_DESERT_CAMP_SECOND) {               \
+        s16 message_id = Area_DesertCampSecondTalkMessage(message); \
+        UI_MessageStartArea(message_id);                            \
+    } else {                                                        \
+        s16 message_id = Area_DesertCampFirstTalkMessage(message);  \
+        UI_MessageStartArea(message_id);                            \
+    }                                                               \
     g_GameRequest = GAME_REQUEST_MESSAGE
 
 /* func_801FB3BC */

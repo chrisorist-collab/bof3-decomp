@@ -58,7 +58,7 @@ MATCH void Scene_ModeEnterArea(void) {
         if (g_GameCellType == 1 && !SYS_TestFlag(g_SceneFlags, 0x18)) {
             SYS_SetFlag(g_SceneFlags, 0x18);
             Scene_SetupParty(4);
-            func_801F4584();
+            Area_SpawnPair();
         }
     }
     if (g_GameAreaId == AREA_ID_RYU_DREAM_LAST) {

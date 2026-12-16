@@ -1,5 +1,13 @@
 ["emi/etc/commu00/00"]
 g_CasinoPayoutSet = { addr = 0x801448F2, type = "u8", size = 0x1, source = "The set the casino games read: 0 or 1 picks the row of their payout and prize rates." }
+Fairy_UpdateCopyShop = { addr = 0x801D0C04, type = "func", alias = true, source = "Cross-overlay entry into emi/etc/commu04/06." }
+Fairy_UpdateVillageReport = { addr = 0x801D0C10, type = "func", alias = true, source = "Cross-overlay entry into emi/etc/commu05/07." }
+Fairy_Commu01Update = { addr = 0x801D0C2C, type = "func", alias = true, source = "Cross-overlay entry into emi/etc/commu01/07." }
+Fairy_RunMusicRoom = { addr = 0x801D0C44, type = "func", alias = true, source = "Cross-overlay entry into emi/etc/commu03/06." }
+FairyCasino_UpdateHighLow = { addr = 0x801D0C50, type = "func", alias = true, source = "Cross-overlay entry into emi/etc/commu02/08." }
+FairyCasino_UpdateNumbers = { addr = 0x801D3568, type = "func", alias = true, source = "Cross-overlay entry into emi/etc/commu02/08." }
+Fairy_UpdateWordPhraseEvent = { addr = 0x801D5034, type = "func", alias = true, source = "Cross-overlay entry into emi/etc/commu02/08." }
+Fairy_UpdateNickname = { addr = 0x801D5D5C, type = "func", alias = true, source = "Cross-overlay entry into emi/etc/commu02/08." }
 g_FairyVillageOverlayHeader = { addr = 0x801EEC00, type = "FairyVillageOverlayHeader", size = 0xC, source = "The fairy village overlay's payload prologue: its overlay id, the exploration success thresholds and the label caps." }
 g_FairyFortuneLabelCaps = { addr = 0x801EEC08, type = "s8", alias = true, source = "Interior alias of g_FairyVillageOverlayHeader.label_cap: fortune-teller message id caps per age bucket (15, 20, 25)." }
 jtbl_801EEC0C = { addr = 0x801EEC0C, type = "Callback", size = 0x38, source = "Fairy_SpawnWorker checks 14 entries at 0x801F0AB4 before the indexed jump." }

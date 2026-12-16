@@ -759,7 +759,7 @@ MATCH void FairyCasino_DrawValueWindow(s32 x, s32 y, u8 mode) {
 }
 
 /* func_801D3568 */
-MATCH static void FairyCasino_UpdateNumbers(void) {
+MATCH void FairyCasino_UpdateNumbers(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event1StepHandlers, g_CommuStep);
 }
 
@@ -1319,7 +1319,7 @@ MATCH static void FairyCasino_DrawAnswerTiles(s32 x, s32 y, s32 show_values) {
 }
 
 /* func_801D5034 */
-MATCH static void Fairy_UpdateWordPhraseEvent(void) {
+MATCH void Fairy_UpdateWordPhraseEvent(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event2StepHandlers, g_CommuStep);
 }
 
@@ -1620,7 +1620,7 @@ MATCH static void Fairy_DrawWordPhrase(void) {
 }
 
 /* func_801D5D5C */
-MATCH static void Fairy_UpdateNickname(void) {
+MATCH void Fairy_UpdateNickname(void) {
     SYS_DISPATCH_BYTE(g_Commu02Event3StepHandlers, g_CommuStep);
 }
 

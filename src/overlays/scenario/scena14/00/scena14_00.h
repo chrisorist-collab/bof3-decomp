@@ -29,10 +29,6 @@ extern u16 g_EdenReplyMessages[];
 /* D_801FC4C0 */
 extern u8  g_SceneActorSlot;
 
-void func_801F4400(void);
-void func_801F4584(void);
-void func_801F4674(void);
-void func_801F4764(void);
 /* func_801F7960 */
 void Scene_GrayscalePalettes(void);
 /* D_801FC468 */

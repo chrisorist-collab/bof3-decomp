@@ -659,14 +659,28 @@ FAKE_ALIAS_DECL(s32 D_800E81E0);
 /* Cross-overlay area routines called from paired scenario overlays or game/00. */
 /* func_801F315C */
 bool Area_CheckDesertCampBoundary(s32 entry_x, s32 entry_y);
+/* func_801F326C */
+u16  Area_DesertCampSecondTalkMessage(u8 character_id);
+/* func_801F32D4 */
+void Area_LiftRideWrapScroll(void);
+/* func_801F37AC */
+u16  Area_DesertCampFirstTalkMessage(u8 character_id);
 /* func_801F3868 */
 void Area_TriggerWalkSync(void);
 /* func_801F3C3C */
 void Area_AngelTowerGarrFightFadePalette(s32 delta);
 /* func_801F3E60 */
 void Area_DragnierDimPalettes(s32 shift);
+/* func_801F4400 */
+void Area_SpawnPairAnimated(void);
 /* func_801F4508 */
 void Area_SpawnOneAnimated(void);
+/* func_801F4584 */
+void Area_SpawnPair(void);
+/* func_801F4674 */
+void Area_SpawnPairFromRecord(void);
+/* func_801F4764 */
+void Area_SpawnOne(void);
 /* func_801F4CC4 */
 s32  Area_TeepoStepHook(s32 x, s32 y);
 /* func_801F4CD0 */

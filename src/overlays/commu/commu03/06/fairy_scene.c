@@ -11,7 +11,7 @@ void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text);
 
 /* The commu03 overlay entry: the shared commu step byte selects the handler. */
 /* func_801D0C44 */
-MATCH static void Fairy_RunMusicRoom(void) {
+MATCH void Fairy_RunMusicRoom(void) {
     SYS_DISPATCH_BYTE(g_Commu03StepHandlers, g_CommuStep);
 }
 
