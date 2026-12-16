@@ -284,7 +284,8 @@ MenuPortraitSprite g_ShopPortraitAtlas[SHOP_PORTRAIT_ATLAS_COUNT] = {
     {80, 48, 208, 1},  {0, 0, 16, 2},    {120, 48, 224, 1}, {120, 0, 176, 2},  {0, 48, 224, 2},  {160, 48, 240, 1},
 };
 
-u8         D_801E603C ALIGNED(4)         = 0;
+/* D_801E603C */
+u8         g_ShopOpenResetFlag ALIGNED(4)         = 0;
 /* D_801E6040 */
 u8         g_ShopCommandCursor ALIGNED(4)         = 0;
 /* D_801E6044 */
@@ -313,7 +314,8 @@ static u32 s_ShopPad1                    = 0;
 u8         g_SaveSlotFirst ALIGNED(4)    = 0;
 /* D_801E6078 */
 u8         g_SaveSlotCount ALIGNED(4)    = 0;
-u8         D_801E607C ALIGNED(4)         = 0;
+/* D_801E607C */
+u8         g_SaveCardNewResetFlag ALIGNED(4)         = 0;
 /* D_801E6080 */
 u8         g_SaveSlotsExitFlag ALIGNED(4)         = 0;
 static u32 s_ShopPad2                    = 0;

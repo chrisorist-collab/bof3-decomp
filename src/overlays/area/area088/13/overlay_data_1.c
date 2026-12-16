@@ -1,7 +1,7 @@
 #include "area088_13.h"
 
 /* D_801F591C */
-WorldMapPoint D_801F591C[AREA088_MAP_POINT_COUNT] ALIGNED(4) = {
+WorldMapPoint g_AreaMapPoints[AREA088_MAP_POINT_COUNT] ALIGNED(4) = {
     {0x40, 0x32, 0x59, 0x08},
     {0x1C, 0x28, 0x59, 0x0D},
     {0x16, 0x3B, 0x59, 0x0E},

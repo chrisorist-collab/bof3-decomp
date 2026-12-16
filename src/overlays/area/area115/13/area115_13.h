@@ -8,7 +8,7 @@
 #include "overlays/area/shared/world_cloud.h"
 
 #define AREA115_DAUNA_WORLD_MAP_KEYS_COUNT              5
-#define AREA115_BLOCK_COUNT                             2
+#define AREA115_MAP_POINT_COUNT                         2
 #define AREA115_DAUNA_WORLD_MAP_SPOTS_ROWS              5
 #define AREA115_DAUNA_WORLD_MAP_SPOTS_COLS              16
 #define AREA115_DAUNA_WORLD_MAP_FISHING_LOCATIONS_COUNT 2
@@ -20,7 +20,7 @@
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey   g_AreaDaunaWorldMapKeys[AREA115_DAUNA_WORLD_MAP_KEYS_COUNT];
-extern WorldMapPoint D_801F4D90[AREA115_BLOCK_COUNT];
+extern WorldMapPoint g_AreaMapPoints[AREA115_MAP_POINT_COUNT];
 extern u16           g_AreaDaunaWorldMapSpots[AREA115_DAUNA_WORLD_MAP_SPOTS_ROWS][AREA115_DAUNA_WORLD_MAP_SPOTS_COLS];
 extern FishingLocationRow g_AreaDaunaWorldMapFishingLocations[AREA115_DAUNA_WORLD_MAP_FISHING_LOCATIONS_COUNT];
 extern u8 g_AreaDaunaWorldMapManilloName[AREA115_DAUNA_WORLD_MAP_MANILLO_NAME_BYTES]; /* the "Manillo" text at +0x10 */

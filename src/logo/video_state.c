@@ -78,12 +78,13 @@ u32 g_LogoStreamOffsets[LOGO_STREAM_OFFSET_COUNT] = {
 };
 
 enum {
-    STREAM_GAP_WORDS = 4
+    LOGO_EXTRA_MOVIE_LBA_COUNT = 4
 };
 
 /* D_801D8BB0 */
-u32        g_LogoMovieLba                   = 0x0002d78c;
-static u32 s_gap_801D8BB4[STREAM_GAP_WORDS] = {
+u32        g_LogoMovieLba                                   = 0x0002d78c;
+/* D_801D8BB4 */
+static u32 s_LogoExtraMovieLbas[LOGO_EXTRA_MOVIE_LBA_COUNT] = {
     0x0002dc0f,
     0x0002dc4b,
     0x0002dc4c,

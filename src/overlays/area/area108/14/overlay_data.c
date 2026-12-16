@@ -6,7 +6,7 @@
 #define AREA108_ZOMBIE_DRAGON_CAMERA_SCRIPTS_COUNT       10
 #define AREA108_ZOMBIE_DRAGON_SCRIPTS_14_STREAM_BYTES    760
 #define AREA108_ZOMBIE_DRAGON_SCRIPTS_14_COUNT           21
-#define AREA108_BLOCK_BYTES                              44
+#define AREA108_ROUTE_POINT_BYTES                        44
 #define AREA108_ZOMBIE_DRAGON_STEPS_COUNT                19
 
 /* D_801F5718 */
@@ -203,12 +203,13 @@ SceneSampleSet g_AreaZombieDragonShatterSamples[AREA_ZOMBIE_DRAGON_ROW_COUNT] AL
     {55, {0, 0}, 0x80, (SceneSample*)(AREA_PANEL_BASE + 0x528)},
     {28, {0, 2}, 0x80, (SceneSample*)(AREA_PANEL_BASE + 0xDC0)},
 };
-static u8 s_gap_801F62B0[AREA108_BLOCK_BYTES] = {0xB0, 0xFF, 0x30, 0x00, 0xFF, 0xFF, 0x40, 0x00, 0x30, 0x00, 0xFF,
-                                                 0xFF, 0xB0, 0xFF, 0xD0, 0xFF, 0xFF, 0xFF, 0x40, 0x00, 0xD0, 0xFF,
-                                                 0xFF, 0xFF, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x60, 0x00, 0x00,
-                                                 0x00, 0x00, 0x00, 0xA0, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+/* D_801F62B0 */
+static u8 s_AreaRoutePoints[AREA108_ROUTE_POINT_BYTES] = {
+    0xB0, 0xFF, 0x30, 0x00, 0xFF, 0xFF, 0x40, 0x00, 0x30, 0x00, 0xFF, 0xFF, 0xB0, 0xFF, 0xD0,
+    0xFF, 0xFF, 0xFF, 0x40, 0x00, 0xD0, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00,
+    0x60, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA0, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_801F62DC */
-Callback  g_AreaZombieDragonSteps[AREA108_ZOMBIE_DRAGON_STEPS_COUNT] ALIGNED(4) = {
+Callback g_AreaZombieDragonSteps[AREA108_ZOMBIE_DRAGON_STEPS_COUNT] ALIGNED(4) = {
     (Callback)Area_ChoiceSetStoryFlag,
     (Callback)UI_MessageClearRequest,
     (Callback)UI_MessageClear,
@@ -233,7 +234,7 @@ AreaLoad g_AreaLoad = {
     g_AreaZombieDragonSetupStream + 0x5C,
     NULL,
     g_AreaZombieDragonShatterSamples,
-    s_gap_801F62B0,
+    s_AreaRoutePoints,
     g_AreaZombieDragonScripts,
     g_AreaZombieDragonScripts14,
     &g_AreaZombieDragonScripts14[8],

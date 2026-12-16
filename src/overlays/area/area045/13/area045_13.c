@@ -6,7 +6,7 @@
 
 /* func_801F2C38 */
 MATCH void Fishing_ShowLocation(void) {
-    AREA_SHOW_WORLDMAP_SPOT_RECORDS(g_AreaWyndiaWorldMapSpots, AREA045_SPOT_ROW_COUNT, D_801F4DA4,
+    AREA_SHOW_WORLDMAP_SPOT_RECORDS(g_AreaWyndiaWorldMapSpots, AREA045_SPOT_ROW_COUNT, g_AreaMapPoints,
                                     g_AreaWyndiaWorldMapSpotSelectors, AREA045_FISHING_SPOT_COUNT, 5,
                                     g_AreaWyndiaWorldMapManilloName);
 }

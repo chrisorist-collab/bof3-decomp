@@ -35,7 +35,7 @@
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey        g_AreaDragnierWorldMapEntryKeys[AREA152_ENTRY_KEY_COUNT];
-extern WorldMapPoint      D_801F4C48[AREA152_MAP_POINT_COUNT];
+extern WorldMapPoint      g_AreaMapPoints[AREA152_MAP_POINT_COUNT];
 /* The message rows inside the payload data. */
 extern WorldMapMessageRow g_AreaDragnierWorldMapMessages[WORLD_MAP_MESSAGE_ROWS];
 extern Callback           g_AreaDragnierWorldMapCellTypeStepHandlers[AREA152_CELL_TYPE_STEP_COUNT];

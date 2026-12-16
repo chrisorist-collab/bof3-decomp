@@ -19,7 +19,8 @@ char g_MenuLevelFormat[MENU_FORMAT_SHORT_SIZE] = "%3d";
 char g_PartySwapCurrentValueFormat[MENU_FORMAT_PAIR_SIZE] = "%3d/   ";
 /* D_801D0E70 */
 char g_PartySwapMaxValueFormat[MENU_FORMAT_PAIR_SIZE] = "   /%3d";
-char D_801D0E78[MENU_FORMAT_SHORT_SIZE] = "";
+/* D_801D0E78 */
+char g_MenuPartySwapIconClut[MENU_FORMAT_SHORT_SIZE] = "";
 /* D_801D0E7C */
 char g_MenuAbilityStockCountFormat[MENU_FORMAT_PAIR_SIZE] = "%3d/%3d";
 /* D_801D0E84 */

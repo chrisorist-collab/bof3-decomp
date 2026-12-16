@@ -34,6 +34,7 @@ Area_StartCellActor = { addr = 0x801F4610, type = "func", source = "Starts a Wyn
 Area_StepStreamSetDrawMode = { addr = 0x801F4740, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_WorldMapUpdateClouds = { addr = 0x801F4768, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
 g_AreaWyndiaWorldMapKeys = { addr = 0x801F4D7C, type = "WorldMapKey", size = 0x28, source = "World map entry keys scanned by Area_SelectWorldMapKeyScript in Wyndia World Map." }
+g_AreaMapPoints = { addr = 0x801F4DA4, type = "WorldMapPoint", size = 0xC, source = "World-map cell actor spawn points for Wyndia World Map." }
 g_AreaWyndiaWorldMapSetupStream = { addr = 0x801F4FC8, type = "u8", size = 0x8C, alias = true, source = "Tail of setup and script bytecode merged into s_AreaWyndiaWorldMapSetupStream." }
 g_AreaWyndiaWorldMapScripts14Stream = { addr = 0x801F5060, type = "u8", size = 0x6C, source = "Script bytecode referenced by g_AreaScripts14 in Wyndia World Map." }
 g_AreaWyndiaWorldMapCameraScriptStream = { addr = 0x801F5108, type = "u8", size = 0x58, source = "Camera script bytecode referenced by g_AreaCameraScripts in Wyndia World Map." }

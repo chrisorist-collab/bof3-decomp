@@ -25,8 +25,8 @@
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey   g_AreaYraalBeforeNueWorldMapKeys[AREA033_KEY_COUNT];
-/* Kept as D_801F4CC8 for HOOK_WORLD_MAP_REF in game/00/data.c. */
-extern WorldMapPoint D_801F4CC8[AREA033_MAP_POINT_COUNT];
+/* D_801F4CC8 */
+extern WorldMapPoint g_AreaMapPoints[AREA033_MAP_POINT_COUNT];
 
 #define WORLD_MAP_MESSAGE_ROWS 6
 extern WorldMapMessageRow g_AreaYraalBeforeNueWorldMapMessages[WORLD_MAP_MESSAGE_ROWS];
@@ -54,38 +54,34 @@ extern void (*g_AreaFlockModeHandlers[AREA033_FLOCK_MODE_COUNT])(void);
 extern void (*g_AreaMode2ModeHandlers[AREA033_MODE2_HANDLER_COUNT])(void);
 #define AREA_HUD_MASK_TABLE g_AreaYraalBeforeNueHUDMarkers
 
-/* func_801F34EC */
-void Area_Update(void);
-/* The value of area update step in the shared Area_Update body. */
-
-/* func_801F3FF8 */
-void Area_WorldMapDrawHUD(s16 x, s16 y);
-
-void Area_SetScreenBottom(void);
-void Area_SlideScreenLeft(void);
-void Area_SlideScreenX(void);
-void Area_HUDBoxHold(void);
-void Area_HUDBoxSlideIn(void);
-void Area_HUDBoxSlideOut(void);
-void Area_RequestRestartOnEntryChange(void);
-void Area_UpdateHUD(void);
-void Area_SlideHUDBannerLeft(void);
-void Area_WidenActor(void);
-/* func_801F2F94 */
-void Area_SceneInitActor(void);
-/* func_801F3020 */
-void Area_SelectWorldMapKeyScript(void);
-void Area_ActorSpawnFlock(void);
-void Area_ActorStartFlying(void);
-
+void UI_MessageClearOnCancel(void);
 /* func_801F2C38 */
 void Area_ClearBridgeCellCodes(void);
 void Area_ClearCellCodes(void);
-void UI_MessageClearOnCancel(void);
 /* func_801F2D18 */
 void Area_WorldMapShowMessage(void);
 /* func_801F2E20 */
 void Area_StepWorldMapCell(void);
+/* func_801F2F94 */
+void Area_SceneInitActor(void);
+/* func_801F3020 */
+void Area_SelectWorldMapKeyScript(void);
+void Area_WidenActor(void);
+void Area_RequestRestartOnEntryChange(void);
+void Area_UpdateHUD(void);
+void Area_SlideScreenLeft(void);
+void Area_SlideScreenX(void);
+/* func_801F34EC */
+void Area_Update(void);
+void Area_SlideHUDBannerLeft(void);
+void Area_SetScreenBottom(void);
+void Area_HUDBoxSlideIn(void);
+void Area_HUDBoxHold(void);
+void Area_HUDBoxSlideOut(void);
+/* func_801F3FF8 */
+void Area_WorldMapDrawHUD(s16 x, s16 y);
+void Area_ActorSpawnFlock(void);
+void Area_ActorStartFlying(void);
 /* func_801F4544 */
 void Area_StartCellActor(void);
 void Area_StepStreamSetDrawMode(void);

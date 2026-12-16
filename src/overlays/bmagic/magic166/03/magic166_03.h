@@ -12,8 +12,8 @@
 extern u8 g_BMagicMonopolizeTintColors[BMAGIC_MONOPOLIZE_TINT_COLOR_COUNT];
 #define BMAGIC_EFFECT_COUNT 64
 /* The effect slot table BMagic_AllocEffect scans, and its row count. */
-extern BattleEffect D_801EF724[BMAGIC_EFFECT_COUNT];
-#define BMAGIC_EFFECT_SLOTS       D_801EF724
+extern BattleEffect g_BMagicMonopolizeEffects[BMAGIC_EFFECT_COUNT];
+#define BMAGIC_EFFECT_SLOTS       g_BMagicMonopolizeEffects
 #define BMAGIC_EFFECT_SPAWN_COUNT 32
 
 void BMagic_MonopolizeStarRun(void);

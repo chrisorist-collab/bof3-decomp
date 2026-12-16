@@ -21,7 +21,7 @@ MATCH static void Area_RunMode2(void) {
 
 /* func_801F4610 */
 MATCH static void Area_StartMapPointActor(void){
-    AREA_START_MAP_POINT_ACTOR(D_801F4D90)
+    AREA_START_MAP_POINT_ACTOR(g_AreaMapPoints)
 }
 
 /* Shared code, placed here for link order. */

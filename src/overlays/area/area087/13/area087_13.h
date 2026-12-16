@@ -24,7 +24,7 @@
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey         g_AreaRhapalaWorldMapKeys[AREA087_KEY_COUNT];
-extern WorldMapPoint       D_801F4DD4[AREA087_MAP_POINT_COUNT];
+extern WorldMapPoint       g_AreaMapPoints[AREA087_MAP_POINT_COUNT];
 extern u16                 g_AreaRhapalaWorldMapSpots[AREA087_SPOT_ROW_COUNT][AREA087_SPOT_COL_COUNT];
 extern FishingLocationRow4 g_AreaRhapalaFishingLocations[AREA087_FISHING_SPOT_COUNT];
 extern u8                  g_AreaRhapalaManilloName[AREA087_MANILLO_NAME_BYTES];

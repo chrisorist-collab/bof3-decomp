@@ -17,3 +17,4 @@ BMagic_AllocEffect = { addr = 0x801EF708, type = "func", source = "Claims the fi
 g_BMagicCharmTintColors = { addr = 0x801EF76C, type = "u8", size = 0x18, source = "8 RGB tint triples cycled on the target during Charm." }
 g_BMagicEffectModeHandlers = { addr = 0x801EF784, type = "Callback", size = 0x4, source = "Handlers of magic158 (Charm), run by header.mode (byte 0x01)." }
 s_BMagicCharmMoteStepHandlers = { addr = 0x801EF788, type = "Callback", size = 0xC, source = "Step handlers for Charm heart motes." }
+g_BMagicCharmEffects = { addr = 0x801EF794, type = "BattleEffect", size = 0x1000, source = "64-slot BattleEffect pool backing BMAGIC_EFFECT_SLOTS." }

@@ -16,3 +16,4 @@ BMagic_AllocEffect = { addr = 0x801EF69C, type = "func", source = "Claims the fi
 g_BMagicMonopolizeTintColors = { addr = 0x801EF700, type = "u8", size = 0x18, source = "8 RGB tint triples cycled on the target during Monopolize." }
 g_BMagicEffectModeHandlers = { addr = 0x801EF718, type = "Callback", size = 0x4, source = "Handlers of magic166 (Monopolize), run by header.mode (byte 0x01)." }
 s_BMagicMonopolizeStarStepHandlers = { addr = 0x801EF71C, type = "Callback", size = 0x8, source = "Step handlers for Monopolize stars." }
+g_BMagicMonopolizeEffects = { addr = 0x801EF724, type = "BattleEffect", size = 0x1000, source = "64-slot BattleEffect pool backing BMAGIC_EFFECT_SLOTS." }

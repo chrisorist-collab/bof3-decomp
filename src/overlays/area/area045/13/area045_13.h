@@ -27,7 +27,7 @@
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey         g_AreaWyndiaWorldMapKeys[AREA045_KEY_COUNT];
-extern WorldMapPoint       D_801F4DA4[AREA045_MAP_POINT_COUNT];
+extern WorldMapPoint       g_AreaMapPoints[AREA045_MAP_POINT_COUNT];
 extern u16                 g_AreaWyndiaWorldMapSpots[AREA045_SPOT_ROW_COUNT][AREA045_SPOT_COL_COUNT];
 extern FishingLocationRow4 g_AreaWyndiaWorldMapSpotSelectors[AREA045_FISHING_SPOT_COUNT];
 extern u8             g_AreaWyndiaWorldMapManilloName[AREA045_MANILLO_NAME_BYTES]; /* the "Manillo" text at +0x10 */

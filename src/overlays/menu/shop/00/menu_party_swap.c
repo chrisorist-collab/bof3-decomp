@@ -456,7 +456,7 @@ MATCH static void Menu_PartySwapDrawReserveList(s32 x, s32 y) {
         Menu_DrawCharacterPortrait(x + 0x5D, base_y, record->character_id, shaded ? 1 : (record->status >> 6) & 2);
         index = clut & BYTE_MASK;
         UI_TextDraw(base_x + 20, base_y + 1, index, CHARACTER_NAME_LENGTH, record->name);
-        Menu_DrawIcon(base_x + 2, base_y + 0x15, 3, D_801D0E78[0]);
+        Menu_DrawIcon(base_x + 2, base_y + 0x15, 3, g_MenuPartySwapIconClut[0]);
         TEXT_Format(g_UITextFormatBuffer, g_MenuLevelFormat, record->level);
         UI_TextDrawGlyphString(x + 31, base_y + 21, index, g_UITextFormatBuffer);
         if ((LOWU(record->status) & (STATUS_CONFUSED | STATUS_POISONED)) == (STATUS_CONFUSED | STATUS_POISONED)) {

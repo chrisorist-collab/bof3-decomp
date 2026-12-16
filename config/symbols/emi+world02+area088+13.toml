@@ -51,7 +51,7 @@ Area_StepStreamSetDrawMode = { addr = 0x801F52A0, type = "func", source = "Calls
 Area_WorldMapUpdateClouds = { addr = 0x801F52C8, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
 g_AreaModeHandlers = { addr = 0x801F58DC, type = "Callback", size = 0x24, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
 g_UrkanTapaMapKeys = { addr = 0x801F5900, type = "WorldMapKey", size = 0x1C, source = "World map key scripts for Urkan Tapa World Map." }
-D_801F591C = { addr = 0x801F591C, type = "WorldMapPoint", size = 0xC, source = "Three world-map fishing/encounter points for Urkan Tapa World Map (kept as D_801F591C for HOOK_WORLD_MAP_REF)." }
+g_AreaMapPoints = { addr = 0x801F591C, type = "WorldMapPoint", size = 0xC, source = "World-map cell actor spawn points for Urkan Tapa World Map." }
 g_UrkanTapaMapScripts = { addr = 0x801F5A34, type = "void*", size = 0x4, source = "AreaLoad.scripts for Urkan Tapa World Map." }
 g_UrkanTapaMapScript14Stream = { addr = 0x801F5A38, type = "u8", size = 0x2C, source = "Script bytecode referenced by g_UrkanTapaMapScripts14." }
 g_UrkanTapaMapScripts14 = { addr = 0x801F5A64, type = "u8*", size = 0x14, source = "AreaLoad.scripts_14 and actor_indices for Urkan Tapa World Map." }

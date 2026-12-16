@@ -19,7 +19,7 @@
 
 /* func_801F2C6C */
 MATCH void Area_WorldMapShowSpot(void) {
-    AREA_SHOW_WORLDMAP_SPOT_RECORDS(g_AreaMomoTowerWorldMapSpots, 11, D_801F4DE0,
+    AREA_SHOW_WORLDMAP_SPOT_RECORDS(g_AreaMomoTowerWorldMapSpots, 11, g_AreaMapPoints,
                                     g_AreaMomoTowerWorldMapFishingLocations, 2, 6, g_AreaMomoTowerWorldMapManilloName);
 }
 
@@ -137,7 +137,8 @@ WorldMapKey g_AreaMomoTowerWorldMapKeys[AREA065_MOMO_TOWER_WORLD_MAP_KEYS_COUNT]
 };
 
 /* The map points: x, y, area and type; the rows after the first hold other records at the same stride. */
-WorldMapPoint D_801F4DE0[AREA065_BLOCK_COUNT] = {
+/* D_801F4DE0 */
+WorldMapPoint g_AreaMapPoints[AREA065_MAP_POINT_COUNT] = {
     {0x37, 0x23, 0x59, 0x03},
     {0x1C, 0x3A, 0x81, 0x04},
 };

@@ -36,9 +36,6 @@ extern Callback    g_AreaMode2ModeHandlers[AREA008_MODE_2_MODE_HANDLERS_COUNT];
 extern u16         g_AreaAnswerScriptMessages[AREA008_ANSWER_SCRIPT_MESSAGES_COUNT];
 /* D_801F53F4 */
 extern volatile u8 g_AreaTrialDelay;
-extern u8          D_801F53F5;
-extern u8          D_801F53F6;
-extern u8          D_801F53F7;
 extern char        g_AreaTimeFormat[AREA008_TIME_FORMAT_BYTES];
 extern char        g_AreaCountFormat[AREA008_COUNT_FORMAT_BYTES];
 extern Callback    g_AreaModeHandlers[AREA008_MODE_HANDLERS_COUNT];

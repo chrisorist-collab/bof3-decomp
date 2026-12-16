@@ -14,8 +14,8 @@ static void Area_UpdateSubStepByWork0(void);
 
 /* func_801F2C38 */
 MATCH void Fishing_ShowLocation(void) {
-    AREA_SHOW_WORLDMAP_SPOT_RECORDS(g_AreaDaunaWorldMapSpots, 5, D_801F4D90, g_AreaDaunaWorldMapFishingLocations, 2, 6,
-                                    g_AreaDaunaWorldMapManilloName);
+    AREA_SHOW_WORLDMAP_SPOT_RECORDS(g_AreaDaunaWorldMapSpots, 5, g_AreaMapPoints, g_AreaDaunaWorldMapFishingLocations,
+                                    2, 6, g_AreaDaunaWorldMapManilloName);
 }
 
 /* Shared code, placed here for link order. */
@@ -107,7 +107,8 @@ WorldMapKey g_AreaDaunaWorldMapKeys[AREA115_DAUNA_WORLD_MAP_KEYS_COUNT] = {
 };
 
 /* The map points: x, y, area and type; the rows after the first hold other records at the same stride. */
-WorldMapPoint D_801F4D90[AREA115_BLOCK_COUNT] = {
+/* D_801F4D90 */
+WorldMapPoint g_AreaMapPoints[AREA115_MAP_POINT_COUNT] = {
     {0x2D, 0x25, 0x81, 0x09},
     {0x1F, 0x3D, 0x81, 0x0A},
 };

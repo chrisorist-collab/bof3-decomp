@@ -684,10 +684,10 @@ MATCH void Menu_SaveReportResult(void) {
             resource = 3;
             break;
         case CARD_EVENT_NEW:
-            resource          = 4;
-            D_801E607C        = 0;
-            g_MenuYesNoCursor = 0;
-            panel_timer       = 15;
+            resource               = 4;
+            g_SaveCardNewResetFlag = 0;
+            g_MenuYesNoCursor      = 0;
+            panel_timer            = 15;
             break;
         case CARD_EVENT_ERROR:
             resource = 5;

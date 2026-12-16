@@ -14,7 +14,8 @@
 #define AREA087_DEF_ROW_COUNT    2
 #define AREA087_AREA_STEP_COUNT  1
 
-WorldMapPoint D_801F4DD4[AREA087_MAP_POINT_COUNT] ALIGNED(4) = {
+/* D_801F4DD4 */
+WorldMapPoint g_AreaMapPoints[AREA087_MAP_POINT_COUNT] ALIGNED(4) = {
     {0x1A, 0x39, 0x59, 0x06},
     {0x32, 0x3A, 0x59, 0x07},
     {0x3E, 0x2D, 0x59, 0x0C},

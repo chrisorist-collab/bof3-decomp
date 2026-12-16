@@ -20,7 +20,7 @@ MATCH static void Area_RunFlockMode(void) {
 
 /* func_801F4648 */
 MATCH static void Area_WorldMapStartPointActor(void){
-    AREA_START_MAP_POINT_ACTOR(D_801F4DE0)
+    AREA_START_MAP_POINT_ACTOR(g_AreaMapPoints)
 }
 
 /* Shared code, placed here for link order. */

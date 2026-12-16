@@ -36,6 +36,7 @@ Area_WorldMapStartCellActor = { addr = 0x801F44D0, type = "func", source = "Init
 Area_StepStreamSetDrawMode = { addr = 0x801F4600, type = "func", source = "Calls Script_AnimStepLoop, which counts the work record's delay byte down and advances its stream at zero, then Area_SetDrawMode, which stages g_AreaDrawMode into the work record." }
 Area_WorldMapUpdateClouds = { addr = 0x801F4628, type = "func", source = "Drifts the cloud layer picked by the work row down the map and draws it over the map cells around it, with this image's tables of texture origin and cell size per layer." }
 g_AreaDragnierWorldMapEntryKeys = { addr = 0x801F4C3C, type = "WorldMapKey", size = 0xC, source = "Entry keys scanned by WORLD_MAP_SELECT_KEY_SCRIPT." }
+g_AreaMapPoints = { addr = 0x801F4C48, type = "WorldMapPoint", size = 0x4, source = "World-map cell actor spawn points for Outer Sea World Map." }
 g_AreaDragnierWorldMapScripts = { addr = 0x801F4C88, type = "void*", size = 0x4, source = "g_AreaLoad.scripts pointer table for Dragnier World Map." }
 g_AreaDragnierWorldMapScripts14Stream = { addr = 0x801F4C8C, type = "u8", size = 0x18, source = "Script bytecode backing g_AreaDragnierWorldMapScripts14 in Dragnier World Map." }
 g_AreaDragnierWorldMapScripts14 = { addr = 0x801F4CA4, type = "u8*", size = 0xC, source = "g_AreaLoad.scripts_14, actor_indices, and camera_scripts for Dragnier World Map." }

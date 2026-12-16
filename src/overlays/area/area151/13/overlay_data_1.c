@@ -1,7 +1,7 @@
 #include "area151_13.h"
 
 /* D_801F4D04 */
-WorldMapPoint D_801F4D04[AREA151_MAP_POINT_COUNT] ALIGNED(4) = {
+WorldMapPoint g_AreaMapPoints[AREA151_MAP_POINT_COUNT] ALIGNED(4) = {
     {0x3E, 0x28, 0x59, 0x10}
 };
 static u8 s_AreaKombinatWorldMapExits[AREA151_EXIT_BYTES] ALIGNED(4) = {

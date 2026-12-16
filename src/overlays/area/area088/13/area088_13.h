@@ -37,8 +37,8 @@ enum {
 extern Callback      g_AreaModeHandlers[AREA088_MODE_HANDLER_COUNT];
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey   g_UrkanTapaMapKeys[AREA088_KEY_COUNT];
-/* D_801F591C (kept as D_801F591C for HOOK_WORLD_MAP_REF in game/00/data.c) */
-extern WorldMapPoint D_801F591C[AREA088_MAP_POINT_COUNT];
+/* D_801F591C */
+extern WorldMapPoint g_AreaMapPoints[AREA088_MAP_POINT_COUNT];
 extern Callback      g_UrkanTapaMapCellStepHandlers[AREA088_CELL_STEP_COUNT];
 extern Callback      g_UrkanTapaMapScreenModeHandlers[AREA088_SCREEN_MODE_COUNT];
 /* D_801F61CC */

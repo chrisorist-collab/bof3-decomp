@@ -9,7 +9,7 @@
 
 /* func_801F2C6C */
 MATCH void Area_ShowWorldMapSpot(void) {
-    AREA_SHOW_WORLDMAP_SPOT_RECORDS(g_AreaRhapalaWorldMapSpots, AREA087_SPOT_ROW_COUNT, D_801F4DD4,
+    AREA_SHOW_WORLDMAP_SPOT_RECORDS(g_AreaRhapalaWorldMapSpots, AREA087_SPOT_ROW_COUNT, g_AreaMapPoints,
                                     g_AreaRhapalaFishingLocations, AREA087_FISHING_SPOT_COUNT, 5,
                                     g_AreaRhapalaManilloName);
 }

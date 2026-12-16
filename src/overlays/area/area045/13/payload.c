@@ -30,7 +30,8 @@ WorldMapKey g_AreaWyndiaWorldMapKeys[AREA045_WYNDIA_WORLD_MAP_KEYS_COUNT] = {
 #define AREA045_TILE_RUN_BYTES 8
 #define AREA045_SETUP_BYTES    464
 
-WorldMapPoint D_801F4DA4[AREA045_MAP_POINT_COUNT] ALIGNED(4) = {
+/* D_801F4DA4 */
+WorldMapPoint g_AreaMapPoints[AREA045_MAP_POINT_COUNT] ALIGNED(4) = {
     {0x3C, 0x37, 0x1E, 0x02},
     {0x28, 0x2E, 0x1E, 0x05},
     {0x37, 0x2C, 0x1E, 0x0F},

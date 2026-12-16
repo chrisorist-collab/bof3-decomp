@@ -25,7 +25,7 @@ MATCH static void Area_DispatchMode(void) {
 
 /* func_801F5170 */
 MATCH void Area_StartCellActor(void) {
-    AREA_START_MAP_POINT_ACTOR(D_801F591C);
+    AREA_START_MAP_POINT_ACTOR(g_AreaMapPoints);
 }
 
 #include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"

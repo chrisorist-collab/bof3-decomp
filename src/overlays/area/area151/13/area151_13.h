@@ -33,8 +33,8 @@ enum {
 
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey   g_AreaKombinatWorldMapEntryKeys[AREA151_ENTRY_KEY_COUNT];
-/* D_801F4D04 (kept as D_801F4D04 for HOOK_WORLD_MAP_REF in game/00/data.c) */
-extern WorldMapPoint D_801F4D04[AREA151_MAP_POINT_COUNT];
+/* D_801F4D04 */
+extern WorldMapPoint g_AreaMapPoints[AREA151_MAP_POINT_COUNT];
 
 /* Seed rows matched against g_GameEntryAreaId; column 0 is the seed, the
  * g_ScenarioState.scenario_id column is the message id. */

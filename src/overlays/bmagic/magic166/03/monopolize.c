@@ -19,7 +19,7 @@ MATCH static void BMagic_MonopolizeTask(void) {
 
     BMagic_DispatchTaskPair(BMagic_SpawnHiddenEffects, Effect_MarkDamagedOnZeroTick);
 
-    BMAGIC_RUN_EFFECT_SLOTS(D_801EF724, BMagic_DispatchEffectMode);
+    BMAGIC_RUN_EFFECT_SLOTS(g_BMagicMonopolizeEffects, BMagic_DispatchEffectMode);
 }
 
 /* Shared code, placed here for link order. */

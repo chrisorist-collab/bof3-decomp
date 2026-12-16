@@ -405,14 +405,11 @@
     [2149387592,"D_801D0D48"],
     [2149387620,"D_801D0D64"],
     [2149387816,"D_801D0E28"],
-    [2149387896,"D_801D0E78"],
     [2149392296,"D_801D1FA8"],
     [2149401018,"D_801D41BA"],
     [2149401019,"D_801D41BB"],
     [2149401224,"D_801D4288"],
     [2149470696,"D_801E51E8"],
-    [2149474364,"D_801E603C"],
-    [2149474428,"D_801E607C"],
     [2149494436,"D_801EAEA4"],
     [2149494960,"D_801EB0B0"],
     [2149494961,"D_801EB0B1"],
@@ -427,8 +424,6 @@
     [2149499756,"D_801EC36C"],
     [2149510168,"D_801EEC18"],
     [2149510176,"D_801EEC20"],
-    [2149512996,"D_801EF724"],
-    [2149513108,"D_801EF794"],
     [2149514300,"D_801EFC3C"],
     [2149514556,"D_801EFD3C"],
     [2149514956,"D_801EFECC"],
@@ -598,9 +593,6 @@
     [2149536540,"D_801F531C"],
     [2149536576,"D_801F5340"],
     [2149536684,"D_801F53AC"],
-    [2149536757,"D_801F53F5"],
-    [2149536758,"D_801F53F6"],
-    [2149536759,"D_801F53F7"],
     [2149536908,"D_801F548C"],
     [2149537172,"D_801F5594"],
     [2149537332,"D_801F5634"],
@@ -9222,7 +9214,8 @@
         [2149510144,"g_BMagicModule",4],
         [2149513068,"g_BMagicCharmTintColors",24],
         [2149513092,"g_BMagicEffectModeHandlers",4],
-        [2149513096,"s_BMagicCharmMoteStepHandlers",12]
+        [2149513096,"s_BMagicCharmMoteStepHandlers",12],
+        [2149513108,"g_BMagicCharmEffects",4096]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC158.EMI#3",
       "funcs":[
@@ -9405,7 +9398,8 @@
         [2149510144,"g_BMagicModule",4],
         [2149512960,"g_BMagicMonopolizeTintColors",24],
         [2149512984,"g_BMagicEffectModeHandlers",4],
-        [2149512988,"s_BMagicMonopolizeStarStepHandlers",8]
+        [2149512988,"s_BMagicMonopolizeStarStepHandlers",8],
+        [2149512996,"g_BMagicMonopolizeEffects",4096]
       ],
       "disc_id":"BIN/BMAGIC/MAGIC166.EMI#3",
       "funcs":[
@@ -16555,7 +16549,8 @@
         [2149387872,"g_PartySlotNumberFormat",4],
         [2149387876,"g_MenuLevelFormat",4],
         [2149387880,"g_PartySwapCurrentValueFormat",8],
-        [2149387888,"g_PartySwapMaxValueFormat",12],
+        [2149387888,"g_PartySwapMaxValueFormat",8],
+        [2149387896,"g_MenuPartySwapIconClut",4],
         [2149387900,"g_MenuAbilityStockCountFormat",8],
         [2149387908,"g_ShopSkillInkCountFormat",4],
         [2149387912,"g_ShopUnitPriceFormat",8],
@@ -16684,6 +16679,7 @@
         [2149474152,"g_ShopMasterClearedGlyph",4],
         [2149474240,"g_ShopMasterSkillLists",68],
         [2149474316,"g_ShopPortraitAtlas",48],
+        [2149474364,"g_ShopOpenResetFlag",1],
         [2149474368,"g_ShopCommandCursor",4],
         [2149474372,"g_ShopStockIndex",1],
         [2149474376,"g_ShopItemCategory",1],
@@ -16697,6 +16693,7 @@
         [2149474412,"g_ShopSellOnlyMode",4],
         [2149474420,"g_SaveSlotFirst",1],
         [2149474424,"g_SaveSlotCount",1],
+        [2149474428,"g_SaveCardNewResetFlag",1],
         [2149474432,"g_SaveSlotsExitFlag",4],
         [2149474440,"g_SaveCardFirstPort",4],
         [2149474444,"g_SaveCardSecondPort",4],
@@ -24066,7 +24063,7 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149534896,"g_AreaYraalBeforeNueWorldMapKeys",24],
-        [2149534920,"D_801F4CC8",12],
+        [2149534920,"g_AreaMapPoints",12],
         [2149535308,"g_AreaScripts",8],
         [2149535316,"g_AreaAreaScripts",12],
         [2149535328,"g_AreaLoad",68],
@@ -24648,6 +24645,7 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149535100,"g_AreaWyndiaWorldMapKeys",40],
+        [2149535140,"g_AreaMapPoints",12],
         [2149535688,"g_AreaWyndiaWorldMapSetupStream",140],
         [2149535840,"g_AreaWyndiaWorldMapScripts14Stream",108],
         [2149536008,"g_AreaWyndiaWorldMapCameraScriptStream",88],
@@ -25481,6 +25479,7 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149535156,"g_AreaMomoTowerWorldMapKeys",44],
+        [2149535200,"g_AreaMapPoints",8],
         [2149535744,"g_AreaMomoTowerWorldMapScriptStream",72],
         [2149535852,"g_AreaMomoTowerWorldMapScripts14Stream",48],
         [2149535928,"g_AreaLoad",68],
@@ -26574,6 +26573,7 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149535148,"g_AreaRhapalaWorldMapKeys",40],
+        [2149535188,"g_AreaMapPoints",12],
         [2149535440,"g_AreaRhapalaExitLists",4],
         [2149535444,"g_AreaRhapalaSetupStream",180],
         [2149535624,"g_AreaRhapalaScripts",4],
@@ -26669,7 +26669,7 @@
         [2149526528,"g_AreaModuleId",4],
         [2149538012,"g_AreaModeHandlers",36],
         [2149538048,"g_UrkanTapaMapKeys",28],
-        [2149538076,"D_801F591C",12],
+        [2149538076,"g_AreaMapPoints",12],
         [2149538356,"g_UrkanTapaMapScripts",4],
         [2149538360,"g_UrkanTapaMapScript14Stream",44],
         [2149538404,"g_UrkanTapaMapScripts14",20],
@@ -28153,6 +28153,7 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149535100,"g_AreaDaunaWorldMapKeys",20],
+        [2149535120,"g_AreaMapPoints",8],
         [2149535308,"g_AreaLoad",68],
         [2149535376,"g_AreaDaunaWorldMapSpots",160],
         [2149535536,"g_AreaDaunaWorldMapFishingLocations",12],
@@ -30300,7 +30301,7 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149534952,"g_AreaKombinatWorldMapEntryKeys",28],
-        [2149534980,"D_801F4D04",4],
+        [2149534980,"g_AreaMapPoints",4],
         [2149535204,"g_AreaKombinatWorldMapScripts",4],
         [2149535208,"g_AreaKombinatWorldMapDefQuads",1280],
         [2149536500,"g_AreaLoad",68],
@@ -30395,6 +30396,7 @@
       "data":[
         [2149526528,"g_AreaModuleId",4],
         [2149534780,"g_AreaDragnierWorldMapEntryKeys",12],
+        [2149534792,"g_AreaMapPoints",4],
         [2149534856,"g_AreaDragnierWorldMapScripts",4],
         [2149534860,"g_AreaDragnierWorldMapScripts14Stream",24],
         [2149534884,"g_AreaDragnierWorldMapScripts14",12],

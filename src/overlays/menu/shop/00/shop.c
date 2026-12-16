@@ -134,7 +134,7 @@ MATCH void Shop_OpenWait(void) {
     *p = val;
     if (val == 0) {
         g_ShopSellOnlyMode  = 0;
-        D_801E603C          = 0;
+        g_ShopOpenResetFlag = 0;
         g_ShopCommandCursor = 0;
         *p                  = 0;
         g_MenuSelectRow     = 0;

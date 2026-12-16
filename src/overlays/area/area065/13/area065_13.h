@@ -14,7 +14,7 @@
 #define AREA065_MOMO_TOWER_WORLD_MAP_HUD_SPRITE_CELLS_BYTES  88
 #define AREA065_MOMO_TOWER_WORLD_MAP_HUD_MARKERS_COUNT       6
 #define AREA065_MODE_2_MODE_HANDLERS_COUNT                   2
-#define AREA065_BLOCK_COUNT                                  2
+#define AREA065_MAP_POINT_COUNT                              2
 #define AREA065_MOMO_TOWER_WORLD_MAP_SPOTS_ROWS              11
 #define AREA065_MOMO_TOWER_WORLD_MAP_SPOTS_COLS              16
 #define AREA065_MOMO_TOWER_WORLD_MAP_FISHING_LOCATIONS_COUNT 2
@@ -43,7 +43,7 @@ extern WorldMapMarker g_AreaMomoTowerWorldMapHUDMarkers[AREA065_MOMO_TOWER_WORLD
 extern Callback g_AreaMode2ModeHandlers[AREA065_MODE_2_MODE_HANDLERS_COUNT];
 #define AREA_HUD_MASK_TABLE g_AreaMomoTowerWorldMapHUDMarkers
 
-extern WorldMapPoint      D_801F4DE0[AREA065_BLOCK_COUNT];
+extern WorldMapPoint      g_AreaMapPoints[AREA065_MAP_POINT_COUNT];
 extern u16                g_AreaMomoTowerWorldMapSpots[AREA065_MOMO_TOWER_WORLD_MAP_SPOTS_ROWS]
                                                       [AREA065_MOMO_TOWER_WORLD_MAP_SPOTS_COLS];
 extern FishingLocationRow g_AreaMomoTowerWorldMapFishingLocations[AREA065_MOMO_TOWER_WORLD_MAP_FISHING_LOCATIONS_COUNT];
