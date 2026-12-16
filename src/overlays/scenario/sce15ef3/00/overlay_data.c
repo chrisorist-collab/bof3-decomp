@@ -12,5 +12,5 @@ Step2 g_SceneSparkEmitterOffsets[SPARK_EMITTER_COUNT] ALIGNED(4) = {
     {22, 20}
 };
 /* D_801D27C0 */
-Callback g_SceneEntityDispatch[3] ALIGNED(4) = {(Callback)Scene_Scenario15SparksStart,
-                                                (Callback)Scene_Scenario15SparksRun, (Callback)Scene_ClearActor};
+Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] ALIGNED(4) = {
+    (Callback)Scene_Scenario15SparksStart, (Callback)Scene_Scenario15SparksRun, (Callback)Scene_ClearActor};

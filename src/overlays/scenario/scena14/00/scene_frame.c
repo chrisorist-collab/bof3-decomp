@@ -606,24 +606,24 @@ MATCH void Scene_BeginManmoFight(void) {
 }
 
 /* D_801FC418 */
-Callback g_SceneFrameHandlers[3] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
+Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
 
 /* D_801FC424 */
-Callback g_SceneStateHandlers[10] = {
+Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {
     Scene_ModeIdle,        Scene_RunDesertGuide,   Scene_RunManmoFight, Scene_OasisRun, Scene_CaerXhanLiftRun,
     Scene_RunMyriaStation, Scene_RunEdenFlashback, Scene_RunTeepoFight, Scene_ModeIdle, Scene_ModeIdleSlot9};
 
 /* D_801FC44C */
-s8 g_SceneShakeOffsets[4] = {0, 1, 0, -1};
+s8 g_SceneShakeOffsets[SCENE_SHAKE_OFFSET_COUNT] = {0, 1, 0, -1};
 
 /* D_801FC450 */
-u8 g_EdenIntroOrder[4] = {8, 2, 5, 4};
+u8 g_EdenIntroOrder[SCENA14_EDEN_INTRO_ORDER_COUNT] = {8, 2, 5, 4};
 
 /* D_801FC454 */
-u8 g_EdenReplyOrder[4] = {4, 5, 2, 8};
+u8 g_EdenReplyOrder[SCENA14_EDEN_REPLY_ORDER_COUNT] = {4, 5, 2, 8};
 
 /* D_801FC458 */
-u16 g_EdenIntroMessages[4] = {2, 3, 4, 5};
+u16 g_EdenIntroMessages[SCENA14_EDEN_INTRO_MESSAGES_COUNT] = {2, 3, 4, 5};
 
 /* D_801FC460 */
-u16 g_EdenReplyMessages[4] = {6, 7, 8, 9};
+u16 g_EdenReplyMessages[SCENA14_EDEN_REPLY_MESSAGES_COUNT] = {6, 7, 8, 9};

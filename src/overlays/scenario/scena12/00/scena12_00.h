@@ -3,8 +3,21 @@
 
 /* The scenario/scena12/00 overlay's local declarations. */
 
+#define SCENE_ACTOR_DISPATCH_COUNT     15
+#define SCENE_ACTOR_MODE_HANDLER_COUNT 3
+#define SCENE_ACTOR_STEP_HANDLER_COUNT 3
+#define SCENE_ENTITY_DISPATCH_COUNT    3
+#define SCENE_FRAME_HANDLER_COUNT      3
+#define SCENE_STATE_HANDLER_COUNT      10
 #include "overlays/scenario/scenario.h"
 #include "platform/platform.h"
+
+enum {
+    SCENA12_COUNTER_STEP_HANDLERS_COUNT = 2,
+    SCENA12_TRIGGER_HANDLERS_COUNT      = 4,
+    SCENA12_COUNTER_FORMAT_BYTES        = 8,
+    SCENA12_TRIGGER_CELLS_COUNT         = 20,
+};
 
 FAKE_ALIAS_DECL(u8 D_80146865);
 FAKE_ALIAS_DECL(u8 D_80146866);
@@ -13,18 +26,18 @@ FAKE_ALIAS_DECL(u8 D_80146867);
 
 /* D_801FD178 */
 /* D_801FD190 */
-extern Callback g_SceneCounterStepHandlers[2];
+extern Callback g_SceneCounterStepHandlers[SCENA12_COUNTER_STEP_HANDLERS_COUNT];
 /* D_801FD1EC */
 
 /* D_801F6C04 */
-extern const char g_SceneCounterFormat[];
+extern const char g_SceneCounterFormat[SCENA12_COUNTER_FORMAT_BYTES];
 
 void Menu_DrawHeaderBar(s32 x, s32 y, s32 width, s32 height, u8 window_style);
 
 /* D_801FD228 */
-extern u8 g_SceneTriggerCells[];
+extern u8 g_SceneTriggerCells[SCENA12_TRIGGER_CELLS_COUNT];
 /* D_801FD23C */
-extern s8 (*g_SceneTriggerHandlers[])(void);
+extern s8 (*g_SceneTriggerHandlers[SCENA12_TRIGGER_HANDLERS_COUNT])(void);
 /* D_801FD288 */
 extern u16 g_SceneBoostCounter;
 

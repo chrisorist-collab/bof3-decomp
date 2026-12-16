@@ -2,7 +2,26 @@
 #define OVERLAY_SCENARIO_SCENA03_00_H
 
 /* The scenario/scena03/00 overlay's local declarations. */
+#define SCENE_ACTOR_DISPATCH_COUNT     9
+#define SCENE_ACTOR_MODE_HANDLER_COUNT 3
+#define SCENE_ENTITY_DISPATCH_COUNT    3
+#define SCENE_FRAME_HANDLER_COUNT      3
+#define SCENE_STATE_HANDLER_COUNT      9
 #include "overlays/scenario/scenario.h"
+
+enum {
+    SCENA03_WYNDIA_CELL_HANDLERS_COUNT = 1,
+    SCENA03_FAST_TREMOR_STEPS_COUNT    = 2,
+    SCENA03_BURST_HANDLERS_COUNT       = 3,
+    SCENA03_EMITTER_HANDLERS_COUNT     = 3,
+    SCENA03_RAY_HANDLERS_COUNT         = 3,
+    SCENA03_SLOW_TREMOR_STEPS_COUNT    = 4,
+    SCENA03_DISC_HANDLERS_COUNT        = 5,
+    SCENA03_BURST_ARM_HANDLERS_COUNT   = 6,
+    SCENA03_WYNDIA_CELL_TRIGGERS_COUNT = 8,
+    SCENA03_AFTERIMAGE_SETUP_COUNT     = 16,
+    SCENA03_FADE_PAIR_SETUP_COUNT      = 20,
+};
 
 #define SCENE_GLYPH_BLIT_COUNT 4
 
@@ -25,12 +44,12 @@ ASSERT_SIZE(Scena03Line, 0x0E);
 #define SCENE_RAY_LINE ((Scena03Line*)&SELF(Actor)->vel)
 
 typedef struct Scena03Quad {
-    Vec3S32 pos;        /* +0x00 centre */
-    VECTOR  corner[4];  /* +0x0C the centre plus a rotated offset, placed by Scene_ArmBuildQuad */
-    s16     angle;      /* +0x4C offset direction */
-    s16     rotation_y; /* +0x4E */
-    s16     rotation_z; /* +0x50 */
-    s16     length;     /* +0x52 offset length */
+    Vec3S32 pos;                       /* +0x00 centre */
+    VECTOR  corner[QUAD_VERTEX_COUNT]; /* +0x0C the centre plus a rotated offset, placed by Scene_ArmBuildQuad */
+    s16     angle;                     /* +0x4C offset direction */
+    s16     rotation_y;                /* +0x4E */
+    s16     rotation_z;                /* +0x50 */
+    s16     length;                    /* +0x52 offset length */
 } Scena03Quad;
 
 ASSERT_OFFSET(Scena03Quad, pos, 0x00);
@@ -47,32 +66,32 @@ FAKE_ALIAS_DECL(u8 D_80144F5F);
 FAKE_ALIAS_DECL(s16 D_801492DA);
 /* D_801FCF24 */
 /* D_801FCF30 */
-extern u8               g_SceneAfterimageSetup[];
+extern u8               g_SceneAfterimageSetup[SCENA03_AFTERIMAGE_SETUP_COUNT];
 /* D_801FCF40 */
 extern DVECTOR          g_SceneGlyphBlits[SCENE_GLYPH_BLIT_COUNT];
 /* D_801FCF5C */
-extern u8               g_SceneFadePairSetup[];
+extern u8               g_SceneFadePairSetup[SCENA03_FADE_PAIR_SETUP_COUNT];
 /* D_801FCF70 */
-extern Callback         g_SceneBurstArmHandlers[];
+extern Callback         g_SceneBurstArmHandlers[SCENA03_BURST_ARM_HANDLERS_COUNT];
 /* D_801FCF88 */
-extern Callback         g_SceneBurstHandlers[];
+extern Callback         g_SceneBurstHandlers[SCENA03_BURST_HANDLERS_COUNT];
 /* D_801FCF94 */
-extern Callback         g_SceneEmitterHandlers[];
+extern Callback         g_SceneEmitterHandlers[SCENA03_EMITTER_HANDLERS_COUNT];
 /* D_801FCFA0 */
-extern Callback         g_SceneRayHandlers[];
+extern Callback         g_SceneRayHandlers[SCENA03_RAY_HANDLERS_COUNT];
 /* D_801FCFAC */
-extern Callback         g_SceneDiscHandlers[];
+extern Callback         g_SceneDiscHandlers[SCENA03_DISC_HANDLERS_COUNT];
 extern ScenarioHandlers g_Scenario03Handlers;
 
 /* D_801FD004 */
-extern s8       g_SceneSlowTremorSteps[4];
+extern s8       g_SceneSlowTremorSteps[SCENA03_SLOW_TREMOR_STEPS_COUNT];
 /* D_801FD008 */
-extern s8       g_SceneFastTremorSteps[2];
+extern s8       g_SceneFastTremorSteps[SCENA03_FAST_TREMOR_STEPS_COUNT];
 /* D_801FD00C */
 /* D_801FD030 */
-extern u8       g_SceneWyndiaCellTriggers[];
+extern u8       g_SceneWyndiaCellTriggers[SCENA03_WYNDIA_CELL_TRIGGERS_COUNT];
 /* D_801FD038 */
-extern Callback g_SceneWyndiaCellHandlers[];
+extern Callback g_SceneWyndiaCellHandlers[SCENA03_WYNDIA_CELL_HANDLERS_COUNT];
 
 /* The camera nudges of 270.c: step the scroll words by the table entry picked with the low bits of the facing counter. They differ only in table and mask. */
 #define SCENA03_NUDGE_SCROLL(table, mask)                   \

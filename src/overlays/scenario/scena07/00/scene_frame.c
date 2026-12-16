@@ -610,8 +610,8 @@ MATCH static void Scene_DrawScreenDarken(u8 shade) {
 
 /* func_801F90F4 */
 MATCH static void Scene_InitBurstRings(Scena07BurstBuffer* buffer) {
-    s32    dir[3];
-    s32    pos[3];
+    s32    dir[VEC3_AXIS_COUNT];
+    s32    pos[VEC3_AXIS_COUNT];
     MATRIX camera;
     u16    phase;
     s8     i;
@@ -653,8 +653,8 @@ MATCH static void Scene_InitBurstRings(Scena07BurstBuffer* buffer) {
 /* Shifts the burst rings back one row, relights and reprojects the front ring, and draws the rings as a mesh that fades by row. */
 /* func_801F9330 */
 MATCH void Scene_DrawBurstRings(Scena07BurstBuffer* buffer) {
-    s32      dir[3];
-    s32      pos[3];
+    s32      dir[VEC3_AXIS_COUNT];
+    s32      pos[VEC3_AXIS_COUNT];
     MATRIX   camera;
     u16      phase;
     POLY_G4* prim;
@@ -778,7 +778,7 @@ MATCH static void Scene_DrawBurstColumn(Scena07Burst* burst) {
 /* func_801F9A80 */
 MATCH static s32 Scene_DrawLightStreak(SceneEffectRow* effect) {
     POLY_F4* poly;
-    s32      point[3];
+    s32      point[VEC3_AXIS_COUNT];
     DVECTOR  screen;
     s32      landed;
 
@@ -813,7 +813,7 @@ MATCH static s32 Scene_DrawLightStreak(SceneEffectRow* effect) {
 MATCH static void Scene_DrawGroundRing(SceneEffectRow* effect) {
     DVECTOR  center;
     DVECTOR  edge;
-    s32      pos[3];
+    s32      pos[VEC3_AXIS_COUNT];
     POLY_G3* prim;
     u8       i;
     u16      angle;
@@ -1023,7 +1023,7 @@ MATCH static void Scene_BuildSphereMesh(void) {
 
 /* func_801FA38C */
 MATCH static void Scene_DrawLightSphere(void) {
-    s32      pos[3];
+    s32      pos[VEC3_AXIS_COUNT];
     MATRIX   camera;
     u16      i;
     u8       tone;
@@ -1411,4 +1411,4 @@ MATCH void Scene_RunDolphinBattle(void) {
 }
 
 /* D_801FDE10 */
-Callback g_SceneFrameHandlers[3] = {Scene_InitAngelChapter, Scene_ModeEnterArea, Scene_ModeRun};
+Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_InitAngelChapter, Scene_ModeEnterArea, Scene_ModeRun};

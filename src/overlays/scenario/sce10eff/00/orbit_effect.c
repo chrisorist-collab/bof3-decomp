@@ -5,27 +5,27 @@ static void Scene_BandPart2OrbitFade(void);
 
 /* The state table Scene_UpdateEffectState dispatches through; the step tables follow, then the work pointer Scene_EffectBegin publishes. */
 /* D_801D2708 */
-Callback g_SceneBandEffectStates[3] = {
+Callback g_SceneBandEffectStates[SCE10EFF_BAND_EFFECT_STATES_COUNT] = {
     Scene_BandPart0Update,
     Scene_BandPart1Update,
     Scene_BandPart2Update,
 };
 /* D_801D2714 */
-Callback g_SceneBandPart0Steps[4] = {
+Callback g_SceneBandPart0Steps[SCE10EFF_BAND_PART0_STEPS_COUNT] = {
     Scene_BandPart0Place,
     Scene_BandPart0Grow,
     Scene_BandPart0Wait,
     Scene_BandPart0Fade,
 };
 /* D_801D2724 */
-Callback g_SceneBandPart1Steps[4] = {
+Callback g_SceneBandPart1Steps[SCE10EFF_BAND_PART1_STEPS_COUNT] = {
     Scene_BandPart1Place,
     Scene_BandPart1Grow,
     Scene_BandPart1Orbit,
     Scene_BandPart1OrbitFade,
 };
 /* D_801D2734 */
-Callback g_SceneBandPart2Steps[4] = {
+Callback g_SceneBandPart2Steps[SCE10EFF_BAND_PART2_STEPS_COUNT] = {
     Scene_BandPart2Place,
     Scene_BandPart2Grow,
     Scene_BandPart2Orbit,
@@ -164,7 +164,7 @@ MATCH void Scene_DrawBandGlow(void) {
 
 /* func_801D2658 */
 MATCH void Scene_BandProjectOrigin(void) {
-    s16     vec[4];
+    s16     vec[QUAD_VERTEX_COUNT];
     TILE_1* prim;
 
     vec[0] = (SELF(SceneBandEffect)->proj.x >> 9) - AREA_CELL_ORIGIN;

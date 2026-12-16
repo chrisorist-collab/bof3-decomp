@@ -3,16 +3,24 @@
 
 /* The scenario/scena11/00 overlay's local declarations. */
 
+#define SCENE_ACTOR_DISPATCH_COUNT 15
+#define SCENE_FRAME_HANDLER_COUNT  3
+#define SCENE_STATE_HANDLER_COUNT  10
 #include "overlays/scenario/scenario.h"
 #include "platform/platform.h"
 
+enum {
+    SCENA11_ENTITY_TYPE_HANDLERS_COUNT = 3,
+    SCENA11_TREE_DROP_MODES_COUNT      = 16,
+};
+
 FAKE_ALIAS_DECL(s16 D_801492DA);
 /* D_801FAEC0 */
-extern Callback g_SceneEntityTypeHandlers[];
+extern Callback g_SceneEntityTypeHandlers[SCENA11_ENTITY_TYPE_HANDLERS_COUNT];
 /* D_801FAF24 */
 
 /* D_801FAECC */
-extern u8               g_SceneTreeDropModes[];
+extern u8               g_SceneTreeDropModes[SCENA11_TREE_DROP_MODES_COUNT];
 extern ScenarioHandlers g_Scenario11Handlers;
 FAKE_ALIAS_DECL(u16 g_AreaCameraOffsetZHalf);
 

@@ -235,7 +235,7 @@ MATCH static void Scene_Scenario15EllipseDraw(s16 half_width, s16 half_height, u
     u16      angle;
     u8       parity;
     u8       i;
-    s16      next[2];
+    s16      next[VEC2_AXIS_COUNT];
 
     tpage = GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100);
     GFX_ADD_DITHERED_DRAW_MODE(GFX_LAYER_BACKDROP, tpage);
@@ -268,13 +268,15 @@ MATCH static void Scene_Scenario15EllipseDraw(s16 half_width, s16 half_height, u
 #include "overlays/scenario/shared/Scene_DrawRedGradient.inc.c"
 
 /* D_801D1B1C */
-Callback g_SceneEntityDispatch[4] = {Scene_Scenario15GlowStart, Scene_Scenario15GlowGrow, Scene_Scenario15GlowHold,
-                                     Scene_Scenario15GlowShrink};
+Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] = {Scene_Scenario15GlowStart, Scene_Scenario15GlowGrow,
+                                                               Scene_Scenario15GlowHold, Scene_Scenario15GlowShrink};
 /* D_801D1B2C */
-Callback g_SceneScenario15ScanModeHandlers[3] = {Scene_EndScan, Scene_Scenario15ScanSpawn, Scene_Scenario15ScanDrain};
+Callback g_SceneScenario15ScanModeHandlers[SCE15EF2_SCENARIO15_SCAN_MODE_HANDLERS_COUNT] = {
+    Scene_EndScan, Scene_Scenario15ScanSpawn, Scene_Scenario15ScanDrain};
 /* D_801D1B38 */
-Callback g_SceneScenario15EllipseModeHandlers[4]     = {Scene_Scenario15EllipseStart, Scene_Scenario15EllipseGrow,
-                                                        Scene_Scenario15EllipseHold, Scene_Scenario15EllipseShrink};
+Callback g_SceneScenario15EllipseModeHandlers[SCE15EF2_SCENARIO15_ELLIPSE_MODE_HANDLERS_COUNT] = {
+    Scene_Scenario15EllipseStart, Scene_Scenario15EllipseGrow, Scene_Scenario15EllipseHold,
+    Scene_Scenario15EllipseShrink};
 /* D_801D1B48 */
-Callback g_SceneScenario15RedGradientModeHandlers[3] = {
+Callback g_SceneScenario15RedGradientModeHandlers[SCE15EF2_SCENARIO15_RED_GRADIENT_MODE_HANDLERS_COUNT] = {
     Scene_Scenario15RedGradientStart, Scene_Scenario15RedGradientFadeIn, Scene_Scenario15RedGradientFadeOut};

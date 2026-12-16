@@ -3,16 +3,23 @@
 
 /* The scenario/scena02/00 overlay's local declarations. */
 
+#define SCENE_STATE_HANDLER_COUNT 28
 #include "overlays/scenario/scenario.h"
 
+enum {
+    SCENA02_MANOR_FRAME_HANDLERS_COUNT = 3,
+    SCENA02_PARTY_SLOT_SELECTION_COUNT = 8,
+    SCENA02_MANOR_ACTOR_HANDLERS_COUNT = 27,
+};
+
 /* D_801FE26C */
-extern u8                 g_PartySlotSelection[];
+extern u8                 g_PartySlotSelection[SCENA02_PARTY_SLOT_SELECTION_COUNT];
 /* D_801FE274 */
 extern ScenarioHandlers   g_Scenario02Handlers;
 /* D_801FE288 */
-extern Callback           g_SceneManorFrameHandlers[];
+extern Callback           g_SceneManorFrameHandlers[SCENA02_MANOR_FRAME_HANDLERS_COUNT];
 /* D_801FE304 */
-extern SceneActorCallback g_SceneManorActorHandlers[];
+extern SceneActorCallback g_SceneManorActorHandlers[SCENA02_MANOR_ACTOR_HANDLERS_COUNT];
 
 /* The party-in-range triggers of scenario_triggers.c: while g_GameCellType is 0, start Scene_ManorAreaPart2Begin when the party position (g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed) lies inside a window around g_Actors[actor_id]. Each macro is one window shape; the members differ only in the distances. */
 

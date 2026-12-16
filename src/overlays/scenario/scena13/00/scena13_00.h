@@ -4,30 +4,40 @@
 /* The scenario/scena13/00 overlay's local declarations. */
 
 #define FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
+#define SCENE_ACTOR_DISPATCH_COUNT     4
+#define SCENE_ACTOR_MODE_HANDLER_COUNT 5
+#define SCENE_ENTITY_DISPATCH_COUNT    3
+#define SCENE_FRAME_HANDLER_COUNT      3
+#define SCENE_STATE_HANDLER_COUNT      9
 #include "overlays/scenario/scenario.h"
 
-FAKE_ALIAS_DECL(u8 D_80144908[]);
-FAKE_ALIAS_DECL(u8 D_8014490B[]);
+enum {
+    SCENA13_SPIRIT_MODE_HANDLERS_COUNT = 4,
+    SCENA13_SPIRIT_SPAWN_COUNT         = 20,
+    SCENA13_CAMP_INTRO_SPAWNS_COUNT    = 32,
+    SCENA13_CAMP_NIGHT_SPAWNS_COUNT    = 32,
+};
+
+FAKE_ALIAS_DECL(u8 D_80144908[PARTY_SLOT_COUNT]);
+FAKE_ALIAS_DECL(u8 D_8014490B[PARTY_SLOT_COUNT]);
 /* D_801468E4 and D_80147B5C declared in sys/actor.h. */
 
 /* D_801FBEF0 */
-extern Callback g_SceneEntityDispatch[];
 
 /* D_801FBF10 */
-extern Callback g_SceneSpiritModeHandlers[];
+extern Callback g_SceneSpiritModeHandlers[SCENA13_SPIRIT_MODE_HANDLERS_COUNT];
 
 /* D_801FBF20 */
-extern u8                 g_SceneSpiritSpawn[];
-extern ScenarioHandlers   g_Scenario13Handlers;
+extern u8               g_SceneSpiritSpawn[SCENA13_SPIRIT_SPAWN_COUNT];
+extern ScenarioHandlers g_Scenario13Handlers;
 /* D_801FBF78 */
-extern u8                 g_SceneCampIntroSpawns[];
+extern u8               g_SceneCampIntroSpawns[SCENA13_CAMP_INTRO_SPAWNS_COUNT];
 /* D_801FBF98 */
-extern u8                 g_SceneCampNightSpawns[32];
+extern u8               g_SceneCampNightSpawns[SCENA13_CAMP_NIGHT_SPAWNS_COUNT];
 /* D_801FBFB8 */
-extern SceneActorCallback g_SceneActorDispatch[];
 /* Active spawned actor slot used across Scenario 13 cutscenes. */
 /* D_801FBFEC */
-extern u8                 g_SceneActorSlot;
+extern u8               g_SceneActorSlot;
 
 /* Reserve two actor slots and start the same pair of scripts on them; the second script sits 0x10 bytes after the first. */
 #define SCENE_START_SCRIPT_PAIR(script)                                 \

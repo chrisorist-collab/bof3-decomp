@@ -4,27 +4,38 @@
 /* The scenario/scena06/00 overlay's local declarations. Only this image
  * includes the file. */
 
+#define SCENE_ACTOR_DISPATCH_COUNT 14
+#define SCENE_STATE_HANDLER_COUNT  18
 #include "overlays/scenario/scenario.h"
 #include "engine/slus/slus.h"
 #include "platform/platform.h"
+
+enum {
+    SCENA06_JUMP_CALLBACKS_COUNT       = 3,
+    SCENA06_RHAPALA_MODES_COUNT        = 3,
+    SCENA06_RHAPALA_HOOKS_COUNT        = 4,
+    SCENA06_BEYD_STATS_COUNT           = 8,
+    SCENA06_PARTY_SLOT_SELECTION_COUNT = 8,
+    SCENA06_RHAPALA_CELLS_COUNT        = 20,
+};
 
 /* func_801FD29C */
 void Scene_InitBeydStats(void);
 
 /* D_801FE3BC */
-extern u8                    g_PartySlotSelection[];
+extern u8                    g_PartySlotSelection[SCENA06_PARTY_SLOT_SELECTION_COUNT];
 extern ScenarioHandlers      g_Scenario06Handlers;
 /* D_801FE3D8 */
-extern Callback              g_SceneRhapalaModes[];
+extern Callback              g_SceneRhapalaModes[SCENA06_RHAPALA_MODES_COUNT];
 /* D_801FE42C */
 /* D_801FE464 */
-extern u8                    g_SceneBeydStats[8];
+extern u8                    g_SceneBeydStats[SCENA06_BEYD_STATS_COUNT];
 /* D_801FE46C */
-extern ActorMovementCallback g_SceneJumpCallbacks[];
+extern ActorMovementCallback g_SceneJumpCallbacks[SCENA06_JUMP_CALLBACKS_COUNT];
 
 /* D_801FE478 */
-extern u8 g_SceneRhapalaCells[];
-extern s8 (*g_SceneRhapalaHooks[])(void);
+extern u8 g_SceneRhapalaCells[SCENA06_RHAPALA_CELLS_COUNT];
+extern s8 (*g_SceneRhapalaHooks[SCENA06_RHAPALA_HOOKS_COUNT])(void);
 /* D_801FE4E4 */
 /* D_801FE4EC */
 

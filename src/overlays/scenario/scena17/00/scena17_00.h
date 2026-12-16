@@ -3,26 +3,40 @@
 
 /* The scenario/scena17/00 overlay's local declarations. */
 
+#define SCENE_ACTOR_DISPATCH_COUNT 1
+#define SCENE_STATE_HANDLER_COUNT  13
 #include "overlays/scenario/scenario.h"
+
+enum {
+    SCENA17_FRAME_PAD_WORDS               = 2,
+    SCENA17_ENDING_CREDITS_STEPS_COUNT    = 3,
+    SCENA17_ENDING_START_HANDLERS_COUNT   = 3,
+    SCENA17_SAVE_MENU_STEP_HANDLERS_COUNT = 3,
+    SCENA17_ENDING_STAGE_HANDLERS_COUNT   = 4,
+    SCENA17_ENDING_FLYOVER_STEPS_COUNT    = 16,
+    SCENA17_ENDING_GLYPH_WIDTH_COUNT      = 64,
+    SCENA17_ENDING_ROLL_TEXT_BYTES        = 360,
+    SCENA17_CREDITS_TEXT_BYTES            = 2832,
+};
 
 FAKE_ALIAS_DECL(s8 D_80146873);
 /* D_801F973C */
-extern Callback g_SceneEndingStartHandlers[];
+extern Callback g_SceneEndingStartHandlers[SCENA17_ENDING_START_HANDLERS_COUNT];
 /* D_801F9748 */
-extern Callback g_SceneEndingStageHandlers[];
+extern Callback g_SceneEndingStageHandlers[SCENA17_ENDING_STAGE_HANDLERS_COUNT];
 /* D_801F9758 */
-extern Callback g_EndingFlyoverSteps[];
+extern Callback g_EndingFlyoverSteps[SCENA17_ENDING_FLYOVER_STEPS_COUNT];
 /* D_801F9798 */
-extern Callback g_EndingCreditsSteps[];
+extern Callback g_EndingCreditsSteps[SCENA17_ENDING_CREDITS_STEPS_COUNT];
 
 /* D_801F97D8 */
 /* D_801F9DBC */
-extern Callback g_SceneSaveMenuStepHandlers[];
+extern Callback g_SceneSaveMenuStepHandlers[SCENA17_SAVE_MENU_STEP_HANDLERS_COUNT];
 
 /* D_801F97DC */
-extern u8  g_EndingGlyphWidth[];
+extern u8  g_EndingGlyphWidth[SCENA17_ENDING_GLYPH_WIDTH_COUNT];
 /* D_801F981C */
-extern u8* g_EndingRollText[];
+extern u8* g_EndingRollText[SCENA17_ENDING_ROLL_TEXT_BYTES];
 /* D_801F9DD0 */
 extern u16 g_EndingRollLine;
 /* D_801F9DD4 */
@@ -110,7 +124,7 @@ s8                      Scene_Scenario17TestStepTrigger(s32 x, s32 y);
 s8                      Scene_Scenario17TestArriveTrigger(s32 x, s32 y);
 s32                     Scene_CheckNever(void);
 
-extern u8 g_CreditsText[];
+extern u8 g_CreditsText[SCENA17_CREDITS_TEXT_BYTES];
 
 /* D_801F9DC8 */
 extern Callback g_Scenario17RunHandlers[SCENARIO_17_RUN_HANDLER_COUNT];

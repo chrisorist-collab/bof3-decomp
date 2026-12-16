@@ -328,7 +328,7 @@ MATCH static void Scene_StepShatterSamples(void) {
 
 /* The scenario entity-handler table, indexed by byte 0x7A of the entity record. */
 /* D_801FCA84 */
-static SceneActorCallback s_SceneActorDispatch[1] = {
+static SceneActorCallback s_SceneActorDispatch[SCENA00_ACTOR_DISPATCH_COUNT] = {
     (SceneActorCallback)Scene_ActorIdleSlot0,
 };
 

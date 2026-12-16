@@ -12,7 +12,7 @@ u8 g_ScenePartSlotGlyphs[SCENE_PART_SLOT_COUNT][SCENE_PART_STOCK_MAX] ALIGNED(4)
     {0x08, 0x09, 0x0A}
 };
 /* D_801FE848 */
-Pos2 g_ScenePartGlyphPos[11] ALIGNED(4) = {
+Pos2 g_ScenePartGlyphPos[SCENA10_PART_GLYPH_POS_COUNT] ALIGNED(4) = {
     {102, 26},
     {31,  64},
     {103, 4 },
@@ -26,13 +26,14 @@ Pos2 g_ScenePartGlyphPos[11] ALIGNED(4) = {
     {0,   0 }
 };
 /* D_801FE874 */
-u8 g_ScenePartsTitle[12] ALIGNED(4) = {0x43, 0x68, 0x6F, 0x6F, 0x73, 0x65, 0xFF, 0x70, 0x61, 0x72, 0x74, 0x73};
+u8 g_ScenePartsTitle[SCENA10_PARTS_TITLE_COUNT] ALIGNED(4) = {0x43, 0x68, 0x6F, 0x6F, 0x73, 0x65,
+                                                              0xFF, 0x70, 0x61, 0x72, 0x74, 0x73};
 /* D_801FE880 */
-ScenarioHandlers g_Scenario10Handlers ALIGNED(4) = {
+ScenarioHandlers g_Scenario10Handlers ALIGNED(4)           = {
     Scene_RunFrame, Scene_DispatchActor, Scene_Scenario10TestStepTrigger, Scene_Scenario10TestArriveTrigger, NULL,
 };
 /* D_801FE894 */
-SceneTriggerRow g_ScenePartPickups[16] ALIGNED(4) = {
+SceneTriggerRow g_ScenePartPickups[SCENA10_PART_PICKUPS_COUNT] ALIGNED(4) = {
     {0,  0, 20, 19},
     {1,  6, 41, 54},
     {2,  1, 34, 34},

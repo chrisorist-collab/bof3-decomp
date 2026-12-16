@@ -1,9 +1,9 @@
 #include "scena18_00.h"
 
 /* D_801F6D78 */
-Callback           g_SceneStateHandlers[1] ALIGNED(4) = {(Callback)Scene_ModeIdle};
+Callback           g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4)  = {(Callback)Scene_ModeIdle};
 /* D_801F6D7C */
-SceneActorCallback g_SceneActorDispatch[1] ALIGNED(4) = {
+SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
     (SceneActorCallback)Scene_ActorIdleSlot0,
 };
 

@@ -3,8 +3,24 @@
 
 /* The scenario/scena15/00 overlay's local declarations. */
 
+#define SCENE_ACTOR_DISPATCH_COUNT     12
+#define SCENE_ACTOR_MODE_HANDLER_COUNT 4
+#define SCENE_ENTITY_DISPATCH_COUNT    5
+#define SCENE_FRAME_HANDLER_COUNT      3
+#define SCENE_STATE_HANDLER_COUNT      7
 #include "overlays/scenario/scenario.h"
 #include "platform/platform.h"
+
+enum {
+    SCENA15_MYRIA_DARKEN_HANDLERS_COUNT = 3,
+    SCENA15_GLOW_MODE_HANDLERS_COUNT    = 4,
+    SCENA15_PARTY_DARKEN_HANDLERS_COUNT = 4,
+    SCENA15_BAND_MODE_HANDLERS_COUNT    = 7,
+    SCENA15_CAMP_CHARACTER_IDS_COUNT    = 8,
+    SCENA15_MYRIA_PARTY_SPAWNS_COUNT    = 32,
+    SCENA15_MYRIA_ACTOR_SPAWNS_COUNT    = 52,
+    SCENA15_SAMPLE_ENCOUNTERS_COUNT     = 100,
+};
 
 bool Scene_SpawnActor(u8 type, s16 angle_x, s16 angle_y, s16 angle_z, u8 layer, s32 vx);
 /* func_801FDC6C */
@@ -24,11 +40,11 @@ s32  Scene_BandSpawn(s32 x, s32 y, s32 unk_06, s32 unk_07, u8 link);
 
 /* D_801FE57C */
 /* D_801FE5A0 */
-extern Callback g_GlowModeHandlers[];
+extern Callback g_GlowModeHandlers[SCENA15_GLOW_MODE_HANDLERS_COUNT];
 /* D_801FE5B0 */
-extern Callback g_PartyDarkenHandlers[];
+extern Callback g_PartyDarkenHandlers[SCENA15_PARTY_DARKEN_HANDLERS_COUNT];
 /* D_801FE5C0 */
-extern Callback g_MyriaDarkenHandlers[];
+extern Callback g_MyriaDarkenHandlers[SCENA15_MYRIA_DARKEN_HANDLERS_COUNT];
 
 /* One textured cell of the scene's sprite sheet. */
 typedef struct Scena15SpriteCell {
@@ -54,18 +70,18 @@ FAKE_ALIAS_DECL(u8 g_AreaScrollMode);
 FAKE_ALIAS_DECL(s16 D_801492DA);
 FAKE_ALIAS_DECL(s16 D_801492DC);
 /* D_801FE5CC */
-extern Callback g_BandModeHandlers[];
+extern Callback g_BandModeHandlers[SCENA15_BAND_MODE_HANDLERS_COUNT];
 /* D_801FE608 */
-extern u8       g_SampleEncounters[];
+extern u8       g_SampleEncounters[SCENA15_SAMPLE_ENCOUNTERS_COUNT];
 /* D_801FE694 */
-extern u8       g_MyriaActorSpawns[];
+extern u8       g_MyriaActorSpawns[SCENA15_MYRIA_ACTOR_SPAWNS_COUNT];
 
 /* D_801FE6C8 */
-extern u8      g_MyriaPartySpawns[32];
+extern u8      g_MyriaPartySpawns[SCENA15_MYRIA_PARTY_SPAWNS_COUNT];
 /* D_801FE6E8 */
-extern s8      g_SceneShakeOffsets[4];
+extern s8      g_SceneShakeOffsets[SCENE_SHAKE_OFFSET_COUNT];
 /* D_801FE71C */
-extern u8      g_CampCharacterIds[];
+extern u8      g_CampCharacterIds[SCENA15_CAMP_CHARACTER_IDS_COUNT];
 /* The scene band's velocity. */
 /* D_801FE738 */
 extern Vec3S32 g_SceneBandVelocity;

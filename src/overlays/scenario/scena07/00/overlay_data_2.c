@@ -1,13 +1,14 @@
 #include "scena07_00.h"
 
 /* D_801FDE1C */
-Callback g_SceneStateHandlers[9] ALIGNED(4) = {(Callback)Scene_ModeIdle,         (Callback)Scene_RunDolphinIntro,
-                                               (Callback)Scene_RunDolphinBattle, (Callback)Scene_FairyVillageDolphinRun,
-                                               (Callback)Scene_RunGisshanBattle, (Callback)Scene_RunUrkanCamp,
-                                               (Callback)Scene_RunAngelTower,    (Callback)Scene_RunLoanedGear,
-                                               (Callback)Scene_WaitTidalNotice};
+Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4) = {
+    (Callback)Scene_ModeIdle,         (Callback)Scene_RunDolphinIntro,
+    (Callback)Scene_RunDolphinBattle, (Callback)Scene_FairyVillageDolphinRun,
+    (Callback)Scene_RunGisshanBattle, (Callback)Scene_RunUrkanCamp,
+    (Callback)Scene_RunAngelTower,    (Callback)Scene_RunLoanedGear,
+    (Callback)Scene_WaitTidalNotice};
 /* D_801FDE40 */
-SceneTimerSpawn g_SceneVolcanoSpawns[12] ALIGNED(4) = {
+SceneTimerSpawn g_SceneVolcanoSpawns[SCENA07_VOLCANO_SPAWNS_COUNT] ALIGNED(4) = {
     {89, 21, 32 },
     {88, 22, 48 },
     {87, 24, 80 },
@@ -22,9 +23,9 @@ SceneTimerSpawn g_SceneVolcanoSpawns[12] ALIGNED(4) = {
     {83, 28, 224}
 };
 /* D_801FDE88 */
-u8 g_SceneTowerShakeY[4] ALIGNED(4)     = {0x00, 0x01, 0x00, 0xFF};
+u8 g_SceneTowerShakeY[SCENA07_TOWER_SHAKE_Y_COUNT] ALIGNED(4)    = {0x00, 0x01, 0x00, 0xFF};
 /* D_801FDE8C */
-u8 g_SceneRubbleRecords[240] ALIGNED(4) = {
+u8 g_SceneRubbleRecords[SCENA07_RUBBLE_RECORDS_COUNT] ALIGNED(4) = {
     0x00, 0x00, 0x2C, 0x00, 0x03, 0x03, 0x00, 0x22, 0x00, 0x3E, 0x04, 0x02, 0x00, 0x08, 0xFF, 0xFF, 0x06, 0x00, 0x00,
     0x2C, 0x00, 0x03, 0x03, 0x00, 0x28, 0x00, 0x40, 0x04, 0x02, 0x00, 0x08, 0xFF, 0xFF, 0x06, 0x00, 0x00, 0x2C, 0x00,
     0x03, 0x03, 0x00, 0x26, 0x00, 0x45, 0x04, 0x02, 0x00, 0x08, 0xFF, 0xFF, 0x06, 0x00, 0x00, 0x2C, 0x00, 0x03, 0x03,
@@ -39,18 +40,19 @@ u8 g_SceneRubbleRecords[240] ALIGNED(4) = {
     0x03, 0x00, 0x1C, 0x00, 0x3F, 0x04, 0x02, 0x00, 0x08, 0xFF, 0xFF, 0x06, 0x00, 0x00, 0x2C, 0x00, 0x03, 0x03, 0x00,
     0x2A, 0x00, 0x42, 0x04, 0x02, 0x00, 0x08, 0xFF, 0xFF, 0x06, 0x00, 0x00};
 /* D_801FDF7C */
-u8                 g_SceneRubbleDelays[16] ALIGNED(4)    = {0x00, 0x00, 0x00, 0x10, 0x10, 0x10, 0x20, 0x20,
-                                                            0x30, 0x30, 0x40, 0x40, 0x50, 0x50, 0x00, 0x00};
+u8 g_SceneRubbleDelays[SCENA07_RUBBLE_DELAYS_COUNT] ALIGNED(4) = {0x00, 0x00, 0x00, 0x10, 0x10, 0x10, 0x20, 0x20,
+                                                                  0x30, 0x30, 0x40, 0x40, 0x50, 0x50, 0x00, 0x00};
 /* D_801FDF8C */
-SceneActorCallback g_SceneActorDispatch[5] ALIGNED(4)    = {(SceneActorCallback)(void (*)(void))Scene_TriggerUrkanTalk,
-                                                            (SceneActorCallback)(void (*)(void))Scene_GrantGuildLetter,
-                                                            (SceneActorCallback)(void (*)(void))Scene_TriggerTowerDoor,
-                                                            (SceneActorCallback)(void (*)(void))Scene_BeginLoanWeapon,
-                                                            (SceneActorCallback)(void (*)(void))Scene_BeginLoanArmor};
+SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
+    (SceneActorCallback)(void (*)(void))Scene_TriggerUrkanTalk,
+    (SceneActorCallback)(void (*)(void))Scene_GrantGuildLetter,
+    (SceneActorCallback)(void (*)(void))Scene_TriggerTowerDoor,
+    (SceneActorCallback)(void (*)(void))Scene_BeginLoanWeapon,
+    (SceneActorCallback)(void (*)(void))Scene_BeginLoanArmor};
 /* D_801FDFA0 */
-u8                 g_ScenePositions[8] ALIGNED(4)        = {0x55, 0x25, 0x3D, 0x01, 0x02, 0x00, 0x00, 0x00};
+u8       g_ScenePositions[SCENA07_POSITIONS_COUNT] ALIGNED(4) = {0x55, 0x25, 0x3D, 0x01, 0x02, 0x00, 0x00, 0x00};
 /* D_801FDFA8 */
-Callback           g_ScenePositionDispatch[1] ALIGNED(4) = {
+Callback g_ScenePositionDispatch[SCENA07_POSITION_DISPATCH_COUNT] ALIGNED(4) = {
     (Callback)Scene_BeginAngelTower,
 };
 

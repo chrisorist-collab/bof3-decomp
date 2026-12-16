@@ -129,8 +129,8 @@ MATCH void Scene_Scenario15FanFade(void) {
 
 /* func_801D1220 */
 MATCH static void Scene_Scenario15FanDrawPanels(s32 value) {
-    s32      front[3];
-    s32      back[3];
+    s32      front[VEC3_AXIS_COUNT];
+    s32      back[VEC3_AXIS_COUNT];
     POLY_F4* prim;
     POLY_F4* saved_value;
     s32      tpage;
@@ -172,8 +172,8 @@ MATCH static void Scene_Scenario15FanDrawPanels(s32 value) {
 /* func_801D1370 */
 MATCH static void Scene_Scenario15FanDrawBeam(s32* first, s32* second, s16 width) {
     LINE_F2* line;
-    u16      size[2];
-    u16      scale[2];
+    u16      size[VEC2_AXIS_COUNT];
+    u16      scale[VEC2_AXIS_COUNT];
     MATRIX   camera;
     s32      angle;
     u16      angle1;

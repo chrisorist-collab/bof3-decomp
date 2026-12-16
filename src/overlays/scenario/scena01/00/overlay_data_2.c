@@ -1,7 +1,7 @@
 #include "scena01_00.h"
 
 /* D_801FE2A8 */
-Callback g_SceneStateHandlers[24] ALIGNED(4) = {
+Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_ModeIdle,          (Callback)Scene_RunWoodsArrival,  (Callback)Scene_RunWakingCabin,
     (Callback)Scene_RunYraallAmbush,   (Callback)Scene_ModeIdleSlot4,    (Callback)Scene_BunyanPlateRun,
     (Callback)Scene_RunBunyanRaid,     (Callback)Scene_ModeIdleSlot7,    (Callback)Scene_RooftopConfrontationRun,
@@ -11,7 +11,7 @@ Callback g_SceneStateHandlers[24] ALIGNED(4) = {
     (Callback)Scene_RunCubsScene,      (Callback)Scene_ModeIdleSlot19,   (Callback)Scene_ShowHouseWarning,
     (Callback)Scene_ShowBunyanWarning, (Callback)Scene_ShowWoodsWarning, (Callback)Scene_RunCabinRest};
 /* D_801FE308 */
-SceneActorCallback g_SceneWoodsActorHandlers[18] ALIGNED(4) = {
+SceneActorCallback g_SceneWoodsActorHandlers[SCENA01_WOODS_ACTOR_HANDLERS_COUNT] ALIGNED(4) = {
     (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot0,
     (SceneActorCallback)(void (*)(void))Scene_BeginCubsScene,
     (SceneActorCallback)(void (*)(void))Scene_BeginCabinRest,
@@ -31,8 +31,9 @@ SceneActorCallback g_SceneWoodsActorHandlers[18] ALIGNED(4) = {
     (SceneActorCallback)(void (*)(void))Scene_BeginShopRest,
     (SceneActorCallback)(void (*)(void))Scene_DepartToFarm};
 /* D_801FE350 */
-u8 g_SceneWoodsCellTriggers[12] ALIGNED(4) = {0x08, 0x32, 0x16, 0x07, 0x02, 0x08, 0x32, 0x16, 0x07, 0x02, 0x00, 0x00};
-s8 (*g_SceneWoodsCellHandlers[2])(void) ALIGNED(4) = {
+u8 g_SceneWoodsCellTriggers[SCENA01_WOODS_CELL_TRIGGERS_COUNT] ALIGNED(4) = {0x08, 0x32, 0x16, 0x07, 0x02, 0x08,
+                                                                             0x32, 0x16, 0x07, 0x02, 0x00, 0x00};
+s8 (*g_SceneWoodsCellHandlers[SCENA01_WOODS_CELL_HANDLERS_COUNT])(void) ALIGNED(4) = {
     (s8 (*)(void))(void (*)(void))(void (*)(void))Scene_BunyanPlateBegin,
     (s8 (*)(void))(void (*)(void))(void (*)(void))Scene_BunyanPlateBegin,
 };

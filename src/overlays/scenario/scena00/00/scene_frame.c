@@ -48,54 +48,54 @@ static void Scene_EnterMineWorker(void);
 static void Scene_EnterMineWhelp(void);
 
 /* D_801FC980 */
-Callback g_SceneActorModeHandlers[2] = {
+Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] = {
     Scene_InitHoistCable,
     Scene_DrawHoistCable,
 };
 /* D_801FC988 */
-Callback g_SceneActorStepHandlers[5] = {
+Callback g_SceneActorStepHandlers[SCENE_ACTOR_STEP_HANDLER_COUNT] = {
     Scene_ChapterFadeStart, Scene_ChapterFadeIn, Scene_ChapterFadeHold, Scene_ChapterFadeHold, Scene_ChapterFadeOut,
 };
 /* D_801FC99C */
-Callback g_SceneFuseStepHandlers[4] = {
+Callback g_SceneFuseStepHandlers[SCENA00_FUSE_STEP_HANDLERS_COUNT] = {
     Scene_InitFuseLine,
     Scene_TraceGreyLineDraw,
     Scene_TraceLinesDraw,
     Scene_ClearActor,
 };
 /* D_801FC9AC */
-Callback g_SceneBladesStepHandlers[10] = {
+Callback g_SceneBladesStepHandlers[SCENA00_BLADES_STEP_HANDLERS_COUNT] = {
     Scene_InitCrystalBlades, Scene_ExpandFirstRay, Scene_ExpandSecondRay,  Scene_ExpandThirdRay,  Scene_ExpandFourthRay,
     Scene_ExpandFifthRay,    Scene_ExpandSixthRay, Scene_ExpandSeventhRay, Scene_ExpandEighthRay, Scene_BladesSpin,
 };
 /* D_801FC9D4 */
-Callback g_SceneSteamModeHandlers[5] = {
+Callback g_SceneSteamModeHandlers[SCENA00_STEAM_MODE_HANDLERS_COUNT] = {
     Scene_InitSteamPuff, Scene_DriftSteamLeft, Scene_RiseSteamPuff, Scene_PlaceWorldSteam, Scene_RiseWorldSteam,
 };
-s8               g_SceneSteamOffset[4]  = {0x0C, (s8)0xC8, 0, 0};
+s8               g_SceneSteamOffset[SCENA00_STEAM_OFFSET_COUNT]  = {0x0C, (s8)0xC8, 0, 0};
 /* D_801FC9EC */
-s8               g_SceneSteamDriftY[16] = {-2, -1, -1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1};
+s8               g_SceneSteamDriftY[SCENA00_STEAM_DRIFT_Y_COUNT] = {-2, -1, -1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1};
 /* D_801FC9FC */
-ScenarioHandlers g_Scenario00Handlers   = {
+ScenarioHandlers g_Scenario00Handlers                            = {
     Scene_RunFrame, Scene_DispatchActor, Scene_TestStepTrigger, Scene_SkipMineTrigger, NULL,
 };
 /* D_801FCA10 */
-Callback g_SceneFrameHandlers[3] = {
+Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {
     Scene_ModeStart,
     Scene_ModeEnterArea,
     Scene_ModeRun,
 };
 /* D_801FCA1C */
-Callback g_SceneStateHandlers[12] = {
+Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {
     Scene_ModeIdle,          Scene_ModeIdleSlot1,     Scene_RunMinePrologue, Scene_RunTitleRailcar,
     Scene_RunMineBlast,      Scene_RunWhelpAwakening, Scene_RunWhelpEscape,  Scene_RunWhelpCapture,
     Scene_BeginMineBreakout, Scene_EnterCageDock,     Scene_RattleTrainCage, Scene_RunCageEscape,
 };
 /* D_801FCA4C */
-u8              g_SceneQuakeOffsets[16]                   = {0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00,
+u8 g_SceneQuakeOffsets[SCENA00_QUAKE_OFFSETS_COUNT]       = {0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00,
                                                              0xFF, 0x00, 0x01, 0x00, 0xFF, 0x00, 0x01, 0x00};
 /* D_801FCA5C */
-u8              g_SceneWhelpRoomSteps[8]                  = {0x0A, 0x32, 0x14, 0x32, 0x1E, 0x00, 0x00, 0x00};
+u8 g_SceneWhelpRoomSteps[SCENA00_WHELP_ROOM_STEPS_COUNT]  = {0x0A, 0x32, 0x14, 0x32, 0x1E, 0x00, 0x00, 0x00};
 SceneCagePadDir g_SceneCagePadPairs[SCENE_CAGE_PAD_COUNT] = {
     {0x00, 0x00},
     {0x01, 0x00},
@@ -141,7 +141,7 @@ MATCH static void Scene_DrawHoistCable(void) {
     Actor*       adopted;
     u8*          prim;
     POLY_FT4*    poly;
-    s32          origin[3];
+    s32          origin[VEC3_AXIS_COUNT];
     SVECTOR      projection;
     s32          depth;
     s32          flag;
@@ -688,7 +688,7 @@ MATCH static void Scene_BladesSpin(void) {
 /* func_801F8360 */
 MATCH static void Scene_BladesDraw(void) {
     MATRIX       matrix;
-    SVECTOR      v[6];
+    SVECTOR      v[SCENA00_HEX_VERTEX_COUNT];
     s32          depth;
     s32          flag;
     s32          angle;
@@ -757,7 +757,7 @@ ASSERT_OFFSET(SceneRotation, angle, 0x00);
 /* func_801F85A8 */
 MATCH static void Scene_DrawTriangle(s32 size, s32 angle_x, s32 angle_y, s32 angle_z) {
     MATRIX        matrix;
-    SVECTOR       v[3];
+    SVECTOR       v[SCENA00_TRI_VERTEX_COUNT];
     SceneRotation saved;
     s32           depth;
     s32           flag;
@@ -886,7 +886,7 @@ MATCH static void Scene_RiseSteamPuff(void) {
 
 /* func_801F89F0 */
 MATCH static void Scene_PlaceWorldSteam(void) {
-    s32          deltas[3];
+    s32          deltas[VEC3_AXIS_COUNT];
     SceneEffect* update_work;
     SceneEffect* setup_work;
 
@@ -912,7 +912,7 @@ MATCH static void Scene_RiseWorldSteam(void) {
     SceneEffect* tail;
     SceneEffect* current;
     s8           shade;
-    s32          point[3];
+    s32          point[VEC3_AXIS_COUNT];
 
     screen = (DVECTOR*)g_ScratchPad.screen;
     work   = SELF(SceneEffect);
@@ -977,7 +977,7 @@ MATCH static void Scene_DrawTetherCable(void) {
     Actor*       second;
     u8*          prim;
     POLY_FT4*    poly;
-    s32          origin[3];
+    s32          origin[VEC3_AXIS_COUNT];
     SVECTOR      projection;
     s32          depth;
     s32          flag;

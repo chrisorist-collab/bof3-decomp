@@ -4,24 +4,37 @@
 /* The scenario/scena01/00 overlay's local declarations. Only this image
  * includes the file. */
 
+#define SCENE_FRAME_HANDLER_COUNT 3
+#define SCENE_STATE_HANDLER_COUNT 24
 #include "overlays/scenario/scenario.h"
 
-FAKE_ALIAS_DECL(u8 D_80144E90[]);
-FAKE_ALIAS_DECL(u8 D_80145004[]);
+enum {
+    SCENA01_WOODS_CELL_HANDLERS_COUNT  = 2,
+    SCENA01_MODE_TASKS_COUNT           = 5,
+    SCENA01_PARTY_SEED_IDS_COUNT       = 8,
+    SCENA01_WOODS_CELL_TRIGGERS_COUNT  = 12,
+    SCENA01_CHEST_ALIAS_BYTES          = 16,
+    SCENA01_FLAG_ALIAS_BYTES           = 16,
+    SCENA01_WOODS_ACTOR_HANDLERS_COUNT = 18,
+    SCENA01_CAMERA_WORK_BYTES          = 48,
+};
+
+FAKE_ALIAS_DECL(u8 D_80144E90[SCENA01_FLAG_ALIAS_BYTES]);
+FAKE_ALIAS_DECL(u8 D_80145004[SCENA01_CHEST_ALIAS_BYTES]);
 
 FAKE_ALIAS_DECL(u8 D_80146871);
 
 /* g_SceneModeTasks */
 /* D_801FE26C */
-extern Callback           g_SceneModeTasks[];
+extern Callback           g_SceneModeTasks[SCENA01_MODE_TASKS_COUNT];
 /* D_801FE280 */
-extern u8                 g_ScenePartySeedIds[];
+extern u8                 g_ScenePartySeedIds[SCENA01_PARTY_SEED_IDS_COUNT];
 /* D_801FE308 */
-extern SceneActorCallback g_SceneWoodsActorHandlers[];
+extern SceneActorCallback g_SceneWoodsActorHandlers[SCENA01_WOODS_ACTOR_HANDLERS_COUNT];
 
 /* D_801FE350 */
-extern u8 g_SceneWoodsCellTriggers[];
-extern s8 (*g_SceneWoodsCellHandlers[])(void);
+extern u8 g_SceneWoodsCellTriggers[SCENA01_WOODS_CELL_TRIGGERS_COUNT];
+extern s8 (*g_SceneWoodsCellHandlers[SCENA01_WOODS_CELL_HANDLERS_COUNT])(void);
 
 /* func_801F7AE4 */
 void Area_AddSpark(void);

@@ -3,8 +3,13 @@
 
 /* The scenario/sce15ef0/00 overlay's local declarations. */
 
+#define SCENE_ENTITY_DISPATCH_COUNT 8
 #include "overlays/scenario/scenario.h"
 #include "platform/platform.h"
+
+enum {
+    SCE15EF0_GAP_BYTES = 16,
+};
 
 /* D_801D1F88 */
 

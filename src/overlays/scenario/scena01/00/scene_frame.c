@@ -121,9 +121,9 @@ MATCH static void Scene_DrawDragonBeam(s32 shade_arg) {
     DVECTOR  last_outer;
     DVECTOR  inner;
     DVECTOR  outer;
-    s32      point[3];
+    s32      point[VEC3_AXIS_COUNT];
     MATRIX   matrix;
-    u8       camera[48];
+    u8       camera[SCENA01_CAMERA_WORK_BYTES];
     POLY_G4* prim;
     s32      angle;
     u32      shade;
@@ -836,4 +836,5 @@ MATCH void Scene_ModeIdleSlot4(void) {
 }
 
 /* D_801FE29C */
-Callback g_SceneFrameHandlers[3] = {Scene_EnterCedarWoods, Scene_EnterCedarRegion, Scene_ModeRun};
+Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_EnterCedarWoods, Scene_EnterCedarRegion,
+                                                            Scene_ModeRun};

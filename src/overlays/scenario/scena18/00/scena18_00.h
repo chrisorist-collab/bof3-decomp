@@ -4,10 +4,12 @@
 /* The scenario/scena18/00 overlay's local declarations. Only this image
  * includes the file. */
 
+#define SCENE_ACTOR_DISPATCH_COUNT 1
+#define SCENE_FRAME_HANDLER_COUNT  3
+#define SCENE_STATE_HANDLER_COUNT  1
 #include "overlays/scenario/scenario.h"
 
 /* D_801F6D6C */
-extern Callback g_SceneFrameHandlers[];
 
 /* D_801F6D7C */
 

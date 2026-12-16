@@ -4,19 +4,39 @@
 /* The scenario/scena08/00 overlay's local declarations. Only this image
  * includes the file. */
 
+#define SCENE_ACTOR_DISPATCH_COUNT     3
+#define SCENE_ACTOR_MODE_HANDLER_COUNT 12
+#define SCENE_ACTOR_STEP_HANDLER_COUNT 3
+#define SCENE_ENTITY_DISPATCH_COUNT    3
+#define SCENE_FRAME_HANDLER_COUNT      3
+#define SCENE_STATE_HANDLER_COUNT      12
 #include "overlays/scenario/scenario.h"
 #include "shared/AreaSprite.h"
+
+enum {
+    SCENA08_BILLBOARD_MODES_COUNT   = 2,
+    SCENA08_REUNION_ORDER_COUNT     = 2,
+    SCENA08_VIGNETTE_MODES_COUNT    = 2,
+    SCENA08_ADULT_SPARK_STEPS_COUNT = 3,
+    SCENA08_SLASH_LINE_MODES_COUNT  = 6,
+    SCENA08_SWEEP_TRAIL_STEPS_COUNT = 6,
+    SCENA08_SHADOW_LEAP_MODES_COUNT = 10,
+    SCENA08_CAMERA_WORK_BYTES       = 0x20,
+    SCENA08_REUNION_RECORDS_COUNT   = 32,
+    SCENA08_WORK_SCRATCH_BYTES      = 0x20,
+    SCENA08_RIPPLE_WAVES_COUNT      = 64,
+};
 
 #define SCRATCH_ROW_STRIDE 0x28
 #define SCRATCH_ROW_OFFSET 0x00
 
 /* D_800E4C1E declared in area/area.h. */
-FAKE_ALIAS_DECL(u8 D_80144EC8[]);
+
 /* D_801FE894 */
 /* D_801FE8D0 */
-extern Callback g_SceneBillboardModes[];
+extern Callback g_SceneBillboardModes[SCENA08_BILLBOARD_MODES_COUNT];
 /* D_801FE8E4 */
-extern Callback g_SceneSweepTrailSteps[];
+extern Callback g_SceneSweepTrailSteps[SCENA08_SWEEP_TRAIL_STEPS_COUNT];
 
 /* A billboard row of the sprite work table: the world point it stands on, its shade and its size word. */
 typedef struct Scena08Billboard {
@@ -40,20 +60,20 @@ ASSERT_SIZE(Scena08Billboard, 0x28);
 /* The panel trail work record: the same 32-point record scena07 keeps after its sparks. */
 #define SCENA08_TRAIL       MEM_PTR(Trail, AREA_WORK + SCENA08_SPARK_COUNT * sizeof(FallingSpark))
 
-extern void (*g_SceneAdultSparkSteps[])(FallingSpark* spark);
+extern void (*g_SceneAdultSparkSteps[SCENA08_ADULT_SPARK_STEPS_COUNT])(FallingSpark* spark);
 
 /* D_801FE908 */
-extern Callback g_SceneVignetteModes[];
+extern Callback g_SceneVignetteModes[SCENA08_VIGNETTE_MODES_COUNT];
 /* D_801FE910 */
-extern Callback g_SceneShadowLeapModes[];
+extern Callback g_SceneShadowLeapModes[SCENA08_SHADOW_LEAP_MODES_COUNT];
 
 /* D_801FE938 */
-extern Callback g_SceneSlashLineModes[];
+extern Callback g_SceneSlashLineModes[SCENA08_SLASH_LINE_MODES_COUNT];
 /* D_801FE9A0 */
-extern u8       g_SceneReunionRecords[];
+extern u8       g_SceneReunionRecords[SCENA08_REUNION_RECORDS_COUNT];
 /* D_801FE9C0 */
 /* D_801FE9EC */
-extern u16      g_SceneRippleWaves[];
+extern u16      g_SceneRippleWaves[SCENA08_RIPPLE_WAVES_COUNT];
 /* D_801FEA6C */
 extern u8       g_SceneActiveCamSlot;
 /* D_801FEA70: kept as separate globals; folding hoists a shared base under GCC 2.7.2. */
@@ -64,7 +84,7 @@ extern s32      g_SceneSavedPosX;
 extern s32      g_SceneSavedPosY;
 /* The party battle order the transition restores when it ends. */
 /* D_801FEA7C */
-extern u8       g_SceneReunionOrder[2];
+extern u8       g_SceneReunionOrder[SCENA08_REUNION_ORDER_COUNT];
 
 /* func_801F8D98 */
 void Area_TrailUpdate(Trail* trail);

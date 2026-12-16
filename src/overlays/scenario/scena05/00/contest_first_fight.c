@@ -1264,4 +1264,4 @@ MATCH void Scene_ContestFirstFightRun(void) {
 }
 
 /* The 4-byte zero the retail row places after the jump tables. */
-const u8 D_801F6F10[4] = {0, 0, 0, 0};
+const u8 D_801F6F10[SCENE_RODATA_FILL_BYTES] = {0, 0, 0, 0};

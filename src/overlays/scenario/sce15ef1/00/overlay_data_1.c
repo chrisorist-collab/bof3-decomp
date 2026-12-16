@@ -1,7 +1,7 @@
 #include "sce15ef1_00.h"
 
 /* D_801D3918 */
-Callback g_SceneEntityDispatch[9] ALIGNED(4) = {
+Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] ALIGNED(4) = {
     (Callback)Scene_Scenario15OrbStart, (Callback)Scene_Scenario15OrbGrow,    (Callback)Scene_Scenario15OrbHold,
     (Callback)Scene_Scenario15OrbRise,  (Callback)Scene_Scenario15OrbSparkle, (Callback)Scene_Scenario15OrbLaunch,
     (Callback)Scene_Scenario15OrbFly,   (Callback)Scene_Scenario15OrbFlyWait, (Callback)Scene_Scenario15OrbFade};

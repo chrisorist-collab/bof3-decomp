@@ -1,25 +1,27 @@
 #include "scena12_00.h"
 
 /* D_801FD1EC */
-SceneActorCallback g_SceneActorDispatch[15] ALIGNED(4) = {(SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot0,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot1,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot2,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot3,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot4,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot5,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginShipEvent,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot7,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot8,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginShipBoarding,
-                                                          (SceneActorCallback)(void (*)(void))Scene_CheckBoostCount,
-                                                          (SceneActorCallback)(void (*)(void))Scene_ShowBoostCounter,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginCabinRest,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginCabinTalk,
-                                                          (SceneActorCallback)(void (*)(void))Scene_BeginShipTalk};
+SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
+    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot0,
+    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot1,
+    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot2,
+    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot3,
+    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot4,
+    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot5,
+    (SceneActorCallback)(void (*)(void))Scene_BeginShipEvent,
+    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot7,
+    (SceneActorCallback)(void (*)(void))Scene_ActorIdleSlot8,
+    (SceneActorCallback)(void (*)(void))Scene_BeginShipBoarding,
+    (SceneActorCallback)(void (*)(void))Scene_CheckBoostCount,
+    (SceneActorCallback)(void (*)(void))Scene_ShowBoostCounter,
+    (SceneActorCallback)(void (*)(void))Scene_BeginCabinRest,
+    (SceneActorCallback)(void (*)(void))Scene_BeginCabinTalk,
+    (SceneActorCallback)(void (*)(void))Scene_BeginShipTalk};
 /* D_801FD228 */
-u8                 g_SceneTriggerCells[20] ALIGNED(4)  = {0x88, 0x09, 0x59, 0x87, 0x02, 0x88, 0x09, 0x5A, 0x87, 0x02,
-                                                          0x88, 0x09, 0x5B, 0x87, 0x02, 0xBC, 0x0F, 0x3B, 0x01, 0x02};
-s8 (*g_SceneTriggerHandlers[4])(void) ALIGNED(4)       = {
+u8 g_SceneTriggerCells[SCENA12_TRIGGER_CELLS_COUNT] ALIGNED(4) = {0x88, 0x09, 0x59, 0x87, 0x02, 0x88, 0x09,
+                                                                  0x5A, 0x87, 0x02, 0x88, 0x09, 0x5B, 0x87,
+                                                                  0x02, 0xBC, 0x0F, 0x3B, 0x01, 0x02};
+s8 (*g_SceneTriggerHandlers[SCENA12_TRIGGER_HANDLERS_COUNT])(void) ALIGNED(4) = {
     (s8 (*)(void))(void (*)(void))Scene_CheckBoostConsole,
     (s8 (*)(void))(void (*)(void))Scene_CheckBoostConsole,
     (s8 (*)(void))(void (*)(void))Scene_CheckBoostConsole,

@@ -350,7 +350,7 @@ MATCH void Scene_ModeRun(void) {
 /* func_801F81F8 */
 MATCH void Scene_EpilogueBegin(void) {
     /* FAKE: the two words size the frame like retail. */
-    s32 unused[2];
+    s32 unused[SCENA17_FRAME_PAD_WORDS];
     s8* step;
 
     g_AreaScrollTargetX = TO_COORD(37) + COORD_HALF;

@@ -217,7 +217,7 @@ MATCH static void Scene_SeedLaserRays(void) {
 /* func_801F75BC */
 MATCH static void Scene_BoxDrawLines(u8 weight, u8 shade) {
     LINE_G2* line;
-    s32      point[3];
+    s32      point[VEC3_AXIS_COUNT];
     u8       i;
     u32      off;
     u32      flicker;
@@ -433,7 +433,7 @@ MATCH static void Scene_ParticleDraw(SceneParticle* particle) {
 
 /* func_801F7EC0 */
 MATCH static void Scene_ParticlesDrawAll() {
-    u8             camera[32];
+    u8             camera[SCENA04_CAMERA_WORK_BYTES];
     SceneParticle* particle;
     u8             i;
     s32            height;
@@ -972,19 +972,22 @@ MATCH void Scene_RunTowerVisit(void) {
 }
 
 /* D_801FA180 */
-Callback g_SceneEntityDispatch[6] = {Scene_InitLaserBox, Scene_ExpandLaserBox, Scene_HoldLaserBox,
-                                     Scene_FadeLaserBox, Scene_LingerLaserBox, Scene_ClearActor};
+Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] = {Scene_InitLaserBox,   Scene_ExpandLaserBox,
+                                                               Scene_HoldLaserBox,   Scene_FadeLaserBox,
+                                                               Scene_LingerLaserBox, Scene_ClearActor};
 
 /* D_801FA198 */
-Callback g_SceneActorModeHandlers[3] = {Scene_InitPlumePath, Scene_PathSpawnParticles, Scene_ClearPlumePath};
+Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] = {Scene_InitPlumePath, Scene_PathSpawnParticles,
+                                                                     Scene_ClearPlumePath};
 
 /* D_801FA1A4 */
-s32 g_ScenePlumeOffsetsX[8] = {65536, -65536, 0, 0, 65536, -65536, 65536, -65536};
+s32 g_ScenePlumeOffsetsX[SCENA04_PLUME_OFFSETS_X_COUNT] = {65536, -65536, 0, 0, 65536, -65536, 65536, -65536};
 /* D_801FA1C4 */
-s32 g_ScenePlumeOffsetsY[8] = {0, 0, 65536, -65536, 65536, 65536, -65536, -65536};
+s32 g_ScenePlumeOffsetsY[SCENA04_PLUME_OFFSETS_Y_COUNT] = {0, 0, 65536, -65536, 65536, 65536, -65536, -65536};
 
 /* D_801FA1E4 */
-Callback g_SceneSmokeHandlers[3] = {Scene_InitRocketSmoke, Scene_EmitRocketSmoke, Scene_BurstRocketSmoke};
+Callback g_SceneSmokeHandlers[SCENA04_SMOKE_HANDLERS_COUNT] = {Scene_InitRocketSmoke, Scene_EmitRocketSmoke,
+                                                               Scene_BurstRocketSmoke};
 
 /* D_801FA1F0 */
 ScenarioHandlers g_Scenario04Handlers = {
@@ -992,12 +995,13 @@ ScenarioHandlers g_Scenario04Handlers = {
 };
 
 /* D_801FA204 */
-Callback g_SceneFrameHandlers[3] = {Scene_InitTowerChapter, Scene_MomoTowerHandOver, Scene_ModeRun};
+Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_InitTowerChapter, Scene_MomoTowerHandOver,
+                                                            Scene_ModeRun};
 
 /* D_801FA210 */
-Callback g_SceneStateHandlers[3] = {Scene_ModeIdle, Scene_RunTowerVisit, Scene_RunRocketLaunch};
+Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {Scene_ModeIdle, Scene_RunTowerVisit, Scene_RunRocketLaunch};
 
 /* D_801FA21C */
-s8 g_SceneBlastTremors[4]  = {0, 1, 0, -1};
+s8 g_SceneBlastTremors[SCENA04_BLAST_TREMORS_COUNT]   = {0, 1, 0, -1};
 /* D_801FA220 */
-s8 g_SceneRocketTremors[4] = {0, 1, 0, -1};
+s8 g_SceneRocketTremors[SCENA04_ROCKET_TREMORS_COUNT] = {0, 1, 0, -1};

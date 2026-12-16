@@ -89,7 +89,7 @@ MATCH static void Scene_DrawAuraRing(s32 x, s32 y, s32 z, u16 angle) {
     u16      radial;
     u16      next_radial;
     u8       segment;
-    s32      point[3];
+    s32      point[VEC3_AXIS_COUNT];
     MATRIX   matrix;
     s16      step;
     s16      inner_step;

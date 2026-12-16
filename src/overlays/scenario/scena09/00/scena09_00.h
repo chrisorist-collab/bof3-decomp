@@ -3,15 +3,25 @@
 
 /* The scenario/scena09/00 overlay's local declarations. */
 
+#define SCENE_ACTOR_DISPATCH_COUNT  16
+#define SCENE_ENTITY_DISPATCH_COUNT 2
+#define SCENE_FRAME_HANDLER_COUNT   3
+#define SCENE_STATE_HANDLER_COUNT   17
 #include "overlays/scenario/scenario.h"
 
-FAKE_ALIAS_DECL(u8 D_80144908[]);
+enum {
+    SCENA09_SPARK_OFFSETS_COUNT    = 8,
+    SCENA09_TRIGGER_HANDLERS_COUNT = 14,
+    SCENA09_TRIGGER_CELLS_COUNT    = 72,
+};
+
+FAKE_ALIAS_DECL(u8 D_80144908[PARTY_SLOT_COUNT]);
 /* D_801FE384 */
 
 /* D_801FE38C */
-extern TriangleOffset g_SceneSparkOffsets[];
+extern TriangleOffset g_SceneSparkOffsets[SCENA09_SPARK_OFFSETS_COUNT];
 /* D_801FE430 */
-extern u8             g_SceneShakeOffsets[4];
+extern u8             g_SceneShakeOffsets[SCENE_SHAKE_OFFSET_COUNT];
 
 #define SCENE_SPARK_COUNT 32
 
@@ -23,9 +33,9 @@ typedef SparkParticle SceneSparkPool[SCENE_SPARK_COUNT];
 /* D_801FE434 */
 
 /* D_801FE474 */
-extern u8 g_SceneTriggerCells[];
+extern u8 g_SceneTriggerCells[SCENA09_TRIGGER_CELLS_COUNT];
 /* D_801FE4BC */
-extern s8 (*g_SceneTriggerHandlers[])(void);
+extern s8 (*g_SceneTriggerHandlers[SCENA09_TRIGGER_HANDLERS_COUNT])(void);
 /* D_801FE554 */
 extern u8 g_SceneCameraActorSlot;
 

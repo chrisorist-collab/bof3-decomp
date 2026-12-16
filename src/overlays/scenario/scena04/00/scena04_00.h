@@ -3,16 +3,37 @@
 
 /* The scenario/scena04/00 overlay's local declarations. */
 
+#define SCENE_ACTOR_DISPATCH_COUNT     1
+#define SCENE_ACTOR_MODE_HANDLER_COUNT 3
+#define SCENE_ENTITY_DISPATCH_COUNT    6
+#define SCENE_FRAME_HANDLER_COUNT      3
+#define SCENE_STATE_HANDLER_COUNT      3
 #include "overlays/scenario/scenario.h"
+
+enum {
+    SCENA04_POSITION_DISPATCH_COUNT = 1,
+    SCENA04_PAD_BYTES               = 2,
+    SCENA04_SMOKE_HANDLERS_COUNT    = 3,
+    SCENA04_BLAST_TREMORS_COUNT     = 4,
+    SCENA04_ROCKET_TREMORS_COUNT    = 4,
+    SCENA04_LASER_CORNERS_COUNT     = 8,
+    SCENA04_PLUME_OFFSETS_X_COUNT   = 8,
+    SCENA04_PLUME_OFFSETS_Y_COUNT   = 8,
+    SCENA04_POINTS_COUNT            = 8,
+    SCENA04_POSITIONS_COUNT         = 8,
+    SCENA04_CAMERA_WORK_BYTES       = 32,
+    SCENA04_PARTICLES_COUNT         = 128,
+    SCENA04_SPAWNED_ACTOR_BYTES     = 32 * 0x74,
+};
 
 /* One 0x28-byte row of SceneParticlePathWork.particles; a row is free while life is 0. */
 typedef struct SceneParticle {
-    VECTOR pos;      /* +0x00 */
-    VECTOR velocity; /* +0x10 */
-    s32    scale;    /* +0x20 */
-    u8     shade;    /* +0x24 */
-    u8     life;     /* +0x25 */
-    u8     pad[2];   /* +0x26 */
+    VECTOR pos;                    /* +0x00 */
+    VECTOR velocity;               /* +0x10 */
+    s32    scale;                  /* +0x20 */
+    u8     shade;                  /* +0x24 */
+    u8     life;                   /* +0x25 */
+    u8     pad[SCENA04_PAD_BYTES]; /* +0x26 */
 } SceneParticle;
 
 ASSERT_OFFSET(SceneParticle, velocity, 0x10);
@@ -49,7 +70,7 @@ ASSERT_SIZE(ScenePathPoint, 0x10);
 /* The work area: the area focus point, then the path points. */
 typedef struct ScenePath {
     VECTOR         focus; /* 0x00 */
-    ScenePathPoint points[8];
+    ScenePathPoint points[SCENA04_POINTS_COUNT];
 } ScenePath;
 
 ASSERT_OFFSET(ScenePath, points, 0x10);
@@ -57,8 +78,8 @@ ASSERT_SIZE(ScenePath, 0x90);
 
 /* The particles fly from the path's focus toward its points: the particle pool, then the path. */
 typedef struct SceneParticlePathWork {
-    SceneParticle particles[128]; /* 0x0000, 128 rows of 0x28, ends at 0x1400 */
-    ScenePath     path;           /* 0x1400 */
+    SceneParticle particles[SCENA04_PARTICLES_COUNT]; /* 0x0000, 128 rows of 0x28, ends at 0x1400 */
+    ScenePath     path;                               /* 0x1400 */
 } SceneParticlePathWork;
 
 ASSERT_OFFSET(SceneParticlePathWork, path, 0x1400);
@@ -67,7 +88,7 @@ ASSERT_SIZE(SceneParticlePathWork, 0x1490);
 #define SCENE_PARTICLE_PATH_WORK AREA_WORK_AS(SceneParticlePathWork)
 
 /* The eight 16-byte path points the scene's quad draws from: Scene_BoxFillVertices stamps the box's eight corners into D_801FA240 and Scene_BoxDrawQuad draws them. */
-extern ScenePathPoint g_SceneLaserCorners[];
+extern ScenePathPoint g_SceneLaserCorners[SCENA04_LASER_CORNERS_COUNT];
 
 #define SCENE_LASER_RAY_COUNT 5
 
@@ -143,9 +164,9 @@ FAKE_ALIAS_DECL(u8 D_80144F5C);
 FAKE_ALIAS_DECL(u8 D_80144F5F);
 
 /* The spawned-actor row fields Scene_MomoTowerHandOver stamps: the flag byte, the type byte, the camera angle and the layer, one record each 0x74 bytes apart. */
-FAKE_ALIAS_DECL(u8 D_80143FC8[]);
-FAKE_ALIAS_DECL(u8 D_80143FCD[]);
-FAKE_ALIAS_DECL(u8 D_80143FD1[]);
+FAKE_ALIAS_DECL(u8 D_80143FC8[SCENA04_SPAWNED_ACTOR_BYTES]);
+FAKE_ALIAS_DECL(u8 D_80143FCD[SCENA04_SPAWNED_ACTOR_BYTES]);
+FAKE_ALIAS_DECL(u8 D_80143FD1[SCENA04_SPAWNED_ACTOR_BYTES]);
 /* D_80146954 declared in sys/actor.h. */
 FAKE_ALIAS_DECL(s16 D_801492DA);
 
@@ -153,22 +174,22 @@ FAKE_ALIAS_DECL(s16 D_801492DC);
 
 /* D_801FA180 */
 /* D_801FA1A4 */
-extern s32              g_ScenePlumeOffsetsX[];
+extern s32              g_ScenePlumeOffsetsX[SCENA04_PLUME_OFFSETS_X_COUNT];
 /* D_801FA1C4 */
-extern s32              g_ScenePlumeOffsetsY[8];
+extern s32              g_ScenePlumeOffsetsY[SCENA04_PLUME_OFFSETS_Y_COUNT];
 /* D_801FA1E4 */
-extern Callback         g_SceneSmokeHandlers[];
+extern Callback         g_SceneSmokeHandlers[SCENA04_SMOKE_HANDLERS_COUNT];
 extern ScenarioHandlers g_Scenario04Handlers;
 
 /* D_801FA21C */
-extern s8       g_SceneBlastTremors[];
+extern s8       g_SceneBlastTremors[SCENA04_BLAST_TREMORS_COUNT];
 /* D_801FA220 */
-extern s8       g_SceneRocketTremors[4];
+extern s8       g_SceneRocketTremors[SCENA04_ROCKET_TREMORS_COUNT];
 /* D_801FA224 */
 /* D_801FA228 */
-extern u8       g_ScenePositions[];
+extern u8       g_ScenePositions[SCENA04_POSITIONS_COUNT];
 /* D_801FA230 */
-extern Callback g_ScenePositionDispatch[];
+extern Callback g_ScenePositionDispatch[SCENA04_POSITION_DISPATCH_COUNT];
 
 /* func_801F6DD4 */
 void Scene_ExpandLaserBox(void);

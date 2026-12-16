@@ -3,9 +3,19 @@
 
 /* The scenario/scena14/00 overlay's local declarations. */
 
+#define SCENE_ACTOR_DISPATCH_COUNT 8
+#define SCENE_FRAME_HANDLER_COUNT  3
+#define SCENE_STATE_HANDLER_COUNT  10
 #include "overlays/scenario/scenario.h"
 
-FAKE_ALIAS_DECL(u8 D_80144908[]);
+enum {
+    SCENA14_EDEN_INTRO_MESSAGES_COUNT = 4,
+    SCENA14_EDEN_INTRO_ORDER_COUNT    = 4,
+    SCENA14_EDEN_REPLY_MESSAGES_COUNT = 4,
+    SCENA14_EDEN_REPLY_ORDER_COUNT    = 4,
+};
+
+FAKE_ALIAS_DECL(u8 D_80144908[PARTY_SLOT_COUNT]);
 
 FAKE_ALIAS_DECL(u8 D_80144F5F);
 
@@ -13,19 +23,18 @@ FAKE_ALIAS_DECL(u8 D_80144F5F);
 FAKE_ALIAS_DECL(u8 D_80146871);
 
 /* D_801FC418 */
-extern Callback         g_SceneFrameHandlers[];
 extern ScenarioHandlers g_Scenario14Handlers;
 
 /* D_801FC44C */
-extern s8  g_SceneShakeOffsets[];
+extern s8  g_SceneShakeOffsets[SCENE_SHAKE_OFFSET_COUNT];
 /* D_801FC450 */
-extern u8  g_EdenIntroOrder[];
+extern u8  g_EdenIntroOrder[SCENA14_EDEN_INTRO_ORDER_COUNT];
 /* D_801FC454 */
-extern u8  g_EdenReplyOrder[];
+extern u8  g_EdenReplyOrder[SCENA14_EDEN_REPLY_ORDER_COUNT];
 /* D_801FC458 */
-extern u16 g_EdenIntroMessages[];
+extern u16 g_EdenIntroMessages[SCENA14_EDEN_INTRO_MESSAGES_COUNT];
 /* D_801FC460 */
-extern u16 g_EdenReplyMessages[];
+extern u16 g_EdenReplyMessages[SCENA14_EDEN_REPLY_MESSAGES_COUNT];
 /* D_801FC4C0 */
 extern u8  g_SceneActorSlot;
 

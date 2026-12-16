@@ -3,18 +3,24 @@
 
 /* The scenario/sce15ef2/00 overlay's local declarations. */
 
+#define SCENE_ENTITY_DISPATCH_COUNT 4
 #include "overlays/scenario/scenario.h"
+
+enum {
+    SCE15EF2_SCENARIO15_RED_GRADIENT_MODE_HANDLERS_COUNT = 3,
+    SCE15EF2_SCENARIO15_SCAN_MODE_HANDLERS_COUNT         = 3,
+    SCE15EF2_SCENARIO15_ELLIPSE_MODE_HANDLERS_COUNT      = 4,
+};
 
 #define g_ScanBars AREA_WORK_AS(ScanBar)
 
 /* D_801D1B1C */
-extern Callback g_SceneEntityDispatch[];
 /* D_801D1B2C */
-extern Callback g_SceneScenario15ScanModeHandlers[];
+extern Callback g_SceneScenario15ScanModeHandlers[SCE15EF2_SCENARIO15_SCAN_MODE_HANDLERS_COUNT];
 /* D_801D1B38 */
-extern Callback g_SceneScenario15EllipseModeHandlers[];
+extern Callback g_SceneScenario15EllipseModeHandlers[SCE15EF2_SCENARIO15_ELLIPSE_MODE_HANDLERS_COUNT];
 /* D_801D1B48 */
-extern Callback g_SceneScenario15RedGradientModeHandlers[];
+extern Callback g_SceneScenario15RedGradientModeHandlers[SCE15EF2_SCENARIO15_RED_GRADIENT_MODE_HANDLERS_COUNT];
 
 void Scene_EndScan(void);
 void Scene_Scenario15EllipseGrow(void);

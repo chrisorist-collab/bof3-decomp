@@ -15,9 +15,9 @@ static void GFX_PaletteCopyCapped(u32 intensity);
 typedef void (*SceneEventCallback)(void* record, u32* flags);
 
 /* Declared here for the handlers below; defined at their addresses after them. */
-static Callback           s_SceneFrameHandlers[3];
-static Callback           s_SceneStateHandlers[5];
-static SceneEventCallback s_SceneEventHandlers[1];
+static Callback           s_SceneFrameHandlers[SCENA16_FRAME_HANDLERS_COUNT];
+static Callback           s_SceneStateHandlers[SCENA16_STATE_HANDLERS_COUNT];
+static SceneEventCallback s_SceneEventHandlers[SCENA16_EVENT_HANDLERS_COUNT];
 
 /* func_801F6C90 */
 MATCH void Scene_RunFrame(void) {
@@ -751,19 +751,19 @@ ScenarioHandlers g_Scenario16Handlers = {
 };
 
 /* D_801F854C */
-static Callback s_SceneFrameHandlers[3] = {
+static Callback s_SceneFrameHandlers[SCENA16_FRAME_HANDLERS_COUNT] = {
     Scene_ModeStart,
     Scene_ModeEnterArea,
     Scene_ModeRun,
 };
 
 /* D_801F8558 */
-static Callback s_SceneStateHandlers[5] = {
+static Callback s_SceneStateHandlers[SCENA16_STATE_HANDLERS_COUNT] = {
     Scene_ModeIdle, Scene_ExitTitleIntro, Scene_RunMineIntro, Scene_RunTitleIntro, Scene_RunMineDiscovery,
 };
 
 /* D_801F856C */
-static SceneEventCallback s_SceneEventHandlers[1] = {
+static SceneEventCallback s_SceneEventHandlers[SCENA16_EVENT_HANDLERS_COUNT] = {
     (SceneEventCallback)(Callback)Scene_CheckNever,
 };
 

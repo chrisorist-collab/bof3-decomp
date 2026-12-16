@@ -1,16 +1,17 @@
 #include "scena02_00.h"
 
 /* D_801FE26C */
-u8 g_PartySlotSelection[8] ALIGNED(4)            = {0x1C, 0x00, 0x00, 0x1C, 0x30, 0x00, 0x00, 0x00};
+u8 g_PartySlotSelection[SCENA02_PARTY_SLOT_SELECTION_COUNT] ALIGNED(4) = {0x1C, 0x00, 0x00, 0x1C,
+                                                                          0x30, 0x00, 0x00, 0x00};
 /* D_801FE274 */
-ScenarioHandlers g_Scenario02Handlers ALIGNED(4) = {
+ScenarioHandlers g_Scenario02Handlers ALIGNED(4)                       = {
     Scene_RunFrame, Scene_DispatchManorActor, Scene_CheckManorStep, Scene_CheckNever, NULL,
 };
 /* D_801FE288 */
-Callback g_SceneManorFrameHandlers[3] ALIGNED(4) = {(Callback)Scene_InitManorChapter, (Callback)Scene_ModeEnterArea,
-                                                    (Callback)Scene_ModeRun};
+Callback g_SceneManorFrameHandlers[SCENA02_MANOR_FRAME_HANDLERS_COUNT] ALIGNED(4) = {
+    (Callback)Scene_InitManorChapter, (Callback)Scene_ModeEnterArea, (Callback)Scene_ModeRun};
 /* D_801FE294 */
-Callback g_SceneStateHandlers[28] ALIGNED(4)     = {
+Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Scene_CheckCourtyardGuards, (Callback)Scene_ModeIdle,
     (Callback)Scene_RunManorApproach,     (Callback)Scene_ModeIdleSlot3,
     (Callback)Scene_RunWallInfiltration,  (Callback)Scene_ShowManorBoundary,
@@ -26,7 +27,7 @@ Callback g_SceneStateHandlers[28] ALIGNED(4)     = {
     (Callback)Scene_RunGuardBribe,        (Callback)Scene_RunWalletEvent,
     (Callback)Scene_RunManorAlarm,        (Callback)Scene_RunManorRest};
 /* D_801FE304 */
-SceneActorCallback g_SceneManorActorHandlers[27] ALIGNED(4) = {
+SceneActorCallback g_SceneManorActorHandlers[SCENA02_MANOR_ACTOR_HANDLERS_COUNT] ALIGNED(4) = {
     (SceneActorCallback)Scene_ActorIdleSlot0,     (SceneActorCallback)Scene_BeginManorShop,
     (SceneActorCallback)Scene_BeginWoodsShop,     (SceneActorCallback)Scene_ActorIdleSlot3,
     (SceneActorCallback)Scene_BeginWallClimb,     (SceneActorCallback)Scene_BeginSideClimb,

@@ -512,7 +512,7 @@ MATCH void Scene_LoadPartyRyuAdult(void) {
 
 /* func_801FBCC4 */
 MATCH void Party_RestoreSavedParty(void) {
-    u8 ids[3];
+    u8 ids[PARTY_SLOT_COUNT];
     u8 slot;
 
     for (slot = 0; slot < 3; slot++) {
@@ -535,7 +535,7 @@ MATCH void Scene_SetPartyRyuAdultMomoNinaAdult(void) {
 
 /* func_801FBDD8 */
 MATCH void Party_ReplaceWithRyuReiGarr(void) {
-    u8 ids[3];
+    u8 ids[PARTY_SLOT_COUNT];
     u8 slot;
 
     for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {

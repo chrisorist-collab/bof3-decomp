@@ -90,7 +90,7 @@ MATCH static void Scene_DrawLightPillar(u8 fade) {
     DVECTOR  last_outer;
     DVECTOR  inner;
     DVECTOR  outer;
-    s32      point[3];
+    s32      point[VEC3_AXIS_COUNT];
     MATRIX   matrix;
     POLY_G4* prim;
     s32      angle;
@@ -714,8 +714,8 @@ MATCH void Scene_ClearActor(void) {
 MATCH static void Scene_BandDrawLines(Coord* position, s32* step) {
     LINE_F4* line4;
     LINE_F2* line2;
-    s32      point[3];
-    DVECTOR  screen[4];
+    s32      point[VEC3_AXIS_COUNT];
+    DVECTOR  screen[QUAD_VERTEX_COUNT];
 
     point[0] = position[0].fixed + step[0];
     point[1] = position[1].fixed + step[1];
@@ -780,7 +780,7 @@ MATCH static void Scene_BandDrawFlash(Coord* position, s32* step) {
     POLY_F4* poly;
     s32*     delta;
     Coord*   origin;
-    s32      point[4];
+    s32      point[QUAD_VERTEX_COUNT];
 
     poly   = GFX_CURSOR(POLY_F4);
     delta  = step;
@@ -830,7 +830,7 @@ MATCH static void Scene_BandDrawFlash(Coord* position, s32* step) {
 MATCH static void Scene_BandDrawSprite(WorldPos* pos, s32* vx) {
     POLY_FT4*          prim;
     Scena15SpriteCell* cell;
-    s32                point[3];
+    s32                point[VEC3_AXIS_COUNT];
 
     cell = g_SceneBandSpriteCells;
     if (SELF(Actor)->vars[3] & 0x4) {
@@ -887,7 +887,7 @@ MATCH static void Scene_BandDrawSprite(WorldPos* pos, s32* vx) {
 /* func_801F97CC */
 MATCH static void Scene_BandDrawWall(WorldPos* pos, s32* arg) {
     POLY_F4* poly;
-    s32      point[3];
+    s32      point[VEC3_AXIS_COUNT];
     s32      lift;
     poly = GFX_CURSOR(POLY_F4);
     SetPolyF4(poly);
@@ -933,7 +933,7 @@ MATCH static void Scene_BandDrawWall(WorldPos* pos, s32* arg) {
 /* func_801F9A20 */
 MATCH static void Scene_BandDrawGlow(WorldPos* pos, s32* vx) {
     POLY_F4* poly;
-    s32      point[3];
+    s32      point[VEC3_AXIS_COUNT];
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1,
                 GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_HALF, FONT_TPAGE_X, FONT_TPAGE_Y) & HALF_MASK, NULL);
@@ -1599,18 +1599,22 @@ MATCH void Scene_RunStationVisions(void) {
 }
 
 /* D_801FE57C */
-Callback g_SceneEntityDispatch[5] = {Scene_InitTaskArea, Scene_LightPillarGrow, Scene_LightPillarHold,
-                                     Scene_LightPillarFade, Scene_LightPillarEnd};
+Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] = {
+    Scene_InitTaskArea, Scene_LightPillarGrow, Scene_LightPillarHold, Scene_LightPillarFade, Scene_LightPillarEnd};
 
 /* D_801FE590 */
-Callback g_SceneActorModeHandlers[4] = {Scene_DarkenStart, Scene_DarkenRun, Scene_TintFadeOutStep, Scene_DarkenIdle};
+Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] = {Scene_DarkenStart, Scene_DarkenRun,
+                                                                     Scene_TintFadeOutStep, Scene_DarkenIdle};
 /* D_801FE5A0 */
-Callback g_GlowModeHandlers[4]       = {Scene_GlowStart, Scene_GlowFollow, Scene_GlowFadeIn, Scene_GlowFadeOut};
+Callback g_GlowModeHandlers[SCENA15_GLOW_MODE_HANDLERS_COUNT] = {Scene_GlowStart, Scene_GlowFollow, Scene_GlowFadeIn,
+                                                                 Scene_GlowFadeOut};
 /* D_801FE5B0 */
-Callback g_PartyDarkenHandlers[4]    = {Scene_PartySetup, Scene_TintFadeInStep, Scene_DarkenPartyRun,
-                                        Scene_DarkenPartyEnd};
+Callback g_PartyDarkenHandlers[SCENA15_PARTY_DARKEN_HANDLERS_COUNT] = {Scene_PartySetup, Scene_TintFadeInStep,
+                                                                       Scene_DarkenPartyRun, Scene_DarkenPartyEnd};
 /* D_801FE5C0 */
-Callback g_MyriaDarkenHandlers[3]    = {Scene_MyriaDarkenStart, Scene_MyriaDarkenGrow, Scene_MyriaDarkenHold};
+Callback g_MyriaDarkenHandlers[SCENA15_MYRIA_DARKEN_HANDLERS_COUNT] = {Scene_MyriaDarkenStart, Scene_MyriaDarkenGrow,
+                                                                       Scene_MyriaDarkenHold};
 /* D_801FE5CC */
-Callback g_BandModeHandlers[7]       = {Scene_BandStart, Scene_BandGrow,   Scene_BandFlash, Scene_BandHold,
-                                        Scene_BandClose, Scene_BandShrink, Scene_ClearActor};
+Callback g_BandModeHandlers[SCENA15_BAND_MODE_HANDLERS_COUNT] = {Scene_BandStart, Scene_BandGrow,  Scene_BandFlash,
+                                                                 Scene_BandHold,  Scene_BandClose, Scene_BandShrink,
+                                                                 Scene_ClearActor};

@@ -7,13 +7,13 @@
 const u32 g_SceneOverlayHeader = 0X010F;
 
 /* D_801F6C04 */
-const char g_FormatString[4] = "%s";
+const char g_FormatString[SCENA10_FORMAT_STRING_BYTES] = "%s";
 
 /* D_801F6C08 */
-const char g_SceneCountFormat[8] = "%02d";
+const char g_SceneCountFormat[SCENA10_COUNT_FORMAT_BYTES] = "%02d";
 
 /* D_801F6C10 */
-const char g_ScenePartCountFormat[8] = {42, 37, 50, 100, 0, -53, 65, -66};
+const char g_ScenePartCountFormat[SCENA10_PART_COUNT_FORMAT_BYTES] = {42, 37, 50, 100, 0, -53, 65, -66};
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 

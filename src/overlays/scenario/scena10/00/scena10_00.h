@@ -3,37 +3,61 @@
 
 /* The scenario/scena10/00 overlay's local declarations. */
 
+#define SCENE_ACTOR_DISPATCH_COUNT     10
+#define SCENE_ACTOR_MODE_HANDLER_COUNT 4
+#define SCENE_ENTITY_DISPATCH_COUNT    5
+#define SCENE_FRAME_HANDLER_COUNT      3
+#define SCENE_STATE_HANDLER_COUNT      14
 #include "overlays/scenario/scenario.h"
 #include "platform/platform.h"
 
-FAKE_ALIAS_DECL(u8 D_80144908[]);
+enum {
+    SCENA10_PART_CURSOR_POS_COUNT    = 2,
+    SCENA10_PART_SPRITE_OFFSET_COUNT = 2,
+    SCENA10_DOCK_CHAR_IDS_COUNT      = 3,
+    SCENA10_DOCK_MESSAGES_COUNT      = 3,
+    SCENA10_ANGLER_CHAR_IDS_COUNT    = 4,
+    SCENA10_ANGLER_MESSAGES_COUNT    = 4,
+    SCENA10_FORMAT_STRING_BYTES      = 4,
+    SCENA10_DEIS_CHAR_IDS_COUNT      = 5,
+    SCENA10_DEIS_MESSAGES_COUNT      = 5,
+    SCENA10_ITEM_WINDOW_BOXES_COUNT  = 7,
+    SCENA10_COUNT_FORMAT_BYTES       = 8,
+    SCENA10_PART_COUNT_FORMAT_BYTES  = 8,
+    SCENA10_PART_GLYPH_POS_COUNT     = 11,
+    SCENA10_PARTS_TITLE_COUNT        = 12,
+    SCENA10_PART_PICKUPS_COUNT       = 16,
+    SCENA10_DOCK_NPC_SPAWN_COUNT     = 20,
+};
+
+FAKE_ALIAS_DECL(u8 D_80144908[PARTY_SLOT_COUNT]);
 FAKE_ALIAS_DECL(s16 D_801492DA);
 extern u8         D_80181BD7;
 /* D_801F6C04 */
-extern const char g_FormatString[];
+extern const char g_FormatString[SCENA10_FORMAT_STRING_BYTES];
 /* D_801F6C08 */
-extern const char g_SceneCountFormat[];
+extern const char g_SceneCountFormat[SCENA10_COUNT_FORMAT_BYTES];
 /* D_801F6C10 */
-extern const char g_ScenePartCountFormat[];
+extern const char g_ScenePartCountFormat[SCENA10_PART_COUNT_FORMAT_BYTES];
 
 /* A scene rectangle the panel draws: position and size. */
 /* D_801FE7CC */
-extern RectU16 g_ItemWindowBoxes[];
+extern RectU16 g_ItemWindowBoxes[SCENA10_ITEM_WINDOW_BOXES_COUNT];
 /* D_801FE804 */
-extern u8      g_ScenePartSpriteOffset[2];
+extern u8      g_ScenePartSpriteOffset[SCENA10_PART_SPRITE_OFFSET_COUNT];
 #define SCENE_PART_SLOT_COUNT            8
 #define SCENE_PART_STOCK_MAX             3
 #define SCENE_PART_GLYPH_EMPTY           10
 #define SCENARIO10_TRIGGER_HANDLER_COUNT 2
 
 /* D_801FE808 */
-extern u8   g_ScenePartCursorPos[2];
+extern u8   g_ScenePartCursorPos[SCENA10_PART_CURSOR_POS_COUNT];
 /* D_801FE830 */
 extern u8   g_ScenePartSlotGlyphs[SCENE_PART_SLOT_COUNT][SCENE_PART_STOCK_MAX];
 /* D_801FE848 */
-extern Pos2 g_ScenePartGlyphPos[];
+extern Pos2 g_ScenePartGlyphPos[SCENA10_PART_GLYPH_POS_COUNT];
 /* D_801FE874 */
-extern u8   g_ScenePartsTitle[];
+extern u8   g_ScenePartsTitle[SCENA10_PARTS_TITLE_COUNT];
 
 /* The g_SceneFlags bit the scene trigger row flags count from. */
 #define SCENE_TRIGGER_FLAG_BASE 0x20
@@ -53,25 +77,25 @@ ASSERT_SIZE(SceneTriggerRow, 6);
 
 /* D_801FE80C */
 /* D_801FE894 */
-extern SceneTriggerRow g_ScenePartPickups[16];
+extern SceneTriggerRow g_ScenePartPickups[SCENA10_PART_PICKUPS_COUNT];
 
 /* D_801FE938 */
-extern u8 g_SceneDockNpcSpawn[];
+extern u8 g_SceneDockNpcSpawn[SCENA10_DOCK_NPC_SPAWN_COUNT];
 
 /* D_801FE94C */
-extern s8  g_SceneShakeOffsets[4];
+extern s8  g_SceneShakeOffsets[SCENE_SHAKE_OFFSET_COUNT];
 /* D_801FE950 */
-extern u8  g_SceneAnglerCharIds[4];
+extern u8  g_SceneAnglerCharIds[SCENA10_ANGLER_CHAR_IDS_COUNT];
 /* D_801FE954 */
-extern u16 g_SceneAnglerMessages[4];
+extern u16 g_SceneAnglerMessages[SCENA10_ANGLER_MESSAGES_COUNT];
 /* D_801FE95C */
-extern u8  g_SceneDeisCharIds[5];
+extern u8  g_SceneDeisCharIds[SCENA10_DEIS_CHAR_IDS_COUNT];
 /* D_801FE964 */
-extern u16 g_SceneDeisMessages[5];
+extern u16 g_SceneDeisMessages[SCENA10_DEIS_MESSAGES_COUNT];
 /* D_801FE970 */
-extern u8  g_SceneDockCharIds[3];
+extern u8  g_SceneDockCharIds[SCENA10_DOCK_CHAR_IDS_COUNT];
 /* D_801FE974 */
-extern u16 g_SceneDockMessages[3];
+extern u16 g_SceneDockMessages[SCENA10_DOCK_MESSAGES_COUNT];
 /* D_801FE9D8 */
 extern u8  g_SceneCameraActorSlot;
 /* D_801FE9DC */

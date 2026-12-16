@@ -1063,7 +1063,7 @@ MATCH void Scene_SetPartyRyuAdultMomoPeco(void) {
 
 /* func_801FBE10 */
 MATCH void Party_SwapToWhelp(void) {
-    u8 ids[3];
+    u8 ids[PARTY_SLOT_COUNT];
     u8 slot;
 
     for (slot = 0; slot < PARTY_SLOT_COUNT; slot++) {

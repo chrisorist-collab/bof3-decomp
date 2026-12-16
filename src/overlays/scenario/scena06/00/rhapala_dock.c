@@ -596,7 +596,7 @@ MATCH static void Scene_RunShisuDock(void) {
 }
 
 /* D_801FE3E4 */
-Callback g_SceneStateHandlers[18] = {
+Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {
     Scene_ModeIdle,       Scene_WyndiaCastleRun, Scene_RunWyndiaCourt,  Scene_RunHoneyBalcony, Scene_RunDockArrival,
     Scene_RunRhapalaCamp, Scene_RunShisuDock,    Scene_BeydTrainingRun, Scene_RunBeydSparring, Scene_RunZigDuel,
     Scene_RunBeydReward,  Scene_RunFlameChrysm,  Scene_RunMaekyssGorge, Scene_RunGenerator,    Scene_RunLighthouseBoss,

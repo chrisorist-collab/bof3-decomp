@@ -107,13 +107,29 @@ void Area_ClearWorkColumn(void);
 /* Scene dispatch table indexed by the mode byte at g_ScenarioMode. */
 FAKE_ALIAS_DECL(s8 g_ScenarioMode);
 
+#define SCENE_RODATA_FILL_BYTES      4
+#define SCENE_RODATA_FILL_PAIR_BYTES 8
+#define SCENE_SHAKE_OFFSET_COUNT     4
+
 /* The dispatch tables the scenario step code indexes. */
-extern SceneActorCallback g_SceneActorDispatch[];
-extern Callback           g_SceneEntityDispatch[];
-extern Callback           g_SceneActorModeHandlers[];
-extern Callback           g_SceneActorStepHandlers[];
-extern Callback           g_SceneFrameHandlers[];
-extern Callback           g_SceneStateHandlers[];
+#ifdef SCENE_ACTOR_DISPATCH_COUNT
+extern SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT];
+#endif
+#ifdef SCENE_ENTITY_DISPATCH_COUNT
+extern Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT];
+#endif
+#ifdef SCENE_ACTOR_MODE_HANDLER_COUNT
+extern Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT];
+#endif
+#ifdef SCENE_ACTOR_STEP_HANDLER_COUNT
+extern Callback g_SceneActorStepHandlers[SCENE_ACTOR_STEP_HANDLER_COUNT];
+#endif
+#ifdef SCENE_FRAME_HANDLER_COUNT
+extern Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT];
+#endif
+#ifdef SCENE_STATE_HANDLER_COUNT
+extern Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT];
+#endif
 
 void Game_ScenarioDispatch(s32 handler_index);
 

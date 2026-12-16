@@ -255,11 +255,12 @@ MATCH void Scene_ModeIdle(void) {
 }
 
 /* D_801FAEC0 */
-Callback g_SceneEntityTypeHandlers[3] = {Scene_BoatSwayInit, Scene_BoatSwayRight, Scene_BoatSwayLeft};
+Callback g_SceneEntityTypeHandlers[SCENA11_ENTITY_TYPE_HANDLERS_COUNT] = {Scene_BoatSwayInit, Scene_BoatSwayRight,
+                                                                          Scene_BoatSwayLeft};
 
 /* D_801FAECC */
-u8 g_SceneTreeDropModes[16] = {0x00, 0x00, 0x02, 0x02, 0x02, 0x04, 0x04, 0x04,
-                               0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05};
+u8 g_SceneTreeDropModes[SCENA11_TREE_DROP_MODES_COUNT] = {0x00, 0x00, 0x02, 0x02, 0x02, 0x04, 0x04, 0x04,
+                                                          0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05, 0x05};
 
 /* D_801FAEDC */
 ScenarioHandlers g_Scenario11Handlers = {
@@ -271,8 +272,8 @@ ScenarioHandlers g_Scenario11Handlers = {
 };
 
 /* D_801FAEF0 */
-Callback g_SceneFrameHandlers[3]  = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
+Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
 /* D_801FAEFC */
-Callback g_SceneStateHandlers[10] = {
+Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {
     Scene_ModeIdle, Scene_RunBoatVoyage, Scene_RunBoatArrival, Scene_ShisuIngredientsRun, Scene_IngredientHuntRun,
     Scene_CafeRun,  Scene_RunParchShisu, Scene_ModeIdleSlot7,  Scene_RunMarinerVoyage,    Scene_RunVoyageEnd};

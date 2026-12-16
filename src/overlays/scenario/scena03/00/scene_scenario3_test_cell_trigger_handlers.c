@@ -1,7 +1,7 @@
 #include "scena03_00.h"
 
 /* D_801FD038 */
-Callback g_SceneWyndiaCellHandlers[1] = {
+Callback g_SceneWyndiaCellHandlers[SCENA03_WYNDIA_CELL_HANDLERS_COUNT] = {
     Scene_PromptBoumoreBurst,
 };
 

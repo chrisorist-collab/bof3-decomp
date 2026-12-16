@@ -1,7 +1,7 @@
 #include "scena14_00.h"
 
 /* D_801FC468 */
-SceneActorCallback g_SceneActorDispatch[8] ALIGNED(4) = {
+SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
     (SceneActorCallback)(void (*)(void))Scene_TalkNinaCamp,
     (SceneActorCallback)(void (*)(void))Scene_TalkReiCamp,
     (SceneActorCallback)(void (*)(void))Scene_TalkGarrCamp,

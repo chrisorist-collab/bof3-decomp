@@ -4,31 +4,72 @@
 /* The scenario/scena07/00 overlay's local declarations. Only this image
  * includes the file. */
 
+#define SCENE_ACTOR_DISPATCH_COUNT     5
+#define SCENE_ACTOR_STEP_HANDLER_COUNT 3
+#define SCENE_ENTITY_DISPATCH_COUNT    10
+#define SCENE_FRAME_HANDLER_COUNT      3
+#define SCENE_STATE_HANDLER_COUNT      9
 #include "overlays/scenario/scenario.h"
 #include "platform/platform.h"
+
+enum {
+    SCENA07_POSITION_DISPATCH_COUNT = 1,
+    SCENA07_AREA_TINT_STEPS_COUNT   = 2,
+    SCENA07_LEFT_RING_STEPS_COUNT   = 2,
+    SCENA07_PAD_12_BYTES            = 2,
+    SCENA07_PAD_39D6_BYTES          = 2,
+    SCENA07_PAD_512_BYTES           = 2,
+    SCENA07_RIGHT_RING_STEPS_COUNT  = 2,
+    SCENA07_SPHERE_STEPS_COUNT      = 2,
+    SCENA07_RING_SPARK_STEPS_COUNT  = 3,
+    SCENA07_SPARK_CALLBACKS_COUNT   = 3,
+    SCENA07_STREAK_STEPS_COUNT      = 3,
+    SCENA07_COLUMN_STEPS_COUNT      = 4,
+    SCENA07_PAD_420_BYTES           = 4,
+    SCENA07_TOWER_SHAKE_Y_COUNT     = 4,
+    SCENA07_COLUMN_DELTAS_COUNT     = 8,
+    SCENA07_COLUMN_MASKS_COUNT      = 8,
+    SCENA07_DROP_TRAIL_STEPS_COUNT  = 8,
+    SCENA07_GLIDE_TRAIL_STEPS_COUNT = 8,
+    SCENA07_POSITIONS_COUNT         = 8,
+    SCENA07_RING_COUNT              = 8,
+    SCENA07_SPARKS_COUNT            = 8,
+    SCENA07_STREAK_COUNTS_COUNT     = 8,
+    SCENA07_STREAK_MASKS_COUNT      = 8,
+    SCENA07_VOLCANO_SPAWNS_COUNT    = 12,
+    SCENA07_FLAG_ALIAS_BYTES        = 16,
+    SCENA07_RUBBLE_DELAYS_COUNT     = 16,
+    SCENA07_RING_STEP_COUNT         = 32,
+    SCENA07_EFFECTS_COUNT           = 64,
+    SCENA07_RUBBLE_RECORDS_COUNT    = 240,
+    SCENA07_SCREEN_COUNT            = 482,
+    SCENA07_SHADE_COUNT             = 482,
+    SCENA07_VERTICES_COUNT          = 482,
+    SCENA07_SPHERE_QUAD_COUNT       = 512,
+};
 
 /* D_800E4C1E declared in area/area.h. */
 FAKE_ALIAS_DECL(s8 D_80144EC0);
 /* D_801FDD48 */
-extern Callback g_SceneAreaTintSteps[];
+extern Callback g_SceneAreaTintSteps[SCENA07_AREA_TINT_STEPS_COUNT];
 /* D_801FDD50 */
-extern Callback g_SceneDropTrailSteps[];
+extern Callback g_SceneDropTrailSteps[SCENA07_DROP_TRAIL_STEPS_COUNT];
 /* D_801FDD70 */
-extern Callback g_SceneStreakSteps[];
+extern Callback g_SceneStreakSteps[SCENA07_STREAK_STEPS_COUNT];
 /* D_801FDD8C */
-extern Callback g_SceneColumnSteps[];
+extern Callback g_SceneColumnSteps[SCENA07_COLUMN_STEPS_COUNT];
 /* D_801FDDAC */
-extern Callback g_SceneRightRingSteps[];
+extern Callback g_SceneRightRingSteps[SCENA07_RIGHT_RING_STEPS_COUNT];
 /* D_801FDDB4 */
-extern Callback g_SceneRingSparkSteps[];
+extern Callback g_SceneRingSparkSteps[SCENA07_RING_SPARK_STEPS_COUNT];
 /* D_801FDDC0 */
-extern Callback g_SceneLeftRingSteps[];
+extern Callback g_SceneLeftRingSteps[SCENA07_LEFT_RING_STEPS_COUNT];
 /* D_801FDDC8 */
-extern Callback g_SceneSphereSteps[];
+extern Callback g_SceneSphereSteps[SCENA07_SPHERE_STEPS_COUNT];
 /* D_801FDDD0 */
-extern Callback g_SceneGlideTrailSteps[];
+extern Callback g_SceneGlideTrailSteps[SCENA07_GLIDE_TRAIL_STEPS_COUNT];
 /* D_801FDDF0 */
-extern void (*g_SceneSparkCallbacks[])(FallingSpark* spark);
+extern void (*g_SceneSparkCallbacks[SCENA07_SPARK_CALLBACKS_COUNT])(FallingSpark* spark);
 
 /* One 32-byte row of SceneSphereWork.effects; a row is free while active is 0. */
 typedef struct SceneEffectRow {
@@ -60,21 +101,21 @@ ASSERT_OFFSET(SceneTimerSpawn, y, 0x02);
 ASSERT_OFFSET(SceneTimerSpawn, timer, 0x04);
 ASSERT_SIZE(SceneTimerSpawn, 6);
 /* D_801FDD7C */
-extern u8              g_SceneStreakMasks[];
+extern u8              g_SceneStreakMasks[SCENA07_STREAK_MASKS_COUNT];
 /* D_801FDD84 */
-extern u8              g_SceneStreakCounts[];
+extern u8              g_SceneStreakCounts[SCENA07_STREAK_COUNTS_COUNT];
 /* D_801FDD9C */
-extern u8              g_SceneColumnMasks[];
+extern u8              g_SceneColumnMasks[SCENA07_COLUMN_MASKS_COUNT];
 /* D_801FDDA4 */
-extern u8              g_SceneColumnDeltas[];
+extern u8              g_SceneColumnDeltas[SCENA07_COLUMN_DELTAS_COUNT];
 /* D_801FDE40 */
-extern SceneTimerSpawn g_SceneVolcanoSpawns[12];
+extern SceneTimerSpawn g_SceneVolcanoSpawns[SCENA07_VOLCANO_SPAWNS_COUNT];
 /* D_801FDE88 */
-extern u8              g_SceneTowerShakeY[4];
+extern u8              g_SceneTowerShakeY[SCENA07_TOWER_SHAKE_Y_COUNT];
 /* D_801FDE8C */
-extern u8              g_SceneRubbleRecords[];
+extern u8              g_SceneRubbleRecords[SCENA07_RUBBLE_RECORDS_COUNT];
 /* D_801FDF7C */
-extern u8              g_SceneRubbleDelays[];
+extern u8              g_SceneRubbleDelays[SCENA07_RUBBLE_DELAYS_COUNT];
 /* D_801FDF8C */
 /* D_801FDFC4 */
 extern u8              g_SceneSparkGlowPlayed;
@@ -83,7 +124,7 @@ extern u8              g_SceneSparkGlowPlayed;
 typedef struct Scena07Burst {
     VECTOR pos;
     u16    shade;
-    u8     pad_12[2];
+    u8     pad_12[SCENA07_PAD_12_BYTES];
 } Scena07Burst;
 
 ASSERT_SIZE(Scena07Burst, 0x14);
@@ -96,11 +137,11 @@ extern Scena07Burst* g_SceneBurstRecord;
 
 /* The burst buffer D_801FDFC0 points at, at g_SceneBurstRings. */
 typedef struct Scena07BurstBuffer {
-    VECTOR  pos;           /* 0x000 */
-    DVECTOR points[8][32]; /* 0x010 */
-    u8      shade[8][32];  /* 0x410 */
-    u16     angle;         /* 0x510 */
-    u8      pad_512[2];
+    VECTOR  pos;                                                 /* 0x000 */
+    DVECTOR points[SCENA07_RING_COUNT][SCENA07_RING_STEP_COUNT]; /* 0x010 */
+    u8      shade[SCENA07_RING_COUNT][SCENA07_RING_STEP_COUNT];  /* 0x410 */
+    u16     angle;                                               /* 0x510 */
+    u8      pad_512[SCENA07_PAD_512_BYTES];
     VECTOR  light_dir; /* 0x514 */
 } Scena07BurstBuffer;
 
@@ -112,18 +153,18 @@ ASSERT_SIZE(Scena07BurstBuffer, 0x524);
 
 /* The area work memory (AREA_WORK) of this overlay: each table sits where its code puts it; the vertex and quad tables are the burst sphere. */
 typedef struct SceneSphereWork {
-    FallingSpark       sparks[8];   /* 0x000 */
-    Trail              panel_trail; /* 0x0E0 32 points of 0x18 bytes */
-    u8                 pad_420[4];
-    Scena07BurstBuffer burst_buffer;  /* 0x424 */
-    Scena07Burst       burst;         /* 0x948 */
-    SceneEffectRow     effects[64];   /* 0x95C */
-    SVECTOR            vertices[482]; /* 0x115C pole, 15 rings of 32, pole */
-    DVECTOR            screen[482];   /* 0x206C one projected point per vertex */
-    u16                quads[512][4]; /* 0x27F4 32 cap + 14 x 32 band + 32 cap quads */
-    u8                 shade[482];    /* 0x37F4 one tone per vertex; D_800E81D8 follows after 2 pad bytes */
-    u8                 pad_39D6[2];
-    VECTOR             normal; /* 0x39D8 the light direction D_800E81D8..D_800E81E0 */
+    FallingSpark       sparks[SCENA07_SPARKS_COUNT]; /* 0x000 */
+    Trail              panel_trail;                  /* 0x0E0 32 points of 0x18 bytes */
+    u8                 pad_420[SCENA07_PAD_420_BYTES];
+    Scena07BurstBuffer burst_buffer;                            /* 0x424 */
+    Scena07Burst       burst;                                   /* 0x948 */
+    SceneEffectRow     effects[SCENA07_EFFECTS_COUNT];          /* 0x95C */
+    SVECTOR            vertices[SCENA07_VERTICES_COUNT];        /* 0x115C pole, 15 rings of 32, pole */
+    DVECTOR            screen[SCENA07_SCREEN_COUNT];            /* 0x206C one projected point per vertex */
+    u16    quads[SCENA07_SPHERE_QUAD_COUNT][QUAD_VERTEX_COUNT]; /* 0x27F4 32 cap + 14 x 32 band + 32 cap quads */
+    u8     shade[SCENA07_SHADE_COUNT]; /* 0x37F4 one tone per vertex; D_800E81D8 follows after 2 pad bytes */
+    u8     pad_39D6[SCENA07_PAD_39D6_BYTES];
+    VECTOR normal; /* 0x39D8 the light direction D_800E81D8..D_800E81E0 */
 } SceneSphereWork;
 
 ASSERT_OFFSET(SceneSphereWork, panel_trail, 0x0E0);
@@ -202,12 +243,12 @@ extern u8 g_SceneSparkRisePlayed;
 
 /* D_801FDD14 */
 
-FAKE_ALIAS_DECL(u8 D_80144EB8[]);
+FAKE_ALIAS_DECL(u8 D_80144EB8[SCENA07_FLAG_ALIAS_BYTES]);
 FAKE_ALIAS_DECL(u16 D_80146258);
 /* D_801FDFA0 */
-extern u8       g_ScenePositions[];
+extern u8       g_ScenePositions[SCENA07_POSITIONS_COUNT];
 /* D_801FDFA8 */
-extern Callback g_ScenePositionDispatch[];
+extern Callback g_ScenePositionDispatch[SCENA07_POSITION_DISPATCH_COUNT];
 
 void Scene_ModeEnterArea(void);
 void Scene_ModeRun(void);

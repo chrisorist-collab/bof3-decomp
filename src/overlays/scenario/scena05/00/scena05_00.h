@@ -3,8 +3,20 @@
 
 /* The scenario/scena05/00 overlay's local declarations. */
 
+#define SCENE_ACTOR_DISPATCH_COUNT     9
+#define SCENE_ACTOR_MODE_HANDLER_COUNT 3
+#define SCENE_ENTITY_DISPATCH_COUNT    3
+#define SCENE_FRAME_HANDLER_COUNT      3
+#define SCENE_STATE_HANDLER_COUNT      23
 #include "overlays/scenario/scenario.h"
 #include "sys/exe.h"
+
+enum {
+    SCENA05_DUMP_CELL_HANDLERS_COUNT = 2,
+    SCENA05_CONTEST_SEED_IDS_COUNT   = 8,
+    SCENA05_DUMP_CELL_TRIGGERS_COUNT = 12,
+    SCENA05_GAP_BYTES                = 0x40,
+};
 
 /* The scene starter func_801FD178 and func_801FD208 share. Every change must keep both members matching. */
 #define SCENA05_START_SCENE(event_flag, next_step)                                  \
@@ -23,13 +35,13 @@
 /* D_801FD5A8 */
 
 /* D_801FD5C0 */
-extern u8 g_SceneContestSeedIds[];
+extern u8 g_SceneContestSeedIds[SCENA05_CONTEST_SEED_IDS_COUNT];
 
 /* D_801FD644 */
 
 /* D_801FD668 */
-extern u8 g_SceneDumpCellTriggers[];
-extern s8 (*g_SceneDumpCellHandlers[])(void);
+extern u8 g_SceneDumpCellTriggers[SCENA05_DUMP_CELL_TRIGGERS_COUNT];
+extern s8 (*g_SceneDumpCellHandlers[SCENA05_DUMP_CELL_HANDLERS_COUNT])(void);
 
 /* Start the scene script at state 13 with its variables and first step cleared. */
 #define SCENE_ENTER_STATE_13()     \

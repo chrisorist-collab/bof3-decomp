@@ -1,7 +1,7 @@
 #include "scena13_00.h"
 
 /* D_801FBFB8 */
-SceneActorCallback g_SceneActorDispatch[4] ALIGNED(4) = {
+SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
     (SceneActorCallback)(void (*)(void))Scene_AdvanceActor,
     (SceneActorCallback)(void (*)(void))Scene_BeginColonyTalk,
     (SceneActorCallback)(void (*)(void))Scene_BeginDragnierReunion,

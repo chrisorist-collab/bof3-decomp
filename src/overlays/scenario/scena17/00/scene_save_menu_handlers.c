@@ -1,7 +1,7 @@
 #include "scena17_00.h"
 
 /* D_801F9DBC */
-Callback g_SceneSaveMenuStepHandlers[3] = {
+Callback g_SceneSaveMenuStepHandlers[SCENA17_SAVE_MENU_STEP_HANDLERS_COUNT] = {
     Scene_EnterSaveMenu,
     Scene_UpdateSaveMenu,
     Scene_ExitToTitle,

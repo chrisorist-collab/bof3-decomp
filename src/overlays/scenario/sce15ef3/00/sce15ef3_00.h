@@ -3,7 +3,16 @@
 
 /* The scenario/sce15ef3/00 overlay's local declarations. */
 
+#define SCENE_ENTITY_DISPATCH_COUNT 3
 #include "overlays/scenario/scenario.h"
+
+enum {
+    SCE15EF3_SCENARIO15_RED_FADE_MODE_HANDLERS_COUNT     = 3,
+    SCE15EF3_SCENARIO15_RED_GRADIENT_MODE_HANDLERS_COUNT = 3,
+    SCE15EF3_SCENARIO15_SCAN_MODE_HANDLERS_COUNT         = 3,
+    SCE15EF3_SCENARIO15_BEAM_MODE_HANDLERS_COUNT         = 5,
+    SCE15EF3_SCENARIO15_PILLAR_MODE_HANDLERS_COUNT       = 5,
+};
 
 #define SPARK_EMITTER_COUNT 8
 
@@ -16,16 +25,16 @@
 extern Step2    g_SceneSparkEmitterOffsets[SPARK_EMITTER_COUNT];
 /* D_801D27C0 */
 /* D_801D27CC */
-extern Callback g_SceneScenario15RedGradientModeHandlers[];
+extern Callback g_SceneScenario15RedGradientModeHandlers[SCE15EF3_SCENARIO15_RED_GRADIENT_MODE_HANDLERS_COUNT];
 /* D_801D27D8 */
-extern Callback g_SceneScenario15PillarModeHandlers[];
+extern Callback g_SceneScenario15PillarModeHandlers[SCE15EF3_SCENARIO15_PILLAR_MODE_HANDLERS_COUNT];
 /* D_801D27EC */
-extern Callback g_SceneScenario15BeamModeHandlers[];
+extern Callback g_SceneScenario15BeamModeHandlers[SCE15EF3_SCENARIO15_BEAM_MODE_HANDLERS_COUNT];
 /* D_801D2800 */
-extern Callback g_SceneScenario15RedFadeModeHandlers[];
+extern Callback g_SceneScenario15RedFadeModeHandlers[SCE15EF3_SCENARIO15_RED_FADE_MODE_HANDLERS_COUNT];
 
 /* D_801D280C */
-extern Callback g_SceneScenario15ScanModeHandlers[];
+extern Callback g_SceneScenario15ScanModeHandlers[SCE15EF3_SCENARIO15_SCAN_MODE_HANDLERS_COUNT];
 
 s32 Area_StepSparkEmitters(void);
 

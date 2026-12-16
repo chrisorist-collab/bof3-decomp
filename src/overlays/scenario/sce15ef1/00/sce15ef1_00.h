@@ -3,7 +3,16 @@
 
 /* The scenario/sce15ef1/00 overlay's local declarations. */
 
+#define SCENE_ENTITY_DISPATCH_COUNT 9
 #include "overlays/scenario/scenario.h"
+
+enum {
+    SCE15EF1_SCENARIO15_RING_MODES_COUNT     = 4,
+    SCE15EF1_SCENARIO15_DISSOLVE_MODES_COUNT = 6,
+    SCE15EF1_SCENARIO15_REFORM_MODES_COUNT   = 11,
+    SCE15EF1_SHARD_ORDER_COUNT               = 16,
+    SCE15EF1_WORLD_SPINS_COUNT               = 32,
+};
 
 #define AREA_SPIN_RADIUS     16
 #define AREA_SPIN_PITCH      (RANDOM_MASK(0x7FF) - 0x400)
@@ -12,11 +21,11 @@
 #define AREA_SPIN_FADE       0x40
 
 /* D_801D3954 */
-extern Callback g_Scenario15DissolveModes[];
+extern Callback g_Scenario15DissolveModes[SCE15EF1_SCENARIO15_DISSOLVE_MODES_COUNT];
 /* D_801D396C */
-extern Callback g_Scenario15RingModes[];
+extern Callback g_Scenario15RingModes[SCE15EF1_SCENARIO15_RING_MODES_COUNT];
 /* D_801D397C */
-extern Callback g_Scenario15ReformModes[];
+extern Callback g_Scenario15ReformModes[SCE15EF1_SCENARIO15_REFORM_MODES_COUNT];
 
 /* One of the sixteen effect slots in g_Scenario15EffectSlots. */
 #define EFFECT_SLOT_COUNT             16
@@ -33,7 +42,7 @@ extern AreaSpawnSlot g_Scenario15EffectSlots[EFFECT_SLOT_COUNT];
 extern RECT g_Scenario15CaptureRects[SCENARIO15_CAPTURE_RECT_COUNT];
 
 /* D_801D3B28 */
-extern SpinEffect g_WorldSpins[];
+extern SpinEffect g_WorldSpins[SCE15EF1_WORLD_SPINS_COUNT];
 /* D_801D40A8 */
 extern u16        g_Scenario15TrailDotCount;
 /* D_801D40AC */

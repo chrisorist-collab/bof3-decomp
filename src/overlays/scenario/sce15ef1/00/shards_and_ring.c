@@ -126,7 +126,7 @@ MATCH s32 Scene_Scenario15OrbDrawSparks(void) {
 MATCH static void Scene_Scenario15OrbDrawShard(const SpinEffect* spin) {
     SpinEffect* work;
     POLY_G3*    prim;
-    s32         point[3];
+    s32         point[VEC3_AXIS_COUNT];
     s16         fade;
     s16         temp;
     s16         shade;
@@ -289,7 +289,7 @@ MATCH void Scene_Scenario15DissolveSampleDots(void){SCENE_APPEND_TRAIL_DOTS()}
 
 /* func_801D26BC */
 MATCH void Scene_Scenario15DissolveScatterDots(void) {
-    u8        order[16];
+    u8        order[SCE15EF1_SHARD_ORDER_COUNT];
     u16       i;
     u16       j;
     u8        a;
@@ -548,7 +548,7 @@ MATCH void Scene_Scenario15ReformSampleDots(void){SCENE_APPEND_TRAIL_DOTS()}
 
 /* func_801D32F4 */
 MATCH void Scene_Scenario15ReformScatterDots(void) {
-    u8        order[16];
+    u8        order[SCE15EF1_SHARD_ORDER_COUNT];
     u16       i;
     u16       j;
     u8        a;

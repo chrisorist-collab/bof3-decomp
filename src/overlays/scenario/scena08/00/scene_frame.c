@@ -173,7 +173,7 @@ MATCH void Scene_SmallSparkleRingTighten(void) {
 
 /* func_801F7688 */
 MATCH void Scene_StartRippleDisc(void) {
-    s32     pos[3];
+    s32     pos[VEC3_AXIS_COUNT];
     DVECTOR screen;
     MATRIX  camera;
     Actor*  work;
@@ -560,9 +560,9 @@ MATCH static void Scene_DrawRippleOrb(s16 x, s16 y, s16 height, s16 width) {
 
 /* func_801F8534 */
 MATCH static void Scene_StepRippleOrb(void) {
-    s32     point[3];
+    s32     point[VEC3_AXIS_COUNT];
     DVECTOR sxy;
-    u8      camera[0x20];
+    u8      camera[SCENA08_CAMERA_WORK_BYTES];
     u16     screen_y;
 
     Camera_SetMatrix(camera);
@@ -702,7 +702,7 @@ MATCH static u8 Scene_SparksUpdate(void) {
     u8            i;
     s32           live;
     FallingSpark* spark;
-    u8            buffer[0x20];
+    u8            buffer[SCENA08_WORK_SCRATCH_BYTES];
 
     live = 0;
     GFX_AddDitheredDrawMode(GFX_LAYER_UI, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, FONT_TPAGE_X, FONT_TPAGE_Y));
@@ -1411,4 +1411,4 @@ MATCH void Scene_EnterDaunaMine(void) {
 }
 
 /* D_801FE964 */
-Callback g_SceneFrameHandlers[3] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
+Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};

@@ -432,13 +432,15 @@ MATCH static void Scene_ModeIdleSlot12(void) {
 }
 
 /* D_801FD5DC */
-Callback g_SceneFrameHandlers[3]  = {Scene_InitContestChapter, Scene_ModeEnterArea, Scene_ModeRun};
+Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_InitContestChapter, Scene_ModeEnterArea,
+                                                            Scene_ModeRun};
 /* D_801FD5E8 */
-Callback g_SceneStateHandlers[23] = {Scene_ModeIdle,         Scene_RunCafeVisit,         Scene_ModeIdleSlot2,
-                                     Scene_ModeIdleSlot3,    Scene_RunDumpBattle,        Scene_RunPecoBirth,
-                                     Scene_EndPlantReturn,   Scene_ShowPlantWarning,     Scene_RunPlantRest,
-                                     Scene_RunContestTravel, Scene_RunContestCheckin,    Scene_ShowGorgeWarning,
-                                     Scene_ModeIdleSlot12,   Scene_SwapArenaPartner,     Scene_PromptArenaEntry,
-                                     Scene_ModeIdleSlot15,   Scene_ContestFirstFightRun, Scene_EmitaiFightRun,
-                                     Scene_RunGarrMatch,     Scene_ShowGarrPrompt,       Scene_RunContestEnding,
-                                     Scene_RunArenaPan,      Scene_ShowArenaClosed};
+Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {
+    Scene_ModeIdle,         Scene_RunCafeVisit,         Scene_ModeIdleSlot2,
+    Scene_ModeIdleSlot3,    Scene_RunDumpBattle,        Scene_RunPecoBirth,
+    Scene_EndPlantReturn,   Scene_ShowPlantWarning,     Scene_RunPlantRest,
+    Scene_RunContestTravel, Scene_RunContestCheckin,    Scene_ShowGorgeWarning,
+    Scene_ModeIdleSlot12,   Scene_SwapArenaPartner,     Scene_PromptArenaEntry,
+    Scene_ModeIdleSlot15,   Scene_ContestFirstFightRun, Scene_EmitaiFightRun,
+    Scene_RunGarrMatch,     Scene_ShowGarrPrompt,       Scene_RunContestEnding,
+    Scene_RunArenaPan,      Scene_ShowArenaClosed};

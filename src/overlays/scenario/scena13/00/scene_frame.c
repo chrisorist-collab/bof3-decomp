@@ -751,17 +751,18 @@ MATCH void Scene_RunColonyPortal(void) {
 }
 
 /* D_801FBEF0 */
-Callback g_SceneEntityDispatch[3] = {Scene_DarkenInit, Scene_DarkenFade, Scene_DarkenHold};
+Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] = {Scene_DarkenInit, Scene_DarkenFade, Scene_DarkenHold};
 
 /* D_801FBEFC */
-Callback g_SceneActorModeHandlers[5]  = {Scene_MonologueInit, Scene_MonologueWait, Scene_MonologueFade,
-                                         Scene_MonologueNext, Scene_MonologueHold};
+Callback g_SceneActorModeHandlers[SCENE_ACTOR_MODE_HANDLER_COUNT] = {
+    Scene_MonologueInit, Scene_MonologueWait, Scene_MonologueFade, Scene_MonologueNext, Scene_MonologueHold};
 /* D_801FBF10 */
-Callback g_SceneSpiritModeHandlers[4] = {Scene_SpiritSpawn, Scene_SpiritMerge, Scene_SpiritFlash, Scene_ReleaseActors};
+Callback g_SceneSpiritModeHandlers[SCENA13_SPIRIT_MODE_HANDLERS_COUNT] = {Scene_SpiritSpawn, Scene_SpiritMerge,
+                                                                          Scene_SpiritFlash, Scene_ReleaseActors};
 
 /* D_801FBF20 */
-u8 g_SceneSpiritSpawn[20] = {0x00, 0x02, 0xA7, 0x00, 0x03, 0x03, 0x05, 0x21, 0x05, 0x1D,
-                             0x06, 0x02, 0x00, 0x48, 0xFF, 0xFF, 0x00, 0x74, 0x00, 0x00};
+u8 g_SceneSpiritSpawn[SCENA13_SPIRIT_SPAWN_COUNT] = {0x00, 0x02, 0xA7, 0x00, 0x03, 0x03, 0x05, 0x21, 0x05, 0x1D,
+                                                     0x06, 0x02, 0x00, 0x48, 0xFF, 0xFF, 0x00, 0x74, 0x00, 0x00};
 
 /* D_801FBF34 */
 ScenarioHandlers g_Scenario13Handlers = {
@@ -769,18 +770,19 @@ ScenarioHandlers g_Scenario13Handlers = {
 };
 
 /* D_801FBF48 */
-Callback g_SceneFrameHandlers[3] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
+Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_ModeStart, Scene_ModeEnterArea, Scene_ModeRun};
 
 /* D_801FBF54 */
-Callback g_SceneStateHandlers[9] = {Scene_ModeIdle,           Scene_RunKombinatArrival,  Scene_RunKombinatCamp,
-                                    Scene_RunColonyPortal,    Scene_RunFreighterArrival, Scene_RunRadioTuning,
-                                    Scene_DragnierSurfaceRun, Scene_RunElderFight,       Scene_RunDragnierExit};
+Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {
+    Scene_ModeIdle,           Scene_RunKombinatArrival,  Scene_RunKombinatCamp,
+    Scene_RunColonyPortal,    Scene_RunFreighterArrival, Scene_RunRadioTuning,
+    Scene_DragnierSurfaceRun, Scene_RunElderFight,       Scene_RunDragnierExit};
 
 /* D_801FBF78 */
-u8 g_SceneCampIntroSpawns[32] = {0x65, 0x04, 0x01, 0x01, 0x00, 0x12, 0x00, 0x14, 0x04, 0x02, 0x00,
-                                 0x80, 0xFF, 0xFF, 0x03, 0x01, 0x65, 0x04, 0x01, 0x01, 0x00, 0x12,
-                                 0x00, 0x14, 0x04, 0x02, 0x00, 0x81, 0xFF, 0xFF, 0x04, 0x02};
+u8 g_SceneCampIntroSpawns[SCENA13_CAMP_INTRO_SPAWNS_COUNT] = {
+    0x65, 0x04, 0x01, 0x01, 0x00, 0x12, 0x00, 0x14, 0x04, 0x02, 0x00, 0x80, 0xFF, 0xFF, 0x03, 0x01,
+    0x65, 0x04, 0x01, 0x01, 0x00, 0x12, 0x00, 0x14, 0x04, 0x02, 0x00, 0x81, 0xFF, 0xFF, 0x04, 0x02};
 /* D_801FBF98 */
-u8 g_SceneCampNightSpawns[32] = {0x63, 0x05, 0x01, 0x01, 0x05, 0x16, 0x05, 0x17, 0x04, 0x02, 0x00,
-                                 0x80, 0xFF, 0xFF, 0x09, 0x01, 0x63, 0x05, 0x01, 0x01, 0x05, 0x16,
-                                 0x05, 0x17, 0x04, 0x02, 0x00, 0x81, 0xFF, 0xFF, 0x0A, 0x02};
+u8 g_SceneCampNightSpawns[SCENA13_CAMP_NIGHT_SPAWNS_COUNT] = {
+    0x63, 0x05, 0x01, 0x01, 0x05, 0x16, 0x05, 0x17, 0x04, 0x02, 0x00, 0x80, 0xFF, 0xFF, 0x09, 0x01,
+    0x63, 0x05, 0x01, 0x01, 0x05, 0x16, 0x05, 0x17, 0x04, 0x02, 0x00, 0x81, 0xFF, 0xFF, 0x0A, 0x02};

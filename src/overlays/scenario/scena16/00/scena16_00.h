@@ -4,6 +4,12 @@
 /* The scena16 scenario overlay's local declarations. */
 #include "overlays/scenario/scenario.h"
 
+enum {
+    SCENA16_EVENT_HANDLERS_COUNT = 1,
+    SCENA16_FRAME_HANDLERS_COUNT = 3,
+    SCENA16_STATE_HANDLERS_COUNT = 5,
+};
+
 #define SCENA16_PALETTE_SRC g_AreaPaletteArena[0]
 #define SCENA16_VRAM_BASE   (0x80010000u)
 

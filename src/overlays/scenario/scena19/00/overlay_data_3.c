@@ -1,9 +1,9 @@
 #include "scena19_00.h"
 
 /* D_801F6DDC */
-Callback           g_SceneStateHandlers[1] ALIGNED(4) = {(Callback)Scene_DebugSpawnActor};
+Callback           g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4)  = {(Callback)Scene_DebugSpawnActor};
 /* D_801F6DE0 */
-SceneActorCallback g_SceneActorDispatch[1] ALIGNED(4) = {
+SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4) = {
     (SceneActorCallback)Scene_ActorIdleSlot0,
 };
 
