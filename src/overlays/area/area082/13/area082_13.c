@@ -984,10 +984,12 @@ MATCH void Area_ShowEntryDenied(void) {
 }
 
 /* D_801F5734 */
+PORT(const)
 Callback g_AreaAngelTowerRingModeHandlers[AREA082_ANGEL_TOWER_RING_MODE_HANDLERS_COUNT] = {
     Area_AngelTowerRingStart,  Area_AngelTowerRingGrow, Area_AngelTowerRingWait, Area_AngelTowerRingRise,
     Area_AngelTowerRingShrink, Area_AngelTowerRingAim,  Area_AngelTowerRingFall};
 /* D_801F5750 */
+PORT(const)
 Callback g_AreaAngelTowerSparkModeHandlers[AREA082_ANGEL_TOWER_SPARK_MODE_HANDLERS_COUNT] = {
     Area_AngelTowerSparkStart, Area_AngelTowerSparkRise, Area_AngelTowerSparkEmit, Area_AngelTowerSparkSettle,
     Area_AngelTowerSparkShrink};
@@ -1001,6 +1003,7 @@ Vec2S8 g_AreaAngelTowerSpinCorners[AREA082_ANGEL_TOWER_SPIN_CORNERS_COUNT] = {
 };
 
 /* D_801F576C */
+PORT(const)
 Callback g_AreaAngelTowerSpinStepHandlers[AREA_ANGEL_TOWER_SPIN_STEP_COUNT] = {
     Area_AngelTowerSpinStart,    Area_AngelTowerSpinPulse1,    Area_AngelTowerSpinPulse2, Area_AngelTowerSpinPulseEnd,
     Area_AngelTowerSpinTrailsIn, Area_AngelTowerSpinTrailsOut, Area_AngelTowerSpinTurn,   Area_AngelTowerSpinFade};

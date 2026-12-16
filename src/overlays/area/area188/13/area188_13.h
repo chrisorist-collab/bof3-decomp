@@ -46,14 +46,14 @@ extern u8 g_BlackShipDimShades[AREA188_DIM_SHADE_BYTES];
 /* The scratchpad work row the state dispatchers read. */
 /* The per-state handler tables the dispatchers index. */
 /* D_801F4DF4 */
-extern Callback g_AreaBlackShipPulseModeHandlers[AREA188_PULSE_MODE_COUNT];
+extern PORT(const) Callback g_AreaBlackShipPulseModeHandlers[AREA188_PULSE_MODE_COUNT];
 /* D_801F4DFC */
-extern Callback g_AreaBlackShipPulseReleaseModeHandlers[AREA188_PULSE_REL_MODE_COUNT];
+extern PORT(const) Callback g_AreaBlackShipPulseReleaseModeHandlers[AREA188_PULSE_REL_MODE_COUNT];
 /* D_801F4E04 */
-extern Callback g_AreaBlackShipLaunchHandlers[AREA188_LAUNCH_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaBlackShipLaunchHandlers[AREA188_LAUNCH_HANDLER_COUNT];
 /* The fade ramp index and the fade colour it selects. */
-extern u8       g_BlackShipDimRampIndex;
-extern u8       g_BlackShipDimShade;
+extern u8 g_BlackShipDimRampIndex;
+extern u8 g_BlackShipDimShade;
 
 #define AREA_SPAWN_SLOT_LIFE        0x10
 #define AREA_SPAWN_SLOT_RADIUS      0x100

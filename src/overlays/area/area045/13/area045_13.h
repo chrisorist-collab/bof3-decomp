@@ -30,17 +30,17 @@ extern WorldMapKey         g_AreaWyndiaWorldMapKeys[AREA045_KEY_COUNT];
 extern WorldMapPoint       g_AreaMapPoints[AREA045_MAP_POINT_COUNT];
 extern u16                 g_AreaWyndiaWorldMapSpots[AREA045_SPOT_ROW_COUNT][AREA045_SPOT_COL_COUNT];
 extern FishingLocationRow4 g_AreaWyndiaWorldMapSpotSelectors[AREA045_FISHING_SPOT_COUNT];
-extern u8             g_AreaWyndiaWorldMapManilloName[AREA045_MANILLO_NAME_BYTES]; /* the "Manillo" text at +0x10 */
+extern u8 g_AreaWyndiaWorldMapManilloName[AREA045_MANILLO_NAME_BYTES]; /* the "Manillo" text at +0x10 */
 /* The spawn step handler table indexed by the record's step byte. */
 /* D_801F5338 */
-extern Callback       g_AreaCellCodeStepHandlers[AREA045_CELL_CODE_STEP_HANDLERS_COUNT];
-extern Callback       g_AreaWyndiaWorldMapScreenModeHandlers[AREA045_WYNDIA_WORLD_MAP_SCREEN_MODE_HANDLERS_COUNT];
-extern Callback       g_AreaWyndiaWorldMapStepHandlers[AREA045_WYNDIA_WORLD_MAP_STEP_HANDLERS_COUNT];
-extern Callback       g_AreaWyndiaWorldMapSubStepHandlers[AREA045_WYNDIA_WORLD_MAP_SUB_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaCellCodeStepHandlers[AREA045_CELL_CODE_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaWyndiaWorldMapScreenModeHandlers[AREA045_WYNDIA_WORLD_MAP_SCREEN_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaWyndiaWorldMapStepHandlers[AREA045_WYNDIA_WORLD_MAP_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaWyndiaWorldMapSubStepHandlers[AREA045_WYNDIA_WORLD_MAP_SUB_STEP_HANDLERS_COUNT];
 extern u8             g_AreaWyndiaWorldMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
 extern WorldMapMarker g_AreaWyndiaWorldMapHUDMarkers[AREA_HUD_MARKER_COUNT];
 /* D_801F53E4 */
-extern Callback       g_AreaModeHandlers[AREA045_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA045_MODE_HANDLERS_COUNT];
 
 /* The steppers that reload the cell after every store select the volatile
  * declaration. */
@@ -53,7 +53,7 @@ extern Callback       g_AreaModeHandlers[AREA045_MODE_HANDLERS_COUNT];
 /* D_801F53F0 */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
 /* D_801F5400 */
-extern Callback g_AreaWyndiaWorldMapCloudModeHandlers[AREA045_WYNDIA_WORLD_MAP_CLOUD_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaWyndiaWorldMapCloudModeHandlers[AREA045_WYNDIA_WORLD_MAP_CLOUD_MODE_HANDLERS_COUNT];
 #define AREA_HUD_MASK_TABLE g_AreaWyndiaWorldMapHUDMarkers
 
 /* func_801F40C4 */

@@ -12,11 +12,11 @@
 #define AREA132_JUNK_BOAT_RING_MODE_HANDLERS_COUNT         3
 
 /* D_801F3DD8 */
-extern Callback g_AreaModeHandlers[AREA132_MODE_HANDLERS_COUNT];
-extern Callback g_AreaJunkBoatEffectModeHandlers[AREA132_JUNK_BOAT_EFFECT_MODE_HANDLERS_COUNT];
-extern Callback g_AreaJunkBoatEffectBurstStepHandlers[AREA132_JUNK_BOAT_EFFECT_BURST_STEP_HANDLERS_COUNT];
-extern Callback g_AreaJunkBoatRingModeHandlers[AREA132_JUNK_BOAT_RING_MODE_HANDLERS_COUNT];
-extern u8*      g_AreaJunkBoatEffectSlotCursor;
+extern PORT(const) Callback g_AreaModeHandlers[AREA132_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaJunkBoatEffectModeHandlers[AREA132_JUNK_BOAT_EFFECT_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaJunkBoatEffectBurstStepHandlers[AREA132_JUNK_BOAT_EFFECT_BURST_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaJunkBoatRingModeHandlers[AREA132_JUNK_BOAT_RING_MODE_HANDLERS_COUNT];
+extern u8* g_AreaJunkBoatEffectSlotCursor;
 
 /* The spawn slot's draw and step; the update passes the slot it advances. */
 /* func_801F3560 */
@@ -43,6 +43,6 @@ void Area_SpawnType74(void);
 void Area_JunkBoatDisableSceneMode(void);
 
 #define AREA132_STEP_HANDLER_COUNT 3
-extern Callback g_AreaStepHandlers[AREA132_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA132_STEP_HANDLER_COUNT];
 
 #endif

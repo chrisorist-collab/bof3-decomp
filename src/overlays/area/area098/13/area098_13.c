@@ -610,15 +610,19 @@ MATCH static void Area_DeisDrawRing(WorldPos* pos, s32 orange_radius, s32 black_
 }
 
 /* D_801F5F68 */
+PORT(const)
 Callback g_AreaDeisDissolveModeHandlers[AREA098_DISSOLVE_MODE_COUNT] = {
     Area_DeisDissolveStart, Area_DeisDissolveCopyImage, Area_DeisDissolveScatter, Area_DeisDissolveShuffle,
     Area_DeisDissolveTwinkle};
 /* D_801F5F7C */
+PORT(const)
 Callback g_AreaDeisRayModeHandlers[AREA098_RAY_MODE_COUNT] = {Area_DeisRayStart, Area_DeisRayCharge, Area_DeisRayBlast};
 /* D_801F5F88 */
+PORT(const)
 Callback g_AreaDeisBurstModeHandlers[AREA098_BURST_MODE_COUNT] = {
     Area_DeisBurstStart,  Area_DeisBurstGrow, Area_DeisGlowHold,     Area_DeisBurstRise, Area_UpdateSpawn,
     Area_DeisBurstLaunch, Area_DeisBurstFly,  Area_DeisBurstFlyWait, Area_DeisBurstFade};
 /* D_801F5FAC */
+PORT(const)
 Callback g_AreaDeisMoteModeHandlers[AREA098_MOTE_MODE_COUNT] = {Area_DeisMoteStart, Area_DeisMoteRise,
                                                                 Area_DeisMoteWall, Area_DeisMoteWallFade};

@@ -151,6 +151,7 @@ MATCH static void Area_BridgeSetWalkFlag(void) {
 }
 
 /* D_801F3330 */
+PORT(const)
 Callback g_AreaBridgeBackdropStepHandlers[AREA060_BRIDGE_BACKDROP_STEP_HANDLERS_COUNT] = {Area_BridgeBackdropStart,
                                                                                           Area_BridgeDrawBackdrop};
 

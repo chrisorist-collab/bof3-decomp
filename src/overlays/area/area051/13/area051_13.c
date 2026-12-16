@@ -232,6 +232,7 @@ u8 g_AreaScript14_6[AREA051_SCRIPT_14_6_BYTES] = {13, 0, 0, 0, 0, 235, 255, 0};
 u8* g_AreaScripts14[AREA051_SCRIPTS_14_COUNT] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2, g_AreaScript14_3,
                                                  g_AreaScript14_4, g_AreaScript14_5, g_AreaScript14_6};
 
+PORT(const)
 Callback g_AreaSteps[AREA051_STEPS_COUNT] = {UI_MessageAnswerSelect, Area_MyrnegCheckFloorDamage,
                                              Area_MyrnegFollowSourceActor};
 

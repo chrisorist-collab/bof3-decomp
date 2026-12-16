@@ -80,16 +80,16 @@ ASSERT_SIZE(AreaPosEntry, 0x04);
 
 /* The game-overlay state bytes the cancel path resets. */
 /* D_801F56E8 */
-extern Callback     g_AreaZombieDragonShardsModeHandlers[AREA108_ZOMBIE_DRAGON_SHARDS_MODE_HANDLERS_COUNT];
-extern Callback     g_AreaZombieDragonShardStepHandlers[AREA108_ZOMBIE_DRAGON_SHARD_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaZombieDragonShardsModeHandlers[AREA108_ZOMBIE_DRAGON_SHARDS_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaZombieDragonShardStepHandlers[AREA108_ZOMBIE_DRAGON_SHARD_STEP_HANDLERS_COUNT];
 /* D_801F56FC */
-extern Callback     g_AreaZombieDragonDiscModeHandlers[AREA108_ZOMBIE_DRAGON_DISC_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaZombieDragonDiscModeHandlers[AREA108_ZOMBIE_DRAGON_DISC_MODE_HANDLERS_COUNT];
 /* D_801F637C */
 extern AreaPosEntry g_AreaZombieDragonActorPositions[AREA108_POS_ENTRY_COUNT];
 /* D_801F63A0 */
 extern AreaPosEntry g_AreaZombieDragonBossPositions[AREA108_POS_ENTRY_COUNT];
 /* D_801F63C4 */
-extern Callback     g_AreaSubStepHandlers[AREA108_SUB_STEP_COUNT];
+extern PORT(const) Callback g_AreaSubStepHandlers[AREA108_SUB_STEP_COUNT];
 /* D_801F63CC */
 extern SceneTrigger g_AreaZombieDragonTriggers[AREA108_TRIGGER_COUNT];
 /* D_801F63DC */
@@ -141,6 +141,6 @@ void Area_ScriptWaitLowerCells(void);
 void Area_DoNothing(void);
 
 #define AREA108_STEP_HANDLER_COUNT 4
-extern Callback g_AreaStepHandlers[AREA108_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA108_STEP_HANDLER_COUNT];
 
 #endif

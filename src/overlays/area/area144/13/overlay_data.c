@@ -18,8 +18,9 @@ VECTOR g_DragnierPanePoints[AREA144_PANE_POINT_COUNT] ALIGNED(4) = {
     {0,          0,          0,          0}
 };
 /* D_801F3E60 */
-u16      g_DragnierPaneSounds[AREA144_PANE_SOUND_SLOTS] ALIGNED(4)            = {0x0202, 0x0204, 0x0205, 0x0000};
+u16 g_DragnierPaneSounds[AREA144_PANE_SOUND_SLOTS] ALIGNED(4) = {0x0202, 0x0204, 0x0205, 0x0000};
 /* D_801F3E68 */
+PORT(const)
 Callback g_AreaDragnierPanesModeHandlers[AREA144_PANES_MODE_COUNT] ALIGNED(4) = {
     (Callback)Area_DragnierStart,        (Callback)Area_DragnierFadeWhenSettled,
     (Callback)Area_DragnierWaitPanes,    (Callback)Area_DragnierRestoreDrawFlags,
@@ -197,8 +198,9 @@ u8  g_DragnierElderSetupChain0[AREA144_SETUP_CHAIN0_BYTES] ALIGNED(4) = {
     0xF1, 0x0B, 0x07, 0xF1, 0x0B, 0x00, 0xD0, 0x00, 0x00, 0x47, 0xFD, 0xD0, 0x00, 0x00, 0x48, 0xD0,
     0x08, 0x80, 0x03, 0xFE, 0xFD, 0xD0, 0x00, 0x00, 0x48, 0xD0, 0x08, 0x80, 0x03, 0xFE, 0xFF, 0x00};
 /* D_801F48F4 */
-u8*      g_DragnierElderSetupLists[AREA144_SETUP_LIST_COUNT]              = {(u8*)g_DragnierElderSetupChain0};
+u8* g_DragnierElderSetupLists[AREA144_SETUP_LIST_COUNT] = {(u8*)g_DragnierElderSetupChain0};
 /* D_801F48F8 */
+PORT(const)
 Callback g_DragnierElderAreaScripts[AREA144_AREA_SCRIPT_COUNT] ALIGNED(4) = {(Callback)Area_PickSceneScript,
                                                                              (Callback)Area_DragnierWalkToY29Half,
                                                                              (Callback)Area_DragnierSkipIfThirdIsRei,

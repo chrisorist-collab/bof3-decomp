@@ -303,6 +303,7 @@ u8* g_AreaCameraScripts[AREA023_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0, g_
                                                          g_AreaCameraScript3, g_AreaCameraScript4, g_AreaCameraScript5,
                                                          g_AreaCameraScript6};
 
+PORT(const)
 Callback g_AreaSteps[AREA023_STEPS_COUNT] = {UI_MessageClear,        UI_MessageClearRequest, Area_ClearCellCodes,
                                              Area_SetCellCodes,      Area_TiltCameraUp,      Area_TiltCameraDown,
                                              Area_ResetCameraOffsetY};

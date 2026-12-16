@@ -9,7 +9,7 @@
 #define AREA036_MODE_HANDLERS_COUNT 2
 
 /* Step tables the step bytes selects. */
-extern void (*g_AreaModeHandlers[AREA036_MODE_HANDLERS_COUNT])(void);
+extern PORT(const) Callback g_AreaModeHandlers[AREA036_MODE_HANDLERS_COUNT];
 
 /* The scratchpad work object's loader hook. */
 

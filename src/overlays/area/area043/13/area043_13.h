@@ -12,7 +12,7 @@
 /* func_80196718 */
 
 /* D_801F37F8 */
-extern Callback g_AreaActorStepHandlers[AREA043_ACTOR_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaActorStepHandlers[AREA043_ACTOR_STEP_HANDLERS_COUNT];
 
 /* func_801F2C48 */
 void Area_MikbaFadeOutStart(void);

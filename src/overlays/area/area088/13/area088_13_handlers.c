@@ -1,17 +1,20 @@
 #include "area088_13.h"
 
 /* D_801F61A0 */
+PORT(const)
 Callback g_UrkanTapaMapCellStepHandlers[AREA088_CELL_STEP_COUNT] = {
     Area_WorldMapMarkerInit, Area_WorldMapSelectKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
     Area_ActorZoomOut};
 /* D_801F61B4 */
-Callback g_UrkanTapaMapScreenModeHandlers[AREA088_SCREEN_MODE_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
+PORT(const) Callback g_UrkanTapaMapScreenModeHandlers[AREA088_SCREEN_MODE_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
 /* D_801F61BC */
+PORT(const)
 Callback g_AreaStepHandlers[AREA088_STEP_HANDLER_COUNT] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update,
                                                            Area_SlideHUDBannerLeft};
 /* D_801F61CC */
-Callback g_AreaSubStepHandlers[AREA088_SUB_STEP_COUNT]  = {Area_SetScreenBottom, Area_RaiseHUDBanner,
-                                                           Area_CountHUDBannerHold, Area_StepHUDBannerDown};
+PORT(const)
+Callback g_AreaSubStepHandlers[AREA088_SUB_STEP_COUNT] = {Area_SetScreenBottom, Area_RaiseHUDBanner,
+                                                          Area_CountHUDBannerHold, Area_StepHUDBannerDown};
 
 /* D_801F61DC */
 u8 g_UrkanTapaMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES] ALIGNED(4) = {
@@ -32,5 +35,6 @@ WorldMapMarker g_UrkanTapaMapHUDMarkers[AREA_HUD_MARKER_COUNT] ALIGNED(4) = {
 };
 
 /* D_801F624C */
+PORT(const)
 Callback g_UrkanTapaMapFlockModeHandlers[AREA088_FLOCK_MODE_COUNT] = {Area_ActorSpawnFlock, Area_ActorStartFlying,
                                                                       Area_ActorFly};

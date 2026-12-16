@@ -796,6 +796,7 @@ AreaDefRow g_AreaDefRows[AREA026_DEF_ROWS_COUNT] = {
     {{7, 255, 0, 0}, g_AreaDefTarget0}
 };
 
+PORT(const)
 Callback g_AreaSteps[AREA026_STEPS_COUNT] = {Area_AnswerPickMessageScript,
                                              UI_MessageAnswerSelectValue,
                                              Area_SwitchGuardWatchY,

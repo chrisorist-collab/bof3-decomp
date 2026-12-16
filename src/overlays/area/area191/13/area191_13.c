@@ -449,6 +449,7 @@ MATCH void Area_DesertCampAdvanceDayOnFlag(void) {
 }
 
 /* D_801F3C54 */
+PORT(const)
 Callback g_AreaDesertCampTintModeHandlers[AREA191_DESERT_CAMP_TINT_MODE_HANDLERS_COUNT] = {
     Area_DesertCampTintStart, Area_DesertCampTintBrighten, Area_DesertCampTintWaitMessage, Area_DrawScreenTintOp};
 
@@ -576,6 +577,7 @@ u8* g_AreaSetupLists[AREA191_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetu
                                                    g_AreaSetupChain3, g_AreaSetupChain4, g_AreaSetupChain5,
                                                    g_AreaSetupChain6};
 
+PORT(const)
 Callback g_AreaSteps[AREA191_STEPS_COUNT] = {
     Area_AnswerSelectMessage, Area_SceneResumeAfterMessage, Area_AnswerPickRecordPair,
     Area_AnswerCampMessage,   Area_RunSelectEventStep,      Area_AnswerBreakCamp,
@@ -613,6 +615,7 @@ ScriptSelectorSpec g_AreaDesertCampFirstAnswerArgs[AREA191_ANSWER_COUNT] ALIGNED
 };
 
 /* D_801F41DC */
+PORT(const)
 Callback g_AreaDesertCampPulseStepHandlers[AREA191_DESERT_CAMP_PULSE_STEP_HANDLERS_COUNT] = {
     Area_DesertCampPulseStart, Area_DesertCampPulseGrow, Area_DesertCampPulseShrink};
 

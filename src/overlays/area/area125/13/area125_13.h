@@ -23,12 +23,12 @@
 #define AREA125_PROJ_SIZE_COUNT        2
 #define AREA125_CAMERA_MATRIX_BYTES    0x30
 
-extern DVECTOR  g_AreaDesertBattlefieldQuadSpriteOrigins[AREA125_QUAD_SPRITE_SLOT_COUNT];
-extern DVECTOR  g_AreaDesertBattlefieldQuadSpriteVelocities[AREA125_QUAD_SPRITE_SLOT_COUNT];
-extern Callback g_AreaDesertBattlefieldQuadSpriteModeHandlers[AREA125_MODE_HANDLER_COUNT];
-extern u8       g_AreaDesertBattlefieldWaveSpawnCounts[AREA125_WAVE_COUNT];
-extern u8       g_AreaDesertBattlefieldWaveIntervals[AREA125_WAVE_COUNT];
-extern u8       g_AreaDesertBattlefieldQuadSpriteWave;
+extern DVECTOR g_AreaDesertBattlefieldQuadSpriteOrigins[AREA125_QUAD_SPRITE_SLOT_COUNT];
+extern DVECTOR g_AreaDesertBattlefieldQuadSpriteVelocities[AREA125_QUAD_SPRITE_SLOT_COUNT];
+extern PORT(const) Callback g_AreaDesertBattlefieldQuadSpriteModeHandlers[AREA125_MODE_HANDLER_COUNT];
+extern u8 g_AreaDesertBattlefieldWaveSpawnCounts[AREA125_WAVE_COUNT];
+extern u8 g_AreaDesertBattlefieldWaveIntervals[AREA125_WAVE_COUNT];
+extern u8 g_AreaDesertBattlefieldQuadSpriteWave;
 
 void Area_DesertBattlefieldQuadSpritesInit(void);
 void Area_DesertBattlefieldQuadSpritesLaunch(void);

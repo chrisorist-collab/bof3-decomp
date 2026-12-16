@@ -13,8 +13,8 @@
 
 /* The party position in 16.16 fixed point. */
 /* The payload's per-state handler table and its entry coordinate pairs. */
-extern Callback g_AreaSample1DoorStepHandlers[AREA158_SAMPLE_1_DOOR_STEP_HANDLERS_COUNT];
-extern u8       g_AreaSample1DoorCells[AREA158_SAMPLE_1_DOOR_CELLS_BYTES];
+extern PORT(const) Callback g_AreaSample1DoorStepHandlers[AREA158_SAMPLE_1_DOOR_STEP_HANDLERS_COUNT];
+extern u8 g_AreaSample1DoorCells[AREA158_SAMPLE_1_DOOR_CELLS_BYTES];
 
 /* func_801F2C48 */
 void Area_SampleDoorStart(void);

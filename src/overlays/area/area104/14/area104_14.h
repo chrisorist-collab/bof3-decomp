@@ -24,21 +24,21 @@ extern TorchGaugeCells g_AreaTorchGaugeCells;
 extern u8              g_AreaTidalCavesTimerFormat[AREA104_TIDAL_CAVES_TIMER_FORMAT_BYTES];
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey     g_AreaTidalCavesWorldMapKeys[AREA104_TIDAL_CAVES_WORLD_MAP_KEYS_COUNT];
-extern Callback        g_AreaTidalCavesScreenModeHandlers[AREA104_TIDAL_CAVES_SCREEN_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaTidalCavesScreenModeHandlers[AREA104_TIDAL_CAVES_SCREEN_MODE_HANDLERS_COUNT];
 /* D_801F6A78 */
-extern Callback        g_AreaModeHandlers[AREA104_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA104_MODE_HANDLERS_COUNT];
 /* D_801F6A80 */
-extern Callback        g_AreaStepHandlers[AREA_WORLD_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA_WORLD_STEP_HANDLER_COUNT];
 /* D_801F6A90 */
-extern Callback        g_AreaSubStepHandlers[AREA104_SUB_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaSubStepHandlers[AREA104_SUB_STEP_HANDLERS_COUNT];
 
 /* The map arrow sprite's width, height, u and v per sprite id. */
 extern u8 g_AreaTidalCavesHUDSpriteCells[AREA104_TIDAL_CAVES_HUD_SPRITE_CELLS_BYTES];
 #define AREA_HUD_SPRITE_CELLS g_AreaTidalCavesHUDSpriteCells
 /* The word the torch flame's palette swap writes each eighth frame. */
 /* D_800396C6 declared in area/area.h. */
-extern Callback g_AreaTidalCavesWalkStepHandlers[AREA104_TIDAL_CAVES_WALK_STEP_HANDLERS_COUNT];
-extern Callback g_AreaTidalCavesTorchModeHandlers[AREA104_TIDAL_CAVES_TORCH_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaTidalCavesWalkStepHandlers[AREA104_TIDAL_CAVES_WALK_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaTidalCavesTorchModeHandlers[AREA104_TIDAL_CAVES_TORCH_MODE_HANDLERS_COUNT];
 
 /* The three x then three y corners of each of the four triangles the torch flame draws. */
 extern u16 g_AreaTidalCavesMinimapFrameTriangles[AREA104_TIDAL_CAVES_MINIMAP_FRAME_TRIANGLES_ROWS]

@@ -294,6 +294,7 @@ u8 g_AreaSetupChain2[AREA043_SETUP_CHAIN_2_BYTES] = {241, 11,  4,   208, 0,   0,
 
 u8* g_AreaSetupLists[AREA043_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA043_AREA_SCRIPTS_COUNT] = {Area_UpdateActorStep, Area_MikbaSpawnEffect,
                                                           Area_MikbaSetupFadeActor};
 
@@ -319,4 +320,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F37F8 */
+PORT(const)
 Callback g_AreaActorStepHandlers[AREA043_ACTOR_STEP_HANDLERS_COUNT] = {Area_MikbaFadeOutStart, Area_MikbaFadeOutStep};

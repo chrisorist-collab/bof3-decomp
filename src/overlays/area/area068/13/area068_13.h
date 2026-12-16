@@ -49,33 +49,33 @@ enum WellMode {
 #define AREA068_SLIDE_OFFSET_COUNT   16
 #define AREA068_DEF_TARGET0_COUNT    8
 
-extern u8       g_WellTimeLimits[WELL_TIME_LIMIT_COUNT];
-extern Callback g_WellPoseStepHandlers[AREA068_WELL_POSE_STEP_COUNT];
+extern u8 g_WellTimeLimits[WELL_TIME_LIMIT_COUNT];
+extern PORT(const) Callback g_WellPoseStepHandlers[AREA068_WELL_POSE_STEP_COUNT];
 /* D_801F4004 */
-extern Callback g_AreaModeHandlers[AREA068_MODE_COUNT];
-extern u8       g_AreaCafeType4ActorSelections[AREA068_CHAR_SELECTION_COUNT];
-extern u8       g_AreaCafeType13ActorSelections[AREA068_CHAR_SELECTION_COUNT];
-extern u16      g_AreaAnswerScriptMessages[AREA068_ANSWER_MESSAGE_COUNT];
-extern u16      g_AreaCafeWellAnswerMessages[AREA068_ANSWER_MESSAGE_COUNT];
-extern Callback g_AreaCafeSlideSmallStepHandlers[AREA068_SLIDE_STEP_COUNT];
-extern s8       g_AreaCafeSlideSmallOffsets[AREA068_SLIDE_OFFSET_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA068_MODE_COUNT];
+extern u8  g_AreaCafeType4ActorSelections[AREA068_CHAR_SELECTION_COUNT];
+extern u8  g_AreaCafeType13ActorSelections[AREA068_CHAR_SELECTION_COUNT];
+extern u16 g_AreaAnswerScriptMessages[AREA068_ANSWER_MESSAGE_COUNT];
+extern u16 g_AreaCafeWellAnswerMessages[AREA068_ANSWER_MESSAGE_COUNT];
+extern PORT(const) Callback g_AreaCafeSlideSmallStepHandlers[AREA068_SLIDE_STEP_COUNT];
+extern s8 g_AreaCafeSlideSmallOffsets[AREA068_SLIDE_OFFSET_COUNT];
 
-extern Callback g_AreaCafeSlideWideStepHandlers[AREA068_SLIDE_STEP_COUNT];
-extern s8       g_AreaCafeSlideWideOffsets[AREA068_SLIDE_OFFSET_COUNT];
+extern PORT(const) Callback g_AreaCafeSlideWideStepHandlers[AREA068_SLIDE_STEP_COUNT];
+extern s8  g_AreaCafeSlideWideOffsets[AREA068_SLIDE_OFFSET_COUNT];
 /* D_801F4DFC */
-extern u8       g_WellLowerTimer;
+extern u8  g_WellLowerTimer;
 /* D_801F4E00 */
-extern u8       g_WellRaiseTimer;
+extern u8  g_WellRaiseTimer;
 /* D_801F4E04 */
-extern u16      g_WellPressCount;
+extern u16 g_WellPressCount;
 /* D_801F4E08 */
-extern u16      g_WellLowerCount;
+extern u16 g_WellLowerCount;
 /* D_801F4E0C */
-extern u8       g_WellIdleFrames;
+extern u8  g_WellIdleFrames;
 /* D_801F4E10 */
-extern u8       g_WellSwishStep;
+extern u8  g_WellSwishStep;
 /* D_801F4E14 */
-extern u16      g_WellSwishButtons;
+extern u16 g_WellSwishButtons;
 
 /* One tick of the lowering timer: running out stores the press count and ends the phase; a press counts
  * and takes press_mode, otherwise idle_mode. */

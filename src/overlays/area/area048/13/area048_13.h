@@ -40,9 +40,9 @@ typedef struct AreaBeamHazardRow {
 ASSERT_SIZE(AreaBeamHazardRow, 2);
 
 /* D_801F4D68 */
-extern Callback          g_AreaModeHandlers[AREA048_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA048_MODE_HANDLERS_COUNT];
 extern AreaBeamHazardRow g_AreaMomoTowerBeamHazards[AREA_MOMO_TOWER_BEAM_HAZARD_COUNT];
-extern Callback          g_AreaMomoTowerDoorStepHandlers[AREA048_DOOR_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaMomoTowerDoorStepHandlers[AREA048_DOOR_STEP_HANDLERS_COUNT];
 #define AREA_DOOR_QUAD_COUNT 8
 #define AREA_DOOR_MODE_COUNT 2
 /* The vertex triplets the curtain projects: x, y and z bytes, four per quad. */
@@ -60,15 +60,15 @@ extern AreaDoorTileVariants g_AreaMomoTowerDoorQuadTiles[AREA_DOOR_QUAD_COUNT];
 
 extern s8 g_AreaMomoTowerDoorQuadLayers[AREA_DOOR_QUAD_COUNT][AREA_DOOR_MODE_COUNT][VEC2_AXIS_COUNT];
 
-extern Callback g_AreaMomoTowerLightColumnStepHandlers[AREA048_LIGHT_COLUMN_STEP_HANDLERS_COUNT];
-extern u8       g_AreaMomoTowerLightUpFrames[AREA_MOMO_TOWER_LIGHT_FRAME_COUNT];
-extern u8       g_AreaMomoTowerDimOutFrames[AREA_MOMO_TOWER_LIGHT_FRAME_COUNT];
-extern u8       g_AreaMomoTowerFlickerFrames[AREA_MOMO_TOWER_LIGHT_FRAME_COUNT];
+extern PORT(const) Callback g_AreaMomoTowerLightColumnStepHandlers[AREA048_LIGHT_COLUMN_STEP_HANDLERS_COUNT];
+extern u8 g_AreaMomoTowerLightUpFrames[AREA_MOMO_TOWER_LIGHT_FRAME_COUNT];
+extern u8 g_AreaMomoTowerDimOutFrames[AREA_MOMO_TOWER_LIGHT_FRAME_COUNT];
+extern u8 g_AreaMomoTowerFlickerFrames[AREA_MOMO_TOWER_LIGHT_FRAME_COUNT];
 /* The ground patch tables Area_LightColumnDrawGlow samples by mode: cell x, cell y, height and radius. */
-extern u8       g_AreaMomoTowerLightGlowCellsX[AREA_MOMO_TOWER_LIGHT_GLOW_COUNT];
-extern u8       g_AreaMomoTowerLightGlowCellsY[AREA_MOMO_TOWER_LIGHT_GLOW_COUNT];
-extern u8       g_AreaMomoTowerLightGlowHeights[AREA_MOMO_TOWER_LIGHT_GLOW_COUNT];
-extern u8       g_AreaMomoTowerLightGlowRadii[AREA_MOMO_TOWER_LIGHT_GLOW_COUNT];
+extern u8 g_AreaMomoTowerLightGlowCellsX[AREA_MOMO_TOWER_LIGHT_GLOW_COUNT];
+extern u8 g_AreaMomoTowerLightGlowCellsY[AREA_MOMO_TOWER_LIGHT_GLOW_COUNT];
+extern u8 g_AreaMomoTowerLightGlowHeights[AREA_MOMO_TOWER_LIGHT_GLOW_COUNT];
+extern u8 g_AreaMomoTowerLightGlowRadii[AREA_MOMO_TOWER_LIGHT_GLOW_COUNT];
 
 /* func_801F41F0 */
 void Area_LightColumnCopyFrame(s32 page, s32 column);

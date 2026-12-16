@@ -457,17 +457,20 @@ MATCH static void Area_TimerDrawCount(void) {
 /* Shared code, placed here for link order. */
 #include "shared/Menu_DrawHeaderBar.inc.c"
 
+PORT(const)
 Callback g_AreaModeHandlers[AREA008_MODE_HANDLERS_COUNT] = {
     Area_TrialStart,    Area_TrialBegin, Area_TrialWaitReady, Area_TrialCountdown,   Area_DrawSelectMode,
     Area_TrialCooldown, Area_TrialHit,   Area_TrialWaitSwing, Area_RedrawSelectMode, Area_TrialEnd,
 };
 /* D_801F46B0 */
+PORT(const)
 Callback g_AreaTargetModeHandlers[AREA008_TARGET_MODE_HANDLERS_COUNT] = {
     Area_TargetStart,  Area_TargetArm,        Area_TargetCue,         Area_TargetStrike,     Area_TargetWaitMiss,
     Area_TargetRearm,  Area_DoNothing,        Area_TargetWaitSplit,   Area_TargetResetSplit, Area_DoNothing9,
     Area_TargetRecoil, Area_TargetWaitRecoil, Area_TargetResetRecoil, Area_DoNothing13,      Area_TargetEnd,
 };
 /* D_801F46EC */
+PORT(const)
 Callback g_AreaMode2ModeHandlers[AREA008_MODE_2_MODE_HANDLERS_COUNT] = {
     Area_TimerStart,
     Area_TimerTick,

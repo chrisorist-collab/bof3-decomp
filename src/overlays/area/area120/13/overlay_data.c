@@ -5,20 +5,23 @@ RectU16 g_AreaCliffGaistImageRect ALIGNED(4) = {
     {48, 54, 80, 72}
 };
 /* D_801F43C0 */
+PORT(const)
 Callback g_AreaCliffGaistSparkModeHandlers[AREA120_SPARK_MODE_COUNT] ALIGNED(4) = {
     (Callback)Area_GaistSparksStart, (Callback)Area_GaistSparksGather, (Callback)Area_GaistSparksWait,
     (Callback)Area_GaistSparksClear};
 /* D_801F43D0 */
+PORT(const)
 Callback g_AreaCliffGaistTileModeHandlers[AREA120_TILE_MODE_COUNT] ALIGNED(4) = {
     (Callback)Area_GaistTilesCapture, (Callback)Area_GaistTilesReadImage, (Callback)Area_GaistTilesScatter,
     (Callback)Area_GaistTilesActivate, (Callback)Area_GaistTilesFall};
 /* D_801F43E4 */
-u8 g_AreaCliffGaistSparkSideToggle ALIGNED(4)                                                             = 0x00;
-static u8                          s_gap_801F43E5                                                         = 0x2E;
-static u8                          s_gap_801F43E6                                                         = 0x65;
-static u8                          s_gap_801F43E7                                                         = 0x6F;
+u8 g_AreaCliffGaistSparkSideToggle ALIGNED(4)     = 0x00;
+static u8                          s_gap_801F43E5 = 0x2E;
+static u8                          s_gap_801F43E6 = 0x65;
+static u8                          s_gap_801F43E7 = 0x6F;
 /* D_801F43E8 */
-Callback                           g_AreaCliffGaistPulseStepHandlers[AREA120_PULSE_STEP_COUNT] ALIGNED(4) = {
+PORT(const)
+Callback g_AreaCliffGaistPulseStepHandlers[AREA120_PULSE_STEP_COUNT] ALIGNED(4) = {
     (Callback)Area_GaistPulsePlace,   (Callback)Area_GaistPulseWaitBattle, (Callback)Area_GaistPulseTrackBattle,
     (Callback)Area_GaistPulseFadeOut, (Callback)Area_GaistPulseFlare,      (Callback)Area_GaistPulseStep,
     (Callback)Area_GaistPulseRecoil};
@@ -203,9 +206,10 @@ u8  g_AreaCliffGaistSetupChain[AREA120_SETUP_CHAIN_BYTES] ALIGNED(4) = {
     0xF0, 0x0B, 0x02, 0xD0, 0x00, 0x00, 0x0B, 0xFD, 0xD0, 0x00, 0x00, 0x05, 0xFE, 0xFF,
     0x00, 0x00, 0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08, 0x80, 0x0C, 0xFF, 0x00, 0x00, 0x00};
 /* D_801F4EDC */
-u8*      g_AreaCliffGaistSetupLists[AREA120_SETUP_LIST_COUNT] = {(u8*)g_AreaCliffGaistSetupChain,
-                                                                 (u8*)g_AreaCliffGaistSetupChain + 0x10};
+u8* g_AreaCliffGaistSetupLists[AREA120_SETUP_LIST_COUNT] = {(u8*)g_AreaCliffGaistSetupChain,
+                                                            (u8*)g_AreaCliffGaistSetupChain + 0x10};
 /* D_801F4EE4 */
+PORT(const)
 Callback g_AreaCliffGaistSteps[AREA120_STEP_COUNT] ALIGNED(4) = {
     (Callback)Area_AnswerPickScript, (Callback)Area_AnswerGaistScript, (Callback)Area_AnswerTakeYourTime};
 /* D_801F4EF0 */

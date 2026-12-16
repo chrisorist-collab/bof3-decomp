@@ -23,22 +23,22 @@
 #define AREA008_TRIAL_TIMER_COUNT            1
 FAKE_ALIAS_DECL(u16 D_80146876[AREA008_TRIAL_TIMER_COUNT]);
 /* D_801F2C14 */
-extern char        g_AreaScoreFormat[AREA008_SCORE_FORMAT_BYTES];
+extern char g_AreaScoreFormat[AREA008_SCORE_FORMAT_BYTES];
 /* D_801F4674 */
-extern u8          g_AreaCueDelays[AREA008_CUE_DELAYS_BYTES];
+extern u8   g_AreaCueDelays[AREA008_CUE_DELAYS_BYTES];
 /* D_801F4680 */
-extern u8          g_AreaCooldownDelays[AREA008_COOLDOWN_DELAYS_BYTES];
+extern u8   g_AreaCooldownDelays[AREA008_COOLDOWN_DELAYS_BYTES];
 /* D_801F46B0 */
-extern Callback    g_AreaTargetModeHandlers[AREA008_TARGET_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaTargetModeHandlers[AREA008_TARGET_MODE_HANDLERS_COUNT];
 /* D_801F46EC */
-extern Callback    g_AreaMode2ModeHandlers[AREA008_MODE_2_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaMode2ModeHandlers[AREA008_MODE_2_MODE_HANDLERS_COUNT];
 /* D_801F53F0 */
 extern u16         g_AreaAnswerScriptMessages[AREA008_ANSWER_SCRIPT_MESSAGES_COUNT];
 /* D_801F53F4 */
 extern volatile u8 g_AreaTrialDelay;
 extern char        g_AreaTimeFormat[AREA008_TIME_FORMAT_BYTES];
 extern char        g_AreaCountFormat[AREA008_COUNT_FORMAT_BYTES];
-extern Callback    g_AreaModeHandlers[AREA008_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA008_MODE_HANDLERS_COUNT];
 
 /* func_801F3654 */
 void Area_DoNothing(void);

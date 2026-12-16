@@ -765,6 +765,7 @@ u8 g_AreaSetupChain3[AREA040_SETUP_CHAIN_3_BYTES] = {249, 4, 241, 2, 11, 208, 0,
 u8* g_AreaSetupLists[AREA040_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2,
                                                    g_AreaSetupChain3};
 
+PORT(const)
 Callback g_AreaSteps[AREA040_STEPS_COUNT] = {
     Area_ChoiceSetGateFlag5,   Area_ChoiceSetGateFlag11, Area_ChoiceSetGateFlag10, Area_ChoiceSetGateFlag9,
     Area_ChoiceSetGateFlag8,   Area_AnswerStartPuzzle,   UI_MessageClearRequest,   UI_MessageClear,

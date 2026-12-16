@@ -325,6 +325,7 @@ u8* g_AreaWyndiaBasementSetupLists[AREA041_WYNDIA_BASEMENT_SETUP_LISTS_COUNT] = 
     (u8*)g_AreaWyndiaBasementSetupChain + 0x1A8, (u8*)g_AreaWyndiaBasementSetupChain + 0x1B8,
     (u8*)g_AreaWyndiaBasementSetupChain + 0x1C8};
 /* D_801F55F8 */
+PORT(const)
 Callback g_AreaWyndiaBasementStepHandlers[AREA041_WYNDIA_BASEMENT_STEP_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Area_AnswerSetupParty,     (Callback)Area_AnswerPartyAlt,   (Callback)UI_MessageClearRequest,
     (Callback)Area_AnswerGiveCheese,     (Callback)Area_AnswerTradeItems, (Callback)Area_AnswerMasterSubStep3,

@@ -672,6 +672,7 @@ MATCH static void Area_StartGeneFoundEvent(void) {
 }
 
 /* D_801F4624 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA067_MODE_HANDLERS_COUNT] = {
     Area_RippleStart, Area_RippleSpin,  Area_RipplePause, Area_RippleOpen,
     Area_RipplePour,  Area_RippleClose, Area_RippleLift,  Area_RippleEnd,

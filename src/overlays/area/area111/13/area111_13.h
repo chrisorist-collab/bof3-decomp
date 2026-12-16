@@ -14,17 +14,17 @@
 
 /* The facing step bytes the cell walk advances by: x and y, one byte per facing. */
 /* D_801F4890 */
-extern Callback g_AreaModeHandlers[AREA111_MODE_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA111_MODE_HANDLER_COUNT];
 /* D_801F489C */
-extern Callback g_AreaRelayPlatformSlideStepHandlers[AREA111_SLIDE_STEP_COUNT];
+extern PORT(const) Callback g_AreaRelayPlatformSlideStepHandlers[AREA111_SLIDE_STEP_COUNT];
 /* One byte per cell of the 7x7 cell grid, read by Area_RelayPlatformInit. */
-extern u8       g_AreaRelayPlatformCellCodes[AREA111_GRID_DIM][AREA111_GRID_DIM];
+extern u8 g_AreaRelayPlatformCellCodes[AREA111_GRID_DIM][AREA111_GRID_DIM];
 /* Initial 7x4 packed nibble grid copied into g_AreaRelayPlatformLiveGridNibbles on init. */
 /* D_801F5BFC */
-extern u8       g_AreaRelayPlatformGridNibbles[AREA111_GRID_DIM][AREA111_GRID_NIBBLE_COLS];
+extern u8 g_AreaRelayPlatformGridNibbles[AREA111_GRID_DIM][AREA111_GRID_NIBBLE_COLS];
 /* Live mutable 7x4 packed nibble grid (four bytes per row, one nibble per cell). */
 /* D_801F5C18 */
-extern u8       g_AreaRelayPlatformLiveGridNibbles[AREA111_GRID_DIM][AREA111_GRID_NIBBLE_COLS];
+extern u8 g_AreaRelayPlatformLiveGridNibbles[AREA111_GRID_DIM][AREA111_GRID_NIBBLE_COLS];
 /* g_SceneEventStep read unsigned: Area_RelayPlatformEvent switches on a byte load. */
 FAKE_ALIAS_DECL(u8 g_SceneEventStep_u8[AREA111_SCENE_EVENT_STEP_COUNT]);
 

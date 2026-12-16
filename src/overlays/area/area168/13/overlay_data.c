@@ -13,8 +13,9 @@ RGBU8 g_AreaMainHallBeamColors[AREA168_BEAM_COLOR_COUNT] ALIGNED(4) = {
     {0x80, 0x00, 0x00},
 };
 /* D_801F4B30 */
-u8       g_AreaMainHallBlockedCellsY[AREA168_BLOCKED_CELL_COUNT] ALIGNED(4) = {0x18, 0x17, 0x15, 0x14, 0x12, 0x11};
+u8 g_AreaMainHallBlockedCellsY[AREA168_BLOCKED_CELL_COUNT] ALIGNED(4) = {0x18, 0x17, 0x15, 0x14, 0x12, 0x11};
 /* D_801F4B38 */
+PORT(const)
 Callback g_AreaMainHallBeamModeHandlers[AREA168_MAIN_HALL_BEAM_MODE_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Area_MainHallBeamBlock, (Callback)Area_MainHallBeamDraw, (Callback)Area_MainHallBeamUnblock};
 /* D_801F4B44 */
@@ -34,12 +35,14 @@ Cell2 g_MainHallLiftCoords[AREA_LIFT_COUNT + 1]  = {
     {0,   0 },
 };
 /* D_801F4B88 */
+PORT(const)
 Callback g_MyriaMainHallCellLiftStepHandlers[AREA168_MYRIA_MAIN_HALL_CELL_LIFT_STEP_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Area_MainHallCellLiftPlace, (Callback)Area_ActorAdvanceWhenPartyNear, (Callback)Area_SlideScreenX,
     (Callback)Area_ActorAdvanceWhenPartyAway, (Callback)Area_SlideScreenDown16};
 /* D_801F4B9C */
 u8 g_MyriaMainHallTerrainScales[AREA168_MYRIA_MAIN_HALL_TERRAIN_SCALES_BYTES] ALIGNED(4) = {0x01, 0xFF, 0x00, 0x00};
 /* D_801F4BA0 */
+PORT(const)
 Callback g_MyriaMainHallPanelStepHandlers[AREA168_MYRIA_MAIN_HALL_PANEL_STEP_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Area_MainHallPanelStart, (Callback)Area_MainHallPanelWaitParty, (Callback)Area_MainHallPanelOpen,
     (Callback)Area_MainHallPanelWaitClear, (Callback)Area_MainHallPanelClose};
@@ -47,6 +50,7 @@ Callback g_MyriaMainHallPanelStepHandlers[AREA168_MYRIA_MAIN_HALL_PANEL_STEP_HAN
 volatile u8 g_MyriaMainHallPanelSlideDirections[AREA168_MYRIA_MAIN_HALL_PANEL_SLIDE_DIRECTIONS_BYTES] ALIGNED(4) = {
     0x01, 0xFF, 0x00, 0x00};
 /* D_801F4BB8 */
+PORT(const)
 Callback g_MyriaMainHallCondLiftStepHandlers[AREA168_MYRIA_MAIN_HALL_COND_LIFT_STEP_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Area_MainHallCondLiftPlace, (Callback)Area_MainHallCondLiftWait, (Callback)Area_SlideScreenX,
     (Callback)Area_Update};
@@ -110,6 +114,7 @@ u8  g_MyriaMainHallSetupChains[AREA168_MYRIA_MAIN_HALL_SETUP_CHAINS_BYTES] ALIGN
 u8* g_MyriaMainHallSetupLists[AREA168_MYRIA_MAIN_HALL_SETUP_LISTS_COUNT] = {(u8*)g_MyriaMainHallSetupChains,
                                                                             (u8*)g_MyriaMainHallSetupChains + 0x10};
 /* D_801F4F30 */
+PORT(const)
 Callback g_MyriaMainHallSteps[AREA168_MYRIA_MAIN_HALL_STEPS_COUNT] ALIGNED(4) = {
     (Callback)Area_AnswerTestKeyCard,    (Callback)Area_MainHallAnswerInnOrPick,
     (Callback)UI_MessageClearRequest,    (Callback)Area_MainHallTestKeyCardA,

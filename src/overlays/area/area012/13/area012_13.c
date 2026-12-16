@@ -103,7 +103,7 @@ u8 g_AreaSetupChain0[AREA012_SETUP_CHAIN_0_BYTES] = {255, 0, 0, 0};
 
 u8* g_AreaSetupLists[AREA012_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
-Callback g_AreaAreaScripts[AREA012_AREA_SCRIPTS_COUNT] = {Area_WaitForSceneFlag};
+PORT(const) Callback g_AreaAreaScripts[AREA012_AREA_SCRIPTS_COUNT] = {Area_WaitForSceneFlag};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

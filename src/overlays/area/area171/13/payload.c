@@ -15,6 +15,7 @@
 #define AREA171_STEPS_COUNT         3
 
 /* D_801F3F5C */
+PORT(const)
 Callback g_AreaPlantRoomDoorStepHandlers[AREA171_PLANT_ROOM_DOOR_STEP_HANDLERS_COUNT] = {
     Area_StartEntryCell, Area_PlantDoorWait, Area_PlantDoorOpen, Area_PlantDoorWaitAway, Area_PlantDoorClose};
 
@@ -67,6 +68,7 @@ u8 g_AreaSetupChain0[AREA171_SETUP_CHAIN_0_BYTES] = {241, 11,  4,   208, 0,   0,
 
 u8* g_AreaSetupLists[AREA171_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
+PORT(const)
 Callback g_AreaSteps[AREA171_STEPS_COUNT] = {Area_AnswerStartInn, Area_PlantRoomCheckMomoOrRyu,
                                              Area_PlantRoomSpawnBarrier};
 

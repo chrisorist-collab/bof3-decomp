@@ -296,6 +296,7 @@ u8 g_AreaCameraScript2[AREA092_CAMERA_SCRIPT_2_BYTES] = {161, 1, 13, 25, 0, 61, 
 
 u8* g_AreaCameraScripts[AREA092_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2};
 
+PORT(const)
 Callback g_AreaSteps[AREA092_STEPS_COUNT] = {
     Area_AnswerSetScenarioStep,   Area_AnswerRunStep0,          Area_AnswerBeydTrainingStart,
     Area_AnswerRunByFlag27,       Area_BeydSpawnType4AtMember0, Area_BeydSpawnType3AtMember0,

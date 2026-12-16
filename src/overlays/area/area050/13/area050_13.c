@@ -357,6 +357,7 @@ u8* g_AreaSetupLists[AREA050_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetu
                                                    g_AreaSetupChain3, g_AreaSetupChain4, g_AreaSetupChain5,
                                                    g_AreaSetupChain6, g_AreaSetupChain7};
 
+PORT(const)
 Callback g_AreaSteps[AREA050_STEPS_COUNT] = {Area_AnswerMasterBattleStreak, Area_AnswerMasterSubStep3,
                                              Area_AnswerMasterSubStep5, Area_AnswerComeBackAnytime,
                                              Area_AnswerComeAnytime};
@@ -412,7 +413,7 @@ AreaDefRow g_AreaDefRows[AREA050_DEF_ROWS_COUNT] = {
     {{11, 0, 0, 128}, g_AreaDefTarget0}
 };
 
-Callback g_AreaAreaScripts[AREA050_AREA_SCRIPTS_COUNT] = {Area_SetCellCodes};
+PORT(const) Callback g_AreaAreaScripts[AREA050_AREA_SCRIPTS_COUNT] = {Area_SetCellCodes};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

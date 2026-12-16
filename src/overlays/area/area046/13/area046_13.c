@@ -248,7 +248,7 @@ u8* g_AreaSetupLists[AREA046_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetu
                                                    g_AreaSetupChain3, g_AreaSetupChain4, g_AreaSetupChain5,
                                                    g_AreaSetupChain6, g_AreaSetupChain7, g_AreaSetupChain8};
 
-Callback g_AreaAreaScripts[AREA046_AREA_SCRIPTS_COUNT] = {Area_StartScrollRoute0};
+PORT(const) Callback g_AreaAreaScripts[AREA046_AREA_SCRIPTS_COUNT] = {Area_StartScrollRoute0};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

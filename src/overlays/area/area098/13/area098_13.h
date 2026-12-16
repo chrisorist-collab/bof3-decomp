@@ -48,13 +48,13 @@
 #define AREA098_WALL_SCRATCH_BYTES     0x40
 
 /* D_801F5F68 */
-extern Callback g_AreaDeisDissolveModeHandlers[AREA098_DISSOLVE_MODE_COUNT];
+extern PORT(const) Callback g_AreaDeisDissolveModeHandlers[AREA098_DISSOLVE_MODE_COUNT];
 /* D_801F5F7C */
-extern Callback g_AreaDeisRayModeHandlers[AREA098_RAY_MODE_COUNT];
+extern PORT(const) Callback g_AreaDeisRayModeHandlers[AREA098_RAY_MODE_COUNT];
 /* D_801F5F88 */
-extern Callback g_AreaDeisBurstModeHandlers[AREA098_BURST_MODE_COUNT];
+extern PORT(const) Callback g_AreaDeisBurstModeHandlers[AREA098_BURST_MODE_COUNT];
 /* D_801F5FAC */
-extern Callback g_AreaDeisMoteModeHandlers[AREA098_MOTE_MODE_COUNT];
+extern PORT(const) Callback g_AreaDeisMoteModeHandlers[AREA098_MOTE_MODE_COUNT];
 extern void (*g_DeisRoomMoteTypeHandlers[AREA098_MOTE_TYPE_COUNT])(void* slot);
 
 /* One 0x38-byte slot of the ray effect: a streak drawn between two points; the effect keeps 24 of them. */

@@ -28,18 +28,18 @@ enum {
 };
 
 /* D_801F43B8 */
-extern RectU16  g_AreaCliffGaistImageRect;
+extern RectU16 g_AreaCliffGaistImageRect;
 /* D_801F43C0 */
-extern Callback g_AreaCliffGaistSparkModeHandlers[AREA120_SPARK_MODE_COUNT];
+extern PORT(const) Callback g_AreaCliffGaistSparkModeHandlers[AREA120_SPARK_MODE_COUNT];
 /* D_801F43D0 */
-extern Callback g_AreaCliffGaistTileModeHandlers[AREA120_TILE_MODE_COUNT];
+extern PORT(const) Callback g_AreaCliffGaistTileModeHandlers[AREA120_TILE_MODE_COUNT];
 
 /* The captured image is 80 x 72 pixels (0x2D00 bytes of work memory). */
 #define AREA_GAIST_PIXELS 80 * 72
 #define AREA_GAIST_SPARKS AREA_WORK_AS(AreaEffect)
 
-extern u8       g_AreaCliffGaistSparkSideToggle;
-extern Callback g_AreaCliffGaistPulseStepHandlers[AREA120_PULSE_STEP_COUNT];
+extern u8 g_AreaCliffGaistSparkSideToggle;
+extern PORT(const) Callback g_AreaCliffGaistPulseStepHandlers[AREA120_PULSE_STEP_COUNT];
 
 /* D_801F4FD4 */
 extern u16 g_AreaCliffGaistRiseTileCount;

@@ -97,9 +97,10 @@ u8  g_DeisRoomSetupChain[AREA098_SETUP_CHAIN_BYTES] ALIGNED(4)       = {
     0x00, 0x2C, 0xFD, 0xF1, 0x0C, 0x90, 0xD0, 0x00, 0x00, 0x2B, 0xFD, 0xD0, 0x00, 0x00, 0x2A, 0xFE, 0xFE, 0xF8, 0xF6,
     0x0F, 0xD0, 0x00, 0x00, 0x2A, 0xF8, 0xF7, 0xD0, 0x00, 0xFF, 0xFF, 0xF8, 0xF5, 0xFF};
 /* D_801F64A4 */
-u8*      g_DeisRoomSetupLists[AREA098_SETUP_LIST_COUNT] = {(u8*)g_DeisRoomSetupChain, (u8*)g_DeisRoomSetupChain + 0x38,
-                                                           (u8*)g_DeisRoomSetupChain + 0x44};
+u8* g_DeisRoomSetupLists[AREA098_SETUP_LIST_COUNT] = {(u8*)g_DeisRoomSetupChain, (u8*)g_DeisRoomSetupChain + 0x38,
+                                                      (u8*)g_DeisRoomSetupChain + 0x44};
 /* D_801F64B0 */
+PORT(const)
 Callback g_DeisRoomAreaScripts[AREA098_AREA_SCRIPT_COUNT] ALIGNED(4) = {(Callback)Area_DeisSpawnType37,
                                                                         (Callback)Area_AnswerSetFlag9,
                                                                         (Callback)Area_AnswerMasterSubStep3,

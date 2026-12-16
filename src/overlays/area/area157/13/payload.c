@@ -7,6 +7,7 @@
 #define AREA157_SCRIPTS_COUNT      1
 
 /* D_801F38CC */
+PORT(const)
 Callback g_AreaCaerXhanLockDoorStepHandlers[AREA157_CAER_XHAN_LOCK_DOOR_STEP_HANDLERS_COUNT] = {
     Area_LockDoorInit, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX, Area_ActorAdvanceWhenPartyAway,
     Area_SlideScreenDown};
@@ -18,6 +19,7 @@ u8 g_AreaCaerXhanLockDoorSpawns[AREA157_CAER_XHAN_LOCK_DOOR_SPAWNS_BYTES] = {
     0,  254, 128, 255, 128, 255, 0,  254, 0,  254, 128, 255, 0,   254, 0,   254, 0,   0,   1,   255, 0,   0};
 
 /* D_801F3924 */
+PORT(const)
 Callback g_AreaCaerXhanLockTriggerStepHandlers[AREA157_CAER_XHAN_LOCK_TRIGGER_STEP_HANDLERS_COUNT] = {
     Area_LockTriggerInit, Area_LockTriggerWaitNear, Area_LockTriggerSlideOpen, Area_LockTriggerWaitAway,
     Area_LockTriggerSlideClose};

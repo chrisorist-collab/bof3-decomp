@@ -762,12 +762,14 @@ u8* g_AreaSetupLists[AREA094_SETUP_LISTS_COUNT] = {
     g_AreaSetupChain35, g_AreaSetupChain36, g_AreaSetupChain37, g_AreaSetupChain38, g_AreaSetupChain39,
     g_AreaSetupChain40, g_AreaSetupChain41, g_AreaSetupChain42};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA094_AREA_SCRIPTS_COUNT] = {
     Area_ClaimPartySlot0Type2, Area_ClaimPartySlot1Type3,    Area_ClaimPartySlot2Type3,    Area_DockSpawnLeaderEffect,
     Area_RhapalaClearCells,    Area_ClaimSlotType1AtMember1, Area_ClaimSlotType1AtMember2, Area_SaveLeaderFacing,
     Area_ClaimPartySlot0Type3, Area_ClaimSlotType4AtMember1, Area_ClaimSlotType4AtMember2, Area_RhapalaGiveGuildBadge,
     Area_ClaimPartySlot0Type4};
 
+PORT(const)
 Callback g_AreaSteps[AREA094_STEPS_COUNT] = {Area_AnswerPickMessage, Area_AnswerRhapalaPickMessage,
                                              Area_AnswerSetFlag21, Area_AnswerRunByFlags22And26,
                                              Area_AnswerRunByFlag32};

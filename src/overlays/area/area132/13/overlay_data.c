@@ -14,6 +14,7 @@
 #define AREA132_BLOCK_BYTES                          4
 
 /* D_801F3E00 */
+PORT(const)
 Callback g_AreaJunkBoatRingModeHandlers[AREA132_JUNK_BOAT_RING_MODE_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Area_ZubloRingStart, (Callback)Area_ZubloRingGrow, (Callback)Area_ZubloRingFade};
 /* D_801F3E0C */
@@ -218,6 +219,7 @@ AreaDefRow g_AreaDefRows[AREA132_DEF_ROWS_COUNT] = {
 };
 
 /* D_801F4A30 */
+PORT(const)
 Callback g_AreaJunkBoatAreaScripts[AREA132_JUNK_BOAT_AREA_SCRIPTS_COUNT] ALIGNED(4) = {
     (Callback)Area_PickAnimByDirection, (Callback)Area_SpawnType73, (Callback)Area_SpawnType73Pair,
     (Callback)Area_SpawnType74, (Callback)Area_JunkBoatDisableSceneMode};

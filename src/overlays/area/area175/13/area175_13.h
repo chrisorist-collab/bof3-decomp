@@ -29,15 +29,15 @@
 /* The game-overlay state bytes the request writes. */
 /* The selection bytes the request saves. */
 /* The payload includes the overlay's per-state handler tables. */
-extern Callback g_AreaFairyDolphinSpinModeHandlers[AREA175_FAIRY_DOLPHIN_SPIN_MODE_HANDLERS_COUNT];
-extern Callback g_AreaFairyDolphinFadeModeHandlers[AREA175_FAIRY_DOLPHIN_FADE_MODE_HANDLERS_COUNT];
-extern Callback g_AreaFairyDolphinDiscModeHandlers[AREA175_FAIRY_DOLPHIN_DISC_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaFairyDolphinSpinModeHandlers[AREA175_FAIRY_DOLPHIN_SPIN_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaFairyDolphinFadeModeHandlers[AREA175_FAIRY_DOLPHIN_FADE_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaFairyDolphinDiscModeHandlers[AREA175_FAIRY_DOLPHIN_DISC_MODE_HANDLERS_COUNT];
 /* The per-frame movement step table. */
-extern s8       g_AreaFairyDolphinFloatOffsets[AREA175_FAIRY_DOLPHIN_FLOAT_OFFSETS_BYTES];
-extern Callback g_AreaFairyDolphinShakeStepHandlers[AREA175_FAIRY_DOLPHIN_SHAKE_STEP_HANDLERS_COUNT];
+extern s8 g_AreaFairyDolphinFloatOffsets[AREA175_FAIRY_DOLPHIN_FLOAT_OFFSETS_BYTES];
+extern PORT(const) Callback g_AreaFairyDolphinShakeStepHandlers[AREA175_FAIRY_DOLPHIN_SHAKE_STEP_HANDLERS_COUNT];
 /* The per-count movement step table. */
-extern s8       g_AreaFairyDolphinShakeOffsets[AREA175_FAIRY_DOLPHIN_SHAKE_OFFSETS_BYTES];
-extern s16      g_AreaFairyDolphinMessages[AREA175_FAIRY_DOLPHIN_MESSAGES_COUNT];
+extern s8  g_AreaFairyDolphinShakeOffsets[AREA175_FAIRY_DOLPHIN_SHAKE_OFFSETS_BYTES];
+extern s16 g_AreaFairyDolphinMessages[AREA175_FAIRY_DOLPHIN_MESSAGES_COUNT];
 
 void Area_FairyVillageDolphinInitSpins(void);
 void Area_UpdateSpin(void);

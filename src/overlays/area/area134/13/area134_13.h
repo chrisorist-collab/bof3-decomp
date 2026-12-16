@@ -24,23 +24,23 @@
 
 /* The game-overlay state bytes the area request paths write. */
 
-extern u8       g_AreaBlackShipAmmoniteChaserRolls[AREA134_CHASER_ROLL_COUNT];
+extern u8 g_AreaBlackShipAmmoniteChaserRolls[AREA134_CHASER_ROLL_COUNT];
 /* The state handler tables the dispatchers index. */
 /* D_801F5744 */
-extern Callback g_AreaModeHandlers[AREA134_MODE_HANDLER_COUNT];
-extern Callback g_AreaBlackShipAmmoniteRow1ModeHandlers[AREA134_ROW1_MODE_HANDLER_COUNT];
-extern s32      g_AreaBlackShipAmmoniteQuadEmitterCount;
-extern Callback g_AreaBlackShipAmmoniteQuadEmitterModeHandlers[AREA134_QUAD_EMITTER_MODE_COUNT];
-extern Callback g_AreaBlackShipAmmoniteRingModeHandlers[AREA134_RING_MODE_HANDLER_COUNT];
-extern Callback g_AreaBlackShipAmmoniteSpinModeHandlers[AREA134_SPIN_MODE_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA134_MODE_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaBlackShipAmmoniteRow1ModeHandlers[AREA134_ROW1_MODE_HANDLER_COUNT];
+extern s32 g_AreaBlackShipAmmoniteQuadEmitterCount;
+extern PORT(const) Callback g_AreaBlackShipAmmoniteQuadEmitterModeHandlers[AREA134_QUAD_EMITTER_MODE_COUNT];
+extern PORT(const) Callback g_AreaBlackShipAmmoniteRingModeHandlers[AREA134_RING_MODE_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaBlackShipAmmoniteSpinModeHandlers[AREA134_SPIN_MODE_HANDLER_COUNT];
 /* D_801F5848 */
-extern s32      g_AreaBlackShipAmmoniteRingSignsX[AREA134_RING_SEGMENT_COUNT];
+extern s32 g_AreaBlackShipAmmoniteRingSignsX[AREA134_RING_SEGMENT_COUNT];
 /* D_801F5858 */
-extern s32      g_AreaBlackShipAmmoniteRingSignsY[AREA134_RING_SEGMENT_COUNT];
+extern s32 g_AreaBlackShipAmmoniteRingSignsY[AREA134_RING_SEGMENT_COUNT];
 /* D_801F5868 */
-extern u8       g_AreaBlackShipAmmoniteActorSelections[AREA134_ACTOR_SELECTION_COUNT];
+extern u8  g_AreaBlackShipAmmoniteActorSelections[AREA134_ACTOR_SELECTION_COUNT];
 /* D_801F5874 */
-extern u8       g_AreaBlackShipAmmoniteLeaderSelections[AREA134_ACTOR_SELECTION_COUNT];
+extern u8  g_AreaBlackShipAmmoniteLeaderSelections[AREA134_ACTOR_SELECTION_COUNT];
 
 /* The shared work-area reset; the executable map has no name for it yet. */
 
@@ -134,6 +134,6 @@ void Area_SpawnType93AtFocus(void);
 void Area_SpawnType99AtFocus(void);
 
 /* D_801F5804 */
-extern Callback g_AreaBlackShipAmmoniteChaserModeHandlers[AREA134_CHASER_MODE_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaBlackShipAmmoniteChaserModeHandlers[AREA134_CHASER_MODE_HANDLER_COUNT];
 
 #endif

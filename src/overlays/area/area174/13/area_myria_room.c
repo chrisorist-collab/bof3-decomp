@@ -400,10 +400,12 @@ MATCH s32 Area_ReturnZero(void) {
 }
 
 /* D_801F4FAC */
+PORT(const)
 Callback g_AreaMyriaRoomParticleModeHandlers[AREA174_MYRIA_ROOM_PARTICLE_MODE_HANDLERS_COUNT] = {
     Area_MyriaRoomParticlesStop, Area_MyriaRoomParticlesEmit, Area_MyriaRoomParticlesEmitOn, Area_MyriaRoomShotsRun};
 
 /* D_801F4FBC */
+PORT(const)
 Callback g_AreaMyriaRoomCellLiftStepHandlers[AREA174_MYRIA_ROOM_CELL_LIFT_STEP_HANDLERS_COUNT] = {
     Area_MyriaRoomCellLiftPlace, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX, Area_ActorAdvanceWhenPartyAway,
     Area_SlideScreenDown16};
@@ -908,6 +910,7 @@ AreaDefRow g_AreaDefRows[AREA174_DEF_ROWS_COUNT] = {
 u8 g_AreaRoutePoints[AREA174_ROUTE_POINTS_BYTES] = {0,   0,   64,  0,   128, 255, 80,  0,   192, 255,
                                                     128, 255, 160, 255, 192, 255, 128, 255, 0,   0};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA174_AREA_SCRIPTS_COUNT] = {Area_StartPaletteAnimation,
                                                           Area_PaletteFreeOnChange,
                                                           Area_MyriaRoomWaitWhileAreaChange,
@@ -930,7 +933,7 @@ Callback g_AreaAreaScripts[AREA174_AREA_SCRIPTS_COUNT] = {Area_StartPaletteAnima
                                                           Area_MyriaRoomSpawnLinkedActorA3,
                                                           Area_WaitEMI};
 
-Callback g_AreaSteps[AREA174_STEPS_COUNT] = {Area_AnswerPickStep};
+PORT(const) Callback g_AreaSteps[AREA174_STEPS_COUNT] = {Area_AnswerPickStep};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

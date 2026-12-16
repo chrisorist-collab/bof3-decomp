@@ -38,6 +38,7 @@ static u8 s_AreaYraalBeforeNueScriptStream[AREA033_SCRIPT_STREAM_BYTES] ALIGNED(
 /* D_801F4E4C */
 u8* g_AreaScripts[AREA033_SCRIPT_COUNT] = {s_AreaYraalBeforeNueScriptStream, s_AreaYraalBeforeNueScriptStream + 0x4};
 /* D_801F4E54 */
+PORT(const)
 Callback g_AreaAreaScripts[AREA033_AREA_SCRIPT_COUNT] = {Area_ClearBridgeCellCodes, Area_ClearCellCodes,
                                                          UI_MessageClearOnCancel};
 

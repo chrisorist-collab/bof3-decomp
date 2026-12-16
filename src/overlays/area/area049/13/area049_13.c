@@ -440,16 +440,18 @@ MATCH static void Area_GlowDraw(s32 brightness, s32 unused) {
 }
 
 /* D_8011818C */
-Callback g_AreaPlantSparkModeHandlers[AREA049_SPARK_MODE_COUNT]   = {Area_SparkStart, Area_SparkRun};
+PORT(const) Callback g_AreaPlantSparkModeHandlers[AREA049_SPARK_MODE_COUNT]   = {Area_SparkStart, Area_SparkRun};
 /* D_80118194 */
-Callback g_AreaPlantSparkStageHandlers[AREA049_SPARK_STAGE_COUNT] = {Area_SparkFly, Area_SparkDrift};
+PORT(const) Callback g_AreaPlantSparkStageHandlers[AREA049_SPARK_STAGE_COUNT] = {Area_SparkFly, Area_SparkDrift};
 /* D_8011819C */
+PORT(const)
 Callback g_AreaPlantShardsModeHandlers[AREA049_SHARDS_MODE_COUNT] = {Area_ShardsStart, Area_ShardsEmit,
                                                                      Area_ShardsEmitSlower, Area_ShardsFade};
 
 /* D_801181AC */
-Callback g_AreaStepHandlers[AREA049_STEP_COUNT] = {Area_DimPaletteStart, Area_DimPaletteFade};
+PORT(const) Callback g_AreaStepHandlers[AREA049_STEP_COUNT] = {Area_DimPaletteStart, Area_DimPaletteFade};
 
 /* D_801181B4 */
+PORT(const)
 Callback g_AreaStep2StepHandlers[AREA049_STEP2_COUNT] = {Area_AdvanceActorStepOp, Area_SpawnShardsOnFlag,
                                                          Area_GlowFadeOut};

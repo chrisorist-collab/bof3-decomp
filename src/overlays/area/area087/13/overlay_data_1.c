@@ -154,7 +154,7 @@ AreaDefRow g_AreaDefRows[AREA087_DEF_ROW_COUNT] = {
     {{0x24, 0x00, 0x00, 0x00}, (PanelPiece*)g_AreaRhapalaDefQuads},
 };
 
-Callback g_AreaSteps[AREA087_AREA_STEP_COUNT] = {UI_MessageClearOnCancel};
+PORT(const) Callback g_AreaSteps[AREA087_AREA_STEP_COUNT] = {UI_MessageClearOnCancel};
 
 /* D_801F5594 */
 AreaLoad g_AreaLoad = {

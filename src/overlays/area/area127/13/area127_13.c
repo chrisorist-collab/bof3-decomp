@@ -36,29 +36,29 @@ u8 g_AreaSetupStream[AREA127_SETUP_STREAM_BYTES] = {
     0x32, 0x03, 0x00, 0x00, 0x90, 0x01, 0x02, 0x00, 0x00, 0x27, 0x00, 0x23, 0x69, 0x03, 0x03, 0x00, 0x00,
     0x90, 0x01, 0x02, 0x00, 0x00, 0x0D, 0x00, 0x1C, 0x6A, 0x2B, 0x02, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00};
 /* D_801F2D00 */
-u8       g_AreaScript0[AREA127_SCRIPT_0_BYTES]         = {0xF4, 0xFA, 0xC0, 0x00, 0xCA, 0x00, 0xFF, 0x00};
+u8  g_AreaScript0[AREA127_SCRIPT_0_BYTES]                          = {0xF4, 0xFA, 0xC0, 0x00, 0xCA, 0x00, 0xFF, 0x00};
 /* D_801F2D08 */
-u8*      g_AreaScripts[AREA127_SCRIPTS_COUNT]          = {g_AreaScript0};
+u8* g_AreaScripts[AREA127_SCRIPTS_COUNT]                           = {g_AreaScript0};
 /* D_801F2D0C */
-Callback g_AreaAreaScripts[AREA127_AREA_SCRIPTS_COUNT] = {Area_SteelGraveInteractMomo};
+PORT(const) Callback g_AreaAreaScripts[AREA127_AREA_SCRIPTS_COUNT] = {Area_SteelGraveInteractMomo};
 /* g_AreaLoad */
-AreaLoad g_AreaLoad                                    = {g_AreaSetupStream,
-                                                          NULL,
-                                                          (u8*)g_AreaAreaScripts,
-                                                          NULL,
-                                                          (u8*)g_AreaScripts,
-                                                          NULL,
-                                                          NULL,
-                                                          NULL,
-                                                          g_AreaExits,
-                                                          NULL,
-                                                          NULL,
-                                                          NULL,
-                                                          5,
-                                                          0,
-                                                          0,
-                                                          0,
-                                                          NULL,
-                                                          NULL,
-                                                          g_AreaAreaScripts,
-                                                          NULL};
+AreaLoad g_AreaLoad                                                = {g_AreaSetupStream,
+                                                                      NULL,
+                                                                      (u8*)g_AreaAreaScripts,
+                                                                      NULL,
+                                                                      (u8*)g_AreaScripts,
+                                                                      NULL,
+                                                                      NULL,
+                                                                      NULL,
+                                                                      g_AreaExits,
+                                                                      NULL,
+                                                                      NULL,
+                                                                      NULL,
+                                                                      5,
+                                                                      0,
+                                                                      0,
+                                                                      0,
+                                                                      NULL,
+                                                                      NULL,
+                                                                      g_AreaAreaScripts,
+                                                                      NULL};

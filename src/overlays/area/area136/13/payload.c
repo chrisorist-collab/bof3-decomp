@@ -440,6 +440,7 @@ AreaDefRow g_AreaDefRows[AREA136_DEF_ROWS_COUNT] = {
 u8 g_AreaRoutePoints[AREA136_ROUTE_POINTS_BYTES] = {192, 255, 96, 0, 223, 255, 96,  0,   96, 0,
                                                     223, 255, 0,  0, 160, 255, 223, 255, 0,  0};
 
+PORT(const)
 Callback g_AreaSteps[AREA136_STEPS_COUNT] = {
     Area_BoostAnswerEvent0,         Area_AnswerStartEvent,          Area_AnswerPickMessageScript,
     Area_BoostAnswerMessage,        Area_ActorWalkWhileWithinLimit, Area_BoostCounterSetCellCode51,

@@ -14,6 +14,7 @@
 #define AREA166_STEP_COUNT         2
 
 /* D_801F3718 */
+PORT(const)
 Callback g_AreaSample10DoorStepHandlers[AREA166_DOOR_STEP_COUNT] = {
     Area_SampleDoorStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenOffBottom, Area_ActorAdvanceWhenPartyAway,
     Area_SlideScreenUp};
@@ -22,6 +23,7 @@ Callback g_AreaSample10DoorStepHandlers[AREA166_DOOR_STEP_COUNT] = {
 u8 g_AreaSample10DoorCells[AREA166_DOOR_CELLS_BYTES] = {8, 14, 62, 2, 69, 2, 0, 0, 1, 255, 0, 0};
 
 /* D_801F3738 */
+PORT(const)
 Callback g_AreaSample10GateStepHandlers[AREA166_GATE_STEP_COUNT] = {Area_SampleGateStart, Area_ActorAdvanceTimer,
                                                                     Area_SampleGateClose, Area_Update};
 
@@ -70,7 +72,7 @@ u8 g_AreaScript14_2[AREA166_SCRIPT14_2_BYTES] = {198, 128, 128, 128, 131, 161, 2
 
 u8* g_AreaScripts14[AREA166_SCRIPTS14_COUNT] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2};
 
-Callback g_AreaSteps[AREA166_STEP_COUNT] = {UI_MessageClearRequest, Area_AnswerSampleConfirm};
+PORT(const) Callback g_AreaSteps[AREA166_STEP_COUNT] = {UI_MessageClearRequest, Area_AnswerSampleConfirm};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

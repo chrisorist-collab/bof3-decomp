@@ -178,6 +178,7 @@ u8* g_AreaScripts14[AREA059_SCRIPTS_14_COUNT] = {
     g_AreaScript14_5,  g_AreaScript14_6,  g_AreaScript14_7,  g_AreaScript14_8, g_AreaScript14_9,
     g_AreaScript14_10, g_AreaScript14_11, g_AreaScript14_12, g_AreaScript14_13};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA059_AREA_SCRIPTS_COUNT] = {Area_EnterWyndiaTeleporter, Area_ActorRunAreaStep,
                                                           Area_ClearCellCodes, Area_SetCellCodes};
 
@@ -185,6 +186,7 @@ u8 g_AreaSetupChain0[AREA059_SETUP_CHAIN_0_BYTES] = {208, 0, 255, 255, 208, 8, 1
 
 u8* g_AreaSetupLists[AREA059_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
+PORT(const)
 Callback g_AreaSteps[AREA059_STEPS_COUNT] = {UI_MessageAnswerOpen, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
                                              Area_AnswerMasterFarewell, Area_AnswerFarewell};
 
@@ -214,4 +216,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F3824 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA059_MODE_HANDLERS_COUNT] = {Area_ActorSnapToGround, Area_DrawLinkedLightPillar};

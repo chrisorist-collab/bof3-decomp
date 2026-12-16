@@ -15,6 +15,7 @@ u8 g_AreaTidalCavesInnerRingHeights[AREA106_RING_HEIGHT_COUNT] ALIGNED(4) = {
     0x00, 0x01, 0x02, 0x04, 0x06, 0x08, 0x0C, 0x10, 0x14, 0x18, 0x1C, 0x20, 0x24, 0x28,
     0x30, 0x38, 0x40, 0x41, 0x40, 0x3F, 0x40, 0x41, 0x40, 0x3F, 0x00, 0x00, 0x00, 0x00};
 /* D_801F3EAC */
+PORT(const)
 Callback g_AreaStepHandlers[AREA106_STEP_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Area_TidalCavesInnerRingStart, (Callback)Area_TidalCavesInnerRingWait,
     (Callback)Area_TidalCavesInnerRingTurn, (Callback)Area_TidalCavesInnerRingHold};
@@ -209,6 +210,7 @@ u8 g_AreaTidalCavesInnerRoutePoints[AREA106_ROUTE_POINTS_BYTES] ALIGNED(4) = {0x
                                                                               0xFF, 0x60, 0x00, 0xE0, 0xFF, 0x50, 0x00,
                                                                               0x60, 0x00, 0xE0, 0xFF, 0x00, 0x00};
 /* D_801F4800 */
+PORT(const)
 Callback g_AreaTidalCavesInnerAreaScripts[AREA106_AREA_SCRIPT_COUNT] ALIGNED(4) = {
     (Callback)Area_TidalCavesInnerTriggerRing, (Callback)Area_PlaceByFlags, (Callback)Area_PlaceByFlagPair};
 /* D_801F480C */

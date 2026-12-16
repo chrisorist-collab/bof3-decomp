@@ -39,6 +39,7 @@ DVECTOR g_AreaDesertBattlefieldQuadSpriteVelocities[AREA125_QUAD_SPRITE_SLOT_COU
     {-0x0100, 0x0080 },
 };
 /* D_801F36CC */
+PORT(const)
 Callback g_AreaDesertBattlefieldQuadSpriteModeHandlers[AREA125_MODE_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Area_DesertBattlefieldQuadSpritesInit,        (Callback)Area_DesertBattlefieldQuadSpritesLaunch,
     (Callback)Area_DesertBattlefieldQuadSpritesWait,        (Callback)Area_DesertBattlefieldQuadSpritesBurstStart,

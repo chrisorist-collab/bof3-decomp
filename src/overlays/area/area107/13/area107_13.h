@@ -10,7 +10,7 @@
 #define AREA107_TIDAL_QUAKE_SHAKE_OFFSETS_BYTES 4
 
 /* D_801F2E44 */
-extern Callback g_AreaModeHandlers[AREA107_MODE_HANDLERS_COUNT];
-extern u8       g_AreaTidalQuakeShakeOffsets[AREA107_TIDAL_QUAKE_SHAKE_OFFSETS_BYTES];
+extern PORT(const) Callback g_AreaModeHandlers[AREA107_MODE_HANDLERS_COUNT];
+extern u8 g_AreaTidalQuakeShakeOffsets[AREA107_TIDAL_QUAKE_SHAKE_OFFSETS_BYTES];
 
 #endif

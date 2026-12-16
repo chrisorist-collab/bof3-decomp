@@ -43,27 +43,27 @@ extern u16           g_AreaRegionMessages[AREA016_REGION_MESSAGES_ROWS][AREA016_
 extern u8            g_AreaFishingSpots[AREA016_FISHING_SPOTS_BYTES];
 /* D_801F50E5 */
 #define AREA016_FISHING_SPOT_FISH_BYTES (AREA016_FISHING_SPOTS_BYTES - 1)
-extern u8       g_AreaFishingSpotFish[AREA016_FISHING_SPOT_FISH_BYTES]; /* the record-selector byte at +1 */
+extern u8 g_AreaFishingSpotFish[AREA016_FISHING_SPOT_FISH_BYTES]; /* the record-selector byte at +1 */
 /* D_801F50F4 */
-extern u8       g_AreaManilloName[AREA016_MANILLO_NAME_BYTES]; /* the "Manillo" text at +0x10 */
+extern u8 g_AreaManilloName[AREA016_MANILLO_NAME_BYTES]; /* the "Manillo" text at +0x10 */
 /* D_801F5100 */
-extern Callback g_AreaCellCodeStepHandlers[AREA016_CELL_CODE_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaCellCodeStepHandlers[AREA016_CELL_CODE_STEP_HANDLERS_COUNT];
 /* D_801F5114 */
-extern Callback g_AreaScreenModeHandlers[AREA016_SCREEN_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaScreenModeHandlers[AREA016_SCREEN_MODE_HANDLERS_COUNT];
 /* D_801F512C */
-extern Callback g_AreaSubStepHandlers[AREA016_SUB_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaSubStepHandlers[AREA016_SUB_STEP_HANDLERS_COUNT];
 /* D_801F513C */
-extern u8       g_AreaHUDSpriteCells[AREA016_HUD_SPRITE_CELLS_BYTES];
+extern u8 g_AreaHUDSpriteCells[AREA016_HUD_SPRITE_CELLS_BYTES];
 #define AREA_HUD_SPRITE_CELLS g_AreaHUDSpriteCells
 /* D_801F5194 */
 extern WorldMapMarker g_AreaHUDMarkers[AREA016_HUD_MARKERS_COUNT];
 #define AREA_HUD_MASK_TABLE g_AreaHUDMarkers
 /* D_801F51AC */
-extern Callback g_AreaStepHandlers[AREA_WORLD_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA_WORLD_STEP_HANDLER_COUNT];
 /* D_801F51B8 */
 /* D_801F51C8 */
 /* D_801F51D0 */
-extern Callback g_AreaMode2ModeHandlers[AREA016_MODE_2_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaMode2ModeHandlers[AREA016_MODE_2_MODE_HANDLERS_COUNT];
 
 void UI_MessageClearOnCancel(void);
 /* func_801F30EC */

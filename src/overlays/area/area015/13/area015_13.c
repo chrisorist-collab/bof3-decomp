@@ -519,11 +519,12 @@ u8* g_AreaSetupLists[AREA015_SETUP_LISTS_COUNT] = {
     g_AreaSetupChain10, g_AreaSetupChain11, g_AreaSetupChain12, g_AreaSetupChain13, g_AreaSetupChain14,
     g_AreaSetupChain15, g_AreaSetupChain16, g_AreaSetupChain17, g_AreaSetupChain18};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA015_AREA_SCRIPTS_COUNT] = {Area_EnableAllDrawFlags, Area_SubCameraOffsetY20,
                                                           Area_AddCameraOffsetY20, Area_ResetCameraOffsetY,
                                                           Area_RunSubStep,         Area_RunPatrolStep};
 
-Callback g_AreaSteps[AREA015_STEPS_COUNT] = {UI_MessageAnswerSelectValue};
+PORT(const) Callback g_AreaSteps[AREA015_STEPS_COUNT] = {UI_MessageAnswerSelectValue};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -547,10 +548,11 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        Area_SetEncounterRatesByFlag};
 
 /* D_801F40F0 */
-Callback g_AreaSubStepHandlers[AREA015_SUB_STEP_HANDLERS_COUNT]       = {Area_GuardLookStart, Area_GuardLookWait};
+PORT(const) Callback g_AreaSubStepHandlers[AREA015_SUB_STEP_HANDLERS_COUNT] = {Area_GuardLookStart, Area_GuardLookWait};
 /* D_801F40F8 */
-u8       g_AreaGuardLookAnims[AREA015_GUARD_LOOK_ANIMS_BYTES]         = {1, 1, 0, 1};
+u8 g_AreaGuardLookAnims[AREA015_GUARD_LOOK_ANIMS_BYTES]                     = {1, 1, 0, 1};
 /* D_801F40FC */
+PORT(const)
 Callback g_AreaPatrolStepHandlers[AREA015_PATROL_STEP_HANDLERS_COUNT] = {Area_PatrolLookStart, Area_GuardLookWait};
 /* D_801F4104 */
 u8       g_AreaPatrolLookAnims[AREA015_PATROL_LOOK_ANIMS_BYTES]       = {1, 1, 0, 1};

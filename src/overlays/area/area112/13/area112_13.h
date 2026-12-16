@@ -54,7 +54,7 @@ extern AreaQuadPart        g_AreaRelayPortalGateQuads[AREA_RELAY_GATE_QUAD_COUNT
 /* D_801F48FC */
 extern PartyMemberMessages g_PartyMemberMessages[AREA112_PARTY_MEMBER_MESSAGES_COUNT];
 /* D_801F493C */
-extern Callback            g_AreaModeHandlers[AREA112_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA112_MODE_HANDLERS_COUNT];
 
 /* An answer cell: the cell x and y, the flag mask and the flag the answer toggles. */
 typedef struct AnswerCell {
@@ -86,13 +86,13 @@ void Area_RelayGateMove(void);
 void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);
 
-extern u8*      g_AreaRelayPortalScripts14[AREA112_RELAY_PORTAL_SCRIPTS_14_COUNT];
-extern u8       g_AreaRelayPortalSetupChain0[AREA112_RELAY_PORTAL_SETUP_CHAIN_0_BYTES];
-extern Callback g_AreaRelayPortalAreaScripts[AREA112_RELAY_PORTAL_AREA_SCRIPTS_COUNT];
-s32             Area_RelayStepTrigger(s32 entry_x, s32 entry_y);
-u8              Area_RelayCellHook(u8 x, u8 y);
+extern u8* g_AreaRelayPortalScripts14[AREA112_RELAY_PORTAL_SCRIPTS_14_COUNT];
+extern u8  g_AreaRelayPortalSetupChain0[AREA112_RELAY_PORTAL_SETUP_CHAIN_0_BYTES];
+extern PORT(const) Callback g_AreaRelayPortalAreaScripts[AREA112_RELAY_PORTAL_AREA_SCRIPTS_COUNT];
+s32 Area_RelayStepTrigger(s32 entry_x, s32 entry_y);
+u8  Area_RelayCellHook(u8 x, u8 y);
 
 #define AREA112_STEP_HANDLER_COUNT 5
-extern Callback g_AreaStepHandlers[AREA112_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA112_STEP_HANDLER_COUNT];
 
 #endif

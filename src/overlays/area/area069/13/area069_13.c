@@ -476,7 +476,7 @@ AreaDefRow g_AreaDefRows[AREA069_DEF_ROWS_COUNT] = {
 
 u8 g_AreaRoutePoints[AREA069_ROUTE_POINTS_BYTES] = {0, 0, 96, 0, 0, 0, 0, 0};
 
-Callback g_AreaAreaScripts[AREA069_AREA_SCRIPTS_COUNT] = {Area_UpdateGlideStep};
+PORT(const) Callback g_AreaAreaScripts[AREA069_AREA_SCRIPTS_COUNT] = {Area_UpdateGlideStep};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
@@ -500,6 +500,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F3DF0 */
+PORT(const)
 Callback g_AreaEygnockRoadGlideModeHandlers[AREA069_EYGNOCK_ROAD_GLIDE_MODE_HANDLERS_COUNT] = {Area_GlideStart,
                                                                                                Area_GlideStep};
 

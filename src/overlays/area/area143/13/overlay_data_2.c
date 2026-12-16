@@ -256,6 +256,7 @@ u8 g_AreaDragnierSurfaceSetupChain[AREA143_DRAGNIERSURFACESETUPCHAIN_SIZE] ALIGN
 u8* g_AreaDragnierSurfaceSetupLists[AREA143_DRAGNIERSURFACESETUPLISTS_SIZE] = {
     (u8*)g_AreaDragnierSurfaceSetupChain, (u8*)g_AreaDragnierSurfaceSetupChain + 0xC};
 /* D_801F5284 */
+PORT(const)
 Callback g_AreaDragnierSurfaceStepHandlers[AREA143_DRAGNIERSURFACESTEPHANDLERS_SIZE] ALIGNED(4) = {
     (Callback)Area_AnswerMasterTeachReady, (Callback)Area_AnswerMasterSubStep3,   (Callback)Area_AnswerMasterSubStep5,
     (Callback)Area_AnswerMasterFarewell,   (Callback)Area_AnswerDragnierFarewell, (Callback)UI_MessageAnswerSelect,

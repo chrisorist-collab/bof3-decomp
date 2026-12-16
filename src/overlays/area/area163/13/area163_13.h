@@ -13,8 +13,8 @@
 
 #define AREA_SAMPLE6_DOOR_STEP_COUNT 5
 #define AREA_SAMPLE6_DOOR_CELL_BYTES 8
-extern Callback g_AreaSample6DoorStepHandlers[AREA_SAMPLE6_DOOR_STEP_COUNT];
-extern u8       g_AreaSample6DoorCells[AREA_SAMPLE6_DOOR_CELL_BYTES];
+extern PORT(const) Callback g_AreaSample6DoorStepHandlers[AREA_SAMPLE6_DOOR_STEP_COUNT];
+extern u8 g_AreaSample6DoorCells[AREA_SAMPLE6_DOOR_CELL_BYTES];
 #define AREA_EVENT_STEP_HANDLERS g_AreaSample6DoorStepHandlers
 
 /* The overlay's frame handler. */

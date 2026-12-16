@@ -81,10 +81,11 @@ AreaDefRow g_AreaSteelBeachMapDefRows[AREA121_DEF_ROW_COUNT] = {
     {{36, 0, 0, 0}, (PanelPiece*)(AREA_PANEL_BASE + 0x708)},
 };
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA121_AREA_SCRIPT_COUNT] = {
     Area_SteelBeachUpdateCamera, Area_SteelBeachTriggerScenarioStep4, Area_SteelBeachSpawnEffectBA};
 
-Callback g_AreaSteps[AREA121_STEP_CALLBACK_COUNT] = {UI_MessageClearOnCancel};
+PORT(const) Callback g_AreaSteps[AREA121_STEP_CALLBACK_COUNT] = {UI_MessageClearOnCancel};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,
@@ -108,6 +109,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F67B4 */
+PORT(const)
 Callback g_AreaSteelBeachMapCameraStepHandlers[AREA121_CAMERA_STEP_COUNT] = {Area_SteelBeachCameraStart,
                                                                              Area_SteelBeachCameraApproach};
 
@@ -115,18 +117,21 @@ Callback g_AreaSteelBeachMapCameraStepHandlers[AREA121_CAMERA_STEP_COUNT] = {Are
 u16 g_AreaSteelBeachMapRequestAreas[AREA121_REQUEST_AREA_COUNT] = {94, 130, 128, 104};
 
 /* D_801F67C4 */
+PORT(const)
 Callback g_AreaSteelBeachMapCellTypeStepHandlers[AREA121_CELL_TYPE_STEP_COUNT] = {
     Area_SceneInitActor, Area_SelectWorldMapKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
     Area_NarrowActorOrClear};
 
 /* D_801F67D8 */
-Callback g_AreaModeHandlers[AREA121_MODE_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
+PORT(const) Callback g_AreaModeHandlers[AREA121_MODE_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
 
 /* D_801F67E0 */
+PORT(const)
 Callback g_AreaStepHandlers[AREA121_STEP_COUNT] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update,
                                                    Area_SlideHUDBannerLeft};
 
 /* D_801F67F0 */
+PORT(const)
 Callback g_AreaSubStepHandlers[AREA121_SUB_STEP_COUNT] = {Area_SetScreenBottom, Area_RaiseHUDBanner,
                                                           Area_CountHUDBannerHold, Area_StepHUDBannerDown};
 
@@ -148,6 +153,7 @@ WorldMapMarker g_AreaSteelBeachMapHUDMarkers[AREA_HUD_MARKER_COUNT] = {
 };
 
 /* D_801F6870 */
+PORT(const)
 Callback g_AreaSteelBeachMapFlockModeHandlers[AREA121_FLOCK_MODE_COUNT] = {Area_ActorSpawnFlock, Area_ActorStartFlying,
                                                                            Area_ActorFly};
 
@@ -168,14 +174,17 @@ FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] = {
 };
 
 /* D_801F6894 */
+PORT(const)
 Callback g_AreaSteelBeachMapCellActorModeHandlers[AREA121_CELL_ACTOR_MODE_COUNT] = {Area_StartCellActor,
                                                                                     Area_StepStreamSetDrawMode};
 
 /* D_801F689C */
+PORT(const)
 Callback g_AreaStepGaugeStepHandlers[AREA121_STEP_GAUGE_STEP_COUNT] = {(Callback)Area_SteelBeachWalkLeaderByPad,
                                                                        Area_SteelBeachStepLeaderMove};
 
 /* D_801F68A4 */
+PORT(const)
 Callback g_AreaSteelBeachMapTorchModeHandlers[AREA121_TORCH_MODE_COUNT] = {
     Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, Area_WaitAndDrawRisingQuad, Area_DrawRisingGroundQuad};
 

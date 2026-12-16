@@ -409,8 +409,10 @@ AreaDefRow g_AreaDefRows[AREA074_DEF_ROWS_COUNT] = {
     {{14, 0, 1, 128}, g_AreaDefTarget0}
 };
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA074_AREA_SCRIPTS_COUNT] = {Area_UrkanTapaPushBlock, Area_ClearInteractionPending};
 
+PORT(const)
 Callback g_AreaSteps[AREA074_STEPS_COUNT] = {Area_AnswerMasterApprentice, Area_AnswerMasterSubStep3,
                                              Area_AnswerMasterSubStep5, Area_AnswerMasterFarewell, Area_AnswerFarewell};
 

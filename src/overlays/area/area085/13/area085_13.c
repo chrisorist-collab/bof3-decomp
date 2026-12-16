@@ -394,11 +394,13 @@ MATCH void Area_AngelTowerGarrFightFadePalette(s32 delta) {
 }
 
 /* D_801F3D2C */
+PORT(const)
 Callback g_AreaGarrFightFlashModeHandlers[AREA085_GARR_FIGHT_FLASH_MODE_HANDLERS_COUNT] = {
     Area_AngelTowerGarrFightFadeStart, Area_GarrFightFlashFadeIn, Area_AngelTowerGarrFightFadeStep,
     Area_GarrFightFlashCount, Area_DrawGarrFight};
 
 /* D_801F3D40 */
+PORT(const)
 Callback g_AreaGarrFightBlinkModeHandlers[AREA085_GARR_FIGHT_BLINK_MODE_HANDLERS_COUNT] = {
     Area_GarrFightBlinkStart, Area_GarrFightBlinkStep, Actor_FreePaletteFades};
 
@@ -532,6 +534,7 @@ u8* g_AreaScripts14[AREA085_SCRIPTS_14_COUNT] = {
     g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2, g_AreaScript14_3, g_AreaScript14_4,  g_AreaScript14_5,
     g_AreaScript14_6, g_AreaScript14_7, g_AreaScript14_8, g_AreaScript14_9, g_AreaScript14_10, g_AreaScript14_11};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA085_AREA_SCRIPTS_COUNT] = {Area_GarrFightBeginWalk,
                                                           Area_GarrFightFollowGarr,
                                                           Area_GarrFightResetState,

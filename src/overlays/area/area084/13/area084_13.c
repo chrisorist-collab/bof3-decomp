@@ -127,7 +127,7 @@ AreaDefRow g_AreaDefRows[AREA084_DEF_ROWS_COUNT] = {
     {{24, 0, 1, 128}, g_AreaDefTarget0}
 };
 
-Callback g_AreaAreaScripts[AREA084_AREA_SCRIPTS_COUNT] = {Area_AngelTowerInteractMomo};
+PORT(const) Callback g_AreaAreaScripts[AREA084_AREA_SCRIPTS_COUNT] = {Area_AngelTowerInteractMomo};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

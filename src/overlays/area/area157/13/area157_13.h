@@ -23,10 +23,10 @@
 
 /* The party position in 16.16 fixed point. */
 /* The payload's first words: the per-state handler pointers. */
-extern Callback g_AreaCaerXhanLockDoorStepHandlers[AREA157_CAER_XHAN_LOCK_DOOR_STEP_HANDLERS_COUNT];
-extern u8       g_AreaCaerXhanLockDoorSpawns[AREA157_CAER_XHAN_LOCK_DOOR_SPAWNS_BYTES];
-extern Callback g_AreaCaerXhanLockTriggerStepHandlers[AREA157_CAER_XHAN_LOCK_TRIGGER_STEP_HANDLERS_COUNT];
-extern u8       g_AreaCaerXhanLockTriggerCells[AREA157_CAER_XHAN_LOCK_TRIGGER_CELLS_BYTES];
+extern PORT(const) Callback g_AreaCaerXhanLockDoorStepHandlers[AREA157_CAER_XHAN_LOCK_DOOR_STEP_HANDLERS_COUNT];
+extern u8 g_AreaCaerXhanLockDoorSpawns[AREA157_CAER_XHAN_LOCK_DOOR_SPAWNS_BYTES];
+extern PORT(const) Callback g_AreaCaerXhanLockTriggerStepHandlers[AREA157_CAER_XHAN_LOCK_TRIGGER_STEP_HANDLERS_COUNT];
+extern u8 g_AreaCaerXhanLockTriggerCells[AREA157_CAER_XHAN_LOCK_TRIGGER_CELLS_BYTES];
 
 /* func_801F2C48 */
 void Area_LockDoorInit(void);

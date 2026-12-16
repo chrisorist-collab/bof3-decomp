@@ -164,6 +164,7 @@ AreaDefRow g_AreaDefRows[AREA096_DEF_ROWS_COUNT] = {
     {{0x26, 0x00, 0x01, 0xA0}, (PanelPiece*)g_AreaBeforeMountGlausBeforeNueDefQuads},
 };
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA096_AREA_SCRIPTS_COUNT] = {
     Area_RewindCursorForSpawnedActor,
     Area_MountGlausSpawnBoulder,

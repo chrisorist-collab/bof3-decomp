@@ -530,6 +530,7 @@ done:
 }
 
 /* D_801F57BC */
+PORT(const)
 Callback g_AreaHeShellsDialModeHandlers[AREA170_HE_SHELLS_DIAL_MODE_HANDLERS_COUNT] = {
     Area_HeShellsDialStart, Area_HeShellsDialInput, Area_HeShellsDialApply, Area_ClearActor};
 
@@ -569,6 +570,7 @@ u8 g_AreaHeShellsBridgeCellCodes[AREA170_HE_SHELLS_BRIDGE_CELL_CODES_ROWS][AREA1
 };
 
 /* D_801F588C */
+PORT(const)
 Callback g_AreaHeShellsLiftStepHandlers[AREA170_HE_SHELLS_LIFT_STEP_HANDLERS_COUNT] = {
     Area_HeShellsLiftStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX, Area_ActorAdvanceOutsidePartyCell,
     Area_SlideScreenDown16};
@@ -581,6 +583,7 @@ u8 g_AreaHeShellsLiftPlacements[AREA170_HE_SHELLS_LIFT_PLACEMENTS_BYTES] = {
 u8 g_AreaHeShellsLiftRowScales[AREA170_HE_SHELLS_LIFT_ROW_SCALES_BYTES] = {1, 255, 0, 0};
 
 /* D_801F58BC */
+PORT(const)
 Callback g_AreaHeShellsGateStepHandlers[AREA170_HE_SHELLS_GATE_STEP_HANDLERS_COUNT] = {
     Area_HeShellsGateStart, Area_HeShellsGateWaitFlag, Area_HeShellsGateRise};
 
@@ -928,6 +931,7 @@ AreaDefRow g_AreaDefRows[AREA170_DEF_ROWS_COUNT] = {
 u8 g_AreaRoutePoints[AREA170_ROUTE_POINTS_BYTES] = {0,   0,   192, 255, 192, 255, 176, 255, 96, 0,
                                                     192, 255, 80,  0,   96,  0,   192, 255, 0,  0};
 
+PORT(const)
 Callback g_AreaSteps[AREA170_STEPS_COUNT] = {Area_StartEvent25Step5,        Area_StartEvent25StepF,
                                              Area_StartEvent25Step19,       Area_AnswerPickStep,
                                              Area_HeShellsSetGameFlags1010, Area_HeShellsClearGameFlags1010};

@@ -147,7 +147,7 @@ static POLY_FT4* Area_DrawDoorPanel(const Vec3S16* point, s32 angle, u32 texture
 
 /* Dispatch handlers, indexed by work byte +0x01. */
 /* D_801F3AB4 */
-static Callback s_WallTrailModeHandlers[AREA027_WALL_TRAIL_MODE_HANDLERS_COUNT] = {
+static PORT(const) Callback s_WallTrailModeHandlers[AREA027_WALL_TRAIL_MODE_HANDLERS_COUNT] = {
     Area_WallTrailStart, Area_WallTrailSpin,  Area_WallTrailArm,
     Area_WallTrailShut,  Area_WallTrailSwing, Area_WallTrailOpen,
 };
@@ -1037,6 +1037,7 @@ AreaDefRow g_AreaDefRows[AREA027_DEF_ROWS_COUNT] = {
 u8 g_AreaRoutePoints[AREA027_ROUTE_POINTS_BYTES] = {160, 255, 227, 255, 223, 255, 60, 0, 227, 255, 223, 255,
                                                     0,   0,   84,  0,   223, 255, 0,  0, 0,   0,   192, 253};
 
+PORT(const)
 Callback g_AreaSteps[AREA027_STEPS_COUNT] = {Area_AnswerDropEast,    Area_AnswerDropWest,    Area_AnswerPickScript,
                                              Area_AnswerPickScript2, Area_AnswerPickScript3, Area_SpawnWallTrail,
                                              Area_ClearCellCodes};

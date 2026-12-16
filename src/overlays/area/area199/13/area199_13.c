@@ -414,6 +414,7 @@ MATCH void Area_AnswerPickStep(void) {
 }
 
 /* D_801F44B8 */
+PORT(const)
 Callback g_AreaEndSaveSceneModeHandlers[AREA199_SCENE_MODE_COUNT] = {
     Area_EndSaveWaitCamera,  Area_EndSaveOverlaySlide, Area_EndSaveDrawBackdropStatic, Area_EndSaveScrollBackdrop,
     Area_EndSaveResetTrails, Area_EndSaveStartSlide,   Area_EndSaveClearTrails};

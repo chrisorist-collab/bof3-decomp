@@ -173,7 +173,7 @@ u8 g_AreaCameraScript3[AREA011_CAMERA_SCRIPT_3_BYTES] = {244, 9,   160, 0,   227
 u8* g_AreaCameraScripts[AREA011_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2,
                                                          g_AreaCameraScript3};
 
-Callback g_AreaAreaScripts[AREA011_AREA_SCRIPTS_COUNT] = {Area_StepCameraDistance, Area_SpawnEmotionIcon};
+PORT(const) Callback g_AreaAreaScripts[AREA011_AREA_SCRIPTS_COUNT] = {Area_StepCameraDistance, Area_SpawnEmotionIcon};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

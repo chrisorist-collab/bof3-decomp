@@ -24,11 +24,11 @@
 extern WorldMapKey g_AreaMomoTowerWorldMapKeys[AREA065_MOMO_TOWER_WORLD_MAP_KEYS_COUNT];
 #define AREA_HUD_SPRITE_CELLS g_AreaMomoTowerWorldMapHUDSpriteCells
 /* The spawn step handler table indexed by the record's step byte. */
-extern Callback       g_AreaCellTypeStepHandlers[AREA065_CELL_TYPE_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaCellTypeStepHandlers[AREA065_CELL_TYPE_STEP_HANDLERS_COUNT];
 /* D_801F5288 */
-extern Callback       g_AreaModeHandlers[AREA065_MODE_HANDLERS_COUNT];
-extern Callback       g_AreaStepHandlers[AREA_WORLD_STEP_HANDLER_COUNT];
-extern Callback       g_AreaSubStepHandlers[AREA065_SUB_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA065_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA_WORLD_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaSubStepHandlers[AREA065_SUB_STEP_HANDLERS_COUNT];
 /* D_801F52B0 */
 extern u8             g_AreaMomoTowerWorldMapHUDSpriteCells[AREA065_MOMO_TOWER_WORLD_MAP_HUD_SPRITE_CELLS_BYTES];
 /* D_801F5308 */
@@ -40,7 +40,7 @@ extern WorldMapMarker g_AreaMomoTowerWorldMapHUDMarkers[AREA065_MOMO_TOWER_WORLD
 /* D_801F532C */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
 /* D_801F533C */
-extern Callback g_AreaMode2ModeHandlers[AREA065_MODE_2_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaMode2ModeHandlers[AREA065_MODE_2_MODE_HANDLERS_COUNT];
 #define AREA_HUD_MASK_TABLE g_AreaMomoTowerWorldMapHUDMarkers
 
 extern WorldMapPoint      g_AreaMapPoints[AREA065_MAP_POINT_COUNT];

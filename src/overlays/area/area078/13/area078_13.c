@@ -622,6 +622,7 @@ u8* g_AreaSetupLists[AREA078_SETUP_LISTS_COUNT] = {
     g_AreaSetupChain10, g_AreaSetupChain11, g_AreaSetupChain12, g_AreaSetupChain13, g_AreaSetupChain14,
     g_AreaSetupChain15, g_AreaSetupChain16, g_AreaSetupChain17, g_AreaSetupChain18};
 
+PORT(const)
 Callback g_AreaSteps[AREA078_STEPS_COUNT] = {Area_AnswerContestBracket,
                                              Area_DoNothing,
                                              Area_DoNothing2,

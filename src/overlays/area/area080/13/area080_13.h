@@ -51,10 +51,10 @@ ASSERT_SIZE(AreaSparkSlot, 0x60);
 #define g_AreaSparks          MEM_PTR(AreaSparkSlot, AREA_WORK + sizeof(AreaRing))
 
 /* D_80146954 declared in sys/actor.h. */
-extern Callback g_AreaContestGarrRingModeHandlers[AREA080_RING_MODE_COUNT];
-extern CVECTOR  g_AreaContestGarrSparkColors[AREA080_SPARK_COLOR_COUNT];
-extern u16      g_AreaAnswerScriptMessages[AREA080_CHOICE_COUNT];
-extern u16      g_AreaContestGarrChoiceMessages[AREA080_CHOICE_COUNT];
+extern PORT(const) Callback g_AreaContestGarrRingModeHandlers[AREA080_RING_MODE_COUNT];
+extern CVECTOR g_AreaContestGarrSparkColors[AREA080_SPARK_COLOR_COUNT];
+extern u16     g_AreaAnswerScriptMessages[AREA080_CHOICE_COUNT];
+extern u16     g_AreaContestGarrChoiceMessages[AREA080_CHOICE_COUNT];
 
 enum {
     AREA080_EXITS_SIZE         = 72,

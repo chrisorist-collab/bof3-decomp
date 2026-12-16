@@ -16,10 +16,10 @@
 
 /* The event-flag table the step checks. */
 FAKE_ALIAS_DECL(u8 D_80144ED0[SCENE_FLAG_ROW_BYTES]);
-extern Callback          g_AreaHiddenFactoryEntranceGateStepHandlers[AREA117_GATE_STEP_COUNT];
-extern u8                g_AreaHiddenFactoryPanelShowFlags[AREA117_PANEL_COUNT];
-extern u8                g_AreaHiddenFactoryPanelStateFlags[AREA117_PANEL_COUNT];
-extern Callback          g_AreaHiddenFactoryEntrancePanelStepHandlers[AREA117_PANEL_STEP_COUNT];
+extern PORT(const) Callback g_AreaHiddenFactoryEntranceGateStepHandlers[AREA117_GATE_STEP_COUNT];
+extern u8 g_AreaHiddenFactoryPanelShowFlags[AREA117_PANEL_COUNT];
+extern u8 g_AreaHiddenFactoryPanelStateFlags[AREA117_PANEL_COUNT];
+extern PORT(const) Callback g_AreaHiddenFactoryEntrancePanelStepHandlers[AREA117_PANEL_STEP_COUNT];
 /* Cell coordinates of the four Hidden Factory entrance panels. */
 extern Cell2             g_AreaHiddenFactoryPanelCells[AREA117_PANEL_COUNT];
 extern u8                g_AreaHiddenFactoryPartySpawnType3[AREA117_PARTY_SPAWN_BYTES];

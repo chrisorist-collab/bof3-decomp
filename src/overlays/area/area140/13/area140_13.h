@@ -30,9 +30,9 @@
  * second byte. */
 
 /* The state handler tables the dispatchers index. */
-extern Callback g_AreaBlockRoomGateStepHandlers[AREA140_BLOCK_ROOM_GATE_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaBlockRoomGateStepHandlers[AREA140_BLOCK_ROOM_GATE_STEP_HANDLERS_COUNT];
 /* D_801F47DC */
-extern Callback g_AreaBlockRoomLiftStepHandlers[AREA140_BLOCK_ROOM_LIFT_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaBlockRoomLiftStepHandlers[AREA140_BLOCK_ROOM_LIFT_STEP_HANDLERS_COUNT];
 
 /* Start cell, facing and initial parameter byte (step) for each block-room actor. */
 extern SceneTrigger g_AreaBlockRoomLiftTriggers[AREA140_BLOCK_ROOM_LIFT_TRIGGERS_COUNT];
@@ -57,7 +57,7 @@ extern ScriptSelectorSpec g_AreaBlockRoomMoveScripts[AREA140_BLOCK_ROOM_MOVE_SCR
 /* D_801F4A74 */
 extern u8                 g_AreaBlockRoomPadRemap[AREA140_BLOCK_ROOM_PAD_REMAP_BYTES];
 /* D_801F4AC4 */
-extern Callback           g_AreaBlockRoomCountdownModeHandlers[AREA140_BLOCK_ROOM_COUNTDOWN_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaBlockRoomCountdownModeHandlers[AREA140_BLOCK_ROOM_COUNTDOWN_MODE_HANDLERS_COUNT];
 
 /* Draws the six semi-transparent quads of a facing around the task, lowered by height. */
 

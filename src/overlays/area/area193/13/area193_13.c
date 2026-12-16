@@ -349,6 +349,7 @@ AreaDefRow g_AreaDefRows[AREA193_DEF_ROWS_COUNT] = {
     {{7, 1, 1, 0},    g_AreaDefTarget1}
 };
 
+PORT(const)
 Callback g_AreaSteps[AREA193_STEPS_COUNT] = {UI_MessageAnswerSetFromAnswerMessages,
                                              Area_StartCampScript,
                                              Area_RefillWaterJugs,

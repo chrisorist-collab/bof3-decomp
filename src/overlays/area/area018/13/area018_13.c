@@ -132,7 +132,7 @@ u8 g_AreaSetupChain2[AREA018_SETUP_CHAIN_2_BYTES] = {241, 2, 15, 208, 0,   0, 27
 
 u8* g_AreaSetupLists[AREA018_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2};
 
-Callback g_AreaAreaScripts[AREA018_AREA_SCRIPTS_COUNT] = {Area_SkipScriptUnlessGarr, Area_UnblockYraalRoad};
+PORT(const) Callback g_AreaAreaScripts[AREA018_AREA_SCRIPTS_COUNT] = {Area_SkipScriptUnlessGarr, Area_UnblockYraalRoad};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

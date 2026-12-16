@@ -48,9 +48,9 @@ typedef struct Area199TrailCell {
 ASSERT_SIZE(Area199TrailCell, 0x3);
 
 /* Ring-buffer head index per member into g_Area199TrailCells. */
-extern u8                g_AreaEndSaveTrailHeads[AREA199_TRAIL_MEMBER_COUNT];
+extern u8 g_AreaEndSaveTrailHeads[AREA199_TRAIL_MEMBER_COUNT];
 /* The step handler bank. */
-extern Callback          g_AreaEndSaveSceneModeHandlers[AREA199_SCENE_MODE_COUNT];
+extern PORT(const) Callback g_AreaEndSaveSceneModeHandlers[AREA199_SCENE_MODE_COUNT];
 extern Area199CellSprite g_AreaEndSaveCellSprites[AREA199_BACKDROP_SPRITE_COUNT];
 /* Trail tile offsets and Y step deltas for the two members. */
 extern Area199TrailTiles g_AreaEndSaveTrailTiles[AREA199_TRAIL_MEMBER_COUNT];

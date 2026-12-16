@@ -306,5 +306,6 @@ MATCH void Area_LiftRideInit(void) {
 }
 
 /* D_801F4580 */
+PORT(const)
 Callback g_AreaSubStepHandlers[AREA149_SUB_STEP_HANDLERS_COUNT] = {Area_LiftRidePhase0, Area_LiftRidePhase1,
                                                                    Area_LiftRidePhase2, Area_LiftRidePhase3};

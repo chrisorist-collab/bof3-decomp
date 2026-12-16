@@ -20,14 +20,14 @@
 
 /* The game mode the trigger records of this payload match. */
 /* The payload includes per-state handler tables. */
-extern u8       g_AreaMyriaWorkersLiftSpawns[AREA167_MYRIA_WORKERS_LIFT_SPAWNS_BYTES];
-extern Callback g_AreaMyriaWorkersLiftStepHandlers[AREA167_MYRIA_WORKERS_LIFT_STEP_HANDLERS_COUNT];
-extern Callback g_AreaMyriaWorkersCueLiftStepHandlers[AREA167_MYRIA_WORKERS_CUE_LIFT_STEP_HANDLERS_COUNT];
-extern Callback g_AreaMyriaWorkersCueFlagStepHandlers[AREA167_MYRIA_WORKERS_CUE_FLAG_STEP_HANDLERS_COUNT];
+extern u8 g_AreaMyriaWorkersLiftSpawns[AREA167_MYRIA_WORKERS_LIFT_SPAWNS_BYTES];
+extern PORT(const) Callback g_AreaMyriaWorkersLiftStepHandlers[AREA167_MYRIA_WORKERS_LIFT_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaMyriaWorkersCueLiftStepHandlers[AREA167_MYRIA_WORKERS_CUE_LIFT_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaMyriaWorkersCueFlagStepHandlers[AREA167_MYRIA_WORKERS_CUE_FLAG_STEP_HANDLERS_COUNT];
 /* The effect's restart y and bottom y for each side. */
-extern RangeU8  g_AreaMyriaWorkersDoorYBounds[AREA167_MYRIA_WORKERS_DOOR_Y_BOUNDS_COUNT];
+extern RangeU8 g_AreaMyriaWorkersDoorYBounds[AREA167_MYRIA_WORKERS_DOOR_Y_BOUNDS_COUNT];
 /* Trigger records at the tail of the payload: two match bytes, a mode nibble and a flag bit. */
-extern u8       g_AreaMyriaWorkersSwitchTriggers[AREA167_MYRIA_WORKERS_SWITCH_TRIGGERS_BYTES];
+extern u8      g_AreaMyriaWorkersSwitchTriggers[AREA167_MYRIA_WORKERS_SWITCH_TRIGGERS_BYTES];
 
 #define AREA167_ENTRY_TABLE(type, offset, index) AREA_PAYLOAD_FIELD(g_AreaMyriaWorkersLiftSpawns, type, offset, index)
 

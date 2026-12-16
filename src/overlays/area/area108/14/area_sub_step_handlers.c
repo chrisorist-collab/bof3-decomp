@@ -1,7 +1,7 @@
 #include "area108_14.h"
 
 /* D_801F63C4 */
-Callback g_AreaSubStepHandlers[AREA108_SUB_STEP_COUNT] = {Area_FadeActorInit, Area_FadeActorStep};
+PORT(const) Callback g_AreaSubStepHandlers[AREA108_SUB_STEP_COUNT] = {Area_FadeActorInit, Area_FadeActorStep};
 
 /* D_801F63CC */
 SceneTrigger g_AreaZombieDragonTriggers[AREA108_TRIGGER_COUNT] ALIGNED(4) = {

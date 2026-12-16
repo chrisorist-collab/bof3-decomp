@@ -47,6 +47,7 @@ FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] = {
 };
 
 /* D_801F5018 */
+PORT(const)
 Callback g_AreaMode2ModeHandlers[AREA115_MODE_2_MODE_HANDLERS_COUNT] = {Area_StartMapPointActor,
                                                                         Area_StepStreamSetDrawMode};
 

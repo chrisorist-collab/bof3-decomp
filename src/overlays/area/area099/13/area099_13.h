@@ -29,12 +29,12 @@ enum {
 };
 
 /* D_801F4988 */
-extern Callback g_AreaRiseHandlers[AREA099_RISE_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaRiseHandlers[AREA099_RISE_HANDLER_COUNT];
 
 extern s8 g_AreaMountBoumoreRiseOffsets[AREA099_RISE_OFFSET_COUNT];
 
 /* D_801F49A0 */
-extern Callback g_AreaHopHandlers[AREA099_HOP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaHopHandlers[AREA099_HOP_HANDLER_COUNT];
 
 void Area_RiseStart(void);
 void Area_RiseStep(void);

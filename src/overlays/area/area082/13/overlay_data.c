@@ -16,6 +16,7 @@ s8 g_AreaAngelTowerTrailProfile[AREA082_ANGEL_TOWER_TRAIL_PROFILE_BYTES] ALIGNED
     1,  5,  1,  6, 0,  7, -1, 8,  -1, 9,  0,  10, 1,  10, 0,  10, 0,  11, 0,  11, -1, 12, -1,
     12, -1, 12, 0, 12, 1, 13, 2,  13, 2,  14, 1,  15, 1,  16, 0,  17, 0,  18, 0,  19, 0};
 /* D_801F57D0 */
+PORT(const)
 Callback g_AreaAngelTowerSkyStepHandlers[AREA082_ANGEL_TOWER_SKY_STEP_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Area_AngelTowerSkyStart,        (Callback)Area_AngelTowerSkyWaitDim,
     (Callback)Area_AngelTowerSkyUndim,        (Callback)Area_AngelTowerSkyWarm,
@@ -199,6 +200,7 @@ u8* g_AreaAngelTowerOutsideSetupLists[AREA082_ANGEL_TOWER_OUTSIDE_SETUP_LISTS_CO
     (u8*)g_AreaAngelTowerOutsideSetupChain + 0x50, (u8*)g_AreaAngelTowerOutsideSetupChain + 0x60,
     (u8*)g_AreaAngelTowerOutsideSetupChain + 0x70};
 /* D_801F6298 */
+PORT(const)
 Callback g_AreaAngelTowerOutsideAreaScripts[AREA082_ANGEL_TOWER_OUTSIDE_AREA_SCRIPTS_COUNT] ALIGNED(4) = {
     (Callback)Area_AngelTowerBranchByChar, (Callback)Area_AngelTowerSetVoiceFlags5,
     (Callback)Area_AngelTowerBranchPartyMember, (Callback)Area_ShowEntryDenied};

@@ -28,6 +28,6 @@ void Area_RunEastDropIn(void);
 void Area_RunWestDropIn(void);
 
 #define AREA027_STEP_HANDLER_COUNT 4
-extern Callback g_AreaStepHandlers[AREA027_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA027_STEP_HANDLER_COUNT];
 
 #endif

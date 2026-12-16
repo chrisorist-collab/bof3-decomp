@@ -17,9 +17,9 @@
 
 /* The state handler tables the dispatchers index. */
 /* D_801F47E8 */
-extern Callback g_AreaRyuDreamTilesStepHandlers[AREA141_RYU_DREAM_TILES_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaRyuDreamTilesStepHandlers[AREA141_RYU_DREAM_TILES_STEP_HANDLERS_COUNT];
 /* The angular speed of the marker ring's wave, one per row parity. */
-extern s8       g_AreaRyuDreamSetupStream[AREA141_RYU_DREAM_SETUP_STREAM_BYTES];
+extern s8 g_AreaRyuDreamSetupStream[AREA141_RYU_DREAM_SETUP_STREAM_BYTES];
 
 enum {
     AREA141_TILE_SPAN_COUNT       = 5,
@@ -34,11 +34,11 @@ enum {
 };
 
 /* D_801F4D94 */
-extern u8       g_AreaRyuDreamCellRuns[AREA141_CELL_RUN_COUNT][AREA141_CELL_RUN_BYTES];
+extern u8 g_AreaRyuDreamCellRuns[AREA141_CELL_RUN_COUNT][AREA141_CELL_RUN_BYTES];
 /* D_801F4DBC */
-extern u8       g_AreaRyuDreamBridgeCellRun[AREA141_BRIDGE_CELL_RUN_BYTES];
+extern u8 g_AreaRyuDreamBridgeCellRun[AREA141_BRIDGE_CELL_RUN_BYTES];
 /* D_801F4DC4 */
-extern Callback g_AreaRyuDreamShadeDownHandlers[AREA141_RYU_DREAM_SHADE_DOWN_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaRyuDreamShadeDownHandlers[AREA141_RYU_DREAM_SHADE_DOWN_HANDLERS_COUNT];
 
 /* func_801F3740 */
 void Area_RyuDreamShadeDownStep(void);
@@ -46,13 +46,13 @@ void Area_RyuDreamShadeDownStep(void);
 void Area_RyuDreamShadeUpStep(void);
 
 /* D_801F4DCC */
-extern Callback g_AreaRyuDreamShadeUpHandlers[AREA141_RYU_DREAM_SHADE_UP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaRyuDreamShadeUpHandlers[AREA141_RYU_DREAM_SHADE_UP_HANDLERS_COUNT];
 /* D_801F4DDC */
-extern u8       g_AreaRyuDreamPairAnimatedSpawns[AREA141_PAIR_COUNT][AREA141_PARTY_SPAWN_BYTES];
+extern u8 g_AreaRyuDreamPairAnimatedSpawns[AREA141_PAIR_COUNT][AREA141_PARTY_SPAWN_BYTES];
 /* D_801F4E0C */
-extern u8       g_AreaRyuDreamPairSpawns[AREA141_PAIR_COUNT][AREA141_PARTY_SPAWN_BYTES];
+extern u8 g_AreaRyuDreamPairSpawns[AREA141_PAIR_COUNT][AREA141_PARTY_SPAWN_BYTES];
 /* D_801F4E2C */
-extern u8       g_AreaRyuDreamRecordPairSpawns[AREA141_PAIR_COUNT][AREA141_RECORD_SPAWN_BYTES];
+extern u8 g_AreaRyuDreamRecordPairSpawns[AREA141_PAIR_COUNT][AREA141_RECORD_SPAWN_BYTES];
 
 /* func_801F4300 */
 void Area_CellSetRun(u8* table, u8 arg);

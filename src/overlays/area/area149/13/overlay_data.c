@@ -12,6 +12,7 @@
 #define AREA149_CAER_XHAN_LIFT_AREA_SCRIPTS_COUNT         2
 
 /* D_801F37D0 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA149_MODE_HANDLERS_COUNT] ALIGNED(4) = {Area_LiftCameraStart, Area_DrawScreenTintOp,
                                                                        Area_LiftCameraPull, Area_AdvanceLiftCamera};
 /* D_801F37E0 */
@@ -225,6 +226,7 @@ u8 g_AreaCaerXhanLiftRoutePoints[AREA149_CAER_XHAN_LIFT_ROUTE_POINTS_BYTES] ALIG
     0xF0, 0xFE, 0x00, 0x00, 0x80, 0x00, 0xF0, 0xFE, 0xC0, 0xFF, 0xA0, 0xFF, 0xF0, 0xFE, 0x40, 0x00, 0xA0,
     0xFF, 0xF0, 0xFE, 0x40, 0xFF, 0x80, 0x00, 0xF0, 0xFE, 0x90, 0x00, 0x50, 0x00, 0xF0, 0xFE, 0x00, 0x00};
 /* D_801F4534 */
+PORT(const)
 Callback g_AreaCaerXhanLiftAreaScripts[AREA149_CAER_XHAN_LIFT_AREA_SCRIPTS_COUNT] ALIGNED(4) = {Area_ActorPlaceAtFocus,
                                                                                                 Area_RunSubStep};
 /* D_801F453C */

@@ -15,5 +15,6 @@ FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] ALIGNED(4) = {
     {0x01, 0x01}
 };
 /* D_801F54FC */
+PORT(const)
 Callback g_AreaKombinatWorldMapCellActorModeHandlers[AREA151_CELL_ACTOR_MODE_COUNT] ALIGNED(4) = {
     (Callback)Area_WorldMapStartCellActor, (Callback)Area_StepStreamSetDrawMode};

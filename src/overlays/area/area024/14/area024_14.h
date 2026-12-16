@@ -21,7 +21,7 @@
 extern VECTOR g_AreaDebrisOrigin;
 /* D_801F4214 */
 #define AREA024_SHARD_STEP_HANDLER_COUNT 4
-extern Callback g_AreaShardStepHandlers[AREA024_SHARD_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaShardStepHandlers[AREA024_SHARD_STEP_HANDLER_COUNT];
 
 /* Area_ExpandSpriteStep */
 /* Area_ExpandSpriteStep */

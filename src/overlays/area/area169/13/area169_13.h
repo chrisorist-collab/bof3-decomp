@@ -22,9 +22,9 @@
 /* The mode byte the handler tests and the overlay's flag word. */
 /* The party position in 16.16 fixed point. */
 /* The payload's first words: the per-state handler pointers. */
-extern Callback g_AreaHealDoorStepHandlers[AREA169_DOOR_STEP_COUNT];
+extern PORT(const) Callback g_AreaHealDoorStepHandlers[AREA169_DOOR_STEP_COUNT];
 /* D_801F3AA4 */
-extern u8       g_AreaHealDoorSpawns[AREA169_DOOR_SPAWNS_BYTES];
+extern u8 g_AreaHealDoorSpawns[AREA169_DOOR_SPAWNS_BYTES];
 
 /* The screen spread of the quad's far edge: a signed byte a sprite row. */
 /* D_801F3AAC */

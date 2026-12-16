@@ -1,6 +1,7 @@
 #include "area188_13.h"
 
 /* D_801F4E04 */
+PORT(const)
 Callback g_AreaBlackShipLaunchHandlers[AREA188_LAUNCH_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Area_BlackShipLaunchStart,
     (Callback)Area_BlackShipLaunchGrow,
@@ -424,7 +425,8 @@ u8 g_BlackShipRoutePoints[AREA188_BLACKSHIPROUTEPOINTS_SIZE] ALIGNED(4) = {0xC0,
                                                                            0x00, 0x60, 0x00, 0xDF, 0xFF, 0x00, 0x00,
                                                                            0xA0, 0xFF, 0xDF, 0xFF, 0x00, 0x00};
 /* D_801F67A4 */
-Callback g_BlackShipSteps[AREA188_BLACKSHIPSTEPS_SIZE] ALIGNED(4)       = {
+PORT(const)
+Callback g_BlackShipSteps[AREA188_BLACKSHIPSTEPS_SIZE] ALIGNED(4) = {
     (Callback)Area_AnswerStartEvent,     (Callback)Area_BlackShipStartEvent1,      (Callback)Area_AnswerBlackShipRest,
     (Callback)Area_AnswerBlackShipRoute, (Callback)Area_ActorWalkWhileWithinLimit, (Callback)Area_AddCameraOffsetY2,
     (Callback)Area_SubCameraOffsetY2,    (Callback)Area_ResetCameraOffsetY,        (Callback)Area_SetCellCodes,

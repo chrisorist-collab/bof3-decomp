@@ -658,6 +658,7 @@ MATCH static void Area_BlockShiftXBack(void) {
 #define AREA052_AREA_SCRIPT_COUNT     9
 
 /* D_801F44B8 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA052_MODE_HANDLER_COUNT] = {
     Area_EffectBurstInit,
     Area_EffectBurstRun,
@@ -942,6 +943,7 @@ AreaDefRow g_AreaDefRows[AREA052_DEF_ROW_COUNT] = {
     {{6, 1, 1, 128},   g_AreaDefTarget1}
 };
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA052_AREA_SCRIPT_COUNT] = {
     Area_BlockCellsUnderActor, Area_BlockShiftZ,         Area_BlockWrapConveyor,
     Area_StepPartyToBridge,    Area_StepBridge102,       Area_ClearSceneFlag37,

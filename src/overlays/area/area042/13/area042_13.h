@@ -43,10 +43,10 @@ enum {
 extern u8 g_AreaMomoTowerOutsideTimerFormat[AREA042_TIMER_FORMAT_BYTES];
 /* RGB colour triples for Momo's Tower outside beam barrier (3 bytes per beam color index). */
 #define AREA042_BEAM_COLOR_COUNT 4
-extern RGBU8    g_AreaMomoTowerOutsideBeamColors[AREA042_BEAM_COLOR_COUNT];
+extern RGBU8 g_AreaMomoTowerOutsideBeamColors[AREA042_BEAM_COLOR_COUNT];
 /* D_801F52D0 */
-extern Callback g_AreaModeHandlers[AREA042_MODE_HANDLERS_COUNT];
-extern u8       g_AreaMomoTowerOutsideBarrierXs[AREA042_BARRIER_XS_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA042_MODE_HANDLERS_COUNT];
+extern u8 g_AreaMomoTowerOutsideBarrierXs[AREA042_BARRIER_XS_COUNT];
 
 /* The payload's eighteen quad cells, three bytes each. */
 #define AREA_PAYLOAD_QUAD_COUNT 18
@@ -66,15 +66,15 @@ void Area_LightColumnCopyFrame(s32 column);
 
 /* One bit per spawn-gate flag byte. */
 FAKE_ALIAS_DECL(u8 D_80144FC4[AREA042_SPAWN_GATE_FLAG_BYTES]);
-extern Callback g_AreaMomoTowerOutsideColumnStepHandlers[AREA042_COLUMN_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaMomoTowerOutsideColumnStepHandlers[AREA042_COLUMN_STEP_HANDLERS_COUNT];
 /* D_801F534C */
-extern u8       g_AreaMomoTowerOutsideLightUpFrames[AREA042_LIGHT_FRAME_COUNT];
+extern u8 g_AreaMomoTowerOutsideLightUpFrames[AREA042_LIGHT_FRAME_COUNT];
 /* D_801F5350 */
-extern u8       g_AreaMomoTowerOutsideDimOutFrames[AREA042_LIGHT_FRAME_COUNT];
+extern u8 g_AreaMomoTowerOutsideDimOutFrames[AREA042_LIGHT_FRAME_COUNT];
 /* D_801F5354 */
-extern u8       g_AreaMomoTowerOutsideFlickerFrames[AREA042_LIGHT_FRAME_COUNT];
+extern u8 g_AreaMomoTowerOutsideFlickerFrames[AREA042_LIGHT_FRAME_COUNT];
 /* D_801F5358 */
-extern u8       g_AreaMomoTowerOutsideColumnCopyOffsets[AREA042_COLUMN_COPY_OFFSETS_COUNT];
+extern u8 g_AreaMomoTowerOutsideColumnCopyOffsets[AREA042_COLUMN_COPY_OFFSETS_COUNT];
 
 /* The spawn records the event queues, 13 bytes each, one per phase. */
 enum {
@@ -90,7 +90,7 @@ extern u8 g_SearchSpotPhase;
 /* func_801F30C0 */
 void Area_BeamBarrierDrawEnd(s32 x, s32 y, s16 radius, u16 angle);
 
-extern Callback g_AreaStepHandlers[AREA042_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA042_STEP_HANDLERS_COUNT];
 
 extern u16 g_AreaAnswerMessages[AREA042_ANSWER_MESSAGES_COUNT];
 

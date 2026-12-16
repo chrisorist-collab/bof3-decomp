@@ -67,7 +67,7 @@ static void Area_DoNothing2(void);
 static void Area_SpawnRingEffect(void);
 
 /* Dispatch handlers, indexed by work byte +0x01. */
-static Callback s_PositionRingModeHandlers[AREA028_POSITION_RING_MODE_HANDLERS_COUNT] = {
+static PORT(const) Callback s_PositionRingModeHandlers[AREA028_POSITION_RING_MODE_HANDLERS_COUNT] = {
     Area_RingStart,
     Area_RingUpdate,
     Area_ClearActor,
@@ -294,17 +294,18 @@ static u8 g_AreaCameraScript2[AREA028_CAMERA_SCRIPT_2_BYTES] = {
     0x1E, 0x4E, 0x3E, 0xA1, 0x07, 0x2C, 0xE3, 0x1A, 0xA2, 0xA1, 0x1A, 0x5F, 0x2C, 0x2C, 0xA2,
     0xA1, 0x23, 0xDF, 0xE8, 0x03, 0x0D, 0x11, 0x00, 0x5B, 0x00, 0x83, 0xA0, 0x24, 0xEF};
 /* D_801F3D94 */
-static u8*      g_AreaCameraScripts[AREA028_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0, g_AreaCameraScript1,
-                                                                     g_AreaCameraScript2};
+static u8* g_AreaCameraScripts[AREA028_CAMERA_SCRIPTS_COUNT]              = {g_AreaCameraScript0, g_AreaCameraScript1,
+                                                                             g_AreaCameraScript2};
 /* D_801F3DA0 */
-static u8       g_AreaSetupChain0[AREA028_SETUP_CHAIN_0_BYTES]    = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08,
-                                                                     0x80, 0x10, 0xFF, 0x00, 0x00, 0x00};
+static u8  g_AreaSetupChain0[AREA028_SETUP_CHAIN_0_BYTES]                 = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08,
+                                                                             0x80, 0x10, 0xFF, 0x00, 0x00, 0x00};
 /* D_801F3DAC */
-static u8*      g_AreaSetupLists[AREA028_SETUP_LISTS_COUNT]       = {g_AreaSetupChain0};
+static u8* g_AreaSetupLists[AREA028_SETUP_LISTS_COUNT]                    = {g_AreaSetupChain0};
 /* D_801F3DB0 */
-static Callback g_AreaAreaScripts[AREA028_AREA_SCRIPTS_COUNT] = {Area_DoNothing, Area_DoNothing2, Area_SpawnRingEffect};
+static PORT(const) Callback g_AreaAreaScripts[AREA028_AREA_SCRIPTS_COUNT] = {Area_DoNothing, Area_DoNothing2,
+                                                                             Area_SpawnRingEffect};
 /* D_801F3DBC */
-AreaLoad        g_AreaLoad                                    = {
+AreaLoad g_AreaLoad                                                       = {
     g_AreaSetupStream,
     g_AreaSetupLists,
     &g_AreaLoad,

@@ -93,7 +93,7 @@ u8 g_AreaScript2[AREA062_SCRIPT_2_BYTES] = {160, 0, 244, 8, 0, 0, 161, 10, 14, 1
 
 u8* g_AreaScripts[AREA062_SCRIPTS_COUNT] = {g_AreaScript0, g_AreaScript1, g_AreaScript2};
 
-Callback g_AreaAreaScripts[AREA062_AREA_SCRIPTS_COUNT] = {Area_StartPecoEvent};
+PORT(const) Callback g_AreaAreaScripts[AREA062_AREA_SCRIPTS_COUNT] = {Area_StartPecoEvent};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

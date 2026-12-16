@@ -303,6 +303,7 @@ u8* g_AreaScripts14[AREA010_SCRIPTS_14_COUNT] = {
     g_AreaScript14_24, g_AreaScript14_25, g_AreaScript14_26, g_AreaScript14_27, g_AreaScript14_28, g_AreaScript14_29,
     g_AreaScript14_30, g_AreaScript14_31};
 
+PORT(const)
 Callback g_AreaSteps[AREA010_STEPS_COUNT] = {Area_AnswerSelectValue, Area_AnswerValueAlt, Area_AnswerPickMessage,
                                              Area_AnswerPickReply, Area_SpawnSparkColumn};
 

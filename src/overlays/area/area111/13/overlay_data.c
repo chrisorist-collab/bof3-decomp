@@ -12,6 +12,7 @@
 #define AREA111_STEP_HANDLER_COUNT 11
 
 /* D_801F489C */
+PORT(const)
 Callback g_AreaRelayPlatformSlideStepHandlers[AREA111_SLIDE_STEP_COUNT] ALIGNED(4) = {
     (Callback)Area_RelayPlatformSlideStart, (Callback)Area_RelayPlatformSlideWaitFlag,
     (Callback)Area_RelayPlatformSlideMove};
@@ -297,6 +298,7 @@ u8 g_AreaRelayPlatformRoutePoints[AREA111_ROUTE_POINTS_BYTES] ALIGNED(4) = {
     0x00, 0x00, 0xF0, 0xFF, 0xA0, 0xFF, 0x00, 0x00, 0x40, 0x00, 0xA0, 0xFF,
     0xC0, 0xFF, 0xE0, 0xFF, 0xA0, 0xFF, 0x40, 0x00, 0xE0, 0xFF, 0xA0, 0xFF};
 /* D_801F5B58 */
+PORT(const)
 Callback g_AreaRelayPlatformStepHandlers[AREA111_STEP_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)UI_MessageAnswerSelect,
     (Callback)Area_RelayPlatformConfirmEntry,

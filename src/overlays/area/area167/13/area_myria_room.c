@@ -632,6 +632,7 @@ u8 g_AreaMyriaWorkersLiftSpawns[AREA167_MYRIA_WORKERS_LIFT_SPAWNS_BYTES] = {
     48, 1,   80,  1,   50, 1,   80,  1,   8,  37, 26, 84, 10, 105, 35, 90};
 
 /* D_801F4A88 */
+PORT(const)
 Callback g_AreaMyriaWorkersLiftStepHandlers[AREA167_MYRIA_WORKERS_LIFT_STEP_HANDLERS_COUNT] = {
     Area_MyriaWorkersLiftStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX, Area_ActorAdvanceWhenPartyAway,
     Area_SlideScreenDown16};
@@ -640,10 +641,12 @@ Callback g_AreaMyriaWorkersLiftStepHandlers[AREA167_MYRIA_WORKERS_LIFT_STEP_HAND
 u8 g_AreaMyriaWorkersTerrainScales[AREA167_MYRIA_WORKERS_TERRAIN_SCALES_BYTES] = {1, 255, 0, 0};
 
 /* D_801F4AA0 */
+PORT(const)
 Callback g_AreaMyriaWorkersCueLiftStepHandlers[AREA167_MYRIA_WORKERS_CUE_LIFT_STEP_HANDLERS_COUNT] = {
     Area_MyriaWorkersCueLiftStart, Area_MyriaWorkersCueLiftWaitCue, Area_SlideScreenX, Area_Update};
 
 /* D_801F4AB0 */
+PORT(const)
 Callback g_AreaMyriaWorkersCueFlagStepHandlers[AREA167_MYRIA_WORKERS_CUE_FLAG_STEP_HANDLERS_COUNT] = {
     Area_MyriaWorkersLiftStart, Area_MyriaWorkersCueFlagWaitCue, Area_SlideScreenX, Area_MyriaWorkersCueFlagWaitAway,
     Area_SlideScreenDown16};
@@ -1413,6 +1416,7 @@ u8 g_AreaRoutePoints[AREA167_ROUTE_POINTS_BYTES] = {
     0,   192, 255, 240, 254, 160, 255, 96,  0,   240, 254, 96,  0,  96, 0,   240, 254, 0,   0,
     192, 255, 224, 255, 176, 255, 96,  0,   224, 255, 80,  0,   96, 0,  224, 255, 0,   0};
 
+PORT(const)
 Callback g_AreaSteps[AREA167_STEPS_COUNT] = {Area_MyriaWorkersSelectLowerLiftFloor,
                                              Area_MyriaWorkersSelectMidLiftFloor,
                                              Area_MyriaWorkersSelectUpperLiftFloor,

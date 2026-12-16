@@ -441,9 +441,9 @@ u8* g_AreaSetupLists[AREA000_SETUP_LISTS_COUNT] = {
     g_AreaSetupList0, g_AreaSetupList1, g_AreaSetupList2, g_AreaSetupList3, g_AreaSetupList4,  g_AreaSetupList5,
     g_AreaSetupList6, g_AreaSetupList7, g_AreaSetupList8, g_AreaSetupList9, g_AreaSetupList10, g_AreaSetupList11};
 
-Callback g_AreaSteps[AREA000_STEPS_COUNT] = {Area_AnswerPickScript, UI_MessageAnswerSelectValue};
+PORT(const) Callback g_AreaSteps[AREA000_STEPS_COUNT] = {Area_AnswerPickScript, UI_MessageAnswerSelectValue};
 
-Callback g_AreaAreaScripts[AREA000_AREA_SCRIPTS_COUNT] = {Area_DispatchActorFacing, Area_StartActorRoute};
+PORT(const) Callback g_AreaAreaScripts[AREA000_AREA_SCRIPTS_COUNT] = {Area_DispatchActorFacing, Area_StartActorRoute};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

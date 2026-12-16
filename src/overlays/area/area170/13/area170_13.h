@@ -38,22 +38,22 @@
 
 /* The party position in 16.16 fixed point. */
 /* The payload includes the per-state handler tables. */
-extern Callback g_AreaHeShellsDialModeHandlers[AREA170_HE_SHELLS_DIAL_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaHeShellsDialModeHandlers[AREA170_HE_SHELLS_DIAL_MODE_HANDLERS_COUNT];
 
 /* The per-cell tile bytes and the cell primitives. */
-extern u8       g_AreaHeShellsBridgeTiles[AREA170_HE_SHELLS_BRIDGE_TILES_ROWS][AREA170_HE_SHELLS_BRIDGE_TILES_BYTES]
-                                         [AREA170_HE_SHELLS_BRIDGE_TILES_DIM2];
-extern u8       g_AreaHeShellsBridgeCellCodes[AREA170_HE_SHELLS_BRIDGE_CELL_CODES_ROWS]
-                                             [AREA170_HE_SHELLS_BRIDGE_CELL_CODES_BYTES];
-extern Callback g_AreaHeShellsLiftStepHandlers[AREA170_HE_SHELLS_LIFT_STEP_HANDLERS_COUNT];
-extern u8       g_AreaHeShellsLiftPlacements[AREA170_HE_SHELLS_LIFT_PLACEMENTS_BYTES];
+extern u8 g_AreaHeShellsBridgeTiles[AREA170_HE_SHELLS_BRIDGE_TILES_ROWS][AREA170_HE_SHELLS_BRIDGE_TILES_BYTES]
+                                   [AREA170_HE_SHELLS_BRIDGE_TILES_DIM2];
+extern u8 g_AreaHeShellsBridgeCellCodes[AREA170_HE_SHELLS_BRIDGE_CELL_CODES_ROWS]
+                                       [AREA170_HE_SHELLS_BRIDGE_CELL_CODES_BYTES];
+extern PORT(const) Callback g_AreaHeShellsLiftStepHandlers[AREA170_HE_SHELLS_LIFT_STEP_HANDLERS_COUNT];
+extern u8 g_AreaHeShellsLiftPlacements[AREA170_HE_SHELLS_LIFT_PLACEMENTS_BYTES];
 /* The row scale bytes the floor quad multiplies by. */
-extern u8       g_AreaHeShellsLiftRowScales[AREA170_HE_SHELLS_LIFT_ROW_SCALES_BYTES];
-extern Callback g_AreaHeShellsGateStepHandlers[AREA170_HE_SHELLS_GATE_STEP_HANDLERS_COUNT];
-extern u32      g_AreaHeShellsGateTiles[AREA170_HE_SHELLS_GATE_TILES_COUNT];
-extern s8       g_AreaHeShellsDialGlyphs[AREA170_HE_SHELLS_DIAL_GLYPHS_ROWS][AREA170_HE_SHELLS_DIAL_GLYPHS_BYTES]
-                                        [AREA170_HE_SHELLS_DIAL_GLYPHS_DIM2];
-extern u8       g_AreaHeShellsDialPhases[AREA170_HE_SHELLS_DIAL_PHASES_BYTES];
+extern u8 g_AreaHeShellsLiftRowScales[AREA170_HE_SHELLS_LIFT_ROW_SCALES_BYTES];
+extern PORT(const) Callback g_AreaHeShellsGateStepHandlers[AREA170_HE_SHELLS_GATE_STEP_HANDLERS_COUNT];
+extern u32 g_AreaHeShellsGateTiles[AREA170_HE_SHELLS_GATE_TILES_COUNT];
+extern s8  g_AreaHeShellsDialGlyphs[AREA170_HE_SHELLS_DIAL_GLYPHS_ROWS][AREA170_HE_SHELLS_DIAL_GLYPHS_BYTES]
+                                   [AREA170_HE_SHELLS_DIAL_GLYPHS_DIM2];
+extern u8  g_AreaHeShellsDialPhases[AREA170_HE_SHELLS_DIAL_PHASES_BYTES];
 
 extern u8 g_AreaHeShellsReversedDirections[AREA170_HE_SHELLS_REVERSED_DIRECTIONS_BYTES];
 

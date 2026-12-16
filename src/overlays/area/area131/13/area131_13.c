@@ -455,6 +455,7 @@ u8* g_AreaSetupLists[AREA131_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetu
                                                    g_AreaSetupChain3, g_AreaSetupChain4, g_AreaSetupChain5,
                                                    g_AreaSetupChain6, g_AreaSetupChain7, g_AreaSetupChain8};
 
+PORT(const)
 Callback g_AreaSteps[AREA131_STEPS_COUNT] = {Area_DoNothing, UI_MessageClearOnCancel, Area_AnswerBoatDestination,
                                              Area_AnswerBoatDepart};
 
@@ -467,6 +468,7 @@ u8 g_AreaCameraScript2[AREA131_CAMERA_SCRIPT_2_BYTES] = {161, 13, 13, 7, 0, 95, 
 
 u8* g_AreaCameraScripts[AREA131_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA131_AREA_SCRIPTS_COUNT] = {
     Area_SubCameraOffsetY10,        Area_AddCameraOffsetY10,        Area_SubCameraOffsetY20,    Area_AddCameraOffsetY20,
     Area_ZigBoatSubCameraOffsetY30, Area_ZigBoatAddCameraOffsetY30, Area_SubCameraOffsetY2,     Area_AddCameraOffsetY2,

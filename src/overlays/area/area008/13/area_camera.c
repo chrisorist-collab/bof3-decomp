@@ -382,6 +382,7 @@ u8 g_AreaCameraScript2[AREA008_CAMERA_SCRIPT_2_BYTES] = {232, 2, 161, 14, 13, 52
 
 u8* g_AreaCameraScripts[AREA008_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2};
 
+PORT(const)
 Callback g_AreaSteps[AREA008_STEPS_COUNT] = {
     Area_AnswerPickMessageScript, Area_SetCellCodes,       Area_ShowMasterTestFailed, Area_ShowMasterTestPassed,
     Area_SpawnTrialTarget,        Area_PanCameraRight,     Area_PanCameraLeft,        Area_ResetCameraOffsetX,

@@ -38,16 +38,16 @@ extern WorldMapKey        g_AreaDragnierWorldMapEntryKeys[AREA152_ENTRY_KEY_COUN
 extern WorldMapPoint      g_AreaMapPoints[AREA152_MAP_POINT_COUNT];
 /* The message rows inside the payload data. */
 extern WorldMapMessageRow g_AreaDragnierWorldMapMessages[WORLD_MAP_MESSAGE_ROWS];
-extern Callback           g_AreaDragnierWorldMapCellTypeStepHandlers[AREA152_CELL_TYPE_STEP_COUNT];
-extern Callback           g_AreaDragnierWorldMapModeHandlers[AREA152_MODE_HANDLER_COUNT];
-extern Callback           g_AreaDragnierWorldMapStepHandlers[AREA152_STEP_HANDLER_COUNT];
-extern Callback           g_AreaDragnierWorldMapSubStepHandlers[AREA152_SUB_STEP_COUNT];
-extern u8                 g_AreaDragnierWorldMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
+extern PORT(const) Callback g_AreaDragnierWorldMapCellTypeStepHandlers[AREA152_CELL_TYPE_STEP_COUNT];
+extern PORT(const) Callback g_AreaDragnierWorldMapModeHandlers[AREA152_MODE_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaDragnierWorldMapStepHandlers[AREA152_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaDragnierWorldMapSubStepHandlers[AREA152_SUB_STEP_COUNT];
+extern u8 g_AreaDragnierWorldMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
 #define AREA_HUD_SPRITE_CELLS g_AreaDragnierWorldMapHUDSpriteCells
 extern WorldMapMarker g_AreaDragnierWorldMapHUDMarkers[AREA_HUD_MARKER_COUNT];
 #define AREA_HUD_MASK_TABLE g_AreaDragnierWorldMapHUDMarkers
-extern Callback g_AreaDragnierWorldMapFlockModeHandlers[AREA152_FLOCK_MODE_COUNT];
-extern Callback g_AreaDragnierWorldMapCellActorModeHandlers[AREA152_CELL_ACTOR_MODE_COUNT];
+extern PORT(const) Callback g_AreaDragnierWorldMapFlockModeHandlers[AREA152_FLOCK_MODE_COUNT];
+extern PORT(const) Callback g_AreaDragnierWorldMapCellActorModeHandlers[AREA152_CELL_ACTOR_MODE_COUNT];
 
 void UI_MessageClearOnCancel(void);
 void Area_Init(void);

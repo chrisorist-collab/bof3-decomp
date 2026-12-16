@@ -118,7 +118,7 @@ u8* g_AreaCameraScripts[AREA045_CAMERA_SCRIPTS_COUNT] = {
     g_AreaWyndiaWorldMapCameraScriptStream + 0x2C, g_AreaWyndiaWorldMapCameraScriptStream + 0x38,
     g_AreaWyndiaWorldMapCameraScriptStream + 0x48};
 
-Callback g_AreaSteps[AREA045_STEPS_COUNT] = {UI_MessageClearOnCancel};
+PORT(const) Callback g_AreaSteps[AREA045_STEPS_COUNT] = {UI_MessageClearOnCancel};
 
 /* D_801F5178 */
 AreaLoad g_AreaLoad = {
@@ -170,19 +170,23 @@ FishingLocationRow4 g_AreaWyndiaWorldMapSpotSelectors[AREA045_FISHING_SPOT_COUNT
 u8 g_AreaWyndiaWorldMapManilloName[AREA045_MANILLO_NAME_BYTES] ALIGNED(4) = "Manillo";
 
 /* D_801F5338 */
+PORT(const)
 Callback g_AreaCellCodeStepHandlers[AREA045_CELL_CODE_STEP_HANDLERS_COUNT] = {
     Area_InitSceneSpriteActor, Area_SelectWorldMapKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
     Area_ActorZoomOut};
 
 /* D_801F534C */
+PORT(const)
 Callback g_AreaWyndiaWorldMapScreenModeHandlers[AREA045_WYNDIA_WORLD_MAP_SCREEN_MODE_HANDLERS_COUNT] = {
     Area_ActorNextStep, Area_RunStepAndSubStep};
 
 /* D_801F5354 */
+PORT(const)
 Callback g_AreaWyndiaWorldMapStepHandlers[AREA045_WYNDIA_WORLD_MAP_STEP_HANDLERS_COUNT] = {
     Area_SlideScreenLeft, Area_SlideScreenX, Area_Update, Area_SlideHUDBannerLeft};
 
 /* D_801F5364 */
+PORT(const)
 Callback g_AreaWyndiaWorldMapSubStepHandlers[AREA045_WYNDIA_WORLD_MAP_SUB_STEP_HANDLERS_COUNT] = {
     Area_SetScreenBottom, Area_RaiseHUDBanner, Area_HoldHUDBanner, Area_LowerHUDBanner};
 
@@ -206,6 +210,7 @@ WorldMapMarker g_AreaWyndiaWorldMapHUDMarkers[AREA_HUD_MARKER_COUNT] = {
 };
 
 /* D_801F53E4 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA045_MODE_HANDLERS_COUNT] = {Area_ActorSpawnFlock, Area_ActorStartFlying, Area_ActorFly};
 
 /* D_801F53F0 */
@@ -225,6 +230,7 @@ FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] = {
 };
 
 /* D_801F5408 */
+PORT(const)
 Callback g_AreaWyndiaWorldMapCloudModeHandlers[AREA045_WYNDIA_WORLD_MAP_CLOUD_MODE_HANDLERS_COUNT] = {
     Area_StartCellActor, Area_StepStreamSetDrawMode};
 

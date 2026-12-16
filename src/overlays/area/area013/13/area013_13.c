@@ -425,6 +425,7 @@ AreaDefRow g_AreaDefRows[AREA013_DEF_ROWS_COUNT] = {
     {{36, 2, 2, 0}, g_AreaDefTarget0}
 };
 
+PORT(const)
 Callback g_AreaSteps[AREA013_STEPS_COUNT] = {
     Area_AnswerPickMessageScript, Area_ClearCellCodes, Area_SkipScriptUnlessNina, Area_WalkToGateX, Area_WalkToExitY,
     Area_RotateActorDirection};

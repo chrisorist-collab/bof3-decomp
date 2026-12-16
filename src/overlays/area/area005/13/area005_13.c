@@ -313,6 +313,7 @@ u8 g_AreaCameraScript1[AREA005_CAMERA_SCRIPT_1_BYTES] = {239, 0, 0, 0};
 
 u8* g_AreaCameraScripts[AREA005_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0, g_AreaCameraScript1};
 
+PORT(const)
 Callback g_AreaSteps[AREA005_STEPS_COUNT] = {Area_AnswerSelectValue, Area_AnswerValueAlt, Area_AnswerPickMessage,
                                              Area_AnswerPickReply};
 

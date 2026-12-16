@@ -13,12 +13,12 @@
 /* The scratchpad work pointer; the dispatch entry bytes select a handler. */
 
 /* The state handler table the dispatcher indexes. */
-extern Callback g_AreaDreamSpiralStepHandlers[AREA142_DREAM_SPIRAL_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaDreamSpiralStepHandlers[AREA142_DREAM_SPIRAL_STEP_HANDLERS_COUNT];
 /* The tile ring's two phase signs, read by their own address after the payload's first records. */
-extern s8       g_AreaTileRingSigns[AREA142_TILE_RING_SIGNS_BYTES];
+extern s8 g_AreaTileRingSigns[AREA142_TILE_RING_SIGNS_BYTES];
 /* The state handler tables the dispatchers index. */
 /* D_801F3B7C */
-extern Callback g_AreaSubStepHandlers[AREA142_SUB_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaSubStepHandlers[AREA142_SUB_STEP_HANDLERS_COUNT];
 
 /* func_801F2C04 */
 void Area_DreamSpiralUpdate(void);

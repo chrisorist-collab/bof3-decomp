@@ -13,6 +13,7 @@
 #define AREA145_COLONY_STEP_HANDLERS_COUNT        12
 
 /* D_801F545C */
+PORT(const)
 Callback g_AreaColonyLightPillarModeHandlers[AREA145_COLONY_LIGHT_PILLAR_MODE_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Area_LightPillarInit, (Callback)Area_DrawActorLightPillar};
 /* D_801F5464 */
@@ -162,6 +163,7 @@ u8 g_AreaColonyRoutePoints[AREA145_COLONY_ROUTE_POINTS_BYTES] = {
     0x00, 0x00, 0xF0, 0xFF, 0x70, 0xFF, 0x00, 0x00,
 };
 /* D_801F5C20 */
+PORT(const)
 Callback g_AreaColonyStepHandlers[AREA145_COLONY_STEP_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Area_AnswerColonyPrompt,    (Callback)Area_MirrorStartTurn,   (Callback)Area_RunSubStep,
     (Callback)Area_EnterRelayPointPortal, (Callback)Area_ActorRunAreaStep,  (Callback)UI_MessageShowParty,

@@ -88,15 +88,15 @@ FUNC_GLOBAL = re.compile(
 )
 DATA_GLOBAL = re.compile(
     r"^(?!static\b|extern\b|typedef\b|return\b|goto\b|else\b|case\b|struct\b|union\b|enum\b)"
-    r"(?:(?:const|volatile)\s+)*"
-    r"(?:(?:struct|union|enum)\s+)?([A-Za-z_]\w*(?:\s*\*)*(?:\s+(?:const|volatile))*)(?:\s+|\s*\*+\s*)"
+    r"(?:(?:const|volatile|PORT\(\s*const\s*\))\s+)*"
+    r"(?:(?:struct|union|enum)\s+)?([A-Za-z_]\w*(?:\s*\*)*(?:\s+(?:const|volatile|PORT\(\s*const\s*\)))*)(?:\s+|\s*\*+\s*)"
     r"(?:\(\s*\*\s*([A-Za-z_]\w*)\s*(?:\[[^\]]*\])*\s*\)\s*\([^;{}]*\)|([A-Za-z_]\w*)\s*(?:\[[^\]]*\])*)"
     r"\s*(?:ALIGNED\([^)]*\)\s*)?(?:=|;)",
     re.M,
 )
 DATA_DEF = re.compile(
-    r"^(?:(?:static|const|volatile)\s+)*"
-    r"(?:(?:struct|union|enum)\s+)?([A-Za-z_]\w*(?:\s*\*)*(?:\s+(?:const|volatile))*)(?:(?<=\*)\s*|\s+)"
+    r"^(?:(?:static|const|volatile|PORT\(\s*const\s*\))\s+)*"
+    r"(?:(?:struct|union|enum)\s+)?([A-Za-z_]\w*(?:\s*\*)*(?:\s+(?:const|volatile|PORT\(\s*const\s*\)))*)(?:(?<=\*)\s*|\s+)"
     r"([A-Za-z_]\w*)\s*((?:\[[^\]]*\])*)\s*(?:ALIGNED\([^)]*\)\s*)?(?:=|;)",
     re.M,
 )
@@ -754,6 +754,7 @@ def _pointer_paths_for_record(
             if kind == "union" and sub:
                 break
             continue
+        decl = re.sub(r"\bPORT\(\s*const\s*\)", "const", decl)
         fm = re.match(
             r"^.*\(\s*\*\s*([A-Za-z_]\w*)((?:\[[^\]]*\])*)\s*\)\s*\([^)]*\)$", decl
         )
@@ -2200,6 +2201,7 @@ def slot_calls(
 def extern_data_declarations(text: str) -> dict[str, tuple[str, str]]:
     """Return ``(qual_and_type, dims)`` of the first ``extern`` data declaration of each name."""
     text = FAKE_DECL_IFDEF.sub(r"\1", text)
+    text = re.sub(r"\bPORT\(\s*const\s*\)", "const", text)
     found: dict[str, tuple[str, str]] = {}
     for match in EXTERN_DATA.finditer(text):
         if match[2] in found:
@@ -2362,10 +2364,17 @@ def _c_data_definitions(
         if ty in ("return", "extern", "typedef", "goto", "else", "case"):
             continue
         is_static = bool(re.match(r"^\s*static\b", m[0]))
-        is_const = bool(re.match(r"^\s*(?:static\s+)?const\b", m[0])) and (
+        is_rodata = bool(re.match(r"^\s*(?:static\s+)?const\b", m[0])) and (
             "*" not in ty or bool(re.search(r"\*\s*const\b", ty))
         )
-        base_ty = re.sub(r"\b(?:const|volatile)\b", "", ty).strip()
+        is_const = is_rodata or (
+            bool(re.match(r"^\s*(?:static\s+)?PORT\(\s*const\s*\)", m[0]))
+            and (
+                "*" not in ty
+                or bool(re.search(r"\*\s*(?:const\b|PORT\(\s*const\s*\))", ty))
+            )
+        )
+        base_ty = re.sub(r"\b(?:const|volatile)\b|PORT\(\s*const\s*\)", "", ty).strip()
         is_ptr = base_ty.endswith("*") or base_ty == "Callback"
         width = 4 if is_ptr else SCALAR_SIZES.get(base_ty)
         is_aligned4 = "ALIGNED(4)" in m[0] or bool(arr) or width is None or width >= 4
@@ -2391,7 +2400,7 @@ def _c_data_definitions(
                     addr = int(cm[1], 16)
                     break
                 pos = prev_nl
-        sec_start = rodata_start if is_const else data_start
+        sec_start = rodata_start if is_rodata else data_start
         if (
             addr is not None
             and from_addr_name
@@ -2401,11 +2410,11 @@ def _c_data_definitions(
             and (addr & ~3) == sec_start
         ):
             addr = addr & ~3
-        cur = rodata_cur if is_const else data_cur
+        cur = rodata_cur if is_rodata else data_cur
         if addr is None and cur is not None:
             addr = (cur + align - 1) & ~(align - 1)
         if addr is None:
-            if is_const:
+            if is_rodata:
                 rodata_cur = None
             else:
                 data_cur = None
@@ -2435,7 +2444,7 @@ def _c_data_definitions(
         )
         seen_addrs.add(addr)
         next_cur = (addr + size) if size else None
-        if is_const:
+        if is_rodata:
             rodata_cur = next_cur
         else:
             data_cur = next_cur

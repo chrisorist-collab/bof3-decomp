@@ -263,10 +263,12 @@ MATCH static void Area_WyndiaBasementChoiceDestination(void) {
 }
 
 /* D_801F407C */
+PORT(const)
 Callback g_AreaWyndiaPortalBeamModeHandlers[AREA100_WYNDIA_PORTAL_BEAM_MODE_HANDLERS_COUNT] = {
     Area_WyndiaBasementBeamStart, Area_DrawMatrixPillar};
 
 /* D_801F4084 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA100_MODE_HANDLERS_COUNT] = {Area_WyndiaBasementBeamPlace, Area_WyndiaBasementBeamRise,
                                                             Area_WyndiaBasementBeamHold};
 
@@ -507,6 +509,7 @@ AreaDefRow g_AreaDefRows[AREA100_DEF_ROWS_COUNT] = {
 };
 
 /* D_801F4EF4 */
+PORT(const)
 Callback g_AreaWyndiaPortalAreaScripts[AREA100_WYNDIA_PORTAL_AREA_SCRIPTS_COUNT] = {
     Area_WyndiaBasementChangeArea,  Area_ActorRunAreaStep,  Area_WyndiaBasementSetEventFlag69,
     Area_AddCameraOffsetY4,         Area_SubCameraOffsetY4, Area_ResetCameraOffsetY,
@@ -537,9 +540,10 @@ AreaLoad g_AreaLoad = {
 };
 
 /* D_801F4F5C */
-u16      g_AreaWyndiaPortalChoiceMessages[AREA100_WYNDIA_PORTAL_CHOICE_MESSAGES_COUNT] = {0x0004, 0x0005, 0x0006,
-                                                                                          0x0008, 0xFFFF, 0x0000};
+u16 g_AreaWyndiaPortalChoiceMessages[AREA100_WYNDIA_PORTAL_CHOICE_MESSAGES_COUNT] = {0x0004, 0x0005, 0x0006,
+                                                                                     0x0008, 0xFFFF, 0x0000};
 /* D_801F4F68 */
+PORT(const)
 Callback g_AreaWyndiaPortalPillarModeHandlers[AREA100_WYNDIA_PORTAL_PILLAR_MODE_HANDLERS_COUNT] = {
     Area_ActorSnapToGround, Area_DrawActorLightPillar};
 

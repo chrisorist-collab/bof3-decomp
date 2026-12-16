@@ -5,6 +5,7 @@
 #define AREA169_SCRIPT_COUNT       1
 
 /* D_801F3A90 */
+PORT(const)
 Callback g_AreaHealDoorStepHandlers[AREA169_DOOR_STEP_COUNT] = {Area_HealDoorStart, Area_ActorAdvanceWhenPartyNear,
                                                                 Area_SlideScreenX, Area_ActorAdvanceWhenPartyAway,
                                                                 Area_SlideScreenDown16};

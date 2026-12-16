@@ -184,8 +184,10 @@ MATCH void GFX_DrawColorFan(void* position, s32 radius, s32 colors) {
 }
 
 /* D_801F4DF4 */
+PORT(const)
 Callback g_AreaBlackShipPulseModeHandlers[AREA188_BLACK_SHIP_PULSE_MODE_HANDLERS_COUNT] = {Area_BlackShipPulseStart,
                                                                                            Area_BlackShipPulseStep};
 /* D_801F4DFC */
+PORT(const)
 Callback g_AreaBlackShipPulseReleaseModeHandlers[AREA188_BLACK_SHIP_PULSE_RELEASE_MODE_HANDLERS_COUNT] = {
     Area_BlackShipPulseReleaseStart, Area_BlackShipPulseReleaseStep};

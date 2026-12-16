@@ -187,6 +187,7 @@ MATCH static void Area_RunScreenMode(void) {
 #include "overlays/area/shared/Area_DrawHUDParts.inc.c"
 
 /* D_801F58DC */
+PORT(const)
 Callback g_AreaModeHandlers[AREA088_MODE_HANDLERS_COUNT] = {
     Area_TrailStart,   Area_TrailRise,    Area_TrailHold,    Area_TrailFade,  Area_AdvanceMode,
     Area_AdvanceMode5, Area_AdvanceMode6, Area_AdvanceMode7, Area_ClearActor,

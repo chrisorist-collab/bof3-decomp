@@ -344,10 +344,12 @@ MATCH void Area_ParchGiveItemEvent(void) {
 }
 
 /* D_801F3ED8 */
+PORT(const)
 Callback g_AreaParchSpinModeHandlers[AREA130_PARCH_SPIN_MODE_HANDLERS_COUNT] = {Area_SpinStart, Area_UpdateSpin,
                                                                                 Area_ClearActor};
 
 /* D_801F3EE4 */
+PORT(const)
 Callback g_AreaParchRingModeHandlers[AREA130_PARCH_RING_MODE_HANDLERS_COUNT] = {Area_ParchRingStart, Area_ParchRingGrow,
                                                                                 Area_ParchRingSpin, Area_ParchRingEnd};
 
@@ -741,6 +743,7 @@ AreaDefRow g_AreaDefRows[AREA130_DEF_ROWS_COUNT] = {
     {{21, 1, 0, 16}, g_AreaDefTarget1}
 };
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA130_AREA_SCRIPTS_COUNT] = {Area_ParchSpawnType4AtMember0,
                                                           Area_ParchSpawnType3AtMember0,
                                                           Area_StopSequence,
@@ -758,7 +761,7 @@ Callback g_AreaAreaScripts[AREA130_AREA_SCRIPTS_COUNT] = {Area_ParchSpawnType4At
                                                           Area_ParchSpawnType5AtMember2,
                                                           Area_GiveSeaCharts};
 
-Callback g_AreaSteps[AREA130_STEPS_COUNT] = {Area_AnswerParchConfirm};
+PORT(const) Callback g_AreaSteps[AREA130_STEPS_COUNT] = {Area_AnswerParchConfirm};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

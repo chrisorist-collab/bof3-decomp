@@ -39,19 +39,19 @@ enum {
 };
 
 #define WORLD_MAP_CELL_STEP_COUNT 5
-extern Callback g_AreaYraalBeforeNueCellStepHandlers[WORLD_MAP_CELL_STEP_COUNT];
-extern Callback g_AreaModeHandlers[WORLD_MAP_MODE_COUNT];
-extern Callback g_AreaSubStepHandlers[WORLD_MAP_HUD_STEP_COUNT];
+extern PORT(const) Callback g_AreaYraalBeforeNueCellStepHandlers[WORLD_MAP_CELL_STEP_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[WORLD_MAP_MODE_COUNT];
+extern PORT(const) Callback g_AreaSubStepHandlers[WORLD_MAP_HUD_STEP_COUNT];
 /* The map arrow sprite's width, height, u and v per sprite id. */
-extern u8       g_AreaYraalBeforeNueHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
+extern u8 g_AreaYraalBeforeNueHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
 #define AREA_HUD_SPRITE_CELLS g_AreaYraalBeforeNueHUDSpriteCells
 /* The world map marker rows the step handler selects by a controller mask. */
 extern WorldMapMarker g_AreaYraalBeforeNueHUDMarkers[AREA_HUD_MARKER_COUNT];
-extern void (*g_AreaFlockModeHandlers[AREA033_FLOCK_MODE_COUNT])(void);
+extern PORT(const) Callback g_AreaFlockModeHandlers[AREA033_FLOCK_MODE_COUNT];
 /* D_801F501C */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
 /* D_801F502C */
-extern void (*g_AreaMode2ModeHandlers[AREA033_MODE2_HANDLER_COUNT])(void);
+extern PORT(const) Callback g_AreaMode2ModeHandlers[AREA033_MODE2_HANDLER_COUNT];
 #define AREA_HUD_MASK_TABLE g_AreaYraalBeforeNueHUDMarkers
 
 void UI_MessageClearOnCancel(void);
@@ -86,6 +86,6 @@ void Area_ActorStartFlying(void);
 void Area_StartCellActor(void);
 void Area_StepStreamSetDrawMode(void);
 
-extern Callback g_AreaStepHandlers[AREA033_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA033_STEP_HANDLER_COUNT];
 
 #endif

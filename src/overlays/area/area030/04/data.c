@@ -25,23 +25,23 @@
  * address, so a reader keeps the name the retail code used. */
 
 /* D_801E1CD4 */
-Callback g_FishingHUDStepHandlers[FISHING_HUD_STEP_COUNT] = {
+PORT(const) Callback g_FishingHUDStepHandlers[FISHING_HUD_STEP_COUNT] = {
     Fishing_HUDInit, Area_DoNothing, Fishing_HUDSlideIn, Fishing_HUDUpdateMode, Fishing_HUDSlideOut,
 };
 /* D_801E1CE8 */
-Callback g_FishingHUDModeHandlers[FISHING_HUD_MODE_COUNT] = {
+PORT(const) Callback g_FishingHUDModeHandlers[FISHING_HUD_MODE_COUNT] = {
     Area_DoNothing,
     Fishing_UpdateSubStep,
     Fishing_CopyPlayerAnim,
     Fishing_UpdateHUDInitStep,
 };
 /* D_801E1CF8 */
-Callback g_FishingSubStepHandlers[FISHING_SUB_STEP_COUNT] = {
+PORT(const) Callback g_FishingSubStepHandlers[FISHING_SUB_STEP_COUNT] = {
     Fishing_LoadAreaClut,
     Fishing_HUDTintBrighten,
 };
 /* D_801E1D00 */
-Callback g_FishingHUDInitStepHandlers[FISHING_HUD_INIT_STEP_COUNT] = {
+PORT(const) Callback g_FishingHUDInitStepHandlers[FISHING_HUD_INIT_STEP_COUNT] = {
     Fishing_InitHUDClut,
     Fishing_HUDTintDarken,
     Fishing_SelectHUDMode,
@@ -54,14 +54,14 @@ u8 g_FishingMarkerFrames[FISHING_MARKER_FRAME_COUNT] = {
     0xD0,
 };
 /* D_801E1D10 */
-Callback g_FishingCastGaugeStepHandlers[FISHING_CAST_GAUGE_STEP_COUNT] = {
+PORT(const) Callback g_FishingCastGaugeStepHandlers[FISHING_CAST_GAUGE_STEP_COUNT] = {
     Area_DoNothing,
     Fishing_CastGaugeInit,
     Fishing_CastGaugeSweep,
     Fishing_CastGaugeShowGear,
 };
 /* D_801E1D20 */
-Callback g_FishingLureStepHandlers[FISHING_LURE_STEP_COUNT] = {
+PORT(const) Callback g_FishingLureStepHandlers[FISHING_LURE_STEP_COUNT] = {
     Area_DoNothing, Fishing_LureCast, Fishing_LureFly, Fishing_LureSettle, Fishing_LureFloat, Fishing_LureHooked,
 };
 /* D_801E1D38 */
@@ -80,18 +80,18 @@ FishingCueStep g_FishingLureFlyCueSteps[FISHING_LURE_FLY_CUE_STEP_COUNT] = {
     {0xd8000, -0x8000 },
 };
 /* D_801E1D78 */
-Callback g_FishingActorRunHandlers[FISHING_ACTOR_RUN_COUNT] = {
+PORT(const) Callback g_FishingActorRunHandlers[FISHING_ACTOR_RUN_COUNT] = {
     Fishing_ActorInit,
     Fishing_ActorFollow,
 };
 /* D_801E1D80 */
-Callback g_FishingReelGaugeStepHandlers[FISHING_REEL_GAUGE_STEP_COUNT] = {
+PORT(const) Callback g_FishingReelGaugeStepHandlers[FISHING_REEL_GAUGE_STEP_COUNT] = {
     Area_DoNothing,
     Fishing_ReelGaugeInit,
     Fishing_ReelGaugeUpdate,
 };
 /* D_801E1D8C */
-Callback g_FishingPopupModeHandlers[FISHING_POPUP_MODE_COUNT] = {
+PORT(const) Callback g_FishingPopupModeHandlers[FISHING_POPUP_MODE_COUNT] = {
     Area_DoNothing, Fishing_PopupInit, Fishing_PopupSlideIn, Fishing_PopupHold, Fishing_PopupSlideOut,
 };
 /* D_801E1DA0 */
@@ -152,7 +152,7 @@ u8 g_FishingPromptSets[FISHING_PROMPT_SET_COUNT][FISHING_PROMPT_SET_COLS] = {
     {0x0E, 0xFF, 0xFF, 0x00},
 };
 /* D_801E1F44 */
-Callback g_FishingPromptStepHandlers[FISHING_PROMPT_STEP_COUNT] = {
+PORT(const) Callback g_FishingPromptStepHandlers[FISHING_PROMPT_STEP_COUNT] = {
     Area_DoNothing,
     Fishing_PromptInit,
     Fishing_PromptSlideIn,
@@ -168,7 +168,7 @@ Callback g_FishingPromptStepHandlers[FISHING_PROMPT_STEP_COUNT] = {
     Fishing_PromptShrinkGlyphs,
 };
 /* D_801E1F78 */
-Callback g_FishingStepHandlers[FISHING_STEP_HANDLER_COUNT] = {
+PORT(const) Callback g_FishingStepHandlers[FISHING_STEP_HANDLER_COUNT] = {
     Area_DoNothing,           Fishing_InitCursor,          Fishing_StepPanelBack,
     Fishing_DrawRodPage,      Fishing_DrawLurePage,        Fishing_ShopPageSlideIn,
     Fishing_CatchPageNext,    Fishing_CatchPageSlideIn,    Fishing_CatchPageShow,
@@ -177,12 +177,12 @@ Callback g_FishingStepHandlers[FISHING_STEP_HANDLER_COUNT] = {
     Fishing_RecordSlideOut,   Fishing_UpdateSubStepByMode,
 };
 /* D_801E1FBC */
-Callback g_FishingModeModeHandlers[FISHING_MODE_HANDLER_COUNT] = {
+PORT(const) Callback g_FishingModeModeHandlers[FISHING_MODE_HANDLER_COUNT] = {
     Fishing_GuideIntroRun, Fishing_GuideGaugeRun, Fishing_GuideDepthRun,
     Fishing_GuideTechRun,  Fishing_GuideReelRun,  Fishing_GuideTensionRun,
 };
 /* D_801E1FD4 */
-Callback g_FishingGuideIntroHandlers[FISHING_GUIDE_INTRO_COUNT] = {
+PORT(const) Callback g_FishingGuideIntroHandlers[FISHING_GUIDE_INTRO_COUNT] = {
     Fishing_GuideRyuInit, Fishing_GuideRyuStep, Fishing_GuideFishInit, Fishing_GuideStepActor, Fishing_GuideCastInit,
 };
 /* Guide page 1 Ryu animation sequence: script id and frame duration pairs. */
@@ -192,7 +192,7 @@ FishingGuideRyuStep g_FishingGuideRyuSteps[FISHING_GUIDE_RYU_STEP_COUNT] = {
     {0x03, 0x10}, {0x05, 0x1E}, {0x03, 0x10}, {0x06, 0x1E}, {0xFF, 0x02}, {0x00, 0x00},
 };
 /* D_801E2000 */
-Callback g_FishingGuideGaugeHandlers[FISHING_GUIDE_GAUGE_HANDLERS] = {
+PORT(const) Callback g_FishingGuideGaugeHandlers[FISHING_GUIDE_GAUGE_HANDLERS] = {
     Fishing_GuideGaugeInit,
     Fishing_ScrollBanner,
 };
@@ -205,7 +205,7 @@ FishingGuideGaugeStep g_FishingGuideGaugeSteps[FISHING_GUIDE_GAUGE_STEPS] = {
     {0xFF, 0x00, 0x00},
 };
 /* D_801E2014 */
-Callback g_FishingGuideDepthHandlers[FISHING_GUIDE_DEPTH_COUNT] = {
+PORT(const) Callback g_FishingGuideDepthHandlers[FISHING_GUIDE_DEPTH_COUNT] = {
     Fishing_GuideDepthInit,
     Fishing_ScrollTitleBanner,
     Fishing_GuideBiteInit,
@@ -228,7 +228,7 @@ FishingBannerStep g_FishingBannerSteps[FISHING_BANNER_STEP_COUNT] = {
     {0, 0,  0 },
 };
 /* D_801E2048 */
-Callback g_FishingGuideTechHandlers[FISHING_GUIDE_TECH_COUNT] = {
+PORT(const) Callback g_FishingGuideTechHandlers[FISHING_GUIDE_TECH_COUNT] = {
     Fishing_GuideTechInit,
     Fishing_GuideTechStep,
 };
@@ -245,7 +245,7 @@ FishingTechGlyph g_FishingTechGlyphs[FISHING_TECH_GLYPH_COUNT] = {
     {0x81, 0x00}
 };
 /* D_801E2074 */
-Callback g_FishingGuideReelHandlers[FISHING_GUIDE_REEL_HANDLER_COUNT] = {
+PORT(const) Callback g_FishingGuideReelHandlers[FISHING_GUIDE_REEL_HANDLER_COUNT] = {
     Fishing_GuideReelInit,
     Fishing_GuideReelStep,
 };
@@ -271,7 +271,7 @@ FishingAnimationStep g_FishingGuideReelSteps[FISHING_GUIDE_REEL_STEP_COUNT] = {
     {-1,   0,  0,  0 },
 };
 /* D_801E20C4 */
-Callback g_FishingGuideTensionHandlers[FISHING_GUIDE_TENSION_HANDLERS] = {
+PORT(const) Callback g_FishingGuideTensionHandlers[FISHING_GUIDE_TENSION_HANDLERS] = {
     Fishing_GuideTensionInit,
     Fishing_GuideTensionStep,
 };
@@ -328,7 +328,7 @@ struct FishingMenuLabels g_FishingMenuLabels   = {
     "GUIDE",
 };
 /* D_801E21E0 */
-Callback g_FishingSceneModeHandlers[FISHING_SCENE_MODE_COUNT] = {
+PORT(const) Callback g_FishingSceneModeHandlers[FISHING_SCENE_MODE_COUNT] = {
     Fishing_EntryRun,
     Fishing_ReadyRun,
     Fishing_CastRun,
@@ -343,91 +343,91 @@ Callback g_FishingSceneModeHandlers[FISHING_SCENE_MODE_COUNT] = {
     Fishing_RunExitStep,
 };
 /* D_801E2210 */
-Callback g_FishingEntryStepHandlers[FISHING_ENTRY_STEP_COUNT] = {
+PORT(const) Callback g_FishingEntryStepHandlers[FISHING_ENTRY_STEP_COUNT] = {
     Fishing_EntryBegin,
     Fishing_EntryWait,
     Fishing_EntryDone,
 };
 /* D_801E221C */
-Callback g_FishingReadyStepHandlers[FISHING_READY_STEP_COUNT] = {
+PORT(const) Callback g_FishingReadyStepHandlers[FISHING_READY_STEP_COUNT] = {
     Fishing_ReadyBegin,     Fishing_ReadyWait,    Fishing_ChooseAction,    Fishing_ReadyPrompt,
     Fishing_QuitSlideIn,    Fishing_QuitInput,    Fishing_QuitSlideOut,    Fishing_ReadyPrompt,
     Fishing_CautionSlideIn, Fishing_CautionInput, Fishing_CautionSlideOut,
 };
 /* D_801E2248 */
-Callback g_FishingCastStepHandlers[FISHING_CAST_STEP_COUNT] = {
+PORT(const) Callback g_FishingCastStepHandlers[FISHING_CAST_STEP_COUNT] = {
     Fishing_CastStart,
     Fishing_CastInput,
     Fishing_CastWaitAnim,
     Fishing_CastSteerLure,
 };
 /* D_801E2258 */
-Callback g_FishingWaitStepHandlers[FISHING_WAIT_STEP_COUNT] = {
+PORT(const) Callback g_FishingWaitStepHandlers[FISHING_WAIT_STEP_COUNT] = {
     Fishing_WaitStart,
     Fishing_WaitInput,
     Fishing_WaitCameraBack,
     Fishing_WaitEnd,
 };
 /* D_801E2268 */
-Callback g_FishingHookedStepHandlers[FISHING_HOOKED_STEP_COUNT] = {
+PORT(const) Callback g_FishingHookedStepHandlers[FISHING_HOOKED_STEP_COUNT] = {
     Fishing_HookedStart,        Fishing_HookedWaitBanner, Fishing_HookedReel,         Fishing_CatchRecord,
     Fishing_CatchBarSlideIn,    Fishing_CatchIconSlideIn, Fishing_CatchRowSlideIn,    Fishing_CatchCountLength,
     Fishing_CatchRankSlideIn,   Fishing_CatchPage,        Fishing_CatchPromptSlideIn, Fishing_CatchWaitConfirm,
     Fishing_CatchWaitAnyButton, Fishing_CatchChoose,      Fishing_CatchSlideOut,
 };
 /* D_801E22A4 */
-Callback g_FishingFailStepHandlers[FISHING_FAIL_STEP_COUNT] = {
+PORT(const) Callback g_FishingFailStepHandlers[FISHING_FAIL_STEP_COUNT] = {
     Fishing_LureConsume,
     Fishing_FailWaitBanner,
     Fishing_EndWait,
 };
 /* D_801E22B0 */
-Callback g_FishingLineBrokeHandlers[FISHING_LINE_BROKE_STEP_COUNT] = {
+PORT(const) Callback g_FishingLineBrokeHandlers[FISHING_LINE_BROKE_STEP_COUNT] = {
     Fishing_LureConsume,
     Fishing_ShowLineBroke,
     Fishing_EndWait,
 };
 /* D_801E22BC */
-Callback g_FishingEscapedHandlers[FISHING_ESCAPED_STEP_COUNT] = {
+PORT(const) Callback g_FishingEscapedHandlers[FISHING_ESCAPED_STEP_COUNT] = {
     Fishing_FailStart,
     Fishing_ShowCatchEscaped,
     Fishing_EndWait,
 };
 /* D_801E22C8 */
-Callback g_FishingResetHandlers[FISHING_RESET_STEP_COUNT] = {
+PORT(const) Callback g_FishingResetHandlers[FISHING_RESET_STEP_COUNT] = {
     Fishing_EntryStart,
     Fishing_EntryEnd,
 };
 /* D_801E22D0 */
-Callback g_FishingMenuStepHandlers[FISHING_MENU_STEP_COUNT] = {
+PORT(const) Callback g_FishingMenuStepHandlers[FISHING_MENU_STEP_COUNT] = {
     Fishing_MenuOpen, Fishing_MenuWaitOpen, Fishing_MenuTabSelect, Fishing_MenuTabUpdate, Fishing_MenuClose,
 };
 /* D_801E22E4 */
-Callback g_FishingMenuTabHandlers[FISHING_MENU_TAB_HANDLER_COUNT] = {
+PORT(const) Callback g_FishingMenuTabHandlers[FISHING_MENU_TAB_HANDLER_COUNT] = {
     Fishing_MenuEquipRun,
     Fishing_MenuRecordPage,
     Fishing_MenuHowToPage,
 };
 /* D_801E22F0 */
-Callback g_FishingMenuEquipStepHandlers[FISHING_MENU_EQUIP_STEP_COUNT] = {
+PORT(const) Callback g_FishingMenuEquipStepHandlers[FISHING_MENU_EQUIP_STEP_COUNT] = {
     Fishing_MenuEquipCategory,
     Fishing_MenuEquipList,
     Fishing_MenuEquipConfirm,
 };
 /* D_801E22FC */
-Callback g_FishingSurveyHandlers[FISHING_SURVEY_HANDLER_COUNT] = {
+PORT(const) Callback g_FishingSurveyHandlers[FISHING_SURVEY_HANDLER_COUNT] = {
     Fishing_SurveyPond,
     Fishing_ResumeWhenCameraStops,
 };
 /* D_801E2304 */
-Callback g_FishingExitStepHandlers[FISHING_EXIT_STEP_COUNT] = {
+PORT(const) Callback g_FishingExitStepHandlers[FISHING_EXIT_STEP_COUNT] = {
     Fishing_StartFadeOut,
     Fishing_ExitToEntry,
     Fishing_FadeInScene,
     Fishing_ResumeWhenWindowIdle,
 };
 /* D_801E2314 */
-Callback g_FishingFishStepHandlers[FISHING_FISH_STEP_COUNT] = {
+PORT(const) Callback g_FishingFishStepHandlers[FISHING_FISH_STEP_COUNT] = {
     (Callback)Fishing_FishAppear, (Callback)Fishing_FishSwim,  (Callback)Fishing_FishTurn,
     (Callback)Fishing_FishChase,  (Callback)Fishing_FishFight, (Callback)Fishing_RunCellSnapStep,
     (Callback)Fishing_RunCueStep,
@@ -437,12 +437,12 @@ struct FishingPanelRows g_FishingPanelRows = {
     {{0x04, 0x00}, {0x03, 0x00}, {0x02, 0x00}, {0x01, 0x00}, {0x00, 0x00}, {0x01, 0x01}, {0x02, 0x01}, {0x03, 0x01}},
 };
 /* D_801E2340 */
-Callback g_FishingCellSnapStepHandlers[FISHING_CELL_SNAP_STEP_COUNT] = {
+PORT(const) Callback g_FishingCellSnapStepHandlers[FISHING_CELL_SNAP_STEP_COUNT] = {
     Fishing_StartCellSnap,
     Fishing_StepCellSnap,
 };
 /* D_801E2348 */
-Callback g_FishingCueStepHandlers[FISHING_CUE_STEP_COUNT] = {
+PORT(const) Callback g_FishingCueStepHandlers[FISHING_CUE_STEP_COUNT] = {
     Fishing_StartCueScene,
     Fishing_WaitCueFlags,
     Fishing_CueClear,

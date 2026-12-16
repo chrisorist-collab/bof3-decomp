@@ -39,6 +39,7 @@ u8* g_AreaDesertManmoScripts14[AREA196_SCRIPTS14_COUNT] = {
     (u8*)g_AreaDesertManmoScripts14Stream + 0x70, (u8*)g_AreaDesertManmoScripts14Stream + 0x9C,
     (u8*)g_AreaDesertManmoScripts14Stream + 0xAC};
 /* D_801F42A4 */
+PORT(const)
 Callback g_AreaDesertManmoAreaScripts[AREA196_AREA_SCRIPT_COUNT] ALIGNED(4) = {
     (Callback)UI_MessageShowParty, (Callback)Area_ShowPartyMessage1, (Callback)Area_SetSceneMode1};
 /* D_801F42B0 */

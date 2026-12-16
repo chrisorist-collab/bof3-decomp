@@ -18,15 +18,15 @@ FAKE_ALIAS_DECL(u8 D_80144ED0[SCENE_FLAG_ROW_BYTES]);
 /* The per-cell byte-code table the map bundle publishes. */
 /* The area camera position words the route tests. */
 /* D_80146920 declared in sys/actor.h. */
-extern u8       g_AreaHugeSlugRandomModes[AREA119_HUGE_SLUG_RANDOM_MODES_BYTES];
-extern Callback g_AreaHugeSlugShakeModeHandlers[AREA119_HUGE_SLUG_SHAKE_MODE_HANDLERS_COUNT];
-extern Callback g_AreaHugeSlugSlideStepHandlers[AREA119_HUGE_SLUG_SLIDE_STEP_HANDLERS_COUNT];
-extern Callback g_AreaHugeSlugRaysStepHandlers[AREA119_HUGE_SLUG_RAYS_STEP_HANDLERS_COUNT];
-extern Callback g_AreaHugeSlugSpawnStepHandlers[AREA119_HUGE_SLUG_SPAWN_STEP_HANDLERS_COUNT];
+extern u8 g_AreaHugeSlugRandomModes[AREA119_HUGE_SLUG_RANDOM_MODES_BYTES];
+extern PORT(const) Callback g_AreaHugeSlugShakeModeHandlers[AREA119_HUGE_SLUG_SHAKE_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaHugeSlugSlideStepHandlers[AREA119_HUGE_SLUG_SLIDE_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaHugeSlugRaysStepHandlers[AREA119_HUGE_SLUG_RAYS_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaHugeSlugSpawnStepHandlers[AREA119_HUGE_SLUG_SPAWN_STEP_HANDLERS_COUNT];
 
 /* The eight spawn positions the overlay cycles through, in sixteenths of a cell. */
-extern Vec2U16  g_AreaHugeSlugSpawnCoords[AREA119_HUGE_SLUG_SPAWN_COORDS_COUNT];
-extern Callback g_AreaHugeSlugColumnStepHandlers[AREA119_HUGE_SLUG_COLUMN_STEP_HANDLERS_COUNT];
+extern Vec2U16 g_AreaHugeSlugSpawnCoords[AREA119_HUGE_SLUG_SPAWN_COORDS_COUNT];
+extern PORT(const) Callback g_AreaHugeSlugColumnStepHandlers[AREA119_HUGE_SLUG_COLUMN_STEP_HANDLERS_COUNT];
 
 enum {
     AREA_SLUG_SELECTION_BYTES = 24

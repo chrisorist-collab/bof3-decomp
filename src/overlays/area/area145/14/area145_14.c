@@ -828,4 +828,4 @@ MATCH static void Area_ColonyDrawGradient(void) {
 }
 
 /* D_801F5434 */
-Callback g_AreaModeHandlers[AREA145_MODE_HANDLERS_COUNT] = {Area_FenceArcInit, Area_FenceArcUpdate};
+PORT(const) Callback g_AreaModeHandlers[AREA145_MODE_HANDLERS_COUNT] = {Area_FenceArcInit, Area_FenceArcUpdate};

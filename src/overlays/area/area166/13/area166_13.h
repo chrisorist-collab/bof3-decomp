@@ -15,9 +15,9 @@
 /* The party position in 16.16 fixed point. */
 /* The scratchpad cell holding this mode's work pointer. */
 /* The payload's first words: the per-state handler pointers and its entry coordinate pairs. */
-extern Callback g_AreaSample10DoorStepHandlers[AREA166_DOOR_STEP_COUNT];
-extern u8       g_AreaSample10DoorCells[AREA166_DOOR_CELLS_BYTES];
-extern Callback g_AreaSample10GateStepHandlers[AREA166_GATE_STEP_COUNT];
+extern PORT(const) Callback g_AreaSample10DoorStepHandlers[AREA166_DOOR_STEP_COUNT];
+extern u8 g_AreaSample10DoorCells[AREA166_DOOR_CELLS_BYTES];
+extern PORT(const) Callback g_AreaSample10GateStepHandlers[AREA166_GATE_STEP_COUNT];
 
 /* The destination x and y byte pairs this pass indexes by the current x cell. */
 extern Cell2              g_AreaSample10GateTargets[AREA166_GATE_TARGET_COUNT];

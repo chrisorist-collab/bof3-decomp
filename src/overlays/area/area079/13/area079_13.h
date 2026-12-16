@@ -10,9 +10,9 @@
 #define AREA079_SUB_STEP_HANDLERS_COUNT         2
 #define AREA079_CONTEST_SHAKE_OFFSETS_BYTES     16
 
-extern u16      g_AreaContestRowPickMessages[AREA079_CONTEST_ROW_PICK_MESSAGES_COUNT];
+extern u16 g_AreaContestRowPickMessages[AREA079_CONTEST_ROW_PICK_MESSAGES_COUNT];
 /* D_801F4C7C */
-extern Callback g_AreaSubStepHandlers[AREA079_SUB_STEP_HANDLERS_COUNT];
-extern s8       g_AreaContestShakeOffsets[AREA079_CONTEST_SHAKE_OFFSETS_BYTES];
+extern PORT(const) Callback g_AreaSubStepHandlers[AREA079_SUB_STEP_HANDLERS_COUNT];
+extern s8 g_AreaContestShakeOffsets[AREA079_CONTEST_SHAKE_OFFSETS_BYTES];
 
 #endif

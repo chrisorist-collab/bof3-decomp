@@ -56,30 +56,30 @@ enum {
 
 /* The eight facing rows of the band scan: origin, column and row steps. */
 /* D_801F6108 */
-extern s8       g_AreaDesertMapScanRows[AREA189_SCAN_BYTES];
+extern s8 g_AreaDesertMapScanRows[AREA189_SCAN_BYTES];
 /* The 16 x 16 block table the height query maps a cell to. */
 /* D_801F6138 */
-extern u8       g_AreaDesertMapBlockGrid[AREA189_BLOCK_GRID_BYTES];
+extern u8 g_AreaDesertMapBlockGrid[AREA189_BLOCK_GRID_BYTES];
 /* The key-state word and its mask partner (gameui.h names it g_PadStates[0].pressed). */
 /* The state handler banks the step dispatchers index. */
 /* D_801F6238 */
-extern Callback g_AreaDesertMapSkyStepHandlers[AREA189_SKY_STEP_COUNT];
+extern PORT(const) Callback g_AreaDesertMapSkyStepHandlers[AREA189_SKY_STEP_COUNT];
 /* The x of the five edges between the four marker quads, and the bottom y at each edge. */
 /* D_801F6240 */
-extern u16      g_AreaDesertMapSkyEdgesX[AREA189_SKY_EDGE_COUNT];
+extern u16   g_AreaDesertMapSkyEdgesX[AREA189_SKY_EDGE_COUNT];
 /* D_801F624C */
-extern u8       g_AreaDesertMapSkyEdgesY[AREA189_SKY_EDGE_COUNT];
+extern u8    g_AreaDesertMapSkyEdgesY[AREA189_SKY_EDGE_COUNT];
 /* The palette tint triple per phase that Area_DesertMapSkyDraw applies past phase 0x390. */
 /* D_801F6254 */
-extern s8       g_AreaDesertMapSkyTints[AREA189_SKY_TINT_COUNT][AREA189_SKY_TINT_CHANS];
+extern s8    g_AreaDesertMapSkyTints[AREA189_SKY_TINT_COUNT][AREA189_SKY_TINT_CHANS];
 /* D_801F6284 */
-extern Step2    g_AreaDesertMapTwinkleOffsets[AREA189_TWINKLE_COUNT];
-extern u8       g_AreaReturnFacingJitters[AREA189_RETURN_JITTER_COUNT];
+extern Step2 g_AreaDesertMapTwinkleOffsets[AREA189_TWINKLE_COUNT];
+extern u8    g_AreaReturnFacingJitters[AREA189_RETURN_JITTER_COUNT];
 
 /* D_801F62F4 */
-extern Callback g_AreaDesertMapLeaderStepHandlers[AREA189_LEADER_STEP_COUNT];
+extern PORT(const) Callback g_AreaDesertMapLeaderStepHandlers[AREA189_LEADER_STEP_COUNT];
 /* The eight-direction unit step table: the x and y words of the entry, 1/16 of a tile per unit. */
-extern Offset2  g_AreaDirectionOffsets[AREA189_DIRECTION_OFFSET_COUNT];
+extern Offset2 g_AreaDirectionOffsets[AREA189_DIRECTION_OFFSET_COUNT];
 
 /* Desert camp exit records (area_id, x, y for night/active and day/inactive) read by Area_DesertMapExitButton. */
 /* D_801F6388 */

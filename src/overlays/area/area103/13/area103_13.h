@@ -73,12 +73,12 @@ void Area_ZubloSceneCopyFrame(s32 frame);
 /* The bit-flag word the area step reads: bit 0x4000 lets it advance the task's
  * step. */
 
-extern Callback g_AreaZubloSpiralModeHandlers[AREA103_SPIRAL_MODE_HANDLERS_COUNT];
-extern u8       g_AreaZubloRingSoundBankFlags[AREA103_RING_SOUND_BANK_FLAGS_COUNT];
+extern PORT(const) Callback g_AreaZubloSpiralModeHandlers[AREA103_SPIRAL_MODE_HANDLERS_COUNT];
+extern u8 g_AreaZubloRingSoundBankFlags[AREA103_RING_SOUND_BANK_FLAGS_COUNT];
 /* D_801F5948 */
-extern Callback g_AreaZubloRingModeHandlers[AREA103_RING_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaZubloRingModeHandlers[AREA103_RING_MODE_HANDLERS_COUNT];
 /* D_801F5954 */
-extern Callback g_AreaZubloSceneStepHandlers[AREA103_SCENE_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaZubloSceneStepHandlers[AREA103_SCENE_STEP_HANDLERS_COUNT];
 #define AREA103_SCENE_FRAME_COUNT  10
 #define AREA103_TAGGED_CHAR_COUNT  4
 #define AREA103_CAMERA_SHAKE_COUNT 8
@@ -118,6 +118,6 @@ static inline void Area_StepSceneFrame(void) {
 /* Area_ColumnDrawRing */
 /* Area_ColumnDrawRing */
 
-extern Callback g_AreaStepHandlers[AREA103_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA103_STEP_HANDLERS_COUNT];
 
 #endif

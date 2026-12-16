@@ -30,19 +30,19 @@
 /* The current map row in the field-loader table. */
 /* The party position in 16.16 fixed point. */
 /* The payload's first words: the per-state handler pointers. */
-extern Callback g_AreaMyriaRoomParticleModeHandlers[AREA174_MYRIA_ROOM_PARTICLE_MODE_HANDLERS_COUNT];
-extern Callback g_AreaMyriaRoomCellLiftStepHandlers[AREA174_MYRIA_ROOM_CELL_LIFT_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaMyriaRoomParticleModeHandlers[AREA174_MYRIA_ROOM_PARTICLE_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaMyriaRoomCellLiftStepHandlers[AREA174_MYRIA_ROOM_CELL_LIFT_STEP_HANDLERS_COUNT];
 /* D_801F4FD0 */
-extern u8       g_AreaMyriaRoomCellLiftParams[AREA174_MYRIA_ROOM_CELL_LIFT_PARAMS_BYTES];
+extern u8  g_AreaMyriaRoomCellLiftParams[AREA174_MYRIA_ROOM_CELL_LIFT_PARAMS_BYTES];
 /* The screen spread of the quad's far edge, a signed byte a sprite row, in the payload. */
 /* D_801F4FE4 */
-extern u8       g_AreaMyriaRoomScreenScales[AREA174_MYRIA_ROOM_SCREEN_SCALES_BYTES];
+extern u8  g_AreaMyriaRoomScreenScales[AREA174_MYRIA_ROOM_SCREEN_SCALES_BYTES];
 /* The palette callbacks this overlay animates. */
-extern u8*      g_AreaMyriaRoomPaletteFrames[AREA174_MYRIA_ROOM_PALETTE_FRAMES_COUNT];
+extern u8* g_AreaMyriaRoomPaletteFrames[AREA174_MYRIA_ROOM_PALETTE_FRAMES_COUNT];
 /* The row table the step lookup reads through the load entry. */
-extern u8*      g_AreaMyriaRoomPoseScripts[AREA174_MYRIA_ROOM_POSE_SCRIPTS_COUNT];
+extern u8* g_AreaMyriaRoomPoseScripts[AREA174_MYRIA_ROOM_POSE_SCRIPTS_COUNT];
 /* The signed per-step offsets the scripted move adds to x and subtracts from y, indexed by the 4-bit step. */
-extern s8       g_AreaMyriaRoomShakeOffsets[AREA174_MYRIA_ROOM_SHAKE_OFFSETS_BYTES];
+extern s8  g_AreaMyriaRoomShakeOffsets[AREA174_MYRIA_ROOM_SHAKE_OFFSETS_BYTES];
 
 /* Claims a spawn slot for an actor of the given actor_type linked to the current actor; with no slot free it backs the script cursor up by 2. Area_MyriaRoomSpawnLinkedActorA1 and Area_MyriaRoomSpawnLinkedActorA3 share it; every change must verify both. A statement macro: an inline function loads actor_type before the call and moves the bytes. */
 #define AREA_SPAWN_LINKED_ACTOR(actor_type)                                           \

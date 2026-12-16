@@ -1056,6 +1056,7 @@ u8 g_AreaCameraScript2[AREA079_CAMERA_SCRIPT_2_BYTES] = {232, 2, 244, 5,  0,   1
 
 u8* g_AreaCameraScripts[AREA079_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2};
 
+PORT(const)
 Callback g_AreaSteps[AREA079_STEPS_COUNT] = {Area_AnswerSetChoiceResult, Area_AnswerChoiceResultAlt,
                                              Area_AnswerPickScript,      Area_AnswerContestPickRow,
                                              Area_AnswerPickScript8,     Area_AnswerPickScript5};
@@ -1064,7 +1065,7 @@ u8 g_AreaSetupChain0[AREA079_SETUP_CHAIN_0_BYTES] = {208, 0, 0, 35, 208, 8, 128,
 
 u8* g_AreaSetupLists[AREA079_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
-Callback g_AreaAreaScripts[AREA079_AREA_SCRIPTS_COUNT] = {Area_RunSubStep};
+PORT(const) Callback g_AreaAreaScripts[AREA079_AREA_SCRIPTS_COUNT] = {Area_RunSubStep};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -1091,6 +1092,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
 u16 g_AreaContestRowPickMessages[AREA079_CONTEST_ROW_PICK_MESSAGES_COUNT] = {65535, 65535, 65535, 65535, 65535, 65535};
 
 /* D_801F4C7C */
+PORT(const)
 Callback g_AreaSubStepHandlers[AREA079_SUB_STEP_HANDLERS_COUNT] = {Area_ContestStartShake, Area_ContestStepShake};
 
 /* D_801F4C84 */

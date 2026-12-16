@@ -486,10 +486,11 @@ u8* g_AreaSetupLists[AREA057_SETUP_LISTS_COUNT] = {
     g_AreaSetupChain45, g_AreaSetupChain46, g_AreaSetupChain47, g_AreaSetupChain48, g_AreaSetupChain49,
     g_AreaSetupChain50, g_AreaSetupChain51, g_AreaSetupChain52, g_AreaSetupChain53, g_AreaSetupChain54};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA057_AREA_SCRIPTS_COUNT] = {Area_ClaimPartySlot0Type2, Area_ClaimPartySlot0Type4,
                                                           Area_PauseBGM, Area_ResumeBGM};
 
-Callback g_AreaSteps[AREA057_STEPS_COUNT] = {UI_MessageAnswerSetFromAnswerMessages};
+PORT(const) Callback g_AreaSteps[AREA057_STEPS_COUNT] = {UI_MessageAnswerSetFromAnswerMessages};
 
 PanelPiece g_AreaDefTarget0[AREA057_DEF_TARGET_0_COUNT] = {
     {7,

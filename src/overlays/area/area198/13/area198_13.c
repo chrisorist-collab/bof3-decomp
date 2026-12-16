@@ -384,6 +384,7 @@ MATCH static void Area_MyriaPartAttachSync(void) {
 #include "shared/Area_RoundSpriteCoordinate.inc.c"
 
 /* D_801F3DFC */
+PORT(const)
 Callback g_AreaMyriaFightFadeStepHandlers[AREA198_MYRIA_FIGHT_FADE_STEP_HANDLERS_COUNT] = {
     Area_MyriaFightFadeStart, Area_MyriaFightFadeWait, Area_MyriaFightFadeIn};
 
@@ -490,6 +491,7 @@ u8* g_AreaScripts14[AREA198_SCRIPTS_14_COUNT] = {g_AreaScript14_0, g_AreaScript1
                                                  g_AreaScript14_4, g_AreaScript14_5, g_AreaScript14_6, g_AreaScript14_7,
                                                  g_AreaScript14_8, g_AreaScript14_9, g_AreaScript14_10};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA198_AREA_SCRIPTS_COUNT] = {
     Area_StartPaletteAnimation, Area_ActorBeginScript,       Area_ActorBeginScriptAtStart, Area_ActorFreePalette,
     Area_MyriaDescendAndFade,   Area_MyriaSpawnEffectA6Trio, Area_MyriaShakeAndFlash,      Area_MyriaSlideToX25,
@@ -559,4 +561,5 @@ SpriteOffset g_AreaMyriaFightPartOffsets[AREA198_MYRIA_FIGHT_PART_OFFSETS_COUNT]
 };
 
 /* D_801F43EC */
+PORT(const)
 Callback g_AreaModeHandlers[AREA198_MODE_HANDLERS_COUNT] = {Area_MyriaPartAttachStart, Area_MyriaPartAttachSync};

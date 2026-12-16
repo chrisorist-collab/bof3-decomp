@@ -21,10 +21,10 @@
 FAKE_ALIAS_DECL(u8 D_80144F5B);
 FAKE_ALIAS_DECL(u8 D_80144F5C);
 FAKE_ALIAS_DECL(u8 D_80146110);
-extern Callback g_AreaParchSpinModeHandlers[AREA130_PARCH_SPIN_MODE_HANDLERS_COUNT];
-extern Callback g_AreaParchRingModeHandlers[AREA130_PARCH_RING_MODE_HANDLERS_COUNT];
-extern u8       g_AreaParchActorSelections[AREA130_PARCH_ACTOR_SELECTIONS_BYTES];
-extern u16      g_AreaParchChoiceMessages[AREA130_PARCH_CHOICE_MESSAGES_COUNT];
+extern PORT(const) Callback g_AreaParchSpinModeHandlers[AREA130_PARCH_SPIN_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaParchRingModeHandlers[AREA130_PARCH_RING_MODE_HANDLERS_COUNT];
+extern u8  g_AreaParchActorSelections[AREA130_PARCH_ACTOR_SELECTIONS_BYTES];
+extern u16 g_AreaParchChoiceMessages[AREA130_PARCH_CHOICE_MESSAGES_COUNT];
 
 /* func_801F2C60 */
 void Area_SpinStart(void);

@@ -167,8 +167,9 @@ u8 g_AreaSetupChain3[AREA003_SETUP_CHAIN_3_BYTES] = {208, 0, 255, 255, 208, 8, 1
 u8* g_AreaSetupLists[AREA003_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2,
                                                    g_AreaSetupChain3};
 
-Callback g_AreaAreaScripts[AREA003_AREA_SCRIPTS_COUNT] = {Area_ClearCellCodes, Area_SetCellCodes};
+PORT(const) Callback g_AreaAreaScripts[AREA003_AREA_SCRIPTS_COUNT] = {Area_ClearCellCodes, Area_SetCellCodes};
 
+PORT(const)
 Callback g_AreaSteps[AREA003_STEPS_COUNT] = {UI_MessageAnswerOpen, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
                                              Area_AnswerMasterComeBackStronger, Area_AnswerComeBackStronger};
 

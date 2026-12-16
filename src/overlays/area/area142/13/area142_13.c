@@ -219,6 +219,7 @@ MATCH static void Area_DreamWaitBattleEnd(void) {
 }
 
 /* D_801F3554 */
+PORT(const)
 Callback g_AreaDreamSpiralStepHandlers[AREA142_DREAM_SPIRAL_STEP_HANDLERS_COUNT] = {Effect_ClearTimerNextStep,
                                                                                     Area_DreamSpiralAdvance};
 
@@ -341,36 +342,37 @@ s8 g_AreaActorIndexScript3[AREA142_ACTOR_INDEX_SCRIPT_3_BYTES] = {
 u8* g_AreaScripts14[AREA142_SCRIPTS_14_COUNT] = {g_AreaScripts14Entry0, g_AreaScripts14Entry1, g_AreaScripts14Entry2,
                                                  g_AreaScripts14Entry3};
 /* D_801F3B10 */
-u8* g_AreaActorIndices[AREA142_ACTOR_INDICES_COUNT]    = {g_AreaActorIndexScript0, g_AreaActorIndexScript1,
-                                                          g_AreaActorIndexScript2, g_AreaActorIndexScript3};
+u8* g_AreaActorIndices[AREA142_ACTOR_INDICES_COUNT]                = {g_AreaActorIndexScript0, g_AreaActorIndexScript1,
+                                                                      g_AreaActorIndexScript2, g_AreaActorIndexScript3};
 /* D_801F3B20 */
-s8  g_AreaCameraScript0[AREA142_CAMERA_SCRIPT_0_BYTES] = {0x0D, 0x23, 0x80, 0x27, 0x00, 0x83, 0xA0, 0x15,
-                                                          0xE8, 0x02, 0xA1, 0x16, 0x2F, 0x2C, 0xEF, 0x00};
+s8  g_AreaCameraScript0[AREA142_CAMERA_SCRIPT_0_BYTES]             = {0x0D, 0x23, 0x80, 0x27, 0x00, 0x83, 0xA0, 0x15,
+                                                                      0xE8, 0x02, 0xA1, 0x16, 0x2F, 0x2C, 0xEF, 0x00};
 /* D_801F3B30 */
-u8* g_AreaCameraScripts[AREA142_CAMERA_SCRIPTS_COUNT]  = {g_AreaCameraScript0};
+u8* g_AreaCameraScripts[AREA142_CAMERA_SCRIPTS_COUNT]              = {g_AreaCameraScript0};
 /* D_801F3B34 */
-Callback g_AreaAreaScripts[AREA142_AREA_SCRIPTS_COUNT] = {Area_RunSubStep};
+PORT(const) Callback g_AreaAreaScripts[AREA142_AREA_SCRIPTS_COUNT] = {Area_RunSubStep};
 /* g_AreaLoad */
-AreaLoad g_AreaLoad                                    = {g_AreaSetupStream,
-                                                          NULL,
-                                                          (u8*)g_AreaAreaScripts,
-                                                          NULL,
-                                                          (u8*)g_AreaScripts,
-                                                          g_AreaScripts14,
-                                                          (u32*)g_AreaActorIndices,
-                                                          g_AreaCameraScripts,
-                                                          g_AreaExits,
-                                                          NULL,
-                                                          NULL,
-                                                          NULL,
-                                                          59,
-                                                          0,
-                                                          0,
-                                                          0,
-                                                          NULL,
-                                                          NULL,
-                                                          g_AreaAreaScripts,
-                                                          NULL};
+AreaLoad g_AreaLoad                                                = {g_AreaSetupStream,
+                                                                      NULL,
+                                                                      (u8*)g_AreaAreaScripts,
+                                                                      NULL,
+                                                                      (u8*)g_AreaScripts,
+                                                                      g_AreaScripts14,
+                                                                      (u32*)g_AreaActorIndices,
+                                                                      g_AreaCameraScripts,
+                                                                      g_AreaExits,
+                                                                      NULL,
+                                                                      NULL,
+                                                                      NULL,
+                                                                      59,
+                                                                      0,
+                                                                      0,
+                                                                      0,
+                                                                      NULL,
+                                                                      NULL,
+                                                                      g_AreaAreaScripts,
+                                                                      NULL};
 
 /* D_801F3B7C */
+PORT(const)
 Callback g_AreaSubStepHandlers[AREA142_SUB_STEP_HANDLERS_COUNT] = {Area_DreamWaitBattleStart, Area_DreamWaitBattleEnd};

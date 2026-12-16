@@ -591,10 +591,12 @@ MATCH static void Area_ClaimPartySlot0Type1(void) {
 u8 g_AreaFactoryPulseShades[AREA118_FACTORY_PULSE_SHADES_BYTES] = {47, 63, 79, 95, 111, 95, 79, 63};
 
 /* D_801F5124 */
+PORT(const)
 Callback g_AreaFactoryClockModeHandlers[AREA118_FACTORY_CLOCK_MODE_HANDLERS_COUNT] = {
     Area_FactoryClockStart, Area_FactoryClockTick, Area_FactoryClockStop};
 
 /* D_801F5130 */
+PORT(const)
 Callback g_AreaFactoryPulseModeHandlers[AREA118_FACTORY_PULSE_MODE_HANDLERS_COUNT] = {Area_FactoryPulseStart,
                                                                                       Area_FactoryPulsePulse};
 
@@ -622,11 +624,13 @@ Cell2 g_AreaFactoryGateCells[AREA_FACTORY_GATE_COUNT] ALIGNED(4)       = {
 };
 
 /* D_801F516C */
+PORT(const)
 Callback g_AreaFactoryGateStepHandlers[AREA118_FACTORY_GATE_STEP_HANDLERS_COUNT] = {
     Area_FactoryGateStart,    Area_FactoryGateWait,  Area_FactoryGateLower,
     Area_FactoryGateOpenWait, Area_FactoryGateRaise, Area_FactoryGateClosed};
 
 /* D_801F5184 */
+PORT(const)
 Callback g_AreaFactoryMirrorGateStepHandlers[AREA118_FACTORY_MIRROR_GATE_STEP_HANDLERS_COUNT] = {
     Area_FactoryMirrorGateStart, Area_FactoryMirrorGateWait, Area_FactoryGateLower, Area_FactoryMirrorGateOpenWait,
     Area_FactoryGateRaise};
@@ -635,6 +639,7 @@ Callback g_AreaFactoryMirrorGateStepHandlers[AREA118_FACTORY_MIRROR_GATE_STEP_HA
 u8 g_AreaFactoryWallFlags[AREA118_FACTORY_WALL_FLAGS_BYTES] = {0, 12, 13, 15};
 
 /* D_801F519C */
+PORT(const)
 Callback g_AreaFactoryWallStepHandlers[AREA118_FACTORY_WALL_STEP_HANDLERS_COUNT] = {
     Area_FactoryWallStart, Area_FactoryWallShine, Area_FactoryWallSink, Area_FactoryWallWaitSet, Area_FactoryWallFlash};
 
@@ -834,7 +839,7 @@ u8 g_AreaSetupChain2[AREA118_SETUP_CHAIN_2_BYTES] = {241, 2, 29, 208, 0, 0, 14, 
 
 u8* g_AreaSetupLists[AREA118_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2};
 
-Callback g_AreaAreaScripts[AREA118_AREA_SCRIPTS_COUNT] = {Area_ClaimPartySlot0Type1};
+PORT(const) Callback g_AreaAreaScripts[AREA118_AREA_SCRIPTS_COUNT] = {Area_ClaimPartySlot0Type1};
 
 /* D_801F5994 */
 FlaggedTriggerBox g_AreaFactoryTriggerBoxes[AREA_FACTORY_TRIGGER_BOX_COUNT] ALIGNED(4) = {

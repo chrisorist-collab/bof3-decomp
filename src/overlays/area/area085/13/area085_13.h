@@ -13,10 +13,10 @@
 #define AREA085_GARR_FIGHT_PALETTE_FRAMES_COUNT      3
 
 /* D_801F3D2C */
-extern Callback g_AreaGarrFightFlashModeHandlers[AREA085_GARR_FIGHT_FLASH_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaGarrFightFlashModeHandlers[AREA085_GARR_FIGHT_FLASH_MODE_HANDLERS_COUNT];
 /* D_801F3D40 */
-extern Callback g_AreaGarrFightBlinkModeHandlers[AREA085_GARR_FIGHT_BLINK_MODE_HANDLERS_COUNT];
-extern u8       g_AreaGarrFightActorSpawns[AREA085_GARR_FIGHT_ACTOR_SPAWNS_BYTES];
+extern PORT(const) Callback g_AreaGarrFightBlinkModeHandlers[AREA085_GARR_FIGHT_BLINK_MODE_HANDLERS_COUNT];
+extern u8 g_AreaGarrFightActorSpawns[AREA085_GARR_FIGHT_ACTOR_SPAWNS_BYTES];
 
 /* One row of D_801F3D70: an actor script selector, its script id and start position. */
 typedef struct Area085ScriptPick {

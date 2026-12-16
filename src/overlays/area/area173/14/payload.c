@@ -57,6 +57,7 @@
 #define AREA173_AREA_SCRIPTS_COUNT           7
 
 /* D_801F4ED4 */
+PORT(const)
 Callback g_AreaMyriaStationTileStepHandlers[AREA173_MYRIA_STATION_TILE_STEP_HANDLERS_COUNT] = {
     Area_MyriaStationTilesStart, Area_MyriaStationTilesWait,     Area_MyriaStationTilesStep,
     Area_MyriaStationTilesSet,   Area_MyriaStationTilesCycleOff, Area_MyriaStationTilesCycleOn};
@@ -65,6 +66,7 @@ Callback g_AreaMyriaStationTileStepHandlers[AREA173_MYRIA_STATION_TILE_STEP_HAND
 u8 g_AreaMyriaStationTileCycleY[AREA173_MYRIA_STATION_TILE_CYCLE_Y_BYTES] = {0, 144, 96, 144, 192, 144, 96, 144};
 
 /* D_801F4EF4 */
+PORT(const)
 Callback g_AreaMyriaStationDoorStepHandlers[AREA173_MYRIA_STATION_DOOR_STEP_HANDLERS_COUNT] = {
     Area_MyriaStationDoorStart,  Area_MyriaStationDoorWait,      Area_MyriaStationDoorSlideOut,
     Area_MyriaStationDoorHold,   Area_MyriaStationDoorSlideWide, Area_MyriaStationDoorLift,
@@ -132,6 +134,7 @@ RangeU8 g_AreaMyriaStationDoorPartRanges[AREA173_MYRIA_STATION_DOOR_PART_RANGES_
 };
 
 /* D_801F52F0 */
+PORT(const)
 Callback g_AreaMyriaStationPanelStepHandlers[AREA173_MYRIA_STATION_PANEL_STEP_HANDLERS_COUNT] = {
     Area_MyriaStationPanelPlace, Area_MyriaStationPanelWaitNear, Area_MyriaStationPanelOpen,
     Area_MyriaStationPanelWaitAway, Area_MyriaStationPanelClose};
@@ -170,6 +173,7 @@ u32 g_AreaMyriaStationPanelTiles[AREA173_MYRIA_STATION_PANEL_TILES_ROWS][AREA173
 };
 
 /* D_801F5388 */
+PORT(const)
 Callback g_AreaMyriaStationGateStepHandlers[AREA173_MYRIA_STATION_GATE_STEP_HANDLERS_COUNT] = {
     Area_MyriaStationGateStart, Area_MyriaStationGateWaitNear, Area_SlideScreenX, Area_MyriaStationGateWaitAway,
     Area_SlideScreenDown16};
@@ -335,6 +339,7 @@ AreaDefRow g_AreaMyriaStationDefRows[AREA173_MYRIA_STATION_DEF_ROWS_COUNT] = {
 u8 g_AreaRoutePoints[AREA173_ROUTE_POINTS_BYTES] = {0,  0, 192, 255, 224, 255, 176, 255, 96, 0, 224, 255,
                                                     80, 0, 96,  0,   224, 255, 0,   0,   96, 0, 224, 255};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA173_AREA_SCRIPTS_COUNT] = {Area_SetSceneMode1,
                                                           UI_MessageShowParty,
                                                           Area_MyriaStationShowPartyMessage,

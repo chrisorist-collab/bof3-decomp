@@ -43,20 +43,20 @@ extern u16                g_AreaKombinatWorldMapSpots[AREA151_SPOT_ROW_COUNT][AR
 extern FishingLocationRow g_AreaKombinatWorldMapTargetFishIds;
 extern u8                 g_AreaKombinatWorldMapManilloName[AREA151_MANILLO_NAME_BYTES];
 /* The request selector and the area request slot. */
-extern Callback           g_AreaKombinatWorldMapCellTypeStepHandlers[AREA151_CELL_TYPE_STEP_COUNT];
+extern PORT(const) Callback g_AreaKombinatWorldMapCellTypeStepHandlers[AREA151_CELL_TYPE_STEP_COUNT];
 /* The state handler tables the dispatchers index. */
 /* D_801F5440 */
-extern Callback           g_AreaModeHandlers[AREA151_MODE_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA151_MODE_HANDLER_COUNT];
 /* D_801F5458 */
-extern Callback           g_AreaSubStepHandlers[AREA151_SUB_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaSubStepHandlers[AREA151_SUB_STEP_HANDLER_COUNT];
 /* D_801F5468 */
-extern u8                 g_AreaKombinatWorldMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
+extern u8             g_AreaKombinatWorldMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
 /* D_801F54C0 */
-extern WorldMapMarker     g_AreaKombinatWorldMapHUDMarkers[AREA_HUD_MARKER_COUNT];
-extern Callback           g_AreaKombinatWorldMapFlockModeHandlers[AREA151_FLOCK_MODE_COUNT];
+extern WorldMapMarker g_AreaKombinatWorldMapHUDMarkers[AREA_HUD_MARKER_COUNT];
+extern PORT(const) Callback g_AreaKombinatWorldMapFlockModeHandlers[AREA151_FLOCK_MODE_COUNT];
 /* D_801F54E4 */
 /* D_801F54F4 */
-extern Callback           g_AreaKombinatWorldMapCellActorModeHandlers[AREA151_CELL_ACTOR_MODE_COUNT];
+extern PORT(const) Callback g_AreaKombinatWorldMapCellActorModeHandlers[AREA151_CELL_ACTOR_MODE_COUNT];
 
 /* The work-mode steps the request wrapper runs. */
 
@@ -88,6 +88,6 @@ void UI_MessageClearOnCancel(void);
 void Area_WorldMapStartCellActor(void);
 void Area_StepStreamSetDrawMode(void);
 
-extern Callback g_AreaStepHandlers[AREA151_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA151_STEP_HANDLER_COUNT];
 
 #endif

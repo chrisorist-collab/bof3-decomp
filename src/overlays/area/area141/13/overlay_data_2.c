@@ -107,6 +107,7 @@ u8* g_AreaRyuDreamSetupLists[AREA141_RYU_DREAM_SETUP_LISTS_COUNT] = {
     (u8*)g_AreaRyuDreamSetupChain, (u8*)g_AreaRyuDreamSetupChain + 0xC, (u8*)g_AreaRyuDreamSetupChain + 0x18,
     (u8*)g_AreaRyuDreamSetupChain + 0x2C};
 /* D_801F4D38 */
+PORT(const)
 Callback g_AreaRyuDreamStepHandlers[AREA141_RYU_DREAM_STEP_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Area_RyuDreamAnswerRoute,     (Callback)UI_MessageClear,
     (Callback)Area_RyuDreamShadeOff,        (Callback)Area_WalkToColumn69,

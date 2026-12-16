@@ -490,6 +490,7 @@ MATCH s32 Area_MyriaChimeraStepHook(s32 entry_x, s32 entry_y) {
 }
 
 /* D_801F431C */
+PORT(const)
 Callback g_AreaChimeraShardsModeHandlers[AREA197_CHIMERA_SHARDS_MODE_HANDLERS_COUNT] = {
     Area_ChimeraShardsStart, Area_ChimeraShardsFall, Area_ClearActor};
 
@@ -506,6 +507,7 @@ TriangleOffset g_AreaChimeraChipTriangles[AREA197_CHIMERA_CHIP_TRIANGLES_COUNT] 
 };
 
 /* D_801F4368 */
+PORT(const)
 Callback g_AreaChimeraFloorStepHandlers[AREA197_CHIMERA_FLOOR_STEP_HANDLERS_COUNT] = {
     Area_AdvanceActorStepOp, Area_ChimeraFloorWait, Area_ChimeraFloorFade};
 
@@ -644,6 +646,7 @@ u8 g_AreaRoutePoints[AREA197_ROUTE_POINTS_BYTES] = {
     0xC0, 0xFF, 0x50, 0x00, 0x60, 0x00, 0xC0, 0xFF, 0x00, 0x00,
 };
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA197_AREA_SCRIPTS_COUNT] = {
     UI_MessageShowParty,       Area_ShowPartyMessage1,    Area_ShowPartyMessage2, Area_ShowPartyMessage3,
     Area_ShowPartyMessage4,    Area_ShowPartyMessage5,    Area_ShowPartyMessage6, Area_RunSubStep,
@@ -686,6 +689,7 @@ PartyMemberMessages g_PartyMemberMessages[AREA197_PARTY_MEMBER_MESSAGES_COUNT] =
 };
 
 /* D_801F4A80 */
+PORT(const)
 Callback g_AreaSubStepHandlers[AREA197_SUB_STEP_HANDLERS_COUNT] = {Area_ChimeraShakeStart, Area_ChimeraShakeStep};
 
 /* D_801F4A88 */

@@ -57,17 +57,17 @@ enum {
 /* D_80181AC0 */
 extern PORT(const) Offset2 g_FacingOffsets[FACING_COUNT];
 /* The state handler tables the dispatchers index. */
-extern Callback g_CaerXhanLiftDoorStepHandlers[AREA148_DOOR_STEP_COUNT];
+extern PORT(const) Callback g_CaerXhanLiftDoorStepHandlers[AREA148_DOOR_STEP_COUNT];
 /* D_801F4FD8 */
-extern u16      g_CaerXhanLiftDoorHeights[AREA148_DOOR_HEIGHT_COUNT];
+extern u16   g_CaerXhanLiftDoorHeights[AREA148_DOOR_HEIGHT_COUNT];
 /* D_801F4FE4 */
-extern u16      g_CaerXhanLiftDoorScreenX[AREA148_DOOR_SCREEN_X_COUNT];
+extern u16   g_CaerXhanLiftDoorScreenX[AREA148_DOOR_SCREEN_X_COUNT];
 /* D_801F4FF0 */
-extern s32      g_CaerXhanLiftDoorTileOffsets[AREA148_DOOR_TILE_OFFSET_COUNT];
+extern s32   g_CaerXhanLiftDoorTileOffsets[AREA148_DOOR_TILE_OFFSET_COUNT];
 /* D_801F5004 */
-extern Cell2    g_CaerXhanLiftDoorCells[AREA148_DOOR_CELL_COUNT];
+extern Cell2 g_CaerXhanLiftDoorCells[AREA148_DOOR_CELL_COUNT];
 /* D_801F5010 */
-extern u8       g_CaerXhanLiftDoorSortKeys[AREA148_DOOR_SORT_KEY_COUNT];
+extern u8    g_CaerXhanLiftDoorSortKeys[AREA148_DOOR_SORT_KEY_COUNT];
 
 /* The part words Area_Update passes to Area_ApplyTileToQuad, one per unk_32 row;
  * the two low bytes of the first word scale the two floor-part quads it draws. */
@@ -92,7 +92,7 @@ extern u8                  g_CaerXhanLiftBeamColors[AREA148_BEAM_COLOR_COUNT][AR
 extern PartyMemberMessages g_PartyMemberMessages[AREA148_PARTY_MSG_COUNT];
 extern SceneTrigger        g_CaerXhanLiftSceneTriggers[AREA148_SCENE_TRIGGER_COUNT];
 /* D_801F6160 */
-extern Callback            g_AreaLiftBeamModeHandlers[AREA148_BEAM_MODE_COUNT];
+extern PORT(const) Callback g_AreaLiftBeamModeHandlers[AREA148_BEAM_MODE_COUNT];
 #define PARTY_TRAIL_PHASE_COUNT    10
 #define PARTY_TRAIL_FOLLOWER_COUNT 2
 #define PARTY_TRAIL_OFFSET_COUNT   32
@@ -120,6 +120,6 @@ void Area_SlideScreenToEdge(void);
 void Area_ActorAdvanceOutsidePartyCell(void);
 void Area_AdvanceCountdown(void);
 
-extern Callback g_AreaStepHandlers[AREA148_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA148_STEP_HANDLER_COUNT];
 
 #endif

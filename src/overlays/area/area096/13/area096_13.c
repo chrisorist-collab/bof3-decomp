@@ -103,5 +103,6 @@ MATCH void Area_StepToGround(void) {
 #include "overlays/area/shared/Area_CellScripts.inc.c"
 
 /* D_801F3614 */
+PORT(const)
 Callback g_AreaStepHandlers[AREA096_STEP_HANDLER_COUNT] = {Area_FloorTilesStart, Area_FloorTilesWait,
                                                            Area_FloorTilesCountdown, Area_SweepDepthStep};

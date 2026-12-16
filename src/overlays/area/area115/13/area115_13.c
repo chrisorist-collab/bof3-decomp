@@ -126,7 +126,7 @@ u8 g_AreaSetupStream[AREA115_SETUP_STREAM_BYTES] = {
 
 u8* g_AreaScripts[AREA115_SCRIPTS_COUNT] = {(u8*)g_AreaScripts};
 
-Callback g_AreaSteps[AREA115_STEPS_COUNT] = {UI_MessageClearOnCancel};
+PORT(const) Callback g_AreaSteps[AREA115_STEPS_COUNT] = {UI_MessageClearOnCancel};
 
 /* D_801F4E4C */
 AreaLoad g_AreaLoad = {
@@ -173,17 +173,19 @@ u8 g_AreaDaunaWorldMapManilloName[AREA115_DAUNA_WORLD_MAP_MANILLO_NAME_BYTES] = 
 };
 
 /* D_801F4F48 */
+PORT(const)
 Callback g_AreaCellTypeStepHandlers[AREA115_CELL_TYPE_STEP_HANDLERS_COUNT] = {
     Area_WorldMapMarkerInit, Area_WorldMapSelectKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
     Area_NarrowActorOrClear};
 
 /* D_801F4F5C */
-Callback g_AreaModeHandlers[AREA115_MODE_HANDLERS_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
+PORT(const) Callback g_AreaModeHandlers[AREA115_MODE_HANDLERS_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/g_AreaStepHandlers.inc.c"
 
 /* D_801F4F74 */
+PORT(const)
 Callback g_AreaSubStepHandlers[AREA115_SUB_STEP_HANDLERS_COUNT] = {Area_SetScreenBottom, Area_RaiseHUDBanner,
                                                                    Area_CountHUDBannerHold, Area_StepHUDBannerDown};
 

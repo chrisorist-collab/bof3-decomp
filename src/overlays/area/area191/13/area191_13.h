@@ -20,25 +20,25 @@ enum {
 };
 
 /* D_801F3C54 */
-extern Callback           g_AreaDesertCampTintModeHandlers[AREA191_DESERT_CAMP_TINT_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaDesertCampTintModeHandlers[AREA191_DESERT_CAMP_TINT_MODE_HANDLERS_COUNT];
 /* D_801F41D0 */
 extern ScriptSelectorSpec g_AreaDesertCampFirstAnswerArgs[AREA191_ANSWER_COUNT];
 /* D_801F41DC */
-extern Callback           g_AreaDesertCampPulseStepHandlers[AREA191_DESERT_CAMP_PULSE_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaDesertCampPulseStepHandlers[AREA191_DESERT_CAMP_PULSE_STEP_HANDLERS_COUNT];
 /* D_801F41E8 */
-extern u8                 g_AreaDesertCampFirstTalkMessages[AREA191_TALK_MSG_BYTES];
+extern u8 g_AreaDesertCampFirstTalkMessages[AREA191_TALK_MSG_BYTES];
 /* D_801F4218 */
-extern u8                 g_AreaDesertCampFirstAltTalkMessages[AREA191_TALK_MSG_BYTES];
+extern u8 g_AreaDesertCampFirstAltTalkMessages[AREA191_TALK_MSG_BYTES];
 /* D_801F4248 */
-extern u8                 g_AreaDesertCampFirstTalkCharIds[CAMP_MESSAGE_CHARACTER_COUNT];
+extern u8 g_AreaDesertCampFirstTalkCharIds[CAMP_MESSAGE_CHARACTER_COUNT];
 /* D_801F4250 */
-extern u8                 g_AreaDesertCampFirstDayOffsets[AREA191_DAY_OFFSET_COUNT];
+extern u8 g_AreaDesertCampFirstDayOffsets[AREA191_DAY_OFFSET_COUNT];
 /* D_801F4260 */
-extern u8                 g_AreaDesertCampFirstIndexedMessages[AREA191_TALK_MSG_BYTES];
+extern u8 g_AreaDesertCampFirstIndexedMessages[AREA191_TALK_MSG_BYTES];
 /* D_801F4290 */
-extern u8                 g_AreaDesertCampFirstIndexedRowOffsets[AREA191_DAY_OFFSET_COUNT];
+extern u8 g_AreaDesertCampFirstIndexedRowOffsets[AREA191_DAY_OFFSET_COUNT];
 /* D_801F42A0 */
-extern u8                 g_AreaDesertCampFirstActorSpawns[AREA191_SPAWN_SET_COUNT][AREA191_SPAWN_SET_BYTES];
+extern u8 g_AreaDesertCampFirstActorSpawns[AREA191_SPAWN_SET_COUNT][AREA191_SPAWN_SET_BYTES];
 
 /* Area_CampTalkMessage: the table of character ids has five entries; each message table
  * holds a row of nine entries per character, one per area column 0 to 8. */

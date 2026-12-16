@@ -256,7 +256,7 @@ u8 g_AreaScript2[AREA090_SCRIPT2_BYTES] = {253, 95, 95, 95,  10, 0,  14, 1, 0,  
 
 u8* g_AreaScripts[AREA090_SCRIPT_COUNT] = {g_AreaScript0, g_AreaScript1, g_AreaScript2};
 
-Callback g_AreaSteps[AREA090_STEP_COUNT] = {Area_SetChoiceScriptArgs};
+PORT(const) Callback g_AreaSteps[AREA090_STEP_COUNT] = {Area_SetChoiceScriptArgs};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

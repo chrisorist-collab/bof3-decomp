@@ -354,6 +354,7 @@ AreaDefRow g_AreaMaekyssGorgeDefRows[AREA067_MAEKYSS_GORGE_DEF_ROWS_COUNT] = {
     {{72, 0, 3, 128}, (PanelPiece*)(AREA_PANEL_BASE + 0xC08)},
 };
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA067_AREA_SCRIPTS_COUNT] = {
     Area_PinActorDrawLayer,    Area_Actor0StepRight,      Area_SpawnType2DAtFocus,   Area_SpawnPartySlot0Actor,
     Area_SpawnPartySlot1Actor, Area_SpawnPartySlot2Actor, Area_ClaimPartySlot0Type3, Area_ClaimPartySlot1Type3,
@@ -379,6 +380,7 @@ u8 g_AreaSetupChain5[AREA067_SETUP_CHAIN_5_BYTES] = {241, 11, 7,   241, 11,  0, 
 u8* g_AreaSetupLists[AREA067_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2,
                                                    g_AreaSetupChain3, g_AreaSetupChain4, g_AreaSetupChain5};
 
+PORT(const)
 Callback g_AreaSteps[AREA067_STEPS_COUNT] = {Area_AnswerPickMessageScript, UI_MessageAnswerSet,
                                              Area_AnswerGorgeScript5};
 

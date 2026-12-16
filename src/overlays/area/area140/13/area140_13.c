@@ -637,11 +637,13 @@ MATCH static void Area_BlockRoomCountdownEnd(void) {
 }
 
 /* D_801F47C4 */
+PORT(const)
 Callback g_AreaBlockRoomGateStepHandlers[AREA140_BLOCK_ROOM_GATE_STEP_HANDLERS_COUNT] = {
     Area_BlockRoomGateStart,    Area_BlockRoomGateWaitNear, Area_BlockRoomGateOpen,
     Area_BlockRoomGateWaitAway, Area_BlockRoomGateClose,    Area_BlockRoomGateWaitFlag};
 
 /* D_801F47DC */
+PORT(const)
 Callback g_AreaBlockRoomLiftStepHandlers[AREA140_BLOCK_ROOM_LIFT_STEP_HANDLERS_COUNT] = {
     Area_BlockRoomLiftStart,       Area_BlockRoomLiftWaitFlag,     Area_BlockRoomLiftRaise,
     Area_BlockRoomLiftTileOverlay, Area_BlockRoomLiftWaitFlagBack, Area_BlockRoomLiftLower};
@@ -718,9 +720,10 @@ u8 g_AreaSetupChain1[AREA140_SETUP_CHAIN_1_BYTES] = {241, 12, 84, 208, 0, 0, 8, 
 
 u8* g_AreaSetupLists[AREA140_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetupChain1};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA140_AREA_SCRIPTS_COUNT] = {Area_BlockRoomUnlockGateByMember, Area_BlockRoomControlCrane};
 
-Callback g_AreaSteps[AREA140_STEPS_COUNT] = {Area_BlockRoomAnswerControl};
+PORT(const) Callback g_AreaSteps[AREA140_STEPS_COUNT] = {Area_BlockRoomAnswerControl};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
@@ -775,5 +778,6 @@ Vec2U16 g_AreaBlockRoomSpawnCoords[AREA140_BLOCK_ROOM_SPAWN_COORDS_COUNT] = {
 };
 
 /* D_801F4AC4 */
+PORT(const)
 Callback g_AreaBlockRoomCountdownModeHandlers[AREA140_BLOCK_ROOM_COUNTDOWN_MODE_HANDLERS_COUNT] = {
     Area_BlockRoomCountdownStart, Area_BlockRoomCountdownTick, Area_BlockRoomCountdownEnd};

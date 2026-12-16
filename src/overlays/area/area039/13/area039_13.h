@@ -9,7 +9,7 @@
 #define AREA039_WYNDIA_CASTLE_SHAKE_MODE_HANDLERS_COUNT 2
 #define AREA039_WYNDIA_CASTLE_SHAKE_OFFSETS_BYTES       16
 
-extern Callback g_AreaWyndiaCastleShakeModeHandlers[AREA039_WYNDIA_CASTLE_SHAKE_MODE_HANDLERS_COUNT];
-extern s8       g_AreaWyndiaCastleShakeOffsets[AREA039_WYNDIA_CASTLE_SHAKE_OFFSETS_BYTES];
+extern PORT(const) Callback g_AreaWyndiaCastleShakeModeHandlers[AREA039_WYNDIA_CASTLE_SHAKE_MODE_HANDLERS_COUNT];
+extern s8 g_AreaWyndiaCastleShakeOffsets[AREA039_WYNDIA_CASTLE_SHAKE_OFFSETS_BYTES];
 
 #endif

@@ -23,10 +23,10 @@
 /* The scratchpad work pointer the palette pass reads. */
 /* The state handler banks the step dispatchers index. */
 /* D_801F3DFC */
-extern Callback g_AreaMyriaFightFadeStepHandlers[AREA198_MYRIA_FIGHT_FADE_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaMyriaFightFadeStepHandlers[AREA198_MYRIA_FIGHT_FADE_STEP_HANDLERS_COUNT];
 /* The script steps the scene entry starts, one per count phase. */
-extern u8       g_AreaMyriaFightDescendScriptIds[AREA198_MYRIA_FIGHT_DESCEND_SCRIPT_IDS_BYTES];
-extern s8       g_AreaMyriaFightShakeOffsets[AREA198_MYRIA_FIGHT_SHAKE_OFFSETS_BYTES];
+extern u8 g_AreaMyriaFightDescendScriptIds[AREA198_MYRIA_FIGHT_DESCEND_SCRIPT_IDS_BYTES];
+extern s8 g_AreaMyriaFightShakeOffsets[AREA198_MYRIA_FIGHT_SHAKE_OFFSETS_BYTES];
 
 typedef struct AreaSceneSeed {
     u16 scene_id;
@@ -56,7 +56,7 @@ extern u8           g_AreaMyriaFightDebrisSpawn[AREA198_MYRIA_FIGHT_DEBRIS_SPAWN
 extern SpriteOffset g_AreaMyriaFightPartOffsets[AREA198_MYRIA_FIGHT_PART_OFFSETS_COUNT];
 
 /* D_801F43EC */
-extern Callback g_AreaModeHandlers[AREA198_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA198_MODE_HANDLERS_COUNT];
 
 /* The state update's fallback handler. */
 

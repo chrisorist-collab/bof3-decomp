@@ -357,6 +357,7 @@ u8 g_AreaRoutePoints[AREA034_ROUTE_POINTS_BYTES] = {192, 255, 64, 0, 0,   0,   6
                                                     0,   0,   0,  0, 192, 253, 0,   0,   128, 0, 0, 0,
                                                     96,  0,   0,  0, 0,   0,   160, 255, 0,   0, 0, 0};
 
+PORT(const)
 Callback g_AreaSteps[AREA034_STEPS_COUNT] = {Area_AnswerMineCartChoice, Area_SkipScriptUnlessRyu,
                                              Area_MineSpawnEffectActor};
 

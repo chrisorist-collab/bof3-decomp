@@ -374,15 +374,18 @@ MATCH void Area_FairyVillageDolphinSetupScene(Actor* actor) {
 }
 
 /* D_801F45EC */
+PORT(const)
 Callback g_AreaFairyDolphinSpinModeHandlers[AREA175_FAIRY_DOLPHIN_SPIN_MODE_HANDLERS_COUNT] = {
     Area_FairyVillageDolphinInitSpins, Area_UpdateSpin, Area_ClearActor};
 
 /* D_801F45F8 */
+PORT(const)
 Callback g_AreaFairyDolphinFadeModeHandlers[AREA175_FAIRY_DOLPHIN_FADE_MODE_HANDLERS_COUNT] = {
     Area_DolphinFadeStart, Area_DolphinFadeIn, Area_DolphinFadeWaitMessage, Area_FadeOutScreenTint,
     Area_DolphinEndFade};
 
 /* D_801F460C */
+PORT(const)
 Callback g_AreaFairyDolphinDiscModeHandlers[AREA175_FAIRY_DOLPHIN_DISC_MODE_HANDLERS_COUNT] = {
     Area_DolphinDiscStart, Area_DolphinDiscGrow, Area_DolphinDiscShrink, Area_DolphinDiscEnd};
 
@@ -620,6 +623,7 @@ u8* g_AreaSetupLists[AREA175_SETUP_LISTS_COUNT] = {
     g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2, g_AreaSetupChain3, g_AreaSetupChain4,  g_AreaSetupChain5,
     g_AreaSetupChain6, g_AreaSetupChain7, g_AreaSetupChain8, g_AreaSetupChain9, g_AreaSetupChain10, g_AreaSetupChain11};
 
+PORT(const)
 Callback g_AreaSteps[AREA175_STEPS_COUNT] = {Fairy_AnswerWaitForNightfall,
                                              Fairy_AnswerReplayScene,
                                              FairyMusician_AnswerPlaySongs,
@@ -684,6 +688,7 @@ s8 g_AreaFairyDolphinFloatOffsets[AREA175_FAIRY_DOLPHIN_FLOAT_OFFSETS_BYTES] = {
                                                                                 -1, 0, 1, 0, -1, 0, 1, 0};
 
 /* D_801F5370 */
+PORT(const)
 Callback g_AreaFairyDolphinShakeStepHandlers[AREA175_FAIRY_DOLPHIN_SHAKE_STEP_HANDLERS_COUNT] = {
     Area_FairyVillageDolphinStartShake, Area_FairyVillageDolphinShakeStep};
 

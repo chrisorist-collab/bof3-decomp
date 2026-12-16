@@ -312,6 +312,7 @@ AreaDefRow g_AreaDefRows[AREA146_DEF_ROWS_COUNT] = {
     {{12, 0, 0, 0}, g_AreaDefTarget1}
 };
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA146_AREA_SCRIPTS_COUNT] = {Area_EnterRelayPointPortal, Area_ActorRunAreaStep,
                                                           Area_ContainerYardResetDrawLayer};
 
@@ -337,4 +338,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F3B00 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA146_MODE_HANDLERS_COUNT] = {Area_ActorSnapToGround, Area_DrawActorLightPillar};

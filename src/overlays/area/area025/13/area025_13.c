@@ -358,7 +358,7 @@ u8 g_AreaRoutePoints[AREA025_ROUTE_POINTS_BYTES] = {
     0,   0,   176, 255, 208, 255, 0,   0,   0,   0,   192, 255, 8, 0, 0, 0, 0,   0, 0,  0,   0, 0,
     192, 255, 160, 255, 96,  0,   255, 255, 160, 255, 160, 255, 0, 0, 0, 0, 112, 0, 64, 255, 0, 0};
 
-Callback g_AreaAreaScripts[AREA025_AREA_SCRIPTS_COUNT] = {Area_SpawnPeriodicEffect};
+PORT(const) Callback g_AreaAreaScripts[AREA025_AREA_SCRIPTS_COUNT] = {Area_SpawnPeriodicEffect};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

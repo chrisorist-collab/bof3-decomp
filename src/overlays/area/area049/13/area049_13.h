@@ -24,12 +24,12 @@
 #define AREA049_CAMERA_SCRATCH_BYTES 32
 #define AREA049_PROJECTION_WORDS     6
 
-extern u32      g_AreaPlantSparkModuleId;
-extern Callback g_AreaPlantSparkModeHandlers[AREA049_SPARK_MODE_COUNT];
-extern Callback g_AreaPlantSparkStageHandlers[AREA049_SPARK_STAGE_COUNT];
-extern Callback g_AreaPlantShardsModeHandlers[AREA049_SHARDS_MODE_COUNT];
+extern u32 g_AreaPlantSparkModuleId;
+extern PORT(const) Callback g_AreaPlantSparkModeHandlers[AREA049_SPARK_MODE_COUNT];
+extern PORT(const) Callback g_AreaPlantSparkStageHandlers[AREA049_SPARK_STAGE_COUNT];
+extern PORT(const) Callback g_AreaPlantShardsModeHandlers[AREA049_SHARDS_MODE_COUNT];
 /* D_801181B4 */
-extern Callback g_AreaStep2StepHandlers[AREA049_STEP2_COUNT];
+extern PORT(const) Callback g_AreaStep2StepHandlers[AREA049_STEP2_COUNT];
 
 /* The fixed x/y pair and the flag bit a scene spawns its helper actors with,
  * both indexed by the task's cell column. */
@@ -45,6 +45,6 @@ FAKE_ALIAS_DECL(u8 D_80144ED0[SCENE_FLAG_ROW_BYTES]);
 void Area_SparkUpdateMode(void);
 void Area_AdvanceActorStepOp(void);
 
-extern Callback g_AreaStepHandlers[AREA049_STEP_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA049_STEP_COUNT];
 
 #endif

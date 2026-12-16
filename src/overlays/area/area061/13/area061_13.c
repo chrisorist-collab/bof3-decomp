@@ -125,6 +125,7 @@ u8 g_AreaSetupChain0[AREA061_SETUP_CHAIN_0_BYTES] = {208, 0, 255, 255, 208, 8, 1
 
 u8* g_AreaSetupLists[AREA061_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
+PORT(const)
 Callback g_AreaSteps[AREA061_STEPS_COUNT] = {Area_AnswerMasterApprenticeOffer, Area_AnswerMasterSubStep3,
                                              Area_AnswerMasterSubStep5, Area_AnswerMasterComeBackStronger,
                                              Area_AnswerComeBackStronger};

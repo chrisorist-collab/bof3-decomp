@@ -108,7 +108,7 @@ static void Area_ClearMessage2(void);
 
 /* Dispatch handlers, indexed by the scratch dispatch byte. */
 /* D_801F4200 */
-static Callback g_AreaModeHandlers[AREA024_MODE_HANDLERS_COUNT] = {
+static PORT(const) Callback g_AreaModeHandlers[AREA024_MODE_HANDLERS_COUNT] = {
     Area_DebrisStart,      Area_DebrisGlow,      Area_DebrisBurst,        Area_DebrisHideLeader,  Area_ClearActor,
     Area_ExpandSpriteStep, Area_DriftSpriteStep, Area_AdvanceSpriteStage, Area_AdvanceShardStage,
 };
@@ -620,9 +620,9 @@ static u8 g_AreaRoutePoints[AREA024_ROUTE_POINTS_BYTES] = {
     0x00, 0x10, 0xFF, 0xF0, 0xFF, 0x90, 0xFF, 0x10, 0xFF, 0xF0, 0xFF, 0x45, 0xFF, 0x45, 0xFF, 0xF0, 0xFF, 0x00, 0xFF,
     0x80, 0xFF, 0xF0, 0xFF, 0x00, 0xFF, 0x00, 0x00, 0xF8, 0xFF, 0x00, 0xFF, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_801F5AB4 */
-static Callback g_AreaSteps[AREA024_STEPS_COUNT] = {Area_ClearMessage, Area_ClearMessage2};
+static PORT(const) Callback g_AreaSteps[AREA024_STEPS_COUNT] = {Area_ClearMessage, Area_ClearMessage2};
 /* D_801F5ABC */
-AreaLoad        g_AreaLoad                       = {
+AreaLoad g_AreaLoad                                          = {
     g_AreaSetupStream,
     NULL,
     g_AreaDefRows,

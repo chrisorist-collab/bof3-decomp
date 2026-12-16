@@ -14,7 +14,7 @@ FAKE_ALIAS_DECL(u8 D_80146871);
 extern EncounterZone* const g_EncounterZones[AREA_COUNT];
 /* Step tables the step bytes select. */
 /* D_801F40F0 */
-extern Callback             g_AreaSubStepHandlers[AREA015_SUB_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaSubStepHandlers[AREA015_SUB_STEP_HANDLERS_COUNT];
 
 /* D_801F40F8 */
 extern u8 g_AreaGuardLookAnims[AREA015_GUARD_LOOK_ANIMS_BYTES];
@@ -23,7 +23,7 @@ extern u8 g_AreaGuardLookAnims[AREA015_GUARD_LOOK_ANIMS_BYTES];
 extern u8 g_AreaGuardLookMirrors[AREA015_GUARD_LOOK_MIRROR_BYTES];
 
 /* D_801F40FC */
-extern Callback g_AreaPatrolStepHandlers[AREA015_PATROL_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaPatrolStepHandlers[AREA015_PATROL_STEP_HANDLERS_COUNT];
 
 enum {
     AREA_PATROL_LOOK_BYTES = 4

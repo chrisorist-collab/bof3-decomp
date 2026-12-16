@@ -545,6 +545,7 @@ MATCH s32 Area_StartWellMasterEvent(void) {
 }
 
 /* D_801F3FF4 */
+PORT(const)
 Callback g_WellPoseStepHandlers[AREA068_WELL_POSE_STEP_COUNT] = {
     Well_PoseInitTimer,
     Well_PoseStartPullAnim,
@@ -553,6 +554,7 @@ Callback g_WellPoseStepHandlers[AREA068_WELL_POSE_STEP_COUNT] = {
 };
 
 /* D_801F4004 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA068_MODE_COUNT] = {
     Well_Begin,          Well_LowerReady,  Area_DoNothing,      Well_LowerCount, Well_LowerRepeat, Area_DoNothing5,
     Area_DoNothing6,     Area_DoNothing7,  Area_DoNothing8,     Area_DoNothing9, Well_EndLowering, Well_ReadSwishInput,
@@ -832,6 +834,7 @@ AreaDefRow g_AreaDefRows[AREA068_AREADEFROWS_SIZE] = {
     {{8, 0, 0, 0}, g_AreaDefTarget0}
 };
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA068_AREAAREASCRIPTS_SIZE] = {
     Area_ClaimPartySlot1Type4, Area_ClaimPartySlot2Type4, Area_RunSubStep,
     Area_RunWideSlide,         Area_ClaimPartySlot1Type1, Area_ClaimPartySlot2Type1,
@@ -844,6 +847,7 @@ u16 g_AreaAnswerScriptMessages[AREA068_ANSWER_MESSAGE_COUNT] ALIGNED(4)   = {39,
 /* D_801F4D68 */
 u16 g_AreaCafeWellAnswerMessages[AREA068_ANSWER_MESSAGE_COUNT] ALIGNED(4) = {0xFFFF, 49};
 
+PORT(const)
 Callback g_AreaSteps[AREA068_AREASTEPS_SIZE] = {
     Area_AnswerPickMessageScript, Area_AnswerPickScript2,    Area_AnswerMasterApprentice, Area_AnswerMasterSubStep3,
     Area_AnswerMasterSubStep5,    Area_AnswerMasterFarewell, Area_AnswerFarewell};
@@ -870,12 +874,14 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F4DCC */
+PORT(const)
 Callback g_AreaCafeSlideSmallStepHandlers[AREA068_SLIDE_STEP_COUNT] = {Area_SlideStartSmall, Area_SlideStepSmall};
 
 /* D_801F4DD4 */
 s8 g_AreaCafeSlideSmallOffsets[AREA068_SLIDE_OFFSET_COUNT] = {-1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0, -1, 0, 1, 0};
 
 /* D_801F4DE4 */
+PORT(const)
 Callback g_AreaCafeSlideWideStepHandlers[AREA068_SLIDE_STEP_COUNT] = {Area_SlideStartWide, Area_SlideStepWide};
 
 /* D_801F4DEC */

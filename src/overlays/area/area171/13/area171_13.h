@@ -15,8 +15,8 @@
 /* The scratchpad cell holding this mode's work pointer. */
 
 /* The payload's per-state handler table. */
-extern Callback g_AreaPlantRoomDoorStepHandlers[AREA171_PLANT_ROOM_DOOR_STEP_HANDLERS_COUNT];
-extern u8       g_AreaPlantRoomDoorSpawns[AREA171_PLANT_ROOM_DOOR_SPAWNS_BYTES];
+extern PORT(const) Callback g_AreaPlantRoomDoorStepHandlers[AREA171_PLANT_ROOM_DOOR_STEP_HANDLERS_COUNT];
+extern u8 g_AreaPlantRoomDoorSpawns[AREA171_PLANT_ROOM_DOOR_SPAWNS_BYTES];
 
 /* The signed step scale the quad's height sample uses. */
 extern u8         g_AreaPlantRoomDoorSigns[AREA171_PLANT_ROOM_DOOR_SIGNS_BYTES];

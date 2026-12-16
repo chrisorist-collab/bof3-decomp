@@ -83,6 +83,7 @@ u8 g_AreaSetupChain0[AREA113_SETUP_CHAIN_0_BYTES] = {
 
 u8* g_AreaSetupLists[AREA113_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
+PORT(const)
 Callback g_AreaSteps[AREA113_STEPS_COUNT] = {
     (Callback)Area_AnswerGiottoFishingRank,
     Area_AnswerMasterSubStep3,

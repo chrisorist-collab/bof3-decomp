@@ -270,6 +270,7 @@ u8* g_AreaSetupLists[AREA192_SETUP_LISTS_COUNT] = {g_AreaSetupChain0,     g_Area
                                                    g_AreaSetupChain3,     g_AreaSetupChain4, NULL,
                                                    &g_AreaSetupChain4[12]};
 
+PORT(const)
 Callback g_AreaSteps[AREA192_STEPS_COUNT] = {Area_AnswerSelectMessage,
                                              Area_SceneResumeAfterMessage,
                                              Area_AnswerPickRecordPair,

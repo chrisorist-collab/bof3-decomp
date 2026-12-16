@@ -1,15 +1,18 @@
 #include "area087_13.h"
 
 /* D_801F5734 */
+PORT(const)
 Callback g_AreaRhapalaCellTypeStepHandlers[AREA087_CELL_TYPE_COUNT] = {
     Area_SceneInitActor, Area_SelectWorldMapKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
     Area_ActorZoomOut};
 /* D_801F5748 */
-Callback g_AreaModeHandlers[AREA087_MODE_COUNT]        = {Area_ActorNextStep, Area_UpdateHUD};
+PORT(const) Callback g_AreaModeHandlers[AREA087_MODE_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
 /* D_801F5750 */
-Callback g_AreaStepHandlers[AREA087_STEP_COUNT]        = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update,
-                                                          Area_SlideHUDBannerLeft};
+PORT(const)
+Callback g_AreaStepHandlers[AREA087_STEP_COUNT] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update,
+                                                   Area_SlideHUDBannerLeft};
 /* D_801F5760 */
+PORT(const)
 Callback g_AreaSubStepHandlers[AREA087_SUB_STEP_COUNT] = {Area_SetScreenBottom, Area_RaiseHUDBanner,
                                                           Area_CountHUDBannerHold, Area_StepHUDBannerDown};
 
@@ -33,5 +36,6 @@ WorldMapMarker g_AreaRhapalaHUDMarkers[AREA_HUD_MARKER_COUNT] ALIGNED(4) = {
 };
 
 /* D_801F57E0 */
+PORT(const)
 Callback g_AreaRhapalaFlockModeHandlers[AREA087_FLOCK_MODE_COUNT] = {Area_ActorSpawnFlock, Area_ActorStartFlying,
                                                                      Area_ActorFly};

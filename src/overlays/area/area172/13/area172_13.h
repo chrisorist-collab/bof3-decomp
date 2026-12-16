@@ -23,13 +23,13 @@
 /* The scratchpad cell holding this mode's work pointer. */
 
 /* The payload's first words: the per-state handler pointers. */
-extern Callback g_AreaTeepoFlashModeHandlers[AREA172_TEEPO_FLASH_MODE_HANDLERS_COUNT];
-extern Callback g_AreaTeepoRingModeHandlers[AREA172_TEEPO_RING_MODE_HANDLERS_COUNT];
-extern Callback g_AreaTeepoBurstModeHandlers[AREA172_TEEPO_BURST_MODE_HANDLERS_COUNT];
-extern Callback g_AreaTeepoFightFallStepHandlers[AREA172_TEEPO_FIGHT_FALL_STEP_HANDLERS_COUNT];
-extern Callback g_AreaTeepoSlideStepHandlers[AREA172_TEEPO_SLIDE_STEP_HANDLERS_COUNT];
-extern s8       g_AreaTeepoShakeOffsets[AREA172_TEEPO_SHAKE_OFFSETS_BYTES];
-extern Callback g_AreaTeepoPanelModeHandlers[AREA172_TEEPO_PANEL_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaTeepoFlashModeHandlers[AREA172_TEEPO_FLASH_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaTeepoRingModeHandlers[AREA172_TEEPO_RING_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaTeepoBurstModeHandlers[AREA172_TEEPO_BURST_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaTeepoFightFallStepHandlers[AREA172_TEEPO_FIGHT_FALL_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaTeepoSlideStepHandlers[AREA172_TEEPO_SLIDE_STEP_HANDLERS_COUNT];
+extern s8 g_AreaTeepoShakeOffsets[AREA172_TEEPO_SHAKE_OFFSETS_BYTES];
+extern PORT(const) Callback g_AreaTeepoPanelModeHandlers[AREA172_TEEPO_PANEL_MODE_HANDLERS_COUNT];
 
 /* The overlay's flag word. */
 

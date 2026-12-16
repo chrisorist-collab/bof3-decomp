@@ -124,7 +124,7 @@ u8 g_AreaCameraScript0[AREA014_CAMERA_SCRIPT_0_BYTES] = {13, 12, 0, 31, 0, 131, 
 
 u8* g_AreaCameraScripts[AREA014_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0};
 
-Callback g_AreaAreaScripts[AREA014_AREA_SCRIPTS_COUNT] = {Area_StartCameraPan};
+PORT(const) Callback g_AreaAreaScripts[AREA014_AREA_SCRIPTS_COUNT] = {Area_StartCameraPan};
 
 PanelPiece g_AreaDefTarget0[AREA014_DEF_TARGET_0_COUNT] = {
     {3, {{144, 80, 0}, {144, 0, 0}, {144, 80, -80}, {144, 0, -80}},            {-ONE, 19, 0},  {0xC25F, 0xC24B, 0xAE5F, 0xAE4B}},

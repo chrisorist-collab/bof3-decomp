@@ -136,6 +136,7 @@ u8* g_SteelShoreSetupLists[AREA075_SETUP_LIST_COUNT] = {
     (u8*)g_SteelShoreSetupChains,        (u8*)g_SteelShoreSetupChains + 0x18, (u8*)g_SteelShoreSetupChains + 0x28,
     (u8*)g_SteelShoreSetupChains + 0x38, (u8*)g_SteelShoreSetupChains + 0x6C, (u8*)g_SteelShoreSetupChains + 0x78};
 /* D_801F5730 */
+PORT(const)
 Callback g_SteelShoreSteps[AREA075_STEP_COUNT] ALIGNED(4) = {
     (Callback)Area_AnswerForemanStartTest, (Callback)Area_AnswerForemanReady,
     (Callback)Area_SetupPartyLeader,       (Callback)Area_StartEvent30,
@@ -143,9 +144,11 @@ Callback g_SteelShoreSteps[AREA075_STEP_COUNT] ALIGNED(4) = {
     (Callback)Area_ShowSlotEffects,        (Callback)Area_StartForemanCutscene,
     (Callback)Area_SpawnFiveActors,        (Callback)Area_RunSubStep};
 /* D_801F5758 */
-Callback g_SteelShorePartAreaScripts[AREA075_PART_SCRIPT_COUNT] ALIGNED(4)       = {(Callback)Scene_SelectPickupScript,
-                                                                                    (Callback)Scene_SpawnPartsWindows};
+PORT(const)
+Callback g_SteelShorePartAreaScripts[AREA075_PART_SCRIPT_COUNT] ALIGNED(4) = {(Callback)Scene_SelectPickupScript,
+                                                                              (Callback)Scene_SpawnPartsWindows};
 /* D_801F5760 */
+PORT(const)
 Callback g_SteelShoreContestAreaScripts[AREA075_CONTEST_SCRIPT_COUNT] ALIGNED(4) = {
     (Callback)Area_ScrollBothRopes, (Callback)Area_RunContestPhase, (Callback)Area_TrackScrollYUntilAreaChange};
 /* D_801F576C */
@@ -180,11 +183,13 @@ u8 g_SteelShoreScrapActorSpawns[AREA075_SCRAP_SPAWN_COUNT][AREA075_SCRAP_SPAWN_B
     {0x00, 0x00, 0x67, 0x81, 0x03, 0x03, 0x00, 0x00, 0x00, 0x00, 0x04, 0x03, 0x00, 0x89, 0xFF, 0xFF, 0x0A}
 };
 /* D_801F5808 */
+PORT(const)
 Callback g_AreaSubStepHandlers[AREA075_SUB_STEP_COUNT] ALIGNED(4)   = {(Callback)Area_DebrisInitRise,
                                                                        (Callback)Area_DebrisFadeAndMove};
 /* D_801F5810 */
 u8 g_SteelShoreScrapRiseSpeeds[AREA075_RISE_SPEED_COUNT] ALIGNED(4) = {0x12, 0x12, 0x12, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_801F5818 */
+PORT(const)
 Callback g_SteelShoreContestPhaseHandlers[AREA075_CONTEST_PHASE_COUNT] ALIGNED(4) = {
     (Callback)Area_PlayAreaSE0AndHold, (Callback)Area_TrackScrollYWhileBusy, (Callback)Area_DoNothing,
     (Callback)Area_DealPhase,          (Callback)Area_ContestPhasePlay,      (Callback)Area_ContestPhaseMissed,

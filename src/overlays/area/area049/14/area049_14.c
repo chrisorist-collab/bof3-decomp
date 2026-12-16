@@ -1183,6 +1183,7 @@ FlaggedTriggerBox g_AreaPlantConveyorBoxes[AREA049_CONVEYOR_BOX_COUNT] ALIGNED(4
     {28, 45, 39, 46, 7, 3},
 };
 
+PORT(const)
 Callback g_AreaSteps[AREA049_STEPS_COUNT] = {Area_AnswerPickMessageFlag59,
                                              UI_MessageAnswerSetFromAnswerMessages,
                                              Area_SetSceneFlag63,

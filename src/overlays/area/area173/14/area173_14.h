@@ -62,16 +62,16 @@ ASSERT_SIZE(AreaPart, 0x14);
 /* The projected quad's origin: x then y. */
 
 /* The payload's first words: the per-state handler pointers. */
-extern Callback g_AreaMyriaStationTileStepHandlers[AREA173_MYRIA_STATION_TILE_STEP_HANDLERS_COUNT];
-extern u8       g_AreaMyriaStationTileCycleY[AREA173_MYRIA_STATION_TILE_CYCLE_Y_BYTES];
-extern Callback g_AreaMyriaStationDoorStepHandlers[AREA173_MYRIA_STATION_DOOR_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaMyriaStationTileStepHandlers[AREA173_MYRIA_STATION_TILE_STEP_HANDLERS_COUNT];
+extern u8 g_AreaMyriaStationTileCycleY[AREA173_MYRIA_STATION_TILE_CYCLE_Y_BYTES];
+extern PORT(const) Callback g_AreaMyriaStationDoorStepHandlers[AREA173_MYRIA_STATION_DOOR_STEP_HANDLERS_COUNT];
 
 /* The part rows: the cell pair, four vertex cells and the part word, 20 bytes each. */
 extern AreaPart g_AreaMyriaStationDoorParts[AREA173_MYRIA_STATION_DOOR_PARTS_COUNT];
 
 /* Each sweep frame's first and last cell row. */
-extern RangeU8  g_AreaMyriaStationDoorPartRanges[AREA173_MYRIA_STATION_DOOR_PART_RANGES_COUNT];
-extern Callback g_AreaMyriaStationPanelStepHandlers[AREA173_MYRIA_STATION_PANEL_STEP_HANDLERS_COUNT];
+extern RangeU8 g_AreaMyriaStationDoorPartRanges[AREA173_MYRIA_STATION_DOOR_PART_RANGES_COUNT];
+extern PORT(const) Callback g_AreaMyriaStationPanelStepHandlers[AREA173_MYRIA_STATION_PANEL_STEP_HANDLERS_COUNT];
 
 /* The two boards Area_MyriaStationPanelDraw draws: the scroll factor of each mode, the
  * four corner vertex offsets of each of the three runs, and the texture word
@@ -85,8 +85,8 @@ extern Vec3S16 g_AreaMyriaStationPanelOffsets[AREA173_MYRIA_STATION_PANEL_OFFSET
                                              [AREA173_MYRIA_STATION_PANEL_OFFSETS_COLS];
 extern u32 g_AreaMyriaStationPanelTiles[AREA173_MYRIA_STATION_PANEL_TILES_ROWS][AREA173_MYRIA_STATION_PANEL_TILES_COLS]
                                        [AREA173_MYRIA_STATION_PANEL_TILES_DIM2];
-extern Callback g_AreaMyriaStationGateStepHandlers[AREA173_MYRIA_STATION_GATE_STEP_HANDLERS_COUNT];
-extern u8       g_AreaMyriaStationGateShifts[AREA173_MYRIA_STATION_GATE_SHIFTS_BYTES];
+extern PORT(const) Callback g_AreaMyriaStationGateStepHandlers[AREA173_MYRIA_STATION_GATE_STEP_HANDLERS_COUNT];
+extern u8 g_AreaMyriaStationGateShifts[AREA173_MYRIA_STATION_GATE_SHIFTS_BYTES];
 /* The cell pair a part draw stages, then the drawer's own x and z offsets, as unsigned halfwords. */
 /* D_1F800034 viewed unsigned via SPAD_SCREEN_U16 in sys/scratchpad.h. */
 

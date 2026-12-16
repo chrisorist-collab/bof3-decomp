@@ -423,7 +423,7 @@ u8* g_AreaScripts14[AREA002_SCRIPTS_14_COUNT] = {
     g_AreaScript14_10, g_AreaScript14_11, g_AreaScript14_12, g_AreaScript14_13, g_AreaScript14_14,
     g_AreaScript14_15, g_AreaScript14_16, g_AreaScript14_17, g_AreaScript14_18};
 
-Callback g_AreaSteps[AREA002_STEPS_COUNT] = {Area_AnswerMineWorker};
+PORT(const) Callback g_AreaSteps[AREA002_STEPS_COUNT] = {Area_AnswerMineWorker};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

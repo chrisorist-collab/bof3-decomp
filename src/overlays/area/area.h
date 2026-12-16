@@ -476,7 +476,7 @@ void Area_DrawSpawnSlot(AreaSpawnSlot* slot);
 #define AREA_WORLD_STEP_HANDLER_COUNT 4
 #define AREA_FLOCK_MODE_COUNT         3
 
-extern Callback g_AreaFlockModeHandlers[AREA_FLOCK_MODE_COUNT];
+extern PORT(const) Callback g_AreaFlockModeHandlers[AREA_FLOCK_MODE_COUNT];
 
 void Area_EncounterRollThreshold(u32 keep_armed);
 s8   Area_FindOverlappingActor(void);

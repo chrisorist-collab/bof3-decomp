@@ -214,6 +214,7 @@ AreaDefRow g_AreaDefRows[AREA134_DEF_ROW_COUNT] = {
 };
 
 /* D_801F6334 */
+PORT(const)
 Callback g_AreaBlackShipAmmoniteAreaScripts[AREA134_AREA_SCRIPT_COUNT] ALIGNED(4) = {
     (Callback)Area_SpawnType4AtLeader,
     (Callback)Area_AddCameraOffsetX2,

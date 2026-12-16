@@ -36,7 +36,7 @@ static void Fishing_ShopDrawQuantityWindow(u16 x, u16 y);
 #define FISHING_SHOP_ITEM_ICON_COUNT    16
 
 /* D_800F71F0 */
-static Callback s_ShopStepHandlers[FISHING_SHOP_STEP_HANDLER_COUNT] = {
+static PORT(const) Callback s_ShopStepHandlers[FISHING_SHOP_STEP_HANDLER_COUNT] = {
     Fishing_ShopOpen,      Fishing_ShopChooseTrade,     Fishing_ShopConfirmAll,     Fishing_ShopInit,
     Fishing_ShopWaitOpen,  Fishing_ShopChooseItem,      Fishing_ShopChooseQuantity, Fishing_ShopConfirm,
     Fishing_ShopTooGreedy, Fishing_ShopConfirmAllInput, Fishing_ShopExit,

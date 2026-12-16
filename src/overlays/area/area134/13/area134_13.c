@@ -934,6 +934,7 @@ u8 g_AreaBlackShipAmmoniteChaserRolls[AREA134_CHASER_ROLL_COUNT] = {
     0x1E, 0x1E, 0x3C, 0x3C, 0x3C, 0x3C, 0x1E, 0x1E, 0x1E, 0x3C, 0x3C, 0x3C, 0x28, 0x28, 0x28, 0x28};
 
 /* D_801F5744 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA134_MODE_HANDLER_COUNT] = {Area_BlackShipAmmoniteEnterMode1,
                                                            Area_Row0StepSceneModes,
                                                            Area_Row0AdvanceMode3,
@@ -959,6 +960,7 @@ Callback g_AreaModeHandlers[AREA134_MODE_HANDLER_COUNT] = {Area_BlackShipAmmonit
                                                            Area_ChaserResolveEscape,
                                                            Area_Row0CaughtLeader};
 /* D_801F57A4 */
+PORT(const)
 Callback g_AreaBlackShipAmmoniteRow1ModeHandlers[AREA134_ROW1_MODE_HANDLER_COUNT] = {
     Area_BlackShipAmmoniteRow1EnterMode1,
     Area_Row1StepSceneModes,
@@ -985,6 +987,7 @@ Callback g_AreaBlackShipAmmoniteRow1ModeHandlers[AREA134_ROW1_MODE_HANDLER_COUNT
     Area_Row1ClearActor2,
     Area_Row1CaughtLeader};
 /* D_801F5804 */
+PORT(const)
 Callback g_AreaBlackShipAmmoniteChaserModeHandlers[AREA134_CHASER_MODE_HANDLER_COUNT] = {
     Area_WaitPressRight, Area_ChaserRollWatch, Area_ChaserWatchInput, Area_ChaserPauseWait, Area_ChaserClearActor};
 
@@ -992,11 +995,14 @@ Callback g_AreaBlackShipAmmoniteChaserModeHandlers[AREA134_CHASER_MODE_HANDLER_C
 s32 g_AreaBlackShipAmmoniteQuadEmitterCount = 0;
 
 /* D_801F581C */
+PORT(const)
 Callback g_AreaBlackShipAmmoniteQuadEmitterModeHandlers[AREA134_QUAD_EMITTER_MODE_COUNT] = {
     Area_QuadEmitterInit, Area_QuadEmitterRun, Area_QuadEmitterEnd};
 /* D_801F5828 */
+PORT(const)
 Callback g_AreaBlackShipAmmoniteRingModeHandlers[AREA134_RING_MODE_HANDLER_COUNT] = {
     Area_ZubloRingStart, Area_ZubloRingGrow, Area_ZubloRingFade, Area_ZubloRingClearActor};
 /* D_801F5838 */
+PORT(const)
 Callback g_AreaBlackShipAmmoniteSpinModeHandlers[AREA134_SPIN_MODE_HANDLER_COUNT] = {
     Area_BlackShipAmmoniteSeedVelocity, Area_TurnSpinEffect, Area_AmmoniteClearActor, Area_AmmoniteClearActor2};

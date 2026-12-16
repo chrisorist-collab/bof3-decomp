@@ -36,6 +36,6 @@ void Area_FlipStoredActorFacingX(void);
 void Area_UpdateCameraHeight(void);
 
 #define AREA096_STEP_HANDLER_COUNT 4
-extern Callback g_AreaStepHandlers[AREA096_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA096_STEP_HANDLER_COUNT];
 
 #endif

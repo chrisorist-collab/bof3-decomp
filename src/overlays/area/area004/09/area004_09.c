@@ -371,7 +371,7 @@ u8* g_AreaScripts14[AREA004_SCRIPTS_14_COUNT] = {g_AreaScript14_0, g_AreaScript1
                                                  g_AreaScript14_3, g_AreaScript14_4, g_AreaScript14_5,
                                                  g_AreaScript14_6, g_AreaScript14_7};
 
-Callback g_AreaSteps[AREA004_STEPS_COUNT] = {Area_AnswerMineIntro};
+PORT(const) Callback g_AreaSteps[AREA004_STEPS_COUNT] = {Area_AnswerMineIntro};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

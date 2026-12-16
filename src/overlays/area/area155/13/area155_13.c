@@ -76,7 +76,7 @@ u8 g_AreaSetupChain0[AREA155_SETUP_CHAIN_0_BYTES] = {249, 13, 241, 2, 1, 208, 0,
 
 u8* g_AreaSetupLists[AREA155_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
-Callback g_AreaSteps[AREA155_STEPS_COUNT] = {Area_AnswerKombinatRobotGift};
+PORT(const) Callback g_AreaSteps[AREA155_STEPS_COUNT] = {Area_AnswerKombinatRobotGift};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

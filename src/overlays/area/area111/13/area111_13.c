@@ -626,4 +626,5 @@ MATCH void Area_RelayPlatformInit(void) {
 }
 
 /* D_801F4890 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA111_MODE_HANDLER_COUNT] = {Area_RingGrowStart, Area_RingGrowRun, Area_ClearActor};

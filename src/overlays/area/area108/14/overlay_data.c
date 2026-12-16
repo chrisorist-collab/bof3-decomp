@@ -10,6 +10,7 @@
 #define AREA108_ZOMBIE_DRAGON_STEPS_COUNT                19
 
 /* D_801F5718 */
+PORT(const)
 Callback g_AreaStepHandlers[AREA108_STEP_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Area_AdvanceActorStepOp, (Callback)Area_ExpandQuadRun, (Callback)Area_ExpandQuadAdvance,
     (Callback)Area_ExpandQuadEnd};
@@ -209,6 +210,7 @@ static u8 s_AreaRoutePoints[AREA108_ROUTE_POINT_BYTES] = {
     0xFF, 0xFF, 0xFF, 0x40, 0x00, 0xD0, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00,
     0x60, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA0, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 /* D_801F62DC */
+PORT(const)
 Callback g_AreaZombieDragonSteps[AREA108_ZOMBIE_DRAGON_STEPS_COUNT] ALIGNED(4) = {
     (Callback)Area_ChoiceSetStoryFlag,
     (Callback)UI_MessageClearRequest,

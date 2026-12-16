@@ -142,12 +142,14 @@ u8* g_AreaScripts14[AREA116_SCRIPTS_14_COUNT] = {g_AreaScript14_0, g_AreaScript1
                                                  g_AreaScript14_3, g_AreaScript14_4, g_AreaScript14_5,
                                                  g_AreaScript14_6, g_AreaScript14_7};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA116_AREA_SCRIPTS_COUNT] = {Area_EnterWyndiaTeleporter, Area_ActorRunAreaStep};
 
 u8 g_AreaSetupChain0[AREA116_SETUP_CHAIN_0_BYTES] = {208, 0, 255, 255, 208, 8, 128, 26, 255, 0, 0, 0};
 
 u8* g_AreaSetupLists[AREA116_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
+PORT(const)
 Callback g_AreaSteps[AREA116_STEPS_COUNT] = {Area_AnswerEmitaiFee, Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
                                              Area_AnswerDeclineLater, Area_AnswerDeclineLaterAlt};
 
@@ -173,4 +175,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F34E8 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA116_MODE_HANDLERS_COUNT] = {Area_ActorSnapToGround, Area_DrawActorLightPillar};

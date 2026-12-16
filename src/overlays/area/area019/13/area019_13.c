@@ -166,6 +166,7 @@ u8 g_AreaCameraScript5[AREA019_CAMERA_SCRIPT_5_BYTES] = {161, 1, 244, 0, 16, 40,
 u8* g_AreaCameraScripts[AREA019_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2,
                                                          g_AreaCameraScript3, g_AreaCameraScript4, g_AreaCameraScript5};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA019_AREA_SCRIPTS_COUNT] = {Area_PushCameraOut,    Area_PullCameraIn, Area_PanRoadForward,
                                                           Area_PanRoadBack,      Area_PanRoadLeft,  Area_PanRoadRight,
                                                           Area_UnblockYraalRoad, Area_StopSequence};

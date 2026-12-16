@@ -67,7 +67,7 @@ u8 g_AreaSetupStream[AREA016_SETUP_STREAM_BYTES] = {
 
 u8* g_AreaScripts[AREA016_SCRIPTS_COUNT] = {(u8*)g_AreaScripts};
 
-Callback g_AreaSteps[AREA016_STEPS_COUNT] = {UI_MessageClearOnCancel};
+PORT(const) Callback g_AreaSteps[AREA016_STEPS_COUNT] = {UI_MessageClearOnCancel};
 
 /* D_801F4F80 */
 AreaLoad g_AreaLoad = {
@@ -118,12 +118,14 @@ u8 g_AreaManilloName[AREA016_MANILLO_NAME_BYTES] = "Manillo";
 
 /* Step handlers. */
 /* D_801F5100 */
+PORT(const)
 Callback g_AreaCellCodeStepHandlers[AREA016_CELL_CODE_STEP_HANDLERS_COUNT] = {
     Area_InitSceneSpriteActor, Area_SelectWorldMapKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
     Area_ActorZoomOut,
 };
 
 /* D_801F5114 */
+PORT(const)
 Callback g_AreaScreenModeHandlers[AREA016_SCREEN_MODE_HANDLERS_COUNT] = {
     Area_ActorNextStep,
     Area_RunStepAndSubStep,
@@ -133,6 +135,7 @@ Callback g_AreaScreenModeHandlers[AREA016_SCREEN_MODE_HANDLERS_COUNT] = {
 #include "overlays/area/shared/g_AreaStepHandlers.inc.c"
 
 /* D_801F512C */
+PORT(const)
 Callback g_AreaSubStepHandlers[AREA016_SUB_STEP_HANDLERS_COUNT] = {
     Area_SetScreenBottom,
     Area_RaiseHUDBanner,
@@ -183,6 +186,7 @@ FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] = {
 };
 
 /* D_801F51D0 */
+PORT(const)
 Callback g_AreaMode2ModeHandlers[AREA016_MODE_2_MODE_HANDLERS_COUNT] = {
     Area_InitMapMarker,
     Area_StepStreamSetDrawMode,

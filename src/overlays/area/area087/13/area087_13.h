@@ -28,16 +28,16 @@ extern WorldMapPoint       g_AreaMapPoints[AREA087_MAP_POINT_COUNT];
 extern u16                 g_AreaRhapalaWorldMapSpots[AREA087_SPOT_ROW_COUNT][AREA087_SPOT_COL_COUNT];
 extern FishingLocationRow4 g_AreaRhapalaFishingLocations[AREA087_FISHING_SPOT_COUNT];
 extern u8                  g_AreaRhapalaManilloName[AREA087_MANILLO_NAME_BYTES];
-extern Callback            g_AreaRhapalaCellTypeStepHandlers[AREA087_CELL_TYPE_COUNT];
+extern PORT(const) Callback g_AreaRhapalaCellTypeStepHandlers[AREA087_CELL_TYPE_COUNT];
 /* D_801F5748 */
-extern Callback            g_AreaModeHandlers[AREA087_MODE_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA087_MODE_COUNT];
 /* D_801F5760 */
-extern Callback            g_AreaSubStepHandlers[AREA087_SUB_STEP_COUNT];
-extern u8                  g_AreaRhapalaHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
+extern PORT(const) Callback g_AreaSubStepHandlers[AREA087_SUB_STEP_COUNT];
+extern u8 g_AreaRhapalaHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
 #define AREA_HUD_SPRITE_CELLS g_AreaRhapalaHUDSpriteCells
 extern WorldMapMarker g_AreaRhapalaHUDMarkers[AREA_HUD_MARKER_COUNT];
 #define AREA_HUD_MASK_TABLE g_AreaRhapalaHUDMarkers
-extern Callback g_AreaRhapalaFlockModeHandlers[AREA087_FLOCK_MODE_COUNT];
+extern PORT(const) Callback g_AreaRhapalaFlockModeHandlers[AREA087_FLOCK_MODE_COUNT];
 
 /* func_801F35EC */
 void Area_Update(void);
@@ -71,8 +71,8 @@ void Area_StepStreamSetDrawMode(void);
 extern void* g_AreaRhapalaScripts[AREA087_RHAPALA_SCRIPTS_COUNT];
 
 /* D_801F5804 */
-extern Callback g_AreaRhapalaCellActorModeHandlers[AREA087_CELL_ACTOR_COUNT];
+extern PORT(const) Callback g_AreaRhapalaCellActorModeHandlers[AREA087_CELL_ACTOR_COUNT];
 
-extern Callback g_AreaStepHandlers[AREA087_STEP_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA087_STEP_COUNT];
 
 #endif

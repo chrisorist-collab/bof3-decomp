@@ -550,6 +550,7 @@ u8 g_AreaRoutePoints[AREA001_ROUTE_POINTS_BYTES] = {0, 0, 176, 255, 208, 255, 0,
                                                     0, 0, 96,  1,   160, 254, 8, 0, 0,   0, 0,  0,
                                                     0, 0, 0,   0,   192, 255, 0, 0, 112, 0, 64, 255};
 
+PORT(const)
 Callback g_AreaSteps[AREA001_STEPS_COUNT] = {UI_MessageClear, UI_MessageClearRequest, Area_SetScriptActorSlot,
                                              Area_SpawnMineSpark};
 

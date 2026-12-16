@@ -14,6 +14,7 @@
 #define AREA160_SCRIPTS_14_COUNT                  3
 
 /* D_801F3418 */
+PORT(const)
 Callback g_AreaSample3DoorStepHandlers[AREA160_SAMPLE_3_DOOR_STEP_HANDLERS_COUNT] = {
     Area_SampleDoorStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX, Area_ActorAdvanceWhenPartyAway,
     Area_SlideScreenDown};

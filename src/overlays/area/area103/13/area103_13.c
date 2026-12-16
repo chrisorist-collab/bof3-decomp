@@ -966,6 +966,7 @@ MATCH static void Area_ZubloStartEvent2CSelection8(void) {
 }
 
 /* D_801F5934 */
+PORT(const)
 Callback g_AreaZubloSpiralModeHandlers[AREA103_SPIRAL_MODE_HANDLERS_COUNT] = {
     Area_ZubloSpiralStart, Area_ZubloSpiralRise, Area_ZubloSpiralFade, Area_ClearActor};
 
@@ -973,10 +974,12 @@ Callback g_AreaZubloSpiralModeHandlers[AREA103_SPIRAL_MODE_HANDLERS_COUNT] = {
 u8 g_AreaZubloRingSoundBankFlags[AREA103_RING_SOUND_BANK_FLAGS_COUNT] = {0, 0, 0, 0};
 
 /* D_801F5948 */
+PORT(const)
 Callback g_AreaZubloRingModeHandlers[AREA103_RING_MODE_HANDLERS_COUNT] = {Area_ZubloRingStart, Area_ZubloRingGrow,
                                                                           Area_ZubloRingFade};
 
 /* D_801F5954 */
+PORT(const)
 Callback g_AreaZubloSceneStepHandlers[AREA103_SCENE_STEP_HANDLERS_COUNT] = {
     Area_ZubloSceneStart,         Area_ZubloSceneWaitCue,   Area_ZubloSceneRaise, Area_ZubloSceneMoveSouth,
     Area_ZubloSceneMoveSouthWest, Area_ZubloSceneMoveWest,  Area_ZubloSceneCount, Area_ZubloSceneWaitBattle,
@@ -1017,6 +1020,7 @@ Vec2U8 g_AreaZubloSceneFrameOrigins[AREA103_SCENE_FRAME_COUNT] = {
 };
 
 /* D_801F5A28 */
+PORT(const)
 Callback g_AreaStepHandlers[AREA103_STEP_HANDLERS_COUNT] = {Area_ColumnGrow, Area_ColumnHold, Area_ColumnShrink,
                                                             Area_ColumnWaitEnd};
 
@@ -1089,6 +1093,7 @@ u8 g_AreaSetupChain0[AREA103_SETUP_CHAIN0_COUNT] = {241, 11, 7,   241, 11,  0,  
 
 u8* g_AreaSetupLists[AREA103_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA103_AREA_SCRIPTS_COUNT] = {Area_StartTaggedMemberMessage, Area_SkipScriptUnlessRyuYoung,
                                                           Area_CountYoungRyuLeader,      Area_ZubloShakeCameraHeight,
                                                           Area_ActorSetGroundHeight,     Area_SpawnType4DAtActor};

@@ -40,12 +40,12 @@ FAKE_ALIAS_DECL(s32 D_80144ED8);
 /* D_801F2C94 */
 extern const u8 g_AreaContestDistanceFormat[AREA075_DISTANCE_FORMAT_SIZE];
 /* D_801F4FD4 */
-extern Callback g_AreaModeHandlers[AREA075_MODE_HANDLER_COUNT];
-extern u8       g_SteelShoreScrapActorSpawns[AREA075_SCRAP_SPAWN_COUNT][AREA075_SCRAP_SPAWN_BYTES];
+extern PORT(const) Callback g_AreaModeHandlers[AREA075_MODE_HANDLER_COUNT];
+extern u8 g_SteelShoreScrapActorSpawns[AREA075_SCRAP_SPAWN_COUNT][AREA075_SCRAP_SPAWN_BYTES];
 /* D_801F5808 */
-extern Callback g_AreaSubStepHandlers[AREA075_SUB_STEP_COUNT];
-extern u8       g_SteelShoreScrapRiseSpeeds[AREA075_RISE_SPEED_COUNT];
-extern Callback g_SteelShoreContestPhaseHandlers[AREA075_CONTEST_PHASE_COUNT];
+extern PORT(const) Callback g_AreaSubStepHandlers[AREA075_SUB_STEP_COUNT];
+extern u8 g_SteelShoreScrapRiseSpeeds[AREA075_RISE_SPEED_COUNT];
+extern PORT(const) Callback g_SteelShoreContestPhaseHandlers[AREA075_CONTEST_PHASE_COUNT];
 
 /* A pose sequence: step and duration pairs, and how many the sequence holds. */
 typedef struct Area075PoseSequence {

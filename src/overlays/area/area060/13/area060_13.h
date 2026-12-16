@@ -13,8 +13,8 @@
 /* D_80142F94: g_AreaCellPacketLists row 15 tail. */
 #define AREA_RESERVE_PACKET_ROW                     15
 
-extern Callback g_AreaBridgeBackdropStepHandlers[AREA060_BRIDGE_BACKDROP_STEP_HANDLERS_COUNT];
-extern u16      g_AreaBridgeBackdropStopsX[AREA060_BRIDGE_BACKDROP_STOPS_X_COUNT];
-extern u8       g_AreaBridgeBackdropStopsY[AREA060_BRIDGE_BACKDROP_STOPS_Y_BYTES];
+extern PORT(const) Callback g_AreaBridgeBackdropStepHandlers[AREA060_BRIDGE_BACKDROP_STEP_HANDLERS_COUNT];
+extern u16 g_AreaBridgeBackdropStopsX[AREA060_BRIDGE_BACKDROP_STOPS_X_COUNT];
+extern u8  g_AreaBridgeBackdropStopsY[AREA060_BRIDGE_BACKDROP_STOPS_Y_BYTES];
 
 #endif

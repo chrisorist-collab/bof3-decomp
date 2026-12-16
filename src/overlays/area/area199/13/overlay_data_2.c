@@ -251,9 +251,9 @@ AreaDefRow g_AreaDefRows[AREA199_DEF_ROW_COUNT] = {
 };
 
 /* D_801F5488 */
-Callback g_AreaEndSaveStepHandlers[AREA199_STEP_COUNT] ALIGNED(4) = {(Callback)Area_AnswerPickStep};
+PORT(const) Callback g_AreaEndSaveStepHandlers[AREA199_STEP_COUNT] ALIGNED(4) = {(Callback)Area_AnswerPickStep};
 /* D_801F548C */
-AreaLoad g_AreaLoad                                               = {
+AreaLoad g_AreaLoad                                                           = {
     s_AreaEndSaveSetupStream,
     NULL,
     g_AreaDefRows,

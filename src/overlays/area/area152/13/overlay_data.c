@@ -32,7 +32,7 @@ u8    g_AreaDragnierWorldMapScripts14Stream[AREA152_SCRIPTS14_BYTES] ALIGNED(4) 
 u8* g_AreaDragnierWorldMapScripts14[AREA152_SCRIPTS14_COUNT] ALIGNED(4) = {
     g_AreaDragnierWorldMapScripts14Stream, g_AreaDragnierWorldMapScripts14Stream + 0x4,
     g_AreaDragnierWorldMapScripts14Stream + 0x10};
-Callback g_AreaSteps[AREA152_STEP_COUNT] = {UI_MessageClearOnCancel};
+PORT(const) Callback g_AreaSteps[AREA152_STEP_COUNT] = {UI_MessageClearOnCancel};
 
 /* D_801F4CB4 */
 AreaLoad g_AreaLoad = {
@@ -64,20 +64,24 @@ WorldMapMessageRow g_AreaDragnierWorldMapMessages[WORLD_MAP_MESSAGE_ROWS] ALIGNE
     {{147, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3}}};
 
 /* D_801F4D58 */
+PORT(const)
 Callback g_AreaDragnierWorldMapCellTypeStepHandlers[AREA152_CELL_TYPE_STEP_COUNT] ALIGNED(4) = {
     (Callback)Area_WorldMapStartScene, (Callback)Area_WorldMapSelectKeyScript, (Callback)Area_WidenActor,
     (Callback)Area_RequestRestartOnEntryChange, (Callback)Area_ActorZoomOut};
 
 /* D_801F4D6C */
+PORT(const)
 Callback g_AreaDragnierWorldMapModeHandlers[AREA152_MODE_HANDLER_COUNT] ALIGNED(4) = {(Callback)Area_ActorNextStep,
                                                                                       (Callback)Area_UpdateHUD};
 
 /* D_801F4D74 */
+PORT(const)
 Callback g_AreaDragnierWorldMapStepHandlers[AREA152_STEP_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Area_SlideScreenLeft, (Callback)Area_SlideScreenX, (Callback)Area_Update,
     (Callback)Area_SlideHUDBannerLeft};
 
 /* D_801F4D84 */
+PORT(const)
 Callback g_AreaDragnierWorldMapSubStepHandlers[AREA152_SUB_STEP_COUNT] ALIGNED(4) = {
     (Callback)Area_SetScreenBottom, (Callback)Area_RaiseHUDBanner, (Callback)Area_CountHUDBannerHold,
     (Callback)Area_StepHUDBannerDown};
@@ -102,6 +106,7 @@ WorldMapMarker g_AreaDragnierWorldMapHUDMarkers[AREA_HUD_MARKER_COUNT] ALIGNED(4
 };
 
 /* D_801F4E04 */
+PORT(const)
 Callback g_AreaDragnierWorldMapFlockModeHandlers[AREA152_FLOCK_MODE_COUNT] ALIGNED(4) = {
     (Callback)Area_ActorSpawnFlock, (Callback)Area_ActorStartFlying, (Callback)Area_ActorFly};
 /* D_801F4E10 */
@@ -119,5 +124,6 @@ FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] ALIGNED(4) = {
     {0x01, 0x01}
 };
 /* D_801F4E28 */
+PORT(const)
 Callback g_AreaDragnierWorldMapCellActorModeHandlers[AREA152_CELL_ACTOR_MODE_COUNT] ALIGNED(4) = {
     (Callback)Area_WorldMapStartCellActor, (Callback)Area_StepStreamSetDrawMode};

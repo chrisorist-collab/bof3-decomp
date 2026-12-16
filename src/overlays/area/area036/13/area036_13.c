@@ -80,6 +80,7 @@ u8* g_AreaScripts14[AREA036_SCRIPTS_14_COUNT] = {g_AreaScript14_0, g_AreaScript1
                                                  g_AreaScript14_3, g_AreaScript14_4, g_AreaScript14_5,
                                                  g_AreaScript14_6, g_AreaScript14_7};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA036_AREA_SCRIPTS_COUNT] = {Area_EnterWyndiaTeleporter, Area_ActorRunAreaStep};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
@@ -104,4 +105,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F3304 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA036_MODE_HANDLERS_COUNT] = {Area_ActorSnapToGround, Area_DrawLinkedLightPillar};

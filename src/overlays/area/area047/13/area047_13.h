@@ -9,7 +9,7 @@
 #define AREA047_MODE_HANDLERS_COUNT 4
 
 /* D_801F39C8 */
-extern Callback g_AreaModeHandlers[AREA047_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA047_MODE_HANDLERS_COUNT];
 
 /* The work window's sixteen ring effects, as the byte walks read them. */
 #define AREA_RING_COUNT       16

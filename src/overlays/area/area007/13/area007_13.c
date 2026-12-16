@@ -221,6 +221,7 @@ u8 g_AreaCameraScript3[AREA007_CAMERA_SCRIPT_3_BYTES] = {13, 12, 0, 20, 0, 131, 
 u8* g_AreaCameraScripts[AREA007_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2,
                                                          g_AreaCameraScript3};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA007_AREA_SCRIPTS_COUNT] = {
     Area_PanSouthSlow, Area_PanNorthSlow,       Area_PanSouthFast,       Area_PanNorthFast,      Area_LockVillageExits,
     Area_StopSequence, Area_SubCameraOffsetY10, Area_AddCameraOffsetY10, Area_ResetCameraOffsetY};

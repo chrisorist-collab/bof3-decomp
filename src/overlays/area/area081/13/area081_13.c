@@ -379,12 +379,13 @@ u8* g_AreaScripts14[AREA081_SCRIPTS_14_COUNT] = {
     g_AreaScript14_42, g_AreaScript14_43, g_AreaScript14_44, g_AreaScript14_45, g_AreaScript14_46, g_AreaScript14_47,
     g_AreaScript14_48, g_AreaScript14_49, g_AreaScript14_50, g_AreaScript14_51};
 
-Callback g_AreaSteps[AREA081_STEPS_COUNT] = {Area_AnswerPickScript, Area_AnswerPickMessageScript};
+PORT(const) Callback g_AreaSteps[AREA081_STEPS_COUNT] = {Area_AnswerPickScript, Area_AnswerPickMessageScript};
 
 u8 g_AreaSetupChain0[AREA081_SETUP_CHAIN_0_BYTES] = {208, 0, 0, 31, 208, 8, 128, 6, 255, 0, 0, 0};
 
 u8* g_AreaSetupLists[AREA081_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA081_AREA_SCRIPTS_COUNT] = {Area_SpawnEffectAtActor, Area_ContestSubCameraOffsetY15,
                                                           Area_ContestAddCameraOffsetY15, Area_ResetCameraOffsetY};
 

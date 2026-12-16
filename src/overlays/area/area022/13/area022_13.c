@@ -393,6 +393,7 @@ u8 g_AreaCameraScript1[AREA022_CAMERA_SCRIPT_1_BYTES] = {13, 67, 0, 11, 0, 131, 
 
 u8* g_AreaCameraScripts[AREA022_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0, g_AreaCameraScript1};
 
+PORT(const)
 Callback g_AreaSteps[AREA022_STEPS_COUNT] = {Area_AnswerSelectValue, Area_AnswerValueAlt, Area_AnswerPickValue};
 
 u8 g_AreaSetupChain0[AREA022_SETUP_CHAIN_0_BYTES] = {208, 0, 0, 21, 208, 8, 128, 1, 255, 0, 0, 0};
@@ -401,7 +402,7 @@ u8 g_AreaSetupChain1[AREA022_SETUP_CHAIN_1_BYTES] = {208, 0, 0, 20, 208, 8, 128,
 
 u8* g_AreaSetupLists[AREA022_SETUP_LISTS_COUNT] = {g_AreaSetupChain0, g_AreaSetupChain1};
 
-Callback g_AreaAreaScripts[AREA022_AREA_SCRIPTS_COUNT] = {Area_ClearCellCodes};
+PORT(const) Callback g_AreaAreaScripts[AREA022_AREA_SCRIPTS_COUNT] = {Area_ClearCellCodes};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

@@ -307,6 +307,7 @@ u8* g_AreaScripts14[AREA038_SCRIPTS_14_COUNT] = {g_AreaScript14_0, g_AreaScript1
                                                  g_AreaScript14_4, g_AreaScript14_5, g_AreaScript14_6, g_AreaScript14_7,
                                                  g_AreaScript14_8, g_AreaScript14_9};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA038_AREA_SCRIPTS_COUNT] = {Area_ClearCellColumn, Area_BlockCellColumn,
                                                           Area_SeedYoungRyuSlot1, Area_SeedYoungRyuSlot2};
 

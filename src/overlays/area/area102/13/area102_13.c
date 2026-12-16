@@ -296,6 +296,7 @@ loop:
 }
 
 /* D_801F3930 */
+PORT(const)
 Callback g_AreaStepHandlers[AREA102_STEP_HANDLER_COUNT] = {Area_PillarStart, Area_TickTaskTimer, Area_PillarRise,
                                                            Area_PillarHold, Area_PillarSink};
 
@@ -303,6 +304,7 @@ Callback g_AreaStepHandlers[AREA102_STEP_HANDLER_COUNT] = {Area_PillarStart, Are
 u8 g_AreaMountZubloPillarDelays[AREA102_MOUNT_ZUBLO_PILLAR_DELAYS_BYTES] = {0x55, 0x2D, 0x3C, 0x1E};
 
 /* D_801F3948 */
+PORT(const)
 Callback g_AreaMountZubloLeaningPillarStepHandlers[AREA102_MOUNT_ZUBLO_LEANING_PILLAR_STEP_HANDLERS_COUNT] = {
     Area_LeaningPillarStart, Area_LeaningPillarWait, Area_DrawTimedStep, Area_LeaningPillarHurt,
     Area_LeaningPillarSink};

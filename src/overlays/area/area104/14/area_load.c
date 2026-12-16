@@ -48,18 +48,21 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        Area_TidalCavesInit};
 
 /* D_801F6A64 */
+PORT(const)
 Callback g_AreaTidalCavesScreenModeHandlers[AREA104_TIDAL_CAVES_SCREEN_MODE_HANDLERS_COUNT] = {
     Area_SceneInitActor, Area_SelectWorldMapKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
     Area_ActorZoomOut};
 
 /* D_801F6A78 */
-Callback g_AreaModeHandlers[AREA104_MODE_HANDLERS_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
+PORT(const) Callback g_AreaModeHandlers[AREA104_MODE_HANDLERS_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
 
 /* D_801F6A80 */
+PORT(const)
 Callback g_AreaStepHandlers[AREA_WORLD_STEP_HANDLER_COUNT] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update,
                                                               Area_SlideHUDBannerLeft};
 
 /* D_801F6A90 */
+PORT(const)
 Callback g_AreaSubStepHandlers[AREA104_SUB_STEP_HANDLERS_COUNT] = {Area_SetScreenBottom, Area_RaiseHUDBanner,
                                                                    Area_CountHUDBannerHold, Area_StepHUDBannerDown};
 
@@ -81,10 +84,12 @@ WorldMapMarker g_AreaTidalCavesHUDMarkers[AREA104_TIDAL_CAVES_HUD_MARKERS_COUNT]
 };
 
 /* D_801F6B10 */
+PORT(const)
 Callback g_AreaTidalCavesWalkStepHandlers[AREA104_TIDAL_CAVES_WALK_STEP_HANDLERS_COUNT] = {
     (Callback)Area_TidalCavesWalkLeaderByPad, Area_TidalCavesStepLeaderMove};
 
 /* D_801F6B18 */
+PORT(const)
 Callback g_AreaTidalCavesTorchModeHandlers[AREA104_TIDAL_CAVES_TORCH_MODE_HANDLERS_COUNT] = {
     Area_SpawnSpinEffect, Area_EndTurn, Area_UpdateTurn, Area_WaitAndDrawRisingQuad, Area_DrawRisingGroundQuad};
 

@@ -13,6 +13,7 @@
 #define AREA165_SCRIPTS14_COUNT    3
 
 /* D_801F3594 */
+PORT(const)
 Callback g_AreaSample9DoorStepHandlers[AREA165_DOOR_STEP_COUNT] = {Area_SampleDoorStart, Area_ActorAdvanceWhenPartyNear,
                                                                    Area_SlideScreenX, Area_ActorAdvanceWhenPartyAway,
                                                                    Area_SlideScreenDown};
@@ -21,6 +22,7 @@ Callback g_AreaSample9DoorStepHandlers[AREA165_DOOR_STEP_COUNT] = {Area_SampleDo
 u8 g_AreaSample9DoorCells[AREA165_DOOR_CELLS_BYTES] = {30, 2, 38, 2, 1, 255, 0, 0};
 
 /* D_801F35B0 */
+PORT(const)
 Callback g_AreaSample9GateStepHandlers[AREA165_GATE_STEP_COUNT] = {Area_SampleGateStart, Area_ActorAdvanceTimer,
                                                                    Area_SampleGateClose, Area_Update};
 

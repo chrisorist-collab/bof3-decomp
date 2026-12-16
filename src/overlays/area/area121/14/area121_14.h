@@ -42,16 +42,16 @@
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey   g_AreaSteelBeachMapEntryKeys[AREA121_ENTRY_KEY_COUNT];
 extern WorldMapPoint g_AreaSteelBeachMapCellActors[AREA121_CELL_ACTOR_COUNT];
-extern Callback      g_AreaSteelBeachMapCameraStepHandlers[AREA121_CAMERA_STEP_COUNT];
+extern PORT(const) Callback g_AreaSteelBeachMapCameraStepHandlers[AREA121_CAMERA_STEP_COUNT];
 /* The area ids the message step looks the current area up in. */
-extern u16           g_AreaSteelBeachMapRequestAreas[AREA121_REQUEST_AREA_COUNT];
-extern Callback      g_AreaSteelBeachMapCellTypeStepHandlers[AREA121_CELL_TYPE_STEP_COUNT];
+extern u16 g_AreaSteelBeachMapRequestAreas[AREA121_REQUEST_AREA_COUNT];
+extern PORT(const) Callback g_AreaSteelBeachMapCellTypeStepHandlers[AREA121_CELL_TYPE_STEP_COUNT];
 /* D_801F67D8 */
-extern Callback      g_AreaModeHandlers[AREA121_MODE_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA121_MODE_COUNT];
 /* D_801F67E0 */
-extern Callback      g_AreaStepHandlers[AREA121_STEP_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA121_STEP_COUNT];
 /* D_801F67F0 */
-extern Callback      g_AreaSubStepHandlers[AREA121_SUB_STEP_COUNT];
+extern PORT(const) Callback g_AreaSubStepHandlers[AREA121_SUB_STEP_COUNT];
 extern u8
     g_AreaSteelBeachMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES]; /* one four-byte sprite cell per id: w, h, u0, v0 */
 #define AREA_HUD_SPRITE_CELLS g_AreaSteelBeachMapHUDSpriteCells
@@ -60,10 +60,10 @@ extern WorldMapMarker g_AreaSteelBeachMapHUDMarkers[AREA_HUD_MARKER_COUNT];
 
 /* The two 2-byte cells of the torch gauge bar texture. */
 extern TorchGaugeCells g_AreaTorchGaugeCells;
-extern Callback        g_AreaSteelBeachMapFlockModeHandlers[AREA121_FLOCK_MODE_COUNT];
-extern Callback        g_AreaSteelBeachMapCellActorModeHandlers[AREA121_CELL_ACTOR_MODE_COUNT];
+extern PORT(const) Callback g_AreaSteelBeachMapFlockModeHandlers[AREA121_FLOCK_MODE_COUNT];
+extern PORT(const) Callback g_AreaSteelBeachMapCellActorModeHandlers[AREA121_CELL_ACTOR_MODE_COUNT];
 /* D_801F689C */
-extern Callback        g_AreaStepGaugeStepHandlers[AREA121_STEP_GAUGE_STEP_COUNT];
+extern PORT(const) Callback g_AreaStepGaugeStepHandlers[AREA121_STEP_GAUGE_STEP_COUNT];
 
 /* sig-kept: the retail walk step tests the result unextended; the engine's s8 return adds an sll/sra. */
 /* func_801A79A4 */
@@ -77,8 +77,8 @@ void Area_Update(void);
 /* func_801F60F4 */
 void Area_DrawRisingGroundQuad(void);
 
-extern Callback g_AreaSteelBeachMapTorchModeHandlers[AREA121_TORCH_MODE_COUNT];
-extern u8       g_AreaSteelBeachMapSkyHeights[AREA121_SKY_HEIGHT_COUNT];
+extern PORT(const) Callback g_AreaSteelBeachMapTorchModeHandlers[AREA121_TORCH_MODE_COUNT];
+extern u8 g_AreaSteelBeachMapSkyHeights[AREA121_SKY_HEIGHT_COUNT];
 
 void Area_EndTurn(void);
 void Area_SceneInitActor(void);

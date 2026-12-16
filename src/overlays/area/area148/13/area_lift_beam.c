@@ -498,6 +498,7 @@ MATCH static void Area_LiftBeamDrawFan(s32 x, s32 y, s16 radius, u16 angle) {
 }
 
 /* D_801F4FC4 */
+PORT(const)
 Callback g_CaerXhanLiftDoorStepHandlers[AREA148_DOOR_STEP_COUNT] = {
     Area_LiftDoorStart, Area_WorldMapAdvanceAreaWhenPartyNear, Area_SlideScreenToEdge,
     Area_ActorAdvanceOutsidePartyCell, Area_AdvanceCountdown};
@@ -525,6 +526,7 @@ u8  g_CaerXhanLiftDoorSortKeys[AREA148_DOOR_SORT_KEY_COUNT] ALIGNED(4)     = {0,
 u32 g_CaerXhanLiftFloorPartTiles[AREA148_FLOOR_PART_TILE_COUNT] ALIGNED(4) = {0x0000FF01u, 0x14700109u, 0x13700141u};
 
 /* D_801F5024 */
+PORT(const)
 Callback g_AreaStepHandlers[AREA148_STEP_HANDLER_COUNT] = {Area_LiftBeamArm, Area_LiftBeamWaitFlag, Area_LiftBeamOpen,
                                                            Area_LiftBeamHold};
 
@@ -803,6 +805,7 @@ u8 g_CaerXhanLiftRoutePoints[AREA148_ROUTE_POINT_BYTES] = {
     0x00, 0x00, 0xC0, 0xFF, 0xF0, 0xFE, 0xA0, 0xFF, 0x60, 0x00, 0xF0, 0xFE, 0x60, 0x00, 0x60, 0x00, 0xF0, 0xFE};
 
 /* D_801F60D4 */
+PORT(const)
 Callback g_CaerXhanLiftSteps[AREA148_AREA_STEP_COUNT] = {
     UI_MessageAnswerSelect, Area_AnswerLiftNormalMode, Area_SetSceneMode1,  Area_EndCutscene,
     Area_ActorPlaceAtFocus, Area_SetSceneMode2,        UI_MessageShowParty, Area_ShowPartyMessage1};
@@ -850,5 +853,6 @@ SceneTrigger g_CaerXhanLiftSceneTriggers[AREA148_SCENE_TRIGGER_COUNT] = {
     {0x4A, 0x37, 0x01, 0x14}
 };
 /* D_801F6160 */
+PORT(const)
 Callback g_AreaLiftBeamModeHandlers[AREA148_BEAM_MODE_COUNT] = {Area_LiftBeamStart, Area_LiftBeamSweep,
                                                                 Area_LiftBeamPause};

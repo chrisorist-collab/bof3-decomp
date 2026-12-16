@@ -200,7 +200,7 @@ u8 g_AreaCameraScript3[AREA053_CAMERA_SCRIPT3_COUNT] = {161, 6, 244, 9, 0, 140, 
 u8* g_AreaCameraScripts[AREA053_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0, g_AreaCameraScript1, g_AreaCameraScript2,
                                                          g_AreaCameraScript3};
 
-Callback g_AreaSteps[AREA053_STEPS_COUNT] = {Area_SetChoiceScriptArgs, Area_DoNothing2};
+PORT(const) Callback g_AreaSteps[AREA053_STEPS_COUNT] = {Area_SetChoiceScriptArgs, Area_DoNothing2};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

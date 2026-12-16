@@ -108,6 +108,7 @@ u8 g_AreaCameraScript0[AREA071_CAMERA_SCRIPT_0_BYTES] = {
 
 u8* g_AreaCameraScripts[AREA071_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA071_AREA_SCRIPTS_COUNT] = {Area_SpawnLinkedEffect, Area_BoumoreSpawnEffect25};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,

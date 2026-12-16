@@ -147,6 +147,7 @@ AreaDefRow g_AreaDefRows[AREA021_DEF_ROWS_COUNT] = {
     {{6, 0, 0, 0}, g_AreaDefTarget0}
 };
 
+PORT(const)
 Callback g_AreaSteps[AREA021_STEPS_COUNT] = {Area_DoNothing, Area_AnswerPayZenny, UI_MessageAnswerSetFromAnswerMessages,
                                              Area_AnswerSellHerb, Area_AnswerSellHerb};
 

@@ -21,7 +21,7 @@
 #define AREA052_SETUP_FLAG(row)      (((s8*)(row).setup)[1])
 
 /* D_801F44B8 */
-extern Callback   g_AreaModeHandlers[AREA052_MODE_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA052_MODE_HANDLER_COUNT];
 extern AreaDefRow g_AreaDefRows[AREA052_DEF_ROW_COUNT];
 
 /* One of the sixteen effect rows at the area work window: a rising, fading

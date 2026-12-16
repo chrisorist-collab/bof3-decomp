@@ -159,5 +159,6 @@ MATCH void Area_FreighterOnLoad(void) {
 }
 
 /* D_801F3658 */
+PORT(const)
 Callback g_AreaStepHandlers[AREA086_STEP_HANDLER_COUNT] = {Area_FreighterGateInit, Area_FreighterGateWait,
                                                            Area_FreighterGateMove};

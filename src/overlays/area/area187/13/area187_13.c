@@ -169,7 +169,7 @@ ScriptSelectorSpec g_AreaChoiceSelectors[AREA187_CHOICE_COUNT] = {
     {9, 0}
 };
 
-Callback g_AreaSteps[AREA187_STEP_COUNT] = {Area_SetChoiceScriptArgs, UI_MessageClearOnCancel};
+PORT(const) Callback g_AreaSteps[AREA187_STEP_COUNT] = {Area_SetChoiceScriptArgs, UI_MessageClearOnCancel};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

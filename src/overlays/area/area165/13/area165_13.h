@@ -19,12 +19,12 @@
 /* The party position in 16.16 fixed point. */
 /* The scratchpad cell holding this mode's work pointer. */
 /* The payload's first words: the per-state handler pointers and its entry coordinate pairs. */
-extern Callback g_AreaSample9DoorStepHandlers[AREA165_DOOR_STEP_COUNT];
-extern u8       g_AreaSample9DoorCells[AREA165_DOOR_CELLS_BYTES];
-extern Callback g_AreaSample9GateStepHandlers[AREA165_GATE_STEP_COUNT];
+extern PORT(const) Callback g_AreaSample9DoorStepHandlers[AREA165_DOOR_STEP_COUNT];
+extern u8 g_AreaSample9DoorCells[AREA165_DOOR_CELLS_BYTES];
+extern PORT(const) Callback g_AreaSample9GateStepHandlers[AREA165_GATE_STEP_COUNT];
 /* The destination cell pairs the gate step pass reads. */
 /* D_801F35C0 */
-extern Cell2    g_AreaSample9GateTargets[AREA165_GATE_TARGET_COUNT];
+extern Cell2 g_AreaSample9GateTargets[AREA165_GATE_TARGET_COUNT];
 
 /* The overlay's frame handler. */
 /* func_801F2C48 */

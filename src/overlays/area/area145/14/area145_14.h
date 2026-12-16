@@ -26,9 +26,9 @@ FAKE_ALIAS_DECL(u8 D_80144EF0[SCENE_FLAG_ROW_BYTES]);
 
 /* The state handler tables the dispatchers index. */
 /* D_801F5434 */
-extern Callback     g_AreaModeHandlers[AREA145_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA145_MODE_HANDLERS_COUNT];
 extern AreaCellSpan g_AreaColonyFenceArcSpans[AREA145_COLONY_FENCE_ARC_SPANS_COUNT];
-extern Callback     g_AreaColonyFenceArcStepHandlers[AREA145_COLONY_FENCE_ARC_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaColonyFenceArcStepHandlers[AREA145_COLONY_FENCE_ARC_STEP_HANDLERS_COUNT];
 
 /* The selected win entry and the cue wrappers that act on it. */
 
@@ -44,10 +44,10 @@ extern Callback     g_AreaColonyFenceArcStepHandlers[AREA145_COLONY_FENCE_ARC_ST
 
 /* Claims an actor slot of type 0x3F, seeds its two points and returns 1 when no slot is free. */
 
-extern Callback            g_AreaColonyBeamBarrierModeHandlers[AREA145_COLONY_BEAM_BARRIER_MODE_HANDLERS_COUNT];
-extern Callback            g_AreaColonyLightPillarModeHandlers[AREA145_COLONY_LIGHT_PILLAR_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaColonyBeamBarrierModeHandlers[AREA145_COLONY_BEAM_BARRIER_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaColonyLightPillarModeHandlers[AREA145_COLONY_LIGHT_PILLAR_MODE_HANDLERS_COUNT];
 /* D_801F5C94 */
-extern Callback            g_AreaSubStepHandlers[AREA145_SUB_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaSubStepHandlers[AREA145_SUB_STEP_HANDLERS_COUNT];
 /* D_801F5C9C */
 extern PartyMemberMessages g_PartyMemberMessages[AREA145_PARTY_MEMBER_MESSAGES_COUNT];
 /* D_801F5CC0 */

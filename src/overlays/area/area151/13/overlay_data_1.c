@@ -95,7 +95,7 @@ AreaDefRow g_AreaDefRows[AREA151_DEF_ROW_COUNT] = {
     {{0x20, 0x02, 0x00, 0x00}, (PanelPiece*)g_AreaKombinatWorldMapDefQuads},
 };
 
-Callback g_AreaSteps[AREA151_AREA_STEP_COUNT] = {UI_MessageClearOnCancel};
+PORT(const) Callback g_AreaSteps[AREA151_AREA_STEP_COUNT] = {UI_MessageClearOnCancel};
 
 /* D_801F52F4 */
 AreaLoad g_AreaLoad = {

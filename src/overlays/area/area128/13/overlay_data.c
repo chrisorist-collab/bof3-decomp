@@ -195,9 +195,10 @@ u8  g_AreaMachineDockSetupChains[AREA128_SETUP_CHAIN_BYTES] ALIGNED(4) = {
     0xD0, 0x00, 0x00, 0x19, 0xFE, 0xFF, 0xF1, 0x0C, 0x88, 0xD0, 0x00, 0xFF, 0xFF, 0xD0,
     0x08, 0x80, 0x3D, 0xFD, 0xD0, 0x00, 0x00, 0x48, 0xFE, 0xFF, 0x00, 0x00};
 /* D_801F3D90 */
-u8*      g_AreaMachineDockSetupLists[AREA128_SETUP_LIST_COUNT] = {(u8*)g_AreaMachineDockSetupChains,
-                                                                  (u8*)g_AreaMachineDockSetupChains + 0x14};
+u8* g_AreaMachineDockSetupLists[AREA128_SETUP_LIST_COUNT] = {(u8*)g_AreaMachineDockSetupChains,
+                                                             (u8*)g_AreaMachineDockSetupChains + 0x14};
 /* D_801F3D98 */
+PORT(const)
 Callback g_AreaMachineDockStepHandlers[AREA128_STEP_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Area_AnswerBoardShip, (Callback)Area_AnswerStartNow, (Callback)Area_MachineDockPlaceActor,
     (Callback)Area_SkipIfGarr};

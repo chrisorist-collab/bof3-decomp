@@ -279,6 +279,7 @@ u8 g_AreaScript14_2[AREA056_SCRIPT_14_2_BYTES] = {
 
 u8* g_AreaScripts14[AREA056_SCRIPTS_14_COUNT] = {g_AreaScript14_0, g_AreaScript14_1, g_AreaScript14_2};
 
+PORT(const)
 Callback g_AreaSteps[AREA056_STEPS_COUNT] = {
     Area_ChoiceSetFlag8,  Area_ChoiceSetFlag9,       Area_ChoiceSetFlag10,       Area_ChoiceSetFlag11,
     Area_ChoiceSetFlag12, Area_ChoiceSetFlag13,      Area_ChoiceSetFlag14,       Area_AnswerSelectMessage,
@@ -311,5 +312,6 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        Area_DoNothing};
 
 /* D_801F3898 */
+PORT(const)
 Callback g_AreaSubStepHandlers[AREA056_SUB_STEP_HANDLERS_COUNT] = {Area_CatacombsDropStart, Area_CatacombsDropFall,
                                                                    Area_CatacombsDropLand};

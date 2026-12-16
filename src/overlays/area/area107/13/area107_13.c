@@ -70,6 +70,7 @@ MATCH static void Area_EndMessage(void) {
 }
 
 /* D_801F2E44 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA107_MODE_HANDLERS_COUNT] = {
     Area_WaitForBattle, Area_CheckBattleCount, Area_WaitInputToggleTide, Area_TidalQuakeStep, Area_EndMessage};
 

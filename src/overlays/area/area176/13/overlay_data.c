@@ -56,6 +56,7 @@ u8* g_AreaFairyVillage176SetupLists[AREA176_SETUP_LIST_COUNT] = {
     (u8*)g_AreaFairyVillage176SetupStream + 0x78, (u8*)g_AreaFairyVillage176SetupStream + 0x84,
     (u8*)g_AreaFairyVillage176SetupStream + 0x90, (u8*)g_AreaFairyVillage176SetupStream + 0x9C};
 /* D_801F36F0 */
+PORT(const)
 Callback g_AreaFairyVillage176StepHandlers[AREA176_STEP_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Fairy_AnswerWaitForNightfall,
     (Callback)Fairy_AnswerReplayScene,

@@ -8,6 +8,7 @@ RGBU8 g_AreaMomoTowerBeamColors[AREA_MOMO_TOWER_BEAM_COLOR_COUNT] ALIGNED(4) = {
     {0x00, 0x00, 0x00}
 };
 /* D_801F4D68 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA048_MODE_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Area_BeamBarrierStart, (Callback)Area_BeamBarrierOneBeam, (Callback)Area_BeamBarrierTwoBeams,
     (Callback)Area_ClearActor};
@@ -18,6 +19,7 @@ AreaBeamHazardRow g_AreaMomoTowerBeamHazards[AREA_MOMO_TOWER_BEAM_HAZARD_COUNT] 
     {0x80, 0x96}
 };
 /* D_801F4D80 */
+PORT(const)
 Callback g_AreaMomoTowerDoorStepHandlers[AREA048_DOOR_STEP_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Area_DoorPairShut, (Callback)Area_DoorPairSwing, (Callback)Area_DoorPairHold,
     (Callback)Area_DoorPairSlide, (Callback)Area_DoorPairOpen};
@@ -50,6 +52,7 @@ s8 g_AreaMomoTowerDoorQuadLayers[AREA_DOOR_QUAD_COUNT][AREA_DOOR_MODE_COUNT][VEC
     {{4, 3},  {0, 1}  },
 };
 /* D_801F4E54 */
+PORT(const)
 Callback g_AreaMomoTowerLightColumnStepHandlers[AREA048_LIGHT_COLUMN_STEP_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Area_LightColumnStart, (Callback)Area_LightColumnWaitLit, (Callback)Area_LightColumnLightUp,
     (Callback)Area_LightColumnLit,   (Callback)Area_LightColumnDimOut,  (Callback)Area_LightColumnFlicker};
@@ -392,6 +395,7 @@ u8 g_AreaMomoTowerRoutePoints[AREA048_ROUTE_POINTS_COUNT] ALIGNED(4) = {
     0x00, 0x00, 0x40, 0x00, 0xBF, 0xFF, 0xC0, 0xFF, 0xE0, 0xFF, 0xBF, 0xFF, 0x40, 0x00, 0xE0, 0xFF, 0xBF, 0xFF,
     0x50, 0x00, 0x20, 0x00, 0x50, 0xFF, 0xB0, 0xFF, 0x20, 0x00, 0x50, 0xFF, 0x00, 0x00, 0x50, 0x00, 0x50, 0xFF};
 /* D_801F6398 */
+PORT(const)
 Callback g_AreaMomoTowerStepHandlers[AREA048_STEP_HANDLERS_COUNT] ALIGNED(4) = {
     (Callback)Area_TowerAnswerConsole, (Callback)Area_ToggleLightFlag, (Callback)Area_LightCountBump,
     (Callback)Area_StartMoveDown,      (Callback)Area_StartMoveUp,     (Callback)Area_PoseByLightCount,

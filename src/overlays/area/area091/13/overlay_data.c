@@ -52,15 +52,17 @@ void* g_AreaScramasaxActorIndices[AREA091_ACTOR_INDEX_COUNT] ALIGNED(4) = {
     (void*)((u8*)g_AreaScramasaxActorScriptStream + 0x1C), (void*)((u8*)g_AreaScramasaxActorScriptStream + 0x28),
     (void*)((u8*)g_AreaScramasaxActorScriptStream + 0x30)};
 /* D_801F3B20 */
-u8       g_AreaScramasaxSetupChain[AREA091_SETUP_CHAIN_BYTES] ALIGNED(4)    = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08,
-                                                                               0x80, 0x31, 0xFF, 0x00, 0x00, 0x00};
+u8  g_AreaScramasaxSetupChain[AREA091_SETUP_CHAIN_BYTES] ALIGNED(4) = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08,
+                                                                       0x80, 0x31, 0xFF, 0x00, 0x00, 0x00};
 /* D_801F3B2C */
-u8*      g_AreaScramasaxSetupLists[AREA091_SETUP_LIST_COUNT]                = {(u8*)g_AreaScramasaxSetupChain};
+u8* g_AreaScramasaxSetupLists[AREA091_SETUP_LIST_COUNT]             = {(u8*)g_AreaScramasaxSetupChain};
 /* D_801F3B30 */
+PORT(const)
 Callback g_AreaScramasaxStepHandlers[AREA091_STEP_HANDLER_COUNT] ALIGNED(4) = {
     (Callback)Area_AnswerMasterFlowerJewel, (Callback)Area_AnswerMasterSubStep3, (Callback)Area_AnswerMasterSubStep5,
     (Callback)Area_AnswerMasterFarewell, (Callback)Area_AnswerMeryleepFarewell};
 /* D_801F3B44 */
+PORT(const)
 Callback g_AreaSubStepHandlers[AREA091_SUB_STEP_COUNT] ALIGNED(4) = {(Callback)Area_ShrineCheckLeaderAndTiara,
                                                                      (Callback)Area_ShrineWaitLeaderStop,
                                                                      (Callback)Area_ShrineExpandLightAndPan,

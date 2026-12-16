@@ -10,10 +10,11 @@
 #define AREA102_MOUNT_ZUBLO_LEANING_PILLAR_STEP_HANDLERS_COUNT    5
 #define AREA102_MOUNT_ZUBLO_LEANING_PILLAR_DELAYS_AND_EXITS_BYTES 76
 
-extern u8       g_AreaMountZubloPillarDelays[AREA102_MOUNT_ZUBLO_PILLAR_DELAYS_BYTES];
-extern Callback g_AreaMountZubloLeaningPillarStepHandlers[AREA102_MOUNT_ZUBLO_LEANING_PILLAR_STEP_HANDLERS_COUNT];
+extern u8 g_AreaMountZubloPillarDelays[AREA102_MOUNT_ZUBLO_PILLAR_DELAYS_BYTES];
+extern PORT(const) Callback
+    g_AreaMountZubloLeaningPillarStepHandlers[AREA102_MOUNT_ZUBLO_LEANING_PILLAR_STEP_HANDLERS_COUNT];
 /* The countdowns the cell byte pair selects. */
-extern u8       g_AreaMountZubloLeaningPillarDelaysAndExits[AREA102_MOUNT_ZUBLO_LEANING_PILLAR_DELAYS_AND_EXITS_BYTES];
+extern u8 g_AreaMountZubloLeaningPillarDelaysAndExits[AREA102_MOUNT_ZUBLO_LEANING_PILLAR_DELAYS_AND_EXITS_BYTES];
 
 /* func_801F3194 */
 s32 Area_IsPillarOnScreen(void);
@@ -37,6 +38,6 @@ s32 Area_IsPillarOnScreen(void);
 void Area_DrawTimedStep(void);
 
 #define AREA102_STEP_HANDLER_COUNT 5
-extern Callback g_AreaStepHandlers[AREA102_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA102_STEP_HANDLER_COUNT];
 
 #endif

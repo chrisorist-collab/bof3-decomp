@@ -187,13 +187,14 @@ u8 g_AreaFreighterCameraScriptStream[AREA086_CAMERA_SCRIPT_BYTES] ALIGNED(4) = {
     0xA1, 0x01, 0xA1, 0x07, 0xF3, 0x04, 0x2B, 0x07, 0x80, 0xD9,
     0xA2, 0xEF, 0xEF, 0x00, 0x00, 0x00, 0xEF, 0x00, 0x00, 0x00};
 /* D_801F3C8C */
-u8*      g_AreaFreighterCameraScripts[AREA086_CAMERA_SCRIPT_COUNT]        = {(u8*)g_AreaFreighterCameraScriptStream};
+u8* g_AreaFreighterCameraScripts[AREA086_CAMERA_SCRIPT_COUNT]       = {(u8*)g_AreaFreighterCameraScriptStream};
 /* D_801F3C90 */
-u8       g_AreaFreighterSetupChain[AREA086_SETUP_CHAIN_BYTES] ALIGNED(4)  = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08,
-                                                                             0x80, 0x05, 0xFF, 0x00, 0x00, 0x00};
+u8  g_AreaFreighterSetupChain[AREA086_SETUP_CHAIN_BYTES] ALIGNED(4) = {0xD0, 0x00, 0xFF, 0xFF, 0xD0, 0x08,
+                                                                       0x80, 0x05, 0xFF, 0x00, 0x00, 0x00};
 /* D_801F3C9C */
-u8*      g_AreaFreighterSetupLists[AREA086_SETUP_LIST_COUNT]              = {(u8*)g_AreaFreighterSetupChain};
+u8* g_AreaFreighterSetupLists[AREA086_SETUP_LIST_COUNT]             = {(u8*)g_AreaFreighterSetupChain};
 /* D_801F3CA0 */
+PORT(const)
 Callback g_AreaFreighterAreaScripts[AREA086_AREA_SCRIPT_COUNT] ALIGNED(4) = {(Callback)Scene_SelectPickupScript,
                                                                              (Callback)Scene_SpawnPartsWindows};
 /* D_801F3CA8 */

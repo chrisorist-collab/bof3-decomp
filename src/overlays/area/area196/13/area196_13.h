@@ -43,6 +43,6 @@ void UI_MessageShowParty(void);
 void Area_ShowPartyMessage1(void);
 void Area_SetSceneMode1(void);
 
-extern Callback g_AreaStepHandlers[AREA196_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA196_STEP_HANDLER_COUNT];
 
 #endif

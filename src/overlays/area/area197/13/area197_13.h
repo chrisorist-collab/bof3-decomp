@@ -14,9 +14,9 @@
 #define AREA197_CHIMERA_CHIP_TRIANGLES_COUNT       8
 /* The state handler banks the step dispatchers index. */
 /* D_801F431C */
-extern Callback g_AreaChimeraShardsModeHandlers[AREA197_CHIMERA_SHARDS_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaChimeraShardsModeHandlers[AREA197_CHIMERA_SHARDS_MODE_HANDLERS_COUNT];
 /* D_801F4368 */
-extern Callback g_AreaChimeraFloorStepHandlers[AREA197_CHIMERA_FLOOR_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaChimeraFloorStepHandlers[AREA197_CHIMERA_FLOOR_STEP_HANDLERS_COUNT];
 
 /* The scratchpad work row and the published record the step paths read. */
 
@@ -26,9 +26,9 @@ extern Callback g_AreaChimeraFloorStepHandlers[AREA197_CHIMERA_FLOOR_STEP_HANDLE
 /* D_801F4A2C */
 extern PartyMemberMessages g_PartyMemberMessages[AREA197_PARTY_MEMBER_MESSAGES_COUNT];
 /* D_801F4A80 */
-extern Callback            g_AreaSubStepHandlers[AREA197_SUB_STEP_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaSubStepHandlers[AREA197_SUB_STEP_HANDLERS_COUNT];
 /* The two-byte step table the falling path indexes. */
-extern s8                  g_AreaChimeraShakeOffsets[AREA197_CHIMERA_SHAKE_OFFSETS_BYTES];
+extern s8 g_AreaChimeraShakeOffsets[AREA197_CHIMERA_SHAKE_OFFSETS_BYTES];
 
 /* The image's step passes. */
 

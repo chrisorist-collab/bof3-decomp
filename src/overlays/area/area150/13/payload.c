@@ -206,6 +206,7 @@ u8* g_AreaScripts14[AREA150_SCRIPTS_14_COUNT] = {
     g_AreaScript14_15, g_AreaScript14_16, g_AreaScript14_17, g_AreaScript14_18, g_AreaScript14_19,
     g_AreaScript14_20, g_AreaScript14_21, g_AreaScript14_22, g_AreaScript14_23, g_AreaScript14_24};
 
+PORT(const)
 Callback g_AreaSteps[AREA150_STEPS_COUNT] = {Area_RefillWaterJugs, UI_MessageAnswerSetFromAnswerMessages,
                                              Area_AnswerPickStep};
 

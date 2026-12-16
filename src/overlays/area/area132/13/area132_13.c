@@ -402,13 +402,17 @@ MATCH static void Area_ColonyDrawGradient(void) {
 }
 
 /* D_801F3DD8 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA132_MODE_HANDLERS_COUNT] = {Area_EffectStart, Area_SpawnPeriodicEffect, Area_DoNothing};
 /* D_801F3DE4 */
+PORT(const)
 Callback g_AreaJunkBoatEffectModeHandlers[AREA132_JUNK_BOAT_EFFECT_MODE_HANDLERS_COUNT] = {Area_RunStep,
                                                                                            Area_RunEffectBurst};
 /* D_801F3DEC */
+PORT(const)
 Callback g_AreaStepHandlers[AREA132_STEP_HANDLER_COUNT] = {Area_EffectStreamStart, Area_EffectStreamStep,
                                                            Area_EffectStreamDrain};
 /* D_801F3DF8 */
+PORT(const)
 Callback g_AreaJunkBoatEffectBurstStepHandlers[AREA132_JUNK_BOAT_EFFECT_BURST_STEP_HANDLERS_COUNT] = {
     Area_EffectBurstStart, Area_EffectBurstDrain};

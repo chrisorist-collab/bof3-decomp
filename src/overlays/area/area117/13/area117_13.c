@@ -416,6 +416,7 @@ MATCH s32 Area_ToggleTriggerSwitch(s32 x, s32 y) {
 }
 
 /* D_801F4624 */
+PORT(const)
 Callback g_AreaHiddenFactoryEntranceGateStepHandlers[AREA117_GATE_STEP_COUNT] = {
     Area_FactoryEntranceGateStart, Area_FactoryEntranceGateWait,  Area_FactoryEntranceGateSlideOut,
     Area_FactoryEntranceGateOpen,  Area_FactoryEntranceGateRaise, Area_FactoryEntranceGateClosed};
@@ -426,6 +427,7 @@ u8 g_AreaHiddenFactoryPanelShowFlags[AREA117_PANEL_COUNT] ALIGNED(4)  = {0, 12, 
 u8 g_AreaHiddenFactoryPanelStateFlags[AREA117_PANEL_COUNT] ALIGNED(4) = {12, 13, 15, 17};
 
 /* D_801F4644 */
+PORT(const)
 Callback g_AreaHiddenFactoryEntrancePanelStepHandlers[AREA117_PANEL_STEP_COUNT] = {
     Area_FactoryEntrancePanelStart, Area_FactoryEntrancePanelShown, Area_FactoryEntrancePanelFall,
     Area_FactoryEntrancePanelHidden, Area_FactoryEntrancePanelRise};
@@ -797,9 +799,11 @@ AreaDefRow g_AreaDefRows[AREA117_DEF_ROWS_COUNT] = {
     {{28, 0, 1, 128}, g_AreaDefTarget0}
 };
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA117_AREA_SCRIPTS_COUNT] = {Area_ClaimPartySlot2Type3, Area_ClaimPartySlot2Type4,
                                                           Area_ClaimPartySlot2Type5, Area_ClaimPartySlot2Type2};
 
+PORT(const)
 Callback g_AreaSteps[AREA117_STEPS_COUNT] = {UI_MessageClearRequest, Area_AnswerPickMessageScript,
                                              Area_AnswerFactoryPanelChoice, UI_MessageClear};
 

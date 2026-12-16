@@ -46,13 +46,13 @@ extern Step2 g_AreaDragnierSurfaceSparkEmitterOffsets[SPARK_EMITTER_COUNT];
 
 /* The state handler tables the dispatchers index. */
 /* D_801F4308 */
-extern Callback g_AreaModeHandlers[AREA143_MODE_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA143_MODE_HANDLER_COUNT];
 
 /* The texture-coordinate base pair the beam's ring band picks by its flag. */
 extern Vec2U8              g_AreaDragnierSurfaceRingTexOrigins[AREA143_RING_TEX_ORIGIN_COUNT];
 /* D_801F52FC */
 extern PartyMemberMessages g_PartyMemberMessages[AREA143_PARTY_MSG_COUNT];
-extern Callback            g_AreaDragnierSurfacePillarModeHandlers[AREA143_PILLAR_MODE_COUNT];
+extern PORT(const) Callback g_AreaDragnierSurfacePillarModeHandlers[AREA143_PILLAR_MODE_COUNT];
 
 /* The battle-step selector the handler tests. */
 /* The frame word the request compares. */
@@ -93,6 +93,6 @@ void Area_ActorRunAreaStep(void);
 void UI_MessageShowParty(void);
 void Area_SkipScriptIfAdultRyu(void);
 
-extern Callback g_AreaStepHandlers[AREA143_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA143_STEP_HANDLER_COUNT];
 
 #endif

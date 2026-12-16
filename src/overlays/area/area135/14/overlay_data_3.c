@@ -151,6 +151,7 @@ u8 g_BlackShipEarlyRoutePoints[AREA135_BLACK_SHIP_EARLY_ROUTE_POINTS_BYTES] = {
     0x00, 0x00, 0x00, 0x00, 0x40, 0x01, 0x00, 0x00, 0x00, 0x00, 0x20, 0xFF, 0x00, 0x00,
 };
 /* D_801F6A08 */
+PORT(const)
 Callback g_BlackShipEarlySteps[AREA135_BLACK_SHIP_EARLY_STEPS_COUNT] ALIGNED(4) = {
     (Callback)Area_StartEvent12,
     (Callback)Area_ShowPlatformActivated,

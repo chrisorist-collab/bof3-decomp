@@ -3,9 +3,9 @@
 /* Runs the step handler of g_UIMessageWindow.step_id (the area table below 0x80, else UI_MessageDispatchStep) and starts the choice panel closing. */
 /* func_80151710 */
 MATCH void UI_MessageUpdateStepCloseChoice(void) {
-    u32       step_id;
-    u8        next_step;
-    Callback* handlers;
+    u32                   step_id;
+    u8                    next_step;
+    PORT(const) Callback* handlers;
 
     step_id = g_UIMessageWindow.step_id;
     if (step_id < 128) {

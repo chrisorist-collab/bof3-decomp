@@ -633,6 +633,7 @@ u8* g_AreaSetupLists[AREA037_SETUPLISTS_SIZE] = {
     g_AreaSetupChain25, g_AreaSetupChain26, g_AreaSetupChain27, g_AreaSetupChain28, g_AreaSetupChain29,
     g_AreaSetupChain30};
 
+PORT(const)
 Callback g_AreaSteps[AREA037_STEPS_SIZE] = {
     Area_AnswerFollowMe,          Area_AnswerMasterSubStep3, Area_AnswerMasterSubStep5,
     Area_AnswerDeclinedComeBack,  Area_AnswerComeBack,       Area_AnswerAskSure,
@@ -647,7 +648,7 @@ u8 g_AreaCameraScript0[AREA037_CAMERASCRIPT0_SIZE] = {13, 32, 0, 57, 0, 131, 160
 
 u8* g_AreaCameraScripts[AREA037_CAMERASCRIPTS_SIZE] = {g_AreaCameraScript0};
 
-Callback g_AreaAreaScripts[AREA037_AREASCRIPTS_SIZE] = {Area_ToggleScrollLock};
+PORT(const) Callback g_AreaAreaScripts[AREA037_AREASCRIPTS_SIZE] = {Area_ToggleScrollLock};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

@@ -13,7 +13,7 @@
 #define g_ScriptActor               ((Actor*)g_ScriptActor)
 
 /* D_801F3824 */
-extern Callback g_AreaModeHandlers[AREA059_MODE_HANDLERS_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA059_MODE_HANDLERS_COUNT];
 
 /* The first row of the trigger band in the shared Area_TestStepTrigger body. */
 

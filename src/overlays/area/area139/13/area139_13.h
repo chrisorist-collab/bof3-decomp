@@ -19,18 +19,18 @@
 
 /* Ribbon effect RGB colour row indexed by Area_LineEffectDrawRibbon. */
 /* D_801F442C */
-extern RGBU8    g_AreaFactoryOutsideRibbonColors[AREA139_RIBBON_COLOR_COUNT];
+extern RGBU8 g_AreaFactoryOutsideRibbonColors[AREA139_RIBBON_COLOR_COUNT];
 /* The state handler tables the dispatchers index. */
 /* D_801F4430 */
-extern Callback g_AreaModeHandlers[AREA139_MODE_HANDLER_COUNT];
-extern u8       g_AreaFactoryOutsideDoorRows[AREA139_DOOR_ROW_COUNT];
-extern u8       g_AreaFactoryOutsideDoorColumns[AREA139_DOOR_COLUMN_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA139_MODE_HANDLER_COUNT];
+extern u8 g_AreaFactoryOutsideDoorRows[AREA139_DOOR_ROW_COUNT];
+extern u8 g_AreaFactoryOutsideDoorColumns[AREA139_DOOR_COLUMN_COUNT];
 /* D_801F4448 */
-extern Callback g_AreaStepHandlers[AREA139_STEP_HANDLER_COUNT];
-extern u8       g_AreaFactoryOutsideDoorSpawns[AREA139_DOOR_SPAWNS_BYTES];
+extern PORT(const) Callback g_AreaStepHandlers[AREA139_STEP_HANDLER_COUNT];
+extern u8 g_AreaFactoryOutsideDoorSpawns[AREA139_DOOR_SPAWNS_BYTES];
 /* The game mode the trigger records of this payload match. */
 /* Trigger records: two match bytes, a mode nibble and a flag bit. */
-extern u8       g_AreaFactoryOutsideCellTriggers[AREA139_CELL_TRIGGER_BYTES];
+extern u8 g_AreaFactoryOutsideCellTriggers[AREA139_CELL_TRIGGER_BYTES];
 
 /* The sprite-word fields above the floor quad's cell coordinate. */
 #define AREA_FLOOR_QUAD_PART ((0x150) << 16)

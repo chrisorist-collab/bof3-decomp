@@ -283,10 +283,11 @@ u8 g_AreaCameraScript1[AREA133_CAMERA_SCRIPT_1_BYTES] = {244, 4,   0, 20, 95, 95
 
 u8* g_AreaCameraScripts[AREA133_CAMERA_SCRIPTS_COUNT] = {g_AreaCameraScript0, g_AreaCameraScript1};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA133_AREA_SCRIPTS_COUNT] = {Area_BoatSpawnLeaderEffect, Area_SubCameraOffsetY4,
                                                           Area_AddCameraOffsetY4, Area_SaveLeaderFacing};
 
-Callback g_AreaSteps[AREA133_STEPS_COUNT] = {Area_AnswerBoatRoute};
+PORT(const) Callback g_AreaSteps[AREA133_STEPS_COUNT] = {Area_AnswerBoatRoute};
 
 PanelPiece g_AreaDefTarget0[AREA133_DEF_TARGET_0_COUNT] = {
     {5,

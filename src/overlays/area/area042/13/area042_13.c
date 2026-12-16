@@ -539,6 +539,7 @@ RGBU8 g_AreaMomoTowerOutsideBeamColors[AREA042_BEAM_COLOR_COUNT] = {
 };
 
 /* D_801F52D0 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA042_MODE_HANDLERS_COUNT] = {Area_BeamBarrierStart, Area_BeamBarrierWaitFlag,
                                                             Area_BeamBarrierRun, Area_ClearActor};
 
@@ -546,6 +547,7 @@ Callback g_AreaModeHandlers[AREA042_MODE_HANDLERS_COUNT] = {Area_BeamBarrierStar
 u8 g_AreaMomoTowerOutsideBarrierXs[AREA042_BARRIER_XS_COUNT] = {66, 67, 68, 69, 74, 75, 76, 77};
 
 /* D_801F52E8 */
+PORT(const)
 Callback g_AreaStepHandlers[AREA042_STEP_HANDLERS_COUNT] = {Area_TowerBridgeWaitFlag, Area_TowerBridgeRise,
                                                             Area_TowerBridgeFadeOut};
 
@@ -575,6 +577,7 @@ AreaQuadCell g_AreaMomoTowerOutsideQuadCells[AREA_PAYLOAD_QUAD_COUNT] = {
 u8 g_AreaMomoTowerOutsideColumnFlags[AREA042_COLUMN_FLAGS_COUNT] = {18, 19, 20, 21, 11, 0, 0, 0};
 
 /* D_801F5334 */
+PORT(const)
 Callback g_AreaMomoTowerOutsideColumnStepHandlers[AREA042_COLUMN_STEP_HANDLERS_COUNT] = {
     Area_LightColumnStart, Area_LightColumnWaitLit, Area_LightColumnLightUp,
     Area_LightColumnLit,   Area_LightColumnDimOut,  Area_LightColumnFlicker};
@@ -654,10 +657,11 @@ u8 g_AreaSetupChain0[AREA042_SETUP_CHAIN0_COUNT] = {241, 2,   0,   208, 0, 0, 3,
 
 u8* g_AreaSetupLists[AREA042_SETUP_LISTS_COUNT] = {g_AreaSetupChain0};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA042_AREA_SCRIPTS_COUNT] = {Area_StartTimer,    Area_ClearMemberFlag, Area_PressSwitch18,
                                                           Area_PressSwitch19, Area_PressSwitch20,   Area_PressSwitch21};
 
-Callback g_AreaSteps[AREA042_STEPS_COUNT] = {UI_MessageAnswerSetFromAnswerMessages};
+PORT(const) Callback g_AreaSteps[AREA042_STEPS_COUNT] = {UI_MessageAnswerSetFromAnswerMessages};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,

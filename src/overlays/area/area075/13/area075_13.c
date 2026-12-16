@@ -716,6 +716,7 @@ MATCH void Area_ContestDoNothing(void) {
 }
 
 /* D_801F4FD4 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA075_MODE_HANDLER_COUNT] = {
     Area_RopeEffectInit,
     Area_RopeEffectUpdate,

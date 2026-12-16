@@ -86,6 +86,7 @@ u8* g_AreaSetupLists[AREA180_SETUP_LISTS_COUNT] = {
     g_AreaSetupChain0, g_AreaSetupChain1, g_AreaSetupChain2, g_AreaSetupChain3, g_AreaSetupChain4,  g_AreaSetupChain5,
     g_AreaSetupChain6, g_AreaSetupChain7, g_AreaSetupChain8, g_AreaSetupChain9, g_AreaSetupChain10, g_AreaSetupChain11};
 
+PORT(const)
 Callback g_AreaSteps[AREA180_STEPS_COUNT] = {Fairy_AnswerWaitForNightfall,
                                              Fairy_AnswerReplayScene,
                                              FairyMusician_AnswerPlaySongs,

@@ -247,26 +247,26 @@ ASSERT_PSX_SIZE(AreaDefRow, 8);
 /* The area program record g_AreaLoads[area] points to, in the tail of the area's EMI image; every
  * pointer is an absolute address into that tail (docs/area-program.md). */
 typedef struct AreaLoad {
-    /* 0x00 */ void*     setup_stream;  /* records run by Area_RunSetupStream when the area loads */
-    /* 0x04 */ u8**      setup_lists;   /* setup chains, indexed by the message id & 0xFFF */
-    /* 0x08 */ void*     def_rows;      /* AreaDefRow[], 8 bytes each */
-    /* 0x0C */ u8*       route_points;  /* 6-byte route points: x, y, z as u16 */
-    /* 0x10 */ void*     scripts;       /* u8*[]: actor script pointers, by ScriptState.script_index */
-    /* 0x14 */ u8**      scripts_14;    /* actor script pointers; no reader, the 0x18 list is a slice of it */
-    /* 0x18 */ void*     actor_indices; /* u32[] by SET_RECORD_INDEX operand and by party slot; a slice of scripts_14 */
-    /* 0x1C */ u8**      camera_scripts;
-    /* 0x20 */ u8*       exits;       /* 12-byte exit records, last_exit + 1 of them */
-    /* 0x24 */ u8*       exit_lists;  /* 10-byte conditional exit rows, 10 areas */
-    /* 0x28 */ u8*       exit_counts; /* one count per exit list */
-    /* 0x2C */ u8*       tile_runs;   /* 8-byte TileRun rows */
-    /* 0x30 */ u8        last_exit;
-    /* 0x31 */ u8        last_run;
-    /* 0x32 */ u8        flags;
-    u8                   pad_33;
-    /* 0x34 */ Callback* steps;
-    /* 0x38 */ void*     matrix;
-    /* 0x3C */ void*     area_scripts; /* callbacks of op CALL_AREA_SCRIPT */
-    /* 0x40 */ Callback  callback;
+    /* 0x00 */ void* setup_stream;         /* records run by Area_RunSetupStream when the area loads */
+    /* 0x04 */ u8**  setup_lists;          /* setup chains, indexed by the message id & 0xFFF */
+    /* 0x08 */ PORT(const) void* def_rows; /* AreaDefRow[], 8 bytes each */
+    /* 0x0C */ u8*   route_points;         /* 6-byte route points: x, y, z as u16 */
+    /* 0x10 */ void* scripts;              /* u8*[]: actor script pointers, by ScriptState.script_index */
+    /* 0x14 */ u8**  scripts_14;           /* actor script pointers; no reader, the 0x18 list is a slice of it */
+    /* 0x18 */ void* actor_indices; /* u32[] by SET_RECORD_INDEX operand and by party slot; a slice of scripts_14 */
+    /* 0x1C */ u8**  camera_scripts;
+    /* 0x20 */ u8*   exits;       /* 12-byte exit records, last_exit + 1 of them */
+    /* 0x24 */ u8*   exit_lists;  /* 10-byte conditional exit rows, 10 areas */
+    /* 0x28 */ u8*   exit_counts; /* one count per exit list */
+    /* 0x2C */ u8*   tile_runs;   /* 8-byte TileRun rows */
+    /* 0x30 */ u8    last_exit;
+    /* 0x31 */ u8    last_run;
+    /* 0x32 */ u8    flags;
+    u8               pad_33;
+    /* 0x34 */ PORT(const) Callback* steps;
+    /* 0x38 */ void* matrix;
+    /* 0x3C */ PORT(const) void* area_scripts; /* callbacks of op CALL_AREA_SCRIPT */
+    /* 0x40 */ Callback callback;
 } AreaLoad;
 
 ASSERT_OFFSET(AreaLoad, setup_stream, 0x00);

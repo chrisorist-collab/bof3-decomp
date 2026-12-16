@@ -35,6 +35,7 @@ MATCH void Area_HoneyRoomDoorStart(void) {
 #include "overlays/area/shared/Area_ScreenSlide.inc.c"
 
 /* D_801F358C */
+PORT(const)
 Callback g_AreaStepHandlers[AREA147_STEP_HANDLER_COUNT] = {
     Area_HoneyRoomDoorStart, Area_WorldMapAdvanceAreaWhenPartyNear, Area_SlideScreenToEdge,
     Area_ActorAdvanceOutsidePartyCell, Area_AdvanceCountdown};

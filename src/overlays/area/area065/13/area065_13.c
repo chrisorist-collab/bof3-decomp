@@ -208,7 +208,7 @@ u8* g_AreaScripts14[AREA065_SCRIPTS_14_COUNT] = {
     g_AreaMomoTowerWorldMapScripts14Stream + 0x8,  g_AreaMomoTowerWorldMapScripts14Stream + 0xC,
     g_AreaMomoTowerWorldMapScripts14Stream + 0x18, g_AreaMomoTowerWorldMapScripts14Stream + 0x24};
 
-Callback g_AreaSteps[AREA065_STEPS_COUNT] = {UI_MessageClearOnCancel};
+PORT(const) Callback g_AreaSteps[AREA065_STEPS_COUNT] = {UI_MessageClearOnCancel};
 
 /* D_801F50B8 */
 AreaLoad g_AreaLoad = {
@@ -261,17 +261,19 @@ u8 g_AreaMomoTowerWorldMapManilloName[AREA065_MOMO_TOWER_WORLD_MAP_MANILLO_NAME_
 };
 
 /* D_801F5274 */
+PORT(const)
 Callback g_AreaCellTypeStepHandlers[AREA065_CELL_TYPE_STEP_HANDLERS_COUNT] = {
     Area_WorldMapMarkerInit, Area_WorldMapSelectKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
     Area_ActorZoomOut};
 
 /* D_801F5288 */
-Callback g_AreaModeHandlers[AREA065_MODE_HANDLERS_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
+PORT(const) Callback g_AreaModeHandlers[AREA065_MODE_HANDLERS_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
 
 /* Shared code, placed here for link order. */
 #include "overlays/area/shared/g_AreaStepHandlers.inc.c"
 
 /* D_801F52A0 */
+PORT(const)
 Callback g_AreaSubStepHandlers[AREA065_SUB_STEP_HANDLERS_COUNT] = {Area_SetScreenBottom, Area_HUDBoxSlideIn,
                                                                    Area_HUDBoxHold, Area_HUDBoxSlideOut};
 

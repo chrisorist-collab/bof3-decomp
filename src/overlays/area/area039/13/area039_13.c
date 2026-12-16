@@ -745,6 +745,7 @@ AreaDefRow g_AreaDefRows[AREA039_DEF_ROWS_COUNT] = {
 
 u8 g_AreaRoutePoints[AREA039_ROUTE_POINTS_BYTES] = {252, 255, 252, 255, 0, 0, 0, 0};
 
+PORT(const)
 Callback g_AreaAreaScripts[AREA039_AREA_SCRIPTS_COUNT] = {
     Area_RunSubStep,     Area_SetCameraZOffset, Area_ResetCameraOffsetZ,  Area_CastleSpawnEffectActor,
     Area_ClearCellCodes, Area_SetCellCodes,     Area_BlockCellCodes,      Area_DoNothing,
@@ -773,6 +774,7 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL};
 
 /* D_801F4C10 */
+PORT(const)
 Callback g_AreaWyndiaCastleShakeModeHandlers[AREA039_WYNDIA_CASTLE_SHAKE_MODE_HANDLERS_COUNT] = {Area_CastleStartShake,
                                                                                                  Area_CastleStepShake};
 

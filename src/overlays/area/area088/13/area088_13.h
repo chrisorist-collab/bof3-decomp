@@ -34,24 +34,24 @@ enum {
 };
 
 /* D_801F58DC */
-extern Callback      g_AreaModeHandlers[AREA088_MODE_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaModeHandlers[AREA088_MODE_HANDLER_COUNT];
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
 extern WorldMapKey   g_UrkanTapaMapKeys[AREA088_KEY_COUNT];
 /* D_801F591C */
 extern WorldMapPoint g_AreaMapPoints[AREA088_MAP_POINT_COUNT];
-extern Callback      g_UrkanTapaMapCellStepHandlers[AREA088_CELL_STEP_COUNT];
-extern Callback      g_UrkanTapaMapScreenModeHandlers[AREA088_SCREEN_MODE_COUNT];
+extern PORT(const) Callback g_UrkanTapaMapCellStepHandlers[AREA088_CELL_STEP_COUNT];
+extern PORT(const) Callback g_UrkanTapaMapScreenModeHandlers[AREA088_SCREEN_MODE_COUNT];
 /* D_801F61CC */
-extern Callback      g_AreaSubStepHandlers[AREA088_SUB_STEP_COUNT];
-extern u8            g_UrkanTapaMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
+extern PORT(const) Callback g_AreaSubStepHandlers[AREA088_SUB_STEP_COUNT];
+extern u8 g_UrkanTapaMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES];
 #define AREA_HUD_SPRITE_CELLS g_UrkanTapaMapHUDSpriteCells
-extern Callback g_UrkanTapaMapFlockModeHandlers[AREA088_FLOCK_MODE_COUNT];
+extern PORT(const) Callback g_UrkanTapaMapFlockModeHandlers[AREA088_FLOCK_MODE_COUNT];
 /* The signed spawn focus offsets, one (x, y) pair per spawn row. */
 /* D_801F6258 */
 /* The script id and tile-mode byte tables indexed by twice the spawn row. */
 /* D_801F6268 */
 /* D_801F6270 */
-extern Callback g_AreaDispatchModeHandlers[AREA088_DISPATCH_MODE_COUNT];
+extern PORT(const) Callback g_AreaDispatchModeHandlers[AREA088_DISPATCH_MODE_COUNT];
 
 /* func_801F411C */
 void Area_Update(void);
@@ -101,6 +101,6 @@ void Area_StepStreamSetDrawMode(void);
 
 extern void* g_UrkanTapaMapScripts[AREA088_SCRIPT_COUNT];
 
-extern Callback g_AreaStepHandlers[AREA088_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA088_STEP_HANDLER_COUNT];
 
 #endif

@@ -52,6 +52,7 @@ RGBU8 g_AreaFactoryOutsideRibbonColors[AREA139_RIBBON_COLOR_COUNT] ALIGNED(4) = 
 };
 
 /* D_801F4430 */
+PORT(const)
 Callback g_AreaModeHandlers[AREA139_MODE_HANDLER_COUNT] = {Area_LineEffectStart, Area_LineEffectAlongZ,
                                                            Area_LineEffectAlongX, Area_LineEffectWatch};
 
@@ -62,6 +63,7 @@ u8 g_AreaFactoryOutsideDoorRows[AREA139_DOOR_ROW_COUNT] = {10, 11, 12, 13};
 u8 g_AreaFactoryOutsideDoorColumns[AREA139_DOOR_COLUMN_COUNT] = {62, 63, 64, 65};
 
 /* D_801F4448 */
+PORT(const)
 Callback g_AreaStepHandlers[AREA139_STEP_HANDLER_COUNT] = {Area_FactoryOutsideDoorStart, Area_ActorAdvanceWhenPartyNear,
                                                            Area_SlideScreenOffBottom, Area_ActorAdvanceWhenPartyAway,
                                                            Area_SlideScreenUp};
@@ -89,7 +91,7 @@ u8 g_AreaScript0[AREA139_SCRIPT0_BYTES] = {244, 1, 0, 0, 202, 0, 255, 0};
 
 u8* g_AreaScripts[AREA139_SCRIPT_COUNT] = {g_AreaScript0};
 
-Callback g_AreaAreaScripts[AREA139_AREA_SCRIPT_COUNT] = {Area_SetFlagForMomoLeader};
+PORT(const) Callback g_AreaAreaScripts[AREA139_AREA_SCRIPT_COUNT] = {Area_SetFlagForMomoLeader};
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        NULL,

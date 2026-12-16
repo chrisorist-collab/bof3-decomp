@@ -354,5 +354,6 @@ MATCH void Area_SetSceneMode1(void) {
 }
 
 /* D_801F4138 */
+PORT(const)
 Callback g_AreaStepHandlers[AREA196_STEP_HANDLER_COUNT] = {Area_RingStart, Area_RingWaitCue, Area_RingRise,
                                                            Area_RingHold,  Area_RingFade,    Area_RingClose};

@@ -502,31 +502,31 @@ extern FishingThreshold g_FishingRankThresholds;
 /* D_801D0C8C */
 extern char             g_FishingPointsFormat[FISHING_POINTS_FORMAT_BYTES];
 /* D_801E1CD4 */
-extern Callback         g_FishingHUDStepHandlers[FISHING_HUD_STEP_COUNT];
+extern PORT(const) Callback g_FishingHUDStepHandlers[FISHING_HUD_STEP_COUNT];
 /* D_801E1CE8 */
-extern Callback         g_FishingHUDModeHandlers[FISHING_HUD_MODE_COUNT];
+extern PORT(const) Callback g_FishingHUDModeHandlers[FISHING_HUD_MODE_COUNT];
 /* D_801E1CF8 */
-extern Callback         g_FishingSubStepHandlers[FISHING_SUB_STEP_COUNT];
+extern PORT(const) Callback g_FishingSubStepHandlers[FISHING_SUB_STEP_COUNT];
 /* D_801E1D00 */
-extern Callback         g_FishingHUDInitStepHandlers[FISHING_HUD_INIT_STEP_COUNT];
+extern PORT(const) Callback g_FishingHUDInitStepHandlers[FISHING_HUD_INIT_STEP_COUNT];
 /* D_801E1D0C */
-extern u8               g_FishingMarkerFrames[FISHING_MARKER_FRAME_COUNT];
+extern u8 g_FishingMarkerFrames[FISHING_MARKER_FRAME_COUNT];
 /* D_801E1D10 */
-extern Callback         g_FishingCastGaugeStepHandlers[FISHING_CAST_GAUGE_STEP_COUNT];
+extern PORT(const) Callback g_FishingCastGaugeStepHandlers[FISHING_CAST_GAUGE_STEP_COUNT];
 /* D_801E1D20 */
-extern Callback         g_FishingLureStepHandlers[FISHING_LURE_STEP_COUNT];
+extern PORT(const) Callback g_FishingLureStepHandlers[FISHING_LURE_STEP_COUNT];
 /* D_801E1D38 */
-extern FishingCastStep  g_FishingLureCastSteps[FISHING_LURE_CAST_STEP_COUNT];
+extern FishingCastStep g_FishingLureCastSteps[FISHING_LURE_CAST_STEP_COUNT];
 /* D_801E1D58 */
-extern FishingCueStep   g_FishingLureFlyCueSteps[FISHING_LURE_FLY_CUE_STEP_COUNT];
+extern FishingCueStep  g_FishingLureFlyCueSteps[FISHING_LURE_FLY_CUE_STEP_COUNT];
 /* D_801E1D78 */
-extern Callback         g_FishingActorRunHandlers[FISHING_ACTOR_RUN_COUNT];
+extern PORT(const) Callback g_FishingActorRunHandlers[FISHING_ACTOR_RUN_COUNT];
 /* D_801E1D80 */
-extern Callback         g_FishingReelGaugeStepHandlers[FISHING_REEL_GAUGE_STEP_COUNT];
+extern PORT(const) Callback g_FishingReelGaugeStepHandlers[FISHING_REEL_GAUGE_STEP_COUNT];
 /* D_801E1D8C */
-extern Callback         g_FishingPopupModeHandlers[FISHING_POPUP_MODE_COUNT];
+extern PORT(const) Callback g_FishingPopupModeHandlers[FISHING_POPUP_MODE_COUNT];
 /* D_801E1DA0 */
-extern u16              g_FishingPopupScenes[FISHING_POPUP_SCENE_COUNT];
+extern u16 g_FishingPopupScenes[FISHING_POPUP_SCENE_COUNT];
 
 /* One 12-byte fishing message row: the text length, the text pointer, the
  * palette index (0xFF for none) and the display duration reloaded when the
@@ -613,31 +613,31 @@ struct FishingPanelRows {
 };
 
 /* D_801E1F14 */
-extern FishingCueColors      g_FishingCueColors;
+extern FishingCueColors g_FishingCueColors;
 /* D_801E1F20 */
-extern u8                    g_FishingPromptSets[FISHING_PROMPT_SET_COUNT][FISHING_PROMPT_SET_COLS];
+extern u8               g_FishingPromptSets[FISHING_PROMPT_SET_COUNT][FISHING_PROMPT_SET_COLS];
 /* D_801E1F44 */
-extern Callback              g_FishingPromptStepHandlers[FISHING_PROMPT_STEP_COUNT];
+extern PORT(const) Callback g_FishingPromptStepHandlers[FISHING_PROMPT_STEP_COUNT];
 /* D_801E1F78 */
-extern Callback              g_FishingStepHandlers[FISHING_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_FishingStepHandlers[FISHING_STEP_HANDLER_COUNT];
 /* D_801E1FBC */
-extern Callback              g_FishingModeModeHandlers[FISHING_MODE_HANDLER_COUNT];
+extern PORT(const) Callback g_FishingModeModeHandlers[FISHING_MODE_HANDLER_COUNT];
 /* D_801E1FD4 */
-extern Callback              g_FishingGuideIntroHandlers[FISHING_GUIDE_INTRO_COUNT];
+extern PORT(const) Callback g_FishingGuideIntroHandlers[FISHING_GUIDE_INTRO_COUNT];
 /* D_801E1FE8 */
-extern FishingGuideRyuStep   g_FishingGuideRyuSteps[FISHING_GUIDE_RYU_STEP_COUNT];
+extern FishingGuideRyuStep g_FishingGuideRyuSteps[FISHING_GUIDE_RYU_STEP_COUNT];
 /* D_801E2000 */
-extern Callback              g_FishingGuideGaugeHandlers[FISHING_GUIDE_GAUGE_HANDLERS];
+extern PORT(const) Callback g_FishingGuideGaugeHandlers[FISHING_GUIDE_GAUGE_HANDLERS];
 /* D_801E2008 */
 extern FishingGuideGaugeStep g_FishingGuideGaugeSteps[FISHING_GUIDE_GAUGE_STEPS];
 /* D_801E2014 */
-extern Callback              g_FishingGuideDepthHandlers[FISHING_GUIDE_DEPTH_COUNT];
+extern PORT(const) Callback g_FishingGuideDepthHandlers[FISHING_GUIDE_DEPTH_COUNT];
 /* D_801E2024 */
-extern FishingBannerStep     g_FishingBannerSteps[FISHING_BANNER_STEP_COUNT];
+extern FishingBannerStep g_FishingBannerSteps[FISHING_BANNER_STEP_COUNT];
 /* D_801E2048 */
-extern Callback              g_FishingGuideTechHandlers[FISHING_GUIDE_TECH_COUNT];
+extern PORT(const) Callback g_FishingGuideTechHandlers[FISHING_GUIDE_TECH_COUNT];
 /* D_801E2050 */
-extern u8                    g_FishingCells[FISHING_CELL_ROW_COUNT][FISHING_CELL_COL_COUNT];
+extern u8 g_FishingCells[FISHING_CELL_ROW_COUNT][FISHING_CELL_COL_COUNT];
 
 /* D_801E2070 */
 typedef struct FishingTechGlyph {
@@ -647,13 +647,13 @@ typedef struct FishingTechGlyph {
 
 ASSERT_SIZE(FishingTechGlyph, 0x2);
 
-extern FishingTechGlyph         g_FishingTechGlyphs[FISHING_TECH_GLYPH_COUNT];
+extern FishingTechGlyph g_FishingTechGlyphs[FISHING_TECH_GLYPH_COUNT];
 /* D_801E2074 */
-extern Callback                 g_FishingGuideReelHandlers[FISHING_GUIDE_REEL_HANDLER_COUNT];
+extern PORT(const) Callback g_FishingGuideReelHandlers[FISHING_GUIDE_REEL_HANDLER_COUNT];
 /* D_801E207C */
-extern FishingAnimationStep     g_FishingGuideReelSteps[FISHING_GUIDE_REEL_STEP_COUNT];
+extern FishingAnimationStep g_FishingGuideReelSteps[FISHING_GUIDE_REEL_STEP_COUNT];
 /* D_801E20C4 */
-extern Callback                 g_FishingGuideTensionHandlers[FISHING_GUIDE_TENSION_HANDLERS];
+extern PORT(const) Callback g_FishingGuideTensionHandlers[FISHING_GUIDE_TENSION_HANDLERS];
 /* D_801E20CC */
 extern FishingAnimationStep     g_FishingGuideTensionSteps[FISHING_GUIDE_TENSION_STEP_COUNT];
 /* D_801E2114 */
@@ -671,45 +671,45 @@ extern s32                      g_FishingLureLabel;
 /* D_801E21D4 */
 extern struct FishingMenuLabels g_FishingMenuLabels;
 /* D_801E21E0 */
-extern Callback                 g_FishingSceneModeHandlers[FISHING_SCENE_MODE_COUNT];
+extern PORT(const) Callback g_FishingSceneModeHandlers[FISHING_SCENE_MODE_COUNT];
 /* D_801E2210 */
-extern Callback                 g_FishingEntryStepHandlers[FISHING_ENTRY_STEP_COUNT];
+extern PORT(const) Callback g_FishingEntryStepHandlers[FISHING_ENTRY_STEP_COUNT];
 /* D_801E221C */
-extern Callback                 g_FishingReadyStepHandlers[FISHING_READY_STEP_COUNT];
+extern PORT(const) Callback g_FishingReadyStepHandlers[FISHING_READY_STEP_COUNT];
 /* D_801E2248 */
-extern Callback                 g_FishingCastStepHandlers[FISHING_CAST_STEP_COUNT];
+extern PORT(const) Callback g_FishingCastStepHandlers[FISHING_CAST_STEP_COUNT];
 /* D_801E2258 */
-extern Callback                 g_FishingWaitStepHandlers[FISHING_WAIT_STEP_COUNT];
+extern PORT(const) Callback g_FishingWaitStepHandlers[FISHING_WAIT_STEP_COUNT];
 /* D_801E2268 */
-extern Callback                 g_FishingHookedStepHandlers[FISHING_HOOKED_STEP_COUNT];
+extern PORT(const) Callback g_FishingHookedStepHandlers[FISHING_HOOKED_STEP_COUNT];
 /* D_801E22A4 */
-extern Callback                 g_FishingFailStepHandlers[FISHING_FAIL_STEP_COUNT];
+extern PORT(const) Callback g_FishingFailStepHandlers[FISHING_FAIL_STEP_COUNT];
 /* D_801E22B0 */
-extern Callback                 g_FishingLineBrokeHandlers[FISHING_LINE_BROKE_STEP_COUNT];
+extern PORT(const) Callback g_FishingLineBrokeHandlers[FISHING_LINE_BROKE_STEP_COUNT];
 /* D_801E22BC */
-extern Callback                 g_FishingEscapedHandlers[FISHING_ESCAPED_STEP_COUNT];
+extern PORT(const) Callback g_FishingEscapedHandlers[FISHING_ESCAPED_STEP_COUNT];
 /* D_801E22C8 */
-extern Callback                 g_FishingResetHandlers[FISHING_RESET_STEP_COUNT];
+extern PORT(const) Callback g_FishingResetHandlers[FISHING_RESET_STEP_COUNT];
 /* D_801E22D0 */
-extern Callback                 g_FishingMenuStepHandlers[FISHING_MENU_STEP_COUNT];
+extern PORT(const) Callback g_FishingMenuStepHandlers[FISHING_MENU_STEP_COUNT];
 /* D_801E22E4 */
-extern Callback                 g_FishingMenuTabHandlers[FISHING_MENU_TAB_HANDLER_COUNT];
+extern PORT(const) Callback g_FishingMenuTabHandlers[FISHING_MENU_TAB_HANDLER_COUNT];
 /* D_801E22F0 */
-extern Callback                 g_FishingMenuEquipStepHandlers[FISHING_MENU_EQUIP_STEP_COUNT];
+extern PORT(const) Callback g_FishingMenuEquipStepHandlers[FISHING_MENU_EQUIP_STEP_COUNT];
 /* D_801E22FC */
-extern Callback                 g_FishingSurveyHandlers[FISHING_SURVEY_HANDLER_COUNT];
+extern PORT(const) Callback g_FishingSurveyHandlers[FISHING_SURVEY_HANDLER_COUNT];
 /* D_801E2304 */
-extern Callback                 g_FishingExitStepHandlers[FISHING_EXIT_STEP_COUNT];
+extern PORT(const) Callback g_FishingExitStepHandlers[FISHING_EXIT_STEP_COUNT];
 /* D_801E2314 */
-extern Callback                 g_FishingFishStepHandlers[FISHING_FISH_STEP_COUNT];
+extern PORT(const) Callback g_FishingFishStepHandlers[FISHING_FISH_STEP_COUNT];
 /* D_801E2330 */
-extern struct FishingPanelRows  g_FishingPanelRows; /* the script and swim state of each swim heading */
+extern struct FishingPanelRows g_FishingPanelRows; /* the script and swim state of each swim heading */
 /* D_801E2340 */
-extern Callback                 g_FishingCellSnapStepHandlers[FISHING_CELL_SNAP_STEP_COUNT];
+extern PORT(const) Callback g_FishingCellSnapStepHandlers[FISHING_CELL_SNAP_STEP_COUNT];
 /* D_801E2348 */
-extern Callback                 g_FishingCueStepHandlers[FISHING_CUE_STEP_COUNT];
+extern PORT(const) Callback g_FishingCueStepHandlers[FISHING_CUE_STEP_COUNT];
 /* D_801E2354 */
-extern u16                      g_FishingCueEndFlags[FISHING_CUE_END_FLAG_COUNT];
+extern u16 g_FishingCueEndFlags[FISHING_CUE_END_FLAG_COUNT];
 #define FISHING_DRAW_MODE_COUNT 10
 
 /* The texture page of one fishing graphic. */

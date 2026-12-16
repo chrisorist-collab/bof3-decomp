@@ -42,6 +42,6 @@ void Area_AdvanceCountdown(void);
 void Area_WorldMapAdvanceAreaWhenPartyNear(void);
 
 #define AREA147_STEP_HANDLER_COUNT 5
-extern Callback g_AreaStepHandlers[AREA147_STEP_HANDLER_COUNT];
+extern PORT(const) Callback g_AreaStepHandlers[AREA147_STEP_HANDLER_COUNT];
 
 #endif
