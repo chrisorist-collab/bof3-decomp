@@ -13,14 +13,16 @@
 
 /* D_801F5734 */
 extern Callback g_AreaAngelTowerRingModeHandlers[];
+/* D_801F5750 */
+extern Callback g_AreaAngelTowerSparkModeHandlers[];
 
 /* One ring point: the x and y byte offsets from the effect origin. */
-extern Vec2S8 D_801F5764[];
+extern Vec2S8 g_AreaAngelTowerSpinCorners[];
 /* D_801F576C */
 #define AREA_ANGEL_TOWER_SPIN_STEP_COUNT 8
 extern Callback g_AreaAngelTowerSpinStepHandlers[AREA_ANGEL_TOWER_SPIN_STEP_COUNT];
 /* The same ring table's byte base: the spark effect reads its rows as s8 pairs. */
-extern s8       D_801F578C[];
+extern s8       g_AreaAngelTowerTrailProfile[];
 
 u8 Area_StepSparks(void);
 

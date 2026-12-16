@@ -6,7 +6,7 @@ static void Area_HeShellsDrawGate(s32 sample_height);
 
 /* func_801F44F8 */
 MATCH static void Area_HeShellsGateUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F58BC, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaHeShellsGateStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F453C */
@@ -76,7 +76,7 @@ MATCH static void Area_HeShellsDrawGate(s32 sample_height) {
         RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2],
                       &g_ScratchPadVectors[3], (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3,
                       &depth, &flag);
-        Area_ApplyTileToQuad(D_801F58C8[i], prim, 1);
+        Area_ApplyTileToQuad(g_AreaHeShellsGateTiles[i], prim, 1);
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 2, sizeof(POLY_FT4));
     }
 }
@@ -331,7 +331,7 @@ MATCH void Area_HeShellsEvent(void) {
                 held                         = *input;
                 g_ScratchPad.cells.halves[0] = held;
                 *input                       = held & 0xFFF;
-                *input |= D_801F64B8[held >> 12] << 12;
+                *input |= g_AreaHeShellsReversedDirections[held >> 12] << 12;
             }
             break;
         case 55:
@@ -449,9 +449,12 @@ done:
     SELF_SET(work);
 }
 
-Callback D_801F57BC[4] = {Area_HeShellsDialStart, Area_HeShellsDialInput, Area_HeShellsDialApply, Area_ClearActor};
+/* D_801F57BC */
+Callback g_AreaHeShellsDialModeHandlers[4] = {Area_HeShellsDialStart, Area_HeShellsDialInput, Area_HeShellsDialApply,
+                                              Area_ClearActor};
 
-u8 D_801F57CC[2][7][9] = {
+/* D_801F57CC */
+u8 g_AreaHeShellsBridgeTiles[2][7][9] = {
     {
      {238, 239, 238, 239, 238, 239, 238, 239, 238},
      {254, 255, 254, 255, 254, 255, 254, 255, 254},
@@ -472,7 +475,8 @@ u8 D_801F57CC[2][7][9] = {
      },
 };
 
-u8 D_801F584C[7][9] = {
+/* D_801F584C */
+u8 g_AreaHeShellsBridgeCellCodes[7][9] = {
     {131, 131, 132, 133, 135, 135, 132, 130, 130},
     {131, 131, 132, 133, 135, 135, 132, 130, 130},
     {131, 131, 132, 133, 135, 135, 132, 130, 130},
@@ -482,18 +486,25 @@ u8 D_801F584C[7][9] = {
     {131, 131, 132, 133, 135, 135, 132, 130, 130},
 };
 
-Callback D_801F588C[5] = {Area_HeShellsLiftStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
-                          Area_ActorAdvanceOutsidePartyCell, Area_SlideScreenDown16};
+/* D_801F588C */
+Callback g_AreaHeShellsLiftStepHandlers[5] = {Area_HeShellsLiftStart, Area_ActorAdvanceWhenPartyNear, Area_SlideScreenX,
+                                              Area_ActorAdvanceOutsidePartyCell, Area_SlideScreenDown16};
 
-u8 D_801F58A0[24] = {128, 250, 128, 250, 128, 250, 128, 250, 0, 3, 0, 0, 2, 4, 14, 2, 30, 2, 44, 2, 1, 143, 0, 0};
+/* D_801F58A0 */
+u8 g_AreaHeShellsLiftPlacements[24] = {128, 250, 128, 250, 128, 250, 128, 250, 0, 3,   0, 0,
+                                       2,   4,   14,  2,   30,  2,   44,  2,   1, 143, 0, 0};
 
-u8 D_801F58B8[4] = {1, 255, 0, 0};
+/* D_801F58B8 */
+u8 g_AreaHeShellsLiftRowScales[4] = {1, 255, 0, 0};
 
-Callback D_801F58BC[3] = {Area_HeShellsGateStart, Area_HeShellsGateWaitFlag, Area_HeShellsGateRise};
+/* D_801F58BC */
+Callback g_AreaHeShellsGateStepHandlers[3] = {Area_HeShellsGateStart, Area_HeShellsGateWaitFlag, Area_HeShellsGateRise};
 
-u32 D_801F58C8[2] = {0x1278010Du, 0x12800123u};
+/* D_801F58C8 */
+u32 g_AreaHeShellsGateTiles[2] = {0x1278010Du, 0x12800123u};
 
-s8 D_801F58D0[3][7][9] = {
+/* D_801F58D0 */
+s8 g_AreaHeShellsDialGlyphs[3][7][9] = {
     {
      {-1, 1, 0, 0, 0, 0, -1, -1, -1},
      {0, -1, -1, -1, -1, -1, 0, 0, 0},
@@ -523,7 +534,8 @@ s8 D_801F58D0[3][7][9] = {
      },
 };
 
-u8 D_801F5990[4] = {0, 0, 0, 0};
+/* D_801F5990 */
+u8 g_AreaHeShellsDialPhases[4] = {0, 0, 0, 0};
 
 u8 g_AreaExits[292] = {
     44,  2,   169, 0,   128, 4,   0,   59,  0,   2,   1,   0,   30,  2,   170, 0,   128, 28,  0,   156, 0,   2,   1,
@@ -826,4 +838,5 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        &g_AreaSteps[4],
                        Area_HeShellsInit};
 
-u8 D_801F64B8[16] = {0, 3, 6, 3, 12, 0, 6, 0, 9, 9, 0, 0, 12, 0, 0, 0};
+/* D_801F64B8 */
+u8 g_AreaHeShellsReversedDirections[16] = {0, 3, 6, 3, 12, 0, 6, 0, 9, 9, 0, 0, 12, 0, 0, 0};

@@ -14,7 +14,8 @@ MATCH void Area_Init(void) {
 }
 
 /* func_801F2CA8 */
-MATCH void Area_WorldMapShowMessage(void){WORLD_MAP_SHOW_MESSAGE(D_801F4CF8, WORLD_MAP_MESSAGE_ROWS)}
+MATCH void Area_WorldMapShowMessage(void){
+    WORLD_MAP_SHOW_MESSAGE(g_AreaDragnierWorldMapMessages, WORLD_MAP_MESSAGE_ROWS)}
 
 /* func_801F2DB0 */
 MATCH void Area_WorldMapUpdateCellType(void) {

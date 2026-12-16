@@ -1,10 +1,13 @@
 #include "area067_14.h"
 
-u8 D_801F4644[8] = {32, 32, 50, 30, 48, 44, 20, 0};
+/* D_801F4644 */
+u8 g_AreaMaekyssGorgeType3MemberSpawns[8] = {32, 32, 50, 30, 48, 44, 20, 0};
 
-u8 D_801F464C[8] = {28, 28, 48, 28, 48, 44, 20, 0};
+/* D_801F464C */
+u8 g_AreaMaekyssGorgeType1MemberClaims[8] = {28, 28, 48, 28, 48, 44, 20, 0};
 
-u8 D_801F4654[12] = {0, 0, 40, 0, 40, 38, 18, 30, 30, 0, 0, 0};
+/* D_801F4654 */
+u8 g_AreaMaekyssGorgeType4MemberClaims[12] = {0, 0, 40, 0, 40, 38, 18, 30, 30, 0, 0, 0};
 
 u8 g_AreaExits[48] = {47, 32, 67, 0, 128, 56, 0, 96, 0, 2, 1, 0, 56, 97, 67, 0, 128, 47, 0, 33, 0, 2, 5, 0,
                       25, 64, 45, 0, 0,   52, 0, 44, 0, 8, 4, 0, 53, 16, 45, 0, 0,   52, 0, 38, 1, 9, 4, 0};
@@ -250,7 +253,8 @@ u8 g_AreaCameraScript0[92] = {95, 95,  95,  31,  31,  31,  30,  160, 1,  95,  95
 
 u8* g_AreaCameraScripts[1] = {g_AreaCameraScript0};
 
-AreaDefRow D_801F5240[4] = {
+/* D_801F5240 */
+AreaDefRow g_AreaMaekyssGorgeDefRows[4] = {
     {{32, 0, 0, 0},   (PanelPiece*)AREA_PANEL_BASE          },
     {{30, 0, 0, 0},   (PanelPiece*)(AREA_PANEL_BASE + 0x500)},
     {{15, 0, 0, 0},   (PanelPiece*)(AREA_PANEL_BASE + 0x9B0)},
@@ -284,7 +288,7 @@ Callback g_AreaSteps[3] = {Area_AnswerPickMessageScript, UI_MessageAnswerSet, Ar
 
 AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaSetupLists,
-                       D_801F5240,
+                       g_AreaMaekyssGorgeDefRows,
                        NULL,
                        g_AreaScripts,
                        g_AreaScripts14,
@@ -303,12 +307,17 @@ AreaLoad g_AreaLoad = {g_AreaSetupStream,
                        g_AreaAreaScripts,
                        NULL};
 
-u16 D_801F5384[6] = {47, 48, 49, 50, 51, 52};
+/* D_801F5384 */
+u16 g_AreaMaekyssGorgePickMessages[6] = {47, 48, 49, 50, 51, 52};
 
-u16 D_801F5390[6] = {56, 57, 58, 59, 60, 61};
+/* D_801F5390 */
+u16 g_AreaMaekyssGorgeAnswerMessages[6] = {56, 57, 58, 59, 60, 61};
 
-u16 D_801F539C[2] = {62, 63};
+/* D_801F539C */
+u16 g_AreaMaekyssGorgePromptMessages[2] = {62, 63};
 
-s32 D_801F53A0 = 0;
+/* D_801F53A0 */
+s32 g_AreaMaekyssGorgeRippleCellX = 0;
 
-s32 D_801F53A4 = 0;
+/* D_801F53A4 */
+s32 g_AreaMaekyssGorgeRippleCellY = 0;

@@ -5,7 +5,7 @@ static void Area_DreamDrawSpiral(s32 timer);
 
 /* func_801F2C04 */
 MATCH void Area_DreamSpiralUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F3554, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaDreamSpiralStepHandlers, SELF(Actor)->header.step);
     Area_DreamDrawSpiral(SELF(Actor)->timer);
 }
 
@@ -154,10 +154,10 @@ MATCH void Area_DreamDrawTileRing(void) {
 
             g_ScratchPadVectors[0].vx =
                 (SELF(Actor)->pos.x.fixed >> 9) +
-                (s16)((rsin((j << 8) + (u8)(g_FrameCount << 4) * D_801F355C[i & 1]) >> 6) * 3 - 0x4000);
+                (s16)((rsin((j << 8) + (u8)(g_FrameCount << 4) * g_AreaTileRingSigns[i & 1]) >> 6) * 3 - 0x4000);
             g_ScratchPadVectors[0].vy =
                 (SELF(Actor)->pos.y.fixed >> 9) +
-                (s16)((rcos((j << 8) + (u8)(g_FrameCount << 4) * D_801F355C[i & 1]) >> 6) * 3 - 0x4000);
+                (s16)((rcos((j << 8) + (u8)(g_FrameCount << 4) * g_AreaTileRingSigns[i & 1]) >> 6) * 3 - 0x4000);
             g_ScratchPadVectors[0].vz = -0x180 - ((u8)(SELF(Actor)->timer - (i << 4)) << 1);
             RotTransPers(g_ScratchPadVectors, (s32*)&tile->x0, &depth, &flag);
 
@@ -195,11 +195,13 @@ MATCH static void Area_DreamWaitBattleEnd(void) {
     g_ScriptState->cursor -= 2;
 }
 
-Callback D_801F3554[2] = {Effect_ClearTimerNextStep, Area_DreamSpiralAdvance};
+/* D_801F3554 */
+Callback g_AreaDreamSpiralStepHandlers[2] = {Effect_ClearTimerNextStep, Area_DreamSpiralAdvance};
 
-s8 D_801F355C[4]    = {0x01, 0xFF, 0x01, 0x02};
+/* D_801F355C */
+s8 g_AreaTileRingSigns[4] = {0x01, 0xFF, 0x01, 0x02};
 /* D_801F3560 */
-s8 g_AreaExits[720] = {
+s8 g_AreaExits[720]       = {
     0x57, 0x26, 0x8D, 0x00, 0x00, 0x25, 0x80, 0x32, 0x00, 0x04, 0x03, 0x00, 0x57, 0x27, 0x8D, 0x00, 0x00, 0x25, 0x80,
     0x32, 0x00, 0x04, 0x03, 0x00, 0x57, 0x28, 0x8D, 0x00, 0x00, 0x25, 0x80, 0x32, 0x00, 0x04, 0x03, 0x00, 0x57, 0x29,
     0x8D, 0x00, 0x00, 0x25, 0x80, 0x32, 0x00, 0x04, 0x03, 0x00, 0x43, 0x22, 0x8E, 0x00, 0x00, 0x23, 0x80, 0x17, 0x00,

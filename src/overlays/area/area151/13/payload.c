@@ -1,7 +1,8 @@
 #include "area151_13.h"
 
 /* The world-map entry keys: g_GameEntryAreaId and the script mode it selects. */
-WorldMapKey D_801F4CE8[7] = {
+/* D_801F4CE8 */
+WorldMapKey g_AreaKombinatWorldMapEntryKeys[7] = {
     {0x007B, 0x02, 0x00},
     {0x009B, 0x08, 0x00},
     {0x007F, 0x04, 0x00},

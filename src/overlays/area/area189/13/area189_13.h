@@ -47,12 +47,12 @@ extern u8       D_801F624C[];
 extern s8       D_801F6254[][3];
 extern s8       D_801F6284[];
 extern s8       D_801F6285[];
-extern u8       D_801F62F0[];
+extern u8       g_AreaReturnFacingJitters[];
 
 /* D_801F62F4 */
 extern Callback g_AreaDesertMapLeaderStepHandlers[];
 /* The eight-direction unit step table: the x and y words of the entry, 1/16 of a tile per unit. */
-extern Offset2  D_801F6308[];
+extern Offset2  g_AreaDirectionOffsets[];
 
 /* The per-facing entry seeds: the area id and the entry tile's x and y high
  * halves, one byte each, plus the four facing jitters Area_DesertMapExitButton adds. */
@@ -77,6 +77,6 @@ void Area_StartEvent32(void);
 void Area_StartEvent32Step1(void);
 void Area_DesertMapInit(void);
 
-extern void* D_801F62A0[];
+extern void* g_AreaScripts[];
 
 #endif

@@ -601,11 +601,11 @@ MATCH void Area_RelayPlatformInit(void) {
     if (g_GameCellType == 1) {
         for (i = 0; i < 7; i++) {
             for (j = 0; j < 7; j++) {
-                Area_RelayPlatformSetCellBlock(j, i, D_801F5BC8[i][j]);
+                Area_RelayPlatformSetCellBlock(j, i, g_AreaRelayPlatformCellCodes[i][j]);
             }
         }
         for (j = 0; j < 7; j++) {
-            LOW(D_801F5C18[j]) = LOW(D_801F5BFC[j]);
+            LOW(D_801F5C18[j]) = LOW(g_AreaRelayPlatformGridNibbles[j]);
         }
         if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x28) == 0) {
             Area_CellSetCode(0x11, 0xAD, 0x50);

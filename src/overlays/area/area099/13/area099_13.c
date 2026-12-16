@@ -49,7 +49,7 @@ MATCH void Area_RiseStep(void) {
 
     actor = SELF(Actor);
     if (actor->counter != 0) {
-        actor->pos.y.fixed -= D_801F4990[actor->counter & 0xF] << 11;
+        actor->pos.y.fixed -= g_AreaMountBoumoreRiseOffsets[actor->counter & 0xF] << 11;
         actor->counter--;
         g_CurrentActor->script_cursor -= 2;
     } else {

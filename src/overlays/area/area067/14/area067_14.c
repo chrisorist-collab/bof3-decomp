@@ -21,9 +21,9 @@ MATCH static void Area_RippleStart(void) {
     DVECTOR         screen;
     u8              scratch[32];
 
-    quad       = (AreaRippleQuad*)&SELF(Actor)->vel.x;
-    D_801F53A0 = TO_COORD(28);
-    D_801F53A4 = TO_COORD(24);
+    quad                          = (AreaRippleQuad*)&SELF(Actor)->vel.x;
+    g_AreaMaekyssGorgeRippleCellX = TO_COORD(28);
+    g_AreaMaekyssGorgeRippleCellY = TO_COORD(24);
     Camera_SetMatrix(scratch);
 
     pos[0] = g_Actors[0].pos.x.fixed;
@@ -188,7 +188,7 @@ MATCH static void Area_RippleDrawRays(AreaRippleQuad* quad) {
     u16      angle;
 
     GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
-    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
+    Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(DR_MODE));
     i = 0;
     do {
         angle = quad->height + (i << 9);
@@ -200,12 +200,12 @@ MATCH static void Area_RippleDrawRays(AreaRippleQuad* quad) {
         LOH(prim->y1) = quad->y + ((quad->radius * rsin(angle)) >> ((i & 1) + 12));
         PSX_SET_NEUTRAL_RGB(prim);
         setRGB1(prim, 0, 0, 0);
-        Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(LINE_G2));
+        Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(LINE_G2));
         i++;
     } while (i < 8);
     Area_RippleDrawDisc(quad);
     GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
-    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
+    Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(DR_MODE));
 }
 
 /* func_801F3394 */
@@ -217,7 +217,7 @@ MATCH static void Area_RippleDrawDisc(AreaRippleQuad* quad) {
     s16     r;
 
     GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
-    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
+    Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(DR_MODE));
 
     r = quad->radius >> 2;
     i = -r;
@@ -232,17 +232,17 @@ MATCH static void Area_RippleDrawDisc(AreaRippleQuad* quad) {
             /* kept: the tile's y0 at 0xA; the field store schedules into the cell call's delay slot. */
             *(s16*)&((u8*)tile)[0xA] = quad->y + i;
             setRGB0(tile, 0x40, 0x40, 0x40);
-            Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(TILE_1));
+            Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(TILE_1));
             tile++;
             *tile                    = tile[-1];
             /* kept: the second tile's x0 at 0x8; the field store schedules into the cell call's delay slot. */
             *(s16*)&((u8*)tile)[0x8] = quad->x - half;
-            Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(TILE_1));
+            Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(TILE_1));
             i++;
         } while (i <= r);
     }
     GFX_SET_DRAW_MODE(GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100));
-    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
+    Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(DR_MODE));
 }
 
 /* Draws the ripple as eight rings of sixteen shaded quads between two draw-mode packets. */
@@ -257,7 +257,7 @@ MATCH static void Area_RippleDrawRings(AreaRippleQuad* quad) {
     u8       j;
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 0x380, 0x100), NULL);
-    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
+    Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(DR_MODE));
     i = 0;
     do {
         ring       = (quad->radius * i) / 8;
@@ -282,13 +282,13 @@ MATCH static void Area_RippleDrawRings(AreaRippleQuad* quad) {
             setRGB1(prim, 0, 0, 0);
             setRGB2(prim, 0x40, 0x40, 0x40);
             setRGB3(prim, 0x40, 0x40, 0x40);
-            Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(POLY_G4));
+            Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(POLY_G4));
             j++;
         } while (j < 16);
         i++;
     } while (i < 8);
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100), NULL);
-    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
+    Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(DR_MODE));
 }
 
 /* Draws the grey two-pixel bar at row[0] from row[1] - row[2] to row[1] + row[2], clamped to row[4]..row[5]. */
@@ -315,7 +315,7 @@ MATCH static void Area_DropDraw(s16* row) {
     /* Halfword stores, not members: the cell loads stay behind them. */
     LOH(prim->x1) = LOH(prim->x3) = (u16)row[0] + 2;
     PSX_SET_NEUTRAL_RGB(prim);
-    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(POLY_F4));
+    Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(POLY_F4));
 }
 
 typedef struct AreaDropRow {
@@ -385,7 +385,7 @@ MATCH static void Area_RippleDrawCurtain(AreaRippleQuad* quad) {
     u8       i;
 
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 1, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100), NULL);
-    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
+    Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(DR_MODE));
     shade = quad->angle;
     angle = 0;
     for (i = 0; i < 8; i++) {
@@ -421,10 +421,10 @@ MATCH static void Area_RippleDrawCurtain(AreaRippleQuad* quad) {
         }
         setRGB2(prim, color, color, color);
         setRGB3(prim, color, color, color);
-        Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(POLY_G4));
+        Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(POLY_G4));
     }
     SetDrawMode(GFX_CURSOR(DR_MODE), 0, 0, GetTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 0x380, 0x100), NULL);
-    Area_CellAddPrim(D_801F53A0, D_801F53A4, 4, sizeof(DR_MODE));
+    Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(DR_MODE));
 }
 
 /* func_801F3D54 */
@@ -452,7 +452,7 @@ MATCH void Area_AnswerPickMessageScript(void) {
     s8 sel;
 
     sel                      = g_UIMessageChoice;
-    g_UIMessageState.request = D_801F5384[sel];
+    g_UIMessageState.request = g_AreaMaekyssGorgePickMessages[sel];
     if (sel >= 0) {
         if (sel >= 5) {
             if (sel == 5) {
@@ -464,7 +464,7 @@ MATCH void Area_AnswerPickMessageScript(void) {
 
 /* func_801F3E50 */
 MATCH void UI_MessageAnswerSet(void) {
-    g_UIMessageState.request = D_801F5390[g_UIMessageChoice];
+    g_UIMessageState.request = g_AreaMaekyssGorgeAnswerMessages[g_UIMessageChoice];
 }
 
 /* func_801F3E7C */
@@ -472,7 +472,7 @@ MATCH void Area_AnswerGorgeScript5(void) {
     s8 sel;
 
     sel                      = g_UIMessageChoice;
-    g_UIMessageState.request = D_801F539C[sel];
+    g_UIMessageState.request = g_AreaMaekyssGorgePromptMessages[sel];
     if (sel < 2) {
         if (sel >= 0) {
             g_ScriptVars[0] = 5;
@@ -520,7 +520,7 @@ MATCH void Area_SpawnPartySlot0Actor(void) {
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][0];
     y         = g_Game.members[0].pos.y.fixed;
     x         = g_Game.members[0].pos.x.fixed;
-    selection = D_801F4644[index];
+    selection = g_AreaMaekyssGorgeType3MemberSpawns[index];
     result    = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[0].pos.z.fixed);
     if ((u8)result != GAME_NONE) {
         SELF(Actor)->param.value = result;
@@ -539,7 +539,7 @@ MATCH void Area_SpawnPartySlot1Actor(void) {
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][1];
     y         = g_Game.members[1].screen_y.signed_value;
     x         = g_Game.members[1].screen_x.signed_value;
-    selection = D_801F4644[index];
+    selection = g_AreaMaekyssGorgeType3MemberSpawns[index];
     result    = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[1].pos.z.fixed);
     if ((u8)result != GAME_NONE) {
         SELF(Actor)->param.value = result;
@@ -558,7 +558,7 @@ MATCH void Area_SpawnPartySlot2Actor(void) {
     index     = g_SaveData.party.order[PARTY_ORDER_FIELD][2];
     y         = g_Game.members[2].screen_y.signed_value;
     x         = g_Game.members[2].screen_x.signed_value;
-    selection = D_801F4644[index];
+    selection = g_AreaMaekyssGorgeType3MemberSpawns[index];
     result    = Actor_SpawnAt(3, 0, selection, x, y, g_Game.members[2].pos.z.fixed);
     if ((u8)result != GAME_NONE) {
         SELF(Actor)->param.value = result;
@@ -569,42 +569,42 @@ MATCH void Area_SpawnPartySlot2Actor(void) {
 /* Area_ClaimPartySlot0Type3 */
 /* func_801F4124 */
 MATCH void Area_ClaimPartySlot0Type3(void) {
-    Area_ClaimPartyActor(0, D_801F4644, 3);
+    Area_ClaimPartyActor(0, g_AreaMaekyssGorgeType3MemberSpawns, 3);
 }
 
 /* Area_ClaimPartySlot1Type3 */
 /* Area_ClaimPartySlot1Type3 */
 /* func_801F41A4 */
 MATCH void Area_ClaimPartySlot1Type3(void) {
-    Area_ClaimPartyActor(1, D_801F4644, 3);
+    Area_ClaimPartyActor(1, g_AreaMaekyssGorgeType3MemberSpawns, 3);
 }
 
 /* Area_ClaimPartySlot2Type3 */
 /* Area_ClaimPartySlot2Type3 */
 /* func_801F4224 */
 MATCH void Area_ClaimPartySlot2Type3(void) {
-    Area_ClaimPartyActor(2, D_801F4644, 3);
+    Area_ClaimPartyActor(2, g_AreaMaekyssGorgeType3MemberSpawns, 3);
 }
 
 /* Area_ClaimPartySlot0Type1 */
 /* Area_ClaimPartySlot0Type1 */
 /* func_801F42A4 */
 MATCH void Area_ClaimPartySlot0Type1(void) {
-    Area_ClaimPartyActor(0, D_801F464C, 1);
+    Area_ClaimPartyActor(0, g_AreaMaekyssGorgeType1MemberClaims, 1);
 }
 
 /* Area_ClaimPartySlot1Type1 */
 /* Area_ClaimPartySlot1Type1 */
 /* func_801F4324 */
 MATCH void Area_ClaimPartySlot1Type1(void) {
-    Area_ClaimPartyActor(1, D_801F464C, 1);
+    Area_ClaimPartyActor(1, g_AreaMaekyssGorgeType1MemberClaims, 1);
 }
 
 /* Area_ClaimPartySlot2Type1 */
 /* Area_ClaimPartySlot2Type1 */
 /* func_801F43A4 */
 MATCH void Area_ClaimPartySlot2Type1(void) {
-    Area_ClaimPartyActor(2, D_801F464C, 1);
+    Area_ClaimPartyActor(2, g_AreaMaekyssGorgeType1MemberClaims, 1);
 }
 
 /* func_801F4424 */
@@ -637,7 +637,7 @@ MATCH void Area_StopSequence(void) {
 /* Area_ClaimPartySlot0Type4 */
 /* func_801F449C */
 MATCH void Area_ClaimPartySlot0Type4(void) {
-    Area_ClaimPartyActor(0, D_801F4654, 4);
+    Area_ClaimPartyActor(0, g_AreaMaekyssGorgeType4MemberClaims, 4);
 }
 
 /* func_801F451C */

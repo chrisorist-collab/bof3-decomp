@@ -22,11 +22,11 @@ MATCH void Area_WorldMapShowSpot(void) {
             if ((Area_CellGetCode(COORD_INT(g_Game.members[0].pos.x), COORD_INT(g_Game.members[0].pos.y)) &
                  BYTE_MASK) == 0xA1) {
                 for (index = 0; index < 7; index++) {
-                    if (g_GameArea.request_area_id == D_801F5338[index][0]) {
+                    if (g_GameArea.request_area_id == g_AreaKombinatWorldMapSpots[index][0]) {
                         break;
                     }
                 }
-                UI_MessageStartArea((s16)D_801F5338[index][g_ScenarioState.scenario_id]);
+                UI_MessageStartArea((s16)g_AreaKombinatWorldMapSpots[index][g_ScenarioState.scenario_id]);
             } else {
                 blank = 0x5C;
                 slot  = 0;
@@ -39,7 +39,7 @@ MATCH void Area_WorldMapShowSpot(void) {
                     }
                     if (g_SaveData.fish_best_catch[id & BYTE_MASK] != 0) {
                         if ((id & BYTE_MASK) == 0x16) {
-                            src = D_801F5420;
+                            src = g_AreaKombinatWorldMapManilloName;
                         } else {
                             src = Item_GetRecord(ITEM_CATEGORY_ITEM, (id + 0x38) & BYTE_MASK);
                         }
@@ -77,5 +77,5 @@ MATCH void Area_WorldMapShowSpot(void) {
 
 /* func_801F2E5C */
 MATCH void Area_WorldMapUpdateCellType(void) {
-    AREA_STEP_WORLDMAP_CELL(D_801F542C);
+    AREA_STEP_WORLDMAP_CELL(g_AreaKombinatWorldMapCellTypeStepHandlers);
 }

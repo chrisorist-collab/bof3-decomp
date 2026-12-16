@@ -8,10 +8,10 @@
 
 /* D_801F3DD8 */
 extern Callback g_AreaModeHandlers[];
-extern Callback D_801F3DE4[];
-extern Callback D_801F3DF8[];
-extern Callback D_801F3E00[];
-extern u8*      D_801F4A88;
+extern Callback g_AreaJunkBoatEffectModeHandlers[];
+extern Callback g_AreaJunkBoatEffectBurstStepHandlers[];
+extern Callback g_AreaJunkBoatRingModeHandlers[];
+extern u8*      g_AreaJunkBoatEffectSlotCursor;
 
 /* The spawn slot's draw and step; the update passes the slot it advances. */
 /* func_801F3560 */

@@ -6,22 +6,22 @@
 
 #include "overlays/area/worlds/world02.h"
 
-extern Callback D_801F407C[];
+extern Callback g_AreaWyndiaPortalBeamModeHandlers[];
 /* D_801F4084 */
 extern Callback g_AreaModeHandlers[];
-extern u16      D_801F4F5C[];
-extern Callback D_801F4F68[];
+extern u16      g_AreaWyndiaPortalChoiceMessages[];
+extern Callback g_AreaWyndiaPortalPillarModeHandlers[];
 
 void Area_ActorSnapToGround(void);
 void Area_DrawActorLightPillar(void);
 
 extern u8  D_801F4090[];
-extern u8* D_801F4360[];
+extern u8* g_AreaWyndiaPortalScripts[];
 extern u8  D_801F4394[];
-extern u8* D_801F4790[];
+extern u8* g_AreaWyndiaPortalScripts14[];
 extern u8  D_801F47E0[];
-extern u8* D_801F4850[];
-extern u8  D_801F485C[];
+extern u8* g_AreaWyndiaPortalSetupLists[];
+extern u8  g_AreaWyndiaPortalDefQuads[];
 s32        Area_WyndiaBasementStepTrigger(s32 x, s32 y);
 
 void Area_WyndiaBasementInitCells(void);

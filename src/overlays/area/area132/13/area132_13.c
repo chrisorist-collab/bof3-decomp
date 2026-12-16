@@ -41,7 +41,7 @@ MATCH void Area_DoNothing(void) {
 
 /* func_801F2DB0 */
 MATCH static void Area_RunEffectMode(void) {
-    SYS_DISPATCH_BYTE(D_801F3DE4, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaJunkBoatEffectModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2DF4 */
@@ -84,7 +84,7 @@ MATCH void Area_EffectStreamDrain(void) {
 
 /* func_801F2F54 */
 MATCH static void Area_RunEffectBurst(void) {
-    SYS_DISPATCH_BYTE(D_801F3DF8, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaJunkBoatEffectBurstStepHandlers, SELF(Actor)->header.step);
 }
 
 /* func_801F2F98 */
@@ -118,7 +118,7 @@ MATCH static void Area_EffectBurstDrain(void) {
 
 /* func_801F307C */
 MATCH static void Area_RunZubloRing(void) {
-    SYS_DISPATCH_BYTE(D_801F3E00, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaJunkBoatRingModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F30C0 */
@@ -235,14 +235,14 @@ MATCH static void Area_InitEffectSlot(u8* effect) {
 MATCH u8* Area_FindFreeEffectRow(void) {
     u8 i;
 
-    D_801F4A88 = AREA_WORK_AS(u8);
-    i          = 0u;
+    g_AreaJunkBoatEffectSlotCursor = AREA_WORK_AS(u8);
+    i                              = 0u;
     do {
-        if (D_801F4A88[0] != 0u) {
-            D_801F4A88 += 0x18;
+        if (g_AreaJunkBoatEffectSlotCursor[0] != 0u) {
+            g_AreaJunkBoatEffectSlotCursor += 0x18;
             i += 1u;
         } else {
-            return D_801F4A88;
+            return g_AreaJunkBoatEffectSlotCursor;
         }
     } while (i < 32u);
     return 0;
@@ -252,11 +252,11 @@ MATCH u8* Area_FindFreeEffectRow(void) {
 MATCH static void Area_ClearEffectRows(void) {
     u8 i;
 
-    D_801F4A88 = AREA_WORK_AS(u8);
-    i          = 0u;
+    g_AreaJunkBoatEffectSlotCursor = AREA_WORK_AS(u8);
+    i                              = 0u;
     do {
-        D_801F4A88[0] = 0u;
-        D_801F4A88 += 0x18;
+        g_AreaJunkBoatEffectSlotCursor[0] = 0u;
+        g_AreaJunkBoatEffectSlotCursor += 0x18;
         i += 1u;
     } while (i < 32u);
 }
@@ -268,29 +268,31 @@ MATCH static u8 Area_UpdateEffectSlots(void) {
     u8 index;
 
     Camera_SetMatrix(scratch);
-    result     = 0;
-    D_801F4A88 = AREA_WORK_AS(u8);
-    index      = 0;
+    result                         = 0;
+    g_AreaJunkBoatEffectSlotCursor = AREA_WORK_AS(u8);
+    index                          = 0;
     do {
-        if (D_801F4A88[0] != 0u) {
+        if (g_AreaJunkBoatEffectSlotCursor[0] != 0u) {
             if (SELF(Actor)->header.mode == 0) {
-                ((AreaSpawnSlot*)D_801F4A88)->pos.x.fixed += 8192;
-                ((AreaSpawnSlot*)D_801F4A88)->radius += 8;
-                D_801F4A88[3] -= 2;
+                ((AreaSpawnSlot*)g_AreaJunkBoatEffectSlotCursor)->pos.x.fixed += 8192;
+                ((AreaSpawnSlot*)g_AreaJunkBoatEffectSlotCursor)->radius += 8;
+                g_AreaJunkBoatEffectSlotCursor[3] -= 2;
             } else {
-                ((AreaSpawnSlot*)D_801F4A88)->pos.x.fixed += 8192;
-                ((AreaSpawnSlot*)D_801F4A88)->pos.x.fixed += rcos(D_801F4A88[0x17] << 8);
-                ((AreaSpawnSlot*)D_801F4A88)->pos.z.fixed += rsin(D_801F4A88[0x17] << 8) << 8;
-                D_801F4A88[3] -= 2;
+                ((AreaSpawnSlot*)g_AreaJunkBoatEffectSlotCursor)->pos.x.fixed += 8192;
+                ((AreaSpawnSlot*)g_AreaJunkBoatEffectSlotCursor)->pos.x.fixed +=
+                    rcos(g_AreaJunkBoatEffectSlotCursor[0x17] << 8);
+                ((AreaSpawnSlot*)g_AreaJunkBoatEffectSlotCursor)->pos.z.fixed +=
+                    rsin(g_AreaJunkBoatEffectSlotCursor[0x17] << 8) << 8;
+                g_AreaJunkBoatEffectSlotCursor[3] -= 2;
             }
-            if (--D_801F4A88[2] == 0) {
-                D_801F4A88[0] = 0;
+            if (--g_AreaJunkBoatEffectSlotCursor[2] == 0) {
+                g_AreaJunkBoatEffectSlotCursor[0] = 0;
             }
-            Area_DrawEffectSlot((AreaSpawnSlot*)D_801F4A88);
+            Area_DrawEffectSlot((AreaSpawnSlot*)g_AreaJunkBoatEffectSlotCursor);
             result = 1;
         }
         index += 1;
-        D_801F4A88 += 0x18;
+        g_AreaJunkBoatEffectSlotCursor += 0x18;
     } while (index < 32u);
     return result;
 }
@@ -397,8 +399,10 @@ MATCH static void Area_ColonyDrawGradient(void) {
 }
 
 /* D_801F3DD8 */
-Callback g_AreaModeHandlers[3] = {Area_EffectStart, Area_SpawnPeriodicEffect, Area_DoNothing};
-Callback D_801F3DE4[2]         = {Area_RunStep, Area_RunEffectBurst};
+Callback g_AreaModeHandlers[3]               = {Area_EffectStart, Area_SpawnPeriodicEffect, Area_DoNothing};
+/* D_801F3DE4 */
+Callback g_AreaJunkBoatEffectModeHandlers[2] = {Area_RunStep, Area_RunEffectBurst};
 /* D_801F3DEC */
-Callback g_AreaStepHandlers[3] = {Area_EffectStreamStart, Area_EffectStreamStep, Area_EffectStreamDrain};
-Callback D_801F3DF8[2]         = {Area_EffectBurstStart, Area_EffectBurstDrain};
+Callback g_AreaStepHandlers[3]               = {Area_EffectStreamStart, Area_EffectStreamStep, Area_EffectStreamDrain};
+/* D_801F3DF8 */
+Callback g_AreaJunkBoatEffectBurstStepHandlers[2] = {Area_EffectBurstStart, Area_EffectBurstDrain};

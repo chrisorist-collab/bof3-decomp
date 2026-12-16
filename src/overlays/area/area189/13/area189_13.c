@@ -844,8 +844,8 @@ MATCH static void Area_DesertMapStartMove(void) {
     s32 ground;
 
     SELF(Actor)->timer = 8;
-    SELF(Actor)->vel.x = D_801F6308[SELF(Actor)->direction].x * 2;
-    SELF(Actor)->vel.y = D_801F6308[SELF(Actor)->direction].y * 2;
+    SELF(Actor)->vel.x = g_AreaDirectionOffsets[SELF(Actor)->direction].x * 2;
+    SELF(Actor)->vel.y = g_AreaDirectionOffsets[SELF(Actor)->direction].y * 2;
     ground             = Area_DesertMapSampleHeight(SELF(Actor)->pos.x.fixed + SELF(Actor)->vel.x * SELF(Actor)->timer,
                                                     SELF(Actor)->pos.y.fixed + SELF(Actor)->vel.y * SELF(Actor)->timer);
     SELF(Actor)->vel.z = (TO_COORD(ground) - SELF(Actor)->pos.z.fixed) / SELF(Actor)->timer;
@@ -959,11 +959,12 @@ MATCH static void Area_DesertMapStepArrive(void) {
                 if ((COORD_INT(SELF(Actor)->pos.x) >> 8) == 0x14 && (COORD_INT(SELF(Actor)->pos.y) >> 8) == 0x14) {
                     SYS_SetFlag(g_SaveData.scene_event_flags, 0x8E);
                 }
-                g_GameEntryAreaId              = AREA_ID_DESERT_BATTLEFIELD;
-                g_GameEntryPosX                = TO_COORD(25);
-                g_GameEntryPosY                = TO_COORD(25);
-                g_GameEntryFacing              = 4;
-                g_SaveData.return_point.facing = (SELF(Actor)->direction + D_801F62F0[RANDOM_MASK(3)]) & 0xF;
+                g_GameEntryAreaId = AREA_ID_DESERT_BATTLEFIELD;
+                g_GameEntryPosX   = TO_COORD(25);
+                g_GameEntryPosY   = TO_COORD(25);
+                g_GameEntryFacing = 4;
+                g_SaveData.return_point.facing =
+                    (SELF(Actor)->direction + g_AreaReturnFacingJitters[RANDOM_MASK(3)]) & 0xF;
                 Game_RequestAreaChange(g_GameEntryAreaId, g_GameEntryPosX, g_GameEntryPosY, g_GameEntryFacing);
             } else if (!GAME_SCRIPT_ACTIVE()) {
                 if (!(g_Game.walk_flags & AREA_WALK_ENTRY_PENDING) &&
@@ -999,7 +1000,7 @@ MATCH static u8 Area_DesertMapExitButton(void) {
         g_SaveData.return_point.y       = SELF(Actor)->pos.y.fixed;
         g_SaveData.return_point.area_id = g_GameAreaId;
         g_SaveData.return_point.pending++;
-        g_SaveData.return_point.facing = (SELF(Actor)->direction + D_801F62F0[RANDOM_MASK(3)]) & 0xF;
+        g_SaveData.return_point.facing = (SELF(Actor)->direction + g_AreaReturnFacingJitters[RANDOM_MASK(3)]) & 0xF;
         Game_RequestAreaChange(g_GameEntryAreaId, g_GameEntryPosX, g_GameEntryPosY, g_GameEntryFacing);
         return 1;
     }

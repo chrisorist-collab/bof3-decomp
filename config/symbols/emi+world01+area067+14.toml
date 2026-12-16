@@ -42,3 +42,12 @@ Area_GorgeInteractPeco = { addr = 0x801F451C, type = "func", source = "Clears in
 Area_GorgeClearCellCode = { addr = 0x801F45BC, type = "func", source = "Clears the cell code at (37, 11) in Maekyss Gorge." }
 Area_StartGeneFoundEvent = { addr = 0x801F45E4, type = "func", source = "Scene_StartEvent(44) is SCENE_EVENT_GENE_FOUND" }
 g_AreaModeHandlers = { addr = 0x801F4624, type = "Callback", size = 0x20, source = "routine table dispatched by Area_RunMode (Mode byte)" }
+g_AreaMaekyssGorgeType3MemberSpawns = { addr = 0x801F4644, type = "u8", size = 0x8, source = "Type-3 party actor spawn indices passed to Area_ClaimPartyActor." }
+g_AreaMaekyssGorgeType1MemberClaims = { addr = 0x801F464C, type = "u8", size = 0x8, source = "Type-1 party actor claim indices passed to Area_ClaimPartyActor." }
+g_AreaMaekyssGorgeType4MemberClaims = { addr = 0x801F4654, type = "u8", size = 0xC, source = "Type-4 party actor claim indices passed to Area_ClaimPartyActor." }
+g_AreaMaekyssGorgeDefRows = { addr = 0x801F5240, type = "AreaDefRow", size = 0x20, source = "g_AreaLoad.def_rows for Maekyss Gorge." }
+g_AreaMaekyssGorgePickMessages = { addr = 0x801F5384, type = "u16", size = 0xC, source = "Message IDs queued by Area_AnswerPickMessageScript." }
+g_AreaMaekyssGorgeAnswerMessages = { addr = 0x801F5390, type = "u16", size = 0xC, source = "Message IDs indexed by g_UIMessageChoice in UI_MessageAnswerSet." }
+g_AreaMaekyssGorgePromptMessages = { addr = 0x801F539C, type = "u16", size = 0x4, source = "Message IDs queued by Area_AnswerGorgeScript5." }
+g_AreaMaekyssGorgeRippleCellX = { addr = 0x801F53A0, type = "s32", size = 0x4, source = "Ripple center X coordinate used by Area_RippleDrawRays and Area_RippleDrawDisc." }
+g_AreaMaekyssGorgeRippleCellY = { addr = 0x801F53A4, type = "s32", size = 0x4, source = "Ripple center Y coordinate used by Area_RippleDrawRays and Area_RippleDrawDisc." }

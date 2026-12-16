@@ -32,5 +32,14 @@ Area_RunPillarMode = { addr = 0x801F3C98, type = "func", source = "dispatch tabl
 Area_ActorSnapToGround = { addr = 0x801F3CDC, type = "func", source = "Stores the ground height Area_HeightSample returns at the actor position, shifted left 16, at byte 0x3C and adds 1 to header.mode (byte 0x01)." }
 Area_DrawActorLightPillar = { addr = 0x801F3D28, type = "func", source = "draws a light pillar at the actor's position" }
 Area_DrawLightPillar = { addr = 0x801F3D70, type = "func", source = "Draws a pillar of light at pos: sixteen semi-transparent Gouraud quads from a ring of radius 32 at pos to the same ring 0x800 units higher, shaded 0x20 or 0x24 by the frame parity and stepped by 4 per segment." }
+g_AreaWyndiaPortalBeamModeHandlers = { addr = 0x801F407C, type = "Callback", size = 0x8, source = "Mode handlers dispatched by Area_DispatchMode and Area_RunBeamMode." }
 g_AreaModeHandlers = { addr = 0x801F4084, type = "Callback", size = 0xC, source = "same reads as g_AreaModeHandlers in emi/world01/area042/13" }
+g_AreaWyndiaPortalScripts = { addr = 0x801F4360, type = "u8*", size = 0x34, source = "g_AreaLoad.scripts pointer table for Wyndia Basement Teleporter." }
+g_AreaWyndiaPortalScripts14 = { addr = 0x801F4790, type = "u8*", size = 0x50, source = "g_AreaLoad.scripts_14 and actor_indices for Wyndia Basement Teleporter." }
+g_AreaWyndiaPortalCameraScripts = { addr = 0x801F4804, type = "u8*", size = 0x8, source = "g_AreaLoad.camera_scripts pointer table for Wyndia Basement Teleporter." }
+g_AreaWyndiaPortalSetupLists = { addr = 0x801F4850, type = "u8*", size = 0xC, source = "g_AreaLoad.setup_lists pointer table for Wyndia Basement Teleporter." }
+g_AreaWyndiaPortalDefQuads = { addr = 0x801F485C, type = "u8", size = 0x690, source = "Panel quads backing g_AreaDefRows[0].quads in Wyndia Basement Teleporter." }
+g_AreaWyndiaPortalAreaScripts = { addr = 0x801F4EF4, type = "Callback", size = 0x24, source = "g_AreaLoad.area_scripts and steps for Wyndia Basement Teleporter." }
 g_AreaLoad = { addr = 0x801F4F18, type = "AreaLoad", size = 0x44, source = "Area program header." }
+g_AreaWyndiaPortalChoiceMessages = { addr = 0x801F4F5C, type = "u16", size = 0xC, source = "Message IDs indexed by teleporter menu choice in Area_WyndiaBasementChoiceDestination." }
+g_AreaWyndiaPortalPillarModeHandlers = { addr = 0x801F4F68, type = "Callback", size = 0x8, source = "Mode handlers dispatched by Area_RunPillarMode." }

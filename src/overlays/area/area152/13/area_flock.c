@@ -5,7 +5,7 @@
 
 /* func_801F4038 */
 MATCH static void Area_RunFlockMode(void) {
-    SYS_DISPATCH_BYTE(D_801F4E04, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaDragnierWorldMapFlockModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Shared code, placed here for link order. */
@@ -13,7 +13,7 @@ MATCH static void Area_RunFlockMode(void) {
 
 /* func_801F448C */
 MATCH static void Area_RunMode2(void) {
-    SYS_DISPATCH_BYTE(D_801F4E28, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaDragnierWorldMapCellActorModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* Each access reloads the work cell: the stores go through its pointer, which

@@ -12,8 +12,8 @@ extern Callback g_AreaModeHandlers[];
 /* D_801F489C */
 extern Callback g_AreaRelayPlatformSlideStepHandlers[];
 /* One byte per cell of the 7x7 cell grid, read by Area_RelayPlatformInit. */
-extern u8       D_801F5BC8[7][7];
-extern u8       D_801F5BFC[][4];
+extern u8       g_AreaRelayPlatformCellCodes[7][7];
+extern u8       g_AreaRelayPlatformGridNibbles[][4];
 /* The cell grid's nibble table: four bytes per row, one nibble per cell. */
 extern u8       D_801F5C18[][4];
 /* g_SceneEventStep read unsigned: Area_RelayPlatformEvent switches on a byte load. */

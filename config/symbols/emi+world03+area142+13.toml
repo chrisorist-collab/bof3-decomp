@@ -8,6 +8,8 @@ Area_DreamDrawTileRing = { addr = 0x801F3118, type = "func", source = "Draws the
 Area_RunSubStep = { addr = 0x801F3414, type = "func", source = "dispatch table indexed by the actor unk_04" }
 Area_DreamWaitBattleStart = { addr = 0x801F3458, type = "func", source = "Waits for g_ScriptVars[0] == 1; hides actor and advances to sub-step 1 when battle starts." }
 Area_DreamWaitBattleEnd = { addr = 0x801F34D0, type = "func", source = "Waits for battle to end, unhides actor, selects script from direction, and returns to sub-step 0." }
+g_AreaDreamSpiralStepHandlers = { addr = 0x801F3554, type = "Callback", size = 0x8, source = "Step handlers dispatched by Area_DreamSpiralUpdate." }
+g_AreaTileRingSigns = { addr = 0x801F355C, type = "s8", size = 0x4, source = "Alternating ring rotation signs indexed by Area_DreamDrawTileRing." }
 g_AreaExits = { addr = 0x801F3560, type = "s8", size = 0x2D0, source = "Exit records of the area program, 12 bytes each, read by Area_RequestLinkAtCell through AreaLoad.exits." }
 g_AreaSetupStream = { addr = 0x801F3830, type = "s8", size = 0x88, source = "Setup stream of the area program, run by Area_RunSetupStream when the area loads." }
 g_AreaScript0 = { addr = 0x801F38B8, type = "s8", size = 0x4, source = "Actor script 0, run by Script_Run through AreaLoad.scripts." }

@@ -109,14 +109,14 @@ MATCH static s32 Area_SparksStep(void) {
     u16          i;
     u8           life;
 
-    active     = 0;
-    D_801F5310 = 0;
+    active                          = 0;
+    g_AreaDragnierSurfaceSparkCount = 0;
     Camera_SetMatrix(&camera);
     spark = AREA_SPRITE_SPARKS;
     i     = 0;
     do {
         if (spark->active != 0) {
-            D_801F5310++;
+            g_AreaDragnierSurfaceSparkCount++;
             step           = spark->z_delta + 0x20000;
             spark->z_delta = step;
             spark->pos.vz += step;
@@ -341,13 +341,14 @@ MATCH static void Area_DragnierSurfaceDrawRing(s32 height, s32 y, s32 flag) {
         prim->r0 = prim->g0 = prim->b0 = 0x50;
         prim->clut                     = getClut(0, 485);
         prim->tpage                    = getTPage(TPAGE_DEPTH_8BIT, TPAGE_ABR_HALF, (flag << 7) + 0x140, 256);
-        setUV4(prim, D_801F4320[flag].x + ((rsin(i << 7) * height) >> 16),
-               D_801F4320[flag].y + ((rcos(i << 7) * height) >> 16),
-               D_801F4320[flag].x + ((rsin((i + 1) << 7) * height) >> 16),
-               D_801F4320[flag].y + ((rcos((i + 1) << 7) * height) >> 16),
-               D_801F4320[flag].x + ((rsin(i << 7) * y) >> 16), D_801F4320[flag].y + ((rcos(i << 7) * y) >> 16),
-               D_801F4320[flag].x + ((rsin((i + 1) << 7) * y) >> 16),
-               D_801F4320[flag].y + ((rcos((i + 1) << 7) * y) >> 16));
+        setUV4(prim, g_AreaDragnierSurfaceRingTexOrigins[flag].x + ((rsin(i << 7) * height) >> 16),
+               g_AreaDragnierSurfaceRingTexOrigins[flag].y + ((rcos(i << 7) * height) >> 16),
+               g_AreaDragnierSurfaceRingTexOrigins[flag].x + ((rsin((i + 1) << 7) * height) >> 16),
+               g_AreaDragnierSurfaceRingTexOrigins[flag].y + ((rcos((i + 1) << 7) * height) >> 16),
+               g_AreaDragnierSurfaceRingTexOrigins[flag].x + ((rsin(i << 7) * y) >> 16),
+               g_AreaDragnierSurfaceRingTexOrigins[flag].y + ((rcos(i << 7) * y) >> 16),
+               g_AreaDragnierSurfaceRingTexOrigins[flag].x + ((rsin((i + 1) << 7) * y) >> 16),
+               g_AreaDragnierSurfaceRingTexOrigins[flag].y + ((rcos((i + 1) << 7) * y) >> 16));
 
         Area_CellAddPrim(SELF(Actor)->pos.x.fixed, SELF(Actor)->pos.y.fixed, 0, sizeof(POLY_FT4));
     }
@@ -504,7 +505,7 @@ MATCH void Area_DragnierDimPalettes(s32 shift) {
 /* Dispatch the scratchpad state byte through the overlay's handler table. */
 /* func_801F3F04 */
 MATCH static void Area_RunPillarMode(void) {
-    SYS_DISPATCH_BYTE(D_801F5308, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaDragnierSurfacePillarModeHandlers, SELF(Actor)->header.mode);
 }
 
 #include "overlays/area/shared/Area_ActorSnapToGround.inc.c"

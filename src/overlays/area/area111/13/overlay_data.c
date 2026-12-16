@@ -27,9 +27,10 @@ u8       D_801F48A8[408] ALIGNED(4)                         = {
     0x3D, 0x02, 0x00, 0x00, 0xFF, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xF8, 0x07, 0x01, 0x00,
     0x01, 0x0A, 0x00, 0xDE, 0x00, 0x01, 0x40, 0x00, 0xAC, 0x00, 0xD6, 0xF4, 0xFA, 0x40, 0x00, 0x0A, 0x00, 0xDE, 0x04,
     0xDE, 0x01, 0xDE, 0x05, 0xAC, 0x80, 0x01, 0x40, 0x00};
-void* D_801F4A40[4] ALIGNED(4)   = {(void*)((u8*)D_801F48A8 + 0x170), (void*)((u8*)D_801F48A8 + 0x174),
-                                    (void*)((u8*)D_801F48A8 + 0x178), (void*)((u8*)D_801F48A8 + 0x184)};
-u8    D_801F4A50[128] ALIGNED(4) = {
+/* D_801F4A40 */
+void* g_AreaRelayPlatformScripts[4] ALIGNED(4) = {(void*)((u8*)D_801F48A8 + 0x170), (void*)((u8*)D_801F48A8 + 0x174),
+                                                  (void*)((u8*)D_801F48A8 + 0x178), (void*)((u8*)D_801F48A8 + 0x184)};
+u8    D_801F4A50[128] ALIGNED(4)               = {
     0xF3, 0x00, 0x01, 0x02, 0x00, 0x00, 0x00, 0x00, 0xC3, 0x03, 0x04, 0x04, 0xF3, 0x05, 0x04, 0x04, 0x01, 0x00, 0x00,
     0x00, 0xDE, 0x02, 0xAC, 0x08, 0x5F, 0x5F, 0xDE, 0x03, 0xAD, 0x80, 0xDE, 0x06, 0xAC, 0x00, 0xF8, 0x04, 0xDE, 0x08,
     0xDB, 0x85, 0xEF, 0x00, 0x00, 0x00, 0x82, 0xDE, 0x02, 0x83, 0x50, 0x50, 0xAD, 0x80, 0xDE, 0x06, 0xF8, 0x04, 0xDE,
@@ -37,13 +38,18 @@ u8    D_801F4A50[128] ALIGNED(4) = {
     0x8C, 0x94, 0x9F, 0xE3, 0x04, 0xEF, 0x00, 0x00, 0xEF, 0x00, 0x00, 0x00, 0xA0, 0x00, 0x8C, 0x92, 0x9F, 0xA1, 0x03,
     0x8C, 0x91, 0x9F, 0xA2, 0xA1, 0x05, 0x85, 0xA0, 0x00, 0xD8, 0x00, 0x00, 0x00, 0xE8, 0x02, 0xAD, 0x08, 0x5F, 0x5F,
     0xDE, 0x07, 0xD8, 0x00, 0x00, 0x00, 0x0D, 0x0A, 0x80, 0x06, 0x80, 0x83, 0xA2, 0xEF};
-u8* D_801F4AD0[11] = {(u8*)D_801F4A50 + 0x6C, (u8*)D_801F4A50 + 0x78, (u8*)D_801F4A50,        (u8*)D_801F4A50 + 0x8,
-                      (u8*)D_801F4A50 + 0xC,  (u8*)D_801F4A50 + 0x14, (u8*)D_801F4A50 + 0x2C, (u8*)D_801F4A50 + 0x3C,
-                      (u8*)D_801F4A50 + 0x4C, (u8*)D_801F4A50 + 0x54, (u8*)D_801F4A50 + 0x58};
-u8  D_801F4AFC[16] ALIGNED(4) = {0xF9, 0x0D, 0xF1, 0x02, 0x10, 0xD0, 0x00, 0x00,
-                                 0x01, 0xFD, 0xD0, 0x00, 0x00, 0x06, 0xFE, 0xFF};
-u8* D_801F4B0C[1]             = {(u8*)D_801F4AFC};
-u8  D_801F4B10[4120]          = {
+/* D_801F4AD0 */
+u8* g_AreaRelayPlatformScripts14[11] = {(u8*)D_801F4A50 + 0x6C, (u8*)D_801F4A50 + 0x78, (u8*)D_801F4A50,
+                                        (u8*)D_801F4A50 + 0x8,  (u8*)D_801F4A50 + 0xC,  (u8*)D_801F4A50 + 0x14,
+                                        (u8*)D_801F4A50 + 0x2C, (u8*)D_801F4A50 + 0x3C, (u8*)D_801F4A50 + 0x4C,
+                                        (u8*)D_801F4A50 + 0x54, (u8*)D_801F4A50 + 0x58};
+/* D_801F4AFC */
+u8  g_AreaRelayPlatformSetupChain0[16] ALIGNED(4) = {0xF9, 0x0D, 0xF1, 0x02, 0x10, 0xD0, 0x00, 0x00,
+                                                     0x01, 0xFD, 0xD0, 0x00, 0x00, 0x06, 0xFE, 0xFF};
+/* D_801F4B0C */
+u8* g_AreaRelayPlatformSetupLists[1]              = {(u8*)g_AreaRelayPlatformSetupChain0};
+/* D_801F4B10 */
+u8  g_AreaRelayPlatformDefQuads[4120]             = {
     0x03, 0x00, 0x20, 0x00, 0x20, 0x00, 0x70, 0xFF, 0x20, 0x00, 0x20, 0x00, 0xB0, 0xFF, 0x40, 0x00, 0x20, 0x00, 0x70,
     0xFF, 0x40, 0x00, 0x20, 0x00, 0xB0, 0xFF, 0x00, 0x00, 0x00, 0xF0, 0x00, 0x00, 0x2B, 0x90, 0x2B, 0x9F, 0x24, 0x90,
     0x24, 0x9F, 0x03, 0x00, 0xE0, 0xFF, 0x20, 0x00, 0x70, 0xFF, 0xC0, 0xFF, 0x20, 0x00, 0x70, 0xFF, 0xE0, 0xFF, 0x20,
@@ -264,34 +270,37 @@ u8  D_801F4B10[4120]          = {
 };
 
 AreaDefRow g_AreaDefRows[3] = {
-    {{0x4C, 0x02, 0x00, 0x90}, (PanelPiece*)D_801F4B10          },
-    {{0x0F, 0x02, 0x00, 0x90}, (PanelPiece*)(D_801F4B10 + 0xBE0)},
-    {{0x0C, 0x00, 0x02, 0x80}, (PanelPiece*)(D_801F4B10 + 0xE38)}
+    {{0x4C, 0x02, 0x00, 0x90}, (PanelPiece*)g_AreaRelayPlatformDefQuads          },
+    {{0x0F, 0x02, 0x00, 0x90}, (PanelPiece*)(g_AreaRelayPlatformDefQuads + 0xBE0)},
+    {{0x0C, 0x00, 0x02, 0x80}, (PanelPiece*)(g_AreaRelayPlatformDefQuads + 0xE38)}
 };
 
-u8       D_801F5B40[24] ALIGNED(4) = {0x00, 0x00, 0xF0, 0xFF, 0xA0, 0xFF, 0x00, 0x00, 0x40, 0x00, 0xA0, 0xFF,
-                                      0xC0, 0xFF, 0xE0, 0xFF, 0xA0, 0xFF, 0x40, 0x00, 0xE0, 0xFF, 0xA0, 0xFF};
-Callback D_801F5B58[11] ALIGNED(4) = {(Callback)UI_MessageAnswerSelect,
-                                      (Callback)Area_RelayPlatformConfirmEntry,
-                                      (Callback)Area_RelayPlatformSyncLeaderAngle,
-                                      (Callback)Area_RelayPlatformMarkCell,
-                                      (Callback)Area_RelayPlatformAttachAtLeader,
-                                      (Callback)Area_RelayPlatformSetMemberBit,
-                                      (Callback)Area_RelayPlatformWaitMemberBit,
-                                      (Callback)Area_RelayPlatformPlaceMember,
-                                      (Callback)Area_RelayPlatformAttachAhead,
-                                      (Callback)Area_RelayPlatformSlideAhead,
-                                      (Callback)Area_RelayPlatformSlideToTarget};
+/* D_801F5B40 */
+u8       g_AreaRelayPlatformRoutePoints[24] ALIGNED(4)  = {0x00, 0x00, 0xF0, 0xFF, 0xA0, 0xFF, 0x00, 0x00,
+                                                           0x40, 0x00, 0xA0, 0xFF, 0xC0, 0xFF, 0xE0, 0xFF,
+                                                           0xA0, 0xFF, 0x40, 0x00, 0xE0, 0xFF, 0xA0, 0xFF};
+/* D_801F5B58 */
+Callback g_AreaRelayPlatformStepHandlers[11] ALIGNED(4) = {(Callback)UI_MessageAnswerSelect,
+                                                           (Callback)Area_RelayPlatformConfirmEntry,
+                                                           (Callback)Area_RelayPlatformSyncLeaderAngle,
+                                                           (Callback)Area_RelayPlatformMarkCell,
+                                                           (Callback)Area_RelayPlatformAttachAtLeader,
+                                                           (Callback)Area_RelayPlatformSetMemberBit,
+                                                           (Callback)Area_RelayPlatformWaitMemberBit,
+                                                           (Callback)Area_RelayPlatformPlaceMember,
+                                                           (Callback)Area_RelayPlatformAttachAhead,
+                                                           (Callback)Area_RelayPlatformSlideAhead,
+                                                           (Callback)Area_RelayPlatformSlideToTarget};
 /* D_801F5B84 */
-AreaLoad g_AreaLoad                = {
+AreaLoad g_AreaLoad                                     = {
     D_801F48A8 + 0xE4,
-    D_801F4B0C,
+    g_AreaRelayPlatformSetupLists,
     g_AreaDefRows,
-    D_801F5B40,
-    D_801F4A40,
-    &D_801F4AD0[2],
-    &D_801F4AD0[5],
-    D_801F4AD0,
+    g_AreaRelayPlatformRoutePoints,
+    g_AreaRelayPlatformScripts,
+    &g_AreaRelayPlatformScripts14[2],
+    &g_AreaRelayPlatformScripts14[5],
+    g_AreaRelayPlatformScripts14,
     D_801F48A8,
     NULL,
     NULL,
@@ -300,12 +309,13 @@ AreaLoad g_AreaLoad                = {
     2,
     0,
     0,
-    D_801F5B58,
+    g_AreaRelayPlatformStepHandlers,
     NULL,
-    &D_801F5B58[2],
+    &g_AreaRelayPlatformStepHandlers[2],
     Area_RelayPlatformInit,
 };
-u8 D_801F5BC8[7][7] ALIGNED(4) = {
+/* D_801F5BC8 */
+u8 g_AreaRelayPlatformCellCodes[7][7] ALIGNED(4) = {
     {0x00, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10},
     {0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10},
     {0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10},
@@ -314,7 +324,8 @@ u8 D_801F5BC8[7][7] ALIGNED(4) = {
     {0x00, 0x10, 0x10, 0x10, 0x10, 0x10, 0x00},
     {0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10}
 };
-u8 D_801F5BFC[14][4] = {
+/* D_801F5BFC */
+u8 g_AreaRelayPlatformGridNibbles[14][4] = {
     {0x20, 0x00, 0x00, 0x0F},
     {0x00, 0x00, 0x00, 0x0F},
     {0x00, 0x00, 0x00, 0x0F},

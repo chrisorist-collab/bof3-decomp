@@ -8,14 +8,14 @@
 
 /* D_80146954 declared in sys/actor.h. */
 extern Callback g_AreaModeHandlers[];
-extern u8       D_801F4644[];
-extern u8       D_801F464C[];
-extern u8       D_801F4654[];
-extern u16      D_801F5384[];
-extern u16      D_801F5390[];
-extern u16      D_801F539C[];
-extern s32      D_801F53A0;
-extern s32      D_801F53A4;
+extern u8       g_AreaMaekyssGorgeType3MemberSpawns[];
+extern u8       g_AreaMaekyssGorgeType1MemberClaims[];
+extern u8       g_AreaMaekyssGorgeType4MemberClaims[];
+extern u16      g_AreaMaekyssGorgePickMessages[];
+extern u16      g_AreaMaekyssGorgeAnswerMessages[];
+extern u16      g_AreaMaekyssGorgePromptMessages[];
+extern s32      g_AreaMaekyssGorgeRippleCellX;
+extern s32      g_AreaMaekyssGorgeRippleCellY;
 
 /* The ring a mode draws: the screen origin, the radius and vertical span of its
  * quads, and the angle its points step by. It overlays the task's velocity

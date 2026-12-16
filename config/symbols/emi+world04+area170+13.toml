@@ -38,3 +38,14 @@ Area_HeShellsStepHook = { addr = 0x801F53A4, type = "func", source = "starts the
 Area_HeShellsOpenDialEvent = { addr = 0x801F5698, type = "func", source = "Starts scene event 0x25 at step 0x28 to open the dial console and clears event flag 126." }
 Area_HeShellsSetEventFlag103 = { addr = 0x801F56E0, type = "func", source = "area170 routine; role read from the body, the PC port routine at the same address agrees" }
 Area_HeShellsOpenChest = { addr = 0x801F5708, type = "func", source = "Opens the HE Shells weapon chest, setting event flag 121 and displaying MSG_AREA170_FOUND_HE_SHELLS." }
+g_AreaHeShellsDialModeHandlers = { addr = 0x801F57BC, type = "Callback", size = 0x10, source = "Mode handlers dispatched by Area_HeShellsDialUpdate." }
+g_AreaHeShellsBridgeTiles = { addr = 0x801F57CC, type = "u8", size = 0x7E, source = "Bridge tile OR-masks applied by Area_HeShellsSetMap." }
+g_AreaHeShellsBridgeCellCodes = { addr = 0x801F584C, type = "u8", size = 0x3F, source = "Bridge cell collision codes applied by Area_HeShellsSetMap." }
+g_AreaHeShellsLiftStepHandlers = { addr = 0x801F588C, type = "Callback", size = 0x14, source = "Step handlers dispatched by Area_HeShellsLiftUpdate." }
+g_AreaHeShellsLiftPlacements = { addr = 0x801F58A0, type = "u8", size = 0x18, source = "Lift Z offsets and cell coordinates read by Area_HeShellsLiftStart." }
+g_AreaHeShellsLiftRowScales = { addr = 0x801F58B8, type = "u8", size = 0x4, source = "Lift row direction scales read by Area_Update." }
+g_AreaHeShellsGateStepHandlers = { addr = 0x801F58BC, type = "Callback", size = 0xC, source = "Step handlers dispatched by Area_HeShellsGateUpdate." }
+g_AreaHeShellsGateTiles = { addr = 0x801F58C8, type = "u32", size = 0x8, source = "Gate tile words passed to Area_ApplyTileToQuad in Area_HeShellsDrawGate." }
+g_AreaHeShellsDialGlyphs = { addr = 0x801F58D0, type = "s8", size = 0xBD, source = "7x9 glyph wheels drawn by Area_HeShellsDrawPanel and summed by Area_HeShellsSetMap." }
+g_AreaHeShellsDialPhases = { addr = 0x801F5990, type = "u8", size = 0x4, source = "Per-dial rotation phases updated by Area_HeShellsDialInput." }
+g_AreaHeShellsReversedDirections = { addr = 0x801F64B8, type = "u8", size = 0x10, source = "D-pad direction remapping table applied by Area_HeShellsEvent." }

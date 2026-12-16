@@ -9,7 +9,7 @@
 /* D_801F4988 */
 extern Callback g_AreaRiseHandlers[];
 
-extern s8 D_801F4990[];
+extern s8 g_AreaMountBoumoreRiseOffsets[];
 
 /* D_801F49A0 */
 extern Callback g_AreaHopHandlers[];

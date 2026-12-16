@@ -56,6 +56,14 @@ Area_AngelTowerSetVoiceFlags5 = { addr = 0x801F55F4, type = "func", source = "Se
 Area_AngelTowerBranchPartyMember = { addr = 0x801F5608, type = "func", source = "Advances script cursor by 0/3/6/9 for Adult Nina, Momo, Rei, or Peco." }
 Area_ShowEntryDenied = { addr = 0x801F56EC, type = "func", source = "Shows the holy-ground or permit message of the entry check" }
 g_AreaAngelTowerRingModeHandlers = { addr = 0x801F5734, type = "Callback", size = 0x1C, source = "routine table dispatched by Area_AngelTowerRingUpdate (Mode byte)" }
+g_AreaAngelTowerSparkModeHandlers = { addr = 0x801F5750, type = "Callback", size = 0x14, source = "Mode handlers dispatched by Area_AngelTowerSparkUpdate." }
+g_AreaAngelTowerSpinCorners = { addr = 0x801F5764, type = "Vec2S8", size = 0x8, source = "Four corner deltas scaled for trail and quad vertices in Angel Tower spin effects." }
 g_AreaAngelTowerSpinStepHandlers = { addr = 0x801F576C, type = "Callback", size = 0x20, source = "table Area_AngelTowerSpinUpdate dispatches by its mode, step or sub-step index" }
+g_AreaAngelTowerTrailProfile = { addr = 0x801F578C, type = "s8", size = 0x44, source = "Trail profile (vz, vy) pairs read by Area_AngelTowerDrawTrail." }
 g_AreaAngelTowerSkyStepHandlers = { addr = 0x801F57D0, type = "Callback", size = 0x40, source = "table Area_AngelTowerSkyUpdate dispatches by its mode, step or sub-step index" }
+g_AreaAngelTowerOutsideScripts = { addr = 0x801F5C34, type = "void*", size = 0x3C, source = "g_AreaLoad.scripts pointer table for Angel Tower Outside." }
+g_AreaAngelTowerOutsideScripts14 = { addr = 0x801F6158, type = "u8*", size = 0x44, source = "g_AreaLoad.scripts_14 and actor_indices for Angel Tower Outside." }
+g_AreaAngelTowerOutsideCameraScripts = { addr = 0x801F61F4, type = "u8*", size = 0x8, source = "g_AreaLoad.camera_scripts pointer table for Angel Tower Outside." }
+g_AreaAngelTowerOutsideSetupLists = { addr = 0x801F627C, type = "u8*", size = 0x1C, source = "g_AreaLoad.setup_lists pointer table for Angel Tower Outside." }
+g_AreaAngelTowerOutsideAreaScripts = { addr = 0x801F6298, type = "Callback", size = 0x10, source = "g_AreaLoad.area_scripts callback table for Angel Tower Outside." }
 g_AreaLoad = { addr = 0x801F62A8, type = "AreaLoad", size = 0x44, source = "Area program header." }

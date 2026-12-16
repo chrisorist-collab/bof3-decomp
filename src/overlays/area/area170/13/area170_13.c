@@ -11,14 +11,14 @@ static void Area_HeShellsFillTriangle(s16 x0, s16 y0, s16 x1, s16 y1, s16 x2, s1
 
 /* func_801F2CF8 */
 MATCH static void Area_HeShellsDialUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F57BC, SELF(Actor)->header.mode);
+    SYS_DISPATCH_BYTE(g_AreaHeShellsDialModeHandlers, SELF(Actor)->header.mode);
 }
 
 /* func_801F2D3C */
 MATCH void Area_HeShellsDialStart(void) {
     SELF(Actor)->header.mode++;
     SELF(Actor)->screen_x       = 5;
-    SELF(Actor)->sprite_section = &D_801F5990[SELF(Actor)->vars[3]];
+    SELF(Actor)->sprite_section = &g_AreaHeShellsDialPhases[SELF(Actor)->vars[3]];
 }
 
 static inline u8* Area_HeShellsDialCell(Actor* actor) {
@@ -49,9 +49,9 @@ MATCH void Area_HeShellsDialInput(void) {
 
     if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CONFIRM]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
-        actor                        = SELF(Actor);
-        D_801F5990[actor->vars[3]]   = *Area_HeShellsDialCell(actor);
-        g_SaveData.scene_event_timer = 1;
+        actor                                    = SELF(Actor);
+        g_AreaHeShellsDialPhases[actor->vars[3]] = *Area_HeShellsDialCell(actor);
+        g_SaveData.scene_event_timer             = 1;
         SELF(Actor)->header.mode += 1;
     } else if ((g_PadStates[0].pressed & g_InputMasks[MENU_INPUT_CANCEL]) != 0) {
         SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 6));
@@ -126,9 +126,9 @@ MATCH static void Area_HeShellsDrawPanel(s32 x, s32 y) {
                           (s16)(y + 0x5A), 0, 0x80, 0, 1);
     Area_HeShellsFillQuad((s16)(x + 0x131), y, (s16)(x + 0x136), (s16)(y + 5), (s16)(x + 0x131), (s16)(y + 0x5A),
                           (s16)(x + 0x136), (s16)(y + 0x55), 0, 0x80, 0, 1);
-    Area_HeShellsDrawDial((s16)(x + 9), (s16)(y + 0xA), D_801F58D0[0][0], D_801F5990[0]);
-    Area_HeShellsDrawDial((s16)(x + 0x6D), (s16)(y + 0xA), D_801F58D0[1][0], D_801F5990[1]);
-    Area_HeShellsDrawDial((s16)(x + 0xD1), (s16)(y + 0xA), D_801F58D0[2][0], D_801F5990[2]);
+    Area_HeShellsDrawDial((s16)(x + 9), (s16)(y + 0xA), g_AreaHeShellsDialGlyphs[0][0], g_AreaHeShellsDialPhases[0]);
+    Area_HeShellsDrawDial((s16)(x + 0x6D), (s16)(y + 0xA), g_AreaHeShellsDialGlyphs[1][0], g_AreaHeShellsDialPhases[1]);
+    Area_HeShellsDrawDial((s16)(x + 0xD1), (s16)(y + 0xA), g_AreaHeShellsDialGlyphs[2][0], g_AreaHeShellsDialPhases[2]);
 
     panel_x = x - 1;
     if (((g_FrameCount >> 4) & 1) == 0) {
@@ -230,21 +230,21 @@ MATCH void Area_HeShellsSetMap(void) {
             sum = 0;
             if (hidden != 0) {
                 for (k = 0; (u8)k < 3; k++) {
-                    index   = D_801F5990[(u8)k] + col;
+                    index   = g_AreaHeShellsDialPhases[(u8)k] + col;
                     wrapped = index;
                     if (wrapped >= 9) {
                         wrapped = index - 9;
                     }
-                    sum += (u8)D_801F58D0[(u8)k][(u8)row][wrapped];
+                    sum += (u8)g_AreaHeShellsDialGlyphs[(u8)k][(u8)row][wrapped];
                 }
                 if ((u8)sum != 0) {
                     sum = 1;
                 }
             }
-            Area_CellSetCode((u8)col + 0x16, (u8)row + 0x8E, D_801F584C[(u8)row][(u8)col] * (u8)sum);
+            Area_CellSetCode((u8)col + 0x16, (u8)row + 0x8E, g_AreaHeShellsBridgeCellCodes[(u8)row][(u8)col] * (u8)sum);
             cell  = &AREA_MAP_TILES[AREA_MAP_GRID_ROW((u8)row + 0x8E)[(u8)col + 0x16]];
             *cell = *cell & ~0xFF;
-            *cell |= D_801F57CC[sum][(u8)row][(u8)col];
+            *cell |= g_AreaHeShellsBridgeTiles[sum][(u8)row][(u8)col];
             cell_id = Area_CellGetId((u8)col + 0x16, (u8)row + 0x8E);
             if (cell_id != 0) {
                 Area_ApplyTileToQuad(*cell, &g_AreaCellPrims[cell_id][0], 2);
@@ -257,7 +257,7 @@ MATCH void Area_HeShellsSetMap(void) {
 
 /* func_801F3BE8 */
 MATCH static void Area_HeShellsLiftUpdate(void) {
-    SYS_DISPATCH_BYTE(D_801F588C, SELF(Actor)->header.step);
+    SYS_DISPATCH_BYTE(g_AreaHeShellsLiftStepHandlers, SELF(Actor)->header.step);
 }
 
 /* Shared code, placed here for link order. */
@@ -277,10 +277,10 @@ MATCH void Area_HeShellsLiftStart(void) {
     pair                          = entry * 2;
     work->direction               = COORD_INT(work->pos.y) == 0;
     cell                          = SELF(Actor);
-    COORD_INT(cell->pos.x)        = AREA_PAYLOAD_FIELD(D_801F58A0, u8, 0xC, pair);
-    COORD_INT(cell->pos.y)        = AREA_PAYLOAD_FIELD(D_801F58A0, u8, 0xD, pair);
+    COORD_INT(cell->pos.x)        = AREA_PAYLOAD_FIELD(g_AreaHeShellsLiftPlacements, u8, 0xC, pair);
+    COORD_INT(cell->pos.y)        = AREA_PAYLOAD_FIELD(g_AreaHeShellsLiftPlacements, u8, 0xD, pair);
     height                        = Area_HeightSample(cell->pos.x.fixed, cell->pos.y.fixed);
-    COORD_INT(SELF(Actor)->pos.z) = -height / 2 - AREA_PAYLOAD_FIELD(D_801F58A0, u16, 0, pair);
+    COORD_INT(SELF(Actor)->pos.z) = -height / 2 - AREA_PAYLOAD_FIELD(g_AreaHeShellsLiftPlacements, u16, 0, pair);
     SELF(Actor)->screen_y         = 0;
     SELF(Actor)->header.step += 1;
     AREA_ENTRY_CELL_AWAY_STEP(192, 1)

@@ -1,9 +1,10 @@
 #include "area082_13.h"
 
-s8       D_801F578C[68] ALIGNED(4) = {0,  0,  0,  1,  1,  0,  1,  -1, 1,  -2, 2,  -3, 2,  -1, 2,  0,  2,
-                                      1,  3,  3,  3,  2,  4,  1,  5,  1,  6,  0,  7,  -1, 8,  -1, 9,  0,
-                                      10, 1,  10, 0,  10, 0,  11, 0,  11, -1, 12, -1, 12, -1, 12, 0,  12,
-                                      1,  13, 2,  13, 2,  14, 1,  15, 1,  16, 0,  17, 0,  18, 0,  19, 0};
+/* D_801F578C */
+s8 g_AreaAngelTowerTrailProfile[68] ALIGNED(4) = {0,  0,  0,  1,  1,  0,  1,  -1, 1,  -2, 2,  -3, 2,  -1, 2,  0,  2,
+                                                  1,  3,  3,  3,  2,  4,  1,  5,  1,  6,  0,  7,  -1, 8,  -1, 9,  0,
+                                                  10, 1,  10, 0,  10, 0,  11, 0,  11, -1, 12, -1, 12, -1, 12, 0,  12,
+                                                  1,  13, 2,  13, 2,  14, 1,  15, 1,  16, 0,  17, 0,  18, 0,  19, 0};
 /* D_801F57D0 */
 Callback g_AreaAngelTowerSkyStepHandlers[16] ALIGNED(4) = {
     (Callback)Area_AngelTowerSkyStart,        (Callback)Area_AngelTowerSkyWaitDim,
@@ -71,7 +72,8 @@ u8 D_801F5810[1060] ALIGNED(4) = {
     0xA2, 0xE2, 0x00, 0x40, 0xA1, 0x00, 0xC8, 0x05, 0x82, 0x0B, 0x00, 0x00, 0x00, 0x0A, 0x00, 0x50, 0x06, 0x10, 0x03,
     0x40, 0x00, 0x40, 0x01, 0x0A, 0x01, 0x04, 0x10, 0x03, 0x40, 0x02, 0x40, 0x03, 0x0A, 0x02, 0xA1, 0x10, 0xC8, 0x07,
     0x82, 0xA1, 0x11, 0xC8, 0x05, 0x02, 0xA1, 0x00, 0xF0, 0x0B, 0x0A, 0x03, 0xF0, 0x0B, 0x00};
-void* D_801F5C34[15] ALIGNED(4) = {
+/* D_801F5C34 */
+void* g_AreaAngelTowerOutsideScripts[15] ALIGNED(4) = {
     (void*)((u8*)D_801F5810 + 0x210), (void*)((u8*)D_801F5810 + 0x214), (void*)((u8*)D_801F5810 + 0x224),
     (void*)((u8*)D_801F5810 + 0x234), (void*)((u8*)D_801F5810 + 0x244), (void*)((u8*)D_801F5810 + 0x254),
     (void*)((u8*)D_801F5810 + 0x2A8), (void*)((u8*)D_801F5810 + 0x304), (void*)((u8*)D_801F5810 + 0x308),
@@ -145,20 +147,22 @@ u8 D_801F5C70[1256] ALIGNED(4) = {
     0x00, 0x52, 0x0E, 0x29, 0x00, 0x00, 0x52, 0x0E, 0x05, 0x00, 0x00, 0x52, 0x02, 0xEC, 0x01, 0xA2, 0xA1, 0x23, 0xE3,
     0x3F, 0xA2, 0xA1, 0x00, 0xEF, 0xA1, 0x21, 0x93, 0x00, 0x2D, 0x9F, 0xA0, 0x00, 0xEF, 0x00, 0x00, 0x00, 0xEF, 0x00,
     0x00, 0x00};
-u8* D_801F6158[17]            = {(u8*)D_801F5C70,         (u8*)D_801F5C70 + 0x8,   (u8*)D_801F5C70 + 0x10,
-                                 (u8*)D_801F5C70 + 0x18,  (u8*)D_801F5C70 + 0x1C,  (u8*)D_801F5C70 + 0x24,
-                                 (u8*)D_801F5C70 + 0xB8,  (u8*)D_801F5C70 + 0x11C, (u8*)D_801F5C70 + 0x160,
-                                 (u8*)D_801F5C70 + 0x1B4, (u8*)D_801F5C70 + 0x1E0, (u8*)D_801F5C70 + 0x210,
-                                 (u8*)D_801F5C70 + 0x2C4, (u8*)D_801F5C70 + 0x418, (u8*)D_801F5C70 + 0x4B0,
-                                 (u8*)D_801F5C70 + 0x4D8, (u8*)D_801F5C70 + 0x4E4};
-u8  D_801F619C[88] ALIGNED(4) = {
+/* D_801F6158 */
+u8* g_AreaAngelTowerOutsideScripts14[17] = {(u8*)D_801F5C70,         (u8*)D_801F5C70 + 0x8,   (u8*)D_801F5C70 + 0x10,
+                                            (u8*)D_801F5C70 + 0x18,  (u8*)D_801F5C70 + 0x1C,  (u8*)D_801F5C70 + 0x24,
+                                            (u8*)D_801F5C70 + 0xB8,  (u8*)D_801F5C70 + 0x11C, (u8*)D_801F5C70 + 0x160,
+                                            (u8*)D_801F5C70 + 0x1B4, (u8*)D_801F5C70 + 0x1E0, (u8*)D_801F5C70 + 0x210,
+                                            (u8*)D_801F5C70 + 0x2C4, (u8*)D_801F5C70 + 0x418, (u8*)D_801F5C70 + 0x4B0,
+                                            (u8*)D_801F5C70 + 0x4D8, (u8*)D_801F5C70 + 0x4E4};
+u8  D_801F619C[88] ALIGNED(4)            = {
     0xE8, 0x01, 0x2C, 0xA1, 0x0E, 0x2E, 0xEF, 0x00, 0xA1, 0x25, 0x0D, 0x23, 0x80, 0x3F, 0x00, 0x83, 0xF4, 0xFF,
     0x00, 0x20, 0xE3, 0x21, 0xE8, 0x02, 0xF3, 0x01, 0x36, 0x0A, 0x80, 0xF4, 0x0A, 0x80, 0x00, 0x5F, 0xE3, 0x22,
     0x5F, 0x5F, 0xA2, 0x5F, 0xE3, 0x23, 0xA1, 0x27, 0xF4, 0x0C, 0x80, 0x20, 0xA2, 0xF4, 0x0F, 0x00, 0x28, 0xA2,
     0xE3, 0x24, 0xA1, 0x2A, 0xF4, 0x07, 0x40, 0x7C, 0xA2, 0xE3, 0x25, 0xA1, 0x30, 0x0D, 0x23, 0x80, 0x22, 0x00,
     0x83, 0xA1, 0x34, 0xF3, 0x01, 0x03, 0x0A, 0x80, 0x5F, 0x5F, 0x5F, 0x5F, 0xE3, 0x2B, 0xA2, 0xEF};
-u8* D_801F61F4[2]              = {(u8*)D_801F619C, (u8*)D_801F619C + 0x8};
-u8  D_801F61FC[128] ALIGNED(4) = {
+/* D_801F61F4 */
+u8* g_AreaAngelTowerOutsideCameraScripts[2] = {(u8*)D_801F619C, (u8*)D_801F619C + 0x8};
+u8  D_801F61FC[128] ALIGNED(4)              = {
     0xF0, 0x0B, 0x02, 0xF1, 0x02, 0x04, 0xD0, 0x00, 0x00, 0x04, 0xFD, 0xD0, 0x00, 0x00, 0x06, 0xFE, 0xFD, 0xD0, 0x00,
     0x00, 0x01, 0xFE, 0xFF, 0x00, 0xF0, 0x0B, 0x02, 0xF1, 0x02, 0x04, 0xD0, 0x00, 0x00, 0x05, 0xFD, 0xD0, 0x00, 0x00,
     0x07, 0xFE, 0xFD, 0xD0, 0x00, 0x00, 0x02, 0xFE, 0xFF, 0x00, 0xF0, 0x0B, 0x02, 0xD0, 0x00, 0x00, 0x07, 0xFD, 0xD0,
@@ -166,20 +170,24 @@ u8  D_801F61FC[128] ALIGNED(4) = {
     0xFE, 0xFF, 0x00, 0x00, 0xF0, 0x0B, 0x02, 0xD0, 0x00, 0x00, 0x1C, 0xFD, 0xD0, 0x00, 0x00, 0x19, 0xFE, 0xFF, 0x00,
     0x00, 0xF0, 0x0B, 0x02, 0xD0, 0x00, 0x00, 0x1B, 0xFD, 0xD0, 0x00, 0x00, 0x43, 0xFE, 0xFF, 0x00, 0x00, 0xF0, 0x0B,
     0x02, 0xD0, 0x00, 0x00, 0x1C, 0xFD, 0xD0, 0x00, 0x00, 0x44, 0xFE, 0xFF, 0x00, 0x00};
-u8* D_801F627C[7] = {(u8*)D_801F61FC,        (u8*)D_801F61FC + 0x18, (u8*)D_801F61FC + 0x30, (u8*)D_801F61FC + 0x40,
-                     (u8*)D_801F61FC + 0x50, (u8*)D_801F61FC + 0x60, (u8*)D_801F61FC + 0x70};
-Callback D_801F6298[4] ALIGNED(4) = {(Callback)Area_AngelTowerBranchByChar, (Callback)Area_AngelTowerSetVoiceFlags5,
-                                     (Callback)Area_AngelTowerBranchPartyMember, (Callback)Area_ShowEntryDenied};
+/* D_801F627C */
+u8*      g_AreaAngelTowerOutsideSetupLists[7] = {(u8*)D_801F61FC,        (u8*)D_801F61FC + 0x18, (u8*)D_801F61FC + 0x30,
+                                                 (u8*)D_801F61FC + 0x40, (u8*)D_801F61FC + 0x50, (u8*)D_801F61FC + 0x60,
+                                                 (u8*)D_801F61FC + 0x70};
+/* D_801F6298 */
+Callback g_AreaAngelTowerOutsideAreaScripts[4] ALIGNED(4) = {
+    (Callback)Area_AngelTowerBranchByChar, (Callback)Area_AngelTowerSetVoiceFlags5,
+    (Callback)Area_AngelTowerBranchPartyMember, (Callback)Area_ShowEntryDenied};
 /* D_801F62A8 */
-AreaLoad g_AreaLoad               = {
+AreaLoad g_AreaLoad = {
     D_801F5810 + 0x30,
-    D_801F627C,
-    D_801F6298,
+    g_AreaAngelTowerOutsideSetupLists,
+    g_AreaAngelTowerOutsideAreaScripts,
     NULL,
-    D_801F5C34,
-    D_801F6158,
-    &D_801F6158[5],
-    D_801F61F4,
+    g_AreaAngelTowerOutsideScripts,
+    g_AreaAngelTowerOutsideScripts14,
+    &g_AreaAngelTowerOutsideScripts14[5],
+    g_AreaAngelTowerOutsideCameraScripts,
     D_801F5810,
     NULL,
     NULL,
@@ -190,6 +198,6 @@ AreaLoad g_AreaLoad               = {
     0,
     NULL,
     NULL,
-    D_801F6298,
+    g_AreaAngelTowerOutsideAreaScripts,
     NULL,
 };

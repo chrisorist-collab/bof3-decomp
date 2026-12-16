@@ -22,13 +22,13 @@
 /* The payload's data after the last function; the per-state handler tables
  * start at 0x130. */
 /* The world-map entry keys WORLD_MAP_SELECT_KEY_SCRIPT scans. */
-extern WorldMapKey D_801F4C3C[3];
+extern WorldMapKey g_AreaDragnierWorldMapEntryKeys[3];
 extern u8          D_801F4C48[];
 #define AREA_HUD_SPRITE_CELLS  (D_801F4C48 + 0x14C)
 
 #define WORLD_MAP_MESSAGE_ROWS 3
 /* The message rows inside the payload data. */
-extern WorldMapMessageRow D_801F4CF8[WORLD_MAP_MESSAGE_ROWS];
+extern WorldMapMessageRow g_AreaDragnierWorldMapMessages[WORLD_MAP_MESSAGE_ROWS];
 extern Callback           D_801F4D6C[];
 extern Callback           D_801F4D74[];
 extern Callback           D_801F4D84[];
@@ -38,8 +38,8 @@ extern Callback           D_801F4D84[];
 /* The value of area update step in the shared Area_Update body. */
 
 extern WorldMapMarker D_801F4DEC[6];
-extern Callback       D_801F4E04[];
-extern Callback       D_801F4E28[];
+extern Callback       g_AreaDragnierWorldMapFlockModeHandlers[];
+extern Callback       g_AreaDragnierWorldMapCellActorModeHandlers[];
 #define AREA_HUD_MASK_TABLE D_801F4DEC
 
 void UI_MessageClearOnCancel(void);
@@ -64,6 +64,6 @@ void Area_ActorStartFlying(void);
 void Area_WorldMapStartCellActor(void);
 void Area_StepStreamSetDrawMode(void);
 
-extern void* D_801F4C88[];
+extern void* g_AreaDragnierWorldMapScripts[];
 
 #endif

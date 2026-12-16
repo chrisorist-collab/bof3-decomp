@@ -154,7 +154,7 @@ MATCH static void Area_AngelTowerRingDraw(void) {
 
 /* func_801F3304 */
 MATCH static void Area_AngelTowerSparkUpdate(void) {
-    D_801F5750[SELF(Actor)->header.mode]();
+    g_AreaAngelTowerSparkModeHandlers[SELF(Actor)->header.mode]();
     if (SELF(Actor)->header.mode != 0) {
         Area_AngelTowerSparkDraw();
     }
@@ -383,10 +383,10 @@ MATCH static void Area_AngelTowerSpinTrailsIn(void) {
 
         i = 0;
         do {
-            x                         = D_801F5764[i].x * 3;
+            x                         = g_AreaAngelTowerSpinCorners[i].x * 3;
             x                         = ((x << 16) + 0x4B8000) >> 9;
             g_ScratchPadVectors[0].vx = x - AREA_CELL_ORIGIN;
-            y                         = D_801F5764[i].y * 3;
+            y                         = g_AreaAngelTowerSpinCorners[i].y * 3;
             y                         = ((y << 16) + 0x568000) >> 9;
             g_ScratchPadVectors[0].vy = y - AREA_CELL_ORIGIN;
             g_ScratchPadVectors[1].vz = (g_FrameCount << 5) + (i << 10);
@@ -416,11 +416,11 @@ MATCH static void Area_AngelTowerSpinTrailsOut(void) {
 
     i = 0;
     do {
-        x                         = D_801F5764[i].x * 3;
+        x                         = g_AreaAngelTowerSpinCorners[i].x * 3;
         x                         = ((x << 16) + 0x4B8000) >> 9;
         g_ScratchPadVectors[0].vx = x - AREA_CELL_ORIGIN;
 
-        y                         = D_801F5764[i].y * 3;
+        y                         = g_AreaAngelTowerSpinCorners[i].y * 3;
         y                         = ((y << 16) + 0x568000) >> 9;
         g_ScratchPadVectors[0].vy = y - AREA_CELL_ORIGIN;
         g_ScratchPadVectors[1].vz = (g_FrameCount << 5) + (i << 10);
@@ -556,11 +556,11 @@ MATCH static void Area_AngelTowerSpinDrawImage(void) {
         quad[0].vy = 0;
         quad[1].vx = 0;
         quad[0].vx = 0;
-        quad[2].vx = (D_801F5764[i].x * 3) << 7;
-        quad[2].vy = (D_801F5764[i].y * 3) << 7;
+        quad[2].vx = (g_AreaAngelTowerSpinCorners[i].x * 3) << 7;
+        quad[2].vy = (g_AreaAngelTowerSpinCorners[i].y * 3) << 7;
         next       = (i + 1) & 3;
-        quad[3].vx = (D_801F5764[next].x * 3) << 7;
-        quad[3].vy = (D_801F5764[next].y * 3) << 7;
+        quad[3].vx = (g_AreaAngelTowerSpinCorners[next].x * 3) << 7;
+        quad[3].vy = (g_AreaAngelTowerSpinCorners[next].y * 3) << 7;
         quad[1].vz = -0x240;
         quad[0].vz = -0x240;
         quad[3].vz = 0;
@@ -610,10 +610,10 @@ MATCH static void Area_AngelTowerDrawTrail(s32 turn, s32 count, s32 angle, s32 h
     for (i = turn; i < count; i++) {
         g_ScratchPadVectors[2].vx = g_ScratchPadVectors[3].vx = 0;
         ring_offset                                           = (i + 1) * 2;
-        g_ScratchPadVectors[2].vy                             = D_801F578C[ring_offset - 1] * height;
-        g_ScratchPadVectors[3].vy                             = D_801F578C[ring_offset + 1] * height;
-        g_ScratchPadVectors[2].vz                             = -D_801F578C[ring_offset - 2] * 48;
-        g_ScratchPadVectors[3].vz                             = -D_801F578C[ring_offset] * 48;
+        g_ScratchPadVectors[2].vy                             = g_AreaAngelTowerTrailProfile[ring_offset - 1] * height;
+        g_ScratchPadVectors[3].vy                             = g_AreaAngelTowerTrailProfile[ring_offset + 1] * height;
+        g_ScratchPadVectors[2].vz                             = -g_AreaAngelTowerTrailProfile[ring_offset - 2] * 48;
+        g_ScratchPadVectors[3].vz                             = -g_AreaAngelTowerTrailProfile[ring_offset] * 48;
 
         j    = 0;
         side = -1;
@@ -981,10 +981,13 @@ MATCH void Area_ShowEntryDenied(void) {
 Callback g_AreaAngelTowerRingModeHandlers[7] = {
     Area_AngelTowerRingStart,  Area_AngelTowerRingGrow, Area_AngelTowerRingWait, Area_AngelTowerRingRise,
     Area_AngelTowerRingShrink, Area_AngelTowerRingAim,  Area_AngelTowerRingFall};
-Callback D_801F5750[5] = {Area_AngelTowerSparkStart, Area_AngelTowerSparkRise, Area_AngelTowerSparkEmit,
-                          Area_AngelTowerSparkSettle, Area_AngelTowerSparkShrink};
+/* D_801F5750 */
+Callback g_AreaAngelTowerSparkModeHandlers[5] = {Area_AngelTowerSparkStart, Area_AngelTowerSparkRise,
+                                                 Area_AngelTowerSparkEmit, Area_AngelTowerSparkSettle,
+                                                 Area_AngelTowerSparkShrink};
 
-Vec2S8 D_801F5764[4] = {
+/* D_801F5764 */
+Vec2S8 g_AreaAngelTowerSpinCorners[4] = {
     {-1, -1},
     {1,  -1},
     {1,  1 },
