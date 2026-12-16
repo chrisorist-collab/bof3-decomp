@@ -3,13 +3,11 @@
 
 /* The game overlay's data tables. */
 
+#include "game/game.h"
 #include "scenario/state.h"
 
-#define WORLD_MAP_REGION_COUNT       11
-
 /* Cells in the square-spiral search order around a formation: the centre, then rings one to three, and a closing centre. */
-/* Camera directions and the scroll step of one cell quarter. */
-#define CAMERA_DIR_COUNT             4
+/* The scroll step of one cell quarter. */
 #define CAMERA_SCROLL_STEP           4
 
 #define ENCOUNTER_SPAWN_OFFSET_COUNT 50

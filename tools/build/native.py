@@ -288,6 +288,8 @@ class TypeInfo(NamedTuple):
     ptr_typedefs: frozenset[str]
     #: ``name -> (elem_type, dim_expr)`` for array typedefs like ``typedef Callback InterruptCallbacks[2];``
     array_typedefs: dict[str, tuple[str, str]]
+    #: ``name -> int`` for simple integer ``#define`` / ``enum`` constants used as struct array bounds
+    int_consts: dict[str, int] = {}
 
 
 def _strip_blocks_at_depth0(raw: str) -> str:
@@ -540,9 +542,22 @@ def _parse_types_into(
     ptr_typedefs: set[str],
     array_typedefs: dict[str, tuple[str, str]],
     aliases: dict[str, str],
+    int_consts: dict[str, int] | None = None,
 ) -> None:
     """Extract struct/union definitions (typedef'd and bare tag) and pointer/array typedefs from C text."""
     text = COMMENT.sub(" ", raw)
+    if int_consts is not None:
+        for m in re.finditer(
+            r"^\s*#\s*define\s+([A-Za-z_]\w*)\s+\(?\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*\)?\s*$",
+            text,
+            re.M,
+        ):
+            int_consts[m[1]] = int(m[2], 0)
+        for m in re.finditer(
+            r"\b([A-Za-z_]\w*)\s*=\s*(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\s*[,}]",
+            text,
+        ):
+            int_consts.setdefault(m[1], int(m[2], 0))
     # 1. typedef struct/union [Tag] { ... } Name;
     typedef_spans: list[tuple[int, int]] = []
     for m in _TYPEDEF_RECORD.finditer(text):
@@ -636,6 +651,7 @@ def _load_type_info(root: Path) -> TypeInfo:
     ptr_typedefs: set[str] = set(_BUILTIN_PTR_TYPEDEFS)
     array_typedefs: dict[str, tuple[str, str]] = {}
     aliases: dict[str, str] = {}
+    int_consts: dict[str, int] = {}
     for base in (root / "include", root / "src"):
         if not base.is_dir():
             continue
@@ -648,9 +664,10 @@ def _load_type_info(root: Path) -> TypeInfo:
                 ptr_typedefs,
                 array_typedefs,
                 aliases,
+                int_consts,
             )
     _resolve_aliases(structs, ptr_typedefs, array_typedefs, aliases)
-    return TypeInfo(structs, frozenset(ptr_typedefs), array_typedefs)
+    return TypeInfo(structs, frozenset(ptr_typedefs), array_typedefs, int_consts)
 
 
 def _unit_type_info(root: Path, src: str, base: TypeInfo) -> TypeInfo:
@@ -665,18 +682,20 @@ def _unit_type_info(root: Path, src: str, base: TypeInfo) -> TypeInfo:
     structs = dict(base.structs)
     ptr_typedefs = set(base.ptr_typedefs)
     array_typedefs = dict(base.array_typedefs)
+    int_consts = dict(base.int_consts)
     aliases: dict[str, str] = {}
     for t in texts:
-        _parse_types_into(t, structs, ptr_typedefs, array_typedefs, aliases)
+        _parse_types_into(t, structs, ptr_typedefs, array_typedefs, aliases, int_consts)
     if (
         len(structs) == len(base.structs)
         and len(ptr_typedefs) == len(base.ptr_typedefs)
         and len(array_typedefs) == len(base.array_typedefs)
+        and len(int_consts) == len(base.int_consts)
         and not aliases
     ):
         return base
     _resolve_aliases(structs, ptr_typedefs, array_typedefs, aliases)
-    return TypeInfo(structs, frozenset(ptr_typedefs), array_typedefs)
+    return TypeInfo(structs, frozenset(ptr_typedefs), array_typedefs, int_consts)
 
 
 def _coerce_type_info(
@@ -889,16 +908,20 @@ def _pointer_span_inits(var: MutableVar, types: TypeInfo) -> list[str]:
                     f"NATIVE_OFFSETOF({c_ty}, {arr_field}[0].{tail}) - "
                     f"NATIVE_OFFSETOF({c_ty}, {arr_field})}}"
                 )
-        elif dim_expr.isdigit():
-            cnt = _wrap_count(
-                f"(unsigned long)(sizeof({var.name}) / sizeof({elem0}))", is_cond
+        else:
+            dim_count = (
+                int(dim_expr) if dim_expr.isdigit() else types.int_consts.get(dim_expr)
             )
-            for k in range(int(dim_expr)):
-                member = f"{arr_field}[{k}].{tail}" if tail else f"{arr_field}[{k}]"
-                spans.append(
-                    f"{{(void*)&{elem0}, {cnt}, "
-                    f"(unsigned long)sizeof({elem0}), NATIVE_OFFSETOF({c_ty}, {member})}}"
+            if dim_count is not None:
+                cnt = _wrap_count(
+                    f"(unsigned long)(sizeof({var.name}) / sizeof({elem0}))", is_cond
                 )
+                for k in range(dim_count):
+                    member = f"{arr_field}[{k}].{tail}" if tail else f"{arr_field}[{k}]"
+                    spans.append(
+                        f"{{(void*)&{elem0}, {cnt}, "
+                        f"(unsigned long)sizeof({elem0}), NATIVE_OFFSETOF({c_ty}, {member})}}"
+                    )
     return spans
 
 

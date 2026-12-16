@@ -1,7 +1,9 @@
 #ifndef MENU_INVENTORY_H
 #define MENU_INVENTORY_H
 
+#include "game/character.h"
 #include "game/item.h"
+#include "menu/gameui.h"
 #include "gfx/prim.h"
 #include "types.h"
 
@@ -36,15 +38,23 @@ extern u8 g_MenuEquipChoiceIds[INV_SLOTS_PER_CATEGORY];
 /* D_800B6FF0 (battle/15), D_801D8FC8 (bate), D_801D9FA8 (shisu), D_801E61C4 (shop), D_801ED758 (start/08) */
 extern u8 g_MenuEquipChoiceCounts[INV_SLOTS_PER_CATEGORY];
 
+#define MENU_NEXT_EXP_BLANK_SIZE        8
+#define MENU_INVENTORY_TAB_SPRITE_COUNT 4
+#define MENU_EQUIP_STAT_LABELS_SIZE     20
+#define MENU_EQUIP_COMPARE_SPRITE_COUNT 14
+#define MENU_EQUIP_SLOT_ICON_BYTES      8
+#define MENU_EQUIP_STAT_SPRITE_COUNT    30
+#define SAVE_SLOT_FRAME_SPRITE_COUNT    73
+
 /* The inventory and equip panels' sprite and label tables. */
-extern char          g_MenuNextExpBlank[];
-extern SpriteRunPart g_MenuInventoryTab1OffSprites[4];
-extern SpriteRunPart g_MenuInventoryTab1OnSprites[4];
-extern u8            g_MenuEquipStatLabels[20];
-extern u8            g_MenuEquipCompareLabels[24];
-extern SpriteRunPart g_MenuEquipCompareSprites[14];
-extern u8            g_MenuEquipSlotIcons[8];
-extern SpriteRunPart g_MenuEquipStatSprites[30];
-extern SpriteRunPart g_SaveSlotFrameSprites[73];
+extern char          g_MenuNextExpBlank[MENU_NEXT_EXP_BLANK_SIZE];
+extern SpriteRunPart g_MenuInventoryTab1OffSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
+extern SpriteRunPart g_MenuInventoryTab1OnSprites[MENU_INVENTORY_TAB_SPRITE_COUNT];
+extern u8            g_MenuEquipStatLabels[MENU_EQUIP_STAT_LABELS_SIZE];
+extern u8            g_MenuEquipCompareLabels[EQUIP_PREVIEW_STAT_COUNT * MENU_EQUIP_STAT_LABEL_SIZE];
+extern SpriteRunPart g_MenuEquipCompareSprites[MENU_EQUIP_COMPARE_SPRITE_COUNT];
+extern u8            g_MenuEquipSlotIcons[MENU_EQUIP_SLOT_ICON_BYTES];
+extern SpriteRunPart g_MenuEquipStatSprites[MENU_EQUIP_STAT_SPRITE_COUNT];
+extern SpriteRunPart g_SaveSlotFrameSprites[SAVE_SLOT_FRAME_SPRITE_COUNT];
 
 #endif

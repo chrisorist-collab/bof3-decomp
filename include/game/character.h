@@ -16,6 +16,7 @@
 #include "game/records.h"
 
 #define CHARACTER_BLOCK_RECORDS 0x16
+#define CHAR_ID_SLOT_COUNT      12
 
 /* The block at its retail address; an image header declares g_WindowStyle. */
 #define CHARACTER_BLOCK         ((CharacterRoster*)&g_WindowStyle)

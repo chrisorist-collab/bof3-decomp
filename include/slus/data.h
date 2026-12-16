@@ -44,14 +44,14 @@ FAKE_ALIAS_DECL(u32 g_SaveEntryX);
 FAKE_ALIAS_DECL(u32 g_SaveEntryY);
 FAKE_ALIAS_DECL(u8 D_80144954);
 /* D_80144F28 */
-FAKE_ALIAS_DECL(u8 g_SceneEventFlags[]);
+FAKE_ALIAS_DECL(u8 g_SceneEventFlags[SCENE_EVENT_FLAG_BYTES]);
 /* The battle order: one character id per party slot, FORMATION_SLOT_EMPTY for an empty one. */
 /* D_80144F5D */
 FAKE_ALIAS_DECL(u8 g_PartyBattleOrder[PARTY_SLOT_COUNT]);
 /* One bit per ability id: set once a party member has learned the ability, from a master or by watching an enemy. */
 FAKE_ALIAS_DECL(u32 g_LearnedAbilities[BIT_ARRAY_WORDS(BYTE_VALUE_COUNT)]);
-FAKE_ALIAS_DECL(u8 D_8014554C[]);
-FAKE_ALIAS_DECL(u8 D_8014554F[]);
+FAKE_ALIAS_DECL(u8 D_8014554C[MASTER_FLAG_BYTES]);
+FAKE_ALIAS_DECL(u8 D_8014554F[MASTER_FLAG_BYTES]);
 /* A unit that must re-read the cell after every store (etc/game/00) defines FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE before its first include. */
 #ifdef FAKE_DECL_GRAPHICS_PALETTE_PENDING_VOLATILE
 /* D_80145988 */
@@ -102,9 +102,12 @@ FAKE_ALIAS_DECL(u8 D_80148626);
 FAKE_ALIAS_DECL(volatile u8 D_80148627);
 /* g_MenuSelectValue */
 /* D_80148654 */
-extern u8 g_ConfigSelect[2];
+#define CONFIG_SELECT_BYTES     2
+#define INOCULATION_STATE_BYTES 8
+/* D_80148654 */
+extern u8 g_ConfigSelect[CONFIG_SELECT_BYTES];
 /* D_80148656 */
-extern u8 g_InoculationState[8];
+extern u8 g_InoculationState[INOCULATION_STATE_BYTES];
 /* The signed party selection shares the first inoculation byte. */
 FAKE_ALIAS_DECL(s8 g_PartyCursor);
 FAKE_ALIAS_DECL(s8 g_MenuStateSlot2);
@@ -176,27 +179,31 @@ extern u8              g_AreaSceneScriptActive;
 /* D_80149340 */
 extern u8              g_AreaHeightOffsetEnabled;
 extern AreaLoad* const g_AreaLoads[AREA_COUNT]; /* 0x8017F974 */
-extern const u8        g_UIIconClutColumns[0x18];
+#define UI_ICON_CLUT_COLUMN_BYTES 0x18
+#define ROUTE_SPEED_SCALE_COUNT   8
+#define AREA_MUSIC_CHOICE_COUNT   15
+#define PARTY_ARCHIVE_COUNT       20
+extern const u8 g_UIIconClutColumns[UI_ICON_CLUT_COLUMN_BYTES];
 /* Constant storage. A const-qualified import lets GCC 2.7.2 merge retail slot loads. */
 /* D_80181B00 */
 extern PORT(const) Step2 g_FacingCellSteps[FACING_COUNT];
 /* D_80181B01 */
 FAKE_ALIAS_DECL(s8 g_FacingCellStepsY[]);
 /* D_80181B10 */
-extern PORT(const) u8 g_CharSlot[12];
+extern PORT(const) u8 g_CharSlot[CHAR_ID_SLOT_COUNT];
 /* D_80181B88 */
-extern const u8         g_AreaClimbRiseSteps[12];
+extern const u8         g_AreaClimbRiseSteps[CHAR_ID_SLOT_COUNT];
 /* D_80181BD4 */
-extern const u8         g_RouteSpeedScale[]; /* 0x80181BD4 */
+extern const u8         g_RouteSpeedScale[ROUTE_SPEED_SCALE_COUNT]; /* 0x80181BD4 */
 /* D_80181E40 */
-extern const ScriptList g_AreaMusicChoices[15]; /* 0x80181E40 */
+extern const ScriptList g_AreaMusicChoices[AREA_MUSIC_CHOICE_COUNT]; /* 0x80181E40 */
 
 /* D_80143F22 */
 extern s16      g_EncounterSteps;
 /* D_80145E44 */
 extern u8       g_FairyDeathCount;
 /* D_80181B34 */
-extern const u8 g_PartyArchiveMembers[20][3];
+extern const u8 g_PartyArchiveMembers[PARTY_ARCHIVE_COUNT][PARTY_SLOT_COUNT];
 /* D_801F294C */
 extern u8       g_CommuStep;
 /* D_801F294D */

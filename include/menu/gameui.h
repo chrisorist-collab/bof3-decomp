@@ -259,6 +259,7 @@ typedef enum GameMode {
     GAME_MODE_ABILITY_MENU = 9,
     GAME_MODE_SHISU        = 10,
     GAME_MODE_SCENE_CAMERA = 11,
+    GAME_MODE_COUNT        = 12,
 } GameMode;
 
 /* The main state machine index, a GameMode value. */

@@ -28,6 +28,7 @@
  * The format sections are in @source: wiki:formats/area.
  */
 
+#include "gfx/prim.h"
 #include "types.h"
 #include "match/match.h"
 #include "common/fixed.h"
@@ -165,6 +166,10 @@ ASSERT_SIZE(FlockFacingScript, 0x02);
  * record-list interpreters `@0x801576FC`, `@0x80157F98`, `@0x801580A4`,
  * `@0x80158B24`, `@0x8015507C`, `@0x80155B40`; the grid readers live in
  * emi/etc/game/00 (`@0x8019C4F0`, `@0x8019C794`, `@0x8019EC20`). */
+#define AREA_MAP_BUNDLE_COLOR_COUNT 2
+#define AREA_CELL_CORNER_PAIR_COUNT 2
+#define AREA_MAP_LIST_OPERAND_COUNT 2
+
 typedef struct AreaMapBundle {
     u8                 width;                                      /* 0x00 - grid width in cells */
     u8                 height;                                     /* 0x01 */
@@ -285,8 +290,8 @@ typedef enum PartyFloorDamage {
 
 /* One +0x24 cell record: four signed corner heights, loaded as s8 by `@0x801530D0`, `@0x8015684C` and `@0x80157CE4`, or whole by the cell side drawer. */
 typedef union AreaCellCorners {
-    s8  corner_height[4];
-    u16 corner_pair[2]; /* the heights in pairs, as halfwords */
+    s8  corner_height[QUAD_VERTEX_COUNT];
+    u16 corner_pair[AREA_CELL_CORNER_PAIR_COUNT]; /* the heights in pairs, as halfwords */
     s32 word;
 } AreaCellCorners;
 
@@ -311,7 +316,7 @@ extern AreaCell g_AreaCells[AREA_CELL_GRID_ROWS][AREA_CELL_GRID_COLS];
  * (g_GfxBufferIndex). In a slot's second record, pad1 and pad2 hold the slots of the two linked
  * cells (0 = none); in its first, pad1 holds the pending upload request. */
 /* D_8012D880 */
-extern POLY_FT4 g_AreaCellPrims[DECOMP_CELL_STORAGE][2];
+extern POLY_FT4 g_AreaCellPrims[DECOMP_CELL_STORAGE][GFX_BUFFER_COUNT];
 /* D_80141880 */
 extern u16      g_AreaCellGrid[AREA_CELL_GRID_ROWS][AREA_CELL_GRID_COLS];
 /* D_801424C0 */
@@ -344,7 +349,7 @@ ASSERT_SIZE(AreaTileRect, AREA_TILE_RECT_SIZE);
 
 /* +0x20/+0x22 list entry header; the body follows as u32 words. */
 typedef struct AreaMapListHeader {
-    u8 operand[2];
+    u8 operand[AREA_MAP_LIST_OPERAND_COUNT];
     u8 size; /* includes this 4-byte header */
     u8 opcode;
 } AreaMapListHeader;
