@@ -52,15 +52,25 @@ typedef struct WorldMapBattlefield {
 ASSERT_SIZE(WorldMapBattlefield, 0x4);
 
 /* Byte views of two typed tables. */
+#define AREA_HOOK_COUNT                28
+#define WORLD_MAP_BATTLEFIELD_COUNT    10
+#define AREA_ACTION_COUNT              11
+#define UI_SPRITE_896_COUNT            62
+#define UI_SPRITE_832_COUNT            53
+#define GAME_GATHER_MEMBER_STATE_COUNT 5
+#define ENCOUNTER_ENEMY_OFFSET_COUNT   36
+#define ENCOUNTER_ORIGIN_NUDGE_COUNT   6
+#define CAMERA_ENCOUNTER_OFFSET_COUNT  5
+
 typedef union AreaHooks {
-    AreaHook rows[28];
+    AreaHook rows[AREA_HOOK_COUNT];
     u8       bytes[224];
 } AreaHooks;
 
 ASSERT_PSX_SIZE(AreaHooks, 0xe0);
 
 typedef union WorldMapBattlefields {
-    WorldMapBattlefield rows[10];
+    WorldMapBattlefield rows[WORLD_MAP_BATTLEFIELD_COUNT];
     u8                  bytes[40];
 } WorldMapBattlefields;
 
@@ -106,27 +116,27 @@ extern ActorModeCallback    g_ActorModeHandlers[ACTOR_MODE_COUNT];
 extern ScenarioHandlers*    g_ScenarioHandlers[SCENARIO_COUNT];
 extern AreaHooks            g_AreaHooks;
 /* D_801C890C */
-extern AreaActionCallback   g_AreaActions[11];
+extern AreaActionCallback   g_AreaActions[AREA_ACTION_COUNT];
 extern ShopStock            g_GameShopStock[SHOP_COUNT];
 /* D_801CCE84 */
-extern UvRect               g_UISpriteRects896[62];
+extern UvRect               g_UISpriteRects896[UI_SPRITE_896_COUNT];
 /* D_801CCF7C */
-extern UvRect               g_UISpriteRects832[53];
+extern UvRect               g_UISpriteRects832[UI_SPRITE_832_COUNT];
 /* D_801CD224 */
 extern WorldMapBattlefields g_WorldMapBattlefields;
 #define WORLD_MAP_DESTINATION_COUNT 10
 /* D_801CD24C */
 extern WorldMapDestination g_WorldMapDestinations[WORLD_MAP_DESTINATION_COUNT];
 /* D_801CD4AC */
-extern SlotSource          g_GameGatherMemberStates[5];
+extern SlotSource          g_GameGatherMemberStates[GAME_GATHER_MEMBER_STATE_COUNT];
 extern Step2               s_CameraScrollDeltas[CAMERA_DIR_COUNT];
 extern Step2               s_EncounterSpawnOffsets[ENCOUNTER_SPAWN_OFFSET_COUNT];
 /* D_801CD620 */
-extern Offset2             s_EncounterEnemyOffsets[36];
+extern Offset2             s_EncounterEnemyOffsets[ENCOUNTER_ENEMY_OFFSET_COUNT];
 /* D_801CD740 */
-extern Offset2             s_EncounterOriginNudges[6];
+extern Offset2             s_EncounterOriginNudges[ENCOUNTER_ORIGIN_NUDGE_COUNT];
 /* D_801CD778 */
-extern Pos2                g_CameraEncounterOffsets[5];
+extern Pos2                g_CameraEncounterOffsets[CAMERA_ENCOUNTER_OFFSET_COUNT];
 /* D_801CD944 */
 extern PartySlot           g_EncounterPartySlots[PARTY_SLOT_COUNT];
 

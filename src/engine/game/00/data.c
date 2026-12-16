@@ -5,32 +5,32 @@
 /* Game front-end data, 0x801C7AC0..0x801CD958, in retail order. */
 
 /* D_801C7AC0 */
-u8 s_PaletteFadeCounts[8] = {0x01, 0x10, 0x02, 0x04, 0x08, 0x00, 0x00, 0x00};
+u8 s_PaletteFadeCounts[PALETTE_FADE_TYPE_COUNT] = {0x01, 0x10, 0x02, 0x04, 0x08, 0x00, 0x00, 0x00};
 
 /* D_801C7AC8 */
-u8 s_PaletteFadeDivisors[8] = {0x10, 0x01, 0x08, 0x04, 0x02, 0x00, 0x00, 0x00};
+u8 s_PaletteFadeDivisors[PALETTE_FADE_TYPE_COUNT] = {0x10, 0x01, 0x08, 0x04, 0x02, 0x00, 0x00, 0x00};
 
 /* D_801C7AD0 */
-u8 s_PaletteFadeScales[8] = {0x10, 0x00, 0x20, 0x40, 0x80, 0x00, 0x00, 0x00};
+u8 s_PaletteFadeScales[PALETTE_FADE_TYPE_COUNT] = {0x10, 0x00, 0x20, 0x40, 0x80, 0x00, 0x00, 0x00};
 
 /* D_801C7AD8 */
-u8 s_PaletteFadeColorCounts[8] = {0x01, 0x10, 0x02, 0x04, 0x08, 0x00, 0x00, 0x00};
+u8 s_PaletteFadeColorCounts[PALETTE_FADE_TYPE_COUNT] = {0x01, 0x10, 0x02, 0x04, 0x08, 0x00, 0x00, 0x00};
 
 /* D_801C7AE0 */
-u8 s_PaletteFadeRowDivisors[8] = {0x10, 0x01, 0x08, 0x04, 0x02, 0x00, 0x00, 0x00};
+u8 s_PaletteFadeRowDivisors[PALETTE_FADE_TYPE_COUNT] = {0x10, 0x01, 0x08, 0x04, 0x02, 0x00, 0x00, 0x00};
 
 /* D_801C7AE8 */
-u8 s_PaletteFadeStrides[16] = {0x10, 0x00, 0x20, 0x40, 0x80, 0x00, 0x00, 0x00,
+u8 s_PaletteFadeStrides[PALETTE_FADE_STRIDE_COUNT] = {0x10, 0x00, 0x20, 0x40, 0x80, 0x00, 0x00, 0x00,
                                0x01, 0x10, 0x02, 0x04, 0x08, 0x00, 0x00, 0x00};
 
 /* D_801C7AF8 */
-u8 s_PaletteSlotDivisors[8] = {0x10, 0x01, 0x08, 0x04, 0x02, 0x00, 0x00, 0x00};
+u8 s_PaletteSlotDivisors[PALETTE_FADE_TYPE_COUNT] = {0x10, 0x01, 0x08, 0x04, 0x02, 0x00, 0x00, 0x00};
 
 /* D_801C7B00 */
-u8 s_PaletteSlotStrides[8] = {0x10, 0x00, 0x20, 0x40, 0x80, 0xCC, 0xCC, 0xCC};
+u8 s_PaletteSlotStrides[PALETTE_FADE_TYPE_COUNT] = {0x10, 0x00, 0x20, 0x40, 0x80, 0xCC, 0xCC, 0xCC};
 
 /* D_801C7B08 */
-Callback g_GameCampMenuLoad[3] = {Game_LoadCampMenu, func_801E3E88, Menu_RunConfigStep};
+Callback g_GameCampMenuLoad[GAME_CAMP_MENU_STEP_COUNT] = {Game_LoadCampMenu, func_801E3E88, Menu_RunConfigStep};
 
 /* D_801C7B14 */
 Callback g_GameModeHandlers[GAME_MODE_COUNT] = {Game_NewGame,           Game_UpdateAreaLoad, Game_UpdateField,
@@ -39,13 +39,13 @@ Callback g_GameModeHandlers[GAME_MODE_COUNT] = {Game_NewGame,           Game_Upd
                                    Game_AbilityMenuUpdate, Game_ShisuUpdate,    Game_SceneCameraUpdate};
 
 /* D_801C7B44 */
-Callback g_GameMenuStepHandlers[3] = {Game_MenuLoad, Game_MenuUpdateFrame, Game_MenuReturn};
+Callback g_GameMenuStepHandlers[GAME_MENU_STEP_COUNT] = {Game_MenuLoad, Game_MenuUpdateFrame, Game_MenuReturn};
 
 /* D_801C7B50 */
-u8 s_DirectionJitters[4] = {0xFF, 0x00, 0x01, 0x00};
+u8 s_DirectionJitters[DIRECTION_JITTER_COUNT] = {0xFF, 0x00, 0x01, 0x00};
 
 /* D_801C7B54 */
-Callback g_GameBattleStepHandlers[8] = {Game_BattleTurnToEncounter, Game_BattleLoadPartySprites,
+Callback g_GameBattleStepHandlers[GAME_BATTLE_STEP_COUNT] = {Game_BattleTurnToEncounter, Game_BattleLoadPartySprites,
                                         Game_BattleWalkToEncounter, Game_BattleLoadArchive,
                                         Game_BattleBeginEntrance,   func_801D1014,
                                         Game_ScrollToParty,         Game_ReturnFromBattle};
@@ -59,22 +59,22 @@ Step2 s_BattleScrollCellSteps[CAMERA_DIR_COUNT] = {
 };
 
 /* D_801C7B7C */
-Callback g_GameShopStepHandlers[3] = {Game_ShopLoadOverlay, Game_RunFieldFrame, Game_ShopReturn};
+Callback g_GameShopStepHandlers[GAME_SHOP_STEP_COUNT] = {Game_ShopLoadOverlay, Game_RunFieldFrame, Game_ShopReturn};
 
 /* D_801C7B88 */
-Callback g_GameFishingStepHandlers[4] = {Game_FishingEnd, Fishing_RunFrame, Game_FishingReturn, Fishing_RunShopStep};
+Callback g_GameFishingStepHandlers[GAME_FISHING_STEP_COUNT] = {Game_FishingEnd, Fishing_RunFrame, Game_FishingReturn, Fishing_RunShopStep};
 
 /* D_801C7B98 */
-Callback g_MenuAbilityOpen[3] = {Game_AbilityMenuLoad, Game_AbilityMenuUpdateFrame, Game_AbilityMenuReturn};
+Callback g_MenuAbilityOpen[GAME_ABILITY_MENU_STEP_COUNT] = {Game_AbilityMenuLoad, Game_AbilityMenuUpdateFrame, Game_AbilityMenuReturn};
 
 /* D_801C7BA4 */
-Callback g_GameShisuStepHandlers[3] = {Game_ShisuLoad, Game_ShisuUpdateFrame, Game_ShisuReturn};
+Callback g_GameShisuStepHandlers[GAME_SHISU_STEP_COUNT] = {Game_ShisuLoad, Game_ShisuUpdateFrame, Game_ShisuReturn};
 
 /* D_801C7BB0 */
-Callback g_GameSceneCameraStepHandlers[3] = {Game_RunScene, Game_SceneCameraOrbit, Game_SceneCameraEnd};
+Callback g_GameSceneCameraStepHandlers[GAME_SCENE_CAMERA_STEP_COUNT] = {Game_RunScene, Game_SceneCameraOrbit, Game_SceneCameraEnd};
 
 /* D_801C7BBC */
-SpriteRunPart s_MenuLine1Run[4] = {
+SpriteRunPart s_MenuLine1Run[MENU_LINE_RUN_PART_COUNT] = {
     {0, 0, 11            },
     {1, 0, 20            },
     {2, 0, 12            },
@@ -82,7 +82,7 @@ SpriteRunPart s_MenuLine1Run[4] = {
 };
 
 /* D_801C7BC8 */
-SpriteRunPart s_MenuLine2Run[4] = {
+SpriteRunPart s_MenuLine2Run[MENU_LINE_RUN_PART_COUNT] = {
     {15, 0, 9             },
     {17, 0, 10            },
     {18, 0, 21            },
@@ -90,7 +90,7 @@ SpriteRunPart s_MenuLine2Run[4] = {
 };
 
 /* D_801C7BD4 */
-SpriteRunPart s_MenuLine1FlagRun[4] = {
+SpriteRunPart s_MenuLine1FlagRun[MENU_LINE_RUN_PART_COUNT] = {
     {0, 0, 11            },
     {1, 0, 45            },
     {2, 0, 12            },
@@ -98,7 +98,7 @@ SpriteRunPart s_MenuLine1FlagRun[4] = {
 };
 
 /* D_801C7BE0 */
-SpriteRunPart s_MenuLine2FlagRun[4] = {
+SpriteRunPart s_MenuLine2FlagRun[MENU_LINE_RUN_PART_COUNT] = {
     {15, 0, 9             },
     {17, 0, 10            },
     {18, 0, 46            },
@@ -106,20 +106,20 @@ SpriteRunPart s_MenuLine2FlagRun[4] = {
 };
 
 /* D_801C7BEC */
-Callback g_UIPanelModeHandlers[5] = {UI_PanelUpdateMenu, UI_CursorDrawPanel, UI_PanelUpdateOption, UI_PanelUpdateAction,
+Callback g_UIPanelModeHandlers[UI_PANEL_MODE_COUNT] = {UI_PanelUpdateMenu, UI_CursorDrawPanel, UI_PanelUpdateOption, UI_PanelUpdateAction,
                                      UI_PanelUpdateTask};
 
 /* D_801C7C00 */
-Callback g_UIPanelStepHandlers[3] = {UI_PanelStepIdle, UI_PanelSlideOutMenu, UI_PanelSlideInMenu};
+Callback g_UIPanelStepHandlers[UI_PANEL_STEP_COUNT] = {UI_PanelStepIdle, UI_PanelSlideOutMenu, UI_PanelSlideInMenu};
 
 /* D_801C7C0C */
-Callback g_MenuOptionStepHandlers[3] = {UI_PanelStepIdle, UI_PanelSlideOutOption, UI_PanelSlideLeft};
+Callback g_MenuOptionStepHandlers[MENU_OPTION_STEP_COUNT] = {UI_PanelStepIdle, UI_PanelSlideOutOption, UI_PanelSlideLeft};
 
 /* D_801C7C18 */
-Callback g_MenuActionStepHandlers[3] = {UI_PanelStepIdle, UI_PanelSlideOutAction, UI_PanelSetPosX};
+Callback g_MenuActionStepHandlers[MENU_ACTION_STEP_COUNT] = {UI_PanelStepIdle, UI_PanelSlideOutAction, UI_PanelSetPosX};
 
 /* D_801C7C24 */
-Callback g_UIPanelTaskStepHandlers[4] = {UI_PanelStepIdle, UI_PanelSlideOutTask, UI_PanelSlideInTaskTop,
+Callback g_UIPanelTaskStepHandlers[UI_PANEL_TASK_STEP_COUNT] = {UI_PanelStepIdle, UI_PanelSlideOutTask, UI_PanelSlideInTaskTop,
                                          UI_PanelSlideInTaskLow};
 
 /* D_801C7C34 */
@@ -376,44 +376,44 @@ WorldMapRegion g_WorldMapRegions[WORLD_MAP_REGION_COUNT] = {
 };
 
 /* D_801C8090 */
-Callback g_ActorScreenSpriteModeHandlers[3] = {Actor_ScreenSpriteStart, Actor_ScreenSpriteTypeUpdate,
+Callback g_ActorScreenSpriteModeHandlers[ACTOR_SCREEN_SPRITE_MODE_COUNT] = {Actor_ScreenSpriteStart, Actor_ScreenSpriteTypeUpdate,
                                                Actor_ScreenSpriteEnd};
 
 /* D_801C809C */
-u8 s_ActorScreenSpriteScripts[8] = {0x00, 0x00, 0x02, 0x01, 0x03, 0x04, 0x00, 0x00};
+u8 s_ActorScreenSpriteScripts[ACTOR_SCREEN_SPRITE_SCRIPT_COUNT] = {0x00, 0x00, 0x02, 0x01, 0x03, 0x04, 0x00, 0x00};
 
 /* D_801C80A4 */
-Callback g_ActorScreenSpriteTypeHandlers[6] = {Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink,
+Callback g_ActorScreenSpriteTypeHandlers[ACTOR_SCREEN_SPRITE_TYPE_COUNT] = {Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink,
                                                Actor_ScreenSpriteBlink, Actor_ScreenSpriteFade,
                                                Actor_ScreenSpriteBlink, Actor_ScreenSpritePlayOnce};
 
 /* D_801C80BC */
-Callback g_ActorScreenSpriteDriftModeHandlers[3] = {Actor_ScreenSpriteStart, Actor_ScreenSpriteDriftTypeUpdate,
+Callback g_ActorScreenSpriteDriftModeHandlers[ACTOR_SCREEN_SPRITE_MODE_COUNT] = {Actor_ScreenSpriteStart, Actor_ScreenSpriteDriftTypeUpdate,
                                                     Actor_ScreenSpriteEnd};
 
 /* D_801C80C8 */
-Callback g_ActorScreenSpriteDriftTypeHandlers[6] = {Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink,
+Callback g_ActorScreenSpriteDriftTypeHandlers[ACTOR_SCREEN_SPRITE_TYPE_COUNT] = {Actor_ScreenSpriteBlink, Actor_ScreenSpriteBlink,
                                                     Actor_ScreenSpriteBlink, Actor_ScreenSpriteFade,
                                                     Actor_ScreenSpriteBlink, Actor_ScreenSpritePlayOnce};
 
 /* D_801C80E0 */
-Callback g_CameraAnglePanModeHandlers[3] = {Camera_PanAngleStart, Camera_PanAngleStep, Camera_PanAngleEnd};
+Callback g_CameraAnglePanModeHandlers[CAMERA_ANGLE_PAN_MODE_COUNT] = {Camera_PanAngleStart, Camera_PanAngleStep, Camera_PanAngleEnd};
 
 /* D_801C80EC */
-Callback g_CameraZoomPanModeHandlers[3] = {Camera_PanZoomStart, Camera_PanZoomStep, Camera_PanZoomEnd};
+Callback g_CameraZoomPanModeHandlers[CAMERA_ZOOM_PAN_MODE_COUNT] = {Camera_PanZoomStart, Camera_PanZoomStep, Camera_PanZoomEnd};
 
 /* D_801C80F8 */
-Callback g_ActorTossModeHandlers[4] = {Actor_TossStart, Actor_TossLaunch, Actor_TossFall, Actor_ClearSelf};
+Callback g_ActorTossModeHandlers[ACTOR_TOSS_MODE_COUNT] = {Actor_TossStart, Actor_TossLaunch, Actor_TossFall, Actor_ClearSelf};
 
 /* D_801C8108 */
-ActorToss s_ActorTossArcs[3] = {
+ActorToss s_ActorTossArcs[ACTOR_TOSS_ARC_COUNT] = {
     {0x300000, 0x80000},
     {0x200000, 0x80000},
     {0x100000, 0x80000},
 };
 
 /* D_801C8120 */
-Callback g_ActorAnimOnceModeHandlers[3] = {Actor_AnimOnceStart, Actor_AnimOncePlay, Actor_ClearSelf};
+Callback g_ActorAnimOnceModeHandlers[ACTOR_ANIM_ONCE_MODE_COUNT] = {Actor_AnimOnceStart, Actor_AnimOncePlay, Actor_ClearSelf};
 
 /* Rock mode handlers by ActorRockMode, run by Actor_RockUpdate with header.mode; 6 rows. */
 /* D_801C812C */
@@ -427,7 +427,7 @@ Callback g_ActorRockModeHandlers[ACTOR_ROCK_MODE_COUNT] = {
 };
 
 /* D_801C8144 */
-Callback g_ActorProjectileModeHandlers[4] = {Actor_ProjectileStart, Actor_ProjectileFly, Actor_ProjectileEnd,
+Callback g_ActorProjectileModeHandlers[ACTOR_PROJECTILE_MODE_COUNT] = {Actor_ProjectileStart, Actor_ProjectileFly, Actor_ProjectileEnd,
                                              Actor_ProjectileTrailStart};
 
 /* D_801C8154 */
@@ -439,15 +439,15 @@ Callback g_ActorBlockModeHandlers[ACTOR_BLOCK_MODE_COUNT] = {
 };
 
 /* D_801C8164 */
-Callback g_ActorDebrisModeHandlers[6] = {Actor_DebrisBurstUpdate, Actor_DebrisHopUpdate, Actor_DebrisRainUpdate,
+Callback g_ActorDebrisModeHandlers[ACTOR_DEBRIS_MODE_COUNT] = {Actor_DebrisBurstUpdate, Actor_DebrisHopUpdate, Actor_DebrisRainUpdate,
                                          Actor_DebrisFallUpdate,  Actor_DebrisDriftRun,  Actor_DebrisEnd};
 
 /* D_801C817C */
-Callback g_ActorDebrisBurstStepHandlers[4] = {Actor_DebrisBurstStart, Actor_DebrisBurstEnd, Actor_DebrisPieceStart,
+Callback g_ActorDebrisBurstStepHandlers[ACTOR_DEBRIS_BURST_STEP_COUNT] = {Actor_DebrisBurstStart, Actor_DebrisBurstEnd, Actor_DebrisPieceStart,
                                               Actor_DebrisPieceFly};
 
 /* D_801C818C */
-u8 s_AreaSEIds[12] = {AREA_ID_MCNEIL_BEFORE_NUE,
+u8 s_AreaSEIds[ACTOR_DEBRIS_AREA_COUNT] = {AREA_ID_MCNEIL_BEFORE_NUE,
                       AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE,
                       AREA_ID_CEDAR_WOODS_BEFORE_NUE,
                       AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE,
@@ -461,23 +461,23 @@ u8 s_AreaSEIds[12] = {AREA_ID_MCNEIL_BEFORE_NUE,
                       0x00};
 
 /* D_801C8198 */
-Callback g_ActorDebrisHopStepHandlers[2] = {Actor_DebrisHopStart, Actor_DebrisHopFall};
+Callback g_ActorDebrisHopStepHandlers[ACTOR_DEBRIS_HOP_STEP_COUNT] = {Actor_DebrisHopStart, Actor_DebrisHopFall};
 
 /* D_801C81A0 */
-Callback g_ActorDebrisRainStepHandlers[4] = {Actor_DebrisRainStart, Actor_DebrisRainSpawn, Actor_DebrisRainPieceStart,
+Callback g_ActorDebrisRainStepHandlers[ACTOR_DEBRIS_RAIN_STEP_COUNT] = {Actor_DebrisRainStart, Actor_DebrisRainSpawn, Actor_DebrisRainPieceStart,
                                              Actor_DebrisRainPieceFall};
 
 /* D_801C81B0 */
-Callback g_ActorDebrisFallStepHandlers[2] = {Actor_DebrisFallStart, Actor_DebrisFallDrop};
+Callback g_ActorDebrisFallStepHandlers[ACTOR_DEBRIS_FALL_STEP_COUNT] = {Actor_DebrisFallStart, Actor_DebrisFallDrop};
 
 /* D_801C81B8 */
-Callback g_ActorDebrisDriftStepHandlers[2] = {Actor_DebrisDriftStart, Actor_DebrisDriftMove};
+Callback g_ActorDebrisDriftStepHandlers[ACTOR_DEBRIS_DRIFT_STEP_COUNT] = {Actor_DebrisDriftStart, Actor_DebrisDriftMove};
 
 /* D_801C81C0 */
-Callback g_ActorFacingCheckModeHandlers[3] = {Actor_FacingCheckStart, Actor_FacingCheckMove, Actor_FacingCheckHitRun};
+Callback g_ActorFacingCheckModeHandlers[ACTOR_FACING_CHECK_MODE_COUNT] = {Actor_FacingCheckStart, Actor_FacingCheckMove, Actor_FacingCheckHitRun};
 
 /* D_801C81CC */
-Callback g_ActorValuePopupModeHandlers[4] = {Actor_ValuePopupStart, Actor_ValuePopupHold, Actor_ValuePopupFall,
+Callback g_ActorValuePopupModeHandlers[ACTOR_VALUE_POPUP_MODE_COUNT] = {Actor_ValuePopupStart, Actor_ValuePopupHold, Actor_ValuePopupFall,
                                              Actor_ValuePopupBounce};
 
 /* D_801C81DC */
@@ -588,13 +588,13 @@ Callback g_TaskModeHandlers[TASK_MODE_COUNT] = {Actor_SelectModeFromParam,
                                     func_801F31B0};
 
 /* D_801C8380 */
-u8 s_EntityModes[4] = {0x00, 0x03, 0x02, 0x06};
+u8 s_EntityModes[GAME_ENTRY_MODE_COUNT] = {0x00, 0x03, 0x02, 0x06};
 
 /* D_801C8384 */
-u16                g_WorldMapEntryAreaIds[12] = {0x0010, 0x0021, 0x002D, 0x0041, 0x0057, 0x0058,
+u16                g_WorldMapEntryAreaIds[WORLD_MAP_ENTRY_AREA_COUNT] = {0x0010, 0x0021, 0x002D, 0x0041, 0x0057, 0x0058,
                                                  0x0068, 0x0073, 0x0079, 0x0097, 0x0098, 0x0000};
 /* D_801C839C */
-ScriptSelectorSpec g_ScriptSelectorSpecs[16]  = {
+ScriptSelectorSpec g_ScriptSelectorSpecs[SCRIPT_SELECTOR_SPEC_COUNT] = {
     {4, 0}, {3, 0}, {2, 0}, {1, 0}, {0, 0}, {1, 1}, {2, 1}, {3, 1},
     {4, 0}, {6, 0}, {2, 0}, {5, 0}, {0, 0}, {5, 1}, {2, 1}, {6, 1},
 };
@@ -645,13 +645,13 @@ u16 g_ActorFacingAngles[FACING_COUNT] = {
 };
 
 /* D_801C8434 */
-Callback g_GameFadeWhiteStepHandlers[2] = {Game_FadeStartWhite, Game_FadeWhiteUpdate};
+Callback g_GameFadeWhiteStepHandlers[GAME_FADE_WHITE_STEP_COUNT] = {Game_FadeStartWhite, Game_FadeWhiteUpdate};
 
 /* D_801C843C */
-Callback g_GameFadeBlackStepHandlers[2] = {Game_FadeStartBlack, Game_FadeBlackUpdate};
+Callback g_GameFadeBlackStepHandlers[GAME_FADE_BLACK_STEP_COUNT] = {Game_FadeStartBlack, Game_FadeBlackUpdate};
 
 /* D_801C8444 */
-u8 s_ScriptOpcodeLengths[16] = {0x11, 0x10, 0x13, 0x12, 0x11, 0x12, 0x10, 0x11,
+u8 s_ScriptOpcodeLengths[SETUP_SCRIPT_OPCODE_COUNT] = {0x11, 0x10, 0x13, 0x12, 0x11, 0x12, 0x10, 0x11,
                                 0x0C, 0x0D, 0x0E, 0x0E, 0x02, 0x04, 0x07, 0x00};
 
 /* D_801C8454 */
@@ -662,10 +662,10 @@ ScenarioHandlers* g_ScenarioHandlers[SCENARIO_COUNT] = {
     &g_Scenario15Handlers, &g_Scenario16Handlers, &g_Scenario17Handlers, &g_Scenario18Handlers, &g_Scenario19Handlers};
 
 /* D_801C84A4 */
-Callback g_SceneStepHandlers[2] = {Scene_ResetEventState, Scene_UpdateEvent};
+Callback g_SceneStepHandlers[SCENE_STEP_COUNT] = {Scene_ResetEventState, Scene_UpdateEvent};
 
 /* D_801C84AC */
-u8 s_EventFlagsReset[16] = {0x08, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x00, 0x00,
+u8 s_EventFlagsReset[EVENT_FLAGS_RESET_COUNT] = {0x08, 0x00, 0x00, 0x0A, 0x00, 0x00, 0x00, 0x00,
                             0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 
 /* D_801C84BC */
@@ -688,7 +688,7 @@ Callback g_SceneEvents[SCENE_EVENT_COUNT] = {
     func_801F23A4,         func_801F3180,           func_801F2CF0,          func_801F3CD0};
 
 /* D_801C85BC */
-u8 s_ScenarioStateStepArgs[8] = {0x00, 0x00, 0x04, 0x04, 0x00, 0x00, 0x00, 0x00};
+u8 s_ScenarioStateStepArgs[SCENARIO_STATE_STEP_ARG_COUNT] = {0x00, 0x00, 0x04, 0x04, 0x00, 0x00, 0x00, 0x00};
 
 /* D_801C85C4 */
 Callback g_WorldMapGuides[WORLD_MAP_REGION_COUNT] = {func_801F2C38, func_801F2D18, func_801F2C38, func_801F2C6C,
@@ -782,13 +782,13 @@ u8 s_ActorScriptLengths[BYTE_VALUE_COUNT] = {
     0x07, 0x02, 0x03, 0x05, 0x01, 0x01, 0x01, 0x03, 0x01};
 
 /* D_801C88FC */
-Callback g_ScriptTintLightenStepHandlers[2] = {Script_TintLightenStart, Script_TintLightenStep};
+Callback g_ScriptTintLightenStepHandlers[SCRIPT_TINT_STEP_COUNT] = {Script_TintLightenStart, Script_TintLightenStep};
 
 /* D_801C8904 */
-Callback g_ScriptTintDarkenStepHandlers[2] = {Script_TintDarkenStart, Script_TintDarkenStep};
+Callback g_ScriptTintDarkenStepHandlers[SCRIPT_TINT_STEP_COUNT] = {Script_TintDarkenStart, Script_TintDarkenStep};
 
 /* D_801C890C */
-AreaActionCallback g_AreaActions[11] = {
+AreaActionCallback g_AreaActions[AREA_ACTION_COUNT] = {
     (AreaActionCallback)AreaAction_UpdateSteps,    (AreaActionCallback)AreaAction_UpdateReact,
     (AreaActionCallback)AreaAction_None,           (AreaActionCallback)AreaAction_UpdateAltSteps,
     (AreaActionCallback)AreaAction_ClearPending,   (AreaActionCallback)AreaAction_UpdateFadeSteps,
@@ -797,7 +797,7 @@ AreaActionCallback g_AreaActions[11] = {
     (AreaActionCallback)AreaAction_ClearPending};
 
 /* D_801C8938 */
-u8 g_FindZenny[4] = {0x00, 0x00, 0x01, 0x0A};
+u8 g_FindZenny[FIND_ZENNY_COUNT] = {0x00, 0x00, 0x01, 0x0A};
 
 /* D_801C893C */
 u8* g_ItemCategoryIds[ITEM_CATEGORY_COUNT] = {g_SaveData.inventory_ids[0], g_SaveData.inventory_ids[1],
@@ -2844,7 +2844,7 @@ LevelGrowth g_LevelGrowth[LEVEL_GROWTH_CHARACTER_COUNT][LEVEL_GROWTH_LEVEL_COUNT
 };
 
 /* D_801CCE84 */
-UvRect g_UISpriteRects896[62] = {
+UvRect g_UISpriteRects896[UI_SPRITE_896_COUNT] = {
     {120, 144, 24, 16},
     {144, 144, 8,  16},
     {120, 160, 24, 40},
@@ -2910,7 +2910,7 @@ UvRect g_UISpriteRects896[62] = {
 };
 
 /* D_801CCF7C */
-UvRect g_UISpriteRects832[53] = {
+UvRect g_UISpriteRects832[UI_SPRITE_832_COUNT] = {
     {0,   128, 32, 24},
     {32,  128, 8,  24},
     {40,  128, 16, 24},
@@ -2967,20 +2967,20 @@ UvRect g_UISpriteRects832[53] = {
 };
 
 /* D_801CD050 */
-u8 s_ItemSpriteIds[16] = {0x06, 0x08, 0x0A, 0x09, 0x0B, 0x0C, 0x06, 0x06,
+u8 s_ItemSpriteIds[ITEM_SPRITE_ID_COUNT] = {0x06, 0x08, 0x0A, 0x09, 0x0B, 0x0C, 0x06, 0x06,
                           0x06, 0x06, 0x14, 0x15, 0x16, 0x00, 0x00, 0x00};
 
 /* D_801CD060 */
-u8 s_ItemIconIds[12] = {0x06, 0x00, 0x01, 0x02, 0x04, 0x03, 0x05, 0x0F, 0x10, 0x0E, 0x00, 0x00};
+u8 s_ItemIconIds[ITEM_ICON_ID_COUNT] = {0x06, 0x00, 0x01, 0x02, 0x04, 0x03, 0x05, 0x0F, 0x10, 0x0E, 0x00, 0x00};
 
 /* D_801CD06C */
-u8 s_RouteStepScratch[32] = {0x04, 0x00, 0x03, 0x00, 0x02, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
+u8 s_RouteStepScratch[ROUTE_STEP_SCRATCH_COUNT] = {0x04, 0x00, 0x03, 0x00, 0x02, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
                              0x01, 0x02, 0x01, 0x03, 0x01, 0x09, 0x00, 0x08, 0x00, 0x07, 0x00,
                              0x06, 0x00, 0x05, 0x00, 0x06, 0x01, 0x07, 0x01, 0x08, 0x01};
 
 /* Read as s8 [index] by Game_LeaderSwitchGather and as an s32 at [index * 4] by Game_LeaderSwitchPlaceMembers: eight 4-byte rows. needs: type, the row width (s8 or s32). */
 /* D_801CD08C */
-s8 s_EntityPlacementOffsets[32] = {
+s8 s_EntityPlacementOffsets[ENTITY_PLACEMENT_OFFSET_COUNT] = {
     0x00, 0x03, 0x03, 0x00, 0xFE, 0x02, 0x01, 0x04, 0xFD, 0x00, 0x00, 0x03, 0xFE, 0xFE, 0xFC, 0x01,
     0x00, 0xFD, 0xFD, 0x00, 0x02, 0xFE, 0xFF, 0xFC, 0x03, 0x00, 0x00, 0xFD, 0x02, 0x02, 0x04, 0xFF,
 };
@@ -2993,36 +2993,36 @@ Callback g_PartyLeaderModeHandlers[PARTY_LEADER_MODE_COUNT] = {
     Area_RunLadderStep, func_801F4D9C,           Game_PartyFaceSceneCamera};
 
 /* D_801CD0E8 */
-Callback g_PartyLeaderStepHandlers[3] = {Party_LeaderIdle, Party_LeaderWalk, Party_LeaderMoveTimer};
+Callback g_PartyLeaderStepHandlers[PARTY_LEADER_STEP_COUNT] = {Party_LeaderIdle, Party_LeaderWalk, Party_LeaderMoveTimer};
 
 /* D_801CD0F4 */
-u16 g_AreaExitSounds[4] = {0x0103, 0x0109, 0x010A, 0x0000};
+u16 g_AreaExitSounds[AREA_EXIT_SOUND_COUNT] = {0x0103, 0x0109, 0x010A, 0x0000};
 
 /* D_801CD0FC */
-Callback g_GameLeaderSwitchStepHandlers[5] = {Game_LeaderSwitchGather, Game_LeaderSwitchSpinDarken,
+Callback g_GameLeaderSwitchStepHandlers[GAME_LEADER_SWITCH_STEP_COUNT] = {Game_LeaderSwitchGather, Game_LeaderSwitchSpinDarken,
                                               Game_LeaderSwitchPlaceMembers, Game_LeaderSwitchSpinRestore,
                                               Game_LeaderSwitchEnd};
 
 /* D_801CD110 */
-Callback g_GameMenuRunStepHandlers[2] = {Game_MenuRequest, Game_MenuWaitClose};
+Callback g_GameMenuRunStepHandlers[GAME_MENU_RUN_STEP_COUNT] = {Game_MenuRequest, Game_MenuWaitClose};
 
 /* D_801CD118 */
-Callback g_GameBattleGatherStepHandlers[2] = {Game_BattleGatherStart, Game_BattleGatherWait};
+Callback g_GameBattleGatherStepHandlers[GAME_BATTLE_GATHER_STEP_COUNT] = {Game_BattleGatherStart, Game_BattleGatherWait};
 
 /* D_801CD120 */
-Callback g_ActorLeaderExamineStepHandlers[4] = {Actor_LeaderExamineStart, Actor_LeaderExamineChest,
+Callback g_ActorLeaderExamineStepHandlers[ACTOR_LEADER_EXAMINE_STEP_COUNT] = {Actor_LeaderExamineStart, Actor_LeaderExamineChest,
                                                 Actor_LeaderExamineEnd, Actor_LeaderExamineRecord};
 
 /* D_801CD130 */
-Callback g_AreaClimbStepHandlers[4] = {Area_GrabLadder, Area_ClimbMount, Area_ClimbLadder, Area_ClimbDismount};
+Callback g_AreaClimbStepHandlers[AREA_CLIMB_STEP_COUNT] = {Area_GrabLadder, Area_ClimbMount, Area_ClimbLadder, Area_ClimbDismount};
 
 /* D_801CD140 */
-Callback g_AreaClimbMountStepHandlers[5] = {Area_ClimbMountApproachBeginStep, Area_ClimbMountApproachStep,
+Callback g_AreaClimbMountStepHandlers[AREA_CLIMB_MOUNT_STEP_COUNT] = {Area_ClimbMountApproachBeginStep, Area_ClimbMountApproachStep,
                                             Area_ClimbMountTurnStep, Area_ClimbMountTurnWaitStep,
                                             Area_ClimbMountLowerStep};
 
 /* D_801CD154 */
-Callback g_AreaClimbDismountStepHandlers[4] = {Area_ClimbDismountBeginStep, Area_ClimbDismountRiseStep,
+Callback g_AreaClimbDismountStepHandlers[AREA_CLIMB_DISMOUNT_STEP_COUNT] = {Area_ClimbDismountBeginStep, Area_ClimbDismountRiseStep,
                                                Area_ClimbDismountExitBeginStep, Area_ClimbDismountExitStep};
 
 /* D_801CD164 */
@@ -3032,15 +3032,15 @@ Callback g_PersonalActions[PERSONAL_ACTION_COUNT] = {func_801CFD3C, func_801CFB4
                                   func_801CF694, func_801D0748, func_801CFA74, func_801D0520};
 
 /* D_801CD1B0 */
-Callback g_AreaSearchStepHandlers[2] = {Area_SearchGive, Area_SearchEnd};
+Callback g_AreaSearchStepHandlers[AREA_SEARCH_STEP_COUNT] = {Area_SearchGive, Area_SearchEnd};
 
 /* D_801CD1B8 */
-u8 s_EncounterStepThresholds[16] = {
+u8 s_EncounterStepThresholds[ENCOUNTER_STEP_THRESHOLD_COUNT] = {
     0x00, 0x00, 0x78, 0x3C, 0x60, 0x30, 0x48, 0x24, 0x18, 0x0C, 0x10, 0x08, 0x08, 0x04, 0x00, 0x00,
 };
 
 /* D_801CD1C8 */
-u8 s_MenuBattlerTypes[4] = {0x03, 0x06, 0x08, 0x00};
+u8 s_MenuBattlerTypes[MENU_BATTLER_TYPE_COUNT] = {0x03, 0x06, 0x08, 0x00};
 
 /* D_801CD1CC */
 u8 s_RouteSlotAlternates[CHAR_ID_SLOT_COUNT] = {0x00, 0x00, 0x01, 0x00, 0x01, 0x01, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00};
@@ -3080,12 +3080,12 @@ WorldMapDestination g_WorldMapDestinations[WORLD_MAP_DESTINATION_COUNT] = {
 };
 
 /* D_801CD29C */
-u8 s_AreaScenePositions[8] = {
+u8 s_AreaScenePositions[AREA_SCENE_POSITION_BYTE_COUNT] = {
     0xC0, 0x13, 0x16, 0xBF, 0x1E, 0x16, 0x00, 0x00,
 };
 
 /* D_801CD2A4 */
-u8 s_AreaCellTypes[12] = {0xC0, 0xA0, 0xA1, 0xAE, 0xAF, 0x91, 0x26, 0x27, 0x28, 0x29, 0x2C, 0xFF};
+u8 s_AreaCellTypes[AREA_CELL_TYPE_COUNT] = {0xC0, 0xA0, 0xA1, 0xAE, 0xAF, 0x91, 0x26, 0x27, 0x28, 0x29, 0x2C, 0xFF};
 
 /* Mode 2 steps of the leader and follower by PartyMoveStep, run by Party_UpdateMoveStep; 9 rows. */
 /* D_801CD2B0 */
@@ -3103,13 +3103,13 @@ Callback g_PartyMoveStepHandlers[PARTY_MOVE_STEP_COUNT] = {
 
 /* Script walk sub-steps by unk_03, run by Party_ScriptWalkUpdate; 6 rows. */
 /* D_801CD2D4 */
-Callback g_PartyScriptWalkStepHandlers[6] = {Party_ScriptWalkAlign,   Party_ScriptWalkRead,
+Callback g_PartyScriptWalkStepHandlers[PARTY_SCRIPT_WALK_STEP_COUNT] = {Party_ScriptWalkAlign,   Party_ScriptWalkRead,
                                              Party_ScriptWalkMove,    Party_ScriptWalkWaitMessage,
                                              Party_ScriptWalkFadeOut, Party_ScriptWalkFadeIn};
 
 /* Fade-in sub-steps by unk_03, run by Party_FadeInUpdate; 2 rows. */
 /* D_801CD2EC */
-Callback g_PartyFadeInStepHandlers[2] = {Party_FadeInStart, Party_FadeInWait};
+Callback g_PartyFadeInStepHandlers[PARTY_FADE_IN_STEP_COUNT] = {Party_FadeInStart, Party_FadeInWait};
 
 /* D_801CD2F4 */
 Callback g_PartyJumpStepHandlers[PARTY_JUMP_STEP_COUNT] = {
@@ -3128,33 +3128,33 @@ Callback g_PartyLadderTransits[PARTY_LADDER_TRANSIT_COUNT] = {
 
 /* Up ladder sub-steps by unk_04, run by Party_LadderUpRun; 8 rows. */
 /* D_801CD310 */
-Callback g_PartyLadderUpStepHandlers[8] = {Party_LadderUpGrab,      Party_LadderUpLeave, Party_LadderUpEnter,
+Callback g_PartyLadderUpStepHandlers[PARTY_LADDER_UP_STEP_COUNT] = {Party_LadderUpGrab,      Party_LadderUpLeave, Party_LadderUpEnter,
                                            Party_LadderWaitFadeIn,  Party_LadderUpClimb, Party_LadderUpDismount,
                                            Party_LadderUpExitBegin, Party_LadderUpExit};
 
 /* Down ladder sub-steps by unk_04, run by Party_LadderDownUpdate; 10 rows. */
 /* D_801CD330 */
-Callback g_PartyLadderDownStepHandlers[10] = {
+Callback g_PartyLadderDownStepHandlers[PARTY_LADDER_DOWN_STEP_COUNT] = {
     Party_LadderDownApproachBegin, Party_LadderDownApproach, Party_LadderDownTurn,  Party_LadderDownTurnWait,
     Party_LadderDownLower,         Party_LadderDownLeave,    Party_LadderDownEnter, Party_LadderWaitFadeIn,
     Party_LadderDownDescend,       Party_LadderDownDismount};
 
 /* Walk transit sub-steps by unk_03, run by Party_WalkTransitUpdate; 5 rows. */
 /* D_801CD358 */
-Callback g_PartyWalkTransitStepHandlers[5] = {Party_WalkExitBegin, Party_WalkExit, Party_WalkEnterBegin,
+Callback g_PartyWalkTransitStepHandlers[PARTY_WALK_TRANSIT_STEP_COUNT] = {Party_WalkExitBegin, Party_WalkExit, Party_WalkEnterBegin,
                                               Party_WalkEnterFadeWait, Party_WalkEnter};
 
 /* Cell walk sub-steps by unk_03, run by Party_CellWalkUpdate; 2 rows. */
 /* D_801CD36C */
-Callback g_PartyCellWalkStepHandlers[2] = {Party_CellWalkStart, Party_CellWalkMove};
+Callback g_PartyCellWalkStepHandlers[PARTY_CELL_WALK_STEP_COUNT] = {Party_CellWalkStart, Party_CellWalkMove};
 
 /* Fall sub-steps by unk_03, run by Party_FallThroughUpdate; 2 rows. */
 /* D_801CD374 */
-Callback g_PartyFallThroughStepHandlers[2] = {Party_FallThroughStart, Party_FallThroughSpin};
+Callback g_PartyFallThroughStepHandlers[PARTY_FALL_THROUGH_STEP_COUNT] = {Party_FallThroughStart, Party_FallThroughSpin};
 
 /* Floor damage sub-steps by unk_03, run by Party_FloorDamageRun; 2 rows. */
 /* D_801CD37C */
-Callback g_PartyFloorDamageStepHandlers[2] = {Party_FloorDamageStart, Party_FloorDamageBlink};
+Callback g_PartyFloorDamageStepHandlers[PARTY_FLOOR_DAMAGE_STEP_COUNT] = {Party_FloorDamageStart, Party_FloorDamageBlink};
 
 u8 D_801CD384[128] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0x00, 0x00, 0x02, 0x00,
                       0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFE, 0xFF, 0x00, 0x00, 0xFF, 0xFF,
@@ -3183,10 +3183,10 @@ Callback g_PartyFollowerModeHandlers[PARTY_FOLLOWER_MODE_COUNT] = {Party_Followe
                                             Game_PartyFaceSceneCamera};
 
 /* D_801CD440 */
-Callback g_PartyFollowerStepHandlers[2] = {Party_FollowerWalk, Area_StepIdleActorTimer};
+Callback g_PartyFollowerStepHandlers[PARTY_FOLLOWER_STEP_COUNT] = {Party_FollowerWalk, Area_StepIdleActorTimer};
 
 /* D_801CD448 */
-Callback g_AreaClimbFollowerStepHandlers[4] = {Area_GrabLadder, Area_ClimbMount, Area_ClimbFollowerLadder,
+Callback g_AreaClimbFollowerStepHandlers[AREA_CLIMB_FOLLOWER_STEP_COUNT] = {Area_GrabLadder, Area_ClimbMount, Area_ClimbFollowerLadder,
                                                Area_ClimbDismount};
 
 /* D_801CD458 */
@@ -3225,10 +3225,10 @@ Vec2S32 g_PartyAnchorOffsets[CAMERA_DIR_COUNT] = {
 };
 
 /* D_801CD49C */
-Callback g_GameGatherModeHandlers[4] = {Game_GatherStepFollow, Game_GatherStepByFacing, Game_GatherStepMode4, Game_GatherDropMember};
+Callback g_GameGatherModeHandlers[GAME_GATHER_MODE_COUNT] = {Game_GatherStepFollow, Game_GatherStepByFacing, Game_GatherStepMode4, Game_GatherDropMember};
 
 /* D_801CD4AC */
-SlotSource g_GameGatherMemberStates[5] = {
+SlotSource g_GameGatherMemberStates[GAME_GATHER_MEMBER_STATE_COUNT] = {
     {0x00, 0x00, 0x00, 0x00},
     {0x02, 0x02, 0x00, 0x00},
     {0x02, 0x04, 0x01, 0x06},
@@ -3267,13 +3267,13 @@ Callback* g_ScenarioDispatchHandlers[SCENARIO_COUNT] = {(Callback*)0,
                             g_Scenario19DispatchHandlers};
 
 /* D_801CD560 */
-u8 s_AreaProbeCellCodes[8] = {0x30, 0x40, 0x50, 0x80, 0x90, 0xE0, 0xF0, 0xFF};
+u8 s_AreaProbeCellCodes[AREA_PLACEMENT_CELL_CODE_COUNT] = {0x30, 0x40, 0x50, 0x80, 0x90, 0xE0, 0xF0, 0xFF};
 
 /* D_801CD568 */
-Callback g_AreaScrollModeHandlers[2] = {Actor_ScrollModeIdle, Actor_UpdateScrollStep};
+Callback g_AreaScrollModeHandlers[AREA_SCROLL_MODE_COUNT] = {Actor_ScrollModeIdle, Actor_UpdateScrollStep};
 
 /* D_801CD570 */
-Callback g_AreaScrollStepHandlers[5] = {Actor_ScrollScriptStep, Actor_ScrollStepPan, Actor_ScrollStepWaitMessage,
+Callback g_AreaScrollStepHandlers[AREA_SCROLL_STEP_COUNT] = {Actor_ScrollScriptStep, Actor_ScrollStepPan, Actor_ScrollStepWaitMessage,
                                         Actor_ScrollStepRamp, Actor_ScrollStepCount};
 
 u8 D_801CD584[56] = {0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x02, 0x01, 0x00, 0x00, 0x01, 0x02,
@@ -3336,7 +3336,7 @@ Step2 s_EncounterSpawnOffsets[ENCOUNTER_SPAWN_OFFSET_COUNT] = {
 };
 
 /* D_801CD620 */
-Offset2 s_EncounterEnemyOffsets[36] = {
+Offset2 s_EncounterEnemyOffsets[ENCOUNTER_ENEMY_OFFSET_COUNT] = {
     {TO_COORD(3),      0                },
     {TO_COORD(2),      TO_COORD_HALF(1) },
     {TO_COORD(2),      -TO_COORD_HALF(1)},
@@ -3376,7 +3376,7 @@ Offset2 s_EncounterEnemyOffsets[36] = {
 };
 
 /* D_801CD740 */
-Offset2 s_EncounterOriginNudges[6] = {
+Offset2 s_EncounterOriginNudges[ENCOUNTER_ORIGIN_NUDGE_COUNT] = {
     {0,            0           },
     {TO_COORD(1),  0           },
     {-TO_COORD(1), 0           },
@@ -3390,7 +3390,7 @@ u8 s_EncounterSpawnChances[ENCOUNTER_ENEMY_COUNT] = {0x10, 0x10, 0x10, 0x0A, 0x0
 
 /* Camera offsets per mode: x, y pairs. */
 /* D_801CD778 */
-Pos2 g_CameraEncounterOffsets[5] = {
+Pos2 g_CameraEncounterOffsets[CAMERA_ENCOUNTER_OFFSET_COUNT] = {
     {4,  0 },
     {0,  4 },
     {-4, 0 },
@@ -3498,7 +3498,7 @@ PartySlot g_EncounterPartySlots[PARTY_SLOT_COUNT] = {
 };
 
 /* D_801CD950 */
-u8 s_PartySlotOrder[4] = {0x00, 0x00, 0x00, 0x00};
+u8 s_PartySlotOrder[ENCOUNTER_PARTY_ORDER_BYTES] = {0x00, 0x00, 0x00, 0x00};
 
 /* D_801CD954 */
 s32 g_EncounterAverageHeight = 0;
