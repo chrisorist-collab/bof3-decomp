@@ -330,7 +330,6 @@
   #define g_AreaPaletteMirrorSlot3Color3  (MEM(u16, PSX_ARENA_PALETTE_WORK + 0x1EC6u))
   #define g_AreaPaletteMirrorSlot3End     (MEM(u16, PSX_ARENA_PALETTE_WORK + 0x1EFEu))
   #define g_AreaSceneRecordCount          (MEM(u8, PSX_ARENA_SCENES))
-  #define g_BattleEnemyEvents             (MEM(u8, PSX_ARENA_ENCOUNTER + 0x7Cu))
   #define g_AreaLighthouseTraceHeadX      (MEM(s16, PSX_ARENA_AREA_WORK))
   #define g_RingScreenCenter              (MEM(DVECTOR, PSX_ARENA_AREA_WORK + 0x200u))
   #define g_RingScreenPoints              (MEM_PTR(DVECTOR, PSX_ARENA_AREA_WORK + 0x204u))
