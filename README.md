@@ -49,6 +49,7 @@ portable-C work. Functions are addressed as `TARGET@0xADDRESS`, for example
 - [Build and verify](docs/build.md): requirements, every `make` target, and the two build modes.
 - [Contributing](CONTRIBUTING.md): workflow and pull requests.
 - [Matching](docs/matching.md): how to match and polish a function.
+- [CI runners](docs/ci.md): self-hosted runners, fork fallback and check coverage.
 
 ## Branches
 

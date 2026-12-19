@@ -21,7 +21,8 @@ permissions:
 
 jobs:
   verify-and-package:
-    runs-on: ubuntu-latest
+    if: vars.SELF_HOSTED_LINUX_RUNNER != ''
+    runs-on: ${{ vars.SELF_HOSTED_LINUX_RUNNER }}
     timeout-minutes: 25
     outputs:
       version: ${{ steps.meta.outputs.version }}
@@ -32,10 +33,12 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - if: runner.environment != 'self-hosted'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - if: runner.environment != 'self-hosted'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .venv
           key: venv-${{ runner.os }}-${{ hashFiles('uv.lock', 'pyproject.toml') }}
@@ -84,8 +87,8 @@ jobs:
 
   draft-release:
     needs: [verify-and-package, ci]
-    if: needs.verify-and-package.outputs.stage_draft == 'true'
-    runs-on: ubuntu-latest
+    if: needs.verify-and-package.outputs.stage_draft == 'true' && vars.SELF_HOSTED_LINUX_RUNNER != ''
+    runs-on: ${{ vars.SELF_HOSTED_LINUX_RUNNER }}
     timeout-minutes: 10
     environment: release
     permissions:

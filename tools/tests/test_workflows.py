@@ -42,10 +42,22 @@ def test_disc_free_always_validates_docs_and_defaults_to_full_checks() -> None:
     assert "ci_changes.py" in changes["run"]
     assert "github.event.pull_request.base.sha" in changes["env"]["BASE"]
     assert "github.event.before" in changes["env"]["BASE"]
-    for token in ("dprint/check@", "No SDK object in the tree"):
-        step = next(s for s in steps if token in str(s))
-        assert "if" not in step
-    for token in ("setup-uv@", "tools/setup.sh --dev", "tools/pre_push.sh"):
+    dprint_action = next(s for s in steps if "dprint/check@" in str(s))
+    assert dprint_action.get("if") == "runner.environment != 'self-hosted'"
+    dprint_local = next(
+        s
+        for s in steps
+        if s.get("name") == "Check formatting with the preinstalled dprint"
+    )
+    assert dprint_local.get("if") == "runner.environment == 'self-hosted'"
+    assert "docs_only" not in dprint_local["if"]
+    no_sdk = next(s for s in steps if "No SDK object in the tree" in str(s))
+    assert "if" not in no_sdk
+    setup_uv = next(s for s in steps if "setup-uv@" in str(s))
+    assert setup_uv["if"] == (
+        "steps.changes.outputs.docs_only != 'true' && runner.environment != 'self-hosted'"
+    )
+    for token in ("tools/setup.sh --dev", "tools/pre_push.sh"):
         step = next(s for s in steps if token in str(s))
         assert step["if"] == "steps.changes.outputs.docs_only != 'true'"
 

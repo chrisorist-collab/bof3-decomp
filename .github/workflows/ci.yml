@@ -17,14 +17,30 @@ concurrency:
 
 jobs:
   disc-free:
-    if: ${{ github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci') || contains(github.event.pull_request.labels.*.name, 'full-ci') }}
-    runs-on: ubuntu-latest
+    if: >-
+      ${{
+        (github.event_name != 'pull_request'
+          || contains(github.event.pull_request.labels.*.name, 'ci')
+          || contains(github.event.pull_request.labels.*.name, 'full-ci'))
+        && (
+          (github.event_name == 'pull_request'
+            && github.event.pull_request.head.repo.full_name != github.repository)
+          || (github.event_name != 'pull_request_target'
+            && github.actor == github.repository_owner
+            && vars.SELF_HOSTED_LINUX_RUNNER != '')
+        )
+      }}
+    runs-on: >-
+      ${{
+        (github.event_name == 'pull_request'
+          && github.event.pull_request.head.repo.full_name != github.repository)
+        && 'ubuntu-24.04'
+        || vars.SELF_HOSTED_LINUX_RUNNER
+      }}
     timeout-minutes: 30
     permissions:
       contents: read
       pull-requests: read
-    env:
-      CCACHE_DIR: ${{ github.workspace }}/.ccache
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,20 +56,27 @@ jobs:
             docs_only=true
           fi
           echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
-      - if: steps.changes.outputs.docs_only != 'true'
+      - if: steps.changes.outputs.docs_only != 'true' && runner.environment != 'self-hosted'
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
-      - uses: dprint/check@84bad67496489d795764b52b60d0667746b2961f # v2.7
+      - if: runner.environment != 'self-hosted'
+        uses: dprint/check@84bad67496489d795764b52b60d0667746b2961f # v2.7
         with:
           dprint-version: 0.66.2
           cache: true
-      - if: steps.changes.outputs.docs_only != 'true'
+      - name: Check formatting with the preinstalled dprint
+        if: runner.environment == 'self-hosted'
+        run: dprint check
+      - name: Point ccache at the workspace cache (GitHub-hosted fallback)
+        if: steps.changes.outputs.docs_only != 'true' && runner.environment != 'self-hosted'
+        run: echo "CCACHE_DIR=$GITHUB_WORKSPACE/.ccache" >> "$GITHUB_ENV"
+      - if: steps.changes.outputs.docs_only != 'true' && runner.environment != 'self-hosted'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .venv
           key: venv-${{ runner.os }}-${{ hashFiles('uv.lock', 'pyproject.toml') }}
-      - if: steps.changes.outputs.docs_only != 'true'
+      - if: steps.changes.outputs.docs_only != 'true' && runner.environment != 'self-hosted'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .ccache
@@ -94,7 +117,7 @@ jobs:
       - if: steps.changes.outputs.docs_only != 'true'
         env:
           DPRINT: "true"
-          HEAVY_JOBS: "4"
+          HEAVY_JOBS: ${{ runner.environment == 'self-hosted' && '2' || '4' }}
           GH_TOKEN: ${{ github.token }}
           PUSH_BASE: ${{ github.event.before }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
