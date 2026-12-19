@@ -5,9 +5,10 @@
     tools/checks/quality.py --ledger  workaround counts by subsystem (--queue for files)
     tools/checks/quality.py --queue [-n 30]  files worst first, with the score and the metrics
     tools/checks/quality.py --diff BASE      compare BASE with ``--to`` (default HEAD); exit 1 when a
-                                      touched file got worse in a gated metric
+                                      touched file got worse in a gated metric or the
+                                      debt table or workarounds ledger is stale
     tools/checks/quality.py --markdown       write docs/subsystems.md with a fresh debt table to build/subsystems.md
-    tools/checks/quality.py --markdown --update   rewrite the table of docs/subsystems.md itself (the scheduled action)
+    tools/checks/quality.py --markdown --update   rewrite the table of docs/subsystems.md itself
 
 Metrics, counted inside ``MATCH`` function bodies unless noted:
 
@@ -684,19 +685,64 @@ def markdown_table(rows: dict[str, dict[str, int]]) -> str:
     return "\n".join(lines)
 
 
+def markdown_document(source: str, rows: dict[str, dict[str, int]]) -> str:
+    """Return ``source`` with the fresh debt table between its markers."""
+    head, marker, rest = source.partition(TABLE_BEGIN)
+    _, end, tail = rest.partition(TABLE_END)
+    if not marker or not end:
+        raise ValueError("missing quality table markers")
+    return f"{head}{TABLE_BEGIN}\n\n{markdown_table(rows)}\n\n{TABLE_END}{tail}"
+
+
 def write_markdown(source: Path, target: Path, rows: dict[str, dict[str, int]]) -> bool:
     """Write ``source`` with a fresh table between its markers to ``target``; return True when it differs."""
     text = source.read_text()
-    head, _, rest = text.partition(TABLE_BEGIN)
-    _, _, tail = rest.partition(TABLE_END)
-    if not rest or not tail:
+    try:
+        new = markdown_document(text, rows)
+    except ValueError:
         raise SystemExit(
             f"quality: {source} lacks the {TABLE_BEGIN} / {TABLE_END} markers"
-        )
-    new = f"{head}{TABLE_BEGIN}\n\n{markdown_table(rows)}\n\n{TABLE_END}{tail}"
+        ) from None
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(new)
     return new != text
+
+
+def freshness_problems(
+    ledger: str, document: str, rows: dict[str, dict[str, int]]
+) -> list[str]:
+    """Return one line per stale generated artifact against ``rows``."""
+    found = []
+    if ledger != ledger_text(rows):
+        found.append(
+            f"{LEDGER}: stale; regenerate with tools/checks/quality.py --ledger > {LEDGER}"
+        )
+    try:
+        document_current = markdown_document(document, rows)
+    except ValueError:
+        document_current = None
+    if document != document_current:
+        found.append(
+            "docs/subsystems.md: stale; run tools/checks/quality.py --markdown --update"
+        )
+    return found
+
+
+def revision_text(to: str, path: str) -> str:
+    """Return a repository file at ``to`` (or the working tree), empty when absent."""
+    if to == "WORK":
+        file = ROOT / path
+        return file.read_text(encoding="utf-8") if file.is_file() else ""
+    return git("show", f"{to}:{path}", root=ROOT, check=False)
+
+
+def freshness_gate(to: str, rows: dict[str, dict[str, int]]) -> list[str]:
+    """Check the committed generated artifacts at ``to`` are current."""
+    return freshness_problems(
+        revision_text(to, LEDGER),
+        revision_text(to, SUBSYSTEMS_DOC.relative_to(ROOT).as_posix()),
+        rows,
+    )
 
 
 def ranked(
@@ -771,6 +817,7 @@ def run_gate(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
     # The metrics are counted once per revision; the gate reads them per metric.
     old_rows, new_rows = scan(old_files), scan(new_files)
     found = ledger_gate(base, args.to, old_rows, new_rows)
+    found += freshness_gate(args.to, new_rows)
     for metric in gate:
         left = {p for p in changed if (p, metric) not in accepted}
         if metric in PER_FUNCTION:

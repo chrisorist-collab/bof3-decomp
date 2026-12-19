@@ -30,8 +30,10 @@ as `+`. The CMake targets run as `cmake --build <build-dir> --target <name>`.
 
 Run `tools/checks/quality.py --ledger` for subsystem totals or add `--queue` for individual files.
 The quality gate compares each subsystem and column with both `config/kept/workarounds.tsv` and
-the merge base once it has a ledger. Refresh after reductions with
-`tools/checks/quality.py --ledger > config/kept/workarounds.tsv`. Refreshing cannot excuse a rise.
+the merge base once it has a ledger, and rejects a stale `docs/subsystems.md` table or
+`config/kept/workarounds.tsv`. Refresh after reductions with
+`tools/checks/quality.py --ledger > config/kept/workarounds.tsv` and
+`tools/checks/quality.py --markdown --update`. Refreshing cannot excuse a rise.
 
 Counts flag source patterns for review. Only a byte comparison establishes necessity. The existing
 quality metrics count matched bodies. Additional columns scan masked C and headers under `src/`.

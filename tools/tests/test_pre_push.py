@@ -12,8 +12,17 @@ REPO = TOOLS.parent
 STUB = "#!/bin/sh\nexit 0\n"
 SUBSYSTEMS = (
     "# Subsystems\n\n"
-    "<!-- quality:begin (tools/checks/quality.py --markdown) -->\n"
+    "<!-- quality:begin (tools/checks/quality.py --markdown) -->\n\n"
+    "| Subsystem | Matched functions | `addr` | `names` | `casts` | `harmful` | `twins` | `pasted` |\n"
+    "| --------- | ----------------: | -----: | ------: | ------: | --------: | ------: | -------: |\n"
+    "| Total     |                 0 |      0 |       0 |       0 |         0 |       0 |        0 |\n\n"
     "<!-- quality:end -->\n"
+)
+LEDGER = (
+    "subsystem\taddr\tnames\tcasts\tharmful\tliteral_args\tpacked\tblocks\ttwins\tpasted"
+    "\tgotos\tvolatile\tfences\tdummy\tcall_views\tcall_casts\tavoid_ub\taliases\tmatching"
+    "\tasm_stubs\tinline_asm\tpragmas\tpermuter\tscalar_casts\tptr_views\tmagic\tbyte_offsets"
+    "\tcomma\texterns\n"
 )
 TYPED = "typedef struct Unit { int x; } Unit;\nextern Unit *g_Thing;\n"
 WEAK = "extern int g_Thing;\n"
@@ -49,6 +58,7 @@ def make_repo(tmp_path: Path, base: str) -> Path:
     ):
         (repo / path).mkdir(parents=True)
     (repo / "config/kept/address_names.toml").write_text("")
+    (repo / "config/kept/workarounds.tsv").write_text(LEDGER)
     (repo / "exports/port_manifest.json").write_text(
         "{\n"
         '  "addr_data_symbols":[],\n'

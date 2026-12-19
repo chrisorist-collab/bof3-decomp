@@ -230,3 +230,20 @@ def test_ledger_rejects_growth_even_after_a_decrease_elsewhere() -> None:
     new = {"Area": {"gotos": 2}, "Menu": {"gotos": 1}}
     assert quality.ledger_rises(old, new) == ["Area: gotos 1 -> 2"]
     assert not quality.ledger_rises(old, {"Area": {"gotos": 1}})
+
+
+def test_freshness_rejects_a_stale_ledger_or_debt_table() -> None:
+    document = f"{quality.TABLE_BEGIN}\n{quality.TABLE_END}\n"
+    rows: dict[str, dict[str, int]] = {}
+    current = quality.markdown_document(document, rows)
+    assert quality.freshness_problems(quality.ledger_text(rows), current, rows) == []
+    assert quality.freshness_problems("stale\n", current, rows) == [
+        "config/kept/workarounds.tsv: stale; regenerate with tools/checks/quality.py --ledger > config/kept/workarounds.tsv"
+    ]
+    assert quality.freshness_problems(quality.ledger_text(rows), document, rows) == [
+        "docs/subsystems.md: stale; run tools/checks/quality.py --markdown --update"
+    ]
+    assert quality.freshness_problems("", "", rows) == [
+        "config/kept/workarounds.tsv: stale; regenerate with tools/checks/quality.py --ledger > config/kept/workarounds.tsv",
+        "docs/subsystems.md: stale; run tools/checks/quality.py --markdown --update",
+    ]
