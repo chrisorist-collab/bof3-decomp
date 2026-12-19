@@ -1,5 +1,5 @@
-#ifndef PSX_HW_H
-#define PSX_HW_H
+#ifndef PLATFORM_PSX_HW_H
+#define PLATFORM_PSX_HW_H
 
 #include "platform/types.h"
 #include "platform/mem.h"

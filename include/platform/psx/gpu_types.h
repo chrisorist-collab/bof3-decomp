@@ -1,5 +1,5 @@
-#ifndef PSX_GPU_TYPES_H
-#define PSX_GPU_TYPES_H
+#ifndef PLATFORM_PSX_GPU_TYPES_H
+#define PLATFORM_PSX_GPU_TYPES_H
 
 #include "platform/types.h"
 
