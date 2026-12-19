@@ -36,7 +36,6 @@ from harness import cparse as decls
 from harness.kept_toml import entries
 
 KEPT = "config/kept/prototypes.toml"
-CLASSES = ("unnamed", "name-differs", "placeholder", "empty-parens")
 PLACEHOLDER = re.compile(r"^(?:arg\d+|a\d+|param_\d+)$")
 NAMED_POINTER = re.compile(r"\(\s*\*\s*\w+\s*\)")
 UNUSED = re.compile(r"^unused\w*$")

@@ -11,10 +11,6 @@ class MissingInputError(Bof3Error):
     """A file or build output the work needs is not there."""
 
 
-class UnknownFunctionError(Bof3Error):
-    """A ``TARGET@NAME`` spec is malformed or names no function of the index."""
-
-
 class SymbolError(Bof3Error):
     """A symbol verb's input names no row, file, record or target, or a check fails."""
 

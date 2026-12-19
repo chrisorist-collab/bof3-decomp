@@ -29,7 +29,7 @@ from bof3.link.symbols import Entry, load
 from bof3.resolve.layout import read_splat
 from bof3.resolve.registry import load_target_manifests
 from build.emit_images import layout_rows
-from build.native import SLUS_SDK_DATA_RANGE, is_fixed_arena_addr
+from build.native import _is_sdk_data, is_fixed_arena_addr
 
 #: Gated images and their owned contiguous (section_name, lo, hi, forced_common_align_or_None) spans.
 GATED_SECTIONS: dict[str, tuple[tuple[str, int, int, int | None], ...]] = {
@@ -80,13 +80,6 @@ def _row_alignment(e: Entry, forced_align: int | None) -> int:
     return 4
 
 
-def _is_sdk_span(image: str, addr: int) -> bool:
-    return (
-        image == "exe/slus_004_22"
-        and SLUS_SDK_DATA_RANGE[0] <= addr < SLUS_SDK_DATA_RANGE[1]
-    )
-
-
 def check_image(
     image: str,
     rows: list[Entry],
@@ -104,7 +97,7 @@ def check_image(
         and e.type != "func"
         and own_lo <= e.addr < own_hi
         and not is_fixed_arena_addr(e.addr)
-        and not _is_sdk_span(image, e.addr)
+        and not _is_sdk_data(image, e.addr)
     ]
     for e in own_data:
         if not e.size:

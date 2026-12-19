@@ -41,15 +41,6 @@ AUDITED = (
     "no-header-proto",
     "implicit-proto",
 )
-ACTIONS = (
-    "local-extern",
-    "header-static",
-    "should-be-static",
-    "needs-extern",
-    "duplicate-proto",
-    "no-header-proto",
-    "implicit-proto",
-)
 COLUMNS = (
     "image",
     "file",
