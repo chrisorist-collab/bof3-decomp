@@ -15073,7 +15073,7 @@
         [2149523488,"Fairy_RunCommu04Scene"],
         [2149524108,"Fairy_RunCommu05Scene"],
         [2149524388,"func_801F23A4",["emi/etc/commu00/00"]],
-        [2149526532,"func_801F2C04",["emi/world00/area000/13","emi/world00/area001/13","emi/world00/area002/09","emi/world00/area003/13","emi/world00/area004/09","emi/world00/area005/13","emi/world00/area007/13","emi/world00/area010/13","emi/world00/area011/13","emi/world00/area012/13","emi/world00/area013/13","emi/world00/area014/13","emi/world00/area015/13","emi/world00/area016/13","emi/world00/area018/13","emi/world00/area019/13","emi/world00/area020/13","emi/world00/area022/13","emi/world00/area023/13","emi/world00/area025/13","emi/world00/area026/13","emi/world00/area028/13","emi/world00/area029/13","emi/world00/area032/13","emi/world00/area033/13","emi/world00/area034/13","emi/world00/area035/13","emi/world00/area036/13","emi/world00/area037/13","emi/world01/area038/13","emi/world01/area039/13","emi/world01/area040/13","emi/world01/area041/13","emi/world01/area043/13","emi/world01/area045/13","emi/world01/area046/13","emi/world01/area047/13","emi/world01/area048/13","emi/world01/area049/14","emi/world01/area050/13","emi/world01/area051/13","emi/world01/area053/13","emi/world01/area054/13","emi/world01/area055/13","emi/world01/area056/13","emi/world01/area057/13","emi/world01/area058/13","emi/world01/area059/13","emi/world01/area060/13","emi/world01/area061/13","emi/world01/area062/13","emi/world01/area063/13","emi/world01/area064/13","emi/world01/area065/13","emi/world01/area067/14","emi/world01/area068/13","emi/world01/area069/13","emi/world01/area071/13","emi/world01/area072/13","emi/world01/area073/13","emi/world01/area074/13","emi/world02/area076/13","emi/world02/area077/14","emi/world02/area078/13","emi/world02/area080/13","emi/world02/area081/13","emi/world02/area082/13","emi/world02/area084/13","emi/world02/area085/13","emi/world02/area086/13","emi/world02/area087/13","emi/world02/area088/13","emi/world02/area090/13","emi/world02/area091/13","emi/world02/area093/13","emi/world02/area094/13","emi/world02/area095/13","emi/world02/area096/13","emi/world02/area097/13","emi/world02/area098/13","emi/world02/area102/13","emi/world02/area103/13","emi/world02/area105/13","emi/world02/area107/13","emi/world02/area109/13","emi/world02/area110/13","emi/world02/area113/13","emi/world03/area115/13","emi/world03/area116/13","emi/world03/area118/13","emi/world03/area119/13","emi/world03/area123/13","emi/world03/area124/13","emi/world03/area125/13","emi/world03/area127/13","emi/world03/area128/13","emi/world03/area131/13","emi/world03/area132/13","emi/world03/area134/13","emi/world03/area139/13","emi/world03/area142/13","emi/world03/area143/13","emi/world03/area144/13","emi/world03/area146/13","emi/world03/area147/13","emi/world03/area149/13","emi/world03/area151/13","emi/world04/area152/13","emi/world04/area153/13","emi/world04/area154/13","emi/world04/area155/13","emi/world04/area156/13","emi/world04/area157/13","emi/world04/area158/13","emi/world04/area160/13","emi/world04/area161/13","emi/world04/area162/13","emi/world04/area163/13","emi/world04/area164/13","emi/world04/area165/13","emi/world04/area166/13","emi/world04/area169/13","emi/world04/area172/13","emi/world04/area174/13","emi/world04/area186/13","emi/world04/area187/13","emi/world04/area189/13","emi/world04/area196/13","emi/world04/area197/13","emi/world04/area198/13","emi/world04/area199/13"]],
+        [2149526532,"func_801F2C04",["emi/world00/area000/13","emi/world00/area001/13","emi/world00/area002/09","emi/world00/area003/13","emi/world00/area004/09","emi/world00/area005/13","emi/world00/area007/13","emi/world00/area010/13","emi/world00/area011/13","emi/world00/area012/13","emi/world00/area013/13","emi/world00/area014/13","emi/world00/area015/13","emi/world00/area016/13","emi/world00/area018/13","emi/world00/area019/13","emi/world00/area020/13","emi/world00/area022/13","emi/world00/area023/13","emi/world00/area025/13","emi/world00/area026/13","emi/world00/area028/13","emi/world00/area029/13","emi/world00/area032/13","emi/world00/area033/13","emi/world00/area034/13","emi/world00/area035/13","emi/world00/area036/13","emi/world00/area037/13","emi/world01/area038/13","emi/world01/area039/13","emi/world01/area040/13","emi/world01/area041/13","emi/world01/area043/13","emi/world01/area045/13","emi/world01/area046/13","emi/world01/area047/13","emi/world01/area048/13","emi/world01/area049/14","emi/world01/area050/13","emi/world01/area051/13","emi/world01/area053/13","emi/world01/area054/13","emi/world01/area055/13","emi/world01/area056/13","emi/world01/area057/13","emi/world01/area058/13","emi/world01/area059/13","emi/world01/area060/13","emi/world01/area061/13","emi/world01/area062/13","emi/world01/area063/13","emi/world01/area064/13","emi/world01/area065/13","emi/world01/area067/14","emi/world01/area068/13","emi/world01/area069/13","emi/world01/area071/13","emi/world01/area072/13","emi/world01/area073/13","emi/world01/area074/13","emi/world02/area076/13","emi/world02/area077/14","emi/world02/area078/13","emi/world02/area080/13","emi/world02/area081/13","emi/world02/area082/13","emi/world02/area084/13","emi/world02/area085/13","emi/world02/area086/13","emi/world02/area087/13","emi/world02/area088/13","emi/world02/area090/13","emi/world02/area091/13","emi/world02/area093/13","emi/world02/area094/13","emi/world02/area095/13","emi/world02/area096/13","emi/world02/area097/13","emi/world02/area098/13","emi/world02/area099/13","emi/world02/area102/13","emi/world02/area103/13","emi/world02/area105/13","emi/world02/area107/13","emi/world02/area109/13","emi/world02/area110/13","emi/world02/area113/13","emi/world03/area115/13","emi/world03/area116/13","emi/world03/area118/13","emi/world03/area119/13","emi/world03/area123/13","emi/world03/area124/13","emi/world03/area125/13","emi/world03/area127/13","emi/world03/area128/13","emi/world03/area131/13","emi/world03/area132/13","emi/world03/area134/13","emi/world03/area139/13","emi/world03/area142/13","emi/world03/area143/13","emi/world03/area144/13","emi/world03/area146/13","emi/world03/area147/13","emi/world03/area149/13","emi/world03/area151/13","emi/world04/area152/13","emi/world04/area153/13","emi/world04/area154/13","emi/world04/area155/13","emi/world04/area156/13","emi/world04/area157/13","emi/world04/area158/13","emi/world04/area160/13","emi/world04/area161/13","emi/world04/area162/13","emi/world04/area163/13","emi/world04/area164/13","emi/world04/area165/13","emi/world04/area166/13","emi/world04/area169/13","emi/world04/area172/13","emi/world04/area174/13","emi/world04/area186/13","emi/world04/area187/13","emi/world04/area189/13","emi/world04/area196/13","emi/world04/area197/13","emi/world04/area198/13","emi/world04/area199/13"]],
         [2149526548,"func_801F2C14",["emi/world00/area024/14","emi/world02/area104/14"]],
         [2149526552,"func_801F2C18",["emi/world00/area008/13","emi/world02/area112/13","emi/world03/area120/13","emi/world04/area175/13","emi/world04/area176/13","emi/world04/area177/13","emi/world04/area178/13","emi/world04/area179/13","emi/world04/area180/13","emi/world04/area181/13","emi/world04/area182/13","emi/world04/area183/13","emi/world04/area184/13","emi/world04/area185/13"]],
         [2149526556,"func_801F2C1C",["emi/world02/area092/13","emi/world03/area117/13","emi/world03/area130/13","emi/world03/area133/13"]],
@@ -26883,7 +26883,6 @@
       "code":[2149526528,2149534120],
       "data":[
         [2149526528,"g_AreaModuleId",4],
-        [2149526532,"g_AreaMountBoumoreHeaderEntryBytes",4],
         [2149528872,"g_AreaMountBoumoreScripts",56],
         [2149528928,"g_AreaMountBoumoreScripts14Stream",1120],
         [2149530048,"g_AreaMountBoumoreScripts14",72],
@@ -26901,7 +26900,7 @@
       ],
       "disc_id":"BIN/WORLD02/AREA099.EMI#13",
       "funcs":[
-        [2149526536,28,"Area_RefreshCameraOffsetZ"],
+        [2149526532,32,"Area_RefreshCameraOffsetZ"],
         [2149526564,28,"Area_ResetCameraOffsetZ"],
         [2149526592,296,"Area_StartTurnScript"],
         [2149526888,68,"Area_RiseUpdate"],
@@ -26914,13 +26913,15 @@
         [2149527760,124,"Area_SetCellCodeFromFlags"]
       ],
       "id":"emi/world02/area099/13",
-      "imports":[],
+      "imports":[
+        [2149526536,"func_801F2C08"]
+      ],
       "load":2149526528,
       "module_id":151,
       "ptr_aliases":[],
       "subsegments":[
-        [2149526528,2149526536,".data","overlay_header"],
-        [2149526536,2149527196,"c","area099_13"],
+        [2149526528,2149526532,".data","overlay_header"],
+        [2149526532,2149527196,"c","area099_13"],
         [2149527196,2149527508,"c","area_actor_hop"],
         [2149527508,2149527884,"c","area_hop_step"],
         [2149527884,2149534088,".data","overlay_data"],

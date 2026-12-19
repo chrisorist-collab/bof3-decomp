@@ -14,7 +14,6 @@ enum {
     AREA099_RISE_OFFSET_COUNT    = 16,
     AREA099_RISE_HANDLER_COUNT   = 2,
     AREA099_HOP_HANDLER_COUNT    = 2,
-    AREA099_HEADER_ENTRY_BYTES   = 4,
     AREA099_DEF_ROW_COUNT        = 1,
     AREA099_SCRIPTS_SIZE         = 14,
     AREA099_SCRIPTS14STREAM_SIZE = 1120,
@@ -41,12 +40,12 @@ void Area_RiseStep(void);
 void Area_HopStart(void);
 void Area_HopStep(void);
 
-extern u8 g_AreaMountBoumoreHeaderEntryBytes[AREA099_HEADER_ENTRY_BYTES];
-void      Area_ResetCameraOffsetZ(void);
-void      Area_StartTurnScript(void);
-void      Area_RiseUpdate(void);
-void      Area_HopUpdate(void);
-void      Area_BoumoreToggleSceneFlag31(void);
-void      Area_SetCellCodeFromFlags(void);
+void Area_RefreshCameraOffsetZ(void);
+void Area_ResetCameraOffsetZ(void);
+void Area_StartTurnScript(void);
+void Area_RiseUpdate(void);
+void Area_HopUpdate(void);
+void Area_BoumoreToggleSceneFlag31(void);
+void Area_SetCellCodeFromFlags(void);
 
 #endif

@@ -1,7 +1,7 @@
 ["emi/world02/area099/13"]
 g_AreaModuleId = { addr = 0x801F2C00, type = "u32", size = 0x4, source = "the EMI module id word every area image starts with, as the named area images" }
-g_AreaMountBoumoreHeaderEntryBytes = { addr = 0x801F2C04, type = "u8", size = 0x4, source = "Four-byte overlay header entry prefix referenced as g_AreaMountBoumoreAreaScripts[0]." }
-Area_RefreshCameraOffsetZ = { addr = 0x801F2C08, type = "func", source = "Writes g_AreaCameraOffsetZ and arms g_AreaCameraRefreshCount for 2 frames." }
+Area_RefreshCameraOffsetZ = { addr = 0x801F2C04, type = "func", source = "Sets g_AreaCameraOffsetZ to -256 and arms g_AreaCameraRefreshCount for 2 frames." }
+func_801F2C08 = { addr = 0x801F2C08, type = "func", alias = true, source = "Area_RefreshCameraOffsetZ+0x4; the old split start before the function moved back to its first instruction at 0x801F2C04." }
 Area_ResetCameraOffsetZ = { addr = 0x801F2C24, type = "func", source = "Zeroes g_AreaCameraOffsetZ, the Z shift of the camera, and sets g_AreaCameraRefreshCount to 2 so the camera refreshes for two frames." }
 Area_StartTurnScript = { addr = 0x801F2C40, type = "func", source = "turns by direction with a sound effect" }
 Area_RiseUpdate = { addr = 0x801F2D68, type = "func", source = "Runs the rise state table of the actor through its state byte." }

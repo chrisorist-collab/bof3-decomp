@@ -1,6 +1,7 @@
-"""Each magic dispatch must start inside the callback array it indexes."""
+"""Magic dispatches stay in bounds and callback tables target functions."""
 
 import re
+import tomllib
 
 from bof3.core.paths import ROOT
 from harness.cparse import mask, strip_comments
@@ -24,4 +25,31 @@ def test_magic_callback_offsets() -> None:
             size = constants.get(bound, bound)
             if not size.isdecimal() or int(offset) >= int(size):
                 failures.append(f"{overlay.parent.name}: {name}[{bound}] + {offset}")
+    assert not failures, "\n".join(failures)
+
+
+def test_callback_tables_target_functions() -> None:
+    data_symbols = set()
+    for path in (ROOT / "config/symbols").glob("*.toml"):
+        for section in tomllib.loads(path.read_text()).values():
+            if not isinstance(section, dict):
+                continue
+            for name, row in section.items():
+                if isinstance(row, dict) and row.get("type") != "func":
+                    data_symbols.add(name)
+
+    failures = []
+    arrays = re.compile(
+        r"\bCallback\s+(\w+)\s*\[[^\]]*\]\s*(?:ALIGNED\([^)]*\)\s*)?=\s*\{(.*?)\}\s*;",
+        re.S,
+    )
+    for path in sorted((ROOT / "src").rglob("*.c")):
+        source = strip_comments(path.read_text())
+        for match in arrays.finditer(source):
+            name, body = match.groups()
+            for target in re.findall(r"\b[A-Za-z_]\w*\b", body):
+                if target in data_symbols:
+                    failures.append(
+                        f"{path.relative_to(ROOT)}: {name} references data symbol {target}"
+                    )
     assert not failures, "\n".join(failures)
