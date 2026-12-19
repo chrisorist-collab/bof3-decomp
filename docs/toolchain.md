@@ -78,7 +78,7 @@ Every unit builds with the same compiler and flags:
 
 - `exe/slus_004_22@0x80162B08`: GCC's delay-slot reorganization moves the common return into the
   jump delay slot in raw `cc1` output (not caused by maspsx/ASPSX).
-- SLUS LZ77 stream decoder (`func_80164028`, `func_80164064`, `LZ77_RestoreRegisters`,
+- SLUS LZ77 stream decoder (`LZ77_DecodeBegin`, `LZ77_DecodeStep`, `LZ77_RestoreRegisters`,
   `LZ77_CopyBytes`): no exact C match under any tested GCC version; linked as `#if USE_ASM` with a
   C89 model in `#else`.
 
@@ -126,3 +126,12 @@ main executable.
 - **`SECTOR_SIZE` vs `EMI_SECTOR_SIZE`:** PsyQ's `CdGetSector` counts **32-bit words**, so PsyQ
   `SECTOR_SIZE` is `512` (words), whereas BoF3's `EMI_SECTOR_SIZE` in `include/sys/emi.h` is `0x800`
   (2048 bytes). Only promote `0x200` or `>> 11` once each caller's unit is match-validated.
+
+## Matching helpers
+
+`tools/setup.sh --matching` initializes the `third_party/m2c`, `third_party/asm-differ` and
+`third_party/decomp-permuter` submodules and installs the Python `matching` group.
+`tools/match.sh` compares one function's compiled bytes with retail; `make match` wraps it.
+`make report` and `tools/build/objdiff_config.py` need an external `objdiff-cli` on `PATH`
+(`bin/internal/find-tool` resolves it); `tools/setup.sh` does not install it. Optional disassembly
+tools such as Rizin are external as well.

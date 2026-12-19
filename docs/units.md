@@ -73,7 +73,7 @@ object or `#include`d.
   - `Item_GetRecord`, `Item_GetEquipability`, `Item_GetFlags`, `Item_GetDescription`, `Item_CanEquip`
     (4-byte zero fills between `.rodata` tables `D_80149F3C`–`D_80149F84` prove separate objects;
     folding removes the fills and breaks the match).
-  - `func_800ADD44` in `battle/15` (defines `FAKE_DECL_SELF_VOLATILE`).
+  - `Battle_CommandGridIconStart` in `battle/15` (defines `FAKE_DECL_SELF_VOLATILE`).
   - `sound` and `emi`: already single units that include cross-module bodies
     (`Actor_PlayCueByDistance`, `CD_OnSync`); folding those bodies into the module folder violates
     `config/naming_tags.toml`.

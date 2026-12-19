@@ -18,9 +18,7 @@ from each project's repository; read the upstream terms before you redistribute 
 | `m2c` | GPL-3.0 | submodule | pin only |
 | `psx_psyq_signatures` | none stated | submodule | pin only |
 | `splat64`, `spimdisasm` | MIT | Python packages locked in `uv.lock` | no |
-| `objdiff-cli` | Apache-2.0 | `tools/setup.sh --matching` ([tools](../tools/README.md#tasks)) | no |
-| `coddog` | Apache-2.0 | `tools/setup.sh --matching` ([tools](../tools/README.md#tasks)) | no |
-| `rizin` | LGPL-3.0 | `tools/setup.sh --matching` ([tools](../tools/README.md#tasks)) | no |
+| `objdiff-cli` | Apache-2.0 | external binary on `PATH` (`bin/internal/find-tool`) | no |
 | `bof3-data-doc` | none stated: cite only | submodule under `references/` | pin only |
 | `vast-violence` | none stated: cite only | submodule under `references/` | pin only |
 | `bof3-notes` | CC-BY-SA-4.0: cite, copy no text | submodule under `references/` | pin only |

@@ -16,11 +16,8 @@ Fix causes before functions:
 - Group the open functions by cause (their `INCLUDE_ASM` rows). A shared fix that unblocks a
   group (header type, struct layout, prototype, data declaration, compiler flag) comes before
   per-function tries.
-- Reuse matched twins and idioms (`bin/coddog`); a matched twin is shared, not
-  lifted again. A cluster is worth a look only while one member is still `INCLUDE_ASM`:
-  `bin/coddog cluster <target>` names the lead, `bin/coddog match <target> <lead> -t 0.99` lists
-  the members. Every cluster in the 64 area images is fully matched, so the twin route is spent
-  there.
+- Reuse matched twins and idioms from existing `MATCH` functions; a matched twin is shared, not
+  lifted again.
 - Take functions whose callees are exact first, then the smallest, then the highest scores.
 - A reviewed span that is the head of a longer function is fixed by a `splat.yaml` merge.
 - An SDK, BIOS or hardware unit is classified (`sdk`, `hand-asm` in `tools/build/objdiff_config.py`) and
@@ -248,7 +245,7 @@ Asm shows, then what to write. The compiler rules behind these, ordered by pass,
 - a repeated run (`prim = (POLY_G4*)g_GfxPrimCursor; SetPolyG4(prim); SetSemiTrans(prim, 1);`, a `rsin`/`rcos` pair) that a macro would put on one source line → keep it written out: `-g` line notes keep a source line's instructions together, so a macro or joined line changed the code
 - statement macros for written-out runs: `setRGB0`..`setRGB3` equal → `GFX_SET_RGB_ALL(poly, r, g, b);`; scratchpad vertex 0 zeroed, 1 copied from 2, 2 from `rsin`/`rcos` of one angle → `GFX_STEP_TRIANGLE_FAN(angle, radius);`; `g_ScriptVars[0]`..`[3]` zeroed → `SCRIPT_VARS_CLEAR_ALL();` (`..._EXCEPT_CHOICE`); `SetDrawMode` then `GFX_AddPrim` of a `DR_MODE` → `GFX_ADD_LAYER_DRAW_MODE(layer, tpage)`, `GFX_ADD_DRAW_MODE(tpage)`, `GFX_ADD_DITHERED_DRAW_MODE(layer, tpage)`; `x = g_Self->unk_09 - 1` stored back → `ACTOR_COUNT_DOWN(remaining, field);`; `UI_MessageStartArea(id)`, `g_GameRequest = GAME_REQUEST_MESSAGE`, scene step → `SCENARIO_MESSAGE_WAIT(id, step)` (`MESSAGE_START_WAIT(id)` without the step); `step_05 = 0; state_04 = 0;` → `SCENARIO_RETURN_TO_START();`
 - `bmagic.h` macros: `BMAGIC_EFFECT_COUNT` rows zeroing `header.flags/mode/step` → `BMAGIC_CLEAR_EFFECTS(i);` (keep the loop in `magic003/03`); palette row 26 and arena row 26 into two `u16*` → `BMAGIC_POINT_AT_PALETTE_ROW(dst, src, i);`; `Effect_SetActorMatrix();`, draw, `PopMatrix();` → `BMAGIC_DRAW_IN_ACTOR_MATRIX(draw);`, under `header.flags != 0` → `BMAGIC_DRAW_IF_ALIVE(draw);`, plus `header.step != 0` → `BMAGIC_DRAW_IF_RUNNING(draw);`, after `SYS_DISPATCH_BYTE(table, g_Self->header.step);` → `BMAGIC_DISPATCH_AND_DRAW(table, draw);`; with the effect's own matrix call → `..._IN_OWN_MATRIX(set_matrix, draw)` variants
-- `lui 0x1F800044` and a load before every access → a symbol for the cell (`tools/build/symbol.py add`); a cast of a constant address or of `g_ScratchPad` makes GCC hoist the base
+- `lui 0x1F800044` and a load before every access → a symbol row for the cell in `config/symbols/<image>.toml`; a cast of a constant address or of `g_ScratchPad` makes GCC hoist the base
 - a call result narrowed into a fresh register (`andi a0,v0,0xff`) where the draft narrows in place → declare the slot `u32` and mask the call with `& BYTE_MASK`
 - a palette scaler whose green channel is copied unscaled (`andi a1,v1,0x1f`, `sll a1,5`, two `mult`) → scale red and blue, green as `(color & 0xFFFF) >> 5 & 0x1F`; declare `color, red, green, blue, dst, i` in that order, which alone moves the pointer and colour registers
 - a byte-or-0xFF copy: load `v0`, test, `li v0,255` in the `beqz` delay slot, reload in the fall-through, one `sb` after the join → an `s32 letter` local: `letter = tbl[...]; if (letter == 0) { letter = 0xFF; } else { letter = tbl[...]; } *dst = letter;`; a `u8` local or `?:` leaves the result in `v1`
@@ -433,7 +430,7 @@ Most used first; the symptom follows the colon.
 - `if`/`else` with each arm assigning, not a default then an override: a value in `v1` where retail reuses `v0` (4).
 - A record reached through its real member, not a cast or alias pointer: `cse` merges stores retail keeps apart (4).
 - `FAKE_BARRIER()`, last: same registers, one load or store early or late (3). It orders memory accesses only.
-- A table lookup split into row byte offset, column, then row pointer: `sched1` loads the table base after both indices (`func_801DECDC`). Take the byte pointer from the whole table, not its first row.
+- A table lookup split into row byte offset, column, then row pointer: `sched1` loads the table base after both indices (`Fishing_FishChase`). Take the byte pointer from the whole table, not its first row.
 - `lui t1; addiu t1,%lo(sym); addu a0,a1,t1` where the draft has the address in `a0`/`v0`: retail's symbol is a loop-hoisted pseudo that spilled and reload rematerialises. Index both arguments off one array (`&list[i]`, `&list[i - 1]`), not two aliases, so the loop pass sees two uses and hoists it (`Area_DrawGridActors`).
 - A saved-register tie a plain pin cannot fix (a pinned set stays behind a call's argument moves): `FAKE_USE(x)` in the inner loop adds weighted uses and lifts x's priority (`Area_DrawGridActors`).
 - A sound ID loaded before panel setup: a plain local still lets GCC sink the load; the `a0` argument pin and `FAKE_BARRIER()` keep its order relative to the panel number (`Menu_SkillInkChooseCommand`).
@@ -443,7 +440,7 @@ Most used first; the symptom follows the colon.
 - `dx = (dx < dy) ? dy : dx`, not `if (dx < dy) dx = dy`: the next `abs()` allocates differently.
 - A flag computed through a local keeps `xori` where the inline ternary folds to `li`/`beq`.
 - A `Coord` parameter by value, its half updated in place: the frame is 8-16 bytes over.
-- A signed halfword copy of a byte loop counter used for message IDs keeps the retail frame; compute the shared baseline through a separate signed halfword offset to keep the operand order (`func_801D2304`).
+- A signed halfword copy of a byte loop counter used for message IDs keeps the retail frame; compute the shared baseline through a separate signed halfword offset to keep the operand order (`Menu_BateDrawTrainingResults`).
 - A bare `do { } while (0)` around a block: two block-local values swap `v0`/`v1` and no form of the block moves them; each loop level adds one to every reference's weight, which reorders local allocation's `floor_log2(refs) * refs / life` (`Game_LeaderSwitchPlaceMembers`).
 - A statement moved ahead of a value's last use: a value takes the register of the value it is computed from where retail copies it out (`move t0,v1` before `abs`); a local born in that register while the value still lives drops the preference (`Game_LeaderSwitchPlaceMembers`).
 
@@ -501,12 +498,12 @@ Each rule below: what the pass does, then the symptom it explains.
 - A value that is the last use of a moved value's register moves for free, whatever its life; a dead store of that register after it (`j = base;` before `for (j = 0; ...)`) ends the chain: a product hoisted and spilled where retail keeps it in the loop (`Area_DrawCellSpritePairs`).
 - A local set twice inside a loop is never a movable (the second set may be dead; flow deletes it after the loop pass), and a value set in an inner loop doubles the outer loop's bar when weighed again. Use both to keep a later address inside the loop (`Area_DrawCellSpritePairs`).
 - A table base held in a local set once inside a loop and used a few statements later is moved out; with no saved register left it gets none, and reload rebuilds the address at each use in the first unused temporary: a `lui t2; addiu t2` where the plain form has `v0` (`Area_DrawCellSpritePairs`).
-- loop.c combines equal once-set temporaries from separate arms into one movable (savings and lives add up), so a sum computed in each arm leaves the loop; one function-level local assigned in each arm is set more than once and stays: a frame 8 bytes over with a hoisted column sum (`func_801DF00C`, the label x).
-- A value set once before a loop to a constant that gets no register is reloaded at each use (`move t1,zero` before `bnez t1`); reload reuses a register that holds the same constant earlier in the block (`find_equiv_reg`), and a `FAKE_OPAQUE` on that register stops it: a test on the wrong register (`func_801DF00C`).
+- loop.c combines equal once-set temporaries from separate arms into one movable (savings and lives add up), so a sum computed in each arm leaves the loop; one function-level local assigned in each arm is set more than once and stays: a frame 8 bytes over with a hoisted column sum (`Menu_PartySwapDrawReserveList`, the label x).
+- A value set once before a loop to a constant that gets no register is reloaded at each use (`move t1,zero` before `bnez t1`); reload reuses a register that holds the same constant earlier in the block (`find_equiv_reg`), and a `FAKE_OPAQUE` on that register stops it: a test on the wrong register (`Menu_PartySwapDrawReserveList`).
 
 ### sched1
 
-- `sched1` puts the instruction that sets a once-set value right before its first use and leaves a re-assigned one in place: an address or constant load that retail has late, or early (`record = &table[19] + i`). A once-set whole-word register gets the priority of the block end, so it sinks to the branch; a value set twice, a narrow value or a `FAKE_ORDER_FENCE()` after it keeps source order: an `addiu` in the entry branch delay slot where retail has the loop counter (`func_801DF00C`).
+- `sched1` puts the instruction that sets a once-set value right before its first use and leaves a re-assigned one in place: an address or constant load that retail has late, or early (`record = &table[19] + i`). A once-set whole-word register gets the priority of the block end, so it sinks to the branch; a value set twice, a narrow value or a `FAKE_ORDER_FENCE()` after it keeps source order: an `addiu` in the entry branch delay slot where retail has the loop counter (`Menu_PartySwapDrawReserveList`).
 - It takes a ready load or store ahead of equal-priority moves only when the block holds more than one, and code that cross-jumping joins is scheduled per arm: a stacked argument stored before the register arguments means one call per arm.
 - It never lifts a load over an earlier store to an address it cannot tell apart (a table indexed by a register), so write a load that retail has first before that store: a later scan's index and offset in the wrong registers (`Fairy_ProgressType5Rooms`, the update count before the room timer store).
 - It ranks an instruction by 1 plus the loads in its dependency chain and breaks a tie by source order (the `S` dump's `priority =` lines). One local shared by two values makes the second load wait on the first value's last use, which adds a load to its chain; a register set twice also loses the launch boost, so pin the pair when the reads then swap: two adjacent stores in the wrong order (`Shop_BuyChooseCount`).
@@ -524,7 +521,7 @@ Each rule below: what the pass does, then the symptom it explains.
 - jump.c turns `if (c) v = a; else v = b;` into `v = b; if (c) v = a;` at the head of the block, so `v` lives longer, ranks below `b` and takes `b`'s register; with the arms swapped the moved copy is the other value: a clamp result that shares the roll's register where retail keeps both (`Fishing_SpawnFish`).
 - A retry store whose value lands in the register of the store before the loop lets cross-jumping share the store, so the loop branches back to it with the subtract in its delay slot (`Fishing_SpawnFish`: a `next` local in `v0`).
 - reorg fills a branch slot with the nearest earlier instruction that no instruction in between conflicts with, however far: a `li` from the top of the block in the slot where retail has a mask means the mask's register is reused in between (`UI_WindowDrawOutline`). An index local shared by both arms of an `if` holds its register across the branch; written in each arm, the two copies are block-local and reorg merges them into the slot.
-- reorg fills a forward branch from its target first and stops at an asm statement; a `FAKE_BARRIER()` at the head of the arm keeps `li` out of the delay slot, and jump.c folds `x = 0; if (c) x = k;` into a set-on-compare through calls and jumps up to a label (`reg_set_last`): a `nop` slot or a branch retail keeps (`func_801DF00C`).
+- reorg fills a forward branch from its target first and stops at an asm statement; a `FAKE_BARRIER()` at the head of the arm keeps `li` out of the delay slot, and jump.c folds `x = 0; if (c) x = k;` into a set-on-compare through calls and jumps up to a label (`reg_set_last`): a `nop` slot or a branch retail keeps (`Menu_PartySwapDrawReserveList`).
 
 ### Flags
 

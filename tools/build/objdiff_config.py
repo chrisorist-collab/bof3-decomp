@@ -1056,7 +1056,7 @@ def report(root: Path | None, build_dir: Path) -> int:
     )
     if found.returncode:
         raise SystemExit(
-            "no working objdiff-cli on PATH; install it as docs/toolchain.md#matching-tools says"
+            "no working objdiff-cli on PATH; install it as docs/toolchain.md#matching-helpers says"
         )
     tool = found.stdout.strip()
     project_dir = build_dir.resolve()

@@ -11,8 +11,8 @@ local archive under `inputs/external/private-assets/psyq/3.7/` when present; oth
 the archive and checks the pinned SHA-256.
 
 `tools/build/setup.py` finishes setup by extracting the disc; it writes `build/`, not this directory.
-`toolchains/rizin/` holds the Rizin release that `bin/rz` runs
-([matching tools](../docs/toolchain.md#matching-tools)).
+Matching helpers and optional external tools are in
+[docs/toolchain.md](../docs/toolchain.md#matching-helpers).
 
 The host tools, setup order, compiler chain and PsyQ evidence are in
 [docs/toolchain.md](../docs/toolchain.md).

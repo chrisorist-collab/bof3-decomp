@@ -28,8 +28,8 @@ Keep disc dumps, extracted data, and toolchain artifacts local (Git ignores them
 
 ## Workflow
 
-1. **Pick a target.** Run `tools/build/symbol.py refs` to find high-impact unnamed symbols, or
-   browse open issues. Check [naming](docs/naming.md) and [conventions](docs/conventions.md) before
+1. **Pick a target.** Browse open issues or run `tools/checks/quality.py --queue` to find
+   readability debt. Check [naming](docs/naming.md) and [conventions](docs/conventions.md) before
    inventing names or types.
 2. **Make the change.** Rename symbols via `tools/build/symbol.py rename` so symbol rows,
    breadcrumbs, and references update together. If you add or move a `.c` unit or header, re-run

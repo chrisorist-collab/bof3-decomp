@@ -1,8 +1,9 @@
 # Inspect disc data
 
 The commands run from the repository root and use an external `bof3` executable with the
-`assets` feature on `PATH`. The disassembly examples use Rizin 0.9.1. `$DISC` is the extracted
-disc folder (`build/disc`) and `$OUT` is a scratch folder.
+`assets` feature on `PATH`. The disassembly examples use an external Rizin 0.9.1 executable (not
+installed by `tools/setup.sh`). `$DISC` is the extracted disc folder (`build/disc`) and `$OUT` is a
+scratch folder.
 
 ## Battle tables
 
