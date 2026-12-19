@@ -50,13 +50,6 @@ def symbol_edits(root: Path, text: str) -> dict[Path, str]:
     return edits
 
 
-def write_symbols(root: Path, text: str) -> None:
-    """Write the symbol tables `text` back to where they live."""
-    for path, contents in symbol_edits(root, text).items():
-        path.parent.mkdir(exist_ok=True)
-        path.write_text(contents, encoding="utf-8")
-
-
 def read_symbols(root: Path) -> dict[str, Any]:
     return parse(symbols_text(root))
 

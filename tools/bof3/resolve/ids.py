@@ -179,15 +179,6 @@ def asm_dir(
     return hand if os.path.isfile(f"{root}/{hand}/{stem}.s") else f"build/asm/{target}"
 
 
-def image_header(target: str) -> str:
-    """Return the target's own header file name: ``battle_03.h``, ``slus.h``."""
-    parts = target.split("/")
-    if parts[0] == "exe":
-        serial = _SERIAL_RE.fullmatch(parts[1])
-        return f"{serial['name'] if serial else parts[1]}.h"
-    return f"{parts[-2]}_{parts[-1]}.h"
-
-
 def _normalize_emi(raw: str) -> TargetId:
     match = _SHIPPED_EMI_RE.fullmatch(raw.replace("\\", "/"))
     if match is None:

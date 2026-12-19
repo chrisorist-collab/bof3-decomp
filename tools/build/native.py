@@ -1019,15 +1019,6 @@ def _load_emi_slot_paths(root: Path) -> tuple[str, ...]:
     return tuple(f["path"] for f in files if f.get("path"))
 
 
-def _load_emi_slot_index(root: Path) -> dict[str, int]:
-    """Map each ``BIN/...`` disc path in ``config/disc.toml`` to its 0-based ``g_EmiSlotLbas`` index."""
-    return {
-        path: idx
-        for idx, path in enumerate(_load_emi_slot_paths(root))
-        if path.startswith("BIN/")
-    }
-
-
 def _parse_emi_disc_id(disc_id: str, slot_by_path: dict[str, int]) -> tuple[int, int]:
     if not disc_id or "#" not in disc_id:
         return (-1, -1)

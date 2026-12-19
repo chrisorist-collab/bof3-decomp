@@ -1526,11 +1526,6 @@ def format_manifest(manifest: dict[str, object]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def render_manifest(root: Path) -> str:
-    """Serialize the port manifest as deterministic multi-line JSON."""
-    return format_manifest(build_manifest(root))
-
-
 def main() -> int:
     """Write or verify ``exports/port_manifest.json``."""
     parser = argparse.ArgumentParser(description=__doc__)

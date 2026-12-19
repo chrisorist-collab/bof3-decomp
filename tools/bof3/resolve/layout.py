@@ -33,10 +33,6 @@ class LayoutBoundary:
     #: The folder a row names its file in, relative to the image folder: ``../sound/``.
     folder: str = ""
 
-    @property
-    def is_function(self) -> bool:
-        return self.kind in {"c", "asm"}
-
 
 #: libyaml's C loader when PyYAML has it: several times faster than SafeLoader.
 YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
