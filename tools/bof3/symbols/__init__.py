@@ -112,13 +112,14 @@ def overlaps(target: str, entries: list[Entry]) -> list[str]:
     reach = 0
     holder = None
     for entry in ordered:
+        if entry.alias:
+            continue
         if holder is not None and entry.addr < reach:
-            if not (entry.alias or holder.alias):
-                problems.append(
-                    f"{SPLIT} [{target}] {entry.name} (0x{entry.addr:08X}) overlaps {holder.name} "
-                    f"(0x{holder.addr:08X}+0x{max(holder.size, 1):X}). Fix an address or size, or "
-                    "mark the second name `alias = true` (a link-only name)."
-                )
+            problems.append(
+                f"{SPLIT} [{target}] {entry.name} (0x{entry.addr:08X}) overlaps {holder.name} "
+                f"(0x{holder.addr:08X}+0x{max(holder.size, 1):X}). Fix an address or size, or "
+                "mark the second name `alias = true` (a link-only name)."
+            )
         end = entry.addr + max(entry.size, 1)
         if holder is None or end >= reach:
             reach, holder = end, entry

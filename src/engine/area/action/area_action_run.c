@@ -10,10 +10,13 @@ MATCH void AreaAction_Run(s32 step_index) {
     work  = GAME_WORK_AREA_PTR;
     index = work->action_index & 0x7F;
     if (index != 127) {
+        PORT(AreaLoad* area = (AreaLoad*)g_AreaLoads[g_GameArea.area_id];
+             if (area == NULL || area->area_scripts == NULL) { return; })
         handler = ((AreaActionCallback*)((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->area_scripts)[index];
     } else {
         handler = g_AreaActions[(s16)step_index];
     }
+    PORT(if (handler != NULL))
     handler(step_index, index);
 }
 

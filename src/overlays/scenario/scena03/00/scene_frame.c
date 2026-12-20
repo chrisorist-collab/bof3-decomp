@@ -150,8 +150,10 @@ MATCH void Scene_BurstSpawn(void) {
             spawned = &g_SpawnedActors[slot];
             if (sizeof(void*) == 4) {
                 effects[i] = spawned;
-            } else {
+            } else if (i < 3) {
                 (&SELF(Actor)->vel.x)[i] = slot;
+            } else {
+                SELF(Actor)->args[i - 3] = slot;
             }
             spawned->header.flags           = ACTOR_FLAG_IN_USE;
             spawned->area_slot              = 0;
@@ -166,6 +168,13 @@ MATCH void Scene_BurstSpawn(void) {
             record->tint.halves.phase_angle = i * 819;
             record->tint.halves.burst_timer = 0;
         }
+        PORT(else if (sizeof(void*) != 4) {
+            if (i < 3) {
+                (&SELF(Actor)->vel.x)[i] = GAME_NONE;
+            } else {
+                SELF(Actor)->args[i - 3] = GAME_NONE;
+            }
+        })
     }
     SELF(Actor)->header.mode += 1;
 }
@@ -177,7 +186,17 @@ MATCH void Scene_BurstWait(void) {
 
     effects = (SpawnedActor**)&SELF(Actor)->vel.x;
     for (i = 0; i < 5; i++) {
-        SpawnedActor* eff = (sizeof(void*) == 4) ? effects[i] : &g_SpawnedActors[(&SELF(Actor)->vel.x)[i]];
+        SpawnedActor* eff;
+
+        PORT(if (sizeof(void*) != 4) {
+            s32 slot = (i < 3) ? (&SELF(Actor)->vel.x)[i] : SELF(Actor)->args[i - 3];
+
+            if (slot == GAME_NONE) {
+                continue;
+            }
+            eff = &g_SpawnedActors[slot];
+        } else)
+        eff = effects[i];
 
         if (eff->area_slot == 0) {
             return;

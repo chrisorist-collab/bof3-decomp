@@ -127,3 +127,17 @@ def test_symtab_add_and_update_row_keep_address_and_key_order() -> None:
         == 'A = { addr = 0x00000010, type = "u16", size = 0x4, alias = true, source = "a view" }'
     )
     assert symtab.update_row(text, "exe/a", "Z", size=4) is None
+
+
+def test_overlaps_reports_real_overlap_behind_covering_alias() -> None:
+    from bof3.symbols import Entry, overlaps
+
+    entries = [
+        Entry("g_First", 0x80100000, size=0x20),
+        Entry("g_Alias", 0x80100000, size=0x40, alias=True),
+        Entry("g_Second", 0x80100010, size=0x10),
+    ]
+    problems = overlaps("exe/a", entries)
+    assert len(problems) == 1
+    assert "g_Second" in problems[0]
+    assert "g_First" in problems[0]
