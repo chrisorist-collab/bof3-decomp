@@ -55,3 +55,17 @@ reports: [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 Source is released under [CC0 1.0](LICENSE); third-party components keep their own terms
 ([NOTICE](NOTICE)).
+
+## Worktrees, branches, and engineering rules
+
+- Work in your own topic branch and Git worktree, not a shared checkout of `main` or `enhanced`.
+  Keep `third_party/bof3-decomp` copies inside ports read-only.
+- Retail game fixes land through a pull request to `main` here first. After matching and review,
+  forward-merge into `enhanced`, then sync into the Classic and Enhanced ports; never keep a
+  retail-only fix downstream.
+- Mods target Enhanced and base hook/mod work on `enhanced`; pack sources live in
+  `bof3-modpacks` and public releases in `bof3-mods`.
+- Keep boundaries explicit, interfaces shallow, modules small and cohesive, and subsystems
+  composable and replaceable at named seams. Use explicit state machines/data tables for
+  lifecycle, validate extension points, use simple domain names without unnecessary
+  `Bof3`/`BOF3_` prefixes, and test observable behavior deterministically.

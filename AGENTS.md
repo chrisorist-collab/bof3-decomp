@@ -34,6 +34,12 @@ all 428 code images compile to the retail bytes (`TARGET_PSX=1`) and build as po
   invariant means in game-domain terms (and **why** when non-obvious); never restate **how** the
   code executes line by line.
 
+## Bug fixes (Boy Scout Rule)
+
+- When fixing a bug or issue in decomp, search the game code and engine for the same pattern or
+  root cause and fix every affected occurrence systematically. Add or keep regression coverage,
+  and verify 428/428 PS1 matching (`MATCHING=1`) plus native/parity tests (`!MATCHING`).
+
 ## Git and pull requests
 
 - Public repository: land all changes through pull requests. Never push directly to `main`, and
@@ -61,3 +67,11 @@ Commit changes first (the gate compares commits), then run:
 - Matching: [docs/matching.md](docs/matching.md)
 - Portability and seams: [docs/portability.md](docs/portability.md), [docs/seams.md](docs/seams.md)
 - Tool and gate index: [tools/README.md](tools/README.md)
+
+## Workspace, branches, and mods
+
+- Work in your own topic branch and worktree; never edit a shared `main` or `enhanced` checkout
+  as a workspace. Keep `third_party/bof3-decomp` checkouts embedded in ports read-only.
+- Mods target Enhanced: base hook, widescreen, and mod seams on `enhanced`; keep retail game
+  fixes on `main` first and forward-merge `main` into `enhanced` before ports sync.
+- Follow [CONTRIBUTING.md](CONTRIBUTING.md) for engineering rules and checks.
