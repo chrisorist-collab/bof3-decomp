@@ -47,6 +47,13 @@ Keep disc dumps, extracted data, and toolchain artifacts local (Git ignores them
 Never commit game data, extracted assets, executables, PsyQ objects, analysis databases, or build
 output; update generated files through their generator.
 
+## Release cadence
+
+bof3-decomp is source-only and never tags or publishes releases. Accumulate matching changes on
+`main` and sync them into downstream ports in substantial batched releases; avoid one-change port
+releases unless urgent (security, data loss, or a critical regression). Keep versions and
+changelogs coherent per repository.
+
 ## Questions and license
 
 Ask in [Discussions](https://github.com/raulcorreia7/bof3-decomp/discussions) or open an
