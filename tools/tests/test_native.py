@@ -1267,6 +1267,7 @@ def test_no_overlay_defines_non_alias_slus_bss_symbol() -> None:
                     bad.append(f"{path.name}: {name} @ 0x{addr:08X} overlaps {owners}")
     assert not bad, "Non-alias overlay SLUS BSS symbols found:\n" + "\n".join(bad)
 
+
 def test_area_trigger_hooks_forward_coordinates() -> None:
     """Area and return-point hook prototypes must retain their coordinate arguments."""
     import re

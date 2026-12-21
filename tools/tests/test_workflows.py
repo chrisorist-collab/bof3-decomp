@@ -23,7 +23,9 @@ def test_github_workflows_are_valid_and_release_is_manual_only() -> None:
     assert "pull_request" not in triggers
     assert "push" not in triggers
     assert "workflow_dispatch" in triggers
-    assert triggers["workflow_dispatch"] is None or not triggers["workflow_dispatch"].get("inputs")
+    assert triggers["workflow_dispatch"] is None or not triggers[
+        "workflow_dispatch"
+    ].get("inputs")
     assert "gh release" not in rel_text
 
 
