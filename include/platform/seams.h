@@ -17,6 +17,9 @@
 #if MATCHING
 
   #define PORT_EXPR(matching_expr, port_expr)                       (matching_expr)
+  #define Psx_PartyActorSlot(slot, count)                           slot
+  #define Psx_TurnRampSlot(slot, count)                             slot
+  #define Psx_TurnRampSlotU32(slot, count)                          slot
   #define Psx_ClampU8(value, max_value)                             ((void)0)
   #define Psx_EnemyBattlerIndex(slot, party_count)                  (slot)
   #define Psx_SafeShopCountMax(zenny, price, stack_max)             ((zenny) / (u32)(price))
@@ -44,6 +47,18 @@ PORT_HELPER static inline void Psx_ClampU8Value(u8* value, u8 max_value) {
     if (*value > max_value) {
         *value = max_value;
     }
+}
+
+PORT_HELPER static inline s32 Psx_ClampPartyActorSlot(s32 slot, s32 count) {
+    return slot >= 0 && slot < count ? slot : 0;
+}
+
+PORT_HELPER static inline s32 Psx_ClampTurnRampSlot(s32 slot, s32 count) {
+    return slot >= 0 && slot < count ? slot : count - 1;
+}
+
+PORT_HELPER static inline u32 Psx_ClampTurnRampSlotU32(u32 slot, u32 count) {
+    return slot < count ? slot : count - 1;
 }
 
 PORT_HELPER static inline u32 Psx_SafeShopCountMaxValue(u32 zenny, s32 price, u32 stack_max) {
@@ -203,6 +218,9 @@ PORT_HELPER static inline int Psx_IsPartyMemberMissing(s32 party_size, s32 slot_
 
   #define PORT_EXPR(matching_expr, port_expr)           (port_expr)
   #define Psx_ClampU8(value, max_value)                 Psx_ClampU8Value((value), (max_value))
+  #define Psx_PartyActorSlot(slot, count)               Psx_ClampPartyActorSlot((slot), (count))
+  #define Psx_TurnRampSlot(slot, count)                 Psx_ClampTurnRampSlot((slot), (count))
+  #define Psx_TurnRampSlotU32(slot, count)              Psx_ClampTurnRampSlotU32((slot), (count))
   #define Psx_EnemyBattlerIndex(slot, party_count)      ((slot) - (party_count))
   #define Psx_SafeShopCountMax(zenny, price, stack_max) Psx_SafeShopCountMaxValue((zenny), (price), (stack_max))
 

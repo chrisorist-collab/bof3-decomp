@@ -1,5 +1,6 @@
 /* The party move step and the script walk: align, read, move, message and fades. */
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
 
 /* func_801B69C0 */
 /* Runs the handler of the actor's current step in mode 2. */
@@ -210,10 +211,10 @@ MATCH void Party_AttachRun(void) {
     if (SELF(Actor)->timer == 0) {
         SELF(Actor)->active_flags |= 0x20;
         work = SELF(Actor);
-        COORD3_COPY(work->pos, g_PartyActors[work->args[0]].pos);
-        work->angle.x = g_PartyActors[work->args[0]].angle.x;
-        work->angle.y = g_PartyActors[work->args[0]].angle.y;
-        work->angle.z = g_PartyActors[work->args[0]].angle.z;
+        COORD3_COPY(work->pos, g_PartyActors[Psx_PartyActorSlot(work->args[0], PARTY_ACTOR_COUNT)].pos);
+        work->angle.x = g_PartyActors[Psx_PartyActorSlot(work->args[0], PARTY_ACTOR_COUNT)].angle.x;
+        work->angle.y = g_PartyActors[Psx_PartyActorSlot(work->args[0], PARTY_ACTOR_COUNT)].angle.y;
+        work->angle.z = g_PartyActors[Psx_PartyActorSlot(work->args[0], PARTY_ACTOR_COUNT)].angle.z;
         Area_GetRoutePointOffset(delta, LOBU(SELF(Actor)->args[1]));
         work = SELF(Actor);
         work->pos.x.fixed += delta[0];
