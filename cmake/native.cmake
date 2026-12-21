@@ -180,7 +180,8 @@ function(_decomp_native_targets)
   endif()
   file(GLOB _symbol_tables CONFIGURE_DEPENDS "${ROOT}/config/symbols/*.toml")
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-    ${_symbol_tables} "${ROOT}/config/link.toml" "${ROOT}/config/disc.toml" "${TOOLS}/build/native.py")
+    ${_symbol_tables} "${ROOT}/config/link.toml" "${ROOT}/config/disc.toml" "${TOOLS}/build/native.py"
+    "${TOOLS}/harness/cparse.py")
   _decomp_read_sources("${BLD}/native")
   # Share the game ABI and diagnostics with the standalone Clang check.
   set(_game_defines TARGET_PSX=0 LANGUAGE_C _LANGUAGE_C)

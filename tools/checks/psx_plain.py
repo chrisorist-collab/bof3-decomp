@@ -31,6 +31,7 @@ from bof3.core.io import repo_layout
 from bof3.link import symbols
 from bof3.resolve.layout import read_splat
 from checks import sources as check_sources
+from harness.direct import DirectCache, compiler_deps, make_watch
 
 COMPILER = Path("toolchains/gcc-2.7.2-psx")
 BASE_INCLUDES = ("-Isrc", "-Iinclude", "-isystem", "include/platform/psx/psyq")
@@ -85,6 +86,27 @@ def compile_and_scan(
     """Return (needed, defined, error) for one source, cached by preprocessed text."""
     cc = [str(root / COMPILER / "gcc"), f"-B{root / COMPILER}/"]
     args = [*flags, *includes, source]
+    direct = DirectCache(root, "psx-plain") if cache is not None else None
+    direct_key = (
+        direct.key([tool, *flags, *includes, source]) if direct is not None else None
+    )
+    if direct is not None and direct_key is not None:
+        payload = direct.load(direct_key)
+        if isinstance(payload, dict):
+            return set(payload["needed"]), set(payload["defined"]), ""
+
+    def remember(payload: dict) -> None:
+        if direct is None or direct_key is None:
+            return
+        deps = compiler_deps([*cc, *flags, *includes], source, cwd=root)
+        if deps is None:
+            return
+        direct.store(
+            direct_key,
+            payload,
+            make_watch(root, source, deps, [*flags, *includes]),
+        )
+
     key = None
     if cache is not None:
         pre = subprocess.run(
@@ -98,6 +120,7 @@ def compile_and_scan(
         if hit.is_file() and hit.stat().st_size:
             stored = json.loads(hit.read_text(encoding="utf-8"))
             hit.touch()
+            remember(stored)
             return set(stored["needed"]), set(stored["defined"]), ""
     made = subprocess.run(
         [*cc, "-S", "-o", "-", *args],
@@ -116,11 +139,10 @@ def compile_and_scan(
             f"psx-plain: {source} does not compile\n" + "\n".join(lines),
         )
     needed, defined = parse_assembly(made.stdout)
+    payload = {"needed": sorted(needed), "defined": sorted(defined)}
     if key is not None and cache is not None:
-        (cache / key).write_text(
-            json.dumps({"needed": sorted(needed), "defined": sorted(defined)}),
-            encoding="utf-8",
-        )
+        (cache / key).write_text(json.dumps(payload), encoding="utf-8")
+        remember(payload)
     return needed, defined, ""
 
 

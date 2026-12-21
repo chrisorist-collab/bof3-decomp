@@ -29,7 +29,8 @@ _TOOLS = str(Path(__file__).resolve().parents[1])
 if _TOOLS not in sys.path:
     sys.path.insert(0, _TOOLS)
 
-from bof3.core.io import repo_layout, write_atomic
+from bof3.core.io import repo_layout
+from bof3.link.inputs import write_if_changed
 from bof3.link.symbols import imported_map, load
 from bof3.resolve.layout import read_splat, source_stem
 from bof3.resolve.registry import load_target_manifests
@@ -196,7 +197,7 @@ def main() -> int:
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for target, text in headers(repo_layout().root).items():
-        write_atomic(args.output_dir / f"{target.replace('/', '+')}.image.h", text)
+        write_if_changed(args.output_dir / f"{target.replace('/', '+')}.image.h", text)
     return 0
 
 

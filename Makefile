@@ -89,9 +89,9 @@ format: ## Format C, Python, TOML and Markdown; CHECK=1 only verifies.
 gate: need-cmake $(BLD)/build.ninja ## The full gate: every check a push needs (commit first).
 	$(COMPILE) --target pre-push
 
-clean: ## Remove built objects, images, the report and scratch; keep the disc, venv and CMake setup.
+clean: ## Remove built objects, images, the report and scratch; keep the disc, venv, CMake setup and split cache.
 	if [ -f $(BLD)/build.ninja ]; then $(CMAKE) --build $(BLD) --target clean >/dev/null; fi
-	rm -rf work build/report.json build/pre-push $(BLD)/build.ninja build/split-cache.json
+	rm -rf work build/report.json build/pre-push $(BLD)/build.ninja
 
 distclean: clean ## Also remove the CMake folder and .venv; keep the disc and toolchains.
 	rm -rf $(BLD) .venv

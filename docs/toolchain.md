@@ -66,7 +66,12 @@ Every unit builds with the same compiler and flags:
 - **Flags:** `-O2 -G0 -funsigned-char -msoft-float -gcoff -Wa,--aspsx-version=2.56,--expand-div`
   (recorded in `build/cmake/cflags.txt`; use these with `TARGET_PSX=1` on `decomp.me`).
 - **Driver:** `tools/harness/cc.py` runs GCC 2.7.2 PSX → `third_party/maspsx` → `dmpsx.py` → GNU `as`, with
-  an object cache in `~/.cache/bof3-cc` (`BOF3_CC_CACHE=0` disables it).
+  a direct-mode object cache in `~/.cache/bof3-cc` (`BOF3_CC_CACHE=0` disables it). The direct
+  index watches the source, dependency files and include directories so unchanged units skip
+  preprocessing. The `psx-plain` and `host-c32` checks use the same direct index for their cached
+  compile results.
+- **Link symbols:** `tools/build/link_symbols.py --all` resolves every image's link script in one
+  process pool; CMake invokes it as one restat custom command and only rewrites changed scripts.
 - **Parity:** PsyQ 4.0 `CC1PSX.EXE` (`2.7.2.SN32.3.7.0002 [AL 1.1, MM 40]`) emits identical bytes to
   our `cc1` on all 263 functions carrying helpers or drafts. GCC 2.6.3 matches only 43/253; 2.8.x
   matches 1; 2.95.2 matches 0. Real ASPSX 2.56 matches maspsx + GNU `as` on 1,628/1,651 units.

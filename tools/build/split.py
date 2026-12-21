@@ -57,8 +57,18 @@ from harness.splat import (
     split_tool_versions,
 )
 
+
+def _available_cpus() -> int:
+    """Return the CPUs this process may run on."""
+    count = os.cpu_count() or 1
+    try:
+        return max(1, min(count, len(os.sched_getaffinity(0))))
+    except (AttributeError, OSError):
+        return count
+
+
 #: Bounded so a split leaves cores free for the rest of the build.
-WORKERS = 8
+WORKERS = max(1, min(16, _available_cpus()))
 
 #: The files under ``config/`` that decide the graph: a target's layout and manifest, and the two
 #: tables its link script resolves names against. The rest of ``config/`` is bookkeeping (address names), the disc manifest or the SDK unit list, and none of it decides a row.
@@ -186,7 +196,7 @@ def run_jobs(jobs: list[tuple[str, str]]) -> list[Done]:
     """Split the jobs, in parallel when there are several."""
     if len(jobs) == 1:
         return [split_one(jobs[0])]
-    workers = min(WORKERS, len(os.sched_getaffinity(0)))
+    workers = max(1, min(WORKERS, _available_cpus()))
     with ProcessPoolExecutor(max_workers=workers) as pool:
         return list(pool.map(split_one, jobs, chunksize=8))
 

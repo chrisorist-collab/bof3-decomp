@@ -11,7 +11,7 @@ native|none|chain||cmake --build $bld --target native-smoke
 psx-plain|compiler|par|check-plain|python3 tools/checks/psx_plain.py $bld/plain-flags.txt
 check-tree|none|par|check-tree|tools/check_tree.sh $ref
 check-format|none|par|check-format|JOBS=1 tools/format.sh --check
-test|none|par||ctest --test-dir $bld --output-on-failure
+test|none|par||ctest --test-dir $bld --output-on-failure -j ${HEAVY_JOBS:-1}
 markers|none|par||python3 tools/checks/markers.py --diff $ref
 names|none|par||python3 tools/checks/names.py --diff $ref --no-tags && python3 tools/checks/names.py
 linkage|none|par||python3 tools/checks/linkage.py
