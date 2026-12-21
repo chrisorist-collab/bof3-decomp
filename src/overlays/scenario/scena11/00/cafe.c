@@ -1,6 +1,5 @@
 /* scena11: cafe. */
 #include "scena11_00.h"
-#include "hooks/mods.h"
 
 /* func_801F83C8 */
 MATCH void Scene_CafeRun(void) {
@@ -161,9 +160,7 @@ MATCH void Scene_CafeRun(void) {
             if (g_ScriptVars[0] != 1) {
                 break;
             }
-            if ((Item_Add(ITEM_CATEGORY_ITEM, ITEM_VINEGAR,
-                          HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 4, SOURCE_EVENT, ITEM_CATEGORY_ITEM, ITEM_VINEGAR), 0) &
-                 BYTE_MASK) == 0) {
+            if ((Item_Add(ITEM_CATEGORY_ITEM, ITEM_VINEGAR, 4, 0) & BYTE_MASK) == 0) {
                 strncpy((char*)g_TextVariables[0], (char*)Item_GetRecord(ITEM_CATEGORY_ITEM, ITEM_VINEGAR), 12);
                 g_TextVariableNameEnd[0] = 0;
                 UI_MessageStartArea(MSG_SCENA11_051);

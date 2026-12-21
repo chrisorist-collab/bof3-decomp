@@ -1,5 +1,4 @@
 #include "engine/game/00/game_00.h"
-#include "hooks/mods.h"
 
 /* func_801AD734 */
 MATCH void AreaAction_RollFade(void) {
@@ -26,13 +25,13 @@ MATCH void AreaAction_RollFade(void) {
             case 5:
             case 6:
                 Actor_SpawnSceneActor(1);
-                Party_AddZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, 1, SOURCE_PICKUP), 0);
+                Party_AddZenny(1, 0);
                 Actor_SpawnToss((Actor*)GAME_WORK_AREA_PTR - g_Actors);
                 SELF(Actor)->vars[1] = AREA_ACTION_FADE_STEP_SMALL_FIND;
                 break;
             case 7:
                 Actor_SpawnSceneActor(1);
-                Party_AddZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, 10, SOURCE_PICKUP), 0);
+                Party_AddZenny(10, 0);
                 Actor_SpawnToss((Actor*)GAME_WORK_AREA_PTR - g_Actors);
                 SELF(Actor)->vars[1] = AREA_ACTION_FADE_STEP_LARGE_FIND;
                 break;

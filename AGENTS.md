@@ -60,5 +60,4 @@ Commit changes first (the gate compares commits), then run:
 
 - Matching: [docs/matching.md](docs/matching.md)
 - Portability and seams: [docs/portability.md](docs/portability.md), [docs/seams.md](docs/seams.md)
-- Mod hooks: [docs/mod-hooks.md](docs/mod-hooks.md)
 - Tool and gate index: [tools/README.md](tools/README.md)

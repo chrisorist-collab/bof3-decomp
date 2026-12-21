@@ -1,6 +1,5 @@
 /* The end of a battle: victory, defeat and the return to the area. */
 #include "battle_03.h"
-#include "hooks/mods.h"
 #include "hooks/gameplay.h"
 
 /* func_801DDE7C */
@@ -31,19 +30,16 @@ MATCH u8 Battle_RestoreItem(u32 counter_index, u32 packed_value) {
 
 /* func_801DDED8 */
 MATCH void Battle_EndVictory(void) {
-    (void)HOOK_EVENT(HOOK_BATTLE_END, 1);
     Battle_SetEnding(1);
 }
 
 /* func_801DDF00 */
 MATCH void Battle_EndDefeat(void) {
-    (void)HOOK_EVENT(HOOK_BATTLE_END, 2);
     Battle_SetEnding(2);
 }
 
 /* func_801DDF28 */
 MATCH void Battle_EndToArea(void) {
-    (void)HOOK_EVENT(HOOK_BATTLE_END, 3);
     Battle_SetEnding(3);
 }
 

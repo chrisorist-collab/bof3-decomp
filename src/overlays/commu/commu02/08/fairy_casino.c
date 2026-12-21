@@ -1,5 +1,4 @@
 #include "commu02_08.h"
-#include "hooks/mods.h"
 
 #include "overlays/commu/shared/Commu_CursorTriangle.inc.c"
 
@@ -398,7 +397,7 @@ MATCH void FairyCasino_HighLowPay(void) {
     u8* state = &g_GameRequest;
 
     if (*state != GAME_REQUEST_MESSAGE) {
-        Party_AddZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, g_CasinoStake, SOURCE_CASINO), 0);
+        Party_AddZenny(g_CasinoStake, 0);
         UI_MessageStartArea(MSG_AREA175_ASK_PLAY_AGAIN_HIGH_LOW);
         g_CasinoStake = 0;
         *state        = GAME_REQUEST_MESSAGE;
@@ -1093,7 +1092,7 @@ MATCH void FairyCasino_NumbersGivePrize(void) {
         index    = ((s8)g_Commu02Selection * 3 + (s8)g_Commu02ChoiceCursor) * 2 + g_CasinoPayoutSet * 48;
         category = g_CasinoNumbersPrizes[0][index + 1];
         item     = g_CasinoNumbersPrizes[0][index];
-        if (!(u8)Item_Add(category, item, HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_CASINO, category, item), 0)) {
+        if (!(u8)Item_Add(category, item, 1, 0)) {
             UI_MessageStartArea(MSG_AREA175_ITEMS_FULL_DISCARD);
             *state = GAME_REQUEST_MESSAGE;
         }

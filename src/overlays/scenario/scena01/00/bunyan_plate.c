@@ -1,6 +1,5 @@
 /* scena01: bunyan plate. */
 #include "scena01_00.h"
-#include "hooks/mods.h"
 
 #include "shared/Area_DrawDimQuad.inc.c"
 
@@ -52,8 +51,7 @@ MATCH void Scene_BunyanPlateRun(void) {
                 Game_ClearScriptActive();
                 g_GameFlags ^= GAME_FLAG_SCROLL_LOCK;
                 g_GameFlags |= 0x80;
-                Item_Add(ITEM_CATEGORY_ITEM, ITEM_PLATE,
-                         HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_ITEM, ITEM_PLATE), 0);
+                Item_Add(ITEM_CATEGORY_ITEM, ITEM_PLATE, 1, 0);
             }
             break;
     }

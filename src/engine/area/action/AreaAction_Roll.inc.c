@@ -1,5 +1,3 @@
-#include "hooks/mods.h"
-
 /* Roll the field action's find; a miss leaves the action to end. */
 static inline void AreaAction_Roll(s32 actor_slot) {
     u32 choice;
@@ -23,13 +21,13 @@ static inline void AreaAction_Roll(s32 actor_slot) {
             case 5:
             case 6:
                 Actor_SpawnSceneActor(1);
-                Party_AddZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, 2, SOURCE_PICKUP), 0);
+                Party_AddZenny(2, 0);
                 Actor_SpawnToss((u8)((Actor*)GAME_WORK_AREA_PTR - g_Actors));
                 SELF(Actor)->vars[1] = 1;
                 break;
             case 7:
                 Actor_SpawnSceneActor(1);
-                Party_AddZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, 5, SOURCE_PICKUP), 0);
+                Party_AddZenny(5, 0);
                 Actor_SpawnToss((u8)((Actor*)GAME_WORK_AREA_PTR - g_Actors));
                 SELF(Actor)->vars[1] = 2;
                 break;

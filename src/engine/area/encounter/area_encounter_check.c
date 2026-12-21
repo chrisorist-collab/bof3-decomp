@@ -1,6 +1,5 @@
 /* The encounter zone lookup and the roll that decides a battle. */
 #include "engine/game/00/game_00.h"
-#include "hooks/mods.h"
 
 #define ENCOUNTER_THRESHOLD_PAD_BYTES 16
 
@@ -144,7 +143,7 @@ MATCH s32 Area_EncounterCanStart(void) {
     } else {
         value = (u16)g_EncounterSteps;
     }
-    if (value < HOOK_VALUE(HOOK_ENCOUNTER, g_EncounterStepThreshold, value)) {
+    if (value < g_EncounterStepThreshold) {
         return 0;
     }
     if (g_Game.members[0].status.field.flags.unsigned_value & AREA_LOAD_FLAG_WORLD_MAP) {

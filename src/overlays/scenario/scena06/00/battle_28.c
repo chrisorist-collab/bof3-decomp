@@ -1,6 +1,5 @@
 /* scena06: battle 28. */
 #include "scena06_00.h"
-#include "hooks/mods.h"
 
 static void Scene_PlayLighthouseLines(void);
 
@@ -373,8 +372,7 @@ MATCH void Scene_RunBeaconLight(void) {
                 break;
             }
             SYS_SetFlag(g_SceneFlags, 0x2C);
-            Item_Add(ITEM_CATEGORY_ITEM, ITEM_FAERIE_TIARA,
-                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_ITEM, ITEM_FAERIE_TIARA), 0);
+            Item_Add(ITEM_CATEGORY_ITEM, ITEM_FAERIE_TIARA, 1, 0);
             g_ScriptVars[1] = 0;
             g_ScriptVars[2] = 0;
             g_ScriptVars[3] = 0;

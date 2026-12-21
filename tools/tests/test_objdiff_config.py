@@ -321,20 +321,20 @@ def test_a_game_unit_without_a_source_is_not_compared(tmp_path: Path) -> None:
     assert objdiff_config.disagreements(tmp_path, {"units": [unit]}) == []
 
 
-def test_disagreements_skips_hook_provider_enabled_wrappers(tmp_path: Path) -> None:
-    """Wrappers guarded by `#if HOOK_PROVIDER_ENABLED` are excluded from MATCHING=1 counts."""
+def test_disagreements_skips_non_matching_wrappers(tmp_path: Path) -> None:
+    """Branches guarded by `#if !MATCHING` are excluded from MATCHING=1 counts."""
     (tmp_path / "src").mkdir()
     (tmp_path / "src" / "text.c").write_text(
-        "#if HOOK_PROVIDER_ENABLED\n"
+        "#if !MATCHING\n"
         "MATCH void UI_TextDraw(void) {}\n"
         "#endif\n"
-        "MATCH void HOOK_TextDrawCell(void) {}\n"
+        "MATCH void UI_TextDrawGlyphs(void) {}\n"
     )
     unit = {
         "name": "exe/slus_004_22/ui_text_draw",
         "metadata": {"progress_categories": ["game"], "source_path": "text.c"},
         "functions": [
-            {"name": "UI_TextDraw", "fuzzy_match_percent": 100.0},
+            {"name": "UI_TextDrawGlyphs", "fuzzy_match_percent": 100.0},
         ],
     }
     assert objdiff_config.disagreements(tmp_path, {"units": [unit]}) == []

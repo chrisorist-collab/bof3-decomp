@@ -1,5 +1,4 @@
 #include "engine/slus/slus.h"
-#include "hooks/text.h"
 
 /* Initializes the record header bytes and resolves the halfword at SLUS_LOAD_ADDRESS indexed by g_UIMessageRequest into the two record pointers. */
 /* func_801514D0 */
@@ -14,5 +13,4 @@ MATCH void UI_MessageStartRequest(void) {
     entry += SLUS_LOAD_ADDRESS;
     g_UIMessageScript       = MEM_PTR(u8, entry);
     g_UIMessageState.cursor = MEM_PTR(u8, entry);
-    HOOK_TextObserve(g_UIMessageScript, HOOK_TEXT_DIALOGUE, 0, g_UIMessageState.request);
 }

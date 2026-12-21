@@ -1,5 +1,4 @@
 #include "engine/slus/slus.h"
-#include "hooks/text.h"
 
 #define MS_DELTA(from, to) ((s32)DECOMP_OFFSETOF(MessageState, to) - (s32)DECOMP_OFFSETOF(MessageState, from))
 
@@ -27,7 +26,6 @@ MATCH void UI_MessageDrawScript(void) {
     u8               count;
     u8               color;
     u8               drawn;
-    HOOK_TEXT_PEN(g_UIMessageWindow.origin.x, TEXT_DIALOGUE_LINE_HEIGHT);
 
     flags                    = 0;
     saved                    = NULL;
@@ -62,7 +60,6 @@ MATCH void UI_MessageDrawScript(void) {
                     }
                     break;
                 case STRING_NEWLINE:
-                    HOOK_TextNewline(pen);
                     cursor[0] = cursor[2];
                     cursor[1] += TEXT_DIALOGUE_LINE_HEIGHT;
                     break;
@@ -72,7 +69,6 @@ MATCH void UI_MessageDrawScript(void) {
                     saved = p;
                     count = TEXT_VARIABLE_LENGTH + 1;
                     p     = ((u8*)&g_TextVariables[0][0] - 1) + (*p << TEXT_VARIABLE_SHIFT);
-                    HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_VARIABLE, *saved);
                     break;
                 case STRING_GOTO:
                     flags |= TEXT_STREAM_IN_SUB;
@@ -80,8 +76,6 @@ MATCH void UI_MessageDrawScript(void) {
                     count = CHARACTER_NAME_LENGTH + 1;
                     p     = (u8*)&g_CharNameStreamBase +
                             g_CharSlot[g_Game.members[0].chr.character_id] * PARTY_RECORD_STRIDE;
-                    HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY,
-                                     g_CharSlot[g_Game.members[0].chr.character_id]);
                     break;
                 case STRING_INSERT:
                     flags |= TEXT_STREAM_IN_SUB;
@@ -89,7 +83,6 @@ MATCH void UI_MessageDrawScript(void) {
                     saved = p;
                     count = CHARACTER_NAME_LENGTH + 1;
                     p     = (u8*)&g_CharNameStreamBase + *p * PARTY_RECORD_STRIDE;
-                    HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY, *saved);
                     break;
                 case STRING_COLOR:
                     p++;
@@ -109,7 +102,6 @@ MATCH void UI_MessageDrawScript(void) {
                         index = *p;
                         p     = MEM_PTR(u8, g_TextArenaLinkOffset + SLUS_LOAD_ADDRESS);
                         p += *(u16*)((index << 1) + (uptr)p);
-                        HOOK_TextObserve(p + 1, HOOK_TEXT_LINK, 0, index);
                     }
                     break;
                 case STRING_PAGE:
@@ -132,15 +124,14 @@ MATCH void UI_MessageDrawScript(void) {
                     /* The flagged path offsets the state cursor by its deltas; the other reads the cursor signed and its palette from the byte before it. */
                     if (flags & TEXT_STREAM_ANIMATED) {
                         if (state->flags & FRONTEND_FLAG_REQUEST_PENDING) {
-                            HOOK_TextDrawAnimated(pen, color, p);
+                            UI_TextDrawGlyph(color, p);
                         } else {
-                            HOOK_TextDrawCell(pen, state->x + state->dx, state->y + state->dy,
-                                              (color + state->palette * 0x10) & BYTE_MASK, 1, p);
+                            UI_TextDraw(state->x + state->dx, state->y + state->dy,
+                                        (color + state->palette * 0x10) & BYTE_MASK, 1, p);
                         }
                     } else {
-                        HOOK_TextDrawCell(pen, ((s16*)cursor)[0], ((s16*)cursor)[1],
-                                          (color + ((u8*)cursor)[MS_DELTA(window.text.x, phase)] * 0x10) & BYTE_MASK, 1,
-                                          p);
+                        UI_TextDraw(((s16*)cursor)[0], ((s16*)cursor)[1],
+                                    (color + ((u8*)cursor)[MS_DELTA(window.text.x, phase)] * 0x10) & BYTE_MASK, 1, p);
                     }
                     if (*p == STRING_SKIP || *p == STRING_SKIP_ALT || *p == STRING_NUM) {
                         p++;

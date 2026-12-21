@@ -1,6 +1,5 @@
 /* The facing probe and the actors that read the facing step offsets. */
 #include "engine/game/00/game_00.h"
-#include "hooks/mods.h"
 
 static u8 Actor_FacingCheckHit(void);
 
@@ -150,9 +149,9 @@ MATCH static u8 Actor_FacingCheckHit(void) {
         if (roll >= 0xD) {
             SELF(Actor)->param.value = 2;
             if (roll == 0xF) {
-                Game_RewardZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, 0xA, SOURCE_PICKUP));
+                Game_RewardZenny(0xA);
             } else {
-                Game_RewardZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, 5, SOURCE_PICKUP));
+                Game_RewardZenny(5);
             }
             index = (s8)Actor_FindFreeSpawned();
             if (index != -1) {

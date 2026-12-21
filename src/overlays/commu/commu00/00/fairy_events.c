@@ -1,5 +1,4 @@
 #include "commu00_00.h"
-#include "hooks/mods.h"
 
 /* func_801F0BF4 */
 MATCH void Fairy_SetLabelRoomType0(u8 task_index) {
@@ -379,9 +378,7 @@ MATCH void Fairy_GrantGift(void) {
         }
         g_TextVariables[0][12] = 0;
         UI_MessageStartArea(MSG_AREA175_GIFT_RECEIVED);
-        if (!(Item_Add(buf[i].item_type, buf[i].item_index,
-                       HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_FAIRY, buf[i].item_type, buf[i].item_index), 0) &
-              BYTE_MASK)) {
+        if (!(Item_Add(buf[i].item_type, buf[i].item_index, 1, 0) & BYTE_MASK)) {
             FAIRY_EVENT_STEP = FAIRY_EVENT_STEP + 1;
         } else {
             g_FairyJobs[g_SceneEventState.selection].progress_anchor = g_SaveData.battle_count;
@@ -466,7 +463,7 @@ MATCH void Fairy_RollExploreReward(void) {
         offset = i + RANDOM_MASK(0xF);
         high   = g_FairyExploreRewards[offset].item_type;
         low    = g_FairyExploreRewards[offset].item_index;
-        if (!(Item_Add(high, low, HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_FAIRY, high, low), 0) & BYTE_MASK)) {
+        if (!(Item_Add(high, low, 1, 0) & BYTE_MASK)) {
             UI_MessageStartArea(MSG_AREA175_EXPLORE_ITEMS_FULL);
         } else {
             /* The item pair was rejected: skip the refresh tail. */
@@ -575,9 +572,7 @@ MATCH void Fairy_GrantCopyResult(void) {
         g_TextVariables[0][12] = 0;
         edp                    = &g_SceneEventState.selection;
         if (Item_Add(g_FairyJobs[*edp].copy_slot_state & COPY_CATEGORY_MASK, g_FairyJobs[*edp].record_state,
-                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, g_FairyCopyOutcomes[entry_index].count.byte, SOURCE_FAIRY,
-                                g_FairyJobs[*edp].copy_slot_state & COPY_CATEGORY_MASK, g_FairyJobs[*edp].record_state),
-                     0) &
+                     g_FairyCopyOutcomes[entry_index].count.byte, 0) &
             BYTE_MASK) {
             g_FairyJobs[*edp].record_state    = 0;
             g_FairyJobs[*edp].copy_slot_state = 0;

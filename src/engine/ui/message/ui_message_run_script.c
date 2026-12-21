@@ -1,5 +1,4 @@
 #include "engine/slus/slus.h"
-#include "hooks/text.h"
 
 #define MS_DELTA(from, to) ((s32)DECOMP_OFFSETOF(MessageState, to) - (s32)DECOMP_OFFSETOF(MessageState, from))
 /* Host GCC UBSan checks alignment of the un-offset u8* base before adding MS_DELTA; access the aligned member directly on host. */
@@ -159,14 +158,13 @@ MATCH void UI_MessageRunScript(void) {
                 FAKE_BARRIER();
                 timer_flags |= FRONTEND_FLAG_TIMER_ACTIVE;
                 p += 1;
-                CHAN_FLAGS(chan)  = timer_flags;
-                CHAN_CURSOR(chan) = p;
-                CHAN_RETURN(chan) = p;
-                v                 = *g_UIMessageState.cursor;
-                base8             = MEM_PTR(u8, base_off + SLUS_LOAD_ADDRESS);
-                CHAN_CURSOR(chan) = base8;
-                CHAN_CURSOR(chan) = base8 + HALF_AT(g_UIMessageState.cursor, v * 2);
-                HOOK_TextObserve(g_UIMessageState.cursor + 1, HOOK_TEXT_LINK, 0, v);
+                CHAN_FLAGS(chan)                    = timer_flags;
+                CHAN_CURSOR(chan)                   = p;
+                CHAN_RETURN(chan)                   = p;
+                v                                   = *g_UIMessageState.cursor;
+                base8                               = MEM_PTR(u8, base_off + SLUS_LOAD_ADDRESS);
+                CHAN_CURSOR(chan)                   = base8;
+                CHAN_CURSOR(chan)                   = base8 + HALF_AT(g_UIMessageState.cursor, v * 2);
                 chan[MS_DELTA(flags, return_count)] = TEXT_LINK_MAX_LENGTH + 1;
                 break;
             case STRING_STYLE_ALT:

@@ -2,6 +2,7 @@
 #include "scena03_00.h"
 #include "common/palette_fades.h"
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
 
 static void Scene_ArmBuildQuad(Scena03Quad* quad);
 
@@ -134,6 +135,17 @@ MATCH void Scene_BurstStart(void) {
     work->header.mode += 1;
 }
 
+enum {
+    SCENE_BURST_COUNT = 5
+};
+
+/* Five retail pointers occupy three velocity words and two arguments. Wider hosts store slot IDs. */
+PORT_HELPER static inline s32* Scene_BurstSlot(Actor* actor, u8 index) {
+    s32* slots[SCENE_BURST_COUNT] = {&actor->vel.x, &actor->vel.y, &actor->vel.z, &actor->args[0], &actor->args[1]};
+
+    return slots[index];
+}
+
 /* func_801F7E6C */
 MATCH void Scene_BurstSpawn(void) {
     SpawnedActor** effects;
@@ -144,16 +156,13 @@ MATCH void Scene_BurstSpawn(void) {
     u8             slot;
 
     effects = (SpawnedActor**)&SELF(Actor)->vel.x;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < SCENE_BURST_COUNT; i++) {
         slot = Actor_FindFreeSpawned();
+        PORT(if (sizeof(void*) != 4) * Scene_BurstSlot(SELF(Actor), i) = slot;)
         if (slot != GAME_NONE) {
             spawned = &g_SpawnedActors[slot];
             if (sizeof(void*) == 4) {
                 effects[i] = spawned;
-            } else if (i < 3) {
-                (&SELF(Actor)->vel.x)[i] = slot;
-            } else {
-                SELF(Actor)->args[i - 3] = slot;
             }
             spawned->header.flags           = ACTOR_FLAG_IN_USE;
             spawned->area_slot              = 0;
@@ -168,13 +177,6 @@ MATCH void Scene_BurstSpawn(void) {
             record->tint.halves.phase_angle = i * 819;
             record->tint.halves.burst_timer = 0;
         }
-        PORT(else if (sizeof(void*) != 4) {
-            if (i < 3) {
-                (&SELF(Actor)->vel.x)[i] = GAME_NONE;
-            } else {
-                SELF(Actor)->args[i - 3] = GAME_NONE;
-            }
-        })
     }
     SELF(Actor)->header.mode += 1;
 }
@@ -185,18 +187,12 @@ MATCH void Scene_BurstWait(void) {
     u8             i;
 
     effects = (SpawnedActor**)&SELF(Actor)->vel.x;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < SCENE_BURST_COUNT; i++) {
         SpawnedActor* eff;
 
-        PORT(if (sizeof(void*) != 4) {
-            s32 slot = (i < 3) ? (&SELF(Actor)->vel.x)[i] : SELF(Actor)->args[i - 3];
-
-            if (slot == GAME_NONE) {
-                continue;
-            }
-            eff = &g_SpawnedActors[slot];
-        } else)
-        eff = effects[i];
+        PORT(s32 slot = sizeof(void*) == 4 ? 0 : *Scene_BurstSlot(SELF(Actor), i);)
+        PORT(if (slot == GAME_NONE) continue;)
+        eff = PORT_EXPR(effects[i], sizeof(void*) == 4 ? effects[i] : &g_SpawnedActors[slot]);
 
         if (eff->area_slot == 0) {
             return;

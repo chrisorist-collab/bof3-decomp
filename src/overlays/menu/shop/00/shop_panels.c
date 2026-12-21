@@ -1,6 +1,5 @@
 /* The shop panel modes: message, commands, zenny, equipment stat, items and cue panels. */
 #include "shop_00.h"
-#include "hooks/mods.h"
 
 static void Shop_DrawItems(MenuListPanel* panel);
 static void Shop_DrawSortWindow(MenuPanelTask* panel);
@@ -213,12 +212,10 @@ MATCH static void Shop_DrawItems(MenuListPanel* panel) {
     names = panel->names;
     y     = panel->pos.y + SHOP_ITEM_LIST_FIRST_ROW_Y;
     for (index = 0; index < names[0]; index++) {
-        entry = names + index * 2;
-        group = entry[1];
-        item  = entry[2];
-        price =
-            HOOK_VALUE(HOOK_PRICE_BUY, Shop_ApplyPercent(Item_GetPrice(group, item), panel->source.items.price_percent),
-                       group, item);
+        entry    = names + index * 2;
+        group    = entry[1];
+        item     = entry[2];
+        price    = Shop_ApplyPercent(Item_GetPrice(group, item), panel->source.items.price_percent);
         icon     = Item_GetIcon(group, item);
         resource = Item_GetRecord(group, item);
         if (panel->source.items.dimmed != 0 || g_SaveData.zenny < price) {
@@ -313,8 +310,7 @@ MATCH static void Shop_DrawBuyCountWindow(MenuPanelTask* task) {
     group = entry[1];
     key   = entry[2];
 
-    price = HOOK_VALUE(HOOK_PRICE_BUY, Shop_ApplyPercent(Item_GetPrice(group, key) & HALF_MASK, task->v.buy.percent),
-                       group, key);
+    price = Shop_ApplyPercent(Item_GetPrice(group, key) & HALF_MASK, task->v.buy.percent);
     icon  = Item_GetRecord(group, key);
 
     UI_WindowDraw((task->pos.vx + SHOP_COUNTS_SHADOW_OFFSET) & HALF_MASK,

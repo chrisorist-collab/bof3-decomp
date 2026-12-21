@@ -1,6 +1,5 @@
 /* magic216: one source file; the bytes show no boundary inside this image. */
 #include "magic216_00.h"
-#include "hooks/mods.h"
 
 /* func_801EEC70 */
 static void BMagic_StealStart(void);
@@ -74,8 +73,7 @@ MATCH static void BMagic_StealRoll(void) {
         value = g_BattleEnemyBattlers[g_BattleTargetSelector - 3].drops[0].item;
         if (value != 0) {
             category = value >> 8;
-            if (Item_Add(category, value & BYTE_MASK,
-                         HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_STEAL, category, value & BYTE_MASK), 0)) {
+            if (Item_Add(category, value & BYTE_MASK, 1, 0)) {
                 BMagic_SetTextItemName(value & BYTE_MASK, category & BYTE_MASK);
                 Battle_AddMessage(1, 0xFF, UI_MessageGetText(0x38));
                 g_BattleEnemyBattlers[g_BattleTargetSelector - 3].drops[0].rate = 0;

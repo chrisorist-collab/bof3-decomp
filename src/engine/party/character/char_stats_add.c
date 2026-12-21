@@ -1,6 +1,5 @@
 /* The stat adds of a character: capped stat, willpower, stat, points, resistance and percent. */
 #include "engine/slus/slus.h"
-#include "hooks/mods.h"
 
 /* Adds delta to *value unless already 999, clamps at 999. */
 /* func_8016546C */
@@ -9,13 +8,13 @@ MATCH s32 Char_AddCappedStat(u16* value, s32 delta) {
     u16 next;
 
     current = *value;
-    if ((current & HALF_MASK) == HOOK_VALUE(HOOK_LIMIT_STAT, 0x3E7)) {
+    if ((current & HALF_MASK) == 0x3E7) {
         return 0;
     }
     next   = (current + delta);
     *value = next;
-    if ((next & HALF_MASK) >= HOOK_VALUE(HOOK_LIMIT_STAT, 0x3E7U) + 1) {
-        *value = HOOK_VALUE(HOOK_LIMIT_STAT, 0x3E7);
+    if ((next & HALF_MASK) >= 0x3E7U + 1) {
+        *value = 0x3E7;
     }
     return 1;
 }
@@ -47,12 +46,12 @@ MATCH s16 Char_AddStat(u16* value, s32 change) {
 
     current = *value;
     if (delta > 0) {
-        if (current != HOOK_VALUE(HOOK_LIMIT_STAT, 0x3E7)) {
+        if (current != 0x3E7) {
             next   = (current + delta);
             *value = next;
-            if (next >= HOOK_VALUE(HOOK_LIMIT_STAT, 0x3E7U) + 1) {
-                *value = HOOK_VALUE(HOOK_LIMIT_STAT, 0x3E7);
-                return HOOK_VALUE(HOOK_LIMIT_STAT, 0x3E7) - current;
+            if (next >= 0x3E7U + 1) {
+                *value = 0x3E7;
+                return 0x3E7 - current;
             }
         }
         return 0;

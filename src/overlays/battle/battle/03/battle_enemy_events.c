@@ -1,6 +1,5 @@
 /* The enemy sounds, drops, defeat, critical hits and the desert defeat. */
 #include "battle_03.h"
-#include "hooks/mods.h"
 #include "platform/seams.h"
 
 /* func_801E52F0 */
@@ -24,8 +23,7 @@ MATCH static void Battle_RollEnemyDrops(void) {
         if (!g_BattleCurrentEnemy->drops[i].item || !g_BattleCurrentEnemy->drops[i].rate) {
             continue;
         }
-        if (HOOK_VALUE(HOOK_DROP_CHANCE, chances.chance[g_BattleCurrentEnemy->drops[i].rate],
-                       g_BattleCurrentEnemy->type, i) < RANDOM_MASK(BYTE_MASK)) {
+        if (chances.chance[g_BattleCurrentEnemy->drops[i].rate] < RANDOM_MASK(BYTE_MASK)) {
             continue;
         }
         Psx_ClampU8(&g_Battle.outcome.drop_count, BATTLE_DROP_COUNT_MAX);
@@ -50,7 +48,6 @@ MATCH static void Battle_RollEnemyDrops(void) {
 /* func_801E54EC */
 MATCH void Battle_DefeatEnemy(void) {
     SELF(PartyMember)->header.flags |= ACTOR_FLAG_HIDDEN;
-    (void)HOOK_EVENT(HOOK_ENEMY_DEFEATED, SELF(PartyMember)->slot);
     g_Battle.outcome.reward_exp += g_BattleCurrentEnemy->exp;
     g_Battle.outcome.reward_zenny += g_BattleCurrentEnemy->zenny;
     g_BattleCurrentEnemy->status |= STATUS_KO;

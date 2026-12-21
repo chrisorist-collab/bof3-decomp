@@ -1,6 +1,12 @@
 /* The area action runner: steps, rolls, finds, reactions and waits. */
 #include "engine/game/00/game_00.h"
 
+PORT_HELPER static inline int AreaAction_HasScripts(void) {
+    AreaLoad* area = (AreaLoad*)g_AreaLoads[g_GameArea.area_id];
+
+    return area != NULL && area->area_scripts != NULL;
+}
+
 /* func_801ACE10 */
 MATCH void AreaAction_Run(s32 step_index) {
     volatile Actor*    work;
@@ -10,8 +16,7 @@ MATCH void AreaAction_Run(s32 step_index) {
     work  = GAME_WORK_AREA_PTR;
     index = work->action_index & 0x7F;
     if (index != 127) {
-        PORT(AreaLoad* area = (AreaLoad*)g_AreaLoads[g_GameArea.area_id];
-             if (area == NULL || area->area_scripts == NULL) { return; })
+        PORT(if (!AreaAction_HasScripts()) return;)
         handler = ((AreaActionCallback*)((AreaLoad*)g_AreaLoads[g_GameArea.area_id])->area_scripts)[index];
     } else {
         handler = g_AreaActions[(s16)step_index];

@@ -1,6 +1,5 @@
 /* The climb mount and dismount steps of the ladder climb. */
 #include "engine/game/00/game_00.h"
-#include "hooks/mods.h"
 
 /* func_801B32D0 */
 MATCH void Area_ClimbMount(void) {
@@ -160,7 +159,7 @@ MATCH void Area_SearchGive(void) {
         selector = packed;
         low      = selector;
         if (low == GAME_NONE) {
-            Game_RewardZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, (high & BYTE_MASK) * 0x28, SOURCE_SEARCH));
+            Game_RewardZenny((high & BYTE_MASK) * 0x28);
             current_type = g_Actors[g_Game.current->status.field.slot].vars[2];
             if (current_type != low) {
                 SYS_SetFlag(g_SearchSpotFlags, current_type);
@@ -175,9 +174,7 @@ MATCH void Area_SearchGive(void) {
                 index += 1;
             } while ((index & BYTE_MASK) < 0xCU);
             g_TextVariableNameEnd[0] = 0;
-            if (Item_Add(selector, high & BYTE_MASK,
-                         HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_SEARCH, selector, high & BYTE_MASK), 0) &
-                BYTE_MASK) {
+            if (Item_Add(selector, high & BYTE_MASK, 1, 0) & BYTE_MASK) {
                 type = g_Actors[g_Game.current->status.field.slot].vars[2];
                 if (type != GAME_NONE) {
                     SYS_SetFlag(g_SearchSpotFlags, type);

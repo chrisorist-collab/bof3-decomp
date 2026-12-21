@@ -7,8 +7,8 @@ Checks:
    named helper or seam macro (in include/platform/ or the owning file),
    leaving retail function bodies as single readable statements.
 2. Require every non-retail function definition (in include/platform/,
-   include/hooks/, or under a !MATCHING / !TARGET_PSX / !PSX_ABI /
-   HOOK_PROVIDER_ENABLED branch) to carry an explicit provenance qualifier
+   include/hooks/, or under a !MATCHING / !TARGET_PSX / !PSX_ABI branch)
+   to carry an explicit provenance qualifier
    at the start of its signature: PORT_HELPER, FIX_HELPER, SEAM_HELPER, or
    MOD_HELPER.
 
@@ -53,12 +53,8 @@ _TOKEN_RE = re.compile(
 _NEG_RETAIL_COND_RE = re.compile(
     r"!\s*(?:MATCHING|TARGET_PSX|PSX_ABI)\b"
     r"|\b(?:MATCHING|TARGET_PSX|PSX_ABI)\s*==\s*0\b"
-    r"|\bHOOK_PROVIDER_ENABLED\b(?!\s*==\s*0)"
 )
-_POS_RETAIL_COND_RE = re.compile(
-    r"^\s*(?:MATCHING|TARGET_PSX|PSX_ABI)\b"
-    r"|!\s*HOOK_PROVIDER_ENABLED\b"
-)
+_POS_RETAIL_COND_RE = re.compile(r"^\s*(?:MATCHING|TARGET_PSX|PSX_ABI)\b")
 
 
 def _extract_calls(masked: str) -> list[tuple[int, str, str]]:
@@ -114,9 +110,7 @@ def _update_pp_stack(stack: list[tuple[str, bool]], directive: str) -> None:
     kw = parts[0]
     cond = parts[1] if len(parts) > 1 else ""
     if kw == "if":
-        if re.search(r"!\s*HOOK_PROVIDER_ENABLED\b", cond):
-            stack.append(("pos", False))
-        elif _NEG_RETAIL_COND_RE.search(cond):
+        if _NEG_RETAIL_COND_RE.search(cond):
             stack.append(("neg", True))
         elif _POS_RETAIL_COND_RE.search(cond):
             stack.append(("pos", False))
@@ -126,9 +120,7 @@ def _update_pp_stack(stack: list[tuple[str, bool]], directive: str) -> None:
         stack.append(("other", False))
     elif kw == "elif":
         if stack:
-            if re.search(r"!\s*HOOK_PROVIDER_ENABLED\b", cond):
-                stack[-1] = ("pos", False)
-            elif _NEG_RETAIL_COND_RE.search(cond):
+            if _NEG_RETAIL_COND_RE.search(cond):
                 stack[-1] = ("neg", True)
             elif _POS_RETAIL_COND_RE.search(cond):
                 stack[-1] = ("pos", False)

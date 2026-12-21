@@ -32,9 +32,9 @@ Do not land `bof3-enhanced`-only gameplay hooks, widescreen extensions, or QoL s
 ### `enhanced`
 
 `enhanced` tracks `main` and carries only the minimal opt-in compile-time seams needed by
-`bof3-enhanced` (such as widescreen culling/layout seams and `config/hooks.toml` / `include/hooks/`
-extensions). Every seam on `enhanced` must remain inert when `TARGET_PSX=1` (`MATCHING=1`) so
-`enhanced` stays 100% byte-matching with retail.
+`bof3-enhanced` (mod hooks in `include/hooks/mods.h`, `include/hooks/text.h` and `config/hooks.toml`,
+widescreen culling/layout seams, and QoL hooks). Every seam on `enhanced` must remain inert when
+`TARGET_PSX=1` (`MATCHING=1`) so `enhanced` stays 100% byte-matching with retail.
 
 ## Dogfooding `main` into `enhanced`
 

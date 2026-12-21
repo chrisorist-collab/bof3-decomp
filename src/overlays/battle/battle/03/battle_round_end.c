@@ -1,6 +1,5 @@
 /* The end of a round: countdowns, status damage, and the messages that report them. */
 #include "battle_03.h"
-#include "hooks/mods.h"
 
 static void Battle_TickCountdowns(void);
 static u8   Battle_GetActionLock(u8 battler_index);
@@ -163,7 +162,6 @@ MATCH void Battle_TurnEnd(void) {
     s32             flags;
     s32             slot;
 
-    (void)HOOK_EVENT(HOOK_TURN_END, g_Battle.active_battler);
     battle_flags = &g_Battle.flags;
     if ((*battle_flags & 4) && g_BattlePendingSlotFlags == 0) {
         *battle_flags &= 0xD7FB;
@@ -295,7 +293,6 @@ MATCH void Battle_RoundEndStartRound(void) {
 
     state = (u8*)&g_BattlePreemptiveTurnActive;
     if (*state == 0 && g_Battle.action_lock == 0) {
-        (void)HOOK_EVENT(HOOK_ROUND_START);
         action = Battle_FlagPreemptiveTurns();
         switch (action) {
             case 0:
@@ -561,7 +558,6 @@ MATCH static u8 Battle_EndRound(void) {
     s32 count;
     u8  slot;
 
-    (void)HOOK_EVENT(HOOK_ROUND_END);
     count = 0;
     for (slot = 0; slot < BATTLE_PARTY_CHARACTERS_COUNT; slot++) {
         if (Battle_GetActionLock(slot) == 0) {

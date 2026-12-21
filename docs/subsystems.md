@@ -59,7 +59,7 @@ SHISU overlays.
 | Area engine      |               239 |      0 |       0 |      55 |        25 |       0 |        0 |
 | Camera           |                20 |      0 |       0 |       0 |         0 |       0 |        0 |
 | World map        |                10 |      0 |       0 |       0 |         0 |       0 |        0 |
-| UI               |               141 |      0 |       0 |      10 |         6 |       0 |        0 |
+| UI               |               138 |      0 |       0 |      10 |         6 |       0 |        0 |
 | Party            |               161 |      0 |       1 |       5 |        10 |       0 |        0 |
 | Game state       |               171 |      0 |       7 |      22 |         5 |       0 |        0 |
 | Engine images    |                 0 |      0 |       0 |       0 |         0 |       0 |        0 |
@@ -74,6 +74,6 @@ SHISU overlays.
 | Player character |               251 |      0 |       0 |       0 |         1 |       0 |        0 |
 | Scenario         |              1277 |      0 |      17 |       3 |         2 |       0 |        0 |
 | Title            |                20 |      0 |       0 |       0 |         0 |       0 |        0 |
-| Total            |             10127 |      0 |     131 |     215 |       192 |       0 |        0 |
+| Total            |             10124 |      0 |     131 |     215 |       192 |       0 |        0 |
 
 <!-- quality:end -->

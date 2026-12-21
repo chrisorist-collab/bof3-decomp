@@ -1,6 +1,5 @@
 /* The master bonus of a character, the stat rebuild and the equipment preview. */
 #include "engine/slus/slus.h"
-#include "hooks/mods.h"
 
 /* func_801648A0 */
 MATCH void Char_ApplyMaster(Character* character) {
@@ -144,7 +143,6 @@ MATCH void Char_RebuildStats(Character* record) {
             }
         }
     }
-    (void)HOOK_EVENT(HOOK_STATS, record);
 }
 
 /* Previews equipping item_id in a slot. */

@@ -1,6 +1,5 @@
 /* area170: code that recurs in other area overlays. */
 #include "area170_13.h"
-#include "hooks/mods.h"
 
 #define AREA170_EXITS_BYTES         292
 #define AREA170_EXIT_COUNTS_BYTES   4
@@ -511,9 +510,7 @@ MATCH void Area_HeShellsOpenChest(void) {
     work = SELF(Actor);
     if (SYS_TestFlag(g_SaveData.scene_event_flags, 121) != 0) {
         request = 1;
-    } else if (Item_Add(ITEM_CATEGORY_WEAPON, WEAPON_HE_SHELLS,
-                        HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_WEAPON, WEAPON_HE_SHELLS),
-                        0) == 0) {
+    } else if (Item_Add(ITEM_CATEGORY_WEAPON, WEAPON_HE_SHELLS, 1, 0) == 0) {
         request = 3;
     } else {
         SYS_SetFlag(g_SaveData.scene_event_flags, 121);

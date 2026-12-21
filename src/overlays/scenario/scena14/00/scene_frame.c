@@ -1,6 +1,5 @@
 /* scena14: scene modes. */
 #include "scena14_00.h"
-#include "hooks/mods.h"
 #include "engine/game/00/game_00.h"
 
 /* func_801F6FD8 */
@@ -519,8 +518,7 @@ MATCH static void Scene_RunManmoFight(void) {
             Game_ClearScriptActive();
             Scene_SetupParty(3);
             SYS_SetFlag(g_SceneFlags, 8);
-            Item_Add(ITEM_CATEGORY_ITEM, ITEM_RAKDA_MEAT,
-                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_ITEM, ITEM_RAKDA_MEAT), 0);
+            Item_Add(ITEM_CATEGORY_ITEM, ITEM_RAKDA_MEAT, 1, 0);
             g_ScenarioState.step     = 0;
             g_ScenarioState.sub_step = 0;
             break;

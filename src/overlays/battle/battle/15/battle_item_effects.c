@@ -1,6 +1,5 @@
 /* The queued hit and the recovery effects: heal, cure, drain, revive and the status inflictions. */
 #include "battle_15.h"
-#include "hooks/mods.h"
 
 /* Applies the queued hit's HP and AP changes to the target and runs the hit's effect handler. */
 /* func_8009D198 */
@@ -41,8 +40,6 @@ MATCH void Battle_ApplyQueuedHit(void) {
     } else {
         action_word = g_Battle.action->ability_id;
         effect      = g_BattleCategoryEffectIds[action_word >> 8][(u8)action_word];
-        (void)HOOK_EVENT(HOOK_ITEM_USE, g_Battle.active_battler, g_Battle.target, action_word >> 8,
-                         action_word & BYTE_MASK);
     }
     g_BattleItemEffects[effect]();
 
@@ -56,11 +53,10 @@ MATCH void Battle_ApplyQueuedHit(void) {
         g_Battle.target_record->ap_change = 0;
     }
 
-    HOOK_UPDATE(HOOK_HIT_HP, g_Battle.target_record->hp_change, g_Battle.target);
-    if (g_Battle.target_record->hp_change >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999) + 1) {
-        g_Battle.target_record->hp_change = HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999);
+    if (g_Battle.target_record->hp_change >= 10000) {
+        g_Battle.target_record->hp_change = 9999;
     }
-    CLAMP_MIN(g_Battle.target_record->hp_change, -HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999));
+    CLAMP_MIN(g_Battle.target_record->hp_change, -9999);
     if (g_Battle.target_record->hp_change != 0) {
         if (BATTLER_IS_PLAYER(g_Battle.target)) {
             if (g_Battle.target_record->hp_change > 0) {
@@ -104,11 +100,10 @@ MATCH void Battle_ApplyQueuedHit(void) {
         }
     }
 
-    HOOK_UPDATE(HOOK_HIT_AP, g_Battle.target_record->ap_change, g_Battle.target);
-    if (g_Battle.target_record->ap_change >= HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999) + 1) {
-        g_Battle.target_record->ap_change = HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999);
+    if (g_Battle.target_record->ap_change >= 10000) {
+        g_Battle.target_record->ap_change = 9999;
     }
-    CLAMP_MIN(g_Battle.target_record->ap_change, -HOOK_VALUE(HOOK_LIMIT_DAMAGE, 9999));
+    CLAMP_MIN(g_Battle.target_record->ap_change, -9999);
     if (g_Battle.target_record->ap_change != 0) {
         if (BATTLER_IS_PLAYER(g_Battle.target)) {
             if (g_Battle.target_record->ap_change > 0) {

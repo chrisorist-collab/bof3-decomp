@@ -70,7 +70,6 @@ The [documentation index](docs/README.md) lists every page. The ones most reader
 - [Tools reference](tools/README.md): which CMake target or script runs a task?
 - [Conventions](docs/conventions.md) and [naming](docs/naming.md): how do I write and name code?
 - [Portability](docs/portability.md) and [seams](docs/seams.md): how does the same C build for PS1 and 64-bit hosts?
-- [Mod hooks](docs/mod-hooks.md): host value and lifecycle hook seams.
 - [Layout](docs/layout.md): where do source, headers, and symbols live?
 
 ## License

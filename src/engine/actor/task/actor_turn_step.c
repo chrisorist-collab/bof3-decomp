@@ -1,6 +1,5 @@
 /* The actor turn step and the area scripts that follow it. */
 #include "engine/game/00/game_00.h"
-#include "hooks/mods.h"
 #include "platform/seams.h"
 
 #define GAME_SELECTION_PAD_SIZE 4
@@ -128,7 +127,7 @@ MATCH void Actor_LeaderExamineChest(void) {
                     SYS_SetFlag(marks, sel->key.chest.memory);
                 }
                 SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
-                Game_RewardZenny(HOOK_VALUE(HOOK_REWARD_ZENNY, (sel->key.raw >> 8) * 0x28, SOURCE_CHEST));
+                Game_RewardZenny((sel->key.raw >> 8) * 0x28);
                 goto state;
             }
             item = Item_GetRecord(sel->key.chest.item_type, sel->key.raw >> 8);
@@ -136,11 +135,7 @@ MATCH void Actor_LeaderExamineChest(void) {
                 g_TextVariables[0][i] = item[i];
             }
             g_TextVariableNameEnd[0] = 0;
-            if (Item_Add(
-                    sel->key.chest.item_type, sel->key.raw >> 8,
-                    HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_CHEST, sel->key.chest.item_type, sel->key.raw >> 8),
-                    0) &
-                BYTE_MASK) {
+            if (Item_Add(sel->key.chest.item_type, sel->key.raw >> 8, 1, 0) & BYTE_MASK) {
                 if (sel->key.chest.memory != GAME_NONE) {
                     SYS_SetFlag(g_ChestFlags, sel->key.chest.memory);
                     g_ChestsOpened += 1;

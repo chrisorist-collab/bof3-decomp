@@ -1,6 +1,5 @@
 /* area026: one source file; the bytes show no boundary inside this image. */
 #include "area026_13.h"
-#include "hooks/mods.h"
 
 #define AREA026_SPIN_EFFECT_MODE_HANDLERS_COUNT 4
 #define AREA026_RING_SIGNS_X_COUNT              4
@@ -157,8 +156,7 @@ MATCH void Area_DisablePatrolWatchY(void) {
 
 /* func_801F31EC */
 MATCH void Area_GiveEgg(void) {
-    Item_Add(ITEM_CATEGORY_VITAL, VITAL_ITEM_EGG,
-             HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_VITAL, VITAL_ITEM_EGG), 0);
+    Item_Add(ITEM_CATEGORY_VITAL, VITAL_ITEM_EGG, 1, 0);
     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 6));
     SYS_SetFlag(g_SceneFlags, 51u);
 }

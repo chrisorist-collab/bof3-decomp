@@ -1,6 +1,5 @@
 /* The window line and the text draw at a position. */
 #include "engine/slus/slus.h"
-#include "hooks/text.h"
 
 /* Draws one flat-coloured line into the current prim: sets the rgb byte, writes both corner points, then appends the 0x10-byte prim to ordering table 1. */
 /* func_8015A2B0 */
@@ -36,7 +35,6 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
     u8* p;
     s32 left;
     s32 row;
-    HOOK_TEXT_PEN(x, TEXT_CHOICE_LINE_HEIGHT);
 
     p      = text;
     left   = x;
@@ -57,7 +55,6 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                 flags &= ~TEXT_STREAM_IN_SUB;
                 return p + 1;
             case STRING_NEWLINE:
-                HOOK_TextNewline(pen);
                 column = left;
                 row += TEXT_CHOICE_LINE_HEIGHT;
                 break;
@@ -67,14 +64,12 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                 saved = p;
                 count = TEXT_VARIABLE_LENGTH;
                 p     = ((u8*)&g_TextVariables[0][0] - 1) + (*p << TEXT_VARIABLE_SHIFT);
-                HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_VARIABLE, *saved);
                 break;
             case STRING_GOTO:
                 flags |= TEXT_STREAM_IN_SUB;
                 saved = p;
                 p     = (u8*)&g_Game + DECOMP_OFFSETOF(GameState, members[0].chr.name) - 1;
                 count = CHARACTER_NAME_LENGTH;
-                HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_LEADER, 0);
                 break;
             case STRING_INSERT:
                 flags |= TEXT_STREAM_IN_SUB;
@@ -83,7 +78,6 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                 saved = p;
                 count = CHARACTER_NAME_LENGTH;
                 p     = (u8*)&g_CharNameStreamBase + *p * PARTY_RECORD_STRIDE;
-                HOOK_TextObserve(p + 1, HOOK_TEXT_FIXED, HOOK_TEXT_PARTY, *saved);
                 break;
             case STRING_COLOR:
                 p++;
@@ -105,13 +99,12 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                     p       = MEM_PTR(u8, g_TextArenaLinkOffset + SLUS_LOAD_ADDRESS);
                     offsets = (u16*)((index << 1) + (uptr)p);
                     p += offsets[0];
-                    HOOK_TextObserve(p + 1, HOOK_TEXT_LINK, 0, index);
                 }
                 break;
             case STRING_NOP:
                 break;
             default:
-                HOOK_TextDrawCell(pen, column, row, color, 1, p);
+                UI_TextDraw(column, row, color, 1, p);
                 code = *p;
                 if ((code == STRING_SKIP) || (code == STRING_SKIP_ALT) || (code == STRING_NUM)) {
                     p++;

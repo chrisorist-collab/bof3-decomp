@@ -13,4 +13,3 @@ supply definitions at the final link. Only the standalone smoke executable links
 | `hooks/overlay.h`  | Original transfer and overlay references  | Classic tracks loading. The native generator binds overlay references.                                                                  |
 | `hooks/gameplay.h` | Retail gameplay behavior                  | Optional host fix seams (for example battle item rollback).                                                                             |
 | `hooks/viewport.h` | Retail bounds                             | Enhanced can select extended horizontal bounds (`DECOMP_FEATURE_WIDESCREEN`).                                                           |
-| `hooks/mods.h`     | Identity value and zero event defaults    | Core value/event hooks on `main`; extended mod/QoL hook table (`config/hooks.toml`) on `enhanced` ([mod hooks](mod-hooks.md)).          |

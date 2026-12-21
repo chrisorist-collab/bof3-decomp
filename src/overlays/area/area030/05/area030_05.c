@@ -1,6 +1,5 @@
 /* area030: one source file; the bytes show no boundary inside this image. */
 #include "area030_05.h"
-#include "hooks/mods.h"
 #include "hooks/viewport.h"
 
 /* D_800F5000 */
@@ -256,10 +255,7 @@ MATCH static void Fishing_ShopConfirm(void) {
         } else {
             SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 5));
             s_ListCursor &= ~FISHING_SHOP_CURSOR_CHOSEN;
-            Item_Add(FISHING_SELECTED_TRADE.item_type, FISHING_SELECTED_TRADE.item_index,
-                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, s_ListItemId, SOURCE_FISHING, FISHING_SELECTED_TRADE.item_type,
-                                FISHING_SELECTED_TRADE.item_index),
-                     0);
+            Item_Add(FISHING_SELECTED_TRADE.item_type, FISHING_SELECTED_TRADE.item_index, s_ListItemId, 0);
             Fishing_ShopTakeTradeItems();
             s_ListItemId      = 1;
             g_FishingShopStep = 0;

@@ -1,6 +1,5 @@
 /* The turn setup: the turn order, the messages of a turn and the commit of a command. */
 #include "battle_03.h"
-#include "hooks/mods.h"
 
 /* func_801D2740 */
 MATCH void Battle_UpdateTurnSetup(void) {
@@ -200,7 +199,6 @@ MATCH void Battle_TurnNextPick(void) {
 
 /* func_801D2FC0 */
 MATCH void Battle_TurnNextStart(void) {
-    (void)HOOK_EVENT(HOOK_TURN_START, g_Battle.active_battler);
     if (BATTLE_IS_SCRIPTED()) {
         g_Battle.boss_event_hook(BOSS_EVENT_ACTION_START);
     }

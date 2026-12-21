@@ -1,6 +1,5 @@
 /* scena02: scenario triggers. */
 #include "scena02_00.h"
-#include "hooks/mods.h"
 #include "shared/etc.h"
 
 static void Scene_SeedManorActor(s32 script_id);
@@ -25,8 +24,7 @@ MATCH void Scene_RunWalletEvent(void) {
         case 10:
             g_ScriptVars[0] = 0x14;
             SYS_SetFlag(g_SceneFlags, 0x26);
-            Item_Add(ITEM_CATEGORY_VITAL, VITAL_ITEM_WALLET,
-                     HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_VITAL, VITAL_ITEM_WALLET), 0);
+            Item_Add(ITEM_CATEGORY_VITAL, VITAL_ITEM_WALLET, 1, 0);
             Game_ClearScriptActive();
             SCRIPT_VARS_CLEAR_EXCEPT_CHOICE();
             SCENARIO_RETURN_TO_START();

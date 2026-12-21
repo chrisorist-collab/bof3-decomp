@@ -1,6 +1,5 @@
 /* area062: one source file; the bytes show no boundary inside this image. */
 #include "area062_13.h"
-#include "hooks/mods.h"
 
 #define AREA062_EXITS_BYTES        36
 #define AREA062_UNK_2_C_BYTES      8
@@ -47,10 +46,7 @@ MATCH void Area_RunFlowerJewelEvent(void) {
                     g_TextVariables[0][i] = record[i];
                 }
                 g_TextVariableNameEnd[0] = 0;
-                if (Item_Add(ITEM_CATEGORY_ITEM, ITEM_FLOWER_JEWEL,
-                             HOOK_VALUE(HOOK_REWARD_ITEM_COUNT, 1, SOURCE_EVENT, ITEM_CATEGORY_ITEM, ITEM_FLOWER_JEWEL),
-                             0) &
-                    BYTE_MASK) {
+                if (Item_Add(ITEM_CATEGORY_ITEM, ITEM_FLOWER_JEWEL, 1, 0) & BYTE_MASK) {
                     SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x06));
                     UI_MessageRequest(MSG_SYSTEM_FOUND_ITEM);
                     SYS_SetFlag(g_SaveData.scene_event_flags, 104);

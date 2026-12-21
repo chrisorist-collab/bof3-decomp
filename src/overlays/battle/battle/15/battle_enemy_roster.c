@@ -1,6 +1,5 @@
 /* The enemy roster: adding, finding and clearing enemies, actor entries and panels. */
 #include "battle_15.h"
-#include "hooks/mods.h"
 
 static void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy_id);
 
@@ -123,7 +122,6 @@ MATCH void Battle_LoadEnemyBattler(u8 slot, u8 enemy_index) {
     for (i = 0; i < ENEMY_STAT_MULTIPLIER_COUNT; i++) {
         g_BattleEnemyBattlers[slot].stat_multipliers[i] = 0;
     }
-    (void)HOOK_EVENT(HOOK_ENEMY_SPAWN, slot);
 }
 
 /* func_800AC704 */
