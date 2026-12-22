@@ -79,7 +79,8 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 | `layout-ownership` | a gated image has an unowned data/BSS gap, overlap, or missing symbol size                 | none     |
 | `magic-values`     | a non-data C source gains a hex UI coord/frame/step literal, raw UI style/color, raw message offset, or `FAKE_NO_PROTO`, or keeps a stale `config/kept/magic_values.txt` row | none |
 | `struct-audit`     | a change adds an unused/duplicate/single-use wrapper type, contiguous loose scalar run, flat `[N][2]` array, or LP64 layout hazard, or keeps a stale `config/kept/struct_audit.txt` row | none |
-| `port-seams`       | a source uses a multi-statement/braced inline `PORT(...)`/`FIX(...)` block or an untagged non-retail helper function | none |
+| `port-seams`       | a source uses a multi-statement/braced inline `PORT(...)`/`FIX(...)` block or an untagged non-retail helper function | none     |
+| `branch-hygiene`   | a `HOOK_PROVIDER_ENABLED` guard lacks `#else`, a `HOOK_*` macro call omits `hooks/*.h`, or (`--diff`) `enhanced` drifts outside the seam allowlist | none     |
 
 ## Layout
 
