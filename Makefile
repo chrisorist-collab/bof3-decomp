@@ -11,7 +11,7 @@ MAKEFLAGS += --no-builtin-rules
 export PATH := $(CURDIR)/.venv/bin:$(PATH)
 
 BLD ?= build/cmake
-JOBS ?= $(shell nproc 2>/dev/null || echo 4)
+JOBS ?= $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
 SETUP_ARGS ?= --dev
 FUNC ?=
 CMAKE := cmake

@@ -155,7 +155,6 @@ endif()
 _decomp_native_targets()
 
 # Compiler flags and header probes (available whenever the compiler is installed, even disc-free).
-set(HEADERS_LIST "")
 if(HAVE_COMPILER)
   # Run as a script: `python -m` would put the working directory, the build directory,
   # first on the import path, and its modification time changes with every object.
@@ -391,13 +390,12 @@ if(HAVE_GAME)
   )
 
   set(SYMS_OUTPUTS "")
-  set(SYMS_DEPS "${SYMS_TOOL_DEPS}" "${ROOT}/config/link.toml")
+  set(SYMS_DEPS "${SYMS_TOOL_DEPS}")
   set(SYMS_TARGETS "")
   set(IMAGE_BINS "")
   set(ENGINE_BINS "")
   set(OVERLAY_BINS "")
   set(CHECKSUMS "")
-  set(ARCHIVE_EMIS "")
 
   foreach(image IN LISTS UNIT_IMAGES)
     set(flat "${UNIT_FLAT_${image}}")

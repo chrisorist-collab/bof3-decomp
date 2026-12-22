@@ -5,7 +5,7 @@ as `+`. The CMake targets run as `cmake --build <build-dir> --target <name>`.
 
 ## Tasks
 
-- Set up: `tools/setup.sh --dev` (`--matching`, `--no-payloads`, `--no-sdk`)
+- Set up: `tools/setup.sh --dev` (`--matching`, `--no-payloads`, `--no-sdk`, `--check`)
 - Check the disc, extracted files, images: `tools/build/disc.py verify`
 - Build and check every image: `cmake --build build/cmake --target check`
 - Check one image: `cmake --build build/cmake --target check-<image>`
@@ -89,4 +89,4 @@ uncommitted changes fails before any check runs. `BASE_REF` defaults to the newe
 - `tools/build/`: build-time, manifest, and developer CLI entrypoints called by CMake and `Makefile`.
 - `tools/checks/`: gate and quality checkers listed in `tools/gate.txt`.
 - `tools/tests/`: unit tests run by `pytest`.
-- `tools/*.sh`: shell entrypoints (`pre_push.sh`, `format.sh`, `setup.sh`, `match.sh`, `worktree.sh`, `check_tree.sh`).
+- `tools/*.sh`: shell entrypoints (`pre_push.sh`, `format.sh`, `setup.sh`, `match.sh`, `worktree.sh`, `check_tree.sh`, `check_configured.sh`, `fetch_verified.sh`, `psyq.sh`).

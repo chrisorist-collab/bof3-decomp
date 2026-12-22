@@ -25,7 +25,15 @@ DOWNLOAD=toolchains/downloads/psyq-370.7z
 PARSER=toolchains/psyq-compilers/psyq-obj-parser-cadce246
 DEST=${1:-toolchains/psyq/3.7}
 
-parser_sha=$(sha256sum "$PARSER" | cut -d " " -f 1)
+sha256_file() {
+	if command -v sha256sum >/dev/null 2>&1; then
+		sha256sum "$1" | cut -d " " -f 1
+	else
+		shasum -a 256 "$1" | cut -d " " -f 1
+	fi
+}
+
+parser_sha=$(sha256_file "$PARSER")
 if [ "$(cat "$DEST/.source-sha256" 2>/dev/null)" = "$SHA256" ] &&
     [ "$(cat "$DEST/.parser-sha256" 2>/dev/null)" = "$parser_sha" ] &&
     [ -n "$(find "$DEST" -name "*.o" -type f -print -quit)" ]; then
@@ -41,7 +49,7 @@ if [ ! -f "$archive" ]; then
         sh "$(dirname "$0")/fetch_verified.sh" "$URL" "$SHA256" "$archive"
     fi
 fi
-printf '%s  %s\n' "$SHA256" "$archive" | sha256sum -c --quiet -
+[ "$(sha256_file "$archive")" = "$SHA256" ] || { echo "psyq: sha256 mismatch for $archive" >&2; exit 1; }
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
