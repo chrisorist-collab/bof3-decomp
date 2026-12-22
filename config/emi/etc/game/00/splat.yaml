@@ -363,10 +363,7 @@ segments:
     subsegments:
       - [0x319C4, c, engine/area/collision/area_project_position]
       - [0x31A44, c, engine/camera/camera_set_encounter]
-      - [0x31C98, c, engine/area/collision/area_is_within_reach]
-      - [0x31D18, c, engine/area/collision/area_reach_check]
-      - [0x31E08, c, engine/area/collision/area_can_step_between]
-      - [0x32024, c, engine/area/collision/area_can_walk_between]
+      - [0x31C98, c, engine/area/collision/area_reach]
       - [0x32254, c, engine/state/battle/game_battle_start_scripted]
       - [0x322C0, .data, data]
   - [0x38158]
