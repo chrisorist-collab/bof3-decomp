@@ -1,11 +1,13 @@
 # Documentation
 
-**BOF3 projects:** [Workspace](https://github.com/raulcorreia7/bof3) · [Decompilation](https://github.com/raulcorreia7/bof3-decomp) · [Classic](https://github.com/raulcorreia7/bof3-classic) · [Enhanced](https://github.com/raulcorreia7/bof3-enhanced) · [Downloads](https://github.com/raulcorreia7/bof3-downloads)
-[Tools](https://github.com/raulcorreia7/bof3-tools) · [Player](https://github.com/raulcorreia7/bof3-player) · [Studio](https://github.com/raulcorreia7/bof3-studio) · [Mod packs](https://github.com/raulcorreia7/bof3-modpacks) · [Mod releases](https://github.com/raulcorreia7/bof3-mods) · [OpenBOF](https://github.com/raulcorreia7/openbof3) · [Wiki](https://github.com/raulcorreia7/bof3-wiki) · [Status](https://github.com/raulcorreia7/bof3-status) · [Remaster toolkit](https://github.com/raulcorreia7/bof3/tree/main/remaster-assets)
+**Public BOF3 projects:** [Decompilation](https://github.com/raulcorreia7/bof3-decomp) · [Classic](https://github.com/raulcorreia7/bof3-classic) · [Enhanced](https://github.com/raulcorreia7/bof3-enhanced) · [Downloads](https://github.com/raulcorreia7/bof3-downloads) · [Tools](https://github.com/raulcorreia7/bof3-tools) · [Player](https://github.com/raulcorreia7/bof3-player) · [Mod packs](https://github.com/raulcorreia7/bof3-modpacks) · [Mod releases](https://github.com/raulcorreia7/bof3-mods) · [Wiki](https://github.com/raulcorreia7/bof3-wiki) · [Status](https://github.com/raulcorreia7/bof3-status)
 
-Each page owns one part of the project. Modders start with [reproduce](reproduce.md) and
-[subsystems](subsystems.md); developers start with [build](build.md), [matching](matching.md) and
-[conventions](conventions.md).
+Each page owns one topic. Modders start with [reproduce](reproduce.md) and
+[subsystems](subsystems.md); developers start with [build](build.md), [matching](matching.md), and
+[conventions](conventions.md); coding agents start with [AGENTS](../AGENTS.md) and
+[llms.txt](../llms.txt).
+
+## Pages
 
 | Page                            | Job                                                                             |
 | ------------------------------- | ------------------------------------------------------------------------------- |
@@ -24,5 +26,12 @@ Each page owns one part of the project. Modders start with [reproduce](reproduce
 | [reproduce](reproduce.md)       | `bof3` commands to inspect, export, and repack disc data                        |
 | [ci](ci.md)                     | Self-hosted CI runners, fork fallback and check coverage                        |
 
-The root files: [README](../README.md), [CONTRIBUTING](../CONTRIBUTING.md),
-[AGENTS](../AGENTS.md) for coding agents, and the [tools reference](../tools/README.md).
+## Root and tool files
+
+- [README](../README.md): project overview, quickstart, and license.
+- [CONTRIBUTING](../CONTRIBUTING.md): contributor workflow, release cadence, and engineering rules.
+- [AGENTS](../AGENTS.md): coding-agent rules, entry points, seam headers, and limitations.
+- [llms.txt](../llms.txt): compact Markdown index for LLM inference.
+- [Tools reference](../tools/README.md): every build/check command and the `tools/gate.txt` gate table.
+- [Inputs](../inputs/README.md): local US disc requirements and hashes.
+- [Third-party tools](../third_party/README.md): submodules, downloads, and licenses.
