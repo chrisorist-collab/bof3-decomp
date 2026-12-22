@@ -1,5 +1,7 @@
 #include "engine/game/00/game_00.h"
 
+u32 D_80195E74 = 0;
+
 /* The retail caller loads the fifth argument with lh, so the declaration keeps s16 although the definition names it u16; the low halfword is identical. */
 /* func_801AB8B0 */
 /* Runs one helper-spawn opcode. */

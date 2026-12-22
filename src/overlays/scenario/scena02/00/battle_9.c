@@ -41,3 +41,6 @@ MATCH void Scene_RunManorFight(void) {
             break;
     }
 }
+
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F6E20[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};

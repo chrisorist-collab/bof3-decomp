@@ -311,3 +311,6 @@ MATCH void Scene_ShowBunyanWarning(void) {
 MATCH void Scene_ShowWoodsWarning(void) {
     SCENE_SHOW_WARNING_STEP(MSG_SCENA01_052, 0);
 }
+
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F7158[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};

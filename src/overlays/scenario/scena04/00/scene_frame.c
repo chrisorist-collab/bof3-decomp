@@ -971,6 +971,9 @@ MATCH void Scene_RunTowerVisit(void) {
     }
 }
 
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F6C80[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};
+
 /* D_801FA180 */
 PORT(const)
 Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] = {Scene_InitLaserBox,   Scene_ExpandLaserBox,

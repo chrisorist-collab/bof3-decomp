@@ -237,7 +237,11 @@ def _from_common_folder(root: Path, document: dict, rows: str, options: dict) ->
 
     def rename(match: re.Match[str]) -> str:
         kind, name = match[2], match[3]
-        if kind in ("c", ".rodata") and "/" in name and not name.startswith("."):
+        if (
+            kind in ("c", ".rodata", ".data")
+            and "/" in name
+            and not name.startswith(".")
+        ):
             name = os.path.relpath(f"src/{name}", common)
         elif (
             name.startswith("../")

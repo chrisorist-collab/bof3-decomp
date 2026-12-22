@@ -15,7 +15,6 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, .rodata, scene_frame]
-      - [0x80, .rodata, scene_modes_fill]
       - [0x84, .rodata, scenario_triggers]
       - [0x100, c, scene_frame]
       - [0x2398, c, scenario_triggers]

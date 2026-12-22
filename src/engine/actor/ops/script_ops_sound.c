@@ -1,5 +1,7 @@
 #include "engine/game/00/game_00.h"
 
+u32 D_80195CFC = 0;
+
 /* func_801A96E4 */
 /* Runs one sound opcode. */
 /* func_801A96E4 */

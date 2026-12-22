@@ -9,7 +9,6 @@ segments:
     subsegments:
       - [0x0, .rodata, overlay_header]
       - [0xC, .rodata, scene_frame]
-      - [0x308, .rodata, scene_modes_fill]
       - [0x30C, .rodata, scenario_triggers]
       - [0x574, c, scene_frame]
       - [0x3BDC, c, scenario_triggers]

@@ -523,3 +523,6 @@ MATCH void Scene_RunCastleTalk(void) {
         *timer               = 0;
     }
 }
+
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F72C8[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};

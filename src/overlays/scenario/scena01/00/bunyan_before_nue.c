@@ -189,3 +189,6 @@ MATCH void Scene_RunBunyanRaid(void) {
 /* func_801FA244 */
 MATCH void Scene_ModeIdleSlot7(void) {
 }
+
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F6DB0[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};

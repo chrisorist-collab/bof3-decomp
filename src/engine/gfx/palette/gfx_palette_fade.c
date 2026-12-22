@@ -1,6 +1,8 @@
 /* The palette fade slots: allocation, release and the cell marking. */
 #include "engine/game/00/game_00.h"
 
+u32 D_80195800 = 30;
+
 /* func_8019651C */
 MATCH s32 GFX_PaletteAllocFade(void* owner, s32 red, s32 green, s32 blue, s32 fade_flags) {
     s32 slot;

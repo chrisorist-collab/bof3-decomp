@@ -305,3 +305,6 @@ clear_script_state:
     g_ScenarioState.sub_step = 0;
     g_ScenarioState.step     = 0;
 }
+
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F70E0[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};

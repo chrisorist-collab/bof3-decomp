@@ -1,5 +1,7 @@
 #include "engine/game/00/game_00.h"
 
+u32 D_80195920 = 0;
+
 /* func_801A4844 */
 /* Steps over a 0xF4 chain. */
 /* func_801A4844 */

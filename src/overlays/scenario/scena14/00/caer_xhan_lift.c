@@ -181,3 +181,6 @@ MATCH static void Scene_WrapLiftScroll(void) {
         COORD_INT(g_AreaFocus.z) = Area_HeightSample(*focus, g_AreaFocus.y.fixed);
     }
 }
+
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F6DA0[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};
