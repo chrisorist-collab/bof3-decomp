@@ -1,5 +1,6 @@
 /* area067: one source file; the bytes show no boundary inside this image. */
 #include "area067_14.h"
+#include "platform/seams.h"
 
 #define AREA067_POS_COUNT     3
 #define AREA067_SCRATCH_BYTES 32
@@ -232,15 +233,15 @@ MATCH static void Area_RippleDrawDisc(AreaRippleQuad* quad) {
             tile = GFX_CURSOR(TILE_1);
             SetTile1(tile);
             PSX_SET_SEMI_TRANSPARENT(tile);
-            tile->x0                 = quad->x + half;
+            tile->x0           = quad->x + half;
             /* kept: the tile's y0 at 0xA; the field store schedules into the cell call's delay slot. */
-            *(s16*)&((u8*)tile)[0xA] = quad->y + i;
+            PSX_TILE1_Y0(tile) = quad->y + i;
             setRGB0(tile, 0x40, 0x40, 0x40);
             Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(TILE_1));
             tile++;
-            *tile                    = tile[-1];
+            *tile              = tile[-1];
             /* kept: the second tile's x0 at 0x8; the field store schedules into the cell call's delay slot. */
-            *(s16*)&((u8*)tile)[0x8] = quad->x - half;
+            PSX_TILE1_X0(tile) = quad->x - half;
             Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(TILE_1));
             i++;
         } while (i <= r);

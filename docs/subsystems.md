@@ -65,7 +65,7 @@ SHISU overlays.
 | Engine images    |                 0 |      0 |       0 |       0 |         0 |       0 |        0 |
 | Logo             |                12 |      0 |       1 |       0 |         0 |       0 |        0 |
 | Shared bodies    |                26 |      0 |       1 |       0 |         0 |       0 |        0 |
-| Area             |              2836 |      0 |      11 |      20 |        38 |       0 |        0 |
+| Area             |              2836 |      0 |      11 |      18 |        38 |       0 |        0 |
 | Battle           |               964 |      0 |       7 |      14 |        46 |       0 |        0 |
 | Battle magic     |              1881 |      0 |      13 |       2 |         2 |       0 |        0 |
 | Boss             |               698 |      0 |      10 |       3 |         0 |       0 |        0 |
@@ -74,6 +74,6 @@ SHISU overlays.
 | Player character |               251 |      0 |       0 |       0 |         1 |       0 |        0 |
 | Scenario         |              1277 |      0 |      17 |       3 |         2 |       0 |        0 |
 | Title            |                20 |      0 |       0 |       0 |         0 |       0 |        0 |
-| Total            |             10124 |      0 |     131 |     215 |       192 |       0 |        0 |
+| Total            |             10124 |      0 |     131 |     213 |       192 |       0 |        0 |
 
 <!-- quality:end -->

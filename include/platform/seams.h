@@ -16,7 +16,20 @@
  */
 #if MATCHING
 
-  #define PORT_EXPR(matching_expr, port_expr)                       (matching_expr)
+  #define PORT_EXPR(matching_expr, port_expr)     (matching_expr)
+  #define PSX_TILE1_X0(tile)                      (*(s16*)&((u8*)(tile))[0x8])
+  #define PSX_TILE1_Y0(tile)                      (*(s16*)&((u8*)(tile))[0xA])
+  #define Psx_ActorStateWordLE32(vel_x, battlers) (*(u32*)(uptr)(vel_x))
+  #define Psx_ClearHighLowGuesses(i, ptr, guesses, count, end) \
+      do {                                                     \
+          (i)   = (count) - 1;                                 \
+          (ptr) = (end);                                       \
+          do {                                                 \
+              *(ptr) = 0;                                      \
+              (i) -= 1;                                        \
+              (ptr) -= 1;                                      \
+          } while ((i) >= 0);                                  \
+      } while (0)
   #define Psx_PartyActorSlot(slot, count)                           slot
   #define Psx_TurnRampSlot(slot, count)                             slot
   #define Psx_TurnRampSlotU32(slot, count)                          slot
@@ -216,13 +229,36 @@ PORT_HELPER static inline int Psx_IsPartyMemberMissing(s32 party_size, s32 slot_
     return 1;
 }
 
-  #define PORT_EXPR(matching_expr, port_expr)           (port_expr)
-  #define Psx_ClampU8(value, max_value)                 Psx_ClampU8Value((value), (max_value))
-  #define Psx_PartyActorSlot(slot, count)               Psx_ClampPartyActorSlot((slot), (count))
-  #define Psx_TurnRampSlot(slot, count)                 Psx_ClampTurnRampSlot((slot), (count))
-  #define Psx_TurnRampSlotU32(slot, count)              Psx_ClampTurnRampSlotU32((slot), (count))
-  #define Psx_EnemyBattlerIndex(slot, party_count)      ((slot) - (party_count))
-  #define Psx_SafeShopCountMax(zenny, price, stack_max) Psx_SafeShopCountMaxValue((zenny), (price), (stack_max))
+PORT_HELPER static inline u32 Psx_PackBytesLE32(u8 b0, u8 b1, u8 b2, u8 b3) {
+    return (u32)b0 | ((u32)b1 << 8) | ((u32)b2 << 16) | ((u32)b3 << 24);
+}
+
+PORT_HELPER static inline void Psx_ZeroBytesAndEnd(u8* bytes, u32 count, s8* end) {
+    u32 i;
+
+    for (i = 0; i < count; i++) {
+        bytes[i] = 0;
+    }
+    *end = 0;
+}
+
+  #define PORT_EXPR(matching_expr, port_expr) (port_expr)
+  #define PSX_TILE1_X0(tile)                  ((tile)->x0)
+  #define PSX_TILE1_Y0(tile)                  ((tile)->y0)
+  #if PSX_ABI
+    #define Psx_ActorStateWordLE32(vel_x, battlers) (*(u32*)(uptr)(vel_x))
+  #else
+    #define Psx_ActorStateWordLE32(vel_x, battlers)                                                  \
+        Psx_PackBytesLE32((battlers)[(vel_x) + 1].header.flags, (battlers)[(vel_x) + 1].header.mode, \
+                          (battlers)[(vel_x) + 1].header.step, (battlers)[(vel_x) + 1].sub_step)
+  #endif
+  #define Psx_ClearHighLowGuesses(i, ptr, guesses, count, end) Psx_ZeroBytesAndEnd((guesses), (count), (end))
+  #define Psx_ClampU8(value, max_value)                        Psx_ClampU8Value((value), (max_value))
+  #define Psx_PartyActorSlot(slot, count)                      Psx_ClampPartyActorSlot((slot), (count))
+  #define Psx_TurnRampSlot(slot, count)                        Psx_ClampTurnRampSlot((slot), (count))
+  #define Psx_TurnRampSlotU32(slot, count)                     Psx_ClampTurnRampSlotU32((slot), (count))
+  #define Psx_EnemyBattlerIndex(slot, party_count)             ((slot) - (party_count))
+  #define Psx_SafeShopCountMax(zenny, price, stack_max)        Psx_SafeShopCountMaxValue((zenny), (price), (stack_max))
 
   #define Psx_ReturnZeroProjectionIfZeroDepth(vz, out_xy)     \
       do {                                                    \

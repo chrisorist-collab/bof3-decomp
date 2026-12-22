@@ -1,6 +1,6 @@
 subsystem	addr	names	casts	harmful	literal_args	packed	blocks	twins	pasted	gotos	volatile	fences	dummy	call_views	call_casts	avoid_ub	aliases	matching	asm_stubs	inline_asm	pragmas	permuter	scalar_casts	ptr_views	magic	byte_offsets	comma	externs
 Actor	0	1	33	12	0	0	5	0	0	56	8	12	5	2	0	1	0	1	0	0	0	0	272	78	199	49	6	0
-Area	0	11	20	38	0	0	14	0	0	88	42	35	13	9	3	0	29	2	0	0	0	0	1231	1338	1285	79	0	8
+Area	0	11	18	38	0	0	14	0	0	88	42	35	13	9	3	0	29	2	0	0	0	0	1231	1332	1285	79	0	8
 Area engine	0	0	55	25	0	0	12	0	0	54	6	13	9	0	0	5	0	1	0	0	0	0	234	182	307	28	3	0
 Battle	0	7	14	46	0	0	15	0	0	32	125	17	2	3	0	1	23	5	0	0	0	0	511	112	270	48	0	2
 Battle magic	0	13	2	2	0	0	1	0	0	3	6	12	4	1	1	0	6	0	0	0	0	0	349	608	656	10	1	37

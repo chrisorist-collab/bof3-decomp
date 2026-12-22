@@ -1,5 +1,6 @@
 /* area120: one source file; the bytes show no boundary inside this image. */
 #include "area120_13.h"
+#include "platform/seams.h"
 
 #define AREA120_POINT_COUNT      3
 #define AREA120_SCRATCH_BYTES    32
@@ -364,11 +365,7 @@ MATCH void Area_GaistPulsePlace(void) {
     index = COORD_INT(SELF(Actor)->pos.x);
     COORD_SET_INT(SELF(Actor)->pos.x, g_AreaCliffGaistPulseCells[index].x);
     COORD_SET_INT(SELF(Actor)->pos.y, g_AreaCliffGaistPulseCells[index].y);
-    if (sizeof(void*) == 4) {
-        SELF(Actor)->vel.x = (sptr)(D_801EB748 + index * sizeof(EnemyBattler));
-    } else {
-        SELF(Actor)->vel.x = index;
-    }
+    SELF(Actor)->vel.x   = PORT_EXPR((sptr)(D_801EB748 + index * sizeof(EnemyBattler)), index);
     SELF(Actor)->timer   = 0;
     SELF(Actor)->counter = 0;
     SELF(Actor)->header.step += 1;
@@ -383,11 +380,8 @@ MATCH void Area_GaistPulseWaitBattle(void) {
     Area_GaistDrawPulse(0x80, 0x40, 1, 0);
 }
 
-static inline u32 Area_GaistStateWord(Actor* actor) {
-    if (sizeof(void*) == 4) {
-        return *(u32*)(uptr)actor->vel.x;
-    }
-    return *(u32*)&g_BattleEnemyBattlers[actor->vel.x + 1];
+PORT_HELPER static inline u32 Area_GaistStateWord(Actor* actor) {
+    return Psx_ActorStateWordLE32(actor->vel.x, g_BattleEnemyBattlers);
 }
 
 /* func_801F3B84 */

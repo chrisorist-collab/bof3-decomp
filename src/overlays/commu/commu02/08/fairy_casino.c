@@ -1,4 +1,5 @@
 #include "commu02_08.h"
+#include "platform/seams.h"
 
 #include "overlays/commu/shared/Commu_CursorTriangle.inc.c"
 
@@ -73,13 +74,7 @@ MATCH void FairyCasino_HighLowShuffleCards(void) {
     FairyCasino_DrawZennyWindow(38, 16);
     FairyCasino_DrawValueWindow(168, 16, 0);
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-        i   = 9;
-        ptr = &g_HighLowCardsEnd;
-        do {
-            *ptr = 0;
-            i -= 1;
-            ptr -= 1;
-        } while (i >= 0);
+        Psx_ClearHighLowGuesses(i, ptr, g_HighLowGuesses, HIGH_LOW_GUESS_COUNT, &g_HighLowCardsEnd);
         FairyCasino_ShuffleCards();
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
         g_Commu02Tick      = 3;
