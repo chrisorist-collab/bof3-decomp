@@ -336,10 +336,10 @@ MATCH void EMI_VABLoadBody(void) {
 /* Selects the current EMI entry's primary destination, advances the loader state machine, and advances the loader step. */
 /* func_801629F0 */
 MATCH void EMI_LoadSE(void) {
-    Psx_EmiLoadSEOrContinue(PSX_UNPACK_ADDR(u8, g_EmiBanks[g_EmiStream.entry_bank].se_records), &g_EmiStream.step,
-                            &g_EmiBytesLeft, MEM_PTR(void, g_EmiRingBase + (g_EmiStream.ring_slot << 11)), CdGetSector);
+    Seam_GuardEmiLoadSE(PSX_UNPACK_ADDR(u8, g_EmiBanks[g_EmiStream.entry_bank].se_records), &g_EmiStream.step,
+                        &g_EmiBytesLeft, MEM_PTR(void, g_EmiRingBase + (g_EmiStream.ring_slot << 11)), CdGetSector);
     if (g_EmiStream.step == 0) {
-        Psx_EmiLoadSESetArg(g_EmiStream.load_arg, g_EmiBanks[g_EmiStream.entry_bank].se_records);
+        Seam_EmiLoadSESetArg(g_EmiStream.load_arg, g_EmiBanks[g_EmiStream.entry_bank].se_records);
     }
 
     EMI_SectorCopy();

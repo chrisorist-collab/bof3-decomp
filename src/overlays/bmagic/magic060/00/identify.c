@@ -101,8 +101,8 @@ MATCH static void BMagic_IdentifyRoll(void) {
     s32 threshold;
     u8  identified;
 
-    Psx_IdentifyGuardTargetOrContinue(g_Battle.target_selector, BATTLE_PARTY_CHARACTERS_COUNT, COMBATANT_COUNT,
-                                      &SELF(PartyMember)->pick.vars);
+    Seam_GuardIdentifyTarget(g_Battle.target_selector, BATTLE_PARTY_CHARACTERS_COUNT, COMBATANT_COUNT,
+                             &SELF(PartyMember)->pick.vars);
 
     value     = g_Game.members[g_Battle.active_battler].chr.level - ENEMY_COMBATANT(g_Battle.target_selector).level;
     threshold = 16;

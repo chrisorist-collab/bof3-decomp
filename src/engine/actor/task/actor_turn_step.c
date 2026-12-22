@@ -69,8 +69,8 @@ MATCH void Actor_LeaderExamineStart(void) {
         work = SELF(Actor);
         Script_Request(((work->direction >> 1) + 0x10));
     }
-    Psx_ActorExamineNullOrContinue(sel, MSG_SYSTEM_000, &g_GameRequest, GAME_REQUEST_MESSAGE, &SELF(Actor)->header.step,
-                                   -1, UI_MessageRequest);
+    Seam_GuardNullExamineAction(sel, MSG_SYSTEM_000, &g_GameRequest, GAME_REQUEST_MESSAGE, &SELF(Actor)->header.step,
+                                -1, UI_MessageRequest);
     value = sel->key.signed_raw;
     if (((value & 0x8000) != 0) && ((type = sel->key.chest.item_type) != GAME_NONE)) {
         switch (type) {
@@ -115,8 +115,8 @@ MATCH void Actor_LeaderExamineChest(void) {
 
     if (g_GameRequest == GAME_REQUEST_IDLE) {
         sel = Actor_FindExamineRecord();
-        Psx_ActorExamineNullOrContinue(sel, 1, &g_GameRequest, GAME_REQUEST_MESSAGE, &SELF(Actor)->header.step, 2,
-                                       UI_MessageRequest);
+        Seam_GuardNullExamineAction(sel, 1, &g_GameRequest, GAME_REQUEST_MESSAGE, &SELF(Actor)->header.step, 2,
+                                    UI_MessageRequest);
         marks    = (u8*)&g_ChestFlags;
         marked   = SYS_TestFlag(marks, sel->key.chest.memory);
         resource = 1;

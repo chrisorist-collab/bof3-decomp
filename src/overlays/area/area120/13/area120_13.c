@@ -365,7 +365,7 @@ MATCH void Area_GaistPulsePlace(void) {
     index = COORD_INT(SELF(Actor)->pos.x);
     COORD_SET_INT(SELF(Actor)->pos.x, g_AreaCliffGaistPulseCells[index].x);
     COORD_SET_INT(SELF(Actor)->pos.y, g_AreaCliffGaistPulseCells[index].y);
-    SELF(Actor)->vel.x   = PORT_EXPR((sptr)(D_801EB748 + index * sizeof(EnemyBattler)), index);
+    SELF(Actor)->vel.x   = SEAM_EXPR((sptr)(D_801EB748 + index * sizeof(EnemyBattler)), index);
     SELF(Actor)->timer   = 0;
     SELF(Actor)->counter = 0;
     SELF(Actor)->header.step += 1;
@@ -381,7 +381,7 @@ MATCH void Area_GaistPulseWaitBattle(void) {
 }
 
 PORT_HELPER static inline u32 Area_GaistStateWord(Actor* actor) {
-    return Psx_ActorStateWordLE32(actor->vel.x, g_BattleEnemyBattlers);
+    return Seam_ActorStateWordLE32(actor->vel.x, g_BattleEnemyBattlers);
 }
 
 /* func_801F3B84 */

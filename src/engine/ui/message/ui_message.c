@@ -164,7 +164,7 @@ MATCH void UI_MessageDrawScript(void) {
                     p++;
                     saved = p;
                     count = TEXT_VARIABLE_LENGTH + 1;
-                    p     = Psx_TextVarCursor(&g_TextVariables[0][0], *p, TEXT_VARIABLE_SLOTS, TEXT_VARIABLE_SHIFT);
+                    p     = Seam_TextVarCursor(&g_TextVariables[0][0], *p, TEXT_VARIABLE_SLOTS, TEXT_VARIABLE_SHIFT);
                     break;
                 case STRING_GOTO:
                     flags |= TEXT_STREAM_IN_SUB;
@@ -366,7 +366,7 @@ MATCH void UI_MessageRunScript(void) {
                 block                               = *g_UIMessageState.cursor;
                 chan[MS_DELTA(flags, return_count)] = TEXT_VARIABLE_LENGTH + 1;
                 CHAN_CURSOR(chan) =
-                    Psx_TextVarCursor(&g_TextVariables[0][0], block, TEXT_VARIABLE_SLOTS, TEXT_VARIABLE_SHIFT);
+                    Seam_TextVarCursor(&g_TextVariables[0][0], block, TEXT_VARIABLE_SLOTS, TEXT_VARIABLE_SHIFT);
                 break;
             case STRING_GOTO:
                 CHAN_FLAGS(chan) |= FRONTEND_FLAG_TIMER_ACTIVE;

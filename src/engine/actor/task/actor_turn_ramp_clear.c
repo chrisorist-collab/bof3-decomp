@@ -7,7 +7,7 @@
 MATCH void Actor_TurnRampClear(s32 index) {
     s32 slot;
 
-    slot                             = Psx_TurnRampSlot(index & BYTE_MASK, ACTOR_TURN_RAMP_COUNT);
+    slot                             = Seam_TurnRampSlot(index & BYTE_MASK, ACTOR_TURN_RAMP_COUNT);
     g_ActorTurnRamps[slot].frames_xy = 0;
     g_ActorTurnRamps[slot].frames_z  = 0;
     g_ActorTurnRamps[slot].unk_03    = 0;

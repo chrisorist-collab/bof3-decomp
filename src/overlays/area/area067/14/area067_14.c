@@ -233,15 +233,15 @@ MATCH static void Area_RippleDrawDisc(AreaRippleQuad* quad) {
             tile = GFX_CURSOR(TILE_1);
             SetTile1(tile);
             PSX_SET_SEMI_TRANSPARENT(tile);
-            tile->x0           = quad->x + half;
+            tile->x0            = quad->x + half;
             /* kept: the tile's y0 at 0xA; the field store schedules into the cell call's delay slot. */
-            PSX_TILE1_Y0(tile) = quad->y + i;
+            SEAM_TILE1_Y0(tile) = quad->y + i;
             setRGB0(tile, 0x40, 0x40, 0x40);
             Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(TILE_1));
             tile++;
-            *tile              = tile[-1];
+            *tile               = tile[-1];
             /* kept: the second tile's x0 at 0x8; the field store schedules into the cell call's delay slot. */
-            PSX_TILE1_X0(tile) = quad->x - half;
+            SEAM_TILE1_X0(tile) = quad->x - half;
             Area_CellAddPrim(g_AreaMaekyssGorgeRippleCellX, g_AreaMaekyssGorgeRippleCellY, 4, sizeof(TILE_1));
             i++;
         } while (i <= r);

@@ -19,7 +19,7 @@ MATCH u8 BMagic_VitalizeCountBusy(void) {
     i     = 0;
     do {
         if (!(Battle_SlotIsBlocked((i + 3) & BYTE_MASK) & BYTE_MASK) &&
-            PORT_EXPR(g_BattleEnemyBattlers[(i & BYTE_MASK) + 3].header.mode == 6,
+            SEAM_EXPR(g_BattleEnemyBattlers[(i & BYTE_MASK) + 3].header.mode == 6,
                       ((i & BYTE_MASK) < BATTLE_ENEMY_SLOT_COUNT) &&
                           g_BattleEnemyBattlers[i & BYTE_MASK].header.mode == 6)) {
             count++;

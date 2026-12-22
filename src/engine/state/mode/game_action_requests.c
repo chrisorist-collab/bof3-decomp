@@ -130,7 +130,7 @@ MATCH bool Game_RequestInteract(void) {
           (Area_TestCellCodeAhead(0x55) & BYTE_MASK) || (Area_TestCellCodeAhead(0x52) & BYTE_MASK))) {
         return 0;
     }
-    Psx_ReturnZeroIfNullExamine(Actor_FindExamineRecord(), &SELF(Actor)->direction, saved);
+    Seam_ReturnIfNullExamine(Actor_FindExamineRecord(), &SELF(Actor)->direction, saved);
     sel  = ((TileRun*)Actor_FindExamineRecord())->flags & 0xF;
     work = SELF(Actor);
     if ((work->direction == sel) || (sel == 8)) {

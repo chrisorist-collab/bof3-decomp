@@ -348,7 +348,7 @@ MATCH void Battle_CastLightning(void) {
 MATCH void Battle_HalveDamage(void) {
     Battle_MarkDamageApplied();
 
-    if (BATTLER_IS_PLAYER(PORT_EXPR(g_Battle.active_battler, g_Battle.target))) {
+    if (BATTLER_IS_PLAYER(SEAM_EXPR(g_Battle.active_battler, g_Battle.target))) {
         g_Game.members[g_Battle.target].u.turn.action_flags.value |= BATTLER_ACTION_DAMAGE_HALVED;
         return;
     }

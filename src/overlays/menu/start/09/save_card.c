@@ -265,7 +265,7 @@ MATCH void SAVE_BuildFileHeader(s8 block_entry, s8 type, char* title) { /* func_
     for (i = 0; i < SAVE_RESERVE_SIZE; i++) {
         g_SaveHeader.reserve[i] = 0;
     }
-    Psx_CopyCardTitle(g_SaveHeader.title, title, SAVE_TITLE_SIZE);
+    Seam_CopyCardTitle(g_SaveHeader.title, title, SAVE_TITLE_SIZE);
     g_SaveHeader.clut = asset_save_icons[0].clut.data.save_clut;
     switch (type & BYTE_MASK) {
         case 17:

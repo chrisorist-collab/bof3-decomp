@@ -286,7 +286,7 @@ MATCH void Shop_BuyChooseItem(void) {
         g_ShopItemId       = pick[2];
         g_ShopItemCount    = 1;
         g_ShopItemPrice    = Shop_ApplyPercent(Item_GetPrice(g_ShopItemCategory, g_ShopItemId), g_ShopPricePercent);
-        g_ShopItemCountMax = Psx_SafeShopCountMax(g_SaveData.zenny, g_ShopItemPrice, ITEM_STACK_MAX);
+        g_ShopItemCountMax = Seam_SafeShopCountMax(g_SaveData.zenny, g_ShopItemPrice, ITEM_STACK_MAX);
         held = Item_Count(g_ShopItemCategory, g_ShopItemId, 0) + Item_Count(g_ShopItemCategory, g_ShopItemId, 1);
         if ((u8)held >= 100) {
             g_ShopItemCount    = 0;

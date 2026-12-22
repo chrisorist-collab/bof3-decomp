@@ -77,7 +77,7 @@ MATCH void Battle_CastOvum(void) {
     u32 battler;
 
     battler = g_Battle.target;
-    if (PORT_EXPR(0, !BATTLER_IS_PLAYER(battler)) ||
+    if (SEAM_EXPR(0, !BATTLER_IS_PLAYER(battler)) ||
         (g_Game.members[battler].u.turn.action_flags.value &
          (BATTLER_ACTION_DRAGON_FORM_QUEUED | BATTLER_ACTION_DRAGON_FORM)) == 0u) {
         if (BATTLER_IS_PLAYER(battler)) {
@@ -361,13 +361,13 @@ MATCH void Battle_CastSuperCombo(void) {
             if (i < 7) {
                 weight = g_BattleSuperComboWeights[i];
             }
-            value = (Battle_CalcDamage(PORT_EXPR(base[0], g_Battle.active_battler),
-                                       PORT_EXPR(base[0x20], g_Battle.target), BATTLE_ELEMENT_FROM_WEAPON) *
+            value = (Battle_CalcDamage(SEAM_EXPR(base[0], g_Battle.active_battler),
+                                       SEAM_EXPR(base[0x20], g_Battle.target), BATTLE_ELEMENT_FROM_WEAPON) *
                      weight) /
                     10;
             total += value;
             i++;
-        } while (i < PORT_EXPR(base[0x62], g_Battle.super_combo_hits));
+        } while (i < SEAM_EXPR(base[0x62], g_Battle.super_combo_hits));
     }
     if (total >= 10000) {
         total = 9999;

@@ -192,7 +192,7 @@ MATCH void Scene_BurstWait(void) {
 
         PORT(s32 slot = sizeof(void*) == 4 ? 0 : *Scene_BurstSlot(SELF(Actor), i);)
         PORT(if (slot == GAME_NONE) continue;)
-        eff = PORT_EXPR(effects[i], sizeof(void*) == 4 ? effects[i] : &g_SpawnedActors[slot]);
+        eff = SEAM_EXPR(effects[i], sizeof(void*) == 4 ? effects[i] : &g_SpawnedActors[slot]);
 
         if (eff->area_slot == 0) {
             return;
