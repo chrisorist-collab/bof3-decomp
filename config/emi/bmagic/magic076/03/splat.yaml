@@ -7,8 +7,6 @@ segments:
     align: 4
     subsegments:
       - [0x0, .data, overlay_header]
-      - [0x4, .data, revive_handlers]
-      - [0x1C, .data, overlay_data]
   - name: main
     type: code
     start: 0x28
@@ -17,7 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x28, c, revive]
-      - [0x40C, c, effect_brighten_palette]
-      - [0x17D4, c, bmagic_alloc_effect]
-      - [0x1888, .data, effect_brighten_palette]
+      - [0x1888, .data, revive]
   - [0x36A4]

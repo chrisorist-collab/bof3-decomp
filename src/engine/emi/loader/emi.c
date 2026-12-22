@@ -661,3 +661,18 @@ MATCH void EMI_VABUploadBody(void) {
         SND_SeqPlay(g_EmiStream.upload_bank, g_EmiPendingSequence, 100, 100);
     }
 }
+
+const Callback g_CDStateHandlers[CD_STATE_COUNT] = {
+    CD_Idle, CD_SetSpeed, CD_Seek, CD_OnSeek, CD_Read, CD_OnRead, CD_Pause, CD_OnPause, CD_Idle,
+};
+
+const EmiRingSteps g_EmiRingSteps = {
+    {
+     (uptr)EMI_SectorIdle,
+     (uptr)EMI_SectorCopyToScratchpad,
+     (uptr)EMI_SectorDecompress,
+     (uptr)EMI_SectorUploadImage,
+     (uptr)EMI_VABUploadBody,
+     (uptr)EMI_DoNothing,
+     }
+};

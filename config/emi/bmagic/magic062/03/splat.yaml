@@ -15,10 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x1C, c, celerity]
-      - [0x368, c, effect_brighten_palette]
-      - [0x1368, c, bmagic_buff_spike_spin]
-      - [0x14EC, c, bmagic_buff_spike_orbit]
-      - [0x166C, c, bmagic_buff_spike_draw]
-      - [0x1FA4, .data, bmagic_buff_spike_draw]
-      - [0x2010, .data, effect_brighten_palette]
+      - [0x1FA4, .data, celerity]
   - [0x203C]

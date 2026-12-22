@@ -17,5 +17,4 @@ segments:
       - [0x4, .rodata, magma_breath]
       - [0x14, c, magma_breath]
       - [0xDE8, .data, magma_breath]
-      - [0xE14, .data, overlay_data]
   - [0x1D14]

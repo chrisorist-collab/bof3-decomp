@@ -1,5 +1,5 @@
-/* magic003: one source file; the bytes show no boundary inside this image. */
 #include "magic003_03.h"
+#include "overlays/bmagic/shared/BMagic_RunEffectStep.h"
 
 static void BMagic_SuperComboStrikeUpdate(void);
 static void BMagic_SuperComboAfterimageUpdate(void);
@@ -389,8 +389,6 @@ MATCH static void BMagic_SuperComboAfterimageEnd(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.inc.c"
 
-#include "overlays/bmagic/shared/BMagic_RunEffectStep.h"
-
 /* func_801EFAE0 */
 MATCH void BMagic_SuperComboHitImageUpdate(void) {
     BMAGIC_RUN_EFFECT_STEP(BMagic_SuperComboHitImageStart, BMagic_SuperComboHitImagePlay);
@@ -675,3 +673,28 @@ u8 g_BMagicSuperComboLabels[BMAGIC_SUPER_COMBO_LABEL_ROW_COUNT][BMAGIC_SUPER_COM
 
 /* D_801F0AD4 */
 u8 g_BMagicSuperComboButtonCluts[BMAGIC_SUPER_COMBO_BUTTON_CLUT_COUNT] = {32, 16, 96, 80};
+
+/* D_801F0AD8 */
+PORT(const)
+Callback g_BMagicSuperComboModeHandlers[BMAGIC_SUPER_COMBO_MODE_COUNT] = {
+    BMagic_SuperComboInit,         BMagic_SuperComboShowReady,   BMagic_SuperComboShowGo,
+    BMagic_SuperComboPickButton,   BMagic_SuperComboReadButton,  BMagic_SuperComboWaitResult,
+    BMagic_SuperComboShowHitCount, BMagic_SuperComboStartAttack, BMagic_SuperComboEndAttack,
+    BMagic_SuperComboEnd};
+
+/* D_801F0B00 */
+PORT(const)
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_SuperComboHitImageUpdate};
+/* D_801F0B04 */
+u8      g_BMagicSuperComboHitCluts[BMAGIC_SUPER_COMBO_HIT_CLUT_COUNT] ALIGNED(4) = {0x00, 0x01, 0x01, 0x02, 0x03, 0x04,
+                                                                                    0x05, 0x05, 0x02, 0x00, 0x00, 0x00};
+/* D_801F0B10 */
+RectU16 g_BMagicSuperComboBoxes[BMAGIC_SUPER_COMBO_BOXE_COUNT] ALIGNED(4)        = {
+    {78, 0, 156, 12},
+    {30, 0, 60,  12},
+    {24, 0, 48,  12},
+    {24, 0, 48,  12},
+    {0,  0, 12,  12}
+};
+/* D_801F0B38 */
+BattleEffect g_BMagicSuperComboEffects[BMAGIC_SUPER_COMBO_EFFECT_COUNT] ALIGNED(4) = {{0}};

@@ -15,8 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x10, c, noting]
-      - [0x518, c, effect_draw_textured_quad]
-      - [0x814, .data, overlay_data]
-      - [0x818, .data, noting]
-      - [0x824, .data, overlay_data_2]
+      - [0x814, .data, noting]
   - [0x848]

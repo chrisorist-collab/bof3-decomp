@@ -1,10 +1,10 @@
-/* magic078: one source file; the bytes show no boundary inside this image. */
 #include "magic078_03.h"
 
 #define BMAGIC_MAGIC078_VALUE_COUNT      16
 #define BMAGIC_MAGIC078_LINE_VALUE_COUNT 12
 
 static void BMagic_LeechPowerStart(void);
+
 /* func_801EFEB8 */
 static void BMagic_LeechPowerMatrix(void);
 static void BMagic_LeechPowerProjectLine(LINE_F4* prim, s32* out, SVECTOR v0, SVECTOR v1, SVECTOR v2, SVECTOR v3);
@@ -509,3 +509,13 @@ Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
     BMagic_LeechPowerShellTask,    BMagic_LeechPowerOrbTask,  BMagic_LeechPowerShellGrow,
     Effect_CountDownAndStep,       BMagic_LeechPowerShellAim, BMagic_LeechPowerSignal,
     BMagic_LeechPowerShellWaitOrb, BMagic_LeechPowerRamp,     BMagic_LeechPowerShellEnd};
+
+/* D_801F089C */
+s32 g_BMagicLeechPowerRingAngles[BMAGIC_LEECH_POWER_RING_ANGLE_COUNT] = {384,  1024, 1664, 2432, 3072,
+                                                                         3712, 384,  384,  1024, 1664};
+
+/* D_801F08C4 */
+PORT(const)
+Callback g_BMagicLeechPowerOrbStepHandlers[BMAGIC_LEECH_POWER_ORB_STEP_COUNT] = {
+    BMagic_LeechPowerWaitOwner, Effect_PlayCueAtTick,      Effect_ApproachTarget,
+    Effect_PlayCueOnTimeout,    BMagic_LeechPowerOrbMerge, BMagic_LeechPowerOrbEnd};

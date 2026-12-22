@@ -1032,8 +1032,6 @@ u8*         LZ77_CopyBytes(u8* dest, const u8* src, u32 count);
 extern void Area_SceneCameraUpdate(void);
 /* func_8016BA04 */
 void        SND_QuitSPU(void);
-/* func_80199558 */
-void        UI_PanelUpdateMode(void);
 /* D_8017F8FC */
 FAKE_ALIAS_DECL(
     const BundleOpcodeCallback g_BundleRecordOpcodes

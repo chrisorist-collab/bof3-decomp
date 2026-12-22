@@ -16,10 +16,5 @@ segments:
     subsegments:
       - [0x4, .rodata, lavaburst]
       - [0x10, c, lavaburst]
-      - [0xBE0, c, bmagic_dark_ring]
-      - [0x121C, c, bmagic_lavaburst_sparks]
-      - [0x1948, .data, bmagic_dark_ring]
-      - [0x1968, .data, overlay_data]
-      - [0x196C, .data, lavaburst_spark_handlers]
-      - [0x1978, .data, overlay_data_2]
+      - [0x1948, .data, lavaburst]
   - [0x2878]

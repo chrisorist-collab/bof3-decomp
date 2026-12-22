@@ -7,7 +7,7 @@ tables only the overlay's own code reads. 196 images follow this; 16 are data on
 
 ## How the engine finds each section
 
-The exe reads `g_AreaLoads[area]` (200 absolute addresses, `src/engine/slus/actor_owner_run_data_2.c`); 179 of the 180
+The exe reads `g_AreaLoads[area]` (200 absolute addresses, `src/engine/actor/task/actor_owner_run.c`); 179 of the 180
 areas with code point into the area's own tail. Every field of the record is an absolute address into that tail, so the
 sections can sit in any order and a split of the tail must keep every byte in place.
 

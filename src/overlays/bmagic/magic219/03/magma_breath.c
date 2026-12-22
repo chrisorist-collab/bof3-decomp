@@ -1,4 +1,3 @@
-/* magic219: one source file; the bytes show no boundary inside this image. */
 #include "magic219_03.h"
 
 #define BMAGIC_MAGMA_BREATH_DELAY_COUNT       24
@@ -282,3 +281,6 @@ PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMa
 static PORT(const) Callback s_BMagicMagmaBreathRecordStepHandlers[BMAGIC_MAGMA_BREATH_RECORD_STEP_COUNT] = {
     BMagic_MagmaBreathRecordLaunch, BMagic_MagmaBreathRecordFly, BMagic_MagmaBreathRecordLand,
     BMagic_MagmaBreathFlareFade};
+
+/* D_801EFA14 */
+BattleEffect g_BMagicMagmaBreathEffects[BMAGIC_MAGMA_BREATH_EFFECT_COUNT] ALIGNED(4) = {{0}};

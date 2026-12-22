@@ -1,4 +1,3 @@
-/* magic104: one source file; the bytes show no boundary inside this image. */
 #include "magic104_03.h"
 
 #define BMAGIC_SIROCCO_WHIRL_STEP_COUNT 4
@@ -469,6 +468,22 @@ MATCH static void BMagic_SiroccoDrawSphere(void) {
         }
     }
 }
+
+/* D_801F08A8 */
+Offset2 g_BMagicSiroccoTargetOffsets[SIROCCO_TARGET_COUNT] ALIGNED(4) = {
+    {-0x40000, -0x18000},
+    {-0x20000, 0x20000 },
+    {-0x20000, -0x10000},
+    {-0x40000, 0x18000 },
+    {-0x10000, -0x18000},
+    {-0x30000, -0x20000},
+    {-0x30000, 0x20000 },
+    {-0x10000, 0x18000 }
+};
+/* D_801F08E8 */
+PORT(const)
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_SiroccoWhirl,
+                                                                            (Callback)BMagic_SiroccoBurst};
 
 /* D_801F08F0 */
 static PORT(const) Callback s_BMagicSiroccoWhirlStepHandlers[BMAGIC_SIROCCO_WHIRL_STEP_COUNT] = {

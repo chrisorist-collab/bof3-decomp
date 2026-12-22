@@ -24,17 +24,17 @@ segments:
       - [0x5F001, pad, slot_800f5000_area030_05_fill]
       - [0x81000, bin, slot_80117000]
       - [0x81001, pad, slot_80117000_fill]
-      - [0xB3800, .rodata, area_sprite_draw_data]
+      - [0xB3800, .rodata, engine/sys/boot/boot]
       - [0xB3998, .rodata, engine/area/map/area_sprite_draw]
-      - [0xB39AC, .rodata, ui_window_line_data]
+      - [0xB39AC, .rodata, engine/ui/text/ui_mode]
       - [0xB3A00, .rodata, engine/ui/message/ui_message]
-      - [0xB3A5C, .rodata, ui_window_line_data_2]
+      - [0xB3A5C, .rodata, engine/ui/message/ui_message_dispatch_step]
       - [0xB3B78, .rodata, engine/ui/text/ui_window_line]
       # Own .rodata: UI_MessageLayoutChoicePanel's 20-entry switch table (retail D_80149BA0).
       - [0xB3BA0, .rodata, engine/ui/message/ui_message_layout_choice_panel]
-      - [0xB3BF0, .rodata, Script_ReadValue_data]
-      - [0xB3C00, .rodata, engine/actor/script/script_read_value]
-      - [0xB3C3C, .rodata, cd_emi_handlers]
+      - [0xB3BF0, .rodata, engine/actor/script/script_read_value]
+      - [0xB3C3C, .rodata, engine/emi/loader/emi]
+      - [0xB3C78, .rodata, engine/ui/text/ui_icon_draw_cell]
       - [0xB3C90, .rodata, engine/party/character/char_apply_master]
       - [0xB3CE0, .rodata, engine/party/character/char_apply_weapon]
       # Keep split: 4-byte alignment fill follows Char_ApplyWeapon's bounded table; next table is 8-aligned.
@@ -58,7 +58,7 @@ segments:
       # Keep split: 4-byte alignment fill follows Item_GetDescription's bounded table; next table is 8-aligned.
       - {start: 0xB3F84, type: data, name: D_80149F84, linker_section_order: .rodata}
       - [0xB3F88, .rodata, engine/party/item/item_can_equip]
-      - [0xB3F9C, .rodata, data_80149F9C]
+      - [0xB3F9C, .rodata, engine/sys/boot/sys_show_file_not_found]
       # Keep split: these SPU diagnostic literals belong to SDK library units.
       - {start: 0xB3FC0, type: data, name: D_80149FC0, linker_section_order: .rodata}
       - [0xB4008, .rodata, _SpuSetVoiceAttr]
@@ -89,7 +89,7 @@ segments:
       - [0xB4A04, asm, __main]
       - [0xB4A0C, c, engine/sdk/stup2]
       # Keep split SDK instructions; type their four-word size table in C.
-      - [0xB4AB8, .rodata, data_8014AAB8]
+      - [0xB4AB8, .rodata, engine/sdk/stup2]
   # Placement: .text resumes after another section in the retail bytes; one segment would group both .text runs.
   - name: text
     type: code
@@ -627,11 +627,7 @@ segments:
       - [0xE93BC, asm, EnablePAD]
       - [0xE93D0, asm, DesablePAD]
       - [0xE93E4, asm, _patch_pad]
-      - [0xE944C, .rodata, actor_owner_run_data]
-      - [0xE953C, .rodata, actor_owner_run_data_2]
-      - [0xEBAC0, .rodata, actor_owner_run_data_3]
-      - [0xEC14C, .rodata, actor_owner_run_data_4]
-      - [0xEC1D0, .rodata, engine/actor/task/actor_owner_run]
+      - [0xE944C, .rodata, engine/actor/task/actor_owner_run]
       - [0xEC1E0, .data, vab_program_offsets]
       - {start: 0xEDAB0, type: data, name: _spu_RXX, linker_section_order: .data}
       - [0xEDB0C, o, toolchains/psyq/3.7/libspu/s_ini, .data]

@@ -1,7 +1,5 @@
 {
   "addr_data_symbols":[
-    [2148276256,"D_800C1820"],
-    [2148276288,"D_800C1840"],
     [2148495900,"D_800F721C"],
     [2148495950,"D_800F724E"],
     [2148495951,"D_800F724F"],
@@ -3314,13 +3312,9 @@
         [2149510144,2149510148,".data","overlay_header"],
         [2149510148,2149510184,".rodata","super_combo"],
         [2149510184,2149517944,"c","super_combo"],
-        [2149517944,2149518040,".data","super_combo"],
-        [2149518040,2149518080,".data","bmagic_super_combo_mode_handlers"],
-        [2149518080,2149521976,".data","overlay_data"]
+        [2149517944,2149521976,".data","super_combo"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic003/03/bmagic_super_combo_mode_handlers.c","includes":["src","include","src/overlays/bmagic/magic003/03"],"key":"src/overlays/bmagic/magic003/03/bmagic_super_combo_mode_handlers.c"},
-        {"file":"src/overlays/bmagic/magic003/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic003/03"],"key":"src/overlays/bmagic/magic003/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic003/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic003/03"],"key":"src/overlays/bmagic/magic003/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic003/03/super_combo.c","includes":["src","include","src/overlays/bmagic/magic003/03"],"key":"src/overlays/bmagic/magic003/03/super_combo.c"}
       ]
@@ -3373,11 +3367,10 @@
         [2149510144,2149510168,".data","overlay_header"],
         [2149510168,2149510184,".rodata","elemental_strike"],
         [2149510184,2149514768,"c","elemental_strike"],
-        [2149514768,2149514860,".data","overlay_data"]
+        [2149514768,2149514860,".data","elemental_strike"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic004/03/elemental_strike.c","includes":["src","include","src/overlays/bmagic/magic004/03"],"key":"src/overlays/bmagic/magic004/03/elemental_strike.c"},
-        {"file":"src/overlays/bmagic/magic004/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic004/03"],"key":"src/overlays/bmagic/magic004/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic004/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic004/03"],"key":"src/overlays/bmagic/magic004/03/overlay_header.c"}
       ]
     },
@@ -3586,12 +3579,10 @@
         [2149510144,2149510168,".data","overlay_header"],
         [2149510168,2149510184,".rodata","chlorine"],
         [2149510184,2149513372,"c","chlorine"],
-        [2149513372,2149513392,".data","chlorine"],
-        [2149513392,2149513428,".data","overlay_data"]
+        [2149513372,2149513428,".data","chlorine"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic009/03/chlorine.c","includes":["src","include","src/overlays/bmagic/magic009/03"],"key":"src/overlays/bmagic/magic009/03/chlorine.c"},
-        {"file":"src/overlays/bmagic/magic009/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic009/03"],"key":"src/overlays/bmagic/magic009/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic009/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic009/03"],"key":"src/overlays/bmagic/magic009/03/overlay_header.c"}
       ]
     },
@@ -3711,13 +3702,11 @@
         [2149510144,2149510148,".data","overlay_header"],
         [2149510148,2149510164,".rodata","snap"],
         [2149510164,2149516220,"c","snap"],
-        [2149516220,2149516252,".data","snap"],
-        [2149516252,2149523940,".data","snap_spark_handlers"]
+        [2149516220,2149523940,".data","snap"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic013/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic013/03"],"key":"src/overlays/bmagic/magic013/03/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic013/03/snap.c","includes":["src","include","src/overlays/bmagic/magic013/03"],"key":"src/overlays/bmagic/magic013/03/snap.c"},
-        {"file":"src/overlays/bmagic/magic013/03/snap_spark_handlers.c","includes":["src","include","src/overlays/bmagic/magic013/03"],"key":"src/overlays/bmagic/magic013/03/snap_spark_handlers.c"}
+        {"file":"src/overlays/bmagic/magic013/03/snap.c","includes":["src","include","src/overlays/bmagic/magic013/03"],"key":"src/overlays/bmagic/magic013/03/snap.c"}
       ]
     },
     {
@@ -3794,16 +3783,14 @@
       "module_id":333,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510304,".data","overlay_header_data"],
+        [2149510144,2149510304,".data","overlay_header"],
         [2149510304,2149520944,"c","flying_kick"],
         [2149520944,2149520964,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic015/00/flying_kick.c","includes":["src","include","src/overlays/bmagic/magic015/00"],"key":"src/overlays/bmagic/magic015/00/flying_kick.c"},
         {"file":"src/overlays/bmagic/magic015/00/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic015/00"],"key":"src/overlays/bmagic/magic015/00/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic015/00/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic015/00"],"key":"src/overlays/bmagic/magic015/00/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic015/00/overlay_header_data.c","includes":["src","include","src/overlays/bmagic/magic015/00"],"key":"src/overlays/bmagic/magic015/00/overlay_header_data.c"}
+        {"file":"src/overlays/bmagic/magic015/00/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic015/00"],"key":"src/overlays/bmagic/magic015/00/overlay_header.c"}
       ]
     },
     {
@@ -3955,16 +3942,14 @@
       "module_id":337,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510184,".data","overlay_header_data"],
+        [2149510144,2149510184,".data","overlay_header"],
         [2149510184,2149514752,"c","bonebreak"],
         [2149514752,2149522452,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic021/03/bonebreak.c","includes":["src","include","src/overlays/bmagic/magic021/03"],"key":"src/overlays/bmagic/magic021/03/bonebreak.c"},
         {"file":"src/overlays/bmagic/magic021/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic021/03"],"key":"src/overlays/bmagic/magic021/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic021/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic021/03"],"key":"src/overlays/bmagic/magic021/03/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic021/03/overlay_header_data.c","includes":["src","include","src/overlays/bmagic/magic021/03"],"key":"src/overlays/bmagic/magic021/03/overlay_header_data.c"}
+        {"file":"src/overlays/bmagic/magic021/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic021/03"],"key":"src/overlays/bmagic/magic021/03/overlay_header.c"}
       ]
     },
     {
@@ -4060,11 +4045,10 @@
         [2149510144,2149510160,".data","overlay_header"],
         [2149510160,2149510196,".rodata","focus"],
         [2149510196,2149516292,"c","focus"],
-        [2149516292,2149516332,".data","overlay_data"]
+        [2149516292,2149516332,".data","focus"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic039/03/focus.c","includes":["src","include","src/overlays/bmagic/magic039/03"],"key":"src/overlays/bmagic/magic039/03/focus.c"},
-        {"file":"src/overlays/bmagic/magic039/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic039/03"],"key":"src/overlays/bmagic/magic039/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic039/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic039/03"],"key":"src/overlays/bmagic/magic039/03/overlay_header.c"}
       ]
     },
@@ -4109,13 +4093,11 @@
         [2149510144,2149510160,".data","overlay_header"],
         [2149510160,2149510176,".rodata","enlighten"],
         [2149510176,2149514348,"c","enlighten"],
-        [2149514348,2149514356,".data","enlighten"],
-        [2149514356,2149514556,".data","overlay_data"],
+        [2149514348,2149514556,".data","enlighten"],
         [2149514556,2149514557,".data","overlay_data_2"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic040/03/enlighten.c","includes":["src","include","src/overlays/bmagic/magic040/03"],"key":"src/overlays/bmagic/magic040/03/enlighten.c"},
-        {"file":"src/overlays/bmagic/magic040/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic040/03"],"key":"src/overlays/bmagic/magic040/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic040/03/overlay_data_2.c","includes":["src","include","src/overlays/bmagic/magic040/03"],"key":"src/overlays/bmagic/magic040/03/overlay_data_2.c"},
         {"file":"src/overlays/bmagic/magic040/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic040/03"],"key":"src/overlays/bmagic/magic040/03/overlay_header.c"}
       ]
@@ -4208,13 +4190,11 @@
         [2149510144,2149510148,".data","overlay_header"],
         [2149510148,2149510168,".rodata","counter"],
         [2149510168,2149514096,"c","counter"],
-        [2149514096,2149514100,".data","counter"],
-        [2149514100,2149514300,".data","overlay_data"],
+        [2149514096,2149514300,".data","counter"],
         [2149514300,2149514301,".data","overlay_data_2"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic042/03/counter.c","includes":["src","include","src/overlays/bmagic/magic042/03"],"key":"src/overlays/bmagic/magic042/03/counter.c"},
-        {"file":"src/overlays/bmagic/magic042/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic042/03"],"key":"src/overlays/bmagic/magic042/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic042/03/overlay_data_2.c","includes":["src","include","src/overlays/bmagic/magic042/03"],"key":"src/overlays/bmagic/magic042/03/overlay_data_2.c"},
         {"file":"src/overlays/bmagic/magic042/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic042/03"],"key":"src/overlays/bmagic/magic042/03/overlay_header.c"}
       ]
@@ -4307,15 +4287,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149516408,"c","evil_eye"],
-        [2149516408,2149517840,"c","bmagic_evil"],
-        [2149517840,2149517852,".data","overlay_data"],
-        [2149517852,2149518136,".data","evil_eye"]
+        [2149510148,2149517840,"c","evil_eye"],
+        [2149517840,2149518136,".data","evil_eye"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic044/03/bmagic_evil.c","includes":["src","include","src/overlays/bmagic/magic044/03"],"key":"src/overlays/bmagic/magic044/03/bmagic_evil.c"},
         {"file":"src/overlays/bmagic/magic044/03/evil_eye.c","includes":["src","include","src/overlays/bmagic/magic044/03"],"key":"src/overlays/bmagic/magic044/03/evil_eye.c"},
-        {"file":"src/overlays/bmagic/magic044/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic044/03"],"key":"src/overlays/bmagic/magic044/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic044/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic044/03"],"key":"src/overlays/bmagic/magic044/03/overlay_header.c"}
       ]
     },
@@ -4492,11 +4468,9 @@
       "subsegments":[
         [2149510144,2149510160,".data","overlay_header"],
         [2149510160,2149513872,"c","pollen"],
-        [2149513872,2149513968,".data","overlay_data"],
-        [2149513968,2149513980,".data","pollen"]
+        [2149513872,2149513980,".data","pollen"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic050/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic050/03"],"key":"src/overlays/bmagic/magic050/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic050/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic050/03"],"key":"src/overlays/bmagic/magic050/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic050/03/pollen.c","includes":["src","include","src/overlays/bmagic/magic050/03"],"key":"src/overlays/bmagic/magic050/03/pollen.c"}
       ]
@@ -4583,21 +4557,11 @@
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
         [2149510148,2149510160,".rodata","lavaburst"],
-        [2149510160,2149513184,"c","lavaburst"],
-        [2149513184,2149514780,"c","bmagic_dark_ring"],
-        [2149514780,2149516616,"c","bmagic_lavaburst_sparks"],
-        [2149516616,2149516648,".data","bmagic_dark_ring"],
-        [2149516648,2149516652,".data","overlay_data"],
-        [2149516652,2149516664,".data","lavaburst_spark_handlers"],
-        [2149516664,2149520504,".data","overlay_data_2"]
+        [2149510160,2149516616,"c","lavaburst"],
+        [2149516616,2149520504,".data","lavaburst"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic053/03/bmagic_dark_ring.c","includes":["src","include","src/overlays/bmagic/magic053/03"],"key":"src/overlays/bmagic/magic053/03/bmagic_dark_ring.c"},
-        {"file":"src/overlays/bmagic/magic053/03/bmagic_lavaburst_sparks.c","includes":["src","include","src/overlays/bmagic/magic053/03"],"key":"src/overlays/bmagic/magic053/03/bmagic_lavaburst_sparks.c"},
         {"file":"src/overlays/bmagic/magic053/03/lavaburst.c","includes":["src","include","src/overlays/bmagic/magic053/03"],"key":"src/overlays/bmagic/magic053/03/lavaburst.c"},
-        {"file":"src/overlays/bmagic/magic053/03/lavaburst_spark_handlers.c","includes":["src","include","src/overlays/bmagic/magic053/03"],"key":"src/overlays/bmagic/magic053/03/lavaburst_spark_handlers.c"},
-        {"file":"src/overlays/bmagic/magic053/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic053/03"],"key":"src/overlays/bmagic/magic053/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic053/03/overlay_data_2.c","includes":["src","include","src/overlays/bmagic/magic053/03"],"key":"src/overlays/bmagic/magic053/03/overlay_data_2.c"},
         {"file":"src/overlays/bmagic/magic053/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic053/03"],"key":"src/overlays/bmagic/magic053/03/overlay_header.c"}
       ]
     },
@@ -4634,16 +4598,14 @@
       "module_id":351,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510188,".data","overlay_header_data"],
+        [2149510144,2149510188,".data","overlay_header"],
         [2149510188,2149512792,"c","howling"],
         [2149512792,2149512796,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic054/03/howling.c","includes":["src","include","src/overlays/bmagic/magic054/03"],"key":"src/overlays/bmagic/magic054/03/howling.c"},
         {"file":"src/overlays/bmagic/magic054/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic054/03"],"key":"src/overlays/bmagic/magic054/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic054/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic054/03"],"key":"src/overlays/bmagic/magic054/03/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic054/03/overlay_header_data.c","includes":["src","include","src/overlays/bmagic/magic054/03"],"key":"src/overlays/bmagic/magic054/03/overlay_header_data.c"}
+        {"file":"src/overlays/bmagic/magic054/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic054/03"],"key":"src/overlays/bmagic/magic054/03/overlay_header.c"}
       ]
     },
     {
@@ -4677,20 +4639,14 @@
       "module_id":352,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510160,".data","overlay_header_data"],
-        [2149510160,2149511028,"c","ebonfire"],
-        [2149511028,2149513136,"c","bmagic_ring_band"],
-        [2149513136,2149514340,"c","bmagic_ring_disc"],
+        [2149510144,2149510160,".data","overlay_header"],
+        [2149510160,2149514340,"c","ebonfire"],
         [2149514340,2149514356,".data","overlay_data"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic055/03/bmagic_ring_band.c","includes":["src","include","src/overlays/bmagic/magic055/03"],"key":"src/overlays/bmagic/magic055/03/bmagic_ring_band.c"},
-        {"file":"src/overlays/bmagic/magic055/03/bmagic_ring_disc.c","includes":["src","include","src/overlays/bmagic/magic055/03"],"key":"src/overlays/bmagic/magic055/03/bmagic_ring_disc.c"},
         {"file":"src/overlays/bmagic/magic055/03/ebonfire.c","includes":["src","include","src/overlays/bmagic/magic055/03"],"key":"src/overlays/bmagic/magic055/03/ebonfire.c"},
         {"file":"src/overlays/bmagic/magic055/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic055/03"],"key":"src/overlays/bmagic/magic055/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic055/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic055/03"],"key":"src/overlays/bmagic/magic055/03/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic055/03/overlay_header_data.c","includes":["src","include","src/overlays/bmagic/magic055/03"],"key":"src/overlays/bmagic/magic055/03/overlay_header_data.c"}
+        {"file":"src/overlays/bmagic/magic055/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic055/03"],"key":"src/overlays/bmagic/magic055/03/overlay_header.c"}
       ]
     },
     {
@@ -4855,17 +4811,13 @@
       "module_id":355,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510160,".data","overlay_header_data"],
-        [2149510160,2149510184,".rodata","overlay_header_data"],
+        [2149510144,2149510160,".data","overlay_header"],
+        [2149510160,2149510184,".rodata","overlay_header"],
         [2149510184,2149514988,"c","sanctuary"],
-        [2149514988,2149514996,".data","sanctuary"],
-        [2149514996,2149519328,".data","overlay_data"]
+        [2149514988,2149519328,".data","sanctuary"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic058/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic058/03"],"key":"src/overlays/bmagic/magic058/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic058/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic058/03"],"key":"src/overlays/bmagic/magic058/03/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic058/03/overlay_header_data.c","includes":["src","include","src/overlays/bmagic/magic058/03"],"key":"src/overlays/bmagic/magic058/03/overlay_header_data.c"},
         {"file":"src/overlays/bmagic/magic058/03/sanctuary.c","includes":["src","include","src/overlays/bmagic/magic058/03"],"key":"src/overlays/bmagic/magic058/03/sanctuary.c"}
       ]
     },
@@ -4991,24 +4943,14 @@
       "module_id":357,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510172,".data","overlay_header_data"],
-        [2149510172,2149510196,".rodata","identify_resistances"],
-        [2149510196,2149514472,"c","identify"],
-        [2149514472,2149515076,"c","identify_resistances"],
-        [2149515076,2149518180,"c","bmagic_dispatch_effect_mode"],
-        [2149518180,2149518256,".data","bmagic_dispatch_effect_mode_data"],
-        [2149518256,2149518300,".data","bmagic_dispatch_effect_mode"],
-        [2149518300,2149518312,".data","overlay_data"]
+        [2149510144,2149510172,".data","overlay_header"],
+        [2149510172,2149510196,".rodata","identify"],
+        [2149510196,2149518180,"c","identify"],
+        [2149518180,2149518312,".data","identify"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic060/00/bmagic_dispatch_effect_mode.c","includes":["src","include","src/overlays/bmagic/magic060/00"],"key":"src/overlays/bmagic/magic060/00/bmagic_dispatch_effect_mode.c"},
-        {"file":"src/overlays/bmagic/magic060/00/bmagic_dispatch_effect_mode_data.c","includes":["src","include","src/overlays/bmagic/magic060/00"],"key":"src/overlays/bmagic/magic060/00/bmagic_dispatch_effect_mode_data.c"},
         {"file":"src/overlays/bmagic/magic060/00/identify.c","includes":["src","include","src/overlays/bmagic/magic060/00"],"key":"src/overlays/bmagic/magic060/00/identify.c"},
-        {"file":"src/overlays/bmagic/magic060/00/identify_resistances.c","includes":["src","include","src/overlays/bmagic/magic060/00"],"key":"src/overlays/bmagic/magic060/00/identify_resistances.c"},
-        {"file":"src/overlays/bmagic/magic060/00/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic060/00"],"key":"src/overlays/bmagic/magic060/00/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic060/00/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic060/00"],"key":"src/overlays/bmagic/magic060/00/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic060/00/overlay_header_data.c","includes":["src","include","src/overlays/bmagic/magic060/00"],"key":"src/overlays/bmagic/magic060/00/overlay_header_data.c"}
+        {"file":"src/overlays/bmagic/magic060/00/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic060/00"],"key":"src/overlays/bmagic/magic060/00/overlay_header.c"}
       ]
     },
     {
@@ -5064,20 +5006,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510172,".data","overlay_header"],
-        [2149510172,2149511016,"c","celerity"],
-        [2149511016,2149515112,"c","effect_brighten_palette"],
-        [2149515112,2149515500,"c","bmagic_buff_spike_spin"],
-        [2149515500,2149515884,"c","bmagic_buff_spike_orbit"],
-        [2149515884,2149518244,"c","bmagic_buff_spike_draw"],
-        [2149518244,2149518352,".data","bmagic_buff_spike_draw"],
-        [2149518352,2149518396,".data","effect_brighten_palette"]
+        [2149510172,2149518244,"c","celerity"],
+        [2149518244,2149518396,".data","celerity"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic062/03/bmagic_buff_spike_draw.c","includes":["src","include","src/overlays/bmagic/magic062/03"],"key":"src/overlays/bmagic/magic062/03/bmagic_buff_spike_draw.c"},
-        {"file":"src/overlays/bmagic/magic062/03/bmagic_buff_spike_orbit.c","includes":["src","include","src/overlays/bmagic/magic062/03"],"key":"src/overlays/bmagic/magic062/03/bmagic_buff_spike_orbit.c"},
-        {"file":"src/overlays/bmagic/magic062/03/bmagic_buff_spike_spin.c","includes":["src","include","src/overlays/bmagic/magic062/03"],"key":"src/overlays/bmagic/magic062/03/bmagic_buff_spike_spin.c"},
         {"file":"src/overlays/bmagic/magic062/03/celerity.c","includes":["src","include","src/overlays/bmagic/magic062/03"],"key":"src/overlays/bmagic/magic062/03/celerity.c"},
-        {"file":"src/overlays/bmagic/magic062/03/effect_brighten_palette.c","includes":["src","include","src/overlays/bmagic/magic062/03"],"key":"src/overlays/bmagic/magic062/03/effect_brighten_palette.c"},
         {"file":"src/overlays/bmagic/magic062/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic062/03"],"key":"src/overlays/bmagic/magic062/03/overlay_header.c"}
       ]
     },
@@ -5138,19 +5071,10 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510168,".data","overlay_header"],
-        [2149510168,2149512204,"c","sudden_death"],
-        [2149512204,2149514620,"c","bmagic_sudden_death_burst"],
-        [2149514620,2149516288,"c","bmagic_sudden_death_orbit"],
-        [2149516288,2149516300,".data","overlay_data"],
-        [2149516300,2149516352,".data","bmagic_sudden_death_burst"],
-        [2149516352,2149516376,".data","bmagic_sudden_death_orbit"],
-        [2149516376,2149519448,".data","overlay_data_2"]
+        [2149510168,2149516288,"c","sudden_death"],
+        [2149516288,2149519448,".data","sudden_death"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic063/03/bmagic_sudden_death_burst.c","includes":["src","include","src/overlays/bmagic/magic063/03"],"key":"src/overlays/bmagic/magic063/03/bmagic_sudden_death_burst.c"},
-        {"file":"src/overlays/bmagic/magic063/03/bmagic_sudden_death_orbit.c","includes":["src","include","src/overlays/bmagic/magic063/03"],"key":"src/overlays/bmagic/magic063/03/bmagic_sudden_death_orbit.c"},
-        {"file":"src/overlays/bmagic/magic063/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic063/03"],"key":"src/overlays/bmagic/magic063/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic063/03/overlay_data_2.c","includes":["src","include","src/overlays/bmagic/magic063/03"],"key":"src/overlays/bmagic/magic063/03/overlay_data_2.c"},
         {"file":"src/overlays/bmagic/magic063/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic063/03"],"key":"src/overlays/bmagic/magic063/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic063/03/sudden_death.c","includes":["src","include","src/overlays/bmagic/magic063/03"],"key":"src/overlays/bmagic/magic063/03/sudden_death.c"}
       ]
@@ -5230,11 +5154,9 @@
         [2149510144,2149510160,".data","overlay_header"],
         [2149510160,2149510268,".rodata","weretiger"],
         [2149510268,2149520268,"c","weretiger"],
-        [2149520268,2149520276,".data","weretiger"],
-        [2149520276,2149525688,".data","bmagic_effect_mode_handlers"]
+        [2149520268,2149525688,".data","weretiger"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic064/03/bmagic_effect_mode_handlers.c","includes":["src","include","src/overlays/bmagic/magic064/03"],"key":"src/overlays/bmagic/magic064/03/bmagic_effect_mode_handlers.c"},
         {"file":"src/overlays/bmagic/magic064/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic064/03"],"key":"src/overlays/bmagic/magic064/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic064/03/weretiger.c","includes":["src","include","src/overlays/bmagic/magic064/03"],"key":"src/overlays/bmagic/magic064/03/weretiger.c"}
       ]
@@ -5327,11 +5249,9 @@
       "subsegments":[
         [2149510144,2149510160,".data","overlay_header"],
         [2149510160,2149515364,"c","tsunami"],
-        [2149515364,2149515392,".data","tsunami"],
-        [2149515392,2149515444,".data","overlay_data"]
+        [2149515364,2149515444,".data","tsunami"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic066/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic066/03"],"key":"src/overlays/bmagic/magic066/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic066/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic066/03"],"key":"src/overlays/bmagic/magic066/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic066/03/tsunami.c","includes":["src","include","src/overlays/bmagic/magic066/03"],"key":"src/overlays/bmagic/magic066/03/tsunami.c"}
       ]
@@ -5543,22 +5463,14 @@
       "module_id":366,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510184,".data","overlay_header_data"],
-        [2149510184,2149511244,"c","heal"],
-        [2149511244,2149511900,"c","effect_sparkle_fade"],
-        [2149511900,2149515264,"c","effect_sparkle"],
-        [2149515264,2149515452,"c","effect_sparkle_alloc"],
+        [2149510144,2149510184,".data","overlay_header"],
+        [2149510184,2149515452,"c","heal"],
         [2149515452,2149521336,".data","overlay_data"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic070/03/effect_sparkle.c","includes":["src","include","src/overlays/bmagic/magic070/03"],"key":"src/overlays/bmagic/magic070/03/effect_sparkle.c"},
-        {"file":"src/overlays/bmagic/magic070/03/effect_sparkle_alloc.c","includes":["src","include","src/overlays/bmagic/magic070/03"],"key":"src/overlays/bmagic/magic070/03/effect_sparkle_alloc.c"},
-        {"file":"src/overlays/bmagic/magic070/03/effect_sparkle_fade.c","includes":["src","include","src/overlays/bmagic/magic070/03"],"key":"src/overlays/bmagic/magic070/03/effect_sparkle_fade.c"},
         {"file":"src/overlays/bmagic/magic070/03/heal.c","includes":["src","include","src/overlays/bmagic/magic070/03"],"key":"src/overlays/bmagic/magic070/03/heal.c"},
         {"file":"src/overlays/bmagic/magic070/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic070/03"],"key":"src/overlays/bmagic/magic070/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic070/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic070/03"],"key":"src/overlays/bmagic/magic070/03/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic070/03/overlay_header_data.c","includes":["src","include","src/overlays/bmagic/magic070/03"],"key":"src/overlays/bmagic/magic070/03/overlay_header_data.c"}
+        {"file":"src/overlays/bmagic/magic070/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic070/03"],"key":"src/overlays/bmagic/magic070/03/overlay_header.c"}
       ]
     },
     {
@@ -5603,21 +5515,13 @@
       "module_id":367,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510184,".data","overlay_header_data"],
-        [2149510184,2149511244,"c","rejuvenate"],
-        [2149511244,2149511900,"c","effect_sparkle_fade"],
-        [2149511900,2149515264,"c","effect_sparkle"],
-        [2149515264,2149515452,"c","effect_sparkle_alloc"],
+        [2149510144,2149510184,".data","overlay_header"],
+        [2149510184,2149515452,"c","rejuvenate"],
         [2149515452,2149521336,".data","overlay_data"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic071/03/effect_sparkle.c","includes":["src","include","src/overlays/bmagic/magic071/03"],"key":"src/overlays/bmagic/magic071/03/effect_sparkle.c"},
-        {"file":"src/overlays/bmagic/magic071/03/effect_sparkle_alloc.c","includes":["src","include","src/overlays/bmagic/magic071/03"],"key":"src/overlays/bmagic/magic071/03/effect_sparkle_alloc.c"},
-        {"file":"src/overlays/bmagic/magic071/03/effect_sparkle_fade.c","includes":["src","include","src/overlays/bmagic/magic071/03"],"key":"src/overlays/bmagic/magic071/03/effect_sparkle_fade.c"},
         {"file":"src/overlays/bmagic/magic071/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic071/03"],"key":"src/overlays/bmagic/magic071/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic071/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic071/03"],"key":"src/overlays/bmagic/magic071/03/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic071/03/overlay_header_data.c","includes":["src","include","src/overlays/bmagic/magic071/03"],"key":"src/overlays/bmagic/magic071/03/overlay_header_data.c"},
         {"file":"src/overlays/bmagic/magic071/03/rejuvenate.c","includes":["src","include","src/overlays/bmagic/magic071/03"],"key":"src/overlays/bmagic/magic071/03/rejuvenate.c"}
       ]
     },
@@ -5663,21 +5567,13 @@
       "module_id":368,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510184,".data","overlay_header_data"],
-        [2149510184,2149511244,"c","restore"],
-        [2149511244,2149511900,"c","effect_sparkle_fade"],
-        [2149511900,2149515264,"c","effect_sparkle"],
-        [2149515264,2149515452,"c","effect_sparkle_alloc"],
+        [2149510144,2149510184,".data","overlay_header"],
+        [2149510184,2149515452,"c","restore"],
         [2149515452,2149521336,".data","overlay_data"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic072/03/effect_sparkle.c","includes":["src","include","src/overlays/bmagic/magic072/03"],"key":"src/overlays/bmagic/magic072/03/effect_sparkle.c"},
-        {"file":"src/overlays/bmagic/magic072/03/effect_sparkle_alloc.c","includes":["src","include","src/overlays/bmagic/magic072/03"],"key":"src/overlays/bmagic/magic072/03/effect_sparkle_alloc.c"},
-        {"file":"src/overlays/bmagic/magic072/03/effect_sparkle_fade.c","includes":["src","include","src/overlays/bmagic/magic072/03"],"key":"src/overlays/bmagic/magic072/03/effect_sparkle_fade.c"},
         {"file":"src/overlays/bmagic/magic072/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic072/03"],"key":"src/overlays/bmagic/magic072/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic072/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic072/03"],"key":"src/overlays/bmagic/magic072/03/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic072/03/overlay_header_data.c","includes":["src","include","src/overlays/bmagic/magic072/03"],"key":"src/overlays/bmagic/magic072/03/overlay_header_data.c"},
         {"file":"src/overlays/bmagic/magic072/03/restore.c","includes":["src","include","src/overlays/bmagic/magic072/03"],"key":"src/overlays/bmagic/magic072/03/restore.c"}
       ]
     },
@@ -5733,16 +5629,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510184,".rodata","bmagic_vitalize_actor"],
-        [2149510184,2149511276,"c","vitalize"],
-        [2149511276,2149516264,"c","bmagic_vitalize_actor"],
-        [2149516264,2149516708,"c","bmagic_alloc_effect"],
-        [2149516708,2149523956,".data","overlay_data"]
+        [2149510148,2149510184,".rodata","vitalize"],
+        [2149510184,2149516708,"c","vitalize"],
+        [2149516708,2149523956,".data","vitalize"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic073/03/bmagic_alloc_effect.c","includes":["src","include","src/overlays/bmagic/magic073/03"],"key":"src/overlays/bmagic/magic073/03/bmagic_alloc_effect.c"},
-        {"file":"src/overlays/bmagic/magic073/03/bmagic_vitalize_actor.c","includes":["src","include","src/overlays/bmagic/magic073/03"],"key":"src/overlays/bmagic/magic073/03/bmagic_vitalize_actor.c"},
-        {"file":"src/overlays/bmagic/magic073/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic073/03"],"key":"src/overlays/bmagic/magic073/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic073/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic073/03"],"key":"src/overlays/bmagic/magic073/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic073/03/vitalize.c","includes":["src","include","src/overlays/bmagic/magic073/03"],"key":"src/overlays/bmagic/magic073/03/vitalize.c"}
       ]
@@ -5798,16 +5689,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510184,".rodata","bmagic_vigor_actor"],
-        [2149510184,2149511256,"c","vigor"],
-        [2149511256,2149516244,"c","bmagic_vigor_actor"],
-        [2149516244,2149516432,"c","bmagic_alloc_effect"],
-        [2149516432,2149523680,".data","overlay_data"]
+        [2149510148,2149510184,".rodata","vigor"],
+        [2149510184,2149516432,"c","vigor"],
+        [2149516432,2149523680,".data","vigor"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic074/03/bmagic_alloc_effect.c","includes":["src","include","src/overlays/bmagic/magic074/03"],"key":"src/overlays/bmagic/magic074/03/bmagic_alloc_effect.c"},
-        {"file":"src/overlays/bmagic/magic074/03/bmagic_vigor_actor.c","includes":["src","include","src/overlays/bmagic/magic074/03"],"key":"src/overlays/bmagic/magic074/03/bmagic_vigor_actor.c"},
-        {"file":"src/overlays/bmagic/magic074/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic074/03"],"key":"src/overlays/bmagic/magic074/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic074/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic074/03"],"key":"src/overlays/bmagic/magic074/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic074/03/vigor.c","includes":["src","include","src/overlays/bmagic/magic074/03"],"key":"src/overlays/bmagic/magic074/03/vigor.c"}
       ]
@@ -5894,21 +5780,13 @@
       "module_id":372,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510172,".data","revive_handlers"],
-        [2149510172,2149510184,".data","overlay_data"],
-        [2149510184,2149511180,"c","revive"],
-        [2149511180,2149516244,"c","effect_brighten_palette"],
-        [2149516244,2149516424,"c","bmagic_alloc_effect"],
-        [2149516424,2149524132,".data","effect_brighten_palette"]
+        [2149510144,2149510184,".data","overlay_header"],
+        [2149510184,2149516424,"c","revive"],
+        [2149516424,2149524132,".data","revive"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic076/03/bmagic_alloc_effect.c","includes":["src","include","src/overlays/bmagic/magic076/03"],"key":"src/overlays/bmagic/magic076/03/bmagic_alloc_effect.c"},
-        {"file":"src/overlays/bmagic/magic076/03/effect_brighten_palette.c","includes":["src","include","src/overlays/bmagic/magic076/03"],"key":"src/overlays/bmagic/magic076/03/effect_brighten_palette.c"},
-        {"file":"src/overlays/bmagic/magic076/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic076/03"],"key":"src/overlays/bmagic/magic076/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic076/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic076/03"],"key":"src/overlays/bmagic/magic076/03/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic076/03/revive.c","includes":["src","include","src/overlays/bmagic/magic076/03"],"key":"src/overlays/bmagic/magic076/03/revive.c"},
-        {"file":"src/overlays/bmagic/magic076/03/revive_handlers.c","includes":["src","include","src/overlays/bmagic/magic076/03"],"key":"src/overlays/bmagic/magic076/03/revive_handlers.c"}
+        {"file":"src/overlays/bmagic/magic076/03/revive.c","includes":["src","include","src/overlays/bmagic/magic076/03"],"key":"src/overlays/bmagic/magic076/03/revive.c"}
       ]
     },
     {
@@ -5957,12 +5835,10 @@
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
         [2149510148,2149517432,"c","leech_power"],
-        [2149517432,2149517468,".data","leech_power"],
-        [2149517468,2149517532,".data","leech_power_orb_handlers"]
+        [2149517432,2149517532,".data","leech_power"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic078/03/leech_power.c","includes":["src","include","src/overlays/bmagic/magic078/03"],"key":"src/overlays/bmagic/magic078/03/leech_power.c"},
-        {"file":"src/overlays/bmagic/magic078/03/leech_power_orb_handlers.c","includes":["src","include","src/overlays/bmagic/magic078/03"],"key":"src/overlays/bmagic/magic078/03/leech_power_orb_handlers.c"},
         {"file":"src/overlays/bmagic/magic078/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic078/03"],"key":"src/overlays/bmagic/magic078/03/overlay_header.c"}
       ]
     },
@@ -6163,23 +6039,10 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510172,".data","overlay_header"],
-        [2149510172,2149511092,"c","steroids"],
-        [2149511092,2149515484,"c","effect_brighten_palette"],
-        [2149515484,2149515872,"c","bmagic_buff_spike_spin"],
-        [2149515872,2149516256,"c","bmagic_buff_spike_orbit"],
-        [2149516256,2149517956,"c","bmagic_buff_spike_draw"],
-        [2149517956,2149518492,"c","bmagic_set_x_fixed"],
-        [2149518492,2149518612,".data","bmagic_set_x_fixed"],
-        [2149518612,2149518632,".data","effect_brighten_palette"],
-        [2149518632,2149518656,".data","overlay_data"]
+        [2149510172,2149518492,"c","steroids"],
+        [2149518492,2149518656,".data","steroids"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic082/03/bmagic_buff_spike_draw.c","includes":["src","include","src/overlays/bmagic/magic082/03"],"key":"src/overlays/bmagic/magic082/03/bmagic_buff_spike_draw.c"},
-        {"file":"src/overlays/bmagic/magic082/03/bmagic_buff_spike_orbit.c","includes":["src","include","src/overlays/bmagic/magic082/03"],"key":"src/overlays/bmagic/magic082/03/bmagic_buff_spike_orbit.c"},
-        {"file":"src/overlays/bmagic/magic082/03/bmagic_buff_spike_spin.c","includes":["src","include","src/overlays/bmagic/magic082/03"],"key":"src/overlays/bmagic/magic082/03/bmagic_buff_spike_spin.c"},
-        {"file":"src/overlays/bmagic/magic082/03/bmagic_set_x_fixed.c","includes":["src","include","src/overlays/bmagic/magic082/03"],"key":"src/overlays/bmagic/magic082/03/bmagic_set_x_fixed.c"},
-        {"file":"src/overlays/bmagic/magic082/03/effect_brighten_palette.c","includes":["src","include","src/overlays/bmagic/magic082/03"],"key":"src/overlays/bmagic/magic082/03/effect_brighten_palette.c"},
-        {"file":"src/overlays/bmagic/magic082/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic082/03"],"key":"src/overlays/bmagic/magic082/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic082/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic082/03"],"key":"src/overlays/bmagic/magic082/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic082/03/steroids.c","includes":["src","include","src/overlays/bmagic/magic082/03"],"key":"src/overlays/bmagic/magic082/03/steroids.c"}
       ]
@@ -6237,18 +6100,10 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149513284,"c","shield"],
-        [2149513284,2149518784,"c","bmagic_shield"],
-        [2149518784,2149518964,"c","bmagic_alloc_effect"],
-        [2149518964,2149519088,".data","overlay_data"],
-        [2149519088,2149519108,".data","shield"],
-        [2149519108,2149522012,".data","overlay_data_2"]
+        [2149510148,2149518964,"c","shield"],
+        [2149518964,2149522012,".data","shield"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic083/03/bmagic_alloc_effect.c","includes":["src","include","src/overlays/bmagic/magic083/03"],"key":"src/overlays/bmagic/magic083/03/bmagic_alloc_effect.c"},
-        {"file":"src/overlays/bmagic/magic083/03/bmagic_shield.c","includes":["src","include","src/overlays/bmagic/magic083/03"],"key":"src/overlays/bmagic/magic083/03/bmagic_shield.c"},
-        {"file":"src/overlays/bmagic/magic083/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic083/03"],"key":"src/overlays/bmagic/magic083/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic083/03/overlay_data_2.c","includes":["src","include","src/overlays/bmagic/magic083/03"],"key":"src/overlays/bmagic/magic083/03/overlay_data_2.c"},
         {"file":"src/overlays/bmagic/magic083/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic083/03"],"key":"src/overlays/bmagic/magic083/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic083/03/shield.c","includes":["src","include","src/overlays/bmagic/magic083/03"],"key":"src/overlays/bmagic/magic083/03/shield.c"}
       ]
@@ -6361,13 +6216,9 @@
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
         [2149510148,2149516552,"c","silence"],
-        [2149516552,2149516592,".data","overlay_data"],
-        [2149516592,2149516620,".data","silence"],
-        [2149516620,2149526220,".data","overlay_data_2"]
+        [2149516552,2149526220,".data","silence"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic087/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic087/03"],"key":"src/overlays/bmagic/magic087/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic087/03/overlay_data_2.c","includes":["src","include","src/overlays/bmagic/magic087/03"],"key":"src/overlays/bmagic/magic087/03/overlay_data_2.c"},
         {"file":"src/overlays/bmagic/magic087/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic087/03"],"key":"src/overlays/bmagic/magic087/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic087/03/silence.c","includes":["src","include","src/overlays/bmagic/magic087/03"],"key":"src/overlays/bmagic/magic087/03/silence.c"}
       ]
@@ -6460,20 +6311,14 @@
       "module_id":381,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510160,".data","overlay_header_data"],
-        [2149510160,2149511028,"c","flare"],
-        [2149511028,2149513136,"c","bmagic_ring_band"],
-        [2149513136,2149514340,"c","bmagic_ring_disc"],
+        [2149510144,2149510160,".data","overlay_header"],
+        [2149510160,2149514340,"c","flare"],
         [2149514340,2149514356,".data","overlay_data"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic091/03/bmagic_ring_band.c","includes":["src","include","src/overlays/bmagic/magic091/03"],"key":"src/overlays/bmagic/magic091/03/bmagic_ring_band.c"},
-        {"file":"src/overlays/bmagic/magic091/03/bmagic_ring_disc.c","includes":["src","include","src/overlays/bmagic/magic091/03"],"key":"src/overlays/bmagic/magic091/03/bmagic_ring_disc.c"},
         {"file":"src/overlays/bmagic/magic091/03/flare.c","includes":["src","include","src/overlays/bmagic/magic091/03"],"key":"src/overlays/bmagic/magic091/03/flare.c"},
         {"file":"src/overlays/bmagic/magic091/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic091/03"],"key":"src/overlays/bmagic/magic091/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic091/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic091/03"],"key":"src/overlays/bmagic/magic091/03/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic091/03/overlay_header_data.c","includes":["src","include","src/overlays/bmagic/magic091/03"],"key":"src/overlays/bmagic/magic091/03/overlay_header_data.c"}
+        {"file":"src/overlays/bmagic/magic091/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic091/03"],"key":"src/overlays/bmagic/magic091/03/overlay_header.c"}
       ]
     },
     {
@@ -6525,17 +6370,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149512576,"c","fireblast"],
-        [2149512576,2149517144,"c","bmagic_fire_shadow"],
-        [2149517144,2149517244,"c","bmagic_alloc_effect"],
-        [2149517244,2149517248,".data","overlay_data"],
-        [2149517248,2149523064,".data","bmagic_fire_shadow"]
+        [2149510148,2149517244,"c","fireblast"],
+        [2149517244,2149523064,".data","fireblast"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic092/03/bmagic_alloc_effect.c","includes":["src","include","src/overlays/bmagic/magic092/03"],"key":"src/overlays/bmagic/magic092/03/bmagic_alloc_effect.c"},
-        {"file":"src/overlays/bmagic/magic092/03/bmagic_fire_shadow.c","includes":["src","include","src/overlays/bmagic/magic092/03"],"key":"src/overlays/bmagic/magic092/03/bmagic_fire_shadow.c"},
         {"file":"src/overlays/bmagic/magic092/03/fireblast.c","includes":["src","include","src/overlays/bmagic/magic092/03"],"key":"src/overlays/bmagic/magic092/03/fireblast.c"},
-        {"file":"src/overlays/bmagic/magic092/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic092/03"],"key":"src/overlays/bmagic/magic092/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic092/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic092/03"],"key":"src/overlays/bmagic/magic092/03/overlay_header.c"}
       ]
     },
@@ -6671,12 +6510,10 @@
       "subsegments":[
         [2149510144,2149510168,".data","overlay_header"],
         [2149510168,2149516844,"c","iceblast"],
-        [2149516844,2149516884,".data","overlay_data"],
-        [2149516884,2149516952,".data","iceblast"]
+        [2149516844,2149516952,".data","iceblast"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic095/03/iceblast.c","includes":["src","include","src/overlays/bmagic/magic095/03"],"key":"src/overlays/bmagic/magic095/03/iceblast.c"},
-        {"file":"src/overlays/bmagic/magic095/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic095/03"],"key":"src/overlays/bmagic/magic095/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic095/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic095/03"],"key":"src/overlays/bmagic/magic095/03/overlay_header.c"}
       ]
     },
@@ -6722,12 +6559,10 @@
         [2149510144,2149510160,".data","overlay_header"],
         [2149510160,2149510180,".rodata","blizzard"],
         [2149510180,2149516296,"c","blizzard"],
-        [2149516296,2149516424,".data","blizzard"],
-        [2149516424,2149516460,".data","overlay_data"]
+        [2149516296,2149516460,".data","blizzard"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic096/03/blizzard.c","includes":["src","include","src/overlays/bmagic/magic096/03"],"key":"src/overlays/bmagic/magic096/03/blizzard.c"},
-        {"file":"src/overlays/bmagic/magic096/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic096/03"],"key":"src/overlays/bmagic/magic096/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic096/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic096/03"],"key":"src/overlays/bmagic/magic096/03/overlay_header.c"}
       ]
     },
@@ -6766,12 +6601,10 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149512328,"c","jolt"],
-        [2149512328,2149518016,"c","bmagic_jolt_bolt"],
+        [2149510148,2149518016,"c","jolt"],
         [2149518016,2149518036,".data","jolt"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic097/03/bmagic_jolt_bolt.c","includes":["src","include","src/overlays/bmagic/magic097/03"],"key":"src/overlays/bmagic/magic097/03/bmagic_jolt_bolt.c"},
         {"file":"src/overlays/bmagic/magic097/03/jolt.c","includes":["src","include","src/overlays/bmagic/magic097/03"],"key":"src/overlays/bmagic/magic097/03/jolt.c"},
         {"file":"src/overlays/bmagic/magic097/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic097/03"],"key":"src/overlays/bmagic/magic097/03/overlay_header.c"}
       ]
@@ -6810,12 +6643,10 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149512344,"c","lightning"],
-        [2149512344,2149516096,"c","bmagic_lightning"],
+        [2149510148,2149516096,"c","lightning"],
         [2149516096,2149516116,".data","lightning"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic098/03/bmagic_lightning.c","includes":["src","include","src/overlays/bmagic/magic098/03"],"key":"src/overlays/bmagic/magic098/03/bmagic_lightning.c"},
         {"file":"src/overlays/bmagic/magic098/03/lightning.c","includes":["src","include","src/overlays/bmagic/magic098/03"],"key":"src/overlays/bmagic/magic098/03/lightning.c"},
         {"file":"src/overlays/bmagic/magic098/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic098/03"],"key":"src/overlays/bmagic/magic098/03/overlay_header.c"}
       ]
@@ -7069,13 +6900,9 @@
       "subsegments":[
         [2149510144,2149510160,".data","overlay_header"],
         [2149510160,2149517204,"c","simoon"],
-        [2149517204,2149517228,".data","simoon"],
-        [2149517228,2149517252,".data","overlay_data"],
-        [2149517252,2149517284,".data","bmagic_simoon_glow_step_handlers"]
+        [2149517204,2149517284,".data","simoon"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic103/03/bmagic_simoon_glow_step_handlers.c","includes":["src","include","src/overlays/bmagic/magic103/03"],"key":"src/overlays/bmagic/magic103/03/bmagic_simoon_glow_step_handlers.c"},
-        {"file":"src/overlays/bmagic/magic103/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic103/03"],"key":"src/overlays/bmagic/magic103/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic103/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic103/03"],"key":"src/overlays/bmagic/magic103/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic103/03/simoon.c","includes":["src","include","src/overlays/bmagic/magic103/03"],"key":"src/overlays/bmagic/magic103/03/simoon.c"}
       ]
@@ -7122,11 +6949,9 @@
       "subsegments":[
         [2149510144,2149510164,".data","overlay_header"],
         [2149510164,2149517480,"c","sirocco"],
-        [2149517480,2149517552,".data","overlay_data"],
-        [2149517552,2149517576,".data","sirocco"]
+        [2149517480,2149517576,".data","sirocco"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic104/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic104/03"],"key":"src/overlays/bmagic/magic104/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic104/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic104/03"],"key":"src/overlays/bmagic/magic104/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic104/03/sirocco.c","includes":["src","include","src/overlays/bmagic/magic104/03"],"key":"src/overlays/bmagic/magic104/03/sirocco.c"}
       ]
@@ -7175,14 +7000,10 @@
       "subsegments":[
         [2149510144,2149510164,".data","overlay_header"],
         [2149510164,2149515336,"c","kyrie"],
-        [2149515336,2149515384,".data","overlay_data"],
-        [2149515384,2149515424,".data","kyrie"],
-        [2149515424,2149523104,".data","overlay_data_2"]
+        [2149515336,2149523104,".data","kyrie"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic105/03/kyrie.c","includes":["src","include","src/overlays/bmagic/magic105/03"],"key":"src/overlays/bmagic/magic105/03/kyrie.c"},
-        {"file":"src/overlays/bmagic/magic105/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic105/03"],"key":"src/overlays/bmagic/magic105/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic105/03/overlay_data_2.c","includes":["src","include","src/overlays/bmagic/magic105/03"],"key":"src/overlays/bmagic/magic105/03/overlay_data_2.c"},
         {"file":"src/overlays/bmagic/magic105/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic105/03"],"key":"src/overlays/bmagic/magic105/03/overlay_header.c"}
       ]
     },
@@ -7224,19 +7045,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149511084,"c","death"],
-        [2149511084,2149513664,"c","bmagic_death_orbit"],
-        [2149513664,2149513668,".data","overlay_data"],
-        [2149513668,2149513684,".data","bmagic_death_orbit"],
-        [2149513684,2149513724,".data","bmagic_death_orbit_data"],
-        [2149513724,2149516796,".data","overlay_data_2"]
+        [2149510148,2149513664,"c","death"],
+        [2149513664,2149516796,".data","death"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic106/03/bmagic_death_orbit.c","includes":["src","include","src/overlays/bmagic/magic106/03"],"key":"src/overlays/bmagic/magic106/03/bmagic_death_orbit.c"},
-        {"file":"src/overlays/bmagic/magic106/03/bmagic_death_orbit_data.c","includes":["src","include","src/overlays/bmagic/magic106/03"],"key":"src/overlays/bmagic/magic106/03/bmagic_death_orbit_data.c"},
         {"file":"src/overlays/bmagic/magic106/03/death.c","includes":["src","include","src/overlays/bmagic/magic106/03"],"key":"src/overlays/bmagic/magic106/03/death.c"},
-        {"file":"src/overlays/bmagic/magic106/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic106/03"],"key":"src/overlays/bmagic/magic106/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic106/03/overlay_data_2.c","includes":["src","include","src/overlays/bmagic/magic106/03"],"key":"src/overlays/bmagic/magic106/03/overlay_data_2.c"},
         {"file":"src/overlays/bmagic/magic106/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic106/03"],"key":"src/overlays/bmagic/magic106/03/overlay_header.c"}
       ]
     },
@@ -7590,14 +7403,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510180,".data","overlay_header"],
-        [2149510180,2149510212,".rodata","bmagic_fire"],
-        [2149510212,2149511808,"c","fire_whip"],
-        [2149511808,2149519860,"c","bmagic_fire"],
-        [2149519860,2149519900,".data","bmagic_fire"],
-        [2149519900,2149519940,".data","bmagic_fire"]
+        [2149510180,2149510212,".rodata","fire_whip"],
+        [2149510212,2149519860,"c","fire_whip"],
+        [2149519860,2149519940,".data","fire_whip"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic114/03/bmagic_fire.c","includes":["src","include","src/overlays/bmagic/magic114/03"],"key":"src/overlays/bmagic/magic114/03/bmagic_fire.c"},
         {"file":"src/overlays/bmagic/magic114/03/fire_whip.c","includes":["src","include","src/overlays/bmagic/magic114/03"],"key":"src/overlays/bmagic/magic114/03/fire_whip.c"},
         {"file":"src/overlays/bmagic/magic114/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic114/03"],"key":"src/overlays/bmagic/magic114/03/overlay_header.c"}
       ]
@@ -7818,13 +7628,9 @@
       "subsegments":[
         [2149510144,2149510160,".data","overlay_header"],
         [2149510160,2149518504,"c","whelp_breath"],
-        [2149518504,2149518512,".data","overlay_data"],
-        [2149518512,2149518564,".data","whelp_breath"],
-        [2149518564,2149518612,".data","overlay_data_2"]
+        [2149518504,2149518612,".data","whelp_breath"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic120/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic120/03"],"key":"src/overlays/bmagic/magic120/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic120/03/overlay_data_2.c","includes":["src","include","src/overlays/bmagic/magic120/03"],"key":"src/overlays/bmagic/magic120/03/overlay_data_2.c"},
         {"file":"src/overlays/bmagic/magic120/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic120/03"],"key":"src/overlays/bmagic/magic120/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic120/03/whelp_breath.c","includes":["src","include","src/overlays/bmagic/magic120/03"],"key":"src/overlays/bmagic/magic120/03/whelp_breath.c"}
       ]
@@ -7945,12 +7751,10 @@
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
         [2149510148,2149514580,"c","frost_breath"],
-        [2149514580,2149514588,".data","frost_breath"],
-        [2149514588,2149525412,".data","overlay_data"]
+        [2149514580,2149525412,".data","frost_breath"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic123/03/frost_breath.c","includes":["src","include","src/overlays/bmagic/magic123/03"],"key":"src/overlays/bmagic/magic123/03/frost_breath.c"},
-        {"file":"src/overlays/bmagic/magic123/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic123/03"],"key":"src/overlays/bmagic/magic123/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic123/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic123/03"],"key":"src/overlays/bmagic/magic123/03/overlay_header.c"}
       ]
     },
@@ -8119,11 +7923,9 @@
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
         [2149510148,2149519964,"c","shadow_breath"],
-        [2149519964,2149520060,".data","shadow_breath"],
-        [2149520060,2149524160,".data","overlay_data"]
+        [2149519964,2149524160,".data","shadow_breath"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic126/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic126/03"],"key":"src/overlays/bmagic/magic126/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic126/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic126/03"],"key":"src/overlays/bmagic/magic126/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic126/03/shadow_breath.c","includes":["src","include","src/overlays/bmagic/magic126/03"],"key":"src/overlays/bmagic/magic126/03/shadow_breath.c"}
       ]
@@ -8312,16 +8114,10 @@
         [2149510144,2149510148,".data","overlay_header"],
         [2149510148,2149510180,".rodata","kaiser_breath"],
         [2149510180,2149522372,"c","kaiser_breath"],
-        [2149522372,2149522452,".data","kaiser_breath"],
-        [2149522452,2149522468,".data","overlay_data"],
-        [2149522468,2149522592,".data","bmagic_kaiser_breath_beam_step_handlers"],
-        [2149522592,2149524708,".data","overlay_data_2"]
+        [2149522372,2149524708,".data","kaiser_breath"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic131/03/bmagic_kaiser_breath_beam_step_handlers.c","includes":["src","include","src/overlays/bmagic/magic131/03"],"key":"src/overlays/bmagic/magic131/03/bmagic_kaiser_breath_beam_step_handlers.c"},
         {"file":"src/overlays/bmagic/magic131/03/kaiser_breath.c","includes":["src","include","src/overlays/bmagic/magic131/03"],"key":"src/overlays/bmagic/magic131/03/kaiser_breath.c"},
-        {"file":"src/overlays/bmagic/magic131/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic131/03"],"key":"src/overlays/bmagic/magic131/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic131/03/overlay_data_2.c","includes":["src","include","src/overlays/bmagic/magic131/03"],"key":"src/overlays/bmagic/magic131/03/overlay_data_2.c"},
         {"file":"src/overlays/bmagic/magic131/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic131/03"],"key":"src/overlays/bmagic/magic131/03/overlay_header.c"}
       ]
     },
@@ -8555,16 +8351,10 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149511828,"c","wall_of_fire"],
-        [2149511828,2149516396,"c","bmagic_fire_shadow"],
-        [2149516396,2149516496,"c","bmagic_alloc_effect"],
-        [2149516496,2149516500,".data","overlay_data"],
-        [2149516500,2149522316,".data","bmagic_fire_shadow"]
+        [2149510148,2149516496,"c","wall_of_fire"],
+        [2149516496,2149522316,".data","wall_of_fire"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic144/03/bmagic_alloc_effect.c","includes":["src","include","src/overlays/bmagic/magic144/03"],"key":"src/overlays/bmagic/magic144/03/bmagic_alloc_effect.c"},
-        {"file":"src/overlays/bmagic/magic144/03/bmagic_fire_shadow.c","includes":["src","include","src/overlays/bmagic/magic144/03"],"key":"src/overlays/bmagic/magic144/03/bmagic_fire_shadow.c"},
-        {"file":"src/overlays/bmagic/magic144/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic144/03"],"key":"src/overlays/bmagic/magic144/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic144/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic144/03"],"key":"src/overlays/bmagic/magic144/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic144/03/wall_of_fire.c","includes":["src","include","src/overlays/bmagic/magic144/03"],"key":"src/overlays/bmagic/magic144/03/wall_of_fire.c"}
       ]
@@ -8599,17 +8389,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510160,".data","overlay_header"],
-        [2149510160,2149511448,"c","noting"],
-        [2149511448,2149512212,"c","effect_draw_textured_quad"],
-        [2149512212,2149512216,".data","overlay_data"],
-        [2149512216,2149512228,".data","noting"],
-        [2149512228,2149512264,".data","overlay_data_2"]
+        [2149510160,2149512212,"c","noting"],
+        [2149512212,2149512264,".data","noting"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic145/03/effect_draw_textured_quad.c","includes":["src","include","src/overlays/bmagic/magic145/03"],"key":"src/overlays/bmagic/magic145/03/effect_draw_textured_quad.c"},
         {"file":"src/overlays/bmagic/magic145/03/noting.c","includes":["src","include","src/overlays/bmagic/magic145/03"],"key":"src/overlays/bmagic/magic145/03/noting.c"},
-        {"file":"src/overlays/bmagic/magic145/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic145/03"],"key":"src/overlays/bmagic/magic145/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic145/03/overlay_data_2.c","includes":["src","include","src/overlays/bmagic/magic145/03"],"key":"src/overlays/bmagic/magic145/03/overlay_data_2.c"},
         {"file":"src/overlays/bmagic/magic145/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic145/03"],"key":"src/overlays/bmagic/magic145/03/overlay_header.c"}
       ]
     },
@@ -8654,20 +8438,14 @@
       "module_id":424,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510160,".data","overlay_header_data"],
-        [2149510160,2149512708,"c","noting"],
-        [2149512708,2149513472,"c","effect_draw_textured_quad"],
-        [2149513472,2149513652,"c","bmagic_alloc_effect"],
+        [2149510144,2149510160,".data","overlay_header"],
+        [2149510160,2149513652,"c","noting"],
         [2149513652,2149521396,".data","overlay_data"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic146/03/bmagic_alloc_effect.c","includes":["src","include","src/overlays/bmagic/magic146/03"],"key":"src/overlays/bmagic/magic146/03/bmagic_alloc_effect.c"},
-        {"file":"src/overlays/bmagic/magic146/03/effect_draw_textured_quad.c","includes":["src","include","src/overlays/bmagic/magic146/03"],"key":"src/overlays/bmagic/magic146/03/effect_draw_textured_quad.c"},
         {"file":"src/overlays/bmagic/magic146/03/noting.c","includes":["src","include","src/overlays/bmagic/magic146/03"],"key":"src/overlays/bmagic/magic146/03/noting.c"},
         {"file":"src/overlays/bmagic/magic146/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic146/03"],"key":"src/overlays/bmagic/magic146/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic146/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic146/03"],"key":"src/overlays/bmagic/magic146/03/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic146/03/overlay_header_data.c","includes":["src","include","src/overlays/bmagic/magic146/03"],"key":"src/overlays/bmagic/magic146/03/overlay_header_data.c"}
+        {"file":"src/overlays/bmagic/magic146/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic146/03"],"key":"src/overlays/bmagic/magic146/03/overlay_header.c"}
       ]
     },
     {
@@ -8798,15 +8576,11 @@
       "subsegments":[
         [2149510144,2149510160,".data","overlay_header"],
         [2149510160,2149510224,".rodata","accession"],
-        [2149510224,2149520392,"c","accession"],
-        [2149520392,2149524644,"c","bmagic_accession"],
-        [2149524644,2149524720,".data","bmagic_accession"],
-        [2149524720,2149524760,".data","bmagic_accession_ray_step_handlers"]
+        [2149510224,2149524644,"c","accession"],
+        [2149524644,2149524760,".data","accession"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic151/03/accession.c","includes":["src","include","src/overlays/bmagic/magic151/03"],"key":"src/overlays/bmagic/magic151/03/accession.c"},
-        {"file":"src/overlays/bmagic/magic151/03/bmagic_accession.c","includes":["src","include","src/overlays/bmagic/magic151/03"],"key":"src/overlays/bmagic/magic151/03/bmagic_accession.c"},
-        {"file":"src/overlays/bmagic/magic151/03/bmagic_accession_ray_step_handlers.c","includes":["src","include","src/overlays/bmagic/magic151/03"],"key":"src/overlays/bmagic/magic151/03/bmagic_accession_ray_step_handlers.c"},
         {"file":"src/overlays/bmagic/magic151/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic151/03"],"key":"src/overlays/bmagic/magic151/03/overlay_header.c"}
       ]
     },
@@ -8887,17 +8661,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149512968,"c","charm"],
-        [2149512968,2149513068,"c","bmagic_alloc_effect"],
-        [2149513068,2149513096,".data","overlay_data"],
-        [2149513096,2149513108,".data","charm"],
-        [2149513108,2149520788,".data","overlay_data_2"]
+        [2149510148,2149513068,"c","charm"],
+        [2149513068,2149520788,".data","charm"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic158/03/bmagic_alloc_effect.c","includes":["src","include","src/overlays/bmagic/magic158/03"],"key":"src/overlays/bmagic/magic158/03/bmagic_alloc_effect.c"},
         {"file":"src/overlays/bmagic/magic158/03/charm.c","includes":["src","include","src/overlays/bmagic/magic158/03"],"key":"src/overlays/bmagic/magic158/03/charm.c"},
-        {"file":"src/overlays/bmagic/magic158/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic158/03"],"key":"src/overlays/bmagic/magic158/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic158/03/overlay_data_2.c","includes":["src","include","src/overlays/bmagic/magic158/03"],"key":"src/overlays/bmagic/magic158/03/overlay_data_2.c"},
         {"file":"src/overlays/bmagic/magic158/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic158/03"],"key":"src/overlays/bmagic/magic158/03/overlay_header.c"}
       ]
     },
@@ -9022,21 +8790,13 @@
       "module_id":431,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510184,".data","overlay_header_data"],
-        [2149510184,2149511240,"c","transfer"],
-        [2149511240,2149511896,"c","effect_sparkle_fade"],
-        [2149511896,2149515260,"c","effect_sparkle"],
-        [2149515260,2149515448,"c","bmagic_alloc_effect"],
+        [2149510144,2149510184,".data","overlay_header"],
+        [2149510184,2149515448,"c","transfer"],
         [2149515448,2149521332,".data","overlay_data"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic162/03/bmagic_alloc_effect.c","includes":["src","include","src/overlays/bmagic/magic162/03"],"key":"src/overlays/bmagic/magic162/03/bmagic_alloc_effect.c"},
-        {"file":"src/overlays/bmagic/magic162/03/effect_sparkle.c","includes":["src","include","src/overlays/bmagic/magic162/03"],"key":"src/overlays/bmagic/magic162/03/effect_sparkle.c"},
-        {"file":"src/overlays/bmagic/magic162/03/effect_sparkle_fade.c","includes":["src","include","src/overlays/bmagic/magic162/03"],"key":"src/overlays/bmagic/magic162/03/effect_sparkle_fade.c"},
         {"file":"src/overlays/bmagic/magic162/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic162/03"],"key":"src/overlays/bmagic/magic162/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic162/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic162/03"],"key":"src/overlays/bmagic/magic162/03/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic162/03/overlay_header_data.c","includes":["src","include","src/overlays/bmagic/magic162/03"],"key":"src/overlays/bmagic/magic162/03/overlay_header_data.c"},
         {"file":"src/overlays/bmagic/magic162/03/transfer.c","includes":["src","include","src/overlays/bmagic/magic162/03"],"key":"src/overlays/bmagic/magic162/03/transfer.c"}
       ]
     },
@@ -9070,17 +8830,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149512860,"c","monopolize"],
-        [2149512860,2149512960,"c","bmagic_alloc_effect"],
-        [2149512960,2149512988,".data","overlay_data"],
-        [2149512988,2149512996,".data","monopolize"],
-        [2149512996,2149520676,".data","overlay_data_2"]
+        [2149510148,2149512960,"c","monopolize"],
+        [2149512960,2149520676,".data","monopolize"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic166/03/bmagic_alloc_effect.c","includes":["src","include","src/overlays/bmagic/magic166/03"],"key":"src/overlays/bmagic/magic166/03/bmagic_alloc_effect.c"},
         {"file":"src/overlays/bmagic/magic166/03/monopolize.c","includes":["src","include","src/overlays/bmagic/magic166/03"],"key":"src/overlays/bmagic/magic166/03/monopolize.c"},
-        {"file":"src/overlays/bmagic/magic166/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic166/03"],"key":"src/overlays/bmagic/magic166/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic166/03/overlay_data_2.c","includes":["src","include","src/overlays/bmagic/magic166/03"],"key":"src/overlays/bmagic/magic166/03/overlay_data_2.c"},
         {"file":"src/overlays/bmagic/magic166/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic166/03"],"key":"src/overlays/bmagic/magic166/03/overlay_header.c"}
       ]
     },
@@ -9127,13 +8881,10 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510172,".data","overlay_header"],
-        [2149510172,2149510968,"c","last_resort"],
-        [2149510968,2149517488,"c","effect_brighten_palette"],
-        [2149517488,2149517496,".data","effect_brighten_palette"],
-        [2149517496,2149517524,".data","effect_brighten_palette"]
+        [2149510172,2149517488,"c","last_resort"],
+        [2149517488,2149517524,".data","last_resort"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic167/03/effect_brighten_palette.c","includes":["src","include","src/overlays/bmagic/magic167/03"],"key":"src/overlays/bmagic/magic167/03/effect_brighten_palette.c"},
         {"file":"src/overlays/bmagic/magic167/03/last_resort.c","includes":["src","include","src/overlays/bmagic/magic167/03"],"key":"src/overlays/bmagic/magic167/03/last_resort.c"},
         {"file":"src/overlays/bmagic/magic167/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic167/03"],"key":"src/overlays/bmagic/magic167/03/overlay_header.c"}
       ]
@@ -9180,22 +8931,14 @@
       "module_id":434,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510184,".data","overlay_header_data"],
-        [2149510184,2149511240,"c","cure"],
-        [2149511240,2149511896,"c","effect_sparkle_fade"],
-        [2149511896,2149515260,"c","effect_sparkle"],
-        [2149515260,2149515448,"c","bmagic_alloc_effect"],
+        [2149510144,2149510184,".data","overlay_header"],
+        [2149510184,2149515448,"c","cure"],
         [2149515448,2149521332,".data","overlay_data"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic168/03/bmagic_alloc_effect.c","includes":["src","include","src/overlays/bmagic/magic168/03"],"key":"src/overlays/bmagic/magic168/03/bmagic_alloc_effect.c"},
         {"file":"src/overlays/bmagic/magic168/03/cure.c","includes":["src","include","src/overlays/bmagic/magic168/03"],"key":"src/overlays/bmagic/magic168/03/cure.c"},
-        {"file":"src/overlays/bmagic/magic168/03/effect_sparkle.c","includes":["src","include","src/overlays/bmagic/magic168/03"],"key":"src/overlays/bmagic/magic168/03/effect_sparkle.c"},
-        {"file":"src/overlays/bmagic/magic168/03/effect_sparkle_fade.c","includes":["src","include","src/overlays/bmagic/magic168/03"],"key":"src/overlays/bmagic/magic168/03/effect_sparkle_fade.c"},
         {"file":"src/overlays/bmagic/magic168/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic168/03"],"key":"src/overlays/bmagic/magic168/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic168/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic168/03"],"key":"src/overlays/bmagic/magic168/03/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic168/03/overlay_header_data.c","includes":["src","include","src/overlays/bmagic/magic168/03"],"key":"src/overlays/bmagic/magic168/03/overlay_header_data.c"}
+        {"file":"src/overlays/bmagic/magic168/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic168/03"],"key":"src/overlays/bmagic/magic168/03/overlay_header.c"}
       ]
     },
     {
@@ -9243,18 +8986,14 @@
       "module_id":435,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510200,".data","overlay_header_data"],
-        [2149510200,2149516136,"c","benediction"],
-        [2149516136,2149516316,"c","bmagic_alloc_effect"],
+        [2149510144,2149510200,".data","overlay_header"],
+        [2149510200,2149516316,"c","benediction"],
         [2149516316,2149525924,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic169/03/benediction.c","includes":["src","include","src/overlays/bmagic/magic169/03"],"key":"src/overlays/bmagic/magic169/03/benediction.c"},
-        {"file":"src/overlays/bmagic/magic169/03/bmagic_alloc_effect.c","includes":["src","include","src/overlays/bmagic/magic169/03"],"key":"src/overlays/bmagic/magic169/03/bmagic_alloc_effect.c"},
         {"file":"src/overlays/bmagic/magic169/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic169/03"],"key":"src/overlays/bmagic/magic169/03/overlay_data.c"},
-        {"file":"src/overlays/bmagic/magic169/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic169/03"],"key":"src/overlays/bmagic/magic169/03/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic169/03/overlay_header_data.c","includes":["src","include","src/overlays/bmagic/magic169/03"],"key":"src/overlays/bmagic/magic169/03/overlay_header_data.c"}
+        {"file":"src/overlays/bmagic/magic169/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic169/03"],"key":"src/overlays/bmagic/magic169/03/overlay_header.c"}
       ]
     },
     {
@@ -9350,12 +9089,10 @@
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
         [2149510148,2149517700,"c","intimidate"],
-        [2149517700,2149517712,".data","overlay_data"],
-        [2149517712,2149518000,".data","intimidate"]
+        [2149517700,2149518000,".data","intimidate"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic173/03/intimidate.c","includes":["src","include","src/overlays/bmagic/magic173/03"],"key":"src/overlays/bmagic/magic173/03/intimidate.c"},
-        {"file":"src/overlays/bmagic/magic173/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic173/03"],"key":"src/overlays/bmagic/magic173/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic173/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic173/03"],"key":"src/overlays/bmagic/magic173/03/overlay_header.c"}
       ]
     },
@@ -9471,13 +9208,10 @@
       "subsegments":[
         [2149510144,2149510148,".data","overlay_header"],
         [2149510148,2149513072,"c","aura_breath"],
-        [2149513072,2149513076,".data","aura_breath"],
-        [2149513076,2149513088,".data","aura_breath"],
-        [2149513088,2149513112,".data","overlay_data"]
+        [2149513072,2149513112,".data","aura_breath"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic218/03/aura_breath.c","includes":["src","include","src/overlays/bmagic/magic218/03"],"key":"src/overlays/bmagic/magic218/03/aura_breath.c"},
-        {"file":"src/overlays/bmagic/magic218/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic218/03"],"key":"src/overlays/bmagic/magic218/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic218/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic218/03"],"key":"src/overlays/bmagic/magic218/03/overlay_header.c"}
       ]
     },
@@ -9519,12 +9253,10 @@
         [2149510144,2149510148,".data","overlay_header"],
         [2149510148,2149510164,".rodata","magma_breath"],
         [2149510164,2149513704,"c","magma_breath"],
-        [2149513704,2149513748,".data","magma_breath"],
-        [2149513748,2149517588,".data","overlay_data"]
+        [2149513704,2149517588,".data","magma_breath"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic219/03/magma_breath.c","includes":["src","include","src/overlays/bmagic/magic219/03"],"key":"src/overlays/bmagic/magic219/03/magma_breath.c"},
-        {"file":"src/overlays/bmagic/magic219/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic219/03"],"key":"src/overlays/bmagic/magic219/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic219/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic219/03"],"key":"src/overlays/bmagic/magic219/03/overlay_header.c"}
       ]
     },
@@ -9640,15 +9372,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510160,".data","overlay_header"],
-        [2149510160,2149514868,"c","combustion"],
-        [2149514868,2149518676,"c","bmagic_combustion"],
-        [2149518676,2149518692,".data","overlay_data"],
-        [2149518692,2149518764,".data","combustion"]
+        [2149510160,2149518676,"c","combustion"],
+        [2149518676,2149518764,".data","combustion"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic222/03/bmagic_combustion.c","includes":["src","include","src/overlays/bmagic/magic222/03"],"key":"src/overlays/bmagic/magic222/03/bmagic_combustion.c"},
         {"file":"src/overlays/bmagic/magic222/03/combustion.c","includes":["src","include","src/overlays/bmagic/magic222/03"],"key":"src/overlays/bmagic/magic222/03/combustion.c"},
-        {"file":"src/overlays/bmagic/magic222/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic222/03"],"key":"src/overlays/bmagic/magic222/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic222/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic222/03"],"key":"src/overlays/bmagic/magic222/03/overlay_header.c"}
       ]
     },
@@ -9695,11 +9423,9 @@
       "subsegments":[
         [2149510144,2149510160,".data","overlay_header"],
         [2149510160,2149514284,"c","tempest"],
-        [2149514284,2149514304,".data","tempest"],
-        [2149514304,2149522016,".data","bmagic_tempest_gust_step_handlers"]
+        [2149514284,2149522016,".data","tempest"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic223/03/bmagic_tempest_gust_step_handlers.c","includes":["src","include","src/overlays/bmagic/magic223/03"],"key":"src/overlays/bmagic/magic223/03/bmagic_tempest_gust_step_handlers.c"},
         {"file":"src/overlays/bmagic/magic223/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic223/03"],"key":"src/overlays/bmagic/magic223/03/overlay_header.c"},
         {"file":"src/overlays/bmagic/magic223/03/tempest.c","includes":["src","include","src/overlays/bmagic/magic223/03"],"key":"src/overlays/bmagic/magic223/03/tempest.c"}
       ]
@@ -9750,15 +9476,13 @@
       "module_id":445,
       "ptr_aliases":[],
       "subsegments":[
-        [2149510144,2149510148,".data","overlay_header"],
-        [2149510148,2149510164,".data","overlay_header_data"],
+        [2149510144,2149510164,".data","overlay_header"],
         [2149510164,2149516168,"c","temptation"],
         [2149516168,2149520060,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/bmagic/magic225/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic225/03"],"key":"src/overlays/bmagic/magic225/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic225/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic225/03"],"key":"src/overlays/bmagic/magic225/03/overlay_header.c"},
-        {"file":"src/overlays/bmagic/magic225/03/overlay_header_data.c","includes":["src","include","src/overlays/bmagic/magic225/03"],"key":"src/overlays/bmagic/magic225/03/overlay_header_data.c"},
         {"file":"src/overlays/bmagic/magic225/03/temptation.c","includes":["src","include","src/overlays/bmagic/magic225/03"],"key":"src/overlays/bmagic/magic225/03/temptation.c"}
       ]
     },
@@ -9817,15 +9541,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510160,".data","overlay_header"],
-        [2149510160,2149513236,"c","meteor_strike"],
-        [2149513236,2149518400,"c","bmagic_meteor"],
-        [2149518400,2149518480,".data","bmagic_meteor"],
-        [2149518480,2149524240,".data","overlay_data"]
+        [2149510160,2149518400,"c","meteor_strike"],
+        [2149518400,2149524240,".data","meteor_strike"]
       ],
       "units":[
-        {"file":"src/overlays/bmagic/magic226/03/bmagic_meteor.c","includes":["src","include","src/overlays/bmagic/magic226/03"],"key":"src/overlays/bmagic/magic226/03/bmagic_meteor.c"},
         {"file":"src/overlays/bmagic/magic226/03/meteor_strike.c","includes":["src","include","src/overlays/bmagic/magic226/03"],"key":"src/overlays/bmagic/magic226/03/meteor_strike.c"},
-        {"file":"src/overlays/bmagic/magic226/03/overlay_data.c","includes":["src","include","src/overlays/bmagic/magic226/03"],"key":"src/overlays/bmagic/magic226/03/overlay_data.c"},
         {"file":"src/overlays/bmagic/magic226/03/overlay_header.c","includes":["src","include","src/overlays/bmagic/magic226/03"],"key":"src/overlays/bmagic/magic226/03/overlay_header.c"}
       ]
     },
@@ -10014,19 +9734,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2148276224,2148276228,".data","overlay_header"],
-        [2148276228,2148276260,".rodata","battle_hooks"],
-        [2148276260,2148276292,".rodata","battle_hooks2"],
-        [2148276292,2148276320,".rodata","battle_hooks3"],
-        [2148276320,2148278192,"c","battle_hooks"],
-        [2148278192,2148279116,"c","battle_hooks2"],
-        [2148279116,2148280096,"c","battle_hooks3"],
-        [2148280096,2148280108,".data","battle_hooks3"],
-        [2148280108,2148280224,".data","battle_hooks"]
+        [2148276228,2148276320,".rodata","battle_hooks"],
+        [2148276320,2148280096,"c","battle_hooks"],
+        [2148280096,2148280224,".data","battle_hooks"]
       ],
       "units":[
         {"file":"src/overlays/boss/boss004/13/battle_hooks.c","includes":["src","include","src/overlays/boss/boss004/13"],"key":"src/overlays/boss/boss004/13/battle_hooks.c"},
-        {"file":"src/overlays/boss/boss004/13/battle_hooks2.c","includes":["src","include","src/overlays/boss/boss004/13"],"key":"src/overlays/boss/boss004/13/battle_hooks2.c"},
-        {"file":"src/overlays/boss/boss004/13/battle_hooks3.c","includes":["src","include","src/overlays/boss/boss004/13"],"key":"src/overlays/boss/boss004/13/battle_hooks3.c"},
         {"file":"src/overlays/boss/boss004/13/overlay_header.c","includes":["src","include","src/overlays/boss/boss004/13"],"key":"src/overlays/boss/boss004/13/overlay_header.c"}
       ]
     },
@@ -11953,26 +11666,12 @@
         [2149387648,2149387676,".data","save_slot_level_format"],
         [2149387676,2149388868,"c","bate_screen"],
         [2149388868,2149418720,"c","equip_windows"],
-        [2149418720,2149418784,".data","menu_bate_step_handlers"],
-        [2149418784,2149418852,".data","overlay_data_1"],
-        [2149418852,2149418864,".data","menu_bate_step3_step_handlers"],
-        [2149418864,2149419956,".data","overlay_data_2"],
-        [2149419956,2149420228,".data","menu_command_labels"],
-        [2149420228,2149420580,".data","overlay_data_3"],
-        [2149420580,2149420824,".data","menu_inventory_titles"],
-        [2149420824,2149421128,".data","overlay_data_4"]
+        [2149418720,2149421128,".data","menu_bate_step_handlers"]
       ],
       "units":[
         {"file":"src/overlays/menu/bate/00/bate_screen.c","includes":["src","include","src/overlays/menu/bate/00"],"key":"src/overlays/menu/bate/00/bate_screen.c"},
         {"file":"src/overlays/menu/bate/00/equip_windows.c","includes":["src","include","src/overlays/menu/bate/00"],"key":"src/overlays/menu/bate/00/equip_windows.c"},
-        {"file":"src/overlays/menu/bate/00/menu_bate_step3_step_handlers.c","includes":["src","include","src/overlays/menu/bate/00"],"key":"src/overlays/menu/bate/00/menu_bate_step3_step_handlers.c"},
         {"file":"src/overlays/menu/bate/00/menu_bate_step_handlers.c","includes":["src","include","src/overlays/menu/bate/00"],"key":"src/overlays/menu/bate/00/menu_bate_step_handlers.c"},
-        {"file":"src/overlays/menu/bate/00/menu_command_labels.c","includes":["src","include","src/overlays/menu/bate/00"],"key":"src/overlays/menu/bate/00/menu_command_labels.c"},
-        {"file":"src/overlays/menu/bate/00/menu_inventory_titles.c","includes":["src","include","src/overlays/menu/bate/00"],"key":"src/overlays/menu/bate/00/menu_inventory_titles.c"},
-        {"file":"src/overlays/menu/bate/00/overlay_data_1.c","includes":["src","include","src/overlays/menu/bate/00"],"key":"src/overlays/menu/bate/00/overlay_data_1.c"},
-        {"file":"src/overlays/menu/bate/00/overlay_data_2.c","includes":["src","include","src/overlays/menu/bate/00"],"key":"src/overlays/menu/bate/00/overlay_data_2.c"},
-        {"file":"src/overlays/menu/bate/00/overlay_data_3.c","includes":["src","include","src/overlays/menu/bate/00"],"key":"src/overlays/menu/bate/00/overlay_data_3.c"},
-        {"file":"src/overlays/menu/bate/00/overlay_data_4.c","includes":["src","include","src/overlays/menu/bate/00"],"key":"src/overlays/menu/bate/00/overlay_data_4.c"},
         {"file":"src/overlays/menu/bate/00/overlay_header.c","includes":["src","include","src/overlays/menu/bate/00"],"key":"src/overlays/menu/bate/00/overlay_header.c"},
         {"file":"src/overlays/menu/bate/00/save_slot_level_format.c","includes":["src","include","src/overlays/menu/bate/00"],"key":"src/overlays/menu/bate/00/save_slot_level_format.c"}
       ]
@@ -12110,19 +11809,16 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510156,".rodata","overlay_header"],
-        [2149510156,2149510212,".rodata","fairy_jobs"],
-        [2149510212,2149510308,".rodata","fairy_village_rewards"],
+        [2149510156,2149510308,".rodata","fairy_jobs"],
         [2149510308,2149516004,"c","fairy_village"],
         [2149516004,2149518324,"c","fairy_jobs"],
         [2149518324,2149524732,"c","fairy_events"],
-        [2149524732,2149525840,".data","fairy_village_tables"]
+        [2149524732,2149525840,".data","fairy_events"]
       ],
       "units":[
         {"file":"src/overlays/commu/commu00/00/fairy_events.c","includes":["src","include","src/overlays/commu/commu00/00"],"key":"src/overlays/commu/commu00/00/fairy_events.c"},
         {"file":"src/overlays/commu/commu00/00/fairy_jobs.c","includes":["src","include","src/overlays/commu/commu00/00"],"key":"src/overlays/commu/commu00/00/fairy_jobs.c"},
         {"file":"src/overlays/commu/commu00/00/fairy_village.c","includes":["src","include","src/overlays/commu/commu00/00"],"key":"src/overlays/commu/commu00/00/fairy_village.c"},
-        {"file":"src/overlays/commu/commu00/00/fairy_village_rewards.c","includes":["src","include","src/overlays/commu/commu00/00"],"key":"src/overlays/commu/commu00/00/fairy_village_rewards.c"},
-        {"file":"src/overlays/commu/commu00/00/fairy_village_tables.c","includes":["src","include","src/overlays/commu/commu00/00"],"key":"src/overlays/commu/commu00/00/fairy_village_tables.c"},
         {"file":"src/overlays/commu/commu00/00/overlay_header.c","includes":["src","include","src/overlays/commu/commu00/00"],"key":"src/overlays/commu/commu00/00/overlay_header.c"}
       ]
     },
@@ -12222,18 +11918,12 @@
       "module_id":25,
       "ptr_aliases":[],
       "subsegments":[
-        [2149387264,2149387268,".data","overlay_header"],
-        [2149387268,2149387308,".data","overlay_data_1"],
+        [2149387264,2149387308,".data","overlay_header"],
         [2149387308,2149403576,"c","fairy_scene"],
-        [2149403576,2149403596,".data","overlay_data_2"],
-        [2149403596,2149403652,".data","fairy_scene"],
-        [2149403652,2149404212,".data","overlay_data_3"]
+        [2149403576,2149404212,".data","fairy_scene"]
       ],
       "units":[
         {"file":"src/overlays/commu/commu01/07/fairy_scene.c","includes":["src","include","src/overlays/commu/commu01/07"],"key":"src/overlays/commu/commu01/07/fairy_scene.c"},
-        {"file":"src/overlays/commu/commu01/07/overlay_data_1.c","includes":["src","include","src/overlays/commu/commu01/07"],"key":"src/overlays/commu/commu01/07/overlay_data_1.c"},
-        {"file":"src/overlays/commu/commu01/07/overlay_data_2.c","includes":["src","include","src/overlays/commu/commu01/07"],"key":"src/overlays/commu/commu01/07/overlay_data_2.c"},
-        {"file":"src/overlays/commu/commu01/07/overlay_data_3.c","includes":["src","include","src/overlays/commu/commu01/07"],"key":"src/overlays/commu/commu01/07/overlay_data_3.c"},
         {"file":"src/overlays/commu/commu01/07/overlay_header.c","includes":["src","include","src/overlays/commu/commu01/07"],"key":"src/overlays/commu/commu01/07/overlay_header.c"}
       ]
     },
@@ -12465,20 +12155,14 @@
       "module_id":26,
       "ptr_aliases":[],
       "subsegments":[
-        [2149387264,2149387268,".data","overlay_header"],
-        [2149387268,2149387344,".data","overlay_data_1"],
-        [2149387344,2149388168,"c","casino_high_low"],
-        [2149388168,2149389164,"c","bet_row"],
-        [2149389164,2149420940,"c","fairy_casino"],
+        [2149387264,2149387344,".data","overlay_header"],
+        [2149387344,2149420940,"c","fairy_casino"],
         [2149420940,2149427880,"c","menu_windows"],
         [2149427880,2149429472,".data","overlay_data_2"]
       ],
       "units":[
-        {"file":"src/overlays/commu/commu02/08/bet_row.c","includes":["src","include","src/overlays/commu/commu02/08"],"key":"src/overlays/commu/commu02/08/bet_row.c"},
-        {"file":"src/overlays/commu/commu02/08/casino_high_low.c","includes":["src","include","src/overlays/commu/commu02/08"],"key":"src/overlays/commu/commu02/08/casino_high_low.c"},
         {"file":"src/overlays/commu/commu02/08/fairy_casino.c","includes":["src","include","src/overlays/commu/commu02/08"],"key":"src/overlays/commu/commu02/08/fairy_casino.c"},
         {"file":"src/overlays/commu/commu02/08/menu_windows.c","includes":["src","include","src/overlays/commu/commu02/08"],"key":"src/overlays/commu/commu02/08/menu_windows.c"},
-        {"file":"src/overlays/commu/commu02/08/overlay_data_1.c","includes":["src","include","src/overlays/commu/commu02/08"],"key":"src/overlays/commu/commu02/08/overlay_data_1.c"},
         {"file":"src/overlays/commu/commu02/08/overlay_data_2.c","includes":["src","include","src/overlays/commu/commu02/08"],"key":"src/overlays/commu/commu02/08/overlay_data_2.c"},
         {"file":"src/overlays/commu/commu02/08/overlay_header.c","includes":["src","include","src/overlays/commu/commu02/08"],"key":"src/overlays/commu/commu02/08/overlay_header.c"}
       ]
@@ -12614,14 +12298,11 @@
       "module_id":29,
       "ptr_aliases":[],
       "subsegments":[
-        [2149387264,2149387268,".data","overlay_header"],
-        [2149387268,2149387280,".data","fairy_scene"],
-        [2149387280,2149388956,"c","fairy_scene"],
-        [2149388956,2149390672,"c","fairy_group_lists"],
-        [2149390672,2149390840,".data","fairy_group_lists"]
+        [2149387264,2149387280,".data","overlay_header"],
+        [2149387280,2149390672,"c","fairy_scene"],
+        [2149390672,2149390840,".data","fairy_scene"]
       ],
       "units":[
-        {"file":"src/overlays/commu/commu05/07/fairy_group_lists.c","includes":["src","include","src/overlays/commu/commu05/07"],"key":"src/overlays/commu/commu05/07/fairy_group_lists.c"},
         {"file":"src/overlays/commu/commu05/07/fairy_scene.c","includes":["src","include","src/overlays/commu/commu05/07"],"key":"src/overlays/commu/commu05/07/fairy_scene.c"},
         {"file":"src/overlays/commu/commu05/07/overlay_header.c","includes":["src","include","src/overlays/commu/commu05/07"],"key":"src/overlays/commu/commu05/07/overlay_header.c"}
       ]
@@ -16108,30 +15789,16 @@
       "module_id":21,
       "ptr_aliases":[],
       "subsegments":[
-        [2149387264,2149387268,".data","overlay_header"],
-        [2149387268,2149387532,".data","menu_stat_format"],
+        [2149387264,2149387532,".data","overlay_header"],
         [2149387532,2149387620,".rodata","menu_windows"],
         [2149387620,2149387648,".data","save_slot_level_format"],
         [2149387648,2149395164,"c","shisu_screen"],
         [2149395164,2149398380,"c","shisu_toppings"],
         [2149398380,2149422728,"c","menu_windows"],
-        [2149422728,2149422812,".data","overlay_data_1"],
-        [2149422812,2149422976,".data","shisu_step_handlers"],
-        [2149422976,2149424092,".data","overlay_data_2"],
-        [2149424092,2149424360,".data","menu_command_labels"],
-        [2149424360,2149424712,".data","overlay_data_3"],
-        [2149424712,2149424888,".data","menu_inventory_titles"],
-        [2149424888,2149425460,".data","overlay_data_4"]
+        [2149422728,2149425460,".data","shisu_step_handlers"]
       ],
       "units":[
-        {"file":"src/overlays/menu/shisu/00/menu_command_labels.c","includes":["src","include","src/overlays/menu/shisu/00"],"key":"src/overlays/menu/shisu/00/menu_command_labels.c"},
-        {"file":"src/overlays/menu/shisu/00/menu_inventory_titles.c","includes":["src","include","src/overlays/menu/shisu/00"],"key":"src/overlays/menu/shisu/00/menu_inventory_titles.c"},
-        {"file":"src/overlays/menu/shisu/00/menu_stat_format.c","includes":["src","include","src/overlays/menu/shisu/00"],"key":"src/overlays/menu/shisu/00/menu_stat_format.c"},
         {"file":"src/overlays/menu/shisu/00/menu_windows.c","includes":["src","include","src/overlays/menu/shisu/00"],"key":"src/overlays/menu/shisu/00/menu_windows.c"},
-        {"file":"src/overlays/menu/shisu/00/overlay_data_1.c","includes":["src","include","src/overlays/menu/shisu/00"],"key":"src/overlays/menu/shisu/00/overlay_data_1.c"},
-        {"file":"src/overlays/menu/shisu/00/overlay_data_2.c","includes":["src","include","src/overlays/menu/shisu/00"],"key":"src/overlays/menu/shisu/00/overlay_data_2.c"},
-        {"file":"src/overlays/menu/shisu/00/overlay_data_3.c","includes":["src","include","src/overlays/menu/shisu/00"],"key":"src/overlays/menu/shisu/00/overlay_data_3.c"},
-        {"file":"src/overlays/menu/shisu/00/overlay_data_4.c","includes":["src","include","src/overlays/menu/shisu/00"],"key":"src/overlays/menu/shisu/00/overlay_data_4.c"},
         {"file":"src/overlays/menu/shisu/00/overlay_header.c","includes":["src","include","src/overlays/menu/shisu/00"],"key":"src/overlays/menu/shisu/00/overlay_header.c"},
         {"file":"src/overlays/menu/shisu/00/save_slot_level_format.c","includes":["src","include","src/overlays/menu/shisu/00"],"key":"src/overlays/menu/shisu/00/save_slot_level_format.c"},
         {"file":"src/overlays/menu/shisu/00/shisu_screen.c","includes":["src","include","src/overlays/menu/shisu/00"],"key":"src/overlays/menu/shisu/00/shisu_screen.c"},
@@ -16642,22 +16309,12 @@
         [2149454124,2149457932,"c","menu_ability_stock"],
         [2149457932,2149459968,"c","shop_step9"],
         [2149459968,2149470532,"c","shop_panels"],
-        [2149470532,2149470676,".data","shop_data_2"],
-        [2149470676,2149470916,".data","shop_sell_only_sell_step_handlers"],
-        [2149470916,2149471108,".data","inn_step_handlers"],
-        [2149471108,2149472276,".data","menu_save_slots_data_2"],
-        [2149472276,2149472804,".data","menu_windows"],
-        [2149472804,2149473056,".data","menu_clut_strip_cells"],
-        [2149473056,2149473224,".data","shop_category_labels"],
-        [2149473224,2149473716,".data","menu_party_swap"],
-        [2149473716,2149474628,".data","shop_message_step_handlers"],
-        [2149474628,2149474924,".data","menu_equip_choice_ids"]
+        [2149470532,2149472276,".data","shop_panels"],
+        [2149472276,2149473224,".data","menu_windows"],
+        [2149473224,2149474924,".data","menu_party_swap"]
       ],
       "units":[
-        {"file":"src/overlays/menu/shop/00/inn_step_handlers.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/inn_step_handlers.c"},
         {"file":"src/overlays/menu/shop/00/menu_ability_stock.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_ability_stock.c"},
-        {"file":"src/overlays/menu/shop/00/menu_clut_strip_cells.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_clut_strip_cells.c"},
-        {"file":"src/overlays/menu/shop/00/menu_equip_choice_ids.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_equip_choice_ids.c"},
         {"file":"src/overlays/menu/shop/00/menu_equip_windows.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_equip_windows.c"},
         {"file":"src/overlays/menu/shop/00/menu_inn_rest.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_inn_rest.c"},
         {"file":"src/overlays/menu/shop/00/menu_inn_save.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_inn_save.c"},
@@ -16666,16 +16323,11 @@
         {"file":"src/overlays/menu/shop/00/menu_inventory_windows.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_inventory_windows.c"},
         {"file":"src/overlays/menu/shop/00/menu_party_swap.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_party_swap.c"},
         {"file":"src/overlays/menu/shop/00/menu_save_slots.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_save_slots.c"},
-        {"file":"src/overlays/menu/shop/00/menu_save_slots_data_2.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_save_slots_data_2.c"},
         {"file":"src/overlays/menu/shop/00/menu_skill_ink.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_skill_ink.c"},
         {"file":"src/overlays/menu/shop/00/menu_windows.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/menu_windows.c"},
         {"file":"src/overlays/menu/shop/00/save_slot_level_format.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/save_slot_level_format.c"},
         {"file":"src/overlays/menu/shop/00/shop.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/shop.c"},
-        {"file":"src/overlays/menu/shop/00/shop_category_labels.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/shop_category_labels.c"},
-        {"file":"src/overlays/menu/shop/00/shop_data_2.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/shop_data_2.c"},
-        {"file":"src/overlays/menu/shop/00/shop_message_step_handlers.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/shop_message_step_handlers.c"},
         {"file":"src/overlays/menu/shop/00/shop_panels.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/shop_panels.c"},
-        {"file":"src/overlays/menu/shop/00/shop_sell_only_sell_step_handlers.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/shop_sell_only_sell_step_handlers.c"},
         {"file":"src/overlays/menu/shop/00/shop_step9.c","includes":["src","include","src/overlays/menu/shop/00"],"key":"src/overlays/menu/shop/00/shop_step9.c"}
       ]
     },
@@ -17396,8 +17048,7 @@
         [2149387976,2149388000,".data","menu_load_game"],
         [2149388000,2149388032,".rodata","menu_load_game"],
         [2149388032,2149388076,".data","menu_name_entry_screen"],
-        [2149388076,2149395580,"c","menu_start"],
-        [2149395580,2149395828,"c","menu_start_party_cards"],
+        [2149388076,2149395828,"c","menu_start"],
         [2149395828,2149413440,"c","menu_start_items"],
         [2149413440,2149413552,"c","menu_start_cursor_reset"],
         [2149413552,2149422860,"c","menu_start_skills"],
@@ -17405,14 +17056,12 @@
         [2149431140,2149445352,"c","menu_windows"],
         [2149445352,2149448692,"c","menu_equip_windows"],
         [2149448692,2149455488,"c","menu_inventory_windows"],
-        [2149455488,2149459332,"c","menu_config"],
-        [2149459332,2149459560,"c","menu_new_game"],
+        [2149455488,2149459560,"c","menu_config"],
         [2149459560,2149463016,"c","menu_config_window"],
         [2149463016,2149465736,"c","menu_glyphs"],
         [2149465736,2149467760,"c","menu_camp"],
         [2149467760,2149469908,"c","menu_name_entry"],
-        [2149469908,2149474984,"c","menu_load_game"],
-        [2149474984,2149475208,"c","menu_camp_exit"],
+        [2149469908,2149475208,"c","menu_load_game"],
         [2149475208,2149478748,"c","menu_name_entry_screen"],
         [2149478748,2149480756,"c","menu_camp_screen"],
         [2149480756,2149482224,"c","menu_ability_use"],
@@ -17423,7 +17072,6 @@
       "units":[
         {"file":"src/overlays/menu/start/08/menu_ability_use.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_ability_use.c"},
         {"file":"src/overlays/menu/start/08/menu_camp.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_camp.c"},
-        {"file":"src/overlays/menu/start/08/menu_camp_exit.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_camp_exit.c"},
         {"file":"src/overlays/menu/start/08/menu_camp_screen.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_camp_screen.c"},
         {"file":"src/overlays/menu/start/08/menu_config.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_config.c"},
         {"file":"src/overlays/menu/start/08/menu_config_window.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_config_window.c"},
@@ -17435,13 +17083,11 @@
         {"file":"src/overlays/menu/start/08/menu_load_game.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_load_game.c"},
         {"file":"src/overlays/menu/start/08/menu_name_entry.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_name_entry.c"},
         {"file":"src/overlays/menu/start/08/menu_name_entry_screen.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_name_entry_screen.c"},
-        {"file":"src/overlays/menu/start/08/menu_new_game.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_new_game.c"},
         {"file":"src/overlays/menu/start/08/menu_start.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_start.c"},
         {"file":"src/overlays/menu/start/08/menu_start_cursor_reset.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_start_cursor_reset.c"},
         {"file":"src/overlays/menu/start/08/menu_start_items.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_start_items.c"},
         {"file":"src/overlays/menu/start/08/menu_start_panels.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_start_panels.c"},
         {"file":"src/overlays/menu/start/08/menu_start_party.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_start_party.c"},
-        {"file":"src/overlays/menu/start/08/menu_start_party_cards.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_start_party_cards.c"},
         {"file":"src/overlays/menu/start/08/menu_start_skills.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_start_skills.c"},
         {"file":"src/overlays/menu/start/08/menu_stat_format.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_stat_format.c"},
         {"file":"src/overlays/menu/start/08/menu_windows.c","includes":["src","include","src/overlays/menu/start/08"],"key":"src/overlays/menu/start/08/menu_windows.c"},
@@ -17477,10 +17123,9 @@
       "subsegments":[
         [2149510144,2149510192,".rodata","save_card"],
         [2149510192,2149514836,"c","save_card"],
-        [2149514836,2149515412,".data","overlay_data"]
+        [2149514836,2149515412,".data","save_card"]
       ],
       "units":[
-        {"file":"src/overlays/menu/start/09/overlay_data.c","includes":["src","include","src/overlays/menu/start/09"],"key":"src/overlays/menu/start/09/overlay_data.c"},
         {"file":"src/overlays/menu/start/09/save_card.c","includes":["src","include","src/overlays/menu/start/09"],"key":"src/overlays/menu/start/09/save_card.c"}
       ]
     },
@@ -34387,16 +34032,16 @@
         [2148487169,2148626432,"pad","slot_800f5000_area030_05_fill"],
         [2148626432,2148626433,"bin","slot_80117000"],
         [2148626433,2148833280,"pad","slot_80117000_fill"],
-        [2148833280,2148833688,".rodata","area_sprite_draw_data"],
+        [2148833280,2148833688,".rodata","engine/sys/boot/boot"],
         [2148833688,2148833708,".rodata","engine/area/map/area_sprite_draw"],
-        [2148833708,2148833792,".rodata","ui_window_line_data"],
+        [2148833708,2148833792,".rodata","engine/ui/text/ui_mode"],
         [2148833792,2148833884,".rodata","engine/ui/message/ui_message"],
-        [2148833884,2148834168,".rodata","ui_window_line_data_2"],
+        [2148833884,2148834168,".rodata","engine/ui/message/ui_message_dispatch_step"],
         [2148834168,2148834208,".rodata","engine/ui/text/ui_window_line"],
         [2148834208,2148834288,".rodata","engine/ui/message/ui_message_layout_choice_panel"],
-        [2148834288,2148834304,".rodata","Script_ReadValue_data"],
-        [2148834304,2148834364,".rodata","engine/actor/script/script_read_value"],
-        [2148834364,2148834448,".rodata","cd_emi_handlers"],
+        [2148834288,2148834364,".rodata","engine/actor/script/script_read_value"],
+        [2148834364,2148834424,".rodata","engine/emi/loader/emi"],
+        [2148834424,2148834448,".rodata","engine/ui/text/ui_icon_draw_cell"],
         [2148834448,2148834528,".rodata","engine/party/character/char_apply_master"],
         [2148834528,2148834788,".rodata","engine/party/character/char_apply_weapon"],
         [2148834788,2148834792,"data","D_80149DE4"],
@@ -34413,7 +34058,7 @@
         [2148835184,2148835204,".rodata","engine/party/item/item_description"],
         [2148835204,2148835208,"data","D_80149F84"],
         [2148835208,2148835228,".rodata","engine/party/item/item_can_equip"],
-        [2148835228,2148835264,".rodata","data_80149F9C"],
+        [2148835228,2148835264,".rodata","engine/sys/boot/sys_show_file_not_found"],
         [2148835264,2148835336,"data","D_80149FC0"],
         [2148835336,2148835400,".rodata","_SpuSetVoiceAttr"],
         [2148835400,2148835436,"o","toolchains/psyq/3.7/libsnd/ssopenpj"],
@@ -34434,7 +34079,7 @@
         [2148837712,2148837892,".rodata","sprintf"],
         [2148837892,2148837900,"asm","__main"],
         [2148837900,2148838072,"c","engine/sdk/stup2"],
-        [2148838072,2148838088,".rodata","data_8014AAB8"],
+        [2148838072,2148838088,".rodata","engine/sdk/stup2"],
         [2148838088,2148842068,"c","engine/sys/boot/boot"],
         [2148842068,2148844668,"c","engine/area/map/area_scene_draw"],
         [2148844668,2148844756,"c","engine/sys/math/math_swap_vectors"],
@@ -34901,11 +34546,7 @@
         [2149053372,2149053392,"asm","EnablePAD"],
         [2149053392,2149053412,"asm","DesablePAD"],
         [2149053412,2149053516,"asm","_patch_pad"],
-        [2149053516,2149053756,".rodata","actor_owner_run_data"],
-        [2149053756,2149063360,".rodata","actor_owner_run_data_2"],
-        [2149063360,2149065036,".rodata","actor_owner_run_data_3"],
-        [2149065036,2149065168,".rodata","actor_owner_run_data_4"],
-        [2149065168,2149065184,".rodata","engine/actor/task/actor_owner_run"],
+        [2149053516,2149065184,".rodata","engine/actor/task/actor_owner_run"],
         [2149065184,2149071536,".data","vab_program_offsets"],
         [2149071536,2149071628,"data","_spu_RXX"],
         [2149071628,2149072768,"o","toolchains/psyq/3.7/libspu/s_ini"],
@@ -35028,18 +34669,7 @@
         {"file":"src/engine/sdk/stup2.c","includes":["src","include","src/engine/sdk"],"key":"src/engine/sdk/stup2.c"},
         {"file":"src/engine/slus/LZ77_CopyBytes.c","includes":["src","include","src/engine/slus"],"key":"src/engine/slus/LZ77_CopyBytes.c"},
         {"file":"src/engine/slus/LZ77_RestoreRegisters.c","includes":["src","include","src/engine/slus"],"key":"src/engine/slus/LZ77_RestoreRegisters.c"},
-        {"file":"src/engine/slus/Script_ReadValue_data.c","includes":["src","include","src/engine/slus"],"key":"src/engine/slus/Script_ReadValue_data.c"},
         {"file":"src/engine/slus/SquareRoot0_ReturnZero.c","includes":["src","include","src/engine/slus"],"key":"src/engine/slus/SquareRoot0_ReturnZero.c"},
-        {"file":"src/engine/slus/actor_owner_run_data.c","includes":["src","include","src/engine/slus"],"key":"src/engine/slus/actor_owner_run_data.c"},
-        {"file":"src/engine/slus/actor_owner_run_data_2.c","includes":["src","include","src/engine/slus"],"key":"src/engine/slus/actor_owner_run_data_2.c"},
-        {"file":"src/engine/slus/actor_owner_run_data_3.c","includes":["src","include","src/engine/slus"],"key":"src/engine/slus/actor_owner_run_data_3.c"},
-        {"file":"src/engine/slus/actor_owner_run_data_4.c","includes":["src","include","src/engine/slus"],"key":"src/engine/slus/actor_owner_run_data_4.c"},
-        {"file":"src/engine/slus/area_sprite_draw_data.c","includes":["src","include","src/engine/slus"],"key":"src/engine/slus/area_sprite_draw_data.c"},
-        {"file":"src/engine/slus/cd_emi_handlers.c","includes":["src","include","src/engine/slus"],"key":"src/engine/slus/cd_emi_handlers.c"},
-        {"file":"src/engine/slus/data_80149F9C.c","includes":["src","include","src/engine/slus"],"key":"src/engine/slus/data_80149F9C.c"},
-        {"file":"src/engine/slus/data_8014AAB8.c","includes":["src","include","src/engine/slus"],"key":"src/engine/slus/data_8014AAB8.c"},
-        {"file":"src/engine/slus/ui_window_line_data.c","includes":["src","include","src/engine/slus"],"key":"src/engine/slus/ui_window_line_data.c"},
-        {"file":"src/engine/slus/ui_window_line_data_2.c","includes":["src","include","src/engine/slus"],"key":"src/engine/slus/ui_window_line_data_2.c"},
         {"file":"src/engine/slus/vab_program_offsets.c","includes":["src","include","src/engine/slus"],"key":"src/engine/slus/vab_program_offsets.c"},
         {"file":"src/engine/sound/sound.c","includes":["src","include","src/engine/sound"],"key":"src/engine/sound/sound.c"},
         {"file":"src/engine/sound/vab/snd_quit_spu.c","includes":["src","include","src/engine/sound/vab"],"key":"src/engine/sound/vab/snd_quit_spu.c"},

@@ -17,7 +17,6 @@ segments:
       - [0x4, .rodata, counter]
       - [0x18, c, counter]
       - [0xF70, .data, counter]
-      - [0xF74, .data, overlay_data]
   - name: tail
     type: code
     start: 0x103C

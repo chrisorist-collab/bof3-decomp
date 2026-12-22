@@ -1,4 +1,3 @@
-/* magic126: one source file; the bytes show no boundary inside this image. */
 #include "magic126_03.h"
 
 #define BMAGIC_SHADOW_BREATH_GLOW_STEP_COUNT   4
@@ -15,7 +14,6 @@ static PORT(const) Callback s_BMagicShadowBreathOrbStepHandlers[BMAGIC_SHADOW_BR
 static BMagicTint s_BMagicShadowBreathOrbTints[BMAGIC_SHADOW_BREATH_ORB_TINT_COUNT];
 static PORT(const) Callback s_BMagicShadowBreathMoteModeHandlers[BMAGIC_SHADOW_BREATH_MOTE_MODE_COUNT];
 static PORT(const) Callback s_BMagicShadowBreathMoteStepHandlers[BMAGIC_SHADOW_BREATH_MOTE_STEP_COUNT];
-
 static void BMagic_ShadowBreathInit(void);
 static void BMagic_ShadowBreathMoteDispatch(void);
 static void BMagic_DrawGlowRingOuter(void);
@@ -662,3 +660,8 @@ static PORT(const) Callback s_BMagicShadowBreathMoteModeHandlers[BMAGIC_SHADOW_B
 static PORT(const) Callback s_BMagicShadowBreathMoteStepHandlers[BMAGIC_SHADOW_BREATH_MOTE_STEP_COUNT] = {
     BMagic_ShadowBreathMoteStart, BMagic_ShadowBreathMoteRise, BMagic_ShadowBreathMoteAccelerate,
     BMagic_ShadowBreathMoteEnd};
+
+/* D_801F12BC */
+ShadowBreathMote                      g_BMagicShadowBreathMotes[BMAGIC_SHADOW_BREATH_MOTE_COUNT] ALIGNED(4) = {{0}};
+/* D_801F22BC */
+PartyMember* g_BMagicShadowBreathMote ALIGNED(4)                                                            = NULL;

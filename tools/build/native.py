@@ -2585,8 +2585,8 @@ def _area_load_bindings(
     str,
     list[tuple[str, int, int, str, str | None]],
 ]:
-    """Bind ``g_AreaLoads[0..199]`` in ``actor_owner_run_data_2.c`` to each area image's ``g_AreaLoad``."""
-    unit = ("exe/slus_004_22", "src/engine/slus/actor_owner_run_data_2.c")
+    """Bind ``g_AreaLoads[0..199]`` in ``actor_owner_run.c`` to each area image's ``g_AreaLoad``."""
+    unit = ("exe/slus_004_22", "src/engine/actor/task/actor_owner_run.c")
     path = root / unit[1]
     if not path.is_file():
         return None, "", []

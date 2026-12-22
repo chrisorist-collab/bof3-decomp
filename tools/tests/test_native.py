@@ -530,7 +530,7 @@ def test_slots_emi_lookup_and_overrides(tmp_path) -> None:
 def test_encounter_rates_are_native_state_but_the_zone_index_is_fixed() -> None:
     from build.native import parse_mutable_globals
 
-    source = repo_layout().root / "src/engine/slus/actor_owner_run_data_2.c"
+    source = repo_layout().root / "src/engine/actor/task/actor_owner_run.c"
     names = {v.name for v in parse_mutable_globals(source.read_text(encoding="utf-8"))}
     assert "g_AreaEncounterZones" in names
     assert "g_EncounterZones" not in names

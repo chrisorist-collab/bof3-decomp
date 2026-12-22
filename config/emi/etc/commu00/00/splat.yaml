@@ -9,9 +9,8 @@ segments:
     subsegments:
       - [0x0, .rodata, overlay_header]
       - [0xC, .rodata, fairy_jobs]
-      - [0x44, .rodata, fairy_village_rewards]
       - [0xA4, c, fairy_village]
       - [0x16E4, c, fairy_jobs]
       - [0x1FF4, c, fairy_events]
-      - [0x38FC, .data, fairy_village_tables]
+      - [0x38FC, .data, fairy_events]
   - [0x3D50]

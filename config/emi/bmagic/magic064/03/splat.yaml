@@ -17,5 +17,4 @@ segments:
       - [0x10, .rodata, weretiger]
       - [0x7C, c, weretiger]
       - [0x278C, .data, weretiger]
-      - [0x2794, .data, bmagic_effect_mode_handlers]
   - [0x3CB8]

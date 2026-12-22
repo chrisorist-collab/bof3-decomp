@@ -7,7 +7,6 @@ segments:
     align: 4
     subsegments:
       - [0x0, .data, overlay_header]
-      - [0x4, .data, overlay_data_1]
   - name: main
     type: code
     start: 0x2C
@@ -16,7 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x2C, c, fairy_scene]
-      - [0x3FB8, .data, overlay_data_2]
-      - [0x3FCC, .data, fairy_scene]
-      - [0x4004, .data, overlay_data_3]
+      - [0x3FB8, .data, fairy_scene]
   - [0x4234]

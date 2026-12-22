@@ -1,5 +1,8 @@
 #include "engine/slus/slus.h"
 
+/* D_80149BF0 */
+const VECTOR g_SysZeroVector = {0, 0, 0, 0};
+
 /* func_8015B870 */
 /* Returns the value the script test id selects; 0xFF for an id with no value. */
 /* func_8015B870 */

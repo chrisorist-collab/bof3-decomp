@@ -14,9 +14,7 @@ segments:
     align: 4
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x24, .rodata, bmagic_fire]
+      - [0x24, .rodata, fire_whip]
       - [0x44, c, fire_whip]
-      - [0x680, c, bmagic_fire]
-      - [0x25F4, .data, bmagic_fire]
-      - [0x261C, .data, bmagic_fire]
+      - [0x25F4, .data, fire_whip]
   - [0x2644]
