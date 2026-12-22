@@ -1,5 +1,6 @@
 /* The window line and the text draw at a position. */
 #include "engine/slus/slus.h"
+#include "platform/seams.h"
 
 /* Draws one flat-coloured line into the current prim: sets the rgb byte, writes both corner points, then appends the 0x10-byte prim to ordering table 1. */
 /* func_8015A2B0 */
@@ -63,7 +64,7 @@ MATCH u8* UI_TextDrawAt(s32 x, s32 y, u8* text) {
                 p++;
                 saved = p;
                 count = TEXT_VARIABLE_LENGTH;
-                p     = ((u8*)&g_TextVariables[0][0] - 1) + (*p << TEXT_VARIABLE_SHIFT);
+                p     = Psx_TextVarCursor(&g_TextVariables[0][0], *p, TEXT_VARIABLE_SLOTS, TEXT_VARIABLE_SHIFT);
                 break;
             case STRING_GOTO:
                 flags |= TEXT_STREAM_IN_SUB;

@@ -16,10 +16,12 @@
  */
 #if MATCHING
 
-  #define PORT_EXPR(matching_expr, port_expr)     (matching_expr)
-  #define PSX_TILE1_X0(tile)                      (*(s16*)&((u8*)(tile))[0x8])
-  #define PSX_TILE1_Y0(tile)                      (*(s16*)&((u8*)(tile))[0xA])
-  #define Psx_ActorStateWordLE32(vel_x, battlers) (*(u32*)(uptr)(vel_x))
+  #define PORT_EXPR(matching_expr, port_expr)         (matching_expr)
+  #define PSX_TO_COORD(n)                             ((n) << 16)
+  #define PSX_TILE1_X0(tile)                          (*(s16*)&((u8*)(tile))[0x8])
+  #define PSX_TILE1_Y0(tile)                          (*(s16*)&((u8*)(tile))[0xA])
+  #define Psx_ActorStateWordLE32(vel_x, battlers)     (*(u32*)(uptr)(vel_x))
+  #define Psx_TextVarCursor(base, slot, slots, shift) (((u8*)(base) - 1) + ((slot) << (shift)))
   #define Psx_ClearHighLowGuesses(i, ptr, guesses, count, end) \
       do {                                                     \
           (i)   = (count) - 1;                                 \
@@ -55,6 +57,32 @@
   #define Psx_PartyRemoveGuardOrContinue(party_size, slot_count, field_order, char_id) ((void)0)
 
 #else
+
+  #define PSX_TO_COORD(n)                     ((s32)((u32)(n) << 16))
+
+enum {
+    PSX_TEXT_VAR_MAX_LENGTH   = 64,
+    PSX_TEXT_VAR_EMPTY_LENGTH = 2
+};
+
+PORT_HELPER static inline u8* Psx_TextVarCursor(u8* base, u32 slot, u32 slots, u32 shift) {
+    static u8 zero_slot[PSX_TEXT_VAR_EMPTY_LENGTH + PSX_TEXT_VAR_MAX_LENGTH];
+    static u8 empty_slot[PSX_TEXT_VAR_EMPTY_LENGTH];
+    u32       len = 1u << shift;
+    u32       i;
+
+    if (slot >= slots || len > (u32)PSX_TEXT_VAR_MAX_LENGTH) {
+        return empty_slot;
+    }
+    if (slot == 0u) {
+        for (i = 0; i < len; i++) {
+            zero_slot[1u + i] = base[i];
+        }
+        zero_slot[1u + len] = 0;
+        return zero_slot;
+    }
+    return base + (slot << shift) - 1;
+}
 
 PORT_HELPER static inline void Psx_ClampU8Value(u8* value, u8 max_value) {
     if (*value > max_value) {
@@ -246,7 +274,8 @@ PORT_HELPER static inline void Psx_ZeroBytesAndEnd(u8* bytes, u32 count, s8* end
   #define PSX_TILE1_X0(tile)                  ((tile)->x0)
   #define PSX_TILE1_Y0(tile)                  ((tile)->y0)
   #if PSX_ABI
-    #define Psx_ActorStateWordLE32(vel_x, battlers) (*(u32*)(uptr)(vel_x))
+    #define Psx_ActorStateWordLE32(vel_x, battlers)     (*(u32*)(uptr)(vel_x))
+    #define Psx_TextVarCursor(base, slot, slots, shift) (((u8*)(base) - 1) + ((slot) << (shift)))
   #else
     #define Psx_ActorStateWordLE32(vel_x, battlers)                                                  \
         Psx_PackBytesLE32((battlers)[(vel_x) + 1].header.flags, (battlers)[(vel_x) + 1].header.mode, \

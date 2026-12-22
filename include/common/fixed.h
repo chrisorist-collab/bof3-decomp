@@ -1,6 +1,7 @@
 #ifndef COMMON_FIXED_H
 #define COMMON_FIXED_H
 
+#include "platform/seams.h"
 #include "types.h"
 
 /* A 16.16 fixed-point coordinate: the whole word, or the fraction and integer halves the world code reads alone. */
@@ -23,7 +24,7 @@ ASSERT_SIZE(Coord, 0x04);
 #define FIX_FRAC(x)         ((x) & 0xFFFF)
 
 /* A whole number of cells as a 16.16 coordinate: `TO_COORD(12) + COORD_HALF` is 12.5. */
-#define TO_COORD(n)         ((n) << 16)
+#define TO_COORD(n)         PSX_TO_COORD(n)
 #define COORD_HALF          0x8000
 /* One whole cell, or 1.0 as a 16.16 scale. */
 #define COORD_ONE           TO_COORD(1)

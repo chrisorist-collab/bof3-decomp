@@ -1,4 +1,5 @@
 #include "engine/slus/slus.h"
+#include "platform/seams.h"
 
 /* func_80150224 */
 MATCH void UI_MessageStartArea(s32 message_index) {
@@ -163,7 +164,7 @@ MATCH void UI_MessageDrawScript(void) {
                     p++;
                     saved = p;
                     count = TEXT_VARIABLE_LENGTH + 1;
-                    p     = ((u8*)&g_TextVariables[0][0] - 1) + (*p << TEXT_VARIABLE_SHIFT);
+                    p     = Psx_TextVarCursor(&g_TextVariables[0][0], *p, TEXT_VARIABLE_SLOTS, TEXT_VARIABLE_SHIFT);
                     break;
                 case STRING_GOTO:
                     flags |= TEXT_STREAM_IN_SUB;
@@ -364,7 +365,8 @@ MATCH void UI_MessageRunScript(void) {
                 CHAN_RETURN(chan)                   = next7;
                 block                               = *g_UIMessageState.cursor;
                 chan[MS_DELTA(flags, return_count)] = TEXT_VARIABLE_LENGTH + 1;
-                CHAN_CURSOR(chan) = ((u8*)&g_TextVariables[0][0] - 1) + (block << TEXT_VARIABLE_SHIFT);
+                CHAN_CURSOR(chan) =
+                    Psx_TextVarCursor(&g_TextVariables[0][0], block, TEXT_VARIABLE_SLOTS, TEXT_VARIABLE_SHIFT);
                 break;
             case STRING_GOTO:
                 CHAN_FLAGS(chan) |= FRONTEND_FLAG_TIMER_ACTIVE;
