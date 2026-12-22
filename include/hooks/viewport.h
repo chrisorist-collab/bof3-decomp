@@ -35,13 +35,15 @@
           }                                                               \
           (actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN;                 \
       } while (0)
-  #define DECOMP_WS_ACTOR_CULL(actor, x, sy, pad_r, pad_l, pad_b, pad_t)                                          \
-      if ((((pad_r) + SCREEN_WIDTH) < (x)) || ((x) < -(s32)(pad_l)) || (((pad_b) + SCREEN_HEIGHT) < (s16)(sy)) || \
-          ((s16)(sy) < -(s32)(pad_t))) {                                                                          \
-          SELF(Actor)->header.flags |= ACTOR_FLAG_OFFSCREEN;                                                      \
-          return;                                                                                                 \
-      }                                                                                                           \
-      (actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN
+  #define DECOMP_WS_ACTOR_CULL(actor, x, sy, pad_r, pad_l, pad_b, pad_t)                                              \
+      do {                                                                                                            \
+          if ((((pad_r) + SCREEN_WIDTH) < (x)) || ((x) < -(s32)(pad_l)) || (((pad_b) + SCREEN_HEIGHT) < (s16)(sy)) || \
+              ((s16)(sy) < -(s32)(pad_t))) {                                                                          \
+              SELF(Actor)->header.flags |= ACTOR_FLAG_OFFSCREEN;                                                      \
+              return;                                                                                                 \
+          }                                                                                                           \
+          (actor)->header.flags &= ~ACTOR_FLAG_OFFSCREEN;                                                             \
+      } while (0)
   #define DECOMP_WS_EXPAND_TILE(tile)   ((void)0)
   #define DECOMP_WS_CLOUD_START()       (0)
   #define DECOMP_WS_LEFT_IF(cond, val)  (val)
