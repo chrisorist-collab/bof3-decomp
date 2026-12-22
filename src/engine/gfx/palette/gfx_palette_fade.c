@@ -43,6 +43,7 @@ MATCH void GFX_PaletteFreeFade(u8 index) {
     PaletteOwner* target;
     u8            saved;
 
+    Seam_GuardIndexVoid(index, PALETTE_FADE_COUNT);
     if ((g_PaletteFades[index].flags & PALETTE_FADE_ACTIVE) == 0u) {
         return;
     }

@@ -243,15 +243,14 @@ MATCH void Area_CellDrawRing(void) {
                     if (prim_slot != 0) {
                         east_edge_heights = g_ScratchPadCellCursor;
                         prim              = g_AreaCellPrims[prim_slot];
-                        if (((east_edge_heights[4] < ((*(s32*)east_edge_heights << 0x10) >> 0x18)) |
+                        if (((east_edge_heights[4] < Seam_PackedS8(east_edge_heights, 1)) |
                              (east_edge_heights[6] < (*(s32*)east_edge_heights >> 0x18))) != 0) {
                             prim[1].pad1 = Area_CellAllocPrimSlot();
                         }
                         south_edge_heights = g_ScratchPadCellCursor;
                         next_row_heights   = (s8*)(*map_width_ptr * 4 + (sptr)south_edge_heights);
-                        if (((next_row_heights[0] < ((*(s32*)south_edge_heights << 8) >> 0x18)) |
-                             (((*(s32*)next_row_heights << 0x10) >> 0x18) < (*(s32*)south_edge_heights >> 0x18))) !=
-                            0) {
+                        if (((next_row_heights[0] < Seam_PackedS8(south_edge_heights, 2)) |
+                             (Seam_PackedS8(next_row_heights, 1) < (*(s32*)south_edge_heights >> 0x18))) != 0) {
                             prim[1].pad2 = Area_CellAllocPrimSlot();
                         }
                         cell->prim_slot |= Area_CellUpload(cell->tile_x, cell->tile_y, prim, g_GfxBufferIndex);
@@ -267,7 +266,7 @@ MATCH void Area_CellDrawRing(void) {
                         corner_y              = SPAD(0u)->vectors[0].vy;
                         corner_heights        = g_ScratchPadCellCursor;
                         setVector(&SPAD(0u)->vectors[1], corner_x + 0x80, corner_y,
-                                  -(((*(s32*)corner_heights << 0x10) >> 0x18) * 0x10));
+                                  -(Seam_PackedS8(corner_heights, 1) * 0x10));
                         setVector(&SPAD(0u)->vectors[2], corner_x, corner_y + 0x80, -(corner_heights[2] * 0x10));
                         setVector(&SPAD(0u)->vectors[3], corner_x + 0x80, corner_y + 0x80, -(corner_heights[3] * 0x10));
                         gte_ldv3c(remaining_corners);

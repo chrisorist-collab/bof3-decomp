@@ -32,12 +32,26 @@
   #define Seam_SafeShopCountMax(zenny, price, stack_max) ((zenny) / (u32)(price))
   #define Seam_SafeDiv(num, den)                         ((num) / (den))
   #define Seam_SafeMod(val, den)                         ((val) % (den))
+  #define Seam_ShlI32(value, shift)                      ((value) << (shift))
+  #define Seam_PackedS8(bytes, byte_index)               ((*(s32*)(bytes) << ((3 - (byte_index)) * 8)) >> 24)
   #define Seam_CompareEquipByte(idx, gear, expected)     0
+  #define Seam_AddPaletteFadeOffset(fade, slot, count, red, green, blue) \
+      do {                                                               \
+          (fade)[slot].offset.r += (red);                                \
+          (fade)[slot].offset.g += (green);                              \
+          (fade)[slot].offset.b += (blue);                               \
+      } while (0)
+  #define Seam_SubPaletteFadeOffset(fade, slot, count, red, green, blue) \
+      do {                                                               \
+          (fade)[slot].offset.r -= (red);                                \
+          (fade)[slot].offset.g -= (green);                              \
+          (fade)[slot].offset.b -= (blue);                               \
+      } while (0)
 
   /* --------------------------------------------------------------------------
    * 2. Pointer & Buffer Bounds
    * -------------------------------------------------------------------------- */
-  #define Seam_TextVarCursor(base, slot, slots, shift)   (((u8*)(base) - 1) + ((slot) << (shift)))
+  #define Seam_TextVarCursor(base, slot, slots, shift) (((u8*)(base) - 1) + ((slot) << (shift)))
   #define Seam_ClearHighLowGuesses(i, ptr, guesses, count, end) \
       do {                                                      \
           (i)   = (count) - 1;                                  \
@@ -48,19 +62,20 @@
               (ptr) -= 1;                                       \
           } while ((i) >= 0);                                   \
       } while (0)
-  #define Seam_ClampU8(value, max_value)                                                                 ((void)0)
-  #define Seam_PartyActorSlot(slot, count)                                                               slot
-  #define Seam_TurnRampSlot(slot, count)                                                                 slot
-  #define Seam_TurnRampSlotU32(slot, count)                                                              slot
-  #define Seam_ActorSlotValid(slot, count)                                                               1
-  #define Seam_WorldMapRegionIndex(idx, count)                                                           (idx)
+  #define Seam_ClampU8(value, max_value)                         ((void)0)
+  #define Seam_PartyActorSlot(slot, count)                       slot
+  #define Seam_TurnRampSlot(slot, count)                         slot
+  #define Seam_TurnRampSlotU32(slot, count)                      slot
+  #define Seam_ActorSlotValid(slot, count)                       1
+  #define Seam_WorldMapRegionIndex(idx, count)                   (idx)
+  #define Seam_MapGridCell(grid, x, y, width, height)            ((grid) + (y) * (width))[x]
 
   /* --------------------------------------------------------------------------
    * 3. Control-Flow Safety Guards
    * -------------------------------------------------------------------------- */
-  #define Seam_ReturnIfZeroDepth(vz, out_xy)                                                             ((void)0)
-  #define Seam_ReturnIfZeroMoveTimer(timer, vel_z)                                                       ((void)0)
-  #define Seam_ReturnIfNullExamine(record, direction, saved_dir)                                         ((void)0)
+  #define Seam_ReturnIfZeroDepth(vz, out_xy)                     ((void)0)
+  #define Seam_ReturnIfZeroMoveTimer(timer, vel_z)               ((void)0)
+  #define Seam_ReturnIfNullExamine(record, direction, saved_dir) ((void)0)
   #define Seam_GuardNullExamineAction(record, msg_id, request, req_val, step, set_step, request_message) ((void)0)
   #define Seam_GuardFadeStep(step, limit, fade_slot, fade_count, matches_owner, free_fade, flags, mask, mode, \
                              saved_mode, step_out, reset_step)                                                \
@@ -73,9 +88,11 @@
   #define Seam_GuardFormationTarget(party_count, two_count, three_count, formation, partial_limit, full_limit, \
                                     is_blocked, next_random, none_val)                                         \
       ((void)0)
-  #define Seam_GuardPartyRemove(party_size, slot_count, field_order, char_id) ((void)0)
-  #define Seam_GuardNullVoid(ptr)                                             ((void)0)
-  #define Seam_GuardIndexVoid(idx, limit)                                     ((void)0)
+  #define Seam_GuardPartyRemove(party_size, slot_count, field_order, char_id)         ((void)0)
+  #define Seam_GuardNullVoid(ptr)                                                     ((void)0)
+  #define Seam_GuardIndexVoid(idx, limit)                                             ((void)0)
+  #define Seam_GuardHeightSampleEdge(x, y, whole_x, whole_y, width, height)           ((void)0)
+  #define Seam_GuardHeightGetEdge(x, y, whole_x, whole_y, width, height, flags_bytes) ((void)0)
   #define Seam_GuardDirCopyAndNext(dst, src, idx, limit, max_length, size_out, size_in) \
       strcpy((dst), (src));                                                             \
       (size_out) = (size_in);                                                           \
@@ -111,6 +128,27 @@ SEAM_HELPER static inline s32 Seam_SafeModI32(s32 val, s32 den) {
     return den > 0 ? val % den : 0;
 }
 
+SEAM_HELPER static inline s32 Seam_ShlI32Value(s32 value, u32 shift) {
+    return (s32)((u32)value << shift);
+}
+
+SEAM_HELPER static inline u16 Seam_ReadMapGridCell(const u16* grid, s32 x, s32 y, s32 width, s32 height) {
+    if (x < 0 || x >= width || y < 0 || y >= height) {
+        return 0;
+    }
+    return grid[y * width + x];
+}
+
+SEAM_HELPER static inline int Seam_IsHeightHalfCellOob(s32 x, s32 y, s32 whole_x, s32 whole_y, s32 width, s32 height) {
+    if ((u16)x != (u16)y) {
+        if ((u16)x != 0) {
+            return whole_x + 1 >= width;
+        }
+        return whole_y + 1 >= height;
+    }
+    return whole_x + 1 >= width || whole_y + 1 >= height;
+}
+
 SEAM_HELPER static inline s32 Seam_CompareEquipByteValue(s32 battler_index, u8 gear, s32 compare_value) {
     if ((u32)(battler_index & 0xFFu) < 3u) {
         return gear != (compare_value & 0xFF);
@@ -129,7 +167,25 @@ SEAM_HELPER static inline s32 Seam_CompareEquipByteValue(s32 battler_index, u8 g
   #define Seam_SafeShopCountMax(zenny, price, stack_max) Seam_SafeShopCountMaxValue((zenny), (price), (stack_max))
   #define Seam_SafeDiv(num, den)                         Seam_SafeDivI32((s32)(num), (s32)(den))
   #define Seam_SafeMod(val, den)                         Seam_SafeModI32((s32)(val), (s32)(den))
+  #define Seam_ShlI32(value, shift)                      Seam_ShlI32Value((s32)(value), (u32)(shift))
+  #define Seam_PackedS8(bytes, byte_index)               ((s32)(s8)(bytes)[byte_index])
   #define Seam_CompareEquipByte(idx, gear, expected)     Seam_CompareEquipByteValue((idx), (gear), (expected))
+  #define Seam_AddPaletteFadeOffset(fade, slot, count, red, green, blue) \
+      do {                                                               \
+          if ((u32)(slot) < (u32)(count)) {                              \
+              (fade)[slot].offset.r += (red);                            \
+              (fade)[slot].offset.g += (green);                          \
+              (fade)[slot].offset.b += (blue);                           \
+          }                                                              \
+      } while (0)
+  #define Seam_SubPaletteFadeOffset(fade, slot, count, red, green, blue) \
+      do {                                                               \
+          if ((u32)(slot) < (u32)(count)) {                              \
+              (fade)[slot].offset.r -= (red);                            \
+              (fade)[slot].offset.g -= (green);                          \
+              (fade)[slot].offset.b -= (blue);                           \
+          }                                                              \
+      } while (0)
 
 /* ============================================================================
  * 2. Pointer & Buffer Bounds
@@ -197,6 +253,7 @@ SEAM_HELPER static inline u32 Seam_ClampTurnRampSlotU32(u32 slot, u32 count) {
   #define Seam_TurnRampSlotU32(slot, count)                     Seam_ClampTurnRampSlotU32((slot), (count))
   #define Seam_ActorSlotValid(slot, count)                      ((u32)(slot) < (u32)(count))
   #define Seam_WorldMapRegionIndex(idx, count)                  ((u32)(idx) < (u32)(count) ? (u32)(idx) : 0u)
+  #define Seam_MapGridCell(grid, x, y, width, height) Seam_ReadMapGridCell((grid), (x), (y), (width), (height))
 
 /* ============================================================================
  * 3. Control-Flow Safety Guards
@@ -455,6 +512,21 @@ SEAM_HELPER static inline void Seam_CopyCardDirEntry(char* dst, const char* src,
           if ((u32)(idx) >= (u32)(limit)) { \
               return;                       \
           }                                 \
+      } while (0)
+
+  #define Seam_GuardHeightSampleEdge(x, y, whole_x, whole_y, width, height)                  \
+      do {                                                                                   \
+          if (Seam_IsHeightHalfCellOob((x), (y), (whole_x), (whole_y), (width), (height))) { \
+              return 0;                                                                      \
+          }                                                                                  \
+      } while (0)
+
+  #define Seam_GuardHeightGetEdge(x, y, whole_x, whole_y, width, height, flags_bytes)        \
+      do {                                                                                   \
+          if (Seam_IsHeightHalfCellOob((x), (y), (whole_x), (whole_y), (width), (height))) { \
+              (flags_bytes)[0] = 0;                                                          \
+              return 0;                                                                      \
+          }                                                                                  \
       } while (0)
 
   #define Seam_GuardDirCopyAndNext(dst, src, idx, limit, max_length, size_out, size_in) \

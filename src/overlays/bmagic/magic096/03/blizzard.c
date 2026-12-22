@@ -350,9 +350,9 @@ MATCH static void BMagic_BlizzardTargetCenter(void) {
             }
         }
     }
-    SELF(PartyMember)->pos.x.fixed      = (MAGIC096_SUM_X / MAGIC096_SUM_COUNT + AREA_CELL_ORIGIN) << 9;
-    SELF(PartyMember)->pos.y.fixed      = (MAGIC096_SUM_Y / MAGIC096_SUM_COUNT + AREA_CELL_ORIGIN) << 9;
-    COORD_INT(SELF(PartyMember)->pos.z) = MAGIC096_SUM_Z / MAGIC096_SUM_COUNT;
+    SELF(PartyMember)->pos.x.fixed      = (Seam_SafeDiv(MAGIC096_SUM_X, MAGIC096_SUM_COUNT) + AREA_CELL_ORIGIN) << 9;
+    SELF(PartyMember)->pos.y.fixed      = (Seam_SafeDiv(MAGIC096_SUM_Y, MAGIC096_SUM_COUNT) + AREA_CELL_ORIGIN) << 9;
+    COORD_INT(SELF(PartyMember)->pos.z) = Seam_SafeDiv(MAGIC096_SUM_Z, MAGIC096_SUM_COUNT);
 }
 
 /* D_801EEC10 */
