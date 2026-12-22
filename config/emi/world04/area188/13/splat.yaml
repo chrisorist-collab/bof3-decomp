@@ -14,12 +14,7 @@ segments:
     align: 4
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x4, .rodata, area_spin_triangle]
+      - [0x4, .rodata, area188_13]
       - [0x3C, c, area188_13]
-      - [0xEDC, c, area_spawn_slots]
-      - [0x1330, c, area_draw_spawn_slot]
-      - [0x14F4, c, area_spin_triangle]
-      - [0x21F0, .data, overlay_data_1]
-      - [0x21F4, .data, area188_13]
-      - [0x2204, .data, overlay_data_2]
+      - [0x21F0, .data, area188_13]
   - [0x3CA4]

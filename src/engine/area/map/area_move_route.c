@@ -3,7 +3,7 @@
 #include "platform/seams.h"
 
 /* Per-area route-point counts; AreaLoad stores no count, so the native port bounds the selector. */
-PORT_HELPER static inline u8 Area_SafeRoutePointSelector(u16 area, u8 selector) {
+SEAM_HELPER static inline u8 Area_SafeRoutePointSelector(u16 area, u8 selector) {
     u8 count;
 
     switch ((AreaId)area) {

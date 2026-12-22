@@ -10,5 +10,5 @@ segments:
       - [0x0, .rodata, overlay_header]
       - [0x4, .rodata, area176_13]
       - [0x18, c, area176_13]
-      - [0x874, .data, overlay_data]
+      - [0x874, .data, area176_13]
   - [0xBB0]

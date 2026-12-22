@@ -275,7 +275,7 @@ def check_text(rel_path: str, text: str) -> list[str]:
                 snippet = " ".join(body.split())[:80]
                 violations.append(
                     f"{rel_path}:{line}: inline multi-statement/braced {macro}({snippet}...) — "
-                    "extract into a named PORT_HELPER/FIX_HELPER helper or include/platform/ seam macro"
+                    "extract into a named SEAM_HELPER/FIX_HELPER helper or include/platform/ seam macro"
                 )
     violations.extend(_check_non_retail_tags(rel_path, text))
     return violations

@@ -162,7 +162,7 @@ def test_scene_table_stays_in_snapshots_and_preserves_the_shop_actor() -> None:
     shop = "src/overlays/commu/commu00/00/fairy_events.c"
     assert _scene_arity(root, shop, "Fairy_StockShopFromJob") == 1
     # Another overlay can occupy a scene address with an unrelated scalar call.
-    pillar = "src/overlays/area/area100/13/area_light_pillar.c"
+    pillar = "src/overlays/area/area100/13/area100_13.c"
     assert _scene_arity(root, pillar, "Area_WyndiaBasementStepTrigger") is None
 
 

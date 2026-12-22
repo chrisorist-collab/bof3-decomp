@@ -1466,8 +1466,7 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149510144,2149510156,".rodata","overlay_header"],
-        [2149510156,2149510208,".rodata","battle_levelup"],
-        [2149510208,2149510232,".rodata","battle_levelup_data"],
+        [2149510156,2149510232,".rodata","battle_levelup"],
         [2149510232,2149513512,"c","battle_victory"],
         [2149513512,2149518488,"c","battle_levelup"],
         [2149518488,2149518560,".data","battle_victory"],
@@ -1475,7 +1474,6 @@
       ],
       "units":[
         {"file":"src/overlays/battle/batl_end/00/battle_levelup.c","includes":["src","include","src/overlays/battle/batl_end/00"],"key":"src/overlays/battle/batl_end/00/battle_levelup.c"},
-        {"file":"src/overlays/battle/batl_end/00/battle_levelup_data.c","includes":["src","include","src/overlays/battle/batl_end/00"],"key":"src/overlays/battle/batl_end/00/battle_levelup_data.c"},
         {"file":"src/overlays/battle/batl_end/00/battle_victory.c","includes":["src","include","src/overlays/battle/batl_end/00"],"key":"src/overlays/battle/batl_end/00/battle_victory.c"},
         {"file":"src/overlays/battle/batl_end/00/battle_victory_tail.c","includes":["src","include","src/overlays/battle/batl_end/00"],"key":"src/overlays/battle/batl_end/00/battle_victory_tail.c"},
         {"file":"src/overlays/battle/batl_end/00/overlay_header.c","includes":["src","include","src/overlays/battle/batl_end/00"],"key":"src/overlays/battle/batl_end/00/overlay_header.c"}
@@ -2286,11 +2284,11 @@
       "subsegments":[
         [2149387264,2149387308,".data","battle_round_end"],
         [2149387308,2149387364,".rodata","battle_round_end"],
-        [2149387364,2149387424,".data","battle_icon_palette"],
+        [2149387364,2149387424,".data","battle_party"],
         [2149387424,2149387448,".rodata","battle_party"],
-        [2149387448,2149388044,".data","battle_drop_chances"],
+        [2149387448,2149388044,".data","battle_damage_numbers"],
         [2149388044,2149388064,".rodata","battle_damage_numbers"],
-        [2149388064,2149388308,".data","battle_screen_flash_step_handlers"],
+        [2149388064,2149388308,".data","battle_flow"],
         [2149388308,2149391444,"c","battle_flow"],
         [2149391444,2149394240,"c","battle_commands"],
         [2149394240,2149397252,"c","battle_turns"],
@@ -2326,7 +2324,6 @@
         {"file":"src/overlays/battle/battle/03/battle_damage_numbers.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_damage_numbers.c"},
         {"file":"src/overlays/battle/battle/03/battle_data.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_data.c"},
         {"file":"src/overlays/battle/battle/03/battle_draw.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_draw.c"},
-        {"file":"src/overlays/battle/battle/03/battle_drop_chances.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_drop_chances.c"},
         {"file":"src/overlays/battle/battle/03/battle_effects.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_effects.c"},
         {"file":"src/overlays/battle/battle/03/battle_end.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_end.c"},
         {"file":"src/overlays/battle/battle/03/battle_enemy_ai.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_enemy_ai.c"},
@@ -2334,7 +2331,6 @@
         {"file":"src/overlays/battle/battle/03/battle_events.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_events.c"},
         {"file":"src/overlays/battle/battle/03/battle_flow.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_flow.c"},
         {"file":"src/overlays/battle/battle/03/battle_form_change.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_form_change.c"},
-        {"file":"src/overlays/battle/battle/03/battle_icon_palette.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_icon_palette.c"},
         {"file":"src/overlays/battle/battle/03/battle_panel_update.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_panel_update.c"},
         {"file":"src/overlays/battle/battle/03/battle_panels.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_panels.c"},
         {"file":"src/overlays/battle/battle/03/battle_party.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_party.c"},
@@ -2342,7 +2338,6 @@
         {"file":"src/overlays/battle/battle/03/battle_result.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_result.c"},
         {"file":"src/overlays/battle/battle/03/battle_round_end.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_round_end.c"},
         {"file":"src/overlays/battle/battle/03/battle_screen_effects.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_screen_effects.c"},
-        {"file":"src/overlays/battle/battle/03/battle_screen_flash_step_handlers.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_screen_flash_step_handlers.c"},
         {"file":"src/overlays/battle/battle/03/battle_slot_state.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_slot_state.c"},
         {"file":"src/overlays/battle/battle/03/battle_status_fade.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_status_fade.c"},
         {"file":"src/overlays/battle/battle/03/battle_turn_order.c","includes":["src","include","src/overlays/battle/battle/03"],"key":"src/overlays/battle/battle/03/battle_turn_order.c"},
@@ -3018,7 +3013,7 @@
         [2148217452,184,"Menu_DrawPanelIcon"],
         [2148217636,1988,"Battle_DrawEquipCompareWindow"],
         [2148219624,1848,"Menu_DrawEquipChoiceWindow"],
-        [2148221472,408,"Battle_DrawUseEquipBoxes"]
+        [2148221472,11940,"Battle_DrawUseEquipBoxes"]
       ],
       "id":"emi/battle/battle/15",
       "imports":[
@@ -3107,8 +3102,7 @@
         [2148195948,2148196856,"c","battle_action_effect"],
         [2148196856,2148199772,"c","battle_selection_effects"],
         [2148199772,2148204632,"c","battle_range"],
-        [2148204632,2148221880,"c","battle_menu_draw"],
-        [2148221880,2148233412,".data","battle_command_text"]
+        [2148204632,2148233412,"c","battle_menu_draw"]
       ],
       "units":[
         {"file":"src/overlays/battle/battle/15/Battle_CommandGridIconStart.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/Battle_CommandGridIconStart.c"},
@@ -3118,7 +3112,6 @@
         {"file":"src/overlays/battle/battle/15/battle_actions.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_actions.c"},
         {"file":"src/overlays/battle/battle/15/battle_actor_effects.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_actor_effects.c"},
         {"file":"src/overlays/battle/battle/15/battle_attack_command.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_attack_command.c"},
-        {"file":"src/overlays/battle/battle/15/battle_command_text.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_command_text.c"},
         {"file":"src/overlays/battle/battle/15/battle_damage_rules.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_damage_rules.c"},
         {"file":"src/overlays/battle/battle/15/battle_effect_dispatch.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_effect_dispatch.c"},
         {"file":"src/overlays/battle/battle/15/battle_enemy_event_effects.c","includes":["src","include","src/overlays/battle/battle/15"],"key":"src/overlays/battle/battle/15/battle_enemy_event_effects.c"},
@@ -15540,7 +15533,7 @@
         [2149390296,272,"Title_BuildGlyphPrim"],
         [2149390568,16,"Title_SetPrimAlpha"],
         [2149390584,520,"Title_UpdateBannerFade"],
-        [2149391104,332,"Title_UpdateWindowFade"]
+        [2149391104,564,"Title_UpdateWindowFade"]
       ],
       "id":"emi/etc/game/01",
       "imports":[
@@ -15551,21 +15544,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149387264,2149387268,".data","title_data"],
-        [2149387268,2149387612,"c","frontend"],
-        [2149387612,2149387668,"c","title_wait_fade"],
-        [2149387668,2149388364,"c","title_selection"],
-        [2149388364,2149388596,"c","title_update_start_button"],
-        [2149388596,2149391436,"c","title_draw"],
-        [2149391436,2149391468,".data","frontend"],
-        [2149391468,2149391668,".rodata","title_draw"]
+        [2149387268,2149391668,"c","frontend"]
       ],
       "units":[
         {"file":"src/overlays/title/game/01/frontend.c","includes":["src","include","src/overlays/title/game/01"],"key":"src/overlays/title/game/01/frontend.c"},
-        {"file":"src/overlays/title/game/01/title_data.c","includes":["src","include","src/overlays/title/game/01"],"key":"src/overlays/title/game/01/title_data.c"},
-        {"file":"src/overlays/title/game/01/title_draw.c","includes":["src","include","src/overlays/title/game/01"],"key":"src/overlays/title/game/01/title_draw.c"},
-        {"file":"src/overlays/title/game/01/title_selection.c","includes":["src","include","src/overlays/title/game/01"],"key":"src/overlays/title/game/01/title_selection.c"},
-        {"file":"src/overlays/title/game/01/title_update_start_button.c","includes":["src","include","src/overlays/title/game/01"],"key":"src/overlays/title/game/01/title_update_start_button.c"},
-        {"file":"src/overlays/title/game/01/title_wait_fade.c","includes":["src","include","src/overlays/title/game/01"],"key":"src/overlays/title/game/01/title_wait_fade.c"}
+        {"file":"src/overlays/title/game/01/title_data.c","includes":["src","include","src/overlays/title/game/01"],"key":"src/overlays/title/game/01/title_data.c"}
       ]
     },
     {
@@ -18401,10 +18384,9 @@
       "subsegments":[
         [2149387264,2149387268,".rodata","sce15ef0_00"],
         [2149387268,2149392264,"c","sce15ef0_00"],
-        [2149392264,2149392312,".data","overlay_data"]
+        [2149392264,2149392312,".data","sce15ef0_00"]
       ],
       "units":[
-        {"file":"src/overlays/scenario/sce15ef0/00/overlay_data.c","includes":["src","include","src/overlays/scenario/sce15ef0/00"],"key":"src/overlays/scenario/sce15ef0/00/overlay_data.c"},
         {"file":"src/overlays/scenario/sce15ef0/00/sce15ef0_00.c","includes":["src","include","src/overlays/scenario/sce15ef0/00"],"key":"src/overlays/scenario/sce15ef0/00/sce15ef0_00.c"}
       ]
     },
@@ -18475,19 +18457,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149387264,2149387268,".rodata","overlay_header"],
-        [2149387268,2149389436,"c","orb_effect"],
-        [2149389436,2149398808,"c","shards_and_ring"],
-        [2149398808,2149398868,".data","overlay_data_1"],
-        [2149398868,2149399336,".data","scenario15_dissolve_modes"],
-        [2149399336,2149400760,".data","overlay_data_2"]
+        [2149387268,2149398808,"c","orb_effect"],
+        [2149398808,2149400760,".data","orb_effect"]
       ],
       "units":[
         {"file":"src/overlays/scenario/sce15ef1/00/orb_effect.c","includes":["src","include","src/overlays/scenario/sce15ef1/00"],"key":"src/overlays/scenario/sce15ef1/00/orb_effect.c"},
-        {"file":"src/overlays/scenario/sce15ef1/00/overlay_data_1.c","includes":["src","include","src/overlays/scenario/sce15ef1/00"],"key":"src/overlays/scenario/sce15ef1/00/overlay_data_1.c"},
-        {"file":"src/overlays/scenario/sce15ef1/00/overlay_data_2.c","includes":["src","include","src/overlays/scenario/sce15ef1/00"],"key":"src/overlays/scenario/sce15ef1/00/overlay_data_2.c"},
-        {"file":"src/overlays/scenario/sce15ef1/00/overlay_header.c","includes":["src","include","src/overlays/scenario/sce15ef1/00"],"key":"src/overlays/scenario/sce15ef1/00/overlay_header.c"},
-        {"file":"src/overlays/scenario/sce15ef1/00/scenario15_dissolve_modes.c","includes":["src","include","src/overlays/scenario/sce15ef1/00"],"key":"src/overlays/scenario/sce15ef1/00/scenario15_dissolve_modes.c"},
-        {"file":"src/overlays/scenario/sce15ef1/00/shards_and_ring.c","includes":["src","include","src/overlays/scenario/sce15ef1/00"],"key":"src/overlays/scenario/sce15ef1/00/shards_and_ring.c"}
+        {"file":"src/overlays/scenario/sce15ef1/00/overlay_header.c","includes":["src","include","src/overlays/scenario/sce15ef1/00"],"key":"src/overlays/scenario/sce15ef1/00/overlay_header.c"}
       ]
     },
     {
@@ -18609,11 +18584,9 @@
       "subsegments":[
         [2149387264,2149387268,".data","overlay_header"],
         [2149387268,2149394352,"c","sce15ef3_00"],
-        [2149394352,2149394380,".data","overlay_data"],
-        [2149394380,2149394456,".data","sce15ef3_00"]
+        [2149394352,2149394456,".data","sce15ef3_00"]
       ],
       "units":[
-        {"file":"src/overlays/scenario/sce15ef3/00/overlay_data.c","includes":["src","include","src/overlays/scenario/sce15ef3/00"],"key":"src/overlays/scenario/sce15ef3/00/overlay_data.c"},
         {"file":"src/overlays/scenario/sce15ef3/00/overlay_header.c","includes":["src","include","src/overlays/scenario/sce15ef3/00"],"key":"src/overlays/scenario/sce15ef3/00/overlay_header.c"},
         {"file":"src/overlays/scenario/sce15ef3/00/sce15ef3_00.c","includes":["src","include","src/overlays/scenario/sce15ef3/00"],"key":"src/overlays/scenario/sce15ef3/00/sce15ef3_00.c"}
       ]
@@ -19024,49 +18997,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149542912,2149542916,".rodata","overlay_header"],
-        [2149542916,2149542972,".rodata","scene_frame"],
-        [2149542972,2149543156,".rodata","manor_courtyard"],
-        [2149543156,2149543204,".rodata","manor_area"],
-        [2149543204,2149543332,".rodata","battle_8"],
-        [2149543332,2149543436,".rodata","cedar_woods_house"],
-        [2149543436,2149543460,".rodata","battle_9"],
-        [2149543460,2149543492,".rodata","battle_10"],
-        [2149543492,2149543540,".rodata","battle_11"],
-        [2149543540,2149543596,".rodata","manor_cutscene"],
-        [2149543596,2149543692,".rodata","manor_roof"],
-        [2149543692,2149543892,".rodata","balio_sunder"],
-        [2149543892,2149544012,".rodata","cedar_woods_bunyan"],
-        [2149544012,2149544348,".rodata","scenario_triggers"],
-        [2149544348,2149547064,"c","scene_frame"],
-        [2149547064,2149548788,"c","manor_courtyard"],
-        [2149548788,2149549888,"c","manor_area"],
-        [2149549888,2149553004,"c","battle_8"],
-        [2149553004,2149553784,"c","cedar_woods_house"],
-        [2149553784,2149554176,"c","battle_9"],
-        [2149554176,2149555152,"c","battle_10"],
-        [2149555152,2149555876,"c","battle_11"],
-        [2149555876,2149556720,"c","manor_cutscene"],
-        [2149556720,2149557576,"c","manor_roof"],
-        [2149557576,2149560560,"c","balio_sunder"],
-        [2149560560,2149562052,"c","cedar_woods_bunyan"],
-        [2149562052,2149573228,"c","scenario_triggers"],
-        [2149573228,2149573500,".data","overlay_data"]
+        [2149542916,2149544348,".rodata","scene_frame"],
+        [2149544348,2149573228,"c","scene_frame"],
+        [2149573228,2149573500,".data","scene_frame"]
       ],
       "units":[
-        {"file":"src/overlays/scenario/scena02/00/balio_sunder.c","includes":["src","include","src/overlays/scenario/scena02/00"],"key":"src/overlays/scenario/scena02/00/balio_sunder.c"},
-        {"file":"src/overlays/scenario/scena02/00/battle_10.c","includes":["src","include","src/overlays/scenario/scena02/00"],"key":"src/overlays/scenario/scena02/00/battle_10.c"},
-        {"file":"src/overlays/scenario/scena02/00/battle_11.c","includes":["src","include","src/overlays/scenario/scena02/00"],"key":"src/overlays/scenario/scena02/00/battle_11.c"},
-        {"file":"src/overlays/scenario/scena02/00/battle_8.c","includes":["src","include","src/overlays/scenario/scena02/00"],"key":"src/overlays/scenario/scena02/00/battle_8.c"},
-        {"file":"src/overlays/scenario/scena02/00/battle_9.c","includes":["src","include","src/overlays/scenario/scena02/00"],"key":"src/overlays/scenario/scena02/00/battle_9.c"},
-        {"file":"src/overlays/scenario/scena02/00/cedar_woods_bunyan.c","includes":["src","include","src/overlays/scenario/scena02/00"],"key":"src/overlays/scenario/scena02/00/cedar_woods_bunyan.c"},
-        {"file":"src/overlays/scenario/scena02/00/cedar_woods_house.c","includes":["src","include","src/overlays/scenario/scena02/00"],"key":"src/overlays/scenario/scena02/00/cedar_woods_house.c"},
-        {"file":"src/overlays/scenario/scena02/00/manor_area.c","includes":["src","include","src/overlays/scenario/scena02/00"],"key":"src/overlays/scenario/scena02/00/manor_area.c"},
-        {"file":"src/overlays/scenario/scena02/00/manor_courtyard.c","includes":["src","include","src/overlays/scenario/scena02/00"],"key":"src/overlays/scenario/scena02/00/manor_courtyard.c"},
-        {"file":"src/overlays/scenario/scena02/00/manor_cutscene.c","includes":["src","include","src/overlays/scenario/scena02/00"],"key":"src/overlays/scenario/scena02/00/manor_cutscene.c"},
-        {"file":"src/overlays/scenario/scena02/00/manor_roof.c","includes":["src","include","src/overlays/scenario/scena02/00"],"key":"src/overlays/scenario/scena02/00/manor_roof.c"},
-        {"file":"src/overlays/scenario/scena02/00/overlay_data.c","includes":["src","include","src/overlays/scenario/scena02/00"],"key":"src/overlays/scenario/scena02/00/overlay_data.c"},
         {"file":"src/overlays/scenario/scena02/00/overlay_header.c","includes":["src","include","src/overlays/scenario/scena02/00"],"key":"src/overlays/scenario/scena02/00/overlay_header.c"},
-        {"file":"src/overlays/scenario/scena02/00/scenario_triggers.c","includes":["src","include","src/overlays/scenario/scena02/00"],"key":"src/overlays/scenario/scena02/00/scenario_triggers.c"},
         {"file":"src/overlays/scenario/scena02/00/scene_frame.c","includes":["src","include","src/overlays/scenario/scena02/00"],"key":"src/overlays/scenario/scena02/00/scene_frame.c"}
       ]
     },
@@ -19328,17 +19264,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149542912,2149542916,".data","overlay_header"],
-        [2149542916,2149543044,".rodata","scene_frame"],
-        [2149543044,2149543168,".rodata","scenario_triggers"],
-        [2149543168,2149552024,"c","scene_frame"],
-        [2149552024,2149556608,"c","scenario_triggers"],
-        [2149556608,2149556772,".data","scene_frame"],
-        [2149556772,2149557088,".data","overlay_data"]
+        [2149542916,2149543168,".rodata","scene_frame"],
+        [2149543168,2149556608,"c","scene_frame"],
+        [2149556608,2149557088,".data","scene_frame"]
       ],
       "units":[
-        {"file":"src/overlays/scenario/scena04/00/overlay_data.c","includes":["src","include","src/overlays/scenario/scena04/00"],"key":"src/overlays/scenario/scena04/00/overlay_data.c"},
         {"file":"src/overlays/scenario/scena04/00/overlay_header.c","includes":["src","include","src/overlays/scenario/scena04/00"],"key":"src/overlays/scenario/scena04/00/overlay_header.c"},
-        {"file":"src/overlays/scenario/scena04/00/scenario_triggers.c","includes":["src","include","src/overlays/scenario/scena04/00"],"key":"src/overlays/scenario/scena04/00/scenario_triggers.c"},
         {"file":"src/overlays/scenario/scena04/00/scene_frame.c","includes":["src","include","src/overlays/scenario/scena04/00"],"key":"src/overlays/scenario/scena04/00/scene_frame.c"}
       ]
     },
@@ -20009,8 +19940,7 @@
         [2149542916,2149542972,".rodata","scene_frame"],
         [2149542972,2149543052,".rodata","scene_mode3_run"],
         [2149543052,2149543100,".rodata","dauna_mine_worker"],
-        [2149543100,2149543136,".rodata","ogre_road"],
-        [2149543136,2149543140,".rodata","scena08_00_fill_2"],
+        [2149543100,2149543140,".rodata","ogre_road"],
         [2149543140,2149543752,".rodata","scenario_triggers"],
         [2149543752,2149560944,"c","scene_frame"],
         [2149560944,2149562528,"c","scene_mode3_run"],
@@ -20027,7 +19957,6 @@
         {"file":"src/overlays/scenario/scena08/00/overlay_data_1.c","includes":["src","include","src/overlays/scenario/scena08/00"],"key":"src/overlays/scenario/scena08/00/overlay_data_1.c"},
         {"file":"src/overlays/scenario/scena08/00/overlay_data_2.c","includes":["src","include","src/overlays/scenario/scena08/00"],"key":"src/overlays/scenario/scena08/00/overlay_data_2.c"},
         {"file":"src/overlays/scenario/scena08/00/overlay_header.c","includes":["src","include","src/overlays/scenario/scena08/00"],"key":"src/overlays/scenario/scena08/00/overlay_header.c"},
-        {"file":"src/overlays/scenario/scena08/00/scena08_00_fill_2.c","includes":["src","include","src/overlays/scenario/scena08/00"],"key":"src/overlays/scenario/scena08/00/scena08_00_fill_2.c"},
         {"file":"src/overlays/scenario/scena08/00/scenario_triggers.c","includes":["src","include","src/overlays/scenario/scena08/00"],"key":"src/overlays/scenario/scena08/00/scenario_triggers.c"},
         {"file":"src/overlays/scenario/scena08/00/scene_frame.c","includes":["src","include","src/overlays/scenario/scena08/00"],"key":"src/overlays/scenario/scena08/00/scene_frame.c"},
         {"file":"src/overlays/scenario/scena08/00/scene_mode3_run.c","includes":["src","include","src/overlays/scenario/scena08/00"],"key":"src/overlays/scenario/scena08/00/scene_mode3_run.c"}
@@ -20309,19 +20238,10 @@
       "subsegments":[
         [2149542912,2149543784,".rodata","scena10_00"],
         [2149543784,2149574604,"c","scena10_00"],
-        [2149574604,2149574668,".data","overlay_data_1"],
-        [2149574668,2149574704,".data","scene_actor_mode_handlers"],
-        [2149574704,2149574900,".data","overlay_data_2"],
-        [2149574900,2149575036,".data","scene_frame_handlers"],
-        [2149575036,2149575136,".data","overlay_data_3"]
+        [2149574604,2149575136,".data","scena10_00"]
       ],
       "units":[
-        {"file":"src/overlays/scenario/scena10/00/overlay_data_1.c","includes":["src","include","src/overlays/scenario/scena10/00"],"key":"src/overlays/scenario/scena10/00/overlay_data_1.c"},
-        {"file":"src/overlays/scenario/scena10/00/overlay_data_2.c","includes":["src","include","src/overlays/scenario/scena10/00"],"key":"src/overlays/scenario/scena10/00/overlay_data_2.c"},
-        {"file":"src/overlays/scenario/scena10/00/overlay_data_3.c","includes":["src","include","src/overlays/scenario/scena10/00"],"key":"src/overlays/scenario/scena10/00/overlay_data_3.c"},
-        {"file":"src/overlays/scenario/scena10/00/scena10_00.c","includes":["src","include","src/overlays/scenario/scena10/00"],"key":"src/overlays/scenario/scena10/00/scena10_00.c"},
-        {"file":"src/overlays/scenario/scena10/00/scene_actor_mode_handlers.c","includes":["src","include","src/overlays/scenario/scena10/00"],"key":"src/overlays/scenario/scena10/00/scene_actor_mode_handlers.c"},
-        {"file":"src/overlays/scenario/scena10/00/scene_frame_handlers.c","includes":["src","include","src/overlays/scenario/scena10/00"],"key":"src/overlays/scenario/scena10/00/scene_frame_handlers.c"}
+        {"file":"src/overlays/scenario/scena10/00/scena10_00.c","includes":["src","include","src/overlays/scenario/scena10/00"],"key":"src/overlays/scenario/scena10/00/scena10_00.c"}
       ]
     },
     {
@@ -20551,19 +20471,14 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149542912,2149542924,".rodata","overlay_header"],
-        [2149542924,2149543692,".rodata","scene_frame"],
-        [2149543692,2149544308,".rodata","scenario_triggers"],
-        [2149544308,2149558236,"c","scene_frame"],
-        [2149558236,2149568888,"c","scenario_triggers"],
-        [2149568888,2149569004,".data","scene_actor_mode_handlers"],
-        [2149569004,2149569160,".data","overlay_data"],
+        [2149542924,2149544308,".rodata","scene_frame"],
+        [2149544308,2149568888,"c","scene_frame"],
+        [2149568888,2149569160,".data","scene_actor_mode_handlers"],
         [2149569160,2149569162,".data","overlay_data_tail"]
       ],
       "units":[
-        {"file":"src/overlays/scenario/scena12/00/overlay_data.c","includes":["src","include","src/overlays/scenario/scena12/00"],"key":"src/overlays/scenario/scena12/00/overlay_data.c"},
         {"file":"src/overlays/scenario/scena12/00/overlay_data_tail.c","includes":["src","include","src/overlays/scenario/scena12/00"],"key":"src/overlays/scenario/scena12/00/overlay_data_tail.c"},
         {"file":"src/overlays/scenario/scena12/00/overlay_header.c","includes":["src","include","src/overlays/scenario/scena12/00"],"key":"src/overlays/scenario/scena12/00/overlay_header.c"},
-        {"file":"src/overlays/scenario/scena12/00/scenario_triggers.c","includes":["src","include","src/overlays/scenario/scena12/00"],"key":"src/overlays/scenario/scena12/00/scenario_triggers.c"},
         {"file":"src/overlays/scenario/scena12/00/scene_actor_mode_handlers.c","includes":["src","include","src/overlays/scenario/scena12/00"],"key":"src/overlays/scenario/scena12/00/scene_actor_mode_handlers.c"},
         {"file":"src/overlays/scenario/scena12/00/scene_frame.c","includes":["src","include","src/overlays/scenario/scena12/00"],"key":"src/overlays/scenario/scena12/00/scene_frame.c"}
       ]
@@ -20662,8 +20577,7 @@
         [2149542912,2149542916,".data","overlay_header"],
         [2149542916,2149543092,".rodata","scene_frame"],
         [2149543092,2149543292,".rodata","scene_mode4_run"],
-        [2149543292,2149543416,".rodata","dragnier_surface"],
-        [2149543416,2149543420,".rodata","scena13_00_fill_2"],
+        [2149543292,2149543420,".rodata","dragnier_surface"],
         [2149543420,2149543588,".rodata","scenario_triggers"],
         [2149543588,2149553520,"c","scene_frame"],
         [2149553520,2149555992,"c","scene_mode4_run"],
@@ -20677,7 +20591,6 @@
         {"file":"src/overlays/scenario/scena13/00/dragnier_surface.c","includes":["src","include","src/overlays/scenario/scena13/00"],"key":"src/overlays/scenario/scena13/00/dragnier_surface.c"},
         {"file":"src/overlays/scenario/scena13/00/overlay_data.c","includes":["src","include","src/overlays/scenario/scena13/00"],"key":"src/overlays/scenario/scena13/00/overlay_data.c"},
         {"file":"src/overlays/scenario/scena13/00/overlay_header.c","includes":["src","include","src/overlays/scenario/scena13/00"],"key":"src/overlays/scenario/scena13/00/overlay_header.c"},
-        {"file":"src/overlays/scenario/scena13/00/scena13_00_fill_2.c","includes":["src","include","src/overlays/scenario/scena13/00"],"key":"src/overlays/scenario/scena13/00/scena13_00_fill_2.c"},
         {"file":"src/overlays/scenario/scena13/00/scenario_triggers.c","includes":["src","include","src/overlays/scenario/scena13/00"],"key":"src/overlays/scenario/scena13/00/scenario_triggers.c"},
         {"file":"src/overlays/scenario/scena13/00/scenario_triggers_data.c","includes":["src","include","src/overlays/scenario/scena13/00"],"key":"src/overlays/scenario/scena13/00/scenario_triggers_data.c"},
         {"file":"src/overlays/scenario/scena13/00/scene_frame.c","includes":["src","include","src/overlays/scenario/scena13/00"],"key":"src/overlays/scenario/scena13/00/scene_frame.c"},
@@ -21082,21 +20995,13 @@
         [2149542912,2149542916,".data","overlay_header"],
         [2149542916,2149545748,".data","overlay_data_1"],
         [2149545748,2149553960,"c","scena17_00"],
-        [2149553960,2149553980,".data","overlay_data_2"],
-        [2149553980,2149554136,".data","scene_ending_start_handlers"],
-        [2149554136,2149555644,".data","overlay_data_3"],
-        [2149555644,2149555664,".data","scene_save_menu_handlers"],
-        [2149555664,2149555676,".data","overlay_data_4"]
+        [2149553960,2149555676,".data","overlay_data_2"]
       ],
       "units":[
         {"file":"src/overlays/scenario/scena17/00/overlay_data_1.c","includes":["src","include","src/overlays/scenario/scena17/00"],"key":"src/overlays/scenario/scena17/00/overlay_data_1.c"},
         {"file":"src/overlays/scenario/scena17/00/overlay_data_2.c","includes":["src","include","src/overlays/scenario/scena17/00"],"key":"src/overlays/scenario/scena17/00/overlay_data_2.c"},
-        {"file":"src/overlays/scenario/scena17/00/overlay_data_3.c","includes":["src","include","src/overlays/scenario/scena17/00"],"key":"src/overlays/scenario/scena17/00/overlay_data_3.c"},
-        {"file":"src/overlays/scenario/scena17/00/overlay_data_4.c","includes":["src","include","src/overlays/scenario/scena17/00"],"key":"src/overlays/scenario/scena17/00/overlay_data_4.c"},
         {"file":"src/overlays/scenario/scena17/00/overlay_header.c","includes":["src","include","src/overlays/scenario/scena17/00"],"key":"src/overlays/scenario/scena17/00/overlay_header.c"},
-        {"file":"src/overlays/scenario/scena17/00/scena17_00.c","includes":["src","include","src/overlays/scenario/scena17/00"],"key":"src/overlays/scenario/scena17/00/scena17_00.c"},
-        {"file":"src/overlays/scenario/scena17/00/scene_ending_start_handlers.c","includes":["src","include","src/overlays/scenario/scena17/00"],"key":"src/overlays/scenario/scena17/00/scene_ending_start_handlers.c"},
-        {"file":"src/overlays/scenario/scena17/00/scene_save_menu_handlers.c","includes":["src","include","src/overlays/scenario/scena17/00"],"key":"src/overlays/scenario/scena17/00/scene_save_menu_handlers.c"}
+        {"file":"src/overlays/scenario/scena17/00/scena17_00.c","includes":["src","include","src/overlays/scenario/scena17/00"],"key":"src/overlays/scenario/scena17/00/scena17_00.c"}
       ]
     },
     {
@@ -21132,13 +21037,9 @@
       "subsegments":[
         [2149542912,2149542916,".data","overlay_header"],
         [2149542916,2149543256,"c","scena18_00"],
-        [2149543256,2149543276,".data","overlay_data_2"],
-        [2149543276,2149543288,".data","scena18_00"],
-        [2149543288,2149543304,".data","overlay_data_3"]
+        [2149543256,2149543304,".data","scena18_00"]
       ],
       "units":[
-        {"file":"src/overlays/scenario/scena18/00/overlay_data_2.c","includes":["src","include","src/overlays/scenario/scena18/00"],"key":"src/overlays/scenario/scena18/00/overlay_data_2.c"},
-        {"file":"src/overlays/scenario/scena18/00/overlay_data_3.c","includes":["src","include","src/overlays/scenario/scena18/00"],"key":"src/overlays/scenario/scena18/00/overlay_data_3.c"},
         {"file":"src/overlays/scenario/scena18/00/overlay_header.c","includes":["src","include","src/overlays/scenario/scena18/00"],"key":"src/overlays/scenario/scena18/00/overlay_header.c"},
         {"file":"src/overlays/scenario/scena18/00/scena18_00.c","includes":["src","include","src/overlays/scenario/scena18/00"],"key":"src/overlays/scenario/scena18/00/scena18_00.c"}
       ]
@@ -21176,13 +21077,9 @@
       "subsegments":[
         [2149542912,2149542916,".data","overlay_header"],
         [2149542916,2149543356,"c","scena19_00"],
-        [2149543356,2149543376,".data","overlay_data_2"],
-        [2149543376,2149543388,".data","scena19_00"],
-        [2149543388,2149543404,".data","overlay_data_3"]
+        [2149543356,2149543404,".data","scena19_00"]
       ],
       "units":[
-        {"file":"src/overlays/scenario/scena19/00/overlay_data_2.c","includes":["src","include","src/overlays/scenario/scena19/00"],"key":"src/overlays/scenario/scena19/00/overlay_data_2.c"},
-        {"file":"src/overlays/scenario/scena19/00/overlay_data_3.c","includes":["src","include","src/overlays/scenario/scena19/00"],"key":"src/overlays/scenario/scena19/00/overlay_data_3.c"},
         {"file":"src/overlays/scenario/scena19/00/overlay_header.c","includes":["src","include","src/overlays/scenario/scena19/00"],"key":"src/overlays/scenario/scena19/00/overlay_header.c"},
         {"file":"src/overlays/scenario/scena19/00/scena19_00.c","includes":["src","include","src/overlays/scenario/scena19/00"],"key":"src/overlays/scenario/scena19/00/scena19_00.c"}
       ]
@@ -21793,18 +21690,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149527648,"c","area016_13"],
-        [2149527648,2149527788,"c","area_scene_init_actor"],
-        [2149527788,2149531844,"c","area_screen"],
-        [2149531844,2149535100,"c","area_flock"],
-        [2149535100,2149536226,".data","fishing_spots"]
+        [2149526532,2149535100,"c","area016_13"],
+        [2149535100,2149536226,".data","area016_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area016/13/area016_13.c","includes":["src","include","src/overlays/area/area016/13"],"key":"src/overlays/area/area016/13/area016_13.c"},
-        {"file":"src/overlays/area/area016/13/area_flock.c","includes":["src","include","src/overlays/area/area016/13"],"key":"src/overlays/area/area016/13/area_flock.c"},
-        {"file":"src/overlays/area/area016/13/area_scene_init_actor.c","includes":["src","include","src/overlays/area/area016/13"],"key":"src/overlays/area/area016/13/area_scene_init_actor.c"},
-        {"file":"src/overlays/area/area016/13/area_screen.c","includes":["src","include","src/overlays/area/area016/13"],"key":"src/overlays/area/area016/13/area_screen.c"},
-        {"file":"src/overlays/area/area016/13/fishing_spots.c","includes":["src","include","src/overlays/area/area016/13"],"key":"src/overlays/area/area016/13/fishing_spots.c"},
         {"file":"src/overlays/area/area016/13/overlay_header.c","includes":["src","include","src/overlays/area/area016/13"],"key":"src/overlays/area/area016/13/overlay_header.c"}
       ]
     },
@@ -22272,15 +22162,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149526556,".rodata","wall_trail"],
-        [2149526556,2149526576,".rodata","event_state"],
-        [2149526576,2149529932,"c","wall_trail"],
-        [2149529932,2149530292,"c","event_state"],
-        [2149530292,2149530316,".data","wall_trail"],
-        [2149530316,2149535076,".data","wall_trail"]
+        [2149526532,2149526576,".rodata","wall_trail"],
+        [2149526576,2149530292,"c","wall_trail"],
+        [2149530292,2149535076,".data","wall_trail"]
       ],
       "units":[
-        {"file":"src/overlays/area/area027/13/event_state.c","includes":["src","include","src/overlays/area/area027/13"],"key":"src/overlays/area/area027/13/event_state.c"},
         {"file":"src/overlays/area/area027/13/overlay_header.c","includes":["src","include","src/overlays/area/area027/13"],"key":"src/overlays/area/area027/13/overlay_header.c"},
         {"file":"src/overlays/area/area027/13/wall_trail.c","includes":["src","include","src/overlays/area/area027/13"],"key":"src/overlays/area/area027/13/wall_trail.c"}
       ]
@@ -22939,14 +22825,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".data","area032_13"],
-        [2149526532,2149529012,"c","area032_13"],
-        [2149529012,2149531500,"c","area_palette_fades"],
-        [2149531500,2149533952,".rodata","area032_13"],
-        [2149533952,2149533968,".rodata","area_palette_fades"]
+        [2149526532,2149531500,"c","area032_13"],
+        [2149531500,2149533968,".rodata","area032_13"]
       ],
       "units":[
-        {"file":"src/overlays/area/area032/13/area032_13.c","includes":["src","include","src/overlays/area/area032/13"],"key":"src/overlays/area/area032/13/area032_13.c"},
-        {"file":"src/overlays/area/area032/13/area_palette_fades.c","includes":["src","include","src/overlays/area/area032/13"],"key":"src/overlays/area/area032/13/area_palette_fades.c"}
+        {"file":"src/overlays/area/area032/13/area032_13.c","includes":["src","include","src/overlays/area/area032/13"],"key":"src/overlays/area/area032/13/area032_13.c"}
       ]
     },
     {
@@ -23017,24 +22900,14 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149527444,"c","area033_13"],
-        [2149527444,2149527584,"c","area_scene_init_actor"],
-        [2149527584,2149531640,"c","area_screen"],
-        [2149531640,2149534896,"c","area_flock"],
+        [2149526532,2149534896,"c","area033_13"],
         [2149534896,2149534920,".data","payload"],
-        [2149534920,2149535588,".data","overlay_data_1"],
-        [2149535588,2149535772,".data","area033_13_handlers"],
-        [2149535772,2149535804,".data","overlay_data_2"],
+        [2149534920,2149535804,".data","overlay_data_1"],
         [2149535804,2149535814,".data","overlay_data_tail"]
       ],
       "units":[
         {"file":"src/overlays/area/area033/13/area033_13.c","includes":["src","include","src/overlays/area/area033/13"],"key":"src/overlays/area/area033/13/area033_13.c"},
-        {"file":"src/overlays/area/area033/13/area033_13_handlers.c","includes":["src","include","src/overlays/area/area033/13"],"key":"src/overlays/area/area033/13/area033_13_handlers.c"},
-        {"file":"src/overlays/area/area033/13/area_flock.c","includes":["src","include","src/overlays/area/area033/13"],"key":"src/overlays/area/area033/13/area_flock.c"},
-        {"file":"src/overlays/area/area033/13/area_scene_init_actor.c","includes":["src","include","src/overlays/area/area033/13"],"key":"src/overlays/area/area033/13/area_scene_init_actor.c"},
-        {"file":"src/overlays/area/area033/13/area_screen.c","includes":["src","include","src/overlays/area/area033/13"],"key":"src/overlays/area/area033/13/area_screen.c"},
         {"file":"src/overlays/area/area033/13/overlay_data_1.c","includes":["src","include","src/overlays/area/area033/13"],"key":"src/overlays/area/area033/13/overlay_data_1.c"},
-        {"file":"src/overlays/area/area033/13/overlay_data_2.c","includes":["src","include","src/overlays/area/area033/13"],"key":"src/overlays/area/area033/13/overlay_data_2.c"},
         {"file":"src/overlays/area/area033/13/overlay_data_tail.c","includes":["src","include","src/overlays/area/area033/13"],"key":"src/overlays/area/area033/13/overlay_data_tail.c"},
         {"file":"src/overlays/area/area033/13/overlay_header.c","includes":["src","include","src/overlays/area/area033/13"],"key":"src/overlays/area/area033/13/overlay_header.c"},
         {"file":"src/overlays/area/area033/13/payload.c","includes":["src","include","src/overlays/area/area033/13"],"key":"src/overlays/area/area033/13/payload.c"}
@@ -23374,18 +23247,12 @@
       "subsegments":[
         [2149526528,2149526532,".rodata","area041_13"],
         [2149526532,2149532360,"c","area041_13"],
-        [2149532360,2149532380,".data","overlay_data_1"],
-        [2149532380,2149532424,".data","area041_13_handlers"],
-        [2149532424,2149537404,".data","overlay_data_2"],
-        [2149537404,2149537420,".data","area_sub_step_handlers"],
+        [2149532360,2149537420,".data","overlay_data_1"],
         [2149537420,2149537422,".data","overlay_data_tail"]
       ],
       "units":[
         {"file":"src/overlays/area/area041/13/area041_13.c","includes":["src","include","src/overlays/area/area041/13"],"key":"src/overlays/area/area041/13/area041_13.c"},
-        {"file":"src/overlays/area/area041/13/area041_13_handlers.c","includes":["src","include","src/overlays/area/area041/13"],"key":"src/overlays/area/area041/13/area041_13_handlers.c"},
-        {"file":"src/overlays/area/area041/13/area_sub_step_handlers.c","includes":["src","include","src/overlays/area/area041/13"],"key":"src/overlays/area/area041/13/area_sub_step_handlers.c"},
         {"file":"src/overlays/area/area041/13/overlay_data_1.c","includes":["src","include","src/overlays/area/area041/13"],"key":"src/overlays/area/area041/13/overlay_data_1.c"},
-        {"file":"src/overlays/area/area041/13/overlay_data_2.c","includes":["src","include","src/overlays/area/area041/13"],"key":"src/overlays/area/area041/13/overlay_data_2.c"},
         {"file":"src/overlays/area/area041/13/overlay_data_tail.c","includes":["src","include","src/overlays/area/area041/13"],"key":"src/overlays/area/area041/13/overlay_data_tail.c"}
       ]
     },
@@ -23519,15 +23386,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149526620,".rodata","area044_13"],
-        [2149526620,2149526704,".rodata","area_scene_event_step"],
-        [2149526704,2149529408,"c","area044_13"],
-        [2149529408,2149530044,"c","area_scene_event_step"],
+        [2149526532,2149526704,".rodata","area044_13"],
+        [2149526704,2149530044,"c","area044_13"],
         [2149530044,2149531608,".data","area044_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area044/13/area044_13.c","includes":["src","include","src/overlays/area/area044/13"],"key":"src/overlays/area/area044/13/area044_13.c"},
-        {"file":"src/overlays/area/area044/13/area_scene_event_step.c","includes":["src","include","src/overlays/area/area044/13"],"key":"src/overlays/area/area044/13/area_scene_event_step.c"},
         {"file":"src/overlays/area/area044/13/overlay_header.c","includes":["src","include","src/overlays/area/area044/13"],"key":"src/overlays/area/area044/13/overlay_header.c"}
       ]
     },
@@ -23600,13 +23464,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149531844,"c","area045_13"],
-        [2149531844,2149535100,"c","area_flock"],
+        [2149526532,2149535100,"c","area045_13"],
         [2149535100,2149536794,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area045/13/area045_13.c","includes":["src","include","src/overlays/area/area045/13"],"key":"src/overlays/area/area045/13/area045_13.c"},
-        {"file":"src/overlays/area/area045/13/area_flock.c","includes":["src","include","src/overlays/area/area045/13"],"key":"src/overlays/area/area045/13/area_flock.c"},
         {"file":"src/overlays/area/area045/13/overlay_header.c","includes":["src","include","src/overlays/area/area045/13"],"key":"src/overlays/area/area045/13/overlay_header.c"},
         {"file":"src/overlays/area/area045/13/payload.c","includes":["src","include","src/overlays/area/area045/13"],"key":"src/overlays/area/area045/13/payload.c"}
       ]
@@ -23753,11 +23615,10 @@
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
         [2149526532,2149535068,"c","area048_13"],
-        [2149535068,2149540856,".data","overlay_data"]
+        [2149535068,2149540856,".data","area048_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area048/13/area048_13.c","includes":["src","include","src/overlays/area/area048/13"],"key":"src/overlays/area/area048/13/area048_13.c"},
-        {"file":"src/overlays/area/area048/13/overlay_data.c","includes":["src","include","src/overlays/area/area048/13"],"key":"src/overlays/area/area048/13/overlay_data.c"},
         {"file":"src/overlays/area/area048/13/overlay_header.c","includes":["src","include","src/overlays/area/area048/13"],"key":"src/overlays/area/area048/13/overlay_header.c"}
       ]
     },
@@ -23814,12 +23675,10 @@
       "subsegments":[
         [2148626432,2148626436,".data","payload"],
         [2148626436,2148630924,"c","area049_13"],
-        [2148630924,2148630976,".data","area049_13"],
-        [2148630976,2148631008,".data","overlay_data_2"]
+        [2148630924,2148631008,".data","area049_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area049/13/area049_13.c","includes":["src","include","src/overlays/area/area049/13"],"key":"src/overlays/area/area049/13/area049_13.c"},
-        {"file":"src/overlays/area/area049/13/overlay_data_2.c","includes":["src","include","src/overlays/area/area049/13"],"key":"src/overlays/area/area049/13/overlay_data_2.c"},
         {"file":"src/overlays/area/area049/13/payload.c","includes":["src","include","src/overlays/area/area049/13"],"key":"src/overlays/area/area049/13/payload.c"}
       ]
     },
@@ -24434,14 +24293,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
-        [2149526532,2149531900,"c","area065_13"],
-        [2149531900,2149535156,"c","area_flock"],
-        [2149535156,2149536544,".data","area065_13"],
-        [2149536544,2149536598,".data","area_flock"]
+        [2149526532,2149535156,"c","area065_13"],
+        [2149535156,2149536598,".data","area065_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area065/13/area065_13.c","includes":["src","include","src/overlays/area/area065/13"],"key":"src/overlays/area/area065/13/area065_13.c"},
-        {"file":"src/overlays/area/area065/13/area_flock.c","includes":["src","include","src/overlays/area/area065/13"],"key":"src/overlays/area/area065/13/area_flock.c"},
         {"file":"src/overlays/area/area065/13/overlay_header.c","includes":["src","include","src/overlays/area/area065/13"],"key":"src/overlays/area/area065/13/overlay_header.c"}
       ]
     },
@@ -24895,12 +24751,10 @@
         [2149526528,2149526532,".data","overlay_header"],
         [2149526532,2149526688,".rodata","area075_13"],
         [2149526688,2149535700,"c","area075_13"],
-        [2149535700,2149535712,".data","area075_13"],
-        [2149535712,2149538004,".data","overlay_data"]
+        [2149535700,2149538004,".data","area075_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area075/13/area075_13.c","includes":["src","include","src/overlays/area/area075/13"],"key":"src/overlays/area/area075/13/area075_13.c"},
-        {"file":"src/overlays/area/area075/13/overlay_data.c","includes":["src","include","src/overlays/area/area075/13"],"key":"src/overlays/area/area075/13/overlay_data.c"},
         {"file":"src/overlays/area/area075/13/overlay_header.c","includes":["src","include","src/overlays/area/area075/13"],"key":"src/overlays/area/area075/13/overlay_header.c"}
       ]
     },
@@ -25292,12 +25146,10 @@
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
         [2149526532,2149537588,"c","area082_13"],
-        [2149537588,2149537676,".data","area082_13"],
-        [2149537676,2149540588,".data","overlay_data"]
+        [2149537588,2149540588,".data","area082_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area082/13/area082_13.c","includes":["src","include","src/overlays/area/area082/13"],"key":"src/overlays/area/area082/13/area082_13.c"},
-        {"file":"src/overlays/area/area082/13/overlay_data.c","includes":["src","include","src/overlays/area/area082/13"],"key":"src/overlays/area/area082/13/overlay_data.c"},
         {"file":"src/overlays/area/area082/13/overlay_header.c","includes":["src","include","src/overlays/area/area082/13"],"key":"src/overlays/area/area082/13/overlay_header.c"}
       ]
     },
@@ -25448,14 +25300,10 @@
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
         [2149526532,2149529164,"c","area086_13"],
-        [2149529164,2149529176,".data","overlay_data_1"],
-        [2149529176,2149529188,".data","area086_13"],
-        [2149529188,2149530884,".data","overlay_data_2"]
+        [2149529164,2149530884,".data","area086_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area086/13/area086_13.c","includes":["src","include","src/overlays/area/area086/13"],"key":"src/overlays/area/area086/13/area086_13.c"},
-        {"file":"src/overlays/area/area086/13/overlay_data_1.c","includes":["src","include","src/overlays/area/area086/13"],"key":"src/overlays/area/area086/13/overlay_data_1.c"},
-        {"file":"src/overlays/area/area086/13/overlay_data_2.c","includes":["src","include","src/overlays/area/area086/13"],"key":"src/overlays/area/area086/13/overlay_data_2.c"},
         {"file":"src/overlays/area/area086/13/overlay_header.c","includes":["src","include","src/overlays/area/area086/13"],"key":"src/overlays/area/area086/13/overlay_header.c"}
       ]
     },
@@ -25534,20 +25382,14 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149531896,"c","area087_13"],
-        [2149531896,2149535148,"c","area_flock"],
+        [2149526532,2149535148,"c","area087_13"],
         [2149535148,2149535188,".data","payload"],
-        [2149535188,2149537588,".data","overlay_data_1"],
-        [2149537588,2149537772,".data","area087_13_handlers"],
-        [2149537772,2149537804,".data","overlay_data_2"],
+        [2149535188,2149537804,".data","overlay_data_1"],
         [2149537804,2149537814,".data","overlay_data_tail"]
       ],
       "units":[
         {"file":"src/overlays/area/area087/13/area087_13.c","includes":["src","include","src/overlays/area/area087/13"],"key":"src/overlays/area/area087/13/area087_13.c"},
-        {"file":"src/overlays/area/area087/13/area087_13_handlers.c","includes":["src","include","src/overlays/area/area087/13"],"key":"src/overlays/area/area087/13/area087_13_handlers.c"},
-        {"file":"src/overlays/area/area087/13/area_flock.c","includes":["src","include","src/overlays/area/area087/13"],"key":"src/overlays/area/area087/13/area_flock.c"},
         {"file":"src/overlays/area/area087/13/overlay_data_1.c","includes":["src","include","src/overlays/area/area087/13"],"key":"src/overlays/area/area087/13/overlay_data_1.c"},
-        {"file":"src/overlays/area/area087/13/overlay_data_2.c","includes":["src","include","src/overlays/area/area087/13"],"key":"src/overlays/area/area087/13/overlay_data_2.c"},
         {"file":"src/overlays/area/area087/13/overlay_data_tail.c","includes":["src","include","src/overlays/area/area087/13"],"key":"src/overlays/area/area087/13/overlay_data_tail.c"},
         {"file":"src/overlays/area/area087/13/overlay_header.c","includes":["src","include","src/overlays/area/area087/13"],"key":"src/overlays/area/area087/13/overlay_header.c"},
         {"file":"src/overlays/area/area087/13/payload.c","includes":["src","include","src/overlays/area/area087/13"],"key":"src/overlays/area/area087/13/payload.c"}
@@ -25641,8 +25483,7 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
-        [2149526532,2149534760,"c","area088_13"],
-        [2149534760,2149538012,"c","area_flock"],
+        [2149526532,2149538012,"c","area088_13"],
         [2149538012,2149538076,".data","area088_13"],
         [2149538076,2149540256,".data","overlay_data_1"],
         [2149540256,2149540440,".data","area088_13_handlers"],
@@ -25652,7 +25493,6 @@
       "units":[
         {"file":"src/overlays/area/area088/13/area088_13.c","includes":["src","include","src/overlays/area/area088/13"],"key":"src/overlays/area/area088/13/area088_13.c"},
         {"file":"src/overlays/area/area088/13/area088_13_handlers.c","includes":["src","include","src/overlays/area/area088/13"],"key":"src/overlays/area/area088/13/area088_13_handlers.c"},
-        {"file":"src/overlays/area/area088/13/area_flock.c","includes":["src","include","src/overlays/area/area088/13"],"key":"src/overlays/area/area088/13/area_flock.c"},
         {"file":"src/overlays/area/area088/13/overlay_data_1.c","includes":["src","include","src/overlays/area/area088/13"],"key":"src/overlays/area/area088/13/overlay_data_1.c"},
         {"file":"src/overlays/area/area088/13/overlay_data_2.c","includes":["src","include","src/overlays/area/area088/13"],"key":"src/overlays/area/area088/13/overlay_data_2.c"},
         {"file":"src/overlays/area/area088/13/overlay_data_tail.c","includes":["src","include","src/overlays/area/area088/13"],"key":"src/overlays/area/area088/13/overlay_data_tail.c"},
@@ -25923,12 +25763,10 @@
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
         [2149526532,2149529220,"c","area095_13"],
-        [2149529220,2149529236,".data","area095_13"],
-        [2149529236,2149531292,".data","overlay_data"]
+        [2149529220,2149531292,".data","area095_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area095/13/area095_13.c","includes":["src","include","src/overlays/area/area095/13"],"key":"src/overlays/area/area095/13/area095_13.c"},
-        {"file":"src/overlays/area/area095/13/overlay_data.c","includes":["src","include","src/overlays/area/area095/13"],"key":"src/overlays/area/area095/13/overlay_data.c"},
         {"file":"src/overlays/area/area095/13/overlay_header.c","includes":["src","include","src/overlays/area/area095/13"],"key":"src/overlays/area/area095/13/overlay_header.c"}
       ]
     },
@@ -25968,12 +25806,10 @@
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
         [2149526532,2149529108,"c","area096_13"],
-        [2149529108,2149529124,".data","area096_13"],
-        [2149529124,2149531152,".data","overlay_data"]
+        [2149529108,2149531152,".data","area096_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area096/13/area096_13.c","includes":["src","include","src/overlays/area/area096/13"],"key":"src/overlays/area/area096/13/area096_13.c"},
-        {"file":"src/overlays/area/area096/13/overlay_data.c","includes":["src","include","src/overlays/area/area096/13"],"key":"src/overlays/area/area096/13/overlay_data.c"},
         {"file":"src/overlays/area/area096/13/overlay_header.c","includes":["src","include","src/overlays/area/area096/13"],"key":"src/overlays/area/area096/13/overlay_header.c"}
       ]
     },
@@ -26101,23 +25937,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
-        [2149526532,2149533420,"c","area098_13"],
-        [2149533420,2149533928,"c","gfx_draw_color_fan"],
-        [2149533928,2149536700,"c","area_deis_motes"],
-        [2149536700,2149537152,"c","area_draw_spawn_slot"],
-        [2149537152,2149539672,"c","area_spin_triangle"],
-        [2149539672,2149539688,".data","overlay_data_1"],
-        [2149539688,2149539772,".data","area098_13"],
-        [2149539772,2149541156,".data","overlay_data_2"]
+        [2149526532,2149539672,"c","area098_13"],
+        [2149539672,2149541156,".data","area098_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area098/13/area098_13.c","includes":["src","include","src/overlays/area/area098/13"],"key":"src/overlays/area/area098/13/area098_13.c"},
-        {"file":"src/overlays/area/area098/13/area_deis_motes.c","includes":["src","include","src/overlays/area/area098/13"],"key":"src/overlays/area/area098/13/area_deis_motes.c"},
-        {"file":"src/overlays/area/area098/13/area_draw_spawn_slot.c","includes":["src","include","src/overlays/area/area098/13"],"key":"src/overlays/area/area098/13/area_draw_spawn_slot.c"},
-        {"file":"src/overlays/area/area098/13/area_spin_triangle.c","includes":["src","include","src/overlays/area/area098/13"],"key":"src/overlays/area/area098/13/area_spin_triangle.c"},
-        {"file":"src/overlays/area/area098/13/gfx_draw_color_fan.c","includes":["src","include","src/overlays/area/area098/13"],"key":"src/overlays/area/area098/13/gfx_draw_color_fan.c"},
-        {"file":"src/overlays/area/area098/13/overlay_data_1.c","includes":["src","include","src/overlays/area/area098/13"],"key":"src/overlays/area/area098/13/overlay_data_1.c"},
-        {"file":"src/overlays/area/area098/13/overlay_data_2.c","includes":["src","include","src/overlays/area/area098/13"],"key":"src/overlays/area/area098/13/overlay_data_2.c"},
         {"file":"src/overlays/area/area098/13/overlay_header.c","includes":["src","include","src/overlays/area/area098/13"],"key":"src/overlays/area/area098/13/overlay_header.c"}
       ]
     },
@@ -26166,14 +25990,12 @@
         [2149526532,2149527196,"c","area099_13"],
         [2149527196,2149527508,"c","area_actor_hop"],
         [2149527508,2149527884,"c","area_hop_step"],
-        [2149527884,2149534088,".data","overlay_data"],
-        [2149534088,2149534120,".data","area_rise_handlers"]
+        [2149527884,2149534120,".data","overlay_data"]
       ],
       "units":[
         {"file":"src/overlays/area/area099/13/area099_13.c","includes":["src","include","src/overlays/area/area099/13"],"key":"src/overlays/area/area099/13/area099_13.c"},
         {"file":"src/overlays/area/area099/13/area_actor_hop.c","includes":["src","include","src/overlays/area/area099/13"],"key":"src/overlays/area/area099/13/area_actor_hop.c"},
         {"file":"src/overlays/area/area099/13/area_hop_step.c","includes":["src","include","src/overlays/area/area099/13"],"key":"src/overlays/area/area099/13/area_hop_step.c"},
-        {"file":"src/overlays/area/area099/13/area_rise_handlers.c","includes":["src","include","src/overlays/area/area099/13"],"key":"src/overlays/area/area099/13/area_rise_handlers.c"},
         {"file":"src/overlays/area/area099/13/overlay_data.c","includes":["src","include","src/overlays/area/area099/13"],"key":"src/overlays/area/area099/13/overlay_data.c"},
         {"file":"src/overlays/area/area099/13/overlay_header.c","includes":["src","include","src/overlays/area/area099/13"],"key":"src/overlays/area/area099/13/overlay_header.c"}
       ]
@@ -26240,15 +26062,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
-        [2149526532,2149526556,".rodata","area100_13"],
-        [2149526556,2149526576,".rodata","area_light_pillar"],
-        [2149526576,2149529816,"c","area100_13"],
-        [2149529816,2149531772,"c","area_light_pillar"],
+        [2149526532,2149526576,".rodata","area100_13"],
+        [2149526576,2149531772,"c","area100_13"],
         [2149531772,2149535600,".data","area100_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area100/13/area100_13.c","includes":["src","include","src/overlays/area/area100/13"],"key":"src/overlays/area/area100/13/area100_13.c"},
-        {"file":"src/overlays/area/area100/13/area_light_pillar.c","includes":["src","include","src/overlays/area/area100/13"],"key":"src/overlays/area/area100/13/area_light_pillar.c"},
         {"file":"src/overlays/area/area100/13/overlay_header.c","includes":["src","include","src/overlays/area/area100/13"],"key":"src/overlays/area/area100/13/overlay_header.c"}
       ]
     },
@@ -26509,21 +26328,13 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526548,".data","overlay_header"],
-        [2149526548,2149527844,"c","area104_14"],
-        [2149527844,2149527984,"c","area_scene_init_actor"],
-        [2149527984,2149532040,"c","area_screen"],
-        [2149532040,2149532216,"c","area_draw_hud_banner"],
-        [2149532216,2149542272,"c","area_tidal_caves"],
+        [2149526548,2149542272,"c","area104_14"],
         [2149542272,2149542276,".data","payload"],
         [2149542276,2149542748,".data","area_load"]
       ],
       "units":[
         {"file":"src/overlays/area/area104/14/area104_14.c","includes":["src","include","src/overlays/area/area104/14"],"key":"src/overlays/area/area104/14/area104_14.c"},
-        {"file":"src/overlays/area/area104/14/area_draw_hud_banner.c","includes":["src","include","src/overlays/area/area104/14"],"key":"src/overlays/area/area104/14/area_draw_hud_banner.c"},
         {"file":"src/overlays/area/area104/14/area_load.c","includes":["src","include","src/overlays/area/area104/14"],"key":"src/overlays/area/area104/14/area_load.c"},
-        {"file":"src/overlays/area/area104/14/area_scene_init_actor.c","includes":["src","include","src/overlays/area/area104/14"],"key":"src/overlays/area/area104/14/area_scene_init_actor.c"},
-        {"file":"src/overlays/area/area104/14/area_screen.c","includes":["src","include","src/overlays/area/area104/14"],"key":"src/overlays/area/area104/14/area_screen.c"},
-        {"file":"src/overlays/area/area104/14/area_tidal_caves.c","includes":["src","include","src/overlays/area/area104/14"],"key":"src/overlays/area/area104/14/area_tidal_caves.c"},
         {"file":"src/overlays/area/area104/14/overlay_header.c","includes":["src","include","src/overlays/area/area104/14"],"key":"src/overlays/area/area104/14/overlay_header.c"},
         {"file":"src/overlays/area/area104/14/payload.c","includes":["src","include","src/overlays/area/area104/14"],"key":"src/overlays/area/area104/14/payload.c"}
       ]
@@ -26562,12 +26373,10 @@
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
         [2149526532,2149528352,"c","area105_13"],
-        [2149528352,2149528368,".data","area105_13"],
-        [2149528368,2149528688,".data","overlay_data"]
+        [2149528352,2149528688,".data","area105_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area105/13/area105_13.c","includes":["src","include","src/overlays/area/area105/13"],"key":"src/overlays/area/area105/13/area105_13.c"},
-        {"file":"src/overlays/area/area105/13/overlay_data.c","includes":["src","include","src/overlays/area/area105/13"],"key":"src/overlays/area/area105/13/overlay_data.c"},
         {"file":"src/overlays/area/area105/13/overlay_header.c","includes":["src","include","src/overlays/area/area105/13"],"key":"src/overlays/area/area105/13/overlay_header.c"}
       ]
     },
@@ -26624,11 +26433,10 @@
         [2149526528,2149526532,".rodata","overlay_header"],
         [2149526532,2149526600,".rodata","area106_13"],
         [2149526600,2149531280,"c","area106_13"],
-        [2149531280,2149533784,".data","overlay_data"]
+        [2149531280,2149533784,".data","area106_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area106/13/area106_13.c","includes":["src","include","src/overlays/area/area106/13"],"key":"src/overlays/area/area106/13/area106_13.c"},
-        {"file":"src/overlays/area/area106/13/overlay_data.c","includes":["src","include","src/overlays/area/area106/13"],"key":"src/overlays/area/area106/13/overlay_data.c"},
         {"file":"src/overlays/area/area106/13/overlay_header.c","includes":["src","include","src/overlays/area/area106/13"],"key":"src/overlays/area/area106/13/overlay_header.c"}
       ]
     },
@@ -26761,14 +26569,10 @@
         [2149526528,2149526532,".data","overlay_header"],
         [2149526532,2149526596,".rodata","area108_14"],
         [2149526596,2149537512,"c","area108_14"],
-        [2149537512,2149537560,".data","area108_14"],
-        [2149537560,2149540804,".data","overlay_data"],
-        [2149540804,2149540848,".data","area_sub_step_handlers"]
+        [2149537512,2149540848,".data","area108_14"]
       ],
       "units":[
         {"file":"src/overlays/area/area108/14/area108_14.c","includes":["src","include","src/overlays/area/area108/14"],"key":"src/overlays/area/area108/14/area108_14.c"},
-        {"file":"src/overlays/area/area108/14/area_sub_step_handlers.c","includes":["src","include","src/overlays/area/area108/14"],"key":"src/overlays/area/area108/14/area_sub_step_handlers.c"},
-        {"file":"src/overlays/area/area108/14/overlay_data.c","includes":["src","include","src/overlays/area/area108/14"],"key":"src/overlays/area/area108/14/overlay_data.c"},
         {"file":"src/overlays/area/area108/14/overlay_header.c","includes":["src","include","src/overlays/area/area108/14"],"key":"src/overlays/area/area108/14/overlay_header.c"}
       ]
     },
@@ -26888,12 +26692,10 @@
         [2149526528,2149526532,".data","overlay_header"],
         [2149526532,2149526628,".rodata","area111_13"],
         [2149526628,2149533840,"c","area111_13"],
-        [2149533840,2149533852,".data","area111_13"],
-        [2149533852,2149538868,".data","overlay_data"]
+        [2149533840,2149538868,".data","area111_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area111/13/area111_13.c","includes":["src","include","src/overlays/area/area111/13"],"key":"src/overlays/area/area111/13/area111_13.c"},
-        {"file":"src/overlays/area/area111/13/overlay_data.c","includes":["src","include","src/overlays/area/area111/13"],"key":"src/overlays/area/area111/13/overlay_data.c"},
         {"file":"src/overlays/area/area111/13/overlay_header.c","includes":["src","include","src/overlays/area/area111/13"],"key":"src/overlays/area/area111/13/overlay_header.c"}
       ]
     },
@@ -27106,14 +26908,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
-        [2149526532,2149531848,"c","area115_13"],
-        [2149531848,2149535100,"c","area_flock"],
-        [2149535100,2149535732,".data","area115_13"],
-        [2149535732,2149535786,".data","area_flock"]
+        [2149526532,2149535100,"c","area115_13"],
+        [2149535100,2149535786,".data","area115_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area115/13/area115_13.c","includes":["src","include","src/overlays/area/area115/13"],"key":"src/overlays/area/area115/13/area115_13.c"},
-        {"file":"src/overlays/area/area115/13/area_flock.c","includes":["src","include","src/overlays/area/area115/13"],"key":"src/overlays/area/area115/13/area_flock.c"},
         {"file":"src/overlays/area/area115/13/overlay_header.c","includes":["src","include","src/overlays/area/area115/13"],"key":"src/overlays/area/area115/13/overlay_header.c"}
       ]
     },
@@ -27286,13 +27085,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149534728,"c","area118_13"],
-        [2149534728,2149536028,"c","area_trigger_boxes"],
+        [2149526532,2149536028,"c","area118_13"],
         [2149536028,2149538288,".data","area118_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area118/13/area118_13.c","includes":["src","include","src/overlays/area/area118/13"],"key":"src/overlays/area/area118/13/area118_13.c"},
-        {"file":"src/overlays/area/area118/13/area_trigger_boxes.c","includes":["src","include","src/overlays/area/area118/13"],"key":"src/overlays/area/area118/13/area_trigger_boxes.c"},
         {"file":"src/overlays/area/area118/13/overlay_header.c","includes":["src","include","src/overlays/area/area118/13"],"key":"src/overlays/area/area118/13/overlay_header.c"}
       ]
     },
@@ -27433,11 +27230,10 @@
         [2149526528,2149526532,".rodata","overlay_header"],
         [2149526532,2149526552,".rodata","area120_13"],
         [2149526552,2149532600,"c","area120_13"],
-        [2149532600,2149535708,".data","overlay_data"]
+        [2149532600,2149535708,".data","area120_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area120/13/area120_13.c","includes":["src","include","src/overlays/area/area120/13"],"key":"src/overlays/area/area120/13/area120_13.c"},
-        {"file":"src/overlays/area/area120/13/overlay_data.c","includes":["src","include","src/overlays/area/area120/13"],"key":"src/overlays/area/area120/13/overlay_data.c"},
         {"file":"src/overlays/area/area120/13/overlay_header.c","includes":["src","include","src/overlays/area/area120/13"],"key":"src/overlays/area/area120/13/overlay_header.c"}
       ]
     },
@@ -27540,21 +27336,13 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526536,".data","overlay_header"],
-        [2149526536,2149527672,"c","area121_14"],
-        [2149527672,2149527812,"c","area_scene_init_actor"],
-        [2149527812,2149531868,"c","area_screen"],
-        [2149531868,2149534464,"c","area_flock"],
-        [2149534464,2149541080,"c","area_steel_beach"],
+        [2149526536,2149541080,"c","area121_14"],
         [2149541080,2149541096,".data","payload"],
         [2149541096,2149542075,".data","area_load"]
       ],
       "units":[
         {"file":"src/overlays/area/area121/14/area121_14.c","includes":["src","include","src/overlays/area/area121/14"],"key":"src/overlays/area/area121/14/area121_14.c"},
-        {"file":"src/overlays/area/area121/14/area_flock.c","includes":["src","include","src/overlays/area/area121/14"],"key":"src/overlays/area/area121/14/area_flock.c"},
         {"file":"src/overlays/area/area121/14/area_load.c","includes":["src","include","src/overlays/area/area121/14"],"key":"src/overlays/area/area121/14/area_load.c"},
-        {"file":"src/overlays/area/area121/14/area_scene_init_actor.c","includes":["src","include","src/overlays/area/area121/14"],"key":"src/overlays/area/area121/14/area_scene_init_actor.c"},
-        {"file":"src/overlays/area/area121/14/area_screen.c","includes":["src","include","src/overlays/area/area121/14"],"key":"src/overlays/area/area121/14/area_screen.c"},
-        {"file":"src/overlays/area/area121/14/area_steel_beach.c","includes":["src","include","src/overlays/area/area121/14"],"key":"src/overlays/area/area121/14/area_steel_beach.c"},
         {"file":"src/overlays/area/area121/14/overlay_header.c","includes":["src","include","src/overlays/area/area121/14"],"key":"src/overlays/area/area121/14/overlay_header.c"},
         {"file":"src/overlays/area/area121/14/payload.c","includes":["src","include","src/overlays/area/area121/14"],"key":"src/overlays/area/area121/14/payload.c"}
       ]
@@ -27685,11 +27473,10 @@
       "subsegments":[
         [2149526528,2149526532,".rodata","area125_13"],
         [2149526532,2149529164,"c","area125_13"],
-        [2149529164,2149529656,".data","overlay_data"]
+        [2149529164,2149529656,".data","area125_13"]
       ],
       "units":[
-        {"file":"src/overlays/area/area125/13/area125_13.c","includes":["src","include","src/overlays/area/area125/13"],"key":"src/overlays/area/area125/13/area125_13.c"},
-        {"file":"src/overlays/area/area125/13/overlay_data.c","includes":["src","include","src/overlays/area/area125/13"],"key":"src/overlays/area/area125/13/overlay_data.c"}
+        {"file":"src/overlays/area/area125/13/area125_13.c","includes":["src","include","src/overlays/area/area125/13"],"key":"src/overlays/area/area125/13/area125_13.c"}
       ]
     },
     {
@@ -27793,11 +27580,10 @@
       "subsegments":[
         [2149526528,2149526532,".rodata","area128_13"],
         [2149526532,2149528288,"c","area128_13"],
-        [2149528288,2149531116,".data","overlay_data"]
+        [2149528288,2149531116,".data","area128_13"]
       ],
       "units":[
-        {"file":"src/overlays/area/area128/13/area128_13.c","includes":["src","include","src/overlays/area/area128/13"],"key":"src/overlays/area/area128/13/area128_13.c"},
-        {"file":"src/overlays/area/area128/13/overlay_data.c","includes":["src","include","src/overlays/area/area128/13"],"key":"src/overlays/area/area128/13/overlay_data.c"}
+        {"file":"src/overlays/area/area128/13/area128_13.c","includes":["src","include","src/overlays/area/area128/13"],"key":"src/overlays/area/area128/13/area128_13.c"}
       ]
     },
     {
@@ -27874,14 +27660,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149526556,".rodata","area_parch"],
-        [2149526556,2149527760,"c","area130_13"],
-        [2149527760,2149531352,"c","area_parch"],
-        [2149531352,2149535836,".data","area_parch"]
+        [2149526532,2149526556,".rodata","area130_13"],
+        [2149526556,2149531352,"c","area130_13"],
+        [2149531352,2149535836,".data","area130_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area130/13/area130_13.c","includes":["src","include","src/overlays/area/area130/13"],"key":"src/overlays/area/area130/13/area130_13.c"},
-        {"file":"src/overlays/area/area130/13/area_parch.c","includes":["src","include","src/overlays/area/area130/13"],"key":"src/overlays/area/area130/13/area_parch.c"},
         {"file":"src/overlays/area/area130/13/overlay_header.c","includes":["src","include","src/overlays/area/area130/13"],"key":"src/overlays/area/area130/13/overlay_header.c"}
       ]
     },
@@ -27987,12 +27771,10 @@
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
         [2149526532,2149531096,"c","area132_13"],
-        [2149531096,2149531136,".data","area132_13"],
-        [2149531136,2149534352,".data","overlay_data"]
+        [2149531096,2149534352,".data","area132_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area132/13/area132_13.c","includes":["src","include","src/overlays/area/area132/13"],"key":"src/overlays/area/area132/13/area132_13.c"},
-        {"file":"src/overlays/area/area132/13/overlay_data.c","includes":["src","include","src/overlays/area/area132/13"],"key":"src/overlays/area/area132/13/overlay_data.c"},
         {"file":"src/overlays/area/area132/13/overlay_header.c","includes":["src","include","src/overlays/area/area132/13"],"key":"src/overlays/area/area132/13/overlay_header.c"}
       ]
     },
@@ -28157,15 +27939,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
-        [2149526532,2149536020,"c","area134_13"],
-        [2149536020,2149537572,"c","area_camera_offsets"],
-        [2149537572,2149537864,".data","area134_13"],
-        [2149537864,2149540792,".data","overlay_data"]
+        [2149526532,2149537572,"c","area134_13"],
+        [2149537572,2149540792,".data","area134_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area134/13/area134_13.c","includes":["src","include","src/overlays/area/area134/13"],"key":"src/overlays/area/area134/13/area134_13.c"},
-        {"file":"src/overlays/area/area134/13/area_camera_offsets.c","includes":["src","include","src/overlays/area/area134/13"],"key":"src/overlays/area/area134/13/area_camera_offsets.c"},
-        {"file":"src/overlays/area/area134/13/overlay_data.c","includes":["src","include","src/overlays/area/area134/13"],"key":"src/overlays/area/area134/13/overlay_data.c"},
         {"file":"src/overlays/area/area134/13/overlay_header.c","includes":["src","include","src/overlays/area/area134/13"],"key":"src/overlays/area/area134/13/overlay_header.c"}
       ]
     },
@@ -28295,29 +28073,11 @@
         [2149526528,2149526540,".data","overlay_header"],
         [2149526540,2149526668,".rodata","area135_14"],
         [2149526668,2149540344,"c","area135_14"],
-        [2149540344,2149540368,".data","area135_14_handlers"],
-        [2149540368,2149540376,".data","overlay_data_1"],
-        [2149540376,2149540400,".data","area_black_ship_panel_handlers"],
-        [2149540400,2149540440,".data","overlay_data_2"],
-        [2149540440,2149540460,".data","area_black_ship_gate_handlers"],
-        [2149540460,2149542708,".data","overlay_data_3"],
-        [2149542708,2149542716,".data","area_black_ship_queue_handlers"],
-        [2149542716,2149542720,".data","overlay_data_4"],
-        [2149542720,2149542772,".data","area_black_ship_walk_handlers"],
-        [2149542772,2149542852,".data","overlay_data_5"]
+        [2149540344,2149542852,".data","area135_14_handlers"]
       ],
       "units":[
         {"file":"src/overlays/area/area135/14/area135_14.c","includes":["src","include","src/overlays/area/area135/14"],"key":"src/overlays/area/area135/14/area135_14.c"},
         {"file":"src/overlays/area/area135/14/area135_14_handlers.c","includes":["src","include","src/overlays/area/area135/14"],"key":"src/overlays/area/area135/14/area135_14_handlers.c"},
-        {"file":"src/overlays/area/area135/14/area_black_ship_gate_handlers.c","includes":["src","include","src/overlays/area/area135/14"],"key":"src/overlays/area/area135/14/area_black_ship_gate_handlers.c"},
-        {"file":"src/overlays/area/area135/14/area_black_ship_panel_handlers.c","includes":["src","include","src/overlays/area/area135/14"],"key":"src/overlays/area/area135/14/area_black_ship_panel_handlers.c"},
-        {"file":"src/overlays/area/area135/14/area_black_ship_queue_handlers.c","includes":["src","include","src/overlays/area/area135/14"],"key":"src/overlays/area/area135/14/area_black_ship_queue_handlers.c"},
-        {"file":"src/overlays/area/area135/14/area_black_ship_walk_handlers.c","includes":["src","include","src/overlays/area/area135/14"],"key":"src/overlays/area/area135/14/area_black_ship_walk_handlers.c"},
-        {"file":"src/overlays/area/area135/14/overlay_data_1.c","includes":["src","include","src/overlays/area/area135/14"],"key":"src/overlays/area/area135/14/overlay_data_1.c"},
-        {"file":"src/overlays/area/area135/14/overlay_data_2.c","includes":["src","include","src/overlays/area/area135/14"],"key":"src/overlays/area/area135/14/overlay_data_2.c"},
-        {"file":"src/overlays/area/area135/14/overlay_data_3.c","includes":["src","include","src/overlays/area/area135/14"],"key":"src/overlays/area/area135/14/overlay_data_3.c"},
-        {"file":"src/overlays/area/area135/14/overlay_data_4.c","includes":["src","include","src/overlays/area/area135/14"],"key":"src/overlays/area/area135/14/overlay_data_4.c"},
-        {"file":"src/overlays/area/area135/14/overlay_data_5.c","includes":["src","include","src/overlays/area/area135/14"],"key":"src/overlays/area/area135/14/overlay_data_5.c"},
         {"file":"src/overlays/area/area135/14/overlay_header.c","includes":["src","include","src/overlays/area/area135/14"],"key":"src/overlays/area/area135/14/overlay_header.c"}
       ]
     },
@@ -28457,15 +28217,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149531412,"c","area139_13"],
-        [2149531412,2149532404,"c","area_screen_update"],
-        [2149532404,2149532716,"c","area_cell_triggers"],
-        [2149532716,2149533164,".data","area_cell_triggers"]
+        [2149526532,2149532716,"c","area139_13"],
+        [2149532716,2149533164,".data","area139_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area139/13/area139_13.c","includes":["src","include","src/overlays/area/area139/13"],"key":"src/overlays/area/area139/13/area139_13.c"},
-        {"file":"src/overlays/area/area139/13/area_cell_triggers.c","includes":["src","include","src/overlays/area/area139/13"],"key":"src/overlays/area/area139/13/area_cell_triggers.c"},
-        {"file":"src/overlays/area/area139/13/area_screen_update.c","includes":["src","include","src/overlays/area/area139/13"],"key":"src/overlays/area/area139/13/area_screen_update.c"},
         {"file":"src/overlays/area/area139/13/overlay_header.c","includes":["src","include","src/overlays/area/area139/13"],"key":"src/overlays/area/area139/13/overlay_header.c"}
       ]
     },
@@ -28748,17 +28504,10 @@
       "subsegments":[
         [2149526528,2149526532,".rodata","area143_13"],
         [2149526532,2149532392,"c","area143_13"],
-        [2149532392,2149532424,".data","overlay_data_1"],
-        [2149532424,2149532448,".data","area_mode_handlers"],
-        [2149532448,2149536520,".data","overlay_data_2"],
-        [2149536520,2149536532,".data","area143_13_handlers_2"]
+        [2149532392,2149536532,".data","area143_13"]
       ],
       "units":[
-        {"file":"src/overlays/area/area143/13/area143_13.c","includes":["src","include","src/overlays/area/area143/13"],"key":"src/overlays/area/area143/13/area143_13.c"},
-        {"file":"src/overlays/area/area143/13/area143_13_handlers_2.c","includes":["src","include","src/overlays/area/area143/13"],"key":"src/overlays/area/area143/13/area143_13_handlers_2.c"},
-        {"file":"src/overlays/area/area143/13/area_mode_handlers.c","includes":["src","include","src/overlays/area/area143/13"],"key":"src/overlays/area/area143/13/area_mode_handlers.c"},
-        {"file":"src/overlays/area/area143/13/overlay_data_1.c","includes":["src","include","src/overlays/area/area143/13"],"key":"src/overlays/area/area143/13/overlay_data_1.c"},
-        {"file":"src/overlays/area/area143/13/overlay_data_2.c","includes":["src","include","src/overlays/area/area143/13"],"key":"src/overlays/area/area143/13/overlay_data_2.c"}
+        {"file":"src/overlays/area/area143/13/area143_13.c","includes":["src","include","src/overlays/area/area143/13"],"key":"src/overlays/area/area143/13/area143_13.c"}
       ]
     },
     {
@@ -28815,11 +28564,10 @@
       "subsegments":[
         [2149526528,2149526532,".rodata","area144_13"],
         [2149526532,2149531008,"c","area144_13"],
-        [2149531008,2149534052,".data","overlay_data"]
+        [2149531008,2149534052,".data","area144_13"]
       ],
       "units":[
-        {"file":"src/overlays/area/area144/13/area144_13.c","includes":["src","include","src/overlays/area/area144/13"],"key":"src/overlays/area/area144/13/area144_13.c"},
-        {"file":"src/overlays/area/area144/13/overlay_data.c","includes":["src","include","src/overlays/area/area144/13"],"key":"src/overlays/area/area144/13/overlay_data.c"}
+        {"file":"src/overlays/area/area144/13/area144_13.c","includes":["src","include","src/overlays/area/area144/13"],"key":"src/overlays/area/area144/13/area144_13.c"}
       ]
     },
     {
@@ -28907,20 +28655,10 @@
         [2149526528,2149526532,".data","overlay_header"],
         [2149526532,2149526672,".rodata","area145_14"],
         [2149526672,2149536820,"c","area145_14"],
-        [2149536820,2149536828,".data","area145_14"],
-        [2149536828,2149536844,".data","overlay_data_1"],
-        [2149536844,2149536860,".data","area145_14_handlers_2"],
-        [2149536860,2149538964,".data","overlay_data_2"],
-        [2149538964,2149538972,".data","area_sub_step_handlers"],
-        [2149538972,2149539116,".data","overlay_data_3"]
+        [2149536820,2149539116,".data","area145_14"]
       ],
       "units":[
         {"file":"src/overlays/area/area145/14/area145_14.c","includes":["src","include","src/overlays/area/area145/14"],"key":"src/overlays/area/area145/14/area145_14.c"},
-        {"file":"src/overlays/area/area145/14/area145_14_handlers_2.c","includes":["src","include","src/overlays/area/area145/14"],"key":"src/overlays/area/area145/14/area145_14_handlers_2.c"},
-        {"file":"src/overlays/area/area145/14/area_sub_step_handlers.c","includes":["src","include","src/overlays/area/area145/14"],"key":"src/overlays/area/area145/14/area_sub_step_handlers.c"},
-        {"file":"src/overlays/area/area145/14/overlay_data_1.c","includes":["src","include","src/overlays/area/area145/14"],"key":"src/overlays/area/area145/14/overlay_data_1.c"},
-        {"file":"src/overlays/area/area145/14/overlay_data_2.c","includes":["src","include","src/overlays/area/area145/14"],"key":"src/overlays/area/area145/14/overlay_data_2.c"},
-        {"file":"src/overlays/area/area145/14/overlay_data_3.c","includes":["src","include","src/overlays/area/area145/14"],"key":"src/overlays/area/area145/14/overlay_data_3.c"},
         {"file":"src/overlays/area/area145/14/overlay_header.c","includes":["src","include","src/overlays/area/area145/14"],"key":"src/overlays/area/area145/14/overlay_header.c"}
       ]
     },
@@ -28990,17 +28728,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
-        [2149526532,2149527472,"c","area147_13"],
-        [2149527472,2149527724,"c","actor_advance_outside_party_cell"],
-        [2149527724,2149528972,"c","area_advance_countdown"],
-        [2149528972,2149528992,".data","area147_13"],
-        [2149528992,2149529584,".data","overlay_data"]
+        [2149526532,2149528972,"c","area147_13"],
+        [2149528972,2149529584,".data","area147_13"]
       ],
       "units":[
-        {"file":"src/overlays/area/area147/13/actor_advance_outside_party_cell.c","includes":["src","include","src/overlays/area/area147/13"],"key":"src/overlays/area/area147/13/actor_advance_outside_party_cell.c"},
         {"file":"src/overlays/area/area147/13/area147_13.c","includes":["src","include","src/overlays/area/area147/13"],"key":"src/overlays/area/area147/13/area147_13.c"},
-        {"file":"src/overlays/area/area147/13/area_advance_countdown.c","includes":["src","include","src/overlays/area/area147/13"],"key":"src/overlays/area/area147/13/area_advance_countdown.c"},
-        {"file":"src/overlays/area/area147/13/overlay_data.c","includes":["src","include","src/overlays/area/area147/13"],"key":"src/overlays/area/area147/13/overlay_data.c"},
         {"file":"src/overlays/area/area147/13/overlay_header.c","includes":["src","include","src/overlays/area/area147/13"],"key":"src/overlays/area/area147/13/overlay_header.c"}
       ]
     },
@@ -29084,20 +28816,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
-        [2149526532,2149526620,".rodata","area_lift_beam"],
-        [2149526620,2149527584,"c","area148_13"],
-        [2149527584,2149527836,"c","actor_advance_outside_party_cell"],
-        [2149527836,2149529048,"c","area_advance_countdown"],
-        [2149529048,2149535684,"c","area_lift_beam"],
-        [2149535684,2149540204,".data","area_lift_beam"],
-        [2149540204,2149540288,".data","overlay_data"]
+        [2149526532,2149526620,".rodata","area148_13"],
+        [2149526620,2149535684,"c","area148_13"],
+        [2149535684,2149540288,".data","area148_13"]
       ],
       "units":[
-        {"file":"src/overlays/area/area148/13/actor_advance_outside_party_cell.c","includes":["src","include","src/overlays/area/area148/13"],"key":"src/overlays/area/area148/13/actor_advance_outside_party_cell.c"},
         {"file":"src/overlays/area/area148/13/area148_13.c","includes":["src","include","src/overlays/area/area148/13"],"key":"src/overlays/area/area148/13/area148_13.c"},
-        {"file":"src/overlays/area/area148/13/area_advance_countdown.c","includes":["src","include","src/overlays/area/area148/13"],"key":"src/overlays/area/area148/13/area_advance_countdown.c"},
-        {"file":"src/overlays/area/area148/13/area_lift_beam.c","includes":["src","include","src/overlays/area/area148/13"],"key":"src/overlays/area/area148/13/area_lift_beam.c"},
-        {"file":"src/overlays/area/area148/13/overlay_data.c","includes":["src","include","src/overlays/area/area148/13"],"key":"src/overlays/area/area148/13/overlay_data.c"},
         {"file":"src/overlays/area/area148/13/overlay_header.c","includes":["src","include","src/overlays/area/area148/13"],"key":"src/overlays/area/area148/13/overlay_header.c"}
       ]
     },
@@ -29146,12 +28870,10 @@
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
         [2149526532,2149529552,"c","area149_13"],
-        [2149529552,2149533056,".data","overlay_data"],
-        [2149533056,2149533072,".data","area149_13"]
+        [2149529552,2149533072,".data","area149_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area149/13/area149_13.c","includes":["src","include","src/overlays/area/area149/13"],"key":"src/overlays/area/area149/13/area149_13.c"},
-        {"file":"src/overlays/area/area149/13/overlay_data.c","includes":["src","include","src/overlays/area/area149/13"],"key":"src/overlays/area/area149/13/overlay_data.c"},
         {"file":"src/overlays/area/area149/13/overlay_header.c","includes":["src","include","src/overlays/area/area149/13"],"key":"src/overlays/area/area149/13/overlay_header.c"}
       ]
     },
@@ -29256,31 +28978,17 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149527504,"c","area151_13"],
-        [2149527504,2149527644,"c","world_map_start_scene"],
-        [2149527644,2149531700,"c","area_screen"],
-        [2149531700,2149534952,"c","area_flock"],
+        [2149526532,2149534952,"c","area151_13"],
         [2149534952,2149534980,".data","payload"],
-        [2149534980,2149536812,".data","overlay_data_1"],
-        [2149536812,2149536872,".data","area151_13_handlers"],
-        [2149536872,2149536984,".data","overlay_data_2"],
-        [2149536984,2149536996,".data","area151_13_handlers_2"],
-        [2149536996,2149537028,".data","overlay_data_3"],
+        [2149534980,2149537028,".data","overlay_data_1"],
         [2149537028,2149537038,".data","overlay_data_tail"]
       ],
       "units":[
         {"file":"src/overlays/area/area151/13/area151_13.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/area151_13.c"},
-        {"file":"src/overlays/area/area151/13/area151_13_handlers.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/area151_13_handlers.c"},
-        {"file":"src/overlays/area/area151/13/area151_13_handlers_2.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/area151_13_handlers_2.c"},
-        {"file":"src/overlays/area/area151/13/area_flock.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/area_flock.c"},
-        {"file":"src/overlays/area/area151/13/area_screen.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/area_screen.c"},
         {"file":"src/overlays/area/area151/13/overlay_data_1.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/overlay_data_1.c"},
-        {"file":"src/overlays/area/area151/13/overlay_data_2.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/overlay_data_2.c"},
-        {"file":"src/overlays/area/area151/13/overlay_data_3.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/overlay_data_3.c"},
         {"file":"src/overlays/area/area151/13/overlay_data_tail.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/overlay_data_tail.c"},
         {"file":"src/overlays/area/area151/13/overlay_header.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/overlay_header.c"},
-        {"file":"src/overlays/area/area151/13/payload.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/payload.c"},
-        {"file":"src/overlays/area/area151/13/world_map_start_scene.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/world_map_start_scene.c"}
+        {"file":"src/overlays/area/area151/13/payload.c","includes":["src","include","src/overlays/area/area151/13"],"key":"src/overlays/area/area151/13/payload.c"}
       ]
     },
     {
@@ -29351,23 +29059,17 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149527332,"c","area152_13"],
-        [2149527332,2149527472,"c","world_map_start_scene"],
-        [2149527472,2149531528,"c","area_screen"],
-        [2149531528,2149534780,"c","area_flock"],
+        [2149526532,2149534780,"c","area152_13"],
         [2149534780,2149534792,".data","payload"],
         [2149534792,2149535280,".data","overlay_data"],
         [2149535280,2149535290,".data","overlay_data_tail"]
       ],
       "units":[
         {"file":"src/overlays/area/area152/13/area152_13.c","includes":["src","include","src/overlays/area/area152/13"],"key":"src/overlays/area/area152/13/area152_13.c"},
-        {"file":"src/overlays/area/area152/13/area_flock.c","includes":["src","include","src/overlays/area/area152/13"],"key":"src/overlays/area/area152/13/area_flock.c"},
-        {"file":"src/overlays/area/area152/13/area_screen.c","includes":["src","include","src/overlays/area/area152/13"],"key":"src/overlays/area/area152/13/area_screen.c"},
         {"file":"src/overlays/area/area152/13/overlay_data.c","includes":["src","include","src/overlays/area/area152/13"],"key":"src/overlays/area/area152/13/overlay_data.c"},
         {"file":"src/overlays/area/area152/13/overlay_data_tail.c","includes":["src","include","src/overlays/area/area152/13"],"key":"src/overlays/area/area152/13/overlay_data_tail.c"},
         {"file":"src/overlays/area/area152/13/overlay_header.c","includes":["src","include","src/overlays/area/area152/13"],"key":"src/overlays/area/area152/13/overlay_header.c"},
-        {"file":"src/overlays/area/area152/13/payload.c","includes":["src","include","src/overlays/area/area152/13"],"key":"src/overlays/area/area152/13/payload.c"},
-        {"file":"src/overlays/area/area152/13/world_map_start_scene.c","includes":["src","include","src/overlays/area/area152/13"],"key":"src/overlays/area/area152/13/world_map_start_scene.c"}
+        {"file":"src/overlays/area/area152/13/payload.c","includes":["src","include","src/overlays/area/area152/13"],"key":"src/overlays/area/area152/13/payload.c"}
       ]
     },
     {
@@ -29505,15 +29207,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149527704,"c","area157_13"],
-        [2149527704,2149528640,"c","area_screen_update"],
-        [2149528640,2149529804,"c","area_entry_cell_slide"],
+        [2149526532,2149529804,"c","area157_13"],
         [2149529804,2149530740,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area157/13/area157_13.c","includes":["src","include","src/overlays/area/area157/13"],"key":"src/overlays/area/area157/13/area157_13.c"},
-        {"file":"src/overlays/area/area157/13/area_entry_cell_slide.c","includes":["src","include","src/overlays/area/area157/13"],"key":"src/overlays/area/area157/13/area_entry_cell_slide.c"},
-        {"file":"src/overlays/area/area157/13/area_screen_update.c","includes":["src","include","src/overlays/area/area157/13"],"key":"src/overlays/area/area157/13/area_screen_update.c"},
         {"file":"src/overlays/area/area157/13/overlay_header.c","includes":["src","include","src/overlays/area/area157/13"],"key":"src/overlays/area/area157/13/overlay_header.c"},
         {"file":"src/overlays/area/area157/13/payload.c","includes":["src","include","src/overlays/area/area157/13"],"key":"src/overlays/area/area157/13/payload.c"}
       ]
@@ -29542,15 +29240,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149526968,"c","area158_13"],
-        [2149526968,2149527652,"c","area_screen_slide"],
-        [2149527652,2149528608,"c","area_screen_update"],
+        [2149526532,2149528608,"c","area158_13"],
         [2149528608,2149528940,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area158/13/area158_13.c","includes":["src","include","src/overlays/area/area158/13"],"key":"src/overlays/area/area158/13/area158_13.c"},
-        {"file":"src/overlays/area/area158/13/area_screen_slide.c","includes":["src","include","src/overlays/area/area158/13"],"key":"src/overlays/area/area158/13/area_screen_slide.c"},
-        {"file":"src/overlays/area/area158/13/area_screen_update.c","includes":["src","include","src/overlays/area/area158/13"],"key":"src/overlays/area/area158/13/area_screen_update.c"},
         {"file":"src/overlays/area/area158/13/overlay_header.c","includes":["src","include","src/overlays/area/area158/13"],"key":"src/overlays/area/area158/13/overlay_header.c"},
         {"file":"src/overlays/area/area158/13/payload.c","includes":["src","include","src/overlays/area/area158/13"],"key":"src/overlays/area/area158/13/payload.c"}
       ]
@@ -29609,17 +29303,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149526968,"c","area160_13"],
-        [2149526968,2149527652,"c","area_screen_slide"],
-        [2149527652,2149527764,"c","actor_slide_screen_down"],
-        [2149527764,2149528600,"c","area_update"],
+        [2149526532,2149528600,"c","area160_13"],
         [2149528600,2149528864,".data","payload"]
       ],
       "units":[
-        {"file":"src/overlays/area/area160/13/actor_slide_screen_down.c","includes":["src","include","src/overlays/area/area160/13"],"key":"src/overlays/area/area160/13/actor_slide_screen_down.c"},
         {"file":"src/overlays/area/area160/13/area160_13.c","includes":["src","include","src/overlays/area/area160/13"],"key":"src/overlays/area/area160/13/area160_13.c"},
-        {"file":"src/overlays/area/area160/13/area_screen_slide.c","includes":["src","include","src/overlays/area/area160/13"],"key":"src/overlays/area/area160/13/area_screen_slide.c"},
-        {"file":"src/overlays/area/area160/13/area_update.c","includes":["src","include","src/overlays/area/area160/13"],"key":"src/overlays/area/area160/13/area_update.c"},
         {"file":"src/overlays/area/area160/13/overlay_header.c","includes":["src","include","src/overlays/area/area160/13"],"key":"src/overlays/area/area160/13/overlay_header.c"},
         {"file":"src/overlays/area/area160/13/payload.c","includes":["src","include","src/overlays/area/area160/13"],"key":"src/overlays/area/area160/13/payload.c"}
       ]
@@ -29648,15 +29336,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149526968,"c","area161_13"],
-        [2149526968,2149527652,"c","area_screen_slide"],
-        [2149527652,2149528612,"c","area_screen_update"],
+        [2149526532,2149528612,"c","area161_13"],
         [2149528612,2149528884,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area161/13/area161_13.c","includes":["src","include","src/overlays/area/area161/13"],"key":"src/overlays/area/area161/13/area161_13.c"},
-        {"file":"src/overlays/area/area161/13/area_screen_slide.c","includes":["src","include","src/overlays/area/area161/13"],"key":"src/overlays/area/area161/13/area_screen_slide.c"},
-        {"file":"src/overlays/area/area161/13/area_screen_update.c","includes":["src","include","src/overlays/area/area161/13"],"key":"src/overlays/area/area161/13/area_screen_update.c"},
         {"file":"src/overlays/area/area161/13/overlay_header.c","includes":["src","include","src/overlays/area/area161/13"],"key":"src/overlays/area/area161/13/overlay_header.c"},
         {"file":"src/overlays/area/area161/13/payload.c","includes":["src","include","src/overlays/area/area161/13"],"key":"src/overlays/area/area161/13/payload.c"}
       ]
@@ -29685,17 +29369,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149526968,"c","area162_13"],
-        [2149526968,2149527652,"c","area_screen_slide"],
-        [2149527652,2149527764,"c","actor_slide_screen_up"],
-        [2149527764,2149528600,"c","area_update"],
+        [2149526532,2149528600,"c","area162_13"],
         [2149528600,2149528908,".data","payload"]
       ],
       "units":[
-        {"file":"src/overlays/area/area162/13/actor_slide_screen_up.c","includes":["src","include","src/overlays/area/area162/13"],"key":"src/overlays/area/area162/13/actor_slide_screen_up.c"},
         {"file":"src/overlays/area/area162/13/area162_13.c","includes":["src","include","src/overlays/area/area162/13"],"key":"src/overlays/area/area162/13/area162_13.c"},
-        {"file":"src/overlays/area/area162/13/area_screen_slide.c","includes":["src","include","src/overlays/area/area162/13"],"key":"src/overlays/area/area162/13/area_screen_slide.c"},
-        {"file":"src/overlays/area/area162/13/area_update.c","includes":["src","include","src/overlays/area/area162/13"],"key":"src/overlays/area/area162/13/area_update.c"},
         {"file":"src/overlays/area/area162/13/overlay_header.c","includes":["src","include","src/overlays/area/area162/13"],"key":"src/overlays/area/area162/13/overlay_header.c"},
         {"file":"src/overlays/area/area162/13/payload.c","includes":["src","include","src/overlays/area/area162/13"],"key":"src/overlays/area/area162/13/payload.c"}
       ]
@@ -29724,17 +29402,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149526968,"c","area163_13"],
-        [2149526968,2149527652,"c","area_screen_slide"],
-        [2149527652,2149527764,"c","actor_slide_screen_down"],
-        [2149527764,2149528600,"c","area_update"],
+        [2149526532,2149528600,"c","area163_13"],
         [2149528600,2149528860,".data","payload"]
       ],
       "units":[
-        {"file":"src/overlays/area/area163/13/actor_slide_screen_down.c","includes":["src","include","src/overlays/area/area163/13"],"key":"src/overlays/area/area163/13/actor_slide_screen_down.c"},
         {"file":"src/overlays/area/area163/13/area163_13.c","includes":["src","include","src/overlays/area/area163/13"],"key":"src/overlays/area/area163/13/area163_13.c"},
-        {"file":"src/overlays/area/area163/13/area_screen_slide.c","includes":["src","include","src/overlays/area/area163/13"],"key":"src/overlays/area/area163/13/area_screen_slide.c"},
-        {"file":"src/overlays/area/area163/13/area_update.c","includes":["src","include","src/overlays/area/area163/13"],"key":"src/overlays/area/area163/13/area_update.c"},
         {"file":"src/overlays/area/area163/13/overlay_header.c","includes":["src","include","src/overlays/area/area163/13"],"key":"src/overlays/area/area163/13/overlay_header.c"},
         {"file":"src/overlays/area/area163/13/payload.c","includes":["src","include","src/overlays/area/area163/13"],"key":"src/overlays/area/area163/13/payload.c"}
       ]
@@ -29763,17 +29435,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149526968,"c","area164_13"],
-        [2149526968,2149527652,"c","area_screen_slide"],
-        [2149527652,2149527764,"c","actor_slide_screen_down"],
-        [2149527764,2149528600,"c","area_update"],
+        [2149526532,2149528600,"c","area164_13"],
         [2149528600,2149528936,".data","payload"]
       ],
       "units":[
-        {"file":"src/overlays/area/area164/13/actor_slide_screen_down.c","includes":["src","include","src/overlays/area/area164/13"],"key":"src/overlays/area/area164/13/actor_slide_screen_down.c"},
         {"file":"src/overlays/area/area164/13/area164_13.c","includes":["src","include","src/overlays/area/area164/13"],"key":"src/overlays/area/area164/13/area164_13.c"},
-        {"file":"src/overlays/area/area164/13/area_screen_slide.c","includes":["src","include","src/overlays/area/area164/13"],"key":"src/overlays/area/area164/13/area_screen_slide.c"},
-        {"file":"src/overlays/area/area164/13/area_update.c","includes":["src","include","src/overlays/area/area164/13"],"key":"src/overlays/area/area164/13/area_update.c"},
         {"file":"src/overlays/area/area164/13/overlay_header.c","includes":["src","include","src/overlays/area/area164/13"],"key":"src/overlays/area/area164/13/overlay_header.c"},
         {"file":"src/overlays/area/area164/13/payload.c","includes":["src","include","src/overlays/area/area164/13"],"key":"src/overlays/area/area164/13/payload.c"}
       ]
@@ -29808,17 +29474,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149526968,"c","area165_13"],
-        [2149526968,2149527652,"c","area_screen_slide"],
-        [2149527652,2149527764,"c","actor_slide_screen_down"],
-        [2149527764,2149528980,"c","area_floor_quad"],
+        [2149526532,2149528980,"c","area165_13"],
         [2149528980,2149529268,".data","payload"]
       ],
       "units":[
-        {"file":"src/overlays/area/area165/13/actor_slide_screen_down.c","includes":["src","include","src/overlays/area/area165/13"],"key":"src/overlays/area/area165/13/actor_slide_screen_down.c"},
         {"file":"src/overlays/area/area165/13/area165_13.c","includes":["src","include","src/overlays/area/area165/13"],"key":"src/overlays/area/area165/13/area165_13.c"},
-        {"file":"src/overlays/area/area165/13/area_floor_quad.c","includes":["src","include","src/overlays/area/area165/13"],"key":"src/overlays/area/area165/13/area_floor_quad.c"},
-        {"file":"src/overlays/area/area165/13/area_screen_slide.c","includes":["src","include","src/overlays/area/area165/13"],"key":"src/overlays/area/area165/13/area_screen_slide.c"},
         {"file":"src/overlays/area/area165/13/overlay_header.c","includes":["src","include","src/overlays/area/area165/13"],"key":"src/overlays/area/area165/13/overlay_header.c"},
         {"file":"src/overlays/area/area165/13/payload.c","includes":["src","include","src/overlays/area/area165/13"],"key":"src/overlays/area/area165/13/payload.c"}
       ]
@@ -29856,17 +29516,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149526968,"c","area166_13"],
-        [2149526968,2149527652,"c","area_screen_slide"],
-        [2149527652,2149527764,"c","actor_slide_screen_up"],
-        [2149527764,2149529368,"c","area_floor_quad_update"],
+        [2149526532,2149529368,"c","area166_13"],
         [2149529368,2149529930,".data","payload"]
       ],
       "units":[
-        {"file":"src/overlays/area/area166/13/actor_slide_screen_up.c","includes":["src","include","src/overlays/area/area166/13"],"key":"src/overlays/area/area166/13/actor_slide_screen_up.c"},
         {"file":"src/overlays/area/area166/13/area166_13.c","includes":["src","include","src/overlays/area/area166/13"],"key":"src/overlays/area/area166/13/area166_13.c"},
-        {"file":"src/overlays/area/area166/13/area_floor_quad_update.c","includes":["src","include","src/overlays/area/area166/13"],"key":"src/overlays/area/area166/13/area_floor_quad_update.c"},
-        {"file":"src/overlays/area/area166/13/area_screen_slide.c","includes":["src","include","src/overlays/area/area166/13"],"key":"src/overlays/area/area166/13/area_screen_slide.c"},
         {"file":"src/overlays/area/area166/13/overlay_header.c","includes":["src","include","src/overlays/area/area166/13"],"key":"src/overlays/area/area166/13/overlay_header.c"},
         {"file":"src/overlays/area/area166/13/payload.c","includes":["src","include","src/overlays/area/area166/13"],"key":"src/overlays/area/area166/13/payload.c"}
       ]
@@ -29928,18 +29582,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149526664,".rodata","area_myria_room"],
-        [2149526664,2149527200,"c","area167_13"],
-        [2149527200,2149527884,"c","area_screen_slide"],
-        [2149527884,2149529056,"c","area_screen_update"],
-        [2149529056,2149534312,"c","area_myria_room"],
-        [2149534312,2149542072,".data","area_myria_room"]
+        [2149526532,2149526664,".rodata","area167_13"],
+        [2149526664,2149534312,"c","area167_13"],
+        [2149534312,2149542072,".data","area167_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area167/13/area167_13.c","includes":["src","include","src/overlays/area/area167/13"],"key":"src/overlays/area/area167/13/area167_13.c"},
-        {"file":"src/overlays/area/area167/13/area_myria_room.c","includes":["src","include","src/overlays/area/area167/13"],"key":"src/overlays/area/area167/13/area_myria_room.c"},
-        {"file":"src/overlays/area/area167/13/area_screen_slide.c","includes":["src","include","src/overlays/area/area167/13"],"key":"src/overlays/area/area167/13/area_screen_slide.c"},
-        {"file":"src/overlays/area/area167/13/area_screen_update.c","includes":["src","include","src/overlays/area/area167/13"],"key":"src/overlays/area/area167/13/area_screen_update.c"},
         {"file":"src/overlays/area/area167/13/overlay_header.c","includes":["src","include","src/overlays/area/area167/13"],"key":"src/overlays/area/area167/13/overlay_header.c"}
       ]
     },
@@ -30011,19 +29659,13 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149526584,".rodata","area_main_hall"],
-        [2149526584,2149529080,"c","area168_13"],
-        [2149529080,2149529764,"c","area_screen_slide"],
-        [2149529764,2149530988,"c","area_screen_update"],
-        [2149530988,2149534508,"c","area_main_hall"],
+        [2149526532,2149526584,".rodata","area168_13"],
+        [2149526584,2149534508,"c","area168_13"],
         [2149534508,2149535644,".data","overlay_data"],
         [2149535644,2149535646,".data","overlay_data_tail"]
       ],
       "units":[
         {"file":"src/overlays/area/area168/13/area168_13.c","includes":["src","include","src/overlays/area/area168/13"],"key":"src/overlays/area/area168/13/area168_13.c"},
-        {"file":"src/overlays/area/area168/13/area_main_hall.c","includes":["src","include","src/overlays/area/area168/13"],"key":"src/overlays/area/area168/13/area_main_hall.c"},
-        {"file":"src/overlays/area/area168/13/area_screen_slide.c","includes":["src","include","src/overlays/area/area168/13"],"key":"src/overlays/area/area168/13/area_screen_slide.c"},
-        {"file":"src/overlays/area/area168/13/area_screen_update.c","includes":["src","include","src/overlays/area/area168/13"],"key":"src/overlays/area/area168/13/area_screen_update.c"},
         {"file":"src/overlays/area/area168/13/overlay_data.c","includes":["src","include","src/overlays/area/area168/13"],"key":"src/overlays/area/area168/13/overlay_data.c"},
         {"file":"src/overlays/area/area168/13/overlay_data_tail.c","includes":["src","include","src/overlays/area/area168/13"],"key":"src/overlays/area/area168/13/overlay_data_tail.c"},
         {"file":"src/overlays/area/area168/13/overlay_header.c","includes":["src","include","src/overlays/area/area168/13"],"key":"src/overlays/area/area168/13/overlay_header.c"}
@@ -30062,15 +29704,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149527672,"c","area169_13"],
-        [2149527672,2149528580,"c","area_screen_update"],
-        [2149528580,2149530256,"c","area_trigger_walk"],
+        [2149526532,2149530256,"c","area169_13"],
         [2149530256,2149530534,".data","payload"]
       ],
       "units":[
         {"file":"src/overlays/area/area169/13/area169_13.c","includes":["src","include","src/overlays/area/area169/13"],"key":"src/overlays/area/area169/13/area169_13.c"},
-        {"file":"src/overlays/area/area169/13/area_screen_update.c","includes":["src","include","src/overlays/area/area169/13"],"key":"src/overlays/area/area169/13/area_screen_update.c"},
-        {"file":"src/overlays/area/area169/13/area_trigger_walk.c","includes":["src","include","src/overlays/area/area169/13"],"key":"src/overlays/area/area169/13/area_trigger_walk.c"},
         {"file":"src/overlays/area/area169/13/overlay_header.c","includes":["src","include","src/overlays/area/area169/13"],"key":"src/overlays/area/area169/13/overlay_header.c"},
         {"file":"src/overlays/area/area169/13/payload.c","includes":["src","include","src/overlays/area/area169/13"],"key":"src/overlays/area/area169/13/payload.c"}
       ]
@@ -30139,16 +29777,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149526776,".rodata","area_he_shells"],
-        [2149526776,2149531776,"c","area170_13"],
-        [2149531776,2149532920,"c","area_screen_update"],
-        [2149532920,2149537724,"c","area_he_shells"],
-        [2149537724,2149541064,".data","area_he_shells"]
+        [2149526532,2149526776,".rodata","area170_13"],
+        [2149526776,2149537724,"c","area170_13"],
+        [2149537724,2149541064,".data","area170_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area170/13/area170_13.c","includes":["src","include","src/overlays/area/area170/13"],"key":"src/overlays/area/area170/13/area170_13.c"},
-        {"file":"src/overlays/area/area170/13/area_he_shells.c","includes":["src","include","src/overlays/area/area170/13"],"key":"src/overlays/area/area170/13/area_he_shells.c"},
-        {"file":"src/overlays/area/area170/13/area_screen_update.c","includes":["src","include","src/overlays/area/area170/13"],"key":"src/overlays/area/area170/13/area_screen_update.c"},
         {"file":"src/overlays/area/area170/13/overlay_header.c","includes":["src","include","src/overlays/area/area170/13"],"key":"src/overlays/area/area170/13/overlay_header.c"}
       ]
     },
@@ -30445,15 +30079,11 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149529832,"c","area174_13"],
-        [2149529832,2149530764,"c","area_screen_update"],
-        [2149530764,2149535660,"c","area_myria_room"],
-        [2149535660,2149541732,".data","area_myria_room"]
+        [2149526532,2149535660,"c","area174_13"],
+        [2149535660,2149541732,".data","area174_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area174/13/area174_13.c","includes":["src","include","src/overlays/area/area174/13"],"key":"src/overlays/area/area174/13/area174_13.c"},
-        {"file":"src/overlays/area/area174/13/area_myria_room.c","includes":["src","include","src/overlays/area/area174/13"],"key":"src/overlays/area/area174/13/area_myria_room.c"},
-        {"file":"src/overlays/area/area174/13/area_screen_update.c","includes":["src","include","src/overlays/area/area174/13"],"key":"src/overlays/area/area174/13/area_screen_update.c"},
         {"file":"src/overlays/area/area174/13/overlay_header.c","includes":["src","include","src/overlays/area/area174/13"],"key":"src/overlays/area/area174/13/overlay_header.c"}
       ]
     },
@@ -30548,14 +30178,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".rodata","overlay_header"],
-        [2149526532,2149526552,".rodata","area_dolphin"],
-        [2149526552,2149527756,"c","area175_13"],
-        [2149527756,2149533164,"c","area_dolphin"],
-        [2149533164,2149536656,".data","area_dolphin"]
+        [2149526532,2149526552,".rodata","area175_13"],
+        [2149526552,2149533164,"c","area175_13"],
+        [2149533164,2149536656,".data","area175_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area175/13/area175_13.c","includes":["src","include","src/overlays/area/area175/13"],"key":"src/overlays/area/area175/13/area175_13.c"},
-        {"file":"src/overlays/area/area175/13/area_dolphin.c","includes":["src","include","src/overlays/area/area175/13"],"key":"src/overlays/area/area175/13/area_dolphin.c"},
         {"file":"src/overlays/area/area175/13/overlay_header.c","includes":["src","include","src/overlays/area/area175/13"],"key":"src/overlays/area/area175/13/overlay_header.c"}
       ]
     },
@@ -30622,11 +30250,10 @@
         [2149526528,2149526532,".rodata","overlay_header"],
         [2149526532,2149526552,".rodata","area176_13"],
         [2149526552,2149528692,"c","area176_13"],
-        [2149528692,2149529520,".data","overlay_data"]
+        [2149528692,2149529520,".data","area176_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area176/13/area176_13.c","includes":["src","include","src/overlays/area/area176/13"],"key":"src/overlays/area/area176/13/area176_13.c"},
-        {"file":"src/overlays/area/area176/13/overlay_data.c","includes":["src","include","src/overlays/area/area176/13"],"key":"src/overlays/area/area176/13/overlay_data.c"},
         {"file":"src/overlays/area/area176/13/overlay_header.c","includes":["src","include","src/overlays/area/area176/13"],"key":"src/overlays/area/area176/13/overlay_header.c"}
       ]
     },
@@ -31353,22 +30980,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
-        [2149526532,2149526588,".rodata","area_spin_triangle"],
-        [2149526588,2149530332,"c","area188_13"],
-        [2149530332,2149531440,"c","area_spawn_slots"],
-        [2149531440,2149531892,"c","area_draw_spawn_slot"],
-        [2149531892,2149535216,"c","area_spin_triangle"],
-        [2149535216,2149535220,".data","overlay_data_1"],
-        [2149535220,2149535236,".data","area188_13"],
-        [2149535236,2149542052,".data","overlay_data_2"]
+        [2149526532,2149526588,".rodata","area188_13"],
+        [2149526588,2149535216,"c","area188_13"],
+        [2149535216,2149542052,".data","area188_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area188/13/area188_13.c","includes":["src","include","src/overlays/area/area188/13"],"key":"src/overlays/area/area188/13/area188_13.c"},
-        {"file":"src/overlays/area/area188/13/area_draw_spawn_slot.c","includes":["src","include","src/overlays/area/area188/13"],"key":"src/overlays/area/area188/13/area_draw_spawn_slot.c"},
-        {"file":"src/overlays/area/area188/13/area_spawn_slots.c","includes":["src","include","src/overlays/area/area188/13"],"key":"src/overlays/area/area188/13/area_spawn_slots.c"},
-        {"file":"src/overlays/area/area188/13/area_spin_triangle.c","includes":["src","include","src/overlays/area/area188/13"],"key":"src/overlays/area/area188/13/area_spin_triangle.c"},
-        {"file":"src/overlays/area/area188/13/overlay_data_1.c","includes":["src","include","src/overlays/area/area188/13"],"key":"src/overlays/area/area188/13/overlay_data_1.c"},
-        {"file":"src/overlays/area/area188/13/overlay_data_2.c","includes":["src","include","src/overlays/area/area188/13"],"key":"src/overlays/area/area188/13/overlay_data_2.c"},
         {"file":"src/overlays/area/area188/13/overlay_header.c","includes":["src","include","src/overlays/area/area188/13"],"key":"src/overlays/area/area188/13/overlay_header.c"}
       ]
     },
@@ -31439,20 +31056,12 @@
       "subsegments":[
         [2149526528,2149526532,".rodata","area189_13"],
         [2149526532,2149540104,"c","area189_13"],
-        [2149540104,2149540408,".data","overlay_data_1"],
-        [2149540408,2149540416,".data","area_desert_map_sky_handlers"],
-        [2149540416,2149540596,".data","overlay_data_2"],
-        [2149540596,2149540616,".data","area_desert_map_leader_handlers"],
-        [2149540616,2149540744,".data","overlay_data_3"],
+        [2149540104,2149540744,".data","overlay_data_1"],
         [2149540744,2149540750,".data","overlay_data_tail"]
       ],
       "units":[
         {"file":"src/overlays/area/area189/13/area189_13.c","includes":["src","include","src/overlays/area/area189/13"],"key":"src/overlays/area/area189/13/area189_13.c"},
-        {"file":"src/overlays/area/area189/13/area_desert_map_leader_handlers.c","includes":["src","include","src/overlays/area/area189/13"],"key":"src/overlays/area/area189/13/area_desert_map_leader_handlers.c"},
-        {"file":"src/overlays/area/area189/13/area_desert_map_sky_handlers.c","includes":["src","include","src/overlays/area/area189/13"],"key":"src/overlays/area/area189/13/area_desert_map_sky_handlers.c"},
         {"file":"src/overlays/area/area189/13/overlay_data_1.c","includes":["src","include","src/overlays/area/area189/13"],"key":"src/overlays/area/area189/13/overlay_data_1.c"},
-        {"file":"src/overlays/area/area189/13/overlay_data_2.c","includes":["src","include","src/overlays/area/area189/13"],"key":"src/overlays/area/area189/13/overlay_data_2.c"},
-        {"file":"src/overlays/area/area189/13/overlay_data_3.c","includes":["src","include","src/overlays/area/area189/13"],"key":"src/overlays/area/area189/13/overlay_data_3.c"},
         {"file":"src/overlays/area/area189/13/overlay_data_tail.c","includes":["src","include","src/overlays/area/area189/13"],"key":"src/overlays/area/area189/13/overlay_data_tail.c"}
       ]
     },
@@ -31746,14 +31355,10 @@
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
         [2149526532,2149531948,"c","area196_13"],
-        [2149531948,2149531960,".data","overlay_data_1"],
-        [2149531960,2149531984,".data","area196_13"],
-        [2149531984,2149532428,".data","overlay_data_2"]
+        [2149531948,2149532428,".data","area196_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area196/13/area196_13.c","includes":["src","include","src/overlays/area/area196/13"],"key":"src/overlays/area/area196/13/area196_13.c"},
-        {"file":"src/overlays/area/area196/13/overlay_data_1.c","includes":["src","include","src/overlays/area/area196/13"],"key":"src/overlays/area/area196/13/overlay_data_1.c"},
-        {"file":"src/overlays/area/area196/13/overlay_data_2.c","includes":["src","include","src/overlays/area/area196/13"],"key":"src/overlays/area/area196/13/overlay_data_2.c"},
         {"file":"src/overlays/area/area196/13/overlay_header.c","includes":["src","include","src/overlays/area/area196/13"],"key":"src/overlays/area/area196/13/overlay_header.c"}
       ]
     },
@@ -31919,14 +31524,10 @@
       "subsegments":[
         [2149526528,2149526532,".data","overlay_header"],
         [2149526532,2149532852,"c","area199_13"],
-        [2149532852,2149532856,".data","overlay_data_1"],
-        [2149532856,2149532884,".data","area199_13"],
-        [2149532884,2149537168,".data","overlay_data_2"]
+        [2149532852,2149537168,".data","area199_13"]
       ],
       "units":[
         {"file":"src/overlays/area/area199/13/area199_13.c","includes":["src","include","src/overlays/area/area199/13"],"key":"src/overlays/area/area199/13/area199_13.c"},
-        {"file":"src/overlays/area/area199/13/overlay_data_1.c","includes":["src","include","src/overlays/area/area199/13"],"key":"src/overlays/area/area199/13/overlay_data_1.c"},
-        {"file":"src/overlays/area/area199/13/overlay_data_2.c","includes":["src","include","src/overlays/area/area199/13"],"key":"src/overlays/area/area199/13/overlay_data_2.c"},
         {"file":"src/overlays/area/area199/13/overlay_header.c","includes":["src","include","src/overlays/area/area199/13"],"key":"src/overlays/area/area199/13/overlay_header.c"}
       ]
     },

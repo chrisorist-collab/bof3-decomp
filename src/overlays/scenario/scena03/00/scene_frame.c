@@ -140,7 +140,7 @@ enum {
 };
 
 /* Five retail pointers occupy three velocity words and two arguments. Wider hosts store slot IDs. */
-PORT_HELPER static inline s32* Scene_BurstSlot(Actor* actor, u8 index) {
+SEAM_HELPER static inline s32* Scene_BurstSlot(Actor* actor, u8 index) {
     s32* slots[SCENE_BURST_COUNT] = {&actor->vel.x, &actor->vel.y, &actor->vel.z, &actor->args[0], &actor->args[1]};
 
     return slots[index];

@@ -1,18 +1,19 @@
 #include "area087_13.h"
 
-#define AREA087_EXIT_BYTES       216
-#define AREA087_EXIT_LIST_BYTES  20
-#define AREA087_EXIT_COUNT_BYTES 4
-#define AREA087_EXIT_LIST_COUNT  1
-#define AREA087_SETUP_BYTES      180
-#define AREA087_SCRIPT_COUNT     1
-#define AREA087_SCRIPTS14_BYTES  60
-#define AREA087_SCRIPTS14_COUNT  4
-#define AREA087_CAMERA_BYTES     4
-#define AREA087_CAMERA_COUNT     1
-#define AREA087_DEF_QUAD_BYTES   1440
-#define AREA087_DEF_ROW_COUNT    2
-#define AREA087_AREA_STEP_COUNT  1
+#define AREA087_EXIT_BYTES                             216
+#define AREA087_EXIT_LIST_BYTES                        20
+#define AREA087_EXIT_COUNT_BYTES                       4
+#define AREA087_EXIT_LIST_COUNT                        1
+#define AREA087_SETUP_BYTES                            180
+#define AREA087_SCRIPT_COUNT                           1
+#define AREA087_SCRIPTS14_BYTES                        60
+#define AREA087_SCRIPTS14_COUNT                        4
+#define AREA087_CAMERA_BYTES                           4
+#define AREA087_CAMERA_COUNT                           1
+#define AREA087_DEF_QUAD_BYTES                         1440
+#define AREA087_DEF_ROW_COUNT                          2
+#define AREA087_AREA_STEP_COUNT                        1
+#define AREA087_RHAPALA_CELL_ACTOR_MODE_HANDLERS_COUNT 2
 
 /* D_801F4DD4 */
 WorldMapPoint g_AreaMapPoints[AREA087_MAP_POINT_COUNT] ALIGNED(4) = {
@@ -212,3 +213,62 @@ FishingLocationRow4 g_AreaRhapalaFishingLocations[AREA087_FISHING_SPOT_COUNT] AL
 
 /* D_801F5728 */
 u8 g_AreaRhapalaManilloName[AREA087_MANILLO_NAME_BYTES] ALIGNED(4) = "Manillo";
+
+/* D_801F5734 */
+PORT(const)
+Callback g_AreaRhapalaCellTypeStepHandlers[AREA087_CELL_TYPE_COUNT] = {
+    Area_SceneInitActor, Area_SelectWorldMapKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
+    Area_ActorZoomOut};
+/* D_801F5748 */
+PORT(const) Callback g_AreaModeHandlers[AREA087_MODE_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
+/* D_801F5750 */
+PORT(const)
+Callback g_AreaStepHandlers[AREA087_STEP_COUNT] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update,
+                                                   Area_SlideHUDBannerLeft};
+/* D_801F5760 */
+PORT(const)
+Callback g_AreaSubStepHandlers[AREA087_SUB_STEP_COUNT] = {Area_SetScreenBottom, Area_RaiseHUDBanner,
+                                                          Area_CountHUDBannerHold, Area_StepHUDBannerDown};
+
+/* D_801F5770 */
+u8 g_AreaRhapalaHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES] ALIGNED(4) = {
+    0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68, 0x80, 0x18,
+    0x00, 0x38, 0x08, 0x18, 0x00, 0x50, 0x08, 0x08, 0x40, 0x50, 0x08, 0x08, 0x48, 0x50, 0x08, 0x08, 0x40, 0x58,
+    0x08, 0x08, 0x48, 0x58, 0x08, 0x08, 0x40, 0x60, 0x08, 0x08, 0x48, 0x60, 0x08, 0x08, 0x40, 0x68, 0x08, 0x08,
+    0x48, 0x68, 0x08, 0x08, 0x50, 0x50, 0x08, 0x08, 0x58, 0x50, 0x08, 0x08, 0x50, 0x58, 0x08, 0x08, 0x58, 0x58,
+    0x08, 0x08, 0x50, 0x60, 0x08, 0x08, 0x58, 0x60, 0x08, 0x08, 0x50, 0x68, 0x08, 0x08, 0x58, 0x68,
+};
+
+/* D_801F57C8 */
+WorldMapMarker g_AreaRhapalaHUDMarkers[AREA_HUD_MARKER_COUNT] ALIGNED(4) = {
+    {0x0010, 6,  0x00},
+    {0x0080, 8,  0x00},
+    {0x0020, 10, 0x00},
+    {0x0040, 12, 0x00},
+    {0x0008, 14, 0x00},
+    {0x0004, 18, 0x00},
+};
+
+/* D_801F57E0 */
+PORT(const)
+Callback g_AreaRhapalaFlockModeHandlers[AREA087_FLOCK_MODE_COUNT] = {Area_ActorSpawnFlock, Area_ActorStartFlying,
+                                                                     Area_ActorFly};
+
+/* D_801F57EC */
+Vec2U16 g_FlockVelocity[FLOCK_FACING_COUNT] ALIGNED(4) = {
+    {0,     57344},
+    {57344, 0    },
+    {0,     8192 },
+    {8192,  0    }
+};
+/* D_801F57FC */
+FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] ALIGNED(4) = {
+    {0x00, 0x00},
+    {0x00, 0x01},
+    {0x01, 0x00},
+    {0x01, 0x01}
+};
+/* D_801F5804 */
+PORT(const)
+Callback g_AreaRhapalaCellActorModeHandlers[AREA087_RHAPALA_CELL_ACTOR_MODE_HANDLERS_COUNT] ALIGNED(4) = {
+    (Callback)Area_StartCellActor, (Callback)Area_StepStreamSetDrawMode};

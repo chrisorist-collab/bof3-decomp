@@ -14,11 +14,7 @@ segments:
     align: 4
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x4, .rodata, area_lift_beam]
+      - [0x4, .rodata, area148_13]
       - [0x5C, c, area148_13]
-      - [0x420, c, actor_advance_outside_party_cell]
-      - [0x51C, c, area_advance_countdown]
-      - [0x9D8, c, area_lift_beam]
-      - [0x23C4, .data, area_lift_beam]
-      - [0x356C, .data, overlay_data]
+      - [0x23C4, .data, area148_13]
   - [0x35C0]

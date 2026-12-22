@@ -11,7 +11,5 @@ segments:
     subsegments:
       - [0x0, .data, area032_13]
       - [0x4, c, area032_13]
-      - [0x9B4, c, area_palette_fades]
       - [0x136C, .rodata, area032_13]
-      - [0x1D00, .rodata, area_palette_fades]
   - [0x1D10]

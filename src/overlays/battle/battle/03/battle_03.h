@@ -1164,7 +1164,7 @@ extern volatile u8 D_801F0000[BATTLE_LUI_BASE_SIZE];
          u8 index = D_801F0000[index_offset]; return index != target)                                    \
     PORT(return g_BattleMessageReadIndex != g_BattleMessageWriteIndex)
 
-PORT_HELPER static inline u8 Battle_AdvanceMessageHost(u8* read_index, u8 write_index) {
+SEAM_HELPER static inline u8 Battle_AdvanceMessageHost(u8* read_index, u8 write_index) {
     u8 index    = (*read_index + 1u) & 0xFu;
     *read_index = index;
     return (write_index ^ index) == 0u;

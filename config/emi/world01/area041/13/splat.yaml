@@ -17,9 +17,6 @@ segments:
     subalign: 1
     subsegments:
       - [0x16C8, .data, overlay_data_1]
-      - [0x16DC, .data, area041_13_handlers]
-      - [0x1708, .data, overlay_data_2]
-      - [0x2A7C, .data, area_sub_step_handlers]
   - name: tail
     type: code
     start: 0x2A8C

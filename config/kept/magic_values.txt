@@ -1,7 +1,7 @@
 fake-no-proto:src/engine/ui/message/ui_message_rows.c:UI_CursorDraw
 fake-no-proto:src/engine/ui/message/ui_message_rows.c:UI_CursorDraw
-fake-no-proto:src/overlays/area/area104/14/area_tidal_caves.c:UI_WindowDraw
-fake-no-proto:src/overlays/area/area148/13/area_lift_beam.c:Camera_SetMatrix
+fake-no-proto:src/overlays/area/area104/14/area104_14.c:UI_WindowDraw
+fake-no-proto:src/overlays/area/area148/13/area148_13.c:Camera_SetMatrix
 fake-no-proto:src/overlays/battle/battle/15/battle_gene_menu.c:UI_CursorDraw
 fake-no-proto:src/overlays/commu/commu03/06/fairy_scene.c:UI_WindowDraw
 fake-no-proto:src/overlays/commu/commu03/06/fairy_scene.c:UI_WindowDraw

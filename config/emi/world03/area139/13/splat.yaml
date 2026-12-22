@@ -9,7 +9,5 @@ segments:
     subsegments:
       - [0x0, .rodata, overlay_header]
       - [0x4, c, area139_13]
-      - [0x1314, c, area_screen_update]
-      - [0x16F4, c, area_cell_triggers]
-      - [0x182C, .data, area_cell_triggers]
+      - [0x182C, .data, area139_13]
   - [0x19EC]

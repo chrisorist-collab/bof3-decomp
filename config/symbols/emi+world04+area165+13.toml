@@ -13,5 +13,5 @@ Area_ActorAdvanceTimer = { addr = 0x801F34C8, type = "func", source = "Adds 1 to
 Area_SampleGateClose = { addr = 0x801F3518, type = "func", source = "Lowers the Sample 9 gate screen_y by 0x10 per frame, plays SE 1 on close, and advances step." }
 g_AreaSample9DoorStepHandlers = { addr = 0x801F3594, type = "Callback", size = 0x14, source = "Step handlers dispatched by Area_Update in area165." }
 g_AreaSample9DoorCells = { addr = 0x801F35A8, type = "u8", size = 0x8, source = "Door cell coordinates passed to AREA_START_WORK_AT_ENTRY_CELL_BODY in area165." }
-g_AreaSample9GateStepHandlers = { addr = 0x801F35B0, type = "Callback", size = 0x10, source = "Gate step handlers dispatched in area_floor_quad.c in area165." }
-g_AreaSample9GateTargets = { addr = 0x801F35C0, type = "Cell2", size = 0x4, source = "Gate target cell coordinates read in area_floor_quad.c in area165." }
+g_AreaSample9GateStepHandlers = { addr = 0x801F35B0, type = "Callback", size = 0x10, source = "Gate step handlers dispatched in area165_13.c in area165." }
+g_AreaSample9GateTargets = { addr = 0x801F35C0, type = "Cell2", size = 0x4, source = "Gate target cell coordinates read in area165_13.c in area165." }

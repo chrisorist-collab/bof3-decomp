@@ -15,7 +15,6 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0xC, .rodata, battle_levelup]
-      - [0x40, .rodata, battle_levelup_data]
       - [0x58, c, battle_victory]
       - [0xD28, c, battle_levelup]
       - [0x2098, .data, battle_victory]

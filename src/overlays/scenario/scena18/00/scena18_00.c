@@ -1,5 +1,6 @@
-/* scena18: one source file; the bytes show no boundary inside this image. */
 #include "scena18_00.h"
+
+/* scena18: one source file; the bytes show no boundary inside this image. */
 
 /* func_801F6C04 */
 MATCH void Scene_RunFrame(void) {
@@ -49,7 +50,31 @@ MATCH s8 Scene_Scenario18TestStepTrigger(s32 x, s32 y) {
 MATCH void Scene_DispatchIdle(void) {
 }
 
+/* D_801F6D58 */
+ScenarioHandlers g_Scenario18Handlers ALIGNED(4) = {
+    Scene_RunFrame, Scene_DispatchActor, Scene_Scenario18TestStepTrigger, Scene_Scenario18TestArriveTrigger, NULL,
+};
+
 /* D_801F6D6C */
 PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_SelectFrameHandler1, Scene_ModeEnterArea,
                                                             Scene_ModeRun};
+
+/* D_801F6D78 */
+PORT(const) Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] ALIGNED(4) = {(Callback)Scene_ModeIdle};
+/* D_801F6D7C */
+SceneActorCallback g_SceneActorDispatch[SCENE_ACTOR_DISPATCH_COUNT] ALIGNED(4)  = {
+    (SceneActorCallback)Scene_ActorIdleSlot0,
+};
+
+/* D_801F6D80 */
+PORT(const)
+Callback g_Scenario18RunHandlers[SCENARIO_18_RUN_HANDLER_COUNT] = {
+    Scene_SetPartyRyuYoungTeepoRei,
+};
+
+/* D_801F6D84 */
+PORT(const)
+Callback g_Scenario18DispatchHandlers[SCENARIO_18_DISPATCH_HANDLER_COUNT] = {
+    Scene_DispatchIdle,
+};

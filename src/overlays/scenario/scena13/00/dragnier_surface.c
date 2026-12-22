@@ -1,5 +1,7 @@
-/* scena13: one object of the overlay link; its role is not known yet. */
 #include "scena13_00.h"
+#include "overlays/scenario/scenario.h"
+
+/* scena13: one object of the overlay link; its role is not known yet. */
 
 /* Step script: camera-actor cuts, area changes and scene flags 0x11 to 0x16. */
 /* func_801F9F18 */
@@ -204,3 +206,6 @@ MATCH void Scene_DragnierSurfaceRun(void) {
             break;
     }
 }
+
+/* Bytes between the placed rows, from the data unit. */
+const u8 D_801F6DF8[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};

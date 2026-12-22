@@ -9,7 +9,5 @@ segments:
     subsegments:
       - [0x0, .rodata, overlay_header]
       - [0x4, c, area174_13]
-      - [0xCE8, c, area_screen_update]
-      - [0x108C, c, area_myria_room]
-      - [0x23AC, .data, area_myria_room]
+      - [0x23AC, .data, area174_13]
   - [0x3B64]

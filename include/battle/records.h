@@ -984,7 +984,7 @@ ASSERT_PSX_SIZE(BattleState, 0xFC);
 
 /* Swap the active and target BattleActorSlot fields of `battle`. */
 /* FAKE: retail copies the two 16-byte spans via BattleActorSlot; native host swaps the fields explicitly because 64-bit pointer alignment pads active_battler..action differently from BattleActorSlot. */
-PORT_HELPER static inline void Battle_SwapActorSlotsHost(BattleState* battle, BattleActorSlot* saved) {
+SEAM_HELPER static inline void Battle_SwapActorSlotsHost(BattleState* battle, BattleActorSlot* saved) {
     saved->battler              = battle->active_battler;
     battle->active_battler      = battle->target_selector;
     battle->target_selector     = saved->battler;

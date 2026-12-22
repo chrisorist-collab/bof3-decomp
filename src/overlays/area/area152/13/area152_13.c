@@ -1,5 +1,6 @@
-/* area152: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "area152_13.h"
+
+/* area152: the overlay's own code, ahead of the first recurring or proven edge. */
 
 #include "overlays/area/shared/UI_MessageClearOnCancel.inc.c"
 
@@ -48,3 +49,104 @@ MATCH void Area_WorldMapUpdateCellType(void) {
 
     g_AreaDragnierWorldMapCellTypeStepHandlers[SELF(Actor)->header.mode]();
 }
+
+/* area152: code that recurs in other area overlays. */
+
+#include "overlays/area/shared/Area_WorldMapStartScene.inc.c"
+
+/* The screen slide, zoom and HUD banner routines shared by the area overlays. */
+
+#include "overlays/area/shared/WorldMap_SelectKeyScript.inc.c"
+
+static void Area_SetScreenOrigin(void);
+static void Area_RunStep(void);
+static void Area_DrawGradientDiamond(s16 x, s16 y);
+
+/* func_801F2FB0 */
+MATCH void Area_WorldMapSelectKeyScript(void) {
+    Actor* scratch;
+    s32    i;
+    u32    key;
+    u8     state;
+    u8     next_step;
+    s32    full_scale;
+
+    WORLD_MAP_SELECT_KEY_SCRIPT(g_AreaDragnierWorldMapEntryKeys);
+}
+
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_RestartOnEntry.inc.c"
+
+#include "overlays/area/shared/Area_ActorZoomOut.inc.c"
+
+#include "overlays/area/shared/Area_SetScreenOrigin.inc.c"
+
+/* func_801F32E0 */
+MATCH static void Area_RunMode(void) {
+    SYS_DISPATCH_BYTE(g_AreaDragnierWorldMapModeHandlers, SELF(Actor)->header.mode);
+}
+
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_ActorNextStep.inc.c"
+
+#define AREA_HUD_RUN_SUBSTEP() Area_RunSubStep()
+#include "overlays/area/shared/Area_UpdateHUD.inc.c"
+
+/* func_801F338C */
+MATCH static void Area_RunStep(void) {
+    SYS_DISPATCH_BYTE(g_AreaDragnierWorldMapStepHandlers, SELF(Actor)->header.step);
+}
+
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SlideScreenLeft.inc.c"
+
+#include "overlays/area/shared/Area_SlideScreenX.inc.c"
+
+#include "overlays/area/shared/Area_UpdateBanner.inc.c"
+
+/* func_801F3550 */
+MATCH void Area_RunSubStep(void) {
+    SYS_DISPATCH_BYTE(g_AreaDragnierWorldMapSubStepHandlers, SELF(Actor)->vars[0]);
+}
+
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Area_SetScreenBottom.inc.c"
+
+#include "overlays/area/shared/Area_RaiseHUDBanner.inc.c"
+
+#include "overlays/area/shared/Area_CountHUDBannerHold.inc.c"
+
+#include "overlays/area/shared/Area_StepHUDBannerDown.inc.c"
+
+#include "overlays/area/shared/Area_DrawHUDParts.inc.c"
+
+/* The flock of birds and the world map clouds shared by the area overlays. */
+
+#include "overlays/area/shared/Area_DrawHUDBanner.inc.c"
+
+/* func_801F4038 */
+MATCH static void Area_RunFlockMode(void) {
+    SYS_DISPATCH_BYTE(g_AreaDragnierWorldMapFlockModeHandlers, SELF(Actor)->header.mode);
+}
+
+/* Shared code, placed here for link order. */
+#include "overlays/area/shared/Actor_Flock.inc.c"
+
+/* func_801F448C */
+MATCH static void Area_RunMode2(void) {
+    SYS_DISPATCH_BYTE(g_AreaDragnierWorldMapCellActorModeHandlers, SELF(Actor)->header.mode);
+}
+
+/* Each access reloads the work cell: the stores go through its pointer, which
+ * the compiler must assume may alias the cell. */
+
+#include "overlays/area/shared/Area_StartCellActor.inc.c"
+
+/* func_801F44D0 */
+MATCH void Area_WorldMapStartCellActor(void) {
+    AREA_START_MAP_POINT_ACTOR(g_AreaMapPoints);
+}
+
+#include "overlays/area/shared/Area_StepStreamSetDrawMode.inc.c"
+
+#include "overlays/area/shared/Area_WorldMapUpdateClouds.inc.c"

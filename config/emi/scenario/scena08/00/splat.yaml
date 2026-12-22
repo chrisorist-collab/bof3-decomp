@@ -18,7 +18,6 @@ segments:
       - [0x3C, .rodata, scene_mode3_run]
       - [0x8C, .rodata, dauna_mine_worker]
       - [0xBC, .rodata, ogre_road]
-      - [0xE0, .rodata, scena08_00_fill_2]
       - [0xE4, .rodata, scenario_triggers]
       - [0x348, c, scene_frame]
       - [0x4670, c, scene_mode3_run]

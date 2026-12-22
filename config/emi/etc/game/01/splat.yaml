@@ -16,10 +16,4 @@ segments:
     section_order: [.text, .data, .rodata, .bss]
     subsegments:
       - [0x4, c, frontend]
-      - [0x15C, c, title_wait_fade]
-      - [0x194, c, title_selection]
-      - [0x44C, c, title_update_start_button]
-      - [0x534, c, title_draw]
-      - [0x104C, .data, frontend]
-      - [0x106C, .rodata, title_draw]
   - [0x1134]
