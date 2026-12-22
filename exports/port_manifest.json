@@ -17534,20 +17534,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149378708,"c","plchar_turn_script"],
-        [2149378708,2149379356,"c","plchar_advance_script"],
-        [2149379356,2149379860,"c","plchar_probe_cell_spawn"],
-        [2149379860,2149381648,"c","plchar_spawn_actor"],
-        [2149381648,2149383552,"c","plchar_run_step_script_garr"],
-        [2149383552,2149383640,".data","plchar_run_step_script_garr"]
+        [2149377028,2149383552,"c","plp012_00"],
+        [2149383552,2149383640,".data","plp012_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp012/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp012/00"],"key":"src/overlays/plchar/plp012/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp012/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp012/00"],"key":"src/overlays/plchar/plp012/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp012/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp012/00"],"key":"src/overlays/plchar/plp012/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp012/00/plchar_run_step_script_garr.c","includes":["src","include","src/overlays/plchar/plp012/00"],"key":"src/overlays/plchar/plp012/00/plchar_run_step_script_garr.c"},
-        {"file":"src/overlays/plchar/plp012/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp012/00"],"key":"src/overlays/plchar/plp012/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp012/00/plchar_turn_script.c","includes":["src","include","src/overlays/plchar/plp012/00"],"key":"src/overlays/plchar/plp012/00/plchar_turn_script.c"}
+        {"file":"src/overlays/plchar/plp012/00/plp012_00.c","includes":["src","include","src/overlays/plchar/plp012/00"],"key":"src/overlays/plchar/plp012/00/plp012_00.c"}
       ]
     },
     {
@@ -17598,20 +17590,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149378708,"c","plchar_turn_script"],
-        [2149378708,2149379356,"c","plchar_advance_script"],
-        [2149379356,2149379860,"c","plchar_probe_cell_spawn"],
-        [2149379860,2149381648,"c","plchar_spawn_actor"],
-        [2149381648,2149383044,"c","plchar_advance_facing_turn"],
-        [2149383044,2149383136,".data","plchar_advance_facing_turn"]
+        [2149377028,2149383044,"c","plp015_00"],
+        [2149383044,2149383136,".data","plp015_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp015/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp015/00"],"key":"src/overlays/plchar/plp015/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp015/00/plchar_advance_facing_turn.c","includes":["src","include","src/overlays/plchar/plp015/00"],"key":"src/overlays/plchar/plp015/00/plchar_advance_facing_turn.c"},
-        {"file":"src/overlays/plchar/plp015/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp015/00"],"key":"src/overlays/plchar/plp015/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp015/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp015/00"],"key":"src/overlays/plchar/plp015/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp015/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp015/00"],"key":"src/overlays/plchar/plp015/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp015/00/plchar_turn_script.c","includes":["src","include","src/overlays/plchar/plp015/00"],"key":"src/overlays/plchar/plp015/00/plchar_turn_script.c"}
+        {"file":"src/overlays/plchar/plp015/00/plp015_00.c","includes":["src","include","src/overlays/plchar/plp015/00"],"key":"src/overlays/plchar/plp015/00/plp015_00.c"}
       ]
     },
     {
@@ -17663,7 +17647,7 @@
         [2149384220,68,"PlChar_RunFacingTurnSubMode"],
         [2149384288,108,"PlChar_StartFacingTurn"],
         [2149384396,312,"PlChar_ReleaseSpawnedActor"],
-        [2149384708,156,"PlChar_ClearModeIfUnused"],
+        [2149384708,576,"PlChar_ClearModeIfUnused"],
         [2149385284,356,"PlChar_CheckFacingClearance"],
         [2149385640,68,"PlChar_UpdateCharacterRouteMode"],
         [2149385708,68,"PlChar_UpdateCharacterMode"]
@@ -17677,26 +17661,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149378708,"c","plchar_turn_script"],
-        [2149378708,2149379356,"c","plchar_advance_script"],
-        [2149379356,2149379860,"c","plchar_probe_cell_spawn"],
-        [2149379860,2149381648,"c","plchar_spawn_actor"],
-        [2149381648,2149382912,"c","plchar_run_step_script_peco"],
-        [2149382912,2149384864,"c","plchar_linked_actor"],
-        [2149384864,2149385284,"c","plchar_probe_facing_blocked"],
-        [2149385284,2149385776,"c","plchar_probe_facing_clearance"],
-        [2149385776,2149385896,".data","plchar_probe_facing_clearance"]
+        [2149377028,2149385776,"c","plp016_00"],
+        [2149385776,2149385896,".data","plp016_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp016/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp016/00"],"key":"src/overlays/plchar/plp016/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp016/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp016/00"],"key":"src/overlays/plchar/plp016/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp016/00/plchar_linked_actor.c","includes":["src","include","src/overlays/plchar/plp016/00"],"key":"src/overlays/plchar/plp016/00/plchar_linked_actor.c"},
-        {"file":"src/overlays/plchar/plp016/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp016/00"],"key":"src/overlays/plchar/plp016/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp016/00/plchar_probe_facing_blocked.c","includes":["src","include","src/overlays/plchar/plp016/00"],"key":"src/overlays/plchar/plp016/00/plchar_probe_facing_blocked.c"},
-        {"file":"src/overlays/plchar/plp016/00/plchar_probe_facing_clearance.c","includes":["src","include","src/overlays/plchar/plp016/00"],"key":"src/overlays/plchar/plp016/00/plchar_probe_facing_clearance.c"},
-        {"file":"src/overlays/plchar/plp016/00/plchar_run_step_script_peco.c","includes":["src","include","src/overlays/plchar/plp016/00"],"key":"src/overlays/plchar/plp016/00/plchar_run_step_script_peco.c"},
-        {"file":"src/overlays/plchar/plp016/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp016/00"],"key":"src/overlays/plchar/plp016/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp016/00/plchar_turn_script.c","includes":["src","include","src/overlays/plchar/plp016/00"],"key":"src/overlays/plchar/plp016/00/plchar_turn_script.c"}
+        {"file":"src/overlays/plchar/plp016/00/plp016_00.c","includes":["src","include","src/overlays/plchar/plp016/00"],"key":"src/overlays/plchar/plp016/00/plp016_00.c"}
       ]
     },
     {
@@ -17750,22 +17720,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149378708,"c","plchar_turn_script"],
-        [2149378708,2149379356,"c","plchar_advance_script"],
-        [2149379356,2149379860,"c","plchar_probe_cell_spawn"],
-        [2149379860,2149380668,"c","plchar_spawn_actor"],
-        [2149380668,2149382708,"c","plchar_garr_field_task"],
-        [2149382708,2149384104,"c","plchar_poll_script_request"],
-        [2149384104,2149384196,".data","plchar_poll_script_request"]
+        [2149377028,2149384104,"c","plp025_00"],
+        [2149384104,2149384196,".data","plp025_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp025/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp025/00"],"key":"src/overlays/plchar/plp025/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp025/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp025/00"],"key":"src/overlays/plchar/plp025/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp025/00/plchar_garr_field_task.c","includes":["src","include","src/overlays/plchar/plp025/00"],"key":"src/overlays/plchar/plp025/00/plchar_garr_field_task.c"},
-        {"file":"src/overlays/plchar/plp025/00/plchar_poll_script_request.c","includes":["src","include","src/overlays/plchar/plp025/00"],"key":"src/overlays/plchar/plp025/00/plchar_poll_script_request.c"},
-        {"file":"src/overlays/plchar/plp025/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp025/00"],"key":"src/overlays/plchar/plp025/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp025/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp025/00"],"key":"src/overlays/plchar/plp025/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp025/00/plchar_turn_script.c","includes":["src","include","src/overlays/plchar/plp025/00"],"key":"src/overlays/plchar/plp025/00/plchar_turn_script.c"}
+        {"file":"src/overlays/plchar/plp025/00/plp025_00.c","includes":["src","include","src/overlays/plchar/plp025/00"],"key":"src/overlays/plchar/plp025/00/plp025_00.c"}
       ]
     },
     {
@@ -17820,7 +17780,7 @@
         [2149385280,68,"PlChar_RunFacingTurnSubMode"],
         [2149385348,108,"PlChar_StartFacingTurn"],
         [2149385456,312,"PlChar_ReleaseSpawnedActor"],
-        [2149385768,156,"PlChar_ClearModeIfUnused"],
+        [2149385768,576,"PlChar_ClearModeIfUnused"],
         [2149386344,356,"PlChar_CheckFacingClearance"],
         [2149386700,68,"PlChar_UpdateCharacterRouteMode"],
         [2149386768,68,"PlChar_UpdateCharacterMode"]
@@ -17834,28 +17794,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149378708,"c","plchar_turn_script"],
-        [2149378708,2149379356,"c","plchar_advance_script"],
-        [2149379356,2149379860,"c","plchar_probe_cell_spawn"],
-        [2149379860,2149380668,"c","plchar_spawn_actor"],
-        [2149380668,2149382708,"c","plchar_garr_field_task"],
-        [2149382708,2149383972,"c","plchar_run_personal_action"],
-        [2149383972,2149385924,"c","plchar_linked_actor"],
-        [2149385924,2149386344,"c","plchar_probe_facing_blocked"],
-        [2149386344,2149386836,"c","plchar_probe_facing_clearance"],
-        [2149386836,2149386956,".data","plchar_probe_facing_clearance"]
+        [2149377028,2149386836,"c","plp026_00"],
+        [2149386836,2149386956,".data","plp026_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp026/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp026/00"],"key":"src/overlays/plchar/plp026/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp026/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp026/00"],"key":"src/overlays/plchar/plp026/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp026/00/plchar_garr_field_task.c","includes":["src","include","src/overlays/plchar/plp026/00"],"key":"src/overlays/plchar/plp026/00/plchar_garr_field_task.c"},
-        {"file":"src/overlays/plchar/plp026/00/plchar_linked_actor.c","includes":["src","include","src/overlays/plchar/plp026/00"],"key":"src/overlays/plchar/plp026/00/plchar_linked_actor.c"},
-        {"file":"src/overlays/plchar/plp026/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp026/00"],"key":"src/overlays/plchar/plp026/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp026/00/plchar_probe_facing_blocked.c","includes":["src","include","src/overlays/plchar/plp026/00"],"key":"src/overlays/plchar/plp026/00/plchar_probe_facing_blocked.c"},
-        {"file":"src/overlays/plchar/plp026/00/plchar_probe_facing_clearance.c","includes":["src","include","src/overlays/plchar/plp026/00"],"key":"src/overlays/plchar/plp026/00/plchar_probe_facing_clearance.c"},
-        {"file":"src/overlays/plchar/plp026/00/plchar_run_personal_action.c","includes":["src","include","src/overlays/plchar/plp026/00"],"key":"src/overlays/plchar/plp026/00/plchar_run_personal_action.c"},
-        {"file":"src/overlays/plchar/plp026/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp026/00"],"key":"src/overlays/plchar/plp026/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp026/00/plchar_turn_script.c","includes":["src","include","src/overlays/plchar/plp026/00"],"key":"src/overlays/plchar/plp026/00/plchar_turn_script.c"}
+        {"file":"src/overlays/plchar/plp026/00/plp026_00.c","includes":["src","include","src/overlays/plchar/plp026/00"],"key":"src/overlays/plchar/plp026/00/plp026_00.c"}
       ]
     },
     {
@@ -17899,7 +17843,7 @@
         [2149383224,68,"PlChar_RunFacingTurnSubMode"],
         [2149383292,120,"PlChar_StartFacingTurn"],
         [2149383412,288,"PlChar_UpdateLinkedFacing"],
-        [2149383700,152,"PlChar_ClearPanelModeIfUnused"],
+        [2149383700,572,"PlChar_ClearPanelModeIfUnused"],
         [2149384272,68,"PlChar_UpdateReiRouteMode"],
         [2149384340,204,"PlChar_StartTurnRei"],
         [2149384544,252,"PlChar_RunStepScript"],
@@ -17916,26 +17860,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149378708,"c","plchar"],
-        [2149378708,2149379356,"c","plchar_advance_script"],
-        [2149379356,2149379860,"c","plchar_probe_cell_spawn"],
-        [2149379860,2149380668,"c","plchar_spawn_actor"],
-        [2149380668,2149381916,"c","plchar_run_personal_action"],
-        [2149381916,2149383852,"c","plchar_linked_actor"],
-        [2149383852,2149384544,"c","plchar_probe_facing_blocked"],
-        [2149384544,2149384948,"c","plchar_run_step_script"],
-        [2149384948,2149385060,".data","plchar_run_step_script"]
+        [2149377028,2149384948,"c","plp034_00"],
+        [2149384948,2149385060,".data","plp034_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp034/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp034/00"],"key":"src/overlays/plchar/plp034/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp034/00/plchar.c","includes":["src","include","src/overlays/plchar/plp034/00"],"key":"src/overlays/plchar/plp034/00/plchar.c"},
-        {"file":"src/overlays/plchar/plp034/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp034/00"],"key":"src/overlays/plchar/plp034/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp034/00/plchar_linked_actor.c","includes":["src","include","src/overlays/plchar/plp034/00"],"key":"src/overlays/plchar/plp034/00/plchar_linked_actor.c"},
-        {"file":"src/overlays/plchar/plp034/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp034/00"],"key":"src/overlays/plchar/plp034/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp034/00/plchar_probe_facing_blocked.c","includes":["src","include","src/overlays/plchar/plp034/00"],"key":"src/overlays/plchar/plp034/00/plchar_probe_facing_blocked.c"},
-        {"file":"src/overlays/plchar/plp034/00/plchar_run_personal_action.c","includes":["src","include","src/overlays/plchar/plp034/00"],"key":"src/overlays/plchar/plp034/00/plchar_run_personal_action.c"},
-        {"file":"src/overlays/plchar/plp034/00/plchar_run_step_script.c","includes":["src","include","src/overlays/plchar/plp034/00"],"key":"src/overlays/plchar/plp034/00/plchar_run_step_script.c"},
-        {"file":"src/overlays/plchar/plp034/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp034/00"],"key":"src/overlays/plchar/plp034/00/plchar_spawn_actor.c"}
+        {"file":"src/overlays/plchar/plp034/00/plp034_00.c","includes":["src","include","src/overlays/plchar/plp034/00"],"key":"src/overlays/plchar/plp034/00/plp034_00.c"}
       ]
     },
     {
@@ -17988,7 +17918,7 @@
         [2149384772,68,"PlChar_RunFacingTurnSubMode"],
         [2149384840,108,"PlChar_StartFacingTurn"],
         [2149384948,312,"PlChar_ReleaseSpawnedActor"],
-        [2149385260,156,"PlChar_ClearModeIfUnused"],
+        [2149385260,576,"PlChar_ClearModeIfUnused"],
         [2149385836,356,"PlChar_CheckFacingClearance"],
         [2149386192,68,"PlChar_UpdateCharacterRouteMode"],
         [2149386260,68,"PlChar_UpdateCharacterMode"]
@@ -18002,28 +17932,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149378708,"c","plchar_turn_script"],
-        [2149378708,2149379356,"c","plchar_advance_script"],
-        [2149379356,2149379860,"c","plchar_probe_cell_spawn"],
-        [2149379860,2149380668,"c","plchar_spawn_actor"],
-        [2149380668,2149382200,"c","plchar_poll_script_request"],
-        [2149382200,2149383464,"c","plchar_run_personal_action"],
-        [2149383464,2149385416,"c","plchar_linked_actor"],
-        [2149385416,2149385836,"c","plchar_probe_facing_blocked"],
-        [2149385836,2149386328,"c","plchar_probe_facing_clearance"],
-        [2149386328,2149386452,".data","plchar_probe_facing_clearance"]
+        [2149377028,2149386328,"c","plp056_00"],
+        [2149386328,2149386452,".data","plp056_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp056/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp056/00"],"key":"src/overlays/plchar/plp056/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp056/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp056/00"],"key":"src/overlays/plchar/plp056/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp056/00/plchar_linked_actor.c","includes":["src","include","src/overlays/plchar/plp056/00"],"key":"src/overlays/plchar/plp056/00/plchar_linked_actor.c"},
-        {"file":"src/overlays/plchar/plp056/00/plchar_poll_script_request.c","includes":["src","include","src/overlays/plchar/plp056/00"],"key":"src/overlays/plchar/plp056/00/plchar_poll_script_request.c"},
-        {"file":"src/overlays/plchar/plp056/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp056/00"],"key":"src/overlays/plchar/plp056/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp056/00/plchar_probe_facing_blocked.c","includes":["src","include","src/overlays/plchar/plp056/00"],"key":"src/overlays/plchar/plp056/00/plchar_probe_facing_blocked.c"},
-        {"file":"src/overlays/plchar/plp056/00/plchar_probe_facing_clearance.c","includes":["src","include","src/overlays/plchar/plp056/00"],"key":"src/overlays/plchar/plp056/00/plchar_probe_facing_clearance.c"},
-        {"file":"src/overlays/plchar/plp056/00/plchar_run_personal_action.c","includes":["src","include","src/overlays/plchar/plp056/00"],"key":"src/overlays/plchar/plp056/00/plchar_run_personal_action.c"},
-        {"file":"src/overlays/plchar/plp056/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp056/00"],"key":"src/overlays/plchar/plp056/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp056/00/plchar_turn_script.c","includes":["src","include","src/overlays/plchar/plp056/00"],"key":"src/overlays/plchar/plp056/00/plchar_turn_script.c"}
+        {"file":"src/overlays/plchar/plp056/00/plp056_00.c","includes":["src","include","src/overlays/plchar/plp056/00"],"key":"src/overlays/plchar/plp056/00/plp056_00.c"}
       ]
     },
     {
@@ -18073,24 +17987,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149377300,"c","plchar_turn_script"],
-        [2149377300,2149379340,"c","plchar_garr_field_task"],
-        [2149379340,2149379920,"c","plchar_run_step_script"],
-        [2149379920,2149381084,"c","plchar_walk_step"],
-        [2149381084,2149381732,"c","plchar_advance_script"],
-        [2149381732,2149382236,"c","plchar_probe_cell_spawn"],
-        [2149382236,2149382908,"c","plchar_spawn_actor"],
-        [2149382908,2149382988,".data","plchar_spawn_actor"]
+        [2149377028,2149382908,"c","plp247_00"],
+        [2149382908,2149382988,".data","plp247_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp247/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp247/00"],"key":"src/overlays/plchar/plp247/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp247/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp247/00"],"key":"src/overlays/plchar/plp247/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp247/00/plchar_garr_field_task.c","includes":["src","include","src/overlays/plchar/plp247/00"],"key":"src/overlays/plchar/plp247/00/plchar_garr_field_task.c"},
-        {"file":"src/overlays/plchar/plp247/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp247/00"],"key":"src/overlays/plchar/plp247/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp247/00/plchar_run_step_script.c","includes":["src","include","src/overlays/plchar/plp247/00"],"key":"src/overlays/plchar/plp247/00/plchar_run_step_script.c"},
-        {"file":"src/overlays/plchar/plp247/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp247/00"],"key":"src/overlays/plchar/plp247/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp247/00/plchar_turn_script.c","includes":["src","include","src/overlays/plchar/plp247/00"],"key":"src/overlays/plchar/plp247/00/plchar_turn_script.c"},
-        {"file":"src/overlays/plchar/plp247/00/plchar_walk_step.c","includes":["src","include","src/overlays/plchar/plp247/00"],"key":"src/overlays/plchar/plp247/00/plchar_walk_step.c"}
+        {"file":"src/overlays/plchar/plp247/00/plp247_00.c","includes":["src","include","src/overlays/plchar/plp247/00"],"key":"src/overlays/plchar/plp247/00/plp247_00.c"}
       ]
     },
     {
@@ -18144,24 +18046,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149377300,"c","plchar_turn_script"],
-        [2149377300,2149379340,"c","plchar_garr_field_task"],
-        [2149379340,2149380912,"c","plchar_advance_facing_turn"],
-        [2149380912,2149382076,"c","plchar_walk_step"],
-        [2149382076,2149382724,"c","plchar_advance_script"],
-        [2149382724,2149383228,"c","plchar_probe_cell_spawn"],
-        [2149383228,2149383900,"c","plchar_spawn_actor"],
-        [2149383900,2149383992,".data","plchar_spawn_actor"]
+        [2149377028,2149383900,"c","plp257_00"],
+        [2149383900,2149383992,".data","plp257_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp257/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp257/00"],"key":"src/overlays/plchar/plp257/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp257/00/plchar_advance_facing_turn.c","includes":["src","include","src/overlays/plchar/plp257/00"],"key":"src/overlays/plchar/plp257/00/plchar_advance_facing_turn.c"},
-        {"file":"src/overlays/plchar/plp257/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp257/00"],"key":"src/overlays/plchar/plp257/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp257/00/plchar_garr_field_task.c","includes":["src","include","src/overlays/plchar/plp257/00"],"key":"src/overlays/plchar/plp257/00/plchar_garr_field_task.c"},
-        {"file":"src/overlays/plchar/plp257/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp257/00"],"key":"src/overlays/plchar/plp257/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp257/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp257/00"],"key":"src/overlays/plchar/plp257/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp257/00/plchar_turn_script.c","includes":["src","include","src/overlays/plchar/plp257/00"],"key":"src/overlays/plchar/plp257/00/plchar_turn_script.c"},
-        {"file":"src/overlays/plchar/plp257/00/plchar_walk_step.c","includes":["src","include","src/overlays/plchar/plp257/00"],"key":"src/overlays/plchar/plp257/00/plchar_walk_step.c"}
+        {"file":"src/overlays/plchar/plp257/00/plp257_00.c","includes":["src","include","src/overlays/plchar/plp257/00"],"key":"src/overlays/plchar/plp257/00/plp257_00.c"}
       ]
     },
     {
@@ -18206,7 +18096,7 @@
         [2149381912,68,"PlChar_RunFacingTurnSubMode"],
         [2149381980,108,"PlChar_StartFacingTurn"],
         [2149382088,312,"PlChar_ReleaseSpawnedActor"],
-        [2149382400,156,"PlChar_ClearModeIfUnused"],
+        [2149382400,576,"PlChar_ClearModeIfUnused"],
         [2149382976,356,"PlChar_CheckFacingClearance"],
         [2149383332,68,"PlChar_UpdateRyuAdultRouteMode"],
         [2149383400,244,"PlChar_StartNearestFacingTurn"],
@@ -18230,30 +18120,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149377300,"c","plchar_turn_script"],
-        [2149377300,2149379340,"c","plchar_garr_field_task"],
-        [2149379340,2149380604,"c","plchar_run_step_script"],
-        [2149380604,2149382556,"c","plchar_linked_actor"],
-        [2149382556,2149382976,"c","plchar_probe_facing_blocked"],
-        [2149382976,2149383644,"c","plchar_probe_facing_clearance"],
-        [2149383644,2149384808,"c","plchar_walk_step"],
-        [2149384808,2149385456,"c","plchar_advance_script"],
-        [2149385456,2149385960,"c","plchar_probe_cell_spawn"],
-        [2149385960,2149386632,"c","plchar_spawn_actor"],
-        [2149386632,2149386752,".data","plchar_spawn_actor"]
+        [2149377028,2149386632,"c","plp267_00"],
+        [2149386632,2149386752,".data","plp267_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp267/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp267/00"],"key":"src/overlays/plchar/plp267/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp267/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp267/00"],"key":"src/overlays/plchar/plp267/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp267/00/plchar_garr_field_task.c","includes":["src","include","src/overlays/plchar/plp267/00"],"key":"src/overlays/plchar/plp267/00/plchar_garr_field_task.c"},
-        {"file":"src/overlays/plchar/plp267/00/plchar_linked_actor.c","includes":["src","include","src/overlays/plchar/plp267/00"],"key":"src/overlays/plchar/plp267/00/plchar_linked_actor.c"},
-        {"file":"src/overlays/plchar/plp267/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp267/00"],"key":"src/overlays/plchar/plp267/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp267/00/plchar_probe_facing_blocked.c","includes":["src","include","src/overlays/plchar/plp267/00"],"key":"src/overlays/plchar/plp267/00/plchar_probe_facing_blocked.c"},
-        {"file":"src/overlays/plchar/plp267/00/plchar_probe_facing_clearance.c","includes":["src","include","src/overlays/plchar/plp267/00"],"key":"src/overlays/plchar/plp267/00/plchar_probe_facing_clearance.c"},
-        {"file":"src/overlays/plchar/plp267/00/plchar_run_step_script.c","includes":["src","include","src/overlays/plchar/plp267/00"],"key":"src/overlays/plchar/plp267/00/plchar_run_step_script.c"},
-        {"file":"src/overlays/plchar/plp267/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp267/00"],"key":"src/overlays/plchar/plp267/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp267/00/plchar_turn_script.c","includes":["src","include","src/overlays/plchar/plp267/00"],"key":"src/overlays/plchar/plp267/00/plchar_turn_script.c"},
-        {"file":"src/overlays/plchar/plp267/00/plchar_walk_step.c","includes":["src","include","src/overlays/plchar/plp267/00"],"key":"src/overlays/plchar/plp267/00/plchar_walk_step.c"}
+        {"file":"src/overlays/plchar/plp267/00/plp267_00.c","includes":["src","include","src/overlays/plchar/plp267/00"],"key":"src/overlays/plchar/plp267/00/plp267_00.c"}
       ]
     },
     {
@@ -18306,24 +18178,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149377300,"c","plchar_turn_script"],
-        [2149377300,2149379380,"c","plchar_garr_field_task"],
-        [2149379380,2149380544,"c","plchar_walk_step"],
-        [2149380544,2149381192,"c","plchar_advance_script"],
-        [2149381192,2149381696,"c","plchar_probe_cell_spawn"],
-        [2149381696,2149382504,"c","plchar_spawn_actor"],
-        [2149382504,2149383348,"c","plchar_spawned_actor_turn"],
-        [2149383348,2149383436,".data","plchar_spawned_actor_turn"]
+        [2149377028,2149383348,"c","plp278_00"],
+        [2149383348,2149383436,".data","plp278_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp278/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp278/00"],"key":"src/overlays/plchar/plp278/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp278/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp278/00"],"key":"src/overlays/plchar/plp278/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp278/00/plchar_garr_field_task.c","includes":["src","include","src/overlays/plchar/plp278/00"],"key":"src/overlays/plchar/plp278/00/plchar_garr_field_task.c"},
-        {"file":"src/overlays/plchar/plp278/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp278/00"],"key":"src/overlays/plchar/plp278/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp278/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp278/00"],"key":"src/overlays/plchar/plp278/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp278/00/plchar_spawned_actor_turn.c","includes":["src","include","src/overlays/plchar/plp278/00"],"key":"src/overlays/plchar/plp278/00/plchar_spawned_actor_turn.c"},
-        {"file":"src/overlays/plchar/plp278/00/plchar_turn_script.c","includes":["src","include","src/overlays/plchar/plp278/00"],"key":"src/overlays/plchar/plp278/00/plchar_turn_script.c"},
-        {"file":"src/overlays/plchar/plp278/00/plchar_walk_step.c","includes":["src","include","src/overlays/plchar/plp278/00"],"key":"src/overlays/plchar/plp278/00/plchar_walk_step.c"}
+        {"file":"src/overlays/plchar/plp278/00/plp278_00.c","includes":["src","include","src/overlays/plchar/plp278/00"],"key":"src/overlays/plchar/plp278/00/plp278_00.c"}
       ]
     },
     {
@@ -18370,22 +18230,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149377300,"c","plchar"],
-        [2149377300,2149379380,"c","plchar_garr_field_task"],
-        [2149379380,2149380544,"c","plchar_walk_step"],
-        [2149380544,2149381192,"c","plchar_advance_script"],
-        [2149381192,2149381696,"c","plchar_probe_cell_spawn"],
-        [2149381696,2149382400,"c","plchar_spawn_actor"],
-        [2149382400,2149382468,".data","plchar_spawn_actor"]
+        [2149377028,2149382400,"c","plp27a_00"],
+        [2149382400,2149382468,".data","plp27a_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp27a/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp27a/00"],"key":"src/overlays/plchar/plp27a/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp27a/00/plchar.c","includes":["src","include","src/overlays/plchar/plp27a/00"],"key":"src/overlays/plchar/plp27a/00/plchar.c"},
-        {"file":"src/overlays/plchar/plp27a/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp27a/00"],"key":"src/overlays/plchar/plp27a/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp27a/00/plchar_garr_field_task.c","includes":["src","include","src/overlays/plchar/plp27a/00"],"key":"src/overlays/plchar/plp27a/00/plchar_garr_field_task.c"},
-        {"file":"src/overlays/plchar/plp27a/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp27a/00"],"key":"src/overlays/plchar/plp27a/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp27a/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp27a/00"],"key":"src/overlays/plchar/plp27a/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp27a/00/plchar_walk_step.c","includes":["src","include","src/overlays/plchar/plp27a/00"],"key":"src/overlays/plchar/plp27a/00/plchar_walk_step.c"}
+        {"file":"src/overlays/plchar/plp27a/00/plp27a_00.c","includes":["src","include","src/overlays/plchar/plp27a/00"],"key":"src/overlays/plchar/plp27a/00/plp27a_00.c"}
       ]
     },
     {
@@ -18417,7 +18267,7 @@
         [2149379856,68,"PlChar_RunFacingTurnSubMode"],
         [2149379924,120,"PlChar_StartFacingTurn"],
         [2149380044,288,"PlChar_UpdateLinkedFacing"],
-        [2149380332,152,"PlChar_ClearPanelModeIfUnused"],
+        [2149380332,572,"PlChar_ClearPanelModeIfUnused"],
         [2149380904,68,"PlChar_UpdateReiRouteMode"],
         [2149380972,204,"PlChar_StartTurn"],
         [2149381176,252,"PlChar_RunStepScript"],
@@ -18436,20 +18286,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149377300,"c","plchar"],
-        [2149377300,2149378548,"c","plchar_run_personal_action"],
-        [2149378548,2149380484,"c","plchar_linked_actor"],
-        [2149380484,2149381176,"c","plchar_probe_facing_blocked"],
-        [2149381176,2149381612,"c","plchar_run_step_script"],
-        [2149381612,2149381700,".data","plchar_run_step_script"]
+        [2149377028,2149381612,"c","plp349_00"],
+        [2149381612,2149381700,".data","plp349_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp349/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp349/00"],"key":"src/overlays/plchar/plp349/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp349/00/plchar.c","includes":["src","include","src/overlays/plchar/plp349/00"],"key":"src/overlays/plchar/plp349/00/plchar.c"},
-        {"file":"src/overlays/plchar/plp349/00/plchar_linked_actor.c","includes":["src","include","src/overlays/plchar/plp349/00"],"key":"src/overlays/plchar/plp349/00/plchar_linked_actor.c"},
-        {"file":"src/overlays/plchar/plp349/00/plchar_probe_facing_blocked.c","includes":["src","include","src/overlays/plchar/plp349/00"],"key":"src/overlays/plchar/plp349/00/plchar_probe_facing_blocked.c"},
-        {"file":"src/overlays/plchar/plp349/00/plchar_run_personal_action.c","includes":["src","include","src/overlays/plchar/plp349/00"],"key":"src/overlays/plchar/plp349/00/plchar_run_personal_action.c"},
-        {"file":"src/overlays/plchar/plp349/00/plchar_run_step_script.c","includes":["src","include","src/overlays/plchar/plp349/00"],"key":"src/overlays/plchar/plp349/00/plchar_run_step_script.c"}
+        {"file":"src/overlays/plchar/plp349/00/plp349_00.c","includes":["src","include","src/overlays/plchar/plp349/00"],"key":"src/overlays/plchar/plp349/00/plp349_00.c"}
       ]
     },
     {
@@ -18497,24 +18339,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149377300,"c","plchar_turn_script"],
-        [2149377300,2149377840,"c","plchar_run_step_script"],
-        [2149377840,2149379412,"c","plchar_poll_script_request"],
-        [2149379412,2149380576,"c","plchar_walk_step"],
-        [2149380576,2149381224,"c","plchar_advance_script"],
-        [2149381224,2149381728,"c","plchar_probe_cell_spawn"],
-        [2149381728,2149382400,"c","plchar_spawn_actor"],
-        [2149382400,2149382484,".data","plchar_spawn_actor"]
+        [2149377028,2149382400,"c","plp457_00"],
+        [2149382400,2149382484,".data","plp457_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp457/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp457/00"],"key":"src/overlays/plchar/plp457/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp457/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp457/00"],"key":"src/overlays/plchar/plp457/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp457/00/plchar_poll_script_request.c","includes":["src","include","src/overlays/plchar/plp457/00"],"key":"src/overlays/plchar/plp457/00/plchar_poll_script_request.c"},
-        {"file":"src/overlays/plchar/plp457/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp457/00"],"key":"src/overlays/plchar/plp457/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp457/00/plchar_run_step_script.c","includes":["src","include","src/overlays/plchar/plp457/00"],"key":"src/overlays/plchar/plp457/00/plchar_run_step_script.c"},
-        {"file":"src/overlays/plchar/plp457/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp457/00"],"key":"src/overlays/plchar/plp457/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp457/00/plchar_turn_script.c","includes":["src","include","src/overlays/plchar/plp457/00"],"key":"src/overlays/plchar/plp457/00/plchar_turn_script.c"},
-        {"file":"src/overlays/plchar/plp457/00/plchar_walk_step.c","includes":["src","include","src/overlays/plchar/plp457/00"],"key":"src/overlays/plchar/plp457/00/plchar_walk_step.c"}
+        {"file":"src/overlays/plchar/plp457/00/plp457_00.c","includes":["src","include","src/overlays/plchar/plp457/00"],"key":"src/overlays/plchar/plp457/00/plp457_00.c"}
       ]
     },
     {
@@ -18553,7 +18383,7 @@
         [2149380412,68,"PlChar_RunFacingTurnSubMode"],
         [2149380480,108,"PlChar_StartLinkedFacingTurn"],
         [2149380588,312,"PlChar_ReleaseSpawnedActor"],
-        [2149380900,156,"PlChar_ClearModeIfUnused"],
+        [2149380900,576,"PlChar_ClearModeIfUnused"],
         [2149381476,356,"PlChar_CheckFacingClearance"],
         [2149381832,68,"PlChar_UpdateRyuAdultRouteMode"],
         [2149381900,244,"PlChar_StartFacingTurn"],
@@ -18577,30 +18407,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149377300,"c","plchar_turn_script"],
-        [2149377300,2149377840,"c","plchar_run_step_script"],
-        [2149377840,2149379104,"c","plchar_run_personal_action"],
-        [2149379104,2149381056,"c","plchar_linked_actor"],
-        [2149381056,2149381476,"c","plchar_probe_facing_blocked"],
-        [2149381476,2149382144,"c","plchar_probe_facing_clearance"],
-        [2149382144,2149383308,"c","plchar_walk_step"],
-        [2149383308,2149383956,"c","plchar_advance_script"],
-        [2149383956,2149384460,"c","plchar_probe_cell_spawn"],
-        [2149384460,2149385132,"c","plchar_spawn_actor"],
-        [2149385132,2149385244,".data","plchar_spawn_actor"]
+        [2149377028,2149385132,"c","plp467_00"],
+        [2149385132,2149385244,".data","plp467_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp467/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp467/00"],"key":"src/overlays/plchar/plp467/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp467/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp467/00"],"key":"src/overlays/plchar/plp467/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp467/00/plchar_linked_actor.c","includes":["src","include","src/overlays/plchar/plp467/00"],"key":"src/overlays/plchar/plp467/00/plchar_linked_actor.c"},
-        {"file":"src/overlays/plchar/plp467/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp467/00"],"key":"src/overlays/plchar/plp467/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp467/00/plchar_probe_facing_blocked.c","includes":["src","include","src/overlays/plchar/plp467/00"],"key":"src/overlays/plchar/plp467/00/plchar_probe_facing_blocked.c"},
-        {"file":"src/overlays/plchar/plp467/00/plchar_probe_facing_clearance.c","includes":["src","include","src/overlays/plchar/plp467/00"],"key":"src/overlays/plchar/plp467/00/plchar_probe_facing_clearance.c"},
-        {"file":"src/overlays/plchar/plp467/00/plchar_run_personal_action.c","includes":["src","include","src/overlays/plchar/plp467/00"],"key":"src/overlays/plchar/plp467/00/plchar_run_personal_action.c"},
-        {"file":"src/overlays/plchar/plp467/00/plchar_run_step_script.c","includes":["src","include","src/overlays/plchar/plp467/00"],"key":"src/overlays/plchar/plp467/00/plchar_run_step_script.c"},
-        {"file":"src/overlays/plchar/plp467/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp467/00"],"key":"src/overlays/plchar/plp467/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp467/00/plchar_turn_script.c","includes":["src","include","src/overlays/plchar/plp467/00"],"key":"src/overlays/plchar/plp467/00/plchar_turn_script.c"},
-        {"file":"src/overlays/plchar/plp467/00/plchar_walk_step.c","includes":["src","include","src/overlays/plchar/plp467/00"],"key":"src/overlays/plchar/plp467/00/plchar_walk_step.c"}
+        {"file":"src/overlays/plchar/plp467/00/plp467_00.c","includes":["src","include","src/overlays/plchar/plp467/00"],"key":"src/overlays/plchar/plp467/00/plp467_00.c"}
       ]
     },
     {
@@ -18647,24 +18459,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149377300,"c","plchar_turn_script"],
-        [2149377300,2149377880,"c","plchar_run_step_script"],
-        [2149377880,2149379044,"c","plchar_walk_step"],
-        [2149379044,2149379692,"c","plchar_advance_script"],
-        [2149379692,2149380196,"c","plchar_probe_cell_spawn"],
-        [2149380196,2149381004,"c","plchar_spawn_actor"],
-        [2149381004,2149381848,"c","plchar_spawned_actor_turn"],
-        [2149381848,2149381928,".data","plchar_spawned_actor_turn"]
+        [2149377028,2149381848,"c","plp478_00"],
+        [2149381848,2149381928,".data","plp478_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp478/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp478/00"],"key":"src/overlays/plchar/plp478/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp478/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp478/00"],"key":"src/overlays/plchar/plp478/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp478/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp478/00"],"key":"src/overlays/plchar/plp478/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp478/00/plchar_run_step_script.c","includes":["src","include","src/overlays/plchar/plp478/00"],"key":"src/overlays/plchar/plp478/00/plchar_run_step_script.c"},
-        {"file":"src/overlays/plchar/plp478/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp478/00"],"key":"src/overlays/plchar/plp478/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp478/00/plchar_spawned_actor_turn.c","includes":["src","include","src/overlays/plchar/plp478/00"],"key":"src/overlays/plchar/plp478/00/plchar_spawned_actor_turn.c"},
-        {"file":"src/overlays/plchar/plp478/00/plchar_turn_script.c","includes":["src","include","src/overlays/plchar/plp478/00"],"key":"src/overlays/plchar/plp478/00/plchar_turn_script.c"},
-        {"file":"src/overlays/plchar/plp478/00/plchar_walk_step.c","includes":["src","include","src/overlays/plchar/plp478/00"],"key":"src/overlays/plchar/plp478/00/plchar_walk_step.c"}
+        {"file":"src/overlays/plchar/plp478/00/plp478_00.c","includes":["src","include","src/overlays/plchar/plp478/00"],"key":"src/overlays/plchar/plp478/00/plp478_00.c"}
       ]
     },
     {
@@ -18707,7 +18507,7 @@
         [2149381404,68,"PlChar_RunFacingTurnSubMode"],
         [2149381472,108,"PlChar_StartFacingTurn"],
         [2149381580,312,"PlChar_ReleaseSpawnedActor"],
-        [2149381892,156,"PlChar_ClearModeIfUnused"],
+        [2149381892,576,"PlChar_ClearModeIfUnused"],
         [2149382468,356,"PlChar_CheckFacingClearance"],
         [2149382824,68,"PlChar_UpdateRyuAdultRouteMode"],
         [2149382892,244,"PlChar_StartNearestFacingTurn"],
@@ -18731,30 +18531,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149377300,"c","plchar_turn_script"],
-        [2149377300,2149378832,"c","plchar_poll_script_request"],
-        [2149378832,2149380096,"c","plchar_run_personal_action"],
-        [2149380096,2149382048,"c","plchar_linked_actor"],
-        [2149382048,2149382468,"c","plchar_probe_facing_blocked"],
-        [2149382468,2149383136,"c","plchar_probe_facing_clearance"],
-        [2149383136,2149384300,"c","plchar_walk_step"],
-        [2149384300,2149384948,"c","plchar_advance_script"],
-        [2149384948,2149385452,"c","plchar_probe_cell_spawn"],
-        [2149385452,2149386124,"c","plchar_spawn_actor"],
-        [2149386124,2149386248,".data","plchar_spawn_actor"]
+        [2149377028,2149386124,"c","plp567_00"],
+        [2149386124,2149386248,".data","plp567_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp567/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp567/00"],"key":"src/overlays/plchar/plp567/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp567/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp567/00"],"key":"src/overlays/plchar/plp567/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp567/00/plchar_linked_actor.c","includes":["src","include","src/overlays/plchar/plp567/00"],"key":"src/overlays/plchar/plp567/00/plchar_linked_actor.c"},
-        {"file":"src/overlays/plchar/plp567/00/plchar_poll_script_request.c","includes":["src","include","src/overlays/plchar/plp567/00"],"key":"src/overlays/plchar/plp567/00/plchar_poll_script_request.c"},
-        {"file":"src/overlays/plchar/plp567/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp567/00"],"key":"src/overlays/plchar/plp567/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp567/00/plchar_probe_facing_blocked.c","includes":["src","include","src/overlays/plchar/plp567/00"],"key":"src/overlays/plchar/plp567/00/plchar_probe_facing_blocked.c"},
-        {"file":"src/overlays/plchar/plp567/00/plchar_probe_facing_clearance.c","includes":["src","include","src/overlays/plchar/plp567/00"],"key":"src/overlays/plchar/plp567/00/plchar_probe_facing_clearance.c"},
-        {"file":"src/overlays/plchar/plp567/00/plchar_run_personal_action.c","includes":["src","include","src/overlays/plchar/plp567/00"],"key":"src/overlays/plchar/plp567/00/plchar_run_personal_action.c"},
-        {"file":"src/overlays/plchar/plp567/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp567/00"],"key":"src/overlays/plchar/plp567/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp567/00/plchar_turn_script.c","includes":["src","include","src/overlays/plchar/plp567/00"],"key":"src/overlays/plchar/plp567/00/plchar_turn_script.c"},
-        {"file":"src/overlays/plchar/plp567/00/plchar_walk_step.c","includes":["src","include","src/overlays/plchar/plp567/00"],"key":"src/overlays/plchar/plp567/00/plchar_walk_step.c"}
+        {"file":"src/overlays/plchar/plp567/00/plp567_00.c","includes":["src","include","src/overlays/plchar/plp567/00"],"key":"src/overlays/plchar/plp567/00/plp567_00.c"}
       ]
     },
     {
@@ -18805,24 +18587,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149377300,"c","plchar_turn_script"],
-        [2149377300,2149378872,"c","plchar_poll_script_request"],
-        [2149378872,2149380036,"c","plchar_walk_step"],
-        [2149380036,2149380684,"c","plchar_advance_script"],
-        [2149380684,2149381188,"c","plchar_probe_cell_spawn"],
-        [2149381188,2149381996,"c","plchar_spawn_actor"],
-        [2149381996,2149382840,"c","plchar_spawned_actor_turn"],
-        [2149382840,2149382932,".data","plchar_spawned_actor_turn"]
+        [2149377028,2149382840,"c","plp578_00"],
+        [2149382840,2149382932,".data","plp578_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp578/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp578/00"],"key":"src/overlays/plchar/plp578/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp578/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp578/00"],"key":"src/overlays/plchar/plp578/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp578/00/plchar_poll_script_request.c","includes":["src","include","src/overlays/plchar/plp578/00"],"key":"src/overlays/plchar/plp578/00/plchar_poll_script_request.c"},
-        {"file":"src/overlays/plchar/plp578/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp578/00"],"key":"src/overlays/plchar/plp578/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp578/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp578/00"],"key":"src/overlays/plchar/plp578/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp578/00/plchar_spawned_actor_turn.c","includes":["src","include","src/overlays/plchar/plp578/00"],"key":"src/overlays/plchar/plp578/00/plchar_spawned_actor_turn.c"},
-        {"file":"src/overlays/plchar/plp578/00/plchar_turn_script.c","includes":["src","include","src/overlays/plchar/plp578/00"],"key":"src/overlays/plchar/plp578/00/plchar_turn_script.c"},
-        {"file":"src/overlays/plchar/plp578/00/plchar_walk_step.c","includes":["src","include","src/overlays/plchar/plp578/00"],"key":"src/overlays/plchar/plp578/00/plchar_walk_step.c"}
+        {"file":"src/overlays/plchar/plp578/00/plp578_00.c","includes":["src","include","src/overlays/plchar/plp578/00"],"key":"src/overlays/plchar/plp578/00/plp578_00.c"}
       ]
     },
     {
@@ -18858,7 +18628,7 @@
         [2149379872,68,"PlChar_RunFacingTurnSubMode"],
         [2149379940,108,"PlChar_StartLinkedFacingTurn"],
         [2149380048,312,"PlChar_ReleaseSpawnedActor"],
-        [2149380360,156,"PlChar_ClearModeIfUnused"],
+        [2149380360,576,"PlChar_ClearModeIfUnused"],
         [2149380936,356,"PlChar_CheckFacingClearance"],
         [2149381292,68,"PlChar_UpdateRyuAdultRouteMode"],
         [2149381360,244,"PlChar_StartFacingTurn"],
@@ -18888,30 +18658,12 @@
       "ptr_aliases":[],
       "subsegments":[
         [2149377024,2149377028,".data","overlay_header"],
-        [2149377028,2149377300,"c","plchar_turn_script"],
-        [2149377300,2149378564,"c","plchar_run_personal_action"],
-        [2149378564,2149380516,"c","plchar_linked_actor"],
-        [2149380516,2149380936,"c","plchar_probe_facing_blocked"],
-        [2149380936,2149381604,"c","plchar_probe_facing_clearance"],
-        [2149381604,2149382768,"c","plchar_walk_step"],
-        [2149382768,2149383416,"c","plchar_advance_script"],
-        [2149383416,2149383920,"c","plchar_probe_cell_spawn"],
-        [2149383920,2149384728,"c","plchar_spawn_actor"],
-        [2149384728,2149385572,"c","plchar_spawned_actor_turn"],
-        [2149385572,2149385692,".data","plchar_spawned_actor_turn"]
+        [2149377028,2149385572,"c","plp678_00"],
+        [2149385572,2149385692,".data","plp678_00"]
       ],
       "units":[
         {"file":"src/overlays/plchar/plp678/00/overlay_header.c","includes":["src","include","src/overlays/plchar/plp678/00"],"key":"src/overlays/plchar/plp678/00/overlay_header.c"},
-        {"file":"src/overlays/plchar/plp678/00/plchar_advance_script.c","includes":["src","include","src/overlays/plchar/plp678/00"],"key":"src/overlays/plchar/plp678/00/plchar_advance_script.c"},
-        {"file":"src/overlays/plchar/plp678/00/plchar_linked_actor.c","includes":["src","include","src/overlays/plchar/plp678/00"],"key":"src/overlays/plchar/plp678/00/plchar_linked_actor.c"},
-        {"file":"src/overlays/plchar/plp678/00/plchar_probe_cell_spawn.c","includes":["src","include","src/overlays/plchar/plp678/00"],"key":"src/overlays/plchar/plp678/00/plchar_probe_cell_spawn.c"},
-        {"file":"src/overlays/plchar/plp678/00/plchar_probe_facing_blocked.c","includes":["src","include","src/overlays/plchar/plp678/00"],"key":"src/overlays/plchar/plp678/00/plchar_probe_facing_blocked.c"},
-        {"file":"src/overlays/plchar/plp678/00/plchar_probe_facing_clearance.c","includes":["src","include","src/overlays/plchar/plp678/00"],"key":"src/overlays/plchar/plp678/00/plchar_probe_facing_clearance.c"},
-        {"file":"src/overlays/plchar/plp678/00/plchar_run_personal_action.c","includes":["src","include","src/overlays/plchar/plp678/00"],"key":"src/overlays/plchar/plp678/00/plchar_run_personal_action.c"},
-        {"file":"src/overlays/plchar/plp678/00/plchar_spawn_actor.c","includes":["src","include","src/overlays/plchar/plp678/00"],"key":"src/overlays/plchar/plp678/00/plchar_spawn_actor.c"},
-        {"file":"src/overlays/plchar/plp678/00/plchar_spawned_actor_turn.c","includes":["src","include","src/overlays/plchar/plp678/00"],"key":"src/overlays/plchar/plp678/00/plchar_spawned_actor_turn.c"},
-        {"file":"src/overlays/plchar/plp678/00/plchar_turn_script.c","includes":["src","include","src/overlays/plchar/plp678/00"],"key":"src/overlays/plchar/plp678/00/plchar_turn_script.c"},
-        {"file":"src/overlays/plchar/plp678/00/plchar_walk_step.c","includes":["src","include","src/overlays/plchar/plp678/00"],"key":"src/overlays/plchar/plp678/00/plchar_walk_step.c"}
+        {"file":"src/overlays/plchar/plp678/00/plp678_00.c","includes":["src","include","src/overlays/plchar/plp678/00"],"key":"src/overlays/plchar/plp678/00/plp678_00.c"}
       ]
     },
     {
