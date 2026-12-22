@@ -1,5 +1,6 @@
 /* The rescaling of party stats and panels, the learned abilities and the formation stats. */
 #include "battle_15.h"
+#include "platform/seams.h"
 
 static void Battle_RescalePanel(Character* rec, s32 slot);
 static bool Battle_RollLearn(s32 slot);
@@ -258,7 +259,7 @@ MATCH static bool Battle_RollLearn(s32 slot) {
     } else {
         slot = g_BattleLearnOddsPeco[g_Abilities[g_Battle.action->ability_id].type >> 4];
     }
-    return ((RANDOM_MOD(slot)) & BYTE_MASK) == 0;
+    return (SEAM_EXPR(RANDOM_MOD(slot), Seam_SafeMod(rand(), slot)) & BYTE_MASK) == 0;
 }
 
 /* For an ability that cannot be learned: the slot must be free, examining the

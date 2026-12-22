@@ -30,6 +30,9 @@
   #define Seam_ActorStateWordLE32(vel_x, battlers)       (*(u32*)(uptr)(vel_x))
   #define Seam_EnemyBattlerIndex(slot, party_count)      (slot)
   #define Seam_SafeShopCountMax(zenny, price, stack_max) ((zenny) / (u32)(price))
+  #define Seam_SafeDiv(num, den)                         ((num) / (den))
+  #define Seam_SafeMod(val, den)                         ((val) % (den))
+  #define Seam_CompareEquipByte(idx, gear, expected)     0
 
   /* --------------------------------------------------------------------------
    * 2. Pointer & Buffer Bounds
@@ -49,6 +52,8 @@
   #define Seam_PartyActorSlot(slot, count)                                                               slot
   #define Seam_TurnRampSlot(slot, count)                                                                 slot
   #define Seam_TurnRampSlotU32(slot, count)                                                              slot
+  #define Seam_ActorSlotValid(slot, count)                                                               1
+  #define Seam_WorldMapRegionIndex(idx, count)                                                           (idx)
 
   /* --------------------------------------------------------------------------
    * 3. Control-Flow Safety Guards
@@ -69,6 +74,12 @@
                                     is_blocked, next_random, none_val)                                         \
       ((void)0)
   #define Seam_GuardPartyRemove(party_size, slot_count, field_order, char_id) ((void)0)
+  #define Seam_GuardNullVoid(ptr)                                             ((void)0)
+  #define Seam_GuardIndexVoid(idx, limit)                                     ((void)0)
+  #define Seam_GuardDirCopyAndNext(dst, src, idx, limit, max_length, size_out, size_in) \
+      strcpy((dst), (src));                                                             \
+      (size_out) = (size_in);                                                           \
+      (idx)++
 
 #else
 
@@ -92,6 +103,21 @@ SEAM_HELPER static inline u32 Seam_SafeShopCountMaxValue(u32 zenny, s32 price, u
     return zenny / (u32)price;
 }
 
+SEAM_HELPER static inline s32 Seam_SafeDivI32(s32 num, s32 den) {
+    return den != 0 ? num / den : 0;
+}
+
+SEAM_HELPER static inline s32 Seam_SafeModI32(s32 val, s32 den) {
+    return den > 0 ? val % den : 0;
+}
+
+SEAM_HELPER static inline s32 Seam_CompareEquipByteValue(s32 battler_index, u8 gear, s32 compare_value) {
+    if ((u32)(battler_index & 0xFFu) < 3u) {
+        return gear != (compare_value & 0xFF);
+    }
+    return 1;
+}
+
   #if PSX_ABI
     #define Seam_ActorStateWordLE32(vel_x, battlers) (*(u32*)(uptr)(vel_x))
   #else
@@ -101,6 +127,9 @@ SEAM_HELPER static inline u32 Seam_SafeShopCountMaxValue(u32 zenny, s32 price, u
   #endif
   #define Seam_EnemyBattlerIndex(slot, party_count)      ((slot) - (party_count))
   #define Seam_SafeShopCountMax(zenny, price, stack_max) Seam_SafeShopCountMaxValue((zenny), (price), (stack_max))
+  #define Seam_SafeDiv(num, den)                         Seam_SafeDivI32((s32)(num), (s32)(den))
+  #define Seam_SafeMod(val, den)                         Seam_SafeModI32((s32)(val), (s32)(den))
+  #define Seam_CompareEquipByte(idx, gear, expected)     Seam_CompareEquipByteValue((idx), (gear), (expected))
 
 /* ============================================================================
  * 2. Pointer & Buffer Bounds
@@ -166,6 +195,8 @@ SEAM_HELPER static inline u32 Seam_ClampTurnRampSlotU32(u32 slot, u32 count) {
   #define Seam_PartyActorSlot(slot, count)                      Seam_ClampPartyActorSlot((slot), (count))
   #define Seam_TurnRampSlot(slot, count)                        Seam_ClampTurnRampSlot((slot), (count))
   #define Seam_TurnRampSlotU32(slot, count)                     Seam_ClampTurnRampSlotU32((slot), (count))
+  #define Seam_ActorSlotValid(slot, count)                      ((u32)(slot) < (u32)(count))
+  #define Seam_WorldMapRegionIndex(idx, count)                  ((u32)(idx) < (u32)(count) ? (u32)(idx) : 0u)
 
 /* ============================================================================
  * 3. Control-Flow Safety Guards
@@ -393,11 +424,46 @@ SEAM_HELPER static inline int Seam_IsPartyMemberMissing(s32 party_size, s32 slot
           }                                                                                                            \
       } while (0)
 
+SEAM_HELPER static inline void Seam_CopyCardDirEntry(char* dst, const char* src, u32 max_length) {
+    u32 i;
+
+    if (max_length == 0u) {
+        return;
+    }
+    for (i = 0u; i + 1u < max_length && src[i] != '\0'; i++) {
+        dst[i] = src[i];
+    }
+    dst[i] = '\0';
+}
+
   #define Seam_GuardPartyRemove(party_size, slot_count, field_order, char_id)                    \
       do {                                                                                       \
           if (Seam_IsPartyMemberMissing((party_size), (slot_count), (field_order), (char_id))) { \
               return;                                                                            \
           }                                                                                      \
+      } while (0)
+
+  #define Seam_GuardNullVoid(ptr) \
+      do {                        \
+          if ((ptr) == NULL) {    \
+              return;             \
+          }                       \
+      } while (0)
+
+  #define Seam_GuardIndexVoid(idx, limit)   \
+      do {                                  \
+          if ((u32)(idx) >= (u32)(limit)) { \
+              return;                       \
+          }                                 \
+      } while (0)
+
+  #define Seam_GuardDirCopyAndNext(dst, src, idx, limit, max_length, size_out, size_in) \
+      do {                                                                              \
+          if ((u32)(idx) < (u32)(limit)) {                                              \
+              Seam_CopyCardDirEntry((dst), (src), (u32)(max_length));                   \
+              (size_out) = (size_in);                                                   \
+              (idx)++;                                                                  \
+          }                                                                             \
       } while (0)
 
 #endif

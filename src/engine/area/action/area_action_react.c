@@ -1,5 +1,6 @@
 /* The area action runner: steps, rolls, finds, reactions and waits. */
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
 
 #define AREA_ACTION_HANDLER_COUNT 2
 
@@ -10,7 +11,8 @@ MATCH void AreaAction_ShowSmallZenny(void) {
     s32 ui_mode;
 
     ui_mode = GAME_REQUEST_MESSAGE;
-    if (!ACTOR_IN_USE(g_SpawnedActors[SELF(Actor)->param.actor_slot])) {
+    if (!(Seam_ActorSlotValid(SELF(Actor)->param.actor_slot, ACTOR_SLOT_COUNT) &&
+          ACTOR_IN_USE(g_SpawnedActors[SELF(Actor)->param.actor_slot]))) {
         TEXT_Format(&g_TextVariables[0], g_AreaActionFindFormat, 2);
         UI_MessageRequest(MSG_SYSTEM_FOUND_ZENNY);
         g_SysThreads[0].tail.game_entry.request = ui_mode;
@@ -20,7 +22,8 @@ MATCH void AreaAction_ShowSmallZenny(void) {
 
 /* func_801AD184 */
 MATCH void AreaAction_ShowLargeZenny(void) {
-    if (!ACTOR_IN_USE(g_SpawnedActors[SELF(Actor)->param.actor_slot])) {
+    if (!(Seam_ActorSlotValid(SELF(Actor)->param.actor_slot, ACTOR_SLOT_COUNT) &&
+          ACTOR_IN_USE(g_SpawnedActors[SELF(Actor)->param.actor_slot]))) {
         TEXT_Format(&g_TextVariables[0], g_AreaActionFindFormat, 5);
         UI_MessageRequest(MSG_SYSTEM_FOUND_ZENNY);
         g_SysThreads[0].tail.game_entry.request = GAME_REQUEST_MESSAGE;
@@ -34,7 +37,8 @@ MATCH void AreaAction_End(void) {
     volatile Actor* area;
 
     work = SELF(Actor);
-    if (ACTOR_IN_USE(g_SpawnedActors[work->param.actor_slot])) {
+    if (Seam_ActorSlotValid(work->param.actor_slot, ACTOR_SLOT_COUNT) &&
+        ACTOR_IN_USE(g_SpawnedActors[work->param.actor_slot])) {
         return;
     }
     if ((work->option_flags & ACTOR_OPT_ROUTE_LOCKED) == 0) {

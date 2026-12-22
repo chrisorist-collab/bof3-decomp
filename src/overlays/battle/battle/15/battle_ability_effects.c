@@ -246,7 +246,7 @@ MATCH void Battle_StopTurns(void) {
     base                 = g_Battle.turn_cursor - 1;
     g_Battle.action_lock = 4;
     slot                 = base & BYTE_MASK;
-    if (g_Battle.turn_count >= slot) {
+    if (SEAM_EXPR(g_Battle.turn_count >= slot, g_Battle.turn_count > slot)) {
         do {
             if (g_Battle.turn_order[slot] != GAME_NONE) {
                 Battle_RestoreQueuedItem(slot);
@@ -254,7 +254,7 @@ MATCH void Battle_StopTurns(void) {
             }
             base += 1;
             slot = base & BYTE_MASK;
-        } while (g_Battle.turn_count >= slot);
+        } while (SEAM_EXPR(g_Battle.turn_count >= slot, g_Battle.turn_count > slot));
     }
 }
 

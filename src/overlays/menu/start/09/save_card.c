@@ -1,6 +1,7 @@
 /* The memory card access routines of the save overlay. */
 #include "start_09.h"
 #include "platform/card.h"
+#include "platform/seams.h"
 
 static void SAVE_PollCard(void);
 static void SAVE_PollSoftwareEvents(void);
@@ -425,9 +426,8 @@ MATCH s32 SAVE_ScanDirectory(const char* prefix, u8 length) { /* func_801EFCA8 *
     if (firstfile(pattern, &dir) == &dir) {
         do {
             if (TEXT_CompareN(prefix, s_CardNames.wildcard, 1) == 0 || TEXT_CompareN(dir.name, prefix, length) == 0) {
-                strcpy(g_SaveCardDirectory[i].name, dir.name);
-                g_SaveCardDirectory[i].size = dir.size;
-                i++;
+                Seam_GuardDirCopyAndNext(g_SaveCardDirectory[i].name, dir.name, i, ARRAY_COUNT(g_SaveCardDirectory),
+                                         sizeof(g_SaveCardDirectory[0].name), g_SaveCardDirectory[i].size, dir.size);
             }
         } while (nextfile(&dir) == &dir);
     }
