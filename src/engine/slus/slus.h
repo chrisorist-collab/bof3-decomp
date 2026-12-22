@@ -429,9 +429,14 @@ static inline s32 PanelSort_GetDepth(s32 row) {
     PORT(return (s32)(g_PanelSortItems[row].z | ((u32)g_PanelSortItems[row].tagged_z << 16));)
 }
 
+PORT_HELPER static inline void PanelSort_SetDepthHost(PanelSortItem* items, s32 row, s32 depth) {
+    items[row].z        = (u16)depth;
+    items[row].tagged_z = (u16)((u32)depth >> 16);
+}
+
 static inline void PanelSort_SetDepth(s32 row, s32 depth) {
     FAKE(g_PanelSortDepths[row].depth = depth;)
-    PORT(g_PanelSortItems[row].z = (u16)depth; g_PanelSortItems[row].tagged_z = (u16)((u32)depth >> 16);)
+    PORT(PanelSort_SetDepthHost(g_PanelSortItems, row, depth);)
 }
 
 /* D_801481B8 */

@@ -266,7 +266,9 @@ def _check_non_retail_tags(rel_path: str, text: str) -> list[str]:
 def check_text(rel_path: str, text: str) -> list[str]:
     """Return all seam hygiene violations for one file."""
     violations: list[str] = []
-    if rel_path.endswith(".c") and not rel_path.startswith(SEAM_MACRO_EXEMPT_PREFIXES):
+    if rel_path.endswith((".c", ".h")) and not rel_path.startswith(
+        SEAM_MACRO_EXEMPT_PREFIXES
+    ):
         masked = mask(text)
         for line, macro, body in _extract_calls(masked):
             if _is_multi_statement_block(body):
