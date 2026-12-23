@@ -160,3 +160,11 @@ These are Classic commands, not commands to run at the decomp root. The independ
 3. Use the existing native build helpers rather than replacing their generators, flags, or platform services. Keep the bridge limited to generic hosting and lifecycle/presentation interfaces; do not perform new game reconstruction.
 
 **Changes:** Handoff documentation only. No source, CMake, presets, disc data, or runtime binaries modified. Retail matching, native smoke, and Godot loading were not run in this session.
+
+### Phase 1 follow-up — exact Windows revision
+
+A second check found no Actions runs or commit statuses for the Classic revision `ab4d8e8277d84d6eec3fc08d1e7a956ca4293a95` (the exact fork-base submodule pin), or for the other Classic revisions carrying that pin. This is an evidence gap, not a confirmed build failure. The currently available execution host is Linux, with Godot 4.8 installed but no Windows toolchain on PATH.
+
+The known-working upstream pin is particularly relevant: [decomp commit `17fcfbf326ec7280e56a2849461b7be12da2fb87`](https://github.com/raulcorreia7/bof3-decomp/commit/17fcfbf326ec7280e56a2849461b7be12da2fb87) is titled "fix(native): normalize source paths with posixpath on Windows (#4057)". The Classic dependency update [`353e479d6156a3fa361774da87c961691b3bda86`](https://github.com/raulcorreia7/bof3-classic/commit/353e479d6156a3fa361774da87c961691b3bda86) specifically cites Windows paths and MSVC tests. The fork's older pin predates that fix; we cannot infer its build success from the confirmed newer CI result.
+
+Recommendation: use the already-validated upstream Windows pair as the reference rather than spend time diagnosing an older build, subject to the owner's approval to change the baseline. Alternatively, retain the fork pin and supply a Windows build/launch receipt for that exact pin. No revision change has been made. Phase 2 remains pending the owner's sequential baseline requirement.
