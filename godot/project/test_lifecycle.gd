@@ -79,6 +79,12 @@ func run() -> void:
 		var current: int = bridge.call("runtime_vsync")
 		if not check(current > initial, "Native VBlank counter stalled"):
 			return
+		var frame_image: Image = bridge.call("take_video_frame")
+		if not check(frame_image != null and not frame_image.is_empty(), "No native frame"):
+			return
+		if not check(frame_image.get_format() == Image.FORMAT_RGB8, "Unexpected frame format"):
+			return
+		print("PHASE4_VIDEO_OK ", frame_image.get_width(), "x", frame_image.get_height())
 		print("VBlanks ", initial, " -> ", current, " across ", frames, " Godot frames")
 		if mode == "stop":
 			bridge.call("request_stop")

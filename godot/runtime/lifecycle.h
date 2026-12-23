@@ -1,16 +1,25 @@
 #pragma once
 
-#include <stdint.h>
 #include <stddef.h>
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-// One session per loaded provider. All three calls run on the same thread.
-// Zero means success. Tick returns 1 to continue, 0 on quit, -1 on failure.
+enum { BOF3_FRAME_MAX_WIDTH = 640, BOF3_FRAME_MAX_HEIGHT = 480 };
+
+typedef struct Bof3VideoFrame {
+  uint32_t width;
+  uint32_t height;
+  uint8_t rgb[BOF3_FRAME_MAX_WIDTH * BOF3_FRAME_MAX_HEIGHT * 3];
+} Bof3VideoFrame;
+
+// One session per provider. Every call runs on the runtime thread.
+// Tick takes the active-high digital pad wire mask for port 1. It returns
+// 1 to continue, 0 on quit, or -1 on failure. Width zero means no new frame.
 int bof3_initialize_v1(const wchar_t *module, const wchar_t *disc, char *error, size_t capacity);
-int bof3_tick_v1(uint64_t *vsync);
+int bof3_tick_v2(uint64_t *vsync, uint16_t pad, Bof3VideoFrame *frame);
 void bof3_shutdown_v1(void);
 
 #ifdef __cplusplus

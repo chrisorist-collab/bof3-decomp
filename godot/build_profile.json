@@ -1,3 +1,3 @@
 {
-  "enabled_classes": ["Node", "OS", "Engine", "SceneTree", "ProjectSettings"]
+  "enabled_classes": ["Node", "OS", "Engine", "SceneTree", "ProjectSettings", "Image"]
 }

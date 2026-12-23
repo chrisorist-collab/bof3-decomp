@@ -1,6 +1,6 @@
 # BOF3 Godot host
 
-The Windows x64 build runs the native game inside Godot 4.8. The GDExtension starts one Classic session on a dedicated thread. Classic still presents in a separate SDL window and manages timing, audio, input, disc access and saves. Godot owns the session lifetime. The extension can also load without the runtime on Windows and Linux for a media-free smoke check.
+The Windows x64 build runs the native game inside Godot 4.8. The GDExtension starts one Classic session on a dedicated thread. Godot displays the native framebuffer and supplies port-one input. Classic retains timing, SDL audio, disc access and memory cards. The extension can also load without the runtime on Windows and Linux for a media-free smoke check.
 
 ## Build the extension
 
@@ -41,7 +41,7 @@ To open the editor normally:
 godot --editor --path godot/project
 ```
 
-The main scene's status should be "Native host bridge loaded. Runtime not attached."
+The main scene offers disc selection after the Phase 4 DLLs are built.
 
 A release extension can be configured separately with `-DGODOTCPP_TARGET=template_release -DCMAKE_BUILD_TYPE=Release`, using a distinct CMake build directory. It generates `bof3_host.release.dll` or `bof3_host.release.so` as declared in the manifest. Windows export is reserved for Phase 6.
 
@@ -71,14 +71,23 @@ The three debug host files in `godot/project/bin/` are `bof3_host.debug.dll`, `b
 
 ## Run and test on Windows
 
-Run the editor scan above once. Supply the absolute path to your own US CUE, raw MODE2/2352 track or complete extracted disc directory after `--`. Without arguments the host stays idle. Close either window to end the session.
+Run the editor scan above once, then press **F5**. Choose **Open Disc Image** for your own US CUE or raw MODE2/2352 BIN track, or **Open Extracted Folder** for a complete extracted disc. You can also pass an absolute path after `--`. Close the Godot window or press **Escape** to end the session. When launched without command-line media, Escape returns to disc selection.
 
 ```powershell
 $disc = (Resolve-Path 'D:/path/to/your/disc.cue').Path
 godot --path godot/project -- "$disc"
 ```
 
-The short test below loads the real module and expects Classic to reject invalid media. The full test also needs a disc and a Windows desktop. It opens Classic windows even when Godot runs headless. Run these commands in a fresh shell to keep the test overrides separate from normal play.
+For repeated editor playtests, create a local `godot/project/override.cfg`. Git ignores this file. An explicit command-line disc path takes precedence.
+
+```ini
+[bof3]
+playtest/disc_path="D:/path/to/your/extracted-disc"
+```
+
+Use the arrow keys to move, Enter for Start, Backspace for Select, and Z/X/A/S for Cross/Circle/Square/Triangle. Q/W map to L1/R1, 1/2 to L2/R2, and 3/4 to L3/R3. Godot also accepts a standard mapped controller with its D-pad or left stick for directions. Input clears when the game window loses focus.
+
+The short test below loads the real module and expects Classic to reject invalid media. The full test uses a disc and also verifies RGB frame delivery from Classic's windowless software renderer. Run these commands in a fresh shell to keep the test overrides separate from normal play.
 
 ```powershell
 $env:BOF3_SAVE_DIR = (New-Item -Type Directory -Force build/test-saves).FullName
@@ -93,6 +102,6 @@ Require exit code zero and `PHASE3_INVALID_MEDIA_OK` for the short check. The fu
 
 ## Lifecycle
 
-[BOF3RuntimeNode](bridge/runtime_node.cpp) exposes bridge API 2. Call `start_runtime(disc)` on a node in the tree. A true result means startup was accepted. Poll `runtime_state()` for `starting`, `running`, `stopping`, `exited` or `failed`. Running requires a native VBlank. Inspect `runtime_vsync()`, `bridge_status()` and `runtime_exit_code()` for progress and diagnostics. Call `request_stop()` to stop cooperatively.
+[BOF3RuntimeNode](bridge/runtime_node.cpp) exposes bridge API 3. Call `start_runtime(disc)` on a node in the tree. A true result means startup was accepted. Poll `runtime_state()` for `starting`, `running`, `stopping`, `exited` or `failed`. Running requires a native VBlank. Inspect `runtime_vsync()`, `bridge_status()` and `runtime_exit_code()` for progress and diagnostics. Call `request_stop()` to stop cooperatively.
 
-The worker calls the [versioned C interface](runtime/lifecycle.h) to initialize Classic, run one Classic pacer iteration per tick and shut down, including on partial initialization failure. It never calls Godot. The Godot frame callback observes progress. Node removal waits for the current native operation and joins the worker before unloading the provider. Classic's platform state is process-wide, so concurrent sessions are rejected.
+The worker uses the [versioned C interface](runtime/lifecycle.h) to initialize Classic, run one Classic pacer iteration per tick with the port-one pad state and shut down. It never calls Godot. Godot sends the pad mask with `set_pad_buttons()` and updates a nearest-filtered texture from `take_video_frame()` in a 4:3 area. Audio and memory cards use the Classic backends, including `BOF3_SAVE_DIR` for isolated saves. Node removal joins the worker before unloading the provider. Classic's platform state is process-wide, so concurrent sessions are rejected.

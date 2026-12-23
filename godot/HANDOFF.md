@@ -1,6 +1,6 @@
 # BOF3 Decomp – Godot development handoff
 
-**Phase 3 complete on Windows x64.** Godot runs the fork's native code in process through Classic's platform libraries. Both the standalone build and the Godot main scene launched with owner-supplied US disc data and closed normally. Resume at **Phase 4 — Platform connections**.
+**Phase 4 implemented and locally verified on Windows x64.** Godot displays the native framebuffer, passes port-one input, and offers disc selection. Classic continues to handle timing, audio, disc I/O and memory cards. Resume at **Phase 5 — Parity validation**.
 
 **Repository:** [chrisorist-collab/bof3-decomp](https://github.com/chrisorist-collab/bof3-decomp)
 
@@ -103,7 +103,7 @@ Export the Godot host for Windows with its extension, authorized runtime depende
 
 ## Resume instruction
 
-Start from the latest `godot` branch. Read the repository instructions and build and seam documents above. The next authorized development milestone is Phase 4. Begin with presentation through Godot. Classic currently renders into its own SDL window in the Godot process. Preserve the existing native clock and platform services. Record actual checks and remaining limitations with each milestone.
+Start from the Phase 4 source and read the repository instructions and build and seam documents above. The next milestone is Phase 5. Compare the Godot host with standalone Classic using the same disc, settings and input. Preserve the existing native clock and platform services. Record actual checks and remaining limitations with each milestone.
 
 ## Phase 1 audit — 2026-12-22
 
@@ -193,3 +193,13 @@ The main scene accepts an absolute disc path. The GDExtension loads the provider
 ### Remaining scope
 
 The lifecycle test used software rendering and dummy audio on Windows. The Linux provider, retail byte matching, audible playback, controls, full playthrough, long-run parity and release export remain unverified. Phase 4 should connect presentation and input through the existing services. No game source or upstream platform service was changed.
+
+## Phase 4 — Godot presentation and controls
+
+The Windows provider runs Classic's software renderer without an SDL window and reads its active VRAM rectangle through `StoreImage`. It converts 15-bit and 24-bit scanout to RGB and passes the latest frame to the Godot thread. Godot displays a nearest-filtered texture in a 4:3 area. Classic's scheduler and SDL audio remain on the runtime side.
+
+Godot maps keyboard and controller input into Classic's port-one digital pad mask and releases it on focus loss. Short presses stay active long enough for the native clock to sample them. The scene accepts a command-line disc path, an ignored local F5 override, or a disc image or extracted folder from the native dialogs. Classic still validates the disc and manages the existing memory-card files.
+
+Verified locally with Godot 4.8 and MSVC x64. The media-free extension check passed. With US disc data, invalid-media rejection, startup cancellation, single ownership, restart, stop and active-node removal passed. The test delivered RGB8 320×240 frames and advanced about 118 native VBlanks across 59 Godot frames with retail timing and a 30 FPS Godot cap. In the graphical playtest, the intro and title rendered inside Godot, keyboard input advanced to Dauna Mine, and Escape returned to disc selection. Selecting the extracted folder restarted playback. Classic created memory cards in the isolated test save directory.
+
+Phase 5 still needs a side-by-side comparison of the 4:3 presentation against Classic's dynamic display aspect, physical gamepad input, audible playback, in-game save/load and extended pacing. Linux lifecycle, retail matching and release export remain unverified.

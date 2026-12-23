@@ -3,6 +3,9 @@
 
 #include <godot_cpp/classes/project_settings.hpp>
 #include <godot_cpp/core/class_db.hpp>
+#include <godot_cpp/variant/packed_byte_array.hpp>
+
+#include <cstring>
 
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
@@ -26,10 +29,12 @@ void BOF3RuntimeNode::_bind_methods() {
   ClassDB::bind_method(D_METHOD("start_runtime", "disc"), &BOF3RuntimeNode::start_runtime);
   ClassDB::bind_method(D_METHOD("runtime_vsync"), &BOF3RuntimeNode::runtime_vsync);
   ClassDB::bind_method(D_METHOD("request_stop"), &BOF3RuntimeNode::request_stop);
+  ClassDB::bind_method(D_METHOD("set_pad_buttons", "buttons"), &BOF3RuntimeNode::set_pad_buttons);
+  ClassDB::bind_method(D_METHOD("take_video_frame"), &BOF3RuntimeNode::take_video_frame);
 }
 
 int64_t BOF3RuntimeNode::bridge_api_version() const {
-  return 2;
+  return 3;
 }
 
 String BOF3RuntimeNode::runtime_state() const {
@@ -48,7 +53,7 @@ String BOF3RuntimeNode::bridge_status() const {
   switch (state) {
     case State::Idle: return "Native host bridge loaded. Runtime not attached.";
     case State::Starting: return "Starting Classic...";
-    case State::Running: return "Classic is running in its own window.";
+    case State::Running: return "Classic is running.";
     case State::Stopping: return "Waiting for Classic to close...";
     case State::Exited: return "Classic closed normally.";
     case State::Failed: return failure;
@@ -86,28 +91,36 @@ bool BOF3RuntimeNode::start_runtime(const String &disc) {
   }
   const auto init = reinterpret_cast<decltype(&bof3_initialize_v1)>(
       GetProcAddress(library, "bof3_initialize_v1"));
-  const auto tick = reinterpret_cast<decltype(&bof3_tick_v1)>(
-      GetProcAddress(library, "bof3_tick_v1"));
+  const auto tick = reinterpret_cast<decltype(&bof3_tick_v2)>(
+      GetProcAddress(library, "bof3_tick_v2"));
   const auto shutdown = reinterpret_cast<decltype(&bof3_shutdown_v1)>(
       GetProcAddress(library, "bof3_shutdown_v1"));
   if (!init || !tick || !shutdown) {
     FreeLibrary(library);
-    return fail("Incompatible Classic runtime. Expected lifecycle API v1.");
+    return fail("Incompatible Classic runtime. Rebuild the Phase 4 runtime DLLs.");
   }
 
   provider = library;
   occupied = true;
+  pad_mask = 0;
+  pending_frame = std::make_unique<Bof3VideoFrame>();
+  frame_ready = false;
   stop = false;
   done = false;
   detail[0] = '\0';
   state = State::Starting;
-  // The worker owns every Classic/SDL operation. Only atomics cross threads
-  // while it runs. Read the error buffer and result only after joining.
-  worker = std::thread([this, init, tick, shutdown, bin, media] {
+  // The worker owns Classic/SDL. Godot image creation stays on the main thread.
+  worker = std::thread([this, init, tick, shutdown, bin, media,
+                        frame = std::make_unique<Bof3VideoFrame>()]() mutable {
     result = init((bin / L"bof3_game_hosted.dll").c_str(), media.c_str(), detail, sizeof(detail));
     uint64_t current = 0;
     while (!result && !stop.load()) {
-      const int status = tick(&current);
+      const int status = tick(&current, pad_mask.load(), frame.get());
+      if (frame->width) {
+        const std::lock_guard<std::mutex> lock(frame_mutex);
+        pending_frame.swap(frame);
+        frame_ready = true;
+      }
       vsync = current;
       if (status <= 0) {
         result = status < 0 ? 1 : 0;
@@ -128,8 +141,34 @@ void BOF3RuntimeNode::request_stop() {
 #ifdef _WIN32
   if (worker.joinable()) {
     state = State::Stopping;
+    pad_mask = 0;
     stop = true;
   }
+#endif
+}
+
+void BOF3RuntimeNode::set_pad_buttons(int64_t buttons) {
+#ifdef _WIN32
+  pad_mask = static_cast<uint16_t>(buttons);
+#endif
+}
+
+Ref<Image> BOF3RuntimeNode::take_video_frame() {
+#ifdef _WIN32
+  uint32_t width, height;
+  PackedByteArray pixels;
+  {
+    const std::lock_guard<std::mutex> lock(frame_mutex);
+    if (!frame_ready) return {};
+    width = pending_frame->width;
+    height = pending_frame->height;
+    if (pixels.resize(static_cast<int64_t>(width) * height * 3) != OK) return {};
+    std::memcpy(pixels.ptrw(), pending_frame->rgb, pixels.size());
+    frame_ready = false;
+  }
+  return Image::create_from_data(width, height, false, Image::FORMAT_RGB8, pixels);
+#else
+  return {};
 #endif
 }
 
@@ -137,6 +176,8 @@ void BOF3RuntimeNode::request_stop() {
 void BOF3RuntimeNode::finish() {
   if (!worker.joinable()) return;
   worker.join();
+  frame_ready = false;
+  pending_frame.reset();
   FreeLibrary(static_cast<HMODULE>(provider));
   provider = nullptr;
   occupied = false;
@@ -166,6 +207,8 @@ void BOF3RuntimeNode::_exit_tree() {
   finish();
 #endif
 }
+
+BOF3RuntimeNode::BOF3RuntimeNode() = default;
 
 BOF3RuntimeNode::~BOF3RuntimeNode() {
 #ifdef _WIN32
