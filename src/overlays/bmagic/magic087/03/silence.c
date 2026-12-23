@@ -1,4 +1,3 @@
-/* magic087: one source file; the bytes show no boundary inside this image. */
 #include "magic087_03.h"
 
 #define BMAGIC_SILENCE_ORBIT_STEP_COUNT 4
@@ -6,8 +5,8 @@
 
 static PORT(const) Callback s_BMagicSilenceOrbitStepHandlers[BMAGIC_SILENCE_ORBIT_STEP_COUNT];
 static PORT(const) Callback s_BMagicSilenceRiseStepHandlers[BMAGIC_SILENCE_RISE_STEP_COUNT];
-
 static void BMagic_SilenceDrawColumn(s32 phase);
+
 /* func_801EFF50 */
 static void BMagic_SilenceTriangleMatrix(void);
 static void BMagic_SilenceDrawTriangle(void);
@@ -444,6 +443,18 @@ MATCH static void BMagic_SilenceDrawTriangle(void) {
 /* Shared code, placed here for link order. */
 #include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
 
+/* D_801F0508 */
+PORT(const)
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_SilenceChildPhase};
+/* D_801F050C */
+Callback g_BMagicSilenceChildStepHandlers[BMAGIC_SILENCE_CHILD_STEP_COUNT] ALIGNED(4) = {
+    (Callback)BMagic_SilenceChildSpawn, (Callback)BMagic_SilenceChildWait, (Callback)BMagic_SilenceChildRing,
+    (Callback)BMagic_SilenceChildGrow, (Callback)BMagic_SilenceChildEnd};
+/* D_801F0520 */
+Callback g_BMagicSilenceSlotModeHandlers[BMAGIC_SILENCE_SLOT_MODE_COUNT] ALIGNED(4) = {
+    (Callback)BMagic_SilenceOrbitUpdate, (Callback)BMagic_SilenceOrbitUpdate, (Callback)BMagic_SilenceTriangleRun,
+    (Callback)BMagic_SilenceTriangleRun};
+
 /* D_801F0530 */
 static PORT(const) Callback s_BMagicSilenceOrbitStepHandlers[BMAGIC_SILENCE_ORBIT_STEP_COUNT] = {
     BMagic_SilenceOrbitStart, BMagic_SilenceOrbitSpin, BMagic_SilenceOrbitWait, BMagic_SilenceOrbitEnd};
@@ -453,3 +464,6 @@ static PORT(const) Callback s_BMagicSilenceRiseStepHandlers[BMAGIC_SILENCE_RISE_
 
 /* D_801F0548 */
 u8 g_BMagicSilenceRadiusScales[BMAGIC_SILENCE_RADIUS_SCALE_COUNT] = {6, 4, 3, 2};
+
+/* D_801F054C */
+BattleEffect g_BMagicSilenceEffects[BMAGIC_SILENCE_EFFECT_COUNT] ALIGNED(4) = {{0}};

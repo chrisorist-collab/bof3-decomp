@@ -7,7 +7,7 @@ tables only the overlay's own code reads. 196 images follow this; 16 are data on
 
 ## How the engine finds each section
 
-The exe reads `g_AreaLoads[area]` (200 absolute addresses, `src/engine/slus/actor_owner_run_data_2.c`); 179 of the 180
+The exe reads `g_AreaLoads[area]` (200 absolute addresses, `src/engine/actor/task/actor_owner_run.c`); 179 of the 180
 areas with code point into the area's own tail. Every field of the record is an absolute address into that tail, so the
 sections can sit in any order and a split of the tail must keep every byte in place.
 
@@ -25,7 +25,7 @@ sections can sit in any order and a split of the tail must keep every byte in pl
 - 0x2C → `unk_2C`; section: 8-byte rows, in front of the setup stream; reader: none found; tails: 91
 - 0x30 → `last_exit`; section: index of the last exit; reader: `Game_EnterArea`, `Area_RequestLinkAtCell`; tails: 162 nonzero
 - 0x32 → `flags`; section: `AreaLoadFlags`; reader: `Game_EnterArea`; tails: 179
-- 0x34 → `steps`; section: `Callback[]` by answer step id below 0x80; reader: `ui_message_dispatch_answer_step.c`; tails: 104
+- 0x34 → `steps`; section: `Callback[]` by answer step id below 0x80; reader: `ui_message.c`; tails: 104
 - 0x38 → `matrix`; section: 32-byte GTE colour matrix; reader: `game_area_change.c`; tails: 1 (area 77)
 - 0x3C → `area_scripts`; section: `Callback[]` of op `CALL_AREA_SCRIPT`; reader: `script_ops_flow.c`, `script_ops_wait.c`, `area_action_run.c`; tails: 119
 - 0x40 → `callback`; section: the overlay's own setup function; reader: `Game_EnterArea`; tails: 67

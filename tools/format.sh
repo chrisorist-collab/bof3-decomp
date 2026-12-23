@@ -54,16 +54,9 @@ if [ -n "$check" ]; then
 		printf '%s\n' "$report"
 		exit "$status"
 	}
-	sh_files=$(git ls-files 'tools/*.sh' 'bin/*')
-	if [ -n "$sh_files" ]; then
-		for f in $sh_files; do sh -n "$f" || exit 1; done
-	fi
-	tool_sh=$(git ls-files 'tools/*.sh')
-	if [ -n "$tool_sh" ]; then
-		shellcheck=$(pick shellcheck "${SHELLCHECK:-}")
-		[ -n "$shellcheck" ] || { echo "format: no shellcheck; ShellCheck comes with tools/setup.sh --dev" >&2; exit 1; }
-		# shellcheck disable=SC2086
-		"$shellcheck" --severity=warning $tool_sh
-	fi
+	git ls-files -z 'tools/*.sh' 'bin/*' | xargs -0 -n 1 sh -n
+	shellcheck=$(pick shellcheck "${SHELLCHECK:-}")
+	[ -n "$shellcheck" ] || { echo "format: no shellcheck; ShellCheck comes with tools/setup.sh --dev" >&2; exit 1; }
+	git ls-files -z 'tools/*.sh' | xargs -0 "$shellcheck" --severity=warning
 fi
 if [ -n "$check" ]; then "$dprint" check; else "$dprint" fmt; fi

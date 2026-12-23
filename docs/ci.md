@@ -24,10 +24,10 @@ on the ephemeral self-hosted workspace.
 
 ## Workflows
 
-| Workflow      | Runner selection                                       | Coverage                                   |
-| ------------- | ------------------------------------------------------ | ------------------------------------------ |
-| `ci.yml`      | `SELF_HOSTED_LINUX_RUNNER`; fork PRs on `ubuntu-24.04` | disc-free checks, docs-only classification |
-| `pr.yml`      | `SELF_HOSTED_LINUX_RUNNER`; fork PRs on `ubuntu-24.04` | PR title/body rules                        |
-| `release.yml` | `SELF_HOSTED_LINUX_RUNNER`                             | release verification, packaging, drafts    |
+| Workflow      | Runner selection                                       | Coverage                                                         |
+| ------------- | ------------------------------------------------------ | ---------------------------------------------------------------- |
+| `ci.yml`      | `SELF_HOSTED_LINUX_RUNNER`; fork PRs on `ubuntu-24.04` | disc-free checks, docs-only classification                       |
+| `pr.yml`      | `SELF_HOSTED_LINUX_RUNNER`; fork PRs on `ubuntu-24.04` | PR title/body rules                                              |
+| `release.yml` | `SELF_HOSTED_LINUX_RUNNER`                             | manual source verification and packaging (no release publishing) |
 
 The retail-disc `check` target is still local-only; CI runs the disc-free checks.

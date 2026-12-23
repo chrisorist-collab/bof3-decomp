@@ -595,8 +595,6 @@ extern PORT(const) Callback g_AreaScrollModeHandlers[AREA_SCROLL_MODE_COUNT];
 /* D_801CD570 */
 extern PORT(const) Callback g_AreaScrollStepHandlers[AREA_SCROLL_STEP_COUNT];
 extern u8 D_801CD584[ROUTE_STEP_ALT_BYTES];
-/* D_801CD5BC */
-/* D_801CD770 */
 #define BOSS_ARCHIVE_SLOT_COUNT 42
 extern u8         s_EncounterSpawnChances[ENCOUNTER_ENEMY_COUNT];
 extern u16        g_BossArchiveSlots[BOSS_ARCHIVE_SLOT_COUNT];

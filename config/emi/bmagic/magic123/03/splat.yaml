@@ -16,5 +16,4 @@ segments:
     subsegments:
       - [0x4, c, frost_breath]
       - [0x1154, .data, frost_breath]
-      - [0x115C, .data, overlay_data]
   - [0x3BA4]

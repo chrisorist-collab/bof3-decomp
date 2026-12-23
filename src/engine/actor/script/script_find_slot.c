@@ -9,6 +9,7 @@ MATCH s8 Script_FindSlot(s32 code) {
 
     result = code & 0x3F;
     if ((code & 0x80) == 0) {
+        PORT(if (result >= PARTY_ACTOR_COUNT) { result = 0; })
         result += 0x1E;
     } else {
         index = 0;
@@ -24,5 +25,6 @@ MATCH s8 Script_FindSlot(s32 code) {
             index++;
         }
     }
+    PORT(if (result >= ACTOR_COUNT + PARTY_ACTOR_COUNT) { result = 0; })
     return result;
 }

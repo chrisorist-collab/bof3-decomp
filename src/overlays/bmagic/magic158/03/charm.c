@@ -1,5 +1,5 @@
-/* magic158: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic158_03.h"
+#include "overlays/bmagic/shared/BMagic_SetupEffectMatrix.h"
 
 #define BMAGIC_CHARM_MOTE_STEP_COUNT 3
 
@@ -98,8 +98,6 @@ MATCH static void BMagic_CharmMoteDrift(void) {
     }
 }
 
-#include "overlays/bmagic/shared/BMagic_SetupEffectMatrix.h"
-
 /* func_801EF2F0 */
 MATCH static void BMagic_CharmMoteSetMatrix(void) {
     BMAGIC_SETUP_EFFECT_MATRIX();
@@ -113,8 +111,20 @@ MATCH static void BMagic_CharmMoteDraw(void) {
     BMAGIC_DRAW_STAR_QUADS();
 }
 
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
+
+/* D_801EF76C */
+u8 g_BMagicCharmTintColors[BMAGIC_CHARM_TINT_COLOR_COUNT] ALIGNED(4) = {0x0C, 0x02, 0x02, 0x0C, 0x08, 0x08, 0x0C, 0x0C,
+                                                                        0x02, 0x06, 0x0C, 0x06, 0x06, 0x06, 0x0C, 0x0A,
+                                                                        0x0C, 0x04, 0x0C, 0x02, 0x0B, 0x02, 0x0C, 0x06};
+/* D_801EF784 */
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_CharmMoteRun};
+
 /* func_801EF708 */
 
 /* D_801EF788 */
 static PORT(const) Callback s_BMagicCharmMoteStepHandlers[BMAGIC_CHARM_MOTE_STEP_COUNT] = {
     BMagic_CharmMoteStart, BMagic_CharmMoteToOwner, BMagic_CharmMoteDrift};
+
+/* D_801EF794 */
+BattleEffect g_BMagicCharmEffects[BMAGIC_EFFECT_COUNT] ALIGNED(4) = {{0}};

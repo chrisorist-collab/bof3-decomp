@@ -15,6 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, jolt]
-      - [0x888, c, bmagic_jolt_bolt]
       - [0x1EC0, .data, jolt]
   - [0x1ED4]

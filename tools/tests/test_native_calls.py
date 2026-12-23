@@ -28,7 +28,7 @@ def test_native_call_types(tmp_path: Path) -> None:
         "src/overlays/area/area067/14/area067_14.c",
         "src/overlays/area/area086/13/area086_13.c",
         "src/overlays/area/area108/14/area108_14.c",
-        "src/overlays/area/area148/13/area_lift_beam.c",
+        "src/overlays/area/area148/13/area148_13.c",
         "src/overlays/area/area150/13/area150_13.c",
         "src/overlays/area/area170/13/area170_13.c",
         "src/overlays/area/area172/13/area172_13.c",

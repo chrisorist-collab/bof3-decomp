@@ -104,3 +104,6 @@ MATCH void Scene_RunCheckpoint(void) {
 MATCH void Scene_SeedRhapalaActor(s32 script_id) {
     ACTOR_SEED_PARTY_SLOT(0, g_PartySlotSelection, 6, script_id + 112)
 }
+
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F7278[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};

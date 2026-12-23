@@ -19,16 +19,16 @@
  */
 #if MATCHING
 
-  #define Psx_EmiLoadSEOrContinue(se_dest, step, bytes_left, ring_slot, get_sector) ((void)0)
-  #define Psx_EmiLoadSESetArg(load_arg, se_records)                                 ((load_arg) = (u32)(se_records))
+  #define Seam_GuardEmiLoadSE(se_dest, step, bytes_left, ring_slot, get_sector) ((void)0)
+  #define Seam_EmiLoadSESetArg(load_arg, se_records)                            ((load_arg) = (u32)(se_records))
 
 #else
 
   #define PSX_EMI_SECTOR_BYTES 0x800u
   #define PSX_EMI_SECTOR_WORDS 0x200u
 
-PORT_HELPER static inline void Psx_EmiLoadSE(u8* se_dest, u32* step, volatile u32* bytes_left, void* ring_slot,
-                                             int (*get_sector)(void*, int)) {
+SEAM_HELPER static inline void Seam_EmiLoadSE(u8* se_dest, u32* step, volatile u32* bytes_left, void* ring_slot,
+                                              int (*get_sector)(void*, int)) {
     u8* dest          = se_dest + (*step * PSX_EMI_SECTOR_BYTES);
     u32 transfer_size = *bytes_left;
 
@@ -47,12 +47,12 @@ PORT_HELPER static inline void Psx_EmiLoadSE(u8* se_dest, u32* step, volatile u3
     *step += 1;
 }
 
-  #define Psx_EmiLoadSEOrContinue(se_dest, step, bytes_left, ring_slot, get_sector)  \
-      do {                                                                           \
-          Psx_EmiLoadSE((se_dest), (step), (bytes_left), (ring_slot), (get_sector)); \
-          return;                                                                    \
+  #define Seam_GuardEmiLoadSE(se_dest, step, bytes_left, ring_slot, get_sector)       \
+      do {                                                                            \
+          Seam_EmiLoadSE((se_dest), (step), (bytes_left), (ring_slot), (get_sector)); \
+          return;                                                                     \
       } while (0)
-  #define Psx_EmiLoadSESetArg(load_arg, se_records) ((void)(load_arg), (void)(se_records))
+  #define Seam_EmiLoadSESetArg(load_arg, se_records) ((void)(load_arg), (void)(se_records))
 
 #endif
 

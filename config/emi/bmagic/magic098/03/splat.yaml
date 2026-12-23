@@ -15,6 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, lightning]
-      - [0x898, c, bmagic_lightning]
       - [0x1740, .data, lightning]
   - [0x1754]

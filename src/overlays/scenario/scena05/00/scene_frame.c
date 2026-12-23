@@ -455,3 +455,6 @@ MATCH void Scene_ModeIdleSlot2(void) {
 /* func_801F855C */
 MATCH void Scene_ModeIdleSlot3(void) {
 }
+
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F6C38[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};

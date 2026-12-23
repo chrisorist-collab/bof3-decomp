@@ -1,5 +1,6 @@
 /* The battle panels: party, enemy, member, event and message panels. */
 #include "battle_03.h"
+#include "platform/seams.h"
 
 #define BATTLE_BAR_SCALE_MAX 55
 
@@ -311,8 +312,8 @@ MATCH void Battle_SetPanelGauges(void) {
     u32            slot;
 
     p1                 = g_UIPanelCurrent;
-    p1->v.gauge.hp_bar = (g_Game.members[p1->v.gauge.slot].chr.hp * BATTLE_BAR_SCALE_MAX) /
-                         g_Game.members[p1->v.gauge.slot].chr.stats.max_hp;
+    p1->v.gauge.hp_bar = Seam_SafeDiv(g_Game.members[p1->v.gauge.slot].chr.hp * BATTLE_BAR_SCALE_MAX,
+                                      g_Game.members[p1->v.gauge.slot].chr.stats.max_hp);
     p2                 = g_UIPanelCurrent;
     slot               = p2->v.gauge.slot;
     if (g_Game.members[slot].chr.hp != 0) {

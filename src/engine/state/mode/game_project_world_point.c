@@ -15,7 +15,7 @@ MATCH void Game_ProjectWorldPoint(const void* world_position, void* screen_xy, v
     setVector(&rot, ((LOW(pos->x.fixed) >> 9) - 0x4000), ((LOW(pos->y.fixed) >> 9) - 0x4000),
               (-LOH(COORD_INT(pos->z)) / 2));
     RotTrans(&rot, &projected, &flag);
-    Psx_ReturnZeroProjectionIfZeroDepth(projected.vz, out);
+    Seam_ReturnIfZeroDepth(projected.vz, out);
     out[0] = ((in[0] * 1000) / projected.vz);
     out[1] = ((in[1] * 1000) / projected.vz);
 }

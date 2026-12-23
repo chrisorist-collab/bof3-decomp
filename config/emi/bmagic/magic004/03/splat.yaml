@@ -16,5 +16,5 @@ segments:
     subsegments:
       - [0x18, .rodata, elemental_strike]
       - [0x28, c, elemental_strike]
-      - [0x1210, .data, overlay_data]
+      - [0x1210, .data, elemental_strike]
   - [0x126C]

@@ -48,20 +48,20 @@ MATCH void Area_DrawIndicator(void) {
     setVector(&pos, (s16)((g_Game.indicator.pos.x.fixed >> 9) - AREA_CELL_ORIGIN),
               (s16)((g_Game.indicator.pos.y.fixed >> 9) - AREA_CELL_ORIGIN),
               (s16)(-(COORD_INT(g_Game.indicator.pos.z) + 0x80) / 2));
-    SELF(Actor)->screen_depth = RotTransPers(&pos, (s32*)&sxy, &p, &flag);
-    SELF(Actor)->screen_x     = sxy.vx;
-    SELF(Actor)->screen_y     = sxy.vy;
-    poly                      = GFX_CURSOR(POLY_FT4);
+    SELF(ActorBase)->screen_depth = RotTransPers(&pos, (s32*)&sxy, &p, &flag);
+    SELF(ActorBase)->screen_x     = sxy.vx;
+    SELF(ActorBase)->screen_y     = sxy.vy;
+    poly                          = GFX_CURSOR(POLY_FT4);
     SetPolyFT4(poly);
-    sy       = SELF(Actor)->screen_x;
+    sy       = SELF(ActorBase)->screen_x;
     poly->x0 = sy - 6;
     poly->x1 = sy + 7;
     poly->x2 = poly->x0;
     poly->x3 = poly->x1;
     if (g_FrameCount & 0x8) {
-        poly->y0 = SELF(Actor)->screen_y - 27 + (((u32)g_FrameCount >> 1) & 0x3);
+        poly->y0 = SELF(ActorBase)->screen_y - 27 + (((u32)g_FrameCount >> 1) & 0x3);
     } else {
-        poly->y0 = SELF(Actor)->screen_y - 24 - (((u32)g_FrameCount >> 1) & 0x3);
+        poly->y0 = SELF(ActorBase)->screen_y - 24 - (((u32)g_FrameCount >> 1) & 0x3);
     }
     poly->u0 = 204;
     poly->u1 = 204;

@@ -177,3 +177,6 @@ MATCH void Scene_RunGarrMatch(void) {
 MATCH void Scene_ShowGarrPrompt(void) {
     SCENE_SHOW_WARNING_STEP(MSG_SCENA05_132, 0);
 }
+
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F73D8[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};

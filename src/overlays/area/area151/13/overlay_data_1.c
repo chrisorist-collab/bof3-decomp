@@ -139,3 +139,61 @@ FishingLocationRow g_AreaKombinatWorldMapTargetFishIds ALIGNED(4) = {
 
 /* D_801F5420 */
 u8 g_AreaKombinatWorldMapManilloName[AREA151_MANILLO_NAME_BYTES] ALIGNED(4) = "Manillo";
+
+/* D_801F542C */
+PORT(const)
+Callback g_AreaKombinatWorldMapCellTypeStepHandlers[AREA151_CELL_TYPE_STEP_COUNT] = {
+    Area_WorldMapStartScene, Area_WorldMapSelectKeyScript, Area_WidenActor, Area_RequestRestartOnEntryChange,
+    Area_ActorZoomOut};
+/* D_801F5440 */
+PORT(const) Callback g_AreaModeHandlers[AREA151_MODE_HANDLER_COUNT] = {Area_ActorNextStep, Area_UpdateHUD};
+/* D_801F5448 */
+PORT(const)
+Callback g_AreaStepHandlers[AREA151_STEP_HANDLER_COUNT] = {Area_SlideScreenLeft, Area_SlideScreenX, Area_Update,
+                                                           Area_SlideHUDBannerLeft};
+/* D_801F5458 */
+PORT(const)
+Callback g_AreaSubStepHandlers[AREA151_SUB_STEP_HANDLER_COUNT] = {Area_SetScreenBottom, Area_RaiseHUDBanner,
+                                                                  Area_CountHUDBannerHold, Area_StepHUDBannerDown};
+
+/* D_801F5468 */
+u8 g_AreaKombinatWorldMapHUDSpriteCells[AREA_HUD_SPRITE_CELL_BYTES] ALIGNED(4) = {
+    0x70, 0x30, 0x00, 0x00, 0x38, 0x10, 0x08, 0x50, 0x38, 0x08, 0x08, 0x60, 0x38, 0x10, 0x08, 0x68, 0x80, 0x18,
+    0x00, 0x38, 0x08, 0x18, 0x00, 0x50, 0x08, 0x08, 0x40, 0x50, 0x08, 0x08, 0x48, 0x50, 0x08, 0x08, 0x40, 0x58,
+    0x08, 0x08, 0x48, 0x58, 0x08, 0x08, 0x40, 0x60, 0x08, 0x08, 0x48, 0x60, 0x08, 0x08, 0x40, 0x68, 0x08, 0x08,
+    0x48, 0x68, 0x08, 0x08, 0x50, 0x50, 0x08, 0x08, 0x58, 0x50, 0x08, 0x08, 0x50, 0x58, 0x08, 0x08, 0x58, 0x58,
+    0x08, 0x08, 0x50, 0x60, 0x08, 0x08, 0x58, 0x60, 0x08, 0x08, 0x50, 0x68, 0x08, 0x08, 0x58, 0x68};
+
+/* D_801F54C0 */
+WorldMapMarker g_AreaKombinatWorldMapHUDMarkers[AREA_HUD_MARKER_COUNT] ALIGNED(4) = {
+    {0x0010, 6 },
+    {0x0080, 8 },
+    {0x0020, 10},
+    {0x0040, 12},
+    {0x0008, 14},
+    {0x0004, 18},
+};
+
+/* D_801F54D8 */
+PORT(const)
+Callback g_AreaKombinatWorldMapFlockModeHandlers[AREA151_FLOCK_MODE_COUNT] = {Area_ActorSpawnFlock,
+                                                                              Area_ActorStartFlying, Area_ActorFly};
+
+/* D_801F54E4 */
+Vec2U16 g_FlockVelocity[FLOCK_FACING_COUNT] ALIGNED(4) = {
+    {0,     57344},
+    {57344, 0    },
+    {0,     8192 },
+    {8192,  0    }
+};
+/* D_801F54F4 */
+FlockFacingScript g_FlockScript[FLOCK_FACING_COUNT] ALIGNED(4) = {
+    {0x00, 0x00},
+    {0x00, 0x01},
+    {0x01, 0x00},
+    {0x01, 0x01}
+};
+/* D_801F54FC */
+PORT(const)
+Callback g_AreaKombinatWorldMapCellActorModeHandlers[AREA151_CELL_ACTOR_MODE_COUNT] ALIGNED(4) = {
+    (Callback)Area_WorldMapStartCellActor, (Callback)Area_StepStreamSetDrawMode};

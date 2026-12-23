@@ -3,6 +3,8 @@
 
 static void GFX_PaletteCopyAnimationColors(GraphicsPaletteAnimation* slot);
 
+u32 D_80195818 = 0;
+
 /* func_801968BC */
 MATCH u8 GFX_PaletteFindFreeCell(u8 mode) {
     u8  row;

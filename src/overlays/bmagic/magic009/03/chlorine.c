@@ -1,4 +1,3 @@
-/* magic009: one source file; the bytes show no boundary inside this image. */
 #include "magic009_03.h"
 
 #define BMAGIC_CHLORINE_CLOUD_STEP_COUNT 3
@@ -229,3 +228,10 @@ Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_Chlorine
 /* D_801EF8A4 */
 static PORT(const) Callback s_BMagicChlorineCloudStepHandlers[BMAGIC_CHLORINE_CLOUD_STEP_COUNT] = {
     BMagic_ChlorineCloudStart, Effect_CountUpTimersByTwoNextStep, Effect_CountDownTimer};
+
+/* D_801EF8B0 */
+Vec3S32 g_BMagicChlorineCloudOffsets[BMAGIC_CHLORINE_CLOUD_OFFSET_COUNT] ALIGNED(4) = {
+    {0, 0,      0       },
+    {0, 32768,  8388608 },
+    {0, -32768, 16777216}
+};

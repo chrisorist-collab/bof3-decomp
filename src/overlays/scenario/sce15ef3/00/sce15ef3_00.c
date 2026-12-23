@@ -1,6 +1,7 @@
-/* sce15ef3: one source file; the bytes show no boundary inside this image. */
-#include "hooks/viewport.h"
 #include "sce15ef3_00.h"
+#include "hooks/viewport.h"
+
+/* sce15ef3: one source file; the bytes show no boundary inside this image. */
 
 #include "overlays/scenario/shared/Scene_DispatchEntity.inc.c"
 
@@ -468,6 +469,22 @@ MATCH static void Scene_DrawRedFade(u8 red) {
 
 /* Shared code, placed here for link order. */
 #include "overlays/scenario/shared/Scene_ScanBars.inc.c"
+
+/* D_801D27B0 */
+Step2 g_SceneSparkEmitterOffsets[SPARK_EMITTER_COUNT] ALIGNED(4) = {
+    {23, 18},
+    {25, 19},
+    {25, 17},
+    {22, 17},
+    {22, 20},
+    {21, 17},
+    {24, 20},
+    {22, 20}
+};
+/* D_801D27C0 */
+PORT(const)
+Callback g_SceneEntityDispatch[SCENE_ENTITY_DISPATCH_COUNT] ALIGNED(4) = {
+    (Callback)Scene_Scenario15SparksStart, (Callback)Scene_Scenario15SparksRun, (Callback)Scene_ClearActor};
 
 /* D_801D27CC */
 PORT(const)

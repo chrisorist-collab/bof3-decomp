@@ -1,4 +1,3 @@
-/* magic053: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic053_03.h"
 
 static void Effect_SetActiveActorMatrix(void);
@@ -242,3 +241,99 @@ MATCH void BMagic_LavaburstChildEnd(void) {
 static const BMagicLavaburstStepHandlers s_BMagicLavaburstStepHandlers = {
     {BMagic_LavaburstStart, Effect_RequestTargetOnTimerZero, Effect_MarkDamagedOnZeroTick}
 };
+
+/* func_801EF7E0 */
+#include "overlays/bmagic/shared/BMagic_DrawDiscs.inc.c"
+
+/* func_801EFD50 */
+MATCH void BMagic_LavaburstSlotUpdate(void) {
+    SYS_DISPATCH_TASK(g_BMagicLavaburstSlotModeHandlers, mode, g_Self);
+}
+
+/* BMagic_LavaburstRecordRun */
+/* BMagic_LavaburstRecordRun */
+/* func_801EFD94 */
+MATCH void BMagic_LavaburstRecordRun(void) {
+    BMAGIC_DISPATCH_AND_DRAW(g_BMagicLavaburstSparkStepHandlers, BMagic_LavaburstRecordDraw);
+}
+
+#include "overlays/bmagic/shared/BMagic_FireSparkPlace.inc.c"
+
+#include "overlays/bmagic/shared/BMagic_FireSparkExpand.inc.c"
+#include "overlays/bmagic/shared/BMagic_FireSparkFade.inc.c"
+
+/* func_801EFF24 */
+MATCH void BMagic_LavaburstSparkExpand(void) {
+    BMAGIC_FIRE_SPARK_EXPAND(2);
+}
+
+/* func_801F0018 */
+MATCH void BMagic_LavaburstSparkFade(void) {
+    BMAGIC_FIRE_SPARK_FADE(g_BattleEffectBattler->pick.vars, Actor_Clear);
+}
+
+/* Shared code, placed here for link order. */
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
+
+/* func_801F01C0 */
+MATCH void BMagic_LavaburstRecordDraw(void) {
+    POLY_FT4* prim;
+    u16*      clut;
+    s32       depth;
+    s32       flag;
+    s32       tpage;
+
+    tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_SUB, 320, 256);
+    GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
+    prim = GFX_CURSOR(POLY_FT4);
+    SetPolyFT4(prim);
+    PSX_SET_SEMI_TRANSPARENT(prim);
+    g_ScratchPad.cells.halves[0] = 0x100;
+    g_ScratchPadHalf5            = SELF(PartyMember)->timer * 6;
+    setVector(&g_ScratchPadVectors[0], FIXED_MUL(rcos(ANGLE_45), g_ScratchPad.cells.halves[0]),
+              FIXED_MUL(rsin(ANGLE_45), g_ScratchPad.cells.halves[0]), 0);
+    setVector(&g_ScratchPadVectors[1], FIXED_MUL(rcos(1536), g_ScratchPad.cells.halves[0]),
+              FIXED_MUL(rsin(1536), g_ScratchPad.cells.halves[0]), 0);
+    setVector(&g_ScratchPadVectors[2], FIXED_MUL(rcos(3584), g_ScratchPad.cells.halves[0]),
+              FIXED_MUL(rsin(3584), g_ScratchPad.cells.halves[0]), 0);
+    setVector(&g_ScratchPadVectors[3], FIXED_MUL(rcos(2560), g_ScratchPad.cells.halves[0]),
+              FIXED_MUL(rsin(2560), g_ScratchPad.cells.halves[0]), 0);
+    setTPage(prim, TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 832, 256);
+    clut  = &prim->clut;
+    *clut = GetClut(0, 482);
+    setUVWH(prim, 0, 128, 32, 32);
+    setRGB0(prim, g_ScratchPadHalf5, g_ScratchPadHalf5, g_ScratchPadHalf5);
+    RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3],
+                  (s32*)&prim->x0, (s32*)&prim->x1, (s32*)&prim->x2, (s32*)&prim->x3, &depth, &flag);
+    GFX_AddPrim(BMAGIC_LAYER_BEHIND_BATTLERS, sizeof(POLY_FT4));
+}
+
+/* func_801F0494 */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
+
+/* func_801F04F8 */
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"
+
+/* D_801F0548 */
+u8 g_BMagicLavaburstSlotDelays[BMAGIC_LAVABURST_SLOT_DELAY_COUNT] = {0x10, 0x50, 0x30, 0x00, 0x40, 0x70, 0x20, 0x60};
+
+/* D_801F0550 */
+PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {BMagic_LavaburstChildUpdate};
+
+/* D_801F0554 */
+PORT(const)
+Callback g_BMagicLavaburstChildStepHandlers[BMAGIC_LAVABURST_CHILD_STEP_COUNT] = {
+    BMagic_LavaburstChildLaunch, BMagic_LavaburstChildRise, BMagic_LavaburstChildQuake, BMagic_LavaburstChildSettle,
+    BMagic_LavaburstChildEnd};
+
+/* D_801F0568 */
+Callback g_BMagicLavaburstSlotModeHandlers[BMAGIC_LAVABURST_SLOT_MODE_COUNT] ALIGNED(4) = {
+    (Callback)BMagic_LavaburstRecordRun};
+
+/* D_801F056C */
+PORT(const)
+Callback g_BMagicLavaburstSparkStepHandlers[BMAGIC_LAVABURST_SPARK_STEP_COUNT] = {
+    BMagic_FireSparkPlace, BMagic_LavaburstSparkExpand, BMagic_LavaburstSparkFade};
+
+/* D_801F0578 */
+BattleEffect g_BMagicLavaburstEffects[BMAGIC_LAVABURST_EFFECT_COUNT] ALIGNED(4) = {{0}};

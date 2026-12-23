@@ -1,5 +1,6 @@
-/* magic055: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic055_03.h"
+
+static void BMagic_RingBandDraw(void);
 
 #include "overlays/bmagic/shared/Effect_DrawActor.inc.c"
 
@@ -44,3 +45,26 @@ MATCH void BMagic_RingStart(void) {
 }
 
 #include "overlays/bmagic/shared/BMagic_RingLife.inc.c"
+
+/* func_801EEFFC */
+#include "overlays/bmagic/shared/BMagic_RingBand.inc.c"
+
+/* func_801EEFFC */
+
+/* func_801EF240 */
+MATCH static void BMagic_RingBandDraw(void) {
+    POLY_GT4* prim;
+    s32       depth;
+    s32       flag;
+    s32       i;
+    s32       tpage;
+    s32       x;
+    s32       y;
+    s32       phase;
+
+    BMAGIC_DRAW_RING_BAND(TPAGE_ABR_SUB);
+}
+
+#include "overlays/bmagic/shared/Effect_SetActorMatrix.inc.c"
+
+#include "overlays/bmagic/shared/BMagic_RingDraw.inc.c"

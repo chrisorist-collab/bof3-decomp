@@ -1,5 +1,7 @@
 #include "engine/game/00/game_00.h"
 
+u32 D_801958F0 = 0;
+
 /* func_801A46E8 */
 /* Steps over the records of one if-chain branch up to its end code, or stops at the next else-if. */
 /* func_801A46E8 */

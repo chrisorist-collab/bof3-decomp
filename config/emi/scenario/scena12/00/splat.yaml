@@ -9,10 +9,7 @@ segments:
     subsegments:
       - [0x0, .rodata, overlay_header]
       - [0xC, .rodata, scene_frame]
-      - [0x308, .rodata, scene_modes_fill]
-      - [0x30C, .rodata, scenario_triggers]
       - [0x574, c, scene_frame]
-      - [0x3BDC, c, scenario_triggers]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code
@@ -22,7 +19,6 @@ segments:
     subalign: 1
     subsegments:
       - [0x6578, .data, scene_actor_mode_handlers]
-      - [0x65EC, .data, overlay_data]
   - name: tail
     type: code
     start: 0x6688

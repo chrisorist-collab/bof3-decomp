@@ -19,5 +19,4 @@ segments:
     align: 4
     subsegments:
       - [0x54C, .data, overlay_data]
-      - [0x1D88, .data, area_rise_handlers]
   - [0x1DA8]

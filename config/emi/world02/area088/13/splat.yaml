@@ -15,7 +15,6 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, area088_13]
-      - [0x2028, c, area_flock]
       - [0x2CDC, .data, area088_13]
   - name: payload
     type: code

@@ -15,8 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, charm]
-      - [0xB08, c, bmagic_alloc_effect]
-      - [0xB6C, .data, overlay_data]
-      - [0xB88, .data, charm]
-      - [0xB94, .data, overlay_data_2]
+      - [0xB6C, .data, charm]
   - [0x2994]

@@ -1,12 +1,11 @@
-/* magic173: one source file; the bytes show no boundary inside this image. */
 #include "magic173_03.h"
 
 #define BMAGIC_INTIMIDATE_STREAK_STEP_COUNT 4
 #define BMAGIC_INTIMIDATE_IMPACT_STEP_COUNT 4
+#define BMAGIC_INTIMIDATE_PAD_BYTES         4
 
 static PORT(const) Callback s_BMagicIntimidateStreakStepHandlers[BMAGIC_INTIMIDATE_STREAK_STEP_COUNT];
 static PORT(const) Callback s_BMagicIntimidateImpactStepHandlers[BMAGIC_INTIMIDATE_IMPACT_STEP_COUNT];
-
 static void BMagic_IntimidateInit(void);
 static void BMagic_IntimidateDrawStreakNarrow(void);
 static void BMagic_IntimidateDrawStreakWide(void);
@@ -459,6 +458,12 @@ MATCH static void BMagic_IntimidateDrawImpactBurst(void) {
         GFX_AddPrim(BMAGIC_LAYER_OVER_BATTLERS, sizeof(POLY_G3));
     }
 }
+
+u8 intimidate_data[BMAGIC_INTIMIDATE_PAD_BYTES] ALIGNED(4) = {0x02, 0x00, 0x06, 0x00};
+/* D_801F0988 */
+PORT(const)
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_IntimidateStreakUpdate,
+                                                                            (Callback)BMagic_IntimidateImpactUpdate};
 
 /* D_801F0990 */
 static PORT(const) Callback s_BMagicIntimidateStreakStepHandlers[BMAGIC_INTIMIDATE_STREAK_STEP_COUNT] = {

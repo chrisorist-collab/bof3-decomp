@@ -8,8 +8,7 @@ segments:
     section_order: [.data, .rodata]
     subsegments:
       - [0x0, .data, overlay_header]
-      - [0x4, .data, overlay_header_data]
-      - [0x10, .rodata, overlay_header_data]
+      - [0x10, .rodata, overlay_header]
   - name: main
     type: code
     start: 0x28
@@ -19,5 +18,4 @@ segments:
     subsegments:
       - [0x28, c, sanctuary]
       - [0x12EC, .data, sanctuary]
-      - [0x12F4, .data, overlay_data]
   - [0x23E0]

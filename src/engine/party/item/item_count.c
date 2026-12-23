@@ -15,7 +15,7 @@ MATCH s32 Item_Count(u8 category, s32 item, u8 mode) {
     if (mode == 0) {
         ids  = g_ItemCategoryIds[category];
         qtys = g_ItemCategoryCounts[category];
-        Psx_VitalItemCountOrContinue(category == ITEM_CATEGORY_VITAL, qtys, item_id, Item_VitalHas);
+        Seam_GuardVitalItemCount(category == ITEM_CATEGORY_VITAL, qtys, item_id, Item_VitalHas);
         for (i = 0; i < INV_SLOTS_PER_CATEGORY; i++) {
             if (item_id == *ids)
                 return *qtys;

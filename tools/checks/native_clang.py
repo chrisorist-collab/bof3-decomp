@@ -20,6 +20,15 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 
+def _available_cpus() -> int:
+    """Return the CPUs this process may run on."""
+    count = os.cpu_count() or 1
+    try:
+        return max(1, min(count, len(os.sched_getaffinity(0))))
+    except (AttributeError, OSError):
+        return count
+
+
 def main(argv: list[str]) -> int:
     if len(argv) not in (2, 3):
         print("usage: native_clang.py <build-dir> [target-triple]", file=sys.stderr)
@@ -77,10 +86,14 @@ def main(argv: list[str]) -> int:
             return wrapper, proc.stderr.strip()
         return None
 
-    workers = 2
+    # Syntax-only clang is CPU-light; leave headroom on large hosts.
+    workers = max(1, min(16, _available_cpus()))
     for name in ("HEAVY_JOBS", "JOBS"):
+        value = os.environ.get(name)
+        if not value:
+            continue
         try:
-            limit = int(os.environ.get(name) or 2)
+            limit = int(value)
         except ValueError:
             limit = 1
         workers = min(workers, max(1, limit))

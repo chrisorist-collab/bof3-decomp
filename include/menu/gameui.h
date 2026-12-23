@@ -401,6 +401,8 @@ FAKE_ALIAS_DECL(const u8 g_SelectionSequences[BGM_SELECTION_SEQ_BYTES]);
 void Battle_UpdateChoicePanelMode(void);
 /* func_800B2088 */
 void Battle_UpdatePanelMode(void);
+/* func_80199558 */
+void UI_PanelUpdateMode(void);
 /* func_801D2F9C */
 void Menu_UpdateShisuTask(void);
 /* func_801E27BC */

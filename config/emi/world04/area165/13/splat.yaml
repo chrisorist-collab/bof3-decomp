@@ -9,8 +9,5 @@ segments:
     subsegments:
       - [0x0, .rodata, overlay_header]
       - [0x4, c, area165_13]
-      - [0x1B8, c, area_screen_slide]
-      - [0x464, c, actor_slide_screen_down]
-      - [0x4D4, c, area_floor_quad]
       - [0x994, .data, payload]
   - [0xAB4]

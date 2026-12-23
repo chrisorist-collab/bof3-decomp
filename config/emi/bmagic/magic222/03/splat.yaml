@@ -15,7 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x10, c, combustion]
-      - [0x1274, c, bmagic_combustion]
-      - [0x2154, .data, overlay_data]
-      - [0x2164, .data, combustion]
+      - [0x2154, .data, combustion]
   - [0x21AC]

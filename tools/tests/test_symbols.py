@@ -129,6 +129,52 @@ def test_symtab_add_and_update_row_keep_address_and_key_order() -> None:
     assert symtab.update_row(text, "exe/a", "Z", size=4) is None
 
 
+def test_link_symbols_build_all_skips_unchanged_targets(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from build import link_symbols
+
+    root = tmp_path / "root"
+    build = tmp_path / "build"
+    root.mkdir()
+    build.mkdir()
+    stamps = {"a": "stamp-a", "b": "stamp-b"}
+    calls: list[str] = []
+
+    def fake_job(job):
+        target = job[2]
+        calls.append(target)
+        return target, stamps[target], f"script {target}\n"
+
+    class SequentialPool:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def map(self, function, items, chunksize=1):
+            return [function(item) for item in items]
+
+    monkeypatch.setattr(
+        link_symbols, "_stamp", lambda _root, _build, target: stamps[target]
+    )
+    monkeypatch.setattr(link_symbols, "_job", fake_job)
+    monkeypatch.setattr("concurrent.futures.ProcessPoolExecutor", SequentialPool)
+    assert link_symbols.build_all(root, build, ["a", "b"]) == 0
+    assert calls == ["a", "b"]
+    assert (build / "a.syms.ld").read_text() == "script a\n"
+    assert (build / "b.syms.ld").read_text() == "script b\n"
+    assert link_symbols.build_all(root, build, ["a", "b"]) == 0
+    assert calls == ["a", "b"]
+    stamps["a"] = "stamp-a2"
+    assert link_symbols.build_all(root, build, ["a", "b"]) == 0
+    assert calls == ["a", "b", "a"]
+
+
 def test_overlaps_reports_real_overlap_behind_covering_alias() -> None:
     from bof3.symbols import Entry, overlaps
 

@@ -38,7 +38,7 @@ MATCH static void Battle_TryEscape(void) {
         for (slot = 3; slot < COMBATANT_COUNT; slot++) {
             if (Battle_SlotIsBlocked((u8)slot) == 0) {
                 enemy_sum +=
-                    g_BattleEnemyBattlers[Psx_EnemyBattlerIndex(slot, BATTLE_PARTY_CHARACTERS_COUNT)].stats.agility;
+                    g_BattleEnemyBattlers[Seam_EnemyBattlerIndex(slot, BATTLE_PARTY_CHARACTERS_COUNT)].stats.agility;
             }
         }
         divisor = g_Battle.living_enemy_count;

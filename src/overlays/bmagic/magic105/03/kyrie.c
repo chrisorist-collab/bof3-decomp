@@ -1,4 +1,3 @@
-/* magic105: one source file; the bytes show no boundary inside this image. */
 #include "magic105_03.h"
 #include "hooks/viewport.h"
 
@@ -6,11 +5,9 @@
 
 static void BMagic_KyrieOrbSetMatrix(void);
 static PORT(const) Callback s_BMagicKyrieMoteStepHandlers[BMAGIC_KYRIE_MOTE_STEP_COUNT];
-
 static void BMagic_KyrieSlotUpdate(void);
 static void BMagic_KyrieMoteDraw(void);
 static void BMagic_KyrieDrawOrb(void);
-
 static void BMagic_KyrieStart(void);
 
 /* func_801EEC14 */
@@ -344,12 +341,29 @@ MATCH static void BMagic_KyrieMoteDraw(void) {
     }
 }
 
+/* D_801F0048 */
+PORT(const)
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_KyrieOrbUpdate};
+/* D_801F004C */
+s16      g_BMagicKyrieWaveEdges[KYRIE_ORB_COUNT + 1] ALIGNED(4)          = {-288, -192, -128, -64, 0, 64, 128, 224};
+/* D_801F005C */
+u8       g_BMagicKyrieOrbColors[BMAGIC_KYRIE_ORB_COLOR_COUNT][BMAGIC_RGB_CHANNELS] ALIGNED(4) = {
+    {0x01, 0x01, 0x01},
+    {0x80, 0x01, 0x01},
+    {0x80, 0x40, 0x01},
+    {0x80, 0x80, 0x01},
+    {0x01, 0x80, 0x01},
+    {0x01, 0x01, 0x80},
+    {0x40, 0x01, 0x80},
+    {0x01, 0x01, 0x01}
+};
+/* D_801F0074 */
+Callback g_BMagicKyrieSlotModeHandlers[BMAGIC_KYRIE_SLOT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_KyrieMoteUpdate};
 /* D_801F0078 */
 static PORT(const) Callback s_BMagicKyrieMoteStepHandlers[BMAGIC_KYRIE_MOTE_STEP_COUNT] = {BMagic_KyrieMoteStart,
                                                                                            BMagic_KyrieMoteDrift};
-
 /* D_801F0080 */
-Size2U8 g_BMagicKyrieSpriteSizes[BMAGIC_KYRIE_SPRITE_SIZE_COUNT] = {
+Size2U8 g_BMagicKyrieSpriteSizes[BMAGIC_KYRIE_SPRITE_SIZE_COUNT]                        = {
     {8,  8 },
     {16, 8 },
     {24, 8 },
@@ -367,3 +381,5 @@ Size2U8 g_BMagicKyrieSpriteSizes[BMAGIC_KYRIE_SPRITE_SIZE_COUNT] = {
     {24, 32},
     {32, 32}
 };
+/* D_801F00A0 */
+BattleEffect g_BMagicKyrieEffects[BMAGIC_KYRIE_EFFECT_COUNT] ALIGNED(4) = {{0}};

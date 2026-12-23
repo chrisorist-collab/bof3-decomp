@@ -6,7 +6,14 @@ case "${1:-}" in
 esac
 cd "$(dirname "$0")/.."
 
-bad=$(git ls-files -z | xargs -0 stat -c '%s %n' | awk '{
+size_list() {
+	if stat -c '%s %n' . >/dev/null 2>&1; then
+		git ls-files -z | xargs -0 stat -c '%s %n'
+	else
+		git ls-files -z | xargs -0 stat -f '%z %N'
+	fi
+}
+bad=$(size_list | awk '{
 	name = substr($0, length($1) + 2)
 	limit = (name ~ /^config\/symbols\/[^\/]+\.toml$/ || name == "exports/port_manifest.json") ? 4194304 : 1048576
 	if ($1 > limit || tolower(name) ~ /\.(bin|iso|img|cue|exe|psx|7z|mdf|ccd|ecm)$/) print name

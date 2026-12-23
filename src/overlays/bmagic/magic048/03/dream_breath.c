@@ -213,7 +213,7 @@ MATCH static void BMagic_DreamBreathTargetMeanZ(void) {
             }
         }
     }
-    COORD_INT(SELF(PartyMember)->pos.z) = g_ScratchPad.cells.words[0] / g_ScratchPad.cells.words[1];
+    COORD_INT(SELF(PartyMember)->pos.z) = Seam_SafeDiv(g_ScratchPad.cells.words[0], g_ScratchPad.cells.words[1]);
 }
 
 /* D_801EF818 */

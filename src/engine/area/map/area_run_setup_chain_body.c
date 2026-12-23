@@ -1,5 +1,7 @@
 #include "engine/game/00/game_00.h"
 
+u32 D_801958C0 = 0;
+
 /* func_801A4640 */
 /* Runs the records of one if-chain branch up to its end code and returns the cursor after it. */
 /* func_801A4640 */

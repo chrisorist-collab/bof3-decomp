@@ -1,4 +1,3 @@
-/* magic004: one source file; the bytes show no boundary inside this image. */
 #include "magic004_03.h"
 
 typedef StepHandlers4 BMagicElementalStrikeCopyStepHandlers;
@@ -301,3 +300,34 @@ MATCH void BMagic_ElementalStrikeBurst(void) {
 static const BMagicElementalStrikeCopyStepHandlers s_BMagicElementalStrikeCopyStepHandlers = {
     {Effect_SetDuration, BMagic_ElementalStrikeCopyPlay, Effect_LowerTickerStepOnReady, BMagic_ElementalStrikeCopyEnd}
 };
+
+/* D_801EFE10 */
+RGBU8 g_BMagicElementalStrikeTints[ELEMENTAL_STRIKE_TINT_COUNT] ALIGNED(4) = {
+    {16, 16, 0 },
+    {16, 4,  4 },
+    {16, 16, 16},
+    {4,  16, 4 },
+    {8,  8,  16},
+    {16, 4,  4 },
+    {8,  8,  8 },
+    {8,  0,  8 },
+    {16, 4,  4 },
+    {8,  8,  16},
+    {16, 16, 0 },
+    {8,  8,  8 }
+};
+/* D_801EFE34 */
+u8 g_BMagicElementalStrikePlaceStepHandlers[BMAGIC_ELEMENTAL_STRIKE_PLACE_STEP_COUNT] ALIGNED(4) = {
+    0x00, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x1E, 0x00, 0x00, 0x00, 0x00};
+/* D_801EFE40 */
+u16 g_BMagicElementalStrikeHitCues[BMAGIC_ELEMENTAL_STRIKE_HIT_CUE_COUNT] ALIGNED(4) = {
+    0x0101, 0x0101, 0x0000, 0x0101, 0x0102, 0x0101, 0x0101, 0x0102, 0x0000, 0x0000, 0x0000, 0x0000};
+/* D_801EFE58 */
+PORT(const)
+Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] ALIGNED(4) = {(Callback)BMagic_ElementalStrikeCopyUpdate,
+                                                                            (Callback)BMagic_UpdateStep};
+/* D_801EFE60 */
+PORT(const)
+Callback BMagic_StepHandlers[BMAGIC_STEP_COUNT] ALIGNED(4) = {(Callback)Effect_StepWhileTickUnderTwo,
+                                                              (Callback)BMagic_ElementalStrikePlaceAtActor,
+                                                              (Callback)BMagic_ElementalStrikeBurst};

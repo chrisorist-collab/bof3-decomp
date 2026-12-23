@@ -584,9 +584,9 @@ MATCH void Battle_CenterCamera(void) {
             }
         }
         work                   = SELF(PartyMember);
-        work->pos.x.fixed      = (sum_x / count) << 9;
-        work->pos.y.fixed      = (sum_y / count) << 9;
-        COORD_INT(work->pos.z) = sum_span / count;
+        work->pos.x.fixed      = Seam_SafeDiv(sum_x, count) << 9;
+        work->pos.y.fixed      = Seam_SafeDiv(sum_y, count) << 9;
+        COORD_INT(work->pos.z) = Seam_SafeDiv(sum_span, count);
     }
 }
 

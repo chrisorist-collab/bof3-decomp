@@ -336,10 +336,10 @@ MATCH void EMI_VABLoadBody(void) {
 /* Selects the current EMI entry's primary destination, advances the loader state machine, and advances the loader step. */
 /* func_801629F0 */
 MATCH void EMI_LoadSE(void) {
-    Psx_EmiLoadSEOrContinue(PSX_UNPACK_ADDR(u8, g_EmiBanks[g_EmiStream.entry_bank].se_records), &g_EmiStream.step,
-                            &g_EmiBytesLeft, MEM_PTR(void, g_EmiRingBase + (g_EmiStream.ring_slot << 11)), CdGetSector);
+    Seam_GuardEmiLoadSE(PSX_UNPACK_ADDR(u8, g_EmiBanks[g_EmiStream.entry_bank].se_records), &g_EmiStream.step,
+                        &g_EmiBytesLeft, MEM_PTR(void, g_EmiRingBase + (g_EmiStream.ring_slot << 11)), CdGetSector);
     if (g_EmiStream.step == 0) {
-        Psx_EmiLoadSESetArg(g_EmiStream.load_arg, g_EmiBanks[g_EmiStream.entry_bank].se_records);
+        Seam_EmiLoadSESetArg(g_EmiStream.load_arg, g_EmiBanks[g_EmiStream.entry_bank].se_records);
     }
 
     EMI_SectorCopy();
@@ -661,3 +661,18 @@ MATCH void EMI_VABUploadBody(void) {
         SND_SeqPlay(g_EmiStream.upload_bank, g_EmiPendingSequence, 100, 100);
     }
 }
+
+const Callback g_CDStateHandlers[CD_STATE_COUNT] = {
+    CD_Idle, CD_SetSpeed, CD_Seek, CD_OnSeek, CD_Read, CD_OnRead, CD_Pause, CD_OnPause, CD_Idle,
+};
+
+const EmiRingSteps g_EmiRingSteps = {
+    {
+     (uptr)EMI_SectorIdle,
+     (uptr)EMI_SectorCopyToScratchpad,
+     (uptr)EMI_SectorDecompress,
+     (uptr)EMI_SectorUploadImage,
+     (uptr)EMI_VABUploadBody,
+     (uptr)EMI_DoNothing,
+     }
+};

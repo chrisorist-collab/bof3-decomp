@@ -49,9 +49,9 @@
 
 /*
  * Non-retail function provenance qualifiers (zero-cost markers mirroring MATCH):
- *   PORT_HELPER: 64-bit/host portability seam helper (not original PS1 retail code).
+ *   SEAM_HELPER: canonical qualifier for portability/safety/presentation seam helpers.
+ *   PORT_HELPER: 64-bit/host portability helper (retained for compatibility).
  *   FIX_HELPER:  non-retail bugfix helper active only when !MATCHING.
- *   SEAM_HELPER: host presentation/viewport/text seam helper (not retail code).
  *   MOD_HELPER:  modding/hook ABI helper (not retail code).
  */
 #define PORT_HELPER

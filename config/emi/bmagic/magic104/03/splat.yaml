@@ -15,6 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x14, c, sirocco]
-      - [0x1CA8, .data, overlay_data]
-      - [0x1CF0, .data, sirocco]
+      - [0x1CA8, .data, sirocco]
   - [0x1D08]

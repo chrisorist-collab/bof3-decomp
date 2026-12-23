@@ -9,5 +9,5 @@ segments:
     subsegments:
       - [0x0, .rodata, save_card]
       - [0x30, c, save_card]
-      - [0x1254, .data, overlay_data]
+      - [0x1254, .data, save_card]
   - [0x1494]

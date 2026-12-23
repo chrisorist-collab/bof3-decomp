@@ -8,11 +8,7 @@ segments:
     section_order: [.data, .text, .rodata, .bss]
     subsegments:
       - [0x0, .data, overlay_header]
-      - [0x4, .data, overlay_header_data]
       - [0x28, c, cure]
-      - [0x448, c, effect_sparkle_fade]
-      - [0x6D8, c, effect_sparkle]
-      - [0x13FC, c, bmagic_alloc_effect]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data
     type: code

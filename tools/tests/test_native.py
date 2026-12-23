@@ -162,7 +162,7 @@ def test_scene_table_stays_in_snapshots_and_preserves_the_shop_actor() -> None:
     shop = "src/overlays/commu/commu00/00/fairy_events.c"
     assert _scene_arity(root, shop, "Fairy_StockShopFromJob") == 1
     # Another overlay can occupy a scene address with an unrelated scalar call.
-    pillar = "src/overlays/area/area100/13/area_light_pillar.c"
+    pillar = "src/overlays/area/area100/13/area100_13.c"
     assert _scene_arity(root, pillar, "Area_WyndiaBasementStepTrigger") is None
 
 
@@ -530,7 +530,7 @@ def test_slots_emi_lookup_and_overrides(tmp_path) -> None:
 def test_encounter_rates_are_native_state_but_the_zone_index_is_fixed() -> None:
     from build.native import parse_mutable_globals
 
-    source = repo_layout().root / "src/engine/slus/actor_owner_run_data_2.c"
+    source = repo_layout().root / "src/engine/actor/task/actor_owner_run.c"
     names = {v.name for v in parse_mutable_globals(source.read_text(encoding="utf-8"))}
     assert "g_AreaEncounterZones" in names
     assert "g_EncounterZones" not in names
@@ -1266,3 +1266,32 @@ def test_no_overlay_defines_non_alias_slus_bss_symbol() -> None:
                 if owners:
                     bad.append(f"{path.name}: {name} @ 0x{addr:08X} overlaps {owners}")
     assert not bad, "Non-alias overlay SLUS BSS symbols found:\n" + "\n".join(bad)
+
+
+def test_area_trigger_hooks_forward_coordinates() -> None:
+    """Area and return-point hook prototypes must retain their coordinate arguments."""
+    import re
+
+    from build.native import prototypes
+
+    root = repo_layout().root
+    header = (root / "src/engine/game/00/game_00.h").read_text(encoding="utf-8")
+    found = prototypes(header)
+    data = (root / "src/engine/game/00/data.c").read_text(encoding="utf-8")
+    handlers = set(
+        re.findall(
+            r"\{\s*AREA_ID_[A-Z0-9_]+,\s*\{\s*0,\s*0,\s*0\s*\},\s*(?:\(Callback\))?(func_[0-9A-F]{8})\s*\}",
+            data,
+        )
+    )
+    assert len(handlers) == 19
+    for name in sorted(handlers):
+        ret, params = found[name]
+        assert ret != "void" and len(params) == 4, name
+
+    scene = (root / "src/engine/state/scene/scene_return_point.c").read_text(
+        encoding="utf-8"
+    )
+    for name, args in re.findall(r"return (func_[0-9A-F]{8})\(([^)]*)\);", scene):
+        expected = 0 if not args.strip() else len(args.split(","))
+        assert len(found[name][1]) == expected, name

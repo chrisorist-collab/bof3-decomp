@@ -1,33 +1,32 @@
 name: release
 # Builds and verifies a disc-free bof3-decomp source + native export archive.
-# Triggers ONLY on manual workflow_dispatch or an explicit v* tag push,
-# and always creates a DRAFT GitHub Release for maintainer sign-off (never auto-publishes).
+# Manual workflow_dispatch only: bof3-decomp is source-only and never tags or publishes releases.
 on:
-  push:
-    tags: ["v[0-9]*"]
   workflow_dispatch:
-    inputs:
-      publish_draft:
-        description: Stage a draft GitHub Release (tags only; dry run on branches)
-        type: boolean
-        default: false
 
 concurrency:
   group: release-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
   verify-and-package:
-    if: vars.SELF_HOSTED_LINUX_RUNNER != ''
-    runs-on: ${{ vars.SELF_HOSTED_LINUX_RUNNER }}
+    runs-on: >-
+      ${{
+        (github.event_name != 'pull_request_target'
+          && github.actor == github.repository_owner
+          && (github.event_name != 'pull_request'
+            || github.event.pull_request.head.repo.full_name == github.repository)
+          && vars.USE_GITHUB_HOSTED_RUNNERS != 'true'
+          && vars.SELF_HOSTED_LINUX_RUNNER != '')
+        && vars.SELF_HOSTED_LINUX_RUNNER
+        || 'ubuntu-24.04'
+      }}
     timeout-minutes: 25
     outputs:
       version: ${{ steps.meta.outputs.version }}
-      tag: ${{ steps.meta.outputs.tag }}
-      stage_draft: ${{ steps.meta.outputs.stage_draft }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -42,23 +41,11 @@ jobs:
         with:
           path: .venv
           key: venv-${{ runner.os }}-${{ hashFiles('uv.lock', 'pyproject.toml') }}
-      - name: Resolve release version
+      - name: Resolve package version
         id: meta
         run: |
-          if [ "$GITHUB_REF_TYPE" = tag ]; then
-            tag="$GITHUB_REF_NAME"
-            version="${tag#v}"
-            stage_draft=true
-          else
-            tag=""
-            version="0.0.0-dev.${GITHUB_SHA::7}"
-            stage_draft=false
-          fi
-          {
-            echo "version=$version"
-            echo "tag=$tag"
-            echo "stage_draft=$stage_draft"
-          } | tee -a "$GITHUB_OUTPUT"
+          version="0.0.0-dev.${GITHUB_SHA::7}"
+          echo "version=$version" | tee -a "$GITHUB_OUTPUT"
       - name: Setup disc-free environment and verify native-smoke + tool tests
         run: |
           tools/setup.sh --dev --no-payloads --no-sdk
@@ -77,36 +64,10 @@ jobs:
           name: bof3-decomp-${{ steps.meta.outputs.version }}
           path: dist/*
           if-no-files-found: error
-          retention-days: ${{ steps.meta.outputs.stage_draft == 'true' && 30 || 7 }}
+          retention-days: 7
 
   ci:
     permissions:
       contents: read
       pull-requests: read
     uses: ./.github/workflows/ci.yml
-
-  draft-release:
-    needs: [verify-and-package, ci]
-    if: needs.verify-and-package.outputs.stage_draft == 'true' && vars.SELF_HOSTED_LINUX_RUNNER != ''
-    runs-on: ${{ vars.SELF_HOSTED_LINUX_RUNNER }}
-    timeout-minutes: 10
-    environment: release
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: bof3-decomp-${{ needs.verify-and-package.outputs.version }}
-          path: dist
-      - name: Create Draft GitHub Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: ${{ needs.verify-and-package.outputs.tag }}
-          VERSION: ${{ needs.verify-and-package.outputs.version }}
-        run: |
-          flags=(--draft --verify-tag --title "bof3-decomp $VERSION" --generate-notes)
-          case "$TAG" in
-            *-*) flags+=(--prerelease) ;;
-          esac
-          gh release create "$TAG" "${flags[@]}" dist/*

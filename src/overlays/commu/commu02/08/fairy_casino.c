@@ -1,4 +1,168 @@
 #include "commu02_08.h"
+#include "platform/seams.h"
+
+/* The commu02 overlay entry: the shared commu step byte selects the handler. */
+/* func_801D0C50 */
+MATCH void FairyCasino_UpdateHighLow(void) {
+    SYS_DISPATCH_BYTE(g_Commu02Event0StepHandlers, g_CommuStep);
+}
+
+/* func_801D0C8C */
+MATCH void FairyCasino_HighLowUpdateStart(void) {
+    SYS_DISPATCH_BYTE(g_Commu02Event0Step0StepHandlers, g_CommuSubStep);
+}
+
+/* func_801D0CC8 */
+MATCH void FairyCasino_StartBGM(void) {
+    u8* cues;
+    u8* sequences;
+    u8* dest;
+    s32 i;
+    u8  space = STRING_SPACE;
+
+    i    = 9;
+    dest = &g_Commu02Scratch.bytes[9];
+    while (i >= 0) {
+        *dest-- = space;
+        i--;
+    }
+    g_Commu02SavedBGM = g_SaveData.snd_bgm_id;
+    cues              = (u8*)g_SelectionSepSlots + g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
+    sequences         = (u8*)g_SelectionSequences + g_SaveData.snd_bgm_id * BGM_TRACK_SIZE;
+    SND_SeqStop(*cues, *sequences);
+    SND_BGMRequest(BGM_COMMU02);
+    g_CommuSubStep += 1;
+}
+
+/* func_801D0D54 */
+MATCH void FairyCasino_PlayBGM(void) {
+    if (EMI_IsReady() != 0) {
+        SND_BGMPlay(BGM_COMMU02, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);
+        g_CommuSubStep = 0;
+        g_CommuStep += 1;
+    }
+}
+
+/* func_801D0DA4 */
+MATCH void FairyCasino_HighLowUpdateRound(void) {
+    SYS_DISPATCH_BYTE(g_Commu02Event0Step1StepHandlers, g_CommuSubStep);
+}
+
+/* func_801D0DE0 */
+MATCH void FairyCasino_HighLowOpenBetWindows(void) {
+    s8 count;
+    u8 check;
+
+    if (g_CommuSubSubStep == 0) {
+        g_Commu02Tick = 4;
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
+        g_CommuSubSubStep += 1;
+        return;
+    }
+    count         = g_Commu02Tick - 1;
+    g_Commu02Tick = count;
+    FairyCasino_DrawZennyWindow(0x6E - ((count & BYTE_MASK) * 40), 0x48);
+    FairyCasino_DrawValueWindow(0x6E - ((u8)g_Commu02Tick * 0x28), 0x74, 1);
+    check = g_Commu02Tick;
+    if (check == 0) {
+        MESSAGE_START_WAIT(MSG_AREA175_ASK_HOW_MUCH_BET);
+        g_CasinoStake      = 0;
+        g_Commu02Selection = 0;
+        g_CommuSubSubStep  = 0;
+        g_CommuSubStep += 1;
+    }
+}
+
+/* func_801D0EEC */
+MATCH void FairyCasino_HighLowWaitBetMessage(void) {
+    FairyCasino_DrawZennyWindow(0x6E, 0x48);
+    FairyCasino_DrawValueWindow(0x6E, 0x74, 1);
+    if (g_GameRequest != GAME_REQUEST_MESSAGE) {
+        g_CommuSubStep += 1;
+    }
+}
+
+/* func_801D0F4C */
+MATCH void FairyCasino_HighLowUpdateBet(void) {
+    SYS_DISPATCH_BYTE(g_Commu02Event0Step1Sub2StepHandlers, g_CommuSubSubStep);
+}
+
+/* The bet row: the three digit cells, the row cursor, and the confirm and cancel steps.
+ * The split row starts after the bin that holds the function's head. */
+/* func_801D0F88 */
+MATCH void FairyCasino_HighLowEditBet(void) {
+    u16 input;
+    s32 price;
+    s32 clamped;
+    s8  rest;
+
+    g_ScratchPad.cells.bytes[2] = (s8)g_CasinoStake / 100;
+    rest                        = (s8)g_CasinoStake % 100;
+    g_ScratchPad.cells.bytes[1] = rest / 10;
+    g_ScratchPad.cells.bytes[0] = rest % 10;
+
+    input = INPUT_REPEATED(g_PadStates[0].pressed, INPUT_DIRECTIONAL);
+    if (input == 0) {
+        goto confirm;
+    }
+    SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0));
+    if (input & PADLleft) {
+        g_Commu02Selection += 1;
+        if ((s8)g_Commu02Selection >= 3) {
+            g_Commu02Selection = 0;
+        }
+    } else if (input & PADLright) {
+        g_Commu02Selection -= 1;
+        if ((s8)g_Commu02Selection < 0) {
+            g_Commu02Selection = 2;
+        }
+    } else if (input & PADLdown) {
+        g_ScratchPad.cells.bytes[(s8)g_Commu02Selection] -= 1;
+        if ((s8)g_ScratchPad.cells.bytes[(s8)g_Commu02Selection] < 0) {
+            g_ScratchPad.cells.bytes[(s8)g_Commu02Selection] = 9;
+        }
+    } else if (input & PADLup) {
+        g_ScratchPad.cells.bytes[(s8)g_Commu02Selection] += 1;
+        if ((s8)g_ScratchPad.cells.bytes[(s8)g_Commu02Selection] >= 10) {
+            g_ScratchPad.cells.bytes[(s8)g_Commu02Selection] = 0;
+        }
+    }
+
+    price =
+        (s8)g_ScratchPad.cells.bytes[2] * 100 + (s8)g_ScratchPad.cells.bytes[1] * 10 + (s8)g_ScratchPad.cells.bytes[0];
+    g_CasinoStake = price;
+    clamped       = price < 0 ? 0 : price > 100 ? 100 : price;
+    g_CasinoStake = clamped;
+    if (g_SaveData.zenny < (u32)clamped) {
+        g_CasinoStake = (s16)g_SaveData.zenny;
+    }
+    goto draw;
+
+confirm:
+    if (g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_CONFIRM]) {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+        if (g_CasinoStake != 0) {
+            g_Commu02Tick = 4;
+            SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 4));
+            g_SaveData.zenny -= g_CasinoStake;
+            g_CommuSubSubStep++;
+            goto draw;
+        }
+    } else if ((g_PadStates[0].pressed & g_InputMasks[INPUT_SLOT_CANCEL]) == 0) {
+        goto draw;
+    } else {
+        SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 2));
+    }
+    g_Commu02Tick = 0;
+    g_CommuSubSubStep += 2;
+
+draw:
+    if (g_CommuStep == 1 && g_CommuSubStep == 2) {
+        FairyCasino_DrawZennyWindow(0x6E, 0x48);
+        FairyCasino_DrawValueWindow(0x6E, 0x74, (u8)(g_Commu02Selection + 1));
+        FairyCasino_DrawCellUnderline(0xB4 - (s8)g_Commu02Selection * 8, 0x99);
+    }
+}
 
 #include "overlays/commu/shared/Commu_CursorTriangle.inc.c"
 
@@ -73,13 +237,7 @@ MATCH void FairyCasino_HighLowShuffleCards(void) {
     FairyCasino_DrawZennyWindow(38, 16);
     FairyCasino_DrawValueWindow(168, 16, 0);
     if (g_GameRequest != GAME_REQUEST_MESSAGE) {
-        i   = 9;
-        ptr = &g_HighLowCardsEnd;
-        do {
-            *ptr = 0;
-            i -= 1;
-            ptr -= 1;
-        } while (i >= 0);
+        Seam_ClearHighLowGuesses(i, ptr, g_HighLowGuesses, HIGH_LOW_GUESS_COUNT, &g_HighLowCardsEnd);
         FairyCasino_ShuffleCards();
         SND_SEPlay(EMI_SE_ID(SND_BANK_COMMON, 0x02));
         g_Commu02Tick      = 3;

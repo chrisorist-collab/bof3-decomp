@@ -15,7 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x10, c, whelp_breath]
-      - [0x20A8, .data, overlay_data]
-      - [0x20B0, .data, whelp_breath]
-      - [0x20E4, .data, overlay_data_2]
+      - [0x20A8, .data, whelp_breath]
   - [0x2114]

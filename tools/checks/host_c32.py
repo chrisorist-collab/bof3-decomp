@@ -28,6 +28,7 @@ if _TOOLS not in sys.path:
 from bof3.adapters.git import ls_files
 from bof3.core.paths import ROOT
 from build.native import emit_host_psyq_headers
+from harness.direct import DirectCache, compiler_deps, make_watch
 from harness.kept_toml import entries
 
 HOST_PSYQ_DIR = ROOT / "build" / "host-psyq"
@@ -170,11 +171,37 @@ def parse(stderr: str) -> dict[Site, list[str]]:
     return found
 
 
+def _direct_from_payload(
+    payload: object,
+) -> tuple[tuple[str, str] | None, dict[Site, list[str]]] | None:
+    if not isinstance(payload, dict) or "ok" not in payload:
+        return None
+    if payload["ok"]:
+        sites = {tuple(k): v for k, v in payload.get("sites", [])}
+        return None, sites
+    return (payload["cls"], payload["first"]), {}
+
+
 def scan_unit(
     unit: str, cache: Path | None, compiler_id: str = ""
 ) -> tuple[tuple[str, str] | None, dict[Site, list[str]]]:
     """Return (compile_error, hazard_sites) for one unit."""
     base = [*FLAGS, f"-I{Path(unit).parent}"]
+    direct = DirectCache(ROOT, "host-c32") if cache is not None else None
+    direct_key = direct.key([compiler_id, *base, unit]) if direct else None
+    if direct is not None and direct_key is not None:
+        hit = _direct_from_payload(direct.load(direct_key))
+        if hit is not None:
+            return hit
+
+    def remember(payload: dict) -> None:
+        if direct is None or direct_key is None:
+            return
+        deps = compiler_deps(base, unit, cwd=ROOT)
+        if deps is None:
+            return
+        direct.store(direct_key, payload, make_watch(ROOT, unit, deps, base))
+
     key = None
     if cache is not None:
         text = subprocess.run(
@@ -187,9 +214,10 @@ def scan_unit(
         )
         if key.is_file() and key.stat().st_size:
             stored = json.loads(key.read_text(encoding="utf-8"))
-            err = (stored["cls"], stored["first"]) if not stored["ok"] else None
-            sites = {tuple(k): v for k, v in stored.get("sites", [])}
-            return err, sites
+            hit = _direct_from_payload(stored)
+            assert hit is not None
+            remember(stored)
+            return hit
     proc = subprocess.run(
         [*base, "-S", "-o", "/dev/null", unit],
         capture_output=True,
@@ -212,22 +240,19 @@ def scan_unit(
             errors = [m[1] for m in map(ERROR.match, syntax.stderr.splitlines()) if m]
             first = errors[0] if errors else "no diagnostic"
             err = (classify(first), first)
+            payload = {"ok": False, "cls": err[0], "first": err[1], "sites": []}
             if key is not None:
-                key.write_text(
-                    json.dumps(
-                        {"ok": False, "cls": err[0], "first": err[1], "sites": []}
-                    ),
-                    encoding="utf-8",
-                )
+                key.write_text(json.dumps(payload), encoding="utf-8")
+            remember(payload)
             return err, {}
     found = parse(proc.stderr)
+    payload = {
+        "ok": True,
+        "sites": [[list(k), v] for k, v in sorted(found.items())],
+    }
     if key is not None:
-        key.write_text(
-            json.dumps(
-                {"ok": True, "sites": [[list(k), v] for k, v in sorted(found.items())]}
-            ),
-            encoding="utf-8",
-        )
+        key.write_text(json.dumps(payload), encoding="utf-8")
+    remember(payload)
     return None, found
 
 
@@ -236,13 +261,28 @@ def scan_unit_c64(
 ) -> tuple[str, str] | None:
     """Return compile_error for one unit under native 64-bit -DTARGET_PSX=0."""
     base = [*FLAGS_C64, f"-I{Path(unit).parent}"]
+    pre_flags = [
+        flag
+        for flag in base
+        if flag != "-fsyntax-only" and not flag.startswith("-Werror=")
+    ]
+    direct = DirectCache(ROOT, "host-c64") if cache is not None else None
+    direct_key = direct.key([compiler_id, *base, unit]) if direct else None
+    if direct is not None and direct_key is not None:
+        payload = direct.load(direct_key)
+        if isinstance(payload, dict) and "ok" in payload:
+            return (payload["cls"], payload["first"]) if not payload["ok"] else None
+
+    def remember(payload: dict) -> None:
+        if direct is None or direct_key is None:
+            return
+        deps = compiler_deps(pre_flags, unit, cwd=ROOT)
+        if deps is None:
+            return
+        direct.store(direct_key, payload, make_watch(ROOT, unit, deps, pre_flags))
+
     key = None
     if cache is not None:
-        pre_flags = [
-            flag
-            for flag in base
-            if flag != "-fsyntax-only" and not flag.startswith("-Werror=")
-        ]
         text = subprocess.run(
             [*pre_flags, "-E", unit], capture_output=True, check=False, cwd=ROOT
         ).stdout
@@ -253,6 +293,7 @@ def scan_unit_c64(
         )
         if key.is_file() and key.stat().st_size:
             stored = json.loads(key.read_text(encoding="utf-8"))
+            remember(stored)
             return (stored["cls"], stored["first"]) if not stored["ok"] else None
     proc = subprocess.run(
         [*base, unit],
@@ -266,14 +307,15 @@ def scan_unit_c64(
         errors = [m[1] for m in map(ERROR.match, proc.stderr.splitlines()) if m]
         first = errors[0] if errors else "no diagnostic"
         err = (classify(first), first)
+        payload = {"ok": False, "cls": err[0], "first": err[1]}
         if key is not None:
-            key.write_text(
-                json.dumps({"ok": False, "cls": err[0], "first": err[1]}),
-                encoding="utf-8",
-            )
+            key.write_text(json.dumps(payload), encoding="utf-8")
+        remember(payload)
         return err
+    payload = {"ok": True}
     if key is not None:
-        key.write_text(json.dumps({"ok": True}), encoding="utf-8")
+        key.write_text(json.dumps(payload), encoding="utf-8")
+    remember(payload)
     return None
 
 

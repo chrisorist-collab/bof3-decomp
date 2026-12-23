@@ -9,11 +9,8 @@ segments:
     subsegments:
       - [0x0, .rodata, overlay_header]
       - [0x8, .rodata, scene_frame]
-      - [0x54, .rodata, scene_modes_fill]
       - [0x58, .rodata, dauna_mine_whelp]
-      - [0x16C, .rodata, dauna_mine_whelp_fill]
       - [0x170, .rodata, dauna_mine_adult]
-      - [0x194, .rodata, dauna_mine_adult_fill]
       - [0x198, .rodata, scenario_triggers]
       - [0x1C0, c, scene_frame]
       - [0x3BD8, c, dauna_mine_whelp]

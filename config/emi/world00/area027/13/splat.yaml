@@ -9,9 +9,6 @@ segments:
     subsegments:
       - [0x0, .rodata, overlay_header]
       - [0x4, .rodata, wall_trail]
-      - [0x1C, .rodata, event_state]
       - [0x30, c, wall_trail]
-      - [0xD4C, c, event_state]
       - [0xEB4, .data, wall_trail]
-      - [0xECC, .data, wall_trail]
   - [0x2164]

@@ -984,22 +984,35 @@ ASSERT_PSX_SIZE(BattleState, 0xFC);
 
 /* Swap the active and target BattleActorSlot fields of `battle`. */
 /* FAKE: retail copies the two 16-byte spans via BattleActorSlot; native host swaps the fields explicitly because 64-bit pointer alignment pads active_battler..action differently from BattleActorSlot. */
-#define BATTLE_SWAP_ACTOR_SLOTS(battle, saved)                                                                  \
-    FAKE((saved)                                      = *(BattleActorSlot*)&(battle).active_battler;            \
-         *(BattleActorSlot*)&(battle).active_battler  = *(BattleActorSlot*)&(battle).target_selector;           \
-         *(BattleActorSlot*)&(battle).target_selector = (saved))                                                \
-    PORT((saved).battler = (battle).active_battler; (battle).active_battler = (battle).target_selector;         \
-         (battle).target_selector = (saved).battler; (saved).action_type = (battle).action_type;                \
-         (battle).action_type = (battle).target_action_type; (battle).target_action_type = (saved).action_type; \
-         (saved).screen_x = (battle).active_screen_x; (battle).active_screen_x = (battle).target_screen_x;      \
-         (battle).target_screen_x = (saved).screen_x; (saved).screen_y = (battle).active_screen_y;              \
-         (battle).active_screen_y = (battle).target_screen_y; (battle).target_screen_y = (saved).screen_y;      \
-         (saved).screen_depth         = (s16)(battle).active_screen_depth;                                      \
-         (battle).active_screen_depth = (u16)(battle).target_screen_depth;                                      \
-         (battle).target_screen_depth = (saved).screen_depth; (saved).actor = (battle).active_actor;            \
-         (battle).active_actor = (battle).selected_actor; (battle).selected_actor = (saved).actor;              \
-         (saved).action = (battle).action; (battle).action = (BattleAction*)(battle).active_turn;               \
-         (battle).active_turn                              = (BattleTurn*)(saved).action)
+SEAM_HELPER static inline void Battle_SwapActorSlotsHost(BattleState* battle, BattleActorSlot* saved) {
+    saved->battler              = battle->active_battler;
+    battle->active_battler      = battle->target_selector;
+    battle->target_selector     = saved->battler;
+    saved->action_type          = battle->action_type;
+    battle->action_type         = battle->target_action_type;
+    battle->target_action_type  = saved->action_type;
+    saved->screen_x             = battle->active_screen_x;
+    battle->active_screen_x     = battle->target_screen_x;
+    battle->target_screen_x     = saved->screen_x;
+    saved->screen_y             = battle->active_screen_y;
+    battle->active_screen_y     = battle->target_screen_y;
+    battle->target_screen_y     = saved->screen_y;
+    saved->screen_depth         = (s16)battle->active_screen_depth;
+    battle->active_screen_depth = (u16)battle->target_screen_depth;
+    battle->target_screen_depth = saved->screen_depth;
+    saved->actor                = battle->active_actor;
+    battle->active_actor        = battle->selected_actor;
+    battle->selected_actor      = saved->actor;
+    saved->action               = battle->action;
+    battle->action              = (BattleAction*)battle->active_turn;
+    battle->active_turn         = (BattleTurn*)saved->action;
+}
+
+#define BATTLE_SWAP_ACTOR_SLOTS(battle, saved)                                                        \
+    FAKE((saved)                                      = *(BattleActorSlot*)&(battle).active_battler;  \
+         *(BattleActorSlot*)&(battle).active_battler  = *(BattleActorSlot*)&(battle).target_selector; \
+         *(BattleActorSlot*)&(battle).target_selector = (saved))                                      \
+    PORT(Battle_SwapActorSlotsHost(&(battle), &(saved)))
 
 /* D_801462E0 */
 extern BattleState g_Battle;
