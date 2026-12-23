@@ -1,0 +1,11 @@
+[configuration]
+
+entry_symbol = "bof3_host_library_init"
+compatibility_minimum = "4.8"
+
+[libraries]
+
+windows.debug.x86_64 = "res://bin/bof3_host.debug.dll"
+windows.release.x86_64 = "res://bin/bof3_host.release.dll"
+linux.debug.x86_64 = "res://bin/bof3_host.debug.so"
+linux.release.x86_64 = "res://bin/bof3_host.release.so"

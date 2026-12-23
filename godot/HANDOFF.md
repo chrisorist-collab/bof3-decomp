@@ -1,6 +1,6 @@
 # BOF3 Decomp – Godot development handoff
 
-**Status:** Phase 1 reference revision selected — synchronize to the upstream Windows-verified pin; Phase 2 scaffolding is next. Fresh fork compilation and disc launch remain unverified.
+**Status:** Phase 2 scaffold implemented and Linux x86-64 load verified; Windows extension validation pending. Fresh standalone disc launch remains unverified.
 
 **Repository:** [chrisorist-collab/bof3-decomp](https://github.com/chrisorist-collab/bof3-decomp)
 
@@ -177,3 +177,13 @@ The owner approved synchronizing the integration branch to the known Windows-tes
 The selected Windows reference is the existing Classic build at `95718672cd36eeeb10e1e570a7255a75f9558ba4`, with MSVC 19.52.37032.0 and the exact new decomp pin. Its [recorded Windows job](https://github.com/raulcorreia7/bof3-classic/actions/runs/51181789680/job/158077915589) built the executable and DLL and passed 5/5 media-free tests. This is verification of the pinned upstream reference, not a fresh build or a disc launch in this environment. Full retail matching, native smoke and Windows/Godot validation were not rerun locally.
 
 Next: proceed to Phase 2 with a minimal, independently testable Godot host scaffold; leave existing runtime interfaces and platform services unchanged.
+
+## Phase 2 — Godot host scaffold
+
+Implemented a media-free C++ GDExtension with a native `BOF3RuntimeNode` class, version/status methods, a minimal Godot scene and smoke assertion. See [README](README.md) for build/run commands. The phase intentionally does not link the game runtime or native smoke stubs; the real runtime provider and supported host interface are required for later lifecycle work.
+
+- Pinned Godot 4.8 stable and godot-cpp 10.0.1 stable (`7d69bf214ce5f4bd2a75ce9047f606bdd536e679`), SHA-256-verified FetchContent archive.
+- Opt-in root build `BUILD_GODOT_EXTENSION=ON` configures only the Godot host. Default existing CMake logic and presets remain unchanged. The Godot CMake project can also be configured independently.
+- Local x86-64 Linux test: GCC 14.2.0, CMake 4.5.1, Ninja 1.13.2, Godot `4.8.stable.official.6b1d9928d`. Root configuration built `bof3_host.debug.so` and exported the manifest entry symbol. Fresh bounded headless editor startup and scene smoke both exited zero; scene printed `PHASE2_GDEXTENSION_OK`.
+- Initial fresh `--import` invocation aborted on Linux; the documented bounded editor scan succeeded and allowed a clean runtime smoke. The immediate auto-exit import mode is not qualified.
+- Windows manifest and build instructions are present, but Windows extension build/load is not yet verified; no target-platform pass claimed. Retail matching/native runtime tests not rerun (no runtime changes).

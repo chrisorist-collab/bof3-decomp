@@ -1,6 +1,13 @@
 cmake_minimum_required(VERSION 3.24)
 project(bof3-decomp VERSION 0.1.0 LANGUAGES NONE)
 
+# The optional Godot host is an independent build directory, without retail generators.
+option(BUILD_GODOT_EXTENSION "Configure the standalone Godot host extension" OFF)
+if(BUILD_GODOT_EXTENSION)
+  add_subdirectory(godot)
+  return()
+endif()
+
 # A stale parent or cache would silently select the standalone SDK and interpreter.
 get_cmake_property(_obsolete_options VARIABLES)
 list(FILTER _obsolete_options INCLUDE REGEX "^REBOF3_")
