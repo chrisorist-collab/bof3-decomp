@@ -1,6 +1,6 @@
 # BOF3 Decomp – Godot development handoff
 
-**Status:** Phase 2 scaffold implemented and Linux x86-64 load verified; Windows extension validation pending. Fresh standalone disc launch remains unverified.
+**Status:** Phase 2 complete — C++ GDExtension builds and loads on Windows and Linux x86-64. Phase 3 runtime lifecycle is next. Fresh standalone disc launch remains unverified.
 
 **Repository:** [chrisorist-collab/bof3-decomp](https://github.com/chrisorist-collab/bof3-decomp)
 
@@ -186,4 +186,7 @@ Implemented a media-free C++ GDExtension with a native `BOF3RuntimeNode` class, 
 - Opt-in root build `BUILD_GODOT_EXTENSION=ON` configures only the Godot host. Default existing CMake logic and presets remain unchanged. The Godot CMake project can also be configured independently.
 - Local x86-64 Linux test: GCC 14.2.0, CMake 4.5.1, Ninja 1.13.2, Godot `4.8.stable.official.6b1d9928d`. Root configuration built `bof3_host.debug.so` and exported the manifest entry symbol. Fresh bounded headless editor startup and scene smoke both exited zero; scene printed `PHASE2_GDEXTENSION_OK`.
 - Initial fresh `--import` invocation aborted on Linux; the documented bounded editor scan succeeded and allowed a clean runtime smoke. The immediate auto-exit import mode is not qualified.
-- Windows manifest and build instructions are present, but Windows extension build/load is not yet verified; no target-platform pass claimed. Retail matching/native runtime tests not rerun (no runtime changes).
+- Windows x64 verification: [run #51211800838, job #158180024913](https://github.com/chrisorist-collab/bof3-decomp/actions/runs/51211800838/job/158180024913) passed. MSVC 19.52.37032.0, Python 3.15.3, Godot `4.8.stable.official.6b1d9928d`. The job compiled `bof3_host.debug.dll`, opened the editor headlessly, and the scene printed `PHASE2_GDEXTENSION_OK` with zero exit status. Validation commit `70e3984a88b048428809aac8c6d0813b639d839f` adds only a temporary workflow to scaffold commit `48b4a6426e63eaf3d939e7b377819b9bd60b5786`; the workflow is not part of the integration branch. The direct `godot/` CMake configure route was also checked locally.
+- Only the optional root CMake entry point and `godot/` files changed. No existing C runtime, presets, game data or platform services changed; retail matching/native runtime tests not rerun. A release extension/export has not been validated.
+
+Next: Phase 3, connect the authorized existing native runtime through its supported lifecycle interface. Do not substitute the smoke stubs for runtime services.
