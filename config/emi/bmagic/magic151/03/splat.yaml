@@ -16,7 +16,5 @@ segments:
     subsegments:
       - [0x10, .rodata, accession]
       - [0x50, c, accession]
-      - [0x2808, c, bmagic_accession]
-      - [0x38A4, .data, bmagic_accession]
-      - [0x38F0, .data, bmagic_accession_ray_step_handlers]
+      - [0x38A4, .data, accession]
   - [0x3918]

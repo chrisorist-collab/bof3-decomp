@@ -399,7 +399,7 @@ static inline s32 Area_StepIntoTrigger(s32 x, s32 y, s32 first_row) {
         FAKE((record) = (Actor*)((sptr)(record) - (base)); (part) = ((sptr)(record) << 3) - (sptr)(record);   \
              (part) = ((part) << 2) - (sptr)(record); (step) = ((part) << 9) - (part); (part) = (step) << 18; \
              (step) = -((step) + (part)); (step) >>= 3; g_ScriptVars[3] = (s8)(step);)                        \
-        PORT((void)(part); (void)(step); g_ScriptVars[3] = (s8)((record) - (const Actor*)(base));)            \
+        PORT(g_ScriptVars[3] = (s8)((record) - (const Actor*)(base));)                                        \
     } while (0)
 
 /* Starts a master-apprentice scene event for the active script actor with `selection_val` as the master selection.

@@ -950,8 +950,8 @@ def _code_trampolines(
         targets.update(extra_funcs)
     sources = (
         ("src/engine/game/00/data.c", "g_SceneObjects"),
-        ("src/engine/slus/actor_owner_run_data_2.c", "g_AreaCellDrawHandlers"),
-        ("src/engine/slus/ui_window_line_data_2.c", "g_UIPanels"),
+        ("src/engine/actor/task/actor_owner_run.c", "g_AreaCellDrawHandlers"),
+        ("src/engine/ui/message/ui_message_dispatch_step.c", "g_UIPanels"),
     )
     for rel, arr_name in sources:
         p = root / rel

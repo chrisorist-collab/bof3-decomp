@@ -1,5 +1,7 @@
 #include "engine/game/00/game_00.h"
 
+u32 D_80195890 = 0;
+
 /* func_801A44A4 */
 /* Steps over a control record without running it. */
 /* func_801A44A4 */

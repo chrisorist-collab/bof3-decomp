@@ -15,9 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, death]
-      - [0x3AC, c, bmagic_death_orbit]
-      - [0xDC0, .data, overlay_data]
-      - [0xDC4, .data, bmagic_death_orbit]
-      - [0xDD4, .data, bmagic_death_orbit_data]
-      - [0xDFC, .data, overlay_data_2]
+      - [0xDC0, .data, death]
   - [0x19FC]

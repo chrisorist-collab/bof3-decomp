@@ -1,5 +1,6 @@
 /* The actor velocity clear and move. */
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
 
 #include "shared/Actor_ClearVelocity.inc.c"
 
@@ -65,10 +66,10 @@ MATCH void Actor_ScrollScriptStep(void) {
                 g_ScrollActor.script_state.flags &= 0xFB;
             } else {
                 range *= 2;
-                g_AreaCameraSpeed        = (g_RouteSpeedScale[g_ScrollActor.script_state.move_mode] * 8);
-                step                     = (g_ScrollActor.base.pos.z.fixed -
-                                            TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY))) /
-                                           ((0x80 / g_AreaCameraSpeed) * (range >> 16));
+                g_AreaCameraSpeed = (g_RouteSpeedScale[g_ScrollActor.script_state.move_mode] * 8);
+                step = Seam_SafeDiv(g_ScrollActor.base.pos.z.fixed -
+                                        TO_COORD(Area_HeightSample(g_AreaScrollTargetX, g_AreaScrollTargetY)),
+                                    Seam_SafeDiv(0x80, g_AreaCameraSpeed) * (range >> 16));
                 g_AreaCameraHeightDelta  = 0;
                 g_AreaScrollStep         = 3;
                 g_ScrollHeight           = g_AreaCameraHeight;

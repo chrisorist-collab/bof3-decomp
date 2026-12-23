@@ -9,7 +9,7 @@ import yaml
 from bof3.core.io import repo_layout
 
 
-def test_github_workflows_are_valid_and_release_is_draft_only() -> None:
+def test_github_workflows_are_valid_and_release_is_manual_only() -> None:
     wf_dir = repo_layout().root / ".github/workflows"
     for name in ("ci.yml", "pr.yml", "release.yml"):
         doc = yaml.safe_load((wf_dir / name).read_text(encoding="utf-8"))
@@ -21,9 +21,12 @@ def test_github_workflows_are_valid_and_release_is_draft_only() -> None:
     rel = yaml.safe_load(rel_text)
     triggers = rel[True] if True in rel else rel["on"]
     assert "pull_request" not in triggers
+    assert "push" not in triggers
     assert "workflow_dispatch" in triggers
-    assert triggers["workflow_dispatch"]["inputs"]["publish_draft"]["default"] is False
-    assert "--draft" in rel_text
+    assert triggers["workflow_dispatch"] is None or not triggers[
+        "workflow_dispatch"
+    ].get("inputs")
+    assert "gh release" not in rel_text
 
 
 def test_disc_free_always_validates_docs_and_defaults_to_full_checks() -> None:

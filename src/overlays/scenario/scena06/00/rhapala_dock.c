@@ -594,6 +594,9 @@ MATCH static void Scene_RunShisuDock(void) {
     }
 }
 
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F6E18[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};
+
 /* D_801FE3E4 */
 PORT(const)
 Callback g_SceneStateHandlers[SCENE_STATE_HANDLER_COUNT] = {

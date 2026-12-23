@@ -1,5 +1,6 @@
 /* The enemy roster: adding, finding and clearing enemies, actor entries and panels. */
 #include "battle_15.h"
+#include "platform/seams.h"
 
 static void Battle_AddEnemy(s32 encounter_index, s32 enemy_slot, s32 enemy_id);
 
@@ -171,6 +172,7 @@ MATCH s32 Battle_FindActorByEntry(s32 entry_id) {
 /* func_800AC844 */
 MATCH void Battle_ShowActorEntry(u8 entry_id) {
     u8* entry = (u8*)Battle_FindActorEntry(entry_id);
+    Seam_GuardNullVoid(entry);
     *entry &= ~ACTOR_FLAG_HIDDEN;
 }
 
@@ -179,6 +181,7 @@ MATCH void Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 m
     PartyMember* dest;
 
     dest = (PartyMember*)Battle_FindActorEntry(entry_id & BYTE_MASK);
+    Seam_GuardNullVoid(dest);
     switch (mode & BYTE_MASK) {
         case 0:
             dest->script_record = source_record->script_record;
@@ -197,11 +200,12 @@ MATCH void Battle_CopyActorEntry(s32 entry_id, PartyMember* source_record, s32 m
 /* func_800AC934 */
 MATCH void Battle_ClearActorEntry(u8 entry_id) {
     u8* entry = (u8*)Battle_FindActorEntry(entry_id);
-    entry[0]  = 0;
-    entry[1]  = 0;
-    entry[2]  = 0;
-    entry[3]  = 0;
-    entry[4]  = 0;
+    Seam_GuardNullVoid(entry);
+    entry[0] = 0;
+    entry[1] = 0;
+    entry[2] = 0;
+    entry[3] = 0;
+    entry[4] = 0;
 }
 
 /* One row of the enemy panel list: an enemy id and the live slots still to place. */

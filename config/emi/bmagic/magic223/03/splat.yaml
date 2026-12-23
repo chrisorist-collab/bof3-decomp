@@ -16,5 +16,4 @@ segments:
     subsegments:
       - [0x10, c, tempest]
       - [0x102C, .data, tempest]
-      - [0x1040, .data, bmagic_tempest_gust_step_handlers]
   - [0x2E60]

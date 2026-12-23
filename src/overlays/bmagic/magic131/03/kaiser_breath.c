@@ -1,4 +1,3 @@
-/* magic131: one source file; the bytes show no boundary inside this image. */
 #include "magic131_03.h"
 #include "menu/save_data.h"
 
@@ -11,7 +10,6 @@ static const Callback s_BMagicKaiserBreathModeHandlers[BMAGIC_KAISER_BREATH_MODE
 static PORT(const) Callback s_BMagicKaiserBreathDragonStepHandlers[BMAGIC_KAISER_BREATH_DRAGON_STEP_COUNT];
 static PORT(const) Callback s_BMagicKaiserBreathFlashStepHandlers[BMAGIC_KAISER_BREATH_FLASH_STEP_COUNT];
 static PORT(const) Callback s_BMagicKaiserBreathRingsStepHandlers[BMAGIC_KAISER_BREATH_RINGS_STEP_COUNT];
-
 static void BMagic_KaiserBreathUpdateParticle(void);
 static u8   BMagic_KaiserBreathAllocParticle(void);
 static void BMagic_KaiserBreathDrawFlash(void);
@@ -966,3 +964,46 @@ static PORT(const) Callback s_BMagicKaiserBreathFlashStepHandlers[BMAGIC_KAISER_
 /* D_801F1C08 */
 static PORT(const) Callback s_BMagicKaiserBreathRingsStepHandlers[BMAGIC_KAISER_BREATH_RINGS_STEP_COUNT] = {
     BMagic_KaiserBreathRingsStart, BMagic_KaiserBreathRingsGrow, BMagic_KaiserBreathRingsEnd};
+
+/* D_801F1C14 */
+u8 g_BMagicRingUvRows[BMAGIC_RING_UV_ROW_COUNT] ALIGNED(4) = {0x78, 0x30, 0x10, 0x00, 0x00, 0x10, 0x30, 0x78,
+                                                              0x48, 0x48, 0x20, 0x10, 0x10, 0x20, 0x48, 0x48};
+
+/* D_801F1C24 */
+PORT(const)
+Callback g_BMagicKaiserBreathBeamStepHandlers[BMAGIC_KAISER_BREATH_BEAM_STEP_COUNT] = {
+    BMagic_KaiserBreathBeamStart, BMagic_KaiserBreathBeamGrow, BMagic_KaiserBreathBeamEnd};
+
+/* D_801F1C30 */
+PORT(const)
+Callback g_BMagicKaiserBreathParticleModeHandlers[BMAGIC_KAISER_BREATH_PARTICLE_MODE_COUNT] = {
+    BMagic_KaiserBreathUpdateOrb, BMagic_KaiserBreathUpdateSpark};
+
+/* D_801F1C38 */
+u8 g_BMagicKaiserBreathOrbPhases[BMAGIC_KAISER_BREATH_ORB_PHASE_COUNT] = {
+    0x1E, 0x00, 0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C, 0x07, 0x08, 0x09, 0x0A, 0x00, 0x00, 0x00, 0x00};
+
+/* D_801F1C48 */
+PORT(const)
+Callback g_BMagicKaiserBreathOrbStepHandlers[BMAGIC_KAISER_BREATH_ORB_STEP_COUNT] = {
+    BMagic_KaiserBreathOrbStart, BMagic_KaiserBreathOrbGrow, BMagic_KaiserBreathOrbEnd};
+
+/* D_801F1C54 */
+u8 g_BMagicKaiserBreathSparkPhases[BMAGIC_KAISER_BREATH_SPARK_PHASE_COUNT] = {
+    0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17,
+    0x3A, 0x3C, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D};
+
+/* D_801F1C74 */
+u8 g_BMagicKaiserBreathSparkDepths[BMAGIC_KAISER_BREATH_SPARK_DEPTH_COUNT] = {
+    0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15,
+    0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C};
+
+/* D_801F1C94 */
+PORT(const)
+Callback g_BMagicKaiserBreathSparkStepHandlers[BMAGIC_KAISER_BREATH_SPARK_STEP_COUNT] = {
+    BMagic_KaiserBreathSparkStart, BMagic_KaiserBreathSparkGrow, BMagic_KaiserBreathSparkEnd};
+
+/* D_801F1CA0 */
+BMagicEffect g_BMagicKaiserBreathParticles[BMAGIC_KAISER_BREATH_PARTICLE_COUNT] ALIGNED(4) = {{0}};
+/* D_801F24E0 */
+BMagicEffect* g_BMagicKaiserBreathParticle ALIGNED(4)                                      = NULL;

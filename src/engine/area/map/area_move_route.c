@@ -1,5 +1,54 @@
 /* The actor route move and the walk steps around it. */
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
+
+/* Per-area route-point counts; AreaLoad stores no count, so the native port bounds the selector. */
+SEAM_HELPER static inline u8 Area_SafeRoutePointSelector(u16 area, u8 selector) {
+    u8 count;
+
+    switch ((AreaId)area) {
+        case AREA_ID_DAUNA_MINE_WHELP:
+            count = 9;
+            break;
+        case AREA_ID_TITLE_INTRO:
+            count = 3;
+            break;
+        case AREA_ID_MOMO_TOWER_TOP:
+            count = 6;
+            break;
+        case AREA_ID_PLANT:
+            count = 1;
+            break;
+        case AREA_ID_MOUNT_BOUMORE_FIRST:
+            count = 10;
+            break;
+        case AREA_ID_TIDAL_CAVES_INNER:
+            count = 3;
+            break;
+        case AREA_ID_RELAY_POINT_A_PLATFORM:
+            count = 4;
+            break;
+        case AREA_ID_BLACK_SHIP_EARLY:
+            count = 7;
+            break;
+        case AREA_ID_COLONY_OUTSIDE:
+            count = 1;
+            break;
+        case AREA_ID_CAER_XHAN_LIFT_AREA:
+            count = 6;
+            break;
+        case AREA_ID_CAER_XHAN_LIFT_RIDE:
+            count = 11;
+            break;
+        case AREA_ID_BLACK_SHIP:
+            count = 3;
+            break;
+        default:
+            count = 0;
+            break;
+    }
+    return selector < count ? selector : 0;
+}
 
 /* func_801ABBA8 */
 MATCH void Area_MoveActorRoute(ScriptState* sub, s32 route) {
@@ -105,7 +154,7 @@ MATCH VECTOR* Area_GetActorSelectorPos(VECTOR* out, s32 sel, s32 selector_type) 
         work = &g_Actors[count];
         PORT(work = (i < ENTITY_MAX) ? &g_Actors[i] : &g_Actors[0];)
     } else {
-        PORT(if (key >= ARRAY_COUNT(g_PartyActors)) { key = 0; })
+        PORT(if (key >= PARTY_ACTOR_COUNT) { key = 0; })
         work = &g_PartyActors[key];
     }
     SELF_SET(work);
@@ -166,6 +215,7 @@ MATCH void Area_GetRoutePointOffset(s32* out, u8 selector) {
     SetRotMatrix(&matrix);
     SetTransMatrix(&matrix);
     world = g_GameArea.area_id;
+    PORT(selector = Area_SafeRoutePointSelector(world, selector);)
     setVector(&rot, *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6),
               *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 2),
               *(u16*)(((AreaLoad*)g_AreaLoads[world])->route_points + (selector & BYTE_MASK) * 6 + 4));
@@ -233,7 +283,7 @@ MATCH bool Area_StepActorWalk(s32 ease_in, s32 distance) {
             ((pos_y = SELF(Actor)->pos.y.fixed, (((pos_y ^ (pos_y + delta)) & 0x8000)) != 0))) {
             Actor_StartSlopeTurnRamp(g_CurrentActor, SELF(Actor)->direction & 0x7);
         }
-        index = (s8)slot;
+        index = Seam_TurnRampSlot((s8)slot, ACTOR_TURN_RAMP_COUNT);
         old_a = g_ActorTurnRamps[index].frames_xy;
         if (old_a != 0) {
             g_ActorTurnRamps[index].frames_xy = old_a - 1;

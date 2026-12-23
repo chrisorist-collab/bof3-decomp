@@ -834,6 +834,9 @@ MATCH void Scene_RunYraallAmbush(void) {
 MATCH void Scene_ModeIdleSlot4(void) {
 }
 
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F6D08[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};
+
 /* D_801FE29C */
 PORT(const)
 Callback g_SceneFrameHandlers[SCENE_FRAME_HANDLER_COUNT] = {Scene_EnterCedarWoods, Scene_EnterCedarRegion,

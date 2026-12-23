@@ -14,9 +14,7 @@ segments:
     align: 4
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x4, .rodata, bmagic_vitalize_actor]
+      - [0x4, .rodata, vitalize]
       - [0x28, c, vitalize]
-      - [0x46C, c, bmagic_vitalize_actor]
-      - [0x17E8, c, bmagic_alloc_effect]
-      - [0x19A4, .data, overlay_data]
+      - [0x19A4, .data, vitalize]
   - [0x35F4]

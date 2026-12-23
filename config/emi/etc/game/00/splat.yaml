@@ -7,7 +7,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x0, .data, gfx_palette_fade_data]
+      - [0x0, .data, engine/gfx/palette/gfx_palette_fade]
       - [0x4, .rodata, engine/gfx/palette/gfx_palette_fade]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_2
@@ -17,7 +17,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x18, .data, gfx_palette_cells_data]
+      - [0x18, .data, engine/gfx/palette/gfx_palette_cells]
       - [0x1C, .rodata, engine/gfx/palette/gfx_palette_cells]
       - [0x30, .rodata, engine/state/mode/game_update]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
@@ -28,7 +28,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x58, .data, area_run_setup_branch_data]
+      - [0x58, .data, engine/area/map/area_run_setup_branch]
       - [0x64, .rodata, engine/area/map/area_run_setup_branch]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_4
@@ -38,7 +38,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x90, .data, area_skip_setup_branch_data]
+      - [0x90, .data, engine/area/map/area_skip_setup_branch]
       - [0x94, .rodata, engine/area/map/area_skip_setup_branch]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_5
@@ -48,7 +48,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0xC0, .data, area_run_setup_chain_body_data]
+      - [0xC0, .data, engine/area/map/area_run_setup_chain_body]
       - [0xC4, .rodata, engine/area/map/area_run_setup_chain_body]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_6
@@ -58,7 +58,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0xF0, .data, area_skip_setup_chain_body_data]
+      - [0xF0, .data, engine/area/map/area_skip_setup_chain_body]
       - [0xF4, .rodata, engine/area/map/area_skip_setup_chain_body]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_7
@@ -68,7 +68,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x120, .data, area_skip_setup_if_chain_data]
+      - [0x120, .data, engine/area/map/area_skip_setup_if_chain]
       - [0x124, .rodata, engine/area/map/area_skip_setup_if_chain]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_8
@@ -78,7 +78,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x150, .data, area_run_setup_record_data]
+      - [0x150, .data, engine/area/map/area_run_setup_record]
       - [0x154, .rodata, engine/area/map/area_run_setup_record]
       - [0x190, .rodata, engine/ui/menu/ui_panel_open_master]
       - [0x1A8, .rodata, engine/state/scene/scene_run_mine_entry]
@@ -93,7 +93,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x4FC, .data, script_ops_sound_data]
+      - [0x4FC, .data, engine/actor/ops/script_ops_sound]
       - [0x500, .rodata, engine/actor/ops/script_ops_sound]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_10
@@ -103,7 +103,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x53C, .data, script_ops_control_data]
+      - [0x53C, .data, engine/actor/ops/script_ops_control]
       - [0x540, .rodata, engine/actor/ops/script_ops_control]
       - [0x580, .rodata, engine/actor/ops/script_ops_motion]
       - [0x5C0, .rodata, engine/actor/ops/script_ops_wait]
@@ -116,7 +116,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x63C, .data, script_ops_stage_data]
+      - [0x63C, .data, engine/actor/ops/script_ops_stage]
       - [0x640, .rodata, engine/actor/ops/script_ops_stage]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_12
@@ -126,7 +126,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x674, .data, script_ops_spawn_data]
+      - [0x674, .data, engine/actor/ops/script_ops_spawn]
       - [0x678, .rodata, engine/actor/ops/script_ops_spawn]
       - [0x6B8, .rodata, engine/actor/ops/script_ops_face]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
@@ -137,7 +137,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x6D4, .data, area_action_step_handlers]
+      - [0x6D4, .data, engine/area/action/area_action_roll_step]
       - [0x6EC, .rodata, engine/area/action/area_action_roll_step]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_14
@@ -147,7 +147,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x70C, .data, area_action_roll_alt_step_data]
+      - [0x70C, .data, engine/area/action/area_action_roll_alt_step]
       - [0x724, .rodata, engine/area/action/area_action_roll_alt_step]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_15
@@ -157,7 +157,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x744, .data, area_action_fade_step_handlers]
+      - [0x744, .data, engine/area/action/area_action_roll_fade]
       - [0x75C, .rodata, engine/area/action/area_action_roll_fade]
       - [0x77C, .rodata, engine/party/item/item_passes_test]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
@@ -168,7 +168,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x790, .data, actor_walk_step_data]
+      - [0x790, .data, engine/actor/motion/actor_walk_step]
       - [0x79C, .rodata, engine/actor/motion/actor_walk_step]
   # Placement: .data resumes after another section in the retail bytes; one segment would group both .data runs.
   - name: data_17
@@ -178,7 +178,7 @@ segments:
     align: 4
     section_order: [.data, .rodata]
     subsegments:
-      - [0x7BC, .data, game_reward_zenny_format]
+      - [0x7BC, .data, engine/party/party/party_walk_probe]
       - [0x7C0, .rodata, engine/party/party/party_walk_probe]
   # Placement: a source shared with the earlier segment must claim its sections first.
   - name: main
@@ -363,10 +363,7 @@ segments:
     subsegments:
       - [0x319C4, c, engine/area/collision/area_project_position]
       - [0x31A44, c, engine/camera/camera_set_encounter]
-      - [0x31C98, c, engine/area/collision/area_is_within_reach]
-      - [0x31D18, c, engine/area/collision/area_reach_check]
-      - [0x31E08, c, engine/area/collision/area_can_step_between]
-      - [0x32024, c, engine/area/collision/area_can_walk_between]
+      - [0x31C98, c, engine/area/collision/area_reach]
       - [0x32254, c, engine/state/battle/game_battle_start_scripted]
       - [0x322C0, .data, data]
   - [0x38158]

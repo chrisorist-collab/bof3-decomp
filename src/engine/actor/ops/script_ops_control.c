@@ -1,5 +1,7 @@
 #include "engine/game/00/game_00.h"
 
+u32 D_80195D3C = 0;
+
 /* func_801A9944 */
 MATCH u8 Script_OpsRunControl(ScriptState* sub, ScriptStream target, u8 value) {
     u8*    target_bytes;

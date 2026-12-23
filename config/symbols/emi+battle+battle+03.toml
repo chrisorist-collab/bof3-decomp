@@ -644,6 +644,6 @@ g_BattleCalcAttackerPower = { addr = 0x801EC30C, type = "u16", alias = true, fie
 g_BattleMessageWriteIndex = { addr = 0x801EC328, type = "u8", size = 0x1, source = "Write cursor into the 16-row g_BattleMessages ring." }
 g_BattleEffects = { addr = 0x801EC330, type = "BattleEffect", size = 0x1680, source = "Battle effect work records (stride 0x78); Battle_AllocEffect claims a free one by setting bit 0 of header.flags." }
 g_BattleEnemyMessages = { addr = 0x801ED9B0, type = "PanelOwner", size = 0x20, source = "Queued enemy battle event messages awaiting display." }
-Battle_AdvanceUIModeOnPress = { addr = 0x801EEEE0, type = "func", alias = true, source = "Defined in batl_end/00; battle_drop_chances.c dispatches 0x801EEEE0 via the loaded magic overlay slot (magic222 BMagic_DispatchEffectMode)." }
+Battle_AdvanceUIModeOnPress = { addr = 0x801EEEE0, type = "func", alias = true, source = "Defined in batl_end/00; battle_damage_numbers.c dispatches 0x801EEEE0 via the loaded magic overlay slot (magic222 BMagic_DispatchEffectMode)." }
 Effect_StartPlaying = { addr = 0x801EF00C, type = "func", alias = true, source = "Raises BATTLE_STATE_EFFECT_PLAYING and clears the effect work record in magic150 (Eye Beam)." }
-Battle_NextLevelUpMember = { addr = 0x801EF054, type = "func", alias = true, source = "Defined in batl_end/00; battle_drop_chances.c dispatches 0x801EF054 via the loaded magic overlay slot (magic115 BMagic_DispatchEffectMode)." }
+Battle_NextLevelUpMember = { addr = 0x801EF054, type = "func", alias = true, source = "Defined in batl_end/00; battle_damage_numbers.c dispatches 0x801EF054 via the loaded magic overlay slot (magic115 BMagic_DispatchEffectMode)." }

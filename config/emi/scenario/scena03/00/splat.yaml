@@ -9,11 +9,8 @@ segments:
     subsegments:
       - [0x0, .rodata, overlay_header]
       - [0x4, .rodata, scene_frame]
-      - [0xF0, .rodata, scene_modes_fill]
       - [0xF4, .rodata, wyndia_lower]
-      - [0x120, .rodata, wyndia_lower_fill]
       - [0x124, .rodata, genmel]
-      - [0x1E0, .rodata, genmel_fill]
       - [0x1E4, .rodata, scenario_triggers]
       - [0x270, c, scene_entities]
       - [0xE14, c, scene_frame]

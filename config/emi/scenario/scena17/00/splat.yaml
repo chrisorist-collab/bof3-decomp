@@ -18,8 +18,4 @@ segments:
     align: 4
     subsegments:
       - [0x2B28, .data, overlay_data_2]
-      - [0x2B3C, .data, scene_ending_start_handlers]
-      - [0x2BD8, .data, overlay_data_3]
-      - [0x31BC, .data, scene_save_menu_handlers]
-      - [0x31D0, .data, overlay_data_4]
   - [0x31DC]

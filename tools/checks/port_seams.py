@@ -7,8 +7,8 @@ Checks:
    named helper or seam macro (in include/platform/ or the owning file),
    leaving retail function bodies as single readable statements.
 2. Require every non-retail function definition (in include/platform/,
-   include/hooks/, or under a !MATCHING / !TARGET_PSX / !PSX_ABI branch)
-   to carry an explicit provenance qualifier
+   include/hooks/, or under a !MATCHING / !TARGET_PSX / !PSX_ABI /
+   HOOK_PROVIDER_ENABLED branch) to carry an explicit provenance qualifier
    at the start of its signature: PORT_HELPER, FIX_HELPER, SEAM_HELPER, or
    MOD_HELPER.
 
@@ -53,8 +53,12 @@ _TOKEN_RE = re.compile(
 _NEG_RETAIL_COND_RE = re.compile(
     r"!\s*(?:MATCHING|TARGET_PSX|PSX_ABI)\b"
     r"|\b(?:MATCHING|TARGET_PSX|PSX_ABI)\s*==\s*0\b"
+    r"|\bHOOK_PROVIDER_ENABLED\b(?!\s*==\s*0)"
 )
-_POS_RETAIL_COND_RE = re.compile(r"^\s*(?:MATCHING|TARGET_PSX|PSX_ABI)\b")
+_POS_RETAIL_COND_RE = re.compile(
+    r"^\s*(?:MATCHING|TARGET_PSX|PSX_ABI)\b"
+    r"|!\s*HOOK_PROVIDER_ENABLED\b"
+)
 
 
 def _extract_calls(masked: str) -> list[tuple[int, str, str]]:
@@ -110,7 +114,9 @@ def _update_pp_stack(stack: list[tuple[str, bool]], directive: str) -> None:
     kw = parts[0]
     cond = parts[1] if len(parts) > 1 else ""
     if kw == "if":
-        if _NEG_RETAIL_COND_RE.search(cond):
+        if re.search(r"!\s*HOOK_PROVIDER_ENABLED\b", cond):
+            stack.append(("pos", False))
+        elif _NEG_RETAIL_COND_RE.search(cond):
             stack.append(("neg", True))
         elif _POS_RETAIL_COND_RE.search(cond):
             stack.append(("pos", False))
@@ -120,7 +126,9 @@ def _update_pp_stack(stack: list[tuple[str, bool]], directive: str) -> None:
         stack.append(("other", False))
     elif kw == "elif":
         if stack:
-            if _NEG_RETAIL_COND_RE.search(cond):
+            if re.search(r"!\s*HOOK_PROVIDER_ENABLED\b", cond):
+                stack[-1] = ("pos", False)
+            elif _NEG_RETAIL_COND_RE.search(cond):
                 stack[-1] = ("neg", True)
             elif _POS_RETAIL_COND_RE.search(cond):
                 stack[-1] = ("pos", False)
@@ -258,14 +266,16 @@ def _check_non_retail_tags(rel_path: str, text: str) -> list[str]:
 def check_text(rel_path: str, text: str) -> list[str]:
     """Return all seam hygiene violations for one file."""
     violations: list[str] = []
-    if rel_path.endswith(".c") and not rel_path.startswith(SEAM_MACRO_EXEMPT_PREFIXES):
+    if rel_path.endswith((".c", ".h")) and not rel_path.startswith(
+        SEAM_MACRO_EXEMPT_PREFIXES
+    ):
         masked = mask(text)
         for line, macro, body in _extract_calls(masked):
             if _is_multi_statement_block(body):
                 snippet = " ".join(body.split())[:80]
                 violations.append(
                     f"{rel_path}:{line}: inline multi-statement/braced {macro}({snippet}...) — "
-                    "extract into a named PORT_HELPER/FIX_HELPER helper or include/platform/ seam macro"
+                    "extract into a named SEAM_HELPER/FIX_HELPER helper or include/platform/ seam macro"
                 )
     violations.extend(_check_non_retail_tags(rel_path, text))
     return violations

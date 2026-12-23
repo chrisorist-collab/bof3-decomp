@@ -15,10 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x18, c, sudden_death]
-      - [0x80C, c, bmagic_sudden_death_burst]
-      - [0x117C, c, bmagic_sudden_death_orbit]
-      - [0x1800, .data, overlay_data]
-      - [0x180C, .data, bmagic_sudden_death_burst]
-      - [0x1840, .data, bmagic_sudden_death_orbit]
-      - [0x1858, .data, overlay_data_2]
+      - [0x1800, .data, sudden_death]
   - [0x2458]

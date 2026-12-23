@@ -17,6 +17,4 @@ segments:
       - [0x4, .rodata, super_combo]
       - [0x28, c, super_combo]
       - [0x1E78, .data, super_combo]
-      - [0x1ED8, .data, bmagic_super_combo_mode_handlers]
-      - [0x1F00, .data, overlay_data]
   - [0x2E38]

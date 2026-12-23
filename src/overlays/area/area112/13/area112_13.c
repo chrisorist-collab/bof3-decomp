@@ -240,7 +240,7 @@ MATCH static void Area_RelayChoiceDestination(void) {
     if (SYS_TestFlag(g_Scenario13Flags, 0x10) == 0) {
         g_UIMessageState.request = MSG_AREA112_WARP_LOCK_FAILED;
         /* FAKE: retail reaches g_SceneEventFlags as g_Scenario13Flags + 0x38. */
-        SYS_ClearFlag(PORT_EXPR(g_Scenario13Flags + 0x38, g_SaveData.scene_event_flags), 0x33);
+        SYS_ClearFlag(SEAM_EXPR(g_Scenario13Flags + 0x38, g_SaveData.scene_event_flags), 0x33);
     }
 }
 

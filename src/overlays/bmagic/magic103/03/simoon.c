@@ -1,4 +1,3 @@
-/* magic103: one source file; the bytes show no boundary inside this image. */
 #include "magic103_03.h"
 #include "overlays/bmagic/shared/dome.h"
 
@@ -275,3 +274,19 @@ PORT(const) Callback g_BMagicEffectModeHandlers[BMAGIC_EFFECT_MODE_COUNT] = {
 /* D_801F07A0 */
 static PORT(const) Callback s_BMagicSimoonDomeStepHandlers[BMAGIC_SIMOON_DOME_STEP_COUNT] = {
     BMagic_SimoonDomePlace, BMagic_SimoonDomeGrow, BMagic_SimoonDomeEnd};
+
+/* D_801F07AC */
+Vec3S32 g_BMagicSimoonGlowOffsets[BMAGIC_SIMOON_GLOW_OFFSET_COUNT] ALIGNED(4) = {
+    {0,     49152, 4194304},
+    {49152, 0,     4194304}
+};
+
+/* D_801F07C4 */
+PORT(const)
+Callback g_BMagicSimoonGlowStepHandlers[BMAGIC_SIMOON_GLOW_STEP_COUNT] = {BMagic_SimoonGlowPlace, BMagic_SimoonGlowGrow,
+                                                                          BMagic_SimoonGlowRise, BMagic_SimoonGlowEnd};
+
+/* D_801F07D4 */
+PORT(const)
+Callback g_BMagicSimoonShadowStepHandlers[BMAGIC_SIMOON_SHADOW_STEP_COUNT] = {
+    BMagic_SimoonShadowPlace, BMagic_SimoonShadowGrow, Effect_HoldShadowStep, Effect_CountDownTimerCapped};

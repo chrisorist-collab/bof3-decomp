@@ -42,7 +42,7 @@ MATCH void BMagic_ForetellRead(void) {
                 if (g_Game.members[i].chr.status & STATUS_KO) {
                     score -= 24;
                 } else {
-                    percent = g_Game.members[i].chr.hp * PERCENT_FULL / g_Game.members[i].chr.stats.max_hp;
+                    percent = Seam_SafeDiv(g_Game.members[i].chr.hp * PERCENT_FULL, g_Game.members[i].chr.stats.max_hp);
                     party_count++;
                     party_levels += g_Game.members[i].chr.level;
                     if (percent == 0) {
@@ -80,7 +80,8 @@ MATCH void BMagic_ForetellRead(void) {
         enemy_levels = 0;
         for (i = 0; i < 8; i++) {
             if (Battle_SlotIsBlocked((u8)(i + 3)) == 0) {
-                percent = g_BattleEnemyBattlers[i].hp * PERCENT_FULL / g_BattleEnemyBattlers[i].stats.max_hp;
+                percent =
+                    Seam_SafeDiv(g_BattleEnemyBattlers[i].hp * PERCENT_FULL, g_BattleEnemyBattlers[i].stats.max_hp);
                 enemy_count++;
                 enemy_levels += g_BattleEnemyBattlers[i].level;
                 if (percent == 0) {
@@ -114,7 +115,7 @@ MATCH void BMagic_ForetellRead(void) {
             }
         }
         score += (g_Battle.enemy_count - enemy_count) * 8;
-        level_gap = party_levels / party_count - enemy_levels / enemy_count;
+        level_gap = Seam_SafeDiv(party_levels, party_count) - Seam_SafeDiv(enemy_levels, enemy_count);
         adjust    = 130;
         if (level_gap < 21) {
             adjust = 120;

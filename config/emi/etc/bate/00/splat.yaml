@@ -37,11 +37,4 @@ segments:
     align: 4
     subsegments:
       - [0x7AE0, .data, menu_bate_step_handlers]
-      - [0x7B20, .data, overlay_data_1]
-      - [0x7B64, .data, menu_bate_step3_step_handlers]
-      - [0x7B70, .data, overlay_data_2]
-      - [0x7FB4, .data, menu_command_labels]
-      - [0x80C4, .data, overlay_data_3]
-      - [0x8224, .data, menu_inventory_titles]
-      - [0x8318, .data, overlay_data_4]
   - [0x8448]

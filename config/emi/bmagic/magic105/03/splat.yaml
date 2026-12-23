@@ -15,7 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x14, c, kyrie]
-      - [0x1448, .data, overlay_data]
-      - [0x1478, .data, kyrie]
-      - [0x14A0, .data, overlay_data_2]
+      - [0x1448, .data, kyrie]
   - [0x32A0]

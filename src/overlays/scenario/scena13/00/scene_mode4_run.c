@@ -281,3 +281,6 @@ MATCH static void Scene_PulseVoiceVolume(u16 phase) {
     volume = ABS(wave) << 1;
     SpuSetVoiceVolume(0x10, volume, volume);
 }
+
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F6D78[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};

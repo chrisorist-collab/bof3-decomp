@@ -1,0 +1,85 @@
+# bof3-decomp
+
+> Source-only, 1:1 byte-matching decompilation of *Breath of Fire III* (US, PlayStation, `SLUS-00422`). All 428 code images compile to exact retail bytes under `TARGET_PSX=1` and also build as portable 64-bit C under `TARGET_PSX=0`. Audience: contributors, porters, modders, and coding agents.
+
+Key notes before reading or editing:
+
+- Bring your own US disc (`SLUS-00422`) for `make check` and `make disc`; CI runs disc-free checks only.
+- `main` holds the 1:1 matching PS1 baseline and portability layer (`bof3-classic`). `enhanced` adds hook, widescreen, and QoL seams (`bof3-enhanced`). `config/hooks.toml`, `include/hooks/mods.h`, and `include/hooks/text.h` live on `enhanced`, not `main`.
+- Game C stays plain C89 without platform `#ifdef` blocks; platform and hook seams live under `include/platform/`, `include/hooks/`, and `include/match/`.
+- `bof3-decomp` never tags or publishes releases, and includes no game disc data, SDK objects, or prebuilt binaries.
+- Known limitations: `exe/slus_004_22@0x80162B08` delay-slot compiler residual; LZ77 decoder and `src/logo/__SN_ENTRY_POINT.c` link assembly under `USE_ASM`; `third_party/maspsx` requires the `aspsx-div-branch-delay-nop` fix; `src/engine/sdk/SpuGetKeyStatus.c` is a `direct-sdk` exception in `config/kept/portability.toml`; guarded retail defects sit behind `AVOID_UB`; `objdiff-cli` and Rizin are external tools.
+
+## Core documentation
+
+- [AGENTS.md](AGENTS.md): coding-agent rules, subsystem map, entry points, workflow, seam headers, gates, public repo relationships, and known limitations.
+- [README.md](README.md): project overview, requirements, quickstart, and license.
+- [CONTRIBUTING.md](CONTRIBUTING.md): contributor workflow, release cadence, and engineering rules.
+- [docs/README.md](docs/README.md): documentation index routing readers to the owning page.
+- [docs/build.md](docs/build.md): requirements, `make` targets, and `TARGET_PSX=1` vs `TARGET_PSX=0` build modes.
+- [docs/branches.md](docs/branches.md): `main` vs `enhanced` responsibilities and forward-merge workflow.
+- [docs/toolchain.md](docs/toolchain.md): CMake host configuration, GCC 2.7.2 PSX identity, `maspsx` fork, PsyQ 3.7, and known compiler residuals.
+- [docs/matching.md](docs/matching.md): diagnosing diffs, jump tables, GCC 2.7.2 tactics, and known blockers.
+- [docs/conventions.md](docs/conventions.md): evidence standards, types, value formatting, SDK naming, and comments.
+- [docs/naming.md](docs/naming.md): identifier register, folder tags, verbs, semantic distinctions, and disc labels.
+- [docs/layout.md](docs/layout.md): `.inc.c` shared bodies, translation units, order-sensitive macros, `g_Self`, and symbol links.
+- [docs/portability.md](docs/portability.md): portability seams, `PSX_ADDR`, runtime imports, `AVOID_UB`, and cross-CPU Clang probe.
+- [docs/seams.md](docs/seams.md): compile-time seam table mapping PS1 defaults to native consumer overrides.
+- [docs/subsystems.md](docs/subsystems.md): authoritative table of every `src/` subsystem owner, records, headers, shared helpers, and debt ledger.
+- [tools/README.md](tools/README.md): build/check commands and the `tools/gate.txt` verification table.
+- [inputs/README.md](inputs/README.md): local US disc dump requirements, sizes, and hashes.
+- [third_party/README.md](third_party/README.md): third-party submodules, sha256-verified downloads, and licenses.
+
+## Entry points and configuration
+
+- [src/engine/sys/boot/boot.c](src/engine/sys/boot/boot.c): `SYS_Main` main executable entry point (`exe/slus_004_22`, `0x80096800`) and permanent frame loop.
+- [src/engine/sys/boot/sys_frontend.c](src/engine/sys/boot/sys_frontend.c): `SYS_StartFrontend` and `SYS_EnterFrontend` (loads resident `emi/etc/game/00`).
+- [src/logo/__SN_ENTRY_POINT.c](src/logo/__SN_ENTRY_POINT.c): `exe/logo` entry point (clears BSS and tail-jumps to `Logo_Main`).
+- [src/logo/playback.c](src/logo/playback.c): `Logo_Main` logo playback entry point.
+- [Makefile](Makefile): thin wrapper targets over CMake, Ninja, and `tools/`.
+- [cmake/native.cmake](cmake/native.cmake): CMake API (`decomp_prepare`, `decomp_target_game`, `decomp_target_slots`) for native host builds.
+- [tools/gate.txt](tools/gate.txt): canonical list of pre-push verification checks.
+- [config/link.toml](config/link.toml): resident images (`exe/slus_004_22` and `emi/etc/game/00`) visible to linked overlays.
+- [config/naming_tags.toml](config/naming_tags.toml): allowed function prefixes per source folder.
+- [config/include_layers.toml](config/include_layers.toml): public header include layers and pure format headers.
+- [config/kept/portability.toml](config/kept/portability.toml): kept `avoid-ub` and `direct-sdk` portability entries.
+
+## Portability and hook headers
+
+- [include/types.h](include/types.h): compatibility facade over platform types and static assertions.
+- [include/common.h](include/common.h): common include set for game translation units.
+- [include/game.h](include/game.h): resident game system declarations for game sources.
+- [include/platform/config.h](include/platform/config.h): build axes (`TARGET_PSX`, `PSX_ABI`, `MATCHING`, `USE_ASM`, `AVOID_UB`, `DECOMP_FEATURE_WIDESCREEN`).
+- [include/platform/platform.h](include/platform/platform.h): platform types and SDK umbrella header.
+- [include/platform/types.h](include/platform/types.h): fixed-width primitive types selected per target.
+- [include/platform/mem.h](include/platform/mem.h): memory address mapping (`PSX_ADDR`) and scratchpad task cell seam.
+- [include/platform/sdk.h](include/platform/sdk.h): selects `platform/psx/sdk.h` or native replacement via `PLATFORM_SDK_HEADER`.
+- [include/platform/attributes.h](include/platform/attributes.h): alignment, aliasing, and `PORT_HELPER`/`FIX_HELPER`/`SEAM_HELPER`/`MOD_HELPER` qualifiers.
+- [include/platform/seams.h](include/platform/seams.h): `MATCHING=1` no-op vs `!MATCHING` inline safety helpers for retail defects.
+- [include/hooks/hooks.h](include/hooks/hooks.h): umbrella header including gameplay, runtime, overlay, and viewport hooks.
+- [include/hooks/gameplay.h](include/hooks/gameplay.h): optional host gameplay fix seams (for example `HOOK_FIX_BATTLE_ITEM_ROLLBACK`).
+- [include/hooks/overlay.h](include/hooks/overlay.h): overlay loading, archive, and address resolution hooks.
+- [include/hooks/runtime.h](include/hooks/runtime.h): frame loop, suspension, playback, and timing hooks.
+- [include/hooks/viewport.h](include/hooks/viewport.h): screen bounds, culling, and widescreen hooks.
+- [include/match/match.h](include/match/match.h): matching macros and `FAKE_DECL_*` pre-include switches.
+- [include/match/bss_aliases.h](include/match/bss_aliases.h): host interior BSS aliases verified against retail offsets.
+
+## Public sibling repositories
+
+- [bof3-classic](https://github.com/raulcorreia7/bof3-classic): native port consuming `main`.
+- [bof3-enhanced](https://github.com/raulcorreia7/bof3-enhanced): native port consuming `enhanced`.
+- [bof3-downloads](https://github.com/raulcorreia7/bof3-downloads): public player builds (bring your own US disc).
+- [bof3-tools](https://github.com/raulcorreia7/bof3-tools): companion public tooling repository.
+- [bof3-player](https://github.com/raulcorreia7/bof3-player): companion public player repository.
+- [bof3-modpacks](https://github.com/raulcorreia7/bof3-modpacks): mod pack sources (targeting Enhanced).
+- [bof3-mods](https://github.com/raulcorreia7/bof3-mods): public mod releases (targeting Enhanced).
+- [bof3-wiki](https://github.com/raulcorreia7/bof3-wiki): public game data and format reference wiki.
+- [bof3-status](https://github.com/raulcorreia7/bof3-status): public progress and status dashboard.
+
+## Optional
+
+- [docs/area-program.md](docs/area-program.md): area overlay tail `AreaLoad` record and section formats.
+- [docs/reproduce.md](docs/reproduce.md): external `bof3` commands for inspecting, exporting, and repacking disc data.
+- [docs/units.md](docs/units.md): retail object boundary evidence and translation-unit grouping rules.
+- [docs/ci.md](docs/ci.md): self-hosted CI runners, fork fallback, and workflow coverage.
+- [exports/port_manifest.json](exports/port_manifest.json): generated manifest of symbols, aliases, and layouts for ports.

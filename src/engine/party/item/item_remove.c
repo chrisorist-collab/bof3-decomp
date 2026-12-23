@@ -14,7 +14,7 @@ MATCH u8 Item_Remove(s32 category, u8 item_id, s32 count, s32 unused) {
         return false;
     ids  = g_ItemCategoryIds[category & BYTE_MASK];
     qtys = g_ItemCategoryCounts[category & BYTE_MASK];
-    Psx_VitalItemRemoveOrContinue((category & BYTE_MASK) == ITEM_CATEGORY_VITAL, qtys, item_id, Item_VitalRemove);
+    Seam_GuardVitalItemRemove((category & BYTE_MASK) == ITEM_CATEGORY_VITAL, qtys, item_id, Item_VitalRemove);
     index = 0;
     while ((index & BYTE_MASK) < INV_SLOTS_PER_CATEGORY) {
         if (*ids == item_id) {

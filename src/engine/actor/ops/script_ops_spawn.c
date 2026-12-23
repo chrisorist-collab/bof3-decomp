@@ -1,4 +1,7 @@
 #include "engine/game/00/game_00.h"
+#include "platform/seams.h"
+
+u32 D_80195E74 = 0;
 
 /* The retail caller loads the fifth argument with lh, so the declaration keeps s16 although the definition names it u16; the low halfword is identical. */
 /* func_801AB8B0 */
@@ -30,7 +33,8 @@ MATCH s32 Script_OpsRunSpawn(ScriptState* state, ScriptStream table, s32 value) 
             state->cursor += 2;
             break;
         case ACTOR_SCRIPT_SPAWN_WAIT_ALIVE:
-            if (ACTOR_IN_USE(g_SpawnedActors[SELF(Actor)->param.actor_slot])) {
+            if (Seam_ActorSlotValid(SELF(Actor)->param.actor_slot, ACTOR_SLOT_COUNT) &&
+                ACTOR_IN_USE(g_SpawnedActors[SELF(Actor)->param.actor_slot])) {
                 state->cursor -= 1;
             }
             break;

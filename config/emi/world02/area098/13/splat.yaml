@@ -15,11 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, area098_13]
-      - [0x1AEC, c, gfx_draw_color_fan]
-      - [0x1CE8, c, area_deis_motes]
-      - [0x27BC, c, area_draw_spawn_slot]
-      - [0x2980, c, area_spin_triangle]
-      - [0x3358, .data, overlay_data_1]
-      - [0x3368, .data, area098_13]
-      - [0x33BC, .data, overlay_data_2]
+      - [0x3358, .data, area098_13]
   - [0x3924]

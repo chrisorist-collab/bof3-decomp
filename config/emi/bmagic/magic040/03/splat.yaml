@@ -17,7 +17,6 @@ segments:
       - [0x10, .rodata, enlighten]
       - [0x20, c, enlighten]
       - [0x106C, .data, enlighten]
-      - [0x1074, .data, overlay_data]
   - name: tail
     type: code
     start: 0x113C

@@ -254,6 +254,9 @@ MATCH void Scene_ModeRun(void) {
 MATCH void Scene_ModeIdle(void) {
 }
 
+/* The 4-byte zero the retail row places after the jump tables. */
+const u8 D_801F6C60[SCENE_RODATA_FILL_BYTES] = {0x00, 0x00, 0x00, 0x00};
+
 /* D_801FAEC0 */
 PORT(const)
 Callback g_SceneEntityTypeHandlers[SCENA11_ENTITY_TYPE_HANDLERS_COUNT] = {Scene_BoatSwayInit, Scene_BoatSwayRight,

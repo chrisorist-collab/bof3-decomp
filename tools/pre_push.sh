@@ -12,6 +12,8 @@ case "${1:-}" in
 -h | --help) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
 esac
 cd "$(dirname "$0")/.." || exit 2
+[ -d "$PWD/.venv/bin" ] && PATH="$PWD/.venv/bin:$PATH"
+export PATH
 # Most checks compare commits, so an uncommitted change would pass them unchecked.
 dirty=$(git status --porcelain --ignore-submodules) || exit 2
 if [ -n "$dirty" ]; then
@@ -34,7 +36,7 @@ fi
 # branch started do not read as work the branch removed.
 base=$(git merge-base "$ref" HEAD 2>/dev/null) || base=$ref
 
-jobs=${HEAVY_JOBS:-$(nproc 2>/dev/null || echo 4)}
+jobs=${HEAVY_JOBS:-$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)}
 [ "$jobs" -ge 1 ] 2>/dev/null || jobs=1
 export HEAVY_JOBS="$jobs"
 
@@ -63,7 +65,7 @@ while IFS='|' read -r name needs run _ cmd; do
 		chain="$chain$name|$cmd
 "
 	else
-		printf '%s|%s\n' "$name" "$cmd" >>"$par_file"
+		printf '%s|%s\0' "$name" "$cmd" >>"$par_file"
 	fi
 done <tools/gate.txt
 
@@ -75,7 +77,7 @@ printf '%s' "$chain" | while IFS='|' read -r name cmd; do
 done
 
 if [ -s "$par_file" ]; then
-	xargs -P "$jobs" -d '\n' -I{} sh -c '
+	xargs -0 -P "$jobs" -I{} sh -c '
 		name=${1%%|*}
 		cmd=${1#*|}
 		sh -c "$cmd" </dev/null >"$logs/$name.log" 2>&1

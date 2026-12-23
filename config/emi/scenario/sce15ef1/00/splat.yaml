@@ -9,8 +9,5 @@ segments:
     subsegments:
       - [0x0, .rodata, overlay_header]
       - [0x4, c, orb_effect]
-      - [0x87C, c, shards_and_ring]
-      - [0x2D18, .data, overlay_data_1]
-      - [0x2D54, .data, scenario15_dissolve_modes]
-      - [0x2F28, .data, overlay_data_2]
+      - [0x2D18, .data, orb_effect]
   - [0x34B8]

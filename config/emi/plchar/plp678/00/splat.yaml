@@ -14,15 +14,6 @@ segments:
     align: 4
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x4, c, plchar_turn_script]
-      - [0x114, c, plchar_run_personal_action]
-      - [0x604, c, plchar_linked_actor]
-      - [0xDA4, c, plchar_probe_facing_blocked]
-      - [0xF48, c, plchar_probe_facing_clearance]
-      - [0x11E4, c, plchar_walk_step]
-      - [0x1670, c, plchar_advance_script]
-      - [0x18F8, c, plchar_probe_cell_spawn]
-      - [0x1AF0, c, plchar_spawn_actor]
-      - [0x1E18, c, plchar_spawned_actor_turn]
-      - [0x2164, .data, plchar_spawned_actor_turn]
+      - [0x4, c, plp678_00]
+      - [0x2164, .data, plp678_00]
   - [0x21DC]

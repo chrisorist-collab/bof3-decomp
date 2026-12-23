@@ -1,4 +1,3 @@
-/* magic169: the overlay's own code, ahead of the first recurring or proven edge. */
 #include "magic169_03.h"
 
 static void BMagic_BenedictionDrawHalo(void);
@@ -268,3 +267,9 @@ MATCH void BMagic_BenedictionMoteLaunch(void) {
 #include "overlays/bmagic/shared/BMagic_RingSpread.inc.c"
 
 /* func_801EFCF4 */
+
+/* func_801F0368 */
+#include "overlays/bmagic/shared/BMagic_AllocEffect.inc.c"
+
+/* func_801F03CC */
+#include "overlays/bmagic/shared/Actor_Clear.inc.c"

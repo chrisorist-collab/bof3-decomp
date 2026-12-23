@@ -15,8 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x4, c, fireblast]
-      - [0x980, c, bmagic_fire_shadow]
-      - [0x1B58, c, bmagic_alloc_effect]
-      - [0x1BBC, .data, overlay_data]
-      - [0x1BC0, .data, bmagic_fire_shadow]
+      - [0x1BBC, .data, fireblast]
   - [0x3278]

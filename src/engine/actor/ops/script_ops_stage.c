@@ -1,5 +1,7 @@
 #include "engine/game/00/game_00.h"
 
+u32 D_80195E3C = 0;
+
 /* func_801AB458 */
 /* Runs one scene stage opcode. */
 /* func_801AB458 */

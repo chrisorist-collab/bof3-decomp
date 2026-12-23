@@ -300,7 +300,7 @@ MATCH void Area_SceneDrawSprite(u8* record, s32 origin_x, s32 origin_y) {
 }
 
 /* The signed height of corner 0 to 3 of a map cell word: one byte each, corner 0 lowest. */
-#define MAP_CELL_CORNER_HEIGHT(word, corner) (((word) << (3 - (corner)) * BYTE_WIDTH) >> 3 * BYTE_WIDTH)
+#define MAP_CELL_CORNER_HEIGHT(word, corner) (Seam_ShlI32((word), (3 - (corner)) * BYTE_WIDTH) >> 3 * BYTE_WIDTH)
 
 /* Draws the wall quads between a map cell and its left or upper neighbour; the record's byte 3 picks one side or both. */
 /* func_80157CE4 */

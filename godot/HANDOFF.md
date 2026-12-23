@@ -1,10 +1,10 @@
 # BOF3 Decomp – Godot development handoff
 
-**Status:** Phase 1 in progress — build/seam audit complete and upstream Windows reference verified; exact fork build and launch pending.
+**Status:** Phase 1 reference revision selected — synchronize to the upstream Windows-verified pin; Phase 2 scaffolding is next. Fresh fork compilation and disc launch remain unverified.
 
 **Repository:** [chrisorist-collab/bof3-decomp](https://github.com/chrisorist-collab/bof3-decomp)
 
-**Integration branch:** `godot` (fork-specific work, based on `main` at `69d40d77393504da17c8bf8ca8eae3d0d58139df`).
+**Integration branch:** `godot` (fork-specific work, synchronized to upstream `17fcfbf326ec7280e56a2849461b7be12da2fb87`; original fork `main` remains at `69d40d77393504da17c8bf8ca8eae3d0d58139df`).
 
 This handoff records the owner's approved integration brief. No implementation, compilation, or runtime validation has been performed as part of publishing it.
 
@@ -168,3 +168,12 @@ A second check found no Actions runs or commit statuses for the Classic revision
 The known-working upstream pin is particularly relevant: [decomp commit `17fcfbf326ec7280e56a2849461b7be12da2fb87`](https://github.com/raulcorreia7/bof3-decomp/commit/17fcfbf326ec7280e56a2849461b7be12da2fb87) is titled "fix(native): normalize source paths with posixpath on Windows (#4057)". The Classic dependency update [`353e479d6156a3fa361774da87c961691b3bda86`](https://github.com/raulcorreia7/bof3-classic/commit/353e479d6156a3fa361774da87c961691b3bda86) specifically cites Windows paths and MSVC tests. The fork's older pin predates that fix; we cannot infer its build success from the confirmed newer CI result.
 
 Recommendation: use the already-validated upstream Windows pair as the reference rather than spend time diagnosing an older build, subject to the owner's approval to change the baseline. Alternatively, retain the fork pin and supply a Windows build/launch receipt for that exact pin. No revision change has been made. Phase 2 remains pending the owner's sequential baseline requirement.
+
+
+### Phase 1 baseline synchronization — owner approved
+
+The owner approved synchronizing the integration branch to the known Windows-tested upstream pin `17fcfbf326ec7280e56a2849461b7be12da2fb87`. This integrates the upstream Windows path fix rather than developing a duplicate fix. The prior baseline `69d40d77393504da17c8bf8ca8eae3d0d58139df` remains in history. All non-`godot/` files in the synchronization tree are intended to match the pinned upstream tree exactly; no independent game-source changes are part of this synchronization.
+
+The selected Windows reference is the existing Classic build at `95718672cd36eeeb10e1e570a7255a75f9558ba4`, with MSVC 19.52.37032.0 and the exact new decomp pin. Its [recorded Windows job](https://github.com/raulcorreia7/bof3-classic/actions/runs/51181789680/job/158077915589) built the executable and DLL and passed 5/5 media-free tests. This is verification of the pinned upstream reference, not a fresh build or a disc launch in this environment. Full retail matching, native smoke and Windows/Godot validation were not rerun locally.
+
+Next: proceed to Phase 2 with a minimal, independently testable Godot host scaffold; leave existing runtime interfaces and platform services unchanged.

@@ -7,7 +7,6 @@ segments:
     align: 4
     subsegments:
       - [0x0, .data, overlay_header]
-      - [0x4, .data, overlay_header_data]
   - name: main
     type: code
     start: 0x1C
@@ -15,11 +14,7 @@ segments:
     align: 4
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
-      - [0x1C, .rodata, identify_resistances]
+      - [0x1C, .rodata, identify]
       - [0x34, c, identify]
-      - [0x10E8, c, identify_resistances]
-      - [0x1344, c, bmagic_dispatch_effect_mode]
-      - [0x1F64, .data, bmagic_dispatch_effect_mode_data]
-      - [0x1FB0, .data, bmagic_dispatch_effect_mode]
-      - [0x1FDC, .data, overlay_data]
+      - [0x1F64, .data, identify]
   - [0x1FE8]

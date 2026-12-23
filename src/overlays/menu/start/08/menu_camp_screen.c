@@ -1,5 +1,6 @@
 /* The camp title screen: the random icons, the card scan, the backdrop and the save slot clear. */
 #include "hooks/viewport.h"
+#include "platform/seams.h"
 #include "start_08.h"
 
 /* func_801E715C */
@@ -16,7 +17,7 @@ MATCH static u8 Menu_RollSum(s32 range_low, s32 range_high, s32 draw_count) {
         range = ((range_high & BYTE_MASK) - (range_low & BYTE_MASK)) + 1;
         do {
             i++;
-            sum += range_low + RANDOM_MOD(range);
+            sum += range_low + SEAM_EXPR(RANDOM_MOD(range), Seam_SafeMod(rand(), range));
         } while ((i & BYTE_MASK) < count);
     }
     return sum;

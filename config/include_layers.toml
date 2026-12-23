@@ -26,7 +26,6 @@ headers = [
   "include/sys/cd_format.h",
   "include/sys/emi.h",
   "include/sys/lz77.h",
-  "include/sys/str.h",
   "include/audio/bgm.h",
   "include/audio/se.h",
   "include/audio/sep.h",

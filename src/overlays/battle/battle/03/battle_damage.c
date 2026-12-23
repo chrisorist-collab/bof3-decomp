@@ -344,7 +344,8 @@ MATCH static u32 Battle_CalcPartyDefense(void) {
         } while ((i & BYTE_MASK) < g_Battle.party_count);
     }
     half = total;
-    sum  = half / g_Battle.party_count;
+    PORT(if (g_Battle.party_count == 0u) return g_BattleCalcStats[0].defense >> 1u;)
+    sum = half / g_Battle.party_count;
     return (sum + g_BattleCalcStats[0].defense) >> 1u;
 }
 

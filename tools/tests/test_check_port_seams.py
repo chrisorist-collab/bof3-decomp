@@ -10,7 +10,7 @@ MATCH void f(void) {
     PORT(if (x == 0) return;)
     PORT(if (divisor != 0))
     val /= divisor;
-    Psx_EmiLoadSEOrContinue(dest, &step, &left, ring, CdGetSector);
+    Seam_GuardEmiLoadSE(dest, &step, &left, ring, CdGetSector);
 }
 """
     assert check_text("src/engine/emi/loader/emi.c", src) == []

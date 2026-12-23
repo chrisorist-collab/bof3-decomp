@@ -16,6 +16,4 @@ segments:
     subsegments:
       - [0x4, c, aura_breath]
       - [0xB70, .data, aura_breath]
-      - [0xB74, .data, aura_breath]
-      - [0xB80, .data, overlay_data]
   - [0xB98]

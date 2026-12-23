@@ -1,6 +1,6 @@
 #include "engine/game/00/game_00.h"
 
-#define PACK24(c, o) (((s32)(s8)(c)[o] << 0x10) | ((c)[(o) + 1] << 8))
+#define PACK24(c, o) (Seam_ShlI32((s32)(s8)(c)[o], 0x10) | ((c)[(o) + 1] << 8))
 
 /* Halfword view of ScriptState's flags and wait_timer pair (retail loads them with lhu). */
 typedef union ScriptStateHead {
@@ -39,25 +39,21 @@ MATCH u8 Script_OpsRunAppearance(ScriptState* sub, ScriptStream stream, u8 value
             break;
         case ACTOR_SCRIPT_APPEARANCE_ADD_PALETTE_FADE:
             if (Actor_GetOwner() != 1) {
-                g_PaletteFades[g_CurrentActor->fade_slot].offset.r += (code + sub->cursor)[1];
-                g_PaletteFades[g_CurrentActor->fade_slot].offset.g += (code + sub->cursor)[2];
-                g_PaletteFades[g_CurrentActor->fade_slot].offset.b += (code + sub->cursor)[3];
+                Seam_AddPaletteFadeOffset(g_PaletteFades, g_CurrentActor->fade_slot, PALETTE_FADE_COUNT,
+                                          (code + sub->cursor)[1], (code + sub->cursor)[2], (code + sub->cursor)[3]);
             } else {
-                g_PaletteFades[g_Game.current->palette_fade].offset.r += (code + sub->cursor)[1];
-                g_PaletteFades[g_Game.current->palette_fade].offset.g += (code + sub->cursor)[2];
-                g_PaletteFades[g_Game.current->palette_fade].offset.b += (code + sub->cursor)[3];
+                Seam_AddPaletteFadeOffset(g_PaletteFades, g_Game.current->palette_fade, PALETTE_FADE_COUNT,
+                                          (code + sub->cursor)[1], (code + sub->cursor)[2], (code + sub->cursor)[3]);
             }
             sub->cursor += 3;
             break;
         case ACTOR_SCRIPT_APPEARANCE_SUB_PALETTE_FADE:
             if (Actor_GetOwner() != 1) {
-                g_PaletteFades[g_CurrentActor->fade_slot].offset.r -= (code + sub->cursor)[1];
-                g_PaletteFades[g_CurrentActor->fade_slot].offset.g -= (code + sub->cursor)[2];
-                g_PaletteFades[g_CurrentActor->fade_slot].offset.b -= (code + sub->cursor)[3];
+                Seam_SubPaletteFadeOffset(g_PaletteFades, g_CurrentActor->fade_slot, PALETTE_FADE_COUNT,
+                                          (code + sub->cursor)[1], (code + sub->cursor)[2], (code + sub->cursor)[3]);
             } else {
-                g_PaletteFades[g_Game.current->palette_fade].offset.r -= (code + sub->cursor)[1];
-                g_PaletteFades[g_Game.current->palette_fade].offset.g -= (code + sub->cursor)[2];
-                g_PaletteFades[g_Game.current->palette_fade].offset.b -= (code + sub->cursor)[3];
+                Seam_SubPaletteFadeOffset(g_PaletteFades, g_Game.current->palette_fade, PALETTE_FADE_COUNT,
+                                          (code + sub->cursor)[1], (code + sub->cursor)[2], (code + sub->cursor)[3]);
             }
             sub->cursor += 3;
             break;

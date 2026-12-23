@@ -15,7 +15,5 @@ segments:
     section_order: [.rodata, .text, .data, .bss]
     subsegments:
       - [0x10, c, meteor_strike]
-      - [0xC14, c, bmagic_meteor]
-      - [0x2040, .data, bmagic_meteor]
-      - [0x2090, .data, overlay_data]
+      - [0x2040, .data, meteor_strike]
   - [0x3710]
