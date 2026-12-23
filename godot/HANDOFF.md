@@ -1,6 +1,6 @@
 # BOF3 Decomp – Godot development handoff
 
-**Status:** Ready to begin, awaiting the project owner's explicit instruction to start development.
+**Status:** Phase 1 in progress — build/seam audit complete and upstream Windows reference verified; exact fork build and launch pending.
 
 **Repository:** [chrisorist-collab/bof3-decomp](https://github.com/chrisorist-collab/bof3-decomp)
 
@@ -116,4 +116,47 @@ Record a concise milestone handoff in GitHub with the exact commit, verification
 
 When the owner explicitly prompts development to begin, start from the latest `godot` branch, read this handoff and repository instructions, and begin the first outstanding milestone. Do not restart the previous BOF3 investigation or introduce the previous project's workflow complexity.
 
-Until that instruction arrives, leave development paused.
+The owner authorized Phase 1 on 2026-12-22. Resume from the outstanding Phase 1 verification below; do not restart the audit.
+
+## Phase 1 audit — 2026-12-22
+
+**Result:** Source/build audit complete. An upstream Windows x64 reference build is confirmed by existing CI logs. A fresh standalone build using this fork's exact source revision and a launch with the owner's disc have not been executed; Phase 1 therefore remains open for that final check.
+
+### Exact build boundary
+
+- Fork source baseline: `69d40d77393504da17c8bf8ca8eae3d0d58139df`; integration branch before this audit: `cc6f8110a6dbdd252e95abe8db1a44052b50983f`.
+- [Root CMake](../CMakeLists.txt) requires CMake 3.24+, uses `BOF3_DECOMP_BUILD_PSX` to select PS1 configuration, and enables C when a host compiler is present. `BOF3_DECOMP_GENERATOR_PYTHON` selects the generator interpreter. The existing root [presets](../CMakePresets.json) provide a default Ninja configuration, not a dedicated Windows desktop application preset.
+- [Native CMake](../cmake/native.cmake) provides `native_game` and `native_slots` object targets. It sets `TARGET_PSX=0` and C90 semantics internally; do not assume that setting a top-level `-DTARGET_PSX=0` cache variable is enough. The portability headers select the nonmatching semantics. Modern compiler-specific flags are already handled. `native` (output `bof3-native`) and `native-smoke` use generated `native_stub` platform implementations. A smoke pass is a compile/link test, not a desktop gameplay baseline.
+- The documented platform interfaces cover SDK/types, address mapping, runtime timing/frame/movie callbacks, and overlays. Graphics, audio, input, disc I/O, and persistence require the real host provider, not the generated stubs. Classic is the provider identified in [seams.md](../docs/seams.md).
+- Classic already has a desktop executable plus a separately loaded shared module. [The current Classic link configuration](https://github.com/raulcorreia7/bof3-classic/blob/0452b9fa93ee6400abf98b2df7d081ae8b0a90dc/src/game/CMakeLists.txt) links its Windows module against the Classic executable; the DLL is not a self-contained general-purpose runtime or a GDExtension. Its host services and loader contract must be retained when using an authorized existing runtime. Do not link smoke stubs or reimplement those services.
+
+### Windows baseline evidence
+
+| Item | Result |
+| --- | --- |
+| Existing Classic revision that pins this fork's base | [`ab4d8e8277d84d6eec3fc08d1e7a956ca4293a95`](https://github.com/raulcorreia7/bof3-classic/tree/ab4d8e8277d84d6eec3fc08d1e7a956ca4293a95), verified submodule SHA `69d40d77393504da17c8bf8ca8eae3d0d58139df`; build not verified |
+| Confirmed upstream Windows run | [Classic desktop #51181789680](https://github.com/raulcorreia7/bof3-classic/actions/runs/51181789680), Classic commit `95718672cd36eeeb10e1e570a7255a75f9558ba4` |
+| Decomp pin in the confirmed run | `17fcfbf326ec7280e56a2849461b7be12da2fb87` (28 commits ahead of the fork's base, confirmed by upstream compare) |
+| Windows compiler | MSVC 19.52.37032.0 (C and C++); Python 3.12.10 |
+| Job | [Native Windows MSVC fallback #158077915589](https://github.com/raulcorreia7/bof3-classic/actions/runs/51181789680/job/158077915589) |
+| Build result | Successfully linked `bin/bof3-classic.exe` and `bin/game.dll`; 5/5 media-free CTest tests passed, including module load and runtime tests |
+| Fork-specific build | Not executed. No existing fork Actions runs found; current available execution environment is Linux x86-64, with no repository checkout, CMake, Ninja, or Windows toolchain on PATH. |
+| Disc launch and full gameplay | Not tested. Classic's documentation also notes that a full playthrough has not been verified. |
+
+The upstream MSVC job executed:
+
+```powershell
+cmake --preset windows-x64-msvc -DPython3_EXECUTABLE="$PWD/build/py/Scripts/python.exe"
+cmake --build --preset windows-x64-msvc --target all all_verify_interface_header_sets
+ctest --preset windows-x64-msvc --output-on-failure --no-tests=error --timeout 120
+```
+
+These are Classic commands, not commands to run at the decomp root. The independent upstream Windows success is evidence of the existing portable implementation; it is not evidence of a fresh build against the fork SHA.
+
+### Shortest next path
+
+1. Obtain or confirm the existing authorized standalone Windows runtime and its exact version/build receipt against the fork revision. The known-good newer upstream result is available as a comparison; do not silently change the fork baseline.
+2. Keep the existing runtime and host platform services together. For Phase 2, isolate the optional Godot host project under `godot/` and prove ordinary GDExtension loading independently of the runtime, without altering the PS1 or standalone build. Any future connection to the runtime must use a supported, authorized library interface and respect its host dependencies.
+3. Use the existing native build helpers rather than replacing their generators, flags, or platform services. Keep the bridge limited to generic hosting and lifecycle/presentation interfaces; do not perform new game reconstruction.
+
+**Changes:** Handoff documentation only. No source, CMake, presets, disc data, or runtime binaries modified. Retail matching, native smoke, and Godot loading were not run in this session.
