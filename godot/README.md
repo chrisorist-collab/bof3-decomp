@@ -1,8 +1,8 @@
-# Godot host — Phase 2
+# BOF3 Godot host
 
-A small Godot 4.8 C++ extension that verifies native library loading and class registration. The scene displays the native bridge's status. It does not load the game runtime, game media or platform stubs.
+The Windows x64 build runs the native game inside Godot 4.8. The GDExtension starts one Classic session on a dedicated thread. Classic still presents in a separate SDL window and manages timing, audio, input, disc access and saves. Godot owns the session lifetime. The extension can also load without the runtime on Windows and Linux for a media-free smoke check.
 
-## Build
+## Build the extension
 
 Requirements: Godot 4.8 stable, CMake 3.24+, Ninja, Python 3 and an x86-64 C++17 compiler. On Windows use an x64 Visual Studio Developer PowerShell (MSVC). On Linux use GCC or Clang. The first configure requires internet access to retrieve the verified godot-cpp source archive (10.0.1-stable, commit `7d69bf214ce5f4bd2a75ce9047f606bdd536e679`); subsequent builds reuse the local dependency. CMake FetchContent verifies the SHA-256 of the archive. The small binding profile accelerates the scaffold build; expand it only when later host features need more Godot classes.
 
@@ -45,6 +45,54 @@ The main scene's status should be "Native host bridge loaded. Runtime not attach
 
 A release extension can be configured separately with `-DGODOTCPP_TARGET=template_release -DCMAKE_BUILD_TYPE=Release`, using a distinct CMake build directory. It generates `bof3_host.release.dll` or `bof3_host.release.so` as declared in the manifest. Windows export is reserved for Phase 6.
 
-## Integration boundary
+## Build the Windows runtime
 
-`bridge/register_types.cpp` registers the native node through godot-cpp. `bridge/runtime_node.cpp` provides only a version/status probe. `project/main.gd` handles display and the smoke assertion, not game logic. An authorized separately supplied native runtime with a supported host interface is required in Phase 3; the existing Classic-specific module is not linked to the scaffold.
+Use a separate Classic checkout at the tested revision. These commands run in an x64 Visual Studio Developer PowerShell from the fork root. The Classic preset requires CMake 3.28 or newer, Ninja, MSVC with C++23 support and Python 3.12+ with PyYAML. Use an empty sibling path for the clone. Keep this fork and Classic separate.
+
+```powershell
+$fork = (Get-Location).Path
+git clone --no-checkout https://github.com/raulcorreia7/bof3-classic.git ../classic
+Push-Location ../classic
+git checkout --detach 95718672cd36eeeb10e1e570a7255a75f9558ba4
+git submodule update --init --depth 1
+python -m venv build/py
+& ./build/py/Scripts/python.exe -m pip install PyYAML==6.0.3
+cmake --preset windows-x64-msvc -B build/godot `
+  "-DPython3_EXECUTABLE=$PWD/build/py/Scripts/python.exe" `
+  "-DFETCHCONTENT_SOURCE_DIR_DECOMP=$fork" `
+  "-DCMAKE_PROJECT_bof3-classic_INCLUDE=$fork/godot/runtime/classic.cmake"
+cmake --build build/godot --target bof3_game_hosted --parallel 8
+Pop-Location
+```
+
+The optional [CMake include](runtime/classic.cmake) adds two targets after Classic defines its libraries. It reuses the fork's native objects and Classic's module entry point. The hosted module imports its platform symbols from the provider DLL. Stock `game.dll` imports those symbols from the standalone executable and cannot be substituted. No Classic checkout edits are required.
+
+The three debug host files in `godot/project/bin/` are `bof3_host.debug.dll`, `bof3_runtime.dll` and `bof3_game_hosted.dll`. Keep these local. Rebuild both runtime DLLs together when changing the Classic revision or native code.
+
+## Run and test on Windows
+
+Run the editor scan above once. Supply the absolute path to your own US CUE, raw MODE2/2352 track or complete extracted disc directory after `--`. Without arguments the host stays idle. Close either window to end the session.
+
+```powershell
+$disc = (Resolve-Path 'D:/path/to/your/disc.cue').Path
+godot --path godot/project -- "$disc"
+```
+
+The short test below loads the real module and expects Classic to reject invalid media. The full test also needs a disc and a Windows desktop. It opens Classic windows even when Godot runs headless. Run these commands in a fresh shell to keep the test overrides separate from normal play.
+
+```powershell
+$env:BOF3_SAVE_DIR = (New-Item -Type Directory -Force build/test-saves).FullName
+$env:SDL_AUDIO_DRIVER = 'dummy'
+$env:BOF3_RENDERER = 'software'
+$env:BOF3_RETAIL_TITLE_TIMING = '1'
+godot --headless --path godot/project --script res://test_lifecycle.gd
+godot --headless --path godot/project --max-fps 30 --script res://test_lifecycle.gd -- "$disc"
+```
+
+Require exit code zero and `PHASE3_INVALID_MEDIA_OK` for the short check. The full check must also print `PHASE3_LIFECYCLE_OK`. It covers single ownership, cancellation during startup, native VBlank progress while Godot processes frames, repeated stop, restart and removal of a live node. Dummy audio does not test audible output.
+
+## Lifecycle
+
+[BOF3RuntimeNode](bridge/runtime_node.cpp) exposes bridge API 2. Call `start_runtime(disc)` on a node in the tree. A true result means startup was accepted. Poll `runtime_state()` for `starting`, `running`, `stopping`, `exited` or `failed`. Running requires a native VBlank. Inspect `runtime_vsync()`, `bridge_status()` and `runtime_exit_code()` for progress and diagnostics. Call `request_stop()` to stop cooperatively.
+
+The worker calls the [versioned C interface](runtime/lifecycle.h) to initialize Classic, run one Classic pacer iteration per tick and shut down, including on partial initialization failure. It never calls Godot. The Godot frame callback observes progress. Node removal waits for the current native operation and joins the worker before unloading the provider. Classic's platform state is process-wide, so concurrent sessions are rejected.

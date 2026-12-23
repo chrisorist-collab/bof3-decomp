@@ -1,25 +1,54 @@
 extends Control
 
-# UI and a media-free smoke assertion only. No runtime/game logic.
+@onready var bridge: Node = get_node_or_null("Runtime")
+var launched := false
+
+
 func _ready() -> void:
-	var bridge: Node = get_node_or_null("Runtime")
-	var smoke_test: bool = OS.get_cmdline_user_args().has("--smoke-test")
+	var args := OS.get_cmdline_user_args()
 	var ready: bool = (
-		ClassDB.class_exists("BOF3RuntimeNode")
-		and is_instance_valid(bridge)
+		is_instance_valid(bridge)
 		and bridge.is_class("BOF3RuntimeNode")
 		and bridge.has_method("bridge_api_version")
-		and bridge.has_method("bridge_status")
+		and bridge.call("bridge_api_version") == 2
 	)
-	if ready:
-		ready = bridge.call("bridge_api_version") == 1
-	$Center/Status.text = (
-		bridge.call("bridge_status") if ready else "Native host extension unavailable."
-	)
-	if smoke_test:
-		if ready:
-			print("PHASE2_GDEXTENSION_OK")
+	if not ready:
+		$Center/Status.text = "Native host extension unavailable."
+		if not args.is_empty():
+			get_tree().quit(1)
+		return
+	$Center/Status.text = bridge.call("bridge_status")
+	if args.has("--smoke-test"):
+		print("PHASE2_GDEXTENSION_OK")
+		get_tree().quit(0)
+		return
+	if args.is_empty():
+		return
+	if args.size() != 1:
+		push_error("Expected an absolute disc path after --")
+		get_tree().quit(2)
+		return
+	launched = bridge.call("start_runtime", args[0])
+	$Center/Status.text = bridge.call("bridge_status")
+	if not launched:
+		push_error($Center/Status.text)
+		get_tree().quit(1)
+		return
+	get_tree().auto_accept_quit = false
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and launched:
+		bridge.call("request_stop")
+
+
+func _process(_delta: float) -> void:
+	if not launched:
+		return
+	$Center/Status.text = bridge.call("bridge_status")
+	match bridge.call("runtime_state"):
+		"exited":
 			get_tree().quit(0)
-		else:
-			push_error("PHASE2_GDEXTENSION_FAILED")
+		"failed":
+			push_error($Center/Status.text)
 			get_tree().quit(1)
