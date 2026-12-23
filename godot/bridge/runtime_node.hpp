@@ -3,20 +3,45 @@
 #include <godot_cpp/classes/node.hpp>
 #include <godot_cpp/variant/string.hpp>
 
+#include <atomic>
 #include <cstdint>
+#include <thread>
 
 namespace godot {
 
-// Phase 2 proves only native extension registration and method dispatch.
 class BOF3RuntimeNode : public Node {
   GDCLASS(BOF3RuntimeNode, Node)
+
+  enum class State { Idle, Starting, Running, Stopping, Exited, Failed };
+  State state = State::Idle;
+  int64_t exit_code = -1;
+  String failure;
+  std::atomic<uint64_t> vsync{0};
+#ifdef _WIN32
+  void *provider = nullptr;
+  std::thread worker;
+  std::atomic<bool> stop{false};
+  std::atomic<bool> done{false};
+  int result = 0;
+  char detail[1024]{};
+  void finish();
+#endif
+  bool fail(const String &message);
 
 protected:
   static void _bind_methods();
 
 public:
+  ~BOF3RuntimeNode() override;
   int64_t bridge_api_version() const;
   String bridge_status() const;
+  String runtime_state() const;
+  int64_t runtime_exit_code() const { return exit_code; }
+  int64_t runtime_vsync() const { return static_cast<int64_t>(vsync.load()); }
+  bool start_runtime(const String &disc);
+  void request_stop();
+  void _process(double delta) override;
+  void _exit_tree() override;
 };
 
 } // namespace godot

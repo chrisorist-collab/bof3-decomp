@@ -1,12 +1,12 @@
 # BOF3 Decomp – Godot development handoff
 
-**Status:** Phase 2 complete — C++ GDExtension builds and loads on Windows and Linux x86-64. Phase 3 runtime lifecycle is next. Fresh standalone disc launch remains unverified.
+**Phase 3 complete on Windows x64.** Godot runs the fork's native code in process through Classic's platform libraries. Both the standalone build and the Godot main scene launched with owner-supplied US disc data and closed normally. Resume at **Phase 4 — Platform connections**.
 
 **Repository:** [chrisorist-collab/bof3-decomp](https://github.com/chrisorist-collab/bof3-decomp)
 
 **Integration branch:** `godot` (fork-specific work, synchronized to upstream `17fcfbf326ec7280e56a2849461b7be12da2fb87`; original fork `main` remains at `69d40d77393504da17c8bf8ca8eae3d0d58139df`).
 
-This handoff records the owner's approved integration brief. No implementation, compilation, or runtime validation has been performed as part of publishing it.
+The milestone notes below are chronological. Use the [build and launch instructions](README.md) and the latest Phase 3 results for the current configuration.
 
 ## Objective
 
@@ -101,22 +101,9 @@ Export the Godot host for Windows with its extension, authorized runtime depende
 
 **Completion:** a standalone Windows host package with documented startup and dependencies, verified on the target platform.
 
-## Immediate work when authorized
-
-Begin with Phase 1, then proceed to Phase 2 only after the baseline is confirmed:
-
-1. Read the repository instructions and required build/seam files listed above.
-2. Summarize the actual native Windows target, existing host interfaces, and available platform services.
-3. Identify the minimal optional CMake changes and generic GDExtension host class needed, taking account of the actual library boundary. Confirm the build and extension-loading prerequisites.
-4. Verify a minimal host extension loads in Godot 4 on Windows. Record results, changed files, and any unresolved integration dependencies.
-
-Record a concise milestone handoff in GitHub with the exact commit, verification results, blockers, and next phase. Do not assert that a build or test passed unless it was actually executed.
-
 ## Resume instruction
 
-When the owner explicitly prompts development to begin, start from the latest `godot` branch, read this handoff and repository instructions, and begin the first outstanding milestone. Do not restart the previous BOF3 investigation or introduce the previous project's workflow complexity.
-
-The owner authorized Phase 1 on 2026-12-22. Resume from the outstanding Phase 1 verification below; do not restart the audit.
+Start from the latest `godot` branch. Read the repository instructions and build and seam documents above. The next authorized development milestone is Phase 4. Begin with presentation through Godot. Classic currently renders into its own SDL window in the Godot process. Preserve the existing native clock and platform services. Record actual checks and remaining limitations with each milestone.
 
 ## Phase 1 audit — 2026-12-22
 
@@ -189,4 +176,20 @@ Implemented a media-free C++ GDExtension with a native `BOF3RuntimeNode` class, 
 - Windows x64 verification: [run #51211800838, job #158180024913](https://github.com/chrisorist-collab/bof3-decomp/actions/runs/51211800838/job/158180024913) passed. MSVC 19.52.37032.0, Python 3.15.3, Godot `4.8.stable.official.6b1d9928d`. The job compiled `bof3_host.debug.dll`, opened the editor headlessly, and the scene printed `PHASE2_GDEXTENSION_OK` with zero exit status. Validation commit `70e3984a88b048428809aac8c6d0813b639d839f` adds only a temporary workflow to scaffold commit `48b4a6426e63eaf3d939e7b377819b9bd60b5786`; the workflow is not part of the integration branch. The direct `godot/` CMake configure route was also checked locally.
 - Only the optional root CMake entry point and `godot/` files changed. No existing C runtime, presets, game data or platform services changed; retail matching/native runtime tests not rerun. A release extension/export has not been validated.
 
-Next: Phase 3, connect the authorized existing native runtime through its supported lifecycle interface. Do not substitute the smoke stubs for runtime services.
+## Phase 3 — Windows runtime lifecycle, 2026-12-22
+
+The integration builds on Phase 2 commit `8684f24194e0717e7d5eda661af22fb996a87f09` and [Classic `95718672`](https://github.com/raulcorreia7/bof3-classic/tree/95718672cd36eeeb10e1e570a7255a75f9558ba4). The [optional Classic build include](runtime/classic.cmake) points Classic at this fork through `FETCHCONTENT_SOURCE_DIR_DECOMP`. It builds a provider DLL and a matching game module with the same host import contract. All changes are under `godot/`.
+
+The main scene accepts an absolute disc path. The GDExtension loads the provider in process. Its dedicated worker initializes Classic, advances the native machine with Classic's `PacedLoop` and shuts it down. Godot observes the VBlank counter, handles close requests and joins the worker before unloading the provider. See [README](README.md) for commands and [test_lifecycle.gd](project/test_lifecycle.gd) for assertions.
+
+### Local Windows x64 results
+
+- MSVC 19.52.37029.0, Python 3.12.0, PyYAML 6.0.3, Godot 4.8 stable `6b1d9928d`, pinned godot-cpp 10.0.1. Built Classic's `windows-x64-msvc` preset and interface header checks. All five CTests passed.
+- Fresh standalone `bof3-classic.exe` and `game.dll` accepted the extracted US disc and exited zero on window close. The Godot editor scan and `PHASE2_GDEXTENSION_OK` smoke passed.
+- The main scene launched the same disc and exited zero on SDL window close. The Godot process contained `bof3_host.debug.dll`, `bof3_runtime.dll` and `bof3_game_hosted.dll`. Separate inspection after node removal confirmed that only the extension remained loaded.
+- Invalid media, duplicate requests, two competing nodes, cancellation during startup, repeated stop, restart and active node removal passed. At a 30 FPS Godot cap with retail title timing, the first test session advanced from VBlank 3 to 120 over 59 Godot frames. Default accelerated title loading also passed. Test saves were isolated. No original disc files, logs or build products are included.
+- The separate stub-only `native-smoke` reached frame 1 with local MSVC compatibility settings. Its default Windows build encountered a generated PsyQ `time_t` collision and a missing `sprintf` symbol. An untracked forced include isolated the PsyQ typedef after including the CRT time header, and the linker used `legacy_stdio_definitions.lib`. Neither workaround is part of the hosted or standalone Classic build.
+
+### Remaining scope
+
+The lifecycle test used software rendering and dummy audio on Windows. The Linux provider, retail byte matching, audible playback, controls, full playthrough, long-run parity and release export remain unverified. Phase 4 should connect presentation and input through the existing services. No game source or upstream platform service was changed.
