@@ -1,0 +1,41 @@
+name: Temporary Godot host Windows validation
+
+on:
+  push:
+    branches: [godot-phase2-windows-check]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-host:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Build x64 host
+        shell: pwsh
+        run: |
+          cmake -S . -B build/godot -A x64 -DBUILD_GODOT_EXTENSION=ON
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build/godot --config Debug --target bof3_host --parallel 4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path godot/project/bin/bof3_host.debug.dll)) { throw 'Missing extension DLL' }
+      - name: Verify in Godot 4.8
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP godot.zip
+          $dir = Join-Path $env:RUNNER_TEMP godot-4.8
+          Invoke-WebRequest -Uri 'https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_win64.exe.zip' -OutFile $zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'a7e86c1dcbf8a1846f5f26c3d35a2bdd222459b5fc74c52f13f4422941e38001') { throw 'Godot archive digest mismatch' }
+          Expand-Archive $zip $dir
+          $godot = (Get-ChildItem $dir -Recurse -Filter '*_console.exe' | Select-Object -First 1).FullName
+          if (-not $godot) { throw 'Godot console executable missing' }
+          & $godot --version
+          & $godot --headless --editor --path godot/project --quit-after 120
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $output = & $godot --headless --path godot/project --quit-after 120 -- --smoke-test
+          $result = $LASTEXITCODE
+          $output
+          if ($result -ne 0 -or $output -notcontains 'PHASE2_GDEXTENSION_OK') { throw 'Native host smoke failed' }
